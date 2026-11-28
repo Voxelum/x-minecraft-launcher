@@ -447,17 +447,23 @@ export const agentCommands: readonly AgentCommand[] = [
   },
   {
     name: 'install_apply',
-    description: 'Apply the pending install manifest. Returns a taskId immediately.',
+    description:
+      'Apply the pending install manifest. side server or both also copies server-eligible jars into instance/server/mods. Client-only mods (Modrinth server_side unsupported) are skipped. Returns a taskId immediately.',
     requiresPair: true,
-    inputSchema: objectSchema(instanceProp, ['instanceId']),
+    inputSchema: objectSchema(
+      { ...instanceProp, side: { type: 'string', enum: ['client', 'server', 'both'] } },
+      ['instanceId'],
+    ),
     async run(raw, deps) {
-      const input = instanceInput.safeParse(raw)
+      const input = instanceInput
+        .extend({ side: z.enum(['client', 'server', 'both']).optional() })
+        .safeParse(raw)
       if (!input.success)
         return failure(agentError('validation', 'instanceId is required', { retryable: true }))
       const id = asInstanceId(input.data.instanceId)
       const scope = scoped(deps, id)
       if ('code' in scope) return failure(scope)
-      return startTask(deps, (signal) => deps.port.applyInstall(id, signal))
+      return startTask(deps, (signal) => deps.port.applyInstall(id, signal, input.data.side ?? 'client'))
     },
   },
   {

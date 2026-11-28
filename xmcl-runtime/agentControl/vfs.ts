@@ -84,7 +84,12 @@ function topSegment(virtualPath: string) {
 
 function rootAllowed(virtualPath: string, roots: readonly string[]) {
   const top = topSegment(virtualPath)
-  return roots.includes(top)
+  if (roots.includes(top)) return true
+  // The dedicated server reads KubeJS from <instance>/server/kubejs, not <instance>/kubejs.
+  return (
+    roots.includes('kubejs') &&
+    (virtualPath === 'server/kubejs' || virtualPath.startsWith('server/kubejs/'))
+  )
 }
 
 async function inspectPath(

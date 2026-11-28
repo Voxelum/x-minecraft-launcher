@@ -1,6 +1,12 @@
 import { describe, expect, test } from 'vitest'
 import type { ProjectVersion } from '@xmcl/modrinth'
-import { planModrinthInstall, type DependencyLookup } from './dependencies'
+import {
+  mapCurseforgeRelation,
+  planCurseforgeInstall,
+  planModrinthInstall,
+  type CurseforgeLookup,
+  type DependencyLookup,
+} from './dependencies'
 
 function version(
   id: string,
@@ -227,6 +233,93 @@ describe('modrinth dependency plan', () => {
       ['inside', 'embedded'],
     ])
     expect(plan.install.map((item) => item.versionId)).toEqual(['root'])
+  })
+
+  test('CurseForge relation numbers map without collapsing unknown values into optional', () => {
+    expect(mapCurseforgeRelation(3)).toBe('required')
+    expect(mapCurseforgeRelation(2)).toBe('optional')
+    expect(mapCurseforgeRelation(5)).toBe('incompatible')
+    expect(mapCurseforgeRelation(1)).toBe('embedded')
+    expect(mapCurseforgeRelation(6)).toBe('embedded')
+    expect(mapCurseforgeRelation(4)).toBe('tool')
+    expect(mapCurseforgeRelation(99)).toBeUndefined()
+  })
+
+  test('CurseForge required files are selected and tools stay opt-in', async () => {
+    const files = {
+      10: {
+        id: 10,
+        modId: 1,
+        fileName: 'root.jar',
+        gameVersions: ['1.20.1', 'Fabric'],
+        dependencies: [
+          { modId: 2, relationType: 3 },
+          { modId: 3, relationType: 4 },
+          { modId: 4, relationType: 5 },
+          { modId: 99, relationType: 42 },
+        ],
+      },
+      20: {
+        id: 20,
+        modId: 2,
+        fileName: 'need.jar',
+        gameVersions: ['1.20.1', 'Fabric'],
+        dependencies: [],
+      },
+      30: {
+        id: 30,
+        modId: 3,
+        fileName: 'tool.jar',
+        gameVersions: ['1.20.1', 'Fabric'],
+        dependencies: [],
+      },
+    }
+    const lookup: CurseforgeLookup = {
+      async getFile(modId, fileId) {
+        const file = Object.values(files).find((entry) => entry.modId === modId && entry.id === fileId)
+        return file
+      },
+      async getCompatibleFiles(modId) {
+        return Object.values(files).filter((entry) => entry.modId === modId)
+      },
+    }
+    const plan = await planCurseforgeInstall({
+      modId: 1,
+      fileId: 10,
+      minecraft: '1.20.1',
+      loaders: ['fabric'],
+      lookup,
+    })
+    expect(plan.blocked.some((entry) => entry.code === 'unresolved')).toBe(true)
+    expect(plan.install).toEqual([])
+    expect(plan.dependencies.map((node) => [node.projectId, node.relation, node.state])).toEqual([
+      ['2', 'required', 'missing'],
+      ['3', 'tool', 'missing'],
+      ['4', 'incompatible', 'incompatible'],
+      ['99', 'optional', 'unresolved'],
+    ])
+  })
+
+  test('a failed CurseForge lookup is unresolved rather than an empty dependency list', async () => {
+    const lookup: CurseforgeLookup = {
+      async getFile() {
+        throw new Error('status 403')
+      },
+      async getCompatibleFiles() {
+        return []
+      },
+    }
+    const plan = await planCurseforgeInstall({
+      modId: 1,
+      fileId: 10,
+      minecraft: '1.20.1',
+      loaders: ['fabric'],
+      lookup,
+    })
+    expect(plan.blocked[0]?.code).toBe('unresolved')
+    expect(plan.blocked[0]?.message).toMatch(/403/)
+    expect(plan.dependencies).toEqual([])
+    expect(plan.install).toEqual([])
   })
 
   test('an instance without a loader does not pretend there are no dependencies', async () => {

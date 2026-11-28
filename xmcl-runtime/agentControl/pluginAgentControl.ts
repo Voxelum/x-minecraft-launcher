@@ -3,16 +3,19 @@ import { join } from 'node:path'
 import { LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
 import { VersionInstallService } from '~/install'
-import { InstanceLogService, InstanceService } from '~/instance'
+import { InstanceLogService, InstanceModsService, InstanceService } from '~/instance'
 import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService } from '~/launch'
 import { ModpackService } from '~/modpack'
+import { CurseforgeV1Client, FileModLoaderType } from '@xmcl/curseforge'
 import { ModrinthV2Client } from '@xmcl/modrinth'
 import { parseMarketRef } from '@xmcl/runtime-api'
 import {
-  curseforgePlan,
+  curseforgeUnavailablePlan,
+  planCurseforgeInstall,
   planModrinthInstall,
   readInstalledJarHashes,
+  type CurseforgeFileRecord,
   type DependencyPlan,
 } from './dependencies'
 import { startAgentControlHttp } from './mcpHttp'
@@ -42,6 +45,8 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const logs = await app.registry.getOrCreate(InstanceLogService)
       const commands = await app.registry.get(kCommandHost)
       const modrinth = await app.registry.get(ModrinthV2Client)
+      const curseforge = await app.registry.get(CurseforgeV1Client)
+      const mods = await app.registry.getOrCreate(InstanceModsService)
       const port = createServiceLauncherPort({
         instances,
         install,
@@ -50,6 +55,25 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         processes,
         logs,
         commands,
+        mods: {
+          installToServer(instancePath, files) {
+            return mods.installToServerInstance({ path: instancePath, files })
+          },
+        },
+        environment: {
+          async modrinthServerSide(projectId, signal) {
+            try {
+              const project = await modrinth.getProject(projectId, signal)
+              const side = project.server_side
+              if (side === 'required' || side === 'optional' || side === 'unsupported' || side === 'unknown') {
+                return side
+              }
+            } catch {
+              // Unknown is copied and labeled, not dropped.
+            }
+            return 'unknown'
+          },
+        },
         dependencies: {
           async plan(input) {
             let parsed
@@ -87,7 +111,89 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
               runtime.quiltLoader ? 'quilt' : '',
               runtime.neoForged ? 'neoforge' : '',
             ].filter((loader) => loader.length > 0)
-            if (parsed.source === 'curseforge') return curseforgePlan(minecraft, loaders)
+            if (parsed.source === 'curseforge') {
+              if (!parsed.file) {
+                return curseforgeUnavailablePlan(
+                  minecraft,
+                  loaders,
+                  'CurseForge dependency inspection needs curseforge:<projectId>/<fileId>.',
+                )
+              }
+              if (!process.env.CURSEFORGE_API_KEY) {
+                return curseforgeUnavailablePlan(
+                  minecraft,
+                  loaders,
+                  'CurseForge API key is not configured (CURSEFORGE_API_KEY). Dependencies were not queried, so this is not an empty dependency list. The key is not included in this result.',
+                )
+              }
+              const loaderType: Record<string, FileModLoaderType> = {
+                fabric: FileModLoaderType.Fabric,
+                forge: FileModLoaderType.Forge,
+                quilt: FileModLoaderType.Quilt,
+                neoforge: FileModLoaderType.NeoForge,
+              }
+              const asRecord = (file: {
+                id: number
+                modId: number
+                fileName: string
+                gameVersions: string[]
+                hashes: Array<{ algo: number; value: string }>
+                dependencies: Array<{ modId: number; relationType: number }>
+              }): CurseforgeFileRecord => ({
+                id: file.id,
+                modId: file.modId,
+                fileName: file.fileName,
+                gameVersions: file.gameVersions,
+                sha1: file.hashes.find((hash) => hash.algo === 1)?.value,
+                dependencies: file.dependencies.map((dependency) => ({
+                  modId: dependency.modId,
+                  relationType: dependency.relationType,
+                })),
+              })
+              try {
+                return await planCurseforgeInstall({
+                  modId: parsed.project,
+                  fileId: parsed.file,
+                  minecraft,
+                  loaders,
+                  includeOptional: input.includeOptional,
+                  installed: [],
+                  signal: input.signal,
+                  lookup: {
+                    async getFile(modId, fileId, signal) {
+                      try {
+                        return asRecord(await curseforge.getModFile(modId, fileId, signal))
+                      } catch (error) {
+                        if (error && typeof error === 'object' && 'status' in error && error.status === 404) {
+                          return undefined
+                        }
+                        throw error
+                      }
+                    },
+                    async getCompatibleFiles(modId, gameVersion, loader, signal) {
+                      const page = await curseforge.getModFiles(
+                        {
+                          modId,
+                          gameVersion,
+                          modLoaderType: loader ? loaderType[loader] : undefined,
+                          pageSize: 50,
+                        },
+                        signal,
+                      )
+                      return page.data.map(asRecord)
+                    },
+                  },
+                })
+              } catch (error) {
+                const status =
+                  error && typeof error === 'object' && 'status' in error ? ` (status ${String(error.status)})` : ''
+                return curseforgeUnavailablePlan(
+                  minecraft,
+                  loaders,
+                  `CurseForge dependency lookup failed${status}. The API key is not included in this result.`,
+                )
+              }
+            }
             if (parsed.source !== 'modrinth' || !parsed.version) {
               const refused: DependencyPlan = {
                 provider: 'other',

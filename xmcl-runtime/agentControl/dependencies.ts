@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { ProjectVersion } from '@xmcl/modrinth'
 
-export type DependencyRelation = 'required' | 'optional' | 'incompatible' | 'embedded'
+export type DependencyRelation = 'required' | 'optional' | 'incompatible' | 'embedded' | 'tool'
 
 export interface DependencyVersionRef {
   versionId: string
@@ -412,24 +412,322 @@ export async function planModrinthInstall(input: {
   return plan
 }
 
-export function curseforgePlan(minecraft: string, loaders: string[]): DependencyPlan {
+export function curseforgeUnavailablePlan(
+  minecraft: string,
+  loaders: string[],
+  message: string,
+): DependencyPlan {
   return {
     provider: 'curseforge',
     context: { minecraft, loaders },
     root: null,
     dependencies: [],
-    blocked: [
-      {
-        code: 'unresolved',
-        message:
-          'CurseForge dependency metadata is not queried here. An empty list would mean the file was not inspected, not that it has no dependencies.',
-      },
-    ],
+    blocked: [{ code: 'unresolved', message }],
     truncated: false,
-    limitation:
-      'This interface resolves Modrinth version dependencies. CurseForge file dependencies need the CurseForge client and are left unresolved.',
+    limitation: message,
     install: [],
   }
+}
+
+/** CurseForge FileRelationType values. Unknown numbers are not treated as optional. */
+export function mapCurseforgeRelation(relationType: number): DependencyRelation | undefined {
+  switch (relationType) {
+    case 1:
+    case 6:
+      return 'embedded'
+    case 2:
+      return 'optional'
+    case 3:
+      return 'required'
+    case 4:
+      return 'tool'
+    case 5:
+      return 'incompatible'
+    default:
+      return undefined
+  }
+}
+
+export interface CurseforgeFileRecord {
+  id: number
+  modId: number
+  fileName: string
+  gameVersions: string[]
+  sha1?: string
+  dependencies: Array<{ modId: number; relationType: number }>
+}
+
+export interface CurseforgeLookup {
+  getFile(modId: number, fileId: number, signal?: AbortSignal): Promise<CurseforgeFileRecord | undefined>
+  getCompatibleFiles(
+    modId: number,
+    gameVersion: string,
+    loader: string | undefined,
+    signal?: AbortSignal,
+  ): Promise<CurseforgeFileRecord[]>
+}
+
+const LOADER_LABEL: Record<string, string> = {
+  fabric: 'Fabric',
+  forge: 'Forge',
+  quilt: 'Quilt',
+  neoforge: 'NeoForge',
+}
+
+function curseMatches(file: CurseforgeFileRecord, minecraft: string, loaders: string[]) {
+  const versions = file.gameVersions ?? []
+  if (!versions.includes(minecraft)) return false
+  if (loaders.length === 0) return false
+  return loaders.some((loader) => versions.includes(LOADER_LABEL[loader] ?? loader))
+}
+
+function curseRef(file: CurseforgeFileRecord): DependencyVersionRef {
+  return {
+    versionId: String(file.id),
+    versionNumber: file.fileName,
+    ref: `curseforge:${file.modId}/${file.id}`,
+    filename: file.fileName,
+    sha1: file.sha1,
+  }
+}
+
+/**
+ * Resolve one CurseForge file. Dependencies name a project id, not a file id,
+ * so the selected file is the newest file the lookup returns for this
+ * Minecraft version and loader. A failed lookup is unresolved, not "no dependencies".
+ */
+export async function planCurseforgeInstall(input: {
+  modId: number
+  fileId: number
+  minecraft: string
+  loaders: string[]
+  includeOptional?: string[]
+  lookup: CurseforgeLookup
+  installed?: InstalledMod[]
+  signal?: AbortSignal
+}): Promise<DependencyPlan> {
+  const installed = input.installed ?? []
+  const includeOptional = new Set(input.includeOptional ?? [])
+  const plan: DependencyPlan = {
+    provider: 'curseforge',
+    context: { minecraft: input.minecraft, loaders: input.loaders },
+    root: null,
+    dependencies: [],
+    blocked: [],
+    truncated: false,
+    install: [],
+  }
+  const block = (entry: DependencyBlock) => {
+    plan.blocked.push(entry)
+  }
+  if (!input.minecraft || input.loaders.length === 0) {
+    block({
+      code: 'context',
+      message: 'The instance needs a Minecraft version and a loader before CurseForge files can be filtered.',
+    })
+    return plan
+  }
+  let root: CurseforgeFileRecord | undefined
+  try {
+    root = await input.lookup.getFile(input.modId, input.fileId, input.signal)
+  } catch (error) {
+    block({
+      code: 'unresolved',
+      message: `CurseForge file lookup failed: ${error instanceof Error ? error.message : String(error)}`,
+    })
+    return plan
+  }
+  if (!root) {
+    block({
+      code: 'unresolved',
+      message: `CurseForge did not return file ${input.modId}/${input.fileId}.`,
+    })
+    return plan
+  }
+  const rootSelected = curseRef(root)
+  const rootOk = curseMatches(root, input.minecraft, input.loaders)
+  plan.root = {
+    projectId: String(root.modId),
+    versionId: String(root.id),
+    versionNumber: root.fileName,
+    ref: rootSelected.ref,
+    state: rootOk ? 'missing' : 'incompatible',
+    reason: rootOk
+      ? undefined
+      : `File ${root.fileName} does not list Minecraft ${input.minecraft} and ${input.loaders.join(', ')}.`,
+  }
+  if (!rootOk) {
+    block({ code: 'incompatible', projectId: String(root.modId), message: plan.root.reason ?? '' })
+    return plan
+  }
+  const stack = [String(root.modId)]
+  const expanded = new Set<string>()
+
+  async function consider(
+    edge: { modId: number; relation: DependencyRelation | undefined; raw: number },
+    via: string[],
+    depth: number,
+  ) {
+    const projectId = String(edge.modId)
+    if (plan.truncated) return
+    if (plan.dependencies.length >= MAX_NODES || depth > MAX_DEPTH) {
+      plan.truncated = true
+      block({ code: 'truncated', message: `Dependency walk stopped at ${MAX_NODES} projects or depth ${MAX_DEPTH}.` })
+      return
+    }
+    if (edge.relation === undefined) {
+      const message = `CurseForge relation type ${edge.raw} on project ${projectId} is not a known required, optional, tool, incompatible, or embedded relation.`
+      plan.dependencies.push({
+        relation: 'optional',
+        projectId,
+        requestedVersionId: null,
+        selected: null,
+        candidates: [],
+        state: 'unresolved',
+        reason: message,
+        via,
+      })
+      block({ code: 'unresolved', projectId, message })
+      return
+    }
+    if (stack.includes(projectId)) {
+      const message = `Dependency cycle includes CurseForge project ${projectId}.`
+      block({ code: 'cycle', projectId, message })
+      plan.dependencies.push({
+        relation: edge.relation,
+        projectId,
+        requestedVersionId: null,
+        selected: null,
+        candidates: [],
+        state: 'cycle',
+        reason: message,
+        via,
+      })
+      return
+    }
+    if (edge.relation === 'incompatible' || edge.relation === 'embedded') {
+      plan.dependencies.push({
+        relation: edge.relation,
+        projectId,
+        requestedVersionId: null,
+        selected: null,
+        candidates: [],
+        state: edge.relation === 'embedded' ? 'embedded' : 'incompatible',
+        reason:
+          edge.relation === 'embedded'
+            ? `CurseForge marks ${projectId} as embedded or included.`
+            : `CurseForge marks ${projectId} as incompatible.`,
+        via,
+      })
+      return
+    }
+    let files: CurseforgeFileRecord[] = []
+    try {
+      files = await input.lookup.getCompatibleFiles(edge.modId, input.minecraft, input.loaders[0], input.signal)
+    } catch (error) {
+      const message = `Could not list CurseForge files for ${projectId}: ${error instanceof Error ? error.message : String(error)}`
+      plan.dependencies.push({
+        relation: edge.relation,
+        projectId,
+        requestedVersionId: null,
+        selected: null,
+        candidates: [],
+        state: 'unresolved',
+        reason: message,
+        via,
+      })
+      if (edge.relation === 'required') block({ code: 'unresolved', projectId, message })
+      return
+    }
+    const compatible = files.filter((file) => curseMatches(file, input.minecraft, input.loaders))
+    const selectedFile = compatible[0]
+    if (!selectedFile) {
+      const message = `No CurseForge file of project ${projectId} matches Minecraft ${input.minecraft} on ${input.loaders.join(', ')}.`
+      plan.dependencies.push({
+        relation: edge.relation,
+        projectId,
+        requestedVersionId: null,
+        selected: null,
+        candidates: [],
+        state: 'unresolved',
+        reason: message,
+        via,
+      })
+      if (edge.relation === 'required') block({ code: 'unresolved', projectId, message })
+      return
+    }
+    const selected = curseRef(selectedFile)
+    const existing = plan.dependencies.find((node) => node.projectId === projectId)
+    if (existing) {
+      if (existing.selected && existing.selected.versionId !== selected.versionId) {
+        const message = `CurseForge project ${projectId} resolved to both file ${existing.selected.versionId} and ${selected.versionId}.`
+        existing.state = 'conflict'
+        existing.reason = message
+        block({ code: 'conflict', projectId, message })
+      }
+      return
+    }
+    const byHash = selected.sha1 ? installed.find((file) => file.sha1 === selected.sha1) : undefined
+    const node: DependencyNode = {
+      relation: edge.relation,
+      projectId,
+      requestedVersionId: null,
+      selected,
+      candidates: compatible.slice(0, 5).map(curseRef),
+      state: byHash ? 'satisfied' : 'missing',
+      via,
+      installedVersionId: byHash?.versionId,
+    }
+    plan.dependencies.push(node)
+    const expand =
+      (edge.relation === 'required' || (edge.relation === 'tool' && includeOptional.has(projectId)) || (edge.relation === 'optional' && includeOptional.has(projectId))) &&
+      !expanded.has(projectId)
+    if (!expand) return
+    expanded.add(projectId)
+    stack.push(projectId)
+    for (const child of selectedFile.dependencies) {
+      await consider(
+        { modId: child.modId, relation: mapCurseforgeRelation(child.relationType), raw: child.relationType },
+        [...via, String(selectedFile.id)],
+        depth + 1,
+      )
+    }
+    stack.pop()
+  }
+
+  for (const child of root.dependencies) {
+    await consider(
+      { modId: child.modId, relation: mapCurseforgeRelation(child.relationType), raw: child.relationType },
+      [String(root.id)],
+      1,
+    )
+  }
+  if (plan.blocked.length === 0 && plan.root.state === 'missing') {
+    plan.install.push({ ref: plan.root.ref, versionId: plan.root.versionId, role: 'root' })
+  }
+  if (plan.blocked.length === 0) {
+    for (const node of plan.dependencies) {
+      const opted =
+        (node.relation === 'optional' || node.relation === 'tool') && includeOptional.has(node.projectId)
+      if (node.state === 'missing' && node.selected && (node.relation === 'required' || opted)) {
+        plan.install.push({
+          ref: node.selected.ref,
+          versionId: node.selected.versionId,
+          role: node.relation === 'required' ? 'required' : 'optional',
+        })
+      }
+    }
+  }
+  return plan
+}
+
+export function serverEnvironmentAllows(
+  side: 'client' | 'server',
+  environment: { client?: string; server?: string },
+) {
+  const value = side === 'server' ? environment.server : environment.client
+  if (value === 'unsupported') return false
+  return true
 }
 
 export async function readInstalledJarHashes(instancePath: string) {

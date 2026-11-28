@@ -31,7 +31,15 @@ export interface LauncherPort {
   installStatus(
     instanceId: InstanceId,
   ): Promise<{ pending: boolean; files: string[]; oldFiles: string[] }>
-  applyInstall(instanceId: InstanceId, signal: AbortSignal): Promise<{ applied: number }>
+  applyInstall(
+    instanceId: InstanceId,
+    signal: AbortSignal,
+    side?: 'client' | 'server' | 'both',
+  ): Promise<{
+    applied: number
+    side?: 'client' | 'server' | 'both'
+    server?: { copied: string[]; skipped: Array<{ path: string; reason: string; environment?: string }> }
+  }>
   importModpack(modpackPath: string, signal: AbortSignal): Promise<{ instanceId: InstanceId }>
   installRuntime(
     instanceId: InstanceId,

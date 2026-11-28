@@ -399,6 +399,26 @@ describe('agent control vfs', () => {
     expect(await readFile(join(instance, 'libraries', 'evil.jar')).catch(() => '')).toBe('')
   })
 
+  test('the dedicated server kubejs directory is writable and the rest of server is not', async () => {
+    const instance = await setup()
+    const wrote = await writeVirtualFile(ctx('server/kubejs/startup_scripts/marker.js'), {
+      kind: 'content',
+      expectedHash: null,
+      content: "console.info('marker')\n",
+      validate: 'none',
+    })
+    expect(wrote.ok).toBe(true)
+    expect(await readFile(join(instance, 'server/kubejs/startup_scripts/marker.js'), 'utf8')).toContain('marker')
+    const eula = await writeVirtualFile(ctx('server/eula.txt'), {
+      kind: 'content',
+      expectedHash: null,
+      content: 'eula=true\n',
+      validate: 'none',
+    })
+    expect(eula.ok).toBe(false)
+    if (!eula.ok) expect(eula.error.code).toBe('denied')
+  })
+
   test('grep stops after the scan budget', async () => {
     const instance = await setup()
     await mkdir(join(instance, 'config', 'many'), { recursive: true })
