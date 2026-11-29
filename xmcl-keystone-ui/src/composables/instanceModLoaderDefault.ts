@@ -1,6 +1,5 @@
 import { useService } from '@/composables'
-import { getLatestNeoforge } from '@/composables/version'
-import { InstanceServiceKey, VersionMetadataServiceKey } from '@xmcl/runtime-api'
+import { getLatestNeoforge, InstanceServiceKey, pickLatestCatalogHead, pickLatestForge, VersionMetadataServiceKey } from '@xmcl/runtime-api'
 import { RuntimeVersions } from '@xmcl/instance'
 
 export function useInstanceModLoaderDefault() {
@@ -12,12 +11,13 @@ export function useInstanceModLoaderDefault() {
       if (loader === 'fabric') {
         const { gameVersions, loaderVersions } = await metadata.getFabricVersions()
         if (gameVersions.includes(runtime.minecraft)) {
-          const version = loaderVersions[0]
+          const version = pickLatestCatalogHead(loaderVersions)
+          if (!version) return false
           await editInstance({
             instancePath: path,
             runtime: {
               ...runtime,
-              fabricLoader: version.version,
+              fabricLoader: version,
             },
             version: '',
           })
@@ -27,12 +27,13 @@ export function useInstanceModLoaderDefault() {
       } else if (loader === 'quilt') {
         const { gameVersions, loaderVersions } = await metadata.getQuiltVersions()
         if (gameVersions.includes(runtime.minecraft)) {
-          const version = loaderVersions[0]
+          const version = pickLatestCatalogHead(loaderVersions)
+          if (!version) return false
           await editInstance({
             instancePath: path,
             runtime: {
               ...runtime,
-              quiltLoader: version.version,
+              quiltLoader: version,
             },
             version: '',
           })
@@ -41,13 +42,13 @@ export function useInstanceModLoaderDefault() {
         return false
       } else if (loader === 'forge') {
         const forges = await metadata.getForgeVersions(runtime.minecraft)
-        const version = forges.find(f => f.type === 'recommended') || forges[0]
+        const version = forges.find((forge) => forge.type === 'recommended')?.version || pickLatestForge(forges)
         if (version) {
           await editInstance({
             instancePath: path,
             runtime: {
               ...runtime,
-              forge: version.version,
+              forge: version,
             },
             version: '',
           })

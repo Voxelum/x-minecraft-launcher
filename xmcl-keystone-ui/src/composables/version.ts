@@ -1,7 +1,7 @@
 import { injection } from '@/util/inject'
 import { get } from '@vueuse/core'
 import type { JavaRuntimeManifest, JavaRuntimeTarget, JavaRuntimes } from '@xmcl/installer'
-import { ForgeVersion, MinecraftVersions, VersionMetadataService, VersionMetadataServiceEventMap, VersionMetadataServiceKey } from '@xmcl/runtime-api'
+import { ForgeVersion, MinecraftVersions, pickLatestForge, VersionMetadataService, VersionMetadataServiceEventMap, VersionMetadataServiceKey } from '@xmcl/runtime-api'
 import { InjectionKey, MaybeRef, Ref, computed, onMounted, onUnmounted, shallowRef, watch } from 'vue'
 import { sortNeoForgeVersions } from './neoForgeVersion'
 import { useService } from './service'
@@ -266,7 +266,10 @@ export function useForgeVersions(minecraftVersion: Ref<string>) {
   })
 
   const recommended = computed(() => versions.value?.find(v => v.type === 'recommended'))
-  const latest = computed(() => versions.value?.find(v => v.type === 'latest'))
+  const latest = computed(() => {
+    const version = pickLatestForge(versions.value ?? [])
+    return versions.value?.find((item) => item.version === version)
+  })
 
   return {
     error,

@@ -112,6 +112,15 @@
           <SettingNetwork />
         </section>
         <section
+          id="agent-control"
+          class="mb-8 scroll-target"
+          role="region"
+          :aria-label="t('setting.agentControl')"
+        >
+          <SettingHeader :title="t('setting.agentControl')" :subtitle="t('setting.agentControlDescription')" icon="hub" />
+          <SettingAgentControl />
+        </section>
+        <section
           id="backup"
           class="mb-8 scroll-target"
           role="region"
@@ -171,6 +180,7 @@ import SettingAdvanced from './SettingAdvanced.vue'
 import SettingHeader from '@/components/SettingHeader.vue'
 import SettingJava from './SettingJava.vue'
 import SettingJavaInstaller from './SettingJavaInstaller.vue'
+import SettingAgentControl from './SettingAgentControl.vue'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -195,6 +205,7 @@ const sections = [
   { id: 'global', title: 'setting.globalSetting', icon: 'videogame_asset' },
   { id: 'java', title: 'setting.java', icon: 'coffee' },
   { id: 'network', title: 'setting.network', icon: 'wifi' },
+  { id: 'agent-control', title: 'setting.agentControl', icon: 'hub' },
   { id: 'backup', title: 'backup.title', icon: 'archive' },
   { id: 'about', title: 'setting.about', icon: 'info' },
 ]

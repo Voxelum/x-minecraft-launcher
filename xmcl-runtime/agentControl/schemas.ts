@@ -38,16 +38,16 @@ export const instancesCreateSchema = toolObject('instances_create', {
       'Minecraft version to install, for example "1.20.1". This is the version field. Do not send "version", "mc", or "runtime"; those names are rejected.',
     ).optional(),
     fabricLoader: versionText(
-      'Fabric loader version, for example "0.16.14". "latest" is accepted and replaced with the current stable loader version before the instance is saved. Do not send "loader" or "fabric".',
+      'Fabric loader version, for example "0.16.14". "latest" means the newest loader in the launcher catalog, the same value the version picker calls latest, and that concrete version is stored. Do not send "loader" or "fabric".',
     ).optional(),
     forge: versionText(
-      'Forge version. "latest" is accepted only together with minecraft and is replaced with the current Forge version for that Minecraft version.',
+      'Forge version. "latest" requires minecraft and is stored as the launcher\'s latest Forge build for that version, not the first catalog entry.',
     ).optional(),
     quiltLoader: versionText(
-      'Quilt loader version. "latest" is accepted and replaced with the current stable Quilt loader. Leave unset for Fabric.',
+      'Quilt loader version. "latest" is stored as the newest catalog entry, the same value the version picker uses. Leave unset for Fabric.',
     ).optional(),
     neoForged: versionText(
-      'NeoForge version. "latest" is accepted only together with minecraft and is replaced with the current NeoForge version for that Minecraft version.',
+      'NeoForge version. "latest" requires minecraft and is stored as the newest NeoForge build for that version. The catalog is oldest-first, so the first entry is not latest.',
     ).optional(),
 })
 
