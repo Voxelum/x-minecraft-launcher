@@ -1,4 +1,4 @@
-import { chmod, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
@@ -19,10 +19,10 @@ import {
   type CurseforgeFileRecord,
   type DependencyPlan,
 } from './dependencies'
-import { startAgentControlHttp } from './mcpHttp'
+import { ignoredAgentControlHost, resolveAgentControlConfig } from './agentControlConfig'
 import { createServiceLauncherPort } from './servicePort'
-import { AgentControlHost, type SessionSnapshot } from './session'
-import { serveAgentControlStdio } from './stdio'
+import { createAgentControlRuntime, kAgentControl } from './runtime'
+import { kSettings } from '~/settings'
 
 /**
  * Starts the loopback MCP endpoint after the launcher engine is ready.
@@ -30,7 +30,6 @@ import { serveAgentControlStdio } from './stdio'
  */
 export const pluginAgentControl: LauncherAppPlugin = (app) => {
   let close: (() => Promise<void>) | undefined
-  let stopStdio: (() => Promise<void>) | undefined
   app
     .waitEngineReady()
     .then(async () => {
@@ -73,7 +72,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
           },
           async forge(minecraft) {
             const result = await metadata.getForgeVersions(minecraft)
-            return result.map((version) => ({ version: version.version, type: version.type }))
+            return result.map((version) => ({ version: version.version, type: version.type, date: version.date }))
           },
           async neoForged(minecraft) {
             return metadata.getNeoForgedVersions(minecraft)
@@ -287,45 +286,30 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
           },
         },
       })
-      const host = new AgentControlHost(port, join(directory, 'changes'))
-      const saved = await readFile(join(directory, 'session.json'), 'utf8').catch(() => undefined)
-      if (saved) {
-        host.restore(JSON.parse(saved) as SessionSnapshot)
-      } else {
-        const code = host.issuePairingCode()
-        const codePath = join(directory, 'pairing-code')
-        await writeFile(codePath, code, { mode: 0o600 })
-        await chmod(codePath, 0o600)
-        logger.log(`Agent control pairing code written to ${codePath}`)
-      }
-      const persist = async (snapshot: SessionSnapshot | undefined) => {
-        const target = join(directory, 'session.json')
-        if (!snapshot) {
-          await rm(target, { force: true })
-          return
-        }
-        await writeFile(target, JSON.stringify(snapshot), { mode: 0o600 })
-        await chmod(target, 0o600)
-      }
-      const endpoint = await startAgentControlHttp(host, {
-        host: process.env.XMCL_AGENT_CONTROL_HOST || '127.0.0.1',
-        port: Number(process.env.XMCL_AGENT_CONTROL_PORT || 0),
-        onSession: persist,
+      const runtime = createAgentControlRuntime({
+        directory,
+        logger,
+        createPort: async () => port,
+        stdio: { input: process.stdin, output: process.stdout },
       })
-      close = endpoint.close
-      const endpointPath = join(directory, 'endpoint')
-      await writeFile(endpointPath, endpoint.url, { mode: 0o600 })
-      logger.log(`Agent control MCP listening on ${endpoint.url}`)
-      if (process.env.XMCL_AGENT_CONTROL_STDIO === '1') {
-        stopStdio = await serveAgentControlStdio(host, process.stdin, process.stdout)
-        logger.log('Agent control stdio transport attached')
-      }
+      app.registry.register(kAgentControl, runtime)
+      const settings = await app.registry.get(kSettings)
+      const current = () => resolveAgentControlConfig(settings)
+      const ignoredHost = ignoredAgentControlHost()
+      if (ignoredHost) logger.warn(`Ignoring XMCL_AGENT_CONTROL_HOST=${ignoredHost}. Agent control stays on loopback.`)
+      await runtime.apply(current())
+      settings.subscribeAll((mutation: string) => {
+        if (mutation !== 'config' && !mutation.startsWith('agentControl')) return
+        void runtime.apply(current()).catch((error: unknown) => {
+          logger.error(error instanceof Error ? error : new Error(String(error)))
+        })
+      })
+      close = () => runtime.stop()
     })
     .catch((error) => {
       app.getLogger('AgentControl').error(error as Error)
     })
   app.registryDisposer(async () => {
-    await stopStdio?.()
     await close?.()
   })
 }

@@ -1758,6 +1758,28 @@ setting:
   aiAgentApiKey: AI 助理 API 金鑰
   aiAgentApiKeyDescription: 配置 OpenAI 兼容供應商，例如 OpenAI 或 Claude 閘道。API 金鑰會儲存喺此裝置本機。
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 供應商 API 金鑰
+  agentControl: 代理控制
+  agentControlDescription: 俾已配對代理用嘅本機回環 MCP 服務。唔會登入，亦唔會讀取帳號權杖。
+  agentControlEnabled: 啟用代理控制
+  agentControlEnabledDescription: 啟動器運行時喺 127.0.0.1 上監聽。關閉之後伺服器會停止。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 會覆蓋呢個開關。
+  agentControlPort: 連接埠
+  agentControlPortDescription: 0 表示由作業系統分配空閒連接埠。實際地址顯示喺下面。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用連接埠 {port}。
+  agentControlEndpoint: 端點
+  agentControlEndpointOff: 未在監聽
+  agentControlPairing: 配對
+  agentControlPairingWaiting: 一次性配對碼喺 {path}，呢度唔顯示。
+  agentControlPairingIdle: 冇未使用嘅配對碼。工作階段：{session}。撤銷之後會將新配對碼寫到 {path}。
+  agentControlRevoke: 撤銷工作階段
+  agentControlAllowNewInstances: 允許新建實例
+  agentControlAllowNewInstancesDescription: 已配對嘅代理可以建立實例，並加入呢次授權。
+  agentControlRoots: 可寫目錄
+  agentControlRootsDescription: 代理只可以編輯呢啲目錄。mods 同 instance.json 唔喺授權範圍。
+  agentControlInstances: 實例授權
+  agentControlInstancesDescription: 留空表示發出新配對碼時包含當時已有嘅全部實例。
+  agentControlInstancesPlaceholder: 每行一個實例路徑
+  agentControlInstancesCurrent: 目前已配對嘅實例：{ids}
   aiAgentEndpoint: AI 助理終端點
   aiAgentEndpointDescription: 對話補全（Chat completions）的終端點 URL。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions

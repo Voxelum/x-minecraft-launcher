@@ -13,6 +13,7 @@ import {
   type SessionPhase,
   asSessionId,
   asWritableRoot,
+  asInstanceId,
 } from '@xmcl/runtime-api'
 import type { LauncherPort } from './port'
 import { agentCommands, commandByName, type ControlDeps } from './registry'
@@ -121,6 +122,31 @@ export class AgentControlHost {
     this.tokenHash = ''
     this.codeHash = ''
     this.phase = { status: 'revoked', sessionId }
+  }
+
+  /** Drop a revoked or paired token so a new pairing code can be issued. */
+  reopenForPairing() {
+    if (this.phase.status === 'paired') this.sessionAbort.abort()
+    this.sessionAbort = new AbortController()
+    this.tokenHash = ''
+    this.codeHash = ''
+    this.phase = { status: 'unpaired' }
+  }
+
+  updateGrant(grant: { allowNewInstances: boolean; writableRoots: string[]; instanceIds?: string[] }) {
+    if (this.phase.status === 'paired') {
+      this.phase.grant.allowNewInstances = grant.allowNewInstances
+      this.phase.grant.writableRoots = grant.writableRoots.map((root) => asWritableRoot(root))
+      if (grant.instanceIds) this.phase.grant.instanceIds = grant.instanceIds.map((id) => asInstanceId(id))
+      return true
+    }
+    this.preset = {
+      ...this.preset,
+      allowNewInstances: grant.allowNewInstances,
+      writableRoots: grant.writableRoots,
+      ...(grant.instanceIds ? { instanceIds: grant.instanceIds.map((id) => asInstanceId(id)) } : {}),
+    }
+    return false
   }
 
   async call(name: string, raw: unknown, token?: string): Promise<CommandResult<unknown>> {

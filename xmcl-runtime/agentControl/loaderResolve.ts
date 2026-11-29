@@ -1,7 +1,10 @@
+import { pickLatestCatalogHead, pickLatestForge, pickLatestNeoForge } from '@xmcl/runtime-api'
+
 export interface LoaderVersion {
   version: string
   stable?: boolean
   type?: string
+  date?: string
 }
 
 export interface LoaderCatalog {
@@ -27,15 +30,14 @@ function fail(code: 'validation' | 'unavailable', message: string): never {
   throw Object.assign(new Error(message), { code, retryable: true })
 }
 
-function choose(versions: LoaderVersion[], label: string, example: string) {
-  const chosen = versions.find((version) => version.stable || version.type === 'latest' || version.type === 'recommended') ?? versions[0]
-  if (!chosen?.version) {
+function requireLatest(version: string | undefined, label: string, example: string) {
+  if (!version) {
     fail(
       'unavailable',
       `No ${label} versions were returned, so "latest" was not stored. Send a concrete version such as "${example}".`,
     )
   }
-  return chosen.version
+  return version
 }
 
 export async function resolveLoaderSentinels<T extends {
@@ -71,7 +73,7 @@ export async function resolveLoaderSentinels<T extends {
         `fabricLoader "${input.fabricLoader}" could not be resolved (${error instanceof Error ? error.message : String(error)}). Send a concrete version such as "0.16.14".`,
       )
     }
-    const version = choose(versions, 'Fabric loader', '0.16.14')
+    const version = requireLatest(pickLatestCatalogHead(versions), 'Fabric loader', '0.16.14')
     next.fabricLoader = version
     resolved.push({ field: 'fabricLoader', from: input.fabricLoader!, version })
   }
@@ -85,7 +87,7 @@ export async function resolveLoaderSentinels<T extends {
         `quiltLoader "${input.quiltLoader}" could not be resolved (${error instanceof Error ? error.message : String(error)}). Send a concrete Quilt loader version.`,
       )
     }
-    const version = choose(versions, 'Quilt loader', '0.26.1')
+    const version = requireLatest(pickLatestCatalogHead(versions), 'Quilt loader', '0.26.1')
     next.quiltLoader = version
     resolved.push({ field: 'quiltLoader', from: input.quiltLoader!, version })
   }
@@ -105,7 +107,7 @@ export async function resolveLoaderSentinels<T extends {
         `forge "${input.forge}" for Minecraft ${input.minecraft} could not be resolved (${error instanceof Error ? error.message : String(error)}). Send a concrete Forge version.`,
       )
     }
-    const version = choose(versions, 'Forge', '47.3.0')
+    const version = requireLatest(pickLatestForge(versions), 'Forge', '47.4.29')
     next.forge = version
     resolved.push({ field: 'forge', from: input.forge!, version })
   }
@@ -125,13 +127,7 @@ export async function resolveLoaderSentinels<T extends {
         `neoForged "${input.neoForged}" for Minecraft ${input.minecraft} could not be resolved (${error instanceof Error ? error.message : String(error)}). Send a concrete NeoForge version.`,
       )
     }
-    const version = versions.find((item) => item.length > 0)
-    if (!version) {
-      fail(
-        'unavailable',
-        `No NeoForge versions were returned for Minecraft ${input.minecraft}. Send a concrete neoForged version.`,
-      )
-    }
+    const version = requireLatest(pickLatestNeoForge(versions), 'NeoForge', '21.1.268')
     next.neoForged = version
     resolved.push({ field: 'neoForged', from: input.neoForged!, version })
   }
