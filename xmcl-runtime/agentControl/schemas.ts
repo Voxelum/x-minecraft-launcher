@@ -38,11 +38,17 @@ export const instancesCreateSchema = toolObject('instances_create', {
       'Minecraft version to install, for example "1.20.1". This is the version field. Do not send "version", "mc", or "runtime"; those names are rejected.',
     ).optional(),
     fabricLoader: versionText(
-      'Fabric loader version, for example "0.16.14", or "latest". This is the loader field. Do not send "loader" or "fabric".',
+      'Fabric loader version, for example "0.16.14". "latest" is accepted and replaced with the current stable loader version before the instance is saved. Do not send "loader" or "fabric".',
     ).optional(),
-    forge: versionText('Forge version. Leave unset for Fabric.').optional(),
-    quiltLoader: versionText('Quilt loader version. Leave unset for Fabric.').optional(),
-    neoForged: versionText('NeoForge version. Leave unset for Fabric.').optional(),
+    forge: versionText(
+      'Forge version. "latest" is accepted only together with minecraft and is replaced with the current Forge version for that Minecraft version.',
+    ).optional(),
+    quiltLoader: versionText(
+      'Quilt loader version. "latest" is accepted and replaced with the current stable Quilt loader. Leave unset for Fabric.',
+    ).optional(),
+    neoForged: versionText(
+      'NeoForge version. "latest" is accepted only together with minecraft and is replaced with the current NeoForge version for that Minecraft version.',
+    ).optional(),
 })
 
 export const instancesDeleteSchema = toolObject('instances_delete', {
@@ -77,7 +83,9 @@ const replacement = toolObject('vfs_write', {
 
 export const vfsListSchema = toolObject('vfs_list', {
     instanceId: instanceIdSchema,
-    path: virtualPath.optional().describe('Directory to list. Omit to list the granted roots.'),
+    path: virtualPath.optional().describe(
+      'Directory to list. Omit to list only the granted writable roots (config, kubejs, defaultconfigs, scripts). Files outside the grant, including mods and instance.json, are omitted and cannot be read.',
+    ),
     offset: z.number().int().nonnegative().optional().describe('Number of entries to skip.'),
     limit: z.number().int().positive().max(200).optional().describe('Maximum entries to return, at most 200.'),
 })

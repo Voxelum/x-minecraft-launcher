@@ -22,6 +22,9 @@ describe('service launcher port', () => {
           calls.push(JSON.stringify({ create: options }))
           return '/inst'
         },
+        async editInstance(options) {
+          calls.push(JSON.stringify({ edit: options }))
+        },
       },
       install: {
         async stageInstanceFiles() {
@@ -114,6 +117,7 @@ describe('service launcher port', () => {
     )
     const server = await port.installRuntime(asInstanceId('/inst'), new AbortController().signal, 'server')
     expect(server).toEqual({ version: '1.21.1', side: 'server' })
+    expect(calls.some((call) => call.includes('"version":"1.21.1"') && call.includes('"edit"'))).toBe(true)
     await port.createInstance({ name: 'Fabric', minecraft: '1.20.1', fabricLoader: '0.20.1' })
     expect(calls.some((call) => call.includes('"fabricLoader":"0.20.1"'))).toBe(true)
     await port.stopProcess(asInstanceId('/inst'), 7)

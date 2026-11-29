@@ -192,6 +192,24 @@ describe('agent control vfs', () => {
     expect(found.ok).toBe(true)
     if (!found.ok) return
     expect(found.data.matches[0]?.file).toBe('config/a.toml')
+    await mkdir(join(instance, 'mods'), { recursive: true })
+    await writeFile(join(instance, 'mods', 'hidden.jar'), 'jar')
+    await writeFile(join(instance, 'instance.json'), '{}')
+    const root = await listVirtualDirectory({
+      instanceRoot: instance,
+      instanceId: asInstanceId(instance),
+      writableRoots: roots,
+      changesRoot: join(instance, '.changes'),
+    })
+    expect(root.ok).toBe(true)
+    if (!root.ok) return
+    expect(root.data.omittedOutsideGrant).toBe(true)
+    expect(root.data.entries.map((entry) => entry.name).sort()).toEqual([
+      'config',
+      'defaultconfigs',
+      'kubejs',
+      'scripts',
+    ])
     const bad = await writeVirtualFile(ctx('config/broken.toml'), {
       kind: 'content',
       expectedHash: null,

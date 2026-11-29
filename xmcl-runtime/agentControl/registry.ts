@@ -73,7 +73,7 @@ function caught(error: unknown) {
     error && typeof error === 'object'
       ? (error as { code?: unknown; retryable?: unknown })
       : {}
-  const code = record.code === 'not_found' || record.code === 'denied' || record.code === 'conflict'
+  const code = record.code === 'not_found' || record.code === 'denied' || record.code === 'conflict' || record.code === 'validation'
     ? record.code
     : 'unavailable'
   return agentError(code, error instanceof Error ? error.message : String(error), {
@@ -151,7 +151,7 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'instances_create',
     description:
-      'Create a managed instance and add it to this session scope. Set minecraft to a version such as "1.20.1" and fabricLoader to a loader version such as "0.16.14" or "latest". The fields are not named version or loader.',
+      'Create a managed instance and add it to this session scope. Set minecraft to a version such as "1.20.1" and fabricLoader to a concrete version such as "0.16.14", or "latest". "latest" is resolved to the current stable loader and that version is what gets stored. The fields are not named version or loader.',
     requiresPair: true,
     inputSchema: instancesCreateSchema,
     async run(raw, deps) {
@@ -161,7 +161,12 @@ export const agentCommands: readonly AgentCommand[] = [
         return failure(
           agentError('denied', 'This session cannot create instances', { retryable: false }),
         )
-      const created = await deps.port.createInstance(input.data)
+      let created
+      try {
+        created = await deps.port.createInstance(input.data)
+      } catch (error) {
+        return failure(caught(error))
+      }
       deps.rememberInstance(created.id)
       return success({
         ...created,
@@ -197,7 +202,7 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'vfs_list',
     description:
-      'List one directory inside a granted writable root. Symlinks are reported and not followed.',
+      'List one directory inside a granted writable root. Symlinks are reported and not followed. With no path, only the granted roots are listed. mods, instance.json, and other paths outside the grant are omitted and vfs_read will not open them.',
     requiresPair: true,
     inputSchema: vfsListSchema,
     async run(raw, deps) {
@@ -565,7 +570,8 @@ export const agentCommands: readonly AgentCommand[] = [
   },
   {
     name: 'processes_list',
-    description: 'List Minecraft processes for one instance. instanceId is required.',
+    description:
+      'List Minecraft processes for one instance. instanceId is required. ready is true only when phase is "window-ready", which means process stdout contained a window marker such as LWJGL, OpenAL, a resource reload, or "Preparing level". A running game can already have written KubeJS lines to latest.log while ready is false. Use logs_read with name "latest.log" to confirm startup. logUpdated is true when that log was written after this process was launched.',
     requiresPair: true,
     inputSchema: instanceOnlySchema,
     async run(raw, deps) {
@@ -574,7 +580,10 @@ export const agentCommands: readonly AgentCommand[] = [
       const id = asInstanceId(input.data.instanceId)
       const scope = scoped(deps, id)
       if ('code' in scope) return failure(scope)
-      return success({ processes: await deps.port.listProcesses(id) })
+      return success({
+        processes: await deps.port.listProcesses(id),
+        note: 'ready is the window-ready flag, not proof that the game has started logging. Read logs_read name "latest.log" for startup scripts and Done.',
+      })
     },
   },
   {

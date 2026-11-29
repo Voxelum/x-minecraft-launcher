@@ -90,4 +90,20 @@ describe('task cancellation', () => {
     })
     expect(done?.error?.hint).toContain('x://dev')
   })
+
+  test('an AggregateError with an empty message keeps the nested cause', async () => {
+    const book = new TaskBook()
+    const id = book.start(async () => {
+      throw new AggregateError(
+        [new Error('fabric profile failed: https://meta.fabricmc.net/v2/versions/loader/1.20.1/latest/profile/json status 400')],
+        '',
+      )
+    })
+    await wait(20)
+    const done = book.poll(id)
+    expect(done?.state).toBe('failed')
+    expect(done?.error?.message).toContain('fabric profile failed')
+    expect(done?.error?.message.trim().length).toBeGreaterThan(0)
+    expect(done?.error?.code).not.toBe('AggregateError')
+  })
 })

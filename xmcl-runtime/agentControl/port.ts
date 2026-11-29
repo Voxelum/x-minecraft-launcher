@@ -4,7 +4,11 @@ import type { DependencyPlan } from './dependencies'
 export interface LauncherProcess {
   pid: number
   side: string
+  /** True only after process stdout showed a window-ready marker. A game can already be logging while this is false. */
   ready: boolean
+  phase: 'running' | 'window-ready'
+  /** True when latest.log was written after this process was launched through this port. */
+  logUpdated: boolean
 }
 
 export interface InstanceSummary {
@@ -47,7 +51,7 @@ export interface LauncherPort {
     forge?: string
     quiltLoader?: string
     neoForged?: string
-  }): Promise<InstanceSummary>
+  }): Promise<InstanceSummary & { resolved?: Array<{ field: string; from: string; version: string }> }>
   deleteInstance(id: InstanceId, deleteFiles: boolean): Promise<void>
   listAccounts(): Promise<AccountSummary[]>
   searchModrinth(input: {

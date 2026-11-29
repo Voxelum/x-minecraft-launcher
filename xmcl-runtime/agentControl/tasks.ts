@@ -12,7 +12,7 @@ interface RecordedTask {
 }
 
 function taskError(error: unknown): TaskError {
-  const message = error instanceof Error ? error.message : String(error)
+  const message = describeError(error)
   const record =
     error && typeof error === 'object'
       ? (error as { code?: unknown; name?: unknown; hint?: unknown; retryable?: unknown })
@@ -28,15 +28,28 @@ function taskError(error: unknown): TaskError {
   const code =
     typeof record.code === 'string' && record.code !== 'task_cancelled'
       ? record.code
-      : typeof record.name === 'string' && record.name !== 'Error'
+      : typeof record.name === 'string' && record.name !== 'Error' && record.name !== 'AggregateError'
         ? record.name
         : 'failed'
   return {
     code,
-    message,
+    message: message || 'The task failed without an error message.',
     retryable: record.retryable === true,
     hint: typeof record.hint === 'string' ? record.hint : undefined,
   }
+}
+
+function describeError(error: unknown, seen = new Set<unknown>()): string {
+  if (error === null || error === undefined || seen.has(error)) return ''
+  if (typeof error !== 'object') return String(error)
+  seen.add(error)
+  const record = error as { message?: unknown; errors?: unknown; cause?: unknown }
+  const nested = Array.isArray(record.errors)
+    ? record.errors.map((item) => describeError(item, seen)).filter((item) => item.length > 0)
+    : []
+  const cause = record.cause ? describeError(record.cause, seen) : ''
+  const own = typeof record.message === 'string' ? record.message.trim() : ''
+  return [own, ...nested, cause].filter((item) => item.length > 0).join('; ')
 }
 
 function cancelledError(error: unknown) {

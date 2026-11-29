@@ -1,8 +1,9 @@
-import { access } from 'node:fs/promises'
+import { access, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { asInstanceId } from '@xmcl/runtime-api'
 import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
+import { resolveLoaderSentinels, type LoaderCatalog } from './loaderResolve'
 import type { InstanceSummary, LauncherPort, ModrinthVersionChoice } from './port'
 
 export interface XmclControlServices {
@@ -13,7 +14,9 @@ export interface XmclControlServices {
     }>
     createInstance(options: { name: string; runtime?: Record<string, string> }): Promise<string>
     deleteInstance?(path: string, deleteData?: boolean): Promise<void>
+    editInstance?(options: { instancePath: string; version: string }): Promise<void>
   }
+  loaders?: LoaderCatalog
   users?: {
     getUserState(): Promise<{
       users: Record<
@@ -195,6 +198,7 @@ function catalogFailure(error: unknown): never {
  * tokens stay inside that command and are not part of this port's result.
  */
 export function createServiceLauncherPort(services: XmclControlServices): LauncherPort {
+  const startedAt = new Map<number, number>()
   return {
     async listInstances() {
       const state = await services.instances.getSharedInstancesState()
@@ -211,20 +215,23 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       return id
     },
     async createInstance(input) {
+      const resolvedInput = await resolveLoaderSentinels(input, services.loaders)
+      const chosen = resolvedInput.input
       const runtime: Record<string, string> = {}
-      if (input.minecraft) runtime.minecraft = input.minecraft
-      if (input.fabricLoader) runtime.fabricLoader = input.fabricLoader
-      if (input.forge) runtime.forge = input.forge
-      if (input.quiltLoader) runtime.quiltLoader = input.quiltLoader
-      if (input.neoForged) runtime.neoForged = input.neoForged
+      if (chosen.minecraft) runtime.minecraft = chosen.minecraft
+      if (chosen.fabricLoader) runtime.fabricLoader = chosen.fabricLoader
+      if (chosen.forge) runtime.forge = chosen.forge
+      if (chosen.quiltLoader) runtime.quiltLoader = chosen.quiltLoader
+      if (chosen.neoForged) runtime.neoForged = chosen.neoForged
       const path = await services.instances.createInstance({
-        name: input.name,
+        name: chosen.name,
         runtime: Object.keys(runtime).length > 0 ? runtime : undefined,
       })
       return {
         id: asInstanceId(path),
-        name: input.name,
+        name: chosen.name,
         ...runtimeFields({ runtime, version: '' }),
+        ...(resolvedInput.resolved.length > 0 ? { resolved: resolvedInput.resolved } : {}),
       }
     },
     async deleteInstance(id, deleteFiles) {
@@ -407,20 +414,24 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           retryable: false,
         })
       }
-      if (side === 'server') {
-        const version = await services.versions.install({
-          type: 'server',
-          runtime: instance.runtime ?? {},
-          path: instanceId,
-        })
-        return { version, side }
+      const installed =
+        side === 'server'
+          ? {
+              version: await services.versions.install({
+                type: 'server',
+                runtime: instance.runtime ?? {},
+                path: instanceId,
+              }),
+            }
+          : await services.versions.installInstance({
+              type: 'instance',
+              instancePath: instanceId,
+              runtime: instance.runtime ?? {},
+              selectedVersion: instance.version,
+            })
+      if (installed.version && services.instances.editInstance) {
+        await services.instances.editInstance({ instancePath: instanceId, version: installed.version })
       }
-      const installed = await services.versions.installInstance({
-        type: 'instance',
-        instancePath: instanceId,
-        runtime: instance.runtime ?? {},
-        selectedVersion: instance.version,
-      })
       return { version: installed.version, side }
     },
     async launch(instanceId, signal, options) {
@@ -482,13 +493,30 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           retryable: false,
         })
       }
+      startedAt.set(pid, Date.now())
       return { pid }
     },
     async listProcesses(instanceId) {
       const processes = await services.processes.getGameProcesses()
-      return processes
-        .filter((process) => process.options.gameDirectory === instanceId)
-        .map((process) => ({ pid: process.pid, side: process.side, ready: process.ready }))
+      const owned = processes.filter((process) => process.options.gameDirectory === instanceId)
+      return Promise.all(
+        owned.map(async (process) => {
+          const logFile = join(
+            instanceId,
+            ...(process.side === 'server' ? ['server', 'logs', 'latest.log'] : ['logs', 'latest.log']),
+          )
+          const info = await stat(logFile).catch(() => undefined)
+          const began = startedAt.get(process.pid)
+          const logUpdated = !!info && info.size > 0 && began !== undefined && info.mtimeMs >= began - 1000
+          return {
+            pid: process.pid,
+            side: process.side,
+            ready: process.ready,
+            phase: process.ready ? ('window-ready' as const) : ('running' as const),
+            logUpdated,
+          }
+        }),
+      )
     },
     async stopProcess(instanceId, pid, force) {
       const processes = await services.processes.getGameProcesses()

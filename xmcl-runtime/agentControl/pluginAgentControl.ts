@@ -2,7 +2,7 @@ import { chmod, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
-import { VersionInstallService } from '~/install'
+import { VersionInstallService, VersionMetadataService } from '~/install'
 import { InstanceLogService, InstanceModsService, InstanceService } from '~/instance'
 import { UserService } from '~/user'
 import { InstanceInstallService } from '~/instanceIO'
@@ -43,6 +43,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const install = await app.registry.getOrCreate(InstanceInstallService)
       const modpack = await app.registry.getOrCreate(ModpackService)
       const versions = await app.registry.getOrCreate(VersionInstallService)
+      const metadata = await app.registry.getOrCreate(VersionMetadataService)
       const processes = await app.registry.getOrCreate(LaunchService)
       const logs = await app.registry.getOrCreate(InstanceLogService)
       const commands = await app.registry.get(kCommandHost)
@@ -61,6 +62,23 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         install,
         modpack,
         versions,
+        loaders: {
+          async fabric() {
+            const result = await metadata.getFabricVersions()
+            return result.loaderVersions.map((version) => ({ version: version.version, stable: version.stable }))
+          },
+          async quilt() {
+            const result = await metadata.getQuiltVersions()
+            return result.loaderVersions.map((version) => ({ version: version.version, stable: version.stable }))
+          },
+          async forge(minecraft) {
+            const result = await metadata.getForgeVersions(minecraft)
+            return result.map((version) => ({ version: version.version, type: version.type }))
+          },
+          async neoForged(minecraft) {
+            return metadata.getNeoForgedVersions(minecraft)
+          },
+        },
         processes,
         logs,
         commands,

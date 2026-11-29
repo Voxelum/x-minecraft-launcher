@@ -225,7 +225,11 @@ class FixturePort implements LauncherPort {
   }
 
   async listProcesses(instanceId: InstanceId) {
-    return this.processes.get(instanceId) ?? []
+    return (this.processes.get(instanceId) ?? []).map((process) => ({
+      ...process,
+      phase: process.ready ? ('window-ready' as const) : ('running' as const),
+      logUpdated: false,
+    }))
   }
 
   async stopProcess(instanceId: InstanceId, pid: number) {
@@ -334,7 +338,8 @@ describe('MCP agent control loop', () => {
       additionalProperties?: unknown
     }
     expect(create.properties?.minecraft?.description).toMatch(/1\.20\.1/)
-    expect(create.properties?.fabricLoader?.description).toMatch(/0\.16\.14|latest/)
+    expect(create.properties?.fabricLoader?.description).toMatch(/0\.16\.14/)
+    expect(create.properties?.fabricLoader?.description).toMatch(/latest/)
     expect(create.additionalProperties).toBe(false)
     const write = byName.get('vfs_write') as { properties?: Record<string, { description?: string }> }
     expect(write.properties?.kind?.description).toMatch(/content/)
@@ -498,7 +503,9 @@ describe('MCP agent control loop', () => {
     expect(running.state).toBe('succeeded')
     expect(running.result.pid).toBe(4242)
     const processes = await tool(token, session, 'processes_list', { instanceId })
-    expect(processes.data.processes).toEqual([{ pid: 4242, side: 'client', ready: true }])
+    expect(processes.data.processes).toEqual([
+      { pid: 4242, side: 'client', ready: true, phase: 'window-ready', logUpdated: false },
+    ])
     const stopped = await tool(token, session, 'process_stop', { instanceId, pid: 4242 })
     expect(stopped.data.stopped).toBe(4242)
     expect((await tool(token, session, 'processes_list', { instanceId })).data.processes).toEqual(

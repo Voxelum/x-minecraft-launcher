@@ -313,7 +313,8 @@ export async function listVirtualDirectory(
     path: string
     total: number
     offset: number
-    entries: Array<{ name: string; type: 'file' | 'directory' | 'symlink' }>
+    omittedOutsideGrant: boolean
+    entries: Array<{ name: string; type: 'file' | 'directory' | 'symlink'; readable: true }>
   }>
 > {
   const relative = ctx.virtualPath ?? ''
@@ -341,6 +342,7 @@ export async function listVirtualDirectory(
   const visible = entries
     .filter((entry) => !(FORBIDDEN_INSTANCE_SEGMENTS as readonly string[]).includes(entry.name))
     .filter((entry) => entry.name !== '.agent-control')
+    .filter((entry) => !relative && ctx.writableRoots.some((root) => root === entry.name) ? true : !!relative)
     .map((entry) => ({
       name: entry.name,
       type: entry.isSymbolicLink()
@@ -348,12 +350,14 @@ export async function listVirtualDirectory(
         : entry.isDirectory()
           ? ('directory' as const)
           : ('file' as const),
+      readable: true as const,
     }))
   const start = Math.max(0, offset)
   return success({
     path: relative || '.',
     total: visible.length,
     offset: start,
+    omittedOutsideGrant: !relative,
     entries: visible.slice(start, start + Math.max(1, Math.min(limit, 200))),
   })
 }
