@@ -2108,7 +2108,7 @@ setting:
   agentControlEndpointOff: Not listening
   agentControlPairing: Pairing
   agentControlPairingWaiting: A one-time code is waiting at {path}. It is not shown here.
-  agentControlPairingIdle: 'Code file: {path}. Session: {session}.'
+  agentControlPairingIdle: 'No unused pairing code is waiting. Session: {session}. A new code is written to {path} after revoke.'
   agentControlRevoke: Revoke session
   agentControlAllowNewInstances: Allow new instances
   agentControlAllowNewInstancesDescription: A paired agent may create instances and have them added to this grant.

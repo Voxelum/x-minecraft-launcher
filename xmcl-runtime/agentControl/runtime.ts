@@ -84,7 +84,10 @@ export function createAgentControlRuntime(options: {
     endpoint = await startAgentControlHttp(control, {
       host: config.host,
       port: config.port,
-      onSession: persist,
+      onSession: async (snapshot) => {
+        await persist(snapshot)
+        if (snapshot) await rm(codePath, { force: true })
+      },
     })
     requested = { host: config.host, port: config.port }
     await writeFile(endpointPath, endpoint.url, { mode: 0o600 })

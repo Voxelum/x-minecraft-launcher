@@ -34,7 +34,7 @@ Streamable HTTP:
 
 ## Pairing
 
-On first launch a single-use code is written to `<appData>/agent-control/pairing-code` with mode `0600`. The human, not the agent, reads it and exchanges it once:
+On first launch a single-use code is written to `<appData>/agent-control/pairing-code` with mode `0600`. The human, not the agent, reads it and exchanges it once. A successful pair deletes that file. Revoking the session writes a new code:
 
 ```http
 POST /pair
