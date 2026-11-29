@@ -72,6 +72,8 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
           this.error(e)
         })
 
+        // Settings startup migrates legacy global launch options before the cache is loaded.
+        await this.app.registry.get(kSettings)
         const javaJsonPath = this.getAppDataPath('java.json')
         let raw: unknown
         try {

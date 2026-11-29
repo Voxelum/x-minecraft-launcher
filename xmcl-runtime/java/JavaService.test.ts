@@ -110,7 +110,7 @@ describe('JavaService journal persistence', () => {
     vi.mocked(readJson).mockResolvedValueOnce({ unexpected: [] })
     vi.mocked(ensureClass).mockResolvedValue(undefined)
     const state = Object.assign(new JavaState(), { subscribeAll: vi.fn() })
-    const app = { appDataPath: '/corrupt', registryDisposer: vi.fn() }
+    const app = { appDataPath: '/corrupt', registry: { get: vi.fn().mockResolvedValue(undefined) }, registryDisposer: vi.fn() }
     const service = new JavaService(app as never, { registerStatic: () => state } as never, (() => '/jre') as never)
 
     await expect(service.initialize()).rejects.toThrow('Invalid Java cache')
@@ -121,7 +121,7 @@ describe('JavaService journal persistence', () => {
     vi.mocked(readJson).mockRejectedValueOnce(new Error('permission denied'))
     vi.mocked(ensureClass).mockResolvedValue(undefined)
     const state = Object.assign(new JavaState(), { subscribeAll: vi.fn() })
-    const app = { appDataPath: '/unreadable', registryDisposer: vi.fn() }
+    const app = { appDataPath: '/unreadable', registry: { get: vi.fn().mockResolvedValue(undefined) }, registryDisposer: vi.fn() }
     const service = new JavaService(app as never, { registerStatic: () => state } as never, (() => '/jre') as never)
 
     await expect(service.initialize()).rejects.toThrow('permission denied')
@@ -154,7 +154,7 @@ describe('JavaService journal persistence', () => {
       const state = Object.assign(new JavaState(), { subscribeAll: vi.fn((listener: () => void) => { notify = listener }) })
       const update = state.javaUpdate.bind(state)
       state.javaUpdate = (java) => { update(java); notify() }
-      const app = { appDataPath: directory, registryDisposer: vi.fn(), platform: { os: 'linux' } }
+      const app = { appDataPath: directory, registry: { get: vi.fn().mockResolvedValue(undefined) }, registryDisposer: vi.fn(), platform: { os: 'linux' } }
       const service = new JavaService(app as never, { registerStatic: () => state } as never, (() => root) as never)
       vi.spyOn(service, 'refreshLocalJava').mockResolvedValue(undefined)
 
@@ -181,7 +181,7 @@ describe('JavaService journal persistence', () => {
       vi.mocked(readJson).mockResolvedValue({ all: [] })
       vi.mocked(ensureClass).mockResolvedValue(undefined)
       const state = Object.assign(new JavaState(), { subscribeAll: vi.fn((_notify: () => void) => {}) })
-      const app = { appDataPath: directory, registryDisposer: vi.fn() }
+      const app = { appDataPath: directory, registry: { get: vi.fn().mockResolvedValue(undefined) }, registryDisposer: vi.fn() }
       const store = { registerStatic: () => state }
       const service = new JavaService(app as never, store as never, (() => join(directory, 'jre')) as never)
       vi.spyOn(service, 'refreshLocalJava').mockResolvedValue(undefined)

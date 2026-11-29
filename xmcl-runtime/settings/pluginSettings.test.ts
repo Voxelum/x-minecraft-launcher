@@ -2,6 +2,9 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 import { AppManifest, SettingSchema, Settings, SharedState } from '@xmcl/runtime-api'
 import { join } from 'path'
 import * as fsExtra from 'fs-extra'
+import { writeFile as writeFileAtomically } from 'atomically'
+
+vi.mock('atomically', () => ({ writeFile: vi.fn() }))
 
 vi.mock('~/infra/recoverRestore', () => ({ recoverRestore: vi.fn().mockResolvedValue(undefined) }))
 
@@ -71,6 +74,53 @@ describe('pluginSettings', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+  })
+
+  test('migrates only to the previously selected Java and preserves explicit profile values', async () => {
+    const other = { path: '/java/17', version: '17', majorVersion: 17 }
+    const selected = { path: '/java/21', version: '21', majorVersion: 21, prependCommand: '' }
+    vi.mocked(fsExtra.readJson)
+      .mockResolvedValueOnce({ globalJava: selected.path, globalVmOptions: ['-Dexample=a b'], globalPrependCommand: 'legacy' })
+      .mockResolvedValueOnce({ all: [other, selected] })
+    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+
+    const { pluginSettings } = await import('./pluginSettings')
+    await pluginSettings(mockApp, mockManifest)
+    expect(writeFileAtomically).toHaveBeenCalledWith(join(mockApp.appDataPath, 'java.json'), expect.any(String))
+    const written = vi.mocked(writeFileAtomically).mock.calls[0][1] as string
+    expect(JSON.parse(written)).toEqual({ all: [other, { ...selected, vmOptions: ['-Dexample=a b'] }] })
+    await registeredDisposer!()
+    const saved = vi.mocked(fsExtra.writeJson).mock.calls[0][1]
+    expect(saved).not.toHaveProperty('globalVmOptions')
+    expect(saved).not.toHaveProperty('globalPrependCommand')
+  })
+
+  test('does not touch the Java cache when the legacy fields are already gone', async () => {
+    vi.mocked(fsExtra.readJson).mockResolvedValue({ globalJava: '/java/21' })
+    const { pluginSettings } = await import('./pluginSettings')
+    await pluginSettings(mockApp, mockManifest)
+    expect(fsExtra.readJson).toHaveBeenCalledTimes(1)
+    expect(writeFileAtomically).not.toHaveBeenCalled()
+    expect(fsExtra.writeJson).not.toHaveBeenCalled()
+  })
+
+  test('retains the original target and arguments if the Java profile is missing', async () => {
+    vi.mocked(fsExtra.readJson)
+      .mockResolvedValueOnce({ globalJava: '/java/old', globalVmOptions: ['-Dold=true'] })
+      .mockResolvedValueOnce({ all: [] })
+    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+
+    const { pluginSettings } = await import('./pluginSettings')
+    await pluginSettings(mockApp, mockManifest)
+    expect(writeFileAtomically).not.toHaveBeenCalled()
+    mockState.globalJavaSet('/java/new')
+    subscribeCallback!()
+    await registeredDisposer!()
+    expect(vi.mocked(fsExtra.writeJson).mock.calls[0][1]).toMatchObject({
+      globalJava: '/java/new',
+      legacyJavaMigrationPath: '/java/old',
+      globalVmOptions: ['-Dold=true'],
+    })
   })
 
   test('maintenance rejects direct persistent config and retains saver errors for explicit drain', async () => {
