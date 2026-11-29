@@ -7,14 +7,77 @@ export interface LauncherProcess {
   ready: boolean
 }
 
+export interface InstanceSummary {
+  id: InstanceId
+  name: string
+  minecraft: string
+  fabricLoader: string
+  forge: string
+  quiltLoader: string
+  neoForged: string
+  version: string
+}
+
+export interface AccountSummary {
+  id: string
+  username: string
+  authority: string
+  profileId: string
+  profileName: string
+  /** True for the account launch uses when user is omitted. */
+  launchWillUse: boolean
+}
+
+export interface ModrinthVersionChoice {
+  versionId: string
+  versionNumber: string
+  gameVersions: string[]
+  loaders: string[]
+  /** Pass this to install_plan, install_stage, and the other install tools. */
+  ref: string
+}
+
 export interface LauncherPort {
-  listInstances(): Promise<Array<{ id: InstanceId; name: string }>>
+  listInstances(): Promise<InstanceSummary[]>
   instanceRoot(id: InstanceId): string | undefined
   createInstance(input: {
     name: string
     minecraft?: string
     fabricLoader?: string
-  }): Promise<{ id: InstanceId; name: string }>
+    forge?: string
+    quiltLoader?: string
+    neoForged?: string
+  }): Promise<InstanceSummary>
+  deleteInstance(id: InstanceId, deleteFiles: boolean): Promise<void>
+  listAccounts(): Promise<AccountSummary[]>
+  searchModrinth(input: {
+    query: string
+    instanceId?: InstanceId
+    limit?: number
+    signal?: AbortSignal
+  }): Promise<{
+    query: string
+    context: { minecraft: string; loaders: string[] }
+    total: number
+    hits: Array<{
+      projectId: string
+      slug: string
+      title: string
+      description: string
+      projectType: string
+      best: ModrinthVersionChoice | null
+    }>
+  }>
+  listModrinthVersions(input: {
+    project: string
+    instanceId?: InstanceId
+    limit?: number
+    signal?: AbortSignal
+  }): Promise<{
+    project: string
+    context: { minecraft: string; loaders: string[] }
+    versions: ModrinthVersionChoice[]
+  }>
   planMarket(input: {
     instanceId: InstanceId
     ref: string

@@ -1,8 +1,9 @@
 import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import { asInstanceId } from '@xmcl/runtime-api'
+import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
-import type { LauncherPort } from './port'
+import type { InstanceSummary, LauncherPort, ModrinthVersionChoice } from './port'
 
 export interface XmclControlServices {
   instances: {
@@ -10,7 +11,33 @@ export interface XmclControlServices {
       instances: Array<{ path: string; name: string; runtime?: object; version?: string }>
       all: Record<string, { runtime?: object; version?: string }>
     }>
-    createInstance(options: { name: string; runtime?: { minecraft?: string } }): Promise<string>
+    createInstance(options: { name: string; runtime?: Record<string, string> }): Promise<string>
+    deleteInstance?(path: string, deleteData?: boolean): Promise<void>
+  }
+  users?: {
+    getUserState(): Promise<{
+      users: Record<
+        string,
+        {
+          id: string
+          username: string
+          authority: string
+          selectedProfile?: string
+          profiles?: Record<string, { name?: string }>
+        }
+      >
+    }>
+  }
+  catalog?: {
+    searchProjects(
+      options: { query?: string; limit?: number; facets?: string },
+      signal?: AbortSignal,
+    ): Promise<SearchResult>
+    getProjectVersions(
+      projectId: string,
+      query?: { loaders?: string[]; gameVersions?: string[] },
+      signal?: AbortSignal,
+    ): Promise<ProjectVersion[]>
   }
   install: {
     stageInstanceFiles(options: {
@@ -111,6 +138,57 @@ function accountRequired(error: unknown) {
   )
 }
 
+function runtimeFields(instance: { runtime?: object; version?: string } | undefined): Omit<
+  InstanceSummary,
+  'id' | 'name'
+> {
+  const runtime = (instance?.runtime ?? {}) as Record<string, unknown>
+  const text = (key: string) => (typeof runtime[key] === 'string' ? (runtime[key] as string) : '')
+  return {
+    minecraft: text('minecraft'),
+    fabricLoader: text('fabricLoader'),
+    forge: text('forge'),
+    quiltLoader: text('quiltLoader'),
+    neoForged: text('neoForged'),
+    version: typeof instance?.version === 'string' ? instance.version : '',
+  }
+}
+
+function instanceContext(fields: Omit<InstanceSummary, 'id' | 'name'>) {
+  return {
+    minecraft: fields.minecraft,
+    loaders: [fields.fabricLoader && 'fabric', fields.forge && 'forge', fields.quiltLoader && 'quilt', fields.neoForged && 'neoforge'].filter(
+      (loader): loader is string => Boolean(loader),
+    ),
+  }
+}
+
+function versionChoice(version: ProjectVersion): ModrinthVersionChoice {
+  return {
+    versionId: version.id,
+    versionNumber: version.version_number,
+    gameVersions: version.game_versions,
+    loaders: version.loaders,
+    ref: `modrinth:${version.project_id}@${version.id}`,
+  }
+}
+
+async function marketContext(services: XmclControlServices, instanceId?: string) {
+  if (!instanceId) return { minecraft: '', loaders: [] as string[] }
+  const state = await services.instances.getSharedInstancesState()
+  return instanceContext(runtimeFields(state.all[instanceId]))
+}
+
+function catalogFailure(error: unknown): never {
+  const status =
+    error && typeof error === 'object' && 'status' in error ? ` status ${String((error as { status: unknown }).status)}` : ''
+  const message = error instanceof Error ? error.message : String(error)
+  throw Object.assign(new Error(`Modrinth catalog request failed.${status} ${message.slice(0, 300)}`), {
+    code: 'unavailable',
+    retryable: true,
+  })
+}
+
 /**
  * Adapt existing launcher services onto the agent-control port.
  * Launch goes through the allowlisted `instance.launch` command so account
@@ -120,23 +198,124 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
   return {
     async listInstances() {
       const state = await services.instances.getSharedInstancesState()
-      return state.instances.map((instance) => ({
-        id: asInstanceId(instance.path),
-        name: instance.name,
-      }))
+      return state.instances.map((instance) => {
+        const full = state.all[instance.path] ?? instance
+        return {
+          id: asInstanceId(instance.path),
+          name: instance.name,
+          ...runtimeFields(full),
+        }
+      })
     },
     instanceRoot(id) {
       return id
     },
     async createInstance(input) {
-      const runtime = input.minecraft
-        ? { minecraft: input.minecraft, ...(input.fabricLoader ? { fabricLoader: input.fabricLoader } : {}) }
-        : undefined
+      const runtime: Record<string, string> = {}
+      if (input.minecraft) runtime.minecraft = input.minecraft
+      if (input.fabricLoader) runtime.fabricLoader = input.fabricLoader
+      if (input.forge) runtime.forge = input.forge
+      if (input.quiltLoader) runtime.quiltLoader = input.quiltLoader
+      if (input.neoForged) runtime.neoForged = input.neoForged
       const path = await services.instances.createInstance({
         name: input.name,
-        runtime,
+        runtime: Object.keys(runtime).length > 0 ? runtime : undefined,
       })
-      return { id: asInstanceId(path), name: input.name }
+      return {
+        id: asInstanceId(path),
+        name: input.name,
+        ...runtimeFields({ runtime, version: '' }),
+      }
+    },
+    async deleteInstance(id, deleteFiles) {
+      if (!services.instances.deleteInstance) {
+        throw Object.assign(new Error('Instance delete is not available in this process'), {
+          code: 'unavailable',
+          retryable: false,
+        })
+      }
+      await services.instances.deleteInstance(id, deleteFiles)
+    },
+    async listAccounts() {
+      const state = await services.users?.getUserState()
+      const users = Object.values(state?.users ?? {})
+      return users.map((user, index) => ({
+        id: user.id,
+        username: user.username,
+        authority: user.authority,
+        profileId: user.selectedProfile ?? '',
+        profileName: user.profiles?.[user.selectedProfile ?? '']?.name ?? '',
+        launchWillUse: index === 0,
+      }))
+    },
+    async searchModrinth(input) {
+      if (!services.catalog) catalogFailure(new Error('Modrinth catalog is not configured in this process'))
+      const context = await marketContext(services, input.instanceId)
+      const facets = [['project_type:mod']]
+      if (context.minecraft) facets.push([`versions:${context.minecraft}`])
+      for (const loader of context.loaders) facets.push([`categories:${loader}`])
+      let result: SearchResult
+      try {
+        result = await services.catalog.searchProjects(
+          {
+            query: input.query,
+            limit: input.limit ?? 5,
+            facets: JSON.stringify(facets),
+          },
+          input.signal,
+        )
+      } catch (error) {
+        catalogFailure(error)
+      }
+      const hits = []
+      for (const hit of result.hits) {
+        let best: ModrinthVersionChoice | null = null
+        try {
+          const versions = await services.catalog.getProjectVersions(
+            hit.project_id,
+            {
+              loaders: context.loaders.length > 0 ? context.loaders : undefined,
+              gameVersions: context.minecraft ? [context.minecraft] : undefined,
+            },
+            input.signal,
+          )
+          const first = versions[0]
+          if (first) best = versionChoice(first)
+        } catch (error) {
+          catalogFailure(error)
+        }
+        hits.push({
+          projectId: hit.project_id,
+          slug: hit.slug,
+          title: hit.title,
+          description: hit.description.slice(0, 240),
+          projectType: hit.project_type,
+          best,
+        })
+      }
+      return { query: input.query, context, total: result.total_hits, hits }
+    },
+    async listModrinthVersions(input) {
+      if (!services.catalog) catalogFailure(new Error('Modrinth catalog is not configured in this process'))
+      const context = await marketContext(services, input.instanceId)
+      let versions: ProjectVersion[]
+      try {
+        versions = await services.catalog.getProjectVersions(
+          input.project,
+          {
+            loaders: input.instanceId && context.loaders.length > 0 ? context.loaders : undefined,
+            gameVersions: input.instanceId && context.minecraft ? [context.minecraft] : undefined,
+          },
+          input.signal,
+        )
+      } catch (error) {
+        catalogFailure(error)
+      }
+      return {
+        project: input.project,
+        context,
+        versions: versions.slice(0, input.limit ?? 5).map(versionChoice),
+      }
     },
     async planMarket(input) {
       if (!services.dependencies) return uninspectedPlan(input.ref)
@@ -265,6 +444,35 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
             retryable: false,
             hint: 'Log in with the launcher user.login command. Offline accounts use authority x://dev, or the CLI alias offline, plus a username. Pass that account id as launch.user. This interface does not create accounts or return tokens.',
           })
+        }
+        if (error instanceof Error && error.name === 'UserNotFoundError') {
+          const ref = (error as { ref?: string }).ref ?? options?.user ?? ''
+          const offline = ref === 'offline'
+          throw Object.assign(
+            new Error(
+              offline
+                ? 'No account has id "offline". That word is the authority alias for x://dev, not an account id. Call accounts_list and pass the id (an offline account id is OFFLINE), or omit user to launch the account marked launchWillUse.'
+                : `No account matches "${ref}". Call accounts_list and pass one of the returned ids as user, or omit user to launch the account marked launchWillUse.`,
+            ),
+            {
+              code: 'not_found',
+              retryable: false,
+              hint: 'Call accounts_list. Pass accounts[].id as launch.user, or omit user.',
+            },
+          )
+        }
+        const message = error instanceof Error ? error.message : String(error)
+        if (/changed while preparing launch/i.test(message)) {
+          throw Object.assign(
+            new Error(
+              `${message} Wait for the earlier launch task to finish via task_status, then call processes_list. Launch again only when that list is empty.`,
+            ),
+            {
+              code: 'conflict',
+              retryable: true,
+              hint: 'Poll the first launch taskId. If processes_list is empty, call launch once more. Do not start a second launch while the first is still preparing.',
+            },
+          )
         }
         throw error
       }

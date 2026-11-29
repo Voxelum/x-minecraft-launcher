@@ -4,6 +4,7 @@ import { LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
 import { VersionInstallService } from '~/install'
 import { InstanceLogService, InstanceModsService, InstanceService } from '~/instance'
+import { UserService } from '~/user'
 import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService } from '~/launch'
 import { ModpackService } from '~/modpack'
@@ -38,6 +39,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       await mkdir(directory, { recursive: true, mode: 0o700 })
       logger.log('Agent control is waiting for the game data path and launcher services')
       const instances = await app.registry.getOrCreate(InstanceService)
+      const users = await app.registry.getOrCreate(UserService)
       const install = await app.registry.getOrCreate(InstanceInstallService)
       const modpack = await app.registry.getOrCreate(ModpackService)
       const versions = await app.registry.getOrCreate(VersionInstallService)
@@ -49,6 +51,13 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const mods = await app.registry.getOrCreate(InstanceModsService)
       const port = createServiceLauncherPort({
         instances,
+        users: {
+          getUserState: () => users.getUserState(),
+        },
+        catalog: {
+          searchProjects: (options, signal) => modrinth.searchProjects(options, signal),
+          getProjectVersions: (project, query, signal) => modrinth.getProjectVersions(project, query ?? {}, signal),
+        },
         install,
         modpack,
         versions,

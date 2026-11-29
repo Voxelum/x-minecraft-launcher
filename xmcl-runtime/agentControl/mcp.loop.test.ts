@@ -23,14 +23,30 @@ class FixturePort implements LauncherPort {
   constructor(readonly directory: string) {}
 
   async listInstances() {
-    return [...this.instances].map(([id, name]) => ({ id: asInstanceId(id), name }))
+    return [...this.instances].map(([id, name]) => ({
+      id: asInstanceId(id),
+      name,
+      minecraft: '',
+      fabricLoader: '',
+      forge: '',
+      quiltLoader: '',
+      neoForged: '',
+      version: '',
+    }))
   }
 
   instanceRoot(id: InstanceId) {
     return this.instances.has(id) ? id : undefined
   }
 
-  async createInstance(input: { name: string }) {
+  async createInstance(input: {
+    name: string
+    minecraft?: string
+    fabricLoader?: string
+    forge?: string
+    quiltLoader?: string
+    neoForged?: string
+  }) {
     const path = await mkdtemp(join(this.directory, 'instance-'))
     for (const folder of [
       'config',
@@ -43,7 +59,77 @@ class FixturePort implements LauncherPort {
       await mkdir(join(path, folder), { recursive: true })
     }
     this.instances.set(path, input.name)
-    return { id: asInstanceId(path), name: input.name }
+    return {
+      id: asInstanceId(path),
+      name: input.name,
+      minecraft: input.minecraft ?? '',
+      fabricLoader: input.fabricLoader ?? '',
+      forge: input.forge ?? '',
+      quiltLoader: input.quiltLoader ?? '',
+      neoForged: input.neoForged ?? '',
+      version: '',
+    }
+  }
+
+  async deleteInstance(id: InstanceId, _deleteFiles = true) {
+    this.instances.delete(id)
+    await rm(id, { recursive: true, force: true })
+  }
+
+  async listAccounts() {
+    return [
+      {
+        id: 'OFFLINE',
+        username: 'XmclIsolated',
+        authority: 'x://dev',
+        profileId: 'profile',
+        profileName: 'XmclIsolated',
+        launchWillUse: true,
+      },
+    ]
+  }
+
+  async searchModrinth(input: { query: string }) {
+    const hit = input.query.toLowerCase().includes('kubejs')
+    return {
+      query: input.query,
+      context: { minecraft: '1.20.1', loaders: ['fabric'] },
+      total: hit ? 1 : 0,
+      hits: hit
+        ? [
+            {
+              projectId: 'umyGl7zF',
+              slug: 'kubejs',
+              title: 'KubeJS',
+              description: 'fixture',
+              projectType: 'mod',
+              best: {
+                versionId: 'Pu0Ygbq6',
+                versionNumber: '2001.6.5-build.26+fabric',
+                gameVersions: ['1.20.1'],
+                loaders: ['fabric'],
+                ref: 'modrinth:umyGl7zF@Pu0Ygbq6',
+              },
+            },
+          ]
+        : [],
+    }
+  }
+
+  async listModrinthVersions(input: { project: string }) {
+    return {
+      project: input.project,
+      context: { minecraft: '1.20.1', loaders: ['fabric'] },
+      versions: [
+        {
+          versionId: 'Pu0Ygbq6',
+          versionNumber: '2001.6.5-build.26+fabric',
+          gameVersions: ['1.20.1'],
+          loaders: ['fabric'],
+          ref: `modrinth:${input.project}@Pu0Ygbq6`,
+        },
+      ],
+    }
   }
 
   planMarket() {
@@ -206,6 +292,15 @@ async function tool(
   const content = Array.isArray(result.content) ? result.content : []
   const text =
     content.find((item: { type?: string; text?: string }) => item.type === 'text')?.text ?? ''
+  if (!text.trim().startsWith('{')) {
+    return {
+      isError: true,
+      text,
+      data: undefined,
+      error: { code: 'validation', message: text },
+      raw: text,
+    }
+  }
   const structured = (result.structuredContent ?? JSON.parse(text)) as {
     ok: boolean
     data?: any
@@ -230,6 +325,98 @@ async function poll(token: string, session: string, taskId: string) {
 }
 
 describe('MCP agent control loop', () => {
+  test('tools/list schemas name the real fields and invalid input names the mistake', async () => {
+    const { token, session } = await boot()
+    const listed = await client!.listTools()
+    const byName = new Map(listed.tools.map((entry) => [entry.name, entry.inputSchema]))
+    const create = byName.get('instances_create') as {
+      properties?: Record<string, { description?: string }>
+      additionalProperties?: unknown
+    }
+    expect(create.properties?.minecraft?.description).toMatch(/1\.20\.1/)
+    expect(create.properties?.fabricLoader?.description).toMatch(/0\.16\.14|latest/)
+    expect(create.additionalProperties).toBe(false)
+    const write = byName.get('vfs_write') as { properties?: Record<string, { description?: string }> }
+    expect(write.properties?.kind?.description).toMatch(/content/)
+    expect(write.properties?.expectedHash?.description).toMatch(/null/)
+    expect(write.properties?.replacements?.description).toMatch(/match/)
+    const plan = byName.get('install_plan') as { properties?: Record<string, { description?: string }> }
+    expect(plan.properties?.ref?.description).toMatch(/modrinth_search/)
+    expect(byName.get('modrinth_search')).toMatchObject({
+      properties: { query: expect.any(Object) },
+    })
+    expect(byName.get('accounts_list')).toMatchObject({ type: 'object', additionalProperties: false })
+    for (const tool of listed.tools) {
+      const schema = tool.inputSchema as { type?: string; properties?: object; additionalProperties?: unknown }
+      expect(schema.type).toBe('object')
+      expect(schema.additionalProperties).not.toEqual({})
+      if (!['capabilities', 'instances_list', 'accounts_list', 'session_revoke'].includes(tool.name)) {
+        expect(Object.keys(schema.properties ?? {}).length).toBeGreaterThan(0)
+      }
+    }
+
+    const guessed = await tool(token, session, 'instances_create', {
+      name: 'Guess',
+      version: '1.20.1',
+      loader: 'fabric',
+    })
+    expect(guessed.error.code).toBe('validation')
+    expect(guessed.error.message).toMatch(/unrecognized field "version"/)
+    expect(guessed.error.message).toMatch(/minecraft/)
+    expect(guessed.error.message).toMatch(/unrecognized field "loader"/)
+    expect(guessed.error.message).toMatch(/fabricLoader/)
+    const wrongType = await tool(token, session, 'instances_create', {
+      name: 'Guess',
+      fabricLoader: true,
+    })
+    expect(wrongType.error.message).toMatch(/fabricLoader/)
+    expect(wrongType.error.message).toMatch(/expected string, received boolean/)
+    expect(wrongType.error.message).not.toMatch(/name is required/)
+
+    const created = await tool(token, session, 'instances_create', {
+      name: 'Schema',
+      minecraft: '1.20.1',
+      fabricLoader: '0.16.14',
+    })
+    const instanceId = created.data.id as string
+    const badSide = await tool(token, session, 'runtime_install', { instanceId, side: 'both' })
+    expect(badSide.error.message).toMatch(/side/)
+    expect(badSide.error.message).not.toMatch(/instanceId: Invalid input: expected string, received undefined/)
+    const processes = await tool(token, session, 'processes_list', {})
+    expect(processes.error.message).toMatch(/instanceId/)
+    const log = await tool(token, session, 'logs_read', { instanceId, path: 'latest.log' })
+    expect(log.error.message).toMatch(/unrecognized field "path"/)
+    expect(log.error.message).toMatch(/Use "name"/)
+    const writeMiss = await tool(token, session, 'vfs_write', {
+      instanceId,
+      path: 'kubejs/startup_scripts/marker.js',
+      content: 'console.info("USABILITY_MARKER_ONE")\n',
+    })
+    expect(writeMiss.error.message).toMatch(/kind/)
+    expect(writeMiss.error.message).toMatch(/expectedHash/)
+    await rm(join(instanceId, 'kubejs'), { recursive: true, force: true })
+    const wrote = await tool(token, session, 'vfs_write', {
+      kind: 'content',
+      instanceId,
+      path: 'kubejs/startup_scripts/marker.js',
+      expectedHash: null,
+      content: 'console.info("USABILITY_MARKER_ONE")\n',
+    })
+    expect(wrote.isError, wrote.raw).toBe(false)
+    expect(await readFile(join(instanceId, 'kubejs/startup_scripts/marker.js'), 'utf8')).toContain(
+      'USABILITY_MARKER_ONE',
+    )
+    const found = await tool(token, session, 'modrinth_search', { query: 'kubejs', instanceId })
+    expect(found.data.hits[0].best.ref).toBe('modrinth:umyGl7zF@Pu0Ygbq6')
+    const accounts = await tool(token, session, 'accounts_list', {})
+    expect(accounts.data.launchWillUse).toBe('OFFLINE')
+    expect(accounts.raw).not.toMatch(/accessToken|password/)
+    const removed = await tool(token, session, 'instances_delete', { instanceId })
+    expect(removed.data.deleted).toBe(instanceId)
+    const remaining = await tool(token, session, 'instances_list', {})
+    expect(remaining.data.instances).toEqual([])
+  })
+
   test('a client using only MCP tools customizes files and controls the instance', async () => {
     const { port, token, session } = await boot()
     const listed = await client!.listTools()

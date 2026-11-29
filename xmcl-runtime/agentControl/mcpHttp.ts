@@ -4,7 +4,6 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js'
-import { z } from 'zod'
 import { agentError, failure } from '@xmcl/runtime-api'
 import { agentCommands } from './registry'
 import type { AgentControlHost } from './session'
@@ -39,7 +38,7 @@ export function createAgentMcpServer(host: AgentControlHost, token?: string) {
       command.name,
       {
         description: command.description,
-        inputSchema: z.object({}).passthrough(),
+        inputSchema: command.inputSchema,
       },
       async (args) => {
         const result = await host.call(command.name, args, requestAuth.getStore()?.token ?? token)

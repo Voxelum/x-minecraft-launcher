@@ -165,6 +165,10 @@ export class AgentControlHost {
         if (this.phase.status !== 'paired') return
         if (!this.phase.grant.instanceIds.includes(id)) this.phase.grant.instanceIds.push(id)
       },
+      forgetInstance: (id: InstanceId) => {
+        if (this.phase.status !== 'paired') return
+        this.phase.grant.instanceIds = this.phase.grant.instanceIds.filter((known) => known !== id)
+      },
     }
   }
 }
