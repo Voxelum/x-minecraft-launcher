@@ -63,7 +63,8 @@ async function syncTree(path: string, managedLinks?: ManagedRestoreLinks, root =
     for (const name of await readdir(path)) await syncTree(join(path, name), managedLinks, root)
     await syncRestoreDirectory(path)
   } else {
-    const handle = await open(path, 'r')
+    // FlushFileBuffers on Windows requires a writable handle.
+    const handle = await open(path, process.platform === 'win32' ? 'r+' : 'r')
     try { await handle.sync() } finally { await handle.close() }
   }
 }
