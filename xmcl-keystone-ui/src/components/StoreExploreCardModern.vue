@@ -12,15 +12,15 @@
   >
     <!-- Image Area -->
     <div class="explore-card__media aspect-[16/9] relative overflow-hidden">
-      <transition name="fade-transition" mode="out-in">
+      <Transition name="fade">
         <img
           :key="imgSrc"
           :src="imgSrc"
-          @error="onImageError"
           class="explore-card__img w-full h-full object-cover"
           loading="lazy"
+          @error="onImageError"
         />
-      </transition>
+      </Transition>
 
       <!-- Gradient overlay -->
       <div class="explore-card__gradient absolute inset-0 pointer-events-none" />
@@ -209,8 +209,19 @@ export interface ExploreProjectModern {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
-.explore-card__img {
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+.explore-card__img.fade-enter-active,
+.explore-card__img.fade-leave-active {
+  transition: opacity 600ms ease;
+}
+
+.explore-card__img.fade-enter-from,
+.explore-card__img.fade-leave-to {
+  opacity: 0;
+}
+
+.explore-card__img.fade-leave-active {
+  position: absolute;
+  inset: 0;
 }
 
 .explore-card:hover .explore-card__img {
