@@ -49,7 +49,7 @@ const headerData = computed(() => {
       name: t('modrinth.downloads'),
       value: getExpectedSize(project.value.installs, ''),
     }, {
-      icon: 'star_rate',
+      icon: 'favorite',
       name: t('modrinth.followers'),
       value: project.value.plays.toString(),
     }, {

@@ -138,11 +138,14 @@ export interface Mod {
    * Is the mod available for search. This can be false when a mod is experimental, in a deleted state or has only alpha files
    */
   isAvailable: boolean
-
   /**
    * The default download file id
    */
   defaultFileId: number
+  /**
+   * The mod's favorite count
+   */
+  favoriteCount: number
   /**
    * The mod's thumbs up count
    */

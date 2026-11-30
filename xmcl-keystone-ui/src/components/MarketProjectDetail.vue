@@ -706,6 +706,7 @@
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 import Hint from '@/components/Hint.vue'
 import { injection } from '@/util/inject'
@@ -863,7 +864,10 @@ export interface ProjectDetail {
   localizedDescription?: string
   author: string
   downloadCount: number
-  follows: number
+  /** curseforge favorite count */
+  favorites?: number
+  /** modrinth follower count */
+  followers?: number
   url: string
   categories: CategoryItem[]
   modLoaders: string[]
@@ -926,12 +930,22 @@ const detailsHeaders = computed(() => {
       text: getExpectedSize(props.detail.downloadCount, ''),
     })
   }
-  if (props.detail.follows) {
+
+  if (props.detail.favorites) {
     result.push({
-      id: `${props.detail.id}-follow`,
+      id: `${props.detail.id}-favorite`,
       icon: 'star_rate',
       color: 'orange',
-      text: props.detail.follows.toString(),
+      text: props.detail.favorites.toString(),
+    })
+  }
+
+  if (props.detail.followers) {
+    result.push({
+      id: `${props.detail.id}-follow`,
+      icon: 'favorite',
+      color: 'red',
+      text: props.detail.followers.toString(),
     })
   }
 
@@ -1140,6 +1154,7 @@ function onDescriptionLinkClicked(e: MouseEvent, href: string) {
   font-size: 12px;
 }
 </style>
+
 <style scoped>
 .main-content {
   grid-column: span 4 / span 4;
@@ -1348,9 +1363,11 @@ function onDescriptionLinkClicked(e: MouseEvent, href: string) {
   opacity: 0.6;
 }
 
+/*
 span {
-  /* @apply dark:text-gray-400 text-gray-600; */
+  @apply dark:text-gray-400 text-gray-600;
 }
+*/
 
 .contained {
   container-type: inline-size;

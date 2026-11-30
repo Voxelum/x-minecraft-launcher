@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import StoreProjectBase, { StoreProject } from '@/components/StoreProject.vue'
-import { StoreProjectVersion, StoreProjectVersionDetail } from '@/components/StoreProjectInstallVersionDialog.vue'
+import { StoreProjectVersion } from '@/components/StoreProjectInstallVersionDialog.vue'
 import { TeamMember } from '@/components/StoreProjectMembers.vue'
 import { kInstances } from '@/composables/instances'
 import { useMarkdown } from '@/composables/markdown'
@@ -113,7 +113,7 @@ const project = computed(() => {
     description: p.description,
     categories,
     downloads: p.downloads,
-    follows: p.followers,
+    followers: p.followers,
     createDate: p.published,
     updateDate: p.updated,
     links,

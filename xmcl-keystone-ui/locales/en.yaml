@@ -290,6 +290,7 @@ create: Create
 curseforge:
   category: Category
   createdDate: Created Date
+  favorites: Favorites
   lastUpdate: Last Update Date
   releasedDate: Released Date
 curseforgeCategory:
@@ -677,20 +678,20 @@ instanceAge:
   threeDay: In Three Days
   today: Today
 instanceAutoGroup:
-  title: "Auto-sort into folders"
-  subtitle: "Choose how you want your instances organized in the sidebar & My Stuff"
-  autoRouteTitle: "Auto-sort new instances on creation / download"
-  autoRouteDescription: "Newly imported or downloaded modpacks will automatically land in the matching folder."
-  strategySection: "Grouping Strategy"
-  byModloader: "By Modloader"
-  byModloaderDescription: "Group instances by Forge, Fabric, NeoForge, Quilt, Vanilla, and Bedrock."
-  byVersion: "By Minecraft Version"
-  byVersionDescription: "Group instances by release generation sorted newest first."
-  bySource: "By Platform & Source"
-  bySourceDescription: "Group instances by Modrinth, CurseForge, FTB, Servers, or Custom."
-  active: "Active"
-  ungroupAll: "Ungroup All"
-  sortAllNow: "Sort All Now"
+  title: 'Auto-sort into folders'
+  subtitle: 'Choose how you want your instances organized in the sidebar & My Stuff'
+  autoRouteTitle: 'Auto-sort new instances on creation / download'
+  autoRouteDescription: 'Newly imported or downloaded modpacks will automatically land in the matching folder.'
+  strategySection: 'Grouping Strategy'
+  byModloader: 'By Modloader'
+  byModloaderDescription: 'Group instances by Forge, Fabric, NeoForge, Quilt, Vanilla, and Bedrock.'
+  byVersion: 'By Minecraft Version'
+  byVersionDescription: 'Group instances by release generation sorted newest first.'
+  bySource: 'By Platform & Source'
+  bySourceDescription: 'Group instances by Modrinth, CurseForge, FTB, Servers, or Custom.'
+  active: 'Active'
+  ungroupAll: 'Ungroup All'
+  sortAllNow: 'Sort All Now'
 
 instanceDiscover:
   gameFolder: Discover {count} game folders
@@ -2893,8 +2894,8 @@ bigPicture:
   qaFeedbackDesc: Report an issue or give feedback
   qaExitDesc: Return to desktop mode
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

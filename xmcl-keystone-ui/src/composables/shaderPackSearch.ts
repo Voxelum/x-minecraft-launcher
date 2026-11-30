@@ -49,6 +49,7 @@ function useLocalSearch(shaderProjectFiles: Ref<InstanceShaderFile[]>, { keyword
           description: name,
           installed: [m],
           downloadCount: 0,
+          favoriteCount: 0,
           followerCount: 0,
           modrinthProjectId: modrinthId,
           curseforgeProjectId: curseforgeId,

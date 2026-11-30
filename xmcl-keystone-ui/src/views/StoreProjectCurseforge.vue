@@ -23,10 +23,10 @@ import { watchCommunityTranslation } from '@/composables/watchCommunityTranslati
 
 const props = defineProps<{ id: number }>()
 
-const { t, te, locale } = useI18n()
+const { t, locale } = useI18n()
 const projectId = computed(() => props.id)
 
-const { data: proj, isValidating, mutate, error } = useSWRVModel(getCurseforgeProjectModel(projectId))
+const { data: proj, isValidating, error } = useSWRVModel(getCurseforgeProjectModel(projectId))
 const { getDateString } = useDateString()
 const tCategory = useCurseforgeCategoryI18n()
 const description = useSWRVModel(getCurseforgeProjectDescriptionModel(projectId))
@@ -114,7 +114,7 @@ const project = computed(() => {
     description: p.summary,
     categories,
     downloads: p.downloadCount,
-    follows: p.thumbsUpCount,
+    favorites: p.favoriteCount,
     createDate: p.dateCreated,
     updateDate: p.dateModified,
     links,

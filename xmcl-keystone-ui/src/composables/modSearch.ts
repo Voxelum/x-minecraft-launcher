@@ -76,6 +76,7 @@ function useLocalModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runtim
           description: m.description,
           installed: [],
           downloadCount: 0,
+          favoriteCount: 0,
           followerCount: 0,
           modrinthProjectId: modrinthId,
           curseforgeProjectId: curseforgeId,
@@ -204,6 +205,7 @@ const getOptifineAsMod = () => {
     installed: [],
     files: [],
     downloadCount: 0,
+    favoriteCount: 0,
     followerCount: 0,
   }
   return result

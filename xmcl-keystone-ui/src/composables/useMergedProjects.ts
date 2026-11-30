@@ -8,6 +8,7 @@ function assignProject(a: ProjectEntry, b: ProjectEntry) {
   a.author = b.author || a.author
   a.description = b.description || a.description
   a.downloadCount = b.downloadCount || a.downloadCount
+  a.favoriteCount = b.favoriteCount || a.favoriteCount
   a.followerCount = b.followerCount || a.followerCount
   a.modrinth = b.modrinth || a.modrinth
   a.curseforge = b.curseforge || a.curseforge

@@ -1,4 +1,4 @@
-<script lang="ts"  setup>
+<script lang="ts" setup>
 import StoreProject, { StoreProject as IStoreProject } from '@/components/StoreProject.vue'
 import { StoreProjectVersion } from '@/components/StoreProjectInstallVersionDialog.vue'
 import { TeamMember } from '@/components/StoreProjectMembers.vue'
@@ -20,7 +20,7 @@ const projectId = computed(() => props.id)
 
 const config = injection(kSWRVConfig)
 const { render } = useMarkdown()
-const { data: proj, isValidating, mutate, error } = useSWRVModel(getFeedTheBeastProjectModel(projectId), config)
+const { data: proj, isValidating, error } = useSWRVModel(getFeedTheBeastProjectModel(projectId), config)
 const project = computed(() => {
   const p = proj.value
   if (!p) return undefined
@@ -37,7 +37,7 @@ const project = computed(() => {
     description: p.synopsis,
     categories,
     downloads: p.installs,
-    follows: p.plays,
+    followers: p.plays,
     createDate: new Date(p.released * 1000).toString(),
     updateDate: new Date(p.refreshed * 1000).toString(),
     links,

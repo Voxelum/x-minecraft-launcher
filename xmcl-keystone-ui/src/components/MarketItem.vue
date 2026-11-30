@@ -215,6 +215,7 @@ const icon = ref(undefined as undefined | string)
 const title = ref(undefined as undefined | string)
 const description = ref(undefined as undefined | string)
 const downloadCount = ref(undefined as undefined | number)
+const favoriteCount = ref(undefined as undefined | number)
 const followerCount = ref(undefined as undefined | number)
 const { open } = useContextMenu()
 
@@ -285,6 +286,7 @@ watch(() => props.item, (newVal, old) => {
     title.value = undefined
     description.value = undefined
     downloadCount.value = undefined
+    favoriteCount.value = undefined
     followerCount.value = undefined
 
     // Optimize: only fetch online details if icon or description is not already provided locally
@@ -307,7 +309,7 @@ watch(() => props.item, (newVal, old) => {
             title.value = project.name
             description.value = project.summary
             downloadCount.value = project.downloadCount
-            followerCount.value = project.thumbsUpCount
+            favoriteCount.value = project.favoriteCount
           }
         })
       }
@@ -352,10 +354,17 @@ const tags = computed(() => {
       text: getExpectedSize(downloadCount.value || props.item.downloadCount || 0, ''),
     })
   }
-  if (followerCount.value || props.item.followerCount) {
+  if (favoriteCount.value || props.item.favoriteCount) {
     tags.push({
       icon: 'star_rate',
       color: 'orange',
+      text: (favoriteCount.value || props.item.favoriteCount || 0).toString(),
+    })
+  }
+  if (followerCount.value || props.item.followerCount) {
+    tags.push({
+      icon: 'favorite',
+      color: 'red',
       text: (followerCount.value || props.item.followerCount || 0).toString(),
     })
   }

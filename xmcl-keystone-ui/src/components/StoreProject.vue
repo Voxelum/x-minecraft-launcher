@@ -69,7 +69,8 @@
     />
   </div>
 </template>
-<script lang="ts"  setup>
+
+<script lang="ts" setup>
 import ErrorView from '@/components/ErrorView.vue'
 import StoreProjectExternal from './StoreProjectExternal.vue'
 import StoreProjectGallery from './StoreProjectGallery.vue'
@@ -88,7 +89,10 @@ export interface StoreProject {
   description: string
   categories: Array<CategoryChipProps>
   downloads: number
-  follows: number
+  /** curseforge favorite count */
+  favorites?: number
+  /** modrinth follower count */
+  followers?: number
   createDate: string
   updateDate: string
   links: Array<{ url: string; name: string }>

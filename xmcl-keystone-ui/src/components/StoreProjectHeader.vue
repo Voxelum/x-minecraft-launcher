@@ -1,22 +1,10 @@
 <template>
   <div class="store-project-header flex flex-col gap-4 p-5">
     <div class="flex items-start gap-4">
-      <v-avatar
-        v-if="project.iconUrl"
-        size="80"
-        rounded="lg"
-        class="flex-shrink-0 bg-transparent"
-      >
+      <v-avatar v-if="project.iconUrl" size="80" rounded="lg" class="flex-shrink-0 bg-transparent">
         <v-img :src="project.iconUrl" />
       </v-avatar>
-      <v-avatar
-        v-else
-        size="80"
-        rounded="lg"
-        color="primary"
-        variant="tonal"
-        class="flex-shrink-0"
-      >
+      <v-avatar v-else size="80" rounded="lg" color="primary" variant="tonal" class="flex-shrink-0">
         <v-icon size="40">extension</v-icon>
       </v-avatar>
       <div class="flex flex-col gap-1 min-w-0 flex-1">
@@ -30,16 +18,8 @@
         <span class="text-sm opacity-80 line-clamp-2">
           {{ project.localizedDescription || project.description }}
         </span>
-        <span
-          v-if="project.categories.length"
-          class="flex select-none flex-wrap gap-2 mt-2"
-        >
-          <CategoryChip
-            v-for="item of project.categories"
-            :key="item.id"
-            :item="item"
-            small
-          />
+        <span v-if="project.categories.length" class="flex select-none flex-wrap gap-2 mt-2">
+          <CategoryChip v-for="item of project.categories" :key="item.id" :item="item" small />
         </span>
       </div>
       <div class="flex flex-shrink-0 flex-col gap-2 items-stretch">
@@ -67,11 +47,7 @@
     </div>
     <v-divider />
     <div class="store-project-header__stats grid grid-cols-2 sm:grid-cols-4 gap-2 select-none">
-      <div
-        v-for="x of items"
-        :key="x.name"
-        class="stat-item"
-      >
+      <div v-for="x of items" :key="x.name" class="stat-item">
         <div class="stat-item__value">
           {{ x.value }}
         </div>
@@ -83,6 +59,7 @@
     </div>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { useDateString } from '@/composables/date'
 import { getExpectedSize } from '@/util/size'
@@ -97,28 +74,36 @@ const props = defineProps<{
 }>()
 
 defineEmits(['install', 'open'])
+
 const { t } = useI18n()
 const { isActive: isGamepadActive, buttonX } = useGamepad()
 
 const { getDateString } = useDateString()
 const items = computed(() => {
-  return [{
-    icon: 'file_download',
-    name: t('modrinth.downloads'),
-    value: getExpectedSize(props.project.downloads, ''),
-  }, {
-    icon: 'star_rate',
-    name: t('modrinth.followers'),
-    value: props.project.follows,
-  }, {
-    icon: 'event',
-    name: t('modrinth.createAt'),
-    value: getDateString(props.project.createDate),
-  }, {
-    icon: 'update',
-    name: t('modrinth.updateAt'),
-    value: getDateString(props.project.updateDate),
-  }]
+  return [
+    {
+      icon: 'file_download',
+      name: t('modrinth.downloads'),
+      value: getExpectedSize(props.project.downloads, ''),
+    },
+    {
+      icon: props.project.followers !== undefined ? 'favorite' : 'star_rate',
+      name:
+        props.project.followers !== undefined ? t('modrinth.followers') : t('curseforge.favorites'),
+      value:
+        props.project.followers !== undefined ? props.project.followers : props.project.favorites,
+    },
+    {
+      icon: 'event',
+      name: t('modrinth.createAt'),
+      value: getDateString(props.project.createDate),
+    },
+    {
+      icon: 'update',
+      name: t('modrinth.updateAt'),
+      value: getDateString(props.project.updateDate),
+    },
+  ]
 })
 </script>
 
@@ -147,4 +132,3 @@ const items = computed(() => {
   white-space: nowrap;
 }
 </style>
-

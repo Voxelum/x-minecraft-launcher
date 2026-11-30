@@ -1,6 +1,5 @@
-import { Category, GameVersion, License, Project } from '@xmcl/modrinth'
-import { InjectionKey, Ref, computed, reactive, toRefs, watch } from 'vue'
-
+import { Project } from '@xmcl/modrinth'
+import { InjectionKey, Ref, computed, watch } from 'vue'
 import { clientModrinthV2 } from '@/util/clients'
 import { useDebounceFn } from '@vueuse/core'
 import useSWRV from 'swrv'
@@ -239,7 +238,7 @@ export function useModrinthHeaderData(project: Ref<Project | undefined>) {
         name: t('modrinth.downloads'),
         value: getExpectedSize(project.value.downloads, ''),
       }, {
-        icon: 'star_rate',
+        icon: 'favorite',
         name: t('modrinth.followers'),
         value: project.value.followers,
       }, {

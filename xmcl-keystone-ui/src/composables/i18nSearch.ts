@@ -74,7 +74,9 @@ export function useI18nSearch<T extends ProjectFile>({
         unsupported: unsupportedModrinth || unsupportedCurseforge,
 
         downloadCount: modrinth?.downloads ?? curseforge?.downloadCount ?? 0,
-        followerCount: modrinth?.followers ?? 0,
+
+        favoriteCount: curseforge?.favoriteCount,
+        followerCount: modrinth?.followers,
 
         installed: [],
 

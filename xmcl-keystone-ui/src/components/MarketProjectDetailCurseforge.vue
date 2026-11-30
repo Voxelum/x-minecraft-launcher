@@ -199,7 +199,7 @@ const model = computed(() => {
     description: mod?.summary ?? '',
     author: mod?.authors.map((a) => a.name).join(', ') ?? '',
     downloadCount: mod?.downloadCount ?? 0,
-    follows: mod?.thumbsUpCount ?? 0,
+    favorites: mod?.favoriteCount ?? 0,
     url: mod?.links.websiteUrl ?? '',
     categories,
     htmlContent: description.value ?? '',
@@ -504,6 +504,7 @@ const modrinthId = computed(
 const { isFollowed, following, onFollow } = useModrinthFollow(modrinthId)
 const { collectionId, onAddOrRemove, loadingCollections } = useInCollection(modrinthId)
 </script>
+
 <template>
   <MarketProjectDetail
     :versions-request="props.versionsRequest"

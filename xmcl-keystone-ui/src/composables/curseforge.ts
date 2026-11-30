@@ -320,8 +320,8 @@ export function useCurseforgeUpstreamHeader(project: Ref<Mod | undefined>) {
         value: getExpectedSize(project.value.downloadCount, ''),
       }, {
         icon: 'star_rate',
-        name: t('modrinth.followers'),
-        value: project.value.thumbsUpCount,
+        name: t('curseforge.favorites'),
+        value: project.value.favoriteCount,
       }, {
         icon: 'event',
         name: t('modrinth.createAt'),
