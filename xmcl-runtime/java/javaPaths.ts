@@ -14,7 +14,7 @@ export async function getMojangJavaPaths(environment = process.env) {
     const nested = runtimes.map(runtime => win32.join(root, runtime, `windows-${arch}`, runtime, 'bin', 'java.exe'))
     const flat = await Promise.all(runtimes.map(async (runtime) => {
       const bin = win32.join(root, runtime, 'bin')
-      const files = await readdir(bin).catch(() => [])
+      const files = await readdir(bin).catch((): string[] => [])
       const executable = ['java.exe', 'javaw.exe'].find(name => files.includes(name))
       return executable ? [win32.join(bin, executable)] : []
     }))
