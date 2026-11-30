@@ -1797,6 +1797,7 @@ screenshots:
   searchPlaceholder: Search by name...
   noSearchResults: No matching screenshots
   noSearchResultsHint: Try adjusting your search query
+  showInFolder: Show in Folder
   sort: Sort
   sortDateDesc: Newest first
   sortDateAsc: Oldest first
@@ -2427,6 +2428,7 @@ shared:
   save: Save
   search: Search
   server: Server
+  showInFolder: Show in Folder
   skipForNow: Skip for now
   upgrade: Upgrade
   'yes': 'Yes'

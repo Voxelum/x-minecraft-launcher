@@ -168,7 +168,7 @@
             prepend-icon="folder_open"
             @click="onShowInFolder"
           >
-            {{ t('screenshots.openFolder') }}
+            {{ t('screenshots.showInFolder') }}
           </v-btn>
 
           <v-btn

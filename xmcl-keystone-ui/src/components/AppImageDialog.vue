@@ -1,56 +1,82 @@
 <template>
-  <v-dialog v-model="isShown" content-class="image-dialog relative min-h-100">
-    <div class="flex items-center justify-center select-none">
+  <v-dialog v-model="isShown" content-class="image-dialog">
+    <div class="image-dialog__content">
       <transition name="image-fade" mode="out-in">
         <img
           :key="image"
-          style="max-height: 90vh; min-height: 10rem"
-          contain
+          class="image-dialog__image"
           draggable="true"
           :src="image"
           @dragstart="onDragStart($event, image)"
         />
       </transition>
-      <div class="absolute bottom-10 flex w-full flex-col items-center justify-center gap-2">
-        <div
-          v-if="hasMultipleImages"
-          class="text-white text-sm bg-black bg-opacity-50 px-2 py-1 rounded"
-        >
-          {{ currentIndex }} / {{ totalImages }}
-        </div>
-        <div v-if="description" class="text-white text-sm bg-black bg-opacity-50 px-2 py-1 rounded">
-          {{ description }}
-        </div>
-        <div v-if="date">
-          {{ getDateString(date) }}
-        </div>
-        <AppImageControls :image="image">
-          <template #left>
-            <v-btn v-if="hasMultipleImages" icon @click.stop="prev" size="small">
-              <v-icon>{{ prevIcon }}</v-icon>
-            </v-btn>
-          </template>
-          <v-btn
-            v-if="hasTheme"
-            v-shared-tooltip="() => setBackgroundTooltip"
-            icon
-            :loading="settingBackground"
-            :disabled="!image"
-            @click.stop="setAsBackground"
-            size="small"
-          >
-            <v-icon>wallpaper</v-icon>
-          </v-btn>
-          <v-btn icon @click="isShown = false" size="small">
-            <v-icon>close</v-icon>
-          </v-btn>
 
-          <template #right>
-            <v-btn v-if="hasMultipleImages" icon @click.stop="next" size="small">
-              <v-icon>{{ nextIcon }}</v-icon>
+      <div class="image-dialog__controls">
+        <div class="absolute bottom-10 flex w-full flex-col items-center justify-center gap-2">
+          <div
+            v-if="hasMultipleImages"
+            class="text-white text-sm bg-black bg-opacity-50 px-2 py-1 rounded"
+          >
+            {{ currentIndex }} / {{ totalImages }}
+          </div>
+          <div
+            v-if="description"
+            class="text-white text-sm bg-black bg-opacity-50 px-2 py-1 rounded"
+          >
+            {{ description }}
+          </div>
+          <div v-if="date">
+            {{ getDateString(date) }}
+          </div>
+          <AppImageControls :image="image">
+            <template #left>
+              <v-btn
+                v-if="hasMultipleImages"
+                v-shared-tooltip="() => t('shared.previous')"
+                icon
+                variant="text"
+                @click.stop="prev"
+                size="small"
+              >
+                <v-icon>{{ prevIcon }}</v-icon>
+              </v-btn>
+            </template>
+            <v-btn
+              v-if="hasTheme"
+              v-shared-tooltip="() => setBackgroundTooltip"
+              icon
+              variant="text"
+              :loading="settingBackground"
+              :disabled="!image"
+              @click.stop="setAsBackground"
+              size="small"
+            >
+              <v-icon>wallpaper</v-icon>
             </v-btn>
-          </template>
-        </AppImageControls>
+            <v-btn
+              v-shared-tooltip="() => t('shared.close')"
+              icon
+              variant="text"
+              @click="isShown = false"
+              size="small"
+            >
+              <v-icon>close</v-icon>
+            </v-btn>
+
+            <template #right>
+              <v-btn
+                v-if="hasMultipleImages"
+                v-shared-tooltip="() => t('shared.next')"
+                icon
+                variant="text"
+                @click.stop="next"
+                size="small"
+              >
+                <v-icon>{{ nextIcon }}</v-icon>
+              </v-btn>
+            </template>
+          </AppImageControls>
+        </div>
       </div>
     </div>
   </v-dialog>
@@ -227,9 +253,56 @@ onUnmounted(() => {
   document.removeEventListener('keydown', onKeydown)
 })
 </script>
+
 <style>
 .image-dialog {
-  box-shadow: none;
+  box-shadow: none !important;
+  overflow: visible !important;
+  width: fit-content !important;
+  max-width: 95vw;
+  max-height: 95vh;
+}
+
+.image-dialog__content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.image-dialog__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(95vw - 4px);
+  max-height: calc(95vh - 4px);
+  object-fit: contain;
+  min-height: 0;
+  margin: auto;
+  user-select: none;
+  border-radius: inherit;
+}
+
+.image-dialog__controls {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.image-dialog__controls > * {
+  pointer-events: auto;
 }
 
 .image-fade-enter-active,

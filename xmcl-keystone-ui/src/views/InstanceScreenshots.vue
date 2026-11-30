@@ -229,7 +229,7 @@
                 />
                 <v-list-item
                   prepend-icon="folder_open"
-                  :title="t('screenshots.openFolder')"
+                  :title="t('screenshots.showInFolder')"
                   @click="show(item.url)"
                 />
                 <v-list-item
@@ -322,7 +322,7 @@
             icon="folder_open"
             variant="text"
             size="small"
-            v-shared-tooltip="() => t('screenshots.openFolder')"
+            v-shared-tooltip="() => t('screenshots.showInFolder')"
             @click.stop="show(item.url)"
           />
           <v-btn

@@ -1672,6 +1672,7 @@ screenshots:
   import: Dodaj zdjęcia
   countLabel: '{count} zrzutów ekranu'
   searchPlaceholder: Szukaj po nazwie...
+  showInFolder: Pokaż w folderze
   sort: Sortuj
   sortDateDesc: Najnowsze
   sortDateAsc: Najstarsze
@@ -2359,6 +2360,7 @@ shared:
   save: Zapisz
   search: Szukaj
   server: Serwer
+  showInFolder: Pokaż w folderze
   skipForNow: Na razie pomiń
   upgrade: Aktualizuj
   'yes': 'Tak'
