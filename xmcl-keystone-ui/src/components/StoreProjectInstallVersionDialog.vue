@@ -200,7 +200,7 @@
             <v-skeleton-loader
               v-if="loading"
               type="list-item-two-line, list-item-two-line"
-              class="transparent-background"
+              class="!bg-transparent"
             />
 
             <div

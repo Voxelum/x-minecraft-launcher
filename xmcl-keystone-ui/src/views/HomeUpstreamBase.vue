@@ -89,6 +89,7 @@
           <v-skeleton-loader
             v-else
             type="table-heading, list-item-two-line, table-tfoot"
+            class="!bg-transparent"
           />
         </div>
       </template>
@@ -106,6 +107,7 @@
     </div>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { useVModel } from '@vueuse/core'
 import HomeUpstreamHeader, { UpstreamHeaderProps } from './HomeUpstreamHeader.vue'

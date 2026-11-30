@@ -37,10 +37,8 @@
           name="scroll-y-reverse-transition"
           mode="out-in"
         >
-          <v-skeleton-loader
-            v-if="dragging"
-            type="avatar"
-          />
+          <v-skeleton-loader v-if="dragging" type="avatar" class="!bg-transparent" />
+
           <div
             v-else-if="!expanded"
             class="instance-icon-container"
@@ -110,6 +108,7 @@
     </div>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { isDraggingInstance, useGroupDragDropState } from '@/composables/instanceGroup'
 import { kInstances } from '@/composables/instances'

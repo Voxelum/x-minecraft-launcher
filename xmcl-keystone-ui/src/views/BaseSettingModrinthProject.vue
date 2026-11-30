@@ -1,6 +1,6 @@
 <template>
   <div data-testid="modrinth-project-page" class="project-page">
-    <v-skeleton-loader v-if="loading" type="article, article, actions" />
+    <v-skeleton-loader v-if="loading" type="article, article, actions" class="!bg-transparent" />
     <v-alert v-else-if="!projectId" type="warning" variant="tonal">{{ t('modpack.projectNotBound') }}</v-alert>
     <template v-else-if="project">
       <section class="project-overview surface-card-subsection">

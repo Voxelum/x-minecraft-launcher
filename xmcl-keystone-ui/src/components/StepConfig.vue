@@ -63,6 +63,7 @@
     <v-skeleton-loader
       v-if="loading"
       type="list-item-avatar-two-line,list-item-avatar-two-line,list-item-avatar-two-line,list-item-avatar-two-line,list-item-avatar-two-line"
+      class="!bg-transparent"
     />
     <ErrorView
       v-else-if="error"
@@ -78,7 +79,7 @@
   </div>
 </template>
 
-<script lang=ts setup>
+<script lang="ts" setup>
 import { provideFileNodes } from '@/composables/instanceFileNodeData'
 import { kInstances } from '@/composables/instances'
 import { basename } from '@/util/basename'
@@ -131,5 +132,4 @@ provideFileNodes(computed(() => files.value.map(f => ({
   name: basename(f.path, '/'),
   size: f.size ?? 0,
 })) ?? []))
-
 </script>

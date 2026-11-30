@@ -104,10 +104,7 @@
           class="markdown-body version-card__changelog-body"
           v-html="version.changelog || '—'"
         />
-        <v-skeleton-loader
-          v-else
-          type="paragraph"
-        />
+        <v-skeleton-loader v-else type="paragraph" class="!bg-transparent" />
       </div>
     </v-expand-transition>
   </div>

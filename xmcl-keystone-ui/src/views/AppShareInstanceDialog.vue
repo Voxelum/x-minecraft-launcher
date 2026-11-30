@@ -83,7 +83,7 @@
 
         <div v-if="loading">
           <v-skeleton-loader
-            class="flex flex-col gap-3 overflow-auto"
+            class="!bg-transparent flex flex-col gap-3 overflow-auto"
             type="list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line"
           />
         </div>
@@ -143,6 +143,7 @@
     </v-card>
   </v-dialog>
 </template>
+
 <script lang="ts" setup>
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'

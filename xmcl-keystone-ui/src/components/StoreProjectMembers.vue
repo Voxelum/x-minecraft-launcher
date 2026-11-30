@@ -10,6 +10,7 @@
     <v-skeleton-loader
       v-if="loading"
       type="list-item-avatar-two-line, list-item-avatar-two-line"
+      class="!bg-transparent flex-shrink-0"
     />
 
     <div
@@ -72,6 +73,11 @@ const onClick = (u: TeamMember) => {
   opacity: 0.7;
   margin-bottom: 8px;
 }
+
+.transparent-background {
+  background: transparent !important;
+}
+
 .member-item {
   display: flex;
   align-items: center;
@@ -84,4 +90,3 @@ const onClick = (u: TeamMember) => {
   background: rgba(var(--v-theme-on-surface), 0.06);
 }
 </style>
-

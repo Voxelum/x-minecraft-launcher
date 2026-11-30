@@ -39,10 +39,8 @@
           :src="favicon"
           draggable="false"
         />
-        <v-skeleton-loader
-          v-else
-          type="avatar"
-        />
+        <v-skeleton-loader v-else type="avatar" class="!bg-transparent" />
+
         <span v-if="isLaunching(path)" class="sidebar-instance__status">
           <v-progress-circular indeterminate :size="22" :width="3" color="white" />
         </span>
@@ -62,6 +60,7 @@
     </div>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { kInstance } from '@/composables/instance'
 import { useInstanceContextMenuItems } from '@/composables/instanceContextMenu'

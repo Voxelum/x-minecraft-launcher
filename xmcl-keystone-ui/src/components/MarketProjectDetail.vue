@@ -5,7 +5,7 @@
     </v-alert>
     <div class="header-container flex flex-grow gap-4 p-5 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-md m-4 mb-2 shadow-sm">
       <div class="self-center">
-        <v-skeleton-loader v-if="loading" width="128" height="128" type="card" />
+        <v-skeleton-loader v-if="loading" width="128" height="128" type="card" class="!bg-transparent" />
         <img
           v-else
           v-fallback-img="BuiltinImages.unknownServer"
@@ -16,7 +16,7 @@
         />
       </div>
       <div class="flex flex-col flex-grow">
-        <v-skeleton-loader v-if="loading" type="heading" class="mb-2" />
+        <v-skeleton-loader v-if="loading" type="heading" class="!bg-transparent mb-2" />
         <span
           v-else
           v-roving-tabindex
@@ -111,9 +111,9 @@
         </span>
         <div class="ml-1 flex flex-grow-0 items-center gap-2 pt-1">
           <template v-if="loading">
-            <v-skeleton-loader width="100" type="text" />
-            <v-skeleton-loader width="100" type="text" />
-            <v-skeleton-loader width="100" type="text" />
+            <v-skeleton-loader width="100" type="text" class="!bg-transparent" />
+            <v-skeleton-loader width="100" type="text" class="!bg-transparent" />
+            <v-skeleton-loader width="100" type="text" class="!bg-transparent" />
           </template>
           <template v-else>
             <template v-for="(h, i) of detailsHeaders" :key="h.id">
@@ -133,7 +133,7 @@
           </template>
         </div>
         <div class="my-1 ml-1">
-          <v-skeleton-loader v-if="loading" type="text, text" />
+          <v-skeleton-loader v-if="loading" type="text, text" class="!bg-transparent" />
           <template v-else-if="descriptionToDisplay.includes('§')">
             <TextComponent :source="descriptionToDisplay" />
           </template>
@@ -222,7 +222,7 @@
                     v-if="loadingVersions"
                     width="100"
                     type="text"
-                    class="self-center"
+                    class="!bg-transparent self-center"
                   />
                   <v-btn v-else hide-details size="small" variant="text" border v-bind="props">
                     <span
@@ -323,7 +323,7 @@
               </v-expansion-panel-title>
               <v-expansion-panel-text class="pt-1 pb-2">
                 <template v-if="loadingDependencies">
-                  <v-skeleton-loader type="list-item-two-line, list-item-two-line" />
+                  <v-skeleton-loader type="list-item-two-line, list-item-two-line" class="!bg-transparent" />
                 </template>
                 <template v-else>
                   <div class="flex flex-col gap-1.5">
@@ -455,6 +455,7 @@
           <v-card-text v-if="loading" class="overflow-auto">
             <v-skeleton-loader
               type="heading, list-item, paragraph, card, sentences, image, paragraph, paragraph"
+              class="!bg-transparent"
             />
           </v-card-text>
           <slot v-if="$slots.content" name="content" />
@@ -516,7 +517,7 @@
           </div>
         </v-tabs-window-item>
         <v-tabs-window-item :value="2" class="h-full p-l-[2px]">
-          <v-skeleton-loader v-if="loadingVersions" type="table-thead, table-tbody" />
+          <v-skeleton-loader v-if="loadingVersions" type="table-thead, table-tbody" class="!bg-transparent" />
           <div
             v-else-if="versions.length > 0"
             v-roving-tabindex
@@ -558,7 +559,7 @@
               {{ t('modInstall.source') }}
             </div>
             <template v-if="loading">
-              <v-skeleton-loader type="avatar" />
+              <v-skeleton-loader type="avatar" class="!bg-transparent" />
             </template>
             <div v-else class="flex flex-wrap gap-2" v-roving-tabindex role="toolbar">
               <v-btn
@@ -608,9 +609,9 @@
           </div>
           <div class="flex flex-wrap gap-1.5" v-roving-tabindex role="toolbar">
             <template v-if="loading">
-              <v-skeleton-loader type="chip" />
-              <v-skeleton-loader type="chip" />
-              <v-skeleton-loader type="chip" />
+              <v-skeleton-loader type="chip" class="!bg-transparent" />
+              <v-skeleton-loader type="chip" class="!bg-transparent" />
+              <v-skeleton-loader type="chip" class="!bg-transparent" />
             </template>
             <template v-else>
               <v-chip
@@ -641,7 +642,7 @@
           </div>
           <div class="flex flex-col gap-1" v-roving-tabindex role="toolbar">
             <template v-if="loading">
-              <v-skeleton-loader type="list-item, list-item, list-item" />
+              <v-skeleton-loader type="list-item, list-item, list-item" class="!bg-transparent" />
             </template>
             <template v-else>
               <a
@@ -668,9 +669,9 @@
           </div>
           <div class="flex flex-col gap-2" v-roving-tabindex role="toolbar">
             <template v-if="loading">
-              <v-skeleton-loader type="list-item-two-line" />
-              <v-skeleton-loader type="list-item-two-line" />
-              <v-skeleton-loader type="list-item-two-line" />
+              <v-skeleton-loader type="list-item-two-line" class="!bg-transparent" />
+              <v-skeleton-loader type="list-item-two-line" class="!bg-transparent" />
+              <v-skeleton-loader type="list-item-two-line" class="!bg-transparent" />
             </template>
             <template v-else>
               <div v-for="item of detail.info" :key="item.name" class="info-row">

@@ -28,7 +28,7 @@
     </v-card-item>
     <v-card-text class="flex-grow relative pb-0">
       <template v-if="refreshing && icons.length === 0">
-        <v-skeleton-loader type="paragraph" />
+        <v-skeleton-loader type="paragraph" class="!bg-transparent" />
       </template>
       <template v-else-if="slots.default">
         <slot />
@@ -151,6 +151,7 @@ const highlighted = computed(() => globalDragover.value && dragover.value > 0)
 
 .text-content {
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;

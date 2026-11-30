@@ -61,7 +61,7 @@
 
       <v-skeleton-loader
         v-if="refreshing"
-        class="px-4 py-2"
+        class="!bg-transparent px-4 py-2"
         type="list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line"
       />
       <ErrorView :error="error" />

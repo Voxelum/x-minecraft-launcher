@@ -4,7 +4,7 @@
       <v-skeleton-loader
         v-for="i in 5"
         :key="i"
-        class="non-moveable my-2 mx-auto sidebar-instances__skeleton"
+        class="!bg-transparent non-moveable my-2 mx-auto sidebar-instances__skeleton"
         type="avatar"
       />
     </template>
@@ -53,6 +53,7 @@
     />
   </div>
 </template>
+
 <script setup lang="ts">
 import { useDialog } from '@/composables/dialog'
 import { useInstanceGroup, useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
@@ -94,12 +95,12 @@ const filteredGroups = computed(() => {
 
   // Apply pinned filter
   if (showOnlyPinned.value) {
-    items = items.filter(item => {
+    items = items.filter((item) => {
       if (typeof item === 'string') {
         return isPinned(item) || selectedInstance.value === item
       } else {
         // For groups, check if any instance in the group is pinned
-        return item.instances.some(inst => isPinned(inst) || selectedInstance.value === inst)
+        return item.instances.some((inst) => isPinned(inst) || selectedInstance.value === inst)
       }
     })
   }
@@ -129,7 +130,6 @@ const defaultColor = useInstanceGroupDefaultColor()
 </style>
 
 <style>
-
 .sidebar-instances__skeleton .v-skeleton-loader__avatar {
   margin: 0 auto !important;
 }
