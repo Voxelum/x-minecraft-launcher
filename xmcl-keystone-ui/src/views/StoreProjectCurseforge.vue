@@ -155,7 +155,7 @@ const members = computed(() => {
     result.push({
       id: m.id.toString(),
       name: m.name,
-      avatar: '',
+      avatar: m.avatarUrl,
       role: '',
     })
   }

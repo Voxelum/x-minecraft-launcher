@@ -4,11 +4,14 @@
       <v-icon size="16" class="opacity-70">groups</v-icon>
       <span>{{ t('modrinth.projectMembers') }}</span>
     </div>
+
     <ErrorView :error="error" />
+
     <v-skeleton-loader
       v-if="loading"
       type="list-item-avatar-two-line, list-item-avatar-two-line"
     />
+
     <div
       v-else-if="members && members.length"
       class="grid grid-cols-2 lg:grid-cols-1 gap-1"
@@ -21,19 +24,23 @@
         @click="onClick(m)"
       >
         <v-avatar size="36">
-          <v-img :src="m.avatar" />
+          <UniversalIcon :icon="m.avatar || 'account_circle'" size="36" />
         </v-avatar>
+
         <div class="flex flex-col min-w-0 flex-1">
           <span class="text-sm font-medium truncate">{{ m.name }}</span>
           <span v-if="m.role" class="text-xs opacity-60 truncate">{{ m.role }}</span>
         </div>
+
         <v-icon v-if="m.url" size="14" class="opacity-40">open_in_new</v-icon>
       </div>
     </div>
   </div>
 </template>
+
 <script lang="ts" setup>
 import ErrorView from '@/components/ErrorView.vue'
+import UniversalIcon from './UniversalIcon.vue'
 
 export interface TeamMember {
   id: string

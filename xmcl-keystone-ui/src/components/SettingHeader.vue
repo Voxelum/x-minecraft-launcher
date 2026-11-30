@@ -2,7 +2,7 @@
   <div class="v-heading w-full select-none">
     <h3 class="xtext-h5">
       <span v-if="icon" class="heading-icon">
-        <SettingIcon :icon="icon" :size="iconSize" color="primary" />
+        <UniversalIcon :icon="icon" :size="iconSize" color="primary" />
       </span>
 
       <span>{{ title }}</span>
@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import SettingIcon from './SettingIcon.vue'
+import UniversalIcon from './UniversalIcon.vue'
 
 withDefaults(
   defineProps<{

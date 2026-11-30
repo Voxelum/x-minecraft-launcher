@@ -323,6 +323,10 @@ export interface Author {
    */
   url: string
   /**
+   * The avatar url of the author
+   */
+  avatarUrl: string
+  /**
    * The id of this author
    */
   id: number

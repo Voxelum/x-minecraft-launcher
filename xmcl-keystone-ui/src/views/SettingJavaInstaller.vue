@@ -84,7 +84,7 @@
               >
                 <template #prepend>
                   <span>
-                    <SettingIcon :icon="vendor.icon" :size="24" class="mr-2" />
+                    <UniversalIcon :icon="vendor.icon" :size="24" class="mr-2" />
                   </span>
                 </template>
                 <template #append>
@@ -244,7 +244,7 @@ import { VersionInstallServiceKey, JavaServiceKey, BaseServiceKey } from '@xmcl/
 import { injection } from '@/util/inject'
 import { useDateString } from '@/composables/date'
 import { formatJavaRuntimeVersion, isJavaRuntimeInstalled } from '@/util/javaState'
-import SettingIcon from '@/components/SettingIcon.vue'
+import UniversalIcon from '@/components/UniversalIcon.vue'
 
 const { t } = useI18n()
 const { isShown, hide } = useDialog('java-installer')
