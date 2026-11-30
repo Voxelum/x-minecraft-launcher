@@ -1400,6 +1400,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Source
+  otherVersions: Other Versions
   projectId: Project Id
   projectMembers: Project Members
   projectType:

@@ -33,7 +33,10 @@
           >
             <v-icon size="22" color="primary">download</v-icon>
           </div>
-          <div class="text-base font-bold tracking-tight" style="color: rgba(var(--v-theme-on-surface), 0.9);">
+          <div
+            class="text-base font-bold tracking-tight"
+            style="color: rgba(var(--v-theme-on-surface), 0.9)"
+          >
             {{ selectedDetail ? selectedDetail.version.name : t('shared.install') }}
           </div>
         </div>
@@ -45,10 +48,9 @@
         />
       </div>
 
-      <div
-        v-if="!selectedDetail"
-        class="grid flex-grow-0 grid-cols-3 gap-3 px-5 pb-2 pt-4"
-      >
+      <v-divider />
+
+      <div v-if="!selectedDetail" class="grid flex-grow-0 grid-cols-3 gap-3 px-5 py-4">
         <v-select
           v-model="gameVersion"
           clearable
@@ -116,32 +118,63 @@
         />
       </template>
 
-      <div
-        ref="scrollElement"
-        class="flex-1 overflow-auto"
-      >
+      <v-divider />
+
+      <div ref="scrollElement" class="scroll-element flex-1 overflow-auto">
+        <!-- Changelog -->
         <div
-          v-if="selectedDetail && selectedDetail.changelog"
-          class="markdown-body z-1 mx-4 mb-2 mt-1 overflow-auto rounded-lg bg-[rgba(0,0,0,0.04)] p-3 text-sm dark:bg-[rgba(255,255,255,0.06)]"
+          v-if="selectedDetail?.changelog"
+          class="markdown-body z-1 mx-4 overflow-auto p-3 text-base"
           style="color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity, 0.95))"
           v-html="render(selectedDetail.changelog)"
         />
 
-        <div
-          v-if="selectedDetail && !loading && selectedDetail.dependencies.length > 0"
-          class="text-caption mx-4 mt-2 flex items-center gap-2"
-          style="color: rgba(var(--v-theme-on-surface), 0.85)"
-        >
-          <v-icon size="small">device_hub</v-icon>
-          {{ t('dependencies.name') }}
-          <span class="opacity-70">
-            ({{ selectedDetail.dependencies.length }})
-          </span>
+        <!-- Dependencies -->
+        <div v-if="selectedDetail && !loading && selectedDetail.dependencies.length">
+          <v-divider class="mx-2 mb-4" />
+
+          <div
+            class="text-caption mx-4 flex items-center gap-2"
+            style="color: rgba(var(--v-theme-on-surface), 0.85)"
+          >
+            <v-icon size="small">device_hub</v-icon>
+            {{ t('dependencies.name') }}
+            <span class="opacity-70">({{ selectedDetail.dependencies.length }})</span>
+          </div>
+
+          <v-list class="transparent-background flex flex-col gap-2">
+            <v-list-item
+              v-for="(dependency, index) in selectedDetail.dependencies"
+              class="mx-2 p-3 rounded-lg"
+              :key="index"
+              :href="dependency.href"
+              :title="dependency.title"
+              :subtitle="dependency.description"
+            >
+              <template #prepend>
+                <v-avatar>
+                  <img width="40" :src="dependency.icon" />
+                </v-avatar>
+              </template>
+              <template #append>
+                <v-chip
+                  size="small"
+                  label
+                  variant="tonal"
+                  :color="getDepColor(dependency.dependencyType)"
+                >
+                  {{ dependency.dependencyType }}
+                </v-chip>
+              </template>
+            </v-list-item>
+          </v-list>
         </div>
 
+        <!-- Virtualized list -->
         <v-list
+          v-if="!selectedDetail"
           ref="containerRef"
-          class="overflow-auto"
+          class="transparent-background"
           color="transparent"
           :style="{
             height: `${totalHeight}px`,
@@ -151,7 +184,8 @@
           }"
         >
           <div
-            v-for="row of virtualRows"
+            v-for="row in virtualRows"
+            :class="row.index < all.length - 1 ? 'pb-2' : ''"
             :key="getKey(row.index)"
             :ref="measureElement"
             :data-index="row.index"
@@ -160,57 +194,37 @@
               top: 0,
               left: 0,
               width: '100%',
-              transform: `translateY(${row.start}px)`
+              transform: `translateY(${row.start + 12}px)`,
             }"
           >
-            <template v-if="loading">
-              <v-skeleton-loader
-                type="list-item-two-line, list-item-two-line"
-              />
-            </template>
-            <template v-else-if="selectedDetail">
-              <v-list-item
-                class="mx-2 rounded-lg"
-                :href="selectedDetail.dependencies[row.index].href"
-                :title="selectedDetail.dependencies[row.index].title"
-                :subtitle="selectedDetail.dependencies[row.index].description"
-              >
-                <template #prepend>
-                  <v-avatar>
-                    <img width="40" :src="selectedDetail.dependencies[row.index].icon">
-                  </v-avatar>
-                </template>
-                <template #append>
-                  <v-chip
-                    size="x-small"
-                    label
-                    variant="tonal"
-                    :color="getDepColor(selectedDetail.dependencies[row.index].dependencyType)"
-                  >
-                    {{ selectedDetail.dependencies[row.index].dependencyType }}
-                  </v-chip>
-                </template>
-              </v-list-item>
-            </template>
-            <template v-else>
-              <div
-                v-if="typeof all[row.index] === 'string'"
-                class="text-caption mx-4 mt-3 flex items-center gap-3 uppercase tracking-wider"
-                style="color: rgba(var(--v-theme-on-surface), 0.7)"
-              >
-                <v-divider class="flex-1" />
-                <span>{{ t('modrinth.featuredVersions') }}</span>
-                <v-divider class="flex-1" />
-              </div>
-              <StoreProjectInstallVersionDialogVersion
-                v-else
-                class="mx-2"
-                data-testid="install-version-item"
-                :disabled="loading"
-                :version="asAny(all[row.index])"
-                @click="onVersionClicked(asAny(all[row.index]))"
-              />
-            </template>
+            <v-skeleton-loader
+              v-if="loading"
+              type="list-item-two-line, list-item-two-line"
+              class="transparent-background"
+            />
+
+            <div
+              v-else-if="typeof all[row.index] === 'string'"
+              class="text-caption mx-4 my-3 flex items-center gap-3 uppercase tracking-wider"
+              style="color: rgba(var(--v-theme-on-surface), 0.7)"
+            >
+              <v-divider class="flex-1" />
+              <span>{{
+                all[row.index] === 'featured'
+                  ? t('modrinth.featuredVersions')
+                  : t('modrinth.otherVersions')
+              }}</span>
+              <v-divider class="flex-1" />
+            </div>
+
+            <StoreProjectInstallVersionDialogVersion
+              v-else
+              class="mx-2"
+              data-testid="install-version-item"
+              :disabled="loading"
+              :version="asAny(all[row.index])"
+              @click="onVersionClicked(asAny(all[row.index]))"
+            />
           </div>
         </v-list>
       </div>
@@ -286,72 +300,96 @@ const versionTypes = computed(() => {
   for (const v of props.versions) {
     if (!result.includes(v.version_type)) result.push(v.version_type)
   }
-  return result.map(v => ({ text: t(`versionType.${v}`), value: v }))
+  return result
+    .map((v) => ({ text: t(`versionType.${v}`), value: v }))
+    .sort((a, b) => (versionTypePriority[a.value] ?? 99) - (versionTypePriority[b.value] ?? 99))
 })
 
-const gameVersion = ref('' as string)
-const loader = ref('' as string)
-const versionType = ref('' as string)
+const gameVersion = ref(undefined as string | undefined)
+const loader = ref(undefined as string | undefined)
+const versionType = ref(undefined as string | undefined)
 
+// release > beta > alpha
+const versionTypePriority: Record<string, number> = {
+  release: 0,
+  beta: 1,
+  alpha: 2,
+}
+
+/** Featured versions first then other versions */
 const all = computed(() => {
-  const filtered = [] as StoreProjectVersion[]
-  for (const v of props.versions) {
-    if (gameVersion.value && !v.game_versions.includes(gameVersion.value)) continue
-    if (loader.value && !v.loaders.includes(loader.value)) continue
-    if (versionType.value && v.version_type !== versionType.value) continue
-    filtered.push(v)
+  const filtered = props.versions.filter((v) => {
+    if (gameVersion.value && !v.game_versions.includes(gameVersion.value)) return false
+    if (loader.value && !v.loaders.includes(loader.value)) return false
+    if (versionType.value && v.version_type !== versionType.value) return false
+    return true
+  })
+
+  // Sort game version > loader version > version type
+  const compareVersions = (a: StoreProjectVersion, b: StoreProjectVersion) => {
+    // Game version: newest first
+    const gameCompare = (b.game_versions[0] ?? '').localeCompare(
+      a.game_versions[0] ?? '',
+      undefined,
+      { numeric: true, sensitivity: 'base' },
+    )
+
+    if (gameCompare !== 0) return gameCompare
+
+    // Loader version: newest first
+    const loaderCompare = (b.loaders[0] ?? '').localeCompare(a.loaders[0] ?? '', undefined, {
+      numeric: true,
+      sensitivity: 'base',
+    })
+
+    if (loaderCompare !== 0) return loaderCompare
+    return (versionTypePriority[a.version_type] ?? 99) - (versionTypePriority[b.version_type] ?? 99)
   }
 
-  const originals = filtered
-  const groupByGameVersionsByLoader = {} as Record<string, Record<string, StoreProjectVersion[]>>
+  const sorted = [...filtered].sort(compareVersions)
 
-  for (const v of originals) {
-    const key = v.game_versions.join(' ')
-    if (!groupByGameVersionsByLoader[key]) {
-      groupByGameVersionsByLoader[key] = {}
-    }
-    const loaderKey = v.loaders.join(' ')
-    if (!groupByGameVersionsByLoader[key][loaderKey]) {
-      groupByGameVersionsByLoader[key][loaderKey] = []
-    }
+  // Group by game versions and loaders
+  const groups = new Map<string, StoreProjectVersion[]>()
 
-    groupByGameVersionsByLoader[key][loaderKey].push(v)
+  for (const v of sorted) {
+    const key = `${v.game_versions.join(' ')}|${v.loaders.join(' ')}`
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key)!.push(v)
   }
 
-  // Each game version, each loader should have a featured version
-  // If has release use release as featured, otherwise use beta, otherwise use alpha
-  const result = [] as StoreProjectVersion[]
-  for (const key in groupByGameVersionsByLoader) {
-    const versions = groupByGameVersionsByLoader[key]
-    for (const loaderKey in versions) {
-      const vers = versions[loaderKey]
-      const release = vers.find(v => v.version_type === 'release')
-      const beta = vers.find(v => v.version_type === 'beta')
-      const alpha = vers.find(v => v.version_type === 'alpha')
-      const ver = release || beta || alpha
-      if (ver) result.push(ver)
-    }
+  const featured: StoreProjectVersion[] = []
+
+  for (const versions of groups.values()) {
+    // Prefer release; fallback to beta, then alpha
+    const ver =
+      versions.find((v) => v.version_type === 'release') ??
+      versions.find((v) => v.version_type === 'beta') ??
+      versions.find((v) => v.version_type === 'alpha')
+
+    if (ver) featured.push(ver)
   }
 
-  const otherVersions = originals.filter(v => !result.includes(v))
+  // Preserve the sorted order for remaining versions
+  const otherVersions = sorted.filter((v) => !featured.includes(v))
 
-  if (otherVersions.length === 0) {
-    return result
-  }
-
-  return [...result, 'divider', ...otherVersions]
+  if (otherVersions.length === 0) return featured
+  return ['featured', ...featured, 'others', ...otherVersions]
 })
 
 // Select versions
 const loading = ref(false)
 const selectedDetail = shallowRef<StoreProjectVersionDetail | undefined>()
-watch(() => props.initialSelectedDetail, (v) => {
-  if (v) {
-    onVersionClicked(v)
-  } else {
-    selectedDetail.value = undefined
-  }
-}, { immediate: true })
+watch(
+  () => props.initialSelectedDetail,
+  (v) => {
+    if (v) {
+      onVersionClicked(v)
+    } else {
+      selectedDetail.value = undefined
+    }
+  },
+  { immediate: true },
+)
 async function onVersionClicked(version: StoreProjectVersion) {
   try {
     selectedDetail.value = {
@@ -392,23 +430,31 @@ function asAny(v: unknown): any {
 
 function getDepColor(type: string) {
   switch (type) {
-    case 'required': return 'error'
-    case 'optional': return 'info'
-    case 'incompatible': return 'warning'
-    case 'embedded': return 'success'
-    default: return 'grey'
+    case 'required':
+      return 'error'
+    case 'optional':
+      return 'info'
+    case 'incompatible':
+      return 'warning'
+    case 'embedded':
+      return 'success'
+    default:
+      return 'grey'
   }
 }
 
-watch(() => props.modelValue, (newVal) => {
-  if (!newVal) {
-    selectedDetail.value = undefined
-  } else {
-    if (props.initialSelectedDetail) {
-      onVersionClicked(props.initialSelectedDetail)
+watch(
+  () => props.modelValue,
+  (newVal) => {
+    if (!newVal) {
+      selectedDetail.value = undefined
+    } else {
+      if (props.initialSelectedDetail) {
+        onVersionClicked(props.initialSelectedDetail)
+      }
     }
-  }
-})
+  },
+)
 const { render } = useMarkdown()
 
 // virtual scroll
@@ -416,9 +462,11 @@ const offsetTop = ref(0)
 const containerRef = ref<HTMLElement | VueInstance | null>(null)
 const scrollElement = ref<VueInstance | HTMLElement | null>(null)
 
-watch(containerRef, container => {
+watch(containerRef, (container) => {
   if (container) {
-    nextTick().then(() => { offsetTop.value = getEl(container)?.offsetTop || 0 })
+    nextTick().then(() => {
+      offsetTop.value = getEl(container)?.offsetTop || 0
+    })
   }
 })
 
@@ -428,17 +476,28 @@ function getKey(i: number) {
   return typeof v === 'string' ? v : v.id
 }
 
-const virtualizerOptions = computed(() => ({
-  count: selectedDetail.value ? (loading.value ? 4 : selectedDetail.value.dependencies.length) : all.value.length,
-  getScrollElement: () => getEl(scrollElement.value)/* ?.$el */ as any,
-  estimateSize: () => selectedDetail.value ? 62 : 79,
-  overscan: 10,
-  paddingStart: offsetTop.value,
-} satisfies Partial<VirtualizerOptions<HTMLElement, HTMLElement>>))
+const virtualizerOptions = computed(
+  () =>
+    ({
+      count: selectedDetail.value
+        ? loading.value
+          ? 4
+          : selectedDetail.value.dependencies.length
+        : all.value.length,
+      getScrollElement: () => getEl(scrollElement.value) /* ?.$el */ as any,
+      estimateSize: () => (selectedDetail.value ? 62 : 79),
+      overscan: 10,
+      paddingStart: offsetTop.value,
+    }) satisfies Partial<VirtualizerOptions<HTMLElement, HTMLElement>>,
+)
+
+const listPadding = 12
 
 const virtualizer = useVirtualizer(virtualizerOptions)
-const totalHeight = computed(() => virtualizer.value.getTotalSize())
-const virtualRows = computed(() => virtualizer.value.getVirtualItems() as (Omit<VirtualItem, 'key'> & { key: number })[])
+const totalHeight = computed(() => virtualizer.value.getTotalSize() + listPadding * 2)
+const virtualRows = computed(
+  () => virtualizer.value.getVirtualItems() as (Omit<VirtualItem, 'key'> & { key: number })[],
+)
 
 const measureElement = (el: any) => {
   if (!el) return
@@ -457,5 +516,19 @@ watch(selectedDetail, () => {
     }
   })
 })
-
 </script>
+
+<style scoped>
+.scroll-element {
+  margin: 0px 8px;
+}
+
+.scroll-element::-webkit-scrollbar-track {
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+
+.transparent-background {
+  background: transparent !important;
+}
+</style>

@@ -1353,6 +1353,7 @@ modrinth:
     name: Mod Loadery
   modpackSource:
     source: Źródło
+  otherVersions: Inne wersje
   projectId: Id projektu
   projectMembers: Członkowie projektu
   projectType:

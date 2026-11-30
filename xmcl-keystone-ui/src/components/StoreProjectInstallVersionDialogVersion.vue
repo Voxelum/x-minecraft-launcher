@@ -1,7 +1,7 @@
 <template>
   <v-list-item
     :key="version.id"
-    class="rounded-2xl"
+    class="rounded-2xl p-4"
     :disabled="disabled"
     :title="version.name"
     v-on="!noClick ? { click: () => emit('click', version) } : {}"
@@ -13,8 +13,8 @@
     </template>
 
     <template #subtitle>
-      <div class="flex">
-        <div class="mr-1">
+      <div class="flex items-center gap-2">
+        <div>
           {{ version.loaders.join(' ') }}
           <template v-if="version.game_versions.length > 0">
             {{
@@ -26,8 +26,8 @@
             }}
           </template>
         </div>
+        <span> • </span>
         <span :style="{ color: getColorCode(getColorForReleaseType(version.version_type)) }">
-          •
           {{ t(`versionType.${version.version_type}`) }}
         </span>
       </div>
