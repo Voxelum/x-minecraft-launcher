@@ -51,12 +51,11 @@
       <div v-if="isNarrowView" class="sticky-tabs-wrapper">
         <v-tabs
           v-model="activeSectionIndex"
+          class="sticky-tabs"
           align-tabs="center"
-          bg-color="transparent"
           color="primary"
           show-arrows
           :aria-label="t('setting.name', 2)"
-          class="rounded-lg"
           @update:model-value="onTabChange"
         >
           <v-tab v-for="item in sections" :key="item.id">
@@ -383,10 +382,13 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(var(--v-theme-surface), 0.95);
-  backdrop-filter: blur(8px);
   padding: 8px 0;
-  margin-bottom: 16px;
+}
+
+.sticky-tabs {
+  background: rgba(var(--v-theme-surface), 0.82);
+  backdrop-filter: blur(8px);
+  border-radius: var(--surface-menu-item-radius);
 }
 
 .content-wrapper {

@@ -21,7 +21,7 @@
           color="transparent"
           class="base-setting-sidebar__list bg-transparent"
           :selected="[activeSection]"
-          @update:selected="v => navigate((v[0] as string) ?? '')"
+          @update:selected="(v) => navigate((v[0] as string) ?? '')"
         >
           <v-list-item
             v-for="section in sections"
@@ -47,17 +47,14 @@
 
       <main class="base-setting-main">
         <v-tabs
-          class="base-setting-tabs"
           :model-value="activeSection"
+          class="base-setting-tabs"
+          align-tabs="center"
           color="primary"
           show-arrows
-          @update:model-value="value => navigate(value as string)"
+          @update:model-value="(value) => navigate(value as string)"
         >
-          <v-tab
-            v-for="section in sections"
-            :key="section.value"
-            :value="section.value"
-          >
+          <v-tab v-for="section in sections" :key="section.value" :value="section.value">
             <v-icon start size="18">{{ section.icon }}</v-icon>
             {{ section.title }}
           </v-tab>
@@ -65,36 +62,36 @@
 
         <div class="base-setting-scroll">
           <div ref="content" class="base-setting-content">
-          <template v-if="!targetQuery || targetQuery === 'general'">
-            <template v-if="isBedrock">
-              <BaseSettingGeneral />
-              <BaseSettingBedrockVersions />
+            <template v-if="!targetQuery || targetQuery === 'general'">
+              <template v-if="isBedrock">
+                <BaseSettingGeneral />
+                <BaseSettingBedrockVersions />
+              </template>
+              <template v-else>
+                <BaseSettingGeneral />
+                <BaseSettingVersions />
+                <BaseSettingJava />
+                <BaseSettingSync />
+                <BaseSettingLaunch />
+                <BaseSettingServer />
+              </template>
             </template>
-            <template v-else>
-              <BaseSettingGeneral />
-              <BaseSettingVersions />
-              <BaseSettingJava />
-              <BaseSettingSync />
-              <BaseSettingLaunch />
-              <BaseSettingServer />
+            <template v-else-if="targetQuery === 'modpack'">
+              <BaseSettingModpack />
+              <BaseSettingModpackFiles />
             </template>
-          </template>
-          <template v-else-if="targetQuery === 'modpack'">
-            <BaseSettingModpack />
-            <BaseSettingModpackFiles />
-          </template>
-          <template v-else-if="targetQuery === 'modrinth-project'">
-            <BaseSettingModrinthProject />
-          </template>
-          <template v-else-if="targetQuery === 'advanced'">
-            <BaseSettingAdvanced />
-          </template>
-          <template v-else-if="targetQuery === 'appearance'">
-            <BaseSettingAppearance />
-          </template>
-          <template v-else-if="targetQuery === 'server' && !isBedrock">
-            <BaseSettingServerManage />
-          </template>
+            <template v-else-if="targetQuery === 'modrinth-project'">
+              <BaseSettingModrinthProject />
+            </template>
+            <template v-else-if="targetQuery === 'advanced'">
+              <BaseSettingAdvanced />
+            </template>
+            <template v-else-if="targetQuery === 'appearance'">
+              <BaseSettingAppearance />
+            </template>
+            <template v-else-if="targetQuery === 'server' && !isBedrock">
+              <BaseSettingServerManage />
+            </template>
           </div>
         </div>
       </main>
@@ -112,29 +109,19 @@
       </div>
 
       <template #actions>
-        <v-btn
-          variant="text"
-          @click.stop="onReset"
-        >
+        <v-btn variant="text" @click.stop="onReset">
           {{ t('modified.reset') }}
         </v-btn>
-        <v-btn
-          color="primary"
-          variant="flat"
-          @click.stop="onSave"
-        >
+        <v-btn color="primary" variant="flat" @click.stop="onSave">
           {{ t('modified.save') }}
         </v-btn>
       </template>
     </v-snackbar>
-    <BaseSettingModUpgradeDialog
-      @upgrade="onUpgradeMods"
-      @skip="onSkipUpgrade"
-    />
+    <BaseSettingModUpgradeDialog @upgrade="onUpgradeMods" @skip="onSkipUpgrade" />
   </div>
 </template>
 
-<script lang=ts setup>
+<script lang="ts" setup>
 import { useAutoSaveLoad } from '@/composables'
 import { useBeforeLeave } from '@/composables/beforeLeave'
 import { useDialog } from '@/composables/dialog'
@@ -155,7 +142,6 @@ import BaseSettingJava from './BaseSettingJava.vue'
 import BaseSettingLaunch from './BaseSettingLaunch.vue'
 import BaseSettingSync from './BaseSettingSync.vue'
 import BaseSettingVersions from './BaseSettingVersions.vue'
-import { templateRef } from '@vueuse/core'
 import { kCompact } from '@/composables/scrollTop'
 import { useQuery } from '@/composables/query'
 import BaseSettingModpack from './BaseSettingModpack.vue'
@@ -170,7 +156,7 @@ import BaseSettingModrinthProject from './BaseSettingModrinthProject.vue'
 import { BaseSettingModUpgradeDialogKey } from '@/composables/instanceUpdate'
 import { useLatestBoundModrinthProject } from '@/composables/modrinthProjectBinding'
 
-const { isServer, name, instance, runtime } = injection(kInstance)
+const { name, instance, runtime } = injection(kInstance)
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
 const { edit: _edit } = injection(kInstances)
 const edit = useInstanceEdit(instance, _edit)
@@ -187,7 +173,13 @@ provide('modpackMetadata', modpackMetadataContext)
 
 // Mod upgrade feature
 const { mods } = injection(kInstanceModsContext)
-const { refresh: checkUpgrade, upgrade, upgradePolicy, skipVersion, getModsWithoutUpgrade } = injection(kModUpgrade)
+const {
+  refresh: checkUpgrade,
+  upgrade,
+  upgradePolicy,
+  skipVersion,
+  getModsWithoutUpgrade,
+} = injection(kModUpgrade)
 const { show: showModUpgradeDialog } = useDialog(BaseSettingModUpgradeDialogKey)
 
 // Check if the instance is modded (has a mod loader)
@@ -315,7 +307,7 @@ function observeSettingCards() {
 }
 
 onMounted(() => {
-  cardResizeObserver = new ResizeObserver(entries => {
+  cardResizeObserver = new ResizeObserver((entries) => {
     for (const entry of entries) {
       updateCardSpan(entry.target as HTMLElement)
     }
@@ -579,9 +571,9 @@ useTutorial(computed(() => {
   .base-setting-tabs {
     display: flex;
     flex: 0 0 auto;
-    border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
     background: rgba(var(--v-theme-surface), 0.82);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(8px);
+    border-radius: var(--surface-menu-item-radius);
   }
 
   .base-setting-scroll {
@@ -591,11 +583,10 @@ useTutorial(computed(() => {
   }
 }
 
-
 .base-setting .v-text-field--box input,
 .v-text-field--full-width input,
 .v-text-field--outlined input {
-  margin-top: 0
+  margin-top: 0;
 }
 
 .v-snack__wrapper {
@@ -621,7 +612,7 @@ useTutorial(computed(() => {
 
 .shake-animation {
   animation-name: shake;
-  animation-duration: .5s;
+  animation-duration: 0.5s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
