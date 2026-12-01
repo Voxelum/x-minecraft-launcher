@@ -166,7 +166,7 @@
         />
       </div>
     </template>
-    <div ref="scrollElement" class="visible-scroll modpack-files">
+    <div ref="scrollElement" class="!bg-transparent visible-scroll modpack-files">
       <InstanceManifestFileTree
         v-model="activeSelection"
         :loading="refreshing || serverRefreshing"
@@ -347,7 +347,6 @@
 
 <script lang="ts" setup>
 import InstanceManifestFileTree from '@/components/InstanceManifestFileTree.vue'
-import BaseSettingModrinthProjectCard from '@/components/BaseSettingModrinthProjectCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingCard from '@/components/SettingCard.vue'
 import { useRefreshable, useService } from '@/composables'
@@ -768,13 +767,7 @@ function openPublishDialog(project: Project) {
   }
 }
 
-const disabledBuild = computed(
-  () =>
-    !modpackMetadata.emitCurseforge &&
-    !modpackMetadata.emitModrinth &&
-    !modpackMetadata.emitPackwiz,
-)
-const { refresh: confirm, refreshing: exporting } = useRefreshable(async () => {
+const { refresh: confirm } = useRefreshable(async () => {
   try {
     const path = instance.value.path
     const result = await exportModpack({
@@ -837,7 +830,7 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped="true">
+<style scoped>
 .flex {
   padding: 6px 8px !important;
 }

@@ -69,7 +69,7 @@
         </div>
       </template>
 
-      <v-card class="overflow-hidden account-switcher-menu">
+      <v-card class="overflow-hidden account-switcher-menu mt-2">
         <v-list density="compact" class="py-1" bg-color="transparent" role="menu" :aria-label="t('userAccount.add')">
           <v-list-item
             v-for="entry of accountEntries"

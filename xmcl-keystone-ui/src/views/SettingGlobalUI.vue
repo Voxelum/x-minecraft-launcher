@@ -39,7 +39,7 @@
           </div>
         </div>
         <div class="md:col-span-7">
-          <v-list class="transparent-list">
+          <v-list class="!bg-transparent">
             <!-- Style -->
             <SettingItem
               :title="t('setting.sidebarStyle')"
@@ -254,7 +254,6 @@
         />
       </template>
     </SettingCard>
-
   </div>
 </template>
 
@@ -393,13 +392,6 @@ watch(sidebarStyle, (newStyle) => {
 </script>
 
 <style scoped>
-.v-card {
-}
-
-.transparent-bg {
-  background-color: transparent !important;
-}
-
 .style-option-card {
   cursor: pointer;
   transition: all 0.2s ease-in-out;

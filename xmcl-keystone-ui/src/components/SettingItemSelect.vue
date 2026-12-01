@@ -20,10 +20,18 @@
         :items="items"
         :aria-labelledby="titleId"
         :aria-describedby="description ? descriptionId : undefined"
+        :menu-props="{
+          offset: 8,
+        }"
       >
         <!-- Dropdown items -->
         <template #item="{ props, item, index }">
-          <v-list-item v-bind="props" prepend-gap="0" :class="{ 'mb-1': index < items.length - 1 }">
+          <v-list-item
+            v-bind="props"
+            prepend-gap="0"
+            class="select-none"
+            :class="{ 'mb-1': index < items.length - 1 }"
+          >
             <template v-if="item.icon" #prepend>
               <UniversalIcon :icon="item.icon" :size="24" class="mr-4" />
             </template>
@@ -80,6 +88,11 @@ const items = computed(() => {
 </script>
 
 <style scoped>
+:global(.v-select__content .v-list) {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
 .setting-item-select {
   min-width: 200px;
   max-width: 300px;

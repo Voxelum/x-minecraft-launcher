@@ -1,5 +1,5 @@
 <template>
-  <v-app v-if="!showSetup" class="h-full max-h-screen overflow-hidden select-none" :class="{ 'dark': isDark }">
+  <v-app v-if="!showSetup" class="h-full max-h-screen overflow-hidden select-none" :class="{ dark: isDark }">
     <AppBackground />
     <div v-if="!isBigPicture" class="w-full h-full absolute left-0 header-overlay" :style="{
       height: headerHeight + 70 + 'px',
@@ -21,7 +21,7 @@
         </router-view>
       </main>
     </div>
-    <AppContextMenu />
+    <AppContextMenu :class="{ 'workspace-side-panel-attached': hasAttachedWorkspacePanel }" />
     <AppNotifier />
     <AppOmniDialog :agent-enabled="true" />
     <AppAddInstanceDialog />
@@ -40,7 +40,7 @@
       <AppBigPictureView v-if="isBigPicture" />
     </transition>
   </v-app>
-  <v-app v-else class="h-full max-h-screen overflow-hidden" :class="{ 'dark': isDark }">
+  <v-app v-else class="h-full max-h-screen overflow-hidden" :class="{ dark: isDark }">
     <AppSystemBar no-user no-task />
     <div class="app-layout relative flex min-h-0 flex-1 overflow-hidden">
       <Setup @ready="onReady" />
@@ -51,7 +51,7 @@
   </v-app>
 </template>
 
-<script lang=ts setup>
+<script lang="ts" setup>
 import '@/assets/common.css'
 import AppImageDialog from '@/components/AppImageDialog.vue'
 import InstanceScreenshots from '@/views/InstanceScreenshots.vue'
@@ -72,7 +72,7 @@ import { kSettingsState } from '@/composables/setting'
 import { kTheme } from '@/composables/theme'
 import { kTutorial } from '@/composables/tutorial'
 import { kInFocusMode } from '@/composables/uiLayout'
-import { kSidebarSettings, useInjectSidebarSettings, useSidebarSettings } from '@/composables/sidebarSettings'
+import { kSidebarSettings, useSidebarSettings } from '@/composables/sidebarSettings'
 import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
 import AppAddInstanceDialog from '@/views/AppAddInstanceDialog.vue'
@@ -88,7 +88,7 @@ import AppSideBarClassic from '@/views/AppSideBarClassic.vue'
 import AppSideBarNotch from '@/views/AppSideBarNotch.vue'
 import AppSystemBar from '@/views/AppSystemBar.vue'
 import Setup from '@/views/Setup.vue'
-import { useLocalStorage, useMediaQuery, usePreferredColorScheme, usePreferredDark } from '@vueuse/core'
+import { useLocalStorage, useMediaQuery } from '@vueuse/core'
 import { kInstanceLauncher, useInstanceLauncher } from '@/composables/instanceLauncher'
 import { kMinecraftFriends, useMinecraftFriendsImpl } from '@/composables/minecraftFriends'
 import { useUserMenuControl } from '@/composables/userMenu'
@@ -127,7 +127,6 @@ const { state } = injection(kSettingsState)
 const dialogModel = injection(kDialogModel)
 const lazyDialogComponent = computed(() => lazyDialogComponents[dialogModel.current.value.dialog as keyof typeof lazyDialogComponents])
 const developerMode = computed(() => state.value?.developerMode ?? false)
-
 
 const bigPicture = useBigPicture()
 provide(kBigPicture, bigPicture)
@@ -245,7 +244,6 @@ useAuthProfileImportNotification(notify)
 </script>
 
 <style scoped>
-
 .clip-head {
   clip-path: inset(0px 30px 30px 0px) !important;
   width: 64px;
@@ -263,13 +261,8 @@ img {
   object-fit: contain;
 }
 
-.workspace-side-panel-attached :deep(.sidebar) {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.workspace-side-panel-attached :deep(.sidebar-notch--left .sidebar-notch__container) {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+/* remove extra padding from the me-profile-panel container */
+.workspace-side-panel-attached :deep(.me-profile-panel-container) {
+  padding-left: 0;
 }
 </style>

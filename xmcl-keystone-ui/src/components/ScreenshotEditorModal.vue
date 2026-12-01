@@ -5,6 +5,7 @@
     transition="dialog-bottom-transition"
     class="screenshot-editor-dialog select-none"
     @update:model-value="$emit('update:modelValue', $event)"
+    :content-props="{ style: { '--surface-dialog-radius': '0px' } }"
   >
     <div class="flex flex-col h-full w-full bg-[#1e1e1e] text-white overflow-hidden">
       <!-- Top Header / Main Toolbar -->

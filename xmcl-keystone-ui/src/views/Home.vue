@@ -9,7 +9,7 @@
     <transition name="slide-y-reverse-transition" mode="out-in">
       <div v-if="!isFocus" class="mx-3 relative">
         <Transition name="slide-y-reverse-transition">
-          <div v-if="!isBedrock" class="flex items-center justify-center gap-1 sticky top-40 z-3">
+          <div v-if="!isBedrock" class="flex items-center justify-center gap-1 sticky top-21 z-3">
             <v-divider class="divider mx-0" />
             <v-btn
               class="z-4"

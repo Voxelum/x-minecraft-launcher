@@ -11,11 +11,7 @@
       v-if="sourceLabel"
       class="upstream-header__source absolute top-3 right-3 z-2 flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-md"
     >
-      <v-icon
-        v-if="sourceIcon"
-        size="14"
-        :color="sourceColor"
-      >
+      <v-icon v-if="sourceIcon" size="14" :color="sourceColor">
         {{ sourceIcon }}
       </v-icon>
       <span class="text-[10px] font-bold uppercase tracking-wider">
@@ -65,19 +61,11 @@
       class="upstream-header__categories flex justify-center gap-1.5 px-6 mt-4"
       :class="{ 'flex-wrap': !dense }"
     >
-      <CategoryChip
-        v-for="v of value.categories"
-        :key="v.id"
-        :item="v"
-        :small="dense"
-        outlined
-      />
+      <CategoryChip v-for="v of value.categories" :key="v.id" :item="v" :small="dense" outlined />
     </div>
 
     <!-- Info stats (compact pill rows) -->
-    <div
-      class="upstream-header__infos px-6 mt-5"
-    >
+    <div class="upstream-header__infos px-6 mt-5">
       <div class="upstream-header__infos-grid">
         <div
           v-for="info of value.infos"
@@ -97,16 +85,8 @@
     </div>
 
     <!-- CTA -->
-    <div
-      v-if="!dense"
-      class="upstream-header__cta px-6 pb-6 pt-5 flex justify-center"
-    >
-      <v-btn
-        color="primary"
-        variant="tonal"
-        append-icon="open_in_new"
-        @click="push(value.store)"
-      >
+    <div v-if="!dense" class="upstream-header__cta px-6 pb-6 pt-5 flex justify-center">
+      <v-btn color="primary" variant="tonal" append-icon="open_in_new" @click="push(value.store)">
         {{ t('store.name') }}
       </v-btn>
     </div>
@@ -252,7 +232,9 @@ const sourceLabel = computed(() => {
 .upstream-header__info-text {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   min-width: 0;
   flex: 1;
   overflow: hidden;

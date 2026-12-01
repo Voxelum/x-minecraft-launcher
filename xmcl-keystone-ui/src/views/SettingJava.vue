@@ -57,7 +57,7 @@
               {{ t('java.change') }}
             </v-btn>
           </template>
-          <v-card width="540" max-width="90vw" max-height="60vh" class="overflow-auto">
+          <v-card width="540" max-width="90vw" max-height="60vh" class="overflow-auto mt-3">
             <JavaList
               :value="preferredJava || emptyJava"
               :items="javas"
@@ -82,7 +82,7 @@
       <v-divider class="mt-4 mb-1" />
 
       <!-- Installed Java Profiles -->
-      <v-list class="overflow-y-auto" max-height="1050">
+      <v-list class="!bg-transparent overflow-y-auto" max-height="1050">
         <div
           v-for="(item, index) in javas"
           :key="item.path"
@@ -132,26 +132,26 @@
             <v-list-item-subtitle>{{ item.path }}</v-list-item-subtitle>
 
             <template #append>
-              <v-btn
-                v-if="item.valid"
-                v-shared-tooltip="() => t('java.openFolder')"
-                icon
-                variant="text"
-                size="small"
-                @click.stop="showItemInDirectory(item.path)"
-              >
-                <v-icon>folder_open</v-icon>
-              </v-btn>
-              <v-btn
-                v-shared-tooltip="() => t('shared.delete')"
-                icon
-                variant="text"
-                size="small"
-                color="red"
-                @click.stop="onRemoveJava(item)"
-              >
-                <v-icon>delete</v-icon>
-              </v-btn>
+              <div class="flex gap-2">
+                <v-btn
+                  v-if="item.valid"
+                  v-shared-tooltip="() => t('java.openFolder')"
+                  icon
+                  variant="text"
+                  @click.stop="showItemInDirectory(item.path)"
+                >
+                  <v-icon>folder_open</v-icon>
+                </v-btn>
+                <v-btn
+                  v-shared-tooltip="() => t('shared.delete')"
+                  icon
+                  variant="text"
+                  color="red"
+                  @click.stop="onRemoveJava(item)"
+                >
+                  <v-icon>delete</v-icon>
+                </v-btn>
+              </div>
             </template>
           </v-list-item>
 
@@ -296,10 +296,6 @@ useEventListener('beforeunload', saveOnLeave)
 </script>
 
 <style scoped>
-:deep(.transparent-list) {
-  background: transparent !important;
-}
-
 .java-profile-item.has-divider {
   border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
   padding-bottom: 16px;

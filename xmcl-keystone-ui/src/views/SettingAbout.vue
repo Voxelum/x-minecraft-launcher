@@ -59,9 +59,9 @@
           <div class="text-subtitle-2 font-weight-bold mb-2 opacity-80">
             {{ t('setting.about') }}
           </div>
-          <pre
-            class="debug-info-code pa-4 text-caption font-mono"
-          ><code>{{ debugInfo }}</code></pre>
+          <div class="debug-info p-3">
+            <pre class="debug-info-code text-caption font-mono"><code>{{ debugInfo }}</code></pre>
+          </div>
         </div>
 
         <v-divider class="my-6 opacity-20" />
@@ -243,12 +243,20 @@ const { data: contributors } = useSWRV<{ login: string; avatar_url: string; html
 </script>
 
 <style scoped>
-.debug-info-code {
+.debug-info {
   background: rgba(0, 0, 0, 0.25);
   border: var(--card-subsection-border);
   border-radius: var(--card-item-radius);
+}
+
+.debug-info::-webkit-scrollbar-track {
+  margin: 8px 0px;
+}
+
+.debug-info-code {
   color: rgba(var(--v-theme-on-surface), 0.85);
-  max-height: 180px;
+  max-height: 262px;
+  margin: 0px;
   overflow-y: auto;
   white-space: pre-wrap;
   word-break: break-all;

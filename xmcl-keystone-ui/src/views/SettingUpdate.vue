@@ -35,42 +35,37 @@
           <v-icon>refresh</v-icon>
         </v-btn>
       </template>
-      
+
       <template #title>
-        {{ t("setting.latestVersion") }}
+        {{ t('setting.latestVersion') }}
       </template>
 
       <template #subtitle>
-        <span :class="{'success--text': !hasNewUpdate, 'primary--text': hasNewUpdate}">
+        <span :class="{ 'success--text': !hasNewUpdate, 'primary--text': hasNewUpdate }">
           v{{ version }}
-          {{ hasNewUpdate && updateInfo ? `-> ${updateInfo.name}` : "" }}
+          {{ hasNewUpdate && updateInfo ? `-> ${updateInfo.name}` : '' }}
         </span>
-        <v-chip
-          v-if="hasNewUpdate"
-          size="x-small"
-          color="primary"
-          class="ml-2"
-          label
-        >
-          NEW
-        </v-chip>
+        <v-chip v-if="hasNewUpdate" size="x-small" color="primary" class="ml-2" label> NEW </v-chip>
       </template>
-      
+
       <template #action>
         <v-btn
+          class="update-button"
           :loading="checkingUpdate || installing"
           :disabled="updateStatus === 'none'"
-          :color="updateStatus !== 'none' ? 'primary' : ''"
+          :color="updateStatus !== 'none' ? 'primary' : undefined"
           :outlined="updateStatus === 'none'"
           @click="showUpdateInfo()"
-         size="small">
+          size="small"
+          variant="tonal"
+        >
           <v-icon start size="small" v-if="updateStatus !== 'none'">system_update</v-icon>
           {{
-            updateStatus === "none"
-              ? t("launcherUpdate.alreadyLatest")
-              : updateStatus === "pending"
-                ? t("launcherUpdate.updateToThisVersion")
-                : t("launcherUpdate.installAndQuit")
+            updateStatus === 'none'
+              ? t('launcherUpdate.alreadyLatest')
+              : updateStatus === 'pending'
+                ? t('launcherUpdate.updateToThisVersion')
+                : t('launcherUpdate.installAndQuit')
           }}
         </v-btn>
       </template>
@@ -94,15 +89,29 @@ const disableUpdate = false // state.env !== 'raw'
 function openReleases() {
   window.open('https://github.com/voxelum/x-minecraft-launcher/releases', 'browser')
 }
-const { updateInfo, installing, updateStatus, checkUpdate, checkingUpdate, version, updateStateReady, updateUnavailable, updateCapabilityReason, manualCheckRequested } = injection(kUpdateSettings)
+const {
+  updateInfo,
+  installing,
+  updateStatus,
+  checkUpdate,
+  checkingUpdate,
+  version,
+  updateStateReady,
+  updateUnavailable,
+  updateCapabilityReason,
+  manualCheckRequested,
+} = injection(kUpdateSettings)
 const hasNewUpdate = computed(() => updateStatus.value !== 'none' && !!updateInfo.value?.newUpdate)
 const { t } = useI18n()
-
 </script>
 
 <style scoped>
 :deep(.transparent-list) {
   background: transparent !important;
+}
+
+.update-button.v-btn--disabled {
+  opacity: 1;
 }
 
 .v-card {

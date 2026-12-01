@@ -118,9 +118,9 @@
     <div class="contents lg:(flex flex-col flex-1 overflow-hidden relative)">
       <div
         id="store-search"
-        class="store-search-bar order-first lg:order-none flex-none px-6 lg:px-10 py-5 sticky top-0 z-10 backdrop-blur-md border-b border-divider/40"
+        class="store-search-bar order-first lg:order-none flex-none px-6 lg:px-10 py-5 sticky top-0 z-10"
       >
-        <div class="max-w-3xl">
+        <div class="max-w-3xl mx-auto">
           <v-text-field
             ref="filter"
             v-model="keyword"
@@ -309,7 +309,6 @@ import ModrinthIcon from '@/components/ModrinthIcon.vue'
 import StoreExploreCardModern from '@/components/StoreExploreCardModern.vue'
 import StoreGallery from '@/components/StoreGallery.vue'
 import { kCurseforgeCategories, useCurseforgeCategoryI18n } from '@/composables/curseforge'
-import { useDateString } from '@/composables/date'
 import { kModrinthTags } from '@/composables/modrinth'
 import { useQuery, useQueryNumber, useQueryStringArray } from '@/composables/query'
 import { useSortByItems } from '@/composables/sortBy'
@@ -362,10 +361,9 @@ const pageSize = 20
 
 // --- Data Fetching Logic ---
 const tCategory = useCurseforgeCategoryI18n()
-const { getDateString } = useDateString()
 const galleryMappings = ref<Record<string, { name: string; description: string }>>({})
 
-const { items, isSearching, searchError, pageCount, sources } = useSearchedItems({
+const { items, isSearching, pageCount, sources } = useSearchedItems({
   query,
   gameVersion,
   modLoaders,
@@ -516,7 +514,7 @@ const activeTags = computed(() => {
   if (gameVersion.value)
     tags.push({ id: gameVersion.value, text: gameVersion.value, type: 'version' })
   if (sortQuery.value) {
-    const label = sortBy.value.find(item => item.value === sort.value)?.text || ''
+    const label = sortBy.value.find((item) => item.value === sort.value)?.text || ''
     tags.push({
       id: sort.value,
       text: label,
@@ -547,7 +545,7 @@ const activeTags = computed(() => {
 
 const selectedCount = computed(() => activeTags.value.length)
 
-function removeTag(tag: typeof activeTags.value[number]) {
+function removeTag(tag: (typeof activeTags.value)[number]) {
   if (tag.type === 'sort') {
     replace({ query: { ...route.query, sort: undefined, sortOrder: undefined, page: '1' } })
   }
@@ -617,10 +615,6 @@ useTutorial(
 <style scoped>
 .store-entry {
   user-select: none;
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {

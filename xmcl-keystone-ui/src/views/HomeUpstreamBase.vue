@@ -235,7 +235,7 @@ watch(_only, () => {
 <style scoped>
 .upstream-base__sidebar {
   position: sticky;
-  top: 16px;
+  top: 120px;
   display: flex;
   flex-direction: column;
   gap: 12px;

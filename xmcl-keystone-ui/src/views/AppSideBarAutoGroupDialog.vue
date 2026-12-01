@@ -89,16 +89,9 @@ function onUngroupNow() {
 </script>
 
 <template>
-  <v-dialog
-    v-model="isShown"
-    width="540"
-  >
-    <v-card
-      theme="dark"
-      class="flex flex-col rounded-3xl border border-white/10 bg-[#141416]/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
-      elevation="0"
-    >
-      <div class="flex items-center justify-between px-6 pt-5 pb-3 border-b border-white/5">
+  <v-dialog v-model="isShown" width="540">
+    <v-card theme="dark" class="flex flex-col overflow-hidden" elevation="0">
+      <div class="flex items-center justify-between px-6 pt-5 pb-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center border border-primary/25 shadow-sm">
             <v-icon size="20" color="primary">sort</v-icon>
@@ -124,6 +117,8 @@ function onUngroupNow() {
           <v-icon size="18">close</v-icon>
         </v-btn>
       </div>
+
+      <v-divider />
 
       <v-card-text class="overflow-y-auto max-h-[75vh] px-6 py-5 visible-scroll space-y-5">
         <div
@@ -234,8 +229,9 @@ function onUngroupNow() {
         </div>
       </v-card-text>
 
-      <v-divider class="border-white/5" />
-      <div class="flex items-center justify-between px-6 py-4 bg-white/[0.01]">
+      <v-divider />
+
+      <div class="flex items-center justify-between px-6 py-4">
         <v-btn
           variant="text"
           color="error"

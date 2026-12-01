@@ -142,7 +142,7 @@
             <span class="opacity-70">({{ selectedDetail.dependencies.length }})</span>
           </div>
 
-          <v-list class="transparent-background flex flex-col gap-2">
+          <v-list class="!bg-transparent flex flex-col gap-2">
             <v-list-item
               v-for="(dependency, index) in selectedDetail.dependencies"
               class="mx-2 p-3 rounded-lg"
@@ -174,7 +174,7 @@
         <v-list
           v-if="!selectedDetail"
           ref="containerRef"
-          class="transparent-background"
+          class="!bg-transparent"
           color="transparent"
           :style="{
             height: `${totalHeight}px`,
@@ -526,9 +526,5 @@ watch(selectedDetail, () => {
 .scroll-element::-webkit-scrollbar-track {
   margin-top: 8px;
   margin-bottom: 32px;
-}
-
-.transparent-background {
-  background: transparent !important;
 }
 </style>

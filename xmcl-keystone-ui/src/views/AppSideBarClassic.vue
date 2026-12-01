@@ -1,129 +1,111 @@
 <template>
-  <div
-    v-if="!isHorizontal"
-    data-testid="app-sidebar"
-    role="navigation"
-    aria-orientation="vertical"
-    :aria-label="navigationAriaLabel"
-    class="sidebar moveable z-10"
-    :style="{ 'backdrop-filter': `blur(${blurSidebar}px)`, backgroundColor: sideBarColor }"
-  >
-    <div v-roving-tabindex role="group" class="sidebar__section">
-      <button
-        v-shared-tooltip.right="() => t('shared.back')"
-        type="button"
-        class="sidebar-back-btn non-moveable"
-        :aria-label="backAriaLabel"
-        @click="goBack"
-      >
-        <v-icon :size="18">
-          arrow_back
-        </v-icon>
-      </button>
-
-      <AppSideBarItem
-        id="my-stuff-button"
-        data-testid="nav-accounts"
-        v-shared-tooltip.right="() => t('myStuff')"
-        to="/me"
-        :aria-label="myStuffAriaLabel"
-        @contextmenu.prevent="onAccountContextMenu"
-      >
-        <PlayerAvatar
-          class="overflow-hidden rounded-full"
-          :src="gameProfile?.textures?.SKIN?.url"
-          :dimension="32"
-        />
-      </AppSideBarItem>
-
-      <AppSideBarItem
-        data-testid="nav-store"
-        v-shared-tooltip.right="() => t('store.name', 2)"
-        to="/store"
-        :aria-label="storeAriaLabel"
-      >
-        <v-icon class="sidebar-item__icon" :size="28">
-          store
-        </v-icon>
-      </AppSideBarItem>
-
-      <AppSideBarItem
-        data-testid="nav-agent"
-        v-shared-tooltip.right="agentTooltip"
-        clickable
-        :aria-label="agentAriaLabel"
-        @click="openAgent"
-      >
-        <v-badge
-          v-if="agentConfirmationPending"
-          data-testid="nav-agent-confirmation"
-          color="warning"
-          dot
-          location="top end"
-        >
-          <v-icon class="sidebar-item__icon" color="warning" :size="23">priority_high</v-icon>
-        </v-badge>
-        <v-progress-circular
-          v-else-if="agentRunningInBackground"
-          data-testid="nav-agent-running"
-          class="sidebar-item__icon"
-          color="primary"
-          indeterminate
-          :size="22"
-          :width="2"
-        />
-        <v-icon v-else class="sidebar-item__icon" :size="23">
-          smart_toy
-        </v-icon>
-      </AppSideBarItem>
-    </div>
-
-    <div class="sidebar__divider" />
-
+  <div v-if="!isHorizontal" class="sidebar-container">
     <div
-      ref="instancesScrollEl"
-      v-roving-tabindex
-      role="group"
-      class="sidebar__instances"
+      data-testid="app-sidebar"
+      role="navigation"
+      aria-orientation="vertical"
+      :aria-label="navigationAriaLabel"
+      class="sidebar moveable z-10"
+      :style="{ 'backdrop-filter': `blur(${blurSidebar}px)`, backgroundColor: sideBarColor }"
     >
-      <AppSideBarInstances />
-    </div>
-
-    <div class="sidebar__divider" />
-
-    <div v-roving-tabindex role="group" class="sidebar__section">
-      <AppSideBarItem
-        data-testid="nav-multiplayer"
-        v-shared-tooltip.right="() => t('multiplayer.togetherName')"
-        clickable
-        :active="isMultiplayerActive"
-        :aria-label="multiplayerAriaLabel"
-        @click="goMultiplayer"
-      >
-        <v-icon class="sidebar-item__icon" :size="23">
-          hub
-        </v-icon>
-      </AppSideBarItem>
-
-      <AppSideBarItem
-        data-testid="nav-settings"
-        v-shared-tooltip.right="() => t('setting.name', 2)"
-        to="/setting"
-        :aria-label="settingsAriaLabel"
-      >
-        <v-badge
-          right
-          overlap
-          :model-value="state?.updateStatus !== 'none'"
+      <div v-roving-tabindex role="group" class="sidebar__section">
+        <button
+          v-shared-tooltip.right="() => t('shared.back')"
+          type="button"
+          class="sidebar-back-btn non-moveable"
+          :aria-label="backAriaLabel"
+          @click="goBack"
         >
-          <template #badge>
-            <span aria-hidden="true">{{ 1 }}</span>
-          </template>
-          <v-icon class="sidebar-item__icon">
-            settings
-          </v-icon>
-        </v-badge>
-      </AppSideBarItem>
+          <v-icon :size="18">arrow_back</v-icon>
+        </button>
+
+        <AppSideBarItem
+          id="my-stuff-button"
+          data-testid="nav-accounts"
+          v-shared-tooltip.right="() => t('myStuff')"
+          to="/me"
+          :aria-label="myStuffAriaLabel"
+          @contextmenu.prevent="onAccountContextMenu"
+        >
+          <PlayerAvatar
+            class="overflow-hidden rounded-full"
+            :src="gameProfile?.textures?.SKIN?.url"
+            :dimension="32"
+          />
+        </AppSideBarItem>
+
+        <AppSideBarItem
+          data-testid="nav-store"
+          v-shared-tooltip.right="() => t('store.name', 2)"
+          to="/store"
+          :aria-label="storeAriaLabel"
+        >
+          <v-icon class="sidebar-item__icon" :size="28">store</v-icon>
+        </AppSideBarItem>
+
+        <AppSideBarItem
+          data-testid="nav-agent"
+          v-shared-tooltip.right="agentTooltip"
+          clickable
+          :aria-label="agentAriaLabel"
+          @click="openAgent"
+        >
+          <v-badge
+            v-if="agentConfirmationPending"
+            data-testid="nav-agent-confirmation"
+            color="warning"
+            dot
+            location="top end"
+          >
+            <v-icon class="sidebar-item__icon" color="warning" :size="23">priority_high</v-icon>
+          </v-badge>
+          <v-progress-circular
+            v-else-if="agentRunningInBackground"
+            data-testid="nav-agent-running"
+            class="sidebar-item__icon"
+            color="primary"
+            indeterminate
+            :size="22"
+            :width="2"
+          />
+          <v-icon v-else class="sidebar-item__icon" :size="23">smart_toy</v-icon>
+        </AppSideBarItem>
+      </div>
+
+      <div class="sidebar__divider" />
+
+      <div ref="instancesScrollEl" v-roving-tabindex role="group" class="sidebar__instances">
+        <AppSideBarInstances />
+      </div>
+
+      <div class="sidebar__divider" />
+
+      <div v-roving-tabindex role="group" class="sidebar__section">
+        <AppSideBarItem
+          data-testid="nav-multiplayer"
+          v-shared-tooltip.right="() => t('multiplayer.togetherName')"
+          clickable
+          :active="isMultiplayerActive"
+          :aria-label="multiplayerAriaLabel"
+          @click="goMultiplayer"
+        >
+          <v-icon class="sidebar-item__icon" :size="23">hub</v-icon>
+        </AppSideBarItem>
+
+        <AppSideBarItem
+          data-testid="nav-settings"
+          v-shared-tooltip.right="() => t('setting.name', 2)"
+          to="/setting"
+          :aria-label="settingsAriaLabel"
+        >
+          <v-badge right overlap :model-value="state?.updateStatus !== 'none'">
+            <template #badge>
+              <span aria-hidden="true">{{ 1 }}</span>
+            </template>
+            <v-icon class="sidebar-item__icon">settings</v-icon>
+          </v-badge>
+        </AppSideBarItem>
+      </div>
     </div>
   </div>
 
@@ -232,11 +214,7 @@
         :aria-label="settingsAriaLabel"
         class="non-moveable"
       >
-        <v-badge
-          right
-          overlap
-          :model-value="state?.updateStatus !== 'none'"
-        >
+        <v-badge right overlap :model-value="state?.updateStatus !== 'none'">
           <template #badge>
             <span aria-hidden="true">{{ 1 }}</span>
           </template>
@@ -246,10 +224,7 @@
     </div>
   </div>
 
-  <AppSideBarAccountMenu
-    ref="accountMenu"
-    :location="isHorizontal ? 'bottom start' : 'end top'"
-  />
+  <AppSideBarAccountMenu ref="accountMenu" :location="isHorizontal ? 'bottom start' : 'end top'" />
 </template>
 
 <script lang="ts" setup>
@@ -332,6 +307,10 @@ useDragAutoScroll(instancesScrollEl)
 </script>
 
 <style scoped>
+.sidebar-container {
+  padding: 4px;
+}
+
 .sidebar {
   min-width: 80px;
   width: 80px;
@@ -340,6 +319,7 @@ useDragAutoScroll(instancesScrollEl)
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--surface-menu-item-radius);
   padding: 8px 0;
   overflow: hidden;
