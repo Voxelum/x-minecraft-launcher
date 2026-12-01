@@ -13,10 +13,7 @@
       class="!bg-transparent flex-shrink-0"
     />
 
-    <div
-      v-else-if="members && members.length"
-      class="grid grid-cols-2 lg:grid-cols-1 gap-1"
-    >
+    <div v-else-if="members && members.length" class="members-list">
       <div
         v-for="m of members"
         :key="m.id"
@@ -51,9 +48,14 @@ export interface TeamMember {
   url?: string
 }
 
-defineProps<{ members?: TeamMember[]; loading: boolean; error: any }>()
+defineProps<{
+  members?: TeamMember[]
+  loading: boolean
+  error: any
+}>()
 
 const { t } = useI18n()
+
 const onClick = (u: TeamMember) => {
   if (u.url) {
     window.open(u.url, 'browser')
@@ -62,10 +64,21 @@ const onClick = (u: TeamMember) => {
 </script>
 
 <style scoped>
+.store-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .store-section__header {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -74,8 +87,17 @@ const onClick = (u: TeamMember) => {
   margin-bottom: 8px;
 }
 
-.transparent-background {
-  background: transparent !important;
+.members-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: auto;
+}
+
+.members-list::-webkit-scrollbar-track {
+  margin-bottom: 8px;
 }
 
 .member-item {
@@ -86,6 +108,7 @@ const onClick = (u: TeamMember) => {
   border-radius: 8px;
   transition: background-color 0.15s ease;
 }
+
 .member-item.cursor-pointer:hover {
   background: rgba(var(--v-theme-on-surface), 0.06);
 }
