@@ -1,11 +1,5 @@
 <template>
-  <v-dialog
-    v-model="shown"
-    width="800"
-    max-width="95vw"
-    scrollable
-    transition="dialog-top-transition"
-  >
+  <v-dialog v-model="shown" width="800" max-width="95vw" scrollable transition="dialog-transition">
     <div class="omni-surface" :class="`omni-surface--${mode}`">
       <div class="omni-input-card">
         <v-textarea
@@ -76,11 +70,7 @@
         v-show="mode === 'command'"
         :agent-enabled="agentEnabled"
       />
-      <AppAgentChat
-        v-if="agentEnabled"
-        ref="agentPanel"
-        v-show="mode === 'agent'"
-      />
+      <AppAgentChat v-if="agentEnabled" ref="agentPanel" v-show="mode === 'agent'" />
     </div>
   </v-dialog>
 </template>
@@ -105,8 +95,8 @@ const inputRef = ref<{ $el: HTMLElement } | null>(null)
 const composing = ref(false)
 
 const activeInput = computed({
-  get: () => mode.value === 'command' ? commandInput.value : agentInput.value,
-  set: value => {
+  get: () => (mode.value === 'command' ? commandInput.value : agentInput.value),
+  set: (value) => {
     if (mode.value === 'command') commandInput.value = value
     else agentInput.value = value
   },

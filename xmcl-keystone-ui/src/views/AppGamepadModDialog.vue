@@ -2,7 +2,7 @@
   <v-dialog
     v-model="dialogShown"
     max-width="500"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <div class="gp-dialog gp-mod-dialog">
@@ -19,7 +19,7 @@
           {{ $t('gamepad.modSuggestTitle') }}
         </div>
 
-        <p class="text-sm mb-5" style="color: rgba(var(--v-theme-on-surface), 0.55); line-height: 1.6;">
+        <p class="text-sm pb-5" style="color: rgba(var(--v-theme-on-surface), 0.55); line-height: 1.6;">
           {{ $t('gamepad.modSuggestBody') }}
         </p>
 

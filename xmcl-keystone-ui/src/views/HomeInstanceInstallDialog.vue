@@ -2,7 +2,7 @@
   <v-dialog
     v-model="isShown"
     width="860"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <v-card class="select-none flex max-h-[90vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-xl">

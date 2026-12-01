@@ -2,7 +2,7 @@
   <v-dialog
     :model-value="modelValue"
     data-testid="install-version-dialog"
-    transition="fade-transition"
+    transition="dialog-transition"
     width="760"
     content-class="elevation-0"
     @update:model-value="$emit('update:modelValue', $event)"

@@ -3,7 +3,7 @@
     v-model="isShown"
     width="560"
     :persistent="false"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <div class="flex w-full max-h-[85vh] flex-col overflow-hidden">

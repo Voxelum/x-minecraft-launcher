@@ -241,7 +241,7 @@
     v-model="skippedDialogShown"
     max-width="640"
     scrollable
-    transition="fade-transition"
+    transition="dialog-transition"
   >
     <div
       class="select-none flex max-h-[85vh] flex-col overflow-hidden rounded-xl"

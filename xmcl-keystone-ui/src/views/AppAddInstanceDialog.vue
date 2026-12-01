@@ -3,8 +3,7 @@
     v-model="isShown"
     data-testid="add-instance-dialog"
     width="900"
-    :persistent="true"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <div class="surface-dialog-shell flex flex-col overflow-hidden">

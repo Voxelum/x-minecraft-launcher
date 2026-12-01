@@ -3,7 +3,7 @@
     v-model="dialogShown"
     max-width="480"
     persistent
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <div class="gp-dialog gp-steamdeck-dialog">
@@ -20,7 +20,7 @@
           {{ $t('gamepad.steamDeckTitle') }}
         </div>
 
-        <p class="text-sm mb-6" style="color: rgba(var(--v-theme-on-surface), 0.55); line-height: 1.6;">
+        <p class="text-sm pb-6" style="color: rgba(var(--v-theme-on-surface), 0.55); line-height: 1.6;">
           {{ $t('gamepad.steamDeckDesc') }}
         </p>
 
@@ -57,7 +57,6 @@ import { useI18n } from 'vue-i18n'
 import { useNotifier } from '@/composables/notifier'
 import { useDialog } from '@/composables/dialog'
 import { useService } from '@/composables/service'
-import { injection } from '@/util/inject'
 import { BaseServiceKey } from '@xmcl/runtime-api'
 import { useGamepad } from '@/composables/gamepad'
 import './gamepad.css'

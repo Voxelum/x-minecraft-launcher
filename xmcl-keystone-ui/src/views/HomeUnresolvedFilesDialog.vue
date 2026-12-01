@@ -2,7 +2,7 @@
   <v-dialog
     v-model="isShown"
     width="720"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <div

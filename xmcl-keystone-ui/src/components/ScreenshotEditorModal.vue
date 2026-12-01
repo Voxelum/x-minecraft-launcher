@@ -2,7 +2,7 @@
   <v-dialog
     :model-value="modelValue"
     fullscreen
-    transition="dialog-bottom-transition"
+    transition="dialog-transition"
     class="screenshot-editor-dialog select-none"
     @update:model-value="$emit('update:modelValue', $event)"
     :content-props="{ style: { '--surface-dialog-radius': '0px' } }"

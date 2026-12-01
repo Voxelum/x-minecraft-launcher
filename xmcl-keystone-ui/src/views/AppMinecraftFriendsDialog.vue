@@ -3,7 +3,7 @@
     v-model="isShown"
     width="500"
     :persistent="false"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <div

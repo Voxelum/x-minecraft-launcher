@@ -2,7 +2,7 @@
   <v-dialog
     v-model="isShownDialog"
     max-width="560"
-    transition="fade-transition"
+    transition="dialog-transition"
     :persistent="versionLoading"
   >
     <!-- Step 1: Modpack URL Input -->
