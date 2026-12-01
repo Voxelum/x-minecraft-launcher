@@ -2,7 +2,7 @@
   <v-dialog
     v-model="isShown"
     fullscreen
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="screenshot-lightbox"
     :content-props="{ style: { '--surface-dialog-radius': '0px' } }"
   >
@@ -81,7 +81,7 @@
         @mouseleave="endPan"
         @wheel.prevent="onWheel"
       >
-        <transition name="fade-transition">
+        <Transition name="lightbox-image">
           <img
             :key="currentItem.url"
             ref="imageEl"
@@ -92,7 +92,7 @@
             }"
             @load="onImageLoad"
           />
-        </transition>
+        </Transition>
 
         <!-- Prev button -->
         <v-btn
@@ -409,7 +409,24 @@ onUnmounted(() => {
   background: rgba(255, 255, 255, 0.1) !important;
   backdrop-filter: blur(8px);
 }
+
 .screenshot-lightbox__nav:hover {
   background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.lightbox-image-enter-active,
+.lightbox-image-leave-active {
+  position: absolute;
+  transition: opacity 350ms ease-in-out;
+}
+
+.lightbox-image-enter-from,
+.lightbox-image-leave-to {
+  opacity: 0;
+}
+
+.lightbox-image-enter-to,
+.lightbox-image-leave-from {
+  opacity: 1;
 }
 </style>
