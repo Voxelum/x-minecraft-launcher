@@ -2422,8 +2422,12 @@ userSkin:
   mosaicaryFailed: "Mosaicary kataloğu yüklenemedi. Tekrar aramayı deneyin."
   mosaicaryFound: "Bir oyuncuda bulundu"
   mosaicaryAuthor: "Yapan: {author}"
-  mosaicaryPrevious: "Önceki sayfa"
-  mosaicaryNext: "Sonraki sayfa"
+  catalog: "Katalog"
+  mosaicarySort: "Sıralama"
+  mosaicaryPopular: "Popüler"
+  mosaicaryNewest: "En yeni"
+  mosaicaryCount: "{count} skin"
+  mosaicaryRetry: "Tekrar dene"
   import: Cilt İçe Aktar
   importFile: Dosyadan Aç
   importLink: Bağlantıdan Aç

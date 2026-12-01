@@ -2480,8 +2480,12 @@ userSkin:
   mosaicaryFailed: "Non se puido cargar o catálogo de Mosaicary. Volve buscar."
   mosaicaryFound: "Atopada nun xogador"
   mosaicaryAuthor: "De {author}"
-  mosaicaryPrevious: "Páxina anterior"
-  mosaicaryNext: "Páxina seguinte"
+  catalog: "Catálogo"
+  mosaicarySort: "Orde"
+  mosaicaryPopular: "Populares"
+  mosaicaryNewest: "Máis recentes"
+  mosaicaryCount: "{count} skins"
+  mosaicaryRetry: "Tentar de novo"
   import: Importeer Skin
   importFile: Open van Bestand
   importLink: Open van Link

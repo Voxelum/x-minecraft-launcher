@@ -2589,8 +2589,12 @@ userSkin:
   mosaicaryFailed: "Mosaicary பட்டியலை ஏற்ற முடியவில்லை. மீண்டும் தேடவும்."
   mosaicaryFound: "ஒரு வீரரிடம் கண்டது"
   mosaicaryAuthor: "உருவாக்கியவர் {author}"
-  mosaicaryPrevious: "முந்தைய பக்கம்"
-  mosaicaryNext: "அடுத்த பக்கம்"
+  catalog: "பட்டியல்"
+  mosaicarySort: "வரிசை"
+  mosaicaryPopular: "பிரபலமானவை"
+  mosaicaryNewest: "புதியவை"
+  mosaicaryCount: "{count} ஸ்கின்கள்"
+  mosaicaryRetry: "மீண்டும் முயலவும்"
   classic: கிளாசிக்
   import: ஸ்கின் இறக்குமதி செய்
   importFile: கோப்பிலிருந்து திறக்கவும்

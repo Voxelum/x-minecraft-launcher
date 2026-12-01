@@ -2607,8 +2607,12 @@ userSkin:
   mosaicaryFailed: "Nie udało się wczytać katalogu Mosaicary. Wyszukaj ponownie."
   mosaicaryFound: "Znaleziona u gracza"
   mosaicaryAuthor: "Autor: {author}"
-  mosaicaryPrevious: "Poprzednia strona"
-  mosaicaryNext: "Następna strona"
+  catalog: "Katalog"
+  mosaicarySort: "Sortowanie"
+  mosaicaryPopular: "Popularne"
+  mosaicaryNewest: "Najnowsze"
+  mosaicaryCount: "Skinów: {count}"
+  mosaicaryRetry: "Spróbuj ponownie"
   uploadRejected: Minecraft odrzucił przesłanie tej skórki. Spróbuj ponownie później.
   invalidImageTitle: Nieprawidłowy obraz skórki
   invalidImage: Wybierz prawidłowy obraz skórki Minecraft.

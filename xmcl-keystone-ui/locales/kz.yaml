@@ -2477,8 +2477,12 @@ userSkin:
   mosaicaryFailed: "Mosaicary каталогын жүктеу мүмкін болмады. Қайта іздеп көріңіз."
   mosaicaryFound: "Ойыншыдан табылды"
   mosaicaryAuthor: "Авторы {author}"
-  mosaicaryPrevious: "Алдыңғы бет"
-  mosaicaryNext: "Келесі бет"
+  catalog: "Каталог"
+  mosaicarySort: "Сұрыптау"
+  mosaicaryPopular: "Танымал"
+  mosaicaryNewest: "Ең жаңа"
+  mosaicaryCount: "{count} скин"
+  mosaicaryRetry: "Қайталау"
   import: Теріді импорттау
   importFile: Файлдан ашу
   importLink: Сілтемеден ашу

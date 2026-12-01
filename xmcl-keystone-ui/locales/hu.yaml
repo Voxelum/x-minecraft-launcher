@@ -2534,8 +2534,12 @@ userSkin:
   mosaicaryFailed: "A Mosaicary katalógusa nem tölthető be. Próbálj újra keresni."
   mosaicaryFound: "Egy játékosnál talált kinézet"
   mosaicaryAuthor: "Készítette {author}"
-  mosaicaryPrevious: "Előző oldal"
-  mosaicaryNext: "Következő oldal"
+  catalog: "Katalógus"
+  mosaicarySort: "Rendezés"
+  mosaicaryPopular: "Népszerű"
+  mosaicaryNewest: "Legújabb"
+  mosaicaryCount: "{count} skin"
+  mosaicaryRetry: "Újra"
   import: Kinézet importálása
   importFile: Megnyitás fájlból
   importLink: Megnyitás linkről

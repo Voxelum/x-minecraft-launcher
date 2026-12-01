@@ -2570,8 +2570,12 @@ userSkin:
   mosaicaryFailed: "Mosaicary のカタログを読み込めませんでした。もう一度検索してください。"
   mosaicaryFound: "プレイヤーから取得"
   mosaicaryAuthor: "作者：{author}"
-  mosaicaryPrevious: "前のページ"
-  mosaicaryNext: "次のページ"
+  catalog: "カタログ"
+  mosaicarySort: "並べ替え"
+  mosaicaryPopular: "人気順"
+  mosaicaryNewest: "新着順"
+  mosaicaryCount: "{count} 件のスキン"
+  mosaicaryRetry: "再試行"
   import: インポート
   importFile: ファイルから開く
   importLink: リンクから開く

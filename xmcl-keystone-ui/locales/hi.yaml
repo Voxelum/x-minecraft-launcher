@@ -2589,8 +2589,12 @@ userSkin:
   mosaicaryFailed: "Mosaicary कैटलॉग लोड नहीं हो सका। फिर से खोजें।"
   mosaicaryFound: "किसी खिलाड़ी पर मिली"
   mosaicaryAuthor: "निर्माता {author}"
-  mosaicaryPrevious: "पिछला पृष्ठ"
-  mosaicaryNext: "अगला पृष्ठ"
+  catalog: "कैटलॉग"
+  mosaicarySort: "क्रम"
+  mosaicaryPopular: "लोकप्रिय"
+  mosaicaryNewest: "नवीनतम"
+  mosaicaryCount: "{count} स्किन"
+  mosaicaryRetry: "फिर से कोशिश करें"
   classic: क्लासिक
   import: त्वचा (Skin) आयात करें
   importFile: फ़ाइल से खोलें

@@ -2587,8 +2587,12 @@ userSkin:
   mosaicaryFailed: "تعذّر تحميل كتالوج Mosaicary. حاول البحث مرة أخرى."
   mosaicaryFound: "عُثر عليه لدى لاعب"
   mosaicaryAuthor: "بواسطة {author}"
-  mosaicaryPrevious: "الصفحة السابقة"
-  mosaicaryNext: "الصفحة التالية"
+  catalog: "الكتالوج"
+  mosaicarySort: "الترتيب"
+  mosaicaryPopular: "الأكثر شيوعًا"
+  mosaicaryNewest: "الأحدث"
+  mosaicaryCount: "عدد الجلود: {count}"
+  mosaicaryRetry: "إعادة المحاولة"
   classic: كلاسيكي
   import: استيراد سكن
   importFile: فتح من ملف

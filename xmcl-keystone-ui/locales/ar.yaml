@@ -2535,8 +2535,12 @@ userSkin:
   mosaicaryFailed: "تعذّر تحميل كتالوج Mosaicary. حاول البحث مرة أخرى."
   mosaicaryFound: "عُثر عليه لدى لاعب"
   mosaicaryAuthor: "بواسطة {author}"
-  mosaicaryPrevious: "الصفحة السابقة"
-  mosaicaryNext: "الصفحة التالية"
+  catalog: "الكتالوج"
+  mosaicarySort: "الترتيب"
+  mosaicaryPopular: "الأكثر شيوعًا"
+  mosaicaryNewest: "الأحدث"
+  mosaicaryCount: "عدد الجلود: {count}"
+  mosaicaryRetry: "إعادة المحاولة"
   import: استيراد الجلد
   importFile: فتح من ملف
   importLink: فتح من الرابط

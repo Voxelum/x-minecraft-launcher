@@ -2589,8 +2589,12 @@ userSkin:
   mosaicaryFailed: "Katalog Mosaicary tidak dapat dimuat. Coba cari lagi."
   mosaicaryFound: "Ditemukan pada pemain"
   mosaicaryAuthor: "Oleh {author}"
-  mosaicaryPrevious: "Halaman sebelumnya"
-  mosaicaryNext: "Halaman berikutnya"
+  catalog: "Katalog"
+  mosaicarySort: "Urutkan"
+  mosaicaryPopular: "Populer"
+  mosaicaryNewest: "Terbaru"
+  mosaicaryCount: "{count} skin"
+  mosaicaryRetry: "Coba lagi"
   classic: Klasik
   import: Impor Skin
   importFile: Buka dari Berkas

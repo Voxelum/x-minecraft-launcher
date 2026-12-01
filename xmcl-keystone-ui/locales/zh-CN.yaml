@@ -2704,8 +2704,12 @@ userSkin:
   mosaicaryFailed: 无法加载 Mosaicary 皮肤目录，请重新搜索。
   mosaicaryFound: 采集自玩家
   mosaicaryAuthor: 作者：{author}
-  mosaicaryPrevious: 上一页
-  mosaicaryNext: 下一页
+  catalog: "皮肤目录"
+  mosaicarySort: "排序"
+  mosaicaryPopular: "热门"
+  mosaicaryNewest: "最新"
+  mosaicaryCount: "共 {count} 个皮肤"
+  mosaicaryRetry: "重试"
   import: 导入皮肤
   importFile: 从文件导入
   importLink: 从链接导入

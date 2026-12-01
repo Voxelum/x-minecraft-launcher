@@ -2589,8 +2589,12 @@ userSkin:
   mosaicaryFailed: "Không thể tải danh mục Mosaicary. Hãy thử tìm lại."
   mosaicaryFound: "Tìm thấy trên người chơi"
   mosaicaryAuthor: "Tác giả: {author}"
-  mosaicaryPrevious: "Trang trước"
-  mosaicaryNext: "Trang sau"
+  catalog: "Danh mục"
+  mosaicarySort: "Sắp xếp"
+  mosaicaryPopular: "Phổ biến"
+  mosaicaryNewest: "Mới nhất"
+  mosaicaryCount: "{count} skin"
+  mosaicaryRetry: "Thử lại"
   classic: Cổ điển (Classic)
   import: Nhập trang phục (Skin)
   importFile: Mở từ tệp

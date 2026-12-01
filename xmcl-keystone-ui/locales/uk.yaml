@@ -2487,8 +2487,12 @@ userSkin:
   mosaicaryFailed: "Не вдалося завантажити каталог Mosaicary. Повторіть пошук."
   mosaicaryFound: "Знайдено у гравця"
   mosaicaryAuthor: "Автор: {author}"
-  mosaicaryPrevious: "Попередня сторінка"
-  mosaicaryNext: "Наступна сторінка"
+  catalog: "Каталог"
+  mosaicarySort: "Сортування"
+  mosaicaryPopular: "Популярні"
+  mosaicaryNewest: "Нові"
+  mosaicaryCount: "Скінів: {count}"
+  mosaicaryRetry: "Повторити"
   import: Імпортувати скін
   importFile: Відкрити з файлу
   importLink: Відкрити за посиланням

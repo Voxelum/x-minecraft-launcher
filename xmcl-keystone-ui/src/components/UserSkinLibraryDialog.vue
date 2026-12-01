@@ -178,7 +178,10 @@
                     <v-icon size="19" class="mr-2">link</v-icon>
                     {{ t('userSkin.urlOrPlayer') }}
                   </v-tab>
-                  <v-tab value="mosaicary" class="font-semibold text-sm">Mosaicary</v-tab>
+                  <v-tab value="mosaicary" class="font-semibold text-sm">
+                    <v-icon size="19" class="mr-2">auto_awesome_mosaic</v-icon>
+                    {{ t('userSkin.catalog') }}
+                  </v-tab>
                 </v-tabs>
 
                 <v-window v-model="importTab">

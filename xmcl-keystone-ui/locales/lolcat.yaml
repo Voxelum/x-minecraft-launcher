@@ -2480,8 +2480,12 @@ userSkin:
   mosaicaryFailed: "Cant load Mosaicary catalog. Try findin again."
   mosaicaryFound: "Found on a playur"
   mosaicaryAuthor: "By {author}"
-  mosaicaryPrevious: "Prev payj"
-  mosaicaryNext: "Next payj"
+  catalog: "Catalogz"
+  mosaicarySort: "Sortz"
+  mosaicaryPopular: "Populur"
+  mosaicaryNewest: "Newist"
+  mosaicaryCount: "{count} skinz"
+  mosaicaryRetry: "Try agin"
   import: IMPORT SKIN
   importFile: OPEN FROM FILE
   importLink: OPEN FROM LINK

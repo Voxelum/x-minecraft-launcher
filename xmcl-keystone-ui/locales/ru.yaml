@@ -1867,8 +1867,12 @@ userSkin:
   mosaicaryFailed: "Не удалось загрузить каталог Mosaicary. Повторите поиск."
   mosaicaryFound: "Найден у игрока"
   mosaicaryAuthor: "Автор: {author}"
-  mosaicaryPrevious: "Предыдущая страница"
-  mosaicaryNext: "Следующая страница"
+  catalog: "Каталог"
+  mosaicarySort: "Сортировка"
+  mosaicaryPopular: "Популярные"
+  mosaicaryNewest: "Новые"
+  mosaicaryCount: "Скинов: {count}"
+  mosaicaryRetry: "Повторить"
   import: Импортировать скин
   importFile: Импортировать из файла
   importLink: Импортировать из ссылки

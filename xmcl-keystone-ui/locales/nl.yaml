@@ -2477,8 +2477,12 @@ userSkin:
   mosaicaryFailed: "De Mosaicary-catalogus kon niet worden geladen. Zoek opnieuw."
   mosaicaryFound: "Gevonden bij een speler"
   mosaicaryAuthor: "Door {author}"
-  mosaicaryPrevious: "Vorige pagina"
-  mosaicaryNext: "Volgende pagina"
+  catalog: "Catalogus"
+  mosaicarySort: "Sorteren"
+  mosaicaryPopular: "Populair"
+  mosaicaryNewest: "Nieuwste"
+  mosaicaryCount: "{count} skins"
+  mosaicaryRetry: "Opnieuw proberen"
   import: Skin Importeren
   importFile: Openen van Bestand
   importLink: Openen van Link

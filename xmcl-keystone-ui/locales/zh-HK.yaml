@@ -2671,8 +2671,12 @@ userSkin:
   mosaicaryFailed: "無法載入 Mosaicary 外觀目錄，請重新搜尋。"
   mosaicaryFound: "取自玩家"
   mosaicaryAuthor: "作者：{author}"
-  mosaicaryPrevious: "上一頁"
-  mosaicaryNext: "下一頁"
+  catalog: "皮膚目錄"
+  mosaicarySort: "排序"
+  mosaicaryPopular: "熱門"
+  mosaicaryNewest: "最新"
+  mosaicaryCount: "共 {count} 個皮膚"
+  mosaicaryRetry: "重試"
   classic: 經典
   import: 匯入皮膚
   importFile: 從檔案匯入

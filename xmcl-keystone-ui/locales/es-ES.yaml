@@ -2544,8 +2544,12 @@ userSkin:
   mosaicaryFailed: "No se pudo cargar el catálogo de Mosaicary. Vuelve a buscar."
   mosaicaryFound: "Encontrada en un jugador"
   mosaicaryAuthor: "De {author}"
-  mosaicaryPrevious: "Página anterior"
-  mosaicaryNext: "Página siguiente"
+  catalog: "Catálogo"
+  mosaicarySort: "Orden"
+  mosaicaryPopular: "Populares"
+  mosaicaryNewest: "Más recientes"
+  mosaicaryCount: "{count} skins"
+  mosaicaryRetry: "Reintentar"
   classic: Clásico
   import: Importar skin
   importFile: Abrir desde archivo

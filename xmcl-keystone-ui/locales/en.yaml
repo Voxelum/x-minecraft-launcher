@@ -2681,8 +2681,12 @@ userSkin:
   mosaicaryFailed: Could not load the Mosaicary catalog. Try searching again.
   mosaicaryFound: Found on a player
   mosaicaryAuthor: By {author}
-  mosaicaryPrevious: Previous page
-  mosaicaryNext: Next page
+  catalog: "Catalog"
+  mosaicarySort: "Sort"
+  mosaicaryPopular: "Popular"
+  mosaicaryNewest: "Newest"
+  mosaicaryCount: "{count} skins"
+  mosaicaryRetry: "Try again"
   classic: Classic
   import: Import Skin
   importFile: Open from File
