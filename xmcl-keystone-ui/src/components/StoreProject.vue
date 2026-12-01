@@ -52,13 +52,13 @@
       </div>
     </div>
 
-    <div class="flex flex-col max-w-360 select-text">
+    <v-card class="flex flex-col max-w-360 select-text">
       <div
         v-if="project.htmlDescription"
-        class="markdown-body p-4"
+        class="markdown-body p-8"
         v-html="project.htmlDescription"
       />
-    </div>
+    </v-card>
 
     <StoreProjectInstallVersionDialog
       v-model="installDialog"
@@ -158,6 +158,10 @@ useGamepadAction('X', {
 </script>
 
 <style scoped>
+.v-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .project-sidebar {
   position: relative;
   min-width: 0;

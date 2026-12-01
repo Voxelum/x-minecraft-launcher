@@ -300,6 +300,7 @@
     </div>
   </SettingCard>
 </template>
+
 <script lang="ts" setup>
 import { runInRendererAction, type RendererActionScope } from '@/rendererAction'
 import SettingCard from '@/components/SettingCard.vue'
@@ -308,7 +309,6 @@ import { kInstance } from '@/composables/instance'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { kInstanceModsContext } from '@/composables/instanceMods'
 import { kInstanceSave } from '@/composables/instanceSave'
-import { kInstanceVersion } from '@/composables/instanceVersion'
 import { useInstanceVersionServerInstall } from '@/composables/instanceVersionServerInstall'
 import { kInstanceServerLaunch } from '@/composables/instanceServerLaunch'
 import { kRemoteServer } from '@/composables/remoteServer'
@@ -357,7 +357,6 @@ function stringifyServerProperties(properties: Record<string, string | number | 
 }
 
 const { launch, kill, serverCount, gameProcesses } = injection(kInstanceLaunch)
-const { serverVersionId } = injection(kInstanceVersion)
 const { runtime, path, instance } = injection(kInstance)
 const { editInstance } = useService(InstanceServiceKey)
 const { saves, revalidate } = injection(kInstanceSave)
@@ -908,20 +907,6 @@ useGamepadAction('X', {
   padding: 0 4px 10px;
 }
 
-.server-run__log {
-  height: 280px;
-  overflow: auto;
-  padding: 10px 12px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.22);
-  font-family: monospace;
-  font-size: 12px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  word-break: break-all;
-}
-
 /* EULA attention shake + highlight when launching without acceptance. */
 .eula-box {
   transition: background-color 0.3s ease;
@@ -989,11 +974,39 @@ useGamepadAction('X', {
 }
 
 /* Mod table */
+.server-run__mods {
+  background-color: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-radius: 8px;
+}
+
 .server-run__mods :deep(.v-data-table__th) {
   background-color: rgba(var(--v-theme-on-surface), 0.04);
 }
 
+.server-run__mods :deep(.v-data-table__th:first-child) {
+  border-radius: 8px 0 0 0;
+}
+
+.server-run__mods :deep(.v-data-table__th:last-child) {
+  border-radius: 0 8px 0 0;
+}
+
 .server-run__mods :deep(tbody tr:hover) {
   background-color: rgba(var(--v-theme-primary), 0.04);
+}
+
+.server-run__log {
+  height: 280px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
 }
 </style>
