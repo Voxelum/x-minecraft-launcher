@@ -483,6 +483,7 @@ gameType:
   survival: Tryb przetrwania
 help: Pomoc
 home: Strona główna
+import: Importuj
 importModpack:
   fromFileSubtitle: Wybierz plik .zip lub .mrpack
   fromUrl: Z linku / adresu URL...
@@ -505,7 +506,7 @@ installAssets:
 installAuthlibInjector: Zainstaluj authlib-injector
 installCurseforgeFile: Zainstaluj plik CurseForge
 installFabric:
-  name: Install Fabric
+  name: Instalacja Fabric
 installForge:
   downloadInstaller: Pobierz instalator
   name: Instalacja Forge

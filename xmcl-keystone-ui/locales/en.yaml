@@ -549,6 +549,7 @@ gameType:
   survival: Survival Mode
 help: Help
 home: Home
+import: Import
 importModpack:
   name: Import Modpack
   fromFileSubtitle: Choose .zip or .mrpack file

@@ -2,109 +2,115 @@
   <v-dialog
     v-model="isShown"
     hide-overlay
-    transition="dialog-bottom-transition"
+    transition="dialog-transition"
     scrollable
-    width="900"
+    max-width="900"
+    width="fit-content"
   >
-    <v-card>
-      <v-toolbar
-        class="moveable flex-1 flex-grow-0 rounded-none"
-        tabs
-      >
-        <v-toolbar-title class="text-white">
-          {{ t('setting.migrateFromOther') }}
-        </v-toolbar-title>
+    <v-card class="overflow-hidden pt-2 w-max max-w-full select-none">
+      <v-toolbar class="flex-1 flex-grow-0 px-3" color="transparent" height="64" flat>
+        <div class="d-flex align-center justify-center ml-2 ga-3 flex-grow-1">
+          <v-icon color="primary" size="24"> local_shipping </v-icon>
 
-        <v-spacer />
+          <v-toolbar-title class="text-base font-weight-bold tracking-tight">
+            {{ t('setting.migrateFromOther') }}
+          </v-toolbar-title>
+        </div>
+
         <v-btn
-          class="non-moveable"
+          class="non-moveable position-absolute"
+          style="right: 8px"
           icon
+          variant="text"
+          color="medium-emphasis"
+          size="small"
+          aria-label="Close dialog"
           @click="cancel"
         >
-          <v-icon>arrow_drop_down</v-icon>
+          <v-icon size="22">close</v-icon>
         </v-btn>
       </v-toolbar>
-      <ErrorView
-        v-if="error"
-        class="mx-6 my-4"
-        :error="error"
-        no-refresh
-      />
-      <v-window
-        v-model="step"
-        class="visible-scroll overflow-y-auto"
-      >
-        <v-window-item
-          class="max-h-[70vh]"
-          :value="1"
-        >
+
+      <v-divider class="mx-4 my-n2" />
+
+      <ErrorView v-if="error" class="mx-6 my-4" :error="error" no-refresh />
+
+      <v-window v-model="step" class="visible-scroll overflow-y-auto mx-4 mt-4 mb-2">
+        <v-window-item class="max-h-[70vh]" :value="1">
           <StepSelect @select="onSelectType" />
         </v-window-item>
-        <v-window-item
-          class="max-h-[70vh]"
-          :value="2"
-        >
-            <template v-if="manifest">
-              <v-list
-                color="transparent"
-                class="overflow-auto"
-              >
-                <v-list-subheader>
-                  {{ t('instanceDiscover.gameFolder', { count: activeFolders.length }) }}
-                </v-list-subheader>
-                <v-list-item
-                  v-for="folder in activeFolders"
-                  :key="folder"
-                  @click="onEnableFolder(folder)"
-                >
-                  <template #prepend>
-                    <v-avatar>
-                      <v-icon>
-                        folder
-                      </v-icon>
-                    </v-avatar>
-                  </template>
-                  <v-list-item-title>{{ basename(folder) }}</v-list-item-title>
-                  <v-list-item-subtitle>
-                    {{ folder }}
-                  </v-list-item-subtitle>
-                  <template #append>
-                    <v-checkbox
-                      :model-value="included.includes(folder)"
-                      hide-details
-                      readonly
-                      @click.stop="onEnableFolder(folder)"
-                    />
-                  </template>
-                </v-list-item>
-                <v-list-subheader>
-                  {{ t('instanceDiscover.instanceFolder', { count: manifest.instances.length }) }}
-                </v-list-subheader>
 
-                <InstanceItem
-                  v-for="m of manifest.instances"
-                  :key="m.path"
-                  :value="included.includes(m.path)"
-                  :runtime="m.options.runtime || { minecraft: '' }"
-                  :name="m.options.name"
-                  @select="onEnableFolder(m.path)"
-                />
-              </v-list>
-            </template>
-            <StepperFooter
-              class="px-6 pb-6 pt-4"
-              :disabled="importing"
-              :creating="importing"
-              create
-              @quit="cancel"
-              @create="onConfirm"
-            />
-          </v-window-item>
-        </v-window>
-      </v-card>
-    </v-dialog>
+        <v-window-item class="max-h-[70vh]" :value="2">
+          <template v-if="manifest">
+            <v-list class="!bg-transparent px-6">
+              <v-list-subheader>
+                {{ t('instanceDiscover.gameFolder', { count: activeFolders.length }) }}
+              </v-list-subheader>
+
+              <v-list-item
+                v-for="folder in activeFolders"
+                :key="folder"
+                class="py-2"
+                @click="onEnableFolder(folder)"
+              >
+                <template #prepend>
+                  <v-avatar>
+                    <v-icon>folder</v-icon>
+                  </v-avatar>
+                </template>
+
+                <v-list-item-title>{{ basename(folder) }}</v-list-item-title>
+
+                <v-list-item-subtitle>
+                  {{ folder }}
+                </v-list-item-subtitle>
+
+                <template #append>
+                  <v-checkbox
+                    :model-value="included.includes(folder)"
+                    hide-details
+                    readonly
+                    class="no-checkbox-hover ml-2"
+                  />
+                </template>
+              </v-list-item>
+
+              <v-list-subheader>
+                {{ t('instanceDiscover.instanceFolder', { count: manifest.instances.length }) }}
+              </v-list-subheader>
+
+              <InstanceItem
+                v-for="m of manifest.instances"
+                :key="m.path"
+                :value="included.includes(m.path)"
+                :runtime="m.options.runtime || { minecraft: '' }"
+                :name="m.options.name"
+                @select="onEnableFolder(m.path)"
+              />
+            </v-list>
+          </template>
+        </v-window-item>
+      </v-window>
+
+      <div v-if="isOnStep2">
+        <v-divider class="mx-4" />
+
+        <StepperFooter
+          class="px-6 pb-4 pt-4"
+          :disabled="importing"
+          :importDisabled="!importAvailable"
+          :creating="importing"
+          cancel
+          import
+          @quit="showMainWindow"
+          @create="onConfirm"
+        />
+      </div>
+    </v-card>
+  </v-dialog>
 </template>
-<script setup lang="ts">
+
+<script lang="ts" setup>
 import InstanceItem from '@/components/InstanceItem.vue'
 import ErrorView from '@/components/ErrorView.vue'
 import StepperFooter from '@/components/StepperFooter.vue'
@@ -119,23 +125,30 @@ const step = ref(1)
 const error = shallowRef<unknown>()
 const importing = ref(false)
 const manifest = shallowRef(undefined as ThirdPartyLauncherManifest | undefined)
-const { isShown, hide: cancel } = useDialog('migrate-wizard', () => {
+const { isShown, hide: cancel } = useDialog('migrate-wizard', showMainWindow)
+
+function showMainWindow() {
   step.value = 1
   error.value = undefined
   manifest.value = undefined
-})
+}
+
+const isOnStep2 = computed(() => step.value !== 1)
+const importAvailable = computed(() => included.value.length > 0)
 
 const included = shallowRef([] as string[])
 
-const { getGameDefaultPath, importLauncherData, parseLauncherData } = useService(InstanceIOServiceKey)
+const { getGameDefaultPath, importLauncherData, parseLauncherData } =
+  useService(InstanceIOServiceKey)
 const onSelectType = async (type: InstanceType) => {
-  const defaultPath = type === 'modrinth'
-    ? await getGameDefaultPath('modrinth')
-    : type === 'curseforge'
-    ? await getGameDefaultPath('curseforge')
-    : type === 'vanilla'
-    ? await getGameDefaultPath('vanilla')
-    : undefined
+  const defaultPath =
+    type === 'modrinth'
+      ? await getGameDefaultPath('modrinth')
+      : type === 'curseforge'
+        ? await getGameDefaultPath('curseforge')
+        : type === 'vanilla'
+          ? await getGameDefaultPath('vanilla')
+          : undefined
 
   const dir = await windowController.showOpenDialog({
     properties: ['openDirectory'],
@@ -180,7 +193,9 @@ const onSelectType = async (type: InstanceType) => {
   }
 }
 
-const activeFolders = computed(() => manifest.value ? Object.values(manifest.value.folder).filter(v => !!v) : [])
+const activeFolders = computed(() =>
+  manifest.value ? Object.values(manifest.value.folder).filter((v) => !!v) : [],
+)
 
 async function onConfirm() {
   if (!manifest.value || importing.value) {
@@ -211,13 +226,10 @@ async function onConfirm() {
 }
 
 function onEnableFolder(folder: string) {
-  if (included.value.includes(folder)) {
-    included.value = included.value.filter((i) => i !== folder)
-  } else {
-    included.value.push(folder)
-  }
+  included.value = included.value.includes(folder)
+    ? included.value.filter((item) => item !== folder)
+    : [...included.value, folder]
 }
-
 </script>
 
 <style>
@@ -240,5 +252,11 @@ function onEnableFolder(folder: string) {
 
 .v-stepper__step div {
   display: flex !important;
+}
+</style>
+
+<style scoped>
+.no-checkbox-hover :deep(.v-selection-control__input::before) {
+  opacity: 0 !important;
 }
 </style>
