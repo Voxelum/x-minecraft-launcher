@@ -285,9 +285,11 @@ void main() {
     a *= mix(0.45, 1.0, sat);
     outColor = mix(vec3(1.0), hue * 0.5, a);
   }
-  // Dark theme keeps the original additive look (alpha 0, the canvas is
-  // composited over the app background). The light theme must be opaque,
-  // otherwise additive compositing washes the halo out to white.
-  float outAlpha = (lightTheme > 0.5 && iScreenPass > 0.5) ? 1.0 : ring.a;
+  // The canvas uses premultiplied alpha, so its RGB must not exceed alpha.
+  // Keep the feedback pass unchanged; only the visible pass is composited.
+  float outAlpha = ring.a;
+  if (iScreenPass > 0.5) {
+    outAlpha = lightTheme > 0.5 ? 1.0 : max(outColor.r, max(outColor.g, outColor.b));
+  }
   gl_FragColor = vec4(outColor, outAlpha);
 }
