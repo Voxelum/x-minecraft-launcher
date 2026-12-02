@@ -210,6 +210,17 @@ watch([shown, mode], async ([visible]) => {
   padding: 6px 10px;
 }
 
+.omni-surface--command .omni-mode-controls {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.omni-surface--command .omni-mode-controls > .v-btn-toggle {
+  align-self: flex-start;
+  flex: none;
+}
+
 .omni-mode-specific-controls {
   display: flex;
   min-width: 0;
