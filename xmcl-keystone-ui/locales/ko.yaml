@@ -2074,8 +2074,8 @@ setting:
   appImageSelfMode: XMCL 자체 관리 (사용자가 직접 AppImage 관리)
   appImageAutoDownload: 업데이트 자동 다운로드
   appImageAutoInstall: 종료 시 다운로드한 업데이트 설치
-  appImageExternalUpdateHint: Shelly 등 외부 패키지 관리자로 설치한 경우 해당 관리자에서 업데이트하고 외부 모드를 유지하세요. 그렇지 않은 경우 기존 경로의 AppImage를 직접 교체하세요. 외부 모드에서는 XMCL이 업데이트를 다운로드하거나 설치하지 않습니다.
-  appImageSelfUpdateHint: '사용자가 직접 관리하는 AppImage인 경우에만 자체 관리를 선택하세요. 내장 업데이트는 파일 이름에 버전 번호가 없는 절대 경로(예: xmcl.AppImage)가 필요합니다. 파일명에 0.73.0 등의 버전이 포함되어 있다면 XMCL을 종료하고 파일 이름을 변경하세요.'
+  appImageExternalUpdateHint: 앱 관리자로 설치한 경우 해당 관리자에서 업데이트하고 외부 모드를 유지하세요. 그렇지 않으면 기존 경로의 AppImage를 직접 교체하세요. 외부 모드에서 XMCL은 업데이트를 다운로드하거나 설치하지 않으며 앱 관리자 기록이나 데스크톱 항목도 변경하지 않습니다.
+  appImageSelfUpdateHint: 앱 관리자가 아닌 사용자가 직접 관리하는 AppImage에만 자체 관리를 선택하세요. 내장 업데이트에는 파일 이름에 버전 번호가 없는 AppImage의 절대 경로가 필요합니다 (예를 들어 xmcl.AppImage). 이름에 0.73.0과 같은 버전이 포함되어 있다면 XMCL을 종료하고 파일 이름을 직접 변경한 다음 데스크톱 항목이 해당 고정 경로를 가리키도록 수정하고 다시 실행하세요. 그때까지 업데이트는 수동으로 해야 합니다. XMCL이 파일 이름을 대신 변경하지 않습니다. 모드를 변경한 후 업데이트를 다시 확인하세요.
 settingLabel:
   global: 전체
   globalHint: 이 설정은 모든 인스턴스에 적용됩니다

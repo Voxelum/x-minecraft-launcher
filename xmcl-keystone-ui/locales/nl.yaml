@@ -2135,8 +2135,8 @@ setting:
   appImageSelfMode: Zelfbeheerd door XMCL (ik beheer deze AppImage)
   appImageAutoDownload: Updates automatisch downloaden
   appImageAutoInstall: Gedownloade updates installeren bij afsluiten
-  appImageExternalUpdateHint: Als dit via Shelly of een andere beheerder is geïnstalleerd, update dan daar en behoud de externe modus. Vervang anders zelf de AppImage op het bestaande pad. XMCL downloadt of installeert geen updates in externe modus.
-  appImageSelfUpdateHint: Kies alleen zelfbeheerd voor een AppImage die u zelf beheert. Ingebouwde updates vereisen een absoluut pad zonder versienummer in de bestandsnaam (bijv. xmcl.AppImage). Als de naam een versienummer bevat, sluit dan XMCL af en hernoem het bestand.
+  appImageExternalUpdateHint: Als de toepassing via een appbeheerder is geïnstalleerd, werk deze dan daar bij en behoud de externe modus. Vervang anders zelf de AppImage op het bestaande pad. In de externe modus downloadt of installeert XMCL geen updates en wijzigt het geen gegevens van de appbeheerder of bureaubladvermeldingen.
+  appImageSelfUpdateHint: Kies alleen voor zelfbeheer bij een AppImage die u zelf beheert en niet door een appbeheerder laat beheren. Ingebouwde updates vereisen een absoluut AppImage-pad zonder versienummer in de bestandsnaam (bijvoorbeeld xmcl.AppImage). Als de naam een versie zoals 0.73.0 bevat, sluit XMCL dan af, hernoem het bestand zelf, pas uw bureaubladvermelding aan naar dat vaste pad en start de toepassing opnieuw. Tot die tijd blijven updates handmatig. XMCL hernoemt geen bestanden voor u. Controleer na het wijzigen van de modus opnieuw op updates.
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling

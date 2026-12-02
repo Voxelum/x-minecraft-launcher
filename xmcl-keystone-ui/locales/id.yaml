@@ -2240,8 +2240,8 @@ setting:
   appImageSelfMode: Dikelola mandiri oleh XMCL (saya mengelola AppImage ini)
   appImageAutoDownload: Unduh pembaruan secara otomatis
   appImageAutoInstall: Pasang pembaruan yang diunduh saat keluar
-  appImageExternalUpdateHint: Jika dipasang melalui Shelly atau pengelola lain, perbarui di sana dan pertahankan mode eksternal. Jika tidak, ganti AppImage sendiri di jalur yang ada. XMCL tidak mengunduh atau memasang pembaruan dalam mode eksternal.
-  appImageSelfUpdateHint: Hanya pilih kelola mandiri untuk AppImage yang Anda kelola sendiri. Pembaruan bawaan memerlukan jalur absolut tanpa nomor versi di nama berkas (misalnya xmcl.AppImage). Jika nama berisi versi seperti 0.73.0, tutup XMCL dan ubah nama berkas.
+  appImageExternalUpdateHint: Jika dipasang melalui pengelola aplikasi, perbarui di sana dan pertahankan mode eksternal. Jika tidak, ganti sendiri AppImage pada jalurnya saat ini. Dalam mode eksternal, XMCL tidak mengunduh atau memasang pembaruan dan tidak mengubah catatan pengelola aplikasi atau entri desktop.
+  appImageSelfUpdateHint: Pilih kelola mandiri hanya untuk AppImage yang Anda kelola sendiri, bukan yang dikelola oleh pengelola aplikasi. Pembaruan bawaan memerlukan jalur absolut AppImage tanpa nomor versi dalam nama berkas (misalnya xmcl.AppImage). Jika namanya mengandung versi seperti 0.73.0, tutup XMCL, ubah sendiri nama berkas, perbarui entri desktop Anda agar menggunakan jalur tetap tersebut, lalu jalankan kembali aplikasi. Sampai saat itu pembaruan tetap dilakukan secara manual. XMCL tidak akan mengubah nama berkas untuk Anda. Setelah mengubah mode, periksa pembaruan lagi.
 settingLabel:
   global: Global
   globalHint: Pengaturan ini akan mengikuti pengaturan global

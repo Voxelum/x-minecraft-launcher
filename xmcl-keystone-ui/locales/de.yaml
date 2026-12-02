@@ -2225,8 +2225,8 @@ setting:
   appImageSelfMode: XMCL selbstverwaltet (ich verwalte dieses AppImage)
   appImageAutoDownload: Updates automatisch herunterladen
   appImageAutoInstall: Heruntergeladene Updates beim Beenden installieren
-  appImageExternalUpdateHint: Wenn die Installation über Shelly oder einen anderen Manager erfolgte, führen Sie Aktualisierungen dort durch und behalten Sie den externen Modus bei. Andernfalls ersetzen Sie das AppImage am bestehenden Pfad manuell. XMCL lädt im externen Modus keine Updates herunter und ändert keine Desktop-Einträge.
-  appImageSelfUpdateHint: Wählen Sie "Selbstverwaltet" nur für ein AppImage, das Sie selbst verwalten. Integrierte Updates erfordern einen absoluten Pfad ohne Versionsnummer im Dateinamen (z. B. xmcl.AppImage). Wenn der Name eine Versionsnummer wie 0.73.0 enthält, beenden Sie XMCL, benennen Sie die Datei um und passen Sie Ihren Desktop-Eintrag an.
+  appImageExternalUpdateHint: Wenn die Installation über einen App-Manager erfolgte, aktualisieren Sie dort und behalten Sie den externen Modus bei. Andernfalls ersetzen Sie das AppImage selbst am bestehenden Pfad. XMCL lädt im externen Modus keine Updates herunter, installiert keine Updates und ändert weder Einträge des App-Managers noch Desktop-Einträge.
+  appImageSelfUpdateHint: Wählen Sie die Selbstverwaltung nur für ein AppImage, das Sie selbst und nicht über einen App-Manager verwalten. Integrierte Updates erfordern einen absoluten AppImage-Pfad ohne Versionsnummer im Dateinamen (zum Beispiel xmcl.AppImage). Wenn der Name eine Version wie 0.73.0 enthält, beenden Sie XMCL, benennen Sie die Datei selbst um, passen Sie Ihren Desktop-Eintrag an diesen unveränderlichen Pfad an und starten Sie das Programm erneut. Bis dahin müssen Updates manuell durchgeführt werden. XMCL benennt keine Dateien für Sie um. Suchen Sie nach einem Moduswechsel erneut nach Updates.
 settingLabel:
   global: Global
   globalHint: Diese Einstellung entspricht der globalen Einstellung

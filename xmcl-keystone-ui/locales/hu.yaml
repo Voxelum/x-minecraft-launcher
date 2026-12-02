@@ -2184,8 +2184,8 @@ setting:
   appImageSelfMode: XMCL által kezelt (én kezelem ezt az AppImage-et)
   appImageAutoDownload: Frissítések automatikus letöltése
   appImageAutoInstall: Letöltött frissítések telepítése kilépéskor
-  appImageExternalUpdateHint: Ha Shelly-n vagy más kezelőn keresztül telepítette, ott frissítse, és tartsa meg a külső módot. Ellenkező esetben cserélje le az AppImage fájlt a meglévő elérési úton. Az XMCL külső módban nem tölt le és nem telepít frissítéseket.
-  appImageSelfUpdateHint: Csak olyan AppImage esetén válassza a saját kezelést, amelyet maga kezel. A beépített frissítésekhez verziószám nélküli abszolút elérési út szükséges (pl. xmcl.AppImage). Ha a név verziószámot tartalmaz, zárja be az XMCL-t és nevezze át a fájlt.
+  appImageExternalUpdateHint: Ha alkalmazáskezelővel telepítette, ott frissítse, és tartsa meg a külső módot. Ellenkező esetben maga cserélje le az AppImage fájlt a meglévő elérési útján. Külső módban az XMCL nem tölt le és nem telepít frissítéseket, és nem módosítja az alkalmazáskezelő bejegyzéseit vagy az asztali indítókat.
+  appImageSelfUpdateHint: Csak olyan AppImage esetén válassza az önálló kezelést, amelyet maga kezel, nem pedig egy alkalmazáskezelő. A beépített frissítésekhez az AppImage abszolút elérési útja szükséges, amelynek fájlneve nem tartalmaz verziószámot (például xmcl.AppImage). Ha a név verziószámot tartalmaz, például 0.73.0, zárja be az XMCL-t, nevezze át maga a fájlt, módosítsa az asztali indítóját erre az állandó elérési útra, majd indítsa újra az alkalmazást. Addig a frissítéseket kézzel kell elvégezni. Az XMCL nem nevezi át ön helyett a fájlokat. A mód megváltoztatása után keressen újra frissítéseket.
 settingLabel:
   global: Globális
   globalHint: Ez a beállítás követi a globális beállítást

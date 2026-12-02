@@ -2263,8 +2263,8 @@ setting:
   appImageSelfMode: Zarządzane przez XMCL (zarządzam tym AppImage)
   appImageAutoDownload: Automatycznie pobieraj aktualizacje
   appImageAutoInstall: Zainstaluj pobrane aktualizacje przy zamykaniu
-  appImageExternalUpdateHint: W przypadku instalacji przez Shelly lub inny menedżer aktualizuj tam i zachowaj tryb zewnętrzny. W przeciwnym razie samodzielnie zastąp AppImage w istniejącej ścieżce. XMCL nie pobiera ani nie instaluje aktualizacji w trybie zewnętrznym.
-  appImageSelfUpdateHint: Wybierz tryb samozarządzania tylko dla AppImage, którym zarządzasz samodzielnie. Wbudowane aktualizacje wymagają bezwzględnej ścieżki bez numeru wersji w nazwie pliku (np. xmcl.AppImage). Jeśli nazwa zawiera wersję, zamknij XMCL i zmień nazwę pliku.
+  appImageExternalUpdateHint: Jeśli instalacja odbyła się przez menedżer aplikacji, aktualizuj za jego pomocą i zachowaj tryb zewnętrzny. W przeciwnym razie samodzielnie zastąp plik AppImage w jego obecnej lokalizacji. W trybie zewnętrznym XMCL nie pobiera ani nie instaluje aktualizacji oraz nie zmienia wpisów menedżera aplikacji ani skrótów na pulpicie.
+  appImageSelfUpdateHint: Wybierz tryb samodzielnego zarządzania tylko dla pliku AppImage, którym zarządzasz samodzielnie, a nie za pomocą menedżera aplikacji. Wbudowane aktualizacje wymagają bezwzględnej ścieżki do AppImage bez numeru wersji w nazwie pliku (na przykład xmcl.AppImage). Jeśli nazwa zawiera wersję, taką jak 0.73.0, zamknij XMCL, samodzielnie zmień nazwę pliku, zaktualizuj swój skrót na pulpicie, aby wskazywał tę stałą ścieżkę, i ponownie uruchom aplikację. Do tego czasu aktualizacje pozostaną ręczne. XMCL nie zmieni nazw plików za Ciebie. Po zmianie trybu ponownie sprawdź dostępność aktualizacji.
 settingLabel:
   global: Globalne
   globalHint: To ustawienie będzie zgodne z ustawieniem globalnym

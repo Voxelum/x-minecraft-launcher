@@ -2137,8 +2137,8 @@ setting:
   appImageSelfMode: Xestionado por XMCL (eu controlo esta AppImage)
   appImageAutoDownload: Descargar actualizacións automaticamente
   appImageAutoInstall: Instalar actualizacións descargadas ao saír
-  appImageExternalUpdateHint: Se se instalou a través de Shelly ou outro xestor, actualice alí e manteña o modo externo. En caso contrario, substitúa a AppImage vostede mesmo na súa ruta existente. XMCL non descarga nin instala actualizacións en modo externo.
-  appImageSelfUpdateHint: Elixa autoxestionado só para unha AppImage que xestione vostede mesmo. As actualizacións integradas requiren unha ruta absoluta sen número de versión no nome do ficheiro (ex. xmcl.AppImage). Se contén unha versión como 0.73.0, saia de XMCL e renomee o ficheiro.
+  appImageExternalUpdateHint: Se se instalou mediante un xestor de aplicacións, actualice desde el e manteña o modo externo. En caso contrario, substitúa vostede mesmo a AppImage na súa ruta actual. No modo externo, XMCL non descarga nin instala actualizacións e non modifica os rexistros do xestor de aplicacións nin as entradas do escritorio.
+  appImageSelfUpdateHint: Escolla a autoxestión só para unha AppImage que xestione vostede mesmo, non un xestor de aplicacións. As actualizacións integradas requiren unha ruta absoluta á AppImage sen número de versión no nome do ficheiro (por exemplo xmcl.AppImage). Se o nome contén unha versión como 0.73.0, peche XMCL, renomee vostede mesmo o ficheiro, actualice a súa entrada do escritorio para usar esa ruta estable e inicie de novo a aplicación. Ata entón as actualizacións serán manuais. XMCL non renomeará os ficheiros por vostede. Despois de cambiar de modo, comprobe de novo se hai actualizacións.
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling

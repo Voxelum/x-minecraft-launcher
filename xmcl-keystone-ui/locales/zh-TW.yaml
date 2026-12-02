@@ -2273,8 +2273,8 @@ setting:
   appImageSelfMode: XMCL 自行管理（我擁有此 AppImage）
   appImageAutoDownload: 自動下載更新
   appImageAutoInstall: 結束時安裝已下載的更新
-  appImageExternalUpdateHint: 如果是透過 Shelly 或其他套件管理員安裝，請在那裡更新並保持外部模式。否則請在現有路徑自行替換 AppImage。XMCL 在外部模式下不會下載或安裝更新，亦不會更改管理員記錄或桌面捷徑。
-  appImageSelfUpdateHint: 僅在您自行管理 AppImage 時選擇自行管理，而非由 Shelly 或其他管理員所擁有。內建更新需要檔名中不包含版本號的絕對 AppImage 路徑（例如 xmcl.AppImage）。如果名稱包含如 0.73.0 的版本號，請退出 XMCL，自行重新命名檔案，將桌面捷徑更新為該穩定路徑，然後再次啟動。在此之前更新仍為手動。XMCL 不會為您重新命名檔案。變更模式後，請再次檢查更新。
+  appImageExternalUpdateHint: 如果透過應用程式管理員安裝，請使用該管理員更新並保持外部模式。否則請在現有路徑自行替換 AppImage。XMCL 在外部模式下不會下載或安裝更新，也不會變更應用程式管理員的紀錄或桌面捷徑。
+  appImageSelfUpdateHint: 只有自行管理 AppImage，而非由應用程式管理員管理時，才選擇自行管理。內建更新需要絕對 AppImage 路徑，且檔案名稱不能包含版本號（例如 xmcl.AppImage）。如果名稱包含 0.73.0 等版本號，請結束 XMCL，自行重新命名檔案，將自己的桌面捷徑更新為該固定路徑，然後重新啟動。在此之前仍須手動更新。XMCL 不會替您重新命名檔案。變更模式後，請再次檢查更新。
 settingLabel:
   global: 全域性設定
   globalHint: 此設定已使用全域性設定

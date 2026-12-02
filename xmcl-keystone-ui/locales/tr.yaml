@@ -2079,8 +2079,8 @@ setting:
   appImageSelfMode: XMCL tarafından yönetilen (bu AppImage bana ait)
   appImageAutoDownload: Güncellemeleri otomatik olarak indir
   appImageAutoInstall: Çıkışta indirilen güncellemeleri yükle
-  appImageExternalUpdateHint: Shelly veya başka bir yönetici üzerinden yüklendiyse, güncellemeyi oradan yapın ve harici modu koruyun. Aksi takdirde AppImage dosyasını mevcut yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya yüklemez.
-  appImageSelfUpdateHint: Yalnızca kendiniz yönettiğiniz bir AppImage için otomatik yönetimi seçin. Yerleşik güncellemeler, dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir (örneğin xmcl.AppImage). İsimde sürüm varsa, XMCL'yi kapatıp dosyayı kendiniz yeniden adlandırın.
+  appImageExternalUpdateHint: Bir uygulama yöneticisiyle yüklendiyse güncellemeyi oradan yapın ve harici modu koruyun. Aksi halde AppImage dosyasını mevcut yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya yüklemez; uygulama yöneticisi kayıtlarını ya da masaüstü girişlerini de değiştirmez.
+  appImageSelfUpdateHint: Kendi kendine yönetimi yalnızca uygulama yöneticisinin değil, sizin yönettiğiniz bir AppImage için seçin. Yerleşik güncellemeler, dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir (örneğin xmcl.AppImage). Ad 0.73.0 gibi bir sürüm içeriyorsa XMCL'yi kapatın, dosyayı kendiniz yeniden adlandırın, masaüstü girişinizi bu sabit yolu kullanacak şekilde güncelleyin ve uygulamayı yeniden başlatın. O zamana kadar güncellemeler elle yapılmalıdır. XMCL dosyaları sizin için yeniden adlandırmaz. Modu değiştirdikten sonra güncellemeleri tekrar kontrol edin.
 settingLabel:
   global: Global
   globalHint: Bu ayar global ayarı takip edecektir

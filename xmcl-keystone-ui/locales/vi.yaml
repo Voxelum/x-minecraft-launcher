@@ -2240,8 +2240,8 @@ setting:
   appImageSelfMode: XMCL tự quản lý (tôi sở hữu AppImage này)
   appImageAutoDownload: Tự động tải xuống bản cập nhật
   appImageAutoInstall: Cài đặt bản cập nhật đã tải xuống khi thoát
-  appImageExternalUpdateHint: Nếu cài đặt qua Shelly hoặc trình quản lý khác, hãy cập nhật tại đó và giữ chế độ bên ngoài. Nếu không, hãy tự thay thế AppImage tại đường dẫn hiện có. XMCL không tải xuống hoặc cài đặt bản cập nhật ở chế độ bên ngoài.
-  appImageSelfUpdateHint: Chỉ chọn tự quản lý cho AppImage mà bạn tự quản lý. Bản cập nhật tích hợp yêu cầu đường dẫn tuyệt đối không có số phiên bản trong tên tệp (ví dụ xmcl.AppImage). Nếu tên chứa phiên bản như 0.73.0, hãy thoát XMCL và đổi tên tệp.
+  appImageExternalUpdateHint: Nếu cài đặt qua trình quản lý ứng dụng, hãy cập nhật ở đó và giữ chế độ bên ngoài. Nếu không, hãy tự thay thế AppImage tại đường dẫn hiện tại. Trong chế độ bên ngoài, XMCL không tải xuống hoặc cài đặt bản cập nhật và không thay đổi bản ghi của trình quản lý ứng dụng hay mục trên màn hình nền.
+  appImageSelfUpdateHint: Chỉ chọn tự quản lý cho AppImage do bạn tự quản lý, không phải do trình quản lý ứng dụng quản lý. Bản cập nhật tích hợp yêu cầu đường dẫn tuyệt đối đến AppImage và tên tệp không chứa số phiên bản (ví dụ xmcl.AppImage). Nếu tên chứa phiên bản như 0.73.0, hãy thoát XMCL, tự đổi tên tệp, cập nhật mục trên màn hình nền để trỏ đến đường dẫn cố định đó, rồi khởi chạy lại ứng dụng. Trước khi thực hiện, bạn vẫn phải cập nhật thủ công. XMCL sẽ không đổi tên tệp giúp bạn. Sau khi đổi chế độ, hãy kiểm tra bản cập nhật lại.
 settingLabel:
   global: Toàn cục
   globalHint: Cài đặt này sẽ áp dụng theo cài đặt toàn cục

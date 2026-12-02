@@ -2178,8 +2178,8 @@ setting:
   appImageSelfMode: Gestito da XMCL (gestisco io questo AppImage)
   appImageAutoDownload: Scarica automaticamente gli aggiornamenti
   appImageAutoInstall: Installa gli aggiornamenti scaricati alla chiusura
-  appImageExternalUpdateHint: Se installato tramite Shelly o un altro gestore, aggiorna da lì e mantieni la modalità esterna. Altrimenti sostituisci manualmente l'AppImage nel percorso esistente. XMCL non scarica né installa aggiornamenti in modalità esterna.
-  appImageSelfUpdateHint: Scegli autogestito solo per un AppImage gestito direttamente da te. Gli aggiornamenti integrati richiedono un percorso assoluto senza numero di versione nel nome del file (ad es. xmcl.AppImage). Se contiene una versione come 0.73.0, esci da XMCL e rinomina il file.
+  appImageExternalUpdateHint: Se installato tramite un gestore di applicazioni, aggiorna da lì e mantieni la modalità esterna. Altrimenti sostituisci tu stesso l'AppImage nel percorso attuale. In modalità esterna XMCL non scarica né installa aggiornamenti e non modifica i dati del gestore di applicazioni o le voci del desktop.
+  appImageSelfUpdateHint: Scegli la gestione autonoma solo per un'AppImage che gestisci tu stesso, non tramite un gestore di applicazioni. Gli aggiornamenti integrati richiedono un percorso assoluto dell'AppImage senza numero di versione nel nome del file (per esempio xmcl.AppImage). Se il nome contiene una versione come 0.73.0, chiudi XMCL, rinomina tu stesso il file, aggiorna la tua voce del desktop con quel percorso stabile e riavvia l'applicazione. Fino ad allora gli aggiornamenti rimangono manuali. XMCL non rinominerà i file al posto tuo. Dopo aver cambiato modalità, controlla di nuovo gli aggiornamenti.
 settingLabel:
   global: Globale
   globalHint: Questa impostazione seguirà le impostazioni globali
