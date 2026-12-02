@@ -13,7 +13,6 @@
       >
         <div class="base-setting-sidebar__heading">
           <span class="base-setting-sidebar__eyebrow">{{ t('baseSetting.title') }}</span>
-          <strong>{{ name }}</strong>
         </div>
         <v-list
           nav
@@ -27,20 +26,19 @@
             v-for="section in sections"
             :key="section.value"
             :value="section.value"
-            class="base-setting-nav-item"
+            class="base-setting-nav-item pr-3"
             color="primary"
             :title="section.title"
             :data-testid="section.value === 'server' ? 'base-setting-server-tab' : undefined"
             @click="navigate(section.value)"
           >
             <template #prepend>
-              <span class="base-setting-nav-indicator" aria-hidden="true" />
-              <v-icon size="20">{{ section.icon }}</v-icon>
+              <span class="base-setting-nav-item-indicator" aria-hidden="true" />
+              <v-icon size="20" class="ml-1">{{ section.icon }}</v-icon>
             </template>
           </v-list-item>
         </v-list>
         <div class="base-setting-sidebar__meta">
-          <v-icon size="16">deployed_code</v-icon>
           <span>Minecraft {{ runtime.minecraft }}</span>
         </div>
       </nav>
@@ -419,7 +417,6 @@ useTutorial(computed(() => {
     },
   ]
 }))
-
 </script>
 
 <style>
@@ -436,7 +433,7 @@ useTutorial(computed(() => {
 
 .base-setting-layout {
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-columns: minmax(224px, max-content) minmax(0, 1fr);
   gap: 24px;
   height: 100%;
   padding: 0px 0 0 28px;
@@ -447,7 +444,7 @@ useTutorial(computed(() => {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 10px;
+  padding: 12px;
   border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
   border-radius: 8px;
   background: rgba(var(--v-theme-surface), 0.78);
@@ -457,6 +454,8 @@ useTutorial(computed(() => {
 
 .base-setting-sidebar__heading {
   display: flex;
+  justify-content: center;
+  align-items: center;
   min-width: 0;
   flex-direction: column;
   gap: 3px;
@@ -488,10 +487,9 @@ useTutorial(computed(() => {
 .base-setting-nav-item {
   min-height: 42px !important;
   margin: 3px 0;
-  border-radius: 6px !important;
 }
 
-.base-setting-nav-indicator {
+.base-setting-nav-item-indicator {
   position: absolute;
   top: 50%;
   left: 0;
@@ -507,13 +505,14 @@ useTutorial(computed(() => {
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.base-setting-nav-item.v-list-item--active .base-setting-nav-indicator {
+.base-setting-nav-item.v-list-item--active .base-setting-nav-item-indicator {
   opacity: 1;
   transform: translateY(-50%) scaleY(1);
 }
 
 .base-setting-sidebar__meta {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
   padding: 12px 12px 8px;

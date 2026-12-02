@@ -51,6 +51,7 @@
                   v-model="sidebarStyleIndex"
                   mandatory
                   density="compact"
+                  variant="outlined"
                   color="primary"
                   :aria-label="t('setting.sidebarStyle')"
                 >
@@ -75,6 +76,7 @@
                   v-model="sidebarPositionIndex"
                   mandatory
                   density="compact"
+                  variant="outlined"
                   color="primary"
                   :aria-label="t('setting.sidebarPosition')"
                 >
@@ -104,6 +106,7 @@
                     v-model="sidebarAlignIndex"
                     mandatory
                     dense
+                    variant="outlined"
                     color="primary"
                     rounded="pill"
                     :aria-label="t('setting.sidebarAlign')"
@@ -185,11 +188,12 @@
             closable
             density="compact"
             variant="outlined"
+            class="theme-chip"
             @click="onLoadTheme(theme.name)"
             @click:close="onDeleteTheme(theme.name)"
           >
             <template #prepend>
-              <v-icon size="small">palette</v-icon>
+              <v-icon size="small" class="mr-1">palette</v-icon>
             </template>
             {{ theme.name }}
           </v-chip>
@@ -263,13 +267,12 @@ import AppearanceItems from '@/components/AppearanceItems.vue'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
-import { useLocalStorage } from '@vueuse/core'
 import { kEnvironment } from '@/composables/environment'
 import { kSettingsState } from '@/composables/setting'
 import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
 import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
-import { Ref, computed, watch, ref } from 'vue'
+import { computed, watch, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -282,7 +285,6 @@ const {
   saveToStore,
   loadFromStore,
   deleteFromStore,
-  refreshStoredThemes,
 } = injection(kTheme)
 const { state } = injection(kSettingsState)
 
@@ -332,7 +334,6 @@ const sidebarAlign = sidebarSettings.align
 const sidebarScale = sidebarSettings.scale
 const sidebarAutoHide = sidebarSettings.autoHide
 const sidebarShowOnlyPinned = sidebarSettings.showOnlyPinned
-const myStuffStyle = useLocalStorage('myStuffStyle', 'new', { writeDefaults: false }) as Ref<'old' | 'new'>
 
 // --- Computed Properties for UI Controls ---
 
@@ -357,17 +358,7 @@ const sidebarStyleIndex = computed({
   },
 })
 
-// My Stuff Style Selector
-const myStuffStyles = ['old', 'new'] as const
-const myStuffStyleIndex = computed({
-  get: () => myStuffStyles.indexOf(myStuffStyle.value as any),
-  set: (v) => {
-    myStuffStyle.value = myStuffStyles[v] as 'old' | 'new'
-  },
-})
-
 // Sidebar Alignment Selector
-const sidebarAlignments = ['start', 'center', 'end'] as const
 const sidebarAlignIndex = computed({
   get: () => {
     const aligns = ['start', 'center', 'end']
@@ -617,5 +608,11 @@ watch(sidebarStyle, (newStyle) => {
   height: 60%;
   background-color: #f5f5f5;
   border-radius: 2px;
+}
+
+.theme-chip {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  padding-right: 16px;
 }
 </style>

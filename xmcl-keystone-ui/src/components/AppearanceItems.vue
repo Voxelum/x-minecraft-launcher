@@ -256,14 +256,14 @@
       <template #action>
         <div class="flex flex-grow-0 gap-1 mr-2 items-center">
           <v-btn-toggle v-model="fontDelta" mandatory density="compact">
-            <v-btn min-width="40">1px</v-btn>
-            <v-btn min-width="40">0.1px</v-btn>
+            <v-btn width="40" variant="outlined">1 px</v-btn>
+            <v-btn width="40" variant="outlined">0.1 px</v-btn>
           </v-btn-toggle>
           <v-btn icon size="small" variant="text" @click="onFontSizeDecrease">
             <v-icon>text_decrease</v-icon>
           </v-btn>
           <v-text-field
-            :model-value="`${Math.round(fontSize * 10) / 10}px`"
+            :model-value="`${Math.round(fontSize * 10) / 10} px`"
             readonly
             class="max-w-20 w-20"
             variant="outlined"

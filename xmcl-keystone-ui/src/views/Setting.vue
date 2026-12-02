@@ -4,7 +4,7 @@
     <nav
       v-if="!isNarrowView"
       id="settings-nav"
-      class="setting-sidebar pt-6 pl-4 pr-2"
+      class="setting-sidebar pt-1 pl-3 pr-1"
       :aria-label="t('setting.name', 2)"
     >
       <v-card class="surface-card-subsection" :elevation="tokens.cardSubsectionElevation.value">
@@ -13,10 +13,10 @@
           nav
           density="compact"
           color="transparent"
-          class="!bg-transparent"
+          class="!bg-transparent p-3"
         >
           <v-list-subheader
-            class="text-uppercase font-weight-bold grey--text text--darken-1 text-caption pl-4 mb-1"
+            class="text-uppercase font-weight-bold grey--text text--darken-1 text-caption mb-1"
           >
             {{ t('setting.name') }}
           </v-list-subheader>
@@ -26,13 +26,14 @@
             :key="item.id"
             :id="`sidebar-${item.id}`"
             :active="activeSectionIndex === idx"
-            class="mb-1 rounded-lg"
+            class="setting-sidebar-item mb-1 pr-3"
             color="primary"
             :title="t(item.title)"
             @click="scrollTo(item.id)"
           >
             <template #prepend>
-              <v-icon size="small">{{ item.icon }}</v-icon>
+              <span class="setting-sidebar-item-indicator" aria-hidden="true" />
+              <v-icon size="small" class="ml-1">{{ item.icon }}</v-icon>
             </template>
           </v-list-item>
         </v-list>
@@ -367,6 +368,31 @@ onUnmounted(() => {
   top: 0;
   height: fit-content;
   max-height: 100vh;
+}
+
+:deep(.v-list-subheader) {
+  justify-content: center;
+}
+
+.setting-sidebar-item-indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 2;
+  width: 3px;
+  height: 22px;
+  border-radius: 0 3px 3px 0;
+  background: rgb(var(--v-theme-primary));
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scaleY(0.4);
+  transform-origin: center;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.setting-sidebar-item.v-list-item--active .setting-sidebar-item-indicator {
+  opacity: 1;
+  transform: translateY(-50%) scaleY(1);
 }
 
 .scroll-container {
