@@ -233,16 +233,41 @@
 
       <!-- Load Theme Confirmation Dialog -->
       <v-dialog v-model="showLoadConfirmDialog" max-width="400">
-        <v-card
-          :title="t('setting.themeStore.loadConfirmTitle')"
-          :text="t('setting.themeStore.loadConfirmMessage')"
-        >
-          <v-card-actions>
+        <v-card class="pt-2">
+          <v-card-title
+            class="position-relative text-center text-base font-bold tracking-tight py-4"
+          >
+            <v-icon color="primary" size="22" class="title-icon"> palette </v-icon>
+            {{ t('setting.themeStore.loadConfirmTitle') }}
+          </v-card-title>
+
+          <v-divider class="mx-4" />
+
+          <v-card-text class="py-4">
+            {{ t('setting.themeStore.loadConfirmMessage') }}
+          </v-card-text>
+
+          <v-divider class="mx-4" />
+
+          <v-card-actions class="px-4 pb-4 pt-4">
             <v-spacer />
-            <v-btn @click="showLoadConfirmDialog = false" variant="text">{{
-              t('shared.cancel')
-            }}</v-btn>
-            <v-btn color="warning" @click="confirmLoadTheme" variant="text">
+
+            <v-btn
+              variant="text"
+              rounded="pill"
+              class="px-4"
+              @click="showLoadConfirmDialog = false"
+            >
+              {{ t('shared.cancel') }}
+            </v-btn>
+
+            <v-btn
+              color="primary"
+              variant="flat"
+              rounded="pill"
+              class="px-4"
+              @click="confirmLoadTheme"
+            >
               {{ t('setting.themeStore.loadTheme') }}
             </v-btn>
           </v-card-actions>
@@ -614,5 +639,12 @@ watch(sidebarStyle, (newStyle) => {
   padding-top: 16px;
   padding-bottom: 16px;
   padding-right: 16px;
+}
+
+.title-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 </style>
