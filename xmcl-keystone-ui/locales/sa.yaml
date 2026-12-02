@@ -290,6 +290,7 @@ create: सृजतु
 curseforge:
   category: वर्गः
   createdDate: निर्माणतिथिः
+  favorites: प्रियाणि
   lastUpdate: अन्तिम-नवीकरणतिथिः
   releasedDate: प्रकाशनतिथिः
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: वेनिला+
   World Gen: संसारजननम्
 dataMigration:
-  apply: विकल्पं प्रयुङ्क्त
+  apply: स्थानान्तरणम् आरभताम्
   placeholder: निर्देशिकां चितुं कृपया अत्र नुदतु
-  setRootCause: यदि भवान् एतस्यां प्रक्रियायां प्रवर्तकं बन्दं करोति, तर्हि स्वकीयं दत्तं (मानचित्राणि, संसाधनसञ्चयाः, मोड्स च) हारयिष्यति!
-  setRootDescription: एतेन अस्याः प्रवर्तकस्य माइनक्राफ्ट् क्रीडायाः च मूलदत्तकोशः परिवर्तयिष्यते।
-  setRootTitle: नूतन-सङ्ग्रहस्थाने स्थापयतु
+  setRootCause: यदि भवान् स्थानान्तरणकाले प्रवर्तकं पिदधाति, तर्हि भवतः दत्तांशः (मानचित्राणि, संसाधनसञ्चयाः, मोड्स) नष्टः भविष्यति!
+  setRootDescription: एतेन प्रवर्तकस्य सञ्चयस्थानं परिवर्तिष्यते।
+  setRootTitle: सञ्चयस्थानं परिवर्तयतु
   unknownError: अज्ञातदोषः! कृपया पुनः प्रयतताम् अथवा विकासकेन सह सम्पर्कं करोतु!
-  waitReload: दत्तस्थानं स्थानान्तरयति। कृपया प्रवर्तकक्रीडां न पिदधातु, अन्यथा भवतः दत्तं नष्टं भवेत्।
+  waitReload: दत्तांशस्य स्थानान्तरणं प्रचलति... प्रवर्तकं मा पिदधातु, अन्यथा भवतः दत्तांशः नष्टः भविष्यति।
 delete:
   name: '{name} लोपयतु'
   'no': न
@@ -548,6 +549,7 @@ gameType:
   survival: अतिजीवनप्रणाली
 help: सहायता
 home: मुख्यम्
+import: आयात
 importModpack:
   fromFileSubtitle: .zip अथवा .mrpack सञ्चिकां चिनोतु
   fromUrl: सङ्केतात् / URL तः...
@@ -1363,6 +1365,7 @@ modrinth:
     name: मोडलोडर
   modpackSource:
     source: स्रोतः
+  otherVersions: अन्यानि संस्करणानि
   projectId: प्रकल्प ID
   projectMembers: प्रकल्पसदस्याः
   projectType:
@@ -1758,6 +1761,7 @@ screenshots:
   searchPlaceholder: नाम्ना अन्विषतु...
   noSearchResults: मेलनं छायाचित्रं न प्राप्तम्
   noSearchResultsHint: स्व-अन्वेषणशब्दं परिवर्त्य प्रयतताम्
+  showInFolder: निर्देशिकायां दर्शयतु
   sort: क्रमयतु
   sortDateDesc: नूतनतमं प्रथमम्
   sortDateAsc: पुरातनतमं प्रथमम्
@@ -2125,7 +2129,7 @@ setting:
   linuxTitlebar: प्राकृतिकशीर्षकपट्टिका
   linuxTitlebarDescription: प्रवर्तके लिनक्स शीर्षकपट्टिकां प्रयुङ्क्त
   livePreview: सजीवपूर्वावलोकनम्
-  location: सङ्ग्रहस्थानम्
+  location: सञ्चयस्थानम्
   manualUpdateHint: संस्करणं स्वयमेव नवीकर्तुं न शक्यते। कृपया मुख्यजालस्थानात् पुनः प्रवर्तकम् अवतारयतु!
   maunalUpdateHint: संस्करणं स्वयं नवीकृतं न भवितुं शक्नोति। जालस्थानात् पुनः अवतारयतु!
   maxSockets: प्रति यजमानः
@@ -2327,6 +2331,7 @@ shared:
   save: रक्षतु
   search: अन्वेषणम्
   server: सेवाप्रदाता
+  showInFolder: निर्देशिकायां दर्शयतु
   skipForNow: इदानीं त्यजतु
   upgrade: नवीकरोतु
   'yes': आम्

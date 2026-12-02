@@ -230,6 +230,7 @@ copyClipboard:
   success: Алмасу буферіне көшірілді
 create: Жасау
 curseforge:
+  favorites: Таңдаулылар
   category: Санат
   createdDate: Жасалған күні
   lastUpdate: Соңғы жаңарту күні
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Әлем генераторы
 dataMigration:
-  apply: Баптауды қолдану
+  apply: Көшіруді бастау
   placeholder: Каталогты таңдау үшін осы жерді басыңыз
-  setRootCause: Осы процесс кезінде Launcher-ды жапсаңыз, деректеріңізді (Карталар, Ресурстар жинағы, Модтар) жоғалтасыз!
-  setRootDescription: Бұл осы launcher және minecraft үшін түбірлік деректер қалтасын өзгертеді.
-  setRootTitle: Жаңа сақтау орнына орнату
+  setRootCause: Көшіру кезінде лаунчерді жапсаңыз, деректеріңізді (карталар, ресурс жинақтары, модтар) жоғалтасыз!
+  setRootDescription: Бұл лаунчердің сақтау орнын өзгертеді.
+  setRootTitle: Сақтау орнын өзгерту
   unknownError: Белгісіз қате! Қайталап көріңіз немесе әзірлегенге хабарласыңыз!
-  waitReload: Деректер көшіруде. Launcher-ды жаппаңыз, әйтпесе деректеріңіз жоғалады.
+  waitReload: Деректер көшірілуде... Лаунчерді жаппаңыз, әйтпесе деректеріңізді жоғалтасыз.
 delete:
   name: '{name} жою'
   'no': Жоқ
@@ -484,6 +485,7 @@ gameType:
   survival: Тіршілік ету режимі
 help: Көмек
 home: Басты бет
+import: Импорттау
 importModpack:
   fromFileSubtitle: .zip немесе .mrpack файлын таңдаңыз
   fromUrl: Сілтеме / URL арқылы...
@@ -1138,6 +1140,7 @@ modpackUpdateOrCreate:
   title: Дана әлдеқашан бар
   update: Бар данасын жаңарту
 modrinth:
+  otherVersions: Басқа нұсқалар
   browseUrl: Браузерде ашу {url}
   categories:
     128x: 128x
@@ -1561,6 +1564,7 @@ save:
   noSavesInstalled: Сізде сақтаулар жоқ.
   world: Әлем
 screenshots:
+  showInFolder: Қалтада көрсету
   empty: Сізде ешқандай скриншот жоқ
   playRandom: Араластыру
   playSequence: Ретімен ойнату
@@ -2189,6 +2193,7 @@ shaderPack:
   noLocalPacksFound: Іздеуге сәйкес жергілікті шейдерлер жинағы табылмады.
   noPacksInstalled: Сізде ешқандай шейдерлер жинағы орнатылмаған.
 shared:
+  showInFolder: Қалтада көрсету
   defaultOption: Әдепкі
   close: Жабу
   pressKeyCombination: Пернелер тіркесімін басыңыз...

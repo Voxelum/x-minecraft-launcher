@@ -290,6 +290,7 @@ create: إنشاء
 curseforge:
   category: الفئة
   createdDate: تاريخ الإنشاء
+  favorites: المفضلة
   lastUpdate: تاريخ آخر تحديث
   releasedDate: تاريخ الإصدار
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: فانيلا إضافية (Vanilla+)
   World Gen: توليد العالم
 dataMigration:
-  apply: تطبيق الإعدادات
+  apply: ابدأ النقل
   placeholder: اضغط هنا لاختيار المجلد
-  setRootCause: هتخسر بياناتك (الخرائط، حزم الموارد، المودات) لو قفلت اللانشر أثناء العملية دي!
-  setRootDescription: العملية دي هتغير المجلد الرئيسي لبيانات اللانشر وماينكرافت.
-  setRootTitle: تحديد موقع تخزين جديد
+  setRootCause: هتخسر بياناتك (الخرائط، حزم الموارد، المودات) لو قفلت اللانشر أثناء عملية النقل دي!
+  setRootDescription: ده هيغير موقع تخزين اللانشر.
+  setRootTitle: تغيير موقع التخزين
   unknownError: خطأ غير معروف! يرجى إعادة المحاولة أو التواصل مع المطور!
-  waitReload: جاري نقل البيانات. يرجى عدم إغلاق اللانشر وإلا هتخسر بياناتك.
+  waitReload: جاري نقل البيانات... متقفلش اللانشر وإلا هتخسر بياناتك.
 delete:
   name: حذف {name}
   'no': لا
@@ -548,6 +549,7 @@ gameType:
   survival: وضع البقاء
 help: المساعدة
 home: الرئيسية
+import: استيراد
 importModpack:
   fromFileSubtitle: اختار ملف .zip أو .mrpack
   fromUrl: من لينك / URL...
@@ -1363,6 +1365,7 @@ modrinth:
     name: لودرات المودات (Mod Loaders)
   modpackSource:
     source: المصدر
+  otherVersions: إصدارات أخرى
   projectId: معرف المشروع (Project ID)
   projectMembers: أعضاء المشروع
   projectType:
@@ -1758,6 +1761,7 @@ screenshots:
   searchPlaceholder: بحث بالاسم...
   noSearchResults: مفيش لقطات شاشة مطابقة
   noSearchResultsHint: جرب تغير كلمات البحث
+  showInFolder: عرض في المجلد
   sort: ترتيب
   sortDateDesc: الأحدث أولاً
   sortDateAsc: الأقدم أولاً
@@ -2170,7 +2174,7 @@ setting:
   settingsImported: تم استيراد الإعدادات بنجاح
   settingsReloadHint: اللانشر هيرستر لتطبيق كل الإعدادات الجديدة.
   showNewsHeader: إظهار قسم الأخبار
-  showRootLocation: عرض
+  showRootLocation: إظهار
   sidebarAlign: محاذاة الشريط الجانبي
   sidebarAutoHide: إخفاء الشريط الجانبي تلقائياً
   sidebarAutoHideHint: إخفاء الشريط الجانبي تلقائياً وإظهاره عند تمرير الماوس فوقه
@@ -2327,6 +2331,7 @@ shared:
   save: حفظ
   search: البحث
   server: السيرفر (Server)
+  showInFolder: عرض في المجلد
   skipForNow: تخطي في الوقت الحالي
   upgrade: ترقية
   'yes': أيوة

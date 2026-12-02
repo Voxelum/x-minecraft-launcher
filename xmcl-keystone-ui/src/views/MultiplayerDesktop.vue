@@ -27,7 +27,7 @@
           <v-list-item
             :active="section === 'settings'"
             prepend-icon="tune"
-            :title="t('setting.name')"
+            :title="t('setting.name', 2)"
             @click="section = 'settings'"
           />
           <v-list-item
@@ -331,7 +331,7 @@
         <template v-else-if="section === 'settings'">
           <div class="panel-heading">
             <div>
-              <h2 class="text-h6 font-weight-bold">{{ t('setting.name') }}</h2>
+              <h2 class="text-h6 font-weight-bold">{{ t('setting.name', 2) }}</h2>
               <div class="text-body-2 text-medium-emphasis">WebRTC transport and local port forwarding</div>
             </div>
           </div>

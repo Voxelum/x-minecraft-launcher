@@ -290,6 +290,7 @@ copyClipboard:
   success: Скопійовано в буфер обміну
 create: Створити
 curseforge:
+  favorites: Обране
   category: Категорія
   createdDate: Дата створення
   lastUpdate: Дата останнього оновлення
@@ -347,13 +348,13 @@ curseforgeCategory:
   Vanilla+: Ваніла+
   World Gen: Генератор світу
 dataMigration:
-  apply: Застосувати налаштування
+  apply: Почати перенесення
   placeholder: Будь ласка, натисніть тут, щоб вибрати каталог
-  setRootCause: Ви втратите свої дані (карти, пакети ресурсів, моди), якщо закриєте лаунчер під час цього процесу!
-  setRootDescription: Це змінить кореневу папку даних цього лаунчера та Minecraft.
-  setRootTitle: Встановити нове місце для зберігання
+  setRootCause: Ви втратите свої дані (карти, пакети ресурсів, моди), якщо закриєте лаунчер під час перенесення!
+  setRootDescription: Це змінить розташування сховища лаунчера.
+  setRootTitle: Змінити розташування сховища
   unknownError: Невідома помилка! Будь ласка, спробуйте ще раз або зв'яжіться з розробником!
-  waitReload: Міграція даних. Будь ласка, не закривайте лаунчер, інакше ви втратите свої дані.
+  waitReload: Перенесення даних... Не закривайте лаунчер, інакше ви втратите свої дані.
 delete:
   name: Видалити {name}
   'no': Ні
@@ -539,6 +540,7 @@ gameType:
   survival: Режим виживання
 help: Допомога
 home: Головна
+import: Імпортувати
 importModpack:
   name: Імпортувати модпак
   fromFileSubtitle: Виберіть файл .zip або .mrpack
@@ -1199,6 +1201,7 @@ modpackUpdateOrCreate:
   title: Екземпляр уже існує
   update: Оновити наявний
 modrinth:
+  otherVersions: Інші версії
   browseUrl: Відкрити в браузері {url}
   categories:
     128x: 128x
@@ -1624,6 +1627,7 @@ save:
   noSavesInstalled: У вас немає збережень.
   properties: Властивості світу
 screenshots:
+  showInFolder: Показати в папці
   title: Скріншоти та фото
   gallery: Галерея скріншотів
   manage: Менеджер скріншотів
@@ -2034,7 +2038,7 @@ setting:
   linuxEnableDedicatedGPUOptimizationDescription: Запускати гру на потужнішій дискретній GPU через prime-run/DRI_PRIME.
   linuxTitlebar: Нативний заголовок вікна
   linuxTitlebarDescription: Використовувати нативний заголовок вікна Linux для лаунчера
-  location: Місце зберігання
+  location: Розташування сховища
   manualUpdateHint: Перевіряти наявність нових версій вручну
   maunalUpdateHint: Версію неможливо оновити автоматично. Будь ласка, завантажте лаунчер з вебсайту знову!
   maxSockets: На хост
@@ -2198,6 +2202,7 @@ shaderPack:
   noLocalPacksFound: Локальних шейдерів не знайдено
   noPacksInstalled: У вас немає встановлених шейдерів.
 shared:
+  showInFolder: Показати в папці
   defaultOption: За замовчуванням
   openFolder: Відкрити папку
   reset: Скинути

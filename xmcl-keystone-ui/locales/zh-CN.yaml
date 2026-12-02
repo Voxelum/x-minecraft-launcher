@@ -297,6 +297,7 @@ create: 创建
 curseforge:
   category: 分类
   createdDate: 创建日期
+  favorites: 收藏
   lastUpdate: 上次更新日期
   releasedDate: 发布日期
 curseforgeCategory:
@@ -354,11 +355,11 @@ curseforgeCategory:
 dataMigration:
   apply: 开始迁移
   placeholder: 点击此处以选择新的根目录
-  setRootCause: 请确保启动器在此过程中不被中断，否则某些数据会遗失！
-  setRootDescription: 启动器的根目录将会被改变
-  setRootTitle: 迁移根目录到新的位置
+  setRootCause: 迁移过程中关闭启动器会导致数据（地图、资源包、模组）丢失！
+  setRootDescription: 这将更改启动器的存储位置。
+  setRootTitle: 更改存储位置
   unknownError: 未知错误，请联系作者或重试。
-  waitReload: 迁移数据中。请不要关闭启动器，否则您可能会丢失一部分数据
+  waitReload: 正在迁移数据……请勿关闭启动器，否则数据将会丢失。
 delete:
   name: 删除 {name}
   'no': 取消
@@ -558,6 +559,7 @@ gameType:
   survival: 生存模式
 help: 帮助
 home: 主页
+import: 导入
 importModpack:
   fromFileSubtitle: 选择 .zip 或 .mrpack 文件
   fromUrl: 通过链接 / URL...
@@ -1397,6 +1399,7 @@ modrinth:
     name: 模组加载器
   modpackSource:
     source: 来源
+  otherVersions: 其他版本
   projectId: 项目 ID
   projectMembers: 项目成员
   projectType:
@@ -1792,6 +1795,7 @@ screenshots:
   searchPlaceholder: 按名称搜索……
   noSearchResults: 没有匹配的截图
   noSearchResultsHint: 请尝试调整搜索内容
+  showInFolder: 在文件夹中显示
   sort: 排序
   sortDateDesc: 最新优先
   sortDateAsc: 最早优先
@@ -2230,7 +2234,7 @@ setting:
   linuxTitlebar: 原生顶端栏
   linuxTitlebarDescription: 使用 Linux 系统原生的顶端栏
   livePreview: 实时预览
-  location: 数据存储位置
+  location: 存储位置
   manualUpdateHint: 版本无法自动更新。请从官方网站重新下载启动器！
   maunalUpdateHint: |-
     版本无法自动更新。
@@ -2271,7 +2275,7 @@ setting:
   settingsImported: 设置导入成功
   settingsReloadHint: 启动器将重新启动以应用所有设置。
   showNewsHeader: 取消隐藏新闻展示
-  showRootLocation: 浏览
+  showRootLocation: 显示
   sidebarAlign: 侧边栏对齐
   sidebarAutoHide: 自动隐藏侧边栏
   sidebarAutoHideHint: 自动隐藏侧边栏，鼠标悬停时显示
@@ -2439,6 +2443,7 @@ shared:
   save: 保存
   search: 搜索
   server: 服务端
+  showInFolder: 在文件夹中显示
   skipForNow: 先跳过
   upgrade: 更新
   'yes': 是

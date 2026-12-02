@@ -18,7 +18,7 @@
           <v-list-subheader
             class="text-uppercase font-weight-bold grey--text text--darken-1 text-caption mb-1"
           >
-            {{ t('setting.name') }}
+            {{ t('setting.name', 2) }}
           </v-list-subheader>
 
           <v-list-item

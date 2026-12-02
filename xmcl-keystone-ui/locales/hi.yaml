@@ -290,6 +290,7 @@ create: बनाएं
 curseforge:
   category: श्रेणी
   createdDate: निर्माण तिथि
+  favorites: पसंदीदा
   lastUpdate: अंतिम अपडेट तिथि
   releasedDate: रिलीज़ तिथि
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: वेनिला+
   World Gen: विश्व जनरेशन
 dataMigration:
-  apply: सेटिंग लागू करें
+  apply: माइग्रेशन शुरू करें
   placeholder: निर्देशिका का चयन करने के लिए कृपया यहाँ क्लिक करें
-  setRootCause: यदि आप इस प्रक्रिया में लॉन्चर बंद करते हैं तो आप अपना डेटा (नक्शे, रिसोर्स पैक, मॉड) खो देंगे!
-  setRootDescription: यह इस लॉन्चर और माइनक्राफ्ट के रूट डेटा फ़ोल्डर को बदल देगा।
-  setRootTitle: एक नए संग्रहण स्थान पर सेट करें
+  setRootCause: माइग्रेशन के दौरान लॉन्चर बंद करने पर आपका डेटा (नक्शे, रिसोर्स पैक, मॉड) खो जाएगा!
+  setRootDescription: इससे लॉन्चर का स्टोरेज स्थान बदल जाएगा।
+  setRootTitle: स्टोरेज स्थान बदलें
   unknownError: अअज्ञात त्रुटि! कृपया पुनः प्रयास करें या डेवलपर से संपर्क करें!
-  waitReload: डेटा स्थानांतरित किया जा रहा है। कृपया लॉन्चर को बंद न करें अन्यथा आप अपना डेटा खो देंगे।
+  waitReload: डेटा माइग्रेट हो रहा है... लॉन्चर बंद न करें, वरना आपका डेटा खो जाएगा।
 delete:
   name: '{name} हटाएं'
   'no': नहीं
@@ -548,6 +549,7 @@ gameType:
   survival: उत्तरजीविता मोड
 help: सहायता
 home: होम
+import: आयात
 importModpack:
   fromFileSubtitle: .zip या .mrpack फ़ाइल चुनें
   fromUrl: लिंक / URL से...
@@ -1363,6 +1365,7 @@ modrinth:
     name: मॉड लोडर
   modpackSource:
     source: स्रोत
+  otherVersions: अन्य संस्करण
   projectId: प्रोजेक्ट आईडी
   projectMembers: प्रोजेक्ट सदस्य
   projectType:
@@ -1760,6 +1763,7 @@ screenshots:
   searchPlaceholder: नाम से खोजें...
   noSearchResults: कोई मेल खाता स्क्रीनशॉट नहीं
   noSearchResultsHint: अपनी खोज क्वेरी समायोजित करने का प्रयास करें
+  showInFolder: फ़ोल्डर में दिखाएँ
   sort: क्रमबद्ध करें
   sortDateDesc: नवीनतम पहले
   sortDateAsc: पुरातन पहले
@@ -2127,7 +2131,7 @@ setting:
   linuxTitlebar: मूल शीर्षक बार (Native title bar)
   linuxTitlebarDescription: लॉन्चर के लिए मूल लिनक्स शीर्षक बार का उपयोग करें
   livePreview: लाइव पूर्वावलोकन
-  location: संग्रह स्थान
+  location: स्टोरेज का स्थान
   manualUpdateHint: संस्करण स्वचालित रूप से अपडेट नहीं किया जा सकता। कृपया आधिकारिक वेबसाइट से लॉन्चर दोबारा डाउनलोड करें!
   maunalUpdateHint: संस्करण स्वचालित रूप से अपडेट नहीं किया जा सकता। कृपया वेबसाइट से लॉन्चर को दोबारा डाउनलोड करें!
   maxSockets: प्रति होस्ट
@@ -2329,6 +2333,7 @@ shared:
   save: सहेजें
   search: खोजें
   server: सर्वर
+  showInFolder: फ़ोल्डर में दिखाएँ
   skipForNow: अभी छोड़ें
   upgrade: अपग्रेड करें
   'yes': 'Yes'

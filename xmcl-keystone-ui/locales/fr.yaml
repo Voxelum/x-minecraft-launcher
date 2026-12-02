@@ -248,6 +248,7 @@ create: Créer
 curseforge:
   category: Catégorie
   createdDate: Date de création
+  favorites: Favoris
   lastUpdate: Date de la dernière mise à jour
   releasedDate: Date de parution
 curseforgeCategory:
@@ -303,17 +304,15 @@ curseforgeCategory:
   Twitch Integration: Intégration Twitch
   Utility & QoL: Utilitaires et confort
 dataMigration:
-  apply: Appliquer le paramètre
+  apply: Démarrer la migration
   placeholder: Veuillez cliquer ici pour sélectionner le répertoire
-  setRootCause: Vous perdrez vos données (cartes, packs de ressources, mods) si vous fermez le launcher maintenant !
-  setRootDescription: Cela changera le dossier de données racine de ce launcher et de Minecraft.
-  setRootTitle: Définir sur un nouvel emplacement de stockage
+  setRootCause: Vous perdrez vos données (cartes, packs de ressources, mods) si vous fermez le launcher pendant la migration !
+  setRootDescription: Cela modifiera l’emplacement de stockage du launcher.
+  setRootTitle: Modifier l’emplacement de stockage
   unknownError: |-
     Erreur inconnue!
     Veuillez réessayer ou contacter un développeur !
-  waitReload: |-
-    Migration des données.
-    Veuillez ne pas fermer le launcher ou vous perdrez vos données.
+  waitReload: Migration des données en cours... Ne fermez pas le launcher, sinon vous perdrez vos données.
 delete:
   name: Supprimer {name}
   'no': Non
@@ -521,6 +520,7 @@ gameType:
   survival: Mode Survie
 help: Aider
 home: Accueil
+import: Importer
 importModpack:
   fromFileSubtitle: Choisir un fichier .zip ou .mrpack
   fromUrl: Depuis un lien / une URL...
@@ -1366,6 +1366,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Source
+  otherVersions: Autres versions
   projectId: Identifiant du projet
   projectMembers: Membres du projet
   projectType:
@@ -1700,6 +1701,7 @@ screenshots:
   searchPlaceholder: Rechercher par nom...
   noSearchResults: Aucune capture d'écran correspondante
   noSearchResultsHint: Essayez d'ajuster vos critères de recherche
+  showInFolder: Afficher dans le dossier
   sort: Trier
   sortDateDesc: Plus récentes en premier
   sortDateAsc: Plus anciennes en premier
@@ -2123,7 +2125,7 @@ setting:
   linuxTitlebar: Barre de titre native
   linuxTitlebarDescription: Utiliser la barre de titre Linux native pour le launcher
   livePreview: Aperçu en direct
-  location: Emplacement du magasin
+  location: Emplacement de stockage
   manualUpdateHint: La version ne peut pas être mise à jour automatiquement. Veuillez télécharger à nouveau le lanceur à partir du site officiel !
   maunalUpdateHint: "La version ne peut pas être mise à jour automatiquement. \nVeuillez retélécharger le lanceur depuis le site Web\_!"
   maxSockets: Par hôte
@@ -2340,6 +2342,7 @@ shared:
   remove: Enlever
   search: Recherche
   server: Serveur
+  showInFolder: Afficher dans le dossier
   skipForNow: Passer pour l'instant
   upgrade: Mettre à jour
   'yes': Oui

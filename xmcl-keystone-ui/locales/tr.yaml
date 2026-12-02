@@ -230,6 +230,7 @@ copyClipboard:
   success: Panoya kopyalandı
 create: Oluştur
 curseforge:
+  favorites: Favoriler
   category: Kategori
   createdDate: Oluşturulma Tarihi
   lastUpdate: Son Güncelleme Tarihi
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Dünya Oluşturma
 dataMigration:
-  apply: Ayarları Uygula
+  apply: Taşımayı başlat
   placeholder: Dizin seçmek için lütfen buraya tıklayın
-  setRootCause: Bu işlem sırasında Başlatıcıyı kapatırsanız verilerinizi (Haritalar, Kaynak Paketleri, Modlar) kaybedeceksiniz!
-  setRootDescription: Bu işlem, bu başlatıcının ve Minecraft'ın kök veri klasörünü değiştirecektir.
-  setRootTitle: Yeni bir depolama konumuna ayarla
+  setRootCause: Taşıma sırasında başlatıcıyı kapatırsanız verilerinizi (haritalar, kaynak paketleri, modlar) kaybedersiniz!
+  setRootDescription: Bu işlem başlatıcının depolama konumunu değiştirir.
+  setRootTitle: Depolama konumunu değiştir
   unknownError: Bilinmeyen Hata! Lütfen tekrar deneyin veya geliştiriciyle iletişime geçin!
-  waitReload: Veriler taşınıyor. Lütfen Başlatıcıyı kapatmayın, aksi takdirde verilerinizi kaybedersiniz.
+  waitReload: Veriler taşınıyor... Başlatıcıyı kapatmayın, aksi takdirde verilerinizi kaybedersiniz.
 delete:
   name: Sil {name}
   'no': Hayır
@@ -484,6 +485,7 @@ gameType:
   survival: Hayatta Kalma Modu
 help: Yardım
 home: Ana Sayfa
+import: İçe Aktar
 importModpack:
   fromFileSubtitle: Bir .zip veya .mrpack dosyası seçin
   fromUrl: Bağlantı / URL ile...
@@ -1138,6 +1140,7 @@ modpackUpdateOrCreate:
   title: Örnek zaten mevcut
   update: Mevcut olanı güncelle
 modrinth:
+  otherVersions: Diğer Sürümler
   browseUrl: Tarayıcıda Aç {url}
   categories:
     128x: 128x
@@ -1563,6 +1566,7 @@ save:
   world: Dünya
   empty: No worlds found
 screenshots:
+  showInFolder: Klasörde Göster
   empty: Hiç ekran görüntünüz yok
   playRandom: Karıştır
   playSequence: Sırayla oynat
@@ -1948,7 +1952,7 @@ setting:
   linuxEnableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel bir GPU atar.
   linuxTitlebar: Yerel başlık çubuğu
   linuxTitlebarDescription: Başlatıcı için yerel linux başlık çubuğunu kullan
-  location: Mağaza Konumu
+  location: Depolama konumu
   manualUpdateHint: Sürüm otomatik olarak güncellenemez. Lütfen başlatıcıyı resmi web sitesinden tekrar indirin!
   maunalUpdateHint: Sürüm otomatik güncellenemez. Lütfen başlatıcıyı web sitesinden yeniden indirin!
   maxSockets: Ana Bilgisayar Başına
@@ -2133,6 +2137,7 @@ shaderPack:
   noPacksInstalled: Hiç gölgelendirici paketiniz yüklü değil.
   'off': 'Off'
 shared:
+  showInFolder: Klasörde Göster
   defaultOption: Varsayılan
   pressKeyCombination: Tuş kombinasyonuna basın...
   add: Ekle

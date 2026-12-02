@@ -242,6 +242,7 @@ create: erstellen.
 curseforge:
   category: Kategorie.
   createdDate: Datum der Erstellung
+  favorites: Favoriten
   lastUpdate: Datum der letzten Aktualisierung
   releasedDate: Datum der Veröffentlichung
 curseforgeCategory:
@@ -297,15 +298,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Friedensgenerator
 dataMigration:
-  apply: Einstellungen anwenden
+  apply: Migration starten
   placeholder: Klicken Sie hier, um einen Katalog auszuwählen
-  setRootCause: |-
-    Sie verlieren Daten (Maps, Texture Packs, Mods), wenn Sie den
-     den Launcher während dieses Vorgangs schließen!
-  setRootDescription: Dadurch wird der Stammdatenordner dieses Launchers und von minecraft geändert.
-  setRootTitle: Einen neuen Speicherort festlegen
+  setRootCause: Sie verlieren Ihre Daten (Karten, Ressourcenpakete, Mods), wenn Sie den Launcher während der Migration schließen!
+  setRootDescription: Dadurch wird der Speicherort des Launchers geändert.
+  setRootTitle: Speicherort ändern
   unknownError: Unbekannter Fehler! Bitte versuchen Sie es erneut oder kontaktieren Sie den Entwickler!
-  waitReload: Datenübertragung. Schließen Sie den Launcher nicht, da Sie sonst Daten verlieren.
+  waitReload: Daten werden migriert... Schließen Sie den Launcher nicht, da Sie sonst Ihre Daten verlieren.
 delete:
   name: Löschen {name}
   'no': Nein.
@@ -500,6 +499,7 @@ gameType:
   survival: Überlebensmodus
 help: Referenz.
 home: Startseite
+import: Importieren
 importModpack:
   fromFileSubtitle: Datei im Format .zip oder .mrpack auswählen
   fromUrl: Über Link / URL...
@@ -1319,6 +1319,7 @@ modrinth:
     name: Mod-Downloader
   modpackSource:
     source: Quelle
+  otherVersions: Andere Versionen
   projectId: Projekt-ID
   projectMembers: Projektteilnehmer
   projectType:
@@ -1699,6 +1700,7 @@ screenshots:
   searchPlaceholder: Nach Name suchen…
   noSearchResults: Keine passenden Screenshots
   noSearchResultsHint: Versuche es mit einem anderen Suchbegriff
+  showInFolder: Im Ordner anzeigen
   sort: Sortieren
   sortDateDesc: Neueste zuerst
   sortDateAsc: Älteste zuerst
@@ -2145,7 +2147,7 @@ setting:
   settingsImported: Einstellungen erfolgreich importiert.
   settingsReloadHint: Ein Neustart des Launchers ist erforderlich, damit alle Änderungen wirksam werden.
   showNewsHeader: Neuigkeiten-Banner anzeigen
-  showRootLocation: Öffnen
+  showRootLocation: Anzeigen
   sidebarAlign: Seitenleistenausrichtung
   sidebarAutoHide: Seitenleiste automatisch ausblenden
   sidebarAutoHideHint: Seitenleiste automatisch ausblenden und beim Hover anzeigen
@@ -2333,6 +2335,7 @@ shared:
   remove: Vidaliti
   search: Suchen
   server: Server.
+  showInFolder: Im Ordner anzeigen
   skipForNow: Überspringen Sie es vorerst
   upgrade: Aktualisieren
   'yes': Ja

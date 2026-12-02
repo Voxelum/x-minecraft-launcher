@@ -232,6 +232,7 @@ create: Aanmaken
 curseforge:
   category: Categorie
   createdDate: Aanmaakdatum
+  favorites: Favorieten
   lastUpdate: Laatste Update Datum
   releasedDate: Releasedatum
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Wereld Generatie
 dataMigration:
-  apply: Instelling Toepassen
+  apply: Migratie starten
   placeholder: Klik hier om een map te selecteren
-  setRootCause: U verliest uw gegevens (Kaarten, Resource Packs, Mods) als u de launcher tijdens dit proces sluit!
-  setRootDescription: Dit wijzigt de hoofddatamap van deze launcher en minecraft.
-  setRootTitle: Instellen op een nieuwe opslaglocatie
+  setRootCause: U verliest uw gegevens (kaarten, resourcepacks en mods) als u de launcher tijdens de migratie sluit!
+  setRootDescription: Hiermee wijzigt u de opslaglocatie van de launcher.
+  setRootTitle: Opslaglocatie wijzigen
   unknownError: Onbekende Fout! Probeer het opnieuw of neem contact op met de ontwikkelaar!
-  waitReload: Gegevens migreren. Sluit de launcher niet anders verliest u uw gegevens.
+  waitReload: Gegevens worden gemigreerd... Sluit de launcher niet, anders verliest u uw gegevens.
 delete:
   name: Verwijder {name}
   'no': Nee
@@ -484,6 +485,7 @@ gameType:
   survival: Overlevingsmodus
 help: Help
 home: Home
+import: Importeren
 importModpack:
   fromFileSubtitle: Kies een .zip- of .mrpack-bestand
   fromUrl: Via link / URL...
@@ -1267,6 +1269,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Bron
+  otherVersions: Andere versies
   projectId: Project Id
   projectMembers: Project Leden
   projectType:
@@ -1619,6 +1622,7 @@ screenshots:
   searchPlaceholder: Zoeken op naam…
   noSearchResults: Geen overeenkomende screenshots
   noSearchResultsHint: Probeer je zoekopdracht aan te passen
+  showInFolder: In map tonen
   sort: Sorteren
   sortDateDesc: Nieuwste eerst
   sortDateAsc: Oudste eerst
@@ -2219,6 +2223,7 @@ shared:
   remove: Verwijderen
   search: Zoekopdracht
   server: Server
+  showInFolder: In map tonen
   skipForNow: Nu Overslaan
   upgrade: Bijwerken
   'yes': Ja

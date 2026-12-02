@@ -290,6 +290,7 @@ create: Tạo
 curseforge:
   category: Danh mục
   createdDate: Ngày tạo
+  favorites: Yêu thích
   lastUpdate: Ngày cập nhật gần nhất
   releasedDate: Ngày phát hành
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Tạo thế giới
 dataMigration:
-  apply: Áp dụng cài đặt
+  apply: Bắt đầu di chuyển
   placeholder: Vui lòng nhấp vào đây để chọn thư mục
-  setRootCause: Bạn sẽ mất dữ liệu của mình (Bản đồ, Gói tài nguyên, Mod) nếu bạn đóng Trình khởi chạy trong quá trình này!
-  setRootDescription: Thao tác này sẽ thay đổi thư mục dữ liệu gốc của trình khởi chạy này và minecraft.
-  setRootTitle: Đặt vị trí lưu trữ mới
+  setRootCause: Nếu đóng trình khởi chạy trong quá trình di chuyển, bạn sẽ mất dữ liệu (bản đồ, gói tài nguyên, mod)!
+  setRootDescription: Thao tác này sẽ thay đổi vị trí lưu trữ của trình khởi chạy.
+  setRootTitle: Thay đổi vị trí lưu trữ
   unknownError: Lỗi không xác định! Vui lòng thử lại hoặc liên hệ với nhà phát triển!
-  waitReload: Đang di chuyển dữ liệu. Vui lòng không đóng Trình khởi chạy, nếu không bạn sẽ mất dữ liệu.
+  waitReload: Đang di chuyển dữ liệu... Vui lòng không đóng trình khởi chạy, nếu không bạn sẽ mất dữ liệu.
 delete:
   name: Xóa {name}
   'no': Không
@@ -548,6 +549,7 @@ gameType:
   survival: Chế độ sinh tồn
 help: Trợ giúp
 home: Trang chủ
+import: Nhập
 importModpack:
   fromFileSubtitle: Chọn tệp .zip hoặc .mrpack
   fromUrl: Từ liên kết / URL...
@@ -1363,6 +1365,7 @@ modrinth:
     name: Mod Loader
   modpackSource:
     source: Nguồn
+  otherVersions: Các phiên bản khác
   projectId: ID Dự án
   projectMembers: Thành viên dự án
   projectType:
@@ -1760,6 +1763,7 @@ screenshots:
   searchPlaceholder: Tìm kiếm theo tên...
   noSearchResults: Không tìm thấy ảnh chụp màn hình phù hợp
   noSearchResultsHint: Hãy thử điều chỉnh cụm từ tìm kiếm của bạn
+  showInFolder: Hiển thị trong thư mục
   sort: Sắp xếp
   sortDateDesc: Mới nhất trước
   sortDateAsc: Cũ nhất trước
@@ -2329,6 +2333,7 @@ shared:
   save: Lưu
   search: Tìm kiếm
   server: Máy chủ (Server)
+  showInFolder: Hiển thị trong thư mục
   skipForNow: Bỏ qua lúc này
   upgrade: Nâng cấp
   'yes': Có

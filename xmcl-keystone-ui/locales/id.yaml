@@ -290,6 +290,7 @@ create: Buat
 curseforge:
   category: Kategori
   createdDate: Tanggal Dibuat
+  favorites: Favorit
   lastUpdate: Tanggal Pembaruan Terakhir
   releasedDate: Tanggal Dirilis
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Generasi Dunia
 dataMigration:
-  apply: Terapkan Pengaturan
+  apply: Mulai migrasi
   placeholder: Silakan klik di sini untuk memilih direktori
-  setRootCause: Anda akan kehilangan data Anda (Peta, Paket Sumber Daya, Mod) jika Anda menutup Peluncur pada proses ini!
-  setRootDescription: Ini akan mengubah folder data utama dari peluncur ini dan minecraft.
-  setRootTitle: Atur ke lokasi penyimpanan baru
+  setRootCause: Anda akan kehilangan data (peta, paket sumber daya, mod) jika menutup peluncur selama proses migrasi!
+  setRootDescription: Ini akan mengubah lokasi penyimpanan peluncur.
+  setRootTitle: Ubah lokasi penyimpanan
   unknownError: Kesalahan Tidak Dikenal! Silakan coba lagi atau hubungi pengembang!
-  waitReload: Memigrasikan data. Harap jangan tutup Peluncur atau Anda akan kehilangan data Anda.
+  waitReload: Memigrasikan data... Jangan tutup peluncur atau data Anda akan hilang.
 delete:
   name: Hapus {name}
   'no': Tidak
@@ -548,6 +549,7 @@ gameType:
   survival: Mode Kelangsungan Hidup
 help: Bantuan
 home: Beranda
+import: Impor
 importModpack:
   fromFileSubtitle: Pilih berkas .zip atau .mrpack
   fromUrl: Dari tautan / URL...
@@ -1363,6 +1365,7 @@ modrinth:
     name: Mod Loader
   modpackSource:
     source: Sumber
+  otherVersions: Versi Lain
   projectId: ID Proyek
   projectMembers: Anggota Proyek
   projectType:
@@ -1760,6 +1763,7 @@ screenshots:
   searchPlaceholder: Cari berdasarkan nama...
   noSearchResults: Tidak ada tangkapan layar yang cocok
   noSearchResultsHint: Coba sesuaikan kueri penelusuran Anda
+  showInFolder: Tampilkan di Folder
   sort: Urutkan
   sortDateDesc: Terbaru lebih dulu
   sortDateAsc: Terlama lebih dulu
@@ -2127,7 +2131,7 @@ setting:
   linuxTitlebar: Bilah judul bawaan
   linuxTitlebarDescription: Gunakan bilah judul linux bawaan untuk peluncur
   livePreview: Pratinjau Langsung
-  location: Lokasi Penyimpanan
+  location: Lokasi penyimpanan
   manualUpdateHint: Versi tidak dapat diperbarui secara otomatis. Silakan unduh peluncur kembali dari situs web resmi!
   maunalUpdateHint: Versi tidak dapat diperbarui otomatis. Silakan unduh ulang peluncur dari situs web!
   maxSockets: Per Host
@@ -2329,6 +2333,7 @@ shared:
   save: Simpan
   search: Cari
   server: Server
+  showInFolder: Tampilkan di Folder
   skipForNow: Lewati untuk saat ini
   upgrade: Perbarui
   'yes': Ya

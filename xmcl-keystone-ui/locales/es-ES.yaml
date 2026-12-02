@@ -295,6 +295,7 @@ create: Crear
 curseforge:
   category: Categoría
   createdDate: Fecha de creación
+  favorites: Favoritos
   lastUpdate: Última Fecha de Actualización
   releasedDate: Fecha de lanzamiento
 curseforgeCategory:
@@ -357,13 +358,13 @@ dependencies:
   optional: Opcional
   required: Requerida
 dataMigration:
-  apply: Aplicar Configuración
+  apply: Iniciar migración
   placeholder: Haga clic aquí para seleccionar el directorio
-  setRootCause: ¡Perderá sus datos (Mapas, Paquetes de Recursos, Mods) si cierra el Launcher en este proceso!
-  setRootDescription: Esto cambiará la carpeta de datos raíz de este launcher y Minecraft.
-  setRootTitle: Establecer en una nueva ubicación de almacenamiento
+  setRootCause: ¡Perderás tus datos (mapas, paquetes de recursos y mods) si cierras el launcher durante la migración!
+  setRootDescription: Esto cambiará la ubicación de almacenamiento del launcher.
+  setRootTitle: Cambiar ubicación de almacenamiento
   unknownError: ¡Error Desconocido! Vuelva a intentarlo o comuníquese con el desarrollador.
-  waitReload: Migrando datos. Por favor, no cierres el Launcher o perderás tus datos.
+  waitReload: Migrando datos... No cierres el launcher o perderás tus datos.
 delete:
   name: Eliminar {name}
   'no': 'No'
@@ -554,6 +555,7 @@ gameType:
   survival: Modo Supervivencia
 help: Ayuda
 home: Inicio
+import: Importar
 importModpack:
   fromFileSubtitle: Elige un archivo .zip o .mrpack
   fromUrl: Desde un enlace / URL...
@@ -1365,6 +1367,7 @@ modrinth:
     name: Cargadores de Mods
   modpackSource:
     source: Fuente
+  otherVersions: Otras versiones
   projectId: ID del Proyecto
   projectMembers: Miembros del Proyecto
   projectType:
@@ -1706,6 +1709,7 @@ screenshots:
   searchPlaceholder: Buscar por nombre...
   noSearchResults: No se encontraron capturas coincidentes
   noSearchResultsHint: Prueba ajustando tu término de búsqueda
+  showInFolder: Mostrar en la carpeta
   sort: Ordenar
   sortDateDesc: Más recientes primero
   sortDateAsc: Más antiguas primero
@@ -2088,7 +2092,7 @@ setting:
   linuxEnableDedicatedGPUOptimizationDescription: Esta opción asigna una GPU dedicada al proceso de Minecraft.
   linuxTitlebar: Barra de Título Nativa en Linux
   linuxTitlebarDescription: Usar la barra de título nativa de Linux para el lanzador
-  location: Ubicación del Almacenamiento
+  location: Ubicación de almacenamiento
   manualUpdateHint: La versión no se puede actualizar automáticamente. Vuelve a descargar el lanzador desde el sitio web oficial.
   maunalUpdateHint: |-
     La versión no se puede actualizar automáticamente.
@@ -2285,6 +2289,7 @@ shared:
   save: Guardar
   search: Buscar
   server: Servidor
+  showInFolder: Mostrar en la carpeta
   skipForNow: Saltar por ahora
   upgrade: Actualizar
   'yes': Sí

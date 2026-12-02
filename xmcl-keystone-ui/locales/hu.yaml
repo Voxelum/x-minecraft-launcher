@@ -238,6 +238,7 @@ copyClipboard:
   success: Másolás vágólapra
 create: Létrehozás
 curseforge:
+  favorites: Kedvencek
   category: Kategória
   createdDate: Létrehozás dátuma
   lastUpdate: Legutóbbi frissítés dátuma
@@ -295,13 +296,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Világgenerátor
 dataMigration:
-  apply: Alkalmazás
+  apply: Migrálás indítása
   placeholder: Kérlek kattints ide a könyvtár kiválasztásához
-  setRootCause: Elveszíted az adataidat (pályák, forráscsomagok, modok), ha bezárod a Launcher-t ebben a folyamatban!
-  setRootDescription: Ez megváltoztatja az minecraft gyökér adatmappáját a Launchernek.
-  setRootTitle: Új tárolási hely beállítása
+  setRootCause: Elveszíted az adataidat (világok, erőforráscsomagok, modok), ha bezárod a launchert a migrálás során!
+  setRootDescription: Ez megváltoztatja a launcher tárolási helyét.
+  setRootTitle: Tárolási hely módosítása
   unknownError: Ismeretlen hiba! Kérlek próbáld újra, vagy lépj kapcsolatba a fejlesztővel!
-  waitReload: Adatok áthelyezése. Kérlek, ne zárd be a Launcher-t, különben elveszíted az adataidat.
+  waitReload: Adatok migrálása... Kérlek, ne zárd be a launchert, különben elveszíted az adataidat.
 delete:
   name: Törlöd {name}
   'no': Nem
@@ -495,6 +496,7 @@ gameType:
   survival: Túlélő mód
 help: Súgó
 home: Kezdőlap
+import: Importálás
 importModpack:
   fromFileSubtitle: Válassz egy .zip vagy .mrpack fájlt
   fromUrl: Hivatkozásból / URL-ből...
@@ -1177,6 +1179,7 @@ modpackUpdateOrCreate:
   title: A példány már létezik
   update: Meglévő frissítése
 modrinth:
+  otherVersions: További verziók
   browseUrl: Megnyitás böngészőben {url}
   categories:
     128x: 128x
@@ -1606,6 +1609,7 @@ save:
   noSavesInstalled: Nincsenek mentéseid.
   world: Világ
 screenshots:
+  showInFolder: Megjelenítés a mappában
   empty: Nincsenek képernyőképeid
   playRandom: Játék véletlenszerűen
   playSequence: Játék sorrendben
@@ -2063,7 +2067,7 @@ setting:
   linuxEnableDedicatedGPUOptimizationDescription: A játékot dedikált videokártyás környezeti változókkal indítja (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Saját címsáv
   linuxTitlebarDescription: A natív linuxos címsor használata az launcherhez
-  location: Áruház helye
+  location: Tárolási hely
   manualUpdateHint: Kattints ide a frissítések kézi kereséséhez.
   maunalUpdateHint: A verzió nem frissíthető automatikusan. Kérlek, töltsd le újra az launchert a weboldalról!
   maxSockets: Kiszolgálónként
@@ -2241,6 +2245,7 @@ shaderPack:
   noLocalPacksFound: Nem található a keresésnek megfelelő helyi shader csomag.
   noPacksInstalled: Nincsenek telepített shader csomagjaid.
 shared:
+  showInFolder: Megjelenítés a mappában
   defaultOption: Alapértelmezett
   close: Bezárás
   pressKeyCombination: Nyomjon meg egy billentyűkombinációt...

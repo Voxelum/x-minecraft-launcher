@@ -234,6 +234,7 @@ create: Crea
 curseforge:
   category: Categoria
   createdDate: Data di creazione
+  favorites: Preferiti
   lastUpdate: Data ultimo aggiornamento
   releasedDate: Data di rilascio
 curseforgeCategory:
@@ -289,13 +290,13 @@ curseforgeCategory:
   Server Utility: Utilità per server
   World Gen: Generazione del mondo
 dataMigration:
-  apply: Applica impostazioni
+  apply: Avvia migrazione
   placeholder: Fare clic qui per selezionare la directory
-  setRootCause: Si perderanno i dati (Mappe, Pacchetti di risorse, Mod) se si chiude il Launcher durante questo processo!
-  setRootDescription: Questo cambierà la cartella dati radice di questo launcher e minecraft.
-  setRootTitle: Imposta una nuova posizione di archiviazione
+  setRootCause: Perderai i tuoi dati (mappe, pacchetti di risorse e mod) se chiudi il launcher durante la migrazione!
+  setRootDescription: Questa operazione cambierà la posizione di archiviazione del launcher.
+  setRootTitle: Cambia posizione di archiviazione
   unknownError: Errore sconosciuto! Riprova o contatta lo sviluppatore!
-  waitReload: Migrazione dei dati in corso. Non chiudere il Launcher o si perderanno i dati.
+  waitReload: Migrazione dei dati in corso... Non chiudere il launcher o perderai i tuoi dati.
 delete:
   name: Elimina {name}
   'no': 'No'
@@ -489,6 +490,7 @@ gameType:
   survival: Modalità Sopravvivenza
 help: Aiuto
 home: Casa
+import: Importa
 importModpack:
   fromFileSubtitle: Scegli un file .zip o .mrpack
   fromUrl: Da link / URL...
@@ -1304,6 +1306,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Fonte
+  otherVersions: Altre versioni
   projectId: ID progetto
   projectMembers: Membri del progetto
   projectType:
@@ -1636,6 +1639,7 @@ screenshots:
   searchPlaceholder: Cerca per nome...
   noSearchResults: Nessuno screenshot corrispondente
   noSearchResultsHint: Prova a modificare la query di ricerca
+  showInFolder: Mostra nella cartella
   sort: Ordina
   sortDateDesc: Più recenti prima
   sortDateAsc: Meno recenti prima
@@ -2265,6 +2269,7 @@ shared:
   remove: Rimuovi
   search: Ricerca
   server: Server
+  showInFolder: Mostra nella cartella
   skipForNow: Salta per ora
   upgrade: Aggiorna
   'yes': Si

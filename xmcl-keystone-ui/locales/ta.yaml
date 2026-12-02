@@ -290,6 +290,7 @@ create: உருவாக்கு
 curseforge:
   category: வகை
   createdDate: உருவாக்கப்பட்ட தேதி
+  favorites: பிடித்தவை
   lastUpdate: கடைசி புதுப்பிப்பு தேதி
   releasedDate: வெளியிடப்பட்ட தேதி
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: வெண்ணிலா+ (Vanilla+)
   World Gen: உலக உருவாக்கம்
 dataMigration:
-  apply: அமைப்பைப் பயன்படுத்து
+  apply: இடமாற்றத்தைத் தொடங்கு
   placeholder: கோப்பகத்தைத் தேர்ந்தெடுக்க இங்கே கிளிக் செய்யவும்
-  setRootCause: இந்தச் செயல்பாட்டின் போது லாஞ்சரை மூடினால் உங்கள் தரவை (வரைபடங்கள், வளப் பொதிகள், மோட்கள்) இழக்க நேரிடும்!
-  setRootDescription: இது இந்த லாஞ்சர் மற்றும் Minecraft இன் மூல தரவு கோப்புறையை மாற்றும்.
-  setRootTitle: புதிய சேமிப்பக இருப்பிடத்திற்கு அமைக்கவும்
+  setRootCause: இடமாற்றச் செயல்முறையின்போது லாஞ்சரை மூடினால், உங்கள் தரவை (வரைபடங்கள், வளப் பொதிகள், மோட்கள்) இழப்பீர்கள்!
+  setRootDescription: இது லாஞ்சரின் சேமிப்பக இருப்பிடத்தை மாற்றும்.
+  setRootTitle: சேமிப்பக இருப்பிடத்தை மாற்று
   unknownError: தெரியாத பிழை! தயவுசெய்து மீண்டும் முயற்சிக்கவும் அல்லது டெவலப்பரைத் தொடர்பு கொள்ளவும்!
-  waitReload: தரவு நகர்த்தப்படுகிறது. லாஞ்சரை மூட வேண்டாம், இல்லையெனும் உங்கள் தரவை இழக்க நேரிடும்.
+  waitReload: தரவு இடமாற்றம் நடைபெறுகிறது... லாஞ்சரை மூட வேண்டாம்; இல்லையெனில் உங்கள் தரவை இழப்பீர்கள்.
 delete:
   name: '{name} ஐ அழி'
   'no': இல்லை
@@ -548,6 +549,7 @@ gameType:
   survival: வாழ்வாதார பயன்முறை
 help: உதவி
 home: முகப்பு
+import: இறக்குமதி
 importModpack:
   fromFileSubtitle: .zip அல்லது .mrpack கோப்பைத் தேர்ந்தெடுக்கவும்
   fromUrl: இணைப்பு / URL மூலம்...
@@ -1363,6 +1365,7 @@ modrinth:
     name: Mod ஏற்றிகள்
   modpackSource:
     source: மூலம்
+  otherVersions: பிற பதிப்புகள்
   projectId: திட்ட ஐடி
   projectMembers: திட்ட உறுப்பினர்கள்
   projectType:
@@ -1760,6 +1763,7 @@ screenshots:
   searchPlaceholder: பெயரால் தேடுங்கள்...
   noSearchResults: பொருந்தும் திரைப்பிடிப்புகள் இல்லை
   noSearchResultsHint: உங்கள் தேடலை மாற்றி முயற்சிக்கவும்
+  showInFolder: கோப்புறையில் காட்டு
   sort: வரிசைப்படுத்து
   sortDateDesc: புதியது முதலில்
   sortDateAsc: பழையது முதலில்
@@ -2329,6 +2333,7 @@ shared:
   save: சேமி
   search: தேடு
   server: சர்வர்
+  showInFolder: கோப்புறையில் காட்டு
   skipForNow: இப்போதைக்குத் தவிர்
   upgrade: மேம்படுத்து
   'yes': ஆம்

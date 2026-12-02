@@ -232,6 +232,7 @@ create: يخلق
 curseforge:
   category: فئة
   createdDate: تاريخ الإنشاء
+  favorites: المفضلة
   lastUpdate: تاريخ التحديث الأخير
   releasedDate: تاريخ الإصدار
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: فانيليا+
   World Gen: مولد السلام
 dataMigration:
-  apply: تطبيق الإعداد
+  apply: بدء الترحيل
   placeholder: الرجاء الضغط هنا لاختيار الدليل
-  setRootCause: ستفقد بياناتك (الخرائط، وحزم الموارد، والتعديلات) إذا قمت بإغلاق المشغل في هذه العملية!
-  setRootDescription: سيؤدي هذا إلى تغيير مجلد البيانات الجذر لهذا المشغل وماين كرافت.
-  setRootTitle: اضبط على موقع تخزين جديد
+  setRootCause: ستفقد بياناتك (الخرائط، وحزم الموارد، والتعديلات) إذا أغلقت المشغّل أثناء عملية الترحيل!
+  setRootDescription: سيؤدي ذلك إلى تغيير موقع تخزين المشغّل.
+  setRootTitle: تغيير موقع التخزين
   unknownError: خطأ غير معروف! يرجى إعادة المحاولة أو الاتصال بالمطور!
-  waitReload: ترحيل البيانات. من فضلك لا تغلق المشغل وإلا ستفقد بياناتك.
+  waitReload: جارٍ ترحيل البيانات... لا تغلق المشغّل وإلا ستفقد بياناتك.
 delete:
   name: حذف {name}
   'no': لا
@@ -490,6 +491,7 @@ gameType:
   survival: وضع البقاء على قيد الحياة
 help: يساعد
 home: بيت
+import: استيراد
 importModpack:
   fromFileSubtitle: اختر ملف .zip أو .mrpack
   fromUrl: من رابط / URL...
@@ -1279,6 +1281,7 @@ modrinth:
     name: محمل وزارة الدفاع
   modpackSource:
     source: مصدر
+  otherVersions: إصدارات أخرى
   projectId: معرف المشروع
   projectMembers: أعضاء المشروع
   projectType:
@@ -1616,6 +1619,7 @@ screenshots:
   searchPlaceholder: البحث بالاسم...
   noSearchResults: لا توجد لقطات شاشة مطابقة
   noSearchResultsHint: حاول تعديل استعلام البحث الخاص بك
+  showInFolder: إظهار في المجلد
   sort: فرز
   sortDateDesc: الأحدث أولاً
   sortDateAsc: الأقدم أولاً
@@ -2041,7 +2045,7 @@ setting:
   linuxTitlebar: شريط العنوان الأصلي
   linuxTitlebarDescription: استخدم شريط عنوان Linux الأصلي للمشغل
   livePreview: المعاينة المباشرة
-  location: موقع المتجر
+  location: موقع التخزين
   manualUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى تنزيل المشغل مرة أخرى من الموقع الرسمي!
   maunalUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى إعادة تنزيل المشغل من الموقع!
   maxSockets: لكل مضيف
@@ -2080,7 +2084,7 @@ setting:
   settingsImported: تم استيراد الإعدادات بنجاح
   settingsReloadHint: سيتم إعادة تشغيل المشغل لتطبيق جميع الإعدادات.
   showNewsHeader: إظهار عرض الأخبار
-  showRootLocation: يعرض
+  showRootLocation: إظهار
   sidebarAlign: محاذاة الشريط الجانبي
   sidebarAutoHide: إخفاء الشريط الجانبي تلقائيًا
   sidebarAutoHideHint: إخفاء الشريط الجانبي تلقائيًا وإظهاره عند التمرير
@@ -2238,6 +2242,7 @@ shared:
   remove: يزيل
   search: يبحث
   server: الخادم
+  showInFolder: إظهار في المجلد
   skipForNow: تخطي الآن
   upgrade: ترقية
   'yes': نعم

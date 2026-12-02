@@ -290,6 +290,7 @@ create: তৈরি করুন
 curseforge:
   category: বিভাগ
   createdDate: তৈরি করার তারিখ
+  favorites: প্রিয়
   lastUpdate: সর্বশেষ আপডেটের তারিখ
   releasedDate: প্রকাশের তারিখ
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: ভ্যানিলা+
   World Gen: শান্তি জেনারেটর
 dataMigration:
-  apply: সেটিং প্রয়োগ করুন
+  apply: মাইগ্রেশন শুরু করুন
   placeholder: ডিরেক্টরি নির্বাচন করতে অনুগ্রহ করে এখানে ক্লিক করুন
-  setRootCause: আপনি যদি এই প্রক্রিয়া চলাকালীন লঞ্চারটি বন্ধ করেন, তবে আপনি আপনার ডেটা (মানচিত্র, রিসোর্স প্যাক, মড) হারাবেন!
-  setRootDescription: এটি এই লঞ্চার এবং মাইনক্রাফ্টের রুট ডেটা ফোল্ডারটি পরিবর্তন করবে।
-  setRootTitle: একটি নতুন স্টোরেজ অবস্থান সেট করুন
+  setRootCause: মাইগ্রেশনের সময় লঞ্চার বন্ধ করলে আপনার ডেটা (মানচিত্র, রিসোর্স প্যাক, মড) হারিয়ে যাবে!
+  setRootDescription: এটি লঞ্চারের স্টোরেজের অবস্থান পরিবর্তন করবে।
+  setRootTitle: স্টোরেজের অবস্থান পরিবর্তন করুন
   unknownError: অজানা ত্রুটি! অনুগ্রহ করে পুনরায় চেষ্টা করুন অথবা ডেভেলপারের সাথে যোগাযোগ করুন!
-  waitReload: ডেটা স্থানান্তরিত করা হচ্ছে। অনুগ্রহ করে লঞ্চারটি বন্ধ করবেন না, অন্যথায় আপনি আপনার ডেটা হারাবেন।
+  waitReload: ডেটা স্থানান্তর চলছে... লঞ্চার বন্ধ করবেন না, নইলে আপনার ডেটা হারাবেন।
 delete:
   name: '{name} মুছুন'
   'no': না
@@ -548,6 +549,7 @@ gameType:
   survival: সারভাইভাল মোড
 help: সাহায্য
 home: হোম
+import: আমদানি
 importModpack:
   fromFileSubtitle: .zip বা .mrpack ফাইল বেছে নিন
   fromUrl: লিঙ্ক / URL থেকে...
@@ -1363,6 +1365,7 @@ modrinth:
     name: মড লোডারসমূহ
   modpackSource:
     source: উৎস
+  otherVersions: অন্যান্য সংস্করণ
   projectId: প্রজেক্ট আইডি
   projectMembers: প্রজেক্টের সদস্যবৃন্দ
   projectType:
@@ -1760,6 +1763,7 @@ screenshots:
   searchPlaceholder: নাম দিয়ে অনুসন্ধান করুন...
   noSearchResults: কোনো মিল পাওয়া যায়নি
   noSearchResultsHint: আপনার অনুসন্ধান শব্দ পরিবর্তন করে চেষ্টা করুন
+  showInFolder: ফোল্ডারে দেখান
   sort: সাজান
   sortDateDesc: নতুনগুলো আগে
   sortDateAsc: পুরানোগুলো আগে
@@ -2127,7 +2131,7 @@ setting:
   linuxTitlebar: নেティブ টাইটেল বার
   linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন
   livePreview: লাইভ প্রিভিউ
-  location: সংরক্ষণের স্থান
+  location: স্টোরেজের অবস্থান
   manualUpdateHint: এই সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে অফিসিয়াল ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
   maunalUpdateHint: সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
   maxSockets: প্রতি হোস্ট
@@ -2329,6 +2333,7 @@ shared:
   save: সংরক্ষণ করুন
   search: অনুসন্ধান করুন
   server: সার্ভার
+  showInFolder: ফোল্ডারে দেখান
   skipForNow: আপাতত এড়িয়ে যান
   'yes': হ্যাঁ
   delete: মুছে ফেলুন

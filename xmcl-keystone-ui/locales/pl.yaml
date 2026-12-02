@@ -22,7 +22,7 @@ HomeJavaIssueDialog:
   incompatibleJava: Niekompatybilna Java
   incompatibleJavaHint: Aktualna Java może być niekompatybilna z wybraną wersją Minecrafta!
   missingJava: Brakująca Java
-  missingJavaHint: 'Program uruchamiający nie może wykryć żadnej Javy na komputerze. Możesz:'
+  missingJavaHint: 'Launcher nie może wykryć żadnej Javy na komputerze. Możesz:'
   optionSwitch:
     name: Przełącz na {version}
 HomeLaunchMultiInstanceDialog:
@@ -223,7 +223,7 @@ browseApp:
   default: DEFAULT
   delete: Usuń
   launch: Uruchom i ustaw jako domyślne
-browseApps: Wyświetlanie interfejsu użytkownika programu uruchamiającego
+browseApps: Wyświetlanie interfejsu użytkownika launchera
 color: Kolor
 confirm: Start
 copyClipboard:
@@ -367,13 +367,13 @@ errors:
   ChecksumNotMatchError: Suma kontrolna nie pasuje! Oczekiwanie {expect}. Rzeczywisty {actual}.
   ConnectTimeoutError: Limit czasu połączenia z serwerem.
   DNSNotFoundError: Błąd wyszukiwania DNS
-  DatabaseNotOpened: Baza danych nie jest otwarta! Program uruchamiający nie będzie działał prawidłowo! Wybierz katalog do którego program uruchamiający ma dostęp. Możesz spróbować zresetować katalog główny danych na stronie ustawień.
+  DatabaseNotOpened: Baza danych nie jest otwarta! Launcher nie będzie działał prawidłowo! Wybierz katalog do którego launcher ma dostęp. Możesz spróbować zresetować katalog główny danych na stronie ustawień.
   DiskIsFull: |-
     Twój dysk jest pełny!
     Nie mogę nic napisać na dysku!
     Wszystkie funkcje mogą nie być funkcjonalne!
   DownloadAggregateError: Nie można pobrać pliku.
-  DownloadFileSystemError: Błąd podczas uzyskiwania dostępu do ścieżki pobierania pliku. Upewnij się, że program uruchamiający ma uprawnienia do zapisu.
+  DownloadFileSystemError: Błąd podczas uzyskiwania dostępu do ścieżki pobierania pliku. Upewnij się, że launcher ma uprawnienia do zapisu.
   HeadersTimeoutError: Limit czasu nagłówka HTTP
   NotFoundError: 404 Nie znaleziono
   SocketError: Błąd gniazda serwera
@@ -450,13 +450,13 @@ feedback:
   channel: Kanały
   description: Znalazłem błąd lub chcę coś zasugerować
   discord: Discord
-  discordDescription: Dołącz do kanału Discord
+  discordDescription: Dołącz do serwera na Discordzie
   discordJoin: Dołącz
   github: Problem Github
   githubDescription: Otwórz wątek na Github, aby podzielić się swoimi przemyśleniami
   githubOpenIssue: Github
   kook: Kook
-  kookDescription: Kook to alternatywna aplikacja dla użytkownika Discord w Chinach kontynentalnych
+  kookDescription: Kook to alternatywna aplikacja dla Discorda w Chinach
   name: Informacje zwrotne
   qq: Grupa QQ
   qqDescription: 'Wejdź do grupy opinii QQ i rozmawiaj bezpośrednio z autorami. Numer grupy: {number}'
@@ -465,7 +465,7 @@ feedback:
   redditDescription: Dołącz do społeczności r/XMCL na Reddit
   generateReport: Wygeneruj raport
   generateSaveAs: Zapisz raport jako…
-  hint: Możesz przekazać nam opinię na GitHubie lub dołączyć do naszego serwera Discord.
+  hint: Możesz przekazać nam opinię na GitHubie lub dołączyć do naszego serwera na Discordzie.
 fileDetail:
   fileSize: Rozmiar pliku
   filesize: Rozmiar pliku
@@ -651,7 +651,7 @@ instanceSetting:
   disableElyByAuthlibDescription: Ely.by ma unikalny zamiennik authlib do wyświetlania skina uniwersalnie na każdym serwerze.
   fastLaunch: Turbo Launch
   fastLaunchHint: Ignorowanie statusu użytkownika i istniejących nierozwiązanych problemów
-  hideLauncher: Ukryj program uruchamiający po uruchomieniu
+  hideLauncher: Ukryj launcher po uruchomieniu
   icon: Wybierz obraz
   showLog: Pokaż dziennik Minecraft
   showLogHint: Spowoduje to wyświetlenie okna do strumieniowego przesyłania dziennika Minecraft po uruchomieniu gry
@@ -689,7 +689,7 @@ instances:
   addVanillaDescription: Import ze wspólnego folderu .minecraft. Spowoduje to zduplikowanie oryginalnego profilu gry do XMCL.
   fix: Napraw
   folderSetting: Ustawienia folderów
-  importFolderDescription: Importowanie Minecrafta do programu uruchamiającego
+  importFolderDescription: Importowanie Minecrafta do launchera
   loadingFiles: Ładowanie plików paczki modów
   edition: Edycja
   editionJava: Edycja Java
@@ -768,7 +768,7 @@ launchBlocked:
     description: Brakuje wybranej Java lub jest ona nieprawidłowa. Proszę wybrać nowy. <span class="highlight"> {javaPath} </span>
     title: Nieprawidłowa ścieżka Java
   launchJavaNoPermission:
-    description: Program uruchamiający nie ma uprawnień do wykonania java <span class="highlight"> {javaPath} </span>. Albo zmień uprawnienia pliku java lub podnieść uprawnienia programu uruchamiającego.
+    description: Launcher nie ma uprawnień do wykonania java <span class="highlight"> {javaPath} </span>. Albo zmień uprawnienia pliku java lub podnieść uprawnienia launchera.
     title: Brak pozwolenia na uruchomienie
   launchNoProperJava:
     description: Nie można wybrać odpowiedniej Javy do uruchomienia gry. ({javaPath} jest nieważny?)
@@ -777,9 +777,9 @@ launchBlocked:
     description: Nie można rozpoznać wersji <span class="highlight">{version}</span> do uruchomienia.
     title: Nie wybrano wersji
   launchSpawnProcessFailed:
-    description: Sprawdź java lub nadaj więcej uprawnień programowi uruchamiającemu i spróbuj ponownie. Jeśli to nadal nie działa, skontaktuj się z twórcami gry.
+    description: Sprawdź java lub nadaj więcej uprawnień launcherowi i spróbuj ponownie. Jeśli to nadal nie działa, skontaktuj się z twórcami gry.
     title: Nie można uruchomić procesu gry
-  unexpectedText: Jest to nieoczekiwane. Możesz ponownie uruchomić program uruchamiający, aby złagodzić ten problem. Prosimy o kontakt z autorem, jeśli problem się powtórzy.
+  unexpectedText: Jest to nieoczekiwane. Możesz ponownie uruchomić launcher, aby złagodzić ten problem. Prosimy o kontakt z autorem, jeśli problem się powtórzy.
   launchLinuxDisplayUnavailable:
     environmentMissing: XMCL nie mógł odzyskać informacji o ekranie X11 z twojej sesji pulpitu. Uruchom ponownie XMCL z terminala w bieżącej sesji lub wyloguj się i zaloguj ponownie.
     noGraphicalSession: XMCL nie działa w graficznej sesji pulpitu. Uruchom XMCL ze środowiska graficznego przed uruchomieniem gry.
@@ -1462,7 +1462,7 @@ multiplayer:
   kernel: Jądro P2P
   kernelDescription: |-
     Użyj natywnego WebRTC lub kanału danych węzła.
-    Przełącz tę opcję tylko wtedy, gdy połączenie p2p spowoduje awarię okna programu uruchamiającego.
+    Przełącz tę opcję tylko wtedy, gdy połączenie p2p spowoduje awarię okna launchera.
   leaveGroup: Opuścić grupę
   localToken: Token lokalny
   manualConnect: Połączenie ręczne
@@ -2058,7 +2058,7 @@ setting:
     official: Oficjalny (Mojang)
   appearance: Wygląd
   appearanceDescription: Dostosuj wygląd launchera
-  appxUpdateHint: Program uruchamiający pobierze i uruchomi instalator. Jeśli instalator popup nie powiódł się, należy uruchomić go ręcznie.
+  appxUpdateHint: Launcher pobierze i uruchomi instalator. Jeśli instalator nie uruchomił się automatycznie, uruchom go ręcznie.
   authenticationSettings: Uwierzytelnianie
   backdropBlur: Tło rozmyte
   backgroundColorAbove: Pokaż kolor tła jako nakładkę
@@ -2122,8 +2122,8 @@ setting:
   disableTelemetryDescription: XMCL będzie zbierać zdarzenia uruchomienia gry i logowania użytkownika.
   enableDedicatedGPUOptimization: Przypisanie dedykowanego układu GPU
   enableDedicatedGPUOptimizationDescription: Ta opcja przypisze dedykowany procesor graficzny do procesu Minecraft.
-  enableDiscord: Włącz obecność Discord
-  enableDiscordDescription: Spowoduje to aktualizację statusu programu uruchamiającego na discord
+  enableDiscord: Włącz status na Discordzie
+  enableDiscordDescription: Spowoduje to aktualizację statusu launchera na Discordzie
   enterUrl: Wpisz adres URL
   exportSettings: Eksportuj ustawienia
   exportSettingsHint: Zapisz bieżące ustawienia do pliku
@@ -2154,15 +2154,14 @@ setting:
   layout:
     default: Układ domyślny
     focus: Układ skupiony
-  layoutDescription: Układ programu uruchamiającego reprezentujący inną logikę interfejsu użytkownika
+  layoutDescription: Układ launchera reprezentujący inną logikę interfejsu użytkownika
   layoutTitle: Układ
   linuxEnableDedicatedGPUOptimization: Przypisanie dedykowanego procesora graficznego
   linuxEnableDedicatedGPUOptimizationDescription: Ta opcja przypisuje dedykowany procesor graficzny do procesu Minecraft.
   linuxTitlebar: Natywny pasek tytułu
-  linuxTitlebarDescription: Użyj natywnego linuksowego paska tytułu dla programu uruchamiającego
+  linuxTitlebarDescription: Użyj natywnego linuksowego paska tytułu dla launchera
   location: Katalog główny
   manualUpdateHint: Wersja nie może zostać zaktualizowana automatycznie. Prosimy o ponowne pobranie launchera z oficjalnej strony!
-  maunalUpdateHint: Wersja nie może być automatycznie aktualizowana. Prosimy o ponowne pobranie programu uruchamiającego ze strony strony internetowej!
   maxSockets: Na hosta
   maxSocketsDescription: Ograniczenie maksymalnej liczby gniazd na host lub dla wszystkich hostów łącznie. łącznie. 0 oznacza brak limitu.
   maxSocketsTitle: Max HTTP sockets
@@ -2221,7 +2220,7 @@ setting:
   themeBorderRadius: Zaokrąglone rogi
   themeBorderRadiusDescription: Włącz lub wyłącz zaokraglone rogi dla kart, okien dialogowych, menu i paneli.
   themeFont: Czcionka
-  themeFontDescription: Zmiana czcionki programu uruchamiającego.
+  themeFontDescription: Zmiana czcionki launchera.
   themeFontUrl: Adres URL czcionki
   themeFontUrlPlaceholder: Wprowadź adres URL HTTP/HTTPS dla czcionki
   themeImport: Importuj motyw
@@ -2286,7 +2285,7 @@ setup:
   defaultLayoutDescription: Domyślny układ stara się wzmocnić koncepcję "instancji" gry. To przypomina aplikacje takie jak Discord. Jest również inspirowany innymi aplikacjami do uruchamiania gier jak Steam itp.
   defaultPath: Ścieżka domyślna
   error:
-    badDataRoot: Nieprawidłowy katalog dla danych programu uruchamiającego! Spróbuj użyć innego katalogu!
+    badDataRoot: Nieprawidłowy katalog dla danych launchera! Spróbuj użyć innego katalogu!
     exists: Wybrany katalog nie jest pusty. Upewnij się, że wykonałeś kopię zapasową danych w tym katalogu.
     invalidChar: Ścieżka zawiera nieprawidłowe znaki! Może to spowodować, że Minecraft nie uruchomi się! Proszę używaj tylko angielskich znaków i symboli!
     noPermission: Launcher nie ma uprawnień dostępu do wybranego katalogu! Spróbuj inny.

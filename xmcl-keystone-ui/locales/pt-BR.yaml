@@ -236,6 +236,7 @@ create: Criar
 curseforge:
   category: Categoria
   createdDate: Data de Criação
+  favorites: Favoritos
   lastUpdate: Ultima Data de Atualização
   releasedDate: Data de lançamento
 curseforgeCategory:
@@ -291,13 +292,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Geração de Mundo
 dataMigration:
-  apply: Aplicar configurações
+  apply: Iniciar migração
   placeholder: Clique aqui para selecionar o diretório
-  setRootCause: Você perderá seus dados (Mapas, Pacotes de Recursos, Mods) se fechar o launcher durante esse processo!
-  setRootDescription: Isso alterará a pasta raiz de dados deste launcher e do Minecraft.
-  setRootTitle: Definir um novo local de armazenamento
+  setRootCause: Você perderá seus dados (mapas, pacotes de recursos e mods) se fechar o launcher durante a migração!
+  setRootDescription: Isso alterará o local de armazenamento do launcher.
+  setRootTitle: Alterar local de armazenamento
   unknownError: Erro desconhecido! Por favor, tente novamente ou entre em contato com o desenvolvedor!
-  waitReload: Migrando dados. Por favor, não feche o launcher ou você perderá seus dados.
+  waitReload: Migrando dados... Não feche o launcher ou você perderá seus dados.
 delete:
   name: Deletar {name}
   'no': Não
@@ -486,6 +487,7 @@ gameType:
   survival: Modo Sobrevivência
 help: Ajuda
 home: Início
+import: Importar
 importModpack:
   fromFileSubtitle: Escolha um arquivo .zip ou .mrpack
   fromUrl: Por link / URL...
@@ -1280,6 +1282,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Fonte
+  otherVersions: Outras versões
   projectId: ID do Projeto
   projectMembers: Membros do Projeto
   projectType:
@@ -1612,6 +1615,7 @@ screenshots:
   searchPlaceholder: Pesquisar por nome...
   noSearchResults: Nenhuma captura de tela correspondente
   noSearchResultsHint: Tente ajustar sua pesquisa
+  showInFolder: Mostrar na pasta
   sort: Ordenar
   sortDateDesc: Mais recentes primeiro
   sortDateAsc: Mais antigas primeiro
@@ -2241,6 +2245,7 @@ shared:
   remove: Remover
   search: Procurar
   server: Servidor
+  showInFolder: Mostrar na pasta
   skipForNow: Pular por agora
   upgrade: Atualizar
   'yes': Sim

@@ -232,6 +232,7 @@ create: Aanmaken
 curseforge:
   category: Categorie
   createdDate: Aanmaakdatum
+  favorites: Favoritos
   lastUpdate: Datum laatste update
   releasedDate: Uitgavedatum
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Xeración de mundo
 dataMigration:
-  apply: Instelling toepassen
+  apply: Iniciar a migración
   placeholder: Klik hier om een map te selecteren
-  setRootCause: Je verliest je gegevens (Mappen, Resourcepacks, Mods) als je de Launcher sluit tijdens dit proces!
-  setRootDescription: Dit verandert de hoofdgegevensmap van deze launcher en minecraft.
-  setRootTitle: Instellen op een nieuwe opslaglocatie
+  setRootCause: Perderás os teus datos (mapas, paquetes de recursos e mods) se pechas o launcher durante a migración!
+  setRootDescription: Isto cambiará a localización de almacenamento do launcher.
+  setRootTitle: Cambiar a localización de almacenamento
   unknownError: Onbekende fout! Probeer het opnieuw of neem contact op met de ontwikkelaar!
-  waitReload: Gegevens migreren. Sluit de Launcher niet, anders verlies je gegevens.
+  waitReload: Migrando datos... Non peches o launcher ou perderás os teus datos.
 delete:
   name: Verwijder {name}
   'no': Nee
@@ -484,6 +485,7 @@ gameType:
   survival: Survivalmodus
 help: Help
 home: Home
+import: Importar
 importModpack:
   fromFileSubtitle: Escolle un ficheiro .zip ou .mrpack
   fromUrl: Desde unha ligazón / URL...
@@ -1267,6 +1269,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Bron
+  otherVersions: Outras versións
   projectId: Project Id
   projectMembers: Projectleden
   projectType:
@@ -1599,6 +1602,7 @@ screenshots:
   searchPlaceholder: Buscar por nome...
   noSearchResults: Non se atoparon capturas coincidentes
   noSearchResultsHint: Proba a axustar o termo de busca
+  showInFolder: Mostrar no cartafol
   sort: Ordenar
   sortDateDesc: Máis recentes primeiro
   sortDateAsc: Máis antigas primeiro
@@ -2016,7 +2020,7 @@ setting:
   linuxEnableDedicatedGPUOptimizationDescription: Deze optie wijst een toegewijde GPU toe aan het Minecraft-proces.
   linuxTitlebar: Native titelbalk
   linuxTitlebarDescription: Gebruik native linux titelbalk voor launcher
-  location: Opslaglocatie
+  location: Localización de almacenamento
   manualUpdateHint: De versie kan niet automatisch worden bijgewerkt. Download de launcher opnieuw van de officiële website!
   maunalUpdateHint: De versie kan niet automatisch worden bijgewerkt. Download de launcher opnieuw van de website!
   maxSockets: Per Host
@@ -2055,7 +2059,7 @@ setting:
   settingsImported: Instellingen succesvol geïmporteerd
   settingsReloadHint: De launcher zal opnieuw starten om alle instellingen toe te passen.
   showNewsHeader: Toon Nieuws showcase
-  showRootLocation: Tonen
+  showRootLocation: Mostrar
   sidebarAlign: Zijbalk Uitlijning
   sidebarAutoHide: Auto-verberg Zijbalk
   sidebarAutoHideHint: Verberg zijbalk automatisch en toon bij hover
@@ -2221,6 +2225,7 @@ shared:
   remove: Verwijderen
   search: Busca
   server: Server
+  showInFolder: Mostrar no cartafol
   skipForNow: Sla voor nu over
   upgrade: Bijwerken
   'yes': Ja

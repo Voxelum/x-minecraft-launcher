@@ -237,6 +237,7 @@ create: 建立
 curseforge:
   category: 分類
   createdDate: 建立日期
+  favorites: 收藏
   lastUpdate: 上次更新日期
   releasedDate: 釋出日期
 curseforgeCategory:
@@ -294,11 +295,11 @@ curseforgeCategory:
 dataMigration:
   apply: 開始遷移
   placeholder: 按一下此處以選擇新的根目錄
-  setRootCause: 請確保啟動器在此過程中不被中斷，否則某些資料（地圖、資源包、模組）會遺失！
-  setRootDescription: 啟動器的根目錄將會被改變
-  setRootTitle: 遷移根目錄到新的位置
+  setRootCause: 遷移期間關閉啟動器會導致資料（地圖、資源包、模組）遺失！
+  setRootDescription: 這將變更啟動器的儲存位置。
+  setRootTitle: 變更儲存位置
   unknownError: 未知錯誤，請聯絡作者或重試。
-  waitReload: 遷移資料中。請不要關閉啟動器，否則您可能會丟失一部分資料。
+  waitReload: 正在遷移資料……請勿關閉啟動器，否則資料將會遺失。
 delete:
   name: 刪除 {name}
   'no': 取消
@@ -490,6 +491,7 @@ gameType:
   survival: 生存模式
 help: 幫助
 home: 主頁
+import: 匯入
 importModpack:
   fromFileSubtitle: 選擇 .zip 或 .mrpack 檔案
   fromUrl: 透過連結 / URL...
@@ -1311,6 +1313,7 @@ modrinth:
     name: 模組載入器
   modpackSource:
     source: 來源
+  otherVersions: 其他版本
   projectId: 專案 ID
   projectMembers: 專案成員
   projectType:
@@ -1699,6 +1702,7 @@ screenshots:
   searchPlaceholder: 按名称搜尋……
   noSearchResults: 沒有匹配的螢幕截圖
   noSearchResultsHint: 请尝試调整搜尋內容
+  showInFolder: 在資料夾中顯示
   sort: 排序
   sortDateDesc: 最新優先
   sortDateAsc: 最早優先
@@ -2091,7 +2095,7 @@ setting:
   backgroundVideoUrlPlaceholder: 輸入視頻的 HTTP/HTTPS URL
   backgroundVideoVolume: 影片音量
   backgroundVideoVolumeDescription: 拖動以調整音量
-  changeRootLocation: 更改
+  changeRootLocation: 變更
   checkUpdate: 檢查更新
   colorTheme:
     appBarColor: 頂端欄
@@ -2163,7 +2167,7 @@ setting:
   linuxTitlebar: 原生頂端欄
   linuxTitlebarDescription: 使用 Linux 系統原生的頂端欄
   livePreview: 實時預覽
-  location: 資料儲存位置
+  location: 儲存位置
   manualUpdateHint: 版本無法自動更新。請從官方網站重新下載啟動器！
   maunalUpdateHint: |-
     版本無法自動更新。
@@ -2204,7 +2208,7 @@ setting:
   settingsImported: 設定匯入成功
   settingsReloadHint: 啟動器將重新啟動以應用所有設定。
   showNewsHeader: 取消隱藏最新消息展示
-  showRootLocation: 瀏覽
+  showRootLocation: 顯示
   sidebarAlign: 側邊欄對齊
   sidebarAutoHide: 自動隱藏側邊欄
   sidebarAutoHideHint: 當滑鼠移開時自動隱藏側邊欄
@@ -2372,6 +2376,7 @@ shared:
   save: 儲存
   search: 搜尋
   server: 伺服器
+  showInFolder: 在資料夾中顯示
   skipForNow: 暫時跳過
   upgrade: 更新
   'yes': 是

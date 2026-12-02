@@ -591,7 +591,7 @@
           <v-icon>wifi</v-icon>
         </v-btn>
         <v-btn value="settings">
-          <span> {{ t('setting.name') }} </span>
+          <span> {{ t('setting.name', 2) }} </span>
           <v-icon> settings </v-icon>
         </v-btn>
         <v-btn value="billing">

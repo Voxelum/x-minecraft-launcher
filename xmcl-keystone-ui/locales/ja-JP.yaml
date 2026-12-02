@@ -234,6 +234,7 @@ create: 作成
 curseforge:
   category: カテゴリ
   createdDate: 作成日
+  favorites: お気に入り
   lastUpdate: 最終アップデート日
   releasedDate: リリース日
 curseforgeCategory:
@@ -289,13 +290,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: ワールド生成
 dataMigration:
-  apply: 設定を適用
+  apply: 移行を開始
   placeholder: ここをクリックしてディレクトリを選択
-  setRootCause: このプロセス中にランチャーを閉じると、データ(マップ、リソースパック、Mod)は失われます!
-  setRootDescription: このランチャーとMinecraftのルートフォルダーを変更します。
-  setRootTitle: ストレージ上の新しい場所に設定
+  setRootCause: 移行中にランチャーを閉じると、データ（マップ、リソースパック、Mod）が失われます！
+  setRootDescription: ランチャーの保存場所を変更します。
+  setRootTitle: 保存場所を変更
   unknownError: 未知のエラーが発生しました! 再度試すか、開発者に連絡してください!
-  waitReload: データを移行中です。ランチャーを閉じないでください。
+  waitReload: データを移行中... ランチャーを閉じるとデータが失われるため、閉じないでください。
 delete:
   name: '{name} を削除'
   'no': いいえ
@@ -484,6 +485,7 @@ gameType:
   survival: サバイバルモード
 help: ヘルプ
 home: ホーム
+import: インポート
 importModpack:
   fromFileSubtitle: .zip または .mrpack ファイルを選択
   fromUrl: リンク / URL から...
@@ -1290,6 +1292,7 @@ modrinth:
     name: Modローダー
   modpackSource:
     source: ソース
+  otherVersions: 他のバージョン
   projectId: プロジェクトID
   projectMembers: プロジェクトメンバー
   projectType:
@@ -1682,6 +1685,7 @@ screenshots:
   searchPlaceholder: 名前で検索...
   noSearchResults: 一致するスクリーンショットがありません
   noSearchResultsHint: 検索キーワードを変更してみてください
+  showInFolder: フォルダーに表示
   sort: 並べ替え
   sortDateDesc: 新しい順
   sortDateAsc: 古い順
@@ -2105,7 +2109,7 @@ setting:
   linuxTitlebar: システムのタイトルバー
   linuxTitlebarDescription: ランチャーでシステム標準のタイトルバーを使用します
   livePreview: ライブプレビュー
-  location: 保管場所
+  location: 保存場所
   manualUpdateHint: バージョンの自動更新ができません。公式サイトから再度ランチャーをダウンロードしてください！
   maunalUpdateHint: このバージョンを自動アップデートできません。ウェブサイトからランチャーを再ダウンロードしてください!
   maxSockets: ホスト毎
@@ -2144,7 +2148,7 @@ setting:
   settingsImported: 設定のインポートに成功しました
   settingsReloadHint: ランチャーは再起動して、すべての設定を適用します。
   showNewsHeader: ニュースを隠さない
-  showRootLocation: 見る
+  showRootLocation: 表示
   sidebarAlign: サイドバーの配置
   sidebarAutoHide: サイドバーを自動的に隠す
   sidebarAutoHideHint: サイドバーを自動的に隠し、ホバー時に表示する
@@ -2311,6 +2315,7 @@ shared:
   remove: 削除
   search: 検索
   server: サーバー
+  showInFolder: フォルダーに表示
   skipForNow: 今すぐスキップする
   upgrade: アップグレード
   'yes': はい

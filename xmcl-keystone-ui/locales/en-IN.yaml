@@ -288,6 +288,7 @@ copyClipboard:
   success: Copy to clipboard
 create: Create
 curseforge:
+  favorites: Favourites
   category: Category
   createdDate: Created Date
   lastUpdate: Last Update Date
@@ -548,6 +549,7 @@ gameType:
   survival: Survival Mode
 help: Help
 home: Home
+import: Import
 importModpack:
   fromFileSubtitle: Choose a .zip or .mrpack file
   fromUrl: From Link / URL...
@@ -1234,6 +1236,7 @@ modpackUpdateOrCreate:
   title: Instance already exists
   update: Update existing
 modrinth:
+  otherVersions: Other Versions
   browseUrl: Open In Browser {url}
   categories:
     128x: 128x
@@ -1724,6 +1727,7 @@ save:
   world: World
   empty: No worlds found
 screenshots:
+  showInFolder: Show in Folder
   empty: You don't have any screenshots
   gallery: Screenshot Gallery
   hint: Take screenshots in game by pressing F2
@@ -2294,6 +2298,7 @@ shaderPack:
   showFile: Show this shader pack in folder
   'off': 'Off'
 shared:
+  showInFolder: Show in Folder
   defaultOption: Default
   pressKeyCombination: Press key combination...
   add: Add

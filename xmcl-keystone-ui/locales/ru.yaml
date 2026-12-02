@@ -105,6 +105,7 @@ copyClipboard:
   success: Скопировано в буфер обмена
 create: Создать
 curseforge:
+  favorites: Избранное
   category: Категория
   createdDate: Дата создания
   lastUpdate: Дата последнего обновления
@@ -162,16 +163,14 @@ curseforgeCategory:
   Vanilla+: Ванила+
   World Gen: Генератор мира
 dataMigration:
-  apply: Применить настройки
+  apply: Начать перенос
   placeholder: Нажмите здесь, чтобы выбрать каталог
-  setRootCause: >-
-    Вы потеряете свои данные (карты, наборы ресурсов, моды), если закроете лаунчер во время переноса!
-  setRootDescription: Это изменит корневой каталог данных этого лаунчера и Minecraft.
-  setRootTitle: Установить новое расположение хранилища
+  setRootCause: Вы потеряете свои данные (карты, наборы ресурсов, моды), если закроете лаунчер во время переноса!
+  setRootDescription: Это изменит расположение хранилища лаунчера.
+  setRootTitle: Изменить расположение хранилища
   unknownError: >-
     Неизвестная ошибка! Пожалуйста, попробуйте ещё раз или свяжитесь с разработчиком!
-  waitReload: >-
-    Миграция данных. Пожалуйста, не закрывайте лаунчер или вы потеряете свои данные.
+  waitReload: Перенос данных... Не закрывайте лаунчер, иначе вы потеряете свои данные.
 delete:
   name: Удалить {name}
   'no': Нет
@@ -342,6 +341,7 @@ gameType:
   survival: Режим выживания
 help: Справка
 home: Главная
+import: Импортировать
 importModpack:
   fromFileSubtitle: Выберите файл .zip или .mrpack
   fromUrl: По ссылке / URL...
@@ -920,6 +920,7 @@ modpackUpdateOrCreate:
   title: 'Экземпляр уже существует'
   update: 'Обновить существующий'
 modrinth:
+  otherVersions: Другие версии
   browseUrl: Открыть в браузере {url}
   categories:
     128x: 128x
@@ -1305,6 +1306,7 @@ save:
   searchHint: Поиск миров на CurseForge
   searchSaves: Поиск сохранений
 screenshots:
+  showInFolder: Показать в папке
   empty: У вас нет снимков экрана
   playRandom: Показывать случайным образом
   playSequence: Показывать по порядку
@@ -1495,7 +1497,7 @@ setting:
   linuxTitlebar: Нативный заголовок окна
   linuxTitlebarDescription: Использовать нативный заголовок окна Linux для лаунчера.
   livePreview: Живой предпросмотр
-  location: Место для хранения файлов лаунчера
+  location: Расположение хранилища
   manualUpdateHint: >-
     Версия не может быть обновлена автоматически. Пожалуйста, скачайте пусковую установку заново с официального сайта!
   maunalUpdateHint: >-
@@ -1647,6 +1649,7 @@ shaderPack:
   noPacks: Шейдер-паки не установлены
   search: Поиск шейдер-паков...
 shared:
+  showInFolder: Показать в папке
   reset: Сбросить
   close: Закрыть
   pressKeyCombination: Нажмите сочетание клавиш...

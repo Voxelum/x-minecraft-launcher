@@ -96,7 +96,7 @@ pnpm install
 ```
 
 <details>
-  <summary> Rozwiązanie problemu wolnej instalacji zależności (takich jak Electron) w Chinach kontynentalnych </summary>
+  <summary> Rozwiązanie problemu wolnej instalacji zależności (takich jak Electron) w Chinach </summary>
 
   Otwórz git bash i przed `pnpm i` dodaj `registry=https://registry.npm.taobao.org electron_mirror="https://npm.taobao.org/mirrors/electron/"`. Użyj krajowego lustra npm i Electron dostarczanego przez Alibabę.
 
