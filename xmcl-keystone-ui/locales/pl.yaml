@@ -2090,7 +2090,7 @@ setting:
   backgroundVideoUrlPlaceholder: Wprowadź adres URL HTTP/HTTPS dla wideo
   backgroundVideoVolume: objętość
   backgroundVideoVolumeDescription: przeciągnij, aby dostosować głośność
-  browseRoot: Przeglądaj
+  changeRootLocation: Zmień
   checkUpdate: Sprawdź aktualizację
   colorTheme:
     appBarColor: App Bar
@@ -2199,7 +2199,7 @@ setting:
   settingsImported: Ustawienia zaimportowane pomyślnie
   settingsReloadHint: Launcher zostanie ponownie uruchomiony, aby zastosować wszystkie ustawienia.
   showNewsHeader: Odkryj wizytówkę wiadomości
-  showRoot: Pokaż
+  showRootLocation: Pokaż
   sidebarAlign: Wyrównanie paska bocznego
   sidebarAutoHide: Automatycznie ukryj pasek boczny
   sidebarAutoHideHint: Automatycznie ukrywa pasek boczny, gdy mysz się oddala

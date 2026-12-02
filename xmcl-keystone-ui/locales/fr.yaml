@@ -646,20 +646,20 @@ instanceAge:
   threeDay: Dans trois jours
   today: Aujourd'hui
 instanceAutoGroup:
-  title: "Trier automatiquement dans des dossiers"
-  subtitle: "Choisissez comment organiser vos instances dans la barre latérale et « Mes affaires »"
-  autoRouteTitle: "Trier automatiquement les nouvelles instances à la création / téléchargement"
-  autoRouteDescription: "Les modpacks nouvellement importés ou téléchargés seront automatiquement placés dans le dossier correspondant."
-  strategySection: "Stratégie de regroupement"
-  byModloader: "Par chargeur de mods"
-  byModloaderDescription: "Regrouper les instances par Forge, Fabric, NeoForge, Quilt, Vanilla et Bedrock."
-  byVersion: "Par version de Minecraft"
-  byVersionDescription: "Regrouper les instances par génération de version, de la plus récente à la plus ancienne."
-  bySource: "Par plateforme & source"
-  bySourceDescription: "Regrouper les instances par Modrinth, CurseForge, FTB, Serveurs ou Personnalisé."
-  active: "Actif"
-  ungroupAll: "Tout dissocier"
-  sortAllNow: "Tout trier maintenant"
+  title: 'Trier automatiquement dans des dossiers'
+  subtitle: 'Choisissez comment organiser vos instances dans la barre latérale et « Mes affaires »'
+  autoRouteTitle: 'Trier automatiquement les nouvelles instances à la création / téléchargement'
+  autoRouteDescription: 'Les modpacks nouvellement importés ou téléchargés seront automatiquement placés dans le dossier correspondant.'
+  strategySection: 'Stratégie de regroupement'
+  byModloader: 'Par chargeur de mods'
+  byModloaderDescription: 'Regrouper les instances par Forge, Fabric, NeoForge, Quilt, Vanilla et Bedrock.'
+  byVersion: 'Par version de Minecraft'
+  byVersionDescription: 'Regrouper les instances par génération de version, de la plus récente à la plus ancienne.'
+  bySource: 'Par plateforme & source'
+  bySourceDescription: 'Regrouper les instances par Modrinth, CurseForge, FTB, Serveurs ou Personnalisé.'
+  active: 'Actif'
+  ungroupAll: 'Tout dissocier'
+  sortAllNow: 'Tout trier maintenant'
 
 instanceDiscover:
   gameFolder: Découvrez {count} dossiers de jeu
@@ -1125,7 +1125,7 @@ modpack:
   emitPackwizDescription: Format léger compatible avec Git (fichiers pack.toml, index.toml et .pw.toml)
   exportSuccess: Modpack exporté avec succès !
   exportSuccessWithWarnings: Modpack exporté avec des avertissements
-  exportSkippedFiles: '{count} fichiers illisibles ou verrouillés ont été ignorés pendant l''exportation'
+  exportSkippedFiles: "{count} fichiers illisibles ou verrouillés ont été ignorés pendant l'exportation"
   exportFailed: Échec de l'exportation du modpack
   skippedFilesDialogTitle: Certains fichiers n'ont pas pu être exportés
   skippedFilesDialogDescription: Modpack créé, mais {count} fichiers ont été ignorés
@@ -1189,7 +1189,7 @@ modpack:
   publishLicense: ID de licence
   publishLogin: Se connecter à Modrinth
   publishFiles: fichiers sélectionnés
-  publishLinkageSummary: '{linked} sur {total} mods/packs de ressources/packs de shaders seront liés directement à leur téléchargement Modrinth plutôt qu''envoyés.'
+  publishLinkageSummary: "{linked} sur {total} mods/packs de ressources/packs de shaders seront liés directement à leur téléchargement Modrinth plutôt qu'envoyés."
   publishLinkageEmbeddedSummary: '{count} fichier(s) ne peuvent pas être liés et seront envoyés (intégrés) avec cette version.'
   publishLinkageShowFiles: Afficher les fichiers qui doivent être téléversés
   publishLinkageReason:
@@ -1689,14 +1689,14 @@ screenshots:
   exportSuccess: Capture d'écran enregistrée avec succès !
   exportSelected: Exporter la sélection
   exportSelectedTitle: Sélectionner le dossier d'exportation
-  exportSelectedSuccess: '{count} captures d''écran exportées avec succès'
+  exportSelectedSuccess: "{count} captures d'écran exportées avec succès"
   deleteConfirmTitle: Supprimer les captures d'écran ?
   deleteConfirmMessage: Voulez-vous vraiment supprimer {count} captures d'écran ? Cette action est irréversible.
   deleteSuccess: Captures d'écran supprimées avec succès
   selectedCount: 'Sélectionnées : {count}'
   selectAll: Tout sélectionner
   clearSelection: Tout désélectionner
-  countLabel: '{count} captures d''écran'
+  countLabel: "{count} captures d'écran"
   searchPlaceholder: Rechercher par nom...
   noSearchResults: Aucune capture d'écran correspondante
   noSearchResultsHint: Essayez d'ajuster vos critères de recherche
@@ -2059,7 +2059,7 @@ setting:
   backgroundVideoUrlPlaceholder: Saisissez l'URL HTTP/HTTPS pour la vidéo
   backgroundVideoVolume: volume
   backgroundVideoVolumeDescription: faites glisser pour régler le volume
-  browseRoot: Parcourir
+  changeRootLocation: Changer
   checkUpdate: Vérifier les mises à jour
   colorTheme:
     appBarColor: Barre d'application
@@ -2164,7 +2164,7 @@ setting:
   settingsImported: Paramètres importés avec succès
   settingsReloadHint: Le lanceur redémarrera pour appliquer tous les paramètres.
   showNewsHeader: Afficher la vitrine des actualités
-  showRoot: Afficher
+  showRootLocation: Afficher
   sidebarAlign: Alignement de la barre latérale
   sidebarAutoHide: Masquer automatiquement la barre latérale
   sidebarAutoHideHint: Masquer automatiquement la barre latérale et afficher au survol
@@ -2948,7 +2948,7 @@ localCollection:
   corrupted: Vos collections enregistrées n'ont pas pu être lues et ont été réinitialisées. Une sauvegarde a été conservée à côté du fichier de données.
   modrinthSection: Compte Modrinth
   installAll: Tout installer
-  incompatibleAlert: '1 projet n''est pas compatible avec l''instance actuelle et a été ignoré : | {count} projets ne sont pas compatibles avec l''instance actuelle et ont été ignorés :'
+  incompatibleAlert: "1 projet n'est pas compatible avec l'instance actuelle et a été ignoré : | {count} projets ne sont pas compatibles avec l'instance actuelle et ont été ignorés :"
   projects: Aucun projet | {count} projet | {count} projets
   saveCurrentMods: Enregistrer les mods installés comme collection
   saveCurrentModsSuccess: '{count} mods enregistrés dans la collection "{name}"'

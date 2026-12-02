@@ -677,20 +677,20 @@ instanceAge:
   threeDay: خلال 3 أيام
   today: اليوم
 instanceAutoGroup:
-  title: "فرز تلقائي في الفولدرات"
-  subtitle: "اختار إزاي تنظم الحالات في الشريط الجانبي وصفحة «حاجتي»"
-  autoRouteTitle: "فرز الحالات الجديدة تلقائيًا عند الإنشاء / التحميل"
-  autoRouteDescription: "المودباكس المتنزلة أو المستوردة جديد هتروح أوتوماتيك في الفولدر المناسب."
-  strategySection: "استراتيجية التجميع"
-  byModloader: "حسب محمل المودات"
-  byModloaderDescription: "تجميع الحالات حسب Forge و Fabric و NeoForge و Quilt و Vanilla و Bedrock."
-  byVersion: "حسب إصدار Minecraft"
-  byVersionDescription: "تجميع الحالات حسب جيل الإصدار من الأحدث للأقدم."
-  bySource: "حسب المنصة والمصدر"
-  bySourceDescription: "تجميع الحالات حسب Modrinth و CurseForge و FTB أو السيرفرات أو مخصص."
-  active: "شغال"
-  ungroupAll: "فك تجميع الكل"
-  sortAllNow: "فرز الكل دلوقتي"
+  title: 'فرز تلقائي في الفولدرات'
+  subtitle: 'اختار إزاي تنظم الحالات في الشريط الجانبي وصفحة «حاجتي»'
+  autoRouteTitle: 'فرز الحالات الجديدة تلقائيًا عند الإنشاء / التحميل'
+  autoRouteDescription: 'المودباكس المتنزلة أو المستوردة جديد هتروح أوتوماتيك في الفولدر المناسب.'
+  strategySection: 'استراتيجية التجميع'
+  byModloader: 'حسب محمل المودات'
+  byModloaderDescription: 'تجميع الحالات حسب Forge و Fabric و NeoForge و Quilt و Vanilla و Bedrock.'
+  byVersion: 'حسب إصدار Minecraft'
+  byVersionDescription: 'تجميع الحالات حسب جيل الإصدار من الأحدث للأقدم.'
+  bySource: 'حسب المنصة والمصدر'
+  bySourceDescription: 'تجميع الحالات حسب Modrinth و CurseForge و FTB أو السيرفرات أو مخصص.'
+  active: 'شغال'
+  ungroupAll: 'فك تجميع الكل'
+  sortAllNow: 'فرز الكل دلوقتي'
 
 instanceDiscover:
   gameFolder: تم اكتشاف {count} مجلدات لعبة
@@ -2053,7 +2053,7 @@ setting:
   backgroundVideoUrlPlaceholder: اكتب رابط HTTP/HTTPS للفيديو
   backgroundVideoVolume: مستوى الصوت
   backgroundVideoVolumeDescription: اسحب لضبط مستوى الصوت
-  browseRoot: تصفح
+  changeRootLocation: تغيير
   checkUpdate: التحقق من وجود تحديثات
   colorTheme:
     appBarColor: شريط التطبيق (App Bar)
@@ -2170,7 +2170,7 @@ setting:
   settingsImported: تم استيراد الإعدادات بنجاح
   settingsReloadHint: اللانشر هيرستر لتطبيق كل الإعدادات الجديدة.
   showNewsHeader: إظهار قسم الأخبار
-  showRoot: عرض
+  showRootLocation: عرض
   sidebarAlign: محاذاة الشريط الجانبي
   sidebarAutoHide: إخفاء الشريط الجانبي تلقائياً
   sidebarAutoHideHint: إخفاء الشريط الجانبي تلقائياً وإظهاره عند تمرير الماوس فوقه

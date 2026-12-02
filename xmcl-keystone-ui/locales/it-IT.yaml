@@ -616,20 +616,20 @@ instanceAge:
   threeDay: In tre giorni
   today: Oggi
 instanceAutoGroup:
-  title: "Ordina automaticamente in cartelle"
-  subtitle: "Scegli come organizzare le tue istanze nella barra latérale e in «Le mie cose»"
-  autoRouteTitle: "Ordina automaticamente le nuove istanze alla creazione / download"
-  autoRouteDescription: "I modpack appena importati o scaricati finiranno automaticamente nella cartella corrispondente."
-  strategySection: "Strategia di raggruppamento"
-  byModloader: "Per modloader"
-  byModloaderDescription: "Raggruppa le istanze per Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock."
-  byVersion: "Per versione di Minecraft"
-  byVersionDescription: "Raggruppa le istanze per generazione di versione, dalla più recente."
-  bySource: "Per piattaforma e sorgente"
-  bySourceDescription: "Raggruppa le istanze per Modrinth, CurseForge, FTB, Server o Personalizzato."
-  active: "Attivo"
-  ungroupAll: "Separa tutto"
-  sortAllNow: "Ordina tutto ora"
+  title: 'Ordina automaticamente in cartelle'
+  subtitle: 'Scegli come organizzare le tue istanze nella barra latérale e in «Le mie cose»'
+  autoRouteTitle: 'Ordina automaticamente le nuove istanze alla creazione / download'
+  autoRouteDescription: 'I modpack appena importati o scaricati finiranno automaticamente nella cartella corrispondente.'
+  strategySection: 'Strategia di raggruppamento'
+  byModloader: 'Per modloader'
+  byModloaderDescription: 'Raggruppa le istanze per Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock.'
+  byVersion: 'Per versione di Minecraft'
+  byVersionDescription: 'Raggruppa le istanze per generazione di versione, dalla più recente.'
+  bySource: 'Per piattaforma e sorgente'
+  bySourceDescription: 'Raggruppa le istanze per Modrinth, CurseForge, FTB, Server o Personalizzato.'
+  active: 'Attivo'
+  ungroupAll: 'Separa tutto'
+  sortAllNow: 'Ordina tutto ora'
 
 instanceDiscover:
   gameFolder: Scopri {count} cartelle di giochi
@@ -1062,7 +1062,7 @@ modpack:
   emitPackwizDescription: Formato leggero compatibile con Git (file pack.toml, index.toml e .pw.toml)
   exportSuccess: Modpack esportato con successo!
   exportSuccessWithWarnings: Modpack esportato con avvisi
-  exportSkippedFiles: '{count} file illeggibili o bloccati sono stati saltati durante l''esportazione'
+  exportSkippedFiles: "{count} file illeggibili o bloccati sono stati saltati durante l'esportazione"
   exportFailed: Impossibile esportare il modpack
   skippedFilesDialogTitle: Alcuni file non sono stati esportati
   skippedFilesDialogDescription: Modpack creato, ma {count} file sono stati saltati
@@ -1995,7 +1995,7 @@ setting:
   backgroundVideoUrlPlaceholder: Inserisci l'URL HTTP/HTTPS per il video
   backgroundVideoVolume: volume
   backgroundVideoVolumeDescription: trascina per regolare il volume
-  browseRoot: Sfoglia
+  changeRootLocation: Cambia
   checkUpdate: Controlla aggiornamenti
   colorTheme:
     appBarColor: Barra dell'app
@@ -2096,7 +2096,7 @@ setting:
   settingsImported: Impostazioni importate con successo
   settingsReloadHint: Il launcher si riavvierà per applicare tutte le impostazioni.
   showNewsHeader: Mostra lo showcase delle notizie
-  showRoot: Mostra
+  showRootLocation: Mostra
   sidebarAlign: Allineamento barra laterale
   sidebarAutoHide: Nascondi barra laterale automaticamente
   sidebarAutoHideHint: Nascondi automaticamente la barra laterale quando il mouse si allontana
@@ -2850,7 +2850,7 @@ localCollection:
   corrupted: Impossibile leggere le raccolte salvate; sono state ripristinate. Un backup è stato conservato accanto al file di dati.
   modrinthSection: Account Modrinth
   installAll: Installa tutto
-  incompatibleAlert: '1 progetto non è compatibile con l''istanza corrente ed è stato saltato: | {count} progetti non sono compatibili con l''istanza corrente e sono stati saltati:'
+  incompatibleAlert: "1 progetto non è compatibile con l'istanza corrente ed è stato saltato: | {count} progetti non sono compatibili con l'istanza corrente e sono stati saltati:"
   projects: Nessun progetto | {count} progetto | {count} progetti
   saveCurrentMods: Salva le mod installate come raccolta
   saveCurrentModsSuccess: '{count} mod salvate nella raccolta "{name}"'

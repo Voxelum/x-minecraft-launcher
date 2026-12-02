@@ -677,20 +677,20 @@ instanceAge:
   threeDay: Trong vòng ba ngày
   today: Hôm nay
 instanceAutoGroup:
-  title: "Tự động sắp xếp vào thư mục"
-  subtitle: "Chọn cách sắp xếp các phiên bản của bạn trong thanh bên & «Của tôi»"
-  autoRouteTitle: "Tự động sắp xếp phiên bản mới khi tạo / tải về"
-  autoRouteDescription: "Các gói mod mới nhập hoặc tải về sẽ tự động chuyển vào thư mục phù hợp."
-  strategySection: "Chiến lược nhóm"
-  byModloader: "Theo trình tải mod"
-  byModloaderDescription: "Nhóm các phiên bản theo Forge, Fabric, NeoForge, Quilt, Vanilla và Bedrock."
-  byVersion: "Theo phiên bản Minecraft"
-  byVersionDescription: "Nhóm các phiên bản theo thế hệ phát hành, mới nhất lên đầu."
-  bySource: "Theo nền tảng & nguồn"
-  bySourceDescription: "Nhóm các phiên bản theo Modrinth, CurseForge, FTB, Máy chủ hoặc Tùy chỉnh."
-  active: "Đang kích hoạt"
-  ungroupAll: "Hủy nhóm tất cả"
-  sortAllNow: "Sắp xếp tất cả ngay"
+  title: 'Tự động sắp xếp vào thư mục'
+  subtitle: 'Chọn cách sắp xếp các phiên bản của bạn trong thanh bên & «Của tôi»'
+  autoRouteTitle: 'Tự động sắp xếp phiên bản mới khi tạo / tải về'
+  autoRouteDescription: 'Các gói mod mới nhập hoặc tải về sẽ tự động chuyển vào thư mục phù hợp.'
+  strategySection: 'Chiến lược nhóm'
+  byModloader: 'Theo trình tải mod'
+  byModloaderDescription: 'Nhóm các phiên bản theo Forge, Fabric, NeoForge, Quilt, Vanilla và Bedrock.'
+  byVersion: 'Theo phiên bản Minecraft'
+  byVersionDescription: 'Nhóm các phiên bản theo thế hệ phát hành, mới nhất lên đầu.'
+  bySource: 'Theo nền tảng & nguồn'
+  bySourceDescription: 'Nhóm các phiên bản theo Modrinth, CurseForge, FTB, Máy chủ hoặc Tùy chỉnh.'
+  active: 'Đang kích hoạt'
+  ungroupAll: 'Hủy nhóm tất cả'
+  sortAllNow: 'Sắp xếp tất cả ngay'
 
 instanceDiscover:
   gameFolder: Phát hiện {count} thư mục game
@@ -2055,7 +2055,7 @@ setting:
   backgroundVideoUrlPlaceholder: Nhập URL HTTP/HTTPS cho video
   backgroundVideoVolume: âm lượng
   backgroundVideoVolumeDescription: kéo để điều chỉnh âm lượng
-  browseRoot: Duyệt tìm
+  changeRootLocation: Thay đổi
   checkUpdate: Kiểm tra cập nhật
   colorTheme:
     appBarColor: Thanh ứng dụng
@@ -2172,7 +2172,7 @@ setting:
   settingsImported: Đã nhập cài đặt thành công
   settingsReloadHint: Trình khởi chạy sẽ khởi động lại để áp dụng toàn bộ cài đặt.
   showNewsHeader: Hiện phần hiển thị Tin tức
-  showRoot: Hiển thị
+  showRootLocation: Hiển thị
   sidebarAlign: Căn chỉnh thanh bên
   sidebarAutoHide: Tự động ẩn thanh bên
   sidebarAutoHideHint: Tự động ẩn thanh bên và hiện khi di chuột lên

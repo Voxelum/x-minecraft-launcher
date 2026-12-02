@@ -609,20 +609,20 @@ instanceAge:
   threeDay: Binnen Drie Dagen
   today: Vandaag
 instanceAutoGroup:
-  title: "Automatisch in mappen sorteren"
-  subtitle: "Kies hoe je instanties wilt ordenen in de zijbalk en «Mijn spullen»"
-  autoRouteTitle: "Nieuwe instanties automatisch sorteren bij aanmaken / downloaden"
-  autoRouteDescription: "Nieuw geïmporteerde of gedownloade modpacks komen automatisch in de bijbehorende map terecht."
-  strategySection: "Groeperingsstrategie"
-  byModloader: "Op modloader"
-  byModloaderDescription: "Groepeer instanties op Forge, Fabric, NeoForge, Quilt, Vanilla en Bedrock."
-  byVersion: "Op Minecraft-versie"
-  byVersionDescription: "Groepeer instanties op release-generatie, nieuwste eerst."
-  bySource: "Op platform & bron"
-  bySourceDescription: "Groepeer instanties op Modrinth, CurseForge, FTB, Servers of Aangepast."
-  active: "Actief"
-  ungroupAll: "Alles degroeperen"
-  sortAllNow: "Alles nu sorteren"
+  title: 'Automatisch in mappen sorteren'
+  subtitle: 'Kies hoe je instanties wilt ordenen in de zijbalk en «Mijn spullen»'
+  autoRouteTitle: 'Nieuwe instanties automatisch sorteren bij aanmaken / downloaden'
+  autoRouteDescription: 'Nieuw geïmporteerde of gedownloade modpacks komen automatisch in de bijbehorende map terecht.'
+  strategySection: 'Groeperingsstrategie'
+  byModloader: 'Op modloader'
+  byModloaderDescription: 'Groepeer instanties op Forge, Fabric, NeoForge, Quilt, Vanilla en Bedrock.'
+  byVersion: 'Op Minecraft-versie'
+  byVersionDescription: 'Groepeer instanties op release-generatie, nieuwste eerst.'
+  bySource: 'Op platform & bron'
+  bySourceDescription: 'Groepeer instanties op Modrinth, CurseForge, FTB, Servers of Aangepast.'
+  active: 'Actief'
+  ungroupAll: 'Alles degroeperen'
+  sortAllNow: 'Alles nu sorteren'
 
 instanceDiscover:
   gameFolder: '{count} spelmappen gevonden'
@@ -1571,7 +1571,7 @@ screenshots:
   manage: Screenshotbeheer
   emptyTitle: Nog geen screenshots
   emptyDescription: Druk op F2 in het spel om screenshots te maken. Ze verschijnen automatisch hier.
-  importSuccess: '{count} foto''s succesvol geïmporteerd'
+  importSuccess: "{count} foto's succesvol geïmporteerd"
   exportSuccess: Screenshot succesvol geëxporteerd
   exportSelectedSuccess: '{count} screenshots succesvol geëxporteerd'
   deleteSuccess: Screenshot succesvol verwijderd
@@ -1956,7 +1956,7 @@ setting:
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
   backgroundVideoVolume: volume
   backgroundVideoVolumeDescription: sleep om het volume aan te passen
-  browseRoot: Bladeren
+  changeRootLocation: Wijzigen
   checkUpdate: Controleer Update
   colorTheme:
     appBarColor: App Balk
@@ -2053,7 +2053,7 @@ setting:
   settingsImported: Instellingen succesvol geïmporteerd.
   settingsReloadHint: De launcher moet opnieuw worden gestart om de wijzigingen toe te passen.
   showNewsHeader: Nieuwsbanner weergeven
-  showRoot: Tonen
+  showRootLocation: Tonen
   sidebarAlign: Uitlijning van de zijbalk
   sidebarAutoHide: Zijbalk automatisch verbergen
   sidebarAutoHideHint: Verberg de zijbalk automatisch en toon bij hover

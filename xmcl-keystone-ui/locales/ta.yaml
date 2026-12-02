@@ -677,20 +677,20 @@ instanceAge:
   threeDay: மூன்று நாட்களில்
   today: இன்று
 instanceAutoGroup:
-  title: "கோப்புறைகளில் தானியங்கி வரிசைப்படுத்து"
-  subtitle: "பக்கவாட்டு பட்டை மற்றும் «என் உருப்படிகள்» என்பதில் உங்கள் நிகழ்வுகளை எவ்வாறு ஒழுங்கமைக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்"
-  autoRouteTitle: "உருவாக்கும் போது / பதிவிறக்கும் போது புதிய நிகழ்வுகளைத் தானாக வரிசைப்படுத்து"
-  autoRouteDescription: "புதிதாக இறக்குமதி செய்யப்பட்ட அல்லது பதிவிறக்கப்பட்ட மோட்பேக்குகள் தானாகவே பொருந்தும் கோப்புறையில் சேரும்."
-  strategySection: "குழுவாக்கும் உத்தி"
-  byModloader: "மோட்லோடர் அடிப்படையில்"
-  byModloaderDescription: "Forge, Fabric, NeoForge, Quilt, Vanilla மற்றும் Bedrock ஆகியவற்றின் மூலம் நிகழ்வுகளை குழுவாக்குங்கள்."
-  byVersion: "Minecraft பதிப்பு அடிப்படையில்"
-  byVersionDescription: "வெளியீட்டு தலைமுறை வாரியாக புதியது முதலில் என்ற வரிசையில் நிகழ்வுகளை குழுவாக்குங்கள்."
-  bySource: "தளம் மற்றும் மூலம் அடிப்படையில்"
-  bySourceDescription: "Modrinth, CurseForge, FTB, சேவையகங்கள் அல்லது தனிப்பயன் அடிப்படையில் நிகழ்வுகளை குழுவாக்குங்கள்."
-  active: "செயலில்"
-  ungroupAll: "அனைத்தையும் குழு நீக்கு"
-  sortAllNow: "இப்போது அனைத்தையும் வரிசைப்படுத்து"
+  title: 'கோப்புறைகளில் தானியங்கி வரிசைப்படுத்து'
+  subtitle: 'பக்கவாட்டு பட்டை மற்றும் «என் உருப்படிகள்» என்பதில் உங்கள் நிகழ்வுகளை எவ்வாறு ஒழுங்கமைக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்'
+  autoRouteTitle: 'உருவாக்கும் போது / பதிவிறக்கும் போது புதிய நிகழ்வுகளைத் தானாக வரிசைப்படுத்து'
+  autoRouteDescription: 'புதிதாக இறக்குமதி செய்யப்பட்ட அல்லது பதிவிறக்கப்பட்ட மோட்பேக்குகள் தானாகவே பொருந்தும் கோப்புறையில் சேரும்.'
+  strategySection: 'குழுவாக்கும் உத்தி'
+  byModloader: 'மோட்லோடர் அடிப்படையில்'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla மற்றும் Bedrock ஆகியவற்றின் மூலம் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  byVersion: 'Minecraft பதிப்பு அடிப்படையில்'
+  byVersionDescription: 'வெளியீட்டு தலைமுறை வாரியாக புதியது முதலில் என்ற வரிசையில் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  bySource: 'தளம் மற்றும் மூலம் அடிப்படையில்'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, சேவையகங்கள் அல்லது தனிப்பயன் அடிப்படையில் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  active: 'செயலில்'
+  ungroupAll: 'அனைத்தையும் குழு நீக்கு'
+  sortAllNow: 'இப்போது அனைத்தையும் வரிசைப்படுத்து'
 
 instanceDiscover:
   gameFolder: '{count} விளையாட்டு கோப்புறைகளைக் கண்டறி'
@@ -2055,7 +2055,7 @@ setting:
   backgroundVideoUrlPlaceholder: வீடியோவிற்கான HTTP/HTTPS URL-ஐ உள்ளிடவும்
   backgroundVideoVolume: ஒலி அளவு
   backgroundVideoVolumeDescription: ஒலி அளவை சரிசெய்ய இழுக்கவும்
-  browseRoot: உலாவுக
+  changeRootLocation: மாற்று
   checkUpdate: புதுப்பிப்பைச் சரிபார்
   colorTheme:
     appBarColor: ஆப் பார்
@@ -2172,7 +2172,7 @@ setting:
   settingsImported: அமைப்புகள் வெற்றிகரமாக இறக்குமதி செய்யப்பட்டன
   settingsReloadHint: அனைத்து அமைப்புகளையும் பயன்படுத்த துவக்கி மீண்டும் தொடங்கும்.
   showNewsHeader: செய்தி காட்சிப் பெட்டியை மீண்டும் காட்டு
-  showRoot: காட்டு
+  showRootLocation: காட்டு
   sidebarAlign: பக்கப்பட்டி சீரமைப்பு
   sidebarAutoHide: பக்கப்பட்டியைத் தானாக மறை
   sidebarAutoHideHint: பக்கப்பட்டியைத் தானாக மறைத்து, மவுஸை மேலே கொண்டு செல்லும்போது காட்டவும்

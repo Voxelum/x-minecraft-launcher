@@ -627,20 +627,20 @@ instanceAge:
   threeDay: Innerhalb von drei Tagen
   today: Heute.
 instanceAutoGroup:
-  title: "Automatisch in Ordner sortieren"
-  subtitle: "Wähle, wie deine Instanzen in der Seitenleiste und unter «Mein Bereich» organisiert werden"
-  autoRouteTitle: "Neue Instanzen beim Erstellen / Herunterladen automatisch einsortieren"
-  autoRouteDescription: "Neu importierte oder heruntergeladene Modpacks landen automatisch im passenden Ordner."
-  strategySection: "Gruppierungsstrategie"
-  byModloader: "Nach Modloader"
-  byModloaderDescription: "Instanzen nach Forge, Fabric, NeoForge, Quilt, Vanilla und Bedrock gruppieren."
-  byVersion: "Nach Minecraft-Version"
-  byVersionDescription: "Instanzen nach Veröffentlichungsgeneration sortiert (neueste zuerst) gruppieren."
-  bySource: "Nach Plattform & Quelle"
-  bySourceDescription: "Instanzen nach Modrinth, CurseForge, FTB, Servern oder Benutzerdefiniert gruppieren."
-  active: "Aktiv"
-  ungroupAll: "Alle Gruppierungen aufheben"
-  sortAllNow: "Jetzt alle sortieren"
+  title: 'Automatisch in Ordner sortieren'
+  subtitle: 'Wähle, wie deine Instanzen in der Seitenleiste und unter «Mein Bereich» organisiert werden'
+  autoRouteTitle: 'Neue Instanzen beim Erstellen / Herunterladen automatisch einsortieren'
+  autoRouteDescription: 'Neu importierte oder heruntergeladene Modpacks landen automatisch im passenden Ordner.'
+  strategySection: 'Gruppierungsstrategie'
+  byModloader: 'Nach Modloader'
+  byModloaderDescription: 'Instanzen nach Forge, Fabric, NeoForge, Quilt, Vanilla und Bedrock gruppieren.'
+  byVersion: 'Nach Minecraft-Version'
+  byVersionDescription: 'Instanzen nach Veröffentlichungsgeneration sortiert (neueste zuerst) gruppieren.'
+  bySource: 'Nach Plattform & Quelle'
+  bySourceDescription: 'Instanzen nach Modrinth, CurseForge, FTB, Servern oder Benutzerdefiniert gruppieren.'
+  active: 'Aktiv'
+  ungroupAll: 'Alle Gruppierungen aufheben'
+  sortAllNow: 'Jetzt alle sortieren'
 
 instanceDiscover:
   gameFolder: Entdecken Sie {count} Spielordner
@@ -2038,7 +2038,7 @@ setting:
   backgroundVideoUrlPlaceholder: Geben Sie die HTTP/HTTPS-URL für das Video ein
   backgroundVideoVolume: Band
   backgroundVideoVolumeDescription: Ziehen, um die Lautstärke einzustellen
-  browseRoot: Überblick.
+  changeRootLocation: Ändern
   checkUpdate: Nach Aktualisierungen suchen
   colorTheme:
     appBarColor: Anwendungspanel
@@ -2145,7 +2145,7 @@ setting:
   settingsImported: Einstellungen erfolgreich importiert.
   settingsReloadHint: Ein Neustart des Launchers ist erforderlich, damit alle Änderungen wirksam werden.
   showNewsHeader: Neuigkeiten-Banner anzeigen
-  showRoot: ВідображатиAnzeige
+  showRootLocation: Öffnen
   sidebarAlign: Seitenleistenausrichtung
   sidebarAutoHide: Seitenleiste automatisch ausblenden
   sidebarAutoHideHint: Seitenleiste automatisch ausblenden und beim Hover anzeigen

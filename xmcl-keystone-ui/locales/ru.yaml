@@ -1429,7 +1429,7 @@ setting:
   backgroundVideoUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для видео
   backgroundVideoVolume: Громкость
   backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость.
-  browseRoot: Изменить
+  changeRootLocation: Изменить
   checkUpdate: Проверить обновление
   colorTheme:
     appBarColor: Цвет панели приложения
@@ -1538,7 +1538,7 @@ setting:
   settingsImported: Настройки успешно импортированы
   settingsReloadHint: Лаунчер перезагрузится для применения всех настроек.
   showNewsHeader: Показать витрину новостей
-  showRoot: Открыть папку
+  showRootLocation: Открыть папку
   sidebarAlign: Выравнивание боковой панели
   sidebarAutoHide: Авто-скрытие боковой панели
   sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении

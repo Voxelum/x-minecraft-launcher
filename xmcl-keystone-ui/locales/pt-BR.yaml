@@ -611,20 +611,20 @@ instanceAge:
   threeDay: Em três dias
   today: Hoje
 instanceAutoGroup:
-  title: "Organizar automaticamente em pastas"
-  subtitle: "Escolha como deseja organizar suas instâncias na barra lateral e em «Minhas coisas»"
-  autoRouteTitle: "Organizar novas instâncias automaticamente ao criar / baixar"
-  autoRouteDescription: "Modpacks recém-importados ou baixados irão automaticamente para a pasta correspondente."
-  strategySection: "Estratégia de agrupamento"
-  byModloader: "Por Modloader"
-  byModloaderDescription: "Agrupar instâncias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock."
-  byVersion: "Por versão do Minecraft"
-  byVersionDescription: "Agrupar instâncias por geração de lançamento, das mais recentes para as mais antigas."
-  bySource: "Por plataforma e fonte"
-  bySourceDescription: "Agrupar instâncias por Modrinth, CurseForge, FTB, Servidores ou Personalizado."
-  active: "Ativo"
-  ungroupAll: "Desagrupar tudo"
-  sortAllNow: "Organizar tudo agora"
+  title: 'Organizar automaticamente em pastas'
+  subtitle: 'Escolha como deseja organizar suas instâncias na barra lateral e em «Minhas coisas»'
+  autoRouteTitle: 'Organizar novas instâncias automaticamente ao criar / baixar'
+  autoRouteDescription: 'Modpacks recém-importados ou baixados irão automaticamente para a pasta correspondente.'
+  strategySection: 'Estratégia de agrupamento'
+  byModloader: 'Por Modloader'
+  byModloaderDescription: 'Agrupar instâncias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock.'
+  byVersion: 'Por versão do Minecraft'
+  byVersionDescription: 'Agrupar instâncias por geração de lançamento, das mais recentes para as mais antigas.'
+  bySource: 'Por plataforma e fonte'
+  bySourceDescription: 'Agrupar instâncias por Modrinth, CurseForge, FTB, Servidores ou Personalizado.'
+  active: 'Ativo'
+  ungroupAll: 'Desagrupar tudo'
+  sortAllNow: 'Organizar tudo agora'
 
 instanceDiscover:
   gameFolder: Descobrir {count} pastas de jogos
@@ -1971,7 +1971,7 @@ setting:
   backgroundVideoUrlPlaceholder: Insira o URL HTTP/HTTPS do vídeo
   backgroundVideoVolume: Volume
   backgroundVideoVolumeDescription: Arraste para ajustar o volume
-  browseRoot: Procurar
+  changeRootLocation: Alterar
   checkUpdate: Verificar atualização
   colorTheme:
     appBarColor: Cor da barra de aplicativos
@@ -2072,7 +2072,7 @@ setting:
   settingsImported: Configurações importadas com sucesso
   settingsReloadHint: O launcher será reiniciado para aplicar todas as configurações.
   showNewsHeader: Exibir Novidades
-  showRoot: Exibir
+  showRootLocation: Exibir
   sidebarAlign: Alinhamento da barra lateral
   sidebarAutoHide: Ocultar barra lateral automaticamente
   sidebarAutoHideHint: Oculta automaticamente a barra lateral quando o mouse se afasta

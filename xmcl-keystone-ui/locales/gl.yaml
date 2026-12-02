@@ -609,20 +609,20 @@ instanceAge:
   threeDay: Binnen drie dagen
   today: Vandaag
 instanceAutoGroup:
-  title: "Clasificar automaticamente en cartafoles"
-  subtitle: "Escolla como organizar as súas instancias na barra lateral e en «As miñas cousas»"
-  autoRouteTitle: "Clasificar automaticamente novas instancias ao crear / descargar"
-  autoRouteDescription: "Os modpacks recén importados ou descargados colocaranse automaticamente no cartafol correspondente."
-  strategySection: "Estratexia de agrupación"
-  byModloader: "Por cargador de mods"
-  byModloaderDescription: "Agrupar instancias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock."
-  byVersion: "Por versión de Minecraft"
-  byVersionDescription: "Agrupar instancias por xeración de lanzamento, as máis novas primeiro."
-  bySource: "Por plataforma e fonte"
-  bySourceDescription: "Agrupar instancias por Modrinth, CurseForge, FTB, Servidores ou Personalizado."
-  active: "Activo"
-  ungroupAll: "Desagrupar todo"
-  sortAllNow: "Clasificar todo agora"
+  title: 'Clasificar automaticamente en cartafoles'
+  subtitle: 'Escolla como organizar as súas instancias na barra lateral e en «As miñas cousas»'
+  autoRouteTitle: 'Clasificar automaticamente novas instancias ao crear / descargar'
+  autoRouteDescription: 'Os modpacks recén importados ou descargados colocaranse automaticamente no cartafol correspondente.'
+  strategySection: 'Estratexia de agrupación'
+  byModloader: 'Por cargador de mods'
+  byModloaderDescription: 'Agrupar instancias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock.'
+  byVersion: 'Por versión de Minecraft'
+  byVersionDescription: 'Agrupar instancias por xeración de lanzamento, as máis novas primeiro.'
+  bySource: 'Por plataforma e fonte'
+  bySourceDescription: 'Agrupar instancias por Modrinth, CurseForge, FTB, Servidores ou Personalizado.'
+  active: 'Activo'
+  ungroupAll: 'Desagrupar todo'
+  sortAllNow: 'Clasificar todo agora'
 
 instanceDiscover:
   gameFolder: Ontdek {count} gamemappen
@@ -1958,7 +1958,7 @@ setting:
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
   backgroundVideoVolume: volume
   backgroundVideoVolumeDescription: sleep om volume aan te passen
-  browseRoot: Bladeren
+  changeRootLocation: Cambiar
   checkUpdate: Controleer Update
   colorTheme:
     appBarColor: App Balk
@@ -2055,7 +2055,7 @@ setting:
   settingsImported: Instellingen succesvol geïmporteerd
   settingsReloadHint: De launcher zal opnieuw starten om alle instellingen toe te passen.
   showNewsHeader: Toon Nieuws showcase
-  showRoot: Tonen
+  showRootLocation: Tonen
   sidebarAlign: Zijbalk Uitlijning
   sidebarAutoHide: Auto-verberg Zijbalk
   sidebarAutoHideHint: Verberg zijbalk automatisch en toon bij hover

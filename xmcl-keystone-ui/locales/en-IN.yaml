@@ -677,20 +677,20 @@ instanceAge:
   threeDay: In Three Days
   today: Today
 instanceAutoGroup:
-  title: "Auto-sort into folders"
-  subtitle: "Choose how you want your instances organized in the sidebar & My Stuff"
-  autoRouteTitle: "Auto-sort new instances on creation / download"
-  autoRouteDescription: "Newly imported or downloaded modpacks will automatically land in the matching folder."
-  strategySection: "Grouping Strategy"
-  byModloader: "By Modloader"
-  byModloaderDescription: "Group instances by Forge, Fabric, NeoForge, Quilt, Vanilla, and Bedrock."
-  byVersion: "By Minecraft Version"
-  byVersionDescription: "Group instances by release generation sorted newest first."
-  bySource: "By Platform & Source"
-  bySourceDescription: "Group instances by Modrinth, CurseForge, FTB, Servers, or Custom."
-  active: "Active"
-  ungroupAll: "Ungroup All"
-  sortAllNow: "Sort All Now"
+  title: 'Auto-sort into folders'
+  subtitle: 'Choose how you want your instances organized in the sidebar & My Stuff'
+  autoRouteTitle: 'Auto-sort new instances on creation / download'
+  autoRouteDescription: 'Newly imported or downloaded modpacks will automatically land in the matching folder.'
+  strategySection: 'Grouping Strategy'
+  byModloader: 'By Modloader'
+  byModloaderDescription: 'Group instances by Forge, Fabric, NeoForge, Quilt, Vanilla, and Bedrock.'
+  byVersion: 'By Minecraft Version'
+  byVersionDescription: 'Group instances by release generation sorted newest first.'
+  bySource: 'By Platform & Source'
+  bySourceDescription: 'Group instances by Modrinth, CurseForge, FTB, Servers, or Custom.'
+  active: 'Active'
+  ungroupAll: 'Ungroup All'
+  sortAllNow: 'Sort All Now'
 
 instanceDiscover:
   gameFolder: Discover {count} game folders
@@ -1190,7 +1190,7 @@ modpack:
   publishLogin: Sign in to Modrinth
   publishFiles: selected files
   publishLinkageSummary: '{linked} of {total} mods/resource packs/shader packs will be linked directly to their Modrinth download instead of being uploaded.'
-  publishLinkageEmbeddedSummary: '{count} file(s) can''t be linked and will be uploaded (embedded) with this version.'
+  publishLinkageEmbeddedSummary: "{count} file(s) can't be linked and will be uploaded (embedded) with this version."
   publishLinkageShowFiles: Show files that must be uploaded
   publishLinkageReason:
     missing-file: File not found on disk
@@ -2055,7 +2055,7 @@ setting:
   backgroundVideoUrlPlaceholder: Enter HTTP/HTTPS URL for video
   backgroundVideoVolume: volume
   backgroundVideoVolumeDescription: drag to adjust volume
-  browseRoot: Browse
+  changeRootLocation: Change
   checkUpdate: Check Update
   colorTheme:
     appBarColor: App Bar
@@ -2172,7 +2172,7 @@ setting:
   settingsImported: Settings imported successfully
   settingsReloadHint: The launcher will restart to apply all settings.
   showNewsHeader: Unhide News showcase
-  showRoot: Show
+  showRootLocation: Show
   sidebarAlign: Sidebar Alignment
   sidebarAutoHide: Auto-hide Sidebar
   sidebarAutoHideHint: Hide sidebar automatically and show on hover

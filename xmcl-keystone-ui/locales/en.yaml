@@ -2145,7 +2145,7 @@ setting:
   backgroundVideoUrlPlaceholder: Enter HTTP/HTTPS URL for video
   backgroundVideoVolume: volume
   backgroundVideoVolumeDescription: drag to adjust volume
-  browseRoot: Browse
+  changeRootLocation: Change
   checkUpdate: Check Update
   colorTheme:
     appBarColor: App Bar
@@ -2262,7 +2262,7 @@ setting:
   settingsImported: Settings imported successfully
   settingsReloadHint: The launcher will restart to apply all settings.
   showNewsHeader: Unhide News showcase
-  showRoot: Show
+  showRootLocation: Show
   sidebarAlign: Sidebar Alignment
   sidebarAutoHide: Auto-hide Sidebar
   sidebarAutoHideHint: Hide sidebar automatically and show on hover

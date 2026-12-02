@@ -604,20 +604,20 @@ instanceAge:
   threeDay: 3일 이내
   today: 오늘
 instanceAutoGroup:
-  title: "폴더로 자동 분류"
-  subtitle: "사이드바와 «내 보관함»에서 인스턴스를 구성하는 방식을 선택하세요"
-  autoRouteTitle: "새 인스턴스 생성 / 다운로드 시 자동 분류"
-  autoRouteDescription: "새로 가져오거나 다운로드한 모드팩이 일치하는 폴더에 자동으로 배치됩니다."
-  strategySection: "그룹화 전략"
-  byModloader: "모드로더별"
-  byModloaderDescription: "Forge, Fabric, NeoForge, Quilt, 바닐라, Bedrock별로 인스턴스를 그룹화합니다."
-  byVersion: "Minecraft 버전별"
-  byVersionDescription: "최신 릴리스 세대순으로 인스턴스를 그룹화합니다."
-  bySource: "플랫폼 및 출처별"
-  bySourceDescription: "Modrinth, CurseForge, FTB, 서버, 사용자 지정별로 인스턴스를 그룹화합니다."
-  active: "활성"
-  ungroupAll: "모두 그룹 해제"
-  sortAllNow: "지금 모두 정렬"
+  title: '폴더로 자동 분류'
+  subtitle: '사이드바와 «내 보관함»에서 인스턴스를 구성하는 방식을 선택하세요'
+  autoRouteTitle: '새 인스턴스 생성 / 다운로드 시 자동 분류'
+  autoRouteDescription: '새로 가져오거나 다운로드한 모드팩이 일치하는 폴더에 자동으로 배치됩니다.'
+  strategySection: '그룹화 전략'
+  byModloader: '모드로더별'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, 바닐라, Bedrock별로 인스턴스를 그룹화합니다.'
+  byVersion: 'Minecraft 버전별'
+  byVersionDescription: '최신 릴리스 세대순으로 인스턴스를 그룹화합니다.'
+  bySource: '플랫폼 및 출처별'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, 서버, 사용자 지정별로 인스턴스를 그룹화합니다.'
+  active: '활성'
+  ungroupAll: '모두 그룹 해제'
+  sortAllNow: '지금 모두 정렬'
 
 instanceDiscover:
   gameFolder: 게임 폴더 {count} 개 검색
@@ -1887,7 +1887,7 @@ setting:
   backgroundVideoUrlPlaceholder: 동영상의 HTTP/HTTPS URL을 입력하세요.
   backgroundVideoVolume: 볼륨
   backgroundVideoVolumeDescription: 드래그하여 볼륨 조절
-  browseRoot: 찾아보기
+  changeRootLocation: 변경
   checkUpdate: 업데이트 확인
   colorTheme:
     appBarColor: 앱 바
@@ -1990,7 +1990,7 @@ setting:
   settingsImported: 설정이 성공적으로 가져와졌습니다
   settingsReloadHint: 모든 설정을 적용하기 위해 런처를 다시 시작합니다.
   showNewsHeader: 뉴스 쇼케이스 표시
-  showRoot: 표시
+  showRootLocation: 표시
   sidebarAlign: 사이드바 정렬
   sidebarAutoHide: 사이드바 자동 숨김
   sidebarAutoHideHint: 사이드바를 자동으로 숨기고 마우스 오버 시 표시
