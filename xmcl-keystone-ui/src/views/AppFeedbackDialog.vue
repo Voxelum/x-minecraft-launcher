@@ -16,16 +16,14 @@
           >
             <v-icon size="22" color="primary">feedback</v-icon>
           </div>
-          <div class="text-base font-bold tracking-tight" style="color: rgba(var(--v-theme-on-surface), 0.9);">
+          <div
+            class="text-base font-bold tracking-tight"
+            style="color: rgba(var(--v-theme-on-surface), 0.9)"
+          >
             {{ t('feedback.name') }}
           </div>
         </div>
-        <v-btn
-          icon="close"
-          variant="text"
-          size="small"
-          @click="hide"
-        />
+        <v-btn icon="close" variant="text" size="small" rounded="pill" @click="hide" />
       </div>
 
       <!-- Content -->
@@ -54,12 +52,10 @@
             >
               <div class="flex items-center justify-between gap-3">
                 <div class="flex min-w-0 flex-grow items-center gap-3">
-                  <v-avatar
-                    :color="channel.color"
-                    size="36"
-                    class="flex-shrink-0"
-                  >
-                    <v-icon size="18" color="white">{{ channel.icon }}</v-icon>
+                  <v-avatar :color="channel.color" size="36" class="flex-shrink-0">
+                    <v-icon size="18" color="white" class="feedback-channel-icon">{{
+                      channel.icon
+                    }}</v-icon>
                   </v-avatar>
                   <div class="min-w-0 flex-1">
                     <div class="text-sm font-semibold">{{ channel.title }}</div>
@@ -100,11 +96,11 @@ const feedbackChannels = computed(() => [
   {
     title: t('feedback.github'),
     description: t('feedback.githubDescription'),
-    icon: 'code',
+    icon: 'xmcl:github',
     color: 'black',
     link: 'https://github.com/Voxelum/x-minecraft-launcher/issues/new',
     target: 'browser',
-    buttonText: t('feedback.githubOpenIssue')
+    buttonText: t('feedback.githubOpenIssue'),
   },
   {
     title: t('feedback.reddit'),
@@ -113,7 +109,7 @@ const feedbackChannels = computed(() => [
     color: 'deep-orange darken-1',
     link: 'https://www.reddit.com/r/XMCL/',
     target: 'browser',
-    buttonText: t('feedback.discordJoin')
+    buttonText: t('feedback.discordJoin'),
   },
   {
     title: t('feedback.qq'),
@@ -122,7 +118,7 @@ const feedbackChannels = computed(() => [
     color: 'blue',
     link: 'https://jq.qq.com/?_wv=1027&k=5Py5zM1',
     target: '_blank',
-    buttonText: t('feedback.qqEnterGroup')
+    buttonText: t('feedback.qqEnterGroup'),
   },
   {
     title: t('feedback.kook'),
@@ -131,7 +127,7 @@ const feedbackChannels = computed(() => [
     color: 'purple',
     link: 'https://kook.top/gqjSHh',
     target: 'browser',
-    buttonText: t('feedback.qqEnterGroup')
+    buttonText: t('feedback.qqEnterGroup'),
   },
   {
     title: t('feedback.discord'),
@@ -140,8 +136,8 @@ const feedbackChannels = computed(() => [
     color: 'indigo darken-2',
     link: 'https://discord.gg/W5XVwYY7GQ',
     target: 'browser',
-    buttonText: t('feedback.discordJoin')
-  }
+    buttonText: t('feedback.discordJoin'),
+  },
 ])
 
 watch(isShown, (v) => {
@@ -150,3 +146,9 @@ watch(isShown, (v) => {
   }
 })
 </script>
+
+<style scoped>
+.feedback-channel-icon :deep(path) {
+  fill: currentColor;
+}
+</style>
