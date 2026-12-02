@@ -45,7 +45,7 @@
       v-if="import"
       data-testid="add-instance-import"
       color="primary"
-      variant="flat"
+      variant="tonal"
       rounded="pill"
       :loading="creating"
       :disabled="disabled || importDisabled"

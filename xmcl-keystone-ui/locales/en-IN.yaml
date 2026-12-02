@@ -345,13 +345,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Peace Generator
 dataMigration:
-  apply: Apply Setting
+  apply: Start migration
   placeholder: Please click here to select directory
-  setRootCause: You will lose your data (Maps, Resource Packs, Mods) if you close the Launcher at this process!
-  setRootDescription: This will change the root data folder of this launcher and minecraft.
-  setRootTitle: Set to a new storage location
+  setRootCause: You will lose your data (Maps, Resource Packs, Mods) if you close the launcher during migration process!
+  setRootDescription: This will change the storage location of the launcher.
+  setRootTitle: Change storage location
   unknownError: Unknown Error! Please retry or contact the developer!
-  waitReload: Migrating data. Please don't close the Launcher or you will lose your data.
+  waitReload: Migrating data... Please don't close the launcher or you will lose your data.
 delete:
   name: Delete {name}
   'no': 'No'
@@ -2127,7 +2127,7 @@ setting:
   linuxTitlebar: Native title bar
   linuxTitlebarDescription: Use native linux title bar for launcher
   livePreview: Live Preview
-  location: Store Location
+  location: Storage Location
   manualUpdateHint: The version cannot be updated automatically. Please download the launcher again from the official website!
   maunalUpdateHint: The version cannot be auto-updated. Please redownload the launcher from the website!
   maxSockets: Per Host

@@ -288,13 +288,13 @@ curseforgeCategory:
   Utility & QoL: Narzędzia i wygoda (QoL)
   World Gen: Generowanie świata
 dataMigration:
-  apply: Zastosuj ustawienia
+  apply: Rozpocznij migrację
   placeholder: Kliknij tutaj, aby wybrać katalog
-  setRootCause: Utracisz swoje dane (mapy, pakiety zasobów, mody), jeśli zamkniesz Launchera w tym momencie!
-  setRootDescription: Spowoduje to zmianę głównego folderu danych tego programu uruchamiającego i Minecrafta.
-  setRootTitle: Ustawienie nowej lokalizacji przechowywania
+  setRootCause: Utracisz swoje dane (Mapy, Pakiety zasobów, Mody), jeśli zamkniesz launcher podczas trwającej migracji!
+  setRootDescription: Spowoduje to zmianę lokalizacji katalogu głównego launchera.
+  setRootTitle: Zmień lokalizację katalogu głównego
   unknownError: Nieznany błąd! Spróbuj ponownie lub skontaktuj się z deweloperem!
-  waitReload: Migracja danych. Nie zamykaj programu uruchamiającego, ponieważ spowoduje to utratę danych.
+  waitReload: Trwa migracja danych... Nie zamykaj launchera żeby nie spowodować utraty danych.
 delete:
   name: Usuń {name}
   'no': Nie
