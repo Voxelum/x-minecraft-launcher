@@ -1,3 +1,4 @@
+import { mergeInstanceInstallManifest } from '@xmcl/instance'
 import type { InstanceFile, InstanceInstallLock } from '@xmcl/instance'
 import { LockKey, TaskState, type InstanceInstallStatus } from '@xmcl/runtime-api'
 import { FSWatcher } from 'chokidar'
@@ -811,6 +812,31 @@ describe('InstanceInstallService progressive installation', () => {
     expect(await readFile(join(f.instancePath, managed.path), 'utf8')).toBe(managed.path)
     expect(await readFile(join(f.instancePath, missing.path), 'utf8')).toBe(missing.path)
     expect(await readPendingInstalls(f.instancePath)).toEqual([])
+  })
+
+  it('previews and removes an installed mod still listed in a pending manifest', async () => {
+    const f = await fixture()
+    const old = f.file('mods/old.jar')
+    const next = f.file('mods/new.jar')
+    const notInstalled = f.file('mods/queued.jar')
+    mockedDownload.mockImplementation(f.downloadAll)
+    await f.write(join(f.instancePath, old.path), old.path)
+    await f.service.setInstanceInstallManifest({
+      path: f.instancePath, oldFiles: [], files: [old, notInstalled],
+    })
+
+    const pending = await f.service.getInstanceInstallManifest(f.instancePath)
+    const manifest = mergeInstanceInstallManifest(pending, { oldFiles: [old, notInstalled], files: [next] })
+    const options = { path: f.instancePath, oldFiles: manifest.oldFiles, files: manifest.files }
+    const preview = await f.service.previewInstanceFiles(options)
+
+    await f.service.setInstanceInstallManifest(options)
+    await f.service.applyInstanceInstallManifest(f.instancePath)
+    expect(await readdir(join(f.instancePath, 'mods'))).toEqual(['new.jar'])
+    expect(preview.map(({ file, operation }) => [file.path, operation])).toEqual([
+      [old.path, 'remove'],
+      [next.path, 'add'],
+    ])
   })
 
   it('finishes deferred removals on resume when every target file was already committed', async () => {
