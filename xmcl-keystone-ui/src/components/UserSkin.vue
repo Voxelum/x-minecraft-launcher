@@ -46,12 +46,16 @@
     </transition>
     <SkinView
       :paused="paused"
-      :height="300"
+      :width="300"
+      :height="330"
+      :zoom="0.82"
+      :lift="name ? 4 : 0"
       :skin="skin"
       :slim="inferModelType ? undefined : slim"
       :cape="cape"
       :name="name"
-      :animation="hover ? 'running' : selected ? 'walking' : 'idle'"
+      :animation="hover ? 'walking' : 'idle'"
+      follow-pointer
       @model="onModelChange"
       @error="onPreviewError"
       @drop.prevent="dropSkin"
