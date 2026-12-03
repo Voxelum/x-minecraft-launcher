@@ -109,6 +109,7 @@ const lazyDialogComponents = {
   'launch-blocked': defineAsyncComponent(() => import('@/views/AppLaunchBlockedDialog.vue')),
   'InstanceInstallSkipDialog': defineAsyncComponent(() => import('@/views/AppInstallSkipDialog.vue')),
   'modpack-update-or-create': defineAsyncComponent(() => import('@/views/AppModpackUpdateDialog.vue')),
+  'import-url-dialog': defineAsyncComponent(() => import('@/views/AppImportUrlDialog.vue')),
   'instance-server-edit': defineAsyncComponent(() => import('@/views/AppJoinServerDialog.vue')),
   'migrate-wizard': defineAsyncComponent(() => import('@/views/AppMigrateWizardDialog.vue')),
   'minecraft-friends': defineAsyncComponent(() => import('@/views/AppMinecraftFriendsDialog.vue')),

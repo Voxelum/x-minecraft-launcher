@@ -17,11 +17,12 @@
         </div>
       </v-card-title>
       <v-card-text class="min-h-0 overflow-y-auto px-2 py-3">
-        <p class="text-sm opacity-80 mb-3">
+        <p class="text-sm opacity-80">
           {{ t('importModpack.fromUrlDescription') }}
         </p>
         <v-text-field
           v-model="modpackUrl"
+          class="mt-3"
           placeholder="https://..."
           :aria-label="t('importModpack.fromUrlDescription')"
           :error-messages="urlError"
@@ -53,7 +54,7 @@
         </v-text-field>
       </v-card-text>
       <v-card-actions class="shrink-0 justify-end gap-2 px-2 pb-1">
-        <v-btn variant="text" rounded="pill" @click="closeAll">
+        <v-btn variant="text" rounded="pill" class="!px-4" @click="closeAll">
           {{ t('shared.cancel') }}
         </v-btn>
         <v-btn
@@ -83,21 +84,29 @@
         </div>
       </v-card-title>
       <v-card-text class="min-h-0 overflow-y-auto px-2 py-3">
-        <p class="text-sm opacity-80 mb-3">
+        <p class="text-sm opacity-80">
           {{ t('importModpack.selectVersionDescription', { name: selectedProjectName }) }}
         </p>
         <v-select
           v-model="selectedVersionId"
+          class="mt-3"
           :items="availableVersions"
           item-title="title"
           item-value="id"
           :label="t('importModpack.selectVersion')"
           :disabled="versionLoading"
           :error-messages="urlError"
+          :menu-props="{ contentClass: 'import-version-menu', offset: 8 }"
           variant="filled"
           density="comfortable"
           hide-details="auto"
-        />
+        >
+          <template #item="{ index, props: { ref: itemRef, ...props } }">
+            <div :ref="itemRef as VNodeRef" :class="{ 'pb-1': index < availableVersions.length - 1 }">
+              <v-list-item v-bind="props" role="option" class="select-none" />
+            </div>
+          </template>
+        </v-select>
 
         <!-- Netdisk notice if version is hosted on a cloud disk -->
         <v-alert
@@ -117,11 +126,12 @@
         </v-alert>
       </v-card-text>
       <v-card-actions class="shrink-0 justify-end gap-2 px-2 pb-1">
-        <v-btn variant="text" rounded="pill" :disabled="versionLoading" @click="dialogStep = 'input'; urlError = ''">
+        <v-btn variant="text" rounded="pill" class="!px-4" :disabled="versionLoading" @click="dialogStep = 'input'; urlError = ''">
           <v-icon start size="16">arrow_back</v-icon>
           {{ t('shared.back') }}
         </v-btn>
-        <v-btn variant="text" rounded="pill" :disabled="versionLoading" @click="closeAll">
+        <v-spacer />
+        <v-btn variant="text" rounded="pill" class="!px-4" :disabled="versionLoading" @click="closeAll">
           {{ t('shared.cancel') }}
         </v-btn>
         <v-btn
@@ -142,6 +152,7 @@
 </template>
 
 <script lang="ts" setup>
+import type { VNodeRef } from 'vue'
 import { useDialog } from '@/composables/dialog'
 import { ImportUrlDialogKey } from '@/composables/modpackPaste'
 import { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput } from '@/composables/modpackUrlInput'
@@ -844,3 +855,13 @@ async function submitModpackUrl() {
   }
 }
 </script>
+
+<style scoped>
+:global(.import-version-menu > .v-sheet > .v-list) {
+  padding-block: 0 !important;
+}
+
+:global(.import-version-menu .v-list-item::after) {
+  border-radius: inherit;
+}
+</style>

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
 import { MarketType } from '@xmcl/runtime-api'
 import { useLocaleError } from '../composables/error'
+import { ImportUrlDialogKey } from '../composables/modpackPaste'
 import { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput } from '../composables/modpackUrlInput'
 
 // Compile the real SFC setup, without a DOM or a second copy of its orchestration.
@@ -92,6 +93,32 @@ beforeEach(() => {
 afterEach(() => { scope?.stop(); vi.unstubAllGlobals() })
 
 describe('actual URL import dialog orchestration', () => {
+  it('resolves the URL import dialog from the main launcher registry', async () => {
+    const app = parse(readFileSync(new URL('../windows/main/App.vue', import.meta.url), 'utf8'))
+    const sourceFile = ts.createSourceFile('App.ts', app.descriptor.scriptSetup!.content, ts.ScriptTarget.Latest, true)
+    const declarations = sourceFile.statements.filter(statement =>
+      ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration =>
+        ts.isIdentifier(declaration.name) && ['lazyDialogComponents', 'lazyDialogComponent'].includes(declaration.name.text),
+      ),
+    )
+    const registry = ts.transpileModule(declarations.map(statement => statement.getText(sourceFile)).join('\n'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText
+    const component = {}
+    const resolveDialog = new Function('defineAsyncComponent', 'computed', 'dialogModel', 'require',
+      `${registry}\nreturn lazyDialogComponent`,
+    )(
+      (loader: () => Promise<unknown>) => loader,
+      Vue.computed,
+      { current: Vue.ref({ dialog: ImportUrlDialogKey }) },
+      (path: string) => {
+        if (path !== '@/views/AppImportUrlDialog.vue') throw new Error(`Unexpected dialog: ${path}`)
+        return component
+      },
+    )
+    expect(await resolveDialog.value()).toBe(component)
+  })
+
   it('ignores duplicate Enter while resolving or importing an archive', async () => {
     const pending = deferred<{ modpackPath: string }>()
     service.openModpack.mockReturnValue(pending.promise)
