@@ -33,16 +33,16 @@ export function serialize(theme: UIThemeDataV1) {
   }
   if (theme.blur) {
     if (theme.blur.background !== undefined) {
-      settings.blur = theme.blur.background; // Assuming ThemeData.settings.blur is for background
+      settings.blur = theme.blur.background // Assuming ThemeData.settings.blur is for background
     }
     if (theme.blur.sideBar !== undefined) {
-      settings.blurSidebar = theme.blur.sideBar; // Assuming ThemeData.settings.blurSidebar exists
+      settings.blurSidebar = theme.blur.sideBar // Assuming ThemeData.settings.blurSidebar exists
     }
     if (theme.blur.appBar !== undefined) {
-      settings.blurAppBar = theme.blur.appBar; // Assuming ThemeData.settings.blurAppBar exists
+      settings.blurAppBar = theme.blur.appBar // Assuming ThemeData.settings.blurAppBar exists
     }
     if (theme.blur.card !== undefined) {
-      settings.blurCard = theme.blur.card;
+      settings.blurCard = theme.blur.card
     }
   }
   if (theme.backgroundColorOverlay !== undefined) {
@@ -71,7 +71,7 @@ export function serialize(theme: UIThemeDataV1) {
 export function deserialize(data: ThemeData): UIThemeDataV1 {
   const defaultColors = getDefaultTheme().colors
   const theme: UIThemeDataV1 = {
-    dark: data.settings?.dark === 'system' ? 'system' : !!(data.settings?.dark),
+    dark: data.settings?.dark === 'system' ? 'system' : !!data.settings?.dark,
     colors: {
       lightAppBarColor: data.colors?.lightAppBarColor ?? defaultColors.lightAppBarColor,
       lightSideBarColor: data.colors?.lightSideBarColor ?? defaultColors.lightSideBarColor,

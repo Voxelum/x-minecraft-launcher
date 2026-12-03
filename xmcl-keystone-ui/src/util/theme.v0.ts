@@ -1,16 +1,32 @@
 import { MediaData, ThemeData } from '@xmcl/runtime-api'
-import { BackgroundType, ParticleMode, UIThemeData, UIThemeDataV1 } from '../composables/theme'
+import {
+  BackgroundType,
+  ParticleMode,
+  UIThemeData,
+  UIThemeDataV1,
+  getDefaultTheme,
+} from '../composables/theme'
+
+function getLegacyColors(colors?: Record<string, string>) {
+  const defaults = getDefaultTheme().colors
+  const result = { ...defaults, ...colors }
+  for (const key of Object.keys(defaults) as Array<keyof typeof defaults>) {
+    result[key] = colors?.[key] ?? defaults[key]
+  }
+  return result
+}
 
 export function loadV1Theme(): UIThemeDataV1 | undefined {
   const name = localStorage.getItem('selectedThemeName')
   const themeDark = localStorage.getItem('darkTheme')
-  const isDark = themeDark === 'dark'
-    ? true
-    : themeDark === 'system'
-      ? window.matchMedia('(prefers-color-scheme: dark)').matches
-      : false
+  const isDark =
+    themeDark === 'dark'
+      ? true
+      : themeDark === 'system'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+        : false
   const themes = localStorage.getItem('themes')
-  const parsed = themes ? JSON.parse(themes) as Record<string, UIThemeData> : {}
+  const parsed = themes ? (JSON.parse(themes) as Record<string, UIThemeData>) : {}
   const legacy = parsed[name ?? 'default'] as UIThemeData
 
   if (!legacy) {
@@ -34,10 +50,10 @@ export function clearLegacyThemeStorage() {
 export function deserialize(data: ThemeData): UIThemeDataV1 {
   const theme: UIThemeDataV1 = {
     backgroundMusic: [],
-    colors: {} as any,
+    colors: getLegacyColors(data.colors),
     backgroundImageFit: 'cover',
     blur: {},
-    dark: false
+    dark: false,
   }
   if (data.assets.backgroundImage) {
     theme.backgroundImage = data.assets.backgroundImage as MediaData
@@ -54,7 +70,9 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
     theme.backgroundImageFit = data.settings.backgroundImageFit as 'cover' | 'contain'
   }
   if (data.settings?.backgroundMusicPlayOrder) {
-    theme.backgroundMusicPlayOrder = data.settings.backgroundMusicPlayOrder as 'sequential' | 'shuffle'
+    theme.backgroundMusicPlayOrder = data.settings.backgroundMusicPlayOrder as
+      | 'sequential'
+      | 'shuffle'
   }
   if (data.settings?.backgroundVolume) {
     theme.backgroundVolume = data.settings.backgroundVolume as number
@@ -78,22 +96,18 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
     theme.font = data.assets.font as MediaData
   }
   if (data.settings?.fontSize) {
-    theme.fontSize = data.settings.fontSize as number ?? 16
+    theme.fontSize = (data.settings.fontSize as number) ?? 16
   }
   const dark = !!data.settings?.dark
   if (dark) {
     theme.dark = dark
   }
-  if (data.colors) {
-    theme.colors = data.colors as any
-  }
-
   return theme
 }
 
 function getV1Theme(ui: UIThemeData, dark: boolean) {
   const newData: UIThemeDataV1 = {} as any
-  newData.colors = ui.colors
+  newData.colors = getLegacyColors(ui.colors)
   newData.blur = {
     appBar: ui.blurAppBar,
     sideBar: ui.blurSidebar,
@@ -176,8 +190,10 @@ export function migrateLegacyTheme(ui: UIThemeData) {
   if (lightCardColor) ui.colors.lightCardColor = lightCardColor
 
   if (backgroundType) ui.backgroundType = backgroundType
-  if (backgroundImage && backgroundType === BackgroundType.IMAGE) ui.backgroundImage = { url: backgroundImage, type: 'image', mimeType: 'image/png' }
-  else if (backgroundVideo && backgroundType === BackgroundType.VIDEO) ui.backgroundImage = { url: backgroundVideo, type: 'video', mimeType: 'video/mp4' }
+  if (backgroundImage && backgroundType === BackgroundType.IMAGE)
+    ui.backgroundImage = { url: backgroundImage, type: 'image', mimeType: 'image/png' }
+  else if (backgroundVideo && backgroundType === BackgroundType.VIDEO)
+    ui.backgroundImage = { url: backgroundVideo, type: 'video', mimeType: 'video/mp4' }
   if (imageFill) ui.backgroundImageFit = imageFill
   if (particleMode) ui.particleMode = particleMode
   if (videoVolume) ui.backgroundVolume = videoVolume
