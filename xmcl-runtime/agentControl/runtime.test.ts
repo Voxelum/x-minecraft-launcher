@@ -52,7 +52,7 @@ describe('agent control runtime', () => {
         async listInstances() {
           return []
         },
-      }) as LauncherPort,
+      }) as unknown as LauncherPort,
     })
     const enabled = resolveAgentControlConfig({
       agentControlEnabled: true,
