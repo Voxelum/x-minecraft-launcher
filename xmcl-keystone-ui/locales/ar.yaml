@@ -1267,6 +1267,9 @@ modrinth:
   gallery: معرض
   gameVersions:
     name: إصدارات اللعبة
+    snapshots: اللقطات التجريبية
+    releases: الإصدارات المستقرة
+    oldVersions: إصدارات ألفا / بيتا (قبل 1.0)
   headers:
     status: احصائيات
     support: يدعم
@@ -2212,6 +2215,8 @@ shaderPack:
   showFile: إظهار حزمة التظليل هذه في المجلد
   'off': 'Off'
 shared:
+  collapse: طي
+  expand: توسيع
   defaultOption: افتراضي
   close: إغلاق
   pressKeyCombination: اضغط مجموعة مفاتيح...

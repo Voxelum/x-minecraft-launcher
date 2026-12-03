@@ -1256,6 +1256,9 @@ modrinth:
   gallery: GALLRY
   gameVersions:
     name: GAME VERSHUNS
+    snapshots: SNAPSHOTS
+    releases: RELEASES
+    oldVersions: ALPHAS / BETAS (< 1.0)
   headers:
     status: STATS
     support: SUPPORTZ
@@ -1282,8 +1285,8 @@ modrinth:
   projects: '{count} PROJECTS'
   serverSide: SERVER SIDE
   sort:
-    downloads: DOWNLOD COUNTS
-    follows: FOLLOW COUNT
+    downloads: DOWNLODS
+    follows: FOLLOWERS
     newest: RECENTLY CREATED
     relevance: RELEVANCE
     title: SORT BY
@@ -2195,6 +2198,8 @@ shaderPack:
   noLocalPacksFound: NO LOCAL SHADR PACKS FOUND MATCHIN SEARCH.
   noPacksInstalled: U DONT HAZ ANY SHADR PACKS INSTALLED.
 shared:
+  collapse: COLLAPSE
+  expand: EXPAND
   showInFolder: SHOW IN FOLDER
   defaultOption: DEFAULTZ
   close: CLOSE DIS
@@ -2251,7 +2256,7 @@ sortBy:
   timeDesc: SORT BY MODIFICASHUN TIME (DESCENDING)
   name: SORRT BY
 store:
-  popularity: POPULARITY / FOLLOW COUNT
+  popularity: POPULARITY / FOLLOWERS
   discover: DISCOVER
   latestMinecraft: LATEST MINECWAFT VERSHUN
   name: MODPACK MARKET

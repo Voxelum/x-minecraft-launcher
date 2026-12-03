@@ -1256,6 +1256,9 @@ modrinth:
   gallery: Галерея
   gameVersions:
     name: Ойын нұсқалары
+    snapshots: Snapshot нұсқалары
+    releases: Тұрақты нұсқалар
+    oldVersions: Альфа / бета нұсқалары (1.0-ге дейін)
   headers:
     status: Статистика
     support: Қолдау
@@ -2193,6 +2196,8 @@ shaderPack:
   noLocalPacksFound: Іздеуге сәйкес жергілікті шейдерлер жинағы табылмады.
   noPacksInstalled: Сізде ешқандай шейдерлер жинағы орнатылмаған.
 shared:
+  collapse: Жию
+  expand: Жаю
   showInFolder: Қалтада көрсету
   defaultOption: Әдепкі
   close: Жабу

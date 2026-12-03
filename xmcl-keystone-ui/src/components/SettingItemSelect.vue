@@ -22,6 +22,7 @@
         :aria-describedby="description ? descriptionId : undefined"
         :menu-props="{
           offset: 8,
+          contentClass: menuContentClass ? `v-select__content ${menuContentClass}` : 'v-select__content',
         }"
       >
         <!-- Dropdown items -->
@@ -65,6 +66,7 @@ const props = defineProps<{
   icon?: string
   /** new item will be added automatically with value set as 'default' */
   defaultItem?: string
+  menuContentClass?: string
   items: Array<{ text: string; value: string; icon?: string }>
 }>()
 

@@ -1351,6 +1351,9 @@ modrinth:
   gallery: المعرض
   gameVersions:
     name: إصدارات اللعبة
+    snapshots: النسخ التجريبية
+    releases: الإصدارات المستقرة
+    oldVersions: إصدارات ألفا / بيتا (قبل 1.0)
   headers:
     status: الإحصائيات
     support: الدعم والتوافق
@@ -2296,6 +2299,8 @@ shaderPack:
   showFile: عرض حزمة الشيدر دي في المجلد
   'off': 'Off'
 shared:
+  collapse: طي
+  expand: توسيع
   defaultOption: افتراضي
   pressKeyCombination: اضغط مجموعة مفاتيح...
   add: إضافة

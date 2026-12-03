@@ -7,6 +7,7 @@
       :title="t('setting.language')"
       :description="t('setting.languageDescription')"
       :items="locales"
+      menu-content-class="visible-scroll spaced-menu-scroll"
     />
 
     <v-divider class="my-3" />

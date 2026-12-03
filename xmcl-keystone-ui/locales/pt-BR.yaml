@@ -1266,6 +1266,9 @@ modrinth:
   gallery: Galeria
   gameVersions:
     name: Versões do Jogo
+    snapshots: Snapshots
+    releases: Versões estáveis
+    oldVersions: Versões alfa / beta (anteriores à 1.0)
   headers:
     status: Status
     support: Suporte
@@ -2215,6 +2218,8 @@ shaderPack:
   noLocalPacksFound: Nenhum pacote de shaders local encontrado para a sua pesquisa.
   noPacksInstalled: Você não tem nenhum pacote de shaders instalado.
 shared:
+  collapse: Recolher
+  expand: Expandir
   defaultOption: Padrão
   close: Fechar
   pressKeyCombination: Pressione uma combinação de teclas...

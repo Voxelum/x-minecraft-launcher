@@ -1299,6 +1299,9 @@ modrinth:
   gallery: 圖片展示
   gameVersions:
     name: 遊戲版本
+    snapshots: 快照版
+    releases: 正式版
+    oldVersions: Alpha / Beta 版本（1.0 之前）
   headers:
     status: 狀態
     support: 支援
@@ -2340,6 +2343,8 @@ shaderPack:
   noLocalPacksFound: 未找到匹配搜尋的本機光影包包。
   noPacksInstalled: 您尚未安装任何光影包包。
 shared:
+  collapse: 收合
+  expand: 展開
   defaultOption: 預設
   reset: 重設
   close: 關閉

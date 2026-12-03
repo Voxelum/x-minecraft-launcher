@@ -1351,6 +1351,9 @@ modrinth:
   gallery: Galeri
   gameVersions:
     name: Versi Game
+    snapshots: Snapshot
+    releases: Rilis
+    oldVersions: Versi alfa / beta (sebelum 1.0)
   headers:
     status: Statistik
     support: Mendukung
@@ -2298,6 +2301,8 @@ shaderPack:
   showFile: Tampilkan paket shader ini di folder
   'off': 'Off'
 shared:
+  collapse: Ciutkan
+  expand: Perluas
   defaultOption: Bawaan
   pressKeyCombination: Tekan kombinasi tombol...
   add: Tambah

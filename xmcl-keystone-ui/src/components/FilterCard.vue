@@ -32,22 +32,17 @@
       />
       <v-btn
         v-if="items.length > collapsedCount"
-        v-shared-tooltip="() => expanded ? t('shared.previous') : t('shared.next')"
+        v-shared-tooltip="() => (expanded ? t('shared.collapse') : t('shared.expand'))"
         :icon="expanded ? 'expand_less' : 'expand_more'"
         variant="text"
         size="x-small"
         density="comfortable"
         :aria-expanded="expanded"
-        @click="expanded = !expanded"
+        @click="setExpanded(!expanded)"
       />
     </div>
     <div class="px-3 pb-3">
-      <div
-        v-roving-tabindex
-        role="group"
-        :aria-labelledby="titleId"
-        class="grid grid-cols-2 gap-1"
-      >
+      <div v-roving-tabindex role="group" :aria-labelledby="titleId" class="grid grid-cols-2 gap-1">
         <div
           v-for="item in visibleItems"
           :key="item.id"
@@ -73,7 +68,7 @@
             :src="item.icon"
             class="w-5 h-5 flex-shrink-0 object-contain"
             alt=""
-          >
+          />
           <span class="text-xs font-medium truncate">{{ item.text }}</span>
         </div>
       </div>
@@ -81,7 +76,7 @@
         v-if="!expanded && items.length > collapsedCount"
         type="button"
         class="filter-card__more block w-full text-center mt-1 text-xs opacity-60 cursor-pointer hover:opacity-100"
-        @click="expanded = true"
+        @click="setExpanded(true)"
       >
         +{{ items.length - collapsedCount }} more
       </button>
@@ -106,17 +101,25 @@ const props = defineProps<{
   items: FilterItem[]
   selected: string[]
   selectedCount: number
+  autoExpand?: boolean
 }>()
 
 const emit = defineEmits<{
   (e: 'toggle', id: string): void
   (e: 'clear'): void
+  (e: 'expansion-change'): void
 }>()
 
 const { t } = useI18n()
 const titleId = useId()
 const collapsedCount = 8
-const expanded = ref(false)
+const manualExpanded = ref<boolean>()
+const expanded = computed(() => manualExpanded.value ?? props.autoExpand ?? false)
+
+function setExpanded(value: boolean) {
+  manualExpanded.value = value
+  emit('expansion-change')
+}
 
 const visibleItems = computed(() =>
   expanded.value ? props.items : props.items.slice(0, collapsedCount),
@@ -150,4 +153,3 @@ const isSelected = (id: string) => props.selected.includes(id)
   appearance: none;
 }
 </style>
-

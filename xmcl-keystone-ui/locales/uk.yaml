@@ -1317,6 +1317,9 @@ modrinth:
   gallery: Галерея
   gameVersions:
     name: Версії гри
+    snapshots: Знімки стану
+    releases: Релізи
+    oldVersions: Альфа- / бета-версії (до 1.0)
   headers:
     status: Статистика
     support: Підтримує
@@ -2202,6 +2205,8 @@ shaderPack:
   noLocalPacksFound: Локальних шейдерів не знайдено
   noPacksInstalled: У вас немає встановлених шейдерів.
 shared:
+  collapse: Згорнути
+  expand: Розгорнути
   showInFolder: Показати в папці
   defaultOption: За замовчуванням
   openFolder: Відкрити папку

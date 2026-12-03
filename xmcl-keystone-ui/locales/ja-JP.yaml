@@ -1276,6 +1276,9 @@ modrinth:
   gallery: ギャラリー
   gameVersions:
     name: ゲームバージョン
+    snapshots: スナップショット
+    releases: 正式版
+    oldVersions: アルファ版 / ベータ版（1.0 より前）
   headers:
     status: 状態
     support: サポート
@@ -2285,6 +2288,8 @@ shaderPack:
   noLocalPacksFound: 検索に一致するローカルシェーダーパックが見つかりませんでした。
   noPacksInstalled: シェーダーパックがインストールされていません。
 shared:
+  collapse: 折りたたむ
+  expand: 展開
   defaultOption: デフォルト
   close: 閉じる
   pressKeyCombination: キーの組み合わせを押してください...

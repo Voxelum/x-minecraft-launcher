@@ -1351,6 +1351,9 @@ modrinth:
   gallery: Bộ sưu tập ảnh
   gameVersions:
     name: Phiên bản trò chơi
+    snapshots: Các bản thử nghiệm
+    releases: Các bản phát hành
+    oldVersions: Các bản alpha / beta (trước 1.0)
   headers:
     status: Thống kê
     support: Hỗ trợ
@@ -2298,6 +2301,8 @@ shaderPack:
   showFile: Hiển thị gói shader này trong thư mục
   'off': 'Off'
 shared:
+  collapse: Thu gọn
+  expand: Mở rộng
   defaultOption: Mặc định
   pressKeyCombination: Nhấn tổ hợp phím...
   add: Thêm

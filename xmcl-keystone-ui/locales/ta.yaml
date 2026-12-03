@@ -1351,6 +1351,9 @@ modrinth:
   gallery: கேலரி
   gameVersions:
     name: விளையாட்டு பதிப்புகள்
+    snapshots: ஸ்னாப்ஷாட்கள்
+    releases: வெளியிடப்பட்ட பதிப்புகள்
+    oldVersions: ஆல்பா / பீட்டா பதிப்புகள் (1.0க்கு முன்)
   headers:
     status: புள்ளிவிவரங்கள்
     support: ஆதரிக்கிறது
@@ -2298,6 +2301,8 @@ shaderPack:
   showFile: இந்தக் கோப்புறையில் இந்த ஷேடர் பேக்கைக் காட்டு
   'off': 'Off'
 shared:
+  collapse: சுருக்கு
+  expand: விரிவாக்கு
   defaultOption: இயல்புநிலை
   pressKeyCombination: விசைச் சேர்க்கையை அழுத்தவும்...
   add: சேர்

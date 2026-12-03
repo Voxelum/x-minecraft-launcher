@@ -1404,6 +1404,9 @@ modrinth:
   gallery: 圖片展示
   gameVersions:
     name: 遊戲版本
+    snapshots: 快照版
+    releases: 正式版
+    oldVersions: Alpha / Beta 版本（1.0 之前）
   headers:
     status: 狀態
     support: 支援
@@ -2365,6 +2368,8 @@ shaderPack:
   showFile: 喺資料夾中顯示此光影包
   'off': 'Off'
 shared:
+  collapse: 收合
+  expand: 展開
   defaultOption: 預設
   reset: 重設
   pressKeyCombination: 按下按鍵組合...

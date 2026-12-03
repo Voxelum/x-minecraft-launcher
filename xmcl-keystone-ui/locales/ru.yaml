@@ -1036,6 +1036,9 @@ modrinth:
   gallery: Галерея
   gameVersions:
     name: Версии игры
+    snapshots: Снапшоты
+    releases: Релизы
+    oldVersions: Альфа- / бета-версии (до 1.0)
   headers:
     status: Статус
     support: Поддерживает
@@ -1651,6 +1654,8 @@ shaderPack:
   noPacks: Шейдер-паки не установлены
   search: Поиск шейдер-паков...
 shared:
+  collapse: Свернуть
+  expand: Развернуть
   showInFolder: Показать в папке
   reset: Сбросить
   close: Закрыть

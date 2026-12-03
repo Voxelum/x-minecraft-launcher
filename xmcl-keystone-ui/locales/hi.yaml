@@ -1351,6 +1351,9 @@ modrinth:
   gallery: गैलरी
   gameVersions:
     name: गेम संस्करण
+    snapshots: स्नैपशॉट
+    releases: जारी संस्करण
+    oldVersions: अल्फ़ा / बीटा संस्करण (1.0 से पहले)
   headers:
     status: आँकड़े
     support: समर्थन
@@ -2298,6 +2301,8 @@ shaderPack:
   showFile: इस शेडर पैक को फ़ोल्डर में दिखाएँ
   'off': 'Off'
 shared:
+  collapse: संक्षिप्त करें
+  expand: विस्तार करें
   defaultOption: डिफ़ॉल्ट
   pressKeyCombination: कुंजी संयोजन दबाएँ...
   add: Add

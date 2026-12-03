@@ -1256,6 +1256,9 @@ modrinth:
   gallery: Galeri
   gameVersions:
     name: Oyun Sürümleri
+    snapshots: Snapshot sürümleri
+    releases: Kararlı sürümler
+    oldVersions: Alfa / beta sürümleri (1.0 öncesi)
   headers:
     status: İstatistikler
     support: Destekler
@@ -2137,6 +2140,8 @@ shaderPack:
   noPacksInstalled: Hiç gölgelendirici paketiniz yüklü değil.
   'off': 'Off'
 shared:
+  collapse: Daralt
+  expand: Genişlet
   showInFolder: Klasörde Göster
   defaultOption: Varsayılan
   pressKeyCombination: Tuş kombinasyonuna basın...

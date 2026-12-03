@@ -1339,6 +1339,9 @@ modrinth:
   gallery: Galeria
   gameVersions:
     name: Wersje gier
+    snapshots: Snapshoty
+    releases: Pełne wydania
+    oldVersions: Wersje alfa / beta (< 1.0)
   headers:
     status: Statystyki
     support: Wsparcie
@@ -1367,12 +1370,12 @@ modrinth:
   projects: '{count} Projekty'
   serverSide: Strona serwera
   sort:
-    downloads: Liczba pobrań
-    follows: Śledź liczbę
-    newest: Niedawno utworzone
-    relevance: Znaczenie
+    downloads: Liczba Pobrań
+    follows: Liczba Obserwujących
+    newest: Ostatnio Utworzone
+    relevance: Trafność
     title: Sortuj według
-    updated: Ostatnio zaktualizowane
+    updated: Ostatnio Zaktualizowane
   sourceUrl: Źródło
   technicalInformation: Informacje techniczne
   updateAt: Aktualizacja
@@ -2321,6 +2324,8 @@ shaderPack:
   noLocalPacksFound: Nie znaleziono lokalnych paczek shaderów pasujących do wyszukiwania.
   noPacksInstalled: Nie masz zainstalowanych żadnych paczek shaderów.
 shared:
+  collapse: Zwiń
+  expand: Rozwiń
   openFolder: Otwórz folder
   reset: Resetuj
   missing: brakujące
@@ -2377,7 +2382,7 @@ sortBy:
   timeDesc: Sortuj według czasu modyfikacji (malejąco)
   name: Sortuj według
 store:
-  popularity: Popularność / liczba obserwujących
+  popularity: Popularność / Obserwujący
   discover: Odkrywaj
   latestMinecraft: Najnowsza wersja Minecrafta
   name: Rynek paczek modów

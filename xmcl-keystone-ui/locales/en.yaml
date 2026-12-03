@@ -1387,6 +1387,9 @@ modrinth:
   gallery: Gallery
   gameVersions:
     name: Game Versions
+    snapshots: Snapshots
+    releases: Releases
+    oldVersions: Alphas / Betas (< 1.0)
   headers:
     status: Stats
     support: Supports
@@ -1414,12 +1417,12 @@ modrinth:
   projects: '{count} projects'
   serverSide: Server Side
   sort:
-    downloads: Download counts
-    follows: Follow count
-    newest: Recently created
+    downloads: Downloads
+    follows: Followers
+    newest: Recently Created
     relevance: Relevance
     title: Sort By
-    updated: Recently updated
+    updated: Recently Updated
   sourceUrl: Source
   technicalInformation: Technical Information
   updateAt: Updated
@@ -2390,6 +2393,8 @@ shaderPack:
     noMissing: No keys are missing. No copy was created.
   'off': 'Off'
 shared:
+  collapse: Collapse
+  expand: Expand
   openFolder: Open Folder
   reset: Reset
   missing: missing
@@ -2451,7 +2456,7 @@ store:
   emptyHint: Try adjusting your filters or search query.
   latestMinecraft: Latest Minecraft Version
   name: Modpack Market
-  popularity: Popularity / follows
+  popularity: Popularity / Followers
   searchHint: Search mods, modpacks, resource packs...
   searchResult: Search Result
   trending: Trending

@@ -1351,6 +1351,9 @@ modrinth:
   gallery: दीर्घिका
   gameVersions:
     name: क्रीडासंस्करणाणि
+    snapshots: पूर्वावलोकनानि
+    releases: प्रकाशितसंस्करणानि
+    oldVersions: अल्फा / बीटा संस्करणानि (१.० पूर्वम्)
   headers:
     status: आँकडा (Stats)
     support: समर्थनम्
@@ -2296,6 +2299,8 @@ shaderPack:
   showFile: कोशे एतं छायाकारसञ्चयं दर्शयतु
   'off': 'Off'
 shared:
+  collapse: संकोचयतु
+  expand: विस्तारयतु
   defaultOption: पूर्वनिर्धारितम्
   pressKeyCombination: कुञ्जीसंयोजनं नुदतु...
   add: योजयतु

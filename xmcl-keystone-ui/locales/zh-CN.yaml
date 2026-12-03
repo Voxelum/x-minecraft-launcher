@@ -1383,6 +1383,9 @@ modrinth:
   gallery: 图片展示
   gameVersions:
     name: 游戏版本
+    snapshots: 快照版
+    releases: 正式版
+    oldVersions: Alpha / Beta 版本（1.0 之前）
   headers:
     status: 状态
     support: 支持
@@ -2404,6 +2407,8 @@ shaderPack:
     noMissing: 目标语言没有缺失的键，未创建副本。
   'off': 'Off'
 shared:
+  collapse: 收起
+  expand: 展开
   defaultOption: 默认
   reset: 重置
   missing: 缺失

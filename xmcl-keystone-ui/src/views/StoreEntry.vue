@@ -1,5 +1,8 @@
 <template>
-  <div class="store-entry h-full w-full flex flex-col overflow-y-auto custom-scrollbar lg:(flex-row overflow-hidden)">
+  <div
+    ref="storeViewport"
+    class="store-entry h-full w-full flex flex-col overflow-y-auto custom-scrollbar lg:(flex-row overflow-hidden)"
+  >
     <v-progress-linear
       class="absolute left-0 top-0 z-20 m-0 p-0"
       :active="loading"
@@ -10,7 +13,8 @@
     <!--#region Sidebar Filters -->
     <aside
       id="store-filters"
-      class="store-sidebar w-auto lg:(w-88 h-full overflow-y-auto pb-20) flex-none border-b lg:(border-b-0 border-r) border-divider/40 px-4 pt-6 flex flex-col gap-6 custom-scrollbar"
+      ref="filterSidebar"
+      class="store-sidebar w-auto lg:(w-88 h-full overflow-y-auto pb-4) flex-none border-b lg:(border-b-0 border-r) border-divider/40 px-4 pt-6 flex flex-col gap-6 custom-scrollbar"
     >
       <div class="flex flex-col gap-4 flex-shrink-0">
         <!-- Sources -->
@@ -55,22 +59,63 @@
               density="compact"
               rounded="lg"
               hide-details
+              :menu-props="{ contentClass: 'v-select__content store-sort-menu', offset: 8 }"
               :placeholder="t('modrinth.sort.title')"
             />
           </div>
           <!-- Game Version -->
           <div class="filter-group">
-            <h3 class="filter-title">{{ t('modrinth.gameVersions.name') }}</h3>
+            <div class="game-version-heading mb-3 flex items-center justify-between">
+              <h3 class="filter-title">{{ t('modrinth.gameVersions.name') }}</h3>
+              <div class="flex items-center">
+                <v-btn
+                  v-shared-tooltip="() => t('modrinth.gameVersions.releases')"
+                  icon="check_circle"
+                  variant="text"
+                  size="small"
+                  :color="versionFilters.releases ? 'primary' : undefined"
+                  :aria-label="t('modrinth.gameVersions.releases')"
+                  :aria-pressed="versionFilters.releases"
+                  @click="versionFilters.releases = !versionFilters.releases"
+                />
+                <v-btn
+                  v-shared-tooltip="() => t('modrinth.gameVersions.oldVersions')"
+                  icon="history"
+                  variant="text"
+                  size="small"
+                  :color="versionFilters.old ? 'primary' : undefined"
+                  :aria-label="t('modrinth.gameVersions.oldVersions')"
+                  :aria-pressed="versionFilters.old"
+                  @click="versionFilters.old = !versionFilters.old"
+                />
+                <v-btn
+                  v-shared-tooltip="() => t('modrinth.gameVersions.snapshots')"
+                  icon="bug_report"
+                  variant="text"
+                  size="small"
+                  :color="versionFilters.snapshots ? 'primary' : undefined"
+                  :aria-label="t('modrinth.gameVersions.snapshots')"
+                  :aria-pressed="versionFilters.snapshots"
+                  @click="versionFilters.snapshots = !versionFilters.snapshots"
+                />
+              </div>
+            </div>
             <v-autocomplete
               v-model="gameVersion"
-              :items="gameVersions"
+              :items="visibleGameVersions"
               item-title="version"
               item-value="version"
               variant="solo"
               density="compact"
               rounded="lg"
-              clearable
+              :clearable="!!gameVersion"
               hide-details
+              eager
+              :menu-props="{
+                contentClass:
+                  'v-autocomplete__content store-version-menu visible-scroll spaced-menu-scroll',
+                offset: 8,
+              }"
               :placeholder="t('modrinth.gameVersions.name')"
             />
           </div>
@@ -98,8 +143,10 @@
         :items="modrinthCategoriesDisplay"
         :selected="_modrinthCategories"
         :selected-count="_modrinthCategories.length"
+        :auto-expand="expandModrinthCategories"
         @toggle="toggleModrinthCategory"
         @clear="_modrinthCategories = []"
+        @expansion-change="requestCategoryExpansion"
       />
       <!-- CurseForge Categories -->
       <FilterCard
@@ -107,8 +154,10 @@
         :items="curseforgeCategoriesDisplay"
         :selected="curseforgeCategory ? [curseforgeCategory.toString()] : []"
         :selected-count="curseforgeCategory ? 1 : 0"
+        :auto-expand="expandCurseforgeCategories"
         @toggle="toggleCurseforgeCategory"
         @clear="curseforgeCategory = undefined"
+        @expansion-change="requestCategoryExpansion"
       />
     </aside>
 
@@ -144,7 +193,11 @@
       </div>
 
       <!-- Main Content -->
-      <div id="store-content" class="p-6 lg:(flex-1 overflow-y-auto p-10) custom-scrollbar relative" ref="container">
+      <div
+        id="store-content"
+        class="p-6 lg:(flex-1 overflow-y-auto p-10) custom-scrollbar relative"
+        ref="container"
+      >
         <!-- Featured Carousel -->
         <div v-if="!keyword && selectedCount === 0" class="mb-12">
           <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
@@ -223,8 +276,13 @@
         <section class="min-h-screen" role="region" :aria-labelledby="discoverHeadingId">
           <div class="flex items-end justify-between mb-6 gap-2">
             <div>
-              <h2 :id="discoverHeadingId" class="text-2xl mb-3 font-bold text-gray-900 dark:text-white flex items-center gap-3">
-                <v-icon color="primary" size="large" aria-hidden="true">{{ hasFilters ? 'search' : 'explore' }}</v-icon>
+              <h2
+                :id="discoverHeadingId"
+                class="text-2xl mb-3 font-bold text-gray-900 dark:text-white flex items-center gap-3"
+              >
+                <v-icon color="primary" size="large" aria-hidden="true">{{
+                  hasFilters ? 'search' : 'explore'
+                }}</v-icon>
                 {{ hasFilters ? t('store.searchResult') : t('store.discover') }}
               </h2>
               <p class="text-gray-500 dark:text-gray-300 text-sm mt-1 whitespace-nowrap">
@@ -309,6 +367,7 @@ import ModrinthIcon from '@/components/ModrinthIcon.vue'
 import StoreExploreCardModern from '@/components/StoreExploreCardModern.vue'
 import StoreGallery from '@/components/StoreGallery.vue'
 import { kCurseforgeCategories, useCurseforgeCategoryI18n } from '@/composables/curseforge'
+import { fitCategoryExpansion } from '@/composables/fitCategoryExpansion'
 import { kModrinthTags } from '@/composables/modrinth'
 import { useQuery, useQueryNumber, useQueryStringArray } from '@/composables/query'
 import { useSortByItems } from '@/composables/sortBy'
@@ -320,9 +379,11 @@ import { useRecentMinecraftItems } from '@/composables/useRecentMinecraftItems'
 import { useSearchedItems } from '@/composables/useSearchedItems'
 import { useGamepadInnerNav } from '@/composables/gamepad'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
+import { filterMarketGameVersions } from '@/util/gameVersion'
 import { injection } from '@/util/inject'
 import { useTutorial } from '@/composables/tutorial'
-import { useFocus } from '@vueuse/core'
+import { useFocus, useResizeObserver } from '@vueuse/core'
 import { useId } from 'vue'
 
 const { push, replace } = useRouter()
@@ -346,7 +407,9 @@ const modLoaders = useQueryStringArray('modLoaders', ensureQuery)
 const sortQuery = useQuery('sort', ensureQuery)
 const sort = computed({
   get: () => normalizeMarketSort(sortQuery.value || (query.value ? 'relevance' : 'downloads')),
-  set: (value: string) => { sortQuery.value = value },
+  set: (value: string) => {
+    sortQuery.value = value
+  },
 })
 const page = useQueryNumber('page', 1)
 const omitSources = useQueryStringArray('omitSources', ensureQuery)
@@ -380,9 +443,8 @@ const { items, isSearching, pageCount, sources } = useSearchedItems({
 useGamepadInnerNav({
   handler: (dir) => {
     if (pageCount.value <= 1) return
-    page.value = dir === 'next'
-      ? Math.min(page.value + 1, pageCount.value)
-      : Math.max(page.value - 1, 1)
+    page.value =
+      dir === 'next' ? Math.min(page.value + 1, pageCount.value) : Math.max(page.value - 1, 1)
     // scroll to top of discoverHeadingId
     const element = document.getElementById(discoverHeadingId)
     if (element) {
@@ -414,10 +476,12 @@ const refreshRecentMinecraft = () => {
 
 // Search Logic
 const sortByItems = useSortByItems()
-const sortBy = computed(() => sortByItems.value.map(item => ({
-  ...item,
-  text: item.value === 'follows' ? t('store.popularity') : item.text,
-})))
+const sortBy = computed(() =>
+  sortByItems.value.map((item) => ({
+    ...item,
+    text: item.value === 'follows' ? t('store.popularity') : item.text,
+  })),
+)
 
 const loading = computed(() => isSearching.value)
 
@@ -429,6 +493,10 @@ const {
   modLoaders: modrinthModloaders,
   gameVersions,
 } = injection(kModrinthTags)
+const versionFilters = reactive({ releases: true, old: false, snapshots: false })
+const visibleGameVersions = computed(() =>
+  filterMarketGameVersions(gameVersions.value, versionFilters),
+)
 const { categories: curseforgeCategories } = injection(kCurseforgeCategories)
 const catModLoaders = computed(() =>
   modrinthModloaders.value.filter((v) => v.supported_project_types.includes('modpack')),
@@ -482,6 +550,46 @@ const curseforgeCategoriesDisplay = computed(() => {
     }),
   )
 })
+
+const storeViewport = ref<HTMLElement>()
+const filterSidebar = ref<HTMLElement>()
+const expandModrinthCategories = ref(false)
+const expandCurseforgeCategories = ref(false)
+let expansionRevision = 0
+let calculatingExpansion = false
+
+function requestCategoryExpansion() {
+  expansionRevision++
+  if (!calculatingExpansion) void updateCategoryExpansion()
+}
+
+async function updateCategoryExpansion() {
+  calculatingExpansion = true
+  let revision: number
+  do {
+    revision = expansionRevision
+    expandModrinthCategories.value = false
+    expandCurseforgeCategories.value = false
+    await nextTick()
+    const sidebar = filterSidebar.value
+    const viewport = storeViewport.value
+    if (!sidebar || !viewport || !sidebar.clientHeight || !viewport.clientHeight) continue
+
+    await fitCategoryExpansion([expandModrinthCategories, expandCurseforgeCategories], () =>
+      getComputedStyle(sidebar).overflowY === 'auto'
+        ? sidebar.scrollHeight <= sidebar.clientHeight
+        : sidebar.getBoundingClientRect().bottom + viewport.scrollTop <=
+          viewport.getBoundingClientRect().bottom,
+    )
+  } while (revision !== expansionRevision)
+  calculatingExpansion = false
+}
+
+watch([modrinthCategoriesDisplay, curseforgeCategoriesDisplay], requestCategoryExpansion, {
+  immediate: true,
+  flush: 'post',
+})
+useResizeObserver(storeViewport, requestCategoryExpansion)
 
 function toggleModrinthCategory(id: string) {
   if (_modrinthCategories.value.includes(id)) {
@@ -617,6 +725,14 @@ useTutorial(
   user-select: none;
 }
 
+:global(.store-version-menu > .v-sheet > .v-list) {
+  padding: 0 4px 0 0 !important;
+}
+
+:global(.store-sort-menu .v-list-item + .v-list-item) {
+  margin-top: 4px;
+}
+
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
@@ -667,6 +783,10 @@ useTutorial(
 
 .filter-title {
   @apply font-bold mb-3 text-xs uppercase text-gray-700 dark:text-gray-200 tracking-wider ml-1;
+}
+
+.game-version-heading .filter-title {
+  margin-block: 0;
 }
 
 .filter-group {

@@ -1246,6 +1246,9 @@ modrinth:
   gallery: 갤러리
   gameVersions:
     name: 게임 버전
+    snapshots: 스냅샷
+    releases: 정식 버전
+    oldVersions: 알파 / 베타 버전 (1.0 이전)
   headers:
     status: 통계
     support: 지원
@@ -2132,6 +2135,8 @@ shaderPack:
   noPacksInstalled: 설치된 셰이더 팩이 없습니다.
   'off': 'Off'
 shared:
+  collapse: 접기
+  expand: 펼치기
   defaultOption: 기본값
   pressKeyCombination: 키 조합을 누르세요...
   add: 추가

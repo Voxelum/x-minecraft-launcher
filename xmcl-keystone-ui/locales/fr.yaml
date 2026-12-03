@@ -1351,6 +1351,9 @@ modrinth:
   gallery: Galerie
   gameVersions:
     name: Versions du jeu
+    snapshots: Snapshots
+    releases: Versions stables
+    oldVersions: Versions alpha / bêta (avant 1.0)
   headers:
     status: Statistiques
     support: Support
@@ -2312,6 +2315,8 @@ shaderPack:
   searchHint: Rechercher des packs de shaders sur Modrinth et CurseForge
   selectSearchHint: Rechercher et sélectionner un pack de shaders
 shared:
+  collapse: Réduire
+  expand: Développer
   defaultOption: Par défaut
   close: Fermer
   pressKeyCombination: Appuyez sur une combinaison de touches...

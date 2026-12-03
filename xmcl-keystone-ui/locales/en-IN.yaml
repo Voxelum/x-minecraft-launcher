@@ -1352,6 +1352,9 @@ modrinth:
   gallery: Gallery
   gameVersions:
     name: Game Versions
+    snapshots: Snapshots
+    releases: Releases
+    oldVersions: Alphas / Betas (< 1.0)
   headers:
     status: Stats
     support: Supports
@@ -1378,12 +1381,12 @@ modrinth:
   projects: '{count} projects'
   serverSide: Server Side
   sort:
-    downloads: Download counts
-    follows: Follow count
-    newest: Recently created
+    downloads: Downloads
+    follows: Followers
+    newest: Recently Created
     relevance: Relevance
     title: Sort By
-    updated: Recently updated
+    updated: Recently Updated
   sourceUrl: Source
   technicalInformation: Technical Information
   updateAt: Updated
@@ -2298,6 +2301,8 @@ shaderPack:
   showFile: Show this shader pack in folder
   'off': 'Off'
 shared:
+  collapse: Collapse
+  expand: Expand
   showInFolder: Show in Folder
   defaultOption: Default
   pressKeyCombination: Press key combination...
@@ -2354,7 +2359,7 @@ sortBy:
   timeAsc: Sort by modification time (ascending)
   timeDesc: Sort by modification time (descending)
 store:
-  popularity: Popularity / follows
+  popularity: Popularity / Followers
   discover: Discover
   empty: No Modpacks Found
   emptyHint: Try adjusting your filters or search query.

@@ -1351,6 +1351,9 @@ modrinth:
   gallery: গ্যালারি
   gameVersions:
     name: গেম সংস্করণ
+    snapshots: স্ন্যাপশট
+    releases: প্রকাশিত সংস্করণ
+    oldVersions: আলফা / বিটা সংস্করণ (১.০-এর আগে)
   headers:
     status: পরিসংখ্যান
     support: সমর্থন করে
@@ -2298,6 +2301,8 @@ shaderPack:
   showFile: ফোল্ডারে এই শেডার প্যাকটি দেখান
   'off': 'Off'
 shared:
+  collapse: সংকুচিত করুন
+  expand: প্রসারিত করুন
   defaultOption: ডিফল্ট
   pressKeyCombination: কী সমন্বয় চাপুন...
   add: যোগ করুন

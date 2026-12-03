@@ -1295,6 +1295,9 @@ modrinth:
   gallery: Galéria
   gameVersions:
     name: Játék verziók
+    snapshots: Pillanatképek
+    releases: Kiadások
+    oldVersions: Alfa- / bétaverziók (1.0 előtt)
   headers:
     status: Statisztika
     support: Támogatás
@@ -2011,6 +2014,7 @@ setting:
     appBarColor: Alkalmazás sáv
     backgroundColor: Háttér színe
     cardColor: Lap színe
+    dialogColor: Párbeszédablak színe
     description: A téma színeinek módosítása
     errorColor: Hiba színe
     name: Téma színe és elmosódása
@@ -2245,6 +2249,8 @@ shaderPack:
   noLocalPacksFound: Nem található a keresésnek megfelelő helyi shader csomag.
   noPacksInstalled: Nincsenek telepített shader csomagjaid.
 shared:
+  collapse: Összecsukás
+  expand: Kibontás
   showInFolder: Megjelenítés a mappában
   defaultOption: Alapértelmezett
   close: Bezárás
