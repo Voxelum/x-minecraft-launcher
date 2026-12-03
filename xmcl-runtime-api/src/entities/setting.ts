@@ -37,9 +37,6 @@ export class Settings implements SettingSchema {
   quickActionShortcut = ''
   agentControlEnabled = true
   agentControlPort = 0
-  agentControlAllowNewInstances = true
-  agentControlWritableRoots: Array<'config' | 'kubejs' | 'defaultconfigs' | 'scripts'> = ['config', 'kubejs', 'defaultconfigs', 'scripts']
-  agentControlInstanceIds: string[] = []
 
   locale = ''
 
@@ -139,9 +136,6 @@ export class Settings implements SettingSchema {
     this.quickActionShortcut = config.quickActionShortcut ?? ''
     this.agentControlEnabled = config.agentControlEnabled
     this.agentControlPort = config.agentControlPort
-    this.agentControlAllowNewInstances = config.agentControlAllowNewInstances
-    this.agentControlWritableRoots = config.agentControlWritableRoots
-    this.agentControlInstanceIds = config.agentControlInstanceIds
   }
 
   developerModeSet(developerMode: boolean) {
@@ -159,18 +153,6 @@ export class Settings implements SettingSchema {
   agentControlPortSet(port: number) {
     const value = Number(port)
     if (Number.isInteger(value) && value >= 0 && value <= 65535) this.agentControlPort = value
-  }
-
-  agentControlAllowNewInstancesSet(allowed: boolean) {
-    this.agentControlAllowNewInstances = allowed
-  }
-
-  agentControlWritableRootsSet(roots: Array<'config' | 'kubejs' | 'defaultconfigs' | 'scripts'>) {
-    if (roots.length > 0) this.agentControlWritableRoots = roots
-  }
-
-  agentControlInstanceIdsSet(instanceIds: string[]) {
-    this.agentControlInstanceIds = instanceIds
   }
 
   discordPresenceSet(presence: boolean) {

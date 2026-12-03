@@ -2103,7 +2103,7 @@ setting:
   aiAgentApiKeyNotNeededHint: NO API KEY NEEDED 4 DIS MODEL OR ENDPOINT.
   aiAgentCustom: CUSTOM PROVIDER
   agentControl: AGENT CONTROL
-  agentControlDescription: LOOPBAK MCP SERVUR FUR A PAIRED AGENT. IT NO LOGIN AN NO REED ACCOUNT TOKENZ.
+  agentControlDescription: LOOPBAK MCP SERVUR ON DIS COMPUTER. IT NO LOGIN AN NO REED ACCOUNT TOKENZ. A LOKAL CLIENT CAN USE TEH LAUNCHER INSTANCEZ AN EDIT FILEZ INSIDE DEM.
   agentControlEnabled: TURN ON AGENT CONTROL
   agentControlEnabledDescription: LISTEN ON 127.0.0.1 WHILE TEH LAUNCHER IZ RUNNIN. TURNIN DIS OFF STOPZ TEH SERVUR.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED OVERRIDES DIS SWITCH.
@@ -2112,18 +2112,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT IZ USIN PORT {port}.
   agentControlEndpoint: ENDPOINT
   agentControlEndpointOff: NOT LISTENIN
-  agentControlPairing: PAIRIN
-  agentControlPairingWaiting: A ONE-TIME CODE IZ WAITIN AT {path}. IT IZ NOT SHOWN HERE.
-  agentControlPairingIdle: "NO UNUSED PAIRIN CODE IZ WAITIN. SESSION: {session}. A NU CODE IZ RITTEN TO {path} AFTER REVOKE."
-  agentControlRevoke: REVOKE SESSION
-  agentControlAllowNewInstances: ALLOW NU INSTANCEZ
-  agentControlAllowNewInstancesDescription: A PAIRED AGENT MAY MAEK INSTANCEZ AN ADD DEM TO DIS GRANT.
-  agentControlRoots: RITEABLE ROOTZ
-  agentControlRootsDescription: TEH AGENT CAN EDIT ONLY DEEZ FOLDERZ. mods AN instance.json STAY OUTSIDE TEH GRANT.
-  agentControlInstances: INSTANCE GRANT
-  agentControlInstancesDescription: EMPTY MEANZ EVRY INSTANCE DAT EXISTZ WHEN A NU PAIRIN CODE IZ ISSUED.
-  agentControlInstancesPlaceholder: ONE INSTANCE PATH PER LINE
-  agentControlInstancesCurrent: "CURRENT PAIRED INSTANCEZ: {ids}"
   aiAgentEndpoint: API ENDPOINT
   aiAgentModel: MODEL NAEM
   customCss:

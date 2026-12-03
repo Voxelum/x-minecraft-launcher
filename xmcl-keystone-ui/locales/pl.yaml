@@ -2245,7 +2245,7 @@ setting:
   aiAgentApiKeyNotNeededHint: Ten model lub endpoint nie wymaga klucza API.
   aiAgentCustom: Własny dostawca
   agentControl: Sterowanie agentem
-  agentControlDescription: Serwer MCP na interfejsie loopback dla sparowanego agenta. Nie loguje się i nie odczytuje tokenów konta.
+  agentControlDescription: Serwer MCP na interfejsie loopback na tym komputerze. Nie loguje się i nie odczytuje tokenów konta. Lokalny klient może używać instancji launchera i edytować pliki w nich.
   agentControlEnabled: Włącz sterowanie agentem
   agentControlEnabledDescription: Nasłuchuje na 127.0.0.1, gdy launcher działa. Wyłączenie zatrzymuje serwer.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED zastępuje ten przełącznik.
@@ -2254,18 +2254,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT używa portu {port}.
   agentControlEndpoint: Punkt końcowy
   agentControlEndpointOff: Nie nasłuchuje
-  agentControlPairing: Parowanie
-  agentControlPairingWaiting: Jednorazowy kod czeka w {path}. Nie jest tu pokazywany.
-  agentControlPairingIdle: "Brak niewykorzystanego kodu parowania. Sesja: {session}. Po cofnięciu nowy kod jest zapisywany w {path}."
-  agentControlRevoke: Cofnij sesję
-  agentControlAllowNewInstances: Zezwalaj na nowe instancje
-  agentControlAllowNewInstancesDescription: Sparowany agent może tworzyć instancje i dodawać je do tego uprawnienia.
-  agentControlRoots: Zapisywalne katalogi
-  agentControlRootsDescription: Agent może edytować tylko te katalogi. mods i instance.json są poza uprawnieniem.
-  agentControlInstances: Uprawnienie do instancji
-  agentControlInstancesDescription: Puste oznacza każdą instancję istniejącą w chwili wydania nowego kodu parowania.
-  agentControlInstancesPlaceholder: Jedna ścieżka instancji na wiersz
-  agentControlInstancesCurrent: "Aktualnie sparowane instancje: {ids}"
   aiAgentEndpoint: Adres endpointu API
   aiAgentModel: Nazwa modelu
   devModeLabel: Tryb programisty

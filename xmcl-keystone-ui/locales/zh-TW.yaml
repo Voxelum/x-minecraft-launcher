@@ -2030,7 +2030,7 @@ agent:
 setting:
   aboutLauncherNotice: 非官方 MINECRAFT 產品。未經 MOJANG 或 MICROSOFT 核准，亦無關聯。
   agentControl: 代理控制
-  agentControlDescription: 供已配對代理使用的本機回環 MCP 服務。不會登入，也不會讀取帳號權杖。
+  agentControlDescription: 本機回環 MCP 服務。不會登入，也不會讀取帳號權杖。本機用戶端可以使用啟動器裡的實例，並編輯實例目錄中的檔案。
   agentControlEnabled: 啟用代理控制
   agentControlEnabledDescription: 啟動器執行時在 127.0.0.1 上接聽。關閉後伺服器會停止。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 會覆寫這個開關。
@@ -2039,18 +2039,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用連接埠 {port}。
   agentControlEndpoint: 端點
   agentControlEndpointOff: 未在接聽
-  agentControlPairing: 配對
-  agentControlPairingWaiting: 一次性配對碼在 {path}，此處不顯示。
-  agentControlPairingIdle: 沒有未使用的配對碼。工作階段：{session}。撤銷後會把新配對碼寫到 {path}。
-  agentControlRevoke: 撤銷工作階段
-  agentControlAllowNewInstances: 允許新建實例
-  agentControlAllowNewInstancesDescription: 已配對的代理可以建立實例，並加入這次授權。
-  agentControlRoots: 可寫目錄
-  agentControlRootsDescription: 代理只能編輯這些目錄。mods 和 instance.json 不在授權範圍內。
-  agentControlInstances: 實例授權
-  agentControlInstancesDescription: 留空表示發放新配對碼時包含當時已有的全部實例。
-  agentControlInstancesPlaceholder: 每行一個實例路徑
-  agentControlInstancesCurrent: 目前已配對的實例：{ids}
   aiAgentApiKeyDescription: 配置 OpenAI 相容供應商，例如 OpenAI 或 Claude 閘道。API 金鑰僅儲存在本機裝置。
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 供應商 API 金鑰
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions

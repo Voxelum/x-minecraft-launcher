@@ -2101,7 +2101,7 @@ setting:
   aiAgentApiKeyNotNeededHint: Voor dit model of dit eindpunt is geen API-sleutel vereist.
   aiAgentCustom: Aangepaste provider
   agentControl: Agentbeheer
-  agentControlDescription: Loopback-MCP-server voor een gekoppelde agent. Deze logt niet in en leest geen accounttokens.
+  agentControlDescription: Loopback-MCP-server op deze computer. Deze logt niet in en leest geen accounttokens. Een lokale client kan de instances van de launcher gebruiken en bestanden daarin bewerken.
   agentControlEnabled: Agentbeheer inschakelen
   agentControlEnabledDescription: Luistert op 127.0.0.1 zolang de launcher draait. Uitzetten stopt de server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overschrijft deze schakelaar.
@@ -2110,18 +2110,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT gebruikt poort {port}.
   agentControlEndpoint: Eindpunt
   agentControlEndpointOff: Luistert niet
-  agentControlPairing: Koppelen
-  agentControlPairingWaiting: Een eenmalige code staat klaar op {path}. Die wordt hier niet getoond.
-  agentControlPairingIdle: "Geen ongebruikte koppelcode. Sessie: {session}. Na intrekken wordt een nieuwe code naar {path} geschreven."
-  agentControlRevoke: Sessie intrekken
-  agentControlAllowNewInstances: Nieuwe instances toestaan
-  agentControlAllowNewInstancesDescription: Een gekoppelde agent mag instances maken en aan deze toekenning toevoegen.
-  agentControlRoots: Schrijfbare mappen
-  agentControlRootsDescription: De agent mag alleen deze mappen bewerken. mods en instance.json vallen buiten de toekenning.
-  agentControlInstances: Instancetoekenning
-  agentControlInstancesDescription: Leeg betekent elke instance die bestaat wanneer een nieuwe koppelcode wordt uitgegeven.
-  agentControlInstancesPlaceholder: Eén instancepad per regel
-  agentControlInstancesCurrent: "Huidige gekoppelde instances: {ids}"
   aiAgentEndpoint: API-eindpunt
   aiAgentModel: Modelnaam
   customCss:

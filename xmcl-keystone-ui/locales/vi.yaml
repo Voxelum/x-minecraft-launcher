@@ -2232,7 +2232,7 @@ setting:
   aiAgentBuiltin: Tích hợp sẵn
   aiAgentCustom: Tùy chỉnh
   agentControl: Điều khiển tác nhân
-  agentControlDescription: Máy chủ MCP loopback cho tác nhân đã ghép cặp. Nó không đăng nhập và không đọc token tài khoản.
+  agentControlDescription: Máy chủ MCP loopback trên máy này. Nó không đăng nhập và không đọc token tài khoản. Máy khách cục bộ có thể dùng các phiên bản của trình khởi chạy và sửa tệp bên trong chúng.
   agentControlEnabled: Bật điều khiển tác nhân
   agentControlEnabledDescription: Lắng nghe trên 127.0.0.1 khi trình khởi chạy đang chạy. Tắt sẽ dừng máy chủ.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED ghi đè công tắc này.
@@ -2241,18 +2241,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT đang dùng cổng {port}.
   agentControlEndpoint: Điểm cuối
   agentControlEndpointOff: Không lắng nghe
-  agentControlPairing: Ghép cặp
-  agentControlPairingWaiting: Mã dùng một lần đang chờ tại {path}. Mã không hiện ở đây.
-  agentControlPairingIdle: "Không có mã ghép cặp chưa dùng. Phiên: {session}. Sau khi thu hồi, mã mới được ghi vào {path}."
-  agentControlRevoke: Thu hồi phiên
-  agentControlAllowNewInstances: Cho phép phiên bản mới
-  agentControlAllowNewInstancesDescription: Tác nhân đã ghép cặp có thể tạo phiên bản và thêm chúng vào quyền này.
-  agentControlRoots: Thư mục có thể ghi
-  agentControlRootsDescription: Tác nhân chỉ sửa được các thư mục này. mods và instance.json nằm ngoài quyền.
-  agentControlInstances: Quyền phiên bản
-  agentControlInstancesDescription: Để trống nghĩa là mọi phiên bản đang có khi phát hành mã ghép cặp mới.
-  agentControlInstancesPlaceholder: Một đường dẫn phiên bản mỗi dòng
-  agentControlInstancesCurrent: "Các phiên bản đang ghép cặp: {ids}"
   appImageUpdateMode: Quyền quản lý cập nhật AppImage
   appImageExternalMode: Trình quản lý bên ngoài / thay thế thủ công (mặc định)
   appImageSelfMode: XMCL tự quản lý (tôi sở hữu AppImage này)

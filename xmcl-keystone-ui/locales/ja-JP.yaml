@@ -2216,7 +2216,7 @@ setting:
   aiAgentBuiltin: 内蔵
   aiAgentCustom: カスタム
   agentControl: エージェント制御
-  agentControlDescription: ペアリング済みエージェント向けのループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。
+  agentControlDescription: このコンピュータ上のループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。ローカルのクライアントはランチャーのインスタンスを使い、その中のファイルを編集できます。
   agentControlEnabled: エージェント制御を有効にする
   agentControlEnabledDescription: ランチャーの実行中は 127.0.0.1 で待ち受けます。オフにするとサーバーは停止します。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED がこのスイッチを上書きします。
@@ -2225,18 +2225,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT がポート {port} を使用しています。
   agentControlEndpoint: エンドポイント
   agentControlEndpointOff: 待ち受けていません
-  agentControlPairing: ペアリング
-  agentControlPairingWaiting: ワンタイムコードが {path} にあります。ここには表示しません。
-  agentControlPairingIdle: "未使用のペアリングコードはありません。セッション: {session}。取り消し後、新しいコードが {path} に書き込まれます。"
-  agentControlRevoke: セッションを取り消す
-  agentControlAllowNewInstances: 新しいインスタンスを許可
-  agentControlAllowNewInstancesDescription: ペアリング済みのエージェントはインスタンスを作成し、この許可に追加できます。
-  agentControlRoots: 書き込み可能なフォルダ
-  agentControlRootsDescription: エージェントが編集できるのはこれらのフォルダだけです。mods と instance.json は許可の対象外です。
-  agentControlInstances: インスタンスの許可
-  agentControlInstancesDescription: 空の場合、新しいペアリングコードを発行する時点のすべてのインスタンスを含めます。
-  agentControlInstancesPlaceholder: 1 行に 1 つのインスタンスパス
-  agentControlInstancesCurrent: "現在ペアリング済みのインスタンス: {ids}"
   appImageUpdateMode: AppImage 更新管理方式
   appImageExternalMode: 外部マネージャー / 手動置換（デフォルト）
   appImageSelfMode: XMCL セルフマネージド（自身で AppImage を管理）

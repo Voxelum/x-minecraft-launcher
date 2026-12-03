@@ -26,7 +26,7 @@ import { kSettings } from '~/settings'
 
 /**
  * Starts the loopback MCP endpoint after the launcher engine is ready.
- * Pairing material is a one-time code and a token hash, never an account token.
+ * The socket is the only access check. Tool calls do not log in or return account tokens.
  */
 export const pluginAgentControl: LauncherAppPlugin = (app) => {
   let close: (() => Promise<void>) | undefined

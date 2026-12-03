@@ -2232,7 +2232,7 @@ setting:
   aiAgentBuiltin: Built-in
   aiAgentCustom: Custom
   agentControl: Agent control
-  agentControlDescription: Loopback MCP server for a paired agent. It does not log in or read account tokens.
+  agentControlDescription: Loopback MCP server on this computer. It does not log in or read account tokens. A local client can use the launcher instances and edit files inside them.
   agentControlEnabled: Enable agent control
   agentControlEnabledDescription: Listen on 127.0.0.1 while the launcher is running. Turning this off stops the server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overrides this switch.
@@ -2241,18 +2241,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT is using port {port}.
   agentControlEndpoint: Endpoint
   agentControlEndpointOff: Not listening
-  agentControlPairing: Pairing
-  agentControlPairingWaiting: A one-time code is waiting at {path}. It is not shown here.
-  agentControlPairingIdle: "No unused pairing code is waiting. Session: {session}. A new code is written to {path} after revoke."
-  agentControlRevoke: Revoke session
-  agentControlAllowNewInstances: Allow new instances
-  agentControlAllowNewInstancesDescription: A paired agent may create instances and have them added to this grant.
-  agentControlRoots: Writable roots
-  agentControlRootsDescription: The agent can edit only these directories. mods and instance.json stay outside the grant.
-  agentControlInstances: Instance grant
-  agentControlInstancesDescription: Empty means every instance that exists when a new pairing code is issued.
-  agentControlInstancesPlaceholder: One instance path per line
-  agentControlInstancesCurrent: "Current paired instances: {ids}"
   appImageUpdateMode: AppImage update ownership
   appImageExternalMode: External manager / manual replacement (default)
   appImageSelfMode: XMCL self-managed (I own this AppImage)

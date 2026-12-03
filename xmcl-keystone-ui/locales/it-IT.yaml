@@ -2150,7 +2150,7 @@ setting:
   aiAgentBuiltin: Integrato
   aiAgentCustom: Personalizzato
   agentControl: Controllo agente
-  agentControlDescription: Server MCP in loopback per un agente associato. Non esegue l’accesso e non legge i token degli account.
+  agentControlDescription: Server MCP in loopback su questo computer. Non esegue l’accesso e non legge i token degli account. Un client locale può usare le istanze del launcher e modificare i file al loro interno.
   agentControlEnabled: Attiva il controllo agente
   agentControlEnabledDescription: Resta in ascolto su 127.0.0.1 mentre il launcher è in esecuzione. Disattivarlo ferma il server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED sostituisce questo interruttore.
@@ -2159,18 +2159,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT sta usando la porta {port}.
   agentControlEndpoint: Endpoint
   agentControlEndpointOff: Non in ascolto
-  agentControlPairing: Associazione
-  agentControlPairingWaiting: Un codice monouso è in attesa in {path}. Non viene mostrato qui.
-  agentControlPairingIdle: "Nessun codice di associazione inutilizzato. Sessione: {session}. Dopo la revoca un nuovo codice viene scritto in {path}."
-  agentControlRevoke: Revoca sessione
-  agentControlAllowNewInstances: Consenti nuove istanze
-  agentControlAllowNewInstancesDescription: Un agente associato può creare istanze e aggiungerle a questa concessione.
-  agentControlRoots: Cartelle scrivibili
-  agentControlRootsDescription: L’agente può modificare solo queste cartelle. mods e instance.json restano fuori dalla concessione.
-  agentControlInstances: Concessione istanze
-  agentControlInstancesDescription: Vuoto significa ogni istanza esistente quando viene emesso un nuovo codice di associazione.
-  agentControlInstancesPlaceholder: Un percorso di istanza per riga
-  agentControlInstancesCurrent: "Istanze associate attuali: {ids}"
   useDesktopBackground: Usa lo sfondo corrente del desktop
   aiAgentApiKey: Chiave API dell'Agente IA
   aiAgentEndpoint: Endpoint dell'Agente IA

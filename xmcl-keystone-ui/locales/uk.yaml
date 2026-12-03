@@ -2120,7 +2120,7 @@ setting:
   aiAgentApiKeyNotNeededHint: При активній підписці XMCL запити обробляються автоматично через захищений шлюз.
   aiAgentCustom: Власний постачальник ШІ
   agentControl: Керування агентом
-  agentControlDescription: Локальний MCP-сервер для спарованого агента. Він не входить в обліковий запис і не читає токени.
+  agentControlDescription: Локальний MCP-сервер на цьому комп’ютері. Він не входить в обліковий запис і не читає токени. Локальний клієнт може використовувати екземпляри лаунчера та редагувати файли в них.
   agentControlEnabled: Увімкнути керування агентом
   agentControlEnabledDescription: Слухає 127.0.0.1, поки лаунчер працює. Вимкнення зупиняє сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED замінює цей перемикач.
@@ -2129,18 +2129,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT використовує порт {port}.
   agentControlEndpoint: Кінцева точка
   agentControlEndpointOff: Не слухає
-  agentControlPairing: Спаровування
-  agentControlPairingWaiting: Одноразовий код очікує в {path}. Тут він не показується.
-  agentControlPairingIdle: "Немає невикористаного коду спаровування. Сеанс: {session}. Після відкликання новий код записується в {path}."
-  agentControlRevoke: Відкликати сеанс
-  agentControlAllowNewInstances: Дозволити нові екземпляри
-  agentControlAllowNewInstancesDescription: Спарований агент може створювати екземпляри й додавати їх до цього дозволу.
-  agentControlRoots: Записувані теки
-  agentControlRootsDescription: Агент може редагувати лише ці теки. mods та instance.json поза дозволом.
-  agentControlInstances: Дозвіл на екземпляри
-  agentControlInstancesDescription: Порожнє значення означає кожен екземпляр, який існує на момент видачі нового коду спаровування.
-  agentControlInstancesPlaceholder: Один шлях екземпляра на рядок
-  agentControlInstancesCurrent: "Поточні спаровані екземпляри: {ids}"
   multiplayerTransport: Транспорт для Together
   multiplayerTransportDescription: Виберіть реалізацію WebRTC для зв'язку в Together. Зміна транспорту відключить активні з'єднання.
   aboutBmclDescription: BMCL API надає швидкі та надійні дзеркала завантажень

@@ -2127,7 +2127,7 @@ setting:
   aiAgentBuiltin: Кірістірілген
   aiAgentCustom: Жеке
   agentControl: Агентті басқару
-  agentControlDescription: Жұптастырылған агентке арналған жергілікті MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды.
+  agentControlDescription: Осы компьютердегі жергілікті MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды. Жергілікті клиент лаунчер инстанстарын пайдаланып, ішіндегі файлдарды өңдей алады.
   agentControlEnabled: Агентті басқаруды қосу
   agentControlEnabledDescription: Лаунчер жұмыс істеп тұрғанда 127.0.0.1 мекенжайын тыңдайды. Өшіру серверді тоқтатады.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED осы ауыстырғышты алмастырады.
@@ -2136,18 +2136,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} портын қолданады.
   agentControlEndpoint: Соңғы нүкте
   agentControlEndpointOff: Тыңдамайды
-  agentControlPairing: Жұптастыру
-  agentControlPairingWaiting: Бір реттік код {path} жолында күтуде. Ол мұнда көрсетілмейді.
-  agentControlPairingIdle: "Пайдаланылмаған жұптастыру коды жоқ. Сеанс: {session}. Бас тартқаннан кейін жаңа код {path} жолына жазылады."
-  agentControlRevoke: Сеанстан бас тарту
-  agentControlAllowNewInstances: Жаңа инстанстарға рұқсат
-  agentControlAllowNewInstancesDescription: Жұптастырылған агент инстанс жасап, оларды осы рұқсатқа қоса алады.
-  agentControlRoots: Жазылатын қалталар
-  agentControlRootsDescription: Агент тек осы қалталарды өңдей алады. mods және instance.json рұқсаттан тыс.
-  agentControlInstances: Инстанс рұқсаты
-  agentControlInstancesDescription: Бос болса, жаңа жұптастыру коды берілген кезде бар барлық инстанс кіреді.
-  agentControlInstancesPlaceholder: Әр қатарда бір инстанс жолы
-  agentControlInstancesCurrent: "Ағымдағы жұптастырылған инстанстар: {ids}"
   appImageUpdateMode: AppImage жаңартуларын басқару
   appImageExternalMode: Сыртқы менеджер / қолмен ауыстыру (әдепкі)
   appImageSelfMode: XMCL өзіндік басқаруы (осы AppImage-ді өзім басқарамын)

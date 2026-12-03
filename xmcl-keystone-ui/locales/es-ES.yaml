@@ -2183,7 +2183,7 @@ setting:
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
   agentControl: Control del agente
-  agentControlDescription: Servidor MCP de loopback para un agente emparejado. No inicia sesión ni lee tokens de cuenta.
+  agentControlDescription: Servidor MCP de loopback en este equipo. No inicia sesión ni lee tokens de cuenta. Un cliente local puede usar las instancias del lanzador y editar archivos dentro de ellas.
   agentControlEnabled: Activar el control del agente
   agentControlEnabledDescription: Escucha en 127.0.0.1 mientras el lanzador está en ejecución. Desactivarlo detiene el servidor.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED anula este interruptor.
@@ -2192,18 +2192,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT está usando el puerto {port}.
   agentControlEndpoint: Punto de conexión
   agentControlEndpointOff: Sin escucha
-  agentControlPairing: Emparejamiento
-  agentControlPairingWaiting: Hay un código de un solo uso en {path}. No se muestra aquí.
-  agentControlPairingIdle: "No hay ningún código de emparejamiento sin usar. Sesión: {session}. Tras revocar se escribe un código nuevo en {path}."
-  agentControlRevoke: Revocar sesión
-  agentControlAllowNewInstances: Permitir instancias nuevas
-  agentControlAllowNewInstancesDescription: Un agente emparejado puede crear instancias y añadirlas a esta concesión.
-  agentControlRoots: Carpetas escribibles
-  agentControlRootsDescription: El agente solo puede editar estos directorios. mods e instance.json quedan fuera de la concesión.
-  agentControlInstances: Concesión de instancias
-  agentControlInstancesDescription: Vacío significa todas las instancias que existan al emitir un nuevo código de emparejamiento.
-  agentControlInstancesPlaceholder: Una ruta de instancia por línea
-  agentControlInstancesCurrent: "Instancias emparejadas actuales: {ids}"
   useDesktopBackground: Usar el fondo de pantalla actual del escritorio
   appImageUpdateMode: Gestión de actualizaciones de AppImage
   appImageExternalMode: Gestor externo / reemplazo manual (predeterminado)

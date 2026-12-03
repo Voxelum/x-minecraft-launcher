@@ -10,9 +10,8 @@ export async function serveAgentControlStdio(
   host: AgentControlHost,
   input: NodeJS.ReadableStream,
   output: NodeJS.WritableStream,
-  token?: string,
 ) {
-  const server = createAgentMcpServer(host, token)
+  const server = createAgentMcpServer(host)
   const transport = new StdioServerTransport(input as never, output as never)
   await server.connect(transport)
   return () => transport.close()

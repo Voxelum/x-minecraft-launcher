@@ -14,17 +14,11 @@ export class AgentControlService extends AbstractService implements IAgentContro
   private async context() {
     const settings = await this.app.registry.get(kSettings)
     const handle = await this.app.registry.get(kAgentControl) as AgentControlHandle
-    return { settings, handle, config: resolveAgentControlConfig(settings) }
+    return { handle, config: resolveAgentControlConfig(settings) }
   }
 
   async getStatus() {
     const { handle, config } = await this.context()
-    return handle.getStatus(config)
-  }
-
-  async revokeSession() {
-    const { handle, config } = await this.context()
-    await handle.revokeSession(config)
     return handle.getStatus(config)
   }
 }

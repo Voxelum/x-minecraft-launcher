@@ -2230,7 +2230,7 @@ setting:
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
   agentControl: التحكم في الوكيل
-  agentControlDescription: سيرفر MCP محلي للوكيل المتوصل. مش بيسجّل دخول ومش بيقرأ توكنات الحساب.
+  agentControlDescription: سيرفر MCP محلي على الجهاز ده. مش بيسجّل دخول ومش بيقرأ توكنات الحساب. العميل المحلي يقدر يستخدم نسخ اللانشر ويعدل الملفات جواها.
   agentControlEnabled: تفعيل التحكم في الوكيل
   agentControlEnabledDescription: بيسمع على 127.0.0.1 واللانشر شغال. لو قفلته السيرفر هيقف.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED بيلغي المفتاح ده.
@@ -2239,18 +2239,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT بيستخدم المنفذ {port}.
   agentControlEndpoint: نقطة النهاية
   agentControlEndpointOff: مش بيسمع
-  agentControlPairing: الاقتران
-  agentControlPairingWaiting: فيه كود مرة واحدة مستني في {path}. مش بيتعرض هنا.
-  agentControlPairingIdle: "مفيش كود اقتران متستخدمش. الجلسة: {session}. بعد الإلغاء كود جديد بيتكتب في {path}."
-  agentControlRevoke: إلغاء الجلسة
-  agentControlAllowNewInstances: السماح بنسخ جديدة
-  agentControlAllowNewInstancesDescription: الوكيل المتوصل يقدر يعمل نسخ ويضيفها للتفويض ده.
-  agentControlRoots: مجلدات قابلة للكتابة
-  agentControlRootsDescription: الوكيل يقدر يعدل المجلدات دي بس. mods وinstance.json بره التفويض.
-  agentControlInstances: تفويض النسخ
-  agentControlInstancesDescription: الفاضي معناه كل نسخة موجودة وقت إصدار كود اقتران جديد.
-  agentControlInstancesPlaceholder: مسار نسخة واحد في كل سطر
-  agentControlInstancesCurrent: "النسخ المتوصلة دلوقتي: {ids}"
   appImageUpdateMode: إدارة تحديثات AppImage
   appImageExternalMode: مدير خارجي / استبدال يدوي (افتراضي)
   appImageSelfMode: مُدار ذاتيًا بواسطة XMCL (أنا أمتلك هذا الـ AppImage)

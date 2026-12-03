@@ -2232,7 +2232,7 @@ setting:
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
   agentControl: এজেন্ট নিয়ন্ত্রণ
-  agentControlDescription: জোড়া লাগানো এজেন্টের জন্য লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না।
+  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
   agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
   agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
@@ -2241,18 +2241,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT পোর্ট {port} ব্যবহার করছে।
   agentControlEndpoint: এন্ডপয়েন্ট
   agentControlEndpointOff: শুনছে না
-  agentControlPairing: জোড়া বাঁধা
-  agentControlPairingWaiting: একবার ব্যবহারের কোড {path}-এ অপেক্ষা করছে। এখানে দেখানো হয় না।
-  agentControlPairingIdle: "কোনো অব্যবহৃত জোড়া কোড নেই। সেশন: {session}। বাতিলের পর নতুন কোড {path}-এ লেখা হয়।"
-  agentControlRevoke: সেশন বাতিল
-  agentControlAllowNewInstances: নতুন ইনস্ট্যান্সের অনুমতি
-  agentControlAllowNewInstancesDescription: জোড়া লাগানো এজেন্ট ইনস্ট্যান্স তৈরি করে এই অনুমতিতে যোগ করতে পারে।
-  agentControlRoots: লেখার যোগ্য ফোল্ডার
-  agentControlRootsDescription: এজেন্ট কেবল এই ফোল্ডারগুলো সম্পাদনা করতে পারে। mods ও instance.json অনুমতির বাইরে।
-  agentControlInstances: ইনস্ট্যান্স অনুমতি
-  agentControlInstancesDescription: খালি থাকলে নতুন জোড়া কোড দেওয়ার সময় থাকা সব ইনস্ট্যান্স অন্তর্ভুক্ত হয়।
-  agentControlInstancesPlaceholder: প্রতি লাইনে একটি ইনস্ট্যান্স পথ
-  agentControlInstancesCurrent: "বর্তমান জোড়া ইনস্ট্যান্স: {ids}"
   appImageUpdateMode: AppImage আপডেট ব্যবস্থাপনা
   appImageExternalMode: বাহ্যিক ব্যবস্থাপক / ম্যানুয়াল প্রতিস্থাপন (ডিফল্ট)
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)

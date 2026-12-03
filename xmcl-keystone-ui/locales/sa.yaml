@@ -2230,7 +2230,7 @@ setting:
   aiAgentBuiltin: अन्तर्निर्मितम् (Built-in)
   aiAgentCustom: इष्टम्
   agentControl: प्रतिनिधि-नियन्त्रणम्
-  agentControlDescription: युग्मितप्रतिनिधये लूपबैक-MCP-सेवकः। अयं न प्रविशति, खाता-टोकनानि न पठति च।
+  agentControlDescription: अस्मिन् सङ्गणके लूपबैक-MCP-सेवकः। अयं न प्रविशति, खाता-टोकनानि न पठति च। स्थानीयः क्लायन्टः प्रारम्भकस्य उदाहरणानि उपयुज्य तेषु सञ्चिकाः सम्पादयितुं शक्नोति।
   agentControlEnabled: प्रतिनिधि-नियन्त्रणं सक्षमं कुरु
   agentControlEnabledDescription: प्रारम्भकस्य चलनकाले 127.0.0.1 इत्यत्र शृणोति। निष्क्रियीकरणेन सेवकः रुद्ध्यते।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED एतत् स्विचम् अतिक्रामति।
@@ -2239,18 +2239,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT पोर्ट {port} उपयुङ्क्ते।
   agentControlEndpoint: अन्त्यबिन्दुः
   agentControlEndpointOff: न शृणोति
-  agentControlPairing: युग्मनम्
-  agentControlPairingWaiting: एकवारिकः कोडः {path} इत्यत्र प्रतीक्षते। अत्र न दर्श्यते।
-  agentControlPairingIdle: "अप्रयुक्तः युग्मनकोडः नास्ति। सत्रम्: {session}। निरसनानन्तरं नूतनः कोडः {path} इत्यत्र लिख्यते।"
-  agentControlRevoke: सत्रं निरस्यतु
-  agentControlAllowNewInstances: नूतनोदाहरणानि अनुमन्यताम्
-  agentControlAllowNewInstancesDescription: युग्मितः प्रतिनिधिः उदाहरणानि सृष्ट्वा एतदनुज्ञायै योजयितुं शक्नोति।
-  agentControlRoots: लेखनीयानि पुटानि
-  agentControlRootsDescription: प्रतिनिधिः एतानि पुटानि एव सम्पादयितुं शक्नोति। mods तथा instance.json अनुज्ञायाः बहिः।
-  agentControlInstances: उदाहरणानुज्ञा
-  agentControlInstancesDescription: रिक्तं चेत् नूतनयुग्मनकोडस्य दानकाले विद्यमानानि सर्वाणि उदाहरणानि गृह्यन्ते।
-  agentControlInstancesPlaceholder: प्रतिपङ्क्तिम् एकम् उदाहरणपथम्
-  agentControlInstancesCurrent: "वर्तमानयुग्मितानि उदाहरणानि: {ids}"
   appImageUpdateMode: AppImage नवीनीकरण स्वामित्वम्
   appImageExternalMode: बाह्यप्रबन्धकः / हस्तचालितप्रतिस्थापनम् (मूलभूतम्)
   appImageSelfMode: XMCL स्वप्रबन्धितम् (अहम् अस्य AppImage स्वामी अस्मि)

@@ -4,10 +4,8 @@ import {
   success,
   VirtualPathSchema,
   type CommandResult,
-  type Grant,
   type InstanceId,
   type TaskId,
-  type WritableRoot,
   asChangeId,
   asContentHash,
   asInstanceId,
@@ -51,19 +49,14 @@ import {
 
 export interface ControlDeps {
   port: LauncherPort
-  paired: boolean
-  grant: Grant | undefined
   changesRoot: string
   tasks: TaskBook
   signal: AbortSignal
-  rememberInstance(id: InstanceId): void
-  forgetInstance(id: InstanceId): void
 }
 
 export interface AgentCommand {
   name: string
   description: string
-  requiresPair: boolean
   inputSchema: ZodType
   run(raw: unknown, deps: ControlDeps): Promise<CommandResult<unknown>>
 }
@@ -82,14 +75,10 @@ function caught(error: unknown) {
 }
 
 function scoped(deps: ControlDeps, instanceId: InstanceId) {
-  if (!deps.paired || !deps.grant)
-    return agentError('denied', 'Session is not paired', { retryable: false })
-  if (!deps.grant.instanceIds.includes(instanceId))
-    return agentError('denied', 'Instance is outside the paired scope', { retryable: false })
   const root = deps.port.instanceRoot(instanceId)
   if (!root)
     return agentError('not_found', 'Instance directory is not available', { retryable: false })
-  return { root, roots: deps.grant.writableRoots }
+  return { root }
 }
 
 function unsafePath(raw: unknown) {
@@ -116,20 +105,15 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'capabilities',
     description:
-      'Report pairing state, granted instances, writable roots, and whether this server pushes events.',
-    requiresPair: false,
+      'Report whether this server pushes events, and list the tool names.',
     inputSchema: noInputSchema,
     async run(raw, deps) {
       const input = parseInput('capabilities', noInputSchema, raw)
       if (!input.ok) return input.result
       return success({
         protocol: 'xmcl-agent-control/1',
-        phase: deps.paired ? 'paired' : 'unpaired',
         pushes: false,
         poll: ['task_status', 'task_cancel'],
-        writableRoots: deps.grant?.writableRoots ?? [],
-        instanceIds: deps.grant?.instanceIds ?? [],
-        allowNewInstances: deps.grant?.allowNewInstances ?? false,
         tools: agentCommands.map((command) => command.name),
       })
     },
@@ -137,37 +121,28 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'instances_list',
     description:
-      'List instances in the paired scope. Each entry includes minecraft, fabricLoader, forge, quiltLoader, neoForged, and the resolved version id.',
-    requiresPair: true,
+      'List instances the launcher can see. Each entry includes minecraft, fabricLoader, forge, quiltLoader, neoForged, and the resolved version id.',
     inputSchema: noInputSchema,
     async run(raw, deps) {
       const input = parseInput('instances_list', noInputSchema, raw)
       if (!input.ok) return input.result
-      const all = await deps.port.listInstances()
-      const allowed = new Set(deps.grant?.instanceIds ?? [])
-      return success({ instances: all.filter((instance) => allowed.has(instance.id)) })
+      return success({ instances: await deps.port.listInstances() })
     },
   },
   {
     name: 'instances_create',
     description:
-      'Create a managed instance and add it to this session scope. Set minecraft to a version such as "1.20.1" and fabricLoader to a concrete version such as "0.16.14", or "latest". "latest" is resolved to the current stable loader and that version is what gets stored. The fields are not named version or loader.',
-    requiresPair: true,
+      'Create a managed instance. Set minecraft to a version such as "1.20.1" and fabricLoader to a concrete version such as "0.16.14", or "latest". "latest" is resolved to the current stable loader and that version is what gets stored. The fields are not named version or loader.',
     inputSchema: instancesCreateSchema,
     async run(raw, deps) {
       const input = parseInput('instances_create', instancesCreateSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.grant?.allowNewInstances)
-        return failure(
-          agentError('denied', 'This session cannot create instances', { retryable: false }),
-        )
       let created
       try {
         created = await deps.port.createInstance(input.data)
       } catch (error) {
         return failure(caught(error))
       }
-      deps.rememberInstance(created.id)
       return success({
         ...created,
         ...(created.minecraft
@@ -181,8 +156,7 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'instances_delete',
     description:
-      'Remove an instance this session created or was granted. deleteFiles defaults to true and deletes the instance directory, so a mistaken create can be cleaned up.',
-    requiresPair: true,
+      'Remove an instance. deleteFiles defaults to true and deletes the instance directory, so a mistaken create can be cleaned up.',
     inputSchema: instancesDeleteSchema,
     async run(raw, deps) {
       const input = parseInput('instances_delete', instancesDeleteSchema, raw)
@@ -195,15 +169,13 @@ export const agentCommands: readonly AgentCommand[] = [
       } catch (error) {
         return failure(caught(error))
       }
-      deps.forgetInstance(id)
       return success({ deleted: id, deleteFiles: input.data.deleteFiles ?? true })
     },
   },
   {
     name: 'vfs_list',
     description:
-      'List one directory inside a granted writable root. Symlinks are reported and not followed. With no path, only the granted roots are listed. mods, instance.json, and other paths outside the grant are omitted and vfs_read will not open them.',
-    requiresPair: true,
+      'List one directory inside an instance. Symlinks are reported and not followed. With no path, the instance directory is listed. libraries, versions, assets, and jre are omitted.',
     inputSchema: vfsListSchema,
     async run(raw, deps) {
       const blocked = unsafePath(raw)
@@ -220,7 +192,6 @@ export const agentCommands: readonly AgentCommand[] = [
           instanceRoot: scope.root,
           instanceId: asInstanceId(input.data.instanceId),
           virtualPath: path?.success ? path.data : undefined,
-          writableRoots: scope.roots,
           changesRoot: deps.changesRoot,
         },
         input.data.offset,
@@ -231,7 +202,6 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'vfs_read',
     description: 'Read a bounded slice of a text file and return its sha256.',
-    requiresPair: true,
     inputSchema: vfsReadSchema,
     async run(raw, deps) {
       const blocked = unsafePath(raw)
@@ -248,7 +218,6 @@ export const agentCommands: readonly AgentCommand[] = [
           instanceRoot: scope.root,
           instanceId: asInstanceId(input.data.instanceId),
           virtualPath: path.data,
-          writableRoots: scope.roots,
           changesRoot: deps.changesRoot,
         },
         input.data.offset,
@@ -258,8 +227,7 @@ export const agentCommands: readonly AgentCommand[] = [
   },
   {
     name: 'vfs_grep',
-    description: 'Search granted text files with a bounded regular expression.',
-    requiresPair: true,
+    description: 'Search instance text files with a bounded regular expression.',
     inputSchema: vfsGrepSchema,
     async run(raw, deps) {
       const blocked = unsafePath(raw)
@@ -273,7 +241,6 @@ export const agentCommands: readonly AgentCommand[] = [
         return failure(agentError('validation', 'Invalid virtual path', { retryable: true }))
       return grepVirtualFiles({
         instanceRoot: scope.root,
-        roots: scope.roots as readonly WritableRoot[],
         pattern: input.data.pattern,
         path: path?.success ? path.data : undefined,
         ignoreCase: input.data.ignoreCase,
@@ -286,7 +253,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'vfs_write',
     description:
       'Create or edit a text file, then return a changeId. kind "content" plus expectedHash null creates the file and missing parent directories such as kubejs/startup_scripts before the first launch; content is the full text. kind "content" plus expectedHash from vfs_read replaces the whole file. kind "replacements" requires that hash and replacements: [{ match, replace, all? }], where match is exact text, not a regular expression.',
-    requiresPair: true,
     inputSchema: vfsWriteSchema,
     async run(raw, deps) {
       const blocked = unsafePath(raw)
@@ -319,7 +285,6 @@ export const agentCommands: readonly AgentCommand[] = [
           instanceRoot: scope.root,
           instanceId: asInstanceId(input.data.instanceId),
           virtualPath: path.data,
-          writableRoots: scope.roots,
           changesRoot: deps.changesRoot,
           signal: deps.signal,
         },
@@ -330,7 +295,6 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'vfs_rollback',
     description: 'Restore a file to the bytes recorded for a changeId.',
-    requiresPair: true,
     inputSchema: vfsRollbackSchema,
     async run(raw, deps) {
       const input = parseInput('vfs_rollback', vfsRollbackSchema, raw)
@@ -342,14 +306,12 @@ export const agentCommands: readonly AgentCommand[] = [
         instanceId: asInstanceId(input.data.instanceId),
         changeId: asChangeId(input.data.changeId),
         changesRoot: deps.changesRoot,
-        writableRoots: scope.roots,
       })
     },
   },
   {
     name: 'vfs_delete',
-    description: 'Delete one text file inside a granted root when expectedHash still matches.',
-    requiresPair: true,
+    description: 'Delete one text file inside the instance when expectedHash still matches.',
     inputSchema: vfsDeleteSchema,
     async run(raw, deps) {
       const blocked = unsafePath(raw)
@@ -366,7 +328,6 @@ export const agentCommands: readonly AgentCommand[] = [
           instanceRoot: scope.root,
           instanceId: asInstanceId(input.data.instanceId),
           virtualPath: path.data,
-          writableRoots: scope.roots,
           changesRoot: deps.changesRoot,
           signal: deps.signal,
         },
@@ -378,7 +339,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'accounts_list',
     description:
       'List accounts the launcher can already launch. The account with launchWillUse true is used when launch omits user. Pass accounts[].id as launch.user. This does not log in and does not return tokens. The word offline is an authority alias, not an account id.',
-    requiresPair: true,
     inputSchema: noInputSchema,
     async run(raw, deps) {
       const input = parseInput('accounts_list', noInputSchema, raw)
@@ -394,7 +354,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'modrinth_search',
     description:
       'Search Modrinth for projects. Pass instanceId so results match that instance Minecraft version and loader. Each hit.best.ref is a modrinth:<projectId>@<versionId> ready for install_plan. Nothing is downloaded.',
-    requiresPair: true,
     inputSchema: modrinthSearchSchema,
     async run(raw, deps) {
       const input = parseInput('modrinth_search', modrinthSearchSchema, raw)
@@ -421,7 +380,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'modrinth_versions',
     description:
       'List Modrinth versions for a project id or slug. With instanceId, only versions for that Minecraft version and loader are returned. Each version.ref is ready for install_plan.',
-    requiresPair: true,
     inputSchema: modrinthVersionsSchema,
     async run(raw, deps) {
       const input = parseInput('modrinth_versions', modrinthVersionsSchema, raw)
@@ -448,7 +406,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'install_plan',
     description:
       'Inspect one market version against this instance. ref comes from modrinth_search hit.best.ref or modrinth_versions version.ref, shaped modrinth:<projectId>@<versionId>. Returns required, optional, incompatible, and embedded dependencies. Nothing is downloaded.',
-    requiresPair: true,
     inputSchema: installPlanSchema,
     async run(raw, deps) {
       const input = parseInput('install_plan', installPlanSchema, raw)
@@ -469,7 +426,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'install_stage',
     description:
       'Stage a market ref and, by default, its required Modrinth dependencies. Optional dependencies stay out unless includeOptional names them. A blocked plan stages nothing. Nothing is copied until install_apply.',
-    requiresPair: true,
     inputSchema: installStageSchema,
     async run(raw, deps) {
       const input = parseInput('install_stage', installStageSchema, raw)
@@ -490,7 +446,6 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'install_status',
     description: 'Read the pending install manifest.',
-    requiresPair: true,
     inputSchema: instanceOnlySchema,
     async run(raw, deps) {
       const input = parseInput('install_status', instanceOnlySchema, raw)
@@ -504,7 +459,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'install_apply',
     description:
       'Apply the pending install manifest. side server or both also copies server-eligible jars into instance/server/mods. Client-only mods (Modrinth server_side unsupported) are skipped. Returns a taskId immediately.',
-    requiresPair: true,
     inputSchema: installApplySchema,
     async run(raw, deps) {
       const input = parseInput('install_apply', installApplySchema, raw)
@@ -518,18 +472,12 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'import_modpack',
     description: 'Import a local modpack archive into a new instance. Returns a taskId.',
-    requiresPair: true,
     inputSchema: importModpackSchema,
     async run(raw, deps) {
       const input = parseInput('import_modpack', importModpackSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.grant?.allowNewInstances)
-        return failure(
-          agentError('denied', 'This session cannot import instances', { retryable: false }),
-        )
       return startTask(deps, async (signal) => {
         const imported = await deps.port.importModpack(input.data.path, signal)
-        deps.rememberInstance(imported.instanceId)
         return imported
       })
     },
@@ -538,7 +486,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'runtime_install',
     description:
       'Install the Minecraft runtime already stored on the instance. Set that version with instances_create minecraft and fabricLoader; this tool does not accept version or loader. side client installs the client. side server installs the dedicated server. Returns a taskId.',
-    requiresPair: true,
     inputSchema: runtimeInstallSchema,
     async run(raw, deps) {
       const input = parseInput('runtime_install', runtimeInstallSchema, raw)
@@ -555,7 +502,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'launch',
     description:
       'Launch the instance. Omit user to launch the account accounts_list marks launchWillUse. user is that account id, not the word offline. side server launches a dedicated server. Returns a taskId. The account token is not returned.',
-    requiresPair: true,
     inputSchema: launchSchema,
     async run(raw, deps) {
       const input = parseInput('launch', launchSchema, raw)
@@ -572,7 +518,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'processes_list',
     description:
       'List Minecraft processes for one instance. instanceId is required. ready is true only when phase is "window-ready", which means process stdout contained a window marker such as LWJGL, OpenAL, a resource reload, or "Preparing level". A running game can already have written KubeJS lines to latest.log while ready is false. Use logs_read with name "latest.log" to confirm startup. logUpdated is true when that log was written after this process was launched.',
-    requiresPair: true,
     inputSchema: instanceOnlySchema,
     async run(raw, deps) {
       const input = parseInput('processes_list', instanceOnlySchema, raw)
@@ -589,7 +534,6 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'process_stop',
     description: 'Stop one Minecraft process for this instance.',
-    requiresPair: true,
     inputSchema: processStopSchema,
     async run(raw, deps) {
       const input = parseInput('process_stop', processStopSchema, raw)
@@ -605,7 +549,6 @@ export const agentCommands: readonly AgentCommand[] = [
     name: 'logs_read',
     description:
       'Read a bounded tail of one instance log file. name is the file name, such as latest.log, not a path. This is launcher output, not in-game control.',
-    requiresPair: true,
     inputSchema: logsReadSchema,
     async run(raw, deps) {
       const input = parseInput('logs_read', logsReadSchema, raw)
@@ -647,8 +590,7 @@ export const agentCommands: readonly AgentCommand[] = [
   },
   {
     name: 'task_status',
-    description: 'Poll a task started by this session.',
-    requiresPair: true,
+    description: 'Poll a task started through this server.',
     inputSchema: taskIdSchema,
     async run(raw, deps) {
       const input = parseInput('task_status', taskIdSchema, raw)
@@ -661,7 +603,6 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'task_cancel',
     description: 'Cancel a task by aborting its AbortController.',
-    requiresPair: true,
     inputSchema: taskIdSchema,
     async run(raw, deps) {
       const input = parseInput('task_cancel', taskIdSchema, raw)
@@ -669,17 +610,6 @@ export const agentCommands: readonly AgentCommand[] = [
       const view = deps.tasks.cancel(asTaskId(input.data.taskId))
       if (!view) return failure(agentError('not_found', 'Task not found', { retryable: false }))
       return success(view)
-    },
-  },
-  {
-    name: 'session_revoke',
-    description: 'Revoke this paired session.',
-    requiresPair: true,
-    inputSchema: noInputSchema,
-    async run(raw) {
-      const input = parseInput('session_revoke', noInputSchema, raw)
-      if (!input.ok) return input.result
-      return success({ revoke: true })
     },
   },
 ]

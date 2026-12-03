@@ -2197,7 +2197,7 @@ setting:
   aiAgentApiKeyNotNeededHint: Für dieses Modell oder diesen Endpunkt ist kein API-Schlüssel erforderlich.
   aiAgentCustom: Benutzerdefinierter Anbieter
   agentControl: Agentensteuerung
-  agentControlDescription: Loopback-MCP-Server für einen gekoppelten Agenten. Er meldet sich nicht an und liest keine Konto-Token.
+  agentControlDescription: Loopback-MCP-Server auf diesem Computer. Er meldet sich nicht an und liest keine Konto-Token. Ein lokaler Client kann die Instanzen des Launchers nutzen und Dateien darin bearbeiten.
   agentControlEnabled: Agentensteuerung aktivieren
   agentControlEnabledDescription: Lauscht auf 127.0.0.1, solange der Launcher läuft. Ausschalten stoppt den Server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED überschreibt diesen Schalter.
@@ -2206,18 +2206,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT verwendet Port {port}.
   agentControlEndpoint: Endpunkt
   agentControlEndpointOff: Lauscht nicht
-  agentControlPairing: Kopplung
-  agentControlPairingWaiting: Ein Einmalcode liegt unter {path}. Er wird hier nicht angezeigt.
-  agentControlPairingIdle: "Kein ungenutzter Kopplungscode. Sitzung: {session}. Nach dem Widerruf wird ein neuer Code nach {path} geschrieben."
-  agentControlRevoke: Sitzung widerrufen
-  agentControlAllowNewInstances: Neue Instanzen erlauben
-  agentControlAllowNewInstancesDescription: Ein gekoppelter Agent darf Instanzen erstellen und sie dieser Freigabe hinzufügen.
-  agentControlRoots: Beschreibbare Ordner
-  agentControlRootsDescription: Der Agent darf nur diese Ordner bearbeiten. mods und instance.json liegen außerhalb der Freigabe.
-  agentControlInstances: Instanzfreigabe
-  agentControlInstancesDescription: Leer bedeutet jede Instanz, die beim Ausstellen eines neuen Kopplungscodes existiert.
-  agentControlInstancesPlaceholder: Ein Instanzpfad pro Zeile
-  agentControlInstancesCurrent: "Aktuell gekoppelte Instanzen: {ids}"
   aiAgentEndpoint: API-Endpunkt
   aiAgentModel: Modellname
   customCss:

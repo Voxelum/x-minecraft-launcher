@@ -1361,7 +1361,7 @@ serverStatus:
   timeout: §4Вышло время подключения к серверу!
 setting:
   agentControl: Управление агентом
-  agentControlDescription: Локальный MCP-сервер для сопряжённого агента. Он не входит в аккаунт и не читает токены.
+  agentControlDescription: Локальный MCP-сервер на этом компьютере. Он не входит в аккаунт и не читает токены. Локальный клиент может использовать экземпляры лаунчера и редактировать файлы в них.
   agentControlEnabled: Включить управление агентом
   agentControlEnabledDescription: Слушает 127.0.0.1, пока лаунчер запущен. Выключение останавливает сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED переопределяет этот переключатель.
@@ -1370,18 +1370,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT использует порт {port}.
   agentControlEndpoint: Конечная точка
   agentControlEndpointOff: Не слушает
-  agentControlPairing: Сопряжение
-  agentControlPairingWaiting: Одноразовый код ожидает в {path}. Здесь он не показывается.
-  agentControlPairingIdle: "Нет неиспользованного кода сопряжения. Сеанс: {session}. После отзыва новый код записывается в {path}."
-  agentControlRevoke: Отозвать сеанс
-  agentControlAllowNewInstances: Разрешить новые экземпляры
-  agentControlAllowNewInstancesDescription: Сопряжённый агент может создавать экземпляры и добавлять их в это разрешение.
-  agentControlRoots: Записываемые папки
-  agentControlRootsDescription: Агент может изменять только эти папки. mods и instance.json вне разрешения.
-  agentControlInstances: Разрешение на экземпляры
-  agentControlInstancesDescription: Пустое значение означает каждый экземпляр, существующий при выдаче нового кода сопряжения.
-  agentControlInstancesPlaceholder: Один путь экземпляра на строку
-  agentControlInstancesCurrent: "Текущие сопряжённые экземпляры: {ids}"
   themeStore:
     name: Хранилище тем
     description: Сохраняйте и управляйте глобальными темами

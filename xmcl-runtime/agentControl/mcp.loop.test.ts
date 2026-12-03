@@ -267,23 +267,15 @@ async function boot() {
   directory = await mkdtemp(join(tmpdir(), 'xmcl-mcp-'))
   const port = new FixturePort(directory)
   const host = new AgentControlHost(port, join(directory, 'changes'))
-  const code = host.issuePairingCode({ allowNewInstances: true, instanceIds: [] })
   endpoint = await startAgentControlHttp(host)
-  const paired = await fetch(endpoint.url.replace(/\/mcp$/, '/pair'), {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ code }),
-  })
-  const pairBody = (await paired.json()) as { ok: true; data: { token: string } }
-  const token = pairBody.data.token
   const origin = new URL(endpoint.url).origin
   client = new Client({ name: 'xmcl-agent-control-test', version: '0' })
   await client.connect(
     new StreamableHTTPClientTransport(new URL(endpoint.url), {
-      requestInit: { headers: { authorization: `Bearer ${token}`, origin } },
+      requestInit: { headers: { origin } },
     }),
   )
-  return { port, token, session: 'sdk', pairBody, host }
+  return { port, token: '', session: 'sdk', host }
 }
 
 async function tool(
@@ -355,7 +347,7 @@ describe('MCP agent control loop', () => {
       const schema = tool.inputSchema as { type?: string; properties?: object; additionalProperties?: unknown }
       expect(schema.type).toBe('object')
       expect(schema.additionalProperties).not.toEqual({})
-      if (!['capabilities', 'instances_list', 'accounts_list', 'session_revoke'].includes(tool.name)) {
+      if (!['capabilities', 'instances_list', 'accounts_list'].includes(tool.name)) {
         expect(Object.keys(schema.properties ?? {}).length).toBeGreaterThan(0)
       }
     }
@@ -591,15 +583,14 @@ describe('MCP agent control loop', () => {
     )
   })
 
-  test('revoking the session aborts in-flight work and leaves its partial file', async () => {
+  test('stopping the host aborts in-flight work and leaves its partial file', async () => {
     const { port, token, session, host } = await boot()
     port.holdRuntime = true
-    const created = await tool(token, session, 'instances_create', { name: 'Revoke' })
+    const created = await tool(token, session, 'instances_create', { name: 'Stop' })
     const instanceId = created.data.id as string
     const runtime = await tool(token, session, 'runtime_install', { instanceId })
     await new Promise((resolve) => setTimeout(resolve, 30))
-    const revoked = await tool(token, session, 'session_revoke', {})
-    expect(revoked.isError).toBe(false)
+    host.abortWork()
     let done = host.tasks.poll(runtime.data.taskId)
     for (let attempt = 0; attempt < 40 && done?.state === 'running'; attempt++) {
       await new Promise((resolve) => setTimeout(resolve, 15))
@@ -610,14 +601,12 @@ describe('MCP agent control loop', () => {
     expect(done?.effect).toBe('partial')
     expect(await readFile(join(instanceId, 'partial-download.txt'), 'utf8')).toBe('partial')
     const again = await tool(token, session, 'instances_list', {})
-    expect(again.isError).toBe(true)
-    expect(again.error.code).toBe('denied')
+    expect(again.isError).toBe(false)
   })
 
   test('a foreign Origin is rejected before initialize', async () => {
     directory = await mkdtemp(join(tmpdir(), 'xmcl-origin-'))
     const host = new AgentControlHost(new FixturePort(directory), join(directory, 'changes'))
-    host.issuePairingCode()
     endpoint = await startAgentControlHttp(host)
     const response = await fetch(endpoint.url, {
       method: 'POST',

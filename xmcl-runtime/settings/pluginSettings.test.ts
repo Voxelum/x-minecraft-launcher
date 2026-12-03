@@ -477,9 +477,6 @@ describe('pluginSettings', () => {
         globalResolution: {},
         agentControlEnabled: true,
         agentControlPort: 0,
-        agentControlAllowNewInstances: true,
-        agentControlWritableRoots: ['config', 'kubejs', 'defaultconfigs', 'scripts'],
-        agentControlInstanceIds: [],
       },
       { spaces: 2 },
     )
@@ -553,9 +550,6 @@ describe('pluginSettings', () => {
         globalResolution: {},
         agentControlEnabled: true,
         agentControlPort: 0,
-        agentControlAllowNewInstances: true,
-        agentControlWritableRoots: ['config', 'kubejs', 'defaultconfigs', 'scripts'],
-        agentControlInstanceIds: [],
       },
       { spaces: 2 },
     )

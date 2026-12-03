@@ -84,7 +84,7 @@ const replacement = toolObject('vfs_write', {
 export const vfsListSchema = toolObject('vfs_list', {
     instanceId: instanceIdSchema,
     path: virtualPath.optional().describe(
-      'Directory to list. Omit to list only the granted writable roots (config, kubejs, defaultconfigs, scripts). Files outside the grant, including mods and instance.json, are omitted and cannot be read.',
+      'Directory to list. Omit to list the instance directory. libraries, versions, assets, and jre are omitted.',
     ),
     offset: z.number().int().nonnegative().optional().describe('Number of entries to skip.'),
     limit: z.number().int().positive().max(200).optional().describe('Maximum entries to return, at most 200.'),
@@ -99,8 +99,8 @@ export const vfsReadSchema = toolObject('vfs_read', {
 
 export const vfsGrepSchema = toolObject('vfs_grep', {
     instanceId: instanceIdSchema,
-    pattern: z.string().min(1).describe('Regular expression searched inside granted text files.'),
-    path: virtualPath.optional().describe('Directory or file to search. Omit to search every granted root.'),
+    pattern: z.string().min(1).describe('Regular expression searched inside instance text files.'),
+    path: virtualPath.optional().describe('Directory or file to search. Omit to search the instance.'),
     ignoreCase: z.boolean().optional().describe('Case-insensitive search when true.'),
     offset: z.number().int().nonnegative().optional(),
     limit: z.number().int().positive().max(200).optional(),

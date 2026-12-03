@@ -2152,7 +2152,7 @@ setting:
   aiAgentApiKeyNotNeededHint: Ehhez a modellhez vagy végponthoz nincs szükség API-kulcsra.
   aiAgentCustom: Egyéni szolgáltató
   agentControl: Ügynökvezérlés
-  agentControlDescription: Loopback MCP-kiszolgáló egy párosított ügynökhöz. Nem jelentkezik be, és nem olvassa a fióktokeneket.
+  agentControlDescription: Loopback MCP-kiszolgáló ezen a számítógépen. Nem jelentkezik be, és nem olvassa a fióktokeneket. Egy helyi kliens használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat.
   agentControlEnabled: Ügynökvezérlés engedélyezése
   agentControlEnabledDescription: A 127.0.0.1 címen figyel, amíg az indító fut. Kikapcsolása leállítja a kiszolgálót.
   agentControlEnabledEnv: Az XMCL_AGENT_CONTROL_ENABLED felülírja ezt a kapcsolót.
@@ -2161,18 +2161,6 @@ setting:
   agentControlPortEnv: Az XMCL_AGENT_CONTROL_PORT a(z) {port} portot használja.
   agentControlEndpoint: Végpont
   agentControlEndpointOff: Nem figyel
-  agentControlPairing: Párosítás
-  agentControlPairingWaiting: Egyszer használatos kód vár a(z) {path} helyen. Itt nem jelenik meg.
-  agentControlPairingIdle: "Nincs fel nem használt párosító kód. Munkamenet: {session}. Visszavonás után új kód kerül ide: {path}."
-  agentControlRevoke: Munkamenet visszavonása
-  agentControlAllowNewInstances: Új példányok engedélyezése
-  agentControlAllowNewInstancesDescription: A párosított ügynök létrehozhat példányokat, és hozzáadhatja őket ehhez a jogosultsághoz.
-  agentControlRoots: Írható mappák
-  agentControlRootsDescription: Az ügynök csak ezeket a mappákat szerkesztheti. A mods és az instance.json a jogosultságon kívül marad.
-  agentControlInstances: Példányjogosultság
-  agentControlInstancesDescription: Az üres mező minden olyan példányt jelent, amely egy új párosító kód kiadásakor létezik.
-  agentControlInstancesPlaceholder: Soronként egy példányútvonal
-  agentControlInstancesCurrent: "Jelenleg párosított példányok: {ids}"
   aiAgentEndpoint: API végpont
   aiAgentModel: Modell neve
   customCss:

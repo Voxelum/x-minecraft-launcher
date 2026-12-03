@@ -113,12 +113,6 @@ export const SettingSchema = z.object({
   agentControlEnabled: z.boolean().catch(true),
   /** TCP port for the agent-control server. 0 lets the operating system choose. */
   agentControlPort: z.number().int().min(0).max(65535).catch(0),
-  /** Whether a paired session may create instances. */
-  agentControlAllowNewInstances: z.boolean().catch(true),
-  /** Writable roots granted to a paired session. Only the built-in roots are accepted. */
-  agentControlWritableRoots: z.array(z.enum(['config', 'kubejs', 'defaultconfigs', 'scripts'])).min(1).catch(['config', 'kubejs', 'defaultconfigs', 'scripts']),
-  /** Instance ids included in a new pair. Empty means every instance that exists when pairing. */
-  agentControlInstanceIds: z.array(z.string().min(1)).catch([]),
 })
 
 export type SettingSchema = z.infer<typeof SettingSchema>

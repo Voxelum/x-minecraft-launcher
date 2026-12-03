@@ -2126,7 +2126,7 @@ setting:
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
   agentControl: Controle do agente
-  agentControlDescription: Servidor MCP de loopback para um agente pareado. Ele não faz login nem lê tokens de conta.
+  agentControlDescription: Servidor MCP de loopback neste computador. Ele não faz login nem lê tokens de conta. Um cliente local pode usar as instâncias do inicializador e editar arquivos dentro delas.
   agentControlEnabled: Ativar o controle do agente
   agentControlEnabledDescription: Escuta em 127.0.0.1 enquanto o inicializador está em execução. Desligar isso para o servidor.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED substitui esta opção.
@@ -2135,18 +2135,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT está usando a porta {port}.
   agentControlEndpoint: Endpoint
   agentControlEndpointOff: Sem escuta
-  agentControlPairing: Pareamento
-  agentControlPairingWaiting: Um código de uso único está em {path}. Ele não é mostrado aqui.
-  agentControlPairingIdle: "Nenhum código de pareamento sem uso. Sessão: {session}. Após revogar, um novo código é gravado em {path}."
-  agentControlRevoke: Revogar sessão
-  agentControlAllowNewInstances: Permitir novas instâncias
-  agentControlAllowNewInstancesDescription: Um agente pareado pode criar instâncias e adicioná-las a esta concessão.
-  agentControlRoots: Pastas graváveis
-  agentControlRootsDescription: O agente só pode editar estes diretórios. mods e instance.json ficam fora da concessão.
-  agentControlInstances: Concessão de instâncias
-  agentControlInstancesDescription: Vazio significa toda instância existente quando um novo código de pareamento é emitido.
-  agentControlInstancesPlaceholder: Um caminho de instância por linha
-  agentControlInstancesCurrent: "Instâncias pareadas atuais: {ids}"
   useDesktopBackground: Usar o papel de parede atual da área de trabalho
   aiAgentApiKey: Chave de API do Agente IA
   aiAgentEndpoint: Endpoint do Agente IA

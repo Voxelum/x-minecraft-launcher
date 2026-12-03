@@ -2128,7 +2128,7 @@ setting:
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
   agentControl: التحكم بالوكيل
-  agentControlDescription: خادم MCP حلقي لوكيل مقترن. لا يسجّل الدخول ولا يقرأ رموز الحساب.
+  agentControlDescription: خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ رموز الحساب. يستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها.
   agentControlEnabled: تفعيل التحكم بالوكيل
   agentControlEnabledDescription: يستمع على 127.0.0.1 أثناء تشغيل المشغّل. إيقافه يوقف الخادم.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED يتجاوز هذا المفتاح.
@@ -2137,18 +2137,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT يستخدم المنفذ {port}.
   agentControlEndpoint: نقطة النهاية
   agentControlEndpointOff: لا يستمع
-  agentControlPairing: الاقتران
-  agentControlPairingWaiting: رمز لمرة واحدة ينتظر في {path}. لا يُعرض هنا.
-  agentControlPairingIdle: "لا يوجد رمز اقتران غير مستخدم. الجلسة: {session}. بعد الإلغاء يُكتب رمز جديد في {path}."
-  agentControlRevoke: إلغاء الجلسة
-  agentControlAllowNewInstances: السماح بمثيلات جديدة
-  agentControlAllowNewInstancesDescription: يمكن للوكيل المقترن إنشاء مثيلات وإضافتها إلى هذا التفويض.
-  agentControlRoots: مجلدات قابلة للكتابة
-  agentControlRootsDescription: يستطيع الوكيل تعديل هذه المجلدات فقط. تبقى mods وinstance.json خارج التفويض.
-  agentControlInstances: تفويض المثيلات
-  agentControlInstancesDescription: الفراغ يعني كل مثيل موجود عند إصدار رمز اقتران جديد.
-  agentControlInstancesPlaceholder: مسار مثيل واحد في كل سطر
-  agentControlInstancesCurrent: "المثيلات المقترنة الحالية: {ids}"
   aiAgentApiKey: مفتاح API لوكيل الذكاء الاصطناعي
   aiAgentEndpoint: نقطة نهاية وكيل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة نهاية إكمال المحادثات.

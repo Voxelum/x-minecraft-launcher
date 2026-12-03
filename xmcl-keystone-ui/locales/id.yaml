@@ -2232,7 +2232,7 @@ setting:
   aiAgentBuiltin: Bawaan
   aiAgentCustom: Kustom
   agentControl: Kontrol agen
-  agentControlDescription: Server MCP loopback untuk agen yang sudah dipasangkan. Tidak masuk dan tidak membaca token akun.
+  agentControlDescription: Server MCP loopback di komputer ini. Tidak masuk dan tidak membaca token akun. Klien lokal dapat memakai instansi peluncur dan menyunting berkas di dalamnya.
   agentControlEnabled: Aktifkan kontrol agen
   agentControlEnabledDescription: Mendengarkan di 127.0.0.1 saat peluncur berjalan. Mematikannya menghentikan server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED menimpa sakelar ini.
@@ -2241,18 +2241,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT memakai port {port}.
   agentControlEndpoint: Titik akhir
   agentControlEndpointOff: Tidak mendengarkan
-  agentControlPairing: Pemasangan
-  agentControlPairingWaiting: Kode sekali pakai menunggu di {path}. Kode itu tidak ditampilkan di sini.
-  agentControlPairingIdle: "Tidak ada kode pemasangan yang belum dipakai. Sesi: {session}. Setelah pencabutan, kode baru ditulis ke {path}."
-  agentControlRevoke: Cabut sesi
-  agentControlAllowNewInstances: Izinkan instansi baru
-  agentControlAllowNewInstancesDescription: Agen yang dipasangkan boleh membuat instansi dan menambahkannya ke izin ini.
-  agentControlRoots: Folder yang dapat ditulis
-  agentControlRootsDescription: Agen hanya dapat menyunting folder ini. mods dan instance.json berada di luar izin.
-  agentControlInstances: Izin instansi
-  agentControlInstancesDescription: Kosong berarti setiap instansi yang ada saat kode pemasangan baru diterbitkan.
-  agentControlInstancesPlaceholder: Satu jalur instansi per baris
-  agentControlInstancesCurrent: "Instansi yang sedang dipasangkan: {ids}"
   appImageUpdateMode: Kepemilikan pembaruan AppImage
   appImageExternalMode: Pengelola eksternal / penggantian manual (default)
   appImageSelfMode: Dikelola mandiri oleh XMCL (saya mengelola AppImage ini)

@@ -2216,7 +2216,7 @@ setting:
   aiAgentBuiltin: Intégré
   aiAgentCustom: Personnalisé
   agentControl: Contrôle de l’agent
-  agentControlDescription: Serveur MCP en boucle locale pour un agent apparié. Il ne se connecte pas et ne lit pas les jetons de compte.
+  agentControlDescription: Serveur MCP en boucle locale sur cet ordinateur. Il ne se connecte pas et ne lit pas les jetons de compte. Un client local peut utiliser les instances du lanceur et modifier les fichiers qu’elles contiennent.
   agentControlEnabled: Activer le contrôle de l’agent
   agentControlEnabledDescription: Écoute sur 127.0.0.1 tant que le lanceur fonctionne. Le désactiver arrête le serveur.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED remplace cet interrupteur.
@@ -2225,18 +2225,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT utilise le port {port}.
   agentControlEndpoint: Point de terminaison
   agentControlEndpointOff: N’écoute pas
-  agentControlPairing: Appairage
-  agentControlPairingWaiting: Un code à usage unique attend dans {path}. Il n’est pas affiché ici.
-  agentControlPairingIdle: "Aucun code d’appairage inutilisé. Session : {session}. Un nouveau code est écrit dans {path} après révocation."
-  agentControlRevoke: Révoquer la session
-  agentControlAllowNewInstances: Autoriser de nouvelles instances
-  agentControlAllowNewInstancesDescription: Un agent apparié peut créer des instances et les ajouter à cette autorisation.
-  agentControlRoots: Dossiers accessibles en écriture
-  agentControlRootsDescription: L’agent ne peut modifier que ces dossiers. mods et instance.json restent hors de l’autorisation.
-  agentControlInstances: Autorisation d’instances
-  agentControlInstancesDescription: Vide signifie chaque instance présente lors de l’émission d’un nouveau code d’appairage.
-  agentControlInstancesPlaceholder: Un chemin d’instance par ligne
-  agentControlInstancesCurrent: "Instances appariées actuelles : {ids}"
   useDesktopBackground: Utiliser le fond d'écran actuel du bureau
   aiAgentApiKey: Clé API de l'agent IA
   aiAgentEndpoint: Endpoint de l'agent IA

@@ -2232,7 +2232,7 @@ setting:
   aiAgentBuiltin: உள்ளமைக்கப்பட்டவை (Built-in)
   aiAgentCustom: தனிப்பயன்
   agentControl: முகவர் கட்டுப்பாடு
-  agentControlDescription: இணைக்கப்பட்ட முகவருக்கான லூப்பேக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படிக்காது.
+  agentControlDescription: இந்த கணினியில் உள்ள லூப்பேக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படிக்காது. உள்ளூர் கிளையன்ட் துவக்கியின் இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றுள் உள்ள கோப்புகளைத் திருத்தலாம்.
   agentControlEnabled: முகவர் கட்டுப்பாட்டை இயக்கு
   agentControlEnabledDescription: துவக்கி இயங்கும்போது 127.0.0.1-இல் கவனிக்கும். இதை அணைத்தால் சேவையகம் நிற்கும்.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED இந்த நிலைமாற்றியை மீறுகிறது.
@@ -2241,18 +2241,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT போர்ட் {port}-ஐப் பயன்படுத்துகிறது.
   agentControlEndpoint: முடிவுப்புள்ளி
   agentControlEndpointOff: கவனிக்கவில்லை
-  agentControlPairing: இணைத்தல்
-  agentControlPairingWaiting: ஒருமுறை பயன்படும் குறியீடு {path}-இல் காத்திருக்கிறது. இங்கே காட்டப்படாது.
-  agentControlPairingIdle: "பயன்படுத்தாத இணைப்புக் குறியீடு இல்லை. அமர்வு: {session}. ரத்து செய்த பிறகு புதிய குறியீடு {path}-இல் எழுதப்படும்."
-  agentControlRevoke: அமர்வை ரத்து செய்
-  agentControlAllowNewInstances: புதிய இன்ஸ்டன்ஸ்களை அனுமதி
-  agentControlAllowNewInstancesDescription: இணைக்கப்பட்ட முகவர் இன்ஸ்டன்ஸ்களை உருவாக்கி இந்த அனுமதியில் சேர்க்கலாம்.
-  agentControlRoots: எழுதக்கூடிய கோப்புறைகள்
-  agentControlRootsDescription: முகவர் இந்த கோப்புறைகளை மட்டுமே திருத்தலாம். mods மற்றும் instance.json அனுமதிக்கு வெளியே.
-  agentControlInstances: இன்ஸ்டன்ஸ் அனுமதி
-  agentControlInstancesDescription: காலியாக இருந்தால் புதிய இணைப்புக் குறியீடு வழங்கும்போது உள்ள அனைத்து இன்ஸ்டன்ஸ்களும் சேர்க்கப்படும்.
-  agentControlInstancesPlaceholder: ஒரு வரிக்கு ஒரு இன்ஸ்டன்ஸ் பாதை
-  agentControlInstancesCurrent: "தற்போது இணைக்கப்பட்ட இன்ஸ்டன்ஸ்கள்: {ids}"
   appImageUpdateMode: AppImage புதுப்பிப்பு மேலாண்மை
   appImageExternalMode: வெளிப்புற மேலாளர் / கைமுறை மாற்றம் (இயல்புநிலை)
   appImageSelfMode: XMCL சுய மேலாண்மை (இந்த AppImage எனக்கு சொந்தமானது)

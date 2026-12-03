@@ -27,7 +27,6 @@ import {
   type InstanceId,
   type VirtualPath,
   type VfsWrite,
-  type WritableRoot,
   FORBIDDEN_INSTANCE_SEGMENTS,
 } from '@xmcl/runtime-api'
 
@@ -39,7 +38,6 @@ export interface VfsContext {
   instanceRoot: string
   instanceId: InstanceId
   virtualPath: VirtualPath
-  writableRoots: readonly WritableRoot[]
   changesRoot: string
   forbiddenRoots?: readonly string[]
   signal?: AbortSignal
@@ -78,18 +76,12 @@ async function resolveInstance(root: string) {
   return realpath(root)
 }
 
-function topSegment(virtualPath: string) {
-  return virtualPath.split('/')[0] ?? ''
-}
-
-function rootAllowed(virtualPath: string, roots: readonly string[]) {
-  const top = topSegment(virtualPath)
-  if (roots.includes(top)) return true
-  // The dedicated server reads KubeJS from <instance>/server/kubejs, not <instance>/kubejs.
-  return (
-    roots.includes('kubejs') &&
-    (virtualPath === 'server/kubejs' || virtualPath.startsWith('server/kubejs/'))
-  )
+function blockedSegment(part: string) {
+  if ((FORBIDDEN_INSTANCE_SEGMENTS as readonly string[]).includes(part)) {
+    return denied(`Path segment '${part}' is a shared launcher directory`)
+  }
+  if (part === '.agent-control') return denied('Refusing to use the agent control directory')
+  return undefined
 }
 
 async function inspectPath(
@@ -107,9 +99,8 @@ async function inspectPath(
   let current = instanceRoot
   for (let index = 0; index < parts.length; index++) {
     const part = parts[index]!
-    if ((FORBIDDEN_INSTANCE_SEGMENTS as readonly string[]).includes(part)) {
-      return { error: denied(`Path segment '${part}' is a shared launcher directory`) }
-    }
+    const blocked = blockedSegment(part)
+    if (blocked) return { error: blocked }
     if (
       part.includes(':') ||
       /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(part) ||
@@ -278,8 +269,6 @@ export async function readVirtualFile(
     bytes: number
   }>
 > {
-  if (!rootAllowed(ctx.virtualPath, ctx.writableRoots))
-    return failure(denied(`Path is outside the granted writable roots: ${ctx.virtualPath}`))
   const walked = await inspectPath(ctx.instanceRoot, ctx.virtualPath, 'read')
   if ('error' in walked && walked.error) return failure(walked.error)
   if (!('exists' in walked) || !walked.exists)
@@ -313,13 +302,10 @@ export async function listVirtualDirectory(
     path: string
     total: number
     offset: number
-    omittedOutsideGrant: boolean
     entries: Array<{ name: string; type: 'file' | 'directory' | 'symlink'; readable: true }>
   }>
 > {
   const relative = ctx.virtualPath ?? ''
-  if (relative && !rootAllowed(relative, ctx.writableRoots))
-    return failure(denied(`Path is outside the granted writable roots: ${relative}`))
   const target = relative ? join(ctx.instanceRoot, relative) : ctx.instanceRoot
   if (relative) {
     const walked = await inspectPath(ctx.instanceRoot, relative, 'list')
@@ -340,9 +326,7 @@ export async function listVirtualDirectory(
   if (relative && guard) return failure(guard)
   const entries = await readdir(target, { withFileTypes: true })
   const visible = entries
-    .filter((entry) => !(FORBIDDEN_INSTANCE_SEGMENTS as readonly string[]).includes(entry.name))
-    .filter((entry) => entry.name !== '.agent-control')
-    .filter((entry) => !relative && ctx.writableRoots.some((root) => root === entry.name) ? true : !!relative)
+    .filter((entry) => !blockedSegment(entry.name))
     .map((entry) => ({
       name: entry.name,
       type: entry.isSymbolicLink()
@@ -357,14 +341,12 @@ export async function listVirtualDirectory(
     path: relative || '.',
     total: visible.length,
     offset: start,
-    omittedOutsideGrant: !relative,
     entries: visible.slice(start, start + Math.max(1, Math.min(limit, 200))),
   })
 }
 
 export async function grepVirtualFiles(input: {
   instanceRoot: string
-  roots: readonly WritableRoot[]
   pattern: string
   path?: VirtualPath
   ignoreCase?: boolean
@@ -393,13 +375,11 @@ export async function grepVirtualFiles(input: {
     )
   }
   const scope = input.path
-  if (scope && !rootAllowed(scope, input.roots))
-    return failure(denied(`Path is outside the granted writable roots: ${scope}`))
   const matches: Array<{ file: string; line: number; text: string }> = []
   const offset = input.offset ?? 0
   const limit = Math.min(input.limit ?? 50, 200)
   let seen = 0
-  const roots = scope ? [scope] : [...input.roots]
+  const roots = scope ? [scope] : ['']
   const budget = { left: MAX_SCAN_FILES, truncated: false }
   for (const root of roots) {
     const files = await collectFiles(input.instanceRoot, root, budget)
@@ -449,7 +429,7 @@ async function collectFiles(instanceRoot: string, relative: string, budget: { le
       budget.truncated = true
       break
     }
-    if (entry.isSymbolicLink()) continue
+    if (entry.isSymbolicLink() || blockedSegment(entry.name)) continue
     const child = relative ? `${relative}/${entry.name}` : entry.name
     if (entry.isDirectory()) found.push(...(await collectFiles(instanceRoot, child, budget, depth + 1)))
     else if (entry.isFile()) {
@@ -500,7 +480,7 @@ async function commitNewFile(
     if (signal?.aborted) {
       await rm(temp, { force: true })
       await rm(recordPath, { force: true })
-      return failure(denied('Session was revoked before the write was committed'))
+      return failure(denied('The operation was aborted before the write was committed'))
     }
     await rename(temp, target)
   } catch (error) {
@@ -531,11 +511,7 @@ async function writeVirtualFileBody(
     created: boolean
   }>
 > {
-  if (ctx.signal?.aborted) return failure(denied('Session was revoked'))
-  if (!rootAllowed(ctx.virtualPath, ctx.writableRoots))
-    return failure(denied(`Path is outside the granted writable roots: ${ctx.virtualPath}`))
-  if (ctx.virtualPath.split('/').includes('.agent-control'))
-    return failure(denied('Refusing to write the agent control directory'))
+  if (ctx.signal?.aborted) return failure(denied('The operation was aborted'))
   const walked = await inspectPath(ctx.instanceRoot, ctx.virtualPath, 'write')
   if ('error' in walked && walked.error) return failure(walked.error)
   if (!('target' in walked)) return failure(denied('Unable to resolve path'))
@@ -680,7 +656,6 @@ async function rollbackChangeBody(input: {
   instanceId: InstanceId
   changeId: ChangeId
   changesRoot: string
-  writableRoots: readonly WritableRoot[]
   forbiddenRoots?: readonly string[]
 }): Promise<CommandResult<{ changeId: ChangeId; path: VirtualPath; hash: ContentHash | null }>> {
   const raw = await readFile(join(input.changesRoot, `${input.changeId}.json`), 'utf8').catch(
@@ -702,16 +677,13 @@ async function rollbackChangeBody(input: {
   if (parsed.data.instanceId !== input.instanceId)
     return failure(denied('Change belongs to a different instance'))
   const path = parsed.data.path as VirtualPath
-  if (path.split('/').some((part) => part === '.changes' || part === '.agent-control' || (FORBIDDEN_INSTANCE_SEGMENTS as readonly string[]).includes(part))) {
+  if (path.split('/').some((part) => blockedSegment(part))) {
     return failure(denied('Change path is protected'))
   }
-  if (!rootAllowed(path, input.writableRoots))
-    return failure(denied('Change path is outside the granted roots'))
   const base = {
     instanceRoot: input.instanceRoot,
     instanceId: input.instanceId,
     virtualPath: path,
-    writableRoots: input.writableRoots,
     changesRoot: input.changesRoot,
     forbiddenRoots: input.forbiddenRoots,
   }
@@ -775,7 +747,6 @@ export function rollbackChange(input: {
   instanceId: InstanceId
   changeId: ChangeId
   changesRoot: string
-  writableRoots: readonly WritableRoot[]
   forbiddenRoots?: readonly string[]
 }) {
   return withPathLock(`change:${input.changeId}`, async () => {
@@ -798,9 +769,7 @@ export function deleteVirtualFile(
   expectedHash: ContentHash,
 ): Promise<CommandResult<{ path: VirtualPath; changeId: ChangeId }>> {
   return withPathLock(`${ctx.instanceRoot}\0${ctx.virtualPath}`, async () => {
-    if (ctx.signal?.aborted) return failure(denied('Session was revoked'))
-    if (!rootAllowed(ctx.virtualPath, ctx.writableRoots))
-      return failure(denied(`Path is outside the granted writable roots: ${ctx.virtualPath}`))
+    if (ctx.signal?.aborted) return failure(denied('The operation was aborted'))
     const walked = await inspectPath(ctx.instanceRoot, ctx.virtualPath, 'read')
     if ('error' in walked && walked.error) return failure(walked.error)
     if (!('target' in walked))
@@ -841,7 +810,7 @@ export function deleteVirtualFile(
       })
       if (ctx.signal?.aborted) {
         await rm(recordPath, { force: true })
-        return failure(denied('Session was revoked before the delete was committed'))
+        return failure(denied('The operation was aborted before the delete was committed'))
       }
       await unlink(walked.target)
     } catch (error) {

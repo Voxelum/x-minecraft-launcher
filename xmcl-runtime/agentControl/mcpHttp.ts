@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto'
 import { createServer, type IncomingMessage } from 'node:http'
-import { AsyncLocalStorage } from 'node:async_hooks'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js'
@@ -14,14 +13,6 @@ export interface AgentControlEndpoint {
   close(): Promise<void>
 }
 
-const requestAuth = new AsyncLocalStorage<{ token?: string }>()
-
-function bearer(header: string | string[] | undefined) {
-  const value = Array.isArray(header) ? header[0] : header
-  if (!value?.startsWith('Bearer ')) return undefined
-  return value.slice('Bearer '.length).trim()
-}
-
 function readBody(request: IncomingMessage) {
   return new Promise<string>((resolve, reject) => {
     const chunks: Buffer[] = []
@@ -31,7 +22,7 @@ function readBody(request: IncomingMessage) {
   })
 }
 
-export function createAgentMcpServer(host: AgentControlHost, token?: string) {
+export function createAgentMcpServer(host: AgentControlHost) {
   const server = new McpServer({ name: 'xmcl-agent-control', version: '1' })
   for (const command of agentCommands) {
     server.registerTool(
@@ -41,7 +32,7 @@ export function createAgentMcpServer(host: AgentControlHost, token?: string) {
         inputSchema: command.inputSchema,
       },
       async (args) => {
-        const result = await host.call(command.name, args, requestAuth.getStore()?.token ?? token)
+        const result = await host.call(command.name, args)
         return {
           content: [{ type: 'text' as const, text: JSON.stringify(result) }],
           structuredContent: result,
@@ -56,14 +47,13 @@ export function createAgentMcpServer(host: AgentControlHost, token?: string) {
 /**
  * Official MCP Streamable HTTP transport. JSON responses are enabled because
  * this server does not push. Host and Origin checks are the SDK's DNS-rebinding
- * guard. Pairing stays on POST /pair and is not an MCP tool.
+ * guard. The socket itself is bound to loopback by the caller.
  */
 export function startAgentControlHttp(
   host: AgentControlHost,
   options: {
     host?: string
     port?: number
-    onSession?: (snapshot: ReturnType<AgentControlHost['exportSnapshot']>) => void | Promise<void>
   } = {},
 ): Promise<AgentControlEndpoint> {
   const sessions = new Map<string, StreamableHTTPServerTransport>()
@@ -71,15 +61,6 @@ export function startAgentControlHttp(
   const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? '/', `http://${hostname}`)
-      if (request.method === 'POST' && url.pathname === '/pair') {
-        const body = JSON.parse((await readBody(request)) || '{}') as { code?: string }
-        const paired = await host.pair(typeof body.code === 'string' ? body.code : '')
-        if (paired.ok) await options.onSession?.(host.exportSnapshot())
-        const payload = JSON.stringify(paired)
-        response.writeHead(paired.ok ? 200 : 401, { 'content-type': 'application/json' })
-        response.end(payload)
-        return
-      }
       if (url.pathname !== '/mcp') {
         response.writeHead(404, { 'content-type': 'application/json' })
         response.end(
@@ -119,11 +100,7 @@ export function startAgentControlHttp(
         )
         return
       }
-      await requestAuth.run({ token: bearer(request.headers.authorization) }, () =>
-        transport.handleRequest(request, response, parsed),
-      )
-      if (request.method === 'POST' && !isInitializeRequest(parsed))
-        await options.onSession?.(host.exportSnapshot())
+      await transport.handleRequest(request, response, parsed)
     } catch (error) {
       if (!response.headersSent) {
         response.writeHead(400, { 'content-type': 'application/json' })

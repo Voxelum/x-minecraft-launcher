@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises'
+import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, test } from 'vitest'
@@ -13,6 +13,13 @@ afterEach(async () => {
   if (directory) await rm(directory, { recursive: true, force: true })
 })
 
+function enabledConfig() {
+  return resolveAgentControlConfig({
+    agentControlEnabled: true,
+    agentControlPort: 0,
+  }, {})
+}
+
 describe('agent control runtime', () => {
   test('turning the server off stops listening', async () => {
     directory = await mkdtemp(join(tmpdir(), 'xmcl-agent-control-'))
@@ -21,20 +28,15 @@ describe('agent control runtime', () => {
       logger: quiet,
       createPort: async () => ({}) as LauncherPort,
     })
-    const enabled = resolveAgentControlConfig({
-      agentControlEnabled: true,
-      agentControlPort: 0,
-      agentControlAllowNewInstances: true,
-      agentControlWritableRoots: ['config', 'kubejs', 'defaultconfigs', 'scripts'],
-      agentControlInstanceIds: [],
-    }, {})
+    const enabled = enabledConfig()
     await runtime.apply(enabled)
     const listening = await runtime.getStatus(enabled)
     expect(listening.listening).toBe(true)
     expect(listening.endpoint).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/mcp$/)
-    expect(listening.pairingCodePresent).toBe(true)
     const response = await fetch(listening.endpoint, { method: 'GET' })
     expect(response.status).toBeGreaterThan(0)
+    const pair = await fetch(listening.endpoint.replace(/\/mcp$/, '/pair'), { method: 'POST' })
+    expect(pair.status).toBe(404)
     await runtime.apply({ ...enabled, enabled: false })
     const stopped = await runtime.getStatus({ ...enabled, enabled: false })
     expect(stopped.listening).toBe(false)
@@ -43,8 +45,8 @@ describe('agent control runtime', () => {
     await runtime.stop()
   })
 
-  test('a successful pair removes the spent code, and revoke writes a new one', async () => {
-    directory = await mkdtemp(join(tmpdir(), 'xmcl-agent-pair-'))
+  test('a loopback client can call tools without a bearer', async () => {
+    directory = await mkdtemp(join(tmpdir(), 'xmcl-agent-open-'))
     const runtime = createAgentControlRuntime({
       directory,
       logger: quiet,
@@ -54,36 +56,29 @@ describe('agent control runtime', () => {
         },
       }) as unknown as LauncherPort,
     })
-    const enabled = resolveAgentControlConfig({
-      agentControlEnabled: true,
-      agentControlPort: 0,
-      agentControlAllowNewInstances: true,
-      agentControlWritableRoots: ['config', 'kubejs', 'defaultconfigs', 'scripts'],
-      agentControlInstanceIds: [],
-    }, {})
+    const enabled = enabledConfig()
     await runtime.apply(enabled)
-    const codePath = join(directory, 'pairing-code')
-    const firstCode = (await readFile(codePath, 'utf8')).trim()
-    const before = await runtime.getStatus(enabled)
-    const paired = await fetch(`${before.endpoint.replace(/\/mcp$/, '')}/pair`, {
+    const status = await runtime.getStatus(enabled)
+    const origin = new URL(status.endpoint).origin
+    const response = await fetch(status.endpoint, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ code: firstCode }),
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+        origin,
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'initialize',
+        params: {
+          protocolVersion: '2025-03-26',
+          capabilities: {},
+          clientInfo: { name: 'open', version: '0' },
+        },
+      }),
     })
-    expect(paired.status).toBe(200)
-    await expect(stat(codePath)).rejects.toThrow()
-    const after = await runtime.getStatus(enabled)
-    expect(after.pairingCodePresent).toBe(false)
-    expect(after.session).toBe('paired')
-    await runtime.revokeSession(enabled)
-    const reissued = (await readFile(codePath, 'utf8')).trim()
-    const mode = (await stat(codePath)).mode & 0o777
-    expect(reissued.length).toBeGreaterThan(0)
-    expect(reissued).not.toBe(firstCode)
-    expect(mode).toBe(0o600)
-    const again = await runtime.getStatus(enabled)
-    expect(again.pairingCodePresent).toBe(true)
-    expect(again.session).toBe('pairing')
+    expect(response.status).toBe(200)
     await runtime.stop()
   })
 })

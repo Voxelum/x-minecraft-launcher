@@ -6,8 +6,6 @@ import {
   asChangeId,
   asInstanceId,
   asVirtualPath,
-  asWritableRoot,
-  type WritableRoot,
 } from '@xmcl/runtime-api'
 import {
   deleteVirtualFile,
@@ -19,7 +17,6 @@ import {
   writeVirtualFile,
 } from './vfs'
 
-const roots = ['config', 'kubejs', 'defaultconfigs', 'scripts'].map(asWritableRoot)
 let dir: string
 
 async function setup() {
@@ -39,7 +36,6 @@ function ctx(path: string, instance = dir) {
     instanceRoot: instance,
     instanceId: asInstanceId(instance),
     virtualPath: asVirtualPath(path),
-    writableRoots: roots as readonly WritableRoot[],
     changesRoot: join(instance, '.changes'),
   }
 }
@@ -93,7 +89,6 @@ describe('agent control vfs', () => {
         instanceId: asInstanceId(instance),
         changeId: edited.ok ? edited.data.changeId : asChangeId('missing'),
         changesRoot: join(instance, '.changes'),
-        writableRoots: roots,
       })
       expect(rolled.ok).toBe(true)
       const body = await readFile(join(instance, path), 'utf8')
@@ -185,7 +180,6 @@ describe('agent control vfs', () => {
     expect(read.data.truncated).toBe(true)
     const found = await grepVirtualFiles({
       instanceRoot: instance,
-      roots,
       pattern: 'value',
       path: asVirtualPath('config'),
     })
@@ -198,16 +192,16 @@ describe('agent control vfs', () => {
     const root = await listVirtualDirectory({
       instanceRoot: instance,
       instanceId: asInstanceId(instance),
-      writableRoots: roots,
       changesRoot: join(instance, '.changes'),
     })
     expect(root.ok).toBe(true)
     if (!root.ok) return
-    expect(root.data.omittedOutsideGrant).toBe(true)
     expect(root.data.entries.map((entry) => entry.name).sort()).toEqual([
       'config',
       'defaultconfigs',
+      'instance.json',
       'kubejs',
+      'mods',
       'scripts',
     ])
     const bad = await writeVirtualFile(ctx('config/broken.toml'), {
@@ -246,7 +240,6 @@ describe('agent control vfs', () => {
         instanceId: asInstanceId(other),
         changeId: edited.data.changeId,
         changesRoot: join(instance, '.changes'),
-        writableRoots: roots,
       })
       expect(foreign.ok).toBe(false)
       if (!foreign.ok) expect(foreign.error.code).toBe('denied')
@@ -262,7 +255,6 @@ describe('agent control vfs', () => {
         instanceId: asInstanceId(instance),
         changeId: edited.data.changeId,
         changesRoot: join(instance, '.changes'),
-        writableRoots: roots,
       })
       expect(stale.ok).toBe(false)
       if (!stale.ok) expect(stale.error.code).toBe('conflict')
@@ -273,7 +265,6 @@ describe('agent control vfs', () => {
         instanceId: asInstanceId(instance),
         changeId: newer.data.changeId,
         changesRoot: join(instance, '.changes'),
-        writableRoots: roots,
       })
       expect(once.ok).toBe(true)
       expect(await readFile(join(instance, 'config/a.txt'), 'utf8')).toBe('two\n')
@@ -282,7 +273,6 @@ describe('agent control vfs', () => {
         instanceId: asInstanceId(instance),
         changeId: newer.data.changeId,
         changesRoot: join(instance, '.changes'),
-        writableRoots: roots,
       })
       expect(twice.ok).toBe(false)
       if (!twice.ok) expect(twice.error.code).toBe('conflict')
@@ -294,7 +284,6 @@ describe('agent control vfs', () => {
         instanceId: asInstanceId(instance),
         changeId: created.data.changeId,
         changesRoot: join(instance, '.changes'),
-        writableRoots: roots,
       })
       expect(swapped.ok).toBe(false)
       if (!swapped.ok) expect(swapped.error.code).toBe('denied')
@@ -373,7 +362,6 @@ describe('agent control vfs', () => {
       expect((await readVirtualFile(ctx('config/linked.txt'))).ok).toBe(false)
       const found = await grepVirtualFiles({
         instanceRoot: instance,
-        roots,
         pattern: 'secret-token',
       })
       expect(found.ok).toBe(true)
@@ -410,14 +398,13 @@ describe('agent control vfs', () => {
       instanceId: asInstanceId(instance),
       changeId: asChangeId(changeId),
       changesRoot: changes,
-      writableRoots: ['libraries', ...roots].map(asWritableRoot),
     })
     expect(result.ok).toBe(false)
     if (!result.ok) expect(result.error.code).toBe('denied')
     expect(await readFile(join(instance, 'libraries', 'evil.jar')).catch(() => '')).toBe('')
   })
 
-  test('the dedicated server kubejs directory is writable and the rest of server is not', async () => {
+  test('files anywhere in the instance are writable, including server and mods', async () => {
     const instance = await setup()
     const wrote = await writeVirtualFile(ctx('server/kubejs/startup_scripts/marker.js'), {
       kind: 'content',
@@ -433,8 +420,21 @@ describe('agent control vfs', () => {
       content: 'eula=true\n',
       validate: 'none',
     })
-    expect(eula.ok).toBe(false)
-    if (!eula.ok) expect(eula.error.code).toBe('denied')
+    expect(eula.ok).toBe(true)
+    const mod = await writeVirtualFile(ctx('mods/notes.txt'), {
+      kind: 'content',
+      expectedHash: null,
+      content: 'hello\n',
+      validate: 'none',
+    })
+    expect(mod.ok).toBe(true)
+    const meta = await writeVirtualFile(ctx('instance.json'), {
+      kind: 'content',
+      expectedHash: null,
+      content: '{}\n',
+      validate: 'none',
+    })
+    expect(meta.ok).toBe(true)
   })
 
   test('grep stops after the scan budget', async () => {
@@ -443,7 +443,7 @@ describe('agent control vfs', () => {
     for (let index = 0; index < 220; index++) {
       await writeFile(join(instance, 'config', 'many', `${index}.txt`), `n=${index}\n`)
     }
-    const found = await grepVirtualFiles({ instanceRoot: instance, roots, pattern: '^n=', path: asVirtualPath('config/many') })
+    const found = await grepVirtualFiles({ instanceRoot: instance, pattern: '^n=', path: asVirtualPath('config/many') })
     expect(found.ok).toBe(true)
     if (!found.ok) return
     expect(found.data.truncatedScan).toBe(true)

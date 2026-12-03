@@ -2107,7 +2107,7 @@ setting:
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
   agentControl: Control do axente
-  agentControlDescription: Servidor MCP de loopback para un axente emparellado. Non inicia sesión nin le tokens de conta.
+  agentControlDescription: Servidor MCP de loopback neste equipo. Non inicia sesión nin le tokens de conta. Un cliente local pode usar as instancias do launcher e editar ficheiros dentro delas.
   agentControlEnabled: Activar o control do axente
   agentControlEnabledDescription: Escoita en 127.0.0.1 mentres o launcher está en execución. Desactivalo detén o servidor.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED substitúe este interruptor.
@@ -2116,18 +2116,6 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT está a usar o porto {port}.
   agentControlEndpoint: Punto de conexión
   agentControlEndpointOff: Non escoita
-  agentControlPairing: Emparellamento
-  agentControlPairingWaiting: Hai un código dun só uso en {path}. Non se mostra aquí.
-  agentControlPairingIdle: "Non hai ningún código de emparellamento sen usar. Sesión: {session}. Tras revogar escríbese un código novo en {path}."
-  agentControlRevoke: Revogar a sesión
-  agentControlAllowNewInstances: Permitir instancias novas
-  agentControlAllowNewInstancesDescription: Un axente emparellado pode crear instancias e engadilas a esta concesión.
-  agentControlRoots: Cartafoles escribibles
-  agentControlRootsDescription: O axente só pode editar estes directorios. mods e instance.json quedan fóra da concesión.
-  agentControlInstances: Concesión de instancias
-  agentControlInstancesDescription: Baleiro significa todas as instancias que existan ao emitir un novo código de emparellamento.
-  agentControlInstancesPlaceholder: Unha ruta de instancia por liña
-  agentControlInstancesCurrent: "Instancias emparelladas actuais: {ids}"
   useDesktopBackground: Empregar o fondo de pantalla actual do escritorio
   aiAgentApiKey: Chave de API do Axente de IA
   aiAgentEndpoint: Punto de conexión do Axente de IA
