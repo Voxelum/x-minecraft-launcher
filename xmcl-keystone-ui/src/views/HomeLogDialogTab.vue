@@ -4,7 +4,7 @@
       <v-virtual-scroll
         v-if="content === '' && files.length !== 0"
         :key="0"
-        class="visible-scroll v-list h-full max-h-[70vh] overflow-auto select-none"
+        class="visible-scroll v-list h-full max-h-[70vh] overflow-auto"
         :bench="10"
         :items="files.map((name, index) => ({ name, id: `${name}-${index}` }))"
         :item-height="60"
@@ -52,7 +52,7 @@
           />
         </div>
         <v-divider />
-        <LogView v-if="log" class="visible-scroll max-h-[60vh] overflow-auto" :logs="logs" />
+        <LogView v-if="log" class="visible-scroll max-h-[60vh] overflow-auto select-text" :logs="logs" />
         <div v-else class="grid grid-cols-12 gap-4 p-4 h-[60vh] overflow-hidden">
           <pre
             class="visible-scroll surface-rounded-item col-span-12 lg:col-span-8 overflow-auto p-4 m-0 text-xs leading-relaxed log-pre min-w-0 min-h-0 max-h-full"

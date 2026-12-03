@@ -6,9 +6,7 @@
     @update:model-value="onModelUpdate"
   >
     <v-card :title="title">
-      <v-card-text
-        class="select-none"
-      >
+      <v-card-text>
         <slot />
       </v-card-text>
 

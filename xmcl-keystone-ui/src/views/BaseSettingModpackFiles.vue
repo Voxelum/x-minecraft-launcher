@@ -244,7 +244,7 @@
     transition="dialog-transition"
   >
     <div
-      class="select-none flex max-h-[85vh] flex-col overflow-hidden rounded-xl"
+      class="flex max-h-[85vh] flex-col overflow-hidden rounded-xl"
       style="background-color: rgba(var(--v-theme-surface), 1)"
     >
       <!-- Header -->

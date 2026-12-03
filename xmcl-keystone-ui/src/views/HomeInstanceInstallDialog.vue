@@ -5,7 +5,7 @@
     transition="dialog-transition"
     content-class="elevation-0"
   >
-    <v-card class="select-none flex max-h-[90vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-xl">
+    <v-card class="flex max-h-[90vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-xl">
       <!-- Header -->
       <div class="flex shrink-0 items-center px-6 pt-6 pb-4 border-b border-white/5">
         <div class="flex items-center gap-3 flex-grow">

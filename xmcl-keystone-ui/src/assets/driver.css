@@ -14,6 +14,7 @@
   padding: 18px 20px;
   min-width: 290px;
   max-width: 360px;
+  user-select: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 

@@ -8,7 +8,7 @@
       <v-card-title class="text-lg font-bold">
         {{ t('modpackUpdateOrCreate.title') }}
       </v-card-title>
-      <v-card-text class="select-none">
+      <v-card-text>
         {{ t('modpackUpdateOrCreate.description', { name: instanceName }) }}
       </v-card-text>
       <v-divider />

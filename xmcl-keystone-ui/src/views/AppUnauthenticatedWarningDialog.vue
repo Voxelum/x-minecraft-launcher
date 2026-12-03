@@ -5,7 +5,7 @@
     :persistent="true"
     transition="dialog-transition"
   >
-    <v-card class="relative select-none">
+    <v-card class="relative">
       <v-btn
         v-shared-tooltip="() => t('unauthenticatedWarning.cancel')"
         icon="close"

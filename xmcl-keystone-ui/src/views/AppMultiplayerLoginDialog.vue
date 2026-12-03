@@ -254,7 +254,6 @@ async function loginWithBrowser(provider: Extract<XmclOAuthProvider, 'google' | 
   color: rgb(var(--v-theme-on-surface));
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  user-select: none;
   width: 100%;
   position: relative;
   overflow: hidden;

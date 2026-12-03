@@ -610,7 +610,7 @@ async function copyDiagnosticReport() {
     :persistent="repairing"
   >
     <v-card class="flex flex-col overflow-hidden">
-      <v-toolbar color="transparent" density="comfortable" class="px-2 select-none">
+      <v-toolbar color="transparent" density="comfortable" class="px-2">
         <v-icon color="primary" class="ml-2 mr-3">handyman</v-icon>
         <v-toolbar-title class="text-subtitle-1 font-weight-bold">
           {{ t('instanceRepair.title') }}

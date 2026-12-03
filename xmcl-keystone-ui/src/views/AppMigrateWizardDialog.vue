@@ -7,7 +7,7 @@
     max-width="900"
     width="fit-content"
   >
-    <v-card class="overflow-hidden pt-2 w-max max-w-full select-none">
+    <v-card class="overflow-hidden pt-2 w-max max-w-full">
       <v-toolbar class="flex-1 flex-grow-0 px-3" color="transparent" height="64" flat>
         <div class="d-flex align-center justify-center ml-2 ga-3 flex-grow-1">
           <v-icon color="primary" size="24"> local_shipping </v-icon>

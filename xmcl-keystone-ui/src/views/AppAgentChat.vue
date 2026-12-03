@@ -443,6 +443,7 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
 .bubble {
   max-width: 100%;
   min-width: 0;
+  user-select: text;
   padding: 9px 13px;
   border-radius: 12px;
   font-size: 13px;
@@ -477,7 +478,6 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   background: transparent;
   color: rgba(var(--v-theme-on-surface), 0.72);
   cursor: pointer;
-  user-select: none;
   font-size: 12px;
   font-weight: 500;
   text-align: left;

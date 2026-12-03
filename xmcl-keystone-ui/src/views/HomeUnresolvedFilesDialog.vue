@@ -7,7 +7,7 @@
   >
     <div
       data-testid="unresolved-files-dialog"
-      class="select-none flex max-h-[90vh] flex-col overflow-hidden rounded-xl"
+      class="flex max-h-[90vh] flex-col overflow-hidden rounded-xl"
       style="background-color: rgba(var(--v-theme-surface), 1)"
     >
       <!-- Header -->

@@ -7,7 +7,7 @@
     content-class="elevation-0"
     @update:model-value="$emit('update:modelValue', $event)"
   >
-    <div class="visible-scroll flex max-h-[90vh] flex-col overflow-hidden select-none">
+    <div class="visible-scroll flex max-h-[90vh] flex-col overflow-hidden">
       <v-progress-linear
         class="absolute left-0 top-0 z-20 m-0 p-0"
         :active="loading"

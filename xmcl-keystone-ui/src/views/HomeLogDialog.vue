@@ -5,7 +5,7 @@
     :content-props="{ 'aria-labelledby': 'log-dialog-title' }"
   >
     <v-card>
-      <v-toolbar class="select-none" color="warning">
+      <v-toolbar color="warning">
         <v-toolbar-title id="log-dialog-title" class="text-white">
           {{ t("logsCrashes.title") }}
         </v-toolbar-title>

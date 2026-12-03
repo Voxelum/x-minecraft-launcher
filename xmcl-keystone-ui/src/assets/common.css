@@ -802,6 +802,11 @@ a {
 
 .v-dialog > .v-overlay__content {
     border-radius: var(--surface-dialog-radius) !important;
+    user-select: none;
+}
+
+.v-dialog > .v-overlay__content :is(input, textarea, [contenteditable]:not([contenteditable="false"]), pre, code) {
+    user-select: text;
 }
 /* Slim section header used inside filter dropdowns / option panes.
    Mirrors v2's medium-emphasis v-list-subheader without dragging in

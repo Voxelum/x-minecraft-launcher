@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="isShown" aria-labelledby="java-update-title" class="java-update-dialog" max-width="480">
+  <v-dialog v-model="isShown" aria-labelledby="java-update-title" max-width="480">
     <v-card>
       <div class="java-update-header">
         <div class="flex h-10 w-10 items-center justify-center">
@@ -76,10 +76,6 @@ function respond(update: boolean) {
 </script>
 
 <style scoped>
-.java-update-dialog {
-  user-select: none;
-}
-
 .java-update-header {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 40px;
