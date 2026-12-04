@@ -6,6 +6,8 @@ export interface LocalSkin {
   url: string
   source?: string
   slim: boolean
+  /** Cape id bound to this skin (`'none'` for no cape, omitted to keep current account cape). */
+  cape?: string
   dateAdded: number
 }
 
@@ -23,6 +25,8 @@ export interface AddLocalSkinOptions {
 export interface UpdateLocalSkinOptions {
   name?: string
   slim?: boolean
+  /** Pass `null` or `''` to clear the bound cape (keep current account cape). */
+  cape?: string | null
 }
 
 export interface ResolvedPlayerSkin {

@@ -13,6 +13,8 @@ import { SkinViewer, type PlayerObject } from 'skinview3d'
 export const RENDER_WIDTH = 192
 export const RENDER_HEIGHT = 256
 
+const MAX_CACHED_PICTURES = 128
+
 let viewer: SkinViewer | undefined
 let queue: Promise<unknown> = Promise.resolve()
 const pictures = new Map<string, Promise<string>>()
@@ -58,16 +60,32 @@ async function draw(url: string, slim: boolean): Promise<string> {
   return viewer.canvas.toDataURL('image/png')
 }
 
+/** Release the hidden WebGL context once the skin library dialog is closed. */
+export function disposeSkinRender3d() {
+  if (viewer) {
+    viewer.dispose()
+    viewer = undefined
+  }
+}
+
 /** The picture of one skin: drawn once, then the same promise for every card that shows it. */
 export function renderSkin3d(url: string, slim: boolean): Promise<string> {
   const key = `${slim ? 'slim' : 'classic'}\n${url}`
   let picture = pictures.get(key)
-  if (!picture) {
-    picture = queue.catch(() => undefined).then(() => draw(url, slim))
-    queue = picture
+  if (picture) {
+    // Refresh LRU order.
+    pictures.delete(key)
     pictures.set(key, picture)
-    // A skin that failed to load may load later: do not keep the failure.
-    picture.catch(() => pictures.delete(key))
+    return picture
   }
+  picture = queue.catch(() => undefined).then(() => draw(url, slim))
+  queue = picture
+  pictures.set(key, picture)
+  if (pictures.size > MAX_CACHED_PICTURES) {
+    const oldest = pictures.keys().next().value
+    if (oldest !== undefined) pictures.delete(oldest)
+  }
+  // A skin that failed to load may load later: do not keep the failure.
+  picture.catch(() => pictures.delete(key))
   return picture
 }

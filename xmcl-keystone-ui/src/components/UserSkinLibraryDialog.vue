@@ -482,7 +482,7 @@ import SkinView from '@/components/SkinView.vue'
 import UserSkinCard from '@/components/UserSkinCard.vue'
 import UserSkinMosaicaryCatalog from '@/components/UserSkinMosaicaryCatalog.vue'
 import PlayerCape from '@/components/PlayerCape.vue'
-import { useLocalStorage } from '@vueuse/core'
+import { disposeSkinRender3d } from '@/util/skinRender3d'
 import { getDropFilePaths } from '@/composables/dropHandler'
 import { useLocaleError } from '@/composables/error'
 import { useNotifier } from '@/composables/notifier'
@@ -524,11 +524,9 @@ const draftSlim = ref(false)
 const previewAnimation = ref<'idle' | 'walking'>('idle')
 
 /**
- * The cape each skin goes on with, by skin id: a cape id of the account, `none` for no cape, or no
- * entry to leave the account's cape as it is. Kept with the window's own storage: the library's
- * records belong to the launcher's service and have no field for it.
+ * The cape each skin goes on with: a cape id of the account, `none` for no cape, or omitted on the
+ * LocalSkin record to leave the account's cape as it is.
  */
-const capeMemory = useLocalStorage<Record<string, string>>('skinLibrary_capes', {}, { writeDefaults: false })
 const KEEP_CAPE = 'keep'
 const NO_CAPE = 'none'
 const draftCape = ref(KEEP_CAPE)
@@ -540,6 +538,17 @@ watch(draftCape, (choice, before) => {
   showingBack.value = true
   clearTimeout(turnBack)
   turnBack = setTimeout(() => { showingBack.value = false }, 2200)
+})
+onBeforeUnmount(() => {
+  clearTimeout(turnBack)
+  disposeSkinRender3d()
+})
+watch(() => props.modelValue, (open) => {
+  if (!open) {
+    clearTimeout(turnBack)
+    showingBack.value = false
+    disposeSkinRender3d()
+  }
 })
 const capes = computed(() => props.profile?.capes ?? [])
 const capeChoices = computed(() => [
@@ -602,7 +611,7 @@ let selectionRequest = 0
 const currentCape = computed(() => skinModel?.cape.value)
 /** The cape on the preview: the one being chosen while editing, else the one kept for the skin. */
 const previewCape = computed(() => {
-  const chosen = capeOf(isEditorOpen.value && editingSkin.value ? draftCape.value : selectedSkin.value ? capeMemory.value[selectedSkin.value.id] : undefined)
+  const chosen = capeOf(isEditorOpen.value && editingSkin.value ? draftCape.value : selectedSkin.value?.cape)
   if (chosen === null) return undefined
   return chosen ?? currentCape.value
 })
@@ -771,7 +780,7 @@ async function loadAuthorities() {
 function onEditItem(item: SkinLibraryItem) {
   importTab.value = 'file'
   textureSize.value = ''
-  draftCape.value = capeMemory.value[item.id] ?? KEEP_CAPE
+  draftCape.value = item.cape ?? KEEP_CAPE
   editingSkin.value = item
   draftName.value = item.name
   draftUrl.value = item.url
@@ -843,10 +852,6 @@ async function fetchFromUrl() {
 async function onDeleteItem(item: SkinLibraryItem) {
   try {
     await removeSkin(item.id)
-    if (item.id in capeMemory.value) {
-      const { [item.id]: _forgotten, ...others } = capeMemory.value
-      capeMemory.value = others
-    }
     if (selectedSkin.value?.id === item.id) {
       selectedSkin.value = allSkins.value[0] || null
     }
@@ -860,9 +865,11 @@ async function saveDraft(equipImmediately: boolean) {
   isSavingDraft.value = true
   try {
     if (editingSkin.value) {
-      const updated = await updateSkin(editingSkin.value.id, { name: draftName.value.trim(), slim: draftSlim.value })
-      const { [editingSkin.value.id]: _previous, ...others } = capeMemory.value
-      capeMemory.value = draftCape.value === KEEP_CAPE ? others : { ...others, [editingSkin.value.id]: draftCape.value }
+      const updated = await updateSkin(editingSkin.value.id, {
+        name: draftName.value.trim(),
+        slim: draftSlim.value,
+        cape: draftCape.value === KEEP_CAPE ? null : draftCape.value,
+      })
       selectedSkin.value = updated
       notify({ level: 'success', title: t('userSkin.skinUpdated') })
     } else {
@@ -946,7 +953,7 @@ async function equipSelectedSkin(targetSkin?: SkinLibraryItem) {
     skinModel.skin.value = item.url
     skinModel.slim.value = item.slim
     // The cape kept for this skin goes on with it; a cape the account no longer has is left alone.
-    const cape = capeOf(capeMemory.value[item.id])
+    const cape = capeOf(item.cape)
     if (cape !== undefined && skinModel.canUploadCape.value) skinModel.cape.value = cape ?? undefined
     await skinModel.save()
     await setEquippedSkin(accountKey.value, item.id)

@@ -205,10 +205,17 @@ export class LocalSkinService extends AbstractService implements ILocalSkinServi
       const index = this.state.skins.findIndex(skin => skin.id === id)
       if (index === -1) throw new Error(`Cannot find local skin ${id}`)
       const original = this.state.skins[index]
-      const updated = {
+      const updated: LocalSkin = {
         ...original,
         ...(options.name === undefined ? {} : { name: options.name.trim() || original.name }),
         ...(options.slim === undefined ? {} : { slim: options.slim }),
+      }
+      if (options.cape !== undefined) {
+        if (options.cape) {
+          updated.cape = options.cape
+        } else {
+          delete updated.cape
+        }
       }
       this.state.skins[index] = updated
       try {

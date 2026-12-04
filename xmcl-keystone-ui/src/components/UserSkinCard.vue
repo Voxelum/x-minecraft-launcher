@@ -108,7 +108,7 @@ watch(() => [props.skin.url, props.skin.slim] as const, ([url, slim]) => {
   picture.value = ''
   if (!url) return
   renderSkin3d(url, !!slim).then((made) => {
-    if (props.skin.url === url) picture.value = made
+    if (props.skin.url === url && !!props.skin.slim === !!slim) picture.value = made
   }, () => {
     // Stays flat: a skin the 3D view cannot read still shows from the front.
   })
