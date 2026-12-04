@@ -1,7 +1,8 @@
 <template>
   <v-dialog
     :model-value="modelValue"
-    max-width="1040"
+    :width="1040"
+    max-width="calc(100vw - 32px)"
     content-class="elevation-0"
     @update:model-value="$emit('update:modelValue', $event)"
   >
@@ -13,27 +14,40 @@
           <div class="text-xs font-bold uppercase tracking-wider opacity-60">
             {{ t('userSkin.preview') }}
           </div>
-          <v-chip
-            size="small"
-            :color="previewSlim ? 'purple' : 'blue'"
-            variant="tonal"
-            class="font-medium"
+          <v-btn-toggle
+            v-model="previewAnimation"
+            mandatory
+            density="compact"
+            variant="outlined"
+            divided
+            color="primary"
+            class="preview-pose"
           >
-            {{ previewSlim ? t('userSkin.slim') : t('userSkin.classic') }}
-          </v-chip>
+            <v-btn value="idle" size="small" :title="t('userSkin.poseStand')" :aria-label="t('userSkin.poseStand')">
+              <v-icon size="18">accessibility_new</v-icon>
+            </v-btn>
+            <v-btn value="walking" size="small" :title="t('userSkin.poseWalk')" :aria-label="t('userSkin.poseWalk')">
+              <v-icon size="18">directions_walk</v-icon>
+            </v-btn>
+          </v-btn-toggle>
         </div>
 
-        <!-- 3D Skin Viewer -->
-        <div class="w-full flex-1 flex items-center justify-center my-2 relative">
+        <!-- 3D Skin Viewer: the canvas fills this area, which keeps the height the viewer used to have -->
+        <div class="w-full flex-1 min-h-[330px] flex items-center justify-center my-2 relative">
           <SkinView
             v-if="modelValue && previewUrl"
             :paused="false"
             :height="330"
             :skin="previewUrl"
             :slim="previewSlim"
-            :cape="currentCape"
+            :cape="previewCape"
             :name="''"
-            animation="idle"
+            :animation="previewAnimation"
+            :zoom="0.85"
+            :facing="showingBack ? 'back' : 'front'"
+            fill
+            pan
+            follow-pointer
             @model="onModelDetected"
             @error="onSkinLoadError"
           />
@@ -43,12 +57,49 @@
           </div>
         </div>
 
+        <!-- While adding or editing: the name and the model of the skin, beside its preview -->
+        <div v-if="isEditorOpen" class="w-full flex flex-col gap-2.5">
+          <v-text-field
+            v-model="draftName"
+            :label="t('userSkin.skinName')"
+            :placeholder="t('userSkin.skinNamePlaceholder')"
+            variant="outlined"
+            density="compact"
+            hide-details
+          />
+          <v-btn-toggle
+            v-model="draftSlim"
+            mandatory
+            density="compact"
+            variant="outlined"
+            divided
+            color="primary"
+            class="preview-model w-full"
+          >
+            <v-btn :value="false" size="small" class="flex-1">
+              {{ t('userSkin.classic') }}
+            </v-btn>
+            <v-btn :value="true" size="small" class="flex-1">
+              {{ t('userSkin.slim') }}
+            </v-btn>
+          </v-btn-toggle>
+        </div>
+
         <!-- Selected Skin Title & Controls -->
-        <div class="w-full flex flex-col gap-3">
-          <div class="text-center">
-            <div class="text-base font-bold truncate px-2" :title="previewName">
+        <div v-else class="w-full flex flex-col gap-3">
+          <div class="flex items-center justify-center gap-2 px-2">
+            <div class="text-base font-bold truncate" :title="previewName">
               {{ previewName || t('userSkin.noSkinSelected') }}
             </div>
+            <v-chip
+              v-if="previewUrl"
+              size="x-small"
+              :color="previewSlim ? 'purple' : 'blue'"
+              variant="tonal"
+              class="flex-none font-medium"
+            >
+              {{ previewSlim ? t('userSkin.slim') : t('userSkin.classic') }}
+            </v-chip>
           </div>
 
           <!-- Action Buttons -->
@@ -73,11 +124,11 @@
                 size="default"
                 class="flex-1"
                 height="40"
-                :disabled="isEditorOpen || !canSaveCurrentToLibrary"
-                @click="saveCurrentToLibrary"
+                :disabled="isEditorOpen || !selectedSkin"
+                @click="selectedSkin && onEditItem(selectedSkin)"
               >
-                <v-icon start size="16">bookmark_add</v-icon>
-                {{ t('userSkin.saveCurrent') }}
+                <v-icon start size="16">edit</v-icon>
+                {{ t('userSkin.edit') }}
               </v-btn>
 
               <v-btn
@@ -92,7 +143,36 @@
               >
                 <v-icon size="18">download</v-icon>
               </v-btn>
+
+              <v-btn
+                variant="tonal"
+                color="error"
+                size="default"
+                icon
+                width="40"
+                height="40"
+                :title="t('shared.delete')"
+                :aria-label="t('shared.delete')"
+                :disabled="isEditorOpen || !selectedSkin"
+                @click="selectedSkin && onDeleteItem(selectedSkin)"
+              >
+                <v-icon size="18">delete</v-icon>
+              </v-btn>
             </div>
+              <!-- Only while the skin on the account is not in the wardrobe yet: once it is, there is nothing to add -->
+              <v-btn
+                v-if="canSaveCurrentToLibrary || isSavingCurrentSkin"
+                variant="text"
+                size="default"
+                block
+                height="40"
+                :disabled="isEditorOpen"
+                :loading="isSavingCurrentSkin"
+                @click="saveCurrentToLibrary"
+              >
+                <v-icon start size="16">bookmark_add</v-icon>
+                {{ t('userSkin.saveAccountSkin') }}
+              </v-btn>
           </div>
         </div>
       </div>
@@ -134,41 +214,47 @@
 
           <div class="flex-1 min-h-0 flex flex-col">
             <div class="min-h-0 flex-1 overflow-y-auto pr-2">
-              <div class="mb-3 grid grid-cols-1 items-end gap-3 md:grid-cols-2">
-                <div>
-                  <div class="text-xs font-bold uppercase opacity-70 mb-2">
-                    {{ t('userSkin.skinName') }}
+              <div v-if="editingSkin" class="flex flex-col gap-6">
+                <!-- The cape this skin goes on with: shown on the preview at once, kept with the skin -->
+                <section>
+                  <div class="text-xs font-bold uppercase opacity-70">{{ t('userSkin.skinCape') }}</div>
+                  <div class="mt-1 mb-3 text-xs opacity-50">{{ t('userSkin.skinCapeHint') }}</div>
+                  <div v-if="capes.length" role="radiogroup" :aria-label="t('userSkin.skinCape')" class="cape-choices">
+                    <button
+                      v-for="choice in capeChoices"
+                      :key="choice.value"
+                      type="button"
+                      role="radio"
+                      class="cape-choice"
+                      :class="{ 'cape-choice--on': draftCape === choice.value }"
+                      :aria-checked="draftCape === choice.value"
+                      :title="choice.title"
+                      @click="draftCape = choice.value"
+                    >
+                      <span class="cape-choice-picture">
+                        <PlayerCape v-if="choice.url" :src="choice.url" class="cape-choice-cape" />
+                        <v-icon v-else size="22" class="opacity-50">{{ choice.icon }}</v-icon>
+                      </span>
+                      <span class="cape-choice-name">{{ choice.title }}</span>
+                    </button>
                   </div>
-                  <v-text-field
-                    v-model="draftName"
-                    :placeholder="t('userSkin.skinNamePlaceholder')"
-                    variant="outlined"
-                    density="compact"
-                    hide-details
-                  />
-                </div>
+                  <div v-else class="text-sm opacity-60">{{ t('userSkin.noCapes') }}</div>
+                </section>
 
-                <div>
-                  <v-btn-toggle
-                    v-model="draftSlim"
-                    mandatory
-                    density="compact"
-                    class="w-full surface-panel"
-                    rounded="lg"
-                  >
-                    <v-btn :value="false" class="flex-1 font-semibold">
-                      <v-icon size="18" class="mr-2">accessibility_new</v-icon>
-                      {{ t('userSkin.classic') }}
-                    </v-btn>
-                    <v-btn :value="true" class="flex-1 font-semibold">
-                      <v-icon size="18" class="mr-2">accessibility</v-icon>
-                      {{ t('userSkin.slim') }}
-                    </v-btn>
-                  </v-btn-toggle>
-                </div>
+                <!-- The skin's own file, as it is: what the figure on the left is drawn from -->
+                <section>
+                  <div class="mb-3 text-xs font-bold uppercase opacity-70">{{ t('userSkin.skinTexture') }}</div>
+                  <div class="flex items-center gap-4">
+                    <img :src="editingSkin.url" alt="" class="skin-texture" draggable="false" @load="onTextureLoad">
+                    <div class="flex flex-col gap-1 text-sm">
+                      <span v-if="textureSize" class="font-semibold tabular-nums">{{ textureSize }}</span>
+                      <span class="opacity-60">{{ draftSlim ? t('userSkin.slim') : t('userSkin.classic') }}</span>
+                      <span class="mt-2 text-xs opacity-50">{{ t('userSkin.editHint') }}</span>
+                    </div>
+                  </div>
+                </section>
               </div>
-
-              <div v-if="!editingSkin">
+              <div v-else>
                 <v-tabs v-model="importTab" density="compact" color="primary" class="mb-3">
                   <v-tab value="file" class="font-semibold text-sm">
                     <v-icon size="19" class="mr-2">folder_open</v-icon>
@@ -178,7 +264,10 @@
                     <v-icon size="19" class="mr-2">link</v-icon>
                     {{ t('userSkin.urlOrPlayer') }}
                   </v-tab>
-                  <v-tab value="mosaicary" class="font-semibold text-sm">Mosaicary</v-tab>
+                  <v-tab value="mosaicary" class="font-semibold text-sm">
+                    <v-icon size="19" class="mr-2">auto_awesome_mosaic</v-icon>
+                    {{ t('userSkin.catalog') }}
+                  </v-tab>
                 </v-tabs>
 
                 <v-window v-model="importTab">
@@ -261,13 +350,15 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-end gap-2 mt-3 pt-3 shrink-0 flex-wrap border-t border-[rgba(var(--v-theme-on-surface),0.08)]">
+            <div ref="actions" class="flex items-center justify-end gap-2 mt-3 pt-3 shrink-0 flex-wrap border-t border-[rgba(var(--v-theme-on-surface),0.08)]">
               <v-btn variant="text" class="px-5" @click="closeEditor">
                 {{ t('shared.cancel') }}
               </v-btn>
               <v-btn
                 color="primary"
-                class="px-6 font-semibold"
+                :variant="editingSkin ? 'elevated' : 'tonal'"
+                class="dialog-action px-6 font-semibold"
+                :style="actionColors"
                 :disabled="!canSaveDraft"
                 @click="saveDraft(false)"
               >
@@ -276,7 +367,9 @@
               <v-btn
                 v-if="!editingSkin"
                 color="success"
-                class="px-6 font-semibold"
+                variant="elevated"
+                class="dialog-action px-6 font-semibold"
+                :style="actionColors"
                 :disabled="!canSaveDraft || !canUploadSkin"
                 @click="saveDraft(true)"
               >
@@ -365,8 +458,6 @@
               :is-equipped="isItemEquipped(item)"
               @select="selectedSkin = item"
               @equip="onEquipItem"
-              @edit="onEditItem"
-              @delete="onDeleteItem"
             />
           </div>
 
@@ -390,6 +481,8 @@
 import SkinView from '@/components/SkinView.vue'
 import UserSkinCard from '@/components/UserSkinCard.vue'
 import UserSkinMosaicaryCatalog from '@/components/UserSkinMosaicaryCatalog.vue'
+import PlayerCape from '@/components/PlayerCape.vue'
+import { disposeSkinRender3d } from '@/util/skinRender3d'
 import { getDropFilePaths } from '@/composables/dropHandler'
 import { useLocaleError } from '@/composables/error'
 import { useNotifier } from '@/composables/notifier'
@@ -427,7 +520,84 @@ const isSavingDraft = ref(false)
 const draftName = ref('')
 const draftUrl = ref('')
 const draftSlim = ref(false)
+/** What the figure in the preview does: stands, or walks. */
+const previewAnimation = ref<'idle' | 'walking'>('idle')
+
+/**
+ * The cape each skin goes on with: a cape id of the account, `none` for no cape, or omitted on the
+ * LocalSkin record to leave the account's cape as it is.
+ */
+const KEEP_CAPE = 'keep'
+const NO_CAPE = 'none'
+const draftCape = ref(KEEP_CAPE)
+/** A cape is worn on the back: the figure turns round for a moment when one is chosen, to show it. */
+const showingBack = ref(false)
+let turnBack: ReturnType<typeof setTimeout> | undefined
+watch(draftCape, (choice, before) => {
+  if (!editingSkin.value || before === undefined || choice === KEEP_CAPE || choice === NO_CAPE) return
+  showingBack.value = true
+  clearTimeout(turnBack)
+  turnBack = setTimeout(() => { showingBack.value = false }, 2200)
+})
+onBeforeUnmount(() => {
+  clearTimeout(turnBack)
+  disposeSkinRender3d()
+})
+watch(() => props.modelValue, (open) => {
+  if (!open) {
+    clearTimeout(turnBack)
+    showingBack.value = false
+    disposeSkinRender3d()
+  }
+})
+const capes = computed(() => props.profile?.capes ?? [])
+const capeChoices = computed(() => [
+  { value: KEEP_CAPE, title: t('userSkin.keepCape'), icon: 'history', url: '' },
+  { value: NO_CAPE, title: t('userCape.noCape'), icon: 'block', url: '' },
+  ...capes.value.map(cape => ({ value: cape.id, title: cape.alias || cape.id, icon: '', url: cape.url })),
+])
+
+/** The cape a remembered choice stands for: a url, `null` for none, `undefined` to leave it. */
+function capeOf(choice: string | undefined): string | null | undefined {
+  if (!choice || choice === KEEP_CAPE) return undefined
+  if (choice === NO_CAPE) return null
+  return capes.value.find(cape => cape.id === choice)?.url
+}
+
+const textureSize = ref('')
+function onTextureLoad(event: Event) {
+  const image = event.target as HTMLImageElement
+  textureSize.value = `${image.naturalWidth} × ${image.naturalHeight}`
+}
 const importTab = ref('file')
+
+/**
+ * Text on the filled buttons below, dark or light by the theme's own colour. A light theme colour
+ * (the default green among them) with white on it is hard to read, and the colour is the user's
+ * to choose, so it is measured rather than assumed. Set on the buttons themselves: each carries the
+ * theme's class, which would set the colours again under anything set on the row.
+ */
+const actions = ref<HTMLElement>()
+const actionColors = ref<Record<string, string>>({})
+function readableOn(rgb: string) {
+  const [r, g, b] = rgb.split(',').map(part => Number(part.trim()) / 255)
+  if ([r, g, b].some(part => Number.isNaN(part))) return undefined
+  const linear = (c: number) => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  const light = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+  // WCAG contrast against black and against white: the larger one wins.
+  return (light + 0.05) / 0.05 >= 1.05 / (light + 0.05) ? '0,0,0' : '255,255,255'
+}
+function measureActionColors() {
+  if (!actions.value) return
+  const style = getComputedStyle(actions.value)
+  const colors: Record<string, string> = {}
+  for (const name of ['primary', 'success']) {
+    const on = readableOn(style.getPropertyValue(`--v-theme-${name}`))
+    if (on) colors[`--v-theme-on-${name}`] = on
+  }
+  actionColors.value = colors
+}
+watch(actions, () => nextTick(measureActionColors))
 const mosaicarySelection = ref<{ id: string; name: string; url: string; slim: boolean }>()
 const urlInput = ref('')
 const isFetchingUrl = ref(false)
@@ -439,6 +609,12 @@ const currentSkinSaves = new Map<string, Promise<SkinLibraryItem>>()
 let selectionRequest = 0
 
 const currentCape = computed(() => skinModel?.cape.value)
+/** The cape on the preview: the one being chosen while editing, else the one kept for the skin. */
+const previewCape = computed(() => {
+  const chosen = capeOf(isEditorOpen.value && editingSkin.value ? draftCape.value : selectedSkin.value?.cape)
+  if (chosen === null) return undefined
+  return chosen ?? currentCape.value
+})
 const authorityItems = computed(() => [
   {
     title: 'Minecraft',
@@ -603,6 +779,8 @@ async function loadAuthorities() {
 
 function onEditItem(item: SkinLibraryItem) {
   importTab.value = 'file'
+  textureSize.value = ''
+  draftCape.value = item.cape ?? KEEP_CAPE
   editingSkin.value = item
   draftName.value = item.name
   draftUrl.value = item.url
@@ -687,7 +865,11 @@ async function saveDraft(equipImmediately: boolean) {
   isSavingDraft.value = true
   try {
     if (editingSkin.value) {
-      const updated = await updateSkin(editingSkin.value.id, { name: draftName.value.trim(), slim: draftSlim.value })
+      const updated = await updateSkin(editingSkin.value.id, {
+        name: draftName.value.trim(),
+        slim: draftSlim.value,
+        cape: draftCape.value === KEEP_CAPE ? null : draftCape.value,
+      })
       selectedSkin.value = updated
       notify({ level: 'success', title: t('userSkin.skinUpdated') })
     } else {
@@ -770,6 +952,9 @@ async function equipSelectedSkin(targetSkin?: SkinLibraryItem) {
   try {
     skinModel.skin.value = item.url
     skinModel.slim.value = item.slim
+    // The cape kept for this skin goes on with it; a cape the account no longer has is left alone.
+    const cape = capeOf(item.cape)
+    if (cape !== undefined && skinModel.canUploadCape.value) skinModel.cape.value = cape ?? undefined
     await skinModel.save()
     await setEquippedSkin(accountKey.value, item.id)
     selectedSkin.value = item
@@ -803,5 +988,96 @@ function onEquipItem(item: SkinLibraryItem) {
 
 .authority-select {
   width: 190px;
+}
+
+.cape-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  gap: 0.625rem;
+}
+
+.cape-choice {
+  display: flex;
+  border: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.375rem;
+  border-radius: 0.75rem;
+  background: rgba(var(--v-theme-on-surface), 0.03);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cape-choice:hover {
+  background: rgba(var(--v-theme-on-surface), 0.07);
+}
+
+.cape-choice.cape-choice--on {
+  background: rgba(var(--v-theme-primary), 0.1);
+  box-shadow: inset 0 0 0 1.5px rgba(var(--v-theme-primary), 0.5);
+}
+
+.cape-choice:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: -2px;
+}
+
+.cape-choice-picture {
+  display: flex;
+  width: 40px;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The launcher's cape picture is 80 by 120; here it sits at half that. */
+.cape-choice-cape {
+  flex: none;
+  transform: scale(0.5);
+}
+
+.cape-choice-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.skin-texture {
+  width: 128px;
+  height: 128px;
+  flex: none;
+  border-radius: 8px;
+  background-color: rgba(var(--v-theme-on-surface), 0.06);
+  background-image:
+    linear-gradient(45deg, rgba(var(--v-theme-on-surface), 0.05) 25%, transparent 25%, transparent 75%, rgba(var(--v-theme-on-surface), 0.05) 75%),
+    linear-gradient(45deg, rgba(var(--v-theme-on-surface), 0.05) 25%, transparent 25%, transparent 75%, rgba(var(--v-theme-on-surface), 0.05) 75%);
+  background-position: 0 0, 8px 8px;
+  background-size: 16px 16px;
+  image-rendering: pixelated;
+}
+
+.preview-pose .v-btn {
+  min-width: 0;
+  padding: 0 0.5rem;
+}
+
+.preview-model .v-btn {
+  min-width: 0;
+  padding: 0 0.5rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Disabled, these read as disabled: grey, not the same colour faded to white on white. */
+.dialog-action.v-btn--disabled {
+  opacity: 1;
+  background: rgba(var(--v-theme-on-surface), 0.08) !important;
+  color: rgba(var(--v-theme-on-surface), 0.38) !important;
+  box-shadow: none !important;
 }
 </style>

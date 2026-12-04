@@ -42,7 +42,7 @@ export const useUserSkinLibrary = createSharedComposable(() => {
     equippedSkinIds.value = Object.fromEntries(Object.entries(equippedSkinIds.value).filter(([, skinId]) => skinId !== id))
   }
 
-  async function updateSkin(id: string, updates: Partial<Pick<SkinLibraryItem, 'name' | 'slim'>>) {
+  async function updateSkin(id: string, updates: { name?: string; slim?: boolean; cape?: string | null }) {
     const updated = await service.updateSkin(id, updates)
     const index = customSkins.value.findIndex(s => s.id === id)
     if (index !== -1) {

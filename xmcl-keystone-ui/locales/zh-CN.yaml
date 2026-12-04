@@ -2702,10 +2702,31 @@ userSkin:
   mosaicaryModel: 模型
   mosaicaryAllModels: 所有模型
   mosaicaryFailed: 无法加载 Mosaicary 皮肤目录，请重新搜索。
-  mosaicaryFound: 采集自玩家
-  mosaicaryAuthor: 作者：{author}
-  mosaicaryPrevious: 上一页
-  mosaicaryNext: 下一页
+  catalog: "皮肤目录"
+  mosaicarySort: "排序"
+  mosaicaryPopular: "热门"
+  mosaicaryNewest: "最新"
+  mosaicaryCount: "共 {count} 个皮肤"
+  mosaicaryRetry: "重试"
+  saveAccountSkin: "将账号皮肤加入衣柜"
+  skinCape: "此皮肤的披风"
+  skinCapeHint: "与皮肤一起穿上，并为此皮肤记住。"
+  keepCape: "不更改"
+  noCapes: "此账号没有披风。"
+  skinTexture: "贴图"
+  poseStand: "站立"
+  poseWalk: "行走"
+  editHint: "名称和模型在左侧预览旁修改。"
+  mosaicaryBannerLine: "Minecraft 皮肤、模型和 Axiom 蓝图"
+  mosaicaryCategory: "分类"
+  mosaicaryAnyCategory: "全部分类"
+  mosaicaryGirls: "女生"
+  mosaicaryBoys: "男生"
+  mosaicaryCharacters: "角色"
+  mosaicaryCreatures: "生物"
+  mosaicaryTags: "标签"
+  mosaicaryTagsAny: "任一"
+  mosaicaryTagsAll: "全部"
   import: 导入皮肤
   importFile: 从文件导入
   importLink: 从链接导入

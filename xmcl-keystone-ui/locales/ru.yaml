@@ -1648,6 +1648,8 @@ shaderPack:
   search: Поиск шейдер-паков...
 shared:
   reset: Сбросить
+  save: Сохранить
+  failed: Не удалось
   close: Закрыть
   pressKeyCombination: Нажмите сочетание клавиш...
   add: Добавить
@@ -1865,10 +1867,31 @@ userSkin:
   mosaicaryModel: "Модель"
   mosaicaryAllModels: "Все модели"
   mosaicaryFailed: "Не удалось загрузить каталог Mosaicary. Повторите поиск."
-  mosaicaryFound: "Найден у игрока"
-  mosaicaryAuthor: "Автор: {author}"
-  mosaicaryPrevious: "Предыдущая страница"
-  mosaicaryNext: "Следующая страница"
+  catalog: "Каталог"
+  mosaicarySort: "Сортировка"
+  mosaicaryPopular: "Популярные"
+  mosaicaryNewest: "Новые"
+  mosaicaryCount: "Скинов: {count}"
+  mosaicaryRetry: "Повторить"
+  saveAccountSkin: "Добавить скин аккаунта в гардероб"
+  skinCape: "Плащ к этому скину"
+  skinCapeHint: "Надевается вместе со скином и запоминается за ним."
+  keepCape: "Не менять"
+  noCapes: "У аккаунта нет плащей."
+  skinTexture: "Текстура"
+  poseStand: "Стоять"
+  poseWalk: "Идти"
+  editHint: "Название и модель меняются слева, у предпросмотра."
+  mosaicaryBannerLine: "Скины, модели и чертежи для Minecraft"
+  mosaicaryCategory: "Категория"
+  mosaicaryAnyCategory: "Любая категория"
+  mosaicaryGirls: "Девушки"
+  mosaicaryBoys: "Парни"
+  mosaicaryCharacters: "Персонажи"
+  mosaicaryCreatures: "Существа"
+  mosaicaryTags: "Теги"
+  mosaicaryTagsAny: "Любой"
+  mosaicaryTagsAll: "Все"
   import: Импортировать скин
   importFile: Импортировать из файла
   importLink: Импортировать из ссылки
@@ -1908,7 +1931,8 @@ userSkin:
   saveToLibrary: Сохранить в гардеробе
   saveAndEquip: Сохранить и надеть
   equip: Надеть
-  equipToAccount: Надеть в учётной записи Minecraft
+  equipToAccount: Надеть на аккаунт
+  invalidImage: "Выберите правильную картинку скина Minecraft."
   equipped: Надет
   noSkinSelected: Скин не выбран
   saveCurrent: Сохранить текущий
@@ -2003,3 +2027,35 @@ blueprint:
     action: Заменить
   formats:
     structure: Структура Vanilla
+minecraftFriends:
+  accept: Принять
+  add: Добавить друга
+  addPlaceholder: Ник в Minecraft
+  addedRelative: Добавлен {time}
+  errors:
+    cannotAddSelf: Нельзя отправить заявку в друзья самому себе.
+    duplicate: Этот игрок уже в списке.
+    friendsDisabled: В аккаунте Minecraft друзья выключены или недоступны. Включите их в настройках аккаунта Minecraft и попробуйте снова.
+    generic: Что-то пошло не так. Попробуйте ещё раз.
+    invalidName: "Ник в Minecraft: от 3 до 16 символов."
+    inviteRejected: У этого игрока друзья выключены, или он не принимает заявки.
+    tokenExpired: Сеанс Microsoft истёк. Войдите снова.
+    unknownProfile: Игрок с таким ником не найден.
+  expiresRelative: Истекает {time}
+  friends: Друзья
+  heroEmptyHint: Добавьте игрока Minecraft по нику выше, чтобы отправить заявку в друзья.
+  heroEmptyTitle: Список друзей пуст
+  incoming: Входящие заявки
+  incomingHint: "1 входящая заявка | Входящих заявок: {count}"
+  notifyAdded: Заявка в друзья отправлена игроку {name}
+  outgoing: Исходящие заявки
+  privacy:
+    acceptInvites: Принимать заявки в друзья
+    acceptInvitesHint: Если выключено, другие игроки не смогут отправлять вам заявки.
+    friendsEnabled: Список друзей включён
+  reconnectAction: Переподключить
+  requiresMicrosoft: Друзья доступны после входа через аккаунт Microsoft.
+  scopedTo: Вход выполнен как {name}
+  send: Отправить
+  title: Друзья Minecraft
+  unsupported: Друзья доступны только для аккаунтов Microsoft.

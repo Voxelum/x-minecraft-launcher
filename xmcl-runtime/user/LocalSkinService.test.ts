@@ -163,4 +163,21 @@ describe('LocalSkinService', () => {
   test('rejects an unregistered yggdrasil authority', async () => {
     await expect(service.resolveSkin('https://unknown.example/yggdrasil', 'Steve')).rejects.toThrow('Unknown Yggdrasil authority')
   })
+
+  test('persists and clears a cape binding via updateSkin', async () => {
+    const source = join(appDataPath, 'source.png')
+    await writeFile(source, png)
+    const added = await service.addSkin({ name: 'With Cape', source, slim: false })
+
+    const bound = await service.updateSkin(added.id, { cape: 'cape-1' })
+    expect(bound.cape).toBe('cape-1')
+    expect((await readJson(join(appDataPath, 'closet', 'index.json'))).skins[0].cape).toBe('cape-1')
+
+    const noCape = await service.updateSkin(added.id, { cape: 'none' })
+    expect(noCape.cape).toBe('none')
+
+    const cleared = await service.updateSkin(added.id, { cape: null })
+    expect(cleared.cape).toBeUndefined()
+    expect('cape' in (await readJson(join(appDataPath, 'closet', 'index.json'))).skins[0]).toBe(false)
+  })
 })
