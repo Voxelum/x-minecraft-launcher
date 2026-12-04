@@ -40,6 +40,23 @@ test('rejects traversal, prefix siblings and linked ancestors without modifying 
   expect(await readFile(join(root, 'backups-other', 'data.zip'), 'utf8')).toBe('OLD')
 })
 
+test('allows safeBackupPath under a symlinked parent directory while still rejecting symlinks below root', async () => {
+  const realHome = join(root, 'var', 'home', 'user')
+  const appDir = join(realHome, '.config', 'xmcl')
+  await mkdir(appDir, { recursive: true })
+  const linkedHome = join(root, 'home')
+  await symlink(join(root, 'var', 'home'), linkedHome, process.platform === 'win32' ? 'junction' : 'dir')
+
+  const aliasedAppDir = join(linkedHome, 'user', '.config', 'xmcl')
+  const resolved = await safeBackupPath(aliasedAppDir, 'setting.json')
+  expect(resolved).toBe(join(appDir, 'setting.json'))
+
+  const outside = join(root, 'outside')
+  await mkdir(outside)
+  await symlink(outside, join(appDir, 'escaped'), process.platform === 'win32' ? 'junction' : 'dir')
+  await expect(safeBackupPath(aliasedAppDir, 'escaped/setting.json')).rejects.toThrow()
+})
+
 function manifest() {
   return { version: 1, createdAt: Date.now(), appVersion: '1', includes: { settings: false, collections: false, themes: false, instances: [{ id: 'demo', folderName: 'demo', name: 'demo', includesSaves: false, includesConfigs: true, includesMods: false, includesResourcePacks: false, includesShaderPacks: false }] } }
 }

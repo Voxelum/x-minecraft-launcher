@@ -113,3 +113,21 @@ test('deletion rejects foreign files and import rejects a linked screenshot dire
   s.app.registry.get = async () => ({ state: { all: { [otherInstance]: {} } } })
   await expect(s.importScreenshots(otherInstance, [outside])).rejects.toThrow()
 })
+
+test('allows screenshots under a symlinked system ancestor (e.g. /home -> /var/home) while rejecting a symlinked screenshots folder', async () => {
+  const realHome = join(root, 'var', 'home', 'user')
+  const realInstance = join(realHome, '.config', 'xmcl', 'instances', 'demo')
+  await mkdir(join(realInstance, 'screenshots'), { recursive: true })
+  const linkedHome = join(root, 'home')
+  await symlink(join(root, 'var', 'home'), linkedHome, process.platform === 'win32' ? 'junction' : 'dir')
+
+  const aliasedInstance = join(linkedHome, 'user', '.config', 'xmcl', 'instances', 'demo')
+  const aliasedImage = join(aliasedInstance, 'screenshots', 'shot.png')
+  await writeFile(aliasedImage, 'OLD')
+  expect(await safeScreenshotPath(aliasedInstance, url(aliasedImage))).toBe(aliasedImage)
+
+  const aliasedBadInstance = join(linkedHome, 'user', '.config', 'xmcl', 'instances', 'bad')
+  await mkdir(aliasedBadInstance, { recursive: true })
+  await symlink(join(root, 'instance', 'screenshots'), join(aliasedBadInstance, 'screenshots'), process.platform === 'win32' ? 'junction' : 'dir')
+  await expect(safeScreenshotPath(aliasedBadInstance, url(join(aliasedBadInstance, 'screenshots', 'shot.png')))).rejects.toThrow()
+})
