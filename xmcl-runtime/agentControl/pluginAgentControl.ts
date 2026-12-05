@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
@@ -22,6 +22,8 @@ import {
 import { ignoredAgentControlHost, resolveAgentControlConfig } from './agentControlConfig'
 import { createServiceLauncherPort } from './servicePort'
 import { createAgentControlRuntime, kAgentControl } from './runtime'
+import { ResourceDomain } from '@xmcl/resource'
+import { kResourceManager } from '~/resource'
 import { kSettings } from '~/settings'
 
 /**
@@ -86,7 +88,32 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
             return mods.installToServerInstance({ path: instancePath, files })
           },
           async getInstalledMods(instancePath) {
+            const modsDir = join(instancePath, ResourceDomain.Mods)
+            const entries = await readdir(modsDir).catch(() => [] as string[])
+            const expectedCount = entries.filter((name) => /\.(jar|zip|litemod)(\.disabled)?$/i.test(name)).length
             const state = await mods.watch(instancePath)
+            const resourceManager = await app.registry.get(kResourceManager)
+            const watched = resourceManager.getWatched(modsDir) as { revalidate?: () => Promise<void> } | undefined
+            if (watched?.revalidate) {
+              await watched.revalidate()
+            }
+            // watchResourcesDirectory batches state.filesUpdates via a 500ms AggregateExecutor
+            // and parses uncached jars asynchronously in its worker queue. Wait briefly for
+            // state.files to settle when the directory has mod files.
+            if (expectedCount > 0 && state.files.length < expectedCount) {
+              const deadline = Date.now() + 8000
+              let lastCount = state.files.length
+              let stableSince = Date.now()
+              while (Date.now() < deadline && state.files.length < expectedCount) {
+                await new Promise((resolve) => setTimeout(resolve, 150))
+                if (state.files.length !== lastCount) {
+                  lastCount = state.files.length
+                  stableSince = Date.now()
+                } else if (lastCount > 0 && Date.now() - stableSince >= 1000) {
+                  break
+                }
+              }
+            }
             return state.files.map((file) => ({
               fileName: file.fileName,
               enabled: !file.fileName.endsWith('.disabled'),
