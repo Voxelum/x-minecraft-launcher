@@ -1,4 +1,4 @@
-import { parseSemanticVersion, parseVersion, parseVersionRange, VersionRange } from '@xmcl/semver'
+import { MavenVersionRange, parseSemanticVersion, parseVersion, parseVersionRange } from '@xmcl/semver'
 import type { ModDependencies, ModDependency } from './mod_dependencies'
 
 export type Compatible = 'maybe' | boolean
@@ -67,10 +67,10 @@ export function getModCompatiblity(dep: ModDependency, version: string): Compati
   if (dep.versionRange) {
     // Resolve version range compatibility
     const versionRange = dep.versionRange
-    let range: VersionRange | undefined
+    let range: MavenVersionRange | undefined
     let currentVersion: ReturnType<typeof parseVersion> | undefined
     try {
-      range = VersionRange.createFromVersionSpec(versionRange)
+      range = MavenVersionRange.createFromVersionSpec(versionRange)
     } catch {
       range = undefined
     }

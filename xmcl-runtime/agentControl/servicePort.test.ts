@@ -126,4 +126,99 @@ describe('service launcher port', () => {
     expect(source.includes('getOfficialUserProfile')).toBe(false)
     expect(source.includes('accessToken')).toBe(false)
   })
+
+  test('diagnoses installed mods for missing dependencies, loader mismatches, and duplicates', async () => {
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Test', runtime: { minecraft: '1.21.1', fabricLoader: '0.16.14' } }],
+            all: { '/inst': { runtime: { minecraft: '1.21.1', fabricLoader: '0.16.14' } } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: {
+        async kill() {},
+        async getGameProcesses() { return [] },
+      },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+      },
+      commands: { async dispatch() { return undefined } },
+      mods: {
+        async installToServer() {},
+        async getInstalledMods() {
+          return [
+            {
+              fileName: 'sodium-1.jar',
+              enabled: true,
+              metadata: {
+                fabric: {
+                  schemaVersion: 1,
+                  id: 'sodium',
+                  version: '0.6.0',
+                  depends: {
+                    minecraft: '1.21.1',
+                    'fabric-api': '>=0.100.0',
+                  },
+                },
+              },
+            },
+            {
+              fileName: 'sodium-2.jar',
+              enabled: true,
+              metadata: {
+                fabric: {
+                  schemaVersion: 1,
+                  id: 'sodium',
+                  version: '0.6.1',
+                },
+              },
+            },
+            {
+              fileName: 'forge-only.jar',
+              enabled: true,
+              metadata: {
+                forge: {
+                  modid: 'forgeonly',
+                  name: 'ForgeOnly',
+                  version: '1.0.0',
+                  modsToml: [],
+                  modAnnotations: [],
+                  mcmodInfo: [],
+                },
+              },
+            },
+          ]
+        },
+      },
+    }
+    const port = createServiceLauncherPort(services)
+    const diagnosis = await port.diagnoseMods!(asInstanceId('/inst'))
+    expect(diagnosis.status).toBe('issues')
+    expect(diagnosis.checkedMods).toBe(3)
+    expect(diagnosis.incompatibilities).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ mod: 'sodium', dependency: 'fabric-api', compatible: false }),
+      ]),
+    )
+    expect(diagnosis.loaderIncompatibilities).toEqual([
+      { mod: 'forgeonly', file: 'forge-only.jar', supportedLoaders: ['forge'] },
+    ])
+    expect(diagnosis.duplicates).toEqual([
+      { mod: 'sodium', files: ['sodium-1.jar', 'sodium-2.jar'] },
+    ])
+  })
 })

@@ -4,10 +4,15 @@ export interface NeoforgeModMetadataLike extends ForgeModTOMLData {
   children: ForgeModTOMLData[]
 }
 
+export interface ForgeModMetadataLike extends ForgeModMetadata {
+  modid: string
+  version: string
+}
+
 export interface ModResourceLike {
   metadata: {
     fabric?: FabricModMetadata | FabricModMetadata[]
-    forge?: ForgeModMetadata
+    forge?: ForgeModMetadataLike
     neoforge?: NeoforgeModMetadataLike
     liteloader?: LiteloaderModMetadata
     quilt?: QuiltModMetadata

@@ -1,7 +1,6 @@
 export {
   type ArtifactVersion,
   ComparableVersion,
-  Restriction,
-  VersionRange,
+  MavenVersionRange as VersionRange,
   parseVersion,
 } from '@xmcl/semver'

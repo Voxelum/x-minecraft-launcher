@@ -125,4 +125,26 @@ export interface LauncherPort {
     name: string,
     side?: 'client' | 'server',
   ): Promise<{ exists: boolean; content: string }>
+  diagnoseMods?(instanceId: InstanceId): Promise<{
+    status: 'compatible' | 'issues' | 'pending'
+    checkedMods: number
+    incompatibilities: Array<{
+      mod: string
+      dependency: string
+      installedVersion?: string
+      required: string | string[]
+      compatible: boolean | 'maybe'
+      optional?: boolean
+    }>
+    loaderIncompatibilities: Array<{
+      mod: string
+      file: string
+      supportedLoaders: string[]
+    }>
+    duplicates: Array<{
+      mod: string
+      files: string[]
+    }>
+    guidance: string[]
+  }>
 }

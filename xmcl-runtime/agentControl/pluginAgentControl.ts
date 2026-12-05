@@ -85,6 +85,14 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
           installToServer(instancePath, files) {
             return mods.installToServerInstance({ path: instancePath, files })
           },
+          async getInstalledMods(instancePath) {
+            const state = await mods.watch(instancePath)
+            return state.files.map((file) => ({
+              fileName: file.fileName,
+              enabled: !file.fileName.endsWith('.disabled'),
+              metadata: file.metadata,
+            }))
+          },
         },
         environment: {
           async modrinthServerSide(projectId, signal) {

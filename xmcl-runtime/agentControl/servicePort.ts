@@ -1,5 +1,16 @@
 import { access, stat } from 'node:fs/promises'
 import { join } from 'node:path'
+import {
+  type CompatibleDetail,
+  type ModLoaderCheckTarget,
+  type ModResourceLike,
+  createAgentModDiagnosis,
+  getAgentModCompatibilityGuidance,
+  getModDependencies,
+  getModLoaderIncompatibilities,
+  getModProvides,
+  getModsCompatiblity,
+} from '@xmcl/instance'
 import { asInstanceId } from '@xmcl/runtime-api'
 import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
@@ -96,6 +107,17 @@ export interface XmclControlServices {
   }
   mods?: {
     installToServer(instancePath: string, files: string[]): Promise<void>
+    getInstalledMods?(instancePath: string): Promise<Array<{
+      fileName: string
+      enabled: boolean
+      metadata: {
+        fabric?: unknown
+        forge?: unknown
+        neoforge?: unknown
+        liteloader?: unknown
+        quilt?: unknown
+      }
+    }>>
   }
   environment?: {
     modrinthServerSide(projectId: string, signal?: AbortSignal): Promise<string>
@@ -539,5 +561,107 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           : await services.logs.getLogContent(instanceId, name)
       return { exists: true, content }
     },
+    ...(services.mods?.getInstalledMods
+      ? {
+          async diagnoseMods(instanceId) {
+            const state = await services.instances.getSharedInstancesState()
+            const runtime = (state.all[instanceId]?.runtime ?? {}) as {
+              minecraft?: string
+              fabricLoader?: string
+              forge?: string
+              quiltLoader?: string
+              neoForged?: string
+            }
+            const installed = await services.mods!.getInstalledMods!(instanceId)
+            const allowedLoaders = [
+              runtime.fabricLoader ? 'fabric' : '',
+              runtime.forge ? 'forge' : '',
+              runtime.quiltLoader ? 'quilt' : '',
+              runtime.neoForged ? 'neoforge' : '',
+            ].filter(Boolean)
+
+            const provideRuntime: Record<string, string> = {}
+            if (runtime.minecraft) provideRuntime.minecraft = runtime.minecraft
+            if (runtime.forge) provideRuntime.forge = runtime.forge
+            if (runtime.neoForged) provideRuntime.neoforge = runtime.neoForged
+            if (runtime.fabricLoader) {
+              provideRuntime.fabricloader = runtime.fabricLoader
+              provideRuntime.fabricLoader = runtime.fabricLoader
+            }
+            if (runtime.quiltLoader) {
+              provideRuntime.quilt_loader = runtime.quiltLoader
+              provideRuntime.quiltLoader = runtime.quiltLoader
+            }
+
+            const targets: Array<ModLoaderCheckTarget & { resource: ModResourceLike }> = []
+            const byModId: Record<string, Array<{ fileName: string }>> = {}
+
+            for (const item of installed) {
+              const resource = { metadata: item.metadata } as ModResourceLike
+              const provides = getModProvides(resource)
+              const primaryModId = Object.keys(provides)[0] ?? item.fileName
+              const modLoaders = [
+                resource.metadata.fabric ? 'fabric' : '',
+                resource.metadata.forge ? 'forge' : '',
+                resource.metadata.neoforge ? 'neoforge' : '',
+                resource.metadata.quilt ? 'quilt' : '',
+                resource.metadata.liteloader ? 'liteloader' : '',
+              ].filter(Boolean)
+
+              if (item.enabled) {
+                Object.assign(provideRuntime, provides)
+                if (primaryModId) {
+                  byModId[primaryModId] ??= []
+                  byModId[primaryModId].push({ fileName: item.fileName })
+                }
+              }
+
+              targets.push({
+                enabled: item.enabled,
+                modLoaders,
+                modId: primaryModId,
+                fileName: item.fileName,
+                resource,
+              })
+            }
+
+            const compatibility: Record<string, CompatibleDetail[]> = {}
+            for (const target of targets) {
+              if (!target.enabled) continue
+              const depsByLoader = getModDependencies(target.resource)
+              const relevantDeps = allowedLoaders.length > 0
+                ? allowedLoaders.flatMap((loader) => depsByLoader[loader] ?? [])
+                : Object.values(depsByLoader).flat()
+              if (relevantDeps.length > 0) {
+                compatibility[target.modId] = getModsCompatiblity(relevantDeps, provideRuntime)
+              }
+            }
+
+            const conflicted: Record<string, Array<{ fileName: string }>> = {}
+            for (const [modId, files] of Object.entries(byModId)) {
+              if (files.length > 1) {
+                conflicted[modId] = files
+              }
+            }
+
+            const loaderIncompatibilities = getModLoaderIncompatibilities(targets, allowedLoaders)
+            const diagnosis = createAgentModDiagnosis(
+              targets,
+              compatibility,
+              conflicted,
+              false,
+              loaderIncompatibilities,
+            )
+            return {
+              status: diagnosis.status as 'compatible' | 'issues' | 'pending',
+              checkedMods: diagnosis.checkedMods,
+              incompatibilities: diagnosis.incompatibilities,
+              loaderIncompatibilities: diagnosis.loaderIncompatibilities,
+              duplicates: diagnosis.duplicates,
+              guidance: getAgentModCompatibilityGuidance(diagnosis),
+            }
+          },
+        }
+      : {}),
   }
 }

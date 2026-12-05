@@ -23,6 +23,7 @@ import {
   instancesDeleteSchema,
   launchSchema,
   logsReadSchema,
+  modsDiagnoseSchema,
   modrinthSearchSchema,
   modrinthVersionsSchema,
   noInputSchema,
@@ -586,6 +587,27 @@ export const agentCommands: readonly AgentCommand[] = [
         truncated: lines.length > sliced.length,
         returned: sliced.length,
       })
+    },
+  },
+  {
+    name: 'mods_diagnose',
+    description:
+      'Inspect installed mods in an instance for missing dependencies, version incompatibilities, loader mismatches, and duplicate mod IDs using local mod metadata.',
+    inputSchema: modsDiagnoseSchema,
+    async run(raw, deps) {
+      const input = parseInput('mods_diagnose', modsDiagnoseSchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.diagnoseMods) {
+        return failure(
+          agentError('unavailable', 'Mod diagnosis is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      return success(await deps.port.diagnoseMods(id))
     },
   },
   {

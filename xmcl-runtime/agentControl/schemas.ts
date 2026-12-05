@@ -51,6 +51,10 @@ export const instancesCreateSchema = toolObject('instances_create', {
     ).optional(),
 })
 
+export const modsDiagnoseSchema = toolObject('mods_diagnose', {
+    instanceId: instanceIdSchema,
+})
+
 export const instancesDeleteSchema = toolObject('instances_delete', {
     instanceId: instanceIdSchema,
     deleteFiles: z
