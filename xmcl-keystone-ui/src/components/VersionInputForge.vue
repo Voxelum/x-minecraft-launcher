@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useForgeVersions } from '@/composables/version'
-import { ForgeVersion, pickLatestForge } from '@xmcl/runtime-api'
+import { pickLatestForge } from '@xmcl/instance'
+import { ForgeVersion } from '@xmcl/runtime-api'
 import VersionInput, { VersionItem } from './VersionInput.vue'
 import { BuiltinImages } from '../constant'
 

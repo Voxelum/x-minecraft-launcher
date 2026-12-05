@@ -1,6 +1,6 @@
 import { useService } from '@/composables'
-import { getLatestNeoforge, InstanceServiceKey, pickLatestCatalogHead, pickLatestForge, VersionMetadataServiceKey } from '@xmcl/runtime-api'
-import { RuntimeVersions } from '@xmcl/instance'
+import { InstanceServiceKey, VersionMetadataServiceKey } from '@xmcl/runtime-api'
+import { getLatestNeoforge, pickLatestCatalogHead, pickLatestForge, RuntimeVersions } from '@xmcl/instance'
 
 export function useInstanceModLoaderDefault() {
   const { editInstance } = useService(InstanceServiceKey)

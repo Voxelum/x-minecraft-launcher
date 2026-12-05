@@ -31,8 +31,6 @@ export * from './src/entities/yggdrasil.schema'
 
 export * from './src/service'
 export * from './src/util/marketInstanceFile'
-export * from './src/util/neoForgeVersion'
-export * from './src/util/loaderLatest'
 export * from './src/services/AuthlibInjectorService'
 export * from './src/services/AgentService'
 export * from './src/services/AgentControlService'

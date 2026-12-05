@@ -38,6 +38,7 @@
         "@xmcl/installer": "workspace:*",
         "@xmcl/mod-parser": "workspace:*",
         "@xmcl/model": "workspace:*",
+        "@xmcl/semver": "workspace:*",
         "@xmcl/modrinth": "workspace:*",
         "@xmcl/nbt": "workspace:*",
         "@xmcl/resourcepack": "workspace:*",

@@ -1,4 +1,4 @@
-import { pickLatestCatalogHead, pickLatestForge, pickLatestNeoForge } from '@xmcl/runtime-api'
+import { pickLatestCatalogHead, pickLatestForge, pickLatestNeoForge } from '@xmcl/instance'
 
 export interface LoaderVersion {
   version: string
