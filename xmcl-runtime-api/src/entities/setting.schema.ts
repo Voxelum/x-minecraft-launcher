@@ -71,6 +71,8 @@ export const SettingSchema = z.object({
   globalPreferredJavaVendor: z.string().catch('default'),
   /** Global Minecraft options */
   globalMcOptions: z.array(z.string()).catch([]),
+  /** Global JVM options */
+  globalVmOptions: z.array(z.string()).catch([]),
   /** Global fast launch setting */
   globalFastLaunch: z.boolean().catch(false),
   /** Global hide launcher setting */
@@ -83,6 +85,8 @@ export const SettingSchema = z.object({
   globalDisableElyByAuthlib: z.boolean().catch(false),
   /** Global sync game language setting */
   globalSyncGameLanguage: z.boolean().catch(false),
+  /** Global prepend command */
+  globalPrependCommand: z.string().catch(''),
   /** Global pre-execute command */
   globalPreExecuteCommand: z.string().catch(''),
   /** The launch environment variables */

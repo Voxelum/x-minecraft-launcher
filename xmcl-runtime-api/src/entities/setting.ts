@@ -20,6 +20,8 @@ export class Settings implements SettingSchema {
   /** Default Java vendor used when no user preference has been configured. */
   defaultPreferredJavaVendor = 'net.adoptium.java'
   globalMcOptions: string[] = []
+  globalVmOptions: string[] = []
+  globalPrependCommand: string = ''
   globalPreExecuteCommand: string = ''
   globalFastLaunch = false
   globalHideLauncher = false
@@ -114,12 +116,14 @@ export class Settings implements SettingSchema {
     this.globalJava = config.globalJava
     this.globalPreferredJavaVendor = config.globalPreferredJavaVendor
     this.globalMcOptions = config.globalMcOptions
+    this.globalVmOptions = config.globalVmOptions
     this.globalFastLaunch = config.globalFastLaunch
     this.globalHideLauncher = config.globalHideLauncher
     this.globalShowLog = config.globalShowLog
     this.globalDisableElyByAuthlib = config.globalDisableElyByAuthlib
     this.globalSyncGameLanguage = config.globalSyncGameLanguage ?? false
     this.globalDisableAuthlibInjector = config.globalDisableAuthlibInjector
+    this.globalPrependCommand = config.globalPrependCommand
     this.globalPreExecuteCommand = config.globalPreExecuteCommand
     this.globalEnv = config.globalEnv
     this.discordPresence = config.discordPresence
@@ -296,17 +300,22 @@ export class Settings implements SettingSchema {
 
   globalInstanceSetting(settings: {
     globalMcOptions: string[]
+    globalVmOptions?: string[]
     globalFastLaunch: boolean
     globalHideLauncher: boolean
     globalShowLog: boolean
     globalDisableAuthlibInjector: boolean
     globalDisableElyByAuthlib: boolean
     globalSyncGameLanguage?: boolean
+    globalPrependCommand?: string
     globalPreExecuteCommand: string
     globalEnv: Record<string, string>
     globalResolution: { width?: number; height?: number; fullscreen?: boolean; monitor?: string }
   }) {
     this.globalMcOptions = settings.globalMcOptions
+    if (Array.isArray(settings.globalVmOptions)) {
+      this.globalVmOptions = settings.globalVmOptions
+    }
     this.globalFastLaunch = settings.globalFastLaunch
     this.globalHideLauncher = settings.globalHideLauncher
     this.globalShowLog = settings.globalShowLog
@@ -314,6 +323,9 @@ export class Settings implements SettingSchema {
     this.globalDisableElyByAuthlib = settings.globalDisableElyByAuthlib
     if (typeof settings.globalSyncGameLanguage === 'boolean') {
       this.globalSyncGameLanguage = settings.globalSyncGameLanguage
+    }
+    if (typeof settings.globalPrependCommand === 'string') {
+      this.globalPrependCommand = settings.globalPrependCommand
     }
     this.globalPreExecuteCommand = settings.globalPreExecuteCommand
     this.globalEnv = settings.globalEnv

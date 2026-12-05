@@ -166,7 +166,7 @@
                 variant="outlined"
                 density="compact"
                 hide-details
-                :placeholder="t('instance.vmOptionsHint')"
+                :placeholder="globalVmOptions.join(' ') || t('instance.vmOptionsHint')"
                 @update:model-value="(value) => onVmOptionsChange(item, value)"
               />
             </div>
@@ -180,7 +180,7 @@
                 variant="outlined"
                 density="compact"
                 hide-details
-                :placeholder="t('instance.prependCommandHint')"
+                :placeholder="globalPrependCommand || t('instance.prependCommandHint')"
                 @update:model-value="(value) => onPrependCommandChange(item, value)"
               />
             </div>
@@ -217,6 +217,8 @@ const {
   globalJava,
   globalPreferredJavaVendor,
   defaultPreferredJavaVendor,
+  globalPrependCommand,
+  globalVmOptions,
   setGlobalJavaSettings,
 } = useGlobalSettings()
 const { show: showInstaller } = useDialog('java-installer')
@@ -250,11 +252,12 @@ function onPickJava(value: JavaRecord) {
 }
 
 function onPrependCommandChange(item: JavaRecord, value: string) {
-  updateJava(item, value.trim(), item.vmOptions)
+  const trimmed = value.trim()
+  updateJava(item, trimmed || undefined, item.vmOptions)
 }
 
 function onVmOptionsChange(item: JavaRecord, value: string) {
-  const vmOptions = value.trim() ? value.trim().split(/\s+/) : []
+  const vmOptions = value.trim() ? value.trim().split(/\s+/) : undefined
 
   updateJava(item, item.prependCommand, vmOptions)
 }

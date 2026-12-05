@@ -68,6 +68,7 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
     () => state.value?.globalPreferredJavaVendor ?? 'default',
   )
   const globalMcOptions = computed(() => state.value?.globalMcOptions ?? [])
+  const globalVmOptions = computed(() => state.value?.globalVmOptions ?? [])
   const globalFastLaunch = computed(() => state.value?.globalFastLaunch ?? false)
   const globalHideLauncher = computed(() => state.value?.globalHideLauncher ?? false)
   const globalShowLog = computed(() => state.value?.globalShowLog ?? false)
@@ -76,17 +77,20 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
   )
   const globalDisableElyByAuthlib = computed(() => state.value?.globalDisableElyByAuthlib ?? false)
   const globalSyncGameLanguage = computed(() => state.value?.globalSyncGameLanguage ?? false)
+  const globalPrependCommand = computed(() => state.value?.globalPrependCommand ?? '')
   const globalPreExecuteCommand = computed(() => state.value?.globalPreExecuteCommand ?? '')
   const globalEnv = computed(() => state.value?.globalEnv ?? {})
   const globalResolution = computed(() => state.value?.globalResolution)
   const setGlobalSettings = (setting: {
     globalMcOptions: string[]
+    globalVmOptions?: string[]
     globalFastLaunch: boolean
     globalHideLauncher: boolean
     globalShowLog: boolean
     globalDisableAuthlibInjector: boolean
     globalDisableElyByAuthlib: boolean
     globalSyncGameLanguage?: boolean
+    globalPrependCommand?: string
     globalPreExecuteCommand: string
     globalEnv: Record<string, string>
     globalResolution: { width?: number; height?: number; fullscreen?: boolean; monitor?: string }
@@ -112,12 +116,14 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
     globalPreferredJavaVendor,
     defaultPreferredJavaVendor,
     globalMcOptions,
+    globalVmOptions,
     globalFastLaunch,
     globalHideLauncher,
     globalShowLog,
     globalDisableAuthlibInjector,
     globalDisableElyByAuthlib,
     globalSyncGameLanguage,
+    globalPrependCommand,
     globalPreExecuteCommand,
     globalEnv,
     globalResolution,
