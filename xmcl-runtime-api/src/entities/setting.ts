@@ -338,12 +338,20 @@ export class Settings implements SettingSchema {
     globalAssignMemory: boolean | 'auto'
     globalJava: string
     globalPreferredJavaVendor: string
+    globalVmOptions?: string[]
+    globalPrependCommand?: string
   }) {
     this.globalMinMemory = settings.globalMinMemory
     this.globalMaxMemory = settings.globalMaxMemory
     this.globalAssignMemory = settings.globalAssignMemory
     this.globalJava = settings.globalJava
     this.globalPreferredJavaVendor = settings.globalPreferredJavaVendor
+    if (Array.isArray(settings.globalVmOptions)) {
+      this.globalVmOptions = settings.globalVmOptions
+    }
+    if (typeof settings.globalPrependCommand === 'string') {
+      this.globalPrependCommand = settings.globalPrependCommand
+    }
   }
 
   globalJavaSet(java: string) {

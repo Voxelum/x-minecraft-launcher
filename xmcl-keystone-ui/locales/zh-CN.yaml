@@ -2227,6 +2227,7 @@ setting:
     preferredVendorDescription: 自动安装 Java 时优先选择此发行商。
     showAllVersions: 所有版本
   javaProfiles: Java 配置
+  javaPerVersionOverride: 为每个 Java 版本单独配置参数
   language: 语言
   languageDescription: 当前显示的语言
   latestVersion: 最新版本

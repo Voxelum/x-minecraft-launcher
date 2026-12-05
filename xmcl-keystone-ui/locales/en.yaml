@@ -2210,6 +2210,7 @@ setting:
     preferredVendorDescription: Preferred vendor used for automatic Java installations.
     showAllVersions: All versions
   javaProfiles: Java Profiles
+  javaPerVersionOverride: Configure Per-Java Version Options
   language: Language
   languageDescription: The display language
   latestVersion: Latest Version

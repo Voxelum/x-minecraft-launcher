@@ -2160,6 +2160,7 @@ setting:
     preferredVendorDescription: 自動安裝 Java 時優先選用此供應商。
     showAllVersions: 所有版本
   javaProfiles: Java 設定檔
+  javaPerVersionOverride: 為每個 Java 版本單獨設定參數
   language: 語言
   languageDescription: 目前顯示的語言
   latestVersion: 最新版本

@@ -103,6 +103,8 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
     globalAssignMemory: boolean | 'auto'
     globalJava: string
     globalPreferredJavaVendor: string
+    globalVmOptions?: string[]
+    globalPrependCommand?: string
   }) => {
     if (!state.value) throw new Error('Global settings are not available')
     await state.value.globalJavaSetting(setting)
