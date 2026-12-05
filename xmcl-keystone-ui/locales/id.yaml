@@ -2231,6 +2231,16 @@ setting:
   aiAgentApiKeyStored: Kunci disimpan - ketik untuk mengganti
   aiAgentBuiltin: Bawaan
   aiAgentCustom: Kustom
+  agentControl: Kontrol agen
+  agentControlDescription: Server MCP loopback di komputer ini. Tidak masuk dan tidak membaca token akun. Klien lokal dapat memakai instansi peluncur dan menyunting berkas di dalamnya.
+  agentControlEnabled: Aktifkan kontrol agen
+  agentControlEnabledDescription: Mendengarkan di 127.0.0.1 saat peluncur berjalan. Mematikannya menghentikan server.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED menimpa sakelar ini.
+  agentControlPort: Port
+  agentControlPortDescription: 0 meminta sistem operasi port yang kosong. URL yang terikat ditampilkan di bawah.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT memakai port {port}.
+  agentControlEndpoint: Titik akhir
+  agentControlEndpointOff: Tidak mendengarkan
   appImageUpdateMode: Kepemilikan pembaruan AppImage
   appImageExternalMode: Pengelola eksternal / penggantian manual (default)
   appImageSelfMode: Dikelola mandiri oleh XMCL (saya mengelola AppImage ini)

@@ -2196,6 +2196,16 @@ setting:
   aiAgentApiKeyNotNeeded: Kein API-Schlüssel erforderlich
   aiAgentApiKeyNotNeededHint: Für dieses Modell oder diesen Endpunkt ist kein API-Schlüssel erforderlich.
   aiAgentCustom: Benutzerdefinierter Anbieter
+  agentControl: Agentensteuerung
+  agentControlDescription: Loopback-MCP-Server auf diesem Computer. Er meldet sich nicht an und liest keine Konto-Token. Ein lokaler Client kann die Instanzen des Launchers nutzen und Dateien darin bearbeiten.
+  agentControlEnabled: Agentensteuerung aktivieren
+  agentControlEnabledDescription: Lauscht auf 127.0.0.1, solange der Launcher läuft. Ausschalten stoppt den Server.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED überschreibt diesen Schalter.
+  agentControlPort: Port
+  agentControlPortDescription: 0 lässt das Betriebssystem einen freien Port wählen. Die gebundene URL steht unten.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT verwendet Port {port}.
+  agentControlEndpoint: Endpunkt
+  agentControlEndpointOff: Lauscht nicht
   aiAgentEndpoint: API-Endpunkt
   aiAgentModel: Modellname
   customCss:

@@ -2231,6 +2231,16 @@ setting:
   aiAgentApiKeyStored: விசை சேமிக்கப்பட்டது - மாற்ற தட்டச்சு செய்யவும்
   aiAgentBuiltin: உள்ளமைக்கப்பட்டவை (Built-in)
   aiAgentCustom: தனிப்பயன்
+  agentControl: முகவர் கட்டுப்பாடு
+  agentControlDescription: இந்த கணினியில் உள்ள லூப்பேக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படிக்காது. உள்ளூர் கிளையன்ட் துவக்கியின் இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றுள் உள்ள கோப்புகளைத் திருத்தலாம்.
+  agentControlEnabled: முகவர் கட்டுப்பாட்டை இயக்கு
+  agentControlEnabledDescription: துவக்கி இயங்கும்போது 127.0.0.1-இல் கவனிக்கும். இதை அணைத்தால் சேவையகம் நிற்கும்.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED இந்த நிலைமாற்றியை மீறுகிறது.
+  agentControlPort: போர்ட்
+  agentControlPortDescription: 0 இயக்க முறைமையிடம் காலியான போர்ட்டைக் கேட்கும். பிணைக்கப்பட்ட URL கீழே காட்டப்படும்.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT போர்ட் {port}-ஐப் பயன்படுத்துகிறது.
+  agentControlEndpoint: முடிவுப்புள்ளி
+  agentControlEndpointOff: கவனிக்கவில்லை
   appImageUpdateMode: AppImage புதுப்பிப்பு மேலாண்மை
   appImageExternalMode: வெளிப்புற மேலாளர் / கைமுறை மாற்றம் (இயல்புநிலை)
   appImageSelfMode: XMCL சுய மேலாண்மை (இந்த AppImage எனக்கு சொந்தமானது)

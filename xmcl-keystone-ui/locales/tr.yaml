@@ -2070,6 +2070,16 @@ setting:
   aiAgentApiKeyStored: Anahtar kaydedildi - değiştirmek için yazın
   aiAgentBuiltin: Yerleşik
   aiAgentCustom: Özel
+  agentControl: Ajan denetimi
+  agentControlDescription: Bu bilgisayardaki geri döngü MCP sunucusu. Oturum açmaz ve hesap belirteçlerini okumaz. Yerel bir istemci başlatıcının Instance öğelerini kullanabilir ve içlerindeki dosyaları düzenleyebilir.
+  agentControlEnabled: Ajan denetimini aç
+  agentControlEnabledDescription: Başlatıcı çalışırken 127.0.0.1 üzerinde dinler. Kapatmak sunucuyu durdurur.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED bu anahtarı geçersiz kılar.
+  agentControlPort: Port
+  agentControlPortDescription: 0, işletim sisteminden boş bir port ister. Bağlanan URL aşağıda gösterilir.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} portunu kullanıyor.
+  agentControlEndpoint: Uç nokta
+  agentControlEndpointOff: Dinlemiyor
   appImageUpdateMode: AppImage güncelleme sahipliği
   appImageExternalMode: Harici yönetici / manuel değişim (varsayılan)
   appImageSelfMode: XMCL tarafından yönetilen (bu AppImage bana ait)

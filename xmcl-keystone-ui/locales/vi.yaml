@@ -2231,6 +2231,16 @@ setting:
   aiAgentApiKeyStored: Đã lưu khóa - nhập để thay thế
   aiAgentBuiltin: Tích hợp sẵn
   aiAgentCustom: Tùy chỉnh
+  agentControl: Điều khiển tác nhân
+  agentControlDescription: Máy chủ MCP loopback trên máy này. Nó không đăng nhập và không đọc token tài khoản. Máy khách cục bộ có thể dùng các phiên bản của trình khởi chạy và sửa tệp bên trong chúng.
+  agentControlEnabled: Bật điều khiển tác nhân
+  agentControlEnabledDescription: Lắng nghe trên 127.0.0.1 khi trình khởi chạy đang chạy. Tắt sẽ dừng máy chủ.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED ghi đè công tắc này.
+  agentControlPort: Cổng
+  agentControlPortDescription: 0 yêu cầu hệ điều hành một cổng trống. URL đã gắn hiện bên dưới.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT đang dùng cổng {port}.
+  agentControlEndpoint: Điểm cuối
+  agentControlEndpointOff: Không lắng nghe
   appImageUpdateMode: Quyền quản lý cập nhật AppImage
   appImageExternalMode: Trình quản lý bên ngoài / thay thế thủ công (mặc định)
   appImageSelfMode: XMCL tự quản lý (tôi sở hữu AppImage này)

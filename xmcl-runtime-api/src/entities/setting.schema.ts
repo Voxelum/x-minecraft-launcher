@@ -109,6 +109,10 @@ export const SettingSchema = z.object({
   quickActionShortcut: z.string().catch(''),
   /** Global resolution settings for Minecraft */
   globalResolution: GlobalResolutionSchema.catch({}),
+  /** Loopback agent-control MCP server. On matches the previous always-listening behavior. */
+  agentControlEnabled: z.boolean().catch(true),
+  /** TCP port for the agent-control server. 0 lets the operating system choose. */
+  agentControlPort: z.number().int().min(0).max(65535).catch(0),
 })
 
 export type SettingSchema = z.infer<typeof SettingSchema>

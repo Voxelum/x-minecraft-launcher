@@ -1360,6 +1360,16 @@ serverStatus:
   refuse: §4Сервер отказал!
   timeout: §4Вышло время подключения к серверу!
 setting:
+  agentControl: Управление агентом
+  agentControlDescription: Локальный MCP-сервер на этом компьютере. Он не входит в аккаунт и не читает токены. Локальный клиент может использовать экземпляры лаунчера и редактировать файлы в них.
+  agentControlEnabled: Включить управление агентом
+  agentControlEnabledDescription: Слушает 127.0.0.1, пока лаунчер запущен. Выключение останавливает сервер.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED переопределяет этот переключатель.
+  agentControlPort: Порт
+  agentControlPortDescription: 0 просит операционную систему свободный порт. Назначенный URL показан ниже.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT использует порт {port}.
+  agentControlEndpoint: Конечная точка
+  agentControlEndpointOff: Не слушает
   themeStore:
     name: Хранилище тем
     description: Сохраняйте и управляйте глобальными темами

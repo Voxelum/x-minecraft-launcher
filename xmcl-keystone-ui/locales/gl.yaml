@@ -2106,6 +2106,16 @@ setting:
   aiAgentApiKeyStored: Chave gardada — escribe para substituír
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
+  agentControl: Control do axente
+  agentControlDescription: Servidor MCP de loopback neste equipo. Non inicia sesión nin le tokens de conta. Un cliente local pode usar as instancias do launcher e editar ficheiros dentro delas.
+  agentControlEnabled: Activar o control do axente
+  agentControlEnabledDescription: Escoita en 127.0.0.1 mentres o launcher está en execución. Desactivalo detén o servidor.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED substitúe este interruptor.
+  agentControlPort: Porto
+  agentControlPortDescription: 0 pídelle ao sistema un porto libre. O URL asignado móstrase abaixo.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT está a usar o porto {port}.
+  agentControlEndpoint: Punto de conexión
+  agentControlEndpointOff: Non escoita
   useDesktopBackground: Empregar o fondo de pantalla actual do escritorio
   aiAgentApiKey: Chave de API do Axente de IA
   aiAgentEndpoint: Punto de conexión do Axente de IA

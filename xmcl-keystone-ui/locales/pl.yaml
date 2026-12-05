@@ -2244,6 +2244,16 @@ setting:
   aiAgentApiKeyNotNeeded: Klucz API nie jest wymagany
   aiAgentApiKeyNotNeededHint: Ten model lub endpoint nie wymaga klucza API.
   aiAgentCustom: Własny dostawca
+  agentControl: Sterowanie agentem
+  agentControlDescription: Serwer MCP na interfejsie loopback na tym komputerze. Nie loguje się i nie odczytuje tokenów konta. Lokalny klient może używać instancji launchera i edytować pliki w nich.
+  agentControlEnabled: Włącz sterowanie agentem
+  agentControlEnabledDescription: Nasłuchuje na 127.0.0.1, gdy launcher działa. Wyłączenie zatrzymuje serwer.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED zastępuje ten przełącznik.
+  agentControlPort: Port
+  agentControlPortDescription: 0 prosi system o wolny port. Przypisany adres URL jest poniżej.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT używa portu {port}.
+  agentControlEndpoint: Punkt końcowy
+  agentControlEndpointOff: Nie nasłuchuje
   aiAgentEndpoint: Adres endpointu API
   aiAgentModel: Nazwa modelu
   devModeLabel: Tryb programisty

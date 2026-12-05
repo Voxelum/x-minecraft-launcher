@@ -2029,6 +2029,16 @@ agent:
   marketResultCount: 共 {count} 個結果
 setting:
   aboutLauncherNotice: 非官方 MINECRAFT 產品。未經 MOJANG 或 MICROSOFT 核准，亦無關聯。
+  agentControl: 代理控制
+  agentControlDescription: 本機回環 MCP 服務。不會登入，也不會讀取帳號權杖。本機用戶端可以使用啟動器裡的實例，並編輯實例目錄中的檔案。
+  agentControlEnabled: 啟用代理控制
+  agentControlEnabledDescription: 啟動器執行時在 127.0.0.1 上接聽。關閉後伺服器會停止。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 會覆寫這個開關。
+  agentControlPort: 連接埠
+  agentControlPortDescription: 0 表示由作業系統分配可用連接埠。實際位址顯示在下方。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用連接埠 {port}。
+  agentControlEndpoint: 端點
+  agentControlEndpointOff: 未在接聽
   aiAgentApiKeyDescription: 配置 OpenAI 相容供應商，例如 OpenAI 或 Claude 閘道。API 金鑰僅儲存在本機裝置。
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 供應商 API 金鑰
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions

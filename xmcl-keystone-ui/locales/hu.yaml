@@ -2151,6 +2151,16 @@ setting:
   aiAgentApiKeyNotNeeded: Nincs szükség API-kulcsra
   aiAgentApiKeyNotNeededHint: Ehhez a modellhez vagy végponthoz nincs szükség API-kulcsra.
   aiAgentCustom: Egyéni szolgáltató
+  agentControl: Ügynökvezérlés
+  agentControlDescription: Loopback MCP-kiszolgáló ezen a számítógépen. Nem jelentkezik be, és nem olvassa a fióktokeneket. Egy helyi kliens használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat.
+  agentControlEnabled: Ügynökvezérlés engedélyezése
+  agentControlEnabledDescription: A 127.0.0.1 címen figyel, amíg az indító fut. Kikapcsolása leállítja a kiszolgálót.
+  agentControlEnabledEnv: Az XMCL_AGENT_CONTROL_ENABLED felülírja ezt a kapcsolót.
+  agentControlPort: Port
+  agentControlPortDescription: A 0 szabad portot kér az operációs rendszertől. A kötött URL lent látható.
+  agentControlPortEnv: Az XMCL_AGENT_CONTROL_PORT a(z) {port} portot használja.
+  agentControlEndpoint: Végpont
+  agentControlEndpointOff: Nem figyel
   aiAgentEndpoint: API végpont
   aiAgentModel: Modell neve
   customCss:

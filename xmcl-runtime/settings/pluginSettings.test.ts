@@ -475,6 +475,8 @@ describe('pluginSettings', () => {
         windowTranslucent: false,
         quickActionShortcut: '',
         globalResolution: {},
+        agentControlEnabled: true,
+        agentControlPort: 0,
       },
       { spaces: 2 },
     )
@@ -546,6 +548,8 @@ describe('pluginSettings', () => {
         windowTranslucent: false,
         quickActionShortcut: '',
         globalResolution: {},
+        agentControlEnabled: true,
+        agentControlPort: 0,
       },
       { spaces: 2 },
     )

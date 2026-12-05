@@ -2231,6 +2231,16 @@ setting:
   aiAgentApiKeyStored: কী সংরক্ষিত হয়েছে - পরিবর্তন করতে টাইপ করুন
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
+  agentControl: এজেন্ট নিয়ন্ত্রণ
+  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
+  agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
+  agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
+  agentControlPort: পোর্ট
+  agentControlPortDescription: 0 অপারেটিং সিস্টেমকে একটি ফাঁকা পোর্ট চায়। বাঁধা URL নিচে দেখা যায়।
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT পোর্ট {port} ব্যবহার করছে।
+  agentControlEndpoint: এন্ডপয়েন্ট
+  agentControlEndpointOff: শুনছে না
   appImageUpdateMode: AppImage আপডেট ব্যবস্থাপনা
   appImageExternalMode: বাহ্যিক ব্যবস্থাপক / ম্যানুয়াল প্রতিস্থাপন (ডিফল্ট)
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)

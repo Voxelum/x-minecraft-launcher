@@ -35,6 +35,8 @@ export class Settings implements SettingSchema {
   linuxTitlebar = false
   windowTranslucent = false
   quickActionShortcut = ''
+  agentControlEnabled = true
+  agentControlPort = 0
 
   locale = ''
 
@@ -132,6 +134,8 @@ export class Settings implements SettingSchema {
     this.replaceNatives = config.replaceNatives
     this.globalResolution = config.globalResolution
     this.quickActionShortcut = config.quickActionShortcut ?? ''
+    this.agentControlEnabled = config.agentControlEnabled
+    this.agentControlPort = config.agentControlPort
   }
 
   developerModeSet(developerMode: boolean) {
@@ -140,6 +144,15 @@ export class Settings implements SettingSchema {
 
   quickActionShortcutSet(shortcut: string) {
     this.quickActionShortcut = shortcut
+  }
+
+  agentControlEnabledSet(enabled: boolean) {
+    this.agentControlEnabled = enabled
+  }
+
+  agentControlPortSet(port: number) {
+    const value = Number(port)
+    if (Number.isInteger(value) && value >= 0 && value <= 65535) this.agentControlPort = value
   }
 
   discordPresenceSet(presence: boolean) {

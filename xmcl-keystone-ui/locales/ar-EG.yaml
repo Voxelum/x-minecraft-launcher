@@ -2229,6 +2229,16 @@ setting:
   aiAgentApiKeyStored: تم حفظ المفتاح - اكتب للاستبدال
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
+  agentControl: التحكم في الوكيل
+  agentControlDescription: سيرفر MCP محلي على الجهاز ده. مش بيسجّل دخول ومش بيقرأ توكنات الحساب. العميل المحلي يقدر يستخدم نسخ اللانشر ويعدل الملفات جواها.
+  agentControlEnabled: تفعيل التحكم في الوكيل
+  agentControlEnabledDescription: بيسمع على 127.0.0.1 واللانشر شغال. لو قفلته السيرفر هيقف.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED بيلغي المفتاح ده.
+  agentControlPort: المنفذ
+  agentControlPortDescription: 0 بيطلب من النظام منفذ فاضي. العنوان المرتبط بيظهر تحت.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT بيستخدم المنفذ {port}.
+  agentControlEndpoint: نقطة النهاية
+  agentControlEndpointOff: مش بيسمع
   appImageUpdateMode: إدارة تحديثات AppImage
   appImageExternalMode: مدير خارجي / استبدال يدوي (افتراضي)
   appImageSelfMode: مُدار ذاتيًا بواسطة XMCL (أنا أمتلك هذا الـ AppImage)

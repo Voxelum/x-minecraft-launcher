@@ -2102,6 +2102,16 @@ setting:
   aiAgentApiKeyNotNeeded: NO API KEY NEEDED
   aiAgentApiKeyNotNeededHint: NO API KEY NEEDED 4 DIS MODEL OR ENDPOINT.
   aiAgentCustom: CUSTOM PROVIDER
+  agentControl: AGENT CONTROL
+  agentControlDescription: LOOPBAK MCP SERVUR ON DIS COMPUTER. IT NO LOGIN AN NO REED ACCOUNT TOKENZ. A LOKAL CLIENT CAN USE TEH LAUNCHER INSTANCEZ AN EDIT FILEZ INSIDE DEM.
+  agentControlEnabled: TURN ON AGENT CONTROL
+  agentControlEnabledDescription: LISTEN ON 127.0.0.1 WHILE TEH LAUNCHER IZ RUNNIN. TURNIN DIS OFF STOPZ TEH SERVUR.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED OVERRIDES DIS SWITCH.
+  agentControlPort: PORT
+  agentControlPortDescription: 0 ASKS TEH OS FUR A FREE PORT. TEH BOUND URL IZ SHOWN BELOW.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT IZ USIN PORT {port}.
+  agentControlEndpoint: ENDPOINT
+  agentControlEndpointOff: NOT LISTENIN
   aiAgentEndpoint: API ENDPOINT
   aiAgentModel: MODEL NAEM
   customCss:
