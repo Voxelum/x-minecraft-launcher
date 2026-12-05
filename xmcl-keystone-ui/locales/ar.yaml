@@ -2134,6 +2134,16 @@ setting:
   aiAgentApiKeyStored: تم حفظ المفتاح - اكتب للاستبدال
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
+  agentControl: التحكم بالوكيل
+  agentControlDescription: خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ رموز الحساب. يستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها.
+  agentControlEnabled: تفعيل التحكم بالوكيل
+  agentControlEnabledDescription: يستمع على 127.0.0.1 أثناء تشغيل المشغّل. إيقافه يوقف الخادم.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED يتجاوز هذا المفتاح.
+  agentControlPort: المنفذ
+  agentControlPortDescription: القيمة 0 تطلب من نظام التشغيل منفذًا شاغرًا. يظهر العنوان المرتبط أدناه.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT يستخدم المنفذ {port}.
+  agentControlEndpoint: نقطة النهاية
+  agentControlEndpointOff: لا يستمع
   aiAgentApiKey: مفتاح API لوكيل الذكاء الاصطناعي
   aiAgentEndpoint: نقطة نهاية وكيل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة نهاية إكمال المحادثات.

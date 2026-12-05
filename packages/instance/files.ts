@@ -142,16 +142,16 @@ export function mergeInstanceInstallManifest(
   change: { oldFiles: InstanceFile[]; files: InstanceFile[] },
   now = Date.now(),
 ): InstanceInstallManifest {
-  const oldFiles = [...(current?.oldFiles ?? [])]
+  const oldFiles = new Map((current?.oldFiles ?? []).map(file => [file.path, file]))
   const files = [...(current?.files ?? [])]
 
   for (const oldFile of change.oldFiles) {
     const stagedIndex = files.findIndex(file => isSameInstanceFileArtifact(file, oldFile))
-    if (stagedIndex !== -1) {
-      files.splice(stagedIndex, 1)
-    } else {
-      upsertInstanceFile(oldFiles, oldFile)
-    }
+    if (stagedIndex !== -1) files.splice(stagedIndex, 1)
+
+    // A pending manifest can also list files already published by a partial
+    // install. Keep the removal by path, and let the disk diff skip missing files.
+    oldFiles.set(oldFile.path, oldFile)
   }
   for (const file of change.files) upsertInstanceFile(files, file)
 
@@ -159,7 +159,7 @@ export function mergeInstanceInstallManifest(
     version: 1,
     createdAt: current?.createdAt ?? now,
     updatedAt: now,
-    oldFiles,
+    oldFiles: [...oldFiles.values()],
     files,
   }
 }

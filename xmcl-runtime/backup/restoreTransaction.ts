@@ -3,7 +3,7 @@
  * must hold the persistence/launch maintenance lock until publication completes.
  */
 import { createHash, randomUUID } from 'crypto'
-import { lstat, mkdir, open, readdir, readFile, rename, rm } from 'fs/promises'
+import { lstat, mkdir, open, readdir, readFile, realpath, rename, rm } from 'fs/promises'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { readManagedRestoreLink, validateManagedRestoreLinks, type ManagedRestoreLinks } from './managedLinks'
 
@@ -16,6 +16,29 @@ export class RestoreRecoveryError extends Error {
 }
 async function present(path: string) {
   try { return await lstat(path) } catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw e }
+}
+async function canonicalizeDirectory(path: string): Promise<string> {
+  const missing: string[] = []
+  let current = resolve(path)
+  while (true) {
+    try {
+      const canonical = await realpath(current)
+      const st = await lstat(canonical)
+      if (!st.isDirectory() || st.isSymbolicLink()) throw new Error(`Unsafe restore ancestor: ${canonical}`)
+      return missing.length ? join(canonical, ...missing.reverse()) : canonical
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e
+      const parent = dirname(current)
+      if (parent === current) return resolve(path)
+      missing.push(basename(current))
+      current = parent
+    }
+  }
+}
+async function canonicalizeTarget(path: string): Promise<string> {
+  const resolved = resolve(path)
+  const parent = await canonicalizeDirectory(dirname(resolved))
+  return join(parent, basename(resolved))
 }
 async function assertAncestors(path: string) {
   let parent = dirname(resolve(path))
@@ -106,7 +129,7 @@ function validate(j: Journal, root: string) {
 export class RestoreTransaction {
   private constructor(readonly journalPath: string, private journal: Journal, private fault?: RestoreFault) {}
   static async prepare(root: string, inputs: { live: string; managedLinks?: ManagedRestoreLinks; stage: (candidate: string) => Promise<void> }[], fault?: RestoreFault) {
-    root = resolve(root)
+    root = await canonicalizeDirectory(root)
     await assertAncestors(join(root, 'journal'))
     await mkdir(root, { recursive: true })
     const id = randomUUID()
@@ -115,8 +138,10 @@ export class RestoreTransaction {
     await save(tx.journalPath, journal)
     try {
       for (const input of inputs) {
-        const live = resolve(input.live)
+        const live = await canonicalizeTarget(input.live)
         await assertAncestors(live)
+        const liveStat = await present(live)
+        if (liveStat?.isSymbolicLink()) throw new Error(`Unsafe restore target: ${live}`)
         await mkdir(dirname(live), { recursive: true })
         const candidate = join(dirname(live), `.xmcl-restore-${id}-${basename(live)}.candidate`)
         const rollback = join(dirname(live), `.xmcl-restore-${id}-${basename(live)}.rollback`)
@@ -244,6 +269,7 @@ export class RestoreTransaction {
     await rm(this.journalPath); await syncRestoreDirectory(dirname(this.journalPath))
   }
   static async recover(root: string) {
+    root = await canonicalizeDirectory(root)
     await assertAncestors(join(root, 'journal'))
     await mkdir(root, { recursive: true })
     for (const name of (await readdir(root)).filter(n => n.endsWith('.json')).sort()) {

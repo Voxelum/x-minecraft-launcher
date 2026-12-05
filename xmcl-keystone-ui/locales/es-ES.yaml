@@ -2189,6 +2189,16 @@ setting:
   aiAgentApiKeyStored: 'Clave guardada: escribe para reemplazar'
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
+  agentControl: Control del agente
+  agentControlDescription: Servidor MCP de loopback en este equipo. No inicia sesión ni lee tokens de cuenta. Un cliente local puede usar las instancias del lanzador y editar archivos dentro de ellas.
+  agentControlEnabled: Activar el control del agente
+  agentControlEnabledDescription: Escucha en 127.0.0.1 mientras el lanzador está en ejecución. Desactivarlo detiene el servidor.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED anula este interruptor.
+  agentControlPort: Puerto
+  agentControlPortDescription: 0 pide al sistema operativo un puerto libre. La URL asignada se muestra abajo.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT está usando el puerto {port}.
+  agentControlEndpoint: Punto de conexión
+  agentControlEndpointOff: Sin escucha
   useDesktopBackground: Usar el fondo de pantalla actual del escritorio
   appImageUpdateMode: Gestión de actualizaciones de AppImage
   appImageExternalMode: Gestor externo / reemplazo manual (predeterminado)

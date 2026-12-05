@@ -2238,6 +2238,16 @@ setting:
   aiAgentApiKeyStored: Key saved - type to replace
   aiAgentBuiltin: Built-in
   aiAgentCustom: Custom
+  agentControl: Agent control
+  agentControlDescription: Loopback MCP server on this computer. It does not log in or read account tokens. A local client can use the launcher instances and edit files inside them.
+  agentControlEnabled: Enable agent control
+  agentControlEnabledDescription: Listen on 127.0.0.1 while the launcher is running. Turning this off stops the server.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overrides this switch.
+  agentControlPort: Port
+  agentControlPortDescription: 0 asks the operating system for a free port. The bound URL is shown below.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT is using port {port}.
+  agentControlEndpoint: Endpoint
+  agentControlEndpointOff: Not listening
   appImageUpdateMode: AppImage update ownership
   appImageExternalMode: External manager / manual replacement (default)
   appImageSelfMode: XMCL self-managed (I own this AppImage)

@@ -1,6 +1,6 @@
 {
     "name": "@xmcl/runtime-api",
-    "version": "0.54.0",
+    "version": "0.55.0",
     "author": "ci010 <cijhn@hotmail.com>",
     "description": "Shared API for between launcher renderer & main process",
     "license": "MIT",
@@ -38,6 +38,7 @@
         "@xmcl/installer": "workspace:*",
         "@xmcl/mod-parser": "workspace:*",
         "@xmcl/model": "workspace:*",
+        "@xmcl/semver": "workspace:*",
         "@xmcl/modrinth": "workspace:*",
         "@xmcl/nbt": "workspace:*",
         "@xmcl/resourcepack": "workspace:*",

@@ -1,3 +1,4 @@
+import { AgentControlService } from '@xmcl/runtime/agentControl/AgentControlService'
 import { BaseService } from '@xmcl/runtime/app'
 import { AgentService } from '@xmcl/runtime/agent'
 import { AuthlibInjectorService } from '@xmcl/runtime/authlibInjector'
@@ -47,6 +48,7 @@ export const definedServices = [
   // cannot be invoked through renderer service IPC.
   ExternalCredentialService,
   AgentService,
+  AgentControlService,
   VersionMetadataService,
   BaseService,
   AuthlibInjectorService,

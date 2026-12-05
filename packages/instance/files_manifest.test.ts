@@ -29,14 +29,14 @@ describe('mergeInstanceInstallManifest', () => {
     expect(second.files).toEqual([file('mods/a-v2.jar', 'a', 'v2')])
   })
 
-  test('collapses an update of a staged file without removing a nonexistent file', () => {
+  test('cancels the staged add without dropping the requested removal', () => {
     const first = mergeInstanceInstallManifest(undefined, { oldFiles: [], files: [file('mods/a-v1.jar', 'a', 'v1')] }, 1)
     const second = mergeInstanceInstallManifest(first, {
       oldFiles: [file('mods/a-v1.jar', 'a', 'v1')],
       files: [file('mods/a-v2.jar', 'a', 'v2')],
     }, 2)
 
-    expect(second.oldFiles).toEqual([])
+    expect(second.oldFiles).toEqual([file('mods/a-v1.jar', 'a', 'v1')])
     expect(second.files).toEqual([file('mods/a-v2.jar', 'a', 'v2')])
   })
 
@@ -51,7 +51,7 @@ describe('mergeInstanceInstallManifest', () => {
       files: [file('mods/a-v3.jar', 'a', 'v3')],
     }, 2)
 
-    expect(second.oldFiles).toEqual([installed])
+    expect(second.oldFiles).toEqual([installed, file('mods/a-v2.jar', 'a', 'v2')])
     expect(second.files).toEqual([file('mods/a-v3.jar', 'a', 'v3')])
   })
 

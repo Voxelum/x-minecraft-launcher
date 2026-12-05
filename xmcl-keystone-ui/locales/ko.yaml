@@ -2072,6 +2072,16 @@ setting:
   aiAgentApiKeyStored: 키가 저장됨 - 바꾸려면 입력하세요
   aiAgentBuiltin: 내장
   aiAgentCustom: 사용자 지정
+  agentControl: 에이전트 제어
+  agentControlDescription: 이 컴퓨터의 루프백 MCP 서버입니다. 로그인하지 않으며 계정 토큰을 읽지 않습니다. 로컬 클라이언트는 런처 인스턴스를 사용하고 그 안의 파일을 편집할 수 있습니다.
+  agentControlEnabled: 에이전트 제어 사용
+  agentControlEnabledDescription: 런처가 실행되는 동안 127.0.0.1에서 수신합니다. 끄면 서버가 중지됩니다.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED가 이 스위치를 덮어씁니다.
+  agentControlPort: 포트
+  agentControlPortDescription: 0이면 운영체제가 빈 포트를 할당합니다. 바인딩된 URL은 아래에 표시됩니다.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT가 {port} 포트를 사용 중입니다.
+  agentControlEndpoint: 엔드포인트
+  agentControlEndpointOff: 수신 중이 아님
   appImageUpdateMode: AppImage 업데이트 관리 방식
   appImageExternalMode: 외부 관리자 / 수동 교체 (기본값)
   appImageSelfMode: XMCL 자체 관리 (사용자가 직접 AppImage 관리)

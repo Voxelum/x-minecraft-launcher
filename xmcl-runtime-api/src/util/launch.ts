@@ -18,6 +18,8 @@ export interface GenerateLaunchOptions {
   overrides?: Partial<LaunchOptions>
   dry?: boolean
   javaPath?: string
+  globalPrependCommand?: string
+  globalVmOptions?: string[]
   globalJavaPrependCommand?: string
   globalJavaVmOptions?: string[]
   globalEnv: Record<string, string>
@@ -54,6 +56,8 @@ export async function generateLaunchOptionsWithGlobal(
     overrides,
     dry,
     javaPath: _javaPath,
+    globalPrependCommand,
+    globalVmOptions,
     globalJavaPrependCommand,
     globalJavaVmOptions,
     globalEnv,
@@ -137,8 +141,12 @@ export async function generateLaunchOptionsWithGlobal(
   }
   maxMemory = assignMemory === true && maxMemory > 0 ? maxMemory : undefined
 
-  const prependCommand = inst.prependCommand ?? globalJavaPrependCommand ?? ''
-  const vmOptions = inst.vmOptions ?? globalJavaVmOptions?.filter((v) => !!v) ?? []
+  const prependCommand = inst.prependCommand ?? globalJavaPrependCommand ?? globalPrependCommand ?? ''
+  const vmOptions =
+    inst.vmOptions ??
+    globalJavaVmOptions?.filter((v) => !!v) ??
+    globalVmOptions?.filter((v) => !!v) ??
+    []
 
   const mcOptions = inst.mcOptions ?? globalMcOptions.filter((v) => !!v)
 

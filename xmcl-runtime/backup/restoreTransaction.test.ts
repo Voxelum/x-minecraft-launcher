@@ -187,3 +187,39 @@ for (const kind of ['unknown', 'nested', 'wrong-cache', 'linked-root']) test(`re
   await expect(RestoreTransaction.prepare(join(root, 'journals'), [{ live: inputLive, managedLinks: { libraries: join(root, 'libraries') }, stage: async p => { await mkdir(p) } }])).rejects.toThrow()
   expect(await readFile(join(outside, 'bytes'), 'utf8')).toBe('UNTOUCHED')
 })
+
+test('recover, prepare, commit and rollback work when a system-level parent directory is a symlink (e.g. /home -> /var/home)', async () => {
+  const realHome = join(root, 'var', 'home', 'user')
+  const appDir = join(realHome, '.config', 'xmcl')
+  await mkdir(appDir, { recursive: true })
+  const linkedHome = join(root, 'home')
+  await symlink(join(root, 'var', 'home'), linkedHome, process.platform === 'win32' ? 'junction' : 'dir')
+
+  const aliasedAppDir = join(linkedHome, 'user', '.config', 'xmcl')
+  const aliasedJournals = join(aliasedAppDir, 'restore-transactions')
+  const aliasedTarget = join(aliasedAppDir, 'setting.json')
+  await writeFile(aliasedTarget, 'OLD')
+
+  // Startup recovery must succeed even when /home is a symlink (Bazzite / Fedora Atomic)
+  await RestoreTransaction.recover(aliasedJournals)
+
+  // Prepare + commit through the symlinked home path
+  const tx = await RestoreTransaction.prepare(aliasedJournals, [
+    { live: aliasedTarget, stage: async p => { await writeFile(p, 'NEW') } },
+  ])
+  await tx.commit(async () => {}, async () => {})
+  expect(await readFile(join(appDir, 'setting.json'), 'utf8')).toBe('NEW')
+  expect(await readdir(aliasedJournals)).toEqual([])
+
+  // Interrupted commit recovered via the symlinked home path
+  const tx2 = await RestoreTransaction.prepare(
+    aliasedJournals,
+    [{ live: aliasedTarget, stage: async p => { await writeFile(p, 'NEW-2') } }],
+    (p) => { if (p === 'new-after' || p === 'rollback-before') throw new Error('interrupted') },
+  )
+  await expect(tx2.commit(async () => {}, async () => {})).rejects.toBeInstanceOf(RestoreRecoveryError)
+  await RestoreTransaction.recover(aliasedJournals)
+  expect(await readFile(join(appDir, 'setting.json'), 'utf8')).toBe('NEW')
+  expect(await readdir(aliasedJournals)).toEqual([])
+})
+

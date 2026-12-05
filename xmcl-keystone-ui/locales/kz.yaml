@@ -2133,6 +2133,16 @@ setting:
   aiAgentApiKeyStored: Кілт сақталды — ауыстыру үшін теріңіз
   aiAgentBuiltin: Кірістірілген
   aiAgentCustom: Жеке
+  agentControl: Агентті басқару
+  agentControlDescription: Осы компьютердегі жергілікті MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды. Жергілікті клиент лаунчер инстанстарын пайдаланып, ішіндегі файлдарды өңдей алады.
+  agentControlEnabled: Агентті басқаруды қосу
+  agentControlEnabledDescription: Лаунчер жұмыс істеп тұрғанда 127.0.0.1 мекенжайын тыңдайды. Өшіру серверді тоқтатады.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED осы ауыстырғышты алмастырады.
+  agentControlPort: Порт
+  agentControlPortDescription: 0 операциялық жүйеден бос порт сұрайды. Байланған URL төменде көрсетіледі.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} портын қолданады.
+  agentControlEndpoint: Соңғы нүкте
+  agentControlEndpointOff: Тыңдамайды
   appImageUpdateMode: AppImage жаңартуларын басқару
   appImageExternalMode: Сыртқы менеджер / қолмен ауыстыру (әдепкі)
   appImageSelfMode: XMCL өзіндік басқаруы (осы AppImage-ді өзім басқарамын)

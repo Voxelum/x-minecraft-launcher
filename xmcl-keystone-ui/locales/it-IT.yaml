@@ -2156,6 +2156,16 @@ setting:
   aiAgentApiKeyStored: Chiave salvata — digita per sostituire
   aiAgentBuiltin: Integrato
   aiAgentCustom: Personalizzato
+  agentControl: Controllo agente
+  agentControlDescription: Server MCP in loopback su questo computer. Non esegue l’accesso e non legge i token degli account. Un client locale può usare le istanze del launcher e modificare i file al loro interno.
+  agentControlEnabled: Attiva il controllo agente
+  agentControlEnabledDescription: Resta in ascolto su 127.0.0.1 mentre il launcher è in esecuzione. Disattivarlo ferma il server.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED sostituisce questo interruttore.
+  agentControlPort: Porta
+  agentControlPortDescription: 0 chiede al sistema operativo una porta libera. L’URL associato è mostrato sotto.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT sta usando la porta {port}.
+  agentControlEndpoint: Endpoint
+  agentControlEndpointOff: Non in ascolto
   useDesktopBackground: Usa lo sfondo corrente del desktop
   aiAgentApiKey: Chiave API dell'Agente IA
   aiAgentEndpoint: Endpoint dell'Agente IA

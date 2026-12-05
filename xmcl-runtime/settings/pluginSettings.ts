@@ -1,5 +1,4 @@
-import { JavasSchema, SettingSchema, Settings } from '@xmcl/runtime-api'
-import { writeFile as writeFileAtomically } from 'atomically'
+import { SettingSchema, Settings } from '@xmcl/runtime-api'
 import { readJson, writeJson } from 'fs-extra'
 import { join } from 'path'
 import { LauncherAppPlugin } from '~/app'
@@ -15,12 +14,10 @@ export const pluginSettings: LauncherAppPlugin = async (app) => {
   const logger = app.getLogger('Settings')
   const settingJsonPath = join(app.appDataPath, 'setting.json')
 
-  let pendingJavaSettings: { legacyJavaMigrationPath: string; globalVmOptions?: string[]; globalPrependCommand?: string } | undefined
-  let migratedJavaSettings = false
   const gate = getRestoreGate(app)
   const saver = gate.writer(async () => {
     try {
-      await writeJson(settingJsonPath, { ...SettingSchema.parse(state), ...pendingJavaSettings }, { spaces: 2 })
+      await writeJson(settingJsonPath, SettingSchema.parse(state), { spaces: 2 })
     } catch (e) {
       logger.warn(`Fail to save ${settingJsonPath}`)
       logger.warn(e as Error)
@@ -51,35 +48,6 @@ export const pluginSettings: LauncherAppPlugin = async (app) => {
     const data = SettingSchema.parse(rawData)
     data.locale = normalizeLocale(data.locale)
     state.config(data)
-    const { globalVmOptions, globalPrependCommand, legacyJavaMigrationPath } = rawData
-    const vmOptions = Array.isArray(globalVmOptions) && globalVmOptions.length > 0 && globalVmOptions.every(v => typeof v === 'string') ? globalVmOptions as string[] : undefined
-    const prependCommand = typeof globalPrependCommand === 'string' && globalPrependCommand ? globalPrependCommand : undefined
-    const javaPath = typeof legacyJavaMigrationPath === 'string' ? legacyJavaMigrationPath : data.globalJava
-    if (!javaPath || (!vmOptions && !prependCommand)) return
-
-    // Keep the old fields (and their original target) until the profile is durable.
-    pendingJavaSettings = { legacyJavaMigrationPath: javaPath, globalVmOptions: vmOptions, globalPrependCommand: prependCommand }
-    try {
-      const javaJsonPath = join(app.appDataPath, 'java.json')
-      const cache = await readJson(javaJsonPath)
-      const { all } = JavasSchema.parse(cache)
-      const index = all.findIndex(java => java.path === javaPath)
-      if (index === -1) return
-      const profile = all[index]
-      const updates = {
-        vmOptions: profile.vmOptions ?? vmOptions,
-        prependCommand: profile.prependCommand ?? prependCommand,
-      }
-      if (updates.vmOptions !== profile.vmOptions || updates.prependCommand !== profile.prependCommand) {
-        cache.all[index] = { ...cache.all[index], ...updates }
-        await writeFileAtomically(javaJsonPath, JSON.stringify(cache, null, 2))
-      }
-      pendingJavaSettings = undefined
-      migratedJavaSettings = true
-    } catch (e) {
-      logger.warn('Could not migrate legacy Java settings; keeping them for a later startup.')
-      logger.warn(e as Error)
-    }
   }).catch((e) => {
     logger.error(e)
     // Still normalize locale with defaults when everything fails
@@ -87,11 +55,6 @@ export const pluginSettings: LauncherAppPlugin = async (app) => {
     data.locale = normalizeLocale(data.locale)
     state.config(data)
   }).finally(async () => {
-    if (migratedJavaSettings) {
-      saver.schedule()
-      // A failed cleanup is safe: the next startup will not overwrite the profile.
-      await saver.flush().catch(() => {})
-    }
     app.registry.register(kSettings, state)
     state.subscribeAll((mutation: string) => {
       if (runtimeMutations.includes(mutation)) return

@@ -2222,6 +2222,16 @@ setting:
   aiAgentApiKeyStored: キーが保存されました - 入力して置き換え
   aiAgentBuiltin: 内蔵
   aiAgentCustom: カスタム
+  agentControl: エージェント制御
+  agentControlDescription: このコンピュータ上のループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。ローカルのクライアントはランチャーのインスタンスを使い、その中のファイルを編集できます。
+  agentControlEnabled: エージェント制御を有効にする
+  agentControlEnabledDescription: ランチャーの実行中は 127.0.0.1 で待ち受けます。オフにするとサーバーは停止します。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED がこのスイッチを上書きします。
+  agentControlPort: ポート
+  agentControlPortDescription: 0 にすると OS が空いているポートを割り当てます。割り当てられた URL は下に表示されます。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT がポート {port} を使用しています。
+  agentControlEndpoint: エンドポイント
+  agentControlEndpointOff: 待ち受けていません
   appImageUpdateMode: AppImage 更新管理方式
   appImageExternalMode: 外部マネージャー / 手動置換（デフォルト）
   appImageSelfMode: XMCL セルフマネージド（自身で AppImage を管理）

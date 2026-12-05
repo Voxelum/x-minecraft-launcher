@@ -2113,6 +2113,16 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 服务商 API Key
   aiAgentBuiltin: 内置
   aiAgentCustom: 自定义
+  agentControl: 代理控制
+  agentControlDescription: 本机回环 MCP 服务。不会登录，也不会读取账号令牌。本机客户端可以使用启动器里的实例，并编辑实例目录中的文件。
+  agentControlEnabled: 启用代理控制
+  agentControlEnabledDescription: 启动器运行时在 127.0.0.1 上监听。关闭后服务器会停止。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 会覆盖此开关。
+  agentControlPort: 端口
+  agentControlPortDescription: 0 表示由操作系统分配空闲端口。实际地址显示在下方。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用端口 {port}。
+  agentControlEndpoint: 端点
+  agentControlEndpointOff: 未在监听
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: 聊天补全（chat completions）的 Endpoint 地址。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
@@ -2224,6 +2234,7 @@ setting:
     preferredVendorDescription: 自动安装 Java 时优先选择此发行商。
     showAllVersions: 所有版本
   javaProfiles: Java 配置
+  javaPerVersionOverride: 为每个 Java 版本单独配置参数
   language: 语言
   languageDescription: 当前显示的语言
   latestVersion: 最新版本

@@ -1,5 +1,26 @@
-import { lstat } from 'fs/promises'
-import { extname, isAbsolute, join, parse, relative, resolve } from 'path'
+import { lstat, realpath } from 'fs/promises'
+import { dirname, extname, isAbsolute, join, relative, resolve } from 'path'
+
+async function resolveExistingDirectory(directory: string): Promise<string> {
+  const missing: string[] = []
+  let current = resolve(directory)
+  while (true) {
+    try {
+      const canonical = await realpath(current)
+      const info = await lstat(canonical)
+      if (!info.isDirectory() || info.isSymbolicLink()) {
+        throw new Error('Screenshot directory contains a link or incompatible file type')
+      }
+      return missing.length ? join(canonical, ...missing.reverse()) : canonical
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e
+      const parent = dirname(current)
+      if (parent === current) return resolve(directory)
+      missing.push(relative(parent, current))
+      current = parent
+    }
+  }
+}
 
 /** Require an existing regular image immediately inside the selected screenshot root. */
 export async function safeScreenshotPath(instancePath: string, url: string): Promise<string> {
@@ -21,19 +42,16 @@ export async function safeScreenshotPath(instancePath: string, url: string): Pro
   return target
 }
 
-/** Check all existing ancestors, including a symlinked screenshots directory. */
+/** Check the screenshots directory itself and its canonical ancestor chain. */
 export async function assertScreenshotDirectory(directory: string): Promise<void> {
   const target = resolve(directory)
-  const anchor = parse(target).root
-  let current = anchor
-  for (const component of relative(anchor, target).split(/[\\/]/)) {
-    current = join(current, component)
-    const info = await lstat(current).catch((e: NodeJS.ErrnoException) => {
-      if (e.code === 'ENOENT') return undefined
-      throw e
-    })
-    if (info && (!info.isDirectory() || info.isSymbolicLink())) {
-      throw new Error('Screenshot directory contains a link or incompatible file type')
-    }
+  const parent = await resolveExistingDirectory(dirname(target))
+  const canonicalTarget = join(parent, relative(dirname(target), target))
+  const info = await lstat(canonicalTarget).catch((e: NodeJS.ErrnoException) => {
+    if (e.code === 'ENOENT') return undefined
+    throw e
+  })
+  if (info && (!info.isDirectory() || info.isSymbolicLink())) {
+    throw new Error('Screenshot directory contains a link or incompatible file type')
   }
 }

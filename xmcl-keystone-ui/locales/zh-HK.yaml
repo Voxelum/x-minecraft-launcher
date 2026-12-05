@@ -2074,6 +2074,16 @@ setting:
   aiAgentApiKey: AI 助理 API 金鑰
   aiAgentApiKeyDescription: 配置 OpenAI 兼容供應商，例如 OpenAI 或 Claude 閘道。API 金鑰會儲存喺此裝置本機。
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 供應商 API 金鑰
+  agentControl: 代理控制
+  agentControlDescription: 本機回環 MCP 服務。唔會登入，亦唔會讀取帳號權杖。本機客戶端可以用啟動器入面嘅實例，同埋編輯實例目錄入面嘅檔案。
+  agentControlEnabled: 啟用代理控制
+  agentControlEnabledDescription: 啟動器運行時喺 127.0.0.1 上監聽。關閉之後伺服器會停止。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 會覆蓋呢個開關。
+  agentControlPort: 連接埠
+  agentControlPortDescription: 0 表示由作業系統分配空閒連接埠。實際地址顯示喺下面。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用連接埠 {port}。
+  agentControlEndpoint: 端點
+  agentControlEndpointOff: 未在監聽
   aiAgentEndpoint: AI 助理終端點
   aiAgentEndpointDescription: 對話補全（Chat completions）的終端點 URL。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
@@ -2176,6 +2186,7 @@ setting:
     preferredVendorDescription: 自動安裝 Java 嗰陣會優先揀呢個供應商。
     showAllVersions: 所有版本
   javaProfiles: Java 設定檔
+  javaPerVersionOverride: 為每個 Java 版本單獨設定參數
   language: 語言
   languageDescription: 目前顯示嘅語言
   latestVersion: 最新版本

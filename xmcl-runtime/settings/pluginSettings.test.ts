@@ -76,50 +76,25 @@ describe('pluginSettings', () => {
     vi.useRealTimers()
   })
 
-  test('migrates only to the previously selected Java and preserves explicit profile values', async () => {
-    const other = { path: '/java/17', version: '17', majorVersion: 17 }
-    const selected = { path: '/java/21', version: '21', majorVersion: 21, prependCommand: '' }
-    vi.mocked(fsExtra.readJson)
-      .mockResolvedValueOnce({ globalJava: selected.path, globalVmOptions: ['-Dexample=a b'], globalPrependCommand: 'legacy' })
-      .mockResolvedValueOnce({ all: [other, selected] })
+  test('preserves globalVmOptions and globalPrependCommand in setting.json without mutating java.json', async () => {
+    vi.mocked(fsExtra.readJson).mockResolvedValueOnce({
+      globalJava: '/java/21',
+      globalVmOptions: ['-Dexample=a b'],
+      globalPrependCommand: 'gamemoderun mangohud',
+    })
     vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
 
-    const { pluginSettings } = await import('./pluginSettings')
-    await pluginSettings(mockApp, mockManifest)
-    expect(writeFileAtomically).toHaveBeenCalledWith(join(mockApp.appDataPath, 'java.json'), expect.any(String))
-    const written = vi.mocked(writeFileAtomically).mock.calls[0][1] as string
-    expect(JSON.parse(written)).toEqual({ all: [other, { ...selected, vmOptions: ['-Dexample=a b'] }] })
-    await registeredDisposer!()
-    const saved = vi.mocked(fsExtra.writeJson).mock.calls[0][1]
-    expect(saved).not.toHaveProperty('globalVmOptions')
-    expect(saved).not.toHaveProperty('globalPrependCommand')
-  })
-
-  test('does not touch the Java cache when the legacy fields are already gone', async () => {
-    vi.mocked(fsExtra.readJson).mockResolvedValue({ globalJava: '/java/21' })
     const { pluginSettings } = await import('./pluginSettings')
     await pluginSettings(mockApp, mockManifest)
     expect(fsExtra.readJson).toHaveBeenCalledTimes(1)
     expect(writeFileAtomically).not.toHaveBeenCalled()
-    expect(fsExtra.writeJson).not.toHaveBeenCalled()
-  })
-
-  test('retains the original target and arguments if the Java profile is missing', async () => {
-    vi.mocked(fsExtra.readJson)
-      .mockResolvedValueOnce({ globalJava: '/java/old', globalVmOptions: ['-Dold=true'] })
-      .mockResolvedValueOnce({ all: [] })
-    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
-
-    const { pluginSettings } = await import('./pluginSettings')
-    await pluginSettings(mockApp, mockManifest)
-    expect(writeFileAtomically).not.toHaveBeenCalled()
-    mockState.globalJavaSet('/java/new')
+    expect(mockState.globalVmOptions).toEqual(['-Dexample=a b'])
+    expect(mockState.globalPrependCommand).toBe('gamemoderun mangohud')
     subscribeCallback!()
     await registeredDisposer!()
     expect(vi.mocked(fsExtra.writeJson).mock.calls[0][1]).toMatchObject({
-      globalJava: '/java/new',
-      legacyJavaMigrationPath: '/java/old',
-      globalVmOptions: ['-Dold=true'],
+      globalVmOptions: ['-Dexample=a b'],
+      globalPrependCommand: 'gamemoderun mangohud',
     })
   })
 
@@ -456,12 +431,14 @@ describe('pluginSettings', () => {
         globalJava: '',
         globalPreferredJavaVendor: 'default',
         globalMcOptions: [],
+        globalVmOptions: [],
         globalFastLaunch: false,
         globalHideLauncher: true,
         globalShowLog: false,
         globalSyncGameLanguage: false,
         globalDisableAuthlibInjector: false,
         globalDisableElyByAuthlib: false,
+        globalPrependCommand: '',
         globalPreExecuteCommand: '',
         globalEnv: {},
         discordPresence: true,
@@ -475,6 +452,8 @@ describe('pluginSettings', () => {
         windowTranslucent: false,
         quickActionShortcut: '',
         globalResolution: {},
+        agentControlEnabled: true,
+        agentControlPort: 0,
       },
       { spaces: 2 },
     )
@@ -527,12 +506,14 @@ describe('pluginSettings', () => {
         globalJava: '',
         globalPreferredJavaVendor: 'default',
         globalMcOptions: [],
+        globalVmOptions: [],
         globalFastLaunch: false,
         globalHideLauncher: true,
         globalShowLog: false,
         globalSyncGameLanguage: false,
         globalDisableAuthlibInjector: false,
         globalDisableElyByAuthlib: false,
+        globalPrependCommand: '',
         globalPreExecuteCommand: '',
         globalEnv: {},
         discordPresence: true,
@@ -546,6 +527,8 @@ describe('pluginSettings', () => {
         windowTranslucent: false,
         quickActionShortcut: '',
         globalResolution: {},
+        agentControlEnabled: true,
+        agentControlPort: 0,
       },
       { spaces: 2 },
     )

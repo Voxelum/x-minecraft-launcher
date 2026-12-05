@@ -2126,6 +2126,16 @@ setting:
   aiAgentApiKeyNotNeeded: Ключ API не потрібен для вбудованої підписки
   aiAgentApiKeyNotNeededHint: При активній підписці XMCL запити обробляються автоматично через захищений шлюз.
   aiAgentCustom: Власний постачальник ШІ
+  agentControl: Керування агентом
+  agentControlDescription: Локальний MCP-сервер на цьому комп’ютері. Він не входить в обліковий запис і не читає токени. Локальний клієнт може використовувати екземпляри лаунчера та редагувати файли в них.
+  agentControlEnabled: Увімкнути керування агентом
+  agentControlEnabledDescription: Слухає 127.0.0.1, поки лаунчер працює. Вимкнення зупиняє сервер.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED замінює цей перемикач.
+  agentControlPort: Порт
+  agentControlPortDescription: 0 просить операційну систему вільний порт. Призначена URL-адреса показана нижче.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT використовує порт {port}.
+  agentControlEndpoint: Кінцева точка
+  agentControlEndpointOff: Не слухає
   multiplayerTransport: Транспорт для Together
   multiplayerTransportDescription: Виберіть реалізацію WebRTC для зв'язку в Together. Зміна транспорту відключить активні з'єднання.
   aboutBmclDescription: BMCL API надає швидкі та надійні дзеркала завантажень

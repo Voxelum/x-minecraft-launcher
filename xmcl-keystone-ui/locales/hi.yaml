@@ -2238,6 +2238,16 @@ setting:
   aiAgentApiKeyStored: कुंजी सहेजी गई - बदलने के लिए टाइप करें
   aiAgentBuiltin: अंतर्निहित (Built-in)
   aiAgentCustom: कस्टम
+  agentControl: एजेंट नियंत्रण
+  agentControlDescription: इस कंप्यूटर पर लूपबैक MCP सर्वर। यह लॉग इन नहीं करता और खाता टोकन नहीं पढ़ता। एक स्थानीय क्लाइंट लॉन्चर के इंस्टेंस इस्तेमाल कर सकता है और उनके अंदर की फ़ाइलें संपादित कर सकता है।
+  agentControlEnabled: एजेंट नियंत्रण चालू करें
+  agentControlEnabledDescription: लॉन्चर चलते समय 127.0.0.1 पर सुनता है। इसे बंद करने से सर्वर रुक जाता है।
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED इस स्विच को ओवरराइड करता है।
+  agentControlPort: पोर्ट
+  agentControlPortDescription: 0 ऑपरेटिंग सिस्टम से खाली पोर्ट माँगता है। बंधा URL नीचे दिखता है।
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT पोर्ट {port} का उपयोग कर रहा है।
+  agentControlEndpoint: एंडपॉइंट
+  agentControlEndpointOff: सुन नहीं रहा
   appImageUpdateMode: AppImage अपडेट प्रबंधन मोड
   appImageExternalMode: बाहरी प्रबंधक / मैन्युअल प्रतिस्थापन (डिफ़ॉल्ट)
   appImageSelfMode: XMCL स्व-प्रबंधित (मैं इस AppImage का स्वामी हूँ)

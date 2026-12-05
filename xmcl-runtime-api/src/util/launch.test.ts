@@ -25,13 +25,31 @@ const baseOptions = {
 }
 
 describe('generateLaunchOptionsWithGlobal Java options', () => {
-  test('uses per-Java options when the instance has no overrides', async () => {
+  test('falls back to global options when neither instance nor Java profile specifies them', async () => {
     const options = await generateLaunchOptionsWithGlobal(
       createInstance(),
       { authority: '' } as UserProfile,
       '1.20.1',
       {
         ...baseOptions,
+        globalPrependCommand: 'gamemoderun mangohud',
+        globalVmOptions: ['-XX:+UseG1GC'],
+      },
+    )
+
+    expect(options.prependCommand).toBe('gamemoderun mangohud')
+    expect(options.vmOptions).toEqual(['-XX:+UseG1GC'])
+  })
+
+  test('uses per-Java options over global options when the instance has no overrides', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance(),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      {
+        ...baseOptions,
+        globalPrependCommand: 'gamemoderun mangohud',
+        globalVmOptions: ['-XX:+UseG1GC'],
         globalJavaPrependCommand: 'prime-run',
         globalJavaVmOptions: ['-Xmx4G'],
       },
@@ -41,13 +59,15 @@ describe('generateLaunchOptionsWithGlobal Java options', () => {
     expect(options.vmOptions).toEqual(['-Xmx4G'])
   })
 
-  test('uses explicit empty instance settings instead of per-Java options', async () => {
+  test('uses explicit empty instance settings instead of per-Java and global options', async () => {
     const options = await generateLaunchOptionsWithGlobal(
       createInstance({ prependCommand: '', vmOptions: [] }),
       { authority: '' } as UserProfile,
       '1.20.1',
       {
         ...baseOptions,
+        globalPrependCommand: 'gamemoderun mangohud',
+        globalVmOptions: ['-XX:+UseG1GC'],
         globalJavaPrependCommand: 'prime-run',
         globalJavaVmOptions: ['-Xmx4G'],
       },

@@ -53,7 +53,9 @@ export function useInstanceEdit(
     globalDisableAuthlibInjector,
     globalDisableElyByAuthlib,
     globalSyncGameLanguage,
+    globalPrependCommand,
     globalPreExecuteCommand,
+    globalVmOptions,
     globalEnv,
     globalResolution,
   } = useGlobalSettings()
@@ -214,14 +216,14 @@ export function useInstanceEdit(
   })
 
   const prependCommand = computed({
-    get: () => data.prependCommand ?? selectedJava.value?.prependCommand ?? '',
+    get: () => data.prependCommand ?? selectedJava.value?.prependCommand ?? globalPrependCommand.value,
     set: (v) => {
       data['prependCommand'] = v
       saveJIT()
     },
   })
   const vmOptions = computed({
-    get: () => data.vmOptions ?? selectedJava.value?.vmOptions?.join(' ') ?? '',
+    get: () => data.vmOptions ?? selectedJava.value?.vmOptions?.join(' ') ?? globalVmOptions.value.join(' '),
     set: (v) => {
       data['vmOptions'] = v
       saveJIT()
