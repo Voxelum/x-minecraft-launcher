@@ -83,10 +83,11 @@
               v-shared-tooltip="() => c.login"
               :href="c.html_url"
               target="_blank"
+              rel="noopener noreferrer"
               class="contributor-avatar"
             >
               <v-avatar size="36" class="elevation-1 border border-opacity-10">
-                <v-img :src="c.avatar_url" alt="avatar"></v-img>
+                <v-img :src="c.avatar_url" alt="avatar" />
               </v-avatar>
             </a>
           </div>
@@ -232,12 +233,49 @@ const debugInfo = computed(() => {
 })
 
 const { t } = useI18n()
-const version = computed(() => env.value?.version ?? '')
 
 const config = useSWRVConfig()
-const { data: contributors } = useSWRV<{ login: string; avatar_url: string; html_url: string }[]>(
+
+interface Contributor {
+  login: string
+  avatar_url: string
+  html_url: string
+}
+
+async function fetchAllContributors(): Promise<Contributor[]> {
+  const allContributors: Contributor[] = []
+  let page = 1
+
+  try {
+    while (true) {
+      const response = await fetch(
+        `https://api.github.com/repos/voxelum/x-minecraft-launcher/contributors?per_page=100&page=${page}`,
+      )
+
+      if (!response.ok) {
+        throw new Error(`GitHub API error: ${response.status} ${response.statusText}`)
+      }
+
+      const data: Contributor[] = await response.json()
+
+      if (!Array.isArray(data) || data.length === 0) break
+
+      allContributors.push(...data)
+
+      if (data.length < 100) break
+
+      page++
+    }
+  } catch (error) {
+    console.warn('[Contributors] Failed to fetch contributors:', error)
+  }
+
+  return allContributors
+}
+
+const { data: contributors } = useSWRV<Contributor[]>(
   'https://api.github.com/repos/voxelum/x-minecraft-launcher/contributors',
-  (e) => fetch(e).then((r) => r.json()),
+  fetchAllContributors,
   config,
 )
 </script>
