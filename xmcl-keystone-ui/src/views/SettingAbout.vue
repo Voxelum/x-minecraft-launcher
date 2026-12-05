@@ -246,28 +246,24 @@ async function fetchAllContributors(): Promise<Contributor[]> {
   const allContributors: Contributor[] = []
   let page = 1
 
-  try {
-    while (true) {
-      const response = await fetch(
-        `https://api.github.com/repos/voxelum/x-minecraft-launcher/contributors?per_page=100&page=${page}`,
-      )
+  while (true) {
+    const response = await fetch(
+      `https://api.github.com/repos/voxelum/x-minecraft-launcher/contributors?per_page=100&page=${page}`,
+    )
 
-      if (!response.ok) {
-        throw new Error(`GitHub API error: ${response.status} ${response.statusText}`)
-      }
-
-      const data: Contributor[] = await response.json()
-
-      if (!Array.isArray(data) || data.length === 0) break
-
-      allContributors.push(...data)
-
-      if (data.length < 100) break
-
-      page++
+    if (!response.ok) {
+      throw new Error(`GitHub API error: ${response.status}`)
     }
-  } catch (error) {
-    console.warn('[Contributors] Failed to fetch contributors:', error)
+
+    const data: Contributor[] = await response.json()
+
+    if (!Array.isArray(data) || data.length === 0) break
+
+    allContributors.push(...data)
+
+    if (data.length < 100) break
+
+    page++
   }
 
   return allContributors
