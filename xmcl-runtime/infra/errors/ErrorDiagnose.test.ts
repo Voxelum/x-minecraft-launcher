@@ -101,7 +101,23 @@ describe('ErrorDiagnose - new regression suppressions', () => {
     expect(d.processError(cf)).toBe(true)
   })
 
-  test('Third-party API 4xx is still reported (real bug surface)', () => {
+  test.each([
+    new TypeError('fetch failed'),
+    new Error('net::ERR_QUIC_PROTOCOL_ERROR'),
+    new DOMException('Timed out', 'TimeoutError'),
+    Object.assign(new Error('post_request_failed: invalid_grant'), { name: 'AuthError' }),
+    Object.assign(new Error('not currently available'), { name: 'MojangFriendsError', status: 429 }),
+    Object.assign(new Error('insufficient_balance'), { name: 'XmclAccountApiError', status: 402, code: 'insufficient_balance' }),
+  ])('does not report directly logged expected failures: %s', (error) => {
+    expect(new ErrorDiagnose(makeApp()).processError(error)).toBe(true)
+  })
+
+  test('still reports unexpected own-backend 500s in the log path', () => {
+    const error = Object.assign(new Error('internal_error'), { name: 'XmclAccountApiError', status: 500, code: 'internal_error' })
+    expect(new ErrorDiagnose(makeApp()).processError(error)).toBe(false)
+  })
+
+  test('Third-party API 400 is still reported (real bug surface)', () => {
     const d = new ErrorDiagnose(makeApp())
     const err: any = new Error('Modrinth returned Status=400. id is invalid')
     err.name = 'ModerinthApiError'

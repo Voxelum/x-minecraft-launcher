@@ -2198,6 +2198,7 @@ shared:
   unused: kullanılmıyor
   failed: Başarısız
   view: Görüntüle
+  loading: 'Yükleniyor...'
 sidebar:
   pin: Sabitle
   unpin: Sabitlemeyi kaldır
@@ -2942,3 +2943,42 @@ instanceRepair:
   bannerPartial: 'Onarım tamamlandı ancak {remaining} sorun hâlâ dikkat gerektiriyor.'
   repairSuccessNotify: '"{name}" paketi başarıyla onarıldı ve doğrulandı.'
   repairPartialNotify: 'Onarım {remaining} kalan sorunla tamamlandı.'
+
+shareProfile:
+  actionTooltip: 'Mod Paketi Bağlantısını Paylaş'
+  title: 'Mod Paketi Profilini Paylaş'
+  loginRequiredTitle: 'Mod paketinizi paylaşmak için giriş yapın'
+  loginRequiredDescription: 'Arkadaşlarınız için paylaşılabilir bir mod paketi bağlantısı oluşturmak ve güncellemek üzere XMCL hesabınızla giriş yapın.'
+  scanningMods: 'Bu profildeki modlar taranıyor...'
+  whatWillBeUploadedTitle: 'Neler yüklenir'
+  uploadDestinationNotice: 'Hafif bir düz metin JSON profili XMCL bulutunda ({host}) saklanacaktır.'
+  uploadIncludes: 'İçerir: profil adı, Minecraft {mc} / mod yükleyici sürümleri ve {count} indirilebilir Modrinth / CurseForge mod referansı.'
+  uploadExcludes: 'Hariçtir: kayıtlı dünyalar, yapılandırma dosyaları, kaynak paketleri ve yalnızca yerel modlar.'
+  publicReadNotice: 'Bağlantıya sahip olan herkes giriş yapmadan içe aktarabilir ve güncellemeleri eşitleyebilir.'
+  includedModsCount: '{count} indirilebilir mod'
+  skippedModsNotice: '{count} yalnızca yerel mod Modrinth/CurseForge üzerinden indirilemiyor ve atlanacak'
+  linkReadyTitle: 'Paylaşılabilir bağlantı hazır'
+  revisionLabel: 'Sürüm #{revision}'
+  copyLink: 'Bağlantıyı Kopyala'
+  copied: 'Kopyalandı'
+  friendPasteHint: 'Bu bağlantıyı arkadaşınıza gönderin — kopyalayıp XMCL penceresine geçtiğinde (veya XMCL içine yapıştırdığında) içe aktarma penceresi otomatik açılır ve güncel kalır.'
+  createLink: 'Paylaşım Bağlantısı Oluştur'
+  updateLink: 'Bağlantıyı Güncelle'
+  stopSharing: 'Paylaşımı Durdur'
+  confirmStopSharing: 'Durdurmayı Onayla'
+  previewFailed: 'Profil modları incelenemedi.'
+  publishFailed: 'Paylaşılan profil bağlantısı yayınlanamadı.'
+  deleteFailed: 'Paylaşılan profil bağlantısı silinemedi.'
+  upstreamUpdateAvailable: 'Paylaşılan profil güncellemesi mevcut (Sürüm #{revision})'
+  upstreamUpdateHint: 'Mod değişikliklerini incelemek ve bu profili eşitlemek için tıklayın.'
+  upstreamUpToDate: 'Paylaşılan profille güncel (Sürüm #{revision})'
+  upstreamUpToDateHint: 'Güncellemeleri denetlemek veya paylaşılan bağlantıdan yeniden eşitlemek için tıklayın.'
+  manageMyShares: 'Paylaştığım Profiller'
+  togetherTabTitle: 'Paylaşılan Profiller'
+  togetherTabDescription: 'Arkadaşlarınızla paylaştığınız mod paketi profil bağlantılarını yönetin.'
+  noSharedLinksTitle: 'Henüz paylaşılan profil yok'
+  noSharedLinksHint: 'Paylaşılabilir bir bağlantı oluşturmak için herhangi bir profilin sağ üst köşesindeki Paylaş düğmesini kullanın.'
+  updatedAtLabel: 'Güncellendi: {time}'
+  linkedInstanceLabel: 'Bağlı örnek: {name}'
+  overwriteWithCurrent: '"{name}" ile güncelle'
+  listFailed: 'Paylaşılan profilleriniz yüklenemedi.'

@@ -2402,6 +2402,7 @@ shared:
   healthy: 正常
   unused: 未使用
   failed: 失敗
+  loading: '載入中...'
 sidebar:
   pin: 釘選
   unpin: 取消釘選
@@ -3017,3 +3018,42 @@ instanceRepair:
   bannerPartial: '修復已完成，但仍有 {remaining} 個問題需要處理。'
   repairSuccessNotify: '整合包「{name}」已成功修復並通過驗證。'
   repairPartialNotify: '修復完成，仍有 {remaining} 個剩餘問題。'
+
+shareProfile:
+  actionTooltip: '分享模組包連結'
+  title: '分享模組包設定'
+  loginRequiredTitle: '登入以分享模組包'
+  loginRequiredDescription: '請先登入 XMCL 帳號，以便建立並更新可分享給好友的模組包連結。'
+  scanningMods: '正在掃描目前實例的模組...'
+  whatWillBeUploadedTitle: '上傳內容說明'
+  uploadDestinationNotice: '系統會將一份輕量純文字 JSON 設定上傳至 XMCL 雲端（{host}）。'
+  uploadIncludes: '包含：實例名稱、Minecraft {mc} / 模組載入器版本，以及 {count} 個可從 Modrinth / CurseForge 下載的模組參照。'
+  uploadExcludes: '不包含：存檔、設定檔（config）、資源包以及僅存在於本機的模組檔案。'
+  publicReadNotice: '任何取得此連結的人皆可直接匯入並同步更新（無需登入）。'
+  includedModsCount: '{count} 個可下載模組'
+  skippedModsNotice: '有 {count} 個僅本機模組無法從 Modrinth / CurseForge 下載，將會略過'
+  linkReadyTitle: '分享連結已建立'
+  revisionLabel: '版本 #{revision}'
+  copyLink: '複製連結'
+  copied: '已複製'
+  friendPasteHint: '將連結傳給好友，對方複製後切回 XMCL（或在 XMCL 內貼上）即可自動開啟匯入視窗並保持同步。'
+  createLink: '建立分享連結'
+  updateLink: '更新分享連結'
+  stopSharing: '停止分享'
+  confirmStopSharing: '確認停止分享'
+  previewFailed: '讀取實例模組資訊失敗。'
+  publishFailed: '發布分享連結失敗。'
+  deleteFailed: '刪除分享連結失敗。'
+  upstreamUpdateAvailable: '共享模組包有新版本（版本 #{revision}）'
+  upstreamUpdateHint: '點選檢視模組變更並同步目前實例。'
+  upstreamUpToDate: '已與共享模組包保持同步（版本 #{revision}）'
+  upstreamUpToDateHint: '點選檢查更新或從分享連結重新同步。'
+  manageMyShares: '管理我的分享'
+  togetherTabTitle: '我的分享'
+  togetherTabDescription: '檢視並管理你分享給好友的模組包連結。'
+  noSharedLinksTitle: '尚未分享過模組包'
+  noSharedLinksHint: '點選任意實例主頁右上角的分享按鈕，即可建立分享連結。'
+  updatedAtLabel: '更新於 {time}'
+  linkedInstanceLabel: '關聯實例：{name}'
+  overwriteWithCurrent: '以「{name}」覆寫更新'
+  listFailed: '載入我的分享清單失敗。'

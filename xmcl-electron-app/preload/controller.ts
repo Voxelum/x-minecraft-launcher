@@ -48,6 +48,11 @@ function createController(): WindowController {
       ? (text: string) => clipboard.writeText(text)
       : (text: string) => ipcRenderer.invoke('write-clipboard', text)
 
+  const readClipboard =
+    clipboard && clipboard.readText && typeof clipboard.readText === 'function'
+      ? () => Promise.resolve(clipboard.readText())
+      : () => ipcRenderer.invoke('read-clipboard') as Promise<string>
+
   const writeClipboardImage = (imageUrl: string) => {
     ipcRenderer.invoke('write-clipboard-image', imageUrl)
   }
@@ -63,6 +68,7 @@ function createController(): WindowController {
     },
     writeClipboardImage,
     writeClipboard,
+    readClipboard,
     getPathForFile,
     queryAudioPermission: () => ipcRenderer.invoke('query-audio-permission'),
     getMonitors: () => ipcRenderer.invoke('get-monitors'),

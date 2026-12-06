@@ -2273,6 +2273,7 @@ shared:
   copyFailed: فشل النسخ
   copyFailedHint: تعذر النسخ إلى الحافظة
   save: حفظ
+  loading: 'جارٍ التحميل...'
 sidebar:
   pin: دبوس
   unpin: إزالة التثبيت
@@ -2942,3 +2943,42 @@ instanceRepair:
   bannerPartial: 'اكتمل الإصلاح، لكن لا تزال هناك {remaining} مشكلة تحتاج إلى اهتمام.'
   repairSuccessNotify: 'تم إصلاح الحزمة "{name}" والتحقق منها بنجاح.'
   repairPartialNotify: 'انتهى الإصلاح مع بقاء {remaining} مشكلة.'
+
+shareProfile:
+  actionTooltip: 'مشاركة رابط حزمة التعديلات'
+  title: 'مشاركة ملف حزمة التعديلات'
+  loginRequiredTitle: 'سجّل الدخول لمشاركة حزمة التعديلات'
+  loginRequiredDescription: 'سجّل الدخول بحساب XMCL الخاص بك لإنشاء وتحديث رابط قابل للمشاركة لحزمة التعديلات مع أصدقائك.'
+  scanningMods: 'جارٍ فحص التعديلات في هذا الملف...'
+  whatWillBeUploadedTitle: 'ما الذي يتم رفعه'
+  uploadDestinationNotice: 'سيتم تخزين ملف JSON نصي خفيف على سحابة XMCL ({host}).'
+  uploadIncludes: 'يشمل: اسم الملف، وإصدارات Minecraft {mc} / محمّل التعديلات، و{count} من مراجع التعديلات القابلة للتنزيل من Modrinth / CurseForge.'
+  uploadExcludes: 'يستثني: العوالم المحفوظة، وملفات الإعدادات، وحزم الموارد، والتعديلات المحلية فقط.'
+  publicReadNotice: 'يمكن لأي شخص لديه الرابط الاستيراد ومزامنة التحديثات دون تسجيل الدخول.'
+  includedModsCount: '{count} تعديل قابل للتنزيل'
+  skippedModsNotice: 'تعذر تنزيل {count} تعديل محلي فقط من Modrinth/CurseForge وسيتم تخطيه'
+  linkReadyTitle: 'رابط المشاركة جاهز'
+  revisionLabel: 'المراجعة #{revision}'
+  copyLink: 'نسخ الرابط'
+  copied: 'تم النسخ'
+  friendPasteHint: 'أرسل هذا الرابط إلى صديقك — عند نسخه والعودة إلى XMCL (أو لصقه في XMCL) ستفتح نافذة الاستيراد تلقائيًا وتبقى التعديلات متزامنة.'
+  createLink: 'إنشاء رابط مشاركة'
+  updateLink: 'تحديث رابط المشاركة'
+  stopSharing: 'إيقاف المشاركة'
+  confirmStopSharing: 'تأكيد إيقاف المشاركة'
+  previewFailed: 'فشل فحص تعديلات الملف.'
+  publishFailed: 'فشل نشر رابط الملف المشترك.'
+  deleteFailed: 'فشل حذف رابط الملف المشترك.'
+  upstreamUpdateAvailable: 'يتوفر تحديث للملف المشترك (المراجعة #{revision})'
+  upstreamUpdateHint: 'انقر لمراجعة تغييرات التعديلات ومزامنة هذا الملف.'
+  upstreamUpToDate: 'محدّث مع الملف المشترك (المراجعة #{revision})'
+  upstreamUpToDateHint: 'انقر للتحقق من التحديثات أو إعادة المزامنة من الرابط المشترك.'
+  manageMyShares: 'ملفاتي المشتركة'
+  togetherTabTitle: 'الملفات المشتركة'
+  togetherTabDescription: 'أدر روابط ملفات حزم التعديلات التي شاركتها مع أصدقائك.'
+  noSharedLinksTitle: 'لا توجد ملفات مشتركة بعد'
+  noSharedLinksHint: 'استخدم زر المشاركة في الزاوية العلوية لأي ملف لإنشاء رابط قابل للمشاركة.'
+  updatedAtLabel: 'تم التحديث {time}'
+  linkedInstanceLabel: 'مرتبط بـ: {name}'
+  overwriteWithCurrent: 'تحديث من "{name}"'
+  listFailed: 'فشل تحميل ملفاتك المشتركة.'

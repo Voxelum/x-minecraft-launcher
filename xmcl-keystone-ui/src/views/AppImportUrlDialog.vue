@@ -154,16 +154,17 @@
 <script lang="ts" setup>
 import type { VNodeRef } from 'vue'
 import { useDialog } from '@/composables/dialog'
-import { ImportUrlDialogKey } from '@/composables/modpackPaste'
+import { InstanceInstallDialog } from '@/composables/instanceUpdate'
+import { ImportUrlDialogKey, isXmclSharedProfileUrl } from '@/composables/modpackPaste'
 import { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput } from '@/composables/modpackUrlInput'
 import { useModpackInstaller, useModpackFinishInstall } from '@/composables/modpackInstaller'
 import { useService } from '@/composables'
-import { BaseServiceKey, MarketType, ModpackServiceKey, InstanceInstallServiceKey, InstanceServiceKey } from '@xmcl/runtime-api'
+import { BaseServiceKey, MarketType, ModpackServiceKey, InstanceInstallServiceKey, InstanceServiceKey, SharedProfileServiceKey, type SharedProfilePayload } from '@xmcl/runtime-api'
 import { clientCurseforgeV1, clientModrinthV2 } from '@/util/clients'
 import { useNotifier } from '@/composables/notifier'
 import { injection } from '@/util/inject'
 import { kInstances } from '@/composables/instances'
-import { InstanceFile } from '@xmcl/instance'
+import { findInstanceForModpack, InstanceFile, type XmclProfileUpstream } from '@xmcl/instance'
 import { useLocaleError } from '@/composables/error'
 import { kInstanceVersionInstall } from '@/composables/instanceVersionInstall'
 import { kJavaContext } from '@/composables/java'
@@ -178,6 +179,8 @@ const { openModpack, getModpackArchiveFiles } = useService(ModpackServiceKey)
 const { handleUrl } = useService(BaseServiceKey)
 const { createInstance, editInstance } = useService(InstanceServiceKey)
 const { installInstanceFiles } = useService(InstanceInstallServiceKey)
+const { fetchSharedProfile, resolveSharedProfile } = useService(SharedProfileServiceKey)
+const { show: showInstallDialog } = useDialog(InstanceInstallDialog)
 const installModpack = useModpackInstaller()
 const finishModpackInstall = useModpackFinishInstall()
 const { getInstanceLock, getInstallInstruction, handleInstallInstruction } = injection(kInstanceVersionInstall)
@@ -195,7 +198,7 @@ const selectedProjectName = ref('')
 const selectedVersionId = ref<number | string | undefined>(undefined)
 const availableVersions = ref<{ id: number | string; title: string; raw?: any }[]>([])
 const selectedMarketType = ref<MarketType>(MarketType.Modrinth)
-const selectedSource = ref<'modrinth' | 'curseforge' | 'atlauncher' | 'bbsmc' | 'github' | 'technic' | 'url'>('url')
+const selectedSource = ref<'modrinth' | 'curseforge' | 'atlauncher' | 'bbsmc' | 'github' | 'technic' | 'xmcl-profile' | 'url'>('url')
 const versionLoading = ref(false)
 let revision = 0
 
@@ -211,10 +214,11 @@ function operation() {
   }
 }
 
-// Context data for ATLauncher / BBSMC
+// Context data for ATLauncher / BBSMC / XMCL Shared Profile
 const atlauncherData = ref<{ safeName: string; packName: string } | null>(null)
 const atlauncherInstallTarget = ref<{ source: string; path: string }>()
 const bbsmcData = ref<{ slug: string; versions: any[] } | null>(null)
+const xmclProfileData = ref<SharedProfilePayload | null>(null)
 
 function isNetdiskUrl(url?: string): boolean {
   if (!url) return false
@@ -285,6 +289,7 @@ const { isShown, show, hide } = useDialog(ImportUrlDialogKey, (param) => {
   atlauncherData.value = null
   atlauncherInstallTarget.value = undefined
   bbsmcData.value = null
+  xmclProfileData.value = null
   let targetUrl = ''
   if (typeof param === 'string') {
     targetUrl = param
@@ -330,6 +335,73 @@ async function confirmVersionSelect() {
   urlError.value = ''
   const targetProjectName = selectedProjectName.value
   try {
+    // 0. XMCL Shared Profile
+    if (selectedSource.value === 'xmcl-profile' && xmclProfileData.value) {
+      const targetUrl = xmclProfileData.value.url || modpackUrl.value?.trim() || ''
+      const resolved = await op.wait(resolveSharedProfile(targetUrl))
+      const profile = resolved.profile
+      const upstream: XmclProfileUpstream = {
+        type: 'xmcl-profile',
+        id: profile.id,
+        url: profile.url || targetUrl,
+        revision: profile.revision,
+      }
+
+      const existing = findInstanceForModpack(instances.value, { upstream })
+      if (existing) {
+        selectedInstance.value = existing.path
+        if (router.currentRoute.value.path !== '/') {
+          await op.wait(router.push('/'))
+        }
+        closeAll()
+        showInstallDialog({
+          type: 'xmcl-profile',
+          instancePath: existing.path,
+          files: resolved.files,
+          runtime: profile.runtime,
+          upstream,
+        })
+        return
+      }
+
+      const runtime = {
+        minecraft: profile.runtime.minecraft,
+        forge: profile.runtime.forge || '',
+        neoForged: profile.runtime.neoForged || '',
+        fabricLoader: profile.runtime.fabricLoader || '',
+        quiltLoader: profile.runtime.quiltLoader || '',
+        optifine: profile.runtime.optifine || '',
+        labyMod: profile.runtime.labyMod || '',
+      }
+      const newPath = await op.wait(createInstance({
+        name: profile.name,
+        runtime,
+        upstream,
+      }))
+      await op.wait(installInstanceFiles({
+        path: newPath,
+        files: resolved.files,
+        upstream,
+      }))
+      await op.wait(getInstanceLock(newPath).runExclusive(async () => {
+        const instruction = await getInstallInstruction(newPath, runtime, '', undefined, javas.value)
+        await handleInstallInstruction(instruction)
+      }))
+
+      selectedInstance.value = newPath
+      if (router.currentRoute.value.path !== '/') {
+        await op.wait(router.push('/'))
+      }
+
+      notify({
+        level: 'success',
+        title: t('importModpack.name'),
+        body: profile.name,
+      })
+      closeAll()
+      return
+    }
+
     // 1. Modrinth
     if (selectedSource.value === 'modrinth') {
       const selectedVer = availableVersions.value.find((v) => v.id === selectedVersionId.value)
@@ -541,6 +613,36 @@ async function submitModpackUrl() {
   const providerPath = getModpackProviderPath(inputUrl)
 
   try {
+    // 0. XMCL Shared Profile short URL (e.g. https://api.xmcl.app/p/<id>)
+    if (input.kind === 'http' && isXmclSharedProfileUrl(input.url)) {
+      const profile = await op.wait(fetchSharedProfile(input.url))
+      selectedSource.value = 'xmcl-profile'
+      selectedProjectName.value = profile.name
+      xmclProfileData.value = profile
+      const loaderText = profile.runtime.fabricLoader
+        ? `Fabric ${profile.runtime.fabricLoader}`
+        : profile.runtime.neoForged
+          ? `NeoForge ${profile.runtime.neoForged}`
+          : profile.runtime.forge
+            ? `Forge ${profile.runtime.forge}`
+            : profile.runtime.quiltLoader
+              ? `Quilt ${profile.runtime.quiltLoader}`
+              : ''
+      const meta = [
+        `Minecraft ${profile.runtime.minecraft}`,
+        loaderText,
+        t('shareProfile.includedModsCount', { count: profile.mods.length }),
+      ].filter(Boolean).join(' · ')
+      availableVersions.value = [{
+        id: `rev-${profile.revision}`,
+        title: `${t('shareProfile.revisionLabel', { revision: profile.revision })} (${meta})`,
+        raw: profile,
+      }]
+      selectedVersionId.value = `rev-${profile.revision}`
+      dialogStep.value = 'version'
+      return
+    }
+
     // 1. Modrinth URL
     const modrinthMatch = providerPath.match(/^(?:www\.)?modrinth\.com\/(?:modpack|project)\/([a-zA-Z0-9\-_]+)/i)
     if (modrinthMatch) {

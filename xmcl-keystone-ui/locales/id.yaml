@@ -2359,6 +2359,7 @@ shared:
   unused: tidak digunakan
   failed: Gagal
   view: Lihat
+  loading: 'Memuat...'
 sidebar:
   pin: Sematkan
   unpin: Batal Sematkan
@@ -2942,3 +2943,42 @@ instanceRepair:
   bannerPartial: 'Perbaikan selesai, tetapi {remaining} masalah masih perlu perhatian.'
   repairSuccessNotify: 'Build "{name}" berhasil diperbaiki dan diverifikasi.'
   repairPartialNotify: 'Perbaikan selesai dengan {remaining} masalah tersisa.'
+
+shareProfile:
+  actionTooltip: 'Bagikan Tautan Modpack'
+  title: 'Bagikan Profil Modpack'
+  loginRequiredTitle: 'Masuk untuk membagikan modpack Anda'
+  loginRequiredDescription: 'Masuk dengan akun XMCL Anda untuk membuat dan memperbarui tautan modpack yang dapat dibagikan ke teman.'
+  scanningMods: 'Memindai mod di profil ini...'
+  whatWillBeUploadedTitle: 'Apa yang diunggah'
+  uploadDestinationNotice: 'Profil JSON teks biasa yang ringan akan disimpan di cloud XMCL ({host}).'
+  uploadIncludes: 'Mencakup: nama profil, versi Minecraft {mc} / mod loader, dan {count} referensi mod yang dapat diunduh dari Modrinth / CurseForge.'
+  uploadExcludes: 'Tidak mencakup: dunia simpanan, berkas konfigurasi, paket sumber daya, dan mod khusus lokal.'
+  publicReadNotice: 'Siapa pun yang memiliki tautan dapat mengimpor dan menyinkronkan pembaruan tanpa masuk.'
+  includedModsCount: '{count} mod dapat diunduh'
+  skippedModsNotice: '{count} mod khusus lokal tidak dapat diunduh dari Modrinth/CurseForge dan akan dilewati'
+  linkReadyTitle: 'Tautan berbagi siap'
+  revisionLabel: 'Rev #{revision}'
+  copyLink: 'Salin Tautan'
+  copied: 'Disalin'
+  friendPasteHint: 'Kirim tautan ini ke teman Anda — menyalinnya lalu beralih ke XMCL (atau menempelkannya di XMCL) akan otomatis membuka dialog impor dan tetap tersinkron.'
+  createLink: 'Buat Tautan Berbagi'
+  updateLink: 'Perbarui Tautan'
+  stopSharing: 'Berhenti Berbagi'
+  confirmStopSharing: 'Konfirmasi Berhenti Berbagi'
+  previewFailed: 'Gagal memeriksa mod profil.'
+  publishFailed: 'Gagal menerbitkan tautan profil bersama.'
+  deleteFailed: 'Gagal menghapus tautan profil bersama.'
+  upstreamUpdateAvailable: 'Pembaruan profil bersama tersedia (Rev #{revision})'
+  upstreamUpdateHint: 'Klik untuk meninjau perubahan mod dan menyinkronkan profil ini.'
+  upstreamUpToDate: 'Sudah terbaru dengan profil bersama (Rev #{revision})'
+  upstreamUpToDateHint: 'Klik untuk memeriksa pembaruan atau menyinkronkan ulang dari tautan bersama.'
+  manageMyShares: 'Profil Bersama Saya'
+  togetherTabTitle: 'Profil Bersama'
+  togetherTabDescription: 'Kelola tautan profil modpack yang telah Anda bagikan dengan teman.'
+  noSharedLinksTitle: 'Belum ada profil bersama'
+  noSharedLinksHint: 'Gunakan tombol Bagikan di pojok kanan atas profil mana pun untuk membuat tautan berbagi.'
+  updatedAtLabel: 'Diperbarui {time}'
+  linkedInstanceLabel: 'Tertaut ke: {name}'
+  overwriteWithCurrent: 'Perbarui dari "{name}"'
+  listFailed: 'Gagal memuat daftar profil bersama Anda.'

@@ -49,6 +49,39 @@ export const pluginServicesHandler =
       return instances[skey as string] as T
     }
 
+    const handleServiceFailure = async (
+      error: unknown,
+      serviceName: string,
+      serviceMethod: string,
+      operation: 'service-initialize' | 'service-call',
+      span?: Span,
+    ) => {
+      const knownException = error instanceof Exception ? error : getNormalizeException(error)
+      if (knownException) {
+        span?.setAttribute('error.type', knownException.exception.type)
+        span?.setStatus({ code: SpanStatusCode.ERROR, message: knownException.exception.type })
+        logger.warn(`Expected service failure ${serviceName}.${serviceMethod}: ${knownException.message || knownException.exception.type}`)
+      } else {
+        const err = error instanceof Error ? error : new AnyError('ServiceUnknownError', String(error))
+        span?.setStatus({ code: SpanStatusCode.ERROR, message: err.message })
+        trackRuntimeExceptionOnce(err, {
+          'error.operation': operation,
+          'rpc.service': serviceName,
+          'rpc.method': serviceMethod,
+        })
+        logger.warn(`Error during service call ${serviceName}.${serviceMethod}:`)
+        logger.error(err, serviceName)
+      }
+      return {
+        error: await getSerializedError(knownException || error, {
+          origin: 'runtime-service',
+          serviceName,
+          serviceMethod,
+          remoteStack: error instanceof Error ? error.stack : undefined,
+        }),
+      }
+    }
+
     /**
      * Handle a service call from a client.
      *
@@ -71,25 +104,7 @@ export const pluginServicesHandler =
       try {
         serv = await get(serviceName, serviceMethod)
       } catch (error) {
-        span?.setStatus({
-          code: SpanStatusCode.ERROR,
-          message: error instanceof Error ? error.message : String(error),
-        })
-        trackRuntimeExceptionOnce(error, {
-          'error.operation': 'service-initialize',
-          'rpc.service': serviceName,
-          'rpc.method': serviceMethod,
-        })
-        if (error instanceof Error) {
-          logger.error(error)
-        }
-        return {
-          error: await getSerializedError(error, {
-            origin: 'runtime-service',
-            serviceName,
-            serviceMethod,
-          }),
-        }
+        return handleServiceFailure(error, serviceName, serviceMethod, 'service-initialize', span)
       }
 
       if (typeof (serv as any)[serviceMethod] !== 'function') {
@@ -132,42 +147,7 @@ export const pluginServicesHandler =
           false,
           getServiceFailureCategory(e),
         )
-        const exception = await getNormalizeException(e)
-        const knownException = e instanceof Exception ? e : exception
-        const err =
-          e instanceof Error
-            ? e
-            : new AnyError(
-                'ServiceUnknownError',
-                typeof e === 'string' ? e : JSON.stringify(e),
-                undefined,
-              )
-
-        if (knownException) {
-          span?.setAttribute('error.type', knownException.exception.type)
-          span?.setStatus({
-            code: SpanStatusCode.ERROR,
-            message: knownException.exception.type,
-          })
-        } else {
-          span?.setStatus({ code: SpanStatusCode.ERROR, message: err.message })
-          trackRuntimeExceptionOnce(err, {
-            'error.operation': 'service-call',
-            'rpc.service': serviceName,
-            'rpc.method': serviceMethod,
-          })
-          logger.warn(`Error during service call ${serviceName}.${serviceMethod}:`)
-          logger.error(err, serviceName)
-        }
-
-        // serailize the error and send to client
-        const error = await getSerializedError(exception || e, {
-          origin: 'runtime-service',
-          serviceName,
-          serviceMethod,
-          remoteStack: e instanceof Error ? e.stack : undefined,
-        })
-        return { error }
+        return handleServiceFailure(e, serviceName, serviceMethod, 'service-call', span)
       }
     }
 

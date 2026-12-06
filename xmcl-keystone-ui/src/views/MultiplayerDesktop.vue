@@ -25,6 +25,13 @@
             @click="section = 'connections'"
           />
           <v-list-item
+            data-testid="multiplayer-nav-shared-profiles"
+            :active="section === 'shared-profiles'"
+            prepend-icon="folder_shared"
+            :title="t('shareProfile.togetherTabTitle')"
+            @click="section = 'shared-profiles'"
+          />
+          <v-list-item
             :active="section === 'settings'"
             prepend-icon="tune"
             :title="t('setting.name', 2)"
@@ -403,6 +410,10 @@
           </div>
         </template>
 
+        <MultiplayerSharedProfiles
+          v-else-if="section === 'shared-profiles'"
+        />
+
         <MultiplayerBilling
           v-else
           :overview="togetherOverview"
@@ -481,8 +492,21 @@ import { useDialog, useSimpleDialog } from '../composables/dialog'
 import MultiplayerBilling from './MultiplayerBilling.vue'
 import MultiplayerDialogInitiate from './MultiplayerDialogInitiate.vue'
 import MultiplayerDialogReceive from './MultiplayerDialogReceive.vue'
+import MultiplayerSharedProfiles from './MultiplayerSharedProfiles.vue'
 
-const section = ref<'connections' | 'settings' | 'billing'>('connections')
+type MultiplayerSection = 'connections' | 'shared-profiles' | 'settings' | 'billing'
+const route = useRoute()
+function resolveSectionFromQuery(value: unknown): MultiplayerSection | undefined {
+  if (value === 'connections' || value === 'shared-profiles' || value === 'settings' || value === 'billing') {
+    return value
+  }
+  return undefined
+}
+const section = ref<MultiplayerSection>(resolveSectionFromQuery(route.query.tab) ?? 'connections')
+watch(() => route.query.tab, (tab) => {
+  const next = resolveSectionFromQuery(tab)
+  if (next) section.value = next
+})
 const { t, locale } = useI18n()
 const { handleUrl } = useService(BaseServiceKey)
 const togetherService = useService(XmclAccountServiceKey)

@@ -257,6 +257,8 @@ export type UserExceptions = {
   /** The user closed the Windows native-broker account picker. */
   reason?: 'USER_CANCELED' | 'NETWORK_ERROR'
 } | {
+  type: 'userMicrosoftAccountMismatch' | 'invalidYggdrasilServiceUrl'
+} | {
   type: 'userExchangeXboxTokenFailed'
   /**
     * The classified reason for the failure. New granular reasons were added

@@ -1436,6 +1436,7 @@ multiplayer:
   billing: 账单
   billingDescription: 管理中继服务、Together Home 套餐和付款。
   billingError: 暂时无法加载 Together 账单，请稍后重试。
+  billingSignInRequired: 请登录 XMCL 账户以管理 Together 账单。
   buyTogether: 购买 Together
   cancelTogether: 取消套餐
   checkout: 打开 Waffo 结账页
@@ -2466,6 +2467,7 @@ shared:
   delete: 删除
   view: 查看
   failed: 失败
+  loading: '加载中...'
 sidebar:
   pin: 固定
   unpin: 取消固定
@@ -3055,3 +3057,42 @@ instanceRepair:
   bannerPartial: '修复已完成，但仍有 {remaining} 个问题需要处理。'
   repairSuccessNotify: '整合包“{name}”已成功修复并通过验证。'
   repairPartialNotify: '修复完成，仍有 {remaining} 个剩余问题。'
+
+shareProfile:
+  actionTooltip: '分享整合包链接'
+  title: '分享整合包配置'
+  loginRequiredTitle: '登录以分享整合包'
+  loginRequiredDescription: '请先登录 XMCL 账号，以便创建并更新可分享给好友的整合包链接。'
+  scanningMods: '正在扫描当前实例的模组...'
+  whatWillBeUploadedTitle: '上传内容说明'
+  uploadDestinationNotice: '系统会将一份轻量纯文本 JSON 配置上传至 XMCL 云端（{host}）。'
+  uploadIncludes: '包含：实例名称、Minecraft {mc} / 模组加载器版本，以及 {count} 个可从 Modrinth / CurseForge 下载的模组引用。'
+  uploadExcludes: '不包含：存档、配置文件（config）、资源包以及仅本地存在的模组文件。'
+  publicReadNotice: '任何获得该链接的人都可直接导入并同步更新（无需登录）。'
+  includedModsCount: '{count} 个可下载模组'
+  skippedModsNotice: '有 {count} 个仅本地模组无法从 Modrinth / CurseForge 下载，将会跳过'
+  linkReadyTitle: '分享链接已生成'
+  revisionLabel: '版本 #{revision}'
+  copyLink: '复制链接'
+  copied: '已复制'
+  friendPasteHint: '将链接发给好友，对方复制后切回 XMCL（或在 XMCL 内粘贴）即可自动弹出导入并保持同步。'
+  createLink: '生成分享链接'
+  updateLink: '更新分享链接'
+  stopSharing: '停止共享'
+  confirmStopSharing: '确认停止共享'
+  previewFailed: '读取实例模组信息失败。'
+  publishFailed: '发布分享链接失败。'
+  deleteFailed: '删除分享链接失败。'
+  upstreamUpdateAvailable: '共享整合包有新版本（版本 #{revision}）'
+  upstreamUpdateHint: '点击预览模组变更并同步当前实例。'
+  upstreamUpToDate: '已与共享整合包保持同步（版本 #{revision}）'
+  upstreamUpToDateHint: '点击检查更新或从分享链接重新同步。'
+  manageMyShares: '管理我的分享'
+  togetherTabTitle: '我的分享'
+  togetherTabDescription: '查看并管理你分享给好友的整合包链接。'
+  noSharedLinksTitle: '还没有分享过整合包'
+  noSharedLinksHint: '点击任意实例主页右上角的分享按钮，即可生成分享链接。'
+  updatedAtLabel: '更新于 {time}'
+  linkedInstanceLabel: '关联实例：{name}'
+  overwriteWithCurrent: '用“{name}”覆盖更新'
+  listFailed: '加载我的分享列表失败。'

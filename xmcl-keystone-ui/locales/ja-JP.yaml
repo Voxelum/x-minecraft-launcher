@@ -2346,6 +2346,7 @@ shared:
   unused: 未使用
   failed: 失敗
   view: 表示
+  loading: '読み込み中...'
 sidebar:
   pin: ピン留めする
   unpin: 固定を解除する
@@ -2990,3 +2991,42 @@ instanceRepair:
   bannerPartial: '修復は完了しましたが、{remaining} 件の問題が残っています。'
   repairSuccessNotify: 'ビルド「{name}」が正常に修復・検証されました。'
   repairPartialNotify: '修復完了。残り {remaining} 件の問題があります。'
+
+shareProfile:
+  actionTooltip: 'MOD パックリンクを共有'
+  title: 'MOD パックプロファイルを共有'
+  loginRequiredTitle: 'ログインして MOD パックを共有'
+  loginRequiredDescription: 'XMCL アカウントにログインして、フレンド向けの共有 MOD パックリンクを作成・更新します。'
+  scanningMods: 'このプロファイルの MOD をスキャン中...'
+  whatWillBeUploadedTitle: 'アップロードされる内容'
+  uploadDestinationNotice: '軽量なプレーンテキスト JSON プロファイルが XMCL クラウド（{host}）に保存されます。'
+  uploadIncludes: '含まれるもの：プロファイル名、Minecraft {mc} / MOD ローダーのバージョン、および Modrinth / CurseForge からダウンロード可能な {count} 件の MOD 参照。'
+  uploadExcludes: '含まれないもの：セーブデータ、設定ファイル、リソースパック、ローカル専用 MOD。'
+  publicReadNotice: 'リンクを知っている人なら誰でもサインインなしでインポートおよび更新の同期ができます。'
+  includedModsCount: 'ダウンロード可能な MOD {count} 件'
+  skippedModsNotice: 'ローカル専用の MOD {count} 件は Modrinth / CurseForge からダウンロードできないためスキップされます'
+  linkReadyTitle: '共有リンクの準備ができました'
+  revisionLabel: 'リビジョン #{revision}'
+  copyLink: 'リンクをコピー'
+  copied: 'コピーしました'
+  friendPasteHint: 'このリンクをフレンドに送信してください。リンクをコピーして XMCL に切り替える（または XMCL に貼り付ける）と、自動的にインポート画面が開き同期を維持できます。'
+  createLink: '共有リンクを作成'
+  updateLink: '共有リンクを更新'
+  stopSharing: '共有を停止'
+  confirmStopSharing: '共有停止を確認'
+  previewFailed: 'プロファイルの MOD 情報の取得に失敗しました。'
+  publishFailed: '共有プロファイルリンクの公開に失敗しました。'
+  deleteFailed: '共有プロファイルリンクの削除に失敗しました。'
+  upstreamUpdateAvailable: '共有プロファイルの更新があります（リビジョン #{revision}）'
+  upstreamUpdateHint: 'クリックして MOD の変更を確認し、このプロファイルを同期します。'
+  upstreamUpToDate: '共有プロファイルと同期済み（リビジョン #{revision}）'
+  upstreamUpToDateHint: 'クリックして更新を確認するか、共有リンクから再同期します。'
+  manageMyShares: '共有プロファイル一覧'
+  togetherTabTitle: '共有プロファイル'
+  togetherTabDescription: 'フレンドと共有している MOD パックプロファイルリンクを管理します。'
+  noSharedLinksTitle: '共有中のプロファイルはありません'
+  noSharedLinksHint: '任意のプロファイル右上の共有ボタンから共有リンクを作成できます。'
+  updatedAtLabel: '更新日時: {time}'
+  linkedInstanceLabel: '関連付け済み: {name}'
+  overwriteWithCurrent: '「{name}」で上書き更新'
+  listFailed: '共有プロファイル一覧の読み込みに失敗しました。'

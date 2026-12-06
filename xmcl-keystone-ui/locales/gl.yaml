@@ -2256,6 +2256,7 @@ shared:
   copyFailed: Erro ao copiar
   copyFailedHint: Non se puido copiar ao portapapeis
   save: Gardar
+  loading: 'Cargando...'
 sidebar:
   pin: Fixar
   unpin: Desfixar
@@ -2942,3 +2943,42 @@ instanceRepair:
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'Compartir ligazón do modpack'
+  title: 'Compartir perfil do modpack'
+  loginRequiredTitle: 'Inicia sesión para compartir o teu modpack'
+  loginRequiredDescription: 'Inicia sesión coa túa conta XMCL para crear e actualizar unha ligazón compartible do modpack para as túas amizades.'
+  scanningMods: 'Analizando os mods deste perfil...'
+  whatWillBeUploadedTitle: 'Que se sobe'
+  uploadDestinationNotice: 'Gardarase un perfil JSON lixeiro en texto plano na nube de XMCL ({host}).'
+  uploadIncludes: 'Inclúe: nome do perfil, versións de Minecraft {mc} / cargador de mods e {count} referencias de mods descargables de Modrinth / CurseForge.'
+  uploadExcludes: 'Exclúe: partidas gardadas, ficheiros de configuración, paquetes de recursos e mods só locais.'
+  publicReadNotice: 'Calquera persoa coa ligazón pode importar e sincronizar actualizacións sen iniciar sesión.'
+  includedModsCount: '{count} mod(s) descargable(s)'
+  skippedModsNotice: '{count} mod(s) só locais non se poden descargar de Modrinth/CurseForge e omitiranse'
+  linkReadyTitle: 'Ligazón compartible lista'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Copiar ligazón'
+  copied: 'Copiada'
+  friendPasteHint: 'Envía esta ligazón á túa amizade: ao copiala e cambiar a XMCL (ou pegala en XMCL), abrirase automaticamente o diálogo de importación e manterase sincronizada.'
+  createLink: 'Crear ligazón compartida'
+  updateLink: 'Actualizar ligazón'
+  stopSharing: 'Deixar de compartir'
+  confirmStopSharing: 'Confirmar'
+  previewFailed: 'Non se puideron inspeccionar os mods do perfil.'
+  publishFailed: 'Non se puido publicar a ligazón do perfil compartido.'
+  deleteFailed: 'Non se puido eliminar a ligazón do perfil compartido.'
+  upstreamUpdateAvailable: 'Actualización do perfil compartido dispoñible (Rev. #{revision})'
+  upstreamUpdateHint: 'Fai clic para revisar os cambios de mods e sincronizar este perfil.'
+  upstreamUpToDate: 'Actualizado co perfil compartido (Rev. #{revision})'
+  upstreamUpToDateHint: 'Fai clic para buscar actualizacións ou volver sincronizar desde a ligazón compartida.'
+  manageMyShares: 'Os meus perfís compartidos'
+  togetherTabTitle: 'Perfís compartidos'
+  togetherTabDescription: 'Xestiona as ligazóns de perfís de modpack que compartiches con amizades.'
+  noSharedLinksTitle: 'Aínda non hai perfís compartidos'
+  noSharedLinksHint: 'Usa o botón Compartir na esquina superior dereita de calquera perfil para crear unha ligazón.'
+  updatedAtLabel: 'Actualizado {time}'
+  linkedInstanceLabel: 'Ligado a: {name}'
+  overwriteWithCurrent: 'Actualizar desde «{name}»'
+  listFailed: 'Non se puideron cargar os teus perfís compartidos.'

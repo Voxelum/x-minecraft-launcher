@@ -1702,6 +1702,7 @@ shared:
   'yes': Да
   delete: Удалить
   view: Просмотреть
+  loading: 'Загрузка...'
 sidebar:
   pin: Закрепить
   unpin: Открепить
@@ -2069,3 +2070,42 @@ instanceRepair:
   bannerPartial: 'Восстановление завершено, но осталось проблем: {remaining}.'
   repairSuccessNotify: 'Сборка «{name}» успешно восстановлена и проверена.'
   repairPartialNotify: 'Восстановление завершено, осталось проблем: {remaining}.'
+
+shareProfile:
+  actionTooltip: 'Поделиться ссылкой на сборку'
+  title: 'Поделиться профилем сборки'
+  loginRequiredTitle: 'Войдите, чтобы поделиться сборкой'
+  loginRequiredDescription: 'Войдите в аккаунт XMCL, чтобы создавать и обновлять ссылки на сборку для друзей.'
+  scanningMods: 'Сканирование модов в этом профиле...'
+  whatWillBeUploadedTitle: 'Что будет загружено'
+  uploadDestinationNotice: 'Лёгкий текстовый JSON-профиль будет сохранён в облаке XMCL ({host}).'
+  uploadIncludes: 'Включает: название профиля, версии Minecraft {mc} / загрузчика модов и {count} ссылок на моды из Modrinth / CurseForge.'
+  uploadExcludes: 'Не включает: миры, файлы конфигурации, наборы ресурсов и локальные моды.'
+  publicReadNotice: 'Любой, у кого есть ссылка, сможет импортировать сборку и синхронизировать обновления без входа в аккаунт.'
+  includedModsCount: 'Загружаемых модов: {count}'
+  skippedModsNotice: 'Локальные моды ({count}) нельзя скачать с Modrinth/CurseForge — они будут пропущены'
+  linkReadyTitle: 'Ссылка для обмена готова'
+  revisionLabel: 'Ревизия #{revision}'
+  copyLink: 'Копировать ссылку'
+  copied: 'Скопировано'
+  friendPasteHint: 'Отправьте эту ссылку другу — скопировав её и переключившись в XMCL (или вставив в XMCL), он автоматически откроет окно импорта и сможет синхронизировать обновления.'
+  createLink: 'Создать ссылку'
+  updateLink: 'Обновить ссылку'
+  stopSharing: 'Закрыть доступ'
+  confirmStopSharing: 'Подтвердить удаление'
+  previewFailed: 'Не удалось проверить моды профиля.'
+  publishFailed: 'Не удалось опубликовать ссылку на профиль.'
+  deleteFailed: 'Не удалось удалить ссылку на профиль.'
+  upstreamUpdateAvailable: 'Доступно обновление общего профиля (Ревизия #{revision})'
+  upstreamUpdateHint: 'Нажмите, чтобы просмотреть изменения модов и синхронизировать профиль.'
+  upstreamUpToDate: 'Синхронизировано с общим профилем (Ревизия #{revision})'
+  upstreamUpToDateHint: 'Нажмите, чтобы проверить обновления или повторно синхронизировать по ссылке.'
+  manageMyShares: 'Мои общие профили'
+  togetherTabTitle: 'Общие профили'
+  togetherTabDescription: 'Управляйте ссылками на профили сборок, которыми вы поделились с друзьями.'
+  noSharedLinksTitle: 'Пока нет общих профилей'
+  noSharedLinksHint: 'Нажмите кнопку «Поделиться» в правом верхнем углу любого профиля, чтобы создать ссылку.'
+  updatedAtLabel: 'Обновлено: {time}'
+  linkedInstanceLabel: 'Привязано к: {name}'
+  overwriteWithCurrent: 'Обновить из «{name}»'
+  listFailed: 'Не удалось загрузить список общих профилей.'

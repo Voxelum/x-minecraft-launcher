@@ -2254,6 +2254,7 @@ shared:
   unused: пайдаланылмаған
   failed: Сәтсіз
   view: Көру
+  loading: 'Жүктелуде...'
 sidebar:
   pin: Бекіту
   unpin: Бекітуді алып тастау
@@ -2940,3 +2941,42 @@ instanceRepair:
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'Модпак сілтемесімен бөлісу'
+  title: 'Модпак профилімен бөлісу'
+  loginRequiredTitle: 'Модпакпен бөлісу үшін кіріңіз'
+  loginRequiredDescription: 'Достарыңызға арналған ортақ модпак сілтемесін жасау және жаңарту үшін XMCL аккаунтына кіріңіз.'
+  scanningMods: 'Осы профильдегі модтар сканерленуде...'
+  whatWillBeUploadedTitle: 'Не жүктеледі'
+  uploadDestinationNotice: 'Жеңіл мәтіндік JSON профилі XMCL бұлтында ({host}) сақталады.'
+  uploadIncludes: 'Қамтиды: профиль атауы, Minecraft {mc} / мод жүктегіш нұсқалары және Modrinth / CurseForge-тен жүктелетін {count} мод сілтемесі.'
+  uploadExcludes: 'Қамтымайды: сақталған әлемдер, конфигурация файлдары, ресурс бумалары және тек жергілікті модтар.'
+  publicReadNotice: 'Сілтемесі бар кез келген адам кірмей-ақ импорттап, жаңартуларды синхрондай алады.'
+  includedModsCount: '{count} жүктелетін мод'
+  skippedModsNotice: '{count} жергілікті модты Modrinth/CurseForge-тен жүктеу мүмкін емес, сондықтан өткізіп жіберіледі'
+  linkReadyTitle: 'Ортақ сілтеме дайын'
+  revisionLabel: 'Нұсқа #{revision}'
+  copyLink: 'Сілтемені көшіру'
+  copied: 'Көшірілді'
+  friendPasteHint: 'Осы сілтемені досыңызға жіберіңіз — оны көшіріп, XMCL-ге ауысқанда (немесе XMCL-ге қойғанда) импорт терезесі автоматты ашылып, синхрондау сақталады.'
+  createLink: 'Ортақ сілтеме жасау'
+  updateLink: 'Сілтемені жаңарту'
+  stopSharing: 'Бөлісуді тоқтату'
+  confirmStopSharing: 'Тоқтатуды растау'
+  previewFailed: 'Профиль модтарын тексеру сәтсіз аяқталды.'
+  publishFailed: 'Ортақ профиль сілтемесін жариялау сәтсіз аяқталды.'
+  deleteFailed: 'Ортақ профиль сілтемесін жою сәтсіз аяқталды.'
+  upstreamUpdateAvailable: 'Ортақ профиль жаңартуы қолжетімді (Нұсқа #{revision})'
+  upstreamUpdateHint: 'Мод өзгерістерін көріп, осы профильді синхрондау үшін басыңыз.'
+  upstreamUpToDate: 'Ортақ профильмен жаңартылған (Нұсқа #{revision})'
+  upstreamUpToDateHint: 'Жаңартуларды тексеру немесе ортақ сілтемеден қайта синхрондау үшін басыңыз.'
+  manageMyShares: 'Менің ортақ профильдерім'
+  togetherTabTitle: 'Ортақ профильдер'
+  togetherTabDescription: 'Достарыңызбен бөліскен модпак профиль сілтемелерін басқарыңыз.'
+  noSharedLinksTitle: 'Әзірге ортақ профильдер жоқ'
+  noSharedLinksHint: 'Ортақ сілтеме жасау үшін кез келген профильдің жоғарғы оң жағындағы Бөлісу түймесін басыңыз.'
+  updatedAtLabel: 'Жаңартылды: {time}'
+  linkedInstanceLabel: 'Байланысқан: {name}'
+  overwriteWithCurrent: '«{name}» арқылы жаңарту'
+  listFailed: 'Ортақ профильдеріңізді жүктеу сәтсіз аяқталды.'

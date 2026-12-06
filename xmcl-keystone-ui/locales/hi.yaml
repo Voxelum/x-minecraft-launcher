@@ -2359,6 +2359,7 @@ shared:
   unused: अप्रयुक्त
   failed: विफल
   view: देखें
+  loading: 'लोड हो रहा है...'
 sidebar:
   pin: Pin
   unpin: अनपिन करें
@@ -2942,3 +2943,42 @@ instanceRepair:
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'मॉडपैक लिंक साझा करें'
+  title: 'मॉडपैक प्रोफ़ाइल साझा करें'
+  loginRequiredTitle: 'अपना मॉडपैक साझा करने के लिए साइन इन करें'
+  loginRequiredDescription: 'अपने दोस्तों के लिए साझा करने योग्य मॉडपैक लिंक बनाने और अपडेट करने के लिए अपने XMCL खाते से साइन इन करें।'
+  scanningMods: 'इस प्रोफ़ाइल में मॉड्स स्कैन किए जा रहे हैं...'
+  whatWillBeUploadedTitle: 'क्या अपलोड किया जाएगा'
+  uploadDestinationNotice: 'एक हल्की सादा-टेक्स्ट JSON प्रोफ़ाइल XMCL क्लाउड ({host}) पर सहेजी जाएगी।'
+  uploadIncludes: 'शामिल हैं: प्रोफ़ाइल नाम, Minecraft {mc} / मॉड लोडर संस्करण, और Modrinth / CurseForge से डाउनलोड किए जा सकने वाले {count} मॉड संदर्भ।'
+  uploadExcludes: 'शामिल नहीं हैं: सेव की गई दुनियाएँ, कॉन्फ़िग फ़ाइलें, रिसोर्स पैक और केवल स्थानीय मॉड्स।'
+  publicReadNotice: 'लिंक वाला कोई भी व्यक्ति बिना साइन इन किए आयात और अपडेट सिंक कर सकता है।'
+  includedModsCount: '{count} डाउनलोड योग्य मॉड'
+  skippedModsNotice: '{count} केवल स्थानीय मॉड Modrinth/CurseForge से डाउनलोड नहीं किए जा सकते और उन्हें छोड़ दिया जाएगा'
+  linkReadyTitle: 'साझा करने योग्य लिंक तैयार है'
+  revisionLabel: 'संस्करण #{revision}'
+  copyLink: 'लिंक कॉपी करें'
+  copied: 'कॉपी हो गया'
+  friendPasteHint: 'यह लिंक अपने दोस्त को भेजें — इसे कॉपी करके XMCL पर स्विच करने (या XMCL में पेस्ट करने) पर आयात संवाद अपने आप खुल जाएगा और सिंक बना रहेगा।'
+  createLink: 'शेयर लिंक बनाएँ'
+  updateLink: 'शेयर लिंक अपडेट करें'
+  stopSharing: 'साझा करना बंद करें'
+  confirmStopSharing: 'बंद करने की पुष्टि करें'
+  previewFailed: 'प्रोफ़ाइल मॉड्स की जाँच करने में विफल।'
+  publishFailed: 'साझा प्रोफ़ाइल लिंक प्रकाशित करने में विफल।'
+  deleteFailed: 'साझा प्रोफ़ाइल लिंक हटाने में विफल।'
+  upstreamUpdateAvailable: 'साझा प्रोफ़ाइल का नया अपडेट उपलब्ध है (संस्करण #{revision})'
+  upstreamUpdateHint: 'मॉड बदलाव देखने और इस प्रोफ़ाइल को सिंक करने के लिए क्लिक करें।'
+  upstreamUpToDate: 'साझा प्रोफ़ाइल के साथ अद्यतित (संस्करण #{revision})'
+  upstreamUpToDateHint: 'अपडेट जाँचने या साझा लिंक से पुनः सिंक करने के लिए क्लिक करें।'
+  manageMyShares: 'मेरी साझा प्रोफ़ाइलें'
+  togetherTabTitle: 'साझा प्रोफ़ाइलें'
+  togetherTabDescription: 'अपने दोस्तों के साथ साझा किए गए मॉडपैक प्रोफ़ाइल लिंक प्रबंधित करें।'
+  noSharedLinksTitle: 'अभी तक कोई साझा प्रोफ़ाइल नहीं'
+  noSharedLinksHint: 'साझा करने योग्य लिंक बनाने के लिए किसी भी प्रोफ़ाइल के ऊपरी-दाएँ कोने में शेयर बटन का उपयोग करें।'
+  updatedAtLabel: 'अपडेट किया गया: {time}'
+  linkedInstanceLabel: 'इससे जुड़ा: {name}'
+  overwriteWithCurrent: '"{name}" से अपडेट करें'
+  listFailed: 'आपकी साझा प्रोफ़ाइलें लोड करने में विफल।'

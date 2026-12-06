@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
 import { MarketType } from '@xmcl/runtime-api'
 import { useLocaleError } from '../composables/error'
-import { ImportUrlDialogKey } from '../composables/modpackPaste'
+import { findInstanceForModpack } from '@xmcl/instance'
+import { isXmclSharedProfileUrl, ImportUrlDialogKey } from '../composables/modpackPaste'
 import { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput } from '../composables/modpackUrlInput'
 
 // Compile the real SFC setup, without a DOM or a second copy of its orchestration.
@@ -19,6 +20,7 @@ const service = {
   openModpack: vi.fn(), handleUrl: vi.fn(), installModapckFromMarket: vi.fn(),
   createInstance: vi.fn(), editInstance: vi.fn(), installInstanceFiles: vi.fn(),
   getModpackArchiveFiles: vi.fn(),
+  fetchSharedProfile: vi.fn(), resolveSharedProfile: vi.fn(),
 }
 const versionInstaller = {
   getInstanceLock: () => ({ runExclusive: (run: () => Promise<void>) => run() }),
@@ -45,7 +47,9 @@ function setup() {
       onShow = callback
       return { isShown: shown, hide, show: vi.fn() }
     } },
-    '@/composables/modpackPaste': { ImportUrlDialogKey: 'import-url-dialog' },
+    '@/composables/instanceUpdate': { InstanceInstallDialog: 'instance-install' },
+    '@/composables/modpackPaste': { ImportUrlDialogKey: 'import-url-dialog', isXmclSharedProfileUrl },
+    '@xmcl/instance': { findInstanceForModpack },
     '@/composables/modpackUrlInput': { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput },
     '@/composables/modpackInstaller': { useModpackInstaller: () => install, useModpackFinishInstall: () => finish },
     '@/composables': { useService: () => service },

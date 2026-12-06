@@ -54,6 +54,9 @@ export const windowController: ControllerPlugin = function (this: ElectronContro
   ipcMain.handle('write-clipboard', (_, text: string) => {
     clipboard.writeText(text)
   })
+  ipcMain.handle('read-clipboard', () => {
+    return clipboard.readText()
+  })
   ipcMain.handle('dialog:showOpenDialog', (event, ...args) => {
     return dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender)!, args[0])
   })
