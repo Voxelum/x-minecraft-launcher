@@ -21,6 +21,7 @@ import { LaunchService } from '~/launch'
 import { PeerService } from '~/peer'
 import { kSettings } from '~/settings'
 import { linkOrCopyDirectory, missing } from '~/util/fs'
+import { repairLaunchDirectoryLink } from './repairLaunchDirectoryLink'
 
 export const pluginLaunchPrecheck: LauncherAppPlugin = async (app) => {
   const launchService = await app.registry.get(LaunchService)
@@ -28,6 +29,7 @@ export const pluginLaunchPrecheck: LauncherAppPlugin = async (app) => {
 
   const logger = app.getLogger('LaunchPrecheck')
   const javaRepairs = new Map<number, Promise<Java>>()
+  const folderLinks = new Map<string, Promise<void>>()
 
   // `libraries/` and `versions/` are read-mostly launcher-managed caches
   // (the game only consumes them, the installer writes the source-of-truth
@@ -39,7 +41,7 @@ export const pluginLaunchPrecheck: LauncherAppPlugin = async (app) => {
   // libraries it needs. See issue #1428 — the v0.56.4 fix was reverted from
   // this call site (commit d34708ef) out of safety paranoia even though the
   // doc on `linkOrCopyDirectory` explicitly endorses it for this case.
-  const ensureLinkFolder = async (fromPath: string, toPath: string) => {
+  const linkFolder = async (fromPath: string, toPath: string, repairCacheConflict: boolean) => {
     if (await missing(fromPath)) {
       await ensureDir(fromPath)
     }
@@ -87,15 +89,30 @@ export const pluginLaunchPrecheck: LauncherAppPlugin = async (app) => {
       if (isSystemError(e) && e.code === 'EEXIST' && (await isLinkTo(toPath, fromPath))) {
         return
       }
+      if (repairCacheConflict) {
+        try {
+          if (await repairLaunchDirectoryLink(e, fromPath, toPath)) return
+        } catch (repairError) {
+          e.repairError = repairError
+        }
+      }
       e.name = 'LaunchLinkError'
       e.stage = stage
       logger.error(e)
     })
   }
+  const ensureLinkFolder = (fromPath: string, toPath: string, repairCacheConflict = false) => {
+    const pending = folderLinks.get(toPath)
+    if (pending) return pending
+    // Instance creation and launch can request the same folder simultaneously.
+    const link = linkFolder(fromPath, toPath, repairCacheConflict).finally(() => folderLinks.delete(toPath))
+    folderLinks.set(toPath, link)
+    return link
+  }
   const ensureLinkFolderFromRoot = async (gameDirectory: string, folder: string) => {
     const fromPath = getPath(folder)
     const toPath = join(gameDirectory, folder)
-    await ensureLinkFolder(fromPath, toPath)
+    await ensureLinkFolder(fromPath, toPath, folder === 'versions' || folder === 'libraries')
   }
 
   launchService.registerMiddleware({
