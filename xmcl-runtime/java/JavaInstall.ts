@@ -3,7 +3,6 @@ import {
   createJavaArchiveInstallWorkflow,
   runInstallWorkflow,
   onDownloadMultiple,
-  resolveJava as inspectJava,
   type InstallWorkflow,
   type JavaRuntimeTrackerEvents,
   type JavaRuntimeManifest,
@@ -33,6 +32,7 @@ import { getManagedJavaComponent } from './java'
 import { javaRuntimeLockKey, withJavaRuntimeLock } from './javaRuntimeLock'
 import { getJavaRuntimeVersionFromName } from './javaInstallUtils'
 import { javaStagingPrefix } from './javaStaging'
+import { probeJavaVersion } from './javaProbe'
 import type { InstallManifestService } from '~/install/InstallManifestService'
 import { getTracker } from '~/util/taskHelper'
 import {
@@ -554,11 +554,15 @@ export async function installJavaRuntime(
         if (executable && runtime.downloadType === 'archive') {
           executable = await flattenJavaArchive(staging, executable)
         }
-        const inspected = executable && (await inspectJava(executable, { timeout: 5000 }))
+        const diagnostic = executable ? await probeJavaVersion(executable, app.platform.os) : undefined
+        const inspected = diagnostic?.java
         if (!executable || !inspected) {
+          const reason = diagnostic?.timedOut
+            ? `: Java version probe timed out after ${diagnostic.timeoutMs} ms during staging`
+            : ''
           throw new AnyError(
             'InstallJavaError',
-            `Installed ${vendor} Java ${version}, but its executable could not be validated`,
+            `Installed ${vendor} Java ${version}, but its executable could not be validated${reason}`,
           )
         }
         if (inspected.majorVersion !== majorVersion) {
