@@ -8,6 +8,7 @@ import browserWinUrl from '@renderer/browser.html'
 import loggerWinUrl from '@renderer/logger.html'
 import migrateWinUrl from '@renderer/migration.html'
 import { parseOAuthRedirect } from '@xmcl/runtime/user/accountSystems/oauthRedirect'
+import { normalizeMicrosoftWebViewLoadError } from '@xmcl/runtime/user/accountSystems/MicrosoftAuthErrors'
 import { InstalledAppManifest, Settings } from '@xmcl/runtime-api'
 import { Client, LauncherAppController, MicrosoftAuthTelemetryEvent } from '@xmcl/runtime/app'
 import { Logger } from '@xmcl/runtime/infra'
@@ -569,7 +570,7 @@ export class ElectronController implements LauncherAppController {
             },
           })
         }
-        if (!browser.isDestroyed()) {
+        if (outcome !== 'closed' && !browser.isDestroyed()) {
           browser.close()
         }
         if (error) reject(error)
@@ -588,9 +589,9 @@ export class ElectronController implements LauncherAppController {
         lastStage = 'oauth_callback'
         const error = target.searchParams.get('error')
         if (error) {
-          finish('oauth_error', new Error(target.searchParams.get('error_description') || error), undefined, {
-            oauthError: /^[a-z0-9_.-]{1,128}$/i.test(error) ? error : 'other',
-          })
+          const errorCode = /^[a-z0-9_.-]{1,128}$/i.test(error) ? error : 'other'
+          const failure = Object.assign(new Error(target.searchParams.get('error_description') || error), { errorCode })
+          finish('oauth_error', failure, undefined, { oauthError: errorCode })
           return
         }
         const code = target.searchParams.get('code')
@@ -624,7 +625,7 @@ export class ElectronController implements LauncherAppController {
             lastStage = 'popup_navigation'
             void browser.loadURL(url).catch(error => {
               lastStage = 'popup_load_failed'
-              finish('load_failed', error)
+              finish('load_failed', normalizeMicrosoftWebViewLoadError(error))
             })
           }
         } catch {
@@ -637,18 +638,21 @@ export class ElectronController implements LauncherAppController {
         lastStage = 'ready_to_show'
         browser.show()
       })
-      browser.once('closed', () => {
+      const onClose = () => {
         const closeFromStage = lastStage
         lastStage = 'closed'
         finish('closed', new Error('Microsoft authorization window was closed.'), undefined, {
           closeFromStage,
         })
-      })
+      }
+      // Settle before closing the WebView can reject its pending loadURL.
+      browser.once('close', onClose)
+      browser.once('closed', onClose)
       signal?.addEventListener('abort', onAbort, { once: true })
       lastStage = 'loading_authorization_url'
       void browser.loadURL(authorizationUrl).catch(error => {
         lastStage = 'initial_load_failed'
-        finish('load_failed', error)
+        finish('load_failed', normalizeMicrosoftWebViewLoadError(error))
       })
     })
   }

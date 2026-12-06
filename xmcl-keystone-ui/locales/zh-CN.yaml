@@ -1430,6 +1430,7 @@ multiplayer:
   billing: 账单
   billingDescription: 管理中继服务、Together Home 套餐和付款。
   billingError: 暂时无法加载 Together 账单，请稍后重试。
+  billingSignInRequired: 请登录 XMCL 账户以管理 Together 账单。
   buyTogether: 购买 Together
   cancelTogether: 取消套餐
   checkout: 打开 Waffo 结账页

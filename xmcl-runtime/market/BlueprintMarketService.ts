@@ -6,6 +6,8 @@ import {
   BlueprintMarketService as IBlueprintMarketService,
   BlueprintMarketServiceKey,
   InstallBlueprintTask,
+  NetworkErrorCode,
+  NetworkException,
 } from '@xmcl/runtime-api'
 import { ensureDir, writeFile } from 'fs-extra'
 import { join } from 'path'
@@ -70,7 +72,8 @@ export class BlueprintMarketService extends AbstractService implements IBlueprin
     form.append('order', 'down')
     form.append('page', String(page))
 
-    const response = await this.app.fetch('https://www.creativemechanicserver.com/search/', {
+    const url = 'https://www.creativemechanicserver.com/search/'
+    const response = await this.app.fetch(url, {
       method: 'POST',
       body: form as any,
       headers: {
@@ -79,7 +82,14 @@ export class BlueprintMarketService extends AbstractService implements IBlueprin
       },
     })
     if (!response.ok) {
-      throw new Error(`Failed to search creativemechanicserver.com: ${response.status}`)
+      throw new NetworkException({
+        type: 'httpException',
+        code: NetworkErrorCode.HTTP_STATUS,
+        url,
+        method: 'POST',
+        statusCode: response.status,
+        body: '',
+      }, `Failed to search creativemechanicserver.com: ${response.status}`)
     }
     const html = await response.text()
     const items = parseCmsHtml(html)

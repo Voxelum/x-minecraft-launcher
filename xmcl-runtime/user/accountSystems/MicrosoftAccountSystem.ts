@@ -7,7 +7,8 @@ import { toRecord } from '~/util/object'
 import { XBoxResponse, normalizeSkinData } from '../user'
 import { UserTokenStorage } from '../userTokenStore'
 import { UserAccountSystem } from './AccountSystem'
-import { isAccountSuspendedError, isNetworkError, isUserCanceledError } from './MicrosoftAuthErrors'
+import { getNormalizeException } from '~/infra/errors/error_normalize'
+import { isAccountSuspendedError, toMicrosoftTokenException } from './MicrosoftAuthErrors'
 import {
   MICROSOFT_GRAPH_USER_READ_SCOPE,
   MicrosoftOAuthClient,
@@ -94,7 +95,12 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
         const userTokenStorage = await this.getUserTokenStorage()
         await userTokenStorage.put(user, accessToken)
       } catch (e) {
-        this.logger.error(e as any)
+        const cause = e instanceof UserException ? e.cause : e
+        if (getNormalizeException(cause)) {
+          this.logger.warn(e)
+        } else {
+          this.logger.error(e as Error)
+        }
         // Mark the profile as needing attention but keep the cached token
         // in secret storage. The launcher refreshes on startup (silently)
         // and a transient network error or sessionserver 5xx would
@@ -221,19 +227,7 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       // it as expected/transient so it doesn't pollute telemetry.
       if (e instanceof MicrosoftMinecraftXboxLoginError && e.retryable) return true
       if (typeof e?.message === 'string' && /status code: (?:408|429)/.test(e.message)) return true
-      // OAuth-layer error codes returned by MSAL / the Microsoft
-      // identity platform itself (not XBox XErr). `access_denied` =
-      // user denied consent; `server_error` / `invalid_request` /
-      // `consent_required` / `interaction_required` /
-      // `login_required` / `user_cancelled` = transient or user-driven.
-      // Telemetry showed 34 ev / 29 users in 0.56.4 even after #1445
-      // shipped the XErr mapping. Follow-up to that issue.
-      if (typeof e?.message === 'string' &&
-          /\b(access_denied|server_error|invalid_request|consent_required|interaction_required|login_required)\b/.test(e.message)) {
-        return true
-      }
-      if (isUserCanceledError(e)) return true
-      if (isNetworkError(e)) return true
+      if (getNormalizeException(e)) return true
       if (isAccountSuspendedError(e)) return true
       return false
     }
@@ -241,13 +235,14 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       if (isExpectedAuthFailure(e)) {
         // Still want a local log line for the user / dev tools, but route it
         // through warn so it never reaches trackException.
-        this.logger.warn(Object.assign(e, { scenario: 'loginMicrosoft', expected: true }))
+        this.logger.warn('Expected Microsoft login failure', e)
         return
       }
-      if (e.name === 'Error') {
-        e.name = 'MicrosoftOLoginMicrosoftError'
+      const error = e instanceof Error ? e : new Error(String(e))
+      if (error.name === 'Error') {
+        error.name = 'MicrosoftOLoginMicrosoftError'
       }
-      this.logger.error(Object.assign(e, { scenario: 'loginMicrosoft' }))
+      this.logger.error(Object.assign(error, { scenario: 'loginMicrosoft' }))
     }
     const { result, extra } = await this.oauthClient.authenticate(microsoftEmailAddress, MICROSOFT_XBOX_LAUNCHER_SCOPES, {
       code: oauthCode,
@@ -264,14 +259,7 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       slientOnly,
     }).catch((e) => {
       logError(e)
-      throw new UserException({
-        type: 'userAcquireMicrosoftTokenFailed',
-        reason: isUserCanceledError(e)
-          ? 'USER_CANCELED'
-          : isNetworkError(e)
-            ? 'NETWORK_ERROR'
-            : undefined,
-      }, 'Failed to acquire Microsoft access token', { cause: e })
+      throw toMicrosoftTokenException(e)
     })
 
     const isBadXstsResponse = (xstsResponse: XBoxResponse) => !xstsResponse.DisplayClaims || !xstsResponse.DisplayClaims.xui

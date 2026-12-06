@@ -11,8 +11,8 @@
       <v-btn icon="refresh" variant="text" :loading="loading" @click="$emit('refresh')" />
     </div>
 
-    <v-alert v-if="error" type="error" variant="tonal">
-      {{ t('multiplayer.billingError') }}
+    <v-alert v-if="error" :type="requiresSignIn ? 'info' : 'error'" variant="tonal">
+      {{ t(requiresSignIn ? 'multiplayer.billingSignInRequired' : 'multiplayer.billingError') }}
     </v-alert>
 
     <div class="grid gap-3 md:grid-cols-2">
@@ -140,6 +140,7 @@
 </template>
 
 <script lang="ts" setup>
+import { isTogetherSessionMissing } from '@/util/multiplayerTogether'
 import type {
   XmclTogetherMoney,
   XmclTogetherOrder,
@@ -161,6 +162,7 @@ const props = defineProps<{
   error?: unknown
 }>()
 const { t, locale } = useI18n()
+const requiresSignIn = computed(() => isTogetherSessionMissing(props.error))
 const topUpAmount = ref(5)
 const validTopUpAmount = computed(
   () => Number.isFinite(topUpAmount.value) && topUpAmount.value >= 1,

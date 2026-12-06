@@ -9,6 +9,7 @@ import {
   isInstanceManifestMatched,
   isProblematicNatType,
   isRuntimeMatched,
+  isTogetherSessionMissing,
   isWaffoCheckoutUrl,
   mergeRoomPeerConnections,
   resolveLanSharingInstance,
@@ -290,5 +291,19 @@ describe('Together connection warning', () => {
     expect(isWaffoCheckoutUrl('http://checkout.waffo.ai/order/1')).toBe(false)
     expect(isWaffoCheckoutUrl('https://checkout.waffo.ai.example.com/order/1')).toBe(false)
     expect(isWaffoCheckoutUrl('not-a-url')).toBe(false)
+  })
+})
+
+describe('Together billing error display', () => {
+  it.each([
+    { code: 'xmcl_account_session_missing', message: 'Sign in' },
+    new Error('xmcl_account_session_missing'),
+    { message: 'xmcl_account_session_missing', name: 'XmclAccountException' },
+  ])('recognizes typed IPC errors and legacy missing-session messages', (error) => {
+    expect(isTogetherSessionMissing(error)).toBe(true)
+  })
+
+  it.each([null, undefined, new Error('internal_error'), { code: 'provider_rejected' }])('retains generic handling for unrelated errors', (error) => {
+    expect(isTogetherSessionMissing(error)).toBe(false)
   })
 })

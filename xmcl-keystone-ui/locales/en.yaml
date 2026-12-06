@@ -1432,6 +1432,7 @@ multiplayer:
   billing: Billing
   billingDescription: Manage relay access, your Together Home plan, and payments.
   billingError: Together billing could not be loaded. Try again in a moment.
+  billingSignInRequired: Sign in to your XMCL Account to manage Together billing.
   buyTogether: Buy Together
   cancelTogether: Cancel plan
   checkout: Open Waffo checkout
