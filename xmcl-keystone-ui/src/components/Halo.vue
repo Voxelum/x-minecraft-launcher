@@ -5,60 +5,24 @@
   />
 </template>
 
-<script lang="ts">
-import { defineComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import {
-  Camera, Color, LinearFilter, Mesh,
-  PlaneGeometry, RGBAFormat, Scene,
-  ShaderMaterial,
-  TextureLoader, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
-} from 'three'
-
-// TODO: fix this after refactor halo
-// TODO: verify RGBAFormat vs RGBFormat
-window.THREE = {
-  LinearFilter,
-  WebGLRenderTarget,
-  RGBFormat: RGBAFormat,
-  RGBAFormat,
-  Vector3,
-  Color,
-  Vector2,
-  WebGLRenderer,
-  Scene,
-  ShaderMaterial,
-  TextureLoader,
-  Mesh,
-  PlaneGeometry,
-  Camera,
-} as any
-
-// @ts-ignore
-// eslint-disable-next-line import/first
-import initHalo from './halo'
-// eslint-disable-next-line import/first
+<script lang="ts" setup>
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { injection } from '@/util/inject'
-// eslint-disable-next-line import/first
 import { kTheme } from '@/composables/theme'
+import initHalo from './halo'
 
-export default defineComponent({
-  setup() {
-    const halo = ref(null as any)
-    const { isDark } = injection(kTheme)
-    let effect: ReturnType<typeof initHalo> | undefined
-    onMounted(() => {
-      effect = initHalo({
-        el: halo.value,
-        THREE: window.THREE,
-        lightTheme: isDark.value ? 0 : 1,
-      })
-    })
-    watch(isDark, (dark) => {
-      effect?.setOptions?.({ lightTheme: dark ? 0 : 1 })
-    })
-    onBeforeUnmount(() => effect?.destroy())
-    return { halo }
-  },
+const halo = ref<HTMLElement>()
+const { isDark } = injection(kTheme)
+let effect: ReturnType<typeof initHalo>
+
+onMounted(() => {
+  if (halo.value) effect = initHalo(halo.value, isDark.value ? 0 : 1)
 })
-
+watch(isDark, (dark) => {
+  effect?.setOptions({ lightTheme: dark ? 0 : 1 })
+})
+onBeforeUnmount(() => {
+  effect?.destroy()
+  effect = undefined
+})
 </script>

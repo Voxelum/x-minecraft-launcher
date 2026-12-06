@@ -1,13 +1,12 @@
 import { InstanceFile, getInstanceFileChecksum } from '@xmcl/instance'
 import { Tracker, onProgress } from '@xmcl/installer'
-import { openEntryReadStream } from '@xmcl/unzip'
+import { open, openEntryReadStream, readAllEntries } from '@xmcl/unzip'
 import { WorkerQueue, isSystemError } from '@xmcl/utils'
 import { createWriteStream } from 'fs'
 import { ensureDir } from 'fs-extra'
 import { dirname } from 'path'
 import { pipeline } from 'stream/promises'
 import { Entry, ZipFile } from '@xmcl/yauzl'
-import { ZipManager } from '~/infra'
 import { InstallInstanceTrackerEvents } from '@xmcl/runtime-api'
 import { Crc32 } from '@aws-crypto/crc32'
 import { createHash } from 'crypto'
@@ -46,81 +45,69 @@ async function processEntry(
   if (expected) assertInstanceFileChecksum(expected, destination, hash ? hash.digest('hex') : String(actual))
 }
 
+type UnzipJob = { file: InstanceFile; zipPath: string; entryName: string; destination: string }
+
 /**
  * Unzip instance files from zip archives with progress tracking.
  */
 export async function unzipInstanceFiles(
-  zipManager: ZipManager,
-  queue: Array<{ file: InstanceFile; zipPath: string; entryName: string; destination: string }>,
+  queue: UnzipJob[],
   finished: Set<string>,
   signal: AbortSignal,
   tracker?: Tracker<InstallInstanceTrackerEvents>,
 ): Promise<void> {
+  signal.throwIfAborted()
+  if (queue.length === 0) return
+
   const progress = onProgress(tracker, 'install-instance.unzip', { count: queue.length })
-  const allErrors: any[] = []
-  const workerQueue = new WorkerQueue<{
-    file: InstanceFile
-    zipPath: string
-    entryName: string
-    destination: string
-  }>(
-    async ({ file, zipPath, entryName, destination }) => {
+  const archives = new Map<string, { zip: ZipFile; entries: Map<string, Entry> }>()
+  try {
+    // Own the handles for this batch. A modpack preview shares ZipManager's
+    // cache and can dispose its archive while installation is still using it.
+    for (const { zipPath, entryName } of queue) {
       signal.throwIfAborted()
-      const { file: zip, entries } = await zipManager.open(zipPath)
-      const entry = entries[entryName]
-      if (!entry) {
-        throw Object.assign(new Error(`Missing ZIP entry: ${entryName}`), { zipPath, entryName })
-      } else {
-        try {
-          await processEntry(zip, entry, file, destination, signal, progress)
-          finished.add(file.path)
-        } catch (e) {
-          Object.assign(e as any, {
-            zipEntry: entry,
-            zipPath,
-          })
+      let archive = archives.get(zipPath)
+      if (!archive) {
+        const zip = await open(zipPath).catch((e) => {
+          if (isSystemError(e) && e.code === 'ENOENT') e.name = 'UnzipFileNotFoundError'
           throw e
-        }
+        })
+        archive = { zip, entries: new Map() }
+        // Track before scanning so a central-directory failure closes it too.
+        archives.set(zipPath, archive)
+        for (const entry of await readAllEntries(zip)) archive.entries.set(entry.fileName, entry)
       }
-    },
-    // A ZipFile is shared by all jobs from an archive. Hundreds of concurrent
-    // streams can exhaust handles and race archive lifecycle; 16 still keeps
-    // extraction parallel while leaving room for download and filesystem work.
-    16,
-    {
-      shouldRetry: (e) => false,
-    },
-  )
-  workerQueue.onerror = (job, e) => {
-    allErrors.push(e)
-  }
-
-  // Update the total size
-  for (const { zipPath, entryName } of queue) {
-    signal.throwIfAborted()
-    const zip = await zipManager.open(zipPath).catch((e) => {
-      if (isSystemError(e) && e.code === 'ENOENT') {
-        e.name = 'UnzipFileNotFoundError'
-      }
-      throw e
-    })
-    const entry = zip.entries[entryName]
-    if (entry) {
-      progress.total += entry.uncompressedSize
+      const entry = archive.entries.get(entryName)
+      if (entry) progress.total += entry.uncompressedSize
     }
-  }
 
-  for (const job of queue) workerQueue.push(job)
+    const allErrors: Error[] = []
+    const workerQueue = new WorkerQueue<UnzipJob>(async ({ file, zipPath, entryName, destination }) => {
+      signal.throwIfAborted()
+      const { zip, entries } = archives.get(zipPath)!
+      const entry = entries.get(entryName)
+      if (!entry) throw Object.assign(new Error(`Missing ZIP entry: ${entryName}`), { zipPath, entryName })
+      try {
+        await processEntry(zip, entry, file, destination, signal, progress)
+        finished.add(file.path)
+      } catch (e) {
+        throw Object.assign(e as Error, { zipEntry: entry, zipPath })
+      }
+    }, 16, { shouldRetry: () => false })
+    workerQueue.onerror = (_job, e) => allErrors.push(e)
 
-  await new Promise<void>((resolve) => {
-    workerQueue.onIdle = () => resolve()
-  })
+    await new Promise<void>((resolve) => {
+      workerQueue.onIdle = resolve
+      for (const job of queue) workerQueue.push(job)
+    })
 
-  if (allErrors.length === 1) {
-    throw allErrors[0]
-  }
-
-  if (allErrors.length > 1) {
-    throw new AggregateError(allErrors.flatMap((e) => (e instanceof AggregateError ? e.errors : e)))
+    // Active pipelines have settled and queued jobs have observed cancellation.
+    signal.throwIfAborted()
+    if (allErrors.length === 1) throw allErrors[0]
+    if (allErrors.length > 1) {
+      throw new AggregateError(allErrors.flatMap((e) => (e instanceof AggregateError ? e.errors : e)))
+    }
+  } finally {
+    for (const { zip } of archives.values()) zip.close()
   }
 }

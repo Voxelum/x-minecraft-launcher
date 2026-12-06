@@ -595,7 +595,12 @@ async function copyDiagnosticReport() {
     ].join('\n')),
     ...(activityLog.value.length > 0 ? ['', '## Repair Log', ...activityLog.value] : []),
   ]
-  await navigator.clipboard.writeText(lines.join('\n')).catch(() => undefined)
+  const text = lines.join('\n')
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text).catch(() => undefined)
+  } else {
+    windowController.writeClipboard(text)
+  }
   copiedReport.value = true
   setTimeout(() => {
     copiedReport.value = false

@@ -1,8 +1,9 @@
 // @ts-nocheck
 /* eslint-disable */
 
-import { Camera, Color, IUniform, PerspectiveCamera, Scene, Texture, Vector2, Vector3, WebGLRenderer } from 'three'
-import { extend, mobileCheck as isMobile, q, color2Hex } from './vantaHelpers'
+import { Camera, Color, IUniform, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+import { extend, mobileCheck as isMobile, color2Hex } from './vantaHelpers'
+import { isWebGLContextCreationError } from './webgl'
 // const DEBUGMODE = window.location.toString().indexOf('VANTADEBUG') !== -1
 
 // const win = typeof window == 'object'
@@ -55,8 +56,8 @@ export interface UserOptions {
 
 export abstract class VantaBase {
   camera: Camera
-  renderer: WebGLRenderer
-  scene: Scene
+  renderer: WebGLRenderer | undefined
+  scene: Scene | undefined
   mouseX: number
   mouseY: number
   height: number
@@ -70,7 +71,9 @@ export abstract class VantaBase {
   uniforms: Record<string, IUniform> = {}
   t = 0
   t2 = 0
-  req = 0
+  req: number | undefined
+  private resizeFrame: number | undefined
+  private readonly handleResize = () => this.resize()
 
   constructor(userOptions: UserOptions) {
     const defaultOptions = this.getDefaultOptions()
@@ -84,6 +87,7 @@ export abstract class VantaBase {
       scaleMobile: userOptions.scaleMobile ?? defaultOptions.scaleMobile,
       mouseEase: userOptions.mouseEase ?? defaultOptions.mouseEase,
       backgroundAlpha: userOptions.backgroundAlpha ?? defaultOptions.backgroundAlpha,
+      backgroundColor: userOptions.backgroundColor ?? defaultOptions.backgroundColor,
       speed: userOptions.speed ?? defaultOptions.speed,
     }
   }
@@ -91,13 +95,18 @@ export abstract class VantaBase {
   mount(el: HTMLElement) {
     this.el = el
 
+    try {
+      this.renderer = new WebGLRenderer({
+        alpha: true,
+        antialias: true,
+      })
+    } catch (error) {
+      if (!isWebGLContextCreationError(error)) throw error
+      this.applyFallback()
+      return
+    }
+
     this.prepareEl()
-
-    this.renderer = new WebGLRenderer({
-      alpha: true,
-      antialias: true,
-    })
-
     this.scene = new Scene()
 
     const canvas = this.renderer.domElement
@@ -116,15 +125,8 @@ export abstract class VantaBase {
     try {
       this.init()
     } catch (e) {
-      // FALLBACK - just use color
-      // error('Init error', e)
-      if (this.renderer && this.renderer.domElement) {
-        this.el.removeChild(this.renderer.domElement)
-      }
-      if (this.options.backgroundColor) {
-        console.log('[VANTA] Falling back to backgroundColor')
-        this.el.style.background = color2Hex(this.options.backgroundColor)
-      }
+      this.dispose()
+      this.applyFallback()
       return
     }
 
@@ -141,8 +143,11 @@ export abstract class VantaBase {
     this.render()
 
     // Event listeners
-    window.addEventListener('resize', this.resize.bind(this))
-    window.requestAnimationFrame(this.resize) // Force a resize after the first frame
+    window.addEventListener('resize', this.handleResize)
+    this.resizeFrame = window.requestAnimationFrame(() => {
+      this.resizeFrame = undefined
+      this.resize()
+    }) // Force a resize after the first frame
 
     // Add event listeners on window, because this element may be below other elements, which would block the element's own mousemove event
     if (this.options.mouseControls) {
@@ -158,9 +163,14 @@ export abstract class VantaBase {
     }
   }
 
+  private applyFallback() {
+    const color = this.options.backgroundColor
+    if (color != null) this.el.style.background = color instanceof Color ? `#${color.getHexString()}` : color2Hex(color)
+  }
+
   setOptions(userOptions = {}) {
     extend(this.options, userOptions)
-    this.triggerMouseMove()
+    if (this.renderer) this.triggerMouseMove()
   }
 
   protected getDefaultOptions(): Required<UserOptions> {
@@ -331,6 +341,7 @@ export abstract class VantaBase {
   }
 
   render = () => {
+    if (!this.renderer) return
     // Step time
     this.t += 1
     // Uniform time
@@ -372,6 +383,7 @@ export abstract class VantaBase {
   // }
 
   restart() {
+    if (!this.renderer) return
     // Restart the effect without destroying the renderer
     if (this.scene) {
       while (this.scene.children.length) {
@@ -400,15 +412,18 @@ export abstract class VantaBase {
     window.removeEventListener('scroll', this.windowMouseMoveWrapper)
     window.removeEventListener('mousemove', this.windowMouseMoveWrapper)
     window.removeEventListener('deviceorientation', this.windowGyroWrapper)
-    window.removeEventListener('resize', this.resize)
-    window.cancelAnimationFrame(this.req)
+    window.removeEventListener('resize', this.handleResize)
+    if (this.resizeFrame !== undefined) window.cancelAnimationFrame(this.resizeFrame)
+    if (this.req !== undefined) window.cancelAnimationFrame(this.req)
+    this.resizeFrame = undefined
+    this.req = undefined
 
     if (this.renderer) {
-      if (this.renderer.domElement) {
-        this.el.removeChild(this.renderer.domElement)
-      }
+      this.renderer.domElement.remove()
       this.renderer.dispose()
-      this.scene.clear()
+      this.renderer = undefined
     }
+    this.scene?.clear()
+    this.scene = undefined
   }
 }

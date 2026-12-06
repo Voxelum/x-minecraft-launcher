@@ -106,7 +106,8 @@ export class BaseService extends AbstractService implements IBaseService {
             info.gpuDevice?.some(
               (g) => g.vendorId === 4318 || g.vendorId === 4098 || g.vendorId === 4203,
             ) ?? false,
-        ),
+        )
+        .catch(() => false),
       steamDeck:
         process.env.STEAM_DECK === '1' ||
         process.env.USER === 'deck' ||
