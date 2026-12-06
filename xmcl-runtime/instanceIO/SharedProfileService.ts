@@ -6,9 +6,11 @@ import {
   SharedProfileServiceKey,
   type PublishSharedProfileOptions,
   type ResolvedSharedProfile,
+  type SharedProfileList,
   type SharedProfilePayload,
   type SharedProfilePreview,
   type SharedProfileService as ISharedProfileService,
+  type SharedProfileSummary,
 } from '@xmcl/runtime-api'
 import { readdir, stat } from 'fs-extra'
 import { join, posix } from 'path'
@@ -208,6 +210,45 @@ export class SharedProfileService extends AbstractService implements ISharedProf
     }
   }
 
+  async listSharedProfiles(): Promise<SharedProfileList> {
+    const apiOrigin = (await this.getApiOrigin()).replace(/\/+$/, '')
+    const listUrl = `${apiOrigin}/v1/profiles`
+    const authHeaders = await this.buildAuthHeaders('GET', listUrl)
+    const response = await this.app.fetch(listUrl, {
+      method: 'GET',
+      headers: {
+        ...authHeaders,
+        Accept: 'application/json',
+      },
+    })
+    if (!response.ok) {
+      throw await this.readApiError(response)
+    }
+    const body = (await response.json()) as {
+      profiles?: unknown[]
+      limit?: unknown
+    }
+    const profiles: SharedProfileSummary[] = Array.isArray(body.profiles)
+      ? body.profiles
+          .filter((item): item is Record<string, unknown> => !!item && typeof item === 'object')
+          .map((item) => ({
+            id: typeof item.id === 'string' ? item.id : '',
+            url: typeof item.url === 'string' ? item.url : '',
+            name: typeof item.name === 'string' ? item.name : '',
+            revision: typeof item.revision === 'number' ? item.revision : 1,
+            runtime: (item.runtime && typeof item.runtime === 'object'
+              ? item.runtime
+              : { minecraft: '' }) as SharedProfileSummary['runtime'],
+            modCount: typeof item.modCount === 'number' ? item.modCount : 0,
+            createdAt: typeof item.createdAt === 'string' ? item.createdAt : '',
+            updatedAt: typeof item.updatedAt === 'string' ? item.updatedAt : '',
+          }))
+          .filter((item) => !!item.id && !!item.url)
+      : []
+    const limit = typeof body.limit === 'number' && Number.isFinite(body.limit) ? body.limit : 20
+    return { profiles, limit }
+  }
+
   async publishSharedProfile(options: PublishSharedProfileOptions): Promise<SharedProfilePayload> {
     const { instancePath } = options
     const instanceService = await this.app.registry.get(InstanceService)
@@ -230,7 +271,7 @@ export class SharedProfileService extends AbstractService implements ISharedProf
     })
 
     const apiOrigin = preview.apiOrigin.replace(/\/+$/, '')
-    const existingId = instance.sharedProfile?.id
+    const existingId = options.targetProfileId?.trim() || instance.sharedProfile?.id
 
     const sendRequest = async (method: 'POST' | 'PUT', url: string) => {
       const authHeaders = await this.buildAuthHeaders(method, url)
@@ -287,22 +328,39 @@ export class SharedProfileService extends AbstractService implements ISharedProf
 
     const binding = instance.sharedProfile
     if (binding?.id) {
-      const apiOrigin = (await this.getApiOrigin()).replace(/\/+$/, '')
-      const deleteUrl = `${apiOrigin}/v1/profiles/${encodeURIComponent(binding.id)}`
-      const authHeaders = await this.buildAuthHeaders('DELETE', deleteUrl)
-      const response = await this.app.fetch(deleteUrl, {
-        method: 'DELETE',
-        headers: authHeaders,
-      })
-      if (!response.ok && response.status !== 404) {
-        throw await this.readApiError(response)
-      }
+      await this.deleteSharedProfileById(binding.id)
+      return
     }
 
     await instanceService.editInstance({
       instancePath,
       sharedProfile: null as any,
     })
+  }
+
+  async deleteSharedProfileById(id: string): Promise<void> {
+    const trimmed = id.trim()
+    if (!trimmed) return
+    const apiOrigin = (await this.getApiOrigin()).replace(/\/+$/, '')
+    const deleteUrl = `${apiOrigin}/v1/profiles/${encodeURIComponent(trimmed)}`
+    const authHeaders = await this.buildAuthHeaders('DELETE', deleteUrl)
+    const response = await this.app.fetch(deleteUrl, {
+      method: 'DELETE',
+      headers: authHeaders,
+    })
+    if (!response.ok && response.status !== 404) {
+      throw await this.readApiError(response)
+    }
+
+    const instanceService = await this.app.registry.get(InstanceService)
+    for (const [instPath, inst] of Object.entries(instanceService.state.all)) {
+      if (inst.sharedProfile?.id === trimmed) {
+        await instanceService.editInstance({
+          instancePath: instPath,
+          sharedProfile: null as any,
+        })
+      }
+    }
   }
 
   async fetchSharedProfile(url: string): Promise<SharedProfilePayload> {

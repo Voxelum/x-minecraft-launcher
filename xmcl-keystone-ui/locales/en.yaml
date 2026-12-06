@@ -2988,3 +2988,6 @@ shareProfile:
   upstreamUpdateHint: Click to review mod changes and sync this profile.
   upstreamUpToDate: 'Up to date with shared profile (Rev #{revision})'
   upstreamUpToDateHint: Click to check for updates or re-sync from the shared link.
+  mySharedLinksTitle: 'Your shared links ({count} / {limit})'
+  currentLinkBadge: Current
+  overwriteThisLink: Update this link

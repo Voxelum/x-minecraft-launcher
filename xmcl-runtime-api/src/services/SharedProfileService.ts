@@ -28,6 +28,22 @@ export interface SharedProfilePayload {
   updatedAt: string
 }
 
+export interface SharedProfileSummary {
+  id: string
+  url: string
+  name: string
+  revision: number
+  runtime: PartialRuntimeVersions
+  modCount: number
+  createdAt: string
+  updatedAt: string
+}
+
+export interface SharedProfileList {
+  profiles: SharedProfileSummary[]
+  limit: number
+}
+
 export interface SharedProfilePreview {
   name: string
   runtime: RuntimeVersions
@@ -52,6 +68,11 @@ export interface PublishSharedProfileOptions {
   instancePath: string
   /** Optional display name override; defaults to instance name */
   name?: string
+  /**
+   * Optional existing shared profile ID to overwrite & rebind to this instance
+   * (e.g. when recovering a previously created link from the account list).
+   */
+  targetProfileId?: string
 }
 
 export interface SharedProfileService {
@@ -60,6 +81,11 @@ export interface SharedProfileService {
    * (Modrinth/CurseForge) from local-only mods that will be skipped.
    */
   previewSharedProfile(instancePath: string): Promise<SharedProfilePreview>
+
+  /**
+   * List all shared profiles owned by the currently signed-in XMCL account.
+   */
+  listSharedProfiles(): Promise<SharedProfileList>
 
   /**
    * Publish or update the instance's shared profile on the XMCL Web API.
@@ -72,6 +98,12 @@ export interface SharedProfileService {
    * Requires an active XMCL account session.
    */
   deleteSharedProfile(instancePath: string): Promise<void>
+
+  /**
+   * Delete a shared profile by ID on the XMCL Web API (and clear local binding if any instance points to it).
+   * Requires an active XMCL account session.
+   */
+  deleteSharedProfileById(id: string): Promise<void>
 
   /**
    * Fetch a plain-text JSON shared profile by its short URL (public, no login required).

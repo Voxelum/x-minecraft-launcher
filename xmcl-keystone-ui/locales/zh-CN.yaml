@@ -3075,3 +3075,6 @@ shareProfile:
   upstreamUpdateHint: '点击预览模组变更并同步当前实例。'
   upstreamUpToDate: '已与共享整合包保持同步（版本 #{revision}）'
   upstreamUpToDateHint: '点击检查更新或从分享链接重新同步。'
+  mySharedLinksTitle: '我的分享链接（{count} / {limit}）'
+  currentLinkBadge: '当前'
+  overwriteThisLink: '覆盖更新此链接'

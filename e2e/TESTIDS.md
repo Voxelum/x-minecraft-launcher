@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 342 (in 337 Vue files)
+**Total anchors:** 344 (in 337 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -315,12 +315,14 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `setup-prev` | [`xmcl-keystone-ui/src/views/SetupFooter.vue#L7`](../xmcl-keystone-ui/src/views/SetupFooter.vue#L7) |
 | `setup-root` | [`xmcl-keystone-ui/src/views/Setup.vue#L5`](../xmcl-keystone-ui/src/views/Setup.vue#L5) |
 | `shader-lang-translate-dialog` | [`xmcl-keystone-ui/src/views/ShaderPackLangTranslateDialog.vue#L10`](../xmcl-keystone-ui/src/views/ShaderPackLangTranslateDialog.vue#L10) |
+| `share-profile-account-list` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L155`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L155) |
+| `share-profile-account-list-toggle` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160) |
 | `share-profile-close-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L28`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L28) |
 | `share-profile-copy-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L83`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L83) |
-| `share-profile-delete-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160) |
+| `share-profile-delete-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L237`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L237) |
 | `share-profile-dialog` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L9`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L9) |
 | `share-profile-link-section` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L58`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L58) |
-| `share-profile-publish-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L191`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L191) |
+| `share-profile-publish-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L268`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L268) |
 | `share-profile-url-input` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74) |
 | `sidebar-account-menu` | [`xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12`](../xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12) |
 | `store-install` | [`xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47`](../xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47) |
