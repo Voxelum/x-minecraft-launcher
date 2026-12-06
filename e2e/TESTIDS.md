@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 344 (in 337 Vue files)
+**Total anchors:** 347 (in 338 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -255,9 +255,13 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `modrinth-version-publish-confirm` | [`xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L54`](../xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L54) |
 | `modrinth-version-publish-dialog` | [`xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L3`](../xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L3) |
 | `modrinth-version-submit` | [`xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L53`](../xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L53) |
-| `multiplayer-group-id` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L87`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L87)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L153`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L153) |
-| `multiplayer-join` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L98`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L98)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L163`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L163) |
+| `multiplayer-group-id` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L87`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L87)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L160`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L160) |
+| `multiplayer-join` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L98`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L98)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L170`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L170) |
+| `multiplayer-nav-shared-profiles` | [`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L28`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L28) |
 | `multiplayer-page` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L3`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L3)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L3`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L3) |
+| `multiplayer-shared-profiles` | [`xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L2`](../xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L2) |
+| `multiplayer-shared-profiles-empty` | [`xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L35`](../xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L35) |
+| `multiplayer-shared-profiles-refresh` | [`xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L15`](../xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L15) |
 | `nav-accounts` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L26`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L26)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L151`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L151)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L30`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L30) |
 | `nav-add-instance` | [`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L73`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L73) |
 | `nav-agent` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L51`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L51)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L188`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L188)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L85`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L85) |
@@ -315,14 +319,13 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `setup-prev` | [`xmcl-keystone-ui/src/views/SetupFooter.vue#L7`](../xmcl-keystone-ui/src/views/SetupFooter.vue#L7) |
 | `setup-root` | [`xmcl-keystone-ui/src/views/Setup.vue#L5`](../xmcl-keystone-ui/src/views/Setup.vue#L5) |
 | `shader-lang-translate-dialog` | [`xmcl-keystone-ui/src/views/ShaderPackLangTranslateDialog.vue#L10`](../xmcl-keystone-ui/src/views/ShaderPackLangTranslateDialog.vue#L10) |
-| `share-profile-account-list` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L155`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L155) |
-| `share-profile-account-list-toggle` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160) |
 | `share-profile-close-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L28`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L28) |
 | `share-profile-copy-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L83`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L83) |
-| `share-profile-delete-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L237`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L237) |
+| `share-profile-delete-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L170`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L170) |
 | `share-profile-dialog` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L9`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L9) |
 | `share-profile-link-section` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L58`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L58) |
-| `share-profile-publish-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L268`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L268) |
+| `share-profile-manage-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L159`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L159) |
+| `share-profile-publish-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L192`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L192) |
 | `share-profile-url-input` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74) |
 | `sidebar-account-menu` | [`xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12`](../xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12) |
 | `store-install` | [`xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47`](../xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47) |

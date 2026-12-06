@@ -2988,6 +2988,12 @@ shareProfile:
   upstreamUpdateHint: Click to review mod changes and sync this profile.
   upstreamUpToDate: 'Up to date with shared profile (Rev #{revision})'
   upstreamUpToDateHint: Click to check for updates or re-sync from the shared link.
-  mySharedLinksTitle: 'Your shared links ({count} / {limit})'
-  currentLinkBadge: Current
-  overwriteThisLink: Update this link
+  manageMyShares: My Shared Profiles
+  togetherTabTitle: Shared Profiles
+  togetherTabDescription: Manage the modpack profile links you have shared with friends.
+  noSharedLinksTitle: No shared profiles yet
+  noSharedLinksHint: Use the Share button in the top-right corner of any profile to create a shareable link.
+  updatedAtLabel: 'Updated {time}'
+  linkedInstanceLabel: 'Linked to: {name}'
+  overwriteWithCurrent: 'Update from "{name}"'
+  listFailed: Failed to load your shared profiles.
