@@ -12,8 +12,9 @@ import { InstalledAppManifest, Settings } from '@xmcl/runtime-api'
 import { Client, LauncherAppController, MicrosoftAuthTelemetryEvent } from '@xmcl/runtime/app'
 import { Logger } from '@xmcl/runtime/infra'
 import { kSettings } from '@xmcl/runtime/settings'
-import { BrowserWindow, Event, HandlerDetails, Session, Tray, WebContents, app, dialog, ipcMain, nativeTheme, protocol, shell } from 'electron'
-import ElectronLauncherApp from './ElectronLauncherApp'
+import { BrowserWindow, Event, HandlerDetails, type IpcMainInvokeEvent, Session, Tray, WebContents, app, dialog, ipcMain, nativeTheme, protocol, shell } from 'electron'
+import { getElectronClient } from './ElectronClient'
+import type ElectronLauncherApp from './ElectronLauncherApp'
 import { plugins } from './controllers'
 import defaultApp from './defaultApp'
 import { definedLocales } from './definedLocales'
@@ -166,10 +167,11 @@ export class ElectronController implements LauncherAppController {
   }
 
   handle(channel: string, handler: (event: { sender: Client }, ...args: any[]) => any, once = false) {
+    const invoke = (event: IpcMainInvokeEvent, ...args: any[]) => handler({ sender: getElectronClient(event.sender) }, ...args)
     if (!once) {
-      return ipcMain.handle(channel, handler)
+      return ipcMain.handle(channel, invoke)
     }
-    return ipcMain.handleOnce(channel, handler)
+    return ipcMain.handleOnce(channel, invoke)
   }
 
   broadcast(channel: string, ...payload: any[]): void {

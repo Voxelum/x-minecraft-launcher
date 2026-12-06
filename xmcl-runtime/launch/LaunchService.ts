@@ -1,7 +1,7 @@
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
 import { MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
-import { AUTHORITY_DEV, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey } from '@xmcl/runtime-api'
+import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
 import { ChildProcess, spawn } from 'child_process'
 import createDesktopShortcut, { type ShortcutOptions } from 'create-desktop-shortcuts'
@@ -595,7 +595,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
           errorLogs.push(...lines)
           this.warn(result)
         }
-        const processLog = async (buf: any) => {
+        const processLog = async (buf: Buffer) => {
           if (!encoding) {
             encoding = await this.encoder.guessEncodingByBuffer(buf).catch(e => UTF8) || UTF8
           }
@@ -607,14 +607,24 @@ export class LaunchService extends AbstractService implements ILaunchService {
           }
         }
 
-        const errPromises = [] as Promise<any>[]
-        process.stderr?.on('data', async (buf: any) => {
-          errPromises.push(processError(buf))
-        })
-        process.stdout?.on('data', (s) => {
-          const p = processLog(s).catch(this.error)
-          errPromises.push(p)
-        })
+        // Retaining a promise per chunk until exit can exceed Promise.all's
+        // element limit on long-running games. Wait only for in-flight work.
+        const logsDrained = createPromiseSignal()
+        let pendingLogChunks = 0
+        let exited = false
+        const trackLog = (processChunk: (buf: Buffer) => Promise<void>) => async (buf: Buffer) => {
+          pendingLogChunks += 1
+          try {
+            await processChunk(buf)
+          } catch (e) {
+            this.error(e as Error)
+          } finally {
+            pendingLogChunks -= 1
+            if (exited && pendingLogChunks === 0) logsDrained.resolve()
+          }
+        }
+        process.stderr?.on('data', trackLog(processError))
+        process.stdout?.on('data', trackLog(processLog))
 
         watcher.on('error', (err) => {
           this.emit('error', err)
@@ -630,7 +640,9 @@ export class LaunchService extends AbstractService implements ILaunchService {
           if (crashReportLocation) {
             crashReportLocation = crashReportLocation.substring(0, crashReportLocation.lastIndexOf('.txt') + 4)
           }
-          void Promise.all(errPromises).catch((e) => { this.error(e) }).then(async () => {
+          exited = true
+          if (pendingLogChunks === 0) logsDrained.resolve()
+          void logsDrained.promise.then(async () => {
             const errorLog = errorLogs.join('\n');
             const stdLog = stdLogs.join('\n')
             for (const plugin of this.middlewares) {
@@ -682,7 +694,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
               elyByAuthlibReplaced: context.elyByAuthlibReplaced,
               elyByMinecraftVersion: context.elyByMinecraftVersion,
             })
-          })
+          }).catch(e => this.error(e))
           delete this.processes[processData.pid]
         }).on('minecraft-window-ready', () => {
           processData.ready = true
