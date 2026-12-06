@@ -101,6 +101,7 @@ import { kBigPicture, useBigPicture } from '@/composables/bigPicture'
 import { useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { kMultiplayerEntry, useMultiplayerEntry } from '@/composables/multiplayerEntry'
 import { useModpackUrlPaste } from '@/composables/modpackPaste'
+import { useFocusClipboardHandlers } from '@/composables/focusClipboard'
 
 const lazyDialogComponents = {
   'task': defineAsyncComponent(() => import('@/views/AppTaskDialog.vue')),
@@ -164,6 +165,10 @@ useCommandPaletteHotkey()
 useAgentChatHotkey()
 // Allow pasting a modpack or shared profile URL anywhere in the launcher.
 useModpackUrlPaste()
+// Unified window-focus clipboard handler (e.g. detect copied shared profile links).
+useFocusClipboardHandlers({
+  isActive: () => !showSetup.value && !dialogModel.current.value.dialog,
+})
 
 const defaultColor = useInstanceGroupDefaultColor()
 

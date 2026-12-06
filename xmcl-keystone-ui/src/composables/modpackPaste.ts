@@ -5,16 +5,25 @@ import { getModpackProviderPath, parseModpackUrlInput } from './modpackUrlInput'
 export const ImportUrlDialogKey: DialogKey<string | { url?: string }> = 'import-url-dialog'
 
 /**
+ * Extracts the short profile ID from an XMCL shared profile URL (`/p/<id>`).
+ * Returns `undefined` when the string is not a recognized shared profile URL.
+ */
+export function parseXmclSharedProfileId(url: string): string | undefined {
+  try {
+    const parsed = new URL(url.trim())
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return undefined
+    const match = parsed.pathname.match(/^\/p\/([a-zA-Z0-9_-]{6,32})\/?$/)
+    return match?.[1]
+  } catch {
+    return undefined
+  }
+}
+
+/**
  * Checks if a URL points to an XMCL shared profile short link (`/p/<id>`).
  */
 export function isXmclSharedProfileUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url)
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false
-    return /^\/p\/[a-zA-Z0-9_-]{6,32}\/?$/.test(parsed.pathname)
-  } catch {
-    return false
-  }
+  return parseXmclSharedProfileId(url) !== undefined
 }
 
 /**
