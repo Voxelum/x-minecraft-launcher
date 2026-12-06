@@ -1,6 +1,7 @@
 // @ts-nocheck
 import ShaderBase, { VANTA } from 'vanta/src/_shaderBase.js'
-import { LinearFilter, RGBAFormat, WebGLRenderTarget } from 'three'
+import * as THREE from 'three'
+import { isWebGLContextCreationError } from '../util/webgl'
 
 import halo from './halo.glsl?raw'
 
@@ -31,11 +32,11 @@ class Halo extends ShaderBase {
   }
 
   onInit() {
-    const pars = { minFilter: LinearFilter, magFilter: LinearFilter, format: RGBAFormat }
+    const pars = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat }
     const ww = this.width * window.devicePixelRatio / this.scale
     const hh = this.height * window.devicePixelRatio / this.scale
-    this.bufferTarget = new WebGLRenderTarget(ww, hh, pars)
-    this.bufferFeedback = new WebGLRenderTarget(ww, hh, pars)
+    this.bufferTarget = new THREE.WebGLRenderTarget(ww, hh, pars)
+    this.bufferFeedback = new THREE.WebGLRenderTarget(ww, hh, pars)
   }
 
   initBasicShader(fragmentShader, vertexShader) {
@@ -83,12 +84,42 @@ class Halo extends ShaderBase {
     }
   }
 
+  resize() {
+    // Vanta's one-shot resize frame may still fire after destroy().
+    if (this.renderer) super.resize()
+  }
+
   onDestroy() {
+    this.bufferTarget?.dispose()
+    this.bufferFeedback?.dispose()
     this.bufferTarget = null
     this.bufferFeedback = null
+  }
+
+  destroy() {
+    const renderer = this.renderer
+    // Vanta's own init fallback may have already detached the canvas.
+    if (renderer && renderer.domElement.parentNode !== this.el) this.renderer = null
+    super.destroy()
+    renderer?.dispose()
   }
 }
 
 Halo.prototype.fragmentShader = halo
 
-export default VANTA.register('HALO', Halo)
+interface HaloEffect {
+  setOptions(options: { lightTheme: number }): void
+  destroy(): void
+}
+
+export default function initHalo(el: HTMLElement, lightTheme: number): HaloEffect | undefined {
+  try {
+    return new Halo({ el, THREE, lightTheme })
+  } catch (error) {
+    if (!isWebGLContextCreationError(error)) throw error
+    // Vanta stores the instance before initThree(), which can throw before
+    // the constructor returns and before listeners or frames are installed.
+    const effect = VANTA.current
+    if (effect instanceof Halo && effect.el === el && !effect.renderer) effect.destroy()
+  }
+}
