@@ -5,8 +5,21 @@ import { getModpackProviderPath, parseModpackUrlInput } from './modpackUrlInput'
 export const ImportUrlDialogKey: DialogKey<string | { url?: string }> = 'import-url-dialog'
 
 /**
+ * Checks if a URL points to an XMCL shared profile short link (`/p/<id>`).
+ */
+export function isXmclSharedProfileUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false
+    return /^\/p\/[a-zA-Z0-9_-]{6,32}\/?$/.test(parsed.pathname)
+  } catch {
+    return false
+  }
+}
+
+/**
  * Checks if a string is a recognizable modpack link or file URL
- * (Modrinth, CurseForge, TechnicPack, GitHub, ATLauncher, BBSMC, PlanetMinecraft, direct .mrpack/.zip, etc.)
+ * (Modrinth, CurseForge, TechnicPack, GitHub, ATLauncher, BBSMC, PlanetMinecraft, XMCL shared profile, direct .mrpack/.zip, etc.)
  */
 export function isModpackUrl(url: string): boolean {
   if (!url || typeof url !== 'string') return false
@@ -14,6 +27,9 @@ export function isModpackUrl(url: string): boolean {
   const trimmed = getModpackProviderPath(url)
   if (input.kind === 'invalid') return false
   if (input.kind === 'protocol') return true
+
+  // XMCL shared profile short link (e.g. https://api.xmcl.app/p/<id>)
+  if (isXmclSharedProfileUrl(input.url)) return true
 
   // Modrinth modpack or project
   if (/^(?:www\.)?modrinth\.com\/(?:modpack|project)\/([a-zA-Z0-9\-_]+)/i.test(trimmed)) return true

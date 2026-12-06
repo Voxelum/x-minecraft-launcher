@@ -101,6 +101,36 @@ export const ServerUpstreamSchema = z.object({
 export type ServerUpstream = z.infer<typeof ServerUpstreamSchema>
 
 /**
+ * Shared XMCL Profile upstream configuration.
+ * Points to a plain-text JSON profile served by the XMCL Web API (`/p/:id`).
+ */
+export const XmclProfileUpstreamSchema = z.object({
+  type: z.literal('xmcl-profile'),
+  /** Short profile identifier on the XMCL Web API */
+  id: z.string(),
+  /** Shareable short URL returning the plain-text JSON profile */
+  url: z.string(),
+  /** Last synced profile revision number */
+  revision: z.coerce.number().int().nonnegative(),
+})
+
+export type XmclProfileUpstream = z.infer<typeof XmclProfileUpstreamSchema>
+
+/**
+ * Local owner binding for an instance published to the XMCL shared profile API.
+ * Stored independently of `upstream` so sharing a customized modpack does not
+ * clobber the instance's original Modrinth/CurseForge upstream.
+ */
+export const SharedProfileBindingSchema = z.object({
+  id: z.string(),
+  url: z.string(),
+  revision: z.coerce.number().int().positive(),
+  updatedAt: z.string().optional(),
+})
+
+export type SharedProfileBinding = z.infer<typeof SharedProfileBindingSchema>
+
+/**
  * Union type for all possible upstream configurations
  */
 export const InstanceUpstreamSchema = z.discriminatedUnion('type', [
@@ -109,6 +139,7 @@ export const InstanceUpstreamSchema = z.discriminatedUnion('type', [
   FTBUpstreamSchema,
   PeerUpstreamSchema,
   ServerUpstreamSchema,
+  XmclProfileUpstreamSchema,
 ])
 
 export type InstanceUpstream = z.infer<typeof InstanceUpstreamSchema>
@@ -305,6 +336,8 @@ export const InstanceDataSchema = z.object({
     .catch(undefined),
   /** The upstream data source for this instance */
   upstream: InstanceUpstreamSchema.optional().catch(undefined),
+  /** Owner-side binding to a shared XMCL profile link created from this instance */
+  sharedProfile: SharedProfileBindingSchema.optional().catch(undefined),
   /**
    * Remote SSH server admin connection profile for this instance's dedicated
    * server. Absent when the instance has no remote target configured.
@@ -362,6 +395,10 @@ export function isUpstreamSameOrigin(a: InstanceUpstream, b: InstanceUpstream): 
   if (a.type === 'server') {
     const bs = b as ServerUpstream
     return a.host === bs.host && (a.port ?? 25565) === (bs.port ?? 25565)
+  }
+  if (a.type === 'xmcl-profile') {
+    const bp = b as XmclProfileUpstream
+    return a.id === bp.id
   }
   return false
 }

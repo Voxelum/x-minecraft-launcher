@@ -12,5 +12,8 @@ export function isUpstreamIsSameOrigin(a: InstanceUpstream, b: InstanceUpstream)
     const bs = b as { host: string; port?: number }
     return a.host === bs.host && (a.port ?? 25565) === (bs.port ?? 25565)
   }
+  if (a.type === 'xmcl-profile') {
+    return a.id === (b as { id: string }).id
+  }
   return false
 }

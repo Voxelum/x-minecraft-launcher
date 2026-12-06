@@ -111,4 +111,51 @@ describe('multiplayer entry', () => {
     expect(openWindow).not.toHaveBeenCalled()
     controller.dispose()
   })
+
+  it('handles custom authenticated actions and prompts via requestWith', async () => {
+    const account = ref<{ accountId: string }>()
+    const shown = ref(false)
+    const openWindow = vi.fn()
+    const openShareDialog = vi.fn()
+    const controller = createMultiplayerEntryController(
+      account,
+      shown,
+      () => {
+        shown.value = true
+      },
+      () => {
+        shown.value = false
+      },
+      openWindow,
+    )
+
+    controller.requestWith(openShareDialog, {
+      icon: 'share',
+      title: 'Sign in to share',
+      description: 'Sign in first',
+    })
+
+    expect(shown.value).toBe(true)
+    expect(controller.prompt.value).toEqual({
+      icon: 'share',
+      title: 'Sign in to share',
+      description: 'Sign in first',
+    })
+    expect(openShareDialog).not.toHaveBeenCalled()
+
+    account.value = { accountId: 'account' }
+    await nextTick()
+
+    expect(shown.value).toBe(false)
+    expect(controller.prompt.value).toBeUndefined()
+    expect(openShareDialog).toHaveBeenCalledOnce()
+    expect(openWindow).not.toHaveBeenCalled()
+
+    // Already authenticated calls action directly without showing dialog
+    controller.requestWith(openShareDialog, { icon: 'share' })
+    expect(shown.value).toBe(false)
+    expect(openShareDialog).toHaveBeenCalledTimes(2)
+
+    controller.dispose()
+  })
 })

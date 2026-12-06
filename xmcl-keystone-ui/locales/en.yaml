@@ -2958,3 +2958,33 @@ instanceRepair:
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: Share Modpack Link
+  title: Share Modpack Profile
+  loginRequiredTitle: Sign in to share your modpack
+  loginRequiredDescription: Sign in with your XMCL account to create and update a shareable modpack link for your friends.
+  scanningMods: Scanning mods in this profile...
+  whatWillBeUploadedTitle: What gets uploaded
+  uploadDestinationNotice: 'A lightweight plain-text JSON profile will be stored on XMCL cloud ({host}).'
+  uploadIncludes: 'Includes: profile name, Minecraft {mc} / mod loader versions, and {count} downloadable Modrinth / CurseForge mod references.'
+  uploadExcludes: 'Excludes: saves, config files, resource packs, and local-only mods.'
+  publicReadNotice: Anyone with the link can import and sync updates without signing in.
+  includedModsCount: '{count} downloadable mod(s)'
+  skippedModsNotice: '{count} local-only mod(s) cannot be downloaded from Modrinth/CurseForge and will be skipped'
+  linkReadyTitle: Shareable link ready
+  revisionLabel: 'Rev #{revision}'
+  copyLink: Copy Link
+  copied: Copied
+  friendPasteHint: Send this link to your friend — they can paste it directly into XMCL (Ctrl+V) to import and stay in sync.
+  createLink: Create Share Link
+  updateLink: Update Share Link
+  stopSharing: Stop Sharing
+  confirmStopSharing: Confirm Stop Sharing
+  previewFailed: Failed to inspect profile mods.
+  publishFailed: Failed to publish shared profile link.
+  deleteFailed: Failed to delete shared profile link.
+  upstreamUpdateAvailable: 'Shared profile update available (Rev #{revision})'
+  upstreamUpdateHint: Click to review mod changes and sync this profile.
+  upstreamUpToDate: 'Up to date with shared profile (Rev #{revision})'
+  upstreamUpToDateHint: Click to check for updates or re-sync from the shared link.

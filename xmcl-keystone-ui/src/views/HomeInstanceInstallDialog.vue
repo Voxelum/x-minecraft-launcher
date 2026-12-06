@@ -521,6 +521,20 @@ async function getUpgradeValueFromParam(
     })
   }
 
+  if (param.type === 'xmcl-profile') {
+    return markRaw({
+      edit: {
+        runtime: param.runtime,
+        upstream: param.upstream,
+      },
+      installation: {
+        path: param.instancePath,
+        files: param.files,
+        upstream: param.upstream,
+      },
+    })
+  }
+
   const pending = await getInstanceInstallManifest(instancePath.value)
   const manifest = mergeInstanceInstallManifest(pending, {
     oldFiles: param.oldFiles,
@@ -598,17 +612,20 @@ const confirm = async () => {
     // Non-critical — don't block the upgrade
   }
   if (instance) {
+    const runtimeUpdate = instance.runtime
+      ? {
+          minecraft: instance.runtime.minecraft || oldRuntime.value.minecraft,
+          forge: instance.runtime.forge ?? '',
+          fabricLoader: instance.runtime.fabricLoader ?? '',
+          quiltLoader: instance.runtime.quiltLoader ?? '',
+          neoForged: instance.runtime.neoForged ?? '',
+          optifine: instance.runtime.optifine ?? '',
+          labyMod: instance.runtime.labyMod ?? '',
+        }
+      : undefined
     await edit({
       instancePath: path,
-      runtime: {
-        minecraft: instance.runtime?.minecraft || oldRuntime.value.minecraft,
-        forge: instance.runtime?.forge,
-        fabricLoader: instance.runtime?.fabricLoader,
-        quiltLoader: instance.runtime?.quiltLoader,
-        neoForged: instance.runtime?.neoForged,
-        optifine: instance.runtime?.optifine,
-        labyMod: instance.runtime?.labyMod,
-      },
+      runtime: runtimeUpdate,
       upstream: instance.upstream,
     })
   }

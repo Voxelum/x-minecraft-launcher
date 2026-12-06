@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 332 (in 336 Vue files)
+**Total anchors:** 342 (in 337 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -157,6 +157,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `home-screenshot-slide` | [`xmcl-keystone-ui/src/views/HomeScreenshotCard.vue#L103`](../xmcl-keystone-ui/src/views/HomeScreenshotCard.vue#L103) |
 | `home-screenshots-action` | [`xmcl-keystone-ui/src/views/HomeActions.vue#L17`](../xmcl-keystone-ui/src/views/HomeActions.vue#L17) |
 | `home-server-card` | [`xmcl-keystone-ui/src/views/HomeServerCard.vue#L3`](../xmcl-keystone-ui/src/views/HomeServerCard.vue#L3) |
+| `home-share-action` | [`xmcl-keystone-ui/src/views/HomeActions.vue#L55`](../xmcl-keystone-ui/src/views/HomeActions.vue#L55) |
 | `home-world-card` | [`xmcl-keystone-ui/src/views/HomeWorldCard.vue#L3`](../xmcl-keystone-ui/src/views/HomeWorldCard.vue#L3) |
 | `install-incompatible-alert` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L88`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L88) |
 | `install-instance-confirm` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L287`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L287) |
@@ -167,8 +168,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `instance-fullscreen-switch` | [`xmcl-keystone-ui/src/views/BaseSettingResolution.vue#L36`](../xmcl-keystone-ui/src/views/BaseSettingResolution.vue#L36) |
 | `instance-item` | [`xmcl-keystone-ui/src/views/AppSideBarInstanceItem.vue#L7`](../xmcl-keystone-ui/src/views/AppSideBarInstanceItem.vue#L7) |
 | `instance-monitor-select` | [`xmcl-keystone-ui/src/views/BaseSettingResolution.vue#L56`](../xmcl-keystone-ui/src/views/BaseSettingResolution.vue#L56) |
-| `instance-repair-rescan` | [`xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L842`](../xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L842) |
-| `instance-repair-run` | [`xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L861`](../xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L861) |
+| `instance-repair-rescan` | [`xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L847`](../xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L847) |
+| `instance-repair-run` | [`xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L866`](../xmcl-keystone-ui/src/views/AppInstanceRepairDialog.vue#L866) |
 | `instance-server-edit-dialog` | [`xmcl-keystone-ui/src/views/AppJoinServerDialog.vue#L3`](../xmcl-keystone-ui/src/views/AppJoinServerDialog.vue#L3) |
 | `instance-server-edit-host` | [`xmcl-keystone-ui/src/views/AppJoinServerDialog.vue#L79`](../xmcl-keystone-ui/src/views/AppJoinServerDialog.vue#L79) |
 | `instance-server-edit-name` | [`xmcl-keystone-ui/src/views/AppJoinServerDialog.vue#L66`](../xmcl-keystone-ui/src/views/AppJoinServerDialog.vue#L66) |
@@ -201,7 +202,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `login-password` | [`xmcl-keystone-ui/src/components/UserLoginForm.vue#L74`](../xmcl-keystone-ui/src/components/UserLoginForm.vue#L74) |
 | `login-submit` | [`xmcl-keystone-ui/src/components/UserLoginForm.vue#L130`](../xmcl-keystone-ui/src/components/UserLoginForm.vue#L130) |
 | `login-username` | [`xmcl-keystone-ui/src/components/UserLoginForm.vue#L36`](../xmcl-keystone-ui/src/components/UserLoginForm.vue#L36)<br>[`xmcl-keystone-ui/src/components/UserLoginForm.vue#L56`](../xmcl-keystone-ui/src/components/UserLoginForm.vue#L56) |
-| `market-actions-overflow-menu` | [`xmcl-keystone-ui/src/views/Mod.vue#L151`](../xmcl-keystone-ui/src/views/Mod.vue#L151) |
+| `market-actions-overflow-menu` | [`xmcl-keystone-ui/src/views/Mod.vue#L138`](../xmcl-keystone-ui/src/views/Mod.vue#L138) |
 | `market-auto-categorize` | [`xmcl-keystone-ui/src/views/Mod.vue#L110`](../xmcl-keystone-ui/src/views/Mod.vue#L110) |
 | `market-badges-info` | [`xmcl-keystone-ui/src/views/Mod.vue#L62`](../xmcl-keystone-ui/src/views/Mod.vue#L62) |
 | `market-detail-collection-menu` | [`xmcl-keystone-ui/src/components/MarketProjectDetail.vue#L60`](../xmcl-keystone-ui/src/components/MarketProjectDetail.vue#L60) |
@@ -314,6 +315,13 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `setup-prev` | [`xmcl-keystone-ui/src/views/SetupFooter.vue#L7`](../xmcl-keystone-ui/src/views/SetupFooter.vue#L7) |
 | `setup-root` | [`xmcl-keystone-ui/src/views/Setup.vue#L5`](../xmcl-keystone-ui/src/views/Setup.vue#L5) |
 | `shader-lang-translate-dialog` | [`xmcl-keystone-ui/src/views/ShaderPackLangTranslateDialog.vue#L10`](../xmcl-keystone-ui/src/views/ShaderPackLangTranslateDialog.vue#L10) |
+| `share-profile-close-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L28`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L28) |
+| `share-profile-copy-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L83`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L83) |
+| `share-profile-delete-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L160) |
+| `share-profile-dialog` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L9`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L9) |
+| `share-profile-link-section` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L58`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L58) |
+| `share-profile-publish-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L191`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L191) |
+| `share-profile-url-input` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74) |
 | `sidebar-account-menu` | [`xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12`](../xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12) |
 | `store-install` | [`xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47`](../xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47) |
 | `store-page` | [`xmcl-keystone-ui/src/views/Store.vue#L3`](../xmcl-keystone-ui/src/views/Store.vue#L3) |
@@ -336,6 +344,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `xmcl-account-merge-prepare` | [`xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L31`](../xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L31) |
 | `xmcl-account-merge-preview` | [`xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L45`](../xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L45) |
 | `xmcl-account-panel` | [`xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L3`](../xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L3) |
+| `xmcl-profile-upstream-update-row` | [`xmcl-keystone-ui/src/views/HomeFooterCard.vue#L115`](../xmcl-keystone-ui/src/views/HomeFooterCard.vue#L115) |
+| `xmcl-profile-upstream-uptodate-row` | [`xmcl-keystone-ui/src/views/HomeFooterCard.vue#L126`](../xmcl-keystone-ui/src/views/HomeFooterCard.vue#L126) |
 | `xmcl-provider-discord` | [`xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L208`](../xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L208) |
 | `xmcl-provider-google` | [`xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L183`](../xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L183) |
 | `xmcl-provider-microsoft` | [`xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L140`](../xmcl-keystone-ui/src/components/XmclAccountPanel.vue#L140) |

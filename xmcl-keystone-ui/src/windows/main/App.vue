@@ -100,11 +100,14 @@ import AppBigPictureView from '@/views/AppBigPictureView.vue'
 import { kBigPicture, useBigPicture } from '@/composables/bigPicture'
 import { useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { kMultiplayerEntry, useMultiplayerEntry } from '@/composables/multiplayerEntry'
+import { useModpackUrlPaste } from '@/composables/modpackPaste'
 
 const lazyDialogComponents = {
   'task': defineAsyncComponent(() => import('@/views/AppTaskDialog.vue')),
   'feedback': defineAsyncComponent(() => import('@/views/AppFeedbackDialog.vue')),
   'share-instance': defineAsyncComponent(() => import('@/views/AppShareInstanceDialog.vue')),
+  'share-profile': defineAsyncComponent(() => import('@/views/AppShareProfileDialog.vue')),
+  'import-url-dialog': defineAsyncComponent(() => import('@/views/AppImportUrlDialog.vue')),
   'delete-instance': defineAsyncComponent(() => import('@/views/AppInstanceDeleteDialog.vue')),
   'launch-blocked': defineAsyncComponent(() => import('@/views/AppLaunchBlockedDialog.vue')),
   'InstanceInstallSkipDialog': defineAsyncComponent(() => import('@/views/AppInstallSkipDialog.vue')),
@@ -159,6 +162,8 @@ provide(UserSkinRenderPaused, computed(() => !userProfileDialogShown.value && ro
 useCommandPaletteHotkey()
 // Bind Ctrl/Cmd+Shift+A to open the agent chat panel.
 useAgentChatHotkey()
+// Allow pasting a modpack or shared profile URL anywhere in the launcher.
+useModpackUrlPaste()
 
 const defaultColor = useInstanceGroupDefaultColor()
 
