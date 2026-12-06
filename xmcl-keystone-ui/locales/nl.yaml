@@ -2244,6 +2244,7 @@ shared:
   copyFailedHint: Kon niet kopiëren naar klembord
   failed: Mislukt
   view: Bekijken
+  loading: 'Laden...'
 sidebar:
   pin: Vastzetten
   unpin: Losmaken
@@ -2930,3 +2931,42 @@ instanceRepair:
   bannerPartial: 'Herstel voltooid, maar {remaining} probleem/problemen vereisen nog aandacht.'
   repairSuccessNotify: 'Build "{name}" is succesvol hersteld en geverifieerd.'
   repairPartialNotify: 'Herstel voltooid met {remaining} resterende probleem/problemen.'
+
+shareProfile:
+  actionTooltip: 'Modpack-link delen'
+  title: 'Modpack-profiel delen'
+  loginRequiredTitle: 'Log in om je modpack te delen'
+  loginRequiredDescription: 'Log in met je XMCL-account om een deelbare modpack-link voor je vrienden te maken en bij te werken.'
+  scanningMods: 'Mods in dit profiel scannen...'
+  whatWillBeUploadedTitle: 'Wat wordt geüpload'
+  uploadDestinationNotice: 'Een lichtgewicht platte-tekst JSON-profiel wordt opgeslagen in de XMCL-cloud ({host}).'
+  uploadIncludes: 'Bevat: profielnaam, Minecraft {mc}- / modloader-versies en {count} downloadbare Modrinth- / CurseForge-modverwijzingen.'
+  uploadExcludes: 'Sluit uit: werelden, configuratiebestanden, resource packs en alleen-lokale mods.'
+  publicReadNotice: 'Iedereen met de link kan zonder inloggen importeren en updates synchroniseren.'
+  includedModsCount: '{count} downloadbare mod(s)'
+  skippedModsNotice: '{count} lokale mod(s) kunnen niet van Modrinth/CurseForge worden gedownload en worden overgeslagen'
+  linkReadyTitle: 'Deelbare link klaar'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Link kopiëren'
+  copied: 'Gekopieerd'
+  friendPasteHint: 'Stuur deze link naar je vriend — door hem te kopiëren en naar XMCL te schakelen (of in XMCL te plakken) opent het importvenster automatisch en blijft het gesynchroniseerd.'
+  createLink: 'Deellink maken'
+  updateLink: 'Deellink bijwerken'
+  stopSharing: 'Delen stoppen'
+  confirmStopSharing: 'Stoppen bevestigen'
+  previewFailed: 'Kan profielmods niet inspecteren.'
+  publishFailed: 'Kan gedeelde profiellink niet publiceren.'
+  deleteFailed: 'Kan gedeelde profiellink niet verwijderen.'
+  upstreamUpdateAvailable: 'Update voor gedeeld profiel beschikbaar (Rev. #{revision})'
+  upstreamUpdateHint: 'Klik om modwijzigingen te bekijken en dit profiel te synchroniseren.'
+  upstreamUpToDate: 'Up-to-date met gedeeld profiel (Rev. #{revision})'
+  upstreamUpToDateHint: 'Klik om op updates te controleren of opnieuw te synchroniseren via de gedeelde link.'
+  manageMyShares: 'Mijn gedeelde profielen'
+  togetherTabTitle: 'Gedeelde profielen'
+  togetherTabDescription: 'Beheer de modpack-profiellinks die je met vrienden hebt gedeeld.'
+  noSharedLinksTitle: 'Nog geen gedeelde profielen'
+  noSharedLinksHint: 'Gebruik de knop Delen rechtsboven in een profiel om een deelbare link te maken.'
+  updatedAtLabel: 'Bijgewerkt op {time}'
+  linkedInstanceLabel: 'Gekoppeld aan: {name}'
+  overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
+  listFailed: 'Kan je gedeelde profielen niet laden.'

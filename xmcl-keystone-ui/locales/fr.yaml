@@ -2365,6 +2365,7 @@ shared:
   copyFailed: Échec de la copie
   copyFailedHint: Impossible de copier dans le presse-papiers
   save: Enregistrer
+  loading: 'Chargement...'
 sidebar:
   pin: Épingler
   unpin: Désépingler
@@ -3094,3 +3095,42 @@ instanceRepair:
   bannerPartial: 'Réparation terminée, mais {remaining} problème(s) nécessitent encore votre attention.'
   repairSuccessNotify: 'Le build « {name} » a été réparé et vérifié avec succès.'
   repairPartialNotify: 'Réparation terminée avec {remaining} problème(s) restant(s).'
+
+shareProfile:
+  actionTooltip: 'Partager le lien du modpack'
+  title: 'Partager le profil de modpack'
+  loginRequiredTitle: 'Connectez-vous pour partager votre modpack'
+  loginRequiredDescription: 'Connectez-vous avec votre compte XMCL pour créer et mettre à jour un lien de modpack partageable avec vos amis.'
+  scanningMods: 'Analyse des mods de ce profil...'
+  whatWillBeUploadedTitle: 'Ce qui est téléversé'
+  uploadDestinationNotice: 'Un profil JSON léger en texte brut sera stocké sur le cloud XMCL ({host}).'
+  uploadIncludes: 'Inclus : nom du profil, versions de Minecraft {mc} / chargeur de mods, et {count} références de mods téléchargeables sur Modrinth / CurseForge.'
+  uploadExcludes: 'Exclus : sauvegardes, fichiers de configuration, packs de ressources et mods uniquement locaux.'
+  publicReadNotice: 'Toute personne disposant du lien peut importer et synchroniser les mises à jour sans se connecter.'
+  includedModsCount: '{count} mod(s) téléchargeable(s)'
+  skippedModsNotice: '{count} mod(s) uniquement locaux ne peuvent pas être téléchargés depuis Modrinth/CurseForge et seront ignorés'
+  linkReadyTitle: 'Lien partageable prêt'
+  revisionLabel: 'Rév. #{revision}'
+  copyLink: 'Copier le lien'
+  copied: 'Copié'
+  friendPasteHint: 'Envoyez ce lien à votre ami — le copier puis revenir sur XMCL (ou le coller dans XMCL) ouvrira automatiquement la fenêtre d''importation et le gardera synchronisé.'
+  createLink: 'Créer un lien de partage'
+  updateLink: 'Mettre à jour le lien'
+  stopSharing: 'Arrêter le partage'
+  confirmStopSharing: 'Confirmer l''arrêt'
+  previewFailed: 'Échec de l''analyse des mods du profil.'
+  publishFailed: 'Échec de la publication du lien de profil partagé.'
+  deleteFailed: 'Échec de la suppression du lien de profil partagé.'
+  upstreamUpdateAvailable: 'Mise à jour du profil partagé disponible (Rév. #{revision})'
+  upstreamUpdateHint: 'Cliquez pour examiner les changements de mods et synchroniser ce profil.'
+  upstreamUpToDate: 'À jour avec le profil partagé (Rév. #{revision})'
+  upstreamUpToDateHint: 'Cliquez pour vérifier les mises à jour ou resynchroniser depuis le lien partagé.'
+  manageMyShares: 'Mes profils partagés'
+  togetherTabTitle: 'Profils partagés'
+  togetherTabDescription: 'Gérez les liens de profils de modpack que vous avez partagés avec vos amis.'
+  noSharedLinksTitle: 'Aucun profil partagé pour le moment'
+  noSharedLinksHint: 'Utilisez le bouton Partager en haut à droite de n''importe quel profil pour créer un lien partageable.'
+  updatedAtLabel: 'Mis à jour le {time}'
+  linkedInstanceLabel: 'Lié à : {name}'
+  overwriteWithCurrent: 'Mettre à jour depuis « {name} »'
+  listFailed: 'Échec du chargement de vos profils partagés.'

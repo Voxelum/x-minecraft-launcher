@@ -2456,6 +2456,7 @@ shared:
   delete: 删除
   view: 查看
   failed: 失败
+  loading: '加载中...'
 sidebar:
   pin: 固定
   unpin: 取消固定
@@ -3063,7 +3064,7 @@ shareProfile:
   revisionLabel: '版本 #{revision}'
   copyLink: '复制链接'
   copied: '已复制'
-  friendPasteHint: '将链接发给好友，对方在 XMCL 内直接按 Ctrl+V 粘贴即可一键导入并保持同步。'
+  friendPasteHint: '将链接发给好友，对方复制后切回 XMCL（或在 XMCL 内粘贴）即可自动弹出导入并保持同步。'
   createLink: '生成分享链接'
   updateLink: '更新分享链接'
   stopSharing: '停止共享'

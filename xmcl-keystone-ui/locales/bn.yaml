@@ -2349,6 +2349,7 @@ shared:
   failed: ব্যর্থ
   view: দেখুন
   upgrade: আপগ্রেড করুন
+  loading: 'লোড হচ্ছে...'
 sidebar:
   pin: পিন করুন
   unpin: আনপিন করুন
@@ -2932,3 +2933,42 @@ instanceRepair:
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'মডপ্যাক লিঙ্ক শেয়ার করুন'
+  title: 'মডপ্যাক প্রোফাইল শেয়ার করুন'
+  loginRequiredTitle: 'মডপ্যাক শেয়ার করতে সাইন ইন করুন'
+  loginRequiredDescription: 'বন্ধুদের সাথে শেয়ার করার মতো মডপ্যাক লিঙ্ক তৈরি ও আপডেট করতে আপনার XMCL অ্যাকাউন্ট দিয়ে সাইন ইন করুন।'
+  scanningMods: 'এই প্রোফাইলের মডগুলো স্ক্যান করা হচ্ছে...'
+  whatWillBeUploadedTitle: 'কী আপলোড করা হবে'
+  uploadDestinationNotice: 'একটি হালকা প্লেইন-টেক্সট JSON প্রোফাইল XMCL ক্লাউডে ({host}) সংরক্ষণ করা হবে।'
+  uploadIncludes: 'অন্তর্ভুক্ত: প্রোফাইলের নাম, Minecraft {mc} / মড লোডার সংস্করণ এবং Modrinth / CurseForge থেকে ডাউনলোডযোগ্য {count}টি মড রেফারেন্স।'
+  uploadExcludes: 'বাদ দেওয়া হয়েছে: সেভ করা ওয়ার্ল্ড, কনফিগ ফাইল, রিসোর্স প্যাক এবং শুধুমাত্র স্থানীয় মড।'
+  publicReadNotice: 'লিঙ্ক থাকা যে কেউ সাইন ইন না করেই ইমপোর্ট ও আপডেট সিঙ্ক করতে পারবে।'
+  includedModsCount: '{count}টি ডাউনলোডযোগ্য মড'
+  skippedModsNotice: '{count}টি স্থানীয় মড Modrinth/CurseForge থেকে ডাউনলোড করা যাবে না এবং বাদ দেওয়া হবে'
+  linkReadyTitle: 'শেয়ারযোগ্য লিঙ্ক প্রস্তুত'
+  revisionLabel: 'সংস্করণ #{revision}'
+  copyLink: 'লিঙ্ক কপি করুন'
+  copied: 'কপি হয়েছে'
+  friendPasteHint: 'এই লিঙ্কটি আপনার বন্ধুকে পাঠান — এটি কপি করে XMCL-এ ফিরে এলে (বা XMCL-এ পেস্ট করলে) স্বয়ংক্রিয়ভাবে ইমপোর্ট ডায়ালগ খুলবে এবং সিঙ্ক থাকবে।'
+  createLink: 'শেয়ার লিঙ্ক তৈরি করুন'
+  updateLink: 'শেয়ার লিঙ্ক আপডেট করুন'
+  stopSharing: 'শেয়ার করা বন্ধ করুন'
+  confirmStopSharing: 'বন্ধ করা নিশ্চিত করুন'
+  previewFailed: 'প্রোফাইলের মডগুলো পরীক্ষা করতে ব্যর্থ হয়েছে।'
+  publishFailed: 'শেয়ার করা প্রোফাইল লিঙ্ক প্রকাশ করতে ব্যর্থ হয়েছে।'
+  deleteFailed: 'শেয়ার করা প্রোফাইল লিঙ্ক মুছতে ব্যর্থ হয়েছে।'
+  upstreamUpdateAvailable: 'শেয়ার করা প্রোফাইলের আপডেট উপলব্ধ (সংস্করণ #{revision})'
+  upstreamUpdateHint: 'মডের পরিবর্তন দেখতে এবং এই প্রোফাইলটি সিঙ্ক করতে ক্লিক করুন।'
+  upstreamUpToDate: 'শেয়ার করা প্রোফাইলের সাথে হালনাগাদ (সংস্করণ #{revision})'
+  upstreamUpToDateHint: 'আপডেট পরীক্ষা করতে বা শেয়ার করা লিঙ্ক থেকে পুনরায় সিঙ্ক করতে ক্লিক করুন।'
+  manageMyShares: 'আমার শেয়ার করা প্রোফাইল'
+  togetherTabTitle: 'শেয়ার করা প্রোফাইল'
+  togetherTabDescription: 'বন্ধুদের সাথে শেয়ার করা মডপ্যাক প্রোফাইল লিঙ্কগুলো পরিচালনা করুন।'
+  noSharedLinksTitle: 'এখনো কোনো শেয়ার করা প্রোফাইল নেই'
+  noSharedLinksHint: 'শেয়ারযোগ্য লিঙ্ক তৈরি করতে যেকোনো প্রোফাইলের উপরের-ডান কোণার শেয়ার বোতাম ব্যবহার করুন।'
+  updatedAtLabel: 'আপডেট হয়েছে {time}'
+  linkedInstanceLabel: 'যুক্ত করা হয়েছে: {name}'
+  overwriteWithCurrent: '"{name}" থেকে আপডেট করুন'
+  listFailed: 'আপনার শেয়ার করা প্রোফাইলগুলো লোড করতে ব্যর্থ হয়েছে।'

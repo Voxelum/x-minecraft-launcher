@@ -2358,6 +2358,7 @@ shared:
   copyFailedHint: Konnte nicht in die Zwischenablage kopiert werden
   failed: Fehlgeschlagen
   view: Anzeigen
+  loading: 'Wird geladen...'
 sidebar:
   pin: Anheften
   unpin: Lösen
@@ -3069,3 +3070,42 @@ instanceRepair:
   bannerPartial: 'Reparatur abgeschlossen, aber {remaining} Problem(e) erfordern noch Aufmerksamkeit.'
   repairSuccessNotify: 'Build „{name}“ wurde erfolgreich repariert und überprüft.'
   repairPartialNotify: 'Reparatur abgeschlossen mit {remaining} verbleibenden Problem(en).'
+
+shareProfile:
+  actionTooltip: 'Modpack-Link teilen'
+  title: 'Modpack-Profil teilen'
+  loginRequiredTitle: 'Anmelden, um das Modpack zu teilen'
+  loginRequiredDescription: 'Melde dich mit deinem XMCL-Konto an, um einen teilbaren Modpack-Link für deine Freunde zu erstellen und zu aktualisieren.'
+  scanningMods: 'Mods in diesem Profil werden gescannt...'
+  whatWillBeUploadedTitle: 'Was wird hochgeladen'
+  uploadDestinationNotice: 'Ein schlankes JSON-Profil im Klartext wird in der XMCL-Cloud ({host}) gespeichert.'
+  uploadIncludes: 'Enthalten: Profilname, Minecraft {mc}- / Modloader-Versionen und {count} herunterladbare Modrinth- / CurseForge-Mod-Referenzen.'
+  uploadExcludes: 'Ausgeschlossen: Spielstände, Konfigurationsdateien, Ressourcenpakete und rein lokale Mods.'
+  publicReadNotice: 'Jeder mit dem Link kann ohne Anmeldung importieren und Aktualisierungen synchronisieren.'
+  includedModsCount: '{count} herunterladbare Mod(s)'
+  skippedModsNotice: '{count} rein lokale Mod(s) können nicht von Modrinth/CurseForge heruntergeladen werden und werden übersprungen'
+  linkReadyTitle: 'Teilbarer Link bereit'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Link kopieren'
+  copied: 'Kopiert'
+  friendPasteHint: 'Sende diesen Link an deine Freunde — nach dem Kopieren und Wechseln zu XMCL (oder Einfügen in XMCL) öffnet sich automatisch der Importdialog und hält das Profil synchron.'
+  createLink: 'Freigabelink erstellen'
+  updateLink: 'Freigabelink aktualisieren'
+  stopSharing: 'Freigabe beenden'
+  confirmStopSharing: 'Beenden bestätigen'
+  previewFailed: 'Profil-Mods konnten nicht geprüft werden.'
+  publishFailed: 'Freigegebener Profillink konnte nicht veröffentlicht werden.'
+  deleteFailed: 'Freigegebener Profillink konnte nicht gelöscht werden.'
+  upstreamUpdateAvailable: 'Update für geteiltes Profil verfügbar (Rev. #{revision})'
+  upstreamUpdateHint: 'Klicken, um Mod-Änderungen anzuzeigen und dieses Profil zu synchronisieren.'
+  upstreamUpToDate: 'Aktuell mit geteiltem Profil (Rev. #{revision})'
+  upstreamUpToDateHint: 'Klicken, um nach Updates zu suchen oder über den Link erneut zu synchronisieren.'
+  manageMyShares: 'Meine geteilten Profile'
+  togetherTabTitle: 'Geteilte Profile'
+  togetherTabDescription: 'Verwalte die Modpack-Profillinks, die du mit Freunden geteilt hast.'
+  noSharedLinksTitle: 'Noch keine geteilten Profile'
+  noSharedLinksHint: 'Verwende die Teilen-Schaltfläche oben rechts in einem Profil, um einen Freigabelink zu erstellen.'
+  updatedAtLabel: 'Aktualisiert {time}'
+  linkedInstanceLabel: 'Verknüpft mit: {name}'
+  overwriteWithCurrent: 'Mit „{name}“ aktualisieren'
+  listFailed: 'Deine geteilten Profile konnten nicht geladen werden.'

@@ -2183,6 +2183,7 @@ shared:
   unused: 사용 안 함
   failed: 실패
   view: 보기
+  loading: '불러오는 중...'
 sidebar:
   pin: 고정
   unpin: 고정 해제
@@ -2936,3 +2937,42 @@ instanceRepair:
   bannerPartial: '복구가 완료되었지만 아직 {remaining}개의 문제가 남아 있습니다.'
   repairSuccessNotify: '빌드 "{name}"이(가) 성공적으로 복구 및 검증되었습니다.'
   repairPartialNotify: '복구 완료. 남은 문제: {remaining}개.'
+
+shareProfile:
+  actionTooltip: '모드팩 링크 공유'
+  title: '모드팩 프로필 공유'
+  loginRequiredTitle: '모드팩을 공유하려면 로그인하세요'
+  loginRequiredDescription: '친구들과 공유할 모드팩 링크를 만들고 업데이트하려면 XMCL 계정으로 로그인하세요.'
+  scanningMods: '이 프로필의 모드를 스캔하는 중...'
+  whatWillBeUploadedTitle: '업로드되는 항목'
+  uploadDestinationNotice: '가벼운 일반 텍스트 JSON 프로필이 XMCL 클라우드({host})에 저장됩니다.'
+  uploadIncludes: '포함: 프로필 이름, Minecraft {mc} / 모드 로더 버전, Modrinth / CurseForge에서 다운로드 가능한 모드 참조 {count}개.'
+  uploadExcludes: '제외: 월드 저장 데이터, 설정 파일, 리소스 팩, 로컬 전용 모드.'
+  publicReadNotice: '링크가 있는 사람은 누구나 로그인 없이 가져오고 업데이트를 동기화할 수 있습니다.'
+  includedModsCount: '다운로드 가능한 모드 {count}개'
+  skippedModsNotice: '로컬 전용 모드 {count}개는 Modrinth/CurseForge에서 다운로드할 수 없어 건너뜁니다'
+  linkReadyTitle: '공유 링크 준비 완료'
+  revisionLabel: '리비전 #{revision}'
+  copyLink: '링크 복사'
+  copied: '복사됨'
+  friendPasteHint: '친구에게 이 링크를 보내세요 — 링크를 복사하고 XMCL로 전환(또는 XMCL에 붙여넣기)하면 자동으로 가져오기 대화상자가 열리고 동기화가 유지됩니다.'
+  createLink: '공유 링크 만들기'
+  updateLink: '공유 링크 업데이트'
+  stopSharing: '공유 중지'
+  confirmStopSharing: '공유 중지 확인'
+  previewFailed: '프로필 모드를 확인하지 못했습니다.'
+  publishFailed: '공유 프로필 링크를 게시하지 못했습니다.'
+  deleteFailed: '공유 프로필 링크를 삭제하지 못했습니다.'
+  upstreamUpdateAvailable: '공유 프로필 업데이트 가능 (리비전 #{revision})'
+  upstreamUpdateHint: '클릭하여 모드 변경 사항을 확인하고 이 프로필을 동기화하세요.'
+  upstreamUpToDate: '공유 프로필과 최신 상태 유지 중 (리비전 #{revision})'
+  upstreamUpToDateHint: '클릭하여 업데이트를 확인하거나 공유 링크에서 다시 동기화하세요.'
+  manageMyShares: '내 공유 프로필'
+  togetherTabTitle: '공유 프로필'
+  togetherTabDescription: '친구들과 공유한 모드팩 프로필 링크를 관리합니다.'
+  noSharedLinksTitle: '공유한 프로필이 아직 없습니다'
+  noSharedLinksHint: '프로필 오른쪽 상단의 공유 버튼을 눌러 공유 링크를 만들어 보세요.'
+  updatedAtLabel: '업데이트: {time}'
+  linkedInstanceLabel: '연결된 인스턴스: {name}'
+  overwriteWithCurrent: '"{name}"으로 덮어쓰기 업데이트'
+  listFailed: '공유 프로필 목록을 불러오지 못했습니다.'

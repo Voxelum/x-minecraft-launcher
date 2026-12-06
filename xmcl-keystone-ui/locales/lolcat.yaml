@@ -2246,6 +2246,7 @@ shared:
   copyFailedHint: COULD NOT COPY 2 CLIPBOARD
   failed: FAILED
   view: VIEW
+  loading: 'LOADIN...'
 sidebar:
   pin: STIK IT
   unpin: UNSTIK IT
@@ -2932,3 +2933,42 @@ instanceRepair:
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'SHARE MODPAK LINK'
+  title: 'SHARE MODPAK PROFILE'
+  loginRequiredTitle: 'SIGN IN 2 SHARE UR MODPAK'
+  loginRequiredDescription: 'SIGN IN WIF UR XMCL ACCOUNT 2 MAKE N UPDATE SHAREABLE MODPAK LINK 4 UR FRENZ.'
+  scanningMods: 'SCANNIN MODZ IN DIS PROFILE...'
+  whatWillBeUploadedTitle: 'WUT GETS UPLOADED'
+  uploadDestinationNotice: 'TINY PLAIN-TEXT JSON PROFILE WILL B STORED ON XMCL CLOUD ({host}).'
+  uploadIncludes: 'INCLUDES: PROFILE NAME, MINECRAFT {mc} / MOD LOADER VERSHUNZ, N {count} DOWNLOADABLE MODRINTH / CURSEFORGE MOD REFS.'
+  uploadExcludes: 'NO INCLUDEZ: SAVEZ, CONFIG FILEZ, RESOURSE PAKS, N LOCAL-ONLY MODZ.'
+  publicReadNotice: 'ANYONE WIF TEH LINK CAN IMPORT N SYNC UPDATEZ WIFOUT SIGNIN IN.'
+  includedModsCount: '{count} DOWNLOADABLE MOD(Z)'
+  skippedModsNotice: '{count} LOCAL-ONLY MOD(Z) CANT B DOWNLOADED FROM MODRINTH/CURSEFORGE N WILL B SKIPPED'
+  linkReadyTitle: 'SHAREABLE LINK READY'
+  revisionLabel: 'REV #{revision}'
+  copyLink: 'COPY LINK'
+  copied: 'COPIED!'
+  friendPasteHint: 'SEND DIS LINK 2 UR FREND — COPYIN IT N SWITCHIN 2 XMCL (OR PASTIN IN XMCL) OPENS IMPORT AUTOMATICALLY N KEEPS EM IN SYNC.'
+  createLink: 'MAKE SHARE LINK'
+  updateLink: 'UPDATE SHARE LINK'
+  stopSharing: 'STAHP SHARIN'
+  confirmStopSharing: 'R U SURE STAHP SHARIN'
+  previewFailed: 'NO CAN CHECK PROFILE MODZ.'
+  publishFailed: 'NO CAN PUBLISH SHARE LINK.'
+  deleteFailed: 'NO CAN DELETE SHARE LINK.'
+  upstreamUpdateAvailable: 'SHARED PROFILE UPDATE READY (REV #{revision})'
+  upstreamUpdateHint: 'CLICK 2 SEE MOD CHANGEZ N SYNC DIS PROFILE.'
+  upstreamUpToDate: 'ALL UP 2 DATE WIF SHARED PROFILE (REV #{revision})'
+  upstreamUpToDateHint: 'CLICK 2 CHECK 4 UPDATEZ OR RE-SYNC FROM SHARE LINK.'
+  manageMyShares: 'MAI SHARED PROFILEZ'
+  togetherTabTitle: 'SHARED PROFILEZ'
+  togetherTabDescription: 'MANAGE TEH MODPAK PROFILE LINKS U SHARED WIF FRENZ.'
+  noSharedLinksTitle: 'NO SHARED PROFILEZ YET'
+  noSharedLinksHint: 'USE SHARE BUTTON AT TOP-RIGHT OV ANY PROFILE 2 MAKE A SHAREABLE LINK.'
+  updatedAtLabel: 'UPDATED {time}'
+  linkedInstanceLabel: 'LINKED 2: {name}'
+  overwriteWithCurrent: 'UPDATE FROM "{name}"'
+  listFailed: 'NO CAN LOAD UR SHARED PROFILEZ.'

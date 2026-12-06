@@ -2349,6 +2349,7 @@ shared:
   unused: chưa dùng
   failed: Thất bại
   view: Xem
+  loading: 'Đang tải...'
 sidebar:
   pin: Ghim
   unpin: Bỏ ghim
@@ -2932,3 +2933,42 @@ instanceRepair:
   bannerPartial: 'Sửa chữa hoàn tất, nhưng vẫn còn {remaining} vấn đề cần xử lý.'
   repairSuccessNotify: 'Bản dựng "{name}" đã được sửa chữa và xác minh thành công.'
   repairPartialNotify: 'Sửa chữa hoàn tất với {remaining} vấn đề còn lại.'
+
+shareProfile:
+  actionTooltip: 'Chia sẻ liên kết gói mod'
+  title: 'Chia sẻ hồ sơ gói mod'
+  loginRequiredTitle: 'Đăng nhập để chia sẻ gói mod của bạn'
+  loginRequiredDescription: 'Đăng nhập bằng tài khoản XMCL để tạo và cập nhật liên kết gói mod có thể chia sẻ cho bạn bè.'
+  scanningMods: 'Đang quét mod trong hồ sơ này...'
+  whatWillBeUploadedTitle: 'Nội dung sẽ được tải lên'
+  uploadDestinationNotice: 'Một hồ sơ JSON văn bản thuần gọn nhẹ sẽ được lưu trên đám mây XMCL ({host}).'
+  uploadIncludes: 'Bao gồm: tên hồ sơ, phiên bản Minecraft {mc} / bộ nạp mod và {count} tham chiếu mod có thể tải từ Modrinth / CurseForge.'
+  uploadExcludes: 'Không bao gồm: thế giới đã lưu, tệp cấu hình, gói tài nguyên và mod chỉ có cục bộ.'
+  publicReadNotice: 'Bất kỳ ai có liên kết đều có thể nhập và đồng bộ bản cập nhật mà không cần đăng nhập.'
+  includedModsCount: '{count} mod có thể tải xuống'
+  skippedModsNotice: '{count} mod chỉ có cục bộ không thể tải từ Modrinth/CurseForge và sẽ bị bỏ qua'
+  linkReadyTitle: 'Liên kết chia sẻ đã sẵn sàng'
+  revisionLabel: 'Phiên bản #{revision}'
+  copyLink: 'Sao chép liên kết'
+  copied: 'Đã sao chép'
+  friendPasteHint: 'Gửi liên kết này cho bạn bè — khi sao chép và chuyển sang XMCL (hoặc dán vào XMCL), hộp thoại nhập sẽ tự động mở và giữ đồng bộ.'
+  createLink: 'Tạo liên kết chia sẻ'
+  updateLink: 'Cập nhật liên kết'
+  stopSharing: 'Ngừng chia sẻ'
+  confirmStopSharing: 'Xác nhận ngừng chia sẻ'
+  previewFailed: 'Không thể kiểm tra các mod của hồ sơ.'
+  publishFailed: 'Không thể xuất bản liên kết hồ sơ chia sẻ.'
+  deleteFailed: 'Không thể xóa liên kết hồ sơ chia sẻ.'
+  upstreamUpdateAvailable: 'Có bản cập nhật hồ sơ chia sẻ (Phiên bản #{revision})'
+  upstreamUpdateHint: 'Nhấn để xem thay đổi mod và đồng bộ hồ sơ này.'
+  upstreamUpToDate: 'Đã đồng bộ với hồ sơ chia sẻ (Phiên bản #{revision})'
+  upstreamUpToDateHint: 'Nhấn để kiểm tra cập nhật hoặc đồng bộ lại từ liên kết chia sẻ.'
+  manageMyShares: 'Hồ sơ đã chia sẻ của tôi'
+  togetherTabTitle: 'Hồ sơ đã chia sẻ'
+  togetherTabDescription: 'Quản lý các liên kết hồ sơ gói mod bạn đã chia sẻ với bạn bè.'
+  noSharedLinksTitle: 'Chưa có hồ sơ nào được chia sẻ'
+  noSharedLinksHint: 'Dùng nút Chia sẻ ở góc trên bên phải của bất kỳ hồ sơ nào để tạo liên kết.'
+  updatedAtLabel: 'Cập nhật lúc {time}'
+  linkedInstanceLabel: 'Liên kết với: {name}'
+  overwriteWithCurrent: 'Cập nhật từ "{name}"'
+  listFailed: 'Không thể tải danh sách hồ sơ đã chia sẻ của bạn.'

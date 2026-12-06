@@ -2290,6 +2290,7 @@ shared:
   copyFailed: Copia non riuscita
   copyFailedHint: Impossibile copiare negli appunti
   save: Salva
+  loading: 'Caricamento...'
 sidebar:
   pin: Fissa
   unpin: Sblocca
@@ -2985,3 +2986,42 @@ instanceRepair:
   bannerPartial: 'Riparazione completata, ma {remaining} problemi richiedono ancora attenzione.'
   repairSuccessNotify: 'La build "{name}" è stata riparata e verificata con successo.'
   repairPartialNotify: 'Riparazione completata con {remaining} problemi rimanenti.'
+
+shareProfile:
+  actionTooltip: 'Condividi link del modpack'
+  title: 'Condividi profilo modpack'
+  loginRequiredTitle: 'Accedi per condividere il tuo modpack'
+  loginRequiredDescription: 'Accedi con il tuo account XMCL per creare e aggiornare un link condivisibile del modpack per i tuoi amici.'
+  scanningMods: 'Scansione delle mod in questo profilo...'
+  whatWillBeUploadedTitle: 'Cosa viene caricato'
+  uploadDestinationNotice: 'Un leggero profilo JSON in testo semplice verrà archiviato sul cloud XMCL ({host}).'
+  uploadIncludes: 'Include: nome del profilo, versioni di Minecraft {mc} / mod loader e {count} riferimenti a mod scaricabili da Modrinth / CurseForge.'
+  uploadExcludes: 'Esclude: salvataggi, file di configurazione, pacchetti di risorse e mod solo locali.'
+  publicReadNotice: 'Chiunque abbia il link può importare e sincronizzare gli aggiornamenti senza accedere.'
+  includedModsCount: '{count} mod scaricabili'
+  skippedModsNotice: '{count} mod solo locali non possono essere scaricate da Modrinth/CurseForge e verranno ignorate'
+  linkReadyTitle: 'Link condivisibile pronto'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Copia link'
+  copied: 'Copiato'
+  friendPasteHint: 'Invia questo link al tuo amico: copiandolo e passando a XMCL (o incollandolo in XMCL), si aprirà automaticamente la finestra di importazione rimanendo sincronizzato.'
+  createLink: 'Crea link di condivisione'
+  updateLink: 'Aggiorna link'
+  stopSharing: 'Interrompi condivisione'
+  confirmStopSharing: 'Conferma interruzione'
+  previewFailed: 'Impossibile analizzare le mod del profilo.'
+  publishFailed: 'Impossibile pubblicare il link del profilo condiviso.'
+  deleteFailed: 'Impossibile eliminare il link del profilo condiviso.'
+  upstreamUpdateAvailable: 'Aggiornamento profilo condiviso disponibile (Rev. #{revision})'
+  upstreamUpdateHint: 'Fai clic per verificare le modifiche alle mod e sincronizzare questo profilo.'
+  upstreamUpToDate: 'Aggiornato con il profilo condiviso (Rev. #{revision})'
+  upstreamUpToDateHint: 'Fai clic per controllare gli aggiornamenti o risincronizzare dal link condiviso.'
+  manageMyShares: 'I miei profili condivisi'
+  togetherTabTitle: 'Profili condivisi'
+  togetherTabDescription: 'Gestisci i link dei profili modpack che hai condiviso con gli amici.'
+  noSharedLinksTitle: 'Nessun profilo condiviso'
+  noSharedLinksHint: 'Usa il pulsante Condividi in alto a destra in qualsiasi profilo per creare un link.'
+  updatedAtLabel: 'Aggiornato {time}'
+  linkedInstanceLabel: 'Collegato a: {name}'
+  overwriteWithCurrent: 'Aggiorna da "{name}"'
+  listFailed: 'Impossibile caricare i tuoi profili condivisi.'

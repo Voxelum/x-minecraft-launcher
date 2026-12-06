@@ -2347,6 +2347,7 @@ shared:
   unused: غير مستخدم
   failed: فشل
   view: عرض
+  loading: 'جاري التحميل...'
 sidebar:
   pin: تثبيت
   unpin: إلغاء التثبيت
@@ -2930,3 +2931,42 @@ instanceRepair:
   bannerPartial: 'اكتمل الإصلاح، لكن لا تزال هناك {remaining} مشكلة تحتاج إلى اهتمام.'
   repairSuccessNotify: 'تم إصلاح الحزمة "{name}" والتحقق منها بنجاح.'
   repairPartialNotify: 'انتهى الإصلاح مع بقاء {remaining} مشكلة.'
+
+shareProfile:
+  actionTooltip: 'مشاركة رابط حزمة المودات'
+  title: 'مشاركة ملف حزمة المودات'
+  loginRequiredTitle: 'سجّل دخولك لمشاركة حزمة المودات'
+  loginRequiredDescription: 'سجّل دخولك بحساب XMCL عشان تعمل وتحدّث رابط مشاركة لحزمة المودات لأصحابك.'
+  scanningMods: 'جاري فحص المودات في الملف ده...'
+  whatWillBeUploadedTitle: 'إيه اللي هيترفع'
+  uploadDestinationNotice: 'هيتم حفظ ملف JSON نصي خفيف على سحابة XMCL ({host}).'
+  uploadIncludes: 'بيشمل: اسم الملف، وإصدارات Minecraft {mc} / محمّل المودات، و{count} من روابط المودات القابلة للتنزيل من Modrinth / CurseForge.'
+  uploadExcludes: 'ما بيشملش: العوالم المحفوظة، وملفات الإعدادات، وحزم الموارد، والمودات المحلية بس.'
+  publicReadNotice: 'أي حد معاه الرابط يقدر يستورد ويحدّث المودات من غير تسجيل دخول.'
+  includedModsCount: '{count} مود قابل للتنزيل'
+  skippedModsNotice: 'في {count} مود محلي بس مش ممكن تنزيله من Modrinth/CurseForge وهيتم تخطيه'
+  linkReadyTitle: 'رابط المشاركة جاهز'
+  revisionLabel: 'نسخة #{revision}'
+  copyLink: 'نسخ الرابط'
+  copied: 'اتنسخ'
+  friendPasteHint: 'ابعت الرابط لصاحبك — أول ما ينسخه ويرجع لـ XMCL (أو يلصقه جوا XMCL) هتفتح نافذة الاستيراد تلقائيًا ويفضل متزامن.'
+  createLink: 'إنشاء رابط مشاركة'
+  updateLink: 'تحديث رابط المشاركة'
+  stopSharing: 'إيقاف المشاركة'
+  confirmStopSharing: 'تأكيد إيقاف المشاركة'
+  previewFailed: 'فشل فحص مودات الملف.'
+  publishFailed: 'فشل نشر رابط الملف المشترك.'
+  deleteFailed: 'فشل حذف رابط الملف المشترك.'
+  upstreamUpdateAvailable: 'في تحديث متاح للملف المشترك (نسخة #{revision})'
+  upstreamUpdateHint: 'اضغط عشان تراجع تغييرات المودات وتزامن الملف ده.'
+  upstreamUpToDate: 'محدّث مع الملف المشترك (نسخة #{revision})'
+  upstreamUpToDateHint: 'اضغط عشان تتحقق من التحديثات أو تعيد المزامنة من الرابط المشترك.'
+  manageMyShares: 'ملفاتي المشتركة'
+  togetherTabTitle: 'الملفات المشتركة'
+  togetherTabDescription: 'أدِر روابط ملفات حزم المودات اللي شاركتها مع أصحابك.'
+  noSharedLinksTitle: 'مافيش ملفات مشتركة لسه'
+  noSharedLinksHint: 'استخدم زرار المشاركة في أعلى أي ملف عشان تعمل رابط مشاركة.'
+  updatedAtLabel: 'آخر تحديث {time}'
+  linkedInstanceLabel: 'مرتبط بـ: {name}'
+  overwriteWithCurrent: 'تحديث من "{name}"'
+  listFailed: 'فشل تحميل ملفاتك المشتركة.'

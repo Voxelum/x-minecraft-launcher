@@ -2304,6 +2304,7 @@ shared:
   unused: sin usar
   failed: Fallido
   view: Ver
+  loading: 'Cargando...'
 sidebar:
   pin: Fijar
   unpin: Desfijar
@@ -2989,3 +2990,42 @@ instanceRepair:
   bannerPartial: 'Reparación completada, pero {remaining} problema(s) aún requieren atención.'
   repairSuccessNotify: 'La compilación "{name}" se reparó y verificó correctamente.'
   repairPartialNotify: 'Reparación finalizada con {remaining} problema(s) restantes.'
+
+shareProfile:
+  actionTooltip: 'Compartir enlace del modpack'
+  title: 'Compartir perfil del modpack'
+  loginRequiredTitle: 'Inicia sesión para compartir tu modpack'
+  loginRequiredDescription: 'Inicia sesión con tu cuenta de XMCL para crear y actualizar un enlace compartible del modpack para tus amigos.'
+  scanningMods: 'Escaneando mods de este perfil...'
+  whatWillBeUploadedTitle: 'Qué se sube'
+  uploadDestinationNotice: 'Se guardará un perfil JSON ligero en texto plano en la nube de XMCL ({host}).'
+  uploadIncludes: 'Incluye: nombre del perfil, versiones de Minecraft {mc} / cargador de mods y {count} referencias de mods descargables de Modrinth / CurseForge.'
+  uploadExcludes: 'Excluye: mundos guardados, archivos de configuración, paquetes de recursos y mods solo locales.'
+  publicReadNotice: 'Cualquiera con el enlace puede importar y sincronizar actualizaciones sin iniciar sesión.'
+  includedModsCount: '{count} mod(s) descargable(s)'
+  skippedModsNotice: '{count} mod(s) solo locales no se pueden descargar desde Modrinth/CurseForge y se omitirán'
+  linkReadyTitle: 'Enlace compartible listo'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Copiar enlace'
+  copied: 'Copiado'
+  friendPasteHint: 'Envía este enlace a tu amigo: al copiarlo y cambiar a XMCL (o pegarlo en XMCL), se abrirá automáticamente el diálogo de importación y se mantendrá sincronizado.'
+  createLink: 'Crear enlace compartido'
+  updateLink: 'Actualizar enlace'
+  stopSharing: 'Dejar de compartir'
+  confirmStopSharing: 'Confirmar'
+  previewFailed: 'Error al inspeccionar los mods del perfil.'
+  publishFailed: 'Error al publicar el enlace del perfil compartido.'
+  deleteFailed: 'Error al eliminar el enlace del perfil compartido.'
+  upstreamUpdateAvailable: 'Actualización del perfil compartido disponible (Rev. #{revision})'
+  upstreamUpdateHint: 'Haz clic para revisar los cambios de mods y sincronizar este perfil.'
+  upstreamUpToDate: 'Actualizado con el perfil compartido (Rev. #{revision})'
+  upstreamUpToDateHint: 'Haz clic para buscar actualizaciones o volver a sincronizar desde el enlace compartido.'
+  manageMyShares: 'Mis perfiles compartidos'
+  togetherTabTitle: 'Perfiles compartidos'
+  togetherTabDescription: 'Administra los enlaces de perfiles de modpack que has compartido con amigos.'
+  noSharedLinksTitle: 'Aún no hay perfiles compartidos'
+  noSharedLinksHint: 'Usa el botón Compartir en la esquina superior derecha de cualquier perfil para crear un enlace.'
+  updatedAtLabel: 'Actualizado {time}'
+  linkedInstanceLabel: 'Vinculado a: {name}'
+  overwriteWithCurrent: 'Actualizar desde «{name}»'
+  listFailed: 'Error al cargar tus perfiles compartidos.'
