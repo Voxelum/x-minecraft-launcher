@@ -376,6 +376,23 @@ async function flattenJavaArchive(staging: string, executable: string): Promise<
   return join(staging, ...parts.slice(1))
 }
 
+async function retryFsOp<T>(fn: () => Promise<T>, maxRetries = 5, baseDelayMs = 100): Promise<T> {
+  let lastError: unknown
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      return await fn()
+    } catch (error) {
+      lastError = error
+      const code = (error as NodeJS.ErrnoException | undefined)?.code
+      if ((code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES') || attempt === maxRetries) {
+        throw error
+      }
+      await new Promise((resolve) => setTimeout(resolve, baseDelayMs * (attempt + 1)))
+    }
+  }
+  throw lastError
+}
+
 /** Prepare and activate a new runtime, removing it if activation fails. */
 export async function withStagedJavaRuntime<T>(
   destination: string,
@@ -393,13 +410,13 @@ export async function withStagedJavaRuntime<T>(
     if (await pathExists(destination)) {
       throw new Error(`Java installation destination already exists: ${destination}`)
     }
-    await rename(staging, destination)
+    await retryFsOp(() => rename(staging, destination))
     installed = true
     return await activate()
   } catch (error) {
     if (installed) {
       try {
-        await remove(destination)
+        await retryFsOp(() => remove(destination))
       } catch (rollbackError) {
         throw new AggregateError(
           [error, rollbackError],
@@ -409,7 +426,7 @@ export async function withStagedJavaRuntime<T>(
     }
     throw error
   } finally {
-    await remove(temporary)
+    await retryFsOp(() => remove(temporary)).catch(() => undefined)
   }
 }
 
