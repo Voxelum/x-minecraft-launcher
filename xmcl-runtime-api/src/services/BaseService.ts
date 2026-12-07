@@ -5,6 +5,7 @@ import { Platform } from '../entities/platform'
 import { Settings } from '../entities/setting'
 import { SharedState } from '../util/SharedState'
 import { ServiceKey } from './Service'
+import { type XmclApiEnvironment } from './XmclApiEndpoints'
 
 export interface MigrateOptions {
   destination: string
@@ -40,6 +41,12 @@ export interface Environment extends Platform {
   gpu: boolean
 
   steamDeck: boolean
+
+  /** Active boot-time XMCL backend API environment (`production` or `staging`). */
+  apiEnvironment?: XmclApiEnvironment
+
+  /** Whether the active API environment was forced via `XMCL_API_ENV`. */
+  apiEnvironmentOverridden?: boolean
 }
 
 export interface NetworkStatus {
@@ -145,6 +152,10 @@ export interface BaseService extends GenericEventEmitter<BaseServiceEventMap> {
    * Quit the launcher
    */
   quit(): void
+  /**
+   * Relaunch and quit the launcher so restart-required settings take effect
+   */
+  relaunch(): Promise<void>
   /**
    * Exit the launcher with code
    * @param code The code number

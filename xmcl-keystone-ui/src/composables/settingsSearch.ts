@@ -212,6 +212,30 @@ export function useSettingsSearchItems() {
       },
     })
 
+    if (s.developerMode) {
+      list.push({
+        kind: 'select',
+        id: 'setting.apiEnvironment',
+        title: t('setting.apiEnvironment'),
+        description: t('setting.apiEnvironmentDescription'),
+        icon: 'cloud_sync',
+        group: groupGeneral.value,
+        keywords: 'api environment staging production backend endpoint server',
+        get value() {
+          return s.apiEnvironment ?? 'production'
+        },
+        set value(v: string) {
+          if (v === 'production' || v === 'staging') {
+            s.apiEnvironmentSet(v)
+          }
+        },
+        items: [
+          { text: t('setting.apiEnvironmentProduction'), value: 'production' },
+          { text: t('setting.apiEnvironmentStaging'), value: 'staging' },
+        ],
+      })
+    }
+
     list.push({
       kind: 'switch',
       id: 'setting.streamerMode',

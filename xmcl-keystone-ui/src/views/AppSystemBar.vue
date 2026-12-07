@@ -37,6 +37,19 @@
 
     <div class="flex-grow"/>
 
+    <button
+      v-if="isStagingApi"
+      type="button"
+      v-shared-tooltip.bottom="() => t('setting.apiEnvironmentStagingTooltip')"
+      data-testid="staging-env-badge"
+      class="non-moveable staging-env-badge"
+      :aria-label="t('setting.apiEnvironmentStagingTooltip')"
+      @click="openApiEnvironmentSetting"
+    >
+      <v-icon size="12" aria-hidden="true">science</v-icon>
+      <span>{{ t('setting.apiEnvironmentStagingBadge') }}</span>
+    </button>
+
     <AppSystemBarBadge
       v-if="gamepadConnected"
       v-shared-tooltip.bottom="() => gamepadLabel"
@@ -130,9 +143,12 @@
   </v-system-bar>
 </template>
 <script lang="ts" setup>
+import { resolveXmclApiEnvironment, XMCL_API_ENVIRONMENT_FLIGHT } from '@xmcl/runtime-api'
 import { useDialog } from '../composables/dialog'
 import { useTaskCount } from '../composables/task'
 import { useGamepad } from '@/composables/gamepad'
+import { kEnvironment } from '@/composables/environment'
+import { kFlights } from '@/composables/flights'
 
 import { injection } from '@/util/inject'
 import { useWindowStyle } from '@/composables/windowStyle'
@@ -202,6 +218,15 @@ const onBack = () => {
   router.back()
 }
 
+const env = inject(kEnvironment, undefined)
+const flights = inject(kFlights, {})
+const isStagingApi = computed(() =>
+  resolveXmclApiEnvironment(env?.value?.apiEnvironment ?? flights[XMCL_API_ENVIRONMENT_FLIGHT]) === 'staging',
+)
+const openApiEnvironmentSetting = () => {
+  router.push('/setting')
+}
+
 const systemBarAriaLabel = 'Window'
 const backAriaLabel = computed(() => t('shared.back'))
 const minimizeAriaLabel = 'Minimize'
@@ -210,6 +235,37 @@ const closeAriaLabel = 'Close'
 const windowControlsAriaLabel = 'Window controls'
 </script>
 <style lang="css" scoped>
+.staging-env-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  margin-right: 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.staging-env-badge:hover {
+  background: rgba(245, 158, 11, 0.34);
+  border-color: rgba(251, 191, 36, 0.85);
+}
+
+.staging-env-badge:focus-visible {
+  outline: 2px solid rgba(251, 191, 36, 0.8);
+  outline-offset: 1px;
+}
+
 /* Keep a long controller name from pushing/overflowing the bar. */
 .gamepad-badge {
   max-width: 180px;

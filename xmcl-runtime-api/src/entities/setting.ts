@@ -1,5 +1,6 @@
 import { type InvalidDirectoryErrorCode } from '../services/BaseService'
 import { DEFAULT_AGENT_ENDPOINT, DEFAULT_AGENT_MODEL } from '../services/AgentService'
+import { type XmclApiEnvironment } from '../services/XmclApiEndpoints'
 import { DEFAULT_MAX_HTTP_SOCKETS, type SettingSchema } from './setting.schema'
 import { type ReleaseInfo, type UpdateCapability } from './update'
 
@@ -30,6 +31,7 @@ export class Settings implements SettingSchema {
   globalResolution: { width?: number; height?: number; fullscreen?: boolean; monitor?: string } = {}
   discordPresence = false
   developerMode = false
+  apiEnvironment: XmclApiEnvironment = 'production'
   disableTelemetry = false
   multiplayerTransport: import('../multiplayer').MultiplayerTransport = 'webrtc'
   agentEndpoint = DEFAULT_AGENT_ENDPOINT
@@ -128,6 +130,7 @@ export class Settings implements SettingSchema {
     this.globalEnv = config.globalEnv
     this.discordPresence = config.discordPresence
     this.developerMode = config.developerMode
+    this.apiEnvironment = config.apiEnvironment === 'staging' ? 'staging' : 'production'
     this.disableTelemetry = config.disableTelemetry
     this.multiplayerTransport = config.multiplayerTransport
     this.agentEndpoint = config.agentEndpoint
@@ -144,6 +147,12 @@ export class Settings implements SettingSchema {
 
   developerModeSet(developerMode: boolean) {
     this.developerMode = developerMode
+  }
+
+  apiEnvironmentSet(apiEnvironment: XmclApiEnvironment) {
+    if (apiEnvironment === 'production' || apiEnvironment === 'staging') {
+      this.apiEnvironment = apiEnvironment
+    }
   }
 
   quickActionShortcutSet(shortcut: string) {

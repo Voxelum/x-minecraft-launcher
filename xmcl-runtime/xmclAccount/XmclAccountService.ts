@@ -8,7 +8,12 @@ import {
 } from '@xmcl/runtime-api'
 import { createHash, randomBytes } from 'crypto'
 import { Inject, LauncherApp, LauncherAppKey } from '~/app'
-import { resolveXmclApiEndpoints } from '~/app/xmclApiBaseUrl'
+import {
+  resolveXmclApiEndpoints,
+  resolveXmclApiEnvironment,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+  type XmclApiEnvironment,
+} from '~/app/xmclApiBaseUrl'
 import { ExternalCredentialService } from '~/credential/ExternalCredentialService'
 import { ExposeServiceKey, ServiceStateManager, Singleton, StatefulService } from '~/service'
 import { kFlights } from '~/infra'
@@ -40,6 +45,14 @@ const SESSION_SERVICE = 'xmcl-xmcl-account'
 const SESSION_ACCOUNT = 'current-session'
 const DPOP_KEY_SERVICE = 'xmcl-xmcl-account'
 const DPOP_KEY_ACCOUNT = 'dpop-device-key'
+
+function sessionStorageAccount(environment: XmclApiEnvironment): string {
+  return environment === 'staging' ? `${SESSION_ACCOUNT}-staging` : SESSION_ACCOUNT
+}
+
+function dpopKeyStorageAccount(environment: XmclApiEnvironment): string {
+  return environment === 'staging' ? `${DPOP_KEY_ACCOUNT}-staging` : DPOP_KEY_ACCOUNT
+}
 const BROWSER_AUTH_TIMEOUT = 5 * 60 * 1000
 const SESSION_REFRESH_SKEW = 5 * 60 * 1000
 const BROWSER_AUTH_CALLBACK_PATH = '/commercial-auth'
@@ -113,21 +126,27 @@ export class XmclAccountService
       (input, init) => app.fetch(input, init),
       async () => {
         const flights = await app.registry.get(kFlights)
-        return resolveXmclApiEndpoints(flights.xmclApiBaseUrl, () =>
-          app
-            .getLogger('ApiBaseUrl')
-            .warn('Ignoring invalid xmclApiUrl flight; using default XMCL API origins.'),
+        return resolveXmclApiEndpoints(
+          flights.xmclApiBaseUrl,
+          () =>
+            app
+              .getLogger('ApiBaseUrl')
+              .warn('Ignoring invalid xmclApiUrl flight; using default XMCL API origins.'),
+          flights[XMCL_API_ENVIRONMENT_FLIGHT],
         ).common
       },
       () => this.getDpopKey(),
       async () => {
         const flights = await app.registry.get(kFlights)
-        return resolveXmclApiEndpoints(flights.xmclBillingApiBaseUrl, () =>
-          app
-            .getLogger('BillingApiBaseUrl')
-            .warn(
-              'Ignoring invalid xmclBillingApiBaseUrl flight; using the default XMCL API origin.',
-            ),
+        return resolveXmclApiEndpoints(
+          flights.xmclBillingApiBaseUrl ?? flights.xmclApiBaseUrl,
+          () =>
+            app
+              .getLogger('BillingApiBaseUrl')
+              .warn(
+                'Ignoring invalid xmclBillingApiBaseUrl flight; using the default XMCL API origin.',
+              ),
+          flights[XMCL_API_ENVIRONMENT_FLIGHT],
         ).common
       },
     )
@@ -564,7 +583,11 @@ export class XmclAccountService
         this.credential.accessToken !== credential.accessToken ||
         this.credential.refreshToken !== credential.refreshToken
       try {
-        await this.app.secretStorage.put(SESSION_SERVICE, SESSION_ACCOUNT, JSON.stringify(stored))
+        await this.app.secretStorage.put(
+          SESSION_SERVICE,
+          await this.getSessionStorageAccount(),
+          JSON.stringify(stored),
+        )
       } catch (error) {
         if (retainCredentialOnPersistenceFailure) {
           this.credential = credential
@@ -591,8 +614,26 @@ export class XmclAccountService
     }
   }
 
+  private async getActiveApiEnvironment(): Promise<XmclApiEnvironment> {
+    const flights = await Promise.resolve(this.app.registry.get(kFlights)).catch(
+      (): Record<string, any> => ({}),
+    )
+    return resolveXmclApiEnvironment(flights?.[XMCL_API_ENVIRONMENT_FLIGHT])
+  }
+
+  private async getSessionStorageAccount(): Promise<string> {
+    return sessionStorageAccount(await this.getActiveApiEnvironment())
+  }
+
+  private async getDpopKeyStorageAccount(): Promise<string> {
+    return dpopKeyStorageAccount(await this.getActiveApiEnvironment())
+  }
+
   private async restore() {
-    const raw = await this.app.secretStorage.get(SESSION_SERVICE, SESSION_ACCOUNT)
+    const raw = await this.app.secretStorage.get(
+      SESSION_SERVICE,
+      await this.getSessionStorageAccount(),
+    )
     if (!raw) return
     try {
       const stored = JSON.parse(raw) as StoredXmclSession
@@ -629,7 +670,10 @@ export class XmclAccountService
       this.dpopKey = storedKey
       return storedKey
     }
-    const raw = await this.app.secretStorage.get(SESSION_SERVICE, SESSION_ACCOUNT)
+    const raw = await this.app.secretStorage.get(
+      SESSION_SERVICE,
+      await this.getSessionStorageAccount(),
+    )
     if (raw) {
       try {
         const stored = JSON.parse(raw) as StoredXmclSession
@@ -672,7 +716,10 @@ export class XmclAccountService
   }
 
   private async readDpopKey(): Promise<XmclDpopKey | undefined> {
-    const raw = await this.app.secretStorage.get(DPOP_KEY_SERVICE, DPOP_KEY_ACCOUNT)
+    const raw = await this.app.secretStorage.get(
+      DPOP_KEY_SERVICE,
+      await this.getDpopKeyStorageAccount(),
+    )
     if (!raw) return undefined
     try {
       const stored = JSON.parse(raw) as StoredXmclDpopKey
@@ -684,16 +731,24 @@ export class XmclAccountService
     }
   }
 
-  private persistDpopKey(key: XmclDpopKey) {
+  private async persistDpopKey(key: XmclDpopKey) {
     const stored: StoredXmclDpopKey = { privateJwk: serializeXmclDpopKey(key) }
-    return this.app.secretStorage.put(DPOP_KEY_SERVICE, DPOP_KEY_ACCOUNT, JSON.stringify(stored))
+    return this.app.secretStorage.put(
+      DPOP_KEY_SERVICE,
+      await this.getDpopKeyStorageAccount(),
+      JSON.stringify(stored),
+    )
   }
 
-  private removeEmbeddedDpopKey(stored: StoredXmclSession) {
-    if (!stored.dpopPrivateJwk) return Promise.resolve()
+  private async removeEmbeddedDpopKey(stored: StoredXmclSession) {
+    if (!stored.dpopPrivateJwk) return
     const { dpopPrivateJwk: _, ...withoutDpopPrivateJwk } = stored
     return this.app.secretStorage
-      .put(SESSION_SERVICE, SESSION_ACCOUNT, JSON.stringify(withoutDpopPrivateJwk))
+      .put(
+        SESSION_SERVICE,
+        await this.getSessionStorageAccount(),
+        JSON.stringify(withoutDpopPrivateJwk),
+      )
       .catch(() => {
         this.warn('XMCL DPoP key migration retained the legacy embedded copy.')
       })
@@ -715,7 +770,11 @@ export class XmclAccountService
       this.sessionGeneration += 1
       this.snapshotGeneration += 1
       try {
-        await this.app.secretStorage.put(SESSION_SERVICE, SESSION_ACCOUNT, '')
+        await this.app.secretStorage.put(
+          SESSION_SERVICE,
+          await this.getSessionStorageAccount(),
+          '',
+        )
       } catch {
         this.warn('XMCL session cleared in memory, but secure storage cleanup failed.')
       }
