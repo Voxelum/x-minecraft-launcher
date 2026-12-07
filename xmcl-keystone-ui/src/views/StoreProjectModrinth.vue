@@ -33,12 +33,16 @@ const { render } = useMarkdown()
 const { lookupByModrinth } = useService(ProjectMappingServiceKey)
 const modrinthProjectMapping = shallowRef(undefined as ProjectMapping | undefined)
 
-watch(projectId, async (id) => {
-  const result = await lookupByModrinth(id).catch(() => undefined)
-  if (id === projectId.value) {
-    modrinthProjectMapping.value = result
-  }
-}, { immediate: true })
+watch(
+  projectId,
+  async (id) => {
+    const result = await lookupByModrinth(id).catch(() => undefined)
+    if (id === projectId.value) {
+      modrinthProjectMapping.value = result
+    }
+  },
+  { immediate: true },
+)
 
 const i18nSearch = useI18nSearchFlights()
 const localizedBody = ref('')
@@ -79,11 +83,15 @@ const project = computed(() => {
   const info = [] as StoreProject['info']
   info.push({
     name: t('modrinth.clientSide'),
-    value: p.client_side ? t('modrinth.environments.required') : t('modrinth.environments.optional'),
+    value: p.client_side
+      ? t('modrinth.environments.required')
+      : t('modrinth.environments.optional'),
   })
   info.push({
     name: t('modrinth.serverSide'),
-    value: p.server_side ? t('modrinth.environments.required') : t('modrinth.environments.optional'),
+    value: p.server_side
+      ? t('modrinth.environments.required')
+      : t('modrinth.environments.optional'),
   })
   info.push({
     name: t('modrinth.license'),
@@ -96,12 +104,12 @@ const project = computed(() => {
   })
   const categories = [] as StoreProject['categories']
   for (const c of p.categories) {
-    const cat = modrinthCategories.value.find(cat => cat.name === c)
+    const cat = modrinthCategories.value.find((cat) => cat.name === c)
     if (cat) {
       categories.push({
         text: t(`modrinth.categories.${cat.name}`),
         icon: cat.icon,
-        id: cat.name
+        id: cat.name,
       })
     }
   }
@@ -121,7 +129,7 @@ const project = computed(() => {
     htmlDescription: localizedBody.value ? render(localizedBody.value) : render(p.body),
     localizedTitle: modrinthProjectMapping.value?.name,
     localizedDescription: modrinthProjectMapping.value?.description,
-    gallery: p.gallery.map(g => ({
+    gallery: p.gallery.map((g) => ({
       rawUrl: g.raw_url,
       url: g.url,
       description: g.description,
@@ -135,15 +143,26 @@ const _installing = ref(false)
 const { notify } = useNotifier()
 const onInstall = (v: StoreProjectVersion) => {
   _installing.value = true
-  installModpack({ projectId: proj.value!.id, versionId: v.id, icon: project.value?.iconUrl, market: 0 }).catch((e) => {
-    notify({ level: 'error', title: e.message })
-  }).finally(() => {
-    _installing.value = false
+  installModpack({
+    projectId: proj.value!.id,
+    versionId: v.id,
+    icon: project.value?.iconUrl,
+    market: 0,
   })
+    .catch((e) => {
+      notify({ level: 'error', title: e.message })
+    })
+    .finally(() => {
+      _installing.value = false
+    })
 }
 
 const { instances, selectedInstance } = injection(kInstances)
-const existed = computed(() => instances.value.find(i => i.upstream?.type === 'modrinth-modpack' && i.upstream?.projectId === props.id))
+const existed = computed(() =>
+  instances.value.find(
+    (i) => i.upstream?.type === 'modrinth-modpack' && i.upstream?.projectId === props.id,
+  ),
+)
 const { push } = useRouter()
 const onOpen = () => {
   const i = existed.value
@@ -162,7 +181,12 @@ const tasks = useTasks((t) => {
 const isDownloading = computed(() => tasks.value.length > 0)
 const installModpack = useModpackInstaller()
 
-const { isValidating: loadingMembers, error: teamError, data } = useSWRV(computed(() => `/modrinth/team/${props.id}`),
+const {
+  isValidating: loadingMembers,
+  error: teamError,
+  data,
+} = useSWRV(
+  computed(() => `/modrinth/team/${props.id}`),
   () => clientModrinthV2.getProjectTeamMembers(props.id),
   inject(kSWRVConfig),
 )
@@ -181,10 +205,12 @@ const members = computed(() => {
 })
 
 async function getVersionDetail(version: StoreProjectVersion) {
-  const target = versions.value.find(v => v.id === version.id)
+  const target = versions.value.find((v) => v.id === version.id)
   if (!target) return { changelog: '', dependencies: [], version }
-  const projects = target.dependencies.map(v => v.project_id).filter(v => !!v)
-  const lookup = Object.fromEntries(target.dependencies.map(p => [p.project_id, p.dependency_type]))
+  const projects = target.dependencies.map((v) => v.project_id).filter((v) => !!v)
+  const lookup = Object.fromEntries(
+    target.dependencies.map((p) => [p.project_id, p.dependency_type]),
+  )
   const matched = await clientModrinthV2.getProjects(projects)
   const dependencies = matched.map((p) => ({
     title: p.title,
@@ -193,8 +219,14 @@ async function getVersionDetail(version: StoreProjectVersion) {
     href: `https://modrinth.com/${p.project_type}/${p.slug}`,
     dependencyType: lookup[p.id],
   }))
+
+  const versionWithDate = {
+    ...version,
+    date_published: target.date_published,
+  }
+
   return {
-    version,
+    version: versionWithDate,
     changelog: target.changelog ?? '',
     dependencies,
   }
@@ -202,6 +234,7 @@ async function getVersionDetail(version: StoreProjectVersion) {
 
 usePresence(computed(() => t('presence.modrinthProject', { name: project.value?.title || '' })))
 </script>
+
 <template>
   <StoreProjectBase
     :project="project"

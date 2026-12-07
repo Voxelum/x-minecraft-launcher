@@ -248,6 +248,7 @@ export interface StoreProjectVersion {
   version_type: string
   game_versions: string[]
   loaders: string[]
+  date_published?: string
 }
 
 export interface StoreProjectVersionDetail {
