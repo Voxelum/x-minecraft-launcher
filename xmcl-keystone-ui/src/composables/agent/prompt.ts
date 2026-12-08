@@ -1,4 +1,4 @@
-import type { AgentDocumentMetadata } from '@xmcl/runtime-api'
+import type { AgentDocumentMetadata, BuiltinAgentUpstreamProvider } from '@xmcl/runtime-api'
 import { formatAgentRuntime } from './context'
 
 export interface AgentPromptCapability {
@@ -31,8 +31,15 @@ export interface XmclBuiltInAgentContext {
   promptVersion: 1
   agentType: 'launcher' | 'css' | 'modpack-changelog' | 'shader-lang' | 'compaction'
   locale: string
+  provider?: BuiltinAgentUpstreamProvider
   documents?: readonly AgentDocumentMetadata[]
   sessionContext?: AgentPromptSessionContext
+}
+
+function isSystemLikeMessage(message: unknown) {
+  if (!message || typeof message !== 'object' || Array.isArray(message)) return false
+  const role = (message as Record<string, unknown>).role
+  return role === 'system' || role === 'developer'
 }
 
 export function createXmclBuiltInPayload(payload: unknown, context: XmclBuiltInAgentContext) {
@@ -43,16 +50,12 @@ export function createXmclBuiltInPayload(payload: unknown, context: XmclBuiltInA
   if (!Array.isArray(body.messages)) {
     throw new Error('Built-in agent payload must contain messages')
   }
-  const systemIndex = body.messages.findIndex(message =>
-    !!message && typeof message === 'object' && !Array.isArray(message) &&
-    (message as Record<string, unknown>).role === 'system')
+  const systemIndex = body.messages.findIndex(isSystemLikeMessage)
   if (systemIndex < 0) {
     throw new Error('Built-in agent payload is missing its generated system prompt')
   }
   const messages = body.messages.filter((_, index) => index !== systemIndex)
-  if (messages.some(message =>
-    !!message && typeof message === 'object' && !Array.isArray(message) &&
-    (message as Record<string, unknown>).role === 'system')) {
+  if (messages.some(isSystemLikeMessage)) {
     throw new Error('Built-in agent payload contains an unexpected system message')
   }
   return {

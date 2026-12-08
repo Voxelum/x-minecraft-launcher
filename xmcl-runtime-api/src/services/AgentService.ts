@@ -9,6 +9,8 @@ export const BUILTIN_AGENT_ENDPOINT = `${BUILTIN_AGENT_ORIGIN}/v1/chat/completio
 export const BUILTIN_AGENT_MODEL = 'xmcl-agent'
 /** Provider id used for the built-in XMCL provider. */
 export const BUILTIN_AGENT_PROVIDER_ID = 'xmcl'
+/** Upstream AI provider selectable on the built-in XMCL agent gateway. */
+export type BuiltinAgentUpstreamProvider = 'agnes' | 'deepseek' | 'cloudflare'
 /** Default-off flight enabling the built-in XMCL provider. */
 export const BUILTIN_AGENT_FLIGHT = 'builtinAgent'
 /** Flight controlling whether agent run telemetry is reported. */
@@ -309,6 +311,9 @@ export interface AgentRunTrace {
   failureCode: AgentRunFailureCode
   inputTokens: number
   outputTokens: number
+  cacheReadTokens?: number
+  upstreamProvider?: string
+  upstreamModel?: string
   durationMs: number
 }
 

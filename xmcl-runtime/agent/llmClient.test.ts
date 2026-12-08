@@ -115,6 +115,10 @@ describe('executeOneShotToolCall', () => {
     expect(model.api).toBe('openai-completions')
     expect(model.id).toBe(BUILTIN_AGENT_MODEL)
     expect(model.baseUrl).toBe(`${BUILTIN_AGENT_ORIGIN}/v1`)
+    expect(model.compat).toEqual({
+      supportsDeveloperRole: false,
+      supportsUsageInStreaming: true,
+    })
     expect(model.headers).toEqual({
       Authorization: 'DPoP secret-token',
       'x-xmcl-account-id': 'acc-42',
@@ -123,10 +127,59 @@ describe('executeOneShotToolCall', () => {
     expect(context.systemPrompt).toBe('You are a helpful assistant.')
     expect(context.tools).toHaveLength(1)
     expect(streamOptions.onPayload).toBeTypeOf('function')
-    expect(streamOptions.onPayload({ model: BUILTIN_AGENT_MODEL, messages: [] })).toEqual({
+    expect(streamOptions.onPayload({
       model: BUILTIN_AGENT_MODEL,
-      messages: [],
-      xmclAgent: builtInContext,
+      messages: [
+        { role: 'system', content: 'You are a helpful assistant.' },
+        { role: 'developer', content: 'dev prompt' },
+        { role: 'user', content: 'Generate a release changelog.' },
+      ],
+    })).toEqual({
+      model: BUILTIN_AGENT_MODEL,
+      messages: [{ role: 'user', content: 'Generate a release changelog.' }],
+      xmcl: builtInContext,
+    })
+  })
+
+  test('builtin mode supports custom builtinOrigin and providerOverride', async () => {
+    const streamSimple = vi.fn(() => ({
+      result: vi.fn().mockResolvedValue(createAssistantMessage()),
+    })) as unknown as ProviderStreams['streamSimple']
+    const resolveXmclAuth = vi.fn().mockResolvedValue({
+      accessToken: 'staging-token',
+      accountId: 'acc-99',
+      tokenType: 'DPoP' as const,
+      dpopProof: 'staging-proof',
+    })
+
+    const builtInContext = { promptVersion: 1, agentType: 'modpack-changelog', locale: 'en' }
+    await executeOneShotToolCall(createBaseOptions({ builtInContext }), {
+      resolveProvider: async () => ({ mode: 'builtin' }),
+      resolveXmclAuth,
+      resolveProviderApi: () => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams),
+      builtinOrigin: 'https://staging-api.xmcl.app',
+      providerOverride: 'deepseek',
+    })
+
+    expect(resolveXmclAuth).toHaveBeenCalledWith({
+      method: 'POST',
+      url: 'https://staging-api.xmcl.app/v1/chat/completions',
+    })
+    const [model, , streamOptions] = (streamSimple as any).mock.calls[0]
+    expect(model.baseUrl).toBe('https://staging-api.xmcl.app/v1')
+    expect(model.headers).toEqual({
+      Authorization: 'DPoP staging-token',
+      'x-xmcl-account-id': 'acc-99',
+      DPoP: 'staging-proof',
+      'x-xmcl-ai-provider': 'deepseek',
+    })
+    expect(streamOptions.onPayload({
+      model: BUILTIN_AGENT_MODEL,
+      messages: [{ role: 'system', content: 'sys' }, { role: 'user', content: 'hi' }],
+    })).toEqual({
+      model: BUILTIN_AGENT_MODEL,
+      messages: [{ role: 'user', content: 'hi' }],
+      xmcl: { ...builtInContext, provider: 'deepseek' },
     })
   })
 

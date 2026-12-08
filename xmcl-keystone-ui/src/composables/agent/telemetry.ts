@@ -18,6 +18,9 @@ export interface AgentRunTelemetryState {
   firstToolDurationMs: number
   toolCallCount: number
   toolFailureCount: number
+  upstreamProvider?: string
+  upstreamModel?: string
+  cacheReadTokens: number
 }
 
 export function createAgentRunTelemetryState(startedAt = Date.now()): AgentRunTelemetryState {
@@ -35,6 +38,7 @@ export function createAgentRunTelemetryState(startedAt = Date.now()): AgentRunTe
     firstToolDurationMs: -1,
     toolCallCount: 0,
     toolFailureCount: 0,
+    cacheReadTokens: 0,
   }
 }
 
@@ -55,9 +59,29 @@ export function recordAgentProviderRequest(state: AgentRunTelemetryState) {
   }
 }
 
-export function recordAgentProviderResponse(state: AgentRunTelemetryState, status: number) {
+function readHeaderIgnoreCase(
+  headers: Record<string, string> | undefined,
+  name: string,
+): string | undefined {
+  if (!headers) return undefined
+  const lower = name.toLowerCase()
+  for (const [key, value] of Object.entries(headers)) {
+    if (key.toLowerCase() === lower && value) return value
+  }
+  return undefined
+}
+
+export function recordAgentProviderResponse(
+  state: AgentRunTelemetryState,
+  status: number,
+  headers?: Record<string, string>,
+) {
   state.providerResponseCount += 1
   state.providerStatusClass = getAgentProviderStatusClass(status)
+  const upstreamProvider = readHeaderIgnoreCase(headers, 'x-xmcl-ai-provider')
+  const upstreamModel = readHeaderIgnoreCase(headers, 'x-xmcl-ai-model')
+  if (upstreamProvider) state.upstreamProvider = upstreamProvider
+  if (upstreamModel) state.upstreamModel = upstreamModel
   if (state.failureStage !== 'compaction') {
     state.failureStage = 'provider_response'
   }

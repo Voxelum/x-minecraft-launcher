@@ -1,7 +1,7 @@
 import { BUILTIN_AGENT_ENDPOINT } from '@xmcl/runtime-api'
 import { describe, expect, test, vi } from 'vitest'
 import type { Context } from '~/app'
-import { createAgentProtocolHandler } from './providerProtocol'
+import { createAgentProtocolHandler, resolveBuiltinAgentOrigin } from './providerProtocol'
 
 function context(url = BUILTIN_AGENT_ENDPOINT, headers: Record<string, any> = {}): Context {
   return {
@@ -214,6 +214,54 @@ describe('agent protocol', () => {
     expect(ctx.request.url.toString()).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse')
     expect(ctx.request.headers).toEqual({ 'x-goog-api-key': 'google-key' })
     expect(ctx.request.skipRemainingHandlers).toBe(true)
+  })
+
+  test('rewrites builtin requests to resolved staging origin, signs DPoP against it, and preserves x-xmcl-ai-provider', async () => {
+    const resolveXmclAuthorization = vi.fn(async () => ({
+      accessToken: 'staging-token',
+      accountId: 'account-id',
+      tokenType: 'DPoP' as const,
+      dpopProof: 'staging-dpop',
+    }))
+    const handler = createAgentProtocolHandler(
+      async () => ({ mode: 'builtin' }),
+      resolveXmclAuthorization,
+      async () => 'https://staging-ai.xmcl.app',
+    )
+    const ctx = context(BUILTIN_AGENT_ENDPOINT, {
+      authorization: 'Bearer renderer-value',
+      'x-xmcl-ai-provider': 'agnes',
+    })
+
+    await handler(ctx)
+
+    expect(resolveXmclAuthorization).toHaveBeenCalledWith({
+      method: 'POST',
+      url: new URL('https://staging-ai.xmcl.app/v1/chat/completions'),
+    })
+    expect(ctx.request.url.toString()).toBe('https://staging-ai.xmcl.app/v1/chat/completions')
+    expect(ctx.request.headers).toEqual({
+      authorization: 'DPoP staging-token',
+      DPoP: 'staging-dpop',
+      'x-xmcl-account-id': 'account-id',
+      'x-xmcl-ai-provider': 'agnes',
+    })
+  })
+
+  test('resolveBuiltinAgentOrigin follows env > xmclAiApiBaseUrl > xmclApiBaseUrl > default priority', () => {
+    expect(resolveBuiltinAgentOrigin(
+      { xmclAiApiBaseUrl: 'https://flight-ai.xmcl.app', xmclApiBaseUrl: 'https://flight-api.xmcl.app' },
+      { XMCL_AI_API_BASE_URL: 'http://127.0.0.1:8787/' },
+    )).toBe('http://127.0.0.1:8787')
+    expect(resolveBuiltinAgentOrigin(
+      { xmclAiApiBaseUrl: 'https://flight-ai.xmcl.app', xmclApiBaseUrl: 'https://flight-api.xmcl.app' },
+      {},
+    )).toBe('https://flight-ai.xmcl.app')
+    expect(resolveBuiltinAgentOrigin(
+      { xmclApiBaseUrl: 'https://flight-api.xmcl.app' },
+      {},
+    )).toBe('https://flight-api.xmcl.app')
+    expect(resolveBuiltinAgentOrigin({}, {})).toBe('https://ai.xmcl.app')
   })
 
   test('ignores unrelated requests', async () => {

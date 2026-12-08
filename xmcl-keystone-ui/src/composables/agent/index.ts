@@ -1,4 +1,10 @@
-import { AgentServiceKey, LaunchServiceKey, type AgentMessage, type AgentRunEvent } from '@xmcl/runtime-api'
+import {
+  AgentServiceKey,
+  LaunchServiceKey,
+  type AgentMessage,
+  type AgentRunEvent,
+  type BuiltinAgentUpstreamProvider,
+} from '@xmcl/runtime-api'
 import type { InjectionKey, Ref } from 'vue'
 import { onScopeDispose, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -23,6 +29,7 @@ export interface AgentSession {
   readonly messages: Ref<AgentMessage[]>
   readonly events: Ref<AgentRunEvent[]>
   readonly contextUsage: Readonly<Ref<AgentContextUsage>>
+  readonly providerOverride: Ref<BuiltinAgentUpstreamProvider | undefined>
   loadConversationForCurrentInstance(): Promise<void>
   replaceMessages(messages: AgentMessage[]): Promise<void>
   send(userInput: string): Promise<void>
@@ -145,6 +152,8 @@ export function installAgentDevLauncher(session: AgentSession, enabled: Ref<bool
     get runError() { return session.runError.value },
     get messages() { return session.messages.value },
     get events() { return session.events.value },
+    get provider() { return session.providerOverride.value },
+    setProvider: (provider?: BuiltinAgentUpstreamProvider) => { session.providerOverride.value = provider },
     setMessages: (messages: AgentMessage[]) => session.replaceMessages(messages),
   }
   // Only expose the debug surface while developer mode is on; the whole agent

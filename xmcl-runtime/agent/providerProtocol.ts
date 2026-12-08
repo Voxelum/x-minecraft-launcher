@@ -2,11 +2,45 @@ import {
   BUILTIN_AGENT_ORIGIN,
   isLocalAgentEndpoint,
   resolveAgentProviderRequestUrl,
+  resolveXmclApiEndpoints,
 } from '@xmcl/runtime-api'
 import type { Handler } from '~/app'
 import type { ResolvedAgentProvider } from './AgentService'
 
 const builtinOrigin = new URL(BUILTIN_AGENT_ORIGIN).origin
+
+function parseValidOrigin(value: unknown, allowHttp = false): string | undefined {
+  if (typeof value !== 'string' || !value.trim()) return undefined
+  try {
+    const url = new URL(value.trim())
+    const protocolOk = url.protocol === 'https:' || (allowHttp && url.protocol === 'http:')
+    if (
+      !protocolOk ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash ||
+      url.pathname.replace(/\/+$/, '') !== ''
+    ) {
+      return undefined
+    }
+    return url.origin
+  } catch {
+    return undefined
+  }
+}
+
+export function resolveBuiltinAgentOrigin(
+  flights?: Record<string, unknown>,
+  env: Record<string, string | undefined> = process.env,
+): string {
+  const fromEnv = parseValidOrigin(env.XMCL_AI_API_BASE_URL, true)
+  if (fromEnv) return fromEnv
+  const fromAiFlight = parseValidOrigin(flights?.xmclAiApiBaseUrl, false)
+  if (fromAiFlight) return fromAiFlight
+  const fromApiFlight = resolveXmclApiEndpoints(flights?.xmclApiBaseUrl).ai
+  return fromApiFlight || BUILTIN_AGENT_ORIGIN
+}
 
 export interface AgentXmclAuthorization {
   accessToken: string
@@ -39,6 +73,7 @@ export function createAgentProtocolHandler(
   resolveXmclAuthorization: (
     request?: AgentXmclAuthorizationRequest,
   ) => Promise<AgentXmclAuthorization | undefined>,
+  resolveBuiltinOrigin?: () => Promise<string> | string,
 ): Handler {
   return async ({ request, response }) => {
     if (request.url.origin !== builtinOrigin || !isAgentApiPathname(request.url.pathname))
@@ -93,7 +128,8 @@ export function createAgentProtocolHandler(
       return
     }
 
-    const targetUrl = new URL(`${request.url.pathname}${request.url.search}`, BUILTIN_AGENT_ORIGIN)
+    const resolvedOrigin = (await resolveBuiltinOrigin?.()) || BUILTIN_AGENT_ORIGIN
+    const targetUrl = new URL(`${request.url.pathname}${request.url.search}`, resolvedOrigin)
     const authorization = await resolveXmclAuthorization({
       method: request.method,
       url: targetUrl,

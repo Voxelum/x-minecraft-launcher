@@ -23,6 +23,7 @@ import {
   type AgentMessage,
   type AgentRunEvent,
   type AgentRunTrace,
+  type BuiltinAgentUpstreamProvider,
 } from '@xmcl/runtime-api'
 import { computed, onUnmounted, ref, shallowRef, type Ref } from 'vue'
 import { useService } from '../service'
@@ -88,6 +89,7 @@ export interface LocalAgentSession {
   readonly messages: Ref<AgentMessage[]>
   readonly events: Ref<AgentRunEvent[]>
   readonly contextUsage: Readonly<Ref<AgentContextUsage>>
+  readonly providerOverride: Ref<BuiltinAgentUpstreamProvider | undefined>
   load(scope?: string): Promise<void>
   replaceMessages(messages: AgentMessage[]): Promise<void>
   send(userInput: string, signal?: AbortSignal): Promise<void>
@@ -120,6 +122,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   const messages = shallowRef<AgentMessage[]>([])
   const events = shallowRef<AgentRunEvent[]>([])
   const contextUsage = ref<AgentContextUsage>({ usedTokens: 0, contextWindow: AGENT_MODEL_CONTEXT_WINDOW })
+  const providerOverride = ref<BuiltinAgentUpstreamProvider | undefined>(undefined)
   let currentScope = options.getScope()
   let activeAgent: Agent | undefined
   let currentRunId = ''
@@ -135,17 +138,31 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     const providerApi = resolveAgentProviderApi(api)
     const transportModel = createAgentModel(resolveAgentTransportBaseUrl(api), model.id, api)
     if (activeRunTelemetry) recordAgentProviderRequest(activeRunTelemetry)
+    const override = settings.mode.value === 'builtin' ? providerOverride.value : undefined
     return providerApi.streamSimple(transportModel, context, {
       ...streamOptions,
       apiKey: 'runtime-managed',
+      headers: override
+        ? { ...streamOptions?.headers, 'x-xmcl-ai-provider': override }
+        : streamOptions?.headers,
       onPayload: settings.mode.value === 'builtin'
         ? payload => {
             if (!activeBuiltInContext) throw new Error('Built-in agent request context is unavailable')
-            return createXmclBuiltInPayload(payload, activeBuiltInContext)
+            const builtInContext = override
+              ? { ...activeBuiltInContext, provider: override }
+              : activeBuiltInContext
+            return createXmclBuiltInPayload(payload, builtInContext)
           }
         : streamOptions?.onPayload,
       onResponse: async (response, responseModel) => {
-        if (activeRunTelemetry) recordAgentProviderResponse(activeRunTelemetry, response.status)
+        if (activeRunTelemetry) {
+          recordAgentProviderResponse(activeRunTelemetry, response.status, response.headers)
+          agentDebug('provider-response', {
+            status: response.status,
+            provider: activeRunTelemetry.upstreamProvider,
+            model: activeRunTelemetry.upstreamModel,
+          })
+        }
         await streamOptions?.onResponse?.(response, responseModel)
       },
     })
@@ -333,6 +350,9 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         failureCode: failed ? classifyAgentRunFailure(error, telemetry.failureStage) : 'none',
         inputTokens,
         outputTokens,
+        cacheReadTokens: telemetry.cacheReadTokens || undefined,
+        upstreamProvider: telemetry.upstreamProvider,
+        upstreamModel: telemetry.upstreamModel,
         durationMs: Date.now() - startedAt,
       })
     }
@@ -470,6 +490,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         turnCount += 1
         inputTokens += event.message.usage.input
         outputTokens += event.message.usage.output
+        telemetry.cacheReadTokens += event.message.usage.cacheRead || 0
         contextUsage.value = {
           usedTokens: getAgentContextTokens(event.message.usage),
           contextWindow: providerModel.contextWindow,
@@ -582,6 +603,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     messages,
     events,
     contextUsage,
+    providerOverride,
     load,
     replaceMessages,
     send,

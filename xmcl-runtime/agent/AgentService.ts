@@ -33,6 +33,7 @@ import { AgentDocumentStore, kAgentDocumentDirectory } from './documents'
 import { invokeTool, listTools } from './dynamicTools'
 import { AgentHistoryStore } from './history'
 import { executeOneShotToolCall } from './llmClient'
+import { resolveBuiltinAgentOrigin } from './providerProtocol'
 import { AgentRendererBridge } from './rendererBridge'
 
 export { SECRET_SERVICE as AGENT_SECRET_SERVICE } from './apiKey'
@@ -206,12 +207,15 @@ export class AgentService extends AbstractService implements IAgentService {
     const controller = new AbortController()
     this.oneShotAbortControllers.set(runId, controller)
     try {
+      const flights = await this.app.registry.get(kFlights).catch(() => undefined)
+      const builtinOrigin = resolveBuiltinAgentOrigin(flights as Record<string, unknown> | undefined)
       return await executeOneShotToolCall<TArgs>(options, {
         resolveProvider: () => this[kResolvedAgentProvider](),
         resolveXmclAuth: async (request) => {
           const service = await this.app.registry.getOrCreate(XmclAccountService)
           return service[kXmclSessionAuthorization](request)
         },
+        builtinOrigin,
         signal: controller.signal,
       })
     } finally {

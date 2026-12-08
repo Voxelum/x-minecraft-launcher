@@ -29,17 +29,24 @@ describe('Agent run telemetry', () => {
     expect(Object.keys(state.tools).join()).not.toContain('secret')
   })
 
-  test('tracks provider and first-use latency without recording response content', () => {
+  test('tracks provider, upstream headers, cacheReadTokens, and first-use latency without recording response content', () => {
     const state = createAgentRunTelemetryState(1_000)
     recordAgentProviderRequest(state)
-    recordAgentProviderResponse(state, 200)
+    recordAgentProviderResponse(state, 200, {
+      'X-XMCL-AI-Provider': 'deepseek',
+      'x-xmcl-ai-model': 'deepseek-v4-flash',
+    })
     recordAgentResponseEvent(state, 1_125)
     recordAgentResponseEvent(state, 1_200)
+    state.cacheReadTokens += 512
 
     expect(state.providerRequestCount).toBe(1)
     expect(state.providerResponseCount).toBe(1)
     expect(state.providerStatusClass).toBe('2xx')
     expect(state.firstResponseDurationMs).toBe(125)
+    expect(state.upstreamProvider).toBe('deepseek')
+    expect(state.upstreamModel).toBe('deepseek-v4-flash')
+    expect(state.cacheReadTokens).toBe(512)
   })
 
   test.each([

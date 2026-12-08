@@ -2,6 +2,7 @@ import {
   AGENT_MODEL_CONTEXT_WINDOW,
   AGENT_MODEL_MAX_TOKENS,
   BUILTIN_AGENT_ORIGIN,
+  BUILTIN_AGENT_PROVIDER_ID,
   DEFAULT_AGENT_API,
   normalizeAgentBaseUrl,
   resolveAgentProviderId,
@@ -122,7 +123,13 @@ export function toPiMessage(
     const text = typeof message.content === 'string'
       ? message.content
       : (message.content ?? []).filter(part => part.type === 'text').map(part => part.text ?? '').join('')
-    if (message.reasoningContent) content.push({ type: 'thinking', thinking: message.reasoningContent })
+    if (message.reasoningContent) {
+      content.push({
+        type: 'thinking',
+        thinking: message.reasoningContent,
+        thinkingSignature: 'reasoning_content',
+      })
+    }
     if (text) content.push({ type: 'text', text })
     for (const call of message.toolCalls ?? []) {
       content.push({ type: 'toolCall', id: call.id, name: call.name, arguments: call.arguments })
@@ -175,16 +182,29 @@ export function createAgentModel(
   modelId: string,
   api: AgentProviderApi = DEFAULT_AGENT_API,
 ): Model<AgentProviderApi> {
-  return {
+  const provider = resolveAgentProviderId(endpoint)
+  const base = {
     id: modelId,
     name: modelId,
     api,
-    provider: resolveAgentProviderId(endpoint),
+    provider,
     baseUrl: normalizeAgentBaseUrl(endpoint),
     reasoning: true,
-    input: ['text', 'image'],
+    input: ['text', 'image'] as ('text' | 'image')[],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: AGENT_MODEL_CONTEXT_WINDOW,
     maxTokens: AGENT_MODEL_MAX_TOKENS,
   }
+  if (api === 'openai-completions' && provider === BUILTIN_AGENT_PROVIDER_ID) {
+    return {
+      ...base,
+      api: 'openai-completions',
+      compat: {
+        supportsDeveloperRole: false,
+        supportsUsageInStreaming: true,
+        requiresThinkingAsText: false,
+      },
+    }
+  }
+  return base
 }

@@ -11,6 +11,7 @@ import {
   resolveAgentProviderId,
   type AgentOneShotToolCallOptions,
   type AgentProviderApi,
+  type BuiltinAgentUpstreamProvider,
 } from '@xmcl/runtime-api'
 import type { Context, Model, ProviderStreams, Tool } from '@earendil-works/pi-ai'
 import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
@@ -77,7 +78,15 @@ export interface ExecuteOneShotToolCallDeps {
   resolveProvider: () => Promise<ResolvedAgentProvider>
   resolveXmclAuth?: (request: AgentXmclAuthorizationRequest) => Promise<AgentXmclAuthorization | undefined>
   resolveProviderApi?: (api: AgentProviderApi) => ProviderStreams
+  builtinOrigin?: string
+  providerOverride?: BuiltinAgentUpstreamProvider
   signal?: AbortSignal
+}
+
+function isSystemLikeMessage(message: unknown) {
+  if (!message || typeof message !== 'object' || Array.isArray(message)) return false
+  const role = (message as Record<string, unknown>).role
+  return role === 'system' || role === 'developer'
 }
 
 function createAbortError(): Error {
@@ -106,9 +115,11 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
   let onPayload: ((payload: unknown) => unknown) | undefined
 
   if (provider.mode === 'builtin') {
+    const resolvedOrigin = (deps.builtinOrigin || BUILTIN_AGENT_ORIGIN).replace(/\/+$/, '')
+    const targetEndpoint = `${resolvedOrigin}/v1/chat/completions`
     const authorization = await deps.resolveXmclAuth?.({
       method: 'POST',
-      url: BUILTIN_AGENT_ENDPOINT,
+      url: targetEndpoint,
     })
     signal?.throwIfAborted()
     if (!authorization) {
@@ -123,6 +134,9 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
     if (authorization.dpopProof) {
       headers.DPoP = authorization.dpopProof
     }
+    if (deps.providerOverride) {
+      headers['x-xmcl-ai-provider'] = deps.providerOverride
+    }
 
     api = 'openai-completions'
     model = {
@@ -130,8 +144,12 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
       name: BUILTIN_AGENT_MODEL,
       api,
       provider: resolveAgentProviderId(BUILTIN_AGENT_ENDPOINT),
-      baseUrl: `${BUILTIN_AGENT_ORIGIN}/v1`,
+      baseUrl: `${resolvedOrigin}/v1`,
       headers,
+      compat: {
+        supportsDeveloperRole: false,
+        supportsUsageInStreaming: true,
+      },
       reasoning: true,
       input: ['text', 'image'],
       cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
@@ -139,10 +157,16 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
       maxTokens: AGENT_MODEL_MAX_TOKENS,
     }
     if (options.builtInContext) {
-      const builtInContext = options.builtInContext
+      const builtInContext = deps.providerOverride
+        ? { ...options.builtInContext, provider: deps.providerOverride }
+        : options.builtInContext
       onPayload = (payload) => {
         if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
-          return { ...(payload as Record<string, unknown>), xmclAgent: builtInContext }
+          const body = payload as Record<string, unknown>
+          const messages = Array.isArray(body.messages)
+            ? body.messages.filter(message => !isSystemLikeMessage(message))
+            : body.messages
+          return { ...body, messages, xmcl: builtInContext }
         }
         return payload
       }
