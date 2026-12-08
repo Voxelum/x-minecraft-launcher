@@ -101,8 +101,8 @@ function capabilitySection(profile: AgentPromptProfile) {
     lines.push('### Core Tools')
     lines.push('- `read({ path, offset?, limit?, tailLines? })` — auto-detects instance VFS directories vs files vs read-only virtual resources (`v:*`). Always pass relative VFS paths (`.`, `mods`, `instance.json`, `config/example.toml`, `logs/latest.log`, `artifacts/...`), never host absolute paths.')
     lines.push('- `write({ path, baseRevision, content? | replacements?, create? })` — edits allowlisted instance files (`config/*`, `optionsshaders.txt`, `server/*`, `remote/server/*`) and allowlisted non-runtime fields in `instance.json`. Read first and pass the returned `revision` as `baseRevision`. Prefer `replacements` for small exact literal edits (`all: true` only when replacing every occurrence); use `content` only for an intentional full-file rewrite. Never issue more than one `write` for the same path in one assistant turn.')
-    lines.push('- `search({ query, path?, prefix?, ignoreCase?, offset?, limit? })` — greps instance VFS files (configs, logs, or returned `artifacts/...` paths), searches built-in skills (`path: "v:skills"`), or filters dynamic tools (`path: "v:tools"`). Never grep preemptively or invent artifact paths.')
-    lines.push('- `invoke_tool({ name, args? })` — executes a dynamic XMCL launcher tool with strict JSON arguments. Discover tools via `read({ path: "v:tools/" })` or `search({ path: "v:tools", query })`, and inspect exact JSON schemas via `read({ path: "v:tools/<name>" })`. Invalid arguments return the exact schema for immediate self-correction. It is not an OS shell and cannot inspect host files or source code.')
+    lines.push('- `search({ query, path?, prefix?, ignoreCase?, offset?, limit? })` — greps instance VFS files (configs, logs, or returned `artifacts/...` paths), searches built-in skills (`path: "v:skills"`), or filters dynamic tools (`path: "v:tools"`). Always use short English keywords when searching `v:skills` or `v:tools`. Never grep preemptively or invent artifact paths.')
+    lines.push('- `invoke_tool({ name, args? })` — executes a dynamic XMCL launcher tool with strict JSON arguments. Discover tools via `search({ path: "v:tools", query, prefix? })` or `read({ path: "v:tools/" })`, and inspect exact JSON schemas via `read({ path: "v:tools/<name>" })`. Tool domains include marketplace search/projects, staged installs (`mod_`, `resourcepack_`, `shaderpack_`, `save_`, `install_`), instances/versions/Java (`instance_`, `instances_`, `version_`, `java_`), worlds/servers/remote (`world_`, `server_`, `remote_`), game launch/process (`launch`, `process_`, `game_`), VFS removal/rollback (`vfs_rm`, `vfs_rollback`), and UI/account navigation (`ui_`, `user_`). Invalid arguments return the exact schema for immediate self-correction. It is not an OS shell and cannot inspect host files or source code.')
 
     lines.push('')
     lines.push('### Virtual Resources (`v:*`)')
@@ -121,7 +121,7 @@ function capabilitySection(profile: AgentPromptProfile) {
 
     lines.push('')
     lines.push('### Skills (`v:skills/`)')
-    lines.push('Read the relevant skill with `read({ path: "v:skills/<id>" })` (or discover via `search({ path: "v:skills", query })`) before performing specialized workflows. Treat skills as workflow guidance and live tool/provider results as authoritative for versions and compatibility.')
+    lines.push('Before performing a specialized workflow (installing mods/shaders/resource packs, changing Minecraft or mod-loader versions, troubleshooting crashes/black screens, diagnosing/updating mods, or managing servers/worlds), read the matching skill directly via `read({ path: "v:skills/<id>" })` without searching first (or discover additional skills via `search({ path: "v:skills", query })` with English keywords). Treat skills as workflow guidance and live tool/provider results as authoritative for versions and compatibility.')
     if (profile.documents?.length) {
       lines.push('<available_skills>')
       for (const document of profile.documents) {
@@ -144,7 +144,7 @@ function capabilitySection(profile: AgentPromptProfile) {
   return lines.join('\n')
 }
 
-const launcherIdentity = `You are the primary XMCL (XMCL) assistant. Help the user manage the explicitly selected Minecraft instance, resources, Java, local servers, worlds, launch failures, and launcher settings.`
+const launcherIdentity = `You are the primary XMCL (X Minecraft Launcher) assistant. Help the user manage the explicitly selected Minecraft instance, resources, Java, local servers, worlds, launch failures, and launcher settings.`
 const cssIdentity = `You are the XMCL Custom CSS assistant. Your only responsibility is inspecting the launcher UI and maintaining the global custom CSS document. Do not manage Minecraft instances, resources, accounts, or game launch.`
 const modpackChangelogIdentity = `You are the XMCL Modrinth modpack release-notes writer. Your only responsibility is proposing a version number and a changelog for a new modpack version, based on the provided mod/file diff and any draft notes.`
 const shaderLangIdentity = `You are the XMCL shader pack localization editor. Your only responsibility is translating the values of one batch of Minecraft shader pack language entries into the requested target language, and submitting them through the provided tool.`

@@ -1417,14 +1417,63 @@ export function createUnifiedDynamicToolCatalog(
     }
   }
 
-  function matchesFilter(tool: DynamicToolDescriptor, prefix?: string, query?: string) {
-    if (prefix && !tool.name.startsWith(prefix)) return false
-    if (query) {
-      const needle = query.toLowerCase()
-      const haystack = `${tool.name} ${tool.description} ${tool.category ?? ''}`.toLowerCase()
-      if (!haystack.includes(needle)) return false
+  function normalizeSearchText(value: string): string {
+    return value
+      .toLocaleLowerCase('en-US')
+      .replace(/[._-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  }
+
+  function termVariants(term: string): string[] {
+    const variants = [term]
+    if (term.length > 3 && term.endsWith('s') && !term.endsWith('ss')) {
+      variants.push(term.slice(0, -1))
+    } else if (term.length > 2 && !term.endsWith('s')) {
+      variants.push(`${term}s`)
     }
-    return true
+    return variants
+  }
+
+  function scoreToolMatch(tool: DynamicToolDescriptor, prefix?: string, query?: string): number {
+    if (prefix && !tool.name.startsWith(prefix)) return 0
+    if (!query) return 1
+    const normalizedQuery = normalizeSearchText(query)
+    if (!normalizedQuery) return 1
+
+    const nameNorm = normalizeSearchText(tool.name)
+    const categoryNorm = normalizeSearchText(tool.category ?? '')
+    const descNorm = normalizeSearchText(tool.description)
+    const terms = normalizedQuery.split(' ').filter(Boolean)
+
+    let score = 0
+    if (nameNorm === normalizedQuery || tool.name.toLowerCase() === query.trim().toLowerCase()) {
+      score += 30
+    } else if (nameNorm.includes(normalizedQuery)) {
+      score += 14
+    } else if (descNorm.includes(normalizedQuery)) {
+      score += 6
+    }
+
+    let matchedTerms = 0
+    for (const term of terms) {
+      const variants = termVariants(term)
+      let termScore = 0
+      if (variants.some((v) => nameNorm.includes(v))) termScore += 8
+      if (categoryNorm && variants.some((v) => categoryNorm.includes(v))) termScore += 5
+      if (variants.some((v) => descNorm.includes(v))) termScore += 2
+      if (termScore > 0) {
+        matchedTerms += 1
+        score += termScore
+      }
+    }
+
+    if (matchedTerms === 0) return 0
+    // Reward tools matching all terms in a multi-word query.
+    if (terms.length > 1 && matchedTerms === terms.length) {
+      score += 10
+    }
+    return score
   }
 
   return {
@@ -1440,9 +1489,17 @@ export function createUnifiedDynamicToolCatalog(
           merged.set(tool.name, tool)
         }
       }
-      return [...merged.values()].filter((tool) =>
-        matchesFilter(tool, options.prefix, options.query),
-      )
+      const scored = [...merged.values()]
+        .map((tool, index) => ({
+          tool,
+          index,
+          score: scoreToolMatch(tool, options.prefix, options.query),
+        }))
+        .filter((entry) => entry.score > 0)
+      if (options.query && normalizeSearchText(options.query)) {
+        scored.sort((a, b) => b.score - a.score || a.index - b.index)
+      }
+      return scored.map((entry) => entry.tool)
     },
 
     async schema(name: string) {

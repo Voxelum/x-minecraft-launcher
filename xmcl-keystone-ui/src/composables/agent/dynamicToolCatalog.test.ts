@@ -415,6 +415,29 @@ describe('dynamicToolCatalog', () => {
     })
   })
 
+  test('tokenized multi-word and plural-tolerant search ranks relevant tools first', async () => {
+    const ops = createMockOps()
+    const staged = createMockStagedInstall()
+    const catalog = createUnifiedDynamicToolCatalog(
+      createLauncherDynamicTools(ops, staged),
+    )
+
+    // Multi-word query that previously returned empty with literal substring match
+    const installMod = await catalog.list({ query: 'install mod' })
+    expect(installMod.length).toBeGreaterThan(0)
+    expect(installMod[0].name).toBe('mod_install')
+
+    // Plural query matching singular tool names
+    const shaderPacks = await catalog.list({ query: 'install shaderpacks' })
+    expect(shaderPacks.length).toBeGreaterThan(0)
+    expect(shaderPacks[0].name).toBe('shaderpack_install')
+
+    // Multi-word marketplace query
+    const modrinthSearch = await catalog.list({ query: 'modrinth search' })
+    expect(modrinthSearch.length).toBeGreaterThan(0)
+    expect(modrinthSearch[0].name).toBe('modrinth_search')
+  })
+
   test('withModrinthSearchInstallRef attaches installRef when latest_version is present', () => {
     expect(
       withModrinthSearchInstallRef({ project_id: 'AANobbMI', latest_version: 'v123' }),

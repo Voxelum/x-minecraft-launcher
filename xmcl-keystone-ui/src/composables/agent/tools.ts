@@ -2328,7 +2328,10 @@ export function useAgentToolFactory() {
         const rawPath = typeof args?.path === 'string' ? args.path.replace(/\/+$/, '') : undefined
         const query = String(args?.query ?? '')
         if (rawPath === 'v:skills') {
-          const limit = typeof args?.limit === 'number' ? Math.min(args.limit, 50) : 10
+          const limit =
+            typeof args?.limit === 'number'
+              ? Math.max(1, Math.min(25, Math.floor(args.limit)))
+              : 10
           const results = await agentService.searchDocuments({ query, limit })
           return textResult({
             path: 'v:skills',
@@ -2340,14 +2343,20 @@ export function useAgentToolFactory() {
           })
         }
         if (rawPath === 'v:tools') {
-          const tools = await catalog.list({
+          const allTools = await catalog.list({
             prefix: typeof args?.prefix === 'string' ? args.prefix : undefined,
             query,
             includeSchema: false,
           })
+          const limit =
+            typeof args?.limit === 'number'
+              ? Math.max(1, Math.min(200, Math.floor(args.limit)))
+              : 30
+          const tools = allTools.slice(0, limit)
           return textResult({
             path: 'v:tools',
             query,
+            total: allTools.length,
             tools: tools.map((tool) => ({
               name: tool.name,
               description: tool.description,
