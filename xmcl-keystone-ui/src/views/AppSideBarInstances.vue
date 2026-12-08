@@ -1,6 +1,6 @@
 <template>
   <div class="sidebar-instances">
-    <template>
+    <template v-if="isValidating && filteredGroups.length === 0">
       <v-skeleton-loader
         v-for="i in 5"
         :key="i"
@@ -9,16 +9,16 @@
       />
     </template>
     <template
-      v-for="(i, index) of filteredGroups"
-      :key="typeof i === 'string' ? i + index : i.id + index"
+      v-for="i of filteredGroups"
+      :key="typeof i === 'string' ? i : i.id"
     >
       <AppSideBarInstanceItem
         v-if="typeof i === 'string'"
         :path="i"
-        :pinned="isPinned(i)"
+        :pinned="isInstancePinned(i)"
         @arrange="move($event.targetPath, i, $event.previous)"
         @group="group($event, i)"
-        @toggle-pin="togglePin(i)"
+        @toggle-pin="togglePinInstance(i)"
       />
       <AppSideBarGroupItem
         v-else-if="typeof i === 'object'"
@@ -31,20 +31,10 @@
     </template>
 
     <AppSideBarItem
-      id="auto-group-button"
-      data-testid="auto-group-instances"
-      v-shared-tooltip.right="() => t('instanceAutoGroup.title')"
-      :aria-label="t('instanceAutoGroup.title')"
-      icon="sort"
-      clickable
-      class="auto-group-button"
-      @click="showAutoGroup()"
-    />
-
-    <AppSideBarItem
+      v-if="showAddInstanceButton"
       id="create-instance-button"
       data-testid="create-instance"
-      v-shared-tooltip.right="() => t('instances.add')"
+      v-shared-tooltip="() => ({ text: t('instances.add'), direction: position === 'right' ? 'left' : 'right' })"
       :aria-label="t('instances.add')"
       icon="add"
       clickable
@@ -66,45 +56,25 @@ import AppSideBarInstanceItem from './AppSideBarInstanceItem.vue'
 import AppSideBarItem from './AppSideBarItem.vue'
 
 const { t } = useI18n()
-
 const { isValidating, selectedInstance } = injection(kInstances)
-
 const { show: showAddInstance } = useDialog(AddInstanceDialogKey)
-const { show: showAutoGroup } = useDialog('auto-group-instances')
-
 const { groups, move, group, edit } = useInstanceGroup()
-const { showOnlyPinned, pinnedInstances } = useInjectSidebarSettings()
+const {
+  position,
+  showOnlyPinned,
+  showAddInstanceButton,
+  isInstancePinned,
+  togglePinInstance,
+} = useInjectSidebarSettings()
 
-// Check if instance is pinned
-const isPinned = (path: string) => pinnedInstances.value.includes(path)
-
-// Toggle pin state for an instance
-const togglePin = (path: string) => {
-  const idx = pinnedInstances.value.indexOf(path)
-  if (idx >= 0) {
-    pinnedInstances.value.splice(idx, 1)
-  } else {
-    pinnedInstances.value.push(path)
-  }
-}
-
-// Filter groups based on showOnlyPinned setting
 const filteredGroups = computed(() => {
-  let items = groups.value
-
-  // Apply pinned filter
-  if (showOnlyPinned.value) {
-    items = items.filter(item => {
-      if (typeof item === 'string') {
-        return isPinned(item) || selectedInstance.value === item
-      } else {
-        // For groups, check if any instance in the group is pinned
-        return item.instances.some(inst => isPinned(inst) || selectedInstance.value === inst)
-      }
-    })
-  }
-
-  return items
+  if (!showOnlyPinned.value) return groups.value
+  const current = selectedInstance.value
+  return groups.value.filter(item =>
+    typeof item === 'string'
+      ? isInstancePinned(item) || current === item
+      : item.instances.some(inst => isInstancePinned(inst) || current === inst),
+  )
 })
 
 const defaultColor = useInstanceGroupDefaultColor()
@@ -129,7 +99,6 @@ const defaultColor = useInstanceGroupDefaultColor()
 </style>
 
 <style>
-
 .sidebar-instances__skeleton .v-skeleton-loader__avatar {
   margin: 0 auto !important;
 }

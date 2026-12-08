@@ -1,163 +1,6 @@
 <template>
   <div>
-    <SettingCard class="mb-4" :title="t('setting.sidebarStyle')" icon="dashboard">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <div class="md:col-span-5 flex justify-center items-center">
-          <!-- Live Preview -->
-          <div class="sidebar-preview-container elevation-1 rounded-lg">
-            <div class="sidebar-preview-wrapper">
-              <div
-                :class="[
-                  'sidebar-preview',
-                  `position-${sidebarPosition}`,
-                  `style-${sidebarStyle}`,
-                  `align-${sidebarAlign}`,
-                ]"
-                :style="{ transform: `scale(${sidebarScale / 100})` }"
-              >
-                <div class="sidebar-preview-main">
-                  <div v-if="sidebarStyle === 'classic'" class="sidebar-preview-classic">
-                    <div class="preview-sidebar-item"></div>
-                    <div class="preview-sidebar-item"></div>
-                    <div class="preview-sidebar-item"></div>
-                  </div>
-                  <div v-else class="sidebar-preview-notch">
-                    <div class="sidebar-preview-notch-item"></div>
-                    <div class="sidebar-preview-notch-item"></div>
-                    <div class="sidebar-preview-notch-item"></div>
-                  </div>
-                  <div class="sidebar-preview-content">
-                    <div class="sidebar-preview-content-header"></div>
-                    <div class="sidebar-preview-content-body"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="text-caption text-center mt-2 grey--text">
-              {{ t('setting.livePreview') }}
-            </div>
-          </div>
-        </div>
-        <div class="md:col-span-7">
-          <v-list class="transparent-list">
-            <!-- Style -->
-            <SettingItem
-              :title="t('setting.sidebarStyle')"
-              :description="t('setting.sidebarStyleHint')"
-            >
-              <template #action>
-                <v-btn-toggle
-                  v-roving-tabindex
-                  v-model="sidebarStyleIndex"
-                  mandatory
-                  density="compact"
-                  color="primary"
-                  :aria-label="t('setting.sidebarStyle')"
-                >
-                  <v-btn size="small">
-                    <v-icon start size="small">view_sidebar</v-icon>
-                    {{ t('setting.sidebarClassic') }}
-                  </v-btn>
-                  <v-btn size="small">
-                    <v-icon start size="small">dashboard</v-icon>
-                    {{ t('setting.sidebarNotch') }}
-                  </v-btn>
-                </v-btn-toggle>
-              </template>
-            </SettingItem>
-            <v-divider class="my-2" />
-
-            <!-- Position -->
-            <SettingItem :title="t('setting.sidebarPosition')">
-              <template #action>
-                <v-btn-toggle
-                  v-roving-tabindex
-                  v-model="sidebarPositionIndex"
-                  mandatory
-                  density="compact"
-                  color="primary"
-                  :aria-label="t('setting.sidebarPosition')"
-                >
-                  <v-btn size="small">
-                    <v-icon size="small">arrow_back</v-icon>
-                  </v-btn>
-                  <v-btn size="small">
-                    <v-icon size="small">arrow_forward</v-icon>
-                  </v-btn>
-                  <v-btn v-if="sidebarStyle === 'notch'" size="small">
-                    <v-icon size="small">arrow_upward</v-icon>
-                  </v-btn>
-                  <v-btn v-if="sidebarStyle === 'notch'" size="small">
-                    <v-icon size="small">arrow_downward</v-icon>
-                  </v-btn>
-                </v-btn-toggle>
-              </template>
-            </SettingItem>
-
-            <!-- Notch Specific -->
-            <template v-if="sidebarStyle === 'notch'">
-              <v-divider class="my-2" />
-              <SettingItem :title="t('setting.sidebarAlign')">
-                <template #action>
-                  <v-btn-toggle
-                    v-roving-tabindex
-                    v-model="sidebarAlignIndex"
-                    mandatory
-                    dense
-                    color="primary"
-                    rounded="pill"
-                    :aria-label="t('setting.sidebarAlign')"
-                  >
-                    <v-btn size="small"><v-icon size="small">format_align_left</v-icon></v-btn>
-                    <v-btn size="small"><v-icon size="small">format_align_center</v-icon></v-btn>
-                    <v-btn size="small"><v-icon size="small">format_align_right</v-icon></v-btn>
-                  </v-btn-toggle>
-                </template>
-              </SettingItem>
-
-              <v-divider class="my-2" />
-              <SettingItem
-                :title="t('setting.sidebarAutoHide')"
-                :description="t('setting.sidebarAutoHideHint')"
-              >
-                <template #action>
-                  <v-switch v-model="sidebarAutoHide" color="primary" hide-details dense />
-                </template>
-              </SettingItem>
-
-              <v-divider class="my-2" />
-              <SettingItem :title="`${t('setting.sidebarScale')} (${sidebarScale}%)`">
-                <template #action>
-                  <div class="w-32">
-                    <v-slider
-                      v-model="sidebarScale"
-                      :min="50"
-                      :max="150"
-                      :step="5"
-                      hide-details
-                      thumb-label
-                      color="primary"
-                      dense
-                    ></v-slider>
-                  </div>
-                </template>
-              </SettingItem>
-            </template>
-
-            <v-divider class="my-2" />
-            <!-- Show Only Pinned Instances -->
-            <SettingItem
-              :title="t('setting.sidebarShowOnlyPinned')"
-              :description="t('setting.sidebarShowOnlyPinnedHint')"
-            >
-              <template #action>
-                <v-switch v-model="sidebarShowOnlyPinned" color="primary" hide-details dense />
-              </template>
-            </SettingItem>
-          </v-list>
-        </div>
-      </div>
-    </SettingCard>
+    <SettingSidebarCard />
     <SettingCard class="mb-4" :title="t('setting.themeSettings')" icon="style">
       <AppearanceItems :theme="currentTheme" @save="onSave" />
 
@@ -260,17 +103,16 @@
 
 <script setup lang="ts">
 import SettingCard from '@/components/SettingCard.vue'
+import SettingSidebarCard from '@/components/SettingSidebarCard.vue'
 import AppearanceItems from '@/components/AppearanceItems.vue'
-import { vRovingTabindex } from '@/directives/rovingTabindex'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 import { useLocalStorage } from '@vueuse/core'
 import { kEnvironment } from '@/composables/environment'
 import { kSettingsState } from '@/composables/setting'
-import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
 import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
-import { Ref, computed, watch, ref } from 'vue'
+import { Ref, computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -325,70 +167,14 @@ async function onDeleteTheme(name: string) {
   await deleteFromStore(name)
 }
 
-// --- UI Customization State ---
-const sidebarSettings = useInjectSidebarSettings()
-const sidebarPosition = sidebarSettings.position
-const sidebarStyle = sidebarSettings.style
-const sidebarAlign = sidebarSettings.align
-const sidebarScale = sidebarSettings.scale
-const sidebarAutoHide = sidebarSettings.autoHide
-const sidebarShowOnlyPinned = sidebarSettings.showOnlyPinned
 const myStuffStyle = useLocalStorage('myStuffStyle', 'new', { writeDefaults: false }) as Ref<'old' | 'new'>
 
-// --- Computed Properties for UI Controls ---
-
-// Sidebar Position Selector
-const sidebarPositionIndex = computed({
-  get: () => {
-    const positions = ['left', 'right', 'top', 'bottom']
-    return positions.indexOf(sidebarPosition.value)
-  },
-  set: (v: number) => {
-    const positions: Array<'left' | 'right' | 'top' | 'bottom'> = ['left', 'right', 'top', 'bottom']
-    sidebarPosition.value = positions[v] || 'left'
-  },
-})
-
-// Sidebar Style Selector
-const sidebarStyles = ['classic', 'notch'] as const
-const sidebarStyleIndex = computed({
-  get: () => sidebarStyles.indexOf(sidebarStyle.value),
-  set: (v) => {
-    sidebarStyle.value = sidebarStyles[v]
-  },
-})
-
-// My Stuff Style Selector
 const myStuffStyles = ['old', 'new'] as const
 const myStuffStyleIndex = computed({
   get: () => myStuffStyles.indexOf(myStuffStyle.value as any),
   set: (v) => {
     myStuffStyle.value = myStuffStyles[v] as 'old' | 'new'
   },
-})
-
-// Sidebar Alignment Selector
-const sidebarAlignments = ['start', 'center', 'end'] as const
-const sidebarAlignIndex = computed({
-  get: () => {
-    const aligns = ['start', 'center', 'end']
-    return aligns.indexOf(sidebarAlign.value)
-  },
-  set: (v: number) => {
-    const aligns: Array<'start' | 'center' | 'end'> = ['start', 'center', 'end']
-    sidebarAlign.value = aligns[v] || 'center'
-  },
-})
-
-// --- Watchers ---
-// Auto-reset position to Left when switching to Classic from Top/Bottom
-watch(sidebarStyle, (newStyle) => {
-  if (
-    newStyle === 'classic' &&
-    (sidebarPosition.value === 'top' || sidebarPosition.value === 'bottom')
-  ) {
-    sidebarPosition.value = 'left'
-  }
 })
 </script>
 

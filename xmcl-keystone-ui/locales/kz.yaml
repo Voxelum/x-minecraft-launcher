@@ -2063,6 +2063,77 @@ setting:
   sidebarScale: Бүйір тақта масштабы
   sidebarStyle: Бүйір тақта стилі
   sidebarStyleHint: Классикалық және заманауи ойық дизайн арасында таңдаңыз
+  sidebarTabLayout: Орналасу
+  sidebarTabItems: Элементтер және реттілік
+  sidebarTabTools: Қосымша құралдар
+  sidebarPosLeft: Сол жақ
+  sidebarPosRight: Оң жақ
+  sidebarPosTop: Жоғары
+  sidebarPosBottom: Төмен
+  sidebarIconShape: Белгіше пішіні
+  sidebarShapeRounded: Дөңгеленген
+  sidebarShapeCircle: Шеңбер
+  sidebarShapeSquare: Шаршы
+  sidebarCompact: Ықшам режим
+  sidebarCompactHint: Белгішелер аралығы тығыз, жіңішке бүйір тақтаны пайдалану
+  sidebarShowDividers: Бөлгіштерді көрсету
+  sidebarShowDividersHint: Бүйір тақта бөлімдерінің арасында бөлгіш сызықтарды көрсету
+  sidebarShowInstances: Инстанстар тізімін көрсету
+  sidebarShowInstancesHint: Инстанстар мен қалталарды тікелей бүйір тақтада көрсету
+  sidebarShowBackButton: Артқа батырмасын көрсету
+  sidebarShowBackButtonHint: Бүйір тақтаның жоғарғы жағында артқа қайту батырмасын көрсету
+  sidebarShowAddInstance: Инстанс қосу батырмасын көрсету
+  sidebarShowAddInstanceHint: Бүйір тақтада жылдам инстанс жасау (+) батырмасын көрсету
+  sidebarNotchStyle: Ойық бекіту стилі
+  sidebarNotchFloating: Қалқымалы
+  sidebarNotchAttached: Жиекке бекітілген
+  sidebarNotchShowTrigger: Жиек индикаторын көрсету
+  sidebarNotchShowTriggerHint: Ойық бүйір тақта жасырын болғанда жиекте нәзік индикатор көрсету
+  sidebarNotchHideDelay: Автожасыру кідірісі
+  sidebarNotchMaxInstances: Көрінетін инстанстар
+  sidebarAlwaysVisible: Әрқашан көрінеді
+  sidebarDragHint: Ретін өзгерту немесе бөлімдер арасында жылжыту үшін элементтерді осында немесе тікелей бүйір тақтаға сүйреңіз. Баптаулар әрқашан көрініп тұрады.
+  sidebarDragNotchHint: Еркін жылжыту үшін сүйреңіз немесе бекіту үшін жиекке жақын тастаңыз
+  sidebarSectionTop: Жоғарғы бөлім
+  sidebarSectionBottom: Төменгі бөлім
+  sidebarMoveUp: Жоғары жылжыту
+  sidebarMoveDown: Төмен жылжыту
+  sidebarSwapSection: Басқа бөлімге ауыстыру
+  sidebarHideItem: Бүйір тақтадан жасыру
+  sidebarCustomize: Бүйір тақтаны баптау
+  sidebarLockLayout: Орналасуды құлыптау
+  sidebarUnlockLayout: Орналасу құлпын ашу
+  sidebarLayoutLocked: Орналасу құлыпталған
+  sidebarLayoutUnlocked: Сүйреп апару белсенді
+  sidebarFlipOrientation: Бағытты ауыстыру
+  sidebarDockToEdge: Жиекке бекіту
+  sidebarIconSize: Белгіше өлшемі
+  sidebarItemGap: Белгіше аралығы
+  sidebarCornerRadius: Бұрыш радиусы
+  sidebarBgOpacity: Фон мөлдірсіздігі
+  sidebarBgBlur: Бұлыңғырлық қарқыны
+  sidebarIndicatorStyle: Белсенді индикатор
+  sidebarIndicatorPill: Капсула
+  sidebarIndicatorGlow: Жарқырау
+  sidebarIndicatorBar: Жиек жолағы
+  sidebarIndicatorNone: Жоқ
+  sidebarHoverEffect: Үстінен өту анимациясы
+  sidebarHoverNone: Жоқ
+  sidebarHoverScale: Үлкейту
+  sidebarHoverLift: Көтеру
+  sidebarShowBorder: Шыны жиек
+  sidebarShowBorderHint: Бүйір тақтаның айналасына нәзік жартылай мөлдір жиек қосу
+  sidebarAutoHideShortcutHint: Курсор үстінде болмағанда автоматты жасыру (көру үшін Alt+S)
+  sidebarExport: Экспорттау
+  sidebarExportCopied: Көшірілді
+  sidebarImport: Импорттау
+  sidebarImportPlaceholder: Экспортталған бүйір тақтаның JSON баптауын қойыңыз...
+  sidebarImportHint: Қолдану үшін бұрын экспортталған JSON баптауын қойыңыз
+  sidebarImportInvalid: Бүйір тақтаның JSON баптауы жарамсыз
+  sidebarImportApply: Қолдану
+  sidebarCategoryAll: Барлығы
+  sidebarCategoryInstance: Инстанс
+  sidebarCategoryUtility: Құралдар
   streamerMode: Стриминг режимі
   streamerModeDescription: Бұл launcher-да электрондық пошта сияқты жеке ақпаратты жасырады.
   theme:

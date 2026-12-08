@@ -2065,6 +2065,77 @@ setting:
   sidebarScale: Zijbalk Schaal
   sidebarStyle: Zijbalk Stijl
   sidebarStyleHint: Kies tussen klassiek en modern notch ontwerp
+  sidebarTabLayout: Deseño
+  sidebarTabItems: Elementos e orde
+  sidebarTabTools: Ferramentas adicionais
+  sidebarPosLeft: Esquerda
+  sidebarPosRight: Dereita
+  sidebarPosTop: Arriba
+  sidebarPosBottom: Abaixo
+  sidebarIconShape: Forma das iconas
+  sidebarShapeRounded: Redondeada
+  sidebarShapeCircle: Círculo
+  sidebarShapeSquare: Cadrada
+  sidebarCompact: Modo compacto
+  sidebarCompactHint: Usar unha barra lateral máis estreita con menos espazo entre iconas
+  sidebarShowDividers: Amosar separadores
+  sidebarShowDividersHint: Amosar liñas separadoras entre as seccións da barra lateral
+  sidebarShowInstances: Amosar lista de instancias
+  sidebarShowInstancesHint: Amosar as túas instancias e cartafoles directamente dentro da barra lateral
+  sidebarShowBackButton: Amosar botón de retroceso
+  sidebarShowBackButtonHint: Amosar o botón de navegación cara atrás na parte superior da barra lateral
+  sidebarShowAddInstance: Amosar botón de engadir instancia
+  sidebarShowAddInstanceHint: Amosar o botón rápido para crear instancia (+) na barra lateral
+  sidebarNotchStyle: Estilo de ancoraxe do Notch
+  sidebarNotchFloating: Flotante
+  sidebarNotchAttached: Acoplado ao bordo
+  sidebarNotchShowTrigger: Amosar indicador de bordo
+  sidebarNotchShowTriggerHint: Amosar unha pílula sutil no bordo cando a barra lateral Notch está oculta
+  sidebarNotchHideDelay: Atraso de ocultación automática
+  sidebarNotchMaxInstances: Instancias visibles
+  sidebarAlwaysVisible: Sempre visible
+  sidebarDragHint: Arrastra elementos aquí ou directamente na barra lateral para reordenalos ou movelos entre seccións. Configuración mantense sempre visible.
+  sidebarDragNotchHint: Arrastra para mover libremente ou solta preto dun bordo para acoplar
+  sidebarSectionTop: Sección superior
+  sidebarSectionBottom: Sección inferior
+  sidebarMoveUp: Subir
+  sidebarMoveDown: Baixar
+  sidebarSwapSection: Mover á outra sección
+  sidebarHideItem: Ocultar da barra lateral
+  sidebarCustomize: Personalizar barra lateral
+  sidebarLockLayout: Bloquear deseño
+  sidebarUnlockLayout: Desbloquear deseño
+  sidebarLayoutLocked: Deseño bloqueado
+  sidebarLayoutUnlocked: Arrastrar e soltar activo
+  sidebarFlipOrientation: Inverter orientación
+  sidebarDockToEdge: Acoplar ao bordo
+  sidebarIconSize: Tamaño das iconas
+  sidebarItemGap: Espazado entre iconas
+  sidebarCornerRadius: Radio das esquinas
+  sidebarBgOpacity: Opacidade do fondo
+  sidebarBgBlur: Intensidade de desenfoque
+  sidebarIndicatorStyle: Indicador activo
+  sidebarIndicatorPill: Pílula
+  sidebarIndicatorGlow: Brillo
+  sidebarIndicatorBar: Barra de bordo
+  sidebarIndicatorNone: Ningún
+  sidebarHoverEffect: Animación ao pasar o rato
+  sidebarHoverNone: Ningunha
+  sidebarHoverScale: Zoom
+  sidebarHoverLift: Elevar
+  sidebarShowBorder: Bordo de cristal
+  sidebarShowBorderHint: Engade un sutil bordo translúcido arredor da barra lateral
+  sidebarAutoHideShortcutHint: Ocultar automaticamente cando non está o rato enriba (Alt+S para asomar)
+  sidebarExport: Exportar
+  sidebarExportCopied: Copiado
+  sidebarImport: Importar
+  sidebarImportPlaceholder: Pega a configuración JSON exportada da barra lateral...
+  sidebarImportHint: Pega unha configuración JSON exportada previamente para aplicala
+  sidebarImportInvalid: Configuración JSON da barra lateral non válida
+  sidebarImportApply: Aplicar
+  sidebarCategoryAll: Todo
+  sidebarCategoryInstance: Instancia
+  sidebarCategoryUtility: Utilidades
   streamerMode: Streaming Modus
   streamerModeDescription: Dit verbergt je privégegevens zoals e-mail in launcher.
   theme:

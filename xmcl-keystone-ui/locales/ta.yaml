@@ -2184,6 +2184,77 @@ setting:
   sidebarShowOnlyPinnedHint: பக்கப்பட்டியில் பின் செய்யப்பட்ட நிகழ்வுகளை மட்டுமே காண்பி
   sidebarStyle: பக்கப்பட்டி பாணி
   sidebarStyleHint: கிளாசிக் மற்றும் நவீன நாட்ச் வடிவமைப்பிற்கு இடையே தேர்வு செய்யவும்
+  sidebarTabLayout: அமைப்பு
+  sidebarTabItems: உருப்படிகள் & வரிசை
+  sidebarTabTools: கூடுதல் கருவிகள்
+  sidebarPosLeft: இடது
+  sidebarPosRight: வலது
+  sidebarPosTop: மேல்
+  sidebarPosBottom: கீழ்
+  sidebarIconShape: ஐகான் வடிவம்
+  sidebarShapeRounded: வட்ட மூலை
+  sidebarShapeCircle: வட்டம்
+  sidebarShapeSquare: சதுரம்
+  sidebarCompact: சுருக்க பயன்முறை
+  sidebarCompactHint: குறைந்த ஐகான் இடைவெளியுடன் மெலிதான பக்கப்பட்டியைப் பயன்படுத்தவும்
+  sidebarShowDividers: பிரிப்பான்களைக் காட்டு
+  sidebarShowDividersHint: பக்கப்பட்டிப் பிரிவுகளுக்கு இடையே பிரிப்புக் கோடுகளைக் காட்டு
+  sidebarShowInstances: நிகழ்வுகள் பட்டியலைக் காட்டு
+  sidebarShowInstancesHint: உங்கள் நிகழ்வுகளையும் கோப்புறைகளையும் நேரடியாகப் பக்கப்பட்டியில் காட்டு
+  sidebarShowBackButton: பின்செல் பொத்தானைக் காட்டு
+  sidebarShowBackButtonHint: பக்கப்பட்டியின் மேலே வழிசெலுத்தல் பின்செல் பொத்தானைக் காட்டு
+  sidebarShowAddInstance: நிகழ்வு சேர் பொத்தானைக் காட்டு
+  sidebarShowAddInstanceHint: பக்கப்பட்டியில் விரைவு நிகழ்வு உருவாக்கும் (+) பொத்தானைக் காட்டு
+  sidebarNotchStyle: நாட்ச் இணைப்பு பாணி
+  sidebarNotchFloating: மிதக்கும்
+  sidebarNotchAttached: விளிம்பு இணைப்பு
+  sidebarNotchShowTrigger: விளிம்பு காட்டியைக் காட்டு
+  sidebarNotchShowTriggerHint: நாட்ச் பக்கப்பட்டி மறைந்திருக்கும்போது நுட்பமான விளிம்பு காட்டியைக் காட்டு
+  sidebarNotchHideDelay: தானாக மறையும் தாமதம்
+  sidebarNotchMaxInstances: தெரியும் நிகழ்வுகள்
+  sidebarAlwaysVisible: எப்போதும் தெரியும்
+  sidebarDragHint: உருப்படிகளை மறுவரிசைப்படுத்த அல்லது பிரிவுகளுக்கு இடையே நகர்த்த இங்கே அல்லது நேரடியாகப் பக்கப்பட்டியில் இழுக்கவும். அமைப்புகள் எப்போதும் தெரியும்.
+  sidebarDragNotchHint: சுதந்திரமாக நகர்த்த இழுக்கவும் அல்லது இணைக்க விளிம்பின் அருகே விடவும்
+  sidebarSectionTop: மேல் பிரிவு
+  sidebarSectionBottom: கீழ் பிரிவு
+  sidebarMoveUp: மேலே நகர்த்து
+  sidebarMoveDown: கீழே நகர்த்து
+  sidebarSwapSection: மற்ற பிரிவிற்கு நகர்த்து
+  sidebarHideItem: பக்கப்பட்டியிலிருந்து மறை
+  sidebarCustomize: பக்கப்பட்டியைத் தனிப்பயனாக்கு
+  sidebarLockLayout: அமைப்பைப் பூட்டு
+  sidebarUnlockLayout: அமைப்பைத் திற
+  sidebarLayoutLocked: அமைப்பு பூட்டப்பட்டது
+  sidebarLayoutUnlocked: இழுத்து விடுதல் செயலில் உள்ளது
+  sidebarFlipOrientation: திசையைப் புரட்டு
+  sidebarDockToEdge: விளிம்பில் இணை
+  sidebarIconSize: ஐகான் அளவு
+  sidebarItemGap: ஐகான் இடைவெளி
+  sidebarCornerRadius: மூலை ஆரம்
+  sidebarBgOpacity: பின்னணி ஒளிபுகாநிலை
+  sidebarBgBlur: மங்கல் தீவிரம்
+  sidebarIndicatorStyle: செயலில் உள்ள காட்டி
+  sidebarIndicatorPill: மாத்திரை
+  sidebarIndicatorGlow: ஒளிர்வு
+  sidebarIndicatorBar: விளிம்புப் பட்டை
+  sidebarIndicatorNone: எதுவுமில்லை
+  sidebarHoverEffect: மேல்நகர்வு அனிமேஷன்
+  sidebarHoverNone: எதுவுமில்லை
+  sidebarHoverScale: பெரிதாக்கு
+  sidebarHoverLift: உயர்த்து
+  sidebarShowBorder: கண்ணாடி விளிம்பு
+  sidebarShowBorderHint: பக்கப்பட்டியைச் சுற்றி நுட்பமான அரை-ஒளிபுகும் விளிம்பு எல்லையைச் சேர்க்கவும்
+  sidebarAutoHideShortcutHint: மேல்நகர்த்தாதபோது தானாக மறையும் (பார்க்க Alt+S)
+  sidebarExport: ஏற்றுமதி
+  sidebarExportCopied: நகலெடுக்கப்பட்டது
+  sidebarImport: இறக்குமதி
+  sidebarImportPlaceholder: ஏற்றுமதி செய்யப்பட்ட பக்கப்பட்டி JSON உள்ளமைவை ஒட்டவும்...
+  sidebarImportHint: பயன்படுத்த முன்பு ஏற்றுமதி செய்யப்பட்ட JSON உள்ளமைவை ஒட்டவும்
+  sidebarImportInvalid: தவறான பக்கப்பட்டி உள்ளமைவு JSON
+  sidebarImportApply: பயன்படுத்து
+  sidebarCategoryAll: அனைத்தும்
+  sidebarCategoryInstance: நிகழ்வு
+  sidebarCategoryUtility: பயன்பாட்டுக் கருவிகள்
   streamerMode: ஸ்ட்ரீமிங் பயன்முறை
   streamerModeDescription: இது துவக்கியில் மின்னஞ்சல் போன்ற உங்கள் தனிப்பட்ட தகவல்களை மறைக்கும்.
   theme:

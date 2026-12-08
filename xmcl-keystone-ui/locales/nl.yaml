@@ -2063,6 +2063,77 @@ setting:
   sidebarScale: Schaal van de zijbalk
   sidebarStyle: Stijl van de zijbalk
   sidebarStyleHint: Kies tussen klassiek en modern inkeping ontwerp
+  sidebarTabLayout: Indeling
+  sidebarTabItems: Items & volgorde
+  sidebarTabTools: Extra hulpmiddelen
+  sidebarPosLeft: Links
+  sidebarPosRight: Rechts
+  sidebarPosTop: Boven
+  sidebarPosBottom: Onder
+  sidebarIconShape: Pictogramvorm
+  sidebarShapeRounded: Afgerond
+  sidebarShapeCircle: Cirkel
+  sidebarShapeSquare: Vierkant
+  sidebarCompact: Compacte modus
+  sidebarCompactHint: Gebruik een smallere zijbalk met kleinere afstand tussen pictogrammen
+  sidebarShowDividers: Scheidingslijnen tonen
+  sidebarShowDividersHint: Scheidingslijnen weergeven tussen secties van de zijbalk
+  sidebarShowInstances: Instantielijst tonen
+  sidebarShowInstancesHint: Instanties en mappen rechtstreeks in de zijbalk weergeven
+  sidebarShowBackButton: Terugknop tonen
+  sidebarShowBackButtonHint: De navigatie-terugknop bovenaan de zijbalk weergeven
+  sidebarShowAddInstance: Knop voor instantie toevoegen tonen
+  sidebarShowAddInstanceHint: De snelle knop (+) voor het maken van een instantie in de zijbalk weergeven
+  sidebarNotchStyle: Inkeping-dockstijl
+  sidebarNotchFloating: Zwevend
+  sidebarNotchAttached: Randdock
+  sidebarNotchShowTrigger: Randindicator tonen
+  sidebarNotchShowTriggerHint: Toon een subtiele randpil wanneer de inkeping-zijbalk verborgen is
+  sidebarNotchHideDelay: Vertraging bij automatisch verbergen
+  sidebarNotchMaxInstances: Zichtbare instanties
+  sidebarAlwaysVisible: Altijd zichtbaar
+  sidebarDragHint: Sleep items hierheen of rechtstreeks op de zijbalk om ze opnieuw te ordenen of tussen secties te verplaatsen. Instellingen blijven altijd zichtbaar.
+  sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten
+  sidebarSectionTop: Bovenste sectie
+  sidebarSectionBottom: Onderste sectie
+  sidebarMoveUp: Omhoog verplaatsen
+  sidebarMoveDown: Omlaag verplaatsen
+  sidebarSwapSection: Naar andere sectie verplaatsen
+  sidebarHideItem: Verbergen uit zijbalk
+  sidebarCustomize: Zijbalk aanpassen
+  sidebarLockLayout: Indeling vergrendelen
+  sidebarUnlockLayout: Indeling ontgrendelen
+  sidebarLayoutLocked: Indeling vergrendeld
+  sidebarLayoutUnlocked: Slepen en neerzetten actief
+  sidebarFlipOrientation: Oriëntatie omdraaien
+  sidebarDockToEdge: Aan rand vastzetten
+  sidebarIconSize: Pictogramgrootte
+  sidebarItemGap: Pictogramafstand
+  sidebarCornerRadius: Hoekradius
+  sidebarBgOpacity: Achtergronddekking
+  sidebarBgBlur: Vervagingsintensiteit
+  sidebarIndicatorStyle: Actieve indicator
+  sidebarIndicatorPill: Pil
+  sidebarIndicatorGlow: Gloed
+  sidebarIndicatorBar: Randbalk
+  sidebarIndicatorNone: Geen
+  sidebarHoverEffect: Hover-animatie
+  sidebarHoverNone: Geen
+  sidebarHoverScale: Zoomen
+  sidebarHoverLift: Optillen
+  sidebarShowBorder: Glasrand
+  sidebarShowBorderHint: Voeg een subtiele doorschijnende rand toe rond de zijbalk
+  sidebarAutoHideShortcutHint: Automatisch verbergen wanneer niet aangewezen (Alt+S om te bekijken)
+  sidebarExport: Exporteren
+  sidebarExportCopied: Gekopieerd
+  sidebarImport: Importeren
+  sidebarImportPlaceholder: Plak geëxporteerde JSON-configuratie van de zijbalk...
+  sidebarImportHint: Plak een eerder geëxporteerde JSON-configuratie om deze toe te passen
+  sidebarImportInvalid: Ongeldige JSON-configuratie voor de zijbalk
+  sidebarImportApply: Toepassen
+  sidebarCategoryAll: Alle
+  sidebarCategoryInstance: Instantie
+  sidebarCategoryUtility: Hulpmiddelen
   streamerMode: Streamer Modus
   streamerModeDescription: Dit zal uw privé-informatie zoals e-mail in de launcher verbergen.
   theme:

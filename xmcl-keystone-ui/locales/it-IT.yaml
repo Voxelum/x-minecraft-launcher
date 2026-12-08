@@ -2108,6 +2108,77 @@ setting:
   sidebarShowOnlyPinnedHint: Mostra solo le istanze fissate nella barra laterale
   sidebarStyle: Stile barra laterale
   sidebarStyleHint: Scegli lo stile di aspetto della barra laterale
+  sidebarTabLayout: Layout
+  sidebarTabItems: Elementi e ordine
+  sidebarTabTools: Strumenti extra
+  sidebarPosLeft: Sinistra
+  sidebarPosRight: Destra
+  sidebarPosTop: In alto
+  sidebarPosBottom: In basso
+  sidebarIconShape: Forma delle icone
+  sidebarShapeRounded: Arrotondata
+  sidebarShapeCircle: Cerchio
+  sidebarShapeSquare: Quadrata
+  sidebarCompact: Modalità compatta
+  sidebarCompactHint: Usa una barra laterale più sottile con minore spaziatura tra le icone
+  sidebarShowDividers: Mostra divisori
+  sidebarShowDividersHint: Mostra linee di separazione tra le sezioni della barra laterale
+  sidebarShowInstances: Mostra elenco istanze
+  sidebarShowInstancesHint: Mostra le tue istanze e cartelle direttamente nella barra laterale
+  sidebarShowBackButton: Mostra pulsante Indietro
+  sidebarShowBackButtonHint: Mostra il pulsante di navigazione indietro nella parte superiore della barra laterale
+  sidebarShowAddInstance: Mostra pulsante aggiungi istanza
+  sidebarShowAddInstanceHint: Mostra il pulsante rapido per creare un'istanza (+) nella barra laterale
+  sidebarNotchStyle: Stile di ancoraggio tacca
+  sidebarNotchFloating: Flottante
+  sidebarNotchAttached: Ancorata al bordo
+  sidebarNotchShowTrigger: Mostra indicatore bordo
+  sidebarNotchShowTriggerHint: Mostra una discreta pillola sul bordo quando la barra laterale a tacca è nascosta
+  sidebarNotchHideDelay: Ritardo di scomparsa automatica
+  sidebarNotchMaxInstances: Istanze visibili
+  sidebarAlwaysVisible: Sempre visibile
+  sidebarDragHint: Trascina gli elementi qui o direttamente sulla barra laterale per riordinarli o spostarli tra le sezioni. Impostazioni rimane sempre visibile.
+  sidebarDragNotchHint: Trascina per spostare liberamente o rilascia vicino a un bordo per ancorare
+  sidebarSectionTop: Sezione superiore
+  sidebarSectionBottom: Sezione inferiore
+  sidebarMoveUp: Sposta su
+  sidebarMoveDown: Sposta giù
+  sidebarSwapSection: Sposta nell'altra sezione
+  sidebarHideItem: Nascondi dalla barra laterale
+  sidebarCustomize: Personalizza barra laterale
+  sidebarLockLayout: Blocca layout
+  sidebarUnlockLayout: Sblocca layout
+  sidebarLayoutLocked: Layout bloccato
+  sidebarLayoutUnlocked: Trascinamento attivo
+  sidebarFlipOrientation: Inverti orientamento
+  sidebarDockToEdge: Ancora al bordo
+  sidebarIconSize: Dimensione icone
+  sidebarItemGap: Spaziatura icone
+  sidebarCornerRadius: Raggio angoli
+  sidebarBgOpacity: Opacità sfondo
+  sidebarBgBlur: Intensità sfocatura
+  sidebarIndicatorStyle: Indicatore attivo
+  sidebarIndicatorPill: Pillola
+  sidebarIndicatorGlow: Bagliore
+  sidebarIndicatorBar: Barra sul bordo
+  sidebarIndicatorNone: Nessuno
+  sidebarHoverEffect: Animazione al passaggio
+  sidebarHoverNone: Nessuna
+  sidebarHoverScale: Zoom
+  sidebarHoverLift: Sollevamento
+  sidebarShowBorder: Bordo effetto vetro
+  sidebarShowBorderHint: Aggiunge un sottile bordo traslucido attorno alla barra laterale
+  sidebarAutoHideShortcutHint: Nascondi automaticamente quando non sei sopra col mouse (Alt+S per mostrare)
+  sidebarExport: Esporta
+  sidebarExportCopied: Copiato
+  sidebarImport: Importa
+  sidebarImportPlaceholder: Incolla la configurazione JSON esportata della barra laterale...
+  sidebarImportHint: Incolla una configurazione JSON esportata in precedenza per applicarla
+  sidebarImportInvalid: Configurazione JSON della barra laterale non valida
+  sidebarImportApply: Applica
+  sidebarCategoryAll: Tutto
+  sidebarCategoryInstance: Istanza
+  sidebarCategoryUtility: Utilità
   streamerMode: Modalità streaming
   streamerModeDescription: '"Questa opzione nasconde le tue informazioni private, come l''email, nel launcher."'
   theme:

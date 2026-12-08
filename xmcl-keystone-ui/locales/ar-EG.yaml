@@ -2182,6 +2182,77 @@ setting:
   sidebarShowOnlyPinnedHint: عرض النسخ المثبتة بس في الشريط الجانبي
   sidebarStyle: نمط الشريط الجانبي
   sidebarStyleHint: اختر بين التصميم الكلاسيكي أو النوتش الحديث
+  sidebarTabLayout: التخطيط
+  sidebarTabItems: العناصر والترتيب
+  sidebarTabTools: أدوات إضافية
+  sidebarPosLeft: شمال
+  sidebarPosRight: يمين
+  sidebarPosTop: فوق
+  sidebarPosBottom: تحت
+  sidebarIconShape: شكل الأيقونة
+  sidebarShapeRounded: حواف دائرية
+  sidebarShapeCircle: دايرة
+  sidebarShapeSquare: مربع
+  sidebarCompact: الوضع المضغوط
+  sidebarCompactHint: استخدم شريط جانبي أرفع بمسافات أضيق بين الأيقونات
+  sidebarShowDividers: إظهار الفواصل
+  sidebarShowDividersHint: عرض خطوط فاصلة بين أقسام الشريط الجانبي
+  sidebarShowInstances: إظهار قائمة النسخ
+  sidebarShowInstancesHint: عرض النسخ والمجلدات بتاعتك مباشرة جوه الشريط الجانبي
+  sidebarShowBackButton: إظهار زرار الرجوع
+  sidebarShowBackButtonHint: عرض زرار الرجوع للتنقل فوق في الشريط الجانبي
+  sidebarShowAddInstance: إظهار زرار إضافة نسخة
+  sidebarShowAddInstanceHint: عرض زرار إنشاء نسخة بسرعة (+) في الشريط الجانبي
+  sidebarNotchStyle: نمط تثبيت النوتش
+  sidebarNotchFloating: عايم
+  sidebarNotchAttached: مثبت على الطرف
+  sidebarNotchShowTrigger: إظهار مؤشر الطرف
+  sidebarNotchShowTriggerHint: إظهار شريط خفيف على الطرف لما شريط النوتش الجانبي يكون مخفي
+  sidebarNotchHideDelay: تأخير الإخفاء التلقائي
+  sidebarNotchMaxInstances: النسخ الظاهرة
+  sidebarAlwaysVisible: ظاهر دايمًا
+  sidebarDragHint: اسحب العناصر هنا أو مباشرة على الشريط الجانبي عشان ترتبها أو تنقلها بين الأقسام. الإعدادات بتفضل ظاهرة دايمًا.
+  sidebarDragNotchHint: اسحب عشان تحركه بحرية أو سيبه قريب من الطرف عشان يتثبت
+  sidebarSectionTop: القسم العلوي
+  sidebarSectionBottom: القسم السفلي
+  sidebarMoveUp: انقل لفوق
+  sidebarMoveDown: انقل لتحت
+  sidebarSwapSection: انقل للقسم التاني
+  sidebarHideItem: إخفاء من الشريط الجانبي
+  sidebarCustomize: تخصيص الشريط الجانبي
+  sidebarLockLayout: قفل التخطيط
+  sidebarUnlockLayout: فك قفل التخطيط
+  sidebarLayoutLocked: التخطيط مقفول
+  sidebarLayoutUnlocked: السحب والإفلات شغال
+  sidebarFlipOrientation: اعكس الاتجاه
+  sidebarDockToEdge: ثبّت على الطرف
+  sidebarIconSize: حجم الأيقونة
+  sidebarItemGap: المسافة بين الأيقونات
+  sidebarCornerRadius: تدوير الحواف
+  sidebarBgOpacity: شفافية الخلفية
+  sidebarBgBlur: درجة التمويه
+  sidebarIndicatorStyle: مؤشر العنصر النشط
+  sidebarIndicatorPill: كبسولة
+  sidebarIndicatorGlow: توهج
+  sidebarIndicatorBar: شريط طرفي
+  sidebarIndicatorNone: بدون
+  sidebarHoverEffect: حركة التمرير
+  sidebarHoverNone: بدون
+  sidebarHoverScale: تكبير
+  sidebarHoverLift: رفع
+  sidebarShowBorder: إطار زجاجي
+  sidebarShowBorderHint: ضيف إطار شفاف خفيف حوالين الشريط الجانبي
+  sidebarAutoHideShortcutHint: إخفاء تلقائي لما الماوس مش عليه (Alt+S عشان تبص عليه)
+  sidebarExport: تصدير
+  sidebarExportCopied: اتنسخ
+  sidebarImport: استيراد
+  sidebarImportPlaceholder: الزق إعدادات JSON المصدرة للشريط الجانبي...
+  sidebarImportHint: الزق إعدادات JSON اتصدرت قبل كده عشان تطبقها
+  sidebarImportInvalid: إعدادات JSON للشريط الجانبي مش صالحة
+  sidebarImportApply: تطبيق
+  sidebarCategoryAll: الكل
+  sidebarCategoryInstance: النسخة
+  sidebarCategoryUtility: الأدوات
   streamerMode: وضع البث (Streamer Mode)
   streamerModeDescription: الخيار ده هيخفي معلوماتك الخاصة زي الإيميل جوة اللانشر.
   theme:

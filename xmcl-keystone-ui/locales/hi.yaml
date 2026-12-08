@@ -2184,6 +2184,77 @@ setting:
   sidebarShowOnlyPinnedHint: साइडबार में केवल पिन किए गए इंस्टेंस प्रदर्शित करें
   sidebarStyle: साइडबार स्टाइल
   sidebarStyleHint: क्लासिक और मॉडर्न नॉच डिज़ाइन के बीच चुनें
+  sidebarTabLayout: लेआउट
+  sidebarTabItems: आइटम और क्रम
+  sidebarTabTools: अतिरिक्त टूल्स
+  sidebarPosLeft: बायाँ
+  sidebarPosRight: दायाँ
+  sidebarPosTop: ऊपर
+  sidebarPosBottom: नीचे
+  sidebarIconShape: आइकन आकार
+  sidebarShapeRounded: गोल कोने
+  sidebarShapeCircle: वृत्त
+  sidebarShapeSquare: वर्ग
+  sidebarCompact: कॉम्पैक्ट मोड
+  sidebarCompactHint: कम आइकन दूरी के साथ पतला साइडबार उपयोग करें
+  sidebarShowDividers: विभाजक दिखाएँ
+  sidebarShowDividersHint: साइडबार अनुभागों के बीच विभाजक रेखाएँ दिखाएँ
+  sidebarShowInstances: इंस्टेंस सूची दिखाएँ
+  sidebarShowInstancesHint: अपने इंस्टेंस और फ़ोल्डर सीधे साइडबार के अंदर दिखाएँ
+  sidebarShowBackButton: वापस बटन दिखाएँ
+  sidebarShowBackButtonHint: साइडबार के शीर्ष पर नेविगेशन वापस बटन दिखाएँ
+  sidebarShowAddInstance: इंस्टेंस जोड़ें बटन दिखाएँ
+  sidebarShowAddInstanceHint: साइडबार में त्वरित इंस्टेंस निर्माण (+) बटन दिखाएँ
+  sidebarNotchStyle: नॉच डॉक स्टाइल
+  sidebarNotchFloating: फ़्लोटिंग
+  sidebarNotchAttached: एज डॉक
+  sidebarNotchShowTrigger: एज संकेतक दिखाएँ
+  sidebarNotchShowTriggerHint: जब नॉच साइडबार छिपा हो तो किनारे पर हल्का संकेतक दिखाएँ
+  sidebarNotchHideDelay: ऑटो-हाइड विलंब
+  sidebarNotchMaxInstances: दृश्यमान इंस्टेंस
+  sidebarAlwaysVisible: हमेशा दृश्यमान
+  sidebarDragHint: आइटम को पुनर्व्यवस्थित करने या अनुभागों के बीच ले जाने के लिए यहाँ या सीधे साइडबार पर खींचें। सेटिंग्स हमेशा दृश्यमान रहती हैं।
+  sidebarDragNotchHint: स्वतंत्र रूप से ले जाने के लिए खींचें या डॉक करने के लिए किनारे के पास छोड़ें
+  sidebarSectionTop: शीर्ष अनुभाग
+  sidebarSectionBottom: निचला अनुभाग
+  sidebarMoveUp: ऊपर ले जाएँ
+  sidebarMoveDown: नीचे ले जाएँ
+  sidebarSwapSection: दूसरे अनुभाग में ले जाएँ
+  sidebarHideItem: साइडबार से छिपाएँ
+  sidebarCustomize: साइडबार कस्टमाइज़ करें
+  sidebarLockLayout: लेआउट लॉक करें
+  sidebarUnlockLayout: लेआउट अनलॉक करें
+  sidebarLayoutLocked: लेआउट लॉक है
+  sidebarLayoutUnlocked: ड्रैग और ड्रॉप सक्रिय
+  sidebarFlipOrientation: अभिविन्यास पलटें
+  sidebarDockToEdge: किनारे पर डॉक करें
+  sidebarIconSize: आइकन आकार
+  sidebarItemGap: आइकन अंतराल
+  sidebarCornerRadius: कोने की गोलाई
+  sidebarBgOpacity: पृष्ठभूमि अपारदर्शिता
+  sidebarBgBlur: ब्लर तीव्रता
+  sidebarIndicatorStyle: सक्रिय संकेतक
+  sidebarIndicatorPill: पिल
+  sidebarIndicatorGlow: चमक
+  sidebarIndicatorBar: एज बार
+  sidebarIndicatorNone: कोई नहीं
+  sidebarHoverEffect: होवर एनिमेशन
+  sidebarHoverNone: कोई नहीं
+  sidebarHoverScale: ज़ूम
+  sidebarHoverLift: उभार
+  sidebarShowBorder: ग्लास बॉर्डर
+  sidebarShowBorderHint: साइडबार के चारों ओर हल्की पारभासी किनारा बॉर्डर जोड़ें
+  sidebarAutoHideShortcutHint: होवर न होने पर स्वचालित रूप से छिपाएँ (झाँकने के लिए Alt+S)
+  sidebarExport: निर्यात करें
+  sidebarExportCopied: कॉपी किया गया
+  sidebarImport: आयात करें
+  sidebarImportPlaceholder: निर्यात किया गया साइडबार JSON कॉन्फ़िगरेशन पेस्ट करें...
+  sidebarImportHint: इसे लागू करने के लिए पहले से निर्यात किया गया JSON कॉन्फ़िग पेस्ट करें
+  sidebarImportInvalid: अमान्य साइडबार कॉन्फ़िगरेशन JSON
+  sidebarImportApply: लागू करें
+  sidebarCategoryAll: सभी
+  sidebarCategoryInstance: इंस्टेंस
+  sidebarCategoryUtility: उपयोगिताएँ
   streamerMode: स्ट्रीमिंग मोड
   streamerModeDescription: यह लॉन्चर में आपकी निजी जानकारी जैसे ईमेल को छुपा देगा।
   theme:

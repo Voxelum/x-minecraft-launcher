@@ -2283,6 +2283,77 @@ setting:
   sidebarShowOnlyPinnedHint: 仅在侧边栏中显示固定的实例
   sidebarStyle: 侧边栏样式
   sidebarStyleHint: 在经典和现代凹槽设计之间选择
+  sidebarTabLayout: 布局
+  sidebarTabItems: 项目与排序
+  sidebarTabTools: 扩展工具
+  sidebarPosLeft: 左侧
+  sidebarPosRight: 右侧
+  sidebarPosTop: 顶部
+  sidebarPosBottom: 底部
+  sidebarIconShape: 图标形状
+  sidebarShapeRounded: 圆角
+  sidebarShapeCircle: 圆形
+  sidebarShapeSquare: 方形
+  sidebarCompact: 紧凑模式
+  sidebarCompactHint: 使用更窄的侧边栏和更紧凑的图标间距
+  sidebarShowDividers: 显示分隔线
+  sidebarShowDividersHint: 在侧边栏各区域之间显示分隔线
+  sidebarShowInstances: 显示实例列表
+  sidebarShowInstancesHint: 直接在侧边栏中显示你的实例和文件夹
+  sidebarShowBackButton: 显示返回按钮
+  sidebarShowBackButtonHint: 在侧边栏顶部显示导航返回按钮
+  sidebarShowAddInstance: 显示新建实例按钮
+  sidebarShowAddInstanceHint: 在侧边栏中显示快速创建实例 (+) 按钮
+  sidebarNotchStyle: 凹槽停靠样式
+  sidebarNotchFloating: 悬浮
+  sidebarNotchAttached: 边缘停靠
+  sidebarNotchShowTrigger: 显示边缘指示器
+  sidebarNotchShowTriggerHint: 在凹槽侧边栏隐藏时显示一个低调的边缘药丸指示条
+  sidebarNotchHideDelay: 自动隐藏延迟
+  sidebarNotchMaxInstances: 可见实例数量
+  sidebarAlwaysVisible: 始终可见
+  sidebarDragHint: 在此处或直接在侧边栏中拖动项目以重新排序或在区域间移动。设置项将始终保持可见。
+  sidebarDragNotchHint: 拖动以自由移动，或拖放到边缘附近以停靠
+  sidebarSectionTop: 顶部区域
+  sidebarSectionBottom: 底部区域
+  sidebarMoveUp: 上移
+  sidebarMoveDown: 下移
+  sidebarSwapSection: 移动到另一区域
+  sidebarHideItem: 从侧边栏隐藏
+  sidebarCustomize: 自定义侧边栏
+  sidebarLockLayout: 锁定布局
+  sidebarUnlockLayout: 解锁布局
+  sidebarLayoutLocked: 布局已锁定
+  sidebarLayoutUnlocked: 拖放已启用
+  sidebarFlipOrientation: 翻转方向
+  sidebarDockToEdge: 停靠到边缘
+  sidebarIconSize: 图标大小
+  sidebarItemGap: 图标间距
+  sidebarCornerRadius: 圆角半径
+  sidebarBgOpacity: 背景不透明度
+  sidebarBgBlur: 模糊强度
+  sidebarIndicatorStyle: 选中指示器
+  sidebarIndicatorPill: 药丸
+  sidebarIndicatorGlow: 辉光
+  sidebarIndicatorBar: 边缘条
+  sidebarIndicatorNone: 无
+  sidebarHoverEffect: 悬停动画
+  sidebarHoverNone: 无
+  sidebarHoverScale: 缩放
+  sidebarHoverLift: 上浮
+  sidebarShowBorder: 玻璃边框
+  sidebarShowBorderHint: 在侧边栏周围添加细微的半透明边缘边框
+  sidebarAutoHideShortcutHint: 未悬停时自动隐藏（按 Alt+S 快速查看）
+  sidebarExport: 导出
+  sidebarExportCopied: 已复制
+  sidebarImport: 导入
+  sidebarImportPlaceholder: 粘贴导出的侧边栏 JSON 配置...
+  sidebarImportHint: 粘贴先前导出的 JSON 配置以应用
+  sidebarImportInvalid: 无效的侧边栏配置 JSON
+  sidebarImportApply: 应用
+  sidebarCategoryAll: 全部
+  sidebarCategoryInstance: 实例
+  sidebarCategoryUtility: 实用工具
   streamerMode: 屏幕共享屏蔽
   streamerModeDescription: 此功能可以保护您的隐私。打开后，您的邮箱地址等隐私信息将会被隐藏。
   theme:

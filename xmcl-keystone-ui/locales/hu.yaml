@@ -2114,6 +2114,77 @@ setting:
   sidebarShowOnlyPinnedHint: Csak a rögzített példányok megjelenítése az oldalsávon
   sidebarStyle: Oldalsáv stílusa
   sidebarStyleHint: Válassza ki az oldalsáv megjelenési stílusát
+  sidebarTabLayout: Elrendezés
+  sidebarTabItems: Elemek és sorrend
+  sidebarTabTools: Extra eszközök
+  sidebarPosLeft: Balra
+  sidebarPosRight: Jobbra
+  sidebarPosTop: Felül
+  sidebarPosBottom: Alul
+  sidebarIconShape: Ikon alakja
+  sidebarShapeRounded: Lekerekített
+  sidebarShapeCircle: Kör
+  sidebarShapeSquare: Négyzet
+  sidebarCompact: Kompakt mód
+  sidebarCompactHint: Keskenyebb oldalsáv használata szorosabb ikontávolsággal
+  sidebarShowDividers: Elválasztók megjelenítése
+  sidebarShowDividersHint: Elválasztóvonalak megjelenítése az oldalsáv szakaszai között
+  sidebarShowInstances: Példánylista megjelenítése
+  sidebarShowInstancesHint: A példányok és mappák megjelenítése közvetlenül az oldalsávon
+  sidebarShowBackButton: Vissza gomb megjelenítése
+  sidebarShowBackButtonHint: A navigációs Vissza gomb megjelenítése az oldalsáv tetején
+  sidebarShowAddInstance: Példány hozzáadása gomb megjelenítése
+  sidebarShowAddInstanceHint: A gyors példánylétrehozó (+) gomb megjelenítése az oldalsávon
+  sidebarNotchStyle: Bevágás dokkolási stílusa
+  sidebarNotchFloating: Lebegő
+  sidebarNotchAttached: Szélhez dokkolt
+  sidebarNotchShowTrigger: Széljelző megjelenítése
+  sidebarNotchShowTriggerHint: Finom széljelző megjelenítése, amikor a bevágás stílusú oldalsáv rejtve van
+  sidebarNotchHideDelay: Automatikus elrejtés késleltetése
+  sidebarNotchMaxInstances: Látható példányok
+  sidebarAlwaysVisible: Mindig látható
+  sidebarDragHint: Húzza ide vagy közvetlenül az oldalsávra az elemeket az átrendezéshez vagy szakaszok közötti áthelyezéshez. A Beállítások mindig látható marad.
+  sidebarDragNotchHint: Húzza a szabad mozgatáshoz, vagy engedje el egy szél közelében a dokkoláshoz
+  sidebarSectionTop: Felső szakasz
+  sidebarSectionBottom: Alsó szakasz
+  sidebarMoveUp: Mozgatás fel
+  sidebarMoveDown: Mozgatás le
+  sidebarSwapSection: Áthelyezés másik szakaszba
+  sidebarHideItem: Elrejtés az oldalsávról
+  sidebarCustomize: Oldalsáv testreszabása
+  sidebarLockLayout: Elrendezés zárolása
+  sidebarUnlockLayout: Elrendezés feloldása
+  sidebarLayoutLocked: Elrendezés zárolva
+  sidebarLayoutUnlocked: Húzd és ejtsd aktív
+  sidebarFlipOrientation: Tájolás megfordítása
+  sidebarDockToEdge: Dokkolás a szélhez
+  sidebarIconSize: Ikonméret
+  sidebarItemGap: Ikontávolság
+  sidebarCornerRadius: Saroklekerekítés
+  sidebarBgOpacity: Háttér átlátszatlansága
+  sidebarBgBlur: Elmosás intenzitása
+  sidebarIndicatorStyle: Aktív jelző
+  sidebarIndicatorPill: Kapszula
+  sidebarIndicatorGlow: Ragyogás
+  sidebarIndicatorBar: Szélsáv
+  sidebarIndicatorNone: Nincs
+  sidebarHoverEffect: Rámutatási animáció
+  sidebarHoverNone: Nincs
+  sidebarHoverScale: Nagyítás
+  sidebarHoverLift: Megemelés
+  sidebarShowBorder: Üvegkeret
+  sidebarShowBorderHint: Finom, félig áttetsző keret hozzáadása az oldalsáv köré
+  sidebarAutoHideShortcutHint: Automatikus elrejtés, ha nincs rajta az egér (Alt+S a megtekintéshez)
+  sidebarExport: Exportálás
+  sidebarExportCopied: Másolva
+  sidebarImport: Importálás
+  sidebarImportPlaceholder: Illessze be az exportált oldalsáv JSON-konfigurációt...
+  sidebarImportHint: Illesszen be egy korábban exportált JSON-konfigurációt az alkalmazásához
+  sidebarImportInvalid: Érvénytelen oldalsáv JSON-konfiguráció
+  sidebarImportApply: Alkalmazás
+  sidebarCategoryAll: Összes
+  sidebarCategoryInstance: Példány
+  sidebarCategoryUtility: Eszközök
   streamerMode: Közvetítés mód
   streamerModeDescription: Ez elrejti a személyes adatait, például az e-mail címét az launcherben.
   theme:

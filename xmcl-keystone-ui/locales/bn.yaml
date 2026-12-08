@@ -2184,6 +2184,77 @@ setting:
   sidebarShowOnlyPinnedHint: সাইডবারে শুধুমাত্র পিন করা ইনস্ট্যান্সগুলো প্রদর্শন করুন
   sidebarStyle: সাইডবারের স্টাইল
   sidebarStyleHint: ক্লাসিক এবং আধুনিক নচ ডিজাইনের মধ্যে বেছে নিন
+  sidebarTabLayout: লেআউট
+  sidebarTabItems: আইটেম ও ক্রম
+  sidebarTabTools: অতিরিক্ত টুলস
+  sidebarPosLeft: বাম
+  sidebarPosRight: ডান
+  sidebarPosTop: উপরে
+  sidebarPosBottom: নিচে
+  sidebarIconShape: আইকনের আকার
+  sidebarShapeRounded: গোলাকার কোণ
+  sidebarShapeCircle: বৃত্তাকার
+  sidebarShapeSquare: বর্গাকার
+  sidebarCompact: কমপ্যাক্ট মোড
+  sidebarCompactHint: কম আইকন ব্যবধানসহ আরও সরু সাইডবার ব্যবহার করুন
+  sidebarShowDividers: বিভাজক দেখান
+  sidebarShowDividersHint: সাইডবারের অংশগুলোর মধ্যে বিভাজক রেখা প্রদর্শন করুন
+  sidebarShowInstances: ইনস্ট্যান্স তালিকা দেখান
+  sidebarShowInstancesHint: আপনার ইনস্ট্যান্স এবং ফোল্ডারগুলো সরাসরি সাইডবারের ভেতরে প্রদর্শন করুন
+  sidebarShowBackButton: ব্যাক বাটন দেখান
+  sidebarShowBackButtonHint: সাইডবারের উপরে নেভিগেশন ব্যাক বাটন প্রদর্শন করুন
+  sidebarShowAddInstance: ইনস্ট্যান্স যোগ বাটন দেখান
+  sidebarShowAddInstanceHint: সাইডবারে দ্রুত ইনস্ট্যান্স তৈরির (+) বাটন প্রদর্শন করুন
+  sidebarNotchStyle: নচ ডক স্টাইল
+  sidebarNotchFloating: ভাসমান
+  sidebarNotchAttached: প্রান্ত ডক
+  sidebarNotchShowTrigger: প্রান্ত নির্দেশক দেখান
+  sidebarNotchShowTriggerHint: নচ সাইডবার লুকানো থাকলে প্রান্তে একটি সূক্ষ্ম নির্দেশক দেখান
+  sidebarNotchHideDelay: অটো-হাইড বিলম্ব
+  sidebarNotchMaxInstances: দৃশ্যমান ইনস্ট্যান্স
+  sidebarAlwaysVisible: সর্বদা দৃশ্যমান
+  sidebarDragHint: আইটেমগুলো পুনরায় সাজাতে বা অংশগুলোর মধ্যে সরাতে এখানে অথবা সরাসরি সাইডবারে টেনে আনুন। সেটিংস সর্বদা দৃশ্যমান থাকে।
+  sidebarDragNotchHint: স্বাধীনভাবে সরাতে টেনে আনুন অথবা ডক করতে প্রান্তের কাছে ছেড়ে দিন
+  sidebarSectionTop: উপরের অংশ
+  sidebarSectionBottom: নিচের অংশ
+  sidebarMoveUp: উপরে সরান
+  sidebarMoveDown: নিচে সরান
+  sidebarSwapSection: অন্য অংশে সরান
+  sidebarHideItem: সাইডবার থেকে লুকান
+  sidebarCustomize: সাইডবার কাস্টমাইজ করুন
+  sidebarLockLayout: লেআউট লক করুন
+  sidebarUnlockLayout: লেআউট আনলক করুন
+  sidebarLayoutLocked: লেআউট লক করা আছে
+  sidebarLayoutUnlocked: ড্র্যাগ ও ড্রপ সক্রিয়
+  sidebarFlipOrientation: দিক উল্টান
+  sidebarDockToEdge: প্রান্তে ডক করুন
+  sidebarIconSize: আইকনের আকার
+  sidebarItemGap: আইকনের ব্যবধান
+  sidebarCornerRadius: কোণের গোলাকৃতি
+  sidebarBgOpacity: পটভূমির অস্বচ্ছতা
+  sidebarBgBlur: ব্লার তীব্রতা
+  sidebarIndicatorStyle: সক্রিয় নির্দেশক
+  sidebarIndicatorPill: পিল
+  sidebarIndicatorGlow: আভা
+  sidebarIndicatorBar: প্রান্ত বার
+  sidebarIndicatorNone: কিছু না
+  sidebarHoverEffect: হোভার অ্যানিমেশন
+  sidebarHoverNone: কিছু না
+  sidebarHoverScale: জুম
+  sidebarHoverLift: উত্তোলন
+  sidebarShowBorder: গ্লাস বর্ডার
+  sidebarShowBorderHint: সাইডবারের চারপাশে একটি সূক্ষ্ম আধা-স্বচ্ছ প্রান্ত বর্ডার যোগ করুন
+  sidebarAutoHideShortcutHint: হোভার না করলে স্বয়ংক্রিয়ভাবে লুকান (এক ঝলক দেখতে Alt+S)
+  sidebarExport: এক্সপোর্ট
+  sidebarExportCopied: কপি হয়েছে
+  sidebarImport: ইমপোর্ট
+  sidebarImportPlaceholder: এক্সপোর্ট করা সাইডবার JSON কনফিগারেশন পেস্ট করুন...
+  sidebarImportHint: প্রয়োগ করতে পূর্বে এক্সপোর্ট করা একটি JSON কনফিগ পেস্ট করুন
+  sidebarImportInvalid: অবৈধ সাইডবার কনফিগারেশন JSON
+  sidebarImportApply: প্রয়োগ করুন
+  sidebarCategoryAll: সব
+  sidebarCategoryInstance: ইনস্ট্যান্স
+  sidebarCategoryUtility: ইউটিলিটি
   streamerMode: স্ট্রিমিং মোড
   streamerModeDescription: এটি লঞ্চারে আপনার ইমেলের মতো ব্যক্তিগত তথ্য লুকিয়ে রাখবে।
   theme:

@@ -236,7 +236,7 @@ const getItems = () => {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 56px;
+  height: calc(var(--sidebar-item-size, 48px) + var(--sidebar-item-gap, 4px) * 2);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -246,9 +246,9 @@ const getItems = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
+  border-radius: var(--sidebar-item-radius, 16px);
   overflow: hidden;
   color: var(--sidebar-group-color);
   background-color: color-mix(in srgb, var(--sidebar-group-color) 25%, transparent);

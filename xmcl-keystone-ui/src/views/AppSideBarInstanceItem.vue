@@ -173,7 +173,7 @@ const { dragging, overState, onDragEnd, onDragEnter, onDragLeave, onDragOver, on
 .sidebar-instance-wrapper {
   position: relative;
   width: 100%;
-  height: 56px; /* 48px content + 4px top + 4px bottom margin */
+  height: calc(var(--sidebar-item-size, 48px) + var(--sidebar-item-gap, 4px) * 2);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -183,8 +183,8 @@ const { dragging, overState, onDragEnd, onDragEnter, onDragLeave, onDragOver, on
 .sidebar-instance {
   position: relative;
   display: block;
-  width: 48px;
-  height: 48px;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
   cursor: pointer;
 }
 
@@ -193,16 +193,14 @@ const { dragging, overState, onDragEnd, onDragEnter, onDragLeave, onDragOver, on
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
+  border-radius: var(--sidebar-item-radius, 50%);
   overflow: hidden;
   background-color: transparent;
   transition:
     border-radius 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  /* The avatar is purely decorative during drag operations - the wrapping
-     div is the only drop target. */
   pointer-events: none;
 }
 

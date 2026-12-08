@@ -2176,6 +2176,77 @@ setting:
   sidebarShowOnlyPinnedHint: Afficher uniquement les instances épinglées dans la barre latérale
   sidebarStyle: Style de la barre latérale
   sidebarStyleHint: Choisissez entre le design classique et moderne Notch
+  sidebarTabLayout: Disposition
+  sidebarTabItems: Éléments et ordre
+  sidebarTabTools: Outils supplémentaires
+  sidebarPosLeft: Gauche
+  sidebarPosRight: Droite
+  sidebarPosTop: Haut
+  sidebarPosBottom: Bas
+  sidebarIconShape: Forme des icônes
+  sidebarShapeRounded: Arrondie
+  sidebarShapeCircle: Cercle
+  sidebarShapeSquare: Carrée
+  sidebarCompact: Mode compact
+  sidebarCompactHint: Utiliser une barre latérale plus fine avec un espacement réduit entre les icônes
+  sidebarShowDividers: Afficher les séparateurs
+  sidebarShowDividersHint: Afficher des lignes de séparation entre les sections de la barre latérale
+  sidebarShowInstances: Afficher la liste des instances
+  sidebarShowInstancesHint: Afficher vos instances et dossiers directement dans la barre latérale
+  sidebarShowBackButton: Afficher le bouton retour
+  sidebarShowBackButtonHint: Afficher le bouton retour de navigation en haut de la barre latérale
+  sidebarShowAddInstance: Afficher le bouton d'ajout d'instance
+  sidebarShowAddInstanceHint: Afficher le bouton rapide de création d'instance (+) dans la barre latérale
+  sidebarNotchStyle: Style d'ancrage de l'encoche
+  sidebarNotchFloating: Flottant
+  sidebarNotchAttached: Ancré au bord
+  sidebarNotchShowTrigger: Afficher l'indicateur de bord
+  sidebarNotchShowTriggerHint: Afficher une discrète pilule sur le bord lorsque la barre latérale Encoche est masquée
+  sidebarNotchHideDelay: Délai de masquage automatique
+  sidebarNotchMaxInstances: Instances visibles
+  sidebarAlwaysVisible: Toujours visible
+  sidebarDragHint: Faites glisser des éléments ici ou directement dans la barre latérale pour les réorganiser ou les déplacer entre les sections. Paramètres reste toujours visible.
+  sidebarDragNotchHint: Faites glisser pour déplacer librement ou déposez près d'un bord pour ancrer
+  sidebarSectionTop: Section supérieure
+  sidebarSectionBottom: Section inférieure
+  sidebarMoveUp: Monter
+  sidebarMoveDown: Descendre
+  sidebarSwapSection: Déplacer vers l'autre section
+  sidebarHideItem: Masquer de la barre latérale
+  sidebarCustomize: Personnaliser la barre latérale
+  sidebarLockLayout: Verrouiller la disposition
+  sidebarUnlockLayout: Déverrouiller la disposition
+  sidebarLayoutLocked: Disposition verrouillée
+  sidebarLayoutUnlocked: Glisser-déposer actif
+  sidebarFlipOrientation: Inverser l'orientation
+  sidebarDockToEdge: Ancrer au bord
+  sidebarIconSize: Taille des icônes
+  sidebarItemGap: Espacement des icônes
+  sidebarCornerRadius: Rayon des coins
+  sidebarBgOpacity: Opacité de l'arrière-plan
+  sidebarBgBlur: Intensité du flou
+  sidebarIndicatorStyle: Indicateur actif
+  sidebarIndicatorPill: Pilule
+  sidebarIndicatorGlow: Lueur
+  sidebarIndicatorBar: Barre de bord
+  sidebarIndicatorNone: Aucun
+  sidebarHoverEffect: Animation au survol
+  sidebarHoverNone: Aucune
+  sidebarHoverScale: Zoom
+  sidebarHoverLift: Élévation
+  sidebarShowBorder: Bordure en verre
+  sidebarShowBorderHint: Ajouter une discrète bordure translucide autour de la barre latérale
+  sidebarAutoHideShortcutHint: Masquer automatiquement hors survol (Alt+S pour afficher brièvement)
+  sidebarExport: Exporter
+  sidebarExportCopied: Copié
+  sidebarImport: Importer
+  sidebarImportPlaceholder: Collez la configuration JSON exportée de la barre latérale...
+  sidebarImportHint: Collez une configuration JSON précédemment exportée pour l'appliquer
+  sidebarImportInvalid: Configuration JSON de la barre latérale invalide
+  sidebarImportApply: Appliquer
+  sidebarCategoryAll: Tout
+  sidebarCategoryInstance: Instance
+  sidebarCategoryUtility: Utilitaires
   streamerMode: Mode diffusion
   streamerModeDescription: Cela masquera vos informations privées comme les e-mails dans le lanceur.
   theme:

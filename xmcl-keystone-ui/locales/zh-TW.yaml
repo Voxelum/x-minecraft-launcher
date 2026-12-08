@@ -2216,6 +2216,77 @@ setting:
   sidebarShowOnlyPinnedHint: 僅在側邊欄中顯示已固定的實例
   sidebarStyle: 側邊欄樣式
   sidebarStyleHint: 選擇側邊欄的外觀樣式
+  sidebarTabLayout: 版面配置
+  sidebarTabItems: 項目與排序
+  sidebarTabTools: 進階工具
+  sidebarPosLeft: 左側
+  sidebarPosRight: 右側
+  sidebarPosTop: 頂部
+  sidebarPosBottom: 底部
+  sidebarIconShape: 圖示形狀
+  sidebarShapeRounded: 圓角
+  sidebarShapeCircle: 圓形
+  sidebarShapeSquare: 方形
+  sidebarCompact: 精簡模式
+  sidebarCompactHint: 使用較窄的側邊欄與更緊密的圖示間距
+  sidebarShowDividers: 顯示分隔線
+  sidebarShowDividersHint: 在側邊欄各區域之間顯示分隔線
+  sidebarShowInstances: 顯示實例清單
+  sidebarShowInstancesHint: 直接在側邊欄中顯示您的實例與資料夾
+  sidebarShowBackButton: 顯示返回按鈕
+  sidebarShowBackButtonHint: 在側邊欄頂部顯示導覽返回按鈕
+  sidebarShowAddInstance: 顯示新增實例按鈕
+  sidebarShowAddInstanceHint: 在側邊欄中顯示快速建立實例 (+) 按鈕
+  sidebarNotchStyle: 缺口停靠樣式
+  sidebarNotchFloating: 懸浮
+  sidebarNotchAttached: 邊緣停靠
+  sidebarNotchShowTrigger: 顯示邊緣指示器
+  sidebarNotchShowTriggerHint: 當缺口側邊欄隱藏時顯示低調的邊緣膠囊指示條
+  sidebarNotchHideDelay: 自動隱藏延遲
+  sidebarNotchMaxInstances: 可見實例數量
+  sidebarAlwaysVisible: 始終可見
+  sidebarDragHint: 在此處或直接在側邊欄拖曳項目以重新排序或在區域之間移動。設定項目會始終保持可見。
+  sidebarDragNotchHint: 拖曳以自由移動，或放置於邊緣附近以停靠
+  sidebarSectionTop: 頂部區域
+  sidebarSectionBottom: 底部區域
+  sidebarMoveUp: 上移
+  sidebarMoveDown: 下移
+  sidebarSwapSection: 移至另一區域
+  sidebarHideItem: 從側邊欄隱藏
+  sidebarCustomize: 自訂側邊欄
+  sidebarLockLayout: 鎖定版面
+  sidebarUnlockLayout: 解鎖版面
+  sidebarLayoutLocked: 版面已鎖定
+  sidebarLayoutUnlocked: 拖放已啟用
+  sidebarFlipOrientation: 翻轉方向
+  sidebarDockToEdge: 停靠至邊緣
+  sidebarIconSize: 圖示大小
+  sidebarItemGap: 圖示間距
+  sidebarCornerRadius: 圓角半徑
+  sidebarBgOpacity: 背景不透明度
+  sidebarBgBlur: 模糊強度
+  sidebarIndicatorStyle: 作用中指示器
+  sidebarIndicatorPill: 膠囊
+  sidebarIndicatorGlow: 光暈
+  sidebarIndicatorBar: 邊緣條
+  sidebarIndicatorNone: 無
+  sidebarHoverEffect: 懸停動畫
+  sidebarHoverNone: 無
+  sidebarHoverScale: 縮放
+  sidebarHoverLift: 上浮
+  sidebarShowBorder: 玻璃邊框
+  sidebarShowBorderHint: 在側邊欄周圍加入細微的半透明邊緣邊框
+  sidebarAutoHideShortcutHint: 未懸停時自動隱藏（按 Alt+S 快速預覽）
+  sidebarExport: 匯出
+  sidebarExportCopied: 已複製
+  sidebarImport: 匯入
+  sidebarImportPlaceholder: 貼上已匯出的側邊欄 JSON 設定...
+  sidebarImportHint: 貼上先前匯出的 JSON 設定以套用
+  sidebarImportInvalid: 無效的側邊欄設定 JSON
+  sidebarImportApply: 套用
+  sidebarCategoryAll: 全部
+  sidebarCategoryInstance: 實例
+  sidebarCategoryUtility: 實用工具
   streamerMode: 螢幕分享模式
   streamerModeDescription: 此功能可以保護您的隱私。開啟後，您的電子郵件等隱私資訊將會被隱藏。
   theme:

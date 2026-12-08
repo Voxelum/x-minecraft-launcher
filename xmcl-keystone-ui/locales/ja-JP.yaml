@@ -2156,6 +2156,77 @@ setting:
   sidebarShowOnlyPinnedHint: サイドバーにピン留めされたインスタンスのみを表示する
   sidebarStyle: サイドバーのスタイル
   sidebarStyleHint: クラシックとモダンなノッチデザインから選択
+  sidebarTabLayout: レイアウト
+  sidebarTabItems: 項目と並び順
+  sidebarTabTools: その他のツール
+  sidebarPosLeft: 左
+  sidebarPosRight: 右
+  sidebarPosTop: 上
+  sidebarPosBottom: 下
+  sidebarIconShape: アイコンの形状
+  sidebarShapeRounded: 角丸
+  sidebarShapeCircle: 円形
+  sidebarShapeSquare: 四角形
+  sidebarCompact: コンパクトモード
+  sidebarCompactHint: よりスリムなサイドバーと狭いアイコン間隔を使用します
+  sidebarShowDividers: 区切り線を表示
+  sidebarShowDividersHint: サイドバーのセクション間に区切り線を表示します
+  sidebarShowInstances: インスタンス一覧を表示
+  sidebarShowInstancesHint: インスタンスとフォルダをサイドバー内に直接表示します
+  sidebarShowBackButton: 戻るボタンを表示
+  sidebarShowBackButtonHint: サイドバーの上部にナビゲーションの戻るボタンを表示します
+  sidebarShowAddInstance: インスタンス追加ボタンを表示
+  sidebarShowAddInstanceHint: サイドバーにクイックインスタンス作成 (+) ボタンを表示します
+  sidebarNotchStyle: ノッチのドックスタイル
+  sidebarNotchFloating: フローティング
+  sidebarNotchAttached: エッジドック
+  sidebarNotchShowTrigger: エッジインジケーターを表示
+  sidebarNotchShowTriggerHint: ノッチサイドバーが非表示のときに控えめなエッジピルを表示します
+  sidebarNotchHideDelay: 自動非表示の遅延
+  sidebarNotchMaxInstances: 表示するインスタンス数
+  sidebarAlwaysVisible: 常に表示
+  sidebarDragHint: ここまたはサイドバー上で項目をドラッグして並び替えやセクション間の移動ができます。設定は常に表示されます。
+  sidebarDragNotchHint: ドラッグで自由に移動、または端の近くにドロップしてドッキング
+  sidebarSectionTop: 上部セクション
+  sidebarSectionBottom: 下部セクション
+  sidebarMoveUp: 上へ移動
+  sidebarMoveDown: 下へ移動
+  sidebarSwapSection: 別のセクションへ移動
+  sidebarHideItem: サイドバーから隠す
+  sidebarCustomize: サイドバーをカスタマイズ
+  sidebarLockLayout: レイアウトをロック
+  sidebarUnlockLayout: レイアウトのロックを解除
+  sidebarLayoutLocked: レイアウトはロック中
+  sidebarLayoutUnlocked: ドラッグ＆ドロップ有効
+  sidebarFlipOrientation: 向きを反転
+  sidebarDockToEdge: 端にドッキング
+  sidebarIconSize: アイコンサイズ
+  sidebarItemGap: アイコン間隔
+  sidebarCornerRadius: 角の丸み
+  sidebarBgOpacity: 背景の不透明度
+  sidebarBgBlur: ぼかしの強さ
+  sidebarIndicatorStyle: アクティブインジケーター
+  sidebarIndicatorPill: ピル
+  sidebarIndicatorGlow: グロー
+  sidebarIndicatorBar: エッジバー
+  sidebarIndicatorNone: なし
+  sidebarHoverEffect: ホバーアニメーション
+  sidebarHoverNone: なし
+  sidebarHoverScale: ズーム
+  sidebarHoverLift: リフト
+  sidebarShowBorder: グラスボーダー
+  sidebarShowBorderHint: サイドバーの周囲に控えめな半透明の枠線を追加します
+  sidebarAutoHideShortcutHint: ホバーしていないときに自動的に非表示（Alt+S で一時表示）
+  sidebarExport: エクスポート
+  sidebarExportCopied: コピーしました
+  sidebarImport: インポート
+  sidebarImportPlaceholder: エクスポートしたサイドバーの JSON 設定を貼り付け...
+  sidebarImportHint: 以前にエクスポートした JSON 設定を貼り付けて適用します
+  sidebarImportInvalid: 無効なサイドバー設定 JSON です
+  sidebarImportApply: 適用
+  sidebarCategoryAll: すべて
+  sidebarCategoryInstance: インスタンス
+  sidebarCategoryUtility: ユーティリティ
   streamerMode: ストリーミングモード
   streamerModeDescription: ランチャーでメールアドレスのような機密性の高い情報を隠します。
   theme:

@@ -1997,6 +1997,77 @@ setting:
   sidebarScale: Kenar Çubuğu Ölçeği
   sidebarStyle: Kenar Çubuğu Stili
   sidebarStyleHint: Klasik ve modern çentik tasarımı arasında seçim yapın
+  sidebarTabLayout: Düzen
+  sidebarTabItems: Öğeler ve Sıralama
+  sidebarTabTools: Ek Araçlar
+  sidebarPosLeft: Sol
+  sidebarPosRight: Sağ
+  sidebarPosTop: Üst
+  sidebarPosBottom: Alt
+  sidebarIconShape: Simge Şekli
+  sidebarShapeRounded: Yuvarlatılmış
+  sidebarShapeCircle: Daire
+  sidebarShapeSquare: Kare
+  sidebarCompact: Kompakt Mod
+  sidebarCompactHint: Daha dar simge aralığıyla daha ince bir kenar çubuğu kullan
+  sidebarShowDividers: Ayırıcıları Göster
+  sidebarShowDividersHint: Kenar çubuğu bölümleri arasında ayırıcı çizgiler göster
+  sidebarShowInstances: Örnek Listesini Göster
+  sidebarShowInstancesHint: Örneklerinizi ve klasörlerinizi doğrudan kenar çubuğunda göster
+  sidebarShowBackButton: Geri Düğmesini Göster
+  sidebarShowBackButtonHint: Kenar çubuğunun üst kısmında geri gezinme düğmesini göster
+  sidebarShowAddInstance: Örnek Ekle Düğmesini Göster
+  sidebarShowAddInstanceHint: Kenar çubuğunda hızlı örnek oluşturma (+) düğmesini göster
+  sidebarNotchStyle: Çentik Yerleştirme Stili
+  sidebarNotchFloating: Yüzen
+  sidebarNotchAttached: Kenara Sabitlenmiş
+  sidebarNotchShowTrigger: Kenar Göstergesini Göster
+  sidebarNotchShowTriggerHint: Çentik kenar çubuğu gizliyken kenarda hafif bir gösterge göster
+  sidebarNotchHideDelay: Otomatik Gizleme Gecikmesi
+  sidebarNotchMaxInstances: Görünür Örnekler
+  sidebarAlwaysVisible: Her zaman görünür
+  sidebarDragHint: Sıralamak veya bölümler arasında taşımak için öğeleri buraya ya da doğrudan kenar çubuğuna sürükleyin. Ayarlar her zaman görünür kalır.
+  sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir kenara yakın bırakın
+  sidebarSectionTop: Üst Bölüm
+  sidebarSectionBottom: Alt Bölüm
+  sidebarMoveUp: Yukarı Taşı
+  sidebarMoveDown: Aşağı Taşı
+  sidebarSwapSection: Diğer Bölüme Taşı
+  sidebarHideItem: Kenar Çubuğundan Gizle
+  sidebarCustomize: Kenar Çubuğunu Özelleştir
+  sidebarLockLayout: Düzeni Kilitle
+  sidebarUnlockLayout: Düzen Kilidini Aç
+  sidebarLayoutLocked: Düzen Kilitli
+  sidebarLayoutUnlocked: Sürükle ve Bırak Etkin
+  sidebarFlipOrientation: Yönü Çevir
+  sidebarDockToEdge: Kenara Sabitle
+  sidebarIconSize: Simge Boyutu
+  sidebarItemGap: Simge Aralığı
+  sidebarCornerRadius: Köşe Yuvarlaklığı
+  sidebarBgOpacity: Arka Plan Opaklığı
+  sidebarBgBlur: Bulanıklık Yoğunluğu
+  sidebarIndicatorStyle: Etkin Gösterge
+  sidebarIndicatorPill: Hap
+  sidebarIndicatorGlow: Parlama
+  sidebarIndicatorBar: Kenar Çubuğu Çizgisi
+  sidebarIndicatorNone: Yok
+  sidebarHoverEffect: Üzerine Gelme Animasyonu
+  sidebarHoverNone: Yok
+  sidebarHoverScale: Yakınlaştır
+  sidebarHoverLift: Yükselt
+  sidebarShowBorder: Cam Kenarlık
+  sidebarShowBorderHint: Kenar çubuğunun etrafına hafif, yarı saydam bir kenarlık ekle
+  sidebarAutoHideShortcutHint: Üzerine gelinmediğinde otomatik gizle (göz atmak için Alt+S)
+  sidebarExport: Dışa Aktar
+  sidebarExportCopied: Kopyalandı
+  sidebarImport: İçe Aktar
+  sidebarImportPlaceholder: Dışa aktarılan kenar çubuğu JSON yapılandırmasını yapıştırın...
+  sidebarImportHint: Uygulamak için daha önce dışa aktarılan bir JSON yapılandırması yapıştırın
+  sidebarImportInvalid: Geçersiz kenar çubuğu JSON yapılandırması
+  sidebarImportApply: Uygula
+  sidebarCategoryAll: Tümü
+  sidebarCategoryInstance: Örnek
+  sidebarCategoryUtility: Yardımcı Araçlar
   streamerMode: Yayıncı Modu
   streamerModeDescription: Bu, başlatıcıda e-posta gibi özel bilgilerinizi gizleyecektir.
   theme:

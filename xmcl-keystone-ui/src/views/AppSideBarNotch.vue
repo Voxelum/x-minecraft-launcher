@@ -4,16 +4,16 @@
     data-testid="app-sidebar"
     class="sidebar-notch-wrapper"
     :class="wrapperClasses"
+    :style="freeWrapperStyles"
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
-    <!-- Trigger zone for detecting hover when sidebar is hidden -->
     <div
-      v-if="autoHide"
+      v-if="autoHide && !isFreeFloating"
       class="sidebar-trigger"
-      :class="triggerClasses"
+      :class="[triggerClasses, { 'sidebar-trigger--silent': !notchShowTrigger }]"
     />
-    
+
     <div
       class="sidebar-notch"
       :class="sidebarClasses"
@@ -21,126 +21,139 @@
     >
       <div
         ref="container"
+        v-context-menu="getSidebarMenuItems"
         class="sidebar-notch__container"
+        :class="containerClasses"
         :style="containerStyles"
+        @dragover.prevent
       >
-        <!-- My Stuff -->
-        <AppSideBarNotchItem
-          id="my-stuff-button"
-          data-testid="nav-accounts"
-          :icon-size="iconSize"
-          :tooltip="() => ({ text: t('myStuff'), direction: tooltipDirection })"
-          to="/me"
-          @contextmenu.prevent="onAccountContextMenu"
+        <div
+          v-if="!lockLayout"
+          v-shared-tooltip="() => ({ text: t('setting.sidebarDragNotchHint'), direction: tooltipDirection })"
+          class="sidebar-notch__grip non-moveable"
+          @pointerdown="onGripPointerDown"
         >
-          <PlayerAvatar
-            class="overflow-hidden rounded-full"
-            :src="gameProfile?.textures?.SKIN?.url"
-            :dimension="28"
-          />
-        </AppSideBarNotchItem>
-
-        <!-- Store -->
-        <AppSideBarNotchItem
-          v-if="true"
-          data-testid="nav-store"
-          icon="store"
-          :icon-size="iconSize"
-          :tooltip="() => ({ text: t('store.name', 2), direction: tooltipDirection })"
-          to="/store"
-        />
-
-        <div class="sidebar-notch__divider moveable" />
-
-        <!-- Instance List (compact mode) -->
-        <div class="sidebar-notch__instances">
-          
+          <v-icon :size="15">drag_indicator</v-icon>
         </div>
-        <template v-for="i of instanceItems" :key="typeof i === 'string' ? i : i.id">
-          <AppSideBarNotchItemInstance
-            v-if="typeof i === 'string'"
-            clickable
-            :path="i"
-            :direction="tooltipDirection"
-          />
-          <AppSideBarNotchItemGroup
-            v-else
-            :group="i"
-            :direction="tooltipDirection"
-          />
-        </template>
+
+        <div
+          class="sidebar-notch__section"
+          @dragover.prevent
+          @drop.prevent="onDropToSection('top')"
+        >
+          <AppSideBarNotchItem
+            v-for="item in visibleTopItems"
+            :key="item.id"
+            :id="item.domId"
+            :data-testid="item.testId"
+            :icon-size="resolvedIconSize"
+            :tooltip="() => ({ text: item.label(), direction: tooltipDirection })"
+            :context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
+            :to="item.to"
+            :clickable="Boolean(item.action)"
+            :active="item.active ? item.active() : undefined"
+            :drag-over="dragOverId === item.id"
+            :draggable="!lockLayout"
+            @click="item.action?.()"
+            @contextmenu.prevent.stop="item.id === 'myStuff' ? onAccountContextMenu($event) : undefined"
+            @dragstart="onItemDragStart(item.id, $event)"
+            @dragover.prevent="onItemDragOver(item.id)"
+            @dragleave="onItemDragLeave(item.id)"
+            @drop.stop.prevent="onItemDrop(item.id, 'top')"
+            @dragend="onItemDragEnd"
+          >
+            <AppSideBarItemContent
+              :item="item"
+              icon-class="sidebar-notch-item__icon"
+              :icon-size="resolvedIconSize"
+              :avatar-url="gameProfile?.textures?.SKIN?.url"
+              :avatar-dimension="avatarDimension"
+              :agent-confirmation-pending="agentConfirmationPending"
+              :agent-running-in-background="agentRunningInBackground"
+              :has-update-badge="hasUpdateBadge"
+              :active-task-count="activeTaskCount"
+              :is-active-instance-launching="isActiveInstanceLaunching"
+              :is-active-instance-running="isActiveInstanceRunning"
+            />
+          </AppSideBarNotchItem>
+        </div>
+
+        <div v-if="showDividers && showInstances && visibleTopItems.length > 0" class="sidebar-notch__divider moveable" />
+
+        <div v-if="showInstances" class="sidebar-notch__instances">
+          <template v-for="i of instanceItems" :key="typeof i === 'string' ? i : i.id">
+            <AppSideBarNotchItemInstance
+              v-if="typeof i === 'string'"
+              clickable
+              :path="i"
+              :direction="tooltipDirection"
+            />
+            <AppSideBarNotchItemGroup
+              v-else
+              :group="i"
+              :color="i.color || defaultColor"
+              :direction="tooltipDirection"
+              @group="group($event, i)"
+              @setting="edit($event.id, { name: $event.name, color: $event.color, icon: $event.icon })"
+            />
+          </template>
+        </div>
+
         <AppSideBarNotchItem
+          v-if="showInstances && showAddInstanceButton"
           data-testid="nav-add-instance"
           icon="add"
-          :icon-size="iconSize"
-          :tooltip="() => t('instances.add')"
+          :icon-size="resolvedIconSize"
+          :tooltip="() => ({ text: t('instances.add'), direction: tooltipDirection })"
           clickable
           @click="showAddInstance()"
         />
 
         <div class="sidebar-notch__spacer" />
 
-        <!-- Agent -->
-        <AppSideBarNotchItem
-          data-testid="nav-agent"
-          icon="smart_toy"
-          :icon-size="iconSize"
-          :tooltip="() => ({ text: agentAriaLabel, direction: tooltipDirection })"
-          clickable
-          @click="openAgent"
+        <div v-if="showDividers && visibleBottomItems.length > 0" class="sidebar-notch__divider moveable" />
+
+        <div
+          class="sidebar-notch__section"
+          @dragover.prevent
+          @drop.prevent="onDropToSection('bottom')"
         >
-          <v-badge
-            v-if="agentConfirmationPending"
-            data-testid="nav-agent-confirmation"
-            color="warning"
-            dot
-            location="top end"
+          <AppSideBarNotchItem
+            v-for="item in visibleBottomItems"
+            :key="item.id"
+            :id="item.domId"
+            :data-testid="item.testId"
+            :icon-size="resolvedIconSize"
+            :tooltip="() => ({ text: item.label(), direction: tooltipDirection })"
+            :context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
+            :to="item.to"
+            :clickable="Boolean(item.action)"
+            :active="item.active ? item.active() : undefined"
+            :drag-over="dragOverId === item.id"
+            :draggable="!lockLayout"
+            @click="item.action?.()"
+            @contextmenu.prevent.stop="item.id === 'myStuff' ? onAccountContextMenu($event) : undefined"
+            @dragstart="onItemDragStart(item.id, $event)"
+            @dragover.prevent="onItemDragOver(item.id)"
+            @dragleave="onItemDragLeave(item.id)"
+            @drop.stop.prevent="onItemDrop(item.id, 'bottom')"
+            @dragend="onItemDragEnd"
           >
-            <v-icon class="sidebar-notch-item__icon" color="warning" :size="iconSize">priority_high</v-icon>
-          </v-badge>
-          <v-progress-circular
-            v-else-if="agentRunningInBackground"
-            data-testid="nav-agent-running"
-            class="sidebar-notch-item__icon"
-            color="primary"
-            indeterminate
-            :size="iconSize"
-            :width="2"
-          />
-          <v-icon v-else class="sidebar-notch-item__icon" :size="iconSize">smart_toy</v-icon>
-        </AppSideBarNotchItem>
-
-        <!-- Multiplayer -->
-        <AppSideBarNotchItem
-          data-testid="nav-multiplayer"
-          icon="hub"
-          :icon-size="iconSize"
-          :tooltip="() => ({ text: t('multiplayer.togetherName'), direction: tooltipDirection })"
-          clickable
-          :active="isMultiplayerActive"
-          @click="goMultiplayer"
-        />
-
-        <div class="sidebar-notch__divider moveable" />
-
-        <!-- Settings -->
-        <AppSideBarNotchItem
-          data-testid="nav-settings"
-          :icon-size="iconSize"
-          :tooltip="() => ({ text: t('setting.name', 2), direction: tooltipDirection })"
-          to="/setting"
-        >
-          <v-badge
-            right
-            overlap
-            :model-value="state?.updateStatus !== 'none'"
-          >
-            <template #badge>
-              <span>{{ 1 }}</span>
-            </template>
-            <v-icon class="sidebar-notch-item__icon" :size="iconSize">settings</v-icon>
-          </v-badge>
-        </AppSideBarNotchItem>
+            <AppSideBarItemContent
+              :item="item"
+              icon-class="sidebar-notch-item__icon"
+              :icon-size="resolvedIconSize"
+              :avatar-url="gameProfile?.textures?.SKIN?.url"
+              :avatar-dimension="avatarDimension"
+              :agent-confirmation-pending="agentConfirmationPending"
+              :agent-running-in-background="agentRunningInBackground"
+              :has-update-badge="hasUpdateBadge"
+              :active-task-count="activeTaskCount"
+              :is-active-instance-launching="isActiveInstanceLaunching"
+              :is-active-instance-running="isActiveInstanceRunning"
+            />
+          </AppSideBarNotchItem>
+        </div>
       </div>
     </div>
 
@@ -152,25 +165,62 @@
 </template>
 
 <script lang="ts" setup>
-import PlayerAvatar from '@/components/PlayerAvatar.vue'
-import { useAgentChatEntry, useAgentChatStatus } from '@/composables/agentChat'
 import { useDialog } from '@/composables/dialog'
-import { useInstanceGroup } from '@/composables/instanceGroup'
-import { kMultiplayerEntry } from '@/composables/multiplayerEntry'
+import { useInstanceGroup, useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kInstances } from '@/composables/instances'
-import { kSettingsState } from '@/composables/setting'
-import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import {
+  useSidebarContextMenu,
+  useSidebarItemCatalog,
+  useSidebarItemDragDrop,
+  type SidebarItemMeta,
+} from '@/composables/sidebarItems'
+import {
+  ICON_SHAPE_RADIUS,
+  useInjectSidebarSettings,
+} from '@/composables/sidebarSettings'
 import { kTheme } from '@/composables/theme'
 import { kUserContext } from '@/composables/user'
+import { vContextMenu } from '@/directives/contextMenu'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
-import { computed, ref } from 'vue'
+import { useEventListener } from '@vueuse/core'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import AppSideBarAccountMenu from './AppSideBarAccountMenu.vue'
+import AppSideBarItemContent from './AppSideBarItemContent.vue'
 import AppSideBarNotchItem from './AppSideBarNotchItem.vue'
 import AppSideBarNotchItemGroup from './AppSideBarNotchItemGroup.vue'
 import AppSideBarNotchItemInstance from './AppSideBarNotchItemInstance.vue'
 
+const ALIGN_TO_JUSTIFY: Record<string, string> = {
+  start: 'flex-start',
+  center: 'center',
+  end: 'flex-end',
+}
+
+const ORIGIN_V_MAP: Record<string, string> = {
+  start: 'top',
+  center: 'center',
+  end: 'bottom',
+}
+
+const ORIGIN_H_MAP: Record<string, string> = {
+  start: 'left',
+  center: 'center',
+  end: 'right',
+}
+
+const TOOLTIP_DIRECTION_MAP: Record<string, 'left' | 'right' | 'top' | 'bottom'> = {
+  left: 'right',
+  right: 'left',
+  top: 'bottom',
+  bottom: 'top',
+}
+
+const EDGE_SNAP_THRESHOLD = 44
+
 const accountMenu = ref<InstanceType<typeof AppSideBarAccountMenu>>()
+const container = ref<HTMLDivElement | null>(null)
 
 function onAccountContextMenu(event: MouseEvent) {
   accountMenu.value?.open(event)
@@ -178,42 +228,117 @@ function onAccountContextMenu(event: MouseEvent) {
 
 const { blurSidebar, sideBarColor } = injection(kTheme)
 const { instances } = injection(kInstances)
-const { state } = injection(kSettingsState)
 const { gameProfile } = injection(kUserContext)
-const { request: openMultiplayer } = injection(kMultiplayerEntry)
-const { position, align, scale, autoHide } = useInjectSidebarSettings()
+const {
+  position,
+  align,
+  scale,
+  autoHide,
+  pinnedInstancesSet,
+  showOnlyPinned,
+  compact,
+  iconShape,
+  iconSize,
+  itemGap,
+  cornerRadius,
+  bgOpacity,
+  bgBlur,
+  lockLayout,
+  showBorder,
+  showDividers,
+  showInstances,
+  showAddInstanceButton,
+  notchMaxInstances,
+  notchShowTrigger,
+  notchStyle,
+  notchHideDelay,
+  notchFreePos,
+  notchFreeOrientation,
+  topItems,
+  bottomItems,
+  isItemVisible,
+  reorderItem,
+} = useInjectSidebarSettings()
+
+const {
+  catalog,
+  agentRunningInBackground,
+  agentConfirmationPending,
+  hasUpdateBadge,
+  activeTaskCount,
+  isActiveInstanceLaunching,
+  isActiveInstanceRunning,
+} = useSidebarItemCatalog()
+
+const { getSidebarMenuItems, getItemMenuItems } = useSidebarContextMenu()
 const { show: showAddInstance } = useDialog(AddInstanceDialogKey)
-const { open: openAgent } = useAgentChatEntry()
-const agentChatStatus = useAgentChatStatus()
-const agentRunningInBackground = computed(() => agentChatStatus.running.value && !agentChatStatus.shown.value)
-const agentConfirmationPending = agentChatStatus.confirmationPending
-
 const { t } = useI18n()
-const route = useRoute()
-const agentAriaLabel = computed(() => agentConfirmationPending.value ? `${t('agent.title')}: ${t('agent.confirmPending')}` : t('agent.title'))
-const isMultiplayerActive = computed(() => route.path === '/multiplayer')
 
-// Hover state for auto-hide
+const visibleTopItems = computed<SidebarItemMeta[]>(() =>
+  topItems.value
+    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .map(id => catalog[id]),
+)
+
+const visibleBottomItems = computed<SidebarItemMeta[]>(() =>
+  bottomItems.value
+    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .map(id => catalog[id]),
+)
+
 const isHovered = ref(false)
+const isDraggingPanel = ref(false)
+const dragPreviewPos = ref<{ x: number; y: number } | null>(null)
 let hideTimeout: ReturnType<typeof setTimeout> | null = null
 
-const isHorizontal = computed(() => position.value === 'top' || position.value === 'bottom')
-const isVertical = computed(() => position.value === 'left' || position.value === 'right')
-const iconSize = computed(() => isHorizontal.value ? 20 : 22)
+const {
+  dragOverId,
+  onItemDragStart,
+  onItemDragOver,
+  onItemDragLeave,
+  onItemDrop,
+  onDropToSection,
+  onItemDragEnd,
+} = useSidebarItemDragDrop(reorderItem, lockLayout)
 
-const shouldHide = computed(() => autoHide.value && !isHovered.value)
+const isFreeFloating = computed(() => Boolean(notchFreePos.value) || isDraggingPanel.value)
+const isHorizontal = computed(() =>
+  isFreeFloating.value
+    ? notchFreeOrientation.value === 'horizontal'
+    : (position.value === 'top' || position.value === 'bottom'),
+)
+const isVertical = computed(() => !isHorizontal.value)
 
-// Wrapper classes for positioning
+const effectiveItemSize = computed(() => (compact.value ? Math.max(30, iconSize.value - 8) : Math.max(32, iconSize.value - 4)))
+const resolvedIconSize = computed(() => Math.max(16, Math.round(effectiveItemSize.value * 0.54)))
+const avatarDimension = computed(() => Math.max(22, effectiveItemSize.value - 12))
+const effectiveGap = computed(() => (compact.value ? Math.max(1, Math.floor(itemGap.value / 2)) : itemGap.value))
+const effectiveBlur = computed(() => bgBlur.value ?? blurSidebar.value)
+const effectiveBgColor = computed(() =>
+  `color-mix(in srgb, ${sideBarColor.value} ${bgOpacity.value}%, transparent)`,
+)
+
+const shouldHide = computed(() => !isFreeFloating.value && autoHide.value && !isHovered.value)
+
 const wrapperClasses = computed(() => ({
-  'wrapper--left': position.value === 'left',
-  'wrapper--right': position.value === 'right',
-  'wrapper--top': position.value === 'top',
-  'wrapper--bottom': position.value === 'bottom',
-  'wrapper--auto-hide': autoHide.value,
+  'wrapper--left': !isFreeFloating.value && position.value === 'left',
+  'wrapper--right': !isFreeFloating.value && position.value === 'right',
+  'wrapper--top': !isFreeFloating.value && position.value === 'top',
+  'wrapper--bottom': !isFreeFloating.value && position.value === 'bottom',
+  'wrapper--auto-hide': !isFreeFloating.value && autoHide.value,
+  'wrapper--free': isFreeFloating.value,
   'wrapper--hovered': isHovered.value,
 }))
 
-// Trigger zone classes
+const freeWrapperStyles = computed(() => {
+  const pos = dragPreviewPos.value ?? notchFreePos.value
+  if (!pos) return undefined
+  return {
+    left: `${pos.x}px`,
+    top: `${pos.y}px`,
+  }
+})
+
 const triggerClasses = computed(() => ({
   'trigger--left': position.value === 'left',
   'trigger--right': position.value === 'right',
@@ -224,165 +349,203 @@ const triggerClasses = computed(() => ({
 const sidebarClasses = computed(() => ({
   'sidebar-notch--horizontal': isHorizontal.value,
   'sidebar-notch--vertical': isVertical.value,
-  'sidebar-notch--top': position.value === 'top',
-  'sidebar-notch--bottom': position.value === 'bottom',
-  'sidebar-notch--left': position.value === 'left',
-  'sidebar-notch--right': position.value === 'right',
+  'sidebar-notch--top': !isFreeFloating.value && position.value === 'top',
+  'sidebar-notch--bottom': !isFreeFloating.value && position.value === 'bottom',
+  'sidebar-notch--left': !isFreeFloating.value && position.value === 'left',
+  'sidebar-notch--right': !isFreeFloating.value && position.value === 'right',
+  'sidebar-notch--attached': !isFreeFloating.value && notchStyle.value === 'attached',
   'sidebar-notch--hidden': shouldHide.value,
+  'sidebar-notch--dragging': isDraggingPanel.value,
+}))
+
+const containerClasses = computed(() => ({
+  'sidebar-notch__container--compact': compact.value,
+  'sidebar-notch__container--attached': !isFreeFloating.value && notchStyle.value === 'attached',
+  'sidebar-notch__container--borderless': !showBorder.value,
 }))
 
 const containerStyles = computed(() => {
-  const styles: any = {
-    backgroundColor: sideBarColor.value,
+  const originX = isFreeFloating.value
+    ? 'top left'
+    : `${isVertical.value ? position.value : (ORIGIN_H_MAP[align.value] || 'center')} ${isVertical.value ? (ORIGIN_V_MAP[align.value] || 'center') : position.value}`
+
+  return {
+    backgroundColor: effectiveBgColor.value,
     transform: `scale(${scale.value / 100})`,
-    backdropFilter: blurSidebar.value ? `blur(${blurSidebar.value}px)` : 'none',
+    backdropFilter: `blur(${effectiveBlur.value}px)`,
+    transformOrigin: originX,
+    gap: `${effectiveGap.value}px`,
+    borderRadius: `${cornerRadius.value}px`,
+    '--notch-item-radius': ICON_SHAPE_RADIUS[iconShape.value],
+    '--notch-item-size': `${effectiveItemSize.value}px`,
   }
-  
-  let originX = 'center'
-  let originY = 'center'
-
-  if (isVertical.value) {
-    originX = position.value === 'left' ? 'left' : 'right'
-    if (align.value === 'start') originY = 'top'
-    if (align.value === 'end') originY = 'bottom'
-  } else {
-    originY = position.value === 'top' ? 'top' : 'bottom'
-    if (align.value === 'start') originX = 'left'
-    if (align.value === 'end') originX = 'right'
-  }
-  
-  styles.transformOrigin = `${originX} ${originY}`
-  return styles
 })
 
-const wrapperStyles = computed(() => {
-  const styles: any = {
-  }
-
-  if (isVertical.value) {
-    if (align.value === 'start') styles.justifyContent = 'flex-start'
-    if (align.value === 'center') styles.justifyContent = 'center'
-    if (align.value === 'end') styles.justifyContent = 'flex-end'
-  } else {
-    if (align.value === 'start') styles.justifyContent = 'flex-start'
-    if (align.value === 'center') styles.justifyContent = 'center'
-    if (align.value === 'end') styles.justifyContent = 'flex-end'
-  }
-
-  return styles
-})
+const wrapperStyles = computed(() => ({
+  justifyContent: isFreeFloating.value ? 'flex-start' : (ALIGN_TO_JUSTIFY[align.value] || 'center'),
+}))
 
 const tooltipDirection = computed(() => {
-  if (isVertical.value) {
-    return position.value === 'left' ? 'right' : 'left'
-  } else {
-    return position.value === 'top' ? 'bottom' : 'top'
+  if (isFreeFloating.value) {
+    const pos = dragPreviewPos.value ?? notchFreePos.value
+    if (isHorizontal.value) {
+      return pos && pos.y > window.innerHeight / 2 ? 'top' : 'bottom'
+    }
+    return pos && pos.x > window.innerWidth / 2 ? 'left' : 'right'
   }
+  return TOOLTIP_DIRECTION_MAP[position.value] || 'right'
 })
 
-function onMouseEnter() {
+function onGripPointerDown(event: PointerEvent) {
+  if (lockLayout.value || event.button !== 0 || !container.value) return
+  event.preventDefault()
+  clearHideTimer()
+  const rect = container.value.getBoundingClientRect()
+  const offsetX = event.clientX - rect.left
+  const offsetY = event.clientY - rect.top
+  isDraggingPanel.value = true
+  dragPreviewPos.value = { x: rect.left, y: rect.top }
+
+  const onMove = (e: PointerEvent) => {
+    const maxX = Math.max(8, window.innerWidth - rect.width - 8)
+    const maxY = Math.max(32, window.innerHeight - rect.height - 8)
+    const x = Math.min(maxX, Math.max(8, e.clientX - offsetX))
+    const y = Math.min(maxY, Math.max(32, e.clientY - offsetY))
+    dragPreviewPos.value = { x: Math.round(x), y: Math.round(y) }
+  }
+
+  const onUp = (e: PointerEvent) => {
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerup', onUp)
+    const finalPos = dragPreviewPos.value
+    isDraggingPanel.value = false
+    dragPreviewPos.value = null
+    if (!finalPos) return
+
+    if (e.clientX <= EDGE_SNAP_THRESHOLD) {
+      position.value = 'left'
+      notchFreePos.value = null
+    } else if (e.clientX >= window.innerWidth - EDGE_SNAP_THRESHOLD) {
+      position.value = 'right'
+      notchFreePos.value = null
+    } else if (e.clientY <= EDGE_SNAP_THRESHOLD + 20) {
+      position.value = 'top'
+      notchFreePos.value = null
+    } else if (e.clientY >= window.innerHeight - EDGE_SNAP_THRESHOLD) {
+      position.value = 'bottom'
+      notchFreePos.value = null
+    } else {
+      notchFreePos.value = finalPos
+    }
+  }
+
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerup', onUp)
+}
+
+function clearHideTimer() {
   if (hideTimeout) {
     clearTimeout(hideTimeout)
     hideTimeout = null
   }
+}
+
+function scheduleHide(delay?: number) {
+  clearHideTimer()
+  hideTimeout = setTimeout(() => {
+    isHovered.value = false
+    hideTimeout = null
+  }, delay ?? Math.max(300, notchHideDelay.value))
+}
+
+function onMouseEnter() {
+  clearHideTimer()
   isHovered.value = true
 }
 
-function onMouseLeave(e: MouseEvent) {
-  if (!autoHide.value) return
-  
-  hideTimeout = setTimeout(() => {
-    isHovered.value = false
-  }, 2500)
+function onMouseLeave() {
+  if (!autoHide.value || isFreeFloating.value) return
+  scheduleHide()
 }
 
-
-function goMultiplayer() {
-  openMultiplayer()
-}
+useEventListener(window, 'keydown', (e: KeyboardEvent) => {
+  if (!autoHide.value || isFreeFloating.value || !e.altKey || e.key.toLowerCase() !== 's') return
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return
+  const target = e.target as HTMLElement | null
+  if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return
+  e.preventDefault()
+  clearHideTimer()
+  isHovered.value = !isHovered.value
+})
 
 watch([autoHide, align, position, scale], ([newAutoHide]) => {
-  if (newAutoHide) {
+  if (newAutoHide && !isFreeFloating.value) {
     isHovered.value = true
-    if (hideTimeout) clearTimeout(hideTimeout)
-    hideTimeout = setTimeout(() => {
-      isHovered.value = false
-    }, 2500)
+    scheduleHide(2200)
+  } else {
+    clearHideTimer()
   }
 })
 
-const { groups } = useInstanceGroup()
-const { pinnedInstances, showOnlyPinned } = useInjectSidebarSettings()
+onBeforeUnmount(clearHideTimer)
+
+const { groups, group, edit } = useInstanceGroup()
+const defaultColor = useInstanceGroupDefaultColor()
+
+const instanceByPath = computed(() => new Map(instances.value.map(inst => [inst.path, inst])))
 
 const instanceItems = computed(() => {
-  // Create a map for quick instance lookup
-  const instanceMap = new Map(instances.value.map(inst => [inst.path, inst]))
-  const pinnedSet = new Set(pinnedInstances.value)
-  
-  // Check if an item (instance or group) is pinned
-  const isPinned = (item: typeof groups.value[0]): boolean => {
-    if (typeof item === 'string') {
-      return pinnedSet.has(item)
-    } else {
-      // For groups, check if any instance in the group is pinned
-      return item.instances.some(path => pinnedSet.has(path))
-    }
-  }
-  
-  // Get the most recent access time for an item (instance or group)
-  const getAccessTime = (item: typeof groups.value[0]): number => {
-    if (typeof item === 'string') {
-      return instanceMap.get(item)?.lastAccessDate ?? 0
-    } else {
-      // For groups, use the most recent access time among all instances in the group
-      return Math.max(...item.instances.map(path => instanceMap.get(path)?.lastAccessDate ?? 0))
-    }
-  }
-  
-  // Filter by pinned if showOnlyPinned is enabled
-  let items = [...groups.value]
-  if (showOnlyPinned.value) {
-    items = items.filter(isPinned)
-  }
-  
-  // Sort: pinned first, then by most recent access time (descending)
-  return items
+  const instanceMap = instanceByPath.value
+  const pinnedSet = pinnedInstancesSet.value
+
+  const isPinned = (item: typeof groups.value[0]): boolean =>
+    typeof item === 'string'
+      ? pinnedSet.has(item)
+      : item.instances.some(path => pinnedSet.has(path))
+
+  const getAccessTime = (item: typeof groups.value[0]): number =>
+    typeof item === 'string'
+      ? (instanceMap.get(item)?.lastAccessDate ?? 0)
+      : Math.max(...item.instances.map(path => instanceMap.get(path)?.lastAccessDate ?? 0))
+
+  const base = showOnlyPinned.value ? groups.value.filter(isPinned) : [...groups.value]
+
+  return base
     .sort((a, b) => {
-      const aPinned = isPinned(a)
-      const bPinned = isPinned(b)
-      if (aPinned && !bPinned) return -1
-      if (!aPinned && bPinned) return 1
-      return getAccessTime(b) - getAccessTime(a)
+      const diff = Number(isPinned(b)) - Number(isPinned(a))
+      return diff !== 0 ? diff : getAccessTime(b) - getAccessTime(a)
     })
-    .slice(0, 4)
+    .slice(0, Math.max(1, notchMaxInstances.value))
 })
 </script>
 
 <style scoped>
-/* Wrapper positioning */
 .sidebar-notch-wrapper {
   position: relative;
   display: flex;
   z-index: 10;
   pointer-events: none;
-   /* Let clicks pass through wrapper */
 }
 
-/* When auto-hide is on, use fixed positioning */
 .sidebar-notch-wrapper.wrapper--auto-hide {
   position: fixed;
   z-index: 100;
 }
 
+.sidebar-notch-wrapper.wrapper--free {
+  position: fixed;
+  z-index: 105;
+}
+
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--left {
   left: 0;
-  top: 0; /* Start below window title bar */
+  top: 0;
   bottom: 0;
 }
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--right {
   right: 0;
-  top: 0; /* Start below window title bar */
+  top: 0;
   bottom: 0;
 }
 
@@ -390,7 +553,7 @@ const instanceItems = computed(() => {
   top: 24px;
   left: 0;
   right: 0;
-  z-index: 102; /* Ensure top sidebar is above window controls if it MUST be there, but might need offset too */
+  z-index: 102;
 }
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--bottom {
@@ -399,7 +562,6 @@ const instanceItems = computed(() => {
   right: 0;
 }
 
-/* Trigger zone - water drop style with hover indicator */
 .sidebar-trigger {
   position: absolute;
   pointer-events: auto;
@@ -408,43 +570,33 @@ const instanceItems = computed(() => {
   justify-content: center;
 }
 
-/* Water drop shape - always visible */
 .sidebar-trigger::after {
   content: '';
   position: absolute;
-  background: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(var(--v-theme-on-surface), 0.25);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, background 0.25s ease;
 }
 
-/* Hover state - grow and glow when wrapper is hovered */
+.sidebar-trigger--silent::after {
+  opacity: 0;
+}
+
 .wrapper--hovered .sidebar-trigger::after {
-  background: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+  background: rgb(var(--v-theme-primary));
+  opacity: 0.7;
 }
 
-.wrapper--hovered .trigger--left::after {
-  width: 10px;
-  height: 60px;
-  border-radius: 0 10px 10px 0;
-}
-
+.wrapper--hovered .trigger--left::after,
 .wrapper--hovered .trigger--right::after {
-  width: 10px;
-  height: 60px;
-  border-radius: 10px 0 0 10px;
+  width: 6px;
+  height: 56px;
 }
 
-.wrapper--hovered .trigger--top::after {
-  width: 60px;
-  height: 10px;
-  border-radius: 0 0 10px 10px;
-}
-
+.wrapper--hovered .trigger--top::after,
 .wrapper--hovered .trigger--bottom::after {
-  width: 60px;
-  height: 10px;
-  border-radius: 10px 10px 0 0;
+  width: 56px;
+  height: 6px;
 }
 
 .trigger--left {
@@ -457,7 +609,7 @@ const instanceItems = computed(() => {
 .trigger--left::after {
   left: 0;
   top: 50%;
-  width: 6px;
+  width: 4px;
   height: 40px;
   border-radius: 0 6px 6px 0;
   transform: translateY(-50%);
@@ -473,7 +625,7 @@ const instanceItems = computed(() => {
 .trigger--right::after {
   right: 0;
   top: 50%;
-  width: 6px;
+  width: 4px;
   height: 40px;
   border-radius: 6px 0 0 6px;
   transform: translateY(-50%);
@@ -481,8 +633,8 @@ const instanceItems = computed(() => {
 
 .trigger--top {
   top: 0;
-  left: 80px; 
-  right: 120px; 
+  left: 80px;
+  right: 120px;
   height: 52px;
 }
 
@@ -490,7 +642,7 @@ const instanceItems = computed(() => {
   top: 0;
   left: 50%;
   width: 40px;
-  height: 6px;
+  height: 4px;
   border-radius: 0 0 6px 6px;
   transform: translateX(-50%);
 }
@@ -506,38 +658,46 @@ const instanceItems = computed(() => {
   bottom: 0;
   left: 50%;
   width: 40px;
-  height: 6px;
+  height: 4px;
   border-radius: 6px 6px 0 0;
   transform: translateX(-50%);
 }
 
-/* Sidebar base styles */
 .sidebar-notch {
   position: relative;
   display: flex;
   align-items: center;
   padding: 8px;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  will-change: transform, opacity;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
-/* Hidden state animations */
+.wrapper--free .sidebar-notch {
+  padding: 0;
+}
+
+.sidebar-notch--dragging {
+  transition: none;
+  opacity: 0.92;
+}
+
 .sidebar-notch--hidden.sidebar-notch--left {
-  transform: translateX(-100%);
+  transform: translateX(-110%);
   opacity: 0;
 }
 
 .sidebar-notch--hidden.sidebar-notch--right {
-  transform: translateX(100%);
+  transform: translateX(110%);
   opacity: 0;
 }
 
 .sidebar-notch--hidden.sidebar-notch--top {
-  transform: translateY(-100%);
+  transform: translateY(-110%);
   opacity: 0;
 }
 
 .sidebar-notch--hidden.sidebar-notch--bottom {
-  transform: translateY(100%);
+  transform: translateY(110%);
   opacity: 0;
 }
 
@@ -545,7 +705,6 @@ const instanceItems = computed(() => {
   flex-direction: column;
   min-height: 100%;
   padding: 22px 8px;
-  /* padding-top removed in favor of top offset on wrapper */
 }
 
 .sidebar-notch--horizontal {
@@ -565,42 +724,122 @@ const instanceItems = computed(() => {
 .sidebar-notch__container {
   display: flex;
   align-items: center;
-  gap: 3px;
   padding: 8px 6px;
-  border-radius: 20px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: auto; /* Re-enable pointer events ONLY for the container */
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.14);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.36);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.25s ease, padding 0.25s ease, background-color 0.25s ease;
+  pointer-events: auto;
+}
+
+.sidebar-notch__container--borderless {
+  border-color: transparent !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+.sidebar-notch__container--compact {
+  padding: 6px 4px;
+}
+
+.sidebar-notch__grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 18px;
+  border-radius: 6px;
+  opacity: 0.45;
+  cursor: grab;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-notch__grip:hover {
+  opacity: 0.95;
+  background: rgba(var(--v-theme-on-surface), 0.12);
+}
+
+.sidebar-notch__grip:active {
+  cursor: grabbing;
+}
+
+.sidebar-notch__section {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.sidebar-notch--vertical .sidebar-notch__section {
+  flex-direction: column;
+}
+
+.sidebar-notch--horizontal .sidebar-notch__section {
+  flex-direction: row;
+}
+
+.sidebar-notch--attached.sidebar-notch--left {
+  padding-left: 0;
+}
+
+.sidebar-notch--attached.sidebar-notch--right {
+  padding-right: 0;
+}
+
+.sidebar-notch--attached.sidebar-notch--top {
+  padding-top: 0;
+}
+
+.sidebar-notch--attached.sidebar-notch--bottom {
+  padding-bottom: 0;
+}
+
+.sidebar-notch--attached.sidebar-notch--left .sidebar-notch__container--attached {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-left: none;
+}
+
+.sidebar-notch--attached.sidebar-notch--right .sidebar-notch__container--attached {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-right: none;
+}
+
+.sidebar-notch--attached.sidebar-notch--top .sidebar-notch__container--attached {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-top: none;
+}
+
+.sidebar-notch--attached.sidebar-notch--bottom .sidebar-notch__container--attached {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-bottom: none;
 }
 
 .sidebar-notch--vertical .sidebar-notch__container {
   flex-direction: column;
-  min-width: 56px;
-  max-width: 56px;
 }
 
 .sidebar-notch--horizontal .sidebar-notch__container {
   flex-direction: row;
-  min-height: 56px;
-  max-height: 56px;
 }
 
 .sidebar-notch__divider {
   background: currentColor;
-  opacity: 0.12;
+  opacity: 0.14;
   border-radius: 1px;
   flex-shrink: 0;
 }
 
 .sidebar-notch--vertical .sidebar-notch__divider {
-  width: 28px;
+  width: 26px;
   height: 2px;
   margin: 2px 0;
 }
 
 .sidebar-notch--horizontal .sidebar-notch__divider {
   width: 2px;
-  height: 28px;
+  height: 26px;
   margin: 0 2px;
 }
 
@@ -612,6 +851,7 @@ const instanceItems = computed(() => {
 
 .sidebar-notch__instances {
   display: flex;
+  align-items: center;
   max-width: 100%;
   gap: 3px;
   flex-shrink: 1;
@@ -621,13 +861,13 @@ const instanceItems = computed(() => {
 
 .sidebar-notch--vertical .sidebar-notch__instances {
   flex-direction: column;
-  max-height: 300px;
+  max-height: 320px;
   overflow-y: auto;
 }
 
 .sidebar-notch--horizontal .sidebar-notch__instances {
   flex-direction: row;
-  max-width: 400px;
+  max-width: 420px;
   overflow-x: auto;
 }
 
