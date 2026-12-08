@@ -123,7 +123,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
         await service.setProviderSettings({
           endpoint: target,
           model: targetModel,
-          ...(targetApi && targetApi !== DEFAULT_AGENT_API ? { api: targetApi } : {}),
+          api: targetApi,
           ...(key ? { apiKey: key.value } : {}),
         })
         if (pendingKey === key) pendingKey = undefined

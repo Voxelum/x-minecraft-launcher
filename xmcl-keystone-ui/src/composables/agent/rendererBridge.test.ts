@@ -29,8 +29,32 @@ describe('Agent renderer bridge handler', () => {
     }
     await handler(event)
 
-    expect(confirm).toHaveBeenCalledWith(event.payload)
+    expect(confirm).toHaveBeenCalledWith(event.payload, expect.any(AbortSignal))
     expect(agentService.resolveUiRequest).toHaveBeenCalledWith('req-1', 'accept')
+  })
+
+  test('aborts in-flight confirmation when agent-ui-cancel fires', async () => {
+    const agentService = createMockAgentService()
+    let capturedSignal: AbortSignal | undefined
+    const confirm = vi.fn((_payload, signal?: AbortSignal) => new Promise<'accept' | 'decline'>((resolve) => {
+      capturedSignal = signal
+      signal?.addEventListener('abort', () => resolve('decline'), { once: true })
+    }))
+    const handler = createAgentRendererBridgeHandler({ agentService, confirm })
+
+    const pending = handler({
+      requestId: 'req-cancel',
+      kind: 'confirm',
+      payload: { title: 'Delete instance', description: 'Confirm?', risk: 'high' },
+    })
+
+    expect(capturedSignal).toBeDefined()
+    expect(capturedSignal?.aborted).toBe(false)
+    handler.cancel({ requestId: 'req-cancel' })
+    expect(capturedSignal?.aborted).toBe(true)
+
+    await pending
+    expect(agentService.resolveUiRequest).toHaveBeenCalledWith('req-cancel', 'decline')
   })
 
   test('handles navigate requests via router and replies ok', async () => {

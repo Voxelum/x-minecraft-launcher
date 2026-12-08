@@ -3,7 +3,9 @@ import { join } from 'node:path'
 import { LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
 import { VersionInstallService, VersionMetadataService } from '~/install'
-import { InstanceLogService, InstanceModsService, InstanceService } from '~/instance'
+import { InstanceLogService, InstanceModsService, InstanceResourcePackService, InstanceSavesService, InstanceService, InstanceShaderPacksService } from '~/instance'
+import { JavaService } from '~/java'
+import { ThemeService } from '~/theme'
 import { UserService } from '~/user'
 import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService } from '~/launch'
@@ -51,8 +53,23 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const modrinth = await app.registry.get(ModrinthV2Client)
       const curseforge = await app.registry.get(CurseforgeV1Client)
       const mods = await app.registry.getOrCreate(InstanceModsService)
+      const java = await app.registry.getOrCreate(JavaService)
+      const resourcePacks = await app.registry.getOrCreate(InstanceResourcePackService)
+      const shaderPacks = await app.registry.getOrCreate(InstanceShaderPacksService)
+      const saves = await app.registry.getOrCreate(InstanceSavesService)
+      const theme = await app.registry.getOrCreate(ThemeService)
       const port = createServiceLauncherPort({
         instances,
+        java,
+        resourcePacks,
+        shaderPacks,
+        saves,
+        theme: {
+          getCustomCss: () => theme.getCustomCss(),
+          setCustomCss: (css) => theme.setCustomCss(css),
+          getCurrentTheme: async () => (await theme.getCurrentTheme()) as { settings?: Record<string, unknown>; [key: string]: unknown } | undefined,
+          setCurrentTheme: (data) => theme.setCurrentTheme(data as unknown as Parameters<ThemeService['setCurrentTheme']>[0]),
+        },
         users: {
           getUserState: () => users.getUserState(),
         },

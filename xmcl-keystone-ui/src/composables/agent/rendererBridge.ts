@@ -24,22 +24,28 @@ export interface AgentRendererBridgeDeps {
   selectInstance?: (path: string) => boolean
   selectAccount?: (accountId: string) => boolean
   inspectDom?: (action: Extract<AgentUiAction, { action: 'query_dom' | 'get_computed_style' | 'get_dom_outline' }>) => Promise<unknown>
-  confirm?: (payload: AgentUiConfirmPayload) => Promise<AgentUiConfirmDecision>
+  confirm?: (payload: AgentUiConfirmPayload, signal?: AbortSignal) => Promise<AgentUiConfirmDecision>
 }
 
-async function defaultConfirm(payload: AgentUiConfirmPayload): Promise<AgentUiConfirmDecision> {
+async function defaultConfirm(payload: AgentUiConfirmPayload, signal?: AbortSignal): Promise<AgentUiConfirmDecision> {
   const accepted = await requestAgentConfirmation({
     action: 'confirm',
     title: payload.title,
     message: payload.description || payload.title,
     destructive: payload.risk === 'high',
     allowAll: payload.risk !== 'high',
-  })
+  }, signal)
   return accepted ? 'accept' : 'decline'
 }
 
 export function createAgentRendererBridgeHandler(deps: AgentRendererBridgeDeps) {
-  return async (event: AgentUiRequestEvent): Promise<void> => {
+  const pendingConfirmAborts = new Map<string, AbortController>()
+
+  const cancel = (event: { requestId: string }) => {
+    pendingConfirmAborts.get(event.requestId)?.abort()
+  }
+
+  const handle = async (event: AgentUiRequestEvent): Promise<void> => {
     const { requestId, kind, payload } = event
     try {
       let result: unknown
@@ -47,7 +53,13 @@ export function createAgentRendererBridgeHandler(deps: AgentRendererBridgeDeps) 
         case 'confirm': {
           const confirmPayload = payload as unknown as AgentUiConfirmPayload
           const confirmFn = deps.confirm ?? defaultConfirm
-          result = await confirmFn(confirmPayload)
+          const controller = new AbortController()
+          pendingConfirmAborts.set(requestId, controller)
+          try {
+            result = await confirmFn(confirmPayload, controller.signal)
+          } finally {
+            pendingConfirmAborts.delete(requestId)
+          }
           break
         }
         case 'navigate': {
@@ -102,6 +114,8 @@ export function createAgentRendererBridgeHandler(deps: AgentRendererBridgeDeps) 
       await deps.agentService.resolveUiRequest(requestId, undefined, errorMessage)
     }
   }
+
+  return Object.assign(handle, { cancel })
 }
 
 export function useAgentRendererBridge() {
@@ -132,7 +146,9 @@ export function useAgentRendererBridge() {
   })
 
   agentService.on('agent-ui-request', handler)
+  agentService.on('agent-ui-cancel', handler.cancel)
   onScopeDispose(() => {
     agentService.removeListener('agent-ui-request', handler)
+    agentService.removeListener('agent-ui-cancel', handler.cancel)
   })
 }

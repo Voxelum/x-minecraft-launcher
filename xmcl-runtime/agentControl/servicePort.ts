@@ -775,7 +775,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
             }
             if (typeof input.enabled === 'boolean' && services.theme!.getCurrentTheme && services.theme!.setCurrentTheme) {
               const current = (await services.theme!.getCurrentTheme()) ?? {}
-              const settings = { ...(current.settings ?? {}), customCssEnabled: input.enabled }
+              const settings = { ...current.settings, customCssEnabled: input.enabled }
               await services.theme!.setCurrentTheme({ ...current, settings })
             }
             const css = await services.theme!.getCustomCss()

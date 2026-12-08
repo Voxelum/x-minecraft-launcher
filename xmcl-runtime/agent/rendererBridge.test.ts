@@ -26,24 +26,34 @@ describe('AgentRendererBridge', () => {
     await expect(promise).rejects.toThrow('Navigation failed')
   })
 
-  test('confirm safely defaults to decline on timeout', async () => {
+  test('confirm safely defaults to decline on timeout and notifies onCancel', async () => {
     vi.useFakeTimers()
     try {
-      const bridge = new AgentRendererBridge(() => {})
+      const events: AgentUiRequestEvent[] = []
+      const cancelled: string[] = []
+      const bridge = new AgentRendererBridge((event) => events.push(event), {
+        onCancel: (requestId) => cancelled.push(requestId),
+      })
       const promise = bridge.confirm({ title: 'Delete instance' }, { timeoutMs: 100 })
       vi.advanceTimersByTime(100)
       await expect(promise).resolves.toBe('decline')
+      expect(cancelled).toEqual([events[0].requestId])
     } finally {
       vi.useRealTimers()
     }
   })
 
-  test('confirm safely defaults to decline on abort', async () => {
-    const bridge = new AgentRendererBridge(() => {})
+  test('confirm safely defaults to decline on abort and notifies onCancel', async () => {
+    const events: AgentUiRequestEvent[] = []
+    const cancelled: string[] = []
+    const bridge = new AgentRendererBridge((event) => events.push(event), {
+      onCancel: (requestId) => cancelled.push(requestId),
+    })
     const controller = new AbortController()
     const promise = bridge.confirm({ title: 'Install mod', risk: 'medium' }, { signal: controller.signal })
     controller.abort()
     await expect(promise).resolves.toBe('decline')
+    expect(cancelled).toEqual([events[0].requestId])
   })
 
   test('confirm returns accept / allow_all when resolved by renderer', async () => {
@@ -76,8 +86,12 @@ describe('AgentRendererBridge', () => {
     await expect(dom).resolves.toEqual({ total: 1, elements: [] })
   })
 
-  test('dispose rejects all pending requests', async () => {
-    const bridge = new AgentRendererBridge(() => {})
+  test('dispose rejects all pending requests and notifies onCancel', async () => {
+    const events: AgentUiRequestEvent[] = []
+    const cancelled: string[] = []
+    const bridge = new AgentRendererBridge((event) => events.push(event), {
+      onCancel: (requestId) => cancelled.push(requestId),
+    })
     const p1 = bridge.navigate('/a')
     const p2 = bridge.selectInstance('/instances/foo')
 
@@ -85,5 +99,6 @@ describe('AgentRendererBridge', () => {
 
     await expect(p1).rejects.toThrow('disposed')
     await expect(p2).rejects.toThrow('disposed')
+    expect(cancelled).toEqual([events[0].requestId, events[1].requestId])
   })
 })

@@ -25,7 +25,7 @@ function createSseResponse(
     status: init.status ?? 200,
     headers: {
       'content-type': 'text/event-stream',
-      ...(init.headers ?? {}),
+      ...init.headers,
     },
   })
 }
@@ -389,5 +389,139 @@ describe('streamLlmCompletion', () => {
 
     expect(fetchMock).not.toHaveBeenCalled()
     expect(result.stopReason).toBe('aborted')
+  })
+
+  test('anthropic-messages captures signature_delta, replays signed thinking, skips unsigned thinking and empty assistant, and merges consecutive user messages', async () => {
+    const sseChunks = [
+      `event: message_start\ndata: ${JSON.stringify({ type: 'message_start', message: { usage: { input_tokens: 10 } } })}\n\n`,
+      `event: content_block_start\ndata: ${JSON.stringify({ type: 'content_block_start', index: 0, content_block: { type: 'thinking', thinking: '' } })}\n\n`,
+      `event: content_block_delta\ndata: ${JSON.stringify({ type: 'content_block_delta', index: 0, delta: { type: 'thinking_delta', thinking: 'Step 1' } })}\n\n`,
+      `event: content_block_delta\ndata: ${JSON.stringify({ type: 'content_block_delta', index: 0, delta: { type: 'signature_delta', signature: 'sig_' } })}\n\n`,
+      `event: content_block_delta\ndata: ${JSON.stringify({ type: 'content_block_delta', index: 0, delta: { type: 'signature_delta', signature: 'abc123' } })}\n\n`,
+      `event: content_block_stop\ndata: ${JSON.stringify({ type: 'content_block_stop', index: 0 })}\n\n`,
+      `event: content_block_start\ndata: ${JSON.stringify({ type: 'content_block_start', index: 1, content_block: { type: 'text', text: 'Done' } })}\n\n`,
+      `event: message_delta\ndata: ${JSON.stringify({ type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 5 } })}\n\n`,
+    ]
+
+    let capturedBody: Record<string, unknown> = {}
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      capturedBody = JSON.parse(String(init?.body ?? '{}'))
+      return createSseResponse(sseChunks)
+    }) as unknown as typeof globalThis.fetch
+
+    const model: LlmModelConfig = {
+      id: 'claude-sonnet-4-20250514',
+      api: 'anthropic-messages',
+      provider: 'anthropic',
+      baseUrl: 'https://api.anthropic.com',
+    }
+
+    const first = await streamLlmCompletion(
+      model,
+      {
+        messages: [
+          { role: 'user', content: 'first', timestamp: 1 },
+          { role: 'user', content: 'second', timestamp: 2 },
+          {
+            role: 'assistant',
+            content: [
+              { type: 'thinking', thinking: 'unsigned thought' },
+            ],
+            api: 'anthropic-messages',
+            provider: 'anthropic',
+            model: model.id,
+            usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0 },
+            stopReason: 'stop',
+            timestamp: 3,
+          },
+          {
+            role: 'assistant',
+            content: [
+              { type: 'thinking', thinking: 'signed thought', signature: 'sig_prev' },
+              { type: 'toolCall', id: 'toolu_1', name: 'list_mods', arguments: {} },
+            ],
+            api: 'anthropic-messages',
+            provider: 'anthropic',
+            model: model.id,
+            usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0 },
+            stopReason: 'toolUse',
+            timestamp: 4,
+          },
+          {
+            role: 'toolResult',
+            toolCallId: 'toolu_1',
+            toolName: 'list_mods',
+            content: [{ type: 'text', text: '[]' }],
+            isError: false,
+            timestamp: 5,
+          },
+          { role: 'user', content: 'follow up', timestamp: 6 },
+        ],
+      },
+      { fetch: fetchMock, apiKey: 'ant-key' },
+    )
+
+    expect(first.content).toEqual([
+      { type: 'thinking', thinking: 'Step 1', signature: 'sig_abc123' },
+      { type: 'text', text: 'Done' },
+    ])
+    expect(capturedBody.messages).toEqual([
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: 'first' },
+          { type: 'text', text: 'second' },
+        ],
+      },
+      {
+        role: 'assistant',
+        content: [
+          { type: 'thinking', thinking: 'signed thought', signature: 'sig_prev' },
+          { type: 'tool_use', id: 'toolu_1', name: 'list_mods', input: {} },
+        ],
+      },
+      {
+        role: 'user',
+        content: [
+          { type: 'tool_result', tool_use_id: 'toolu_1', content: '[]' },
+          { type: 'text', text: 'follow up' },
+        ],
+      },
+    ])
+  })
+
+  test('handles in-band HTTP 200 SSE error chunks across OpenAI Completions, Anthropic Messages, and OpenAI Responses', async () => {
+    const completionsFetch = vi.fn(async () => createSseResponse([
+      `data: ${JSON.stringify({ error: { message: 'Overloaded completions' } })}\n\n`,
+    ])) as unknown as typeof globalThis.fetch
+    const completionsResult = await streamLlmCompletion(
+      { id: 'gpt-4o', api: 'openai-completions', provider: 'openai', baseUrl: 'https://api.openai.com/v1' },
+      { messages: [{ role: 'user', content: 'hi', timestamp: 1 }] },
+      { fetch: completionsFetch },
+    )
+    expect(completionsResult.stopReason).toBe('error')
+    expect(completionsResult.errorMessage).toBe('Overloaded completions')
+
+    const anthropicFetch = vi.fn(async () => createSseResponse([
+      `event: error\ndata: ${JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded anthropic' } })}\n\n`,
+    ])) as unknown as typeof globalThis.fetch
+    const anthropicResult = await streamLlmCompletion(
+      { id: 'claude-sonnet-4-20250514', api: 'anthropic-messages', provider: 'anthropic', baseUrl: 'https://api.anthropic.com' },
+      { messages: [{ role: 'user', content: 'hi', timestamp: 1 }] },
+      { fetch: anthropicFetch },
+    )
+    expect(anthropicResult.stopReason).toBe('error')
+    expect(anthropicResult.errorMessage).toBe('Overloaded anthropic')
+
+    const responsesFetch = vi.fn(async () => createSseResponse([
+      `event: response.failed\ndata: ${JSON.stringify({ type: 'response.failed', response: { error: { message: 'Responses failed' } } })}\n\n`,
+    ])) as unknown as typeof globalThis.fetch
+    const responsesResult = await streamLlmCompletion(
+      { id: 'gpt-5', api: 'openai-responses', provider: 'openai', baseUrl: 'https://api.openai.com/v1' },
+      { messages: [{ role: 'user', content: 'hi', timestamp: 1 }] },
+      { fetch: responsesFetch },
+    )
+    expect(responsesResult.stopReason).toBe('error')
+    expect(responsesResult.errorMessage).toBe('Responses failed')
   })
 })

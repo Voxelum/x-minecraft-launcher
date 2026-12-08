@@ -47,7 +47,12 @@ export const kResolvedAgentProvider = Symbol('resolved-agent-provider')
 
 @ExposeServiceKey(AgentServiceKey)
 export class AgentService extends AbstractService implements IAgentService {
-  readonly rendererBridge = new AgentRendererBridge((event) => this.emit('agent-ui-request', event))
+  readonly rendererBridge = new AgentRendererBridge(
+    (event) => this.emit('agent-ui-request', event),
+    {
+      onCancel: (requestId) => this.emit('agent-ui-cancel', { requestId }),
+    },
+  )
   private history = new AgentHistoryStore(join(this.app.appDataPath, 'agent', 'history'), message => this.warn(message))
   private artifacts = new AgentArtifactStore(join(this.app.appDataPath, 'agent', 'artifacts'))
   private documents: AgentDocumentStore

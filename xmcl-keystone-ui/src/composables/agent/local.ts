@@ -142,6 +142,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   }
 
   async function load(scope = options.getScope()) {
+    if (running.value && currentScope === scope) return
     const version = ++loadVersion
     await abortAndWait()
     const conversation = await service.getConversation(key(scope))

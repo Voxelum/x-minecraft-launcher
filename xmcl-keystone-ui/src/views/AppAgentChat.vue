@@ -340,7 +340,9 @@ watch(isShown, async (visible, wasVisible) => {
     selectedAgent.value = 'css'
   } else {
     selectedAgent.value = 'common'
-    await commonAgent.loadConversationForCurrentInstance()
+    if (!commonAgent.running.value) {
+      await commonAgent.loadConversationForCurrentInstance()
+    }
   }
   followTranscript.value = true
   await nextTick()

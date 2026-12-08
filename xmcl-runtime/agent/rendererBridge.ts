@@ -9,6 +9,7 @@ import type {
 export interface AgentRendererBridgeOptions {
   defaultTimeoutMs?: number
   confirmTimeoutMs?: number
+  onCancel?: (requestId: string) => void
 }
 
 interface PendingUiRequest {
@@ -25,6 +26,7 @@ export class AgentRendererBridge {
   private readonly pending = new Map<string, PendingUiRequest>()
   private readonly defaultTimeoutMs: number
   private readonly confirmTimeoutMs: number
+  private readonly onCancel?: (requestId: string) => void
 
   constructor(
     private readonly emit: (event: AgentUiRequestEvent) => void,
@@ -32,6 +34,7 @@ export class AgentRendererBridge {
   ) {
     this.defaultTimeoutMs = options?.defaultTimeoutMs ?? DEFAULT_TIMEOUT_MS
     this.confirmTimeoutMs = options?.confirmTimeoutMs ?? options?.defaultTimeoutMs ?? DEFAULT_CONFIRM_TIMEOUT_MS
+    this.onCancel = options?.onCancel
   }
 
   request<T>(
@@ -54,13 +57,17 @@ export class AgentRendererBridge {
 
       if (timeoutMs > 0) {
         entry.timer = setTimeout(() => {
-          this.settle(requestId, undefined, `Agent UI request "${kind}" timed out after ${timeoutMs}ms`)
+          if (this.settle(requestId, undefined, `Agent UI request "${kind}" timed out after ${timeoutMs}ms`)) {
+            this.onCancel?.(requestId)
+          }
         }, timeoutMs)
       }
 
       if (options?.signal) {
         const onAbort = () => {
-          this.settle(requestId, undefined, `Agent UI request "${kind}" aborted`)
+          if (this.settle(requestId, undefined, `Agent UI request "${kind}" aborted`)) {
+            this.onCancel?.(requestId)
+          }
         }
         options.signal.addEventListener('abort', onAbort, { once: true })
         entry.cleanupAbort = () => options.signal?.removeEventListener('abort', onAbort)
@@ -122,7 +129,9 @@ export class AgentRendererBridge {
 
   dispose(): void {
     for (const requestId of Array.from(this.pending.keys())) {
-      this.settle(requestId, undefined, 'AgentRendererBridge disposed')
+      if (this.settle(requestId, undefined, 'AgentRendererBridge disposed')) {
+        this.onCancel?.(requestId)
+      }
     }
   }
 

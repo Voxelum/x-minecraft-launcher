@@ -118,7 +118,11 @@ describe('Agent URL and key editing', () => {
     const { settings, service, keys } = await setup()
     settings.model.value = ''
     await settings.flush()
-    expect(service.setProviderSettings).toHaveBeenLastCalledWith({ endpoint: '', model: '' })
+    expect(service.setProviderSettings).toHaveBeenLastCalledWith({
+      endpoint: '',
+      model: '',
+      api: 'openai-completions',
+    })
     expect(keys.size).toBe(0)
   })
 
@@ -153,6 +157,13 @@ describe('Agent URL and key editing', () => {
       endpoint: 'https://a.test/v1',
       model: 'test-model',
       api: 'anthropic-messages',
+    })
+    settings.api.value = 'openai-completions'
+    await settings.flush()
+    expect(service.setProviderSettings).toHaveBeenLastCalledWith({
+      endpoint: 'https://a.test/v1',
+      model: 'test-model',
+      api: 'openai-completions',
     })
   })
 })

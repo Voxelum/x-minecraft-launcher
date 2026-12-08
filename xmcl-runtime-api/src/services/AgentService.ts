@@ -392,6 +392,7 @@ export interface AgentDynamicToolResult {
 
 export interface AgentServiceEvents {
   'agent-ui-request': AgentUiRequestEvent
+  'agent-ui-cancel': { requestId: string }
 }
 
 export interface AgentService extends GenericEventEmitter<AgentServiceEvents> {

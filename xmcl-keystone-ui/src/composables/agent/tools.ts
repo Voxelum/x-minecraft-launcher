@@ -558,6 +558,14 @@ export function useAgentToolFactory() {
       }
       if (kind === 'crash-reports') return logService.getCrashReportContent(instancePath, rest)
       if (kind === 'config') {
+        const files = await optionsService.getInstanceConfigFiles(instancePath)
+        if (!files.includes(rest)) {
+          const prefix = rest.endsWith('/') ? rest : `${rest}/`
+          const matching = files.filter((file) => file.startsWith(prefix))
+          if (matching.length > 0) {
+            return matching.map((file) => `config/${file}`)
+          }
+        }
         const content = await optionsService.getInstanceConfig(instancePath, rest)
         return { path: clean, content, revision: await createVfsRevision(content) }
       }
@@ -673,7 +681,7 @@ export function useAgentToolFactory() {
           ? {
               message: `${staged.length} resource${staged.length === 1 ? '' : 's'} ${staged.length === 1 ? 'has' : 'have'} been staged for removal.`,
               guidance:
-                'No files have been removed yet. Review with `instance manifest status`, then run `instance manifest apply` to apply all pending changes.',
+                'No files have been removed yet. Review with `read("v:manifest")`, then run `invoke_tool({ name: "install_apply" })` to apply all pending changes.',
             }
           : {}),
       }
@@ -763,6 +771,32 @@ export function useAgentToolFactory() {
         }
         const { payload, edited } = buildAgentInstanceEdit(instancePath, patch)
         if (!edited.length) throw new Error('No changes to write for instance.json')
+        const highRiskFields = edited.filter(
+          (field) => field === 'prependCommand' || field === 'preExecuteCommand',
+        )
+        const sensitiveFields = edited.filter((field) =>
+          ['prependCommand', 'preExecuteCommand', 'vmOptions', 'mcOptions', 'env'].includes(field),
+        )
+        const diff = summarizeVfsTextChange(current, resolved.content)
+        const confirmationDetails = [
+          `Edited fields: ${edited.join(', ')}`,
+          ...(sensitiveFields.length
+            ? [`Sensitive launch/command fields: ${sensitiveFields.join(', ')}`]
+            : []),
+          ...diff.details,
+        ]
+        await confirmAgentActionForRun(context, {
+          title: highRiskFields.length
+            ? 'Edit instance launch commands'
+            : 'Edit instance configuration',
+          message: highRiskFields.length
+            ? `Modify high-risk command field(s) (${highRiskFields.join(', ')}) in instance.json?`
+            : `Write changes to instance.json?`,
+          details: confirmationDetails,
+          confirmLabel: 'Apply',
+          destructive: highRiskFields.length > 0,
+          allowAll: highRiskFields.length === 0,
+        })
         await instanceService.editInstance(
           payload as EditInstanceOptions & { instancePath: string },
         )
@@ -1066,7 +1100,7 @@ export function useAgentToolFactory() {
             error: error instanceof Error ? error.message : String(error),
           },
           guidance: [
-            'Mod compatibility diagnosis failed. Run `mod update check` without `--skip-version` before launching.',
+            'Mod compatibility diagnosis failed. Run `invoke_tool({ name: "mod_update_check" })` before launching.',
           ],
         }
       }
@@ -1254,12 +1288,30 @@ export function useAgentToolFactory() {
       },
       async getModrinthVersions(input, signal) {
         const instance = currentInstance(context)
-        const { gameVersion, loader } = resolveAgentMarketFilters(instance.runtime, input)
+        const resolvedFilters = resolveAgentMarketFilters(instance.runtime, input)
+        const gameVersion = resolvedFilters.gameVersion
+        let loader = resolvedFilters.loader
+        if (!input.loader && !input.all) {
+          const project = await clientModrinthV2.getProject(input.project, signal).catch(() => undefined)
+          if (
+            project?.project_type === 'shader' ||
+            project?.project_type === 'resourcepack' ||
+            project?.project_type === 'datapack'
+          ) {
+            loader = undefined
+          }
+        }
+        const loaders =
+          loader === 'neoforge' && gameVersion === '1.20.1' && !input.loader
+            ? ['neoforge', 'forge']
+            : loader
+              ? [loader]
+              : undefined
         const versions = await clientModrinthV2.getProjectVersions(
           input.project,
           {
             gameVersions: gameVersion ? [gameVersion] : undefined,
-            loaders: loader ? [loader] : undefined,
+            loaders,
             featured: input.featured,
           },
           signal,
@@ -1268,7 +1320,7 @@ export function useAgentToolFactory() {
         const totalPages = Math.ceil(versions.length / input.limit)
         return {
           project: input.project,
-          filters: input.all ? { all: true } : { gameVersion, loader },
+          filters: input.all ? { all: true } : { gameVersion, loader, ...(loaders && loaders.length > 1 ? { loaders } : {}) },
           total: versions.length,
           page: input.page,
           pageSize: input.limit,

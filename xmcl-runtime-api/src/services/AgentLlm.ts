@@ -1,7 +1,7 @@
 import type { AgentProviderApi } from './AgentService'
 
 export interface LlmTextPart { type: 'text'; text: string }
-export interface LlmThinkingPart { type: 'thinking'; thinking: string; redacted?: boolean }
+export interface LlmThinkingPart { type: 'thinking'; thinking: string; signature?: string; redacted?: boolean }
 export interface LlmToolCallPart { type: 'toolCall'; id: string; name: string; arguments: Record<string, unknown> }
 export type LlmAssistantPart = LlmTextPart | LlmThinkingPart | LlmToolCallPart
 
@@ -454,6 +454,22 @@ async function handleOpenAICompletionsResponse(
 
     let updated = false
 
+    if (chunk.error !== undefined) {
+      message.stopReason = 'error'
+      if (typeof chunk.error === 'string') {
+        message.errorMessage = chunk.error
+      } else if (chunk.error && typeof chunk.error === 'object') {
+        const errObj = chunk.error as Record<string, unknown>
+        message.errorMessage = typeof errObj.message === 'string'
+          ? errObj.message
+          : JSON.stringify(errObj)
+      } else {
+        message.errorMessage = String(chunk.error)
+      }
+      options?.onUpdate?.(snapshotAssistantMessage(message))
+      return
+    }
+
     if (chunk.usage && typeof chunk.usage === 'object') {
       applyOpenAIUsage(message.usage, chunk.usage as Record<string, unknown>)
     }
@@ -703,6 +719,22 @@ async function handleOpenAIResponsesStream(
       } else if (message.content.some(p => p.type === 'toolCall')) {
         message.stopReason = 'toolUse'
       }
+    } else if (type === 'response.failed' || type === 'error') {
+      message.stopReason = 'error'
+      const resp = payload.response as Record<string, unknown> | undefined
+      const errObj = (resp?.error ?? payload.error) as Record<string, unknown> | string | undefined
+      if (typeof errObj === 'string') {
+        message.errorMessage = errObj
+      } else if (errObj && typeof errObj === 'object') {
+        message.errorMessage = typeof errObj.message === 'string'
+          ? errObj.message
+          : JSON.stringify(errObj)
+      } else if (typeof payload.message === 'string') {
+        message.errorMessage = payload.message
+      } else {
+        message.errorMessage = 'OpenAI Responses stream error'
+      }
+      updated = true
     }
 
     if (updated) {
@@ -729,14 +761,32 @@ async function handleOpenAIResponsesStream(
 
 function buildAnthropicMessagesPayload(model: LlmModelConfig, context: LlmRequestContext): Record<string, unknown> {
   const messages: Array<Record<string, unknown>> = []
+  const pushUserBlocks = (blocks: Array<Record<string, unknown>>) => {
+    if (blocks.length === 0) return
+    const prev = messages[messages.length - 1]
+    if (prev && prev.role === 'user') {
+      if (typeof prev.content === 'string') {
+        prev.content = [{ type: 'text', text: prev.content }, ...blocks]
+      } else if (Array.isArray(prev.content)) {
+        (prev.content as Array<Record<string, unknown>>).push(...blocks)
+      }
+      return
+    }
+    messages.push({ role: 'user', content: blocks })
+  }
+
   for (const msg of context.messages) {
     if (msg.role === 'user') {
       if (typeof msg.content === 'string') {
-        messages.push({ role: 'user', content: msg.content })
+        const prev = messages[messages.length - 1]
+        if (prev && prev.role === 'user') {
+          pushUserBlocks([{ type: 'text', text: msg.content }])
+        } else {
+          messages.push({ role: 'user', content: msg.content })
+        }
       } else {
-        messages.push({
-          role: 'user',
-          content: msg.content.map(part =>
+        pushUserBlocks(
+          msg.content.map(part =>
             part.type === 'text'
               ? { type: 'text', text: part.text }
               : {
@@ -748,7 +798,7 @@ function buildAnthropicMessagesPayload(model: LlmModelConfig, context: LlmReques
                 },
               },
           ),
-        })
+        )
       }
     } else if (msg.role === 'assistant') {
       const blocks: Array<Record<string, unknown>> = []
@@ -756,7 +806,9 @@ function buildAnthropicMessagesPayload(model: LlmModelConfig, context: LlmReques
         if (part.type === 'text') {
           blocks.push({ type: 'text', text: part.text })
         } else if (part.type === 'thinking') {
-          blocks.push({ type: 'thinking', thinking: part.thinking })
+          if (part.signature) {
+            blocks.push({ type: 'thinking', thinking: part.thinking, signature: part.signature })
+          }
         } else if (part.type === 'toolCall') {
           blocks.push({
             type: 'tool_use',
@@ -766,7 +818,9 @@ function buildAnthropicMessagesPayload(model: LlmModelConfig, context: LlmReques
           })
         }
       }
-      messages.push({ role: 'assistant', content: blocks })
+      if (blocks.length > 0) {
+        messages.push({ role: 'assistant', content: blocks })
+      }
     } else if (msg.role === 'toolResult') {
       const block: Record<string, unknown> = {
         type: 'tool_result',
@@ -776,12 +830,7 @@ function buildAnthropicMessagesPayload(model: LlmModelConfig, context: LlmReques
       if (msg.isError) {
         block.is_error = true
       }
-      const prev = messages[messages.length - 1]
-      if (prev && prev.role === 'user' && Array.isArray(prev.content)) {
-        (prev.content as Array<Record<string, unknown>>).push(block)
-      } else {
-        messages.push({ role: 'user', content: [block] })
-      }
+      pushUserBlocks([block])
     }
   }
 
@@ -875,6 +924,9 @@ async function handleAnthropicMessagesStream(
         } else if (delta.type === 'thinking_delta' && entry.part.type === 'thinking' && typeof delta.thinking === 'string') {
           entry.part.thinking += delta.thinking
           updated = true
+        } else if (delta.type === 'signature_delta' && entry.part.type === 'thinking' && typeof delta.signature === 'string') {
+          entry.part.signature = (entry.part.signature ?? '') + delta.signature
+          updated = true
         } else if (delta.type === 'input_json_delta' && entry.part.type === 'toolCall' && typeof delta.partial_json === 'string') {
           entry.rawJson = (entry.rawJson ?? '') + delta.partial_json
           const parsed = parseJsonArguments(entry.rawJson)
@@ -905,6 +957,21 @@ async function handleAnthropicMessagesStream(
         message.usage.output = usage.output_tokens
         message.usage.totalTokens = message.usage.input + message.usage.cacheRead + message.usage.cacheWrite + message.usage.output
       }
+    } else if (type === 'error') {
+      message.stopReason = 'error'
+      const errObj = payload.error as Record<string, unknown> | string | undefined
+      if (typeof errObj === 'string') {
+        message.errorMessage = errObj
+      } else if (errObj && typeof errObj === 'object') {
+        message.errorMessage = typeof errObj.message === 'string'
+          ? errObj.message
+          : JSON.stringify(errObj)
+      } else if (typeof payload.message === 'string') {
+        message.errorMessage = payload.message
+      } else {
+        message.errorMessage = 'Anthropic stream error'
+      }
+      updated = true
     }
 
     if (updated) {
