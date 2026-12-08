@@ -36,6 +36,7 @@ import {
   type AgentLoader,
   createLauncherDynamicTools,
   createUnifiedDynamicToolCatalog,
+  LAUNCHER_EXCLUDED_MAIN_TOOLS,
   withModrinthSearchInstallRef,
 } from './dynamicToolCatalog'
 import type { AgentRunContext } from './local'
@@ -1545,141 +1546,8 @@ export function useAgentToolFactory() {
           edited: ['runtime'],
           runtime: nextRuntime,
           installPending: true,
-          note: 'Run `instance install` to install and resolve this runtime.',
+          note: 'Run `runtime_install` to install and resolve this runtime.',
         }
-      },
-      async installInstance() {
-        const instance = currentInstance(context)
-        await confirmInstall(
-          context,
-          'Install instance',
-          'Diagnose and install the selected instance runtime?',
-          instance.name,
-        )
-        const result = await capabilities.context.installInstance()
-        if (result && typeof result === 'object' && 'error' in result)
-          throw new Error(String(result.error))
-        if (!runtimeChange.pending) return result
-        runtimeChange.pending = false
-        return { ...(result as object), ...(await diagnoseRuntimeMods()) }
-      },
-      async getInstanceManifest() {
-        const manifest = await instanceInstall.getInstanceInstallManifest(context.scope)
-        return manifest ?? { pending: false, oldFiles: [], files: [] }
-      },
-      async applyInstanceManifest() {
-        const manifest = await instanceInstall.getInstanceInstallManifest(context.scope)
-        if (!manifest) return { ok: true, applied: 0, note: 'No pending instance manifest.' }
-        const modPath = (path: string) => {
-          const normalized = path.replace(/\\/g, '/').replace(/^\/+/, '')
-          return normalized.startsWith('mods/') || normalized.includes('/mods/')
-        }
-        const addedMods = manifest.files.map((file) => file.path).filter(modPath)
-        const removedMods = manifest.oldFiles.map((file) => file.path).filter(modPath)
-        const presentations: AgentMarketProjectListPresentation[] = []
-        const modrinthIds = [
-          ...new Set(
-            manifest.files.flatMap((file) =>
-              file.modrinth?.projectId ? [file.modrinth.projectId] : [],
-            ),
-          ),
-        ]
-        const curseforgeIds = [
-          ...new Set(
-            manifest.files.flatMap((file) =>
-              file.curseforge?.projectId ? [file.curseforge.projectId] : [],
-            ),
-          ),
-        ]
-        const projectType = (path: string) =>
-          path.replace(/\\/g, '/').startsWith('resourcepacks/')
-            ? ('resourcepack' as const)
-            : path.replace(/\\/g, '/').startsWith('shaderpacks/')
-              ? ('shader' as const)
-              : ('mod' as const)
-        const modrinthPaths = new Map(
-          manifest.files.flatMap((file) =>
-            file.modrinth?.projectId ? [[file.modrinth.projectId, file.path] as const] : [],
-          ),
-        )
-        const curseforgePaths = new Map(
-          manifest.files.flatMap((file) =>
-            file.curseforge?.projectId ? [[file.curseforge.projectId, file.path] as const] : [],
-          ),
-        )
-        if (modrinthIds.length) {
-          try {
-            const projects = await clientModrinthV2.getProjects(modrinthIds)
-            presentations.push({
-              type: 'market-project-list',
-              source: 'modrinth',
-              query: '',
-              total: projects.length,
-              items: projects.map((project) => ({
-                provider: 'modrinth',
-                projectType: projectType(modrinthPaths.get(project.id) ?? ''),
-                id: project.id,
-                title: project.title,
-                description: project.description,
-                icon: project.icon_url,
-                downloads: project.downloads,
-              })),
-            })
-          } catch {}
-        }
-        if (curseforgeIds.length) {
-          try {
-            const projects = await clientCurseforgeV1.getMods(curseforgeIds)
-            presentations.push({
-              type: 'market-project-list',
-              source: 'curseforge',
-              query: '',
-              total: projects.length,
-              items: projects.map((project) => ({
-                provider: 'curseforge',
-                projectType: projectType(curseforgePaths.get(project.id) ?? ''),
-                id: String(project.id),
-                title: project.name,
-                description: project.summary,
-                icon: project.logo?.thumbnailUrl || project.logo?.url,
-                author: project.authors?.map((author) => author.name).join(', '),
-                downloads: project.downloadCount,
-              })),
-            })
-          } catch {}
-        }
-        await confirmAgentActionForRun(context, {
-          title: 'Apply instance manifest',
-          message: `Apply ${manifest.files.length} addition${manifest.files.length === 1 ? '' : 's'} and ${manifest.oldFiles.length} removal${manifest.oldFiles.length === 1 ? '' : 's'}?`,
-          details: [
-            currentInstance(context).name,
-            ...manifest.files.map((file) => `+ ${file.path}`),
-            ...manifest.oldFiles.map((file) => `- ${file.path}`),
-          ],
-          presentations,
-          confirmLabel: 'Apply',
-          allowAll: true,
-        })
-        await instanceInstall.applyInstanceInstallManifest(context.scope)
-        let modDiagnosis: unknown
-        if (addedMods.length || removedMods.length) {
-          try {
-            modDiagnosis = await capabilities.context.diagnoseModCompatibility({
-              added: addedMods,
-              removed: removedMods,
-            })
-          } catch (error) {
-            modDiagnosis = {
-              status: 'error',
-              error: error instanceof Error ? error.message : String(error),
-            }
-          }
-        }
-        return createAgentManifestApplyResult(
-          manifest.files.map((file) => file.path),
-          manifest.oldFiles.map((file) => file.path),
-          modDiagnosis as any,
-        )
       },
       async discardInstanceManifest() {
         const manifest = await instanceInstall.getInstanceInstallManifest(context.scope)
@@ -1805,17 +1673,6 @@ export function useAgentToolFactory() {
           destructive: true,
         })
         return capabilities.context.restartRemoteServer()
-      },
-      async listAccounts() {
-        const active = capabilities.context.userProfile.value?.id
-        return capabilities.context.accounts.value.map((account) => ({
-          id: account.id,
-          username: account.username,
-          authority: account.authority,
-          profile: account.profiles?.[account.selectedProfile]?.name,
-          expired: account.invalidated || account.expiredAt < Date.now(),
-          active: account.id === active,
-        }))
       },
       async selectAccount(input) {
         const account = capabilities.context.accounts.value.find(
@@ -1985,23 +1842,6 @@ export function useAgentToolFactory() {
         })
         return { ok: true, linked: save.name }
       },
-      async listInstances() {
-        return instances.allInstances.value.map((instance) => ({
-          path: instance.path,
-          name: instance.name,
-          description: instance.description,
-          runtime: instance.runtime,
-          selected: instance.path === context.scope,
-        }))
-      },
-      async createInstance(input) {
-        const path = await instanceService.createInstance({
-          name: input.name,
-          ...(input.description ? { description: input.description } : {}),
-          ...(input.runtime ? { runtime: input.runtime as PartialRuntimeVersions } : {}),
-        })
-        return { ok: true, path, selected: false }
-      },
       async diagnoseInstance() {
         return summarizeInstallInstruction(capabilities.context.installInstruction.value)
       },
@@ -2036,39 +1876,6 @@ export function useAgentToolFactory() {
         })
         const path = await instanceService.duplicateInstance(source)
         return { ok: true, path, from: source, selected: false }
-      },
-      async deleteInstance(input) {
-        const target = input.target
-          ? instances.allInstances.value.find(
-              (value) => value.path === input.target || value.name === input.target,
-            )?.path
-          : context.scope
-        if (!target) throw new Error(`Instance not found: ${input.target}`)
-        await confirmAgentActionForRun(context, {
-          title: 'Delete instance',
-          message: 'Delete this instance permanently?',
-          details: [target],
-          confirmLabel: 'Delete',
-          destructive: true,
-        })
-        await instanceService.deleteInstance(target, input.deleteData)
-        return { ok: true, deleted: target, deletedData: input.deleteData }
-      },
-      async importModpack(input) {
-        await confirmAgentActionForRun(context, {
-          title: 'Import modpack',
-          message: 'Import this modpack as a new instance?',
-          details: [input.path],
-          confirmLabel: 'Continue',
-        })
-        const result = await capabilities.services.modpackService.importModpack(input.path)
-        return {
-          ok: true,
-          path: result?.instancePath,
-          runtime: result?.runtime,
-          version: result?.version,
-          selected: false,
-        }
       },
       async grepConfig(input) {
         if (!input.pattern) throw new Error('pattern must not be empty')
@@ -2151,10 +1958,6 @@ export function useAgentToolFactory() {
           capabilities.context.selectShaderPack(enabled ? resource.fileName : undefined)
         }
         return { ok: true, source, destination, enabled }
-      },
-      async launchGame() {
-        const result = await capabilities.context.launch()
-        return { ok: true, ...result }
       },
       async wait(input, signal) {
         const startedAt = Date.now()
@@ -2246,17 +2049,6 @@ export function useAgentToolFactory() {
           if (onAbort) signal?.removeEventListener('abort', onAbort)
         }
       },
-      async stopGame(input) {
-        await confirmInstall(
-          context,
-          'Stop game',
-          'Stop the running Minecraft client?',
-          currentInstance(context).name,
-          true,
-        )
-        await capabilities.context.killGame('client', input.force)
-        return { ok: true }
-      },
       async navigateUi(input, signal) {
         return uiHandler({ action: 'navigate', path: input.path }, signal)
       },
@@ -2284,10 +2076,17 @@ export function useAgentToolFactory() {
       installShaderPack: ({ ref }) => stageCommand('shaderpack.install', ref),
       installSave: ({ ref }) => stageCommand('save.install', ref),
     })
-    const catalog = createUnifiedDynamicToolCatalog(localTools, {
-      listDynamicTools: (options) => agentService.listDynamicTools(options),
-      invokeDynamicTool: (name, args) => agentService.invokeDynamicTool(name, args),
-    })
+    const catalog = createUnifiedDynamicToolCatalog(
+      localTools,
+      {
+        listDynamicTools: (options) => agentService.listDynamicTools(options),
+        invokeDynamicTool: (name, args) => agentService.invokeDynamicTool(name, args),
+      },
+      {
+        excludeMainTools: LAUNCHER_EXCLUDED_MAIN_TOOLS,
+        defaultInstanceId: context.scope,
+      },
+    )
 
     return {
       name: 'invoke_tool',

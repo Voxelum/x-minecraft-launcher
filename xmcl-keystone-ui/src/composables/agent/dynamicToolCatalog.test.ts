@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 import {
   createLauncherDynamicTools,
   createUnifiedDynamicToolCatalog,
+  LAUNCHER_EXCLUDED_MAIN_TOOLS,
   withModrinthSearchInstallRef,
   type AgentCommandOperations,
   type AgentStagedInstallHandlers,
@@ -32,9 +33,6 @@ function createMockOps(): AgentCommandOperations {
     openLocalVersion: vi.fn(async (input) => ({ opened: input.id })),
     getInstanceRuntime: vi.fn(async () => ({ minecraft: '1.21.1' })),
     setInstanceRuntime: vi.fn(async (input) => ({ runtimeSet: input })),
-    installInstance: vi.fn(async () => ({ installed: true })),
-    getInstanceManifest: vi.fn(async () => ({ files: [] })),
-    applyInstanceManifest: vi.fn(async () => ({ applied: true })),
     discardInstanceManifest: vi.fn(async () => ({ discarded: true })),
     getServerStatus: vi.fn(async () => ({ running: false })),
     installServer: vi.fn(async () => ({ serverInstalled: true })),
@@ -48,7 +46,6 @@ function createMockOps(): AgentCommandOperations {
     startRemoteServer: vi.fn(async () => ({ service: 'started' })),
     stopRemoteServer: vi.fn(async () => ({ service: 'stopped' })),
     restartRemoteServer: vi.fn(async () => ({ service: 'restarted' })),
-    listAccounts: vi.fn(async () => [{ id: 'acc-1' }]),
     selectAccount: vi.fn(async (input) => ({ selectedAccount: input.ref })),
     diagnoseJava: vi.fn(async () => ({ javaOk: true })),
     listJava: vi.fn(async (input) => ({ javaRefresh: input.refresh })),
@@ -63,21 +60,15 @@ function createMockOps(): AgentCommandOperations {
     exportWorld: vi.fn(async (input) => ({ exportedWorld: input })),
     cloneWorld: vi.fn(async (input) => ({ clonedWorld: input })),
     linkWorldAsServer: vi.fn(async (input) => ({ linkedWorld: input.world })),
-    listInstances: vi.fn(async () => [{ path: '/inst-1' }]),
-    createInstance: vi.fn(async (input) => ({ createdInstance: input.name })),
     diagnoseInstance: vi.fn(async () => ({ problems: [] })),
     repairInstance: vi.fn(async () => ({ repaired: true })),
     duplicateInstance: vi.fn(async (input) => ({ duplicated: input.source })),
-    deleteInstance: vi.fn(async (input) => ({ deletedInstance: input })),
-    importModpack: vi.fn(async (input) => ({ importedModpack: input.path })),
     listVfs: vi.fn(async (path) => ({ path })),
     readVfs: vi.fn(async (input) => ({ read: input.path })),
     removeVfs: vi.fn(async (paths) => ({ removed: paths })),
     grepConfig: vi.fn(async (input) => ({ grep: input })),
     moveResource: vi.fn(async (input) => ({ moved: input })),
-    launchGame: vi.fn(async () => ({ launched: true })),
     wait: vi.fn(async (input) => ({ waited: input })),
-    stopGame: vi.fn(async (input) => ({ killed: input.force })),
     navigateUi: vi.fn(async (input) => ({ navigated: input.path })),
   }
 }
@@ -212,7 +203,6 @@ describe('dynamicToolCatalog', () => {
     await expect(catalog.invoke('remote_service', { action: 'restart' })).resolves.toEqual({
       service: 'restarted',
     })
-    await expect(catalog.invoke('game_launch', {})).resolves.toEqual({ launched: true })
     await expect(catalog.invoke('user_select', { ref: 'player1' })).resolves.toEqual({
       selectedAccount: 'player1',
     })
@@ -225,6 +215,173 @@ describe('dynamicToolCatalog', () => {
       fromMain: true,
       name: 'mods_diagnose',
       args: { instanceId: 'inst-1' },
+    })
+  })
+
+  test('deduplicates canonical main-process tools, filters shadowed VFS and CSS tools, and defaults instanceId', async () => {
+    const ops = createMockOps()
+    const staged = createMockStagedInstall()
+    const localTools = createLauncherDynamicTools(ops, staged)
+    const mainBridge = {
+      listDynamicTools: vi.fn(async ({ includeSchema } = {}) => [
+        {
+          name: 'instances_list',
+          description: 'List instances',
+          ...(includeSchema ? { inputSchema: { type: 'object', properties: {} } } : {}),
+        },
+        {
+          name: 'install_status',
+          description: 'Inspect staged manifest',
+          ...(includeSchema
+            ? {
+                inputSchema: {
+                  type: 'object',
+                  properties: { instanceId: { type: 'string' } },
+                  required: ['instanceId'],
+                },
+              }
+            : {}),
+        },
+        {
+          name: 'accounts_list',
+          description: 'List accounts',
+          ...(includeSchema ? { inputSchema: { type: 'object', properties: {} } } : {}),
+        },
+        {
+          name: 'launch',
+          description: 'Launch game',
+          ...(includeSchema
+            ? {
+                inputSchema: {
+                  type: 'object',
+                  properties: { instanceId: { type: 'string' } },
+                  required: ['instanceId'],
+                },
+              }
+            : {}),
+        },
+        {
+          name: 'process_stop',
+          description: 'Stop game process',
+          ...(includeSchema ? { inputSchema: { type: 'object', properties: { pid: { type: 'number' } } } } : {}),
+        },
+        {
+          name: 'vfs_list',
+          description: 'Shadowed top-level VFS list',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'vfs_read',
+          description: 'Shadowed top-level VFS read',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'vfs_write',
+          description: 'Shadowed top-level VFS write',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'vfs_delete',
+          description: 'Shadowed top-level VFS delete',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'vfs_rollback',
+          description: 'Rollback VFS change',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'vfs_grep',
+          description: 'Main-process vfs_grep duplicate',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'custom_css_get',
+          description: 'CSS agent only',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'custom_css_set',
+          description: 'CSS agent only',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+      ]),
+      invokeDynamicTool: vi.fn(async (name, args) => ({ fromMain: true, name, args })),
+    }
+
+    const catalog = createUnifiedDynamicToolCatalog(localTools, mainBridge, {
+      excludeMainTools: LAUNCHER_EXCLUDED_MAIN_TOOLS,
+      defaultInstanceId: '/instances/selected',
+    })
+
+    const listed = await catalog.list()
+    const names = listed.map((t) => t.name)
+
+    // Canonical main-process tools exist; removed local duplicates do NOT
+    expect(names).toContain('instances_list')
+    expect(names).toContain('install_status')
+    expect(names).toContain('accounts_list')
+    expect(names).toContain('launch')
+    expect(names).toContain('process_stop')
+    for (const removed of [
+      'instance_list',
+      'instance_create',
+      'instance_delete',
+      'instance_import',
+      'instance_manifest_status',
+      'instance_manifest_apply',
+      'instance_install',
+      'user_list',
+      'game_launch',
+      'game_kill',
+    ]) {
+      expect(names).not.toContain(removed)
+    }
+
+    // Shadowed VFS tools and CSS-only tools are excluded, while vfs_rollback and vfs_grep remain once
+    for (const excluded of [
+      'vfs_list',
+      'vfs_read',
+      'vfs_write',
+      'vfs_delete',
+      'custom_css_get',
+      'custom_css_set',
+    ]) {
+      expect(names).not.toContain(excluded)
+      await expect(catalog.schema(excluded)).resolves.toBeUndefined()
+      await expect(catalog.invoke(excluded, {})).resolves.toMatchObject({
+        ok: false,
+        error: { code: 'not_found' },
+      })
+    }
+    expect(names).toContain('vfs_rollback')
+    expect(names.filter((n) => n === 'vfs_grep')).toHaveLength(1)
+
+    // Canonical main-process invocations delegate cleanly and default instanceId when accepted
+    await expect(catalog.invoke('instances_list', {})).resolves.toEqual({
+      fromMain: true,
+      name: 'instances_list',
+      args: {},
+    })
+    await expect(catalog.invoke('install_status', {})).resolves.toEqual({
+      fromMain: true,
+      name: 'install_status',
+      args: { instanceId: '/instances/selected' },
+    })
+    await expect(catalog.invoke('accounts_list', {})).resolves.toEqual({
+      fromMain: true,
+      name: 'accounts_list',
+      args: {},
+    })
+    await expect(catalog.invoke('launch', {})).resolves.toEqual({
+      fromMain: true,
+      name: 'launch',
+      args: { instanceId: '/instances/selected' },
+    })
+    await expect(catalog.invoke('process_stop', { pid: 42 })).resolves.toEqual({
+      fromMain: true,
+      name: 'process_stop',
+      args: { pid: 42 },
     })
   })
 
@@ -254,7 +411,9 @@ describe('dynamicToolCatalog', () => {
     expect(prompt).toContain('- ID: mod-install')
     expect(prompt).toContain('document_search')
     expect(prompt).toContain('document_read')
-    expect(prompt).toContain('instance_manifest_status')
+    expect(prompt).toContain('install_status')
+    expect(prompt).toContain('install_apply')
+    expect(prompt).not.toContain('instance_manifest_status')
     expect(prompt).not.toContain('vfs_shell')
   })
 })

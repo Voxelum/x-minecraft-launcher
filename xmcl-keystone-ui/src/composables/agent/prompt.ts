@@ -117,7 +117,7 @@ function capabilitySection(profile: AgentPromptProfile) {
     if (names.has('vfs_write')) {
       lines.push('Before `vfs_write`, read the file and pass the returned revision as `baseRevision`. Use `replacements` for small exact literal edits and `content` only for an intentional full-file rewrite. Replacements change only the first match unless `all: true` is explicitly set. Never issue more than one `vfs_write` for the same path in one assistant turn.')
     }
-    lines.push('For paths under `mods`, `resourcepacks`, and `shaderpacks`, `vfs_rm` only stages removals in the pending instance manifest and does not require confirmation. Never claim staged resources are deleted. Review them with `invoke_tool` (`instance_manifest_status`), then use `invoke_tool` (`instance_manifest_apply`) once; applying requires user confirmation.')
+    lines.push('For paths under `mods`, `resourcepacks`, and `shaderpacks`, `vfs_rm` only stages removals in the pending instance manifest and does not require confirmation. Never claim staged resources are deleted. Review them with `invoke_tool` (`install_status`), then use `invoke_tool` (`install_apply`) once; applying requires user confirmation.')
     lines.push('A tool result may explicitly report that oversized output was saved under an exact `artifacts/...` path. Only then use that returned path: inspect the inline preview first, use `invoke_tool` (`vfs_grep`) with that `artifacts/...` path when you have a specific search term, or use `vfs_read` with `offset` and `limit` for additional ranges. Never run `vfs_grep` preemptively, use it for source-code discovery, or invent an artifact path.')
   }
   return lines.join('\n')

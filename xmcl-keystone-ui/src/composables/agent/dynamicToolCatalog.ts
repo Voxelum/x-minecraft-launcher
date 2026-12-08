@@ -126,9 +126,6 @@ export interface AgentCommandOperations {
     input: { minecraft?: string; loader?: AgentLoader; loaderVersion?: string; noLoader: boolean },
     signal?: AbortSignal,
   ): Promise<unknown>
-  installInstance(signal?: AbortSignal): Promise<unknown>
-  getInstanceManifest(signal?: AbortSignal): Promise<unknown>
-  applyInstanceManifest(signal?: AbortSignal): Promise<unknown>
   discardInstanceManifest(signal?: AbortSignal): Promise<unknown>
   getServerStatus(signal?: AbortSignal): Promise<unknown>
   installServer(signal?: AbortSignal): Promise<unknown>
@@ -145,7 +142,6 @@ export interface AgentCommandOperations {
   startRemoteServer(signal?: AbortSignal): Promise<unknown>
   stopRemoteServer(signal?: AbortSignal): Promise<unknown>
   restartRemoteServer(signal?: AbortSignal): Promise<unknown>
-  listAccounts(signal?: AbortSignal): Promise<unknown>
   selectAccount(input: { ref: string }, signal?: AbortSignal): Promise<unknown>
   diagnoseJava(signal?: AbortSignal): Promise<unknown>
   listJava(input: { refresh: boolean }, signal?: AbortSignal): Promise<unknown>
@@ -169,19 +165,9 @@ export interface AgentCommandOperations {
     signal?: AbortSignal,
   ): Promise<unknown>
   linkWorldAsServer(input: { world: string }, signal?: AbortSignal): Promise<unknown>
-  listInstances(signal?: AbortSignal): Promise<unknown>
-  createInstance(
-    input: { name: string; description?: string; runtime?: Record<string, string> },
-    signal?: AbortSignal,
-  ): Promise<unknown>
   diagnoseInstance(signal?: AbortSignal): Promise<unknown>
   repairInstance(signal?: AbortSignal): Promise<unknown>
   duplicateInstance(input: { source?: string }, signal?: AbortSignal): Promise<unknown>
-  deleteInstance(
-    input: { target?: string; deleteData: boolean },
-    signal?: AbortSignal,
-  ): Promise<unknown>
-  importModpack(input: { path: string }, signal?: AbortSignal): Promise<unknown>
   listVfs(path: string, signal?: AbortSignal): Promise<unknown>
   readVfs(
     input: { path: string; tailLines?: number; offset?: number; limit?: number },
@@ -196,12 +182,10 @@ export interface AgentCommandOperations {
     input: { source: string; destination: string },
     signal?: AbortSignal,
   ): Promise<unknown>
-  launchGame(signal?: AbortSignal): Promise<unknown>
   wait(
     input: { timeoutSeconds?: number; gameProcess?: number },
     signal?: AbortSignal,
   ): Promise<unknown>
-  stopGame(input: { force: boolean }, signal?: AbortSignal): Promise<unknown>
   navigateUi(input: { path: string }, signal?: AbortSignal): Promise<unknown>
 }
 
@@ -1021,37 +1005,6 @@ export function createLauncherDynamicTools(
 
     // --- Instance ---
     {
-      name: 'instance_list',
-      category: 'instance',
-      readonly: true,
-      description: 'List all Minecraft instances in XMCL.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.listInstances(signal),
-    },
-    {
-      name: 'instance_create',
-      category: 'instance',
-      description: 'Create a new Minecraft instance.',
-      schema: Type.Object({
-        name: Type.String({ minLength: 1 }),
-        description: Type.Optional(Type.String()),
-        runtime: Type.Optional(Type.Record(Type.String(), Type.String())),
-      }),
-      execute: (args, signal) =>
-        ops.createInstance(
-          {
-            name: String(args.name),
-            description: typeof args.description === 'string' ? args.description : undefined,
-            runtime: isRecord(args.runtime)
-              ? Object.fromEntries(
-                  Object.entries(args.runtime).map(([k, v]) => [k, String(v)]),
-                )
-              : undefined,
-          },
-          signal,
-        ),
-    },
-    {
       name: 'instance_duplicate',
       category: 'instance',
       description: 'Duplicate the selected instance or a specified source instance.',
@@ -1063,32 +1016,6 @@ export function createLauncherDynamicTools(
           { source: typeof args.source === 'string' ? args.source : undefined },
           signal,
         ),
-    },
-    {
-      name: 'instance_delete',
-      category: 'instance',
-      description: 'Delete an instance (requires confirmation).',
-      schema: Type.Object({
-        target: Type.Optional(Type.String()),
-        deleteData: Type.Optional(Type.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.deleteInstance(
-          {
-            target: typeof args.target === 'string' ? args.target : undefined,
-            deleteData: Boolean(args.deleteData),
-          },
-          signal,
-        ),
-    },
-    {
-      name: 'instance_import',
-      category: 'instance',
-      description: 'Import a modpack archive into XMCL.',
-      schema: Type.Object({
-        path: Type.String({ minLength: 1 }),
-      }),
-      execute: (args, signal) => ops.importModpack({ path: String(args.path) }, signal),
     },
     {
       name: 'instance_runtime_show',
@@ -1128,33 +1055,11 @@ export function createLauncherDynamicTools(
       execute: (_args, signal) => ops.diagnoseInstance(signal),
     },
     {
-      name: 'instance_install',
-      category: 'instance',
-      description: 'Install/download the selected instance runtime (requires confirmation).',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.installInstance(signal),
-    },
-    {
       name: 'instance_repair',
       category: 'instance',
       description: 'Repair missing or corrupted files in the selected instance (requires confirmation).',
       schema: EmptyObjectSchema,
       execute: (_args, signal) => ops.repairInstance(signal),
-    },
-    {
-      name: 'instance_manifest_status',
-      category: 'instance',
-      readonly: true,
-      description: 'Inspect pending staged resource additions and removals in the instance manifest.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.getInstanceManifest(signal),
-    },
-    {
-      name: 'instance_manifest_apply',
-      category: 'instance',
-      description: 'Apply all pending staged resource changes in the instance manifest (requires confirmation).',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.applyInstanceManifest(signal),
     },
     {
       name: 'instance_manifest_discard',
@@ -1477,22 +1382,6 @@ export function createLauncherDynamicTools(
 
     // --- Game, User & UI ---
     {
-      name: 'game_launch',
-      category: 'game',
-      description: 'Launch Minecraft for the selected instance (requires confirmation).',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.launchGame(signal),
-    },
-    {
-      name: 'game_kill',
-      category: 'game',
-      description: 'Stop/kill the running Minecraft game process for the selected instance.',
-      schema: Type.Object({
-        force: Type.Optional(Type.Boolean()),
-      }),
-      execute: (args, signal) => ops.stopGame({ force: Boolean(args.force) }, signal),
-    },
-    {
       name: 'game_wait',
       category: 'game',
       readonly: true,
@@ -1510,14 +1399,6 @@ export function createLauncherDynamicTools(
           },
           signal,
         ),
-    },
-    {
-      name: 'user_list',
-      category: 'user',
-      readonly: true,
-      description: 'List configured Minecraft user accounts.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.listAccounts(signal),
     },
     {
       name: 'user_select',
@@ -1554,10 +1435,31 @@ export interface UnifiedDynamicToolCatalog {
   ): Promise<unknown>
 }
 
+export interface UnifiedDynamicToolCatalogOptions {
+  /** Main-process tool names to hide from list/schema/invoke (e.g. top-level VFS tools or out-of-scope agent tools). */
+  excludeMainTools?: ReadonlySet<string>
+  /** Default instanceId (full instance path) to inject when invoking a main-process tool whose schema accepts `instanceId` and none was supplied. */
+  defaultInstanceId?: string
+}
+
+export const LAUNCHER_EXCLUDED_MAIN_TOOLS: ReadonlySet<string> = new Set([
+  // Top-level VFS tools already exposed directly in createLauncherTools
+  'vfs_list',
+  'vfs_read',
+  'vfs_write',
+  'vfs_delete',
+  // CSS-agent-only tools out of scope for the launcher agent
+  'custom_css_get',
+  'custom_css_set',
+])
+
 export function createUnifiedDynamicToolCatalog(
   localTools: readonly LocalDynamicTool[],
   mainBridge?: MainDynamicToolBridge,
+  options?: UnifiedDynamicToolCatalogOptions,
 ): UnifiedDynamicToolCatalog {
+  const excludeMainTools = options?.excludeMainTools
+  const defaultInstanceId = options?.defaultInstanceId
   const localByName = new Map<string, LocalDynamicTool>()
   for (const tool of localTools) {
     if (localByName.has(tool.name)) {
@@ -1566,14 +1468,35 @@ export function createUnifiedDynamicToolCatalog(
     localByName.set(tool.name, tool)
   }
 
+  let mainSchemasCache: Map<string, DynamicToolDescriptor> | undefined
+
   async function listMainTools(includeSchema: boolean): Promise<DynamicToolDescriptor[]> {
     if (!mainBridge) return []
     try {
       const tools = await mainBridge.listDynamicTools({ includeSchema })
-      return Array.isArray(tools) ? tools : []
+      if (!Array.isArray(tools)) return []
+      const filtered = excludeMainTools
+        ? tools.filter((tool) => !excludeMainTools.has(tool.name))
+        : tools
+      if (includeSchema) {
+        mainSchemasCache = new Map(filtered.map((tool) => [tool.name, tool]))
+      }
+      return filtered
     } catch {
       return []
     }
+  }
+
+  async function getMainToolSchema(name: string): Promise<DynamicToolDescriptor | undefined> {
+    if (excludeMainTools?.has(name)) return undefined
+    if (mainSchemasCache?.has(name)) return mainSchemasCache.get(name)
+    const tools = await listMainTools(true)
+    return tools.find((tool) => tool.name === name)
+  }
+
+  function schemaAcceptsInstanceId(schema?: Record<string, unknown>): boolean {
+    if (!schema || !isRecord(schema.properties)) return false
+    return 'instanceId' in schema.properties
   }
 
   function toDescriptor(tool: LocalDynamicTool, includeSchema: boolean): DynamicToolDescriptor {
@@ -1617,8 +1540,7 @@ export function createUnifiedDynamicToolCatalog(
     async schema(name: string) {
       const local = localByName.get(name)
       if (local) return toDescriptor(local, true)
-      const mainTools = await listMainTools(true)
-      return mainTools.find((tool) => tool.name === name)
+      return getMainToolSchema(name)
     },
 
     async invoke(name: string, args: Record<string, unknown>, signal?: AbortSignal) {
@@ -1638,7 +1560,23 @@ export function createUnifiedDynamicToolCatalog(
         return local.execute(args, signal)
       }
       if (mainBridge) {
-        return mainBridge.invokeDynamicTool(name, args)
+        if (excludeMainTools?.has(name)) {
+          return {
+            ok: false,
+            error: {
+              code: 'not_found',
+              message: `Unknown tool: ${name}`,
+            },
+          }
+        }
+        let invokeArgs = args
+        if (defaultInstanceId && args.instanceId === undefined) {
+          const descriptor = await getMainToolSchema(name)
+          if (schemaAcceptsInstanceId(descriptor?.inputSchema)) {
+            invokeArgs = { ...args, instanceId: defaultInstanceId }
+          }
+        }
+        return mainBridge.invokeDynamicTool(name, invokeArgs)
       }
       return {
         ok: false,
