@@ -1,7 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { describe, expect, test } from 'vitest'
 import { asInstanceId } from '@xmcl/runtime-api'
+import { commandByName } from './registry'
 import { createServiceLauncherPort, type XmclControlServices } from './servicePort'
+import { TaskBook } from './tasks'
 
 describe('service launcher port', () => {
   test('stages through mod.install and launches through instance.launch', async () => {
@@ -220,5 +222,133 @@ describe('service launcher port', () => {
     expect(diagnosis.duplicates).toEqual([
       { mod: 'sodium', files: ['sodium-1.jar', 'sodium-2.jar'] },
     ])
+  })
+
+  test('exposes java, resource packs, shader packs, saves, and custom CSS through port and registry', async () => {
+    let storedCss = 'body { color: white; }'
+    let storedTheme: Record<string, unknown> = { settings: { customCssEnabled: false } }
+
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Pack' }],
+            all: { '/inst': { runtime: { minecraft: '1.21.1' }, version: '1.21.1' } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: {
+        async kill() {},
+        async getGameProcesses() { return [] },
+      },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+      },
+      commands: { async dispatch() { return undefined } },
+      java: {
+        async getJavaState() {
+          return {
+            all: [
+              { path: '/usr/bin/java', version: '21.0.3', majorVersion: 21, valid: true },
+            ],
+          }
+        },
+      },
+      resourcePacks: {
+        async watch(instancePath) {
+          return {
+            files: [{ fileName: 'faithful.zip', name: 'Faithful', path: `${instancePath}/resourcepacks/faithful.zip` }],
+          }
+        },
+      },
+      shaderPacks: {
+        async watch(instancePath) {
+          return {
+            files: [{ fileName: 'bsl.zip', name: 'BSL', path: `${instancePath}/shaderpacks/bsl.zip` }],
+          }
+        },
+      },
+      saves: {
+        async getInstanceSaves(instancePath) {
+          return [
+            { name: 'Survival', path: `${instancePath}/saves/Survival`, mode: 0, cheat: false, gameVersion: '1.21.1' },
+          ]
+        },
+      },
+      theme: {
+        async getCustomCss() { return storedCss },
+        async setCustomCss(css) { storedCss = css },
+        async getCurrentTheme() { return storedTheme },
+        async setCurrentTheme(data) { storedTheme = data },
+      },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const deps = {
+      port,
+      changesRoot: '/tmp/changes',
+      tasks: new TaskBook(),
+      signal: new AbortController().signal,
+    }
+
+    const javaRes = await commandByName('java_list')!.run({}, deps)
+    expect(javaRes).toEqual({
+      ok: true,
+      data: {
+        java: [{ path: '/usr/bin/java', version: '21.0.3', majorVersion: 21, valid: true }],
+      },
+    })
+
+    const rpRes = await commandByName('resourcepacks_list')!.run({ instanceId: '/inst' }, deps)
+    expect(rpRes).toEqual({
+      ok: true,
+      data: {
+        resourcePacks: [{ fileName: 'faithful.zip', name: 'Faithful', path: '/inst/resourcepacks/faithful.zip' }],
+      },
+    })
+
+    const spRes = await commandByName('shaderpacks_list')!.run({ instanceId: '/inst' }, deps)
+    expect(spRes).toEqual({
+      ok: true,
+      data: {
+        shaderPacks: [{ fileName: 'bsl.zip', name: 'BSL', path: '/inst/shaderpacks/bsl.zip' }],
+      },
+    })
+
+    const savesRes = await commandByName('saves_list')!.run({ instanceId: '/inst' }, deps)
+    expect(savesRes).toEqual({
+      ok: true,
+      data: {
+        saves: [{ name: 'Survival', path: '/inst/saves/Survival', mode: 0, cheat: false, gameVersion: '1.21.1' }],
+      },
+    })
+
+    const cssGet = await commandByName('custom_css_get')!.run({}, deps)
+    expect(cssGet).toEqual({
+      ok: true,
+      data: { css: 'body { color: white; }', enabled: false },
+    })
+
+    const cssSet = await commandByName('custom_css_set')!.run(
+      { css: '.app { opacity: 0.9; }', enabled: true },
+      deps,
+    )
+    expect(cssSet).toEqual({
+      ok: true,
+      data: { css: '.app { opacity: 0.9; }', enabled: true },
+    })
+    expect((storedTheme.settings as Record<string, unknown>).customCssEnabled).toBe(true)
   })
 })

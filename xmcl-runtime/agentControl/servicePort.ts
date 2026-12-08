@@ -122,6 +122,52 @@ export interface XmclControlServices {
   environment?: {
     modrinthServerSide(projectId: string, signal?: AbortSignal): Promise<string>
   }
+  java?: {
+    getJavaState(): Promise<{
+      all: Array<{
+        path: string
+        version: string
+        majorVersion: number
+        valid: boolean
+      }>
+    }>
+  }
+  resourcePacks?: {
+    watch(instancePath: string): Promise<{
+      files: Array<{
+        fileName: string
+        name?: string
+        path: string
+      }>
+    }>
+  }
+  shaderPacks?: {
+    watch(instancePath: string): Promise<{
+      files: Array<{
+        fileName: string
+        name?: string
+        path: string
+      }>
+    }>
+  }
+  saves?: {
+    getInstanceSaves(instancePath: string): Promise<
+      Array<{
+        name: string
+        path: string
+        mode?: number
+        cheat?: boolean
+        gameVersion?: string
+        lastPlayed?: number
+      }>
+    >
+  }
+  theme?: {
+    getCustomCss(): Promise<string>
+    setCustomCss(css: string): Promise<void>
+    getCurrentTheme?(): Promise<{ settings?: Record<string, unknown>; [key: string]: unknown } | undefined>
+    setCurrentTheme?(data: Record<string, unknown>): Promise<void>
+  }
 }
 
 function uninspectedPlan(ref: string): DependencyPlan {
@@ -660,6 +706,85 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               duplicates: diagnosis.duplicates,
               guidance: getAgentModCompatibilityGuidance(diagnosis),
             }
+          },
+        }
+      : {}),
+    ...(services.java
+      ? {
+          async listJava() {
+            const state = await services.java!.getJavaState()
+            return (state.all ?? []).map((java) => ({
+              path: java.path,
+              version: java.version,
+              majorVersion: java.majorVersion,
+              valid: java.valid,
+            }))
+          },
+        }
+      : {}),
+    ...(services.resourcePacks
+      ? {
+          async listResourcePacks(instanceId) {
+            const state = await services.resourcePacks!.watch(instanceId)
+            return (state.files ?? []).map((file) => ({
+              fileName: file.fileName,
+              name: file.name ?? file.fileName,
+              path: file.path,
+            }))
+          },
+        }
+      : {}),
+    ...(services.shaderPacks
+      ? {
+          async listShaderPacks(instanceId) {
+            const state = await services.shaderPacks!.watch(instanceId)
+            return (state.files ?? []).map((file) => ({
+              fileName: file.fileName,
+              name: file.name ?? file.fileName,
+              path: file.path,
+            }))
+          },
+        }
+      : {}),
+    ...(services.saves
+      ? {
+          async listSaves(instanceId) {
+            const saves = await services.saves!.getInstanceSaves(instanceId)
+            return saves.map((save) => ({
+              name: save.name,
+              path: save.path,
+              ...(save.mode !== undefined ? { mode: save.mode } : {}),
+              ...(save.cheat !== undefined ? { cheat: save.cheat } : {}),
+              ...(save.gameVersion !== undefined ? { gameVersion: save.gameVersion } : {}),
+              ...(save.lastPlayed !== undefined ? { lastPlayed: save.lastPlayed } : {}),
+            }))
+          },
+        }
+      : {}),
+    ...(services.theme
+      ? {
+          async getCustomCss() {
+            const css = await services.theme!.getCustomCss()
+            const theme = await services.theme!.getCurrentTheme?.()
+            const enabled = Boolean(theme?.settings?.customCssEnabled)
+            return { css, enabled }
+          },
+          async setCustomCss(input) {
+            if (typeof input.css === 'string') {
+              await services.theme!.setCustomCss(input.css)
+            }
+            if (typeof input.enabled === 'boolean' && services.theme!.getCurrentTheme && services.theme!.setCurrentTheme) {
+              const current = (await services.theme!.getCurrentTheme()) ?? {}
+              const settings = { ...(current.settings ?? {}), customCssEnabled: input.enabled }
+              await services.theme!.setCurrentTheme({ ...current, settings })
+            }
+            const css = await services.theme!.getCustomCss()
+            const theme = await services.theme!.getCurrentTheme?.()
+            const enabled =
+              typeof input.enabled === 'boolean'
+                ? input.enabled
+                : Boolean(theme?.settings?.customCssEnabled)
+            return { css, enabled }
           },
         }
       : {}),

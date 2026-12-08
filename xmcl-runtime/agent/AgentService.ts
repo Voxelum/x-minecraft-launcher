@@ -29,6 +29,7 @@ import { AgentArtifactStore } from './artifacts'
 import { AgentDocumentStore, kAgentDocumentDirectory } from './documents'
 import { AgentHistoryStore } from './history'
 import { executeOneShotToolCall } from './llmClient'
+import { AgentRendererBridge } from './rendererBridge'
 
 export { SECRET_SERVICE as AGENT_SECRET_SERVICE } from './apiKey'
 
@@ -41,6 +42,7 @@ export const kResolvedAgentProvider = Symbol('resolved-agent-provider')
 
 @ExposeServiceKey(AgentServiceKey)
 export class AgentService extends AbstractService implements IAgentService {
+  readonly rendererBridge = new AgentRendererBridge((event) => this.emit('agent-ui-request', event))
   private history = new AgentHistoryStore(join(this.app.appDataPath, 'agent', 'history'), message => this.warn(message))
   private artifacts = new AgentArtifactStore(join(this.app.appDataPath, 'agent', 'artifacts'))
   private documents: AgentDocumentStore
@@ -220,6 +222,10 @@ export class AgentService extends AbstractService implements IAgentService {
     if (controller) {
       controller.abort()
     }
+  }
+
+  async resolveUiRequest(requestId: string, result?: unknown, error?: string): Promise<void> {
+    this.rendererBridge.resolve(requestId, result, error)
   }
 
   private logAgent(message: string) {

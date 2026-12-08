@@ -55,6 +55,17 @@ export const modsDiagnoseSchema = toolObject('mods_diagnose', {
     instanceId: instanceIdSchema,
 })
 
+export const customCssSetSchema = toolObject('custom_css_set', {
+    css: z
+      .string()
+      .optional()
+      .describe('Custom CSS text to save for the current theme. Omit to keep the existing CSS.'),
+    enabled: z
+      .boolean()
+      .optional()
+      .describe('Whether custom CSS is enabled in the current theme settings.'),
+})
+
 export const instancesDeleteSchema = toolObject('instances_delete', {
     instanceId: instanceIdSchema,
     deleteFiles: z

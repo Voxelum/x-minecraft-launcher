@@ -14,6 +14,7 @@ import {
 import type { ZodType } from 'zod'
 import type { LauncherPort } from './port'
 import {
+  customCssSetSchema,
   importModpackSchema,
   installApplySchema,
   installPlanSchema,
@@ -608,6 +609,121 @@ export const agentCommands: readonly AgentCommand[] = [
         )
       }
       return success(await deps.port.diagnoseMods(id))
+    },
+  },
+  {
+    name: 'java_list',
+    description: 'List installed Java runtimes known to the launcher.',
+    inputSchema: noInputSchema,
+    async run(raw, deps) {
+      const input = parseInput('java_list', noInputSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.listJava) {
+        return failure(
+          agentError('unavailable', 'Java listing is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      return success({ java: await deps.port.listJava() })
+    },
+  },
+  {
+    name: 'resourcepacks_list',
+    description: 'List resource packs installed in an instance.',
+    inputSchema: instanceOnlySchema,
+    async run(raw, deps) {
+      const input = parseInput('resourcepacks_list', instanceOnlySchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.listResourcePacks) {
+        return failure(
+          agentError('unavailable', 'Resource pack listing is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      return success({ resourcePacks: await deps.port.listResourcePacks(id) })
+    },
+  },
+  {
+    name: 'shaderpacks_list',
+    description: 'List shader packs installed in an instance.',
+    inputSchema: instanceOnlySchema,
+    async run(raw, deps) {
+      const input = parseInput('shaderpacks_list', instanceOnlySchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.listShaderPacks) {
+        return failure(
+          agentError('unavailable', 'Shader pack listing is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      return success({ shaderPacks: await deps.port.listShaderPacks(id) })
+    },
+  },
+  {
+    name: 'saves_list',
+    description: 'List Minecraft worlds (saves) in an instance.',
+    inputSchema: instanceOnlySchema,
+    async run(raw, deps) {
+      const input = parseInput('saves_list', instanceOnlySchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.listSaves) {
+        return failure(
+          agentError('unavailable', 'Saves listing is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      return success({ saves: await deps.port.listSaves(id) })
+    },
+  },
+  {
+    name: 'custom_css_get',
+    description: 'Read the current launcher theme custom CSS and whether it is enabled.',
+    inputSchema: noInputSchema,
+    async run(raw, deps) {
+      const input = parseInput('custom_css_get', noInputSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.getCustomCss) {
+        return failure(
+          agentError('unavailable', 'Custom CSS is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      return success(await deps.port.getCustomCss())
+    },
+  },
+  {
+    name: 'custom_css_set',
+    description: 'Update the launcher theme custom CSS and/or toggle whether it is enabled.',
+    inputSchema: customCssSetSchema,
+    async run(raw, deps) {
+      const input = parseInput('custom_css_set', customCssSetSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.setCustomCss) {
+        return failure(
+          agentError('unavailable', 'Custom CSS is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(await deps.port.setCustomCss(input.data))
+      } catch (error) {
+        return failure(caught(error))
+      }
     },
   },
   {

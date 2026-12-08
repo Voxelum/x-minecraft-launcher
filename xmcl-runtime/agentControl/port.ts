@@ -41,6 +41,40 @@ export interface ModrinthVersionChoice {
   ref: string
 }
 
+export interface JavaSummary {
+  path: string
+  version: string
+  majorVersion: number
+  valid: boolean
+}
+
+export interface ResourcePackSummary {
+  fileName: string
+  name: string
+  path: string
+  enabled?: boolean
+}
+
+export interface ShaderPackSummary {
+  fileName: string
+  name: string
+  path: string
+}
+
+export interface SaveSummary {
+  name: string
+  path: string
+  mode?: number
+  cheat?: boolean
+  gameVersion?: string
+  lastPlayed?: number
+}
+
+export interface CustomCssState {
+  css: string
+  enabled: boolean
+}
+
 export interface LauncherPort {
   listInstances(): Promise<InstanceSummary[]>
   instanceRoot(id: InstanceId): string | undefined
@@ -147,4 +181,10 @@ export interface LauncherPort {
     }>
     guidance: string[]
   }>
+  listJava?(): Promise<JavaSummary[]>
+  listResourcePacks?(instanceId: InstanceId): Promise<ResourcePackSummary[]>
+  listShaderPacks?(instanceId: InstanceId): Promise<ShaderPackSummary[]>
+  listSaves?(instanceId: InstanceId): Promise<SaveSummary[]>
+  getCustomCss?(): Promise<CustomCssState>
+  setCustomCss?(input: { css?: string; enabled?: boolean }): Promise<CustomCssState>
 }

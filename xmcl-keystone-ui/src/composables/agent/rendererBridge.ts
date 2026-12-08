@@ -1,0 +1,138 @@
+import {
+  AgentServiceKey,
+  type AgentUiAction,
+  type AgentUiConfirmDecision,
+  type AgentUiConfirmPayload,
+  type AgentUiRequestEvent,
+} from '@xmcl/runtime-api'
+import { inject, onScopeDispose } from 'vue'
+import { useRouter } from 'vue-router'
+import { kInstances } from '../instances'
+import { useService } from '../service'
+import { kUserContext } from '../user'
+import { requestAgentConfirmation } from './confirm'
+import { openRouteFromAgent } from './routeReturn'
+import { createAgentUiHandler } from './ui'
+
+export interface AgentRendererBridgeDeps {
+  agentService: {
+    on(channel: 'agent-ui-request', listener: (event: AgentUiRequestEvent) => void): unknown
+    removeListener(channel: 'agent-ui-request', listener: (event: AgentUiRequestEvent) => void): unknown
+    resolveUiRequest(requestId: string, result?: unknown, error?: string): Promise<void>
+  }
+  router?: ReturnType<typeof useRouter>
+  selectInstance?: (path: string) => boolean
+  selectAccount?: (accountId: string) => boolean
+  inspectDom?: (action: Extract<AgentUiAction, { action: 'query_dom' | 'get_computed_style' | 'get_dom_outline' }>) => Promise<unknown>
+  confirm?: (payload: AgentUiConfirmPayload) => Promise<AgentUiConfirmDecision>
+}
+
+async function defaultConfirm(payload: AgentUiConfirmPayload): Promise<AgentUiConfirmDecision> {
+  const accepted = await requestAgentConfirmation({
+    action: 'confirm',
+    title: payload.title,
+    message: payload.description || payload.title,
+    destructive: payload.risk === 'high',
+    allowAll: payload.risk !== 'high',
+  })
+  return accepted ? 'accept' : 'decline'
+}
+
+export function createAgentRendererBridgeHandler(deps: AgentRendererBridgeDeps) {
+  return async (event: AgentUiRequestEvent): Promise<void> => {
+    const { requestId, kind, payload } = event
+    try {
+      let result: unknown
+      switch (kind) {
+        case 'confirm': {
+          const confirmPayload = payload as unknown as AgentUiConfirmPayload
+          const confirmFn = deps.confirm ?? defaultConfirm
+          result = await confirmFn(confirmPayload)
+          break
+        }
+        case 'navigate': {
+          const path = typeof payload.path === 'string' ? payload.path.trim() : ''
+          if (!path) throw new Error('"path" is required for navigate')
+          if (!deps.router) throw new Error('Router is unavailable')
+          await openRouteFromAgent(deps.router, path, path)
+          result = { ok: true }
+          break
+        }
+        case 'inspect-dom': {
+          const op = payload.op
+          if (op !== 'query_dom' && op !== 'get_computed_style' && op !== 'get_dom_outline') {
+            throw new Error(`Unsupported DOM inspection op: ${String(op)}`)
+          }
+          const action = { ...payload, action: op } as Extract<
+            AgentUiAction,
+            { action: 'query_dom' | 'get_computed_style' | 'get_dom_outline' }
+          >
+          if (deps.inspectDom) {
+            result = await deps.inspectDom(action)
+          } else {
+            const uiHandler = createAgentUiHandler({
+              router: deps.router as any,
+              selectedInstance: { value: '' } as any,
+              instances: { value: [] } as any,
+              selectAccount: () => {},
+            })
+            result = await uiHandler(action)
+          }
+          break
+        }
+        case 'select-instance': {
+          const path = typeof payload.path === 'string' ? payload.path.trim() : ''
+          const ok = !!path && !!deps.selectInstance?.(path)
+          result = { ok }
+          break
+        }
+        case 'select-account': {
+          const accountId = typeof payload.accountId === 'string' ? payload.accountId.trim() : ''
+          const ok = !!accountId && !!deps.selectAccount?.(accountId)
+          result = { ok }
+          break
+        }
+        default: {
+          throw new Error(`Unknown agent UI request kind: ${String(kind)}`)
+        }
+      }
+      await deps.agentService.resolveUiRequest(requestId, result)
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : String(err)
+      await deps.agentService.resolveUiRequest(requestId, undefined, errorMessage)
+    }
+  }
+}
+
+export function useAgentRendererBridge() {
+  const agentService = useService(AgentServiceKey)
+  const router = useRouter()
+  const instancesContext = inject(kInstances, undefined)
+  const userContext = inject(kUserContext, undefined)
+
+  const handler = createAgentRendererBridgeHandler({
+    agentService,
+    router,
+    selectInstance: instancesContext
+      ? (path: string) => {
+          const exact = instancesContext.allInstances.value.find(instance => instance.path === path)
+          const named = instancesContext.allInstances.value.filter(instance => instance.name === path)
+          const instance = exact ?? (named.length === 1 ? named[0] : undefined)
+          if (!instance) return false
+          instancesContext.selectedInstance.value = instance.path
+          return true
+        }
+      : undefined,
+    selectAccount: userContext
+      ? (accountId: string) => {
+          userContext.select(accountId)
+          return true
+        }
+      : undefined,
+  })
+
+  agentService.on('agent-ui-request', handler)
+  onScopeDispose(() => {
+    agentService.removeListener('agent-ui-request', handler)
+  })
+}

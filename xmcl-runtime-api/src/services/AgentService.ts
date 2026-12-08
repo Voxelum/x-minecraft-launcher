@@ -1,3 +1,4 @@
+import type { GenericEventEmitter } from '../events'
 import type { ServiceKey } from './Service'
 
 /** Built-in XMCL agent origin intercepted by the launcher runtime before it reaches the network. */
@@ -353,7 +354,28 @@ export interface AgentOneShotToolCallOptions {
   runId?: string
 }
 
-export interface AgentService {
+export type AgentUiRequestKind = 'confirm' | 'navigate' | 'inspect-dom' | 'select-instance' | 'select-account'
+
+export interface AgentUiConfirmPayload {
+  title: string
+  description?: string
+  risk?: 'low' | 'medium' | 'high'
+  actionId?: string
+}
+
+export type AgentUiConfirmDecision = 'accept' | 'allow_all' | 'decline'
+
+export interface AgentUiRequestEvent {
+  requestId: string
+  kind: AgentUiRequestKind
+  payload: Record<string, unknown>
+}
+
+export interface AgentServiceEvents {
+  'agent-ui-request': AgentUiRequestEvent
+}
+
+export interface AgentService extends GenericEventEmitter<AgentServiceEvents> {
   getProviderSettings(): Promise<AgentProviderSettings>
   setProviderSettings(input: UpdateAgentProviderSettings): Promise<void>
   getConversation(key: AgentConversationKey): Promise<AgentConversation>
@@ -373,6 +395,7 @@ export interface AgentService {
   reportRunTrace(trace: AgentRunTrace): Promise<void>
   runOneShotToolCall<TArgs extends Record<string, unknown> = Record<string, unknown>>(options: AgentOneShotToolCallOptions): Promise<TArgs>
   abortOneShotToolCall(runId: string): Promise<void>
+  resolveUiRequest(requestId: string, result?: unknown, error?: string): Promise<void>
 }
 
 export const AgentServiceKey: ServiceKey<AgentService> = 'AgentService'
