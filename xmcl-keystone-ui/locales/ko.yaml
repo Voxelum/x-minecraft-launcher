@@ -1904,6 +1904,15 @@ setting:
   devModeLabel: 개발
   developerMode: 개발자 모드
   developerModeDescription: 개발자 모드는 자신의 모드를 테스트하기 위한 것입니다
+  apiEnvironment: API 환경
+  apiEnvironmentDescription: '연결할 XMCL 백엔드 환경을 선택합니다. Staging은 분리된 테스트 서버와 별도의 계정 세션을 사용하며, 적용하려면 재시작해야 합니다.'
+  apiEnvironmentOverriddenDescription: 이 세션에서는 XMCL_API_ENV 환경 변수에 의해 제어됩니다.
+  apiEnvironmentProduction: 프로덕션 (xmcl.app)
+  apiEnvironmentStaging: '스테이징 (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API(api/ai/signaling-staging.xmcl.app)에 연결됨. 클릭하여 설정 열기.
+  apiEnvironmentRestartHint: 새 API 환경을 적용하려면 XMCL을 재시작하세요.
+  apiEnvironmentRestartNow: 지금 재시작
   disableTelemetry: 원격 분석 비활성화
   disableTelemetryDescription: XMCL이 게임 실행 및 사용자 로그인 이벤트를 수집합니다.
   enableDedicatedGPUOptimization: 전용 GPU 할당

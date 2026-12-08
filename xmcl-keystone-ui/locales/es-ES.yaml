@@ -2041,6 +2041,15 @@ setting:
   devModeLabel: DEV
   developerMode: Modo de Desarrollador
   developerModeDescription: El Modo de Desarrollador está diseñado para probar tus propios mods
+  apiEnvironment: Entorno de API
+  apiEnvironmentDescription: Elige a qué entorno de servidor de XMCL conectarte. Staging usa servidores de prueba aislados y sesiones de cuenta separadas; requiere reiniciar para aplicarse.
+  apiEnvironmentOverriddenDescription: Controlado por la variable de entorno XMCL_API_ENV durante esta sesión.
+  apiEnvironmentProduction: Producción (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Conectado a las API de XMCL Staging (api/ai/signaling-staging.xmcl.app). Haz clic para abrir Configuración.
+  apiEnvironmentRestartHint: Reinicia XMCL para aplicar el nuevo entorno de API.
+  apiEnvironmentRestartNow: Reiniciar ahora
   disableTelemetry: Desactivar Telemetría
   disableTelemetryDescription: XMCL recopilará eventos de inicio del juego y de inicio de sesión del usuario.
   enableDedicatedGPUOptimization: Asignar GPU dedicada

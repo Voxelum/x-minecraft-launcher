@@ -2084,6 +2084,15 @@ setting:
   devModeLabel: தேவ்
   developerMode: டெவலப்பர் பயன்முறை
   developerModeDescription: டெவலப்பர் பயன்முறை என்பது உங்கள் சொந்த மோட்களைச் சோதிப்பதற்கானது
+  apiEnvironment: API சூழல்
+  apiEnvironmentDescription: இணைக்க வேண்டிய XMCL பின்தளச் சூழலைத் தேர்ந்தெடுக்கவும். Staging தனிமைப்படுத்தப்பட்ட சோதனை சேவையகங்களையும் தனி கணக்கு அமர்வுகளையும் பயன்படுத்துகிறது; நடைமுறைப்படுத்த மறுதொடக்கம் தேவை.
+  apiEnvironmentOverriddenDescription: இந்த அமர்வுக்கு XMCL_API_ENV சூழல் மாறியால் கட்டுப்படுத்தப்படுகிறது.
+  apiEnvironmentProduction: உற்பத்தி (xmcl.app)
+  apiEnvironmentStaging: 'சோதனை (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API-களுடன் இணைக்கப்பட்டுள்ளது (api/ai/signaling-staging.xmcl.app). அமைப்புகளைத் திறக்க கிளிக் செய்யவும்.
+  apiEnvironmentRestartHint: புதிய API சூழலை நடைமுறைப்படுத்த XMCL-ஐ மறுதொடக்கம் செய்யவும்.
+  apiEnvironmentRestartNow: இப்போது மறுதொடக்கம் செய்
   disableTelemetry: டெலிமெட்ரியை முடக்கு
   disableTelemetryDescription: XMCL விளையாட்டு தொடக்கம் மற்றும் பயனர் உள்நுழைவு நிகழ்வுகளைச் சேகரிக்கும்.
   enableDedicatedGPUOptimization: பிரத்யேக GPU-வை ஒதுக்கு

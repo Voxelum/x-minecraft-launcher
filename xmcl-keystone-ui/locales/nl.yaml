@@ -1972,6 +1972,15 @@ setting:
   darkThemeDescription: Kies tussen een donker of licht thema
   developerMode: Ontwikkelaarsmodus
   developerModeDescription: Ontwikkelaarsmodus is voor het testen van uw eigen mods
+  apiEnvironment: API-omgeving
+  apiEnvironmentDescription: Kies met welke XMCL-backendomgeving je wilt verbinden. Staging gebruikt geïsoleerde testservers en aparte accountsessies; herstarten is vereist om toe te passen.
+  apiEnvironmentOverriddenDescription: Wordt voor deze sessie bepaald door de omgevingsvariabele XMCL_API_ENV.
+  apiEnvironmentProduction: Productie (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Verbonden met XMCL Staging-API''s (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen.'
+  apiEnvironmentRestartHint: Herstart XMCL om de nieuwe API-omgeving toe te passen.
+  apiEnvironmentRestartNow: Nu herstarten
   disableTelemetry: Telemetrie Uitschakelen
   disableTelemetryDescription: XMCL zal game-start en gebruikersinloggebeurtenissen verzamelen.
   enableDedicatedGPUOptimization: Toewijzen van Dedicated GPU

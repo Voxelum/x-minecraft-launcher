@@ -2130,6 +2130,15 @@ setting:
   devModeLabel: 開發
   developerMode: 開發者模式
   developerModeDescription: 開發者模式旨在協助您測試自己寫的模組
+  apiEnvironment: API 環境
+  apiEnvironmentDescription: 選擇啟動器連線的 XMCL 後端服務環境。Staging 使用獨立的測試伺服器與帳號登入槽位，切換後須重新啟動才能生效。
+  apiEnvironmentOverriddenDescription: 目前由環境變數 XMCL_API_ENV 強制指定。
+  apiEnvironmentProduction: 正式環境 (xmcl.app)
+  apiEnvironmentStaging: '測試環境 (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 目前正連線至 XMCL Staging 測試環境 (api/ai/signaling-staging.xmcl.app)，點擊開啟設定。
+  apiEnvironmentRestartHint: 重新啟動 XMCL 以套用新的 API 環境。
+  apiEnvironmentRestartNow: 立即重新啟動
   disableTelemetry: 停用遙測
   disableTelemetryDescription: XMCL 會收集遊戲啟動以及使用者登入事件
   enableDedicatedGPUOptimization: 分配專用 GPU

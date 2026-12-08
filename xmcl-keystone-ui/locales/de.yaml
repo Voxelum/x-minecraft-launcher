@@ -2055,6 +2055,15 @@ setting:
   devModeLabel: ENTWICKLUNG
   developerMode: Entwickler-Modus
   developerModeDescription: Der Entwicklermodus ist dazu gedacht, die von Ihnen geschriebene Mod zu testen.
+  apiEnvironment: API-Umgebung
+  apiEnvironmentDescription: 'Wählen Sie die XMCL-Backend-Umgebung aus, mit der sich der Launcher verbindet. Staging nutzt isolierte Testserver und getrennte Kontositzungen; zum Übernehmen ist ein Neustart erforderlich.'
+  apiEnvironmentOverriddenDescription: Wird für diese Sitzung durch die Umgebungsvariable XMCL_API_ENV gesteuert.
+  apiEnvironmentProduction: Produktion (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Mit den XMCL-Staging-APIs verbunden (api/ai/signaling-staging.xmcl.app). Klicken Sie, um die Einstellungen zu öffnen.'
+  apiEnvironmentRestartHint: 'Starten Sie XMCL neu, um die neue API-Umgebung anzuwenden.'
+  apiEnvironmentRestartNow: Jetzt neu starten
   disableTelemetry: Telemetrie ausschalten
   disableTelemetryDescription: XMCL sammelt die Ereignisse des Spielstarts und der Benutzeranmeldung.
   enableDedicatedGPUOptimization: Weisen Sie eine dedizierte GPU zu
