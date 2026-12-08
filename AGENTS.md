@@ -21,6 +21,12 @@
     embed each file's `raw_url` in the PR body/comment.
 - If the environment truly cannot launch a GUI (e.g. headless runner), state
   that explicitly in the PR instead of omitting screenshots silently.
+- **Localize all shipped locales.** Any PR that adds, renames, or removes
+  user-facing strings must update **every** locale file under
+  `xmcl-keystone-ui/locales/*.yaml` (and `xmcl-electron-app/main/locales/` when
+  applicable) with natural translations—do not rely on English fallback or
+  leave non-English locales untranslated. Verify YAML/message compilation with
+  `pnpm --prefix=xmcl-keystone-ui lint:i18n`.
 - Run `pnpm check`, `pnpm lint`, and the narrowest relevant automated tests
   before opening or updating the PR.
 
