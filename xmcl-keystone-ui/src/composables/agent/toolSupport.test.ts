@@ -138,7 +138,7 @@ describe('Agent tool result spilling', () => {
     expect(spilled.content[0]).toMatchObject({ type: 'text' })
     expect(spilled.content[0].type === 'text' ? spilled.content[0].text : '').toContain('artifacts/modrinth-tags-1.json')
     expect(spilled.content[0].type === 'text' ? spilled.content[0].text : '').toContain('abcdefgh')
-    expect(spilled.content[0].type === 'text' ? spilled.content[0].text : '').toContain('grep -i <pattern> artifacts/modrinth-tags-1.json')
+    expect(spilled.content[0].type === 'text' ? spilled.content[0].text : '').toContain('search({ path: "artifacts/modrinth-tags-1.json", query: "<pattern>" })')
     expect(spilled.details).toEqual({
       artifact: { path: 'artifacts/modrinth-tags-1.json', length: 26, createdAt: 1 },
       previewLength: 8,

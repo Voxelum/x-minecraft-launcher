@@ -252,12 +252,18 @@ describe('agent VFS writes', () => {
     expect(() => normalizeVfsPath(String.raw`E:\xmcl2\instances\example\config\foo.toml`, instancePath)).toThrow('Use a relative virtual path')
   })
 
-  test('describes the VFS cwd and relative path requirement in the system prompt', () => {
+  test('describes the Shadow-style 4-tool, VFS, and Virtual Resources contract in the system prompt', () => {
     const prompt = buildAgentSystemPrompt({
       role: 'launcher-main',
       locale: 'English',
-      tools: [{ name: 'vfs_list', readonly: true }, { name: 'vfs_write', readonly: false }, { name: 'invoke_tool', readonly: false }],
+      tools: [
+        { name: 'read', readonly: true },
+        { name: 'write', readonly: false },
+        { name: 'search', readonly: true },
+        { name: 'invoke_tool', readonly: false },
+      ],
       readonly: false,
+      documents: [{ id: 'shaderpack-enable', description: 'Install and enable a shader pack.' }],
       sessionContext: {
         instancePath: String.raw`E:\xmcl2\instances\example`,
         instanceName: 'Example',
@@ -268,17 +274,17 @@ describe('agent VFS writes', () => {
     })
 
     expect(prompt.match(/Instance VFS cwd:/g)).toHaveLength(1)
-    expect(prompt).toContain('Always pass relative virtual paths')
-    expect(prompt).toContain('Never pass the absolute host instance path')
-    expect(prompt).toContain('Use `replacements` for small exact literal edits')
-    expect(prompt).toContain('only the first match unless `all: true`')
-    expect(prompt).toContain('Never issue more than one `vfs_write` for the same path')
-    expect(prompt).toContain('Only then use that returned path')
-    expect(prompt).toContain('Never run `vfs_grep` preemptively')
-    expect(prompt).not.toContain('a passive mod compatibility event may arrive')
-    expect(prompt).not.toContain('returned `modDiagnosis`')
-    expect(prompt).toContain('`vfs_rm` only stages removals in the pending instance manifest and does not require confirmation')
-    expect(prompt).toContain('Never claim staged resources are deleted')
+    expect(prompt).toContain('### Virtual Resources (`v:*`)')
+    expect(prompt).toContain('v:skills/')
+    expect(prompt).toContain('v:tools/')
+    expect(prompt).toContain('v:system')
+    expect(prompt).toContain('v:manifest')
+    expect(prompt).toContain('<skill id="shaderpack-enable">')
+    expect(prompt).toContain('Always pass relative VFS paths')
+    expect(prompt).toContain('Prefer `replacements` for small exact literal edits')
+    expect(prompt).toContain('Never issue more than one `write` for the same path')
+    expect(prompt).toContain('Never grep preemptively')
+    expect(prompt).toContain('Never claim staged resources are installed or deleted')
     expect(prompt).not.toContain('installRef')
     expect(prompt).not.toContain('modrinth')
     expect(prompt).not.toContain('curseforge')

@@ -106,11 +106,11 @@ Inspect installed mods and the resolved loader / Java setup as needed. Apply a s
   }
 
   const crashSection = crashPath
-    ? `Crash report file (inspect it via the instance virtual filesystem using vfs_read/vfs_list): ${crashPath}`
+    ? `Crash report file (inspect it via the instance virtual filesystem using read): ${crashPath}`
     : `Crash report / launcher error:\n\`\`\`\n${crash || '<none captured>'}\n\`\`\``
 
   const logSection = logPath
-    ? `Latest log file (inspect it via the instance virtual filesystem using vfs_read/vfs_list): ${logPath}`
+    ? `Latest log file (inspect it via the instance virtual filesystem using read): ${logPath}`
     : `Latest log (supplementary):\n\`\`\`\n${log || '<none captured>'}\n\`\`\``
 
   return `My Minecraft game crashed or failed to launch. Find the root cause and fix it for me within XMCL.

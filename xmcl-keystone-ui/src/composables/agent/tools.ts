@@ -85,6 +85,60 @@ interface AgentRuntimeChangeTracker {
   pending: boolean
 }
 
+const EDITABLE_INSTANCE_KEYS = [
+  'name',
+  'description',
+  'java',
+  'minMemory',
+  'maxMemory',
+  'assignMemory',
+  'vmOptions',
+  'mcOptions',
+  'env',
+  'resolution',
+  'fastLaunch',
+  'showLog',
+  'hideLauncher',
+  'prependCommand',
+  'preExecuteCommand',
+] as const
+
+const EDITABLE_INSTANCE_KEY_SET = new Set<string>(EDITABLE_INSTANCE_KEYS)
+
+function serializeInstanceJson(instance: Record<string, unknown>): string {
+  return `${JSON.stringify(instance, null, 2)}\n`
+}
+
+function isVfsDirectoryPath(path: string): boolean {
+  const clean = path.replace(/^\.\//, '').replace(/\/$/, '')
+  if (
+    clean === '' ||
+    clean === '.' ||
+    clean === 'mods' ||
+    clean === 'resourcepacks' ||
+    clean === 'shaderpacks' ||
+    clean === 'saves' ||
+    clean === 'logs' ||
+    clean === 'crash-reports' ||
+    clean === 'launches' ||
+    clean === 'config' ||
+    clean === 'artifacts' ||
+    clean === 'server' ||
+    clean === 'server/logs' ||
+    clean === 'remote' ||
+    clean === 'remote/server' ||
+    clean === 'remote/server/logs' ||
+    clean === 'game-processes'
+  ) {
+    return true
+  }
+  if (clean.startsWith('launches/')) {
+    const rest = clean.slice('launches/'.length)
+    return rest.length > 0 && !rest.includes('/')
+  }
+  return false
+}
+
 function grepSnippet(line: string, matchIndex: number) {
   if (line.length <= 400) return line
   const contentLength = 394
@@ -246,9 +300,15 @@ export function useAgentToolFactory() {
     context: AgentRunContext,
     runtimeChange: AgentRuntimeChangeTracker,
   ): Promise<{
-    tools: AgentTool[]
     list: (path: string, offset?: number) => Promise<unknown>
     read: (path: string, tailLines?: number, offset?: number, limit?: number) => Promise<unknown>
+    write: (args: {
+      path: string
+      baseRevision: string | null
+      create?: boolean
+      content?: string
+      replacements?: Array<{ match: string; replace: string; all?: boolean }>
+    }) => Promise<unknown>
     remove: (paths: string[]) => Promise<unknown>
   }> {
     const instancePath = context.scope
@@ -433,7 +493,11 @@ export function useAgentToolFactory() {
       const clean = normalizeVfsPath(path, instancePath)
       if (clean.startsWith('artifacts/'))
         return agentService.readArtifact(artifactKey, { path: clean, offset, limit })
-      if (clean === 'instance.json') return currentInstance(context)
+      if (clean === 'instance.json') {
+        const instance = currentInstance(context)
+        const content = serializeInstanceJson(instance as unknown as Record<string, unknown>)
+        return { path: clean, content, revision: await createVfsRevision(content), data: instance }
+      }
       if (clean === 'options.txt') return optionsService.getGameOptions(instancePath)
       if (clean === 'optionsshaders.txt') {
         const content = stringifyShaderOptions(await optionsService.getShaderOptions(instancePath))
@@ -615,262 +679,218 @@ export function useAgentToolFactory() {
       }
     }
 
+    const write = async (args: {
+      path: string
+      baseRevision: string | null
+      create?: boolean
+      content?: string
+      replacements?: Array<{ match: string; replace: string; all?: boolean }>
+    }) => {
+      const path = normalizeVfsPath(String(args.path), instancePath)
+      const isInstanceJson = path === 'instance.json'
+      const serverFiles = new Set([
+        'server.properties',
+        'eula.txt',
+        'ops.json',
+        'whitelist.json',
+        'banned-players.json',
+        'banned-ips.json',
+      ])
+      const isConfig = path.startsWith('config/')
+      const isShaderOptions = path === 'optionsshaders.txt'
+      const serverFile = path.startsWith('server/') ? path.slice('server/'.length) : ''
+      const isServerFile = serverFiles.has(serverFile)
+      const remoteServerFile = path.startsWith('remote/server/')
+        ? path.slice('remote/server/'.length)
+        : ''
+      const isRemoteServerFile = serverFiles.has(remoteServerFile)
+      if (!isInstanceJson && !isConfig && !isServerFile && !isRemoteServerFile && !isShaderOptions)
+        throw new Error(`Unsupported write path: ${path}`)
+
+      const hasContent = typeof args.content === 'string'
+      const hasReplacements = Array.isArray(args.replacements)
+      if (hasContent === hasReplacements)
+        throw new Error('Provide exactly one of content or replacements')
+
+      if (isInstanceJson) {
+        if (args.create) throw new Error('File already exists: instance.json')
+        if (typeof args.baseRevision !== 'string')
+          throw new Error('baseRevision is required when editing instance.json')
+        const instance = currentInstance(context) as unknown as Record<string, unknown>
+        const current = serializeInstanceJson(instance)
+        const change = hasContent
+          ? { content: args.content as string }
+          : { replacements: args.replacements! }
+        const resolved = await resolveExistingVfsWrite(path, current, args.baseRevision, change)
+        if (resolved.alreadyApplied) {
+          return {
+            ok: true,
+            path,
+            oldRevision: resolved.oldRevision,
+            newRevision: resolved.oldRevision,
+            unchanged: true,
+            note: 'The requested content is already present.',
+          }
+        }
+        let parsed: unknown
+        try {
+          parsed = JSON.parse(resolved.content)
+        } catch (error) {
+          throw new Error(
+            `Invalid JSON for instance.json: ${error instanceof Error ? error.message : String(error)}`,
+          )
+        }
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('instance.json must be a JSON object')
+        }
+        const nextObj = parsed as Record<string, unknown>
+        const patch: Record<string, unknown> = {}
+        const disallowed: string[] = []
+        for (const key of new Set([...Object.keys(instance), ...Object.keys(nextObj)])) {
+          const prevVal = instance[key]
+          const nextVal = nextObj[key]
+          if (JSON.stringify(prevVal) === JSON.stringify(nextVal)) continue
+          if (!EDITABLE_INSTANCE_KEY_SET.has(key)) {
+            disallowed.push(key)
+          } else {
+            patch[key] = nextVal
+          }
+        }
+        if (disallowed.length) {
+          throw new Error(
+            `Non-editable instance.json field(s): ${disallowed.join(', ')}. Use invoke_tool("instance_runtime_set") for Minecraft/loader runtime changes.`,
+          )
+        }
+        const { payload, edited } = buildAgentInstanceEdit(instancePath, patch)
+        if (!edited.length) throw new Error('No changes to write for instance.json')
+        await instanceService.editInstance(
+          payload as EditInstanceOptions & { instancePath: string },
+        )
+        const updated = currentInstance(context) as unknown as Record<string, unknown>
+        return {
+          ok: true,
+          path,
+          edited,
+          oldRevision: resolved.oldRevision,
+          newRevision: await createVfsRevision(serializeInstanceJson(updated)),
+        }
+      }
+
+      const instance = currentInstance(context)
+      if (isRemoteServerFile && !instance.remoteServer)
+        throw new Error('No remote server is configured for this instance')
+      const relativePath = isConfig
+        ? path.slice('config/'.length)
+        : isServerFile
+          ? serverFile
+          : isRemoteServerFile
+            ? remoteServerFile
+            : path
+      const validationPath = isRemoteServerFile ? `server/${remoteServerFile}` : path
+      if (!relativePath) throw new Error('A file path is required')
+
+      const files = isConfig ? await optionsService.getInstanceConfigFiles(instancePath) : []
+      const exists =
+        isServerFile || isRemoteServerFile || isShaderOptions || files.includes(relativePath)
+      if (!exists && !args.create) throw new Error(`Config file not found: ${path}`)
+      if (exists && args.create) throw new Error(`File already exists: ${path}`)
+      if (!exists && args.baseRevision !== null)
+        throw new Error('baseRevision must be null when creating a file')
+      if (exists && typeof args.baseRevision !== 'string')
+        throw new Error('baseRevision is required when editing a file')
+
+      const getContent = () =>
+        isServerFile
+          ? optionsService.getServerFile(instancePath, relativePath)
+          : isRemoteServerFile
+            ? remoteServerService.readRemoteFile(instancePath, relativePath)
+            : isShaderOptions
+              ? optionsService.getShaderOptions(instancePath).then(stringifyShaderOptions)
+              : optionsService.getInstanceConfig(instancePath, relativePath)
+      const current = exists ? await getContent() : ''
+      const change = hasContent
+        ? { content: args.content as string }
+        : { replacements: args.replacements! }
+      const resolved = exists
+        ? await resolveExistingVfsWrite(path, current, args.baseRevision as string, change)
+        : {
+            oldRevision: await createVfsRevision(current),
+            content: normalizeVfsWriteContent(path, applyVfsWriteChange(current, change)),
+            alreadyApplied: false,
+          }
+      const { oldRevision, content: next } = resolved
+      if (resolved.alreadyApplied) {
+        return {
+          ok: true,
+          path,
+          oldRevision,
+          newRevision: oldRevision,
+          unchanged: true,
+          note: 'The requested content is already present.',
+        }
+      }
+      if (next === current) throw new Error(`No changes to write for ${path}`)
+      const bytes = validateVfsText(validationPath, next)
+      const diff = summarizeVfsTextChange(current, next)
+      const remoteTarget = isRemoteServerFile
+        ? `${instance.remoteServer!.username}@${instance.remoteServer!.host}:${instance.remoteServer!.remotePath}`
+        : undefined
+      const acceptingEula =
+        validationPath === 'server/eula.txt' && next.trim() === 'eula=true'
+      const confirmationDetails = [
+        ...(remoteTarget ? [remoteTarget] : []),
+        ...(acceptingEula ? ['https://aka.ms/MinecraftEULA'] : []),
+        ...diff.details,
+      ]
+
+      await confirmAgentActionForRun(context, {
+        title: acceptingEula
+          ? 'Accept Minecraft EULA'
+          : isRemoteServerFile
+            ? 'Edit remote server file'
+            : exists
+              ? 'Edit instance file'
+              : 'Create instance file',
+        message: `${exists ? 'Write changes to' : 'Create'} ${path}?`,
+        details: confirmationDetails.length ? confirmationDetails : [`${bytes} bytes`],
+        confirmLabel: exists ? 'Apply' : 'Create',
+        destructive: isRemoteServerFile || acceptingEula,
+      })
+
+      if (exists) {
+        const latest = await getContent()
+        await assertVfsRevision(latest, oldRevision, path)
+      } else if (
+        isConfig &&
+        (await optionsService.getInstanceConfigFiles(instancePath)).includes(relativePath)
+      ) {
+        throw new Error(`Config file was created while awaiting confirmation: ${path}`)
+      }
+
+      if (isServerFile) await optionsService.setServerFile(instancePath, relativePath, next)
+      else if (isRemoteServerFile)
+        await remoteServerService.writeRemoteFile(instancePath, relativePath, next)
+      else if (isShaderOptions)
+        await optionsService.editShaderOptions({ ...parseShaderOptions(next), instancePath })
+      else await optionsService.setInstanceConfig(instancePath, relativePath, next)
+      const written = await getContent()
+      if (written !== next) throw new Error(`Write verification failed for ${path}`)
+      return {
+        ok: true,
+        path,
+        oldRevision: exists ? oldRevision : null,
+        newRevision: await createVfsRevision(written),
+        bytes,
+        changedLines: diff.changedLines,
+        diffTruncated: diff.truncated,
+      }
+    }
+
     return {
       list,
       read,
+      write,
       remove,
-      tools: [
-        {
-          name: 'vfs_list',
-          label: 'List instance files',
-          description: `List a virtual directory for the explicitly selected instance. Resource directories (mods, resourcepacks, shaderpacks) return at most ${RESOURCE_LIST_LIMIT} entries per call; use offset to page through the rest.`,
-          parameters: Type.Object({
-            path: Type.Optional(Type.String()),
-            offset: Type.Optional(Type.Number()),
-          }),
-          executionMode: 'sequential',
-          async execute(_id, args: any) {
-            return textResult(await list(String(args.path ?? ''), args.offset))
-          },
-        },
-        {
-          name: 'vfs_read',
-          label: 'Read instance data',
-          description:
-            'Read a virtual instance file, resource entry, or temporary Agent artifact. Artifact reads support character offset and limit pagination.',
-          parameters: Type.Object({
-            path: Type.String(),
-            tailLines: Type.Optional(Type.Number()),
-            offset: Type.Optional(Type.Number()),
-            limit: Type.Optional(Type.Number()),
-          }),
-          executionMode: 'sequential',
-          async execute(_id, args: any) {
-            return textResult(await read(args.path, args.tailLines, args.offset, args.limit))
-          },
-        },
-        {
-          name: 'vfs_write',
-          label: 'Write instance file',
-          description:
-            'Create or edit one allowlisted virtual config or server file. Read first and pass its revision. Provide content for a full rewrite, or replacements for sequential exact literal search/replace edits. Each replacement changes the first match by default; set all=true only to replace every match.',
-          parameters: Type.Object({
-            path: Type.String({ description: 'Relative instance VFS path.' }),
-            baseRevision: Type.Union([Type.String(), Type.Null()], {
-              description: 'Revision returned by vfs_read, or null only when creating a new file.',
-            }),
-            create: Type.Optional(
-              Type.Boolean({ description: 'Set true only to create a missing config file.' }),
-            ),
-            content: Type.Optional(
-              Type.String({
-                description: 'Complete replacement content. Mutually exclusive with replacements.',
-              }),
-            ),
-            replacements: Type.Optional(
-              Type.Array(
-                Type.Object({
-                  match: Type.String({
-                    description: 'Exact literal text to find in the current file content.',
-                  }),
-                  replace: Type.String({ description: 'Literal replacement text.' }),
-                  all: Type.Optional(
-                    Type.Boolean({
-                      description:
-                        'Replace every occurrence. Defaults to false (first occurrence only).',
-                    }),
-                  ),
-                }),
-                { description: 'Sequential exact literal edits. Mutually exclusive with content.' },
-              ),
-            ),
-          }),
-          executionMode: 'sequential',
-          async execute(_id, args: any) {
-            const path = normalizeVfsPath(String(args.path), instancePath)
-            const serverFiles = new Set([
-              'server.properties',
-              'eula.txt',
-              'ops.json',
-              'whitelist.json',
-              'banned-players.json',
-              'banned-ips.json',
-            ])
-            const isConfig = path.startsWith('config/')
-            const isShaderOptions = path === 'optionsshaders.txt'
-            const serverFile = path.startsWith('server/') ? path.slice('server/'.length) : ''
-            const isServerFile = serverFiles.has(serverFile)
-            const remoteServerFile = path.startsWith('remote/server/')
-              ? path.slice('remote/server/'.length)
-              : ''
-            const isRemoteServerFile = serverFiles.has(remoteServerFile)
-            if (!isConfig && !isServerFile && !isRemoteServerFile && !isShaderOptions)
-              throw new Error(`Unsupported write path: ${path}`)
-            const instance = currentInstance(context)
-            if (isRemoteServerFile && !instance.remoteServer)
-              throw new Error('No remote server is configured for this instance')
-            const relativePath = isConfig
-              ? path.slice('config/'.length)
-              : isServerFile
-                ? serverFile
-                : isRemoteServerFile
-                  ? remoteServerFile
-                  : path
-            const validationPath = isRemoteServerFile ? `server/${remoteServerFile}` : path
-            if (!relativePath) throw new Error('A file path is required')
-
-            const hasContent = typeof args.content === 'string'
-            const hasReplacements = Array.isArray(args.replacements)
-            if (hasContent === hasReplacements)
-              throw new Error('Provide exactly one of content or replacements')
-
-            const files = isConfig ? await optionsService.getInstanceConfigFiles(instancePath) : []
-            const exists =
-              isServerFile || isRemoteServerFile || isShaderOptions || files.includes(relativePath)
-            if (!exists && !args.create) throw new Error(`Config file not found: ${path}`)
-            if (exists && args.create) throw new Error(`File already exists: ${path}`)
-            if (!exists && args.baseRevision !== null)
-              throw new Error('baseRevision must be null when creating a file')
-            if (exists && typeof args.baseRevision !== 'string')
-              throw new Error('baseRevision is required when editing a file')
-
-            const getContent = () =>
-              isServerFile
-                ? optionsService.getServerFile(instancePath, relativePath)
-                : isRemoteServerFile
-                  ? remoteServerService.readRemoteFile(instancePath, relativePath)
-                  : isShaderOptions
-                    ? optionsService.getShaderOptions(instancePath).then(stringifyShaderOptions)
-                    : optionsService.getInstanceConfig(instancePath, relativePath)
-            const current = exists ? await getContent() : ''
-            const change = hasContent
-              ? { content: args.content as string }
-              : { replacements: args.replacements }
-            const resolved = exists
-              ? await resolveExistingVfsWrite(path, current, args.baseRevision, change)
-              : {
-                  oldRevision: await createVfsRevision(current),
-                  content: normalizeVfsWriteContent(path, applyVfsWriteChange(current, change)),
-                  alreadyApplied: false,
-                }
-            const { oldRevision, content: next } = resolved
-            if (resolved.alreadyApplied) {
-              return textResult({
-                ok: true,
-                path,
-                oldRevision,
-                newRevision: oldRevision,
-                unchanged: true,
-                note: 'The requested content is already present.',
-              })
-            }
-            if (next === current) throw new Error(`No changes to write for ${path}`)
-            const bytes = validateVfsText(validationPath, next)
-            const diff = summarizeVfsTextChange(current, next)
-            const remoteTarget = isRemoteServerFile
-              ? `${instance.remoteServer!.username}@${instance.remoteServer!.host}:${instance.remoteServer!.remotePath}`
-              : undefined
-            const acceptingEula =
-              validationPath === 'server/eula.txt' && next.trim() === 'eula=true'
-            const confirmationDetails = [
-              ...(remoteTarget ? [remoteTarget] : []),
-              ...(acceptingEula ? ['https://aka.ms/MinecraftEULA'] : []),
-              ...diff.details,
-            ]
-
-            await confirmAgentActionForRun(context, {
-              title: acceptingEula
-                ? 'Accept Minecraft EULA'
-                : isRemoteServerFile
-                  ? 'Edit remote server file'
-                  : exists
-                    ? 'Edit instance file'
-                    : 'Create instance file',
-              message: `${exists ? 'Write changes to' : 'Create'} ${path}?`,
-              details: confirmationDetails.length ? confirmationDetails : [`${bytes} bytes`],
-              confirmLabel: exists ? 'Apply' : 'Create',
-              destructive: isRemoteServerFile || acceptingEula,
-            })
-
-            if (exists) {
-              const latest = await getContent()
-              await assertVfsRevision(latest, oldRevision, path)
-            } else if (
-              isConfig &&
-              (await optionsService.getInstanceConfigFiles(instancePath)).includes(relativePath)
-            ) {
-              throw new Error(`Config file was created while awaiting confirmation: ${path}`)
-            }
-
-            if (isServerFile) await optionsService.setServerFile(instancePath, relativePath, next)
-            else if (isRemoteServerFile)
-              await remoteServerService.writeRemoteFile(instancePath, relativePath, next)
-            else if (isShaderOptions)
-              await optionsService.editShaderOptions({ ...parseShaderOptions(next), instancePath })
-            else await optionsService.setInstanceConfig(instancePath, relativePath, next)
-            const written = await getContent()
-            if (written !== next) throw new Error(`Write verification failed for ${path}`)
-            return textResult({
-              ok: true,
-              path,
-              oldRevision: exists ? oldRevision : null,
-              newRevision: await createVfsRevision(written),
-              bytes,
-              changedLines: diff.changedLines,
-              diffTruncated: diff.truncated,
-            })
-          },
-        },
-        {
-          name: 'vfs_rm',
-          label: 'Delete instance files',
-          description:
-            'Stage removals under mods, resourcepacks, and shaderpacks in the instance manifest. Delete other supported virtual paths after explicit user confirmation.',
-          parameters: Type.Object({ paths: Type.Array(Type.String()) }),
-          executionMode: 'sequential',
-          async execute(_id, args: any) {
-            return textResult(await remove(args.paths))
-          },
-        },
-        {
-          name: 'edit_instance',
-          label: 'Edit instance',
-          description:
-            'Edit allowlisted non-runtime fields on the selected instance. Use `instance runtime set` for Minecraft and mod-loader changes.',
-          parameters: Type.Object({
-            name: Type.Optional(Type.String()),
-            description: Type.Optional(Type.String()),
-            java: Type.Optional(Type.String()),
-            minMemory: Type.Optional(Type.Number()),
-            maxMemory: Type.Optional(Type.Number()),
-            assignMemory: Type.Optional(Type.Union([Type.Boolean(), Type.Literal('auto')])),
-            vmOptions: Type.Optional(Type.Array(Type.String())),
-            mcOptions: Type.Optional(Type.Array(Type.String())),
-            env: Type.Optional(Type.Record(Type.String(), Type.String())),
-            resolution: Type.Optional(
-              Type.Object({
-                width: Type.Optional(Type.Number()),
-                height: Type.Optional(Type.Number()),
-                fullscreen: Type.Optional(Type.Boolean()),
-              }),
-            ),
-            fastLaunch: Type.Optional(Type.Boolean()),
-            showLog: Type.Optional(Type.Boolean()),
-            hideLauncher: Type.Optional(Type.Boolean()),
-            prependCommand: Type.Optional(Type.String()),
-            preExecuteCommand: Type.Optional(Type.String()),
-          }),
-          executionMode: 'sequential',
-          async execute(_id, args: any) {
-            const { payload, edited } = buildAgentInstanceEdit(instancePath, args)
-            if (!edited.length) throw new Error('No editable fields were provided')
-            await instanceService.editInstance(
-              payload as EditInstanceOptions & { instancePath: string },
-            )
-            return textResult({ ok: true, edited })
-          },
-        },
-      ],
     }
   }
 
@@ -2055,11 +2075,9 @@ export function useAgentToolFactory() {
     }
   }
 
-  function createDynamicInvokeTool(
-    context: AgentRunContext,
-    vfs: Awaited<ReturnType<typeof createVfsTools>>,
-    runtimeChange: AgentRuntimeChangeTracker,
-  ): AgentTool {
+  async function createLauncherTools(context: AgentRunContext): Promise<AgentTool[]> {
+    const runtimeChange = { pending: false }
+    const vfs = await createVfsTools(context, runtimeChange)
     const ops = createCommandOperations(context, vfs, runtimeChange)
     const presentStagedInstall = createAgentStagedInstallPresenter()
     const stageCommand = async (commandId: string, ref: string) => {
@@ -2088,88 +2106,310 @@ export function useAgentToolFactory() {
       },
     )
 
-    return {
-      name: 'invoke_tool',
-      label: 'Invoke Launcher Tool',
-      description:
-        'Discover, inspect schemas, or invoke typed XMCL launcher tools with JSON arguments. Omit `name` (or set `action: "list"`) to list tools (supports `prefix` / `query` filters); set `action: "schema"` with `name` to inspect a tool schema; pass `name` and `args` to execute.',
+    async function readVirtualResource(rawPath: string): Promise<unknown> {
+      const normalized = rawPath.replace(/\/+$/, '')
+      if (normalized === 'v:skills') {
+        const docs = await agentService.listDocuments()
+        return {
+          path: 'v:skills/',
+          skills: docs.map((doc) => ({
+            ...doc,
+            path: `v:skills/${doc.id}`,
+          })),
+        }
+      }
+      if (normalized.startsWith('v:skills/')) {
+        const id = normalized.slice('v:skills/'.length)
+        if (!id) throw new Error('Skill ID is required, e.g. "v:skills/shaderpack-enable".')
+        return agentService.readDocument(id)
+      }
+      if (normalized === 'v:tools') {
+        const tools = await catalog.list({ includeSchema: false })
+        return {
+          path: 'v:tools/',
+          tools: tools.map((tool) => ({
+            name: tool.name,
+            description: tool.description,
+            ...(tool.category ? { category: tool.category } : {}),
+            mutating: !tool.readonly,
+            path: `v:tools/${tool.name}`,
+          })),
+        }
+      }
+      if (normalized.startsWith('v:tools/')) {
+        const name = normalized.slice('v:tools/'.length)
+        if (!name) throw new Error('Tool name is required, e.g. "v:tools/modrinth_search".')
+        const tool = await catalog.schema(name)
+        if (!tool) {
+          return {
+            ok: false,
+            error: { code: 'not_found', message: `Unknown tool: ${name}` },
+          }
+        }
+        return {
+          path: `v:tools/${name}`,
+          name: tool.name,
+          description: tool.description,
+          ...(tool.category ? { category: tool.category } : {}),
+          mutating: !tool.readonly,
+          inputSchema: tool.inputSchema ?? { type: 'object', properties: {} },
+        }
+      }
+      if (normalized === 'v:system') {
+        return baseService.getSystemInfo(context.scope)
+      }
+      if (normalized === 'v:instances') {
+        return {
+          selected: instances.selectedInstance.value,
+          instances: instances.allInstances.value.map((inst) => ({
+            path: inst.path,
+            name: inst.name,
+            runtime: inst.runtime,
+            author: inst.author,
+            description: inst.description,
+          })),
+        }
+      }
+      if (normalized === 'v:accounts') {
+        return {
+          selectedId: user.userProfile.value?.id ?? null,
+          accounts: user.users.value.map((account) => ({
+            id: account.id,
+            username: account.username,
+            authority: account.authority,
+            selectedProfile: account.selectedProfile,
+          })),
+        }
+      }
+      if (normalized === 'v:java') {
+        return ops.listJava({ refresh: false })
+      }
+      if (normalized === 'v:versions') {
+        return ops.listLocalVersions({ server: false, refresh: false })
+      }
+      if (normalized.startsWith('v:versions/')) {
+        const id = normalized.slice('v:versions/'.length)
+        if (!id) throw new Error('Version ID is required, e.g. "v:versions/1.21.1".')
+        return ops.getLocalVersion({ id, server: false })
+      }
+      if (normalized === 'v:manifest') {
+        const manifest = await instanceInstall.watchInstanceInstall(context.scope)
+        return manifest
+      }
+      if (normalized === 'v:server') {
+        return ops.getServerStatus()
+      }
+      if (normalized === 'v:remote') {
+        return ops.getRemoteServerStatus()
+      }
+      if (normalized === 'v:processes') {
+        return (await launchService.getGameProcesses()).filter(
+          (process) => process.options.gameDirectory === context.scope,
+        )
+      }
+      throw new Error(
+        `Unknown virtual resource: ${rawPath}. Supported: v:skills/, v:skills/<id>, v:tools/, v:tools/<name>, v:system, v:instances, v:accounts, v:java, v:versions, v:versions/<id>, v:manifest, v:server, v:remote, v:processes.`,
+      )
+    }
+
+    const readTool: AgentTool = {
+      name: 'read',
+      label: 'Read',
+      description: `Read an instance VFS file, list an instance VFS directory, or read a virtual resource (v:skills/, v:skills/<id>, v:tools/, v:tools/<name>, v:system, v:instances, v:accounts, v:java, v:versions, v:versions/<id>, v:manifest, v:server, v:remote, v:processes). Auto-detects directories vs files. Resource directories (mods, resourcepacks, shaderpacks) return at most ${RESOURCE_LIST_LIMIT} entries per page; use offset to paginate.`,
       parameters: Type.Object({
-        action: Type.Optional(
-          Type.Union([Type.Literal('list'), Type.Literal('schema'), Type.Literal('invoke')], {
+        path: Type.String({
+          description:
+            'Relative instance VFS path (e.g. ".", "mods", "instance.json", "config/iris.properties", "logs/latest.log", "artifacts/...") or virtual resource URI (e.g. "v:skills/", "v:tools/", "v:system").',
+        }),
+        offset: Type.Optional(
+          Type.Number({
             description:
-              'Use "list" to discover tools, "schema" to inspect one tool schema, or "invoke" (default when name is set) to execute.',
+              'Pagination offset (entry index for resource directories, or character offset for artifacts).',
           }),
         ),
-        name: Type.Optional(
+        limit: Type.Optional(
+          Type.Number({
+            description: 'Character limit for artifact reads.',
+          }),
+        ),
+        tailLines: Type.Optional(
+          Type.Number({
+            description: 'Number of trailing lines to read for log files (default 200, max 2000).',
+          }),
+        ),
+      }),
+      executionMode: 'parallel',
+      async execute(_id, args: any) {
+        const rawPath = String(args?.path ?? '.')
+        if (rawPath.startsWith('v:')) {
+          return textResult(await readVirtualResource(rawPath))
+        }
+        if (isVfsDirectoryPath(rawPath)) {
+          return textResult(await vfs.list(rawPath, args?.offset))
+        }
+        return textResult(await vfs.read(rawPath, args?.tailLines, args?.offset, args?.limit))
+      },
+    }
+
+    const writeTool: AgentTool = {
+      name: 'write',
+      label: 'Write',
+      description:
+        'Create or edit an allowlisted instance VFS file (config/*, optionsshaders.txt, server/*, remote/server/*) or allowlisted non-runtime fields in instance.json. Read first and pass its returned revision as baseRevision. Provide content for a full rewrite, or replacements for sequential exact literal search/replace edits (first match by default unless all=true).',
+      parameters: Type.Object({
+        path: Type.String({
+          description:
+            'Relative instance VFS path, e.g. "instance.json", "config/iris.properties", "optionsshaders.txt", "server/server.properties".',
+        }),
+        baseRevision: Type.Union([Type.String(), Type.Null()], {
+          description: 'Revision returned by read, or null only when creating a new file.',
+        }),
+        create: Type.Optional(
+          Type.Boolean({ description: 'Set true only to create a missing config file.' }),
+        ),
+        content: Type.Optional(
           Type.String({
-            description: 'Exact dynamic tool name to inspect or invoke.',
+            description: 'Complete replacement content. Mutually exclusive with replacements.',
           }),
         ),
-        args: Type.Optional(
-          Type.Record(Type.String(), Type.Unknown(), {
-            description: 'Typed JSON arguments object matching the tool schema.',
+        replacements: Type.Optional(
+          Type.Array(
+            Type.Object({
+              match: Type.String({
+                description: 'Exact literal text to find in the current file content.',
+              }),
+              replace: Type.String({ description: 'Literal replacement text.' }),
+              all: Type.Optional(
+                Type.Boolean({
+                  description:
+                    'Replace every occurrence. Defaults to false (first occurrence only).',
+                }),
+              ),
+            }),
+            { description: 'Sequential exact literal edits. Mutually exclusive with content.' },
+          ),
+        ),
+      }),
+      executionMode: 'sequential',
+      async execute(_id, args: any) {
+        return textResult(await vfs.write(args))
+      },
+    }
+
+    const searchTool: AgentTool = {
+      name: 'search',
+      label: 'Search',
+      description:
+        'Search instance VFS files (configs, logs, or returned artifacts/... paths), built-in skills (path: "v:skills"), or dynamic tools (path: "v:tools").',
+      parameters: Type.Object({
+        query: Type.String({
+          minLength: 1,
+          description: 'Search pattern (for VFS grep) or keywords (for v:skills / v:tools).',
+        }),
+        path: Type.Optional(
+          Type.String({
+            description:
+              'Search scope: "v:skills" to search built-in skills, "v:tools" to filter dynamic tools, or a relative instance VFS path (e.g. "config", "logs", "artifacts/..."). Defaults to instance config/VFS.',
           }),
         ),
         prefix: Type.Optional(
           Type.String({
-            description: 'When listing tools, filter by tool name prefix (e.g. "modrinth_", "instance_").',
+            description: 'Optional tool name prefix filter when path is "v:tools".',
           }),
         ),
-        query: Type.Optional(
-          Type.String({
-            description: 'When listing tools, case-insensitive substring filter over name/description/category.',
-          }),
+        ignoreCase: Type.Optional(
+          Type.Boolean({ description: 'Case-insensitive match for VFS grep (default false).' }),
         ),
-        includeSchema: Type.Optional(
-          Type.Boolean({
-            description: 'When listing tools, whether to include full JSON schemas (default false).',
+        offset: Type.Optional(Type.Integer({ minimum: 0 })),
+        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 500 })),
+      }),
+      executionMode: 'parallel',
+      async execute(_id, args: any, signal) {
+        const rawPath = typeof args?.path === 'string' ? args.path.replace(/\/+$/, '') : undefined
+        const query = String(args?.query ?? '')
+        if (rawPath === 'v:skills') {
+          const limit = typeof args?.limit === 'number' ? Math.min(args.limit, 50) : 10
+          const results = await agentService.searchDocuments({ query, limit })
+          return textResult({
+            path: 'v:skills',
+            query,
+            results: results.map((doc) => ({
+              ...doc,
+              path: `v:skills/${doc.id}`,
+            })),
+          })
+        }
+        if (rawPath === 'v:tools') {
+          const tools = await catalog.list({
+            prefix: typeof args?.prefix === 'string' ? args.prefix : undefined,
+            query,
+            includeSchema: false,
+          })
+          return textResult({
+            path: 'v:tools',
+            query,
+            tools: tools.map((tool) => ({
+              name: tool.name,
+              description: tool.description,
+              ...(tool.category ? { category: tool.category } : {}),
+              mutating: !tool.readonly,
+              path: `v:tools/${tool.name}`,
+            })),
+          })
+        }
+        return textResult(
+          await ops.grepConfig(
+            {
+              pattern: query,
+              path: rawPath,
+              ignoreCase: Boolean(args?.ignoreCase),
+              offset: typeof args?.offset === 'number' ? args.offset : undefined,
+              limit: typeof args?.limit === 'number' ? args.limit : undefined,
+            },
+            signal,
+          ),
+        )
+      },
+    }
+
+    const invokeTool: AgentTool = {
+      name: 'invoke_tool',
+      label: 'Invoke Launcher Tool',
+      description:
+        'Execute a dynamic XMCL launcher tool by exact name with typed JSON arguments. Discover tools via read("v:tools/") or search({ path: "v:tools", query }), and inspect exact schemas via read("v:tools/<name>"). Invalid arguments return the exact JSON schema for immediate self-correction.',
+      parameters: Type.Object({
+        name: Type.String({
+          minLength: 1,
+          description: 'Exact dynamic tool name from v:tools/.',
+        }),
+        args: Type.Optional(
+          Type.Record(Type.String(), Type.Unknown(), {
+            description: 'Typed JSON arguments object matching the tool schema.',
           }),
         ),
       }),
       executionMode: 'sequential',
       async execute(_id, rawInput: any, signal) {
         const input = (rawInput ?? {}) as {
-          action?: 'list' | 'schema' | 'invoke'
           name?: string
           args?: Record<string, unknown>
-          prefix?: string
-          query?: string
-          includeSchema?: boolean
         }
-        if (input.action === 'schema') {
-          if (!input.name) {
-            return textResult({
-              ok: false,
-              error: { code: 'validation', message: 'Field "name" is required for action "schema".' },
-            })
-          }
-          const tool = await catalog.schema(input.name)
-          if (!tool) {
-            return textResult({
-              ok: false,
-              error: { code: 'not_found', message: `Unknown tool: ${input.name}` },
-            })
-          }
-          return textResult({ ok: true, tool })
-        }
-        if (input.action === 'list' || !input.name) {
-          const tools = await catalog.list({
-            prefix: input.prefix,
-            query: input.query,
-            includeSchema: input.includeSchema,
+        if (!input.name) {
+          return textResult({
+            ok: false,
+            error: {
+              code: 'validation',
+              message:
+                'Field "name" is required. Discover available tools with read({ path: "v:tools/" }) or search({ path: "v:tools", query: "..." }).',
+            },
           })
-          return textResult({ tools })
         }
         const result = await catalog.invoke(input.name, input.args ?? {}, signal)
         return textResult(result)
       },
     }
-  }
 
-  async function createLauncherTools(context: AgentRunContext) {
-    const runtimeChange = { pending: false }
-    const vfs = await createVfsTools(context, runtimeChange)
-    return [...vfs.tools, createDynamicInvokeTool(context, vfs, runtimeChange)]
+    return [readTool, writeTool, searchTool, invokeTool]
   }
 
   return { createLauncherTools }

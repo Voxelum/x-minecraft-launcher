@@ -169,8 +169,8 @@ export async function spillAgentToolResult(
     '',
     preview,
     '',
-    `Read more with vfs_read using path "${artifact.path}", offset ${preview.length}, and a limit up to 24000.`,
-    `Search it with grep: grep <pattern> ${artifact.path} (case-insensitive: grep -i <pattern> ${artifact.path})`,
+    `Read more with read({ path: "${artifact.path}", offset: ${preview.length}, limit: 24000 }).`,
+    `Search it with search({ path: "${artifact.path}", query: "<pattern>" }) (add ignoreCase: true for case-insensitive search).`,
   ].join('\n')
   return {
     ...result,

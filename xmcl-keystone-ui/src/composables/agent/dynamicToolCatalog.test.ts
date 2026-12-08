@@ -115,8 +115,8 @@ describe('dynamicToolCatalog', () => {
     expect(modrinthWithSchema.every((t) => t.name.startsWith('modrinth_'))).toBe(true)
     expect(modrinthWithSchema[0].inputSchema).toBeDefined()
 
-    const queried = await catalog.list({ query: 'workflow document' })
-    expect(queried.map((t) => t.name)).toContain('document_search')
+    const queried = await catalog.list({ query: 'stage removals' })
+    expect(queried.map((t) => t.name)).toContain('vfs_rm')
   })
 
   test('inspects exact schema and returns schema on validation error', async () => {
@@ -124,18 +124,18 @@ describe('dynamicToolCatalog', () => {
       createLauncherDynamicTools(createMockOps(), createMockStagedInstall()),
     )
 
-    const docReadSchema = await catalog.schema('document_read')
-    expect(docReadSchema?.name).toBe('document_read')
-    expect(docReadSchema?.inputSchema).toMatchObject({
+    const modInstallSchema = await catalog.schema('mod_install')
+    expect(modInstallSchema?.name).toBe('mod_install')
+    expect(modInstallSchema?.inputSchema).toMatchObject({
       type: 'object',
-      required: ['id'],
+      required: ['ref'],
     })
 
-    const invalid = (await catalog.invoke('document_read', {})) as Record<string, unknown>
+    const invalid = (await catalog.invoke('mod_install', {})) as Record<string, unknown>
     expect(invalid.ok).toBe(false)
     expect(invalid.error).toMatchObject({
       code: 'validation',
-      message: expect.stringContaining('Missing required field "id"'),
+      message: expect.stringContaining('Missing required field "ref"'),
     })
     expect(invalid.schema).toBeDefined()
 
@@ -162,9 +162,8 @@ describe('dynamicToolCatalog', () => {
       mainBridge,
     )
 
-    await expect(catalog.invoke('document_search', { query: 'shader', limit: 5 })).resolves.toEqual({
-      results: ['shader'],
-      limit: 5,
+    await expect(catalog.invoke('vfs_rm', { paths: ['mods/sodium.jar'] })).resolves.toEqual({
+      removed: ['mods/sodium.jar'],
     })
     await expect(catalog.invoke('modrinth_search', { query: 'sodium', type: 'mod' })).resolves.toEqual({
       hits: ['sodium'],
@@ -183,8 +182,8 @@ describe('dynamicToolCatalog', () => {
         noLoader: false,
       },
     })
-    await expect(catalog.invoke('java_list', { refresh: true })).resolves.toEqual({
-      javaRefresh: true,
+    await expect(catalog.invoke('java_diagnose', {})).resolves.toEqual({
+      javaOk: true,
     })
     await expect(
       catalog.invoke('mod_install', { ref: 'modrinth:AANobbMI@ver1' }),
@@ -296,6 +295,31 @@ describe('dynamicToolCatalog', () => {
           ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
         },
         {
+          name: 'java_list',
+          description: 'Main-process java_list duplicate',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'resourcepacks_list',
+          description: 'Main-process resourcepacks_list duplicate',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'shaderpacks_list',
+          description: 'Main-process shaderpacks_list duplicate',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'saves_list',
+          description: 'Main-process saves_list duplicate',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'logs_read',
+          description: 'Main-process logs_read duplicate',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
           name: 'custom_css_get',
           description: 'CSS agent only',
           ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
@@ -317,13 +341,24 @@ describe('dynamicToolCatalog', () => {
     const listed = await catalog.list()
     const names = listed.map((t) => t.name)
 
-    // Canonical main-process tools exist; removed local duplicates do NOT
-    expect(names).toContain('instances_list')
-    expect(names).toContain('install_status')
-    expect(names).toContain('accounts_list')
+    // Canonical side-effect main-process tools exist; read-only v:* duplicates are excluded
     expect(names).toContain('launch')
     expect(names).toContain('process_stop')
     for (const removed of [
+      'document_list',
+      'document_search',
+      'document_read',
+      'system_info',
+      'vfs_grep',
+      'java_list',
+      'version_list',
+      'version_info',
+      'server_status',
+      'remote_status',
+      'instances_list',
+      'install_status',
+      'accounts_list',
+      'processes_list',
       'instance_list',
       'instance_create',
       'instance_delete',
@@ -338,12 +373,22 @@ describe('dynamicToolCatalog', () => {
       expect(names).not.toContain(removed)
     }
 
-    // Shadowed VFS tools and CSS-only tools are excluded, while vfs_rollback and vfs_grep remain once
+    // Shadowed VFS tools, v:* read-only duplicates, and CSS-only tools are excluded; vfs_rm and vfs_rollback remain
     for (const excluded of [
       'vfs_list',
       'vfs_read',
       'vfs_write',
       'vfs_delete',
+      'vfs_grep',
+      'resourcepacks_list',
+      'shaderpacks_list',
+      'saves_list',
+      'logs_read',
+      'instances_list',
+      'install_status',
+      'accounts_list',
+      'processes_list',
+      'java_list',
       'custom_css_get',
       'custom_css_set',
     ]) {
@@ -354,25 +399,10 @@ describe('dynamicToolCatalog', () => {
         error: { code: 'not_found' },
       })
     }
+    expect(names).toContain('vfs_rm')
     expect(names).toContain('vfs_rollback')
-    expect(names.filter((n) => n === 'vfs_grep')).toHaveLength(1)
 
     // Canonical main-process invocations delegate cleanly and default instanceId when accepted
-    await expect(catalog.invoke('instances_list', {})).resolves.toEqual({
-      fromMain: true,
-      name: 'instances_list',
-      args: {},
-    })
-    await expect(catalog.invoke('install_status', {})).resolves.toEqual({
-      fromMain: true,
-      name: 'install_status',
-      args: { instanceId: '/instances/selected' },
-    })
-    await expect(catalog.invoke('accounts_list', {})).resolves.toEqual({
-      fromMain: true,
-      name: 'accounts_list',
-      args: {},
-    })
     await expect(catalog.invoke('launch', {})).resolves.toEqual({
       fromMain: true,
       name: 'launch',
@@ -398,20 +428,25 @@ describe('dynamicToolCatalog', () => {
     })
   })
 
-  test('buildAgentSystemPrompt guides invoke_tool and built-in documents', () => {
+  test('buildAgentSystemPrompt guides Shadow-style 4-tool, v:* virtual resources, and built-in skills', () => {
     const prompt = buildAgentSystemPrompt({
       role: 'launcher-main',
       locale: 'English',
-      tools: [{ name: 'vfs_read' }, { name: 'invoke_tool' }],
+      tools: [
+        { name: 'read' },
+        { name: 'write' },
+        { name: 'search' },
+        { name: 'invoke_tool' },
+      ],
       readonly: false,
       documents: [{ id: 'mod-install', description: 'How to install mods' }],
     })
-    expect(prompt).toContain('The `invoke_tool` tool discovers and executes typed XMCL launcher tools')
-    expect(prompt).toContain('### Built-in documents')
-    expect(prompt).toContain('- ID: mod-install')
-    expect(prompt).toContain('document_search')
-    expect(prompt).toContain('document_read')
-    expect(prompt).toContain('install_status')
+    expect(prompt).toContain('### Core Tools')
+    expect(prompt).toContain('### Virtual Resources (`v:*`)')
+    expect(prompt).toContain('### Skills (`v:skills/`)')
+    expect(prompt).toContain('<skill id="mod-install">How to install mods</skill>')
+    expect(prompt).toContain('v:tools/')
+    expect(prompt).toContain('v:manifest')
     expect(prompt).toContain('install_apply')
     expect(prompt).not.toContain('instance_manifest_status')
     expect(prompt).not.toContain('vfs_shell')

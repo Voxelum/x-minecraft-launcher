@@ -383,74 +383,20 @@ export function createLauncherDynamicTools(
   stagedInstall: AgentStagedInstallHandlers,
 ): LocalDynamicTool[] {
   return [
-    // --- Documents ---
+    // --- VFS Mutations ---
     {
-      name: 'document_list',
-      category: 'documents',
-      readonly: true,
-      description: 'List all available built-in XMCL workflow documents.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.listDocuments(signal),
-    },
-    {
-      name: 'document_search',
-      category: 'documents',
-      readonly: true,
-      description: 'Search built-in XMCL workflow documents by keywords.',
-      schema: Type.Object({
-        query: Type.String({ minLength: 1, description: 'Search keywords.' }),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 50, description: 'Max results (default 10).' })),
-      }),
-      execute: (args, signal) =>
-        ops.searchDocuments(
-          { query: String(args.query), limit: typeof args.limit === 'number' ? args.limit : 10 },
-          signal,
-        ),
-    },
-    {
-      name: 'document_read',
-      category: 'documents',
-      readonly: true,
-      description: 'Read a built-in XMCL workflow document by its ID.',
-      schema: Type.Object({
-        id: Type.String({ minLength: 1, description: 'Document ID.' }),
-      }),
-      execute: (args, signal) => ops.readDocument(String(args.id), signal),
-    },
-
-    // --- System / VFS extras ---
-    {
-      name: 'system_info',
-      category: 'system',
-      readonly: true,
-      description: 'Inspect host system and launcher environment information.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.getSystemInfo(signal),
-    },
-    {
-      name: 'vfs_grep',
+      name: 'vfs_rm',
       category: 'vfs',
-      readonly: true,
       description:
-        'Search text in virtual instance files (configs, logs, or returned artifacts/... paths).',
+        'Stage removals under mods, resourcepacks, and shaderpacks in the pending instance manifest, or delete saves/logs/crash-reports/config files after explicit user confirmation.',
       schema: Type.Object({
-        pattern: Type.String({ minLength: 1, description: 'Search pattern.' }),
-        path: Type.Optional(Type.String({ description: 'Relative virtual path to search.' })),
-        ignoreCase: Type.Optional(Type.Boolean({ description: 'Case-insensitive match (default false).' })),
-        offset: Type.Optional(Type.Integer({ minimum: 0 })),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 500 })),
+        paths: Type.Array(Type.String({ minLength: 1 }), {
+          minItems: 1,
+          description: 'Relative instance VFS paths to stage for removal or delete.',
+        }),
       }),
       execute: (args, signal) =>
-        ops.grepConfig(
-          {
-            pattern: String(args.pattern),
-            path: typeof args.path === 'string' ? args.path : undefined,
-            ignoreCase: Boolean(args.ignoreCase),
-            offset: typeof args.offset === 'number' ? args.offset : undefined,
-            limit: typeof args.limit === 'number' ? args.limit : undefined,
-          },
-          signal,
-        ),
+        ops.removeVfs(Array.isArray(args.paths) ? args.paths.map(String) : [], signal),
     },
 
     // --- Modrinth ---
@@ -943,30 +889,6 @@ export function createLauncherDynamicTools(
         ),
     },
     {
-      name: 'version_list',
-      category: 'version',
-      readonly: true,
-      description: 'List locally installed Minecraft client or server versions.',
-      schema: Type.Object({
-        server: Type.Optional(Type.Boolean()),
-        refresh: Type.Optional(Type.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.listLocalVersions({ server: Boolean(args.server), refresh: Boolean(args.refresh) }, signal),
-    },
-    {
-      name: 'version_info',
-      category: 'version',
-      readonly: true,
-      description: 'Inspect details of a locally installed version by ID.',
-      schema: Type.Object({
-        id: Type.String({ minLength: 1 }),
-        server: Type.Optional(Type.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.getLocalVersion({ id: String(args.id), server: Boolean(args.server) }, signal),
-    },
-    {
       name: 'version_refresh',
       category: 'version',
       description: 'Refresh locally installed versions metadata.',
@@ -1070,16 +992,6 @@ export function createLauncherDynamicTools(
     },
 
     // --- Java ---
-    {
-      name: 'java_list',
-      category: 'java',
-      readonly: true,
-      description: 'List detected local Java runtimes.',
-      schema: Type.Object({
-        refresh: Type.Optional(Type.Boolean()),
-      }),
-      execute: (args, signal) => ops.listJava({ refresh: Boolean(args.refresh) }, signal),
-    },
     {
       name: 'java_diagnose',
       category: 'java',
@@ -1283,14 +1195,6 @@ export function createLauncherDynamicTools(
 
     // --- Local & Remote Server ---
     {
-      name: 'server_status',
-      category: 'server',
-      readonly: true,
-      description: 'Get the status of the selected instance local dedicated server.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.getServerStatus(signal),
-    },
-    {
       name: 'server_install',
       category: 'server',
       description: 'Install the local dedicated server for the selected instance (requires confirmation).',
@@ -1332,14 +1236,6 @@ export function createLauncherDynamicTools(
           },
           signal,
         ),
-    },
-    {
-      name: 'remote_status',
-      category: 'remote',
-      readonly: true,
-      description: 'Get the status of the configured remote dedicated server.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.getRemoteServerStatus(signal),
     },
     {
       name: 'remote_test',
@@ -1443,11 +1339,23 @@ export interface UnifiedDynamicToolCatalogOptions {
 }
 
 export const LAUNCHER_EXCLUDED_MAIN_TOOLS: ReadonlySet<string> = new Set([
-  // Top-level VFS tools already exposed directly in createLauncherTools
+  // Top-level VFS tools already exposed directly via read/write/search/vfs_rm
   'vfs_list',
   'vfs_read',
   'vfs_write',
   'vfs_delete',
+  'vfs_grep',
+  // Read-only VFS duplicates already directly readable via read()
+  'resourcepacks_list',
+  'shaderpacks_list',
+  'saves_list',
+  'logs_read',
+  // Pure read-only status/list tools replaced by Virtual Resources (v:*)
+  'instances_list',
+  'accounts_list',
+  'processes_list',
+  'install_status',
+  'java_list',
   // CSS-agent-only tools out of scope for the launcher agent
   'custom_css_get',
   'custom_css_set',

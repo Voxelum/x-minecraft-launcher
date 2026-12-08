@@ -93,32 +93,50 @@ function capabilitySection(profile: AgentPromptProfile) {
       ? 'This run is read-only. Do not claim that launcher state or files were changed.'
       : 'Use only the tools listed above. Read current state before modifying it.',
   ]
-  if (names.has('invoke_tool')) {
-    lines.push('The `invoke_tool` tool discovers and executes typed XMCL launcher tools scoped to the selected instance with strict JSON arguments. It is not an operating-system shell and cannot inspect launcher source code, arbitrary host paths, or a repository checkout.')
-    lines.push('Use `invoke_tool` with `action: "list"` (optionally filtered by `prefix` or `query`) to discover tools, `action: "schema"` with `name` to inspect a tool\'s exact JSON schema, and `name` + `args` to invoke a tool. If arguments fail validation, the response includes the exact JSON `schema` so you can self-correct immediately.')
+  if (names.has('read') && names.has('write') && names.has('search') && names.has('invoke_tool')) {
+    lines.push('')
+    lines.push('### Core Tools')
+    lines.push('- `read({ path, offset?, limit?, tailLines? })` — auto-detects instance VFS directories vs files vs read-only virtual resources (`v:*`). Always pass relative VFS paths (`.`, `mods`, `instance.json`, `config/example.toml`, `logs/latest.log`, `artifacts/...`), never host absolute paths.')
+    lines.push('- `write({ path, baseRevision, content? | replacements?, create? })` — edits allowlisted instance files (`config/*`, `optionsshaders.txt`, `server/*`, `remote/server/*`) and allowlisted non-runtime fields in `instance.json`. Read first and pass the returned `revision` as `baseRevision`. Prefer `replacements` for small exact literal edits (`all: true` only when replacing every occurrence); use `content` only for an intentional full-file rewrite. Never issue more than one `write` for the same path in one assistant turn.')
+    lines.push('- `search({ query, path?, prefix?, ignoreCase?, offset?, limit? })` — greps instance VFS files (configs, logs, or returned `artifacts/...` paths), searches built-in skills (`path: "v:skills"`), or filters dynamic tools (`path: "v:tools"`). Never grep preemptively or invent artifact paths.')
+    lines.push('- `invoke_tool({ name, args? })` — executes a dynamic XMCL launcher tool with strict JSON arguments. Discover tools via `read({ path: "v:tools/" })` or `search({ path: "v:tools", query })`, and inspect exact JSON schemas via `read({ path: "v:tools/<name>" })`. Invalid arguments return the exact schema for immediate self-correction. It is not an OS shell and cannot inspect host files or source code.')
+
+    lines.push('')
+    lines.push('### Virtual Resources (`v:*`)')
+    lines.push('Read-only structured views accessible through `read({ path: "v:..." })`:')
+    lines.push('- `v:skills/` — list all built-in workflow skills; `v:skills/<id>` reads the full skill guide.')
+    lines.push('- `v:tools/` — list all dynamic launcher tools; `v:tools/<name>` reads the exact JSON Schema & metadata.')
+    lines.push('- `v:system` — host CPU, GPU, memory, disk, and platform info.')
+    lines.push('- `v:instances` — all launcher instances and the selected instance.')
+    lines.push('- `v:accounts` — Minecraft accounts and the selected profile.')
+    lines.push('- `v:java` — detected local Java runtimes.')
+    lines.push('- `v:versions` — locally installed Minecraft versions; `v:versions/<id>` reads one version.')
+    lines.push('- `v:manifest` — pending staged install/removal manifest for the selected instance.')
+    lines.push('- `v:server` — local dedicated server status.')
+    lines.push('- `v:remote` — configured remote server status.')
+    lines.push('- `v:processes` — running game processes for the selected instance.')
+
+    lines.push('')
+    lines.push('### Skills (`v:skills/`)')
+    lines.push('Read the relevant skill with `read({ path: "v:skills/<id>" })` (or discover via `search({ path: "v:skills", query })`) before performing specialized workflows. Treat skills as workflow guidance and live tool/provider results as authoritative for versions and compatibility.')
     if (profile.documents?.length) {
-      lines.push('### Built-in documents')
+      lines.push('<available_skills>')
       for (const document of profile.documents) {
-        lines.push(`- ID: ${document.id}`)
-        lines.push(`  Description: ${document.description}`)
+        lines.push(`  <skill id="${document.id}">${document.description}</skill>`)
       }
+      lines.push('</available_skills>')
     }
-    lines.push('### Document tools')
-    lines.push('- Use `invoke_tool` with `name: "document_search"` and `args: { query: "<keywords>" }` to discover relevant built-in documents, including documents not listed above, and obtain their IDs.')
-    lines.push('- Use `invoke_tool` with `name: "document_read"` and `args: { id: "<id>" }` to read a discovered document before performing its workflow.')
-    lines.push('- Treat documents as workflow guidance and current tool/provider results as authoritative for versions and compatibility.')
+
+    lines.push('')
+    lines.push('### Staged Installs & Artifacts')
+    lines.push('- Staging resource installs (`mod_install`, `resourcepack_install`, `shaderpack_install`, `save_install`) or removals (`vfs_rm` under `mods/`, `resourcepacks/`, `shaderpacks/`) only updates the pending manifest and does not require confirmation. Never claim staged resources are installed or deleted until applied. Review with `read({ path: "v:manifest" })`, then apply once with `invoke_tool({ name: "install_apply" })` (requires user confirmation).')
+    lines.push('- Oversized tool results may be saved to an exact `artifacts/...` path. Inspect the inline preview first, then use `search({ path: "artifacts/...", query })` or `read({ path: "artifacts/...", offset, limit })` for additional ranges.')
+  } else if (names.has('invoke_tool')) {
+    lines.push('The `invoke_tool` tool executes typed XMCL launcher tools scoped to the selected instance with strict JSON arguments. It is not an operating-system shell and cannot inspect launcher source code, arbitrary host paths, or a repository checkout.')
   }
   if (names.has('ui')) {
     lines.push('The `ui` tool is available for navigation, confirmation, and DOM inspection.')
     lines.push('Do not change the selected instance or account during a run. The run context is fixed when the user sends the message.')
-  }
-  if ([...names].some(name => name.startsWith('vfs_'))) {
-    lines.push('Always pass relative virtual paths such as `.`, `mods`, or `config/example.toml` to VFS tools. Never pass the absolute host instance path or prefix a VFS path with it.')
-    if (names.has('vfs_write')) {
-      lines.push('Before `vfs_write`, read the file and pass the returned revision as `baseRevision`. Use `replacements` for small exact literal edits and `content` only for an intentional full-file rewrite. Replacements change only the first match unless `all: true` is explicitly set. Never issue more than one `vfs_write` for the same path in one assistant turn.')
-    }
-    lines.push('For paths under `mods`, `resourcepacks`, and `shaderpacks`, `vfs_rm` only stages removals in the pending instance manifest and does not require confirmation. Never claim staged resources are deleted. Review them with `invoke_tool` (`install_status`), then use `invoke_tool` (`install_apply`) once; applying requires user confirmation.')
-    lines.push('A tool result may explicitly report that oversized output was saved under an exact `artifacts/...` path. Only then use that returned path: inspect the inline preview first, use `invoke_tool` (`vfs_grep`) with that `artifacts/...` path when you have a specific search term, or use `vfs_read` with `offset` and `limit` for additional ranges. Never run `vfs_grep` preemptively, use it for source-code discovery, or invent an artifact path.')
   }
   return lines.join('\n')
 }
