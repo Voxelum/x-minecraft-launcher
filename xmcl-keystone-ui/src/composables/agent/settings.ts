@@ -37,6 +37,8 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
     pendingKey = undefined
   })
 
+  let syncingFromBackend = false
+
   async function refreshStatus() {
     const token = revision
     accessCheckCount += 1
@@ -46,12 +48,23 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
       const active = settings.mode === 'builtin' && settings.configured
         ? hasActiveXmclSubscription(await xmclAccountService.getTogetherOverview())
         : false
-      if (token === revision && settings.endpoint.trim() === endpoint.value.trim()
-        && settings.model.trim() === model.value.trim()) {
-        api.value = settings.api ?? DEFAULT_AGENT_API
-        providerConfigured.value = settings.configured
-        resolvedMode.value = settings.mode
-        subscriptionActive.value = active
+      if (token === revision) {
+        if (!saveTimer) {
+          syncingFromBackend = true
+          try {
+            endpoint.value = settings.endpoint
+            model.value = settings.model
+            api.value = settings.api ?? DEFAULT_AGENT_API
+          } finally {
+            syncingFromBackend = false
+          }
+        }
+        if (settings.endpoint.trim() === endpoint.value.trim()
+          && settings.model.trim() === model.value.trim()) {
+          providerConfigured.value = settings.configured
+          resolvedMode.value = settings.mode
+          subscriptionActive.value = active
+        }
       }
     } finally {
       accessCheckCount -= 1
@@ -135,7 +148,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
   }
 
   watch(endpoint, (value, previous) => {
-    if (!loaded.value || value.trim() === previous.trim()) return
+    if (!loaded.value || syncingFromBackend || value.trim() === previous.trim()) return
     revision += 1
     // An unbound key typed before the URL remains a draft until a valid save.
     // Every other URL change clears the input, including custom host A -> B.
@@ -148,13 +161,13 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
   }, { flush: 'sync' })
 
   watch(model, () => {
-    if (!loaded.value) return
+    if (!loaded.value || syncingFromBackend) return
     revision += 1
     scheduleSave()
   }, { flush: 'sync' })
 
   watch(api, () => {
-    if (!loaded.value) return
+    if (!loaded.value || syncingFromBackend) return
     revision += 1
     scheduleSave()
   }, { flush: 'sync' })
