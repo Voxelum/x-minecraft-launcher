@@ -252,7 +252,7 @@ import { injection } from '@/util/inject'
 import { javaVendors, kJavaContext } from '@/composables/java'
 import { shouldClearPinOnRemove } from '@/util/javaPin'
 import SettingCard from '@/components/SettingCard.vue'
-import { useGlobalSettings } from '@/composables/setting'
+import { kGlobalLaunchOptionsDraft, useGlobalSettings } from '@/composables/setting'
 import { useEventListener } from '@vueuse/core'
 import SettingJavaMemory from './SettingJavaMemory.vue'
 import SettingJavaMemoryAssign from './SettingJavaMemoryAssign.vue'
@@ -291,8 +291,9 @@ const assignMemory = ref(globalAssignMemory.value)
 const minMem = ref(globalMinMemory.value)
 const maxMem = ref(globalMaxMemory.value)
 const preferredVendor = ref(globalPreferredJavaVendor.value)
-const vmOptions = ref(globalVmOptions.value.join(' '))
-const prependCommand = ref(globalPrependCommand.value)
+const sharedLaunchOptionsDraft = inject(kGlobalLaunchOptionsDraft, undefined)
+const vmOptions = sharedLaunchOptionsDraft?.vmOptions ?? ref(globalVmOptions.value.join(' '))
+const prependCommand = sharedLaunchOptionsDraft?.prependCommand ?? ref(globalPrependCommand.value)
 const vendors = computed(() =>
   javaVendors.map((vendor) => ({
     text: vendor.title,

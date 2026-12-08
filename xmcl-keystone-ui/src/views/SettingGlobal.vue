@@ -167,10 +167,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, inject, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useEventListener } from '@vueuse/core'
-import { useGlobalSettings } from '@/composables/setting'
+import { kGlobalLaunchOptionsDraft, useGlobalSettings } from '@/composables/setting'
 import { useResolutionPresets } from '@/composables/resolutionPresets'
 import { useMonitorItems } from '@/composables/monitor'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
@@ -196,8 +196,9 @@ const {
 } = useGlobalSettings()
 
 // --- Reactive State (Form Data) ---
-const prependCommand = ref(globalPrependCommand.value)
-const vmOptions = ref(globalVmOptions.value.join(' '))
+const sharedLaunchOptionsDraft = inject(kGlobalLaunchOptionsDraft, undefined)
+const prependCommand = sharedLaunchOptionsDraft?.prependCommand ?? ref(globalPrependCommand.value)
+const vmOptions = sharedLaunchOptionsDraft?.vmOptions ?? ref(globalVmOptions.value.join(' '))
 const preExecuteCommand = ref(globalPreExecuteCommand.value)
 const mcOptions = ref(globalMcOptions.value.join(' '))
 const fastLaunch = ref(globalFastLaunch.value)
@@ -258,14 +259,14 @@ onMounted(() => {
 function save() {
   setGlobalSettings({
     globalMcOptions: mcOptions.value.split(' ').filter((s) => !!s),
-    globalVmOptions: vmOptions.value.split(' ').filter((s) => !!s),
+    globalVmOptions: vmOptions.value.trim() ? vmOptions.value.trim().split(/\s+/) : [],
     globalFastLaunch: fastLaunch.value,
     globalHideLauncher: hideLauncher.value,
     globalShowLog: showLog.value,
     globalDisableAuthlibInjector: disableAuthlibInjector.value,
     globalDisableElyByAuthlib: disableElyByAuthlib.value,
     globalSyncGameLanguage: syncGameLanguage.value,
-    globalPrependCommand: prependCommand.value,
+    globalPrependCommand: prependCommand.value.trim(),
     globalPreExecuteCommand: preExecuteCommand.value,
     // Deep-clone reactive proxies before sending over IPC so structured clone
     // doesn't fail with "An object could not be cloned".

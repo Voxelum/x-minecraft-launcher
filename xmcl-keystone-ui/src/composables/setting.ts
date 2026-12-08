@@ -53,6 +53,11 @@ export function useUpdateSettings() {
 
 export const kSettingsState: InjectionKey<ReturnType<typeof useSettingsState>> = Symbol('Settings')
 
+export const kGlobalLaunchOptionsDraft: InjectionKey<{
+  vmOptions: Ref<string>
+  prependCommand: Ref<string>
+}> = Symbol('GlobalLaunchOptionsDraft')
+
 export function useSettingsState() {
   const { getSettings } = useService(BaseServiceKey)
   return useState(getSettings, Settings)
