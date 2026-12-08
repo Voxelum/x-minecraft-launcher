@@ -9,7 +9,6 @@ import type { EditInstanceOptions, InstanceFile, PartialRuntimeVersions } from '
 import type { Resource } from '@xmcl/resource'
 import { FileModLoaderType, type ModsSearchSortField } from '@xmcl/curseforge'
 import {
-  formatCommandHelp,
   type AgentMarketProjectListPresentation,
   AgentServiceKey,
   BaseServiceKey,
@@ -25,7 +24,6 @@ import {
   MarketRefInputSchema,
   MarketType,
   parseShaderOptions,
-  parseCli,
   RemoteServerServiceKey,
   stringifyShaderOptions,
   ThemeServiceKey,
@@ -36,13 +34,10 @@ import { confirmAgentAction, requestAgentConfirmation } from './confirm'
 import {
   type AgentCommandOperations,
   type AgentLoader,
-  assertAgentCommandSyntax,
-  createAgentRuntimeCommandIndex,
-  createAgentRuntimeCommands,
-  executeAgentRuntimeCommand,
-  formatAgentRuntimeCommandHelp,
+  createLauncherDynamicTools,
+  createUnifiedDynamicToolCatalog,
   withModrinthSearchInstallRef,
-} from './commands'
+} from './dynamicToolCatalog'
 import type { AgentRunContext } from './local'
 import { createAgentUiHandler } from './ui'
 import { kInstances } from '../instances'
@@ -52,7 +47,6 @@ import { actionObjectSchema, textResult } from './toolSupport'
 import {
   buildAgentInstanceEdit,
   createAgentStagedInstallPresenter,
-  isAgentCommandAllowed,
 } from './toolPolicy'
 import {
   applyVfsWriteChange,
@@ -96,32 +90,6 @@ function grepSnippet(line: string, matchIndex: number) {
   const start = Math.min(Math.max(0, matchIndex - 120), line.length - contentLength)
   const end = start + contentLength
   return `${start > 0 ? '...' : ''}${line.slice(start, end)}${end < line.length ? '...' : ''}`
-}
-
-function tokenize(input: string) {
-  const tokens: string[] = []
-  let token = ''
-  let quote = ''
-  for (let i = 0; i < input.length; i++) {
-    const char = input[i]
-    if (quote) {
-      if (char === quote) quote = ''
-      else if (char === '\\' && quote === '"' && i + 1 < input.length) token += input[++i]
-      else token += char
-    } else if (char === '"' || char === "'") {
-      quote = char
-    } else if (/\s/.test(char)) {
-      if (token) {
-        tokens.push(token)
-        token = ''
-      }
-    } else {
-      token += char
-    }
-  }
-  if (quote) throw new Error('Unterminated quote')
-  if (token) tokens.push(token)
-  return tokens
 }
 
 /** Max resource entries returned per `vfs_list` page, to bound prompt size. */
@@ -2295,123 +2263,105 @@ export function useAgentToolFactory() {
     }
   }
 
-  async function createVfsShellTool(
+  function createDynamicInvokeTool(
     context: AgentRunContext,
     vfs: Awaited<ReturnType<typeof createVfsTools>>,
     runtimeChange: AgentRuntimeChangeTracker,
-  ): Promise<AgentTool> {
-    const runtimeCommands = createAgentRuntimeCommands(
-      createCommandOperations(context, vfs, runtimeChange),
-    )
-    const runtimeByName = createAgentRuntimeCommandIndex(runtimeCommands)
+  ): AgentTool {
+    const ops = createCommandOperations(context, vfs, runtimeChange)
     const presentStagedInstall = createAgentStagedInstallPresenter()
-    const allowedCommands = () =>
-      commandHost.registry
-        .list({ mode: 'cli' })
-        .filter((command) => isAgentCommandAllowed(command.id))
-        .map((command) => ({ command, name: command.cli?.name ?? command.id.replace(/\./g, ' ') }))
-    const rootHelp = () => {
-      const runtimeHelp = runtimeCommands
-        .map((command) => {
-          const aliases = command.aliases?.length ? ` (${command.aliases.join(', ')})` : ''
-          return `  ${(command.name + aliases).padEnd(28)} ${command.description}`
-        })
-        .join('\n')
-      const commandHelp = allowedCommands()
-        .map(({ command, name }) => `  ${name.padEnd(28)} ${command.title}`)
-        .join('\n')
-      return `Allowed XMCL commands:\n${commandHelp}\n\nAgent renderer commands:\n${runtimeHelp}\n\nRun \`help <command>\` for exact syntax.`
+    const stageCommand = async (commandId: string, ref: string) => {
+      const payload = { ref, instance: context.scope }
+      const result =
+        commandId === 'mod.install'
+          ? await stageModWithDependencies(payload, context)
+          : await commandHost.dispatch(commandId, payload)
+      return presentStagedInstall(commandId, result, context.scope)
     }
-    const commandHelp = (name: string) => {
-      const runtime = runtimeByName.get(name)
-      if (runtime) return formatAgentRuntimeCommandHelp(runtime)
-      const command = allowedCommands().find((value) => value.name === name)?.command
-      if (!command) throw new Error(`Unknown command: ${name}`)
-      return formatCommandHelp(command, { programName: 'vfs_shell' })
-    }
-    return {
-      name: 'vfs_shell',
-      label: 'XMCL command',
-      description:
-        'Run one virtual XMCL command. This is not an OS shell and cannot inspect source code, repositories, or arbitrary host files; use `help` to discover supported commands.',
-      parameters: Type.Object({ command: Type.String() }),
-      executionMode: 'sequential',
-      async execute(_id, args: any, signal) {
-        let argv = tokenize(args.command)
-        if (argv[0] === 'vfs_shell') argv = argv.slice(1)
-        assertAgentCommandSyntax(argv)
-        if (!argv.length || (argv[0] === 'help' && argv.length === 1)) return textResult(rootHelp())
-        if (argv[0] === 'help') return textResult(commandHelp(argv.slice(1).join(' ')))
-        const runtime = runtimeByName.get(argv[0])
-        if (runtime) {
-          const runtimeArgv = argv.slice(1)
-          return textResult(await executeAgentRuntimeCommand(runtime, runtimeArgv, signal))
-        }
-        const candidates = allowedCommands().sort((a, b) => b.name.length - a.name.length)
-        const match = candidates.find(
-          (candidate) =>
-            args.command === candidate.name || args.command.startsWith(`${candidate.name} `),
-        )
-        if (!match) throw new Error('Unsupported command. Run `help` to list commands.')
-        const parsed = parseCli(
-          [match.name, ...tokenize(args.command.slice(match.name.length).trim())],
-          commandHost.registry,
-        )
-        if (parsed.kind === 'error') throw new Error(parsed.message)
-        if (parsed.kind !== 'command') return textResult(commandHelp(match.name))
-        parsed.input.instance = context.scope
-        const result =
-          parsed.commandId === 'mod.install'
-            ? await stageModWithDependencies(parsed.input, context)
-            : await commandHost.dispatch(parsed.commandId, parsed.input)
-        return textResult(presentStagedInstall(parsed.commandId, result, context.scope))
-      },
-    }
-  }
+    const localTools = createLauncherDynamicTools(ops, {
+      installMod: ({ ref }) => stageCommand('mod.install', ref),
+      installResourcePack: ({ ref }) => stageCommand('resourcepack.install', ref),
+      installShaderPack: ({ ref }) => stageCommand('shaderpack.install', ref),
+      installSave: ({ ref }) => stageCommand('save.install', ref),
+    })
+    const catalog = createUnifiedDynamicToolCatalog(localTools, {
+      listDynamicTools: (options) => agentService.listDynamicTools(options),
+      invokeDynamicTool: (name, args) => agentService.invokeDynamicTool(name, args),
+    })
 
-  function createDynamicInvokeTool(): AgentTool {
     return {
       name: 'invoke_tool',
       label: 'Invoke Launcher Tool',
       description:
-        'Discover or invoke a main-process XMCL launcher tool. Omit `name` (or set `action: "list"`) to list available tools; pass `name` and `args` to execute a tool.',
+        'Discover, inspect schemas, or invoke typed XMCL launcher tools with JSON arguments. Omit `name` (or set `action: "list"`) to list tools (supports `prefix` / `query` filters); set `action: "schema"` with `name` to inspect a tool schema; pass `name` and `args` to execute.',
       parameters: Type.Object({
         action: Type.Optional(
-          Type.Union([Type.Literal('list'), Type.Literal('invoke')], {
-            description: 'Use "list" to discover tools, or "invoke" to execute a tool.',
+          Type.Union([Type.Literal('list'), Type.Literal('schema'), Type.Literal('invoke')], {
+            description:
+              'Use "list" to discover tools, "schema" to inspect one tool schema, or "invoke" (default when name is set) to execute.',
           }),
         ),
         name: Type.Optional(
           Type.String({
-            description: 'Name of the main-process tool to invoke. Omit to list tools.',
+            description: 'Exact dynamic tool name to inspect or invoke.',
           }),
         ),
         args: Type.Optional(
           Type.Record(Type.String(), Type.Unknown(), {
-            description: 'Arguments object for the tool.',
+            description: 'Typed JSON arguments object matching the tool schema.',
+          }),
+        ),
+        prefix: Type.Optional(
+          Type.String({
+            description: 'When listing tools, filter by tool name prefix (e.g. "modrinth_", "instance_").',
+          }),
+        ),
+        query: Type.Optional(
+          Type.String({
+            description: 'When listing tools, case-insensitive substring filter over name/description/category.',
           }),
         ),
         includeSchema: Type.Optional(
           Type.Boolean({
-            description: 'When listing tools, whether to include full JSON schemas.',
+            description: 'When listing tools, whether to include full JSON schemas (default false).',
           }),
         ),
       }),
       executionMode: 'sequential',
-      async execute(_id, rawInput: any) {
+      async execute(_id, rawInput: any, signal) {
         const input = (rawInput ?? {}) as {
-          action?: 'list' | 'invoke'
+          action?: 'list' | 'schema' | 'invoke'
           name?: string
           args?: Record<string, unknown>
+          prefix?: string
+          query?: string
           includeSchema?: boolean
         }
+        if (input.action === 'schema') {
+          if (!input.name) {
+            return textResult({
+              ok: false,
+              error: { code: 'validation', message: 'Field "name" is required for action "schema".' },
+            })
+          }
+          const tool = await catalog.schema(input.name)
+          if (!tool) {
+            return textResult({
+              ok: false,
+              error: { code: 'not_found', message: `Unknown tool: ${input.name}` },
+            })
+          }
+          return textResult({ ok: true, tool })
+        }
         if (input.action === 'list' || !input.name) {
-          const tools = await agentService.listDynamicTools({
+          const tools = await catalog.list({
+            prefix: input.prefix,
+            query: input.query,
             includeSchema: input.includeSchema,
           })
           return textResult({ tools })
         }
-        const result = await agentService.invokeDynamicTool(input.name, input.args ?? {})
+        const result = await catalog.invoke(input.name, input.args ?? {}, signal)
         return textResult(result)
       },
     }
@@ -2420,7 +2370,7 @@ export function useAgentToolFactory() {
   async function createLauncherTools(context: AgentRunContext) {
     const runtimeChange = { pending: false }
     const vfs = await createVfsTools(context, runtimeChange)
-    return [...vfs.tools, await createVfsShellTool(context, vfs, runtimeChange), createDynamicInvokeTool()]
+    return [...vfs.tools, createDynamicInvokeTool(context, vfs, runtimeChange)]
   }
 
   return { createLauncherTools }

@@ -256,7 +256,7 @@ describe('agent VFS writes', () => {
     const prompt = buildAgentSystemPrompt({
       role: 'launcher-main',
       locale: 'English',
-      tools: [{ name: 'vfs_list', readonly: true }, { name: 'vfs_write', readonly: false }, { name: 'vfs_shell', readonly: false }],
+      tools: [{ name: 'vfs_list', readonly: true }, { name: 'vfs_write', readonly: false }, { name: 'invoke_tool', readonly: false }],
       readonly: false,
       sessionContext: {
         instancePath: String.raw`E:\xmcl2\instances\example`,
@@ -274,7 +274,7 @@ describe('agent VFS writes', () => {
     expect(prompt).toContain('only the first match unless `all: true`')
     expect(prompt).toContain('Never issue more than one `vfs_write` for the same path')
     expect(prompt).toContain('Only then use that returned path')
-    expect(prompt).toContain('Never run `grep` preemptively')
+    expect(prompt).toContain('Never run `vfs_grep` preemptively')
     expect(prompt).not.toContain('a passive mod compatibility event may arrive')
     expect(prompt).not.toContain('returned `modDiagnosis`')
     expect(prompt).toContain('`vfs_rm` only stages removals in the pending instance manifest and does not require confirmation')

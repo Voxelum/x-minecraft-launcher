@@ -93,9 +93,9 @@ function capabilitySection(profile: AgentPromptProfile) {
       ? 'This run is read-only. Do not claim that launcher state or files were changed.'
       : 'Use only the tools listed above. Read current state before modifying it.',
   ]
-  if (names.has('vfs_shell')) {
-    lines.push('The `vfs_shell` tool is a virtual XMCL command runner scoped to the selected instance, not an operating-system shell. It accepts exactly one XMCL command and cannot inspect launcher source code, arbitrary host paths, or a repository checkout. Do not use shell utilities, pipes, redirects, `&&`, or `||`, and do not prefix the input with `vfs_shell`.')
-    lines.push('Use `help` to discover commands and `help <command>` for syntax. For questions about a command or provider API surface, inspect its help and verify behavior with that command; never search implementation source.')
+  if (names.has('invoke_tool')) {
+    lines.push('The `invoke_tool` tool discovers and executes typed XMCL launcher tools scoped to the selected instance with strict JSON arguments. It is not an operating-system shell and cannot inspect launcher source code, arbitrary host paths, or a repository checkout.')
+    lines.push('Use `invoke_tool` with `action: "list"` (optionally filtered by `prefix` or `query`) to discover tools, `action: "schema"` with `name` to inspect a tool\'s exact JSON schema, and `name` + `args` to invoke a tool. If arguments fail validation, the response includes the exact JSON `schema` so you can self-correct immediately.')
     if (profile.documents?.length) {
       lines.push('### Built-in documents')
       for (const document of profile.documents) {
@@ -103,10 +103,10 @@ function capabilitySection(profile: AgentPromptProfile) {
         lines.push(`  Description: ${document.description}`)
       }
     }
-    lines.push('### Document commands')
-    lines.push('- Use `document search <keywords>` to discover relevant built-in documents, including documents not listed above, and obtain their IDs.')
-    lines.push('- Use `document read <id>` to read a discovered document before performing its workflow.')
-    lines.push('- Treat documents as workflow guidance and current command/provider results as authoritative for versions and compatibility.')
+    lines.push('### Document tools')
+    lines.push('- Use `invoke_tool` with `name: "document_search"` and `args: { query: "<keywords>" }` to discover relevant built-in documents, including documents not listed above, and obtain their IDs.')
+    lines.push('- Use `invoke_tool` with `name: "document_read"` and `args: { id: "<id>" }` to read a discovered document before performing its workflow.')
+    lines.push('- Treat documents as workflow guidance and current tool/provider results as authoritative for versions and compatibility.')
   }
   if (names.has('ui')) {
     lines.push('The `ui` tool is available for navigation, confirmation, and DOM inspection.')
@@ -117,8 +117,8 @@ function capabilitySection(profile: AgentPromptProfile) {
     if (names.has('vfs_write')) {
       lines.push('Before `vfs_write`, read the file and pass the returned revision as `baseRevision`. Use `replacements` for small exact literal edits and `content` only for an intentional full-file rewrite. Replacements change only the first match unless `all: true` is explicitly set. Never issue more than one `vfs_write` for the same path in one assistant turn.')
     }
-    lines.push('For paths under `mods`, `resourcepacks`, and `shaderpacks`, `vfs_rm` only stages removals in the pending instance manifest and does not require confirmation. Never claim staged resources are deleted. Review them with `instance manifest status`, then use `instance manifest apply` once; applying requires user confirmation.')
-    lines.push('A tool result may explicitly report that oversized output was saved under an exact `artifacts/...` path. Only then use that returned path: inspect the inline preview first, use `grep <pattern> artifacts/...` when you have a specific search term, or use `vfs_read` with `offset` and `limit` for additional ranges. Never run `grep` preemptively, use it for source-code discovery, or invent an artifact path.')
+    lines.push('For paths under `mods`, `resourcepacks`, and `shaderpacks`, `vfs_rm` only stages removals in the pending instance manifest and does not require confirmation. Never claim staged resources are deleted. Review them with `invoke_tool` (`instance_manifest_status`), then use `invoke_tool` (`instance_manifest_apply`) once; applying requires user confirmation.')
+    lines.push('A tool result may explicitly report that oversized output was saved under an exact `artifacts/...` path. Only then use that returned path: inspect the inline preview first, use `invoke_tool` (`vfs_grep`) with that `artifacts/...` path when you have a specific search term, or use `vfs_read` with `offset` and `limit` for additional ranges. Never run `vfs_grep` preemptively, use it for source-code discovery, or invent an artifact path.')
   }
   return lines.join('\n')
 }

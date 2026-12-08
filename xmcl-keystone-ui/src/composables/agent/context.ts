@@ -49,7 +49,11 @@ export function readAgentSessionContext(context: Record<string, unknown> | undef
 
 export function resolveAgentSessionSystemPrompt(stored: string | undefined, generated: string, compacted: boolean) {
   const renamedVfsShell = stored?.includes('The `bash` tool is a virtual XMCL command runner') && generated.includes('The `vfs_shell` tool is a virtual XMCL command runner')
-  return !stored || compacted || renamedVfsShell ? generated : stored
+  const migratedToInvokeTool = (
+    stored?.includes('The `vfs_shell` tool is a virtual XMCL command runner') ||
+    stored?.includes('The `bash` tool is a virtual XMCL command runner')
+  ) && generated.includes('The `invoke_tool` tool discovers and executes typed XMCL launcher tools')
+  return !stored || compacted || renamedVfsShell || migratedToInvokeTool ? generated : stored
 }
 
 export function createAgentPassiveContextMessage(

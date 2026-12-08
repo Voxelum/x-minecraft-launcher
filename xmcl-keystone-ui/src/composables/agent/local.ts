@@ -346,7 +346,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
       userId: options.getUserId?.(),
     }
     const createdTools = wrapAgentToolsWithErrorNormalization(await options.createTools(runContext))
-    const supportsArtifacts = createdTools.some(tool => tool.name === 'vfs_read') && createdTools.some(tool => tool.name === 'vfs_shell')
+    const supportsArtifacts = createdTools.some(tool => tool.name === 'vfs_read') && (createdTools.some(tool => tool.name === 'invoke_tool') || createdTools.some(tool => tool.name === 'vfs_shell'))
     const artifactKey: AgentConversationKey = { agentId: options.agentId, scope }
     const tools = supportsArtifacts
       ? wrapAgentToolsWithResultSpill(createdTools, (content, toolName) => service.writeArtifact(artifactKey, { content, toolName }))
@@ -358,7 +358,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         ? 'modpack-changelog-main'
         : options.agentId === 'shader-lang' ? 'shader-lang-main' : 'launcher-main'
     telemetry.failureStage = 'documents'
-    const documents = role === 'launcher-main' && tools.some(tool => tool.name === 'vfs_shell')
+    const documents = role === 'launcher-main' && tools.some(tool => tool.name === 'invoke_tool' || tool.name === 'vfs_shell')
       ? await service.listDocuments()
       : undefined
     documentCount = documents?.length ?? 0

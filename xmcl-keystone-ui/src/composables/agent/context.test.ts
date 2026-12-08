@@ -24,6 +24,12 @@ describe('Agent session context', () => {
     expect(resolveAgentSessionSystemPrompt(stored, generated, false)).toBe(generated)
   })
 
+  test('refreshes a frozen legacy vfs_shell prompt after migration to invoke_tool', () => {
+    const stored = 'The `vfs_shell` tool is a virtual XMCL command runner'
+    const generated = 'The `invoke_tool` tool discovers and executes typed XMCL launcher tools'
+    expect(resolveAgentSessionSystemPrompt(stored, generated, false)).toBe(generated)
+  })
+
   test('reads only supported session metadata', () => {
     expect(readAgentSessionContext({
       systemPrompt: 'frozen',

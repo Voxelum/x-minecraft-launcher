@@ -1,5 +1,5 @@
 import type { PartialRuntimeVersions } from '@xmcl/instance'
-import type { AgentLoader } from './commands'
+import type { AgentLoader } from './dynamicToolCatalog'
 
 export function getAgentInstanceLoader(runtime: PartialRuntimeVersions): AgentLoader | undefined {
   if (runtime.neoForged) return 'neoforge'
