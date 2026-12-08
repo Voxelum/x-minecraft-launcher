@@ -1,9 +1,12 @@
 import {
   AGENT_MODEL_CONTEXT_WINDOW,
   AGENT_MODEL_MAX_TOKENS,
+  BUILTIN_AGENT_ORIGIN,
+  DEFAULT_AGENT_API,
   normalizeAgentBaseUrl,
   resolveAgentProviderId,
   type AgentMessage,
+  type AgentProviderApi,
 } from '@xmcl/runtime-api'
 import type {
   AssistantMessage,
@@ -83,7 +86,12 @@ export function getAgentContextTokens(usage: Usage) {
   return usage.totalTokens || usage.input + usage.output + usage.cacheRead + usage.cacheWrite
 }
 
-export function toPiMessage(message: AgentMessage, provider: string, model: string): Message | undefined {
+export function toPiMessage(
+  message: AgentMessage,
+  provider: string,
+  model: string,
+  api: AgentProviderApi = DEFAULT_AGENT_API,
+): Message | undefined {
   if (message.role === 'system') {
     if (typeof message.content !== 'string') return undefined
     if (message.name === AGENT_PASSIVE_CONTEXT_MESSAGE_NAME) {
@@ -122,7 +130,7 @@ export function toPiMessage(message: AgentMessage, provider: string, model: stri
     return {
       role: 'assistant',
       content,
-      api: 'openai-completions',
+      api,
       provider,
       model,
       usage: zeroUsage(),
@@ -140,14 +148,40 @@ export function toPiMessage(message: AgentMessage, provider: string, model: stri
   } satisfies ToolResultMessage
 }
 
-export function createAgentModel(endpoint: string, modelId: string): Model<'openai-completions'> {
+/**
+ * Resolve the internal transport base URL on `BUILTIN_AGENT_ORIGIN` for a given
+ * wire protocol so `@earendil-works/pi-ai` sends requests to the path expected
+ * by the runtime interceptor:
+ * - `openai-completions`: `https://ai.xmcl.app/v1` -> `/v1/chat/completions`
+ * - `openai-responses`: `https://ai.xmcl.app/v1` -> `/v1/responses`
+ * - `anthropic-messages`: `https://ai.xmcl.app` -> `/v1/messages` (SDK appends `/v1/messages`)
+ * - `google-generative-ai`: `https://ai.xmcl.app/v1beta` -> `/v1beta/models/...`
+ */
+export function resolveAgentTransportBaseUrl(api: AgentProviderApi = DEFAULT_AGENT_API): string {
+  switch (api) {
+    case 'anthropic-messages':
+      return BUILTIN_AGENT_ORIGIN
+    case 'google-generative-ai':
+      return `${BUILTIN_AGENT_ORIGIN}/v1beta`
+    case 'openai-responses':
+    case 'openai-completions':
+    default:
+      return `${BUILTIN_AGENT_ORIGIN}/v1`
+  }
+}
+
+export function createAgentModel(
+  endpoint: string,
+  modelId: string,
+  api: AgentProviderApi = DEFAULT_AGENT_API,
+): Model<AgentProviderApi> {
   return {
     id: modelId,
     name: modelId,
-    api: 'openai-completions',
+    api,
     provider: resolveAgentProviderId(endpoint),
     baseUrl: normalizeAgentBaseUrl(endpoint),
-    reasoning: false,
+    reasoning: true,
     input: ['text', 'image'],
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: AGENT_MODEL_CONTEXT_WINDOW,

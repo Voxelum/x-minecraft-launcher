@@ -1,7 +1,9 @@
 import type { ServiceKey } from './Service'
 
+/** Built-in XMCL agent origin intercepted by the launcher runtime before it reaches the network. */
+export const BUILTIN_AGENT_ORIGIN = 'https://ai.xmcl.app'
 /** Internal endpoint intercepted by the launcher runtime before it reaches the network. */
-export const BUILTIN_AGENT_ENDPOINT = 'https://ai.xmcl.app/v1/chat/completions'
+export const BUILTIN_AGENT_ENDPOINT = `${BUILTIN_AGENT_ORIGIN}/v1/chat/completions`
 /** Model selected by the built-in XMCL provider. */
 export const BUILTIN_AGENT_MODEL = 'xmcl-agent'
 /** Provider id used for the built-in XMCL provider. */
@@ -13,6 +15,12 @@ export const AGENT_TELEMETRY_FLIGHT = 'agentTelemetry'
 /** Empty defaults select the built-in provider. */
 export const DEFAULT_AGENT_ENDPOINT = ''
 export const DEFAULT_AGENT_MODEL = ''
+export type AgentProviderApi =
+  | 'openai-completions'
+  | 'openai-responses'
+  | 'anthropic-messages'
+  | 'google-generative-ai'
+export const DEFAULT_AGENT_API: AgentProviderApi = 'openai-completions'
 /** Working context target used to trigger compaction for agent models. */
 export const AGENT_MODEL_CONTEXT_WINDOW = 256_000
 /** Conservative max output tokens assumed for OpenAI-compatible agent models. */
@@ -24,6 +32,70 @@ export const CUSTOM_AGENT_PROVIDER_ID = 'custom-openai'
 /** Strip the trailing `/chat/completions` and any trailing slashes to derive a base URL. */
 export function normalizeAgentBaseUrl(endpoint: string) {
   return endpoint.trim().replace(/\/chat\/completions\/?$/i, '').replace(/\/+$/, '')
+}
+
+/**
+ * Returns true when `endpoint` points to a local/loopback or `.local` host where
+ * an API key is commonly optional (e.g. Ollama, LM Studio, llama.cpp, vLLM).
+ */
+export function isLocalAgentEndpoint(endpoint: string): boolean {
+  try {
+    const hostname = new URL(endpoint.trim()).hostname.toLowerCase().replace(/^\[|\]$/g, '')
+    return hostname === 'localhost'
+      || hostname === '127.0.0.1'
+      || hostname === '::1'
+      || hostname === '0.0.0.0'
+      || hostname.endsWith('.local')
+  } catch {
+    return false
+  }
+}
+
+const FULL_ENDPOINT_SUFFIXES = [
+  '/chat/completions',
+  '/responses',
+  '/messages',
+]
+
+function isFullAgentEndpointPath(pathname: string, api?: AgentProviderApi): boolean {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase()
+  if (FULL_ENDPOINT_SUFFIXES.some(suffix => normalized.endsWith(suffix))) return true
+  if (api === 'google-generative-ai' && /\/models\/[^/]+:(?:generatecontent|streamgeneratecontent)$/i.test(normalized)) {
+    return true
+  }
+  return false
+}
+
+/**
+ * Resolve a configured custom agent `endpoint` (which may be a base URL like
+ * `https://api.openai.com/v1` or a full endpoint URL like
+ * `https://api.openai.com/v1/chat/completions`) against the intercepted
+ * `requestPathname` (e.g. `/v1/chat/completions`, `/v1/responses`, `/v1/messages`,
+ * `/v1beta/models/gemini-2.5-flash:streamGenerateContent`).
+ */
+export function resolveAgentProviderRequestUrl(
+  endpoint: string,
+  requestPathname: string,
+  api?: AgentProviderApi,
+): URL {
+  const url = new URL(endpoint.trim())
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    throw new Error('Invalid custom agent endpoint protocol')
+  }
+
+  const basePath = url.pathname.replace(/\/+$/, '')
+  if (isFullAgentEndpointPath(basePath, api)) {
+    return url
+  }
+
+  const normalizedRequestPath = requestPathname.startsWith('/') ? requestPathname : `/${requestPathname}`
+  const suffix = normalizedRequestPath.replace(/^\/(?:v1beta|v1)(?=\/|$)/i, '')
+  if (basePath) {
+    url.pathname = `${basePath}${suffix || normalizedRequestPath}`
+  } else {
+    url.pathname = normalizedRequestPath
+  }
+  return url
 }
 
 /**
@@ -137,6 +209,7 @@ export interface AgentDocumentSearchResult extends AgentDocumentMetadata {
 export interface AgentProviderSettings {
   endpoint: string
   model: string
+  api?: AgentProviderApi
   configured: boolean
   mode: 'builtin' | 'custom' | 'unconfigured'
 }
@@ -144,6 +217,7 @@ export interface AgentProviderSettings {
 export interface UpdateAgentProviderSettings {
   endpoint: string
   model: string
+  api?: AgentProviderApi
   apiKey?: string
 }
 

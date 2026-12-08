@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DEFAULT_AGENT_ENDPOINT, DEFAULT_AGENT_MODEL } from '../services/AgentService'
+import { DEFAULT_AGENT_API, DEFAULT_AGENT_ENDPOINT, DEFAULT_AGENT_MODEL } from '../services/AgentService'
 
 export const DEFAULT_MAX_HTTP_SOCKETS = 8
 
@@ -103,6 +103,8 @@ export const SettingSchema = z.object({
   agentEndpoint: z.string().catch(DEFAULT_AGENT_ENDPOINT),
   /** Agent model identifier. */
   agentModel: z.string().catch(DEFAULT_AGENT_MODEL),
+  /** Agent provider API protocol. */
+  agentApi: z.enum(['openai-completions', 'openai-responses', 'anthropic-messages', 'google-generative-ai']).catch(DEFAULT_AGENT_API),
   /** Linux titlebar setting */
   linuxTitlebar: z.boolean().catch(false),
   /** Enable dedicated GPU optimization */

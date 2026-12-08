@@ -1,5 +1,5 @@
 import { type InvalidDirectoryErrorCode } from '../services/BaseService'
-import { DEFAULT_AGENT_ENDPOINT, DEFAULT_AGENT_MODEL } from '../services/AgentService'
+import { DEFAULT_AGENT_API, DEFAULT_AGENT_ENDPOINT, DEFAULT_AGENT_MODEL, type AgentProviderApi } from '../services/AgentService'
 import { DEFAULT_MAX_HTTP_SOCKETS, type SettingSchema } from './setting.schema'
 import { type ReleaseInfo, type UpdateCapability } from './update'
 
@@ -34,6 +34,7 @@ export class Settings implements SettingSchema {
   multiplayerTransport: import('../multiplayer').MultiplayerTransport = 'webrtc'
   agentEndpoint = DEFAULT_AGENT_ENDPOINT
   agentModel = DEFAULT_AGENT_MODEL
+  agentApi: AgentProviderApi = DEFAULT_AGENT_API
   linuxTitlebar = false
   windowTranslucent = false
   quickActionShortcut = ''
@@ -132,6 +133,7 @@ export class Settings implements SettingSchema {
     this.multiplayerTransport = config.multiplayerTransport
     this.agentEndpoint = config.agentEndpoint
     this.agentModel = config.agentModel
+    this.agentApi = config.agentApi
     this.linuxTitlebar = config.linuxTitlebar
     this.windowTranslucent = config.windowTranslucent
     this.enableDedicatedGPUOptimization = config.enableDedicatedGPUOptimization
@@ -256,9 +258,10 @@ export class Settings implements SettingSchema {
     this.multiplayerTransport = transport
   }
 
-  agentProviderSet(provider: { endpoint: string; model: string }) {
+  agentProviderSet(provider: { endpoint: string; model: string; api?: AgentProviderApi }) {
     this.agentEndpoint = provider.endpoint
     this.agentModel = provider.model
+    this.agentApi = provider.api ?? DEFAULT_AGENT_API
   }
 
   linuxTitlebarSet(enabled: boolean) {

@@ -1,16 +1,21 @@
 import { Agent, type AgentEvent, type AgentTool } from '@earendil-works/pi-agent-core'
 import {
   AGENT_MODEL_CONTEXT_WINDOW,
-  BUILTIN_AGENT_ENDPOINT,
+  DEFAULT_AGENT_API,
+  type AgentProviderApi,
 } from '@xmcl/runtime-api'
 import {
   type Api,
   type AssistantMessage,
   type Message,
+  type ProviderStreams,
   type SimpleStreamOptions,
   type StreamFunction,
 } from '@earendil-works/pi-ai'
 import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
+import { openAIResponsesApi } from '@earendil-works/pi-ai/api/openai-responses.lazy'
+import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
+import { googleGenerativeAIApi } from '@earendil-works/pi-ai/api/google-generative-ai.lazy'
 import {
   AgentServiceKey,
   type AgentConversationKey,
@@ -21,10 +26,11 @@ import {
 } from '@xmcl/runtime-api'
 import { computed, onUnmounted, ref, shallowRef, type Ref } from 'vue'
 import { useService } from '../service'
+import { registerAgentRunning } from '../agentChat'
 import { agentDebug } from './debug'
 import { AGENT_COMPACTION_SYSTEM_PROMPT, compactedMessages, estimateAgentContextTokens, prepareAgentCompaction, toCompactionInput } from './compaction'
 import { buildAgentSystemPrompt, createXmclBuiltInPayload, type AgentPromptSessionContext, type XmclBuiltInAgentContext } from './prompt'
-import { contentText, createAgentId, createAgentModel, fromPiMessage, getAgentContextTokens, toPiMessage } from './protocol'
+import { contentText, createAgentId, createAgentModel, fromPiMessage, getAgentContextTokens, resolveAgentTransportBaseUrl, toPiMessage } from './protocol'
 import { useAgentSettings } from './settings'
 import { createAgentToolFailureGuard, stringifyAgentToolEventResult, wrapAgentToolsWithErrorNormalization, wrapAgentToolsWithResultSpill } from './toolSupport'
 import { createAgentPassiveContextMessage, readAgentSessionContext, resolveAgentSessionSystemPrompt, type AgentPassiveContext } from './context'
@@ -41,6 +47,31 @@ import {
   setAgentRunTelemetryTools,
   type AgentRunTelemetryState,
 } from './telemetry'
+
+const providerApiCache = new Map<AgentProviderApi, ProviderStreams>()
+
+export function resolveAgentProviderApi(api: AgentProviderApi = DEFAULT_AGENT_API): ProviderStreams {
+  const cached = providerApiCache.get(api)
+  if (cached) return cached
+  let streams: ProviderStreams
+  switch (api) {
+    case 'openai-responses':
+      streams = openAIResponsesApi()
+      break
+    case 'anthropic-messages':
+      streams = anthropicMessagesApi()
+      break
+    case 'google-generative-ai':
+      streams = googleGenerativeAIApi()
+      break
+    case 'openai-completions':
+    default:
+      streams = openAICompletionsApi()
+      break
+  }
+  providerApiCache.set(api, streams)
+  return streams
+}
 
 export interface AgentRunContext {
   agentId: AgentId
@@ -84,6 +115,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   const service = useService(AgentServiceKey)
   const settings = useAgentSettings()
   const running = ref(false)
+  registerAgentRunning(running)
   const runError = ref('')
   const messages = shallowRef<AgentMessage[]>([])
   const events = shallowRef<AgentRunEvent[]>([])
@@ -98,9 +130,10 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   let activeBuiltInContext: XmclBuiltInAgentContext | undefined
   let activeRunTelemetry: AgentRunTelemetryState | undefined
 
-  const providerApi = openAICompletionsApi()
   const streamFn: StreamFunction<Api, SimpleStreamOptions> = (model, context, streamOptions) => {
-    const transportModel = createAgentModel(BUILTIN_AGENT_ENDPOINT, model.id)
+    const api = (settings.mode.value === 'builtin' ? DEFAULT_AGENT_API : settings.resolvedApi.value) as AgentProviderApi
+    const providerApi = resolveAgentProviderApi(api)
+    const transportModel = createAgentModel(resolveAgentTransportBaseUrl(api), model.id, api)
     if (activeRunTelemetry) recordAgentProviderRequest(activeRunTelemetry)
     return providerApi.streamSimple(transportModel, context, {
       ...streamOptions,
@@ -265,7 +298,8 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     const permissionScope = createAgentId()
     const startedAt = Date.now()
     const telemetry = createAgentRunTelemetryState(startedAt)
-    const providerModel = createAgentModel(settings.resolvedEndpoint.value, settings.resolvedModel.value)
+    const providerApi = settings.resolvedApi.value
+    const providerModel = createAgentModel(settings.resolvedEndpoint.value, settings.resolvedModel.value, providerApi)
     let documentCount = 0
     let turnCount = 0
     let inputTokens = 0
@@ -392,7 +426,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
       }
     }
     const previousMessages = compacted.messages
-      .map(message => toPiMessage(message, providerModel.provider, providerModel.id))
+      .map(message => toPiMessage(message, providerModel.provider, providerModel.id, providerApi))
       .filter((message): message is Message => !!message)
     const toolFailureGuard = createAgentToolFailureGuard(tools)
     const agent = new Agent({
@@ -449,7 +483,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     const unregisterPassiveEvents = options.drainPassiveEvents
       ? registerAgentPassiveEventConsumer(scope, (event) => {
           const message = createAgentPassiveEventMessage(event)
-          const steeringMessage = toPiMessage(message, providerModel.provider, providerModel.id)
+          const steeringMessage = toPiMessage(message, providerModel.provider, providerModel.id, providerApi)
           if (!steeringMessage || activeAgent !== agent || !running.value) return false
           messages.value = [...messages.value, message]
           void persist(message).catch(error => agentDebug('passive-event.persist.error', error))

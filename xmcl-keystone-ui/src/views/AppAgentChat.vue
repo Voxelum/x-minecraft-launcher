@@ -278,7 +278,6 @@ const activeAgent = computed(() => (selectedAgent.value === 'css' ? cssAgent : c
 
 const available = computed(() => activeAgent.value.available.value)
 const running = computed(() => activeAgent.value.running.value)
-const anyRunning = computed(() => commonAgent.running.value || cssAgent.running.value)
 const runError = computed(() => activeAgent.value.runError.value)
 const messages = computed(() => activeAgent.value.messages.value)
 const events = computed(() => activeAgent.value.events.value)
@@ -365,7 +364,6 @@ watch(selectedAgent, () => {
   lastError.value = ''
   followTranscript.value = true
 })
-watch(anyRunning, value => { chatStatus.running.value = value }, { immediate: true })
 
 function messageText(content: string | ContentPart[] | null | undefined): string {
   if (!content) return ''

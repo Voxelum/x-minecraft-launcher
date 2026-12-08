@@ -6,8 +6,10 @@ import {
   CUSTOM_AGENT_PROVIDER_ID,
   DEFAULT_AGENT_ENDPOINT,
   DEFAULT_AGENT_MODEL,
+  isLocalAgentEndpoint,
   normalizeAgentBaseUrl,
   resolveAgentProviderId,
+  resolveAgentProviderRequestUrl,
   resolveAgentSecretAccount,
 } from './AgentService'
 
@@ -68,5 +70,98 @@ describe('resolveAgentSecretAccount', () => {
 
   test('does not throw on an unparseable endpoint', () => {
     expect(() => resolveAgentSecretAccount('not a url')).not.toThrow()
+  })
+})
+
+describe('resolveAgentProviderRequestUrl', () => {
+  test('appends /chat/completions to OpenAI-style /v1 base URL without duplicating /v1', () => {
+    const resolved = resolveAgentProviderRequestUrl('https://api.openai.com/v1', '/v1/chat/completions')
+    expect(resolved.toString()).toBe('https://api.openai.com/v1/chat/completions')
+  })
+
+  test('appends /chat/completions to /v1/ base URL with trailing slash', () => {
+    const resolved = resolveAgentProviderRequestUrl('https://api.openai.com/v1/', '/v1/chat/completions')
+    expect(resolved.toString()).toBe('https://api.openai.com/v1/chat/completions')
+  })
+
+  test('preserves full /chat/completions URL as-is', () => {
+    const resolved = resolveAgentProviderRequestUrl('https://api.openai.com/v1/chat/completions', '/v1/chat/completions')
+    expect(resolved.toString()).toBe('https://api.openai.com/v1/chat/completions')
+  })
+
+  test('appends suffix to non-v1 base path', () => {
+    const resolved = resolveAgentProviderRequestUrl('https://proxy.example/openai/v2', '/v1/chat/completions')
+    expect(resolved.toString()).toBe('https://proxy.example/openai/v2/chat/completions')
+  })
+
+  test('uses full request pathname when endpoint has no path', () => {
+    const resolved = resolveAgentProviderRequestUrl('https://api.example.com', '/v1/chat/completions')
+    expect(resolved.toString()).toBe('https://api.example.com/v1/chat/completions')
+  })
+
+  test('resolves OpenAI responses API path', () => {
+    expect(
+      resolveAgentProviderRequestUrl('https://api.openai.com/v1', '/v1/responses', 'openai-responses').toString(),
+    ).toBe('https://api.openai.com/v1/responses')
+    expect(
+      resolveAgentProviderRequestUrl('https://api.openai.com/v1/responses', '/v1/responses', 'openai-responses').toString(),
+    ).toBe('https://api.openai.com/v1/responses')
+  })
+
+  test('resolves Anthropic messages API path', () => {
+    expect(
+      resolveAgentProviderRequestUrl('https://api.anthropic.com/v1', '/v1/messages', 'anthropic-messages').toString(),
+    ).toBe('https://api.anthropic.com/v1/messages')
+    expect(
+      resolveAgentProviderRequestUrl('https://api.anthropic.com', '/v1/messages', 'anthropic-messages').toString(),
+    ).toBe('https://api.anthropic.com/v1/messages')
+    expect(
+      resolveAgentProviderRequestUrl('https://api.anthropic.com/v1/messages', '/v1/messages', 'anthropic-messages').toString(),
+    ).toBe('https://api.anthropic.com/v1/messages')
+  })
+
+  test('resolves Google Generative AI v1beta models path', () => {
+    expect(
+      resolveAgentProviderRequestUrl(
+        'https://generativelanguage.googleapis.com/v1beta',
+        '/v1beta/models/gemini-2.5-flash:streamGenerateContent',
+        'google-generative-ai',
+      ).toString(),
+    ).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent')
+    expect(
+      resolveAgentProviderRequestUrl(
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent',
+        '/v1beta/models/gemini-2.5-flash:streamGenerateContent',
+        'google-generative-ai',
+      ).toString(),
+    ).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent')
+  })
+
+  test('rejects non-http protocols', () => {
+    expect(() => resolveAgentProviderRequestUrl('file:///tmp/agent', '/v1/chat/completions')).toThrow()
+  })
+})
+
+describe('isLocalAgentEndpoint', () => {
+  test.each([
+    'http://localhost:11434/v1',
+    'http://LOCALHOST/v1',
+    'http://127.0.0.1:1234/v1',
+    'http://[::1]:8080/v1',
+    'http://0.0.0.0:11434/v1',
+    'http://macbook.local:11434/v1',
+    'https://ollama.local/v1',
+  ])('returns true for local endpoint %s', (endpoint) => {
+    expect(isLocalAgentEndpoint(endpoint)).toBe(true)
+  })
+
+  test.each([
+    'https://api.openai.com/v1',
+    'https://localhost.example.com/v1',
+    'https://127.0.0.1.nip.io/v1',
+    'not a url',
+    '',
+  ])('returns false for non-local or invalid endpoint %s', (endpoint) => {
+    expect(isLocalAgentEndpoint(endpoint)).toBe(false)
   })
 })

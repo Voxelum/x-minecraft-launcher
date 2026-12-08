@@ -1,4 +1,5 @@
 import { ShaderPackLangEntry } from '@xmcl/runtime-api'
+import { Type } from '@earendil-works/pi-ai'
 import {
   SHADER_LANG_MAX_PARALLELISM,
   SHADER_LANG_SUBMIT_TOOL,
@@ -9,12 +10,12 @@ import {
   prepareShaderLangEntries,
   readShaderLangTranslations,
 } from '@/util/shaderPackLangClient'
-import { ref } from 'vue'
-import { useLocalAgent } from './local'
-import { createAgentTools } from './toolSupport'
+import { computed } from 'vue'
+import { runOneShotToolCall } from './oneShot'
+import { useAgentSettings } from './settings'
 
 export interface ShaderLangTranslateOptions {
-  /** 用于隔离会话历史的稳定键，通常是光影包路径 */
+  /** 用于标识光影包上下文的稳定键，通常是光影包路径 */
   scopeKey: string
   entries: ShaderPackLangEntry[]
   sourceLocale: string
@@ -35,12 +36,18 @@ export interface ShaderLangTranslateResult {
   skipped: number
 }
 
-interface ShaderLangWorker {
-  local: ReturnType<typeof useLocalAgent>
-  /** 工具调用闭包捕获的结果 */
-  slot: { captured?: ShaderPackLangEntry[] }
-  /** 已加载的会话 scope，避免每批重复 load */
-  loadedScope: string
+const SHADER_LANG_TOOL = {
+  name: SHADER_LANG_SUBMIT_TOOL,
+  description: 'Submit the translated entries of this batch. Call this exactly once, as the last step.',
+  parameters: Type.Object({
+    entries: Type.Array(
+      Type.Object({
+        key: Type.String({ description: 'The original key, unchanged.' }),
+        value: Type.String({ description: 'The translated value. Keep ⟦XMCLn⟧ tokens untouched.' }),
+      }),
+      { description: 'Every input entry of this batch, translated, with the key unchanged.' },
+    ),
+  }),
 }
 
 function createCancelledError() {
@@ -50,84 +57,24 @@ function createCancelledError() {
 }
 
 /**
- * 光影语言文件 AI 翻译会话池。
+ * 光影语言文件 AI 翻译调度器。
  *
- * 固定创建 5 个独立会话（每个会话有自己的 scope 与工具结果），
- * 每次任务只启用其中 `min(并行数, 批次数, 5)` 个 worker。
- * 结果只通过 `submit_translated_lang` 工具获取，不解析自由文本。
+ * 使用无状态的 `runOneShotToolCall` 并行处理批次（最多 `min(并行数, 批次数, 5)` 并发），
+ * 不创建持久化会话也不写历史。结果只通过 `submit_translated_lang` 工具获取。
  */
 export function useShaderLangTranslateAgent() {
-  // 所有 worker 共享同一个包级 scope 前缀，worker 之间用 `#index` 区分
-  const scopeValue = ref('')
+  const settings = useAgentSettings()
   let active: AbortController | undefined
-
-  const workers: ShaderLangWorker[] = Array.from({ length: SHADER_LANG_MAX_PARALLELISM }, (_, index) => {
-    const slot: { captured?: ShaderPackLangEntry[] } = {}
-    const local = useLocalAgent({
-      agentId: 'shader-lang',
-      getScope: () => `${scopeValue.value}#${index}`,
-      // 模型侧统一用英文指令，避免提示词随界面语言漂移
-      getLocale: () => 'en',
-      createTools: async () => createAgentTools([
-        {
-          name: SHADER_LANG_SUBMIT_TOOL,
-          label: 'Submit translated lang entries',
-          description: 'Submit the translated entries of this batch. Call this exactly once, as the last step.',
-          parameters: {
-            type: 'object',
-            properties: {
-              entries: {
-                type: 'array',
-                description: 'Every input entry of this batch, translated, with the key unchanged.',
-                items: {
-                  type: 'object',
-                  properties: {
-                    key: { type: 'string', description: 'The original key, unchanged.' },
-                    value: { type: 'string', description: 'The translated value. Keep ⟦XMCLn⟧ tokens untouched.' },
-                  },
-                  required: ['key', 'value'],
-                },
-              },
-            },
-            required: ['entries'],
-          },
-          execute: (args: { entries?: { key?: unknown; value?: unknown }[] }) => {
-            // 只记录原始数据，校验交给 readShaderLangTranslations
-            slot.captured = Array.isArray(args?.entries)
-              ? args.entries.map(entry => ({ key: String(entry?.key ?? ''), value: String(entry?.value ?? '') }))
-              : undefined
-            return 'Translations recorded.'
-          },
-        },
-      ]),
-      getSessionContext: () => ({
-        shaderLangContext: [
-          `Shader pack: ${scopeValue.value}`,
-          `Parallel worker: ${index + 1}/${SHADER_LANG_MAX_PARALLELISM}`,
-          'You translate Minecraft shader pack .lang values. Only the provided tool result is used by the launcher.',
-        ].join('\n'),
-      }),
-    })
-    return { local, slot, loadedScope: '' }
-  })
 
   /**
    * 翻译单批；失败时重试一次，两次都失败则抛出最后一次错误。
    */
   async function translateBatch(
     workerIndex: number,
-    worker: ShaderLangWorker,
     options: ShaderLangTranslateOptions,
     batch: ShaderLangBatch,
     signal: AbortSignal,
   ): Promise<ShaderPackLangEntry[]> {
-    const scope = `${options.scopeKey}#${workerIndex}`
-    if (worker.loadedScope !== scope) {
-      scopeValue.value = options.scopeKey
-      await worker.local.load(scope)
-      worker.loadedScope = scope
-    }
-
     const prompt = buildShaderLangPrompt({
       sourceLocale: options.sourceLocale,
       targetLocale: options.targetLocale,
@@ -137,23 +84,34 @@ export function useShaderLangTranslateAgent() {
     let lastError: unknown
     for (let attempt = 0; attempt < 2; attempt++) {
       if (signal.aborted) throw createCancelledError()
-      // 每批重置上下文，避免上一批的术语影响到这一批
-      await worker.local.reset()
-      if (signal.aborted) throw createCancelledError()
-      worker.slot.captured = undefined
-      await worker.local.send(prompt, signal)
-      if (signal.aborted) throw createCancelledError()
-      if (worker.local.runError.value) {
-        lastError = new Error(worker.local.runError.value)
-        continue
-      }
-      if (!worker.slot.captured) {
-        lastError = new Error('The AI did not submit any translation')
-        continue
-      }
       try {
-        return readShaderLangTranslations(worker.slot.captured, batch.entries)
+        const args = await runOneShotToolCall<{ entries?: { key?: unknown; value?: unknown }[] }>({
+          agentId: 'shader-lang',
+          role: 'shader-lang-main',
+          locale: 'en',
+          sessionContext: {
+            shaderLangContext: [
+              `Shader pack: ${options.scopeKey}`,
+              `Parallel worker: ${workerIndex + 1}/${SHADER_LANG_MAX_PARALLELISM}`,
+              'You translate Minecraft shader pack .lang values. Only the provided tool result is used by the launcher.',
+            ].join('\n'),
+          },
+          tool: SHADER_LANG_TOOL,
+          userPrompt: prompt,
+          settings,
+          signal,
+        })
+        if (signal.aborted) throw createCancelledError()
+        const captured = Array.isArray(args?.entries)
+          ? args.entries.map(entry => ({ key: String(entry?.key ?? ''), value: String(entry?.value ?? '') }))
+          : undefined
+        if (!captured) {
+          lastError = new Error('The AI did not submit any translation')
+          continue
+        }
+        return readShaderLangTranslations(captured, batch.entries)
       } catch (e) {
+        if (signal.aborted) throw createCancelledError()
         lastError = e
       }
     }
@@ -190,13 +148,12 @@ export function useShaderLangTranslateAgent() {
 
     // JS 单线程保证 `nextBatch++` 不会重复分配同一批
     const runWorker = async (workerIndex: number) => {
-      const worker = workers[workerIndex]
       while (!signal.aborted && !failure) {
         const cursor = nextBatch++
         if (cursor >= batches.length) return
         const batch = batches[cursor]
         try {
-          const result = await translateBatch(workerIndex, worker, options, batch, signal)
+          const result = await translateBatch(workerIndex, options, batch, signal)
           if (signal.aborted) return
           for (const entry of result) translations.set(entry.key, entry.value)
           done += batch.entries.length
@@ -222,14 +179,13 @@ export function useShaderLangTranslateAgent() {
     }
   }
 
-  /** 取消所有 worker 的请求；不写回任何内容 */
+  /** 取消所有进行中的请求；不写回任何内容 */
   function abort() {
     active?.abort()
-    for (const worker of workers) worker.local.abort()
   }
 
   return {
-    available: workers[0].local.available,
+    available: computed(() => settings.configured.value),
     translateAll,
     abort,
   }

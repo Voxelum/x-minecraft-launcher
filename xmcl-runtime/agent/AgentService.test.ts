@@ -33,6 +33,7 @@ function createServiceContext(flights: Record<string, unknown>) {
   const settings = {
     agentEndpoint: '',
     agentModel: '',
+    agentApi: 'openai-completions' as const,
     agentProviderSet: vi.fn(),
   }
   return {
@@ -60,6 +61,7 @@ describe('AgentService provider resolution', () => {
     await expect(service.getProviderSettings()).resolves.toEqual({
       endpoint: '',
       model: '',
+      api: 'openai-completions',
       configured: false,
       mode: 'unconfigured',
     })
@@ -99,8 +101,31 @@ describe('AgentService provider resolution', () => {
         mode: 'custom',
         endpoint: 'https://provider.example/v1/chat/completions',
         model: 'provider-model',
+        api: 'openai-completions',
         apiKey: 'provider-key',
       })
+  })
+
+  test('allows local endpoint without an API key in custom mode', async () => {
+    const context = createServiceContext({})
+    context.settings.agentEndpoint = 'http://localhost:11434/v1'
+    context.settings.agentModel = 'qwen2.5-coder'
+    const service = Object.assign(Object.create(AgentService.prototype), context)
+
+    await expect((service as any)[kResolvedAgentProvider]()).resolves.toEqual({
+      mode: 'custom',
+      endpoint: 'http://localhost:11434/v1',
+      model: 'qwen2.5-coder',
+      api: 'openai-completions',
+      apiKey: '',
+    })
+    await expect(service.getProviderSettings()).resolves.toEqual({
+      endpoint: 'http://localhost:11434/v1',
+      model: 'qwen2.5-coder',
+      api: 'openai-completions',
+      configured: true,
+      mode: 'custom',
+    })
   })
 
   test('does not fall back to builtin for a partial custom configuration', async () => {
@@ -115,9 +140,10 @@ describe('AgentService provider resolution', () => {
 describe('AgentService provider editing', () => {
   function editableService() {
     const context = createServiceContext({})
-    context.settings.agentProviderSet.mockImplementation(({ endpoint, model }) => {
+    context.settings.agentProviderSet.mockImplementation(({ endpoint, model, api }) => {
       context.settings.agentEndpoint = endpoint
       context.settings.agentModel = model
+      if (api) context.settings.agentApi = api
     })
     const keys = new Map<string, string>()
     const apiKeys = {
@@ -152,6 +178,30 @@ describe('AgentService provider editing', () => {
     expect(await (service as any)[kResolvedAgentProvider]()).toMatchObject({ mode: 'custom', apiKey: 'mock-key' })
   })
 
+  test('persists and returns api protocol selection', async () => {
+    const { service } = editableService()
+    await service.setProviderSettings({
+      endpoint: 'https://api.anthropic.com/v1',
+      model: 'claude-sonnet-4-5',
+      api: 'anthropic-messages',
+      apiKey: 'anthropic-key',
+    })
+    await expect(service.getProviderSettings()).resolves.toEqual({
+      endpoint: 'https://api.anthropic.com/v1',
+      model: 'claude-sonnet-4-5',
+      api: 'anthropic-messages',
+      configured: true,
+      mode: 'custom',
+    })
+    await expect((service as any)[kResolvedAgentProvider]()).resolves.toEqual({
+      mode: 'custom',
+      endpoint: 'https://api.anthropic.com/v1',
+      model: 'claude-sonnet-4-5',
+      api: 'anthropic-messages',
+      apiKey: 'anthropic-key',
+    })
+  })
+
   test('local mock endpoint receives only its own saved key via provider protocol', async () => {
     const { createServer } = await import('node:http')
     const { createAgentProtocolHandler } = await import('./providerProtocol')
@@ -168,7 +218,7 @@ describe('AgentService provider editing', () => {
       const { service } = editableService()
       await service.setProviderSettings({ endpoint: 'http://other.test/v1', model: 'mock', apiKey: 'other-key' })
       await service.setProviderSettings({ endpoint, model: 'mock' })
-      expect(await (service as any)[kResolvedAgentProvider]()).toEqual({ mode: 'unconfigured' })
+      expect(await (service as any)[kResolvedAgentProvider]()).toMatchObject({ mode: 'custom', apiKey: '' })
       await service.setProviderSettings({ endpoint, model: 'mock', apiKey: 'local-test-key' })
       const handler = createAgentProtocolHandler(() => (service as any)[kResolvedAgentProvider](), async () => undefined)
       const ctx = {
@@ -182,7 +232,7 @@ describe('AgentService provider editing', () => {
       expect(await response.json()).toMatchObject({ choices: [{ message: { content: 'mock reply' } }] })
       expect(seen).toEqual([{ path: '/v1/chat/completions', authorization: 'Bearer local-test-key' }])
       await service.setProviderSettings({ endpoint, model: 'mock', apiKey: '' })
-      expect(await (service as any)[kResolvedAgentProvider]()).toEqual({ mode: 'unconfigured' })
+      expect(await (service as any)[kResolvedAgentProvider]()).toMatchObject({ mode: 'custom', apiKey: '' })
     } finally {
       await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()))
     }

@@ -1,6 +1,6 @@
 import { AgentServiceKey, LaunchServiceKey, type AgentMessage, type AgentRunEvent } from '@xmcl/runtime-api'
 import type { InjectionKey, Ref } from 'vue'
-import { onUnmounted, watch } from 'vue'
+import { onScopeDispose, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { kInstances } from '../instances'
 import { useService } from '../service'
@@ -28,12 +28,6 @@ export interface AgentSession {
   send(userInput: string): Promise<void>
   reset(): Promise<void>
   abort(): void
-}
-
-let disposeAgentLaunchListeners: (() => void) | undefined
-
-if (import.meta.hot) {
-  import.meta.hot.dispose(() => disposeAgentLaunchListeners?.())
 }
 
 export function useAgent(): AgentSession {
@@ -91,29 +85,48 @@ export function useAgent(): AgentSession {
       crashed: !!(event.crashReport || event.crashReportLocation),
     })
   }
-  disposeAgentLaunchListeners?.()
-  const disposeLaunchListeners = () => {
-    launchService.removeListener('minecraft-start', onGameStart)
-    launchService.removeListener('minecraft-exit', onGameExit)
-  }
-  disposeAgentLaunchListeners = disposeLaunchListeners
   launchService.on('minecraft-start', onGameStart)
   launchService.on('minecraft-exit', onGameExit)
-  onUnmounted(() => {
-    disposeLaunchListeners()
-    if (disposeAgentLaunchListeners === disposeLaunchListeners) disposeAgentLaunchListeners = undefined
+  onScopeDispose(() => {
+    launchService.removeListener('minecraft-start', onGameStart)
+    launchService.removeListener('minecraft-exit', onGameExit)
   })
 
-  const migrationReady = migrateLegacyLauncherConversations(service)
+  // Defer legacy conversation migration and instance-switch history loading
+  // until the agent is first activated (chat opened or send/load called).
+  let activated = false
+  let migrationReady: Promise<void> | undefined
+  function ensureActivated() {
+    if (!migrationReady) {
+      migrationReady = migrateLegacyLauncherConversations(service)
+    }
+    if (!activated) {
+      activated = true
+    }
+    return migrationReady
+  }
+
   watch(selectedInstance, (scope) => {
-    if (scope) void migrationReady.then(() => local.load(scope))
-  }, { immediate: true })
+    if (activated && scope) void ensureActivated().then(() => local.load(scope))
+  })
 
   return {
     ...local,
     loadConversationForCurrentInstance: async () => {
-      await migrationReady
+      await ensureActivated()
       await local.load(selectedInstance.value)
+    },
+    send: async (userInput: string) => {
+      await ensureActivated()
+      await local.send(userInput)
+    },
+    replaceMessages: async (messages: AgentMessage[]) => {
+      await ensureActivated()
+      await local.replaceMessages(messages)
+    },
+    reset: async () => {
+      await ensureActivated()
+      await local.reset()
     },
   }
 }

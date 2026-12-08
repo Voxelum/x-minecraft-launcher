@@ -1,10 +1,13 @@
 import {
   AgentServiceKey,
   BUILTIN_AGENT_FLIGHT,
+  DEFAULT_AGENT_API,
   DEFAULT_AGENT_ENDPOINT,
   DEFAULT_AGENT_MODEL,
+  isLocalAgentEndpoint,
   type AgentConversationKey,
   type AgentMessage,
+  type AgentProviderApi,
   type AgentProviderSettings,
   type AgentRunTrace,
   type AgentService as IAgentService,
@@ -29,7 +32,7 @@ export { SECRET_SERVICE as AGENT_SECRET_SERVICE } from './apiKey'
 
 export type ResolvedAgentProvider =
   | { mode: 'builtin' }
-  | { mode: 'custom'; endpoint: string; model: string; apiKey: string }
+  | { mode: 'custom'; endpoint: string; model: string; api?: AgentProviderApi; apiKey: string }
   | { mode: 'unconfigured' }
 
 export const kResolvedAgentProvider = Symbol('resolved-agent-provider')
@@ -65,6 +68,7 @@ export class AgentService extends AbstractService implements IAgentService {
     return {
       endpoint,
       model: settings.agentModel || DEFAULT_AGENT_MODEL,
+      api: settings.agentApi || DEFAULT_AGENT_API,
       configured,
       mode: provider.mode,
     }
@@ -98,6 +102,7 @@ export class AgentService extends AbstractService implements IAgentService {
     settings.agentProviderSet({
       endpoint,
       model: input.model.trim(),
+      api: input.api ?? settings.agentApi ?? DEFAULT_AGENT_API,
     })
   }
 
@@ -105,11 +110,12 @@ export class AgentService extends AbstractService implements IAgentService {
     const settings = await this.app.registry.get(kSettings)
     const endpoint = settings.agentEndpoint.trim()
     const model = settings.agentModel.trim()
+    const api = settings.agentApi || DEFAULT_AGENT_API
     if (endpoint || model) {
       if (!endpoint || !model) return { mode: 'unconfigured' }
-      const apiKey = await this.apiKeys.get(endpoint)
-      if (!apiKey) return { mode: 'unconfigured' }
-      return { mode: 'custom', endpoint, model, apiKey }
+      const apiKey = (await this.apiKeys.get(endpoint)) ?? ''
+      if (!apiKey && !isLocalAgentEndpoint(endpoint)) return { mode: 'unconfigured' }
+      return { mode: 'custom', endpoint, model, api, apiKey }
     }
 
     const flights = await this.app.registry.get(kFlights).catch((): Record<string, any> => ({}))
@@ -125,7 +131,7 @@ export class AgentService extends AbstractService implements IAgentService {
   }
 
   async appendConversationMessages(key: AgentConversationKey, messages: AgentMessage[]) {
-    for (const message of messages) await this.history.appendMessage(key, message)
+    await this.history.appendMessages(key, messages)
   }
 
   replaceConversationMessages(key: AgentConversationKey, messages: AgentMessage[]) {

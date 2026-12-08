@@ -1,9 +1,12 @@
-import { BUILTIN_AGENT_ENDPOINT } from '@xmcl/runtime-api'
+import {
+  BUILTIN_AGENT_ORIGIN,
+  isLocalAgentEndpoint,
+  resolveAgentProviderRequestUrl,
+} from '@xmcl/runtime-api'
 import type { Handler } from '~/app'
 import type { ResolvedAgentProvider } from './AgentService'
 
-const builtinUrl = new URL(BUILTIN_AGENT_ENDPOINT)
-const builtinProviderUrl = 'https://ai.xmcl.app/v1/chat/completions'
+const builtinOrigin = new URL(BUILTIN_AGENT_ORIGIN).origin
 
 export interface AgentXmclAuthorization {
   accessToken: string
@@ -24,6 +27,13 @@ function setHeader(headers: Record<string, any>, name: string, value?: string) {
   if (value) headers[name] = value
 }
 
+function isAgentApiPathname(pathname: string) {
+  return pathname === '/v1'
+    || pathname.startsWith('/v1/')
+    || pathname === '/v1beta'
+    || pathname.startsWith('/v1beta/')
+}
+
 export function createAgentProtocolHandler(
   resolveProvider: () => Promise<ResolvedAgentProvider>,
   resolveXmclAuthorization: (
@@ -31,15 +41,17 @@ export function createAgentProtocolHandler(
   ) => Promise<AgentXmclAuthorization | undefined>,
 ): Handler {
   return async ({ request, response }) => {
-    if (request.url.origin !== builtinUrl.origin || request.url.pathname !== builtinUrl.pathname)
+    if (request.url.origin !== builtinOrigin || !isAgentApiPathname(request.url.pathname))
       return
 
     setHeader(request.headers, 'authorization')
+    setHeader(request.headers, 'x-api-key')
+    setHeader(request.headers, 'x-goog-api-key')
     setHeader(request.headers, 'DPoP')
     setHeader(request.headers, 'x-xmcl-account-id')
     const provider = await resolveProvider()
     if (provider.mode === 'custom') {
-      if (!provider.apiKey) {
+      if (!provider.apiKey && !isLocalAgentEndpoint(provider.endpoint)) {
         response.status = 401
         response.headers = { 'content-type': 'application/json' }
         response.body = JSON.stringify({ error: { message: 'Agent API key is not configured' } })
@@ -48,9 +60,10 @@ export function createAgentProtocolHandler(
       }
       let endpoint: URL
       try {
-        endpoint = new URL(provider.endpoint)
-        if (endpoint.protocol !== 'https:' && endpoint.protocol !== 'http:')
-          throw new Error('invalid protocol')
+        endpoint = resolveAgentProviderRequestUrl(provider.endpoint, request.url.pathname, provider.api)
+        if (request.url.search) {
+          endpoint.search = request.url.search
+        }
       } catch {
         response.status = 400
         response.headers = { 'content-type': 'application/json' }
@@ -59,7 +72,15 @@ export function createAgentProtocolHandler(
         return
       }
       request.url = endpoint
-      setHeader(request.headers, 'authorization', `Bearer ${provider.apiKey}`)
+      if (provider.apiKey) {
+        if (provider.api === 'anthropic-messages') {
+          setHeader(request.headers, 'x-api-key', provider.apiKey)
+        } else if (provider.api === 'google-generative-ai') {
+          setHeader(request.headers, 'x-goog-api-key', provider.apiKey)
+        } else {
+          setHeader(request.headers, 'authorization', `Bearer ${provider.apiKey}`)
+        }
+      }
       request.skipRemainingHandlers = true
       return
     }
@@ -72,7 +93,7 @@ export function createAgentProtocolHandler(
       return
     }
 
-    const targetUrl = new URL(builtinProviderUrl)
+    const targetUrl = new URL(`${request.url.pathname}${request.url.search}`, BUILTIN_AGENT_ORIGIN)
     const authorization = await resolveXmclAuthorization({
       method: request.method,
       url: targetUrl,

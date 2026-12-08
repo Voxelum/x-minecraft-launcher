@@ -115,6 +115,107 @@ describe('agent protocol', () => {
     expect(resolveXmclAuthorization).not.toHaveBeenCalled()
   })
 
+  test('routes custom base URL for /v1/chat/completions and /v1/responses without duplicating /v1', async () => {
+    const completionsHandler = createAgentProtocolHandler(
+      async () => ({
+        mode: 'custom',
+        endpoint: 'https://api.openai.com/v1',
+        model: 'gpt-4.1',
+        api: 'openai-completions',
+        apiKey: 'openai-key',
+      }),
+      async () => undefined,
+    )
+    const completionsCtx = context('https://ai.xmcl.app/v1/chat/completions')
+    await completionsHandler(completionsCtx)
+    expect(completionsCtx.request.url.toString()).toBe('https://api.openai.com/v1/chat/completions')
+    expect(completionsCtx.request.headers).toEqual({ authorization: 'Bearer openai-key' })
+    expect(completionsCtx.request.skipRemainingHandlers).toBe(true)
+
+    const responsesHandler = createAgentProtocolHandler(
+      async () => ({
+        mode: 'custom',
+        endpoint: 'https://api.openai.com/v1',
+        model: 'gpt-4.1',
+        api: 'openai-responses',
+        apiKey: 'openai-key',
+      }),
+      async () => undefined,
+    )
+    const responsesCtx = context('https://ai.xmcl.app/v1/responses')
+    await responsesHandler(responsesCtx)
+    expect(responsesCtx.request.url.toString()).toBe('https://api.openai.com/v1/responses')
+    expect(responsesCtx.request.headers).toEqual({ authorization: 'Bearer openai-key' })
+    expect(responsesCtx.request.skipRemainingHandlers).toBe(true)
+  })
+
+  test('allows local endpoint without API key and omits Authorization header', async () => {
+    const handler = createAgentProtocolHandler(
+      async () => ({
+        mode: 'custom',
+        endpoint: 'http://localhost:11434/v1',
+        model: 'qwen2.5-coder',
+        api: 'openai-completions',
+        apiKey: '',
+      }),
+      async () => undefined,
+    )
+    const ctx = context('https://ai.xmcl.app/v1/chat/completions', {
+      authorization: 'Bearer stale-renderer-token',
+    })
+
+    await handler(ctx)
+
+    expect(ctx.response.status).toBeUndefined()
+    expect(ctx.request.url.toString()).toBe('http://localhost:11434/v1/chat/completions')
+    expect(ctx.request.headers).toEqual({})
+    expect(ctx.request.skipRemainingHandlers).toBe(true)
+  })
+
+  test('routes anthropic-messages with x-api-key header and strips authorization', async () => {
+    const handler = createAgentProtocolHandler(
+      async () => ({
+        mode: 'custom',
+        endpoint: 'https://api.anthropic.com/v1',
+        model: 'claude-sonnet-4-5',
+        api: 'anthropic-messages',
+        apiKey: 'anthropic-key',
+      }),
+      async () => undefined,
+    )
+    const ctx = context('https://ai.xmcl.app/v1/messages', {
+      authorization: 'Bearer renderer-value',
+    })
+
+    await handler(ctx)
+
+    expect(ctx.request.url.toString()).toBe('https://api.anthropic.com/v1/messages')
+    expect(ctx.request.headers).toEqual({ 'x-api-key': 'anthropic-key' })
+    expect(ctx.request.skipRemainingHandlers).toBe(true)
+  })
+
+  test('routes google-generative-ai with x-goog-api-key and preserves query string', async () => {
+    const handler = createAgentProtocolHandler(
+      async () => ({
+        mode: 'custom',
+        endpoint: 'https://generativelanguage.googleapis.com/v1beta',
+        model: 'gemini-2.5-flash',
+        api: 'google-generative-ai',
+        apiKey: 'google-key',
+      }),
+      async () => undefined,
+    )
+    const ctx = context('https://ai.xmcl.app/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse', {
+      authorization: 'Bearer renderer-value',
+    })
+
+    await handler(ctx)
+
+    expect(ctx.request.url.toString()).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse')
+    expect(ctx.request.headers).toEqual({ 'x-goog-api-key': 'google-key' })
+    expect(ctx.request.skipRemainingHandlers).toBe(true)
+  })
+
   test('ignores unrelated requests', async () => {
     const resolveProvider = vi.fn(async () => ({ mode: 'builtin' as const }))
     const handler = createAgentProtocolHandler(resolveProvider, async () => undefined)

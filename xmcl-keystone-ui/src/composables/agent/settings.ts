@@ -2,10 +2,12 @@ import { createSharedComposable } from '@vueuse/core'
 import { computed, onScopeDispose, ref, watch } from 'vue'
 import {
   AgentServiceKey,
+  type AgentProviderApi,
   type AgentService,
   type XmclAccountService,
   BUILTIN_AGENT_ENDPOINT,
   BUILTIN_AGENT_MODEL,
+  DEFAULT_AGENT_API,
   XmclAccountServiceKey,
 } from '@xmcl/runtime-api'
 import { useService } from '../service'
@@ -15,6 +17,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
   const apiKey = ref('')
   const endpoint = ref('')
   const model = ref('')
+  const api = ref<AgentProviderApi>(DEFAULT_AGENT_API)
   const providerConfigured = ref(false)
   const subscriptionActive = ref(false)
   const resolvedMode = ref<'builtin' | 'custom' | 'unconfigured'>('unconfigured')
@@ -38,8 +41,6 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
     const token = revision
     accessCheckCount += 1
     checkingAccess.value = true
-    providerConfigured.value = false
-    subscriptionActive.value = false
     try {
       const settings = await service.getProviderSettings()
       const active = settings.mode === 'builtin' && settings.configured
@@ -47,6 +48,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
         : false
       if (token === revision && settings.endpoint.trim() === endpoint.value.trim()
         && settings.model.trim() === model.value.trim()) {
+        api.value = settings.api ?? DEFAULT_AGENT_API
         providerConfigured.value = settings.configured
         resolvedMode.value = settings.mode
         subscriptionActive.value = active
@@ -62,6 +64,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
       const settings = await service.getProviderSettings()
       endpoint.value = settings.endpoint
       model.value = settings.model
+      api.value = settings.api ?? DEFAULT_AGENT_API
       providerConfigured.value = settings.configured
       resolvedMode.value = settings.mode
       if (settings.mode === 'builtin' && settings.configured) {
@@ -92,6 +95,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
     // Capture all fields before joining the queue, never after an IPC await.
     const target = endpoint.value.trim()
     const targetModel = model.value
+    const targetApi = api.value
     const key = pendingKey
     const token = revision
     if (key && key.endpoint === undefined && target) {
@@ -106,6 +110,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
         await service.setProviderSettings({
           endpoint: target,
           model: targetModel,
+          ...(targetApi && targetApi !== DEFAULT_AGENT_API ? { api: targetApi } : {}),
           ...(key ? { apiKey: key.value } : {}),
         })
         if (pendingKey === key) pendingKey = undefined
@@ -148,6 +153,12 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
     scheduleSave()
   }, { flush: 'sync' })
 
+  watch(api, () => {
+    if (!loaded.value) return
+    revision += 1
+    scheduleSave()
+  }, { flush: 'sync' })
+
   async function flush() {
     if (!loaded.value) await ready
     if (saveTimer) clearTimeout(saveTimer)
@@ -175,8 +186,9 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
 
   const resolvedEndpoint = computed(() => endpoint.value.trim() || BUILTIN_AGENT_ENDPOINT)
   const resolvedModel = computed(() => model.value.trim() || BUILTIN_AGENT_MODEL)
+  const resolvedApi = computed<AgentProviderApi>(() => (mode.value === 'builtin' ? DEFAULT_AGENT_API : (api.value || DEFAULT_AGENT_API)))
   const configured = computed(() => {
-    if (checkingAccess.value) return false
+    if (!loaded.value && checkingAccess.value) return false
     if (mode.value !== 'builtin') return providerConfigured.value
     return providerConfigured.value && subscriptionActive.value
   })
@@ -185,6 +197,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
     apiKey,
     endpoint,
     model,
+    api,
     configured,
     mode,
     loaded,
@@ -197,6 +210,7 @@ export function createAgentSettings(service: AgentService, xmclAccountService: X
     clearApiKey,
     resolvedEndpoint,
     resolvedModel,
+    resolvedApi,
   }
 }
 
