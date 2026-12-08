@@ -135,7 +135,7 @@ describe('agent command policy', () => {
       files: ['mods/sodium.jar'],
       instance: '/instance',
       message: 'mods/sodium.jar has been staged.',
-      guidance: expect.stringContaining('instance manifest apply'),
+      guidance: expect.stringContaining('install_apply'),
     })
     expect(present('mod.install', ['mods/lithium.jar'], '/instance')).toEqual({
       ok: true,

@@ -10,14 +10,14 @@ Runtime changes do not update mods or other instance content.
 ## 1. Choose a compatible target
 
 1. Read `instance.json` (`read({ path: "instance.json" })`) and inspect installed mods (`read({ path: "mods" })`).
-2. Discover Minecraft versions via `invoke_tool({ name: "version_metadata_minecraft", args: { type: "release" } })`.
-3. Discover loader versions via `invoke_tool({ name: "version_metadata_loader", args: { loader: "<forge|neoforge|fabric|quilt>", minecraft: "<minecraftVersion>" } })` and choose an exact returned loader version.
+2. Discover Minecraft versions via `invoke_tool({ name: "version_metadata", args: { kind: "minecraft", type: "release" } })`.
+3. Discover loader versions via `invoke_tool({ name: "version_metadata", args: { kind: "<forge|neoforge|fabric|quilt>", minecraft: "<minecraftVersion>" } })` and choose an exact returned loader version.
 
 ## 2. Change only the mod loader
 
-Call `invoke_tool({ name: "instance_runtime_set", args: { loader: "<forge|neoforge|fabric|quilt>", loaderVersion: "<exact-version>" } })`.
+Call `invoke_tool({ name: "instances_edit", args: { "<forge|neoForged|fabricLoader|quiltLoader>": "<exact-version>", clearOtherLoaders: true } })` using the exact top-level loader field (`forge`, `neoForged`, `fabricLoader`, or `quiltLoader`).
 
-Use this when Minecraft stays unchanged. It clears conflicting loaders, OptiFine, and LabyMod. Then install the resolved version via `invoke_tool({ name: "instance_install", args: {} })`.
+Use this when Minecraft stays unchanged. `clearOtherLoaders: true` clears conflicting loaders, OptiFine, and LabyMod. Then install the resolved version via `invoke_tool({ name: "runtime_install", args: {} })`.
 
 ## 3. Change Minecraft and runtime together
 
@@ -25,16 +25,16 @@ Set the exact Minecraft and loader versions atomically:
 
 ```json
 {
-  "name": "instance_runtime_set",
+  "name": "instances_edit",
   "args": {
     "minecraft": "1.21.1",
-    "loader": "fabric",
-    "loaderVersion": "<exact-version-from-version-metadata>"
+    "fabricLoader": "<exact-version-from-version-metadata>",
+    "clearOtherLoaders": true
   }
 }
 ```
 
-To remove every mod loader instead, pass `{ "minecraft": "<version>", "noLoader": true }`. Runtime changes do not install files; always run `invoke_tool({ name: "instance_install", args: {} })` afterward.
+To remove every mod loader instead, pass `{ "minecraft": "<version>", "noLoader": true }`. Runtime changes do not install files; always run `invoke_tool({ name: "runtime_install", args: {} })` afterward.
 
 ## 4. Install and verify
 

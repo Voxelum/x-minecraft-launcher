@@ -11,11 +11,11 @@ Use current tool and provider results as authoritative for available versions an
 
 1. Inspect the selected instance runtime (`read({ path: "instance.json" })`) and existing resources (`read({ path: "mods" })`, `read({ path: "resourcepacks" })`, `read({ path: "shaderpacks" })`) before searching.
 2. Before recommending shaders, high-resolution resource packs, large modpacks, or performance-heavy mods, read `v:system` (`read({ path: "v:system" })`) and account for CPU, memory, disk, and GPU capabilities.
-3. Use `invoke_tool({ name: "version_metadata_loader", args: { loader, minecraft } })` to inspect mod-loader versions. When the selected instance runtime must change, call `invoke_tool({ name: "instance_runtime_set", ... })` with exact versions, followed by `invoke_tool({ name: "instance_install", args: {} })`.
+3. Use `invoke_tool({ name: "version_metadata", args: { kind: "<forge|neoforge|fabric|quilt>", minecraft } })` to inspect mod-loader versions. When the selected instance runtime must change, call `invoke_tool({ name: "instances_edit", args: { minecraft: "<version>", "<forge|neoForged|fabricLoader|quiltLoader>": "<exact-version>", clearOtherLoaders: true } })` with exact versions, followed by `invoke_tool({ name: "runtime_install", args: {} })`.
 
 ## 2. Search with compatible filters
 
-1. `modrinth_search` accepts `type` (`"mod" | "resourcepack" | "shader" | "modpack" | "datapack"`).
+1. `modrinth_search` accepts `projectType` (`"mod" | "resourcepack" | "shader" | "modpack" | "datapack"`), and `curseforge_files` accepts `projectId`.
 2. `modrinth_search`, `modrinth_versions`, `curseforge_search`, and `curseforge_files` default to the selected instance Minecraft version and mod loader and report their effective filters. Pass `all: true` only when intentionally requesting unfiltered results.
 3. Use `modrinth_project` and `curseforge_project` to inspect specific project metadata when needed.
 

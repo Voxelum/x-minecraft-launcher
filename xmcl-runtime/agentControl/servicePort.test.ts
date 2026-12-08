@@ -1168,4 +1168,272 @@ describe('service launcher port', () => {
     )
     expect(badCln.ok).toBe(false)
   })
+
+  test('Wave 1 parity: instances_edit clearOtherLoaders/noLoader/java validation, version_metadata instanceId/type, market presentations', async () => {
+    const editedPatches: Array<Record<string, unknown>> = []
+    let currentRuntime: Record<string, string> = {
+      minecraft: '1.21.1',
+      fabricLoader: '0.16.14',
+      forge: '',
+      quiltLoader: '',
+      neoForged: '',
+    }
+    const modrinthQueries: Array<Record<string, unknown>> = []
+    const curseforgeQueries: Array<Record<string, unknown>> = []
+
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Pack', runtime: currentRuntime }],
+            all: { '/inst': { name: 'Pack', runtime: currentRuntime } },
+          }
+        },
+        async createInstance() { return '/inst' },
+        async editInstance(opts) {
+          editedPatches.push(opts as unknown as Record<string, unknown>)
+          if (opts.runtime) {
+            currentRuntime = { ...currentRuntime, ...opts.runtime }
+          }
+        },
+      },
+      java: {
+        async getJavaState() {
+          return {
+            all: [
+              { path: '/usr/bin/java21', version: '21.0.2', majorVersion: 21, valid: true },
+              { path: '/usr/bin/java-broken', version: '17.0.1', majorVersion: 17, valid: false },
+            ],
+          }
+        },
+      },
+      versionMetadata: {
+        async getMinecraftVersions() {
+          return {
+            latest: { release: '1.21.4', snapshot: '25w02a' },
+            versions: [
+              { id: '25w02a', type: 'snapshot', releaseTime: '2025-01-08' },
+              { id: '1.21.4', type: 'release', releaseTime: '2024-12-03' },
+              { id: 'b1.7.3', type: 'old_beta', releaseTime: '2011-07-08' },
+            ],
+          }
+        },
+        async getFabricVersions() { return { loaderVersions: [{ version: '0.16.14', stable: true }] } },
+        async getQuiltVersions() { return { loaderVersions: [] } },
+        async getForgeVersions(mc) {
+          return [{ version: `${mc}-51.0.0`, type: 'recommended', date: '2024-10-01' }]
+        },
+        async getNeoForgedVersions() { return [] },
+      },
+      catalog: {
+        async searchProjects(opts) {
+          modrinthQueries.push(opts as unknown as Record<string, unknown>)
+          return {
+            hits: [
+              {
+                project_id: 'AANobbMI',
+                slug: 'sodium',
+                title: 'Sodium',
+                description: 'Fast rendering',
+                project_type: 'mod',
+                icon_url: 'https://cdn.modrinth.com/sodium.png',
+                author: 'jellysquid3',
+                downloads: 5000000,
+                latest_version: 'v-latest',
+              },
+            ] as never,
+            offset: opts.offset ?? 0,
+            limit: opts.limit ?? 5,
+            total_hits: 25,
+          }
+        },
+        async getProjectVersions() {
+          return [
+            {
+              id: 'v1',
+              project_id: 'AANobbMI',
+              version_number: '0.6.0',
+              game_versions: ['1.21.1'],
+              loaders: ['fabric'],
+            } as never,
+          ]
+        },
+      },
+      curseforge: {
+        hasApiKey: () => true,
+        async searchMods(opts) {
+          curseforgeQueries.push(opts as unknown as Record<string, unknown>)
+          return {
+            data: [
+              {
+                id: 238222,
+                slug: 'jei',
+                name: 'Just Enough Items',
+                summary: 'Recipe viewer',
+                classId: 6,
+                downloadCount: 9000000,
+                logo: { thumbnailUrl: 'https://cf.example/jei.png' },
+                authors: [{ name: 'mezz' }],
+                latestFiles: [
+                  {
+                    id: 555,
+                    modId: 238222,
+                    fileName: 'jei.jar',
+                    displayName: 'JEI 1.21.1',
+                    gameVersions: ['1.21.1'],
+                    releaseType: 1,
+                    fileDate: '2024-10-01',
+                  },
+                ],
+              },
+            ],
+            pagination: { totalCount: 30 },
+          }
+        },
+        async getModFiles() { return { data: [] } },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: {
+        async kill() {},
+        async getGameProcesses() { return [] },
+      },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+      },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+
+    // 1. instances_edit with clearOtherLoaders switches Fabric -> Forge atomically
+    await port.editInstance!({
+      instanceId: asInstanceId('/inst'),
+      forge: '51.0.0',
+      clearOtherLoaders: true,
+    })
+    expect(editedPatches.at(-1)?.runtime).toMatchObject({
+      minecraft: '1.21.1',
+      fabricLoader: '',
+      forge: '51.0.0',
+      optifine: '',
+      labyMod: '',
+    })
+
+    // 2. instances_edit with noLoader clears all loaders
+    await port.editInstance!({
+      instanceId: asInstanceId('/inst'),
+      noLoader: true,
+    })
+    expect(editedPatches.at(-1)?.runtime).toMatchObject({
+      fabricLoader: '',
+      forge: '',
+      quiltLoader: '',
+      neoForged: '',
+    })
+
+    // 3. instances_edit validates java path against getJavaState()
+    await expect(
+      port.editInstance!({
+        instanceId: asInstanceId('/inst'),
+        java: '/usr/bin/java-broken',
+      }),
+    ).rejects.toMatchObject({ code: 'validation' })
+
+    await port.editInstance!({
+      instanceId: asInstanceId('/inst'),
+      java: '/usr/bin/java21',
+    })
+    expect(editedPatches.at(-1)?.java).toBe('/usr/bin/java21')
+
+    // 4. version_metadata with instanceId fallback & type filter
+    const forgeMeta = await port.getVersionMetadata!({
+      kind: 'forge',
+      instanceId: asInstanceId('/inst'),
+    })
+    expect(forgeMeta.versions[0]?.id).toBe('1.21.1-51.0.0')
+
+    const betaMeta = await port.getVersionMetadata!({
+      kind: 'minecraft',
+      type: 'old_beta',
+    })
+    expect(betaMeta.versions.map((v) => v.id)).toEqual(['b1.7.3'])
+
+    // 5. modrinth_search returns presentation + supports categories, page, all
+    const mr = await port.searchModrinth({
+      query: 'sodium',
+      instanceId: asInstanceId('/inst'),
+      all: true,
+      categories: ['optimization'],
+      page: 2,
+      limit: 5,
+    })
+    expect(mr.page).toBe(2)
+    expect(mr.pageSize).toBe(5)
+    expect(mr.totalPages).toBe(5)
+    expect(mr.presentation).toMatchObject({
+      type: 'market-project-list',
+      source: 'modrinth',
+      query: 'sodium',
+      total: 25,
+      page: 2,
+      pageSize: 5,
+      totalPages: 5,
+      items: [
+        expect.objectContaining({
+          provider: 'modrinth',
+          projectType: 'mod',
+          id: 'AANobbMI',
+          title: 'Sodium',
+          icon: 'https://cdn.modrinth.com/sodium.png',
+          author: 'jellysquid3',
+          downloads: 5000000,
+          installRef: 'modrinth:AANobbMI@v1',
+        }),
+      ],
+    })
+    expect(modrinthQueries[0]).toMatchObject({ offset: 5, limit: 5 })
+    expect(String(modrinthQueries[0].facets)).toContain('categories:optimization')
+    expect(String(modrinthQueries[0].facets)).not.toContain('versions:1.21.1')
+
+    // 6. curseforge_search returns presentation + supports page, all
+    const cf = await port.searchCurseforge!({
+      query: 'jei',
+      instanceId: asInstanceId('/inst'),
+      all: true,
+      page: 2,
+      limit: 10,
+    })
+    expect(cf.presentation).toMatchObject({
+      type: 'market-project-list',
+      source: 'curseforge',
+      query: 'jei',
+      total: 30,
+      page: 2,
+      pageSize: 10,
+      totalPages: 3,
+      items: [
+        expect.objectContaining({
+          provider: 'curseforge',
+          projectType: 'mod',
+          id: '238222',
+          title: 'Just Enough Items',
+          icon: 'https://cf.example/jei.png',
+          author: 'mezz',
+          downloads: 9000000,
+        }),
+      ],
+    })
+    expect(curseforgeQueries[0]).toMatchObject({ index: 10, pageSize: 10 })
+    expect(curseforgeQueries[0].gameVersion).toBeUndefined()
+  })
 })

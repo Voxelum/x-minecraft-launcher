@@ -55,7 +55,7 @@ export function createAgentStagedInstallPresenter() {
       }
     }
     if (!guidanceShown) {
-      response.guidance = 'Staging only records pending instance changes; no files are installed yet. You may stage more resources, then run `instance manifest status` to review all pending changes and `instance manifest apply` to apply them. Applying asks for user confirmation.'
+      response.guidance = 'Staging only records pending instance changes; no files are installed yet. You may stage more resources, then use `read({ path: "v:manifest" })` to review all pending changes and `invoke_tool({ name: "install_apply" })` to apply them. Applying asks for user confirmation.'
       guidanceShown = true
     }
     return response

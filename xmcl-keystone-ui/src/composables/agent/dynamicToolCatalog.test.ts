@@ -18,22 +18,13 @@ function createMockOps(): AgentCommandOperations {
     queryModrinth: vi.fn(async (input) => ({ modrinthQuery: input })),
     mutateModrinth: vi.fn(async (input) => ({ modrinthMutation: input })),
     getModrinthCategories: vi.fn(async (input) => ({ categories: input })),
-    searchModrinth: vi.fn(async (input) => ({ hits: [input.query], type: input.type })),
-    getModrinthVersions: vi.fn(async (input) => ({ versionsFor: input.project })),
     queryCurseforge: vi.fn(async (input) => ({ curseforgeQuery: input })),
     getCurseforgeCategories: vi.fn(async (input) => ({ cfCategories: input })),
-    searchCurseforge: vi.fn(async (input) => ({ cfHits: [input.query] })),
-    getCurseforgeFiles: vi.fn(async (input) => ({ cfFilesFor: input.project })),
-    listLoaderMetadata: vi.fn(async (input) => ({ loader: input.loader })),
-    listMinecraftMetadata: vi.fn(async (input) => ({ mcType: input.type })),
     listLocalVersions: vi.fn(async (input) => ({ localVersions: input })),
     getLocalVersion: vi.fn(async (input) => ({ localVersion: input.id })),
     refreshLocalVersions: vi.fn(async (input) => ({ refreshed: input })),
     deleteLocalVersion: vi.fn(async (input) => ({ deleted: input.id })),
     openLocalVersion: vi.fn(async (input) => ({ opened: input.id })),
-    getInstanceRuntime: vi.fn(async () => ({ minecraft: '1.21.1' })),
-    setInstanceRuntime: vi.fn(async (input) => ({ runtimeSet: input })),
-    discardInstanceManifest: vi.fn(async () => ({ discarded: true })),
     getServerStatus: vi.fn(async () => ({ running: false })),
     installServer: vi.fn(async () => ({ serverInstalled: true })),
     deployServerMods: vi.fn(async (input) => ({ deployed: input })),
@@ -49,25 +40,19 @@ function createMockOps(): AgentCommandOperations {
     selectAccount: vi.fn(async (input) => ({ selectedAccount: input.ref })),
     diagnoseJava: vi.fn(async () => ({ javaOk: true })),
     listJava: vi.fn(async (input) => ({ javaRefresh: input.refresh })),
-    selectJava: vi.fn(async (input) => ({ selectedJava: input.path })),
     installJava: vi.fn(async () => ({ javaInstalled: true })),
     checkModDependencies: vi.fn(async () => ({ missing: [] })),
     installModDependencies: vi.fn(async () => ({ installedDeps: true })),
     scanUnusedMods: vi.fn(async () => ({ unused: [] })),
     checkModUpdates: vi.fn(async (input) => ({ updates: input })),
     stageModUpdates: vi.fn(async () => ({ stagedUpdates: true })),
-    importWorld: vi.fn(async (input) => ({ importedWorld: input })),
-    exportWorld: vi.fn(async (input) => ({ exportedWorld: input })),
-    cloneWorld: vi.fn(async (input) => ({ clonedWorld: input })),
     linkWorldAsServer: vi.fn(async (input) => ({ linkedWorld: input.world })),
     diagnoseInstance: vi.fn(async () => ({ problems: [] })),
     repairInstance: vi.fn(async () => ({ repaired: true })),
-    duplicateInstance: vi.fn(async (input) => ({ duplicated: input.source })),
     listVfs: vi.fn(async (path) => ({ path })),
     readVfs: vi.fn(async (input) => ({ read: input.path })),
     removeVfs: vi.fn(async (paths) => ({ removed: paths })),
     grepConfig: vi.fn(async (input) => ({ grep: input })),
-    moveResource: vi.fn(async (input) => ({ moved: input })),
     wait: vi.fn(async (input) => ({ waited: input })),
     navigateUi: vi.fn(async (input) => ({ navigated: input.path })),
   }
@@ -165,22 +150,11 @@ describe('dynamicToolCatalog', () => {
     await expect(catalog.invoke('vfs_rm', { paths: ['mods/sodium.jar'] })).resolves.toEqual({
       removed: ['mods/sodium.jar'],
     })
-    await expect(catalog.invoke('modrinth_search', { query: 'sodium', type: 'mod' })).resolves.toEqual({
-      hits: ['sodium'],
-      type: 'mod',
+    await expect(catalog.invoke('modrinth_tags', { tag: 'loaders' })).resolves.toEqual({
+      modrinthQuery: { kind: 'tags', tag: 'loaders' },
     })
     await expect(catalog.invoke('curseforge_project', { ids: [12345] })).resolves.toEqual({
       curseforgeQuery: { kind: 'projects', ids: [12345] },
-    })
-    await expect(
-      catalog.invoke('instance_runtime_set', { minecraft: '1.21.1', loader: 'fabric' }),
-    ).resolves.toEqual({
-      runtimeSet: {
-        minecraft: '1.21.1',
-        loader: 'fabric',
-        loaderVersion: undefined,
-        noLoader: false,
-      },
     })
     await expect(catalog.invoke('java_diagnose', {})).resolves.toEqual({
       javaOk: true,
@@ -192,9 +166,9 @@ describe('dynamicToolCatalog', () => {
       ref: 'modrinth:AANobbMI@ver1',
     })
     await expect(
-      catalog.invoke('world_export', { world: 'MyWorld', destination: '/tmp/w.zip', zip: true }),
+      catalog.invoke('world_link_server', { world: 'MyWorld' }),
     ).resolves.toEqual({
-      exportedWorld: { world: 'MyWorld', destination: '/tmp/w.zip', zip: true },
+      linkedWorld: 'MyWorld',
     })
     await expect(catalog.invoke('server_start', { nogui: false })).resolves.toEqual({
       started: { nogui: false },
@@ -383,9 +357,6 @@ describe('dynamicToolCatalog', () => {
       'vfs_grep',
       'vfs_rollback',
       'install_stage',
-      'install_discard',
-      'instances_edit',
-      'resource_toggle',
       'resourcepacks_list',
       'shaderpacks_list',
       'saves_list',
@@ -439,9 +410,9 @@ describe('dynamicToolCatalog', () => {
     expect(shaderPacks[0].name).toBe('shaderpack_install')
 
     // Multi-word marketplace query
-    const modrinthSearch = await catalog.list({ query: 'modrinth search' })
-    expect(modrinthSearch.length).toBeGreaterThan(0)
-    expect(modrinthSearch[0].name).toBe('modrinth_search')
+    const modrinthProject = await catalog.list({ query: 'modrinth project' })
+    expect(modrinthProject.length).toBeGreaterThan(0)
+    expect(modrinthProject[0].name).toBe('modrinth_project')
   })
 
   test('withModrinthSearchInstallRef attaches installRef when latest_version is present', () => {
@@ -488,18 +459,88 @@ describe('dynamicToolCatalog', () => {
     expect(prompt).not.toContain('vfs_shell')
   })
 
-  test('LAUNCHER_EXCLUDED_MAIN_TOOLS excludes medium-priority MCP parity duplicates', () => {
-    for (const name of [
+  test('Wave 1 consolidated tools are no longer local and main-process canonical tools are exposed with default instanceId', async () => {
+    const ops = createMockOps()
+    const staged = createMockStagedInstall()
+    const localTools = createLauncherDynamicTools(ops, staged)
+    const localNames = new Set(localTools.map((t) => t.name))
+
+    // All 15 removed local duplicates must not be registered locally
+    for (const removed of [
+      'modrinth_search',
+      'modrinth_versions',
+      'curseforge_search',
+      'curseforge_files',
+      'version_metadata_minecraft',
+      'version_metadata_loader',
+      'instance_duplicate',
+      'instance_runtime_show',
+      'instance_runtime_set',
+      'instance_manifest_discard',
+      'java_select',
+      'resource_move',
+      'world_import',
+      'world_export',
+      'world_clone',
+    ]) {
+      expect(localNames.has(removed)).toBe(false)
+    }
+
+    // Their canonical main-process replacements must NOT be excluded
+    const canonicalMainTools = [
+      'instances_edit',
       'instances_duplicate',
-      'versions_list',
-      'launches_list',
-      'launch_evidence_read',
+      'install_discard',
+      'resource_toggle',
       'version_metadata',
       'worlds_import',
       'worlds_export',
       'worlds_clone',
-    ]) {
-      expect(LAUNCHER_EXCLUDED_MAIN_TOOLS.has(name)).toBe(true)
+      'modrinth_search',
+      'modrinth_versions',
+      'curseforge_search',
+      'curseforge_files',
+    ]
+    for (const name of canonicalMainTools) {
+      expect(LAUNCHER_EXCLUDED_MAIN_TOOLS.has(name)).toBe(false)
+    }
+
+    // Read-only VFS / v:* duplicates remain excluded
+    for (const excluded of ['versions_list', 'launches_list', 'launch_evidence_read']) {
+      expect(LAUNCHER_EXCLUDED_MAIN_TOOLS.has(excluded)).toBe(true)
+    }
+
+    // Main-process canonical tools receive auto-injected defaultInstanceId when schema accepts instanceId
+    const mainBridge = {
+      listDynamicTools: vi.fn(async ({ includeSchema } = {}) =>
+        canonicalMainTools.map((name) => ({
+          name,
+          description: `Main ${name}`,
+          ...(includeSchema
+            ? {
+                inputSchema: {
+                  type: 'object',
+                  properties: { instanceId: { type: 'string' } },
+                },
+              }
+            : {}),
+        })),
+      ),
+      invokeDynamicTool: vi.fn(async (name, args) => ({ fromMain: true, name, args })),
+    }
+    const catalog = createUnifiedDynamicToolCatalog(localTools, mainBridge, {
+      excludeMainTools: LAUNCHER_EXCLUDED_MAIN_TOOLS,
+      defaultInstanceId: '/instances/selected',
+    })
+
+    const listedNames = (await catalog.list()).map((t) => t.name)
+    for (const name of canonicalMainTools) {
+      expect(listedNames).toContain(name)
+      await expect(catalog.invoke(name, {})).resolves.toEqual({
+        fromMain: true,
+        name,
+        args: { instanceId: '/instances/selected' },
+      })
     }
   })
 })

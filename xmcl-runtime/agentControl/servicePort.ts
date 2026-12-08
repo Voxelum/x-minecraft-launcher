@@ -12,7 +12,11 @@ import {
   getModProvides,
   getModsCompatiblity,
 } from '@xmcl/instance'
-import { asInstanceId } from '@xmcl/runtime-api'
+import {
+  asInstanceId,
+  type AgentMarketProjectListPresentation,
+  type AgentMarketProjectType,
+} from '@xmcl/runtime-api'
 import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
 import { resolveLoaderSentinels, type LoaderCatalog } from './loaderResolve'
@@ -60,12 +64,18 @@ export interface XmclControlServices {
   }
   catalog?: {
     searchProjects(
-      options: { query?: string; limit?: number; facets?: string },
+      options: {
+        query?: string
+        limit?: number
+        offset?: number
+        index?: string
+        facets?: string
+      },
       signal?: AbortSignal,
     ): Promise<SearchResult>
     getProjectVersions(
       projectId: string,
-      query?: { loaders?: string[]; gameVersions?: string[] },
+      query?: { loaders?: string[]; gameVersions?: string[]; featured?: boolean },
       signal?: AbortSignal,
     ): Promise<ProjectVersion[]>
     getProject?(projectId: string, signal?: AbortSignal): Promise<{ project_type?: string }>
@@ -75,8 +85,13 @@ export interface XmclControlServices {
       options: {
         searchFilter?: string
         classId?: number
+        categoryId?: number
+        slug?: string
         gameVersion?: string
         modLoaderType?: number
+        sortField?: number
+        sortOrder?: 'asc' | 'desc'
+        index?: number
         pageSize?: number
       },
       signal?: AbortSignal,
@@ -88,6 +103,8 @@ export interface XmclControlServices {
         summary: string
         classId?: number | null
         downloadCount: number
+        logo?: { thumbnailUrl?: string; url?: string } | null
+        authors?: Array<{ name: string }>
         latestFiles?: Array<{
           id: number
           modId: number
@@ -105,6 +122,7 @@ export interface XmclControlServices {
         modId: number
         gameVersion?: string
         modLoaderType?: number
+        index?: number
         pageSize?: number
       },
       signal?: AbortSignal,
@@ -281,20 +299,20 @@ export interface XmclControlServices {
     }): Promise<void>
   }
   versionMetadata?: {
-    getMinecraftVersions(): Promise<{
+    getMinecraftVersions(force?: boolean): Promise<{
       latest: { release: string; snapshot: string }
       versions: Array<{ id: string; type: string; releaseTime: string }>
     }>
-    getFabricVersions(): Promise<{
+    getFabricVersions(force?: boolean): Promise<{
       loaderVersions: Array<{ version: string; stable?: boolean }>
     }>
-    getForgeVersions(minecraft: string): Promise<
+    getForgeVersions(minecraft: string, force?: boolean): Promise<
       Array<{ version: string; type?: string; date?: string }>
     >
-    getQuiltVersions(): Promise<{
+    getQuiltVersions(force?: boolean): Promise<{
       loaderVersions: Array<{ version: string; stable?: boolean }>
     }>
-    getNeoForgedVersions(minecraft: string): Promise<string[]>
+    getNeoForgedVersions(minecraft: string, force?: boolean): Promise<string[]>
   }
   localVersions?: {
     getLocalVersions(): Promise<{
@@ -394,12 +412,14 @@ function instanceContext(fields: Omit<InstanceSummary, 'id' | 'name'>) {
 }
 
 function versionChoice(version: ProjectVersion): ModrinthVersionChoice {
+  const ref = `modrinth:${version.project_id}@${version.id}`
   return {
     versionId: version.id,
     versionNumber: version.version_number,
     gameVersions: version.game_versions,
     loaders: version.loaders,
-    ref: `modrinth:${version.project_id}@${version.id}`,
+    ref,
+    installRef: ref,
   }
 }
 
@@ -449,6 +469,21 @@ function curseforgeLoaderType(loaders: string[]): number | undefined {
   return undefined
 }
 
+function curseforgeClassToProjectType(classId?: number | null): AgentMarketProjectType {
+  switch (classId) {
+    case 12:
+      return 'resourcepack'
+    case 4471:
+      return 'modpack'
+    case 6552:
+      return 'shader'
+    case 6945:
+      return 'datapack'
+    default:
+      return 'mod'
+  }
+}
+
 function curseforgeFileSummary(file: {
   id: number
   modId: number
@@ -458,6 +493,7 @@ function curseforgeFileSummary(file: {
   releaseType: number
   fileDate: string
 }): CurseforgeFileSummary {
+  const ref = `curseforge:${file.modId}/${file.id}`
   return {
     fileId: file.id,
     projectId: file.modId,
@@ -466,7 +502,8 @@ function curseforgeFileSummary(file: {
     gameVersions: file.gameVersions,
     releaseType: file.releaseType,
     fileDate: file.fileDate,
-    ref: `curseforge:${file.modId}/${file.id}`,
+    ref,
+    installRef: ref,
   }
 }
 
@@ -625,13 +662,51 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         nextRuntime.minecraft = input.minecraft
         runtimeChanged = true
       }
-      for (const field of ['fabricLoader', 'forge', 'quiltLoader', 'neoForged'] as const) {
-        if (input[field] !== undefined) {
-          const nextValue = input[field] === '' ? '' : (resolvedInput.input[field] ?? input[field] ?? '')
-          if (nextValue !== nextRuntime[field]) {
-            nextRuntime[field] = nextValue
+      const loaderFields = ['fabricLoader', 'forge', 'quiltLoader', 'neoForged'] as const
+      if (input.noLoader === true) {
+        for (const field of loaderFields) {
+          if (nextRuntime[field] !== '') {
+            nextRuntime[field] = ''
             runtimeChanged = true
           }
+        }
+        nextRuntime.optifine = ''
+        nextRuntime.labyMod = ''
+        runtimeChanged = true
+      } else {
+        if (input.clearOtherLoaders === true) {
+          for (const field of loaderFields) {
+            if (input[field] === undefined && nextRuntime[field] !== '') {
+              nextRuntime[field] = ''
+              runtimeChanged = true
+            }
+          }
+          nextRuntime.optifine = ''
+          nextRuntime.labyMod = ''
+          runtimeChanged = true
+        }
+        for (const field of loaderFields) {
+          if (input[field] !== undefined) {
+            const nextValue = input[field] === '' ? '' : (resolvedInput.input[field] ?? input[field] ?? '')
+            if (nextValue !== nextRuntime[field]) {
+              nextRuntime[field] = nextValue
+              runtimeChanged = true
+            }
+          }
+        }
+      }
+      if (input.java !== undefined && input.java !== '' && services.java) {
+        const javaState = await services.java.getJavaState()
+        const validJavas = (javaState.all ?? []).filter((j) => j.valid !== false)
+        const matched = validJavas.find((j) => j.path === input.java)
+        if (!matched) {
+          const available = validJavas.map((j) => j.path).join(', ')
+          throw Object.assign(
+            new Error(
+              `Java executable not found or invalid: "${input.java}".${available ? ` Available valid Java paths: ${available}` : ' No valid Java installations found.'}`,
+            ),
+            { code: 'validation', retryable: true },
+          )
         }
       }
       const patch: Parameters<NonNullable<XmclControlServices['instances']['editInstance']>>[0] = {
@@ -690,7 +765,10 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
     },
     async searchModrinth(input) {
       if (!services.catalog) catalogFailure(new Error('Modrinth catalog is not configured in this process'))
-      const context = await marketContext(services, input.instanceId)
+      const rawContext = input.all ? { minecraft: '', loaders: [] as string[] } : await marketContext(services, input.instanceId)
+      const effectiveMinecraft = input.gameVersion ?? rawContext.minecraft
+      const effectiveLoaders = input.loader ? [input.loader] : rawContext.loaders
+      const context = { minecraft: effectiveMinecraft, loaders: effectiveLoaders }
       const projectType = input.projectType ?? 'mod'
       const filterByLoader = usesModLoaderFilter(projectType)
       const queryLoaders = filterByLoader ? expandQueryLoaders(context) : []
@@ -699,12 +777,30 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       if (queryLoaders.length > 0) {
         facets.push(queryLoaders.map((loader) => `categories:${loader}`))
       }
+      if (input.categories?.length) {
+        for (const category of input.categories) {
+          facets.push([`categories:${category}`])
+        }
+      }
+      if (input.license) {
+        facets.push([`license:${input.license}`])
+      }
+      if (input.environment === 'client') {
+        facets.push(['client_side:required', 'client_side:optional'])
+      } else if (input.environment === 'server') {
+        facets.push(['server_side:required', 'server_side:optional'])
+      }
+      const limit = input.limit ?? 5
+      const page = input.page ?? 1
+      const offset = (page - 1) * limit
       let result: SearchResult
       try {
         result = await services.catalog.searchProjects(
           {
             query: input.query,
-            limit: input.limit ?? 5,
+            limit,
+            ...(offset > 0 ? { offset } : {}),
+            ...(input.index ? { index: input.index } : {}),
             facets: JSON.stringify(facets),
           },
           input.signal,
@@ -712,23 +808,28 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       } catch (error) {
         catalogFailure(error)
       }
+      const resolveBest = limit <= 10
       const hits = []
+      const presentationItems: AgentMarketProjectListPresentation['items'] = []
       for (const hit of result.hits) {
         let best: ModrinthVersionChoice | null = null
-        try {
-          const versions = await services.catalog.getProjectVersions(
-            hit.project_id,
-            {
-              loaders: queryLoaders.length > 0 ? queryLoaders : undefined,
-              gameVersions: context.minecraft ? [context.minecraft] : undefined,
-            },
-            input.signal,
-          )
-          const first = versions[0]
-          if (first) best = versionChoice(first)
-        } catch (error) {
-          catalogFailure(error)
+        if (resolveBest) {
+          try {
+            const versions = await services.catalog.getProjectVersions(
+              hit.project_id,
+              {
+                loaders: queryLoaders.length > 0 ? queryLoaders : undefined,
+                gameVersions: context.minecraft ? [context.minecraft] : undefined,
+              },
+              input.signal,
+            )
+            const first = versions[0]
+            if (first) best = versionChoice(first)
+          } catch (error) {
+            catalogFailure(error)
+          }
         }
+        const installRef = best?.ref ?? (hit.latest_version ? `modrinth:${hit.project_id}@${hit.latest_version}` : undefined)
         hits.push({
           projectId: hit.project_id,
           slug: hit.slug,
@@ -736,15 +837,60 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           description: hit.description.slice(0, 240),
           projectType: hit.project_type,
           best,
+          ...(installRef ? { installRef } : {}),
+        })
+        const normalizedType: AgentMarketProjectType =
+          hit.project_type === 'resourcepack' ||
+          hit.project_type === 'shader' ||
+          hit.project_type === 'modpack' ||
+          hit.project_type === 'datapack'
+            ? hit.project_type
+            : 'mod'
+        presentationItems.push({
+          provider: 'modrinth',
+          projectType: normalizedType,
+          id: hit.project_id,
+          title: hit.title,
+          description: hit.description.slice(0, 240),
+          ...(hit.icon_url ? { icon: hit.icon_url } : {}),
+          ...(hit.author ? { author: hit.author } : {}),
+          ...(typeof hit.downloads === 'number' ? { downloads: hit.downloads } : {}),
+          ...(installRef ? { installRef } : {}),
         })
       }
-      return { query: input.query, context, total: result.total_hits, hits }
+      const total = result.total_hits
+      const totalPages = Math.max(1, Math.ceil(total / limit))
+      const presentation: AgentMarketProjectListPresentation = {
+        type: 'market-project-list',
+        source: 'modrinth',
+        query: input.query,
+        total,
+        page,
+        pageSize: limit,
+        totalPages,
+        items: presentationItems,
+      }
+      return {
+        query: input.query,
+        context,
+        total,
+        page,
+        pageSize: limit,
+        totalPages,
+        hits,
+        presentation,
+      }
     },
     async listModrinthVersions(input) {
       if (!services.catalog) catalogFailure(new Error('Modrinth catalog is not configured in this process'))
-      const context = await marketContext(services, input.instanceId)
+      const rawContext = input.all ? { minecraft: '', loaders: [] as string[] } : await marketContext(services, input.instanceId)
+      const effectiveMinecraft = input.gameVersion ?? rawContext.minecraft
+      const effectiveLoaders = input.loader ? [input.loader] : rawContext.loaders
+      const context = { minecraft: effectiveMinecraft, loaders: effectiveLoaders }
       let loaders: string[] | undefined
-      if (input.instanceId && context.loaders.length > 0) {
+      if (input.loader) {
+        loaders = expandQueryLoaders(context)
+      } else if (!input.all && input.instanceId && context.loaders.length > 0) {
         const project = await services.catalog.getProject?.(input.project, input.signal).catch(() => undefined)
         if (usesModLoaderFilter(project?.project_type)) {
           loaders = expandQueryLoaders(context)
@@ -756,17 +902,26 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           input.project,
           {
             loaders,
-            gameVersions: input.instanceId && context.minecraft ? [context.minecraft] : undefined,
+            gameVersions: context.minecraft && (input.gameVersion || (!input.all && input.instanceId))
+              ? [context.minecraft]
+              : undefined,
+            ...(input.featured !== undefined ? { featured: input.featured } : {}),
           },
           input.signal,
         )
       } catch (error) {
         catalogFailure(error)
       }
+      const limit = input.limit ?? 5
+      const page = input.page ?? 1
+      const offset = (page - 1) * limit
       return {
         project: input.project,
         context,
-        versions: versions.slice(0, input.limit ?? 5).map(versionChoice),
+        total: versions.length,
+        page,
+        pageSize: limit,
+        versions: versions.slice(offset, offset + limit).map(versionChoice),
       }
     },
     ...(services.curseforge
@@ -782,29 +937,69 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               )
             }
             const classId = input.classId ?? 6
-            const context = await marketContext(services, input.instanceId)
+            const rawContext = input.all ? { minecraft: '', loaders: [] as string[] } : await marketContext(services, input.instanceId)
+            const effectiveMinecraft = input.gameVersion ?? rawContext.minecraft
+            const effectiveLoaders = input.loader ? [input.loader] : rawContext.loaders
+            const context = { minecraft: effectiveMinecraft, loaders: effectiveLoaders }
             const filterByLoader = classId === 6
             const modLoaderType = filterByLoader ? curseforgeLoaderType(context.loaders) : undefined
+            const pageSize = input.limit ?? 10
+            const page = input.page ?? 1
+            const index = (page - 1) * pageSize
             let response
             try {
               response = await services.curseforge!.searchMods(
                 {
                   searchFilter: input.query,
                   classId,
+                  ...(input.category !== undefined ? { categoryId: input.category } : {}),
+                  ...(input.slug ? { slug: input.slug } : {}),
                   gameVersion: context.minecraft || undefined,
                   modLoaderType,
-                  pageSize: input.limit ?? 10,
+                  ...(input.sort !== undefined ? { sortField: input.sort } : {}),
+                  ...(input.order ? { sortOrder: input.order } : {}),
+                  ...(index > 0 ? { index } : {}),
+                  pageSize,
                 },
                 input.signal,
               )
             } catch (error) {
               curseforgeFailure(error)
             }
+            const total = response.pagination?.totalCount ?? response.data.length
+            const totalPages = Math.max(1, Math.ceil(total / pageSize))
+            const presentation: AgentMarketProjectListPresentation = {
+              type: 'market-project-list',
+              source: 'curseforge',
+              query: input.query,
+              total,
+              page,
+              pageSize,
+              totalPages,
+              items: response.data.map((mod) => {
+                const firstFile = mod.latestFiles?.[0]
+                const installRef = firstFile ? `curseforge:${mod.id}/${firstFile.id}` : undefined
+                return {
+                  provider: 'curseforge' as const,
+                  projectType: curseforgeClassToProjectType(mod.classId ?? classId),
+                  id: String(mod.id),
+                  title: mod.name,
+                  description: (mod.summary ?? '').slice(0, 240),
+                  ...(mod.logo?.thumbnailUrl || mod.logo?.url ? { icon: mod.logo?.thumbnailUrl || mod.logo?.url } : {}),
+                  ...(mod.authors?.length ? { author: mod.authors.map((a) => a.name).join(', ') } : {}),
+                  ...(typeof mod.downloadCount === 'number' ? { downloads: mod.downloadCount } : {}),
+                  ...(installRef ? { installRef } : {}),
+                }
+              }),
+            }
             return {
               query: input.query,
               classId,
               context,
-              total: response.pagination?.totalCount ?? response.data.length,
+              total,
+              page,
+              pageSize,
+              totalPages,
               hits: response.data.map((mod) => ({
                 projectId: mod.id,
                 slug: mod.slug,
@@ -814,6 +1009,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
                 downloadCount: mod.downloadCount,
                 latestFiles: (mod.latestFiles ?? []).slice(0, 3).map(curseforgeFileSummary),
               })),
+              presentation,
             }
           },
           async listCurseforgeFiles(input) {
@@ -826,16 +1022,26 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
                 { code: 'unavailable', retryable: false },
               )
             }
-            const context = await marketContext(services, input.instanceId)
-            const modLoaderType = input.instanceId ? curseforgeLoaderType(context.loaders) : undefined
+            const rawContext = input.all ? { minecraft: '', loaders: [] as string[] } : await marketContext(services, input.instanceId)
+            const effectiveMinecraft = input.gameVersion ?? rawContext.minecraft
+            const effectiveLoaders = input.loader ? [input.loader] : rawContext.loaders
+            const context = { minecraft: effectiveMinecraft, loaders: effectiveLoaders }
+            const modLoaderType = (input.loader || (!input.all && input.instanceId))
+              ? curseforgeLoaderType(context.loaders)
+              : undefined
             const pageSize = input.limit ?? 10
+            const page = input.page ?? 1
+            const index = (page - 1) * pageSize
             let response
             try {
               response = await services.curseforge!.getModFiles(
                 {
                   modId: input.projectId,
-                  gameVersion: input.instanceId && context.minecraft ? context.minecraft : undefined,
+                  gameVersion: context.minecraft && (input.gameVersion || (!input.all && input.instanceId))
+                    ? context.minecraft
+                    : undefined,
                   modLoaderType,
+                  ...(index > 0 ? { index } : {}),
                   pageSize,
                 },
                 input.signal,
@@ -850,6 +1056,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
                     modId: input.projectId,
                     gameVersion: context.minecraft,
                     modLoaderType: CURSEFORGE_LOADER_TYPE.forge,
+                    ...(index > 0 ? { index } : {}),
                     pageSize,
                   },
                   input.signal,
@@ -861,6 +1068,8 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
             return {
               projectId: input.projectId,
               context,
+              page,
+              pageSize,
               files: response.data.slice(0, pageSize).map(curseforgeFileSummary),
             }
           },
@@ -1520,20 +1729,33 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       ? {
           async getVersionMetadata(input: {
             kind: 'minecraft' | 'fabric' | 'forge' | 'quilt' | 'neoforge'
+            instanceId?: ReturnType<typeof asInstanceId>
             minecraft?: string
+            type?: 'release' | 'snapshot' | 'old_beta' | 'old_alpha'
             includeSnapshots?: boolean
+            refresh?: boolean
             limit?: number
           }) {
-            const limit = Math.min(Math.max(input.limit ?? 20, 1), 50)
+            const limit = Math.min(Math.max(input.limit ?? 20, 1), 200)
             const vm = services.versionMetadata!
+            const force = input.refresh === true ? true : undefined
+            let minecraft = input.minecraft
+            if (!minecraft && input.instanceId) {
+              const ctx = await marketContext(services, input.instanceId)
+              if (ctx.minecraft) minecraft = ctx.minecraft
+            }
             if (input.kind === 'minecraft') {
-              const data = await vm.getMinecraftVersions()
-              const filtered = input.includeSnapshots
-                ? data.versions
-                : data.versions.filter((v) => v.type === 'release')
+              const data = await vm.getMinecraftVersions(force)
+              const filtered = input.type
+                ? data.versions.filter((v) => v.type === input.type)
+                : input.includeSnapshots
+                  ? data.versions
+                  : data.versions.filter((v) => v.type === 'release')
               return {
                 kind: 'minecraft' as const,
-                latest: input.includeSnapshots ? data.latest.snapshot : data.latest.release,
+                latest: input.type === 'snapshot' || (!input.type && input.includeSnapshots)
+                  ? data.latest.snapshot
+                  : data.latest.release,
                 versions: filtered.slice(0, limit).map((v) => ({
                   id: v.id,
                   type: v.type,
@@ -1542,7 +1764,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               }
             }
             if (input.kind === 'fabric') {
-              const data = await vm.getFabricVersions()
+              const data = await vm.getFabricVersions(force)
               const versions = data.loaderVersions.slice(0, limit).map((v) => ({
                 id: v.version,
                 stable: v.stable,
@@ -1554,7 +1776,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               }
             }
             if (input.kind === 'quilt') {
-              const data = await vm.getQuiltVersions()
+              const data = await vm.getQuiltVersions(force)
               const versions = data.loaderVersions.slice(0, limit).map((v) => ({
                 id: v.version,
                 stable: v.stable,
@@ -1566,13 +1788,13 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               }
             }
             if (input.kind === 'forge') {
-              if (!input.minecraft) {
+              if (!minecraft) {
                 throw Object.assign(new Error('minecraft version is required when kind is "forge".'), {
                   code: 'validation',
                   retryable: true,
                 })
               }
-              const list = await vm.getForgeVersions(input.minecraft)
+              const list = await vm.getForgeVersions(minecraft, force)
               const latest =
                 list.find((v) => v.type === 'recommended')?.version ??
                 list.find((v) => v.type === 'latest')?.version ??
@@ -1588,13 +1810,13 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               }
             }
             // neoforge
-            if (!input.minecraft) {
+            if (!minecraft) {
               throw Object.assign(new Error('minecraft version is required when kind is "neoforge".'), {
                 code: 'validation',
                 retryable: true,
               })
             }
-            const list = await vm.getNeoForgedVersions(input.minecraft)
+            const list = await vm.getNeoForgedVersions(minecraft, force)
             // NeoForge catalog is oldest-first, so newest is at the end
             const reversed = [...list].reverse()
             return {
@@ -1723,19 +1945,21 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           async cloneWorld(input: {
             instanceId: ReturnType<typeof asInstanceId>
             world: string
-            name: string
+            name?: string
             destinationInstanceId?: ReturnType<typeof asInstanceId>
           }) {
             const destinationInstanceId = input.destinationInstanceId ?? input.instanceId
+            const resolvedName =
+              input.name ?? (destinationInstanceId === input.instanceId ? `${input.world} (copy)` : undefined)
             await services.saves!.cloneSave!({
               srcInstancePath: input.instanceId,
               destInstancePath: destinationInstanceId,
               saveName: input.world,
-              newSaveName: input.name,
+              newSaveName: resolvedName,
             })
             return {
               world: input.world,
-              name: input.name,
+              ...(resolvedName ? { name: resolvedName } : {}),
               destinationInstanceId,
             }
           },

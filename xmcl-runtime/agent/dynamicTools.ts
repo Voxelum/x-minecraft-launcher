@@ -16,7 +16,6 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'vfs_write',
   'vfs_rollback',
   'vfs_delete',
-  'install_stage',
   'install_discard',
   'install_apply',
   'import_modpack',
@@ -34,8 +33,246 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
 const HIGH_RISK_TOOLS = new Set<string>([
   'instances_delete',
   'vfs_delete',
+  'install_discard',
   'process_stop',
 ])
+
+function nonEmptyString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined
+}
+
+function pushDetail(details: string[], label: string, value: unknown) {
+  if (value === undefined || value === null || value === '') return
+  if (typeof value === 'boolean') {
+    details.push(`${label}: ${value ? 'yes' : 'no'}`)
+  } else {
+    details.push(`${label}: ${String(value)}`)
+  }
+}
+
+export function describeDynamicToolConfirmation(
+  name: string,
+  args: Record<string, unknown>,
+  description: string,
+): AgentUiConfirmPayload {
+  const risk = HIGH_RISK_TOOLS.has(name) ? 'high' : 'medium'
+  const details: string[] = []
+
+  switch (name) {
+    case 'instances_create': {
+      pushDetail(details, 'Name', args.name)
+      pushDetail(details, 'Minecraft', args.minecraft)
+      pushDetail(details, 'Fabric', args.fabricLoader)
+      pushDetail(details, 'Forge', args.forge)
+      pushDetail(details, 'Quilt', args.quiltLoader)
+      pushDetail(details, 'NeoForge', args.neoForged)
+      return {
+        title: 'Create instance',
+        description,
+        details,
+        confirmLabel: 'Create',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'instances_edit': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Name', args.name)
+      pushDetail(details, 'Minecraft', args.minecraft)
+      if (args.noLoader === true) details.push('Loaders: clear all (vanilla)')
+      if (args.clearOtherLoaders === true) details.push('Other loaders: clear')
+      if (args.fabricLoader !== undefined) details.push(`Fabric: ${args.fabricLoader === '' ? '(clear)' : String(args.fabricLoader)}`)
+      if (args.forge !== undefined) details.push(`Forge: ${args.forge === '' ? '(clear)' : String(args.forge)}`)
+      if (args.quiltLoader !== undefined) details.push(`Quilt: ${args.quiltLoader === '' ? '(clear)' : String(args.quiltLoader)}`)
+      if (args.neoForged !== undefined) details.push(`NeoForge: ${args.neoForged === '' ? '(clear)' : String(args.neoForged)}`)
+      if (args.java !== undefined) details.push(`Java: ${args.java === '' ? '(auto)' : String(args.java)}`)
+      pushDetail(details, 'Min memory (MiB)', args.minMemory)
+      pushDetail(details, 'Max memory (MiB)', args.maxMemory)
+      return {
+        title: 'Edit instance',
+        description,
+        details,
+        confirmLabel: 'Save',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'instances_duplicate': {
+      pushDetail(details, 'Instance', args.instanceId)
+      return {
+        title: 'Duplicate instance',
+        description,
+        details,
+        confirmLabel: 'Duplicate',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'instances_delete': {
+      pushDetail(details, 'Instance', args.instanceId)
+      const deleteFiles = args.deleteFiles !== false
+      details.push(deleteFiles ? 'Delete files on disk' : 'Keep files on disk')
+      return {
+        title: 'Delete instance',
+        description,
+        details,
+        confirmLabel: 'Delete',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'install_discard': {
+      pushDetail(details, 'Instance', args.instanceId)
+      return {
+        title: 'Discard instance manifest',
+        description,
+        details,
+        confirmLabel: 'Discard',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'install_apply': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Side', args.side)
+      return {
+        title: 'Apply staged changes',
+        description,
+        details,
+        confirmLabel: 'Apply',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'import_modpack': {
+      pushDetail(details, 'Path', args.path)
+      return {
+        title: 'Import modpack',
+        description,
+        details,
+        confirmLabel: 'Import',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'runtime_install': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Side', args.side)
+      return {
+        title: 'Install Minecraft runtime',
+        description,
+        details,
+        confirmLabel: 'Install',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'launch': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Side', args.side)
+      pushDetail(details, 'Account', args.user)
+      return {
+        title: 'Launch Minecraft',
+        description,
+        details,
+        confirmLabel: 'Launch',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'process_stop': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'PID', args.pid)
+      if (args.force === true) details.push('Force kill: yes')
+      return {
+        title: 'Stop game process',
+        description,
+        details,
+        confirmLabel: 'Stop',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'resource_toggle': {
+      const kind = nonEmptyString(args.kind) ?? 'resource'
+      const action = nonEmptyString(args.action) ?? 'update'
+      const resourceName = nonEmptyString(args.name) ?? ''
+      const titlePrefix = action === 'enable'
+        ? 'Enable'
+        : action === 'disable'
+          ? 'Disable'
+          : action === 'remove'
+            ? 'Stage removal of'
+            : 'Update'
+      if (resourceName) details.push(`${kind}: ${resourceName}`)
+      pushDetail(details, 'Instance', args.instanceId)
+      return {
+        title: `${titlePrefix} ${kind}`,
+        description,
+        details,
+        confirmLabel: action === 'enable' ? 'Enable' : action === 'disable' ? 'Disable' : action === 'remove' ? 'Stage removal' : 'Confirm',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'worlds_import': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Path', args.path)
+      pushDetail(details, 'Name', args.name)
+      return {
+        title: 'Import world',
+        description,
+        details,
+        confirmLabel: 'Import',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'worlds_export': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'World', args.world)
+      pushDetail(details, 'Destination', args.destination)
+      return {
+        title: 'Export world',
+        description,
+        details,
+        confirmLabel: 'Export',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'worlds_clone': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'World', args.world)
+      pushDetail(details, 'New name', args.name)
+      pushDetail(details, 'Destination instance', args.destinationInstanceId)
+      return {
+        title: 'Clone world',
+        description,
+        details,
+        confirmLabel: 'Clone',
+        risk,
+        actionId: name,
+      }
+    }
+    default: {
+      for (const [key, value] of Object.entries(args)) {
+        if (value === undefined || value === null || value === '') continue
+        if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+          details.push(`${key}: ${String(value).slice(0, 120)}`)
+        }
+        if (details.length >= 6) break
+      }
+      return {
+        title: `Run ${name}`,
+        description,
+        ...(details.length > 0 ? { details } : {}),
+        risk,
+        actionId: name,
+      }
+    }
+  }
+}
 
 export function isMutatingDynamicTool(name: string): boolean {
   return MUTATING_DYNAMIC_TOOLS.has(name)
@@ -97,13 +334,9 @@ export async function invokeTool(
   }
 
   if (isMutatingDynamicTool(name) && !options.skipConfirm && options.confirm) {
-    const risk = HIGH_RISK_TOOLS.has(name) ? 'high' : 'medium'
-    const decision = await options.confirm({
-      title: `Run ${name}`,
-      description: command.description,
-      risk,
-      actionId: name,
-    })
+    const decision = await options.confirm(
+      describeDynamicToolConfirmation(name, args ?? {}, command.description),
+    )
     if (decision === 'decline') {
       return {
         ok: false,

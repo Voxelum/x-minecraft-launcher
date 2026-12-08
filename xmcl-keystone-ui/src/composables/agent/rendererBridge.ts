@@ -32,6 +32,8 @@ async function defaultConfirm(payload: AgentUiConfirmPayload, signal?: AbortSign
     action: 'confirm',
     title: payload.title,
     message: payload.description || payload.title,
+    details: payload.details,
+    confirmLabel: payload.confirmLabel,
     destructive: payload.risk === 'high',
     allowAll: payload.risk !== 'high',
   }, signal)

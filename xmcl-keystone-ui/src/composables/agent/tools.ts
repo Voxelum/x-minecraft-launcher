@@ -905,7 +905,7 @@ export function useAgentToolFactory() {
         }
         if (disallowed.length) {
           throw new Error(
-            `Non-editable instance.json field(s): ${disallowed.join(', ')}. Use invoke_tool("instance_runtime_set") for Minecraft/loader runtime changes.`,
+            `Non-editable instance.json field(s): ${disallowed.join(', ')}. Use invoke_tool({ name: "instances_edit" }) for Minecraft/loader runtime changes.`,
           )
         }
         const { payload, edited } = buildAgentInstanceEdit(instancePath, patch)
@@ -1359,122 +1359,6 @@ export function useAgentToolFactory() {
             })),
         }
       },
-      async searchModrinth(input, signal) {
-        const instance = currentInstance(context)
-        const facets: string[][] = [[`project_type:${input.type}`]]
-        const resolvedFilters = resolveAgentMarketFilters(instance.runtime, input)
-        const gameVersion = resolvedFilters.gameVersion
-        const loader =
-          input.loader ??
-          (input.type === 'mod' || input.type === 'modpack' ? resolvedFilters.loader : undefined)
-        if (gameVersion) facets.push([`versions:${gameVersion}`])
-        if (loader) facets.push([`categories:${loader}`])
-        if (input.categories.length)
-          facets.push(input.categories.map((category) => `categories:${category}`))
-        if (input.license) facets.push([`license:${input.license}`])
-        if (input.environment === 'client') {
-          facets.push(
-            ['client_side:optional', 'client_side:required'],
-            ['server_side:optional', 'server_side:unsupported'],
-          )
-        } else if (input.environment === 'server') {
-          facets.push(
-            ['client_side:optional', 'client_side:unsupported'],
-            ['server_side:optional', 'server_side:required'],
-          )
-        }
-        const result = await clientModrinthV2.searchProjects(
-          {
-            query: input.query,
-            facets: JSON.stringify(facets),
-            index: input.index,
-            limit: input.limit,
-            offset: (input.page - 1) * input.limit,
-          },
-          signal,
-        )
-        const totalPages = Math.ceil(result.total_hits / input.limit)
-        const projects = result.hits.map(withModrinthSearchInstallRef)
-        return {
-          filters: input.all ? { all: true } : { gameVersion, loader },
-          total: result.total_hits,
-          page: input.page,
-          pageSize: input.limit,
-          totalPages,
-          hasNextPage: input.page < totalPages,
-          projects,
-          presentation: {
-            type: 'market-project-list',
-            source: 'modrinth',
-            query: input.query,
-            total: result.total_hits,
-            page: input.page,
-            pageSize: input.limit,
-            totalPages,
-            items: projects.map((project) => ({
-              provider: 'modrinth',
-              projectType: project.project_type,
-              id: project.project_id,
-              title: project.title,
-              description: project.description,
-              icon: project.icon_url,
-              author: project.author,
-              downloads: project.downloads,
-              installRef: project.installRef,
-            })),
-          },
-        }
-      },
-      async getModrinthVersions(input, signal) {
-        const instance = currentInstance(context)
-        const resolvedFilters = resolveAgentMarketFilters(instance.runtime, input)
-        const gameVersion = resolvedFilters.gameVersion
-        let loader = resolvedFilters.loader
-        if (!input.loader && !input.all) {
-          const project = await clientModrinthV2.getProject(input.project, signal).catch(() => undefined)
-          if (
-            project?.project_type === 'shader' ||
-            project?.project_type === 'resourcepack' ||
-            project?.project_type === 'datapack'
-          ) {
-            loader = undefined
-          }
-        }
-        const loaders =
-          loader === 'neoforge' && gameVersion === '1.20.1' && !input.loader
-            ? ['neoforge', 'forge']
-            : loader
-              ? [loader]
-              : undefined
-        const versions = await clientModrinthV2.getProjectVersions(
-          input.project,
-          {
-            gameVersions: gameVersion ? [gameVersion] : undefined,
-            loaders,
-            featured: input.featured,
-          },
-          signal,
-        )
-        const offset = (input.page - 1) * input.limit
-        const totalPages = Math.ceil(versions.length / input.limit)
-        return {
-          project: input.project,
-          filters: input.all ? { all: true } : { gameVersion, loader, ...(loaders && loaders.length > 1 ? { loaders } : {}) },
-          total: versions.length,
-          page: input.page,
-          pageSize: input.limit,
-          totalPages,
-          hasNextPage: input.page < totalPages,
-          versions: versions.slice(offset, offset + input.limit).map((version) => ({
-            id: version.id,
-            name: version.name,
-            versionNumber: version.version_number,
-            gameVersions: version.game_versions,
-            loaders: version.loaders,
-            installRef: `modrinth:${input.project}@${version.id}`,
-          })),
-        }
-      },
       async getCurseforgeCategories(input, signal) {
         const categories = await clientCurseforgeV1.getCategories(signal)
         return {
@@ -1515,125 +1399,6 @@ export function useAgentToolFactory() {
         return input.fuzzy
           ? clientCurseforgeV1.getFingerprintsFuzzyMatchesByGameId(432, input.fingerprints, signal)
           : clientCurseforgeV1.getFingerprintsMatchesByGameId(432, input.fingerprints, signal)
-      },
-      async searchCurseforge(input, signal) {
-        const instance = currentInstance(context)
-        const filters = resolveAgentMarketFilters(instance.runtime, {
-          gameVersion: input.gameVersion,
-          loader: input.loaders[0],
-          all: input.all,
-        })
-        const gameVersion = filters.gameVersion
-        const loaders = input.all
-          ? []
-          : input.loaders.length
-            ? input.loaders
-            : filters.loader
-              ? [curseforgeLoaderName(filters.loader as AgentLoader)]
-              : []
-        const result = await clientCurseforgeV1.searchMods(
-          {
-            searchFilter: input.query || undefined,
-            classId: input.classId ?? CurseforgeBuiltinClassId.mod,
-            categoryId: input.category,
-            slug: input.slug,
-            gameVersion,
-            modLoaderTypes: loaders,
-            gameVersionTypeId: input.gameVersionType,
-            sortField: input.sort as ModsSearchSortField | undefined,
-            sortOrder: input.order,
-            index: (input.page - 1) * input.limit,
-            pageSize: input.limit,
-          },
-          signal,
-        )
-        const totalPages = Math.ceil(result.pagination.totalCount / input.limit)
-        return {
-          filters: input.all ? { all: true } : { gameVersion, loaders },
-          total: result.pagination.totalCount,
-          page: input.page,
-          pageSize: input.limit,
-          totalPages,
-          hasNextPage: input.page < totalPages,
-          projects: result.data,
-          presentation: {
-            type: 'market-project-list',
-            source: 'curseforge',
-            query: input.query,
-            total: result.pagination.totalCount,
-            page: input.page,
-            pageSize: input.limit,
-            totalPages,
-            items: result.data.map((project) => ({
-              provider: 'curseforge',
-              projectType: 'mod',
-              id: String(project.id),
-              title: project.name,
-              description: project.summary,
-              icon: project.logo?.thumbnailUrl || project.logo?.url,
-              author: project.authors?.map((author) => author.name).join(', '),
-              downloads: project.downloadCount,
-            })),
-          },
-        }
-      },
-      async getCurseforgeFiles(input, signal) {
-        const instance = currentInstance(context)
-        const { gameVersion, loader } = resolveAgentMarketFilters(instance.runtime, input)
-        const result = await clientCurseforgeV1.getModFiles(
-          {
-            modId: input.project,
-            gameVersion,
-            modLoaderType: curseforgeLoaderType(loader),
-            gameVersionTypeId: input.gameVersionType,
-            index: (input.page - 1) * input.limit,
-            pageSize: input.limit,
-          },
-          signal,
-        )
-        const totalPages = Math.ceil(result.pagination.totalCount / input.limit)
-        return {
-          project: input.project,
-          filters: input.all ? { all: true } : { gameVersion, loader },
-          total: result.pagination.totalCount,
-          page: input.page,
-          pageSize: input.limit,
-          totalPages,
-          hasNextPage: input.page < totalPages,
-          files: result.data.map((file) => ({
-            id: file.id,
-            name: file.displayName,
-            filename: file.fileName,
-            gameVersions: file.gameVersions,
-            installRef: `curseforge:${input.project}/${file.id}`,
-          })),
-        }
-      },
-      async listLoaderMetadata(input) {
-        const loader = input.loader
-        const minecraft = input.minecraft ?? currentInstance(context).runtime.minecraft
-        const result = await loaderVersions(loader, minecraft, input.refresh)
-        const rawVersions = Array.isArray(result) ? result : result.loaderVersions
-        const versions =
-          loader === 'neoforge' ? sortNeoForgeVersions(rawVersions as string[]) : rawVersions
-        return { loader, minecraft, versions: versions.slice(0, input.limit) }
-      },
-      async listMinecraftMetadata(input) {
-        const result = await metadata.getMinecraftVersions(input.refresh)
-        const matching = input.type
-          ? result.versions.filter((version) => version.type === input.type)
-          : result.versions
-        return {
-          latest: result.latest,
-          type: input.type ?? 'all',
-          count: Math.min(matching.length, input.limit),
-          total: matching.length,
-          versions: matching.slice(0, input.limit).map((version) => ({
-            id: version.id,
-            type: version.type,
-            releaseTime: version.releaseTime,
-          })),
-        }
       },
       async listLocalVersions(input) {
         if (input.refresh) await versionService.refreshVersions(true)
@@ -1718,60 +1483,6 @@ export function useAgentToolFactory() {
           ? await versionService.showVersionDirectory(input.id)
           : await versionService.showVersionsDirectory()
         return { ok: opened, version: input.id ?? null }
-      },
-      async getInstanceRuntime() {
-        const instance = currentInstance(context)
-        return {
-          instance: instance.path,
-          name: instance.name,
-          runtime: instance.runtime,
-          resolvedVersion: instance.version || null,
-        }
-      },
-      async setInstanceRuntime(input) {
-        const instance = currentInstance(context)
-        const runtime: Partial<PartialRuntimeVersions> = {}
-        if (input.minecraft) runtime.minecraft = input.minecraft
-        if (input.loader || input.noLoader) {
-          runtime.forge = ''
-          runtime.neoForged = ''
-          runtime.fabricLoader = ''
-          runtime.quiltLoader = ''
-          runtime.optifine = ''
-          runtime.labyMod = ''
-        }
-        if (input.loader === 'forge') runtime.forge = input.loaderVersion
-        else if (input.loader === 'neoforge') runtime.neoForged = input.loaderVersion
-        else if (input.loader === 'fabric') runtime.fabricLoader = input.loaderVersion
-        else if (input.loader === 'quilt') runtime.quiltLoader = input.loaderVersion
-        const nextRuntime: PartialRuntimeVersions = { ...instance.runtime, ...runtime }
-        const runtimeChanged = isAgentRuntimeCompatibilityChanged(instance.runtime, nextRuntime)
-        await instanceService.editInstance({
-          instancePath: context.scope,
-          runtime: nextRuntime,
-          version: '',
-        })
-        runtimeChange.pending ||= runtimeChanged
-        return {
-          ok: true,
-          edited: ['runtime'],
-          runtime: nextRuntime,
-          installPending: true,
-          note: 'Run `runtime_install` to install and resolve this runtime.',
-        }
-      },
-      async discardInstanceManifest() {
-        const manifest = await instanceInstall.getInstanceInstallManifest(context.scope)
-        if (!manifest) return { ok: true, discarded: 0, note: 'No pending instance manifest.' }
-        await confirmAgentActionForRun(context, {
-          title: 'Discard instance manifest',
-          message: 'Discard all staged instance file changes?',
-          details: [currentInstance(context).name],
-          confirmLabel: 'Discard',
-          destructive: true,
-        })
-        await instanceInstall.discardInstanceInstallManifest(context.scope)
-        return { ok: true, discarded: manifest.files.length + manifest.oldFiles.length }
       },
       async getServerStatus() {
         return capabilities.context.getServerStatus()
@@ -1933,26 +1644,6 @@ export function useAgentToolFactory() {
           selected: java.path === currentInstance(context).java,
         }))
       },
-      async selectJava(input) {
-        const instance = currentInstance(context)
-        if (!input.path) {
-          await instanceService.editInstance({ instancePath: instance.path, java: '' })
-          return { ok: true, mode: 'auto' }
-        }
-        const java = capabilities.context.javaList.value.find((value) => value.path === input.path)
-        if (!java)
-          throw new Error(`Java path is not in the launcher local Java list: ${input.path}`)
-        if (!java.valid) throw new Error(`Java path is invalid: ${input.path}`)
-        await instanceService.editInstance({ instancePath: instance.path, java: java.path })
-        return {
-          ok: true,
-          mode: 'manual',
-          path: java.path,
-          version: java.version,
-          majorVersion: java.majorVersion,
-          arch: java.arch,
-        }
-      },
       async installJava(input) {
         const instance = currentInstance(context)
         await confirmAgentActionForRun(context, {
@@ -1992,55 +1683,6 @@ export function useAgentToolFactory() {
         })
         return capabilities.context.stageModUpdates()
       },
-      async importWorld(input) {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Import world',
-          message: 'Import this world into the selected instance?',
-          details: [input.path],
-          confirmLabel: 'Continue',
-        })
-        const importedPath = await savesService.importSave({
-          instancePath: instance.path,
-          path: input.path,
-          saveName: input.name,
-        })
-        return { ok: true, importedPath }
-      },
-      async exportWorld(input) {
-        const instance = currentInstance(context)
-        const save = capabilities.context.saves.value.find(
-          (value) => value.name === input.world || value.path === input.world,
-        )
-        if (!save) throw new Error(`World not found: ${input.world}`)
-        await savesService.exportSave({
-          instancePath: instance.path,
-          saveName: save.name,
-          destination: input.destination,
-          zip: input.zip,
-        })
-        return { ok: true, world: save.name, destination: input.destination, zip: input.zip }
-      },
-      async cloneWorld(input) {
-        const instance = currentInstance(context)
-        const save = capabilities.context.saves.value.find(
-          (value) => value.name === input.world || value.path === input.world,
-        )
-        if (!save) throw new Error(`World not found: ${input.world}`)
-        const destination = input.destination
-          ? instances.allInstances.value.find(
-              (value) => value.path === input.destination || value.name === input.destination,
-            )?.path
-          : instance.path
-        if (!destination) throw new Error(`Instance not found: ${input.destination}`)
-        await savesService.cloneSave({
-          srcInstancePath: instance.path,
-          destInstancePath: destination,
-          saveName: save.name,
-          newSaveName: input.name,
-        })
-        return { ok: true, world: save.name, name: input.name, destination }
-      },
       async linkWorldAsServer(input) {
         const instance = currentInstance(context)
         const save = capabilities.context.saves.value.find(
@@ -2071,22 +1713,6 @@ export function useAgentToolFactory() {
           before,
           after: summarizeInstallInstruction(capabilities.context.installInstruction.value),
         }
-      },
-      async duplicateInstance(input) {
-        const source = input.source
-          ? instances.allInstances.value.find(
-              (value) => value.path === input.source || value.name === input.source,
-            )?.path
-          : context.scope
-        if (!source) throw new Error(`Instance not found: ${input.source}`)
-        await confirmAgentActionForRun(context, {
-          title: 'Duplicate instance',
-          message: 'Duplicate this instance and its content?',
-          details: [source],
-          confirmLabel: 'Continue',
-        })
-        const path = await instanceService.duplicateInstance(source)
-        return { ok: true, path, from: source, selected: false }
       },
       async grepConfig(input) {
         if (!input.pattern) throw new Error('pattern must not be empty')
@@ -2148,46 +1774,6 @@ export function useAgentToolFactory() {
           listServerLogs: () => logService.listServerLogs(context.scope),
           readServerLog: (file) => logService.getServerLogContent(context.scope, file),
         })
-      },
-      async moveResource(input) {
-        const source = normalizeVfsPath(input.source, context.scope)
-        const destination = normalizeVfsPath(input.destination, context.scope)
-        const enabling =
-          source.endsWith('.disabled') && destination === source.slice(0, -'.disabled'.length)
-        const disabling = !source.endsWith('.disabled') && destination === `${source}.disabled`
-        if (!enabling && !disabling)
-          throw new Error('mv only supports adding or removing the .disabled suffix')
-        const [kind, ...parts] = source.split('/')
-        const name = parts.join('/')
-        if (!name || !['mods', 'resourcepacks', 'shaderpacks'].includes(kind))
-          throw new Error(`Unsupported move path: ${source}`)
-        const enabled = enabling
-        if (kind === 'mods') {
-          const resource = capabilities.context.mods.value.find(
-            (value) => value.fileName === name || value.path === name || value.path === source,
-          )
-          if (!resource) throw new Error(`Mod not found: ${name}`)
-          const method = enabled ? modsService.enable : modsService.disable
-          await method({ path: context.scope, files: [resource.path] })
-        } else if (kind === 'resourcepacks') {
-          const resource = capabilities.context.resourcePacks.value.find(
-            (value) =>
-              value.fileName === name ||
-              value.path === name ||
-              value.path === source ||
-              value.name === name,
-          )
-          if (!resource) throw new Error(`Resource pack not found: ${name}`)
-          if (enabled) await capabilities.context.enableResourcePack([resource])
-          else await capabilities.context.disableResourcePack([resource])
-        } else {
-          const resource = capabilities.context.shaderPacks.value.find(
-            (value) => value.fileName === name || value.path === name || value.path === source,
-          )
-          if (!resource) throw new Error(`Shader pack not found: ${name}`)
-          capabilities.context.selectShaderPack(enabled ? resource.fileName : undefined)
-        }
-        return { ok: true, source, destination, enabled }
       },
       async wait(input, signal) {
         const startedAt = Date.now()

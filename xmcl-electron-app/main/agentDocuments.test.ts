@@ -26,10 +26,10 @@ describe('main-process Agent documents', () => {
     expect(results[0]).toEqual(expect.objectContaining({ id: 'sodium-neoforge-black-screen' }))
     const document = await store.read('sodium-neoforge-black-screen')
     expect(document.body).toContain('switch the Sodium version first')
-    expect(document.body).toContain('version_metadata_loader')
+    expect(document.body).toContain('version_metadata')
     expect(document.body).toContain('newest version first')
-    expect(document.body).toContain('instance_runtime_set')
-    expect(document.body).toContain('instance_install')
+    expect(document.body).toContain('instances_edit')
+    expect(document.body).toContain('runtime_install')
   })
 
   test('lazily exposes marketplace resource workflow details', async () => {
@@ -55,11 +55,10 @@ describe('main-process Agent documents', () => {
       description: 'Change the selected instance Minecraft or mod-loader version, validate compatibility, clear conflicting runtimes, and install the resolved version.',
     })
     const document = await store.read('instance-runtime-change')
-    expect(document.body).toContain('version_metadata_minecraft')
-    expect(document.body).toContain('version_metadata_loader')
-    expect(document.body).toContain('instance_runtime_set')
+    expect(document.body).toContain('version_metadata')
+    expect(document.body).toContain('instances_edit')
     expect(document.body).toContain('Set the exact Minecraft and loader versions atomically')
-    expect(document.body).toContain('instance_install')
+    expect(document.body).toContain('runtime_install')
     expect(document.body).toContain('instance_diagnose')
     expect(document.body).toContain('mod_update_check')
     expect(document.body).toContain('upgrade or downgrade a mod')

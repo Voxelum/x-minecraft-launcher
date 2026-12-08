@@ -1,4 +1,4 @@
-import type { InstanceId } from '@xmcl/runtime-api'
+import type { AgentMarketProjectListPresentation, InstanceId } from '@xmcl/runtime-api'
 import type { DependencyPlan } from './dependencies'
 
 export interface LauncherProcess {
@@ -39,6 +39,7 @@ export interface ModrinthVersionChoice {
   loaders: string[]
   /** Pass this to install_plan, install_stage, and the other install tools. */
   ref: string
+  installRef?: string
 }
 
 export interface CurseforgeFileSummary {
@@ -51,6 +52,7 @@ export interface CurseforgeFileSummary {
   fileDate: string
   /** Pass this to install_plan, install_stage, and the other install tools. */
   ref: string
+  installRef?: string
 }
 
 export type InstallResourceKind = 'mod' | 'resourcepack' | 'shaderpack' | 'save'
@@ -188,6 +190,8 @@ export interface LauncherPort {
     forge?: string
     quiltLoader?: string
     neoForged?: string
+    clearOtherLoaders?: boolean
+    noLoader?: boolean
     java?: string
     minMemory?: number
     maxMemory?: number
@@ -199,12 +203,23 @@ export interface LauncherPort {
     query: string
     instanceId?: InstanceId
     projectType?: ModrinthProjectType
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    categories?: string[]
+    license?: string
+    environment?: 'client' | 'server'
+    index?: 'relevance' | 'downloads' | 'follows' | 'newest' | 'updated'
+    page?: number
     limit?: number
     signal?: AbortSignal
   }): Promise<{
     query: string
     context: { minecraft: string; loaders: string[] }
     total: number
+    page?: number
+    pageSize?: number
+    totalPages?: number
     hits: Array<{
       projectId: string
       slug: string
@@ -212,22 +227,40 @@ export interface LauncherPort {
       description: string
       projectType: string
       best: ModrinthVersionChoice | null
+      installRef?: string
     }>
+    presentation?: AgentMarketProjectListPresentation
   }>
   listModrinthVersions(input: {
     project: string
     instanceId?: InstanceId
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    featured?: boolean
+    page?: number
     limit?: number
     signal?: AbortSignal
   }): Promise<{
     project: string
     context: { minecraft: string; loaders: string[] }
+    total?: number
+    page?: number
+    pageSize?: number
     versions: ModrinthVersionChoice[]
   }>
   searchCurseforge?(input: {
     query: string
     instanceId?: InstanceId
     classId?: number
+    category?: number
+    slug?: string
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    sort?: number
+    order?: 'asc' | 'desc'
+    page?: number
     limit?: number
     signal?: AbortSignal
   }): Promise<{
@@ -235,6 +268,9 @@ export interface LauncherPort {
     classId: number
     context: { minecraft: string; loaders: string[] }
     total: number
+    page?: number
+    pageSize?: number
+    totalPages?: number
     hits: Array<{
       projectId: number
       slug: string
@@ -244,15 +280,22 @@ export interface LauncherPort {
       downloadCount: number
       latestFiles: CurseforgeFileSummary[]
     }>
+    presentation?: AgentMarketProjectListPresentation
   }>
   listCurseforgeFiles?(input: {
     projectId: number
     instanceId?: InstanceId
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    page?: number
     limit?: number
     signal?: AbortSignal
   }): Promise<{
     projectId: number
     context: { minecraft: string; loaders: string[] }
+    page?: number
+    pageSize?: number
     files: CurseforgeFileSummary[]
   }>
   planMarket(input: {
@@ -344,8 +387,11 @@ export interface LauncherPort {
   getSystemInfo?(): Promise<SystemInfoSummary>
   getVersionMetadata?(input: {
     kind: 'minecraft' | 'fabric' | 'forge' | 'quilt' | 'neoforge'
+    instanceId?: InstanceId
     minecraft?: string
+    type?: 'release' | 'snapshot' | 'old_beta' | 'old_alpha'
     includeSnapshots?: boolean
+    refresh?: boolean
     limit?: number
   }): Promise<VersionMetadataResult>
   listLocalVersions?(): Promise<LocalVersionSummary[]>
@@ -370,7 +416,7 @@ export interface LauncherPort {
   cloneWorld?(input: {
     instanceId: InstanceId
     world: string
-    name: string
+    name?: string
     destinationInstanceId?: InstanceId
-  }): Promise<{ world: string; name: string; destinationInstanceId: InstanceId }>
+  }): Promise<{ world: string; name?: string; destinationInstanceId: InstanceId }>
 }

@@ -430,10 +430,8 @@ export const agentCommands: readonly AgentCommand[] = [
       try {
         return success(
           await deps.port.searchModrinth({
-            query: input.data.query,
+            ...input.data,
             instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
-            projectType: input.data.projectType,
-            limit: input.data.limit,
             signal: deps.signal,
           }),
         )
@@ -457,9 +455,8 @@ export const agentCommands: readonly AgentCommand[] = [
       try {
         return success(
           await deps.port.listModrinthVersions({
-            project: input.data.project,
+            ...input.data,
             instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
-            limit: input.data.limit,
             signal: deps.signal,
           }),
         )
@@ -490,10 +487,8 @@ export const agentCommands: readonly AgentCommand[] = [
       try {
         return success(
           await deps.port.searchCurseforge({
-            query: input.data.query,
+            ...input.data,
             instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
-            classId: input.data.classId,
-            limit: input.data.limit,
             signal: deps.signal,
           }),
         )
@@ -524,9 +519,8 @@ export const agentCommands: readonly AgentCommand[] = [
       try {
         return success(
           await deps.port.listCurseforgeFiles({
-            projectId: input.data.projectId,
+            ...input.data,
             instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
-            limit: input.data.limit,
             signal: deps.signal,
           }),
         )
@@ -950,8 +944,17 @@ export const agentCommands: readonly AgentCommand[] = [
           }),
         )
       }
+      if (input.data.instanceId) {
+        const scope = scoped(deps, asInstanceId(input.data.instanceId))
+        if ('code' in scope) return failure(scope)
+      }
       try {
-        return success(await deps.port.getVersionMetadata(input.data))
+        return success(
+          await deps.port.getVersionMetadata({
+            ...input.data,
+            instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
+          }),
+        )
       } catch (error) {
         return failure(caught(error))
       }

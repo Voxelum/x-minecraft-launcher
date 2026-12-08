@@ -265,6 +265,9 @@ export interface AgentMarketProjectListPresentation {
   source: AgentMarketProvider
   query: string
   total: number
+  page?: number
+  pageSize?: number
+  totalPages?: number
   items: AgentMarketProject[]
 }
 
@@ -364,6 +367,8 @@ export type AgentUiRequestKind = 'confirm' | 'navigate' | 'inspect-dom' | 'selec
 export interface AgentUiConfirmPayload {
   title: string
   description?: string
+  details?: string[]
+  confirmLabel?: string
   risk?: 'low' | 'medium' | 'high'
   actionId?: string
 }

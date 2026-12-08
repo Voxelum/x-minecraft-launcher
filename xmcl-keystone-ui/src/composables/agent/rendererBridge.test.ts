@@ -1,6 +1,11 @@
 import type { AgentUiRequestEvent } from '@xmcl/runtime-api'
 import { describe, expect, test, vi } from 'vitest'
+import { requestAgentConfirmation } from './confirm'
 import { createAgentRendererBridgeHandler } from './rendererBridge'
+
+vi.mock('./confirm', () => ({
+  requestAgentConfirmation: vi.fn().mockResolvedValue(true),
+}))
 
 vi.mock('./routeReturn', () => ({
   openRouteFromAgent: vi.fn(async (router: any, to: any) => {
@@ -31,6 +36,37 @@ describe('Agent renderer bridge handler', () => {
 
     expect(confirm).toHaveBeenCalledWith(event.payload, expect.any(AbortSignal))
     expect(agentService.resolveUiRequest).toHaveBeenCalledWith('req-1', 'accept')
+  })
+
+  test('defaultConfirm forwards details and confirmLabel to requestAgentConfirmation', async () => {
+    const agentService = createMockAgentService()
+    const handler = createAgentRendererBridgeHandler({ agentService })
+
+    await handler({
+      requestId: 'req-details',
+      kind: 'confirm',
+      payload: {
+        title: 'Duplicate instance',
+        description: 'Duplicate "Main" to "Main Copy"?',
+        details: ['Source: /instances/main', 'Target: Main Copy'],
+        confirmLabel: 'Duplicate',
+        risk: 'low',
+      },
+    })
+
+    expect(requestAgentConfirmation).toHaveBeenCalledWith(
+      {
+        action: 'confirm',
+        title: 'Duplicate instance',
+        message: 'Duplicate "Main" to "Main Copy"?',
+        details: ['Source: /instances/main', 'Target: Main Copy'],
+        confirmLabel: 'Duplicate',
+        destructive: false,
+        allowAll: true,
+      },
+      expect.any(AbortSignal),
+    )
+    expect(agentService.resolveUiRequest).toHaveBeenCalledWith('req-details', 'accept')
   })
 
   test('aborts in-flight confirmation when agent-ui-cancel fires', async () => {

@@ -71,6 +71,14 @@ export const instancesEditSchema = toolObject('instances_edit', {
       .string()
       .optional()
       .describe('NeoForge version (or "latest"). Pass empty string "" to clear NeoForge.'),
+    clearOtherLoaders: z
+      .boolean()
+      .optional()
+      .describe('When true, clears any mod loader not explicitly provided in this call (including optifine/labyMod) for atomic loader switching.'),
+    noLoader: z
+      .boolean()
+      .optional()
+      .describe('When true, clears all mod loaders so the instance runs vanilla Minecraft.'),
     java: z
       .string()
       .optional()
@@ -325,7 +333,30 @@ export const modrinthSearchSchema = toolObject('modrinth_search', {
       .describe(
         'Modrinth project type to search for. Defaults to "mod". Shaders, resource packs, and datapacks are not filtered by mod loader.',
       ),
-    limit: z.number().int().min(1).max(10).optional().describe('How many projects to return. Default 5, maximum 10.'),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    categories: z
+      .array(z.string().min(1))
+      .optional()
+      .describe('Optional Modrinth category slugs to filter by.'),
+    license: z.string().min(1).optional().describe('Optional Modrinth license filter.'),
+    environment: z
+      .enum(['client', 'server'])
+      .optional()
+      .describe('Optional environment filter ("client" or "server").'),
+    index: z
+      .enum(['relevance', 'downloads', 'follows', 'newest', 'updated'])
+      .optional()
+      .describe('Sort order for results.'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many projects to return. Default 5, maximum 50.'),
 })
 
 export const modrinthVersionsSchema = toolObject('modrinth_versions', {
@@ -333,7 +364,18 @@ export const modrinthVersionsSchema = toolObject('modrinth_versions', {
     instanceId: instanceIdSchema
       .optional()
       .describe('When set, only versions for this instance Minecraft version and loader are returned.'),
-    limit: z.number().int().min(1).max(20).optional().describe('How many versions to return. Default 5, maximum 20.'),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    featured: z.boolean().optional().describe('When set, filters by featured versions.'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many versions to return. Default 5, maximum 50.'),
 })
 
 export const curseforgeSearchSchema = toolObject('curseforge_search', {
@@ -347,7 +389,21 @@ export const curseforgeSearchSchema = toolObject('curseforge_search', {
       .positive()
       .optional()
       .describe('CurseForge classId. Defaults to 6 (Mods). Examples: 12 Resource Packs, 17 Worlds, 4471 Modpacks, 6552 Shaders.'),
-    limit: z.number().int().min(1).max(20).optional().describe('How many projects to return. Default 10, maximum 20.'),
+    category: z.number().int().positive().optional().describe('Optional CurseForge category id.'),
+    slug: z.string().min(1).optional().describe('Optional exact CurseForge project slug filter.'),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    sort: z.number().int().positive().optional().describe('Optional CurseForge sortField id.'),
+    order: z.enum(['asc', 'desc']).optional().describe('Optional sort order ("asc" or "desc").'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many projects to return. Default 10, maximum 50.'),
 })
 
 export const curseforgeFilesSchema = toolObject('curseforge_files', {
@@ -355,7 +411,17 @@ export const curseforgeFilesSchema = toolObject('curseforge_files', {
     instanceId: instanceIdSchema
       .optional()
       .describe('When set, filters files to this instance Minecraft version and (for mods) loader.'),
-    limit: z.number().int().min(1).max(20).optional().describe('How many files to return. Default 10, maximum 20.'),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many files to return. Default 10, maximum 50.'),
 })
 
 export const resourceToggleSchema = toolObject('resource_toggle', {
@@ -378,22 +444,33 @@ export const versionMetadataSchema = toolObject('version_metadata', {
     kind: z
       .enum(['minecraft', 'fabric', 'forge', 'quilt', 'neoforge'])
       .describe('Version catalog to query: minecraft, fabric, forge, quilt, or neoforge.'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe('Optional instance id to auto-default minecraft when kind is forge or neoforge.'),
     minecraft: z
       .string()
       .min(1)
       .optional()
-      .describe('Minecraft version. Required for forge and neoforge; optional filter for others.'),
+      .describe('Minecraft version. Required for forge and neoforge unless instanceId is provided; optional filter for others.'),
+    type: z
+      .enum(['release', 'snapshot', 'old_beta', 'old_alpha'])
+      .optional()
+      .describe('Optional Minecraft version type filter when kind is minecraft.'),
     includeSnapshots: z
       .boolean()
       .optional()
-      .describe('Include snapshot releases when kind is minecraft. Defaults to false.'),
+      .describe('Include snapshot releases when kind is minecraft (ignored if type is set). Defaults to false.'),
+    refresh: z
+      .boolean()
+      .optional()
+      .describe('When true, forces a metadata refresh from the remote catalog.'),
     limit: z
       .number()
       .int()
       .min(1)
-      .max(50)
+      .max(200)
       .optional()
-      .describe('Maximum number of versions to return. Defaults to 20, maximum 50.'),
+      .describe('Maximum number of versions to return. Defaults to 20, maximum 200.'),
 })
 
 export const launchEvidenceReadSchema = toolObject('launch_evidence_read', {
@@ -452,7 +529,8 @@ export const worldsCloneSchema = toolObject('worlds_clone', {
     name: z
       .string()
       .min(1)
-      .describe('New world folder name for the cloned save.'),
+      .optional()
+      .describe('Optional new world folder name for the cloned save.'),
     destinationInstanceId: instanceIdSchema
       .optional()
       .describe('Optional target instance id. Omit to clone into the same instance.'),

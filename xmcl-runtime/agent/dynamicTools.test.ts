@@ -1,7 +1,12 @@
 import { describe, expect, test, vi } from 'vitest'
 import { agentCommands, type ControlDeps } from '../agentControl/registry'
 import { TaskBook } from '../agentControl/tasks'
-import { invokeTool, isMutatingDynamicTool, listTools } from './dynamicTools'
+import {
+  describeDynamicToolConfirmation,
+  invokeTool,
+  isMutatingDynamicTool,
+  listTools,
+} from './dynamicTools'
 
 function createFakeDeps(portOverrides: Record<string, unknown> = {}): ControlDeps {
   return {
@@ -78,9 +83,11 @@ describe('dynamicTools', () => {
     )
     expect(declineConfirm).toHaveBeenCalledTimes(1)
     expect(declineConfirm).toHaveBeenCalledWith(expect.objectContaining({
-      title: 'Run instances_delete',
+      title: 'Delete instance',
+      confirmLabel: 'Delete',
       risk: 'high',
       actionId: 'instances_delete',
+      details: ['Instance: inst-1', 'Delete files on disk'],
     }))
     expect(declined).toEqual({
       ok: false,
@@ -113,5 +120,81 @@ describe('dynamicTools', () => {
     expect(result.data).toEqual({ instances: [] })
     expect(confirm).not.toHaveBeenCalled()
     expect(listInstances).toHaveBeenCalledTimes(1)
+  })
+
+  test('install_stage is not mutating and does not trigger confirm; install_discard is high-risk mutating', async () => {
+    expect(isMutatingDynamicTool('install_stage')).toBe(false)
+    expect(isMutatingDynamicTool('install_discard')).toBe(true)
+
+    const stageMarket = vi.fn(async () => ({
+      staged: true,
+      policy: 'required' as const,
+      files: ['mods/sodium.jar'],
+      plan: { target: { ref: 'modrinth:AANobbMI@v1' }, required: [], optional: [], incompatible: [], embedded: [] },
+    }))
+    const discardInstall = vi.fn(async () => ({ discarded: true }))
+    const deps = createFakeDeps({
+      stageMarket,
+      discardInstall,
+      instanceRoot: vi.fn(() => '/tmp/inst-1'),
+    })
+    const confirm = vi.fn(async () => 'accept' as const)
+
+    const staged = await invokeTool(
+      'install_stage',
+      { instanceId: 'inst-1', ref: 'modrinth:AANobbMI@v1' },
+      { deps, confirm },
+    )
+    expect(staged.ok).toBe(true)
+    expect(confirm).not.toHaveBeenCalled()
+
+    const discarded = await invokeTool(
+      'install_discard',
+      { instanceId: 'inst-1' },
+      { deps, confirm },
+    )
+    expect(discarded.ok).toBe(true)
+    expect(confirm).toHaveBeenCalledTimes(1)
+    expect(confirm).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'Discard instance manifest',
+      confirmLabel: 'Discard',
+      risk: 'high',
+      actionId: 'install_discard',
+      details: ['Instance: inst-1'],
+    }))
+  })
+
+  test('describeDynamicToolConfirmation produces rich payloads for instances_edit and worlds_import', () => {
+    const editPayload = describeDynamicToolConfirmation(
+      'instances_edit',
+      { instanceId: 'inst-1', name: 'Renamed', minecraft: '1.21.1', fabricLoader: 'latest', maxMemory: 4096 },
+      'Edit instance',
+    )
+    expect(editPayload).toMatchObject({
+      title: 'Edit instance',
+      confirmLabel: 'Save',
+      risk: 'medium',
+      actionId: 'instances_edit',
+      details: expect.arrayContaining([
+        'Instance: inst-1',
+        'Name: Renamed',
+        'Minecraft: 1.21.1',
+        'Fabric: latest',
+        'Max memory (MiB): 4096',
+      ]),
+    })
+
+    const importPayload = describeDynamicToolConfirmation(
+      'worlds_import',
+      { instanceId: 'inst-1', path: '/tmp/world.zip', name: 'MyWorld' },
+      'Import world',
+    )
+    expect(importPayload).toMatchObject({
+      title: 'Import world',
+      confirmLabel: 'Import',
+      risk: 'medium',
+      actionId: 'worlds_import',
+      details: ['Instance: inst-1', 'Path: /tmp/world.zip', 'Name: MyWorld'],
+    })
   })
 })
