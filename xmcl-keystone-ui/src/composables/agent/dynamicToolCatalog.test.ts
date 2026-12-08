@@ -479,8 +479,27 @@ describe('dynamicToolCatalog', () => {
     expect(prompt).toContain('install_apply')
     expect(prompt).toContain('task_status')
     expect(prompt).toContain('crash-reports')
+    expect(prompt).toContain('kubejs/*')
+    expect(prompt).toContain('defaultconfigs/*')
+    expect(prompt).toContain('scripts/*')
+    expect(prompt).toContain('datapacks/*')
     expect(prompt).not.toContain('vfs_rollback')
     expect(prompt).not.toContain('instance_manifest_status')
     expect(prompt).not.toContain('vfs_shell')
+  })
+
+  test('LAUNCHER_EXCLUDED_MAIN_TOOLS excludes medium-priority MCP parity duplicates', () => {
+    for (const name of [
+      'instances_duplicate',
+      'versions_list',
+      'launches_list',
+      'launch_evidence_read',
+      'version_metadata',
+      'worlds_import',
+      'worlds_export',
+      'worlds_clone',
+    ]) {
+      expect(LAUNCHER_EXCLUDED_MAIN_TOOLS.has(name)).toBe(true)
+    }
   })
 })

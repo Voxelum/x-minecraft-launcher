@@ -8,7 +8,7 @@ import { JavaService } from '~/java'
 import { ThemeService } from '~/theme'
 import { UserService } from '~/user'
 import { InstanceInstallService } from '~/instanceIO'
-import { LaunchService } from '~/launch'
+import { LaunchService, VersionService } from '~/launch'
 import { ModpackService } from '~/modpack'
 import { CurseforgeV1Client, FileModLoaderType } from '@xmcl/curseforge'
 import { ModrinthV2Client } from '@xmcl/modrinth'
@@ -46,6 +46,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const install = await app.registry.getOrCreate(InstanceInstallService)
       const modpack = await app.registry.getOrCreate(ModpackService)
       const versions = await app.registry.getOrCreate(VersionInstallService)
+      const localVersions = await app.registry.getOrCreate(VersionService)
       const metadata = await app.registry.getOrCreate(VersionMetadataService)
       const processes = await app.registry.getOrCreate(LaunchService)
       const logs = await app.registry.getOrCreate(InstanceLogService)
@@ -101,6 +102,8 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         install,
         modpack,
         versions,
+        versionMetadata: metadata,
+        localVersions,
         loaders: {
           async fabric() {
             const result = await metadata.getFabricVersions()

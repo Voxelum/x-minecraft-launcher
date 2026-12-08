@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { buildAgentSystemPrompt, createXmclBuiltInPayload } from './prompt'
 import { getAgentContextTokens, zeroUsage } from './protocol'
 import { buildAgentInstanceEdit, createAgentStagedInstallPresenter, isAgentCommandAllowed, isAgentStagedInstallCommand } from './toolPolicy'
-import { applyVfsWriteChange, assertVfsRevision, createVfsLaunchEntries, createVfsRevision, createVfsRootEntries, filterAgentLogFiles, grepAgentInstanceFiles, normalizeVfsListPath, normalizeVfsPath, normalizeVfsWriteContent, resolveExistingVfsWrite, validateVfsText } from './vfs'
+import { applyVfsWriteChange, assertVfsRevision, createVfsLaunchEntries, createVfsRevision, createVfsRootEntries, EXTENDED_VFS_ROOTS, filterAgentLogFiles, grepAgentInstanceFiles, isExtendedInstanceVfsPath, isExtendedInstanceVfsRoot, normalizeVfsListPath, normalizeVfsPath, normalizeVfsWriteContent, resolveExistingVfsWrite, validateVfsText } from './vfs'
 import { createAgentManifestApplyResult, createAgentModDiagnosis, getAgentModCompatibilityGuidance, isAgentRuntimeCompatibilityChanged } from './modDiagnosis'
 import { resolveAgentMarketFilters } from './marketFilters'
 
@@ -475,5 +475,25 @@ describe('grepAgentInstanceFiles', () => {
     await expect(
       grepAgentInstanceFiles({ path: 'logs', pattern: '[unterminated' }, sources),
     ).rejects.toThrow('Invalid search pattern')
+  })
+
+  test('recognizes extended instance VFS roots and subpaths', () => {
+    expect(EXTENDED_VFS_ROOTS).toEqual(['kubejs', 'defaultconfigs', 'scripts', 'datapacks'])
+
+    expect(isExtendedInstanceVfsPath('kubejs')).toBe(true)
+    expect(isExtendedInstanceVfsPath('./kubejs/')).toBe(true)
+    expect(isExtendedInstanceVfsPath('kubejs/server_scripts/a.js')).toBe(true)
+    expect(isExtendedInstanceVfsPath('defaultconfigs/foo.toml')).toBe(true)
+    expect(isExtendedInstanceVfsPath('scripts/craft.zs')).toBe(true)
+    expect(isExtendedInstanceVfsPath('datapacks/pack/data/a.json')).toBe(true)
+
+    expect(isExtendedInstanceVfsRoot('kubejs')).toBe(true)
+    expect(isExtendedInstanceVfsRoot('kubejs/')).toBe(true)
+    expect(isExtendedInstanceVfsRoot('kubejs/server_scripts/a.js')).toBe(false)
+
+    expect(isExtendedInstanceVfsPath('mods/a.jar')).toBe(false)
+    expect(isExtendedInstanceVfsPath('libraries/x')).toBe(false)
+    expect(isExtendedInstanceVfsPath('config/a.toml')).toBe(false)
+    expect(isExtendedInstanceVfsPath('kubejs_backup/a.js')).toBe(false)
   })
 })

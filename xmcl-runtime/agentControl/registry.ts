@@ -25,6 +25,7 @@ import {
   instancesCreateSchema,
   instancesDeleteSchema,
   instancesEditSchema,
+  launchEvidenceReadSchema,
   launchSchema,
   logsReadSchema,
   modsDiagnoseSchema,
@@ -36,12 +37,16 @@ import {
   resourceToggleSchema,
   runtimeInstallSchema,
   taskIdSchema,
+  versionMetadataSchema,
   vfsDeleteSchema,
   vfsGrepSchema,
   vfsListSchema,
   vfsReadSchema,
   vfsRollbackSchema,
   vfsWriteSchema,
+  worldsCloneSchema,
+  worldsExportSchema,
+  worldsImportSchema,
 } from './schemas'
 import { TaskBook } from './tasks'
 import {
@@ -184,6 +189,30 @@ export const agentCommands: readonly AgentCommand[] = [
             instanceId: id,
           }),
         )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'instances_duplicate',
+    description: 'Duplicate an existing instance (copies configuration and files into a new managed instance).',
+    inputSchema: instanceOnlySchema,
+    async run(raw, deps) {
+      const input = parseInput('instances_duplicate', instanceOnlySchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.duplicateInstance) {
+        return failure(
+          agentError('unavailable', 'Instance duplication is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(await deps.port.duplicateInstance(id))
       } catch (error) {
         return failure(caught(error))
       }
@@ -901,6 +930,205 @@ export const agentCommands: readonly AgentCommand[] = [
       }
       try {
         return success(await deps.port.getSystemInfo())
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'version_metadata',
+    description:
+      'Query available Minecraft, Fabric, Forge, Quilt, or NeoForge versions from the launcher metadata catalog. Forge and NeoForge require minecraft.',
+    inputSchema: versionMetadataSchema,
+    async run(raw, deps) {
+      const input = parseInput('version_metadata', versionMetadataSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.getVersionMetadata) {
+        return failure(
+          agentError('unavailable', 'Version metadata is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(await deps.port.getVersionMetadata(input.data))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'versions_list',
+    description: 'List locally installed Minecraft and mod loader versions.',
+    inputSchema: noInputSchema,
+    async run(raw, deps) {
+      const input = parseInput('versions_list', noInputSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.listLocalVersions) {
+        return failure(
+          agentError('unavailable', 'Local version listing is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success({ local: await deps.port.listLocalVersions() })
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'launches_list',
+    description:
+      'List recent launch history records for an instance, including exit codes, states, and available evidence files.',
+    inputSchema: instanceOnlySchema,
+    async run(raw, deps) {
+      const input = parseInput('launches_list', instanceOnlySchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.listLaunches) {
+        return failure(
+          agentError('unavailable', 'Launch history is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success({ launches: await deps.port.listLaunches(id) })
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'launch_evidence_read',
+    description:
+      'Read bounded trailing lines of a launch evidence file (game.log, debug.log, crash-report.txt, or launcher-output.log) for a launchId or "latest".',
+    inputSchema: launchEvidenceReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('launch_evidence_read', launchEvidenceReadSchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.readLaunchEvidence) {
+        return failure(
+          agentError('unavailable', 'Launch evidence reading is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.readLaunchEvidence({
+            instanceId: id,
+            launchId: input.data.launchId,
+            evidence: input.data.evidence,
+            tailLines: input.data.tailLines,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'worlds_import',
+    description: 'Import a Minecraft world directory or zip archive into an instance saves folder.',
+    inputSchema: worldsImportSchema,
+    async run(raw, deps) {
+      const input = parseInput('worlds_import', worldsImportSchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.importWorld) {
+        return failure(
+          agentError('unavailable', 'World import is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.importWorld({
+            instanceId: id,
+            path: input.data.path,
+            name: input.data.name,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'worlds_export',
+    description: 'Export a Minecraft world from an instance to a zip archive or directory.',
+    inputSchema: worldsExportSchema,
+    async run(raw, deps) {
+      const input = parseInput('worlds_export', worldsExportSchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.exportWorld) {
+        return failure(
+          agentError('unavailable', 'World export is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.exportWorld({
+            instanceId: id,
+            world: input.data.world,
+            destination: input.data.destination,
+            zip: input.data.zip,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'worlds_clone',
+    description: 'Clone a Minecraft world within the same instance or into another managed instance.',
+    inputSchema: worldsCloneSchema,
+    async run(raw, deps) {
+      const input = parseInput('worlds_clone', worldsCloneSchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      const destId = input.data.destinationInstanceId
+        ? asInstanceId(input.data.destinationInstanceId)
+        : undefined
+      if (destId) {
+        const destScope = scoped(deps, destId)
+        if ('code' in destScope) return failure(destScope)
+      }
+      if (!deps.port.cloneWorld) {
+        return failure(
+          agentError('unavailable', 'World cloning is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.cloneWorld({
+            instanceId: id,
+            world: input.data.world,
+            name: input.data.name,
+            destinationInstanceId: destId,
+          }),
+        )
       } catch (error) {
         return failure(caught(error))
       }

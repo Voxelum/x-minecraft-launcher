@@ -931,4 +931,241 @@ describe('service launcher port', () => {
     expect(sys.memory.totalBytes).toBeGreaterThan(0)
     expect(sys.cpu.logicalCores).toBeGreaterThan(0)
   })
+
+  test('supports Phase 2B parity tools: duplicateInstance, versionMetadata, localVersions, launches, launchEvidence, and world operations', async () => {
+    const calls: unknown[] = []
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [
+              { path: '/inst', name: 'Source' },
+              { path: '/inst2', name: 'Target' },
+            ],
+            all: {
+              '/inst': { name: 'Source', runtime: { minecraft: '1.21.1' } },
+              '/inst2': { name: 'Target', runtime: { minecraft: '1.21.1' } },
+            },
+          }
+        },
+        async createInstance() { return '/inst' },
+        async duplicateInstance(path) {
+          calls.push({ duplicate: path })
+          return `${path}-copy`
+        },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      versionMetadata: {
+        async getMinecraftVersions() {
+          return {
+            latest: { release: '1.21.4', snapshot: '25w02a' },
+            versions: [
+              { id: '25w02a', type: 'snapshot', releaseTime: '2025-01-08T00:00:00Z' },
+              { id: '1.21.4', type: 'release', releaseTime: '2024-12-03T00:00:00Z' },
+              { id: '1.21.1', type: 'release', releaseTime: '2024-08-08T00:00:00Z' },
+            ],
+          }
+        },
+        async getFabricVersions() {
+          return {
+            loaderVersions: [
+              { version: '0.16.14', stable: true },
+              { version: '0.16.13', stable: false },
+            ],
+          }
+        },
+        async getForgeVersions(mc) {
+          return [
+            { version: `${mc}-52.0.1`, type: 'latest', date: '2025-01-01' },
+            { version: `${mc}-52.0.0`, type: 'recommended', date: '2024-12-01' },
+          ]
+        },
+        async getQuiltVersions() {
+          return {
+            loaderVersions: [{ version: '0.27.1', stable: true }],
+          }
+        },
+        async getNeoForgedVersions() {
+          return ['21.1.100', '21.1.101', '21.1.102']
+        },
+      },
+      localVersions: {
+        async getLocalVersions() {
+          return {
+            local: [
+              { id: '1.21.1-fabric-0.16.14', minecraft: '1.21.1', fabric: '0.16.14' },
+              { id: '1.20.1', minecraft: '1.20.1' },
+            ],
+          }
+        },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+        async listLaunches() {
+          return [
+            {
+              launchId: 'launch-2',
+              side: 'client',
+              version: '1.21.1',
+              state: 'crashed',
+              exitCode: 1,
+              startedAt: 1735776000000,
+              endedAt: 1735776060000,
+              evidenceFiles: ['game.log', 'crash-report.txt'],
+            },
+            {
+              launchId: 'launch-1',
+              side: 'client',
+              version: '1.21.1',
+              state: 'exited',
+              exitCode: 0,
+              startedAt: 1735689600000,
+              endedAt: 1735690200000,
+              evidenceFiles: ['game.log'],
+            },
+          ]
+        },
+        async getLaunchEvidence(_instancePath, launchId, name) {
+          if (launchId === 'launch-2' && name === 'crash-report.txt') {
+            return 'line1\nline2\nline3\nline4'
+          }
+          return undefined
+        },
+      },
+      saves: {
+        async getInstanceSaves() { return [] },
+        async importSave(opts) {
+          calls.push({ importSave: opts })
+          return `${opts.instancePath}/saves/${opts.saveName ?? 'Imported'}`
+        },
+        async exportSave(opts) {
+          calls.push({ exportSave: opts })
+        },
+        async cloneSave(opts) {
+          calls.push({ cloneSave: opts })
+        },
+      },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    await port.listInstances()
+    const deps = {
+      port,
+      changesRoot: '/tmp/changes',
+      tasks: new TaskBook(),
+      signal: new AbortController().signal,
+    }
+
+    // duplicateInstance
+    const dup = await commandByName('instances_duplicate')!.run({ instanceId: '/inst' }, deps)
+    expect(dup).toEqual({ ok: true, data: { instanceId: '/inst-copy', from: '/inst' } })
+    expect(port.instanceRoot(asInstanceId('/inst-copy'))).toBe('/inst-copy')
+
+    // version_metadata: minecraft (releases only vs snapshots), fabric, forge, neoforge (reversed)
+    const mcRel = await port.getVersionMetadata!({ kind: 'minecraft' })
+    expect(mcRel.latest).toBe('1.21.4')
+    expect(mcRel.versions.map((v) => v.id)).toEqual(['1.21.4', '1.21.1'])
+
+    const mcSnap = await port.getVersionMetadata!({ kind: 'minecraft', includeSnapshots: true, limit: 2 })
+    expect(mcSnap.latest).toBe('25w02a')
+    expect(mcSnap.versions.map((v) => v.id)).toEqual(['25w02a', '1.21.4'])
+
+    const fab = await port.getVersionMetadata!({ kind: 'fabric' })
+    expect(fab.latest).toBe('0.16.14')
+
+    const forge = await port.getVersionMetadata!({ kind: 'forge', minecraft: '1.21.1' })
+    expect(forge.latest).toBe('1.21.1-52.0.0')
+
+    await expect(port.getVersionMetadata!({ kind: 'forge' })).rejects.toThrow(/minecraft version is required/)
+
+    const neo = await port.getVersionMetadata!({ kind: 'neoforge', minecraft: '1.21.1', limit: 2 })
+    expect(neo.latest).toBe('21.1.102')
+    expect(neo.versions.map((v) => v.id)).toEqual(['21.1.102', '21.1.101'])
+
+    // versions_list
+    const localRes = await commandByName('versions_list')!.run({}, deps)
+    expect(localRes).toEqual({
+      ok: true,
+      data: {
+        local: [
+          { id: '1.21.1-fabric-0.16.14', minecraft: '1.21.1', fabric: '0.16.14' },
+          { id: '1.20.1', minecraft: '1.20.1' },
+        ],
+      },
+    })
+
+    // launches_list & launch_evidence_read ('latest' + tailLines)
+    const launchesRes = await commandByName('launches_list')!.run({ instanceId: '/inst' }, deps)
+    expect(launchesRes.ok).toBe(true)
+    if (launchesRes.ok) {
+      expect((launchesRes.data as { launches: Array<{ launchId: string }> }).launches.map((l) => l.launchId)).toEqual([
+        'launch-2',
+        'launch-1',
+      ])
+    }
+
+    const evRes = await commandByName('launch_evidence_read')!.run(
+      { instanceId: '/inst', launchId: 'latest', evidence: 'crash-report.txt', tailLines: 2 },
+      deps,
+    )
+    expect(evRes).toEqual({
+      ok: true,
+      data: {
+        launchId: 'launch-2',
+        evidence: 'crash-report.txt',
+        lines: ['line3', 'line4'],
+        truncated: true,
+        returned: 2,
+      },
+    })
+
+    // worlds_import, worlds_export, worlds_clone
+    const imp = await commandByName('worlds_import')!.run(
+      { instanceId: '/inst', path: '/tmp/world.zip', name: 'MyWorld' },
+      deps,
+    )
+    expect(imp).toEqual({ ok: true, data: { path: '/inst/saves/MyWorld' } })
+
+    const exp = await commandByName('worlds_export')!.run(
+      { instanceId: '/inst', world: 'MyWorld', destination: '/tmp/out.zip' },
+      deps,
+    )
+    expect(exp).toEqual({ ok: true, data: { destination: '/tmp/out.zip', zip: true } })
+
+    const cln = await commandByName('worlds_clone')!.run(
+      { instanceId: '/inst', world: 'MyWorld', name: 'MyWorldCopy', destinationInstanceId: '/inst2' },
+      deps,
+    )
+    expect(cln).toEqual({
+      ok: true,
+      data: { world: 'MyWorld', name: 'MyWorldCopy', destinationInstanceId: '/inst2' },
+    })
+
+    // worlds_clone with custom port.instanceRoot rejects unknown destinationInstanceId
+    const badCln = await commandByName('worlds_clone')!.run(
+      { instanceId: '/inst', world: 'MyWorld', name: 'Copy', destinationInstanceId: '/unknown' },
+      {
+        ...deps,
+        port: {
+          ...port,
+          instanceRoot(id) {
+            return id === '/inst' || id === '/inst2' ? id : undefined
+          },
+        },
+      },
+    )
+    expect(badCln.ok).toBe(false)
+  })
 })

@@ -1351,6 +1351,15 @@ export const LAUNCHER_EXCLUDED_MAIN_TOOLS: ReadonlySet<string> = new Set([
   'install_status',
   'java_list',
   'system_info',
+  // Medium-priority MCP parity tools already covered by local tools / VFS / v:*
+  'instances_duplicate',
+  'versions_list',
+  'launches_list',
+  'launch_evidence_read',
+  'version_metadata',
+  'worlds_import',
+  'worlds_export',
+  'worlds_clone',
   // CSS-agent-only tools out of scope for the launcher agent
   'custom_css_get',
   'custom_css_set',

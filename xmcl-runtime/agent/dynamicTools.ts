@@ -11,6 +11,7 @@ import { formatInputError } from '../agentControl/schemas'
 export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'instances_create',
   'instances_edit',
+  'instances_duplicate',
   'instances_delete',
   'vfs_write',
   'vfs_rollback',
@@ -25,6 +26,9 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'task_cancel',
   'custom_css_set',
   'resource_toggle',
+  'worlds_import',
+  'worlds_export',
+  'worlds_clone',
 ])
 
 const HIGH_RISK_TOOLS = new Set<string>([

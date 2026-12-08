@@ -121,6 +121,49 @@ export interface SaveSummary {
   lastPlayed?: number
 }
 
+export interface VersionMetadataEntry {
+  id: string
+  type?: string
+  stable?: boolean
+  releaseTime?: string
+}
+
+export interface VersionMetadataResult {
+  kind: 'minecraft' | 'fabric' | 'forge' | 'quilt' | 'neoforge'
+  latest?: string
+  versions: VersionMetadataEntry[]
+}
+
+export interface LocalVersionSummary {
+  id: string
+  minecraft: string
+  forge?: string
+  fabric?: string
+  quilt?: string
+  neoForged?: string
+}
+
+export type LaunchEvidenceName = 'game.log' | 'debug.log' | 'crash-report.txt' | 'launcher-output.log'
+
+export interface LaunchHistorySummary {
+  launchId: string
+  side: string
+  version: string
+  state: string
+  exitCode?: number
+  startedAt: number
+  endedAt?: number
+  evidenceFiles: string[]
+}
+
+export interface LaunchEvidenceResult {
+  launchId: string
+  evidence: LaunchEvidenceName
+  lines: string[]
+  truncated: boolean
+  returned: number
+}
+
 export interface CustomCssState {
   css: string
   enabled: boolean
@@ -149,6 +192,7 @@ export interface LauncherPort {
     minMemory?: number
     maxMemory?: number
   }): Promise<InstanceSummary & { resolved?: Array<{ field: string; from: string; version: string }> }>
+  duplicateInstance?(id: InstanceId): Promise<{ instanceId: InstanceId; from: InstanceId }>
   deleteInstance(id: InstanceId, deleteFiles: boolean): Promise<void>
   listAccounts(): Promise<AccountSummary[]>
   searchModrinth(input: {
@@ -298,4 +342,35 @@ export interface LauncherPort {
     stagedRemoval?: boolean
   }>
   getSystemInfo?(): Promise<SystemInfoSummary>
+  getVersionMetadata?(input: {
+    kind: 'minecraft' | 'fabric' | 'forge' | 'quilt' | 'neoforge'
+    minecraft?: string
+    includeSnapshots?: boolean
+    limit?: number
+  }): Promise<VersionMetadataResult>
+  listLocalVersions?(): Promise<LocalVersionSummary[]>
+  listLaunches?(instanceId: InstanceId): Promise<LaunchHistorySummary[]>
+  readLaunchEvidence?(input: {
+    instanceId: InstanceId
+    launchId: string
+    evidence: LaunchEvidenceName
+    tailLines?: number
+  }): Promise<LaunchEvidenceResult>
+  importWorld?(input: {
+    instanceId: InstanceId
+    path: string
+    name?: string
+  }): Promise<{ path: string }>
+  exportWorld?(input: {
+    instanceId: InstanceId
+    world: string
+    destination: string
+    zip?: boolean
+  }): Promise<{ destination: string; zip: boolean }>
+  cloneWorld?(input: {
+    instanceId: InstanceId
+    world: string
+    name: string
+    destinationInstanceId?: InstanceId
+  }): Promise<{ world: string; name: string; destinationInstanceId: InstanceId }>
 }

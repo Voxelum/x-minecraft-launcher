@@ -57,6 +57,8 @@ import {
   createVfsRootEntries,
   filterAgentLogFiles,
   grepAgentInstanceFiles,
+  isExtendedInstanceVfsPath,
+  isExtendedInstanceVfsRoot,
   normalizeVfsListPath,
   normalizeVfsPath,
   normalizeVfsWriteContent,
@@ -480,6 +482,24 @@ export function useAgentToolFactory() {
         return (await launchService.getGameProcesses()).filter(
           (process) => process.options.gameDirectory === instancePath,
         )
+      if (isExtendedInstanceVfsPath(clean)) {
+        const res = await agentService.invokeDynamicTool(
+          'vfs_list',
+          {
+            instanceId: instancePath,
+            path: clean,
+            ...(typeof listOffset === 'number' ? { offset: Math.max(0, Math.trunc(listOffset)) } : {}),
+          },
+          { skipConfirm: true },
+        )
+        if (!res.ok) {
+          if (isExtendedInstanceVfsRoot(clean) && res.error?.code === 'not_found') {
+            return { path: clean, entries: [], exists: false }
+          }
+          throw new Error(res.error?.message || `Failed to list ${clean}`)
+        }
+        return res.data
+      }
       throw new Error(`Not a virtual directory: ${path}`)
     }
     const read = async (path: string, tailLines?: number, offset?: number, limit?: number) => {
@@ -596,6 +616,56 @@ export function useAgentToolFactory() {
             error: `game process not found: ${rest}`,
           }
         )
+      if (isExtendedInstanceVfsPath(clean)) {
+        const trailingSlash = path.trimEnd().endsWith('/')
+        if (trailingSlash || isExtendedInstanceVfsRoot(clean)) {
+          return list(clean, offset)
+        }
+        const res = await agentService.invokeDynamicTool(
+          'vfs_read',
+          {
+            instanceId: instancePath,
+            path: clean,
+            ...(typeof offset === 'number' ? { offset: Math.max(0, Math.trunc(offset)) } : {}),
+            ...(typeof limit === 'number' ? { limit: Math.max(1, Math.trunc(limit)) } : {}),
+          },
+          { skipConfirm: true },
+        )
+        if (res.ok) {
+          const data = res.data as {
+            path?: string
+            content?: string
+            hash?: string
+            truncated?: boolean
+          }
+          let content = typeof data?.content === 'string' ? data.content : ''
+          if (typeof tailLines === 'number' && Number.isFinite(tailLines)) {
+            const count = Math.min(Math.max(1, Math.trunc(tailLines)), 2000)
+            content = content.split('\n').slice(-count).join('\n')
+          }
+          return {
+            path: clean,
+            content,
+            revision: data?.hash,
+            ...(data?.truncated ? { truncated: true } : {}),
+          }
+        }
+        const errCode = res.error?.code
+        const errMsg = res.error?.message ?? ''
+        if (errCode === 'validation' || /directory|EISDIR/i.test(errMsg)) {
+          const listRes = await agentService.invokeDynamicTool(
+            'vfs_list',
+            {
+              instanceId: instancePath,
+              path: clean,
+              ...(typeof offset === 'number' ? { offset: Math.max(0, Math.trunc(offset)) } : {}),
+            },
+            { skipConfirm: true },
+          )
+          if (listRes.ok) return listRes.data
+        }
+        throw new Error(errMsg || `File not found: ${clean}`)
+      }
       return { error: `unknown virtual path: ${path}` }
     }
 
@@ -698,6 +768,7 @@ export function useAgentToolFactory() {
         'banned-ips.json',
       ])
       const isConfig = path.startsWith('config/')
+      const isExtendedVfs = isExtendedInstanceVfsPath(path) && !isExtendedInstanceVfsRoot(path)
       const isShaderOptions = path === 'optionsshaders.txt'
       const serverFile = path.startsWith('server/') ? path.slice('server/'.length) : ''
       const isServerFile = serverFiles.has(serverFile)
@@ -705,13 +776,88 @@ export function useAgentToolFactory() {
         ? path.slice('remote/server/'.length)
         : ''
       const isRemoteServerFile = serverFiles.has(remoteServerFile)
-      if (!isInstanceJson && !isConfig && !isServerFile && !isRemoteServerFile && !isShaderOptions)
+      if (
+        !isInstanceJson &&
+        !isConfig &&
+        !isExtendedVfs &&
+        !isServerFile &&
+        !isRemoteServerFile &&
+        !isShaderOptions
+      )
         throw new Error(`Unsupported write path: ${path}`)
 
       const hasContent = typeof args.content === 'string'
       const hasReplacements = Array.isArray(args.replacements)
       if (hasContent === hasReplacements)
         throw new Error('Provide exactly one of content or replacements')
+
+      if (isExtendedVfs) {
+        const creating = Boolean(args.create)
+        if (creating) {
+          if (args.baseRevision !== null)
+            throw new Error('baseRevision must be null when creating a file')
+          if (!hasContent)
+            throw new Error('content is required when creating a new file')
+        } else if (typeof args.baseRevision !== 'string') {
+          throw new Error('baseRevision is required when editing a file')
+        }
+
+        let confirmationDetails: string[] = []
+        if (creating) {
+          const bytes = new TextEncoder().encode(args.content as string).byteLength
+          const diff = summarizeVfsTextChange('', args.content as string)
+          confirmationDetails = diff.details.length ? diff.details : [`${bytes} bytes`]
+        } else {
+          const existing = await agentService.invokeDynamicTool(
+            'vfs_read',
+            { instanceId: instancePath, path },
+            { skipConfirm: true },
+          )
+          if (existing.ok) {
+            const currentContent = String((existing.data as { content?: string })?.content ?? '')
+            const nextContent = hasContent
+              ? (args.content as string)
+              : applyVfsWriteChange(currentContent, { replacements: args.replacements! })
+            const diff = summarizeVfsTextChange(currentContent, nextContent)
+            confirmationDetails = diff.details.length
+              ? diff.details
+              : [`${new TextEncoder().encode(nextContent).byteLength} bytes`]
+          } else {
+            confirmationDetails = [`Edit ${path}`]
+          }
+        }
+
+        await confirmAgentActionForRun(context, {
+          title: creating ? 'Create instance script/config file' : 'Edit instance script/config file',
+          message: `${creating ? 'Create' : 'Write changes to'} ${path}?`,
+          details: confirmationDetails,
+          confirmLabel: creating ? 'Create' : 'Apply',
+          destructive: false,
+        })
+
+        const writeArgs: Record<string, unknown> = {
+          instanceId: instancePath,
+          path,
+          expectedHash: creating ? null : args.baseRevision,
+          ...(hasContent
+            ? { kind: 'content', content: args.content }
+            : { kind: 'replacements', replacements: args.replacements }),
+        }
+        const writeRes = await agentService.invokeDynamicTool('vfs_write', writeArgs, {
+          skipConfirm: true,
+        })
+        if (!writeRes.ok) {
+          throw new Error(writeRes.error?.message || `Failed to write ${path}`)
+        }
+        const writeData = writeRes.data as { path?: string; hash?: string; changeId?: string }
+        return {
+          ok: true,
+          path,
+          oldRevision: creating ? null : args.baseRevision,
+          newRevision: writeData?.hash,
+          ...(writeData?.changeId ? { changeId: writeData.changeId } : {}),
+        }
+      }
 
       if (isInstanceJson) {
         if (args.create) throw new Error('File already exists: instance.json')
@@ -1954,6 +2100,44 @@ export function useAgentToolFactory() {
             limit: input.limit,
           })
         }
+        if (requestedPath && isExtendedInstanceVfsPath(requestedPath)) {
+          const normalizedPath = normalizeVfsPath(requestedPath, context.scope)
+          const offset = typeof input.offset === 'number' ? Math.max(0, Math.trunc(input.offset)) : 0
+          const limit =
+            typeof input.limit === 'number'
+              ? Math.max(1, Math.min(200, Math.trunc(input.limit)))
+              : 200
+          const res = await agentService.invokeDynamicTool(
+            'vfs_grep',
+            {
+              instanceId: context.scope,
+              path: normalizedPath,
+              pattern: input.pattern,
+              ignoreCase: input.ignoreCase,
+              offset,
+              limit,
+            },
+            { skipConfirm: true },
+          )
+          if (!res.ok) {
+            if (res.error?.code === 'not_found') {
+              return { matches: [], offset, limit, hasMore: false }
+            }
+            throw new Error(res.error?.message || `Failed to search ${normalizedPath}`)
+          }
+          const data = res.data as {
+            matches?: unknown[]
+            truncated?: boolean
+            hasMore?: boolean
+          }
+          const matches = Array.isArray(data?.matches) ? data.matches : []
+          return {
+            matches,
+            offset,
+            limit,
+            hasMore: Boolean(data?.hasMore ?? data?.truncated),
+          }
+        }
         return grepAgentInstanceFiles(input, {
           listConfigs: () => optionsService.getInstanceConfigFiles(context.scope),
           readConfig: (file) => optionsService.getInstanceConfig(context.scope, file),
@@ -2281,11 +2465,11 @@ export function useAgentToolFactory() {
       name: 'write',
       label: 'Write',
       description:
-        'Create or edit an allowlisted instance VFS file (config/*, optionsshaders.txt, server/*, remote/server/*) or allowlisted non-runtime fields in instance.json. Read first and pass its returned revision as baseRevision. Provide content for a full rewrite, or replacements for sequential exact literal search/replace edits (first match by default unless all=true).',
+        'Create or edit an allowlisted instance VFS file (config/*, kubejs/*, defaultconfigs/*, scripts/*, datapacks/*, optionsshaders.txt, server/*, remote/server/*) or allowlisted non-runtime fields in instance.json. Read first and pass its returned revision as baseRevision. Provide content for a full rewrite, or replacements for sequential exact literal search/replace edits (first match by default unless all=true).',
       parameters: Schema.Object({
         path: Schema.String({
           description:
-            'Relative instance VFS path, e.g. "instance.json", "config/iris.properties", "optionsshaders.txt", "server/server.properties".',
+            'Relative instance VFS path, e.g. "instance.json", "config/iris.properties", "kubejs/server_scripts/recipes.js", "defaultconfigs/example.toml", "optionsshaders.txt", "server/server.properties".',
         }),
         baseRevision: Schema.Union([Schema.String(), Schema.Null()], {
           description: 'Revision returned by read, or null only when creating a new file.',
@@ -2326,7 +2510,7 @@ export function useAgentToolFactory() {
       name: 'search',
       label: 'Search',
       description:
-        'Search instance VFS files (configs, logs, or returned artifacts/... paths), built-in skills (path: "v:skills"), or dynamic tools (path: "v:tools").',
+        'Search instance VFS files (config/*, kubejs/*, defaultconfigs/*, scripts/*, datapacks/*, logs, crash-reports, or returned artifacts/... paths), built-in skills (path: "v:skills"), or dynamic tools (path: "v:tools").',
       parameters: Schema.Object({
         query: Schema.String({
           minLength: 1,
@@ -2335,7 +2519,7 @@ export function useAgentToolFactory() {
         path: Schema.Optional(
           Schema.String({
             description:
-              'Search scope: "v:skills" to search built-in skills, "v:tools" to filter dynamic tools, or a relative instance VFS path (e.g. "config", "logs", "artifacts/..."). Defaults to instance config/VFS.',
+              'Search scope: "v:skills" to search built-in skills, "v:tools" to filter dynamic tools, or a relative instance VFS path (e.g. "config", "kubejs", "defaultconfigs", "scripts", "datapacks", "logs", "artifacts/..."). Defaults to instance config/VFS.',
           }),
         ),
         prefix: Schema.Optional(

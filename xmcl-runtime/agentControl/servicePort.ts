@@ -31,6 +31,7 @@ export interface XmclControlServices {
       all: Record<string, { name?: string; runtime?: object; version?: string }>
     }>
     createInstance(options: { name: string; runtime?: Record<string, string> }): Promise<string>
+    duplicateInstance?(path: string): Promise<string>
     deleteInstance?(path: string, deleteData?: boolean): Promise<void>
     editInstance?(options: {
       instancePath: string
@@ -157,6 +158,23 @@ export interface XmclControlServices {
   logs: {
     getLogContent(instancePath: string, name: string): Promise<string>
     getServerLogContent(instancePath: string, name: string): Promise<string>
+    listLaunches?(instancePath: string): Promise<
+      Array<{
+        launchId: string
+        side: string
+        version: string
+        state: string
+        exitCode?: number
+        startedAt: number
+        endedAt?: number
+        evidenceFiles?: string[]
+      }>
+    >
+    getLaunchEvidence?(
+      instancePath: string,
+      launchId: string,
+      name: 'game.log' | 'debug.log' | 'crash-report.txt' | 'launcher-output.log',
+    ): Promise<string | undefined>
   }
   commands: {
     dispatch(
@@ -244,6 +262,51 @@ export interface XmclControlServices {
         lastPlayed?: number
       }>
     >
+    importSave?(options: {
+      path: string
+      instancePath: string
+      saveName?: string
+    }): Promise<string>
+    exportSave?(options: {
+      instancePath: string
+      saveName: string
+      destination: string
+      zip?: boolean
+    }): Promise<void>
+    cloneSave?(options: {
+      srcInstancePath: string
+      destInstancePath: string | string[]
+      saveName: string
+      newSaveName?: string
+    }): Promise<void>
+  }
+  versionMetadata?: {
+    getMinecraftVersions(): Promise<{
+      latest: { release: string; snapshot: string }
+      versions: Array<{ id: string; type: string; releaseTime: string }>
+    }>
+    getFabricVersions(): Promise<{
+      loaderVersions: Array<{ version: string; stable?: boolean }>
+    }>
+    getForgeVersions(minecraft: string): Promise<
+      Array<{ version: string; type?: string; date?: string }>
+    >
+    getQuiltVersions(): Promise<{
+      loaderVersions: Array<{ version: string; stable?: boolean }>
+    }>
+    getNeoForgedVersions(minecraft: string): Promise<string[]>
+  }
+  localVersions?: {
+    getLocalVersions(): Promise<{
+      local: Array<{
+        id: string
+        minecraft: string
+        forge?: string
+        fabric?: string
+        quilt?: string
+        neoForged?: string
+      }>
+    }>
   }
   options?: {
     getGameOptions(instancePath: string): Promise<{ resourcePacks?: string[] }>
@@ -1445,5 +1508,238 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       }
       return fallbackSystemInfo()
     },
+    ...(services.instances.duplicateInstance
+      ? {
+          async duplicateInstance(id: ReturnType<typeof asInstanceId>) {
+            const duplicated = await services.instances.duplicateInstance!(id)
+            return { instanceId: asInstanceId(duplicated), from: id }
+          },
+        }
+      : {}),
+    ...(services.versionMetadata
+      ? {
+          async getVersionMetadata(input: {
+            kind: 'minecraft' | 'fabric' | 'forge' | 'quilt' | 'neoforge'
+            minecraft?: string
+            includeSnapshots?: boolean
+            limit?: number
+          }) {
+            const limit = Math.min(Math.max(input.limit ?? 20, 1), 50)
+            const vm = services.versionMetadata!
+            if (input.kind === 'minecraft') {
+              const data = await vm.getMinecraftVersions()
+              const filtered = input.includeSnapshots
+                ? data.versions
+                : data.versions.filter((v) => v.type === 'release')
+              return {
+                kind: 'minecraft' as const,
+                latest: input.includeSnapshots ? data.latest.snapshot : data.latest.release,
+                versions: filtered.slice(0, limit).map((v) => ({
+                  id: v.id,
+                  type: v.type,
+                  releaseTime: v.releaseTime,
+                })),
+              }
+            }
+            if (input.kind === 'fabric') {
+              const data = await vm.getFabricVersions()
+              const versions = data.loaderVersions.slice(0, limit).map((v) => ({
+                id: v.version,
+                stable: v.stable,
+              }))
+              return {
+                kind: 'fabric' as const,
+                latest: data.loaderVersions.find((v) => v.stable)?.version ?? data.loaderVersions[0]?.version,
+                versions,
+              }
+            }
+            if (input.kind === 'quilt') {
+              const data = await vm.getQuiltVersions()
+              const versions = data.loaderVersions.slice(0, limit).map((v) => ({
+                id: v.version,
+                stable: v.stable,
+              }))
+              return {
+                kind: 'quilt' as const,
+                latest: data.loaderVersions.find((v) => v.stable)?.version ?? data.loaderVersions[0]?.version,
+                versions,
+              }
+            }
+            if (input.kind === 'forge') {
+              if (!input.minecraft) {
+                throw Object.assign(new Error('minecraft version is required when kind is "forge".'), {
+                  code: 'validation',
+                  retryable: true,
+                })
+              }
+              const list = await vm.getForgeVersions(input.minecraft)
+              const latest =
+                list.find((v) => v.type === 'recommended')?.version ??
+                list.find((v) => v.type === 'latest')?.version ??
+                list[0]?.version
+              return {
+                kind: 'forge' as const,
+                latest,
+                versions: list.slice(0, limit).map((v) => ({
+                  id: v.version,
+                  type: v.type,
+                  releaseTime: v.date,
+                })),
+              }
+            }
+            // neoforge
+            if (!input.minecraft) {
+              throw Object.assign(new Error('minecraft version is required when kind is "neoforge".'), {
+                code: 'validation',
+                retryable: true,
+              })
+            }
+            const list = await vm.getNeoForgedVersions(input.minecraft)
+            // NeoForge catalog is oldest-first, so newest is at the end
+            const reversed = [...list].reverse()
+            return {
+              kind: 'neoforge' as const,
+              latest: reversed[0],
+              versions: reversed.slice(0, limit).map((id) => ({ id })),
+            }
+          },
+        }
+      : {}),
+    ...(services.localVersions
+      ? {
+          async listLocalVersions() {
+            const state = await services.localVersions!.getLocalVersions()
+            return (state.local ?? []).map((v) => ({
+              id: v.id,
+              minecraft: v.minecraft,
+              ...(v.forge ? { forge: v.forge } : {}),
+              ...(v.fabric ? { fabric: v.fabric } : {}),
+              ...(v.quilt ? { quilt: v.quilt } : {}),
+              ...(v.neoForged ? { neoForged: v.neoForged } : {}),
+            }))
+          },
+        }
+      : {}),
+    ...(services.logs.listLaunches
+      ? {
+          async listLaunches(instanceId: ReturnType<typeof asInstanceId>) {
+            const records = await services.logs.listLaunches!(instanceId)
+            return records.map((r) => ({
+              launchId: r.launchId,
+              side: r.side,
+              version: r.version,
+              state: r.state,
+              ...(typeof r.exitCode === 'number' ? { exitCode: r.exitCode } : {}),
+              startedAt: r.startedAt,
+              ...(typeof r.endedAt === 'number' ? { endedAt: r.endedAt } : {}),
+              evidenceFiles: r.evidenceFiles ?? [],
+            }))
+          },
+        }
+      : {}),
+    ...(services.logs.getLaunchEvidence
+      ? {
+          async readLaunchEvidence(input: {
+            instanceId: ReturnType<typeof asInstanceId>
+            launchId: string
+            evidence: 'game.log' | 'debug.log' | 'crash-report.txt' | 'launcher-output.log'
+            tailLines?: number
+          }) {
+            let launchId = input.launchId
+            if (launchId === 'latest') {
+              if (!services.logs.listLaunches) {
+                throw Object.assign(new Error('Launch history listing is not available to resolve "latest"'), {
+                  code: 'unavailable',
+                  retryable: false,
+                })
+              }
+              const launches = await services.logs.listLaunches(input.instanceId)
+              if (!launches.length) {
+                throw Object.assign(new Error('No launch history found for this instance'), {
+                  code: 'not_found',
+                  retryable: false,
+                })
+              }
+              launchId = launches[0].launchId
+            }
+            const content = await services.logs.getLaunchEvidence!(input.instanceId, launchId, input.evidence)
+            if (content === undefined) {
+              throw Object.assign(
+                new Error(`Evidence "${input.evidence}" not found for launch "${launchId}"`),
+                { code: 'not_found', retryable: false },
+              )
+            }
+            const limit = Math.min(Math.max(input.tailLines ?? 200, 1), 2000)
+            const allLines = content.split(/\r?\n/)
+            const truncated = allLines.length > limit
+            const lines = truncated ? allLines.slice(-limit) : allLines
+            return {
+              launchId,
+              evidence: input.evidence,
+              lines,
+              truncated,
+              returned: lines.length,
+            }
+          },
+        }
+      : {}),
+    ...(services.saves?.importSave
+      ? {
+          async importWorld(input: {
+            instanceId: ReturnType<typeof asInstanceId>
+            path: string
+            name?: string
+          }) {
+            const path = await services.saves!.importSave!({
+              instancePath: input.instanceId,
+              path: input.path,
+              ...(input.name ? { saveName: input.name } : {}),
+            })
+            return { path }
+          },
+        }
+      : {}),
+    ...(services.saves?.exportSave
+      ? {
+          async exportWorld(input: {
+            instanceId: ReturnType<typeof asInstanceId>
+            world: string
+            destination: string
+            zip?: boolean
+          }) {
+            const zip = input.zip ?? true
+            await services.saves!.exportSave!({
+              instancePath: input.instanceId,
+              saveName: input.world,
+              destination: input.destination,
+              zip,
+            })
+            return { destination: input.destination, zip }
+          },
+        }
+      : {}),
+    ...(services.saves?.cloneSave
+      ? {
+          async cloneWorld(input: {
+            instanceId: ReturnType<typeof asInstanceId>
+            world: string
+            name: string
+            destinationInstanceId?: ReturnType<typeof asInstanceId>
+          }) {
+            const destinationInstanceId = input.destinationInstanceId ?? input.instanceId
+            await services.saves!.cloneSave!({
+              srcInstancePath: input.instanceId,
+              destInstancePath: destinationInstanceId,
+              saveName: input.world,
+              newSaveName: input.name,
+            })
+            return {
+              world: input.world,
+              name: input.name,
+              destinationInstanceId,
+            }
+          },
+        }
+      : {}),
   }
 }

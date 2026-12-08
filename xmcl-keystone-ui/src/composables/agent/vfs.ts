@@ -100,6 +100,22 @@ export function normalizeVfsListPath(path: string, instancePath?: string) {
   return path.replace(/^\.\//, '').replace(/\/$/, '')
 }
 
+export const EXTENDED_VFS_ROOTS = ['kubejs', 'defaultconfigs', 'scripts', 'datapacks'] as const
+
+export type ExtendedVfsRoot = (typeof EXTENDED_VFS_ROOTS)[number]
+
+export function isExtendedInstanceVfsPath(cleanPath: string): boolean {
+  const normalized = cleanPath.replace(/^\.\//, '').replace(/\/+$/, '')
+  return EXTENDED_VFS_ROOTS.some(
+    root => normalized === root || normalized.startsWith(`${root}/`),
+  )
+}
+
+export function isExtendedInstanceVfsRoot(cleanPath: string): boolean {
+  const normalized = cleanPath.replace(/^\.\//, '').replace(/\/+$/, '')
+  return (EXTENDED_VFS_ROOTS as readonly string[]).includes(normalized)
+}
+
 export function normalizeVfsPath(path: string, instancePath?: string) {
   assertRelativeVfsPath(path, instancePath)
   const normalized = path.replace(/^\.\//, '').replace(/\/$/, '')

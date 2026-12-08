@@ -374,6 +374,90 @@ export const resourceToggleSchema = toolObject('resource_toggle', {
       ),
 })
 
+export const versionMetadataSchema = toolObject('version_metadata', {
+    kind: z
+      .enum(['minecraft', 'fabric', 'forge', 'quilt', 'neoforge'])
+      .describe('Version catalog to query: minecraft, fabric, forge, quilt, or neoforge.'),
+    minecraft: z
+      .string()
+      .min(1)
+      .optional()
+      .describe('Minecraft version. Required for forge and neoforge; optional filter for others.'),
+    includeSnapshots: z
+      .boolean()
+      .optional()
+      .describe('Include snapshot releases when kind is minecraft. Defaults to false.'),
+    limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(50)
+      .optional()
+      .describe('Maximum number of versions to return. Defaults to 20, maximum 50.'),
+})
+
+export const launchEvidenceReadSchema = toolObject('launch_evidence_read', {
+    instanceId: instanceIdSchema,
+    launchId: z
+      .string()
+      .min(1)
+      .describe('Launch id from launches_list, or "latest" for the most recent launch.'),
+    evidence: z
+      .enum(['game.log', 'debug.log', 'crash-report.txt', 'launcher-output.log'])
+      .describe('Evidence file to read from the launch record.'),
+    tailLines: z
+      .number()
+      .int()
+      .positive()
+      .max(2000)
+      .optional()
+      .describe('Maximum trailing lines to return. Defaults to 200, maximum 2000.'),
+})
+
+export const worldsImportSchema = toolObject('worlds_import', {
+    instanceId: instanceIdSchema,
+    path: z
+      .string()
+      .min(1)
+      .describe('Absolute filesystem path to a Minecraft world directory or zip archive.'),
+    name: z
+      .string()
+      .min(1)
+      .optional()
+      .describe('Optional target world folder name inside the instance saves directory.'),
+})
+
+export const worldsExportSchema = toolObject('worlds_export', {
+    instanceId: instanceIdSchema,
+    world: z
+      .string()
+      .min(1)
+      .describe('World folder name inside the instance saves directory (from saves_list).'),
+    destination: z
+      .string()
+      .min(1)
+      .describe('Absolute destination path for the exported zip file or directory.'),
+    zip: z
+      .boolean()
+      .optional()
+      .describe('When true (the default), export as a zip archive. When false, copy as a directory.'),
+})
+
+export const worldsCloneSchema = toolObject('worlds_clone', {
+    instanceId: instanceIdSchema,
+    world: z
+      .string()
+      .min(1)
+      .describe('Source world folder name inside the instance saves directory (from saves_list).'),
+    name: z
+      .string()
+      .min(1)
+      .describe('New world folder name for the cloned save.'),
+    destinationInstanceId: instanceIdSchema
+      .optional()
+      .describe('Optional target instance id. Omit to clone into the same instance.'),
+})
+
 const aliases: Record<string, Record<string, string>> = {
   instances_create: {
     version: 'minecraft',
