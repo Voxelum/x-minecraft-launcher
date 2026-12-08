@@ -1,8 +1,8 @@
 import {
   AgentServiceKey,
   type AgentId,
+  type LlmToolDefinition,
 } from '@xmcl/runtime-api'
-import type { Tool } from '@earendil-works/pi-ai'
 import { useService } from '../service'
 import { buildAgentSystemPrompt, type AgentPromptSessionContext, type XmclBuiltInAgentContext } from './prompt'
 import { createAgentId } from './protocol'
@@ -13,7 +13,7 @@ export interface OneShotToolCallOptions {
   role: Parameters<typeof buildAgentSystemPrompt>[0]['role']
   locale?: string
   sessionContext?: AgentPromptSessionContext
-  tool: Tool
+  tool: LlmToolDefinition
   userPrompt: string
   settings: ReturnType<typeof useAgentSettings>
   signal?: AbortSignal

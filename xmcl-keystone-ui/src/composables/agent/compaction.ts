@@ -1,7 +1,34 @@
-import { DEFAULT_COMPACTION_SETTINGS, estimateTokens } from '@earendil-works/pi-agent-core'
-import { AGENT_MODEL_CONTEXT_WINDOW, type AgentMessage } from '@xmcl/runtime-api'
-import type { Message } from '@earendil-works/pi-ai'
+import { AGENT_MODEL_CONTEXT_WINDOW, type AgentMessage, type LlmMessage } from '@xmcl/runtime-api'
 import { AGENT_COMPACTION_MESSAGE_NAME, toPiMessage } from './protocol'
+
+export const DEFAULT_COMPACTION_SETTINGS = {
+  keepRecentTokens: 20_000,
+} as const
+
+export function estimateTokens(message: LlmMessage): number {
+  let chars = 0
+  if (message.role === 'user') {
+    if (typeof message.content === 'string') {
+      chars += message.content.length
+    } else {
+      for (const part of message.content) {
+        if (part.type === 'text') chars += part.text.length
+        else chars += 4800
+      }
+    }
+  } else if (message.role === 'assistant') {
+    for (const part of message.content) {
+      if (part.type === 'text') chars += part.text.length
+      else if (part.type === 'thinking') chars += part.thinking.length
+      else if (part.type === 'toolCall') chars += part.name.length + JSON.stringify(part.arguments ?? {}).length
+    }
+  } else if (message.role === 'toolResult') {
+    for (const part of message.content) {
+      if (part.type === 'text') chars += part.text.length
+    }
+  }
+  return Math.ceil(chars / 4)
+}
 
 export interface AgentCompactionPreparation {
   messagesToSummarize: AgentMessage[]
@@ -79,8 +106,8 @@ export function compactedMessages(preparation: AgentCompactionPreparation, summa
   ]
 }
 
-export function toCompactionInput(messages: AgentMessage[], provider: string, model: string): Message[] {
+export function toCompactionInput(messages: AgentMessage[], provider: string, model: string): LlmMessage[] {
   return messages
     .map(message => toPiMessage(message, provider, model))
-    .filter((message): message is Message => !!message)
+    .filter((message): message is LlmMessage => !!message)
 }

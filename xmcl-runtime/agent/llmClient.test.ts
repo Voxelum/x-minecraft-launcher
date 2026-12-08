@@ -1,10 +1,8 @@
 import {
   BUILTIN_AGENT_ENDPOINT,
   BUILTIN_AGENT_MODEL,
-  BUILTIN_AGENT_ORIGIN,
   type AgentOneShotToolCallOptions,
 } from '@xmcl/runtime-api'
-import type { AssistantMessage, ProviderStreams } from '@earendil-works/pi-ai'
 import { describe, expect, test, vi } from 'vitest'
 import { executeOneShotToolCall, resolveCustomAgentBaseUrl } from './llmClient'
 
@@ -29,32 +27,62 @@ function createBaseOptions(overrides: Partial<AgentOneShotToolCallOptions> = {})
   }
 }
 
-function createAssistantMessage(overrides: Partial<AssistantMessage> = {}): AssistantMessage {
-  return {
-    role: 'assistant',
-    content: [
-      {
-        type: 'toolCall',
-        id: 'call_1',
-        name: 'propose_modpack_release',
-        arguments: { version: '1.2.3', changelog: '- Fixed bugs' },
-      },
-    ],
-    api: 'openai-completions',
-    provider: 'xmcl',
-    model: BUILTIN_AGENT_MODEL,
-    usage: {
-      input: 10,
-      output: 20,
-      cacheRead: 0,
-      cacheWrite: 0,
-      totalTokens: 30,
-      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
+function createSseResponse(chunks: string[]): Response {
+  const encoder = new TextEncoder()
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      for (const chunk of chunks) {
+        controller.enqueue(encoder.encode(chunk))
+      }
+      controller.close()
     },
-    stopReason: 'toolUse',
-    timestamp: Date.now(),
-    ...overrides,
-  }
+  })
+  return new Response(stream, {
+    status: 200,
+    headers: { 'content-type': 'text/event-stream' },
+  })
+}
+
+function createOpenAIToolCallResponse(
+  name = 'propose_modpack_release',
+  args: Record<string, unknown> = { version: '1.2.3', changelog: '- Fixed bugs' },
+): Response {
+  return createSseResponse([
+    `data: ${JSON.stringify({
+      choices: [{
+        delta: {
+          tool_calls: [{
+            index: 0,
+            id: 'call_1',
+            type: 'function',
+            function: { name, arguments: JSON.stringify(args) },
+          }],
+        },
+        finish_reason: 'tool_calls',
+      }],
+    })}\n\n`,
+    'data: [DONE]\n\n',
+  ])
+}
+
+function createAnthropicToolCallResponse(
+  name = 'propose_modpack_release',
+  args: Record<string, unknown> = { version: '1.2.3', changelog: '- Fixed bugs' },
+): Response {
+  return createSseResponse([
+    `event: content_block_start\ndata: ${JSON.stringify({
+      type: 'content_block_start',
+      index: 0,
+      content_block: { type: 'tool_use', id: 'toolu_1', name, input: {} },
+    })}\n\n`,
+    `event: content_block_delta\ndata: ${JSON.stringify({
+      type: 'content_block_delta',
+      index: 0,
+      delta: { type: 'input_json_delta', partial_json: JSON.stringify(args) },
+    })}\n\n`,
+    `event: content_block_stop\ndata: ${JSON.stringify({ type: 'content_block_stop', index: 0 })}\n\n`,
+    `event: message_delta\ndata: ${JSON.stringify({ type: 'message_delta', delta: { stop_reason: 'tool_use' }, usage: { output_tokens: 20 } })}\n\n`,
+  ])
 }
 
 describe('resolveCustomAgentBaseUrl', () => {
@@ -85,9 +113,16 @@ describe('resolveCustomAgentBaseUrl', () => {
 
 describe('executeOneShotToolCall', () => {
   test('builtin mode attaches XMCL auth headers and xmclAgent payload context', async () => {
-    const streamSimple = vi.fn(() => ({
-      result: vi.fn().mockResolvedValue(createAssistantMessage()),
-    })) as unknown as ProviderStreams['streamSimple']
+    let capturedUrl = ''
+    let capturedHeaders: Record<string, string> = {}
+    let capturedBody: Record<string, unknown> = {}
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      capturedUrl = String(input)
+      capturedHeaders = (init?.headers ?? {}) as Record<string, string>
+      capturedBody = JSON.parse(String(init?.body ?? '{}'))
+      return createOpenAIToolCallResponse()
+    }) as unknown as typeof globalThis.fetch
+
     const resolveXmclAuth = vi.fn().mockResolvedValue({
       accessToken: 'secret-token',
       accountId: 'acc-42',
@@ -101,7 +136,7 @@ describe('executeOneShotToolCall', () => {
       {
         resolveProvider: async () => ({ mode: 'builtin' }),
         resolveXmclAuth,
-        resolveProviderApi: () => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams),
+        fetch: fetchMock,
       },
     )
 
@@ -110,41 +145,28 @@ describe('executeOneShotToolCall', () => {
       method: 'POST',
       url: BUILTIN_AGENT_ENDPOINT,
     })
-
-    const [model, context, streamOptions] = (streamSimple as any).mock.calls[0]
-    expect(model.api).toBe('openai-completions')
-    expect(model.id).toBe(BUILTIN_AGENT_MODEL)
-    expect(model.baseUrl).toBe(`${BUILTIN_AGENT_ORIGIN}/v1`)
-    expect(model.compat).toEqual({
-      supportsDeveloperRole: false,
-      supportsUsageInStreaming: true,
-    })
-    expect(model.headers).toEqual({
+    expect(capturedUrl).toBe(BUILTIN_AGENT_ENDPOINT)
+    expect(capturedHeaders).toMatchObject({
       Authorization: 'DPoP secret-token',
       'x-xmcl-account-id': 'acc-42',
       DPoP: 'proof-jwt',
     })
-    expect(context.systemPrompt).toBe('You are a helpful assistant.')
-    expect(context.tools).toHaveLength(1)
-    expect(streamOptions.onPayload).toBeTypeOf('function')
-    expect(streamOptions.onPayload({
-      model: BUILTIN_AGENT_MODEL,
-      messages: [
-        { role: 'system', content: 'You are a helpful assistant.' },
-        { role: 'developer', content: 'dev prompt' },
-        { role: 'user', content: 'Generate a release changelog.' },
-      ],
-    })).toEqual({
-      model: BUILTIN_AGENT_MODEL,
-      messages: [{ role: 'user', content: 'Generate a release changelog.' }],
-      xmcl: builtInContext,
-    })
+    expect(capturedBody.model).toBe(BUILTIN_AGENT_MODEL)
+    expect(capturedBody.messages).toEqual([{ role: 'user', content: 'Generate a release changelog.' }])
+    expect(capturedBody.xmcl).toEqual(builtInContext)
   })
 
   test('builtin mode supports custom builtinOrigin and providerOverride', async () => {
-    const streamSimple = vi.fn(() => ({
-      result: vi.fn().mockResolvedValue(createAssistantMessage()),
-    })) as unknown as ProviderStreams['streamSimple']
+    let capturedUrl = ''
+    let capturedHeaders: Record<string, string> = {}
+    let capturedBody: Record<string, unknown> = {}
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      capturedUrl = String(input)
+      capturedHeaders = (init?.headers ?? {}) as Record<string, string>
+      capturedBody = JSON.parse(String(init?.body ?? '{}'))
+      return createOpenAIToolCallResponse()
+    }) as unknown as typeof globalThis.fetch
+
     const resolveXmclAuth = vi.fn().mockResolvedValue({
       accessToken: 'staging-token',
       accountId: 'acc-99',
@@ -156,7 +178,7 @@ describe('executeOneShotToolCall', () => {
     await executeOneShotToolCall(createBaseOptions({ builtInContext }), {
       resolveProvider: async () => ({ mode: 'builtin' }),
       resolveXmclAuth,
-      resolveProviderApi: () => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams),
+      fetch: fetchMock,
       builtinOrigin: 'https://staging-api.xmcl.app',
       providerOverride: 'deepseek',
     })
@@ -165,29 +187,26 @@ describe('executeOneShotToolCall', () => {
       method: 'POST',
       url: 'https://staging-api.xmcl.app/v1/chat/completions',
     })
-    const [model, , streamOptions] = (streamSimple as any).mock.calls[0]
-    expect(model.baseUrl).toBe('https://staging-api.xmcl.app/v1')
-    expect(model.headers).toEqual({
+    expect(capturedUrl).toBe('https://staging-api.xmcl.app/v1/chat/completions')
+    expect(capturedHeaders).toMatchObject({
       Authorization: 'DPoP staging-token',
       'x-xmcl-account-id': 'acc-99',
       DPoP: 'staging-proof',
       'x-xmcl-ai-provider': 'deepseek',
     })
-    expect(streamOptions.onPayload({
-      model: BUILTIN_AGENT_MODEL,
-      messages: [{ role: 'system', content: 'sys' }, { role: 'user', content: 'hi' }],
-    })).toEqual({
-      model: BUILTIN_AGENT_MODEL,
-      messages: [{ role: 'user', content: 'hi' }],
-      xmcl: { ...builtInContext, provider: 'deepseek' },
-    })
+    expect(capturedBody.xmcl).toEqual({ ...builtInContext, provider: 'deepseek' })
   })
 
   test('custom mode with OpenAI endpoint passes baseUrl and apiKey', async () => {
-    const streamSimple = vi.fn(() => ({
-      result: vi.fn().mockResolvedValue(createAssistantMessage()),
-    })) as unknown as ProviderStreams['streamSimple']
-    const resolveProviderApi = vi.fn(() => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams))
+    let capturedUrl = ''
+    let capturedHeaders: Record<string, string> = {}
+    let capturedBody: Record<string, unknown> = {}
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      capturedUrl = String(input)
+      capturedHeaders = (init?.headers ?? {}) as Record<string, string>
+      capturedBody = JSON.parse(String(init?.body ?? '{}'))
+      return createOpenAIToolCallResponse()
+    }) as unknown as typeof globalThis.fetch
 
     const result = await executeOneShotToolCall(createBaseOptions(), {
       resolveProvider: async () => ({
@@ -197,25 +216,26 @@ describe('executeOneShotToolCall', () => {
         api: 'openai-completions',
         apiKey: 'sk-test-key',
       }),
-      resolveProviderApi,
+      fetch: fetchMock,
     })
 
     expect(result).toEqual({ version: '1.2.3', changelog: '- Fixed bugs' })
-    expect(resolveProviderApi).toHaveBeenCalledWith('openai-completions')
-    const [model, , streamOptions] = (streamSimple as any).mock.calls[0]
-    expect(model.baseUrl).toBe('https://api.openai.com/v1')
-    expect(model.id).toBe('gpt-4o')
-    expect(streamOptions.apiKey).toBe('sk-test-key')
-    expect(streamOptions.onPayload).toBeUndefined()
+    expect(capturedUrl).toBe('https://api.openai.com/v1/chat/completions')
+    expect(capturedHeaders.authorization).toBe('Bearer sk-test-key')
+    expect(capturedBody.model).toBe('gpt-4o')
+    expect(capturedBody.xmcl).toBeUndefined()
   })
 
   test('custom mode with Anthropic endpoint normalizes baseUrl and selects anthropic-messages', async () => {
-    const streamSimple = vi.fn(() => ({
-      result: vi.fn().mockResolvedValue(createAssistantMessage({ api: 'anthropic-messages' })),
-    })) as unknown as ProviderStreams['streamSimple']
-    const resolveProviderApi = vi.fn(() => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams))
+    let capturedUrl = ''
+    let capturedHeaders: Record<string, string> = {}
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      capturedUrl = String(input)
+      capturedHeaders = (init?.headers ?? {}) as Record<string, string>
+      return createAnthropicToolCallResponse()
+    }) as unknown as typeof globalThis.fetch
 
-    await executeOneShotToolCall(createBaseOptions(), {
+    const result = await executeOneShotToolCall(createBaseOptions(), {
       resolveProvider: async () => ({
         mode: 'custom',
         endpoint: 'https://api.anthropic.com/v1/messages',
@@ -223,20 +243,21 @@ describe('executeOneShotToolCall', () => {
         api: 'anthropic-messages',
         apiKey: 'sk-ant-test',
       }),
-      resolveProviderApi,
+      fetch: fetchMock,
     })
 
-    expect(resolveProviderApi).toHaveBeenCalledWith('anthropic-messages')
-    const [model, , streamOptions] = (streamSimple as any).mock.calls[0]
-    expect(model.baseUrl).toBe('https://api.anthropic.com')
-    expect(model.api).toBe('anthropic-messages')
-    expect(streamOptions.apiKey).toBe('sk-ant-test')
+    expect(result).toEqual({ version: '1.2.3', changelog: '- Fixed bugs' })
+    expect(capturedUrl).toBe('https://api.anthropic.com/v1/messages')
+    expect(capturedHeaders['x-api-key']).toBe('sk-ant-test')
+    expect(capturedHeaders['anthropic-version']).toBe('2023-06-01')
   })
 
   test('custom mode with local endpoint without apiKey uses "local" placeholder key', async () => {
-    const streamSimple = vi.fn(() => ({
-      result: vi.fn().mockResolvedValue(createAssistantMessage()),
-    })) as unknown as ProviderStreams['streamSimple']
+    let capturedHeaders: Record<string, string> = {}
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      capturedHeaders = (init?.headers ?? {}) as Record<string, string>
+      return createOpenAIToolCallResponse()
+    }) as unknown as typeof globalThis.fetch
 
     await executeOneShotToolCall(createBaseOptions(), {
       resolveProvider: async () => ({
@@ -246,18 +267,20 @@ describe('executeOneShotToolCall', () => {
         api: 'openai-completions',
         apiKey: '',
       }),
-      resolveProviderApi: () => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams),
+      fetch: fetchMock,
     })
 
-    const [model, , streamOptions] = (streamSimple as any).mock.calls[0]
-    expect(model.baseUrl).toBe('http://localhost:11434/v1')
-    expect(streamOptions.apiKey).toBe('local')
+    expect(capturedHeaders.authorization).toBe('Bearer local')
   })
 
-  test('throws AbortError when stream stops with aborted', async () => {
-    const streamSimple = vi.fn(() => ({
-      result: vi.fn().mockResolvedValue(createAssistantMessage({ stopReason: 'aborted', content: [] })),
-    })) as unknown as ProviderStreams['streamSimple']
+  test('throws AbortError when signal is aborted', async () => {
+    const controller = new AbortController()
+    const fetchMock = vi.fn(async () => {
+      controller.abort()
+      const err = new Error('Aborted')
+      err.name = 'AbortError'
+      throw err
+    }) as unknown as typeof globalThis.fetch
 
     await expect(executeOneShotToolCall(createBaseOptions(), {
       resolveProvider: async () => ({
@@ -267,17 +290,18 @@ describe('executeOneShotToolCall', () => {
         api: 'openai-completions',
         apiKey: '',
       }),
-      resolveProviderApi: () => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams),
+      fetch: fetchMock,
+      signal: controller.signal,
     })).rejects.toMatchObject({ name: 'AbortError' })
   })
 
   test('throws descriptive error when AI does not call the expected tool', async () => {
-    const streamSimple = vi.fn(() => ({
-      result: vi.fn().mockResolvedValue(createAssistantMessage({
-        stopReason: 'stop',
-        content: [{ type: 'text', text: 'Here is your changelog.' }],
-      })),
-    })) as unknown as ProviderStreams['streamSimple']
+    const fetchMock = vi.fn(async () => createSseResponse([
+      `data: ${JSON.stringify({
+        choices: [{ delta: { content: 'Here is your changelog.' }, finish_reason: 'stop' }],
+      })}\n\n`,
+      'data: [DONE]\n\n',
+    ])) as unknown as typeof globalThis.fetch
 
     await expect(executeOneShotToolCall(createBaseOptions(), {
       resolveProvider: async () => ({
@@ -287,7 +311,7 @@ describe('executeOneShotToolCall', () => {
         api: 'openai-completions',
         apiKey: '',
       }),
-      resolveProviderApi: () => ({ stream: streamSimple, streamSimple } as unknown as ProviderStreams),
+      fetch: fetchMock,
     })).rejects.toThrow('The AI did not call propose_modpack_release.')
   })
 })

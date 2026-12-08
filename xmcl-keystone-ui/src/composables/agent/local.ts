@@ -1,35 +1,26 @@
-import { Agent, type AgentEvent, type AgentTool } from '@earendil-works/pi-agent-core'
 import {
   AGENT_MODEL_CONTEXT_WINDOW,
-  DEFAULT_AGENT_API,
-  type AgentProviderApi,
-} from '@xmcl/runtime-api'
-import {
-  type Api,
-  type AssistantMessage,
-  type Message,
-  type ProviderStreams,
-  type SimpleStreamOptions,
-  type StreamFunction,
-} from '@earendil-works/pi-ai'
-import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
-import { openAIResponsesApi } from '@earendil-works/pi-ai/api/openai-responses.lazy'
-import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
-import { googleGenerativeAIApi } from '@earendil-works/pi-ai/api/google-generative-ai.lazy'
-import {
   AgentServiceKey,
+  DEFAULT_AGENT_API,
+  streamLlmCompletion,
   type AgentConversationKey,
   type AgentId,
   type AgentMessage,
+  type AgentProviderApi,
   type AgentRunEvent,
   type AgentRunTrace,
   type BuiltinAgentUpstreamProvider,
+  type LlmMessage,
+  type LlmModelConfig,
+  type LlmRequestContext,
+  type LlmStreamOptions,
 } from '@xmcl/runtime-api'
 import { computed, onUnmounted, ref, shallowRef, type Ref } from 'vue'
 import { useService } from '../service'
 import { registerAgentRunning } from '../agentChat'
 import { agentDebug } from './debug'
 import { AGENT_COMPACTION_SYSTEM_PROMPT, compactedMessages, estimateAgentContextTokens, prepareAgentCompaction, toCompactionInput } from './compaction'
+import { runAgentLoop, type AgentLoopEvent, type AgentTool } from './loop'
 import { buildAgentSystemPrompt, createXmclBuiltInPayload, type AgentPromptSessionContext, type XmclBuiltInAgentContext } from './prompt'
 import { contentText, createAgentId, createAgentModel, fromPiMessage, getAgentContextTokens, resolveAgentTransportBaseUrl, toPiMessage } from './protocol'
 import { useAgentSettings } from './settings'
@@ -48,31 +39,6 @@ import {
   setAgentRunTelemetryTools,
   type AgentRunTelemetryState,
 } from './telemetry'
-
-const providerApiCache = new Map<AgentProviderApi, ProviderStreams>()
-
-export function resolveAgentProviderApi(api: AgentProviderApi = DEFAULT_AGENT_API): ProviderStreams {
-  const cached = providerApiCache.get(api)
-  if (cached) return cached
-  let streams: ProviderStreams
-  switch (api) {
-    case 'openai-responses':
-      streams = openAIResponsesApi()
-      break
-    case 'anthropic-messages':
-      streams = anthropicMessagesApi()
-      break
-    case 'google-generative-ai':
-      streams = googleGenerativeAIApi()
-      break
-    case 'openai-completions':
-    default:
-      streams = openAICompletionsApi()
-      break
-  }
-  providerApiCache.set(api, streams)
-  return streams
-}
 
 export interface AgentRunContext {
   agentId: AgentId
@@ -124,7 +90,8 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   const contextUsage = ref<AgentContextUsage>({ usedTokens: 0, contextWindow: AGENT_MODEL_CONTEXT_WINDOW })
   const providerOverride = ref<BuiltinAgentUpstreamProvider | undefined>(undefined)
   let currentScope = options.getScope()
-  let activeAgent: Agent | undefined
+  let activeAbortController: AbortController | undefined
+  let activeRunPromise: Promise<unknown> | undefined
   let currentRunId = ''
   let eventSeq = 0
   let streamingIndex = -1
@@ -133,13 +100,12 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   let activeBuiltInContext: XmclBuiltInAgentContext | undefined
   let activeRunTelemetry: AgentRunTelemetryState | undefined
 
-  const streamFn: StreamFunction<Api, SimpleStreamOptions> = (model, context, streamOptions) => {
+  const streamFn = (model: LlmModelConfig, context: LlmRequestContext, streamOptions?: LlmStreamOptions) => {
     const api = (settings.mode.value === 'builtin' ? DEFAULT_AGENT_API : settings.resolvedApi.value) as AgentProviderApi
-    const providerApi = resolveAgentProviderApi(api)
     const transportModel = createAgentModel(resolveAgentTransportBaseUrl(api), model.id, api)
     if (activeRunTelemetry) recordAgentProviderRequest(activeRunTelemetry)
     const override = settings.mode.value === 'builtin' ? providerOverride.value : undefined
-    return providerApi.streamSimple(transportModel, context, {
+    return streamLlmCompletion(transportModel, context, {
       ...streamOptions,
       apiKey: 'runtime-managed',
       headers: override
@@ -154,7 +120,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
             return createXmclBuiltInPayload(payload, builtInContext)
           }
         : streamOptions?.onPayload,
-      onResponse: async (response, responseModel) => {
+      onResponse: async (response) => {
         if (activeRunTelemetry) {
           recordAgentProviderResponse(activeRunTelemetry, response.status, response.headers)
           agentDebug('provider-response', {
@@ -163,19 +129,21 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
             model: activeRunTelemetry.upstreamModel,
           })
         }
-        await streamOptions?.onResponse?.(response, responseModel)
+        await streamOptions?.onResponse?.(response)
       },
     })
   }
 
   const key = (scope = currentScope): AgentConversationKey => ({ agentId: options.agentId, scope })
 
+  async function abortAndWait() {
+    activeAbortController?.abort()
+    await activeRunPromise?.catch(() => undefined)
+  }
+
   async function load(scope = options.getScope()) {
     const version = ++loadVersion
-    if (activeAgent) {
-      activeAgent.abort()
-      await activeAgent.waitForIdle().catch(() => undefined)
-    }
+    await abortAndWait()
     const conversation = await service.getConversation(key(scope))
     if (version !== loadVersion) return
     currentScope = scope
@@ -198,7 +166,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     await service.appendConversationMessages(key(), [message])
   }
 
-  async function applyAgentEvent(event: AgentEvent) {
+  async function applyAgentEvent(event: AgentLoopEvent) {
     if (event.type === 'message_update') {
       if (event.message.role !== 'assistant') return
       const message = fromPiMessage(event.message)
@@ -249,8 +217,9 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     previousMessages: AgentMessage[],
     systemPrompt: string,
     pendingInput: string,
-    providerModel: ReturnType<typeof createAgentModel>,
+    providerModel: LlmModelConfig,
     requestContext: XmclBuiltInAgentContext,
+    externalSignal?: AbortSignal,
   ) {
     const contextTokens = estimateAgentContextTokens(
       previousMessages,
@@ -262,18 +231,11 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     const preparation = prepareAgentCompaction(previousMessages, contextTokens, providerModel.provider, providerModel.id)
     if (!preparation) return { messages: previousMessages, compacted: false }
 
-    const summarizer = new Agent({
-      initialState: {
-        systemPrompt: AGENT_COMPACTION_SYSTEM_PROMPT,
-        model: providerModel,
-        thinkingLevel: 'off',
-        tools: [],
-        messages: toCompactionInput(preparation.messagesToSummarize, providerModel.provider, providerModel.id),
-      },
-      streamFn,
-      sessionId: createAgentId(),
-    })
-    activeAgent = summarizer
+    const controller = new AbortController()
+    const onExternalAbort = () => controller.abort()
+    externalSignal?.addEventListener('abort', onExternalAbort, { once: true })
+    activeAbortController = controller
+
     const previousBuiltInContext = activeBuiltInContext
     activeBuiltInContext = {
       promptVersion: 1,
@@ -281,24 +243,44 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
       locale: requestContext.locale,
     }
     running.value = true
-    try {
-      await summarizer.prompt('Summarize the conversation above as a concise checkpoint. Preserve goals, constraints, completed work, exact paths and identifiers, current blockers, and next steps. Do not continue the conversation.')
-      const response = [...summarizer.state.messages].reverse().find((message): message is AssistantMessage => message.role === 'assistant')
-      const summary = response ? contentText(response.content).trim() : ''
-      if (!summary || response?.stopReason === 'error' || response?.stopReason === 'aborted') {
-        throw new Error(response?.errorMessage || `Context compaction ${response?.stopReason ?? 'returned no summary'}`)
+    const runPromise = (async () => {
+      const inputMessages = toCompactionInput(preparation.messagesToSummarize, providerModel.provider, providerModel.id)
+      const response = await streamFn(
+        providerModel,
+        {
+          systemPrompt: AGENT_COMPACTION_SYSTEM_PROMPT,
+          messages: [
+            ...inputMessages,
+            {
+              role: 'user',
+              content: 'Summarize the conversation above as a concise checkpoint. Preserve goals, constraints, completed work, exact paths and identifiers, current blockers, and next steps. Do not continue the conversation.',
+              timestamp: Date.now(),
+            },
+          ],
+        },
+        { signal: controller.signal },
+      )
+      const summary = contentText(response.content).trim()
+      if (!summary || response.stopReason === 'error' || response.stopReason === 'aborted') {
+        throw new Error(response.errorMessage || `Context compaction ${response.stopReason ?? 'returned no summary'}`)
       }
       const nextMessages = compactedMessages(preparation, summary)
       await service.replaceConversationMessages(key(), nextMessages)
       messages.value = nextMessages
       contextUsage.value = {
         usedTokens: estimateAgentContextTokens(nextMessages, systemPrompt, pendingInput, providerModel.provider, providerModel.id),
-        contextWindow: providerModel.contextWindow,
+        contextWindow: providerModel.contextWindow ?? AGENT_MODEL_CONTEXT_WINDOW,
       }
       return { messages: nextMessages, compacted: true }
+    })()
+    activeRunPromise = runPromise
+    try {
+      return await runPromise
     } finally {
+      externalSignal?.removeEventListener('abort', onExternalAbort)
       activeBuiltInContext = previousBuiltInContext
-      if (activeAgent === summarizer) activeAgent = undefined
+      if (activeAbortController === controller) activeAbortController = undefined
+      if (activeRunPromise === runPromise) activeRunPromise = undefined
       running.value = false
     }
   }
@@ -317,6 +299,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     const telemetry = createAgentRunTelemetryState(startedAt)
     const providerApi = settings.resolvedApi.value
     const providerModel = createAgentModel(settings.resolvedEndpoint.value, settings.resolvedModel.value, providerApi)
+    const contextWindow = providerModel.contextWindow ?? AGENT_MODEL_CONTEXT_WINDOW
     let documentCount = 0
     let turnCount = 0
     let inputTokens = 0
@@ -358,198 +341,209 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     }
 
     try {
-    const runContext: AgentRunContext = {
-      agentId: options.agentId,
-      scope,
-      permissionScope,
-      locale: options.getLocale(),
-      userId: options.getUserId?.(),
-    }
-    const createdTools = wrapAgentToolsWithErrorNormalization(await options.createTools(runContext))
-    const supportsArtifacts =
-      (createdTools.some(tool => tool.name === 'read') && createdTools.some(tool => tool.name === 'search')) ||
-      (createdTools.some(tool => tool.name === 'vfs_read') && (createdTools.some(tool => tool.name === 'invoke_tool') || createdTools.some(tool => tool.name === 'vfs_shell')))
-    const artifactKey: AgentConversationKey = { agentId: options.agentId, scope }
-    const tools = supportsArtifacts
-      ? wrapAgentToolsWithResultSpill(createdTools, (content, toolName) => service.writeArtifact(artifactKey, { content, toolName }))
-      : createdTools
-    setAgentRunTelemetryTools(telemetry, tools.map(tool => tool.name))
-    const role = options.agentId === 'css'
-      ? 'css-main'
-      : options.agentId === 'modpack-changelog'
-        ? 'modpack-changelog-main'
-        : options.agentId === 'shader-lang' ? 'shader-lang-main' : 'launcher-main'
-    telemetry.failureStage = 'documents'
-    const documents = role === 'launcher-main' && tools.some(tool => tool.name === 'read' || tool.name === 'invoke_tool' || tool.name === 'vfs_shell')
-      ? await service.listDocuments()
-      : undefined
-    documentCount = documents?.length ?? 0
-    telemetry.failureStage = 'setup'
-    const sessionContext = options.getSessionContext(runContext)
-    const promptProfile = {
-      role,
-      locale: runContext.locale,
-      tools: tools.map(tool => ({ name: tool.name })),
-      readonly: false,
-      documents,
-      sessionContext,
-    } as const
-    const generatedSystemPrompt = buildAgentSystemPrompt(promptProfile)
-    const builtInContext: XmclBuiltInAgentContext = {
-      promptVersion: 1,
-      agentType: options.agentId,
-      locale: runContext.locale,
-      documents,
-      sessionContext,
-    }
-    const storedSessionContext = readAgentSessionContext(conversationContext)
-    const initialSystemPrompt = resolveAgentSessionSystemPrompt(storedSessionContext.systemPrompt, generatedSystemPrompt, false)
-    const passiveContext = options.getPassiveContext?.(runContext)
-    const passiveMessage = passiveContext
-      ? createAgentPassiveContextMessage(storedSessionContext.passiveContext, passiveContext)
-      : undefined
-    const passiveMessages = [
-      ...(options.drainPassiveEvents?.(runContext) ?? []).map(createAgentPassiveEventMessage),
-      ...(passiveMessage ? [passiveMessage] : []),
-    ]
-    if (passiveMessages.length) {
-      messages.value = [...messages.value, ...passiveMessages]
-      telemetry.failureStage = 'persistence'
-      await service.appendConversationMessages(key(), passiveMessages)
-      telemetry.failureStage = 'setup'
-    }
-    const passiveContextChanged = passiveContext && (
-      passiveContext.userId !== storedSessionContext.passiveContext?.userId ||
-      passiveContext.page !== storedSessionContext.passiveContext?.page
-    )
-    const contextPatch: Record<string, unknown> = {}
-    if (!storedSessionContext.systemPrompt) contextPatch.systemPrompt = initialSystemPrompt
-    if (passiveContextChanged) contextPatch.passiveContext = passiveContext
-    if (Object.keys(contextPatch).length) {
-      telemetry.failureStage = 'persistence'
-      await service.updateConversationContext(key(scope), contextPatch)
-      conversationContext = { ...conversationContext, ...contextPatch }
-      telemetry.failureStage = 'setup'
-    }
-
-    signal?.throwIfAborted()
-    telemetry.failureStage = 'compaction'
-    const compacted = await compactConversation(messages.value, initialSystemPrompt, input, providerModel, builtInContext)
-    telemetry.failureStage = 'setup'
-    const systemPrompt = resolveAgentSessionSystemPrompt(storedSessionContext.systemPrompt, generatedSystemPrompt, compacted.compacted)
-    if (compacted.compacted) {
-      telemetry.failureStage = 'persistence'
-      await service.updateConversationContext(key(scope), { systemPrompt })
-      conversationContext = { ...conversationContext, systemPrompt }
-      telemetry.failureStage = 'setup'
-      contextUsage.value = {
-        usedTokens: estimateAgentContextTokens(compacted.messages, systemPrompt, input, providerModel.provider, providerModel.id),
-        contextWindow: providerModel.contextWindow,
+      const runContext: AgentRunContext = {
+        agentId: options.agentId,
+        scope,
+        permissionScope,
+        locale: options.getLocale(),
+        userId: options.getUserId?.(),
       }
-    }
-    const previousMessages = compacted.messages
-      .map(message => toPiMessage(message, providerModel.provider, providerModel.id, providerApi))
-      .filter((message): message is Message => !!message)
-    const toolFailureGuard = createAgentToolFailureGuard(tools)
-    const agent = new Agent({
-      initialState: {
-        systemPrompt,
-        model: providerModel,
-        thinkingLevel: 'off',
-        tools,
-        messages: previousMessages,
-      },
-      streamFn,
-      toolExecution: 'sequential',
-      beforeToolCall: toolFailureGuard.beforeToolCall,
-      afterToolCall: toolFailureGuard.afterToolCall,
-      sessionId: permissionScope,
-    })
-    currentRunId = permissionScope
-    eventSeq = 0
-    events.value = []
-    runError.value = ''
-
-    const userMessage: AgentMessage = { role: 'user', content: input }
-    messages.value = [...messages.value, userMessage]
-    telemetry.failureStage = 'persistence'
-    await persist(userMessage)
-    telemetry.failureStage = 'provider_request'
-    activeAgent = agent
-    activeBuiltInContext = builtInContext
-    running.value = true
-    const unsubscribe = agent.subscribe(async (event) => {
-      if (
-        (event.type === 'message_start' || event.type === 'message_update' || event.type === 'message_end') &&
-        event.message.role === 'assistant'
-      ) {
-        recordAgentResponseEvent(telemetry)
+      const createdTools = wrapAgentToolsWithErrorNormalization(await options.createTools(runContext))
+      const supportsArtifacts =
+        (createdTools.some(tool => tool.name === 'read') && createdTools.some(tool => tool.name === 'search')) ||
+        (createdTools.some(tool => tool.name === 'vfs_read') && (createdTools.some(tool => tool.name === 'invoke_tool') || createdTools.some(tool => tool.name === 'vfs_shell')))
+      const artifactKey: AgentConversationKey = { agentId: options.agentId, scope }
+      const tools = supportsArtifacts
+        ? wrapAgentToolsWithResultSpill(createdTools, (content, toolName) => service.writeArtifact(artifactKey, { content, toolName }))
+        : createdTools
+      setAgentRunTelemetryTools(telemetry, tools.map(tool => tool.name))
+      const role = options.agentId === 'css'
+        ? 'css-main'
+        : options.agentId === 'modpack-changelog'
+          ? 'modpack-changelog-main'
+          : options.agentId === 'shader-lang' ? 'shader-lang-main' : 'launcher-main'
+      telemetry.failureStage = 'documents'
+      const documents = role === 'launcher-main' && tools.some(tool => tool.name === 'read' || tool.name === 'invoke_tool' || tool.name === 'vfs_shell')
+        ? await service.listDocuments()
+        : undefined
+      documentCount = documents?.length ?? 0
+      telemetry.failureStage = 'setup'
+      const sessionContext = options.getSessionContext(runContext)
+      const promptProfile = {
+        role,
+        locale: runContext.locale,
+        tools: tools.map(tool => ({ name: tool.name })),
+        readonly: false,
+        documents,
+        sessionContext,
+      } as const
+      const generatedSystemPrompt = buildAgentSystemPrompt(promptProfile)
+      const builtInContext: XmclBuiltInAgentContext = {
+        promptVersion: 1,
+        agentType: options.agentId,
+        locale: runContext.locale,
+        documents,
+        sessionContext,
       }
-      if (event.type === 'message_end' && event.message.role === 'assistant') {
-        toolFailureGuard.beginToolBatch()
-        turnCount += 1
-        inputTokens += event.message.usage.input
-        outputTokens += event.message.usage.output
-        telemetry.cacheReadTokens += event.message.usage.cacheRead || 0
-        contextUsage.value = {
-          usedTokens: getAgentContextTokens(event.message.usage),
-          contextWindow: providerModel.contextWindow,
-        }
-      } else if (event.type === 'tool_execution_start') {
-        recordAgentToolStart(telemetry, event.toolName)
-      } else if (event.type === 'tool_execution_end') {
-        toolFailureGuard.recordToolResult(event.toolName, event.isError)
-        recordAgentToolEnd(telemetry, event.toolName, event.isError)
+      const storedSessionContext = readAgentSessionContext(conversationContext)
+      const initialSystemPrompt = resolveAgentSessionSystemPrompt(storedSessionContext.systemPrompt, generatedSystemPrompt, false)
+      const passiveContext = options.getPassiveContext?.(runContext)
+      const passiveMessage = passiveContext
+        ? createAgentPassiveContextMessage(storedSessionContext.passiveContext, passiveContext)
+        : undefined
+      const passiveMessages = [
+        ...(options.drainPassiveEvents?.(runContext) ?? []).map(createAgentPassiveEventMessage),
+        ...(passiveMessage ? [passiveMessage] : []),
+      ]
+      if (passiveMessages.length) {
+        messages.value = [...messages.value, ...passiveMessages]
+        telemetry.failureStage = 'persistence'
+        await service.appendConversationMessages(key(), passiveMessages)
+        telemetry.failureStage = 'setup'
       }
-      await applyAgentEvent(event)
-    })
-    const unregisterPassiveEvents = options.drainPassiveEvents
-      ? registerAgentPassiveEventConsumer(scope, (event) => {
-          const message = createAgentPassiveEventMessage(event)
-          const steeringMessage = toPiMessage(message, providerModel.provider, providerModel.id, providerApi)
-          if (!steeringMessage || activeAgent !== agent || !running.value) return false
-          messages.value = [...messages.value, message]
-          void persist(message).catch(error => agentDebug('passive-event.persist.error', error))
-          agent.steer(steeringMessage)
-          return true
-        })
-      : () => undefined
+      const passiveContextChanged = passiveContext && (
+        passiveContext.userId !== storedSessionContext.passiveContext?.userId ||
+        passiveContext.page !== storedSessionContext.passiveContext?.page
+      )
+      const contextPatch: Record<string, unknown> = {}
+      if (!storedSessionContext.systemPrompt) contextPatch.systemPrompt = initialSystemPrompt
+      if (passiveContextChanged) contextPatch.passiveContext = passiveContext
+      if (Object.keys(contextPatch).length) {
+        telemetry.failureStage = 'persistence'
+        await service.updateConversationContext(key(scope), contextPatch)
+        conversationContext = { ...conversationContext, ...contextPatch }
+        telemetry.failureStage = 'setup'
+      }
 
-    let outcome: AgentRunTrace['outcome'] = 'completed'
-    let stopReason = 'stop'
-    registerAgentConfirmationScope(permissionScope)
-    try {
       signal?.throwIfAborted()
-      await agent.prompt(input)
-      const last = [...agent.state.messages].reverse().find((message): message is AssistantMessage => message.role === 'assistant')
-      stopReason = last?.stopReason ?? 'stop'
-      if (last?.stopReason === 'aborted') outcome = 'aborted'
-      else if (last?.stopReason === 'error' || agent.state.errorMessage) {
-        outcome = 'failed'
-        runError.value = last?.errorMessage ?? agent.state.errorMessage ?? ''
+      telemetry.failureStage = 'compaction'
+      const compacted = await compactConversation(messages.value, initialSystemPrompt, input, providerModel, builtInContext, signal)
+      telemetry.failureStage = 'setup'
+      const systemPrompt = resolveAgentSessionSystemPrompt(storedSessionContext.systemPrompt, generatedSystemPrompt, compacted.compacted)
+      if (compacted.compacted) {
+        telemetry.failureStage = 'persistence'
+        await service.updateConversationContext(key(scope), { systemPrompt })
+        conversationContext = { ...conversationContext, systemPrompt }
+        telemetry.failureStage = 'setup'
+        contextUsage.value = {
+          usedTokens: estimateAgentContextTokens(compacted.messages, systemPrompt, input, providerModel.provider, providerModel.id),
+          contextWindow,
+        }
       }
-    } catch (error) {
-      outcome = (signal?.aborted || agent.signal?.aborted) ? 'aborted' : 'failed'
-      stopReason = outcome === 'aborted' ? 'aborted' : 'error'
-      runError.value = error instanceof Error ? error.message : String(error)
-      agentDebug('run.error', error)
-    } finally {
-      unregisterPassiveEvents()
-      clearAgentConfirmationScope(permissionScope)
-      unsubscribe()
-      if (activeAgent === agent) activeAgent = undefined
-      if (activeBuiltInContext === builtInContext) activeBuiltInContext = undefined
-      running.value = false
-      appendEvent(runError.value
-        ? { type: 'error', state: outcome, error: runError.value }
-        : { type: 'complete', state: outcome })
-      await reportTrace(outcome, stopReason, runError.value).catch(error => agentDebug('run.telemetry.error', error))
-    }
+      const previousMessages = compacted.messages
+        .map(message => toPiMessage(message, providerModel.provider, providerModel.id, providerApi))
+        .filter((message): message is LlmMessage => !!message)
+      const toolFailureGuard = createAgentToolFailureGuard(tools)
+
+      currentRunId = permissionScope
+      eventSeq = 0
+      events.value = []
+      runError.value = ''
+
+      const userMessage: AgentMessage = { role: 'user', content: input }
+      messages.value = [...messages.value, userMessage]
+      telemetry.failureStage = 'persistence'
+      await persist(userMessage)
+      telemetry.failureStage = 'provider_request'
+
+      const controller = new AbortController()
+      const onExternalAbort = () => controller.abort()
+      signal?.addEventListener('abort', onExternalAbort, { once: true })
+      activeAbortController = controller
+      activeBuiltInContext = builtInContext
+      running.value = true
+
+      const steeringQueue: LlmMessage[] = []
+      const unregisterPassiveEvents = options.drainPassiveEvents
+        ? registerAgentPassiveEventConsumer(scope, (event) => {
+            const message = createAgentPassiveEventMessage(event)
+            const steeringMessage = toPiMessage(message, providerModel.provider, providerModel.id, providerApi)
+            if (!steeringMessage || activeAbortController !== controller || !running.value) return false
+            messages.value = [...messages.value, message]
+            void persist(message).catch(error => agentDebug('passive-event.persist.error', error))
+            steeringQueue.push(steeringMessage)
+            return true
+          })
+        : () => undefined
+
+      let outcome: AgentRunTrace['outcome'] = 'completed'
+      let stopReason = 'stop'
+      registerAgentConfirmationScope(permissionScope)
+      const loopPromise = runAgentLoop({
+        model: providerModel,
+        systemPrompt,
+        messages: previousMessages,
+        prompt: input,
+        tools,
+        toolExecution: 'sequential',
+        signal: controller.signal,
+        streamFn,
+        beforeToolCall: toolFailureGuard.beforeToolCall,
+        afterToolCall: toolFailureGuard.afterToolCall,
+        drainSteeringMessages: () => steeringQueue.splice(0, steeringQueue.length),
+        onEvent: async (event) => {
+          if (
+            (event.type === 'message_start' || event.type === 'message_update' || event.type === 'message_end') &&
+            event.message.role === 'assistant'
+          ) {
+            recordAgentResponseEvent(telemetry)
+          }
+          if (event.type === 'message_end' && event.message.role === 'assistant') {
+            toolFailureGuard.beginToolBatch()
+            turnCount += 1
+            inputTokens += event.message.usage.input
+            outputTokens += event.message.usage.output
+            telemetry.cacheReadTokens += event.message.usage.cacheRead || 0
+            contextUsage.value = {
+              usedTokens: getAgentContextTokens(event.message.usage),
+              contextWindow,
+            }
+          } else if (event.type === 'tool_execution_start') {
+            recordAgentToolStart(telemetry, event.toolName)
+          } else if (event.type === 'tool_execution_end') {
+            toolFailureGuard.recordToolResult(event.toolName, event.isError)
+            recordAgentToolEnd(telemetry, event.toolName, event.isError)
+          }
+          await applyAgentEvent(event)
+        },
+      })
+      activeRunPromise = loopPromise
+
+      try {
+        signal?.throwIfAborted()
+        const result = await loopPromise
+        const last = result.lastAssistantMessage
+        stopReason = last?.stopReason ?? 'stop'
+        if (last?.stopReason === 'aborted' || controller.signal.aborted) {
+          outcome = 'aborted'
+          stopReason = 'aborted'
+        } else if (last?.stopReason === 'error') {
+          outcome = 'failed'
+          runError.value = last.errorMessage ?? ''
+        }
+      } catch (error) {
+        outcome = (signal?.aborted || controller.signal.aborted) ? 'aborted' : 'failed'
+        stopReason = outcome === 'aborted' ? 'aborted' : 'error'
+        runError.value = error instanceof Error ? error.message : String(error)
+        agentDebug('run.error', error)
+      } finally {
+        signal?.removeEventListener('abort', onExternalAbort)
+        unregisterPassiveEvents()
+        clearAgentConfirmationScope(permissionScope)
+        if (activeAbortController === controller) activeAbortController = undefined
+        if (activeRunPromise === loopPromise) activeRunPromise = undefined
+        if (activeBuiltInContext === builtInContext) activeBuiltInContext = undefined
+        running.value = false
+        appendEvent(runError.value
+          ? { type: 'error', state: outcome, error: runError.value }
+          : { type: 'complete', state: outcome })
+        await reportTrace(outcome, stopReason, runError.value).catch(error => agentDebug('run.telemetry.error', error))
+      }
     } catch (error) {
       if (!traceReported) {
         if (currentRunId === permissionScope) {
-          activeAgent?.abort()
-          activeAgent = undefined
+          activeAbortController?.abort()
+          activeAbortController = undefined
           activeBuiltInContext = undefined
           running.value = false
           clearAgentConfirmationScope(permissionScope)
@@ -565,10 +559,9 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   }
 
   async function reset() {
-    activeAgent?.abort()
-    await activeAgent?.waitForIdle().catch(() => undefined)
+    await abortAndWait()
     await service.startNewConversation(key())
-    activeAgent = undefined
+    activeAbortController = undefined
     messages.value = []
     events.value = []
     contextUsage.value = { usedTokens: 0, contextWindow: AGENT_MODEL_CONTEXT_WINDOW }
@@ -578,8 +571,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   }
 
   async function replaceMessages(nextMessages: AgentMessage[]) {
-    activeAgent?.abort()
-    await activeAgent?.waitForIdle().catch(() => undefined)
+    await abortAndWait()
     await service.resetConversation(key())
     if (nextMessages.length) await service.appendConversationMessages(key(), nextMessages)
     messages.value = nextMessages
@@ -590,10 +582,10 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     conversationContext = {}
   }
 
-  const abort = () => activeAgent?.abort()
+  const abort = () => activeAbortController?.abort()
 
   onUnmounted(() => {
-    activeAgent?.abort()
+    activeAbortController?.abort()
   })
 
   return {

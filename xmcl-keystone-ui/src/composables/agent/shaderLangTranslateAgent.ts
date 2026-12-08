@@ -1,5 +1,5 @@
 import { ShaderPackLangEntry } from '@xmcl/runtime-api'
-import { Type } from '@earendil-works/pi-ai'
+import { Schema } from './schema'
 import {
   SHADER_LANG_MAX_PARALLELISM,
   SHADER_LANG_SUBMIT_TOOL,
@@ -39,11 +39,11 @@ export interface ShaderLangTranslateResult {
 const SHADER_LANG_TOOL = {
   name: SHADER_LANG_SUBMIT_TOOL,
   description: 'Submit the translated entries of this batch. Call this exactly once, as the last step.',
-  parameters: Type.Object({
-    entries: Type.Array(
-      Type.Object({
-        key: Type.String({ description: 'The original key, unchanged.' }),
-        value: Type.String({ description: 'The translated value. Keep ⟦XMCLn⟧ tokens untouched.' }),
+  parameters: Schema.Object({
+    entries: Schema.Array(
+      Schema.Object({
+        key: Schema.String({ description: 'The original key, unchanged.' }),
+        value: Schema.String({ description: 'The translated value. Keep ⟦XMCLn⟧ tokens untouched.' }),
       }),
       { description: 'Every input entry of this batch, translated, with the key unchanged.' },
     ),

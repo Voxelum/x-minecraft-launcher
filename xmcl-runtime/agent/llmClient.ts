@@ -1,4 +1,3 @@
-/// <reference path="./pi-ai-subpaths.d.ts" />
 import {
   AGENT_MODEL_CONTEXT_WINDOW,
   AGENT_MODEL_MAX_TOKENS,
@@ -9,48 +8,22 @@ import {
   isLocalAgentEndpoint,
   normalizeAgentBaseUrl,
   resolveAgentProviderId,
+  streamLlmCompletion,
   type AgentOneShotToolCallOptions,
   type AgentProviderApi,
   type BuiltinAgentUpstreamProvider,
+  type LlmModelConfig,
+  type LlmRequestContext,
+  type LlmToolCallPart,
 } from '@xmcl/runtime-api'
-import type { Context, Model, ProviderStreams, Tool } from '@earendil-works/pi-ai'
-import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
-import { openAIResponsesApi } from '@earendil-works/pi-ai/api/openai-responses.lazy'
-import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
-import { googleGenerativeAIApi } from '@earendil-works/pi-ai/api/google-generative-ai.lazy'
 import type { ResolvedAgentProvider } from './AgentService'
 import type { AgentXmclAuthorization, AgentXmclAuthorizationRequest } from './providerProtocol'
 
-const providerApiCache = new Map<AgentProviderApi, ProviderStreams>()
-
-export function resolveMainAgentProviderApi(api: AgentProviderApi = DEFAULT_AGENT_API): ProviderStreams {
-  const cached = providerApiCache.get(api)
-  if (cached) return cached
-  let streams: ProviderStreams
-  switch (api) {
-    case 'openai-responses':
-      streams = openAIResponsesApi()
-      break
-    case 'anthropic-messages':
-      streams = anthropicMessagesApi()
-      break
-    case 'google-generative-ai':
-      streams = googleGenerativeAIApi()
-      break
-    case 'openai-completions':
-    default:
-      streams = openAICompletionsApi()
-      break
-  }
-  providerApiCache.set(api, streams)
-  return streams
-}
-
 /**
- * Normalize a custom provider endpoint to the base URL expected by `@earendil-works/pi-ai`:
+ * Normalize a custom provider endpoint to the base URL expected by `streamLlmCompletion`:
  * - `openai-completions`: strips trailing `/chat/completions`
  * - `openai-responses`: strips trailing `/responses`
- * - `anthropic-messages`: strips trailing `/v1/messages`, `/messages`, or `/v1` (Anthropic SDK appends `/v1/messages`)
+ * - `anthropic-messages`: strips trailing `/v1/messages`, `/messages`, or `/v1`
  * - `google-generative-ai`: strips trailing `/models/...:generateContent` or `:streamGenerateContent`
  */
 export function resolveCustomAgentBaseUrl(endpoint: string, api: AgentProviderApi = DEFAULT_AGENT_API): string {
@@ -77,7 +50,7 @@ export function resolveCustomAgentBaseUrl(endpoint: string, api: AgentProviderAp
 export interface ExecuteOneShotToolCallDeps {
   resolveProvider: () => Promise<ResolvedAgentProvider>
   resolveXmclAuth?: (request: AgentXmclAuthorizationRequest) => Promise<AgentXmclAuthorization | undefined>
-  resolveProviderApi?: (api: AgentProviderApi) => ProviderStreams
+  fetch?: typeof globalThis.fetch
   builtinOrigin?: string
   providerOverride?: BuiltinAgentUpstreamProvider
   signal?: AbortSignal
@@ -109,10 +82,9 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
     throw new Error('Agent: provider is not configured')
   }
 
-  let api: AgentProviderApi
-  let model: Model<AgentProviderApi>
+  let model: LlmModelConfig
   let apiKey: string | undefined
-  let onPayload: ((payload: unknown) => unknown) | undefined
+  let onPayload: ((payload: Record<string, unknown>) => Record<string, unknown>) | undefined
 
   if (provider.mode === 'builtin') {
     const resolvedOrigin = (deps.builtinOrigin || BUILTIN_AGENT_ORIGIN).replace(/\/+$/, '')
@@ -138,21 +110,12 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
       headers['x-xmcl-ai-provider'] = deps.providerOverride
     }
 
-    api = 'openai-completions'
     model = {
       id: BUILTIN_AGENT_MODEL,
-      name: BUILTIN_AGENT_MODEL,
-      api,
+      api: 'openai-completions',
       provider: resolveAgentProviderId(BUILTIN_AGENT_ENDPOINT),
       baseUrl: `${resolvedOrigin}/v1`,
       headers,
-      compat: {
-        supportsDeveloperRole: false,
-        supportsUsageInStreaming: true,
-      },
-      reasoning: true,
-      input: ['text', 'image'],
-      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
       contextWindow: AGENT_MODEL_CONTEXT_WINDOW,
       maxTokens: AGENT_MODEL_MAX_TOKENS,
     }
@@ -161,54 +124,43 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
         ? { ...options.builtInContext, provider: deps.providerOverride }
         : options.builtInContext
       onPayload = (payload) => {
-        if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
-          const body = payload as Record<string, unknown>
-          const messages = Array.isArray(body.messages)
-            ? body.messages.filter(message => !isSystemLikeMessage(message))
-            : body.messages
-          return { ...body, messages, xmcl: builtInContext }
-        }
-        return payload
+        const messages = Array.isArray(payload.messages)
+          ? payload.messages.filter(message => !isSystemLikeMessage(message))
+          : payload.messages
+        return { ...payload, messages, xmcl: builtInContext }
       }
     }
   } else {
-    api = provider.api ?? DEFAULT_AGENT_API
+    const api = provider.api ?? DEFAULT_AGENT_API
     const baseUrl = resolveCustomAgentBaseUrl(provider.endpoint, api)
     apiKey = provider.apiKey || (isLocalAgentEndpoint(provider.endpoint) ? 'local' : '')
     model = {
       id: provider.model,
-      name: provider.model,
       api,
       provider: resolveAgentProviderId(provider.endpoint),
       baseUrl,
-      reasoning: true,
-      input: ['text', 'image'],
-      cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
       contextWindow: AGENT_MODEL_CONTEXT_WINDOW,
       maxTokens: AGENT_MODEL_MAX_TOKENS,
     }
   }
 
-  const providerApi = (deps.resolveProviderApi ?? resolveMainAgentProviderApi)(api)
-  const tool: Tool = {
-    name: options.tool.name,
-    description: options.tool.description,
-    parameters: options.tool.parameters as Tool['parameters'],
-  }
-
-  const context: Context = {
+  const context: LlmRequestContext = {
     systemPrompt: options.systemPrompt,
     messages: [{ role: 'user', content: options.userPrompt, timestamp: Date.now() }],
-    tools: [tool],
+    tools: [{
+      name: options.tool.name,
+      description: options.tool.description,
+      parameters: options.tool.parameters,
+    }],
   }
 
-  const stream = providerApi.streamSimple(model, context, {
+  const message = await streamLlmCompletion(model, context, {
     apiKey,
     signal,
+    fetch: deps.fetch,
     onPayload,
   })
 
-  const message = await stream.result()
   if (signal?.aborted || message.stopReason === 'aborted') {
     throw createAbortError()
   }
@@ -217,7 +169,7 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
   }
 
   const toolCall = message.content.find(
-    (part): part is Extract<(typeof message.content)[number], { type: 'toolCall' }> =>
+    (part): part is LlmToolCallPart =>
       part.type === 'toolCall' && part.name === options.tool.name,
   )
   if (!toolCall) {

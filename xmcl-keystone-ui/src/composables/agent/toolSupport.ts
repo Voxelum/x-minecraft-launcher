@@ -1,5 +1,5 @@
-import type { AfterToolCallContext, AgentTool, AgentToolResult, BeforeToolCallContext } from '@earendil-works/pi-agent-core'
-import { Type } from '@earendil-works/pi-ai'
+import type { AfterToolCallContext, AgentTool, AgentToolResult, BeforeToolCallContext } from './loop'
+import { Schema } from './schema'
 import type { AgentArtifactInfo } from '@xmcl/runtime-api'
 
 export const AGENT_TOOL_RESULT_INLINE_LIMIT = 32_000
@@ -51,7 +51,7 @@ export function actionObjectSchema(
   properties: Record<string, unknown>,
   actionDescription: string,
 ) {
-  return Type.Unsafe({
+  return Schema.Unsafe({
     type: 'object',
     required: ['action'],
     properties: {
@@ -201,7 +201,7 @@ export function createAgentTools(definitions: AgentToolDefinition[]): AgentTool[
     name: definition.name,
     label: definition.label ?? definition.name.replaceAll('_', ' '),
     description: definition.description,
-    parameters: Type.Unsafe(definition.parameters),
+    parameters: Schema.Unsafe(definition.parameters),
     executionMode: definition.readonly ? 'parallel' : 'sequential',
     async execute(_toolCallId, args, signal) {
       return textResult(await definition.execute(args, signal))

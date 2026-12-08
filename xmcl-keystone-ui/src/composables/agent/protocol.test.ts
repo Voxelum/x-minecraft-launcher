@@ -8,23 +8,16 @@ import { createXmclBuiltInPayload } from './prompt'
 import { createAgentModel, resolveAgentTransportBaseUrl, toPiMessage } from './protocol'
 
 describe('agent protocol multi-API support', () => {
-  it('defaults createAgentModel to openai-completions with reasoning enabled', () => {
+  it('defaults createAgentModel to openai-completions', () => {
     const model = createAgentModel('https://api.example.com/v1/chat/completions', 'gpt-4o')
     expect(model.api).toBe('openai-completions')
     expect(model.baseUrl).toBe('https://api.example.com/v1')
-    expect(model.reasoning).toBe(true)
   })
 
-  it('sets openai-completions compat flags for built-in XMCL agent model', () => {
+  it('resolves built-in XMCL agent model provider and api', () => {
     const model = createAgentModel(BUILTIN_AGENT_ENDPOINT, BUILTIN_AGENT_MODEL)
     expect(model.provider).toBe(BUILTIN_AGENT_PROVIDER_ID)
     expect(model.api).toBe('openai-completions')
-    expect(model.reasoning).toBe(true)
-    expect((model as any).compat).toEqual({
-      supportsDeveloperRole: false,
-      supportsUsageInStreaming: true,
-      requiresThinkingAsText: false,
-    })
   })
 
   it('creates models for each supported AgentProviderApi', () => {
@@ -48,7 +41,7 @@ describe('agent protocol multi-API support', () => {
     }
   })
 
-  it('preserves thinkingSignature as reasoning_content in toPiMessage', () => {
+  it('preserves thinking part in toPiMessage', () => {
     const msg = toPiMessage(
       { role: 'assistant', content: 'answer', reasoningContent: 'step by step' },
       BUILTIN_AGENT_PROVIDER_ID,
@@ -59,7 +52,6 @@ describe('agent protocol multi-API support', () => {
       expect(msg.content[0]).toEqual({
         type: 'thinking',
         thinking: 'step by step',
-        thinkingSignature: 'reasoning_content',
       })
     }
   })

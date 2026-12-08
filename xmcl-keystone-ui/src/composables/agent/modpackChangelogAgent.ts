@@ -1,4 +1,4 @@
-import { Type } from '@earendil-works/pi-ai'
+import { Schema } from './schema'
 import { ref } from 'vue'
 import { runOneShotToolCall } from './oneShot'
 import { useAgentSettings } from './settings'
@@ -11,9 +11,9 @@ export interface ModpackReleaseProposal {
 const PROPOSE_MODPACK_RELEASE_TOOL = {
   name: 'propose_modpack_release',
   description: 'Submit the final proposed version number and changelog for this modpack release. Call this exactly once, as the last step.',
-  parameters: Type.Object({
-    version: Type.String({ description: 'The proposed semantic version number for this release, e.g. 1.2.3.' }),
-    changelog: Type.String({ description: 'The final changelog text, in Markdown.' }),
+  parameters: Schema.Object({
+    version: Schema.String({ description: 'The proposed semantic version number for this release, e.g. 1.2.3.' }),
+    changelog: Schema.String({ description: 'The final changelog text, in Markdown.' }),
   }),
 }
 

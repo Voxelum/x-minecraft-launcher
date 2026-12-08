@@ -1,4 +1,4 @@
-import { Type, type TSchema } from '@earendil-works/pi-ai'
+import { Schema, type TSchema } from './schema'
 
 export type AgentLoader = 'forge' | 'neoforge' | 'fabric' | 'quilt'
 export type AgentProjectType = 'mod' | 'resourcepack' | 'shader' | 'modpack' | 'datapack'
@@ -346,32 +346,32 @@ export function validateDynamicToolArgs(schema: TSchema, args: unknown): string[
   return validateSchemaValue(schema as unknown as Record<string, unknown>, args, 'args')
 }
 
-const LoaderSchema = Type.Union([
-  Type.Literal('forge'),
-  Type.Literal('neoforge'),
-  Type.Literal('fabric'),
-  Type.Literal('quilt'),
+const LoaderSchema = Schema.Union([
+  Schema.Literal('forge'),
+  Schema.Literal('neoforge'),
+  Schema.Literal('fabric'),
+  Schema.Literal('quilt'),
 ])
 
-const ProjectTypeSchema = Type.Union([
-  Type.Literal('mod'),
-  Type.Literal('resourcepack'),
-  Type.Literal('shader'),
-  Type.Literal('modpack'),
-  Type.Literal('datapack'),
+const ProjectTypeSchema = Schema.Union([
+  Schema.Literal('mod'),
+  Schema.Literal('resourcepack'),
+  Schema.Literal('shader'),
+  Schema.Literal('modpack'),
+  Schema.Literal('datapack'),
 ])
 
-const MinecraftVersionTypeSchema = Type.Union([
-  Type.Literal('release'),
-  Type.Literal('snapshot'),
-  Type.Literal('old_beta'),
-  Type.Literal('old_alpha'),
+const MinecraftVersionTypeSchema = Schema.Union([
+  Schema.Literal('release'),
+  Schema.Literal('snapshot'),
+  Schema.Literal('old_beta'),
+  Schema.Literal('old_alpha'),
 ])
 
-const EmptyObjectSchema = Type.Object({})
+const EmptyObjectSchema = Schema.Object({})
 
-const MarketInstallRefSchema = Type.Object({
-  ref: Type.String({
+const MarketInstallRefSchema = Schema.Object({
+  ref: Schema.String({
     minLength: 1,
     description:
       'Market reference to stage, e.g. "modrinth:<projectId>@<versionId>" or "curseforge:<modId>@<fileId>".',
@@ -389,8 +389,8 @@ export function createLauncherDynamicTools(
       category: 'vfs',
       description:
         'Stage removals under mods, resourcepacks, and shaderpacks in the pending instance manifest, or delete saves/logs/crash-reports/config files after explicit user confirmation.',
-      schema: Type.Object({
-        paths: Type.Array(Type.String({ minLength: 1 }), {
+      schema: Schema.Object({
+        paths: Schema.Array(Schema.String({ minLength: 1 }), {
           minItems: 1,
           description: 'Relative instance VFS paths to stage for removal or delete.',
         }),
@@ -405,28 +405,28 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'Search Modrinth projects (mods, resourcepacks, shaders, modpacks, datapacks).',
-      schema: Type.Object({
-        query: Type.Optional(Type.String({ description: 'Search query string.' })),
-        type: Type.Optional(ProjectTypeSchema),
-        gameVersion: Type.Optional(Type.String({ description: 'Filter by Minecraft version.' })),
-        loader: Type.Optional(Type.String({ description: 'Filter by mod loader.' })),
-        all: Type.Optional(
-          Type.Boolean({ description: 'Disable automatic instance gameVersion/loader filtering.' }),
+      schema: Schema.Object({
+        query: Schema.Optional(Schema.String({ description: 'Search query string.' })),
+        type: Schema.Optional(ProjectTypeSchema),
+        gameVersion: Schema.Optional(Schema.String({ description: 'Filter by Minecraft version.' })),
+        loader: Schema.Optional(Schema.String({ description: 'Filter by mod loader.' })),
+        all: Schema.Optional(
+          Schema.Boolean({ description: 'Disable automatic instance gameVersion/loader filtering.' }),
         ),
-        categories: Type.Optional(Type.Array(Type.String())),
-        license: Type.Optional(Type.String()),
-        environment: Type.Optional(Type.Union([Type.Literal('client'), Type.Literal('server')])),
-        index: Type.Optional(
-          Type.Union([
-            Type.Literal('relevance'),
-            Type.Literal('downloads'),
-            Type.Literal('follows'),
-            Type.Literal('newest'),
-            Type.Literal('updated'),
+        categories: Schema.Optional(Schema.Array(Schema.String())),
+        license: Schema.Optional(Schema.String()),
+        environment: Schema.Optional(Schema.Union([Schema.Literal('client'), Schema.Literal('server')])),
+        index: Schema.Optional(
+          Schema.Union([
+            Schema.Literal('relevance'),
+            Schema.Literal('downloads'),
+            Schema.Literal('follows'),
+            Schema.Literal('newest'),
+            Schema.Literal('updated'),
           ]),
         ),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 100 })),
-        page: Type.Optional(Type.Integer({ minimum: 1 })),
+        limit: Schema.Optional(Schema.Integer({ minimum: 1, maximum: 100 })),
+        page: Schema.Optional(Schema.Integer({ minimum: 1 })),
       }),
       execute: (args, signal) =>
         ops.searchModrinth(
@@ -451,11 +451,11 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'List Modrinth tags (loaders, game-versions, or licenses).',
-      schema: Type.Object({
-        tag: Type.Union([
-          Type.Literal('loaders'),
-          Type.Literal('game-versions'),
-          Type.Literal('licenses'),
+      schema: Schema.Object({
+        tag: Schema.Union([
+          Schema.Literal('loaders'),
+          Schema.Literal('game-versions'),
+          Schema.Literal('licenses'),
         ]),
       }),
       execute: (args, signal) =>
@@ -469,8 +469,8 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'List Modrinth categories, optionally filtered by project type.',
-      schema: Type.Object({
-        type: Type.Optional(ProjectTypeSchema),
+      schema: Schema.Object({
+        type: Schema.Optional(ProjectTypeSchema),
       }),
       execute: (args, signal) =>
         ops.getModrinthCategories({ type: args.type as AgentProjectType | undefined }, signal),
@@ -480,8 +480,8 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'Fetch one or more Modrinth projects by ID or slug.',
-      schema: Type.Object({
-        ids: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+      schema: Schema.Object({
+        ids: Schema.Array(Schema.String({ minLength: 1 }), { minItems: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryModrinth({ kind: 'projects', ids: (args.ids as string[]).map(String) }, signal),
@@ -491,14 +491,14 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'List versions of a Modrinth project.',
-      schema: Type.Object({
-        project: Type.String({ minLength: 1, description: 'Modrinth project ID or slug.' }),
-        gameVersion: Type.Optional(Type.String()),
-        loader: Type.Optional(Type.String()),
-        all: Type.Optional(Type.Boolean()),
-        featured: Type.Optional(Type.Boolean()),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 100 })),
-        page: Type.Optional(Type.Integer({ minimum: 1 })),
+      schema: Schema.Object({
+        project: Schema.String({ minLength: 1, description: 'Modrinth project ID or slug.' }),
+        gameVersion: Schema.Optional(Schema.String()),
+        loader: Schema.Optional(Schema.String()),
+        all: Schema.Optional(Schema.Boolean()),
+        featured: Schema.Optional(Schema.Boolean()),
+        limit: Schema.Optional(Schema.Integer({ minimum: 1, maximum: 100 })),
+        page: Schema.Optional(Schema.Integer({ minimum: 1 })),
       }),
       execute: (args, signal) =>
         ops.getModrinthVersions(
@@ -519,8 +519,8 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'Fetch one or more Modrinth versions by version ID.',
-      schema: Type.Object({
-        ids: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
+      schema: Schema.Object({
+        ids: Schema.Array(Schema.String({ minLength: 1 }), { minItems: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryModrinth({ kind: 'versions', ids: (args.ids as string[]).map(String) }, signal),
@@ -530,13 +530,13 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'Resolve Modrinth versions from file hashes (sha1 or sha512).',
-      schema: Type.Object({
-        hashes: Type.Array(Type.String({ minLength: 1 }), { minItems: 1 }),
-        algorithm: Type.Optional(Type.Union([Type.Literal('sha1'), Type.Literal('sha512')])),
-        latest: Type.Optional(Type.Boolean()),
-        loaders: Type.Optional(Type.Array(Type.String())),
-        gameVersions: Type.Optional(Type.Array(Type.String())),
-        multiple: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        hashes: Schema.Array(Schema.String({ minLength: 1 }), { minItems: 1 }),
+        algorithm: Schema.Optional(Schema.Union([Schema.Literal('sha1'), Schema.Literal('sha512')])),
+        latest: Schema.Optional(Schema.Boolean()),
+        loaders: Schema.Optional(Schema.Array(Schema.String())),
+        gameVersions: Schema.Optional(Schema.Array(Schema.String())),
+        multiple: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.queryModrinth(
@@ -557,13 +557,13 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'Fetch a Modrinth user profile or their projects/followed/collections.',
-      schema: Type.Object({
-        id: Type.String({ minLength: 1 }),
-        related: Type.Optional(
-          Type.Union([
-            Type.Literal('projects'),
-            Type.Literal('followed'),
-            Type.Literal('collections'),
+      schema: Schema.Object({
+        id: Schema.String({ minLength: 1 }),
+        related: Schema.Optional(
+          Schema.Union([
+            Schema.Literal('projects'),
+            Schema.Literal('followed'),
+            Schema.Literal('collections'),
           ]),
         ),
       }),
@@ -582,8 +582,8 @@ export function createLauncherDynamicTools(
       category: 'modrinth',
       readonly: true,
       description: 'Fetch team members for a Modrinth project.',
-      schema: Type.Object({
-        project: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        project: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryModrinth({ kind: 'team', project: String(args.project) }, signal),
@@ -600,7 +600,7 @@ export function createLauncherDynamicTools(
       name: 'modrinth_follow',
       category: 'modrinth',
       description: 'Follow a Modrinth project.',
-      schema: Type.Object({ project: Type.String({ minLength: 1 }) }),
+      schema: Schema.Object({ project: Schema.String({ minLength: 1 }) }),
       execute: (args, signal) =>
         ops.mutateModrinth({ kind: 'follow', project: String(args.project) }, signal),
     },
@@ -608,7 +608,7 @@ export function createLauncherDynamicTools(
       name: 'modrinth_unfollow',
       category: 'modrinth',
       description: 'Unfollow a Modrinth project.',
-      schema: Type.Object({ project: Type.String({ minLength: 1 }) }),
+      schema: Schema.Object({ project: Schema.String({ minLength: 1 }) }),
       execute: (args, signal) =>
         ops.mutateModrinth({ kind: 'unfollow', project: String(args.project) }, signal),
     },
@@ -616,10 +616,10 @@ export function createLauncherDynamicTools(
       name: 'modrinth_collection_create',
       category: 'modrinth',
       description: 'Create a new Modrinth collection.',
-      schema: Type.Object({
-        name: Type.String({ minLength: 1 }),
-        description: Type.Optional(Type.String()),
-        projects: Type.Optional(Type.Array(Type.String())),
+      schema: Schema.Object({
+        name: Schema.String({ minLength: 1 }),
+        description: Schema.Optional(Schema.String()),
+        projects: Schema.Optional(Schema.Array(Schema.String())),
       }),
       execute: (args, signal) =>
         ops.mutateModrinth(
@@ -636,9 +636,9 @@ export function createLauncherDynamicTools(
       name: 'modrinth_collection_add',
       category: 'modrinth',
       description: 'Add a project to a Modrinth collection.',
-      schema: Type.Object({
-        collection: Type.String({ minLength: 1 }),
-        project: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        collection: Schema.String({ minLength: 1 }),
+        project: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) =>
         ops.mutateModrinth(
@@ -654,9 +654,9 @@ export function createLauncherDynamicTools(
       name: 'modrinth_collection_remove',
       category: 'modrinth',
       description: 'Remove a project from a Modrinth collection.',
-      schema: Type.Object({
-        collection: Type.String({ minLength: 1 }),
-        project: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        collection: Schema.String({ minLength: 1 }),
+        project: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) =>
         ops.mutateModrinth(
@@ -672,8 +672,8 @@ export function createLauncherDynamicTools(
       name: 'modrinth_collection_delete',
       category: 'modrinth',
       description: 'Delete a Modrinth collection.',
-      schema: Type.Object({
-        collection: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        collection: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) =>
         ops.mutateModrinth({ kind: 'collection-delete', collection: String(args.collection) }, signal),
@@ -685,8 +685,8 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'List CurseForge categories, optionally filtered by classId.',
-      schema: Type.Object({
-        classId: Type.Optional(Type.Integer({ minimum: 1 })),
+      schema: Schema.Object({
+        classId: Schema.Optional(Schema.Integer({ minimum: 1 })),
       }),
       execute: (args, signal) =>
         ops.getCurseforgeCategories(
@@ -699,19 +699,19 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'Search CurseForge projects.',
-      schema: Type.Object({
-        query: Type.Optional(Type.String()),
-        gameVersion: Type.Optional(Type.String()),
-        classId: Type.Optional(Type.Integer({ minimum: 1 })),
-        category: Type.Optional(Type.Integer({ minimum: 1 })),
-        slug: Type.Optional(Type.String()),
-        loaders: Type.Optional(Type.Array(Type.String())),
-        all: Type.Optional(Type.Boolean()),
-        gameVersionType: Type.Optional(Type.Integer({ minimum: 1 })),
-        sort: Type.Optional(Type.Integer({ minimum: 1 })),
-        order: Type.Optional(Type.Union([Type.Literal('asc'), Type.Literal('desc')])),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 50 })),
-        page: Type.Optional(Type.Integer({ minimum: 1 })),
+      schema: Schema.Object({
+        query: Schema.Optional(Schema.String()),
+        gameVersion: Schema.Optional(Schema.String()),
+        classId: Schema.Optional(Schema.Integer({ minimum: 1 })),
+        category: Schema.Optional(Schema.Integer({ minimum: 1 })),
+        slug: Schema.Optional(Schema.String()),
+        loaders: Schema.Optional(Schema.Array(Schema.String())),
+        all: Schema.Optional(Schema.Boolean()),
+        gameVersionType: Schema.Optional(Schema.Integer({ minimum: 1 })),
+        sort: Schema.Optional(Schema.Integer({ minimum: 1 })),
+        order: Schema.Optional(Schema.Union([Schema.Literal('asc'), Schema.Literal('desc')])),
+        limit: Schema.Optional(Schema.Integer({ minimum: 1, maximum: 50 })),
+        page: Schema.Optional(Schema.Integer({ minimum: 1 })),
       }),
       execute: (args, signal) =>
         ops.searchCurseforge(
@@ -738,8 +738,8 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'Fetch one or more CurseForge projects by numeric ID.',
-      schema: Type.Object({
-        ids: Type.Array(Type.Integer({ minimum: 1 }), { minItems: 1 }),
+      schema: Schema.Object({
+        ids: Schema.Array(Schema.Integer({ minimum: 1 }), { minItems: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryCurseforge({ kind: 'projects', ids: args.ids as number[] }, signal),
@@ -749,14 +749,14 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'List files for a CurseForge project.',
-      schema: Type.Object({
-        project: Type.Integer({ minimum: 1 }),
-        gameVersion: Type.Optional(Type.String()),
-        loader: Type.Optional(Type.String()),
-        all: Type.Optional(Type.Boolean()),
-        gameVersionType: Type.Optional(Type.Integer({ minimum: 1 })),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 50 })),
-        page: Type.Optional(Type.Integer({ minimum: 1 })),
+      schema: Schema.Object({
+        project: Schema.Integer({ minimum: 1 }),
+        gameVersion: Schema.Optional(Schema.String()),
+        loader: Schema.Optional(Schema.String()),
+        all: Schema.Optional(Schema.Boolean()),
+        gameVersionType: Schema.Optional(Schema.Integer({ minimum: 1 })),
+        limit: Schema.Optional(Schema.Integer({ minimum: 1, maximum: 50 })),
+        page: Schema.Optional(Schema.Integer({ minimum: 1 })),
       }),
       execute: (args, signal) =>
         ops.getCurseforgeFiles(
@@ -778,9 +778,9 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'Fetch a specific CurseForge file by project ID and file ID.',
-      schema: Type.Object({
-        project: Type.Integer({ minimum: 1 }),
-        file: Type.Integer({ minimum: 1 }),
+      schema: Schema.Object({
+        project: Schema.Integer({ minimum: 1 }),
+        file: Schema.Integer({ minimum: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryCurseforge(
@@ -793,8 +793,8 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'Fetch multiple CurseForge files by their file IDs.',
-      schema: Type.Object({
-        ids: Type.Array(Type.Integer({ minimum: 1 }), { minItems: 1 }),
+      schema: Schema.Object({
+        ids: Schema.Array(Schema.Integer({ minimum: 1 }), { minItems: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryCurseforge({ kind: 'files', ids: args.ids as number[] }, signal),
@@ -804,8 +804,8 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'Fetch the HTML/text description of a CurseForge project.',
-      schema: Type.Object({
-        project: Type.Integer({ minimum: 1 }),
+      schema: Schema.Object({
+        project: Schema.Integer({ minimum: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryCurseforge({ kind: 'description', project: Number(args.project) }, signal),
@@ -815,9 +815,9 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'Fetch the changelog of a CurseForge project file.',
-      schema: Type.Object({
-        project: Type.Integer({ minimum: 1 }),
-        file: Type.Integer({ minimum: 1 }),
+      schema: Schema.Object({
+        project: Schema.Integer({ minimum: 1 }),
+        file: Schema.Integer({ minimum: 1 }),
       }),
       execute: (args, signal) =>
         ops.queryCurseforge(
@@ -830,9 +830,9 @@ export function createLauncherDynamicTools(
       category: 'curseforge',
       readonly: true,
       description: 'Match CurseForge files by Murmur2 fingerprints.',
-      schema: Type.Object({
-        fingerprints: Type.Array(Type.Integer({ minimum: 0 }), { minItems: 1 }),
-        fuzzy: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        fingerprints: Schema.Array(Schema.Integer({ minimum: 0 }), { minItems: 1 }),
+        fuzzy: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.queryCurseforge(
@@ -851,10 +851,10 @@ export function createLauncherDynamicTools(
       category: 'version',
       readonly: true,
       description: 'List available Minecraft version metadata.',
-      schema: Type.Object({
-        type: Type.Optional(MinecraftVersionTypeSchema),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 200 })),
-        refresh: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        type: Schema.Optional(MinecraftVersionTypeSchema),
+        limit: Schema.Optional(Schema.Integer({ minimum: 1, maximum: 200 })),
+        refresh: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.listMinecraftMetadata(
@@ -871,11 +871,11 @@ export function createLauncherDynamicTools(
       category: 'version',
       readonly: true,
       description: 'List available mod loader versions (forge, neoforge, fabric, quilt).',
-      schema: Type.Object({
+      schema: Schema.Object({
         loader: LoaderSchema,
-        minecraft: Type.Optional(Type.String()),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 200 })),
-        refresh: Type.Optional(Type.Boolean()),
+        minecraft: Schema.Optional(Schema.String()),
+        limit: Schema.Optional(Schema.Integer({ minimum: 1, maximum: 200 })),
+        refresh: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.listLoaderMetadata(
@@ -892,9 +892,9 @@ export function createLauncherDynamicTools(
       name: 'version_refresh',
       category: 'version',
       description: 'Refresh locally installed versions metadata.',
-      schema: Type.Object({
-        id: Type.Optional(Type.String()),
-        server: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        id: Schema.Optional(Schema.String()),
+        server: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.refreshLocalVersions(
@@ -909,8 +909,8 @@ export function createLauncherDynamicTools(
       name: 'version_delete',
       category: 'version',
       description: 'Delete a locally installed Minecraft version (requires confirmation).',
-      schema: Type.Object({
-        id: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        id: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) => ops.deleteLocalVersion({ id: String(args.id) }, signal),
     },
@@ -918,8 +918,8 @@ export function createLauncherDynamicTools(
       name: 'version_open',
       category: 'version',
       description: 'Open the directory of a locally installed Minecraft version.',
-      schema: Type.Object({
-        id: Type.Optional(Type.String()),
+      schema: Schema.Object({
+        id: Schema.Optional(Schema.String()),
       }),
       execute: (args, signal) =>
         ops.openLocalVersion({ id: typeof args.id === 'string' ? args.id : undefined }, signal),
@@ -930,8 +930,8 @@ export function createLauncherDynamicTools(
       name: 'instance_duplicate',
       category: 'instance',
       description: 'Duplicate the selected instance or a specified source instance.',
-      schema: Type.Object({
-        source: Type.Optional(Type.String()),
+      schema: Schema.Object({
+        source: Schema.Optional(Schema.String()),
       }),
       execute: (args, signal) =>
         ops.duplicateInstance(
@@ -951,11 +951,11 @@ export function createLauncherDynamicTools(
       name: 'instance_runtime_set',
       category: 'instance',
       description: 'Update the selected instance Minecraft and/or mod loader runtime versions.',
-      schema: Type.Object({
-        minecraft: Type.Optional(Type.String()),
-        loader: Type.Optional(LoaderSchema),
-        loaderVersion: Type.Optional(Type.String()),
-        noLoader: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        minecraft: Schema.Optional(Schema.String()),
+        loader: Schema.Optional(LoaderSchema),
+        loaderVersion: Schema.Optional(Schema.String()),
+        noLoader: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.setInstanceRuntime(
@@ -1004,8 +1004,8 @@ export function createLauncherDynamicTools(
       name: 'java_select',
       category: 'java',
       description: 'Select a Java runtime path for the selected instance (omit path for auto).',
-      schema: Type.Object({
-        path: Type.Optional(Type.String()),
+      schema: Schema.Object({
+        path: Schema.Optional(Schema.String()),
       }),
       execute: (args, signal) =>
         ops.selectJava({ path: typeof args.path === 'string' ? args.path : undefined }, signal),
@@ -1078,9 +1078,9 @@ export function createLauncherDynamicTools(
       category: 'mod',
       readonly: true,
       description: 'Check for available mod updates in the selected instance.',
-      schema: Type.Object({
-        policy: Type.Optional(Type.String()),
-        skipVersion: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        policy: Schema.Optional(Schema.String()),
+        skipVersion: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.checkModUpdates(
@@ -1102,9 +1102,9 @@ export function createLauncherDynamicTools(
       name: 'resource_move',
       category: 'resource',
       description: 'Move or rename a resource file within the selected instance.',
-      schema: Type.Object({
-        source: Type.String({ minLength: 1 }),
-        destination: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        source: Schema.String({ minLength: 1 }),
+        destination: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) =>
         ops.moveResource(
@@ -1116,9 +1116,9 @@ export function createLauncherDynamicTools(
       name: 'resource_copy',
       category: 'resource',
       description: 'Copy a resource file within the selected instance.',
-      schema: Type.Object({
-        source: Type.String({ minLength: 1 }),
-        destination: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        source: Schema.String({ minLength: 1 }),
+        destination: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) =>
         ops.moveResource(
@@ -1132,9 +1132,9 @@ export function createLauncherDynamicTools(
       name: 'world_import',
       category: 'world',
       description: 'Import a Minecraft world into the selected instance.',
-      schema: Type.Object({
-        path: Type.String({ minLength: 1 }),
-        name: Type.Optional(Type.String()),
+      schema: Schema.Object({
+        path: Schema.String({ minLength: 1 }),
+        name: Schema.Optional(Schema.String()),
       }),
       execute: (args, signal) =>
         ops.importWorld(
@@ -1149,10 +1149,10 @@ export function createLauncherDynamicTools(
       name: 'world_export',
       category: 'world',
       description: 'Export a world from the selected instance.',
-      schema: Type.Object({
-        world: Type.String({ minLength: 1 }),
-        destination: Type.String({ minLength: 1 }),
-        zip: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        world: Schema.String({ minLength: 1 }),
+        destination: Schema.String({ minLength: 1 }),
+        zip: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.exportWorld(
@@ -1168,10 +1168,10 @@ export function createLauncherDynamicTools(
       name: 'world_clone',
       category: 'world',
       description: 'Clone a world in the selected instance.',
-      schema: Type.Object({
-        world: Type.String({ minLength: 1 }),
-        name: Type.Optional(Type.String()),
-        destination: Type.Optional(Type.String()),
+      schema: Schema.Object({
+        world: Schema.String({ minLength: 1 }),
+        name: Schema.Optional(Schema.String()),
+        destination: Schema.Optional(Schema.String()),
       }),
       execute: (args, signal) =>
         ops.cloneWorld(
@@ -1187,8 +1187,8 @@ export function createLauncherDynamicTools(
       name: 'world_link_server',
       category: 'world',
       description: 'Link a singleplayer world as the local dedicated server world.',
-      schema: Type.Object({
-        world: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        world: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) => ops.linkWorldAsServer({ world: String(args.world) }, signal),
     },
@@ -1205,8 +1205,8 @@ export function createLauncherDynamicTools(
       name: 'server_start',
       category: 'server',
       description: 'Start the local dedicated server for the selected instance.',
-      schema: Type.Object({
-        nogui: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        nogui: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) =>
         ops.startServer({ nogui: args.nogui !== false }, signal),
@@ -1215,8 +1215,8 @@ export function createLauncherDynamicTools(
       name: 'server_stop',
       category: 'server',
       description: 'Stop the local dedicated server for the selected instance.',
-      schema: Type.Object({
-        force: Type.Optional(Type.Boolean()),
+      schema: Schema.Object({
+        force: Schema.Optional(Schema.Boolean()),
       }),
       execute: (args, signal) => ops.stopServer({ force: Boolean(args.force) }, signal),
     },
@@ -1224,9 +1224,9 @@ export function createLauncherDynamicTools(
       name: 'server_mods_deploy',
       category: 'server',
       description: 'Deploy mods from the selected instance to the local dedicated server.',
-      schema: Type.Object({
-        compatible: Type.Optional(Type.Boolean()),
-        paths: Type.Optional(Type.Array(Type.String())),
+      schema: Schema.Object({
+        compatible: Schema.Optional(Schema.Boolean()),
+        paths: Schema.Optional(Schema.Array(Schema.String())),
       }),
       execute: (args, signal) =>
         ops.deployServerMods(
@@ -1249,13 +1249,13 @@ export function createLauncherDynamicTools(
       name: 'remote_service',
       category: 'remote',
       description: 'Manage the remote dedicated server service (install, uninstall, start, stop, restart).',
-      schema: Type.Object({
-        action: Type.Union([
-          Type.Literal('install'),
-          Type.Literal('uninstall'),
-          Type.Literal('start'),
-          Type.Literal('stop'),
-          Type.Literal('restart'),
+      schema: Schema.Object({
+        action: Schema.Union([
+          Schema.Literal('install'),
+          Schema.Literal('uninstall'),
+          Schema.Literal('start'),
+          Schema.Literal('stop'),
+          Schema.Literal('restart'),
         ]),
       }),
       execute: (args, signal) => {
@@ -1282,9 +1282,9 @@ export function createLauncherDynamicTools(
       category: 'game',
       readonly: true,
       description: 'Wait for a running Minecraft process or a timeout in seconds.',
-      schema: Type.Object({
-        timeoutSeconds: Type.Optional(Type.Number({ minimum: 0 })),
-        gameProcess: Type.Optional(Type.Integer({ minimum: 1 })),
+      schema: Schema.Object({
+        timeoutSeconds: Schema.Optional(Schema.Number({ minimum: 0 })),
+        gameProcess: Schema.Optional(Schema.Integer({ minimum: 1 })),
       }),
       execute: (args, signal) =>
         ops.wait(
@@ -1300,8 +1300,8 @@ export function createLauncherDynamicTools(
       name: 'user_select',
       category: 'user',
       description: 'Select a Minecraft user account by ID or username.',
-      schema: Type.Object({
-        ref: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        ref: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) => ops.selectAccount({ ref: String(args.ref) }, signal),
     },
@@ -1309,8 +1309,8 @@ export function createLauncherDynamicTools(
       name: 'ui_navigate',
       category: 'ui',
       description: 'Navigate the XMCL launcher UI to a route path.',
-      schema: Type.Object({
-        path: Type.String({ minLength: 1 }),
+      schema: Schema.Object({
+        path: Schema.String({ minLength: 1 }),
       }),
       execute: (args, signal) => ops.navigateUi({ path: String(args.path) }, signal),
     },

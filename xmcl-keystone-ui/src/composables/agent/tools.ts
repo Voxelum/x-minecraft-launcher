@@ -1,5 +1,5 @@
-import type { AgentTool } from '@earendil-works/pi-agent-core'
-import { Type } from '@earendil-works/pi-ai'
+import type { AgentTool } from './loop'
+import { Schema } from './schema'
 import { useRendererCommandHost } from '@/composables/commandHost'
 import { sortNeoForgeVersions } from '@/composables/neoForgeVersion'
 import { clientCurseforgeV1, clientModrinthV2 } from '@/util/clients'
@@ -2216,24 +2216,24 @@ export function useAgentToolFactory() {
       name: 'read',
       label: 'Read',
       description: `Read an instance VFS file, list an instance VFS directory, or read a virtual resource (v:skills/, v:skills/<id>, v:tools/, v:tools/<name>, v:system, v:instances, v:accounts, v:java, v:versions, v:versions/<id>, v:manifest, v:server, v:remote, v:processes). Auto-detects directories vs files. Resource directories (mods, resourcepacks, shaderpacks) return at most ${RESOURCE_LIST_LIMIT} entries per page; use offset to paginate.`,
-      parameters: Type.Object({
-        path: Type.String({
+      parameters: Schema.Object({
+        path: Schema.String({
           description:
             'Relative instance VFS path (e.g. ".", "mods", "instance.json", "config/iris.properties", "logs/latest.log", "artifacts/...") or virtual resource URI (e.g. "v:skills/", "v:tools/", "v:system").',
         }),
-        offset: Type.Optional(
-          Type.Number({
+        offset: Schema.Optional(
+          Schema.Number({
             description:
               'Pagination offset (entry index for resource directories, or character offset for artifacts).',
           }),
         ),
-        limit: Type.Optional(
-          Type.Number({
+        limit: Schema.Optional(
+          Schema.Number({
             description: 'Character limit for artifact reads.',
           }),
         ),
-        tailLines: Type.Optional(
-          Type.Number({
+        tailLines: Schema.Optional(
+          Schema.Number({
             description: 'Number of trailing lines to read for log files (default 200, max 2000).',
           }),
         ),
@@ -2256,31 +2256,31 @@ export function useAgentToolFactory() {
       label: 'Write',
       description:
         'Create or edit an allowlisted instance VFS file (config/*, optionsshaders.txt, server/*, remote/server/*) or allowlisted non-runtime fields in instance.json. Read first and pass its returned revision as baseRevision. Provide content for a full rewrite, or replacements for sequential exact literal search/replace edits (first match by default unless all=true).',
-      parameters: Type.Object({
-        path: Type.String({
+      parameters: Schema.Object({
+        path: Schema.String({
           description:
             'Relative instance VFS path, e.g. "instance.json", "config/iris.properties", "optionsshaders.txt", "server/server.properties".',
         }),
-        baseRevision: Type.Union([Type.String(), Type.Null()], {
+        baseRevision: Schema.Union([Schema.String(), Schema.Null()], {
           description: 'Revision returned by read, or null only when creating a new file.',
         }),
-        create: Type.Optional(
-          Type.Boolean({ description: 'Set true only to create a missing config file.' }),
+        create: Schema.Optional(
+          Schema.Boolean({ description: 'Set true only to create a missing config file.' }),
         ),
-        content: Type.Optional(
-          Type.String({
+        content: Schema.Optional(
+          Schema.String({
             description: 'Complete replacement content. Mutually exclusive with replacements.',
           }),
         ),
-        replacements: Type.Optional(
-          Type.Array(
-            Type.Object({
-              match: Type.String({
+        replacements: Schema.Optional(
+          Schema.Array(
+            Schema.Object({
+              match: Schema.String({
                 description: 'Exact literal text to find in the current file content.',
               }),
-              replace: Type.String({ description: 'Literal replacement text.' }),
-              all: Type.Optional(
-                Type.Boolean({
+              replace: Schema.String({ description: 'Literal replacement text.' }),
+              all: Schema.Optional(
+                Schema.Boolean({
                   description:
                     'Replace every occurrence. Defaults to false (first occurrence only).',
                 }),
@@ -2301,27 +2301,27 @@ export function useAgentToolFactory() {
       label: 'Search',
       description:
         'Search instance VFS files (configs, logs, or returned artifacts/... paths), built-in skills (path: "v:skills"), or dynamic tools (path: "v:tools").',
-      parameters: Type.Object({
-        query: Type.String({
+      parameters: Schema.Object({
+        query: Schema.String({
           minLength: 1,
           description: 'Search pattern (for VFS grep) or keywords (for v:skills / v:tools).',
         }),
-        path: Type.Optional(
-          Type.String({
+        path: Schema.Optional(
+          Schema.String({
             description:
               'Search scope: "v:skills" to search built-in skills, "v:tools" to filter dynamic tools, or a relative instance VFS path (e.g. "config", "logs", "artifacts/..."). Defaults to instance config/VFS.',
           }),
         ),
-        prefix: Type.Optional(
-          Type.String({
+        prefix: Schema.Optional(
+          Schema.String({
             description: 'Optional tool name prefix filter when path is "v:tools".',
           }),
         ),
-        ignoreCase: Type.Optional(
-          Type.Boolean({ description: 'Case-insensitive match for VFS grep (default false).' }),
+        ignoreCase: Schema.Optional(
+          Schema.Boolean({ description: 'Case-insensitive match for VFS grep (default false).' }),
         ),
-        offset: Type.Optional(Type.Integer({ minimum: 0 })),
-        limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 500 })),
+        offset: Schema.Optional(Schema.Integer({ minimum: 0 })),
+        limit: Schema.Optional(Schema.Integer({ minimum: 1, maximum: 500 })),
       }),
       executionMode: 'parallel',
       async execute(_id, args: any, signal) {
@@ -2377,13 +2377,13 @@ export function useAgentToolFactory() {
       label: 'Invoke Launcher Tool',
       description:
         'Execute a dynamic XMCL launcher tool by exact name with typed JSON arguments. Discover tools via read("v:tools/") or search({ path: "v:tools", query }), and inspect exact schemas via read("v:tools/<name>"). Invalid arguments return the exact JSON schema for immediate self-correction.',
-      parameters: Type.Object({
-        name: Type.String({
+      parameters: Schema.Object({
+        name: Schema.String({
           minLength: 1,
           description: 'Exact dynamic tool name from v:tools/.',
         }),
-        args: Type.Optional(
-          Type.Record(Type.String(), Type.Unknown(), {
+        args: Schema.Optional(
+          Schema.Record(Schema.String(), Schema.Unknown(), {
             description: 'Typed JSON arguments object matching the tool schema.',
           }),
         ),
@@ -2462,7 +2462,7 @@ export function useCssAgentToolFactory() {
         name: 'get_custom_css',
         label: 'Read custom CSS',
         description: 'Read the current global custom CSS and enabled state.',
-        parameters: Type.Object({}),
+        parameters: Schema.Object({}),
         executionMode: 'parallel',
         async execute() {
           const [css, theme] = await Promise.all([
@@ -2476,7 +2476,7 @@ export function useCssAgentToolFactory() {
         name: 'set_custom_css',
         label: 'Write custom CSS',
         description: 'Replace the complete global custom CSS document.',
-        parameters: Type.Object({ css: Type.String() }),
+        parameters: Schema.Object({ css: Schema.String() }),
         executionMode: 'sequential',
         async execute(_id: string, args: any) {
           await themeService.setCustomCss(args.css)
@@ -2487,7 +2487,7 @@ export function useCssAgentToolFactory() {
         name: 'set_custom_css_enabled',
         label: 'Enable custom CSS',
         description: 'Enable or disable global custom CSS.',
-        parameters: Type.Object({ enabled: Type.Boolean() }),
+        parameters: Schema.Object({ enabled: Schema.Boolean() }),
         executionMode: 'sequential',
         async execute(_id: string, args: any) {
           const current = (await themeService.getCurrentTheme()) ?? {
