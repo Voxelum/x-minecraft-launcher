@@ -6,6 +6,8 @@ import {
   DEFAULT_AGENT_MODEL,
   isLocalAgentEndpoint,
   type AgentConversationKey,
+  type AgentDynamicToolResult,
+  type AgentDynamicToolSummary,
   type AgentMessage,
   type AgentOneShotToolCallOptions,
   type AgentProviderApi,
@@ -17,6 +19,7 @@ import {
 } from '@xmcl/runtime-api'
 import { randomUUID } from 'crypto'
 import { join } from 'path'
+import { kAgentControl, type AgentControlHandle } from '~/agentControl/runtime'
 import { Inject, LauncherAppKey, type LauncherApp } from '~/app'
 import { IS_DEV } from '~/constant'
 import { kFlights } from '~/infra'
@@ -27,6 +30,7 @@ import { kXmclSessionAuthorization, XmclAccountService } from '~/xmclAccount'
 import { sanitizeAgentEndpoint, sanitizeAgentLog } from './debug'
 import { AgentArtifactStore } from './artifacts'
 import { AgentDocumentStore, kAgentDocumentDirectory } from './documents'
+import { invokeTool, listTools } from './dynamicTools'
 import { AgentHistoryStore } from './history'
 import { executeOneShotToolCall } from './llmClient'
 import { AgentRendererBridge } from './rendererBridge'
@@ -226,6 +230,34 @@ export class AgentService extends AbstractService implements IAgentService {
 
   async resolveUiRequest(requestId: string, result?: unknown, error?: string): Promise<void> {
     this.rendererBridge.resolve(requestId, result, error)
+  }
+
+  async listDynamicTools(options?: { includeSchema?: boolean }): Promise<AgentDynamicToolSummary[]> {
+    return listTools(options)
+  }
+
+  async invokeDynamicTool(
+    name: string,
+    args: Record<string, unknown>,
+    options?: { skipConfirm?: boolean },
+  ): Promise<AgentDynamicToolResult> {
+    const handle = await this.app.registry.get(kAgentControl) as AgentControlHandle | undefined
+    if (!handle) {
+      return {
+        ok: false,
+        error: {
+          code: 'unavailable',
+          message: 'Agent control runtime is not available',
+          retryable: true,
+        },
+      }
+    }
+    const deps = await handle.getControlDeps()
+    return invokeTool(name, args, {
+      deps,
+      confirm: (payload) => this.rendererBridge.confirm(payload),
+      skipConfirm: options?.skipConfirm,
+    })
   }
 
   private logAgent(message: string) {

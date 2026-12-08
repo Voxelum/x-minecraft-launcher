@@ -371,6 +371,20 @@ export interface AgentUiRequestEvent {
   payload: Record<string, unknown>
 }
 
+export interface AgentDynamicToolSummary {
+  name: string
+  description: string
+  mutating: boolean
+  inputSchema?: Record<string, unknown>
+}
+
+export interface AgentDynamicToolResult {
+  ok: boolean
+  data?: unknown
+  error?: { code: string; message: string; retryable?: boolean }
+  schema?: Record<string, unknown>
+}
+
 export interface AgentServiceEvents {
   'agent-ui-request': AgentUiRequestEvent
 }
@@ -396,6 +410,8 @@ export interface AgentService extends GenericEventEmitter<AgentServiceEvents> {
   runOneShotToolCall<TArgs extends Record<string, unknown> = Record<string, unknown>>(options: AgentOneShotToolCallOptions): Promise<TArgs>
   abortOneShotToolCall(runId: string): Promise<void>
   resolveUiRequest(requestId: string, result?: unknown, error?: string): Promise<void>
+  listDynamicTools(options?: { includeSchema?: boolean }): Promise<AgentDynamicToolSummary[]>
+  invokeDynamicTool(name: string, args: Record<string, unknown>, options?: { skipConfirm?: boolean }): Promise<AgentDynamicToolResult>
 }
 
 export const AgentServiceKey: ServiceKey<AgentService> = 'AgentService'

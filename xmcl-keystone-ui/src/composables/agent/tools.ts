@@ -2369,10 +2369,58 @@ export function useAgentToolFactory() {
     }
   }
 
+  function createDynamicInvokeTool(): AgentTool {
+    return {
+      name: 'invoke_tool',
+      label: 'Invoke Launcher Tool',
+      description:
+        'Discover or invoke a main-process XMCL launcher tool. Omit `name` (or set `action: "list"`) to list available tools; pass `name` and `args` to execute a tool.',
+      parameters: Type.Object({
+        action: Type.Optional(
+          Type.Union([Type.Literal('list'), Type.Literal('invoke')], {
+            description: 'Use "list" to discover tools, or "invoke" to execute a tool.',
+          }),
+        ),
+        name: Type.Optional(
+          Type.String({
+            description: 'Name of the main-process tool to invoke. Omit to list tools.',
+          }),
+        ),
+        args: Type.Optional(
+          Type.Record(Type.String(), Type.Unknown(), {
+            description: 'Arguments object for the tool.',
+          }),
+        ),
+        includeSchema: Type.Optional(
+          Type.Boolean({
+            description: 'When listing tools, whether to include full JSON schemas.',
+          }),
+        ),
+      }),
+      executionMode: 'sequential',
+      async execute(_id, rawInput: any) {
+        const input = (rawInput ?? {}) as {
+          action?: 'list' | 'invoke'
+          name?: string
+          args?: Record<string, unknown>
+          includeSchema?: boolean
+        }
+        if (input.action === 'list' || !input.name) {
+          const tools = await agentService.listDynamicTools({
+            includeSchema: input.includeSchema,
+          })
+          return textResult({ tools })
+        }
+        const result = await agentService.invokeDynamicTool(input.name, input.args ?? {})
+        return textResult(result)
+      },
+    }
+  }
+
   async function createLauncherTools(context: AgentRunContext) {
     const runtimeChange = { pending: false }
     const vfs = await createVfsTools(context, runtimeChange)
-    return [...vfs.tools, await createVfsShellTool(context, vfs, runtimeChange)]
+    return [...vfs.tools, await createVfsShellTool(context, vfs, runtimeChange), createDynamicInvokeTool()]
   }
 
   return { createLauncherTools }
