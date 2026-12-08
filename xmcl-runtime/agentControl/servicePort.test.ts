@@ -1436,4 +1436,199 @@ describe('service launcher port', () => {
     expect(curseforgeQueries[0]).toMatchObject({ index: 10, pageSize: 10 })
     expect(curseforgeQueries[0].gameVersion).toBeUndefined()
   })
+
+  test('decorates installRef on modrinth_version, modrinth_hash, curseforge_file, and curseforge_files_by_id', async () => {
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() { return { instances: [], all: {} } },
+        async createInstance() { return '/inst' },
+      },
+      catalog: {
+        async searchProjects() { return { hits: [], offset: 0, limit: 10, total_hits: 0 } },
+        async getProjectVersions() { return [] },
+        async getProjectVersion(id) {
+          return { id, project_id: 'AANobbMI', files: [{ filename: 'sodium.jar' }] }
+        },
+        async getProjectVersionByHash(hash) {
+          return { id: 'ver-hash', project_id: 'P7dR8mSH', files: [{ filename: `${hash}.jar` }] }
+        },
+      },
+      curseforge: {
+        hasApiKey: () => true,
+        async searchMods() { return { data: [] } },
+        async getModFiles() { return { data: [] } },
+        async getModFile(modId, fileId) {
+          return { id: fileId, modId, fileName: 'jei.jar' }
+        },
+        async getFiles(fileIds) {
+          return fileIds.map((id) => ({ id, modId: 238222, fileName: `file-${id}.jar` }))
+        },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+    const port = createServiceLauncherPort(services)
+
+    const modrinthVer = await port.modrinthVersion!({ ids: ['v1'] }) as Record<string, unknown>
+    expect(modrinthVer.installRef).toBe('modrinth:AANobbMI@v1')
+
+    const modrinthHash = await port.modrinthHash!({ hashes: ['abc123'] }) as Record<string, unknown>
+    expect(modrinthHash.installRef).toBe('modrinth:P7dR8mSH@ver-hash')
+
+    const cfFile = await port.curseforgeFile!({ modId: 238222, fileId: 555001 }) as Record<string, unknown>
+    expect(cfFile.installRef).toBe('curseforge:238222/555001')
+
+    const cfFiles = await port.curseforgeFilesById!({ fileIds: [555001, 555002] }) as Array<Record<string, unknown>>
+    expect(cfFiles.map((f) => f.installRef)).toEqual(['curseforge:238222/555001', 'curseforge:238222/555002'])
+  })
+
+  test('stageMarket replaces older installed versions of the same Modrinth/CurseForge mod via oldFiles', async () => {
+    const stagedCalls: Array<{ path: string; oldFiles: unknown[]; files: unknown[] }> = []
+    let manifestFiles: Array<{ path: string; modrinth?: { projectId: string; versionId: string } }> = []
+    let manifestOldFiles: Array<{ path: string }> = []
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Main' }],
+            all: { '/inst': { runtime: { minecraft: '1.21.1', fabricLoader: '0.16.0' } } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      dependencies: {
+        async plan() {
+          return {
+            provider: 'modrinth',
+            context: { minecraft: '1.21.1', loaders: ['fabric'] },
+            root: {
+              ref: 'modrinth:AANobbMI@v2',
+              projectId: 'AANobbMI',
+              versionId: 'v2',
+              versionNumber: '0.6.0',
+              state: 'missing',
+            },
+            dependencies: [],
+            blocked: [],
+            truncated: false,
+            install: [{ ref: 'modrinth:AANobbMI@v2', versionId: 'v2', role: 'root' }],
+          }
+        },
+      },
+      mods: {
+        async installToServer() {},
+        async getInstalledMods() {
+          return [
+            {
+              fileName: 'sodium-0.5.0.jar',
+              hash: 'oldsha1',
+              size: 1234,
+              enabled: true,
+              metadata: { modrinth: { projectId: 'AANobbMI', versionId: 'v1' } },
+            },
+          ]
+        },
+      },
+      install: {
+        async stageInstanceFiles(opts) {
+          stagedCalls.push(opts)
+          manifestOldFiles = (opts.oldFiles as Array<{ path: string }>).map((f) => ({ path: f.path }))
+        },
+        async getInstanceInstallManifest() {
+          return { files: manifestFiles, oldFiles: manifestOldFiles }
+        },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: {
+        async dispatch(id) {
+          if (id === 'mod.install') {
+            manifestFiles = [{ path: 'mods/sodium-0.6.0.jar', modrinth: { projectId: 'AANobbMI', versionId: 'v2' } }]
+          }
+        },
+      },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const res = await port.stageMarket({
+      instanceId: asInstanceId('/inst'),
+      ref: 'modrinth:AANobbMI@v2',
+    })
+    expect(res.staged).toBe(true)
+    expect(res.files).toEqual(['mods/sodium-0.6.0.jar'])
+    expect(res.oldFiles).toEqual(['mods/sodium-0.5.0.jar'])
+    expect(res.guidance).toContain('install_apply')
+    expect(stagedCalls).toHaveLength(1)
+    expect(stagedCalls[0].oldFiles).toEqual([
+      { path: 'mods/sodium-0.5.0.jar', hashes: { sha1: 'oldsha1' }, size: 1234 },
+    ])
+  })
+
+  test('waitForGame resolves on minecraft-exit and cleans up listeners on both exit and timeout', async () => {
+    const listeners = new Set<(payload: { pid: number; launchId?: string; code?: number; signal?: string }) => void>()
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() { return { instances: [], all: {} } },
+        async createInstance() { return '/inst' },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: {
+        async kill() {},
+        async getGameProcesses() { return [] },
+        async getGameProcess(pid) {
+          return { pid, launchId: 'launch-1', side: 'client', ready: true, options: { gameDirectory: '/inst' } }
+        },
+        on(_event, listener) {
+          listeners.add(listener)
+        },
+        removeListener(_event, listener) {
+          listeners.delete(listener)
+        },
+      },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+
+    // 1. Timeout path cleans up listener
+    const timedOut = await port.waitForGame!({ pid: 42, timeoutMs: 10 })
+    expect(timedOut).toMatchObject({ ok: true, pid: 42, exited: false, timedOut: true })
+    expect(listeners.size).toBe(0)
+
+    // 2. Exit event path resolves and cleans up listener
+    const waitPromise = port.waitForGame!({ pid: 42, timeoutMs: 5000 })
+    await new Promise((r) => setTimeout(r, 10))
+    expect(listeners.size).toBe(1)
+    for (const fn of listeners) fn({ pid: 42, launchId: 'launch-1', code: 0 })
+    const exited = await waitPromise
+    expect(exited).toMatchObject({ ok: true, pid: 42, exited: true, code: 0 })
+    expect(listeners.size).toBe(0)
+  })
 })

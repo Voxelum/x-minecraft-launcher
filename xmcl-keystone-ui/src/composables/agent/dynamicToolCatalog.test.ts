@@ -5,7 +5,6 @@ import {
   LAUNCHER_EXCLUDED_MAIN_TOOLS,
   withModrinthSearchInstallRef,
   type AgentCommandOperations,
-  type AgentStagedInstallHandlers,
 } from './dynamicToolCatalog'
 import { buildAgentSystemPrompt } from './prompt'
 
@@ -17,26 +16,10 @@ function createMockOps(): AgentCommandOperations {
     getSystemInfo: vi.fn(async () => ({ platform: 'darwin' })),
     queryModrinth: vi.fn(async (input) => ({ modrinthQuery: input })),
     mutateModrinth: vi.fn(async (input) => ({ modrinthMutation: input })),
-    getModrinthCategories: vi.fn(async (input) => ({ categories: input })),
-    queryCurseforge: vi.fn(async (input) => ({ curseforgeQuery: input })),
-    getCurseforgeCategories: vi.fn(async (input) => ({ cfCategories: input })),
     listLocalVersions: vi.fn(async (input) => ({ localVersions: input })),
     getLocalVersion: vi.fn(async (input) => ({ localVersion: input.id })),
-    refreshLocalVersions: vi.fn(async (input) => ({ refreshed: input })),
-    deleteLocalVersion: vi.fn(async (input) => ({ deleted: input.id })),
-    openLocalVersion: vi.fn(async (input) => ({ opened: input.id })),
     getServerStatus: vi.fn(async () => ({ running: false })),
-    installServer: vi.fn(async () => ({ serverInstalled: true })),
-    deployServerMods: vi.fn(async (input) => ({ deployed: input })),
-    startServer: vi.fn(async (input) => ({ started: input })),
-    stopServer: vi.fn(async (input) => ({ stopped: input })),
     getRemoteServerStatus: vi.fn(async () => ({ remote: 'ok' })),
-    testRemoteServerConnection: vi.fn(async () => ({ connected: true })),
-    installRemoteServerService: vi.fn(async () => ({ service: 'installed' })),
-    uninstallRemoteServerService: vi.fn(async () => ({ service: 'uninstalled' })),
-    startRemoteServer: vi.fn(async () => ({ service: 'started' })),
-    stopRemoteServer: vi.fn(async () => ({ service: 'stopped' })),
-    restartRemoteServer: vi.fn(async () => ({ service: 'restarted' })),
     selectAccount: vi.fn(async (input) => ({ selectedAccount: input.ref })),
     diagnoseJava: vi.fn(async () => ({ javaOk: true })),
     listJava: vi.fn(async (input) => ({ javaRefresh: input.refresh })),
@@ -46,37 +29,30 @@ function createMockOps(): AgentCommandOperations {
     scanUnusedMods: vi.fn(async () => ({ unused: [] })),
     checkModUpdates: vi.fn(async (input) => ({ updates: input })),
     stageModUpdates: vi.fn(async () => ({ stagedUpdates: true })),
-    linkWorldAsServer: vi.fn(async (input) => ({ linkedWorld: input.world })),
     diagnoseInstance: vi.fn(async () => ({ problems: [] })),
     repairInstance: vi.fn(async () => ({ repaired: true })),
     listVfs: vi.fn(async (path) => ({ path })),
     readVfs: vi.fn(async (input) => ({ read: input.path })),
     removeVfs: vi.fn(async (paths) => ({ removed: paths })),
     grepConfig: vi.fn(async (input) => ({ grep: input })),
-    wait: vi.fn(async (input) => ({ waited: input })),
     navigateUi: vi.fn(async (input) => ({ navigated: input.path })),
-  }
-}
-
-function createMockStagedInstall(): AgentStagedInstallHandlers {
-  return {
-    installMod: vi.fn(async (input) => ({ staged: 'mod', ref: input.ref })),
-    installResourcePack: vi.fn(async (input) => ({ staged: 'resourcepack', ref: input.ref })),
-    installShaderPack: vi.fn(async (input) => ({ staged: 'shaderpack', ref: input.ref })),
-    installSave: vi.fn(async (input) => ({ staged: 'save', ref: input.ref })),
   }
 }
 
 describe('dynamicToolCatalog', () => {
   test('lists, filters by prefix/query, includes schemas on demand, and merges main-process tools without duplicates', async () => {
     const ops = createMockOps()
-    const staged = createMockStagedInstall()
-    const localTools = createLauncherDynamicTools(ops, staged)
+    const localTools = createLauncherDynamicTools(ops)
     const mainBridge = {
       listDynamicTools: vi.fn(async ({ includeSchema } = {}) => [
         {
-          name: 'modrinth_search',
+          name: 'modrinth_me',
           description: 'main-process duplicate that should be deduplicated',
+          ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
+        },
+        {
+          name: 'modrinth_search',
+          description: 'Search Modrinth projects in main process',
           ...(includeSchema ? { inputSchema: { type: 'object' } } : {}),
         },
         {
@@ -90,13 +66,14 @@ describe('dynamicToolCatalog', () => {
     const catalog = createUnifiedDynamicToolCatalog(localTools, mainBridge)
 
     const allCompact = await catalog.list()
+    expect(allCompact.some((t) => t.name === 'modrinth_me')).toBe(true)
     expect(allCompact.some((t) => t.name === 'modrinth_search')).toBe(true)
     expect(allCompact.some((t) => t.name === 'mods_diagnose')).toBe(true)
-    expect(allCompact.filter((t) => t.name === 'modrinth_search')).toHaveLength(1)
-    expect(allCompact.find((t) => t.name === 'modrinth_search')?.inputSchema).toBeUndefined()
+    expect(allCompact.filter((t) => t.name === 'modrinth_me')).toHaveLength(1)
+    expect(allCompact.find((t) => t.name === 'modrinth_me')?.inputSchema).toBeUndefined()
 
     const modrinthWithSchema = await catalog.list({ prefix: 'modrinth_', includeSchema: true })
-    expect(modrinthWithSchema.length).toBeGreaterThan(10)
+    expect(modrinthWithSchema.length).toBeGreaterThanOrEqual(8)
     expect(modrinthWithSchema.every((t) => t.name.startsWith('modrinth_'))).toBe(true)
     expect(modrinthWithSchema[0].inputSchema).toBeDefined()
 
@@ -105,18 +82,16 @@ describe('dynamicToolCatalog', () => {
   })
 
   test('inspects exact schema and returns schema on validation error', async () => {
-    const catalog = createUnifiedDynamicToolCatalog(
-      createLauncherDynamicTools(createMockOps(), createMockStagedInstall()),
-    )
+    const catalog = createUnifiedDynamicToolCatalog(createLauncherDynamicTools(createMockOps()))
 
-    const modInstallSchema = await catalog.schema('mod_install')
-    expect(modInstallSchema?.name).toBe('mod_install')
-    expect(modInstallSchema?.inputSchema).toMatchObject({
+    const userSelectSchema = await catalog.schema('user_select')
+    expect(userSelectSchema?.name).toBe('user_select')
+    expect(userSelectSchema?.inputSchema).toMatchObject({
       type: 'object',
       required: ['ref'],
     })
 
-    const invalid = (await catalog.invoke('mod_install', {})) as Record<string, unknown>
+    const invalid = (await catalog.invoke('user_select', {})) as Record<string, unknown>
     expect(invalid.ok).toBe(false)
     expect(invalid.error).toMatchObject({
       code: 'validation',
@@ -124,63 +99,59 @@ describe('dynamicToolCatalog', () => {
     })
     expect(invalid.schema).toBeDefined()
 
-    const invalidEnum = (await catalog.invoke('remote_service', { action: 'explode' })) as Record<
+    const invalidPaths = (await catalog.invoke('vfs_rm', { paths: [] })) as Record<
       string,
       unknown
     >
-    expect(invalidEnum.ok).toBe(false)
-    expect(invalidEnum.error).toMatchObject({ code: 'validation' })
-    expect(invalidEnum.schema).toBeDefined()
+    expect(invalidPaths.ok).toBe(false)
+    expect(invalidPaths.error).toMatchObject({ code: 'validation' })
+    expect(invalidPaths.schema).toBeDefined()
   })
 
-  test('dispatches representative tools across all categories and main-process fallback', async () => {
+  test('dispatches representative local tools and main-process fallback', async () => {
     const ops = createMockOps()
-    const staged = createMockStagedInstall()
     const mainBridge = {
       listDynamicTools: vi.fn(async () => [
         { name: 'mods_diagnose', description: 'Main process mod diagnosis' },
+        { name: 'install_stage', description: 'Main process staged install' },
       ]),
       invokeDynamicTool: vi.fn(async (name, args) => ({ fromMain: true, name, args })),
     }
     const catalog = createUnifiedDynamicToolCatalog(
-      createLauncherDynamicTools(ops, staged),
+      createLauncherDynamicTools(ops),
       mainBridge,
     )
 
     await expect(catalog.invoke('vfs_rm', { paths: ['mods/sodium.jar'] })).resolves.toEqual({
       removed: ['mods/sodium.jar'],
     })
-    await expect(catalog.invoke('modrinth_tags', { tag: 'loaders' })).resolves.toEqual({
-      modrinthQuery: { kind: 'tags', tag: 'loaders' },
+    await expect(catalog.invoke('modrinth_me', {})).resolves.toEqual({
+      modrinthQuery: { kind: 'authenticated-user' },
     })
-    await expect(catalog.invoke('curseforge_project', { ids: [12345] })).resolves.toEqual({
-      curseforgeQuery: { kind: 'projects', ids: [12345] },
+    await expect(catalog.invoke('modrinth_follow', { project: 'AANobbMI' })).resolves.toEqual({
+      modrinthMutation: { kind: 'follow', project: 'AANobbMI' },
     })
     await expect(catalog.invoke('java_diagnose', {})).resolves.toEqual({
       javaOk: true,
     })
-    await expect(
-      catalog.invoke('mod_install', { ref: 'modrinth:AANobbMI@ver1' }),
-    ).resolves.toEqual({
-      staged: 'mod',
-      ref: 'modrinth:AANobbMI@ver1',
+    await expect(catalog.invoke('instance_diagnose', {})).resolves.toEqual({
+      problems: [],
     })
-    await expect(
-      catalog.invoke('world_link_server', { world: 'MyWorld' }),
-    ).resolves.toEqual({
-      linkedWorld: 'MyWorld',
-    })
-    await expect(catalog.invoke('server_start', { nogui: false })).resolves.toEqual({
-      started: { nogui: false },
-    })
-    await expect(catalog.invoke('remote_service', { action: 'restart' })).resolves.toEqual({
-      service: 'restarted',
+    await expect(catalog.invoke('mod_dependencies_check', {})).resolves.toEqual({
+      missing: [],
     })
     await expect(catalog.invoke('user_select', { ref: 'player1' })).resolves.toEqual({
       selectedAccount: 'player1',
     })
     await expect(catalog.invoke('ui_navigate', { path: '/mods' })).resolves.toEqual({
       navigated: '/mods',
+    })
+    await expect(
+      catalog.invoke('install_stage', { ref: 'modrinth:AANobbMI@ver1', kind: 'mod' }),
+    ).resolves.toEqual({
+      fromMain: true,
+      name: 'install_stage',
+      args: { ref: 'modrinth:AANobbMI@ver1', kind: 'mod' },
     })
     await expect(
       catalog.invoke('mods_diagnose', { instanceId: 'inst-1' }),
@@ -193,8 +164,7 @@ describe('dynamicToolCatalog', () => {
 
   test('deduplicates canonical main-process tools, filters shadowed VFS and CSS tools, and defaults instanceId', async () => {
     const ops = createMockOps()
-    const staged = createMockStagedInstall()
-    const localTools = createLauncherDynamicTools(ops, staged)
+    const localTools = createLauncherDynamicTools(ops)
     const mainBridge = {
       listDynamicTools: vi.fn(async ({ includeSchema } = {}) => [
         {
@@ -356,7 +326,6 @@ describe('dynamicToolCatalog', () => {
       'vfs_delete',
       'vfs_grep',
       'vfs_rollback',
-      'install_stage',
       'resourcepacks_list',
       'shaderpacks_list',
       'saves_list',
@@ -394,25 +363,22 @@ describe('dynamicToolCatalog', () => {
 
   test('tokenized multi-word and plural-tolerant search ranks relevant tools first', async () => {
     const ops = createMockOps()
-    const staged = createMockStagedInstall()
-    const catalog = createUnifiedDynamicToolCatalog(
-      createLauncherDynamicTools(ops, staged),
-    )
+    const catalog = createUnifiedDynamicToolCatalog(createLauncherDynamicTools(ops))
 
     // Multi-word query that previously returned empty with literal substring match
-    const installMod = await catalog.list({ query: 'install mod' })
-    expect(installMod.length).toBeGreaterThan(0)
-    expect(installMod[0].name).toBe('mod_install')
+    const javaInstall = await catalog.list({ query: 'install java' })
+    expect(javaInstall.length).toBeGreaterThan(0)
+    expect(javaInstall[0].name).toBe('java_install')
 
     // Plural query matching singular tool names
-    const shaderPacks = await catalog.list({ query: 'install shaderpacks' })
-    expect(shaderPacks.length).toBeGreaterThan(0)
-    expect(shaderPacks[0].name).toBe('shaderpack_install')
+    const modUpdates = await catalog.list({ query: 'check mod updates' })
+    expect(modUpdates.length).toBeGreaterThan(0)
+    expect(modUpdates[0].name).toBe('mod_update_check')
 
-    // Multi-word marketplace query
-    const modrinthProject = await catalog.list({ query: 'modrinth project' })
-    expect(modrinthProject.length).toBeGreaterThan(0)
-    expect(modrinthProject[0].name).toBe('modrinth_project')
+    // Multi-word Modrinth query
+    const modrinthCollection = await catalog.list({ query: 'modrinth collection create' })
+    expect(modrinthCollection.length).toBeGreaterThan(0)
+    expect(modrinthCollection[0].name).toBe('modrinth_collection_create')
   })
 
   test('withModrinthSearchInstallRef attaches installRef when latest_version is present', () => {
@@ -447,26 +413,35 @@ describe('dynamicToolCatalog', () => {
     expect(prompt).toContain('<skill id="mod-install">How to install mods</skill>')
     expect(prompt).toContain('v:tools/')
     expect(prompt).toContain('v:manifest')
+    expect(prompt).toContain('install_stage')
     expect(prompt).toContain('install_apply')
+    expect(prompt).toContain('install_discard')
     expect(prompt).toContain('task_status')
     expect(prompt).toContain('crash-reports')
     expect(prompt).toContain('kubejs/*')
     expect(prompt).toContain('defaultconfigs/*')
     expect(prompt).toContain('scripts/*')
     expect(prompt).toContain('datapacks/*')
+    expect(prompt).not.toContain('mod_install')
+    expect(prompt).not.toContain('resourcepack_install')
+    expect(prompt).not.toContain('shaderpack_install')
+    expect(prompt).not.toContain('save_install')
     expect(prompt).not.toContain('vfs_rollback')
     expect(prompt).not.toContain('instance_manifest_status')
     expect(prompt).not.toContain('vfs_shell')
   })
 
-  test('Wave 1 consolidated tools are no longer local and main-process canonical tools are exposed with default instanceId', async () => {
+  test('Wave 1 + Wave 2A consolidated tools are no longer local and main-process canonical tools are exposed with default instanceId', async () => {
     const ops = createMockOps()
-    const staged = createMockStagedInstall()
-    const localTools = createLauncherDynamicTools(ops, staged)
+    const localTools = createLauncherDynamicTools(ops)
     const localNames = new Set(localTools.map((t) => t.name))
 
-    // All 15 removed local duplicates must not be registered locally
+    // Local tool count is down to the remaining 19 Wave 2B / renderer-only tools
+    expect(localTools).toHaveLength(19)
+
+    // All Wave 1 + Wave 2A removed local duplicates must not be registered locally
     for (const removed of [
+      // Wave 1
       'modrinth_search',
       'modrinth_versions',
       'curseforge_search',
@@ -482,6 +457,36 @@ describe('dynamicToolCatalog', () => {
       'world_import',
       'world_export',
       'world_clone',
+      // Wave 2A (24 migrated + 5 consolidated)
+      'modrinth_tags',
+      'modrinth_categories',
+      'modrinth_project',
+      'modrinth_version',
+      'modrinth_hash',
+      'modrinth_user',
+      'modrinth_team',
+      'curseforge_categories',
+      'curseforge_project',
+      'curseforge_file',
+      'curseforge_files_by_id',
+      'curseforge_description',
+      'curseforge_changelog',
+      'curseforge_fingerprints',
+      'version_refresh',
+      'version_delete',
+      'version_open',
+      'world_link_server',
+      'game_wait',
+      'server_mods_deploy',
+      'server_start',
+      'server_stop',
+      'remote_test',
+      'remote_service',
+      'mod_install',
+      'resourcepack_install',
+      'shaderpack_install',
+      'save_install',
+      'server_install',
     ]) {
       expect(localNames.has(removed)).toBe(false)
     }
@@ -490,7 +495,9 @@ describe('dynamicToolCatalog', () => {
     const canonicalMainTools = [
       'instances_edit',
       'instances_duplicate',
+      'install_stage',
       'install_discard',
+      'runtime_install',
       'resource_toggle',
       'version_metadata',
       'worlds_import',
@@ -498,8 +505,32 @@ describe('dynamicToolCatalog', () => {
       'worlds_clone',
       'modrinth_search',
       'modrinth_versions',
+      'modrinth_tags',
+      'modrinth_categories',
+      'modrinth_project',
+      'modrinth_version',
+      'modrinth_hash',
+      'modrinth_user',
+      'modrinth_team',
       'curseforge_search',
       'curseforge_files',
+      'curseforge_categories',
+      'curseforge_project',
+      'curseforge_file',
+      'curseforge_files_by_id',
+      'curseforge_description',
+      'curseforge_changelog',
+      'curseforge_fingerprints',
+      'version_refresh',
+      'version_delete',
+      'version_open',
+      'world_link_server',
+      'game_wait',
+      'server_mods_deploy',
+      'server_start',
+      'server_stop',
+      'remote_test',
+      'remote_service',
     ]
     for (const name of canonicalMainTools) {
       expect(LAUNCHER_EXCLUDED_MAIN_TOOLS.has(name)).toBe(false)

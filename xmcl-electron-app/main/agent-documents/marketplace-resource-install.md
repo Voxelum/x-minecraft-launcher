@@ -22,12 +22,12 @@ Use current tool and provider results as authoritative for available versions an
 ## 3. Resolve exact install references
 
 1. Select a compatible version or file and use the exact provider `installRef` returned by a Modrinth or CurseForge search, version, or file result (e.g. `modrinth:<projectId>@<versionId>` or `curseforge:<modId>/<fileId>`).
-2. Resource install tools (`mod_install`, `resourcepack_install`, `shaderpack_install`, `save_install`) accept `{ ref: "<installRef>" }`.
-3. Never pass search filters to an install tool, and never pass a marketplace slug as a bare local path.
+2. Stage resources with `invoke_tool({ name: "install_stage", args: { ref: "<installRef>", kind?: "mod" | "resourcepack" | "shaderpack" | "save", dependencies?: "required" | "none" } })`. `kind` defaults to `"mod"`; pass `"resourcepack"`, `"shaderpack"`, or `"save"` for non-mod market assets. `dependencies` defaults to `"required"`.
+3. Never pass search filters to `install_stage`, and never pass a marketplace slug as a bare local path.
 
 ## 4. Stage and apply once
 
-1. `mod_install`, `resourcepack_install`, `shaderpack_install`, and `save_install` only stage pending changes. Staging does not require confirmation, and staged files are not installed yet.
+1. `install_stage` only stages pending changes. Staging does not require confirmation, and staged files are not installed yet.
 2. Stage every requested resource, then inspect the complete pending set with `read({ path: "v:manifest" })`.
 3. Call `invoke_tool({ name: "install_apply", args: {} })` once after review. Applying requires user confirmation.
 4. After an apply that changes mods, inspect its `modDiagnosis` result for dependency incompatibilities or duplicates before continuing. Treat a `pending` diagnosis as inconclusive. The same diagnosis is retained as passive launcher context.

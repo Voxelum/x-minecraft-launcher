@@ -31,8 +31,9 @@ import type {
 export interface XmclControlServices {
   instances: {
     getSharedInstancesState(): Promise<{
-      instances: Array<{ path: string; name: string; runtime?: object; version?: string }>
-      all: Record<string, { name?: string; runtime?: object; version?: string }>
+      path?: string
+      instances: Array<{ path: string; name: string; runtime?: object; version?: string; remoteServer?: unknown }>
+      all: Record<string, { name?: string; runtime?: object; version?: string; remoteServer?: unknown }>
     }>
     createInstance(options: { name: string; runtime?: Record<string, string> }): Promise<string>
     duplicateInstance?(path: string): Promise<string>
@@ -79,6 +80,41 @@ export interface XmclControlServices {
       signal?: AbortSignal,
     ): Promise<ProjectVersion[]>
     getProject?(projectId: string, signal?: AbortSignal): Promise<{ project_type?: string }>
+    getProjects?(ids: string[], signal?: AbortSignal): Promise<unknown[]>
+    getProjectVersion?(id: string, signal?: AbortSignal): Promise<unknown>
+    getProjectVersionsById?(ids: string[], signal?: AbortSignal): Promise<unknown[]>
+    getProjectVersionByHash?(
+      hash: string,
+      options?: { algorithm?: 'sha1' | 'sha512'; multiple?: boolean },
+      signal?: AbortSignal,
+    ): Promise<unknown>
+    getProjectVersionsByHash?(
+      hashes: string[],
+      algorithm?: 'sha1' | 'sha512',
+      signal?: AbortSignal,
+    ): Promise<Record<string, unknown>>
+    getLatestProjectVersion?(
+      hash: string,
+      options?: { algorithm?: 'sha1' | 'sha512'; loaders?: string[]; gameVersions?: string[] },
+      signal?: AbortSignal,
+    ): Promise<unknown>
+    getLatestVersionsFromHashes?(
+      hashes: string[],
+      options?: { algorithm?: 'sha1' | 'sha512'; loaders?: string[]; gameVersions?: string[] },
+      signal?: AbortSignal,
+    ): Promise<Record<string, unknown>>
+    getLoaderTags?(signal?: AbortSignal): Promise<unknown[]>
+    getGameVersionTags?(signal?: AbortSignal): Promise<unknown[]>
+    getLicenseTags?(signal?: AbortSignal): Promise<unknown[]>
+    getCategoryTags?(signal?: AbortSignal): Promise<
+      Array<{ name: string; project_type: string; header: string; icon?: string }>
+    >
+    getUser?(id: string, signal?: AbortSignal): Promise<unknown>
+    getUserProjects?(id: string, signal?: AbortSignal): Promise<unknown[]>
+    getUserFollowedProjects?(id: string, signal?: AbortSignal): Promise<unknown[]>
+    getCollections?(id: string, signal?: AbortSignal): Promise<unknown[]>
+    getProjectTeamMembers?(projectId: string, signal?: AbortSignal): Promise<unknown[]>
+    getTeamMembers?(teamId: string, signal?: AbortSignal): Promise<unknown[]>
   }
   curseforge?: {
     searchMods(
@@ -137,6 +173,25 @@ export interface XmclControlServices {
         fileDate: string
       }>
     }>
+    getCategories?(signal?: AbortSignal): Promise<
+      Array<{
+        id: number
+        name: string
+        slug?: string | null
+        isClass?: boolean | null
+        classId?: number | null
+        parentCategoryId?: number | null
+        displayIndex?: number | null
+      }>
+    >
+    getMod?(id: number, signal?: AbortSignal): Promise<unknown>
+    getMods?(ids: number[], signal?: AbortSignal): Promise<unknown[]>
+    getModFile?(modId: number, fileId: number, signal?: AbortSignal): Promise<unknown>
+    getFiles?(fileIds: number[], signal?: AbortSignal): Promise<unknown[]>
+    getModDescription?(modId: number, signal?: AbortSignal): Promise<string>
+    getModFileChangelog?(modId: number, fileId: number, signal?: AbortSignal): Promise<string>
+    getFingerprintsMatchesByGameId?(gameId: number, fingerprints: number[], signal?: AbortSignal): Promise<unknown>
+    getFingerprintsFuzzyMatchesByGameId?(gameId: number, fingerprints: number[], signal?: AbortSignal): Promise<unknown>
     hasApiKey?: () => boolean
   }
   install: {
@@ -147,7 +202,11 @@ export interface XmclControlServices {
     }): Promise<unknown>
     getInstanceInstallManifest(path: string): Promise<
       | {
-          files?: Array<{ path: string; modrinth?: { projectId: string; versionId: string } }>
+          files?: Array<{
+            path: string
+            modrinth?: { projectId: string; versionId: string }
+            curseforge?: { projectId: number; fileId: number }
+          }>
           oldFiles?: Array<{ path: string }>
         }
       | undefined
@@ -170,8 +229,17 @@ export interface XmclControlServices {
   processes: {
     kill(pid: number, force?: boolean): Promise<void>
     getGameProcesses(): Promise<
-      Array<{ pid: number; side: string; ready: boolean; options: { gameDirectory: string } }>
+      Array<{ pid: number; launchId?: string; side: string; ready: boolean; options: { gameDirectory: string } }>
     >
+    getGameProcess?(pid: number): Promise<
+      | { pid: number; launchId?: string; side: string; ready: boolean; options: { gameDirectory: string } }
+      | undefined
+    >
+    on?(event: 'minecraft-exit', listener: (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => void): unknown
+    removeListener?(
+      event: 'minecraft-exit',
+      listener: (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => void,
+    ): unknown
   }
   logs: {
     getLogContent(instancePath: string, name: string): Promise<string>
@@ -224,6 +292,9 @@ export interface XmclControlServices {
     }>
     getInstalledMods?(instancePath: string): Promise<Array<{
       fileName: string
+      path?: string
+      hash?: string
+      size?: number
       enabled: boolean
       metadata: {
         fabric?: unknown
@@ -231,6 +302,8 @@ export interface XmclControlServices {
         neoforge?: unknown
         liteloader?: unknown
         quilt?: unknown
+        modrinth?: { projectId: string; versionId?: string }
+        curseforge?: { projectId: number; fileId?: number }
       }
     }>>
   }
@@ -297,6 +370,10 @@ export interface XmclControlServices {
       saveName: string
       newSaveName?: string
     }): Promise<void>
+    linkSaveAsServerWorld?(options: {
+      instancePath: string
+      saveName: string
+    }): Promise<void>
   }
   versionMetadata?: {
     getMinecraftVersions(force?: boolean): Promise<{
@@ -324,7 +401,15 @@ export interface XmclControlServices {
         quilt?: string
         neoForged?: string
       }>
+      server?: Array<{ id: string }>
     }>
+    refreshVersions?(force?: boolean): Promise<unknown>
+    refreshVersion?(id: string): Promise<unknown>
+    refreshServerVersion?(id: string): Promise<unknown>
+    deleteVersion?(id: string): Promise<unknown>
+    showVersionDirectory?(id: string): Promise<boolean>
+    showVersionsDirectory?(): Promise<boolean>
+    resolveServerVersion?(id: string): Promise<unknown>
   }
   options?: {
     getGameOptions(instancePath: string): Promise<{ resourcePacks?: string[] }>
@@ -335,6 +420,15 @@ export interface XmclControlServices {
     editIrisShaderOptions?(options: { instancePath: string; shaderPack: string }): Promise<void>
     getOculusShaderOptions?(instancePath: string): Promise<Record<string, string>>
     editOculusShaderOptions?(options: { instancePath: string; shaderPack: string }): Promise<void>
+    getEULA?(instancePath: string): Promise<boolean>
+  }
+  remoteServer?: {
+    testConnection(instancePath: string): Promise<unknown>
+    installService(instancePath: string): Promise<unknown>
+    uninstallService(instancePath: string): Promise<unknown>
+    startService(instancePath: string): Promise<unknown>
+    stopService(instancePath: string): Promise<unknown>
+    restartService(instancePath: string): Promise<unknown>
   }
   system?: {
     getSystemInfo(): Promise<SystemInfoSummary>
@@ -345,6 +439,135 @@ export interface XmclControlServices {
     getCurrentTheme?(): Promise<{ settings?: Record<string, unknown>; [key: string]: unknown } | undefined>
     setCurrentTheme?(data: Record<string, unknown>): Promise<void>
   }
+}
+
+const STAGED_INSTALL_GUIDANCE =
+  'Staging only records pending instance changes; no files are installed yet. You may stage more resources, then use `install_status` (or `read({ path: "v:manifest" })`) to review all pending changes and `install_apply` to apply them.'
+
+function decorateModrinthVersions<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => decorateModrinthVersions(item)) as T
+  }
+  if (!value || typeof value !== 'object') {
+    return value
+  }
+  const record = value as Record<string, unknown>
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(record)) {
+    out[k] = decorateModrinthVersions(v)
+  }
+  if (typeof out.id === 'string' && typeof out.project_id === 'string' && Array.isArray(out.files)) {
+    out.installRef = `modrinth:${out.project_id}@${out.id}`
+  }
+  return out as T
+}
+
+function decorateCurseforgeFiles<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => decorateCurseforgeFiles(item)) as T
+  }
+  if (!value || typeof value !== 'object') {
+    return value
+  }
+  const record = value as Record<string, unknown>
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(record)) {
+    out[k] = decorateCurseforgeFiles(v)
+  }
+  if (
+    typeof out.id === 'number' &&
+    Number.isSafeInteger(out.id) &&
+    typeof out.modId === 'number' &&
+    Number.isSafeInteger(out.modId) &&
+    typeof out.fileName === 'string'
+  ) {
+    out.installRef = `curseforge:${out.modId}/${out.id}`
+  }
+  return out as T
+}
+
+function getModSide(
+  metadata: {
+    fabric?: unknown
+    forge?: unknown
+    neoforge?: unknown
+    quilt?: unknown
+  },
+  loader: 'forge' | 'neoforge' | 'quilt' | 'fabric' | undefined,
+): 'CLIENT' | 'SERVER' | 'BOTH' {
+  if (loader === 'fabric' || (!loader && metadata.fabric)) {
+    const fabric = Array.isArray(metadata.fabric) ? metadata.fabric[0] : metadata.fabric
+    const env = (fabric as { environment?: string } | undefined)?.environment
+    if (env === 'client') return 'CLIENT'
+    if (env === 'server') return 'SERVER'
+    return 'BOTH'
+  }
+  if (loader === 'quilt' || (!loader && metadata.quilt)) {
+    const quilt = metadata.quilt as { quilt_loader?: { minecraft?: { environment?: string } } } | undefined
+    const env = quilt?.quilt_loader?.minecraft?.environment
+    if (env === 'client') return 'CLIENT'
+    if (env === 'dedicated_server') return 'SERVER'
+    return 'BOTH'
+  }
+  if (loader === 'forge' || loader === 'neoforge' || (!loader && (metadata.forge || metadata.neoforge))) {
+    const forgeMeta = (metadata.neoforge ?? metadata.forge) as
+      | { modsToml?: Array<{ dependencies?: Array<{ side?: string }> }> }
+      | undefined
+    const sides = new Set<string>()
+    for (const toml of forgeMeta?.modsToml ?? []) {
+      for (const dep of toml.dependencies ?? []) {
+        if (dep.side) sides.add(dep.side.toUpperCase())
+      }
+    }
+    if (sides.has('BOTH')) return 'BOTH'
+    if (sides.has('CLIENT') && !sides.has('SERVER')) return 'CLIENT'
+    if (sides.has('SERVER') && !sides.has('CLIENT')) return 'SERVER'
+    return 'BOTH'
+  }
+  return 'BOTH'
+}
+
+function getReplacedModFiles(
+  incomingFiles: Array<{
+    path: string
+    modrinth?: { projectId: string; versionId?: string }
+    curseforge?: { projectId: number; fileId?: number }
+  }>,
+  installedMods: Array<{
+    fileName: string
+    hash?: string
+    size?: number
+    metadata: {
+      modrinth?: { projectId: string; versionId?: string }
+      curseforge?: { projectId: number; fileId?: number }
+    }
+  }>,
+): Array<{ path: string; hashes: Record<string, string>; size: number }> {
+  const modrinthProjects = new Set<string>()
+  const curseforgeProjects = new Set<number>()
+  for (const file of incomingFiles) {
+    if (file.modrinth?.projectId) modrinthProjects.add(file.modrinth.projectId)
+    if (typeof file.curseforge?.projectId === 'number') curseforgeProjects.add(file.curseforge.projectId)
+  }
+  if (modrinthProjects.size === 0 && curseforgeProjects.size === 0) return []
+  const seen = new Set<string>()
+  const replaced: Array<{ path: string; hashes: Record<string, string>; size: number }> = []
+  for (const mod of installedMods) {
+    if (seen.has(mod.fileName)) continue
+    const matchesModrinth = Boolean(mod.metadata.modrinth?.projectId && modrinthProjects.has(mod.metadata.modrinth.projectId))
+    const matchesCurseforge = Boolean(
+      typeof mod.metadata.curseforge?.projectId === 'number' &&
+        curseforgeProjects.has(mod.metadata.curseforge.projectId),
+    )
+    if (!matchesModrinth && !matchesCurseforge) continue
+    seen.add(mod.fileName)
+    replaced.push({
+      path: `mods/${mod.fileName}`,
+      hashes: mod.hash ? { sha1: mod.hash } : {},
+      size: mod.size ?? 0,
+    })
+  }
+  return replaced
 }
 
 function uninspectedPlan(ref: string): DependencyPlan {
@@ -1098,13 +1321,15 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           staged: true,
           policy: 'none',
           files: manifest?.files?.map((file) => file.path) ?? [],
+          oldFiles: manifest?.oldFiles?.map((file) => file.path) ?? [],
+          guidance: STAGED_INSTALL_GUIDANCE,
           plan: nonModStagePlan(input.ref),
         }
       }
       const policy = input.dependencies ?? 'required'
       const plan = await this.planMarket!(input)
       if (policy === 'required' && plan.blocked.length > 0) {
-        return { staged: false, policy, files: [], plan }
+        return { staged: false, policy, files: [], oldFiles: [], plan }
       }
       const refs = policy === 'none' ? [input.ref] : plan.install.map((item) => item.ref)
       for (const ref of refs) {
@@ -1114,11 +1339,33 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           { mode: 'cli', signal: input.signal },
         )
       }
-      const manifest = await services.install.getInstanceInstallManifest(input.instanceId)
+      let manifest = await services.install.getInstanceInstallManifest(input.instanceId)
+      if (manifest?.files?.length && services.mods?.getInstalledMods) {
+        try {
+          const installedMods = await services.mods.getInstalledMods(input.instanceId)
+          const existingOldPaths = new Set((manifest.oldFiles ?? []).map((f) => f.path))
+          const incomingPaths = new Set(manifest.files.map((f) => f.path))
+          const replaced = getReplacedModFiles(manifest.files, installedMods).filter(
+            (file) => !existingOldPaths.has(file.path) && !incomingPaths.has(file.path),
+          )
+          if (replaced.length > 0) {
+            await services.install.stageInstanceFiles({
+              path: input.instanceId,
+              oldFiles: replaced,
+              files: [],
+            })
+            manifest = await services.install.getInstanceInstallManifest(input.instanceId)
+          }
+        } catch {
+          // Best-effort oldFiles replacement; staged files remain valid.
+        }
+      }
       return {
         staged: true,
         policy,
         files: manifest?.files?.map((file) => file.path) ?? [],
+        oldFiles: manifest?.oldFiles?.map((file) => file.path) ?? [],
+        guidance: STAGED_INSTALL_GUIDANCE,
         plan,
       }
     },
@@ -1211,6 +1458,9 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               runtime: instance.runtime ?? {},
               selectedVersion: instance.version,
             })
+      if (side === 'server' && installed.version && services.localVersions?.refreshServerVersion) {
+        await services.localVersions.refreshServerVersion(installed.version).catch(() => undefined)
+      }
       if (installed.version && services.instances.editInstance) {
         await services.instances.editInstance({ instancePath: instanceId, version: installed.version })
       }
@@ -1961,6 +2211,632 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               world: input.world,
               ...(resolvedName ? { name: resolvedName } : {}),
               destinationInstanceId,
+            }
+          },
+        }
+      : {}),
+
+    // Modrinth read-only catalog
+    ...(services.catalog
+      ? {
+          async modrinthTags(input: {
+            kind?: 'loaders' | 'game_versions' | 'licenses' | 'all'
+            signal?: AbortSignal
+          }) {
+            const kind = input.kind ?? 'all'
+            if (kind === 'loaders') {
+              if (!services.catalog!.getLoaderTags) throw Object.assign(new Error('Modrinth loader tags not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getLoaderTags(input.signal)
+            }
+            if (kind === 'game_versions') {
+              if (!services.catalog!.getGameVersionTags) throw Object.assign(new Error('Modrinth game version tags not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getGameVersionTags(input.signal)
+            }
+            if (kind === 'licenses') {
+              if (!services.catalog!.getLicenseTags) throw Object.assign(new Error('Modrinth license tags not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getLicenseTags(input.signal)
+            }
+            const [loaders, gameVersions, licenses] = await Promise.all([
+              services.catalog!.getLoaderTags ? services.catalog!.getLoaderTags(input.signal) : Promise.resolve([]),
+              services.catalog!.getGameVersionTags ? services.catalog!.getGameVersionTags(input.signal) : Promise.resolve([]),
+              services.catalog!.getLicenseTags ? services.catalog!.getLicenseTags(input.signal) : Promise.resolve([]),
+            ])
+            return { loaders, gameVersions, licenses }
+          },
+          async modrinthCategories(input: {
+            projectType?: 'mod' | 'resourcepack' | 'shader' | 'modpack' | 'datapack'
+            header?: string
+            signal?: AbortSignal
+          }) {
+            if (!services.catalog!.getCategoryTags) {
+              throw Object.assign(new Error('Modrinth category tags not available'), { code: 'unavailable', retryable: false })
+            }
+            const raw = await services.catalog!.getCategoryTags(input.signal)
+            const filtered = raw.filter(
+              (cat) =>
+                (!input.projectType || cat.project_type === input.projectType) &&
+                (!input.header || cat.header === input.header),
+            )
+            return {
+              source: 'modrinth' as const,
+              ...(input.projectType ? { type: input.projectType } : {}),
+              ...(input.header ? { header: input.header } : {}),
+              categories: filtered.map((cat) => ({
+                id: cat.name,
+                name: cat.name,
+                type: cat.project_type,
+                group: cat.header,
+              })),
+            }
+          },
+          async modrinthProject(input: { ids: string[]; signal?: AbortSignal }) {
+            if (input.ids.length === 1) {
+              if (!services.catalog!.getProject) throw Object.assign(new Error('Modrinth getProject not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getProject(input.ids[0], input.signal)
+            }
+            if (!services.catalog!.getProjects) throw Object.assign(new Error('Modrinth getProjects not available'), { code: 'unavailable', retryable: false })
+            return services.catalog!.getProjects(input.ids, input.signal)
+          },
+          async modrinthVersion(input: { ids: string[]; signal?: AbortSignal }) {
+            if (input.ids.length === 1) {
+              if (!services.catalog!.getProjectVersion) throw Object.assign(new Error('Modrinth getProjectVersion not available'), { code: 'unavailable', retryable: false })
+              return decorateModrinthVersions(await services.catalog!.getProjectVersion(input.ids[0], input.signal))
+            }
+            if (!services.catalog!.getProjectVersionsById) throw Object.assign(new Error('Modrinth getProjectVersionsById not available'), { code: 'unavailable', retryable: false })
+            return decorateModrinthVersions(await services.catalog!.getProjectVersionsById(input.ids, input.signal))
+          },
+          async modrinthHash(input: {
+            hashes: string[]
+            algorithm?: 'sha1' | 'sha512'
+            latest?: boolean
+            loaders?: string[]
+            gameVersions?: string[]
+            multiple?: boolean
+            signal?: AbortSignal
+          }) {
+            const algorithm = input.algorithm ?? 'sha1'
+            const loaders = input.loaders ?? []
+            const gameVersions = input.gameVersions ?? []
+            if (input.latest) {
+              if (input.hashes.length === 1) {
+                if (!services.catalog!.getLatestProjectVersion) throw Object.assign(new Error('Modrinth getLatestProjectVersion not available'), { code: 'unavailable', retryable: false })
+                return decorateModrinthVersions(
+                  await services.catalog!.getLatestProjectVersion(
+                    input.hashes[0],
+                    { algorithm, loaders, gameVersions },
+                    input.signal,
+                  ),
+                )
+              }
+              if (!services.catalog!.getLatestVersionsFromHashes) throw Object.assign(new Error('Modrinth getLatestVersionsFromHashes not available'), { code: 'unavailable', retryable: false })
+              return decorateModrinthVersions(
+                await services.catalog!.getLatestVersionsFromHashes(
+                  input.hashes,
+                  { algorithm, loaders, gameVersions },
+                  input.signal,
+                ),
+              )
+            }
+            if (input.hashes.length === 1) {
+              if (!services.catalog!.getProjectVersionByHash) throw Object.assign(new Error('Modrinth getProjectVersionByHash not available'), { code: 'unavailable', retryable: false })
+              return decorateModrinthVersions(
+                await services.catalog!.getProjectVersionByHash(
+                  input.hashes[0],
+                  { algorithm, multiple: input.multiple ?? false },
+                  input.signal,
+                ),
+              )
+            }
+            if (!services.catalog!.getProjectVersionsByHash) throw Object.assign(new Error('Modrinth getProjectVersionsByHash not available'), { code: 'unavailable', retryable: false })
+            return decorateModrinthVersions(
+              await services.catalog!.getProjectVersionsByHash(input.hashes, algorithm, input.signal),
+            )
+          },
+          async modrinthUser(input: {
+            id: string
+            include?: 'projects' | 'follows' | 'collections'
+            signal?: AbortSignal
+          }) {
+            if (input.include === 'projects') {
+              if (!services.catalog!.getUserProjects) throw Object.assign(new Error('Modrinth getUserProjects not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getUserProjects(input.id, input.signal)
+            }
+            if (input.include === 'follows') {
+              if (!services.catalog!.getUserFollowedProjects) throw Object.assign(new Error('Modrinth getUserFollowedProjects not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getUserFollowedProjects(input.id, input.signal)
+            }
+            if (input.include === 'collections') {
+              if (!services.catalog!.getCollections) throw Object.assign(new Error('Modrinth getCollections not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getCollections(input.id, input.signal)
+            }
+            if (!services.catalog!.getUser) throw Object.assign(new Error('Modrinth getUser not available'), { code: 'unavailable', retryable: false })
+            return services.catalog!.getUser(input.id, input.signal)
+          },
+          async modrinthTeam(input: { projectId?: string; teamId?: string; signal?: AbortSignal }) {
+            if (input.teamId) {
+              if (!services.catalog!.getTeamMembers) throw Object.assign(new Error('Modrinth getTeamMembers not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getTeamMembers(input.teamId, input.signal)
+            }
+            if (input.projectId) {
+              if (!services.catalog!.getProjectTeamMembers) throw Object.assign(new Error('Modrinth getProjectTeamMembers not available'), { code: 'unavailable', retryable: false })
+              return services.catalog!.getProjectTeamMembers(input.projectId, input.signal)
+            }
+            throw Object.assign(new Error('Either projectId or teamId is required'), { code: 'validation', retryable: true })
+          },
+        }
+      : {}),
+
+    // CurseForge read-only catalog
+    ...(services.curseforge
+      ? {
+          async curseforgeCategories(input: { classId?: number; classesOnly?: boolean; signal?: AbortSignal }) {
+            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
+              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            if (!services.curseforge!.getCategories) throw Object.assign(new Error('CurseForge getCategories not available'), { code: 'unavailable', retryable: false })
+            const raw = await services.curseforge!.getCategories(input.signal)
+            const filtered = raw
+              .filter((cat) => {
+                if (input.classesOnly && !cat.isClass) return false
+                if (input.classId !== undefined && cat.parentCategoryId !== input.classId) return false
+                return true
+              })
+              .sort((a, b) => (a.displayIndex ?? 0) - (b.displayIndex ?? 0))
+            return {
+              source: 'curseforge' as const,
+              ...(input.classId !== undefined ? { classId: input.classId } : {}),
+              ...(input.classesOnly !== undefined ? { classesOnly: input.classesOnly } : {}),
+              categories: filtered.map((cat) => ({
+                id: cat.id,
+                name: cat.name,
+                slug: cat.slug ?? undefined,
+                isClass: cat.isClass ?? undefined,
+                classId: cat.classId ?? undefined,
+                parentCategoryId: cat.parentCategoryId ?? undefined,
+              })),
+            }
+          },
+          async curseforgeProject(input: { ids: number[]; signal?: AbortSignal }) {
+            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
+              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            if (input.ids.length === 1) {
+              if (!services.curseforge!.getMod) throw Object.assign(new Error('CurseForge getMod not available'), { code: 'unavailable', retryable: false })
+              return services.curseforge!.getMod(input.ids[0], input.signal)
+            }
+            if (!services.curseforge!.getMods) throw Object.assign(new Error('CurseForge getMods not available'), { code: 'unavailable', retryable: false })
+            return services.curseforge!.getMods(input.ids, input.signal)
+          },
+          async curseforgeFile(input: { modId: number; fileId: number; signal?: AbortSignal }) {
+            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
+              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            if (!services.curseforge!.getModFile) throw Object.assign(new Error('CurseForge getModFile not available'), { code: 'unavailable', retryable: false })
+            return decorateCurseforgeFiles(await services.curseforge!.getModFile(input.modId, input.fileId, input.signal))
+          },
+          async curseforgeFilesById(input: { fileIds: number[]; signal?: AbortSignal }) {
+            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
+              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            if (!services.curseforge!.getFiles) throw Object.assign(new Error('CurseForge getFiles not available'), { code: 'unavailable', retryable: false })
+            return decorateCurseforgeFiles(await services.curseforge!.getFiles(input.fileIds, input.signal))
+          },
+          async curseforgeDescription(input: { modId: number; signal?: AbortSignal }) {
+            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
+              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            if (!services.curseforge!.getModDescription) throw Object.assign(new Error('CurseForge getModDescription not available'), { code: 'unavailable', retryable: false })
+            return services.curseforge!.getModDescription(input.modId, input.signal)
+          },
+          async curseforgeChangelog(input: { modId: number; fileId: number; signal?: AbortSignal }) {
+            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
+              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            if (!services.curseforge!.getModFileChangelog) throw Object.assign(new Error('CurseForge getModFileChangelog not available'), { code: 'unavailable', retryable: false })
+            return services.curseforge!.getModFileChangelog(input.modId, input.fileId, input.signal)
+          },
+          async curseforgeFingerprints(input: { fingerprints: number[]; fuzzy?: boolean; signal?: AbortSignal }) {
+            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
+              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            if (input.fuzzy) {
+              if (!services.curseforge!.getFingerprintsFuzzyMatchesByGameId) throw Object.assign(new Error('CurseForge fuzzy fingerprints not available'), { code: 'unavailable', retryable: false })
+              return services.curseforge!.getFingerprintsFuzzyMatchesByGameId(432, input.fingerprints, input.signal)
+            }
+            if (!services.curseforge!.getFingerprintsMatchesByGameId) throw Object.assign(new Error('CurseForge fingerprints not available'), { code: 'unavailable', retryable: false })
+            return services.curseforge!.getFingerprintsMatchesByGameId(432, input.fingerprints, input.signal)
+          },
+        }
+      : {}),
+
+    // Local versions / world / game
+    ...(services.localVersions
+      ? {
+          async refreshVersion(input: { id?: string; side?: 'client' | 'server' }) {
+            const side = input.side ?? 'client'
+            if (!input.id) {
+              if (!services.localVersions!.refreshVersions) throw Object.assign(new Error('Version refresh not available'), { code: 'unavailable', retryable: false })
+              await services.localVersions!.refreshVersions(true)
+            } else if (side === 'server') {
+              if (!services.localVersions!.refreshServerVersion) throw Object.assign(new Error('Server version refresh not available'), { code: 'unavailable', retryable: false })
+              await services.localVersions!.refreshServerVersion(input.id)
+            } else {
+              if (!services.localVersions!.refreshVersion) throw Object.assign(new Error('Client version refresh not available'), { code: 'unavailable', retryable: false })
+              await services.localVersions!.refreshVersion(input.id)
+            }
+            const state = await services.localVersions!.getLocalVersions()
+            const count = side === 'server' ? (state.server?.length ?? 0) : state.local.length
+            return { ok: true as const, kind: side, refreshed: input.id ?? 'all', count }
+          },
+          async deleteVersion(input: { id: string }) {
+            if (!services.localVersions!.deleteVersion) throw Object.assign(new Error('Version delete not available'), { code: 'unavailable', retryable: false })
+            const state = await services.localVersions!.getLocalVersions()
+            if (!state.local.some((v) => v.id === input.id)) {
+              throw Object.assign(new Error(`Local client version not found: ${input.id}`), {
+                code: 'not_found',
+                retryable: false,
+              })
+            }
+            await services.localVersions!.deleteVersion(input.id)
+            return { ok: true as const, deleted: input.id }
+          },
+          async openVersion(input: { id?: string }) {
+            if (input.id) {
+              if (!services.localVersions!.showVersionDirectory) throw Object.assign(new Error('Open version directory not available'), { code: 'unavailable', retryable: false })
+              const ok = await services.localVersions!.showVersionDirectory(input.id)
+              return { ok, version: input.id }
+            }
+            if (!services.localVersions!.showVersionsDirectory) throw Object.assign(new Error('Open versions directory not available'), { code: 'unavailable', retryable: false })
+            const ok = await services.localVersions!.showVersionsDirectory()
+            return { ok, version: null }
+          },
+        }
+      : {}),
+
+    ...(services.saves?.linkSaveAsServerWorld
+      ? {
+          async linkServerWorld(input: { instanceId?: ReturnType<typeof asInstanceId>; saveName: string }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const saves = await services.saves!.getInstanceSaves(instancePath)
+            const found = saves.find((s) => s.name === input.saveName || s.path === input.saveName)
+            if (!found) {
+              throw Object.assign(new Error(`World not found: ${input.saveName}`), {
+                code: 'not_found',
+                retryable: false,
+              })
+            }
+            await services.saves!.linkSaveAsServerWorld!({ instancePath, saveName: found.name })
+            return { ok: true as const, linked: found.name }
+          },
+        }
+      : {}),
+
+    async waitForGame(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      pid?: number
+      timeoutMs?: number
+      signal?: AbortSignal
+    }) {
+      const started = Date.now()
+      if (input.pid === undefined) {
+        if (input.timeoutMs === undefined) {
+          throw Object.assign(new Error('A timeout is required when no game process is provided'), {
+            code: 'validation',
+            retryable: true,
+          })
+        }
+        await new Promise<void>((resolve, reject) => {
+          if (input.signal?.aborted) {
+            reject(cancelled())
+            return
+          }
+          const onAbort = () => {
+            clearTimeout(timer)
+            reject(cancelled())
+          }
+          const timer = setTimeout(() => {
+            input.signal?.removeEventListener('abort', onAbort)
+            resolve()
+          }, input.timeoutMs)
+          input.signal?.addEventListener('abort', onAbort, { once: true })
+        })
+        return { ok: true, waitedSeconds: input.timeoutMs / 1000 }
+      }
+
+      const pid = input.pid
+      let resolveExit!: (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => void
+      const exitPromise = new Promise<{ pid: number; launchId?: string; code?: number; signal?: string }>(
+        (resolve) => {
+          resolveExit = resolve
+        },
+      )
+      const onExit = (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => {
+        if (payload.pid === pid) resolveExit(payload)
+      }
+      services.processes.on?.('minecraft-exit', onExit)
+      let timer: ReturnType<typeof setTimeout> | undefined
+      let onAbort: (() => void) | undefined
+      try {
+        const proc = services.processes.getGameProcess
+          ? await services.processes.getGameProcess(pid)
+          : (await services.processes.getGameProcesses()).find((p) => p.pid === pid)
+        if (!proc || (input.instanceId && proc.options.gameDirectory !== input.instanceId)) {
+          return {
+            ok: true,
+            gameProcess: pid,
+            pid,
+            exited: true,
+            found: false,
+            elapsedMs: Date.now() - started,
+          }
+        }
+        const racers: Array<Promise<Record<string, unknown>>> = [
+          exitPromise.then((ev) => ({
+            ok: true,
+            gameProcess: pid,
+            pid,
+            launchId: ev.launchId ?? proc.launchId,
+            exited: true,
+            code: ev.code,
+            signal: ev.signal,
+            elapsedMs: Date.now() - started,
+          })),
+        ]
+        if (input.timeoutMs !== undefined) {
+          racers.push(
+            new Promise<Record<string, unknown>>((resolve) => {
+              timer = setTimeout(() => {
+                resolve({
+                  ok: true,
+                  gameProcess: pid,
+                  pid,
+                  launchId: proc.launchId,
+                  exited: false,
+                  timedOut: true,
+                  elapsedMs: Date.now() - started,
+                })
+              }, input.timeoutMs)
+            }),
+          )
+        }
+        if (input.signal) {
+          racers.push(
+            new Promise<Record<string, unknown>>((_, reject) => {
+              if (input.signal!.aborted) {
+                reject(cancelled())
+                return
+              }
+              onAbort = () => reject(cancelled())
+              input.signal!.addEventListener('abort', onAbort, { once: true })
+            }),
+          )
+        }
+        return await Promise.race(racers)
+      } finally {
+        if (timer !== undefined) clearTimeout(timer)
+        if (onAbort && input.signal) input.signal.removeEventListener('abort', onAbort)
+        services.processes.removeListener?.('minecraft-exit', onExit)
+      }
+    },
+
+    // Local server & remote server
+    ...(services.mods
+      ? {
+          async deployServerMods(input: {
+            instanceId?: ReturnType<typeof asInstanceId>
+            files?: string[]
+            compatible?: boolean
+          }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            const runtime = (instance?.runtime ?? {}) as {
+              forge?: string
+              neoForged?: string
+              quiltLoader?: string
+              fabricLoader?: string
+            }
+            const loader = runtime.neoForged
+              ? 'neoforge'
+              : runtime.forge
+                ? 'forge'
+                : runtime.quiltLoader
+                  ? 'quilt'
+                  : runtime.fabricLoader
+                    ? 'fabric'
+                    : undefined
+
+            const installed = services.mods!.getInstalledMods
+              ? await services.mods!.getInstalledMods(instancePath)
+              : []
+            const useCompatible = input.compatible ?? (!input.files || input.files.length === 0)
+            let resolvedFiles: string[]
+            if (useCompatible || !input.files?.length) {
+              resolvedFiles = installed
+                .filter((mod) => mod.enabled && getModSide(mod.metadata, loader) !== 'CLIENT')
+                .map((mod) => mod.path ?? join(instancePath, 'mods', mod.fileName))
+            } else {
+              resolvedFiles = input.files.map((rawPath) => {
+                const normalized = rawPath.replace(/^\.\//, '').replace(/^mods\//, '')
+                const match = installed.find(
+                  (mod) => mod.path === rawPath || mod.fileName === normalized || mod.fileName === rawPath,
+                )
+                return match ? (match.path ?? join(instancePath, 'mods', match.fileName)) : rawPath
+              })
+            }
+            if (resolvedFiles.length === 0) {
+              return { deployed: 0, note: 'No server-compatible enabled mods to deploy.' }
+            }
+            await services.mods!.installToServer(instancePath, resolvedFiles)
+            return { ok: true as const, deployed: resolvedFiles.length, files: resolvedFiles }
+          },
+        }
+      : {}),
+
+    async startServer(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      nogui?: boolean
+      version?: string
+      signal?: AbortSignal
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const instance = state.all[instancePath]
+      if (!instance) {
+        throw Object.assign(new Error(`Instance not found: ${instancePath}`), { code: 'not_found', retryable: false })
+      }
+      const eulaAccepted = services.options?.getEULA
+        ? await services.options.getEULA(instancePath).catch(() => false)
+        : false
+      if (!eulaAccepted) {
+        return {
+          ok: false,
+          error: 'EULA not accepted. The user must explicitly agree before launching the server.',
+        }
+      }
+      let version = input.version
+      if (version && services.localVersions?.resolveServerVersion) {
+        try {
+          await services.localVersions.resolveServerVersion(version)
+        } catch {
+          version = undefined
+        }
+      }
+      if (!version) {
+        version = await services.versions.install({
+          type: 'server',
+          runtime: instance.runtime ?? {},
+          path: instancePath,
+        })
+        if (version && services.localVersions?.refreshServerVersion) {
+          await services.localVersions.refreshServerVersion(version).catch(() => undefined)
+        }
+      }
+      const before = (await services.processes.getGameProcesses()).filter(
+        (p) => p.options.gameDirectory === instancePath && p.side === 'server',
+      ).length
+      await services.commands.dispatch(
+        'instance.launch',
+        {
+          instance: instancePath,
+          modCount: 0,
+          side: 'server',
+          nogui: input.nogui !== false,
+          ...(version ? { version } : {}),
+        },
+        { mode: 'cli', signal: input.signal },
+      )
+      for (let i = 0; i < 8; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 400))
+        if (input.signal?.aborted) break
+        const current = (await services.processes.getGameProcesses()).filter(
+          (p) => p.options.gameDirectory === instancePath && p.side === 'server',
+        ).length
+        if (current <= before) {
+          return {
+            ok: false,
+            version,
+            error: 'The server process exited immediately. Inspect launches/latest or server logs.',
+          }
+        }
+      }
+      return { ok: true, version }
+    },
+
+    async stopServer(input: { instanceId?: ReturnType<typeof asInstanceId>; force?: boolean }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const running = (await services.processes.getGameProcesses()).find(
+        (p) => p.options.gameDirectory === instancePath && p.side === 'server',
+      )
+      if (!running) {
+        throw Object.assign(new Error(`No running server process found for instance: ${instancePath}`), {
+          code: 'not_found',
+          retryable: false,
+        })
+      }
+      await services.processes.kill(running.pid, input.force)
+      return { ok: true as const }
+    },
+
+    ...(services.remoteServer
+      ? {
+          async testRemoteServer(input: { instanceId?: ReturnType<typeof asInstanceId> }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              return {
+                error:
+                  'No remote server is configured for this instance. Ask the user to fill in the connection details in Base Setting > Remote Server Admin first.',
+              }
+            }
+            return services.remoteServer!.testConnection(instancePath)
+          },
+          async runRemoteService(input: {
+            instanceId?: ReturnType<typeof asInstanceId>
+            action: 'install' | 'uninstall' | 'start' | 'stop' | 'restart'
+          }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              return {
+                error:
+                  'No remote server is configured for this instance. Ask the user to fill in the connection details in Base Setting > Remote Server Admin first.',
+              }
+            }
+            switch (input.action) {
+              case 'install':
+                return services.remoteServer!.installService(instancePath)
+              case 'uninstall':
+                return services.remoteServer!.uninstallService(instancePath)
+              case 'start':
+                return services.remoteServer!.startService(instancePath)
+              case 'stop':
+                return services.remoteServer!.stopService(instancePath)
+              case 'restart':
+                return services.remoteServer!.restartService(instancePath)
             }
           },
         }

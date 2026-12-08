@@ -10,6 +10,7 @@ import { UserService } from '~/user'
 import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService, VersionService } from '~/launch'
 import { ModpackService } from '~/modpack'
+import { RemoteServerService } from '~/remoteServer'
 import { CurseforgeV1Client, FileModLoaderType } from '@xmcl/curseforge'
 import { ModrinthV2Client } from '@xmcl/modrinth'
 import { parseMarketRef } from '@xmcl/runtime-api'
@@ -61,12 +62,14 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const saves = await app.registry.getOrCreate(InstanceSavesService)
       const theme = await app.registry.getOrCreate(ThemeService)
       const base = await app.registry.getOrCreate(BaseService)
+      const remoteServer = await app.registry.getOrCreate(RemoteServerService)
       const port = createServiceLauncherPort({
         instances,
         java,
         resourcePacks,
         shaderPacks,
         saves,
+        remoteServer,
         system: {
           getSystemInfo: () => base.getSystemInfo(),
         },
@@ -79,6 +82,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
           editIrisShaderOptions: (opts) => options.editIrisShaderOptions(opts),
           getOculusShaderOptions: (instancePath) => options.getOculusShaderOptions(instancePath),
           editOculusShaderOptions: (opts) => options.editOculusShaderOptions(opts),
+          getEULA: (instancePath) => options.getEULA(instancePath),
         },
         theme: {
           getCustomCss: () => theme.getCustomCss(),
@@ -93,10 +97,35 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
           searchProjects: (options, signal) => modrinth.searchProjects(options, signal),
           getProjectVersions: (project, query, signal) => modrinth.getProjectVersions(project, query ?? {}, signal),
           getProject: (id, signal) => modrinth.getProject(id, signal),
+          getProjects: (ids, signal) => modrinth.getProjects(ids, signal),
+          getProjectVersion: (id, signal) => modrinth.getProjectVersion(id, signal),
+          getProjectVersionsById: (ids, signal) => modrinth.getProjectVersionsById(ids, signal),
+          getProjectVersionByHash: (hash, options, signal) => modrinth.getProjectVersionByHash(hash, options, signal),
+          getProjectVersionsByHash: (hashes, algorithm, signal) => modrinth.getProjectVersionsByHash(hashes, algorithm, signal),
+          getLatestProjectVersion: (hash, options, signal) => modrinth.getLatestProjectVersion(hash, options, signal),
+          getLatestVersionsFromHashes: (hashes, options, signal) => modrinth.getLatestVersionsFromHashes(hashes, options, signal),
+          getLoaderTags: (signal) => modrinth.getLoaderTags(signal),
+          getGameVersionTags: (signal) => modrinth.getGameVersionTags(signal),
+          getLicenseTags: (signal) => modrinth.getLicenseTags(signal),
+          getCategoryTags: (signal) => modrinth.getCategoryTags(signal),
+          getUser: (id, signal) => modrinth.getUser(id, signal),
+          getUserProjects: (id, signal) => modrinth.getUserProjects(id, signal),
+          getUserFollowedProjects: (id, signal) => modrinth.getUserFollowedProjects(id, signal),
+          getCollections: (id, signal) => modrinth.getCollections(id, signal),
+          getProjectTeamMembers: (projectId, signal) => modrinth.getProjectTeamMembers(projectId, signal),
         },
         curseforge: {
           searchMods: (options, signal) => curseforge.searchMods(options, signal),
           getModFiles: (options, signal) => curseforge.getModFiles(options, signal),
+          getCategories: (signal) => curseforge.getCategories(signal),
+          getMod: (id, signal) => curseforge.getMod(id, signal),
+          getMods: (ids, signal) => curseforge.getMods(ids, signal),
+          getModFile: (modId, fileId, signal) => curseforge.getModFile(modId, fileId, signal),
+          getFiles: (fileIds, signal) => curseforge.getFiles(fileIds, signal),
+          getModDescription: (modId, signal) => curseforge.getModDescription(modId, signal),
+          getModFileChangelog: (modId, fileId, signal) => curseforge.getModFileChangelog(modId, fileId, signal),
+          getFingerprintsMatchesByGameId: (gameId, fingerprints, signal) => curseforge.getFingerprintsMatchesByGameId(gameId, fingerprints, signal),
+          getFingerprintsFuzzyMatchesByGameId: (gameId, fingerprints, signal) => curseforge.getFingerprintsFuzzyMatchesByGameId(gameId, fingerprints, signal),
           hasApiKey: () => Boolean(process.env.CURSEFORGE_API_KEY),
         },
         install,
@@ -166,6 +195,9 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
             }
             return state.files.map((file) => ({
               fileName: file.fileName,
+              path: file.path,
+              hash: file.hash,
+              size: file.size,
               enabled: !file.fileName.endsWith('.disabled'),
               metadata: file.metadata,
             }))

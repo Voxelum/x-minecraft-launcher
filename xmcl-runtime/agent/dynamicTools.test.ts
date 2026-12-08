@@ -197,4 +197,102 @@ describe('dynamicTools', () => {
       details: ['Instance: inst-1', 'Path: /tmp/world.zip', 'Name: MyWorld'],
     })
   })
+
+  test('Wave 2A mutating tools have expected risk levels and read-only tools do not require confirmation', () => {
+    const readOnlyTools = [
+      'modrinth_tags',
+      'modrinth_categories',
+      'modrinth_project',
+      'modrinth_version',
+      'modrinth_hash',
+      'modrinth_user',
+      'modrinth_team',
+      'curseforge_categories',
+      'curseforge_project',
+      'curseforge_file',
+      'curseforge_files_by_id',
+      'curseforge_description',
+      'curseforge_changelog',
+      'curseforge_fingerprints',
+      'version_refresh',
+      'version_open',
+      'game_wait',
+      'remote_test',
+    ]
+    for (const tool of readOnlyTools) {
+      expect(isMutatingDynamicTool(tool), `${tool} should be read-only`).toBe(false)
+    }
+
+    const mutatingTools = [
+      'version_delete',
+      'world_link_server',
+      'server_mods_deploy',
+      'server_start',
+      'server_stop',
+      'remote_service',
+    ]
+    for (const tool of mutatingTools) {
+      expect(isMutatingDynamicTool(tool), `${tool} should be mutating`).toBe(true)
+    }
+
+    expect(describeDynamicToolConfirmation('version_delete', { id: '1.21.1' }, 'Delete version')).toMatchObject({
+      title: 'Delete local version',
+      confirmLabel: 'Delete',
+      risk: 'high',
+      details: ['Version: 1.21.1'],
+    })
+
+    expect(
+      describeDynamicToolConfirmation('world_link_server', { instanceId: 'inst-1', saveName: 'Survival' }, 'Link world'),
+    ).toMatchObject({
+      title: 'Link world to local server',
+      confirmLabel: 'Link',
+      risk: 'medium',
+      details: ['Instance: inst-1', 'World: Survival'],
+    })
+
+    expect(
+      describeDynamicToolConfirmation('server_mods_deploy', { instanceId: 'inst-1' }, 'Deploy mods'),
+    ).toMatchObject({
+      title: 'Deploy mods to local server',
+      confirmLabel: 'Deploy',
+      risk: 'medium',
+      details: ['Instance: inst-1', 'Mods: all enabled server-compatible mods'],
+    })
+
+    expect(
+      describeDynamicToolConfirmation('server_start', { instanceId: 'inst-1', nogui: true }, 'Start server'),
+    ).toMatchObject({
+      title: 'Start local server',
+      confirmLabel: 'Start',
+      risk: 'medium',
+      details: ['Instance: inst-1', 'No GUI: yes'],
+    })
+
+    expect(
+      describeDynamicToolConfirmation('server_stop', { instanceId: 'inst-1', force: true }, 'Stop server'),
+    ).toMatchObject({
+      title: 'Stop local server',
+      confirmLabel: 'Stop',
+      risk: 'high',
+      details: ['Instance: inst-1', 'Force kill: yes'],
+    })
+
+    for (const action of ['install', 'start'] as const) {
+      expect(
+        describeDynamicToolConfirmation('remote_service', { instanceId: 'inst-1', action }, 'Remote service'),
+      ).toMatchObject({
+        risk: 'medium',
+        actionId: 'remote_service',
+      })
+    }
+    for (const action of ['uninstall', 'stop', 'restart'] as const) {
+      expect(
+        describeDynamicToolConfirmation('remote_service', { instanceId: 'inst-1', action }, 'Remote service'),
+      ).toMatchObject({
+        risk: 'high',
+        actionId: 'remote_service',
+      })
+    }
+  })
 })

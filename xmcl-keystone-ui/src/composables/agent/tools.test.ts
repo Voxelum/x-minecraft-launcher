@@ -286,8 +286,8 @@ describe('agent VFS writes', () => {
     expect(prompt).toContain('Never grep preemptively')
     expect(prompt).toContain('Never claim staged resources are installed or deleted')
     expect(prompt).not.toContain('installRef')
-    expect(prompt).not.toContain('modrinth')
-    expect(prompt).not.toContain('curseforge')
+    expect(prompt).not.toContain('mod_install')
+    expect(prompt).not.toContain('shaderpack_install')
   })
 
   test('replaces the generated system prompt with structured XMCL context', () => {

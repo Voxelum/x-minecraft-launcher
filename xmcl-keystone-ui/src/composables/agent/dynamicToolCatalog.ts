@@ -4,30 +4,7 @@ export type AgentLoader = 'forge' | 'neoforge' | 'fabric' | 'quilt'
 export type AgentProjectType = 'mod' | 'resourcepack' | 'shader' | 'modpack' | 'datapack'
 export type AgentMinecraftVersionType = 'release' | 'snapshot' | 'old_beta' | 'old_alpha'
 
-export type AgentModrinthQuery =
-  | { kind: 'tags'; tag: 'loaders' | 'game-versions' | 'licenses' }
-  | { kind: 'projects'; ids: string[] }
-  | { kind: 'versions'; ids: string[] }
-  | {
-      kind: 'versions-by-hash'
-      hashes: string[]
-      algorithm: string
-      latest: boolean
-      loaders: string[]
-      gameVersions: string[]
-      multiple: boolean
-    }
-  | { kind: 'user'; id: string; related?: 'projects' | 'followed' | 'collections' }
-  | { kind: 'authenticated-user' }
-  | { kind: 'team'; project: string }
-
-export type AgentCurseforgeQuery =
-  | { kind: 'projects'; ids: number[] }
-  | { kind: 'file'; project: number; file: number }
-  | { kind: 'files'; ids: number[] }
-  | { kind: 'description'; project: number }
-  | { kind: 'changelog'; project: number; file: number }
-  | { kind: 'fingerprints'; fingerprints: number[]; fuzzy: boolean }
+export type AgentModrinthQuery = { kind: 'authenticated-user' }
 
 export type AgentModrinthMutation =
   | { kind: 'follow' | 'unfollow'; project: string }
@@ -42,35 +19,13 @@ export interface AgentCommandOperations {
   getSystemInfo(signal?: AbortSignal): Promise<unknown>
   queryModrinth(input: AgentModrinthQuery, signal?: AbortSignal): Promise<unknown>
   mutateModrinth(input: AgentModrinthMutation, signal?: AbortSignal): Promise<unknown>
-  getModrinthCategories(input: { type?: AgentProjectType }, signal?: AbortSignal): Promise<unknown>
-  queryCurseforge(input: AgentCurseforgeQuery, signal?: AbortSignal): Promise<unknown>
-  getCurseforgeCategories(input: { classId?: number }, signal?: AbortSignal): Promise<unknown>
   listLocalVersions(
     input: { server: boolean; refresh: boolean },
     signal?: AbortSignal,
   ): Promise<unknown>
   getLocalVersion(input: { id: string; server: boolean }, signal?: AbortSignal): Promise<unknown>
-  refreshLocalVersions(
-    input: { id?: string; server: boolean },
-    signal?: AbortSignal,
-  ): Promise<unknown>
-  deleteLocalVersion(input: { id: string }, signal?: AbortSignal): Promise<unknown>
-  openLocalVersion(input: { id?: string }, signal?: AbortSignal): Promise<unknown>
   getServerStatus(signal?: AbortSignal): Promise<unknown>
-  installServer(signal?: AbortSignal): Promise<unknown>
-  deployServerMods(
-    input: { compatible: boolean; paths: string[] },
-    signal?: AbortSignal,
-  ): Promise<unknown>
-  startServer(input: { nogui: boolean }, signal?: AbortSignal): Promise<unknown>
-  stopServer(input: { force: boolean }, signal?: AbortSignal): Promise<unknown>
   getRemoteServerStatus(signal?: AbortSignal): Promise<unknown>
-  testRemoteServerConnection(signal?: AbortSignal): Promise<unknown>
-  installRemoteServerService(signal?: AbortSignal): Promise<unknown>
-  uninstallRemoteServerService(signal?: AbortSignal): Promise<unknown>
-  startRemoteServer(signal?: AbortSignal): Promise<unknown>
-  stopRemoteServer(signal?: AbortSignal): Promise<unknown>
-  restartRemoteServer(signal?: AbortSignal): Promise<unknown>
   selectAccount(input: { ref: string }, signal?: AbortSignal): Promise<unknown>
   diagnoseJava(signal?: AbortSignal): Promise<unknown>
   listJava(input: { refresh: boolean }, signal?: AbortSignal): Promise<unknown>
@@ -83,7 +38,6 @@ export interface AgentCommandOperations {
     signal?: AbortSignal,
   ): Promise<unknown>
   stageModUpdates(signal?: AbortSignal): Promise<unknown>
-  linkWorldAsServer(input: { world: string }, signal?: AbortSignal): Promise<unknown>
   diagnoseInstance(signal?: AbortSignal): Promise<unknown>
   repairInstance(signal?: AbortSignal): Promise<unknown>
   listVfs(path: string, signal?: AbortSignal): Promise<unknown>
@@ -96,18 +50,7 @@ export interface AgentCommandOperations {
     input: { pattern: string; path?: string; ignoreCase: boolean; offset?: number; limit?: number },
     signal?: AbortSignal,
   ): Promise<unknown>
-  wait(
-    input: { timeoutSeconds?: number; gameProcess?: number },
-    signal?: AbortSignal,
-  ): Promise<unknown>
   navigateUi(input: { path: string }, signal?: AbortSignal): Promise<unknown>
-}
-
-export interface AgentStagedInstallHandlers {
-  installMod(input: { ref: string }, signal?: AbortSignal): Promise<unknown>
-  installResourcePack(input: { ref: string }, signal?: AbortSignal): Promise<unknown>
-  installShaderPack(input: { ref: string }, signal?: AbortSignal): Promise<unknown>
-  installSave(input: { ref: string }, signal?: AbortSignal): Promise<unknown>
 }
 
 export interface DynamicToolDescriptor {
@@ -260,28 +203,9 @@ export function validateDynamicToolArgs(schema: TSchema, args: unknown): string[
   return validateSchemaValue(schema as unknown as Record<string, unknown>, args, 'args')
 }
 
-const ProjectTypeSchema = Schema.Union([
-  Schema.Literal('mod'),
-  Schema.Literal('resourcepack'),
-  Schema.Literal('shader'),
-  Schema.Literal('modpack'),
-  Schema.Literal('datapack'),
-])
-
 const EmptyObjectSchema = Schema.Object({})
 
-const MarketInstallRefSchema = Schema.Object({
-  ref: Schema.String({
-    minLength: 1,
-    description:
-      'Market reference to stage, e.g. "modrinth:<projectId>@<versionId>" or "curseforge:<modId>@<fileId>".',
-  }),
-})
-
-export function createLauncherDynamicTools(
-  ops: AgentCommandOperations,
-  stagedInstall: AgentStagedInstallHandlers,
-): LocalDynamicTool[] {
+export function createLauncherDynamicTools(ops: AgentCommandOperations): LocalDynamicTool[] {
   return [
     // --- VFS Mutations ---
     {
@@ -299,121 +223,7 @@ export function createLauncherDynamicTools(
         ops.removeVfs(Array.isArray(args.paths) ? args.paths.map(String) : [], signal),
     },
 
-    // --- Modrinth ---
-    {
-      name: 'modrinth_tags',
-      category: 'modrinth',
-      readonly: true,
-      description: 'List Modrinth tags (loaders, game-versions, or licenses).',
-      schema: Schema.Object({
-        tag: Schema.Union([
-          Schema.Literal('loaders'),
-          Schema.Literal('game-versions'),
-          Schema.Literal('licenses'),
-        ]),
-      }),
-      execute: (args, signal) =>
-        ops.queryModrinth(
-          { kind: 'tags', tag: args.tag as 'loaders' | 'game-versions' | 'licenses' },
-          signal,
-        ),
-    },
-    {
-      name: 'modrinth_categories',
-      category: 'modrinth',
-      readonly: true,
-      description: 'List Modrinth categories, optionally filtered by project type.',
-      schema: Schema.Object({
-        type: Schema.Optional(ProjectTypeSchema),
-      }),
-      execute: (args, signal) =>
-        ops.getModrinthCategories({ type: args.type as AgentProjectType | undefined }, signal),
-    },
-    {
-      name: 'modrinth_project',
-      category: 'modrinth',
-      readonly: true,
-      description: 'Fetch one or more Modrinth projects by ID or slug.',
-      schema: Schema.Object({
-        ids: Schema.Array(Schema.String({ minLength: 1 }), { minItems: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryModrinth({ kind: 'projects', ids: (args.ids as string[]).map(String) }, signal),
-    },
-    {
-      name: 'modrinth_version',
-      category: 'modrinth',
-      readonly: true,
-      description: 'Fetch one or more Modrinth versions by version ID.',
-      schema: Schema.Object({
-        ids: Schema.Array(Schema.String({ minLength: 1 }), { minItems: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryModrinth({ kind: 'versions', ids: (args.ids as string[]).map(String) }, signal),
-    },
-    {
-      name: 'modrinth_hash',
-      category: 'modrinth',
-      readonly: true,
-      description: 'Resolve Modrinth versions from file hashes (sha1 or sha512).',
-      schema: Schema.Object({
-        hashes: Schema.Array(Schema.String({ minLength: 1 }), { minItems: 1 }),
-        algorithm: Schema.Optional(Schema.Union([Schema.Literal('sha1'), Schema.Literal('sha512')])),
-        latest: Schema.Optional(Schema.Boolean()),
-        loaders: Schema.Optional(Schema.Array(Schema.String())),
-        gameVersions: Schema.Optional(Schema.Array(Schema.String())),
-        multiple: Schema.Optional(Schema.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.queryModrinth(
-          {
-            kind: 'versions-by-hash',
-            hashes: (args.hashes as string[]).map(String),
-            algorithm: typeof args.algorithm === 'string' ? args.algorithm : 'sha1',
-            latest: Boolean(args.latest),
-            loaders: Array.isArray(args.loaders) ? args.loaders.map(String) : [],
-            gameVersions: Array.isArray(args.gameVersions) ? args.gameVersions.map(String) : [],
-            multiple: Boolean(args.multiple),
-          },
-          signal,
-        ),
-    },
-    {
-      name: 'modrinth_user',
-      category: 'modrinth',
-      readonly: true,
-      description: 'Fetch a Modrinth user profile or their projects/followed/collections.',
-      schema: Schema.Object({
-        id: Schema.String({ minLength: 1 }),
-        related: Schema.Optional(
-          Schema.Union([
-            Schema.Literal('projects'),
-            Schema.Literal('followed'),
-            Schema.Literal('collections'),
-          ]),
-        ),
-      }),
-      execute: (args, signal) =>
-        ops.queryModrinth(
-          {
-            kind: 'user',
-            id: String(args.id),
-            related: args.related as 'projects' | 'followed' | 'collections' | undefined,
-          },
-          signal,
-        ),
-    },
-    {
-      name: 'modrinth_team',
-      category: 'modrinth',
-      readonly: true,
-      description: 'Fetch team members for a Modrinth project.',
-      schema: Schema.Object({
-        project: Schema.String({ minLength: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryModrinth({ kind: 'team', project: String(args.project) }, signal),
-    },
+    // --- Modrinth (Authenticated) ---
     {
       name: 'modrinth_me',
       category: 'modrinth',
@@ -505,142 +315,6 @@ export function createLauncherDynamicTools(
         ops.mutateModrinth({ kind: 'collection-delete', collection: String(args.collection) }, signal),
     },
 
-    // --- CurseForge ---
-    {
-      name: 'curseforge_categories',
-      category: 'curseforge',
-      readonly: true,
-      description: 'List CurseForge categories, optionally filtered by classId.',
-      schema: Schema.Object({
-        classId: Schema.Optional(Schema.Integer({ minimum: 1 })),
-      }),
-      execute: (args, signal) =>
-        ops.getCurseforgeCategories(
-          { classId: typeof args.classId === 'number' ? args.classId : undefined },
-          signal,
-        ),
-    },
-    {
-      name: 'curseforge_project',
-      category: 'curseforge',
-      readonly: true,
-      description: 'Fetch one or more CurseForge projects by numeric ID.',
-      schema: Schema.Object({
-        ids: Schema.Array(Schema.Integer({ minimum: 1 }), { minItems: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryCurseforge({ kind: 'projects', ids: args.ids as number[] }, signal),
-    },
-    {
-      name: 'curseforge_file',
-      category: 'curseforge',
-      readonly: true,
-      description: 'Fetch a specific CurseForge file by project ID and file ID.',
-      schema: Schema.Object({
-        project: Schema.Integer({ minimum: 1 }),
-        file: Schema.Integer({ minimum: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryCurseforge(
-          { kind: 'file', project: Number(args.project), file: Number(args.file) },
-          signal,
-        ),
-    },
-    {
-      name: 'curseforge_files_by_id',
-      category: 'curseforge',
-      readonly: true,
-      description: 'Fetch multiple CurseForge files by their file IDs.',
-      schema: Schema.Object({
-        ids: Schema.Array(Schema.Integer({ minimum: 1 }), { minItems: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryCurseforge({ kind: 'files', ids: args.ids as number[] }, signal),
-    },
-    {
-      name: 'curseforge_description',
-      category: 'curseforge',
-      readonly: true,
-      description: 'Fetch the HTML/text description of a CurseForge project.',
-      schema: Schema.Object({
-        project: Schema.Integer({ minimum: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryCurseforge({ kind: 'description', project: Number(args.project) }, signal),
-    },
-    {
-      name: 'curseforge_changelog',
-      category: 'curseforge',
-      readonly: true,
-      description: 'Fetch the changelog of a CurseForge project file.',
-      schema: Schema.Object({
-        project: Schema.Integer({ minimum: 1 }),
-        file: Schema.Integer({ minimum: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.queryCurseforge(
-          { kind: 'changelog', project: Number(args.project), file: Number(args.file) },
-          signal,
-        ),
-    },
-    {
-      name: 'curseforge_fingerprints',
-      category: 'curseforge',
-      readonly: true,
-      description: 'Match CurseForge files by Murmur2 fingerprints.',
-      schema: Schema.Object({
-        fingerprints: Schema.Array(Schema.Integer({ minimum: 0 }), { minItems: 1 }),
-        fuzzy: Schema.Optional(Schema.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.queryCurseforge(
-          {
-            kind: 'fingerprints',
-            fingerprints: args.fingerprints as number[],
-            fuzzy: Boolean(args.fuzzy),
-          },
-          signal,
-        ),
-    },
-
-    // --- Versions & Metadata ---
-    {
-      name: 'version_refresh',
-      category: 'version',
-      description: 'Refresh locally installed versions metadata.',
-      schema: Schema.Object({
-        id: Schema.Optional(Schema.String()),
-        server: Schema.Optional(Schema.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.refreshLocalVersions(
-          {
-            id: typeof args.id === 'string' ? args.id : undefined,
-            server: Boolean(args.server),
-          },
-          signal,
-        ),
-    },
-    {
-      name: 'version_delete',
-      category: 'version',
-      description: 'Delete a locally installed Minecraft version (requires confirmation).',
-      schema: Schema.Object({
-        id: Schema.String({ minLength: 1 }),
-      }),
-      execute: (args, signal) => ops.deleteLocalVersion({ id: String(args.id) }, signal),
-    },
-    {
-      name: 'version_open',
-      category: 'version',
-      description: 'Open the directory of a locally installed Minecraft version.',
-      schema: Schema.Object({
-        id: Schema.Optional(Schema.String()),
-      }),
-      execute: (args, signal) =>
-        ops.openLocalVersion({ id: typeof args.id === 'string' ? args.id : undefined }, signal),
-    },
-
     // --- Instance ---
     {
       name: 'instance_diagnose',
@@ -675,38 +349,7 @@ export function createLauncherDynamicTools(
       execute: (_args, signal) => ops.installJava(signal),
     },
 
-    // --- Mods & Resources ---
-    {
-      name: 'mod_install',
-      category: 'mod',
-      description:
-        'Stage a mod (and its required dependencies) for installation in the selected instance.',
-      schema: MarketInstallRefSchema,
-      execute: (args, signal) => stagedInstall.installMod({ ref: String(args.ref) }, signal),
-    },
-    {
-      name: 'resourcepack_install',
-      category: 'resourcepack',
-      description: 'Stage a resource pack for installation in the selected instance.',
-      schema: MarketInstallRefSchema,
-      execute: (args, signal) =>
-        stagedInstall.installResourcePack({ ref: String(args.ref) }, signal),
-    },
-    {
-      name: 'shaderpack_install',
-      category: 'shaderpack',
-      description: 'Stage a shader pack for installation in the selected instance.',
-      schema: MarketInstallRefSchema,
-      execute: (args, signal) =>
-        stagedInstall.installShaderPack({ ref: String(args.ref) }, signal),
-    },
-    {
-      name: 'save_install',
-      category: 'save',
-      description: 'Stage a world save for installation in the selected instance.',
-      schema: MarketInstallRefSchema,
-      execute: (args, signal) => stagedInstall.installSave({ ref: String(args.ref) }, signal),
-    },
+    // --- Mods Maintenance ---
     {
       name: 'mod_dependencies_check',
       category: 'mod',
@@ -756,120 +399,7 @@ export function createLauncherDynamicTools(
       execute: (_args, signal) => ops.stageModUpdates(signal),
     },
 
-    // --- Worlds ---
-    {
-      name: 'world_link_server',
-      category: 'world',
-      description: 'Link a singleplayer world as the local dedicated server world.',
-      schema: Schema.Object({
-        world: Schema.String({ minLength: 1 }),
-      }),
-      execute: (args, signal) => ops.linkWorldAsServer({ world: String(args.world) }, signal),
-    },
-
-    // --- Local & Remote Server ---
-    {
-      name: 'server_install',
-      category: 'server',
-      description: 'Install the local dedicated server for the selected instance (requires confirmation).',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.installServer(signal),
-    },
-    {
-      name: 'server_start',
-      category: 'server',
-      description: 'Start the local dedicated server for the selected instance.',
-      schema: Schema.Object({
-        nogui: Schema.Optional(Schema.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.startServer({ nogui: args.nogui !== false }, signal),
-    },
-    {
-      name: 'server_stop',
-      category: 'server',
-      description: 'Stop the local dedicated server for the selected instance.',
-      schema: Schema.Object({
-        force: Schema.Optional(Schema.Boolean()),
-      }),
-      execute: (args, signal) => ops.stopServer({ force: Boolean(args.force) }, signal),
-    },
-    {
-      name: 'server_mods_deploy',
-      category: 'server',
-      description: 'Deploy mods from the selected instance to the local dedicated server.',
-      schema: Schema.Object({
-        compatible: Schema.Optional(Schema.Boolean()),
-        paths: Schema.Optional(Schema.Array(Schema.String())),
-      }),
-      execute: (args, signal) =>
-        ops.deployServerMods(
-          {
-            compatible: Boolean(args.compatible),
-            paths: Array.isArray(args.paths) ? args.paths.map(String) : [],
-          },
-          signal,
-        ),
-    },
-    {
-      name: 'remote_test',
-      category: 'remote',
-      readonly: true,
-      description: 'Test the connection to the configured remote dedicated server.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.testRemoteServerConnection(signal),
-    },
-    {
-      name: 'remote_service',
-      category: 'remote',
-      description: 'Manage the remote dedicated server service (install, uninstall, start, stop, restart).',
-      schema: Schema.Object({
-        action: Schema.Union([
-          Schema.Literal('install'),
-          Schema.Literal('uninstall'),
-          Schema.Literal('start'),
-          Schema.Literal('stop'),
-          Schema.Literal('restart'),
-        ]),
-      }),
-      execute: (args, signal) => {
-        switch (args.action) {
-          case 'install':
-            return ops.installRemoteServerService(signal)
-          case 'uninstall':
-            return ops.uninstallRemoteServerService(signal)
-          case 'start':
-            return ops.startRemoteServer(signal)
-          case 'stop':
-            return ops.stopRemoteServer(signal)
-          case 'restart':
-            return ops.restartRemoteServer(signal)
-          default:
-            throw new Error(`Unsupported remote_service action: ${String(args.action)}`)
-        }
-      },
-    },
-
-    // --- Game, User & UI ---
-    {
-      name: 'game_wait',
-      category: 'game',
-      readonly: true,
-      description: 'Wait for a running Minecraft process or a timeout in seconds.',
-      schema: Schema.Object({
-        timeoutSeconds: Schema.Optional(Schema.Number({ minimum: 0 })),
-        gameProcess: Schema.Optional(Schema.Integer({ minimum: 1 })),
-      }),
-      execute: (args, signal) =>
-        ops.wait(
-          {
-            timeoutSeconds:
-              typeof args.timeoutSeconds === 'number' ? args.timeoutSeconds : undefined,
-            gameProcess: typeof args.gameProcess === 'number' ? args.gameProcess : undefined,
-          },
-          signal,
-        ),
-    },
+    // --- User & UI ---
     {
       name: 'user_select',
       category: 'user',
@@ -921,8 +451,6 @@ export const LAUNCHER_EXCLUDED_MAIN_TOOLS: ReadonlySet<string> = new Set([
   'vfs_grep',
   // Built-in write() does not produce changeIds for vfs_rollback
   'vfs_rollback',
-  // Staged install duplicate still handled by local mod/resourcepack/shaderpack/save_install until Wave 2
-  'install_stage',
   // Read-only VFS duplicates already directly readable via read()
   'resourcepacks_list',
   'shaderpacks_list',

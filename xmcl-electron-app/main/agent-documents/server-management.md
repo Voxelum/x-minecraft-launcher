@@ -17,8 +17,8 @@ tags: [server, dedicated, remote, eula, worlds, deploy, logs]
 
 ## 3. Install, deploy mods, and control
 
-1. Install local server files via `invoke_tool({ name: "server_install", args: {} })` (requires confirmation).
+1. Install local server files via `invoke_tool({ name: "runtime_install", args: { side: "server" } })` (requires confirmation).
 2. Deploy server-compatible mods via `invoke_tool({ name: "server_mods_deploy", args: { compatible: true } })`.
-3. Link an existing world as the server world via `invoke_tool({ name: "world_link_server", args: { world: "<saveName>" } })`.
+3. Link an existing world as the server world via `invoke_tool({ name: "world_link_server", args: { saveName: "<saveName>" } })`.
 4. Start/stop the local server with `server_start` / `server_stop`, or manage the remote service with `remote_service` (`action: "install" | "uninstall" | "start" | "stop" | "restart"`).
 5. Inspect logs via `read({ path: "server/logs/latest.log" })` or `read({ path: "remote/server/logs/latest.log" })`.

@@ -536,6 +536,176 @@ export const worldsCloneSchema = toolObject('worlds_clone', {
       .describe('Optional target instance id. Omit to clone into the same instance.'),
 })
 
+export const modrinthTagsSchema = toolObject('modrinth_tags', {
+    kind: z
+      .enum(['loaders', 'game_versions', 'licenses', 'all'])
+      .optional()
+      .describe('Tag kind to fetch: "loaders", "game_versions", "licenses", or "all" (default "all").'),
+    tag: z
+      .enum(['loaders', 'game-versions', 'game_versions', 'licenses', 'all'])
+      .optional()
+      .describe('Alias for kind (accepts "game-versions" as well as "game_versions").'),
+})
+
+export const modrinthCategoriesSchema = toolObject('modrinth_categories', {
+    projectType: z
+      .enum(['mod', 'resourcepack', 'shader', 'modpack', 'datapack'])
+      .optional()
+      .describe('Optional Modrinth project type filter.'),
+    type: z
+      .enum(['mod', 'resourcepack', 'shader', 'modpack', 'datapack'])
+      .optional()
+      .describe('Alias for projectType.'),
+    header: z.string().min(1).optional().describe('Optional category header/group filter.'),
+})
+
+export const modrinthProjectSchema = toolObject('modrinth_project', {
+    id: z.string().min(1).optional().describe('Single Modrinth project id or slug.'),
+    ids: z
+      .array(z.string().min(1))
+      .min(1)
+      .optional()
+      .describe('List of Modrinth project ids or slugs.'),
+})
+
+export const modrinthVersionSchema = toolObject('modrinth_version', {
+    id: z.string().min(1).optional().describe('Single Modrinth version id.'),
+    ids: z.array(z.string().min(1)).min(1).optional().describe('List of Modrinth version ids.'),
+})
+
+export const modrinthHashSchema = toolObject('modrinth_hash', {
+    hash: z.string().min(1).optional().describe('Single file hash to look up on Modrinth.'),
+    hashes: z.array(z.string().min(1)).min(1).optional().describe('List of file hashes to look up on Modrinth.'),
+    algorithm: z.enum(['sha1', 'sha512']).optional().describe('Hash algorithm. Defaults to "sha1".'),
+    latest: z
+      .boolean()
+      .optional()
+      .describe('When true, resolve the latest compatible version for the hash(es). Defaults to false.'),
+    loaders: z.array(z.string().min(1)).optional().describe('Loader filters used when latest is true.'),
+    gameVersions: z.array(z.string().min(1)).optional().describe('Minecraft version filters used when latest is true.'),
+    multiple: z
+      .boolean()
+      .optional()
+      .describe('When true and looking up a single hash without latest, return all matching versions.'),
+})
+
+export const modrinthUserSchema = toolObject('modrinth_user', {
+    id: z.string().min(1).describe('Modrinth user id or username.'),
+    include: z
+      .enum(['projects', 'follows', 'followed', 'collections'])
+      .optional()
+      .describe('Optional related resource to fetch: "projects", "follows" (or "followed"), or "collections".'),
+    related: z
+      .enum(['projects', 'follows', 'followed', 'collections'])
+      .optional()
+      .describe('Alias for include.'),
+})
+
+export const modrinthTeamSchema = toolObject('modrinth_team', {
+    projectId: z.string().min(1).optional().describe('Modrinth project id or slug.'),
+    project: z.string().min(1).optional().describe('Alias for projectId.'),
+    teamId: z.string().min(1).optional().describe('Modrinth team id.'),
+})
+
+export const curseforgeCategoriesSchema = toolObject('curseforge_categories', {
+    classId: z.number().int().positive().optional().describe('Optional CurseForge classId filter.'),
+    classesOnly: z.boolean().optional().describe('When true, return only top-level class categories.'),
+})
+
+export const curseforgeProjectSchema = toolObject('curseforge_project', {
+    id: z.number().int().positive().optional().describe('Single CurseForge project id.'),
+    ids: z.array(z.number().int().positive()).min(1).optional().describe('List of CurseForge project ids.'),
+})
+
+export const curseforgeFileSchema = toolObject('curseforge_file', {
+    modId: z.number().int().positive().optional().describe('CurseForge project/mod id.'),
+    project: z.number().int().positive().optional().describe('Alias for modId.'),
+    fileId: z.number().int().positive().optional().describe('CurseForge file id.'),
+    file: z.number().int().positive().optional().describe('Alias for fileId.'),
+})
+
+export const curseforgeFilesByIdSchema = toolObject('curseforge_files_by_id', {
+    fileIds: z.array(z.number().int().positive()).min(1).optional().describe('CurseForge file ids to fetch.'),
+    ids: z.array(z.number().int().positive()).min(1).optional().describe('Alias for fileIds.'),
+})
+
+export const curseforgeDescriptionSchema = toolObject('curseforge_description', {
+    modId: z.number().int().positive().optional().describe('CurseForge project/mod id.'),
+    project: z.number().int().positive().optional().describe('Alias for modId.'),
+})
+
+export const curseforgeChangelogSchema = toolObject('curseforge_changelog', {
+    modId: z.number().int().positive().optional().describe('CurseForge project/mod id.'),
+    project: z.number().int().positive().optional().describe('Alias for modId.'),
+    fileId: z.number().int().positive().optional().describe('CurseForge file id.'),
+    file: z.number().int().positive().optional().describe('Alias for fileId.'),
+})
+
+export const curseforgeFingerprintsSchema = toolObject('curseforge_fingerprints', {
+    fingerprints: z.array(z.number().int().nonnegative()).min(1).describe('CurseForge murmur2 file fingerprints.'),
+    fuzzy: z.boolean().optional().describe('When true, use fuzzy fingerprint matching. Defaults to false.'),
+})
+
+export const versionRefreshSchema = toolObject('version_refresh', {
+    id: z.string().min(1).optional().describe('Optional local version id to refresh. Omit to refresh all versions.'),
+    side: z.enum(['client', 'server']).optional().describe('Whether to refresh a client or server version. Defaults to "client".'),
+    server: z.boolean().optional().describe('Alias for side: "server".'),
+})
+
+export const versionDeleteSchema = toolObject('version_delete', {
+    id: z.string().min(1).describe('Local client version id to delete.'),
+})
+
+export const versionOpenSchema = toolObject('version_open', {
+    id: z.string().min(1).optional().describe('Optional local version id whose directory should be opened.'),
+})
+
+export const worldLinkServerSchema = toolObject('world_link_server', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    saveName: z.string().min(1).optional().describe('World save folder name or path to link as the server world.'),
+    world: z.string().min(1).optional().describe('Alias for saveName.'),
+})
+
+export const gameWaitSchema = toolObject('game_wait', {
+    instanceId: instanceIdSchema.optional().describe('Optional instance id used to verify process ownership.'),
+    pid: z.number().int().positive().optional().describe('Game process pid to wait for.'),
+    gameProcess: z.number().int().positive().optional().describe('Alias for pid.'),
+    timeoutMs: z.number().nonnegative().optional().describe('Maximum wait time in milliseconds.'),
+    timeoutSeconds: z.number().nonnegative().optional().describe('Alias for timeoutMs in seconds.'),
+})
+
+export const serverModsDeploySchema = toolObject('server_mods_deploy', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    files: z.array(z.string().min(1)).optional().describe('Specific mod paths, file names, or mod ids to deploy to the local server.'),
+    paths: z.array(z.string().min(1)).optional().describe('Alias for files.'),
+    compatible: z
+      .boolean()
+      .optional()
+      .describe('When true (default when files is omitted), deploy all enabled server-compatible mods.'),
+})
+
+export const serverStartSchema = toolObject('server_start', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    nogui: z.boolean().optional().describe('Run the server without GUI. Defaults to true.'),
+    version: z.string().min(1).optional().describe('Optional server version id to launch.'),
+})
+
+export const serverStopSchema = toolObject('server_stop', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    force: z.boolean().optional().describe('When true, force-kill the server process. Defaults to false.'),
+})
+
+export const remoteTestSchema = toolObject('remote_test', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const remoteServiceSchema = toolObject('remote_service', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    action: z
+      .enum(['install', 'uninstall', 'start', 'stop', 'restart'])
+      .describe('Remote server systemd service action to execute.'),
+})
+
 const aliases: Record<string, Record<string, string>> = {
   instances_create: {
     version: 'minecraft',

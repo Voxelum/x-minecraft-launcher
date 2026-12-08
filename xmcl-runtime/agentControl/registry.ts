@@ -14,9 +14,17 @@ import {
 import type { ZodType } from 'zod'
 import type { LauncherPort } from './port'
 import {
+  curseforgeCategoriesSchema,
+  curseforgeChangelogSchema,
+  curseforgeDescriptionSchema,
+  curseforgeFileSchema,
+  curseforgeFilesByIdSchema,
   curseforgeFilesSchema,
+  curseforgeFingerprintsSchema,
+  curseforgeProjectSchema,
   curseforgeSearchSchema,
   customCssSetSchema,
+  gameWaitSchema,
   importModpackSchema,
   installApplySchema,
   installPlanSchema,
@@ -29,21 +37,37 @@ import {
   launchSchema,
   logsReadSchema,
   modsDiagnoseSchema,
+  modrinthCategoriesSchema,
+  modrinthHashSchema,
+  modrinthProjectSchema,
   modrinthSearchSchema,
+  modrinthTagsSchema,
+  modrinthTeamSchema,
+  modrinthUserSchema,
+  modrinthVersionSchema,
   modrinthVersionsSchema,
   noInputSchema,
   parseInput,
   processStopSchema,
+  remoteServiceSchema,
+  remoteTestSchema,
   resourceToggleSchema,
   runtimeInstallSchema,
+  serverModsDeploySchema,
+  serverStartSchema,
+  serverStopSchema,
   taskIdSchema,
+  versionDeleteSchema,
   versionMetadataSchema,
+  versionOpenSchema,
+  versionRefreshSchema,
   vfsDeleteSchema,
   vfsGrepSchema,
   vfsListSchema,
   vfsReadSchema,
   vfsRollbackSchema,
   vfsWriteSchema,
+  worldLinkServerSchema,
   worldsCloneSchema,
   worldsExportSchema,
   worldsImportSchema,
@@ -1132,6 +1156,513 @@ export const agentCommands: readonly AgentCommand[] = [
             destinationInstanceId: destId,
           }),
         )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'modrinth_tags',
+    description: 'Read Modrinth tag catalogs (loaders, game_versions, licenses, or all).',
+    inputSchema: modrinthTagsSchema,
+    async run(raw, deps) {
+      const input = parseInput('modrinth_tags', modrinthTagsSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.modrinthTags) {
+        return failure(agentError('unavailable', 'Modrinth tags are not available on this launcher host', { retryable: false }))
+      }
+      const rawKind = input.data.kind ?? input.data.tag
+      const kind = rawKind === 'game-versions' ? 'game_versions' : rawKind
+      try {
+        return success(await deps.port.modrinthTags({ kind, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'modrinth_categories',
+    description: 'Read Modrinth categories, optionally filtered by projectType and/or header.',
+    inputSchema: modrinthCategoriesSchema,
+    async run(raw, deps) {
+      const input = parseInput('modrinth_categories', modrinthCategoriesSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.modrinthCategories) {
+        return failure(agentError('unavailable', 'Modrinth categories are not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(
+          await deps.port.modrinthCategories({
+            projectType: input.data.projectType ?? input.data.type,
+            header: input.data.header,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'modrinth_project',
+    description: 'Fetch one or more Modrinth projects by id or slug.',
+    inputSchema: modrinthProjectSchema,
+    async run(raw, deps) {
+      const input = parseInput('modrinth_project', modrinthProjectSchema, raw)
+      if (!input.ok) return input.result
+      const ids = input.data.ids ?? (input.data.id ? [input.data.id] : [])
+      if (ids.length === 0) {
+        return failure(agentError('validation', 'modrinth_project requires id or ids', { retryable: true }))
+      }
+      if (!deps.port.modrinthProject) {
+        return failure(agentError('unavailable', 'Modrinth project lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.modrinthProject({ ids, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'modrinth_version',
+    description: 'Fetch one or more Modrinth versions by id. Returned versions include installRef.',
+    inputSchema: modrinthVersionSchema,
+    async run(raw, deps) {
+      const input = parseInput('modrinth_version', modrinthVersionSchema, raw)
+      if (!input.ok) return input.result
+      const ids = input.data.ids ?? (input.data.id ? [input.data.id] : [])
+      if (ids.length === 0) {
+        return failure(agentError('validation', 'modrinth_version requires id or ids', { retryable: true }))
+      }
+      if (!deps.port.modrinthVersion) {
+        return failure(agentError('unavailable', 'Modrinth version lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.modrinthVersion({ ids, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'modrinth_hash',
+    description: 'Look up Modrinth versions by file hash(es) (sha1 or sha512), optionally resolving latest compatible versions. Returned versions include installRef.',
+    inputSchema: modrinthHashSchema,
+    async run(raw, deps) {
+      const input = parseInput('modrinth_hash', modrinthHashSchema, raw)
+      if (!input.ok) return input.result
+      const hashes = input.data.hashes ?? (input.data.hash ? [input.data.hash] : [])
+      if (hashes.length === 0) {
+        return failure(agentError('validation', 'modrinth_hash requires hash or hashes', { retryable: true }))
+      }
+      if (!deps.port.modrinthHash) {
+        return failure(agentError('unavailable', 'Modrinth hash lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(
+          await deps.port.modrinthHash({
+            hashes,
+            algorithm: input.data.algorithm,
+            latest: input.data.latest,
+            loaders: input.data.loaders,
+            gameVersions: input.data.gameVersions,
+            multiple: input.data.multiple,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'modrinth_user',
+    description: 'Fetch a Modrinth user profile or their projects, followed projects, or collections.',
+    inputSchema: modrinthUserSchema,
+    async run(raw, deps) {
+      const input = parseInput('modrinth_user', modrinthUserSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.modrinthUser) {
+        return failure(agentError('unavailable', 'Modrinth user lookup is not available on this launcher host', { retryable: false }))
+      }
+      const rawInclude = input.data.include ?? input.data.related
+      const include = rawInclude === 'followed' ? 'follows' : rawInclude
+      try {
+        return success(await deps.port.modrinthUser({ id: input.data.id, include, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'modrinth_team',
+    description: 'Fetch Modrinth team members by projectId or teamId.',
+    inputSchema: modrinthTeamSchema,
+    async run(raw, deps) {
+      const input = parseInput('modrinth_team', modrinthTeamSchema, raw)
+      if (!input.ok) return input.result
+      const projectId = input.data.projectId ?? input.data.project
+      const teamId = input.data.teamId
+      if (!projectId && !teamId) {
+        return failure(agentError('validation', 'modrinth_team requires projectId or teamId', { retryable: true }))
+      }
+      if (!deps.port.modrinthTeam) {
+        return failure(agentError('unavailable', 'Modrinth team lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.modrinthTeam({ projectId, teamId, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_categories',
+    description: 'Read CurseForge categories, optionally filtered by classId or classesOnly.',
+    inputSchema: curseforgeCategoriesSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_categories', curseforgeCategoriesSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.curseforgeCategories) {
+        return failure(agentError('unavailable', 'CurseForge categories are not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(
+          await deps.port.curseforgeCategories({
+            classId: input.data.classId,
+            classesOnly: input.data.classesOnly,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_project',
+    description: 'Fetch one or more CurseForge projects by numeric id.',
+    inputSchema: curseforgeProjectSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_project', curseforgeProjectSchema, raw)
+      if (!input.ok) return input.result
+      const ids = input.data.ids ?? (input.data.id !== undefined ? [input.data.id] : [])
+      if (ids.length === 0) {
+        return failure(agentError('validation', 'curseforge_project requires id or ids', { retryable: true }))
+      }
+      if (!deps.port.curseforgeProject) {
+        return failure(agentError('unavailable', 'CurseForge project lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.curseforgeProject({ ids, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_file',
+    description: 'Fetch a CurseForge file by modId and fileId. Returned file includes installRef.',
+    inputSchema: curseforgeFileSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_file', curseforgeFileSchema, raw)
+      if (!input.ok) return input.result
+      const modId = input.data.modId ?? input.data.project
+      const fileId = input.data.fileId ?? input.data.file
+      if (modId === undefined || fileId === undefined) {
+        return failure(agentError('validation', 'curseforge_file requires modId and fileId', { retryable: true }))
+      }
+      if (!deps.port.curseforgeFile) {
+        return failure(agentError('unavailable', 'CurseForge file lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.curseforgeFile({ modId, fileId, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_files_by_id',
+    description: 'Fetch multiple CurseForge files by fileIds. Returned files include installRef.',
+    inputSchema: curseforgeFilesByIdSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_files_by_id', curseforgeFilesByIdSchema, raw)
+      if (!input.ok) return input.result
+      const fileIds = input.data.fileIds ?? input.data.ids ?? []
+      if (fileIds.length === 0) {
+        return failure(agentError('validation', 'curseforge_files_by_id requires fileIds', { retryable: true }))
+      }
+      if (!deps.port.curseforgeFilesById) {
+        return failure(agentError('unavailable', 'CurseForge files lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.curseforgeFilesById({ fileIds, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_description',
+    description: 'Fetch the HTML description for a CurseForge project.',
+    inputSchema: curseforgeDescriptionSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_description', curseforgeDescriptionSchema, raw)
+      if (!input.ok) return input.result
+      const modId = input.data.modId ?? input.data.project
+      if (modId === undefined) {
+        return failure(agentError('validation', 'curseforge_description requires modId', { retryable: true }))
+      }
+      if (!deps.port.curseforgeDescription) {
+        return failure(agentError('unavailable', 'CurseForge description lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.curseforgeDescription({ modId, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_changelog',
+    description: 'Fetch the HTML changelog for a CurseForge file.',
+    inputSchema: curseforgeChangelogSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_changelog', curseforgeChangelogSchema, raw)
+      if (!input.ok) return input.result
+      const modId = input.data.modId ?? input.data.project
+      const fileId = input.data.fileId ?? input.data.file
+      if (modId === undefined || fileId === undefined) {
+        return failure(agentError('validation', 'curseforge_changelog requires modId and fileId', { retryable: true }))
+      }
+      if (!deps.port.curseforgeChangelog) {
+        return failure(agentError('unavailable', 'CurseForge changelog lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.curseforgeChangelog({ modId, fileId, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_fingerprints',
+    description: 'Match CurseForge files by murmur2 fingerprints (exact or fuzzy).',
+    inputSchema: curseforgeFingerprintsSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_fingerprints', curseforgeFingerprintsSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.curseforgeFingerprints) {
+        return failure(agentError('unavailable', 'CurseForge fingerprint lookup is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(
+          await deps.port.curseforgeFingerprints({
+            fingerprints: input.data.fingerprints,
+            fuzzy: input.data.fuzzy,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'version_refresh',
+    description: 'Refresh local Minecraft client or server version metadata.',
+    inputSchema: versionRefreshSchema,
+    async run(raw, deps) {
+      const input = parseInput('version_refresh', versionRefreshSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.refreshVersion) {
+        return failure(agentError('unavailable', 'Version refresh is not available on this launcher host', { retryable: false }))
+      }
+      const side = input.data.side ?? (input.data.server ? 'server' : 'client')
+      try {
+        return success(await deps.port.refreshVersion({ id: input.data.id, side }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'version_delete',
+    description: 'Delete a locally installed client Minecraft version.',
+    inputSchema: versionDeleteSchema,
+    async run(raw, deps) {
+      const input = parseInput('version_delete', versionDeleteSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.deleteVersion) {
+        return failure(agentError('unavailable', 'Version deletion is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.deleteVersion({ id: input.data.id }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'version_open',
+    description: 'Open the local versions folder (or a specific version directory) in the OS file manager.',
+    inputSchema: versionOpenSchema,
+    async run(raw, deps) {
+      const input = parseInput('version_open', versionOpenSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.openVersion) {
+        return failure(agentError('unavailable', 'Opening version directory is not available on this launcher host', { retryable: false }))
+      }
+      try {
+        return success(await deps.port.openVersion({ id: input.data.id }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'world_link_server',
+    description: 'Link a singleplayer world save as the local server world for an instance.',
+    inputSchema: worldLinkServerSchema,
+    async run(raw, deps) {
+      const input = parseInput('world_link_server', worldLinkServerSchema, raw)
+      if (!input.ok) return input.result
+      const saveName = input.data.saveName ?? input.data.world
+      if (!saveName) {
+        return failure(agentError('validation', 'world_link_server requires saveName', { retryable: true }))
+      }
+      if (!deps.port.linkServerWorld) {
+        return failure(agentError('unavailable', 'Linking server world is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.linkServerWorld({ instanceId, saveName }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'game_wait',
+    description: 'Wait for a running game process to exit, or sleep for a bounded timeout.',
+    inputSchema: gameWaitSchema,
+    async run(raw, deps) {
+      const input = parseInput('game_wait', gameWaitSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.waitForGame) {
+        return failure(agentError('unavailable', 'Waiting for game process is not available on this launcher host', { retryable: false }))
+      }
+      const pid = input.data.pid ?? input.data.gameProcess
+      const timeoutMs =
+        input.data.timeoutMs ?? (input.data.timeoutSeconds !== undefined ? input.data.timeoutSeconds * 1000 : undefined)
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.waitForGame({ instanceId, pid, timeoutMs, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_mods_deploy',
+    description: 'Deploy mods from an instance to its local server (defaults to all enabled server-compatible mods).',
+    inputSchema: serverModsDeploySchema,
+    async run(raw, deps) {
+      const input = parseInput('server_mods_deploy', serverModsDeploySchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.deployServerMods) {
+        return failure(agentError('unavailable', 'Deploying server mods is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.deployServerMods({
+            instanceId,
+            files: input.data.files ?? input.data.paths,
+            compatible: input.data.compatible,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_start',
+    description: 'Start the local Minecraft server for an instance (requires accepted EULA).',
+    inputSchema: serverStartSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_start', serverStartSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.startServer) {
+        return failure(agentError('unavailable', 'Starting local server is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.startServer({
+            instanceId,
+            nogui: input.data.nogui,
+            version: input.data.version,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_stop',
+    description: 'Stop the running local Minecraft server for an instance.',
+    inputSchema: serverStopSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_stop', serverStopSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.stopServer) {
+        return failure(agentError('unavailable', 'Stopping local server is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.stopServer({ instanceId, force: input.data.force }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_test',
+    description: 'Test the SSH connection to the configured remote server for an instance.',
+    inputSchema: remoteTestSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_test', remoteTestSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.testRemoteServer) {
+        return failure(agentError('unavailable', 'Remote server testing is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.testRemoteServer({ instanceId }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_service',
+    description: 'Manage the systemd service on the configured remote server (install, uninstall, start, stop, restart).',
+    inputSchema: remoteServiceSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_service', remoteServiceSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.runRemoteService) {
+        return failure(agentError('unavailable', 'Remote server service management is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.runRemoteService({ instanceId, action: input.data.action }))
       } catch (error) {
         return failure(caught(error))
       }

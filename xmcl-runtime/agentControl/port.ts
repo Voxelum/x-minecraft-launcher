@@ -311,7 +311,14 @@ export interface LauncherPort {
     dependencies?: 'required' | 'none'
     includeOptional?: string[]
     signal?: AbortSignal
-  }): Promise<{ staged: boolean; policy: 'required' | 'none'; files: string[]; plan: DependencyPlan }>
+  }): Promise<{
+    staged: boolean
+    policy: 'required' | 'none'
+    files: string[]
+    oldFiles?: string[]
+    guidance?: string
+    plan: DependencyPlan
+  }>
   installStatus(
     instanceId: InstanceId,
   ): Promise<{ pending: boolean; files: string[]; oldFiles: string[] }>
@@ -419,4 +426,133 @@ export interface LauncherPort {
     name?: string
     destinationInstanceId?: InstanceId
   }): Promise<{ world: string; name?: string; destinationInstanceId: InstanceId }>
+
+  // Modrinth read-only catalog
+  modrinthTags?(input: {
+    kind?: 'loaders' | 'game_versions' | 'licenses' | 'all'
+    signal?: AbortSignal
+  }): Promise<unknown>
+  modrinthCategories?(input: {
+    projectType?: 'mod' | 'resourcepack' | 'shader' | 'modpack' | 'datapack'
+    header?: string
+    signal?: AbortSignal
+  }): Promise<{
+    source: 'modrinth'
+    type?: string
+    header?: string
+    categories: Array<{ id: string; name: string; type: string; group: string }>
+  }>
+  modrinthProject?(input: {
+    ids: string[]
+    signal?: AbortSignal
+  }): Promise<unknown>
+  modrinthVersion?(input: {
+    ids: string[]
+    signal?: AbortSignal
+  }): Promise<unknown>
+  modrinthHash?(input: {
+    hashes: string[]
+    algorithm?: 'sha1' | 'sha512'
+    latest?: boolean
+    loaders?: string[]
+    gameVersions?: string[]
+    multiple?: boolean
+    signal?: AbortSignal
+  }): Promise<unknown>
+  modrinthUser?(input: {
+    id: string
+    include?: 'projects' | 'follows' | 'collections'
+    signal?: AbortSignal
+  }): Promise<unknown>
+  modrinthTeam?(input: {
+    projectId?: string
+    teamId?: string
+    signal?: AbortSignal
+  }): Promise<unknown>
+
+  // CurseForge read-only catalog
+  curseforgeCategories?(input: {
+    classId?: number
+    classesOnly?: boolean
+    signal?: AbortSignal
+  }): Promise<{
+    source: 'curseforge'
+    classId?: number
+    classesOnly?: boolean
+    categories: Array<{
+      id: number
+      name: string
+      slug?: string
+      isClass?: boolean
+      classId?: number
+      parentCategoryId?: number
+    }>
+  }>
+  curseforgeProject?(input: {
+    ids: number[]
+    signal?: AbortSignal
+  }): Promise<unknown>
+  curseforgeFile?(input: {
+    modId: number
+    fileId: number
+    signal?: AbortSignal
+  }): Promise<unknown>
+  curseforgeFilesById?(input: {
+    fileIds: number[]
+    signal?: AbortSignal
+  }): Promise<unknown>
+  curseforgeDescription?(input: {
+    modId: number
+    signal?: AbortSignal
+  }): Promise<string>
+  curseforgeChangelog?(input: {
+    modId: number
+    fileId: number
+    signal?: AbortSignal
+  }): Promise<string>
+  curseforgeFingerprints?(input: {
+    fingerprints: number[]
+    fuzzy?: boolean
+    signal?: AbortSignal
+  }): Promise<unknown>
+
+  // Local versions / world / game
+  refreshVersion?(input: {
+    id?: string
+    side?: 'client' | 'server'
+  }): Promise<{ ok: true; kind: 'client' | 'server'; refreshed: string; count: number }>
+  deleteVersion?(input: { id: string }): Promise<{ ok: true; deleted: string }>
+  openVersion?(input: { id?: string }): Promise<{ ok: boolean; version: string | null }>
+  linkServerWorld?(input: {
+    instanceId?: InstanceId
+    saveName: string
+  }): Promise<{ ok: true; linked: string }>
+  waitForGame?(input: {
+    instanceId?: InstanceId
+    pid?: number
+    timeoutMs?: number
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
+
+  // Local server & remote server
+  deployServerMods?(input: {
+    instanceId?: InstanceId
+    files?: string[]
+    compatible?: boolean
+  }): Promise<{ ok?: true; deployed: number; files?: string[]; note?: string }>
+  startServer?(input: {
+    instanceId?: InstanceId
+    nogui?: boolean
+    version?: string
+    signal?: AbortSignal
+  }): Promise<{ ok?: boolean; version?: string; error?: string }>
+  stopServer?(input: {
+    instanceId?: InstanceId
+    force?: boolean
+  }): Promise<{ ok: true }>
+  testRemoteServer?(input: { instanceId?: InstanceId }): Promise<unknown>
+  runRemoteService?(input: {
+    instanceId?: InstanceId
+    action: 'install' | 'uninstall' | 'start' | 'stop' | 'restart'
+  }): Promise<unknown>
 }

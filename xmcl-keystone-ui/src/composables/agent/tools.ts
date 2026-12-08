@@ -164,36 +164,6 @@ function compatibilityLabel(compatible: number | undefined) {
   return String(compatible)
 }
 
-function decorateModrinthVersions(value: any): any {
-  if (Array.isArray(value)) return value.map(decorateModrinthVersions)
-  if (!value || typeof value !== 'object') return value
-  if (
-    typeof value.id === 'string' &&
-    typeof value.project_id === 'string' &&
-    Array.isArray(value.files)
-  ) {
-    return { ...value, installRef: `modrinth:${value.project_id}@${value.id}` }
-  }
-  return Object.fromEntries(
-    Object.entries(value).map(([key, entry]) => [key, decorateModrinthVersions(entry)]),
-  )
-}
-
-function decorateCurseforgeFiles(value: any): any {
-  if (Array.isArray(value)) return value.map(decorateCurseforgeFiles)
-  if (!value || typeof value !== 'object') return value
-  if (
-    Number.isSafeInteger(value.id) &&
-    Number.isSafeInteger(value.modId) &&
-    typeof value.fileName === 'string'
-  ) {
-    return { ...value, installRef: `curseforge:${value.modId}/${value.id}` }
-  }
-  return Object.fromEntries(
-    Object.entries(value).map(([key, entry]) => [key, decorateCurseforgeFiles(entry)]),
-  )
-}
-
 function summarizeInstallInstruction(
   instruction: ReturnType<
     typeof useAgentCapabilityContext
@@ -1067,159 +1037,6 @@ export function useAgentToolFactory() {
     }
   }
 
-  function loaderVersions(loader: AgentLoader, minecraft: string, refresh: boolean) {
-    if (loader === 'forge') return metadata.getForgeVersions(minecraft, refresh)
-    if (loader === 'neoforge') return metadata.getNeoForgedVersions(minecraft, refresh)
-    return loader === 'fabric'
-      ? metadata.getFabricVersions(refresh)
-      : metadata.getQuiltVersions(refresh)
-  }
-
-  function currentLoader(context: AgentRunContext): AgentLoader | undefined {
-    return getAgentInstanceLoader(currentInstance(context).runtime)
-  }
-
-  function curseforgeLoaderName(loader: AgentLoader) {
-    return loader === 'neoforge' ? 'NeoForge' : loader[0].toUpperCase() + loader.slice(1)
-  }
-
-  function curseforgeLoaderType(loader: string | undefined) {
-    if (!loader) return undefined
-    const values: Record<string, FileModLoaderType> = {
-      forge: FileModLoaderType.Forge,
-      fabric: FileModLoaderType.Fabric,
-      quilt: FileModLoaderType.Quilt,
-      neoforge: FileModLoaderType.NeoForge,
-    }
-    const result = values[loader.toLowerCase()]
-    if (result === undefined) throw new Error(`Unknown CurseForge loader: ${loader}`)
-    return result
-  }
-
-  function resolveArtifactDependencies(
-    url: string | undefined,
-    context: AgentRunContext,
-    selectedProjects: Set<string>,
-  ) {
-    const loader = currentLoader(context)
-    return resolveArtifactModrinthDependencies({
-      url,
-      loader,
-      minecraft: currentInstance(context).runtime.minecraft,
-      installedMods: capabilities.context.mods.value,
-      selectedProjects,
-      client: clientModrinthV2,
-    })
-  }
-
-  async function stageModWithDependencies(input: Record<string, any>, context: AgentRunContext) {
-    const marketRef = MarketRefInputSchema.parse(input.ref)
-    if (marketRef.source === 'file' || marketRef.source === 'url') {
-      return commandHost.dispatch('mod.install', input)
-    }
-    const instance = currentInstance(context)
-    const installedModrinth = new Set(
-      capabilities.context.mods.value.flatMap((mod) =>
-        mod.modrinth?.projectId ? [mod.modrinth.projectId] : [],
-      ),
-    )
-    const installedCurseforge = new Set(
-      capabilities.context.mods.value.flatMap((mod) =>
-        mod.curseforge?.projectId ? [mod.curseforge.projectId] : [],
-      ),
-    )
-    let files: InstanceFile[]
-    if (marketRef.source === 'modrinth') {
-      if (!marketRef.version)
-        throw new Error(
-          `Missing version for modrinth:${marketRef.project}. Use modrinth:${marketRef.project}@<versionId>.`,
-        )
-      const version = await clientModrinthV2.getProjectVersion(marketRef.version)
-      const dependencies =
-        input.dependencies === false
-          ? []
-          : ((await getSWRV(
-              getModrinthDependenciesModel(ref(version), currentLoader(context), swrvConfig),
-              swrvConfig,
-            )) ?? [])
-      const selectedProjects = new Set([
-        version.project_id,
-        ...dependencies.map((dependency) => dependency.project.id),
-      ])
-      const artifactDependencies =
-        input.dependencies === false
-          ? []
-          : await resolveArtifactDependencies(
-              (version.files.find((file) => file.primary) ?? version.files[0])?.url,
-              context,
-              selectedProjects,
-            )
-      const versions = [
-        ...getRequiredModrinthInstallVersions(version, dependencies, installedModrinth),
-        ...artifactDependencies,
-      ]
-      files = await modsService.resolveFromMarket({
-        market: MarketType.Modrinth,
-        version: versions,
-        instancePath: context.scope,
-      })
-    } else {
-      if (!marketRef.file)
-        throw new Error(
-          `Missing fileId for curseforge:${marketRef.project}. Use curseforge:${marketRef.project}/<fileId>.`,
-        )
-      const file = await clientCurseforgeV1.getModFile(marketRef.project, marketRef.file)
-      const dependencies =
-        input.dependencies === false
-          ? []
-          : ((await getSWRV(
-              getCurseforgeDependenciesModel(
-                ref(file),
-                ref(instance.runtime.minecraft),
-                ref(curseforgeLoaderType(currentLoader(context)) ?? FileModLoaderType.Any),
-                swrvConfig,
-              ),
-              swrvConfig,
-            )) ?? [])
-      const filesToResolve = getRequiredCurseforgeInstallFiles(
-        file,
-        dependencies,
-        installedCurseforge,
-      )
-      files = await modsService.resolveFromMarket({
-        market: MarketType.CurseForge,
-        file: filesToResolve,
-        instancePath: context.scope,
-      })
-      const artifactDependencies =
-        input.dependencies === false
-          ? []
-          : await resolveArtifactDependencies(file.downloadUrl, context, new Set())
-      if (artifactDependencies.length) {
-        files.push(
-          ...(await modsService.resolveFromMarket({
-            market: MarketType.Modrinth,
-            version: artifactDependencies,
-            instancePath: context.scope,
-          })),
-        )
-      }
-    }
-    const oldFiles = getReplacedModFiles(files, capabilities.context.mods.value)
-    const manifest = await instanceInstall.stageInstanceFiles({
-      path: context.scope,
-      oldFiles,
-      files,
-    })
-    return {
-      files: files.map((file) => file.path),
-      manifest: {
-        files: manifest.files.map((file) => file.path),
-        oldFiles: manifest.oldFiles.map((file) => file.path),
-      },
-    }
-  }
-
   function createCommandOperations(
     context: AgentRunContext,
     vfs: Awaited<ReturnType<typeof createVfsTools>>,
@@ -1253,61 +1070,14 @@ export function useAgentToolFactory() {
       searchDocuments: (input) => agentService.searchDocuments(input),
       readDocument: (id) => agentService.readDocument(id),
       getSystemInfo: (signal) => baseService.getSystemInfo(context.scope),
-      async queryModrinth(input, signal) {
-        if (input.kind === 'tags') {
-          if (input.tag === 'loaders') return clientModrinthV2.getLoaderTags(signal)
-          if (input.tag === 'game-versions') return clientModrinthV2.getGameVersionTags(signal)
-          return clientModrinthV2.getLicenseTags(signal)
-        }
-        if (input.kind === 'projects') {
-          return input.ids.length === 1
-            ? clientModrinthV2.getProject(input.ids[0], signal)
-            : clientModrinthV2.getProjects(input.ids, signal)
-        }
-        if (input.kind === 'versions') {
-          const result =
-            input.ids.length === 1
-              ? clientModrinthV2.getProjectVersion(input.ids[0], signal)
-              : clientModrinthV2.getProjectVersionsById(input.ids, signal)
-          return decorateModrinthVersions(await result)
-        }
-        if (input.kind === 'versions-by-hash') {
-          if (input.latest) {
-            const options = {
-              algorithm: input.algorithm,
-              loaders: input.loaders,
-              gameVersions: input.gameVersions,
-            }
-            const result =
-              input.hashes.length === 1
-                ? clientModrinthV2.getLatestProjectVersion(input.hashes[0], options, signal)
-                : clientModrinthV2.getLatestVersionsFromHashes(input.hashes, options, signal)
-            return decorateModrinthVersions(await result)
-          }
-          const result =
-            input.hashes.length === 1
-              ? clientModrinthV2.getProjectVersionByHash(
-                  input.hashes[0],
-                  { algorithm: input.algorithm, multiple: input.multiple },
-                  signal,
-                )
-              : clientModrinthV2.getProjectVersionsByHash(input.hashes, input.algorithm, signal)
-          return decorateModrinthVersions(await result)
-        }
+      async queryModrinth(input) {
         if (input.kind === 'authenticated-user') {
           await modrinthAuthenticatedAPI.interact()
           const authenticatedUser = modrinthAuthenticatedAPI.userData.value
           if (!authenticatedUser) throw new Error('Modrinth login is required')
           return authenticatedUser
         }
-        if (input.kind === 'team')
-          return clientModrinthV2.getProjectTeamMembers(input.project, signal)
-        if (input.related === 'projects') return clientModrinthV2.getUserProjects(input.id, signal)
-        if (input.related === 'followed')
-          return clientModrinthV2.getUserFollowedProjects(input.id, signal)
-        if (input.related === 'collections')
-          return clientModrinthV2.getCollections(input.id, signal)
-        return clientModrinthV2.getUser(input.id, signal)
+        throw new Error(`Unsupported Modrinth query: ${String((input as { kind?: unknown }).kind)}`)
       },
       async mutateModrinth(input, signal) {
         const deleting =
@@ -1343,62 +1113,6 @@ export function useAgentToolFactory() {
         else if (input.kind === 'collection-delete')
           await modrinthAuthenticatedAPI.deleteCollection(input.collection)
         return { ok: true, action: input.kind }
-      },
-      async getModrinthCategories(input, signal) {
-        const categories = await clientModrinthV2.getCategoryTags(signal)
-        return {
-          source: 'modrinth',
-          type: input.type,
-          categories: categories
-            .filter((category) => !input.type || category.project_type === input.type)
-            .map((category) => ({
-              id: category.name,
-              name: category.name,
-              type: category.project_type,
-              group: category.header,
-            })),
-        }
-      },
-      async getCurseforgeCategories(input, signal) {
-        const categories = await clientCurseforgeV1.getCategories(signal)
-        return {
-          source: 'curseforge',
-          classId: input.classId,
-          categories: categories
-            .filter(
-              (category) =>
-                input.classId === undefined || category.parentCategoryId === input.classId,
-            )
-            .sort((left, right) => (left.displayIndex ?? 0) - (right.displayIndex ?? 0))
-            .map((category) => ({
-              id: category.id,
-              name: category.name,
-              slug: category.slug,
-              isClass: category.isClass,
-              classId: category.classId,
-              parentCategoryId: category.parentCategoryId,
-            })),
-        }
-      },
-      async queryCurseforge(input, signal) {
-        if (input.kind === 'projects') {
-          return input.ids.length === 1
-            ? clientCurseforgeV1.getMod(input.ids[0], signal)
-            : clientCurseforgeV1.getMods(input.ids, signal)
-        }
-        if (input.kind === 'file')
-          return decorateCurseforgeFiles(
-            await clientCurseforgeV1.getModFile(input.project, input.file, signal),
-          )
-        if (input.kind === 'files')
-          return decorateCurseforgeFiles(await clientCurseforgeV1.getFiles(input.ids, signal))
-        if (input.kind === 'description')
-          return clientCurseforgeV1.getModDescription(input.project, signal)
-        if (input.kind === 'changelog')
-          return clientCurseforgeV1.getModFileChangelog(input.project, input.file, signal)
-        return input.fuzzy
-          ? clientCurseforgeV1.getFingerprintsFuzzyMatchesByGameId(432, input.fingerprints, signal)
-          : clientCurseforgeV1.getFingerprintsMatchesByGameId(432, input.fingerprints, signal)
       },
       async listLocalVersions(input) {
         if (input.refresh) await versionService.refreshVersions(true)
@@ -1443,158 +1157,11 @@ export function useAgentToolFactory() {
           },
         }
       },
-      async refreshLocalVersions(input) {
-        if (!input.id) {
-          await versionService.refreshVersions(true)
-        } else if (input.server) {
-          await versionService.refreshServerVersion(input.id)
-        } else {
-          await versionService.refreshVersion(input.id)
-        }
-        const versions = await versionService.getLocalVersions()
-        const entries = input.server ? versions.servers : versions.local
-        return {
-          ok: true,
-          kind: input.server ? 'server' : 'client',
-          refreshed: input.id ?? 'all',
-          count: entries.length,
-        }
-      },
-      async deleteLocalVersion(input, signal) {
-        const versions = await versionService.getLocalVersions()
-        if (!versions.local.some((version) => version.id === input.id))
-          throw new Error(`Local client version not found: ${input.id}`)
-        await confirmAgentActionForRun(
-          context,
-          {
-            title: 'Delete local version',
-            message: `Delete local Minecraft version ${input.id}?`,
-            details: [input.id],
-            confirmLabel: 'Delete',
-            destructive: true,
-          },
-          signal,
-        )
-        await versionService.deleteVersion(input.id)
-        return { ok: true, deleted: input.id }
-      },
-      async openLocalVersion(input) {
-        const opened = input.id
-          ? await versionService.showVersionDirectory(input.id)
-          : await versionService.showVersionsDirectory()
-        return { ok: opened, version: input.id ?? null }
-      },
       async getServerStatus() {
         return capabilities.context.getServerStatus()
       },
-      async installServer() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Install server',
-          message: 'Install the dedicated server build?',
-          details: [instance.name],
-          confirmLabel: 'Install',
-        })
-        return capabilities.context.installServer()
-      },
-      async deployServerMods(input) {
-        const paths = input.compatible
-          ? undefined
-          : input.paths.map((path) => {
-              const name = path.replace(/^\.?\/+/, '').replace(/^mods\//, '')
-              const mod = capabilities.context.mods.value.find(
-                (value) => value.path === path || value.fileName === name || value.modId === name,
-              )
-              return mod?.path ?? path
-            })
-        await confirmAgentActionForRun(context, {
-          title: 'Deploy server mods',
-          message: 'Deploy mods into the local server folder?',
-          details: paths ?? ['All server-compatible enabled mods'],
-          confirmLabel: 'Deploy',
-        })
-        return capabilities.context.deployServerMods(paths)
-      },
-      async startServer(input) {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Start server',
-          message: 'Launch the local dedicated server?',
-          details: [instance.name],
-          confirmLabel: 'Start',
-        })
-        return capabilities.context.launchServer({ nogui: input.nogui })
-      },
-      async stopServer(input) {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Stop server',
-          message: 'Stop the running local server?',
-          details: [instance.name],
-          confirmLabel: 'Stop',
-          destructive: true,
-        })
-        await capabilities.context.killGame('server', input.force)
-        return { ok: true }
-      },
       async getRemoteServerStatus() {
         return capabilities.context.getRemoteServerStatus()
-      },
-      async testRemoteServerConnection() {
-        return capabilities.context.testRemoteServerConnection()
-      },
-      async installRemoteServerService() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Install remote service',
-          message: 'Install the systemd service on the remote host?',
-          details: [instance.name],
-          confirmLabel: 'Continue',
-        })
-        return capabilities.context.installRemoteServerService()
-      },
-      async uninstallRemoteServerService() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Uninstall remote service',
-          message: 'Remove the systemd service from the remote host?',
-          details: [instance.name],
-          confirmLabel: 'Stop',
-          destructive: true,
-        })
-        return capabilities.context.uninstallRemoteServerService()
-      },
-      async startRemoteServer() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Start remote server',
-          message: 'Start the remote server?',
-          details: [instance.name],
-          confirmLabel: 'Continue',
-        })
-        return capabilities.context.startRemoteServer()
-      },
-      async stopRemoteServer() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Stop remote server',
-          message: 'Stop the running remote server?',
-          details: [instance.name],
-          confirmLabel: 'Stop',
-          destructive: true,
-        })
-        return capabilities.context.stopRemoteServer()
-      },
-      async restartRemoteServer() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Restart remote server',
-          message: 'Restart the remote server?',
-          details: [instance.name],
-          confirmLabel: 'Stop',
-          destructive: true,
-        })
-        return capabilities.context.restartRemoteServer()
       },
       async selectAccount(input) {
         const account = capabilities.context.accounts.value.find(
@@ -1683,18 +1250,6 @@ export function useAgentToolFactory() {
         })
         return capabilities.context.stageModUpdates()
       },
-      async linkWorldAsServer(input) {
-        const instance = currentInstance(context)
-        const save = capabilities.context.saves.value.find(
-          (value) => value.name === input.world || value.path === input.world,
-        )
-        if (!save) throw new Error(`World not found: ${input.world}`)
-        await savesService.linkSaveAsServerWorld({
-          instancePath: instance.path,
-          saveName: save.name,
-        })
-        return { ok: true, linked: save.name }
-      },
       async diagnoseInstance() {
         return summarizeInstallInstruction(capabilities.context.installInstruction.value)
       },
@@ -1775,96 +1330,6 @@ export function useAgentToolFactory() {
           readServerLog: (file) => logService.getServerLogContent(context.scope, file),
         })
       },
-      async wait(input, signal) {
-        const startedAt = Date.now()
-        const timeoutMs =
-          input.timeoutSeconds === undefined ? undefined : input.timeoutSeconds * 1_000
-        if (signal?.aborted) throw new Error('Wait aborted')
-        if (input.gameProcess === undefined) {
-          if (timeoutMs === undefined)
-            throw new Error('A timeout is required when no game process is provided')
-          await new Promise<void>((resolve, reject) => {
-            const cleanup = () => signal?.removeEventListener('abort', abort)
-            const timer = setTimeout(() => {
-              cleanup()
-              resolve()
-            }, timeoutMs)
-            const abort = () => {
-              clearTimeout(timer)
-              cleanup()
-              reject(new Error('Wait aborted'))
-            }
-            signal?.addEventListener('abort', abort, { once: true })
-          })
-          return { ok: true, waitedSeconds: input.timeoutSeconds }
-        }
-
-        const pid = input.gameProcess
-        let timer: ReturnType<typeof setTimeout> | undefined
-        let onAbort: (() => void) | undefined
-        let onExit:
-          | ((event: { pid: number; code?: number; signal?: string; launchId: string }) => void)
-          | undefined
-        const exit = new Promise<Record<string, unknown>>((resolve) => {
-          onExit = (event) => {
-            if (event.pid !== pid) return
-            resolve({
-              ok: true,
-              gameProcess: pid,
-              launchId: event.launchId,
-              exited: true,
-              code: event.code,
-              signal: event.signal,
-              elapsedMs: Date.now() - startedAt,
-            })
-          }
-          launchService.on('minecraft-exit', onExit)
-        })
-        try {
-          const process = await launchService.getGameProcess(pid)
-          if (process?.options.gameDirectory !== context.scope) {
-            return {
-              ok: true,
-              gameProcess: pid,
-              exited: true,
-              found: false,
-              elapsedMs: Date.now() - startedAt,
-            }
-          }
-          const waits: Promise<Record<string, unknown>>[] = [exit]
-          if (timeoutMs !== undefined) {
-            waits.push(
-              new Promise((resolve) => {
-                timer = setTimeout(
-                  () =>
-                    resolve({
-                      ok: true,
-                      gameProcess: pid,
-                      launchId: process.launchId,
-                      exited: false,
-                      timedOut: true,
-                      elapsedMs: Date.now() - startedAt,
-                    }),
-                  timeoutMs,
-                )
-              }),
-            )
-          }
-          if (signal) {
-            waits.push(
-              new Promise((_, reject) => {
-                onAbort = () => reject(new Error('Wait aborted'))
-                signal.addEventListener('abort', onAbort, { once: true })
-              }),
-            )
-          }
-          return await Promise.race(waits)
-        } finally {
-          if (timer) clearTimeout(timer)
-          if (onExit) launchService.removeListener('minecraft-exit', onExit)
-          if (onAbort) signal?.removeEventListener('abort', onAbort)
-        }
-      },
       async navigateUi(input, signal) {
         return uiHandler({ action: 'navigate', path: input.path }, signal)
       },
@@ -1875,21 +1340,7 @@ export function useAgentToolFactory() {
     const runtimeChange = { pending: false }
     const vfs = await createVfsTools(context, runtimeChange)
     const ops = createCommandOperations(context, vfs, runtimeChange)
-    const presentStagedInstall = createAgentStagedInstallPresenter()
-    const stageCommand = async (commandId: string, ref: string) => {
-      const payload = { ref, instance: context.scope }
-      const result =
-        commandId === 'mod.install'
-          ? await stageModWithDependencies(payload, context)
-          : await commandHost.dispatch(commandId, payload)
-      return presentStagedInstall(commandId, result, context.scope)
-    }
-    const localTools = createLauncherDynamicTools(ops, {
-      installMod: ({ ref }) => stageCommand('mod.install', ref),
-      installResourcePack: ({ ref }) => stageCommand('resourcepack.install', ref),
-      installShaderPack: ({ ref }) => stageCommand('shaderpack.install', ref),
-      installSave: ({ ref }) => stageCommand('save.install', ref),
-    })
+    const localTools = createLauncherDynamicTools(ops)
     const catalog = createUnifiedDynamicToolCatalog(
       localTools,
       {

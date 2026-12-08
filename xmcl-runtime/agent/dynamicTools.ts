@@ -28,6 +28,12 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'worlds_import',
   'worlds_export',
   'worlds_clone',
+  'version_delete',
+  'world_link_server',
+  'server_mods_deploy',
+  'server_start',
+  'server_stop',
+  'remote_service',
 ])
 
 const HIGH_RISK_TOOLS = new Set<string>([
@@ -35,7 +41,19 @@ const HIGH_RISK_TOOLS = new Set<string>([
   'vfs_delete',
   'install_discard',
   'process_stop',
+  'version_delete',
+  'server_stop',
 ])
+
+const HIGH_RISK_REMOTE_SERVICE_ACTIONS = new Set<string>(['uninstall', 'stop', 'restart'])
+
+function resolveDynamicToolRisk(name: string, args: Record<string, unknown>): 'high' | 'medium' {
+  if (name === 'remote_service') {
+    const action = typeof args.action === 'string' ? args.action : ''
+    return HIGH_RISK_REMOTE_SERVICE_ACTIONS.has(action) ? 'high' : 'medium'
+  }
+  return HIGH_RISK_TOOLS.has(name) ? 'high' : 'medium'
+}
 
 function nonEmptyString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined
@@ -55,7 +73,7 @@ export function describeDynamicToolConfirmation(
   args: Record<string, unknown>,
   description: string,
 ): AgentUiConfirmPayload {
-  const risk = HIGH_RISK_TOOLS.has(name) ? 'high' : 'medium'
+  const risk = resolveDynamicToolRisk(name, args)
   const details: string[] = []
 
   switch (name) {
@@ -251,6 +269,92 @@ export function describeDynamicToolConfirmation(
         description,
         details,
         confirmLabel: 'Clone',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'version_delete': {
+      pushDetail(details, 'Version', args.id)
+      return {
+        title: 'Delete local version',
+        description,
+        details,
+        confirmLabel: 'Delete',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'world_link_server': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'World', args.saveName ?? args.world)
+      return {
+        title: 'Link world to local server',
+        description,
+        details,
+        confirmLabel: 'Link',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'server_mods_deploy': {
+      pushDetail(details, 'Instance', args.instanceId)
+      const files = Array.isArray(args.files) ? args.files : Array.isArray(args.paths) ? args.paths : undefined
+      if (files && files.length > 0) {
+        details.push(`Mods: ${files.length} selected`)
+      } else {
+        details.push('Mods: all enabled server-compatible mods')
+      }
+      return {
+        title: 'Deploy mods to local server',
+        description,
+        details,
+        confirmLabel: 'Deploy',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'server_start': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Version', args.version)
+      if (args.nogui !== undefined) pushDetail(details, 'No GUI', args.nogui)
+      return {
+        title: 'Start local server',
+        description,
+        details,
+        confirmLabel: 'Start',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'server_stop': {
+      pushDetail(details, 'Instance', args.instanceId)
+      if (args.force === true) details.push('Force kill: yes')
+      return {
+        title: 'Stop local server',
+        description,
+        details,
+        confirmLabel: 'Stop',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'remote_service': {
+      const action = nonEmptyString(args.action) ?? 'manage'
+      const labels: Record<string, { title: string; confirmLabel: string }> = {
+        install: { title: 'Install remote server service', confirmLabel: 'Install' },
+        uninstall: { title: 'Uninstall remote server service', confirmLabel: 'Uninstall' },
+        start: { title: 'Start remote server service', confirmLabel: 'Start' },
+        stop: { title: 'Stop remote server service', confirmLabel: 'Stop' },
+        restart: { title: 'Restart remote server service', confirmLabel: 'Restart' },
+      }
+      const label = labels[action] ?? { title: `Remote server service: ${action}`, confirmLabel: 'Confirm' }
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Action', action)
+      return {
+        title: label.title,
+        description,
+        details,
+        confirmLabel: label.confirmLabel,
         risk,
         actionId: name,
       }
