@@ -112,6 +112,15 @@
           <SettingNetwork />
         </section>
         <section
+          id="agent-control"
+          class="mb-8 scroll-target"
+          role="region"
+          :aria-label="t('setting.agentControl')"
+        >
+          <SettingHeader :title="t('setting.agentControl')" :subtitle="t('setting.agentControlDescription')" icon="hub" />
+          <SettingAgentControl />
+        </section>
+        <section
           id="backup"
           class="mb-8 scroll-target"
           role="region"
@@ -161,7 +170,7 @@ import BackupCreateDialog from './BackupCreateDialog.vue'
 import BackupRestoreDialog from './BackupRestoreDialog.vue'
 import { usePresence } from '@/composables/presence'
 import { useTutorial } from '@/composables/tutorial'
-import { kUpdateSettings, useUpdateSettings } from '@/composables/setting'
+import { kGlobalLaunchOptionsDraft, kUpdateSettings, useGlobalSettings, useUpdateSettings } from '@/composables/setting'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { injection } from '@/util/inject'
 import { kTheme } from '@/composables/theme'
@@ -171,12 +180,27 @@ import SettingAdvanced from './SettingAdvanced.vue'
 import SettingHeader from '@/components/SettingHeader.vue'
 import SettingJava from './SettingJava.vue'
 import SettingJavaInstaller from './SettingJavaInstaller.vue'
+import SettingAgentControl from './SettingAgentControl.vue'
 
 const { t } = useI18n()
 const route = useRoute()
 usePresence(computed(() => t('presence.setting')))
 
 provide(kUpdateSettings, useUpdateSettings())
+
+const { globalVmOptions, globalPrependCommand } = useGlobalSettings()
+const sharedVmOptions = ref(globalVmOptions.value.join(' '))
+const sharedPrependCommand = ref(globalPrependCommand.value)
+watch(globalVmOptions, (value) => {
+  sharedVmOptions.value = value.join(' ')
+})
+watch(globalPrependCommand, (value) => {
+  sharedPrependCommand.value = value
+})
+provide(kGlobalLaunchOptionsDraft, {
+  vmOptions: sharedVmOptions,
+  prependCommand: sharedPrependCommand,
+})
 
 const { suppressed } = injection(kTheme)
 const tokens = injection(kSurfaceTokens)
@@ -195,6 +219,7 @@ const sections = [
   { id: 'global', title: 'setting.globalSetting', icon: 'videogame_asset' },
   { id: 'java', title: 'setting.java', icon: 'coffee' },
   { id: 'network', title: 'setting.network', icon: 'wifi' },
+  { id: 'agent-control', title: 'setting.agentControl', icon: 'hub' },
   { id: 'backup', title: 'backup.title', icon: 'archive' },
   { id: 'about', title: 'setting.about', icon: 'info' },
 ]

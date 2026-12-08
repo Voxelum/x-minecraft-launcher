@@ -48,6 +48,13 @@ describe('isModpackUrl', () => {
     expect(isModpackUrl('https://cdn.example.com/downloads/pack.zip?token=123')).toBe(true)
   })
 
+  it('recognizes XMCL shared profile short URLs', () => {
+    expect(isModpackUrl('https://api.xmcl.app/p/aB3x9K2m')).toBe(true)
+    expect(isModpackUrl('https://api.xmcl.app/p/aB3x9K2m/')).toBe(true)
+    expect(isModpackUrl('http://localhost:8787/p/Test_1234')).toBe(true)
+    expect(isModpackUrl('https://api.xmcl.app/p/short')).toBe(false)
+  })
+
   it('rejects non-modpack URLs and plain text', () => {
     expect(isModpackUrl('')).toBe(false)
     expect(isModpackUrl('hello world')).toBe(false)

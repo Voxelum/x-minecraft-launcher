@@ -2067,6 +2067,16 @@ setting:
   aiAgentApiKey: AI 助理 API 金鑰
   aiAgentApiKeyDescription: 配置 OpenAI 兼容供應商，例如 OpenAI 或 Claude 閘道。API 金鑰會儲存喺此裝置本機。
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 供應商 API 金鑰
+  agentControl: 代理控制
+  agentControlDescription: 本機回環 MCP 服務。唔會登入，亦唔會讀取帳號權杖。本機客戶端可以用啟動器入面嘅實例，同埋編輯實例目錄入面嘅檔案。
+  agentControlEnabled: 啟用代理控制
+  agentControlEnabledDescription: 啟動器運行時喺 127.0.0.1 上監聽。關閉之後伺服器會停止。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 會覆蓋呢個開關。
+  agentControlPort: 連接埠
+  agentControlPortDescription: 0 表示由作業系統分配空閒連接埠。實際地址顯示喺下面。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用連接埠 {port}。
+  agentControlEndpoint: 端點
+  agentControlEndpointOff: 未在監聽
   aiAgentEndpoint: AI 助理終端點
   aiAgentEndpointDescription: 對話補全（Chat completions）的終端點 URL。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
@@ -2139,6 +2149,15 @@ setting:
   devModeLabel: 開發
   developerMode: 開發者模式
   developerModeDescription: 開發者模式旨喺協助你測試自己寫嘅模組
+  apiEnvironment: API 環境
+  apiEnvironmentDescription: 揀選啟動器連接嘅 XMCL 後端服務環境。Staging 使用獨立嘅測試伺服器同帳號登入槽位，切換後需要重新啟動先會生效。
+  apiEnvironmentOverriddenDescription: 目前由環境變數 XMCL_API_ENV 強制指定。
+  apiEnvironmentProduction: 正式環境 (xmcl.app)
+  apiEnvironmentStaging: '測試環境 (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 目前正連接 XMCL Staging 測試環境 (api/ai/signaling-staging.xmcl.app)，撳一下開啟設定。
+  apiEnvironmentRestartHint: 重新啟動 XMCL 以套用新嘅 API 環境。
+  apiEnvironmentRestartNow: 立即重新啟動
   disableTelemetry: 停用遙測
   disableTelemetryDescription: XMCL 會收集遊戲啟動以及使用者登入事件
   enableDedicatedGPUOptimization: 分配專用 GPU
@@ -2169,6 +2188,7 @@ setting:
     preferredVendorDescription: 自動安裝 Java 嗰陣會優先揀呢個供應商。
     showAllVersions: 所有版本
   javaProfiles: Java 設定檔
+  javaPerVersionOverride: 為每個 Java 版本單獨設定參數
   language: 語言
   languageDescription: 目前顯示嘅語言
   latestVersion: 最新版本
@@ -2477,6 +2497,7 @@ shared:
   healthy: 正常
   unused: 未使用
   failed: 失敗
+  loading: '載入中...'
 sidebar:
   pin: 釘選
   unpin: 取消釘選
@@ -3012,3 +3033,97 @@ localCollection:
   alreadyInCollection: 已添加
   noMatchingMods: 沒有找到匹配的模組
   addSelectedMods: 添加 {count} 個模組
+instanceRepair:
+  disabledDependency: '可能需要的相依項目已安裝但被停用：{file}。請在模組頁面檢查其版本後再啟用。'
+  heapOomAdvice: '此報告指出發生了 Java 堆積記憶體不足（OOM）。若反覆出現，請先檢查記憶體設定再增加堆積記憶體。'
+  title: '自動整合包修復'
+  statusScanning: '正在掃描...'
+  statusRepairing: '正在修復...'
+  statusIssues: '{count} 個問題'
+  statusHealthy: '正常'
+  checking: '正在檢查檔案與設定...'
+  repairingStep: '正在修復並還原檔案...'
+  checkCore: 'Minecraft 核心與模組載入器'
+  checkLibraries: '函式庫與遊戲資源'
+  checkJava: 'Java 執行環境'
+  checkFiles: '整合包檔案與清單'
+  checkMods: '模組、相依性與衝突'
+  checkCrash: '最新崩潰報告分析'
+  coreHealthy: '版本設定已驗證（{version}）'
+  coreIssuesFound: '{count} 個核心或模組載入器元件需要修復'
+  issueUnresolvedVersion: '未解析的版本：{version}'
+  issueCorruptedVersionJar: '損壞的版本 JAR：{version}'
+  librariesHealthy: '所有函式庫與遊戲資源皆已驗證'
+  librariesIssuesFound: '發現 {libs} 個函式庫與 {assets} 個資源問題'
+  issueLibrariesCount: '{count} 個遺失或損壞的函式庫'
+  issueAssetsCount: '{count} 個遺失或損壞的遊戲資源'
+  javaHealthy: '相容的 Java 已啟用（{version}）'
+  javaIssuesFound: '需要 Java {major} 或設定有誤'
+  issueJavaRequired: '需要 Java {major} 執行環境'
+  issueMemoryConfig: '無效或過低的記憶體分配'
+  filesHealthy: '所有整合包清單檔案皆完整'
+  filesIssuesFound: '{count} 個未完成或損壞的整合包檔案'
+  modsHealthy: '已驗證 {count} 個已啟用模組，無衝突'
+  modsIssuesFound: '{deps} 個遺失相依項目，{conflicts} 個模組衝突'
+  missingDepLabel: '遺失相依項目'
+  duplicateModLabel: '重複模組'
+  incompatibleModLabel: '不相容的載入器'
+  versionConflictLabel: '版本衝突'
+  crashHealthy: '未偵測到近期崩潰問題'
+  crashIssuesFound: '在最新報告中識別出 {count} 個崩潰原因'
+  deepReinstallTitle: '深度重裝核心與模組載入器'
+  deepReinstallDesc: '強制重新安裝版本設定、模組載入器，並驗證所有核心遊戲檔案'
+  rescan: '重新掃描'
+  fixSingle: '修復'
+  copyReport: '複製報告'
+  activityLog: '修復日誌'
+  logScanStarted: '已開始全面整合包診斷'
+  logScanFinished: '診斷完成（發現 {count} 個問題）'
+  logStepDone: '已修復 {step}（{count} 項）'
+  logStepFailed: '修復 {step} 時失敗'
+  logMemoryBoosted: '已將執行個體記憶體上限提升至 {memory} MB'
+  repairNow: '修復所選（{count}）'
+  forceRepair: '強制修復整合包'
+  bannerSuccess: '自動修復完成（已還原 {count} 項）。您的整合包已準備好啟動！'
+  bannerPartial: '修復已完成，但仍有 {remaining} 個問題需要處理。'
+  repairSuccessNotify: '整合包「{name}」已成功修復並通過驗證。'
+  repairPartialNotify: '修復完成，仍有 {remaining} 個剩餘問題。'
+
+shareProfile:
+  actionTooltip: '分享模組包連結'
+  title: '分享模組包設定'
+  loginRequiredTitle: '登入以分享模組包'
+  loginRequiredDescription: '請先登入 XMCL 帳戶，以建立及更新可分享給朋友的模組包連結。'
+  scanningMods: '正在掃描目前實例的模組...'
+  whatWillBeUploadedTitle: '上載內容說明'
+  uploadDestinationNotice: '系統會將一份輕量純文字 JSON 設定上載至 XMCL 雲端（{host}）。'
+  uploadIncludes: '包含：實例名稱、Minecraft {mc} / 模組載入器版本，以及 {count} 個可從 Modrinth / CurseForge 下載的模組參照。'
+  uploadExcludes: '不包含：存檔、設定檔（config）、資源包及僅存於本機的模組檔案。'
+  publicReadNotice: '任何擁有此連結的人均可直接匯入並同步更新（無須登入）。'
+  includedModsCount: '{count} 個可下載模組'
+  skippedModsNotice: '有 {count} 個僅本機模組無法從 Modrinth / CurseForge 下載，將會略過'
+  linkReadyTitle: '分享連結已準備好'
+  revisionLabel: '版本 #{revision}'
+  copyLink: '複製連結'
+  copied: '已複製'
+  friendPasteHint: '將連結傳給朋友，對方複製後切換回 XMCL（或在 XMCL 內貼上）即可自動彈出匯入視窗並保持同步。'
+  createLink: '建立分享連結'
+  updateLink: '更新分享連結'
+  stopSharing: '停止分享'
+  confirmStopSharing: '確認停止分享'
+  previewFailed: '讀取實例模組資訊失敗。'
+  publishFailed: '發佈分享連結失敗。'
+  deleteFailed: '刪除分享連結失敗。'
+  upstreamUpdateAvailable: '共享模組包有新版本（版本 #{revision}）'
+  upstreamUpdateHint: '點擊檢視模組變更並同步目前實例。'
+  upstreamUpToDate: '已與共享模組包保持同步（版本 #{revision}）'
+  upstreamUpToDateHint: '點擊檢查更新或從分享連結重新同步。'
+  manageMyShares: '管理我的分享'
+  togetherTabTitle: '我的分享'
+  togetherTabDescription: '檢視並管理你分享給朋友的模組包連結。'
+  noSharedLinksTitle: '尚未分享過模組包'
+  noSharedLinksHint: '點擊任何實例主頁右上角的分享按鈕，即可建立分享連結。'
+  updatedAtLabel: '更新於 {time}'
+  linkedInstanceLabel: '關聯實例：{name}'
+  overwriteWithCurrent: '用「{name}」覆寫更新'
+  listFailed: '載入我的分享清單失敗。'

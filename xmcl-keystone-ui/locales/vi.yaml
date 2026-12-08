@@ -2084,6 +2084,15 @@ setting:
   devModeLabel: DEV
   developerMode: Chế độ nhà phát triển
   developerModeDescription: Chế độ nhà phát triển dùng để thử nghiệm các bản mod của riêng bạn
+  apiEnvironment: Môi trường API
+  apiEnvironmentDescription: Chọn môi trường máy chủ XMCL để kết nối. Staging sử dụng máy chủ thử nghiệm tách biệt và phiên đăng nhập riêng; cần khởi động lại để áp dụng.
+  apiEnvironmentOverriddenDescription: Được điều khiển bởi biến môi trường XMCL_API_ENV cho phiên này.
+  apiEnvironmentProduction: Sản phẩm (xmcl.app)
+  apiEnvironmentStaging: 'Thử nghiệm (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Đang kết nối với API XMCL Staging (api/ai/signaling-staging.xmcl.app). Nhấp để mở Cài đặt.
+  apiEnvironmentRestartHint: Khởi động lại XMCL để áp dụng môi trường API mới.
+  apiEnvironmentRestartNow: Khởi động lại ngay
   disableTelemetry: Vô hiệu hóa đo lường từ xa (Telemetry)
   disableTelemetryDescription: XMCL sẽ thu thập dữ liệu về các sự kiện khởi chạy trò chơi và đăng nhập của người dùng.
   enableDedicatedGPUOptimization: Chỉ định GPU rời
@@ -2302,6 +2311,16 @@ setting:
   aiAgentApiKeyStored: Đã lưu khóa - nhập để thay thế
   aiAgentBuiltin: Tích hợp sẵn
   aiAgentCustom: Tùy chỉnh
+  agentControl: Điều khiển tác nhân
+  agentControlDescription: Máy chủ MCP loopback trên máy này. Nó không đăng nhập và không đọc token tài khoản. Máy khách cục bộ có thể dùng các phiên bản của trình khởi chạy và sửa tệp bên trong chúng.
+  agentControlEnabled: Bật điều khiển tác nhân
+  agentControlEnabledDescription: Lắng nghe trên 127.0.0.1 khi trình khởi chạy đang chạy. Tắt sẽ dừng máy chủ.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED ghi đè công tắc này.
+  agentControlPort: Cổng
+  agentControlPortDescription: 0 yêu cầu hệ điều hành một cổng trống. URL đã gắn hiện bên dưới.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT đang dùng cổng {port}.
+  agentControlEndpoint: Điểm cuối
+  agentControlEndpointOff: Không lắng nghe
   appImageUpdateMode: Quyền quản lý cập nhật AppImage
   appImageExternalMode: Trình quản lý bên ngoài / thay thế thủ công (mặc định)
   appImageSelfMode: XMCL tự quản lý (tôi sở hữu AppImage này)
@@ -2410,6 +2429,7 @@ shared:
   unused: chưa dùng
   failed: Thất bại
   view: Xem
+  loading: 'Đang tải...'
 sidebar:
   pin: Ghim
   unpin: Bỏ ghim
@@ -2938,3 +2958,97 @@ localCollection:
   alreadyInCollection: Đã thêm
   noMatchingMods: Không có mod nào khớp với tìm kiếm của bạn
   addSelectedMods: Thêm {count} mod
+instanceRepair:
+  disabledDependency: 'Một gói phụ thuộc có thể đã được cài nhưng đang bị tắt: {file}. Hãy kiểm tra phiên bản trước khi bật trong mục Mod.'
+  heapOomAdvice: 'Báo cáo này cho thấy lỗi thiếu bộ nhớ heap Java (OOM). Nếu tái diễn, hãy kiểm tra cài đặt bộ nhớ trước khi tăng heap.'
+  title: 'Tự động sửa chữa bản dựng'
+  statusScanning: 'Đang quét...'
+  statusRepairing: 'Đang sửa chữa...'
+  statusIssues: '{count} vấn đề'
+  statusHealthy: 'Ổn định'
+  checking: 'Đang kiểm tra tệp và cấu hình...'
+  repairingStep: 'Đang sửa chữa và khôi phục tệp...'
+  checkCore: 'Lõi Minecraft & Trình tải mod'
+  checkLibraries: 'Thư viện & Tài nguyên trò chơi'
+  checkJava: 'Môi trường chạy Java'
+  checkFiles: 'Tệp modpack & Bảng kê khai'
+  checkMods: 'Mod, Phụ thuộc & Xung đột'
+  checkCrash: 'Phân tích báo cáo sự cố mới nhất'
+  coreHealthy: 'Đã xác minh hồ sơ phiên bản ({version})'
+  coreIssuesFound: '{count} thành phần lõi hoặc trình tải mod cần sửa chữa'
+  issueUnresolvedVersion: 'Phiên bản chưa được giải quyết: {version}'
+  issueCorruptedVersionJar: 'Tệp JAR phiên bản bị hỏng: {version}'
+  librariesHealthy: 'Đã xác minh tất cả thư viện và tài nguyên'
+  librariesIssuesFound: 'Tìm thấy {libs} lỗi thư viện và {assets} lỗi tài nguyên'
+  issueLibrariesCount: '{count} thư viện bị thiếu hoặc hỏng'
+  issueAssetsCount: '{count} tài nguyên bị thiếu hoặc hỏng'
+  javaHealthy: 'Java tương thích đang hoạt động ({version})'
+  javaIssuesFound: 'Cần Java {major} hoặc cấu hình sai'
+  issueJavaRequired: 'Yêu cầu môi trường chạy Java {major}'
+  issueMemoryConfig: 'Cấp phát RAM không hợp lệ hoặc quá thấp'
+  filesHealthy: 'Tất cả tệp bảng kê modpack đều nguyên vẹn'
+  filesIssuesFound: '{count} tệp modpack chưa hoàn chỉnh hoặc bị hỏng'
+  modsHealthy: 'Đã xác minh {count} mod đang bật không có xung đột'
+  modsIssuesFound: '{deps} phụ thuộc bị thiếu, {conflicts} xung đột mod'
+  missingDepLabel: 'Thiếu phụ thuộc'
+  duplicateModLabel: 'Mod trùng lặp'
+  incompatibleModLabel: 'Trình tải không tương thích'
+  versionConflictLabel: 'Xung đột phiên bản'
+  crashHealthy: 'Không phát hiện sự cố sập gần đây'
+  crashIssuesFound: 'Đã xác định {count} nguyên nhân sập trong báo cáo mới nhất'
+  deepReinstallTitle: 'Cài đặt lại sâu Lõi & Trình tải mod'
+  deepReinstallDesc: 'Buộc cài lại hồ sơ phiên bản, trình tải mod và xác minh tất cả tệp trò chơi cốt lõi'
+  rescan: 'Quét lại'
+  fixSingle: 'Sửa'
+  copyReport: 'Sao chép báo cáo'
+  activityLog: 'Nhật ký sửa chữa'
+  logScanStarted: 'Đã bắt đầu chẩn đoán toàn diện bản dựng'
+  logScanFinished: 'Chẩn đoán hoàn tất (tìm thấy {count} vấn đề)'
+  logStepDone: 'Đã sửa {step} ({count} mục)'
+  logStepFailed: 'Lỗi khi sửa {step}'
+  logMemoryBoosted: 'Đã tăng giới hạn RAM của phiên bản lên {memory} MB'
+  repairNow: 'Sửa mục đã chọn ({count})'
+  forceRepair: 'Buộc sửa chữa bản dựng'
+  bannerSuccess: 'Tự động sửa chữa hoàn tất (đã khôi phục {count} mục). Bản dựng đã sẵn sàng khởi chạy!'
+  bannerPartial: 'Sửa chữa hoàn tất, nhưng vẫn còn {remaining} vấn đề cần xử lý.'
+  repairSuccessNotify: 'Bản dựng "{name}" đã được sửa chữa và xác minh thành công.'
+  repairPartialNotify: 'Sửa chữa hoàn tất với {remaining} vấn đề còn lại.'
+
+shareProfile:
+  actionTooltip: 'Chia sẻ liên kết gói mod'
+  title: 'Chia sẻ hồ sơ gói mod'
+  loginRequiredTitle: 'Đăng nhập để chia sẻ gói mod của bạn'
+  loginRequiredDescription: 'Đăng nhập bằng tài khoản XMCL để tạo và cập nhật liên kết gói mod có thể chia sẻ cho bạn bè.'
+  scanningMods: 'Đang quét mod trong hồ sơ này...'
+  whatWillBeUploadedTitle: 'Nội dung sẽ được tải lên'
+  uploadDestinationNotice: 'Một hồ sơ JSON văn bản thuần gọn nhẹ sẽ được lưu trên đám mây XMCL ({host}).'
+  uploadIncludes: 'Bao gồm: tên hồ sơ, phiên bản Minecraft {mc} / bộ nạp mod và {count} tham chiếu mod có thể tải từ Modrinth / CurseForge.'
+  uploadExcludes: 'Không bao gồm: thế giới đã lưu, tệp cấu hình, gói tài nguyên và mod chỉ có cục bộ.'
+  publicReadNotice: 'Bất kỳ ai có liên kết đều có thể nhập và đồng bộ bản cập nhật mà không cần đăng nhập.'
+  includedModsCount: '{count} mod có thể tải xuống'
+  skippedModsNotice: '{count} mod chỉ có cục bộ không thể tải từ Modrinth/CurseForge và sẽ bị bỏ qua'
+  linkReadyTitle: 'Liên kết chia sẻ đã sẵn sàng'
+  revisionLabel: 'Phiên bản #{revision}'
+  copyLink: 'Sao chép liên kết'
+  copied: 'Đã sao chép'
+  friendPasteHint: 'Gửi liên kết này cho bạn bè — khi sao chép và chuyển sang XMCL (hoặc dán vào XMCL), hộp thoại nhập sẽ tự động mở và giữ đồng bộ.'
+  createLink: 'Tạo liên kết chia sẻ'
+  updateLink: 'Cập nhật liên kết'
+  stopSharing: 'Ngừng chia sẻ'
+  confirmStopSharing: 'Xác nhận ngừng chia sẻ'
+  previewFailed: 'Không thể kiểm tra các mod của hồ sơ.'
+  publishFailed: 'Không thể xuất bản liên kết hồ sơ chia sẻ.'
+  deleteFailed: 'Không thể xóa liên kết hồ sơ chia sẻ.'
+  upstreamUpdateAvailable: 'Có bản cập nhật hồ sơ chia sẻ (Phiên bản #{revision})'
+  upstreamUpdateHint: 'Nhấn để xem thay đổi mod và đồng bộ hồ sơ này.'
+  upstreamUpToDate: 'Đã đồng bộ với hồ sơ chia sẻ (Phiên bản #{revision})'
+  upstreamUpToDateHint: 'Nhấn để kiểm tra cập nhật hoặc đồng bộ lại từ liên kết chia sẻ.'
+  manageMyShares: 'Hồ sơ đã chia sẻ của tôi'
+  togetherTabTitle: 'Hồ sơ đã chia sẻ'
+  togetherTabDescription: 'Quản lý các liên kết hồ sơ gói mod bạn đã chia sẻ với bạn bè.'
+  noSharedLinksTitle: 'Chưa có hồ sơ nào được chia sẻ'
+  noSharedLinksHint: 'Dùng nút Chia sẻ ở góc trên bên phải của bất kỳ hồ sơ nào để tạo liên kết.'
+  updatedAtLabel: 'Cập nhật lúc {time}'
+  linkedInstanceLabel: 'Liên kết với: {name}'
+  overwriteWithCurrent: 'Cập nhật từ "{name}"'
+  listFailed: 'Không thể tải danh sách hồ sơ đã chia sẻ của bạn.'

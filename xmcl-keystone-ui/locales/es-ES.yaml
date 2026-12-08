@@ -2041,6 +2041,15 @@ setting:
   devModeLabel: DEV
   developerMode: Modo de Desarrollador
   developerModeDescription: El Modo de Desarrollador está diseñado para probar tus propios mods
+  apiEnvironment: Entorno de API
+  apiEnvironmentDescription: Elige a qué entorno de servidor de XMCL conectarte. Staging usa servidores de prueba aislados y sesiones de cuenta separadas; requiere reiniciar para aplicarse.
+  apiEnvironmentOverriddenDescription: Controlado por la variable de entorno XMCL_API_ENV durante esta sesión.
+  apiEnvironmentProduction: Producción (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Conectado a las API de XMCL Staging (api/ai/signaling-staging.xmcl.app). Haz clic para abrir Configuración.
+  apiEnvironmentRestartHint: Reinicia XMCL para aplicar el nuevo entorno de API.
+  apiEnvironmentRestartNow: Reiniciar ahora
   disableTelemetry: Desactivar Telemetría
   disableTelemetryDescription: XMCL recopilará eventos de inicio del juego y de inicio de sesión del usuario.
   enableDedicatedGPUOptimization: Asignar GPU dedicada
@@ -2253,6 +2262,16 @@ setting:
   aiAgentApiKeyStored: 'Clave guardada: escribe para reemplazar'
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
+  agentControl: Control del agente
+  agentControlDescription: Servidor MCP de loopback en este equipo. No inicia sesión ni lee tokens de cuenta. Un cliente local puede usar las instancias del lanzador y editar archivos dentro de ellas.
+  agentControlEnabled: Activar el control del agente
+  agentControlEnabledDescription: Escucha en 127.0.0.1 mientras el lanzador está en ejecución. Desactivarlo detiene el servidor.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED anula este interruptor.
+  agentControlPort: Puerto
+  agentControlPortDescription: 0 pide al sistema operativo un puerto libre. La URL asignada se muestra abajo.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT está usando el puerto {port}.
+  agentControlEndpoint: Punto de conexión
+  agentControlEndpointOff: Sin escucha
   useDesktopBackground: Usar el fondo de pantalla actual del escritorio
   appImageUpdateMode: Gestión de actualizaciones de AppImage
   appImageExternalMode: Gestor externo / reemplazo manual (predeterminado)
@@ -2365,6 +2384,7 @@ shared:
   unused: sin usar
   failed: Fallido
   view: Ver
+  loading: 'Cargando...'
 sidebar:
   pin: Fijar
   unpin: Desfijar
@@ -2995,3 +3015,97 @@ localCollection:
   alreadyInCollection: Añadido
   noMatchingMods: Ningún mod coincide con tu búsqueda
   addSelectedMods: Añadir {count} mods
+instanceRepair:
+  disabledDependency: 'Una posible dependencia está instalada pero desactivada: {file}. Revisa su versión antes de activarla en Mods.'
+  heapOomAdvice: 'Este informe indica falta de memoria en el heap de Java (OOM). Si vuelve a ocurrir, revisa la configuración de memoria antes de aumentarla.'
+  title: 'Reparación automática de la compilación'
+  statusScanning: 'Escaneando...'
+  statusRepairing: 'Reparando...'
+  statusIssues: '{count} problema(s)'
+  statusHealthy: 'Correcto'
+  checking: 'Comprobando archivos y configuración...'
+  repairingStep: 'Reparando y restaurando archivos...'
+  checkCore: 'Núcleo de Minecraft y cargador de mods'
+  checkLibraries: 'Bibliotecas y recursos del juego'
+  checkJava: 'Entorno de ejecución de Java'
+  checkFiles: 'Archivos del modpack y manifiesto'
+  checkMods: 'Mods, dependencias y conflictos'
+  checkCrash: 'Análisis del último informe de fallo'
+  coreHealthy: 'Perfil de versión verificado ({version})'
+  coreIssuesFound: '{count} componente(s) del núcleo o cargador necesitan reparación'
+  issueUnresolvedVersion: 'Versión sin resolver: {version}'
+  issueCorruptedVersionJar: 'JAR de versión dañado: {version}'
+  librariesHealthy: 'Todas las bibliotecas y recursos verificados'
+  librariesIssuesFound: 'Se encontraron {libs} problemas de bibliotecas y {assets} de recursos'
+  issueLibrariesCount: '{count} bibliotecas faltantes o dañadas'
+  issueAssetsCount: '{count} recursos faltantes o dañados'
+  javaHealthy: 'Java compatible activo ({version})'
+  javaIssuesFound: 'Se requiere Java {major} o está mal configurado'
+  issueJavaRequired: 'Requiere entorno Java {major}'
+  issueMemoryConfig: 'Asignación de RAM inválida o demasiado baja'
+  filesHealthy: 'Todos los archivos del manifiesto del modpack están intactos'
+  filesIssuesFound: '{count} archivo(s) de modpack incompletos o dañados'
+  modsHealthy: '{count} mod(s) activados verificados sin conflictos'
+  modsIssuesFound: '{deps} dependencias faltantes, {conflicts} conflicto(s) de mods'
+  missingDepLabel: 'Dependencia faltante'
+  duplicateModLabel: 'Mod duplicado'
+  incompatibleModLabel: 'Cargador incompatible'
+  versionConflictLabel: 'Conflicto de versión'
+  crashHealthy: 'No se detectaron fallos recientes'
+  crashIssuesFound: '{count} causa(s) de fallo identificadas en el último informe'
+  deepReinstallTitle: 'Reinstalación profunda del núcleo y cargador'
+  deepReinstallDesc: 'Forzar la reinstalación del perfil de versión, cargador de mods y verificar todos los archivos principales'
+  rescan: 'Volver a escanear'
+  fixSingle: 'Reparar'
+  copyReport: 'Copiar informe'
+  activityLog: 'Registro de reparación'
+  logScanStarted: 'Diagnóstico completo iniciado'
+  logScanFinished: 'Diagnóstico completado ({count} problema(s) encontrados)'
+  logStepDone: '{step} reparado ({count} elemento(s))'
+  logStepFailed: 'Error al reparar {step}'
+  logMemoryBoosted: 'Límite de RAM de la instancia aumentado a {memory} MB'
+  repairNow: 'Reparar seleccionados ({count})'
+  forceRepair: 'Forzar reparación'
+  bannerSuccess: 'Reparación automática finalizada ({count} elemento(s) restaurados). ¡Tu compilación está lista para iniciar!'
+  bannerPartial: 'Reparación completada, pero {remaining} problema(s) aún requieren atención.'
+  repairSuccessNotify: 'La compilación "{name}" se reparó y verificó correctamente.'
+  repairPartialNotify: 'Reparación finalizada con {remaining} problema(s) restantes.'
+
+shareProfile:
+  actionTooltip: 'Compartir enlace del modpack'
+  title: 'Compartir perfil del modpack'
+  loginRequiredTitle: 'Inicia sesión para compartir tu modpack'
+  loginRequiredDescription: 'Inicia sesión con tu cuenta de XMCL para crear y actualizar un enlace compartible del modpack para tus amigos.'
+  scanningMods: 'Escaneando mods de este perfil...'
+  whatWillBeUploadedTitle: 'Qué se sube'
+  uploadDestinationNotice: 'Se guardará un perfil JSON ligero en texto plano en la nube de XMCL ({host}).'
+  uploadIncludes: 'Incluye: nombre del perfil, versiones de Minecraft {mc} / cargador de mods y {count} referencias de mods descargables de Modrinth / CurseForge.'
+  uploadExcludes: 'Excluye: mundos guardados, archivos de configuración, paquetes de recursos y mods solo locales.'
+  publicReadNotice: 'Cualquiera con el enlace puede importar y sincronizar actualizaciones sin iniciar sesión.'
+  includedModsCount: '{count} mod(s) descargable(s)'
+  skippedModsNotice: '{count} mod(s) solo locales no se pueden descargar desde Modrinth/CurseForge y se omitirán'
+  linkReadyTitle: 'Enlace compartible listo'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Copiar enlace'
+  copied: 'Copiado'
+  friendPasteHint: 'Envía este enlace a tu amigo: al copiarlo y cambiar a XMCL (o pegarlo en XMCL), se abrirá automáticamente el diálogo de importación y se mantendrá sincronizado.'
+  createLink: 'Crear enlace compartido'
+  updateLink: 'Actualizar enlace'
+  stopSharing: 'Dejar de compartir'
+  confirmStopSharing: 'Confirmar'
+  previewFailed: 'Error al inspeccionar los mods del perfil.'
+  publishFailed: 'Error al publicar el enlace del perfil compartido.'
+  deleteFailed: 'Error al eliminar el enlace del perfil compartido.'
+  upstreamUpdateAvailable: 'Actualización del perfil compartido disponible (Rev. #{revision})'
+  upstreamUpdateHint: 'Haz clic para revisar los cambios de mods y sincronizar este perfil.'
+  upstreamUpToDate: 'Actualizado con el perfil compartido (Rev. #{revision})'
+  upstreamUpToDateHint: 'Haz clic para buscar actualizaciones o volver a sincronizar desde el enlace compartido.'
+  manageMyShares: 'Mis perfiles compartidos'
+  togetherTabTitle: 'Perfiles compartidos'
+  togetherTabDescription: 'Administra los enlaces de perfiles de modpack que has compartido con amigos.'
+  noSharedLinksTitle: 'Aún no hay perfiles compartidos'
+  noSharedLinksHint: 'Usa el botón Compartir en la esquina superior derecha de cualquier perfil para crear un enlace.'
+  updatedAtLabel: 'Actualizado {time}'
+  linkedInstanceLabel: 'Vinculado a: {name}'
+  overwriteWithCurrent: 'Actualizar desde «{name}»'
+  listFailed: 'Error al cargar tus perfiles compartidos.'

@@ -71,6 +71,8 @@ export const SettingSchema = z.object({
   globalPreferredJavaVendor: z.string().catch('default'),
   /** Global Minecraft options */
   globalMcOptions: z.array(z.string()).catch([]),
+  /** Global JVM options */
+  globalVmOptions: z.array(z.string()).catch([]),
   /** Global fast launch setting */
   globalFastLaunch: z.boolean().catch(false),
   /** Global hide launcher setting */
@@ -83,6 +85,8 @@ export const SettingSchema = z.object({
   globalDisableElyByAuthlib: z.boolean().catch(false),
   /** Global sync game language setting */
   globalSyncGameLanguage: z.boolean().catch(false),
+  /** Global prepend command */
+  globalPrependCommand: z.string().catch(''),
   /** Global pre-execute command */
   globalPreExecuteCommand: z.string().catch(''),
   /** The launch environment variables */
@@ -91,6 +95,8 @@ export const SettingSchema = z.object({
   discordPresence: z.boolean().catch(true),
   /** Developer mode setting */
   developerMode: z.boolean().catch(false),
+  /** XMCL backend API environment (only active in developer mode unless overridden by XMCL_API_ENV). */
+  apiEnvironment: z.enum(['production', 'staging']).catch('production'),
   /** Disable telemetry setting */
   disableTelemetry: z.boolean().catch(false),
   /** WebRTC implementation used by Together. */
@@ -109,6 +115,10 @@ export const SettingSchema = z.object({
   quickActionShortcut: z.string().catch(''),
   /** Global resolution settings for Minecraft */
   globalResolution: GlobalResolutionSchema.catch({}),
+  /** Loopback agent-control MCP server. On matches the previous always-listening behavior. */
+  agentControlEnabled: z.boolean().catch(true),
+  /** TCP port for the agent-control server. 0 lets the operating system choose. */
+  agentControlPort: z.number().int().min(0).max(65535).catch(0),
 })
 
 export type SettingSchema = z.infer<typeof SettingSchema>

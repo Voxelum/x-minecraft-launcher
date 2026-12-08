@@ -2084,6 +2084,15 @@ setting:
   devModeLabel: DEV
   developerMode: Mode Pengembang
   developerModeDescription: Mode Pengembang adalah untuk menguji mod Anda sendiri
+  apiEnvironment: Lingkungan API
+  apiEnvironmentDescription: Pilih lingkungan backend XMCL yang ingin dihubungkan. Staging menggunakan server uji terisolasi dan sesi akun terpisah; diperlukan mulai ulang untuk menerapkan.
+  apiEnvironmentOverriddenDescription: Dikontrol oleh variabel lingkungan XMCL_API_ENV untuk sesi ini.
+  apiEnvironmentProduction: Produksi (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Terhubung ke API XMCL Staging (api/ai/signaling-staging.xmcl.app). Klik untuk membuka Pengaturan.
+  apiEnvironmentRestartHint: Mulai ulang XMCL untuk menerapkan lingkungan API baru.
+  apiEnvironmentRestartNow: Mulai Ulang Sekarang
   disableTelemetry: Nonaktifkan Telemetri
   disableTelemetryDescription: XMCL akan mengumpulkan peristiwa peluncuran game dan masuk pengguna.
   enableDedicatedGPUOptimization: Tetapkan GPU Khusus
@@ -2302,6 +2311,16 @@ setting:
   aiAgentApiKeyStored: Kunci disimpan - ketik untuk mengganti
   aiAgentBuiltin: Bawaan
   aiAgentCustom: Kustom
+  agentControl: Kontrol agen
+  agentControlDescription: Server MCP loopback di komputer ini. Tidak masuk dan tidak membaca token akun. Klien lokal dapat memakai instansi peluncur dan menyunting berkas di dalamnya.
+  agentControlEnabled: Aktifkan kontrol agen
+  agentControlEnabledDescription: Mendengarkan di 127.0.0.1 saat peluncur berjalan. Mematikannya menghentikan server.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED menimpa sakelar ini.
+  agentControlPort: Port
+  agentControlPortDescription: 0 meminta sistem operasi port yang kosong. URL yang terikat ditampilkan di bawah.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT memakai port {port}.
+  agentControlEndpoint: Titik akhir
+  agentControlEndpointOff: Tidak mendengarkan
   appImageUpdateMode: Kepemilikan pembaruan AppImage
   appImageExternalMode: Pengelola eksternal / penggantian manual (default)
   appImageSelfMode: Dikelola mandiri oleh XMCL (saya mengelola AppImage ini)
@@ -2410,6 +2429,7 @@ shared:
   unused: tidak digunakan
   failed: Gagal
   view: Lihat
+  loading: 'Memuat...'
 sidebar:
   pin: Sematkan
   unpin: Batal Sematkan
@@ -2938,3 +2958,97 @@ localCollection:
   alreadyInCollection: Ditambahkan
   noMatchingMods: Tidak ada mod yang cocok dengan pencarian Anda
   addSelectedMods: Tambahkan {count} mod
+instanceRepair:
+  disabledDependency: 'Kemungkinan dependensi terpasang tetapi dinonaktifkan: {file}. Periksa versinya sebelum mengaktifkan di Mod.'
+  heapOomAdvice: 'Laporan ini menunjukkan kehabisan memori heap Java (OOM). Jika terulang, periksa pengaturan memori sebelum menambah heap.'
+  title: 'Perbaikan Build Otomatis'
+  statusScanning: 'Memindai...'
+  statusRepairing: 'Memperbaiki...'
+  statusIssues: '{count} Masalah'
+  statusHealthy: 'Sehat'
+  checking: 'Memeriksa file dan konfigurasi...'
+  repairingStep: 'Memperbaiki dan memulihkan file...'
+  checkCore: 'Inti Minecraft & Modloader'
+  checkLibraries: 'Pustaka & Aset Game'
+  checkJava: 'Lingkungan Runtime Java'
+  checkFiles: 'File Modpack & Manifes'
+  checkMods: 'Mod, Dependensi & Konflik'
+  checkCrash: 'Analisis Laporan Crash Terbaru'
+  coreHealthy: 'Profil versi terverifikasi ({version})'
+  coreIssuesFound: '{count} komponen inti atau modloader perlu diperbaiki'
+  issueUnresolvedVersion: 'Versi tidak terselesaikan: {version}'
+  issueCorruptedVersionJar: 'JAR versi rusak: {version}'
+  librariesHealthy: 'Semua pustaka dan aset game terverifikasi'
+  librariesIssuesFound: 'Ditemukan {libs} masalah pustaka dan {assets} aset'
+  issueLibrariesCount: '{count} pustaka hilang atau rusak'
+  issueAssetsCount: '{count} aset hilang atau rusak'
+  javaHealthy: 'Java yang kompatibel aktif ({version})'
+  javaIssuesFound: 'Java {major} diperlukan atau salah dikonfigurasi'
+  issueJavaRequired: 'Memerlukan runtime Java {major}'
+  issueMemoryConfig: 'Alokasi RAM tidak valid atau terlalu rendah'
+  filesHealthy: 'Semua file manifes modpack utuh'
+  filesIssuesFound: '{count} file modpack belum selesai atau rusak'
+  modsHealthy: '{count} mod aktif terverifikasi tanpa konflik'
+  modsIssuesFound: '{deps} dependensi hilang, {conflicts} konflik mod'
+  missingDepLabel: 'Dependensi hilang'
+  duplicateModLabel: 'Mod duplikat'
+  incompatibleModLabel: 'Loader tidak kompatibel'
+  versionConflictLabel: 'Konflik versi'
+  crashHealthy: 'Tidak ada masalah crash terbaru terdeteksi'
+  crashIssuesFound: '{count} penyebab crash teridentifikasi di laporan terbaru'
+  deepReinstallTitle: 'Instal Ulang Mendalam Inti & Modloader'
+  deepReinstallDesc: 'Paksa instal ulang profil versi, modloader, dan verifikasi semua file inti game'
+  rescan: 'Pindai ulang'
+  fixSingle: 'Perbaiki'
+  copyReport: 'Salin Laporan'
+  activityLog: 'Log Perbaikan'
+  logScanStarted: 'Memulai diagnostik build menyeluruh'
+  logScanFinished: 'Diagnostik selesai ({count} masalah ditemukan)'
+  logStepDone: 'Memperbaiki {step} ({count} item)'
+  logStepFailed: 'Gagal saat memperbaiki {step}'
+  logMemoryBoosted: 'Meningkatkan batas RAM instans menjadi {memory} MB'
+  repairNow: 'Perbaiki yang Dipilih ({count})'
+  forceRepair: 'Paksa Perbaikan Build'
+  bannerSuccess: 'Perbaikan otomatis selesai ({count} item dipulihkan). Build Anda siap dijalankan!'
+  bannerPartial: 'Perbaikan selesai, tetapi {remaining} masalah masih perlu perhatian.'
+  repairSuccessNotify: 'Build "{name}" berhasil diperbaiki dan diverifikasi.'
+  repairPartialNotify: 'Perbaikan selesai dengan {remaining} masalah tersisa.'
+
+shareProfile:
+  actionTooltip: 'Bagikan Tautan Modpack'
+  title: 'Bagikan Profil Modpack'
+  loginRequiredTitle: 'Masuk untuk membagikan modpack Anda'
+  loginRequiredDescription: 'Masuk dengan akun XMCL Anda untuk membuat dan memperbarui tautan modpack yang dapat dibagikan ke teman.'
+  scanningMods: 'Memindai mod di profil ini...'
+  whatWillBeUploadedTitle: 'Apa yang diunggah'
+  uploadDestinationNotice: 'Profil JSON teks biasa yang ringan akan disimpan di cloud XMCL ({host}).'
+  uploadIncludes: 'Mencakup: nama profil, versi Minecraft {mc} / mod loader, dan {count} referensi mod yang dapat diunduh dari Modrinth / CurseForge.'
+  uploadExcludes: 'Tidak mencakup: dunia simpanan, berkas konfigurasi, paket sumber daya, dan mod khusus lokal.'
+  publicReadNotice: 'Siapa pun yang memiliki tautan dapat mengimpor dan menyinkronkan pembaruan tanpa masuk.'
+  includedModsCount: '{count} mod dapat diunduh'
+  skippedModsNotice: '{count} mod khusus lokal tidak dapat diunduh dari Modrinth/CurseForge dan akan dilewati'
+  linkReadyTitle: 'Tautan berbagi siap'
+  revisionLabel: 'Rev #{revision}'
+  copyLink: 'Salin Tautan'
+  copied: 'Disalin'
+  friendPasteHint: 'Kirim tautan ini ke teman Anda — menyalinnya lalu beralih ke XMCL (atau menempelkannya di XMCL) akan otomatis membuka dialog impor dan tetap tersinkron.'
+  createLink: 'Buat Tautan Berbagi'
+  updateLink: 'Perbarui Tautan'
+  stopSharing: 'Berhenti Berbagi'
+  confirmStopSharing: 'Konfirmasi Berhenti Berbagi'
+  previewFailed: 'Gagal memeriksa mod profil.'
+  publishFailed: 'Gagal menerbitkan tautan profil bersama.'
+  deleteFailed: 'Gagal menghapus tautan profil bersama.'
+  upstreamUpdateAvailable: 'Pembaruan profil bersama tersedia (Rev #{revision})'
+  upstreamUpdateHint: 'Klik untuk meninjau perubahan mod dan menyinkronkan profil ini.'
+  upstreamUpToDate: 'Sudah terbaru dengan profil bersama (Rev #{revision})'
+  upstreamUpToDateHint: 'Klik untuk memeriksa pembaruan atau menyinkronkan ulang dari tautan bersama.'
+  manageMyShares: 'Profil Bersama Saya'
+  togetherTabTitle: 'Profil Bersama'
+  togetherTabDescription: 'Kelola tautan profil modpack yang telah Anda bagikan dengan teman.'
+  noSharedLinksTitle: 'Belum ada profil bersama'
+  noSharedLinksHint: 'Gunakan tombol Bagikan di pojok kanan atas profil mana pun untuk membuat tautan berbagi.'
+  updatedAtLabel: 'Diperbarui {time}'
+  linkedInstanceLabel: 'Tertaut ke: {name}'
+  overwriteWithCurrent: 'Perbarui dari "{name}"'
+  listFailed: 'Gagal memuat daftar profil bersama Anda.'

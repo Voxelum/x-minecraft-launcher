@@ -1974,6 +1974,15 @@ setting:
   darkThemeDescription: PICK BETWEEN DARK OR LIGHT THEEM
   developerMode: DEVELOPR MODE
   developerModeDescription: DEVELOPR MODE IS FUR TESTING UR OWN MODZ
+  apiEnvironment: API ENVIRONMNT
+  apiEnvironmentDescription: PICK WHICH XMCL BACKEND 2 CONNECT 2. STAGING USES SEPARATE TEST SERVRZ N ACCOUNT SESHUNZ; GOTTA RESTART 2 APPLY.
+  apiEnvironmentOverriddenDescription: CONTROLLED BY XMCL_API_ENV ENV VAR 4 DIS SESHUN.
+  apiEnvironmentProduction: PRODUKSHUN (xmcl.app)
+  apiEnvironmentStaging: 'STAGING (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: CONNECTD 2 XMCL STAGING APIZ (api/ai/signaling-staging.xmcl.app). CLICK 2 OPEN SETTINZ.
+  apiEnvironmentRestartHint: RESTART XMCL 2 APPLY NEW API ENVIRONMNT.
+  apiEnvironmentRestartNow: RESTART NAO
   disableTelemetry: DISABL TELEMETRY
   disableTelemetryDescription: XMCL WILL COLLECT DA GAME LAUNCH AN USER LOGIN EVENTS.
   enableDedicatedGPUOptimization: ASSIGN DEDICATED GPU
@@ -2173,6 +2182,16 @@ setting:
   aiAgentApiKeyNotNeeded: NO API KEY NEEDED
   aiAgentApiKeyNotNeededHint: NO API KEY NEEDED 4 DIS MODEL OR ENDPOINT.
   aiAgentCustom: CUSTOM PROVIDER
+  agentControl: AGENT CONTROL
+  agentControlDescription: LOOPBAK MCP SERVUR ON DIS COMPUTER. IT NO LOGIN AN NO REED ACCOUNT TOKENZ. A LOKAL CLIENT CAN USE TEH LAUNCHER INSTANCEZ AN EDIT FILEZ INSIDE DEM.
+  agentControlEnabled: TURN ON AGENT CONTROL
+  agentControlEnabledDescription: LISTEN ON 127.0.0.1 WHILE TEH LAUNCHER IZ RUNNIN. TURNIN DIS OFF STOPZ TEH SERVUR.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED OVERRIDES DIS SWITCH.
+  agentControlPort: PORT
+  agentControlPortDescription: 0 ASKS TEH OS FUR A FREE PORT. TEH BOUND URL IZ SHOWN BELOW.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT IZ USIN PORT {port}.
+  agentControlEndpoint: ENDPOINT
+  agentControlEndpointOff: NOT LISTENIN
   aiAgentEndpoint: API ENDPOINT
   aiAgentModel: MODEL NAEM
   customCss:
@@ -2307,6 +2326,7 @@ shared:
   copyFailedHint: COULD NOT COPY 2 CLIPBOARD
   failed: FAILED
   view: VIEW
+  loading: 'LOADIN...'
 sidebar:
   pin: STIK IT
   unpin: UNSTIK IT
@@ -2938,3 +2958,97 @@ localCollection:
   noMatchingMods: NO MODZ MATCH SEARCH
   addToCollection: ADD 2 COLLECSHUN
   corrupted: UR SAVED COLLECSHUNS COULD NOT B READ N WERE RESET. BACKUP KEPT NEXT 2 DATA FILE.
+instanceRepair:
+  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
+  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  title: Automatic Build Repair
+  statusScanning: Scanning...
+  statusRepairing: Repairing...
+  statusIssues: '{count} Issues'
+  statusHealthy: Healthy
+  checking: Checking files and configuration...
+  repairingStep: Repairing and restoring files...
+  checkCore: Minecraft Core & Modloader
+  checkLibraries: Libraries & Game Assets
+  checkJava: Java Runtime Environment
+  checkFiles: Modpack Files & Manifest
+  checkMods: Mods, Dependencies & Conflicts
+  checkCrash: Latest Crash Report Analysis
+  coreHealthy: 'Version profile verified ({version})'
+  coreIssuesFound: '{count} core or modloader component(s) need repair'
+  issueUnresolvedVersion: 'Unresolved version: {version}'
+  issueCorruptedVersionJar: 'Corrupted version JAR: {version}'
+  librariesHealthy: All libraries and game assets verified
+  librariesIssuesFound: '{libs} library and {assets} asset issue(s) found'
+  issueLibrariesCount: '{count} missing or corrupted libraries'
+  issueAssetsCount: '{count} missing or corrupted assets'
+  javaHealthy: 'Compatible Java active ({version})'
+  javaIssuesFound: 'Java {major} is required or misconfigured'
+  issueJavaRequired: 'Requires Java {major} runtime'
+  issueMemoryConfig: Invalid or low RAM allocation
+  filesHealthy: All modpack manifest files are intact
+  filesIssuesFound: '{count} unfinished or corrupted modpack file(s)'
+  modsHealthy: '{count} enabled mod(s) verified without conflicts'
+  modsIssuesFound: '{deps} missing dependencies, {conflicts} mod conflict(s)'
+  missingDepLabel: Missing dependency
+  duplicateModLabel: Duplicate mod
+  incompatibleModLabel: Incompatible loader
+  versionConflictLabel: Version conflict
+  crashHealthy: No recent crash issues detected
+  crashIssuesFound: '{count} crash cause(s) identified in latest report'
+  deepReinstallTitle: Deep Reinstall Core & Modloader
+  deepReinstallDesc: Force reinstall version profile, modloader, and verify all core game files
+  rescan: Re-scan
+  fixSingle: Fix
+  copyReport: Copy Report
+  activityLog: Repair Log
+  logScanStarted: Started comprehensive build diagnostics
+  logScanFinished: 'Diagnostics complete ({count} issue(s) found)'
+  logStepDone: 'Repaired {step} ({count} item(s))'
+  logStepFailed: 'Failed while repairing {step}'
+  logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
+  repairNow: 'Repair Selected ({count})'
+  forceRepair: Force Repair Build
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
+  bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
+  repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
+  repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'SHARE MODPAK LINK'
+  title: 'SHARE MODPAK PROFILE'
+  loginRequiredTitle: 'SIGN IN 2 SHARE UR MODPAK'
+  loginRequiredDescription: 'SIGN IN WIF UR XMCL ACCOUNT 2 MAKE N UPDATE SHAREABLE MODPAK LINK 4 UR FRENZ.'
+  scanningMods: 'SCANNIN MODZ IN DIS PROFILE...'
+  whatWillBeUploadedTitle: 'WUT GETS UPLOADED'
+  uploadDestinationNotice: 'TINY PLAIN-TEXT JSON PROFILE WILL B STORED ON XMCL CLOUD ({host}).'
+  uploadIncludes: 'INCLUDES: PROFILE NAME, MINECRAFT {mc} / MOD LOADER VERSHUNZ, N {count} DOWNLOADABLE MODRINTH / CURSEFORGE MOD REFS.'
+  uploadExcludes: 'NO INCLUDEZ: SAVEZ, CONFIG FILEZ, RESOURSE PAKS, N LOCAL-ONLY MODZ.'
+  publicReadNotice: 'ANYONE WIF TEH LINK CAN IMPORT N SYNC UPDATEZ WIFOUT SIGNIN IN.'
+  includedModsCount: '{count} DOWNLOADABLE MOD(Z)'
+  skippedModsNotice: '{count} LOCAL-ONLY MOD(Z) CANT B DOWNLOADED FROM MODRINTH/CURSEFORGE N WILL B SKIPPED'
+  linkReadyTitle: 'SHAREABLE LINK READY'
+  revisionLabel: 'REV #{revision}'
+  copyLink: 'COPY LINK'
+  copied: 'COPIED!'
+  friendPasteHint: 'SEND DIS LINK 2 UR FREND — COPYIN IT N SWITCHIN 2 XMCL (OR PASTIN IN XMCL) OPENS IMPORT AUTOMATICALLY N KEEPS EM IN SYNC.'
+  createLink: 'MAKE SHARE LINK'
+  updateLink: 'UPDATE SHARE LINK'
+  stopSharing: 'STAHP SHARIN'
+  confirmStopSharing: 'R U SURE STAHP SHARIN'
+  previewFailed: 'NO CAN CHECK PROFILE MODZ.'
+  publishFailed: 'NO CAN PUBLISH SHARE LINK.'
+  deleteFailed: 'NO CAN DELETE SHARE LINK.'
+  upstreamUpdateAvailable: 'SHARED PROFILE UPDATE READY (REV #{revision})'
+  upstreamUpdateHint: 'CLICK 2 SEE MOD CHANGEZ N SYNC DIS PROFILE.'
+  upstreamUpToDate: 'ALL UP 2 DATE WIF SHARED PROFILE (REV #{revision})'
+  upstreamUpToDateHint: 'CLICK 2 CHECK 4 UPDATEZ OR RE-SYNC FROM SHARE LINK.'
+  manageMyShares: 'MAI SHARED PROFILEZ'
+  togetherTabTitle: 'SHARED PROFILEZ'
+  togetherTabDescription: 'MANAGE TEH MODPAK PROFILE LINKS U SHARED WIF FRENZ.'
+  noSharedLinksTitle: 'NO SHARED PROFILEZ YET'
+  noSharedLinksHint: 'USE SHARE BUTTON AT TOP-RIGHT OV ANY PROFILE 2 MAKE A SHAREABLE LINK.'
+  updatedAtLabel: 'UPDATED {time}'
+  linkedInstanceLabel: 'LINKED 2: {name}'
+  overwriteWithCurrent: 'UPDATE FROM "{name}"'
+  listFailed: 'NO CAN LOAD UR SHARED PROFILEZ.'

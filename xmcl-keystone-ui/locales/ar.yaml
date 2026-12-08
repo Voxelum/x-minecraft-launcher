@@ -1998,6 +1998,15 @@ setting:
   devModeLabel: ديف
   developerMode: وضع المطور
   developerModeDescription: وضع المطور مخصص لاختبار التعديلات الخاصة بك
+  apiEnvironment: بيئة واجهة برمجة التطبيقات (API)
+  apiEnvironmentDescription: اختر بيئة خوادم XMCL التي سيتصل بها المشغل. تستخدم بيئة Staging خوادم اختبار معزولة وجلسات حساب منفصلة، ويتطلب التطبيق إعادة التشغيل.
+  apiEnvironmentOverriddenDescription: يتم التحكم بها عبر متغير البيئة XMCL_API_ENV لهذه الجلسة.
+  apiEnvironmentProduction: الإنتاج (xmcl.app)
+  apiEnvironmentStaging: 'التجربة (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: متصل بواجهات XMCL Staging (api/ai/signaling-staging.xmcl.app). انقر لفتح الإعدادات.
+  apiEnvironmentRestartHint: أعد تشغيل XMCL لتطبيق بيئة الـ API الجديدة.
+  apiEnvironmentRestartNow: إعادة التشغيل الآن
   disableTelemetry: تعطيل القياس عن بعد
   disableTelemetryDescription: سيقوم XMCL بجمع أحداث إطلاق اللعبة وتسجيل دخول المستخدم.
   enableDedicatedGPUOptimization: تعيين GPU مخصص
@@ -2198,6 +2207,16 @@ setting:
   aiAgentApiKeyStored: تم حفظ المفتاح - اكتب للاستبدال
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
+  agentControl: التحكم بالوكيل
+  agentControlDescription: خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ رموز الحساب. يستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها.
+  agentControlEnabled: تفعيل التحكم بالوكيل
+  agentControlEnabledDescription: يستمع على 127.0.0.1 أثناء تشغيل المشغّل. إيقافه يوقف الخادم.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED يتجاوز هذا المفتاح.
+  agentControlPort: المنفذ
+  agentControlPortDescription: القيمة 0 تطلب من نظام التشغيل منفذًا شاغرًا. يظهر العنوان المرتبط أدناه.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT يستخدم المنفذ {port}.
+  agentControlEndpoint: نقطة النهاية
+  agentControlEndpointOff: لا يستمع
   aiAgentApiKey: مفتاح API لوكيل الذكاء الاصطناعي
   aiAgentEndpoint: نقطة نهاية وكيل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة نهاية إكمال المحادثات.
@@ -2324,6 +2343,7 @@ shared:
   copyFailed: فشل النسخ
   copyFailedHint: تعذر النسخ إلى الحافظة
   save: حفظ
+  loading: 'جارٍ التحميل...'
 sidebar:
   pin: دبوس
   unpin: إزالة التثبيت
@@ -2938,3 +2958,97 @@ localCollection:
   alreadyInCollection: تمت الإضافة
   noMatchingMods: لا توجد تعديلات مطابقة لبحثك
   addSelectedMods: إضافة {count} تعديل
+instanceRepair:
+  disabledDependency: 'قد تكون هناك تبعية مثبتة ولكنها معطّلة: {file}. تحقق من إصدارها قبل تفعيلها في المودات.'
+  heapOomAdvice: 'يشير هذا التقرير إلى نفاد ذاكرة Java heap (OOM). إذا تكرر ذلك، راجع إعدادات الذاكرة قبل زيادتها.'
+  title: 'إصلاح الحزمة تلقائيًا'
+  statusScanning: 'جارٍ الفحص...'
+  statusRepairing: 'جارٍ الإصلاح...'
+  statusIssues: '{count} مشكلة'
+  statusHealthy: 'سليم'
+  checking: 'جارٍ فحص الملفات والإعدادات...'
+  repairingStep: 'جارٍ إصلاح الملفات واستعادتها...'
+  checkCore: 'نواة Minecraft ومحمّل المودات'
+  checkLibraries: 'المكتبات وموارد اللعبة'
+  checkJava: 'بيئة تشغيل Java'
+  checkFiles: 'ملفات حزمة المودات والبيان'
+  checkMods: 'المودات والتبعيات والتعارضات'
+  checkCrash: 'تحليل أحدث تقرير تعطل'
+  coreHealthy: 'تم التحقق من ملف الإصدار ({version})'
+  coreIssuesFound: '{count} مكون(ات) في النواة أو محمّل المودات تحتاج إلى إصلاح'
+  issueUnresolvedVersion: 'إصدار غير محلول: {version}'
+  issueCorruptedVersionJar: 'ملف JAR للإصدار تالف: {version}'
+  librariesHealthy: 'تم التحقق من جميع المكتبات وموارد اللعبة'
+  librariesIssuesFound: 'تم العثور على {libs} مشكلة في المكتبات و{assets} في الموارد'
+  issueLibrariesCount: '{count} مكتبات مفقودة أو تالفة'
+  issueAssetsCount: '{count} موارد مفقودة أو تالفة'
+  javaHealthy: 'إصدار Java متوافق نشط ({version})'
+  javaIssuesFound: 'مطلوب Java {major} أو تم إعداده بشكل خاطئ'
+  issueJavaRequired: 'يتطلب بيئة تشغيل Java {major}'
+  issueMemoryConfig: 'تخصيص ذاكرة RAM غير صالح أو منخفض'
+  filesHealthy: 'جميع ملفات بيان حزمة المودات سليمة'
+  filesIssuesFound: '{count} ملف(ات) حزمة مودات غير مكتملة أو تالفة'
+  modsHealthy: 'تم التحقق من {count} مود(ات) مفعّلة دون تعارضات'
+  modsIssuesFound: '{deps} تبعيات مفقودة، {conflicts} تعارضات مودات'
+  missingDepLabel: 'تبعية مفقودة'
+  duplicateModLabel: 'مود مكرر'
+  incompatibleModLabel: 'محمّل غير متوافق'
+  versionConflictLabel: 'تعارض إصدار'
+  crashHealthy: 'لم يتم اكتشاف مشاكل تعطل حديثة'
+  crashIssuesFound: 'تم تحديد {count} سبب(أسباب) للتعطل في أحدث تقرير'
+  deepReinstallTitle: 'إعادة تثبيت عميقة للنواة ومحمّل المودات'
+  deepReinstallDesc: 'فرض إعادة تثبيت ملف الإصدار ومحمّل المودات والتحقق من جميع ملفات اللعبة الأساسية'
+  rescan: 'إعادة الفحص'
+  fixSingle: 'إصلاح'
+  copyReport: 'نسخ التقرير'
+  activityLog: 'سجل الإصلاح'
+  logScanStarted: 'بدأ التشخيص الشامل للحزمة'
+  logScanFinished: 'اكتمل التشخيص (تم العثور على {count} مشكلة)'
+  logStepDone: 'تم إصلاح {step} ({count} عنصر)'
+  logStepFailed: 'فشل أثناء إصلاح {step}'
+  logMemoryBoosted: 'تم رفع حد ذاكرة RAM إلى {memory} ميجابايت'
+  repairNow: 'إصلاح المحدد ({count})'
+  forceRepair: 'فرض إصلاح الحزمة'
+  bannerSuccess: 'اكتمل الإصلاح التلقائي (تمت استعادة {count} عنصر). حزمتك جاهزة للتشغيل!'
+  bannerPartial: 'اكتمل الإصلاح، لكن لا تزال هناك {remaining} مشكلة تحتاج إلى اهتمام.'
+  repairSuccessNotify: 'تم إصلاح الحزمة "{name}" والتحقق منها بنجاح.'
+  repairPartialNotify: 'انتهى الإصلاح مع بقاء {remaining} مشكلة.'
+
+shareProfile:
+  actionTooltip: 'مشاركة رابط حزمة التعديلات'
+  title: 'مشاركة ملف حزمة التعديلات'
+  loginRequiredTitle: 'سجّل الدخول لمشاركة حزمة التعديلات'
+  loginRequiredDescription: 'سجّل الدخول بحساب XMCL الخاص بك لإنشاء وتحديث رابط قابل للمشاركة لحزمة التعديلات مع أصدقائك.'
+  scanningMods: 'جارٍ فحص التعديلات في هذا الملف...'
+  whatWillBeUploadedTitle: 'ما الذي يتم رفعه'
+  uploadDestinationNotice: 'سيتم تخزين ملف JSON نصي خفيف على سحابة XMCL ({host}).'
+  uploadIncludes: 'يشمل: اسم الملف، وإصدارات Minecraft {mc} / محمّل التعديلات، و{count} من مراجع التعديلات القابلة للتنزيل من Modrinth / CurseForge.'
+  uploadExcludes: 'يستثني: العوالم المحفوظة، وملفات الإعدادات، وحزم الموارد، والتعديلات المحلية فقط.'
+  publicReadNotice: 'يمكن لأي شخص لديه الرابط الاستيراد ومزامنة التحديثات دون تسجيل الدخول.'
+  includedModsCount: '{count} تعديل قابل للتنزيل'
+  skippedModsNotice: 'تعذر تنزيل {count} تعديل محلي فقط من Modrinth/CurseForge وسيتم تخطيه'
+  linkReadyTitle: 'رابط المشاركة جاهز'
+  revisionLabel: 'المراجعة #{revision}'
+  copyLink: 'نسخ الرابط'
+  copied: 'تم النسخ'
+  friendPasteHint: 'أرسل هذا الرابط إلى صديقك — عند نسخه والعودة إلى XMCL (أو لصقه في XMCL) ستفتح نافذة الاستيراد تلقائيًا وتبقى التعديلات متزامنة.'
+  createLink: 'إنشاء رابط مشاركة'
+  updateLink: 'تحديث رابط المشاركة'
+  stopSharing: 'إيقاف المشاركة'
+  confirmStopSharing: 'تأكيد إيقاف المشاركة'
+  previewFailed: 'فشل فحص تعديلات الملف.'
+  publishFailed: 'فشل نشر رابط الملف المشترك.'
+  deleteFailed: 'فشل حذف رابط الملف المشترك.'
+  upstreamUpdateAvailable: 'يتوفر تحديث للملف المشترك (المراجعة #{revision})'
+  upstreamUpdateHint: 'انقر لمراجعة تغييرات التعديلات ومزامنة هذا الملف.'
+  upstreamUpToDate: 'محدّث مع الملف المشترك (المراجعة #{revision})'
+  upstreamUpToDateHint: 'انقر للتحقق من التحديثات أو إعادة المزامنة من الرابط المشترك.'
+  manageMyShares: 'ملفاتي المشتركة'
+  togetherTabTitle: 'الملفات المشتركة'
+  togetherTabDescription: 'أدر روابط ملفات حزم التعديلات التي شاركتها مع أصدقائك.'
+  noSharedLinksTitle: 'لا توجد ملفات مشتركة بعد'
+  noSharedLinksHint: 'استخدم زر المشاركة في الزاوية العلوية لأي ملف لإنشاء رابط قابل للمشاركة.'
+  updatedAtLabel: 'تم التحديث {time}'
+  linkedInstanceLabel: 'مرتبط بـ: {name}'
+  overwriteWithCurrent: 'تحديث من "{name}"'
+  listFailed: 'فشل تحميل ملفاتك المشتركة.'

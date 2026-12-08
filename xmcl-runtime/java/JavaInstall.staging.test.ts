@@ -121,4 +121,20 @@ describe('staged Java installation', () => {
     expect(await readlink(join(root, 'jre', 'temurin17.0.2+1', 'lib', 'runtime-link'))).toBe('runtime')
     expect(await readFile(join(root, 'jre', 'temurin17.0.2+1', 'lib', 'runtime-link'), 'utf8')).toBe('library')
   })
+
+  it('completes staged runtime activation cleanly with retry wrapper in place', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'xmcl-java-retry-'))
+    const destination = join(dir, 'runtime-dest')
+    const { withStagedJavaRuntime: runStaged } = await import('./JavaInstall')
+    const result = await runStaged(
+      destination,
+      async (staging) => {
+        await mkdir(staging, { recursive: true })
+        await writeFile(join(staging, 'marker.txt'), 'ok')
+      },
+      async () => await readFile(join(destination, 'marker.txt'), 'utf8'),
+    )
+    expect(result).toBe('ok')
+    await rm(dir, { recursive: true, force: true })
+  })
 })

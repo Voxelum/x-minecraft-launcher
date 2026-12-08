@@ -8,7 +8,7 @@ export async function getSerializedError(e: unknown, context: object): Promise<o
   if (
     e instanceof AggregateError ||
     // @ts-ignore
-    (e.name === 'AggregateError' && e.errors instanceof Array)
+    (e?.name === 'AggregateError' && e.errors instanceof Array)
   ) {
     e = (e as any).errors
   }

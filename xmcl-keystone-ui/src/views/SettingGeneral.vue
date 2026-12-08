@@ -77,6 +77,76 @@
       <v-chip v-if="developerMode" size="x-small" color="warning" class="ml-2">{{ t('setting.devModeLabel') }}</v-chip>
     </SettingItemSwitcher>
 
+    <!-- API Environment (visible only in Developer Mode) -->
+    <template v-if="developerMode">
+      <v-divider class="my-3" />
+      <SettingItemSelect
+        v-model="apiEnvironment"
+        data-testid="api-environment-select"
+        icon="cloud_sync"
+        :title="t('setting.apiEnvironment')"
+        :description="apiEnvironmentDescription"
+        :items="apiEnvironmentItems"
+        :disabled="apiEnvironmentOverridden"
+      >
+        <template #title>
+          <v-icon start size="small" color="primary">cloud_sync</v-icon>
+          {{ t('setting.apiEnvironment') }}
+          <v-chip
+            v-if="activeApiEnvironment === 'staging'"
+            size="x-small"
+            color="warning"
+            class="ml-2"
+          >
+            {{ t('setting.apiEnvironmentStagingBadge') }}
+          </v-chip>
+        </template>
+      </SettingItemSelect>
+      <v-alert
+        v-if="apiEnvironmentRestartRequired"
+        type="warning"
+        variant="tonal"
+        density="compact"
+        class="mx-4 mt-1 mb-2"
+        data-testid="api-environment-restart-alert"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <span>{{ t('setting.apiEnvironmentRestartHint') }}</span>
+          <v-btn
+            size="small"
+            color="warning"
+            variant="flat"
+            data-testid="api-environment-restart-btn"
+            @click="onRelaunch"
+          >
+            {{ t('setting.apiEnvironmentRestartNow') }}
+          </v-btn>
+        </div>
+      </v-alert>
+    </template>
+
+    <v-alert
+      v-if="!developerMode && apiEnvironmentRestartRequired"
+      type="warning"
+      variant="tonal"
+      density="compact"
+      class="mx-4 mt-1 mb-2"
+      data-testid="api-environment-restart-alert"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <span>{{ t('setting.apiEnvironmentRestartHint') }}</span>
+        <v-btn
+          size="small"
+          color="warning"
+          variant="flat"
+          data-testid="api-environment-restart-btn"
+          @click="onRelaunch"
+        >
+          {{ t('setting.apiEnvironmentRestartNow') }}
+        </v-btn>
+      </div>
+    </v-alert>
+
     <!-- Streamer Mode -->
     <v-divider class="my-3" />
     <SettingItemSwitcher
@@ -237,6 +307,7 @@
 </template>
 
 <script lang="ts" setup>
+import { BaseServiceKey, resolveXmclApiEnvironment, XMCL_API_ENVIRONMENT_FLIGHT, XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT } from '@xmcl/runtime-api'
 import SettingCard from '@/components/SettingCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemSelect from '@/components/SettingItemSelect.vue'
@@ -245,6 +316,8 @@ import SettingItemHotkey from '@/components/SettingItemHotkey.vue'
 import { kCriticalStatus } from '@/composables/criticalStatus'
 import { useGetDataDirErrorText } from '@/composables/dataRootErrors'
 import { kEnvironment } from '@/composables/environment'
+import { kFlights } from '@/composables/flights'
+import { useService } from '@/composables/service'
 import { injection } from '@/util/inject'
 import { formatShortcutDisplay } from '@/util/shortcut'
 import { useDialog } from '../composables/dialog'
@@ -264,9 +337,12 @@ const { isNoEmptySpace, invalidGameDataPath } = injection(kCriticalStatus)
 const getDirErroText = useGetDataDirErrorText()
 const errorText = computed(() => isNoEmptySpace.value ? t('errors.DiskIsFull') : invalidGameDataPath.value ? getDirErroText(invalidGameDataPath.value) : undefined)
 const env = injection(kEnvironment)
+const flights = inject(kFlights, {})
+const { relaunch } = useService(BaseServiceKey)
 const {
   streamerMode,
   developerMode,
+  apiEnvironment,
   selectedLocale,
   replaceNative,
   disableTelemetry,
@@ -276,6 +352,37 @@ const {
   enableDedicatedGPUOptimization,
 } = useSettings()
 const { t } = useI18n()
+const activeApiEnvironment = computed(() =>
+  resolveXmclApiEnvironment(env.value?.apiEnvironment ?? flights[XMCL_API_ENVIRONMENT_FLIGHT]),
+)
+const apiEnvironmentOverridden = computed(() =>
+  Boolean(env.value?.apiEnvironmentOverridden ?? flights[XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT]),
+)
+const effectiveConfiguredApiEnvironment = computed(() =>
+  developerMode.value ? apiEnvironment.value : 'production',
+)
+const apiEnvironmentRestartRequired = computed(() =>
+  !apiEnvironmentOverridden.value &&
+  effectiveConfiguredApiEnvironment.value !== activeApiEnvironment.value,
+)
+const apiEnvironmentItems = computed(() => [
+  {
+    text: t('setting.apiEnvironmentProduction'),
+    value: 'production',
+  },
+  {
+    text: t('setting.apiEnvironmentStaging'),
+    value: 'staging',
+  },
+])
+const apiEnvironmentDescription = computed(() =>
+  apiEnvironmentOverridden.value
+    ? t('setting.apiEnvironmentOverriddenDescription')
+    : t('setting.apiEnvironmentDescription'),
+)
+const onRelaunch = () => {
+  void relaunch()
+}
 const quickActionShortcutHint = computed(() => t('commandPalette.openHint', { shortcut: formatShortcutDisplay(quickActionShortcut.value || '') }))
 const locales = computed(() => rawLocales.value.map(({ locale, name }) => ({ text: name, value: locale })))
 const replaceNativeItems = computed(() => [

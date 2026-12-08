@@ -1,5 +1,12 @@
 <template>
+  <div
+    v-if="webglUnavailable"
+    :style="{ width: `${width}px`, height: `${height}px` }"
+    @dragover="emit('dragover', $event)"
+    @drop="emit('drop', $event)"
+  />
   <canvas
+    v-else
     ref="canvasRef"
     @dragover="emit('dragover', $event)"
     @drop="emit('drop', $event)"
@@ -8,6 +15,7 @@
 
 <script lang=ts setup>
 import { IdleAnimation, SkinViewer, WalkingAnimation, RunningAnimation } from 'skinview3d'
+import { isWebGLContextCreationError } from '@/util/webgl'
 
 const props = withDefaults(defineProps<{
   width?: number
@@ -28,7 +36,8 @@ const props = withDefaults(defineProps<{
   animation: 'idle',
 })
 
-const canvasRef = ref(null)
+const canvasRef = ref<HTMLCanvasElement>()
+const webglUnavailable = ref(false)
 const data = {
   disposed: false,
 }
@@ -81,14 +90,20 @@ async function loadSkin() {
 }
 
 onMounted(() => {
-  viewer = new SkinViewer({
-    canvas: canvasRef.value!,
-    width: props.width,
-    height: props.height,
-    nameTag: props.name || undefined,
-    fov: 45,
-    zoom: 0.5,
-  })
+  try {
+    viewer = new SkinViewer({
+      canvas: canvasRef.value!,
+      width: props.width,
+      height: props.height,
+      nameTag: props.name || undefined,
+      fov: 45,
+      zoom: 0.5,
+    })
+  } catch (error) {
+    if (!isWebGLContextCreationError(error)) throw error
+    webglUnavailable.value = true
+    return
+  }
 
   viewer.animation = animationObject.value
   viewer.renderPaused = props.paused ?? false

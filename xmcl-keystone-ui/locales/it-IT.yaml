@@ -2011,6 +2011,15 @@ setting:
   darkThemeDescription: Scegli il tema chiaro o scuro
   developerMode: Modalità sviluppatore
   developerModeDescription: La modalità sviluppatore è destinata a testare i mod scritti personalmente
+  apiEnvironment: Ambiente API
+  apiEnvironmentDescription: Scegli a quale ambiente backend di XMCL connetterti. Staging utilizza server di test isolati e sessioni account separate; è necessario riavviare per applicare la modifica.
+  apiEnvironmentOverriddenDescription: 'Controllato dalla variabile d''ambiente XMCL_API_ENV per questa sessione.'
+  apiEnvironmentProduction: Produzione (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Connesso alle API XMCL Staging (api/ai/signaling-staging.xmcl.app). Fai clic per aprire le Impostazioni.
+  apiEnvironmentRestartHint: Riavvia XMCL per applicare il nuovo ambiente API.
+  apiEnvironmentRestartNow: Riavvia ora
   disableTelemetry: Disabilita telemetria
   disableTelemetryDescription: XMCL racoglie gli eventi di avvio del gioco e di accesso dell'utente.
   enableDedicatedGPUOptimization: Assegna GPU dedicata
@@ -2220,6 +2229,16 @@ setting:
   aiAgentApiKeyStored: Chiave salvata — digita per sostituire
   aiAgentBuiltin: Integrato
   aiAgentCustom: Personalizzato
+  agentControl: Controllo agente
+  agentControlDescription: Server MCP in loopback su questo computer. Non esegue l’accesso e non legge i token degli account. Un client locale può usare le istanze del launcher e modificare i file al loro interno.
+  agentControlEnabled: Attiva il controllo agente
+  agentControlEnabledDescription: Resta in ascolto su 127.0.0.1 mentre il launcher è in esecuzione. Disattivarlo ferma il server.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED sostituisce questo interruttore.
+  agentControlPort: Porta
+  agentControlPortDescription: 0 chiede al sistema operativo una porta libera. L’URL associato è mostrato sotto.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT sta usando la porta {port}.
+  agentControlEndpoint: Endpoint
+  agentControlEndpointOff: Non in ascolto
   useDesktopBackground: Usa lo sfondo corrente del desktop
   aiAgentApiKey: Chiave API dell'Agente IA
   aiAgentEndpoint: Endpoint dell'Agente IA
@@ -2351,6 +2370,7 @@ shared:
   copyFailed: Copia non riuscita
   copyFailedHint: Impossibile copiare negli appunti
   save: Salva
+  loading: 'Caricamento...'
 sidebar:
   pin: Fissa
   unpin: Sblocca
@@ -2991,3 +3011,97 @@ relative:
 resourceError:
   body: Impossibile analizzare "{path}" ({code}). Il file potrebbe essere danneggiato, bloccato o incompleto. Prova a scaricarlo di nuovo o a rimuoverlo.
   title: Impossibile leggere {file}
+instanceRepair:
+  disabledDependency: 'Una possibile dipendenza è installata ma disattivata: {file}. Controllane la versione prima di attivarla in Mod.'
+  heapOomAdvice: 'Questo report indica un esaurimento della memoria heap Java (OOM). Se si ripete, controlla le impostazioni di memoria prima di aumentare l’heap.'
+  title: 'Riparazione automatica della build'
+  statusScanning: 'Scansione...'
+  statusRepairing: 'Riparazione...'
+  statusIssues: '{count} problemi'
+  statusHealthy: 'Integro'
+  checking: 'Controllo file e configurazione...'
+  repairingStep: 'Riparazione e ripristino file...'
+  checkCore: 'Core di Minecraft e Modloader'
+  checkLibraries: 'Librerie e risorse di gioco'
+  checkJava: 'Ambiente runtime Java'
+  checkFiles: 'File del modpack e manifest'
+  checkMods: 'Mod, dipendenze e conflitti'
+  checkCrash: 'Analisi dell’ultimo crash report'
+  coreHealthy: 'Profilo versione verificato ({version})'
+  coreIssuesFound: '{count} componenti core o modloader richiedono riparazione'
+  issueUnresolvedVersion: 'Versione non risolta: {version}'
+  issueCorruptedVersionJar: 'JAR versione corrotto: {version}'
+  librariesHealthy: 'Tutte le librerie e risorse di gioco verificate'
+  librariesIssuesFound: 'Trovati {libs} problemi di librerie e {assets} di risorse'
+  issueLibrariesCount: '{count} librerie mancanti o corrotte'
+  issueAssetsCount: '{count} risorse mancanti o corrotte'
+  javaHealthy: 'Java compatibile attivo ({version})'
+  javaIssuesFound: 'Java {major} richiesto o configurato male'
+  issueJavaRequired: 'Richiede runtime Java {major}'
+  issueMemoryConfig: 'Allocazione RAM non valida o troppo bassa'
+  filesHealthy: 'Tutti i file manifest del modpack sono integri'
+  filesIssuesFound: '{count} file del modpack incompleti o corrotti'
+  modsHealthy: '{count} mod attive verificate senza conflitti'
+  modsIssuesFound: '{deps} dipendenze mancanti, {conflicts} conflitti tra mod'
+  missingDepLabel: 'Dipendenza mancante'
+  duplicateModLabel: 'Mod duplicata'
+  incompatibleModLabel: 'Loader incompatibile'
+  versionConflictLabel: 'Conflitto di versione'
+  crashHealthy: 'Nessun crash recente rilevato'
+  crashIssuesFound: '{count} cause di crash identificate nell’ultimo report'
+  deepReinstallTitle: 'Reinstallazione completa Core e Modloader'
+  deepReinstallDesc: 'Forza la reinstallazione del profilo versione, del modloader e verifica tutti i file principali'
+  rescan: 'Scansiona di nuovo'
+  fixSingle: 'Ripara'
+  copyReport: 'Copia report'
+  activityLog: 'Registro riparazione'
+  logScanStarted: 'Avviata diagnostica completa della build'
+  logScanFinished: 'Diagnostica completata ({count} problemi trovati)'
+  logStepDone: '{step} riparato ({count} elementi)'
+  logStepFailed: 'Errore durante la riparazione di {step}'
+  logMemoryBoosted: 'Limite RAM istanza aumentato a {memory} MB'
+  repairNow: 'Ripara selezionati ({count})'
+  forceRepair: 'Forza riparazione build'
+  bannerSuccess: 'Riparazione automatica completata ({count} elementi ripristinati). La build è pronta per l’avvio!'
+  bannerPartial: 'Riparazione completata, ma {remaining} problemi richiedono ancora attenzione.'
+  repairSuccessNotify: 'La build "{name}" è stata riparata e verificata con successo.'
+  repairPartialNotify: 'Riparazione completata con {remaining} problemi rimanenti.'
+
+shareProfile:
+  actionTooltip: 'Condividi link del modpack'
+  title: 'Condividi profilo modpack'
+  loginRequiredTitle: 'Accedi per condividere il tuo modpack'
+  loginRequiredDescription: 'Accedi con il tuo account XMCL per creare e aggiornare un link condivisibile del modpack per i tuoi amici.'
+  scanningMods: 'Scansione delle mod in questo profilo...'
+  whatWillBeUploadedTitle: 'Cosa viene caricato'
+  uploadDestinationNotice: 'Un leggero profilo JSON in testo semplice verrà archiviato sul cloud XMCL ({host}).'
+  uploadIncludes: 'Include: nome del profilo, versioni di Minecraft {mc} / mod loader e {count} riferimenti a mod scaricabili da Modrinth / CurseForge.'
+  uploadExcludes: 'Esclude: salvataggi, file di configurazione, pacchetti di risorse e mod solo locali.'
+  publicReadNotice: 'Chiunque abbia il link può importare e sincronizzare gli aggiornamenti senza accedere.'
+  includedModsCount: '{count} mod scaricabili'
+  skippedModsNotice: '{count} mod solo locali non possono essere scaricate da Modrinth/CurseForge e verranno ignorate'
+  linkReadyTitle: 'Link condivisibile pronto'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Copia link'
+  copied: 'Copiato'
+  friendPasteHint: 'Invia questo link al tuo amico: copiandolo e passando a XMCL (o incollandolo in XMCL), si aprirà automaticamente la finestra di importazione rimanendo sincronizzato.'
+  createLink: 'Crea link di condivisione'
+  updateLink: 'Aggiorna link'
+  stopSharing: 'Interrompi condivisione'
+  confirmStopSharing: 'Conferma interruzione'
+  previewFailed: 'Impossibile analizzare le mod del profilo.'
+  publishFailed: 'Impossibile pubblicare il link del profilo condiviso.'
+  deleteFailed: 'Impossibile eliminare il link del profilo condiviso.'
+  upstreamUpdateAvailable: 'Aggiornamento profilo condiviso disponibile (Rev. #{revision})'
+  upstreamUpdateHint: 'Fai clic per verificare le modifiche alle mod e sincronizzare questo profilo.'
+  upstreamUpToDate: 'Aggiornato con il profilo condiviso (Rev. #{revision})'
+  upstreamUpToDateHint: 'Fai clic per controllare gli aggiornamenti o risincronizzare dal link condiviso.'
+  manageMyShares: 'I miei profili condivisi'
+  togetherTabTitle: 'Profili condivisi'
+  togetherTabDescription: 'Gestisci i link dei profili modpack che hai condiviso con gli amici.'
+  noSharedLinksTitle: 'Nessun profilo condiviso'
+  noSharedLinksHint: 'Usa il pulsante Condividi in alto a destra in qualsiasi profilo per creare un link.'
+  updatedAtLabel: 'Aggiornato {time}'
+  linkedInstanceLabel: 'Collegato a: {name}'
+  overwriteWithCurrent: 'Aggiorna da "{name}"'
+  listFailed: 'Impossibile caricare i tuoi profili condivisi.'

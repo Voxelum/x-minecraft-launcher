@@ -13,7 +13,7 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { JavaValidation, validateJavaPath } from '~/java'
+import { getJavaExeFilePath, JavaValidation, validateJavaPath } from '~/java'
 import { getRestoreGate } from '~/infra/restoreGate'
 import { ensureClass } from './detectJVMArch'
 import { getJavaArch } from './detectJVMArch'
@@ -267,15 +267,73 @@ describe('JavaService discovery', () => {
     expect(service.state.all).toEqual([{ ...java17, valid: true, arch: 'x64' }])
   })
 
-  it('surfaces a version probe timeout without invalidating the cached runtime', async () => {
-    const javaPath = 'C:\\xmcl\\jre\\managed-runtime\\bin\\java.exe'
-    const record = { path: javaPath, version: '17', majorVersion: 17, valid: true, isInternal: true }
-    service.state.javaUpdate(record)
-    vi.mocked(resolveJavaWithDiagnostic).mockResolvedValueOnce({ stdout: '', stderr: '', timedOut: true })
+  const timedOut = { stdout: '', stderr: '', timedOut: true }
 
-    await expect(service.resolveJava(javaPath)).rejects.toThrow('Java version probe timed out')
+  it.each([
+    { path: 'C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\JAVA.EXE', expectedMajor: undefined },
+    { path: 'C:\\xmcl\\jre\\new-runtime\\bin\\javaw.exe', expectedMajor: 25 },
+  ])('resolves a slow Windows Java launcher on one longer retry (expected major=$expectedMajor)', async ({ path, expectedMajor }) => {
+    const java = { path, version: '25', majorVersion: 25 }
+    vi.mocked(resolveJavaWithDiagnostic).mockResolvedValueOnce(timedOut)
+    vi.mocked(resolveJava).mockResolvedValueOnce(java)
+
+    await expect(service.resolveJava(path, expectedMajor)).resolves.toEqual(java)
+    expect(resolveJavaWithDiagnostic).toHaveBeenCalledTimes(2)
+    expect(resolveJavaWithDiagnostic).toHaveBeenNthCalledWith(1, path, { timeout: 5000 })
+    expect(resolveJavaWithDiagnostic).toHaveBeenNthCalledWith(2, path, { timeout: 15000 })
+    expect(service.state.all).toContainEqual(expect.objectContaining({ ...java, valid: true }))
+    expect(service.warn).not.toHaveBeenCalled()
+  })
+
+  it.each([undefined, 17])('leaves the cache unchanged when both probes time out (expected major=%s)', async (expectedMajor) => {
+    const path = 'C:\\xmcl\\jre\\managed-runtime\\bin\\java.exe'
+    const record = { path, version: '17', majorVersion: 17, valid: true, isInternal: true }
+    service.state.javaUpdate({ ...record })
+    vi.mocked(resolveJavaWithDiagnostic).mockResolvedValueOnce(timedOut).mockResolvedValueOnce(timedOut)
+
+    const resolve = service.resolveJava(path, expectedMajor)
+    if (expectedMajor === undefined) {
+      await expect(resolve).resolves.toBeUndefined()
+    } else {
+      await expect(resolve).rejects.toMatchObject({
+        name: 'JavaVersionProbeTimeoutError',
+        message: 'Java version probe timed out after 20000 ms while validating Java 17',
+      })
+    }
+    expect(resolveJavaWithDiagnostic).toHaveBeenCalledTimes(2)
     expect(service.state.all).toEqual([record])
+    expect(service.warn).toHaveBeenCalledOnce()
+    expect(getJavaArch).not.toHaveBeenCalled()
     expect(remove).not.toHaveBeenCalled()
+  })
+
+  it('does not retry a timed-out probe of a user-selected Windows installer', async () => {
+    const path = 'C:\\Downloads\\winstall-Azul_Zulu_25_JDK.exe'
+    vi.mocked(resolveJavaWithDiagnostic).mockResolvedValueOnce(timedOut)
+
+    await expect(service.resolveJava(path)).resolves.toBeUndefined()
+    expect(resolveJavaWithDiagnostic).toHaveBeenCalledExactlyOnceWith(path, { timeout: 5000 })
+    expect(service.state.all).toEqual([])
+  })
+
+  it('continues refresh after timeouts, preserving cached Java and discovering other runtimes', async () => {
+    const slow = 'C:\\xmcl\\jre\\jre-legacy\\bin\\java.exe'
+    const healthy = { path: 'C:\\xmcl\\jre\\healthy\\bin\\java.exe', version: '21', majorVersion: 21 }
+    service.state.javaUpdate({ ...cached })
+    vi.mocked(readdirIfPresent).mockResolvedValueOnce(['jre-legacy', 'healthy'])
+    vi.mocked(getJavaExeFilePath).mockReturnValueOnce(slow).mockReturnValueOnce(healthy.path)
+    await vi.mocked(resolveJavaWithDiagnostic).withImplementation(
+      async (path) => path === healthy.path ? { java: healthy, stdout: '', stderr: '' } : timedOut,
+      async () => { await expect(service.refreshLocalJava()).resolves.toBeUndefined() },
+    )
+    expect(resolveJavaWithDiagnostic).toHaveBeenCalledWith(cached.path, { timeout: 5000 })
+    expect(resolveJavaWithDiagnostic).toHaveBeenCalledWith(slow, { timeout: 15000 })
+    expect(service.state.all).toEqual([
+      cached,
+      expect.objectContaining({ ...java17, valid: true }),
+      expect.objectContaining({ ...healthy, valid: true }),
+    ])
+    expect(service.warn).toHaveBeenCalledTimes(2)
   })
 
   it('rejects an unexpected major version before caching it', async () => {

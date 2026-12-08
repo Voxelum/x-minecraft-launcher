@@ -129,6 +129,9 @@ export class YggdrasilClient {
       },
       signal,
     })
+    if (response.status === 408 || response.status === 429 || response.status >= 500) {
+      throw new YggdrasilError(response.status, `${response.status}: Yggdrasil validation failed`)
+    }
     return response.ok
   }
 

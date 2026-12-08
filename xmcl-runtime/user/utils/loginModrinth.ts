@@ -2,7 +2,10 @@ import { LauncherApp } from '~/app'
 import { AnyError } from '@xmcl/utils'
 import { UserService } from '../UserService'
 import { ExternalCredentialService } from '~/credential/ExternalCredentialService'
-import { resolveXmclApiEndpoints } from '~/app/xmclApiBaseUrl'
+import {
+  resolveXmclApiEndpoints,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+} from '~/app/xmclApiBaseUrl'
 import { kFlights } from '~/infra'
 
 interface ModrinthOAuthResponse {
@@ -82,7 +85,11 @@ export async function loginModrinth(
     const flights = await app.registry.get(kFlights)
     const authUrl = new URL(
       '/modrinth/auth',
-      resolveXmclApiEndpoints(flights.xmclApiBaseUrl).common,
+      resolveXmclApiEndpoints(
+        flights.xmclApiBaseUrl,
+        undefined,
+        flights[XMCL_API_ENVIRONMENT_FLIGHT],
+      ).common,
     )
     authUrl.searchParams.set('code', code)
     authUrl.searchParams.set('redirect_uri', redirect_uri)

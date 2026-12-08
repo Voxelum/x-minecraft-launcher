@@ -119,6 +119,30 @@ describe('Instance Templates', () => {
       )).toBe(true)
     })
 
+    it('should handle xmcl-profile upstream comparison', () => {
+      const upstream1: InstanceUpstream = {
+        type: 'xmcl-profile',
+        id: 'aB3x9K2m',
+        url: 'https://api.xmcl.app/p/aB3x9K2m',
+        revision: 1,
+      }
+      const upstream2: InstanceUpstream = {
+        type: 'xmcl-profile',
+        id: 'aB3x9K2m',
+        url: 'https://api.xmcl.app/p/aB3x9K2m',
+        revision: 2,
+      }
+      const upstream3: InstanceUpstream = {
+        type: 'xmcl-profile',
+        id: 'otherId99',
+        url: 'https://api.xmcl.app/p/otherId99',
+        revision: 1,
+      }
+
+      expect(isUpstreamSameOrigin(upstream1, upstream2)).toBe(true)
+      expect(isUpstreamSameOrigin(upstream1, upstream3)).toBe(false)
+    })
+
     it('should match server upstream by host and port (default 25565)', () => {
       const a: InstanceUpstream = { type: 'server', host: 'mc.hypixel.net' }
       const b: InstanceUpstream = { type: 'server', host: 'mc.hypixel.net', port: 25565 }

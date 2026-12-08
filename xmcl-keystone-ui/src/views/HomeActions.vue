@@ -8,22 +8,10 @@
     class="grid xl:gap-4 gap-1 home-actions"
     :style="{
       'grid-template-columns': `repeat(${
-        isBedrock ? 2 : 5
+        isBedrock ? 2 : 4
       }, minmax(0, 1fr))`,
     }"
   >
-    <v-btn
-      v-if="!isBedrock"
-      data-testid="home-repair-action"
-      v-shared-tooltip="() => t('instanceRepair.title')"
-      icon
-      variant="text"
-      density="comfortable"
-      :aria-label="t('instanceRepair.title')"
-      @click="showRepairDialog(path)"
-    >
-      <v-icon> handyman </v-icon>
-    </v-btn>
     <v-btn
       v-if="!isBedrock"
       data-testid="home-screenshots-action"
@@ -64,13 +52,14 @@
 
     <v-btn
       v-if="!isBedrock"
-      v-shared-tooltip="() => t('modpack.export')"
+      data-testid="home-share-action"
+      v-shared-tooltip="() => t('shareProfile.actionTooltip')"
       icon
       variant="text"
       density="comfortable"
       :loading="isValidating"
-      :aria-label="t('modpack.export')"
-      to="/base-setting?target=modpack"
+      :aria-label="t('shareProfile.actionTooltip')"
+      @click="onShareClick"
     >
       <v-icon> share </v-icon>
     </v-btn>
@@ -81,6 +70,8 @@
 import { useService } from "@/composables";
 import { kInstance } from "@/composables/instance";
 import { kInstances } from "@/composables/instances";
+import { ShareProfileDialogKey } from "@/composables/instanceUpdate";
+import { kMultiplayerEntry } from "@/composables/multiplayerEntry";
 import { vRovingTabindex } from "@/directives/rovingTabindex";
 import { vSharedTooltip } from "@/directives/sharedTooltip";
 import { injection } from "@/util/inject";
@@ -89,7 +80,8 @@ import { isBedrockInstance } from "@xmcl/instance";
 import { useDialog } from "../composables/dialog";
 
 const { show: showScreenshots } = useDialog('screenshots')
-const { show: showRepairDialog } = useDialog<string | undefined>('instance-repair')
+const { show: showShareProfile } = useDialog(ShareProfileDialogKey)
+const { requestWith: requestXmclLogin } = injection(kMultiplayerEntry)
 const { path, instance } = injection(kInstance);
 const { isValidating } = injection(kInstances);
 const isBedrock = computed(() => isBedrockInstance(instance.value));
@@ -122,6 +114,19 @@ function showLogs() {
     return;
   }
   showLogDialog();
+}
+
+function onShareClick() {
+  requestXmclLogin(
+    () => {
+      showShareProfile(path.value);
+    },
+    {
+      icon: 'share',
+      title: t('shareProfile.loginRequiredTitle'),
+      description: t('shareProfile.loginRequiredDescription'),
+    },
+  );
 }
 </script>
 <style scoped>

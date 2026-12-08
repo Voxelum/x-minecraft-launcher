@@ -2082,6 +2082,15 @@ setting:
   devModeLabel: DEV
   developerMode: विकासकप्रणाली
   developerModeDescription: विकासकप्रणाली स्वकीयमोड्स परीक्षणाय अस्ति
+  apiEnvironment: API वातावरणम्
+  apiEnvironmentDescription: कस्मै XMCL पश्चाद्भाग-वातावरणाय संयोक्तव्यमिति चिनोतु। Staging पृथक् परीक्षण-वितरकान् पृथक् खाता-सत्राणि च उपयुङ्क्ते; प्रयोगाय पुनरारम्भः आवश्यकः।
+  apiEnvironmentOverriddenDescription: अस्मिन् सत्रे XMCL_API_ENV वातावरण-चरेण नियन्त्रितम्।
+  apiEnvironmentProduction: उत्पादनम् (xmcl.app)
+  apiEnvironmentStaging: 'परीक्षणम् (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API (api/ai/signaling-staging.xmcl.app) इत्यनेन संयोजितम्। व्यवस्थाः उद्घाटयितुं नुदतु।
+  apiEnvironmentRestartHint: नूतनं API वातावरणं प्रयोक्तुं XMCL पुनरारभतु।
+  apiEnvironmentRestartNow: अधुना पुनरारभतु
   disableTelemetry: टेलीमेट्री (Telemetry) निष्क्रियं करोतु
   disableTelemetryDescription: XMCL क्रीडाप्रवर्तनस्य प्रवेशस्य च घटनाः सङ्ग्रहीष्यति।
   enableDedicatedGPUOptimization: विशिष्टं GPU विनियुङ्क्त
@@ -2300,6 +2309,16 @@ setting:
   aiAgentApiKeyStored: कुञ्जी रक्षिता - परिवर्तयितुं टङ्कयतु
   aiAgentBuiltin: अन्तर्निर्मितम् (Built-in)
   aiAgentCustom: इष्टम्
+  agentControl: प्रतिनिधि-नियन्त्रणम्
+  agentControlDescription: अस्मिन् सङ्गणके लूपबैक-MCP-सेवकः। अयं न प्रविशति, खाता-टोकनानि न पठति च। स्थानीयः क्लायन्टः प्रारम्भकस्य उदाहरणानि उपयुज्य तेषु सञ्चिकाः सम्पादयितुं शक्नोति।
+  agentControlEnabled: प्रतिनिधि-नियन्त्रणं सक्षमं कुरु
+  agentControlEnabledDescription: प्रारम्भकस्य चलनकाले 127.0.0.1 इत्यत्र शृणोति। निष्क्रियीकरणेन सेवकः रुद्ध्यते।
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED एतत् स्विचम् अतिक्रामति।
+  agentControlPort: पोर्ट (Port)
+  agentControlPortDescription: 0 इत्यनेन संचालनतन्त्रं मुक्तं पोर्टं याचते। बद्धः URL अधः दृश्यते।
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT पोर्ट {port} उपयुङ्क्ते।
+  agentControlEndpoint: अन्त्यबिन्दुः
+  agentControlEndpointOff: न शृणोति
   appImageUpdateMode: AppImage नवीनीकरण स्वामित्वम्
   appImageExternalMode: बाह्यप्रबन्धकः / हस्तचालितप्रतिस्थापनम् (मूलभूतम्)
   appImageSelfMode: XMCL स्वप्रबन्धितम् (अहम् अस्य AppImage स्वामी अस्मि)
@@ -2408,6 +2427,7 @@ shared:
   unused: अप्रयुक्तम्
   failed: विफलम्
   view: पश्यतु
+  loading: 'आरोप्यते...'
 sidebar:
   pin: कीलयतु
   unpin: अकीलनं करोतु
@@ -2936,3 +2956,97 @@ localCollection:
   alreadyInCollection: योजितम्
   noMatchingMods: भवतः अन्वेषणेन सह कोऽपि मोडः न मिलति
   addSelectedMods: '{count} मोड्स योजयतु'
+instanceRepair:
+  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
+  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  title: Automatic Build Repair
+  statusScanning: Scanning...
+  statusRepairing: Repairing...
+  statusIssues: '{count} Issues'
+  statusHealthy: Healthy
+  checking: Checking files and configuration...
+  repairingStep: Repairing and restoring files...
+  checkCore: Minecraft Core & Modloader
+  checkLibraries: Libraries & Game Assets
+  checkJava: Java Runtime Environment
+  checkFiles: Modpack Files & Manifest
+  checkMods: Mods, Dependencies & Conflicts
+  checkCrash: Latest Crash Report Analysis
+  coreHealthy: 'Version profile verified ({version})'
+  coreIssuesFound: '{count} core or modloader component(s) need repair'
+  issueUnresolvedVersion: 'Unresolved version: {version}'
+  issueCorruptedVersionJar: 'Corrupted version JAR: {version}'
+  librariesHealthy: All libraries and game assets verified
+  librariesIssuesFound: '{libs} library and {assets} asset issue(s) found'
+  issueLibrariesCount: '{count} missing or corrupted libraries'
+  issueAssetsCount: '{count} missing or corrupted assets'
+  javaHealthy: 'Compatible Java active ({version})'
+  javaIssuesFound: 'Java {major} is required or misconfigured'
+  issueJavaRequired: 'Requires Java {major} runtime'
+  issueMemoryConfig: Invalid or low RAM allocation
+  filesHealthy: All modpack manifest files are intact
+  filesIssuesFound: '{count} unfinished or corrupted modpack file(s)'
+  modsHealthy: '{count} enabled mod(s) verified without conflicts'
+  modsIssuesFound: '{deps} missing dependencies, {conflicts} mod conflict(s)'
+  missingDepLabel: Missing dependency
+  duplicateModLabel: Duplicate mod
+  incompatibleModLabel: Incompatible loader
+  versionConflictLabel: Version conflict
+  crashHealthy: No recent crash issues detected
+  crashIssuesFound: '{count} crash cause(s) identified in latest report'
+  deepReinstallTitle: Deep Reinstall Core & Modloader
+  deepReinstallDesc: Force reinstall version profile, modloader, and verify all core game files
+  rescan: Re-scan
+  fixSingle: Fix
+  copyReport: Copy Report
+  activityLog: Repair Log
+  logScanStarted: Started comprehensive build diagnostics
+  logScanFinished: 'Diagnostics complete ({count} issue(s) found)'
+  logStepDone: 'Repaired {step} ({count} item(s))'
+  logStepFailed: 'Failed while repairing {step}'
+  logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
+  repairNow: 'Repair Selected ({count})'
+  forceRepair: Force Repair Build
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
+  bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
+  repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
+  repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'मॉडपैक्-सङ्केतं सहभाजतु'
+  title: 'मॉडपैक्-प्रोफाइलं सहभाजतु'
+  loginRequiredTitle: 'मॉडपैक् सहभाजनाय प्रवेशं कुरुत'
+  loginRequiredDescription: 'मित्रेभ्यः सहभाजनीयं मॉडपैक्-सङ्केतं निर्मातुं अद्यतनीकर्तुं च स्वकीयेन XMCL-खातेन प्रवेशं कुरुत।'
+  scanningMods: 'अस्मिन् प्रोफाइले मॉड्-सञ्चिकाः अन्विष्यन्ते...'
+  whatWillBeUploadedTitle: 'किम् आरोह्यते'
+  uploadDestinationNotice: 'लघु-पाठ्य-JSON-प्रोफाइल् XMCL-मेघे ({host}) संगृह्यते।'
+  uploadIncludes: 'अन्तर्भवति: प्रोफाइल्-नाम, Minecraft {mc} / मॉड्-लोडर् संस्करणानि, तथा Modrinth / CurseForge तः अवरोहणीयाः {count} मॉड्-सन्दर्भाः।'
+  uploadExcludes: 'न अन्तर्भवति: रक्षितानि जगन्ति, विन्यास-सञ्चिकाः, संसाधन-सङ्ग्रहाः, केवलं स्थानीय-मॉड्-सञ्चिकाश्च।'
+  publicReadNotice: 'सङ्केतधारकः कोऽपि प्रवेशं विना आयातयितुं अद्यतनानि च समकालयितुं शक्नोति।'
+  includedModsCount: '{count} अवरोहणीयाः मॉड्-सञ्चिकाः'
+  skippedModsNotice: '{count} स्थानीय-मॉड्-सञ्चिकाः Modrinth/CurseForge तः अवरोद्धुं न शक्यन्ते अतः त्यक्ष्यन्ते'
+  linkReadyTitle: 'सहभाजनीयः सङ्केतः सिद्धः'
+  revisionLabel: 'संस्करणम् #{revision}'
+  copyLink: 'सङ्केतं प्रतिलिखतु'
+  copied: 'प्रतिलिखितम्'
+  friendPasteHint: 'एतं सङ्केतं मित्राय प्रेषयतु — प्रतिलिख्य XMCL प्रति आगते (अथवा XMCL मध्ये स्थापिते) आयात-संवादः स्वयमेव उद्घाटितः भविष्यति।'
+  createLink: 'सहभाजन-सङ्केतं निर्मातु'
+  updateLink: 'सङ्केतम् अद्यतनीकरोतु'
+  stopSharing: 'सहभाजनं स्थगयतु'
+  confirmStopSharing: 'स्थगनं निश्चितं करोतु'
+  previewFailed: 'प्रोफाइल्-मॉड्-परीक्षणं विफलम्।'
+  publishFailed: 'सहभाजित-प्रोफाइल्-सङ्केत-प्रकाशनं विफलम्।'
+  deleteFailed: 'सहभाजित-प्रोफाइल्-सङ्केत-लोपनं विफलम्।'
+  upstreamUpdateAvailable: 'सहभाजित-प्रोफाइल्-अद्यतनम् उपलब्धम् (संस्करणम् #{revision})'
+  upstreamUpdateHint: 'मॉड्-परिवर्तनानि द्रष्टुं इदं प्रोफाइल् समकालयितुं च नुदतु।'
+  upstreamUpToDate: 'सहभाजित-प्रोफाइलेन सह अद्यतनितम् (संस्करणम् #{revision})'
+  upstreamUpToDateHint: 'अद्यतनानि परीक्षितुं वा पुनः समकालयितुं नुदतु।'
+  manageMyShares: 'मम सहभाजित-प्रोफाइलानि'
+  togetherTabTitle: 'सहभाजित-प्रोफाइलानि'
+  togetherTabDescription: 'मित्रैः सह सहभाजितान् मॉडपैक्-प्रोफाइल्-सङ्केतान् प्रबन्धयतु।'
+  noSharedLinksTitle: 'अद्यापि कोऽपि सहभाजितः प्रोफाइल् नास्ति'
+  noSharedLinksHint: 'सहभाजन-सङ्केतं निर्मातुं कस्यापि प्रोफाइलस्य उपरि-दक्षिणकोणे स्थितं सहभाजन-बटनं उपयुज्यताम्।'
+  updatedAtLabel: 'अद्यतनितम्: {time}'
+  linkedInstanceLabel: 'सम्बद्धम्: {name}'
+  overwriteWithCurrent: '"{name}" इत्यनेन अद्यतनीकरोतु'
+  listFailed: 'भवतः सहभाजित-प्रोफाइलानि आरोपयितुं विफलम्।'

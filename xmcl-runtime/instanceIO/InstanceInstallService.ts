@@ -43,7 +43,7 @@ import { unwatchFile, watchFile, type Stats } from 'fs'
 import { ensureDir, pathExists, readJSON, readJson, remove, rename, rmdir, stat, unlink, writeFile, writeJson } from 'fs-extra'
 import { basename, dirname, join, relative, resolve } from 'path'
 import { Inject, LauncherApp, LauncherAppKey } from '~/app'
-import { ZipManager, kTasks, type Tasks } from '~/infra'
+import { kTasks, type Tasks } from '~/infra'
 import { InstanceService } from '~/instance/InstanceService'
 import { InstanceModsGroupService } from '~/instance/InstanceModsGroupService'
 import { kDownloadOptions } from '~/network'
@@ -253,7 +253,6 @@ export class InstanceInstallService extends AbstractService implements IInstance
 
     const curseforgeClient = this.curseforgeClient
     const modrinthClient = this.modrinthClient
-    const zipManager = await this.app.registry.getOrCreate(ZipManager)
     const resourceToUpdate: Array<{
       hash: string
       metadata: ResourceMetadata
@@ -402,7 +401,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
             .getIfPresent(kPeerFacade)
             .then((peers) => peers?.getHttpDownloadUrl(url)),
         unzipFiles: (payloads, finished, signal) =>
-          unzipInstanceFiles(zipManager, payloads, finished, signal, tracker),
+          unzipInstanceFiles(payloads, finished, signal, tracker),
         downloadFiles: (payloads, finished, signal) =>
           downloadInstanceFiles(
             payloads.map((value) => ({

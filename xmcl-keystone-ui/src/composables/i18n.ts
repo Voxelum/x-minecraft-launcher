@@ -1,5 +1,9 @@
 import { createCommunityTranslator } from './communityTranslation'
-import { resolveXmclApiEndpoints, Settings } from '@xmcl/runtime-api'
+import {
+  resolveXmclApiEndpoints,
+  Settings,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+} from '@xmcl/runtime-api'
 import { Ref } from 'vue'
 import { useLocale } from 'vuetify'
 import { kFlights, useI18nSearchFlights } from './flights'
@@ -76,7 +80,11 @@ export function useAutoI18nCommunityContent(allowLocale: string[] = []) {
     }
 
     return translateCommunityContent(
-      resolveXmclApiEndpoints(flights.xmclApiBaseUrl).common,
+      resolveXmclApiEndpoints(
+        flights.xmclApiBaseUrl,
+        undefined,
+        flights[XMCL_API_ENVIRONMENT_FLIGHT],
+      ).common,
       type, id, locale.value,
     )
   }

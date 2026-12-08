@@ -275,6 +275,13 @@ export function classifyInstance(instance: Instance, strategy: AutoGroupStrategy
       color: 'linear-gradient(135deg, #F59E0B 0%, #EAB308 100%)',
     }
   }
+  if (upstream?.type === 'xmcl-profile') {
+    return {
+      name: 'XMCL Shared',
+      icon: 'share',
+      color: 'linear-gradient(135deg, #14B8A6 0%, #3B82F6 100%)',
+    }
+  }
   if (instance.server) {
     return {
       name: 'Servers',

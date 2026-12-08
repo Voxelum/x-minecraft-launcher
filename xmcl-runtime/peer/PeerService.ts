@@ -14,7 +14,10 @@ import { Inject, LauncherApp, LauncherAppKey, kGameDataPath } from '~/app'
 import { ExposeServiceKey, ServiceStateManager, StatefulService } from '~/service'
 import { kPeerFacade } from './PeerServiceFacade'
 import { kClientToken, kFlights, launcherSessionId } from '~/infra'
-import { resolveXmclApiEndpoints } from '~/app/xmclApiBaseUrl'
+import {
+  resolveXmclApiEndpoints,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+} from '~/app/xmclApiBaseUrl'
 import { kSettings } from '~/settings'
 import { XmclAccountService } from '~/xmclAccount'
 import { kMultiplayerHostFactory, type MultiplayerHost } from './MultiplayerHost'
@@ -184,10 +187,13 @@ export class PeerService extends StatefulService<PeerState> implements IPeerServ
     const resourcePath = (await this.app.registry.get(kGameDataPath))()
     const sessionId = await this.app.registry.get(kClientToken)
     const flights = await this.app.registry.get(kFlights)
-    const signalingBaseUrl = resolveXmclApiEndpoints(flights.xmclApiBaseUrl, () =>
-      this.app
-        .getLogger('MultiplayerApi')
-        .warn('Ignoring invalid xmclApiUrl flight; using default XMCL API origins.'),
+    const signalingBaseUrl = resolveXmclApiEndpoints(
+      flights.xmclApiBaseUrl,
+      () =>
+        this.app
+          .getLogger('MultiplayerApi')
+          .warn('Ignoring invalid xmclApiUrl flight; using default XMCL API origins.'),
+      flights[XMCL_API_ENVIRONMENT_FLIGHT],
     ).signaling
     return {
       appDataPath: this.app.appDataPath,

@@ -1972,6 +1972,15 @@ setting:
   darkThemeDescription: Қараңғы немесе жарық тақырыпты таңдаңыз
   developerMode: Әзірлеуші режимі
   developerModeDescription: Әзірлеуші режимі өз модтарыңызды тестеу үшін
+  apiEnvironment: API ортасы
+  apiEnvironmentDescription: Қосылатын XMCL сервер ортасын таңдаңыз. Staging оқшауланған тест серверлерін және бөлек тіркелгі сессияларын пайдаланады; қолдану үшін қайта іске қосу қажет.
+  apiEnvironmentOverriddenDescription: Бұл сессияда XMCL_API_ENV орта айнымалысы арқылы басқарылады.
+  apiEnvironmentProduction: Өндірістік (xmcl.app)
+  apiEnvironmentStaging: 'Тест ортасы (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API ортасына қосылған (api/ai/signaling-staging.xmcl.app). Баптауларды ашу үшін басыңыз.
+  apiEnvironmentRestartHint: Жаңа API ортасын қолдану үшін XMCL-ді қайта іске қосыңыз.
+  apiEnvironmentRestartNow: Қазір қайта іске қосу
   disableTelemetry: Телеметрияны өшіру
   disableTelemetryDescription: XMCL ойынды іске қосу және пайдаланушы кіру оқиғаларын жинайды.
   enableDedicatedGPUOptimization: Арнайы графикалық процессорды тағайындау
@@ -2197,6 +2206,16 @@ setting:
   aiAgentApiKeyStored: Кілт сақталды — ауыстыру үшін теріңіз
   aiAgentBuiltin: Кірістірілген
   aiAgentCustom: Жеке
+  agentControl: Агентті басқару
+  agentControlDescription: Осы компьютердегі жергілікті MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды. Жергілікті клиент лаунчер инстанстарын пайдаланып, ішіндегі файлдарды өңдей алады.
+  agentControlEnabled: Агентті басқаруды қосу
+  agentControlEnabledDescription: Лаунчер жұмыс істеп тұрғанда 127.0.0.1 мекенжайын тыңдайды. Өшіру серверді тоқтатады.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED осы ауыстырғышты алмастырады.
+  agentControlPort: Порт
+  agentControlPortDescription: 0 операциялық жүйеден бос порт сұрайды. Байланған URL төменде көрсетіледі.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} портын қолданады.
+  agentControlEndpoint: Соңғы нүкте
+  agentControlEndpointOff: Тыңдамайды
   appImageUpdateMode: AppImage жаңартуларын басқару
   appImageExternalMode: Сыртқы менеджер / қолмен ауыстыру (әдепкі)
   appImageSelfMode: XMCL өзіндік басқаруы (осы AppImage-ді өзім басқарамын)
@@ -2305,6 +2324,7 @@ shared:
   unused: пайдаланылмаған
   failed: Сәтсіз
   view: Көру
+  loading: 'Жүктелуде...'
 sidebar:
   pin: Бекіту
   unpin: Бекітуді алып тастау
@@ -2936,3 +2956,97 @@ localCollection:
   alreadyInCollection: Қосылған
   noMatchingMods: Іздеуіңізге сәйкес модтар жоқ
   addSelectedMods: '{count} мод қосу'
+instanceRepair:
+  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
+  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  title: Automatic Build Repair
+  statusScanning: Scanning...
+  statusRepairing: Repairing...
+  statusIssues: '{count} Issues'
+  statusHealthy: Healthy
+  checking: Checking files and configuration...
+  repairingStep: Repairing and restoring files...
+  checkCore: Minecraft Core & Modloader
+  checkLibraries: Libraries & Game Assets
+  checkJava: Java Runtime Environment
+  checkFiles: Modpack Files & Manifest
+  checkMods: Mods, Dependencies & Conflicts
+  checkCrash: Latest Crash Report Analysis
+  coreHealthy: 'Version profile verified ({version})'
+  coreIssuesFound: '{count} core or modloader component(s) need repair'
+  issueUnresolvedVersion: 'Unresolved version: {version}'
+  issueCorruptedVersionJar: 'Corrupted version JAR: {version}'
+  librariesHealthy: All libraries and game assets verified
+  librariesIssuesFound: '{libs} library and {assets} asset issue(s) found'
+  issueLibrariesCount: '{count} missing or corrupted libraries'
+  issueAssetsCount: '{count} missing or corrupted assets'
+  javaHealthy: 'Compatible Java active ({version})'
+  javaIssuesFound: 'Java {major} is required or misconfigured'
+  issueJavaRequired: 'Requires Java {major} runtime'
+  issueMemoryConfig: Invalid or low RAM allocation
+  filesHealthy: All modpack manifest files are intact
+  filesIssuesFound: '{count} unfinished or corrupted modpack file(s)'
+  modsHealthy: '{count} enabled mod(s) verified without conflicts'
+  modsIssuesFound: '{deps} missing dependencies, {conflicts} mod conflict(s)'
+  missingDepLabel: Missing dependency
+  duplicateModLabel: Duplicate mod
+  incompatibleModLabel: Incompatible loader
+  versionConflictLabel: Version conflict
+  crashHealthy: No recent crash issues detected
+  crashIssuesFound: '{count} crash cause(s) identified in latest report'
+  deepReinstallTitle: Deep Reinstall Core & Modloader
+  deepReinstallDesc: Force reinstall version profile, modloader, and verify all core game files
+  rescan: Re-scan
+  fixSingle: Fix
+  copyReport: Copy Report
+  activityLog: Repair Log
+  logScanStarted: Started comprehensive build diagnostics
+  logScanFinished: 'Diagnostics complete ({count} issue(s) found)'
+  logStepDone: 'Repaired {step} ({count} item(s))'
+  logStepFailed: 'Failed while repairing {step}'
+  logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
+  repairNow: 'Repair Selected ({count})'
+  forceRepair: Force Repair Build
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
+  bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
+  repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
+  repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'Модпак сілтемесімен бөлісу'
+  title: 'Модпак профилімен бөлісу'
+  loginRequiredTitle: 'Модпакпен бөлісу үшін кіріңіз'
+  loginRequiredDescription: 'Достарыңызға арналған ортақ модпак сілтемесін жасау және жаңарту үшін XMCL аккаунтына кіріңіз.'
+  scanningMods: 'Осы профильдегі модтар сканерленуде...'
+  whatWillBeUploadedTitle: 'Не жүктеледі'
+  uploadDestinationNotice: 'Жеңіл мәтіндік JSON профилі XMCL бұлтында ({host}) сақталады.'
+  uploadIncludes: 'Қамтиды: профиль атауы, Minecraft {mc} / мод жүктегіш нұсқалары және Modrinth / CurseForge-тен жүктелетін {count} мод сілтемесі.'
+  uploadExcludes: 'Қамтымайды: сақталған әлемдер, конфигурация файлдары, ресурс бумалары және тек жергілікті модтар.'
+  publicReadNotice: 'Сілтемесі бар кез келген адам кірмей-ақ импорттап, жаңартуларды синхрондай алады.'
+  includedModsCount: '{count} жүктелетін мод'
+  skippedModsNotice: '{count} жергілікті модты Modrinth/CurseForge-тен жүктеу мүмкін емес, сондықтан өткізіп жіберіледі'
+  linkReadyTitle: 'Ортақ сілтеме дайын'
+  revisionLabel: 'Нұсқа #{revision}'
+  copyLink: 'Сілтемені көшіру'
+  copied: 'Көшірілді'
+  friendPasteHint: 'Осы сілтемені досыңызға жіберіңіз — оны көшіріп, XMCL-ге ауысқанда (немесе XMCL-ге қойғанда) импорт терезесі автоматты ашылып, синхрондау сақталады.'
+  createLink: 'Ортақ сілтеме жасау'
+  updateLink: 'Сілтемені жаңарту'
+  stopSharing: 'Бөлісуді тоқтату'
+  confirmStopSharing: 'Тоқтатуды растау'
+  previewFailed: 'Профиль модтарын тексеру сәтсіз аяқталды.'
+  publishFailed: 'Ортақ профиль сілтемесін жариялау сәтсіз аяқталды.'
+  deleteFailed: 'Ортақ профиль сілтемесін жою сәтсіз аяқталды.'
+  upstreamUpdateAvailable: 'Ортақ профиль жаңартуы қолжетімді (Нұсқа #{revision})'
+  upstreamUpdateHint: 'Мод өзгерістерін көріп, осы профильді синхрондау үшін басыңыз.'
+  upstreamUpToDate: 'Ортақ профильмен жаңартылған (Нұсқа #{revision})'
+  upstreamUpToDateHint: 'Жаңартуларды тексеру немесе ортақ сілтемеден қайта синхрондау үшін басыңыз.'
+  manageMyShares: 'Менің ортақ профильдерім'
+  togetherTabTitle: 'Ортақ профильдер'
+  togetherTabDescription: 'Достарыңызбен бөліскен модпак профиль сілтемелерін басқарыңыз.'
+  noSharedLinksTitle: 'Әзірге ортақ профильдер жоқ'
+  noSharedLinksHint: 'Ортақ сілтеме жасау үшін кез келген профильдің жоғарғы оң жағындағы Бөлісу түймесін басыңыз.'
+  updatedAtLabel: 'Жаңартылды: {time}'
+  linkedInstanceLabel: 'Байланысқан: {name}'
+  overwriteWithCurrent: '«{name}» арқылы жаңарту'
+  listFailed: 'Ортақ профильдеріңізді жүктеу сәтсіз аяқталды.'

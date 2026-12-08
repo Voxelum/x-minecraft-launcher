@@ -79,115 +79,168 @@
         :items="vendors"
       />
 
-      <v-divider class="mt-4 mb-1" />
+      <v-divider class="my-4" />
 
-      <!-- Installed Java Profiles -->
-      <v-list class="overflow-y-auto" max-height="1050">
-        <div
-          v-for="(item, index) in javas"
-          :key="item.path"
-          class="java-profile-item"
-          :class="{ 'has-divider': index !== javas.length - 1 }"
-        >
-          <v-list-item class="mt-4" :color="item.valid ? 'primary' : 'error'">
-            <template #prepend>
-              <v-avatar
-                rounded="lg"
-                :color="item.valid ? 'primary' : 'orange'"
-                :variant="item.valid ? 'flat' : 'tonal'"
-              >
-                <span class="font-weight-bold">
-                  {{ item.majorVersion || '?' }}
-                </span>
-              </v-avatar>
-            </template>
-
-            <v-list-item-title v-if="item.valid" class="flex items-center gap-2">
-              Java {{ item.version }}
-              <v-chip
-                v-if="item.arch"
-                class="h-[20px]"
-                color="orange"
-                size="small"
-                label
-                variant="outlined"
-              >
-                {{ item.arch }}
-              </v-chip>
-              <v-chip
-                v-shared-tooltip="
-                  () => t(item.isInternal ? 'java.internalJavaHint' : 'java.importedJavaHint')
-                "
-                class="installed-java-type h-[20px]"
-                :color="item.isInternal ? 'green' : 'blue'"
-                size="small"
-                label
-              >
-                {{ t(item.isInternal ? 'java.internalJava' : 'java.importedJava') }}
-              </v-chip>
-            </v-list-item-title>
-            <v-list-item-title v-else>
-              {{ t('java.invalid') }}
-            </v-list-item-title>
-            <v-list-item-subtitle>{{ item.path }}</v-list-item-subtitle>
-
-            <template #append>
-              <v-btn
-                v-if="item.valid"
-                v-shared-tooltip="() => t('java.openFolder')"
-                icon
-                variant="text"
-                size="small"
-                @click.stop="showItemInDirectory(item.path)"
-              >
-                <v-icon>folder_open</v-icon>
-              </v-btn>
-              <v-btn
-                v-shared-tooltip="() => t('shared.delete')"
-                icon
-                variant="text"
-                size="small"
-                color="red"
-                @click.stop="onRemoveJava(item)"
-              >
-                <v-icon>delete</v-icon>
-              </v-btn>
-            </template>
-          </v-list-item>
-
-          <div class="grid grid-cols-1 lg:grid-cols-1 gap-4 pl-18 pr-4 pt-4">
-            <div>
-              <div class="font-weight-medium mb-2">
-                <v-icon start size="small">settings_applications</v-icon>
-                {{ t('instance.vmOptions') }}
-              </div>
-              <v-text-field
-                :model-value="item.vmOptions?.join(' ') ?? ''"
-                variant="outlined"
-                density="compact"
-                hide-details
-                :placeholder="t('instance.vmOptionsHint')"
-                @update:model-value="(value) => onVmOptionsChange(item, value)"
-              />
-            </div>
-            <div>
-              <div class="font-weight-medium mb-2">
-                <v-icon start size="small">terminal</v-icon>
-                {{ t('instance.prependCommand') }}
-              </div>
-              <v-text-field
-                :model-value="item.prependCommand ?? ''"
-                variant="outlined"
-                density="compact"
-                hide-details
-                :placeholder="t('instance.prependCommandHint')"
-                @update:model-value="(value) => onPrependCommandChange(item, value)"
-              />
-            </div>
+      <!-- Global Default JVM Options & Prepend Command -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <div class="font-weight-medium mb-2">
+            <v-icon start size="small">settings_applications</v-icon>
+            {{ t('instance.vmOptions') }}
           </div>
+          <v-text-field
+            v-model="vmOptions"
+            variant="outlined"
+            density="compact"
+            hide-details
+            :placeholder="t('instance.vmOptionsHint')"
+          />
         </div>
-      </v-list>
+        <div>
+          <div class="font-weight-medium mb-2">
+            <v-icon start size="small">terminal</v-icon>
+            {{ t('instance.prependCommand') }}
+          </div>
+          <v-text-field
+            v-model="prependCommand"
+            variant="outlined"
+            density="compact"
+            hide-details
+            :placeholder="t('instance.prependCommandHint')"
+          />
+        </div>
+      </div>
+
+      <!-- Per-Java Override Button -->
+      <div class="flex justify-end mt-4">
+        <v-btn variant="tonal" color="primary" @click="perJavaDialogOpen = true">
+          <v-icon start>tune</v-icon>
+          {{ t('setting.javaPerVersionOverride') }}
+        </v-btn>
+      </div>
     </SettingCard>
+
+    <!-- Per-Java Profiles Override Dialog -->
+    <v-dialog v-model="perJavaDialogOpen" max-width="760" scrollable>
+      <v-card max-height="70vh" class="flex flex-col">
+        <v-card-title class="flex items-center gap-3 px-5 py-4 shrink-0">
+          <v-icon>dns</v-icon>
+          <span>{{ t('setting.javaPerVersionOverride') }}</span>
+          <v-spacer />
+          <v-btn icon variant="text" size="small" @click="perJavaDialogOpen = false">
+            <v-icon>close</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-divider />
+        <v-card-text class="visible-scroll px-5 py-4 overflow-y-auto">
+          <v-list class="transparent-list pa-0">
+            <div
+              v-for="(item, index) in javas"
+              :key="item.path"
+              class="java-profile-item"
+              :class="{ 'has-divider': index !== javas.length - 1 }"
+            >
+              <v-list-item class="px-0" :color="item.valid ? 'primary' : 'error'">
+                <template #prepend>
+                  <v-avatar
+                    rounded="lg"
+                    :color="item.valid ? 'primary' : 'orange'"
+                    :variant="item.valid ? 'flat' : 'tonal'"
+                  >
+                    <span class="font-weight-bold">
+                      {{ item.majorVersion || '?' }}
+                    </span>
+                  </v-avatar>
+                </template>
+
+                <v-list-item-title v-if="item.valid" class="flex items-center gap-2">
+                  Java {{ item.version }}
+                  <v-chip
+                    v-if="item.arch"
+                    class="h-[20px]"
+                    color="orange"
+                    size="small"
+                    label
+                    variant="outlined"
+                  >
+                    {{ item.arch }}
+                  </v-chip>
+                  <v-chip
+                    v-shared-tooltip="
+                      () => t(item.isInternal ? 'java.internalJavaHint' : 'java.importedJavaHint')
+                    "
+                    class="installed-java-type h-[20px]"
+                    :color="item.isInternal ? 'green' : 'blue'"
+                    size="small"
+                    label
+                  >
+                    {{ t(item.isInternal ? 'java.internalJava' : 'java.importedJava') }}
+                  </v-chip>
+                </v-list-item-title>
+                <v-list-item-title v-else>
+                  {{ t('java.invalid') }}
+                </v-list-item-title>
+                <v-list-item-subtitle>{{ item.path }}</v-list-item-subtitle>
+
+                <template #append>
+                  <v-btn
+                    v-if="item.valid"
+                    v-shared-tooltip="() => t('java.openFolder')"
+                    icon
+                    variant="text"
+                    size="small"
+                    @click.stop="showItemInDirectory(item.path)"
+                  >
+                    <v-icon>folder_open</v-icon>
+                  </v-btn>
+                  <v-btn
+                    v-shared-tooltip="() => t('shared.delete')"
+                    icon
+                    variant="text"
+                    size="small"
+                    color="red"
+                    @click.stop="onRemoveJava(item)"
+                  >
+                    <v-icon>delete</v-icon>
+                  </v-btn>
+                </template>
+              </v-list-item>
+
+              <div class="grid grid-cols-1 lg:grid-cols-1 gap-4 pl-14 pr-2 pt-3">
+                <div>
+                  <div class="font-weight-medium mb-2">
+                    <v-icon start size="small">settings_applications</v-icon>
+                    {{ t('instance.vmOptions') }}
+                  </div>
+                  <v-text-field
+                    :model-value="item.vmOptions?.join(' ') ?? ''"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    :placeholder="vmOptions || t('instance.vmOptionsHint')"
+                    @update:model-value="(value) => onVmOptionsChange(item, value)"
+                  />
+                </div>
+                <div>
+                  <div class="font-weight-medium mb-2">
+                    <v-icon start size="small">terminal</v-icon>
+                    {{ t('instance.prependCommand') }}
+                  </div>
+                  <v-text-field
+                    :model-value="item.prependCommand ?? ''"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    :placeholder="prependCommand || t('instance.prependCommandHint')"
+                    @update:model-value="(value) => onPrependCommandChange(item, value)"
+                  />
+                </div>
+              </div>
+            </div>
+          </v-list>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -199,7 +252,7 @@ import { injection } from '@/util/inject'
 import { javaVendors, kJavaContext } from '@/composables/java'
 import { shouldClearPinOnRemove } from '@/util/javaPin'
 import SettingCard from '@/components/SettingCard.vue'
-import { useGlobalSettings } from '@/composables/setting'
+import { kGlobalLaunchOptionsDraft, useGlobalSettings } from '@/composables/setting'
 import { useEventListener } from '@vueuse/core'
 import SettingJavaMemory from './SettingJavaMemory.vue'
 import SettingJavaMemoryAssign from './SettingJavaMemoryAssign.vue'
@@ -217,12 +270,15 @@ const {
   globalJava,
   globalPreferredJavaVendor,
   defaultPreferredJavaVendor,
+  globalPrependCommand,
+  globalVmOptions,
   setGlobalJavaSettings,
 } = useGlobalSettings()
 const { show: showInstaller } = useDialog('java-installer')
 const { all: javas, update: updateJava, remove: removeJava } = injection(kJavaContext)
 
 const javaPickerOpen = ref(false)
+const perJavaDialogOpen = ref(false)
 const emptyJava: JavaRecord = {
   path: '',
   version: '',
@@ -235,6 +291,9 @@ const assignMemory = ref(globalAssignMemory.value)
 const minMem = ref(globalMinMemory.value)
 const maxMem = ref(globalMaxMemory.value)
 const preferredVendor = ref(globalPreferredJavaVendor.value)
+const sharedLaunchOptionsDraft = inject(kGlobalLaunchOptionsDraft, undefined)
+const vmOptions = sharedLaunchOptionsDraft?.vmOptions ?? ref(globalVmOptions.value.join(' '))
+const prependCommand = sharedLaunchOptionsDraft?.prependCommand ?? ref(globalPrependCommand.value)
 const vendors = computed(() =>
   javaVendors.map((vendor) => ({
     text: vendor.title,
@@ -250,11 +309,12 @@ function onPickJava(value: JavaRecord) {
 }
 
 function onPrependCommandChange(item: JavaRecord, value: string) {
-  updateJava(item, value.trim(), item.vmOptions)
+  const trimmed = value.trim()
+  updateJava(item, trimmed || undefined, item.vmOptions)
 }
 
 function onVmOptionsChange(item: JavaRecord, value: string) {
-  const vmOptions = value.trim() ? value.trim().split(/\s+/) : []
+  const vmOptions = value.trim() ? value.trim().split(/\s+/) : undefined
 
   updateJava(item, item.prependCommand, vmOptions)
 }
@@ -274,6 +334,8 @@ onMounted(() => {
   maxMem.value = globalMaxMemory.value
   preferredJavaPath.value = globalJava.value
   preferredVendor.value = globalPreferredJavaVendor.value
+  vmOptions.value = globalVmOptions.value.join(' ')
+  prependCommand.value = globalPrependCommand.value
 })
 
 function save() {
@@ -283,6 +345,8 @@ function save() {
     globalMinMemory: minMem.value,
     globalJava: preferredJavaPath.value,
     globalPreferredJavaVendor: preferredVendor.value,
+    globalVmOptions: vmOptions.value.trim() ? vmOptions.value.trim().split(/\s+/) : [],
+    globalPrependCommand: prependCommand.value.trim(),
   })
 }
 
