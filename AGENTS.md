@@ -15,9 +15,10 @@
   raw URLs:
   - From scratch E2E (`e2e/artifacts/screenshots/en/<slug>/`): run
     `scripts/post-screenshots.sh <spec-slug>`.
-  - From `chrome-devtools` CLI (`take_screenshot`): create a public gist with
-    `gh gist create --public <png...>` and embed each file's `raw_url` in the
-    PR body/comment.
+  - From `chrome-devtools` CLI (`take_screenshot`): host PNGs in a public gist
+    (via `gh gist create --public` for text/README + git push with
+    `gh auth git-credential`, since `gh gist create` rejects binary PNGs) and
+    embed each file's `raw_url` in the PR body/comment.
 - If the environment truly cannot launch a GUI (e.g. headless runner), state
   that explicitly in the PR instead of omitting screenshots silently.
 - Run `pnpm check`, `pnpm lint`, and the narrowest relevant automated tests
