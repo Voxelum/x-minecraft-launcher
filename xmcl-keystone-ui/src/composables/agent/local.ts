@@ -167,21 +167,35 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
   }
 
   async function applyAgentEvent(event: AgentLoopEvent) {
-    if (event.type === 'message_update') {
-      if (event.message.role !== 'assistant') return
-      const message = fromPiMessage(event.message)
-      if (!message || message.role !== 'assistant') return
-      if (streamingIndex < 0) {
-        streamingIndex = messages.value.length
-        messages.value = [...messages.value, message]
-      } else {
-        const next = messages.value.slice()
-        next[streamingIndex] = message
-        messages.value = next
+      if (event.type === 'message_update') {
+        if (event.message.role !== 'assistant') return
+        const message = fromPiMessage(event.message)
+        if (!message || message.role !== 'assistant') return
+        if (streamingIndex < 0) {
+          streamingIndex = messages.value.length
+          messages.value = [...messages.value, message]
+        } else {
+          const next = messages.value.slice()
+          next[streamingIndex] = message
+          messages.value = next
+        }
+        const deltaEvent: AgentRunEvent = {
+          type: 'message_delta',
+          message,
+          delta: contentText(event.message.content),
+          runId: currentRunId,
+          seq: ++eventSeq,
+        }
+        const last = events.value[events.value.length - 1]
+        if (last?.type === 'message_delta') {
+          const next = events.value.slice()
+          next[next.length - 1] = deltaEvent
+          events.value = next
+        } else {
+          events.value = [...events.value, deltaEvent]
+        }
+        return
       }
-      appendEvent({ type: 'message_delta', message, delta: contentText(event.message.content) })
-      return
-    }
     if (event.type === 'message_end') {
       const message = fromPiMessage(event.message)
       if (!message || message.role === 'user') return
@@ -437,6 +451,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
 
       currentRunId = permissionScope
       eventSeq = 0
+      streamingIndex = -1
       events.value = []
       runError.value = ''
 
@@ -519,7 +534,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
           stopReason = 'aborted'
         } else if (last?.stopReason === 'error') {
           outcome = 'failed'
-          runError.value = last.errorMessage ?? ''
+          runError.value = last.errorMessage || 'Agent request failed'
         }
       } catch (error) {
         outcome = (signal?.aborted || controller.signal.aborted) ? 'aborted' : 'failed'
@@ -533,6 +548,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         if (activeAbortController === controller) activeAbortController = undefined
         if (activeRunPromise === loopPromise) activeRunPromise = undefined
         if (activeBuiltInContext === builtInContext) activeBuiltInContext = undefined
+        streamingIndex = -1
         running.value = false
         appendEvent(runError.value
           ? { type: 'error', state: outcome, error: runError.value }
@@ -554,6 +570,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
       }
       throw error
     } finally {
+      streamingIndex = -1
       if (activeRunTelemetry === telemetry) activeRunTelemetry = undefined
     }
   }
