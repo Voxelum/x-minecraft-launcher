@@ -199,6 +199,20 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     if (event.type === 'message_end') {
       const message = fromPiMessage(event.message)
       if (!message || message.role === 'user') return
+      const isEmptyAssistant =
+        message.role === 'assistant' &&
+        !message.content &&
+        !message.reasoningContent &&
+        !(message.toolCalls && message.toolCalls.length > 0)
+      if (isEmptyAssistant) {
+        if (streamingIndex >= 0) {
+          const next = messages.value.slice()
+          next.splice(streamingIndex, 1)
+          messages.value = next
+          streamingIndex = -1
+        }
+        return
+      }
       if (streamingIndex >= 0 && message.role === 'assistant') {
         const next = messages.value.slice()
         next[streamingIndex] = message

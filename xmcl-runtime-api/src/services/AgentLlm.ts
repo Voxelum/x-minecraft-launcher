@@ -320,6 +320,9 @@ function buildOpenAICompletionsPayload(model: LlmModelConfig, context: LlmReques
       const text = msg.content.filter((p): p is LlmTextPart => p.type === 'text').map(p => p.text).join('')
       const reasoning = msg.content.filter((p): p is LlmThinkingPart => p.type === 'thinking').map(p => p.thinking).join('')
       const toolCalls = msg.content.filter((p): p is LlmToolCallPart => p.type === 'toolCall')
+      if (!text && !reasoning && toolCalls.length === 0) {
+        continue
+      }
       const entry: Record<string, unknown> = {
         role: 'assistant',
         content: text || null,
