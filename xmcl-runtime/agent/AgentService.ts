@@ -7,6 +7,7 @@ import {
   isLocalAgentEndpoint,
   type AgentConversationKey,
   type AgentMessage,
+  type AgentOneShotToolCallOptions,
   type AgentProviderApi,
   type AgentProviderSettings,
   type AgentRunTrace,
@@ -27,6 +28,7 @@ import { sanitizeAgentEndpoint, sanitizeAgentLog } from './debug'
 import { AgentArtifactStore } from './artifacts'
 import { AgentDocumentStore, kAgentDocumentDirectory } from './documents'
 import { AgentHistoryStore } from './history'
+import { executeOneShotToolCall } from './llmClient'
 
 export { SECRET_SERVICE as AGENT_SECRET_SERVICE } from './apiKey'
 
@@ -43,6 +45,7 @@ export class AgentService extends AbstractService implements IAgentService {
   private artifacts = new AgentArtifactStore(join(this.app.appDataPath, 'agent', 'artifacts'))
   private documents: AgentDocumentStore
   private agentLogger = this.app.getLogger('Agent', 'agent')
+  private oneShotAbortControllers = new Map<string, AbortController>()
   private apiKeys = new AgentApiKeyStore(this.app.secretStorage, async () => {
     const settings = await this.app.registry.get(kSettings)
     return settings.agentEndpoint || DEFAULT_AGENT_ENDPOINT
@@ -188,6 +191,35 @@ export class AgentService extends AbstractService implements IAgentService {
 
   async reportRunTrace(trace: AgentRunTrace) {
     this.app.emit('agent-run-trace', trace)
+  }
+
+  async runOneShotToolCall<TArgs extends Record<string, unknown> = Record<string, unknown>>(
+    options: AgentOneShotToolCallOptions,
+  ): Promise<TArgs> {
+    const runId = options.runId || randomUUID()
+    const controller = new AbortController()
+    this.oneShotAbortControllers.set(runId, controller)
+    try {
+      return await executeOneShotToolCall<TArgs>(options, {
+        resolveProvider: () => this[kResolvedAgentProvider](),
+        resolveXmclAuth: async (request) => {
+          const service = await this.app.registry.getOrCreate(XmclAccountService)
+          return service[kXmclSessionAuthorization](request)
+        },
+        signal: controller.signal,
+      })
+    } finally {
+      if (this.oneShotAbortControllers.get(runId) === controller) {
+        this.oneShotAbortControllers.delete(runId)
+      }
+    }
+  }
+
+  async abortOneShotToolCall(runId: string): Promise<void> {
+    const controller = this.oneShotAbortControllers.get(runId)
+    if (controller) {
+      controller.abort()
+    }
   }
 
   private logAgent(message: string) {

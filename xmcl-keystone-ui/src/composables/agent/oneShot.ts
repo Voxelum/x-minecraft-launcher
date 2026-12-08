@@ -1,12 +1,11 @@
 import {
-  DEFAULT_AGENT_API,
+  AgentServiceKey,
   type AgentId,
-  type AgentProviderApi,
 } from '@xmcl/runtime-api'
-import type { Context, Tool } from '@earendil-works/pi-ai'
-import { buildAgentSystemPrompt, createXmclBuiltInPayload, type AgentPromptSessionContext, type XmclBuiltInAgentContext } from './prompt'
-import { createAgentModel, resolveAgentTransportBaseUrl } from './protocol'
-import { resolveAgentProviderApi } from './local'
+import type { Tool } from '@earendil-works/pi-ai'
+import { useService } from '../service'
+import { buildAgentSystemPrompt, type AgentPromptSessionContext, type XmclBuiltInAgentContext } from './prompt'
+import { createAgentId } from './protocol'
 import type { useAgentSettings } from './settings'
 
 export interface OneShotToolCallOptions {
@@ -39,10 +38,6 @@ export async function runOneShotToolCall<TArgs extends Record<string, unknown> =
 
   const locale = options.locale ?? 'en'
   const isBuiltin = settings.mode.value === 'builtin'
-  const api: AgentProviderApi = isBuiltin ? DEFAULT_AGENT_API : settings.resolvedApi.value
-  const providerApi = resolveAgentProviderApi(api)
-  const transportModel = createAgentModel(resolveAgentTransportBaseUrl(api), settings.resolvedModel.value, api)
-
   const systemPrompt = buildAgentSystemPrompt({
     role: options.role,
     locale,
@@ -50,43 +45,36 @@ export async function runOneShotToolCall<TArgs extends Record<string, unknown> =
     readonly: false,
     sessionContext: options.sessionContext,
   })
-  const builtInContext: XmclBuiltInAgentContext = {
-    promptVersion: 1,
-    agentType: options.agentId,
-    locale,
-    sessionContext: options.sessionContext,
-  }
+  const builtInContext: XmclBuiltInAgentContext | undefined = isBuiltin
+    ? {
+        promptVersion: 1,
+        agentType: options.agentId,
+        locale,
+        sessionContext: options.sessionContext,
+      }
+    : undefined
 
-  const context: Context = {
-    systemPrompt,
-    messages: [{ role: 'user', content: options.userPrompt, timestamp: Date.now() }],
-    tools: [tool],
+  const agentService = useService(AgentServiceKey)
+  const runId = createAgentId()
+  const onAbort = () => {
+    void agentService.abortOneShotToolCall(runId).catch(() => undefined)
   }
+  signal?.addEventListener('abort', onAbort, { once: true })
 
-  const stream = providerApi.streamSimple(transportModel, context, {
-    apiKey: 'runtime-managed',
-    signal,
-    onPayload: isBuiltin
-      ? payload => createXmclBuiltInPayload(payload, builtInContext)
-      : undefined,
-  })
-
-  const message = await stream.result()
-  if (signal?.aborted || message.stopReason === 'aborted') {
-    const error = new Error('Request aborted')
-    error.name = 'AbortError'
-    throw error
+  try {
+    return await agentService.runOneShotToolCall<TArgs>({
+      agentId: options.agentId,
+      systemPrompt,
+      userPrompt: options.userPrompt,
+      tool: {
+        name: tool.name,
+        description: tool.description,
+        parameters: tool.parameters as unknown as Record<string, unknown>,
+      },
+      builtInContext: builtInContext as unknown as Record<string, unknown> | undefined,
+      runId,
+    })
+  } finally {
+    signal?.removeEventListener('abort', onAbort)
   }
-  if (message.stopReason === 'error') {
-    throw new Error(message.errorMessage || 'Agent request failed')
-  }
-
-  const toolCall = message.content.find(
-    (part): part is Extract<(typeof message.content)[number], { type: 'toolCall' }> =>
-      part.type === 'toolCall' && part.name === tool.name,
-  )
-  if (!toolCall) {
-    throw new Error(`The AI did not call ${tool.name}.`)
-  }
-  return toolCall.arguments as TArgs
 }

@@ -338,6 +338,21 @@ export type AgentRunFailureCode =
 
 export type AgentProviderStatusClass = 'none' | '1xx' | '2xx' | '3xx' | '4xx' | '5xx' | 'other'
 
+export interface AgentOneShotToolDefinition {
+  name: string
+  description: string
+  parameters: Record<string, unknown>
+}
+
+export interface AgentOneShotToolCallOptions {
+  agentId: AgentId
+  systemPrompt: string
+  userPrompt: string
+  tool: AgentOneShotToolDefinition
+  builtInContext?: Record<string, unknown>
+  runId?: string
+}
+
 export interface AgentService {
   getProviderSettings(): Promise<AgentProviderSettings>
   setProviderSettings(input: UpdateAgentProviderSettings): Promise<void>
@@ -356,6 +371,8 @@ export interface AgentService {
   readDocument(id: string): Promise<AgentDocument>
   importLegacyConversation(input: LegacyConversationImport): Promise<'imported' | 'exists'>
   reportRunTrace(trace: AgentRunTrace): Promise<void>
+  runOneShotToolCall<TArgs extends Record<string, unknown> = Record<string, unknown>>(options: AgentOneShotToolCallOptions): Promise<TArgs>
+  abortOneShotToolCall(runId: string): Promise<void>
 }
 
 export const AgentServiceKey: ServiceKey<AgentService> = 'AgentService'
