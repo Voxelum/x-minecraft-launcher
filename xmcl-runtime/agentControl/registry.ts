@@ -14,6 +14,8 @@ import {
 import type { ZodType } from 'zod'
 import type { LauncherPort } from './port'
 import {
+  curseforgeFilesSchema,
+  curseforgeSearchSchema,
   customCssSetSchema,
   importModpackSchema,
   installApplySchema,
@@ -22,6 +24,7 @@ import {
   instanceOnlySchema,
   instancesCreateSchema,
   instancesDeleteSchema,
+  instancesEditSchema,
   launchSchema,
   logsReadSchema,
   modsDiagnoseSchema,
@@ -30,6 +33,7 @@ import {
   noInputSchema,
   parseInput,
   processStopSchema,
+  resourceToggleSchema,
   runtimeInstallSchema,
   taskIdSchema,
   vfsDeleteSchema,
@@ -153,6 +157,36 @@ export const agentCommands: readonly AgentCommand[] = [
               hint: 'minecraft is empty, so runtime_install uses the launcher default version. Delete this instance and create it again with minecraft and fabricLoader.',
             }),
       })
+    },
+  },
+  {
+    name: 'instances_edit',
+    description:
+      'Update an existing instance name, Minecraft version, mod loader versions ("latest" resolves to the concrete version, empty string "" clears a loader), Java executable path, or JVM memory limits.',
+    inputSchema: instancesEditSchema,
+    async run(raw, deps) {
+      const input = parseInput('instances_edit', instancesEditSchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.editInstance) {
+        return failure(
+          agentError('unavailable', 'Instance editing is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.editInstance({
+            ...input.data,
+            instanceId: id,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
     },
   },
   {
@@ -355,7 +389,7 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'modrinth_search',
     description:
-      'Search Modrinth for projects. Pass instanceId so results match that instance Minecraft version and loader. Each hit.best.ref is a modrinth:<projectId>@<versionId> ready for install_plan. Nothing is downloaded.',
+      'Search Modrinth for projects (mods by default, or pass projectType: "resourcepack" | "shader" | "modpack" | "datapack"). Pass instanceId so results match that instance Minecraft version and (for mods/modpacks) loader. Each hit.best.ref is a modrinth:<projectId>@<versionId> ready for install_plan. Nothing is downloaded.',
     inputSchema: modrinthSearchSchema,
     async run(raw, deps) {
       const input = parseInput('modrinth_search', modrinthSearchSchema, raw)
@@ -369,6 +403,7 @@ export const agentCommands: readonly AgentCommand[] = [
           await deps.port.searchModrinth({
             query: input.data.query,
             instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
+            projectType: input.data.projectType,
             limit: input.data.limit,
             signal: deps.signal,
           }),
@@ -381,7 +416,7 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'modrinth_versions',
     description:
-      'List Modrinth versions for a project id or slug. With instanceId, only versions for that Minecraft version and loader are returned. Each version.ref is ready for install_plan.',
+      'List Modrinth versions for a project id or slug. With instanceId, versions are filtered to that Minecraft version and (for mods/modpacks; skipped for shaders, resource packs, and datapacks) loader. Each version.ref is ready for install_plan.',
     inputSchema: modrinthVersionsSchema,
     async run(raw, deps) {
       const input = parseInput('modrinth_versions', modrinthVersionsSchema, raw)
@@ -394,6 +429,73 @@ export const agentCommands: readonly AgentCommand[] = [
         return success(
           await deps.port.listModrinthVersions({
             project: input.data.project,
+            instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
+            limit: input.data.limit,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_search',
+    description:
+      'Search CurseForge for projects (classId 6 = Mods by default; 12 Resource Packs, 17 Worlds, 4471 Modpacks, 6552 Shaders). Pass instanceId to filter by Minecraft version and (for mods) loader. Each file.ref is curseforge:<projectId>/<fileId> ready for install_plan / install_stage.',
+    inputSchema: curseforgeSearchSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_search', curseforgeSearchSchema, raw)
+      if (!input.ok) return input.result
+      if (input.data.instanceId) {
+        const scope = scoped(deps, asInstanceId(input.data.instanceId))
+        if ('code' in scope) return failure(scope)
+      }
+      if (!deps.port.searchCurseforge) {
+        return failure(
+          agentError('unavailable', 'CurseForge search is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.searchCurseforge({
+            query: input.data.query,
+            instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
+            classId: input.data.classId,
+            limit: input.data.limit,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'curseforge_files',
+    description:
+      'List CurseForge files for a projectId. With instanceId, filters by Minecraft version and (for mods) loader. Each file.ref is curseforge:<projectId>/<fileId> ready for install_plan / install_stage.',
+    inputSchema: curseforgeFilesSchema,
+    async run(raw, deps) {
+      const input = parseInput('curseforge_files', curseforgeFilesSchema, raw)
+      if (!input.ok) return input.result
+      if (input.data.instanceId) {
+        const scope = scoped(deps, asInstanceId(input.data.instanceId))
+        if ('code' in scope) return failure(scope)
+      }
+      if (!deps.port.listCurseforgeFiles) {
+        return failure(
+          agentError('unavailable', 'CurseForge file listing is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.listCurseforgeFiles({
+            projectId: input.data.projectId,
             instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
             limit: input.data.limit,
             signal: deps.signal,
@@ -427,7 +529,7 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'install_stage',
     description:
-      'Stage a market ref and, by default, its required Modrinth dependencies. Optional dependencies stay out unless includeOptional names them. A blocked plan stages nothing. Nothing is copied until install_apply.',
+      'Stage a market ref. Defaults to kind "mod" (staging the ref plus required dependencies unless dependencies is "none"). Pass kind "resourcepack", "shaderpack", or "save" to stage non-mod market assets. Nothing is copied until install_apply.',
     inputSchema: installStageSchema,
     async run(raw, deps) {
       const input = parseInput('install_stage', installStageSchema, raw)
@@ -438,6 +540,7 @@ export const agentCommands: readonly AgentCommand[] = [
         await deps.port.stageMarket({
           instanceId: asInstanceId(input.data.instanceId),
           ref: input.data.ref,
+          kind: input.data.kind,
           dependencies: input.data.dependencies,
           includeOptional: input.data.includeOptional,
           signal: deps.signal,
@@ -455,6 +558,30 @@ export const agentCommands: readonly AgentCommand[] = [
       const scope = scoped(deps, asInstanceId(input.data.instanceId))
       if ('code' in scope) return failure(scope)
       return success(await deps.port.installStatus(asInstanceId(input.data.instanceId)))
+    },
+  },
+  {
+    name: 'install_discard',
+    description: 'Discard the pending install manifest for an instance without applying it.',
+    inputSchema: instanceOnlySchema,
+    async run(raw, deps) {
+      const input = parseInput('install_discard', instanceOnlySchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.discardInstall) {
+        return failure(
+          agentError('unavailable', 'Discarding install manifests is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(await deps.port.discardInstall(id))
+      } catch (error) {
+        return failure(caught(error))
+      }
     },
   },
   {
@@ -721,6 +848,59 @@ export const agentCommands: readonly AgentCommand[] = [
       }
       try {
         return success(await deps.port.setCustomCss(input.data))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'resource_toggle',
+    description:
+      'Enable, disable, or stage-remove a mod, resource pack, or shader pack in an instance. Removals are staged into the install manifest (apply with install_apply).',
+    inputSchema: resourceToggleSchema,
+    async run(raw, deps) {
+      const input = parseInput('resource_toggle', resourceToggleSchema, raw)
+      if (!input.ok) return input.result
+      const id = asInstanceId(input.data.instanceId)
+      const scope = scoped(deps, id)
+      if ('code' in scope) return failure(scope)
+      if (!deps.port.toggleResource) {
+        return failure(
+          agentError('unavailable', 'Resource toggling is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.toggleResource({
+            instanceId: id,
+            kind: input.data.kind,
+            name: input.data.name,
+            action: input.data.action,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'system_info',
+    description: 'Read host OS, CPU, memory, and disk info for diagnostics.',
+    inputSchema: noInputSchema,
+    async run(raw, deps) {
+      const input = parseInput('system_info', noInputSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.getSystemInfo) {
+        return failure(
+          agentError('unavailable', 'System info is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(await deps.port.getSystemInfo())
       } catch (error) {
         return failure(caught(error))
       }

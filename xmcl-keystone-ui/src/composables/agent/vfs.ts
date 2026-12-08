@@ -300,3 +300,118 @@ export function summarizeVfsTextChange(before: string, after: string, limit = 8)
   }
   return { changedLines, details, truncated: changedLines * 2 > details.length }
 }
+function grepSnippet(line: string, matchIndex: number) {
+  if (line.length <= 400) return line
+  const contentLength = 394
+  const start = Math.min(Math.max(0, matchIndex - 120), line.length - contentLength)
+  const end = start + contentLength
+  return `${start > 0 ? '...' : ''}${line.slice(start, end)}${end < line.length ? '...' : ''}`
+}
+
+export interface AgentInstanceGrepSources {
+  listConfigs: () => Promise<string[]>
+  readConfig: (file: string) => Promise<string>
+  listLogs: () => Promise<string[]>
+  readLog: (file: string) => Promise<string>
+  listCrashReports: () => Promise<string[]>
+  readCrashReport: (file: string) => Promise<string>
+  listServerLogs: () => Promise<string[]>
+  readServerLog: (file: string) => Promise<string>
+}
+
+const MAX_CONFIG_GREP_BYTES = 512 * 1024
+const MAX_LOG_GREP_BYTES = 2 * 1024 * 1024
+
+export async function grepAgentInstanceFiles(
+  input: {
+    pattern: string
+    path?: string
+    ignoreCase?: boolean
+    offset?: number
+    limit?: number
+  },
+  sources: AgentInstanceGrepSources,
+): Promise<{
+  matches: Array<{ file: string; line: number; text: string }>
+  offset: number
+  limit: number
+  hasMore: boolean
+}> {
+  if (!input.pattern) throw new Error('pattern must not be empty')
+  let expression: RegExp
+  try {
+    expression = new RegExp(input.pattern, input.ignoreCase ? 'i' : '')
+  } catch (error) {
+    throw new Error(`Invalid search pattern "${input.pattern}": ${error instanceof Error ? error.message : String(error)}`)
+  }
+
+  const normalizedPath = String(input.path ?? '')
+    .replace(/\\/g, '/')
+    .replace(/^\/+|\/+$/g, '')
+  const offset = input.offset ?? 0
+  const limit = input.limit ?? 200
+
+  let vfsPrefix: string
+  let subPath: string
+  let files: string[]
+  let readFile: (file: string) => Promise<string>
+  let maxBytes: number
+
+  if (normalizedPath === 'logs' || normalizedPath.startsWith('logs/')) {
+    vfsPrefix = 'logs'
+    subPath = normalizedPath === 'logs' ? '' : normalizedPath.slice('logs/'.length)
+    files = filterAgentLogFiles(await sources.listLogs())
+    readFile = sources.readLog
+    maxBytes = MAX_LOG_GREP_BYTES
+  } else if (normalizedPath === 'crash-reports' || normalizedPath.startsWith('crash-reports/')) {
+    vfsPrefix = 'crash-reports'
+    subPath = normalizedPath === 'crash-reports' ? '' : normalizedPath.slice('crash-reports/'.length)
+    files = filterAgentLogFiles(await sources.listCrashReports())
+    readFile = sources.readCrashReport
+    maxBytes = MAX_LOG_GREP_BYTES
+  } else if (normalizedPath === 'server/logs' || normalizedPath.startsWith('server/logs/')) {
+    vfsPrefix = 'server/logs'
+    subPath = normalizedPath === 'server/logs' ? '' : normalizedPath.slice('server/logs/'.length)
+    files = filterAgentLogFiles(await sources.listServerLogs())
+    readFile = sources.readServerLog
+    maxBytes = MAX_LOG_GREP_BYTES
+  } else {
+    vfsPrefix = 'config'
+    subPath = normalizedPath.replace(/^config\/?/, '')
+    files = await sources.listConfigs()
+    readFile = sources.readConfig
+    maxBytes = MAX_CONFIG_GREP_BYTES
+  }
+
+  const matchedFiles = files.filter(
+    (file) => !subPath || file === subPath || file.startsWith(`${subPath}/`),
+  )
+  const matches: Array<{ file: string; line: number; text: string }> = []
+  let seen = 0
+
+  for (const file of matchedFiles) {
+    let content = await readFile(file).catch(() => '')
+    if (!content) continue
+    if (content.length > maxBytes) {
+      if (vfsPrefix === 'config') continue
+      // For large log files, scan the tail up to maxBytes so recent errors remain searchable
+      content = content.slice(-maxBytes)
+    }
+    for (const [index, line] of content.split('\n').entries()) {
+      expression.lastIndex = 0
+      const match = expression.exec(line)
+      if (!match) continue
+      if (seen >= offset && matches.length < limit) {
+        matches.push({
+          file: `${vfsPrefix}/${file}`,
+          line: index + 1,
+          text: grepSnippet(line, match.index),
+        })
+      }
+      seen++
+      if (seen > offset + limit) return { matches, offset, limit, hasMore: true }
+    }
+  }
+
+  return { matches, offset, limit, hasMore: false }
+}

@@ -1,3 +1,4 @@
+import os from 'node:os'
 import { access, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import {
@@ -15,17 +16,31 @@ import { asInstanceId } from '@xmcl/runtime-api'
 import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
 import { resolveLoaderSentinels, type LoaderCatalog } from './loaderResolve'
-import type { InstanceSummary, LauncherPort, ModrinthVersionChoice } from './port'
+import type {
+  CurseforgeFileSummary,
+  InstanceSummary,
+  LauncherPort,
+  ModrinthVersionChoice,
+  SystemInfoSummary,
+} from './port'
 
 export interface XmclControlServices {
   instances: {
     getSharedInstancesState(): Promise<{
       instances: Array<{ path: string; name: string; runtime?: object; version?: string }>
-      all: Record<string, { runtime?: object; version?: string }>
+      all: Record<string, { name?: string; runtime?: object; version?: string }>
     }>
     createInstance(options: { name: string; runtime?: Record<string, string> }): Promise<string>
     deleteInstance?(path: string, deleteData?: boolean): Promise<void>
-    editInstance?(options: { instancePath: string; version: string }): Promise<void>
+    editInstance?(options: {
+      instancePath: string
+      name?: string
+      runtime?: Record<string, string>
+      version?: string
+      java?: string
+      minMemory?: number
+      maxMemory?: number
+    }): Promise<void>
   }
   loaders?: LoaderCatalog
   users?: {
@@ -52,6 +67,58 @@ export interface XmclControlServices {
       query?: { loaders?: string[]; gameVersions?: string[] },
       signal?: AbortSignal,
     ): Promise<ProjectVersion[]>
+    getProject?(projectId: string, signal?: AbortSignal): Promise<{ project_type?: string }>
+  }
+  curseforge?: {
+    searchMods(
+      options: {
+        searchFilter?: string
+        classId?: number
+        gameVersion?: string
+        modLoaderType?: number
+        pageSize?: number
+      },
+      signal?: AbortSignal,
+    ): Promise<{
+      data: Array<{
+        id: number
+        slug: string
+        name: string
+        summary: string
+        classId?: number | null
+        downloadCount: number
+        latestFiles?: Array<{
+          id: number
+          modId: number
+          fileName: string
+          displayName: string
+          gameVersions: string[]
+          releaseType: number
+          fileDate: string
+        }>
+      }>
+      pagination?: { totalCount?: number }
+    }>
+    getModFiles(
+      options: {
+        modId: number
+        gameVersion?: string
+        modLoaderType?: number
+        pageSize?: number
+      },
+      signal?: AbortSignal,
+    ): Promise<{
+      data: Array<{
+        id: number
+        modId: number
+        fileName: string
+        displayName: string
+        gameVersions: string[]
+        releaseType: number
+        fileDate: string
+      }>
+    }>
+    hasApiKey?: () => boolean
   }
   install: {
     stageInstanceFiles(options: {
@@ -67,6 +134,7 @@ export interface XmclControlServices {
       | undefined
     >
     applyInstanceInstallManifest(path: string): Promise<void>
+    discardInstanceInstallManifest?(path: string): Promise<void>
   }
   modpack: {
     importModpack(path: string): Promise<{ instancePath: string }>
@@ -107,6 +175,17 @@ export interface XmclControlServices {
   }
   mods?: {
     installToServer(instancePath: string, files: string[]): Promise<void>
+    enable?(options: { path: string; files: string[] }): Promise<void>
+    disable?(options: { path: string; files: string[] }): Promise<void>
+    watch?(instancePath: string): Promise<{
+      files: Array<{
+        fileName: string
+        name?: string
+        path: string
+        hash?: string
+        size?: number
+      }>
+    }>
     getInstalledMods?(instancePath: string): Promise<Array<{
       fileName: string
       enabled: boolean
@@ -138,6 +217,8 @@ export interface XmclControlServices {
         fileName: string
         name?: string
         path: string
+        hash?: string
+        size?: number
       }>
     }>
   }
@@ -147,6 +228,8 @@ export interface XmclControlServices {
         fileName: string
         name?: string
         path: string
+        hash?: string
+        size?: number
       }>
     }>
   }
@@ -161,6 +244,19 @@ export interface XmclControlServices {
         lastPlayed?: number
       }>
     >
+  }
+  options?: {
+    getGameOptions(instancePath: string): Promise<{ resourcePacks?: string[] }>
+    editGameSetting?(options: { instancePath: string; resourcePacks?: string[] }): Promise<void>
+    getShaderOptions(instancePath: string): Promise<{ shaderPack?: string }>
+    editShaderOptions?(options: { instancePath: string; shaderPack: string }): Promise<void>
+    getIrisShaderOptions?(instancePath: string): Promise<Record<string, string>>
+    editIrisShaderOptions?(options: { instancePath: string; shaderPack: string }): Promise<void>
+    getOculusShaderOptions?(instancePath: string): Promise<Record<string, string>>
+    editOculusShaderOptions?(options: { instancePath: string; shaderPack: string }): Promise<void>
+  }
+  system?: {
+    getSystemInfo(): Promise<SystemInfoSummary>
   }
   theme?: {
     getCustomCss(): Promise<string>
@@ -250,6 +346,21 @@ async function marketContext(services: XmclControlServices, instanceId?: string)
   return instanceContext(runtimeFields(state.all[instanceId]))
 }
 
+function expandQueryLoaders(context: { minecraft: string; loaders: string[] }): string[] {
+  if (
+    context.minecraft === '1.20.1' &&
+    context.loaders.includes('neoforge') &&
+    !context.loaders.includes('forge')
+  ) {
+    return [...context.loaders, 'forge']
+  }
+  return context.loaders
+}
+
+function usesModLoaderFilter(projectType?: string): boolean {
+  return projectType !== 'shader' && projectType !== 'resourcepack' && projectType !== 'datapack'
+}
+
 function catalogFailure(error: unknown): never {
   const status =
     error && typeof error === 'object' && 'status' in error ? ` status ${String((error as { status: unknown }).status)}` : ''
@@ -258,6 +369,118 @@ function catalogFailure(error: unknown): never {
     code: 'unavailable',
     retryable: true,
   })
+}
+
+const CURSEFORGE_LOADER_TYPE: Record<string, number> = {
+  forge: 1,
+  fabric: 4,
+  quilt: 5,
+  neoforge: 6,
+}
+
+function curseforgeLoaderType(loaders: string[]): number | undefined {
+  for (const loader of loaders) {
+    const mapped = CURSEFORGE_LOADER_TYPE[loader]
+    if (mapped !== undefined) return mapped
+  }
+  return undefined
+}
+
+function curseforgeFileSummary(file: {
+  id: number
+  modId: number
+  fileName: string
+  displayName: string
+  gameVersions: string[]
+  releaseType: number
+  fileDate: string
+}): CurseforgeFileSummary {
+  return {
+    fileId: file.id,
+    projectId: file.modId,
+    fileName: file.fileName,
+    displayName: file.displayName,
+    gameVersions: file.gameVersions,
+    releaseType: file.releaseType,
+    fileDate: file.fileDate,
+    ref: `curseforge:${file.modId}/${file.id}`,
+  }
+}
+
+function curseforgeFailure(error: unknown): never {
+  const status =
+    error && typeof error === 'object' && 'statusCode' in error
+      ? Number((error as { statusCode: unknown }).statusCode)
+      : error && typeof error === 'object' && 'status' in error
+        ? Number((error as { status: unknown }).status)
+        : undefined
+  if (status === 401 || status === 403) {
+    throw Object.assign(
+      new Error('CurseForge API request was rejected (401/403). Check CURSEFORGE_API_KEY.'),
+      { code: 'unavailable', retryable: false },
+    )
+  }
+  const rawMessage = error instanceof Error ? error.message : String(error)
+  const sanitized = process.env.CURSEFORGE_API_KEY
+    ? rawMessage.split(process.env.CURSEFORGE_API_KEY).join('[REDACTED]')
+    : rawMessage
+  const statusText = Number.isFinite(status) ? ` status ${status}` : ''
+  throw Object.assign(
+    new Error(`CurseForge request failed.${statusText} ${sanitized.slice(0, 300)}`),
+    { code: 'unavailable', retryable: true },
+  )
+}
+
+function nonModStagePlan(ref: string): DependencyPlan {
+  const provider = ref.startsWith('modrinth:')
+    ? 'modrinth'
+    : ref.startsWith('curseforge:')
+      ? 'curseforge'
+      : 'other'
+  return {
+    provider,
+    context: { minecraft: '', loaders: [] },
+    root: null,
+    dependencies: [],
+    blocked: [],
+    truncated: false,
+    install: [{ ref, versionId: ref, role: 'root' }],
+  }
+}
+
+function matchResourceEntry<T extends { fileName: string; name?: string; path: string }>(
+  files: T[],
+  query: string,
+): T | undefined {
+  const target = query.trim().toLowerCase()
+  const stripDisabled = (value: string) =>
+    value.toLowerCase().endsWith('.disabled') ? value.slice(0, -'.disabled'.length).toLowerCase() : value.toLowerCase()
+  return (
+    files.find((f) => f.fileName.toLowerCase() === target || f.path.toLowerCase() === target) ??
+    files.find((f) => stripDisabled(f.fileName) === stripDisabled(target)) ??
+    files.find((f) => f.name?.toLowerCase() === target)
+  )
+}
+
+function fallbackSystemInfo(): SystemInfoSummary {
+  const cpus = os.cpus()
+  return {
+    operatingSystem: {
+      name: os.type(),
+      platform: process.platform,
+      release: os.release(),
+      arch: process.arch,
+    },
+    cpu: {
+      model: cpus[0]?.model.trim() ?? 'unknown',
+      logicalCores: cpus.length,
+      speedMHz: cpus[0]?.speed ?? 0,
+    },
+    memory: {
+      totalBytes: os.totalmem(),
+      freeBytes: os.freemem(),
+    },
+  }
 }
 
 /**
@@ -302,6 +525,82 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         ...(resolvedInput.resolved.length > 0 ? { resolved: resolvedInput.resolved } : {}),
       }
     },
+    async editInstance(input) {
+      if (!services.instances.editInstance) {
+        throw Object.assign(new Error('Instance editing is not available in this process'), {
+          code: 'unavailable',
+          retryable: false,
+        })
+      }
+      const state = await services.instances.getSharedInstancesState()
+      const existing = state.all[input.instanceId]
+      const listed = state.instances.find((item) => item.path === input.instanceId)
+      if (!existing && !listed) {
+        throw Object.assign(new Error(`Instance not found: ${input.instanceId}`), {
+          code: 'not_found',
+          retryable: false,
+        })
+      }
+      const currentRuntime = runtimeFields(existing ?? listed)
+      const resolveCandidate = {
+        minecraft: input.minecraft ?? (currentRuntime.minecraft || undefined),
+        fabricLoader: input.fabricLoader !== undefined && input.fabricLoader !== '' ? input.fabricLoader : undefined,
+        forge: input.forge !== undefined && input.forge !== '' ? input.forge : undefined,
+        quiltLoader: input.quiltLoader !== undefined && input.quiltLoader !== '' ? input.quiltLoader : undefined,
+        neoForged: input.neoForged !== undefined && input.neoForged !== '' ? input.neoForged : undefined,
+      }
+      const resolvedInput = await resolveLoaderSentinels(resolveCandidate, services.loaders)
+      const nextRuntime: Record<string, string> = {
+        minecraft: currentRuntime.minecraft,
+        fabricLoader: currentRuntime.fabricLoader,
+        forge: currentRuntime.forge,
+        quiltLoader: currentRuntime.quiltLoader,
+        neoForged: currentRuntime.neoForged,
+      }
+      let runtimeChanged = false
+      if (input.minecraft !== undefined && input.minecraft !== nextRuntime.minecraft) {
+        nextRuntime.minecraft = input.minecraft
+        runtimeChanged = true
+      }
+      for (const field of ['fabricLoader', 'forge', 'quiltLoader', 'neoForged'] as const) {
+        if (input[field] !== undefined) {
+          const nextValue = input[field] === '' ? '' : (resolvedInput.input[field] ?? input[field] ?? '')
+          if (nextValue !== nextRuntime[field]) {
+            nextRuntime[field] = nextValue
+            runtimeChanged = true
+          }
+        }
+      }
+      const patch: Parameters<NonNullable<XmclControlServices['instances']['editInstance']>>[0] = {
+        instancePath: input.instanceId,
+      }
+      if (input.name !== undefined) patch.name = input.name
+      if (runtimeChanged) {
+        patch.runtime = nextRuntime
+        patch.version = ''
+      }
+      if (input.java !== undefined) patch.java = input.java
+      if (input.minMemory !== undefined) patch.minMemory = input.minMemory
+      if (input.maxMemory !== undefined) patch.maxMemory = input.maxMemory
+      await services.instances.editInstance(patch)
+      const updatedState = await services.instances.getSharedInstancesState()
+      const updated = updatedState.all[input.instanceId] ?? updatedState.instances.find((item) => item.path === input.instanceId)
+      const updatedName =
+        input.name ??
+        updatedState.instances.find((item) => item.path === input.instanceId)?.name ??
+        listed?.name ??
+        ''
+      return {
+        id: input.instanceId,
+        name: updatedName,
+        ...runtimeFields(
+          runtimeChanged
+            ? { runtime: nextRuntime, version: '' }
+            : updated ?? { runtime: nextRuntime, version: currentRuntime.version },
+        ),
+        ...(resolvedInput.resolved.length > 0 ? { resolved: resolvedInput.resolved } : {}),
+      }
+    },
     async deleteInstance(id, deleteFiles) {
       if (!services.instances.deleteInstance) {
         throw Object.assign(new Error('Instance delete is not available in this process'), {
@@ -314,6 +613,9 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
     async listAccounts() {
       const state = await services.users?.getUserState()
       const users = Object.values(state?.users ?? {})
+      // UserState does not store a selected user id (selection is client-side);
+      // BackendCommandHost.resolveUser() falls back to Object.values(state.users)[0]
+      // when launch is called without an explicit user id.
       return users.map((user, index) => ({
         id: user.id,
         username: user.username,
@@ -326,9 +628,14 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
     async searchModrinth(input) {
       if (!services.catalog) catalogFailure(new Error('Modrinth catalog is not configured in this process'))
       const context = await marketContext(services, input.instanceId)
-      const facets = [['project_type:mod']]
+      const projectType = input.projectType ?? 'mod'
+      const filterByLoader = usesModLoaderFilter(projectType)
+      const queryLoaders = filterByLoader ? expandQueryLoaders(context) : []
+      const facets: string[][] = [[`project_type:${projectType}`]]
       if (context.minecraft) facets.push([`versions:${context.minecraft}`])
-      for (const loader of context.loaders) facets.push([`categories:${loader}`])
+      if (queryLoaders.length > 0) {
+        facets.push(queryLoaders.map((loader) => `categories:${loader}`))
+      }
       let result: SearchResult
       try {
         result = await services.catalog.searchProjects(
@@ -349,7 +656,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           const versions = await services.catalog.getProjectVersions(
             hit.project_id,
             {
-              loaders: context.loaders.length > 0 ? context.loaders : undefined,
+              loaders: queryLoaders.length > 0 ? queryLoaders : undefined,
               gameVersions: context.minecraft ? [context.minecraft] : undefined,
             },
             input.signal,
@@ -373,12 +680,19 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
     async listModrinthVersions(input) {
       if (!services.catalog) catalogFailure(new Error('Modrinth catalog is not configured in this process'))
       const context = await marketContext(services, input.instanceId)
+      let loaders: string[] | undefined
+      if (input.instanceId && context.loaders.length > 0) {
+        const project = await services.catalog.getProject?.(input.project, input.signal).catch(() => undefined)
+        if (usesModLoaderFilter(project?.project_type)) {
+          loaders = expandQueryLoaders(context)
+        }
+      }
       let versions: ProjectVersion[]
       try {
         versions = await services.catalog.getProjectVersions(
           input.project,
           {
-            loaders: input.instanceId && context.loaders.length > 0 ? context.loaders : undefined,
+            loaders,
             gameVersions: input.instanceId && context.minecraft ? [context.minecraft] : undefined,
           },
           input.signal,
@@ -392,11 +706,129 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         versions: versions.slice(0, input.limit ?? 5).map(versionChoice),
       }
     },
+    ...(services.curseforge
+      ? {
+          async searchCurseforge(input) {
+            const hasKey = services.curseforge!.hasApiKey
+              ? services.curseforge!.hasApiKey()
+              : Boolean(process.env.CURSEFORGE_API_KEY)
+            if (!hasKey) {
+              throw Object.assign(
+                new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'),
+                { code: 'unavailable', retryable: false },
+              )
+            }
+            const classId = input.classId ?? 6
+            const context = await marketContext(services, input.instanceId)
+            const filterByLoader = classId === 6
+            const modLoaderType = filterByLoader ? curseforgeLoaderType(context.loaders) : undefined
+            let response
+            try {
+              response = await services.curseforge!.searchMods(
+                {
+                  searchFilter: input.query,
+                  classId,
+                  gameVersion: context.minecraft || undefined,
+                  modLoaderType,
+                  pageSize: input.limit ?? 10,
+                },
+                input.signal,
+              )
+            } catch (error) {
+              curseforgeFailure(error)
+            }
+            return {
+              query: input.query,
+              classId,
+              context,
+              total: response.pagination?.totalCount ?? response.data.length,
+              hits: response.data.map((mod) => ({
+                projectId: mod.id,
+                slug: mod.slug,
+                name: mod.name,
+                summary: (mod.summary ?? '').slice(0, 240),
+                classId: mod.classId ?? undefined,
+                downloadCount: mod.downloadCount,
+                latestFiles: (mod.latestFiles ?? []).slice(0, 3).map(curseforgeFileSummary),
+              })),
+            }
+          },
+          async listCurseforgeFiles(input) {
+            const hasKey = services.curseforge!.hasApiKey
+              ? services.curseforge!.hasApiKey()
+              : Boolean(process.env.CURSEFORGE_API_KEY)
+            if (!hasKey) {
+              throw Object.assign(
+                new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'),
+                { code: 'unavailable', retryable: false },
+              )
+            }
+            const context = await marketContext(services, input.instanceId)
+            const modLoaderType = input.instanceId ? curseforgeLoaderType(context.loaders) : undefined
+            const pageSize = input.limit ?? 10
+            let response
+            try {
+              response = await services.curseforge!.getModFiles(
+                {
+                  modId: input.projectId,
+                  gameVersion: input.instanceId && context.minecraft ? context.minecraft : undefined,
+                  modLoaderType,
+                  pageSize,
+                },
+                input.signal,
+              )
+              if (
+                response.data.length === 0 &&
+                context.minecraft === '1.20.1' &&
+                modLoaderType === CURSEFORGE_LOADER_TYPE.neoforge
+              ) {
+                response = await services.curseforge!.getModFiles(
+                  {
+                    modId: input.projectId,
+                    gameVersion: context.minecraft,
+                    modLoaderType: CURSEFORGE_LOADER_TYPE.forge,
+                    pageSize,
+                  },
+                  input.signal,
+                )
+              }
+            } catch (error) {
+              curseforgeFailure(error)
+            }
+            return {
+              projectId: input.projectId,
+              context,
+              files: response.data.slice(0, pageSize).map(curseforgeFileSummary),
+            }
+          },
+        }
+      : {}),
     async planMarket(input) {
       if (!services.dependencies) return uninspectedPlan(input.ref)
       return services.dependencies.plan(input)
     },
     async stageMarket(input) {
+      const kind = input.kind ?? 'mod'
+      if (kind !== 'mod') {
+        const commandId =
+          kind === 'resourcepack'
+            ? 'resourcepack.install'
+            : kind === 'shaderpack'
+              ? 'shaderpack.install'
+              : 'save.install'
+        await services.commands.dispatch(
+          commandId,
+          { ref: input.ref, instance: input.instanceId },
+          { mode: 'cli', signal: input.signal },
+        )
+        const manifest = await services.install.getInstanceInstallManifest(input.instanceId)
+        return {
+          staged: true,
+          policy: 'none',
+          files: manifest?.files?.map((file) => file.path) ?? [],
+          plan: nonModStagePlan(input.ref),
+        }
+      }
       const policy = input.dependencies ?? 'required'
       const plan = await this.planMarket!(input)
       if (policy === 'required' && plan.blocked.length > 0) {
@@ -426,6 +858,16 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         files: manifest?.files?.map((file) => file.path) ?? [],
         oldFiles: manifest?.oldFiles?.map((file) => file.path) ?? [],
       }
+    },
+    async discardInstall(instanceId) {
+      if (!services.install.discardInstanceInstallManifest) {
+        throw Object.assign(new Error('Discarding install manifests is not available in this process'), {
+          code: 'unavailable',
+          retryable: false,
+        })
+      }
+      await services.install.discardInstanceInstallManifest(instanceId)
+      return { discarded: true }
     },
     async applyInstall(instanceId, signal, side = 'client') {
       if (signal.aborted) throw cancelled()
@@ -726,11 +1168,24 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       ? {
           async listResourcePacks(instanceId) {
             const state = await services.resourcePacks!.watch(instanceId)
-            return (state.files ?? []).map((file) => ({
-              fileName: file.fileName,
-              name: file.name ?? file.fileName,
-              path: file.path,
-            }))
+            const gameOptions = await services.options?.getGameOptions(instanceId).catch(() => undefined)
+            const activePacks = Array.isArray(gameOptions?.resourcePacks)
+              ? new Set(gameOptions.resourcePacks)
+              : undefined
+            return (state.files ?? []).map((file) => {
+              const name = file.name ?? file.fileName
+              const enabled = activePacks
+                ? activePacks.has(`file/${file.fileName}`) ||
+                  activePacks.has(file.fileName) ||
+                  activePacks.has(`file/${name}`)
+                : undefined
+              return {
+                fileName: file.fileName,
+                name,
+                path: file.path,
+                ...(enabled !== undefined ? { enabled } : {}),
+              }
+            })
           },
         }
       : {}),
@@ -738,11 +1193,35 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       ? {
           async listShaderPacks(instanceId) {
             const state = await services.shaderPacks!.watch(instanceId)
-            return (state.files ?? []).map((file) => ({
-              fileName: file.fileName,
-              name: file.name ?? file.fileName,
-              path: file.path,
-            }))
+            let activeShader: string | undefined
+            if (services.options) {
+              const [optifine, iris, oculus] = await Promise.all([
+                services.options.getShaderOptions(instanceId).catch(() => undefined),
+                services.options.getIrisShaderOptions?.(instanceId).catch(() => undefined),
+                services.options.getOculusShaderOptions?.(instanceId).catch(() => undefined),
+              ])
+              const candidate = (value?: string) => {
+                const trimmed = value?.trim()
+                if (!trimmed || trimmed === '(internal)' || trimmed === 'OFF') return undefined
+                return trimmed
+              }
+              const irisActive = iris?.enableShaders !== 'false' ? candidate(iris?.shaderPack) : undefined
+              const oculusActive = oculus?.enableShaders !== 'false' ? candidate(oculus?.shaderPack) : undefined
+              const optifineActive = candidate(optifine?.shaderPack)
+              activeShader = irisActive ?? oculusActive ?? optifineActive
+            }
+            return (state.files ?? []).map((file) => {
+              const name = file.name ?? file.fileName
+              const enabled = services.options
+                ? Boolean(activeShader && (activeShader === file.fileName || activeShader === name))
+                : undefined
+              return {
+                fileName: file.fileName,
+                name,
+                path: file.path,
+                ...(enabled !== undefined ? { enabled } : {}),
+              }
+            })
           },
         }
       : {}),
@@ -788,5 +1267,183 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           },
         }
       : {}),
+    async toggleResource(input) {
+      const { instanceId, kind, name, action } = input
+      if (kind === 'mod') {
+        if (!services.mods?.watch) {
+          throw Object.assign(new Error('Mod management is not available in this process'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        const state = await services.mods.watch(instanceId)
+        const target = matchResourceEntry(state.files ?? [], name)
+        if (!target) {
+          throw Object.assign(new Error(`Mod not found: ${name}`), {
+            code: 'not_found',
+            retryable: false,
+          })
+        }
+        if (action === 'enable') {
+          if (!services.mods.enable) {
+            throw Object.assign(new Error('Mod enable is not available in this process'), {
+              code: 'unavailable',
+              retryable: false,
+            })
+          }
+          await services.mods.enable({ path: instanceId, files: [target.path] })
+          return { ok: true, kind, action, fileName: target.fileName, path: target.path }
+        }
+        if (action === 'disable') {
+          if (!services.mods.disable) {
+            throw Object.assign(new Error('Mod disable is not available in this process'), {
+              code: 'unavailable',
+              retryable: false,
+            })
+          }
+          await services.mods.disable({ path: instanceId, files: [target.path] })
+          return { ok: true, kind, action, fileName: target.fileName, path: target.path }
+        }
+        const relPath = `mods/${target.fileName}`
+        await services.install.stageInstanceFiles({
+          path: instanceId,
+          oldFiles: [
+            {
+              path: relPath,
+              hashes: target.hash ? { sha1: target.hash } : {},
+              size: target.size ?? 0,
+            },
+          ],
+          files: [],
+        })
+        return { ok: true, kind, action, fileName: target.fileName, path: relPath, stagedRemoval: true }
+      }
+
+      if (kind === 'resourcepack') {
+        if (!services.resourcePacks) {
+          throw Object.assign(new Error('Resource pack management is not available in this process'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        const state = await services.resourcePacks.watch(instanceId)
+        const target = matchResourceEntry(state.files ?? [], name)
+        if (!target) {
+          throw Object.assign(new Error(`Resource pack not found: ${name}`), {
+            code: 'not_found',
+            retryable: false,
+          })
+        }
+        const entryId = `file/${target.fileName}`
+        if (action === 'enable' || action === 'disable') {
+          if (!services.options?.editGameSetting) {
+            throw Object.assign(new Error('Game options editing is not available in this process'), {
+              code: 'unavailable',
+              retryable: false,
+            })
+          }
+          const gameOptions = await services.options.getGameOptions(instanceId).catch(() => ({ resourcePacks: [] as string[] }))
+          const current = Array.isArray(gameOptions.resourcePacks) ? [...gameOptions.resourcePacks] : []
+          const filtered = current.filter(
+            (item) => item !== entryId && item !== target.fileName && item !== `file/${target.name ?? target.fileName}`,
+          )
+          const next = action === 'enable' ? [...filtered, entryId] : filtered
+          await services.options.editGameSetting({ instancePath: instanceId, resourcePacks: next })
+          return { ok: true, kind, action, fileName: target.fileName, path: target.path }
+        }
+        const relPath = `resourcepacks/${target.fileName}`
+        await services.install.stageInstanceFiles({
+          path: instanceId,
+          oldFiles: [
+            {
+              path: relPath,
+              hashes: target.hash ? { sha1: target.hash } : {},
+              size: target.size ?? 0,
+            },
+          ],
+          files: [],
+        })
+        if (services.options?.editGameSetting) {
+          const gameOptions = await services.options.getGameOptions(instanceId).catch(() => ({ resourcePacks: [] as string[] }))
+          const current = Array.isArray(gameOptions.resourcePacks) ? gameOptions.resourcePacks : []
+          const next = current.filter(
+            (item) => item !== entryId && item !== target.fileName && item !== `file/${target.name ?? target.fileName}`,
+          )
+          if (next.length !== current.length) {
+            await services.options.editGameSetting({ instancePath: instanceId, resourcePacks: next })
+          }
+        }
+        return { ok: true, kind, action, fileName: target.fileName, path: relPath, stagedRemoval: true }
+      }
+
+      // shaderpack
+      if (!services.shaderPacks) {
+        throw Object.assign(new Error('Shader pack management is not available in this process'), {
+          code: 'unavailable',
+          retryable: false,
+        })
+      }
+      const state = await services.shaderPacks.watch(instanceId)
+      const target = matchResourceEntry(state.files ?? [], name)
+      if (!target && action !== 'disable') {
+        throw Object.assign(new Error(`Shader pack not found: ${name}`), {
+          code: 'not_found',
+          retryable: false,
+        })
+      }
+      if (action === 'remove') {
+        const relPath = `shaderpacks/${target!.fileName}`
+        await services.install.stageInstanceFiles({
+          path: instanceId,
+          oldFiles: [
+            {
+              path: relPath,
+              hashes: target!.hash ? { sha1: target!.hash } : {},
+              size: target!.size ?? 0,
+            },
+          ],
+          files: [],
+        })
+        return { ok: true, kind, action, fileName: target!.fileName, path: relPath, stagedRemoval: true }
+      }
+      if (!services.options) {
+        throw Object.assign(new Error('Shader options editing is not available in this process'), {
+          code: 'unavailable',
+          retryable: false,
+        })
+      }
+      const installedMods = (await services.mods?.getInstalledMods?.(instanceId).catch(() => [])) ?? []
+      const hasIrisMod = installedMods.some((m) => m.enabled && /iris/i.test(m.fileName))
+      const hasOculusMod = installedMods.some((m) => m.enabled && /oculus/i.test(m.fileName))
+      const [irisOpts, oculusOpts] = await Promise.all([
+        services.options.getIrisShaderOptions?.(instanceId).catch(() => ({})) ?? {},
+        services.options.getOculusShaderOptions?.(instanceId).catch(() => ({})) ?? {},
+      ])
+      const shaderPackValue = action === 'enable' ? target!.fileName : ''
+      if ((hasIrisMod || Object.keys(irisOpts ?? {}).length > 0) && services.options.editIrisShaderOptions) {
+        await services.options.editIrisShaderOptions({ instancePath: instanceId, shaderPack: shaderPackValue })
+      } else if ((hasOculusMod || Object.keys(oculusOpts ?? {}).length > 0) && services.options.editOculusShaderOptions) {
+        await services.options.editOculusShaderOptions({ instancePath: instanceId, shaderPack: shaderPackValue })
+      } else if (services.options.editShaderOptions) {
+        await services.options.editShaderOptions({ instancePath: instanceId, shaderPack: shaderPackValue })
+      } else {
+        throw Object.assign(new Error('Shader options editing is not available in this process'), {
+          code: 'unavailable',
+          retryable: false,
+        })
+      }
+      return {
+        ok: true,
+        kind,
+        action,
+        ...(target ? { fileName: target.fileName, path: target.path } : {}),
+      }
+    },
+    async getSystemInfo() {
+      if (services.system) {
+        return services.system.getSystemInfo()
+      }
+      return fallbackSystemInfo()
+    },
   }
 }

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { buildAgentSystemPrompt, createXmclBuiltInPayload } from './prompt'
 import { getAgentContextTokens, zeroUsage } from './protocol'
 import { buildAgentInstanceEdit, createAgentStagedInstallPresenter, isAgentCommandAllowed, isAgentStagedInstallCommand } from './toolPolicy'
-import { applyVfsWriteChange, assertVfsRevision, createVfsLaunchEntries, createVfsRevision, createVfsRootEntries, filterAgentLogFiles, normalizeVfsListPath, normalizeVfsPath, normalizeVfsWriteContent, resolveExistingVfsWrite, validateVfsText } from './vfs'
+import { applyVfsWriteChange, assertVfsRevision, createVfsLaunchEntries, createVfsRevision, createVfsRootEntries, filterAgentLogFiles, grepAgentInstanceFiles, normalizeVfsListPath, normalizeVfsPath, normalizeVfsWriteContent, resolveExistingVfsWrite, validateVfsText } from './vfs'
 import { createAgentManifestApplyResult, createAgentModDiagnosis, getAgentModCompatibilityGuidance, isAgentRuntimeCompatibilityChanged } from './modDiagnosis'
 import { resolveAgentMarketFilters } from './marketFilters'
 
@@ -392,5 +392,88 @@ describe('agent context usage', () => {
   test('uses provider totals and falls back to all token categories', () => {
     expect(getAgentContextTokens({ ...zeroUsage(), input: 100, output: 20, cacheRead: 300, totalTokens: 420 })).toBe(420)
     expect(getAgentContextTokens({ ...zeroUsage(), input: 100, output: 20, cacheRead: 300 })).toBe(420)
+  })
+})
+
+describe('grepAgentInstanceFiles', () => {
+  const sources = {
+    listConfigs: async () => ['sodium.toml', 'nested/iris.properties'],
+    readConfig: async (file: string) =>
+      file === 'sodium.toml'
+        ? 'enable_ao = true\nmax_fps = 120\n'
+        : 'shaderPack=BSL.zip\n',
+    listLogs: async () => ['latest.log', 'debug.log', '2026-01-01.log.gz'],
+    readLog: async (file: string) =>
+      file === 'latest.log'
+        ? '[INFO] Starting\n[ERROR] Mixin apply failed for sodium\n'
+        : '[DEBUG] Loaded\n',
+    listCrashReports: async () => ['crash-2026-04-01-client.txt'],
+    readCrashReport: async () => '---- Minecraft Crash Report ----\njava.lang.NoSuchMethodError: sodium\n',
+    listServerLogs: async () => ['latest.log'],
+    readServerLog: async () => '[Server thread/ERROR] Failed to bind port\n',
+  }
+
+  test('greps logs/latest.log and all logs while filtering .gz archives', async () => {
+    const specific = await grepAgentInstanceFiles(
+      { path: 'logs/latest.log', pattern: 'Mixin' },
+      sources,
+    )
+    expect(specific).toEqual({
+      matches: [
+        { file: 'logs/latest.log', line: 2, text: '[ERROR] Mixin apply failed for sodium' },
+      ],
+      offset: 0,
+      limit: 200,
+      hasMore: false,
+    })
+
+    const allLogs = await grepAgentInstanceFiles(
+      { path: 'logs', pattern: 'loaded|starting', ignoreCase: true },
+      sources,
+    )
+    expect(allLogs.matches).toEqual([
+      { file: 'logs/latest.log', line: 1, text: '[INFO] Starting' },
+      { file: 'logs/debug.log', line: 1, text: '[DEBUG] Loaded' },
+    ])
+  })
+
+  test('greps crash-reports and server/logs', async () => {
+    const crashes = await grepAgentInstanceFiles(
+      { path: 'crash-reports', pattern: 'NoSuchMethodError' },
+      sources,
+    )
+    expect(crashes.matches).toEqual([
+      {
+        file: 'crash-reports/crash-2026-04-01-client.txt',
+        line: 2,
+        text: 'java.lang.NoSuchMethodError: sodium',
+      },
+    ])
+
+    const serverLogs = await grepAgentInstanceFiles(
+      { path: 'server/logs', pattern: 'bind port' },
+      sources,
+    )
+    expect(serverLogs.matches).toEqual([
+      {
+        file: 'server/logs/latest.log',
+        line: 1,
+        text: '[Server thread/ERROR] Failed to bind port',
+      },
+    ])
+  })
+
+  test('greps config files by default and rejects invalid regex patterns cleanly', async () => {
+    const configResult = await grepAgentInstanceFiles(
+      { path: 'config', pattern: 'shaderPack' },
+      sources,
+    )
+    expect(configResult.matches).toEqual([
+      { file: 'config/nested/iris.properties', line: 1, text: 'shaderPack=BSL.zip' },
+    ])
+
+    await expect(
+      grepAgentInstanceFiles({ path: 'logs', pattern: '[unterminated' }, sources),
+    ).rejects.toThrow('Invalid search pattern')
   })
 })

@@ -56,6 +56,7 @@ import {
   createVfsRevision,
   createVfsRootEntries,
   filterAgentLogFiles,
+  grepAgentInstanceFiles,
   normalizeVfsListPath,
   normalizeVfsPath,
   normalizeVfsWriteContent,
@@ -137,14 +138,6 @@ function isVfsDirectoryPath(path: string): boolean {
     return rest.length > 0 && !rest.includes('/')
   }
   return false
-}
-
-function grepSnippet(line: string, matchIndex: number) {
-  if (line.length <= 400) return line
-  const contentLength = 394
-  const start = Math.min(Math.max(0, matchIndex - 120), line.length - contentLength)
-  const end = start + contentLength
-  return `${start > 0 ? '...' : ''}${line.slice(start, end)}${end < line.length ? '...' : ''}`
 }
 
 /** Max resource entries returned per `vfs_list` page, to bound prompt size. */
@@ -1961,35 +1954,16 @@ export function useAgentToolFactory() {
             limit: input.limit,
           })
         }
-        const expression = new RegExp(input.pattern, input.ignoreCase ? 'i' : '')
-        const prefix = requestedPath.replace(/^config\/?/, '')
-        const files = (await optionsService.getInstanceConfigFiles(context.scope)).filter(
-          (file) => !prefix || file === prefix || file.startsWith(`${prefix}/`),
-        )
-        const matches: Array<{ file: string; line: number; text: string }> = []
-        const offset = input.offset ?? 0
-        const limit = input.limit ?? 200
-        let seen = 0
-        for (const file of files) {
-          const content = await optionsService
-            .getInstanceConfig(context.scope, file)
-            .catch(() => '')
-          if (content.length > 512 * 1024) continue
-          for (const [index, line] of content.split('\n').entries()) {
-            expression.lastIndex = 0
-            const match = expression.exec(line)
-            if (!match) continue
-            if (seen >= offset && matches.length < limit)
-              matches.push({
-                file: `config/${file}`,
-                line: index + 1,
-                text: grepSnippet(line, match.index),
-              })
-            seen++
-            if (seen > offset + limit) return { matches, offset, limit, hasMore: true }
-          }
-        }
-        return { matches, offset, limit, hasMore: false }
+        return grepAgentInstanceFiles(input, {
+          listConfigs: () => optionsService.getInstanceConfigFiles(context.scope),
+          readConfig: (file) => optionsService.getInstanceConfig(context.scope, file),
+          listLogs: () => logService.listLogs(context.scope),
+          readLog: (file) => logService.getLogContent(context.scope, file),
+          listCrashReports: () => logService.listCrashReports(context.scope),
+          readCrashReport: (file) => logService.getCrashReportContent(context.scope, file),
+          listServerLogs: () => logService.listServerLogs(context.scope),
+          readServerLog: (file) => logService.getServerLogContent(context.scope, file),
+        })
       },
       async moveResource(input) {
         const source = normalizeVfsPath(input.source, context.scope)

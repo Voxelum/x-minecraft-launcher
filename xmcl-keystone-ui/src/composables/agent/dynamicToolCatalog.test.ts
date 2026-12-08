@@ -369,17 +369,23 @@ describe('dynamicToolCatalog', () => {
       'user_list',
       'game_launch',
       'game_kill',
+      'resource_copy',
     ]) {
       expect(names).not.toContain(removed)
     }
 
-    // Shadowed VFS tools, v:* read-only duplicates, and CSS-only tools are excluded; vfs_rm and vfs_rollback remain
+    // Shadowed VFS tools, v:* read-only duplicates, orphaned/duplicate main tools, and CSS-only tools are excluded; vfs_rm remains
     for (const excluded of [
       'vfs_list',
       'vfs_read',
       'vfs_write',
       'vfs_delete',
       'vfs_grep',
+      'vfs_rollback',
+      'install_stage',
+      'install_discard',
+      'instances_edit',
+      'resource_toggle',
       'resourcepacks_list',
       'shaderpacks_list',
       'saves_list',
@@ -389,6 +395,7 @@ describe('dynamicToolCatalog', () => {
       'accounts_list',
       'processes_list',
       'java_list',
+      'system_info',
       'custom_css_get',
       'custom_css_set',
     ]) {
@@ -400,7 +407,6 @@ describe('dynamicToolCatalog', () => {
       })
     }
     expect(names).toContain('vfs_rm')
-    expect(names).toContain('vfs_rollback')
 
     // Canonical main-process invocations delegate cleanly and default instanceId when accepted
     await expect(catalog.invoke('launch', {})).resolves.toEqual({
@@ -471,6 +477,9 @@ describe('dynamicToolCatalog', () => {
     expect(prompt).toContain('v:tools/')
     expect(prompt).toContain('v:manifest')
     expect(prompt).toContain('install_apply')
+    expect(prompt).toContain('task_status')
+    expect(prompt).toContain('crash-reports')
+    expect(prompt).not.toContain('vfs_rollback')
     expect(prompt).not.toContain('instance_manifest_status')
     expect(prompt).not.toContain('vfs_shell')
   })

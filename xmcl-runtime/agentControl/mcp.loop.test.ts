@@ -347,7 +347,7 @@ describe('MCP agent control loop', () => {
       const schema = tool.inputSchema as { type?: string; properties?: object; additionalProperties?: unknown }
       expect(schema.type).toBe('object')
       expect(schema.additionalProperties).not.toEqual({})
-      if (!['capabilities', 'instances_list', 'accounts_list', 'java_list', 'custom_css_get'].includes(tool.name)) {
+      if (!['capabilities', 'instances_list', 'accounts_list', 'java_list', 'custom_css_get', 'system_info'].includes(tool.name)) {
         expect(Object.keys(schema.properties ?? {}).length).toBeGreaterThan(0)
       }
     }

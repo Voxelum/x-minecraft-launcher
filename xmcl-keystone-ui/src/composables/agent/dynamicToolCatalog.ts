@@ -1101,21 +1101,7 @@ export function createLauncherDynamicTools(
     {
       name: 'resource_move',
       category: 'resource',
-      description: 'Move or rename a resource file within the selected instance.',
-      schema: Schema.Object({
-        source: Schema.String({ minLength: 1 }),
-        destination: Schema.String({ minLength: 1 }),
-      }),
-      execute: (args, signal) =>
-        ops.moveResource(
-          { source: String(args.source), destination: String(args.destination) },
-          signal,
-        ),
-    },
-    {
-      name: 'resource_copy',
-      category: 'resource',
-      description: 'Copy a resource file within the selected instance.',
+      description: 'Enable or disable a mod, resource pack, or shader pack by adding or removing the .disabled suffix.',
       schema: Schema.Object({
         source: Schema.String({ minLength: 1 }),
         destination: Schema.String({ minLength: 1 }),
@@ -1345,6 +1331,14 @@ export const LAUNCHER_EXCLUDED_MAIN_TOOLS: ReadonlySet<string> = new Set([
   'vfs_write',
   'vfs_delete',
   'vfs_grep',
+  // Built-in write() does not produce changeIds for vfs_rollback
+  'vfs_rollback',
+  // Staged install/discard duplicates already handled by local tools
+  'install_stage',
+  'install_discard',
+  // Differently-named duplicates of local/VFS tools
+  'instances_edit',
+  'resource_toggle',
   // Read-only VFS duplicates already directly readable via read()
   'resourcepacks_list',
   'shaderpacks_list',
@@ -1356,6 +1350,7 @@ export const LAUNCHER_EXCLUDED_MAIN_TOOLS: ReadonlySet<string> = new Set([
   'processes_list',
   'install_status',
   'java_list',
+  'system_info',
   // CSS-agent-only tools out of scope for the launcher agent
   'custom_css_get',
   'custom_css_set',

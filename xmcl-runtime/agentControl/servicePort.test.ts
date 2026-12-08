@@ -351,4 +351,584 @@ describe('service launcher port', () => {
     })
     expect((storedTheme.settings as Record<string, unknown>).customCssEnabled).toBe(true)
   })
+
+  test('searchModrinth with projectType shader omits mod loader facets and version loader filters', async () => {
+    const searchCalls: Array<{ query?: string; limit?: number; facets?: string }> = []
+    const versionCalls: Array<{ projectId: string; query?: { loaders?: string[]; gameVersions?: string[] } }> = []
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Pack' }],
+            all: { '/inst': { runtime: { minecraft: '1.20.1', fabricLoader: '0.16.14' }, version: '' } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      catalog: {
+        async searchProjects(options) {
+          searchCalls.push(options)
+          return {
+            hits: [
+              {
+                project_id: 'shader1',
+                slug: 'bsl-shaders',
+                title: 'BSL Shaders',
+                description: 'Nice shaders',
+                project_type: 'shader',
+              },
+            ],
+            offset: 0,
+            limit: 5,
+            total_hits: 1,
+          } as any
+        },
+        async getProjectVersions(projectId, query) {
+          versionCalls.push({ projectId, query })
+          return [
+            {
+              id: 'ver1',
+              project_id: projectId,
+              version_number: '8.2.09',
+              game_versions: ['1.20.1'],
+              loaders: ['iris', 'optifine'],
+            },
+          ] as any
+        },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.20.1' } },
+        async install() { return '1.20.1' },
+      },
+      processes: {
+        async kill() {},
+        async getGameProcesses() { return [] },
+      },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+      },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const res = await port.searchModrinth({
+      query: 'bsl',
+      instanceId: asInstanceId('/inst'),
+      projectType: 'shader',
+    })
+
+    expect(JSON.parse(searchCalls[0].facets!)).toEqual([['project_type:shader'], ['versions:1.20.1']])
+    expect(versionCalls[0]).toEqual({
+      projectId: 'shader1',
+      query: { loaders: undefined, gameVersions: ['1.20.1'] },
+    })
+    expect(res.hits[0].best?.ref).toBe('modrinth:shader1@ver1')
+  })
+
+  test('listModrinthVersions skips loader filter for shader/resourcepack and adds forge fallback for 1.20.1 neoforge', async () => {
+    const versionCalls: Array<{ projectId: string; query?: { loaders?: string[]; gameVersions?: string[] } }> = []
+    const projectTypes: Record<string, string> = {
+      'bsl-shaders': 'shader',
+      'faithful': 'resourcepack',
+      'oculus': 'mod',
+    }
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Neo1201' }],
+            all: { '/inst': { runtime: { minecraft: '1.20.1', neoForged: '47.1.106' }, version: '' } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      catalog: {
+        async searchProjects() { return { hits: [], offset: 0, limit: 5, total_hits: 0 } as any },
+        async getProject(projectId) {
+          return { project_type: projectTypes[projectId] }
+        },
+        async getProjectVersions(projectId, query) {
+          versionCalls.push({ projectId, query })
+          return [
+            {
+              id: `v-${projectId}`,
+              project_id: projectId,
+              version_number: '1.0.0',
+              game_versions: ['1.20.1'],
+              loaders: ['forge'],
+            },
+          ] as any
+        },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.20.1' } },
+        async install() { return '1.20.1' },
+      },
+      processes: {
+        async kill() {},
+        async getGameProcesses() { return [] },
+      },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+      },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    await port.listModrinthVersions({ project: 'bsl-shaders', instanceId: asInstanceId('/inst') })
+    await port.listModrinthVersions({ project: 'faithful', instanceId: asInstanceId('/inst') })
+    await port.listModrinthVersions({ project: 'oculus', instanceId: asInstanceId('/inst') })
+
+    expect(versionCalls).toEqual([
+      { projectId: 'bsl-shaders', query: { loaders: undefined, gameVersions: ['1.20.1'] } },
+      { projectId: 'faithful', query: { loaders: undefined, gameVersions: ['1.20.1'] } },
+      { projectId: 'oculus', query: { loaders: ['neoforge', 'forge'], gameVersions: ['1.20.1'] } },
+    ])
+  })
+
+  test('listResourcePacks and listShaderPacks populate enabled from instance options', async () => {
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return { instances: [{ path: '/inst', name: 'Pack' }], all: { '/inst': { runtime: { minecraft: '1.21.1' } } } }
+        },
+        async createInstance() { return '/inst' },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: {
+        async kill() {},
+        async getGameProcesses() { return [] },
+      },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+      },
+      commands: { async dispatch() { return undefined } },
+      resourcePacks: {
+        async watch(instancePath) {
+          return {
+            files: [
+              { fileName: 'faithful.zip', name: 'Faithful', path: `${instancePath}/resourcepacks/faithful.zip` },
+              { fileName: 'unused.zip', name: 'Unused', path: `${instancePath}/resourcepacks/unused.zip` },
+            ],
+          }
+        },
+      },
+      shaderPacks: {
+        async watch(instancePath) {
+          return {
+            files: [
+              { fileName: 'bsl.zip', name: 'BSL', path: `${instancePath}/shaderpacks/bsl.zip` },
+              { fileName: 'complementary.zip', name: 'Complementary', path: `${instancePath}/shaderpacks/complementary.zip` },
+            ],
+          }
+        },
+      },
+      options: {
+        async getGameOptions() {
+          return { resourcePacks: ['vanilla', 'file/faithful.zip'] }
+        },
+        async getShaderOptions() {
+          return { shaderPack: '(internal)' }
+        },
+        async getIrisShaderOptions() {
+          return { shaderPack: 'bsl.zip', enableShaders: 'true' }
+        },
+        async getOculusShaderOptions() {
+          return {}
+        },
+      },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const rps = await port.listResourcePacks!(asInstanceId('/inst'))
+    expect(rps).toEqual([
+      { fileName: 'faithful.zip', name: 'Faithful', path: '/inst/resourcepacks/faithful.zip', enabled: true },
+      { fileName: 'unused.zip', name: 'Unused', path: '/inst/resourcepacks/unused.zip', enabled: false },
+    ])
+
+    const sps = await port.listShaderPacks!(asInstanceId('/inst'))
+    expect(sps).toEqual([
+      { fileName: 'bsl.zip', name: 'BSL', path: '/inst/shaderpacks/bsl.zip', enabled: true },
+      { fileName: 'complementary.zip', name: 'Complementary', path: '/inst/shaderpacks/complementary.zip', enabled: false },
+    ])
+  })
+
+  test('supports curseforge_search, curseforge_files (with 1.20.1 neoforge->forge fallback), and missing API key error', async () => {
+    const searchCalls: unknown[] = []
+    const fileCalls: unknown[] = []
+    let hasKey = true
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'NeoPack' }],
+            all: { '/inst': { runtime: { minecraft: '1.20.1', neoForged: '47.1.106' }, version: '' } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      curseforge: {
+        hasApiKey: () => hasKey,
+        async searchMods(options) {
+          searchCalls.push(options)
+          return {
+            data: [
+              {
+                id: 238222,
+                slug: 'jei',
+                name: 'Just Enough Items',
+                summary: 'Item and recipe viewing mod',
+                classId: options.classId ?? 6,
+                downloadCount: 500000,
+                latestFiles: [
+                  {
+                    id: 555001,
+                    modId: 238222,
+                    fileName: 'jei-1.20.1.jar',
+                    displayName: 'jei-1.20.1',
+                    gameVersions: ['1.20.1'],
+                    releaseType: 1,
+                    fileDate: '2025-01-01T00:00:00Z',
+                  },
+                ],
+              },
+            ],
+            pagination: { totalCount: 1 },
+          }
+        },
+        async getModFiles(options) {
+          fileCalls.push(options)
+          if (options.modLoaderType === 6) {
+            return { data: [] }
+          }
+          return {
+            data: [
+              {
+                id: 555002,
+                modId: options.modId,
+                fileName: 'jei-1.20.1-forge.jar',
+                displayName: 'jei-1.20.1-forge',
+                gameVersions: ['1.20.1'],
+                releaseType: 1,
+                fileDate: '2025-01-02T00:00:00Z',
+              },
+            ],
+          }
+        },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.20.1' } },
+        async install() { return '1.20.1' },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const searchRes = await port.searchCurseforge!({
+      query: 'jei',
+      instanceId: asInstanceId('/inst'),
+    })
+    expect(searchRes.hits[0]?.latestFiles[0]?.ref).toBe('curseforge:238222/555001')
+    expect(searchCalls[0]).toMatchObject({ classId: 6, gameVersion: '1.20.1', modLoaderType: 6 })
+
+    // Non-mod classId skips modLoaderType
+    await port.searchCurseforge!({
+      query: 'bsl',
+      instanceId: asInstanceId('/inst'),
+      classId: 6552,
+    })
+    expect(searchCalls[1]).toMatchObject({ classId: 6552, gameVersion: '1.20.1', modLoaderType: undefined })
+
+    // 1.20.1 neoforge falls back to forge (1) when empty
+    const filesRes = await port.listCurseforgeFiles!({
+      projectId: 238222,
+      instanceId: asInstanceId('/inst'),
+    })
+    expect(fileCalls).toHaveLength(2)
+    expect(fileCalls[0]).toMatchObject({ modLoaderType: 6 })
+    expect(fileCalls[1]).toMatchObject({ modLoaderType: 1 })
+    expect(filesRes.files[0]?.ref).toBe('curseforge:238222/555002')
+
+    // Missing API key throws clear error
+    hasKey = false
+    await expect(port.searchCurseforge!({ query: 'jei' })).rejects.toThrow(/CURSEFORGE_API_KEY/)
+  })
+
+  test('supports non-mod install_stage kinds and install_discard', async () => {
+    const dispatched: Array<{ id: string; input: unknown }> = []
+    let discardedPath = ''
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Pack' }],
+            all: { '/inst': { runtime: { minecraft: '1.21.1' }, version: '' } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() {
+          return { files: [{ path: 'shaderpacks/bsl.zip' }], oldFiles: [] }
+        },
+        async applyInstanceInstallManifest() {},
+        async discardInstanceInstallManifest(path) {
+          discardedPath = path
+        },
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: {
+        async dispatch(id, input) {
+          dispatched.push({ id, input })
+          return undefined
+        },
+      },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const stagedShader = await port.stageMarket({
+      instanceId: asInstanceId('/inst'),
+      ref: 'modrinth:bsl@v1',
+      kind: 'shaderpack',
+    })
+    expect(stagedShader.staged).toBe(true)
+    expect(dispatched[0]).toEqual({
+      id: 'shaderpack.install',
+      input: { ref: 'modrinth:bsl@v1', instance: '/inst' },
+    })
+
+    await port.stageMarket({
+      instanceId: asInstanceId('/inst'),
+      ref: 'modrinth:rp@v1',
+      kind: 'resourcepack',
+    })
+    expect(dispatched[1]?.id).toBe('resourcepack.install')
+
+    await port.stageMarket({
+      instanceId: asInstanceId('/inst'),
+      ref: 'curseforge:123/456',
+      kind: 'save',
+    })
+    expect(dispatched[2]?.id).toBe('save.install')
+
+    const discarded = await port.discardInstall!(asInstanceId('/inst'))
+    expect(discarded).toEqual({ discarded: true })
+    expect(discardedPath).toBe('/inst')
+  })
+
+  test('instances_edit resolves loader sentinels, clears version on runtime change, and updates settings', async () => {
+    const edits: unknown[] = []
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'OldName' }],
+            all: {
+              '/inst': {
+                name: 'OldName',
+                runtime: { minecraft: '1.20.1', fabricLoader: '0.15.0' },
+                version: '1.20.1-fabric-0.15.0',
+              },
+            },
+          }
+        },
+        async createInstance() { return '/inst' },
+        async editInstance(options) {
+          edits.push(options)
+        },
+      },
+      loaders: {
+        async fabric() {
+          return [{ version: '0.16.14', stable: true }]
+        },
+        async quilt() { return [] },
+        async forge() { return [] },
+        async neoForged() { return [] },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const updated = await port.editInstance!({
+      instanceId: asInstanceId('/inst'),
+      name: 'NewName',
+      minecraft: '1.21.1',
+      fabricLoader: 'latest',
+      maxMemory: 4096,
+    })
+
+    expect(edits[0]).toEqual({
+      instancePath: '/inst',
+      name: 'NewName',
+      runtime: {
+        minecraft: '1.21.1',
+        fabricLoader: '0.16.14',
+        forge: '',
+        quiltLoader: '',
+        neoForged: '',
+      },
+      version: '',
+      maxMemory: 4096,
+    })
+    expect(updated.name).toBe('NewName')
+    expect(updated.fabricLoader).toBe('0.16.14')
+    expect(updated.version).toBe('')
+    expect(updated.resolved).toEqual([{ field: 'fabricLoader', from: 'latest', version: '0.16.14' }])
+  })
+
+  test('resource_toggle enables/disables/stage-removes mods, resourcepacks, and shaderpacks, and system_info works', async () => {
+    const modActions: string[] = []
+    const stagedRemovals: unknown[] = []
+    let resourcePacksOpt = ['vanilla']
+    let irisShader = ''
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            instances: [{ path: '/inst', name: 'Pack' }],
+            all: { '/inst': { runtime: { minecraft: '1.21.1', fabricLoader: '0.16.14' }, version: '' } },
+          }
+        },
+        async createInstance() { return '/inst' },
+      },
+      install: {
+        async stageInstanceFiles(options) {
+          stagedRemovals.push(options)
+        },
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+      mods: {
+        async installToServer() {},
+        async enable({ files }) { modActions.push(`enable:${files[0]}`) },
+        async disable({ files }) { modActions.push(`disable:${files[0]}`) },
+        async watch(instancePath) {
+          return {
+            files: [
+              { fileName: 'sodium.jar', path: `${instancePath}/mods/sodium.jar`, hash: 'abc', size: 100 },
+              { fileName: 'iris.jar', path: `${instancePath}/mods/iris.jar`, hash: 'def', size: 200 },
+            ],
+          }
+        },
+        async getInstalledMods() {
+          return [{ fileName: 'iris.jar', enabled: true, metadata: {} }]
+        },
+      },
+      resourcePacks: {
+        async watch(instancePath) {
+          return {
+            files: [
+              { fileName: 'faithful.zip', name: 'Faithful', path: `${instancePath}/resourcepacks/faithful.zip`, hash: 'rp1', size: 50 },
+            ],
+          }
+        },
+      },
+      shaderPacks: {
+        async watch(instancePath) {
+          return {
+            files: [
+              { fileName: 'bsl.zip', name: 'BSL', path: `${instancePath}/shaderpacks/bsl.zip`, hash: 'sp1', size: 80 },
+            ],
+          }
+        },
+      },
+      options: {
+        async getGameOptions() { return { resourcePacks: resourcePacksOpt } },
+        async editGameSetting(opts) {
+          if (opts.resourcePacks) resourcePacksOpt = opts.resourcePacks
+        },
+        async getShaderOptions() { return {} },
+        async editIrisShaderOptions(opts) { irisShader = opts.shaderPack },
+        async getIrisShaderOptions() { return { shaderPack: irisShader } },
+      },
+    }
+
+    const port = createServiceLauncherPort(services)
+
+    await port.toggleResource!({ instanceId: asInstanceId('/inst'), kind: 'mod', name: 'sodium.jar', action: 'disable' })
+    await port.toggleResource!({ instanceId: asInstanceId('/inst'), kind: 'mod', name: 'sodium.jar', action: 'enable' })
+    expect(modActions).toEqual(['disable:/inst/mods/sodium.jar', 'enable:/inst/mods/sodium.jar'])
+
+    const modRemove = await port.toggleResource!({ instanceId: asInstanceId('/inst'), kind: 'mod', name: 'sodium.jar', action: 'remove' })
+    expect(modRemove.stagedRemoval).toBe(true)
+    expect(stagedRemovals[0]).toMatchObject({
+      path: '/inst',
+      oldFiles: [{ path: 'mods/sodium.jar', hashes: { sha1: 'abc' }, size: 100 }],
+      files: [],
+    })
+
+    await port.toggleResource!({ instanceId: asInstanceId('/inst'), kind: 'resourcepack', name: 'faithful.zip', action: 'enable' })
+    expect(resourcePacksOpt).toEqual(['vanilla', 'file/faithful.zip'])
+    await port.toggleResource!({ instanceId: asInstanceId('/inst'), kind: 'resourcepack', name: 'faithful.zip', action: 'disable' })
+    expect(resourcePacksOpt).toEqual(['vanilla'])
+
+    await port.toggleResource!({ instanceId: asInstanceId('/inst'), kind: 'shaderpack', name: 'bsl.zip', action: 'enable' })
+    expect(irisShader).toBe('bsl.zip')
+    await port.toggleResource!({ instanceId: asInstanceId('/inst'), kind: 'shaderpack', name: 'bsl.zip', action: 'disable' })
+    expect(irisShader).toBe('')
+
+    const sys = await port.getSystemInfo!()
+    expect(sys.operatingSystem.platform).toBeTruthy()
+    expect(sys.memory.totalBytes).toBeGreaterThan(0)
+    expect(sys.cpu.logicalCores).toBeGreaterThan(0)
+  })
 })

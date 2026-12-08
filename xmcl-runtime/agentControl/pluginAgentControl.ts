@@ -1,9 +1,9 @@
 import { mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { LauncherAppPlugin } from '~/app'
+import { BaseService, LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
 import { VersionInstallService, VersionMetadataService } from '~/install'
-import { InstanceLogService, InstanceModsService, InstanceResourcePackService, InstanceSavesService, InstanceService, InstanceShaderPacksService } from '~/instance'
+import { InstanceLogService, InstanceModsService, InstanceOptionsService, InstanceResourcePackService, InstanceSavesService, InstanceService, InstanceShaderPacksService } from '~/instance'
 import { JavaService } from '~/java'
 import { ThemeService } from '~/theme'
 import { UserService } from '~/user'
@@ -53,17 +53,32 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const modrinth = await app.registry.get(ModrinthV2Client)
       const curseforge = await app.registry.get(CurseforgeV1Client)
       const mods = await app.registry.getOrCreate(InstanceModsService)
+      const options = await app.registry.getOrCreate(InstanceOptionsService)
       const java = await app.registry.getOrCreate(JavaService)
       const resourcePacks = await app.registry.getOrCreate(InstanceResourcePackService)
       const shaderPacks = await app.registry.getOrCreate(InstanceShaderPacksService)
       const saves = await app.registry.getOrCreate(InstanceSavesService)
       const theme = await app.registry.getOrCreate(ThemeService)
+      const base = await app.registry.getOrCreate(BaseService)
       const port = createServiceLauncherPort({
         instances,
         java,
         resourcePacks,
         shaderPacks,
         saves,
+        system: {
+          getSystemInfo: () => base.getSystemInfo(),
+        },
+        options: {
+          getGameOptions: (instancePath) => options.getGameOptions(instancePath),
+          editGameSetting: (opts) => options.editGameSetting(opts),
+          getShaderOptions: (instancePath) => options.getShaderOptions(instancePath),
+          editShaderOptions: (opts) => options.editShaderOptions(opts),
+          getIrisShaderOptions: (instancePath) => options.getIrisShaderOptions(instancePath),
+          editIrisShaderOptions: (opts) => options.editIrisShaderOptions(opts),
+          getOculusShaderOptions: (instancePath) => options.getOculusShaderOptions(instancePath),
+          editOculusShaderOptions: (opts) => options.editOculusShaderOptions(opts),
+        },
         theme: {
           getCustomCss: () => theme.getCustomCss(),
           setCustomCss: (css) => theme.setCustomCss(css),
@@ -76,6 +91,12 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         catalog: {
           searchProjects: (options, signal) => modrinth.searchProjects(options, signal),
           getProjectVersions: (project, query, signal) => modrinth.getProjectVersions(project, query ?? {}, signal),
+          getProject: (id, signal) => modrinth.getProject(id, signal),
+        },
+        curseforge: {
+          searchMods: (options, signal) => curseforge.searchMods(options, signal),
+          getModFiles: (options, signal) => curseforge.getModFiles(options, signal),
+          hasApiKey: () => Boolean(process.env.CURSEFORGE_API_KEY),
         },
         install,
         modpack,
@@ -103,6 +124,15 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         mods: {
           installToServer(instancePath, files) {
             return mods.installToServerInstance({ path: instancePath, files })
+          },
+          enable(opts) {
+            return mods.enable(opts)
+          },
+          disable(opts) {
+            return mods.disable(opts)
+          },
+          watch(instancePath) {
+            return mods.watch(instancePath)
           },
           async getInstalledMods(instancePath) {
             const modsDir = join(instancePath, ResourceDomain.Mods)

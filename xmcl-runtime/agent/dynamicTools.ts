@@ -10,11 +10,13 @@ import { formatInputError } from '../agentControl/schemas'
 
 export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'instances_create',
+  'instances_edit',
   'instances_delete',
   'vfs_write',
   'vfs_rollback',
   'vfs_delete',
   'install_stage',
+  'install_discard',
   'install_apply',
   'import_modpack',
   'runtime_install',
@@ -22,6 +24,7 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'process_stop',
   'task_cancel',
   'custom_css_set',
+  'resource_toggle',
 ])
 
 const HIGH_RISK_TOOLS = new Set<string>([

@@ -51,6 +51,34 @@ export const instancesCreateSchema = toolObject('instances_create', {
     ).optional(),
 })
 
+export const instancesEditSchema = toolObject('instances_edit', {
+    instanceId: instanceIdSchema,
+    name: z.string().min(1).optional().describe('New display name for the instance.'),
+    minecraft: versionText('New Minecraft version, for example "1.21.1".').optional(),
+    fabricLoader: z
+      .string()
+      .optional()
+      .describe('Fabric loader version (or "latest"). Pass empty string "" to clear Fabric.'),
+    forge: z
+      .string()
+      .optional()
+      .describe('Forge version (or "latest"). Pass empty string "" to clear Forge.'),
+    quiltLoader: z
+      .string()
+      .optional()
+      .describe('Quilt loader version (or "latest"). Pass empty string "" to clear Quilt.'),
+    neoForged: z
+      .string()
+      .optional()
+      .describe('NeoForge version (or "latest"). Pass empty string "" to clear NeoForge.'),
+    java: z
+      .string()
+      .optional()
+      .describe('Absolute path to a Java executable. Pass empty string "" to reset to auto.'),
+    minMemory: z.number().int().nonnegative().optional().describe('Minimum JVM memory in MiB.'),
+    maxMemory: z.number().int().nonnegative().optional().describe('Maximum JVM memory in MiB.'),
+})
+
 export const modsDiagnoseSchema = toolObject('mods_diagnose', {
     instanceId: instanceIdSchema,
 })
@@ -210,6 +238,12 @@ export const installPlanSchema = toolObject('install_plan', {
 export const installStageSchema = toolObject('install_stage', {
     instanceId: instanceIdSchema,
     ref: marketRef,
+    kind: z
+      .enum(['mod', 'resourcepack', 'shaderpack', 'save'])
+      .optional()
+      .describe(
+        'Resource kind to stage. Defaults to "mod". Use "resourcepack", "shaderpack", or "save" for non-mod market assets.',
+      ),
     dependencies: z
       .enum(['required', 'none'])
       .optional()
@@ -283,7 +317,13 @@ export const modrinthSearchSchema = toolObject('modrinth_search', {
     instanceId: instanceIdSchema
       .optional()
       .describe(
-        'When set, hits are limited to this instance Minecraft version and loader, and each hit includes best.ref for install_plan.',
+        'When set, hits are limited to this instance Minecraft version and (for mods/modpacks) loader, and each hit includes best.ref for install_plan.',
+      ),
+    projectType: z
+      .enum(['mod', 'resourcepack', 'shader', 'modpack', 'datapack'])
+      .optional()
+      .describe(
+        'Modrinth project type to search for. Defaults to "mod". Shaders, resource packs, and datapacks are not filtered by mod loader.',
       ),
     limit: z.number().int().min(1).max(10).optional().describe('How many projects to return. Default 5, maximum 10.'),
 })
@@ -294,6 +334,44 @@ export const modrinthVersionsSchema = toolObject('modrinth_versions', {
       .optional()
       .describe('When set, only versions for this instance Minecraft version and loader are returned.'),
     limit: z.number().int().min(1).max(20).optional().describe('How many versions to return. Default 5, maximum 20.'),
+})
+
+export const curseforgeSearchSchema = toolObject('curseforge_search', {
+    query: z.string().min(1).describe('CurseForge search text, for example "jei".'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe('When set, filters by this instance Minecraft version and (for mods) loader.'),
+    classId: z
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe('CurseForge classId. Defaults to 6 (Mods). Examples: 12 Resource Packs, 17 Worlds, 4471 Modpacks, 6552 Shaders.'),
+    limit: z.number().int().min(1).max(20).optional().describe('How many projects to return. Default 10, maximum 20.'),
+})
+
+export const curseforgeFilesSchema = toolObject('curseforge_files', {
+    projectId: z.number().int().positive().describe('CurseForge project id from curseforge_search.'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe('When set, filters files to this instance Minecraft version and (for mods) loader.'),
+    limit: z.number().int().min(1).max(20).optional().describe('How many files to return. Default 10, maximum 20.'),
+})
+
+export const resourceToggleSchema = toolObject('resource_toggle', {
+    instanceId: instanceIdSchema,
+    kind: z
+      .enum(['mod', 'resourcepack', 'shaderpack'])
+      .describe('Kind of resource to enable, disable, or stage for removal.'),
+    name: z
+      .string()
+      .min(1)
+      .describe('File name, resource name, or path of the mod, resource pack, or shader pack.'),
+    action: z
+      .enum(['enable', 'disable', 'remove'])
+      .describe(
+        'enable or disable toggles the resource; remove stages removal into the install manifest (apply with install_apply). For shaderpack, disable deselects the active shader pack.',
+      ),
 })
 
 const aliases: Record<string, Record<string, string>> = {
