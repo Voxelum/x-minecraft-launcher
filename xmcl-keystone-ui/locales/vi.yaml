@@ -2084,6 +2084,15 @@ setting:
   devModeLabel: DEV
   developerMode: Chế độ nhà phát triển
   developerModeDescription: Chế độ nhà phát triển dùng để thử nghiệm các bản mod của riêng bạn
+  apiEnvironment: Môi trường API
+  apiEnvironmentDescription: Chọn môi trường máy chủ XMCL để kết nối. Staging sử dụng máy chủ thử nghiệm tách biệt và phiên đăng nhập riêng; cần khởi động lại để áp dụng.
+  apiEnvironmentOverriddenDescription: Được điều khiển bởi biến môi trường XMCL_API_ENV cho phiên này.
+  apiEnvironmentProduction: Sản phẩm (xmcl.app)
+  apiEnvironmentStaging: 'Thử nghiệm (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Đang kết nối với API XMCL Staging (api/ai/signaling-staging.xmcl.app). Nhấp để mở Cài đặt.
+  apiEnvironmentRestartHint: Khởi động lại XMCL để áp dụng môi trường API mới.
+  apiEnvironmentRestartNow: Khởi động lại ngay
   disableTelemetry: Vô hiệu hóa đo lường từ xa (Telemetry)
   disableTelemetryDescription: XMCL sẽ thu thập dữ liệu về các sự kiện khởi chạy trò chơi và đăng nhập của người dùng.
   enableDedicatedGPUOptimization: Chỉ định GPU rời

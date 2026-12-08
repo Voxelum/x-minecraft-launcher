@@ -2082,6 +2082,15 @@ setting:
   devModeLabel: DEV
   developerMode: विकासकप्रणाली
   developerModeDescription: विकासकप्रणाली स्वकीयमोड्स परीक्षणाय अस्ति
+  apiEnvironment: API वातावरणम्
+  apiEnvironmentDescription: कस्मै XMCL पश्चाद्भाग-वातावरणाय संयोक्तव्यमिति चिनोतु। Staging पृथक् परीक्षण-वितरकान् पृथक् खाता-सत्राणि च उपयुङ्क्ते; प्रयोगाय पुनरारम्भः आवश्यकः।
+  apiEnvironmentOverriddenDescription: अस्मिन् सत्रे XMCL_API_ENV वातावरण-चरेण नियन्त्रितम्।
+  apiEnvironmentProduction: उत्पादनम् (xmcl.app)
+  apiEnvironmentStaging: 'परीक्षणम् (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API (api/ai/signaling-staging.xmcl.app) इत्यनेन संयोजितम्। व्यवस्थाः उद्घाटयितुं नुदतु।
+  apiEnvironmentRestartHint: नूतनं API वातावरणं प्रयोक्तुं XMCL पुनरारभतु।
+  apiEnvironmentRestartNow: अधुना पुनरारभतु
   disableTelemetry: टेलीमेट्री (Telemetry) निष्क्रियं करोतु
   disableTelemetryDescription: XMCL क्रीडाप्रवर्तनस्य प्रवेशस्य च घटनाः सङ्ग्रहीष्यति।
   enableDedicatedGPUOptimization: विशिष्टं GPU विनियुङ्क्त

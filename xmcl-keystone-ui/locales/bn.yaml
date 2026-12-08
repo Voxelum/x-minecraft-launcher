@@ -2084,6 +2084,15 @@ setting:
   devModeLabel: DEV
   developerMode: ডেভেলপার মোড
   developerModeDescription: ডেভেলপার মোড আপনার নিজস্ব মড পরীক্ষার জন্য
+  apiEnvironment: API পরিবেশ
+  apiEnvironmentDescription: কোন XMCL ব্যাকএন্ড পরিবেশের সাথে সংযুক্ত হবে তা নির্বাচন করুন। Staging বিচ্ছিন্ন টেস্ট সার্ভার এবং আলাদা অ্যাকাউন্ট সেশন ব্যবহার করে; কার্যকর করতে রিস্টার্ট প্রয়োজন।
+  apiEnvironmentOverriddenDescription: এই সেশনের জন্য XMCL_API_ENV এনভায়রনমেন্ট ভ্যারিয়েবল দ্বারা নিয়ন্ত্রিত।
+  apiEnvironmentProduction: প্রোডাকশন (xmcl.app)
+  apiEnvironmentStaging: 'স্টেজিং (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API-এর সাথে সংযুক্ত (api/ai/signaling-staging.xmcl.app)। সেটিংস খুলতে ক্লিক করুন।
+  apiEnvironmentRestartHint: নতুন API পরিবেশ কার্যকর করতে XMCL রিস্টার্ট করুন।
+  apiEnvironmentRestartNow: এখনই রিস্টার্ট করুন
   disableTelemetry: টেলিমেট্রি নিষ্ক্রিয় করুন
   disableTelemetryDescription: XMCL গেম চালু এবং ব্যবহারকারীর লগইন ইভেন্টগুলি সংগ্রহ করবে।
   enableDedicatedGPUOptimization: ডেডিকেটেড জিপিইউ বরাদ্দ করুন

@@ -23,11 +23,17 @@ import {
   getActiveRendererActionId,
   getActiveTraceparent,
   kClientToken,
+  kFlights,
   kGFW,
   kLogRoot,
   launcherSessionId,
   setActiveSpanAttributes,
 } from '~/infra'
+import {
+  resolveXmclApiEnvironment,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+  XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT,
+} from '~/app/xmclApiBaseUrl'
 import { kNetworkInterface } from '~/network'
 import { AbstractService, ExposeServiceKey, Singleton } from '~/service'
 import { kSettings } from '~/settings'
@@ -88,6 +94,7 @@ export class BaseService extends AbstractService implements IBaseService {
 
   async getEnvironment(): Promise<Environment> {
     const gfw = await this.app.registry.get(kGFW)
+    const flights = await this.app.registry.get(kFlights).catch((): Record<string, any> => ({}))
     await gfw.signal
     return {
       os: this.app.platform.os,
@@ -99,6 +106,8 @@ export class BaseService extends AbstractService implements IBaseService {
       region: this.app.systemLocale,
       dateLocale: getSystemDateLocale() ?? this.app.systemLocale,
       gfw: gfw.inside,
+      apiEnvironment: resolveXmclApiEnvironment(flights[XMCL_API_ENVIRONMENT_FLIGHT]),
+      apiEnvironmentOverridden: Boolean(flights[XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT]),
       gpu: await this.app.host
         .getGPUInfo('basic')
         .then(
@@ -374,6 +383,11 @@ export class BaseService extends AbstractService implements IBaseService {
 
   quit() {
     return this.app.quit()
+  }
+
+  async relaunch(): Promise<void> {
+    this.app.relaunch()
+    await this.app.quit()
   }
 
   exit(code?: number) {

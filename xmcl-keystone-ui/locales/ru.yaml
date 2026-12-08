@@ -1456,6 +1456,15 @@ setting:
   devModeLabel: РАЗРАБОТКА
   developerMode: Режим разработчика
   developerModeDescription: Эта опция предназначена для тестирования ваших собственных модов.
+  apiEnvironment: Среда API
+  apiEnvironmentDescription: Выберите среду бэкенда XMCL для подключения. Staging использует изолированные тестовые серверы и отдельные сессии аккаунта; для применения требуется перезапуск.
+  apiEnvironmentOverriddenDescription: Управляется переменной окружения XMCL_API_ENV в текущей сессии.
+  apiEnvironmentProduction: Боевая (xmcl.app)
+  apiEnvironmentStaging: 'Тестовая (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Подключено к тестовым API XMCL (api/ai/signaling-staging.xmcl.app). Нажмите, чтобы открыть настройки.'
+  apiEnvironmentRestartHint: 'Перезапустите XMCL, чтобы применить новую среду API.'
+  apiEnvironmentRestartNow: Перезапустить сейчас
   disableTelemetry: Отключить телеметрию
   disableTelemetryDescription: >-
     Если включено, XMCL будет собирать информацию о запуске экземпляра и входа пользователя.

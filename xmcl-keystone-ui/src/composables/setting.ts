@@ -231,6 +231,10 @@ export function useSettings() {
     get: () => state.value?.developerMode ?? false,
     set: (v) => state.value?.developerModeSet(v),
   })
+  const apiEnvironment = computed({
+    get: () => state.value?.apiEnvironment ?? 'production',
+    set: (v) => state.value?.apiEnvironmentSet(v),
+  })
   const disableTelemetry = computed({
     get: () => state.value?.disableTelemetry ?? false,
     set: (v) => state.value?.disableTelemetrySet(v),
@@ -283,6 +287,7 @@ export function useSettings() {
     enableDedicatedGPUOptimization,
     streamerMode,
     developerMode,
+    apiEnvironment,
     httpProxyEnabled,
     enableDiscord,
     quickActionShortcut,

@@ -15,7 +15,10 @@ import {
 import { readdir, stat } from 'fs-extra'
 import { join, posix } from 'path'
 import { Inject, LauncherApp, LauncherAppKey } from '~/app'
-import { resolveXmclApiBaseUrl } from '~/app/xmclApiBaseUrl'
+import {
+  resolveXmclApiBaseUrl,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+} from '~/app/xmclApiBaseUrl'
 import { kFlights } from '~/infra'
 import { InstanceService } from '~/instance'
 import { kResourceManager, kResourceWorker } from '~/resource'
@@ -47,7 +50,11 @@ export class SharedProfileService extends AbstractService implements ISharedProf
       return process.env.XMCL_SHARED_PROFILE_API_BASE_URL.replace(/\/+$/, '')
     }
     const flights = await this.app.registry.get(kFlights).catch((): Record<string, any> => ({}))
-    return resolveXmclApiBaseUrl(flights.xmclApiBaseUrl, this)
+    return resolveXmclApiBaseUrl(
+      flights.xmclApiBaseUrl,
+      this,
+      flights[XMCL_API_ENVIRONMENT_FLIGHT],
+    )
   }
 
   /**

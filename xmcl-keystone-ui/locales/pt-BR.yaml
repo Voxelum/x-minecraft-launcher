@@ -1987,6 +1987,15 @@ setting:
   darkThemeDescription: Escolha entre tema escuro ou claro
   developerMode: Modo de desenvolvedor
   developerModeDescription: O modo de desenvolvedor é para testar seus próprios mods
+  apiEnvironment: Ambiente de API
+  apiEnvironmentDescription: Escolha a qual ambiente de backend do XMCL conectar. Staging usa servidores de teste isolados e sessões de conta separadas; é necessário reiniciar para aplicar.
+  apiEnvironmentOverriddenDescription: Controlado pela variável de ambiente XMCL_API_ENV nesta sessão.
+  apiEnvironmentProduction: Produção (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Conectado às APIs de Staging do XMCL (api/ai/signaling-staging.xmcl.app). Clique para abrir as Configurações.
+  apiEnvironmentRestartHint: Reinicie o XMCL para aplicar o novo ambiente de API.
+  apiEnvironmentRestartNow: Reiniciar agora
   disableTelemetry: Desabilitar telemetria
   disableTelemetryDescription: O XMCL coletará eventos de lançamento do jogo e login do usuário.
   enableDedicatedGPUOptimization: Atribuir GPU dedicada

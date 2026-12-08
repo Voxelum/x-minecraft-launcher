@@ -29,6 +29,7 @@ export function createAgentProtocolHandler(
   resolveXmclAuthorization: (
     request?: AgentXmclAuthorizationRequest,
   ) => Promise<AgentXmclAuthorization | undefined>,
+  resolveBuiltinEndpoint: () => Promise<string> = async () => builtinProviderUrl,
 ): Handler {
   return async ({ request, response }) => {
     if (request.url.origin !== builtinUrl.origin || request.url.pathname !== builtinUrl.pathname)
@@ -72,7 +73,7 @@ export function createAgentProtocolHandler(
       return
     }
 
-    const targetUrl = new URL(builtinProviderUrl)
+    const targetUrl = new URL(await resolveBuiltinEndpoint())
     const authorization = await resolveXmclAuthorization({
       method: request.method,
       url: targetUrl,

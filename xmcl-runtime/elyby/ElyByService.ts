@@ -9,6 +9,11 @@ import { pipeline } from 'stream/promises'
 import { type ResourceWorker, kResourceWorker } from '~/resource'
 import { AnyError } from '@xmcl/utils'
 import { Inject, LauncherApp, LauncherAppKey, type PathResolver, kGameDataPath } from '../app'
+import { kFlights } from '~/infra'
+import {
+  resolveXmclApiBaseUrl,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+} from '~/app/xmclApiBaseUrl'
 import { AbstractService, ExposeServiceKey } from '../service'
 
 @ExposeServiceKey(ElyByServiceKey)
@@ -25,7 +30,13 @@ export class ElyByService extends AbstractService implements IElyByService {
     const cachePath = join(this.app.appDataPath, 'ely-authlib.cache.json')
     const content = await readJSON(cachePath, 'utf-8').catch(() => undefined)
     const etag = content?.etag
-    const resp = await this.app.fetch('https://api.xmcl.app/elyby/authlib', {
+    const flights = await this.app.registry.get(kFlights).catch((): Record<string, any> => ({}))
+    const apiBaseUrl = resolveXmclApiBaseUrl(
+      flights.xmclApiBaseUrl,
+      this,
+      flights[XMCL_API_ENVIRONMENT_FLIGHT],
+    )
+    const resp = await this.app.fetch(`${apiBaseUrl}/elyby/authlib`, {
       headers: etag ? {
         'If-None-Match': etag,
       } : {},

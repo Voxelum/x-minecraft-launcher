@@ -95,6 +95,8 @@ export const SettingSchema = z.object({
   discordPresence: z.boolean().catch(true),
   /** Developer mode setting */
   developerMode: z.boolean().catch(false),
+  /** XMCL backend API environment (only active in developer mode unless overridden by XMCL_API_ENV). */
+  apiEnvironment: z.enum(['production', 'staging']).catch('production'),
   /** Disable telemetry setting */
   disableTelemetry: z.boolean().catch(false),
   /** WebRTC implementation used by Together. */

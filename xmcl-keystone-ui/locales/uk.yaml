@@ -1988,6 +1988,15 @@ setting:
   darkThemeDescription: Виберіть між темною або світлою темою
   developerMode: Режим розробника
   developerModeDescription: Режим розробника призначений для тестування ваших власних модів
+  apiEnvironment: Середовище API
+  apiEnvironmentDescription: Виберіть середовище бекенду XMCL для підключення. Staging використовує ізольовані тестові сервери та окремі сесії облікового запису; для застосування потрібен перезапуск.
+  apiEnvironmentOverriddenDescription: Керується змінною середовища XMCL_API_ENV для цієї сесії.
+  apiEnvironmentProduction: Робоче (xmcl.app)
+  apiEnvironmentStaging: 'Тестове (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Підключено до XMCL Staging API (api/ai/signaling-staging.xmcl.app). Натисніть, щоб відкрити налаштування.'
+  apiEnvironmentRestartHint: 'Перезапустіть XMCL, щоб застосувати нове середовище API.'
+  apiEnvironmentRestartNow: Перезапустити зараз
   disableTelemetry: Вимкнути телеметрію
   disableTelemetryDescription: XMCL збиратиме події запуску гри та входу користувачів.
   enableDedicatedGPUOptimization: Призначити дискретну відеокарту

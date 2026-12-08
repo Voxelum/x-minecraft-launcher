@@ -1972,6 +1972,15 @@ setting:
   darkThemeDescription: Қараңғы немесе жарық тақырыпты таңдаңыз
   developerMode: Әзірлеуші режимі
   developerModeDescription: Әзірлеуші режимі өз модтарыңызды тестеу үшін
+  apiEnvironment: API ортасы
+  apiEnvironmentDescription: Қосылатын XMCL сервер ортасын таңдаңыз. Staging оқшауланған тест серверлерін және бөлек тіркелгі сессияларын пайдаланады; қолдану үшін қайта іске қосу қажет.
+  apiEnvironmentOverriddenDescription: Бұл сессияда XMCL_API_ENV орта айнымалысы арқылы басқарылады.
+  apiEnvironmentProduction: Өндірістік (xmcl.app)
+  apiEnvironmentStaging: 'Тест ортасы (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API ортасына қосылған (api/ai/signaling-staging.xmcl.app). Баптауларды ашу үшін басыңыз.
+  apiEnvironmentRestartHint: Жаңа API ортасын қолдану үшін XMCL-ді қайта іске қосыңыз.
+  apiEnvironmentRestartNow: Қазір қайта іске қосу
   disableTelemetry: Телеметрияны өшіру
   disableTelemetryDescription: XMCL ойынды іске қосу және пайдаланушы кіру оқиғаларын жинайды.
   enableDedicatedGPUOptimization: Арнайы графикалық процессорды тағайындау
