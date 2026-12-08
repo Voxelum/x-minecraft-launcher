@@ -1921,6 +1921,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel GPU atayacaktır.
   enableDiscord: Discord Durumunu Etkinleştir
   enableDiscordDescription: Bu, Discord durumunu başlatıcıya güncelleyecektir
+  enableSandbox: İşlem Korumalı Alanını (Sandbox) Etkinleştir
+  enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap) kullanarak izole eder.
   enterUrl: URL Girin
   exportSettings: Ayarları Dışa Aktar
   exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin

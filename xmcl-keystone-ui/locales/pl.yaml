@@ -2129,6 +2129,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Ta opcja przypisze dedykowany procesor graficzny do procesu Minecraft.
   enableDiscord: Włącz obecność Discord
   enableDiscordDescription: Spowoduje to aktualizację statusu programu uruchamiającego na discord
+  enableSandbox: Włącz piaskownicę procesów
+  enableSandboxDescription: Izoluj procesy Minecrafta za pomocą piaskownicy systemu operacyjnego (AppContainer / Seatbelt / Bubblewrap), aby chronić wrażliwe pliki.
   enterUrl: Wpisz adres URL
   exportSettings: Eksportuj ustawienia
   exportSettingsHint: Zapisz bieżące ustawienia do pliku

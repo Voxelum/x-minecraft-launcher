@@ -2003,6 +2003,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Ця опція призначить дискретну відеокарту процесу Minecraft.
   enableDiscord: Увімкнути присутність Discord
   enableDiscordDescription: Це оновить статус Discord до лаунчера
+  enableSandbox: Увімкнути пісочницю процесів
+  enableSandboxDescription: Ізолювати процеси Minecraft за допомогою пісочниці ОС (AppContainer / Seatbelt / Bubblewrap) для захисту конфіденційних файлів.
   enterUrl: Введіть URL
   exportSettings: Експорт налаштувань
   exportSettingsHint: Зберегти поточні налаштування у файл

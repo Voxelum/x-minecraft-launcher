@@ -1987,6 +1987,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Бұл опция Minecraft процесіне арнайы графикалық процессорды тағайындайды.
   enableDiscord: Discord қатысуын қосу
   enableDiscordDescription: Бұл launcher күйін Discord-та жаңартады
+  enableSandbox: Процесс құмсалғышын қосу
+  enableSandboxDescription: Құпия файлдарды қорғау үшін ОЖ құмсалғышын (AppContainer / Seatbelt / Bubblewrap) пайдаланып Minecraft процестерін оқшаулау.
   enterUrl: URL-ді енгізу
   exportSettings: Баптауларды экспорттау
   exportSettingsHint: Ағымдағы баптауларыңызды файлға сақтаңыз

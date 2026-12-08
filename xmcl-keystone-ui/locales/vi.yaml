@@ -2099,6 +2099,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Tùy chọn này sẽ chỉ định GPU rời (Dedicated GPU) cho tiến trình Minecraft.
   enableDiscord: Bật trạng thái hoạt động Discord (Rich Presence)
   enableDiscordDescription: Điều này sẽ cập nhật trạng thái Discord của trình khởi chạy
+  enableSandbox: Bật hộp cát tiến trình
+  enableSandboxDescription: Cô lập các tiến trình Minecraft bằng hộp cát hệ điều hành (AppContainer / Seatbelt / Bubblewrap) để bảo vệ tệp nhạy cảm.
   enterUrl: Nhập URL
   exportSettings: Xuất cài đặt
   exportSettingsHint: Lưu các cài đặt hiện tại của bạn vào một tệp

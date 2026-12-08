@@ -2013,6 +2013,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: سيقوم هذا الخيار بتعيين GPU مخصص لعملية Minecraft.
   enableDiscord: تمكين وجود الخلاف
   enableDiscordDescription: سيؤدي هذا إلى تحديث حالة Discord إلى المشغل
+  enableSandbox: تفعيل وضع الحماية للعمليات (Sandbox)
+  enableSandboxDescription: عزل عمليات Minecraft باستخدام وضع الحماية في نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
   enterUrl: أدخل عنوان URL
   exportSettings: إعدادات التصدير
   exportSettingsHint: احفظ إعداداتك الحالية في ملف

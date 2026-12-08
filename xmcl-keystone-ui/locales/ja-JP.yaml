@@ -2073,6 +2073,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Minecraftのプロセスに外部GPUを割り当てます
   enableDiscord: Discord RPCを有効化
   enableDiscordDescription: XMCLでのリッチプレゼンス
+  enableSandbox: プロセスサンドボックスを有効にする
+  enableSandboxDescription: OSのサンドボックス機能（AppContainer / Seatbelt / Bubblewrap）を使用してMinecraftプロセスを隔離し、機密ファイルを保護します。
   enterUrl: URLを入力してください
   exportSettings: 設定をエクスポート
   exportSettingsHint: 現在の設定をファイルに保存

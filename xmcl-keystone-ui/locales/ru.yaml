@@ -1472,6 +1472,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Эта опция назначит выделенный графический процессор процессу Minecraft.
   enableDiscord: Включить активность Discord
   enableDiscordDescription: Эта опция будет показывать статус лаунчера в Discord.
+  enableSandbox: Включить песочницу процессов
+  enableSandboxDescription: Изолировать процессы Minecraft с помощью песочницы ОС (AppContainer / Seatbelt / Bubblewrap) для защиты конфиденциальных файлов.
   enterUrl: Введите URL
   exportSettings: Экспорт настроек
   exportSettingsHint: Сохранить текущие настройки в файл

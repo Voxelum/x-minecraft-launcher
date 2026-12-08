@@ -68,6 +68,7 @@ export class Settings implements SettingSchema {
   autoDownload = false
   appImageUpdateMode: 'external' | 'self-managed' = 'external'
   enableDedicatedGPUOptimization = true
+  enableSandbox = false
   apiSetsPreference: 'mojang' | 'bmcl' | '' = ''
   apiSets = [{ name: 'bmcl', url: 'https://bmclapi2.bangbang93.com' }]
   /**
@@ -138,6 +139,7 @@ export class Settings implements SettingSchema {
     this.linuxTitlebar = config.linuxTitlebar
     this.windowTranslucent = config.windowTranslucent
     this.enableDedicatedGPUOptimization = config.enableDedicatedGPUOptimization
+    this.enableSandbox = config.enableSandbox
     this.replaceNatives = config.replaceNatives
     this.globalResolution = config.globalResolution
     this.quickActionShortcut = config.quickActionShortcut ?? ''
@@ -182,6 +184,10 @@ export class Settings implements SettingSchema {
 
   enableDedicatedGPUOptimizationSet(enabled: boolean) {
     this.enableDedicatedGPUOptimization = enabled
+  }
+
+  enableSandboxSet(enabled: boolean) {
+    this.enableSandbox = enabled
   }
 
   localesSet(

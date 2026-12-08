@@ -2002,6 +2002,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Esta opção atribuirá a GPU dedicada ao processo do Minecraft.
   enableDiscord: Compartilhar jogo no Discord
   enableDiscordDescription: Isso atualizará o status no Discord para o launcher
+  enableSandbox: Ativar sandbox de processos
+  enableSandboxDescription: Isola os processos do Minecraft usando o sandbox do sistema operacional (AppContainer / Seatbelt / Bubblewrap) para proteger arquivos sensíveis.
   enterUrl: Insira o URL
   exportSettings: Exportar configurações
   exportSettingsHint: Salvar as configurações atuais em um arquivo

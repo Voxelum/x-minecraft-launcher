@@ -2097,6 +2097,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: الخيار ده هيخصص كارت الشاشة الخارجي القوي لعملية تشغيل ماينكرافت.
   enableDiscord: تفعيل التواجد على ديسكورد (Discord Presence)
   enableDiscordDescription: الخيار ده هيحدث حالتك على ديسكورد لتظهر إنك بتلعب ماينكرافت من اللانشر
+  enableSandbox: تفعيل عزل العمليات (Sandbox)
+  enableSandboxDescription: عزل عمليات Minecraft باستخدام عزل نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
   enterUrl: اكتب رابط الـ URL
   exportSettings: تصدير الإعدادات
   exportSettingsHint: حفظ إعداداتك الحالية في ملف

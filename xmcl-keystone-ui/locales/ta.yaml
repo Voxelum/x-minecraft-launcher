@@ -2099,6 +2099,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: இந்த விருப்பம் மைன்கிராஃப்ட் செயல்முறைக்கு பிரத்யேக GPU-வை ஒதுக்கும்.
   enableDiscord: டிஸ்கார்ட் பிரசன்ஸை இயக்கு
   enableDiscordDescription: இது துவக்கியில் டிஸ்கார்ட் நிலையை மேம்படுத்தும்
+  enableSandbox: செயல்முறை சாண்ட்பாக்ஸை இயக்கு
+  enableSandboxDescription: முக்கியமான கோப்புகளைப் பாதுகாக்க OS சாண்ட்பாக்சிங் (AppContainer / Seatbelt / Bubblewrap) மூலம் Minecraft செயல்முறைகளைத் தனிமைப்படுத்துக.
   enterUrl: URL ஐ உள்ளிடவும்
   exportSettings: அமைப்புகளை ஏற்றுமதி செய்
   exportSettingsHint: உங்கள் தற்போதைய அமைப்புகளை ஒரு கோப்பில் சேமிக்கவும்

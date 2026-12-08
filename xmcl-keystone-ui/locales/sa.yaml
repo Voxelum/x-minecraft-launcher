@@ -2097,6 +2097,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: एषः विकल्पः माइनक्राफ्ट् प्रप्रक्रिये विशिष्टं GPU विनियुङ्क्ते।
   enableDiscord: Discord सक्रियं करोतु
   enableDiscordDescription: एतेन Discord स्थितिः प्रवर्तके नवीक्रियते
+  enableSandbox: प्रक्रिया-सिकताकोष्ठं सक्रियं कुरु
+  enableSandboxDescription: संवेदनशीलसञ्चिकानां रक्षणाय प्रचालनतन्त्रस्य सिकताकोष्ठेन (AppContainer / Seatbelt / Bubblewrap) Minecraft प्रक्रियाः पृथक् कुरु।
   enterUrl: URL लिखतु
   exportSettings: विकल्पान् निर्यातयतु
   exportSettingsHint: वर्तमानविकल्पान् सञ्चिकायां रक्षतु

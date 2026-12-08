@@ -217,6 +217,10 @@ export function useSettings() {
     get: () => state.value?.enableDedicatedGPUOptimization ?? false,
     set: (v) => state.value?.enableDedicatedGPUOptimizationSet(v),
   })
+  const enableSandbox = computed({
+    get: () => state.value?.enableSandbox ?? false,
+    set: (v) => state.value?.enableSandboxSet(v),
+  })
   const apiSetsPreference = computed({
     get: () => state.value?.apiSetsPreference ?? '',
     set: (v) => state.value?.apiSetsPreferenceSet(v),
@@ -290,6 +294,7 @@ export function useSettings() {
 
   return {
     enableDedicatedGPUOptimization,
+    enableSandbox,
     streamerMode,
     developerMode,
     apiEnvironment,

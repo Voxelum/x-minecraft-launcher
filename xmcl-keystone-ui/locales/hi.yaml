@@ -2099,6 +2099,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: यह विकल्प Minecraft प्रक्रिया को समर्पित GPU असाइन करेगा।
   enableDiscord: Discord प्रेजेंस सक्षम करें
   enableDiscordDescription: यह लॉन्चर पर Discord स्टेटस अपडेट करेगा
+  enableSandbox: प्रोसेस सैंडबॉक्स सक्षम करें
+  enableSandboxDescription: संवेदनशील फ़ाइलों की सुरक्षा के लिए OS सैंडबॉक्सिंग (AppContainer / Seatbelt / Bubblewrap) का उपयोग करके Minecraft प्रोसेस को अलग करें।
   enterUrl: URL दर्ज करें
   exportSettings: सेटिंग निर्यात करें
   exportSettingsHint: अपनी वर्तमान सेटिंग को एक फ़ाइल में सहेजें

@@ -1989,6 +1989,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Deze optie wijst toegewijde GPU toe aan Minecraft-proces.
   enableDiscord: Schakel Discord Presence in
   enableDiscordDescription: Dit werkt Discord-status bij naar de launcher
+  enableSandbox: Activar a caixa de area de procesos
+  enableSandboxDescription: Illar os procesos de Minecraft mediante a caixa de area do sistema operativo (AppContainer / Seatbelt / Bubblewrap) para protexer os ficheiros sensibles.
   enterUrl: Voer URL in
   exportSettings: Exporteer Instellingen
   exportSettingsHint: Sla je huidige instellingen op in een bestand

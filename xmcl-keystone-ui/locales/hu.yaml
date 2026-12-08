@@ -2032,6 +2032,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Ez az opció dedikált GPU-t rendel a Minecraft folyamathoz.
   enableDiscord: Discord státusz engedélyezése
   enableDiscordDescription: Ez folyamatosan frissíti az launcher állapotát a discordra.
+  enableSandbox: Folyamat-homokozó engedélyezése
+  enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az érzékeny fájlok védelme érdekében.
   enterUrl: Írja be az URL-t
   exportSettings: Beállítások exportálása
   exportSettingsHint: Jelenlegi beállítások mentése fájlba

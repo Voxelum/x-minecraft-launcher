@@ -2145,6 +2145,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: 此選項將為 Minecraft 程序分配專用 GPU。
   enableDiscord: 啟用 Discord Presence
   enableDiscordDescription: 根據 XMCL 實時更新 Discord 的狀態
+  enableSandbox: 啟用處理程序沙盒
+  enableSandboxDescription: 使用作業系統原生沙盒（AppContainer / Seatbelt / Bubblewrap）隔離 Minecraft 處理程序，保護敏感檔案。
   enterUrl: 輸入網址
   exportSettings: 匯出設定
   exportSettingsHint: 將目前設定儲存到檔案

@@ -1919,6 +1919,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: 이 옵션은 마인크래프트 프로세스에 전용 GPU를 할당합니다.
   enableDiscord: Discord 상태 표시 활성화
   enableDiscordDescription: 런처의 Discord 상태를 업데이트합니다
+  enableSandbox: 프로세스 샌드박스 활성화
+  enableSandboxDescription: 민감한 파일을 보호하기 위해 OS 샌드박스(AppContainer / Seatbelt / Bubblewrap)를 사용하여 Minecraft 프로세스를 격리합니다.
   enterUrl: URL을 입력하세요
   exportSettings: 설정 내보내기
   exportSettingsHint: 현재 설정을 파일로 저장

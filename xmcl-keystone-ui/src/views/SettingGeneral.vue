@@ -45,6 +45,15 @@
       icon="privacy_tip"
     />
 
+    <!-- Process Sandbox -->
+    <v-divider class="my-3" />
+    <SettingItemSwitcher
+      v-model="enableSandbox"
+      :title="t('setting.enableSandbox')"
+      :description="t('setting.enableSandboxDescription')"
+      icon="security"
+    />
+
     <!-- GPU Optimization (Windows/Linux only) -->
     <template v-if="env?.os === 'linux' || env?.os === 'windows'">
       <v-divider class="my-3" />
@@ -350,6 +359,7 @@ const {
   quickActionShortcut,
   locales: rawLocales,
   enableDedicatedGPUOptimization,
+  enableSandbox,
 } = useSettings()
 const { t } = useI18n()
 const activeApiEnvironment = computed(() =>
