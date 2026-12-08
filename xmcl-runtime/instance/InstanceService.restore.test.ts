@@ -80,7 +80,7 @@ test('drains real async instance subscriptions before publication; publication a
   f.service.state.subscribe('instanceAdd', onAdd)
   f.service.state.subscribe('instanceRemove', onRemove)
   const beforeInstances = JSON.parse(JSON.stringify(f.service.state.instances))
-  const client = Object.assign(new EventEmitter(), { send: vi.fn() })
+  const client = Object.assign(new EventEmitter(), { send: vi.fn(), isDestroyed: () => false })
   f.manager.serializeAndTrack(client as any, f.service.state)
   gate.publish(() => f.service.publishRestoreInstances(incoming))
   expect(f.service.state.all[incoming[0].path].name).toBe('Different display name')

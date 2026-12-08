@@ -186,4 +186,20 @@ describe('getCurseforgeFileDownloadUrls', () => {
       'https://mediafiles.forgecdn.net/files/8169/164/create_things_and_misc-4.1.1-neoforge-1.21.1.jar',
     ])
   })
+
+  test('splits 8-digit file IDs by thousands and strips leading zeros', () => {
+    expect(
+      getCurseforgeFileDownloadUrls(10050975, 'FA-All_Extensions-v1.10.2.zip'),
+    ).toEqual([
+      'https://edge.forgecdn.net/files/10050/975/FA-All_Extensions-v1.10.2.zip',
+      'https://mediafiles.forgecdn.net/files/10050/975/FA-All_Extensions-v1.10.2.zip',
+    ])
+
+    expect(
+      getCurseforgeFileDownloadUrls(10050075, 'example.zip'),
+    ).toEqual([
+      'https://edge.forgecdn.net/files/10050/75/example.zip',
+      'https://mediafiles.forgecdn.net/files/10050/75/example.zip',
+    ])
+  })
 })
