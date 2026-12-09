@@ -331,6 +331,21 @@ export class AgentRunManager {
       const persistedNewMessages: AgentMessage[] = []
       let streamedTextSoFar = ''
 
+      const baseStreamFn = this.deps.streamFn ?? streamLlmCompletion
+      // Refresh per-request DPoP / XMCL session authorization headers on every LLM turn
+      // so single-use DPoP proofs are never replayed across multi-turn tool-calling runs.
+      const streamFn: typeof streamLlmCompletion = async (model, context, options) => {
+        if (model.provider === 'xmcl' && llmDeps.resolveXmclAuth) {
+          const fresh = await resolveLlmClientConfig(llmDeps, builtInContext as unknown as Record<string, unknown>)
+          return baseStreamFn(fresh.model, context, {
+            ...options,
+            apiKey: fresh.apiKey,
+            onPayload: fresh.onPayload ?? options?.onPayload,
+          })
+        }
+        return baseStreamFn(model, context, options)
+      }
+
       const loopResult = await runAgentLoop({
         model: clientConfig.model,
         systemPrompt,
@@ -338,7 +353,7 @@ export class AgentRunManager {
         prompt: buildUserContent(request.input, request.images),
         tools,
         signal: controller.signal,
-        streamFn: this.deps.streamFn ?? streamLlmCompletion,
+        streamFn,
         streamOptions: {
           apiKey: clientConfig.apiKey,
           fetch: this.deps.fetch,

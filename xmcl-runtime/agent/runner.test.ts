@@ -245,4 +245,75 @@ describe('AgentRunManager', () => {
     expect(manager.getRunState(key)).toEqual({ running: false })
     expect(events.some(e => e.type === 'complete' && e.state === 'aborted')).toBe(true)
   })
+
+  test('refreshes single-use DPoP authorization headers on every LLM turn in multi-turn builtin runs', async () => {
+    let dpopSeq = 0
+    const seenDpop: string[] = []
+    let callCount = 0
+
+    const history = new AgentHistoryStore(join(rootDir, 'history-dpop'), () => {})
+    const artifacts = new AgentArtifactStore(join(rootDir, 'artifacts-dpop'))
+    const documents = new AgentDocumentStore(join(rootDir, 'docs-dpop'), () => {})
+    const rendererBridge = new AgentRendererBridge(() => {})
+    const passiveEvents = new AgentPassiveEventBuffer()
+
+    const port = {
+      listInstances: vi.fn(async () => [{
+        id: instanceDir,
+        name: 'Test',
+        minecraft: '1.21.1',
+        fabricLoader: '0.16.0',
+        forge: '',
+        quiltLoader: '',
+        neoForged: '',
+        version: '',
+      }]),
+      instanceRoot: vi.fn(() => instanceDir),
+    } as unknown as LauncherPort
+
+    const events: AgentRunStreamEvent[] = []
+    const manager = new AgentRunManager({
+      history,
+      artifacts,
+      documents,
+      rendererBridge,
+      passiveEvents,
+      resolveProvider: async () => ({ mode: 'builtin' }),
+      resolveXmclAuth: vi.fn(async () => ({
+        accessToken: 'tok-123',
+        accountId: 'acct-1',
+        tokenType: 'DPoP' as const,
+        dpopProof: `proof-${++dpopSeq}`,
+      })),
+      getBuiltinOrigin: async () => 'https://api-staging.xmcl.app',
+      getControlDeps: async () => ({
+        port,
+        tasks: new TaskBook(),
+        changesRoot: join(rootDir, 'changes-dpop'),
+        signal: new AbortController().signal,
+      }),
+      emitEvent: (evt) => events.push(evt),
+      streamFn: async (model) => {
+        seenDpop.push(model.headers?.DPoP ?? '')
+        callCount += 1
+        if (callCount === 1) {
+          return makeAssistantMessage(model, [{
+            type: 'toolCall',
+            id: 'tc-dpop',
+            name: 'read',
+            arguments: { path: 'v:instances' },
+          }], 'toolUse')
+        }
+        return makeAssistantMessage(model, [{ type: 'text', text: 'All checked.' }])
+      },
+    })
+
+    await manager.startRun({ key, input: 'Check instances', locale: 'en' })
+    await waitForComplete(manager, key)
+
+    expect(seenDpop).toHaveLength(2)
+    expect(seenDpop[0]).toBeTruthy()
+    expect(seenDpop[1]).toBeTruthy()
+    expect(seenDpop[0]).not.toBe(seenDpop[1])
+  })
 })
