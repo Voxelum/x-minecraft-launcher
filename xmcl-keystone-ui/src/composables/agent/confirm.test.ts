@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest'
-import { clearAgentConfirmationScope, registerAgentConfirmationScope, requestAgentConfirmation, useAgentConfirmation } from './confirm'
+import {
+  clearAgentConfirmationScope,
+  registerAgentConfirmationScope,
+  requestAgentConfirmation,
+  requestAgentConfirmationDecision,
+  useAgentConfirmation,
+} from './confirm'
 
 describe('agent confirmation queue', () => {
   test('serializes confirmation requests and resolves user choices', async () => {
@@ -84,5 +90,20 @@ describe('agent confirmation queue', () => {
     expect(controls.request.value?.message).toBe('next run')
     controls.decline()
     await expect(nextRun).resolves.toBe(false)
+  })
+
+  test('requestAgentConfirmationDecision distinguishes accept, allow_all, and decline', async () => {
+    const controls = useAgentConfirmation()
+    const p1 = requestAgentConfirmationDecision({ action: 'confirm', message: 'm1', allowAll: true })
+    controls.allowAll()
+    await expect(p1).resolves.toBe('allow_all')
+
+    const p2 = requestAgentConfirmationDecision({ action: 'confirm', message: 'm2' })
+    controls.accept()
+    await expect(p2).resolves.toBe('accept')
+
+    const p3 = requestAgentConfirmationDecision({ action: 'confirm', message: 'm3' })
+    controls.decline()
+    await expect(p3).resolves.toBe('decline')
   })
 })

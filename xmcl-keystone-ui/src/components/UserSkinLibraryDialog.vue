@@ -5,9 +5,13 @@
     content-class="elevation-0"
     @update:model-value="$emit('update:modelValue', $event)"
   >
-    <v-card class="skin-library-dialog rounded-2xl flex flex-row h-[680px] overflow-hidden border border-[rgba(var(--v-theme-on-surface),0.1)]">
+    <v-card
+      class="skin-library-dialog rounded-2xl flex flex-row h-[680px] overflow-hidden"
+    >
       <!-- Left Panel: 3D Preview & Actions -->
-      <div class="w-[330px] flex-shrink-0 flex flex-col items-center justify-between p-6 border-r border-[rgba(var(--v-theme-on-surface),0.08)] bg-black/25">
+      <div
+        class="w-[330px] flex-shrink-0 flex flex-col items-center justify-between p-6 border-r border-[var(--color-border)] bg-black/25"
+      >
         <!-- Top Info Header -->
         <div class="w-full flex items-center justify-between">
           <div class="text-xs font-bold uppercase tracking-wider opacity-60">
@@ -59,7 +63,13 @@
               size="large"
               block
               class="font-semibold"
-              :disabled="isEditorOpen || !selectedSkin || isCurrentlyEquipped || isUploading || !canUploadSkin"
+              :disabled="
+                isEditorOpen ||
+                !selectedSkin ||
+                isCurrentlyEquipped ||
+                isUploading ||
+                !canUploadSkin
+              "
               :loading="isUploading"
               @click="equipSelectedSkin()"
             >
@@ -98,7 +108,7 @@
       </div>
 
       <!-- Right Panel -->
-      <div class="flex-1 flex flex-col p-6 overflow-hidden bg-surface">
+      <div class="flex-1 flex flex-col p-6 overflow-hidden">
         <template v-if="isEditorOpen">
           <div class="flex items-center justify-between gap-3 mb-5">
             <div class="flex items-center gap-3 min-w-0">
@@ -106,7 +116,7 @@
                 <v-icon>arrow_back</v-icon>
               </v-btn>
               <div class="min-w-0">
-                <h2 class="text-xl font-bold truncate">
+                <h2 class="m-0 text-xl font-bold truncate">
                   {{ editingSkin ? t('userSkin.editSkin') : t('userSkin.addNewSkin') }}
                 </h2>
                 <div class="text-xs opacity-50 mt-0.5">
@@ -155,11 +165,11 @@
                   class="w-full surface-panel"
                   rounded="lg"
                 >
-                  <v-btn :value="false" class="flex-1 font-semibold">
+                  <v-btn :value="false" variant="outlined" class="flex-1 font-semibold">
                     <v-icon size="18" class="mr-2">accessibility_new</v-icon>
                     {{ t('userSkin.classic') }}
                   </v-btn>
-                  <v-btn :value="true" class="flex-1 font-semibold">
+                  <v-btn :value="true" variant="outlined" class="flex-1 font-semibold">
                     <v-icon size="18" class="mr-2">accessibility</v-icon>
                     {{ t('userSkin.slim') }}
                   </v-btn>
@@ -182,14 +192,20 @@
                   <v-window-item value="file">
                     <div
                       class="file-drop-zone min-h-[205px] border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 hover:border-primary hover:bg-primary/5"
-                      :class="draftUrl ? 'border-primary/60 bg-primary/5' : 'border-[rgba(var(--v-theme-on-surface),0.15)]'"
+                      :class="
+                        draftUrl
+                          ? 'border-primary/60 bg-primary/5'
+                          : 'border-[var(--color-border)]'
+                      "
                       @click="pickFile"
                       @drop.prevent="onDropFile"
                       @dragover.prevent
                     >
                       <v-icon size="46" color="primary" class="mb-3">upload_file</v-icon>
                       <div class="text-base font-bold">{{ t('userSkin.dropFileHere') }}</div>
-                      <div class="text-xs opacity-50 mt-1.5">{{ t('userSkin.supportedFormats') }}</div>
+                      <div class="text-xs opacity-50 mt-1.5">
+                        {{ t('userSkin.supportedFormats') }}
+                      </div>
                     </div>
                   </v-window-item>
 
@@ -204,6 +220,7 @@
                         density="comfortable"
                         hide-details
                         class="w-full flex-grow-0"
+                        :menu-props="{ contentClass: 'v-select__content dialog-themed-menu' }"
                       >
                         <template #selection="{ item }">
                           <div class="flex items-center gap-2 min-w-0">
@@ -251,7 +268,9 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-end gap-3 mt-5 pt-5 border-t border-[rgba(var(--v-theme-on-surface),0.08)]">
+            <div
+              class="flex items-center justify-end gap-3 mt-5 pt-5 border-t border-[var(--color-border)]"
+            >
               <v-btn variant="text" class="px-5" @click="closeEditor">
                 {{ t('shared.cancel') }}
               </v-btn>
@@ -277,99 +296,90 @@
         </template>
 
         <template v-else>
-        <!-- Top Toolbar -->
-        <div class="flex items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-xl font-bold flex items-center gap-2">
-              <v-icon color="primary" size="24">accessibility</v-icon>
-              {{ t('userSkin.libraryTitle') }}
-            </h2>
-            <div class="text-xs opacity-50 mt-0.5">
-              {{ t('userSkin.librarySubtitle') }}
+          <!-- Top Toolbar -->
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="m-0 text-xl font-bold flex items-center gap-2">
+                <v-icon color="primary" size="24">accessibility</v-icon>
+                {{ t('userSkin.libraryTitle') }}
+              </h2>
+              <div class="text-xs opacity-50 mt-0.5">
+                {{ t('userSkin.librarySubtitle') }}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <v-btn color="primary" size="default" class="font-medium" @click="openAddEditor">
+                <v-icon start size="18">add</v-icon>
+                {{ t('userSkin.newSkin') }}
+              </v-btn>
+
+              <v-btn icon size="small" variant="text" @click="$emit('update:modelValue', false)">
+                <v-icon>close</v-icon>
+              </v-btn>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <v-btn
-              color="primary"
-              size="default"
-              class="font-medium"
-              @click="openAddEditor"
+          <div v-if="loadSkinError" class="mb-4 flex-none">
+            <v-alert
+              type="error"
+              variant="tonal"
+              density="compact"
+              closable
+              @click:close="loadSkinError = ''"
             >
-              <v-icon start size="18">add</v-icon>
-              {{ t('userSkin.newSkin') }}
-            </v-btn>
-
-            <v-btn
-              icon
-              size="small"
-              variant="text"
-              @click="$emit('update:modelValue', false)"
-            >
-              <v-icon>close</v-icon>
-            </v-btn>
+              {{ loadSkinError }}
+            </v-alert>
           </div>
-        </div>
 
-        <div v-if="loadSkinError" class="mb-4 flex-none">
-          <v-alert
-            type="error"
-            variant="tonal"
-            density="compact"
-            closable
-            @click:close="loadSkinError = ''"
-          >
-            {{ loadSkinError }}
-          </v-alert>
-        </div>
-
-        <!-- Filter and Search Row -->
-        <div class="flex items-center justify-between gap-3 mb-4">
-          <v-text-field
-            v-model="searchQuery"
-            :placeholder="t('shared.search')"
-            prepend-inner-icon="search"
-            variant="outlined"
-            density="compact"
-            hide-details
-            clearable
-            class="max-w-[280px]"
-          />
-
-          <div class="text-xs opacity-60 font-medium px-2 py-1 rounded-md bg-[rgba(var(--v-theme-on-surface),0.05)]">
-            {{ customSkins.length }} {{ t('userSkin.savedCount') }}
-          </div>
-        </div>
-
-        <!-- Skins Grid (Scrollable) -->
-        <div class="flex-1 overflow-y-auto pr-1">
-          <div
-            v-if="filteredSkins.length > 0"
-            class="grid grid-cols-4 gap-3"
-          >
-            <UserSkinCard
-              v-for="item in filteredSkins"
-              :key="item.id"
-              :skin="item"
-              :is-selected="selectedSkin?.id === item.id"
-              :is-equipped="isItemEquipped(item)"
-              @select="selectedSkin = item"
-              @equip="onEquipItem"
-              @edit="onEditItem"
-              @delete="onDeleteItem"
+          <!-- Filter and Search Row -->
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <v-text-field
+              v-model="searchQuery"
+              :placeholder="t('shared.search')"
+              prepend-inner-icon="search"
+              variant="outlined"
+              density="compact"
+              hide-details
+              clearable
+              class="max-w-[280px]"
             />
+
+            <div
+              class="text-xs opacity-60 font-medium px-2 py-1 rounded-md bg-[rgba(var(--v-theme-on-surface),0.05)]"
+            >
+              {{ customSkins.length }} {{ t('userSkin.savedCount') }}
+            </div>
           </div>
 
-          <!-- Empty State -->
-          <div
-            v-else
-            class="w-full h-full flex flex-col items-center justify-center text-center opacity-50 py-16"
-          >
-            <v-icon size="56" class="mb-3">face</v-icon>
-            <div class="text-base font-semibold">{{ t('userSkin.noSkinsFound') }}</div>
-            <div class="text-xs opacity-60 mt-1 max-w-[280px]">{{ t('userSkin.tryAddingOne') }}</div>
+          <!-- Skins Grid (Scrollable) -->
+          <div class="flex-1 overflow-y-auto pr-1">
+            <div v-if="filteredSkins.length > 0" class="grid grid-cols-4 gap-3">
+              <UserSkinCard
+                v-for="item in filteredSkins"
+                :key="item.id"
+                :skin="item"
+                :is-selected="selectedSkin?.id === item.id"
+                :is-equipped="isItemEquipped(item)"
+                @select="selectedSkin = item"
+                @equip="onEquipItem"
+                @edit="onEditItem"
+                @delete="onDeleteItem"
+              />
+            </div>
+
+            <!-- Empty State -->
+            <div
+              v-else
+              class="w-full h-full flex flex-col items-center justify-center text-center opacity-50 py-16"
+            >
+              <v-icon size="56" class="mb-3">face</v-icon>
+              <div class="text-base font-semibold">{{ t('userSkin.noSkinsFound') }}</div>
+              <div class="text-xs opacity-60 mt-1 max-w-[280px]">
+                {{ t('userSkin.tryAddingOne') }}
+              </div>
+            </div>
           </div>
-        </div>
         </template>
       </div>
     </v-card>
@@ -385,7 +395,13 @@ import { useNotifier } from '@/composables/notifier'
 import { useService } from '@/composables/service'
 import { SkinLibraryItem, useUserSkinLibrary } from '@/composables/userSkinLibrary'
 import { UserSkinModel } from '@/composables/userSkin'
-import { AUTHORITY_MICROSOFT, AuthorityMetadata, GameProfileAndTexture, UserProfile, UserServiceKey } from '@xmcl/runtime-api'
+import {
+  AUTHORITY_MICROSOFT,
+  AuthorityMetadata,
+  GameProfileAndTexture,
+  UserProfile,
+  UserServiceKey,
+} from '@xmcl/runtime-api'
 
 const props = defineProps<{
   modelValue: boolean
@@ -400,7 +416,17 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { notify } = useNotifier()
 const toLocaleError = useLocaleError()
-const { customSkins, allSkins, equippedSkinIds, refresh, addSkin, removeSkin, updateSkin, setEquippedSkin, fetchSkinFromUsername } = useUserSkinLibrary()
+const {
+  customSkins,
+  allSkins,
+  equippedSkinIds,
+  refresh,
+  addSkin,
+  removeSkin,
+  updateSkin,
+  setEquippedSkin,
+  fetchSkinFromUsername,
+} = useUserSkinLibrary()
 const { showOpenDialog } = windowController
 const { getSupportedAuthorityMetadata } = useService(UserServiceKey)
 
@@ -433,24 +459,39 @@ const authorityItems = computed(() => [
     icon: '',
   },
   ...authorities.value
-    .filter(metadata => metadata.kind === 'yggdrasil')
-    .map(metadata => ({
+    .filter((metadata) => metadata.kind === 'yggdrasil')
+    .map((metadata) => ({
       title: metadata.authlibInjector?.meta.serverName || new URL(metadata.authority).host,
       value: metadata.authority,
       icon: metadata.favicon || '',
     })),
 ])
-const previewUrl = computed(() => isEditorOpen.value ? draftUrl.value : selectedSkin.value?.url || '')
-const previewSlim = computed(() => isEditorOpen.value ? draftSlim.value : selectedSkin.value?.slim || false)
-const previewName = computed(() => isEditorOpen.value ? draftName.value : selectedSkin.value?.name || '')
+const previewUrl = computed(() =>
+  isEditorOpen.value ? draftUrl.value : selectedSkin.value?.url || '',
+)
+const previewSlim = computed(() =>
+  isEditorOpen.value ? draftSlim.value : selectedSkin.value?.slim || false,
+)
+const previewName = computed(() =>
+  isEditorOpen.value ? draftName.value : selectedSkin.value?.name || '',
+)
 const canSaveDraft = computed(() => !!draftUrl.value && !!draftName.value.trim())
-const activeProfileSkinUrl = computed(() => (props.profile?.skins ? props.profile.skins.find(s => s.state === 'ACTIVE')?.url : undefined) || props.profile?.textures?.SKIN?.url || '')
-const currentSkinDefaultName = computed(() => `${props.profile.name}@${getAuthorityName(props.user.authority)}`)
+const activeProfileSkinUrl = computed(
+  () =>
+    (props.profile?.skins
+      ? props.profile.skins.find((s) => s.state === 'ACTIVE')?.url
+      : undefined) ||
+    props.profile?.textures?.SKIN?.url ||
+    '',
+)
+const currentSkinDefaultName = computed(
+  () => `${props.profile.name}@${getAuthorityName(props.user.authority)}`,
+)
 const currentSkinLegacyName = computed(() => `${props.profile.name}@${props.user.authority}`)
 const isSavingCurrentSkin = computed(() => savingCurrentSkinCount.value > 0)
 const accountKey = computed(() => `${props.user.id}:${props.profile.id}`)
 const activeProfileSlim = computed(() => {
-  const active = props.profile?.skins?.find(s => s.state === 'ACTIVE')
+  const active = props.profile?.skins?.find((s) => s.state === 'ACTIVE')
   if (active) return active.variant === 'SLIM'
   return props.profile?.textures?.SKIN?.metadata?.model === 'slim'
 })
@@ -458,16 +499,16 @@ const activeProfileSlim = computed(() => {
 const filteredSkins = computed(() => {
   if (!searchQuery.value) return allSkins.value
   const q = searchQuery.value.toLowerCase()
-  return allSkins.value.filter(s => s.name.toLowerCase().includes(q))
+  return allSkins.value.filter((s) => s.name.toLowerCase().includes(q))
 })
 
 const currentEquippedSkinId = computed(() => {
   if (activeProfileSkinUrl.value) {
-    const found = allSkins.value.find(s => isSkinSource(s, activeProfileSkinUrl.value))
+    const found = allSkins.value.find((s) => isSkinSource(s, activeProfileSkinUrl.value))
     if (found) return found.id
   }
   const equippedSkinId = equippedSkinIds.value[accountKey.value]
-  if (equippedSkinId && allSkins.value.some(s => s.id === equippedSkinId)) {
+  if (equippedSkinId && allSkins.value.some((s) => s.id === equippedSkinId)) {
     return equippedSkinId
   }
   return ''
@@ -484,7 +525,9 @@ function isItemEquipped(item: SkinLibraryItem): boolean {
 
 const canSaveCurrentToLibrary = computed(() => {
   if (!activeProfileSkinUrl.value || isSavingCurrentSkin.value) return false
-  return !customSkins.value.some(s => isSkinSource(s, activeProfileSkinUrl.value) || isCurrentSkinDefault(s))
+  return !customSkins.value.some(
+    (s) => isSkinSource(s, activeProfileSkinUrl.value) || isCurrentSkinDefault(s),
+  )
 })
 
 function getAuthorityName(authority: string) {
@@ -519,7 +562,7 @@ watch([() => props.modelValue, accountKey, activeProfileSkinUrl], async ([open])
   try {
     await refresh()
     if (request !== selectionRequest || !props.modelValue) return
-    const active = allSkins.value.find(s => isItemEquipped(s))
+    const active = allSkins.value.find((s) => isItemEquipped(s))
     if (active) {
       selectedSkin.value = await normalizeCurrentSkinName(active)
     } else if (activeProfileSkinUrl.value) {
@@ -545,7 +588,9 @@ function openAddEditor() {
   draftUrl.value = ''
   draftSlim.value = false
   urlInput.value = ''
-  selectedAuthority.value = props.user.authority?.startsWith('http') ? props.user.authority : AUTHORITY_MICROSOFT
+  selectedAuthority.value = props.user.authority?.startsWith('http')
+    ? props.user.authority
+    : AUTHORITY_MICROSOFT
   importTab.value = 'file'
   loadSkinError.value = ''
   isEditorOpen.value = true
@@ -555,7 +600,7 @@ function openAddEditor() {
 async function loadAuthorities() {
   try {
     authorities.value = await getSupportedAuthorityMetadata()
-    if (!authorityItems.value.some(item => item.value === selectedAuthority.value)) {
+    if (!authorityItems.value.some((item) => item.value === selectedAuthority.value)) {
       selectedAuthority.value = AUTHORITY_MICROSOFT
     }
   } catch (e) {
@@ -578,7 +623,11 @@ function closeEditor() {
 }
 
 function onModelDetected(modelType: 'default' | 'slim') {
-  if (isEditorOpen.value && !editingSkin.value && !draftUrl.value.includes('http://launcher/media')) {
+  if (
+    isEditorOpen.value &&
+    !editingSkin.value &&
+    !draftUrl.value.includes('http://launcher/media')
+  ) {
     draftSlim.value = modelType === 'slim'
   }
 }
@@ -605,7 +654,11 @@ function setFileSkin(filePath: string) {
   loadSkinError.value = ''
   draftUrl.value = `http://launcher/media?path=${filePath}`
   if (!draftName.value) {
-    draftName.value = filePath.split(/[/\\]/).pop()?.replace(/\.png$/i, '') || 'Skin'
+    draftName.value =
+      filePath
+        .split(/[/\\]/)
+        .pop()
+        ?.replace(/\.png$/i, '') || 'Skin'
   }
 }
 
@@ -622,7 +675,8 @@ async function fetchFromUrl() {
       const resolved = await fetchSkinFromUsername(input, selectedAuthority.value)
       draftUrl.value = resolved.url
       draftSlim.value = resolved.slim
-      if (!draftName.value) draftName.value = `${input}@${getAuthorityName(selectedAuthority.value)}`
+      if (!draftName.value)
+        draftName.value = `${input}@${getAuthorityName(selectedAuthority.value)}`
     }
   } catch (e) {
     loadSkinError.value = toLocaleError(e)
@@ -646,11 +700,18 @@ async function saveDraft(equipImmediately: boolean) {
   if (!canSaveDraft.value) return
   try {
     if (editingSkin.value) {
-      const updated = await updateSkin(editingSkin.value.id, { name: draftName.value.trim(), slim: draftSlim.value })
+      const updated = await updateSkin(editingSkin.value.id, {
+        name: draftName.value.trim(),
+        slim: draftSlim.value,
+      })
       selectedSkin.value = updated
       notify({ level: 'success', title: t('userSkin.skinUpdated') })
     } else {
-      const created = await addSkin({ name: draftName.value.trim(), url: draftUrl.value, slim: draftSlim.value })
+      const created = await addSkin({
+        name: draftName.value.trim(),
+        url: draftUrl.value,
+        slim: draftSlim.value,
+      })
       selectedSkin.value = created
       if (equipImmediately) {
         await equipSelectedSkin(created)
@@ -671,7 +732,7 @@ async function persistCurrentSkin() {
   const name = currentSkinDefaultName.value
   const slim = activeProfileSlim.value
   if (!url) return undefined
-  const existing = customSkins.value.find(s => isSkinSource(s, url) || isCurrentSkinDefault(s))
+  const existing = customSkins.value.find((s) => isSkinSource(s, url) || isCurrentSkinDefault(s))
   if (existing) return normalizeCurrentSkinName(existing)
 
   const saving = currentSkinSaves.get(url)
@@ -748,13 +809,8 @@ function onEquipItem(item: SkinLibraryItem) {
 </script>
 
 <style scoped>
-.skin-library-dialog {
-  background: rgba(var(--v-theme-surface), 0.95);
-  backdrop-filter: blur(20px);
-}
-
 .file-drop-zone {
-  background: rgba(var(--v-theme-surface), 0.5);
+  background: rgba(var(--v-theme-on-surface), 0.03);
 }
 
 .authority-select {

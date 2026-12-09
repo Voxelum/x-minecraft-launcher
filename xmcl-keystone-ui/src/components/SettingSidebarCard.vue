@@ -129,6 +129,7 @@
               v-model="sidebarStyleIndex"
               mandatory
               density="compact"
+              variant="outlined"
               color="primary"
               :aria-label="t('setting.sidebarStyle')"
             >
@@ -152,6 +153,7 @@
               v-model="sidebarPositionIndex"
               mandatory
               density="compact"
+              variant="outlined"
               color="primary"
               :aria-label="t('setting.sidebarPosition')"
             >
@@ -179,6 +181,7 @@
               v-model="iconShapeIndex"
               mandatory
               density="compact"
+              variant="outlined"
               color="primary"
               :aria-label="t('setting.sidebarIconShape')"
             >
@@ -199,6 +202,7 @@
               v-model="indicatorStyleIndex"
               mandatory
               density="compact"
+              variant="outlined"
               color="primary"
               :aria-label="t('setting.sidebarIndicatorStyle')"
             >
@@ -218,6 +222,7 @@
               v-model="hoverEffectIndex"
               mandatory
               density="compact"
+              variant="outlined"
               color="primary"
               :aria-label="t('setting.sidebarHoverEffect')"
             >
@@ -232,7 +237,7 @@
           <div
             v-for="slider in layoutSliders"
             :key="slider.key"
-            class="surface-card-row px-3.5 py-2.5 flex items-center justify-between gap-3"
+            class="sidebar-control-row px-3.5 py-2.5 flex items-center justify-between gap-3"
           >
             <div class="text-body-2 font-weight-medium">
               {{ slider.label }}
@@ -283,13 +288,14 @@
         <template v-if="sidebarStyle === 'notch'">
           <v-divider />
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            <div class="surface-card-row px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="sidebar-control-row px-3.5 py-2.5 flex items-center justify-between gap-3">
               <div class="text-body-2 font-weight-medium">{{ t('setting.sidebarNotchStyle') }}</div>
               <v-btn-toggle
                 v-roving-tabindex
                 v-model="notchStyleIndex"
                 mandatory
                 density="compact"
+                variant="outlined"
                 color="primary"
                 :aria-label="t('setting.sidebarNotchStyle')"
               >
@@ -298,13 +304,14 @@
               </v-btn-toggle>
             </div>
 
-            <div class="surface-card-row px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div class="sidebar-control-row px-3.5 py-2.5 flex items-center justify-between gap-3">
               <div class="text-body-2 font-weight-medium">{{ t('setting.sidebarAlign') }}</div>
               <v-btn-toggle
                 v-roving-tabindex
                 v-model="sidebarAlignIndex"
                 mandatory
                 density="compact"
+                variant="outlined"
                 color="primary"
                 :aria-label="t('setting.sidebarAlign')"
               >
@@ -342,7 +349,7 @@
             <div
               v-for="slider in notchSliders"
               :key="slider.key"
-              class="surface-card-row px-3.5 py-2.5 flex items-center justify-between gap-3"
+              class="sidebar-control-row px-3.5 py-2.5 flex items-center justify-between gap-3"
             >
               <div class="text-body-2 font-weight-medium">
                 {{ slider.label }}
@@ -385,7 +392,7 @@
               <div
                 v-for="(id, idx) in section.items"
                 :key="id"
-                class="surface-card-row px-3 py-2 flex items-center justify-between gap-2"
+                class="sidebar-control-row px-3 py-2 flex items-center justify-between gap-2"
                 :class="{ 'drag-target': dragOverId === id }"
                 @dragover.prevent="onItemDragOver(id)"
                 @dragleave="onItemDragLeave(id)"
@@ -587,8 +594,6 @@ const {
   iconSize: sidebarIconSize,
   itemGap: sidebarItemGap,
   cornerRadius: sidebarCornerRadius,
-  bgOpacity: sidebarBgOpacity,
-  bgBlur: sidebarBgBlur,
   lockLayout: sidebarLockLayout,
   indicatorStyle: sidebarIndicatorStyle,
   hoverEffect: sidebarHoverEffect,
@@ -596,7 +601,6 @@ const {
   compact: sidebarCompact,
   showDividers: sidebarShowDividers,
   showInstances: sidebarShowInstances,
-  showBackButton: sidebarShowBackButton,
   showAddInstanceButton: sidebarShowAddInstanceButton,
   notchMaxInstances: sidebarNotchMaxInstances,
   notchShowTrigger: sidebarNotchShowTrigger,
@@ -700,8 +704,6 @@ interface ToggleEntry {
 const layoutSliders = computed<SliderEntry[]>(() => [
   { key: 'iconSize', label: `${t('setting.sidebarIconSize')} (${sidebarIconSize.value}px)`, model: sidebarIconSize, min: 32, max: 56, step: 2 },
   { key: 'itemGap', label: `${t('setting.sidebarItemGap')} (${sidebarItemGap.value}px)`, model: sidebarItemGap, min: 0, max: 16, step: 1 },
-  { key: 'bgOpacity', label: `${t('setting.sidebarBgOpacity')} (${sidebarBgOpacity.value}%)`, model: sidebarBgOpacity, min: 20, max: 100, step: 5 },
-  { key: 'bgBlur', label: `${t('setting.sidebarBgBlur')} (${sidebarBgBlur.value}px)`, model: sidebarBgBlur, min: 0, max: 32, step: 2 },
 ])
 
 const layoutToggles = computed<ToggleEntry[]>(() => {
@@ -716,9 +718,6 @@ const layoutToggles = computed<ToggleEntry[]>(() => {
       { key: 'pinned', title: t('setting.sidebarShowOnlyPinned'), hint: t('setting.sidebarShowOnlyPinnedHint'), model: sidebarShowOnlyPinned },
       { key: 'addInst', title: t('setting.sidebarShowAddInstance'), hint: t('setting.sidebarShowAddInstanceHint'), model: sidebarShowAddInstanceButton },
     )
-  }
-  if (sidebarStyle.value === 'classic') {
-    rows.push({ key: 'back', title: t('setting.sidebarShowBackButton'), hint: t('setting.sidebarShowBackButtonHint'), model: sidebarShowBackButton })
   }
   return rows
 })
@@ -820,7 +819,14 @@ onBeforeUnmount(() => {
 }
 
 .sidebar-settings-tabs {
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
+}
+
+.sidebar-control-row {
+  border-radius: var(--card-item-radius);
+  background: var(--card-row-bg);
+  border: var(--card-row-border);
+  transition: border-color 0.2s ease, background-color 0.15s ease;
 }
 
 .tool-card--active {

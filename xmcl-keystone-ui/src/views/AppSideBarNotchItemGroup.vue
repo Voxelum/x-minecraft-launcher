@@ -47,8 +47,8 @@
       </div>
     </template>
 
-    <v-card class="rounded-lg elevation-4 p-2" outlined>
-      <div class="flex items-center justify-between gap-2 pl-2 pr-1 pb-1">
+    <v-card class="elevation-4 p-2">
+      <div class="select-none flex items-center justify-between gap-2 pl-2 pr-1 pt-0.5">
         <span class="text-caption font-weight-bold opacity-80">
           {{ group.name || t('instances.folder') }}
         </span>
@@ -60,6 +60,8 @@
           @click="openFolderSettings"
         />
       </div>
+
+      <v-divider class="my-2" />
       <div class="grid grid-cols-2 gap-2 items-center justify-center">
         <AppSideBarNotchItemInstance
           v-for="(instance, index) in group.instances"
@@ -219,5 +221,11 @@ function onDrop(event: DragEvent) {
 <style>
 .sidebar-notch-group-menu {
   margin-left: 8px;
+}
+
+.v-menu > .v-overlay__content.sidebar-notch-group-menu > .v-card {
+  background: var(--color-sidebar-bg, var(--surface-bg)) !important;
+  -webkit-backdrop-filter: blur(var(--blur-sidebar, var(--surface-blur)));
+  backdrop-filter: blur(var(--blur-sidebar, var(--surface-blur)));
 }
 </style>

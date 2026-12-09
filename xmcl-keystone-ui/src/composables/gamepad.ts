@@ -48,13 +48,34 @@ export function detectGamepadType(id: string): GamepadType {
     s.includes('dolphin') ||
     s.includes('057e:0306') ||
     s.includes('057e:0330')
-  ) return 'wii'
-  if (s.includes('switch') || s.includes('pro controller') || s.includes('joy-con') || s.includes('057e:2009')) return 'switch'
+  )
+    return 'wii'
+  if (
+    s.includes('switch') ||
+    s.includes('pro controller') ||
+    s.includes('joy-con') ||
+    s.includes('057e:2009')
+  )
+    return 'switch'
   if (s.includes('ps5') || s.includes('dualsense') || s.includes('054c:0ce6')) return 'ps5'
-  if (s.includes('ps4') || s.includes('dualshock 4') || s.includes('054c:05c4') || s.includes('054c:09cc')) return 'ps4'
-  if (s.includes('ps3') || s.includes('dualshock 3') || s.includes('sony playstation 3')) return 'ps3'
-  if (s.includes('ps2') || s.includes('playstation 2') || s.includes('twin usb joystick')) return 'ps2'
-  if (s.includes('sony') || s.includes('playstation') || s.includes('dualshock') || s.includes('wireless controller')) return 'ps5'
+  if (
+    s.includes('ps4') ||
+    s.includes('dualshock 4') ||
+    s.includes('054c:05c4') ||
+    s.includes('054c:09cc')
+  )
+    return 'ps4'
+  if (s.includes('ps3') || s.includes('dualshock 3') || s.includes('sony playstation 3'))
+    return 'ps3'
+  if (s.includes('ps2') || s.includes('playstation 2') || s.includes('twin usb joystick'))
+    return 'ps2'
+  if (
+    s.includes('sony') ||
+    s.includes('playstation') ||
+    s.includes('dualshock') ||
+    s.includes('wireless controller')
+  )
+    return 'ps5'
   return 'xbox'
 }
 
@@ -94,20 +115,83 @@ export interface GamepadLabels {
 export function getGamepadLabels(type: GamepadType): GamepadLabels {
   switch (type) {
     case 'steamdeck':
-      return { confirm: 'A', cancel: 'B', keyboard: 'Y', backspace: 'X', bumpers: 'L1/R1', triggers: 'L2/R2', back: 'View', menu: 'Menu' }
+      return {
+        confirm: 'A',
+        cancel: 'B',
+        keyboard: 'Y',
+        backspace: 'X',
+        bumpers: 'L1/R1',
+        triggers: 'L2/R2',
+        back: 'View',
+        menu: 'Menu',
+      }
     case 'wii':
-      return { confirm: 'A', cancel: 'B', keyboard: '1', backspace: '2', bumpers: 'L/R', triggers: 'ZL/ZR', back: '-', menu: '+' }
+      return {
+        confirm: 'A',
+        cancel: 'B',
+        keyboard: '1',
+        backspace: '2',
+        bumpers: 'L/R',
+        triggers: 'ZL/ZR',
+        back: '-',
+        menu: '+',
+      }
     case 'switch':
-      return { confirm: 'A', cancel: 'B', keyboard: 'X', backspace: 'Y', bumpers: 'L/R', triggers: 'ZL/ZR', back: '-', menu: '+' }
+      return {
+        confirm: 'A',
+        cancel: 'B',
+        keyboard: 'X',
+        backspace: 'Y',
+        bumpers: 'L/R',
+        triggers: 'ZL/ZR',
+        back: '-',
+        menu: '+',
+      }
     case 'ps5':
-      return { confirm: '✕', cancel: '◯', keyboard: '△', backspace: '▢', bumpers: 'L1/R1', triggers: 'L2/R2', back: 'Create', menu: 'Options' }
+      return {
+        confirm: '✕',
+        cancel: '◯',
+        keyboard: '△',
+        backspace: '▢',
+        bumpers: 'L1/R1',
+        triggers: 'L2/R2',
+        back: 'Create',
+        menu: 'Options',
+      }
     case 'ps4':
-      return { confirm: '✕', cancel: '◯', keyboard: '△', backspace: '▢', bumpers: 'L1/R1', triggers: 'L2/R2', back: 'Share', menu: 'Options' }
+      return {
+        confirm: '✕',
+        cancel: '◯',
+        keyboard: '△',
+        backspace: '▢',
+        bumpers: 'L1/R1',
+        triggers: 'L2/R2',
+        back: 'Share',
+        menu: 'Options',
+      }
     case 'ps3':
     case 'ps2':
-      return { confirm: '✕', cancel: '◯', keyboard: '△', backspace: '▢', bumpers: 'L1/R1', triggers: 'L2/R2', back: 'Select', menu: 'Start' }
+      return {
+        confirm: '✕',
+        cancel: '◯',
+        keyboard: '△',
+        backspace: '▢',
+        bumpers: 'L1/R1',
+        triggers: 'L2/R2',
+        back: 'Select',
+        menu: 'Start',
+      }
     default:
-      return { confirm: 'A', cancel: 'B', keyboard: 'Y', backspace: 'X', bumpers: 'LB/RB', triggers: 'LT/RT', back: 'Back', menu: '☰' }
+      return {
+        confirm: 'A',
+        cancel: 'B',
+        keyboard: 'Y',
+        backspace: 'X',
+        bumpers: 'LB/RB',
+        triggers: 'LT/RT',
+        back: 'Back',
+        menu: '☰',
+      }
   }
 }
 
@@ -132,15 +216,25 @@ export function vibrateGamepad(options?: GamepadRumbleOptions) {
   const { duration = 200, strongMagnitude = 0.6, weakMagnitude = 0.35 } = options ?? {}
   for (const pad of navigator.getGamepads()) {
     if (!pad) continue
-    const actuator = (pad as Gamepad & { vibrationActuator?: { playEffect?: (type: string, params: object) => Promise<unknown> } }).vibrationActuator
+    const actuator = (
+      pad as Gamepad & {
+        vibrationActuator?: { playEffect?: (type: string, params: object) => Promise<unknown> }
+      }
+    ).vibrationActuator
     if (actuator && typeof actuator.playEffect === 'function') {
-      actuator.playEffect('dual-rumble', { duration, strongMagnitude, weakMagnitude }).catch(() => { })
+      actuator
+        .playEffect('dual-rumble', { duration, strongMagnitude, weakMagnitude })
+        .catch(() => {})
       return
     }
     // Legacy Chromium haptics fallback.
-    const legacy = (pad as Gamepad & { hapticActuators?: Array<{ pulse?: (value: number, duration: number) => Promise<unknown> }> }).hapticActuators
+    const legacy = (
+      pad as Gamepad & {
+        hapticActuators?: Array<{ pulse?: (value: number, duration: number) => Promise<unknown> }>
+      }
+    ).hapticActuators
     if (legacy && legacy[0] && typeof legacy[0].pulse === 'function') {
-      legacy[0].pulse(Math.max(strongMagnitude, weakMagnitude), duration).catch(() => { })
+      legacy[0].pulse(Math.max(strongMagnitude, weakMagnitude), duration).catch(() => {})
       return
     }
   }
@@ -196,7 +290,7 @@ export function isRealGamepad(g: Gamepad): boolean {
 
   // Or matches known controller types with at least 4 buttons
   const s = id.toLowerCase()
-  const isKnownController = (
+  const isKnownController =
     s.includes('xbox') ||
     s.includes('playstation') ||
     s.includes('dualshock') ||
@@ -214,7 +308,6 @@ export function isRealGamepad(g: Gamepad): boolean {
     s.includes('f710') ||
     s.includes('stadia') ||
     s.includes('luna')
-  )
 
   return isKnownController && g.buttons.length >= 4
 }
@@ -369,7 +462,8 @@ export function useGamepadInnerNav(options: GamepadInnerNavOptions) {
 
 /* ----------------------------- focus navigation ---------------------------- */
 
-const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]), .v-list-item, .v-tab, .v-card--link, [role="button"], .cursor-pointer, .v-field, .v-selection-control, .v-switch, [data-gamepad-focusable]'
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]), .v-list-item, .v-tab, .v-card--link, [role="button"], .cursor-pointer, .v-field, .v-selection-control, .v-switch, [data-gamepad-focusable]'
 
 function isElementVisible(el: HTMLElement): boolean {
   // Prefer the native visibility check — it evaluates display / visibility /
@@ -380,7 +474,8 @@ function isElementVisible(el: HTMLElement): boolean {
     if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false
   } else {
     const style = window.getComputedStyle(el)
-    if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false
+    if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0')
+      return false
   }
   const rect = el.getBoundingClientRect()
   return rect.width > 0 && rect.height > 0
@@ -395,7 +490,9 @@ function isElementVisible(el: HTMLElement): boolean {
 function resolveNavigationRoot(explicit?: HTMLElement | null): Document | HTMLElement {
   if (explicit) return explicit
 
-  const overlays = Array.from(document.querySelectorAll<HTMLElement>('.v-overlay__content, .v-dialog'))
+  const overlays = Array.from(
+    document.querySelectorAll<HTMLElement>('.v-overlay__content, .v-dialog'),
+  )
   const visibleOverlays = overlays.filter((el) => {
     const rect = el.getBoundingClientRect()
     if (rect.width === 0 || rect.height === 0) return false
@@ -417,7 +514,7 @@ export function getFocusableElements(explicitRoot?: HTMLElement | null): HTMLEle
   const bpContainer = document.querySelector<HTMLElement>('.bp-container')
   const elements = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
   return elements.filter((el) => {
-    // If Big Picture mode is open, never allow focus to land on elements outside the Big Picture container
+    // If Big Picture Mode is open, never allow focus to land on elements outside the Big Picture container
     if (bpContainer && !bpContainer.contains(el) && !el.closest('.v-overlay, .v-dialog')) {
       return false
     }
@@ -426,7 +523,8 @@ export function getFocusableElements(explicitRoot?: HTMLElement | null): HTMLEle
     // Vuetify text fields / selects wrap a visually-collapsed native input in a
     // `.v-field`. Use the visible field as the single focus target and skip the
     // inner input, otherwise focus lands on an invisible element (or duplicates).
-    if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.closest('.v-field')) return false
+    if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.closest('.v-field'))
+      return false
     if (el.classList.contains('v-field') && el.classList.contains('v-field--disabled')) return false
     if (!isElementVisible(el)) return false
     if (el.tabIndex === undefined || el.tabIndex < 0) el.tabIndex = 0
@@ -544,7 +642,10 @@ function focusElement(el: HTMLElement) {
   el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
 }
 
-export function moveFocus(direction: 'up' | 'down' | 'left' | 'right', explicitRoot?: HTMLElement | null) {
+export function moveFocus(
+  direction: 'up' | 'down' | 'left' | 'right',
+  explicitRoot?: HTMLElement | null,
+) {
   const elements = getFocusableElements(explicitRoot)
   if (elements.length === 0) return
 
@@ -602,11 +703,14 @@ export function moveFocus(direction: 'up' | 'down' | 'left' | 'right', explicitR
   }
 
   // 3. Global geometric scoring, with index wrap-around as a last resort.
-  const target = pickBestCandidate(current, elements, direction) ?? (() => {
-    const index = elements.indexOf(current)
-    if (direction === 'down' || direction === 'right') return elements[(index + 1) % elements.length]
-    return elements[(index - 1 + elements.length) % elements.length]
-  })()
+  const target =
+    pickBestCandidate(current, elements, direction) ??
+    (() => {
+      const index = elements.indexOf(current)
+      if (direction === 'down' || direction === 'right')
+        return elements[(index + 1) % elements.length]
+      return elements[(index - 1 + elements.length) % elements.length]
+    })()
 
   focusElement(target)
 }
@@ -676,13 +780,17 @@ function scrollFromNode(start: HTMLElement | null, delta: number): boolean {
 function scrollFocusedRegion(delta: number) {
   if (scrollFromNode(document.activeElement as HTMLElement | null, delta)) return
 
-  const mid = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2) as HTMLElement | null
+  const mid = document.elementFromPoint(
+    window.innerWidth / 2,
+    window.innerHeight / 2,
+  ) as HTMLElement | null
   if (mid && scrollFromNode(mid, delta)) return
 
   const main = document.querySelector<HTMLElement>('main')
-  const fallback = main && main.scrollHeight > main.clientHeight
-    ? main
-    : (document.scrollingElement as HTMLElement | null)
+  const fallback =
+    main && main.scrollHeight > main.clientHeight
+      ? main
+      : (document.scrollingElement as HTMLElement | null)
   if (fallback) fallback.scrollBy({ top: delta, behavior: 'instant' })
 }
 
@@ -787,12 +895,18 @@ const useGamepadCore = createGlobalState(() => {
   )
 
   const connected = computed(() => !!activeGamepad.value)
-  watch(connected, (conn) => {
-    if (conn && autoEnable.value && !enabled.value) {
-      enabled.value = true
-    }
-  }, { immediate: true })
-  const type = computed<GamepadType>(() => (activeGamepad.value ? detectGamepadType(activeGamepad.value.id) : 'xbox'))
+  watch(
+    connected,
+    (conn) => {
+      if (conn && autoEnable.value && !enabled.value) {
+        enabled.value = true
+      }
+    },
+    { immediate: true },
+  )
+  const type = computed<GamepadType>(() =>
+    activeGamepad.value ? detectGamepadType(activeGamepad.value.id) : 'xbox',
+  )
   const name = computed(() => (activeGamepad.value ? cleanGamepadName(activeGamepad.value.id) : ''))
   const isActive = computed(() => enabled.value && connected.value)
   const labels = computed(() => getGamepadLabels(type.value))
@@ -904,7 +1018,18 @@ const useGamepadCore = createGlobalState(() => {
     if (!active || active === document.body) return false
     if (active instanceof HTMLTextAreaElement) return true
     if (active instanceof HTMLInputElement) {
-      return !['button', 'checkbox', 'color', 'file', 'hidden', 'image', 'radio', 'range', 'reset', 'submit'].includes(active.type)
+      return ![
+        'button',
+        'checkbox',
+        'color',
+        'file',
+        'hidden',
+        'image',
+        'radio',
+        'range',
+        'reset',
+        'submit',
+      ].includes(active.type)
     }
     if (active instanceof HTMLElement) {
       if (active.isContentEditable || active.getAttribute('role') === 'textbox') return true
@@ -925,7 +1050,9 @@ const useGamepadCore = createGlobalState(() => {
     const current = document.activeElement as HTMLElement
     if (current && current !== document.body) {
       current.click()
-      current.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }))
+      current.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, cancelable: true, view: window }),
+      )
 
       if (
         current.tagName === 'INPUT' ||
@@ -936,16 +1063,27 @@ const useGamepadCore = createGlobalState(() => {
         current.closest('.v-select') ||
         current.closest('.v-combobox')
       ) {
-        const enterDown = new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true, cancelable: true })
-        const enterUp = new KeyboardEvent('keyup', { key: 'Enter', code: 'Enter', bubbles: true, cancelable: true })
+        const enterDown = new KeyboardEvent('keydown', {
+          key: 'Enter',
+          code: 'Enter',
+          bubbles: true,
+          cancelable: true,
+        })
+        const enterUp = new KeyboardEvent('keyup', {
+          key: 'Enter',
+          code: 'Enter',
+          bubbles: true,
+          cancelable: true,
+        })
         current.dispatchEvent(enterDown)
         current.dispatchEvent(enterUp)
         const field = current.closest('.v-field') as HTMLElement
         if (field && field !== current) field.click()
 
-        const input = current.tagName === 'INPUT' || current.tagName === 'TEXTAREA'
-          ? (current as HTMLInputElement)
-          : current.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea')
+        const input =
+          current.tagName === 'INPUT' || current.tagName === 'TEXTAREA'
+            ? (current as HTMLInputElement)
+            : current.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea')
         if (input) {
           input.focus()
           input.select?.()
@@ -1012,7 +1150,12 @@ const useGamepadCore = createGlobalState(() => {
     }
   }
 
-  function handleContext(ctx: GamepadContext, buttons: readonly GamepadButton[], axes: readonly number[], now: number) {
+  function handleContext(
+    ctx: GamepadContext,
+    buttons: readonly GamepadButton[],
+    axes: readonly number[],
+    now: number,
+  ) {
     if (justPressed(buttons, GamepadButtonIndex.A)) {
       if (ctx.onConfirm) ctx.onConfirm()
       else activateFocused()
@@ -1096,7 +1239,9 @@ const useGamepadCore = createGlobalState(() => {
         const active = document.activeElement as HTMLElement | null
         if (active) {
           active.blur?.()
-          const input = active.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea')
+          const input = active.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+            'input, textarea',
+          )
           input?.blur?.()
         }
       }
@@ -1105,7 +1250,8 @@ const useGamepadCore = createGlobalState(() => {
     }
 
     // Emergency / Force Kill Game Combo: LB + RB + B or clicking both sticks (L3 + R3)
-    const isBumpersHold = pressed(buttons, GamepadButtonIndex.L1) && pressed(buttons, GamepadButtonIndex.R1)
+    const isBumpersHold =
+      pressed(buttons, GamepadButtonIndex.L1) && pressed(buttons, GamepadButtonIndex.R1)
     if (
       (isBumpersHold && justPressed(buttons, GamepadButtonIndex.B)) ||
       (justPressed(buttons, GamepadButtonIndex.L3) && pressed(buttons, GamepadButtonIndex.R3)) ||

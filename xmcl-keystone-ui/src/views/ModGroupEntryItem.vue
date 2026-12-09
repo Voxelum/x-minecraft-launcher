@@ -96,7 +96,7 @@
           :style="{
             background: expanded
               ? (color ? `${color}25` : 'rgba(var(--v-theme-primary), 0.18)')
-              : 'rgba(255, 255, 255, 0.04)',
+              : 'rgba(var(--v-theme-on-surface), 0.04)',
           }"
           @click="emit('expand', expanded)"
         >
@@ -164,19 +164,19 @@ const cardStyle = computed(() => ({
   maxHeight: props.height ? `${props.height}px` : undefined,
   background: props.color
     ? (isGradient(props.color)
-        ? `linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%), ${props.color}`
-        : `linear-gradient(90deg, ${props.color}15 0%, ${props.color}06 40%, rgba(255, 255, 255, 0.02) 100%)`)
-    : 'rgba(255, 255, 255, 0.02)',
+        ? `linear-gradient(90deg, rgba(var(--v-theme-on-surface), 0.02) 0%, rgba(var(--v-theme-on-surface), 0.01) 100%), ${props.color}`
+        : `linear-gradient(90deg, ${props.color}15 0%, ${props.color}06 40%, rgba(var(--v-theme-on-surface), 0.02) 100%)`)
+    : 'rgba(var(--v-theme-on-surface), 0.02)',
   borderColor: props.color
-    ? (isGradient(props.color) ? 'rgba(255, 255, 255, 0.2)' : `${props.color}35`)
-    : 'rgba(255, 255, 255, 0.06)',
+    ? (isGradient(props.color) ? 'rgba(var(--v-theme-on-surface), 0.2)' : `${props.color}35`)
+    : 'var(--color-border, rgba(var(--v-theme-on-surface), 0.06))',
 }))
 
 const avatarStyle = computed(() => ({
   background: props.color
     ? (isGradient(props.color) ? props.color : `${props.color}22`)
-    : 'rgba(255, 255, 255, 0.05)',
-  border: `1px solid ${props.color ? (isGradient(props.color) ? 'rgba(255, 255, 255, 0.2)' : `${props.color}40`) : 'rgba(255, 255, 255, 0.08)'}`,
+    : 'rgba(var(--v-theme-on-surface), 0.05)',
+  border: `1px solid ${props.color ? (isGradient(props.color) ? 'rgba(var(--v-theme-on-surface), 0.2)' : `${props.color}40`) : 'var(--color-border, rgba(var(--v-theme-on-surface), 0.08))'}`,
 }))
 
 const avatars = computed(() => props.items.map((item) => item.icon).filter((icon): icon is string => !!icon))
@@ -311,8 +311,8 @@ function getContextMenu() {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .mod-group-card:hover {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(var(--v-theme-on-surface), 0.05) !important;
+  border-color: rgba(var(--v-theme-on-surface), 0.12) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 

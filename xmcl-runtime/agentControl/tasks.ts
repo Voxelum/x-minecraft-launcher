@@ -7,6 +7,7 @@ interface RecordedTask {
   cancellation: TaskView['cancellation']
   effect: TaskView['effect']
   controller: AbortController
+  done: Promise<void>
   result?: unknown
   error?: TaskError
 }
@@ -79,12 +80,17 @@ export class TaskBook {
   start(work: (signal: AbortSignal) => Promise<unknown>): TaskId {
     const taskId = asTaskId(randomUUID())
     const controller = new AbortController()
+    let resolveDone!: () => void
+    const done = new Promise<void>((resolve) => {
+      resolveDone = resolve
+    })
     const record: RecordedTask = {
       taskId,
       state: 'running',
       cancellation: 'none',
       effect: 'unknown',
       controller,
+      done,
     }
     this.tasks.set(taskId, record)
     work(controller.signal).then(
@@ -93,6 +99,7 @@ export class TaskBook {
         record.effect = 'applied'
         record.state = 'succeeded'
         if (record.cancellation === 'requested') record.cancellation = 'unsupported'
+        resolveDone()
       },
       (error) => {
         if (cancelledError(error)) {
@@ -100,15 +107,49 @@ export class TaskBook {
           record.cancellation = 'honored'
           record.effect = reportedEffect(error)
           record.error = taskError(error)
+          resolveDone()
           return
         }
         record.state = 'failed'
         record.effect = typeof error === 'object' && error && 'effect' in error ? reportedEffect(error) : 'unknown'
         if (record.cancellation === 'requested') record.cancellation = 'unsupported'
         record.error = taskError(error)
+        resolveDone()
       },
     )
     return taskId
+  }
+
+  async wait(taskId: string, timeoutMs: number, signal?: AbortSignal): Promise<TaskView | undefined> {
+    const record = this.tasks.get(taskId)
+    if (!record) return undefined
+    if (record.state !== 'running' || timeoutMs <= 0 || signal?.aborted) {
+      return this.poll(taskId)
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let onAbort: (() => void) | undefined
+    try {
+      await new Promise<void>((resolve) => {
+        let settled = false
+        const finish = () => {
+          if (settled) return
+          settled = true
+          resolve()
+        }
+        record.done.then(finish, finish)
+        timer = setTimeout(finish, timeoutMs)
+        if (signal) {
+          onAbort = finish
+          signal.addEventListener('abort', onAbort, { once: true })
+        }
+      })
+    } finally {
+      if (timer !== undefined) clearTimeout(timer)
+      if (signal && onAbort) signal.removeEventListener('abort', onAbort)
+    }
+
+    return this.poll(taskId)
   }
 
   poll(taskId: string): TaskView | undefined {

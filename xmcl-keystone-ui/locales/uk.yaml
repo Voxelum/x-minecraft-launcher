@@ -290,6 +290,7 @@ copyClipboard:
   success: Скопійовано в буфер обміну
 create: Створити
 curseforge:
+  favorites: Обране
   category: Категорія
   createdDate: Дата створення
   lastUpdate: Дата останнього оновлення
@@ -347,13 +348,13 @@ curseforgeCategory:
   Vanilla+: Ваніла+
   World Gen: Генератор світу
 dataMigration:
-  apply: Застосувати налаштування
+  apply: Почати перенесення
   placeholder: Будь ласка, натисніть тут, щоб вибрати каталог
-  setRootCause: Ви втратите свої дані (карти, пакети ресурсів, моди), якщо закриєте лаунчер під час цього процесу!
-  setRootDescription: Це змінить кореневу папку даних цього лаунчера та Minecraft.
-  setRootTitle: Встановити нове місце для зберігання
+  setRootCause: Ви втратите свої дані (карти, пакети ресурсів, моди), якщо закриєте лаунчер під час перенесення!
+  setRootDescription: Це змінить розташування сховища лаунчера.
+  setRootTitle: Змінити розташування сховища
   unknownError: Невідома помилка! Будь ласка, спробуйте ще раз або зв'яжіться з розробником!
-  waitReload: Міграція даних. Будь ласка, не закривайте лаунчер, інакше ви втратите свої дані.
+  waitReload: Перенесення даних... Не закривайте лаунчер, інакше ви втратите свої дані.
 delete:
   name: Видалити {name}
   'no': Ні
@@ -496,12 +497,12 @@ commandPalette:
   empty: Введіть запит для пошуку.
   noResults: Немає збігів.
   searching: Пошук команд...
-  hintNavigate: навігація
-  hintInvoke: виконати
-  hintEnter: відкрити
-  hintBack: назад
-  hintClose: закрити
-  hintAskAgent: запитати в Асистента
+  hintNavigate: Навігація
+  hintInvoke: Виконати
+  hintEnter: Відкрити
+  hintBack: Назад
+  hintClose: Закрити
+  hintAskAgent: Запитати в Асистента
 feedback:
   channel: Канали
   description: Я знайшов помилку або хочу внести пропозицію
@@ -539,6 +540,7 @@ gameType:
   survival: Режим виживання
 help: Допомога
 home: Головна
+import: Імпортувати
 importModpack:
   name: Імпортувати модпак
   fromFileSubtitle: Виберіть файл .zip або .mrpack
@@ -664,20 +666,20 @@ instanceAge:
   threeDay: Протягом трьох днів
   today: Сьогодні
 instanceAutoGroup:
-  title: "Авто-сортування по папках"
-  subtitle: "Оберіть, як організувати ваші збірки на бічній панелі та в «Моєму»"
-  autoRouteTitle: "Авто-сортувати нові збірки при створенні / завантаженні"
-  autoRouteDescription: "Нові імпортовані чи завантажені модпаки автоматично потраплятимуть у відповідну папку."
-  strategySection: "Стратегія групування"
-  byModloader: "За модлоадером"
-  byModloaderDescription: "Групувати збірки за Forge, Fabric, NeoForge, Quilt, Vanilla та Bedrock."
-  byVersion: "За версією Minecraft"
-  byVersionDescription: "Групувати збірки за поколінням релізу від найновіших."
-  bySource: "За платформою та джерелом"
-  bySourceDescription: "Групувати збірки за Modrinth, CurseForge, FTB, серверами або кастомними."
-  active: "Активно"
-  ungroupAll: "Розгрупувати всі"
-  sortAllNow: "Сортувати всі зараз"
+  title: 'Авто-сортування по папках'
+  subtitle: 'Оберіть, як організувати ваші збірки на бічній панелі та в «Моєму»'
+  autoRouteTitle: 'Авто-сортувати нові збірки при створенні / завантаженні'
+  autoRouteDescription: 'Нові імпортовані чи завантажені модпаки автоматично потраплятимуть у відповідну папку.'
+  strategySection: 'Стратегія групування'
+  byModloader: 'За модлоадером'
+  byModloaderDescription: 'Групувати збірки за Forge, Fabric, NeoForge, Quilt, Vanilla та Bedrock.'
+  byVersion: 'За версією Minecraft'
+  byVersionDescription: 'Групувати збірки за поколінням релізу від найновіших.'
+  bySource: 'За платформою та джерелом'
+  bySourceDescription: 'Групувати збірки за Modrinth, CurseForge, FTB, серверами або кастомними.'
+  active: 'Активно'
+  ungroupAll: 'Розгрупувати всі'
+  sortAllNow: 'Сортувати всі зараз'
 
 instanceDiscover:
   gameFolder: Виявлено {count} папок гри
@@ -1172,8 +1174,8 @@ modpack:
   publishIconUseInstance: Використати іконку екземпляра
   publishIssuesUrl: URL баг-трекера
   publishFiles: вибраних файлів
-  publishLinkageSummary: '{linked} з {total} модів/ресурспаків/шейдерпаків будуть прив''язані безпосередньо до їхнього завантаження з Modrinth замість повторного вивантаження.'
-  publishLinkageEmbeddedSummary: '{count} файлів неможливо прив''язати, вони будуть завантажені (вбудовані) разом із цією версією.'
+  publishLinkageSummary: "{linked} з {total} модів/ресурспаків/шейдерпаків будуть прив'язані безпосередньо до їхнього завантаження з Modrinth замість повторного вивантаження."
+  publishLinkageEmbeddedSummary: "{count} файлів неможливо прив'язати, вони будуть завантажені (вбудовані) разом із цією версією."
   publishLinkageShowFiles: Показати файли, які необхідно завантажити
   publishLinkageReason:
     missing-file: Файл не знайдено на диску
@@ -1199,6 +1201,7 @@ modpackUpdateOrCreate:
   title: Екземпляр уже існує
   update: Оновити наявний
 modrinth:
+  otherVersions: Інші версії
   browseUrl: Відкрити в браузері {url}
   categories:
     128x: 128x
@@ -1314,6 +1317,9 @@ modrinth:
   gallery: Галерея
   gameVersions:
     name: Версії гри
+    snapshots: Знімки стану
+    releases: Релізи
+    oldVersions: Альфа- / бета-версії (до 1.0)
   headers:
     status: Статистика
     support: Підтримує
@@ -1423,7 +1429,7 @@ multiplayer:
   initiateConnection: Ініціювати з'єднання
   joinConnection: Якщо ваш вузол вже ініціював з'єднання, вам потрібно приєднатися до з'єднання.
   joinManual: Приєднатися
-  joinOrCreateGroup: Приєднатися/Створити групу
+  joinOrCreateGroup: Приєднатися / Створити групу
   joinOrCreateGroupHint: Отримайте ID групи від друзів або створіть групу
   kernel: Ядро P2P
   kernelDescription: Використовуйте нативний WebRTC або node-datachannel. Перемикайте це лише тоді, коли ваше P2P з'єднання іноді призводить до збою вікна лаунчера.
@@ -1624,6 +1630,7 @@ save:
   noSavesInstalled: У вас немає збережень.
   properties: Властивості світу
 screenshots:
+  showInFolder: Показати в папці
   title: Скріншоти та фото
   gallery: Галерея скріншотів
   manage: Менеджер скріншотів
@@ -1893,10 +1900,10 @@ server:
   versionHint: Версія Minecraft для пінгування
   worldPreserve: Зберегти світ на цілі
 serverStatus:
-  nohost: §4Не вдалося знайти хост!
+  nohost: Не вдалося знайти хост!
   ping: Пінг...
-  refuse: §4Сервер відмовив!
-  timeout: §4Час очікування з'єднання з сервером вичерпано!
+  refuse: Сервер відмовив!
+  timeout: Час очікування з'єднання з сервером вичерпано!
 setting:
   aboutLauncherNotice: НЕ Є ОФІЦІЙНИМ ПРОДУКТОМ MINECRAFT. НЕ СХВАЛЕНО І НЕ ПОВʼЯЗАНО З MOJANG АБО MICROSOFT.
   themeStore:
@@ -1970,14 +1977,17 @@ setting:
   backgroundVideoDescription: вибрати або очистити відео
   backgroundVideoUrl: URL відео
   backgroundVideoUrlPlaceholder: Введіть URL-адресу HTTP/HTTPS для відео
-  backgroundVideoVolume: гучність
-  backgroundVideoVolumeDescription: перетягніть для налаштування гучності
-  browseRoot: Огляд
+  backgroundVideoVolume: Гучність відео
+  backgroundVideoVolumeDescription: Перетягніть, щоб налаштувати гучність відео
+  changeRootLocation: Змінити
   checkUpdate: Перевірити оновлення
   colorTheme:
     appBarColor: Колір панелі додатків
+    borderColor: Колір рамки
     backgroundColor: Колір фону
     cardColor: Колір картки
+    dialogColor: Колір діалогового вікна
+    fontColor: Колір шрифту
     description: Змінити кольори в темі
     errorColor: Колір помилки
     name: Колір теми та розмиття
@@ -2003,6 +2013,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Ця опція призначить дискретну відеокарту процесу Minecraft.
   enableDiscord: Увімкнути присутність Discord
   enableDiscordDescription: Це оновить статус Discord до лаунчера
+  enableSandbox: Увімкнути пісочницю процесів
+  enableSandboxDescription: Ізолювати процеси Minecraft за допомогою пісочниці ОС (AppContainer / Seatbelt / Bubblewrap) для захисту конфіденційних файлів.
   enterUrl: Введіть URL
   exportSettings: Експорт налаштувань
   exportSettingsHint: Зберегти поточні налаштування у файл
@@ -2039,11 +2051,13 @@ setting:
     focus: Макет фокусування
   layoutDescription: Налаштування розміщення елементів головного екрана
   layoutTitle: Макет інтерфейсу
+  expandNewInstances: 'Відкривати нові екземпляри в розгорнутому вигляді'
+  expandNewInstancesDescription: 'Нові екземпляри відкриваються з розгорнутою панеллю. Вигляд наявних екземплярів не зміниться.'
   linuxEnableDedicatedGPUOptimization: Оптимізація дискретної відеокарти (Linux)
   linuxEnableDedicatedGPUOptimizationDescription: Запускати гру на потужнішій дискретній GPU через prime-run/DRI_PRIME.
   linuxTitlebar: Нативний заголовок вікна
   linuxTitlebarDescription: Використовувати нативний заголовок вікна Linux для лаунчера
-  location: Місце зберігання
+  location: Розташування сховища
   manualUpdateHint: Перевіряти наявність нових версій вручну
   maunalUpdateHint: Версію неможливо оновити автоматично. Будь ласка, завантажте лаунчер з вебсайту знову!
   maxSockets: На хост
@@ -2076,13 +2090,15 @@ setting:
   resetAllSettingsSuccess: Усі налаштування успішно скинуто
   resetSettingsError: 'Помилка скидання налаштувань: {error}'
   resetToDefault: Скинути до типових
+  resetTheme: Скинути тему
+  resetThemeConfirm: Скинути кольори та налаштування розмиття теми до типових значень? Інші налаштування теми не зміняться.
   select: вибрати
   settingsExported: Налаштування успішно експортовано
   settingsImportError: Помилка імпортування налаштувань
   settingsImported: Налаштування успішно імпортовано
   settingsReloadHint: Для застосування деяких параметрів потрібен перезапуск лаунчера.
   showNewsHeader: Показувати заголовок новин на головній
-  showRoot: Показати
+  showRootLocation: Показати
   sidebarAlign: Вирівнювання бічної панелі
   sidebarAutoHide: Автоматично приховувати бічну панель
   sidebarAutoHideHint: Автоматично приховує бічну панель, коли миша віддаляється
@@ -2111,8 +2127,6 @@ setting:
   sidebarShowDividersHint: Відображати розділювальні лінії між секціями панелі
   sidebarShowInstances: Показувати список збірок
   sidebarShowInstancesHint: Відображати екземпляри та папки безпосередньо на бічній панелі
-  sidebarShowBackButton: Кнопка «Назад»
-  sidebarShowBackButtonHint: Показувати кнопку навігації «Назад» у верхній частині панелі
   sidebarShowAddInstance: Кнопка додавання збірки
   sidebarShowAddInstanceHint: Показувати кнопку швидкого створення екземпляра (+) на панелі
   sidebarNotchStyle: Тип панелі Notch
@@ -2141,8 +2155,6 @@ setting:
   sidebarIconSize: Розмір іконок
   sidebarItemGap: Відступ між іконками
   sidebarCornerRadius: Скруглення панелі
-  sidebarBgOpacity: Непрозорість фону
-  sidebarBgBlur: Розмиття фону
   sidebarIndicatorStyle: Індикатор активності
   sidebarIndicatorPill: Пігулка
   sidebarIndicatorGlow: Сяйво
@@ -2230,8 +2242,8 @@ setting:
   appImageSelfMode: Керується XMCL (самостійне керування цим AppImage)
   appImageAutoDownload: Автоматично завантажувати оновлення
   appImageAutoInstall: Встановлювати завантажені оновлення під час виходу
-  appImageExternalUpdateHint: Якщо лаунчер встановлено через Shelly або інший менеджер пакетів, оновлюйте його там і залишайте зовнішній режим. В іншому випадку самостійно замініть файл AppImage за його поточним шляхом. XMCL не завантажує і не встановлює оновлення у зовнішньому режимі та не змінює записи менеджера чи ярлики стільниці.
-  appImageSelfUpdateHint: Вибирайте автономний режим лише для AppImage, яким ви керуєте особисто, а не через Shelly чи інший менеджер. Вбудоване оновлення вимагає абсолютного шляху до AppImage без номера версії в назві файлу (наприклад, xmcl.AppImage). Якщо назва містить версію, наприклад 0.73.0, закрийте XMCL, перейменуйте файл, оновіть власний ярлик стільниці на цей постійний шлях і запустіть програму знову. Доти оновлення залишатимуться ручними. XMCL не перейменовуватиме файли за вас. Після зміни режиму перевірте наявність оновлень знову.
+  appImageExternalUpdateHint: Якщо програму встановлено через менеджер застосунків, оновлюйте її там і залишайте зовнішній режим. Інакше самостійно замініть AppImage за поточним шляхом. У зовнішньому режимі XMCL не завантажує й не встановлює оновлення та не змінює записи менеджера застосунків або ярлики стільниці.
+  appImageSelfUpdateHint: Вибирайте самостійне керування лише для AppImage, яким ви керуєте самі, а не через менеджер застосунків. Вбудовані оновлення потребують абсолютного шляху до AppImage без номера версії в назві файлу (наприклад, xmcl.AppImage). Якщо назва містить версію, наприклад 0.73.0, закрийте XMCL, самостійно перейменуйте файл, змініть власний ярлик стільниці на цей незмінний шлях і запустіть програму знову. Доти оновлення залишатимуться ручними. XMCL не перейменовуватиме файли за вас. Після зміни режиму знову перевірте наявність оновлень.
 settingLabel:
   global: Глобальний
   globalHint: Це налаштування буде слідувати глобальним налаштуванням
@@ -2287,7 +2299,20 @@ shaderPack:
   'off': Вимкнено
   noLocalPacksFound: Локальних шейдерів не знайдено
   noPacksInstalled: У вас немає встановлених шейдерів.
+  translate:
+    badge: "Перекладено"
+    dirInstance: "цьому екземплярі"
+    dirShared: "цьому екземплярі та спільній теці"
+    shareLinkedHint: "Цей екземпляр уже використовує спільну теку shaderpacks; копія записується безпосередньо туди."
+    shareLocalHint: "Не позначено — копія зберігається лише в теці shaderpacks цього екземпляра."
+    shareNotLinkedHint: "Позначено — у спільній теці створюється додаткова копія для інших екземплярів; у цьому екземплярі вона також відображається."
+    shareTitle: "Поділитися перекладеним шейдерпаком у спільній теці"
+    writtenTo: "Створено {file} у {dir} з {count} новими перекладами"
+    disclosure: "Після запуску відсутні мовні рядки шейдерпака надсилаються налаштованому вами ШІ-провайдеру. Оригінал залишається незмінним. Виберіть перекладений ZIP у грі, щоб скористатися ним. Повторний переклад перезаписує копію з тією самою назвою."
 shared:
+  collapse: Згорнути
+  expand: Розгорнути
+  showInFolder: Показати в папці
   defaultOption: За замовчуванням
   openFolder: Відкрити папку
   reset: Скинути
@@ -2315,6 +2340,7 @@ shared:
   installed: Встановлено
   keepSelected: Залишити вибране
   manage: Керувати модами
+  more: "Ще"
   name: Назва
   next: Далі
   'no': Ні
@@ -2323,6 +2349,7 @@ shared:
   refresh: Оновити
   remove: Видалити
   search: Пошук
+  select: "Вибрати"
   server: Сервер
   skipForNow: Пропустити зараз
   upgrade: Оновити
@@ -2366,6 +2393,8 @@ task:
     queued: В черзі
     running: Активне з'єднання
     size: загальна кількість
+    hosts: Хости з'єднань
+    speed: Швидкість
   connections: Мережеві з'єднання
   empty: Немає активних завдань
   failed: Невдача
@@ -2789,7 +2818,7 @@ blueprint:
 bigPicture:
   title: Режим Big Picture
   description: Повноекранний інтерфейс для дивану та геймпада у стилі Steam Big Picture.
-  enter: Увійти в Big Picture
+  enter: Увійти в режим Big Picture
   exit: Вийти з Big Picture
   launchByDefault: Запускати в Big Picture за замовчуванням
   launchByDefaultHint: Автоматично відкривати лаунчер у режимі Big Picture під час старту.
@@ -2967,8 +2996,8 @@ resourceError:
   body: Не вдалося розібрати "{path}" ({code}). Файл може бути пошкодженим, заблокованим або неповним. Спробуйте завантажити його знову або видалити.
   title: Не вдалося прочитати {file}
 instanceRepair:
-  disabledDependency: "Можлива залежність встановлена, але вимкнена: {file}. Перевірте версію, перш ніж увімкнути її в розділі модів."
-  heapOomAdvice: "Звіт вказує на нестачу пам’яті купи Java. Якщо це повториться, перевірте налаштування пам’яті, перш ніж збільшувати купу."
+  disabledDependency: 'Можлива залежність встановлена, але вимкнена: {file}. Перевірте версію, перш ніж увімкнути її в розділі модів.'
+  heapOomAdvice: 'Звіт вказує на нестачу пам’яті купи Java. Якщо це повториться, перевірте налаштування пам’яті, перш ніж збільшувати купу.'
   title: Авто-ремонт збірки
   statusScanning: Перевірка...
   statusRepairing: Відновлення...

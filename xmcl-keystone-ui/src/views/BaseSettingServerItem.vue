@@ -11,21 +11,11 @@
     @keydown.space.prevent="emit('edit')"
   >
     <!-- Server icon (Minecraft-style 32x32 favicon) -->
-    <div class="server-row__icon">
-      <img
-        v-if="iconSrc"
-        :src="iconSrc"
-        class="server-row__icon-img"
-        :alt="server.name"
-      >
-      <v-icon
-        v-else
-        size="28"
-        :color="pinned ? 'primary' : undefined"
-      >
-        {{ pinned ? 'push_pin' : 'dns' }}
-      </v-icon>
-    </div>
+    <img
+      :src="iconSrc || BuiltinImages.unknownServer"
+      class="server-row__icon-img"
+      :alt="server.name"
+    />
 
     <!-- Name + MOTD -->
     <div class="flex flex-col justify-center min-w-0 flex-grow">
@@ -47,6 +37,7 @@
         <TextComponent
           v-if="hasDescription"
           :source="descriptionSource"
+          :class="{ 'text-error': offline }"
         />
         <span v-else class="text-gray-500">{{ server.ip }}</span>
       </div>
@@ -67,12 +58,13 @@
           :style="{ height: `${bar * 2 + 2}px` }"
         />
       </div>
+
       <span
         v-if="status.players?.online >= 0"
-        class="text-xs text-gray-400 whitespace-nowrap flex items-center gap-0.5"
+        class="text-xs text-gray-400 whitespace-nowrap flex items-center gap-1"
       >
-        <v-icon size="11" color="primary" aria-hidden="true">group</v-icon>
-        {{ status.players.online }}/{{ status.players.max }}
+        <v-icon size="12" color="primary" aria-hidden="true">group</v-icon>
+        {{ status.players.online }} / {{ status.players.max }}
       </span>
     </div>
 
@@ -83,7 +75,7 @@
         size="small"
         variant="text"
         :color="pinned ? 'primary' : 'default'"
-        v-shared-tooltip="() => pinned ? t('server.unpin') : t('server.pin')"
+        v-shared-tooltip="() => (pinned ? t('server.unpin') : t('server.pin'))"
         :aria-label="pinned ? t('server.unpin') : t('server.pin')"
         :data-testid="`server-pin-${server.name || server.ip}`"
         @click.stop="emit('pin')"
@@ -107,7 +99,9 @@ import TextComponent from '@/components/TextComponent'
 import { kInstance } from '@/composables/instance'
 import { useMinecraftProtocol } from '@/composables/protocol'
 import { useServerStatus } from '@/composables/serverStatus'
+import { BuiltinImages } from '@/constant'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
+import { getServerFavicon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { parseServerAddress, ServerInfoWithStatus } from '@xmcl/runtime-api'
 
@@ -131,7 +125,7 @@ const { instance } = injection(kInstance)
 const parsed = computed(() => parseServerAddress(props.server.ip) ?? { host: '', port: undefined })
 const serverRef = computed(() => ({ host: parsed.value.host, port: parsed.value.port }))
 const protocol = useMinecraftProtocol(computed(() => instance.value?.runtime.minecraft))
-const { status, refresh, refreshIfStale } = useServerStatus(serverRef, protocol)
+const { status, offline, refresh, refreshIfStale } = useServerStatus(serverRef, protocol)
 
 onMounted(() => {
   if (parsed.value.host) {
@@ -141,21 +135,20 @@ onMounted(() => {
 
 // Force a re-ping whenever the parent bumps the shared refresh token, then
 // report completion so the parent can clear its aggregate loading state.
-watch(() => props.refreshToken, async (v, old) => {
-  if (v === undefined || v === old) return
-  if (parsed.value.host) {
-    await refresh()
-  }
-  emit('refreshed')
-})
+watch(
+  () => props.refreshToken,
+  async (v, old) => {
+    if (v === undefined || v === old) return
+    if (parsed.value.host) {
+      await refresh()
+    }
+    emit('refreshed')
+  },
+)
 
 // Prefer the live favicon from the latest ping; fall back to the static
 // servers.dat icon when the server has not been reached yet.
-const iconSrc = computed(() => {
-  const raw = status.value.favicon || props.server.icon
-  if (!raw) return ''
-  return raw.startsWith('data:') ? raw : `data:image/png;base64,${raw}`
-})
+const iconSrc = computed(() => getServerFavicon(status.value.favicon, props.server.icon))
 
 const hasDescription = computed(() => {
   const d = status.value.description
@@ -179,7 +172,9 @@ const signalLevel = computed(() => {
   if (ping < 1000) return 2
   return 1
 })
-const pingTooltip = computed(() => (status.value.ping >= 0 ? `${status.value.ping}ms` : t('server.unknown')))
+const pingTooltip = computed(() =>
+  status.value.ping >= 0 ? `${status.value.ping} ms` : t('server.unknown'),
+)
 </script>
 
 <style scoped>
@@ -192,14 +187,6 @@ const pingTooltip = computed(() => (status.value.ping >= 0 ? `${status.value.pin
 }
 .server-row--pinned {
   background: rgba(59, 130, 246, 0.08);
-}
-.server-row__icon {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
 }
 .server-row__icon-img {
   width: 36px;

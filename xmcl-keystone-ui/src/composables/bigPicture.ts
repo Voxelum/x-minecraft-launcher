@@ -1,5 +1,5 @@
 import { createGlobalState, useLocalStorage } from '@vueuse/core'
-import { inject, type InjectionKey, ref, watch } from 'vue'
+import { type InjectionKey, ref, watch } from 'vue'
 import { useGamepad } from './gamepad'
 import { BaseServiceKey } from '@xmcl/runtime-api'
 import { useService } from './service'
@@ -15,19 +15,24 @@ export const useBigPicture = createGlobalState(() => {
 
   // Detect Steam Deck, Gamescope, or handheld console environment
   const { getEnvironment } = useService(BaseServiceKey)
-  getEnvironment().then((env) => {
-    if (env?.steamDeck) {
-      isConsoleOrDeck.value = true
-      if (!userExitedInSession.value && !isBigPicture.value) {
-        enterBigPicture()
+  getEnvironment()
+    .then((env) => {
+      if (env?.steamDeck) {
+        isConsoleOrDeck.value = true
+        if (!userExitedInSession.value && !isBigPicture.value) {
+          enterBigPicture()
+        }
       }
-    }
-  }).catch(() => {})
+    })
+    .catch(() => {})
 
-  // Only auto-launch in Big Picture mode if:
+  // Auto-enter Big Picture Mode on startup if:
   // 1. Running on Steam Deck / handheld console environment, OR
-  // 2. A real physical gamepad is connected AND (autoOnGamepad OR defaultLaunch is enabled)
-  // When launched on PC without a gamepad or console: ALWAYS start in desktop mode.
+  // 2. The user explicitly enabled "Launch in Big Picture by default", OR
+  // 3. A real physical gamepad is connected AND "Auto-enter on Controller Connected" is enabled.
+  if (defaultLaunch.value && !userExitedInSession.value && !isBigPicture.value) {
+    enterBigPicture()
+  }
   watch(
     [() => gamepad.connected.value, isConsoleOrDeck],
     ([connected, isConsole]) => {
@@ -38,7 +43,7 @@ export const useBigPicture = createGlobalState(() => {
           enterBigPicture()
         }
       } else if (connected) {
-        if ((autoOnGamepad.value || defaultLaunch.value) && !isBigPicture.value) {
+        if (autoOnGamepad.value && !isBigPicture.value) {
           enterBigPicture()
         }
       }
@@ -50,7 +55,11 @@ export const useBigPicture = createGlobalState(() => {
     userExitedInSession.value = false
     isBigPicture.value = true
     try {
-      if (typeof document !== 'undefined' && document.documentElement && !document.fullscreenElement) {
+      if (
+        typeof document !== 'undefined' &&
+        document.documentElement &&
+        !document.fullscreenElement
+      ) {
         document.documentElement.requestFullscreen().catch(() => {})
       }
     } catch {}

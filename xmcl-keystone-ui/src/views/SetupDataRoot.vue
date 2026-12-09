@@ -16,11 +16,7 @@
       <v-list-item-subtitle>{{ modelValue }}</v-list-item-subtitle>
       <template #append>
         <div class="flex items-center gap-2 flex-wrap justify-end">
-          <v-btn
-            :disabled="modelValue === defaultPath"
-            @click="restore"
-            variant="tonal"
-          >
+          <v-btn :disabled="modelValue === defaultPath" @click="restore" variant="tonal">
             {{ t('setup.defaultPath') }}
           </v-btn>
           <v-btn color="primary" @click="browse" variant="flat">
@@ -29,7 +25,12 @@
         </div>
       </template>
     </v-list-item>
-    <v-alert v-if="error" class="mx-6 my-2" :type="error === 'exists' ? 'warning' : 'error'" variant="tonal">
+    <v-alert
+      v-if="error"
+      class="mx-6 my-2"
+      :type="error === 'exists' ? 'warning' : 'error'"
+      variant="tonal"
+    >
       {{ errorText }}
     </v-alert>
     <v-list-subheader class="px-6 pt-2">
@@ -59,7 +60,7 @@
       </v-list-item-title>
       <v-progress-linear class="my-2 p-0" :model-value="(d.used / (d.available + d.used)) * 100" />
       <v-list-item-subtitle class="flex">
-        <span class="">
+        <span>
           {{ t('disk.available') }}: {{ (d.available / 1024 / 1024 / 1024).toFixed(2) }}G
           {{ t('disk.used') }}: {{ (d.used / 1024 / 1024 / 1024).toFixed(2) }}G
         </span>
@@ -110,7 +111,9 @@ function restore() {
 
 <style scoped>
 .setup-step-content :deep(.v-list-item) {
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .setup-step-content :deep(.v-list-item.v-list-item--active) {
@@ -119,7 +122,7 @@ function restore() {
 }
 
 .setup-step-content :deep(.v-list-item:not(.v-list-item--active)) {
-  border-color: rgba(var(--v-theme-on-surface), 0.1);
+  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
 }
 
 .setup-step-content :deep(.v-list-item:not(.v-list-item--active):hover) {

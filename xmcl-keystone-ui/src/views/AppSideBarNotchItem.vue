@@ -127,14 +127,6 @@ function onDoubleClick(event: MouseEvent) {
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.dark .sidebar-notch-item .theme--dark.v-icon {
-  color: var(--icon-color);
-}
-
-.dark .sidebar-notch-item:hover .theme--dark.v-icon {
-  color: var(--icon-color-hovered);
-}
-
 .sidebar-notch-item.router-link-active,
 .sidebar-notch-item.router-link-active .v-icon,
 .sidebar-notch-item--active,

@@ -4,10 +4,8 @@
     :outlined="outlined"
     :style="{
       'content-visibility': 'auto',
-      'backdrop-filter': `blur(${blurCard}px)`,
       '--release-color': getColorCode(getColorForReleaseType(version.versionType)),
     }"
-    :color="cardColor"
   >
     <!-- Header row: title + release badge + actions -->
     <div class="upstream-version__header">
@@ -64,23 +62,12 @@
 
     <!-- Metadata row -->
     <div class="upstream-version__metadata">
-      <span
-        v-if="version.loaders.length > 0"
-        class="upstream-version__chip"
-      >
+      <span v-if="version.loaders.length > 0" class="upstream-version__chip">
         <template v-for="(l, i) of version.loaders" :key="l">
-          <v-icon
-            v-if="getLoader(l)"
-            v-shared-tooltip="l"
-            size="14"
-            :class="{ 'ml-1': i > 0 }"
-          >
+          <v-icon v-if="getLoader(l)" v-shared-tooltip="l" size="14" :class="{ 'ml-1': i > 0 }">
             {{ getLoader(l) }}
           </v-icon>
-          <span
-            v-else
-            :class="{ 'ml-1': i > 0 }"
-          >{{ l }}</span>
+          <span v-else :class="{ 'ml-1': i > 0 }">{{ l }}</span>
         </template>
       </span>
       <span
@@ -89,7 +76,11 @@
         class="upstream-version__chip"
       >
         <v-icon size="14" class="material-icons-outlined">sports_esports</v-icon>
-        {{ version.gameVersions.length === 1 ? version.gameVersions[0] : `${version.gameVersions[0]} +${version.gameVersions.length - 1}` }}
+        {{
+          version.gameVersions.length === 1
+            ? version.gameVersions[0]
+            : `${version.gameVersions[0]} +${version.gameVersions.length - 1}`
+        }}
       </span>
       <span class="upstream-version__chip">
         <v-icon size="14" class="material-icons-outlined">file_download</v-icon>
@@ -107,21 +98,18 @@
       :key="`${version.id}-changelog`"
       class="upstream-version__changelog-wrapper"
     >
-      <div
-        class="markdown-body upstream-version__changelog"
-        v-html="version.changelog"
-      />
+      <v-divider />
+
+      <div class="markdown-body upstream-version__changelog mt-4" v-html="version.changelog" />
     </div>
   </v-card>
 </template>
 
 <script lang="ts" setup>
 import { useDateString } from '@/composables/date'
-import { kTheme } from '@/composables/theme'
 import { useVuetifyColor } from '@/composables/vuetify'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { getColorForReleaseType } from '@/util/color'
-import { injection } from '@/util/inject'
 
 export interface ProjectVersionProps {
   id: string
@@ -146,7 +134,6 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits(['update', 'duplicate', 'changelog'])
-const { cardColor, blurCard } = injection(kTheme)
 const version = computed(() => props.version)
 const { getColorCode } = useVuetifyColor()
 const { t } = useI18n()
@@ -160,9 +147,13 @@ const getLoader = (loader: string) => {
 }
 const { getDateString } = useDateString()
 
-watch(() => props.version, () => {
-  emit('changelog')
-}, { immediate: true })
+watch(
+  () => props.version,
+  () => {
+    emit('changelog')
+  },
+  { immediate: true },
+)
 </script>
 
 <style scoped>
@@ -176,9 +167,11 @@ watch(() => props.version, () => {
   border-left: 3px solid var(--release-color);
   transition: border-color 0.5s ease;
   color: rgba(var(--v-theme-on-surface), 0.85);
+  background: rgba(var(--v-theme-on-surface), 0.03);
 }
 
 .upstream-version:hover {
+  background: rgba(var(--v-theme-on-surface), 0.07);
   border-color: color-mix(in srgb, var(--release-color) 45%, transparent);
   border-left-color: var(--release-color);
 }
@@ -265,31 +258,23 @@ watch(() => props.version, () => {
 }
 
 .upstream-version__changelog-wrapper {
-  margin-top: 4px;
+  margin: 4px 0;
 }
 
 .upstream-version__changelog {
   max-height: 35rem;
   overflow: auto;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background-color: rgba(0, 0, 0, 0.06);
+  padding-right: 16px;
+  background-color: transparent !important;
   color: rgba(var(--v-theme-on-surface), 0.7);
   font-size: 0.85rem;
   user-select: text;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .upstream-version__changelog:hover {
-  background-color: rgba(0, 0, 0, 0.09);
   color: rgba(var(--v-theme-on-surface), 1);
-}
-
-.dark .upstream-version__changelog {
-  background-color: rgba(0, 0, 0, 0.35);
-}
-
-.dark .upstream-version__changelog:hover {
-  background-color: rgba(0, 0, 0, 0.5);
 }
 </style>

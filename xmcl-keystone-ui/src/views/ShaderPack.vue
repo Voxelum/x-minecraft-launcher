@@ -78,7 +78,7 @@
       <v-list-subheader
         v-if="typeof item === 'string'"
         :style="{ height: itemHeight + 'px' }"
-        class="flex"
+        class="flex ml-3"
       >
         {{ item === 'enabled' ? t("shaderPack.enabled") : item === 'disabled' ? t("shaderPack.disabled") :
           t('modInstall.search') }}
@@ -201,7 +201,7 @@
                 <AvatarChip
                   :avatar="BuiltinImages.neoForged"
                   small
-                  text="Neoforge"
+                  text="NeoForge"
                 />
                 <AvatarChip
                   :avatar="BuiltinImages.quilt"
@@ -264,7 +264,7 @@
                 <AvatarChip
                   :avatar="BuiltinImages.neoForged"
                   small
-                  text="Neoforge"
+                  text="NeoForge"
                 />
               </v-list-item-action>
             </v-list-item>

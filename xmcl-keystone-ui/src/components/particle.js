@@ -11,6 +11,7 @@
 var pJS = function (tag_id, params) {
 
   var canvas_el = document.querySelector('#' + tag_id + ' > .particles-js-canvas-el');
+  var resizeHandler;
 
   /* particles.js variables with default values */
   this.pJS = {
@@ -196,7 +197,8 @@ var pJS = function (tag_id, params) {
 
     if (pJS && pJS.interactivity.events.resize) {
 
-      window.addEventListener('resize', function () {
+      if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+      resizeHandler = function () {
 
         pJS.canvas.w = pJS.canvas.el.offsetWidth;
         pJS.canvas.h = pJS.canvas.el.offsetHeight;
@@ -221,7 +223,8 @@ var pJS = function (tag_id, params) {
         /* density particles enabled */
         pJS.fn.vendors.densityAutoParticles();
 
-      });
+      };
+      window.addEventListener('resize', resizeHandler);
 
     }
 
@@ -1235,9 +1238,12 @@ var pJS = function (tag_id, params) {
 
 
   pJS.fn.vendors.destroypJS = function () {
-    cancelAnimationFrame(pJS.fn.drawAnimFrame);
+    cancelRequestAnimFrame(pJS.fn.drawAnimFrame);
+    cancelRequestAnimFrame(pJS.tmp.checkAnimFrame);
+    if (resizeHandler) window.removeEventListener('resize', resizeHandler);
     canvas_el.remove();
-    pJSDom = null;
+    var index = window.pJSDom.findIndex(function (entry) { return entry.pJS === pJS; });
+    if (index !== -1) window.pJSDom.splice(index, 1);
   };
 
 

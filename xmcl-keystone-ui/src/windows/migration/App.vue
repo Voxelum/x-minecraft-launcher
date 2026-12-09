@@ -3,22 +3,11 @@
     <div class="migration-window">
       <header class="moveable title-bar">
         <div class="brand">
-          <v-icon
-            size="18"
-            color="primary"
-          >
-            sync_alt
-          </v-icon>
+          <v-icon size="18" color="primary"> sync_alt </v-icon>
           <span>{{ t('migrationWindow.title') }}</span>
         </div>
         <v-spacer />
-        <v-btn
-          icon
-          size="x-small"
-          variant="text"
-          class="non-moveable"
-          @click="hide"
-        >
+        <v-btn icon size="x-small" variant="text" class="non-moveable" @click="hide">
           <v-icon size="18">close</v-icon>
         </v-btn>
       </header>
@@ -26,34 +15,20 @@
       <main class="migration-body">
         <template v-if="errorRef">
           <div class="status-icon error">
-            <v-icon
-              size="40"
-              color="error"
-            >
-              error_outline
-            </v-icon>
+            <v-icon size="40" color="error"> error_outline </v-icon>
           </div>
           <h1 class="headline">
             {{ t('migrationWindow.error') }}
           </h1>
           <div class="paths">
-            <span
-              class="path-chip"
-              :title="errorFile"
-            >{{ errorFileName }}</span>
+            <span class="path-chip" :title="errorFile">{{ errorFileName }}</span>
           </div>
           <pre class="error-detail">{{ errorMessage }}</pre>
         </template>
 
         <template v-else>
-          <div
-            class="status-icon"
-            :class="{ done: isDone }"
-          >
-            <v-icon
-              size="40"
-              :color="isDone ? 'success' : 'primary'"
-            >
+          <div class="status-icon" :class="{ done: isDone }">
+            <v-icon size="40" :color="isDone ? 'success' : 'primary'">
               {{ isDone ? 'check_circle' : 'drive_file_move' }}
             </v-icon>
           </div>
@@ -63,20 +38,9 @@
           </h1>
 
           <div class="paths">
-            <span
-              class="path-chip"
-              :title="fromPath"
-            >{{ fromName }}</span>
-            <v-icon
-              size="16"
-              class="path-arrow"
-            >
-              arrow_forward
-            </v-icon>
-            <span
-              class="path-chip"
-              :title="toPath"
-            >{{ toName }}</span>
+            <span class="path-chip" :title="fromPath">{{ fromName }}</span>
+            <v-icon size="16" class="path-arrow"> arrow_forward </v-icon>
+            <span class="path-chip" :title="toPath">{{ toName }}</span>
           </div>
 
           <div class="progress-block">
@@ -93,43 +57,25 @@
                 {{ isScanning ? t('migrationWindow.scanning') : `${Math.floor(percent)}%` }}
               </span>
               <v-spacer />
-              <span
-                v-if="!isScanning"
-                class="counts"
-              >
+              <span v-if="!isScanning" class="counts">
                 {{ copiedSize }} / {{ totalSize }}
-                <template v-if="totalFiles"> · {{ copiedFiles }} / {{ totalFiles }} {{ t('migrationWindow.files') }}</template>
+                <template v-if="totalFiles">
+                  · {{ copiedFiles }} / {{ totalFiles }} {{ t('migrationWindow.files') }}</template
+                >
               </span>
             </div>
           </div>
 
-          <div
-            v-if="!isDone"
-            class="current-file"
-          >
-            <v-icon
-              size="14"
-              class="current-file__icon"
-            >
+          <div v-if="!isDone" class="current-file">
+            <v-icon size="14" class="current-file__icon">
               {{ isScanning ? 'search' : 'description' }}
             </v-icon>
             <span class="current-file__name">{{ currentFileName || '—' }}</span>
-            <span
-              v-if="!isScanning && speed > 0"
-              class="current-file__speed"
-            >{{ speedText }}</span>
+            <span v-if="!isScanning && speed > 0" class="current-file__speed">{{ speedText }}</span>
           </div>
 
-          <div
-            v-if="!isDone"
-            class="warning"
-          >
-            <v-icon
-              size="16"
-              color="warning"
-            >
-              warning
-            </v-icon>
+          <div v-if="!isDone" class="warning">
+            <v-icon size="16" color="warning"> warning </v-icon>
             <span>{{ t('migrationWindow.warning') }}</span>
           </div>
         </template>
@@ -141,7 +87,7 @@
 <script lang="ts" setup>
 import { Migration, MigrationProgress } from '@xmcl/runtime-api'
 import { basename } from '@/util/basename'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedSize, getExpectedSpeed } from '@/util/size'
 import '@/assets/common.css'
 
 const { t } = useI18n()
@@ -191,8 +137,10 @@ const copiedFiles = computed(() => progressRef.value?.copiedFiles ?? 0)
 const totalFiles = computed(() => progressRef.value?.totalFiles ?? 0)
 const copiedSize = computed(() => getExpectedSize(progressRef.value?.copiedBytes ?? 0))
 const totalSize = computed(() => getExpectedSize(progressRef.value?.totalBytes ?? 0))
-const speedText = computed(() => `${getExpectedSize(speed.value)}/s`)
-const currentFileName = computed(() => (progressRef.value?.file ? basename(progressRef.value.file) : ''))
+const speedText = computed(() => getExpectedSpeed(speed.value))
+const currentFileName = computed(() =>
+  progressRef.value?.file ? basename(progressRef.value.file) : '',
+)
 
 const headline = computed(() => {
   if (isDone.value) return t('migrationWindow.done')

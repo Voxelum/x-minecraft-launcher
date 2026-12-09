@@ -12,6 +12,7 @@ quit: Sair
 relaunch: Reiniciar
 showDiagnosis: Mostrar diagnóstico
 showLauncher: Mostrar iniciador
+enterBigPicture: Modo Big Picture
 showLogsFolder: Mostrar pasta de logs
 task:
   continue: Visualizar no iniciador

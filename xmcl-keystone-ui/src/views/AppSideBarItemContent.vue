@@ -28,8 +28,8 @@
   </template>
   <v-badge
     v-else-if="item.id === 'settings'"
-    right
-    overlap
+    color="primary"
+    location="top end"
     :model-value="hasUpdateBadge"
   >
     <template #badge>

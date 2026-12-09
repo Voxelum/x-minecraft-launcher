@@ -8,9 +8,11 @@
   >
     <div class="bp-subpage-card !m-0 !p-6 max-h-[85vh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center justify-between pb-2">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 ring-1 ring-amber-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+          <div
+            class="w-12 h-12 rounded-2xl bg-amber-500/20 ring-1 ring-amber-500/30 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+          >
             <v-icon size="26" color="warning">bolt</v-icon>
           </div>
           <div>
@@ -18,14 +20,18 @@
               {{ t('bigPicture.quickMenu') }}
             </h2>
             <div class="text-xs text-white/60">
-              {{ t('bigPicture.quickMenuDesc') || 'Швидкий доступ до ігор, налаштувань та системних дій' }}
+              {{
+                t('bigPicture.quickMenuDesc') ||
+                'Швидкий доступ до ігор, налаштувань та системних дій'
+              }}
             </div>
           </div>
         </div>
 
         <button
           type="button"
-          class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors text-white/70"
+          class="w-10 h-10 rounded-full border-0 bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors text-white/70"
+          :aria-label="t('shared.close')"
           data-gamepad-focusable
           @click="$emit('update:modelValue', false)"
         >
@@ -35,7 +41,7 @@
       </div>
 
       <!-- Search Bar -->
-      <div class="pt-4 pb-2">
+      <div class="pt-2 pb-2">
         <v-text-field
           v-model="search"
           prepend-inner-icon="search"
@@ -53,7 +59,7 @@
       </div>
 
       <!-- Content Scroll -->
-      <div class="flex-1 overflow-y-auto py-2 custom-scrollbar flex flex-col gap-5">
+      <div class="flex-1 overflow-y-auto pt-2 custom-scrollbar flex flex-col gap-5">
         <!-- Quick Instances Shelf (if not searching or matching) -->
         <div v-if="filteredInstances.length > 0" class="flex flex-col gap-2">
           <div class="flex items-center justify-between px-1">
@@ -70,9 +76,11 @@
               v-for="inst in filteredInstances.slice(0, 6)"
               :key="inst.path"
               class="p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center gap-3 select-none"
-              :class="inst.path === currentInstancePath
-                ? 'bg-primary/20 border-primary/60 shadow-[0_0_15px_rgba(var(--v-theme-primary),0.25)]'
-                : 'bg-white/[0.03] hover:bg-white/[0.08] border-white/5 text-white/80'"
+              :class="
+                inst.path === currentInstancePath
+                  ? 'bg-primary/20 border-primary/60 shadow-[0_0_15px_rgba(var(--v-theme-primary),0.25)]'
+                  : 'bg-white/[0.03] hover:bg-white/[0.08] border-[var(--color-border)] text-white/80'
+              "
               tabindex="0"
               data-gamepad-focusable
               @click="onSelectInstance(inst.path)"
@@ -113,7 +121,7 @@
             <div
               v-for="action in filteredActions"
               :key="action.id"
-              class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/5 transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 select-none"
+              class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-[var(--color-border)] transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 select-none"
               :class="action.highlight ? 'ring-1 ring-primary/40 bg-primary/10' : ''"
               tabindex="0"
               data-gamepad-focusable
@@ -144,26 +152,20 @@
       </div>
 
       <!-- Footer Legend -->
-      <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+      <div
+        v-if="gamepadConnected"
+        class="mt-2 pt-2 border-t border-[var(--color-border)] flex items-center text-xs text-white/60"
+      >
         <div class="flex items-center gap-4">
           <div class="flex items-center gap-1.5">
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a !mr-0">{{ buttonALabel }}</span>
+            <span class="bp-glyph bp-glyph--a !mr-0">{{ buttonALabel }}</span>
             <span>{{ t('gamepad.guide.confirm') }}</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+            <span class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
             <span>{{ t('shared.close') }}</span>
           </div>
         </div>
-
-        <button
-          type="button"
-          class="bp-play-btn !px-6 !py-2 font-bold !text-xs"
-          data-gamepad-focusable
-          @click="$emit('update:modelValue', false)"
-        >
-          <span>{{ t('shared.close') }}</span>
-        </button>
       </div>
     </div>
   </v-dialog>
@@ -179,11 +181,14 @@ import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
 import { BuiltinImages } from '@/constant'
 
-const props = withDefaults(defineProps<{
-  modelValue?: boolean
-}>(), {
-  modelValue: false,
-})
+const props = withDefaults(
+  defineProps<{
+    modelValue?: boolean
+  }>(),
+  {
+    modelValue: false,
+  },
+)
 
 const emit = defineEmits<{
   (e: 'update:modelValue', val: boolean): void
@@ -215,9 +220,10 @@ function runAction(action: any) {
 const filteredInstances = computed(() => {
   const q = search.value.trim().toLowerCase()
   if (!q) return instances.value
-  return instances.value.filter(i =>
-    i.name.toLowerCase().includes(q) ||
-    (i.runtime?.minecraft && i.runtime.minecraft.toLowerCase().includes(q)),
+  return instances.value.filter(
+    (i) =>
+      i.name.toLowerCase().includes(q) ||
+      (i.runtime?.minecraft && i.runtime.minecraft.toLowerCase().includes(q)),
   )
 })
 
@@ -336,9 +342,8 @@ const allActions = computed<QuickActionItem[]>(() => [
 const filteredActions = computed(() => {
   const q = search.value.trim().toLowerCase()
   if (!q) return allActions.value
-  return allActions.value.filter(a =>
-    a.title.toLowerCase().includes(q) ||
-    a.subtitle.toLowerCase().includes(q),
+  return allActions.value.filter(
+    (a) => a.title.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q),
   )
 })
 </script>

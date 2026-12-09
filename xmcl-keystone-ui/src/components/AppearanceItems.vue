@@ -1,455 +1,509 @@
 <template>
-    <SettingItemSelect
-      v-model="darkModel"
-      :title="t('setting.darkTheme')"
-      :description="t('setting.darkThemeDescription')"
-      :items="themes"
-    />
-    <div class="color-theme-row">
-      <div class="color-theme-row__reset">
-        <v-tooltip color="warning" location="end">
-          <template #activator="{ props: tooltipProps }">
-            <v-btn icon variant="text" v-bind="tooltipProps" @click="resetToDefault">
-              <v-icon> restore </v-icon>
-            </v-btn>
-          </template>
-          {{ t('setting.resetToDefault') }}
-        </v-tooltip>
-      </div>
+  <SettingItemSelect
+    v-model="darkModel"
+    :title="t('setting.darkTheme')"
+    :description="t('setting.darkThemeDescription')"
+    :items="themes"
+  >
+    <template #before-select>
+      <slot name="before-theme-select" />
+    </template>
+  </SettingItemSelect>
+  <div class="color-theme-row">
+    <div class="color-theme-row__reset">
+      <v-tooltip color="warning" location="end">
+        <template #activator="{ props: tooltipProps }">
+          <v-btn icon variant="text" v-bind="tooltipProps" @click="resetToDefault">
+            <v-icon> restore </v-icon>
+          </v-btn>
+        </template>
+        {{ t('setting.resetToDefault') }}
+      </v-tooltip>
+    </div>
 
-      <div class="color-theme-row__text">
-        <div class="color-theme-row__title">
-          {{ t('setting.colorTheme.name') }}
-        </div>
-        <div class="color-theme-row__subtitle">
-          {{ t('setting.colorTheme.description') }}
-        </div>
+    <div class="color-theme-row__text">
+      <div class="color-theme-row__title">
+        {{ t('setting.colorTheme.name') }}
       </div>
-
-      <div class="color-theme-row__colors">
-        <SettingAppearanceColor
-          v-model="appBarColor"
-          v-model:blur="blurAppBar"
-          has-blur
-          :text="t('setting.colorTheme.appBarColor')"
-        />
-        <SettingAppearanceColor
-          v-model="sideBarColor"
-          v-model:blur="blurSidebar"
-          has-blur
-          :text="t('setting.colorTheme.sideBarColor')"
-        />
-        <SettingAppearanceColor
-          v-model="primaryColor"
-          :text="t('setting.colorTheme.primaryColor')"
-        />
-        <SettingAppearanceColor
-          v-model="cardColor"
-          v-model:blur="blurCard"
-          has-blur
-          :text="t('setting.colorTheme.cardColor')"
-        />
-        <SettingAppearanceColor
-          v-model="backgroundColor"
-          v-model:blur="blur"
-          has-blur
-          :text="t('setting.colorTheme.backgroundColor')"
-        />
-        <SettingAppearanceColor
-          v-model="warningColor"
-          :text="t('setting.colorTheme.warningColor')"
-        />
-        <SettingAppearanceColor v-model="errorColor" :text="t('setting.colorTheme.errorColor')" />
+      <div class="color-theme-row__subtitle">
+        {{ t('setting.colorTheme.description') }}
       </div>
     </div>
-    <v-divider v-if="!props.dense" class="my-3" />
-    <SettingItemSelect
-      v-model="backgroundType"
-      :title="t('setting.backgroundType')"
-      :description="t('setting.backgroundTypeDescription')"
-      :items="backgroundTypes"
-    />
-    <v-divider v-if="!props.dense" class="my-3" />
-    <SettingItemCheckbox
-      v-model="backgroundColorOverlay"
-      :title="t('setting.backgroundColorAbove')"
-      :description="t('setting.backgroundColorAboveDescription')"
-    />
-    <v-divider v-if="!props.dense" class="my-3" />
-    <SettingItemSelect
-      v-if="backgroundType === 'particle'"
-      v-model="particleMode"
-      :title="t('setting.particleMode.name')"
-      :description="t('setting.particleModeDescription')"
-      :items="particleModes"
-    />
-    <v-divider v-if="!props.dense && backgroundType === 'particle'" class="my-3" />
-    <SettingItem
-      v-if="backgroundType === 'image'"
-      :title="t('setting.backgroundImage')"
-      :description="t('setting.backgroundImageDescription')"
-      long-action
-    >
-      <template #action>
-        <v-btn
-          v-shared-tooltip="() => t('setting.useDesktopBackground')"
-          icon
-          variant="text"
-          class="mr-2"
-          :loading="settingDesktopBackground"
-          @click="applyDesktopBackground"
-        >
-          <v-icon>wallpaper</v-icon>
+
+    <div class="color-theme-row__colors">
+      <SettingAppearanceColor
+        v-model="appBarColor"
+        v-model:blur="blurAppBar"
+        has-blur
+        :default-color="
+          isDark ? defaultTheme.colors.darkAppBarColor : defaultTheme.colors.lightAppBarColor
+        "
+        :default-blur="defaultTheme.blur.appBar"
+        :text="t('setting.colorTheme.appBarColor')"
+      />
+      <SettingAppearanceColor
+        v-model="sideBarColor"
+        v-model:blur="blurSidebar"
+        has-blur
+        :default-color="
+          isDark ? defaultTheme.colors.darkSideBarColor : defaultTheme.colors.lightSideBarColor
+        "
+        :default-blur="defaultTheme.blur.sideBar"
+        :text="t('setting.colorTheme.sideBarColor')"
+      />
+      <SettingAppearanceColor
+        v-model="cardColor"
+        v-model:blur="blurCard"
+        has-blur
+        :default-color="
+          isDark ? defaultTheme.colors.darkCardColor : defaultTheme.colors.lightCardColor
+        "
+        :default-blur="defaultTheme.blur.card"
+        :text="t('setting.colorTheme.cardColor')"
+      />
+      <SettingAppearanceColor
+        v-model="dialogColor"
+        v-model:blur="blurDialog"
+        has-blur
+        :default-color="
+          isDark ? defaultTheme.colors.darkDialogColor : defaultTheme.colors.lightDialogColor
+        "
+        :default-blur="defaultTheme.blur.dialog"
+        :text="t('setting.colorTheme.dialogColor')"
+      />
+      <SettingAppearanceColor
+        v-model="borderColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkBorderColor : defaultTheme.colors.lightBorderColor
+        "
+        :text="t('setting.colorTheme.borderColor')"
+      />
+      <SettingAppearanceColor
+        v-model="backgroundColor"
+        v-model:blur="blur"
+        has-blur
+        :default-color="
+          isDark ? defaultTheme.colors.darkBackground : defaultTheme.colors.lightBackground
+        "
+        :default-blur="defaultTheme.blur.background"
+        :text="t('setting.colorTheme.backgroundColor')"
+      />
+      <SettingAppearanceColor
+        v-model="fontColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkFontColor : defaultTheme.colors.lightFontColor
+        "
+        :text="t('setting.colorTheme.fontColor')"
+      />
+      <SettingAppearanceColor
+        v-model="primaryColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkPrimaryColor : defaultTheme.colors.lightPrimaryColor
+        "
+        :text="t('setting.colorTheme.primaryColor')"
+      />
+      <SettingAppearanceColor
+        v-model="warningColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkWarningColor : defaultTheme.colors.lightWarningColor
+        "
+        :text="t('setting.colorTheme.warningColor')"
+      />
+      <SettingAppearanceColor
+        v-model="errorColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkErrorColor : defaultTheme.colors.lightErrorColor
+        "
+        :text="t('setting.colorTheme.errorColor')"
+      />
+    </div>
+  </div>
+  <v-divider v-if="!props.dense" class="my-3" />
+  <SettingItemSelect
+    v-model="backgroundType"
+    :title="t('setting.backgroundType')"
+    :description="t('setting.backgroundTypeDescription')"
+    :items="backgroundTypes"
+  />
+  <v-divider v-if="!props.dense" class="my-3" />
+  <SettingItemCheckbox
+    v-model="backgroundColorOverlay"
+    :title="t('setting.backgroundColorAbove')"
+    :description="t('setting.backgroundColorAboveDescription')"
+  />
+  <v-divider v-if="!props.dense" class="my-3" />
+  <SettingItemSelect
+    v-if="backgroundType === 'particle'"
+    v-model="particleMode"
+    :title="t('setting.particleMode.name')"
+    :description="t('setting.particleModeDescription')"
+    :items="particleModes"
+  />
+  <v-divider v-if="!props.dense && backgroundType === 'particle'" class="my-3" />
+  <SettingItem
+    v-if="backgroundType === 'image'"
+    :title="t('setting.backgroundImage')"
+    :description="t('setting.backgroundImageDescription')"
+    long-action
+  >
+    <template #action>
+      <v-btn
+        v-shared-tooltip="() => t('setting.useDesktopBackground')"
+        icon
+        variant="text"
+        class="mr-2"
+        :loading="settingDesktopBackground"
+        @click="applyDesktopBackground"
+      >
+        <v-icon>wallpaper</v-icon>
+      </v-btn>
+      <v-select
+        v-model="backgroundImageFit"
+        class="mr-4 w-40"
+        variant="outlined"
+        density="compact"
+        hide-details
+        item-title="text"
+        item-value="value"
+        :label="t('setting.backgroundImageFit.name')"
+        :items="backgroundImageFits"
+      />
+      <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearImage">
+        {{ t('setting.backgroundImageClear') }}
+      </v-btn>
+      <v-menu open-on-hover close-delay="100">
+        <template #activator="{ props: activatorProps }">
+          <v-btn variant="outlined" v-bind="activatorProps" @click="selectImage">
+            {{ t('setting.select') }}
+          </v-btn>
+        </template>
+        <v-list density="compact">
+          <v-list-item @click="showImageUrlDialog = true">
+            <template #prepend>
+              <v-icon>link</v-icon>
+            </template>
+            <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
+          </v-list-item>
+        </v-list>
+      </v-menu>
+    </template>
+  </SettingItem>
+  <v-divider v-if="!props.dense && backgroundType === 'image'" class="my-3" />
+  <SettingItem
+    v-if="backgroundType === 'video'"
+    :title="t('setting.backgroundVideo')"
+    :description="t('setting.backgroundVideoDescription')"
+    long-action
+  >
+    <template #action>
+      <v-select
+        v-model="backgroundImageFit"
+        class="mr-4 w-40"
+        variant="outlined"
+        density="compact"
+        hide-details
+        item-title="text"
+        item-value="value"
+        :label="t('setting.backgroundImageFit.name')"
+        :items="backgroundImageFits"
+      />
+      <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearVideo">
+        {{ t('setting.backgroundImageClear') }}
+      </v-btn>
+      <v-menu open-on-hover close-delay="100">
+        <template #activator="{ props: activatorProps }">
+          <v-btn variant="outlined" v-bind="activatorProps" @click="selectVideo">
+            {{ t('setting.select') }}
+          </v-btn>
+        </template>
+        <v-list density="compact">
+          <v-list-item @click="showVideoUrlDialog = true">
+            <template #prepend>
+              <v-icon>link</v-icon>
+            </template>
+            <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
+          </v-list-item>
+        </v-list>
+      </v-menu>
+    </template>
+  </SettingItem>
+  <v-divider v-if="!props.dense && backgroundType === 'video'" class="my-3" />
+  <SettingItem
+    v-if="backgroundType === BackgroundType.VIDEO"
+    :title="t('setting.backgroundVideoVolume')"
+    :description="t('setting.backgroundVideoVolumeDescription')"
+    long-action
+  >
+    <template #action>
+      <v-slider
+        v-model="volume"
+        step="0.01"
+        :min="0"
+        :max="1"
+        density="compact"
+        hide-details
+        class="min-w-60"
+      />
+    </template>
+  </SettingItem>
+  <v-divider v-if="!props.dense && backgroundType === BackgroundType.VIDEO" class="my-3" />
+  <SettingItem :title="t('setting.backgroundMusic')" long-action>
+    <template #action>
+      <v-menu :disabled="backgroundMusic.length === 0">
+        <template #activator="{ props: activatorProps }">
+          <v-btn
+            variant="outlined"
+            class="mr-2"
+            :disabled="backgroundMusic.length === 0"
+            v-bind="activatorProps"
+          >
+            {{ t('setting.viewBackgroundMusic') }}
+          </v-btn>
+        </template>
+        <v-list density="compact" lines="two">
+          <v-list-item
+            v-for="(m, i) of backgroundMusic"
+            :key="m.url"
+            class="pr-1"
+            @click="viewMusic(m.url)"
+          >
+            <v-list-item-title>{{ basename(m.url, '/') }}</v-list-item-title>
+            <v-list-item-subtitle>{{ m.mimeType }}</v-list-item-subtitle>
+            <template #append>
+              <v-btn icon variant="tonal" class="ml-3" @click.stop="removeMusic(i)">
+                <v-icon color="error">delete</v-icon>
+              </v-btn>
+            </template>
+          </v-list-item>
+        </v-list>
+      </v-menu>
+      <v-menu open-on-hover close-delay="100">
+        <template #activator="{ props: activatorProps }">
+          <v-btn variant="outlined" v-bind="activatorProps" @click="selectMusic">
+            {{ t('setting.select') }}
+          </v-btn>
+        </template>
+        <v-list density="compact">
+          <v-list-item @click="showMusicUrlDialog = true">
+            <template #prepend>
+              <v-icon>link</v-icon>
+            </template>
+            <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
+          </v-list-item>
+        </v-list>
+      </v-menu>
+    </template>
+  </SettingItem>
+  <v-divider v-if="!props.dense" class="my-3" />
+  <SettingItem
+    :title="t('setting.themeBorderRadius')"
+    :description="t('setting.themeBorderRadiusDescription')"
+  >
+    <template #action>
+      <v-switch v-model="borderRadiusEnabled" color="primary" hide-details density="compact" />
+    </template>
+  </SettingItem>
+  <v-divider v-if="!props.dense" class="my-3" />
+  <SettingItem
+    :title="t('setting.themeFont')"
+    :description="t('setting.themeFontDescription')"
+    long-action
+  >
+    <template #action>
+      <div class="flex flex-grow-0 gap-1 mr-2 items-center">
+        <v-btn-toggle v-model="fontDelta" mandatory density="compact">
+          <v-btn width="40" variant="outlined">1 px</v-btn>
+          <v-btn width="40" variant="outlined">0.1 px</v-btn>
+        </v-btn-toggle>
+        <v-btn icon size="small" variant="text" @click="onFontSizeDecrease">
+          <v-icon>text_decrease</v-icon>
         </v-btn>
-        <v-select
-          v-model="backgroundImageFit"
-          class="mr-4 w-40"
+        <v-text-field
+          :model-value="`${Math.round(fontSize * 10) / 10} px`"
+          readonly
+          class="max-w-20 w-20"
           variant="outlined"
           density="compact"
           hide-details
-          item-title="text"
-          item-value="value"
-          :label="t('setting.backgroundImageFit.name')"
-          :items="backgroundImageFits"
         />
-        <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearImage">
-          {{ t('setting.backgroundImageClear') }}
+        <v-btn icon size="small" variant="text" @click="onFontSizeIncrease">
+          <v-icon>text_increase</v-icon>
         </v-btn>
-        <v-menu open-on-hover close-delay="100">
-          <template #activator="{ props: activatorProps }">
-            <v-btn variant="outlined" v-bind="activatorProps" @click="selectImage">
-              {{ t('setting.select') }}
-            </v-btn>
-          </template>
-          <v-list density="compact">
-            <v-list-item @click="showImageUrlDialog = true">
-              <template #prepend>
-                <v-icon>link</v-icon>
-              </template>
-              <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-menu>
-      </template>
-    </SettingItem>
-    <v-divider v-if="!props.dense && backgroundType === 'image'" class="my-3" />
-    <SettingItem
-      v-if="backgroundType === 'video'"
-      :title="t('setting.backgroundVideo')"
-      :description="t('setting.backgroundVideoDescription')"
-      long-action
-    >
-      <template #action>
-        <v-select
-          v-model="backgroundImageFit"
-          class="mr-4 w-40"
+      </div>
+      <v-menu open-on-hover close-delay="100">
+        <template #activator="{ props: activatorProps }">
+          <v-btn variant="outlined" class="mr-2" v-bind="activatorProps" @click="onSelectFont">
+            {{ t('setting.themeSelectFont') }}
+          </v-btn>
+        </template>
+        <v-list density="compact">
+          <v-list-item @click="showFontUrlDialog = true">
+            <template #prepend>
+              <v-icon>link</v-icon>
+            </template>
+            <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
+          </v-list-item>
+        </v-list>
+      </v-menu>
+      <v-btn variant="outlined" @click="onRevertFont">
+        {{ t('setting.themeResetFont') }}
+      </v-btn>
+    </template>
+  </SettingItem>
+  <v-divider v-if="!props.dense" class="my-3" />
+  <SettingItem
+    :title="t('setting.customCss.title')"
+    :description="t('setting.customCss.advancedDescription')"
+  >
+    <template #action>
+      <v-btn
+        v-if="!props.instancePath && developerMode"
+        variant="outlined"
+        size="small"
+        class="mr-2"
+        prepend-icon="smart_toy"
+        :title="t('setting.customCss.openInDialog')"
+        @click="openAssistant"
+      >
+        {{ t('setting.customCss.assistantTitle') }}
+      </v-btn>
+      <v-switch
+        :model-value="cssEnabled"
+        color="primary"
+        hide-details
+        density="compact"
+        :aria-label="t('setting.customCss.title')"
+        data-testid="custom-css-global-toggle"
+        @update:model-value="onToggleCss"
+      />
+    </template>
+  </SettingItem>
+  <CustomCssEditor v-if="cssEnabled" :css="cssContent" @update:css="saveCss" />
+  <v-divider v-if="!props.dense" class="my-3" />
+  <SettingItem :title="t('setting.themeShare')" :description="t('setting.themeShareDescription')">
+    <template #action>
+      <v-btn variant="outlined" class="mr-2" @click="onExportTheme">
+        {{ t('setting.themeExport') }}
+      </v-btn>
+      <v-btn variant="outlined" @click="onImportTheme">
+        {{ t('setting.themeImport') }}
+      </v-btn>
+    </template>
+  </SettingItem>
+
+  <!-- Image URL Dialog -->
+  <v-dialog v-model="showImageUrlDialog" max-width="500">
+    <v-card :title="t('setting.backgroundImageUrl')" class="text-center">
+      <v-card-text>
+        <v-text-field
+          v-model="imageUrlInput"
+          autofocus
           variant="outlined"
-          density="compact"
           hide-details
-          item-title="text"
-          item-value="value"
-          :label="t('setting.backgroundImageFit.name')"
-          :items="backgroundImageFits"
+          :label="t('setting.backgroundImageUrlPlaceholder')"
+          @keydown.enter="applyImageUrl"
         />
-        <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearVideo">
-          {{ t('setting.backgroundImageClear') }}
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer />
+
+        <v-btn @click="showImageUrlDialog = false" variant="text">
+          {{ t('shared.cancel') }}
         </v-btn>
-        <v-menu open-on-hover close-delay="100">
-          <template #activator="{ props: activatorProps }">
-            <v-btn variant="outlined" v-bind="activatorProps" @click="selectVideo">
-              {{ t('setting.select') }}
-            </v-btn>
-          </template>
-          <v-list density="compact">
-            <v-list-item @click="showVideoUrlDialog = true">
-              <template #prepend>
-                <v-icon>link</v-icon>
-              </template>
-              <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-menu>
-      </template>
-    </SettingItem>
-    <v-divider v-if="!props.dense && backgroundType === 'video'" class="my-3" />
-    <SettingItem
-      v-if="backgroundType === BackgroundType.VIDEO"
-      :title="t('setting.backgroundVideoVolume')"
-      :description="t('setting.backgroundVideoVolumeDescription')"
-      long-action
-    >
-      <template #action>
-        <v-slider
-          v-model="volume"
-          step="0.01"
-          :min="0"
-          :max="1"
-          density="compact"
-          hide-details
-          class="min-w-60"
-        />
-      </template>
-    </SettingItem>
-    <v-divider v-if="!props.dense && backgroundType === BackgroundType.VIDEO" class="my-3" />
-    <SettingItem :title="t('setting.backgroundMusic')" long-action>
-      <template #action>
-        <v-menu :disabled="backgroundMusic.length === 0">
-          <template #activator="{ props: activatorProps }">
-            <v-btn
-              variant="outlined"
-              class="mr-2"
-              :disabled="backgroundMusic.length === 0"
-              v-bind="activatorProps"
-            >
-              {{ t('setting.viewBackgroundMusic') }}
-            </v-btn>
-          </template>
-          <v-list density="compact" lines="two">
-            <v-list-item v-for="(m, i) of backgroundMusic" :key="m.url" @click="viewMusic(m.url)">
-              <v-list-item-title>{{ basename(m.url, '/') }}</v-list-item-title>
-              <v-list-item-subtitle>{{ m.mimeType }}</v-list-item-subtitle>
-              <template #append>
-                <v-btn icon variant="outlined" @click.stop="removeMusic(i)">
-                  <v-icon color="error">delete</v-icon>
-                </v-btn>
-              </template>
-            </v-list-item>
-          </v-list>
-        </v-menu>
-        <v-menu open-on-hover close-delay="100">
-          <template #activator="{ props: activatorProps }">
-            <v-btn variant="outlined" v-bind="activatorProps" @click="selectMusic">
-              {{ t('setting.select') }}
-            </v-btn>
-          </template>
-          <v-list density="compact">
-            <v-list-item @click="showMusicUrlDialog = true">
-              <template #prepend>
-                <v-icon>link</v-icon>
-              </template>
-              <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-menu>
-      </template>
-    </SettingItem>
-    <v-divider v-if="!props.dense" class="my-3" />
-    <SettingItem
-      :title="t('setting.themeBorderRadius')"
-      :description="t('setting.themeBorderRadiusDescription')"
-    >
-      <template #action>
-        <v-switch
-          v-model="borderRadiusEnabled"
-          color="primary"
-          hide-details
-          density="compact"
-        />
-      </template>
-    </SettingItem>
-    <v-divider v-if="!props.dense" class="my-3" />
-    <SettingItem
-      :title="t('setting.themeFont')"
-      :description="t('setting.themeFontDescription')"
-      long-action
-    >
-      <template #action>
-        <div class="flex flex-grow-0 gap-1 mr-2 items-center">
-          <v-btn-toggle v-model="fontDelta" mandatory density="compact">
-            <v-btn min-width="40">1px</v-btn>
-            <v-btn min-width="40">0.1px</v-btn>
-          </v-btn-toggle>
-          <v-btn icon size="small" variant="text" @click="onFontSizeDecrease">
-            <v-icon>text_decrease</v-icon>
-          </v-btn>
-          <v-text-field
-            :model-value="`${Math.round(fontSize * 10) / 10}px`"
-            readonly
-            class="max-w-20 w-20"
-            variant="outlined"
-            density="compact"
-            hide-details
-          />
-          <v-btn icon size="small" variant="text" @click="onFontSizeIncrease">
-            <v-icon>text_increase</v-icon>
-          </v-btn>
-        </div>
-        <v-menu open-on-hover close-delay="100">
-          <template #activator="{ props: activatorProps }">
-            <v-btn variant="outlined" class="mr-2" v-bind="activatorProps" @click="onSelectFont">
-              {{ t('setting.themeSelectFont') }}
-            </v-btn>
-          </template>
-          <v-list density="compact">
-            <v-list-item @click="showFontUrlDialog = true">
-              <template #prepend>
-                <v-icon>link</v-icon>
-              </template>
-              <v-list-item-title>{{ t('setting.enterUrl') }}</v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-menu>
-        <v-btn variant="outlined" @click="onRevertFont">
-          {{ t('setting.themeResetFont') }}
+
+        <v-btn color="primary" :disabled="!imageUrlInput" @click="applyImageUrl" variant="tonal">
+          {{ t('shared.ok') }}
         </v-btn>
-      </template>
-    </SettingItem>
-    <v-divider v-if="!props.dense" class="my-3" />
-    <SettingItem
-      :title="t('setting.customCss.title')"
-      :description="t('setting.customCss.advancedDescription')"
-    >
-      <template #action>
-        <v-btn
-          v-if="!props.instancePath && developerMode"
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  <!-- Video URL Dialog -->
+  <v-dialog v-model="showVideoUrlDialog" max-width="500">
+    <v-card :title="t('setting.backgroundVideoUrl')" class="text-center">
+      <v-card-text>
+        <v-text-field
+          v-model="videoUrlInput"
+          autofocus
           variant="outlined"
-          size="small"
-          class="mr-2"
-          prepend-icon="smart_toy"
-          :title="t('setting.customCss.openInDialog')"
-          @click="openAssistant"
-        >
-          {{ t('setting.customCss.assistantTitle') }}
-        </v-btn>
-        <v-switch
-          :model-value="cssEnabled"
-          color="primary"
           hide-details
-          density="compact"
-          :aria-label="t('setting.customCss.title')"
-          data-testid="custom-css-global-toggle"
-          @update:model-value="onToggleCss"
+          :label="t('setting.backgroundVideoUrlPlaceholder')"
+          @keydown.enter="applyVideoUrl"
         />
-      </template>
-    </SettingItem>
-    <CustomCssEditor
-      v-if="cssEnabled"
-      :css="cssContent"
-      @update:css="saveCss"
-    />
-    <v-divider v-if="!props.dense" class="my-3" />
-    <SettingItem :title="t('setting.themeShare')" :description="t('setting.themeShareDescription')">
-      <template #action>
-        <v-btn variant="outlined" class="mr-2" @click="onExportTheme">
-          {{ t('setting.themeExport') }}
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer />
+
+        <v-btn @click="showVideoUrlDialog = false" variant="text">
+          {{ t('shared.cancel') }}
         </v-btn>
-        <v-btn variant="outlined" @click="onImportTheme">
-          {{ t('setting.themeImport') }}
+
+        <v-btn color="primary" :disabled="!videoUrlInput" @click="applyVideoUrl" variant="tonal">
+          {{ t('shared.ok') }}
         </v-btn>
-      </template>
-    </SettingItem>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 
-    <!-- Image URL Dialog -->
-    <v-dialog v-model="showImageUrlDialog" max-width="500">
-      <v-card :title="t('setting.backgroundImageUrl')">
-        <v-card-text>
-          <v-text-field
-            v-model="imageUrlInput"
-            autofocus
-            variant="filled"
-            :label="t('setting.backgroundImageUrlPlaceholder')"
-            @keydown.enter="applyImageUrl"
-          />
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn @click="showImageUrlDialog = false" variant="outlined">
-            {{ t('shared.cancel') }}
-          </v-btn>
-          <v-btn
-            color="primary"
-            :disabled="!imageUrlInput"
-            @click="applyImageUrl"
-            variant="outlined"
-          >
-            {{ t('shared.ok') }}
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+  <!-- Music URL Dialog -->
+  <v-dialog v-model="showMusicUrlDialog" max-width="500">
+    <v-card :title="t('setting.backgroundMusicUrl')" class="text-center">
+      <v-card-text>
+        <v-text-field
+          v-model="musicUrlInput"
+          autofocus
+          variant="outlined"
+          hide-details
+          :label="t('setting.backgroundMusicUrlPlaceholder')"
+          @keydown.enter="applyMusicUrl"
+        />
+      </v-card-text>
 
-    <!-- Video URL Dialog -->
-    <v-dialog v-model="showVideoUrlDialog" max-width="500">
-      <v-card :title="t('setting.backgroundVideoUrl')">
-        <v-card-text>
-          <v-text-field
-            v-model="videoUrlInput"
-            autofocus
-            variant="filled"
-            :label="t('setting.backgroundVideoUrlPlaceholder')"
-            @keydown.enter="applyVideoUrl"
-          />
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn @click="showVideoUrlDialog = false" variant="outlined">
-            {{ t('shared.cancel') }}
-          </v-btn>
-          <v-btn
-            color="primary"
-            :disabled="!videoUrlInput"
-            @click="applyVideoUrl"
-            variant="outlined"
-          >
-            {{ t('shared.ok') }}
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+      <v-card-actions>
+        <v-spacer />
 
-    <!-- Music URL Dialog -->
-    <v-dialog v-model="showMusicUrlDialog" max-width="500">
-      <v-card :title="t('setting.backgroundMusicUrl')">
-        <v-card-text>
-          <v-text-field
-            v-model="musicUrlInput"
-            autofocus
-            variant="filled"
-            :label="t('setting.backgroundMusicUrlPlaceholder')"
-            @keydown.enter="applyMusicUrl"
-          />
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn @click="showMusicUrlDialog = false" variant="outlined">
-            {{ t('shared.cancel') }}
-          </v-btn>
-          <v-btn
-            color="primary"
-            :disabled="!musicUrlInput"
-            @click="applyMusicUrl"
-            variant="outlined"
-          >
-            {{ t('shared.ok') }}
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+        <v-btn @click="showMusicUrlDialog = false" variant="text">
+          {{ t('shared.cancel') }}
+        </v-btn>
 
-    <!-- Font URL Dialog -->
-    <v-dialog v-model="showFontUrlDialog" max-width="500">
-      <v-card :title="t('setting.themeFontUrl')">
-        <v-card-text>
-          <v-text-field
-            v-model="fontUrlInput"
-            autofocus
-            variant="filled"
-            :label="t('setting.themeFontUrlPlaceholder')"
-            @keydown.enter="applyFontUrl"
-          />
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn @click="showFontUrlDialog = false" variant="outlined">
-            {{ t('shared.cancel') }}
-          </v-btn>
-          <v-btn color="primary" :disabled="!fontUrlInput" @click="applyFontUrl" variant="outlined">
-            {{ t('shared.ok') }}
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+        <v-btn color="primary" :disabled="!musicUrlInput" @click="applyMusicUrl" variant="tonal">
+          {{ t('shared.ok') }}
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  <!-- Font URL Dialog -->
+  <v-dialog v-model="showFontUrlDialog" max-width="500">
+    <v-card :title="t('setting.themeFontUrl')" class="text-center">
+      <v-card-text>
+        <v-text-field
+          v-model="fontUrlInput"
+          autofocus
+          variant="outlined"
+          hide-details
+          :label="t('setting.themeFontUrlPlaceholder')"
+          @keydown.enter="applyFontUrl"
+        />
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer />
+
+        <v-btn @click="showFontUrlDialog = false" variant="text">
+          {{ t('shared.cancel') }}
+        </v-btn>
+
+        <v-btn color="primary" :disabled="!fontUrlInput" @click="applyFontUrl" variant="tonal">
+          {{ t('shared.ok') }}
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
+
 <script lang="ts" setup>
 import CustomCssEditor from '@/components/CustomCssEditor.vue'
 import SettingItem from '@/components/SettingItem.vue'
@@ -461,7 +515,12 @@ import { kEnvironment } from '@/composables/environment'
 import { kInstanceTheme } from '@/composables/instanceTheme'
 import { useService } from '@/composables/service'
 import { kSettingsState } from '@/composables/setting'
-import { BackgroundType, UIThemeDataV1, useThemeWritter } from '@/composables/theme'
+import {
+  BackgroundType,
+  getDefaultTheme,
+  UIThemeDataV1,
+  useThemeWritter,
+} from '@/composables/theme'
 import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
 import { ThemeServiceKey } from '@xmcl/runtime-api'
@@ -481,6 +540,7 @@ const props = defineProps<{
 const { showOpenDialog, showSaveDialog } = windowController
 const { t } = useI18n()
 const env = injection(kEnvironment)
+const defaultTheme = getDefaultTheme()
 
 // Default folder to open in the font picker: the OS system font directory.
 const defaultFontFolder = computed(() => {
@@ -519,12 +579,16 @@ const {
   sideBarColor,
   primaryColor,
   cardColor,
+  dialogColor,
+  fontColor,
+  borderColor,
   backgroundColor,
   warningColor,
   errorColor,
   blurAppBar,
   blurSidebar,
   blurCard,
+  blurDialog,
   blur,
   backgroundColorOverlay,
   backgroundType,
@@ -534,6 +598,7 @@ const {
   fontSize,
   borderRadiusEnabled,
   dark,
+  isDark,
 } = useThemeWritter(
   computed(() => props.theme),
   () => emit('save'),
@@ -574,7 +639,9 @@ const { open: openAgentChat } = useAgentChatOpen()
 
 const isInstance = computed(() => !!props.instancePath)
 const cssEnabled = computed(() => props.theme.customCssEnabled ?? false)
-const cssContent = computed(() => (isInstance.value ? instanceThemeCtx.customCss.value : globalCustomCss.css.value))
+const cssContent = computed(() =>
+  isInstance.value ? instanceThemeCtx.customCss.value : globalCustomCss.css.value,
+)
 function saveCss(value: string) {
   if (isInstance.value) {
     instanceThemeCtx.setCustomCss(value)
@@ -829,6 +896,8 @@ function onRevertFont() {
 .color-theme-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: 8px;
   padding: 8px 16px;
   min-height: 56px;
 }
@@ -841,7 +910,7 @@ function onRevertFont() {
 }
 
 .color-theme-row__text {
-  flex: 1 1 auto;
+  flex: 1 1 180px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -863,9 +932,11 @@ function onRevertFont() {
 .color-theme-row__colors {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
   flex-shrink: 0;
+  max-width: calc(100% - 16px);
   margin-left: 16px;
 }
 </style>

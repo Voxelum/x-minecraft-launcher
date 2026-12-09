@@ -164,14 +164,14 @@ export default defineComponent({
 ::-webkit-scrollbar-thumb {
     width: 8px;
     cursor: pointer;
-    background: rgba(155, 155, 155, 0.5);
+    background: rgba(var(--v-theme-on-surface, 155, 155, 155), 0.45);
     transition: all 1s;
     border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
     width: 8px;
-    background: rgba(192, 192, 192, 0.8);
+    background: rgba(var(--v-theme-on-surface, 192, 192, 192), 0.7);
     transition: all 1s;
 }
 

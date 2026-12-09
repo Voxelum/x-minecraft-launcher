@@ -249,7 +249,7 @@ function formatDownloads(value: number) {
   gap: 12px;
   min-height: 38px;
   padding: 7px 10px;
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   background: rgba(var(--v-theme-primary), 0.08);
   font-size: 12px;
 }
@@ -271,7 +271,7 @@ function formatDownloads(value: number) {
   cursor: default;
 }
 .agent-market__item + .agent-market__item {
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.09);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.09));
 }
 .agent-market__item:not(.agent-market__item--readonly):hover,
 .agent-market__item:not(.agent-market__item--readonly):focus-visible {
@@ -280,7 +280,7 @@ function formatDownloads(value: number) {
 .agent-market__icon {
   width: 42px !important;
   height: 42px !important;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   background: rgba(var(--v-theme-on-surface), 0.06);
 }
 .agent-market__body {

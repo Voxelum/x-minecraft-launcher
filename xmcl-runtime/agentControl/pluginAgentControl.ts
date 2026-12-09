@@ -1,13 +1,17 @@
 import { mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { LauncherAppPlugin } from '~/app'
+import { BaseService, LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
 import { VersionInstallService, VersionMetadataService } from '~/install'
-import { InstanceLogService, InstanceModsService, InstanceService } from '~/instance'
+import { InstanceLogService, InstanceModsService, InstanceOptionsService, InstanceResourcePackService, InstanceSavesService, InstanceService, InstanceShaderPacksService } from '~/instance'
+import { JavaService } from '~/java'
+import { ThemeService } from '~/theme'
 import { UserService } from '~/user'
+import { formatModrinthAuthorization, getModrinthAccessToken } from '~/user/utils/loginModrinth'
 import { InstanceInstallService } from '~/instanceIO'
-import { LaunchService } from '~/launch'
+import { LaunchService, VersionService } from '~/launch'
 import { ModpackService } from '~/modpack'
+import { RemoteServerService } from '~/remoteServer'
 import { CurseforgeV1Client, FileModLoaderType } from '@xmcl/curseforge'
 import { ModrinthV2Client } from '@xmcl/modrinth'
 import { parseMarketRef } from '@xmcl/runtime-api'
@@ -44,6 +48,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const install = await app.registry.getOrCreate(InstanceInstallService)
       const modpack = await app.registry.getOrCreate(ModpackService)
       const versions = await app.registry.getOrCreate(VersionInstallService)
+      const localVersions = await app.registry.getOrCreate(VersionService)
       const metadata = await app.registry.getOrCreate(VersionMetadataService)
       const processes = await app.registry.getOrCreate(LaunchService)
       const logs = await app.registry.getOrCreate(InstanceLogService)
@@ -51,18 +56,95 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const modrinth = await app.registry.get(ModrinthV2Client)
       const curseforge = await app.registry.get(CurseforgeV1Client)
       const mods = await app.registry.getOrCreate(InstanceModsService)
+      const options = await app.registry.getOrCreate(InstanceOptionsService)
+      const java = await app.registry.getOrCreate(JavaService)
+      const resourcePacks = await app.registry.getOrCreate(InstanceResourcePackService)
+      const shaderPacks = await app.registry.getOrCreate(InstanceShaderPacksService)
+      const saves = await app.registry.getOrCreate(InstanceSavesService)
+      const theme = await app.registry.getOrCreate(ThemeService)
+      const base = await app.registry.getOrCreate(BaseService)
+      const remoteServer = await app.registry.getOrCreate(RemoteServerService)
+      const settings = await app.registry.get(kSettings)
       const port = createServiceLauncherPort({
         instances,
+        java: {
+          getJavaState: () => java.getJavaState(),
+          resolveJava: (path, expectedMajorVersion) => java.resolveJava(path, expectedMajorVersion),
+          refreshLocalJava: (force) => java.refreshLocalJava(force),
+          getGlobalJava: () => settings.globalJava || undefined,
+        },
+        resourcePacks,
+        shaderPacks,
+        saves,
+        remoteServer,
+        system: {
+          getSystemInfo: () => base.getSystemInfo(),
+        },
+        options: {
+          getGameOptions: (instancePath) => options.getGameOptions(instancePath),
+          editGameSetting: (opts) => options.editGameSetting(opts),
+          getShaderOptions: (instancePath) => options.getShaderOptions(instancePath),
+          editShaderOptions: (opts) => options.editShaderOptions(opts),
+          getIrisShaderOptions: (instancePath) => options.getIrisShaderOptions(instancePath),
+          editIrisShaderOptions: (opts) => options.editIrisShaderOptions(opts),
+          getOculusShaderOptions: (instancePath) => options.getOculusShaderOptions(instancePath),
+          editOculusShaderOptions: (opts) => options.editOculusShaderOptions(opts),
+          getEULA: (instancePath) => options.getEULA(instancePath),
+        },
+        theme: {
+          getCustomCss: () => theme.getCustomCss(),
+          setCustomCss: (css) => theme.setCustomCss(css),
+          getCurrentTheme: async () => (await theme.getCurrentTheme()) as { settings?: Record<string, unknown>; [key: string]: unknown } | undefined,
+          setCurrentTheme: (data) => theme.setCurrentTheme(data as unknown as Parameters<ThemeService['setCurrentTheme']>[0]),
+        },
         users: {
           getUserState: () => users.getUserState(),
         },
         catalog: {
           searchProjects: (options, signal) => modrinth.searchProjects(options, signal),
           getProjectVersions: (project, query, signal) => modrinth.getProjectVersions(project, query ?? {}, signal),
+          getProject: (id, signal) => modrinth.getProject(id, signal),
+          getProjects: (ids, signal) => modrinth.getProjects(ids, signal),
+          getProjectVersion: (id, signal) => modrinth.getProjectVersion(id, signal),
+          getProjectVersionsById: (ids, signal) => modrinth.getProjectVersionsById(ids, signal),
+          getProjectVersionByHash: (hash, options, signal) => modrinth.getProjectVersionByHash(hash, options, signal),
+          getProjectVersionsByHash: (hashes, algorithm, signal) => modrinth.getProjectVersionsByHash(hashes, algorithm, signal),
+          getLatestProjectVersion: (hash, options, signal) => modrinth.getLatestProjectVersion(hash, options, signal),
+          getLatestVersionsFromHashes: (hashes, options, signal) => modrinth.getLatestVersionsFromHashes(hashes, options, signal),
+          getLoaderTags: (signal) => modrinth.getLoaderTags(signal),
+          getGameVersionTags: (signal) => modrinth.getGameVersionTags(signal),
+          getLicenseTags: (signal) => modrinth.getLicenseTags(signal),
+          getCategoryTags: (signal) => modrinth.getCategoryTags(signal),
+          getUser: (id, signal) => modrinth.getUser(id, signal),
+          getUserProjects: (id, signal) => modrinth.getUserProjects(id, signal),
+          getUserFollowedProjects: (id, signal) => modrinth.getUserFollowedProjects(id, signal),
+          getCollections: (id, signal) => modrinth.getCollections(id, signal),
+          getProjectTeamMembers: (projectId, signal) => modrinth.getProjectTeamMembers(projectId, signal),
+        },
+        curseforge: {
+          searchMods: (options, signal) => curseforge.searchMods(options, signal),
+          getModFiles: (options, signal) => curseforge.getModFiles(options, signal),
+          getCategories: (signal) => curseforge.getCategories(signal),
+          getMod: (id, signal) => curseforge.getMod(id, signal),
+          getMods: (ids, signal) => curseforge.getMods(ids, signal),
+          getModFile: (modId, fileId, signal) => curseforge.getModFile(modId, fileId, signal),
+          getFiles: (fileIds, signal) => curseforge.getFiles(fileIds, signal),
+          getModDescription: (modId, signal) => curseforge.getModDescription(modId, signal),
+          getModFileChangelog: (modId, fileId, signal) => curseforge.getModFileChangelog(modId, fileId, signal),
+          getFingerprintsMatchesByGameId: (gameId, fingerprints, signal) => curseforge.getFingerprintsMatchesByGameId(gameId, fingerprints, signal),
+          getFingerprintsFuzzyMatchesByGameId: (gameId, fingerprints, signal) => curseforge.getFingerprintsFuzzyMatchesByGameId(gameId, fingerprints, signal),
+          hasApiKey: () => Boolean(process.env.CURSEFORGE_API_KEY),
         },
         install,
         modpack,
-        versions,
+        versions: {
+          installInstance: (request) => versions.installInstance(request as Parameters<VersionInstallService['installInstance']>[0]),
+          install: (request) => versions.install(request as unknown as Parameters<VersionInstallService['install']>[0]) as unknown as Promise<string>,
+          installJava: (request) => versions.install(request),
+          diagnose: (options) => versions.diagnose({ version: options.version, side: options.side ?? 'client' }),
+        },
+        versionMetadata: metadata,
+        localVersions,
         loaders: {
           async fabric() {
             const result = await metadata.getFabricVersions()
@@ -83,9 +165,28 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         processes,
         logs,
         commands,
+        httpFetch: {
+          getCurseforgeApiKey: () => process.env.CURSEFORGE_API_KEY,
+          getModrinthAuthorization: async () => {
+            const token = await getModrinthAccessToken(app)
+            return token ? formatModrinthAuthorization(token) : undefined
+          },
+        },
         mods: {
           installToServer(instancePath, files) {
             return mods.installToServerInstance({ path: instancePath, files })
+          },
+          enable(opts) {
+            return mods.enable(opts)
+          },
+          disable(opts) {
+            return mods.disable(opts)
+          },
+          watch(instancePath) {
+            return mods.watch(instancePath)
+          },
+          refreshMetadata(instancePath) {
+            return mods.refreshMetadata(instancePath)
           },
           async getInstalledMods(instancePath) {
             const modsDir = join(instancePath, ResourceDomain.Mods)
@@ -116,6 +217,9 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
             }
             return state.files.map((file) => ({
               fileName: file.fileName,
+              path: file.path,
+              hash: file.hash,
+              size: file.size,
               enabled: !file.fileName.endsWith('.disabled'),
               metadata: file.metadata,
             }))
@@ -328,7 +432,6 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         stdio: { input: process.stdin, output: process.stdout },
       })
       app.registry.register(kAgentControl, runtime)
-      const settings = await app.registry.get(kSettings)
       const current = () => resolveAgentControlConfig(settings)
       const ignoredHost = ignoredAgentControlHost()
       if (ignoredHost) logger.warn(`Ignoring XMCL_AGENT_CONTROL_HOST=${ignoredHost}. Agent control stays on loopback.`)

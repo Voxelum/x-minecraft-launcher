@@ -23,7 +23,7 @@
         class="absolute inset-0 z-50 bg-primary/20 backdrop-blur-sm border-2 border-dashed border-primary rounded-2xl flex flex-col items-center justify-center m-4 pointer-events-none"
       >
         <v-icon size="64" color="primary" class="animate-bounce mb-3">add_photo_alternate</v-icon>
-        <span class="text-lg font-bold text-white">{{ t('screenshots.dropHint') }}</span>
+        <span class="text-lg font-bold">{{ t('screenshots.dropHint') }}</span>
       </div>
     </transition>
 
@@ -31,7 +31,7 @@
     <transition name="slide-y-transition">
       <div
         v-if="selectedUrls.size > 0"
-        class="sticky top-0 z-30 mb-4 px-4 py-2.5 rounded-xl flex items-center justify-between gap-3 bg-surface-variant/90 backdrop-blur-md border border-white/10 shadow-lg"
+        class="sticky top-0 z-30 mb-4 px-4 py-2.5 rounded-xl flex items-center justify-between gap-3 bg-surface-variant/90 backdrop-blur-md border border-[rgba(var(--v-theme-on-surface),0.1)] shadow-lg"
       >
         <div class="flex items-center gap-3">
           <v-chip size="small" color="primary" variant="flat" class="font-bold">
@@ -99,14 +99,14 @@
       v-if="!refreshing && items.length === 0"
       class="flex flex-col items-center justify-center flex-1 py-16 gap-4 text-center"
     >
-      <div class="w-20 h-20 rounded-full flex items-center justify-center bg-surface-variant/40 border border-white/5">
+      <div class="w-20 h-20 rounded-full flex items-center justify-center bg-surface-variant/40 border border-[rgba(var(--v-theme-on-surface),0.05)]">
         <v-icon size="40" color="primary">photo_camera</v-icon>
       </div>
       <div>
-        <div class="text-xl font-bold text-white/90 mb-1">
+        <div class="text-xl font-bold text-[rgba(var(--v-theme-on-surface),0.9)] mb-1">
           {{ t('screenshots.emptyTitle') }}
         </div>
-        <div class="text-sm text-white/50 max-w-md">
+        <div class="text-sm text-medium-emphasis max-w-md">
           {{ t('screenshots.emptyDescription') }}
         </div>
       </div>
@@ -132,7 +132,7 @@
     <!-- No results after filtering -->
     <div
       v-else-if="filteredItems.length === 0"
-      class="flex flex-col items-center justify-center flex-1 py-16 text-center text-white/50"
+      class="flex flex-col items-center justify-center flex-1 py-16 text-center text-medium-emphasis"
     >
       <v-icon size="48" class="mb-2 opacity-50">search_off</v-icon>
       <div class="text-base font-semibold">{{ t('screenshots.noSearchResults') }}</div>
@@ -151,7 +151,7 @@
       <v-card
         v-for="(item, index) in filteredItems"
         :key="item.path"
-        class="screenshot-card group relative flex flex-col rounded-xl overflow-hidden border border-white/5 transition-all duration-200 hover:border-primary/50 hover:shadow-xl"
+        class="screenshot-card group relative flex flex-col rounded-xl overflow-hidden border border-[rgba(var(--v-theme-on-surface),0.05)] transition-all duration-200 hover:border-primary/50 hover:shadow-xl"
         :class="{ 'ring-2 ring-primary': selectedUrls.has(item.url) }"
         @click="openPreview(index)"
       >
@@ -177,7 +177,7 @@
           >
             <div
               class="w-6 h-6 rounded flex items-center justify-center transition-all cursor-pointer"
-              :class="selectedUrls.has(item.url) ? 'bg-primary text-black' : 'bg-black/50 text-white/70 opacity-0 group-hover:opacity-100 hover:bg-black/70'"
+              :class="selectedUrls.has(item.url) ? 'bg-primary text-[rgb(var(--v-theme-on-primary))]' : 'bg-black/50 text-white/70 opacity-0 group-hover:opacity-100 hover:bg-black/70'"
             >
               <v-icon size="16">{{ selectedUrls.has(item.url) ? 'check' : 'check_box_outline_blank' }}</v-icon>
             </div>
@@ -229,7 +229,7 @@
                 />
                 <v-list-item
                   prepend-icon="folder_open"
-                  :title="t('screenshots.openFolder')"
+                  :title="t('screenshots.showInFolder')"
                   @click="show(item.url)"
                 />
                 <v-list-item
@@ -250,11 +250,11 @@
         </div>
 
         <!-- Card bottom info -->
-        <div class="p-2.5 flex flex-col gap-1 bg-surface-variant/20">
-          <div class="text-xs font-semibold text-white/90 truncate" :title="item.name">
+        <div class="screenshot-card__info p-2.5 flex flex-col gap-1">
+          <div class="text-xs font-semibold truncate" :title="item.name">
             {{ item.name }}
           </div>
-          <div class="flex items-center justify-between text-[11px] text-white/50">
+          <div class="flex items-center justify-between text-[11px] text-medium-emphasis">
             <span>{{ getDateString(item.createdAt) }}</span>
             <span>{{ getExpectedSize(item.size) }}</span>
           </div>
@@ -270,14 +270,14 @@
       <div
         v-for="(item, index) in filteredItems"
         :key="item.path"
-        class="flex items-center justify-between gap-4 p-2.5 rounded-xl border border-white/5 bg-surface-variant/20 hover:border-primary/40 hover:bg-surface-variant/30 transition-all cursor-pointer"
-        :class="{ 'ring-1 ring-primary bg-primary/5': selectedUrls.has(item.url) }"
+        class="screenshot-list-item flex items-center justify-between gap-4 p-2.5 rounded-xl border border-[rgba(var(--v-theme-on-surface),0.05)] hover:border-primary/40 transition-all cursor-pointer"
+        :class="{ 'ring-1 ring-primary': selectedUrls.has(item.url) }"
         @click="openPreview(index)"
       >
         <div class="flex items-center gap-3 min-w-0 flex-grow">
           <div
             class="w-6 h-6 rounded flex items-center justify-center flex-shrink-0 cursor-pointer"
-            :class="selectedUrls.has(item.url) ? 'bg-primary text-black' : 'bg-surface-variant text-white/60 hover:text-white'"
+            :class="selectedUrls.has(item.url) ? 'bg-primary text-[rgb(var(--v-theme-on-primary))]' : 'bg-surface-variant text-[rgba(var(--v-theme-on-surface),0.6)] hover:text-[rgb(var(--v-theme-on-surface))]'"
             @click.stop="toggleSelect(item.url)"
           >
             <v-icon size="16">{{ selectedUrls.has(item.url) ? 'check' : 'check_box_outline_blank' }}</v-icon>
@@ -288,13 +288,13 @@
           </div>
 
           <div class="flex flex-col min-w-0">
-            <span class="text-sm font-semibold text-white/90 truncate">{{ item.name }}</span>
-            <span class="text-xs text-white/50">{{ getDateString(item.createdAt) }}</span>
+            <span class="text-sm font-semibold truncate">{{ item.name }}</span>
+            <span class="text-xs text-medium-emphasis">{{ getDateString(item.createdAt) }}</span>
           </div>
         </div>
 
         <div class="flex items-center gap-4 flex-shrink-0" @click.stop>
-          <span class="text-xs font-mono text-white/60">{{ getExpectedSize(item.size) }}</span>
+          <span class="text-xs font-mono text-medium-emphasis">{{ getExpectedSize(item.size) }}</span>
 
           <v-btn
             v-if="!isGif(item)"
@@ -322,7 +322,7 @@
             icon="folder_open"
             variant="text"
             size="small"
-            v-shared-tooltip="() => t('screenshots.openFolder')"
+            v-shared-tooltip="() => t('screenshots.showInFolder')"
             @click.stop="show(item.url)"
           />
           <v-btn
@@ -700,10 +700,18 @@ async function confirmDelete() {
 .instance-screenshots {
   contain: content;
 }
+.screenshot-card,
+.screenshot-list-item {
+  background: var(--surface-dialog-bg) !important;
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  color: rgb(var(--v-theme-on-surface));
+}
 .screenshot-card {
-  background: rgba(var(--v-theme-surface), 0.7);
-  backdrop-filter: blur(12px);
   content-visibility: auto;
   contain-intrinsic-size: 240px 180px;
+}
+.screenshot-card__info {
+  color: rgb(var(--v-theme-on-surface));
 }
 </style>

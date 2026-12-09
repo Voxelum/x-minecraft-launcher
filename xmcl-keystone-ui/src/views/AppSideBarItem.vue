@@ -22,11 +22,7 @@
     <span class="sidebar-item__indicator" />
     <span class="sidebar-item__content">
       <slot>
-        <v-icon
-          v-if="icon"
-          class="sidebar-item__icon"
-          :size="iconSize ?? 24"
-        >
+        <v-icon v-if="icon" class="sidebar-item__icon" :size="iconSize ?? 24">
           {{ icon }}
         </v-icon>
       </slot>
@@ -111,8 +107,8 @@ function onClick(event: MouseEvent) {
 }
 
 .sidebar-item--clickable:hover .sidebar-item__content {
-  border-radius: 16px;
-  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: var(--sidebar-item-active-radius, 16px);
+  background-color: rgba(var(--v-theme-on-surface), 0.12);
 }
 
 .sidebar-item--hover-scale.sidebar-item--clickable:hover .sidebar-item__content {
@@ -131,7 +127,7 @@ function onClick(event: MouseEvent) {
 
 .sidebar-item--active .sidebar-item__content,
 .sidebar-item.router-link-active .sidebar-item__content {
-  border-radius: 16px;
+  border-radius: var(--sidebar-item-active-radius, 16px);
   background-color: var(--sidebar-item-color);
   color: white;
 }
@@ -149,23 +145,28 @@ function onClick(event: MouseEvent) {
 
 .sidebar-item__indicator {
   position: absolute;
-  left: -12px;
+  left: -14px;
   top: 50%;
-  width: 4px;
+
+  width: 0;
   height: 0;
+
   border-radius: 0 4px 4px 0;
-  background-color: white;
+  background-color: rgb(var(--v-theme-on-surface));
+
   transform: translateY(-50%);
   transition:
+    width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
   opacity: 0.85;
   pointer-events: none;
 }
 
 .sidebar-item--right .sidebar-item__indicator {
   left: auto;
-  right: -12px;
+  right: -14px;
   border-radius: 4px 0 0 4px;
 }
 
@@ -181,11 +182,13 @@ function onClick(event: MouseEvent) {
 }
 
 .sidebar-item--clickable:hover .sidebar-item__indicator {
+  width: 5px;
   height: 20px;
 }
 
 .sidebar-item--active .sidebar-item__indicator,
 .sidebar-item.router-link-active .sidebar-item__indicator {
+  width: 5px;
   height: 36px;
 }
 

@@ -1,10 +1,10 @@
 <template>
-  <div class="min-h-[420px]">
+  <div class="log-dialog-tab">
     <Transition name="fade-transition" mode="out-in">
       <v-virtual-scroll
         v-if="content === '' && files.length !== 0"
         :key="0"
-        class="visible-scroll v-list h-full max-h-[70vh] overflow-auto select-none"
+        class="visible-scroll v-list log-dialog-list h-full overflow-auto pr-2"
         :bench="10"
         :items="files.map((name, index) => ({ name, id: `${name}-${index}` }))"
         :item-height="60"
@@ -19,7 +19,7 @@
           />
         </template>
       </v-virtual-scroll>
-      <div v-else-if="content === '' && files.length === 0" :key="2" class="h-[420px]">
+      <div v-else-if="content === '' && files.length === 0" :key="2" class="h-full">
         <div class="flex h-full items-center justify-center">
           <h1 v-if="!pending" class="opacity-60">
             {{ t('logsCrashes.placeholder') }}
@@ -27,11 +27,7 @@
           <v-progress-circular v-else :size="80" color="primary" indeterminate />
         </div>
       </div>
-      <div
-        v-else
-        :key="1"
-        class="log-viewer flex flex-col overflow-hidden"
-      >
+      <div v-else :key="1" class="log-viewer h-full flex flex-col overflow-hidden">
         <div class="log-viewer__header flex items-center gap-2 px-4 py-2">
           <v-btn
             v-shared-tooltip="() => t('shared.back')"
@@ -43,7 +39,7 @@
           <v-icon class="opacity-70">{{ log ? 'description' : 'bug_report' }}</v-icon>
           <span class="font-medium truncate flex-1">{{ showedFile }}</span>
           <v-btn
-            v-shared-tooltip="() => copied ? t('shared.copied') : t('shared.copy')"
+            v-shared-tooltip="() => (copied ? t('shared.copied') : t('shared.copy'))"
             :icon="copied ? 'check' : 'content_copy'"
             variant="text"
             size="small"
@@ -52,14 +48,21 @@
           />
         </div>
         <v-divider />
-        <LogView v-if="log" class="visible-scroll max-h-[60vh] overflow-auto" :logs="logs" />
-        <div v-else class="grid grid-cols-12 gap-4 p-4 h-[60vh] overflow-hidden">
+        <LogView v-if="log" class="flex-1 min-h-0 select-text" :logs="logs" preload />
+        <div v-else class="grid grid-cols-12 gap-4 p-4 flex-1 min-h-0 overflow-hidden">
           <pre
             class="visible-scroll surface-rounded-item col-span-12 lg:col-span-8 overflow-auto p-4 m-0 text-xs leading-relaxed log-pre min-w-0 min-h-0 max-h-full"
             >{{ content }}</pre
           >
-          <div class="visible-scroll col-span-12 lg:col-span-4 min-w-0 min-h-0 max-h-full overflow-auto">
-            <AppCrashAIHint :useCNAI="useCNAI" :getPrompt="getPrompt" :getAgentPrompt="getAgentPrompt" @close="hideDialog" />
+          <div
+            class="visible-scroll col-span-12 lg:col-span-4 min-w-0 min-h-0 max-h-full overflow-auto"
+          >
+            <AppCrashAIHint
+              :useCNAI="useCNAI"
+              :getPrompt="getPrompt"
+              :getAgentPrompt="getAgentPrompt"
+              @close="hideDialog"
+            />
           </div>
         </div>
       </div>
@@ -157,9 +160,8 @@ function getAgentPrompt() {
   const virtualDir = props.log ? 'logs' : 'crash-reports'
 
   const currentFilePath = toVirtualInstancePath(`${path.value}/${currentPath}`, path.value)
-  const virtualPath = currentFilePath === currentPath
-    ? `${virtualDir}/${currentPath}`
-    : currentFilePath
+  const virtualPath =
+    currentFilePath === currentPath ? `${virtualDir}/${currentPath}` : currentFilePath
 
   return getCrashAgentPrompt(content.value, '', virtualPath, undefined, launchId.value || undefined)
 }
@@ -175,15 +177,18 @@ watch(
 </script>
 
 <style scoped>
-.log-viewer__header {
-  background: rgba(var(--v-theme-on-surface), 0.04);
+.log-dialog-tab {
+  height: min(800px, calc(100vh - 180px));
+}
+.log-dialog-list {
+  background: transparent;
+}
+.log-dialog-tab :deep(.visible-scroll)::-webkit-scrollbar-track {
+  margin-top: 12px;
+  margin-bottom: var(--surface-dialog-radius, 12px);
 }
 .log-pre {
-  background: rgba(var(--v-theme-on-surface), 0.05);
   white-space: pre-wrap;
   word-break: break-word;
-}
-.log-pre:hover {
-  background: rgba(var(--v-theme-on-surface), 0.08);
 }
 </style>

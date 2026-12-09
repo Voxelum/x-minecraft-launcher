@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { join } from 'path'
+import { ensureSandboxBinaryInDist } from './build/sandbox'
 
 if (!existsSync(join(__dirname, 'dist'))) {
   mkdirSync(join(__dirname, 'dist'))
@@ -28,3 +29,14 @@ if (process.platform === 'linux' || process.platform === 'openbsd' || process.pl
     .replace('installPrefix}/${appInfo.sanitizedProductName}', 'installPrefix}/xmcl'), 'utf-8')
   console.log('Patched linux build target')
 }
+
+ensureSandboxBinaryInDist(process.platform, process.arch, join(__dirname, 'dist'), 15_000).then(
+  (dest) => {
+    if (dest) {
+      console.log(`Prepared sandbox native addon at ${dest}`)
+    }
+  },
+  (err) => {
+    console.warn(`Failed to download sandbox.node during postinstall (will retry during dev/build): ${err instanceof Error ? err.message : String(err)}`)
+  },
+)

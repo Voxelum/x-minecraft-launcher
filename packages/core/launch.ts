@@ -205,7 +205,7 @@ export interface LaunchOption {
    *
    * By default, it will be the spawn function from "child_process" module. You can use this option to change the 3rd party spawn like [cross-spawn](https://www.npmjs.com/package/cross-spawn)
    */
-  spawn?: (command: string, args?: ReadonlyArray<string>, options?: SpawnOptions) => ChildProcess
+  spawn?: (command: string, args?: ReadonlyArray<string>, options?: SpawnOptions) => ChildProcess | Promise<ChildProcess>
 }
 
 /**
@@ -517,7 +517,7 @@ export interface BaseServerOptions {
   /**
    * The spawn process function. Used for spawn the java process at the end. By default, it will be the spawn function from "child_process" module. You can use this option to change the 3rd party spawn like [cross-spawn](https://www.npmjs.com/package/cross-spawn)
    */
-  spawn?: (command: string, args?: ReadonlyArray<string>, options?: SpawnOptions) => ChildProcess
+  spawn?: (command: string, args?: ReadonlyArray<string>, options?: SpawnOptions) => ChildProcess | Promise<ChildProcess>
 }
 
 /**
@@ -539,7 +539,7 @@ export interface ServerOptions extends BaseServerOptions {
 export async function launchServer(options: ServerOptions) {
   const args = generateArgumentsServer(options)
   const spawnOption = { env: process.env, ...options.extraExecOption }
-  return (options.spawn ?? spawn)(args[0], args.slice(1), spawnOption)
+  return await (options.spawn ?? spawn)(args[0], args.slice(1), spawnOption)
 }
 
 /**
@@ -695,7 +695,7 @@ export async function launch(options: LaunchOption): Promise<ChildProcess> {
     await mkdir(gamePath)
   }
 
-  return (options.spawn ?? spawn)(args[0], args.slice(1), spawnOption)
+  return await (options.spawn ?? spawn)(args[0], args.slice(1), spawnOption)
 }
 
 function unshiftPrependCommand(cmd: string[], prependCommand?: string[] | string) {

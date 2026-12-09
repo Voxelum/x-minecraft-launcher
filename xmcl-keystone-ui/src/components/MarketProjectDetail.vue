@@ -3,9 +3,17 @@
     <v-alert v-if="detail.archived" type="error" variant="tonal" class="rounded-0">
       {{ t('modInstall.archived', { name: detail.title }) }}
     </v-alert>
-    <div class="header-container flex flex-grow gap-4 p-5 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-md m-4 mb-2 shadow-sm">
+    <div
+      class="header-container flex flex-grow gap-4 p-5 rounded-2xl border border-[var(--color-border)] bg-white/[0.02] backdrop-blur-md m-4 mb-2 shadow-sm"
+    >
       <div class="self-center">
-        <v-skeleton-loader v-if="loading" width="128" height="128" type="card" />
+        <v-skeleton-loader
+          v-if="loading"
+          width="128"
+          height="128"
+          type="card"
+          class="!bg-transparent"
+        />
         <img
           v-else
           v-fallback-img="BuiltinImages.unknownServer"
@@ -16,7 +24,7 @@
         />
       </div>
       <div class="flex flex-col flex-grow">
-        <v-skeleton-loader v-if="loading" type="heading" class="mb-2" />
+        <v-skeleton-loader v-if="loading" type="heading" class="!bg-transparent mb-2" />
         <span
           v-else
           v-roving-tabindex
@@ -65,7 +73,13 @@
                 </v-icon>
               </v-btn>
             </template>
-            <v-card min-width="360" width="420" max-width="90vw" class="overflow-y-auto" style="max-height: 60vh">
+            <v-card
+              min-width="360"
+              width="420"
+              max-width="90vw"
+              class="overflow-y-auto"
+              style="max-height: 60vh"
+            >
               <AppLocalCollectionList
                 mode="add"
                 :provider="collectionProvider"
@@ -111,13 +125,13 @@
         </span>
         <div class="ml-1 flex flex-grow-0 items-center gap-2 pt-1">
           <template v-if="loading">
-            <v-skeleton-loader width="100" type="text" />
-            <v-skeleton-loader width="100" type="text" />
-            <v-skeleton-loader width="100" type="text" />
+            <v-skeleton-loader width="100" type="text" class="!bg-transparent" />
+            <v-skeleton-loader width="100" type="text" class="!bg-transparent" />
+            <v-skeleton-loader width="100" type="text" class="!bg-transparent" />
           </template>
           <template v-else>
-            <template v-for="(h, i) of detailsHeaders" :key="h.id">
-              <div class="flex flex-grow-0">
+            <template v-for="h of detailsHeaders" :key="h.id">
+              <div class="flex flex-grow-0 market-detail-stat rounded-lg px-2 py-0.5">
                 <v-icon v-if="h.icon" :color="h.color" class="material-icons-outlined pb-0.5" start>
                   {{ h.icon }}
                 </v-icon>
@@ -128,12 +142,11 @@
                   {{ h.text }}
                 </template>
               </div>
-              <v-divider v-if="i < detailsHeaders.length - 1" class="ml-1" vertical />
             </template>
           </template>
         </div>
         <div class="my-1 ml-1">
-          <v-skeleton-loader v-if="loading" type="text, text" />
+          <v-skeleton-loader v-if="loading" type="text, text" class="!bg-transparent" />
           <template v-else-if="descriptionToDisplay.includes('§')">
             <TextComponent :source="descriptionToDisplay" />
           </template>
@@ -169,8 +182,15 @@
               size="small"
               color="primary"
             >
-              <v-icon v-if="!isGamepadActive" class="material-icons-outlined" start> file_download </v-icon>
-              <span v-else class="gp-btn__key gp-btn__key--primary mr-1" style="transform: scale(0.85); vertical-align: middle;">{{ buttonX }}</span>
+              <v-icon v-if="!isGamepadActive" class="material-icons-outlined" start>
+                file_download
+              </v-icon>
+              <span
+                v-else
+                class="gp-btn__key gp-btn__key--primary mr-1"
+                style="transform: scale(0.85); vertical-align: middle"
+                >{{ buttonX }}</span
+              >
               {{ !hasInstalledVersion ? t('shared.install') : t('modInstall.switch') }}
             </v-btn>
             <div
@@ -222,7 +242,7 @@
                     v-if="loadingVersions"
                     width="100"
                     type="text"
-                    class="self-center"
+                    class="!bg-transparent self-center"
                   />
                   <v-btn v-else hide-details size="small" variant="text" border v-bind="props">
                     <span
@@ -234,30 +254,32 @@
                   </v-btn>
                 </div>
               </template>
-              <v-list class="max-h-[400px] w-[28rem] overflow-auto">
-                <v-list-item
-                  v-for="(item, index) in versions"
-                  :key="item.id + index"
-                  :class="{ 'v-list-item--active': item.id === selectedVersion?.id }"
-                  :value="item.installed"
-                  :title="item.name"
-                  :subtitle="item.version"
-                  @click="selectedVersion = item"
-                >
-                  <template #append>
-                    <v-chip
-                      v-if="item.installed"
-                      size="x-small"
-                      label
-                      color="primary"
-                      variant="tonal"
-                    >
-                      <v-icon start size="x-small">check</v-icon>
-                      {{ t('shared.installed') }}
-                    </v-chip>
-                  </template>
-                </v-list-item>
-              </v-list>
+              <v-sheet class="flex flex-col w-[28rem]">
+                <v-list class="menu-scrollbar min-h-0 max-h-[400px] overflow-auto">
+                  <v-list-item
+                    v-for="(item, index) in versions"
+                    :key="item.id + index"
+                    :class="{ 'v-list-item--active': item.id === selectedVersion?.id }"
+                    :value="item.installed"
+                    :title="item.name"
+                    :subtitle="item.version"
+                    @click="selectedVersion = item"
+                  >
+                    <template #append>
+                      <v-chip
+                        v-if="item.installed"
+                        size="x-small"
+                        label
+                        color="primary"
+                        variant="tonal"
+                      >
+                        <v-icon start size="x-small">check</v-icon>
+                        {{ t('shared.installed') }}
+                      </v-chip>
+                    </template>
+                  </v-list-item>
+                </v-list>
+              </v-sheet>
             </v-menu>
           </div>
         </div>
@@ -266,12 +288,7 @@
 
     <div v-roving-tabindex role="tablist" class="px-4 py-2">
       <slot name="tabs">
-        <v-tabs
-          v-model="tab"
-          density="comfortable"
-          hide-slider
-          class="detail-tabs"
-        >
+        <v-tabs v-model="tab" density="comfortable" hide-slider class="detail-tabs">
           <v-tab :value="0" class="detail-tab">
             <v-icon start size="16">description</v-icon>
             {{ t('modrinth.description') }}
@@ -280,7 +297,11 @@
             <v-icon start size="16">photo_library</v-icon>
             {{ t('modrinth.gallery') }}
           </v-tab>
-          <v-tab v-if="(versions.length > 0 || tab === 2) && !noVersion" :value="2" class="detail-tab">
+          <v-tab
+            v-if="(versions.length > 0 || tab === 2) && !noVersion"
+            :value="2"
+            class="detail-tab"
+          >
             <v-icon start size="16">history</v-icon>
             {{ t('modrinth.versions') }}
           </v-tab>
@@ -311,7 +332,9 @@
             class="mb-3 modern-expansion-panel"
             variant="inset"
           >
-            <v-expansion-panel class="rounded-xl! border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden">
+            <v-expansion-panel
+              class="rounded-xl! border border-[var(--color-border)] bg-white/5 backdrop-blur-md overflow-hidden"
+            >
               <v-expansion-panel-title class="py-2.5 px-4 font-semibold text-sm">
                 <span class="flex items-center gap-2">
                   <v-icon size="18" color="primary">hub</v-icon>
@@ -323,14 +346,17 @@
               </v-expansion-panel-title>
               <v-expansion-panel-text class="pt-1 pb-2">
                 <template v-if="loadingDependencies">
-                  <v-skeleton-loader type="list-item-two-line, list-item-two-line" />
+                  <v-skeleton-loader
+                    type="list-item-two-line, list-item-two-line"
+                    class="!bg-transparent"
+                  />
                 </template>
                 <template v-else>
                   <div class="flex flex-col gap-1.5">
                     <div
                       v-for="dep of dependencies"
                       :key="dep.id + dep.parent"
-                      class="flex items-center justify-between p-2.5 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.07] transition-all cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                      class="flex items-center justify-between p-2.5 rounded-lg border border-[var(--color-border)] market-neutral-surface market-neutral-surface--hover transition-all cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                       role="link"
                       tabindex="0"
                       @keydown.enter.self.prevent="emit('open-dependency', dep)"
@@ -338,14 +364,19 @@
                       @click="emit('open-dependency', dep)"
                     >
                       <div class="flex items-center gap-3 min-w-0 flex-1">
-                        <v-avatar size="36" rounded="lg" class="border border-white/10 shrink-0">
+                        <v-avatar size="36" rounded="lg" class="border border-[var(--color-border)] shrink-0">
                           <v-img :src="dep.icon" />
                         </v-avatar>
                         <div class="min-w-0 flex-1">
-                          <div class="font-medium text-sm truncate group-hover:text-primary transition-colors">
+                          <div
+                            class="font-medium text-sm truncate group-hover:text-primary transition-colors"
+                          >
                             {{ dep.title }}
                           </div>
-                          <div class="text-xs text-medium-emphasis truncate mt-0.5" v-if="dep.description">
+                          <div
+                            class="text-xs text-medium-emphasis truncate mt-0.5"
+                            v-if="dep.description"
+                          >
                             {{ dep.description }}
                           </div>
                           <div class="flex gap-2 items-center mt-1 text-[11px]">
@@ -355,16 +386,29 @@
                             <v-chip
                               size="x-small"
                               variant="tonal"
-                              :color="dep.type === 'incompatible' ? 'error' : dep.type === 'required' ? 'success' : undefined"
+                              :color="
+                                dep.type === 'incompatible'
+                                  ? 'error'
+                                  : dep.type === 'required'
+                                    ? 'success'
+                                    : undefined
+                              "
                             >
                               {{ tDepType(dep.type) }}
                             </v-chip>
-                            <span v-if="dep.installedVersion" class="text-secondary flex items-center gap-0.5">
+                            <span
+                              v-if="dep.installedVersion"
+                              class="text-secondary flex items-center gap-0.5"
+                            >
                               <v-icon size="12" color="success">check</v-icon>
                               {{ t('shared.installed') }}
                             </span>
                             <span v-if="dep.installedDifferentVersion" class="text-secondary">
-                              {{ t('modInstall.dependencyHint', { version: dep.installedDifferentVersion }) }}
+                              {{
+                                t('modInstall.dependencyHint', {
+                                  version: dep.installedDifferentVersion,
+                                })
+                              }}
                             </span>
                           </div>
                         </div>
@@ -403,7 +447,9 @@
             class="mb-3 modern-expansion-panel"
             variant="inset"
           >
-            <v-expansion-panel class="rounded-xl! border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden">
+            <v-expansion-panel
+              class="rounded-xl! border border-[var(--color-border)] bg-white/5 backdrop-blur-md overflow-hidden"
+            >
               <v-expansion-panel-title class="py-2.5 px-4 font-semibold text-sm">
                 <span class="flex items-center gap-2">
                   <v-icon size="18" color="primary">alt_route</v-icon>
@@ -418,7 +464,7 @@
                   <div
                     v-for="dependent of dependents"
                     :key="dependent.id"
-                    class="flex items-center justify-between p-2.5 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.07] transition-all cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                    class="flex items-center justify-between p-2.5 rounded-lg border border-[var(--color-border)] market-neutral-surface market-neutral-surface--hover transition-all cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                     role="link"
                     tabindex="0"
                     @keydown.enter.self.prevent="emit('open-dependent', dependent)"
@@ -426,14 +472,19 @@
                     @click="emit('open-dependent', dependent)"
                   >
                     <div class="flex items-center gap-3 min-w-0 flex-1">
-                      <v-avatar size="36" rounded="lg" class="border border-white/10 shrink-0">
+                      <v-avatar size="36" rounded="lg" class="border border-[var(--color-border)] shrink-0">
                         <v-img :src="dependent.icon" />
                       </v-avatar>
                       <div class="min-w-0 flex-1">
-                        <div class="font-medium text-sm truncate group-hover:text-primary transition-colors">
+                        <div
+                          class="font-medium text-sm truncate group-hover:text-primary transition-colors"
+                        >
                           {{ dependent.title }}
                         </div>
-                        <div class="text-xs text-medium-emphasis truncate mt-0.5" v-if="dependent.description">
+                        <div
+                          class="text-xs text-medium-emphasis truncate mt-0.5"
+                          v-if="dependent.description"
+                        >
                           {{ dependent.description }}
                         </div>
                       </div>
@@ -455,6 +506,7 @@
           <v-card-text v-if="loading" class="overflow-auto">
             <v-skeleton-loader
               type="heading, list-item, paragraph, card, sentences, image, paragraph, paragraph"
+              class="!bg-transparent"
             />
           </v-card-text>
           <slot v-if="$slots.content" name="content" />
@@ -516,7 +568,11 @@
           </div>
         </v-tabs-window-item>
         <v-tabs-window-item :value="2" class="h-full p-l-[2px]">
-          <v-skeleton-loader v-if="loadingVersions" type="table-thead, table-tbody" />
+          <v-skeleton-loader
+            v-if="loadingVersions"
+            type="table-thead, table-tbody"
+            class="!bg-transparent"
+          />
           <div
             v-else-if="versions.length > 0"
             v-roving-tabindex
@@ -553,12 +609,12 @@
       </v-tabs-window>
       <aside class="side-content">
         <template v-if="curseforge || modrinth">
-          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3 mb-3">
+          <div class="rounded-xl border border-[var(--color-border)] market-neutral-surface p-3 mb-3">
             <div class="text-xs font-semibold text-medium-emphasis mb-2">
               {{ t('modInstall.source') }}
             </div>
             <template v-if="loading">
-              <v-skeleton-loader type="avatar" />
+              <v-skeleton-loader type="avatar" class="!bg-transparent" />
             </template>
             <div v-else class="flex flex-wrap gap-2" v-roving-tabindex role="toolbar">
               <v-btn
@@ -584,7 +640,7 @@
         </template>
 
         <template v-if="validModLoaders.length > 0">
-          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3 mb-3">
+          <div class="rounded-xl border border-[var(--color-border)] market-neutral-surface p-3 mb-3">
             <div class="text-xs font-semibold text-medium-emphasis mb-2">
               {{ t('modrinth.modLoaders.name') }}
             </div>
@@ -602,15 +658,18 @@
           </div>
         </template>
 
-        <div v-if="detail.categories.length > 0" class="rounded-xl border border-white/5 bg-white/[0.02] p-3 mb-3">
+        <div
+          v-if="detail.categories.length > 0"
+          class="rounded-xl border border-[var(--color-border)] market-neutral-surface p-3 mb-3"
+        >
           <div class="text-xs font-semibold text-medium-emphasis mb-2">
             {{ t('modrinth.categories.categories') }}
           </div>
           <div class="flex flex-wrap gap-1.5" v-roving-tabindex role="toolbar">
             <template v-if="loading">
-              <v-skeleton-loader type="chip" />
-              <v-skeleton-loader type="chip" />
-              <v-skeleton-loader type="chip" />
+              <v-skeleton-loader type="chip" class="!bg-transparent" />
+              <v-skeleton-loader type="chip" class="!bg-transparent" />
+              <v-skeleton-loader type="chip" class="!bg-transparent" />
             </template>
             <template v-else>
               <v-chip
@@ -623,7 +682,7 @@
                 @click="emit('select:category', item.id)"
               >
                 <template #prepend>
-                  <v-avatar v-if="item.iconHTML" start v-html="item.iconHTML" />
+                  <span v-if="item.iconHTML" class="market-category-icon" v-html="item.iconHTML" />
                   <v-icon v-else-if="item.icon" start size="14">{{ item.icon }}</v-icon>
                   <v-avatar v-else-if="item.iconUrl" start size="16">
                     <v-img :src="item.iconUrl" />
@@ -635,13 +694,16 @@
           </div>
         </div>
 
-        <div v-if="detail.externals.length > 0 || loading" class="rounded-xl border border-white/5 bg-white/[0.02] p-3 mb-3">
+        <div
+          v-if="detail.externals.length > 0 || loading"
+          class="rounded-xl border border-[var(--color-border)] market-neutral-surface p-3 mb-3"
+        >
           <div class="text-xs font-semibold text-medium-emphasis mb-2">
             {{ t('modrinth.externalResources') }}
           </div>
           <div class="flex flex-col gap-1" v-roving-tabindex role="toolbar">
             <template v-if="loading">
-              <v-skeleton-loader type="list-item, list-item, list-item" />
+              <v-skeleton-loader type="list-item, list-item, list-item" class="!bg-transparent" />
             </template>
             <template v-else>
               <a
@@ -662,15 +724,18 @@
           </div>
         </div>
 
-        <div v-if="detail.info.length > 0" class="rounded-xl border border-white/5 bg-white/[0.02] p-3 mb-3">
+        <div
+          v-if="detail.info.length > 0"
+          class="rounded-xl border border-[var(--color-border)] market-neutral-surface p-3 mb-3"
+        >
           <div class="text-xs font-semibold text-medium-emphasis mb-2">
             {{ t('modrinth.technicalInformation') }}
           </div>
           <div class="flex flex-col gap-2" v-roving-tabindex role="toolbar">
             <template v-if="loading">
-              <v-skeleton-loader type="list-item-two-line" />
-              <v-skeleton-loader type="list-item-two-line" />
-              <v-skeleton-loader type="list-item-two-line" />
+              <v-skeleton-loader type="list-item-two-line" class="!bg-transparent" />
+              <v-skeleton-loader type="list-item-two-line" class="!bg-transparent" />
+              <v-skeleton-loader type="list-item-two-line" class="!bg-transparent" />
             </template>
             <template v-else>
               <div v-for="item of detail.info" :key="item.name" class="info-row">
@@ -706,10 +771,11 @@
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 import Hint from '@/components/Hint.vue'
 import { injection } from '@/util/inject'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedCount } from '@/util/size'
 import ModDetailVersion, { ProjectVersion } from './MarketProjectDetailVersion.vue'
 import AppCopyChip from './AppCopyChip.vue'
 import { kImageDialog } from '@/composables/imageDialog'
@@ -723,7 +789,10 @@ import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { vFallbackImg } from '@/directives/fallbackImage'
 import { BuiltinImages } from '@/constant'
 import { kLocalizedContent, useLocalizedContentControl } from '@/composables/localizedContent'
-import { getMarketRoutePathFromCurseforgeUrl, getMarketRoutePathFromModrinthUrl } from '@/util/marketRoute'
+import {
+  getMarketRoutePathFromCurseforgeUrl,
+  getMarketRoutePathFromModrinthUrl,
+} from '@/util/marketRoute'
 import { CollectionContentType, CollectionProvider } from '@xmcl/runtime-api'
 import AppCollectionList from './AppCollectionList.vue'
 import AppLocalCollectionList from './AppLocalCollectionList.vue'
@@ -863,7 +932,10 @@ export interface ProjectDetail {
   localizedDescription?: string
   author: string
   downloadCount: number
-  follows: number
+  /** curseforge favorite count */
+  favorites?: number
+  /** modrinth follower count */
+  followers?: number
   url: string
   categories: CategoryItem[]
   modLoaders: string[]
@@ -875,9 +947,12 @@ export interface ProjectDetail {
   archived?: boolean
 }
 const tab = ref(props.versionsRequest ? 2 : 0)
-watch(() => props.versionsRequest, (request) => {
-  if (request) tab.value = 2
-})
+watch(
+  () => props.versionsRequest,
+  (request) => {
+    if (request) tab.value = 2
+  },
+)
 
 const _enabled = computed({
   get() {
@@ -923,15 +998,25 @@ const detailsHeaders = computed(() => {
     result.push({
       id: `${props.detail.id}-download`,
       icon: 'file_download',
-      text: getExpectedSize(props.detail.downloadCount, ''),
+      text: getExpectedCount(props.detail.downloadCount),
     })
   }
-  if (props.detail.follows) {
+
+  if (props.detail.favorites) {
     result.push({
-      id: `${props.detail.id}-follow`,
+      id: `${props.detail.id}-favorite`,
       icon: 'star_rate',
       color: 'orange',
-      text: props.detail.follows.toString(),
+      text: props.detail.favorites.toString(),
+    })
+  }
+
+  if (props.detail.followers) {
+    result.push({
+      id: `${props.detail.id}-follow`,
+      icon: 'favorite',
+      color: 'red',
+      text: props.detail.followers.toString(),
     })
   }
 
@@ -981,11 +1066,16 @@ watch(
 const { t } = useI18n()
 
 // The currently shown provider's project, used by the add-to-collection menu.
-const collectionProvider = computed<CollectionProvider>(() => props.currentTarget === 'curseforge' ? 'curseforge' : 'modrinth')
+const collectionProvider = computed<CollectionProvider>(() =>
+  props.currentTarget === 'curseforge' ? 'curseforge' : 'modrinth',
+)
 const collectionProjectId = computed<string | undefined>(() =>
   collectionProvider.value === 'curseforge'
-    ? (props.curseforge !== undefined ? String(props.curseforge) : undefined)
-    : props.modrinth)
+    ? props.curseforge !== undefined
+      ? String(props.curseforge)
+      : undefined
+    : props.modrinth,
+)
 
 watch(
   () => props.detail,
@@ -1035,7 +1125,12 @@ const onInstall = () => {
 useGamepadAction('X', {
   label: () => t('shared.install'),
   handler: onInstall,
-  disabled: () => props.selectedInstalled || !selectedVersion.value || props.loadingVersions || props.updating || !!props.disableInstall,
+  disabled: () =>
+    props.selectedInstalled ||
+    !selectedVersion.value ||
+    props.loadingVersions ||
+    props.updating ||
+    !!props.disableInstall,
 })
 
 const onInstallDependency = (dep: ProjectDependency) => {
@@ -1140,6 +1235,7 @@ function onDescriptionLinkClicked(e: MouseEvent, href: string) {
   font-size: 12px;
 }
 </style>
+
 <style scoped>
 .main-content {
   grid-column: span 4 / span 4;
@@ -1202,6 +1298,28 @@ function onDescriptionLinkClicked(e: MouseEvent, href: string) {
   transition:
     opacity 0.15s ease,
     transform 0.15s ease;
+}
+
+.market-neutral-surface {
+  background-color: rgba(var(--v-theme-on-surface), 0.03);
+}
+.market-neutral-surface--hover:hover {
+  background-color: rgba(var(--v-theme-on-surface), 0.07);
+}
+.market-category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+.market-category-icon :deep(svg) {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.market-detail-stat {
+  background-color: rgba(0, 0, 0, 0.2);
 }
 
 /* Technical info rows */
@@ -1348,9 +1466,11 @@ function onDescriptionLinkClicked(e: MouseEvent, href: string) {
   opacity: 0.6;
 }
 
+/*
 span {
-  /* @apply dark:text-gray-400 text-gray-600; */
+  @apply dark:text-gray-400 text-gray-600;
 }
+*/
 
 .contained {
   container-type: inline-size;
@@ -1362,7 +1482,7 @@ span {
   border-radius: 12px;
   padding: 3px;
   width: fit-content;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 .detail-tabs :deep(.v-btn__overlay),
 .detail-tabs :deep(.v-btn__underlay),

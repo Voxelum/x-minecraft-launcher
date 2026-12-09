@@ -12,6 +12,7 @@ quit: Kilépés
 relaunch: Újraindítás
 showDiagnosis: Diagnózis megjelenítése
 showLauncher: Launcher megjelenítése
+enterBigPicture: Big Picture mód
 showLogsFolder: Napló mappa megjelenítése
 task:
   continue: Megjelenítés launcherben

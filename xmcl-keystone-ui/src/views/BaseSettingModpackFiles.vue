@@ -166,7 +166,7 @@
         />
       </div>
     </template>
-    <div ref="scrollElement" class="visible-scroll modpack-files">
+    <div ref="scrollElement" class="!bg-transparent visible-scroll modpack-files">
       <InstanceManifestFileTree
         v-model="activeSelection"
         :loading="refreshing || serverRefreshing"
@@ -241,11 +241,11 @@
     v-model="skippedDialogShown"
     max-width="640"
     scrollable
-    transition="fade-transition"
+    transition="dialog-transition"
   >
     <div
-      class="select-none flex max-h-[85vh] flex-col overflow-hidden rounded-xl"
-      style="background-color: rgba(var(--v-theme-surface), 1)"
+      class="surface-dialog-shell flex max-h-[85vh] flex-col overflow-hidden"
+      style="color: rgb(var(--v-theme-on-surface))"
     >
       <!-- Header -->
       <div class="flex items-center px-6 pt-6 pb-3">
@@ -257,10 +257,10 @@
             <v-icon size="22" color="warning">warning</v-icon>
           </div>
           <div class="min-w-0">
-            <div class="text-base font-bold tracking-tight text-white/90">
+            <div class="text-base font-bold tracking-tight text-[rgba(var(--v-theme-on-surface),0.9)]">
               {{ t('modpack.skippedFilesDialogTitle') }}
             </div>
-            <div class="text-xs text-white/60">
+            <div class="text-xs text-medium-emphasis">
               {{ t('modpack.skippedFilesDialogDescription', { count: skippedFilesList.length }) }}
             </div>
           </div>
@@ -276,7 +276,7 @@
       <v-divider />
 
       <!-- Notice Banner -->
-      <div class="mx-6 mt-4 p-3 rounded-lg flex items-start gap-3 text-xs bg-amber-500/10 text-amber-300">
+      <div class="mx-6 mt-4 p-3 rounded-lg flex items-start gap-3 text-xs bg-amber-500/10">
         <v-icon size="18" color="warning" class="mt-0.5 flex-shrink-0">info</v-icon>
         <div class="leading-relaxed">
           {{ t('modpack.skippedFilesNotice') }}
@@ -288,7 +288,7 @@
         <div
           v-for="file of skippedFilesList"
           :key="file.path"
-          class="flex items-center justify-between gap-3 rounded-lg px-4 py-3 border border-white/5"
+          class="flex items-center justify-between gap-3 rounded-lg px-4 py-3 border border-[var(--color-border)]"
           style="background-color: rgba(var(--v-theme-on-surface), 0.04)"
         >
           <div class="flex items-center gap-3 min-w-0 flex-grow">
@@ -299,10 +299,10 @@
               <v-icon size="18" color="warning">block</v-icon>
             </div>
             <div class="flex flex-col min-w-0">
-              <span class="truncate text-sm font-semibold text-white/90">
+              <span class="truncate text-sm font-semibold text-[rgba(var(--v-theme-on-surface),0.9)]">
                 {{ file.path.split('/').pop() }}
               </span>
-              <span class="truncate text-xs text-white/50 font-mono">
+              <span class="truncate text-xs text-medium-emphasis font-mono">
                 {{ file.path }}
               </span>
             </div>
@@ -347,7 +347,6 @@
 
 <script lang="ts" setup>
 import InstanceManifestFileTree from '@/components/InstanceManifestFileTree.vue'
-import BaseSettingModrinthProjectCard from '@/components/BaseSettingModrinthProjectCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingCard from '@/components/SettingCard.vue'
 import { useRefreshable, useService } from '@/composables'
@@ -768,13 +767,7 @@ function openPublishDialog(project: Project) {
   }
 }
 
-const disabledBuild = computed(
-  () =>
-    !modpackMetadata.emitCurseforge &&
-    !modpackMetadata.emitModrinth &&
-    !modpackMetadata.emitPackwiz,
-)
-const { refresh: confirm, refreshing: exporting } = useRefreshable(async () => {
+const { refresh: confirm } = useRefreshable(async () => {
   try {
     const path = instance.value.path
     const result = await exportModpack({
@@ -837,7 +830,7 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped="true">
+<style scoped>
 .flex {
   padding: 6px 8px !important;
 }

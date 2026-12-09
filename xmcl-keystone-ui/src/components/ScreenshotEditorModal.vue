@@ -2,13 +2,14 @@
   <v-dialog
     :model-value="modelValue"
     fullscreen
-    transition="dialog-bottom-transition"
+    transition="dialog-transition"
     class="screenshot-editor-dialog select-none"
     @update:model-value="$emit('update:modelValue', $event)"
+    :content-props="{ style: { '--surface-dialog-radius': '0px' } }"
   >
-    <div class="flex flex-col h-full w-full bg-[#1e1e1e] text-white overflow-hidden">
+    <div class="screenshot-editor-surface surface-dialog-shell flex flex-col h-full w-full overflow-hidden">
       <!-- Top Header / Main Toolbar -->
-      <div class="flex items-center justify-between px-4 py-2 bg-[#252526] border-b border-white/10 z-20 shrink-0 gap-2">
+      <div class="screenshot-editor-bar flex items-center justify-between px-4 py-2 border-b border-white/10 z-20 shrink-0 gap-2">
         <!-- Left: Title & File info -->
         <div class="flex items-center gap-3 min-w-[180px]">
           <v-icon color="primary">brush</v-icon>
@@ -19,7 +20,7 @@
         </div>
 
         <!-- Center: Tools -->
-        <div class="flex items-center gap-1 bg-[#1a1a1a] p-1 rounded-lg border border-white/5 overflow-x-auto">
+        <div class="screenshot-editor-inset flex items-center gap-1 p-1 rounded-lg border border-white/5 overflow-x-auto">
           <!-- Move & Transform (Ctrl+T or V) -->
           <v-btn
             icon
@@ -260,7 +261,7 @@
       <!-- Secondary Toolbar (Settings for active tool) -->
       <div
         v-if="currentTool !== 'pan' && currentTool !== 'crop'"
-        class="flex flex-wrap items-center justify-between px-6 py-2 bg-[#2a2a2b] border-b border-white/5 text-xs z-10 shrink-0 gap-4"
+        class="screenshot-editor-bar flex flex-wrap items-center justify-between px-6 py-2 border-b border-white/5 text-xs z-10 shrink-0 gap-4"
       >
         <!-- Transform Mode Toolbar -->
         <div v-if="isTransforming" class="flex items-center gap-4 flex-wrap">
@@ -396,7 +397,7 @@
                     v-for="f in systemFonts"
                     :key="f"
                     :value="f"
-                    class="bg-[#252526] text-white"
+                    class="screenshot-editor-option"
                     :style="{ fontFamily: f }"
                   >
                     {{ f }}
@@ -583,7 +584,7 @@
         <!-- Main Canvas Workspace Viewport -->
         <div
           ref="viewportRef"
-          class="relative flex-1 overflow-hidden flex items-center justify-center bg-[#141414]"
+          class="screenshot-editor-canvas relative flex-1 overflow-hidden flex items-center justify-center"
           :style="{
             backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)',
             backgroundSize: '24px 24px',
@@ -749,10 +750,10 @@
         <!-- Right: Layers Panel (Photoshop style) -->
         <div
           v-if="showLayersPanel"
-          class="w-72 bg-[#202021] border-l border-white/10 flex flex-col z-20 shrink-0 select-none shadow-2xl"
+          class="screenshot-editor-bar w-72 border-l border-white/10 flex flex-col z-20 shrink-0 select-none shadow-2xl"
         >
           <!-- Header -->
-          <div class="flex items-center justify-between px-3 py-2 bg-[#282829] border-b border-white/10 text-xs font-semibold">
+          <div class="screenshot-editor-bar flex items-center justify-between px-3 py-2 border-b border-white/10 text-xs font-semibold">
             <div class="flex items-center gap-1.5">
               <v-icon size="16" color="primary">layers</v-icon>
               <span>{{ t('screenshots.layers') }} ({{ layers.length }})</span>
@@ -799,7 +800,7 @@
           </div>
 
           <!-- Active Layer Properties (Opacity & Transform shortcut) -->
-          <div v-if="activeLayer" class="p-3 bg-[#1e1e1e] border-b border-white/10 text-xs flex flex-col gap-2">
+          <div v-if="activeLayer" class="screenshot-editor-inset p-3 border-b border-white/10 text-xs flex flex-col gap-2">
             <div class="flex items-center justify-between">
               <span class="text-white/60 font-semibold">{{ t('screenshots.layerOpacity') }}:</span>
               <div class="flex items-center gap-2">
@@ -3190,6 +3191,27 @@ function close() {
 .screenshot-editor-dialog {
   backdrop-filter: blur(8px);
 }
+
+.screenshot-editor-surface {
+  color: rgb(var(--v-theme-on-surface));
+}
+.screenshot-editor-bar,
+.screenshot-editor-inset {
+  background-color: rgba(var(--v-theme-on-surface), 0.04);
+}
+.screenshot-editor-canvas {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+.screenshot-editor-option {
+  background-color: rgb(var(--v-theme-surface));
+  color: rgb(var(--v-theme-on-surface));
+}
+.screenshot-editor-surface [class~="text-white"] { color: rgb(var(--v-theme-on-surface)); }
+.screenshot-editor-surface [class~="text-white/80"] { color: rgba(var(--v-theme-on-surface), 0.8); }
+.screenshot-editor-surface [class~="text-white/70"] { color: rgba(var(--v-theme-on-surface), 0.7); }
+.screenshot-editor-surface [class~="text-white/60"] { color: rgba(var(--v-theme-on-surface), 0.6); }
+.screenshot-editor-surface [class~="text-white/50"] { color: rgba(var(--v-theme-on-surface), 0.5); }
+.screenshot-editor-surface [class~="text-white/40"] { color: rgba(var(--v-theme-on-surface), 0.4); }
 
 button {
   border: none;

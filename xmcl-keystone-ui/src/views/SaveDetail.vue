@@ -42,7 +42,7 @@ const model = computed(() => {
     description: v.description,
     author: v.author,
     downloadCount: 0,
-    follows: 0,
+    followers: 0,
     url: '',
     categories: [],
     modLoaders: [],

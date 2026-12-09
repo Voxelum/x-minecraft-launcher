@@ -248,6 +248,7 @@ create: Créer
 curseforge:
   category: Catégorie
   createdDate: Date de création
+  favorites: Favoris
   lastUpdate: Date de la dernière mise à jour
   releasedDate: Date de parution
 curseforgeCategory:
@@ -303,17 +304,15 @@ curseforgeCategory:
   Twitch Integration: Intégration Twitch
   Utility & QoL: Utilitaires et confort
 dataMigration:
-  apply: Appliquer le paramètre
+  apply: Démarrer la migration
   placeholder: Veuillez cliquer ici pour sélectionner le répertoire
-  setRootCause: Vous perdrez vos données (cartes, packs de ressources, mods) si vous fermez le launcher maintenant !
-  setRootDescription: Cela changera le dossier de données racine de ce launcher et de Minecraft.
-  setRootTitle: Définir sur un nouvel emplacement de stockage
+  setRootCause: Vous perdrez vos données (cartes, packs de ressources, mods) si vous fermez le launcher pendant la migration !
+  setRootDescription: Cela modifiera l’emplacement de stockage du launcher.
+  setRootTitle: Modifier l’emplacement de stockage
   unknownError: |-
     Erreur inconnue!
     Veuillez réessayer ou contacter un développeur !
-  waitReload: |-
-    Migration des données.
-    Veuillez ne pas fermer le launcher ou vous perdrez vos données.
+  waitReload: Migration des données en cours... Ne fermez pas le launcher, sinon vous perdrez vos données.
 delete:
   name: Supprimer {name}
   'no': Non
@@ -478,12 +477,12 @@ commandPalette:
   empty: Tapez pour rechercher.
   noResults: Aucun résultat.
   searching: Recherche…
-  hintNavigate: naviguer
-  hintInvoke: exécuter
-  hintEnter: entrer
-  hintBack: retour
-  hintClose: fermer
-  hintAskAgent: demander à l'Agent
+  hintNavigate: Naviguer
+  hintInvoke: Exécuter
+  hintEnter: Entrer
+  hintBack: Retour
+  hintClose: Fermer
+  hintAskAgent: Demander à l'Agent
 feedback:
   channel: Salons
   description: J'ai trouvé un bug ou je veux faire une suggestion...
@@ -521,6 +520,7 @@ gameType:
   survival: Mode Survie
 help: Aider
 home: Accueil
+import: Importer
 importModpack:
   fromFileSubtitle: Choisir un fichier .zip ou .mrpack
   fromUrl: Depuis un lien / une URL...
@@ -646,20 +646,20 @@ instanceAge:
   threeDay: Dans trois jours
   today: Aujourd'hui
 instanceAutoGroup:
-  title: "Trier automatiquement dans des dossiers"
-  subtitle: "Choisissez comment organiser vos instances dans la barre latérale et « Mes affaires »"
-  autoRouteTitle: "Trier automatiquement les nouvelles instances à la création / téléchargement"
-  autoRouteDescription: "Les modpacks nouvellement importés ou téléchargés seront automatiquement placés dans le dossier correspondant."
-  strategySection: "Stratégie de regroupement"
-  byModloader: "Par chargeur de mods"
-  byModloaderDescription: "Regrouper les instances par Forge, Fabric, NeoForge, Quilt, Vanilla et Bedrock."
-  byVersion: "Par version de Minecraft"
-  byVersionDescription: "Regrouper les instances par génération de version, de la plus récente à la plus ancienne."
-  bySource: "Par plateforme & source"
-  bySourceDescription: "Regrouper les instances par Modrinth, CurseForge, FTB, Serveurs ou Personnalisé."
-  active: "Actif"
-  ungroupAll: "Tout dissocier"
-  sortAllNow: "Tout trier maintenant"
+  title: 'Trier automatiquement dans des dossiers'
+  subtitle: 'Choisissez comment organiser vos instances dans la barre latérale et « Mes affaires »'
+  autoRouteTitle: 'Trier automatiquement les nouvelles instances à la création / téléchargement'
+  autoRouteDescription: 'Les modpacks nouvellement importés ou téléchargés seront automatiquement placés dans le dossier correspondant.'
+  strategySection: 'Stratégie de regroupement'
+  byModloader: 'Par chargeur de mods'
+  byModloaderDescription: 'Regrouper les instances par Forge, Fabric, NeoForge, Quilt, Vanilla et Bedrock.'
+  byVersion: 'Par version de Minecraft'
+  byVersionDescription: 'Regrouper les instances par génération de version, de la plus récente à la plus ancienne.'
+  bySource: 'Par plateforme & source'
+  bySourceDescription: 'Regrouper les instances par Modrinth, CurseForge, FTB, Serveurs ou Personnalisé.'
+  active: 'Actif'
+  ungroupAll: 'Tout dissocier'
+  sortAllNow: 'Tout trier maintenant'
 
 instanceDiscover:
   gameFolder: Découvrez {count} dossiers de jeu
@@ -1125,7 +1125,7 @@ modpack:
   emitPackwizDescription: Format léger compatible avec Git (fichiers pack.toml, index.toml et .pw.toml)
   exportSuccess: Modpack exporté avec succès !
   exportSuccessWithWarnings: Modpack exporté avec des avertissements
-  exportSkippedFiles: '{count} fichiers illisibles ou verrouillés ont été ignorés pendant l''exportation'
+  exportSkippedFiles: "{count} fichiers illisibles ou verrouillés ont été ignorés pendant l'exportation"
   exportFailed: Échec de l'exportation du modpack
   skippedFilesDialogTitle: Certains fichiers n'ont pas pu être exportés
   skippedFilesDialogDescription: Modpack créé, mais {count} fichiers ont été ignorés
@@ -1189,7 +1189,7 @@ modpack:
   publishLicense: ID de licence
   publishLogin: Se connecter à Modrinth
   publishFiles: fichiers sélectionnés
-  publishLinkageSummary: '{linked} sur {total} mods/packs de ressources/packs de shaders seront liés directement à leur téléchargement Modrinth plutôt qu''envoyés.'
+  publishLinkageSummary: "{linked} sur {total} mods/packs de ressources/packs de shaders seront liés directement à leur téléchargement Modrinth plutôt qu'envoyés."
   publishLinkageEmbeddedSummary: '{count} fichier(s) ne peuvent pas être liés et seront envoyés (intégrés) avec cette version.'
   publishLinkageShowFiles: Afficher les fichiers qui doivent être téléversés
   publishLinkageReason:
@@ -1351,6 +1351,9 @@ modrinth:
   gallery: Galerie
   gameVersions:
     name: Versions du jeu
+    snapshots: Snapshots
+    releases: Versions stables
+    oldVersions: Versions alpha / bêta (avant 1.0)
   headers:
     status: Statistiques
     support: Support
@@ -1366,6 +1369,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Source
+  otherVersions: Autres versions
   projectId: Identifiant du projet
   projectMembers: Membres du projet
   projectType:
@@ -1462,7 +1466,7 @@ multiplayer:
   initiateConnection: Initier la connexion
   joinConnection: Si votre pair a déjà initié une connexion, vous devez rejoindre la connexion.
   joinManual: Rejoindre
-  joinOrCreateGroup: Rejoindre/Créer un groupe
+  joinOrCreateGroup: Rejoindre / Créer un groupe
   joinOrCreateGroupHint: Obtenez l'identifiant de groupe de vos amis ou créez un groupe
   kernel: Noyau P2P
   kernelDescription: |-
@@ -1689,17 +1693,18 @@ screenshots:
   exportSuccess: Capture d'écran enregistrée avec succès !
   exportSelected: Exporter la sélection
   exportSelectedTitle: Sélectionner le dossier d'exportation
-  exportSelectedSuccess: '{count} captures d''écran exportées avec succès'
+  exportSelectedSuccess: "{count} captures d'écran exportées avec succès"
   deleteConfirmTitle: Supprimer les captures d'écran ?
   deleteConfirmMessage: Voulez-vous vraiment supprimer {count} captures d'écran ? Cette action est irréversible.
   deleteSuccess: Captures d'écran supprimées avec succès
   selectedCount: 'Sélectionnées : {count}'
   selectAll: Tout sélectionner
   clearSelection: Tout désélectionner
-  countLabel: '{count} captures d''écran'
+  countLabel: "{count} captures d'écran"
   searchPlaceholder: Rechercher par nom...
   noSearchResults: Aucune capture d'écran correspondante
   noSearchResultsHint: Essayez d'ajuster vos critères de recherche
+  showInFolder: Afficher dans le dossier
   sort: Trier
   sortDateDesc: Plus récentes en premier
   sortDateAsc: Plus anciennes en premier
@@ -1933,10 +1938,10 @@ server:
   versionHint: La version Minecraft à pinger
   worldPreserve: Préserver le monde cible
 serverStatus:
-  nohost: §4Impossible de trouver l'hôte !
+  nohost: Impossible de trouver l'hôte !
   ping: Ping...
-  refuse: §4Serveur refusé !
-  timeout: §4Timeout de la connexion !
+  refuse: Serveur refusé !
+  timeout: Timeout de la connexion !
 agent:
   accessRequiredHint: Abonnez-vous à XMCL pour utiliser l’agent intégré, ou configurez votre propre fournisseur d’IA dans les paramètres.
   subscribeXmcl: S’abonner à XMCL
@@ -2057,19 +2062,22 @@ setting:
   backgroundVideoDescription: sélectionner ou enlever la vidéo
   backgroundVideoUrl: URL de la vidéo
   backgroundVideoUrlPlaceholder: Saisissez l'URL HTTP/HTTPS pour la vidéo
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: faites glisser pour régler le volume
-  browseRoot: Parcourir
+  backgroundVideoVolume: Volume de la vidéo
+  backgroundVideoVolumeDescription: Faites glisser pour régler le volume de la vidéo
+  changeRootLocation: Changer
   checkUpdate: Vérifier les mises à jour
   colorTheme:
-    appBarColor: Barre d'application
+    appBarColor: Couleur de la barre d'application
+    borderColor: Couleur de la bordure
     backgroundColor: Couleur d'arrière plan
     cardColor: Couleur de la carte
+    dialogColor: Couleur de la boîte de dialogue
+    fontColor: Couleur de la police
     description: Changer les couleurs du thème
     errorColor: Couleur d'erreur
     name: Couleur du thème et flou
     primaryColor: Couleur primaire
-    sideBarColor: Barre latérale
+    sideBarColor: Couleur de la barre latérale
     warningColor: Couleur d'avertissement
   darkTheme: Thème
   darkThemeDescription: Choisissez le thème sombre ou clair
@@ -2077,8 +2085,8 @@ setting:
   developerMode: Mode développeur
   developerModeDescription: Le mode développeur vise à tester votre propre mod
   apiEnvironment: Environnement API
-  apiEnvironmentDescription: 'Choisissez l''environnement backend XMCL auquel vous connecter. Staging utilise des serveurs de test isolés et des sessions de compte distinctes ; un redémarrage est requis.'
-  apiEnvironmentOverriddenDescription: 'Contrôlé par la variable d''environnement XMCL_API_ENV pour cette session.'
+  apiEnvironmentDescription: "Choisissez l'environnement backend XMCL auquel vous connecter. Staging utilise des serveurs de test isolés et des sessions de compte distinctes ; un redémarrage est requis."
+  apiEnvironmentOverriddenDescription: "Contrôlé par la variable d'environnement XMCL_API_ENV pour cette session."
   apiEnvironmentProduction: Production (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
@@ -2091,6 +2099,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Cette option attribuera un GPU dédié au processus Minecraft.
   enableDiscord: Activer la présence riche Discord
   enableDiscordDescription: Cela affichera votre activité sur le launcher sur votre statut discord
+  enableSandbox: Activer le bac à sable des processus
+  enableSandboxDescription: Isoler les processus Minecraft à l'aide du bac à sable du système (AppContainer / Seatbelt / Bubblewrap) pour protéger les fichiers sensibles.
   enterUrl: Entrez l'URL
   exportSettings: Exporter les paramètres
   exportSettingsHint: Enregistrer vos paramètres actuels dans un fichier
@@ -2127,12 +2137,14 @@ setting:
     focus: Disposition en concentré
   layoutDescription: La disposition du launcher représentant différentes logiques d'interface utilisateur
   layoutTitle: Mise en page
+  expandNewInstances: 'Ouvrir les nouvelles instances en vue étendue'
+  expandNewInstancesDescription: 'Les nouvelles instances s’ouvrent avec le tableau de bord étendu. La disposition des instances existantes reste inchangée.'
   linuxEnableDedicatedGPUOptimization: Attribution d'un processeur graphique dédié
   linuxEnableDedicatedGPUOptimizationDescription: Cette option affecte un GPU dédié au processus Minecraft.
   linuxTitlebar: Barre de titre native
   linuxTitlebarDescription: Utiliser la barre de titre Linux native pour le launcher
   livePreview: Aperçu en direct
-  location: Emplacement du magasin
+  location: Emplacement de stockage
   manualUpdateHint: La version ne peut pas être mise à jour automatiquement. Veuillez télécharger à nouveau le lanceur à partir du site officiel !
   maunalUpdateHint: "La version ne peut pas être mise à jour automatiquement. \nVeuillez retélécharger le lanceur depuis le site Web\_!"
   maxSockets: Par hôte
@@ -2167,13 +2179,15 @@ setting:
   resetAllSettingsSuccess: Tous les paramètres ont été réinitialisés. Le lanceur va redémarrer.
   resetSettingsError: 'Erreur lors de la réinitialisation des paramètres: {error}'
   resetToDefault: Réinitialiser
+  resetTheme: Réinitialiser le thème
+  resetThemeConfirm: Réinitialiser les couleurs et les paramètres de flou du thème à leurs valeurs par défaut ? Les autres paramètres du thème ne seront pas modifiés.
   select: sélectionner
   settingsExported: Paramètres exportés avec succès
   settingsImportError: Échec de l'importation des paramètres. Veuillez vérifier le format du fichier.
   settingsImported: Paramètres importés avec succès
   settingsReloadHint: Le lanceur redémarrera pour appliquer tous les paramètres.
   showNewsHeader: Afficher la vitrine des actualités
-  showRoot: Afficher
+  showRootLocation: Afficher
   sidebarAlign: Alignement de la barre latérale
   sidebarAutoHide: Masquer automatiquement la barre latérale
   sidebarAutoHideHint: Masquer automatiquement la barre latérale et afficher au survol
@@ -2202,8 +2216,6 @@ setting:
   sidebarShowDividersHint: Afficher des lignes de séparation entre les sections de la barre latérale
   sidebarShowInstances: Afficher la liste des instances
   sidebarShowInstancesHint: Afficher vos instances et dossiers directement dans la barre latérale
-  sidebarShowBackButton: Afficher le bouton retour
-  sidebarShowBackButtonHint: Afficher le bouton retour de navigation en haut de la barre latérale
   sidebarShowAddInstance: Afficher le bouton d'ajout d'instance
   sidebarShowAddInstanceHint: Afficher le bouton rapide de création d'instance (+) dans la barre latérale
   sidebarNotchStyle: Style d'ancrage de l'encoche
@@ -2232,8 +2244,6 @@ setting:
   sidebarIconSize: Taille des icônes
   sidebarItemGap: Espacement des icônes
   sidebarCornerRadius: Rayon des coins
-  sidebarBgOpacity: Opacité de l'arrière-plan
-  sidebarBgBlur: Intensité du flou
   sidebarIndicatorStyle: Indicateur actif
   sidebarIndicatorPill: Pilule
   sidebarIndicatorGlow: Lueur
@@ -2330,8 +2340,8 @@ setting:
   appImageSelfMode: Géré par XMCL (je gère cet AppImage)
   appImageAutoDownload: Télécharger automatiquement les mises à jour
   appImageAutoInstall: Installer les mises à jour téléchargées en quittant
-  appImageExternalUpdateHint: Si installé via Shelly ou un autre gestionnaire, mettez à jour depuis celui-ci et conservez le mode externe. Sinon, remplacez l'AppImage vous-même à son emplacement existant. XMCL ne télécharge ni n'installe de mises à jour en mode externe.
-  appImageSelfUpdateHint: Choisissez le mode géré uniquement pour un AppImage que vous gérez vous-même. Les mises à jour intégrées nécessitent un chemin absolu sans numéro de version dans le nom de fichier (ex. xmcl.AppImage). Si le nom contient une version telle que 0.73.0, quittez XMCL et renommez le fichier.
+  appImageExternalUpdateHint: Si l'application a été installée avec un gestionnaire d'applications, mettez-la à jour depuis celui-ci et conservez le mode externe. Sinon, remplacez vous-même l'AppImage à son emplacement actuel. En mode externe, XMCL ne télécharge ni n'installe de mises à jour et ne modifie ni les données du gestionnaire d'applications ni les entrées de bureau.
+  appImageSelfUpdateHint: Choisissez le mode autogéré uniquement pour une AppImage que vous gérez vous-même, et non pour une AppImage gérée par un gestionnaire d'applications. Les mises à jour intégrées nécessitent un chemin absolu vers l'AppImage dont le nom de fichier ne contient aucun numéro de version (par exemple xmcl.AppImage). Si le nom contient une version comme 0.73.0, quittez XMCL, renommez le fichier vous-même, modifiez votre entrée de bureau pour utiliser ce chemin stable, puis relancez l'application. D'ici là, les mises à jour restent manuelles. XMCL ne renomme pas les fichiers à votre place. Après avoir changé de mode, recherchez à nouveau les mises à jour.
 settingLabel:
   global: Global
   globalHint: Ce réglage sera global
@@ -2399,7 +2409,19 @@ shaderPack:
   dropHint: Importer un pack de shaders
   searchHint: Rechercher des packs de shaders sur Modrinth et CurseForge
   selectSearchHint: Rechercher et sélectionner un pack de shaders
+  translate:
+    badge: "Traduit"
+    dirInstance: "cette instance"
+    dirShared: "cette instance et le dossier partagé"
+    shareLinkedHint: "Cette instance partage déjà son dossier shaderpacks ; la copie y est enregistrée directement."
+    shareLocalHint: "Décoché — la copie est enregistrée uniquement dans le dossier shaderpacks de cette instance."
+    shareNotLinkedHint: "Coché — une copie supplémentaire est créée dans le dossier partagé pour les autres instances ; cette instance l'affiche toujours."
+    shareTitle: "Partager le pack de shaders traduit"
+    writtenTo: "{file} créé dans {dir} avec {count} nouvelles traductions"
+    disclosure: "Le démarrage envoie les entrées de langue manquantes du pack de shaders à votre fournisseur d'IA configuré. L'original reste inchangé. Sélectionnez le ZIP traduit dans le jeu pour l'utiliser. Une nouvelle traduction écrase la copie portant le même nom."
 shared:
+  collapse: Réduire
+  expand: Développer
   defaultOption: Par défaut
   close: Fermer
   pressKeyCombination: Appuyez sur une combinaison de touches...
@@ -2420,6 +2442,7 @@ shared:
   installed: Installé
   keepSelected: Garder la sélection
   manage: Gérer les
+  more: "Plus"
   name: Nom
   next: Suivant
   'no': Non
@@ -2429,7 +2452,9 @@ shared:
   refresh: Rafraîchir
   remove: Enlever
   search: Recherche
+  select: "Sélectionner"
   server: Serveur
+  showInFolder: Afficher dans le dossier
   skipForNow: Passer pour l'instant
   upgrade: Mettre à jour
   'yes': Oui
@@ -2487,6 +2512,8 @@ task:
     queued: En file d'attente
     running: Connexion en cours
     size: le compte total
+    hosts: Hôtes de connexion
+    speed: Vitesse
   connections: Les connexions de réseau
   empty: Aucune tâche en cours d'exécution
   failed: Échec
@@ -2886,12 +2913,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Activer le mode Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -3039,7 +3066,7 @@ localCollection:
   corrupted: Vos collections enregistrées n'ont pas pu être lues et ont été réinitialisées. Une sauvegarde a été conservée à côté du fichier de données.
   modrinthSection: Compte Modrinth
   installAll: Tout installer
-  incompatibleAlert: '1 projet n''est pas compatible avec l''instance actuelle et a été ignoré : | {count} projets ne sont pas compatibles avec l''instance actuelle et ont été ignorés :'
+  incompatibleAlert: "1 projet n'est pas compatible avec l'instance actuelle et a été ignoré : | {count} projets ne sont pas compatibles avec l'instance actuelle et ont été ignorés :"
   projects: Aucun projet | {count} projet | {count} projets
   saveCurrentMods: Enregistrer les mods installés comme collection
   saveCurrentModsSuccess: '{count} mods enregistrés dans la collection "{name}"'
@@ -3193,12 +3220,12 @@ shareProfile:
   revisionLabel: 'Rév. #{revision}'
   copyLink: 'Copier le lien'
   copied: 'Copié'
-  friendPasteHint: 'Envoyez ce lien à votre ami — le copier puis revenir sur XMCL (ou le coller dans XMCL) ouvrira automatiquement la fenêtre d''importation et le gardera synchronisé.'
+  friendPasteHint: "Envoyez ce lien à votre ami — le copier puis revenir sur XMCL (ou le coller dans XMCL) ouvrira automatiquement la fenêtre d'importation et le gardera synchronisé."
   createLink: 'Créer un lien de partage'
   updateLink: 'Mettre à jour le lien'
   stopSharing: 'Arrêter le partage'
-  confirmStopSharing: 'Confirmer l''arrêt'
-  previewFailed: 'Échec de l''analyse des mods du profil.'
+  confirmStopSharing: "Confirmer l'arrêt"
+  previewFailed: "Échec de l'analyse des mods du profil."
   publishFailed: 'Échec de la publication du lien de profil partagé.'
   deleteFailed: 'Échec de la suppression du lien de profil partagé.'
   upstreamUpdateAvailable: 'Mise à jour du profil partagé disponible (Rév. #{revision})'
@@ -3209,7 +3236,7 @@ shareProfile:
   togetherTabTitle: 'Profils partagés'
   togetherTabDescription: 'Gérez les liens de profils de modpack que vous avez partagés avec vos amis.'
   noSharedLinksTitle: 'Aucun profil partagé pour le moment'
-  noSharedLinksHint: 'Utilisez le bouton Partager en haut à droite de n''importe quel profil pour créer un lien partageable.'
+  noSharedLinksHint: "Utilisez le bouton Partager en haut à droite de n'importe quel profil pour créer un lien partageable."
   updatedAtLabel: 'Mis à jour le {time}'
   linkedInstanceLabel: 'Lié à : {name}'
   overwriteWithCurrent: 'Mettre à jour depuis « {name} »'

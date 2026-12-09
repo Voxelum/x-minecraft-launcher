@@ -3,7 +3,7 @@
     v-model="isShown"
     :width="addService ? 700 : 500"
     :persistent="false"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <!-- Login Window Container -->
@@ -88,4 +88,3 @@ watch(isShown, (v) => {
   }
 });
 </script>
-

@@ -290,6 +290,7 @@ create: إنشاء
 curseforge:
   category: الفئة
   createdDate: تاريخ الإنشاء
+  favorites: المفضلة
   lastUpdate: تاريخ آخر تحديث
   releasedDate: تاريخ الإصدار
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: فانيلا إضافية (Vanilla+)
   World Gen: توليد العالم
 dataMigration:
-  apply: تطبيق الإعدادات
+  apply: ابدأ النقل
   placeholder: اضغط هنا لاختيار المجلد
-  setRootCause: هتخسر بياناتك (الخرائط، حزم الموارد، المودات) لو قفلت اللانشر أثناء العملية دي!
-  setRootDescription: العملية دي هتغير المجلد الرئيسي لبيانات اللانشر وماينكرافت.
-  setRootTitle: تحديد موقع تخزين جديد
+  setRootCause: هتخسر بياناتك (الخرائط، حزم الموارد، المودات) لو قفلت اللانشر أثناء عملية النقل دي!
+  setRootDescription: ده هيغير موقع تخزين اللانشر.
+  setRootTitle: تغيير موقع التخزين
   unknownError: خطأ غير معروف! يرجى إعادة المحاولة أو التواصل مع المطور!
-  waitReload: جاري نقل البيانات. يرجى عدم إغلاق اللانشر وإلا هتخسر بياناتك.
+  waitReload: جاري نقل البيانات... متقفلش اللانشر وإلا هتخسر بياناتك.
 delete:
   name: حذف {name}
   'no': لا
@@ -548,6 +549,7 @@ gameType:
   survival: وضع البقاء
 help: المساعدة
 home: الرئيسية
+import: استيراد
 importModpack:
   fromFileSubtitle: اختار ملف .zip أو .mrpack
   fromUrl: من لينك / URL...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: خلال 3 أيام
   today: اليوم
 instanceAutoGroup:
-  title: "فرز تلقائي في الفولدرات"
-  subtitle: "اختار إزاي تنظم الحالات في الشريط الجانبي وصفحة «حاجتي»"
-  autoRouteTitle: "فرز الحالات الجديدة تلقائيًا عند الإنشاء / التحميل"
-  autoRouteDescription: "المودباكس المتنزلة أو المستوردة جديد هتروح أوتوماتيك في الفولدر المناسب."
-  strategySection: "استراتيجية التجميع"
-  byModloader: "حسب محمل المودات"
-  byModloaderDescription: "تجميع الحالات حسب Forge و Fabric و NeoForge و Quilt و Vanilla و Bedrock."
-  byVersion: "حسب إصدار Minecraft"
-  byVersionDescription: "تجميع الحالات حسب جيل الإصدار من الأحدث للأقدم."
-  bySource: "حسب المنصة والمصدر"
-  bySourceDescription: "تجميع الحالات حسب Modrinth و CurseForge و FTB أو السيرفرات أو مخصص."
-  active: "شغال"
-  ungroupAll: "فك تجميع الكل"
-  sortAllNow: "فرز الكل دلوقتي"
+  title: 'فرز تلقائي في الفولدرات'
+  subtitle: 'اختار إزاي تنظم الحالات في الشريط الجانبي وصفحة «حاجتي»'
+  autoRouteTitle: 'فرز الحالات الجديدة تلقائيًا عند الإنشاء / التحميل'
+  autoRouteDescription: 'المودباكس المتنزلة أو المستوردة جديد هتروح أوتوماتيك في الفولدر المناسب.'
+  strategySection: 'استراتيجية التجميع'
+  byModloader: 'حسب محمل المودات'
+  byModloaderDescription: 'تجميع الحالات حسب Forge و Fabric و NeoForge و Quilt و Vanilla و Bedrock.'
+  byVersion: 'حسب إصدار Minecraft'
+  byVersionDescription: 'تجميع الحالات حسب جيل الإصدار من الأحدث للأقدم.'
+  bySource: 'حسب المنصة والمصدر'
+  bySourceDescription: 'تجميع الحالات حسب Modrinth و CurseForge و FTB أو السيرفرات أو مخصص.'
+  active: 'شغال'
+  ungroupAll: 'فك تجميع الكل'
+  sortAllNow: 'فرز الكل دلوقتي'
 
 instanceDiscover:
   gameFolder: تم اكتشاف {count} مجلدات لعبة
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: المعرض
   gameVersions:
     name: إصدارات اللعبة
+    snapshots: النسخ التجريبية
+    releases: الإصدارات المستقرة
+    oldVersions: إصدارات ألفا / بيتا (قبل 1.0)
   headers:
     status: الإحصائيات
     support: الدعم والتوافق
@@ -1363,6 +1368,7 @@ modrinth:
     name: لودرات المودات (Mod Loaders)
   modpackSource:
     source: المصدر
+  otherVersions: إصدارات أخرى
   projectId: معرف المشروع (Project ID)
   projectMembers: أعضاء المشروع
   projectType:
@@ -1458,7 +1464,7 @@ multiplayer:
   initiateConnection: بدء الاتصال
   joinConnection: لو صديقك بدأ الاتصال بالفعل، هتحتاج تعمل انضمام للاتصال.
   joinManual: انضمام
-  joinOrCreateGroup: انضمام/إنشاء مجموعة
+  joinOrCreateGroup: انضمام / إنشاء مجموعة
   joinOrCreateGroupHint: احصل على معرف المجموعة من أصحابك أو أنشئ مجموعة جديدة
   kernel: نواة P2P (P2P Kernel)
   kernelDescription: استخدم إما WebRTC الأصلي أو node-datachannel. غير ده بس لو اتصال الـ p2p بيخلي نافذة اللانشر تهنج أحياناً.
@@ -1758,6 +1764,7 @@ screenshots:
   searchPlaceholder: بحث بالاسم...
   noSearchResults: مفيش لقطات شاشة مطابقة
   noSearchResultsHint: جرب تغير كلمات البحث
+  showInFolder: عرض في المجلد
   sort: ترتيب
   sortDateDesc: الأحدث أولاً
   sortDateAsc: الأقدم أولاً
@@ -1991,10 +1998,10 @@ server:
   versionHint: إصدار ماينكرافت المراد عمل بينج ليه
   worldPreserve: الحفاظ على عالم السيرفر البعيد
 serverStatus:
-  nohost: §4مش قادرين نلاقي المضيف!
+  nohost: مش قادرين نلاقي المضيف!
   ping: جاري البينج...
-  refuse: §4السيرفر رفض الاتصال!
-  timeout: §4انتهت مهلة الاتصال بالسيرفر!
+  refuse: السيرفر رفض الاتصال!
+  timeout: انتهت مهلة الاتصال بالسيرفر!
 setting:
   aboutLauncherNotice: ده مش منتج رسمي من MINECRAFT. مش معتمد من MOJANG أو MICROSOFT ومش مرتبط بيهم.
   about: حول البرنامج
@@ -2051,19 +2058,22 @@ setting:
   backgroundVideoDescription: اختر فيديو أو امسحه
   backgroundVideoUrl: رابط الفيديو
   backgroundVideoUrlPlaceholder: اكتب رابط HTTP/HTTPS للفيديو
-  backgroundVideoVolume: مستوى الصوت
-  backgroundVideoVolumeDescription: اسحب لضبط مستوى الصوت
-  browseRoot: تصفح
+  backgroundVideoVolume: مستوى صوت الفيديو
+  backgroundVideoVolumeDescription: اسحب لضبط مستوى صوت الفيديو
+  changeRootLocation: تغيير
   checkUpdate: التحقق من وجود تحديثات
   colorTheme:
-    appBarColor: شريط التطبيق (App Bar)
+    appBarColor: لون شريط التطبيق (App Bar)
+    borderColor: لون الحدود
     backgroundColor: لون الخلفية
     cardColor: لون الكروت
+    dialogColor: لون نافذة الحوار
+    fontColor: لون الخط
     description: تغيير الألوان في المظهر
     errorColor: لون الخطأ
     name: ألوان المظهر والتغبيش
     primaryColor: اللون الأساسي
-    sideBarColor: الشريط الجانبي (Side Bar)
+    sideBarColor: لون الشريط الجانبي (Sidebar)
     warningColor: لون التحذير
   customCss:
     advancedDescription: خصص مظهر المشغل الحالي بكود CSS بتاعك.
@@ -2097,6 +2107,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: الخيار ده هيخصص كارت الشاشة الخارجي القوي لعملية تشغيل ماينكرافت.
   enableDiscord: تفعيل التواجد على ديسكورد (Discord Presence)
   enableDiscordDescription: الخيار ده هيحدث حالتك على ديسكورد لتظهر إنك بتلعب ماينكرافت من اللانشر
+  enableSandbox: تفعيل عزل العمليات (Sandbox)
+  enableSandboxDescription: عزل عمليات Minecraft باستخدام عزل نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
   enterUrl: اكتب رابط الـ URL
   exportSettings: تصدير الإعدادات
   exportSettingsHint: حفظ إعداداتك الحالية في ملف
@@ -2129,6 +2141,8 @@ setting:
     focus: تخطيط التركيز
   layoutDescription: اختر نمط الواجهة المفضل ليك
   layoutTitle: تخطيط الواجهة
+  expandNewInstances: 'فتح النسخ الجديدة بالعرض الموسّع'
+  expandNewInstancesDescription: 'تفتح النسخ الجديدة بلوحة المعلومات الموسّعة. لن يتغير عرض النسخ الموجودة.'
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسوميات (GPU) مخصص
   linuxEnableDedicatedGPUOptimizationDescription: الخيار ده بيخصص كارت شاشة خارجي لعملية ماينكرافت على لينكس.
   linuxTitlebar: شريط العنوان الأصلي للنظام
@@ -2167,6 +2181,8 @@ setting:
   resetAllSettingsSuccess: تم إعادة ضبط كل الإعدادات. اللانشر هيرستر دلوقتي.
   resetSettingsError: 'حصل خطأ أثناء إعادة ضبط الإعدادات: {error}'
   resetToDefault: إعادة تعيين للافتراضي
+  resetTheme: إعادة تعيين السمة
+  resetThemeConfirm: هل تريد إعادة ألوان السمة وإعدادات التمويه إلى قيمها الافتراضية؟ لن تتغير إعدادات السمة الأخرى.
   select: اختر
   setAsBackground:
     failed: فشل تعيين صورة الخلفية
@@ -2179,7 +2195,7 @@ setting:
   settingsImported: تم استيراد الإعدادات بنجاح
   settingsReloadHint: اللانشر هيرستر لتطبيق كل الإعدادات الجديدة.
   showNewsHeader: إظهار قسم الأخبار
-  showRoot: عرض
+  showRootLocation: إظهار
   sidebarAlign: محاذاة الشريط الجانبي
   sidebarAutoHide: إخفاء الشريط الجانبي تلقائياً
   sidebarAutoHideHint: إخفاء الشريط الجانبي تلقائياً وإظهاره عند تمرير الماوس فوقه
@@ -2208,8 +2224,6 @@ setting:
   sidebarShowDividersHint: عرض خطوط فاصلة بين أقسام الشريط الجانبي
   sidebarShowInstances: إظهار قائمة النسخ
   sidebarShowInstancesHint: عرض النسخ والمجلدات بتاعتك مباشرة جوه الشريط الجانبي
-  sidebarShowBackButton: إظهار زرار الرجوع
-  sidebarShowBackButtonHint: عرض زرار الرجوع للتنقل فوق في الشريط الجانبي
   sidebarShowAddInstance: إظهار زرار إضافة نسخة
   sidebarShowAddInstanceHint: عرض زرار إنشاء نسخة بسرعة (+) في الشريط الجانبي
   sidebarNotchStyle: نمط تثبيت النوتش
@@ -2238,8 +2252,6 @@ setting:
   sidebarIconSize: حجم الأيقونة
   sidebarItemGap: المسافة بين الأيقونات
   sidebarCornerRadius: تدوير الحواف
-  sidebarBgOpacity: شفافية الخلفية
-  sidebarBgBlur: درجة التمويه
   sidebarIndicatorStyle: مؤشر العنصر النشط
   sidebarIndicatorPill: كبسولة
   sidebarIndicatorGlow: توهج
@@ -2324,8 +2336,8 @@ setting:
   appImageSelfMode: مُدار ذاتيًا بواسطة XMCL (أنا أمتلك هذا الـ AppImage)
   appImageAutoDownload: تنزيل التحديثات تلقائيًا
   appImageAutoInstall: تثبيت التحديثات المنزلة عند الإغلاق
-  appImageExternalUpdateHint: لو متثبت عن طريق Shelly أو برنامج إدارة تاني، حدث من هناك وخليك على الوضع الخارجي. غير كده استبدل الـ AppImage بنفسك في مساره الحالي. XMCL مش بينزل تحديثات في الوضع الخارجي.
-  appImageSelfUpdateHint: اختار الإدارة الذاتية بس لـ AppImage بتديره بنفسك. التحديثات المضمنة محتاجة مسار كامل من غير رقم إصدار في اسم الملف (زي xmcl.AppImage). لو الاسم فيه إصدار زي 0.73.0، اقفل XMCL وغير اسم الملف.
+  appImageExternalUpdateHint: لو متثبت عن طريق مدير تطبيقات، حدّث من خلاله وخليك على الوضع الخارجي. غير كده استبدل ملف AppImage بنفسك في مساره الحالي. في الوضع الخارجي، XMCL مش بينزّل أو بيثبّت تحديثات، ومش بيغيّر سجلات مدير التطبيقات أو اختصارات سطح المكتب.
+  appImageSelfUpdateHint: اختار الإدارة الذاتية بس لملف AppImage بتديره بنفسك، مش ملف بيديره مدير التطبيقات. التحديثات المدمجة محتاجة مسار مطلق للـ AppImage من غير رقم إصدار في اسم الملف (زي xmcl.AppImage). لو الاسم فيه إصدار زي 0.73.0، اقفل XMCL وغيّر اسم الملف بنفسك، وحدّث اختصار سطح المكتب عشان يشير للمسار الثابت ده، وبعدها شغّل التطبيق تاني. لحد ما تعمل كده، التحديثات هتفضل يدوية. XMCL مش هيغيّر أسماء الملفات بدلًا منك. بعد ما تغيّر الوضع، دوّر على التحديثات تاني.
 settingLabel:
   global: عالمي
   globalHint: الإعداد ده هيتبع الإعداد العالمي المشترك
@@ -2381,7 +2393,19 @@ shaderPack:
   showDirectory: عرض مجلد حزم الشيدر
   showFile: عرض حزمة الشيدر دي في المجلد
   'off': 'Off'
+  translate:
+    badge: "مترجم"
+    dirInstance: "النسخة دي"
+    dirShared: "النسخة دي والمجلد المشترك"
+    shareLinkedHint: "النسخة دي مشاركة مجلد الـ shaderpacks أصلاً؛ النسخة المترجمة هتتحفظ فيه مباشرة."
+    shareLocalHint: "لو مش متعلم — النسخة هتتحفظ في مجلد الـ shaderpacks بتاع النسخة دي بس."
+    shareNotLinkedHint: "لو متعلم — هتتعمل نسخة إضافية في المجلد المشترك عشان النسخ التانية؛ ولسه هتظهر هنا برضه."
+    shareTitle: "مشاركة حزمة الـ shader المترجمة في المجلد المشترك"
+    writtenTo: "تم إنشاء {file} في {dir} بـ {count} ترجمة جديدة"
+    disclosure: "البدء هيبعت نصوص لغة حزمة الـ shader الناقصة لمزود الذكاء الاصطناعي اللي حددته. الأصل مش هيتعدل. اختار ملف الـ ZIP المترجم جوه اللعبة عشان تستخدمه. لو ترجمت تاني، هيكتب فوق النسخة اللي بنفس الاسم."
 shared:
+  collapse: طي
+  expand: توسيع
   defaultOption: افتراضي
   pressKeyCombination: اضغط مجموعة مفاتيح...
   add: إضافة
@@ -2406,6 +2430,7 @@ shared:
   installed: مثبت
   keepSelected: الاحتفاظ بالمحدد
   manage: إدارة
+  more: "المزيد"
   name: الاسم
   next: التالي
   'no': لا
@@ -2416,7 +2441,9 @@ shared:
   remove: إزالة
   save: حفظ
   search: البحث
+  select: "اختيار"
   server: السيرفر (Server)
+  showInFolder: عرض في المجلد
   skipForNow: تخطي في الوقت الحالي
   upgrade: ترقية
   'yes': أيوة
@@ -2469,6 +2496,8 @@ task:
     queued: في الانتظار
     running: الاتصال شغال
     size: الإجمالي
+    hosts: مضيفو الاتصالات
+    speed: السرعة
   connections: اتصالات الشبكة
   empty: مفيش مهام شغالة حالياً
   failed: فشلت
@@ -2779,12 +2808,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: الدخول إلى وضع Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

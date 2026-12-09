@@ -23,12 +23,15 @@ export const DEFAULT_SURFACE_DIALOG_RADIUS = 32
 /** Vuetify `rounded` prop value equivalent to `DEFAULT_SURFACE_RADIUS`. */
 export const DEFAULT_SURFACE_RADIUS_PROP = 'xl' as const
 
-export const DEFAULT_SURFACE_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.10)'
+export const DEFAULT_SURFACE_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.10))'
 export const DEFAULT_SURFACE_SHADOW = '0 12px 40px -8px rgba(0, 0, 0, 0.35)'
 
-/** Frosted-glass background shared by dialogs, menus and popovers. */
-export const DEFAULT_SURFACE_BG = 'rgba(var(--v-theme-surface), 0.82)'
-export const DEFAULT_SURFACE_BLUR = 48
+/** Frosted-glass background shared by menus and popovers (inherits theme card color). */
+export const DEFAULT_SURFACE_BG = 'var(--color-card-bg, rgba(var(--v-theme-surface), 0.82))'
+export const DEFAULT_SURFACE_BLUR = 'var(--blur-card, 10px)'
+/** Frosted-glass background & blur for dialogs (inherits theme dialog color). */
+export const DEFAULT_SURFACE_DIALOG_BG = 'var(--color-dialog-bg, var(--color-card-bg, rgba(var(--v-theme-surface), 0.82)))'
+export const DEFAULT_SURFACE_DIALOG_BLUR = 'var(--blur-dialog, var(--blur-card, 15px))'
 
 /** Menu-only: inner padding and list-item radius. */
 export const DEFAULT_SURFACE_MENU_PADDING = 6
@@ -60,13 +63,13 @@ export const DEFAULT_CARD_SUBSECTION_ELEVATION = 0
 export const DEFAULT_CARD_SUBSECTION_BG = 'rgb(var(--v-theme-surface))'
 /** Subsection card border — matches Vuetify's default `border` prop
  * (FilterCard's reference look). */
-export const DEFAULT_CARD_SUBSECTION_BORDER = '1px solid rgba(var(--v-border-color), var(--v-border-opacity))'
+export const DEFAULT_CARD_SUBSECTION_BORDER = '1px solid var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)))'
 
 // Row card — list rows (Me instance, Friends rows). Same border-swap
 // interaction as `.surface-card-clickable` but with the small item
 // radius and no lift / shadow (rows pack too tightly for that).
 export const DEFAULT_CARD_ROW_BG = 'rgb(var(--v-theme-surface))'
-export const DEFAULT_CARD_ROW_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.08)'
+export const DEFAULT_CARD_ROW_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08))'
 export const DEFAULT_CARD_ROW_BORDER_HOVER = '1px solid rgba(var(--v-theme-primary), 0.45)'
 /** Scale applied while the row is being pressed (1 = none). */
 export const DEFAULT_CARD_ROW_ACTIVE_SCALE = 0.98
@@ -81,7 +84,7 @@ export const DEFAULT_CARD_BORDER = 'none'
 // bg-white/5" pattern used inside dialogs (Feedback / Export / Friends).
 export const DEFAULT_PANEL_RADIUS = 24
 export const DEFAULT_PANEL_BG = 'rgba(var(--v-theme-on-surface), 0.04)'
-export const DEFAULT_PANEL_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.10)'
+export const DEFAULT_PANEL_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.10))'
 
 // Prominent cards — Store detail / market tile / large feature cards.
 // Same radius as panels (24px) but no built-in bg/border so the host
@@ -95,7 +98,7 @@ export const DEFAULT_CARD_PROMINENT_RADIUS = 24
 // UnoCSS atomics if a specific tile needs to deviate.
 export const DEFAULT_CARD_CLICKABLE_RADIUS = 24
 export const DEFAULT_CARD_CLICKABLE_BG = 'rgb(var(--v-theme-surface))'
-export const DEFAULT_CARD_CLICKABLE_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.06)'
+export const DEFAULT_CARD_CLICKABLE_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.06))'
 export const DEFAULT_CARD_CLICKABLE_BORDER_HOVER = '1px solid rgba(var(--v-theme-primary), 0.35)'
 export const DEFAULT_CARD_CLICKABLE_SHADOW_HOVER = '0 12px 24px -8px rgba(0, 0, 0, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.15)'
 /** Hover lift in px (negative = upward). */
@@ -112,7 +115,9 @@ export interface SurfaceTokensInit {
   border?: string
   shadow?: string
   bg?: string
-  blur?: number
+  blur?: number | string
+  dialogBg?: string
+  dialogBlur?: number | string
   menuPadding?: number
   menuItemRadius?: number
   dialogRadius?: number
@@ -150,7 +155,9 @@ export interface SurfaceTokens {
   border: Ref<string>
   shadow: Ref<string>
   bg: Ref<string>
-  blur: Ref<number>
+  blur: Ref<number | string>
+  dialogBg: Ref<string>
+  dialogBlur: Ref<number | string>
   menuPadding: Ref<number>
   menuItemRadius: Ref<number>
   dialogRadius: Ref<number>
@@ -192,7 +199,9 @@ export function useSurfaceTokens(init: SurfaceTokensInit = {}): SurfaceTokens {
   const border = ref(init.border ?? DEFAULT_SURFACE_BORDER)
   const shadow = ref(init.shadow ?? DEFAULT_SURFACE_SHADOW)
   const bg = ref(init.bg ?? DEFAULT_SURFACE_BG)
-  const blur = ref(init.blur ?? DEFAULT_SURFACE_BLUR)
+  const blur = ref<number | string>(init.blur ?? DEFAULT_SURFACE_BLUR)
+  const dialogBg = ref(init.dialogBg ?? DEFAULT_SURFACE_DIALOG_BG)
+  const dialogBlur = ref<number | string>(init.dialogBlur ?? DEFAULT_SURFACE_DIALOG_BLUR)
   const menuPadding = ref(init.menuPadding ?? DEFAULT_SURFACE_MENU_PADDING)
   const menuItemRadius = ref(init.menuItemRadius ?? DEFAULT_SURFACE_MENU_ITEM_RADIUS)
   const dialogRadius = ref(init.dialogRadius ?? DEFAULT_SURFACE_DIALOG_RADIUS)
@@ -234,8 +243,11 @@ export function useSurfaceTokens(init: SurfaceTokensInit = {}): SurfaceTokens {
     root.setProperty('--surface-radius', `${radius.value}px`)
     root.setProperty('--surface-border', border.value)
     root.setProperty('--surface-shadow', shadow.value)
+    const formatBlur = (v: number | string) => (typeof v === 'number' ? `${v}px` : v)
     root.setProperty('--surface-bg', bg.value)
-    root.setProperty('--surface-blur', `${blur.value}px`)
+    root.setProperty('--surface-blur', formatBlur(blur.value))
+    root.setProperty('--surface-dialog-bg', dialogBg.value)
+    root.setProperty('--surface-dialog-blur', formatBlur(dialogBlur.value))
     root.setProperty('--surface-menu-padding', `${menuPadding.value}px`)
     root.setProperty('--surface-menu-item-radius', `${menuItemRadius.value}px`)
     root.setProperty('--surface-dialog-radius', `${dialogRadius.value}px`)
@@ -277,6 +289,8 @@ export function useSurfaceTokens(init: SurfaceTokensInit = {}): SurfaceTokens {
     shadow.value = DEFAULT_SURFACE_SHADOW
     bg.value = DEFAULT_SURFACE_BG
     blur.value = DEFAULT_SURFACE_BLUR
+    dialogBg.value = DEFAULT_SURFACE_DIALOG_BG
+    dialogBlur.value = DEFAULT_SURFACE_DIALOG_BLUR
     menuPadding.value = DEFAULT_SURFACE_MENU_PADDING
     menuItemRadius.value = DEFAULT_SURFACE_MENU_ITEM_RADIUS
     dialogRadius.value = DEFAULT_SURFACE_DIALOG_RADIUS
@@ -315,6 +329,8 @@ export function useSurfaceTokens(init: SurfaceTokensInit = {}): SurfaceTokens {
     shadow,
     bg,
     blur,
+    dialogBg,
+    dialogBlur,
     menuPadding,
     menuItemRadius,
     dialogRadius,

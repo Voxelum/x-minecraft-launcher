@@ -290,6 +290,7 @@ create: Buat
 curseforge:
   category: Kategori
   createdDate: Tanggal Dibuat
+  favorites: Favorit
   lastUpdate: Tanggal Pembaruan Terakhir
   releasedDate: Tanggal Dirilis
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Generasi Dunia
 dataMigration:
-  apply: Terapkan Pengaturan
+  apply: Mulai migrasi
   placeholder: Silakan klik di sini untuk memilih direktori
-  setRootCause: Anda akan kehilangan data Anda (Peta, Paket Sumber Daya, Mod) jika Anda menutup Peluncur pada proses ini!
-  setRootDescription: Ini akan mengubah folder data utama dari peluncur ini dan minecraft.
-  setRootTitle: Atur ke lokasi penyimpanan baru
+  setRootCause: Anda akan kehilangan data (peta, paket sumber daya, mod) jika menutup peluncur selama proses migrasi!
+  setRootDescription: Ini akan mengubah lokasi penyimpanan peluncur.
+  setRootTitle: Ubah lokasi penyimpanan
   unknownError: Kesalahan Tidak Dikenal! Silakan coba lagi atau hubungi pengembang!
-  waitReload: Memigrasikan data. Harap jangan tutup Peluncur atau Anda akan kehilangan data Anda.
+  waitReload: Memigrasikan data... Jangan tutup peluncur atau data Anda akan hilang.
 delete:
   name: Hapus {name}
   'no': Tidak
@@ -505,12 +506,12 @@ commandPalette:
   empty: Ketik untuk mencari.
   noResults: Tidak ada hasil yang cocok.
   searching: Mencari…
-  hintNavigate: navigasi
-  hintInvoke: jalankan
-  hintEnter: masuk
-  hintBack: kembali
-  hintClose: tutup
-  hintAskAgent: tanya Agent
+  hintNavigate: Navigasi
+  hintInvoke: Jalankan
+  hintEnter: Masuk
+  hintBack: Kembali
+  hintClose: Tutup
+  hintAskAgent: Tanya Agent
 feedback:
   channel: Saluran
   description: Saya menemukan Bug atau saya ingin memberikan saran
@@ -548,6 +549,7 @@ gameType:
   survival: Mode Kelangsungan Hidup
 help: Bantuan
 home: Beranda
+import: Impor
 importModpack:
   fromFileSubtitle: Pilih berkas .zip atau .mrpack
   fromUrl: Dari tautan / URL...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: Dalam Tiga Hari
   today: Hari Ini
 instanceAutoGroup:
-  title: "Urutkan otomatis ke dalam folder"
-  subtitle: "Pilih cara mengatur instans Anda di bilah sisi & «Milik Saya»"
-  autoRouteTitle: "Urutkan otomatis instans baru saat dibuat / diunduh"
-  autoRouteDescription: "Modpack yang baru diimpor atau diunduh akan otomatis dimasukkan ke folder yang sesuai."
-  strategySection: "Strategi Pengelompokan"
-  byModloader: "Berdasarkan Modloader"
-  byModloaderDescription: "Kelompokkan instans berdasarkan Forge, Fabric, NeoForge, Quilt, Vanilla, dan Bedrock."
-  byVersion: "Berdasarkan Versi Minecraft"
-  byVersionDescription: "Kelompokkan instans berdasarkan generasi rilis, terbaru terlebih dahulu."
-  bySource: "Berdasarkan Platform & Sumber"
-  bySourceDescription: "Kelompokkan instans berdasarkan Modrinth, CurseForge, FTB, Server, atau Kustom."
-  active: "Aktif"
-  ungroupAll: "Batalkan Semua Grup"
-  sortAllNow: "Urutkan Semua Sekarang"
+  title: 'Urutkan otomatis ke dalam folder'
+  subtitle: 'Pilih cara mengatur instans Anda di bilah sisi & «Milik Saya»'
+  autoRouteTitle: 'Urutkan otomatis instans baru saat dibuat / diunduh'
+  autoRouteDescription: 'Modpack yang baru diimpor atau diunduh akan otomatis dimasukkan ke folder yang sesuai.'
+  strategySection: 'Strategi Pengelompokan'
+  byModloader: 'Berdasarkan Modloader'
+  byModloaderDescription: 'Kelompokkan instans berdasarkan Forge, Fabric, NeoForge, Quilt, Vanilla, dan Bedrock.'
+  byVersion: 'Berdasarkan Versi Minecraft'
+  byVersionDescription: 'Kelompokkan instans berdasarkan generasi rilis, terbaru terlebih dahulu.'
+  bySource: 'Berdasarkan Platform & Sumber'
+  bySourceDescription: 'Kelompokkan instans berdasarkan Modrinth, CurseForge, FTB, Server, atau Kustom.'
+  active: 'Aktif'
+  ungroupAll: 'Batalkan Semua Grup'
+  sortAllNow: 'Urutkan Semua Sekarang'
 
 instanceDiscover:
   gameFolder: Temukan {count} folder game
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: Galeri
   gameVersions:
     name: Versi Game
+    snapshots: Snapshot
+    releases: Rilis
+    oldVersions: Versi alfa / beta (sebelum 1.0)
   headers:
     status: Statistik
     support: Mendukung
@@ -1363,6 +1368,7 @@ modrinth:
     name: Mod Loader
   modpackSource:
     source: Sumber
+  otherVersions: Versi Lain
   projectId: ID Proyek
   projectMembers: Anggota Proyek
   projectType:
@@ -1460,7 +1466,7 @@ multiplayer:
   initiateConnection: Mulai Koneksi
   joinConnection: Jika rekan Anda telah memulai koneksi, Anda perlu bergabung ke Koneksi.
   joinManual: Gabung
-  joinOrCreateGroup: Gabung/Buat Grup
+  joinOrCreateGroup: Gabung / Buat Grup
   joinOrCreateGroupHint: Dapatkan ID grup dari teman Anda atau buat grup
   kernel: Kernel P2P
   kernelDescription: Gunakan WebRTC bawaan atau node-datachannel. Hanya beralih jika koneksi P2P terkadang menyebabkan jendela peluncur crash.
@@ -1760,6 +1766,7 @@ screenshots:
   searchPlaceholder: Cari berdasarkan nama...
   noSearchResults: Tidak ada tangkapan layar yang cocok
   noSearchResultsHint: Coba sesuaikan kueri penelusuran Anda
+  showInFolder: Tampilkan di Folder
   sort: Urutkan
   sortDateDesc: Terbaru lebih dulu
   sortDateAsc: Terlama lebih dulu
@@ -1993,10 +2000,10 @@ server:
   versionHint: Versi Minecraft Untuk Di-ping
   worldPreserve: Pertahankan dunia target
 serverStatus:
-  nohost: §4Tidak dapat menemukan host!
+  nohost: Tidak dapat menemukan host!
   ping: Ping...
-  refuse: §4Server menolak!
-  timeout: §4Batas waktu koneksi server habis!
+  refuse: Server menolak!
+  timeout: Batas waktu koneksi server habis!
 setting:
   aboutLauncherNotice: BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI OLEH ATAU TERKAIT DENGAN MOJANG ATAU MICROSOFT.
   about: Tentang
@@ -2053,19 +2060,22 @@ setting:
   backgroundVideoDescription: Pilih atau bersihkan video
   backgroundVideoUrl: URL Video
   backgroundVideoUrlPlaceholder: Masukkan URL HTTP/HTTPS untuk video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: seret untuk menyesuaikan volume
-  browseRoot: Telusuri
+  backgroundVideoVolume: Volume video
+  backgroundVideoVolumeDescription: Seret untuk menyesuaikan volume video
+  changeRootLocation: Ubah
   checkUpdate: Periksa Pembaruan
   colorTheme:
-    appBarColor: Bilah Aplikasi
+    appBarColor: Warna Bilah Aplikasi
+    borderColor: Warna Bingkai
     backgroundColor: Warna Latar Belakang
     cardColor: Warna Kartu
+    dialogColor: Warna Dialog
+    fontColor: Warna Font
     description: Ubah warna dalam tema
     errorColor: Warna Kesalahan
     name: Warna Tema dan Kabur
     primaryColor: Warna Utama
-    sideBarColor: Bilah Samping
+    sideBarColor: Warna Bilah Samping
     warningColor: Warna Peringatan
   customCss:
     advancedDescription: Tindih gaya peluncur saat ini dengan CSS Anda sendiri.
@@ -2099,6 +2109,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Opsi ini akan menetapkan GPU khusus ke proses Minecraft.
   enableDiscord: Aktifkan Discord Presence
   enableDiscordDescription: Ini akan memperbarui status Discord ke peluncur
+  enableSandbox: Aktifkan Sandbox Proses
+  enableSandboxDescription: Isolasi proses Minecraft menggunakan sandbox OS (AppContainer / Seatbelt / Bubblewrap) untuk melindungi file sensitif.
   enterUrl: Masukkan URL
   exportSettings: Ekspor Pengaturan
   exportSettingsHint: Simpan pengaturan saat ini ke berkas
@@ -2131,12 +2143,14 @@ setting:
     focus: Tata Letak Fokus
   layoutDescription: Pilih gaya antarmuka yang Anda sukai
   layoutTitle: Tata Letak Antarmuka
+  expandNewInstances: 'Buka instance baru dalam tampilan diperluas'
+  expandNewInstancesDescription: 'Instance baru dibuka dengan dasbor diperluas. Tata letak instance yang sudah ada tidak berubah.'
   linuxEnableDedicatedGPUOptimization: Penetapan prosesor grafis khusus
   linuxEnableDedicatedGPUOptimizationDescription: Opsi ini menetapkan GPU khusus ke proses Minecraft.
   linuxTitlebar: Bilah judul bawaan
   linuxTitlebarDescription: Gunakan bilah judul linux bawaan untuk peluncur
   livePreview: Pratinjau Langsung
-  location: Lokasi Penyimpanan
+  location: Lokasi penyimpanan
   manualUpdateHint: Versi tidak dapat diperbarui secara otomatis. Silakan unduh peluncur kembali dari situs web resmi!
   maunalUpdateHint: Versi tidak dapat diperbarui otomatis. Silakan unduh ulang peluncur dari situs web!
   maxSockets: Per Host
@@ -2169,6 +2183,8 @@ setting:
   resetAllSettingsSuccess: Semua pengaturan telah diatur ulang. Peluncur akan dimulai ulang.
   resetSettingsError: 'Kesalahan saat mengatur ulang pengaturan: {error}'
   resetToDefault: Atur Ulang ke Default
+  resetTheme: Atur Ulang Tema
+  resetThemeConfirm: Atur ulang warna dan pengaturan keburaman tema ke nilai default? Pengaturan tema lainnya tidak akan berubah.
   select: Pilih
   setAsBackground:
     failed: Gagal menetapkan gambar latar belakang
@@ -2181,7 +2197,7 @@ setting:
   settingsImported: Pengaturan berhasil diimpor
   settingsReloadHint: Peluncur akan dimulai ulang untuk menerapkan semua pengaturan.
   showNewsHeader: Tampilkan kembali bagian Berita
-  showRoot: Tampilkan
+  showRootLocation: Tampilkan
   sidebarAlign: Penyelarasan Bilah Samping
   sidebarAutoHide: Sembunyikan Otomatis Bilah Samping
   sidebarAutoHideHint: Sembunyikan bilah samping secara otomatis dan tampilkan saat didekati mouse
@@ -2210,8 +2226,6 @@ setting:
   sidebarShowDividersHint: Tampilkan garis pemisah antar bagian bilah samping
   sidebarShowInstances: Tampilkan Daftar Instansi
   sidebarShowInstancesHint: Tampilkan instansi dan folder Anda langsung di dalam bilah samping
-  sidebarShowBackButton: Tampilkan Tombol Kembali
-  sidebarShowBackButtonHint: Tampilkan tombol navigasi kembali di bagian atas bilah samping
   sidebarShowAddInstance: Tampilkan Tombol Tambah Instansi
   sidebarShowAddInstanceHint: Tampilkan tombol buat instansi cepat (+) di bilah samping
   sidebarNotchStyle: Gaya Dock Notch
@@ -2240,8 +2254,6 @@ setting:
   sidebarIconSize: Ukuran Ikon
   sidebarItemGap: Jarak Ikon
   sidebarCornerRadius: Radius Sudut
-  sidebarBgOpacity: Opasitas Latar Belakang
-  sidebarBgBlur: Intensitas Buram
   sidebarIndicatorStyle: Indikator Aktif
   sidebarIndicatorPill: Pil
   sidebarIndicatorGlow: Cahaya
@@ -2326,8 +2338,8 @@ setting:
   appImageSelfMode: Dikelola mandiri oleh XMCL (saya mengelola AppImage ini)
   appImageAutoDownload: Unduh pembaruan secara otomatis
   appImageAutoInstall: Pasang pembaruan yang diunduh saat keluar
-  appImageExternalUpdateHint: Jika dipasang melalui Shelly atau pengelola lain, perbarui di sana dan pertahankan mode eksternal. Jika tidak, ganti AppImage sendiri di jalur yang ada. XMCL tidak mengunduh atau memasang pembaruan dalam mode eksternal.
-  appImageSelfUpdateHint: Hanya pilih kelola mandiri untuk AppImage yang Anda kelola sendiri. Pembaruan bawaan memerlukan jalur absolut tanpa nomor versi di nama berkas (misalnya xmcl.AppImage). Jika nama berisi versi seperti 0.73.0, tutup XMCL dan ubah nama berkas.
+  appImageExternalUpdateHint: Jika dipasang melalui pengelola aplikasi, perbarui di sana dan pertahankan mode eksternal. Jika tidak, ganti sendiri AppImage pada jalurnya saat ini. Dalam mode eksternal, XMCL tidak mengunduh atau memasang pembaruan dan tidak mengubah catatan pengelola aplikasi atau entri desktop.
+  appImageSelfUpdateHint: Pilih kelola mandiri hanya untuk AppImage yang Anda kelola sendiri, bukan yang dikelola oleh pengelola aplikasi. Pembaruan bawaan memerlukan jalur absolut AppImage tanpa nomor versi dalam nama berkas (misalnya xmcl.AppImage). Jika namanya mengandung versi seperti 0.73.0, tutup XMCL, ubah sendiri nama berkas, perbarui entri desktop Anda agar menggunakan jalur tetap tersebut, lalu jalankan kembali aplikasi. Sampai saat itu pembaruan tetap dilakukan secara manual. XMCL tidak akan mengubah nama berkas untuk Anda. Setelah mengubah mode, periksa pembaruan lagi.
 settingLabel:
   global: Global
   globalHint: Pengaturan ini akan mengikuti pengaturan global
@@ -2383,7 +2395,19 @@ shaderPack:
   showDirectory: Tampilkan direktori paket shader
   showFile: Tampilkan paket shader ini di folder
   'off': 'Off'
+  translate:
+    badge: "Terjemahan"
+    dirInstance: "instans ini"
+    dirShared: "instans ini dan folder bersama"
+    shareLinkedHint: "Instans ini sudah membagikan folder shaderpacks-nya; salinan ditulis langsung ke sana."
+    shareLocalHint: "Tidak dicentang — salinan hanya disimpan di folder shaderpacks instans ini."
+    shareNotLinkedHint: "Dicentang — salinan tambahan dibuat di folder bersama untuk instans lain; instans ini tetap menampilkannya."
+    shareTitle: "Bagikan paket shader terjemahan"
+    writtenTo: "Membuat {file} di {dir} dengan {count} terjemahan baru"
+    disclosure: "Memulai akan mengirim entri bahasa paket shader yang belum ada ke penyedia AI yang dikonfigurasi. File asli tetap tidak berubah. Pilih ZIP terjemahan di dalam game untuk menggunakannya. Menerjemahkan ulang akan menimpa salinan dengan nama yang sama."
 shared:
+  collapse: Ciutkan
+  expand: Perluas
   defaultOption: Bawaan
   pressKeyCombination: Tekan kombinasi tombol...
   add: Tambah
@@ -2408,6 +2432,7 @@ shared:
   installed: Terpasang
   keepSelected: Pertahankan yang Terpilih
   manage: Kelola
+  more: "Lainnya"
   name: Nama
   next: Berikutnya
   'no': Tidak
@@ -2418,7 +2443,9 @@ shared:
   remove: Hapus
   save: Simpan
   search: Cari
+  select: "Pilih"
   server: Server
+  showInFolder: Tampilkan di Folder
   skipForNow: Lewati untuk saat ini
   upgrade: Perbarui
   'yes': Ya
@@ -2471,6 +2498,8 @@ task:
     queued: Antre
     running: Koneksi berjalan
     size: jumlah total
+    hosts: Host koneksi
+    speed: Kecepatan
   connections: Koneksi Jaringan
   empty: Tidak Ada Tugas Berjalan
   failed: Gagal
@@ -2781,12 +2810,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Masuk ke mode Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

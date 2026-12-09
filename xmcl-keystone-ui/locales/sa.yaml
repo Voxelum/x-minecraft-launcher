@@ -290,6 +290,7 @@ create: सृजतु
 curseforge:
   category: वर्गः
   createdDate: निर्माणतिथिः
+  favorites: प्रियाणि
   lastUpdate: अन्तिम-नवीकरणतिथिः
   releasedDate: प्रकाशनतिथिः
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: वेनिला+
   World Gen: संसारजननम्
 dataMigration:
-  apply: विकल्पं प्रयुङ्क्त
+  apply: स्थानान्तरणम् आरभताम्
   placeholder: निर्देशिकां चितुं कृपया अत्र नुदतु
-  setRootCause: यदि भवान् एतस्यां प्रक्रियायां प्रवर्तकं बन्दं करोति, तर्हि स्वकीयं दत्तं (मानचित्राणि, संसाधनसञ्चयाः, मोड्स च) हारयिष्यति!
-  setRootDescription: एतेन अस्याः प्रवर्तकस्य माइनक्राफ्ट् क्रीडायाः च मूलदत्तकोशः परिवर्तयिष्यते।
-  setRootTitle: नूतन-सङ्ग्रहस्थाने स्थापयतु
+  setRootCause: यदि भवान् स्थानान्तरणकाले प्रवर्तकं पिदधाति, तर्हि भवतः दत्तांशः (मानचित्राणि, संसाधनसञ्चयाः, मोड्स) नष्टः भविष्यति!
+  setRootDescription: एतेन प्रवर्तकस्य सञ्चयस्थानं परिवर्तिष्यते।
+  setRootTitle: सञ्चयस्थानं परिवर्तयतु
   unknownError: अज्ञातदोषः! कृपया पुनः प्रयतताम् अथवा विकासकेन सह सम्पर्कं करोतु!
-  waitReload: दत्तस्थानं स्थानान्तरयति। कृपया प्रवर्तकक्रीडां न पिदधातु, अन्यथा भवतः दत्तं नष्टं भवेत्।
+  waitReload: दत्तांशस्य स्थानान्तरणं प्रचलति... प्रवर्तकं मा पिदधातु, अन्यथा भवतः दत्तांशः नष्टः भविष्यति।
 delete:
   name: '{name} लोपयतु'
   'no': न
@@ -548,6 +549,7 @@ gameType:
   survival: अतिजीवनप्रणाली
 help: सहायता
 home: मुख्यम्
+import: आयात
 importModpack:
   fromFileSubtitle: .zip अथवा .mrpack सञ्चिकां चिनोतु
   fromUrl: सङ्केतात् / URL तः...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: दिनत्रये
   today: अद्य
 instanceAutoGroup:
-  title: "संपुटिकाषु स्वयमेव वर्गीकरणम्"
-  subtitle: "पार्श्वपट्टिकायां «मम वस्तूनि» भागे च स्वदृष्टान्तान् कथं संयोजयितुम् इच्छन्ति तत् वृणुध्वम्"
-  autoRouteTitle: "निर्माणे / अवतरणे नूतनदृष्टान्तानां स्वयमेव वर्गीकरणम्"
-  autoRouteDescription: "नूतनानि आयातितानि वा अवतारितानि वा मॉडसञ्चयानि स्वयमेव युक्ते संपुटिके स्थास्यन्ति।"
-  strategySection: "समूहीकरणनीतिः"
-  byModloader: "मॉडलोडर-अनुसारम्"
-  byModloaderDescription: "Forge, Fabric, NeoForge, Quilt, Vanilla तथा Bedrock द्वारा दृष्टान्तान् समूहीकुरुत।"
-  byVersion: "Minecraft-संस्करणानुसारम्"
-  byVersionDescription: "संस्करणपीढ्यानुसारं नूतनात् प्राक् दृष्टान्तान् समूहीकुरुत।"
-  bySource: "मञ्च-मूलानुसारम्"
-  bySourceDescription: "Modrinth, CurseForge, FTB, सेवकाः अथवा स्वेच्छानुसारं दृष्टान्तान् समूहीकुरुत।"
-  active: "सक्रियम्"
-  ungroupAll: "सर्वं विसमूहीकुरुत"
-  sortAllNow: "अधुना सर्वं वर्गीकुरुत"
+  title: 'संपुटिकाषु स्वयमेव वर्गीकरणम्'
+  subtitle: 'पार्श्वपट्टिकायां «मम वस्तूनि» भागे च स्वदृष्टान्तान् कथं संयोजयितुम् इच्छन्ति तत् वृणुध्वम्'
+  autoRouteTitle: 'निर्माणे / अवतरणे नूतनदृष्टान्तानां स्वयमेव वर्गीकरणम्'
+  autoRouteDescription: 'नूतनानि आयातितानि वा अवतारितानि वा मॉडसञ्चयानि स्वयमेव युक्ते संपुटिके स्थास्यन्ति।'
+  strategySection: 'समूहीकरणनीतिः'
+  byModloader: 'मॉडलोडर-अनुसारम्'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla तथा Bedrock द्वारा दृष्टान्तान् समूहीकुरुत।'
+  byVersion: 'Minecraft-संस्करणानुसारम्'
+  byVersionDescription: 'संस्करणपीढ्यानुसारं नूतनात् प्राक् दृष्टान्तान् समूहीकुरुत।'
+  bySource: 'मञ्च-मूलानुसारम्'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, सेवकाः अथवा स्वेच्छानुसारं दृष्टान्तान् समूहीकुरुत।'
+  active: 'सक्रियम्'
+  ungroupAll: 'सर्वं विसमूहीकुरुत'
+  sortAllNow: 'अधुना सर्वं वर्गीकुरुत'
 
 instanceDiscover:
   gameFolder: '{count} क्रीडाकोशान् अन्वेषयतु'
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: दीर्घिका
   gameVersions:
     name: क्रीडासंस्करणाणि
+    snapshots: पूर्वावलोकनानि
+    releases: प्रकाशितसंस्करणानि
+    oldVersions: अल्फा / बीटा संस्करणानि (१.० पूर्वम्)
   headers:
     status: आँकडा (Stats)
     support: समर्थनम्
@@ -1363,6 +1368,7 @@ modrinth:
     name: मोडलोडर
   modpackSource:
     source: स्रोतः
+  otherVersions: अन्यानि संस्करणानि
   projectId: प्रकल्प ID
   projectMembers: प्रकल्पसदस्याः
   projectType:
@@ -1758,6 +1764,7 @@ screenshots:
   searchPlaceholder: नाम्ना अन्विषतु...
   noSearchResults: मेलनं छायाचित्रं न प्राप्तम्
   noSearchResultsHint: स्व-अन्वेषणशब्दं परिवर्त्य प्रयतताम्
+  showInFolder: निर्देशिकायां दर्शयतु
   sort: क्रमयतु
   sortDateDesc: नूतनतमं प्रथमम्
   sortDateAsc: पुरातनतमं प्रथमम्
@@ -1991,10 +1998,10 @@ server:
   versionHint: पिङ्ग् कर्तुं माइनक्राफ्ट् संस्करणम्
   worldPreserve: लक्ष्यलोकं रक्षतु
 serverStatus:
-  nohost: §4यजमानः न लब्धः!
+  nohost: यजमानः न लब्धः!
   ping: पिङ्ग्...
-  refuse: §4सेवाप्रदाता अस्वीकृतवान्!
-  timeout: §4सम्पर्ककालः समाप्तः!
+  refuse: सेवाप्रदाता अस्वीकृतवान्!
+  timeout: सम्पर्ककालः समाप्तः!
 setting:
   aboutLauncherNotice: इदम् आधिकारिकं MINECRAFT उत्पादं नास्ति। MOJANG अथवा MICROSOFT द्वारा अनुमोदितं सम्बद्धं वा नास्ति।
   about: विषये
@@ -2051,19 +2058,22 @@ setting:
   backgroundVideoDescription: चलचित्रं चिनोतु मार्जयतु वा
   backgroundVideoUrl: चलचित्रसङ्केतः
   backgroundVideoUrlPlaceholder: चलचित्राय HTTP/HTTPS सङ्केतं लिखतु
-  backgroundVideoVolume: ध्वनिप्रमाणम्
-  backgroundVideoVolumeDescription: ध्वनिप्रमाणसमायोजनाय कर्षतु
-  browseRoot: अन्वेषणम्
+  backgroundVideoVolume: चलच्चित्रस्य ध्वनिस्तरः
+  backgroundVideoVolumeDescription: चलच्चित्रस्य ध्वनिस्तरं समायोजयितुं कर्षतु
+  changeRootLocation: परिवर्तयतु
   checkUpdate: नवीकरणं परीक्षताम्
   colorTheme:
-    appBarColor: अनुप्रयोगपट्टिका
+    appBarColor: अनुप्रयोगपट्टिकावर्णः
+    borderColor: सीमावर्णः
     backgroundColor: पृष्ठभूमिवर्णः
     cardColor: पत्रवर्णः
+    dialogColor: संवादवर्णः
+    fontColor: अक्षरवर्णः
     description: प्रसङ्गे वर्णान् परिवर्तयतु
     errorColor: दोषवर्णः
     name: प्रसङ्गवर्णः अस्पष्टता च
     primaryColor: मुख्यवर्णः
-    sideBarColor: पार्श्वपट्टिका
+    sideBarColor: पार्श्वपट्टिकावर्णः
     warningColor: चेतावनीवर्णः
   customCss:
     advancedDescription: स्वकीयेन CSS द्वारा प्रचालकस्य वर्तमानशैलीम् अधिलिखतु।
@@ -2097,6 +2107,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: एषः विकल्पः माइनक्राफ्ट् प्रप्रक्रिये विशिष्टं GPU विनियुङ्क्ते।
   enableDiscord: Discord सक्रियं करोतु
   enableDiscordDescription: एतेन Discord स्थितिः प्रवर्तके नवीक्रियते
+  enableSandbox: प्रक्रिया-सिकताकोष्ठं सक्रियं कुरु
+  enableSandboxDescription: संवेदनशीलसञ्चिकानां रक्षणाय प्रचालनतन्त्रस्य सिकताकोष्ठेन (AppContainer / Seatbelt / Bubblewrap) Minecraft प्रक्रियाः पृथक् कुरु।
   enterUrl: URL लिखतु
   exportSettings: विकल्पान् निर्यातयतु
   exportSettingsHint: वर्तमानविकल्पान् सञ्चिकायां रक्षतु
@@ -2129,12 +2141,14 @@ setting:
     focus: केन्द्रितं विन्यासम्
   layoutDescription: इच्छितं विन्यासप्रकारं चिनोतु
   layoutTitle: अन्तराफलकविन्यासः
+  expandNewInstances: 'नूतनान् दृष्टान्तान् विस्तृतदृश्ये उद्घाटयतु'
+  expandNewInstancesDescription: 'नूतनाः दृष्टान्ताः विस्तृतफलके उद्घटन्ते। वर्तमानदृष्टान्तानां विन्यासः अपरिवर्तितः तिष्ठति।'
   linuxEnableDedicatedGPUOptimization: विशिष्टस्य चित्रसंसाधकस्य (GPU) विनियोगः
   linuxEnableDedicatedGPUOptimizationDescription: एषः विकल्पः माइनक्राफ्ट् प्रक्रिये विशिष्टं GPU विनियुङ्क्ते।
   linuxTitlebar: प्राकृतिकशीर्षकपट्टिका
   linuxTitlebarDescription: प्रवर्तके लिनक्स शीर्षकपट्टिकां प्रयुङ्क्त
   livePreview: सजीवपूर्वावलोकनम्
-  location: सङ्ग्रहस्थानम्
+  location: सञ्चयस्थानम्
   manualUpdateHint: संस्करणं स्वयमेव नवीकर्तुं न शक्यते। कृपया मुख्यजालस्थानात् पुनः प्रवर्तकम् अवतारयतु!
   maunalUpdateHint: संस्करणं स्वयं नवीकृतं न भवितुं शक्नोति। जालस्थानात् पुनः अवतारयतु!
   maxSockets: प्रति यजमानः
@@ -2167,6 +2181,8 @@ setting:
   resetAllSettingsSuccess: सर्वे विकल्पाः पुनः स्थापिताः। प्रवर्तकः पुनः आरप्स्यते।
   resetSettingsError: 'विकल्पपुनःस्थापने दोषः: {error}'
   resetToDefault: पूर्वनिर्धारितरूपेण पुनः स्थापयतु
+  resetTheme: प्रसङ्गं पुनः स्थापयतु
+  resetThemeConfirm: प्रसङ्गस्य वर्णान् अस्पष्टतायाः विन्यासांश्च पूर्वनिर्धारितरूपेण पुनः स्थापयतु किम्? अन्ये प्रसङ्गविन्यासाः न परिवर्तिष्यन्ते।
   select: चिनोतु
   setAsBackground:
     failed: पृष्ठभूमिचित्रव्यवस्थापने विफलीभूतम्
@@ -2179,7 +2195,7 @@ setting:
   settingsImported: विकल्पाः सफलीभूतं आयातिताः
   settingsReloadHint: सर्वविकल्पप्रयोगाय प्रवर्तकः पुनः आरप्स्यते।
   showNewsHeader: वृत्तान्तप्रदर्शनं दर्शयतु
-  showRoot: दर्शयतु
+  showRootLocation: दर्शयतु
   sidebarAlign: पार्श्वपट्टिकासमायोजनम्
   sidebarAutoHide: पार्श्वपट्टिकां स्वयमेव गोपयतु
   sidebarAutoHideHint: पार्श्वपट्टिकां स्वयं गोपयित्वा स्पर्शकाले दर्शयतु
@@ -2208,8 +2224,6 @@ setting:
   sidebarShowDividersHint: पार्श्वपट्टिकाविभागानां मध्ये विभाजकरेखाः दर्शयतु
   sidebarShowInstances: क्षणसूचीं दर्शयतु
   sidebarShowInstancesHint: स्वकीयान् क्षणान् पुटानि च साक्षात् पार्श्वपट्टिकायां दर्शयतु
-  sidebarShowBackButton: पृष्ठगमनपिञ्जं दर्शयतु
-  sidebarShowBackButtonHint: पार्श्वपट्टिकायाः शीर्षे नौचालनपृष्ठगमनपिञ्जं दर्शयतु
   sidebarShowAddInstance: क्षणयोजनपिञ्जं दर्शयतु
   sidebarShowAddInstanceHint: पार्श्वपट्टिकायां शीघ्रक्षणनिर्माणपिञ्जं (+) दर्शयतु
   sidebarNotchStyle: नॉच-संयोजनशैली
@@ -2238,8 +2252,6 @@ setting:
   sidebarIconSize: प्रतीकपरिमाणम्
   sidebarItemGap: प्रतीकान्तरालम्
   sidebarCornerRadius: कोणत्रिज्या
-  sidebarBgOpacity: पृष्ठभूमि-अपारदर्शिता
-  sidebarBgBlur: अस्पष्टतातीव्रता
   sidebarIndicatorStyle: सक्रियसूचकः
   sidebarIndicatorPill: गुलिका
   sidebarIndicatorGlow: दीप्तिः
@@ -2324,8 +2336,8 @@ setting:
   appImageSelfMode: XMCL स्वप्रबन्धितम् (अहम् अस्य AppImage स्वामी अस्मि)
   appImageAutoDownload: नवीनीकरणानि स्वयमेव अधोगच्छन्तु
   appImageAutoInstall: निर्गमने सति अधोगतानि नवीनीकरणानि स्थापयन्तु
-  appImageExternalUpdateHint: यदि Shelly अथवा अन्यप्रबन्धकेन स्थापितम्, तत्रैव नवीकुर्वन्तु बाह्यप्रकारं च रक्षन्तु। अन्यथा स्वयमेव AppImage प्रतिस्थापयन्तु।
-  appImageSelfUpdateHint: केवलं स्वप्रबन्धितस्य AppImage कृते एतत् चिनुत। अन्तर्निर्मितनवीनीकरणाय सञ्चिकानाम्नि संस्करणसंख्यारहितः पूर्णमार्गः आवश्यकः (यथा xmcl.AppImage)।
+  appImageExternalUpdateHint: यदि अनुप्रयोगप्रबन्धकेन स्थापितम्, तत्रैव नवीकुर्वन्तु बाह्यप्रकारं च रक्षन्तु। अन्यथा वर्तमानमार्गे स्थितं AppImage स्वयमेव प्रतिस्थापयन्तु। बाह्यप्रकारे XMCL नवीकरणानि न अवतारयति न संस्थापयति, अनुप्रयोगप्रबन्धकस्य अभिलेखान् कार्यपटलप्रविष्टीन् च न परिवर्तयति।
+  appImageSelfUpdateHint: केवलं स्वयमेव प्रबन्धितस्य AppImage कृते स्वप्रबन्धनं चिनुत, न तु अनुप्रयोगप्रबन्धकेन प्रबन्धितस्य। अन्तर्निर्मितनवीकरणाय AppImage इत्यस्य पूर्णमार्गः आवश्यकः, सञ्चिकानाम्नि च संस्करणसङ्ख्या न भवेत् (यथा xmcl.AppImage)। यदि नाम्नि 0.73.0 इव संस्करणं वर्तते, XMCL पिधाय सञ्चिकां स्वयमेव पुनर्नामयन्तु, स्वकीयकार्यपटलप्रविष्टिं तस्मिन् स्थिरमार्गे अद्यतनीकृत्य अनुप्रयोगं पुनः आरभन्तु। तावत् नवीकरणानि हस्तेन कर्तव्यानि। XMCL युष्मदर्थं सञ्चिकाः न पुनर्नामयति। प्रकारपरिवर्तनानन्तरं नवीकरणानि पुनः परीक्षन्ताम्।
 settingLabel:
   global: वैश्विकम्
   globalHint: एषः विकल्पः वैश्विकविकल्पम् अनुसरेत्
@@ -2381,7 +2393,19 @@ shaderPack:
   showDirectory: छायाकारनिर्देशिकां दर्शयतु
   showFile: कोशे एतं छायाकारसञ्चयं दर्शयतु
   'off': 'Off'
+  translate:
+    badge: "अनूदितम्"
+    dirInstance: "अस्मिन् उदाहरणे"
+    dirShared: "अस्मिन् उदाहरणे तथा साझा-पुटके"
+    shareLinkedHint: "एतत् उदाहरणं पूर्वमेव स्वकीयं shaderpacks पुटकं साझं करोति; प्रतिलिपिः साक्षात् तत्रैव लिख्यते।"
+    shareLocalHint: "अचिह्नितम् — प्रतिलिपिः केवलम् अस्य उदाहरणस्य shaderpacks पुटके रक्ष्यते।"
+    shareNotLinkedHint: "चिह्नितम् — अन्येषाम् उदाहरणानां कृते साझा-पुटके अतिरिक्तप्रतिलिपिः निर्मीयते; अस्मिन् उदाहरणे अपि सा दृश्यते।"
+    shareTitle: "अनूदितं शेडर-संकुलं साझं करोतु"
+    writtenTo: "{dir} मध्ये {count} नूतनैः अनुवादैः सह {file} निर्मितम्"
+    disclosure: "आरम्भे शेडर-संकुलस्य अनुपलब्धभाषाप्रविष्टयः भवतः विन्यस्तं AI-प्रदातारं प्रति प्रेष्यन्ते। मूलसञ्चिका अपरिवर्तिता तिष्ठति। उपयोगाय क्रीडायाम् अनूदितं ZIP चिनोतु। पुनः अनुवादः समाननाम्नीं प्रतिलिपिम् अधिलिखति।"
 shared:
+  collapse: संकोचयतु
+  expand: विस्तारयतु
   defaultOption: पूर्वनिर्धारितम्
   pressKeyCombination: कुञ्जीसंयोजनं नुदतु...
   add: योजयतु
@@ -2406,6 +2430,7 @@ shared:
   installed: संस्थापितम्
   keepSelected: क्रीडासञ्चयः रक्षितः
   manage: प्रबन्धयतु
+  more: "अधिकम्"
   name: नाम
   next: अग्रिमम्
   'no': न
@@ -2416,7 +2441,9 @@ shared:
   remove: निष्कासयतु
   save: रक्षतु
   search: अन्वेषणम्
+  select: "चिनोतु"
   server: सेवाप्रदाता
+  showInFolder: निर्देशिकायां दर्शयतु
   skipForNow: इदानीं त्यजतु
   upgrade: नवीकरोतु
   'yes': आम्
@@ -2469,6 +2496,8 @@ task:
     queued: पङ्क्तिबद्धम्
     running: चलन् सम्पर्कः
     size: आहत्य सङ्ख्या
+    hosts: सम्पर्कातिथेयाः
+    speed: वेगः
   connections: जालसम्पर्काः
   empty: किमपि चलत् कार्यं नास्ति
   failed: विफलम्
@@ -2779,12 +2808,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture मोडं प्रविशन्तु
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -2957,8 +2986,8 @@ localCollection:
   noMatchingMods: भवतः अन्वेषणेन सह कोऽपि मोडः न मिलति
   addSelectedMods: '{count} मोड्स योजयतु'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

@@ -96,8 +96,6 @@ export interface SidebarSettings {
   iconSize: Ref<number>
   itemGap: Ref<number>
   cornerRadius: Ref<number>
-  bgOpacity: Ref<number>
-  bgBlur: Ref<number>
   lockLayout: Ref<boolean>
   indicatorStyle: Ref<SidebarIndicatorStyle>
   hoverEffect: Ref<SidebarHoverEffect>
@@ -105,7 +103,6 @@ export interface SidebarSettings {
   compact: Ref<boolean>
   showDividers: Ref<boolean>
   showInstances: Ref<boolean>
-  showBackButton: Ref<boolean>
   showAddInstanceButton: Ref<boolean>
   notchMaxInstances: Ref<number>
   notchShowTrigger: Ref<boolean>
@@ -164,8 +161,6 @@ export function useSidebarSettings(): SidebarSettings {
   const iconSize = useLocalStorage('sidebar_iconSize', 44, { writeDefaults: false })
   const itemGap = useLocalStorage('sidebar_itemGap', 4, { writeDefaults: false })
   const cornerRadius = useLocalStorage('sidebar_cornerRadius', 22, { writeDefaults: false })
-  const bgOpacity = useLocalStorage('sidebar_bgOpacity', 92, { writeDefaults: false })
-  const bgBlur = useLocalStorage('sidebar_bgBlur', 20, { writeDefaults: false })
   const lockLayout = useLocalStorage('sidebar_lockLayout', false, { writeDefaults: false })
   const indicatorStyle = useLocalStorage<SidebarIndicatorStyle>('sidebar_indicatorStyle', 'pill', { writeDefaults: false })
   const hoverEffect = useLocalStorage<SidebarHoverEffect>('sidebar_hoverEffect', 'scale', { writeDefaults: false })
@@ -173,7 +168,6 @@ export function useSidebarSettings(): SidebarSettings {
   const compact = useLocalStorage('sidebar_compact', false, { writeDefaults: false })
   const showDividers = useLocalStorage('sidebar_showDividers', true, { writeDefaults: false })
   const showInstances = useLocalStorage('sidebar_showInstances', true, { writeDefaults: false })
-  const showBackButton = useLocalStorage('sidebar_showBackButton', true, { writeDefaults: false })
   const showAddInstanceButton = useLocalStorage('sidebar_showAddInstanceButton', true, { writeDefaults: false })
   const notchMaxInstances = useLocalStorage('sidebar_notchMaxInstances', 6, { writeDefaults: false })
   const notchShowTrigger = useLocalStorage('sidebar_notchShowTrigger', true, { writeDefaults: false })
@@ -315,8 +309,6 @@ export function useSidebarSettings(): SidebarSettings {
     iconSize.value = 44
     itemGap.value = 4
     cornerRadius.value = 22
-    bgOpacity.value = 92
-    bgBlur.value = 20
     lockLayout.value = false
     indicatorStyle.value = 'pill'
     hoverEffect.value = 'scale'
@@ -324,7 +316,6 @@ export function useSidebarSettings(): SidebarSettings {
     compact.value = false
     showDividers.value = true
     showInstances.value = true
-    showBackButton.value = true
     showAddInstanceButton.value = true
     notchMaxInstances.value = 6
     notchShowTrigger.value = true
@@ -349,8 +340,6 @@ export function useSidebarSettings(): SidebarSettings {
     iconSize: iconSize.value,
     itemGap: itemGap.value,
     cornerRadius: cornerRadius.value,
-    bgOpacity: bgOpacity.value,
-    bgBlur: bgBlur.value,
     lockLayout: lockLayout.value,
     indicatorStyle: indicatorStyle.value,
     hoverEffect: hoverEffect.value,
@@ -358,7 +347,6 @@ export function useSidebarSettings(): SidebarSettings {
     compact: compact.value,
     showDividers: showDividers.value,
     showInstances: showInstances.value,
-    showBackButton: showBackButton.value,
     showAddInstanceButton: showAddInstanceButton.value,
     notchMaxInstances: notchMaxInstances.value,
     notchShowTrigger: notchShowTrigger.value,
@@ -391,8 +379,6 @@ export function useSidebarSettings(): SidebarSettings {
       if (typeof parsed.iconSize === 'number') iconSize.value = clampNumber(parsed.iconSize, 32, 56, 44)
       if (typeof parsed.itemGap === 'number') itemGap.value = clampNumber(parsed.itemGap, 0, 16, 4)
       if (typeof parsed.cornerRadius === 'number') cornerRadius.value = clampNumber(parsed.cornerRadius, 0, 28, 22)
-      if (typeof parsed.bgOpacity === 'number') bgOpacity.value = clampNumber(parsed.bgOpacity, 20, 100, 92)
-      if (typeof parsed.bgBlur === 'number') bgBlur.value = clampNumber(parsed.bgBlur, 0, 32, 20)
       if (typeof parsed.notchMaxInstances === 'number') notchMaxInstances.value = clampNumber(parsed.notchMaxInstances, 2, 12, 6)
       if (typeof parsed.notchHideDelay === 'number') notchHideDelay.value = clampNumber(parsed.notchHideDelay, 400, 4000, 1800)
       if (typeof parsed.autoHide === 'boolean') autoHide.value = parsed.autoHide
@@ -402,7 +388,6 @@ export function useSidebarSettings(): SidebarSettings {
       if (typeof parsed.compact === 'boolean') compact.value = parsed.compact
       if (typeof parsed.showDividers === 'boolean') showDividers.value = parsed.showDividers
       if (typeof parsed.showInstances === 'boolean') showInstances.value = parsed.showInstances
-      if (typeof parsed.showBackButton === 'boolean') showBackButton.value = parsed.showBackButton
       if (typeof parsed.showAddInstanceButton === 'boolean') showAddInstanceButton.value = parsed.showAddInstanceButton
       if (typeof parsed.notchShowTrigger === 'boolean') notchShowTrigger.value = parsed.notchShowTrigger
       if (parsed.notchFreePos === null) {
@@ -441,8 +426,6 @@ export function useSidebarSettings(): SidebarSettings {
     iconSize,
     itemGap,
     cornerRadius,
-    bgOpacity,
-    bgBlur,
     lockLayout,
     indicatorStyle,
     hoverEffect,
@@ -450,7 +433,6 @@ export function useSidebarSettings(): SidebarSettings {
     compact,
     showDividers,
     showInstances,
-    showBackButton,
     showAddInstanceButton,
     notchMaxInstances,
     notchShowTrigger,
@@ -481,3 +463,13 @@ export function useSidebarSettings(): SidebarSettings {
 export function useInjectSidebarSettings(): SidebarSettings {
   return injection(kSidebarSettings)
 }
+
+export function useClassicSidebarTooltipDirection(position: Ref<SidebarPosition>) {
+  return computed(() => position.value === 'right' ? 'left' : 'right')
+}
+
+export function getClassicSidebarWidth(iconSize: number, compact: boolean): number {
+  const effectiveItemSize = compact ? Math.max(32, iconSize - 6) : iconSize
+  return Math.max(58, effectiveItemSize + 28)
+}
+

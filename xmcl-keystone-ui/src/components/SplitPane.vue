@@ -211,13 +211,13 @@ function onMouseMove(e: MouseEvent) {
   cursor: col-resize;
 }
 
-.dark .splitter-pane-resizer.vertical:hover, .splitter-pane-resizer.vertical:active {
-  border-left: 5px solid hsla(0,0%,100%,.8);
-  border-right: 5px solid hsla(0,0%,100%,.8);
+.splitter-pane-resizer.vertical:hover, .splitter-pane-resizer.vertical:active {
+  border-left-color: rgba(var(--v-theme-on-surface), .8);
+  border-right-color: rgba(var(--v-theme-on-surface), .8);
 }
 
-.dark .splitter-pane-resizer.horizontal:hover, .splitter-pane-resizer.horizontal:active {
-  border-top: 5px solid hsla(0,0%,100%,.8);
-  border-bottom: 5px solid hsla(0,0%,100%,.8);
+.splitter-pane-resizer.horizontal:hover, .splitter-pane-resizer.horizontal:active {
+  border-top-color: rgba(var(--v-theme-on-surface), .8);
+  border-bottom-color: rgba(var(--v-theme-on-surface), .8);
 }
 </style>

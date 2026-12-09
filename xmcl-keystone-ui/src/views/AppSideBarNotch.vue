@@ -22,7 +22,7 @@
       <div
         ref="container"
         v-context-menu="getSidebarMenuItems"
-        class="sidebar-notch__container"
+        class="sidebar-notch__container theme-sidebar"
         :class="containerClasses"
         :style="containerStyles"
         @dragover.prevent
@@ -55,7 +55,7 @@
             :drag-over="dragOverId === item.id"
             :draggable="!lockLayout"
             @click="item.action?.()"
-            @contextmenu.prevent.stop="item.id === 'myStuff' ? onAccountContextMenu($event) : undefined"
+            @contextmenu="onItemContextMenu(item, $event)"
             @dragstart="onItemDragStart(item.id, $event)"
             @dragover.prevent="onItemDragOver(item.id)"
             @dragleave="onItemDragLeave(item.id)"
@@ -132,7 +132,7 @@
             :drag-over="dragOverId === item.id"
             :draggable="!lockLayout"
             @click="item.action?.()"
-            @contextmenu.prevent.stop="item.id === 'myStuff' ? onAccountContextMenu($event) : undefined"
+            @contextmenu="onItemContextMenu(item, $event)"
             @dragstart="onItemDragStart(item.id, $event)"
             @dragover.prevent="onItemDragOver(item.id)"
             @dragleave="onItemDragLeave(item.id)"
@@ -184,7 +184,7 @@ import { kUserContext } from '@/composables/user'
 import { vContextMenu } from '@/directives/contextMenu'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
-import { useEventListener } from '@vueuse/core'
+import { useEventListener, useWindowSize } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import AppSideBarAccountMenu from './AppSideBarAccountMenu.vue'
 import AppSideBarItemContent from './AppSideBarItemContent.vue'
@@ -221,12 +221,16 @@ const EDGE_SNAP_THRESHOLD = 44
 
 const accountMenu = ref<InstanceType<typeof AppSideBarAccountMenu>>()
 const container = ref<HTMLDivElement | null>(null)
+const { width: windowWidth, height: windowHeight } = useWindowSize()
 
-function onAccountContextMenu(event: MouseEvent) {
+function onItemContextMenu(item: SidebarItemMeta, event: MouseEvent) {
+  if (item.id !== 'myStuff') return
+  event.preventDefault()
+  event.stopPropagation()
   accountMenu.value?.open(event)
 }
 
-const { blurSidebar, sideBarColor } = injection(kTheme)
+const { borderRadiusEnabled } = injection(kTheme)
 const { instances } = injection(kInstances)
 const { gameProfile } = injection(kUserContext)
 const {
@@ -241,8 +245,6 @@ const {
   iconSize,
   itemGap,
   cornerRadius,
-  bgOpacity,
-  bgBlur,
   lockLayout,
   showBorder,
   showDividers,
@@ -290,6 +292,7 @@ const isHovered = ref(false)
 const isDraggingPanel = ref(false)
 const dragPreviewPos = ref<{ x: number; y: number } | null>(null)
 let hideTimeout: ReturnType<typeof setTimeout> | null = null
+let activeDragCleanup: (() => void) | null = null
 
 const {
   dragOverId,
@@ -313,10 +316,6 @@ const effectiveItemSize = computed(() => (compact.value ? Math.max(30, iconSize.
 const resolvedIconSize = computed(() => Math.max(16, Math.round(effectiveItemSize.value * 0.54)))
 const avatarDimension = computed(() => Math.max(22, effectiveItemSize.value - 12))
 const effectiveGap = computed(() => (compact.value ? Math.max(1, Math.floor(itemGap.value / 2)) : itemGap.value))
-const effectiveBlur = computed(() => bgBlur.value ?? blurSidebar.value)
-const effectiveBgColor = computed(() =>
-  `color-mix(in srgb, ${sideBarColor.value} ${bgOpacity.value}%, transparent)`,
-)
 
 const shouldHide = computed(() => !isFreeFloating.value && autoHide.value && !isHovered.value)
 
@@ -333,9 +332,13 @@ const wrapperClasses = computed(() => ({
 const freeWrapperStyles = computed(() => {
   const pos = dragPreviewPos.value ?? notchFreePos.value
   if (!pos) return undefined
+  const maxX = Math.max(8, windowWidth.value - 64)
+  const maxY = Math.max(32, windowHeight.value - 64)
+  const clampedX = Math.min(maxX, Math.max(8, pos.x))
+  const clampedY = Math.min(maxY, Math.max(32, pos.y))
   return {
-    left: `${pos.x}px`,
-    top: `${pos.y}px`,
+    left: `${clampedX}px`,
+    top: `${clampedY}px`,
   }
 })
 
@@ -368,15 +371,14 @@ const containerStyles = computed(() => {
   const originX = isFreeFloating.value
     ? 'top left'
     : `${isVertical.value ? position.value : (ORIGIN_H_MAP[align.value] || 'center')} ${isVertical.value ? (ORIGIN_V_MAP[align.value] || 'center') : position.value}`
+  const radiiEnabled = borderRadiusEnabled.value
 
   return {
-    backgroundColor: effectiveBgColor.value,
     transform: `scale(${scale.value / 100})`,
-    backdropFilter: `blur(${effectiveBlur.value}px)`,
     transformOrigin: originX,
     gap: `${effectiveGap.value}px`,
-    borderRadius: `${cornerRadius.value}px`,
-    '--notch-item-radius': ICON_SHAPE_RADIUS[iconShape.value],
+    borderRadius: radiiEnabled ? `${cornerRadius.value}px` : '0px',
+    '--notch-item-radius': radiiEnabled ? ICON_SHAPE_RADIUS[iconShape.value] : '0px',
     '--notch-item-size': `${effectiveItemSize.value}px`,
   }
 })
@@ -389,9 +391,9 @@ const tooltipDirection = computed(() => {
   if (isFreeFloating.value) {
     const pos = dragPreviewPos.value ?? notchFreePos.value
     if (isHorizontal.value) {
-      return pos && pos.y > window.innerHeight / 2 ? 'top' : 'bottom'
+      return pos && pos.y > windowHeight.value / 2 ? 'top' : 'bottom'
     }
-    return pos && pos.x > window.innerWidth / 2 ? 'left' : 'right'
+    return pos && pos.x > windowWidth.value / 2 ? 'left' : 'right'
   }
   return TOOLTIP_DIRECTION_MAP[position.value] || 'right'
 })
@@ -400,6 +402,7 @@ function onGripPointerDown(event: PointerEvent) {
   if (lockLayout.value || event.button !== 0 || !container.value) return
   event.preventDefault()
   clearHideTimer()
+  activeDragCleanup?.()
   const rect = container.value.getBoundingClientRect()
   const offsetX = event.clientX - rect.left
   const offsetY = event.clientY - rect.top
@@ -414,9 +417,21 @@ function onGripPointerDown(event: PointerEvent) {
     dragPreviewPos.value = { x: Math.round(x), y: Math.round(y) }
   }
 
-  const onUp = (e: PointerEvent) => {
+  const cleanup = () => {
     window.removeEventListener('pointermove', onMove)
     window.removeEventListener('pointerup', onUp)
+    window.removeEventListener('pointercancel', onCancel)
+    activeDragCleanup = null
+  }
+
+  const onCancel = () => {
+    cleanup()
+    isDraggingPanel.value = false
+    dragPreviewPos.value = null
+  }
+
+  const onUp = (e: PointerEvent) => {
+    cleanup()
     const finalPos = dragPreviewPos.value
     isDraggingPanel.value = false
     dragPreviewPos.value = null
@@ -439,8 +454,10 @@ function onGripPointerDown(event: PointerEvent) {
     }
   }
 
+  activeDragCleanup = cleanup
   window.addEventListener('pointermove', onMove)
   window.addEventListener('pointerup', onUp)
+  window.addEventListener('pointercancel', onCancel)
 }
 
 function clearHideTimer() {
@@ -487,7 +504,10 @@ watch([autoHide, align, position, scale], ([newAutoHide]) => {
   }
 })
 
-onBeforeUnmount(clearHideTimer)
+onBeforeUnmount(() => {
+  clearHideTimer()
+  activeDragCleanup?.()
+})
 
 const { groups, group, edit } = useInstanceGroup()
 const defaultColor = useInstanceGroupDefaultColor()
@@ -539,18 +559,18 @@ const instanceItems = computed(() => {
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--left {
   left: 0;
-  top: 0;
+  top: 28px;
   bottom: 0;
 }
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--right {
   right: 0;
-  top: 0;
+  top: 28px;
   bottom: 0;
 }
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--top {
-  top: 24px;
+  top: 30px;
   left: 0;
   right: 0;
   z-index: 102;
@@ -633,8 +653,8 @@ const instanceItems = computed(() => {
 
 .trigger--top {
   top: 0;
-  left: 80px;
-  right: 120px;
+  left: 256px;
+  right: 256px;
   height: 52px;
 }
 
@@ -704,7 +724,7 @@ const instanceItems = computed(() => {
 .sidebar-notch--vertical {
   flex-direction: column;
   min-height: 100%;
-  padding: 22px 8px;
+  padding: 8px;
 }
 
 .sidebar-notch--horizontal {
@@ -725,7 +745,7 @@ const instanceItems = computed(() => {
   display: flex;
   align-items: center;
   padding: 8px 6px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.14);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.14));
   box-shadow: 0 10px 34px rgba(0, 0, 0, 0.36);
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.25s ease, padding 0.25s ease, background-color 0.25s ease;
   pointer-events: auto;
@@ -825,8 +845,7 @@ const instanceItems = computed(() => {
 }
 
 .sidebar-notch__divider {
-  background: currentColor;
-  opacity: 0.14;
+  background: var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   border-radius: 1px;
   flex-shrink: 0;
 }

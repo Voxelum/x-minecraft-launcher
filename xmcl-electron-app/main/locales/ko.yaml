@@ -12,6 +12,7 @@ quit: 종료
 relaunch: 재실행
 showDiagnosis: 진단 표시
 showLauncher: 런처 표시
+enterBigPicture: Big Picture 모드
 showLogsFolder: 로그 폴더 표시
 task:
   continue: 런처에서 보기

@@ -3,16 +3,12 @@
     <v-menu v-if="layout.length === 0">
       <template #activator="{ props }">
         <div class="flex min-h-40 items-center justify-center">
-          <v-btn
-            v-bind="props"
-            variant="text"
-            size="small"
-            prepend-icon="visibility"
-          >
+          <v-btn v-bind="props" variant="text" size="small" prepend-icon="visibility">
             {{ t('instance.showHiddenCards') }}
           </v-btn>
         </div>
       </template>
+
       <v-list density="compact">
         <v-list-item
           v-for="card in hiddenCards"
@@ -26,6 +22,7 @@
         </v-list-item>
       </v-list>
     </v-menu>
+
     <GridLayout
       v-else
       class="z-1"
@@ -55,41 +52,42 @@
         @container-resized="onResized"
         @resized="onResized"
       >
-        <HomeModCard
-          v-if="isType(item.i, CardType.Mod)"
-          :row-count="modRowCount"
-          :row="item.h - 4"
-        />
+        <HomeModCard v-if="isType(item.i, CardType.Mod)" />
+
         <HomeResourcePacksCard
           v-else-if="isType(item.i, CardType.ResourcePack)"
           :row-count="resourcePackRowCount"
           :row="item.h - 4"
         />
+
         <HomeShaderPackCard v-else-if="isType(item.i, CardType.ShaderPack)" />
+
         <HomeBlueprintCard v-else-if="isType(item.i, CardType.Blueprint)" />
+
         <HomeSavesCard
           v-else-if="isType(item.i, CardType.Save)"
           :row-count="saveRowCount"
           :row="item.h - 4"
         />
+
         <HomeScreenshotCard
           v-else-if="isType(item.i, CardType.Screenshots)"
           :height="screenshotHeight"
           :instance="instance"
           persistent
         />
+
         <HomeServerCard
           v-else-if="isType(item.i, CardType.Server)"
           :server-key="getParam(item.i)"
         />
-        <HomeWorldCard
-          v-else-if="isType(item.i, CardType.World)"
-          :world="getParam(item.i)"
-        />
+
+        <HomeWorldCard v-else-if="isType(item.i, CardType.World)" :world="getParam(item.i)" />
       </GridItem>
     </GridLayout>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { ContextMenuItem } from '@/composables/contextMenu'
 import {
@@ -230,7 +228,11 @@ const DEFAULTS: Record<Breakpoint, Partial<Record<CardType, GridGeom>>> = {
 }
 
 const STORE_KEY = 'homeCardsState'
-const cardStates = useLocalStorage<Record<string, Record<string, CardMeta>>>(STORE_KEY, {}, { deep: false, writeDefaults: false })
+const cardStates = useLocalStorage<Record<string, Record<string, CardMeta>>>(
+  STORE_KEY,
+  {},
+  { deep: false, writeDefaults: false },
+)
 const cardState = computed(() => cardStates.value[instancePath.value] ?? {})
 
 function setCardState(instance: string, state: Record<string, CardMeta>) {
@@ -244,15 +246,17 @@ function getBreakpoint(width: number): Breakpoint {
   return 'xs'
 }
 
-
-
 /**
  * Card types that start hidden. Per-world / per-server cards are opt-in: the
  * grid would otherwise fill up with one card per save and per server. They only
  * appear once the user explicitly shows them from the context menu (which sets
  * `hidden = false`). Blueprints are likewise opt-in.
  */
-const DEFAULT_HIDDEN_TYPES = new Set<CardType>([CardType.World, CardType.Server, CardType.Blueprint])
+const DEFAULT_HIDDEN_TYPES = new Set<CardType>([
+  CardType.World,
+  CardType.Server,
+  CardType.Blueprint,
+])
 
 /** Whether a card is currently hidden, honouring the per-type default. */
 function isHidden(card: CardDescriptor): boolean {
@@ -356,7 +360,11 @@ const persist = useDebounceFn((instance: string, bp: Breakpoint, items: GridItem
 }, 500)
 
 function onLayoutUpdated() {
-  persist(instancePath.value, currentBreakpoint.value, layout.value.map((item) => ({ ...item })))
+  persist(
+    instancePath.value,
+    currentBreakpoint.value,
+    layout.value.map((item) => ({ ...item })),
+  )
 }
 
 // The home view is not kept alive, so navigating away unmounts this component.
@@ -385,12 +393,15 @@ const onResized = (i: string, newH: number, newW: number, newHPx: number, newWPx
       screenshotHeight.value = Number(newHPx)
     }
   }
-  persist(instancePath.value, currentBreakpoint.value, layout.value.map((item) => ({ ...item })))
+  persist(
+    instancePath.value,
+    currentBreakpoint.value,
+    layout.value.map((item) => ({ ...item })),
+  )
 }
 
 const getRowCount = (width: number) => (width ? Math.floor((width - 34) / 30) : 7)
 const resourcePackRowCount = computed(() => getRowCount(containerWidths[CardType.ResourcePack]))
-const modRowCount = computed(() => getRowCount(containerWidths[CardType.Mod]))
 const saveRowCount = computed(() => getRowCount(containerWidths[CardType.Save]))
 
 function hideCard(id: string) {
@@ -496,7 +507,7 @@ function getBackgroundMenu(): ContextMenuItem[] {
   filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.26));
 }
 
-.vgl-layout .vgl-item:not(.vgl-item--placeholder):not(.vgl-item--dragging) > .v-card  {
+.vgl-layout .vgl-item:not(.vgl-item--placeholder):not(.vgl-item--dragging) > .v-card {
   border: var(--card-subsection-border);
   transition: border-color 0.5s ease;
 }

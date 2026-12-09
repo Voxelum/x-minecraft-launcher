@@ -7,7 +7,7 @@
   >
     <div class="bp-subpage-card !m-0 !p-6 max-h-[85vh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center justify-between pb-2">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
             <v-icon color="primary" size="24">quiz</v-icon>
@@ -20,19 +20,24 @@
           </div>
         </div>
 
-        <v-btn
-          icon="close"
-          variant="text"
-          size="small"
+        <button
+          type="button"
+          class="w-10 h-10 rounded-full border-0 bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors text-white/70"
+          :aria-label="t('shared.close')"
           data-gamepad-focusable
           @click="$emit('update:modelValue', false)"
-        />
+        >
+          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <v-icon v-else size="20">close</v-icon>
+        </button>
       </div>
 
+      <v-divider />
+
       <!-- Content -->
-      <div class="flex-1 overflow-y-auto py-4 custom-scrollbar flex flex-col gap-5">
+      <div class="flex-1 overflow-y-auto pt-4 custom-scrollbar flex flex-col gap-4">
         <!-- Controller Layout Mapping -->
-        <div class="surface-panel p-4 rounded-xl bg-white/5 border border-white/10">
+        <div class="surface-panel p-4 rounded-xl bg-white/5">
           <div class="text-sm font-bold text-white/90 mb-3 flex items-center gap-2">
             <v-icon size="18" color="primary">sports_esports</v-icon>
             <span>Gamepad Controls</span>
@@ -75,32 +80,31 @@
         </div>
 
         <!-- Keyboard Shortcuts -->
-        <div class="surface-panel p-4 rounded-xl bg-white/5 border border-white/10">
+        <div class="surface-panel p-4 rounded-xl bg-white/5">
           <div class="text-sm font-bold text-white/90 mb-3 flex items-center gap-2">
             <v-icon size="18" color="primary">keyboard</v-icon>
             <span>Keyboard Shortcuts</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/70">
-            <div><kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Esc</kbd> Back / Return to Library / Exit</div>
-            <div><kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Enter</kbd> Select / Activate</div>
-            <div><kbd class="px-2 py-0.5 rounded bg-white/10 text-white">F11</kbd> Toggle Fullscreen</div>
-            <div><kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Ctrl+Shift+C</kbd> Quick Action Palette</div>
+            <div class="flex gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Esc</kbd>
+              Back / Return to Library / Exit
+            </div>
+            <div class="flex gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Enter</kbd>
+              Select / Activate
+            </div>
+            <div class="flex gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">F11</kbd>
+              Toggle Fullscreen
+            </div>
+            <div class="flex gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Ctrl+Shift+C</kbd>
+              Quick Action Palette
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- Footer -->
-      <div class="pt-3 border-t border-white/10 flex items-center justify-end">
-        <v-btn
-          color="primary"
-          variant="tonal"
-          class="rounded-xl font-semibold"
-          data-gamepad-focusable
-          @click="$emit('update:modelValue', false)"
-        >
-          {{ t('shared.close') }}
-        </v-btn>
       </div>
     </div>
   </v-dialog>
@@ -110,11 +114,14 @@
 import { useI18n } from 'vue-i18n'
 import { useGamepad } from '@/composables/gamepad'
 
-const props = withDefaults(defineProps<{
-  modelValue?: boolean
-}>(), {
-  modelValue: false,
-})
+const props = withDefaults(
+  defineProps<{
+    modelValue?: boolean
+  }>(),
+  {
+    modelValue: false,
+  },
+)
 
 const emit = defineEmits<{
   (e: 'update:modelValue', val: boolean): void
@@ -122,4 +129,6 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const gamepad = useGamepad()
+const gamepadConnected = gamepad.connected
+const buttonBLabel = gamepad.buttonB
 </script>

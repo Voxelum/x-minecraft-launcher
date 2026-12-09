@@ -236,6 +236,7 @@ create: Criar
 curseforge:
   category: Categoria
   createdDate: Data de Criação
+  favorites: Favoritos
   lastUpdate: Ultima Data de Atualização
   releasedDate: Data de lançamento
 curseforgeCategory:
@@ -291,13 +292,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Geração de Mundo
 dataMigration:
-  apply: Aplicar configurações
+  apply: Iniciar migração
   placeholder: Clique aqui para selecionar o diretório
-  setRootCause: Você perderá seus dados (Mapas, Pacotes de Recursos, Mods) se fechar o launcher durante esse processo!
-  setRootDescription: Isso alterará a pasta raiz de dados deste launcher e do Minecraft.
-  setRootTitle: Definir um novo local de armazenamento
+  setRootCause: Você perderá seus dados (mapas, pacotes de recursos e mods) se fechar o launcher durante a migração!
+  setRootDescription: Isso alterará o local de armazenamento do launcher.
+  setRootTitle: Alterar local de armazenamento
   unknownError: Erro desconhecido! Por favor, tente novamente ou entre em contato com o desenvolvedor!
-  waitReload: Migrando dados. Por favor, não feche o launcher ou você perderá seus dados.
+  waitReload: Migrando dados... Não feche o launcher ou você perderá seus dados.
 delete:
   name: Deletar {name}
   'no': Não
@@ -443,12 +444,12 @@ commandPalette:
   empty: Digite para pesquisar.
   noResults: Sem resultados.
   searching: Pesquisando…
-  hintNavigate: navegar
-  hintInvoke: executar
-  hintEnter: abrir
-  hintBack: voltar
-  hintClose: fechar
-  hintAskAgent: perguntar ao Agente
+  hintNavigate: Navegar
+  hintInvoke: Executar
+  hintEnter: Abrir
+  hintBack: Voltar
+  hintClose: Fechar
+  hintAskAgent: Perguntar ao Agente
 feedback:
   channel: Opções
   description: Encontrei um Bug ou Quero fazer uma sugestão
@@ -486,6 +487,7 @@ gameType:
   survival: Modo Sobrevivência
 help: Ajuda
 home: Início
+import: Importar
 importModpack:
   fromFileSubtitle: Escolha um arquivo .zip ou .mrpack
   fromUrl: Por link / URL...
@@ -611,20 +613,20 @@ instanceAge:
   threeDay: Em três dias
   today: Hoje
 instanceAutoGroup:
-  title: "Organizar automaticamente em pastas"
-  subtitle: "Escolha como deseja organizar suas instâncias na barra lateral e em «Minhas coisas»"
-  autoRouteTitle: "Organizar novas instâncias automaticamente ao criar / baixar"
-  autoRouteDescription: "Modpacks recém-importados ou baixados irão automaticamente para a pasta correspondente."
-  strategySection: "Estratégia de agrupamento"
-  byModloader: "Por Modloader"
-  byModloaderDescription: "Agrupar instâncias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock."
-  byVersion: "Por versão do Minecraft"
-  byVersionDescription: "Agrupar instâncias por geração de lançamento, das mais recentes para as mais antigas."
-  bySource: "Por plataforma e fonte"
-  bySourceDescription: "Agrupar instâncias por Modrinth, CurseForge, FTB, Servidores ou Personalizado."
-  active: "Ativo"
-  ungroupAll: "Desagrupar tudo"
-  sortAllNow: "Organizar tudo agora"
+  title: 'Organizar automaticamente em pastas'
+  subtitle: 'Escolha como deseja organizar suas instâncias na barra lateral e em «Minhas coisas»'
+  autoRouteTitle: 'Organizar novas instâncias automaticamente ao criar / baixar'
+  autoRouteDescription: 'Modpacks recém-importados ou baixados irão automaticamente para a pasta correspondente.'
+  strategySection: 'Estratégia de agrupamento'
+  byModloader: 'Por Modloader'
+  byModloaderDescription: 'Agrupar instâncias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock.'
+  byVersion: 'Por versão do Minecraft'
+  byVersionDescription: 'Agrupar instâncias por geração de lançamento, das mais recentes para as mais antigas.'
+  bySource: 'Por plataforma e fonte'
+  bySourceDescription: 'Agrupar instâncias por Modrinth, CurseForge, FTB, Servidores ou Personalizado.'
+  active: 'Ativo'
+  ungroupAll: 'Desagrupar tudo'
+  sortAllNow: 'Organizar tudo agora'
 
 instanceDiscover:
   gameFolder: Descobrir {count} pastas de jogos
@@ -1264,6 +1266,9 @@ modrinth:
   gallery: Galeria
   gameVersions:
     name: Versões do Jogo
+    snapshots: Snapshots
+    releases: Versões estáveis
+    oldVersions: Versões alfa / beta (anteriores à 1.0)
   headers:
     status: Status
     support: Suporte
@@ -1280,6 +1285,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Fonte
+  otherVersions: Outras versões
   projectId: ID do Projeto
   projectMembers: Membros do Projeto
   projectType:
@@ -1375,7 +1381,7 @@ multiplayer:
   initiateConnection: Iniciar Conexão
   joinConnection: Se o seu par já iniciou uma conexão, você precisa Conectar à Conexão.
   joinManual: Conectar
-  joinOrCreateGroup: Entrar/Criar Grupo
+  joinOrCreateGroup: Entrar / Criar Grupo
   joinOrCreateGroupHint: Obtenha o ID do grupo de seus amigos ou crie um grupo
   kernel: Kernel P2P
   kernelDescription: Use WebRTC nativo ou node-datachannel. Só altere isso se a sua conexão P2P causar falhas na janela do launcher.
@@ -1612,6 +1618,7 @@ screenshots:
   searchPlaceholder: Pesquisar por nome...
   noSearchResults: Nenhuma captura de tela correspondente
   noSearchResultsHint: Tente ajustar sua pesquisa
+  showInFolder: Mostrar na pasta
   sort: Ordenar
   sortDateDesc: Mais recentes primeiro
   sortDateAsc: Mais antigas primeiro
@@ -1845,10 +1852,10 @@ server:
   versionHint: A versão do Minecraft para pingar
   worldPreserve: Preservar mundo de destino
 serverStatus:
-  nohost: §4Não foi possível encontrar o host!
+  nohost: Não foi possível encontrar o host!
   ping: Ping...
-  refuse: §4Servidor recusado!
-  timeout: §4Tempo de conexão do servidor expirado!
+  refuse: Servidor recusado!
+  timeout: Tempo de conexão do servidor expirado!
 agent:
   accessRequiredHint: Assine o XMCL para usar o agente integrado ou configure seu próprio provedor de IA nas configurações.
   subscribeXmcl: Assinar o XMCL
@@ -1969,14 +1976,17 @@ setting:
   backgroundVideoDescription: selecionar ou limpar vídeo
   backgroundVideoUrl: URL do vídeo
   backgroundVideoUrlPlaceholder: Insira o URL HTTP/HTTPS do vídeo
-  backgroundVideoVolume: Volume
-  backgroundVideoVolumeDescription: Arraste para ajustar o volume
-  browseRoot: Procurar
+  backgroundVideoVolume: Volume do vídeo
+  backgroundVideoVolumeDescription: Arraste para ajustar o volume do vídeo
+  changeRootLocation: Alterar
   checkUpdate: Verificar atualização
   colorTheme:
     appBarColor: Cor da barra de aplicativos
+    borderColor: Cor da borda
     backgroundColor: Cor de fundo
     cardColor: Cor do cartão
+    dialogColor: Cor da caixa de diálogo
+    fontColor: Cor da fonte
     description: Altere as cores no tema
     errorColor: Cor de erro
     name: Cor tema e borrão
@@ -2002,6 +2012,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: Esta opção atribuirá a GPU dedicada ao processo do Minecraft.
   enableDiscord: Compartilhar jogo no Discord
   enableDiscordDescription: Isso atualizará o status no Discord para o launcher
+  enableSandbox: Ativar sandbox de processos
+  enableSandboxDescription: Isola os processos do Minecraft usando o sandbox do sistema operacional (AppContainer / Seatbelt / Bubblewrap) para proteger arquivos sensíveis.
   enterUrl: Insira o URL
   exportSettings: Exportar configurações
   exportSettingsHint: Salvar as configurações atuais em um arquivo
@@ -2038,6 +2050,8 @@ setting:
     focus: Layout de foco
   layoutDescription: O layout da interface do usuário do launcher
   layoutTitle: Layout
+  expandNewInstances: 'Abrir novas instâncias na visualização expandida'
+  expandNewInstancesDescription: 'Novas instâncias abrem com o painel expandido. O layout das instâncias existentes não é alterado.'
   linuxEnableDedicatedGPUOptimization: Atribuir uma GPU dedicada ao processo do Minecraft
   linuxEnableDedicatedGPUOptimizationDescription: Esta opção atribui uma GPU dedicada ao processo do Minecraft.
   linuxTitlebar: Barra de título nativa
@@ -2075,13 +2089,15 @@ setting:
   resetAllSettingsSuccess: Todas as configurações foram redefinidas. O launcher será reiniciado.
   resetSettingsError: 'Erro ao redefinir configurações: {error}'
   resetToDefault: Restaurar Padrão
+  resetTheme: Redefinir tema
+  resetThemeConfirm: Redefinir as cores e as configurações de desfoque do tema para os valores padrão? As outras configurações do tema não serão alteradas.
   select: Selecionar
   settingsExported: Configurações exportadas com sucesso
   settingsImportError: Falha ao importar configurações. Verifique o formato do arquivo.
   settingsImported: Configurações importadas com sucesso
   settingsReloadHint: O launcher será reiniciado para aplicar todas as configurações.
   showNewsHeader: Exibir Novidades
-  showRoot: Exibir
+  showRootLocation: Exibir
   sidebarAlign: Alinhamento da barra lateral
   sidebarAutoHide: Ocultar barra lateral automaticamente
   sidebarAutoHideHint: Oculta automaticamente a barra lateral quando o mouse se afasta
@@ -2110,8 +2126,6 @@ setting:
   sidebarShowDividersHint: Exibir linhas separadoras entre as seções da barra lateral
   sidebarShowInstances: Mostrar lista de instâncias
   sidebarShowInstancesHint: Exibir suas instâncias e pastas diretamente na barra lateral
-  sidebarShowBackButton: Mostrar botão voltar
-  sidebarShowBackButtonHint: Exibir o botão de navegação voltar no topo da barra lateral
   sidebarShowAddInstance: Mostrar botão de adicionar instância
   sidebarShowAddInstanceHint: Exibir o botão rápido de criar instância (+) na barra lateral
   sidebarNotchStyle: Estilo de encaixe do entalhe
@@ -2140,8 +2154,6 @@ setting:
   sidebarIconSize: Tamanho dos ícones
   sidebarItemGap: Espaçamento dos ícones
   sidebarCornerRadius: Raio dos cantos
-  sidebarBgOpacity: Opacidade do fundo
-  sidebarBgBlur: Intensidade do desfoque
   sidebarIndicatorStyle: Indicador ativo
   sidebarIndicatorPill: Pílula
   sidebarIndicatorGlow: Brilho
@@ -2240,8 +2252,8 @@ setting:
   appImageSelfMode: Gerenciado pelo XMCL (eu gerencio este AppImage)
   appImageAutoDownload: Baixar atualizações automaticamente
   appImageAutoInstall: Instalar atualizações baixadas ao sair
-  appImageExternalUpdateHint: Se instalado pelo Shelly ou outro gerenciador, atualize por lá e mantenha o modo externo. Caso contrário, substitua o AppImage no caminho existente. O XMCL não baixa nem instala atualizações no modo externo.
-  appImageSelfUpdateHint: 'Escolha autogerenciado apenas para um AppImage que você gerencia por conta própria. As atualizações integradas exigem um caminho absoluto sem número de versão no nome do arquivo (ex.: xmcl.AppImage). Se contiver versão como 0.73.0, feche o XMCL e renomeie o arquivo.'
+  appImageExternalUpdateHint: Se instalado por um gerenciador de aplicativos, atualize por ele e mantenha o modo externo. Caso contrário, substitua o AppImage por conta própria no caminho atual. No modo externo, o XMCL não baixa nem instala atualizações e não altera os registros do gerenciador de aplicativos nem as entradas da área de trabalho.
+  appImageSelfUpdateHint: Escolha o modo autogerenciado apenas para um AppImage que você gerencia por conta própria, e não para um gerenciado por um gerenciador de aplicativos. As atualizações integradas exigem um caminho absoluto para o AppImage sem número de versão no nome do arquivo (por exemplo, xmcl.AppImage). Se o nome contiver uma versão como 0.73.0, feche o XMCL, renomeie o arquivo por conta própria, atualize sua entrada da área de trabalho para esse caminho estável e inicie o aplicativo novamente. Até lá, as atualizações serão manuais. O XMCL não renomeará os arquivos para você. Depois de mudar de modo, verifique novamente se há atualizações.
 settingLabel:
   global: Global
   globalHint: Esta configuração seguirá a configuração global
@@ -2300,7 +2312,19 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: Nenhum pacote de shaders local encontrado para a sua pesquisa.
   noPacksInstalled: Você não tem nenhum pacote de shaders instalado.
+  translate:
+    badge: "Traduzido"
+    dirInstance: "esta instância"
+    dirShared: "esta instância e a pasta compartilhada"
+    shareLinkedHint: "Esta instância já compartilha sua pasta shaderpacks; a cópia será salva lá diretamente."
+    shareLocalHint: "Desmarcado — a cópia é salva apenas na pasta shaderpacks desta instância."
+    shareNotLinkedHint: "Marcado — uma cópia extra é criada na pasta compartilhada para outras instâncias; esta instância continua listando-a."
+    shareTitle: "Compartilhar o pacote de shaders traduzido"
+    writtenTo: "Criado {file} em {dir} com {count} novas traduções"
+    disclosure: "Iniciar envia as entradas de idioma ausentes do pacote de shaders para o provedor de IA configurado. O original permanece inalterado. Selecione o ZIP traduzido no jogo para usá-lo. Traduzir novamente sobrescreve a cópia com o mesmo nome."
 shared:
+  collapse: Recolher
+  expand: Expandir
   defaultOption: Padrão
   close: Fechar
   pressKeyCombination: Pressione uma combinação de teclas...
@@ -2321,6 +2345,7 @@ shared:
   installed: Instalado
   keepSelected: Manter seleção
   manage: Gerenciar
+  more: "Mais"
   name: Nome
   next: Próximo
   'no': Não
@@ -2330,7 +2355,9 @@ shared:
   refresh: Atualizar
   remove: Remover
   search: Procurar
+  select: "Selecionar"
   server: Servidor
+  showInFolder: Mostrar na pasta
   skipForNow: Pular por agora
   upgrade: Atualizar
   'yes': Sim
@@ -2388,6 +2415,8 @@ task:
     queued: Em fila
     running: Conexão em andamento
     size: Contagem total
+    hosts: Hosts de conexão
+    speed: Velocidade
   connections: Conexões de Rede
   empty: Nenhuma Tarefa em Execução
   failed: Falhou
@@ -2764,12 +2793,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Entrar no modo Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

@@ -1,13 +1,11 @@
 <template>
-  <div
-    class="user-account-switcher"
-    :class="{ 'user-account-switcher--comfortable': comfortable }"
-  >
+  <div class="user-account-switcher" :class="{ 'user-account-switcher--comfortable': comfortable }">
     <v-menu
       v-model="userMenuOpen"
       :close-on-content-click="false"
       offset-y
       :min-width="comfortable ? 320 : 260"
+      :content-class="menuContentClass"
     >
       <template #activator="{ props: menuProps }">
         <div
@@ -37,14 +35,26 @@
               :disabled="refreshingUser"
               @click.stop="onRefreshUser"
             >
-              <v-icon size="18" color="white" aria-hidden="true" :class="{ 'animate-spin': refreshingUser }">refresh</v-icon>
+              <v-icon
+                size="18"
+                color="white"
+                aria-hidden="true"
+                :class="{ 'animate-spin': refreshingUser }"
+                >refresh</v-icon
+              >
             </button>
           </div>
           <div class="flex flex-col flex-grow min-w-0">
             <span class="font-bold truncate" :class="comfortable ? 'text-base' : 'text-sm'">
               {{ gameProfile?.name || t('login.login') }}
             </span>
-            <span class="truncate" :class="[comfortable ? 'text-sm' : 'text-xs', currentUserExpired ? 'text-error' : 'opacity-60']">
+            <span
+              class="truncate"
+              :class="[
+                comfortable ? 'text-sm' : 'text-xs',
+                currentUserExpired ? 'text-error' : 'opacity-60',
+              ]"
+            >
               {{ currentUserExpired ? t('user.tokenExpired') : authorityLabel }}
             </span>
           </div>
@@ -69,8 +79,14 @@
         </div>
       </template>
 
-      <v-card class="overflow-hidden account-switcher-menu">
-        <v-list density="compact" class="py-1" bg-color="transparent" role="menu" :aria-label="t('userAccount.add')">
+      <v-card class="overflow-hidden account-switcher-menu mt-2">
+        <v-list
+          density="compact"
+          class="py-1"
+          bg-color="transparent"
+          role="menu"
+          :aria-label="t('userAccount.add')"
+        >
           <v-list-item
             v-for="entry of accountEntries"
             :key="entry.key"
@@ -90,11 +106,16 @@
             <v-list-item-title class="text-sm font-medium">
               {{ entry.profile?.name || entry.user.username }}
             </v-list-item-title>
-            <v-list-item-subtitle class="text-xs" :class="isUserExpired(entry.user) ? 'text-error' : ''">
+            <v-list-item-subtitle
+              class="text-xs"
+              :class="isUserExpired(entry.user) ? 'text-error' : ''"
+            >
               {{ isUserExpired(entry.user) ? t('user.tokenExpired') : getExpiryLabel(entry.user) }}
             </v-list-item-subtitle>
             <template #append>
-              <v-icon v-if="entry.isCurrent" size="16" color="primary" aria-hidden="true">check</v-icon>
+              <v-icon v-if="entry.isCurrent" size="16" color="primary" aria-hidden="true"
+                >check</v-icon
+              >
             </template>
           </v-list-item>
         </v-list>
@@ -134,27 +155,39 @@ import { useService } from '@/composables'
 import { kUserContext } from '@/composables/user'
 import { useUserMenuControl } from '@/composables/userMenu'
 import { injection } from '@/util/inject'
-import { AUTHORITY_DEV, AUTHORITY_MICROSOFT, AUTHORITY_MOJANG, UserServiceKey } from '@xmcl/runtime-api'
+import {
+  AUTHORITY_DEV,
+  AUTHORITY_MICROSOFT,
+  AUTHORITY_MOJANG,
+  UserServiceKey,
+} from '@xmcl/runtime-api'
 import type { GameProfileAndTexture, UserProfile } from '@xmcl/runtime-api'
 
-const props = withDefaults(defineProps<{
-  showRefresh?: boolean
-  showInlineDelete?: boolean
-  density?: 'compact' | 'comfortable'
-}>(), {
-  showRefresh: true,
-  showInlineDelete: false,
-  density: 'compact',
-})
+const props = withDefaults(
+  defineProps<{
+    showRefresh?: boolean
+    showInlineDelete?: boolean
+    density?: 'compact' | 'comfortable'
+    menuContentClass?: string
+  }>(),
+  {
+    showRefresh: true,
+    showInlineDelete: false,
+    density: 'compact',
+  },
+)
 
 const { t } = useI18n()
 const { users, userProfile, gameProfile, select } = injection(kUserContext)
 
 const comfortable = computed(() => props.density === 'comfortable')
 const hasUsers = computed(() => users.value.length > 0 && !!userProfile.value.id)
-const avatarDimension = computed(() => comfortable.value ? 56 : 40)
+const avatarDimension = computed(() => (comfortable.value ? 56 : 40))
 const authorityLabel = computed(() => getAuthorityName(userProfile.value.authority))
-const currentUserExpired = computed(() => hasUsers.value && (userProfile.value.invalidated || userProfile.value.expiredAt < Date.now()))
+const currentUserExpired = computed(
+  () =>
+    hasUsers.value && (userProfile.value.invalidated || userProfile.value.expiredAt < Date.now()),
+)
 const userMenuOpen = ref(false)
 
 const identityAriaLabel = computed(() => {
@@ -174,9 +207,12 @@ function onIdentityActivate() {
 
 function getAuthorityName(authority: string) {
   switch (authority) {
-    case AUTHORITY_MICROSOFT: return t('userServices.microsoft.name')
-    case AUTHORITY_MOJANG: return t('userServices.mojang.name')
-    case AUTHORITY_DEV: return t('userServices.offline.name')
+    case AUTHORITY_MICROSOFT:
+      return t('userServices.microsoft.name')
+    case AUTHORITY_MOJANG:
+      return t('userServices.mojang.name')
+    case AUTHORITY_DEV:
+      return t('userServices.offline.name')
   }
   return authority
 }
@@ -193,7 +229,11 @@ function getExpiryLabel(u: UserProfile) {
   const mins = Math.floor((diff % 3600000) / 60000)
   if (hours > 24) {
     const days = Math.floor(hours / 24)
-    return t('user.tokenValidUntil') + ' · ' + t('relative.daysAgo', { count: days }).replace(/ ago$/, '')
+    return (
+      t('user.tokenValidUntil') +
+      ' · ' +
+      t('relative.daysAgo', { count: days }).replace(/ ago$/, '')
+    )
   }
   if (hours > 0) return t('user.tokenValidUntil') + ' · ' + hours + 'h ' + mins + 'm'
   return t('user.tokenValidUntil') + ' · ' + mins + 'm'

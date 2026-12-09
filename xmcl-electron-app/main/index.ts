@@ -2,6 +2,14 @@
 require('graceful-fs').gracefulify(require('fs'))
 
 // eslint-disable-next-line import/first
+import { runSandboxHelperIfNeeded } from './utils/sandbox'
+
+// Handle modrinth-sandbox elevated helper invocation on Windows before Electron initializes
+if (runSandboxHelperIfNeeded()) {
+  process.exit(0)
+}
+
+// eslint-disable-next-line import/first
 import { app } from 'electron'
 // eslint-disable-next-line import/first
 import ElectronLauncherApp from './ElectronLauncherApp'

@@ -83,7 +83,7 @@
 
         <div v-if="loading">
           <v-skeleton-loader
-            class="flex flex-col gap-3 overflow-auto"
+            class="!bg-transparent flex flex-col gap-3 overflow-auto"
             type="list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line"
           />
         </div>
@@ -143,6 +143,7 @@
     </v-card>
   </v-dialog>
 </template>
+
 <script lang="ts" setup>
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
@@ -199,7 +200,8 @@ const versionFields = computed(() => [
   { label: 'Forge', value: forge.value, image: BuiltinImages.forge },
   { label: 'Fabric', value: fabricLoader.value, image: BuiltinImages.fabric },
   { label: 'Quilt', value: quiltLoader.value, image: BuiltinImages.quilt },
-  { label: 'NeoForged', value: neoForged.value, image: BuiltinImages.neoForged },
+  // 展示用品牌名是 NeoForge（neoForged 只是运行时字段名）
+  { label: 'NeoForge', value: neoForged.value, image: BuiltinImages.neoForged },
 ].filter((f): f is { label: string; value: string; image: string } => !!f.value))
 const mcOptions = computed(() => manifest.value?.mcOptions || [])
 const vmOptions = computed(() => manifest.value?.vmOptions || [])

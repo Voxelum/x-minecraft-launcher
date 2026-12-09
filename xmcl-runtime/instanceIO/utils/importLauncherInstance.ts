@@ -52,7 +52,7 @@ export async function importLauncherInstance(
         return undefined
       },
     })
-    options = { ...options, ...parsed, name: options.name, version: version || '' }
+    options = { ...options, ...parsed, icon: parsed.icon, name: options.name, version: version || '' }
   }
 
   const destination = await createInstance(options)

@@ -3,9 +3,9 @@
     v-model="isShown"
     :width="520"
     :persistent="true"
-    transition="fade-transition"
+    transition="dialog-transition"
   >
-    <v-card class="relative select-none">
+    <v-card class="relative">
       <v-btn
         v-shared-tooltip="() => t('unauthenticatedWarning.cancel')"
         icon="close"

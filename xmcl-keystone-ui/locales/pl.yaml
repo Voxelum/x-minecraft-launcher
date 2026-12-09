@@ -22,7 +22,7 @@ HomeJavaIssueDialog:
   incompatibleJava: Niekompatybilna Java
   incompatibleJavaHint: Aktualna Java może być niekompatybilna z wybraną wersją Minecrafta!
   missingJava: Brakująca Java
-  missingJavaHint: 'Program uruchamiający nie może wykryć żadnej Javy na komputerze. Możesz:'
+  missingJavaHint: 'Launcher nie może wykryć żadnej Javy na komputerze. Możesz:'
   optionSwitch:
     name: Przełącz na {version}
 HomeLaunchMultiInstanceDialog:
@@ -223,7 +223,7 @@ browseApp:
   default: DEFAULT
   delete: Usuń
   launch: Uruchom i ustaw jako domyślne
-browseApps: Wyświetlanie interfejsu użytkownika programu uruchamiającego
+browseApps: Wyświetlanie interfejsu użytkownika launchera
 color: Kolor
 confirm: Start
 copyClipboard:
@@ -232,6 +232,7 @@ create: Utwórz
 curseforge:
   category: Kategoria
   createdDate: Data utworzenia
+  favorites: Polubienia
   lastUpdate: Data ostatniej aktualizacji
   releasedDate: Data wydania
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Utility & QoL: Narzędzia i wygoda (QoL)
   World Gen: Generowanie świata
 dataMigration:
-  apply: Zastosuj ustawienia
+  apply: Rozpocznij migrację
   placeholder: Kliknij tutaj, aby wybrać katalog
-  setRootCause: Utracisz swoje dane (mapy, pakiety zasobów, mody), jeśli zamkniesz Launchera w tym momencie!
-  setRootDescription: Spowoduje to zmianę głównego folderu danych tego programu uruchamiającego i Minecrafta.
-  setRootTitle: Ustawienie nowej lokalizacji przechowywania
+  setRootCause: Utracisz swoje dane (Mapy, Pakiety zasobów, Mody), jeśli zamkniesz launcher podczas trwającej migracji!
+  setRootDescription: Spowoduje to zmianę lokalizacji katalogu głównego launchera.
+  setRootTitle: Zmień lokalizację katalogu głównego
   unknownError: Nieznany błąd! Spróbuj ponownie lub skontaktuj się z deweloperem!
-  waitReload: Migracja danych. Nie zamykaj programu uruchamiającego, ponieważ spowoduje to utratę danych.
+  waitReload: Trwa migracja danych... Nie zamykaj launchera żeby nie spowodować utraty danych.
 delete:
   name: Usuń {name}
   'no': Nie
@@ -366,13 +367,13 @@ errors:
   ChecksumNotMatchError: Suma kontrolna nie pasuje! Oczekiwanie {expect}. Rzeczywisty {actual}.
   ConnectTimeoutError: Limit czasu połączenia z serwerem.
   DNSNotFoundError: Błąd wyszukiwania DNS
-  DatabaseNotOpened: Baza danych nie jest otwarta! Program uruchamiający nie będzie działał prawidłowo! Wybierz katalog do którego program uruchamiający ma dostęp. Możesz spróbować zresetować katalog główny danych na stronie ustawień.
+  DatabaseNotOpened: Baza danych nie jest otwarta! Launcher nie będzie działał prawidłowo! Wybierz katalog do którego launcher ma dostęp. Możesz spróbować zresetować katalog główny danych na stronie ustawień.
   DiskIsFull: |-
     Twój dysk jest pełny!
     Nie mogę nic napisać na dysku!
     Wszystkie funkcje mogą nie być funkcjonalne!
   DownloadAggregateError: Nie można pobrać pliku.
-  DownloadFileSystemError: Błąd podczas uzyskiwania dostępu do ścieżki pobierania pliku. Upewnij się, że program uruchamiający ma uprawnienia do zapisu.
+  DownloadFileSystemError: Błąd podczas uzyskiwania dostępu do ścieżki pobierania pliku. Upewnij się, że launcher ma uprawnienia do zapisu.
   HeadersTimeoutError: Limit czasu nagłówka HTTP
   NotFoundError: 404 Nie znaleziono
   SocketError: Błąd gniazda serwera
@@ -439,23 +440,23 @@ commandPalette:
   empty: Wpisz, aby wyszukać.
   noResults: Brak wyników.
   searching: Wyszukiwanie…
-  hintNavigate: nawiguj
-  hintInvoke: wykonaj
-  hintEnter: otwórz
-  hintBack: wstecz
-  hintClose: zamknij
-  hintAskAgent: zapytaj Asystenta
+  hintNavigate: Nawiguj
+  hintInvoke: Wykonaj
+  hintEnter: Otwórz
+  hintBack: Wstecz
+  hintClose: Zamknij
+  hintAskAgent: Zapytaj Asystenta
 feedback:
   channel: Kanały
   description: Znalazłem błąd lub chcę coś zasugerować
   discord: Discord
-  discordDescription: Dołącz do kanału Discord
+  discordDescription: Dołącz do serwera na Discordzie
   discordJoin: Dołącz
   github: Problem Github
   githubDescription: Otwórz wątek na Github, aby podzielić się swoimi przemyśleniami
   githubOpenIssue: Github
   kook: Kook
-  kookDescription: Kook to alternatywna aplikacja dla użytkownika Discord w Chinach kontynentalnych
+  kookDescription: Kook to alternatywna aplikacja dla Discorda w Chinach
   name: Informacje zwrotne
   qq: Grupa QQ
   qqDescription: 'Wejdź do grupy opinii QQ i rozmawiaj bezpośrednio z autorami. Numer grupy: {number}'
@@ -464,7 +465,7 @@ feedback:
   redditDescription: Dołącz do społeczności r/XMCL na Reddit
   generateReport: Wygeneruj raport
   generateSaveAs: Zapisz raport jako…
-  hint: Możesz przekazać nam opinię na GitHubie lub dołączyć do naszego serwera Discord.
+  hint: Możesz przekazać nam opinię na GitHubie lub dołączyć do naszego serwera na Discordzie.
 fileDetail:
   fileSize: Rozmiar pliku
   filesize: Rozmiar pliku
@@ -482,6 +483,7 @@ gameType:
   survival: Tryb przetrwania
 help: Pomoc
 home: Strona główna
+import: Importuj
 importModpack:
   fromFileSubtitle: Wybierz plik .zip lub .mrpack
   fromUrl: Z linku / adresu URL...
@@ -504,7 +506,7 @@ installAssets:
 installAuthlibInjector: Zainstaluj authlib-injector
 installCurseforgeFile: Zainstaluj plik CurseForge
 installFabric:
-  name: Install Fabric
+  name: Instalacja Fabric
 installForge:
   downloadInstaller: Pobierz instalator
   name: Instalacja Forge
@@ -609,20 +611,20 @@ instanceAge:
   threeDay: W trzy dni
   today: Dzisiaj
 instanceAutoGroup:
-  title: "Automatycznie sortuj do folderów"
-  subtitle: "Wybierz sposób organizacji instancji na pasku bocznym i w sekcji «Moje zasoby»"
-  autoRouteTitle: "Automatycznie sortuj nowe instancje przy tworzeniu / pobieraniu"
-  autoRouteDescription: "Nowo zaimportowane lub pobrane paczki modów automatycznie trafią do odpowiedniego folderu."
-  strategySection: "Strategia grupowania"
-  byModloader: "Według modloadera"
-  byModloaderDescription: "Grupuj instancje według Forge, Fabric, NeoForge, Quilt, Vanilla i Bedrock."
-  byVersion: "Według wersji Minecrafta"
-  byVersionDescription: "Grupuj instancje według generacji wydań, od najnowszych."
-  bySource: "Według platformy i źródła"
-  bySourceDescription: "Grupuj instancje według Modrinth, CurseForge, FTB, Serwerów lub Własnych."
-  active: "Aktywne"
-  ungroupAll: "Rozgrupuj wszystko"
-  sortAllNow: "Posortuj wszystko teraz"
+  title: 'Automatycznie sortuj do folderów'
+  subtitle: 'Wybierz sposób organizacji instancji na pasku bocznym i w sekcji «Moje zasoby»'
+  autoRouteTitle: 'Automatycznie sortuj nowe instancje przy tworzeniu / pobieraniu'
+  autoRouteDescription: 'Nowo zaimportowane lub pobrane paczki modów automatycznie trafią do odpowiedniego folderu.'
+  strategySection: 'Strategia grupowania'
+  byModloader: 'Według modloadera'
+  byModloaderDescription: 'Grupuj instancje według Forge, Fabric, NeoForge, Quilt, Vanilla i Bedrock.'
+  byVersion: 'Według wersji Minecrafta'
+  byVersionDescription: 'Grupuj instancje według generacji wydań, od najnowszych.'
+  bySource: 'Według platformy i źródła'
+  bySourceDescription: 'Grupuj instancje według Modrinth, CurseForge, FTB, Serwerów lub Własnych.'
+  active: 'Aktywne'
+  ungroupAll: 'Rozgrupuj wszystko'
+  sortAllNow: 'Posortuj wszystko teraz'
 
 instanceDiscover:
   gameFolder: Odkryj {count} folderów z grami
@@ -649,7 +651,7 @@ instanceSetting:
   disableElyByAuthlibDescription: Ely.by ma unikalny zamiennik authlib do wyświetlania skina uniwersalnie na każdym serwerze.
   fastLaunch: Turbo Launch
   fastLaunchHint: Ignorowanie statusu użytkownika i istniejących nierozwiązanych problemów
-  hideLauncher: Ukryj program uruchamiający po uruchomieniu
+  hideLauncher: Ukryj launcher po uruchomieniu
   icon: Wybierz obraz
   showLog: Pokaż dziennik Minecraft
   showLogHint: Spowoduje to wyświetlenie okna do strumieniowego przesyłania dziennika Minecraft po uruchomieniu gry
@@ -687,7 +689,7 @@ instances:
   addVanillaDescription: Import ze wspólnego folderu .minecraft. Spowoduje to zduplikowanie oryginalnego profilu gry do XMCL.
   fix: Napraw
   folderSetting: Ustawienia folderów
-  importFolderDescription: Importowanie Minecrafta do programu uruchamiającego
+  importFolderDescription: Importowanie Minecrafta do launchera
   loadingFiles: Ładowanie plików paczki modów
   edition: Edycja
   editionJava: Edycja Java
@@ -766,7 +768,7 @@ launchBlocked:
     description: Brakuje wybranej Java lub jest ona nieprawidłowa. Proszę wybrać nowy. <span class="highlight"> {javaPath} </span>
     title: Nieprawidłowa ścieżka Java
   launchJavaNoPermission:
-    description: Program uruchamiający nie ma uprawnień do wykonania java <span class="highlight"> {javaPath} </span>. Albo zmień uprawnienia pliku java lub podnieść uprawnienia programu uruchamiającego.
+    description: Launcher nie ma uprawnień do wykonania java <span class="highlight"> {javaPath} </span>. Albo zmień uprawnienia pliku java lub podnieść uprawnienia launchera.
     title: Brak pozwolenia na uruchomienie
   launchNoProperJava:
     description: Nie można wybrać odpowiedniej Javy do uruchomienia gry. ({javaPath} jest nieważny?)
@@ -775,9 +777,9 @@ launchBlocked:
     description: Nie można rozpoznać wersji <span class="highlight">{version}</span> do uruchomienia.
     title: Nie wybrano wersji
   launchSpawnProcessFailed:
-    description: Sprawdź java lub nadaj więcej uprawnień programowi uruchamiającemu i spróbuj ponownie. Jeśli to nadal nie działa, skontaktuj się z twórcami gry.
+    description: Sprawdź java lub nadaj więcej uprawnień launcherowi i spróbuj ponownie. Jeśli to nadal nie działa, skontaktuj się z twórcami gry.
     title: Nie można uruchomić procesu gry
-  unexpectedText: Jest to nieoczekiwane. Możesz ponownie uruchomić program uruchamiający, aby złagodzić ten problem. Prosimy o kontakt z autorem, jeśli problem się powtórzy.
+  unexpectedText: Jest to nieoczekiwane. Możesz ponownie uruchomić launcher, aby złagodzić ten problem. Prosimy o kontakt z autorem, jeśli problem się powtórzy.
   launchLinuxDisplayUnavailable:
     environmentMissing: XMCL nie mógł odzyskać informacji o ekranie X11 z twojej sesji pulpitu. Uruchom ponownie XMCL z terminala w bieżącej sesji lub wyloguj się i zaloguj ponownie.
     noGraphicalSession: XMCL nie działa w graficznej sesji pulpitu. Uruchom XMCL ze środowiska graficznego przed uruchomieniem gry.
@@ -1337,6 +1339,9 @@ modrinth:
   gallery: Galeria
   gameVersions:
     name: Wersje gier
+    snapshots: Snapshoty
+    releases: Pełne wydania
+    oldVersions: Wersje alfa / beta (< 1.0)
   headers:
     status: Statystyki
     support: Wsparcie
@@ -1352,6 +1357,7 @@ modrinth:
     name: Mod Loadery
   modpackSource:
     source: Źródło
+  otherVersions: Inne wersje
   projectId: Id projektu
   projectMembers: Członkowie projektu
   projectType:
@@ -1364,12 +1370,12 @@ modrinth:
   projects: '{count} Projekty'
   serverSide: Strona serwera
   sort:
-    downloads: Liczba pobrań
-    follows: Śledź liczbę
-    newest: Niedawno utworzone
-    relevance: Znaczenie
+    downloads: Liczba Pobrań
+    follows: Liczba Obserwujących
+    newest: Ostatnio Utworzone
+    relevance: Trafność
     title: Sortuj według
-    updated: Ostatnio zaktualizowane
+    updated: Ostatnio Zaktualizowane
   sourceUrl: Źródło
   technicalInformation: Informacje techniczne
   updateAt: Aktualizacja
@@ -1454,12 +1460,12 @@ multiplayer:
   initiateConnection: Zainicjuj połączenie
   joinConnection: Jeśli Twój partner już zainicjował połączenie, musisz dołączyć Połączenie.
   joinManual: Dołącz
-  joinOrCreateGroup: Dołącz/utwórz grupę
+  joinOrCreateGroup: Dołącz / utwórz grupę
   joinOrCreateGroupHint: Uzyskaj identyfikator grupy od znajomych lub utwórz grupę
   kernel: Jądro P2P
   kernelDescription: |-
     Użyj natywnego WebRTC lub kanału danych węzła.
-    Przełącz tę opcję tylko wtedy, gdy połączenie p2p spowoduje awarię okna programu uruchamiającego.
+    Przełącz tę opcję tylko wtedy, gdy połączenie p2p spowoduje awarię okna launchera.
   leaveGroup: Opuścić grupę
   localToken: Token lokalny
   manualConnect: Połączenie ręczne
@@ -1671,6 +1677,7 @@ screenshots:
   import: Dodaj zdjęcia
   countLabel: '{count} zrzutów ekranu'
   searchPlaceholder: Szukaj po nazwie...
+  showInFolder: Pokaż w folderze
   sort: Sortuj
   sortDateDesc: Najnowsze
   sortDateAsc: Najstarsze
@@ -1959,10 +1966,10 @@ server:
   versionHint: Wersja Minecraft do pingowania
   worldPreserve: Zachowaj istniejący świat serwera
 serverStatus:
-  nohost: §4Nie mogę znaleźć hosta!
+  nohost: Nie mogę znaleźć hosta!
   ping: Ping...
-  refuse: §4Serwer nie odpowiada!
-  timeout: §4Limit czasu połączenia z serwerem!
+  refuse: Serwer nie odpowiada!
+  timeout: Limit czasu połączenia z serwerem!
 agent:
   accessRequiredHint: Zdobądź subskrypcję XMCL lub skonfiguruj własnego dostawcę AI w ustawieniach.
   subscribeXmcl: Subskrybuj XMCL
@@ -2050,11 +2057,11 @@ setting:
   advancedSettings: Ustawienia zaawansowane
   advancedSettingsHint: Strefa zagrożenia - resetuj lub zarządzaj danymi launchera
   apiSets:
-    auto: Auto (określane przez sieć)
+    auto: Auto (Określone przez sieć)
     official: Oficjalny (Mojang)
   appearance: Wygląd
   appearanceDescription: Dostosuj wygląd launchera
-  appxUpdateHint: Program uruchamiający pobierze i uruchomi instalator. Jeśli instalator popup nie powiódł się, należy uruchomić go ręcznie.
+  appxUpdateHint: Launcher pobierze i uruchomi instalator. Jeśli instalator nie uruchomił się automatycznie, uruchom go ręcznie.
   authenticationSettings: Uwierzytelnianie
   backdropBlur: Tło rozmyte
   backgroundColorAbove: Pokaż kolor tła jako nakładkę
@@ -2079,24 +2086,27 @@ setting:
     image: Obraz
     none: Brak
     particle: Cząsteczka
-    video: wideo
+    video: Wideo
   backgroundVideo: Wideo w tle
   backgroundVideoDescription: Wybierz lub wyczyść wideo
   backgroundVideoUrl: Adres URL filmu
   backgroundVideoUrlPlaceholder: Wprowadź adres URL HTTP/HTTPS dla wideo
-  backgroundVideoVolume: objętość
-  backgroundVideoVolumeDescription: przeciągnij, aby dostosować głośność
-  browseRoot: Przeglądaj
+  backgroundVideoVolume: Głośność wideo
+  backgroundVideoVolumeDescription: Przeciągnij, aby dostosować głośność wideo
+  changeRootLocation: Zmień
   checkUpdate: Sprawdź aktualizację
   colorTheme:
-    appBarColor: App Bar
+    appBarColor: Kolor paska aplikacji
+    borderColor: Kolor obramowania
     backgroundColor: Kolor tła
     cardColor: Kolor karty
+    dialogColor: Kolor okien dialogowych
+    fontColor: Kolor czcionki
     description: Zmiana kolorów w motywie
     errorColor: Kolor błędu
     name: Kolor motywu i rozmycie
     primaryColor: Kolor podstawowy
-    sideBarColor: Pasek boczny
+    sideBarColor: Kolor paska bocznego
     warningColor: Kolor ostrzeżenia
   customCss:
     advancedDescription: Zastąp aktualny styl launchera własnym CSS.
@@ -2127,8 +2137,10 @@ setting:
   disableTelemetryDescription: XMCL będzie zbierać zdarzenia uruchomienia gry i logowania użytkownika.
   enableDedicatedGPUOptimization: Przypisanie dedykowanego układu GPU
   enableDedicatedGPUOptimizationDescription: Ta opcja przypisze dedykowany procesor graficzny do procesu Minecraft.
-  enableDiscord: Włącz obecność Discord
-  enableDiscordDescription: Spowoduje to aktualizację statusu programu uruchamiającego na discord
+  enableDiscord: Włącz status na Discordzie
+  enableDiscordDescription: Spowoduje to aktualizację statusu launchera na Discordzie
+  enableSandbox: Włącz piaskownicę procesów
+  enableSandboxDescription: Izoluj procesy Minecrafta za pomocą piaskownicy systemu operacyjnego (AppContainer / Seatbelt / Bubblewrap), aby chronić wrażliwe pliki.
   enterUrl: Wpisz adres URL
   exportSettings: Eksportuj ustawienia
   exportSettingsHint: Zapisz bieżące ustawienia do pliku
@@ -2159,15 +2171,16 @@ setting:
   layout:
     default: Układ domyślny
     focus: Układ skupiony
-  layoutDescription: Układ programu uruchamiającego reprezentujący inną logikę interfejsu użytkownika
+  layoutDescription: Układ launchera reprezentujący inną logikę interfejsu użytkownika
   layoutTitle: Układ
+  expandNewInstances: 'Otwieraj nowe instancje w widoku rozwiniętym'
+  expandNewInstancesDescription: 'Nowe instancje otwierają się z rozwiniętym panelem. Układ istniejących instancji pozostaje bez zmian.'
   linuxEnableDedicatedGPUOptimization: Przypisanie dedykowanego procesora graficznego
   linuxEnableDedicatedGPUOptimizationDescription: Ta opcja przypisuje dedykowany procesor graficzny do procesu Minecraft.
   linuxTitlebar: Natywny pasek tytułu
-  linuxTitlebarDescription: Użyj natywnego linuksowego paska tytułu dla programu uruchamiającego
+  linuxTitlebarDescription: Użyj natywnego linuksowego paska tytułu dla launchera
   location: Katalog główny
   manualUpdateHint: Wersja nie może zostać zaktualizowana automatycznie. Prosimy o ponowne pobranie launchera z oficjalnej strony!
-  maunalUpdateHint: Wersja nie może być automatycznie aktualizowana. Prosimy o ponowne pobranie programu uruchamiającego ze strony strony internetowej!
   maxSockets: Na hosta
   maxSocketsDescription: Ograniczenie maksymalnej liczby gniazd na host lub dla wszystkich hostów łącznie. łącznie. 0 oznacza brak limitu.
   maxSocketsTitle: Max HTTP sockets
@@ -2198,13 +2211,15 @@ setting:
   resetAllSettingsSuccess: Wszystkie ustawienia zostały przywrócone do wartości domyślnych.
   resetSettingsError: 'Błąd podczas resetowania ustawień: {error}'
   resetToDefault: Przywróć ustawienia domyślne
+  resetTheme: Resetuj motyw
+  resetThemeConfirm: Przywrócić domyślne kolory i ustawienia rozmycia motywu? Pozostałe ustawienia motywu nie zostaną zmienione.
   select: Wybierz
   settingsExported: Ustawienia wyeksportowane pomyślnie
   settingsImportError: Nie udało się zaimportować ustawień. Sprawdź format pliku.
   settingsImported: Ustawienia zaimportowane pomyślnie
   settingsReloadHint: Launcher zostanie ponownie uruchomiony, aby zastosować wszystkie ustawienia.
   showNewsHeader: Odkryj wizytówkę wiadomości
-  showRoot: Pokaż
+  showRootLocation: Pokaż
   sidebarAlign: Wyrównanie paska bocznego
   sidebarAutoHide: Automatycznie ukryj pasek boczny
   sidebarAutoHideHint: Automatycznie ukrywa pasek boczny, gdy mysz się oddala
@@ -2233,8 +2248,6 @@ setting:
   sidebarShowDividersHint: Wyświetlaj linie oddzielające między sekcjami paska bocznego
   sidebarShowInstances: Pokaż listę instancji
   sidebarShowInstancesHint: Wyświetlaj swoje instancje i foldery bezpośrednio na pasku bocznym
-  sidebarShowBackButton: Pokaż przycisk Wstecz
-  sidebarShowBackButtonHint: Wyświetlaj przycisk nawigacji Wstecz na górze paska bocznego
   sidebarShowAddInstance: Pokaż przycisk dodawania instancji
   sidebarShowAddInstanceHint: Wyświetlaj przycisk szybkiego tworzenia instancji (+) na pasku bocznym
   sidebarNotchStyle: Styl dokowania wycięcia
@@ -2263,8 +2276,6 @@ setting:
   sidebarIconSize: Rozmiar ikon
   sidebarItemGap: Odstęp między ikonami
   sidebarCornerRadius: Zaokrąglenie rogów
-  sidebarBgOpacity: Przezroczystość tła
-  sidebarBgBlur: Intensywność rozmycia
   sidebarIndicatorStyle: Wskaźnik aktywności
   sidebarIndicatorPill: Pigułka
   sidebarIndicatorGlow: Poświata
@@ -2297,7 +2308,7 @@ setting:
   themeBorderRadius: Zaokrąglone rogi
   themeBorderRadiusDescription: Włącz lub wyłącz zaokraglone rogi dla kart, okien dialogowych, menu i paneli.
   themeFont: Czcionka
-  themeFontDescription: Zmiana czcionki programu uruchamiającego.
+  themeFontDescription: Zmiana czcionki launchera.
   themeFontUrl: Adres URL czcionki
   themeFontUrlPlaceholder: Wprowadź adres URL HTTP/HTTPS dla czcionki
   themeImport: Importuj motyw
@@ -2350,8 +2361,8 @@ setting:
   appImageSelfMode: Zarządzane przez XMCL (zarządzam tym AppImage)
   appImageAutoDownload: Automatycznie pobieraj aktualizacje
   appImageAutoInstall: Zainstaluj pobrane aktualizacje przy zamykaniu
-  appImageExternalUpdateHint: W przypadku instalacji przez Shelly lub inny menedżer aktualizuj tam i zachowaj tryb zewnętrzny. W przeciwnym razie samodzielnie zastąp AppImage w istniejącej ścieżce. XMCL nie pobiera ani nie instaluje aktualizacji w trybie zewnętrznym.
-  appImageSelfUpdateHint: Wybierz tryb samozarządzania tylko dla AppImage, którym zarządzasz samodzielnie. Wbudowane aktualizacje wymagają bezwzględnej ścieżki bez numeru wersji w nazwie pliku (np. xmcl.AppImage). Jeśli nazwa zawiera wersję, zamknij XMCL i zmień nazwę pliku.
+  appImageExternalUpdateHint: Jeśli instalacja odbyła się przez menedżer aplikacji, aktualizuj za jego pomocą i zachowaj tryb zewnętrzny. W przeciwnym razie samodzielnie zastąp plik AppImage w jego obecnej lokalizacji. W trybie zewnętrznym XMCL nie pobiera ani nie instaluje aktualizacji oraz nie zmienia wpisów menedżera aplikacji ani skrótów na pulpicie.
+  appImageSelfUpdateHint: Wybierz tryb samodzielnego zarządzania tylko dla pliku AppImage, którym zarządzasz samodzielnie, a nie za pomocą menedżera aplikacji. Wbudowane aktualizacje wymagają bezwzględnej ścieżki do AppImage bez numeru wersji w nazwie pliku (na przykład xmcl.AppImage). Jeśli nazwa zawiera wersję, taką jak 0.73.0, zamknij XMCL, samodzielnie zmień nazwę pliku, zaktualizuj swój skrót na pulpicie, aby wskazywał tę stałą ścieżkę, i ponownie uruchom aplikację. Do tego czasu aktualizacje pozostaną ręczne. XMCL nie zmieni nazw plików za Ciebie. Po zmianie trybu ponownie sprawdź dostępność aktualizacji.
 settingLabel:
   global: Globalne
   globalHint: To ustawienie będzie zgodne z ustawieniem globalnym
@@ -2372,7 +2383,7 @@ setup:
   defaultLayoutDescription: Domyślny układ stara się wzmocnić koncepcję "instancji" gry. To przypomina aplikacje takie jak Discord. Jest również inspirowany innymi aplikacjami do uruchamiania gier jak Steam itp.
   defaultPath: Ścieżka domyślna
   error:
-    badDataRoot: Nieprawidłowy katalog dla danych programu uruchamiającego! Spróbuj użyć innego katalogu!
+    badDataRoot: Nieprawidłowy katalog dla danych launchera! Spróbuj użyć innego katalogu!
     exists: Wybrany katalog nie jest pusty. Upewnij się, że wykonałeś kopię zapasową danych w tym katalogu.
     invalidChar: Ścieżka zawiera nieprawidłowe znaki! Może to spowodować, że Minecraft nie uruchomi się! Proszę używaj tylko angielskich znaków i symboli!
     noPermission: Launcher nie ma uprawnień dostępu do wybranego katalogu! Spróbuj inny.
@@ -2407,7 +2418,19 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: Nie znaleziono lokalnych paczek shaderów pasujących do wyszukiwania.
   noPacksInstalled: Nie masz zainstalowanych żadnych paczek shaderów.
+  translate:
+    badge: "Przetłumaczono"
+    dirInstance: "tej instancji"
+    dirShared: "tej instancji i folderze współdzielonym"
+    shareLinkedHint: "Ta instancja już współdzieli folder shaderpacks; kopia zostanie zapisana bezpośrednio w nim."
+    shareLocalHint: "Odznaczone — kopia zostanie zapisana tylko w folderze shaderpacks tej instancji."
+    shareNotLinkedHint: "Zaznaczone — dodatkowa kopia zostanie utworzona w folderze współdzielonym dla innych instancji; ta instancja nadal ją wyświetla."
+    shareTitle: "Udostępnij przetłumaczony pakiet shaderów"
+    writtenTo: "Utworzono {file} w {dir} z {count} nowymi tłumaczeniami"
+    disclosure: "Rozpoczęcie wyśle brakujące wpisy językowe pakietu shaderów do skonfigurowanego dostawcy AI. Oryginał pozostaje bez zmian. Wybierz przetłumaczony plik ZIP w grze, aby go użyć. Ponowne tłumaczenie nadpisuje kopię o tej samej nazwie."
 shared:
+  collapse: Zwiń
+  expand: Rozwiń
   openFolder: Otwórz folder
   reset: Resetuj
   missing: brakujące
@@ -2438,6 +2461,7 @@ shared:
   installed: Zainstalowe
   keepSelected: Zachowaj wybrane
   manage: Zarządzaj
+  more: "Więcej"
   name: Nazwa
   next: Następny
   'no': 'Nie'
@@ -2447,7 +2471,9 @@ shared:
   remove: Usuń
   save: Zapisz
   search: Szukaj
+  select: "Wybierz"
   server: Serwer
+  showInFolder: Pokaż w folderze
   skipForNow: Na razie pomiń
   upgrade: Aktualizuj
   'yes': 'Tak'
@@ -2464,7 +2490,7 @@ sortBy:
   timeDesc: Sortuj według czasu modyfikacji (malejąco)
   name: Sortuj według
 store:
-  popularity: Popularność / liczba obserwujących
+  popularity: Popularność / Obserwujący
   discover: Odkrywaj
   latestMinecraft: Najnowsza wersja Minecrafta
   name: Rynek paczek modów
@@ -2495,6 +2521,8 @@ task:
     queued: W kolejce
     running: Działające połączenie
     size: całkowita liczba
+    hosts: Hosty połączeń
+    speed: Prędkość
   connections: Połączenia sieciowe
   empty: Brak uruchomionych zadań
   failed: Nie powiodło się
@@ -2866,12 +2894,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Uruchom tryb Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

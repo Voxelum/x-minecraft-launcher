@@ -24,6 +24,7 @@
           :class="{ active: currentTab === tab.id }"
           role="tab"
           :aria-selected="currentTab === tab.id"
+          :aria-label="t(tab.label)"
           tabindex="0"
           data-gamepad-focusable
           @click="currentTab = tab.id"
@@ -71,7 +72,9 @@
           @keydown.enter.prevent="switchToInstance(primaryLaunchingInstance.path)"
         >
           <v-icon size="16" color="primary" class="animate-spin">sync</v-icon>
-          <span class="bp-game-status-name">{{ t('bigPicture.launching') }}: {{ primaryLaunchingInstance.name }}</span>
+          <span class="bp-game-status-name"
+            >{{ t('bigPicture.launching') }}: {{ primaryLaunchingInstance.name }}</span
+          >
         </div>
 
         <!-- Quick Action (Menu) -->
@@ -92,26 +95,21 @@
         <button
           type="button"
           class="bp-header-btn transition-all duration-300 relative overflow-hidden"
-          :class="runningTaskCount > 0
-            ? '!bg-primary/20 !border-primary/50 text-white shadow-[0_0_15px_rgba(var(--v-theme-primary),0.35)]'
-            : ''"
+          :class="
+            runningTaskCount > 0
+              ? '!bg-primary/20 !border-primary/50 text-white shadow-[0_0_15px_rgba(var(--v-theme-primary),0.35)]'
+              : ''
+          "
           tabindex="0"
           data-gamepad-focusable
           :title="`${t('task.name', 2)} (${backLabel})`"
           @click="taskDialog = true"
           @keydown.enter.prevent="taskDialog = true"
         >
-          <v-icon
-            v-if="runningTaskCount > 0"
-            size="18"
-            color="primary"
-            class="animate-spin"
-          >
+          <v-icon v-if="runningTaskCount > 0" size="18" color="primary" class="animate-spin">
             sync
           </v-icon>
-          <v-icon v-else size="18" color="medium-emphasis">
-            task_alt
-          </v-icon>
+          <v-icon v-else size="18" color="medium-emphasis"> task_alt </v-icon>
 
           <span v-if="runningTaskCount > 0" class="bp-badge">{{ runningTaskCount }}</span>
 
@@ -223,10 +221,7 @@
     <!-- Main Content Area -->
     <main class="bp-content">
       <transition name="bp-tab" mode="out-in">
-        <BigPictureLibrary
-          v-if="currentTab === 'library'"
-          @browse-market="onBrowseMarket"
-        />
+        <BigPictureLibrary v-if="currentTab === 'library'" @browse-market="onBrowseMarket" />
         <BigPictureMarket
           v-else-if="currentTab === 'discover'"
           :initial-category="marketCategory"
@@ -241,10 +236,7 @@
     <BigPictureHelpDialog v-model="helpDialog" />
     <BigPictureFeedbackDialog v-model="feedbackDialog" />
     <BigPictureTaskDialog v-model="taskDialog" />
-    <BigPictureQuickActionDialog
-      v-model="quickActionDialog"
-      @action="onQuickAction"
-    />
+    <BigPictureQuickActionDialog v-model="quickActionDialog" @action="onQuickAction" />
     <BigPictureAddInstanceDialog v-model="addInstanceDialog" />
     <BigPictureInstanceSettingsDialog v-model="instanceSettingsDialog" />
     <BigPictureModsDrawer v-model="modsDrawer" />
@@ -253,10 +245,7 @@
     <footer v-if="gamepadConnected" class="bp-footer">
       <div class="bp-footer-left flex items-center gap-4">
         <!-- Controller Status Badge at Bottom Left -->
-        <div
-          class="bp-controller-badge"
-          :title="gamepadName || t('gamepad.connected')"
-        >
+        <div class="bp-controller-badge" :title="gamepadName || t('gamepad.connected')">
           <div class="bp-controller-badge-icon">
             <v-icon size="16" color="primary">sports_esports</v-icon>
           </div>
@@ -317,7 +306,6 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
 import { BaseServiceKey, LaunchServiceKey, BedrockServiceKey, TaskState } from '@xmcl/runtime-api'
 import { useService } from '@/composables/service'
 import { useBigPicture } from '@/composables/bigPicture'
@@ -332,7 +320,7 @@ import { kTaskManager } from '@/composables/taskManager'
 import { kNetworkStatus } from '@/composables/useNetworkStatus'
 import { useLocalizedTaskFunc } from '@/composables/task'
 import { kLaunchButton } from '@/composables/launchButton'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedSpeed } from '@/util/size'
 import { getLocalDateString } from '@/util/date'
 import { injection } from '@/util/inject'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
@@ -351,7 +339,6 @@ import BigPictureModsDrawer from './BigPictureModsDrawer.vue'
 import './bigPicture.css'
 
 const { t } = useI18n()
-const router = useRouter()
 const { exitBigPicture, registerVirtualKeyboardHandler } = useBigPicture()
 const gamepad = useGamepad()
 
@@ -371,7 +358,12 @@ const gamepadConnected = gamepad.connected
 const gamepadName = gamepad.name
 const isSteamController = computed(() => {
   const name = (gamepadName.value || '').toLowerCase()
-  return isSteamDeck.value || name.includes('steam deck') || name.includes('valve') || name.includes('steam')
+  return (
+    isSteamDeck.value ||
+    name.includes('steam deck') ||
+    name.includes('valve') ||
+    name.includes('steam')
+  )
 })
 
 async function triggerVirtualKeyboard(preferSteam?: boolean) {
@@ -382,7 +374,11 @@ async function triggerVirtualKeyboard(preferSteam?: boolean) {
   }
 }
 
-registerVirtualKeyboardHandler((preferSteam) => triggerVirtualKeyboard(preferSteam).then(() => true).catch(() => false))
+registerVirtualKeyboardHandler((preferSteam) =>
+  triggerVirtualKeyboard(preferSteam)
+    .then(() => true)
+    .catch(() => false),
+)
 
 let lastKeyboardTrigger = 0
 function handleFocusIn(e: FocusEvent) {
@@ -391,7 +387,10 @@ function handleFocusIn(e: FocusEvent) {
   const tag = target.tagName ? target.tagName.toLowerCase() : ''
   const isTextInput =
     tag === 'textarea' ||
-    (tag === 'input' && !['checkbox', 'radio', 'button', 'submit', 'file', 'range', 'color', 'hidden'].includes((target as HTMLInputElement).type?.toLowerCase()))
+    (tag === 'input' &&
+      !['checkbox', 'radio', 'button', 'submit', 'file', 'range', 'color', 'hidden'].includes(
+        (target as HTMLInputElement).type?.toLowerCase(),
+      ))
 
   if (isTextInput && (gamepadConnected.value || isSteamController.value)) {
     const now = Date.now()
@@ -436,7 +435,8 @@ function switchToInstance(path: string) {
 }
 
 async function forceKillInstance(instancePath?: string) {
-  const targetPath = instancePath || primaryRunningInstance.value?.path || currentInstance.value?.path
+  const targetPath =
+    instancePath || primaryRunningInstance.value?.path || currentInstance.value?.path
   if (!targetPath) return
 
   const targetInstance = instances.value.find((i) => i.path === targetPath)
@@ -475,7 +475,9 @@ function onGamepadForceKill() {
 
 const isBedrock = computed(() => currentInstance.value?.edition === 'bedrock')
 const gameProfileName = computed(() => gameProfile.value.name || userProfile.value?.username || '')
-const avatarUrl = computed(() => userProfile.value?.profiles[userProfile.value?.selectedProfile]?.textures?.SKIN?.url)
+const avatarUrl = computed(
+  () => userProfile.value?.profiles[userProfile.value?.selectedProfile]?.textures?.SKIN?.url,
+)
 
 const accountDialog = ref(false)
 function openUserProfile() {
@@ -575,7 +577,7 @@ const activeTaskSummary = computed(() => {
   if (!activeTask.value) return ''
   const loc = localizeTask(activeTask.value)
   const speed = networkStatus.value?.downloadSpeed
-  const speedStr = speed && speed > 0 ? ` · ${getExpectedSize(speed)}/s` : ''
+  const speedStr = speed && speed > 0 ? ` · ${getExpectedSpeed(speed)}` : ''
   if (activeTaskPercentage.value > 0) {
     return `${loc.title} (${activeTaskPercentage.value}%${speedStr})`
   }
@@ -591,9 +593,6 @@ const modsDrawer = ref(false)
 const helpDialog = ref(false)
 const feedbackDialog = ref(false)
 const marketCategory = ref<any>('modpack')
-
-const openPalette = () => { quickActionDialog.value = true }
-const openTasks = () => { taskDialog.value = true }
 
 function onQuickAction(id: string) {
   switch (id) {

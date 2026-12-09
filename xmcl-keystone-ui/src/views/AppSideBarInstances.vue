@@ -4,7 +4,7 @@
       <v-skeleton-loader
         v-for="i in 5"
         :key="i"
-        class="non-moveable my-2 mx-auto sidebar-instances__skeleton"
+        class="!bg-transparent non-moveable my-2 mx-auto sidebar-instances__skeleton"
         type="avatar"
       />
     </template>
@@ -34,7 +34,7 @@
       v-if="showAddInstanceButton"
       id="create-instance-button"
       data-testid="create-instance"
-      v-shared-tooltip="() => ({ text: t('instances.add'), direction: position === 'right' ? 'left' : 'right' })"
+      v-shared-tooltip="() => ({ text: t('instances.add'), direction: tooltipDirection })"
       :aria-label="t('instances.add')"
       icon="add"
       clickable
@@ -43,12 +43,16 @@
     />
   </div>
 </template>
+
 <script setup lang="ts">
 import { useDialog } from '@/composables/dialog'
 import { useInstanceGroup, useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kInstances } from '@/composables/instances'
-import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import {
+  useClassicSidebarTooltipDirection,
+  useInjectSidebarSettings,
+} from '@/composables/sidebarSettings'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import AppSideBarGroupItem from './AppSideBarGroupItem.vue'
@@ -66,6 +70,7 @@ const {
   isInstancePinned,
   togglePinInstance,
 } = useInjectSidebarSettings()
+const tooltipDirection = useClassicSidebarTooltipDirection(position)
 
 const filteredGroups = computed(() => {
   if (!showOnlyPinned.value) return groups.value
@@ -75,6 +80,7 @@ const filteredGroups = computed(() => {
       ? isInstancePinned(item) || current === item
       : item.instances.some(inst => isInstancePinned(inst) || current === inst),
   )
+
 })
 
 const defaultColor = useInstanceGroupDefaultColor()
@@ -94,7 +100,7 @@ const defaultColor = useInstanceGroupDefaultColor()
 }
 
 .add-instance-button {
-  --sidebar-item-color: #4caf50;
+  --sidebar-item-color: var(--color-success, #4caf50);
 }
 </style>
 

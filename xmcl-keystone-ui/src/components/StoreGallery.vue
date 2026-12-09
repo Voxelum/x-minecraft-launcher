@@ -2,6 +2,8 @@
   <v-card
     class="store-gallery grid h-[360px] max-h-[360px] select-none grid-cols-5 rounded-lg overflow-hidden"
     elevation="3"
+    :color="cardColor"
+    :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
     @click="$emit('enter')"
   >
     <!-- Main hero image (left) -->
@@ -137,6 +139,10 @@
 </template>
 <script setup lang="ts">
 import { vSharedTooltip } from '@/directives/sharedTooltip'
+import { kTheme } from '@/composables/theme'
+import { injection } from '@/util/inject'
+
+const { cardColor, blurCard } = injection(kTheme)
 
 const props = defineProps<{
   gallery: GameGallery

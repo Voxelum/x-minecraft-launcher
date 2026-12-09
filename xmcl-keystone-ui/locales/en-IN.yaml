@@ -288,6 +288,7 @@ copyClipboard:
   success: Copy to clipboard
 create: Create
 curseforge:
+  favorites: Favourites
   category: Category
   createdDate: Created Date
   lastUpdate: Last Update Date
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Peace Generator
 dataMigration:
-  apply: Apply Setting
+  apply: Start migration
   placeholder: Please click here to select directory
-  setRootCause: You will lose your data (Maps, Resource Packs, Mods) if you close the Launcher at this process!
-  setRootDescription: This will change the root data folder of this launcher and minecraft.
-  setRootTitle: Set to a new storage location
+  setRootCause: You will lose your data (Maps, Resource Packs, Mods) if you close the launcher during migration process!
+  setRootDescription: This will change the storage location of the launcher.
+  setRootTitle: Change storage location
   unknownError: Unknown Error! Please retry or contact the developer!
-  waitReload: Migrating data. Please don't close the Launcher or you will lose your data.
+  waitReload: Migrating data... Please don't close the launcher or you will lose your data.
 delete:
   name: Delete {name}
   'no': 'No'
@@ -505,12 +506,12 @@ commandPalette:
   empty: Type to search.
   noResults: No matching results.
   searching: Searching…
-  hintNavigate: navigate
-  hintInvoke: invoke
-  hintEnter: enter
-  hintBack: back
-  hintClose: close
-  hintAskAgent: ask Agent
+  hintNavigate: Navigate
+  hintInvoke: Invoke
+  hintEnter: Enter
+  hintBack: Back
+  hintClose: Close
+  hintAskAgent: Ask Agent
 feedback:
   channel: Channels
   description: I found a Bug or I want to make a suggestion
@@ -548,6 +549,7 @@ gameType:
   survival: Survival Mode
 help: Help
 home: Home
+import: Import
 importModpack:
   fromFileSubtitle: Choose a .zip or .mrpack file
   fromUrl: From Link / URL...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: In Three Days
   today: Today
 instanceAutoGroup:
-  title: "Auto-sort into folders"
-  subtitle: "Choose how you want your instances organized in the sidebar & My Stuff"
-  autoRouteTitle: "Auto-sort new instances on creation / download"
-  autoRouteDescription: "Newly imported or downloaded modpacks will automatically land in the matching folder."
-  strategySection: "Grouping Strategy"
-  byModloader: "By Modloader"
-  byModloaderDescription: "Group instances by Forge, Fabric, NeoForge, Quilt, Vanilla, and Bedrock."
-  byVersion: "By Minecraft Version"
-  byVersionDescription: "Group instances by release generation sorted newest first."
-  bySource: "By Platform & Source"
-  bySourceDescription: "Group instances by Modrinth, CurseForge, FTB, Servers, or Custom."
-  active: "Active"
-  ungroupAll: "Ungroup All"
-  sortAllNow: "Sort All Now"
+  title: 'Auto-sort into folders'
+  subtitle: 'Choose how you want your instances organized in the sidebar & My Stuff'
+  autoRouteTitle: 'Auto-sort new instances on creation / download'
+  autoRouteDescription: 'Newly imported or downloaded modpacks will automatically land in the matching folder.'
+  strategySection: 'Grouping Strategy'
+  byModloader: 'By Modloader'
+  byModloaderDescription: 'Group instances by Forge, Fabric, NeoForge, Quilt, Vanilla, and Bedrock.'
+  byVersion: 'By Minecraft Version'
+  byVersionDescription: 'Group instances by release generation sorted newest first.'
+  bySource: 'By Platform & Source'
+  bySourceDescription: 'Group instances by Modrinth, CurseForge, FTB, Servers, or Custom.'
+  active: 'Active'
+  ungroupAll: 'Ungroup All'
+  sortAllNow: 'Sort All Now'
 
 instanceDiscover:
   gameFolder: Discover {count} game folders
@@ -1190,7 +1192,7 @@ modpack:
   publishLogin: Sign in to Modrinth
   publishFiles: selected files
   publishLinkageSummary: '{linked} of {total} mods/resource packs/shader packs will be linked directly to their Modrinth download instead of being uploaded.'
-  publishLinkageEmbeddedSummary: '{count} file(s) can''t be linked and will be uploaded (embedded) with this version.'
+  publishLinkageEmbeddedSummary: "{count} file(s) can't be linked and will be uploaded (embedded) with this version."
   publishLinkageShowFiles: Show files that must be uploaded
   publishLinkageReason:
     missing-file: File not found on disk
@@ -1234,6 +1236,7 @@ modpackUpdateOrCreate:
   title: Instance already exists
   update: Update existing
 modrinth:
+  otherVersions: Other Versions
   browseUrl: Open In Browser {url}
   categories:
     128x: 128x
@@ -1349,6 +1352,9 @@ modrinth:
   gallery: Gallery
   gameVersions:
     name: Game Versions
+    snapshots: Snapshots
+    releases: Releases
+    oldVersions: Alphas / Betas (< 1.0)
   headers:
     status: Stats
     support: Supports
@@ -1375,12 +1381,12 @@ modrinth:
   projects: '{count} projects'
   serverSide: Server Side
   sort:
-    downloads: Download counts
-    follows: Follow count
-    newest: Recently created
+    downloads: Downloads
+    follows: Followers
+    newest: Recently Created
     relevance: Relevance
     title: Sort By
-    updated: Recently updated
+    updated: Recently Updated
   sourceUrl: Source
   technicalInformation: Technical Information
   updateAt: Updated
@@ -1460,7 +1466,7 @@ multiplayer:
   initiateConnection: Initiate Connection
   joinConnection: If your peer has already initiated a connection, you need to Join Connection.
   joinManual: Join
-  joinOrCreateGroup: Join/Create Group
+  joinOrCreateGroup: Join / Create Group
   joinOrCreateGroupHint: Get group id from your friends or create a group
   kernel: P2P Kernel
   kernelDescription: Use either native WebRTC or node-datachannel. Only switch this when your p2p connection sometime crashes the launcher window.
@@ -1724,6 +1730,7 @@ save:
   world: World
   empty: No worlds found
 screenshots:
+  showInFolder: Show in Folder
   empty: You don't have any screenshots
   gallery: Screenshot Gallery
   hint: Take screenshots in game by pressing F2
@@ -1993,10 +2000,10 @@ server:
   versionHint: The Minecraft Version To Ping
   worldPreserve: Preserve target world
 serverStatus:
-  nohost: §4Cannot find host!
+  nohost: Cannot find host!
   ping: Ping...
-  refuse: §4Server refused!
-  timeout: §4Connect server timeout!
+  refuse: Server refused!
+  timeout: Connect server timeout!
 setting:
   aboutLauncherNotice: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
   about: About
@@ -2019,7 +2026,7 @@ setting:
   aiAgentModel: AI Agent Model
   aiAgentModelDescription: Model name to send in chat completion requests.
   apiSets:
-    auto: Auto (Determine by network)
+    auto: Auto (Determined by network)
     official: Official (Mojang)
   appearance: Appearance
   appearanceDescription: Customize the launcher appearance
@@ -2053,19 +2060,22 @@ setting:
   backgroundVideoDescription: Select or clear video
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Enter HTTP/HTTPS URL for video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: drag to adjust volume
-  browseRoot: Browse
+  backgroundVideoVolume: Video Volume
+  backgroundVideoVolumeDescription: Drag to adjust video volume
+  changeRootLocation: Change
   checkUpdate: Check Update
   colorTheme:
-    appBarColor: App Bar
+    appBarColor: App Bar Color
+    borderColor: Border Color
     backgroundColor: Background Color
     cardColor: Card Color
+    dialogColor: Dialog Color
+    fontColor: Font Color
     description: Change the colors in the theme
     errorColor: Error Color
     name: Theme Color and Blur
     primaryColor: Primary Color
-    sideBarColor: Side Bar
+    sideBarColor: Sidebar Color
     warningColor: Warning Color
   customCss:
     advancedDescription: Override the launcher's current styling with your own CSS.
@@ -2099,6 +2109,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: This option will assign dedicated GPU to Minecraft process.
   enableDiscord: Enable Discord Presence
   enableDiscordDescription: This will update Discord status to the launcher
+  enableSandbox: Enable Process Sandbox
+  enableSandboxDescription: Isolate Minecraft processes using OS sandboxing (AppContainer / Seatbelt / Bubblewrap) to protect sensitive files.
   enterUrl: Enter URL
   exportSettings: Export Settings
   exportSettingsHint: Save your current settings to a file
@@ -2131,12 +2143,14 @@ setting:
     focus: Focus Layout
   layoutDescription: Choose your preferred interface style
   layoutTitle: Interface Layout
+  expandNewInstances: 'Expand new instances by default'
+  expandNewInstancesDescription: 'New instances open in the expanded dashboard. Existing instance layouts are unchanged.'
   linuxEnableDedicatedGPUOptimization: Assignment of a dedicated graphics processor
   linuxEnableDedicatedGPUOptimizationDescription: This option assigns a dedicated GPU to the Minecraft process.
   linuxTitlebar: Native title bar
   linuxTitlebarDescription: Use native linux title bar for launcher
   livePreview: Live Preview
-  location: Store Location
+  location: Storage Location
   manualUpdateHint: The version cannot be updated automatically. Please download the launcher again from the official website!
   maunalUpdateHint: The version cannot be auto-updated. Please redownload the launcher from the website!
   maxSockets: Per Host
@@ -2169,6 +2183,8 @@ setting:
   resetAllSettingsSuccess: All settings have been reset. The launcher will restart.
   resetSettingsError: 'Error resetting settings: {error}'
   resetToDefault: Reset to Default
+  resetTheme: Reset Theme
+  resetThemeConfirm: Reset theme colors and blur settings to their defaults? Other theme settings will not be changed.
   select: Select
   setAsBackground:
     failed: Failed to set background image
@@ -2181,7 +2197,7 @@ setting:
   settingsImported: Settings imported successfully
   settingsReloadHint: The launcher will restart to apply all settings.
   showNewsHeader: Unhide News showcase
-  showRoot: Show
+  showRootLocation: Show
   sidebarAlign: Sidebar Alignment
   sidebarAutoHide: Auto-hide Sidebar
   sidebarAutoHideHint: Hide sidebar automatically and show on hover
@@ -2210,8 +2226,6 @@ setting:
   sidebarShowDividersHint: Display separator lines between sidebar sections
   sidebarShowInstances: Show Instances List
   sidebarShowInstancesHint: Display your instances and folders directly inside the sidebar
-  sidebarShowBackButton: Show Back Button
-  sidebarShowBackButtonHint: Display the navigation back button at the top of the sidebar
   sidebarShowAddInstance: Show Add Instance Button
   sidebarShowAddInstanceHint: Display the quick create instance (+) button in the sidebar
   sidebarNotchStyle: Notch Dock Style
@@ -2240,8 +2254,6 @@ setting:
   sidebarIconSize: Icon Size
   sidebarItemGap: Icon Spacing
   sidebarCornerRadius: Corner Radius
-  sidebarBgOpacity: Background Opacity
-  sidebarBgBlur: Blur Intensity
   sidebarIndicatorStyle: Active Indicator
   sidebarIndicatorPill: Pill
   sidebarIndicatorGlow: Glow
@@ -2326,8 +2338,8 @@ setting:
   appImageSelfMode: XMCL self-managed (I own this AppImage)
   appImageAutoDownload: Automatically download updates
   appImageAutoInstall: Install downloaded updates when quitting
-  appImageExternalUpdateHint: If installed through Shelly or another manager, update there and keep external mode. Otherwise replace the AppImage yourself at its existing path. XMCL does not download or install updates in external mode, and does not change manager records or desktop entries.
-  appImageSelfUpdateHint: Only choose self-managed for an AppImage you manage yourself, not one owned by Shelly or another manager. Built-in updates require an absolute AppImage path with no version number in the filename (for example xmcl.AppImage). If the name contains a version such as 0.73.0, quit XMCL, rename the file yourself, update your own desktop entry to that stable path, then launch it again. Until then updates remain manual. XMCL will not rename files for you. After changing modes, check for updates again.
+  appImageExternalUpdateHint: If installed through app manager, update there and keep external mode. Otherwise replace the AppImage yourself at its existing path. XMCL does not download or install updates in external mode, and does not change app manager records or desktop entries.
+  appImageSelfUpdateHint: Only choose self-managed for an AppImage you manage yourself, not one managed by the app manager. Built-in updates require an absolute AppImage path with no version number in the filename (for example xmcl.AppImage). If the name contains a version such as 0.73.0, quit XMCL, rename the file yourself, update your own desktop entry to that stable path, then launch it again. Until then updates remain manual. XMCL will not rename files for you. After changing modes, check for updates again.
 settingLabel:
   global: Global
   globalHint: This setting will follow the global setting
@@ -2383,7 +2395,20 @@ shaderPack:
   showDirectory: Show shader pack directory
   showFile: Show this shader pack in folder
   'off': 'Off'
+  translate:
+    badge: "Translated"
+    dirInstance: "this instance"
+    dirShared: "this instance and the shared folder"
+    shareLinkedHint: "This instance already shares its shaderpacks folder; the copy is written there directly."
+    shareLocalHint: "Unchecked — the copy is saved only in this instance's shaderpacks folder."
+    shareNotLinkedHint: "Checked — an extra copy is created in the shared folder for other instances; this instance still lists it."
+    shareTitle: "Share the translated shader pack folder"
+    writtenTo: "Created {file} in {dir} with {count} new translations"
+    disclosure: "Starting sends missing shader-pack language entries to your configured AI provider. The original stays unchanged. Select the translated ZIP in the game to use it. Translating again overwrites the copy with the same name."
 shared:
+  collapse: Collapse
+  expand: Expand
+  showInFolder: Show in Folder
   defaultOption: Default
   pressKeyCombination: Press key combination...
   add: Add
@@ -2408,6 +2433,7 @@ shared:
   installed: Installed
   keepSelected: Keep Selected
   manage: Manage
+  more: "More"
   name: Name
   next: Next
   'no': 'No'
@@ -2418,6 +2444,7 @@ shared:
   remove: Remove
   save: Save
   search: Search
+  select: "Select"
   server: Server
   skipForNow: Skip for now
   upgrade: Upgrade
@@ -2440,7 +2467,7 @@ sortBy:
   timeAsc: Sort by modification time (ascending)
   timeDesc: Sort by modification time (descending)
 store:
-  popularity: Popularity / follows
+  popularity: Popularity / Followers
   discover: Discover
   empty: No Modpacks Found
   emptyHint: Try adjusting your filters or search query.
@@ -2471,6 +2498,8 @@ task:
     queued: Queued
     running: Running connection
     size: total count
+    hosts: Connection Hosts
+    speed: Speed
   connections: Network Connections
   empty: No Running Tasks
   failed: Failed
@@ -2781,12 +2810,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Enter Big Picture Mode
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -2959,8 +2988,8 @@ localCollection:
   noMatchingMods: No mods match your search
   addSelectedMods: Add {count} mods
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

@@ -111,6 +111,47 @@ describe('launcher directory persistence', () => {
     expect(await pathExists(join(destination, 'mods', 'gregtech.jar'))).toBe(true)
   })
 
+  it('imports the NeoForge runtime from a Prism instance', async () => {
+    manifest.patches = undefined
+    manifest.json.components = [
+      { uid: 'net.minecraft', version: '1.21.1' },
+      { uid: 'net.neoforged', version: '21.1.268' },
+    ]
+    const source = await writeInstance('minecraft')
+    const preview = await parseLauncherData(source, 'mmc')
+    expect(preview.instances[0].options.runtime?.neoForged).toBe('21.1.268')
+    await importLauncherInstance(preview.instances[0], gameDirectory, createInstance, refreshVersion)
+    expect((await readJson(join(destination, 'instance.json'))).runtime).toMatchObject({
+      minecraft: '1.21.1',
+      neoForged: '21.1.268',
+    })
+    expect(await readFile(join(destination, 'mods', 'gregtech.jar'), 'utf8')).toBe('mod')
+  })
+
+  it('passes the current Prism icon to instance creation for portable storage', async () => {
+    manifest.patches = undefined
+    const source = await writeInstance('minecraft')
+    await outputFile(join(source, 'instance.cfg'), 'name=GTNH\niconKey=custom')
+    const icon = join(root, 'prism', 'icons', 'custom.png')
+    await outputFile(icon, 'image')
+    const preview = await parseLauncherData(source, 'mmc')
+    preview.instances[0].options.icon = ''
+    await importLauncherInstance(preview.instances[0], gameDirectory, createInstance, refreshVersion)
+    expect(createInstance.mock.calls[0][0].icon).toBe(`http://launcher/media?path=${encodeURIComponent(icon)}`)
+  })
+
+  it('does not retain an icon removed after the migration preview', async () => {
+    manifest.patches = undefined
+    const source = await writeInstance('minecraft')
+    await outputFile(join(source, 'instance.cfg'), 'name=GTNH\niconKey=custom')
+    const icon = join(root, 'prism', 'icons', 'custom.png')
+    await outputFile(icon, 'image')
+    const preview = await parseLauncherData(source, 'mmc')
+    await rm(icon)
+    await importLauncherInstance(preview.instances[0], gameDirectory, createInstance, refreshVersion)
+    expect(createInstance.mock.calls[0][0].icon).toBeUndefined()
+  })
+
   it('does not create a silently broken instance when a local jar is missing', async () => {
     const source = await writeInstance('minecraft')
     await rm(join(source, 'libraries'), { recursive: true })

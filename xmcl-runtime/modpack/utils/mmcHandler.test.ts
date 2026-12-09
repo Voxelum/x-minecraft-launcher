@@ -57,6 +57,23 @@ const PATCH_FORGE = JSON.stringify({
 })
 
 describe('createMmcHandler', () => {
+  it('resolves NeoForge from a Prism archive', async () => {
+    const { zip, entries } = await openZip({
+      'pack/mmc-pack.json': JSON.stringify({
+        formatVersion: 1,
+        components: [
+          { uid: 'net.minecraft', version: '1.21.1' },
+          { uid: 'net.neoforged', version: '21.1.268' },
+        ],
+      }),
+      'pack/instance.cfg': 'name=NeoForge pack\n',
+    })
+    const manifest = await handler.readManifest(zip, entries)
+    expect(manifest).toBeDefined()
+    const options = handler.resolveInstanceOptions(manifest!)
+    expect(options.runtime).toMatchObject({ minecraft: '1.21.1', neoForged: '21.1.268' })
+  })
+
   describe('readManifest', () => {
     it('reads a flat MultiMC export (mmc-pack.json at zip root)', async () => {
       const { zip, entries } = await openZip({

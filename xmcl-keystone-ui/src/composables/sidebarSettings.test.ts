@@ -1,5 +1,6 @@
-import { describe, expect, test, beforeEach, vi } from 'vitest'
-import { useSidebarSettings } from './sidebarSettings'
+import { ref } from 'vue'
+import { describe, expect, it, test, beforeEach, vi } from 'vitest'
+import { getClassicSidebarWidth, useClassicSidebarTooltipDirection, useSidebarSettings, type SidebarPosition } from './sidebarSettings'
 
 function createMemoryStorage(): Storage {
   const store = new Map<string, string>()
@@ -66,8 +67,6 @@ describe('useSidebarSettings', () => {
     s.iconSize.value = 50
     s.itemGap.value = 8
     s.cornerRadius.value = 16
-    s.bgOpacity.value = 80
-    s.bgBlur.value = 24
     s.lockLayout.value = true
     s.indicatorStyle.value = 'bar'
     s.hoverEffect.value = 'lift'
@@ -85,8 +84,6 @@ describe('useSidebarSettings', () => {
     expect(s.iconSize.value).toBe(50)
     expect(s.itemGap.value).toBe(8)
     expect(s.cornerRadius.value).toBe(16)
-    expect(s.bgOpacity.value).toBe(80)
-    expect(s.bgBlur.value).toBe(24)
     expect(s.lockLayout.value).toBe(true)
     expect(s.indicatorStyle.value).toBe('bar')
     expect(s.hoverEffect.value).toBe('lift')
@@ -104,5 +101,24 @@ describe('useSidebarSettings', () => {
     }))).toBe(true)
     expect(s.isItemVisible('settings')).toBe(true)
     expect(s.isItemInSidebar('settings')).toBe(true)
+  })
+})
+
+describe('classic sidebar helpers', () => {
+  it('points tooltips inward when the sidebar changes sides', () => {
+    const position = ref<SidebarPosition>('left')
+    const direction = useClassicSidebarTooltipDirection(position)
+    expect(direction.value).toBe('right')
+    position.value = 'right'
+    expect(direction.value).toBe('left')
+    position.value = 'left'
+    expect(direction.value).toBe('right')
+  })
+
+  it('computes classic sidebar width consistently for normal and compact modes', () => {
+    expect(getClassicSidebarWidth(44, false)).toBe(72)
+    expect(getClassicSidebarWidth(44, true)).toBe(66)
+    expect(getClassicSidebarWidth(56, false)).toBe(84)
+    expect(getClassicSidebarWidth(32, true)).toBe(60)
   })
 })

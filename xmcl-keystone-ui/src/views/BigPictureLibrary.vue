@@ -17,7 +17,7 @@
 
     <!-- Hero Showcase of Current Selected Instance -->
     <div class="bp-hero relative z-10">
-      <div v-if="currentInstance && currentInstance.path" class="bp-hero-card">
+      <div v-if="currentInstance && currentInstance.path" class="bp-hero-card mx-10">
         <div class="bp-hero-icon-wrap">
           <div class="bp-hero-icon-glow" />
           <img
@@ -284,21 +284,21 @@
         <div class="absolute w-72 h-72 rounded-full bg-primary/15 blur-3xl pointer-events-none -z-10" />
 
         <!-- Console Controller Icon Emblem -->
-        <div class="relative w-28 h-28 rounded-3xl bg-gradient-to-br from-white/10 to-white/[0.02] border border-white/15 flex items-center justify-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] mb-6">
+        <div class="relative w-28 h-28 rounded-3xl bg-gradient-to-br from-white/10 to-white/[0.02] border border-[var(--color-border)] flex items-center justify-center shadow-[0_12px_40px_rgba(0,0,0,0.6)] mb-6">
           <div class="absolute inset-0 rounded-3xl bg-primary/10 blur-md pointer-events-none" />
           <v-icon size="56" color="primary">sports_esports</v-icon>
         </div>
 
         <!-- Typography -->
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight my-0">
           {{ t('bigPicture.noInstances') }}
         </h2>
-        <p class="text-sm sm:text-base text-white/60 max-w-lg mx-auto leading-relaxed mb-8">
+        <p class="text-sm sm:text-base text-white/60 max-w-lg mx-auto leading-relaxed mt-1 mb-8">
           {{ t('bigPicture.createFirstInstance') }}
         </p>
 
         <!-- Action Buttons with ample spacing -->
-        <div class="flex items-center justify-center gap-4 flex-wrap">
+        <div class="flex items-center justify-center gap-4 flex-wrap mt-6">
           <button
             type="button"
             class="bp-play-btn !px-8 !py-3.5 !h-14 font-extrabold text-lg flex items-center gap-3 rounded-2xl shadow-[0_8px_32px_rgba(var(--v-theme-primary),0.4)]"
@@ -326,7 +326,7 @@
     </div>
 
     <!-- Horizontal Shelf / Carousel of Instances -->
-    <div class="bp-shelf relative z-10">
+    <div class="bp-shelf relative z-10 mx-8 mb-1 mt-1">
       <div class="bp-shelf-header">
         <div class="flex items-center gap-3 flex-wrap">
           <span class="bp-shelf-title">
@@ -370,7 +370,7 @@
         </div>
       </div>
 
-      <div ref="carouselRef" class="bp-carousel" role="region" aria-label="Instances Shelf">
+      <div ref="carouselRef" class="bp-carousel" role="region" aria-label="Instances Shelf" @wheel="onCarouselWheel">
         <div
           v-for="(inst, idx) in displayInstances"
           :id="'bp-card-' + idx"
@@ -520,7 +520,7 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10 mt-2">
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-[var(--color-border)]">
           <button
             type="button"
             class="bp-sec-btn !px-5 !py-2.5 text-sm"
@@ -559,7 +559,7 @@
         <p class="text-sm text-white/70">
           {{ isBedrockInstance ? t('instance.deleteHintBedrock') : t('instance.deleteHint') }}
         </p>
-        <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+        <div class="bg-white/5 p-3 rounded-xl border border-[var(--color-border)]">
           <div class="font-bold text-white">{{ heroName }}</div>
           <div class="text-xs text-white/40 font-mono truncate">{{ selectedPath }}</div>
         </div>
@@ -614,6 +614,7 @@ import { useGamepad } from '@/composables/gamepad'
 import { useInstanceGroup, useInstanceGroupOps } from '@/composables/instanceGroup'
 import { useService } from '@/composables/service'
 import { getInstanceIcon } from '@/util/favicon'
+import { scrollHorizontallyOnWheel } from '@/util/scrollHorizontallyOnWheel'
 import { injection } from '@/util/inject'
 import { BuiltinImages } from '@/constant'
 import { BaseServiceKey, LaunchServiceKey, BedrockServiceKey, InstanceServiceKey, type BedrockInstallation } from '@xmcl/runtime-api'
@@ -784,7 +785,7 @@ const isIconBackdrop = computed(() => {
   const mode = bgConfig.value.mode || 'auto'
   if (mode === 'icon') return true
   if (mode === 'custom' && bgConfig.value.customUrl) return false
-  if (mode === 'screenshots' && activeScreenshotUrl.value) return false
+  if (mode === 'screenshots') return !activeScreenshotUrl.value && !!heroFavicon.value
   if (mode === 'theme') {
     const customBg = instanceTheme.value?.backgroundImage?.url || instanceTheme.value?.backgroundImageDark?.url
     return !customBg && !!heroFavicon.value
@@ -1089,6 +1090,10 @@ function onOpenFolder() {
 }
 
 const carouselRef = ref<HTMLElement | null>(null)
+
+function onCarouselWheel(event: WheelEvent) {
+  if (carouselRef.value) scrollHorizontallyOnWheel(carouselRef.value, event)
+}
 
 // Auto-scroll selected card into view
 watch(selectedPath, (newPath) => {

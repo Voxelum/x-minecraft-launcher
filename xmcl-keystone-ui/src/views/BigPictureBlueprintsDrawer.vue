@@ -7,7 +7,7 @@
   >
     <div class="bp-subpage-card !m-0 !p-6 max-h-[85vh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center justify-between pb-4 border-b border-[var(--color-border)]">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
             <v-icon color="primary" size="24">view_in_ar</v-icon>
@@ -95,7 +95,7 @@
       </div>
 
       <!-- Footer legend -->
-      <div v-if="gamepadConnected" class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+      <div v-if="gamepadConnected" class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-xs text-white/60">
         <div class="flex items-center gap-2">
           <span class="bp-glyph bp-glyph--b">{{ buttonBLabel }}</span>
           <span>{{ t('shared.back') }}</span>

@@ -26,6 +26,7 @@
     />
   </v-carousel>
 </template>
+
 <script setup lang="ts">
 import { injection } from '@/util/inject'
 import { StoreProject } from './StoreProject.vue'
@@ -38,9 +39,18 @@ const props = defineProps<{
 
 const galleries = computed(() => [
   ...props.project.gallery,
-  { url: props.project.iconUrl ?? '', description: '' },
+  ...(props.project.gallery.length === 0
+    ? [{ url: props.project.iconUrl ?? '', description: '' }]
+    : []),
 ])
 const imageDialog = injection(kImageDialog)
 const { isDark } = injection(kTheme)
-const arrowColor = computed(() => isDark.value ? 'white' : 'black')
+const arrowColor = computed(() => (isDark.value ? 'white' : 'black'))
 </script>
+
+<style scoped>
+:deep(.v-window__container) {
+  height: 100% !important;
+  min-height: 100%;
+}
+</style>

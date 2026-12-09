@@ -1,5 +1,5 @@
 <template>
-  <div data-testid="multiplayer-shared-profiles" class="grid w-full gap-4 px-4 pb-6 pt-2">
+  <div data-testid="multiplayer-shared-profiles" class="grid w-full gap-4">
     <div class="flex items-start justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
@@ -25,7 +25,10 @@
       {{ error }}
     </v-alert>
 
-    <div v-if="loading && profiles.length === 0" class="flex items-center justify-center py-12 opacity-75 gap-3">
+    <div
+      v-if="loading && profiles.length === 0"
+      class="flex items-center justify-center py-12 opacity-75 gap-3"
+    >
       <v-progress-circular indeterminate size="24" width="2" color="primary" />
       <span class="text-sm">{{ t('shared.loading') }}</span>
     </div>
@@ -83,13 +86,17 @@
                 variant="tonal"
                 @click="copyUrl(item)"
               >
-                <v-icon start size="16">{{ copiedId === item.id ? 'check' : 'content_copy' }}</v-icon>
+                <v-icon start size="16">{{
+                  copiedId === item.id ? 'check' : 'content_copy'
+                }}</v-icon>
                 {{ copiedId === item.id ? t('shareProfile.copied') : t('shareProfile.copyLink') }}
               </v-btn>
             </div>
 
             <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs opacity-65">
-              <span>{{ t('shareProfile.updatedAtLabel', { time: formatTime(item.updatedAt) }) }}</span>
+              <span>{{
+                t('shareProfile.updatedAtLabel', { time: formatTime(item.updatedAt) })
+              }}</span>
               <span v-if="getBoundInstanceName(item.id)" class="text-primary font-medium">
                 {{ t('shareProfile.linkedInstanceLabel', { name: getBoundInstanceName(item.id) }) }}
               </span>
@@ -130,7 +137,11 @@
               @click="onDelete(item)"
             >
               <v-icon start size="16">delete_outline</v-icon>
-              {{ confirmDeleteId === item.id ? t('shareProfile.confirmStopSharing') : t('shareProfile.stopSharing') }}
+              {{
+                confirmDeleteId === item.id
+                  ? t('shareProfile.confirmStopSharing')
+                  : t('shareProfile.stopSharing')
+              }}
             </v-btn>
           </div>
         </div>
@@ -149,7 +160,8 @@ import { SharedProfileServiceKey, type SharedProfileSummary } from '@xmcl/runtim
 const { t, locale } = useI18n()
 const { path: currentInstancePath, instance: currentInstance } = injection(kInstance)
 const { instances } = injection(kInstances)
-const { listSharedProfiles, publishSharedProfile, deleteSharedProfileById } = useService(SharedProfileServiceKey)
+const { listSharedProfiles, publishSharedProfile, deleteSharedProfileById } =
+  useService(SharedProfileServiceKey)
 
 const profiles = ref<SharedProfileSummary[]>([])
 const limit = ref(20)

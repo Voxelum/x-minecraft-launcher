@@ -290,6 +290,7 @@ create: बनाएं
 curseforge:
   category: श्रेणी
   createdDate: निर्माण तिथि
+  favorites: पसंदीदा
   lastUpdate: अंतिम अपडेट तिथि
   releasedDate: रिलीज़ तिथि
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: वेनिला+
   World Gen: विश्व जनरेशन
 dataMigration:
-  apply: सेटिंग लागू करें
+  apply: माइग्रेशन शुरू करें
   placeholder: निर्देशिका का चयन करने के लिए कृपया यहाँ क्लिक करें
-  setRootCause: यदि आप इस प्रक्रिया में लॉन्चर बंद करते हैं तो आप अपना डेटा (नक्शे, रिसोर्स पैक, मॉड) खो देंगे!
-  setRootDescription: यह इस लॉन्चर और माइनक्राफ्ट के रूट डेटा फ़ोल्डर को बदल देगा।
-  setRootTitle: एक नए संग्रहण स्थान पर सेट करें
+  setRootCause: माइग्रेशन के दौरान लॉन्चर बंद करने पर आपका डेटा (नक्शे, रिसोर्स पैक, मॉड) खो जाएगा!
+  setRootDescription: इससे लॉन्चर का स्टोरेज स्थान बदल जाएगा।
+  setRootTitle: स्टोरेज स्थान बदलें
   unknownError: अअज्ञात त्रुटि! कृपया पुनः प्रयास करें या डेवलपर से संपर्क करें!
-  waitReload: डेटा स्थानांतरित किया जा रहा है। कृपया लॉन्चर को बंद न करें अन्यथा आप अपना डेटा खो देंगे।
+  waitReload: डेटा माइग्रेट हो रहा है... लॉन्चर बंद न करें, वरना आपका डेटा खो जाएगा।
 delete:
   name: '{name} हटाएं'
   'no': नहीं
@@ -548,6 +549,7 @@ gameType:
   survival: उत्तरजीविता मोड
 help: सहायता
 home: होम
+import: आयात
 importModpack:
   fromFileSubtitle: .zip या .mrpack फ़ाइल चुनें
   fromUrl: लिंक / URL से...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: तीन दिनों में
   today: आज
 instanceAutoGroup:
-  title: "फ़ोल्डरों में स्वचालित क्रमबद्ध करें"
-  subtitle: "चुनें कि आप साइडबार और «मेरी सामग्री» में अपने इंस्टेंस कैसे व्यवस्थित करना चाहते हैं"
-  autoRouteTitle: "निर्माण / डाउनलोड पर नए इंस्टेंस स्वचालित रूप से क्रमबद्ध करें"
-  autoRouteDescription: "नए आयातित या डाउनलोड किए गए मॉडपैक स्वचालित रूप से संबंधित फ़ोल्डर में आ जाएंगे।"
-  strategySection: "समूहीकरण रणनीति"
-  byModloader: "मॉडलोडर के अनुसार"
-  byModloaderDescription: "इंस्टेंस को Forge, Fabric, NeoForge, Quilt, Vanilla और Bedrock द्वारा समूहित करें।"
-  byVersion: "Minecraft संस्करण के अनुसार"
-  byVersionDescription: "रिलीज पीढ़ी के अनुसार सबसे नए पहले क्रम में इंस्टेंस समूहित करें।"
-  bySource: "प्लेटफ़ॉर्म और स्रोत के अनुसार"
-  bySourceDescription: "Modrinth, CurseForge, FTB, सर्वर या कस्टम के अनुसार इंस्टेंस समूहित करें।"
-  active: "सक्रिय"
-  ungroupAll: "सभी को अलग करें"
-  sortAllNow: "अभी सभी को क्रमबद्ध करें"
+  title: 'फ़ोल्डरों में स्वचालित क्रमबद्ध करें'
+  subtitle: 'चुनें कि आप साइडबार और «मेरी सामग्री» में अपने इंस्टेंस कैसे व्यवस्थित करना चाहते हैं'
+  autoRouteTitle: 'निर्माण / डाउनलोड पर नए इंस्टेंस स्वचालित रूप से क्रमबद्ध करें'
+  autoRouteDescription: 'नए आयातित या डाउनलोड किए गए मॉडपैक स्वचालित रूप से संबंधित फ़ोल्डर में आ जाएंगे।'
+  strategySection: 'समूहीकरण रणनीति'
+  byModloader: 'मॉडलोडर के अनुसार'
+  byModloaderDescription: 'इंस्टेंस को Forge, Fabric, NeoForge, Quilt, Vanilla और Bedrock द्वारा समूहित करें।'
+  byVersion: 'Minecraft संस्करण के अनुसार'
+  byVersionDescription: 'रिलीज पीढ़ी के अनुसार सबसे नए पहले क्रम में इंस्टेंस समूहित करें।'
+  bySource: 'प्लेटफ़ॉर्म और स्रोत के अनुसार'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, सर्वर या कस्टम के अनुसार इंस्टेंस समूहित करें।'
+  active: 'सक्रिय'
+  ungroupAll: 'सभी को अलग करें'
+  sortAllNow: 'अभी सभी को क्रमबद्ध करें'
 
 instanceDiscover:
   gameFolder: '{count} गेम फ़ोल्डर खोजें'
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: गैलरी
   gameVersions:
     name: गेम संस्करण
+    snapshots: स्नैपशॉट
+    releases: जारी संस्करण
+    oldVersions: अल्फ़ा / बीटा संस्करण (1.0 से पहले)
   headers:
     status: आँकड़े
     support: समर्थन
@@ -1363,6 +1368,7 @@ modrinth:
     name: मॉड लोडर
   modpackSource:
     source: स्रोत
+  otherVersions: अन्य संस्करण
   projectId: प्रोजेक्ट आईडी
   projectMembers: प्रोजेक्ट सदस्य
   projectType:
@@ -1460,7 +1466,7 @@ multiplayer:
   initiateConnection: कनेक्शन शुरू करें
   joinConnection: यदि आपके साथी ने पहले ही कनेक्शन शुरू कर दिया है, तो आपको कनेक्शन में शामिल होना होगा।
   joinManual: जॉइन करें
-  joinOrCreateGroup: ग्रुप जॉइन/बनाएँ
+  joinOrCreateGroup: ग्रुप जॉइन / बनाएँ
   joinOrCreateGroupHint: अपने दोस्तों से समूह आईडी प्राप्त करें या एक समूह बनाएं
   kernel: P2P कर्नेल
   kernelDescription: नेटिव WebRTC या node-datachannel का उपयोग करें। इसे केवल तब बदलें जब आपका p2p कनेक्शन कभी-कभी लॉन्चर विंडो क्रैश करे।
@@ -1760,6 +1766,7 @@ screenshots:
   searchPlaceholder: नाम से खोजें...
   noSearchResults: कोई मेल खाता स्क्रीनशॉट नहीं
   noSearchResultsHint: अपनी खोज क्वेरी समायोजित करने का प्रयास करें
+  showInFolder: फ़ोल्डर में दिखाएँ
   sort: क्रमबद्ध करें
   sortDateDesc: नवीनतम पहले
   sortDateAsc: पुरातन पहले
@@ -1993,10 +2000,10 @@ server:
   versionHint: पिंग करने के लिए Minecraft संस्करण
   worldPreserve: लक्ष्य विश्व को संरक्षित रखें
 serverStatus:
-  nohost: §4होस्ट नहीं मिल रहा!
+  nohost: होस्ट नहीं मिल रहा!
   ping: पिंग किया जा रहा है...
-  refuse: §4सर्वर ने अस्वीकार कर दिया!
-  timeout: §4सर्वर से कनेक्शन टाइमआउट!
+  refuse: सर्वर ने अस्वीकार कर दिया!
+  timeout: सर्वर से कनेक्शन टाइमआउट!
 setting:
   aboutLauncherNotice: यह आधिकारिक MINECRAFT उत्पाद नहीं है। MOJANG या MICROSOFT द्वारा अनुमोदित या उनसे संबद्ध नहीं है।
   about: के बारे में
@@ -2053,19 +2060,22 @@ setting:
   backgroundVideoDescription: वीडियो चुनें या साफ़ करें
   backgroundVideoUrl: वीडियो यूआरएल
   backgroundVideoUrlPlaceholder: वीडियो के लिए HTTP/HTTPS यूआरएल दर्ज करें
-  backgroundVideoVolume: आवाज
-  backgroundVideoVolumeDescription: आवाज को समायोजित करने के लिए खींचें
-  browseRoot: ब्राउज़ करें
+  backgroundVideoVolume: वीडियो की आवाज़
+  backgroundVideoVolumeDescription: वीडियो की आवाज़ समायोजित करने के लिए खींचें
+  changeRootLocation: बदलें
   checkUpdate: अपडेट जांचें
   colorTheme:
-    appBarColor: ऐप बार
+    appBarColor: ऐप बार का रंग
+    borderColor: बॉर्डर का रंग
     backgroundColor: पृष्ठभूमि रंग
     cardColor: कार्ड रंग
+    dialogColor: संवाद का रंग
+    fontColor: फ़ॉन्ट का रंग
     description: थीम में रंग बदलें
     errorColor: त्रुटि रंग
     name: थीम रंग और धुंधलापन
     primaryColor: प्राथमिक रंग
-    sideBarColor: साइड बार
+    sideBarColor: साइड बार का रंग
     warningColor: चेतावनी रंग
   customCss:
     advancedDescription: अपने स्वयं के CSS के साथ लॉन्चर की वर्तमान शैली को ओवरराइड करें।
@@ -2099,6 +2109,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: यह विकल्प Minecraft प्रक्रिया को समर्पित GPU असाइन करेगा।
   enableDiscord: Discord प्रेजेंस सक्षम करें
   enableDiscordDescription: यह लॉन्चर पर Discord स्टेटस अपडेट करेगा
+  enableSandbox: प्रोसेस सैंडबॉक्स सक्षम करें
+  enableSandboxDescription: संवेदनशील फ़ाइलों की सुरक्षा के लिए OS सैंडबॉक्सिंग (AppContainer / Seatbelt / Bubblewrap) का उपयोग करके Minecraft प्रोसेस को अलग करें।
   enterUrl: URL दर्ज करें
   exportSettings: सेटिंग निर्यात करें
   exportSettingsHint: अपनी वर्तमान सेटिंग को एक फ़ाइल में सहेजें
@@ -2131,12 +2143,14 @@ setting:
     focus: फोकस लेआउट
   layoutDescription: अपना पसंदीदा इंटरफ़ेस स्टाइल चुनें
   layoutTitle: इंटरफ़ेस लेआउट
+  expandNewInstances: 'नए इंस्टेंस विस्तृत दृश्य में खोलें'
+  expandNewInstancesDescription: 'नए इंस्टेंस विस्तृत डैशबोर्ड में खुलेंगे। मौजूदा इंस्टेंस का लेआउट नहीं बदलेगा।'
   linuxEnableDedicatedGPUOptimization: समर्पित ग्राफिक्स प्रोसेसर सौंपना
   linuxEnableDedicatedGPUOptimizationDescription: यह विकल्प माइनक्राफ्ट प्रक्रिया को एक समर्पित GPU सौंपता है।
   linuxTitlebar: मूल शीर्षक बार (Native title bar)
   linuxTitlebarDescription: लॉन्चर के लिए मूल लिनक्स शीर्षक बार का उपयोग करें
   livePreview: लाइव पूर्वावलोकन
-  location: संग्रह स्थान
+  location: स्टोरेज का स्थान
   manualUpdateHint: संस्करण स्वचालित रूप से अपडेट नहीं किया जा सकता। कृपया आधिकारिक वेबसाइट से लॉन्चर दोबारा डाउनलोड करें!
   maunalUpdateHint: संस्करण स्वचालित रूप से अपडेट नहीं किया जा सकता। कृपया वेबसाइट से लॉन्चर को दोबारा डाउनलोड करें!
   maxSockets: प्रति होस्ट
@@ -2169,6 +2183,8 @@ setting:
   resetAllSettingsSuccess: सभी सेटिंग रीसेट हो गईं। लॉन्चर पुनः आरंभ होगा।
   resetSettingsError: 'सेटिंग रीसेट करने में त्रुटि: {error}'
   resetToDefault: डिफ़ॉल्ट पर रीसेट करें
+  resetTheme: थीम रीसेट करें
+  resetThemeConfirm: थीम के रंग और धुंधलापन सेटिंग डिफ़ॉल्ट पर रीसेट करें? अन्य थीम सेटिंग नहीं बदलेंगी।
   select: चुनें
   setAsBackground:
     failed: पृष्ठभूमि छवि सेट करने में विफल
@@ -2181,7 +2197,7 @@ setting:
   settingsImported: सेटिंग सफलतापूर्वक आयात हुई
   settingsReloadHint: सभी सेटिंग लागू करने के लिए लॉन्चर पुनः आरंभ होगा।
   showNewsHeader: समाचार शोकेस दिखाएँ
-  showRoot: दिखाएँ
+  showRootLocation: दिखाएँ
   sidebarAlign: साइडबार संरेखण
   sidebarAutoHide: Sidebar Auto-hide
   sidebarAutoHideHint: साइडबार स्वतः छुपाएँ और होवर पर दिखाएँ
@@ -2210,8 +2226,6 @@ setting:
   sidebarShowDividersHint: साइडबार अनुभागों के बीच विभाजक रेखाएँ दिखाएँ
   sidebarShowInstances: इंस्टेंस सूची दिखाएँ
   sidebarShowInstancesHint: अपने इंस्टेंस और फ़ोल्डर सीधे साइडबार के अंदर दिखाएँ
-  sidebarShowBackButton: वापस बटन दिखाएँ
-  sidebarShowBackButtonHint: साइडबार के शीर्ष पर नेविगेशन वापस बटन दिखाएँ
   sidebarShowAddInstance: इंस्टेंस जोड़ें बटन दिखाएँ
   sidebarShowAddInstanceHint: साइडबार में त्वरित इंस्टेंस निर्माण (+) बटन दिखाएँ
   sidebarNotchStyle: नॉच डॉक स्टाइल
@@ -2240,8 +2254,6 @@ setting:
   sidebarIconSize: आइकन आकार
   sidebarItemGap: आइकन अंतराल
   sidebarCornerRadius: कोने की गोलाई
-  sidebarBgOpacity: पृष्ठभूमि अपारदर्शिता
-  sidebarBgBlur: ब्लर तीव्रता
   sidebarIndicatorStyle: सक्रिय संकेतक
   sidebarIndicatorPill: पिल
   sidebarIndicatorGlow: चमक
@@ -2326,8 +2338,8 @@ setting:
   appImageSelfMode: XMCL स्व-प्रबंधित (मैं इस AppImage का स्वामी हूँ)
   appImageAutoDownload: अपडेट स्वतः डाउनलोड करें
   appImageAutoInstall: बाहर निकलते समय डाउनलोड किए गए अपडेट इंस्टॉल करें
-  appImageExternalUpdateHint: यदि Shelly या अन्य प्रबंधक के माध्यम से स्थापित किया गया है, तो वहीं अपडेट करें और बाहरी मोड बनाए रखें। अन्यथा मौजूदा पथ पर AppImage को स्वयं बदलें।
-  appImageSelfUpdateHint: केवल उस AppImage के लिए स्व-प्रबंधित चुनें जिसे आप स्वयं प्रबंधित करते हैं। अंतर्निहित अपडेट के लिए फ़ाइल नाम में बिना संस्करण संख्या वाला पूर्ण पथ आवश्यक है (उदा. xmcl.AppImage)।
+  appImageExternalUpdateHint: यदि ऐप प्रबंधक के माध्यम से इंस्टॉल किया है, तो वहीं अपडेट करें और बाहरी मोड बनाए रखें। अन्यथा मौजूदा पथ पर AppImage को स्वयं बदलें। बाहरी मोड में XMCL अपडेट डाउनलोड या इंस्टॉल नहीं करता और ऐप प्रबंधक के रिकॉर्ड या डेस्कटॉप प्रविष्टियाँ नहीं बदलता।
+  appImageSelfUpdateHint: स्व-प्रबंधित मोड केवल उस AppImage के लिए चुनें जिसे आप स्वयं प्रबंधित करते हैं, ऐप प्रबंधक नहीं। अंतर्निहित अपडेट के लिए AppImage का पूर्ण पथ आवश्यक है और फ़ाइल नाम में संस्करण संख्या नहीं होनी चाहिए (जैसे xmcl.AppImage)। यदि नाम में 0.73.0 जैसा संस्करण है, तो XMCL बंद करें, फ़ाइल का नाम स्वयं बदलें, अपनी डेस्कटॉप प्रविष्टि को उस स्थिर पथ पर अपडेट करें और फिर ऐप शुरू करें। तब तक अपडेट मैन्युअल रहेंगे। XMCL आपकी ओर से फ़ाइलों का नाम नहीं बदलेगा। मोड बदलने के बाद अपडेट फिर से जाँचें।
 settingLabel:
   global: वैश्विक
   globalHint: यह सेटिंग वैश्विक सेटिंग का अनुसरण करेगी
@@ -2383,7 +2395,19 @@ shaderPack:
   showDirectory: शेडर पैक डायरेक्टरी दिखाएँ
   showFile: इस शेडर पैक को फ़ोल्डर में दिखाएँ
   'off': 'Off'
+  translate:
+    badge: "अनुवादित"
+    dirInstance: "इस इंस्टेंस"
+    dirShared: "इस इंस्टेंस और साझा फ़ोल्डर"
+    shareLinkedHint: "यह इंस्टेंस पहले से ही अपना shaderpacks फ़ोल्डर साझा करता है; कॉपी सीधे वहीं सहेजी जाएगी।"
+    shareLocalHint: "अनचेक — कॉपी केवल इस इंस्टेंस के shaderpacks फ़ोल्डर में सहेजी जाएगी।"
+    shareNotLinkedHint: "चेक — अन्य इंस्टेंस के लिए साझा फ़ोल्डर में एक अतिरिक्त कॉपी बनाई जाएगी; यह इस इंस्टेंस में भी दिखाई देगी।"
+    shareTitle: "अनुवादित शेडर पैक को साझा फ़ोल्डर में साझा करें"
+    writtenTo: "{dir} में {count} नए अनुवादों के साथ {file} बनाया गया"
+    disclosure: "शुरू करने पर शेडर पैक की छूटी हुई भाषा प्रविष्टियाँ आपके कॉन्फ़िगर किए गए AI प्रदाता को भेजी जाएँगी। मूल फ़ाइल अपरिवर्तित रहेगी। उपयोग करने के लिए गेम में अनुवादित ZIP चुनें। दोबारा अनुवाद करने पर उसी नाम की कॉपी ओवरराइट हो जाएगी।"
 shared:
+  collapse: संक्षिप्त करें
+  expand: विस्तार करें
   defaultOption: डिफ़ॉल्ट
   pressKeyCombination: कुंजी संयोजन दबाएँ...
   add: Add
@@ -2408,6 +2432,7 @@ shared:
   installed: इंस्टॉल हो गया
   keepSelected: चुना हुआ रखें
   manage: प्रबंधित करें
+  more: "अधिक"
   name: नाम
   next: अगला
   'no': 'No'
@@ -2418,7 +2443,9 @@ shared:
   remove: हटाएँ
   save: सहेजें
   search: खोजें
+  select: "चुनें"
   server: सर्वर
+  showInFolder: फ़ोल्डर में दिखाएँ
   skipForNow: अभी छोड़ें
   upgrade: अपग्रेड करें
   'yes': 'Yes'
@@ -2471,6 +2498,8 @@ task:
     queued: कतार में
     running: कनेक्शन चल रहा है
     size: कुल संख्या
+    hosts: कनेक्शन होस्ट
+    speed: गति
   connections: नेटवर्क कनेक्शन
   empty: कोई चल रहा कार्य नहीं
   failed: विफल
@@ -2781,12 +2810,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture मोड में प्रवेश करें
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -2959,8 +2988,8 @@ localCollection:
   noMatchingMods: आपकी खोज से कोई मॉड मेल नहीं खाता
   addSelectedMods: '{count} मॉड जोड़ें'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

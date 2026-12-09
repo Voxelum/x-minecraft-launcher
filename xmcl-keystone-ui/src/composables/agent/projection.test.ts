@@ -122,4 +122,34 @@ describe('agent run projection', () => {
       items: [{ id: 'abc', title: 'Sodium', projectType: 'mod' }],
     })
   })
+
+  test('parses a validated market presentation wrapped in main-process { ok, data } envelope', () => {
+    const presentation = parseAgentToolPresentation({
+      role: 'tool',
+      content: JSON.stringify({
+        ok: true,
+        data: {
+          presentation: {
+            type: 'market-project-list',
+            source: 'curseforge',
+            query: 'sodium',
+            total: 1,
+            items: [{
+              provider: 'curseforge',
+              id: '394468',
+              title: 'Sodium',
+              description: 'Modern rendering engine',
+              projectType: 'mod',
+            }],
+          },
+        },
+      }),
+    })
+
+    expect(presentation).toMatchObject({
+      type: 'market-project-list',
+      source: 'curseforge',
+      items: [{ id: '394468', title: 'Sodium', projectType: 'mod' }],
+    })
+  })
 })

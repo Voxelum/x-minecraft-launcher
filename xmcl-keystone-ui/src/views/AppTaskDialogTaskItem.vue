@@ -12,7 +12,7 @@
         <v-img
           v-if="taskIcon.type === 'image' && taskIcon.src"
           :src="taskIcon.src"
-          class="w-11 h-11 rounded-xl overflow-hidden shadow-sm border border-white/10"
+          class="w-11 h-11 rounded-xl overflow-hidden shadow-sm border border-[var(--color-border)]"
           cover
         >
           <template #placeholder>
@@ -126,7 +126,10 @@
           </v-chip>
         </template>
         <template v-else-if="item.state === TaskState.Running">
-          <span class="text-xs font-bold tabular-nums min-w-[36px] text-right" :class="`text-${opInfo.color}`">
+          <span
+            class="text-xs font-bold tabular-nums min-w-[36px] text-right"
+            :class="`text-${opInfo.color}`"
+          >
             {{ indeterminate ? '' : `${Math.round(percentage)}%` }}
           </span>
           <v-btn
@@ -158,7 +161,7 @@ import { useLocalizedTaskFunc } from '@/composables/task'
 import { useTaskIcon, useTaskOperation } from '@/composables/taskIcon'
 import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedSize, getExpectedSpeed } from '@/util/size'
 import { useDuration } from '@/composables/date'
 import { Tasks, TaskState } from '@xmcl/runtime-api'
 import AppTaskDialogTaskViewMessage from './AppTaskDialogTaskViewMessage'
@@ -194,7 +197,12 @@ const percentage = computed(() => {
 })
 
 const speed = computed(() => {
-  if (props.item.progress && 'speed' in props.item.progress && typeof (props.item.progress as any).speed === 'number' && (props.item.progress as any).speed > 0) {
+  if (
+    props.item.progress &&
+    'speed' in props.item.progress &&
+    typeof (props.item.progress as any).speed === 'number' &&
+    (props.item.progress as any).speed > 0
+  ) {
     return (props.item.progress as any).speed as number
   }
   return 0
@@ -202,7 +210,7 @@ const speed = computed(() => {
 
 const speedText = computed(() => {
   if (speed.value > 0) {
-    return `${getExpectedSize(speed.value)}/s`
+    return getExpectedSpeed(speed.value)
   }
   return ''
 })
@@ -288,7 +296,8 @@ function onCancel() {
 }
 
 @keyframes taskBounceSubtle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
@@ -297,7 +306,8 @@ function onCancel() {
 }
 
 @keyframes taskPulseSubtle {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     opacity: 1;
   }
@@ -308,7 +318,8 @@ function onCancel() {
 }
 
 @keyframes taskUploadSubtle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {

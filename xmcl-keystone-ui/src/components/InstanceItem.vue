@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance';
+import { PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
 import { BuiltinImages } from '../constant'
 
 defineProps<{
@@ -10,109 +10,70 @@ defineProps<{
   description?: string
 }>()
 
-defineEmits(['input', 'select'])
-
+defineEmits(['select'])
 </script>
 
 <template>
-  <v-list-item
-    ripple
-    :title="name"
-    @click="$emit('select')"
-  >
+  <v-list-item ripple :title="name" class="py-2" @click="$emit('select')">
     <template #prepend>
       <v-avatar>
-        <v-img
-          :src="icon ? icon : ''"
-        />
+        <v-img :src="icon ? icon : BuiltinImages.minecraft" />
       </v-avatar>
     </template>
+
     <template #subtitle>
-      <v-list-item-subtitle class="flex gap-1">
-        <v-chip
-          v-if="runtime.minecraft"
-          variant="outlined"
-          size="small"
-          label
-        >
-          <v-avatar start>
-            <img
-              :src="BuiltinImages.minecraft"
-              alt="minecraft"
-            >
+      <div class="d-flex flex-wrap align-center ga-1 mt-1">
+        <v-chip v-if="runtime.minecraft" variant="tonal" size="x-small" label>
+          <v-avatar start size="14">
+            <v-img :src="BuiltinImages.minecraft" />
           </v-avatar>
           {{ runtime.minecraft }}
         </v-chip>
-        <v-chip
-          v-if="runtime.forge"
-          variant="outlined"
-          size="small"
-          label
-        >
-          <v-avatar start>
-            <img
-              :src="BuiltinImages.forge"
-              alt="forge"
-            >
+
+        <v-chip v-if="runtime.forge" variant="tonal" size="x-small" label>
+          <v-avatar start size="14">
+            <v-img :src="BuiltinImages.forge" />
           </v-avatar>
           {{ runtime.forge }}
         </v-chip>
-        <v-chip
-          v-if="runtime.fabricLoader"
-          variant="outlined"
-          size="small"
-          label
-        >
-          <v-avatar start>
-            <img
-              :src="BuiltinImages.fabric"
-              alt="fabric"
-            >
+
+        <v-chip v-if="runtime.fabricLoader" variant="tonal" size="x-small" label>
+          <v-avatar start size="14">
+            <v-img :src="BuiltinImages.fabric" />
           </v-avatar>
           {{ runtime.fabricLoader }}
         </v-chip>
 
-        <v-chip
-          v-if="runtime.neoForged"
-          variant="outlined"
-          size="small"
-          label
-        >
-          <v-avatar start>
-            <img
-              :src="BuiltinImages.neoForged"
-            >
+        <v-chip v-if="runtime.neoForged" variant="tonal" size="x-small" label>
+          <v-avatar start size="14">
+            <v-img :src="BuiltinImages.neoForged" />
           </v-avatar>
           {{ runtime.neoForged }}
         </v-chip>
 
-        <v-chip
-          v-if="runtime.quiltLoader"
-          variant="outlined"
-          size="small"
-          label
-        >
-          <v-avatar start>
-            <img
-              :src="BuiltinImages.quilt"
-            >
+        <v-chip v-if="runtime.quiltLoader" variant="tonal" size="x-small" label>
+          <v-avatar start size="14">
+            <v-img :src="BuiltinImages.quilt" />
           </v-avatar>
           {{ runtime.quiltLoader }}
         </v-chip>
-      </v-list-item-subtitle>
+      </div>
     </template>
 
     <template #append>
-      <v-list-item-action>
-        <v-list-item-action-text>{{ description }}</v-list-item-action-text>
-      </v-list-item-action>
-      <v-list-item-action>
-        <v-checkbox
-          :model-value="value"
-          readonly
-          @update:model-value="$emit('input', !value)"
-        />
-      </v-list-item-action>
+      <div class="d-flex align-center ga-2">
+        <span class="text-caption text-medium-emphasis">
+          {{ description }}
+        </span>
+
+        <v-checkbox :model-value="value" hide-details readonly class="no-checkbox-hover" />
+      </div>
     </template>
   </v-list-item>
 </template>
+
+<style scoped>
+.no-checkbox-hover :deep(.v-selection-control__input::before) {
+  opacity: 0 !important;
+}
+</style>

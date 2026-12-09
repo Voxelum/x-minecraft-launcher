@@ -295,6 +295,7 @@ create: 建立
 curseforge:
   category: 分類
   createdDate: 建立日期
+  favorites: 收藏
   lastUpdate: 上次更新日期
   releasedDate: 釋出日期
 curseforgeCategory:
@@ -352,11 +353,11 @@ curseforgeCategory:
 dataMigration:
   apply: 開始遷移
   placeholder: 按一下此處以選擇新嘅根目錄
-  setRootCause: 請確保啟動器在此過程中唔被中斷，否則某些資料（地圖、資源包、模組）會遺失！
-  setRootDescription: 啟動器嘅根目錄將會被改變
-  setRootTitle: 遷移根目錄到新嘅位置
+  setRootCause: 遷移期間關閉啟動器會導致資料（地圖、資源包、模組）遺失！
+  setRootDescription: 這會更改啟動器的儲存位置。
+  setRootTitle: 更改儲存位置
   unknownError: 未知錯誤，請聯絡作者或重試。
-  waitReload: 遷移資料中。請唔好關閉啟動器，否則你可能會丟失一部分資料。
+  waitReload: 正在遷移資料……請勿關閉啟動器，否則資料會遺失。
 delete:
   name: 刪除 {name}
   'no': 取消
@@ -559,6 +560,7 @@ gameType:
   survival: 生存模式
 help: 幫助
 home: 主頁
+import: 匯入
 importModpack:
   fromFileSubtitle: 選擇 .zip 或 .mrpack 檔案
   fromUrl: 透過連結 / URL...
@@ -690,20 +692,20 @@ instanceAge:
   threeDay: 三天內
   today: 今天
 instanceAutoGroup:
-  title: "自動歸類至資料夾"
-  subtitle: "選擇在側邊欄同「我的」頁面中點樣組織管理你嘅實例"
-  autoRouteTitle: "建立 / 下載新實例時自動歸類"
-  autoRouteDescription: "新匯入或下載嘅模組包將會自動放入對應資料夾。"
-  strategySection: "分組策略"
-  byModloader: "按模組載入器"
-  byModloaderDescription: "按 Forge、Fabric、NeoForge、Quilt、原版同基岩版對實例分組。"
-  byVersion: "按 Minecraft 版本"
-  byVersionDescription: "按遊戲主要發布版本分組，最新版本排先。"
-  bySource: "按平台與來源"
-  bySourceDescription: "按 Modrinth、CurseForge、FTB、伺服器或自訂對實例分組。"
-  active: "使用中"
-  ungroupAll: "全部取消分組"
-  sortAllNow: "立即全部整理"
+  title: '自動歸類至資料夾'
+  subtitle: '選擇在側邊欄同「我的」頁面中點樣組織管理你嘅實例'
+  autoRouteTitle: '建立 / 下載新實例時自動歸類'
+  autoRouteDescription: '新匯入或下載嘅模組包將會自動放入對應資料夾。'
+  strategySection: '分組策略'
+  byModloader: '按模組載入器'
+  byModloaderDescription: '按 Forge、Fabric、NeoForge、Quilt、原版同基岩版對實例分組。'
+  byVersion: '按 Minecraft 版本'
+  byVersionDescription: '按遊戲主要發布版本分組，最新版本排先。'
+  bySource: '按平台與來源'
+  bySourceDescription: '按 Modrinth、CurseForge、FTB、伺服器或自訂對實例分組。'
+  active: '使用中'
+  ungroupAll: '全部取消分組'
+  sortAllNow: '立即全部整理'
 
 instanceDiscover:
   gameFolder: 發現 {count} 個遊戲資料夾
@@ -1402,6 +1404,9 @@ modrinth:
   gallery: 圖片展示
   gameVersions:
     name: 遊戲版本
+    snapshots: 快照版
+    releases: 正式版
+    oldVersions: Alpha / Beta 版本（1.0 之前）
   headers:
     status: 狀態
     support: 支援
@@ -1416,6 +1421,7 @@ modrinth:
     name: 模組載入器
   modpackSource:
     source: 來源
+  otherVersions: 其他版本
   projectId: 項目 ID
   projectMembers: 項目成員
   projectType:
@@ -1513,7 +1519,7 @@ multiplayer:
   initiateConnection: 發起連線
   joinConnection: 如果你嘅連線夥伴已經建立咗連線，你需要選擇加入連結。
   joinManual: 加入連線
-  joinOrCreateGroup: 加入/建立群組
+  joinOrCreateGroup: 加入 / 建立群組
   joinOrCreateGroupHint: 從你嘅連線夥伴嗰度獲得群組 ID 或自己建立一個群組
   kernel: P2P 核心
   kernelDescription: |-
@@ -1815,6 +1821,7 @@ screenshots:
   searchPlaceholder: 按名称搜尋……
   noSearchResults: 沒有匹配的螢幕截圖
   noSearchResultsHint: 请尝試调整搜尋內容
+  showInFolder: 在資料夾中顯示
   sort: 排序
   sortDateDesc: 最新優先
   sortDateAsc: 最早優先
@@ -2119,18 +2126,21 @@ setting:
   backgroundVideoUrl: 視頻網址
   backgroundVideoUrlPlaceholder: 輸入視頻嘅 HTTP/HTTPS URL
   backgroundVideoVolume: 影片音量
-  backgroundVideoVolumeDescription: 拖動以調整音量
-  browseRoot: 更改
+  backgroundVideoVolumeDescription: 拖動以調整影片音量
+  changeRootLocation: 更改
   checkUpdate: 檢查更新
   colorTheme:
-    appBarColor: 頂端欄
+    appBarColor: 頂端欄顏色
+    borderColor: 邊框顏色
     backgroundColor: 背景顏色
     cardColor: 卡片顏色
+    dialogColor: 對話框顏色
+    fontColor: 字體顏色
     description: 改變主題中的配色
     errorColor: 錯誤顏色
     name: 主題顏色和模糊
     primaryColor: 主要顏色
-    sideBarColor: 側邊欄
+    sideBarColor: 側邊欄顏色
     warningColor: 警告顏色
   customCss:
     advancedDescription: 使用你自己嘅 CSS 覆蓋啟動器目前嘅樣式。
@@ -2164,6 +2174,8 @@ setting:
   enableDedicatedGPUOptimizationDescription: 此選項將為 Minecraft 程序分配專用 GPU。
   enableDiscord: 啟用 Discord Presence
   enableDiscordDescription: 根據 XMCL 實時更新 Discord 嘅狀態
+  enableSandbox: 啟用進程沙盒
+  enableSandboxDescription: 使用作業系統原生沙盒（AppContainer / Seatbelt / Bubblewrap）隔離 Minecraft 進程，保護敏感檔案。
   enterUrl: 輸入網址
   exportSettings: 匯出設定
   exportSettingsHint: 將目前設定儲存到檔案
@@ -2197,12 +2209,14 @@ setting:
     focus: 聚焦佈局
   layoutDescription: 不同佈局有不同嘅 UI 互動邏輯
   layoutTitle: 佈局
+  expandNewInstances: '預設展開新實例'
+  expandNewInstancesDescription: '新實例會以展開的控制面板開啟。現有實例的佈局不會改變。'
   linuxEnableDedicatedGPUOptimization: 指派專用嘅圖形處理器
   linuxEnableDedicatedGPUOptimizationDescription: 此選項為 Minecraft 程序指定專用 GPU。
   linuxTitlebar: 原生頂端欄
   linuxTitlebarDescription: 使用 Linux 系統原生嘅頂端欄
   livePreview: 實時預覽
-  location: 資料儲存位置
+  location: 儲存位置
   manualUpdateHint: 版本無法自動更新。請從官方網站重新下載啟動器！
   maunalUpdateHint: |-
     版本無法自動更新。
@@ -2237,6 +2251,8 @@ setting:
   resetAllSettingsSuccess: 所有設定已重設。啟動器將重新啟動。
   resetSettingsError: '重置設定時出錯: {error}'
   resetToDefault: 重設到預設配色
+  resetTheme: 重設主題
+  resetThemeConfirm: 將主題的顏色和模糊設定重設為預設值？其他主題設定不會變更。
   select: 選擇
   setAsBackground:
     failed: 設定背景圖片失敗
@@ -2249,7 +2265,7 @@ setting:
   settingsImported: 設定匯入成功
   settingsReloadHint: 啟動器將重新啟動以應用所有設定。
   showNewsHeader: 取消隱藏最新消息展示
-  showRoot: 瀏覽
+  showRootLocation: 顯示
   sidebarAlign: 側邊欄對齊
   sidebarAutoHide: 自動隱藏側邊欄
   sidebarAutoHideHint: 當滑鼠移開時自動隱藏側邊欄
@@ -2278,8 +2294,6 @@ setting:
   sidebarShowDividersHint: 喺側邊欄各分區之間顯示分隔線
   sidebarShowInstances: 顯示實例清單
   sidebarShowInstancesHint: 直接喺側邊欄入面顯示你嘅實例同資料夾
-  sidebarShowBackButton: 顯示返回按鈕
-  sidebarShowBackButtonHint: 喺側邊欄頂部顯示導航返回按鈕
   sidebarShowAddInstance: 顯示新增實例按鈕
   sidebarShowAddInstanceHint: 喺側邊欄顯示快速建立實例 (+) 按鈕
   sidebarNotchStyle: 缺口停靠樣式
@@ -2308,8 +2322,6 @@ setting:
   sidebarIconSize: 圖示大小
   sidebarItemGap: 圖示間距
   sidebarCornerRadius: 圓角半徑
-  sidebarBgOpacity: 背景不透明度
-  sidebarBgBlur: 模糊強度
   sidebarIndicatorStyle: 選取指示器
   sidebarIndicatorPill: 藥丸
   sidebarIndicatorGlow: 光暈
@@ -2385,8 +2397,8 @@ setting:
   appImageSelfMode: XMCL 自行管理（我擁有此 AppImage）
   appImageAutoDownload: 自動下載更新
   appImageAutoInstall: 結束時安裝已下載的更新
-  appImageExternalUpdateHint: 如果是透過 Shelly 或其他套件管理員安裝，請在那裡更新並保持外部模式。否則請在現有路徑自行替換 AppImage。XMCL 在外部模式下不會下載或安裝更新，亦不會更改管理員記錄或桌面捷徑。
-  appImageSelfUpdateHint: 僅在您自行管理 AppImage 時選擇自行管理，而非由 Shelly 或其他管理員所擁有。內建更新需要檔名中不包含版本號的絕對 AppImage 路徑（例如 xmcl.AppImage）。如果名稱包含如 0.73.0 的版本號，請退出 XMCL，自行重新命名檔案，將桌面捷徑更新為該穩定路徑，然後再次啟動。在此之前更新仍為手動。XMCL 不會為您重新命名檔案。變更模式後，請再次檢查更新。
+  appImageExternalUpdateHint: 如果是透過應用程式管理員安裝，請在那裡更新並保持外部模式。否則請在現有路徑自行替換 AppImage。XMCL 在外部模式下不會下載或安裝更新，亦不會更改應用程式管理員記錄或桌面捷徑。
+  appImageSelfUpdateHint: 只在您自行管理 AppImage，而非由應用程式管理員管理時，選擇自行管理。內建更新需要絕對 AppImage 路徑，且檔案名稱不能包含版本號（例如 xmcl.AppImage）。如果名稱包含如 0.73.0 的版本號，請退出 XMCL，自行重新命名檔案，將自己的桌面捷徑更新為該固定路徑，然後再次啟動。在此之前仍須手動更新。XMCL 不會為您重新命名檔案。變更模式後，請再次檢查更新。
 settingLabel:
   global: 全域設定
   globalHint: 此設定已使用全域設定
@@ -2451,7 +2463,19 @@ shaderPack:
   showDirectory: 顯示光影資料夾
   showFile: 喺資料夾中顯示此光影包
   'off': 'Off'
+  translate:
+    badge: "譯製"
+    dirInstance: "本實例"
+    dirShared: "本實例與共享目錄"
+    shareLinkedHint: "該實例已開啟目錄共享，譯製包會直接寫入共享目錄。"
+    shareLocalHint: "不剔選時只儲存到本實例光影目錄，其他實例睇唔到。"
+    shareNotLinkedHint: "剔選後會喺共享目錄額外生成一份，其他實例都用到；本實例列表同樣會顯示。"
+    shareTitle: "是否將譯製光影進行目錄共享"
+    writtenTo: "已喺{dir}建立 {file}，新增 {count} 條譯文"
+    disclosure: "開始後會將光影包入面待補齊嘅語言條目傳送畀你設定嘅 AI 服務商。原包唔會修改，請喺遊戲入面揀譯製 ZIP。重複翻譯會覆蓋同名譯製包。"
 shared:
+  collapse: 收合
+  expand: 展開
   defaultOption: 預設
   reset: 重設
   pressKeyCombination: 按下按鍵組合...
@@ -2477,6 +2501,7 @@ shared:
   installed: 已安裝
   keepSelected: 保持選擇
   manage: 管理
+  more: "更多"
   name: 名稱
   next: 下一步
   'no': 否
@@ -2487,7 +2512,9 @@ shared:
   remove: 移除
   save: 儲存
   search: 搜尋
+  select: "選擇"
   server: 伺服器
+  showInFolder: 在資料夾中顯示
   skipForNow: 暫時跳過
   upgrade: 更新
   'yes': 是
@@ -2539,6 +2566,8 @@ task:
     queued: 排隊中
     running: 連線中
     size: 總數
+    hosts: 連線主機
+    speed: 速度
   connections: 網絡連線
   empty: 目前冇執行中嘅任務
   failed: 失敗
@@ -2864,12 +2893,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: 進入 Big Picture 模式
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

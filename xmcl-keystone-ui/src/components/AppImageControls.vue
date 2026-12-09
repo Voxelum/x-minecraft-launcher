@@ -2,19 +2,23 @@
   <v-card class="hover:(opacity-100) flex flex-grow-0 gap-2 px-2 py-1 opacity-60 transition">
     <slot name="left"></slot>
     <v-btn
+      v-shared-tooltip="() => t('screenshots.copy')"
       icon
       variant="text"
       @click.stop="onCopy"
-     size="small">
+      size="small"
+    >
       <v-icon v-if="!copied">content_copy</v-icon>
       <v-icon color="green" v-else>check</v-icon>
     </v-btn>
-    <slot></slot>
+    <slot />
     <v-btn
+      v-shared-tooltip="() => t('screenshots.showInFolder')"
       icon
       variant="text"
       @click.stop="onOpen"
-     size="small">
+      size="small"
+    >
       <v-icon>open_in_new</v-icon>
     </v-btn>
     <slot name="right"></slot>
@@ -24,11 +28,13 @@
 <script lang="ts" setup>
 import { useService } from '@/composables'
 import { BaseServiceKey } from '@xmcl/runtime-api'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 
 const props = defineProps<{
   image: string
 }>()
 
+const { t } = useI18n()
 const { showItemInDirectory } = useService(BaseServiceKey)
 const onOpen = () => {
   const value = props.image

@@ -21,7 +21,7 @@
         v-if="items.length > 0"
         size="small"
         variant="text"
-        class="text-white/60 font-mono"
+        class="text-medium-emphasis font-mono"
       >
         {{ getExpectedSize(totalSize) }}
       </v-chip>
@@ -69,7 +69,7 @@
       </v-menu>
 
       <!-- View mode button group -->
-      <div class="flex items-center bg-surface-variant/40 rounded-lg p-0.5 border border-white/5">
+      <div class="flex items-center bg-surface-variant/40 rounded-lg p-0.5 border border-[rgba(var(--v-theme-on-surface),0.05)]">
         <v-btn
           icon="grid_view"
           variant="text"

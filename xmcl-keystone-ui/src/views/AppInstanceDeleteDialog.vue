@@ -1,13 +1,11 @@
 <template>
-  <v-dialog
-    v-model="isShown"
-    :persistent="false"
-    :width="440"
-  >
-    <v-card class="rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
-      <v-card-item class="pb-2">
+  <v-dialog v-model="isShown" :persistent="false" :width="440">
+    <v-card>
+      <v-card-item>
         <template #prepend>
-          <div class="w-10 h-10 rounded-xl bg-error/15 text-error flex items-center justify-center mr-2 shadow-sm">
+          <div
+            class="w-10 h-10 rounded-xl bg-error/15 text-error flex items-center justify-center mr-2 shadow-sm"
+          >
             <v-icon size="22">delete_forever</v-icon>
           </div>
         </template>
@@ -16,16 +14,24 @@
         </v-card-title>
       </v-card-item>
 
-      <v-card-text class="pt-2">
+      <v-divider class="mx-4 mt-n2" />
+
+      <v-card-text>
         <div class="text-sm opacity-80 mb-3">
           {{ isBedrock ? t('instance.deleteHintBedrock') : t('instance.deleteHint') }}
         </div>
 
-        <div v-if="name || path" class="p-3 rounded-xl bg-white/5 border border-white/5 mb-2">
-          <div v-if="name" class="font-semibold text-sm text-white/90 truncate">
+        <div
+          v-if="name || path"
+          class="p-3 rounded-xl bg-[rgba(var(--v-theme-on-surface),0.05)] border border-[var(--color-border)] mb-2"
+        >
+          <div v-if="name" class="font-semibold text-sm text-high-emphasis truncate">
             {{ name }}
           </div>
-          <div v-if="path" class="text-xs text-white/50 break-all select-all font-mono mt-0.5">
+          <div
+            v-if="path"
+            class="text-xs text-medium-emphasis break-all select-all font-mono mt-0.5"
+          >
             {{ path }}
           </div>
         </div>
@@ -40,13 +46,10 @@
         />
       </v-card-text>
 
-      <v-divider class="border-white/5" />
+      <v-divider class="mx-4 mt-n2" />
+
       <v-card-actions class="px-5 py-3">
-        <v-btn
-          variant="text"
-          rounded="pill"
-          @click="isShown = false"
-        >
+        <v-btn variant="text" rounded="pill" @click="isShown = false">
           {{ t('delete.no') }}
         </v-btn>
         <v-spacer />
@@ -58,9 +61,7 @@
           :loading="deleting"
           @click="doDelete"
         >
-          <v-icon start size="18">
-            delete
-          </v-icon>
+          <v-icon start size="18"> delete </v-icon>
           {{ t('delete.yes') }}
         </v-btn>
       </v-card-actions>
@@ -106,10 +107,13 @@ function resolveTarget() {
   }
 
   // Resolve instance metadata from instances list
-  const inst = instances.value.find((i) => i.path === targetPath) || (instanceCtx?.instance.value?.path === targetPath ? instanceCtx.instance.value : undefined)
+  const inst =
+    instances.value.find((i) => i.path === targetPath) ||
+    (instanceCtx?.instance.value?.path === targetPath ? instanceCtx.instance.value : undefined)
   if (inst) {
     if (!targetName) {
-      targetName = inst.name || (inst.runtime?.minecraft ? `Minecraft ${inst.runtime.minecraft}` : '')
+      targetName =
+        inst.name || (inst.runtime?.minecraft ? `Minecraft ${inst.runtime.minecraft}` : '')
     }
     if (inst.edition === 'bedrock') {
       targetBedrock = true
@@ -124,11 +128,15 @@ function resolveTarget() {
   }
 }
 
-watch([isShown, parameter], ([shown]) => {
-  if (shown) {
-    resolveTarget()
-  }
-}, { immediate: true })
+watch(
+  [isShown, parameter],
+  ([shown]) => {
+    if (shown) {
+      resolveTarget()
+    }
+  },
+  { immediate: true },
+)
 
 const router = useRouter()
 const { notify } = useNotifier()

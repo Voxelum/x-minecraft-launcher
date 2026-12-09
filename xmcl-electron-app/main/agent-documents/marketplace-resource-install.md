@@ -5,29 +5,29 @@ tags: [marketplace, modrinth, curseforge, mod, resourcepack, shaderpack, modpack
 ---
 # Install resources from a marketplace
 
-Use current command and provider results as authoritative for available versions and compatibility. Run `help modrinth`, `help curseforge`, or help for a specific command when its syntax or provider surface is unclear.
+Use current tool and provider results as authoritative for available versions and compatibility. Inspect exact tool schemas with `read({ path: "v:tools/<name>" })` or search tools with `search({ path: "v:tools", query: "modrinth" })` / `search({ path: "v:tools", query: "curseforge" })`.
 
 ## 1. Check the target and hardware
 
-1. Inspect the selected instance runtime and its existing resources before searching.
-2. Before recommending shaders, high-resolution resource packs, large modpacks, or performance-heavy mods, run `system info` and account for CPU, memory, disk, and GPU capabilities.
-3. Use `version-metadata loader` to inspect mod-loader versions. When the selected instance runtime must change, run `instance runtime set` with exact versions, followed by `instance install`.
+1. Inspect the selected instance runtime (`read({ path: "instance.json" })`) and existing resources (`read({ path: "mods" })`, `read({ path: "resourcepacks" })`, `read({ path: "shaderpacks" })`) before searching.
+2. Before recommending shaders, high-resolution resource packs, large modpacks, or performance-heavy mods, read `v:system` (`read({ path: "v:system" })`) and account for CPU, memory, disk, and GPU capabilities.
+3. Use `invoke_tool({ name: "version_metadata", args: { kind: "<forge|neoforge|fabric|quilt>", minecraft } })` to inspect mod-loader versions. When the selected instance runtime must change, call `invoke_tool({ name: "instances_edit", args: { minecraft: "<version>", "<forge|neoForged|fabricLoader|quiltLoader>": "<exact-version>", clearOtherLoaders: true } })` with exact versions, followed by `invoke_tool({ name: "runtime_install", args: {} })`.
 
 ## 2. Search with compatible filters
 
-1. `modrinth search` requires an explicit `--type <mod|resourcepack|shader|modpack|datapack>`.
-2. Modrinth and CurseForge search and version commands default to the selected instance Minecraft version and mod loader and report their effective filters. Use `--all` only when intentionally requesting unfiltered results.
-3. Use `--compact` with `modrinth project` and `curseforge project` unless the full provider payload is explicitly needed.
+1. `modrinth_search` accepts `projectType` (`"mod" | "resourcepack" | "shader" | "modpack" | "datapack"`), and `curseforge_files` accepts `projectId`.
+2. `modrinth_search`, `modrinth_versions`, `curseforge_search`, and `curseforge_files` default to the selected instance Minecraft version and mod loader and report their effective filters. Pass `all: true` only when intentionally requesting unfiltered results.
+3. Use `invoke_tool({ name: "fetch", args: { url: "..." } })` (see `v:skills/marketplace-api`) to inspect specific project metadata, categories, changelogs, or hashes when needed.
 
 ## 3. Resolve exact install references
 
-1. Select a compatible version or file and use the exact provider `installRef` returned by a Modrinth or CurseForge search, version, or file result.
-2. Resource install commands accept exactly one provider `installRef` or local file path.
-3. Never pass search filters such as `--game-version` or `--loader` to an install command, and never pass a marketplace slug as a bare local path.
+1. Select a compatible version or file and use the exact provider `installRef` returned by a Modrinth or CurseForge search, version, or file result (e.g. `modrinth:<projectId>@<versionId>` or `curseforge:<modId>/<fileId>`).
+2. Stage resources with `invoke_tool({ name: "install_stage", args: { ref: "<installRef>", kind?: "mod" | "resourcepack" | "shaderpack" | "save", dependencies?: "required" | "none" } })`. `kind` defaults to `"mod"`; pass `"resourcepack"`, `"shaderpack"`, or `"save"` for non-mod market assets. `dependencies` defaults to `"required"`.
+3. Never pass search filters to `install_stage`, and never pass a marketplace slug as a bare local path.
 
 ## 4. Stage and apply once
 
-1. `install-mod`, `install-resourcepack`, `install-shaderpack`, and `install-save` only stage pending changes. Staging does not require confirmation, and staged files are not installed yet.
-2. Stage every requested resource, then inspect the complete pending set with `instance manifest status`.
-3. Run `instance manifest apply` once after review. Applying requires user confirmation.
+1. `install_stage` only stages pending changes. Staging does not require confirmation, and staged files are not installed yet.
+2. Stage every requested resource, then inspect the complete pending set with `read({ path: "v:manifest" })`.
+3. Call `invoke_tool({ name: "install_apply", args: {} })` once after review. Applying requires user confirmation.
 4. After an apply that changes mods, inspect its `modDiagnosis` result for dependency incompatibilities or duplicates before continuing. Treat a `pending` diagnosis as inconclusive. The same diagnosis is retained as passive launcher context.
