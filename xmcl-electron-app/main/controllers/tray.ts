@@ -1,5 +1,5 @@
 import { ElectronController } from '@/ElectronController'
-import { darkIcon, darkTray, lightIcon, lightTray } from '@/utils/icons'
+import { darkTray, lightTray } from '../utils/icons'
 import { BaseService } from '@xmcl/runtime/app'
 import { app, contentTracing, dialog, Menu, Tray, nativeTheme, nativeImage, MenuItemConstructorOptions, shell } from 'electron'
 import { join } from 'path'
@@ -40,6 +40,7 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
   //   }
   // })
   let checkUpdate: (() => void) | undefined
+  let openingWindow: Promise<void> | undefined
   const createMenu = () => {
     const app = this.app
     const onBrowseAppClicked = () => {
@@ -119,22 +120,70 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
         },
       },
     ]
-    const show = () => {
-      const window = this.mainWin
+    const show = async () => {
+      let window = this.mainWin
       if ((!window || window.isDestroyed()) && this.activatedManifest) {
-        this.activate(this.activatedManifest)
-      } else {
-        window?.show()
-        if (this.maximized) {
-          window?.maximize()
-        }
+        openingWindow ??= this.activate(this.activatedManifest).finally(() => { openingWindow = undefined })
+        await openingWindow
+        window = this.mainWin
       }
+      if (!window || window.isDestroyed()) {
+        throw new Error('Cannot open the launcher window')
+      }
+      if (window.isMinimized()) window.restore()
+      window.show()
+      window.focus()
+      if (this.maximized) {
+        window.maximize()
+      }
+      return window
     }
     options.unshift({
       label: t('showLauncher'),
       type: 'normal',
       click: () => {
-        show()
+        show().catch(e => {
+          this.logger.error(e)
+          dialog.showErrorBox(t('showLauncher'), String(e))
+        })
+      },
+    }, {
+      label: t('enterBigPicture'),
+      type: 'normal',
+      click: () => {
+        const open = async () => {
+          const window = await show()
+          const contents = window.webContents
+          if (contents.isLoadingMainFrame()) {
+            await new Promise<void>((resolve, reject) => {
+              const cleanup = () => {
+                contents.removeListener('did-finish-load', loaded)
+                contents.removeListener('did-fail-load', failed)
+                contents.removeListener('destroyed', destroyed)
+              }
+              const loaded = () => { cleanup(); resolve() }
+              const failed = (_event: Electron.Event, code: number, description: string, _url: string, isMainFrame: boolean) => {
+                if (!isMainFrame) return
+                cleanup()
+                reject(new Error(`Failed to load launcher (${code}): ${description}`))
+              }
+              const destroyed = () => { cleanup(); reject(new Error('Launcher window closed before loading')) }
+              contents.once('did-finish-load', loaded)
+              contents.on('did-fail-load', failed)
+              contents.once('destroyed', destroyed)
+            })
+          }
+          contents.send('enter-big-picture')
+          try {
+            await contents.executeJavaScript('document.fullscreenElement ? undefined : document.documentElement.requestFullscreen()', true)
+          } catch (e) {
+            this.logger.warn(e as Error)
+          }
+        }
+        open().catch(e => {
+          this.logger.error(e)
+          dialog.showErrorBox(t('enterBigPicture'), String(e))
+        })
       },
     })
     return Menu.buildFromTemplate(options)

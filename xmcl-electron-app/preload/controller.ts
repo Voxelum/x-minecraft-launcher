@@ -32,6 +32,14 @@ function createController(): WindowController {
   function focus() {
     ipcRenderer.invoke('focus')
   }
+  const emitter = new EventEmitter()
+  let pendingBigPicture = false
+  const flushBigPicture = (channel: string) => {
+    if (channel === 'enter-big-picture' && pendingBigPicture) {
+      pendingBigPicture = false
+      emitter.emit('enter-big-picture')
+    }
+  }
   ipcRenderer.on('maximize', (_, v) => {
     emitter.emit('maximize', v)
   })
@@ -41,7 +49,13 @@ function createController(): WindowController {
   ipcRenderer.on('navigate', (_, route: string) => {
     emitter.emit('navigate', route)
   })
-  const emitter = new EventEmitter()
+  ipcRenderer.on('enter-big-picture', () => {
+    if (emitter.listenerCount('enter-big-picture')) {
+      emitter.emit('enter-big-picture')
+    } else {
+      pendingBigPicture = true
+    }
+  })
 
   const writeClipboard =
     clipboard && clipboard.writeText && typeof clipboard.writeText === 'function'
@@ -64,6 +78,7 @@ function createController(): WindowController {
   return {
     on(channel, listener) {
       emitter.on(channel, listener)
+      flushBigPicture(channel)
       return this
     },
     writeClipboardImage,
@@ -77,6 +92,7 @@ function createController(): WindowController {
     },
     once(channel, listener) {
       emitter.once(channel, listener)
+      flushBigPicture(channel)
       return this
     },
     removeListener(channel, listener) {

@@ -10,6 +10,7 @@ quit: 退出
 relaunch: 重启启动器
 showDiagnosis: 显示 Debug 信息
 showLauncher: 显示启动器
+enterBigPicture: Big Picture 模式
 showLogsFolder: 显示日志文件夹
 task:
   continue: 在启动器中查看

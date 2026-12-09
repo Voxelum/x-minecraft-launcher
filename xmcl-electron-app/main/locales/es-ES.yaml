@@ -12,6 +12,7 @@ quit: Salir
 relaunch: Relanzar
 showDiagnosis: Mostrar diagnóstico
 showLauncher: Mostrar lanzador
+enterBigPicture: Modo Big Picture
 showLogsFolder: Mostrar carpeta de registros
 task:
   continue: Ver en el lanzador

@@ -135,6 +135,10 @@ export default defineComponent({
     const instanceMods = useInstanceMods(instance.path, instance.runtime, instanceJava.java)
     const bigPicture = useBigPicture()
     provide(kBigPicture, bigPicture)
+    windowController.on('enter-big-picture', bigPicture.enterBigPicture)
+    onUnmounted(() =>
+      windowController.removeListener('enter-big-picture', bigPicture.enterBigPicture),
+    )
     const blueprints = useInstanceBlueprints(
       instance.path,
       computed(() => router.currentRoute.value.meta.blueprintState === true || bigPicture.isBigPicture.value),

@@ -12,6 +12,7 @@ quit: Odejdź
 relaunch: Ponowne uruchomienie
 showDiagnosis: Pokaż diagnostykę
 showLauncher: Pokaż program uruchamiający
+enterBigPicture: Tryb Big Picture
 showLogsFolder: Pokaż folder dzienników
 task:
   continue: Widok w programie uruchamiającym
