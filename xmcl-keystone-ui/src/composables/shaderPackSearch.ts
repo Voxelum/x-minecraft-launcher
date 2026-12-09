@@ -1,5 +1,5 @@
-import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
+import { groupLocalShaderPackFiles } from '@/util/shaderPackFiles'
 import { ModFile } from '@/util/mod'
 import { ProjectEntry } from '@/util/search'
 import { Ref } from 'vue'
@@ -26,57 +26,8 @@ export enum ShaderLoaderFilter {
 export type ShaderPackProject = ProjectEntry<InstanceShaderFile>
 
 function useLocalSearch(shaderProjectFiles: Ref<InstanceShaderFile[]>, { keyword }: SearchModel) {
-  const all = computed(() => {
-    const indices: Record<string, ShaderPackProject> = {}
-    const _all: ShaderPackProject[] = markRaw([])
-
-    const getFromResource = (m: InstanceShaderFile) => {
-      const curseforgeId = m.curseforge?.projectId
-      const modrinthId = m.modrinth?.projectId
-      const name = basename(m.path)
-      const obj = indices[name] || (m.fileName && indices[m.fileName]) || (modrinthId && indices[modrinthId]) || (curseforgeId && indices[curseforgeId])
-      if (obj) {
-        obj.installed?.push(m)
-        obj.files?.push(m)
-        obj.disabled = m.enabled ? false : obj.disabled
-      } else {
-        const proj: ShaderPackProject = markRaw({
-          id: name,
-          author: '',
-          icon: '',
-          title: name,
-          disabled: !m.enabled,
-          description: name,
-          installed: [m],
-          downloadCount: 0,
-          followerCount: 0,
-          modrinthProjectId: modrinthId,
-          curseforgeProjectId: curseforgeId,
-          files: [m],
-        })
-        indices[name] = proj
-        if (m.fileName) {
-          indices[m.fileName] = proj
-        }
-        if (modrinthId) {
-          indices[modrinthId] = proj
-        }
-        if (curseforgeId) {
-          indices[curseforgeId] = proj
-        }
-        return proj
-      }
-    }
-
-    for (const m of shaderProjectFiles.value) {
-      const mod = getFromResource(m)
-      if (mod) {
-        _all.push(mod)
-      }
-    }
-
-    return _all
-  })
+  // 每个 zip 独立成卡：原包与译制包使用不同文件名，必须分别显示在列表里
+  const all = computed(() => groupLocalShaderPackFiles(shaderProjectFiles.value))
   const filtered = computed(() => all.value.filter(v => v.title.toLowerCase().includes(keyword.value.toLowerCase())))
 
   const loadingCached = ref(false)
@@ -118,8 +69,10 @@ export function useShaderPackSearch(shaderPacks: Ref<InstanceShaderFile[]>,
   const merged = useMergedProjects<ShaderPackProject>(
     computed(() => {
       const view = currentView.value
+      // local 视图不走合并（见下方 items）：这里返回空源，避免按项目 ID 去重把
+      // 复制了原包元数据的译制包并进原包卡片。
       if (view === 'local') {
-        return [filtered.value, all.value]
+        return [[], []]
       }
       if (view === 'favorite') {
         return [collectionItems.value, all.value]
@@ -134,11 +87,20 @@ export function useShaderPackSearch(shaderPacks: Ref<InstanceShaderFile[]>,
     }),
   )
 
-  const items = useProjectsSort(
+  const mergedItems = useProjectsSort(
     searchModel.keyword,
     merged,
     currentView,
   )
+
+  // 本地光影每个 zip 独立成卡；远程/收藏仍用合并后的列表
+  const localItems = useProjectsSort(
+    searchModel.keyword,
+    filtered,
+    currentView,
+  )
+
+  const items = computed(() => currentView.value === 'local' ? localItems.value : mergedItems.value)
 
   function loadMore() {
     loadMoreModrinth()

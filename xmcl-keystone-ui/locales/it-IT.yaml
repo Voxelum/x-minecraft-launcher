@@ -2255,6 +2255,16 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: Nessun pacchetto shader locale trovato corrispondente alla ricerca.
   noPacksInstalled: Non hai alcun pacchetto shader installato.
+  translate:
+    badge: "Tradotto"
+    dirInstance: "questa istanza"
+    dirShared: "questa istanza e la cartella condivisa"
+    shareLinkedHint: "Questa istanza condivide già la cartella shaderpacks; la copia viene salvata direttamente lì."
+    shareLocalHint: "Deselezionato — la copia viene salvata solo nella cartella shaderpacks di questa istanza."
+    shareNotLinkedHint: "Selezionato — viene creata una copia aggiuntiva nella cartella condivisa per le altre istanze; questa istanza la elenca comunque."
+    shareTitle: "Condividi il pacchetto shader tradotto"
+    writtenTo: "Creato {file} in {dir} con {count} nuove traduzioni"
+    disclosure: "L'avvio invia le voci di lingua mancanti del pacchetto shader al provider IA configurato. L'originale rimane invariato. Seleziona lo ZIP tradotto nel gioco per usarlo. Tradurre di nuovo sovrascrive la copia con lo stesso nome."
 shared:
   defaultOption: Predefinito
   close: Chiudi
@@ -2276,6 +2286,7 @@ shared:
   installed: Installato
   keepSelected: Mantieni selezionato
   manage: Gestisci Mod
+  more: "Altro"
   name: Nome
   next: Prossimo
   'no': 'No'
@@ -2285,6 +2296,7 @@ shared:
   refresh: Aggiorna
   remove: Rimuovi
   search: Ricerca
+  select: "Seleziona"
   server: Server
   skipForNow: Salta per ora
   upgrade: Aggiorna

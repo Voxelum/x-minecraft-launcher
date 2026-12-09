@@ -1,15 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import {
   createShaderLangBatches,
+  getTranslatedShaderPackLocale,
+  isTranslatedShaderPackFileName,
   isTranslatableShaderLangValue,
   prepareShaderLangEntries,
   protectShaderLangPlaceholders,
   readShaderLangTranslations,
   restoreShaderLangPlaceholders,
   toMcLang,
+  toSourceShaderPackFileName,
 } from './shaderPackLangClient'
 
 describe('shaderPackLangClient', () => {
+  it('recognizes translated pack names and strips their suffix', () => {
+    const translated = 'Photon v1.translated-zh_cn.zip'
+    expect(isTranslatedShaderPackFileName(translated)).toBe(true)
+    expect(isTranslatedShaderPackFileName('Photon v1.zip')).toBe(false)
+    expect(isTranslatedShaderPackFileName('Photon v1.translated-zh_CN.zip')).toBe(true)
+    expect(toSourceShaderPackFileName(translated)).toBe('Photon v1.zip')
+    expect(toSourceShaderPackFileName('Photon v1.zip')).toBe('Photon v1.zip')
+    expect(getTranslatedShaderPackLocale(translated)).toBe('zh_cn')
+  })
+
   it('normalizes launcher locales to Minecraft language codes', () => {
     expect(toMcLang('zh-CN')).toBe('zh_cn')
     expect(toMcLang('en')).toBe('en_us')

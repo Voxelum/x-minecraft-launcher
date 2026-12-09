@@ -2301,6 +2301,16 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: 検索に一致するローカルシェーダーパックが見つかりませんでした。
   noPacksInstalled: シェーダーパックがインストールされていません。
+  translate:
+    badge: "翻訳済み"
+    dirInstance: "このインスタンス"
+    dirShared: "このインスタンスと共有フォルダー"
+    shareLinkedHint: "このインスタンスはすでに shaderpacks フォルダーを共有しているため、コピーは直接そこに保存されます。"
+    shareLocalHint: "オフ — コピーはこのインスタンスの shaderpacks フォルダーにのみ保存されます。"
+    shareNotLinkedHint: "オン — 他のインスタンス向けに共有フォルダーにもコピーを作成します。このインスタンスの一覧にも表示されます。"
+    shareTitle: "翻訳済みシェーダーパックを共有フォルダーに共有する"
+    writtenTo: "{dir} に {file} を作成しました（新規翻訳 {count} 件）"
+    disclosure: "開始すると、シェーダーパックの未翻訳言語エントリが設定済みの AI プロバイダーへ送信されます。元のファイルは変更されません。使用する際はゲーム内で翻訳済み ZIP を選択してください。再翻訳すると同名のコピーが上書きされます。"
 shared:
   defaultOption: デフォルト
   close: 閉じる
@@ -2322,6 +2332,7 @@ shared:
   installed: インストール済み
   keepSelected: 選択したままにする
   manage: 管理
+  more: "その他"
   name: 名前
   next: 次へ
   'no': いいえ
@@ -2331,6 +2342,7 @@ shared:
   refresh: 最新の情報に更新
   remove: 削除
   search: 検索
+  select: "選択"
   server: サーバー
   skipForNow: 今すぐスキップする
   upgrade: アップグレード

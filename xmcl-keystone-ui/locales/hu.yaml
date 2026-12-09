@@ -2261,6 +2261,16 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: Nem található a keresésnek megfelelő helyi shader csomag.
   noPacksInstalled: Nincsenek telepített shader csomagjaid.
+  translate:
+    badge: "Fordított"
+    dirInstance: "ebben a példányban"
+    dirShared: "ebben a példányban és a megosztott mappában"
+    shareLinkedHint: "Ez a példány már megosztja a shaderpacks mappáját; a másolat közvetlenül oda kerül."
+    shareLocalHint: "Nincs bejelölve — a másolat csak ennek a példánynak a shaderpacks mappájába kerül mentésre."
+    shareNotLinkedHint: "Bejelölve — egy további másolat is készül a megosztott mappába a többi példány számára; ez a példány továbbra is listázza."
+    shareTitle: "Fordított shader csomag megosztása"
+    writtenTo: "{file} létrehozva ({dir}), {count} új fordítással"
+    disclosure: "Az indítás elküldi a shader csomag hiányzó nyelvi bejegyzéseit a beállított AI szolgáltatódnak. Az eredeti fájl változatlan marad. Használathoz válaszd ki a lefordított ZIP fájlt a játékban. Újrafordításkor az azonos nevű másolat felülíródik."
 shared:
   defaultOption: Alapértelmezett
   close: Bezárás
@@ -2282,6 +2292,7 @@ shared:
   installed: Telepítve
   keepSelected: Tartsa kiválasztva
   manage: Modok kezelése
+  more: "Továbbiak"
   name: Név
   next: Következő
   'no': Nem
@@ -2291,6 +2302,7 @@ shared:
   refresh: Frissítés
   remove: Eltávolítás
   search: Keresés
+  select: "Kiválasztás"
   server: Szerver
   skipForNow: Most hagyd ki
   upgrade: Frissítés

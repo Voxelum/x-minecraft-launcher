@@ -1,6 +1,6 @@
 import { readAllEntries, open, openEntryReadStream, readEntryBuffered } from '@xmcl/unzip'
 import { Entry } from '@xmcl/yauzl'
-import { link, mkdtemp, rm, stat } from 'fs/promises'
+import { link, mkdtemp, rename, rm, stat } from 'fs/promises'
 import { basename, dirname, join } from 'path'
 import { ZipFile as WriteZipFile } from 'yazl'
 import { writeZipFile } from '~/util/zip'
@@ -19,6 +19,35 @@ export const SHADER_LANG_PATH_RE = /^(?:shaders\/)?lang\/([^/]+)\.lang$/i
  * 临时文件被扫到就会报 FileNotFoundError。
  */
 export const SHADER_LANG_TEMP_SUFFIX = '.xmcl-lang-tmp'
+
+/**
+ * 译制包内的来源标记文件。
+ *
+ * 记录源包文件名、sha1 与目标语言，便于跨实例、跨设备识别译制版本来源。
+ */
+export const TRANSLATION_MARKER_PATH = 'xmcl.translation.json'
+
+/** 译制包文件名后缀规则，如 `photon.translated-zh_cn.zip` */
+export const TRANSLATED_PACK_NAME_RE = /\.translated-([a-z]{2,3}(?:_[a-z0-9]{2,8})?)\.zip$/i
+
+/**
+ * 生成译制包文件名；源文件名必须是 zip。
+ */
+export function buildTranslatedPackName(fileName: string, targetLocale: string): string {
+  const base = toSourcePackName(fileName).replace(/\.zip$/i, '')
+  return `${base}.translated-${toMcLangCode(targetLocale)}.zip`
+}
+
+/** 该文件名是否是 AI 译制包 */
+export function isTranslatedPackName(fileName: string): boolean {
+  return TRANSLATED_PACK_NAME_RE.test(fileName)
+}
+
+/** 去掉译制后缀，拿到原包文件名 */
+export function toSourcePackName(fileName: string): string {
+  const match = TRANSLATED_PACK_NAME_RE.exec(fileName)
+  return match ? `${fileName.slice(0, match.index)}.zip` : fileName
+}
 
 /** 单语言代码到常用地区的映射，用于把 `zh` 这类代码规范成 `zh_cn` */
 const DEFAULT_REGION: Record<string, string> = {
@@ -185,10 +214,27 @@ export async function readShaderPackLangBuffer(packPath: string, langPath: strin
   }
 }
 
+/** 重写 zip 时需要额外写入/替换的文件（如来源标记） */
+export interface ShaderPackExtraFile {
+  path: string
+  content: Buffer
+}
+
 /**
- * Build a separate ZIP and publish it atomically without replacing any existing path.
+ * Build a separate ZIP and publish it atomically.
+ *
+ * 默认沿用上游语义：目标已存在则拒绝覆盖；`overwrite=true` 时先把旧文件移入暂存目录，
+ * 发布失败再恢复，保证重复翻译只会得到一份译制包且不会留下半成品。
  */
-export async function writeShaderPackLangBuffer(packPath: string, outputPath: string, targetPath: string, content: Buffer, beforePublish?: () => Promise<void>): Promise<{ replaced: boolean }> {
+export async function writeShaderPackLangBuffer(
+  packPath: string,
+  outputPath: string,
+  targetPath: string,
+  content: Buffer,
+  beforePublish?: () => Promise<void>,
+  extraFiles: readonly ShaderPackExtraFile[] = [],
+  overwrite = false,
+): Promise<{ replaced: boolean }> {
   await assertShaderPackZip(packPath)
   if (!isShaderLangPath(targetPath)) {
     throw new Error(`Invalid shader language target path: ${targetPath}`)
@@ -209,14 +255,24 @@ export async function writeShaderPackLangBuffer(packPath: string, outputPath: st
         throw new Error(`Duplicated language entry in shader pack: ${targetPath}`)
       }
 
+      // 额外文件（如来源标记）按大小写不敏感匹配并替换旧条目
+      const extraByPath = new Map(extraFiles.map(file => [file.path.toLowerCase(), file]))
       for (const entry of entries) {
         if (entry.fileName.endsWith('/')) {
           output.addEmptyDirectory(entry.fileName, toDirectoryOptions(entry))
           continue
         }
-        if (entry.fileName.toLowerCase() === normalizedTarget) {
+        const normalized = entry.fileName.toLowerCase()
+        if (normalized === normalizedTarget) {
           output.addBuffer(content, entry.fileName, toEntryOptions(entry))
           replaced = true
+          continue
+        }
+        const extra = extraByPath.get(normalized)
+        if (extra) {
+          // 标记文件内容完全由我们生成，用新的修改时间写入即可
+          output.addBuffer(extra.content, entry.fileName, { mtime: new Date() })
+          extraByPath.delete(normalized)
           continue
         }
         // 逐条流式复制，保留修改时间、权限与压缩方式；一次只保留当前条目数据
@@ -225,6 +281,9 @@ export async function writeShaderPackLangBuffer(packPath: string, outputPath: st
       if (!replaced) {
         output.addBuffer(content, targetPath, { mtime: new Date() })
       }
+      for (const extra of extraByPath.values()) {
+        output.addBuffer(extra.content, extra.path, { mtime: new Date() })
+      }
 
       await writeZipFile(output, tempPath)
     } finally {
@@ -232,11 +291,25 @@ export async function writeShaderPackLangBuffer(packPath: string, outputPath: st
     }
 
     await beforePublish?.()
-    // Unlike rename, link fails atomically if the destination already exists.
-    await link(tempPath, outputPath).catch((error: NodeJS.ErrnoException) => {
-      if (error.code === 'EEXIST') throw new Error(`Translated copy already exists: ${basename(outputPath)}`, { cause: error })
+
+    // 重复翻译时先把旧副本挪到暂存目录，发布失败再恢复，避免留下半成品
+    let backupPath: string | undefined
+    if (overwrite && await stat(outputPath).then(() => true, () => false)) {
+      backupPath = join(staging, 'previous.zip')
+      await rename(outputPath, backupPath)
+    }
+    try {
+      // Unlike rename, link fails atomically if the destination already exists.
+      await link(tempPath, outputPath)
+    } catch (error) {
+      if (backupPath) {
+        await rename(backupPath, outputPath).catch(() => undefined)
+      }
+      if ((error as NodeJS.ErrnoException).code === 'EEXIST') {
+        throw new Error(`Translated copy already exists: ${basename(outputPath)}`, { cause: error })
+      }
       throw error
-    })
+    }
     return { replaced }
   } finally {
     await rm(staging, { recursive: true, force: true }).catch(() => undefined)

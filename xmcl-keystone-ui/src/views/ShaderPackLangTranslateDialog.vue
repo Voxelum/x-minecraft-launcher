@@ -41,9 +41,28 @@
         <v-alert type="info" variant="tonal" density="compact" class="mb-4">
           {{ t('shaderPack.translate.disclosure') }}
         </v-alert>
-        <v-alert v-if="sharedFolder" type="warning" variant="tonal" density="compact" class="mb-4">
-          {{ t('shaderPack.translate.sharedFolder') }}
-        </v-alert>
+
+        <!-- 目录共享从强制拦截改为可选：勾选决定译制 zip 写入全局共享目录还是实例本地 -->
+        <div class="mb-4 pa-3 rounded-lg border">
+          <div class="d-flex align-center justify-space-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-medium">{{ t('shaderPack.translate.shareTitle') }}</div>
+              <div class="text-xs text-medium-emphasis">
+                {{ linked ? t('shaderPack.translate.shareLinkedHint')
+                  : effectiveShare ? t('shaderPack.translate.shareNotLinkedHint')
+                    : t('shaderPack.translate.shareLocalHint') }}
+              </div>
+            </div>
+            <v-checkbox
+              :model-value="effectiveShare"
+              :disabled="linked || busy"
+              color="primary"
+              density="compact"
+              hide-details
+              @update:model-value="share = !!$event"
+            />
+          </div>
+        </div>
 
         <v-alert v-if="error" type="error" variant="tonal" density="compact" class="mb-4">
           {{ error }}
@@ -60,7 +79,8 @@
           <div v-if="files.length === 0" class="text-sm text-medium-emphasis mb-4">
             {{ t('shaderPack.translate.noLangFiles') }}
           </div>
-          <v-list v-else density="compact" class="rounded-lg mb-4 border" :disabled="busy">
+          <!-- 语言文件可能很多，限制高度并提供滚动，避免把下面的选项挤出可视区 -->
+          <v-list v-else density="compact" class="rounded-lg mb-4 border shader-lang-source-list" :disabled="busy">
             <v-list-item
               v-for="file in files"
               :key="file.path"
@@ -90,6 +110,8 @@
               :items="targetItems"
               :label="t('shaderPack.translate.targetTitle')"
               :disabled="busy"
+              :list-props="{ maxHeight: 320, style: 'overflow-y: auto' }"
+              :menu-props="{ contentClass: 'shader-lang-menu', maxHeight: 320 }"
               density="compact"
               variant="outlined"
               hide-details
@@ -159,7 +181,13 @@
                 {{ t('shaderPack.translate.writing') }}
               </template>
               <template v-else>
-                {{ writtenPath ? t('shaderPack.translate.success', { path: writtenPath, count: translatedCount }) : t('shaderPack.translate.noMissing') }}
+                {{ writtenPath
+                  ? t('shaderPack.translate.writtenTo', {
+                    dir: writtenShared ? t('shaderPack.translate.dirShared') : t('shaderPack.translate.dirInstance'),
+                    file: writtenPath,
+                    count: translatedCount,
+                  })
+                  : t('shaderPack.translate.noMissing') }}
               </template>
             </div>
           </div>
@@ -201,7 +229,7 @@
 import { useService } from '@/composables'
 import { useDialog } from '@/composables/dialog'
 import { useShaderLangTranslateAgent } from '@/composables/agent/shaderLangTranslateAgent'
-import { SHADER_LANG_BATCH_SIZE_KEY, SHADER_LANG_PARALLELISM_KEY, SHADER_LANG_TARGETS, toMcLang } from '@/util/shaderPackLangClient'
+import { SHADER_LANG_BATCH_SIZE_KEY, SHADER_LANG_PARALLELISM_KEY, SHADER_LANG_SHARE_KEY, SHADER_LANG_TARGETS, toMcLang } from '@/util/shaderPackLangClient'
 import { runShaderPackLangJob } from '@/util/shaderPackLangJob'
 import { InstanceShaderPacksServiceKey, ShaderPackLangFileInfo } from '@xmcl/runtime-api'
 import { useLocalStorage } from '@vueuse/core'
@@ -213,6 +241,8 @@ interface DialogParams {
   packPath: string
   fileName: string
   packName: string
+  /** 源包 sha1，来自资源扫描结果，用于复制元数据与写入来源标记 */
+  sourceHash?: string
 }
 
 type Status = 'idle' | 'loading' | 'translating' | 'writing' | 'done'
@@ -237,7 +267,11 @@ const progressTotal = ref(0)
 const translatedCount = ref(0)
 const skipped = ref(0)
 const writtenPath = ref('')
-const sharedFolder = ref(false)
+const writtenShared = ref(false)
+const linked = ref(false)
+// 用户是否把译制包写入全局共享目录；已链接共享时为只读的 true
+const share = useLocalStorage(SHADER_LANG_SHARE_KEY, false)
+const effectiveShare = computed(() => linked.value || share.value)
 const activeTranslation = ref(false)
 
 const busy = computed(() => status.value === 'loading' || status.value === 'translating' || status.value === 'writing')
@@ -246,7 +280,7 @@ const targetPath = computed(() => sourceFile.value?.targetPath ?? '')
 const targetExists = computed(() => !!sourceFile.value?.targetExists)
 const sameLanguage = computed(() => !!sourceFile.value && toMcLang(sourceFile.value.locale) === toMcLang(targetLocale.value))
 let translationVersion = 0
-const canStart = computed(() => !busy.value && !activeTranslation.value && !sharedFolder.value && !!sourceFile.value && !sameLanguage.value && agent.available.value)
+const canStart = computed(() => !busy.value && !activeTranslation.value && !!sourceFile.value && !sameLanguage.value && agent.available.value)
 
 const targetItems = computed(() => {
   const items = SHADER_LANG_TARGETS.map(item => ({ title: item.label, value: item.value }))
@@ -280,17 +314,16 @@ async function loadFiles() {
   const pack = params.value
   if (!pack) return
   files.value = []
-  sharedFolder.value = false
   // 版本号用于丢弃过期结果：目标语言快速切换时只保留最后一次请求
   const version = ++loadVersion
   const requestedLocale = targetLocale.value
   status.value = 'loading'
   error.value = ''
   try {
-    const shared = await service.isLinked(pack.instancePath)
+    // 只用来决定是否锁定共享复选框，不再拦截语言文件扫描
+    const isLinked = await service.isLinked(pack.instancePath)
     if (version !== loadVersion) return
-    sharedFolder.value = shared
-    if (shared) return
+    linked.value = isLinked
     const info = await service.listShaderPackLangFiles(pack.packPath, requestedLocale)
     if (version !== loadVersion) return
     files.value = info
@@ -324,6 +357,8 @@ watch(isShown, (shown) => {
   progressDone.value = 0
   progressTotal.value = 0
   writtenPath.value = ''
+  writtenShared.value = false
+  linked.value = false
   translatedCount.value = 0
   skipped.value = 0
   targetLocale.value = toMcLang(locale.value)
@@ -370,6 +405,7 @@ async function onStart() {
   skipped.value = 0
   error.value = ''
   writtenPath.value = ''
+  writtenShared.value = false
   status.value = 'translating'
   progress.value = 0
   progressDone.value = 0
@@ -406,11 +442,15 @@ async function onStart() {
           sourcePath: info.path,
           targetLocale: target,
           translations,
+          // 复选框决定译制 zip 落点；源包 sha1 用于元数据复制与来源标记
+          share: effectiveShare.value,
+          sourceHash: pack.sourceHash,
         })
       },
     })
     if (!written || !current()) return
     writtenPath.value = written.fileName ?? ''
+    writtenShared.value = !!written.shared
     translatedCount.value = written.written
     status.value = 'done'
   } catch (e) {
@@ -427,3 +467,23 @@ async function onStart() {
   }
 }
 </script>
+
+<style scoped>
+/* 源语言文件列表：限制高度并允许滚动，语言文件多时也能操作下方控件 */
+.shader-lang-source-list {
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+</style>
+
+<style>
+/*
+ * 目标语言下拉菜单由 Vuetify 通过 teleport 挂到 body，scoped 样式不会生效；
+ * 这里用 contentClass 定位覆盖层，强制限制高度并显示滚动条。
+ */
+.v-overlay__content.shader-lang-menu {
+  max-height: 320px !important;
+  overflow-y: auto !important;
+}
+</style>

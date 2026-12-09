@@ -2312,6 +2312,16 @@ shaderPack:
   showDirectory: عرض مجلد حزم الشيدر
   showFile: عرض حزمة الشيدر دي في المجلد
   'off': 'Off'
+  translate:
+    badge: "مترجم"
+    dirInstance: "النسخة دي"
+    dirShared: "النسخة دي والمجلد المشترك"
+    shareLinkedHint: "النسخة دي مشاركة مجلد الـ shaderpacks أصلاً؛ النسخة المترجمة هتتحفظ فيه مباشرة."
+    shareLocalHint: "لو مش متعلم — النسخة هتتحفظ في مجلد الـ shaderpacks بتاع النسخة دي بس."
+    shareNotLinkedHint: "لو متعلم — هتتعمل نسخة إضافية في المجلد المشترك عشان النسخ التانية؛ ولسه هتظهر هنا برضه."
+    shareTitle: "مشاركة حزمة الـ shader المترجمة في المجلد المشترك"
+    writtenTo: "تم إنشاء {file} في {dir} بـ {count} ترجمة جديدة"
+    disclosure: "البدء هيبعت نصوص لغة حزمة الـ shader الناقصة لمزود الذكاء الاصطناعي اللي حددته. الأصل مش هيتعدل. اختار ملف الـ ZIP المترجم جوه اللعبة عشان تستخدمه. لو ترجمت تاني، هيكتب فوق النسخة اللي بنفس الاسم."
 shared:
   defaultOption: افتراضي
   pressKeyCombination: اضغط مجموعة مفاتيح...
@@ -2337,6 +2347,7 @@ shared:
   installed: مثبت
   keepSelected: الاحتفاظ بالمحدد
   manage: إدارة
+  more: "المزيد"
   name: الاسم
   next: التالي
   'no': لا
@@ -2347,6 +2358,7 @@ shared:
   remove: إزالة
   save: حفظ
   search: البحث
+  select: "اختيار"
   server: السيرفر (Server)
   skipForNow: تخطي في الوقت الحالي
   upgrade: ترقية

@@ -2323,6 +2323,16 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: Keine lokalen Shader-Pakete gefunden, die deiner Suche entsprechen.
   noPacksInstalled: Du hast keine Shader-Pakete installiert.
+  translate:
+    badge: "Übersetzt"
+    dirInstance: "dieser Instanz"
+    dirShared: "dieser Instanz und dem geteilten Ordner"
+    shareLinkedHint: "Diese Instanz teilt ihren shaderpacks-Ordner bereits; die Kopie wird direkt dorthin geschrieben."
+    shareLocalHint: "Nicht aktiviert — die Kopie wird nur im shaderpacks-Ordner dieser Instanz gespeichert."
+    shareNotLinkedHint: "Aktiviert — eine zusätzliche Kopie wird im geteilten Ordner für andere Instanzen erstellt; diese Instanz zeigt sie weiterhin an."
+    shareTitle: "Übersetztes Shader-Paket im geteilten Ordner freigeben"
+    writtenTo: "{file} in {dir} mit {count} neuen Übersetzungen erstellt"
+    disclosure: "Beim Start werden fehlende Spracheinträge des Shader-Pakets an deinen konfigurierten KI-Anbieter gesendet. Das Original bleibt unverändert. Wähle die übersetzte ZIP-Datei im Spiel aus, um sie zu verwenden. Erneutes Übersetzen überschreibt die Kopie mit demselben Namen."
 shared:
   defaultOption: Standard
   close: Schließen
@@ -2344,6 +2354,7 @@ shared:
   installed: Installiert
   keepSelected: Ausgewählt behalten
   manage: Verwalten
+  more: "Mehr"
   name: Name
   next: Nächste.
   'no': Nein.
@@ -2353,6 +2364,7 @@ shared:
   refresh: Aktualisieren
   remove: Vidaliti
   search: Suchen
+  select: "Auswählen"
   server: Server.
   skipForNow: Überspringen Sie es vorerst
   upgrade: Aktualisieren

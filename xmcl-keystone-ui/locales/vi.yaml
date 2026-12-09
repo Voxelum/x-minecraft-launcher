@@ -2314,6 +2314,16 @@ shaderPack:
   showDirectory: Hiển thị thư mục gói shader
   showFile: Hiển thị gói shader này trong thư mục
   'off': 'Off'
+  translate:
+    badge: "Đã dịch"
+    dirInstance: "phiên bản này"
+    dirShared: "phiên bản này và thư mục dùng chung"
+    shareLinkedHint: "Phiên bản này đã chia sẻ thư mục shaderpacks; bản sao sẽ được ghi trực tiếp vào đó."
+    shareLocalHint: "Không chọn — bản sao chỉ được lưu trong thư mục shaderpacks của phiên bản này."
+    shareNotLinkedHint: "Đã chọn — tạo thêm một bản sao trong thư mục dùng chung cho các phiên bản khác; phiên bản này vẫn hiển thị nó."
+    shareTitle: "Chia sẻ gói shader đã dịch"
+    writtenTo: "Đã tạo {file} trong {dir} với {count} bản dịch mới"
+    disclosure: "Khi bắt đầu, các mục ngôn ngữ còn thiếu của gói shader sẽ được gửi đến nhà cung cấp AI bạn đã cấu hình. Tệp gốc không bị thay đổi. Chọn tệp ZIP đã dịch trong trò chơi để sử dụng. Dịch lại sẽ ghi đè bản sao cùng tên."
 shared:
   defaultOption: Mặc định
   pressKeyCombination: Nhấn tổ hợp phím...
@@ -2339,6 +2349,7 @@ shared:
   installed: Đã cài đặt
   keepSelected: Giữ phần đã chọn
   manage: Quản lý
+  more: "Thêm"
   name: Tên
   next: Tiếp theo
   'no': Không
@@ -2349,6 +2360,7 @@ shared:
   remove: Xóa
   save: Lưu
   search: Tìm kiếm
+  select: "Chọn"
   server: Máy chủ (Server)
   skipForNow: Bỏ qua lúc này
   upgrade: Nâng cấp

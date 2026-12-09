@@ -2314,6 +2314,16 @@ shaderPack:
   showDirectory: Tampilkan direktori paket shader
   showFile: Tampilkan paket shader ini di folder
   'off': 'Off'
+  translate:
+    badge: "Terjemahan"
+    dirInstance: "instans ini"
+    dirShared: "instans ini dan folder bersama"
+    shareLinkedHint: "Instans ini sudah membagikan folder shaderpacks-nya; salinan ditulis langsung ke sana."
+    shareLocalHint: "Tidak dicentang — salinan hanya disimpan di folder shaderpacks instans ini."
+    shareNotLinkedHint: "Dicentang — salinan tambahan dibuat di folder bersama untuk instans lain; instans ini tetap menampilkannya."
+    shareTitle: "Bagikan paket shader terjemahan"
+    writtenTo: "Membuat {file} di {dir} dengan {count} terjemahan baru"
+    disclosure: "Memulai akan mengirim entri bahasa paket shader yang belum ada ke penyedia AI yang dikonfigurasi. File asli tetap tidak berubah. Pilih ZIP terjemahan di dalam game untuk menggunakannya. Menerjemahkan ulang akan menimpa salinan dengan nama yang sama."
 shared:
   defaultOption: Bawaan
   pressKeyCombination: Tekan kombinasi tombol...
@@ -2339,6 +2349,7 @@ shared:
   installed: Terpasang
   keepSelected: Pertahankan yang Terpilih
   manage: Kelola
+  more: "Lainnya"
   name: Nama
   next: Berikutnya
   'no': Tidak
@@ -2349,6 +2360,7 @@ shared:
   remove: Hapus
   save: Simpan
   search: Cari
+  select: "Pilih"
   server: Server
   skipForNow: Lewati untuk saat ini
   upgrade: Perbarui

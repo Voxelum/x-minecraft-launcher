@@ -33,7 +33,8 @@ export function getExtensionItemsFromRuntime(runtime: PartialRuntimeVersions) {
   if (runtime.neoForged) {
     items.push({
       avatar: BuiltinImages.neoForged,
-      title: 'NeoForged',
+      // 品牌名固定为 NeoForge，避免与运行时字段 neoForged 混淆
+      title: 'NeoForge',
       text: runtime.neoForged,
     })
   }
