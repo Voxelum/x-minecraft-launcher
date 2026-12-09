@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MinecraftFriendsException } from '@xmcl/runtime-api'
+import { MinecraftFriendsException, NetworkException } from '@xmcl/runtime-api'
 import { MojangFriendsError } from '@xmcl/user'
 import { translateMojangFriendsError } from './MinecraftFriendsErrors'
 
@@ -17,8 +17,18 @@ describe('translateMojangFriendsError', () => {
     expect((result as MinecraftFriendsException).exception).toEqual({ type: 'minecraftFriends', reason: 'UNKNOWN_PROFILE' })
   })
 
-  it('preserves unexpected Mojang failures for telemetry', () => {
-    const error = new MojangFriendsError('Failed to fetch friends list (status 500)', 500, {})
+  it.each([429, 500, 503])('classifies HTTP %i while preserving the Mojang error fields', (status) => {
+    const error = new MojangFriendsError('Failed to fetch friends list', status, { errorMessage: 'Upstream error' })
+    const result = translateMojangFriendsError(error)
+    expect(result).toBeInstanceOf(NetworkException)
+    expect(result).toMatchObject({
+      name: error.name, message: error.message, status, details: error.details,
+      exception: { type: 'httpException', statusCode: status },
+    })
+  })
+
+  it('preserves malformed requests for telemetry', () => {
+    const error = new MojangFriendsError('Invalid filter', 400, {})
 
     expect(translateMojangFriendsError(error)).toBe(error)
   })

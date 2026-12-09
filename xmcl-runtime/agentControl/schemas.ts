@@ -1,0 +1,404 @@
+import { toJSONSchema, z } from 'zod'
+import { agentError, failure, type CommandResult } from '@xmcl/runtime-api'
+
+const versionText = (description: string) =>
+  z.string().min(1, 'must be a non-empty string').describe(description)
+
+function pathOf(path: PropertyKey[]) {
+  if (path.length === 0) return '(root)'
+  return path.map(String).join('.')
+}
+
+function toolObject<Shape extends z.ZodRawShape>(tool: string, shape: Shape) {
+  const names = Object.keys(shape)
+  return z
+    .object(shape, {
+      error: (issue) => {
+        if (issue.code !== 'unrecognized_keys') return undefined
+        const path = issue.path ?? []
+        const fields = names.length > 0 ? names.join(', ') : 'none'
+        return `${issue.keys
+          .map((key) => `unrecognized field "${key}" at ${pathOf(path)}. ${aliasHint(tool, key, path)}`)
+          .join(' ')} Expected fields: ${fields}.`
+      },
+    })
+    .strict()
+}
+
+export const noInputSchema = toolObject('request', {})
+
+export const instanceIdSchema = z
+  .string()
+  .min(1)
+  .describe('Instance id returned by instances_create or instances_list.')
+
+export const instancesCreateSchema = toolObject('instances_create', {
+    name: z.string().min(1, 'name is required').describe('Display name of the new instance.'),
+    minecraft: versionText(
+      'Minecraft version to install, for example "1.20.1". This is the version field. Do not send "version", "mc", or "runtime"; those names are rejected.',
+    ).optional(),
+    fabricLoader: versionText(
+      'Fabric loader version, for example "0.16.14". "latest" means the newest loader in the launcher catalog, the same value the version picker calls latest, and that concrete version is stored. Do not send "loader" or "fabric".',
+    ).optional(),
+    forge: versionText(
+      'Forge version. "latest" requires minecraft and is stored as the launcher\'s latest Forge build for that version, not the first catalog entry.',
+    ).optional(),
+    quiltLoader: versionText(
+      'Quilt loader version. "latest" is stored as the newest catalog entry, the same value the version picker uses. Leave unset for Fabric.',
+    ).optional(),
+    neoForged: versionText(
+      'NeoForge version. "latest" requires minecraft and is stored as the newest NeoForge build for that version. The catalog is oldest-first, so the first entry is not latest.',
+    ).optional(),
+})
+
+export const modsDiagnoseSchema = toolObject('mods_diagnose', {
+    instanceId: instanceIdSchema,
+})
+
+export const instancesDeleteSchema = toolObject('instances_delete', {
+    instanceId: instanceIdSchema,
+    deleteFiles: z
+      .boolean()
+      .optional()
+      .describe(
+        'When true (the default), delete the instance directory. When false, remove it from the launcher list only.',
+      ),
+})
+
+const virtualPath = z
+  .string()
+  .min(1)
+  .describe(
+    'Path inside the instance, relative, with no leading "/" or "./" and no ".." segments. Example: kubejs/startup_scripts/marker.js. Parent directories are created when kind is content and expectedHash is null.',
+  )
+
+const contentHash = z
+  .string()
+  .regex(/^sha256:[a-f0-9]{64}$/i, 'must be sha256:<64 hex characters> from vfs_read')
+
+const replacement = toolObject('vfs_write', {
+    match: z
+      .string()
+      .min(1)
+      .describe('Exact text to find in the current file. Not a regular expression.'),
+    replace: z.string().describe('Exact text to write in place of match.'),
+    all: z.boolean().optional().describe('When true, replace every occurrence. Otherwise only the first.'),
+})
+
+export const vfsListSchema = toolObject('vfs_list', {
+    instanceId: instanceIdSchema,
+    path: virtualPath.optional().describe(
+      'Directory to list. Omit to list the instance directory. libraries, versions, assets, and jre are omitted.',
+    ),
+    offset: z.number().int().nonnegative().optional().describe('Number of entries to skip.'),
+    limit: z.number().int().positive().max(200).optional().describe('Maximum entries to return, at most 200.'),
+})
+
+export const vfsReadSchema = toolObject('vfs_read', {
+    instanceId: instanceIdSchema,
+    path: virtualPath,
+    offset: z.number().int().nonnegative().optional().describe('Character offset.'),
+    limit: z.number().int().positive().optional().describe('Maximum characters to return.'),
+})
+
+export const vfsGrepSchema = toolObject('vfs_grep', {
+    instanceId: instanceIdSchema,
+    pattern: z.string().min(1).describe('Regular expression searched inside instance text files.'),
+    path: virtualPath.optional().describe('Directory or file to search. Omit to search the instance.'),
+    ignoreCase: z.boolean().optional().describe('Case-insensitive search when true.'),
+    offset: z.number().int().nonnegative().optional(),
+    limit: z.number().int().positive().max(200).optional(),
+})
+
+export const vfsWriteSchema = toolObject('vfs_write', {
+    kind: z
+      .enum(['content', 'replacements'])
+      .describe(
+        '"content" writes the whole file from the content field. "replacements" edits an existing file with exact match/replace pairs. Do not send type, mode, or variant.',
+      ),
+    instanceId: instanceIdSchema,
+    path: virtualPath,
+    expectedHash: z
+      .union([contentHash, z.null()])
+      .describe(
+        'JSON null creates a new file and any missing parent directories, including kubejs/ before the game has launched. A sha256:<64 hex> value from vfs_read is required when the file already exists.',
+      ),
+    content: z
+      .string()
+      .optional()
+      .describe(
+        'Full new file text. Required when kind is "content". Do not send text, body, fullContent, or contents.',
+      ),
+    replacements: z
+      .array(replacement)
+      .min(1)
+      .optional()
+      .describe(
+        'Required when kind is "replacements". Each item is { match, replace, all? }. match is exact current text, not a regular expression. Do not send from/to or old_string/new_string.',
+      ),
+    validate: z
+      .enum(['json', 'toml', 'none'])
+      .optional()
+      .describe('Parser to run before the write. json and toml files are checked by extension when this is omitted.'),
+}).superRefine((value, ctx) => {
+    if (value.kind === 'content' && typeof value.content !== 'string') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['content'],
+        message:
+          'kind "content" requires content, the full file text. expectedHash null creates the file and missing parent directories.',
+      })
+    }
+    if (value.kind === 'replacements') {
+      if (!value.replacements?.length) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['replacements'],
+          message:
+            'kind "replacements" requires replacements: an array of { match, replace, all? }. match is exact text, not a regular expression.',
+        })
+      }
+      if (value.expectedHash === null) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['expectedHash'],
+          message:
+            'kind "replacements" edits an existing file, so expectedHash must be the sha256 value returned by vfs_read.',
+        })
+      }
+    }
+  })
+
+export const vfsRollbackSchema = toolObject('vfs_rollback', {
+    instanceId: instanceIdSchema,
+    changeId: z.string().uuid().describe('changeId returned by the vfs_write that should be undone.'),
+})
+
+export const vfsDeleteSchema = toolObject('vfs_delete', {
+    instanceId: instanceIdSchema,
+    path: virtualPath,
+    expectedHash: contentHash.describe('Current file hash from vfs_read. The delete is refused when it no longer matches.'),
+})
+
+const marketRef = z
+  .string()
+  .min(1)
+  .describe(
+    'Market version ref. For Modrinth use the ref field from modrinth_search or modrinth_versions, shaped modrinth:<projectId>@<versionId>. Do not invent a version id.',
+  )
+
+export const installPlanSchema = toolObject('install_plan', {
+    instanceId: instanceIdSchema,
+    ref: marketRef,
+    includeOptional: z
+      .array(z.string().min(1))
+      .optional()
+      .describe('Project ids of optional dependencies to include in the plan. Omit to leave them optional.'),
+})
+
+export const installStageSchema = toolObject('install_stage', {
+    instanceId: instanceIdSchema,
+    ref: marketRef,
+    dependencies: z
+      .enum(['required', 'none'])
+      .optional()
+      .describe('required (default) stages the ref plus required dependencies. none stages only the ref. Optional dependencies stay out unless includeOptional names them.'),
+    includeOptional: z
+      .array(z.string().min(1))
+      .optional()
+      .describe('Project ids of optional dependencies to stage with the required set.'),
+})
+
+export const instanceOnlySchema = toolObject('instance', {
+  instanceId: instanceIdSchema,
+})
+
+export const installApplySchema = toolObject('install_apply', {
+    instanceId: instanceIdSchema,
+    side: z
+      .enum(['client', 'server', 'both'])
+      .optional()
+      .describe('client copies the manifest into the instance. server or both also copies server-eligible jars into server/mods.'),
+})
+
+export const importModpackSchema = toolObject('import_modpack', {
+  path: z.string().min(1).describe('Absolute filesystem path of a modpack archive on this computer.'),
+})
+
+export const runtimeInstallSchema = toolObject('runtime_install', {
+    instanceId: instanceIdSchema,
+    side: z
+      .enum(['client', 'server'])
+      .optional()
+      .describe(
+        'client installs the client runtime. server installs the dedicated-server files. This tool does not accept a Minecraft version; set minecraft and fabricLoader with instances_create.',
+      ),
+})
+
+export const launchSchema = toolObject('launch', {
+    instanceId: instanceIdSchema,
+    side: z.enum(['client', 'server']).optional().describe('client launches the game. server launches the dedicated server.'),
+    user: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        'Account id from accounts_list, for example OFFLINE. Omit to use the account with launchWillUse true. "offline" is an authority alias, not an account id.',
+      ),
+})
+
+export const processStopSchema = toolObject('process_stop', {
+    instanceId: instanceIdSchema,
+    pid: z.number().int().positive().describe('Process id from processes_list or launch.'),
+    force: z.boolean().optional().describe('When true, force-kill. A ready server is stopped with /stop when this is omitted or false.'),
+})
+
+export const logsReadSchema = toolObject('logs_read', {
+    instanceId: instanceIdSchema,
+    name: z
+      .string()
+      .min(1)
+      .describe('Log file name, not a path. Use "latest.log". Do not send path.'),
+    tailLines: z.number().int().positive().max(2000).optional().describe('How many trailing lines to return. Default 200.'),
+    side: z.enum(['client', 'server']).optional().describe('client reads instance/logs. server reads instance/server/logs.'),
+})
+
+export const taskIdSchema = toolObject('task', {
+  taskId: z.string().uuid().describe('taskId returned by a tool that works in the background.'),
+})
+
+export const modrinthSearchSchema = toolObject('modrinth_search', {
+    query: z.string().min(1).describe('Modrinth search text, for example "kubejs".'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe(
+        'When set, hits are limited to this instance Minecraft version and loader, and each hit includes best.ref for install_plan.',
+      ),
+    limit: z.number().int().min(1).max(10).optional().describe('How many projects to return. Default 5, maximum 10.'),
+})
+
+export const modrinthVersionsSchema = toolObject('modrinth_versions', {
+    project: z.string().min(1).describe('Modrinth project id or slug from modrinth_search.'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe('When set, only versions for this instance Minecraft version and loader are returned.'),
+    limit: z.number().int().min(1).max(20).optional().describe('How many versions to return. Default 5, maximum 20.'),
+})
+
+const aliases: Record<string, Record<string, string>> = {
+  instances_create: {
+    version: 'minecraft',
+    minecraftVersion: 'minecraft',
+    mc: 'minecraft',
+    gameVersion: 'minecraft',
+    loader: 'fabricLoader',
+    fabric: 'fabricLoader',
+    fabricVersion: 'fabricLoader',
+    runtime: 'minecraft and fabricLoader',
+  },
+  runtime_install: {
+    version: 'instances_create.minecraft',
+    minecraft: 'instances_create.minecraft',
+    loader: 'instances_create.fabricLoader',
+    fabricLoader: 'instances_create.fabricLoader',
+    runtime: 'instances_create.minecraft and instances_create.fabricLoader',
+  },
+  logs_read: {
+    path: 'name',
+    file: 'name',
+    log: 'name',
+  },
+  launch: {
+    account: 'user',
+    username: 'user',
+    player: 'user',
+  },
+  vfs_write: {
+    text: 'content',
+    body: 'content',
+    fullContent: 'content',
+    contents: 'content',
+    data: 'content',
+    new_text: 'content',
+    type: 'kind',
+    mode: 'kind',
+    variant: 'kind',
+    edit: 'kind',
+    old_string: 'replacements[].match',
+    new_string: 'replacements[].replace',
+    from: 'replacements[].match',
+    to: 'replacements[].replace',
+    find: 'replacements[].match',
+    old: 'replacements[].match',
+    new: 'replacements[].replace',
+    search: 'replacements[].match',
+  },
+}
+
+const replacementAliases: Record<string, string> = {
+  from: 'match',
+  find: 'match',
+  old: 'match',
+  search: 'match',
+  old_string: 'match',
+  to: 'replace',
+  new: 'replace',
+  new_string: 'replace',
+}
+
+function aliasHint(tool: string, key: string, path: PropertyKey[]) {
+  if (path.includes('replacements') && replacementAliases[key]) {
+    return `Use "${replacementAliases[key]}" inside each replacements item.`
+  }
+  const alias = aliases[tool]?.[key]
+  if (!alias) return `See the expected fields below.`
+  if (alias.includes(' ')) return `Use ${alias}.`
+  if (alias.includes('.')) return `That value belongs on ${alias}.`
+  return `Use "${alias}" instead.`
+}
+
+export function expectedShape(schema: z.ZodType) {
+  const json = toJSONSchema(schema) as {
+    properties?: Record<string, { description?: string }>
+    required?: string[]
+  }
+  const required = new Set(json.required ?? [])
+  const properties = json.properties ?? {}
+  const fields = Object.entries(properties).map(([key, value]) => {
+    const presence = required.has(key) ? 'required' : 'optional'
+    const description = value.description ? `: ${value.description}` : ''
+    return `${key} (${presence}${description})`
+  })
+  return fields.length > 0 ? fields.join('; ') : 'no fields'
+}
+
+export function formatInputError(tool: string, schema: z.ZodType, error: z.ZodError) {
+  const issues = error.issues.map((issue) => {
+    const path = pathOf(issue.path)
+    if (issue.code === 'unrecognized_keys') {
+      return issue.keys
+        .map(
+          (key) =>
+            `unrecognized field "${key}" at ${path}. ${aliasHint(tool, key, issue.path)}`,
+        )
+        .join(' ')
+    }
+    return `${path}: ${issue.message}`
+  })
+  return `${tool} input does not match its schema. ${issues.join(' ')} Expected: ${expectedShape(schema)}`
+}
+
+export function parseInput<T>(
+  tool: string,
+  schema: z.ZodType<T>,
+  raw: unknown,
+): { ok: true; data: T } | { ok: false; result: CommandResult<never> } {
+  const parsed = schema.safeParse(raw ?? {})
+  if (parsed.success) return { ok: true, data: parsed.data }
+  return {
+    ok: false,
+    result: failure(
+      agentError('validation', formatInputError(tool, schema, parsed.error), { retryable: true }),
+    ),
+  }
+}

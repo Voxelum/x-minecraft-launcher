@@ -1,9 +1,15 @@
 import { kXmclAccount } from '@/composables/xmclAccount'
 import { injection } from '@/util/inject'
-import { watch, type InjectionKey, type Ref } from 'vue'
+import { ref, watch, type InjectionKey, type Ref } from 'vue'
 import { useDialog } from './dialog'
 
 export const MultiplayerLoginDialogKey = 'multiplayer-login'
+
+export interface XmclLoginPrompt {
+  icon?: string
+  title?: string
+  description?: string
+}
 
 function useXmclAccountState() {
   return injection(kXmclAccount)
@@ -14,7 +20,9 @@ export interface MultiplayerEntryController {
   busy: ReturnType<typeof useXmclAccountState>['busy']
   error: ReturnType<typeof useXmclAccountState>['error']
   isShown: Ref<boolean>
+  prompt: Ref<XmclLoginPrompt | undefined>
   request: () => void
+  requestWith: (onAuthenticated: () => void, prompt?: XmclLoginPrompt) => void
   cancel: () => void
   handoff: (action: () => Promise<void>) => Promise<void>
   authorizeProvider: ReturnType<typeof useXmclAccountState>['authorizeProvider']
@@ -32,30 +40,45 @@ export function createMultiplayerEntryController<T>(
 ) {
   let waitingForLogin = false
   let handingOff = false
+  let pendingAction: (() => void) | undefined
+  const prompt = ref<XmclLoginPrompt | undefined>(undefined)
 
   const stopShownWatch = watch(isShown, (shown, wasShown) => {
     if (wasShown && !shown && waitingForLogin && !handingOff) {
       waitingForLogin = false
+      pendingAction = undefined
+      prompt.value = undefined
     }
   })
   const stopAccountWatch = watch(account, (value) => {
     if (!value || !waitingForLogin) return
+    const action = pendingAction ?? openWindow
     waitingForLogin = false
+    pendingAction = undefined
+    prompt.value = undefined
     hideDialog()
-    openWindow()
+    action()
   })
 
-  function request() {
+  function requestWith(onAuthenticated: () => void, nextPrompt?: XmclLoginPrompt) {
     if (account.value) {
-      openWindow()
+      onAuthenticated()
       return
     }
+    pendingAction = onAuthenticated
+    prompt.value = nextPrompt
     waitingForLogin = true
     showDialog()
   }
 
+  function request() {
+    requestWith(openWindow, undefined)
+  }
+
   function cancel() {
     waitingForLogin = false
+    pendingAction = undefined
+    prompt.value = undefined
     hideDialog()
   }
 
@@ -71,7 +94,9 @@ export function createMultiplayerEntryController<T>(
   }
 
   return {
+    prompt,
     request,
+    requestWith,
     cancel,
     handoff,
     dispose() {
@@ -100,8 +125,10 @@ export function useMultiplayerEntry(): MultiplayerEntryController {
     busy: xmclAccount.busy,
     error: xmclAccount.error,
     isShown,
+    prompt: controller.prompt,
     authorizeProvider: xmclAccount.authorizeProvider,
     request: controller.request,
+    requestWith: controller.requestWith,
     cancel: controller.cancel,
     handoff: controller.handoff,
   }

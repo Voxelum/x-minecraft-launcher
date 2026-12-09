@@ -1,3 +1,4 @@
+import { AgentControlService } from '@xmcl/runtime/agentControl/AgentControlService'
 import { BaseService } from '@xmcl/runtime/app'
 import { AgentService } from '@xmcl/runtime/agent'
 import { AuthlibInjectorService } from '@xmcl/runtime/authlibInjector'
@@ -25,6 +26,7 @@ import {
   InstanceIOService,
   InstanceInstallService,
   InstanceManifestService,
+  SharedProfileService,
 } from '@xmcl/runtime/instanceIO'
 import { JavaService } from '@xmcl/runtime/java'
 import { LaunchService, VersionService } from '@xmcl/runtime/launch'
@@ -47,6 +49,7 @@ export const definedServices = [
   // cannot be invoked through renderer service IPC.
   ExternalCredentialService,
   AgentService,
+  AgentControlService,
   VersionMetadataService,
   BaseService,
   AuthlibInjectorService,
@@ -77,6 +80,7 @@ export const definedServices = [
   ServerService,
   ResourcePackPreviewService,
   InstanceManifestService,
+  SharedProfileService,
   ServerStatusService,
   OfficialUserService,
   MinecraftFriendsService,

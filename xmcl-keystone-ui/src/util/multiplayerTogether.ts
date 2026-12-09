@@ -210,6 +210,12 @@ export function getTogetherRecommendationAction(
   return trialStatus === 'available' ? 'try' : 'buy'
 }
 
+export function isTogetherSessionMissing(error: unknown) {
+  if (typeof error !== 'object' || error === null) return false
+  return ('code' in error && error.code === 'xmcl_account_session_missing') ||
+    ('message' in error && error.message === 'xmcl_account_session_missing')
+}
+
 export function isWaffoCheckoutUrl(value: string) {
   try {
     const url = new URL(value)

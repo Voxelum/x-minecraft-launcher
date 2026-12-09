@@ -2,6 +2,9 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 import { AppManifest, SettingSchema, Settings, SharedState } from '@xmcl/runtime-api'
 import { join } from 'path'
 import * as fsExtra from 'fs-extra'
+import { writeFile as writeFileAtomically } from 'atomically'
+
+vi.mock('atomically', () => ({ writeFile: vi.fn() }))
 
 vi.mock('~/infra/recoverRestore', () => ({ recoverRestore: vi.fn().mockResolvedValue(undefined) }))
 
@@ -71,6 +74,28 @@ describe('pluginSettings', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+  })
+
+  test('preserves globalVmOptions and globalPrependCommand in setting.json without mutating java.json', async () => {
+    vi.mocked(fsExtra.readJson).mockResolvedValueOnce({
+      globalJava: '/java/21',
+      globalVmOptions: ['-Dexample=a b'],
+      globalPrependCommand: 'gamemoderun mangohud',
+    })
+    vi.mocked(fsExtra.writeJson).mockResolvedValue(undefined)
+
+    const { pluginSettings } = await import('./pluginSettings')
+    await pluginSettings(mockApp, mockManifest)
+    expect(fsExtra.readJson).toHaveBeenCalledTimes(1)
+    expect(writeFileAtomically).not.toHaveBeenCalled()
+    expect(mockState.globalVmOptions).toEqual(['-Dexample=a b'])
+    expect(mockState.globalPrependCommand).toBe('gamemoderun mangohud')
+    subscribeCallback!()
+    await registeredDisposer!()
+    expect(vi.mocked(fsExtra.writeJson).mock.calls[0][1]).toMatchObject({
+      globalVmOptions: ['-Dexample=a b'],
+      globalPrependCommand: 'gamemoderun mangohud',
+    })
   })
 
   test('maintenance rejects direct persistent config and retains saver errors for explicit drain', async () => {
@@ -406,25 +431,31 @@ describe('pluginSettings', () => {
         globalJava: '',
         globalPreferredJavaVendor: 'default',
         globalMcOptions: [],
+        globalVmOptions: [],
         globalFastLaunch: false,
         globalHideLauncher: true,
         globalShowLog: false,
         globalSyncGameLanguage: false,
         globalDisableAuthlibInjector: false,
         globalDisableElyByAuthlib: false,
+        globalPrependCommand: '',
         globalPreExecuteCommand: '',
         globalEnv: {},
         discordPresence: true,
         developerMode: true,
+        apiEnvironment: 'production',
         disableTelemetry: false,
         multiplayerTransport: 'webrtc',
         agentEndpoint: '',
         agentModel: '',
         linuxTitlebar: false,
         enableDedicatedGPUOptimization: true,
+        enableSandbox: false,
         windowTranslucent: false,
         quickActionShortcut: '',
         globalResolution: {},
+        agentControlEnabled: true,
+        agentControlPort: 0,
       },
       { spaces: 2 },
     )
@@ -477,25 +508,31 @@ describe('pluginSettings', () => {
         globalJava: '',
         globalPreferredJavaVendor: 'default',
         globalMcOptions: [],
+        globalVmOptions: [],
         globalFastLaunch: false,
         globalHideLauncher: true,
         globalShowLog: false,
         globalSyncGameLanguage: false,
         globalDisableAuthlibInjector: false,
         globalDisableElyByAuthlib: false,
+        globalPrependCommand: '',
         globalPreExecuteCommand: '',
         globalEnv: {},
         discordPresence: true,
         developerMode: false,
+        apiEnvironment: 'production',
         disableTelemetry: false,
         multiplayerTransport: 'webrtc',
         agentEndpoint: '',
         agentModel: '',
         linuxTitlebar: false,
         enableDedicatedGPUOptimization: true,
+        enableSandbox: false,
         windowTranslucent: false,
         quickActionShortcut: '',
         globalResolution: {},
+        agentControlEnabled: true,
+        agentControlPort: 0,
       },
       { spaces: 2 },
     )

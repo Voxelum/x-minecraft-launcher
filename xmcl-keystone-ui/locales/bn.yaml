@@ -2084,12 +2084,23 @@ setting:
   devModeLabel: DEV
   developerMode: ডেভেলপার মোড
   developerModeDescription: ডেভেলপার মোড আপনার নিজস্ব মড পরীক্ষার জন্য
+  apiEnvironment: API পরিবেশ
+  apiEnvironmentDescription: কোন XMCL ব্যাকএন্ড পরিবেশের সাথে সংযুক্ত হবে তা নির্বাচন করুন। Staging বিচ্ছিন্ন টেস্ট সার্ভার এবং আলাদা অ্যাকাউন্ট সেশন ব্যবহার করে; কার্যকর করতে রিস্টার্ট প্রয়োজন।
+  apiEnvironmentOverriddenDescription: এই সেশনের জন্য XMCL_API_ENV এনভায়রনমেন্ট ভ্যারিয়েবল দ্বারা নিয়ন্ত্রিত।
+  apiEnvironmentProduction: প্রোডাকশন (xmcl.app)
+  apiEnvironmentStaging: 'স্টেজিং (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API-এর সাথে সংযুক্ত (api/ai/signaling-staging.xmcl.app)। সেটিংস খুলতে ক্লিক করুন।
+  apiEnvironmentRestartHint: নতুন API পরিবেশ কার্যকর করতে XMCL রিস্টার্ট করুন।
+  apiEnvironmentRestartNow: এখনই রিস্টার্ট করুন
   disableTelemetry: টেলিমেট্রি নিষ্ক্রিয় করুন
   disableTelemetryDescription: XMCL গেম চালু এবং ব্যবহারকারীর লগইন ইভেন্টগুলি সংগ্রহ করবে।
   enableDedicatedGPUOptimization: ডেডিকেটেড জিপিইউ বরাদ্দ করুন
   enableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট প্রসেসের জন্য ডেডিকেটেড জিপিইউ বরাদ্দ করবে।
   enableDiscord: ডিসকর্ড প্রেসেন্স সক্ষম করুন
   enableDiscordDescription: এটি লঞ্চারে ডিসকর্ড স্ট্যাটাস আপডেট করবে
+  enableSandbox: প্রসেস স্যান্ডবক্স সক্ষম করুন
+  enableSandboxDescription: সংবেদনশীল ফাইল সুরক্ষিত রাখতে OS স্যান্ডবক্সিং (AppContainer / Seatbelt / Bubblewrap) ব্যবহার করে Minecraft প্রসেস বিচ্ছিন্ন করুন।
   enterUrl: ইউআরএল প্রবেশ করান
   exportSettings: সেটিংস এক্সপোর্ট করুন
   exportSettingsHint: আপনার বর্তমান সেটিংস একটি ফাইলে সংরক্ষণ করুন
@@ -2231,6 +2242,16 @@ setting:
   aiAgentApiKeyStored: কী সংরক্ষিত হয়েছে - পরিবর্তন করতে টাইপ করুন
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
+  agentControl: এজেন্ট নিয়ন্ত্রণ
+  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
+  agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
+  agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
+  agentControlPort: পোর্ট
+  agentControlPortDescription: 0 অপারেটিং সিস্টেমকে একটি ফাঁকা পোর্ট চায়। বাঁধা URL নিচে দেখা যায়।
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT পোর্ট {port} ব্যবহার করছে।
+  agentControlEndpoint: এন্ডপয়েন্ট
+  agentControlEndpointOff: শুনছে না
   appImageUpdateMode: AppImage আপডেট ব্যবস্থাপনা
   appImageExternalMode: বাহ্যিক ব্যবস্থাপক / ম্যানুয়াল প্রতিস্থাপন (ডিফল্ট)
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)
@@ -2339,6 +2360,7 @@ shared:
   failed: ব্যর্থ
   view: দেখুন
   upgrade: আপগ্রেড করুন
+  loading: 'লোড হচ্ছে...'
 sidebar:
   pin: পিন করুন
   unpin: আনপিন করুন
@@ -2867,3 +2889,97 @@ localCollection:
   alreadyInCollection: যুক্ত হয়েছে
   noMatchingMods: আপনার অনুসন্ধানের সাথে কোনো মড মেলেনি
   addSelectedMods: '{count}টি মড যোগ করুন'
+instanceRepair:
+  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
+  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  title: Automatic Build Repair
+  statusScanning: Scanning...
+  statusRepairing: Repairing...
+  statusIssues: '{count} Issues'
+  statusHealthy: Healthy
+  checking: Checking files and configuration...
+  repairingStep: Repairing and restoring files...
+  checkCore: Minecraft Core & Modloader
+  checkLibraries: Libraries & Game Assets
+  checkJava: Java Runtime Environment
+  checkFiles: Modpack Files & Manifest
+  checkMods: Mods, Dependencies & Conflicts
+  checkCrash: Latest Crash Report Analysis
+  coreHealthy: 'Version profile verified ({version})'
+  coreIssuesFound: '{count} core or modloader component(s) need repair'
+  issueUnresolvedVersion: 'Unresolved version: {version}'
+  issueCorruptedVersionJar: 'Corrupted version JAR: {version}'
+  librariesHealthy: All libraries and game assets verified
+  librariesIssuesFound: '{libs} library and {assets} asset issue(s) found'
+  issueLibrariesCount: '{count} missing or corrupted libraries'
+  issueAssetsCount: '{count} missing or corrupted assets'
+  javaHealthy: 'Compatible Java active ({version})'
+  javaIssuesFound: 'Java {major} is required or misconfigured'
+  issueJavaRequired: 'Requires Java {major} runtime'
+  issueMemoryConfig: Invalid or low RAM allocation
+  filesHealthy: All modpack manifest files are intact
+  filesIssuesFound: '{count} unfinished or corrupted modpack file(s)'
+  modsHealthy: '{count} enabled mod(s) verified without conflicts'
+  modsIssuesFound: '{deps} missing dependencies, {conflicts} mod conflict(s)'
+  missingDepLabel: Missing dependency
+  duplicateModLabel: Duplicate mod
+  incompatibleModLabel: Incompatible loader
+  versionConflictLabel: Version conflict
+  crashHealthy: No recent crash issues detected
+  crashIssuesFound: '{count} crash cause(s) identified in latest report'
+  deepReinstallTitle: Deep Reinstall Core & Modloader
+  deepReinstallDesc: Force reinstall version profile, modloader, and verify all core game files
+  rescan: Re-scan
+  fixSingle: Fix
+  copyReport: Copy Report
+  activityLog: Repair Log
+  logScanStarted: Started comprehensive build diagnostics
+  logScanFinished: 'Diagnostics complete ({count} issue(s) found)'
+  logStepDone: 'Repaired {step} ({count} item(s))'
+  logStepFailed: 'Failed while repairing {step}'
+  logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
+  repairNow: 'Repair Selected ({count})'
+  forceRepair: Force Repair Build
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
+  bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
+  repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
+  repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'মডপ্যাক লিঙ্ক শেয়ার করুন'
+  title: 'মডপ্যাক প্রোফাইল শেয়ার করুন'
+  loginRequiredTitle: 'মডপ্যাক শেয়ার করতে সাইন ইন করুন'
+  loginRequiredDescription: 'বন্ধুদের সাথে শেয়ার করার মতো মডপ্যাক লিঙ্ক তৈরি ও আপডেট করতে আপনার XMCL অ্যাকাউন্ট দিয়ে সাইন ইন করুন।'
+  scanningMods: 'এই প্রোফাইলের মডগুলো স্ক্যান করা হচ্ছে...'
+  whatWillBeUploadedTitle: 'কী আপলোড করা হবে'
+  uploadDestinationNotice: 'একটি হালকা প্লেইন-টেক্সট JSON প্রোফাইল XMCL ক্লাউডে ({host}) সংরক্ষণ করা হবে।'
+  uploadIncludes: 'অন্তর্ভুক্ত: প্রোফাইলের নাম, Minecraft {mc} / মড লোডার সংস্করণ এবং Modrinth / CurseForge থেকে ডাউনলোডযোগ্য {count}টি মড রেফারেন্স।'
+  uploadExcludes: 'বাদ দেওয়া হয়েছে: সেভ করা ওয়ার্ল্ড, কনফিগ ফাইল, রিসোর্স প্যাক এবং শুধুমাত্র স্থানীয় মড।'
+  publicReadNotice: 'লিঙ্ক থাকা যে কেউ সাইন ইন না করেই ইমপোর্ট ও আপডেট সিঙ্ক করতে পারবে।'
+  includedModsCount: '{count}টি ডাউনলোডযোগ্য মড'
+  skippedModsNotice: '{count}টি স্থানীয় মড Modrinth/CurseForge থেকে ডাউনলোড করা যাবে না এবং বাদ দেওয়া হবে'
+  linkReadyTitle: 'শেয়ারযোগ্য লিঙ্ক প্রস্তুত'
+  revisionLabel: 'সংস্করণ #{revision}'
+  copyLink: 'লিঙ্ক কপি করুন'
+  copied: 'কপি হয়েছে'
+  friendPasteHint: 'এই লিঙ্কটি আপনার বন্ধুকে পাঠান — এটি কপি করে XMCL-এ ফিরে এলে (বা XMCL-এ পেস্ট করলে) স্বয়ংক্রিয়ভাবে ইমপোর্ট ডায়ালগ খুলবে এবং সিঙ্ক থাকবে।'
+  createLink: 'শেয়ার লিঙ্ক তৈরি করুন'
+  updateLink: 'শেয়ার লিঙ্ক আপডেট করুন'
+  stopSharing: 'শেয়ার করা বন্ধ করুন'
+  confirmStopSharing: 'বন্ধ করা নিশ্চিত করুন'
+  previewFailed: 'প্রোফাইলের মডগুলো পরীক্ষা করতে ব্যর্থ হয়েছে।'
+  publishFailed: 'শেয়ার করা প্রোফাইল লিঙ্ক প্রকাশ করতে ব্যর্থ হয়েছে।'
+  deleteFailed: 'শেয়ার করা প্রোফাইল লিঙ্ক মুছতে ব্যর্থ হয়েছে।'
+  upstreamUpdateAvailable: 'শেয়ার করা প্রোফাইলের আপডেট উপলব্ধ (সংস্করণ #{revision})'
+  upstreamUpdateHint: 'মডের পরিবর্তন দেখতে এবং এই প্রোফাইলটি সিঙ্ক করতে ক্লিক করুন।'
+  upstreamUpToDate: 'শেয়ার করা প্রোফাইলের সাথে হালনাগাদ (সংস্করণ #{revision})'
+  upstreamUpToDateHint: 'আপডেট পরীক্ষা করতে বা শেয়ার করা লিঙ্ক থেকে পুনরায় সিঙ্ক করতে ক্লিক করুন।'
+  manageMyShares: 'আমার শেয়ার করা প্রোফাইল'
+  togetherTabTitle: 'শেয়ার করা প্রোফাইল'
+  togetherTabDescription: 'বন্ধুদের সাথে শেয়ার করা মডপ্যাক প্রোফাইল লিঙ্কগুলো পরিচালনা করুন।'
+  noSharedLinksTitle: 'এখনো কোনো শেয়ার করা প্রোফাইল নেই'
+  noSharedLinksHint: 'শেয়ারযোগ্য লিঙ্ক তৈরি করতে যেকোনো প্রোফাইলের উপরের-ডান কোণার শেয়ার বোতাম ব্যবহার করুন।'
+  updatedAtLabel: 'আপডেট হয়েছে {time}'
+  linkedInstanceLabel: 'যুক্ত করা হয়েছে: {name}'
+  overwriteWithCurrent: '"{name}" থেকে আপডেট করুন'
+  listFailed: 'আপনার শেয়ার করা প্রোফাইলগুলো লোড করতে ব্যর্থ হয়েছে।'

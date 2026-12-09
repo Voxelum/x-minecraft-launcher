@@ -43,7 +43,7 @@ export const pluginSettings: LauncherAppPlugin = async (app) => {
   }
 
   await recoverRestore(app)
-  await readJson(settingJsonPath).catch(() => ({})).then((rawData) => {
+  await readJson(settingJsonPath).catch(() => ({})).then(async (rawData) => {
     // SettingSchema uses .catch() for each field, so invalid fields fallback to defaults automatically
     const data = SettingSchema.parse(rawData)
     data.locale = normalizeLocale(data.locale)
@@ -54,7 +54,7 @@ export const pluginSettings: LauncherAppPlugin = async (app) => {
     const data = SettingSchema.parse({})
     data.locale = normalizeLocale(data.locale)
     state.config(data)
-  }).finally(() => {
+  }).finally(async () => {
     app.registry.register(kSettings, state)
     state.subscribeAll((mutation: string) => {
       if (runtimeMutations.includes(mutation)) return

@@ -1,8 +1,8 @@
 import EventEmitter from 'events'
 import { AnyError } from '@xmcl/utils'
-import { ServiceStateContext } from './ServiceStateManager'
-import { Client } from '~/app'
-import { SharedState, createPromiseSignal } from '@xmcl/runtime-api'
+import type { ServiceStateContext } from './ServiceStateManager'
+import type { Client } from '~/app'
+import { type SharedState, createPromiseSignal } from '@xmcl/runtime-api'
 import { MutableStateImpl, kStateKey } from './stateUtils'
 
 export type ServiceStateFactory<T> = (context: ServiceStateContext) => Promise<[T, () => void] | [T, () => void, () => Promise<void>]>
@@ -35,6 +35,12 @@ function untrackClient(client: Client, container: ServiceStateContainer) {
   }
 }
 
+function untrackDestroyedClient(client: Client) {
+  if (!client.isDestroyed()) return false
+  trackedClients.get(client)?.onDestroyed()
+  return true
+}
+
 /**
  * The util class to hold each service state snapshot
  */
@@ -45,7 +51,7 @@ export class ServiceStateContainer<T = any> implements ServiceStateContext {
 
   #revalidating: Promise<void> | undefined
   private semaphore = 0
-  #clients: [Client, Function][] = []
+  #clients = new Map<Client, (type: string, payload: any) => void>()
   #state: SharedState<T> | undefined
   #signal = createPromiseSignal<SharedState<T>>()
   #disposer: () => void = () => { }
@@ -115,25 +121,18 @@ export class ServiceStateContainer<T = any> implements ServiceStateContext {
   doAsyncOperation = async <T>(action: Promise<T>): Promise<T> => {
     try {
       this.semaphore += 1
-      for (const [c] of this.#clients) {
-        if (c.isDestroyed()) {
-          this.untrack(c)
-          continue
-        }
-        c.send('state-validating', { id: this.id, semaphore: this.semaphore })
-      }
+      this.#notifyValidating()
       return await action
     } finally {
       this.semaphore -= 1
-      if (this.semaphore === 0) {
-        for (const [c] of this.#clients) {
-          if (c.isDestroyed()) {
-            this.untrack(c)
-            continue
-          }
-          c.send('state-validating', { id: this.id, semaphore: this.semaphore })
-        }
-      }
+      if (this.semaphore === 0) this.#notifyValidating()
+    }
+  }
+
+  #notifyValidating() {
+    for (const client of this.#clients.keys()) {
+      if (untrackDestroyedClient(client)) continue
+      client.send('state-validating', { id: this.id, semaphore: this.semaphore })
     }
   }
 
@@ -156,27 +155,26 @@ export class ServiceStateContainer<T = any> implements ServiceStateContext {
   }
 
   track(client: Client) {
-    if (this.#clients.some(([tracked]) => tracked === client)) return
-    const handler = (type: any, payload: any) => {
+    if (this.#destroyed || untrackDestroyedClient(client) || this.#clients.has(client)) return
+    const handler = (type: string, payload: any) => {
+      // EventEmitter can still call a listener removed during an in-progress emit.
+      if (this.#clients.get(client) !== handler || untrackDestroyedClient(client)) return
       client.send('commit', this.id, type, payload)
     }
-    this.#clients.push([client, handler])
+    this.#clients.set(client, handler)
     this.#emitter.on('*', handler)
     trackClient(client, this)
   }
 
   untrack(client: Client) {
-    const index = this.#clients.findIndex(c => c[0] === client)
-    if (index === -1) return false
-    const deleted = this.#clients.splice(index, 1)
-    if (deleted[0]) {
-      const [_, handler] = deleted[0]
-      this.#emitter.off('*', handler as any)
-      untrackClient(client, this)
-      if (this.#clients.length === 0 && !this.#static) {
-        this.destroy()
-        return true
-      }
+    const handler = this.#clients.get(client)
+    if (!handler) return false
+    this.#clients.delete(client)
+    this.#emitter.off('*', handler)
+    untrackClient(client, this)
+    if (this.#clients.size === 0 && !this.#static) {
+      this.destroy()
+      return true
     }
     return false
   }
@@ -184,11 +182,10 @@ export class ServiceStateContainer<T = any> implements ServiceStateContext {
   destroy() {
     if (this.#destroyed) return
     this.#destroyed = true
-    for (const [client, handler] of this.#clients) {
-      this.#emitter.off('*', handler as any)
+    for (const client of this.#clients.keys()) {
       untrackClient(client, this)
     }
-    this.#clients = []
+    this.#clients.clear()
     this.#emitter.removeAllListeners()
     const disposer = this.#disposer
     this.#disposer = () => { }

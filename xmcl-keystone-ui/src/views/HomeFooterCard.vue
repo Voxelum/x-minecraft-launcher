@@ -104,6 +104,31 @@
               @drop="() => {}"
             />
           </template>
+          <template v-else-if="selected === 1 && upstream?.type === 'xmcl-profile'">
+            <HomeCardListItem
+              v-if="xmclProfileUpstream.hasUpdate.value && xmclProfileUpstream.remoteProfile.value"
+              icon="update"
+              :text="t('shareProfile.upstreamUpdateAvailable', { revision: xmclProfileUpstream.remoteProfile.value.revision })"
+              :tooltip="t('shareProfile.upstreamUpdateHint')"
+              :loading="xmclProfileUpstream.applying.value"
+              highlighted
+              data-testid="xmcl-profile-upstream-update-row"
+              @install="xmclProfileUpstream.applyUpdate"
+              @setting="xmclProfileUpstream.applyUpdate"
+              @drop="() => {}"
+            />
+            <HomeCardListItem
+              v-else
+              icon="check_circle"
+              :text="t('shareProfile.upstreamUpToDate', { revision: upstream.revision })"
+              :tooltip="t('shareProfile.upstreamUpToDateHint')"
+              :loading="xmclProfileUpstream.loading.value || xmclProfileUpstream.applying.value"
+              data-testid="xmcl-profile-upstream-uptodate-row"
+              @install="xmclProfileUpstream.applyUpdate"
+              @setting="xmclProfileUpstream.refresh"
+              @drop="() => {}"
+            />
+          </template>
           <v-menu
             v-else-if="selected === 0 && items.length === 0"
           >
@@ -192,6 +217,7 @@ import { kInstanceResourcePacks } from '@/composables/instanceResourcePack'
 import { kInstanceSave } from '@/composables/instanceSave'
 import { kInstanceShaderPacks } from '@/composables/instanceShaderPack'
 import { useServerUpstream } from '@/composables/serverUpstream'
+import { useXmclProfileUpstream } from '@/composables/xmclProfileUpstream'
 import { getModrinthVersionModel } from '@/composables/modrinthVersions'
 import { useSWRVModel } from '@/composables/swrv'
 import { useInFocusMode } from '@/composables/uiLayout'
@@ -713,6 +739,7 @@ watch(instance, () => {
 })
 
 const serverUpstream = useServerUpstream()
+const xmclProfileUpstream = useXmclProfileUpstream()
 
 const hasPinnedServer = computed(() => !!instance.value?.server?.host)
 const pinnedServerName = computed(() => instance.value?.server?.name)

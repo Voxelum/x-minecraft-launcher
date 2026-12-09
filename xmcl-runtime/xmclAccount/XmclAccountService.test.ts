@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProviderCredentialExchangeCache } from './ProviderCredentialExchangeCache'
 import { XmclAccountApiError, XmclAccountSessionResponseError } from './XmclAccountApi'
 import { generateXmclDpopKey, serializeXmclDpopKey } from './XmclAccountDpop'
+import { XmclAccountException } from './XmclAccountErrors'
+import { getSerializedError } from '~/infra/errors/error_serialize'
 
 const oauth = vi.hoisted(() => ({
   authenticate: vi.fn(),
@@ -36,6 +38,10 @@ vi.mock('~/service', () => ({
     warn(message: string) {
       this.app.getLogger().warn(message)
     }
+
+    error(error: Error) {
+      this.app.getLogger().error(error)
+    }
   },
 }))
 
@@ -59,7 +65,10 @@ function createXmclService(stubBootstrapCredential = true) {
     controller: {
       getNativeWindowHandle: vi.fn(() => nativeWindowHandle),
       openMicrosoftLogin: vi.fn(),
+      getLoginSuccessHTML: () => 'OK',
     },
+    serverPort: Promise.resolve(25555),
+    shell: { openInBrowser: vi.fn() },
     emit: vi.fn(),
     fetch: vi.fn(),
     getLogger: vi.fn(() => logger),
@@ -156,6 +165,70 @@ describe('XmclAccountService authentication', () => {
     expect(bootstrapCredential).toHaveBeenCalledWith('microsoft', 'microsoft-graph-token')
   })
 
+  it.each([
+    Object.assign(new Error('user_canceled: picker closed'), { name: 'ClientAuthError', errorCode: 'user_canceled' }),
+    new Error('Microsoft authorization window was closed.'),
+    Object.assign(new Error('OAuth consent denied'), { errorCode: 'access_denied' }),
+    Object.assign(new Error('Different account selected'), { name: 'MicrosoftOAuthAccountMismatch' }),
+  ])('preserves the message and classifies cancellation or denial: %s', async (failure) => {
+    oauth.authenticate.mockRejectedValue(failure)
+    const { service } = createXmclService()
+    const error = await service.authorizeMicrosoft().catch((failure) => failure)
+    expect(error).toBeInstanceOf(XmclAccountException)
+    expect(error.cause).toBe(failure)
+    await expect(getSerializedError(error, {})).resolves.toMatchObject({ message: failure.message, code: error.code })
+    expect((service as any).bootstrapCredential).not.toHaveBeenCalled()
+  })
+
+  it('does not hide unknown Microsoft OAuth errors', async () => {
+    const failure = new TypeError('malformed result')
+    oauth.authenticate.mockRejectedValue(failure)
+    await expect(createXmclService().service.authorizeMicrosoft()).rejects.toBe(failure)
+  })
+
+  it('reports missing Together credentials as a typed, compatible session error', async () => {
+    const { app, service } = createXmclService()
+    const overview = service.getTogetherOverview()
+    await expect(overview).rejects.toBeInstanceOf(XmclAccountException)
+    await expect(overview).rejects.toMatchObject({
+      message: 'xmcl_account_session_missing',
+      code: 'xmcl_account_session_missing',
+      exception: { type: 'xmclAccount', code: 'xmcl_account_session_missing' },
+    })
+    expect(app.fetch).not.toHaveBeenCalled()
+  })
+
+  it('preserves the provider-denied callback code and message', async () => {
+    const { app, service } = createXmclService()
+    const begin = vi.spyOn((service as any).api, 'beginBrowserAuthorization').mockResolvedValue({ authorizationUrl: 'https://provider.example.invalid' })
+    const authorization = service.authorizeProvider('google')
+    const rejection = expect(authorization).rejects.toMatchObject({
+      name: 'XmclAccountException', code: 'access_denied', message: 'access_denied',
+    })
+    await vi.waitFor(() => expect(app.shell.openInBrowser).toHaveBeenCalledOnce())
+    const { state } = begin.mock.calls[0][1] as { state: string }
+    const callback = app.protocol.registerHandler.mock.calls[0]?.[1]
+    callback({ request: { url: new URL(`xmcl://launcher/commercial-auth?state=${state}&error=access_denied`) }, response: {} })
+    await rejection
+  })
+
+  it('classifies the browser authorization timeout without relabeling it as a backend failure', async () => {
+    vi.useFakeTimers()
+    try {
+      const { app, service } = createXmclService()
+      vi.spyOn((service as any).api, 'beginBrowserAuthorization').mockResolvedValue({ authorizationUrl: 'https://provider.example.invalid' })
+      const rejection = expect(service.authorizeProvider('discord')).rejects.toMatchObject({
+        name: 'XmclAccountException', code: 'authorization_timeout', message: 'authorization_timeout',
+      })
+      await vi.advanceTimersByTimeAsync(0)
+      expect(app.shell.openInBrowser).toHaveBeenCalledOnce()
+      await vi.advanceTimersByTimeAsync(5 * 60 * 1000)
+      await rejection
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('persists the rotated credential when the subsequent account snapshot fails', async () => {
     const { app, logger, service } = createXmclService()
     const previous = {
@@ -200,6 +273,16 @@ describe('XmclAccountService authentication', () => {
 })
 
 describe('XmclAccountService automatic session refresh', () => {
+  it('keeps an unexpected XMCL backend 500 visible while reporting an expired session to the renderer', async () => {
+    const { logger, service } = createXmclService()
+    const failure = new XmclAccountApiError(500, 'internal_error', 'request-1')
+    const credential = createAuthResult('microsoft', 'account-1').session
+    ;(service as any).credential = { ...credential, refreshToken: 'refresh-token', expiresAt: new Date(Date.now() - 1000).toISOString() }
+    vi.spyOn((service as any).api, 'refreshSession').mockRejectedValue(failure)
+    await expect(service.getTogetherOverview()).rejects.toMatchObject({ code: 'xmcl_account_session_missing' })
+    expect(logger.error).toHaveBeenCalledExactlyOnceWith(failure)
+  })
+
   it('single-flights refresh before expiry and returns the rotated access token', async () => {
     const { app, service } = createXmclService()
     const previous = {
@@ -857,5 +940,57 @@ describe('XmclAccountService DPoP device key lifecycle', () => {
     await service.revokeSession()
 
     expect((service as any).dpopKey).toBe(key)
+  })
+
+  it('isolates session and DPoP key storage slots when running in staging', async () => {
+    const { service, app } = createXmclService()
+    app.registry.get.mockResolvedValue({ xmclApiEnvironment: 'staging' })
+    const key = generateXmclDpopKey()
+    const credential = {
+      sessionId: 'staging-session-1',
+      accountId: 'staging-account-1',
+      accessToken: 'staging-access',
+      refreshToken: 'staging-refresh',
+      tokenType: 'DPoP' as const,
+      scopes: [],
+      issuedAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 60 * 60 * 1_000).toISOString(),
+    }
+    app.secretStorage.get.mockImplementation(async (_service: string, account: string) => {
+      if (account === 'dpop-device-key-staging') {
+        return JSON.stringify({ privateJwk: serializeXmclDpopKey(key) })
+      }
+      if (account === 'current-session-staging') {
+        return JSON.stringify({
+          credential,
+          snapshot: {
+            account: {
+              accountId: credential.accountId,
+              status: 'active',
+              createdAt: '2026-07-23T00:00:00.000Z',
+            },
+            identities: [],
+            session: credential,
+          },
+        })
+      }
+      return ''
+    })
+
+    const state = await service.getXmclAccountState()
+
+    expect(state.account?.accountId).toBe('staging-account-1')
+    expect(app.secretStorage.get).toHaveBeenCalledWith(
+      'xmcl-xmcl-account',
+      'current-session-staging',
+    )
+    expect(app.secretStorage.get).toHaveBeenCalledWith(
+      'xmcl-xmcl-account',
+      'dpop-device-key-staging',
+    )
+    expect(app.secretStorage.get).not.toHaveBeenCalledWith(
+      'xmcl-xmcl-account',
+      'current-session',
+    )
   })
 })

@@ -8,10 +8,16 @@ import {
 } from '@xmcl/runtime-api'
 import { createHash, randomBytes } from 'crypto'
 import { Inject, LauncherApp, LauncherAppKey } from '~/app'
-import { resolveXmclApiEndpoints } from '~/app/xmclApiBaseUrl'
+import {
+  resolveXmclApiEndpoints,
+  resolveXmclApiEnvironment,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+  type XmclApiEnvironment,
+} from '~/app/xmclApiBaseUrl'
 import { ExternalCredentialService } from '~/credential/ExternalCredentialService'
 import { ExposeServiceKey, ServiceStateManager, Singleton, StatefulService } from '~/service'
 import { kFlights } from '~/infra'
+import { isExpectedMicrosoftOAuthError } from '~/user/accountSystems/MicrosoftAuthErrors'
 import {
   MICROSOFT_GRAPH_USER_READ_SCOPE,
   MicrosoftOAuthClient,
@@ -32,12 +38,21 @@ import {
   type XmclDpopKey,
 } from './XmclAccountDpop'
 import { ProviderCredentialExchangeCache } from './ProviderCredentialExchangeCache'
+import { isExpectedBrowserAuthorizationError, isExpectedXmclAccountApiError, XmclAccountException } from './XmclAccountErrors'
 
 const MICROSOFT_LAUNCHER_CLIENT_ID = '1363d629-5b06-48a9-a5fb-c65de945f13e'
 const SESSION_SERVICE = 'xmcl-xmcl-account'
 const SESSION_ACCOUNT = 'current-session'
 const DPOP_KEY_SERVICE = 'xmcl-xmcl-account'
 const DPOP_KEY_ACCOUNT = 'dpop-device-key'
+
+function sessionStorageAccount(environment: XmclApiEnvironment): string {
+  return environment === 'staging' ? `${SESSION_ACCOUNT}-staging` : SESSION_ACCOUNT
+}
+
+function dpopKeyStorageAccount(environment: XmclApiEnvironment): string {
+  return environment === 'staging' ? `${DPOP_KEY_ACCOUNT}-staging` : DPOP_KEY_ACCOUNT
+}
 const BROWSER_AUTH_TIMEOUT = 5 * 60 * 1000
 const SESSION_REFRESH_SKEW = 5 * 60 * 1000
 const BROWSER_AUTH_CALLBACK_PATH = '/commercial-auth'
@@ -111,21 +126,27 @@ export class XmclAccountService
       (input, init) => app.fetch(input, init),
       async () => {
         const flights = await app.registry.get(kFlights)
-        return resolveXmclApiEndpoints(flights.xmclApiBaseUrl, () =>
-          app
-            .getLogger('ApiBaseUrl')
-            .warn('Ignoring invalid xmclApiUrl flight; using default XMCL API origins.'),
+        return resolveXmclApiEndpoints(
+          flights.xmclApiBaseUrl,
+          () =>
+            app
+              .getLogger('ApiBaseUrl')
+              .warn('Ignoring invalid xmclApiUrl flight; using default XMCL API origins.'),
+          flights[XMCL_API_ENVIRONMENT_FLIGHT],
         ).common
       },
       () => this.getDpopKey(),
       async () => {
         const flights = await app.registry.get(kFlights)
-        return resolveXmclApiEndpoints(flights.xmclBillingApiBaseUrl, () =>
-          app
-            .getLogger('BillingApiBaseUrl')
-            .warn(
-              'Ignoring invalid xmclBillingApiBaseUrl flight; using the default XMCL API origin.',
-            ),
+        return resolveXmclApiEndpoints(
+          flights.xmclBillingApiBaseUrl ?? flights.xmclApiBaseUrl,
+          () =>
+            app
+              .getLogger('BillingApiBaseUrl')
+              .warn(
+                'Ignoring invalid xmclBillingApiBaseUrl flight; using the default XMCL API origin.',
+              ),
+          flights[XMCL_API_ENVIRONMENT_FLIGHT],
         ).common
       },
     )
@@ -142,7 +163,9 @@ export class XmclAccountService
       const error = request.url.searchParams.get('error')
       const code = request.url.searchParams.get('code')
       if (error || !code) {
-        pending.reject(new Error(error || 'authorization_callback_invalid'))
+        pending.reject(error && isExpectedBrowserAuthorizationError(error)
+          ? new XmclAccountException(error)
+          : new Error(error || 'authorization_callback_invalid'))
       } else {
         pending.resolve(code)
       }
@@ -225,6 +248,11 @@ export class XmclAccountService
     )
     const { result } = await oauthClient.authenticate('', [MICROSOFT_GRAPH_USER_READ_SCOPE], {
       useNativeBroker: process.platform === 'win32',
+    }).catch((error: unknown) => {
+      if (!(error instanceof Error) || !isExpectedMicrosoftOAuthError(error)) throw error
+      const errorCode = 'errorCode' in error && typeof error.errorCode === 'string'
+        ? error.errorCode : error.message
+      throw new XmclAccountException(errorCode, error.message, { cause: error })
     })
     await this.bootstrapCredential('microsoft', result.accessToken)
   }
@@ -262,7 +290,7 @@ export class XmclAccountService
     const code = await new Promise<string>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pendingBrowserAuthorizations.delete(state)
-        reject(new Error('authorization_timeout'))
+        reject(new XmclAccountException('authorization_timeout'))
       }, BROWSER_AUTH_TIMEOUT)
       this.pendingBrowserAuthorizations.set(state, {
         resolve: (value) => {
@@ -281,7 +309,7 @@ export class XmclAccountService
 
     const exchangeCredential = this.credential ? await this.requireValidCredential() : undefined
     if (exchangeCredential?.sessionId !== expectedSessionId) {
-      throw new Error('xmcl_account_session_changed')
+      throw new XmclAccountException('xmcl_account_session_changed')
     }
     const generation = this.sessionGeneration
     const result = await (
@@ -304,7 +332,7 @@ export class XmclAccountService
   async prepareMerge(): Promise<void> {
     await this.initialize()
     if (!this.pendingMergeCredential) {
-      throw new Error('xmcl_account_merge_reauthentication_required')
+      throw new XmclAccountException('xmcl_account_merge_reauthentication_required')
     }
     const preview = await (
       await this.api
@@ -316,7 +344,7 @@ export class XmclAccountService
   async confirmMerge(): Promise<void> {
     await this.initialize()
     const mergeId = this.state.mergePreview?.mergeId
-    if (!mergeId) throw new Error('xmcl_account_merge_not_prepared')
+    if (!mergeId) throw new XmclAccountException('xmcl_account_merge_not_prepared')
     const taskId = await this.api.confirmMerge(await this.requireValidCredential(), mergeId)
     this.state.mergeQueued(taskId)
   }
@@ -334,7 +362,8 @@ export class XmclAccountService
         generation,
         snapshotGeneration,
       )
-    } catch {
+    } catch (error) {
+      this.logUnexpectedBackendFailure(error)
       this.warn('XMCL session refreshed; account snapshot refresh will retry later.')
     }
   }
@@ -402,7 +431,7 @@ export class XmclAccountService
       } catch (error) {
         if (error instanceof XmclAccountApiError && error.code === 'identity_conflict') {
           if (generation !== this.sessionGeneration) {
-            throw new Error('xmcl_account_session_changed')
+            throw new XmclAccountException('xmcl_account_session_changed')
           }
           this.exchangedProviderTransactions.remember(provider, providerCredential)
           this.pendingMergeCredential = {
@@ -435,7 +464,7 @@ export class XmclAccountService
       session: toSessionSummary(result.session),
     }
     const applied = await this.applySnapshot(snapshot, result.session, expectedGeneration)
-    if (!applied) throw new Error('xmcl_account_session_changed')
+    if (!applied) throw new XmclAccountException('xmcl_account_session_changed')
     if (result.identities === undefined) {
       const generation = this.sessionGeneration
       const snapshotGeneration = this.snapshotGeneration
@@ -446,7 +475,8 @@ export class XmclAccountService
           generation,
           snapshotGeneration,
         )
-      } catch {
+      } catch (error) {
+        this.logUnexpectedBackendFailure(error)
         this.warn('XMCL authentication succeeded; account identities will refresh later.')
       }
     }
@@ -469,6 +499,7 @@ export class XmclAccountService
       if (isTerminalSessionRefreshError(error)) {
         return undefined
       }
+      this.logUnexpectedBackendFailure(error)
       const fallback = this.credential
       const fallbackExpiresAt = fallback ? Date.parse(fallback.expiresAt) : Number.NaN
       if (fallback && Number.isFinite(fallbackExpiresAt) && fallbackExpiresAt > now) {
@@ -492,7 +523,7 @@ export class XmclAccountService
       const generation = this.sessionGeneration
       let next: XmclSessionCredential
       try {
-        if (!current.refreshToken) throw new Error('xmcl_account_refresh_token_missing')
+        if (!current.refreshToken) throw new XmclAccountException('xmcl_account_refresh_token_missing')
         next = await this.api.refreshSession(current)
       } catch (error) {
         if (
@@ -512,7 +543,7 @@ export class XmclAccountService
         undefined,
         true,
       )
-      if (!applied) throw new Error('xmcl_account_session_changed')
+      if (!applied) throw new XmclAccountException('xmcl_account_session_changed')
       return next
     })()
     this.refreshCredentialPromise = operation
@@ -552,7 +583,11 @@ export class XmclAccountService
         this.credential.accessToken !== credential.accessToken ||
         this.credential.refreshToken !== credential.refreshToken
       try {
-        await this.app.secretStorage.put(SESSION_SERVICE, SESSION_ACCOUNT, JSON.stringify(stored))
+        await this.app.secretStorage.put(
+          SESSION_SERVICE,
+          await this.getSessionStorageAccount(),
+          JSON.stringify(stored),
+        )
       } catch (error) {
         if (retainCredentialOnPersistenceFailure) {
           this.credential = credential
@@ -579,8 +614,26 @@ export class XmclAccountService
     }
   }
 
+  private async getActiveApiEnvironment(): Promise<XmclApiEnvironment> {
+    const flights = await Promise.resolve(this.app.registry.get(kFlights)).catch(
+      (): Record<string, any> => ({}),
+    )
+    return resolveXmclApiEnvironment(flights?.[XMCL_API_ENVIRONMENT_FLIGHT])
+  }
+
+  private async getSessionStorageAccount(): Promise<string> {
+    return sessionStorageAccount(await this.getActiveApiEnvironment())
+  }
+
+  private async getDpopKeyStorageAccount(): Promise<string> {
+    return dpopKeyStorageAccount(await this.getActiveApiEnvironment())
+  }
+
   private async restore() {
-    const raw = await this.app.secretStorage.get(SESSION_SERVICE, SESSION_ACCOUNT)
+    const raw = await this.app.secretStorage.get(
+      SESSION_SERVICE,
+      await this.getSessionStorageAccount(),
+    )
     if (!raw) return
     try {
       const stored = JSON.parse(raw) as StoredXmclSession
@@ -606,7 +659,7 @@ export class XmclAccountService
   }
 
   private requireCredential() {
-    if (!this.credential) throw new Error('xmcl_account_session_missing')
+    if (!this.credential) throw new XmclAccountException('xmcl_account_session_missing')
     return this.credential
   }
 
@@ -617,7 +670,10 @@ export class XmclAccountService
       this.dpopKey = storedKey
       return storedKey
     }
-    const raw = await this.app.secretStorage.get(SESSION_SERVICE, SESSION_ACCOUNT)
+    const raw = await this.app.secretStorage.get(
+      SESSION_SERVICE,
+      await this.getSessionStorageAccount(),
+    )
     if (raw) {
       try {
         const stored = JSON.parse(raw) as StoredXmclSession
@@ -660,7 +716,10 @@ export class XmclAccountService
   }
 
   private async readDpopKey(): Promise<XmclDpopKey | undefined> {
-    const raw = await this.app.secretStorage.get(DPOP_KEY_SERVICE, DPOP_KEY_ACCOUNT)
+    const raw = await this.app.secretStorage.get(
+      DPOP_KEY_SERVICE,
+      await this.getDpopKeyStorageAccount(),
+    )
     if (!raw) return undefined
     try {
       const stored = JSON.parse(raw) as StoredXmclDpopKey
@@ -672,16 +731,24 @@ export class XmclAccountService
     }
   }
 
-  private persistDpopKey(key: XmclDpopKey) {
+  private async persistDpopKey(key: XmclDpopKey) {
     const stored: StoredXmclDpopKey = { privateJwk: serializeXmclDpopKey(key) }
-    return this.app.secretStorage.put(DPOP_KEY_SERVICE, DPOP_KEY_ACCOUNT, JSON.stringify(stored))
+    return this.app.secretStorage.put(
+      DPOP_KEY_SERVICE,
+      await this.getDpopKeyStorageAccount(),
+      JSON.stringify(stored),
+    )
   }
 
-  private removeEmbeddedDpopKey(stored: StoredXmclSession) {
-    if (!stored.dpopPrivateJwk) return Promise.resolve()
+  private async removeEmbeddedDpopKey(stored: StoredXmclSession) {
+    if (!stored.dpopPrivateJwk) return
     const { dpopPrivateJwk: _, ...withoutDpopPrivateJwk } = stored
     return this.app.secretStorage
-      .put(SESSION_SERVICE, SESSION_ACCOUNT, JSON.stringify(withoutDpopPrivateJwk))
+      .put(
+        SESSION_SERVICE,
+        await this.getSessionStorageAccount(),
+        JSON.stringify(withoutDpopPrivateJwk),
+      )
       .catch(() => {
         this.warn('XMCL DPoP key migration retained the legacy embedded copy.')
       })
@@ -689,7 +756,7 @@ export class XmclAccountService
 
   private async requireValidCredential() {
     const credential = await this.getValidCredential()
-    if (!credential) throw new Error('xmcl_account_session_missing')
+    if (!credential) throw new XmclAccountException('xmcl_account_session_missing')
     return credential
   }
 
@@ -703,7 +770,11 @@ export class XmclAccountService
       this.sessionGeneration += 1
       this.snapshotGeneration += 1
       try {
-        await this.app.secretStorage.put(SESSION_SERVICE, SESSION_ACCOUNT, '')
+        await this.app.secretStorage.put(
+          SESSION_SERVICE,
+          await this.getSessionStorageAccount(),
+          '',
+        )
       } catch {
         this.warn('XMCL session cleared in memory, but secure storage cleanup failed.')
       }
@@ -718,6 +789,15 @@ export class XmclAccountService
       () => undefined,
     )
     return result
+  }
+
+  private logUnexpectedBackendFailure(error: unknown) {
+    if (error instanceof XmclAccountApiError && error.status >= 500 &&
+        !isExpectedXmclAccountApiError(error.status, error.code)) {
+      // Keep the original backend error observable, even when retaining a
+      // working snapshot or returning a user-facing missing-session error.
+      this.error(error)
+    }
   }
 
   private recordError(error: unknown) {

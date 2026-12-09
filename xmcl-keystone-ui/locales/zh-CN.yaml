@@ -1430,6 +1430,7 @@ multiplayer:
   billing: 账单
   billingDescription: 管理中继服务、Together Home 套餐和付款。
   billingError: 暂时无法加载 Together 账单，请稍后重试。
+  billingSignInRequired: 请登录 XMCL 账户以管理 Together 账单。
   buyTogether: 购买 Together
   cancelTogether: 取消套餐
   checkout: 打开 Waffo 结账页
@@ -2106,6 +2107,16 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI 或 Claude 服务商 API Key
   aiAgentBuiltin: 内置
   aiAgentCustom: 自定义
+  agentControl: 代理控制
+  agentControlDescription: 本机回环 MCP 服务。不会登录，也不会读取账号令牌。本机客户端可以使用启动器里的实例，并编辑实例目录中的文件。
+  agentControlEnabled: 启用代理控制
+  agentControlEnabledDescription: 启动器运行时在 127.0.0.1 上监听。关闭后服务器会停止。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 会覆盖此开关。
+  agentControlPort: 端口
+  agentControlPortDescription: 0 表示由操作系统分配空闲端口。实际地址显示在下方。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用端口 {port}。
+  agentControlEndpoint: 端点
+  agentControlEndpointOff: 未在监听
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: 聊天补全（chat completions）的 Endpoint 地址。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
@@ -2183,12 +2194,23 @@ setting:
   devModeLabel: 开发
   developerMode: 开发者模式
   developerModeDescription: 开发者模式旨在帮助您测试自己写的模组
+  apiEnvironment: API 环境
+  apiEnvironmentDescription: 选择启动器连接的 XMCL 后端服务环境。Staging 使用独立的测试服与账号登录槽位，切换后需重启生效。
+  apiEnvironmentOverriddenDescription: 当前由环境变量 XMCL_API_ENV 强制指定。
+  apiEnvironmentProduction: 生产环境 (xmcl.app)
+  apiEnvironmentStaging: 测试环境 (*-staging.xmcl.app)
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 当前正连接 XMCL Staging 测试环境 (api/ai/signaling-staging.xmcl.app)，点击打开设置。
+  apiEnvironmentRestartHint: 重启 XMCL 以应用新的 API 环境。
+  apiEnvironmentRestartNow: 立即重启
   disableTelemetry: 关闭遥测
   disableTelemetryDescription: XMCL 会收集游戏启动以及用户登录事件
   enableDedicatedGPUOptimization: 分配专用 GPU
   enableDedicatedGPUOptimizationDescription: 此选项将为 Minecraft 进程分配专用 GPU。
   enableDiscord: 启用 Discord Presence
   enableDiscordDescription: 根据 XMCL 实时更新 Discord 的状态
+  enableSandbox: 启用进程沙箱
+  enableSandboxDescription: 使用操作系统原生沙箱（AppContainer / Seatbelt / Bubblewrap）隔离 Minecraft 进程，防止恶意模组读取敏感文件。
   enterUrl: 输入网址
   exportSettings: 导出设置
   exportSettingsHint: 将当前设置保存到文件
@@ -2217,6 +2239,7 @@ setting:
     preferredVendorDescription: 自动安装 Java 时优先选择此发行商。
     showAllVersions: 所有版本
   javaProfiles: Java 配置
+  javaPerVersionOverride: 为每个 Java 版本单独配置参数
   language: 语言
   languageDescription: 当前显示的语言
   latestVersion: 最新版本
@@ -2445,6 +2468,7 @@ shared:
   delete: 删除
   view: 查看
   failed: 失败
+  loading: '加载中...'
 sidebar:
   pin: 固定
   unpin: 取消固定
@@ -2979,3 +3003,97 @@ bigPicture:
   qaHelpDesc: Controller controls and guide
   qaFeedbackDesc: Report an issue or give feedback
   qaExitDesc: Return to desktop mode
+instanceRepair:
+  disabledDependency: '可能需要的依赖已安装但被禁用：{file}。请在模组页面检查其版本后再启用。'
+  heapOomAdvice: '该报告表明发生了 Java 堆内存不足（OOM）。如果反复出现，请先检查内存设置再增加堆内存。'
+  title: '自动整合包修复'
+  statusScanning: '正在扫描...'
+  statusRepairing: '正在修复...'
+  statusIssues: '{count} 个问题'
+  statusHealthy: '正常'
+  checking: '正在检查文件和配置...'
+  repairingStep: '正在修复并恢复文件...'
+  checkCore: 'Minecraft 核心与模组加载器'
+  checkLibraries: '运行库与游戏资源'
+  checkJava: 'Java 运行环境'
+  checkFiles: '整合包文件与清单'
+  checkMods: '模组、依赖与冲突'
+  checkCrash: '最新崩溃报告分析'
+  coreHealthy: '版本配置已验证（{version}）'
+  coreIssuesFound: '{count} 个核心或模组加载器组件需要修复'
+  issueUnresolvedVersion: '未解析的版本：{version}'
+  issueCorruptedVersionJar: '损坏的版本 JAR：{version}'
+  librariesHealthy: '所有运行库和游戏资源已验证'
+  librariesIssuesFound: '发现 {libs} 个运行库和 {assets} 个资源问题'
+  issueLibrariesCount: '{count} 个缺失或损坏的运行库'
+  issueAssetsCount: '{count} 个缺失或损坏的游戏资源'
+  javaHealthy: '兼容的 Java 已激活（{version}）'
+  javaIssuesFound: '需要 Java {major} 或配置有误'
+  issueJavaRequired: '需要 Java {major} 运行环境'
+  issueMemoryConfig: '无效或过低的内存分配'
+  filesHealthy: '所有整合包清单文件均完整'
+  filesIssuesFound: '{count} 个未完成或损坏的整合包文件'
+  modsHealthy: '已验证 {count} 个已启用模组，无冲突'
+  modsIssuesFound: '{deps} 个缺失依赖，{conflicts} 个模组冲突'
+  missingDepLabel: '缺失依赖'
+  duplicateModLabel: '重复模组'
+  incompatibleModLabel: '不兼容的加载器'
+  versionConflictLabel: '版本冲突'
+  crashHealthy: '未检测到近期崩溃问题'
+  crashIssuesFound: '在最新报告中识别出 {count} 个崩溃原因'
+  deepReinstallTitle: '深度重装核心与模组加载器'
+  deepReinstallDesc: '强制重新安装版本配置、模组加载器，并校验所有核心游戏文件'
+  rescan: '重新扫描'
+  fixSingle: '修复'
+  copyReport: '复制报告'
+  activityLog: '修复日志'
+  logScanStarted: '已开始全面整合包诊断'
+  logScanFinished: '诊断完成（发现 {count} 个问题）'
+  logStepDone: '已修复 {step}（{count} 项）'
+  logStepFailed: '修复 {step} 时失败'
+  logMemoryBoosted: '已将实例内存上限提升至 {memory} MB'
+  repairNow: '修复所选（{count}）'
+  forceRepair: '强制修复整合包'
+  bannerSuccess: '自动修复完成（已恢复 {count} 项）。您的整合包已准备好启动！'
+  bannerPartial: '修复已完成，但仍有 {remaining} 个问题需要处理。'
+  repairSuccessNotify: '整合包“{name}”已成功修复并通过验证。'
+  repairPartialNotify: '修复完成，仍有 {remaining} 个剩余问题。'
+
+shareProfile:
+  actionTooltip: '分享整合包链接'
+  title: '分享整合包配置'
+  loginRequiredTitle: '登录以分享整合包'
+  loginRequiredDescription: '请先登录 XMCL 账号，以便创建并更新可分享给好友的整合包链接。'
+  scanningMods: '正在扫描当前实例的模组...'
+  whatWillBeUploadedTitle: '上传内容说明'
+  uploadDestinationNotice: '系统会将一份轻量纯文本 JSON 配置上传至 XMCL 云端（{host}）。'
+  uploadIncludes: '包含：实例名称、Minecraft {mc} / 模组加载器版本，以及 {count} 个可从 Modrinth / CurseForge 下载的模组引用。'
+  uploadExcludes: '不包含：存档、配置文件（config）、资源包以及仅本地存在的模组文件。'
+  publicReadNotice: '任何获得该链接的人都可直接导入并同步更新（无需登录）。'
+  includedModsCount: '{count} 个可下载模组'
+  skippedModsNotice: '有 {count} 个仅本地模组无法从 Modrinth / CurseForge 下载，将会跳过'
+  linkReadyTitle: '分享链接已生成'
+  revisionLabel: '版本 #{revision}'
+  copyLink: '复制链接'
+  copied: '已复制'
+  friendPasteHint: '将链接发给好友，对方复制后切回 XMCL（或在 XMCL 内粘贴）即可自动弹出导入并保持同步。'
+  createLink: '生成分享链接'
+  updateLink: '更新分享链接'
+  stopSharing: '停止共享'
+  confirmStopSharing: '确认停止共享'
+  previewFailed: '读取实例模组信息失败。'
+  publishFailed: '发布分享链接失败。'
+  deleteFailed: '删除分享链接失败。'
+  upstreamUpdateAvailable: '共享整合包有新版本（版本 #{revision}）'
+  upstreamUpdateHint: '点击预览模组变更并同步当前实例。'
+  upstreamUpToDate: '已与共享整合包保持同步（版本 #{revision}）'
+  upstreamUpToDateHint: '点击检查更新或从分享链接重新同步。'
+  manageMyShares: '管理我的分享'
+  togetherTabTitle: '我的分享'
+  togetherTabDescription: '查看并管理你分享给好友的整合包链接。'
+  noSharedLinksTitle: '还没有分享过整合包'
+  noSharedLinksHint: '点击任意实例主页右上角的分享按钮，即可生成分享链接。'
+  updatedAtLabel: '更新于 {time}'
+  linkedInstanceLabel: '关联实例：{name}'
+  overwriteWithCurrent: '用“{name}”覆盖更新'
+  listFailed: '加载我的分享列表失败。'

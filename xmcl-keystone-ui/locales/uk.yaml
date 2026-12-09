@@ -1988,12 +1988,23 @@ setting:
   darkThemeDescription: Виберіть між темною або світлою темою
   developerMode: Режим розробника
   developerModeDescription: Режим розробника призначений для тестування ваших власних модів
+  apiEnvironment: Середовище API
+  apiEnvironmentDescription: Виберіть середовище бекенду XMCL для підключення. Staging використовує ізольовані тестові сервери та окремі сесії облікового запису; для застосування потрібен перезапуск.
+  apiEnvironmentOverriddenDescription: Керується змінною середовища XMCL_API_ENV для цієї сесії.
+  apiEnvironmentProduction: Робоче (xmcl.app)
+  apiEnvironmentStaging: 'Тестове (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Підключено до XMCL Staging API (api/ai/signaling-staging.xmcl.app). Натисніть, щоб відкрити налаштування.'
+  apiEnvironmentRestartHint: 'Перезапустіть XMCL, щоб застосувати нове середовище API.'
+  apiEnvironmentRestartNow: Перезапустити зараз
   disableTelemetry: Вимкнути телеметрію
   disableTelemetryDescription: XMCL збиратиме події запуску гри та входу користувачів.
   enableDedicatedGPUOptimization: Призначити дискретну відеокарту
   enableDedicatedGPUOptimizationDescription: Ця опція призначить дискретну відеокарту процесу Minecraft.
   enableDiscord: Увімкнути присутність Discord
   enableDiscordDescription: Це оновить статус Discord до лаунчера
+  enableSandbox: Увімкнути пісочницю процесів
+  enableSandboxDescription: Ізолювати процеси Minecraft за допомогою пісочниці ОС (AppContainer / Seatbelt / Bubblewrap) для захисту конфіденційних файлів.
   enterUrl: Введіть URL
   exportSettings: Експорт налаштувань
   exportSettingsHint: Зберегти поточні налаштування у файл
@@ -2119,6 +2130,16 @@ setting:
   aiAgentApiKeyNotNeeded: Ключ API не потрібен для вбудованої підписки
   aiAgentApiKeyNotNeededHint: При активній підписці XMCL запити обробляються автоматично через захищений шлюз.
   aiAgentCustom: Власний постачальник ШІ
+  agentControl: Керування агентом
+  agentControlDescription: Локальний MCP-сервер на цьому комп’ютері. Він не входить в обліковий запис і не читає токени. Локальний клієнт може використовувати екземпляри лаунчера та редагувати файли в них.
+  agentControlEnabled: Увімкнути керування агентом
+  agentControlEnabledDescription: Слухає 127.0.0.1, поки лаунчер працює. Вимкнення зупиняє сервер.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED замінює цей перемикач.
+  agentControlPort: Порт
+  agentControlPortDescription: 0 просить операційну систему вільний порт. Призначена URL-адреса показана нижче.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT використовує порт {port}.
+  agentControlEndpoint: Кінцева точка
+  agentControlEndpointOff: Не слухає
   multiplayerTransport: Транспорт для Together
   multiplayerTransportDescription: Виберіть реалізацію WebRTC для зв'язку в Together. Зміна транспорту відключить активні з'єднання.
   aboutBmclDescription: BMCL API надає швидкі та надійні дзеркала завантажень
@@ -2243,6 +2264,7 @@ shared:
   save: Зберегти
   copied: Скопійовано
   copy: Копіювати
+  loading: 'Завантаження...'
 sidebar:
   pin: Закріпити
   unpin: Відкріпити
@@ -2930,3 +2952,42 @@ instanceRepair:
   bannerPartial: 'Ремонт завершено, але ще залишилося проблем: {remaining}.'
   repairSuccessNotify: 'Збірку "{name}" успішно відновлено та перевірено.'
   repairPartialNotify: 'Ремонт завершено, залишилося проблем: {remaining}.'
+
+shareProfile:
+  actionTooltip: 'Поділитися посиланням на збірку'
+  title: 'Поділитися профілем збірки'
+  loginRequiredTitle: 'Увійдіть, щоб поділитися збіркою'
+  loginRequiredDescription: 'Увійдіть в обліковий запис XMCL, щоб створювати та оновлювати посилання на збірку для друзів.'
+  scanningMods: 'Сканування модів у цьому профілі...'
+  whatWillBeUploadedTitle: 'Що буде завантажено'
+  uploadDestinationNotice: 'Легкий текстовий JSON-профіль буде збережено у хмарі XMCL ({host}).'
+  uploadIncludes: 'Включає: назву профілю, версії Minecraft {mc} / завантажувача модів і {count} посилань на моди з Modrinth / CurseForge.'
+  uploadExcludes: 'Не включає: збереження світів, файли конфігурації, набори ресурсів та локальні моди.'
+  publicReadNotice: 'Будь-хто з посиланням може імпортувати збірку та синхронізувати оновлення без входу.'
+  includedModsCount: 'Завантажуваних модів: {count}'
+  skippedModsNotice: 'Локальні моди ({count}) неможливо завантажити з Modrinth/CurseForge — їх буде пропущено'
+  linkReadyTitle: 'Посилання готове'
+  revisionLabel: 'Ревізія #{revision}'
+  copyLink: 'Копіювати посилання'
+  copied: 'Скопійовано'
+  friendPasteHint: 'Надішліть це посилання другу — скопіювавши його та перемкнувшись на XMCL (або вставивши в XMCL), він автоматично відкриє вікно імпорту та залишатиметься синхронізованим.'
+  createLink: 'Створити посилання'
+  updateLink: 'Оновити посилання'
+  stopSharing: 'Припинити доступ'
+  confirmStopSharing: 'Підтвердити припинення'
+  previewFailed: 'Не вдалося перевірити моди профілю.'
+  publishFailed: 'Не вдалося опублікувати посилання на профіль.'
+  deleteFailed: 'Не вдалося видалити посилання на профіль.'
+  upstreamUpdateAvailable: 'Доступне оновлення спільного профілю (Ревізія #{revision})'
+  upstreamUpdateHint: 'Натисніть, щоб переглянути зміни модів і синхронізувати цей профіль.'
+  upstreamUpToDate: 'Синхронізовано зі спільним профілем (Ревізія #{revision})'
+  upstreamUpToDateHint: 'Натисніть, щоб перевірити оновлення або повторно синхронізувати за посиланням.'
+  manageMyShares: 'Мої спільні профілі'
+  togetherTabTitle: 'Спільні профілі'
+  togetherTabDescription: 'Керуйте посиланнями на профілі збірок, якими ви поділилися з друзями.'
+  noSharedLinksTitle: 'Ще немає спільних профілів'
+  noSharedLinksHint: 'Натисніть кнопку «Поділитися» у правому верхньому куті будь-якого профілю, щоб створити посилання.'
+  updatedAtLabel: 'Оновлено: {time}'
+  linkedInstanceLabel: 'Прив’язано до: {name}'
+  overwriteWithCurrent: 'Оновити з «{name}»'
+  listFailed: 'Не вдалося завантажити ваші спільні профілі.'

@@ -7,21 +7,45 @@ export interface TimeFormatOptions {
 }
 const systemDateLocale = ref<string>()
 
+export function normalizeDateLocale(locale?: string): string | undefined {
+  if (!locale) return undefined
+  const cleaned = locale.trim().split(/[.@]/, 1)[0].replace(/_/g, '-')
+  if (!cleaned || cleaned === 'C' || cleaned === 'POSIX') return undefined
+  try {
+    return Intl.getCanonicalLocales(cleaned)[0]
+  } catch (e) {
+    if (e instanceof RangeError) return undefined
+    throw e
+  }
+}
+
 export function setSystemDateLocale(locale?: string) {
-  systemDateLocale.value = locale
+  systemDateLocale.value = normalizeDateLocale(locale)
 }
 
 export function getLocalDateString(s: string | number, options?: TimeFormatOptions) {
   const locale = systemDateLocale.value
-  const format = Intl.DateTimeFormat(locale, {
-    dateStyle: options?.dateStyle,
-    timeStyle: options?.timeStyle,
-  })
+  let format: Intl.DateTimeFormat
+  try {
+    format = Intl.DateTimeFormat(locale, {
+      dateStyle: options?.dateStyle,
+      timeStyle: options?.timeStyle,
+    })
+  } catch (e) {
+    format = Intl.DateTimeFormat(undefined, {
+      dateStyle: options?.dateStyle,
+      timeStyle: options?.timeStyle,
+    })
+  }
   const d = new Date(s)
   try {
     return format.format(d)
   } catch (e) {
-    return d.toLocaleString(locale)
+    try {
+      return d.toLocaleString(locale)
+    } catch {
+      return d.toLocaleString()
+    }
   }
 }
 

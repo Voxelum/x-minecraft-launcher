@@ -58,6 +58,32 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <div class="font-weight-medium mb-2">
+            <v-icon start size="small">terminal</v-icon>
+            {{ t('instance.prependCommand') }}
+          </div>
+          <v-text-field
+            v-model="prependCommand"
+            variant="outlined"
+            density="compact"
+            hide-details
+            :placeholder="t('instance.prependCommandHint')"
+          />
+        </div>
+        <div>
+          <div class="font-weight-medium mb-2">
+            <v-icon start size="small">settings_applications</v-icon>
+            {{ t('instance.vmOptions') }}
+          </div>
+          <v-text-field
+            v-model="vmOptions"
+            variant="outlined"
+            density="compact"
+            hide-details
+            :placeholder="t('instance.vmOptionsHint')"
+          />
+        </div>
+        <div>
+          <div class="font-weight-medium mb-2">
             <v-icon start size="small">play_arrow</v-icon>
             {{ t('instance.preExecCommand') }}
           </div>
@@ -141,10 +167,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, inject, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useEventListener } from '@vueuse/core'
-import { useGlobalSettings } from '@/composables/setting'
+import { kGlobalLaunchOptionsDraft, useGlobalSettings } from '@/composables/setting'
 import { useResolutionPresets } from '@/composables/resolutionPresets'
 import { useMonitorItems } from '@/composables/monitor'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
@@ -155,12 +181,14 @@ import SettingCard from '@/components/SettingCard.vue'
 const { t } = useI18n()
 const {
   globalMcOptions,
+  globalVmOptions,
   globalFastLaunch,
   globalHideLauncher,
   globalShowLog,
   globalDisableAuthlibInjector,
   globalDisableElyByAuthlib,
   globalSyncGameLanguage,
+  globalPrependCommand,
   globalPreExecuteCommand,
   globalEnv,
   globalResolution,
@@ -168,6 +196,9 @@ const {
 } = useGlobalSettings()
 
 // --- Reactive State (Form Data) ---
+const sharedLaunchOptionsDraft = inject(kGlobalLaunchOptionsDraft, undefined)
+const prependCommand = sharedLaunchOptionsDraft?.prependCommand ?? ref(globalPrependCommand.value)
+const vmOptions = sharedLaunchOptionsDraft?.vmOptions ?? ref(globalVmOptions.value.join(' '))
 const preExecuteCommand = ref(globalPreExecuteCommand.value)
 const mcOptions = ref(globalMcOptions.value.join(' '))
 const fastLaunch = ref(globalFastLaunch.value)
@@ -206,12 +237,14 @@ const selectedResolutionPreset = computed({
 // --- Lifecycle Hooks ---
 onMounted(() => {
   mcOptions.value = globalMcOptions.value.join(' ')
+  vmOptions.value = globalVmOptions.value.join(' ')
   fastLaunch.value = globalFastLaunch.value
   hideLauncher.value = globalHideLauncher.value
   showLog.value = globalShowLog.value
   disableAuthlibInjector.value = globalDisableAuthlibInjector.value
   disableElyByAuthlib.value = globalDisableElyByAuthlib.value
   syncGameLanguage.value = globalSyncGameLanguage.value
+  prependCommand.value = globalPrependCommand.value
   preExecuteCommand.value = globalPreExecuteCommand.value
 
   if (globalResolution.value) {
@@ -226,12 +259,14 @@ onMounted(() => {
 function save() {
   setGlobalSettings({
     globalMcOptions: mcOptions.value.split(' ').filter((s) => !!s),
+    globalVmOptions: vmOptions.value.trim() ? vmOptions.value.trim().split(/\s+/) : [],
     globalFastLaunch: fastLaunch.value,
     globalHideLauncher: hideLauncher.value,
     globalShowLog: showLog.value,
     globalDisableAuthlibInjector: disableAuthlibInjector.value,
     globalDisableElyByAuthlib: disableElyByAuthlib.value,
     globalSyncGameLanguage: syncGameLanguage.value,
+    globalPrependCommand: prependCommand.value.trim(),
     globalPreExecuteCommand: preExecuteCommand.value,
     // Deep-clone reactive proxies before sending over IPC so structured clone
     // doesn't fail with "An object could not be cloned".

@@ -1,6 +1,7 @@
 import { LauncherApp } from '~/app'
 import { kSettings } from '~/settings'
 import { isSystemError } from '@xmcl/utils'
+import { getNormalizeException } from './error_normalize'
 
 export class ErrorDiagnose {
   #foundDiskFullError: boolean = false
@@ -23,6 +24,9 @@ export class ErrorDiagnose {
    * @returns `true` to ignore error
    */
   processError(e: Error): boolean {
+    // Share the IPC classification so errors logged directly get the same policy.
+    if (getNormalizeException(e)) return true
+
     // node:sqlite raises plain `Error`s tagged with `code: 'ERR_SQLITE_ERROR'`
     // (or `ERR_INVALID_STATE` for a closed handle). Older builds used
     // node-sqlite3-wasm's `SQLite3Error`; accept both so telemetry suppression
@@ -127,28 +131,6 @@ export class ErrorDiagnose {
     if (e.name === 'WatchCanceledError') {
       return true
     }
-    if (e instanceof TypeError && e.message.startsWith('fetch failed')) {
-      return true
-    }
-    if (e.name === 'ClientAuthError' && /\b(network_error|Network request failed)\b/.test(e.message)) {
-      return true
-    }
-    // MSAL surfaces a few more strictly user/network-state failures
-    // that are not defects:
-    //   - `device_code_expired`: user opened the device-code dialog
-    //     and never finished authenticating within MSAL's 15-min
-    //     window. Identical to AuthCodeTimeoutError, just from the
-    //     device-code flow rather than the redirect flow.
-    //   - `endpoints_resolution_error`: MSAL could not reach
-    //     login.microsoftonline.com (DNS / proxy / regional outage).
-    //     Same shape as the existing `Network request failed`
-    //     suppression — just a different MSAL error code.
-    //   - `interaction_required` / `user_cancelled`: silent flows
-    //     that need a UI re-prompt; the launcher already triggers
-    //     one, telemetry would only see the dead-end attempt.
-    if (e.name === 'ClientAuthError' && /\b(device_code_expired|endpoints_resolution_error|interaction_required|user_cancel(?:led|ed))\b/.test(e.message)) {
-      return true
-    }
     // Issue #1442: 404 from /minecraft/profile just means the user's MS
     // account doesn't own Minecraft. The login flow now wraps it in a
     // UserException, but suppress it here too in case any future caller
@@ -177,26 +159,9 @@ export class ErrorDiagnose {
     // `Exception` rather than `Error`). They tell us about user/environment
     // state, not a defect, so they must not pollute trackException.
 
-    // User closed the browser / window before completing OAuth, or the auth
-    // server simply never returned a code in time.
-    if (e.name === 'AuthCodeTimeoutError') {
-      return true
-    }
     // Friends panel polled while the user is signed out or the cached token
     // already expired. Expected, not a bug.
     if (e.name === 'UserAuthenticationError') {
-      return true
-    }
-    // Mojang Friends API rate-limited us (HTTP 429). The service already
-    // backs off via the cache cooldown; reporting every 429 only generates
-    // a per-user storm of identical exceptions.
-    if (e.name === 'MojangFriendsError' && /\b429\b/.test(e.message)) {
-      return true
-    }
-    // Silent token refresh is *expected* to fail when the refresh token is
-    // expired / revoked — the launcher then falls back to an interactive
-    // login. The user sees the right thing; telemetry should not.
-    if (e.name === 'MicrosoftOAuthSlientFailed') {
       return true
     }
     // Network/HTTP fetch was aborted by the caller (component unmount,
@@ -228,15 +193,6 @@ export class ErrorDiagnose {
     if (e.name === 'InstanceDeleteError' && isSystemError(e) && (e.code === 'EBUSY' || e.code === 'ENOTEMPTY')) {
       return true
     }
-    // Microsoft OAuth standard error responses that mean "user closed
-    // / denied / the auth server is having a moment". Follow-up to
-    // #1445: the existing isExpectedAuthFailure / isKnownXErr cover
-    // the XBox numeric XErr codes but not the OAuth-layer codes that
-    // come back from MSAL itself.
-    if (e.name === 'MicrosoftOLoginMicrosoftError' && typeof e.message === 'string' &&
-        /\b(access_denied|server_error|invalid_request|consent_required|interaction_required|login_required|user_cancel(?:led|ed))\b/.test(e.message)) {
-      return true
-    }
     // node-sqlite3-wasm surfaces native open failures as plain `Error`
     // with messages like `Failed to open: Access is denied. (0x5)`
     // (147/33 users in 0.56.4). They're the same OS-level class as
@@ -260,21 +216,6 @@ export class ErrorDiagnose {
     // as a last line of defense in case any other caller bubbles it
     // through (issue #1469 — 79 users in 0.56.4).
     if (e.name === 'InvalidZipFile' || e.name === 'InvalidZipFileError') {
-      return true
-    }
-    // Third-party API outages (Modrinth/CurseForge/Mojang/Yggdrasil).
-    // A nginx 502/503/504 affects every launcher session simultaneously
-    // — June 12 2026 Modrinth outage produced 1830 events / 825 users
-    // in a single day, all on `getProjectVersionsByHash`. The launcher
-    // has no fix to apply, the user sees the right empty/error state,
-    // and the alert noise drowns out real bugs. Match on both the
-    // canonical "Status=5xx" prefix our clients prepend and on
-    // standalone status numbers in case the upstream omits a body.
-    const thirdPartyName = e.name === 'ModerinthApiError' || e.name === 'ModrinthApiError' ||
-      e.name === 'CurseforgeApiError' || e.name === 'MojangFriendsError' ||
-      e.name === 'YggdrasilError' || e.name === 'MojangApiError'
-    if (thirdPartyName && typeof e.message === 'string' &&
-        /\b(?:Status=)?5\d{2}\b/.test(e.message)) {
       return true
     }
     // Self-host updater: Vercel proxy returns intermittent 502/503/504

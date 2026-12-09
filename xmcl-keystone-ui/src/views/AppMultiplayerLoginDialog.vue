@@ -17,11 +17,11 @@
         <div class="flex items-start justify-between gap-4">
           <div class="flex items-center gap-3.5">
             <div class="icon-badge flex items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 text-emerald-400 p-3 shadow-lg shadow-emerald-950/40">
-              <v-icon size="26">hub</v-icon>
+              <v-icon size="26">{{ prompt?.icon || 'hub' }}</v-icon>
             </div>
             <div>
               <h2 class="text-lg font-bold tracking-tight leading-snug">
-                {{ t('multiplayer.loginRequiredTitle') }}
+                {{ prompt?.title || t('multiplayer.loginRequiredTitle') }}
               </h2>
             </div>
           </div>
@@ -38,7 +38,7 @@
         </div>
 
         <p class="mt-4 text-sm opacity-70 leading-relaxed">
-          {{ t('multiplayer.loginRequiredDescription') }}
+          {{ prompt?.description || t('multiplayer.loginRequiredDescription') }}
         </p>
       </div>
 
@@ -169,7 +169,7 @@ import { injection } from '@/util/inject'
 import type { XmclOAuthProvider } from '@xmcl/runtime-api'
 
 const { t } = useI18n()
-const { account, busy, error, isShown, cancel } =
+const { account, busy, error, isShown, prompt, cancel } =
   injection(kMultiplayerEntry)
 const { authorizeMicrosoft, authorizeModrinth, authorizeProvider } = injection(kXmclAccount)
 const { authenticate: authenticateModrinth } = injection(kModrinthAuthenticatedAPI)

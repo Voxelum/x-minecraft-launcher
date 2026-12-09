@@ -11,9 +11,24 @@ vi.mock('vue', async (importOriginal) => ({
   onMounted: vi.fn(),
 }))
 
-const mocks = vi.hoisted(() => ({ state: undefined as any, updateModsGroups: vi.fn() }))
-vi.mock('./service', () => ({ useService: () => ({ updateModsGroups: mocks.updateModsGroups }) }))
-vi.mock('./syncableState', () => ({ useState: () => ({ state: mocks.state }) }))
+const mocks = vi.hoisted(() => ({
+  state: undefined as any,
+  updateModsGroups: vi.fn(),
+  getGroupState: vi.fn(),
+  lastFetcher: undefined as (() => any) | undefined,
+}))
+vi.mock('./service', () => ({
+  useService: () => ({
+    updateModsGroups: mocks.updateModsGroups,
+    getGroupState: mocks.getGroupState,
+  }),
+}))
+vi.mock('./syncableState', () => ({
+  useState: (fetcher: () => any) => {
+    mocks.lastFetcher = fetcher
+    return { state: mocks.state }
+  },
+}))
 
 const scopes: ReturnType<typeof effectScope>[] = []
 let storage: Map<string, string>
@@ -186,5 +201,14 @@ describe('getGroupDisplayName', () => {
     expect(getGroupDisplayName('Optimierung & Leistung', t, 'en')).toBe('Optimization & Performance')
     expect(getGroupDisplayName('modCategory.optimization', t, 'de')).toBe('Optimierung & Leistung')
     expect(getGroupDisplayName('My custom folder', t, 'de')).toBe('My custom folder')
+  })
+})
+
+describe('useModGroups empty path guard', () => {
+  it('skips getGroupState IPC when instance path is empty', () => {
+    mocks.getGroupState.mockClear()
+    setup(ref(''))
+    expect(mocks.lastFetcher?.()).toBeUndefined()
+    expect(mocks.getGroupState).not.toHaveBeenCalled()
   })
 })

@@ -169,6 +169,8 @@ export const launchInstanceCommand = defineCommand({
         dry: input.dry,
         javaPath: java?.path,
         globalEnv: settings.globalEnv,
+        globalPrependCommand: settings.globalPrependCommand,
+        globalVmOptions: settings.globalVmOptions,
         globalJavaPrependCommand: java?.prependCommand,
         globalJavaVmOptions: java?.vmOptions,
         globalMcOptions: settings.globalMcOptions,

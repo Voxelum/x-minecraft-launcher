@@ -1,4 +1,4 @@
-import { YggdrasilApi, YggdrasilSchema } from '@xmcl/runtime-api'
+import { UserException, YggdrasilApi, YggdrasilSchema } from '@xmcl/runtime-api'
 import { readJson, writeJson } from 'fs-extra'
 import { join } from 'path'
 import { InjectionKey, LauncherApp } from '~/app'
@@ -22,9 +22,7 @@ export class YggdrasilSeriveRegistry {
     this.logger = app.getLogger('YggdrasilSeriveRegistry')
     this.yggdrasilJsonPath = join(app.appDataPath, 'yggdrasil.json')
 
-    app.protocol.registerHandler('authlib-injector', ({ request, response }) => {
-      this.addYggdrasilService(request.url.pathname)
-    })
+    app.protocol.registerHandler('authlib-injector', ({ request }) => this.addYggdrasilService(request.url.pathname))
 
     app.registry.get(kFlights).then((flights) => {
       const clients = flights['yggdrasilClients']
@@ -78,10 +76,8 @@ export class YggdrasilSeriveRegistry {
   }
 
   async addYggdrasilService(url: string): Promise<void> {
-    if (url.startsWith('authlib-injector:')) url = url.substring('authlib-injector:'.length)
-    if (url.startsWith('yggdrasil-server:')) url = url.substring('yggdrasil-server:'.length)
-    url = decodeURIComponent(url)
-    const parsed = new URL(url)
+    const parsed = parseYggdrasilServiceUrl(url)
+    url = parsed.url
     const domain = parsed.host
 
     this.logger.log(`Add ${url} as yggdrasil (authlib-injector) api service ${domain}`)
@@ -108,4 +104,15 @@ export class YggdrasilSeriveRegistry {
     const data = YggdrasilSchema.parse({ yggdrasilServices: this.yggdrasilServices })
     await writeJson(this.yggdrasilJsonPath, data, { spaces: 2 })
   }
+}
+
+export function parseYggdrasilServiceUrl(url: string) {
+  try {
+    const decoded = decodeURIComponent(url.replace(/^authlib-injector:/, '').replace(/^yggdrasil-server:/, ''))
+    const parsed = new URL(decoded)
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return { url: decoded, host: parsed.host }
+  } catch {
+    // Invalid input is a user-facing validation failure, not a service bug.
+  }
+  throw new UserException({ type: 'invalidYggdrasilServiceUrl' }, 'Invalid Yggdrasil service URL: enter an HTTP or HTTPS URL.')
 }

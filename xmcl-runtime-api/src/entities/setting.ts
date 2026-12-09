@@ -1,5 +1,6 @@
 import { type InvalidDirectoryErrorCode } from '../services/BaseService'
 import { DEFAULT_AGENT_ENDPOINT, DEFAULT_AGENT_MODEL } from '../services/AgentService'
+import { type XmclApiEnvironment } from '../services/XmclApiEndpoints'
 import { DEFAULT_MAX_HTTP_SOCKETS, type SettingSchema } from './setting.schema'
 import { type ReleaseInfo, type UpdateCapability } from './update'
 
@@ -20,6 +21,8 @@ export class Settings implements SettingSchema {
   /** Default Java vendor used when no user preference has been configured. */
   defaultPreferredJavaVendor = 'net.adoptium.java'
   globalMcOptions: string[] = []
+  globalVmOptions: string[] = []
+  globalPrependCommand: string = ''
   globalPreExecuteCommand: string = ''
   globalFastLaunch = false
   globalHideLauncher = false
@@ -28,6 +31,7 @@ export class Settings implements SettingSchema {
   globalResolution: { width?: number; height?: number; fullscreen?: boolean; monitor?: string } = {}
   discordPresence = false
   developerMode = false
+  apiEnvironment: XmclApiEnvironment = 'production'
   disableTelemetry = false
   multiplayerTransport: import('../multiplayer').MultiplayerTransport = 'webrtc'
   agentEndpoint = DEFAULT_AGENT_ENDPOINT
@@ -35,6 +39,8 @@ export class Settings implements SettingSchema {
   linuxTitlebar = false
   windowTranslucent = false
   quickActionShortcut = ''
+  agentControlEnabled = true
+  agentControlPort = 0
 
   locale = ''
 
@@ -62,6 +68,7 @@ export class Settings implements SettingSchema {
   autoDownload = false
   appImageUpdateMode: 'external' | 'self-managed' = 'external'
   enableDedicatedGPUOptimization = true
+  enableSandbox = false
   apiSetsPreference: 'mojang' | 'bmcl' | '' = ''
   apiSets = [{ name: 'bmcl', url: 'https://bmclapi2.bangbang93.com' }]
   /**
@@ -112,16 +119,19 @@ export class Settings implements SettingSchema {
     this.globalJava = config.globalJava
     this.globalPreferredJavaVendor = config.globalPreferredJavaVendor
     this.globalMcOptions = config.globalMcOptions
+    this.globalVmOptions = config.globalVmOptions
     this.globalFastLaunch = config.globalFastLaunch
     this.globalHideLauncher = config.globalHideLauncher
     this.globalShowLog = config.globalShowLog
     this.globalDisableElyByAuthlib = config.globalDisableElyByAuthlib
     this.globalSyncGameLanguage = config.globalSyncGameLanguage ?? false
     this.globalDisableAuthlibInjector = config.globalDisableAuthlibInjector
+    this.globalPrependCommand = config.globalPrependCommand
     this.globalPreExecuteCommand = config.globalPreExecuteCommand
     this.globalEnv = config.globalEnv
     this.discordPresence = config.discordPresence
     this.developerMode = config.developerMode
+    this.apiEnvironment = config.apiEnvironment === 'staging' ? 'staging' : 'production'
     this.disableTelemetry = config.disableTelemetry
     this.multiplayerTransport = config.multiplayerTransport
     this.agentEndpoint = config.agentEndpoint
@@ -129,17 +139,35 @@ export class Settings implements SettingSchema {
     this.linuxTitlebar = config.linuxTitlebar
     this.windowTranslucent = config.windowTranslucent
     this.enableDedicatedGPUOptimization = config.enableDedicatedGPUOptimization
+    this.enableSandbox = config.enableSandbox
     this.replaceNatives = config.replaceNatives
     this.globalResolution = config.globalResolution
     this.quickActionShortcut = config.quickActionShortcut ?? ''
+    this.agentControlEnabled = config.agentControlEnabled
+    this.agentControlPort = config.agentControlPort
   }
 
   developerModeSet(developerMode: boolean) {
     this.developerMode = developerMode
   }
 
+  apiEnvironmentSet(apiEnvironment: XmclApiEnvironment) {
+    if (apiEnvironment === 'production' || apiEnvironment === 'staging') {
+      this.apiEnvironment = apiEnvironment
+    }
+  }
+
   quickActionShortcutSet(shortcut: string) {
     this.quickActionShortcut = shortcut
+  }
+
+  agentControlEnabledSet(enabled: boolean) {
+    this.agentControlEnabled = enabled
+  }
+
+  agentControlPortSet(port: number) {
+    const value = Number(port)
+    if (Number.isInteger(value) && value >= 0 && value <= 65535) this.agentControlPort = value
   }
 
   discordPresenceSet(presence: boolean) {
@@ -156,6 +184,10 @@ export class Settings implements SettingSchema {
 
   enableDedicatedGPUOptimizationSet(enabled: boolean) {
     this.enableDedicatedGPUOptimization = enabled
+  }
+
+  enableSandboxSet(enabled: boolean) {
+    this.enableSandbox = enabled
   }
 
   localesSet(
@@ -283,17 +315,22 @@ export class Settings implements SettingSchema {
 
   globalInstanceSetting(settings: {
     globalMcOptions: string[]
+    globalVmOptions?: string[]
     globalFastLaunch: boolean
     globalHideLauncher: boolean
     globalShowLog: boolean
     globalDisableAuthlibInjector: boolean
     globalDisableElyByAuthlib: boolean
     globalSyncGameLanguage?: boolean
+    globalPrependCommand?: string
     globalPreExecuteCommand: string
     globalEnv: Record<string, string>
     globalResolution: { width?: number; height?: number; fullscreen?: boolean; monitor?: string }
   }) {
     this.globalMcOptions = settings.globalMcOptions
+    if (Array.isArray(settings.globalVmOptions)) {
+      this.globalVmOptions = settings.globalVmOptions
+    }
     this.globalFastLaunch = settings.globalFastLaunch
     this.globalHideLauncher = settings.globalHideLauncher
     this.globalShowLog = settings.globalShowLog
@@ -301,6 +338,9 @@ export class Settings implements SettingSchema {
     this.globalDisableElyByAuthlib = settings.globalDisableElyByAuthlib
     if (typeof settings.globalSyncGameLanguage === 'boolean') {
       this.globalSyncGameLanguage = settings.globalSyncGameLanguage
+    }
+    if (typeof settings.globalPrependCommand === 'string') {
+      this.globalPrependCommand = settings.globalPrependCommand
     }
     this.globalPreExecuteCommand = settings.globalPreExecuteCommand
     this.globalEnv = settings.globalEnv
@@ -313,12 +353,20 @@ export class Settings implements SettingSchema {
     globalAssignMemory: boolean | 'auto'
     globalJava: string
     globalPreferredJavaVendor: string
+    globalVmOptions?: string[]
+    globalPrependCommand?: string
   }) {
     this.globalMinMemory = settings.globalMinMemory
     this.globalMaxMemory = settings.globalMaxMemory
     this.globalAssignMemory = settings.globalAssignMemory
     this.globalJava = settings.globalJava
     this.globalPreferredJavaVendor = settings.globalPreferredJavaVendor
+    if (Array.isArray(settings.globalVmOptions)) {
+      this.globalVmOptions = settings.globalVmOptions
+    }
+    if (typeof settings.globalPrependCommand === 'string') {
+      this.globalPrependCommand = settings.globalPrependCommand
+    }
   }
 
   globalJavaSet(java: string) {

@@ -1,5 +1,6 @@
 import { MinecraftFriendsException } from '@xmcl/runtime-api'
 import { MojangFriendsError } from '@xmcl/user'
+import { getThirdPartyHttpException } from '~/infra/errors/error_normalize'
 
 const subStatusReasons = {
   UNKNOWN_PROFILE: 'UNKNOWN_PROFILE',
@@ -23,5 +24,5 @@ export function translateMojangFriendsError(error: unknown): unknown {
 
   return reason
     ? new MinecraftFriendsException({ type: 'minecraftFriends', reason }, error.message, { cause: error })
-    : error
+    : getThirdPartyHttpException(error) ?? error
 }

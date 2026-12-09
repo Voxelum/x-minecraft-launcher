@@ -1904,12 +1904,23 @@ setting:
   devModeLabel: 개발
   developerMode: 개발자 모드
   developerModeDescription: 개발자 모드는 자신의 모드를 테스트하기 위한 것입니다
+  apiEnvironment: API 환경
+  apiEnvironmentDescription: '연결할 XMCL 백엔드 환경을 선택합니다. Staging은 분리된 테스트 서버와 별도의 계정 세션을 사용하며, 적용하려면 재시작해야 합니다.'
+  apiEnvironmentOverriddenDescription: 이 세션에서는 XMCL_API_ENV 환경 변수에 의해 제어됩니다.
+  apiEnvironmentProduction: 프로덕션 (xmcl.app)
+  apiEnvironmentStaging: '스테이징 (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API(api/ai/signaling-staging.xmcl.app)에 연결됨. 클릭하여 설정 열기.
+  apiEnvironmentRestartHint: 새 API 환경을 적용하려면 XMCL을 재시작하세요.
+  apiEnvironmentRestartNow: 지금 재시작
   disableTelemetry: 원격 분석 비활성화
   disableTelemetryDescription: XMCL이 게임 실행 및 사용자 로그인 이벤트를 수집합니다.
   enableDedicatedGPUOptimization: 전용 GPU 할당
   enableDedicatedGPUOptimizationDescription: 이 옵션은 마인크래프트 프로세스에 전용 GPU를 할당합니다.
   enableDiscord: Discord 상태 표시 활성화
   enableDiscordDescription: 런처의 Discord 상태를 업데이트합니다
+  enableSandbox: 프로세스 샌드박스 활성화
+  enableSandboxDescription: 민감한 파일을 보호하기 위해 OS 샌드박스(AppContainer / Seatbelt / Bubblewrap)를 사용하여 Minecraft 프로세스를 격리합니다.
   enterUrl: URL을 입력하세요
   exportSettings: 설정 내보내기
   exportSettingsHint: 현재 설정을 파일로 저장
@@ -2065,6 +2076,16 @@ setting:
   aiAgentApiKeyStored: 키가 저장됨 - 바꾸려면 입력하세요
   aiAgentBuiltin: 내장
   aiAgentCustom: 사용자 지정
+  agentControl: 에이전트 제어
+  agentControlDescription: 이 컴퓨터의 루프백 MCP 서버입니다. 로그인하지 않으며 계정 토큰을 읽지 않습니다. 로컬 클라이언트는 런처 인스턴스를 사용하고 그 안의 파일을 편집할 수 있습니다.
+  agentControlEnabled: 에이전트 제어 사용
+  agentControlEnabledDescription: 런처가 실행되는 동안 127.0.0.1에서 수신합니다. 끄면 서버가 중지됩니다.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED가 이 스위치를 덮어씁니다.
+  agentControlPort: 포트
+  agentControlPortDescription: 0이면 운영체제가 빈 포트를 할당합니다. 바인딩된 URL은 아래에 표시됩니다.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT가 {port} 포트를 사용 중입니다.
+  agentControlEndpoint: 엔드포인트
+  agentControlEndpointOff: 수신 중이 아님
   appImageUpdateMode: AppImage 업데이트 관리 방식
   appImageExternalMode: 외부 관리자 / 수동 교체 (기본값)
   appImageSelfMode: XMCL 자체 관리 (사용자가 직접 AppImage 관리)
@@ -2173,6 +2194,7 @@ shared:
   unused: 사용 안 함
   failed: 실패
   view: 보기
+  loading: '불러오는 중...'
 sidebar:
   pin: 고정
   unpin: 고정 해제
@@ -2871,3 +2893,97 @@ localCollection:
   alreadyInCollection: 추가됨
   noMatchingMods: 검색과 일치하는 모드가 없습니다
   addSelectedMods: '{count}개 모드 추가'
+instanceRepair:
+  disabledDependency: '필요할 수 있는 종속성이 설치되어 있지만 비활성화되어 있습니다: {file}. 모드 메뉴에서 버전을 확인한 후 활성화하세요.'
+  heapOomAdvice: '이 보고서는 Java 힙 메모리 부족(OOM)을 나타냅니다. 반복되면 힙을 늘리기 전에 메모리 설정을 확인하세요.'
+  title: '자동 빌드 복구'
+  statusScanning: '스캔 중...'
+  statusRepairing: '복구 중...'
+  statusIssues: '문제 {count}개'
+  statusHealthy: '정상'
+  checking: '파일 및 설정 확인 중...'
+  repairingStep: '파일 복구 및 복원 중...'
+  checkCore: 'Minecraft 코어 및 모드 로더'
+  checkLibraries: '라이브러리 및 게임 에셋'
+  checkJava: 'Java 런타임 환경'
+  checkFiles: '모드팩 파일 및 매니페스트'
+  checkMods: '모드, 종속성 및 충돌'
+  checkCrash: '최신 충돌 보고서 분석'
+  coreHealthy: '버전 프로필 확인됨 ({version})'
+  coreIssuesFound: '코어 또는 모드 로더 구성 요소 {count}개 복구 필요'
+  issueUnresolvedVersion: '확인되지 않은 버전: {version}'
+  issueCorruptedVersionJar: '손상된 버전 JAR: {version}'
+  librariesHealthy: '모든 라이브러리 및 게임 에셋 확인됨'
+  librariesIssuesFound: '라이브러리 {libs}개 및 에셋 {assets}개 문제 발견'
+  issueLibrariesCount: '누락되거나 손상된 라이브러리 {count}개'
+  issueAssetsCount: '누락되거나 손상된 에셋 {count}개'
+  javaHealthy: '호환되는 Java 활성화됨 ({version})'
+  javaIssuesFound: 'Java {major}이(가) 필요하거나 잘못 설정됨'
+  issueJavaRequired: 'Java {major} 런타임 필요'
+  issueMemoryConfig: '잘못되었거나 너무 낮은 RAM 할당'
+  filesHealthy: '모든 모드팩 매니페스트 파일이 정상입니다'
+  filesIssuesFound: '완료되지 않았거나 손상된 모드팩 파일 {count}개'
+  modsHealthy: '활성화된 모드 {count}개 충돌 없이 확인됨'
+  modsIssuesFound: '누락된 종속성 {deps}개, 모드 충돌 {conflicts}개'
+  missingDepLabel: '누락된 종속성'
+  duplicateModLabel: '중복 모드'
+  incompatibleModLabel: '호환되지 않는 로더'
+  versionConflictLabel: '버전 충돌'
+  crashHealthy: '최근 충돌 문제가 감지되지 않았습니다'
+  crashIssuesFound: '최신 보고서에서 충돌 원인 {count}개 확인됨'
+  deepReinstallTitle: '코어 및 모드 로더 완전 재설치'
+  deepReinstallDesc: '버전 프로필, 모드 로더를 강제로 재설치하고 모든 핵심 게임 파일을 검증합니다'
+  rescan: '다시 스캔'
+  fixSingle: '복구'
+  copyReport: '보고서 복사'
+  activityLog: '복구 로그'
+  logScanStarted: '종합 빌드 진단을 시작했습니다'
+  logScanFinished: '진단 완료 (문제 {count}개 발견)'
+  logStepDone: '{step} 복구 완료 ({count}개 항목)'
+  logStepFailed: '{step} 복구 중 실패'
+  logMemoryBoosted: '인스턴스 RAM 제한을 {memory} MB로 늘렸습니다'
+  repairNow: '선택 항목 복구 ({count})'
+  forceRepair: '빌드 강제 복구'
+  bannerSuccess: '자동 복구가 완료되었습니다 ({count}개 항목 복원). 빌드를 실행할 수 있습니다!'
+  bannerPartial: '복구가 완료되었지만 아직 {remaining}개의 문제가 남아 있습니다.'
+  repairSuccessNotify: '빌드 "{name}"이(가) 성공적으로 복구 및 검증되었습니다.'
+  repairPartialNotify: '복구 완료. 남은 문제: {remaining}개.'
+
+shareProfile:
+  actionTooltip: '모드팩 링크 공유'
+  title: '모드팩 프로필 공유'
+  loginRequiredTitle: '모드팩을 공유하려면 로그인하세요'
+  loginRequiredDescription: '친구들과 공유할 모드팩 링크를 만들고 업데이트하려면 XMCL 계정으로 로그인하세요.'
+  scanningMods: '이 프로필의 모드를 스캔하는 중...'
+  whatWillBeUploadedTitle: '업로드되는 항목'
+  uploadDestinationNotice: '가벼운 일반 텍스트 JSON 프로필이 XMCL 클라우드({host})에 저장됩니다.'
+  uploadIncludes: '포함: 프로필 이름, Minecraft {mc} / 모드 로더 버전, Modrinth / CurseForge에서 다운로드 가능한 모드 참조 {count}개.'
+  uploadExcludes: '제외: 월드 저장 데이터, 설정 파일, 리소스 팩, 로컬 전용 모드.'
+  publicReadNotice: '링크가 있는 사람은 누구나 로그인 없이 가져오고 업데이트를 동기화할 수 있습니다.'
+  includedModsCount: '다운로드 가능한 모드 {count}개'
+  skippedModsNotice: '로컬 전용 모드 {count}개는 Modrinth/CurseForge에서 다운로드할 수 없어 건너뜁니다'
+  linkReadyTitle: '공유 링크 준비 완료'
+  revisionLabel: '리비전 #{revision}'
+  copyLink: '링크 복사'
+  copied: '복사됨'
+  friendPasteHint: '친구에게 이 링크를 보내세요 — 링크를 복사하고 XMCL로 전환(또는 XMCL에 붙여넣기)하면 자동으로 가져오기 대화상자가 열리고 동기화가 유지됩니다.'
+  createLink: '공유 링크 만들기'
+  updateLink: '공유 링크 업데이트'
+  stopSharing: '공유 중지'
+  confirmStopSharing: '공유 중지 확인'
+  previewFailed: '프로필 모드를 확인하지 못했습니다.'
+  publishFailed: '공유 프로필 링크를 게시하지 못했습니다.'
+  deleteFailed: '공유 프로필 링크를 삭제하지 못했습니다.'
+  upstreamUpdateAvailable: '공유 프로필 업데이트 가능 (리비전 #{revision})'
+  upstreamUpdateHint: '클릭하여 모드 변경 사항을 확인하고 이 프로필을 동기화하세요.'
+  upstreamUpToDate: '공유 프로필과 최신 상태 유지 중 (리비전 #{revision})'
+  upstreamUpToDateHint: '클릭하여 업데이트를 확인하거나 공유 링크에서 다시 동기화하세요.'
+  manageMyShares: '내 공유 프로필'
+  togetherTabTitle: '공유 프로필'
+  togetherTabDescription: '친구들과 공유한 모드팩 프로필 링크를 관리합니다.'
+  noSharedLinksTitle: '공유한 프로필이 아직 없습니다'
+  noSharedLinksHint: '프로필 오른쪽 상단의 공유 버튼을 눌러 공유 링크를 만들어 보세요.'
+  updatedAtLabel: '업데이트: {time}'
+  linkedInstanceLabel: '연결된 인스턴스: {name}'
+  overwriteWithCurrent: '"{name}"으로 덮어쓰기 업데이트'
+  listFailed: '공유 프로필 목록을 불러오지 못했습니다.'

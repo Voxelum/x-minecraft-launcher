@@ -1,4 +1,4 @@
-import { parseJavaVersion, resolveJava, resolveJavaWithDiagnostic, scanLocalJava } from '@xmcl/installer'
+import { parseJavaVersion, resolveJavaWithDiagnostic, scanLocalJava } from '@xmcl/installer'
 import {
   JavaRecordSchema,
   JavaServiceKey,
@@ -11,7 +11,7 @@ import {
 } from '@xmcl/runtime-api'
 import { readFile, readJson, stat, remove } from 'fs-extra'
 import { writeFile as writeFileAtomically } from 'atomically'
-import { isSystemError } from '@xmcl/utils'
+import { AnyError, isSystemError } from '@xmcl/utils'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { Inject, LauncherAppKey, kGameDataPath, type PathResolver } from '~/app'
 import {
@@ -47,8 +47,7 @@ import {
   getOrcaleJavaPaths,
   getZuluJdkPath,
 } from './javaPaths'
-
-const JAVA_PROBE_TIMEOUT = 5000
+import { JAVA_PROBE_TIMEOUT, probeJavaVersion } from './javaProbe'
 
 @ExposeServiceKey(JavaServiceKey)
 export class JavaService extends StatefulService<JavaState> implements IJavaService {
@@ -72,6 +71,8 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
           this.error(e)
         })
 
+        // Settings startup migrates legacy global launch options before the cache is loaded.
+        await this.app.registry.get(kSettings)
         const javaJsonPath = this.getAppDataPath('java.json')
         let raw: unknown
         try {
@@ -203,7 +204,7 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
     if (await validateJavaPath(replacementPath) !== JavaValidation.Okay) {
       throw new Error(`Java replacement is missing or inaccessible: ${replacementPath}`)
     }
-    const executable = await resolveJava(replacementPath, { timeout: JAVA_PROBE_TIMEOUT })
+    const { java: executable } = await probeJavaVersion(replacementPath, this.app.platform.os)
     if (!executable || executable.majorVersion !== replacement.majorVersion) {
       throw new Error(`Java replacement could not be validated: ${replacementPath}`)
     }
@@ -377,7 +378,7 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
 
   /**
    * Resolve and cache Java info, optionally requiring a specific major version.
-   * A timed-out version probe throws instead of marking the runtime invalid.
+   * A timed-out probe leaves the cache unchanged; strict validation still rejects.
    */
   async resolveJava(javaPath: string, expectedMajorVersion?: number): Promise<undefined | Java> {
     requireString(javaPath)
@@ -405,10 +406,15 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
       return undefined
     }
 
-    const diagnostic = await resolveJavaWithDiagnostic(javaPath, { timeout: JAVA_PROBE_TIMEOUT })
+    const diagnostic = await probeJavaVersion(javaPath, this.app.platform.os)
     if (removed()) return undefined
     if (diagnostic.timedOut) {
-      throw new Error(`Java version probe timed out after ${JAVA_PROBE_TIMEOUT} ms: ${javaPath}`)
+      const message = `Java version probe timed out after ${diagnostic.timeoutMs} ms`
+      this.warn(`${message}: ${javaPath}`)
+      if (expectedMajorVersion !== undefined) {
+        throw new AnyError('JavaVersionProbeTimeoutError', `${message} while validating Java ${expectedMajorVersion}`)
+      }
+      return undefined
     }
     const java = diagnostic.java
     if (java) {
@@ -497,7 +503,13 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
           continue
         }
         visited.add(ino)
-        const result = await resolveJava(existing.path, { timeout: JAVA_PROBE_TIMEOUT })
+        const diagnostic = await resolveJavaWithDiagnostic(existing.path, { timeout: JAVA_PROBE_TIMEOUT })
+        if (diagnostic.timedOut) {
+          // A best-effort cache probe is not evidence that Java became invalid.
+          this.warn(`Java version probe timed out after ${JAVA_PROBE_TIMEOUT} ms: ${existing.path}`)
+          continue
+        }
+        const result = diagnostic.java
         if (result) {
           const managed = getManagedJavaComponent(result.path, this.getPath('jre'))
           const managedVersion = managed && getJavaRuntimeVersionFromName(managed.component)

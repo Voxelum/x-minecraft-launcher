@@ -215,13 +215,14 @@ import { useNotifier } from '@/composables/notifier'
 import { kUserContext } from '@/composables/user'
 import { getFTBTemplateAndFile } from '@/util/ftb'
 import { injection } from '@/util/inject'
-import { findInstanceForModpack, InstanceEdition } from '@xmcl/instance'
+import { findInstanceForModpack, InstanceEdition, type XmclProfileUpstream } from '@xmcl/instance'
 import {
   CachedFTBModpackVersionManifest,
   InstanceManifest,
   isException,
   ModpackException,
   ModpackServiceKey,
+  SharedProfileServiceKey,
   waitModpackFiles,
   BedrockServiceKey,
 } from '@xmcl/runtime-api'
@@ -266,6 +267,7 @@ provide(kInstanceCreation, creation)
 
 // Dialog model
 const { openModpack } = useService(ModpackServiceKey)
+const { resolveSharedProfile } = useService(SharedProfileServiceKey)
 const { all: javas } = injection(kJavaContext)
 // The modpack file currently loaded into the creation form (if any), and the
 // existing instance that already corresponds to it. Used to offer updating the
@@ -335,6 +337,37 @@ const onSelectManifest = async (man: InstanceManifest) => {
   }
 }
 
+const onSelectSharedProfile = async (url: string) => {
+  creation.prepareImport()
+  try {
+    loading.value = true
+    existingInstance.value = undefined
+    modpackFilePath.value = ''
+    const resolved = await resolveSharedProfile(url)
+    const { profile, files } = resolved
+    const upstream: XmclProfileUpstream = {
+      type: 'xmcl-profile',
+      id: profile.id,
+      url: profile.url || url,
+      revision: profile.revision,
+    }
+    await update(
+      {
+        name: profile.name,
+        runtime: profile.runtime,
+        upstream,
+      },
+      Promise.resolve(files),
+    )
+    const matched = findInstanceForModpack(instances.value, { upstream })
+    existingInstance.value = matched ? { path: matched.path, name: matched.name } : undefined
+  } catch (e) {
+    error.value = e
+  } finally {
+    loading.value = false
+  }
+}
+
 const { show: showImportUrl } = useDialog(ImportUrlDialogKey)
 const { isShown, show, hide } = useDialog(
   AddInstanceDialogKey,
@@ -366,6 +399,8 @@ const { isShown, show, hide } = useDialog(
         onSelectFTB(param.manifest).then(after)
       } else if (param.format === 'manifest') {
         onSelectManifest(param.manifest).then(after)
+      } else if (param.format === 'xmcl-profile') {
+        onSelectSharedProfile(param.url).then(after)
       } else if (param.format === 'url' || 'url' in param) {
         hide()
         showImportUrl(param)

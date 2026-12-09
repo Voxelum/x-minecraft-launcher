@@ -19,8 +19,8 @@
         :label="t('mod.mods', { count: items.length })"
         :total="!isLocalView ? totalAvailable : undefined"
       >
-        <template v-if="isLocalView" #badges>
-          <div class="flex items-center gap-1.5 ml-2">
+        <template v-if="isLocalView" #badges="{ compact }">
+          <div v-if="!compact" class="flex items-center gap-1.5 ml-2 flex-shrink-0">
             <v-chip
               size="x-small"
               color="primary"
@@ -50,88 +50,160 @@
               {{ updateCount }} {{ t('shared.checkUpgrade') }}
             </v-chip>
           </div>
+          <v-tooltip v-else location="bottom">
+            <template #activator="{ props: tooltipProps }">
+              <v-btn
+                v-bind="tooltipProps"
+                icon
+                variant="text"
+                density="compact"
+                size="small"
+                class="ml-1 flex-shrink-0"
+                data-testid="market-badges-info"
+                :aria-label="t('mod.enabled', { count: enabledCount })"
+              >
+                <v-icon size="18" :color="updateCount > 0 ? 'warning' : 'primary'">
+                  info_outline
+                </v-icon>
+              </v-btn>
+            </template>
+            <div class="flex flex-col gap-0.5 text-xs">
+              <div>{{ t('mod.enabled', { count: enabledCount }) }}</div>
+              <div v-if="disabledCount > 0">{{ disabledCount }} {{ t('shared.disable') }}</div>
+              <div v-if="updateCount > 0">{{ updateCount }} {{ t('shared.checkUpgrade') }}</div>
+            </div>
+          </v-tooltip>
         </template>
-        <v-btn
-          v-if="isLocalView"
-          :class="{ 'v-btn--active': selectionMode }"
-          icon
-          variant="text"
-          density="comfortable"
-          data-testid="market-multi-select-toggle"
-          @click="onUpdateSelectionMode(!selectionMode)"
-        >
-          <v-icon> checklist </v-icon>
-        </v-btn>
-        <v-btn
-          v-if="isLocalView && groups.length > 0"
-          v-shared-tooltip="() => isAllCollapsed ? t('mod.expandAll') : t('mod.collapseAll')"
-          :aria-label="isAllCollapsed ? t('mod.expandAll') : t('mod.collapseAll')"
-          icon
-          variant="text"
-          density="comfortable"
-          data-testid="market-toggle-collapse-all"
-          @click="toggleCollapseAll"
-        >
-          <v-icon>{{ isAllCollapsed ? 'unfold_more' : 'unfold_less' }}</v-icon>
-        </v-btn>
-        <v-menu v-if="isLocalView">
-          <template #activator="{ props: menuProps }">
+        <template #default="{ narrow }">
+          <template v-if="!narrow">
             <v-btn
-              v-bind="menuProps"
-              v-shared-tooltip="() => t('mod.autoCategorize')"
+              v-if="isLocalView"
+              :class="{ 'v-btn--active': selectionMode }"
               icon
               variant="text"
               density="comfortable"
-              data-testid="market-auto-categorize"
+              data-testid="market-multi-select-toggle"
+              @click="onUpdateSelectionMode(!selectionMode)"
             >
-              <v-icon> auto_awesome </v-icon>
+              <v-icon> checklist </v-icon>
             </v-btn>
+            <v-btn
+              v-if="isLocalView && groups.length > 0"
+              v-shared-tooltip="() => isAllCollapsed ? t('mod.expandAll') : t('mod.collapseAll')"
+              :aria-label="isAllCollapsed ? t('mod.expandAll') : t('mod.collapseAll')"
+              icon
+              variant="text"
+              density="comfortable"
+              data-testid="market-toggle-collapse-all"
+              @click="toggleCollapseAll"
+            >
+              <v-icon>{{ isAllCollapsed ? 'unfold_more' : 'unfold_less' }}</v-icon>
+            </v-btn>
+            <v-menu v-if="isLocalView">
+              <template #activator="{ props: menuProps }">
+                <v-btn
+                  v-bind="menuProps"
+                  v-shared-tooltip="() => t('mod.autoCategorize')"
+                  icon
+                  variant="text"
+                  density="comfortable"
+                  data-testid="market-auto-categorize"
+                >
+                  <v-icon> auto_awesome </v-icon>
+                </v-btn>
+              </template>
+              <v-list density="compact" rounded="xl" elevation="8" class="p-1">
+                <v-list-item
+                  prepend-icon="auto_awesome"
+                  :title="t('mod.autoCategorize')"
+                  :subtitle="t('mod.autoCategorizeHint')"
+                  @click="onAutoCategorize"
+                />
+                <v-list-item
+                  v-if="groups.length > 0"
+                  prepend-icon="folder_off"
+                  :title="t('mod.ungroupAll')"
+                  @click="ungroupAll"
+                />
+              </v-list>
+            </v-menu>
           </template>
-          <v-list density="compact" rounded="xl" elevation="8" class="p-1">
-            <v-list-item
-              v-if="groups.length > 0"
-              prepend-icon="unfold_more"
-              :title="t('mod.expandAll')"
-              @click="expandAll"
-            />
-            <v-list-item
-              v-if="groups.length > 0"
-              prepend-icon="unfold_less"
-              :title="t('mod.collapseAll')"
-              @click="collapseAll"
-            />
-            <v-divider v-if="groups.length > 0" class="my-1" />
-            <v-list-item
-              prepend-icon="auto_awesome"
-              :title="t('mod.autoCategorize')"
-              :subtitle="t('mod.autoCategorizeHint')"
-              @click="onAutoCategorize"
-            />
-            <v-list-item
-              v-if="groups.length > 0"
-              prepend-icon="folder_off"
-              :title="t('mod.ungroupAll')"
-              @click="ungroupAll"
-            />
-          </v-list>
-        </v-menu>
-        <v-btn
-          v-if="!isLocalView"
-          v-shared-tooltip="() => groupInstalled === 'off' ? t('mod.installedFilterOff') : groupInstalled === 'group' ? t('mod.groupInstalled') : t('mod.hideInstalled')"
-          :class="{ 'v-btn--active': groupInstalled !== 'off' }"
-          icon
-          variant="text"
-          density="comfortable"
-          @click="groupInstalled = groupInstalled === 'off' ? 'group' : groupInstalled === 'group' ? 'hide' : 'off'"
-        >
-          <v-icon> {{ groupInstalled === 'hide' ? 'layers_clear' : groupInstalled === 'group' ? 'layers' : 'filter_none' }} </v-icon>
-        </v-btn>
-        <AppCollectionInstallAll
-          v-if="showInstallAll"
-          :items="collectionItems"
-          content-type="mods"
-          :runtime="runtime"
-        />
+          <v-menu v-else-if="isLocalView">
+            <template #activator="{ props: menuProps }">
+              <v-btn
+                v-bind="menuProps"
+                icon
+                variant="text"
+                density="comfortable"
+                data-testid="market-actions-overflow-menu"
+                :aria-label="t('shared.more')"
+              >
+                <v-icon> more_vert </v-icon>
+              </v-btn>
+            </template>
+            <v-list density="compact" rounded="xl" elevation="8" class="p-1">
+              <v-list-item
+                prepend-icon="checklist"
+                :active="selectionMode"
+                :title="t('shared.select')"
+                @click="onUpdateSelectionMode(!selectionMode)"
+              />
+              <v-list-item
+                v-if="groups.length > 0"
+                :prepend-icon="isAllCollapsed ? 'unfold_more' : 'unfold_less'"
+                :title="isAllCollapsed ? t('mod.expandAll') : t('mod.collapseAll')"
+                @click="toggleCollapseAll"
+              />
+              <v-divider class="my-1" />
+              <v-list-item
+                prepend-icon="auto_awesome"
+                :title="t('mod.autoCategorize')"
+                :subtitle="t('mod.autoCategorizeHint')"
+                @click="onAutoCategorize"
+              />
+              <v-list-item
+                v-if="groups.length > 0"
+                prepend-icon="folder_off"
+                :title="t('mod.ungroupAll')"
+                @click="ungroupAll"
+              />
+              <template v-if="disabledCount > 0 || updateCount > 0">
+                <v-divider class="my-1" />
+                <v-list-item
+                  v-if="disabledCount > 0"
+                  prepend-icon="block"
+                  :active="localFilter === 'disabledOnly'"
+                  :title="`${disabledCount} ${t('shared.disable')}`"
+                  @click="onUpdateLocalFilter(localFilter === 'disabledOnly' ? undefined : 'disabledOnly')"
+                />
+                <v-list-item
+                  v-if="updateCount > 0"
+                  prepend-icon="update"
+                  :active="localFilter === 'hasUpdateOnly'"
+                  :title="`${updateCount} ${t('shared.checkUpgrade')}`"
+                  @click="onUpdateLocalFilter(localFilter === 'hasUpdateOnly' ? undefined : 'hasUpdateOnly')"
+                />
+              </template>
+            </v-list>
+          </v-menu>
+          <v-btn
+            v-if="!isLocalView"
+            v-shared-tooltip="() => groupInstalled === 'off' ? t('mod.installedFilterOff') : groupInstalled === 'group' ? t('mod.groupInstalled') : t('mod.hideInstalled')"
+            :class="{ 'v-btn--active': groupInstalled !== 'off' }"
+            icon
+            variant="text"
+            density="comfortable"
+            @click="groupInstalled = groupInstalled === 'off' ? 'group' : groupInstalled === 'group' ? 'hide' : 'off'"
+          >
+            <v-icon> {{ groupInstalled === 'hide' ? 'layers_clear' : groupInstalled === 'group' ? 'layers' : 'filter_none' }} </v-icon>
+          </v-btn>
+          <AppCollectionInstallAll
+            v-if="showInstallAll"
+            :items="collectionItems"
+            content-type="mods"
+            :runtime="runtime"
+          />
+        </template>
       </MarketListHeader>
       <v-alert v-if="upgradeError" dense type="error">
         {{ updateErrorMessage }}

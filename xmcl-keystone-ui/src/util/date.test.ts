@@ -21,4 +21,13 @@ describe('getLocalDateString', () => {
       new Intl.DateTimeFormat('en-US', { dateStyle: 'short' }).format(timestamp),
     )
   })
+
+  test('sanitizes POSIX/ICU modifier suffixes and invalid locales without throwing', () => {
+    const timestamp = Date.UTC(2026, 10, 15)
+
+    for (const raw of ['en-US@posix', 'zh-CN@stroke', 'en-GB@rg=nzzzzz', 'en-AU@rg=idzzzz', 'C.UTF-8', 'invalid@@@locale']) {
+      setSystemDateLocale(raw)
+      expect(() => getLocalDateString(timestamp, { dateStyle: 'short' })).not.toThrow()
+    }
+  })
 })

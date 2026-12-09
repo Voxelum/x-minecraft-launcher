@@ -115,6 +115,34 @@ describe('agent protocol', () => {
     expect(resolveXmclAuthorization).not.toHaveBeenCalled()
   })
 
+  test('authenticates builtin mode against resolved staging endpoint with matching DPoP URL', async () => {
+    const resolveXmclAuthorization = vi.fn(async () => ({
+      accessToken: 'staging-token',
+      accountId: 'staging-account',
+      tokenType: 'DPoP' as const,
+      dpopProof: 'staging-proof',
+    }))
+    const handler = createAgentProtocolHandler(
+      async () => ({ mode: 'builtin' }),
+      resolveXmclAuthorization,
+      async () => 'https://ai-staging.xmcl.app/v1/chat/completions',
+    )
+    const ctx = context(BUILTIN_AGENT_ENDPOINT)
+
+    await handler(ctx)
+
+    expect(resolveXmclAuthorization).toHaveBeenCalledWith({
+      method: 'POST',
+      url: new URL('https://ai-staging.xmcl.app/v1/chat/completions'),
+    })
+    expect(ctx.request.url.toString()).toBe('https://ai-staging.xmcl.app/v1/chat/completions')
+    expect(ctx.request.headers).toMatchObject({
+      authorization: 'DPoP staging-token',
+      DPoP: 'staging-proof',
+      'x-xmcl-account-id': 'staging-account',
+    })
+  })
+
   test('ignores unrelated requests', async () => {
     const resolveProvider = vi.fn(async () => ({ mode: 'builtin' as const }))
     const handler = createAgentProtocolHandler(resolveProvider, async () => undefined)

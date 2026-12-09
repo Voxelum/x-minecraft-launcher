@@ -2,12 +2,14 @@ import { pluginAutoUpdate } from './pluginAutoUpdate'
 import { pluginAgentDocuments } from './pluginAgentDocuments'
 import { pluginIconProtocol } from './pluginIconProtocol'
 import { pluginDiscreteGPULinux } from './pluginDiscreteGPULinux'
+import { pluginSandbox } from './pluginSandbox'
 import { pluginLinuxDisplay } from './pluginLinuxDisplay'
 import { pluginPowerMonitor } from './pluginPowerMonitor'
 import { pluginMultiplayer } from './pluginMultiplayer'
 
 import { pluginApiFallback } from '@xmcl/runtime/app/pluginApiFallback'
 import { pluginAgentProtocol } from '@xmcl/runtime/agent'
+import { pluginAgentControl } from '@xmcl/runtime/agentControl/pluginAgentControl'
 import { pluginCommonProtocol } from '@xmcl/runtime/app/pluginCommonProtocol'
 import { pluginMediaProtocol } from '@xmcl/runtime/app/pluginMediaProtocol'
 import { pluginCli } from '@xmcl/runtime/commands/pluginCli'
@@ -53,6 +55,7 @@ export const definedPlugins: LauncherAppPlugin[] = [
   pluginMultiplayer,
   pluginAgentDocuments,
   pluginAgentProtocol,
+  pluginAgentControl,
   pluginCommandHost({ services: definedServices }),
   pluginCli,
   pluginAutoUpdate,
@@ -97,4 +100,5 @@ export const definedPlugins: LauncherAppPlugin[] = [
   pluginModrinthAccess,
 
   pluginCommonProtocol,
+  pluginSandbox,
 ]

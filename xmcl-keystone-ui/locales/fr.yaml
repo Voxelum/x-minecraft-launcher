@@ -2076,12 +2076,23 @@ setting:
   devModeLabel: DEVELOPPEMENT
   developerMode: Mode développeur
   developerModeDescription: Le mode développeur vise à tester votre propre mod
+  apiEnvironment: Environnement API
+  apiEnvironmentDescription: 'Choisissez l''environnement backend XMCL auquel vous connecter. Staging utilise des serveurs de test isolés et des sessions de compte distinctes ; un redémarrage est requis.'
+  apiEnvironmentOverriddenDescription: 'Contrôlé par la variable d''environnement XMCL_API_ENV pour cette session.'
+  apiEnvironmentProduction: Production (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Connecté aux API XMCL Staging (api/ai/signaling-staging.xmcl.app). Cliquez pour ouvrir les Paramètres.
+  apiEnvironmentRestartHint: Redémarrez XMCL pour appliquer le nouvel environnement API.
+  apiEnvironmentRestartNow: Redémarrer maintenant
   disableTelemetry: Désactiver la télémétrie
   disableTelemetryDescription: XMCL collectera les événements de lancement du jeu et de connexion de l'utilisateur.
   enableDedicatedGPUOptimization: Attribuer un GPU dédié
   enableDedicatedGPUOptimizationDescription: Cette option attribuera un GPU dédié au processus Minecraft.
   enableDiscord: Activer la présence riche Discord
   enableDiscordDescription: Cela affichera votre activité sur le launcher sur votre statut discord
+  enableSandbox: Activer le bac à sable des processus
+  enableSandboxDescription: Isoler les processus Minecraft à l'aide du bac à sable du système (AppContainer / Seatbelt / Bubblewrap) pour protéger les fichiers sensibles.
   enterUrl: Entrez l'URL
   exportSettings: Exporter les paramètres
   exportSettingsHint: Enregistrer vos paramètres actuels dans un fichier
@@ -2215,6 +2226,16 @@ setting:
   aiAgentApiKeyStored: Clé enregistrée — tapez pour remplacer
   aiAgentBuiltin: Intégré
   aiAgentCustom: Personnalisé
+  agentControl: Contrôle de l’agent
+  agentControlDescription: Serveur MCP en boucle locale sur cet ordinateur. Il ne se connecte pas et ne lit pas les jetons de compte. Un client local peut utiliser les instances du lanceur et modifier les fichiers qu’elles contiennent.
+  agentControlEnabled: Activer le contrôle de l’agent
+  agentControlEnabledDescription: Écoute sur 127.0.0.1 tant que le lanceur fonctionne. Le désactiver arrête le serveur.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED remplace cet interrupteur.
+  agentControlPort: Port
+  agentControlPortDescription: 0 demande au système un port libre. L’URL liée s’affiche ci-dessous.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT utilise le port {port}.
+  agentControlEndpoint: Point de terminaison
+  agentControlEndpointOff: N’écoute pas
   useDesktopBackground: Utiliser le fond d'écran actuel du bureau
   aiAgentApiKey: Clé API de l'agent IA
   aiAgentEndpoint: Endpoint de l'agent IA
@@ -2355,6 +2376,7 @@ shared:
   copyFailed: Échec de la copie
   copyFailedHint: Impossible de copier dans le presse-papiers
   save: Enregistrer
+  loading: 'Chargement...'
 sidebar:
   pin: Épingler
   unpin: Désépingler
@@ -3029,3 +3051,97 @@ neoForgedVersion:
 news:
   name: Actualités
   readMore: Lire la suite
+instanceRepair:
+  disabledDependency: 'Une dépendance possible est installée mais désactivée : {file}. Vérifiez sa version avant de l’activer dans Mods.'
+  heapOomAdvice: 'Ce rapport indique une saturation du tas Java (OOM). Si cela se reproduit, vérifiez les paramètres mémoire avant d’augmenter le tas.'
+  title: 'Réparation automatique du build'
+  statusScanning: 'Analyse en cours...'
+  statusRepairing: 'Réparation en cours...'
+  statusIssues: '{count} problème(s)'
+  statusHealthy: 'Sain'
+  checking: 'Vérification des fichiers et de la configuration...'
+  repairingStep: 'Réparation et restauration des fichiers...'
+  checkCore: 'Cœur Minecraft et chargeur de mods'
+  checkLibraries: 'Bibliothèques et ressources du jeu'
+  checkJava: 'Environnement d’exécution Java'
+  checkFiles: 'Fichiers du modpack et manifeste'
+  checkMods: 'Mods, dépendances et conflits'
+  checkCrash: 'Analyse du dernier rapport de plantage'
+  coreHealthy: 'Profil de version vérifié ({version})'
+  coreIssuesFound: '{count} composant(s) du cœur ou du chargeur à réparer'
+  issueUnresolvedVersion: 'Version non résolue : {version}'
+  issueCorruptedVersionJar: 'JAR de version corrompu : {version}'
+  librariesHealthy: 'Toutes les bibliothèques et ressources sont vérifiées'
+  librariesIssuesFound: '{libs} problème(s) de bibliothèque et {assets} de ressource trouvé(s)'
+  issueLibrariesCount: '{count} bibliothèque(s) manquante(s) ou corrompue(s)'
+  issueAssetsCount: '{count} ressource(s) manquante(s) ou corrompue(s)'
+  javaHealthy: 'Java compatible actif ({version})'
+  javaIssuesFound: 'Java {major} requis ou mal configuré'
+  issueJavaRequired: 'Environnement Java {major} requis'
+  issueMemoryConfig: 'Allocation de RAM invalide ou insuffisante'
+  filesHealthy: 'Tous les fichiers du manifeste du modpack sont intacts'
+  filesIssuesFound: '{count} fichier(s) de modpack incomplet(s) ou corrompu(s)'
+  modsHealthy: '{count} mod(s) activé(s) vérifié(s) sans conflit'
+  modsIssuesFound: '{deps} dépendance(s) manquante(s), {conflicts} conflit(s) de mods'
+  missingDepLabel: 'Dépendance manquante'
+  duplicateModLabel: 'Mod en double'
+  incompatibleModLabel: 'Chargeur incompatible'
+  versionConflictLabel: 'Conflit de version'
+  crashHealthy: 'Aucun plantage récent détecté'
+  crashIssuesFound: '{count} cause(s) de plantage identifiée(s) dans le dernier rapport'
+  deepReinstallTitle: 'Réinstallation complète du cœur et du chargeur'
+  deepReinstallDesc: 'Forcer la réinstallation du profil de version, du chargeur de mods et vérifier tous les fichiers principaux'
+  rescan: 'Réanalyser'
+  fixSingle: 'Réparer'
+  copyReport: 'Copier le rapport'
+  activityLog: 'Journal de réparation'
+  logScanStarted: 'Diagnostic complet du build démarré'
+  logScanFinished: 'Diagnostic terminé ({count} problème(s) trouvé(s))'
+  logStepDone: '{step} réparé ({count} élément(s))'
+  logStepFailed: 'Échec lors de la réparation de {step}'
+  logMemoryBoosted: 'Limite de RAM de l’instance augmentée à {memory} Mo'
+  repairNow: 'Réparer la sélection ({count})'
+  forceRepair: 'Forcer la réparation du build'
+  bannerSuccess: 'Réparation automatique terminée ({count} élément(s) restauré(s)). Votre build est prêt à être lancé !'
+  bannerPartial: 'Réparation terminée, mais {remaining} problème(s) nécessitent encore votre attention.'
+  repairSuccessNotify: 'Le build « {name} » a été réparé et vérifié avec succès.'
+  repairPartialNotify: 'Réparation terminée avec {remaining} problème(s) restant(s).'
+
+shareProfile:
+  actionTooltip: 'Partager le lien du modpack'
+  title: 'Partager le profil de modpack'
+  loginRequiredTitle: 'Connectez-vous pour partager votre modpack'
+  loginRequiredDescription: 'Connectez-vous avec votre compte XMCL pour créer et mettre à jour un lien de modpack partageable avec vos amis.'
+  scanningMods: 'Analyse des mods de ce profil...'
+  whatWillBeUploadedTitle: 'Ce qui est téléversé'
+  uploadDestinationNotice: 'Un profil JSON léger en texte brut sera stocké sur le cloud XMCL ({host}).'
+  uploadIncludes: 'Inclus : nom du profil, versions de Minecraft {mc} / chargeur de mods, et {count} références de mods téléchargeables sur Modrinth / CurseForge.'
+  uploadExcludes: 'Exclus : sauvegardes, fichiers de configuration, packs de ressources et mods uniquement locaux.'
+  publicReadNotice: 'Toute personne disposant du lien peut importer et synchroniser les mises à jour sans se connecter.'
+  includedModsCount: '{count} mod(s) téléchargeable(s)'
+  skippedModsNotice: '{count} mod(s) uniquement locaux ne peuvent pas être téléchargés depuis Modrinth/CurseForge et seront ignorés'
+  linkReadyTitle: 'Lien partageable prêt'
+  revisionLabel: 'Rév. #{revision}'
+  copyLink: 'Copier le lien'
+  copied: 'Copié'
+  friendPasteHint: 'Envoyez ce lien à votre ami — le copier puis revenir sur XMCL (ou le coller dans XMCL) ouvrira automatiquement la fenêtre d''importation et le gardera synchronisé.'
+  createLink: 'Créer un lien de partage'
+  updateLink: 'Mettre à jour le lien'
+  stopSharing: 'Arrêter le partage'
+  confirmStopSharing: 'Confirmer l''arrêt'
+  previewFailed: 'Échec de l''analyse des mods du profil.'
+  publishFailed: 'Échec de la publication du lien de profil partagé.'
+  deleteFailed: 'Échec de la suppression du lien de profil partagé.'
+  upstreamUpdateAvailable: 'Mise à jour du profil partagé disponible (Rév. #{revision})'
+  upstreamUpdateHint: 'Cliquez pour examiner les changements de mods et synchroniser ce profil.'
+  upstreamUpToDate: 'À jour avec le profil partagé (Rév. #{revision})'
+  upstreamUpToDateHint: 'Cliquez pour vérifier les mises à jour ou resynchroniser depuis le lien partagé.'
+  manageMyShares: 'Mes profils partagés'
+  togetherTabTitle: 'Profils partagés'
+  togetherTabDescription: 'Gérez les liens de profils de modpack que vous avez partagés avec vos amis.'
+  noSharedLinksTitle: 'Aucun profil partagé pour le moment'
+  noSharedLinksHint: 'Utilisez le bouton Partager en haut à droite de n''importe quel profil pour créer un lien partageable.'
+  updatedAtLabel: 'Mis à jour le {time}'
+  linkedInstanceLabel: 'Lié à : {name}'
+  overwriteWithCurrent: 'Mettre à jour depuis « {name} »'
+  listFailed: 'Échec du chargement de vos profils partagés.'

@@ -1972,12 +1972,23 @@ setting:
   darkThemeDescription: Kies tussen een donker of licht thema
   developerMode: Ontwikkelaarsmodus
   developerModeDescription: Ontwikkelaarsmodus is voor het testen van uw eigen mods
+  apiEnvironment: API-omgeving
+  apiEnvironmentDescription: Kies met welke XMCL-backendomgeving je wilt verbinden. Staging gebruikt geïsoleerde testservers en aparte accountsessies; herstarten is vereist om toe te passen.
+  apiEnvironmentOverriddenDescription: Wordt voor deze sessie bepaald door de omgevingsvariabele XMCL_API_ENV.
+  apiEnvironmentProduction: Productie (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Verbonden met XMCL Staging-API''s (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen.'
+  apiEnvironmentRestartHint: Herstart XMCL om de nieuwe API-omgeving toe te passen.
+  apiEnvironmentRestartNow: Nu herstarten
   disableTelemetry: Telemetrie Uitschakelen
   disableTelemetryDescription: XMCL zal game-start en gebruikersinloggebeurtenissen verzamelen.
   enableDedicatedGPUOptimization: Toewijzen van Dedicated GPU
   enableDedicatedGPUOptimizationDescription: Deze optie zal een dedicated GPU toewijzen aan het Minecraft-proces.
   enableDiscord: Discord Presence Inschakelen
   enableDiscordDescription: Dit zal de status van Discord bijwerken naar de launcher
+  enableSandbox: Proces-sandbox inschakelen
+  enableSandboxDescription: Isoleer Minecraft-processen met OS-sandboxing (AppContainer / Seatbelt / Bubblewrap) om gevoelige bestanden te beschermen.
   enterUrl: Voer URL in
   exportSettings: Instellingen exporteren
   exportSettingsHint: Sla uw huidige instellingen op naar een bestand
@@ -2100,6 +2111,16 @@ setting:
   aiAgentApiKeyNotNeeded: Geen API-sleutel nodig
   aiAgentApiKeyNotNeededHint: Voor dit model of dit eindpunt is geen API-sleutel vereist.
   aiAgentCustom: Aangepaste provider
+  agentControl: Agentbeheer
+  agentControlDescription: Loopback-MCP-server op deze computer. Deze logt niet in en leest geen accounttokens. Een lokale client kan de instances van de launcher gebruiken en bestanden daarin bewerken.
+  agentControlEnabled: Agentbeheer inschakelen
+  agentControlEnabledDescription: Luistert op 127.0.0.1 zolang de launcher draait. Uitzetten stopt de server.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overschrijft deze schakelaar.
+  agentControlPort: Poort
+  agentControlPortDescription: 0 vraagt het besturingssysteem om een vrije poort. De gebonden URL staat hieronder.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT gebruikt poort {port}.
+  agentControlEndpoint: Eindpunt
+  agentControlEndpointOff: Luistert niet
   aiAgentEndpoint: API-eindpunt
   aiAgentModel: Modelnaam
   customCss:
@@ -2234,6 +2255,7 @@ shared:
   copyFailedHint: Kon niet kopiëren naar klembord
   failed: Mislukt
   view: Bekijken
+  loading: 'Laden...'
 sidebar:
   pin: Vastzetten
   unpin: Losmaken
@@ -2865,3 +2887,97 @@ localCollection:
   noMatchingMods: Geen overeenkomende mods gevonden
   addToCollection: Aan collectie toevoegen
   corrupted: Je opgeslagen collecties konden niet worden gelezen en zijn opnieuw ingesteld. Er is een back-up bewaard naast het bestand.
+instanceRepair:
+  disabledDependency: 'Een mogelijke afhankelijkheid is geïnstalleerd maar uitgeschakeld: {file}. Controleer de versie voordat je deze inschakelt in Mods.'
+  heapOomAdvice: 'Dit rapport wijst op een Java heap OOM. Als dit opnieuw gebeurt, controleer dan de geheugeninstellingen voordat je de heap verhoogt.'
+  title: 'Automatisch build-herstel'
+  statusScanning: 'Scannen...'
+  statusRepairing: 'Herstellen...'
+  statusIssues: '{count} problemen'
+  statusHealthy: 'Gezond'
+  checking: 'Bestanden en configuratie controleren...'
+  repairingStep: 'Bestanden herstellen...'
+  checkCore: 'Minecraft-kern & Modloader'
+  checkLibraries: 'Bibliotheken & Spelbestanden'
+  checkJava: 'Java-runtime-omgeving'
+  checkFiles: 'Modpack-bestanden & Manifest'
+  checkMods: 'Mods, afhankelijkheden & conflicten'
+  checkCrash: 'Analyse van laatste crashrapport'
+  coreHealthy: 'Versieprofiel geverifieerd ({version})'
+  coreIssuesFound: '{count} kern- of modloadercomponent(en) vereisen herstel'
+  issueUnresolvedVersion: 'Niet-opgeloste versie: {version}'
+  issueCorruptedVersionJar: 'Beschadigde versie-JAR: {version}'
+  librariesHealthy: 'Alle bibliotheken en spelbestanden geverifieerd'
+  librariesIssuesFound: '{libs} bibliotheek- en {assets} assetproblemen gevonden'
+  issueLibrariesCount: '{count} ontbrekende of beschadigde bibliotheken'
+  issueAssetsCount: '{count} ontbrekende of beschadigde assets'
+  javaHealthy: 'Compatibele Java actief ({version})'
+  javaIssuesFound: 'Java {major} is vereist of verkeerd geconfigureerd'
+  issueJavaRequired: 'Vereist Java {major}-runtime'
+  issueMemoryConfig: 'Ongeldige of te lage RAM-toewijzing'
+  filesHealthy: 'Alle modpack-manifestbestanden zijn intact'
+  filesIssuesFound: '{count} onvolledige of beschadigde modpack-bestanden'
+  modsHealthy: '{count} ingeschakelde mod(s) geverifieerd zonder conflicten'
+  modsIssuesFound: '{deps} ontbrekende afhankelijkheden, {conflicts} mod-conflicten'
+  missingDepLabel: 'Ontbrekende afhankelijkheid'
+  duplicateModLabel: 'Dubbele mod'
+  incompatibleModLabel: 'Incompatibele loader'
+  versionConflictLabel: 'Versieconflict'
+  crashHealthy: 'Geen recente crashproblemen gedetecteerd'
+  crashIssuesFound: '{count} crashoorzaken gevonden in laatste rapport'
+  deepReinstallTitle: 'Kern & Modloader volledig opnieuw installeren'
+  deepReinstallDesc: 'Forceer herinstallatie van versieprofiel, modloader en verifieer alle kernbestanden'
+  rescan: 'Opnieuw scannen'
+  fixSingle: 'Herstellen'
+  copyReport: 'Rapport kopiëren'
+  activityLog: 'Herstellogboek'
+  logScanStarted: 'Uitgebreide build-diagnose gestart'
+  logScanFinished: 'Diagnose voltooid ({count} probleem/problemen gevonden)'
+  logStepDone: '{step} hersteld ({count} item(s))'
+  logStepFailed: 'Mislukt bij het herstellen van {step}'
+  logMemoryBoosted: 'RAM-limiet van instantie verhoogd naar {memory} MB'
+  repairNow: 'Geselecteerde herstellen ({count})'
+  forceRepair: 'Build-herstel forceren'
+  bannerSuccess: 'Automatisch herstel voltooid ({count} item(s) hersteld). Je build is klaar om te starten!'
+  bannerPartial: 'Herstel voltooid, maar {remaining} probleem/problemen vereisen nog aandacht.'
+  repairSuccessNotify: 'Build "{name}" is succesvol hersteld en geverifieerd.'
+  repairPartialNotify: 'Herstel voltooid met {remaining} resterende probleem/problemen.'
+
+shareProfile:
+  actionTooltip: 'Modpack-link delen'
+  title: 'Modpack-profiel delen'
+  loginRequiredTitle: 'Log in om je modpack te delen'
+  loginRequiredDescription: 'Log in met je XMCL-account om een deelbare modpack-link voor je vrienden te maken en bij te werken.'
+  scanningMods: 'Mods in dit profiel scannen...'
+  whatWillBeUploadedTitle: 'Wat wordt geüpload'
+  uploadDestinationNotice: 'Een lichtgewicht platte-tekst JSON-profiel wordt opgeslagen in de XMCL-cloud ({host}).'
+  uploadIncludes: 'Bevat: profielnaam, Minecraft {mc}- / modloader-versies en {count} downloadbare Modrinth- / CurseForge-modverwijzingen.'
+  uploadExcludes: 'Sluit uit: werelden, configuratiebestanden, resource packs en alleen-lokale mods.'
+  publicReadNotice: 'Iedereen met de link kan zonder inloggen importeren en updates synchroniseren.'
+  includedModsCount: '{count} downloadbare mod(s)'
+  skippedModsNotice: '{count} lokale mod(s) kunnen niet van Modrinth/CurseForge worden gedownload en worden overgeslagen'
+  linkReadyTitle: 'Deelbare link klaar'
+  revisionLabel: 'Rev. #{revision}'
+  copyLink: 'Link kopiëren'
+  copied: 'Gekopieerd'
+  friendPasteHint: 'Stuur deze link naar je vriend — door hem te kopiëren en naar XMCL te schakelen (of in XMCL te plakken) opent het importvenster automatisch en blijft het gesynchroniseerd.'
+  createLink: 'Deellink maken'
+  updateLink: 'Deellink bijwerken'
+  stopSharing: 'Delen stoppen'
+  confirmStopSharing: 'Stoppen bevestigen'
+  previewFailed: 'Kan profielmods niet inspecteren.'
+  publishFailed: 'Kan gedeelde profiellink niet publiceren.'
+  deleteFailed: 'Kan gedeelde profiellink niet verwijderen.'
+  upstreamUpdateAvailable: 'Update voor gedeeld profiel beschikbaar (Rev. #{revision})'
+  upstreamUpdateHint: 'Klik om modwijzigingen te bekijken en dit profiel te synchroniseren.'
+  upstreamUpToDate: 'Up-to-date met gedeeld profiel (Rev. #{revision})'
+  upstreamUpToDateHint: 'Klik om op updates te controleren of opnieuw te synchroniseren via de gedeelde link.'
+  manageMyShares: 'Mijn gedeelde profielen'
+  togetherTabTitle: 'Gedeelde profielen'
+  togetherTabDescription: 'Beheer de modpack-profiellinks die je met vrienden hebt gedeeld.'
+  noSharedLinksTitle: 'Nog geen gedeelde profielen'
+  noSharedLinksHint: 'Gebruik de knop Delen rechtsboven in een profiel om een deelbare link te maken.'
+  updatedAtLabel: 'Bijgewerkt op {time}'
+  linkedInstanceLabel: 'Gekoppeld aan: {name}'
+  overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
+  listFailed: 'Kan je gedeelde profielen niet laden.'

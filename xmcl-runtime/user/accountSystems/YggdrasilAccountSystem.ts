@@ -2,12 +2,14 @@ import { AuthorityMetadata, GameProfileAndTexture, LoginOptions, OICDLikeConfig,
 import { GameProfile, YggdrasilError, YggdrasilTexturesInfo, YggdrasilThirdPartyClient } from '@xmcl/user'
 import { LauncherApp } from '~/app'
 import { Logger } from '~/infra'
+import { getThirdPartyHttpException } from '~/infra/errors/error_normalize'
 import { isSystemError } from '@xmcl/utils'
 import { toRecord } from '~/util/object'
 import { isValidUrl } from '~/util/url'
 import { normalizeGameProfile, normalizeSkinData, transformGameProfileTexture } from '../user'
 import { UserTokenStorage } from '../userTokenStore'
 import { UserAccountSystem } from './AccountSystem'
+import { isExpectedMicrosoftOAuthError } from './MicrosoftAuthErrors'
 import { YggdrasilSeriveRegistry } from '../YggdrasilSeriveRegistry'
 import { YggdrasilOCIDAuthClient } from './YggdrasilOCIDAuthClient'
 
@@ -58,7 +60,12 @@ export class YggdrasilAccountSystem implements UserAccountSystem {
 
   async #updateSkins(client: YggdrasilThirdPartyClient, userProfile: UserProfile, signal?: AbortSignal) {
     for (const p of Object.values(userProfile.profiles)) {
-      const profile = await client.lookup(p.id, true, signal)
+      const profile = await client.lookup(p.id, true, signal).catch((error: unknown) => {
+        if (!(error instanceof YggdrasilError) || !getThirdPartyHttpException(error)) throw error
+        this.logger.warn(`Could not update Yggdrasil textures for ${p.id} (HTTP ${error.statusCode})`)
+        return undefined
+      })
+      if (profile === undefined) continue
       try {
         const transformed = transformGameProfileTexture(profile)
         userProfile.profiles[p.id] = transformed
@@ -81,6 +88,11 @@ export class YggdrasilAccountSystem implements UserAccountSystem {
       signal,
       slientOnly,
       homeAccountId: userProfile?.homeAccountId,
+    }).catch((error: unknown) => {
+      if (!(error instanceof Error) ||
+          (!isExpectedMicrosoftOAuthError(error) && error.name !== 'YggdrasilOCIDAuthClientSlientFailed')) throw error
+      // Yggdrasil OIDC uses MSAL too, but the user is not signing in to Microsoft.
+      throw new UserException({ type: 'loginGeneral' }, error.message, { cause: error })
     })
 
     const selectedProfileRaw = 'selectedProfile' in result.idTokenClaims ? result.idTokenClaims.selectedProfile as any : undefined
@@ -193,7 +205,10 @@ export class YggdrasilAccountSystem implements UserAccountSystem {
       return userProfile
     }
 
-    const valid = await client.validate(token, this.clientToken, signal)
+    const valid = await client.validate(token, this.clientToken, signal).catch((error: unknown) => {
+      if (!(error instanceof YggdrasilError) || !getThirdPartyHttpException(error)) throw error
+      throw new UserException({ type: 'loginGeneral' }, `Yggdrasil service could not validate the account (HTTP ${error.statusCode}).`, { cause: error })
+    })
 
     this.logger.log(`Validate ${userProfile.authority} user access token: ${valid ? 'valid' : 'invalid'}`)
 

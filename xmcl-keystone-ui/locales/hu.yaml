@@ -2017,12 +2017,23 @@ setting:
   darkThemeDescription: Válaszd a sötét vagy világos témát
   developerMode: Fejlesztői mód
   developerModeDescription: Fejlesztői mód a saját írt mod tesztelésére irányul
+  apiEnvironment: API-környezet
+  apiEnvironmentDescription: 'Válaszd ki, melyik XMCL háttérkörnyezethez csatlakozzon az indító. A Staging elkülönített tesztszervereket és külön fiók-munkameneteket használ; az alkalmazáshoz újraindítás szükséges.'
+  apiEnvironmentOverriddenDescription: Ebben a munkamenetben az XMCL_API_ENV környezeti változó vezérli.
+  apiEnvironmentProduction: Éles (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Csatlakozva az XMCL Staging API-khoz (api/ai/signaling-staging.xmcl.app). Kattints a Beállítások megnyitásához.
+  apiEnvironmentRestartHint: Indítsd újra az XMCL-t az új API-környezet alkalmazásához.
+  apiEnvironmentRestartNow: Újraindítás most
   disableTelemetry: Telemetria kikapcsolása
   disableTelemetryDescription: Az XMCL összegyűjti a játékindítási és a felhasználói bejelentkezési eseményeket.
   enableDedicatedGPUOptimization: Dedikált GPU hozzárendelése
   enableDedicatedGPUOptimizationDescription: Ez az opció dedikált GPU-t rendel a Minecraft folyamathoz.
   enableDiscord: Discord státusz engedélyezése
   enableDiscordDescription: Ez folyamatosan frissíti az launcher állapotát a discordra.
+  enableSandbox: Folyamat-homokozó engedélyezése
+  enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az érzékeny fájlok védelme érdekében.
   enterUrl: Írja be az URL-t
   exportSettings: Beállítások exportálása
   exportSettingsHint: Jelenlegi beállítások mentése fájlba
@@ -2151,6 +2162,16 @@ setting:
   aiAgentApiKeyNotNeeded: Nincs szükség API-kulcsra
   aiAgentApiKeyNotNeededHint: Ehhez a modellhez vagy végponthoz nincs szükség API-kulcsra.
   aiAgentCustom: Egyéni szolgáltató
+  agentControl: Ügynökvezérlés
+  agentControlDescription: Loopback MCP-kiszolgáló ezen a számítógépen. Nem jelentkezik be, és nem olvassa a fióktokeneket. Egy helyi kliens használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat.
+  agentControlEnabled: Ügynökvezérlés engedélyezése
+  agentControlEnabledDescription: A 127.0.0.1 címen figyel, amíg az indító fut. Kikapcsolása leállítja a kiszolgálót.
+  agentControlEnabledEnv: Az XMCL_AGENT_CONTROL_ENABLED felülírja ezt a kapcsolót.
+  agentControlPort: Port
+  agentControlPortDescription: A 0 szabad portot kér az operációs rendszertől. A kötött URL lent látható.
+  agentControlPortEnv: Az XMCL_AGENT_CONTROL_PORT a(z) {port} portot használja.
+  agentControlEndpoint: Végpont
+  agentControlEndpointOff: Nem figyel
   aiAgentEndpoint: API végpont
   aiAgentModel: Modell neve
   customCss:
@@ -2286,6 +2307,7 @@ shared:
   copyFailedHint: Nem sikerült a vágólapra másolni
   failed: Sikertelen
   view: Megtekintés
+  loading: 'Betöltés...'
 sidebar:
   pin: Rögzít
   unpin: Rögzítés feloldása
@@ -2925,3 +2947,97 @@ localCollection:
   noMatchingMods: Nem található a keresésnek megfelelő mod
   addToCollection: Hozzáadás a gyűjteményhez
   corrupted: A mentett gyűjtemények nem voltak olvashatók és visszaállításra kerültek. Egy biztonsági mentés készült az adatfájl mellé.
+instanceRepair:
+  disabledDependency: 'Egy lehetséges függőség telepítve van, de le van tiltva: {file}. Ellenőrizd a verzióját, mielőtt engedélyezed a Modoknál.'
+  heapOomAdvice: 'Ez a jelentés Java heap memóriahiányra (OOM) utal. Ha megismétlődik, növelés előtt ellenőrizd a memóriabeállításokat.'
+  title: 'Automatikus build-javítás'
+  statusScanning: 'Vizsgálat...'
+  statusRepairing: 'Javítás...'
+  statusIssues: '{count} hiba'
+  statusHealthy: 'Rendben'
+  checking: 'Fájlok és beállítások ellenőrzése...'
+  repairingStep: 'Fájlok javítása és visszaállítása...'
+  checkCore: 'Minecraft alap és Modloader'
+  checkLibraries: 'Könyvtárak és játékerőforrások'
+  checkJava: 'Java futtatókörnyezet'
+  checkFiles: 'Modcsomag-fájlok és jegyzék'
+  checkMods: 'Modok, függőségek és ütközések'
+  checkCrash: 'Legutóbbi összeomlási jelentés elemzése'
+  coreHealthy: 'Verzióprofil ellenőrizve ({version})'
+  coreIssuesFound: '{count} alap- vagy modloader-összetevő javítása szükséges'
+  issueUnresolvedVersion: 'Feloldatlan verzió: {version}'
+  issueCorruptedVersionJar: 'Sérült verzió JAR: {version}'
+  librariesHealthy: 'Minden könyvtár és játékerőforrás ellenőrizve'
+  librariesIssuesFound: '{libs} könyvtár- és {assets} erőforráshiba található'
+  issueLibrariesCount: '{count} hiányzó vagy sérült könyvtár'
+  issueAssetsCount: '{count} hiányzó vagy sérült erőforrás'
+  javaHealthy: 'Kompatibilis Java aktív ({version})'
+  javaIssuesFound: 'Java {major} szükséges vagy hibásan van beállítva'
+  issueJavaRequired: 'Java {major} futtatókörnyezet szükséges'
+  issueMemoryConfig: 'Érvénytelen vagy túl alacsony RAM-kiosztás'
+  filesHealthy: 'Minden modcsomag-jegyzékfájl ép'
+  filesIssuesFound: '{count} befejezetlen vagy sérült modcsomag-fájl'
+  modsHealthy: '{count} engedélyezett mod ütközés nélkül ellenőrizve'
+  modsIssuesFound: '{deps} hiányzó függőség, {conflicts} modütközés'
+  missingDepLabel: 'Hiányzó függőség'
+  duplicateModLabel: 'Duplikált mod'
+  incompatibleModLabel: 'Inkompatibilis betöltő'
+  versionConflictLabel: 'Verzióütközés'
+  crashHealthy: 'Nem észlelhető friss összeomlás'
+  crashIssuesFound: '{count} összeomlási ok azonosítva a legutóbbi jelentésben'
+  deepReinstallTitle: 'Alap és Modloader teljes újratelepítése'
+  deepReinstallDesc: 'Verzióprofil és modloader kényszerített újratelepítése, valamint minden alapfájl ellenőrzése'
+  rescan: 'Újravizsgálat'
+  fixSingle: 'Javítás'
+  copyReport: 'Jelentés másolása'
+  activityLog: 'Javítási napló'
+  logScanStarted: 'Átfogó build-diagnosztika elindítva'
+  logScanFinished: 'Diagnosztika kész ({count} hiba található)'
+  logStepDone: '{step} javítva ({count} elem)'
+  logStepFailed: 'Hiba a(z) {step} javítása közben'
+  logMemoryBoosted: 'Példány RAM-korlátja növelve: {memory} MB'
+  repairNow: 'Kijelöltek javítása ({count})'
+  forceRepair: 'Build javításának kényszerítése'
+  bannerSuccess: 'Az automatikus javítás befejeződött ({count} elem visszaállítva). A build indításra kész!'
+  bannerPartial: 'A javítás befejeződött, de {remaining} hiba még figyelmet igényel.'
+  repairSuccessNotify: 'A(z) "{name}" build sikeresen javítva és ellenőrizve.'
+  repairPartialNotify: 'A javítás befejeződött, {remaining} fennmaradó hibával.'
+
+shareProfile:
+  actionTooltip: 'Modpack-hivatkozás megosztása'
+  title: 'Modpack-profil megosztása'
+  loginRequiredTitle: 'Jelentkezz be a modpack megosztásához'
+  loginRequiredDescription: 'Jelentkezz be az XMCL-fiókoddal, hogy megosztható modpack-hivatkozást hozhass létre és frissíthess a barátaidnak.'
+  scanningMods: 'Modok vizsgálata ebben a profilban...'
+  whatWillBeUploadedTitle: 'Mi kerül feltöltésre'
+  uploadDestinationNotice: 'Egy könnyű, egyszerű szöveges JSON-profil kerül tárolásra az XMCL felhőben ({host}).'
+  uploadIncludes: 'Tartalmazza: profil neve, Minecraft {mc} / modbetöltő verziók és {count} letölthető Modrinth / CurseForge modhivatkozás.'
+  uploadExcludes: 'Nem tartalmazza: mentések, konfigurációs fájlok, erőforráscsomagok és csak helyi modok.'
+  publicReadNotice: 'Bárki, aki rendelkezik a hivatkozással, bejelentkezés nélkül importálhatja és szinkronizálhatja a frissítéseket.'
+  includedModsCount: '{count} letölthető mod'
+  skippedModsNotice: '{count} csak helyi mod nem tölthető le a Modrinth/CurseForge oldalról, ezért ki lesz hagyva'
+  linkReadyTitle: 'A megosztható hivatkozás elkészült'
+  revisionLabel: 'Verzió #{revision}'
+  copyLink: 'Hivatkozás másolása'
+  copied: 'Másolva'
+  friendPasteHint: 'Küldd el ezt a hivatkozást a barátodnak — ha kimásolja és átvált az XMCL-re (vagy beilleszti az XMCL-be), automatikusan megnyílik az importálás, és szinkronban marad.'
+  createLink: 'Megosztási hivatkozás létrehozása'
+  updateLink: 'Hivatkozás frissítése'
+  stopSharing: 'Megosztás leállítása'
+  confirmStopSharing: 'Leállítás megerősítése'
+  previewFailed: 'Nem sikerült átvizsgálni a profil modjait.'
+  publishFailed: 'Nem sikerült közzétenni a megosztott profilhivatkozást.'
+  deleteFailed: 'Nem sikerült törölni a megosztott profilhivatkozást.'
+  upstreamUpdateAvailable: 'Frissítés érhető el a megosztott profilhoz (Verzió #{revision})'
+  upstreamUpdateHint: 'Kattints a modváltozások megtekintéséhez és a profil szinkronizálásához.'
+  upstreamUpToDate: 'Naprakész a megosztott profillal (Verzió #{revision})'
+  upstreamUpToDateHint: 'Kattints a frissítések ellenőrzéséhez vagy az újraszinkronizáláshoz.'
+  manageMyShares: 'Megosztott profiljaim'
+  togetherTabTitle: 'Megosztott profilok'
+  togetherTabDescription: 'Kezeld a barátaiddal megosztott modpack-profilok hivatkozásait.'
+  noSharedLinksTitle: 'Még nincs megosztott profil'
+  noSharedLinksHint: 'Használd bármely profil jobb felső sarkában a Megosztás gombot egy hivatkozás létrehozásához.'
+  updatedAtLabel: 'Frissítve: {time}'
+  linkedInstanceLabel: 'Kapcsolva ehhez: {name}'
+  overwriteWithCurrent: 'Frissítés innen: „{name}”'
+  listFailed: 'Nem sikerült betölteni a megosztott profiljaidat.'

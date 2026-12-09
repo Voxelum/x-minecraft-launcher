@@ -2084,12 +2084,23 @@ setting:
   devModeLabel: தேவ்
   developerMode: டெவலப்பர் பயன்முறை
   developerModeDescription: டெவலப்பர் பயன்முறை என்பது உங்கள் சொந்த மோட்களைச் சோதிப்பதற்கானது
+  apiEnvironment: API சூழல்
+  apiEnvironmentDescription: இணைக்க வேண்டிய XMCL பின்தளச் சூழலைத் தேர்ந்தெடுக்கவும். Staging தனிமைப்படுத்தப்பட்ட சோதனை சேவையகங்களையும் தனி கணக்கு அமர்வுகளையும் பயன்படுத்துகிறது; நடைமுறைப்படுத்த மறுதொடக்கம் தேவை.
+  apiEnvironmentOverriddenDescription: இந்த அமர்வுக்கு XMCL_API_ENV சூழல் மாறியால் கட்டுப்படுத்தப்படுகிறது.
+  apiEnvironmentProduction: உற்பத்தி (xmcl.app)
+  apiEnvironmentStaging: 'சோதனை (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API-களுடன் இணைக்கப்பட்டுள்ளது (api/ai/signaling-staging.xmcl.app). அமைப்புகளைத் திறக்க கிளிக் செய்யவும்.
+  apiEnvironmentRestartHint: புதிய API சூழலை நடைமுறைப்படுத்த XMCL-ஐ மறுதொடக்கம் செய்யவும்.
+  apiEnvironmentRestartNow: இப்போது மறுதொடக்கம் செய்
   disableTelemetry: டெலிமெட்ரியை முடக்கு
   disableTelemetryDescription: XMCL விளையாட்டு தொடக்கம் மற்றும் பயனர் உள்நுழைவு நிகழ்வுகளைச் சேகரிக்கும்.
   enableDedicatedGPUOptimization: பிரத்யேக GPU-வை ஒதுக்கு
   enableDedicatedGPUOptimizationDescription: இந்த விருப்பம் மைன்கிராஃப்ட் செயல்முறைக்கு பிரத்யேக GPU-வை ஒதுக்கும்.
   enableDiscord: டிஸ்கார்ட் பிரசன்ஸை இயக்கு
   enableDiscordDescription: இது துவக்கியில் டிஸ்கார்ட் நிலையை மேம்படுத்தும்
+  enableSandbox: செயல்முறை சாண்ட்பாக்ஸை இயக்கு
+  enableSandboxDescription: முக்கியமான கோப்புகளைப் பாதுகாக்க OS சாண்ட்பாக்சிங் (AppContainer / Seatbelt / Bubblewrap) மூலம் Minecraft செயல்முறைகளைத் தனிமைப்படுத்துக.
   enterUrl: URL ஐ உள்ளிடவும்
   exportSettings: அமைப்புகளை ஏற்றுமதி செய்
   exportSettingsHint: உங்கள் தற்போதைய அமைப்புகளை ஒரு கோப்பில் சேமிக்கவும்
@@ -2231,6 +2242,16 @@ setting:
   aiAgentApiKeyStored: விசை சேமிக்கப்பட்டது - மாற்ற தட்டச்சு செய்யவும்
   aiAgentBuiltin: உள்ளமைக்கப்பட்டவை (Built-in)
   aiAgentCustom: தனிப்பயன்
+  agentControl: முகவர் கட்டுப்பாடு
+  agentControlDescription: இந்த கணினியில் உள்ள லூப்பேக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படிக்காது. உள்ளூர் கிளையன்ட் துவக்கியின் இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றுள் உள்ள கோப்புகளைத் திருத்தலாம்.
+  agentControlEnabled: முகவர் கட்டுப்பாட்டை இயக்கு
+  agentControlEnabledDescription: துவக்கி இயங்கும்போது 127.0.0.1-இல் கவனிக்கும். இதை அணைத்தால் சேவையகம் நிற்கும்.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED இந்த நிலைமாற்றியை மீறுகிறது.
+  agentControlPort: போர்ட்
+  agentControlPortDescription: 0 இயக்க முறைமையிடம் காலியான போர்ட்டைக் கேட்கும். பிணைக்கப்பட்ட URL கீழே காட்டப்படும்.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT போர்ட் {port}-ஐப் பயன்படுத்துகிறது.
+  agentControlEndpoint: முடிவுப்புள்ளி
+  agentControlEndpointOff: கவனிக்கவில்லை
   appImageUpdateMode: AppImage புதுப்பிப்பு மேலாண்மை
   appImageExternalMode: வெளிப்புற மேலாளர் / கைமுறை மாற்றம் (இயல்புநிலை)
   appImageSelfMode: XMCL சுய மேலாண்மை (இந்த AppImage எனக்கு சொந்தமானது)
@@ -2339,6 +2360,7 @@ shared:
   unused: பயன்படுத்தப்படாதது
   failed: தோல்வியடைந்தது
   view: பார்
+  loading: 'ஏற்றுகிறது...'
 sidebar:
   pin: பின் செய்
   unpin: பின் நீக்கு
@@ -2867,3 +2889,97 @@ localCollection:
   alreadyInCollection: சேர்க்கப்பட்டது
   noMatchingMods: உங்கள் தேடலுடன் எந்த மாட்களும் பொருந்தவில்லை
   addSelectedMods: '{count} மாட்களைச் சேர்'
+instanceRepair:
+  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
+  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  title: Automatic Build Repair
+  statusScanning: Scanning...
+  statusRepairing: Repairing...
+  statusIssues: '{count} Issues'
+  statusHealthy: Healthy
+  checking: Checking files and configuration...
+  repairingStep: Repairing and restoring files...
+  checkCore: Minecraft Core & Modloader
+  checkLibraries: Libraries & Game Assets
+  checkJava: Java Runtime Environment
+  checkFiles: Modpack Files & Manifest
+  checkMods: Mods, Dependencies & Conflicts
+  checkCrash: Latest Crash Report Analysis
+  coreHealthy: 'Version profile verified ({version})'
+  coreIssuesFound: '{count} core or modloader component(s) need repair'
+  issueUnresolvedVersion: 'Unresolved version: {version}'
+  issueCorruptedVersionJar: 'Corrupted version JAR: {version}'
+  librariesHealthy: All libraries and game assets verified
+  librariesIssuesFound: '{libs} library and {assets} asset issue(s) found'
+  issueLibrariesCount: '{count} missing or corrupted libraries'
+  issueAssetsCount: '{count} missing or corrupted assets'
+  javaHealthy: 'Compatible Java active ({version})'
+  javaIssuesFound: 'Java {major} is required or misconfigured'
+  issueJavaRequired: 'Requires Java {major} runtime'
+  issueMemoryConfig: Invalid or low RAM allocation
+  filesHealthy: All modpack manifest files are intact
+  filesIssuesFound: '{count} unfinished or corrupted modpack file(s)'
+  modsHealthy: '{count} enabled mod(s) verified without conflicts'
+  modsIssuesFound: '{deps} missing dependencies, {conflicts} mod conflict(s)'
+  missingDepLabel: Missing dependency
+  duplicateModLabel: Duplicate mod
+  incompatibleModLabel: Incompatible loader
+  versionConflictLabel: Version conflict
+  crashHealthy: No recent crash issues detected
+  crashIssuesFound: '{count} crash cause(s) identified in latest report'
+  deepReinstallTitle: Deep Reinstall Core & Modloader
+  deepReinstallDesc: Force reinstall version profile, modloader, and verify all core game files
+  rescan: Re-scan
+  fixSingle: Fix
+  copyReport: Copy Report
+  activityLog: Repair Log
+  logScanStarted: Started comprehensive build diagnostics
+  logScanFinished: 'Diagnostics complete ({count} issue(s) found)'
+  logStepDone: 'Repaired {step} ({count} item(s))'
+  logStepFailed: 'Failed while repairing {step}'
+  logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
+  repairNow: 'Repair Selected ({count})'
+  forceRepair: Force Repair Build
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
+  bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
+  repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
+  repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
+
+shareProfile:
+  actionTooltip: 'மாட்பேக் இணைப்பைப் பகிர்'
+  title: 'மாட்பேக் சுயவிவரத்தைப் பகிர்'
+  loginRequiredTitle: 'மாட்பேக்கைப் பகிர உள்நுழையவும்'
+  loginRequiredDescription: 'உங்கள் நண்பர்களுக்குப் பகிரக்கூடிய மாட்பேக் இணைப்பை உருவாக்கவும் புதுப்பிக்கவும் XMCL கணக்கில் உள்நுழையவும்.'
+  scanningMods: 'இந்த சுயவிவரத்தில் உள்ள மாட்களை ஸ்கேன் செய்கிறது...'
+  whatWillBeUploadedTitle: 'என்ன பதிவேற்றப்படும்'
+  uploadDestinationNotice: 'இலகுவான உரை JSON சுயவிவரம் XMCL கிளவுடில் ({host}) சேமிக்கப்படும்.'
+  uploadIncludes: 'உள்ளடக்கியவை: சுயவிவரப் பெயர், Minecraft {mc} / மாட் லோடர் பதிப்புகள், மற்றும் Modrinth / CurseForge-இலிருந்து பதிவிறக்கக்கூடிய {count} மாட் குறிப்புகள்.'
+  uploadExcludes: 'தவிர்க்கப்பட்டவை: சேமிப்பு உலகங்கள், அமைப்புக் கோப்புகள், வளத் தொகுப்புகள் மற்றும் உள்ளூர் மாட்கள்.'
+  publicReadNotice: 'இணைப்பு உள்ள எவரும் உள்நுழையாமலேயே இறக்குமதி செய்து புதுப்பிப்புகளை ஒத்திசைக்கலாம்.'
+  includedModsCount: '{count} பதிவிறக்கக்கூடிய மாட்கள்'
+  skippedModsNotice: '{count} உள்ளூர் மாட்களை Modrinth/CurseForge-இலிருந்து பதிவிறக்க முடியாது; அவை தவிர்க்கப்படும்'
+  linkReadyTitle: 'பகிர்வு இணைப்பு தயார்'
+  revisionLabel: 'பதிப்பு #{revision}'
+  copyLink: 'இணைப்பை நகலெடு'
+  copied: 'நகலெடுக்கப்பட்டது'
+  friendPasteHint: 'இந்த இணைப்பை உங்கள் நண்பருக்கு அனுப்புங்கள் — அதை நகலெடுத்து XMCL-க்கு மாறினால் (அல்லது XMCL-இல் ஒட்டினால்) இறக்குமதி சாளரம் தானாகவே திறந்து ஒத்திசைவில் இருக்கும்.'
+  createLink: 'பகிர்வு இணைப்பை உருவாக்கு'
+  updateLink: 'இணைப்பைப் புதுப்பி'
+  stopSharing: 'பகிர்வை நிறுத்து'
+  confirmStopSharing: 'நிறுத்துவதை உறுதிசெய்'
+  previewFailed: 'சுயவிவர மாட்களை ஆய்வு செய்ய முடியவில்லை.'
+  publishFailed: 'பகிர்ந்த சுயவிவர இணைப்பை வெளியிட முடியவில்லை.'
+  deleteFailed: 'பகிர்ந்த சுயவிவர இணைப்பை நீக்க முடியவில்லை.'
+  upstreamUpdateAvailable: 'பகிர்ந்த சுயவிவரப் புதுப்பிப்பு உள்ளது (பதிப்பு #{revision})'
+  upstreamUpdateHint: 'மாட் மாற்றங்களைப் பார்த்து இந்த சுயவிவரத்தை ஒத்திசைக்க கிளிக் செய்யவும்.'
+  upstreamUpToDate: 'பகிர்ந்த சுயவிவரத்துடன் புதுப்பித்த நிலையில் உள்ளது (பதிப்பு #{revision})'
+  upstreamUpToDateHint: 'புதுப்பிப்புகளைச் சரிபார்க்க அல்லது பகிர்ந்த இணைப்பிலிருந்து மீண்டும் ஒத்திசைக்க கிளிக் செய்யவும்.'
+  manageMyShares: 'எனது பகிர்ந்த சுயவிவரங்கள்'
+  togetherTabTitle: 'பகிர்ந்த சுயவிவரங்கள்'
+  togetherTabDescription: 'நண்பர்களுடன் நீங்கள் பகிர்ந்த மாட்பேக் சுயவிவர இணைப்புகளை நிர்வகிக்கவும்.'
+  noSharedLinksTitle: 'பகிர்ந்த சுயவிவரங்கள் எதுவுமில்லை'
+  noSharedLinksHint: 'பகிர்வு இணைப்பை உருவாக்க எந்த சுயவிவரத்தின் மேல்-வலது மூலையில் உள்ள பகிர் பொத்தானைப் பயன்படுத்தவும்.'
+  updatedAtLabel: 'புதுப்பிக்கப்பட்டது: {time}'
+  linkedInstanceLabel: 'இணைக்கப்பட்டது: {name}'
+  overwriteWithCurrent: '"{name}" இலிருந்து புதுப்பி'
+  listFailed: 'உங்கள் பகிர்ந்த சுயவிவரங்களை ஏற்ற முடியவில்லை.'

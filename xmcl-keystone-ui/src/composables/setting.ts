@@ -53,6 +53,11 @@ export function useUpdateSettings() {
 
 export const kSettingsState: InjectionKey<ReturnType<typeof useSettingsState>> = Symbol('Settings')
 
+export const kGlobalLaunchOptionsDraft: InjectionKey<{
+  vmOptions: Ref<string>
+  prependCommand: Ref<string>
+}> = Symbol('GlobalLaunchOptionsDraft')
+
 export function useSettingsState() {
   const { getSettings } = useService(BaseServiceKey)
   return useState(getSettings, Settings)
@@ -68,6 +73,7 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
     () => state.value?.globalPreferredJavaVendor ?? 'default',
   )
   const globalMcOptions = computed(() => state.value?.globalMcOptions ?? [])
+  const globalVmOptions = computed(() => state.value?.globalVmOptions ?? [])
   const globalFastLaunch = computed(() => state.value?.globalFastLaunch ?? false)
   const globalHideLauncher = computed(() => state.value?.globalHideLauncher ?? false)
   const globalShowLog = computed(() => state.value?.globalShowLog ?? false)
@@ -76,17 +82,20 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
   )
   const globalDisableElyByAuthlib = computed(() => state.value?.globalDisableElyByAuthlib ?? false)
   const globalSyncGameLanguage = computed(() => state.value?.globalSyncGameLanguage ?? false)
+  const globalPrependCommand = computed(() => state.value?.globalPrependCommand ?? '')
   const globalPreExecuteCommand = computed(() => state.value?.globalPreExecuteCommand ?? '')
   const globalEnv = computed(() => state.value?.globalEnv ?? {})
   const globalResolution = computed(() => state.value?.globalResolution)
   const setGlobalSettings = (setting: {
     globalMcOptions: string[]
+    globalVmOptions?: string[]
     globalFastLaunch: boolean
     globalHideLauncher: boolean
     globalShowLog: boolean
     globalDisableAuthlibInjector: boolean
     globalDisableElyByAuthlib: boolean
     globalSyncGameLanguage?: boolean
+    globalPrependCommand?: string
     globalPreExecuteCommand: string
     globalEnv: Record<string, string>
     globalResolution: { width?: number; height?: number; fullscreen?: boolean; monitor?: string }
@@ -99,6 +108,8 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
     globalAssignMemory: boolean | 'auto'
     globalJava: string
     globalPreferredJavaVendor: string
+    globalVmOptions?: string[]
+    globalPrependCommand?: string
   }) => {
     if (!state.value) throw new Error('Global settings are not available')
     await state.value.globalJavaSetting(setting)
@@ -112,12 +123,14 @@ export function useGlobalSettings({ state } = injection(kSettingsState)) {
     globalPreferredJavaVendor,
     defaultPreferredJavaVendor,
     globalMcOptions,
+    globalVmOptions,
     globalFastLaunch,
     globalHideLauncher,
     globalShowLog,
     globalDisableAuthlibInjector,
     globalDisableElyByAuthlib,
     globalSyncGameLanguage,
+    globalPrependCommand,
     globalPreExecuteCommand,
     globalEnv,
     globalResolution,
@@ -204,6 +217,10 @@ export function useSettings() {
     get: () => state.value?.enableDedicatedGPUOptimization ?? false,
     set: (v) => state.value?.enableDedicatedGPUOptimizationSet(v),
   })
+  const enableSandbox = computed({
+    get: () => state.value?.enableSandbox ?? false,
+    set: (v) => state.value?.enableSandboxSet(v),
+  })
   const apiSetsPreference = computed({
     get: () => state.value?.apiSetsPreference ?? '',
     set: (v) => state.value?.apiSetsPreferenceSet(v),
@@ -222,6 +239,10 @@ export function useSettings() {
   const developerMode = computed({
     get: () => state.value?.developerMode ?? false,
     set: (v) => state.value?.developerModeSet(v),
+  })
+  const apiEnvironment = computed({
+    get: () => state.value?.apiEnvironment ?? 'production',
+    set: (v) => state.value?.apiEnvironmentSet(v),
   })
   const disableTelemetry = computed({
     get: () => state.value?.disableTelemetry ?? false,
@@ -273,8 +294,10 @@ export function useSettings() {
 
   return {
     enableDedicatedGPUOptimization,
+    enableSandbox,
     streamerMode,
     developerMode,
+    apiEnvironment,
     httpProxyEnabled,
     enableDiscord,
     quickActionShortcut,

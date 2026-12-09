@@ -2114,12 +2114,23 @@ setting:
   darkThemeDescription: Wybierz ciemny lub jasny motyw
   developerMode: Tryb dewelopera
   developerModeDescription: Tryb deweloperski jest przeznaczony do testowania własnych modów
+  apiEnvironment: Środowisko API
+  apiEnvironmentDescription: 'Wybierz środowisko backendu XMCL, z którym chcesz się połączyć. Staging używa odizolowanych serwerów testowych i osobnych sesji konta; zastosowanie wymaga ponownego uruchomienia.'
+  apiEnvironmentOverriddenDescription: Kontrolowane przez zmienną środowiskową XMCL_API_ENV dla tej sesji.
+  apiEnvironmentProduction: Produkcja (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Połączono z API XMCL Staging (api/ai/signaling-staging.xmcl.app). Kliknij, aby otworzyć Ustawienia.'
+  apiEnvironmentRestartHint: 'Uruchom ponownie XMCL, aby zastosować nowe środowisko API.'
+  apiEnvironmentRestartNow: Uruchom ponownie teraz
   disableTelemetry: Wyłącz telemetrię
   disableTelemetryDescription: XMCL będzie zbierać zdarzenia uruchomienia gry i logowania użytkownika.
   enableDedicatedGPUOptimization: Przypisanie dedykowanego układu GPU
   enableDedicatedGPUOptimizationDescription: Ta opcja przypisze dedykowany procesor graficzny do procesu Minecraft.
   enableDiscord: Włącz obecność Discord
   enableDiscordDescription: Spowoduje to aktualizację statusu programu uruchamiającego na discord
+  enableSandbox: Włącz piaskownicę procesów
+  enableSandboxDescription: Izoluj procesy Minecrafta za pomocą piaskownicy systemu operacyjnego (AppContainer / Seatbelt / Bubblewrap), aby chronić wrażliwe pliki.
   enterUrl: Wpisz adres URL
   exportSettings: Eksportuj ustawienia
   exportSettingsHint: Zapisz bieżące ustawienia do pliku
@@ -2244,6 +2255,16 @@ setting:
   aiAgentApiKeyNotNeeded: Klucz API nie jest wymagany
   aiAgentApiKeyNotNeededHint: Ten model lub endpoint nie wymaga klucza API.
   aiAgentCustom: Własny dostawca
+  agentControl: Sterowanie agentem
+  agentControlDescription: Serwer MCP na interfejsie loopback na tym komputerze. Nie loguje się i nie odczytuje tokenów konta. Lokalny klient może używać instancji launchera i edytować pliki w nich.
+  agentControlEnabled: Włącz sterowanie agentem
+  agentControlEnabledDescription: Nasłuchuje na 127.0.0.1, gdy launcher działa. Wyłączenie zatrzymuje serwer.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED zastępuje ten przełącznik.
+  agentControlPort: Port
+  agentControlPortDescription: 0 prosi system o wolny port. Przypisany adres URL jest poniżej.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT używa portu {port}.
+  agentControlEndpoint: Punkt końcowy
+  agentControlEndpointOff: Nie nasłuchuje
   aiAgentEndpoint: Adres endpointu API
   aiAgentModel: Nazwa modelu
   devModeLabel: Tryb programisty
@@ -2363,6 +2384,7 @@ shared:
   'yes': 'Tak'
   delete: Usuń
   view: Zobacz
+  loading: 'Ładowanie...'
 sidebar:
   pin: Przypnij
   unpin: Odepnij
@@ -2912,3 +2934,97 @@ versionType:
   beta: Beta
   name: Status
   release: Wydanie
+instanceRepair:
+  disabledDependency: 'Możliwa zależność jest zainstalowana, ale wyłączona: {file}. Sprawdź jej wersję przed włączeniem w sekcji Mody.'
+  heapOomAdvice: 'Ten raport wskazuje na brak pamięci sterty Java (OOM). Jeśli problem się powtarza, sprawdź ustawienia pamięci przed jej zwiększeniem.'
+  title: 'Automatyczna naprawa paczki'
+  statusScanning: 'Skanowanie...'
+  statusRepairing: 'Naprawianie...'
+  statusIssues: 'Problemy: {count}'
+  statusHealthy: 'Sprawny'
+  checking: 'Sprawdzanie plików i konfiguracji...'
+  repairingStep: 'Naprawianie i przywracanie plików...'
+  checkCore: 'Rdzeń Minecraft i Modloader'
+  checkLibraries: 'Biblioteki i zasoby gry'
+  checkJava: 'Środowisko uruchomieniowe Java'
+  checkFiles: 'Pliki paczki modów i manifest'
+  checkMods: 'Mody, zależności i konflikty'
+  checkCrash: 'Analiza najnowszego raportu o awarii'
+  coreHealthy: 'Profil wersji zweryfikowany ({version})'
+  coreIssuesFound: 'Komponenty rdzenia lub modloadera wymagające naprawy: {count}'
+  issueUnresolvedVersion: 'Nierozwiązana wersja: {version}'
+  issueCorruptedVersionJar: 'Uszkodzony plik JAR wersji: {version}'
+  librariesHealthy: 'Wszystkie biblioteki i zasoby gry zweryfikowane'
+  librariesIssuesFound: 'Znaleziono {libs} problemów z bibliotekami i {assets} z zasobami'
+  issueLibrariesCount: 'Brakujące lub uszkodzone biblioteki: {count}'
+  issueAssetsCount: 'Brakujące lub uszkodzone zasoby: {count}'
+  javaHealthy: 'Aktywna zgodna wersja Java ({version})'
+  javaIssuesFound: 'Wymagana Java {major} lub błędna konfiguracja'
+  issueJavaRequired: 'Wymagane środowisko Java {major}'
+  issueMemoryConfig: 'Nieprawidłowy lub zbyt niski przydział RAM'
+  filesHealthy: 'Wszystkie pliki manifestu paczki są kompletne'
+  filesIssuesFound: 'Niekompletne lub uszkodzone pliki paczki: {count}'
+  modsHealthy: 'Zweryfikowano {count} włączonych modów bez konfliktów'
+  modsIssuesFound: 'Brakujące zależności: {deps}, konflikty modów: {conflicts}'
+  missingDepLabel: 'Brakująca zależność'
+  duplicateModLabel: 'Zduplikowany mod'
+  incompatibleModLabel: 'Niezgodny loader'
+  versionConflictLabel: 'Konflikt wersji'
+  crashHealthy: 'Nie wykryto ostatnich awarii'
+  crashIssuesFound: 'W najnowszym raporcie wykryto przyczyny awarii: {count}'
+  deepReinstallTitle: 'Głęboka reinstalacja rdzenia i modloadera'
+  deepReinstallDesc: 'Wymuś ponowną instalację profilu wersji, modloadera i zweryfikuj wszystkie główne pliki gry'
+  rescan: 'Skanuj ponownie'
+  fixSingle: 'Napraw'
+  copyReport: 'Kopiuj raport'
+  activityLog: 'Dziennik naprawy'
+  logScanStarted: 'Rozpoczęto pełną diagnostykę paczki'
+  logScanFinished: 'Diagnostyka zakończona (znaleziono problemów: {count})'
+  logStepDone: 'Naprawiono {step} (elementów: {count})'
+  logStepFailed: 'Błąd podczas naprawiania {step}'
+  logMemoryBoosted: 'Zwiększono limit RAM instancji do {memory} MB'
+  repairNow: 'Napraw zaznaczone ({count})'
+  forceRepair: 'Wymuś naprawę paczki'
+  bannerSuccess: 'Automatyczna naprawa zakończona (przywrócono elementów: {count}). Paczka jest gotowa do uruchomienia!'
+  bannerPartial: 'Naprawa zakończona, ale {remaining} problem(ów) nadal wymaga uwagi.'
+  repairSuccessNotify: 'Paczka "{name}" została pomyślnie naprawiona i zweryfikowana.'
+  repairPartialNotify: 'Naprawa zakończona. Pozostałe problemy: {remaining}.'
+
+shareProfile:
+  actionTooltip: 'Udostępnij link do paczki modów'
+  title: 'Udostępnij profil paczki modów'
+  loginRequiredTitle: 'Zaloguj się, aby udostępnić paczkę modów'
+  loginRequiredDescription: 'Zaloguj się na konto XMCL, aby tworzyć i aktualizować link do paczki modów dla znajomych.'
+  scanningMods: 'Skanowanie modów w tym profilu...'
+  whatWillBeUploadedTitle: 'Co zostanie przesłane'
+  uploadDestinationNotice: 'Lekki plik tekstowy JSON z profilem zostanie zapisany w chmurze XMCL ({host}).'
+  uploadIncludes: 'Zawiera: nazwę profilu, wersje Minecrafta {mc} / loadera modów oraz {count} odnośników do modów z Modrinth / CurseForge.'
+  uploadExcludes: 'Nie zawiera: zapisów światów, plików konfiguracyjnych, paczek zasobów ani modów tylko lokalnych.'
+  publicReadNotice: 'Każdy z linkiem może zaimportować i synchronizować aktualizacje bez logowania.'
+  includedModsCount: '{count} modów do pobrania'
+  skippedModsNotice: '{count} lokalnych modów nie można pobrać z Modrinth/CurseForge i zostaną pominięte'
+  linkReadyTitle: 'Link do udostępnienia gotowy'
+  revisionLabel: 'Wersja #{revision}'
+  copyLink: 'Kopiuj link'
+  copied: 'Skopiowano'
+  friendPasteHint: 'Wyślij ten link znajomemu — skopiowanie go i przełączenie na XMCL (lub wklejenie w XMCL) automatycznie otworzy okno importu i utrzyma synchronizację.'
+  createLink: 'Utwórz link udostępniania'
+  updateLink: 'Zaktualizuj link'
+  stopSharing: 'Zatrzymaj udostępnianie'
+  confirmStopSharing: 'Potwierdź zatrzymanie'
+  previewFailed: 'Nie udało się sprawdzić modów profilu.'
+  publishFailed: 'Nie udało się opublikować linku do profilu.'
+  deleteFailed: 'Nie udało się usunąć linku do profilu.'
+  upstreamUpdateAvailable: 'Dostępna aktualizacja udostępnionego profilu (Wersja #{revision})'
+  upstreamUpdateHint: 'Kliknij, aby przejrzeć zmiany modów i zsynchronizować ten profil.'
+  upstreamUpToDate: 'Zsynchronizowano z udostępnionym profilem (Wersja #{revision})'
+  upstreamUpToDateHint: 'Kliknij, aby sprawdzić aktualizacje lub ponownie zsynchronizować z linku.'
+  manageMyShares: 'Moje udostępnione profile'
+  togetherTabTitle: 'Udostępnione profile'
+  togetherTabDescription: 'Zarządzaj linkami do profili paczek modów udostępnionych znajomym.'
+  noSharedLinksTitle: 'Brak udostępnionych profili'
+  noSharedLinksHint: 'Użyj przycisku Udostępnij w prawym górnym rogu dowolnego profilu, aby utworzyć link.'
+  updatedAtLabel: 'Zaktualizowano {time}'
+  linkedInstanceLabel: 'Powiązano z: {name}'
+  overwriteWithCurrent: 'Zaktualizuj z „{name}”'
+  listFailed: 'Nie udało się wczytać udostępnionych profili.'

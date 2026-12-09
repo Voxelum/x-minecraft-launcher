@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useForgeVersions } from '@/composables/version'
+import { pickLatestForge } from '@xmcl/instance'
 import { ForgeVersion } from '@xmcl/runtime-api'
 import VersionInput, { VersionItem } from './VersionInput.vue'
 import { BuiltinImages } from '../constant'
@@ -39,7 +40,7 @@ const items = computed(() => {
     })
   return result
 })
-const latestVersion = computed(() => versions.value?.find(v => v.type === 'latest')?.version ?? items.value[0]?.name ?? '')
+const latestVersion = computed(() => pickLatestForge(versions.value ?? []) ?? '')
 
 const emit = defineEmits<{
   (event: 'input', value: string): void

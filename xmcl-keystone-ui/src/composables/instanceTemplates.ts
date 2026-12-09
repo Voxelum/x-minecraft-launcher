@@ -17,6 +17,9 @@ export type AddInstanceDialogParameter = {
   format: 'modpack'
   path: string
 } | {
+  format: 'xmcl-profile'
+  url: string
+} | {
   format: 'url'
   url: string
 } | string

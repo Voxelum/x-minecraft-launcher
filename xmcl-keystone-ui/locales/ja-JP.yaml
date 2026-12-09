@@ -2058,12 +2058,23 @@ setting:
   devModeLabel: 開発
   developerMode: 開発者モード
   developerModeDescription: あなたの作成したModを簡単に試せます
+  apiEnvironment: API 環境
+  apiEnvironmentDescription: 接続先の XMCL バックエンド環境を選択します。Staging では独立したテストサーバーとアカウントセッションが使用され、反映には再起動が必要です。
+  apiEnvironmentOverriddenDescription: このセッションでは環境変数 XMCL_API_ENV によって制御されています。
+  apiEnvironmentProduction: 本番環境 (xmcl.app)
+  apiEnvironmentStaging: 'ステージング環境 (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API (api/ai/signaling-staging.xmcl.app) に接続中です。クリックして設定を開きます。
+  apiEnvironmentRestartHint: 新しい API 環境を適用するには XMCL を再起動してください。
+  apiEnvironmentRestartNow: 今すぐ再起動
   disableTelemetry: テレメトリを無効化
   disableTelemetryDescription: XMCLはゲームの立ち上げとユーザーイベントを収集します
   enableDedicatedGPUOptimization: 外部GPUを使用
   enableDedicatedGPUOptimizationDescription: Minecraftのプロセスに外部GPUを割り当てます
   enableDiscord: Discord RPCを有効化
   enableDiscordDescription: XMCLでのリッチプレゼンス
+  enableSandbox: プロセスサンドボックスを有効にする
+  enableSandboxDescription: OSのサンドボックス機能（AppContainer / Seatbelt / Bubblewrap）を使用してMinecraftプロセスを隔離し、機密ファイルを保護します。
   enterUrl: URLを入力してください
   exportSettings: 設定をエクスポート
   exportSettingsHint: 現在の設定をファイルに保存
@@ -2215,6 +2226,16 @@ setting:
   aiAgentApiKeyStored: キーが保存されました - 入力して置き換え
   aiAgentBuiltin: 内蔵
   aiAgentCustom: カスタム
+  agentControl: エージェント制御
+  agentControlDescription: このコンピュータ上のループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。ローカルのクライアントはランチャーのインスタンスを使い、その中のファイルを編集できます。
+  agentControlEnabled: エージェント制御を有効にする
+  agentControlEnabledDescription: ランチャーの実行中は 127.0.0.1 で待ち受けます。オフにするとサーバーは停止します。
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED がこのスイッチを上書きします。
+  agentControlPort: ポート
+  agentControlPortDescription: 0 にすると OS が空いているポートを割り当てます。割り当てられた URL は下に表示されます。
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT がポート {port} を使用しています。
+  agentControlEndpoint: エンドポイント
+  agentControlEndpointOff: 待ち受けていません
   appImageUpdateMode: AppImage 更新管理方式
   appImageExternalMode: 外部マネージャー / 手動置換（デフォルト）
   appImageSelfMode: XMCL セルフマネージド（自身で AppImage を管理）
@@ -2326,6 +2347,7 @@ shared:
   unused: 未使用
   failed: 失敗
   view: 表示
+  loading: '読み込み中...'
 sidebar:
   pin: ピン留めする
   unpin: 固定を解除する
@@ -2915,3 +2937,97 @@ localCollection:
   alreadyInCollection: 追加済み
   noMatchingMods: 検索に一致するModはありません
   addSelectedMods: '{count} 個のModを追加'
+instanceRepair:
+  disabledDependency: '必要な可能性がある依存関係がインストールされていますが無効です：{file}。Mods 画面でバージョンを確認してから有効にしてください。'
+  heapOomAdvice: 'このレポートは Java ヒープ OOM を示しています。再発する場合は、ヒープを増やす前にメモリ設定を確認してください。'
+  title: '自動ビルド修復'
+  statusScanning: 'スキャン中...'
+  statusRepairing: '修復中...'
+  statusIssues: '{count} 件の問題'
+  statusHealthy: '正常'
+  checking: 'ファイルと設定を確認中...'
+  repairingStep: 'ファイルを修復・復元中...'
+  checkCore: 'Minecraft コアと MOD ローダー'
+  checkLibraries: 'ライブラリとゲームアセット'
+  checkJava: 'Java ランタイム環境'
+  checkFiles: 'MOD パックファイルとマニフェスト'
+  checkMods: 'MOD、依存関係と競合'
+  checkCrash: '最新のクラッシュレポート分析'
+  coreHealthy: 'バージョンプロファイル確認済み（{version}）'
+  coreIssuesFound: '{count} 個のコアまたは MOD ローダーコンポーネントの修復が必要です'
+  issueUnresolvedVersion: '未解決のバージョン：{version}'
+  issueCorruptedVersionJar: '破損したバージョン JAR：{version}'
+  librariesHealthy: 'すべてのライブラリとゲームアセットが確認済みです'
+  librariesIssuesFound: '{libs} 個のライブラリと {assets} 個のアセットに問題が見つかりました'
+  issueLibrariesCount: '{count} 個の欠落または破損したライブラリ'
+  issueAssetsCount: '{count} 個の欠落または破損したアセット'
+  javaHealthy: '互換性のある Java が有効です（{version}）'
+  javaIssuesFound: 'Java {major} が必要か、設定に誤りがあります'
+  issueJavaRequired: 'Java {major} ランタイムが必要です'
+  issueMemoryConfig: '無効または低すぎる RAM 割り当て'
+  filesHealthy: 'すべての MOD パックマニフェストファイルは正常です'
+  filesIssuesFound: '{count} 個の未完了または破損した MOD パックファイル'
+  modsHealthy: '{count} 個の有効な MOD が競合なしで確認されました'
+  modsIssuesFound: '{deps} 個の欠落依存関係、{conflicts} 個の MOD 競合'
+  missingDepLabel: '欠落依存関係'
+  duplicateModLabel: '重複 MOD'
+  incompatibleModLabel: '非互換ローダー'
+  versionConflictLabel: 'バージョン競合'
+  crashHealthy: '最近のクラッシュ問題は検出されませんでした'
+  crashIssuesFound: '最新レポートで {count} 個のクラッシュ原因を特定しました'
+  deepReinstallTitle: 'コアと MOD ローダーの完全再インストール'
+  deepReinstallDesc: 'バージョンプロファイルと MOD ローダーを強制再インストールし、すべてのコアゲームファイルを検証します'
+  rescan: '再スキャン'
+  fixSingle: '修復'
+  copyReport: 'レポートをコピー'
+  activityLog: '修復ログ'
+  logScanStarted: '包括的なビルド診断を開始しました'
+  logScanFinished: '診断完了（{count} 件の問題を検出）'
+  logStepDone: '{step} を修復しました（{count} 件）'
+  logStepFailed: '{step} の修復に失敗しました'
+  logMemoryBoosted: 'インスタンスの RAM 上限を {memory} MB に引き上げました'
+  repairNow: '選択項目を修復（{count}）'
+  forceRepair: 'ビルドを強制修復'
+  bannerSuccess: '自動修復が完了しました（{count} 件を復元）。ビルドを起動できます！'
+  bannerPartial: '修復は完了しましたが、{remaining} 件の問題が残っています。'
+  repairSuccessNotify: 'ビルド「{name}」が正常に修復・検証されました。'
+  repairPartialNotify: '修復完了。残り {remaining} 件の問題があります。'
+
+shareProfile:
+  actionTooltip: 'MOD パックリンクを共有'
+  title: 'MOD パックプロファイルを共有'
+  loginRequiredTitle: 'ログインして MOD パックを共有'
+  loginRequiredDescription: 'XMCL アカウントにログインして、フレンド向けの共有 MOD パックリンクを作成・更新します。'
+  scanningMods: 'このプロファイルの MOD をスキャン中...'
+  whatWillBeUploadedTitle: 'アップロードされる内容'
+  uploadDestinationNotice: '軽量なプレーンテキスト JSON プロファイルが XMCL クラウド（{host}）に保存されます。'
+  uploadIncludes: '含まれるもの：プロファイル名、Minecraft {mc} / MOD ローダーのバージョン、および Modrinth / CurseForge からダウンロード可能な {count} 件の MOD 参照。'
+  uploadExcludes: '含まれないもの：セーブデータ、設定ファイル、リソースパック、ローカル専用 MOD。'
+  publicReadNotice: 'リンクを知っている人なら誰でもサインインなしでインポートおよび更新の同期ができます。'
+  includedModsCount: 'ダウンロード可能な MOD {count} 件'
+  skippedModsNotice: 'ローカル専用の MOD {count} 件は Modrinth / CurseForge からダウンロードできないためスキップされます'
+  linkReadyTitle: '共有リンクの準備ができました'
+  revisionLabel: 'リビジョン #{revision}'
+  copyLink: 'リンクをコピー'
+  copied: 'コピーしました'
+  friendPasteHint: 'このリンクをフレンドに送信してください。リンクをコピーして XMCL に切り替える（または XMCL に貼り付ける）と、自動的にインポート画面が開き同期を維持できます。'
+  createLink: '共有リンクを作成'
+  updateLink: '共有リンクを更新'
+  stopSharing: '共有を停止'
+  confirmStopSharing: '共有停止を確認'
+  previewFailed: 'プロファイルの MOD 情報の取得に失敗しました。'
+  publishFailed: '共有プロファイルリンクの公開に失敗しました。'
+  deleteFailed: '共有プロファイルリンクの削除に失敗しました。'
+  upstreamUpdateAvailable: '共有プロファイルの更新があります（リビジョン #{revision}）'
+  upstreamUpdateHint: 'クリックして MOD の変更を確認し、このプロファイルを同期します。'
+  upstreamUpToDate: '共有プロファイルと同期済み（リビジョン #{revision}）'
+  upstreamUpToDateHint: 'クリックして更新を確認するか、共有リンクから再同期します。'
+  manageMyShares: '共有プロファイル一覧'
+  togetherTabTitle: '共有プロファイル'
+  togetherTabDescription: 'フレンドと共有している MOD パックプロファイルリンクを管理します。'
+  noSharedLinksTitle: '共有中のプロファイルはありません'
+  noSharedLinksHint: '任意のプロファイル右上の共有ボタンから共有リンクを作成できます。'
+  updatedAtLabel: '更新日時: {time}'
+  linkedInstanceLabel: '関連付け済み: {name}'
+  overwriteWithCurrent: '「{name}」で上書き更新'
+  listFailed: '共有プロファイル一覧の読み込みに失敗しました。'

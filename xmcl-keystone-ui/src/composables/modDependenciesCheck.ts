@@ -4,7 +4,6 @@ import { ModFile } from '@/util/mod'
 import { getInstanceFileFromModrinthVersion, getModrinthModLoaders } from '@/util/modrinth'
 import { getSWRV } from '@/util/swrvGet'
 import { notNullish } from '@vueuse/core'
-import { FileRelationType } from '@xmcl/curseforge'
 import { InstanceFile, RuntimeVersions } from '@xmcl/instance'
 import { InjectionKey, Ref } from 'vue'
 import { useDialog } from './dialog'
@@ -12,7 +11,11 @@ import { InstanceInstallDialog } from './instanceUpdate'
 import { getModrinthVersionModel } from './modrinthVersions'
 import { useRefreshable } from './refreshable'
 import { kSWRVConfig } from './swrvConfig'
-import { deduplicateModDependencyInstallations } from './modDependencyInstall'
+import {
+  collectMissingCurseforgeDependencies,
+  collectMissingModrinthDependencies,
+  deduplicateModDependencyInstallations,
+} from './modDependencyInstall'
 import { useInstanceInstallOperation } from './instanceInstallOperation'
 
 export const kModDependenciesCheck: InjectionKey<ReturnType<typeof useModDependenciesCheck>> = Symbol('mod-dependencies-check')
@@ -36,24 +39,13 @@ export function useModDependenciesCheck(path: Ref<string>, runtime: Ref<RuntimeV
     }
 
     const versions = await clientModrinthV2.getProjectVersionsByHash(hashes, 'sha1')
+    const installedProjectIds = new Set(modrinthTarget.map(m => m.modrinth!.projectId))
+    const missing = collectMissingModrinthDependencies(installedProjectIds, versions)
     const deps: Record<string, string> = {}
     const reverseDeps: Record<string, string> = {}
-    for (const [sha1, version] of Object.entries(versions)) {
-      for (const dep of version.dependencies) {
-        if (dep.dependency_type === 'required') {
-          // Check this dep existed in the installed mods
-          const depMod = mods.find(m => m.modrinth?.projectId === dep.project_id)
-          if (!depMod) {
-            // If not, add it to the deps list
-            if (dep.version_id) {
-              deps[dep.project_id] = dep.version_id
-            } else if (!deps[dep.project_id]) {
-              deps[dep.project_id] = ''
-            }
-            reverseDeps[dep.project_id] = version.project_id
-          }
-        }
-      }
+    for (const item of missing) {
+      deps[item.projectId] = item.versionId ?? ''
+      reverseDeps[item.projectId] = item.requiredByProjectId
     }
 
     const depVersions = Object.values(deps).filter(v => v)
@@ -87,22 +79,10 @@ export function useModDependenciesCheck(path: Ref<string>, runtime: Ref<RuntimeV
       return
     }
     const files = await clientCurseforgeV1.getFiles(fileIds)
-    let deps = [] as number[]
-    const reverseDeps = {} as Record<string, string>
-
-    for (const file of files) {
-      for (const dep of file.dependencies) {
-        if (dep.relationType === FileRelationType.RequiredDependency) {
-          const depMod = mods.find(m => m.curseforge?.projectId === dep.modId)
-          if (!depMod) {
-            deps.push(dep.modId)
-            reverseDeps[dep.modId] = file.modId.toString()
-          }
-        }
-      }
-    }
-
-    deps = Array.from(new Set(deps))
+    const installedModIds = new Set(mods.map(m => m.curseforge?.projectId).filter(notNullish))
+    const missing = collectMissingCurseforgeDependencies(installedModIds, files)
+    const deps = missing.map(item => item.modId)
+    const reverseDeps = Object.fromEntries(missing.map(item => [item.modId, item.requiredByModId.toString()])) as Record<string, string>
     if (deps.length > 0) {
       const loader = getCurseforgeModLoaderTypeFromRuntime(runtimes)
       await Promise.allSettled(deps.map(async (d) => {

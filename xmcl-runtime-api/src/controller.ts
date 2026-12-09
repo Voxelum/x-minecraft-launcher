@@ -128,6 +128,8 @@ export interface WindowController extends GenericEventEmitter<WindowControllerEv
 
   writeClipboard(text: string): void
 
+  readClipboard?(): Promise<string>
+
   writeClipboardImage(imageUrl: string): void
 
   /**

@@ -1906,12 +1906,23 @@ setting:
   darkThemeDescription: Koyu veya açık tema arasında seçim yapın
   developerMode: Geliştirici Modu
   developerModeDescription: Geliştirici Modu kendi modlarınızı test etmek içindir
+  apiEnvironment: API Ortamı
+  apiEnvironmentDescription: Bağlanılacak XMCL arka uç ortamını seçin. Staging izole test sunucuları ve ayrı hesap oturumları kullanır; uygulanması için yeniden başlatma gerekir.
+  apiEnvironmentOverriddenDescription: Bu oturum için XMCL_API_ENV ortam değişkeni tarafından kontrol ediliyor.
+  apiEnvironmentProduction: Üretim (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'XMCL Staging API''lerine bağlı (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın.'
+  apiEnvironmentRestartHint: 'Yeni API ortamını uygulamak için XMCL''yi yeniden başlatın.'
+  apiEnvironmentRestartNow: Şimdi Yeniden Başlat
   disableTelemetry: Telemetriyi Devre Dışı Bırak
   disableTelemetryDescription: XMCL oyun başlatma ve kullanıcı giriş olaylarını toplayacaktır.
   enableDedicatedGPUOptimization: Özel GPU Ata
   enableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel GPU atayacaktır.
   enableDiscord: Discord Durumunu Etkinleştir
   enableDiscordDescription: Bu, Discord durumunu başlatıcıya güncelleyecektir
+  enableSandbox: İşlem Korumalı Alanını (Sandbox) Etkinleştir
+  enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap) kullanarak izole eder.
   enterUrl: URL Girin
   exportSettings: Ayarları Dışa Aktar
   exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin
@@ -2070,6 +2081,16 @@ setting:
   aiAgentApiKeyStored: Anahtar kaydedildi - değiştirmek için yazın
   aiAgentBuiltin: Yerleşik
   aiAgentCustom: Özel
+  agentControl: Ajan denetimi
+  agentControlDescription: Bu bilgisayardaki geri döngü MCP sunucusu. Oturum açmaz ve hesap belirteçlerini okumaz. Yerel bir istemci başlatıcının Instance öğelerini kullanabilir ve içlerindeki dosyaları düzenleyebilir.
+  agentControlEnabled: Ajan denetimini aç
+  agentControlEnabledDescription: Başlatıcı çalışırken 127.0.0.1 üzerinde dinler. Kapatmak sunucuyu durdurur.
+  agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED bu anahtarı geçersiz kılar.
+  agentControlPort: Port
+  agentControlPortDescription: 0, işletim sisteminden boş bir port ister. Bağlanan URL aşağıda gösterilir.
+  agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} portunu kullanıyor.
+  agentControlEndpoint: Uç nokta
+  agentControlEndpointOff: Dinlemiyor
   appImageUpdateMode: AppImage güncelleme sahipliği
   appImageExternalMode: Harici yönetici / manuel değişim (varsayılan)
   appImageSelfMode: XMCL tarafından yönetilen (bu AppImage bana ait)
@@ -2178,6 +2199,7 @@ shared:
   unused: kullanılmıyor
   failed: Başarısız
   view: Görüntüle
+  loading: 'Yükleniyor...'
 sidebar:
   pin: Sabitle
   unpin: Sabitlemeyi kaldır
@@ -2867,3 +2889,97 @@ localCollection:
   alreadyInCollection: Eklendi
   noMatchingMods: Aramanızla eşleşen mod yok
   addSelectedMods: '{count} mod ekle'
+instanceRepair:
+  disabledDependency: 'Olası bir bağımlılık yüklü ancak devre dışı: {file}. Modlar bölümünde etkinleştirmeden önce sürümünü kontrol edin.'
+  heapOomAdvice: 'Bu rapor Java yığın belleği yetersizliğini (OOM) gösteriyor. Tekrarlarsa yığını artırmadan önce bellek ayarlarını gözden geçirin.'
+  title: 'Otomatik Paket Onarımı'
+  statusScanning: 'Taranıyor...'
+  statusRepairing: 'Onarılıyor...'
+  statusIssues: '{count} Sorun'
+  statusHealthy: 'Sağlıklı'
+  checking: 'Dosyalar ve yapılandırma kontrol ediliyor...'
+  repairingStep: 'Dosyalar onarılıyor ve geri yükleniyor...'
+  checkCore: 'Minecraft Çekirdeği ve Mod Yükleyici'
+  checkLibraries: 'Kütüphaneler ve Oyun Varlıkları'
+  checkJava: 'Java Çalışma Ortamı'
+  checkFiles: 'Mod Paketi Dosyaları ve Bildirim'
+  checkMods: 'Modlar, Bağımlılıklar ve Çakışmalar'
+  checkCrash: 'Son Çökme Raporu Analizi'
+  coreHealthy: 'Sürüm profili doğrulandı ({version})'
+  coreIssuesFound: '{count} çekirdek veya mod yükleyici bileşeni onarım gerektiriyor'
+  issueUnresolvedVersion: 'Çözümlenemeyen sürüm: {version}'
+  issueCorruptedVersionJar: 'Bozuk sürüm JAR dosyası: {version}'
+  librariesHealthy: 'Tüm kütüphaneler ve oyun varlıkları doğrulandı'
+  librariesIssuesFound: '{libs} kütüphane ve {assets} varlık sorunu bulundu'
+  issueLibrariesCount: '{count} eksik veya bozuk kütüphane'
+  issueAssetsCount: '{count} eksik veya bozuk varlık'
+  javaHealthy: 'Uyumlu Java etkin ({version})'
+  javaIssuesFound: 'Java {major} gerekli veya yanlış yapılandırılmış'
+  issueJavaRequired: 'Java {major} çalışma zamanı gerekli'
+  issueMemoryConfig: 'Geçersiz veya düşük RAM ayırması'
+  filesHealthy: 'Tüm mod paketi bildirim dosyaları sağlam'
+  filesIssuesFound: '{count} tamamlanmamış veya bozuk mod paketi dosyası'
+  modsHealthy: '{count} etkin mod çakışma olmadan doğrulandı'
+  modsIssuesFound: '{deps} eksik bağımlılık, {conflicts} mod çakışması'
+  missingDepLabel: 'Eksik bağımlılık'
+  duplicateModLabel: 'Yinelenen mod'
+  incompatibleModLabel: 'Uyumsuz yükleyici'
+  versionConflictLabel: 'Sürüm çakışması'
+  crashHealthy: 'Son zamanlarda çökme sorunu algılanmadı'
+  crashIssuesFound: 'Son raporda {count} çökme nedeni belirlendi'
+  deepReinstallTitle: 'Çekirdek ve Mod Yükleyiciyi Yeniden Kur'
+  deepReinstallDesc: 'Sürüm profilini, mod yükleyiciyi zorla yeniden kur ve tüm çekirdek oyun dosyalarını doğrula'
+  rescan: 'Yeniden tara'
+  fixSingle: 'Onar'
+  copyReport: 'Raporu Kopyala'
+  activityLog: 'Onarım Günlüğü'
+  logScanStarted: 'Kapsamlı paket tanılaması başlatıldı'
+  logScanFinished: 'Tanılama tamamlandı ({count} sorun bulundu)'
+  logStepDone: '{step} onarıldı ({count} öğe)'
+  logStepFailed: '{step} onarılırken hata oluştu'
+  logMemoryBoosted: 'Örnek RAM sınırı {memory} MB olarak artırıldı'
+  repairNow: 'Seçilenleri Onar ({count})'
+  forceRepair: 'Paketi Zorla Onar'
+  bannerSuccess: 'Otomatik onarım tamamlandı ({count} öğe geri yüklendi). Paketiniz başlatılmaya hazır!'
+  bannerPartial: 'Onarım tamamlandı ancak {remaining} sorun hâlâ dikkat gerektiriyor.'
+  repairSuccessNotify: '"{name}" paketi başarıyla onarıldı ve doğrulandı.'
+  repairPartialNotify: 'Onarım {remaining} kalan sorunla tamamlandı.'
+
+shareProfile:
+  actionTooltip: 'Mod Paketi Bağlantısını Paylaş'
+  title: 'Mod Paketi Profilini Paylaş'
+  loginRequiredTitle: 'Mod paketinizi paylaşmak için giriş yapın'
+  loginRequiredDescription: 'Arkadaşlarınız için paylaşılabilir bir mod paketi bağlantısı oluşturmak ve güncellemek üzere XMCL hesabınızla giriş yapın.'
+  scanningMods: 'Bu profildeki modlar taranıyor...'
+  whatWillBeUploadedTitle: 'Neler yüklenir'
+  uploadDestinationNotice: 'Hafif bir düz metin JSON profili XMCL bulutunda ({host}) saklanacaktır.'
+  uploadIncludes: 'İçerir: profil adı, Minecraft {mc} / mod yükleyici sürümleri ve {count} indirilebilir Modrinth / CurseForge mod referansı.'
+  uploadExcludes: 'Hariçtir: kayıtlı dünyalar, yapılandırma dosyaları, kaynak paketleri ve yalnızca yerel modlar.'
+  publicReadNotice: 'Bağlantıya sahip olan herkes giriş yapmadan içe aktarabilir ve güncellemeleri eşitleyebilir.'
+  includedModsCount: '{count} indirilebilir mod'
+  skippedModsNotice: '{count} yalnızca yerel mod Modrinth/CurseForge üzerinden indirilemiyor ve atlanacak'
+  linkReadyTitle: 'Paylaşılabilir bağlantı hazır'
+  revisionLabel: 'Sürüm #{revision}'
+  copyLink: 'Bağlantıyı Kopyala'
+  copied: 'Kopyalandı'
+  friendPasteHint: 'Bu bağlantıyı arkadaşınıza gönderin — kopyalayıp XMCL penceresine geçtiğinde (veya XMCL içine yapıştırdığında) içe aktarma penceresi otomatik açılır ve güncel kalır.'
+  createLink: 'Paylaşım Bağlantısı Oluştur'
+  updateLink: 'Bağlantıyı Güncelle'
+  stopSharing: 'Paylaşımı Durdur'
+  confirmStopSharing: 'Durdurmayı Onayla'
+  previewFailed: 'Profil modları incelenemedi.'
+  publishFailed: 'Paylaşılan profil bağlantısı yayınlanamadı.'
+  deleteFailed: 'Paylaşılan profil bağlantısı silinemedi.'
+  upstreamUpdateAvailable: 'Paylaşılan profil güncellemesi mevcut (Sürüm #{revision})'
+  upstreamUpdateHint: 'Mod değişikliklerini incelemek ve bu profili eşitlemek için tıklayın.'
+  upstreamUpToDate: 'Paylaşılan profille güncel (Sürüm #{revision})'
+  upstreamUpToDateHint: 'Güncellemeleri denetlemek veya paylaşılan bağlantıdan yeniden eşitlemek için tıklayın.'
+  manageMyShares: 'Paylaştığım Profiller'
+  togetherTabTitle: 'Paylaşılan Profiller'
+  togetherTabDescription: 'Arkadaşlarınızla paylaştığınız mod paketi profil bağlantılarını yönetin.'
+  noSharedLinksTitle: 'Henüz paylaşılan profil yok'
+  noSharedLinksHint: 'Paylaşılabilir bir bağlantı oluşturmak için herhangi bir profilin sağ üst köşesindeki Paylaş düğmesini kullanın.'
+  updatedAtLabel: 'Güncellendi: {time}'
+  linkedInstanceLabel: 'Bağlı örnek: {name}'
+  overwriteWithCurrent: '"{name}" ile güncelle'
+  listFailed: 'Paylaşılan profilleriniz yüklenemedi.'
