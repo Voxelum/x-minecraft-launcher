@@ -2027,6 +2027,73 @@ setting:
   sidebarShowOnlyPinnedHint: 사이드바에 고정된 인스턴스만 표시
   sidebarStyle: 사이드바 스타일
   sidebarStyleHint: 클래식과 모던 노치 디자인 중 선택
+  sidebarTabLayout: 레이아웃
+  sidebarTabItems: 항목 및 순서
+  sidebarTabTools: 추가 도구
+  sidebarPosLeft: 왼쪽
+  sidebarPosRight: 오른쪽
+  sidebarPosTop: 위쪽
+  sidebarPosBottom: 아래쪽
+  sidebarIconShape: 아이콘 모양
+  sidebarShapeRounded: 둥근 사각형
+  sidebarShapeCircle: 원형
+  sidebarShapeSquare: 사각형
+  sidebarCompact: 컴팩트 모드
+  sidebarCompactHint: 더 얇은 사이드바와 좁은 아이콘 간격을 사용합니다
+  sidebarShowDividers: 구분선 표시
+  sidebarShowDividersHint: 사이드바 섹션 사이에 구분선을 표시합니다
+  sidebarShowInstances: 인스턴스 목록 표시
+  sidebarShowInstancesHint: 인스턴스와 폴더를 사이드바 안에 직접 표시합니다
+  sidebarShowAddInstance: 인스턴스 추가 버튼 표시
+  sidebarShowAddInstanceHint: 사이드바에 빠른 인스턴스 생성 (+) 버튼을 표시합니다
+  sidebarNotchStyle: 노치 도킹 스타일
+  sidebarNotchFloating: 플로팅
+  sidebarNotchAttached: 가장자리 도킹
+  sidebarNotchShowTrigger: 가장자리 표시기 표시
+  sidebarNotchShowTriggerHint: 노치 사이드바가 숨겨졌을 때 은은한 가장자리 알약 표시기를 표시합니다
+  sidebarNotchHideDelay: 자동 숨김 지연 시간
+  sidebarNotchMaxInstances: 표시할 인스턴스 수
+  sidebarAlwaysVisible: 항상 표시
+  sidebarDragHint: 여기 또는 사이드바에서 항목을 직접 드래그하여 순서를 바꾸거나 섹션 간에 이동하세요. 설정은 항상 표시됩니다.
+  sidebarDragNotchHint: 드래그하여 자유롭게 이동하거나 가장자리 근처에 놓아 도킹하세요
+  sidebarSectionTop: 상단 섹션
+  sidebarSectionBottom: 하단 섹션
+  sidebarMoveUp: 위로 이동
+  sidebarMoveDown: 아래로 이동
+  sidebarSwapSection: 다른 섹션으로 이동
+  sidebarHideItem: 사이드바에서 숨기기
+  sidebarCustomize: 사이드바 사용자 지정
+  sidebarLockLayout: 레이아웃 잠금
+  sidebarUnlockLayout: 레이아웃 잠금 해제
+  sidebarLayoutLocked: 레이아웃 잠김
+  sidebarLayoutUnlocked: 드래그 앤 드롭 활성
+  sidebarFlipOrientation: 방향 전환
+  sidebarDockToEdge: 가장자리에 도킹
+  sidebarIconSize: 아이콘 크기
+  sidebarItemGap: 아이콘 간격
+  sidebarCornerRadius: 모서리 반경
+  sidebarIndicatorStyle: 활성 표시기
+  sidebarIndicatorPill: 알약
+  sidebarIndicatorGlow: 글로우
+  sidebarIndicatorBar: 가장자리 막대
+  sidebarIndicatorNone: 없음
+  sidebarHoverEffect: 호버 애니메이션
+  sidebarHoverNone: 없음
+  sidebarHoverScale: 확대
+  sidebarHoverLift: 띄우기
+  sidebarShowBorder: 유리 테두리
+  sidebarShowBorderHint: 사이드바 주변에 은은한 반투명 테두리를 추가합니다
+  sidebarAutoHideShortcutHint: 마우스를 올리지 않으면 자동으로 숨김 (Alt+S로 잠시 보기)
+  sidebarExport: 내보내기
+  sidebarExportCopied: 복사됨
+  sidebarImport: 가져오기
+  sidebarImportPlaceholder: 내보낸 사이드바 JSON 구성을 붙여넣으세요...
+  sidebarImportHint: 이전에 내보낸 JSON 구성을 붙여넣어 적용합니다
+  sidebarImportInvalid: 잘못된 사이드바 구성 JSON입니다
+  sidebarImportApply: 적용
+  sidebarCategoryAll: 전체
+  sidebarCategoryInstance: 인스턴스
+  sidebarCategoryUtility: 유틸리티
   streamerMode: 스트리밍 모드
   streamerModeDescription: 런처에서 이메일과 같은 개인 정보를 숨깁니다.
   theme:

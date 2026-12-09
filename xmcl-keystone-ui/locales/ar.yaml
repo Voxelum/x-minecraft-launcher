@@ -2117,6 +2117,73 @@ setting:
   sidebarShowOnlyPinnedHint: عرض المثيلات المثبتة فقط في الشريط الجانبي
   sidebarStyle: نمط الشريط الجانبي
   sidebarStyleHint: اختر بين التصميم الكلاسيكي والحديث
+  sidebarTabLayout: التخطيط
+  sidebarTabItems: العناصر والترتيب
+  sidebarTabTools: أدوات إضافية
+  sidebarPosLeft: يسار
+  sidebarPosRight: يمين
+  sidebarPosTop: أعلى
+  sidebarPosBottom: أسفل
+  sidebarIconShape: شكل الأيقونة
+  sidebarShapeRounded: مستدير الزوايا
+  sidebarShapeCircle: دائري
+  sidebarShapeSquare: مربع
+  sidebarCompact: الوضع المضغوط
+  sidebarCompactHint: استخدام شريط جانبي أنحف مع تباعد أضيق بين الأيقونات
+  sidebarShowDividers: إظهار الفواصل
+  sidebarShowDividersHint: عرض خطوط فاصلة بين أقسام الشريط الجانبي
+  sidebarShowInstances: إظهار قائمة المثيلات
+  sidebarShowInstancesHint: عرض المثيلات والمجلدات الخاصة بك مباشرة داخل الشريط الجانبي
+  sidebarShowAddInstance: إظهار زر إضافة مثيل
+  sidebarShowAddInstanceHint: عرض زر الإنشاء السريع لمثيل (+) في الشريط الجانبي
+  sidebarNotchStyle: نمط إرساء الشق
+  sidebarNotchFloating: عائم
+  sidebarNotchAttached: إرساء على الحافة
+  sidebarNotchShowTrigger: إظهار مؤشر الحافة
+  sidebarNotchShowTriggerHint: إظهار شريط حافة خفيف عند إخفاء الشريط الجانبي ذي الشق
+  sidebarNotchHideDelay: تأخير الإخفاء التلقائي
+  sidebarNotchMaxInstances: المثيلات المرئية
+  sidebarAlwaysVisible: مرئي دائمًا
+  sidebarDragHint: اسحب العناصر هنا أو مباشرة على الشريط الجانبي لإعادة ترتيبها أو نقلها بين الأقسام. تبقى الإعدادات مرئية دائمًا.
+  sidebarDragNotchHint: اسحب للتحريك بحرية أو أفلت بالقرب من الحافة للإرساء
+  sidebarSectionTop: القسم العلوي
+  sidebarSectionBottom: القسم السفلي
+  sidebarMoveUp: تحريك لأعلى
+  sidebarMoveDown: تحريك لأسفل
+  sidebarSwapSection: نقل إلى القسم الآخر
+  sidebarHideItem: إخفاء من الشريط الجانبي
+  sidebarCustomize: تخصيص الشريط الجانبي
+  sidebarLockLayout: قفل التخطيط
+  sidebarUnlockLayout: فتح قفل التخطيط
+  sidebarLayoutLocked: التخطيط مقفل
+  sidebarLayoutUnlocked: السحب والإفلات نشط
+  sidebarFlipOrientation: عكس الاتجاه
+  sidebarDockToEdge: إرساء على الحافة
+  sidebarIconSize: حجم الأيقونة
+  sidebarItemGap: تباعد الأيقونات
+  sidebarCornerRadius: استدارة الزوايا
+  sidebarIndicatorStyle: المؤشر النشط
+  sidebarIndicatorPill: كبسولة
+  sidebarIndicatorGlow: توهج
+  sidebarIndicatorBar: شريط الحافة
+  sidebarIndicatorNone: بدون
+  sidebarHoverEffect: حركة التمرير
+  sidebarHoverNone: بدون
+  sidebarHoverScale: تكبير
+  sidebarHoverLift: رفع
+  sidebarShowBorder: إطار زجاجي
+  sidebarShowBorderHint: إضافة إطار حافة شفاف خفيف حول الشريط الجانبي
+  sidebarAutoHideShortcutHint: إخفاء تلقائي عند عدم التمرير (Alt+S للمعاينة)
+  sidebarExport: تصدير
+  sidebarExportCopied: تم النسخ
+  sidebarImport: استيراد
+  sidebarImportPlaceholder: الصق تكوين JSON المصدّر للشريط الجانبي...
+  sidebarImportHint: الصق تكوين JSON تم تصديره مسبقًا لتطبيقه
+  sidebarImportInvalid: تكوين JSON للشريط الجانبي غير صالح
+  sidebarImportApply: تطبيق
+  sidebarCategoryAll: الكل
+  sidebarCategoryInstance: المثيل
+  sidebarCategoryUtility: الأدوات المساعدة
   streamerMode: وضع الدفق
   streamerModeDescription: سيؤدي هذا إلى إخفاء معلوماتك الخاصة مثل البريد الإلكتروني في المشغل.
   theme:

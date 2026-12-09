@@ -2207,6 +2207,73 @@ setting:
   sidebarShowOnlyPinnedHint: पार्श्वपट्टिकां केवलं कीलितान् क्षणान् दर्शयतु
   sidebarStyle: पार्श्वपट्टिकाशैली
   sidebarStyleHint: पारम्परिक-आधुनिकयोः मध्ये चिनोतु
+  sidebarTabLayout: विन्यासः
+  sidebarTabItems: वस्तूनि क्रमश्च
+  sidebarTabTools: अतिरिक्तोपकरणानि
+  sidebarPosLeft: वामतः
+  sidebarPosRight: दक्षिणतः
+  sidebarPosTop: उपरि
+  sidebarPosBottom: अधः
+  sidebarIconShape: प्रतीकाकारः
+  sidebarShapeRounded: वर्तुलकोणः
+  sidebarShapeCircle: वृत्तम्
+  sidebarShapeSquare: वर्गः
+  sidebarCompact: संक्षिप्तप्रणाली
+  sidebarCompactHint: न्यूनप्रतीकान्तरालेन सह सूक्ष्मपार्श्वपट्टिकां उपयुङ्क्ष्व
+  sidebarShowDividers: विभाजकान् दर्शयतु
+  sidebarShowDividersHint: पार्श्वपट्टिकाविभागानां मध्ये विभाजकरेखाः दर्शयतु
+  sidebarShowInstances: क्षणसूचीं दर्शयतु
+  sidebarShowInstancesHint: स्वकीयान् क्षणान् पुटानि च साक्षात् पार्श्वपट्टिकायां दर्शयतु
+  sidebarShowAddInstance: क्षणयोजनपिञ्जं दर्शयतु
+  sidebarShowAddInstanceHint: पार्श्वपट्टिकायां शीघ्रक्षणनिर्माणपिञ्जं (+) दर्शयतु
+  sidebarNotchStyle: नॉच-संयोजनशैली
+  sidebarNotchFloating: प्लवमानम्
+  sidebarNotchAttached: प्रान्तसंयोजनम्
+  sidebarNotchShowTrigger: प्रान्तसूचकं दर्शयतु
+  sidebarNotchShowTriggerHint: यदा नॉच-पार्श्वपट्टिका गुप्ता भवति तदा सूक्ष्मं प्रान्तसूचकं दर्शयतु
+  sidebarNotchHideDelay: स्वयंगोपनविलम्बः
+  sidebarNotchMaxInstances: दृश्यमानाः क्षणाः
+  sidebarAlwaysVisible: सर्वदा दृश्यमानम्
+  sidebarDragHint: वस्तूनि पुनः क्रमीकर्तुं विभागयोः मध्ये च नेतुम् अत्र अथवा साक्षात् पार्श्वपट्टिकायां कर्षतु। विन्यासाः सर्वदा दृश्यमानाः तिष्ठन्ति।
+  sidebarDragNotchHint: स्वतन्त्रतया चालयितुं कर्षतु अथवा संयोजनाय प्रान्तस्य समीपे मुञ्चतु
+  sidebarSectionTop: उपरिविभागः
+  sidebarSectionBottom: अधोविभागः
+  sidebarMoveUp: उपरि नयतु
+  sidebarMoveDown: अधः नयतु
+  sidebarSwapSection: अन्यविभागं प्रति नयतु
+  sidebarHideItem: पार्श्वपट्टिकातः गोपयतु
+  sidebarCustomize: पार्श्वपट्टिकां अनुकूलयतु
+  sidebarLockLayout: विन्यासं कीलयतु
+  sidebarUnlockLayout: विन्यासकीलं उद्घाटयतु
+  sidebarLayoutLocked: विन्यासः कीलितः
+  sidebarLayoutUnlocked: कर्षणं मोचनं च सक्रियम्
+  sidebarFlipOrientation: दिशं परिवर्तयतु
+  sidebarDockToEdge: प्रान्ते संयोजयतु
+  sidebarIconSize: प्रतीकपरिमाणम्
+  sidebarItemGap: प्रतीकान्तरालम्
+  sidebarCornerRadius: कोणत्रिज्या
+  sidebarIndicatorStyle: सक्रियसूचकः
+  sidebarIndicatorPill: गुलिका
+  sidebarIndicatorGlow: दीप्तिः
+  sidebarIndicatorBar: प्रान्तदण्डः
+  sidebarIndicatorNone: किमपि न
+  sidebarHoverEffect: स्पर्शचलनम्
+  sidebarHoverNone: किमपि न
+  sidebarHoverScale: विवर्धनम्
+  sidebarHoverLift: उत्थानम्
+  sidebarShowBorder: काचसीमा
+  sidebarShowBorderHint: पार्श्वपट्टिकां परितः सूक्ष्माम् अर्धपारदर्शिनीं प्रान्तसीमां योजयतु
+  sidebarAutoHideShortcutHint: अस्पर्शकाले स्वयमेव गोपयतु (द्रष्टुं Alt+S)
+  sidebarExport: निर्यातयतु
+  sidebarExportCopied: प्रतिलिपीकृतम्
+  sidebarImport: आयातयतु
+  sidebarImportPlaceholder: निर्यातितं पार्श्वपट्टिकायाः JSON विन्यासं श्लेषयतु...
+  sidebarImportHint: प्रयोक्तुं पूर्वं निर्यातितं JSON विन्यासं श्लेषयतु
+  sidebarImportInvalid: अमान्यः पार्श्वपट्टिकायाः JSON विन्यासः
+  sidebarImportApply: प्रयुङ्क्ष्व
+  sidebarCategoryAll: सर्वम्
+  sidebarCategoryInstance: क्षणः
+  sidebarCategoryUtility: उपयोगिताः
   streamerMode: प्रसारणप्रणाली (Streamer Mode)
   streamerModeDescription: एतेन भवतः व्यक्तिगतसूचना (यथा विद्युत्पत्रम्) गोप्यते।
   theme:

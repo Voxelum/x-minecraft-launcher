@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 352 (in 339 Vue files)
+**Total anchors:** 347 (in 341 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -56,12 +56,11 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `api-environment-restart-alert` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L126`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L126)<br>[`xmcl-keystone-ui/src/views/SettingGeneral.vue#L149`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L149) |
 | `api-environment-restart-btn` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L134`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L134)<br>[`xmcl-keystone-ui/src/views/SettingGeneral.vue#L157`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L157) |
 | `api-environment-select` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L100`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L100) |
-| `app-sidebar` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L4`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L4)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L4`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L4) |
+| `app-sidebar` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L5`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L5)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L4`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L4) |
 | `auto-backup-delete` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L511`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L511) |
 | `auto-backup-enable-switch` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L132`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L132) |
 | `auto-backup-history-row` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L469`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L469) |
 | `auto-backup-run-now-btn` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L119`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L119) |
-| `auto-group-instances` | [`xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L35`](../xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L35) |
 | `backup-create-cancel` | [`xmcl-keystone-ui/src/views/BackupCreateDialog.vue#L696`](../xmcl-keystone-ui/src/views/BackupCreateDialog.vue#L696) |
 | `backup-create-close` | [`xmcl-keystone-ui/src/views/BackupCreateDialog.vue#L34`](../xmcl-keystone-ui/src/views/BackupCreateDialog.vue#L34) |
 | `backup-create-collections-switch` | [`xmcl-keystone-ui/src/views/BackupCreateDialog.vue#L127`](../xmcl-keystone-ui/src/views/BackupCreateDialog.vue#L127) |
@@ -135,11 +134,11 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `command-palette-instance-launch` | [`xmcl-keystone-ui/src/views/AppCommandPalette.vue#L177`](../xmcl-keystone-ui/src/views/AppCommandPalette.vue#L177) |
 | `command-palette-instance-select` | [`xmcl-keystone-ui/src/views/AppCommandPalette.vue#L159`](../xmcl-keystone-ui/src/views/AppCommandPalette.vue#L159) |
 | `create-backup-btn` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L18`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L18) |
-| `create-instance` | [`xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L46`](../xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L46) |
+| `create-instance` | [`xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36`](../xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36) |
 | `custom-css-editor-textarea` | [`xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26`](../xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26) |
 | `custom-css-global-toggle` | [`xmcl-keystone-ui/src/components/AppearanceItems.vue#L376`](../xmcl-keystone-ui/src/components/AppearanceItems.vue#L376) |
 | `developer-mode` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L85`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L85) |
-| `enter-big-picture-btn` | [`xmcl-keystone-ui/src/views/AppSystemBar.vue#L99`](../xmcl-keystone-ui/src/views/AppSystemBar.vue#L99) |
+| `enter-big-picture-btn` | [`xmcl-keystone-ui/src/views/AppSystemBar.vue#L100`](../xmcl-keystone-ui/src/views/AppSystemBar.vue#L100) |
 | `gamepad-hints-card` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L4`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L4) |
 | `gamepad-key-guide` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L9`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L9) |
 | `gamepad-toggle-card` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L22`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L22) |
@@ -265,14 +264,9 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `multiplayer-shared-profiles` | [`xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L2`](../xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L2) |
 | `multiplayer-shared-profiles-empty` | [`xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L38`](../xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L38) |
 | `multiplayer-shared-profiles-refresh` | [`xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L15`](../xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L15) |
-| `nav-accounts` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L14`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L14)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L114`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L114)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L18`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L18) |
-| `nav-add-instance` | [`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L55`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L55) |
-| `nav-agent` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L37`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L37)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L156`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L156)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L67`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L67) |
-| `nav-agent-confirmation` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L45`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L45)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L165`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L165)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L76`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L76) |
-| `nav-agent-running` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L54`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L54)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L174`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L174)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L87`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L87) |
-| `nav-multiplayer` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L75`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L75)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L184`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L184)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L99`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L99) |
-| `nav-settings` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L88`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L88)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L196`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L196)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L112`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L112) |
-| `nav-store` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L28`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L28)<br>[`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L130`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L130)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L34`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L34) |
+| `nav-add-instance` | [`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L104`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L104) |
+| `nav-agent-confirmation` | [`xmcl-keystone-ui/src/views/AppSideBarItemContent.vue#L11`](../xmcl-keystone-ui/src/views/AppSideBarItemContent.vue#L11) |
+| `nav-agent-running` | [`xmcl-keystone-ui/src/views/AppSideBarItemContent.vue#L20`](../xmcl-keystone-ui/src/views/AppSideBarItemContent.vue#L20) |
 | `p2p-login-close-button` | [`xmcl-keystone-ui/src/views/AppMultiplayerLoginDialog.vue#L29`](../xmcl-keystone-ui/src/views/AppMultiplayerLoginDialog.vue#L29) |
 | `p2p-login-dialog` | [`xmcl-keystone-ui/src/views/AppMultiplayerLoginDialog.vue#L8`](../xmcl-keystone-ui/src/views/AppMultiplayerLoginDialog.vue#L8) |
 | `p2p-login-provider-discord` | [`xmcl-keystone-ui/src/views/AppMultiplayerLoginDialog.vue#L127`](../xmcl-keystone-ui/src/views/AppMultiplayerLoginDialog.vue#L127) |
@@ -331,7 +325,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `share-profile-publish-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L192`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L192) |
 | `share-profile-url-input` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74) |
 | `sidebar-account-menu` | [`xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12`](../xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12) |
-| `staging-env-badge` | [`xmcl-keystone-ui/src/views/AppSystemBar.vue#L35`](../xmcl-keystone-ui/src/views/AppSystemBar.vue#L35) |
+| `sidebar-settings-reset` | [`xmcl-keystone-ui/src/components/SettingSidebarCard.vue#L58`](../xmcl-keystone-ui/src/components/SettingSidebarCard.vue#L58) |
+| `staging-env-badge` | [`xmcl-keystone-ui/src/views/AppSystemBar.vue#L36`](../xmcl-keystone-ui/src/views/AppSystemBar.vue#L36) |
 | `stepper-import` | [`xmcl-keystone-ui/src/components/StepperFooter.vue#L46`](../xmcl-keystone-ui/src/components/StepperFooter.vue#L46) |
 | `store-install` | [`xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L36`](../xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L36) |
 | `store-page` | [`xmcl-keystone-ui/src/views/Store.vue#L3`](../xmcl-keystone-ui/src/views/Store.vue#L3) |

@@ -310,7 +310,7 @@ const getItems = () => {
 
   --sidebar-group-color: var(--color-primary);
 
-  border-radius: 20px;
+  border-radius: var(--sidebar-group-radius, 20px);
   overflow: visible;
 
   transition:
@@ -322,8 +322,8 @@ const getItems = () => {
 /* Discord-like folder container when expanded */
 .sidebar-group-wrapper--expanded {
   background-color: color-mix(in srgb, var(--sidebar-group-color) 18%, transparent);
-  border-radius: 20px;
-  width: 56px;
+  border-radius: var(--sidebar-group-radius, 20px);
+  width: calc(var(--sidebar-item-size, 48px) + 8px);
   align-self: center;
   margin: 4px 0;
 }
@@ -334,7 +334,7 @@ const getItems = () => {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 56px;
+  height: calc(var(--sidebar-item-size, 48px) + var(--sidebar-item-gap, 4px) * 2);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -344,9 +344,9 @@ const getItems = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
+  border-radius: var(--sidebar-item-radius, 16px);
   overflow: hidden;
   color: var(--sidebar-group-color);
   background-color: color-mix(in srgb, var(--sidebar-group-color) 25%, transparent);
@@ -393,7 +393,7 @@ const getItems = () => {
   height: 0;
 
   border-radius: 0 4px 4px 0;
-  background-color: white;
+  background-color: rgb(var(--v-theme-on-surface));
 
   transform: translateY(-50%);
   transition:

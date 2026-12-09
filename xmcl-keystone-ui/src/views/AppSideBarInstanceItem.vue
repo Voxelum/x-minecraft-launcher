@@ -193,7 +193,7 @@ const { dragging, overState, onDragEnd, onDragEnter, onDragLeave, onDragOver, on
 .sidebar-instance-wrapper {
   position: relative;
   width: 100%;
-  height: 56px; /* 48px content + 4px top + 4px bottom margin */
+  height: calc(var(--sidebar-item-size, 48px) + var(--sidebar-item-gap, 4px) * 2);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -203,8 +203,8 @@ const { dragging, overState, onDragEnd, onDragEnter, onDragLeave, onDragOver, on
 .sidebar-instance {
   position: relative;
   display: block;
-  width: 48px;
-  height: 48px;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
   cursor: pointer;
 }
 
@@ -213,23 +213,21 @@ const { dragging, overState, onDragEnd, onDragEnter, onDragLeave, onDragOver, on
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
+  border-radius: var(--sidebar-item-radius, 16px);
   overflow: hidden;
   background-color: transparent;
   transition:
     border-radius 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  /* The avatar is purely decorative during drag operations - the wrapping
-     div is the only drop target. */
   pointer-events: none;
 }
 
 /* But still allow click + context menu when not dragging */
 .sidebar-instance:hover .sidebar-instance__content,
 .sidebar-instance--active .sidebar-instance__content {
-  border-radius: 16px;
+  border-radius: var(--sidebar-item-active-radius, 16px);
 }
 
 .sidebar-instance--active .sidebar-instance__content {
@@ -273,7 +271,7 @@ const { dragging, overState, onDragEnd, onDragEnter, onDragLeave, onDragOver, on
   height: 0;
 
   border-radius: 0 4px 4px 0;
-  background-color: white;
+  background-color: rgb(var(--v-theme-on-surface));
 
   transform: translateY(-50%);
   transition:

@@ -1585,6 +1585,73 @@ setting:
   sidebarShowOnlyPinnedHint: Отображать только закрепленные экземпляры на боковой панели
   sidebarStyle: Стиль боковой панели
   sidebarStyleHint: Выберите между классическим и современным дизайном Notch
+  sidebarTabLayout: Макет
+  sidebarTabItems: Элементы и порядок
+  sidebarTabTools: Дополнительные инструменты
+  sidebarPosLeft: Слева
+  sidebarPosRight: Справа
+  sidebarPosTop: Сверху
+  sidebarPosBottom: Снизу
+  sidebarIconShape: Форма иконок
+  sidebarShapeRounded: Скруглённые
+  sidebarShapeCircle: Круглые
+  sidebarShapeSquare: Квадратные
+  sidebarCompact: Компактный режим
+  sidebarCompactHint: Более узкая боковая панель с плотным расположением иконок
+  sidebarShowDividers: Показывать разделители
+  sidebarShowDividersHint: Отображать разделительные линии между секциями боковой панели
+  sidebarShowInstances: Показывать список сборок
+  sidebarShowInstancesHint: Отображать сборки и папки прямо на боковой панели
+  sidebarShowAddInstance: Показывать кнопку добавления сборки
+  sidebarShowAddInstanceHint: Отображать кнопку быстрого создания сборки (+) на боковой панели
+  sidebarNotchStyle: Стиль панели Notch
+  sidebarNotchFloating: Плавающая
+  sidebarNotchAttached: Прикреплённая к краю
+  sidebarNotchShowTrigger: Показывать индикатор края
+  sidebarNotchShowTriggerHint: Отображать тонкую полоску у края экрана, когда панель Notch скрыта
+  sidebarNotchHideDelay: Задержка авто-скрытия
+  sidebarNotchMaxInstances: Видимые сборки
+  sidebarAlwaysVisible: Всегда отображается
+  sidebarDragHint: Перетаскивайте элементы здесь или прямо на боковой панели, чтобы изменить порядок или перенести между секциями. Настройки всегда остаются видимыми.
+  sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить
+  sidebarSectionTop: Верхняя секция
+  sidebarSectionBottom: Нижняя секция
+  sidebarMoveUp: Переместить выше
+  sidebarMoveDown: Переместить ниже
+  sidebarSwapSection: Переместить в другую секцию
+  sidebarHideItem: Скрыть с боковой панели
+  sidebarCustomize: Настроить боковую панель
+  sidebarLockLayout: Заблокировать макет
+  sidebarUnlockLayout: Разблокировать макет
+  sidebarLayoutLocked: Макет заблокирован
+  sidebarLayoutUnlocked: Перетаскивание активно
+  sidebarFlipOrientation: Сменить ориентацию
+  sidebarDockToEdge: Прикрепить к краю
+  sidebarIconSize: Размер иконок
+  sidebarItemGap: Отступ между иконками
+  sidebarCornerRadius: Скругление углов
+  sidebarIndicatorStyle: Индикатор активности
+  sidebarIndicatorPill: Капсула
+  sidebarIndicatorGlow: Свечение
+  sidebarIndicatorBar: Полоса у края
+  sidebarIndicatorNone: Нет
+  sidebarHoverEffect: Анимация при наведении
+  sidebarHoverNone: Нет
+  sidebarHoverScale: Увеличение
+  sidebarHoverLift: Подъём
+  sidebarShowBorder: Стеклянная рамка
+  sidebarShowBorderHint: Добавить тонкую полупрозрачную рамку вокруг боковой панели
+  sidebarAutoHideShortcutHint: Автоматически скрывать, когда курсор убран (Alt+S для показа)
+  sidebarExport: Экспорт
+  sidebarExportCopied: Скопировано
+  sidebarImport: Импорт
+  sidebarImportPlaceholder: Вставьте экспортированную JSON-конфигурацию боковой панели...
+  sidebarImportHint: Вставьте ранее экспортированную JSON-конфигурацию для применения
+  sidebarImportInvalid: Некорректный JSON конфигурации боковой панели
+  sidebarImportApply: Применить
+  sidebarCategoryAll: Все
+  sidebarCategoryInstance: Сборка
+  sidebarCategoryUtility: Утилиты
   streamerMode: Режим стримера
   streamerModeDescription: >-
     Эта опция скроет вашу личную информацию, такую как электронная почта, в лаунчере.

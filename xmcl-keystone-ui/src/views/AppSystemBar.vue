@@ -16,6 +16,7 @@
       v-ripple
       class="system-bar-back-btn non-moveable flex shrink-0 cursor-pointer select-none items-center"
       :class="{ 'system-bar-back-btn--sidebar-left': sidebarLeft }"
+      :style="sidebarLeft && sidebarWidth ? { width: `${sidebarWidth}px` } : undefined"
       :aria-label="backAriaLabel"
       @click="onBack"
     >
@@ -170,6 +171,7 @@ const props = defineProps<{
   noDebug?: boolean
   back?: boolean
   sidebarLeft?: boolean
+  sidebarWidth?: number
 }>()
 
 const { state: settingsState } = injection(kSettingsState)

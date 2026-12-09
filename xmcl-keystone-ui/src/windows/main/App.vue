@@ -10,6 +10,7 @@
       class="main-system-bar"
       back
       :sidebar-left="classicSidebarLeft"
+      :sidebar-width="classicSidebarWidth"
     />
     <div
       v-show="!isBigPicture"
@@ -108,7 +109,7 @@ import { kSettingsState } from '@/composables/setting'
 import { kTheme } from '@/composables/theme'
 import { kTutorial } from '@/composables/tutorial'
 import { kInFocusMode, useInstanceFocusMode } from '@/composables/uiLayout'
-import { kSidebarSettings, useSidebarSettings } from '@/composables/sidebarSettings'
+import { getClassicSidebarWidth, kSidebarSettings, useSidebarSettings } from '@/composables/sidebarSettings'
 import { injection } from '@/util/inject'
 import AppAddInstanceDialog from '@/views/AppAddInstanceDialog.vue'
 import AppBackground from '@/views/AppBackground.vue'
@@ -244,6 +245,9 @@ const sidebarPosition = computed(() => sidebarSettings.position.value)
 const sidebarStyle = computed(() => sidebarSettings.style.value)
 const classicSidebarLeft = computed(
   () => sidebarStyle.value === 'classic' && sidebarPosition.value === 'left',
+)
+const classicSidebarWidth = computed(() =>
+  getClassicSidebarWidth(sidebarSettings.iconSize.value, sidebarSettings.compact.value),
 )
 const layoutClasses = computed(() => ({
   'flex-row': sidebarPosition.value === 'left' || sidebarPosition.value === 'right',

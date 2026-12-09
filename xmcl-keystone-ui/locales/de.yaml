@@ -2180,6 +2180,73 @@ setting:
   sidebarShowOnlyPinnedHint: Nur angeheftete Instanzen in der Seitenleiste anzeigen
   sidebarStyle: Seitenleistenstil
   sidebarStyleHint: Wählen Sie zwischen klassischem und modernem Notch-Design
+  sidebarTabLayout: Layout
+  sidebarTabItems: Elemente & Reihenfolge
+  sidebarTabTools: Zusätzliche Werkzeuge
+  sidebarPosLeft: Links
+  sidebarPosRight: Rechts
+  sidebarPosTop: Oben
+  sidebarPosBottom: Unten
+  sidebarIconShape: Symbolform
+  sidebarShapeRounded: Abgerundet
+  sidebarShapeCircle: Kreis
+  sidebarShapeSquare: Quadrat
+  sidebarCompact: Kompaktmodus
+  sidebarCompactHint: Schlankere Seitenleiste mit engerem Symbolabstand verwenden
+  sidebarShowDividers: Trennlinien anzeigen
+  sidebarShowDividersHint: Trennlinien zwischen den Bereichen der Seitenleiste anzeigen
+  sidebarShowInstances: Instanzliste anzeigen
+  sidebarShowInstancesHint: Instanzen und Ordner direkt in der Seitenleiste anzeigen
+  sidebarShowAddInstance: Schaltfläche „Instanz hinzufügen“ anzeigen
+  sidebarShowAddInstanceHint: Schnellschaltfläche zum Erstellen einer Instanz (+) in der Seitenleiste anzeigen
+  sidebarNotchStyle: Notch-Dock-Stil
+  sidebarNotchFloating: Schwebend
+  sidebarNotchAttached: Rand-Dock
+  sidebarNotchShowTrigger: Randindikator anzeigen
+  sidebarNotchShowTriggerHint: Dezenten Randstreifen anzeigen, wenn die Notch-Seitenleiste ausgeblendet ist
+  sidebarNotchHideDelay: Verzögerung beim Ausblenden
+  sidebarNotchMaxInstances: Sichtbare Instanzen
+  sidebarAlwaysVisible: Immer sichtbar
+  sidebarDragHint: Ziehen Sie Elemente hierher oder direkt auf die Seitenleiste, um sie neu anzuordnen oder zwischen Bereichen zu verschieben. Einstellungen bleiben immer sichtbar.
+  sidebarDragNotchHint: Zum freien Verschieben ziehen oder nahe einem Rand ablegen, um anzudocken
+  sidebarSectionTop: Oberer Bereich
+  sidebarSectionBottom: Unterer Bereich
+  sidebarMoveUp: Nach oben verschieben
+  sidebarMoveDown: Nach unten verschieben
+  sidebarSwapSection: In anderen Bereich verschieben
+  sidebarHideItem: Aus Seitenleiste ausblenden
+  sidebarCustomize: Seitenleiste anpassen
+  sidebarLockLayout: Layout sperren
+  sidebarUnlockLayout: Layout entsperren
+  sidebarLayoutLocked: Layout gesperrt
+  sidebarLayoutUnlocked: Drag & Drop aktiv
+  sidebarFlipOrientation: Ausrichtung umkehren
+  sidebarDockToEdge: Am Rand andocken
+  sidebarIconSize: Symbolgröße
+  sidebarItemGap: Symbolabstand
+  sidebarCornerRadius: Eckenradius
+  sidebarIndicatorStyle: Aktivitätsindikator
+  sidebarIndicatorPill: Pille
+  sidebarIndicatorGlow: Leuchten
+  sidebarIndicatorBar: Randleiste
+  sidebarIndicatorNone: Keine
+  sidebarHoverEffect: Hover-Animation
+  sidebarHoverNone: Keine
+  sidebarHoverScale: Zoomen
+  sidebarHoverLift: Anheben
+  sidebarShowBorder: Glasrahmen
+  sidebarShowBorderHint: Einen dezenten, halbtransparenten Rand um die Seitenleiste hinzufügen
+  sidebarAutoHideShortcutHint: Automatisch ausblenden, wenn der Mauszeiger nicht darüber liegt (Alt+S zum Einblenden)
+  sidebarExport: Exportieren
+  sidebarExportCopied: Kopiert
+  sidebarImport: Importieren
+  sidebarImportPlaceholder: Exportierte JSON-Konfiguration der Seitenleiste einfügen...
+  sidebarImportHint: Zuvor exportierte JSON-Konfiguration einfügen, um sie anzuwenden
+  sidebarImportInvalid: Ungültige JSON-Konfiguration der Seitenleiste
+  sidebarImportApply: Anwenden
+  sidebarCategoryAll: Alle
+  sidebarCategoryInstance: Instanz
+  sidebarCategoryUtility: Werkzeuge
   streamerMode: Streaming-Modus
   streamerModeDescription: Dadurch werden Ihre privaten Informationen wie E-Mails im Launcher ausgeblendet.
   theme:

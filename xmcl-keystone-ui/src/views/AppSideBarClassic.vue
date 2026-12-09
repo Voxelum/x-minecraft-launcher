@@ -1,101 +1,114 @@
 <template>
   <div v-if="!isHorizontal" class="sidebar-container">
     <div
+      v-context-menu="getSidebarMenuItems"
       data-testid="app-sidebar"
       role="navigation"
       aria-orientation="vertical"
       :aria-label="navigationAriaLabel"
       class="sidebar theme-sidebar non-moveable z-10"
-      :class="{ 'sidebar--right': position === 'right' }"
+      :class="sidebarClasses"
+      :style="sidebarDynamicStyles"
     >
-      <div v-roving-tabindex role="group" class="sidebar__section">
+      <div
+        v-roving-tabindex
+        role="group"
+        class="sidebar__section"
+        @dragover.prevent
+        @drop.prevent="onDropToSection('top')"
+      >
         <AppSideBarItem
-          id="my-stuff-button"
-          data-testid="nav-accounts"
-          v-shared-tooltip="() => ({ text: t('myStuff'), direction: tooltipDirection })"
-          to="/me"
-          :aria-label="myStuffAriaLabel"
-          @contextmenu.prevent="onAccountContextMenu"
+          v-for="item in visibleTopItems"
+          :key="item.id"
+          :id="item.domId"
+          :data-testid="item.testId"
+          v-shared-tooltip="() => ({ text: item.label(), direction: tooltipDirection })"
+          v-context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
+          :to="item.to"
+          :clickable="Boolean(item.action)"
+          :active="item.active ? item.active() : undefined"
+          :drag-over="dragOverId === item.id"
+          :draggable="!lockLayout"
+          :aria-label="item.label()"
+          @click="item.action?.()"
+          @contextmenu="onItemContextMenu(item, $event)"
+          @dragstart="onItemDragStart(item.id, $event)"
+          @dragover.prevent="onItemDragOver(item.id)"
+          @dragleave="onItemDragLeave(item.id)"
+          @drop.stop.prevent="onItemDrop(item.id, 'top')"
+          @dragend="onItemDragEnd"
         >
-          <PlayerAvatar
-            class="overflow-hidden rounded-full"
-            :src="gameProfile?.textures?.SKIN?.url"
-            :dimension="32"
+          <AppSideBarItemContent
+            :item="item"
+            icon-class="sidebar-item__icon"
+            :avatar-url="gameProfile?.textures?.SKIN?.url"
+            :avatar-dimension="avatarDimension"
+            :agent-confirmation-pending="agentConfirmationPending"
+            :agent-running-in-background="agentRunningInBackground"
+            :has-update-badge="hasUpdateBadge"
+            :active-task-count="activeTaskCount"
+            :is-active-instance-launching="isActiveInstanceLaunching"
+            :is-active-instance-running="isActiveInstanceRunning"
           />
-        </AppSideBarItem>
-
-        <AppSideBarItem
-          data-testid="nav-store"
-          v-shared-tooltip="() => ({ text: t('store.name', 2), direction: tooltipDirection })"
-          to="/store"
-          :aria-label="storeAriaLabel"
-        >
-          <v-icon class="sidebar-item__icon" :size="28">store</v-icon>
-        </AppSideBarItem>
-
-        <AppSideBarItem
-          data-testid="nav-agent"
-          v-shared-tooltip="() => ({ text: agentTooltip(), direction: tooltipDirection })"
-          clickable
-          :aria-label="agentAriaLabel"
-          @click="openAgent"
-        >
-          <v-badge
-            v-if="agentConfirmationPending"
-            data-testid="nav-agent-confirmation"
-            color="warning"
-            dot
-            location="top end"
-          >
-            <v-icon class="sidebar-item__icon" color="warning" :size="23">priority_high</v-icon>
-          </v-badge>
-          <v-progress-circular
-            v-else-if="agentRunningInBackground"
-            data-testid="nav-agent-running"
-            class="sidebar-item__icon"
-            color="primary"
-            indeterminate
-            :size="22"
-            :width="2"
-          />
-          <v-icon v-else class="sidebar-item__icon" :size="23">smart_toy</v-icon>
         </AppSideBarItem>
       </div>
 
-      <div class="sidebar__divider" />
+      <div v-if="showDividers && showInstances && visibleTopItems.length > 0" class="sidebar__divider" />
 
-      <div ref="instancesScrollEl" v-roving-tabindex role="group" class="sidebar__instances">
+      <div
+        v-if="showInstances"
+        ref="instancesScrollEl"
+        v-roving-tabindex
+        role="group"
+        class="sidebar__instances"
+      >
         <AppSideBarInstances />
       </div>
+      <div v-else class="flex-1" />
 
-      <div class="sidebar__divider" />
+      <div v-if="showDividers && showInstances && visibleBottomItems.length > 0" class="sidebar__divider" />
 
-      <div v-roving-tabindex role="group" class="sidebar__section">
+      <div
+        v-if="visibleBottomItems.length > 0 || draggingItemId"
+        v-roving-tabindex
+        role="group"
+        class="sidebar__section"
+        @dragover.prevent
+        @drop.prevent="onDropToSection('bottom')"
+      >
         <AppSideBarItem
-          data-testid="nav-multiplayer"
-          v-shared-tooltip="
-            () => ({ text: t('multiplayer.togetherName'), direction: tooltipDirection })
-          "
-          clickable
-          :active="isMultiplayerActive"
-          :aria-label="multiplayerAriaLabel"
-          @click="goMultiplayer"
+          v-for="item in visibleBottomItems"
+          :key="item.id"
+          :id="item.domId"
+          :data-testid="item.testId"
+          v-shared-tooltip="() => ({ text: item.label(), direction: tooltipDirection })"
+          v-context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
+          :to="item.to"
+          :clickable="Boolean(item.action)"
+          :active="item.active ? item.active() : undefined"
+          :drag-over="dragOverId === item.id"
+          :draggable="!lockLayout"
+          :aria-label="item.label()"
+          @click="item.action?.()"
+          @contextmenu="onItemContextMenu(item, $event)"
+          @dragstart="onItemDragStart(item.id, $event)"
+          @dragover.prevent="onItemDragOver(item.id)"
+          @dragleave="onItemDragLeave(item.id)"
+          @drop.stop.prevent="onItemDrop(item.id, 'bottom')"
+          @dragend="onItemDragEnd"
         >
-          <v-icon class="sidebar-item__icon" :size="23">hub</v-icon>
-        </AppSideBarItem>
-
-        <AppSideBarItem
-          data-testid="nav-settings"
-          v-shared-tooltip="() => ({ text: t('setting.name', 2), direction: tooltipDirection })"
-          to="/setting"
-          :aria-label="settingsAriaLabel"
-        >
-          <v-badge right overlap :model-value="state?.updateStatus !== 'none'">
-            <template #badge>
-              <span aria-hidden="true">{{ 1 }}</span>
-            </template>
-            <v-icon class="sidebar-item__icon">settings</v-icon>
-          </v-badge>
+          <AppSideBarItemContent
+            :item="item"
+            icon-class="sidebar-item__icon"
+            :avatar-url="gameProfile?.textures?.SKIN?.url"
+            :avatar-dimension="avatarDimension"
+            :agent-confirmation-pending="agentConfirmationPending"
+            :agent-running-in-background="agentRunningInBackground"
+            :has-update-badge="hasUpdateBadge"
+            :active-task-count="activeTaskCount"
+            :is-active-instance-launching="isActiveInstanceLaunching"
+            :is-active-instance-running="isActiveInstanceRunning"
+          />
         </AppSideBarItem>
       </div>
     </div>
@@ -103,127 +116,114 @@
 
   <div
     v-else
+    v-context-menu="getSidebarMenuItems"
     role="navigation"
     aria-orientation="horizontal"
     :aria-label="navigationAriaLabel"
     class="sidebar-horizontal theme-sidebar moveable z-10 rounded-[0.75rem] flex flex-row items-center px-2 h-12 mx-2 my-2 elevation-4"
+    :class="{ 'sidebar-horizontal--borderless': !showBorder }"
   >
     <div v-roving-tabindex role="group" class="flex flex-row items-center flex-grow-0">
       <v-btn
-        id="my-stuff-button"
-        data-testid="nav-accounts"
-        v-shared-tooltip.bottom="t('myStuff')"
+        v-for="item in visibleTopItems"
+        :key="item.id"
+        :id="item.domId"
+        :data-testid="item.testId"
+        v-shared-tooltip.bottom="item.label()"
+        v-context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
         icon
-        to="/me"
-        :aria-label="myStuffAriaLabel"
+        :to="item.to"
+        :active="item.active ? item.active() : undefined"
+        :aria-label="item.label()"
         class="non-moveable mr-1"
-        @contextmenu.prevent="onAccountContextMenu"
+        @click="item.action?.()"
+        @contextmenu="onItemContextMenu(item, $event)"
       >
-        <PlayerAvatar
-          class="overflow-hidden rounded-full"
-          :src="gameProfile?.textures?.SKIN?.url"
-          :dimension="28"
+        <AppSideBarItemContent
+          :item="item"
+          :icon-size="22"
+          :avatar-url="gameProfile?.textures?.SKIN?.url"
+          :avatar-dimension="28"
+          :agent-confirmation-pending="agentConfirmationPending"
+          :agent-running-in-background="agentRunningInBackground"
+          :has-update-badge="hasUpdateBadge"
+          :active-task-count="activeTaskCount"
+          :is-active-instance-launching="isActiveInstanceLaunching"
+          :is-active-instance-running="isActiveInstanceRunning"
         />
       </v-btn>
 
-      <v-btn
-        data-testid="nav-store"
-        v-shared-tooltip.bottom="t('store.name', 2)"
-        icon
-        to="/store"
-        :aria-label="storeAriaLabel"
-        class="non-moveable mr-1"
-      >
-        <v-icon :size="28">store</v-icon>
-      </v-btn>
-
-      <v-divider vertical class="mx-2 h-6" />
+      <v-divider v-if="showDividers && showInstances && visibleTopItems.length > 0" vertical class="mx-2 h-6" />
     </div>
 
     <div
+      v-if="showInstances"
       class="flex-grow-1 overflow-hidden h-full flex items-center relative"
-      style="min-width: 0"
+      style="min-width: 0;"
       v-roving-tabindex
       role="group"
     >
       <AppSideBarInstances />
     </div>
+    <div v-else class="flex-grow-1" />
 
     <div v-roving-tabindex role="group" class="flex flex-row items-center flex-grow-0">
-      <v-divider vertical class="mx-2 h-6" />
+      <v-divider v-if="showDividers && showInstances && visibleBottomItems.length > 0" vertical class="mx-2 h-6" />
 
       <v-btn
-        data-testid="nav-agent"
-        v-shared-tooltip.bottom="agentTooltip"
+        v-for="item in visibleBottomItems"
+        :key="item.id"
+        :id="item.domId"
+        :data-testid="item.testId"
+        v-shared-tooltip.bottom="item.label()"
+        v-context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
         icon
-        :aria-label="agentAriaLabel"
+        :to="item.to"
+        :active="item.active ? item.active() : undefined"
+        :aria-label="item.label()"
         class="non-moveable mr-1"
-        @click="openAgent"
+        @click="item.action?.()"
+        @contextmenu="onItemContextMenu(item, $event)"
       >
-        <v-badge
-          v-if="agentConfirmationPending"
-          data-testid="nav-agent-confirmation"
-          color="warning"
-          dot
-          location="top end"
-        >
-          <v-icon color="warning" :size="23">priority_high</v-icon>
-        </v-badge>
-        <v-progress-circular
-          v-else-if="agentRunningInBackground"
-          data-testid="nav-agent-running"
-          color="primary"
-          indeterminate
-          :size="22"
-          :width="2"
+        <AppSideBarItemContent
+          :item="item"
+          :icon-size="22"
+          :avatar-url="gameProfile?.textures?.SKIN?.url"
+          :avatar-dimension="28"
+          :agent-confirmation-pending="agentConfirmationPending"
+          :agent-running-in-background="agentRunningInBackground"
+          :has-update-badge="hasUpdateBadge"
+          :active-task-count="activeTaskCount"
+          :is-active-instance-launching="isActiveInstanceLaunching"
+          :is-active-instance-running="isActiveInstanceRunning"
         />
-        <v-icon v-else :size="23">smart_toy</v-icon>
-      </v-btn>
-
-      <v-btn
-        data-testid="nav-multiplayer"
-        v-shared-tooltip.bottom="t('multiplayer.togetherName')"
-        icon
-        :active="isMultiplayerActive"
-        :aria-label="multiplayerAriaLabel"
-        class="non-moveable mr-1"
-        @click="goMultiplayer"
-      >
-        <v-icon :size="23">hub</v-icon>
-      </v-btn>
-
-      <v-btn
-        data-testid="nav-settings"
-        v-shared-tooltip.bottom="t('setting.name', 2)"
-        icon
-        to="/setting"
-        :aria-label="settingsAriaLabel"
-        class="non-moveable"
-      >
-        <v-badge right overlap :model-value="state?.updateStatus !== 'none'">
-          <template #badge>
-            <span aria-hidden="true">{{ 1 }}</span>
-          </template>
-          <v-icon>settings</v-icon>
-        </v-badge>
       </v-btn>
     </div>
   </div>
 
-  <AppSideBarAccountMenu ref="accountMenu" :location="isHorizontal ? 'bottom start' : 'end top'" />
+  <AppSideBarAccountMenu
+    ref="accountMenu"
+    :location="isHorizontal ? 'bottom start' : position === 'right' ? 'start top' : 'end top'"
+  />
 </template>
 
 <script lang="ts" setup>
-import PlayerAvatar from '@/components/PlayerAvatar.vue'
-import { useAgentChatEntry, useAgentChatStatus } from '@/composables/agentChat'
 import { useDragAutoScroll } from '@/composables/dragAutoScroll'
-import { kMultiplayerEntry } from '@/composables/multiplayerEntry'
-import { kSettingsState } from '@/composables/setting'
 import {
+  useSidebarContextMenu,
+  useSidebarItemCatalog,
+  useSidebarItemDragDrop,
+  type SidebarItemMeta,
+} from '@/composables/sidebarItems'
+import {
+  getClassicSidebarWidth,
+  ICON_SHAPE_RADIUS,
   useClassicSidebarTooltipDirection,
   useInjectSidebarSettings,
 } from '@/composables/sidebarSettings'
+import { kTheme } from '@/composables/theme'
 import { kUserContext } from '@/composables/user'
+import { vContextMenu } from '@/directives/contextMenu'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
@@ -231,54 +231,108 @@ import { useEventListener } from '@vueuse/core'
 import AppSideBarAccountMenu from './AppSideBarAccountMenu.vue'
 import AppSideBarInstances from './AppSideBarInstances.vue'
 import AppSideBarItem from './AppSideBarItem.vue'
+import AppSideBarItemContent from './AppSideBarItemContent.vue'
 
-const { state } = injection(kSettingsState)
+const { borderRadiusEnabled } = injection(kTheme)
 const { gameProfile } = injection(kUserContext)
-const { request: openMultiplayer } = injection(kMultiplayerEntry)
-const { position } = useInjectSidebarSettings()
-const tooltipDirection = useClassicSidebarTooltipDirection(position)
+const {
+  position,
+  compact,
+  iconShape,
+  iconSize,
+  itemGap,
+  lockLayout,
+  showBorder,
+  showDividers,
+  showInstances,
+  topItems,
+  bottomItems,
+  isItemVisible,
+  reorderItem,
+} = useInjectSidebarSettings()
+
+const {
+  catalog,
+  agentRunningInBackground,
+  agentConfirmationPending,
+  hasUpdateBadge,
+  activeTaskCount,
+  isActiveInstanceLaunching,
+  isActiveInstanceRunning,
+} = useSidebarItemCatalog()
+
+const { getSidebarMenuItems, getItemMenuItems } = useSidebarContextMenu()
 
 const isHorizontal = computed(() => position.value === 'top' || position.value === 'bottom')
+const tooltipDirection = useClassicSidebarTooltipDirection(position)
 const accountMenu = ref<InstanceType<typeof AppSideBarAccountMenu>>()
 
-function onAccountContextMenu(event: MouseEvent) {
+const {
+  draggingItemId,
+  dragOverId,
+  onItemDragStart,
+  onItemDragOver,
+  onItemDragLeave,
+  onItemDrop,
+  onDropToSection,
+  onItemDragEnd,
+} = useSidebarItemDragDrop(reorderItem, lockLayout)
+
+function onItemContextMenu(item: SidebarItemMeta, event: MouseEvent) {
+  if (item.id !== 'myStuff') return
+  event.preventDefault()
+  event.stopPropagation()
   accountMenu.value?.open(event)
 }
-const { open: openAgent } = useAgentChatEntry()
-const agentChatStatus = useAgentChatStatus()
-const agentRunningInBackground = computed(
-  () => agentChatStatus.running.value && !agentChatStatus.shown.value,
-)
-const agentConfirmationPending = agentChatStatus.confirmationPending
 
-const { t } = useI18n()
 const { back } = useRouter()
-const route = useRoute()
 
 const navigationAriaLabel = 'Sidebar navigation'
-const myStuffAriaLabel = computed(() => t('myStuff'))
-const storeAriaLabel = computed(() => t('store.name', 2))
-const agentAriaLabel = computed(() =>
-  agentConfirmationPending.value
-    ? `${t('agent.title')}: ${t('agent.confirmPending')}`
-    : t('agent.title'),
+
+const visibleTopItems = computed<SidebarItemMeta[]>(() =>
+  topItems.value
+    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .map(id => catalog[id]),
 )
-const agentTooltip = () => agentAriaLabel.value
-const multiplayerAriaLabel = computed(() => t('multiplayer.togetherName'))
-const isMultiplayerActive = computed(() => route.path === '/multiplayer')
-const settingsAriaLabel = computed(() => t('setting.name', 2))
 
-function goBack() {
-  back()
-}
+const visibleBottomItems = computed<SidebarItemMeta[]>(() =>
+  bottomItems.value
+    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .map(id => catalog[id]),
+)
 
-function goMultiplayer() {
-  openMultiplayer()
-}
+const effectiveItemSize = computed(() => (compact.value ? Math.max(32, iconSize.value - 6) : iconSize.value))
+const effectiveGap = computed(() => (compact.value ? Math.max(1, Math.floor(itemGap.value / 2)) : itemGap.value))
+const effectiveSidebarWidth = computed(() => getClassicSidebarWidth(iconSize.value, compact.value))
+const avatarDimension = computed(() => Math.max(24, effectiveItemSize.value - 14))
 
-// Global hotkey: Alt+Left arrow goes back, mirroring the back button.
-// Ignored when focus is inside a text input / textarea / contenteditable
-// so users editing text aren't surprised by an unwanted navigation.
+const sidebarClasses = computed(() => ({
+  'sidebar--compact': compact.value,
+  'sidebar--right': position.value === 'right',
+  'sidebar--borderless': !showBorder.value,
+}))
+
+const sidebarDynamicStyles = computed(() => {
+  const radiiEnabled = borderRadiusEnabled.value
+  const itemRadius = radiiEnabled ? ICON_SHAPE_RADIUS[iconShape.value] : '0px'
+  const activeRadius = !radiiEnabled
+    ? '0px'
+    : iconShape.value === 'square'
+      ? '8px'
+      : '16px'
+  return {
+    width: `${effectiveSidebarWidth.value}px`,
+    minWidth: `${effectiveSidebarWidth.value}px`,
+    '--sidebar-item-radius': itemRadius,
+    '--sidebar-item-active-radius': activeRadius,
+    '--sidebar-group-radius': radiiEnabled ? '20px' : '0px',
+    '--sidebar-item-size': `${effectiveItemSize.value}px`,
+    '--sidebar-item-gap': `${effectiveGap.value}px`,
+  }
+})
+
+// Keyboard shortcut: Alt+Left navigates back (matches Windows/Linux browser & Electron convention).
+// Ignored when focus is inside a text input / textarea / contenteditable.
 useEventListener(window, 'keydown', (e: KeyboardEvent) => {
   if (!e.altKey || e.key !== 'ArrowLeft') return
   if (e.ctrlKey || e.metaKey || e.shiftKey) return
@@ -288,13 +342,9 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
     if (tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable) return
   }
   e.preventDefault()
-  goBack()
+  back()
 })
 
-// gh #1396 — Auto-scroll the instances container while an instance is being
-// dragged near its top/bottom edge. (Mouse-wheel scrolling during a native
-// HTML5 drag isn't possible — Chromium suppresses wheel events for the
-// duration of the drag.)
 const instancesScrollEl = ref<HTMLDivElement | null>(null)
 useDragAutoScroll(instancesScrollEl)
 </script>
@@ -305,17 +355,32 @@ useDragAutoScroll(instancesScrollEl)
 }
 
 .sidebar {
-  min-width: 80px;
-  width: 80px;
   max-height: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   border-radius: var(--surface-menu-item-radius);
   padding: 8px 0;
   overflow: hidden;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar--borderless {
+  border-color: transparent;
+}
+
+.sidebar--compact {
+  padding: 6px 0;
+}
+
+.sidebar-horizontal {
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
+}
+
+.sidebar-horizontal--borderless {
+  border-color: transparent;
 }
 
 .sidebar__section {
@@ -345,7 +410,7 @@ useDragAutoScroll(instancesScrollEl)
   margin: 6px 16px;
   height: 2px;
   border-radius: 1px;
-  background-color: var(--color-border, rgba(255, 255, 255, 0.12));
+  background-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   flex-shrink: 0;
 }
 

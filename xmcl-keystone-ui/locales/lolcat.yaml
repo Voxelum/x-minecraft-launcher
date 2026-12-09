@@ -2090,6 +2090,73 @@ setting:
   sidebarScale: SIDEBAR SCALE
   sidebarStyle: SIDEBAR STYLE
   sidebarStyleHint: PICK BETWEEN CLASSIC AN MODERN NOTCH DESIGN
+  sidebarTabLayout: LAYOUT
+  sidebarTabItems: THINGZ AN ORDER
+  sidebarTabTools: XTRA TOOLZ
+  sidebarPosLeft: LEFT
+  sidebarPosRight: RITE
+  sidebarPosTop: TOP
+  sidebarPosBottom: BOTTOM
+  sidebarIconShape: ICON SHAEP
+  sidebarShapeRounded: ROUNDY
+  sidebarShapeCircle: CIRCL
+  sidebarShapeSquare: SKWARE
+  sidebarCompact: SMOL MODE
+  sidebarCompactHint: USE SLIMMER SIDEBAR WIT TITER ICON SPACIN
+  sidebarShowDividers: SHOW DIVIDRZ
+  sidebarShowDividersHint: SHOW SEPARATOR LINEZ BETWEEN SIDEBAR SECSHUNZ
+  sidebarShowInstances: SHOW GAEMS LIST
+  sidebarShowInstancesHint: SHOW UR GAEMS AN FOLDERS RITE INSIDE DA SIDEBAR
+  sidebarShowAddInstance: SHOW ADD GAEM BUTTN
+  sidebarShowAddInstanceHint: SHOW DA KWIK MAEK GAEM (+) BUTTN IN DA SIDEBAR
+  sidebarNotchStyle: NOTCH DOCK STYLE
+  sidebarNotchFloating: FLOATIN
+  sidebarNotchAttached: EDGE DOCK
+  sidebarNotchShowTrigger: SHOW EDGE PILL
+  sidebarNotchShowTriggerHint: SHOW SNEAKY EDGE PILL WEN NOTCH SIDEBAR IS HIDIN
+  sidebarNotchHideDelay: AUTO-HIDE WAIT TIEM
+  sidebarNotchMaxInstances: VISIBLE GAEMS
+  sidebarAlwaysVisible: ALWAYS VISIBLE
+  sidebarDragHint: DRAG THINGZ HERE OR RITE ON DA SIDEBAR 2 REORDER OR MOOV BETWEEN SECSHUNZ. SETTINGZ ALWAYS STAYS VISIBLE.
+  sidebarDragNotchHint: DRAG 2 MOOV FREELY OR DROP NEAR AN EDGE 2 DOCK
+  sidebarSectionTop: TOP SECSHUN
+  sidebarSectionBottom: BOTTOM SECSHUN
+  sidebarMoveUp: MOOV UP
+  sidebarMoveDown: MOOV DOWN
+  sidebarSwapSection: MOOV 2 OTHER SECSHUN
+  sidebarHideItem: HIDE FROM SIDEBAR
+  sidebarCustomize: CUSTOMIZE SIDEBAR
+  sidebarLockLayout: LOCK LAYOUT
+  sidebarUnlockLayout: UNLOCK LAYOUT
+  sidebarLayoutLocked: LAYOUT LOCKED
+  sidebarLayoutUnlocked: DRAG AN DROP ACTIVE
+  sidebarFlipOrientation: FLIP ORIENTASHUN
+  sidebarDockToEdge: DOCK 2 EDGE
+  sidebarIconSize: ICON SIZE
+  sidebarItemGap: ICON SPACIN
+  sidebarCornerRadius: CORNER ROUNDNES
+  sidebarIndicatorStyle: ACTIVE INDICATOR
+  sidebarIndicatorPill: PILL
+  sidebarIndicatorGlow: GLOWY
+  sidebarIndicatorBar: EDGE BAR
+  sidebarIndicatorNone: NONE
+  sidebarHoverEffect: HOVER ANIMASHUN
+  sidebarHoverNone: NONE
+  sidebarHoverScale: ZOOMIES
+  sidebarHoverLift: LIFT UP
+  sidebarShowBorder: GLASS BORDR
+  sidebarShowBorderHint: ADD SHINY TRANSLUCENT EDGE BORDR AROUND DA SIDEBAR
+  sidebarAutoHideShortcutHint: AUTO HIDE WEN NOT HOVERED (ALT+S 2 PEEK)
+  sidebarExport: EXPORT
+  sidebarExportCopied: COPIED
+  sidebarImport: IMPORT
+  sidebarImportPlaceholder: PASTE EXPORTED SIDEBAR JSON CONFIG...
+  sidebarImportHint: PASTE A PREVIOUSLY EXPORTED JSON CONFIG 2 APPLY IT
+  sidebarImportInvalid: INVALID SIDEBAR JSON CONFIG
+  sidebarImportApply: APPLY
+  sidebarCategoryAll: ALL
+  sidebarCategoryInstance: GAEM
+  sidebarCategoryUtility: TOOLZ
   streamerMode: STREAMING MODE
   streamerModeDescription: THIS WILL HIDE UR PRIVATE INFORMASHUN LIKE EMAIL IN LAUNCHER.
   theme:

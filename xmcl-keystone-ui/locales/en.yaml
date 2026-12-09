@@ -2307,6 +2307,73 @@ setting:
   sidebarShowOnlyPinnedHint: Only display pinned instances in the sidebar
   sidebarStyle: Sidebar Style
   sidebarStyleHint: Choose between classic and modern notch design
+  sidebarTabLayout: Layout
+  sidebarTabItems: Items & Order
+  sidebarTabTools: Extra Tools
+  sidebarPosLeft: Left
+  sidebarPosRight: Right
+  sidebarPosTop: Top
+  sidebarPosBottom: Bottom
+  sidebarIconShape: Icon Shape
+  sidebarShapeRounded: Rounded
+  sidebarShapeCircle: Circle
+  sidebarShapeSquare: Square
+  sidebarCompact: Compact Mode
+  sidebarCompactHint: Use a slimmer sidebar with tighter icon spacing
+  sidebarShowDividers: Show Dividers
+  sidebarShowDividersHint: Display separator lines between sidebar sections
+  sidebarShowInstances: Show Instances List
+  sidebarShowInstancesHint: Display your instances and folders directly inside the sidebar
+  sidebarShowAddInstance: Show Add Instance Button
+  sidebarShowAddInstanceHint: Display the quick create instance (+) button in the sidebar
+  sidebarNotchStyle: Notch Dock Style
+  sidebarNotchFloating: Floating
+  sidebarNotchAttached: Edge Dock
+  sidebarNotchShowTrigger: Show Edge Indicator
+  sidebarNotchShowTriggerHint: Show a subtle edge pill when the Notch sidebar is hidden
+  sidebarNotchHideDelay: Auto-Hide Delay
+  sidebarNotchMaxInstances: Visible Instances
+  sidebarAlwaysVisible: Always visible
+  sidebarDragHint: Drag items here or directly on the sidebar to reorder or move between sections. Settings is always kept visible.
+  sidebarDragNotchHint: Drag to move freely or drop near an edge to dock
+  sidebarSectionTop: Top Section
+  sidebarSectionBottom: Bottom Section
+  sidebarMoveUp: Move Up
+  sidebarMoveDown: Move Down
+  sidebarSwapSection: Move to Other Section
+  sidebarHideItem: Hide from Sidebar
+  sidebarCustomize: Customize Sidebar
+  sidebarLockLayout: Lock Layout
+  sidebarUnlockLayout: Unlock Layout
+  sidebarLayoutLocked: Layout Locked
+  sidebarLayoutUnlocked: Drag & Drop Active
+  sidebarFlipOrientation: Flip Orientation
+  sidebarDockToEdge: Dock to Edge
+  sidebarIconSize: Icon Size
+  sidebarItemGap: Icon Spacing
+  sidebarCornerRadius: Corner Radius
+  sidebarIndicatorStyle: Active Indicator
+  sidebarIndicatorPill: Pill
+  sidebarIndicatorGlow: Glow
+  sidebarIndicatorBar: Edge Bar
+  sidebarIndicatorNone: None
+  sidebarHoverEffect: Hover Animation
+  sidebarHoverNone: None
+  sidebarHoverScale: Zoom
+  sidebarHoverLift: Lift
+  sidebarShowBorder: Glass Border
+  sidebarShowBorderHint: Add a subtle translucent edge border around the sidebar
+  sidebarAutoHideShortcutHint: Automatically hide when not hovered (Alt+S to peek)
+  sidebarExport: Export
+  sidebarExportCopied: Copied
+  sidebarImport: Import
+  sidebarImportPlaceholder: Paste exported sidebar JSON configuration...
+  sidebarImportHint: Paste a previously exported JSON config to apply it
+  sidebarImportInvalid: Invalid sidebar configuration JSON
+  sidebarImportApply: Apply
+  sidebarCategoryAll: All
+  sidebarCategoryInstance: Instance
+  sidebarCategoryUtility: Utilities
   streamerMode: Streaming Mode
   streamerModeDescription: This will hide your private information like email in launcher.
   theme:

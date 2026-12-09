@@ -2231,6 +2231,73 @@ setting:
   sidebarShowOnlyPinnedHint: Pokaż tylko przypięte instancje na pasku bocznym
   sidebarStyle: Styl paska bocznego
   sidebarStyleHint: Wybierz styl wyglądu paska bocznego
+  sidebarTabLayout: Układ
+  sidebarTabItems: Elementy i kolejność
+  sidebarTabTools: Dodatkowe narzędzia
+  sidebarPosLeft: Lewo
+  sidebarPosRight: Prawo
+  sidebarPosTop: Góra
+  sidebarPosBottom: Dół
+  sidebarIconShape: Kształt ikon
+  sidebarShapeRounded: Zaokrąglony
+  sidebarShapeCircle: Okrągły
+  sidebarShapeSquare: Kwadratowy
+  sidebarCompact: Tryb kompaktowy
+  sidebarCompactHint: Użyj węższego paska bocznego z mniejszymi odstępami między ikonami
+  sidebarShowDividers: Pokaż separatory
+  sidebarShowDividersHint: Wyświetlaj linie oddzielające między sekcjami paska bocznego
+  sidebarShowInstances: Pokaż listę instancji
+  sidebarShowInstancesHint: Wyświetlaj swoje instancje i foldery bezpośrednio na pasku bocznym
+  sidebarShowAddInstance: Pokaż przycisk dodawania instancji
+  sidebarShowAddInstanceHint: Wyświetlaj przycisk szybkiego tworzenia instancji (+) na pasku bocznym
+  sidebarNotchStyle: Styl dokowania wycięcia
+  sidebarNotchFloating: Pływający
+  sidebarNotchAttached: Przy krawędzi
+  sidebarNotchShowTrigger: Pokaż wskaźnik krawędzi
+  sidebarNotchShowTriggerHint: Pokazuj subtelny pasek przy krawędzi, gdy pasek boczny z wycięciem jest ukryty
+  sidebarNotchHideDelay: Opóźnienie autoukrywania
+  sidebarNotchMaxInstances: Widoczne instancje
+  sidebarAlwaysVisible: Zawsze widoczny
+  sidebarDragHint: Przeciągnij elementy tutaj lub bezpośrednio na pasek boczny, aby zmienić ich kolejność lub przenieść między sekcjami. Ustawienia są zawsze widoczne.
+  sidebarDragNotchHint: Przeciągnij, aby swobodnie przesuwać, lub upuść przy krawędzi, aby zadokować
+  sidebarSectionTop: Górna sekcja
+  sidebarSectionBottom: Dolna sekcja
+  sidebarMoveUp: Przesuń w górę
+  sidebarMoveDown: Przesuń w dół
+  sidebarSwapSection: Przenieś do drugiej sekcji
+  sidebarHideItem: Ukryj na pasku bocznym
+  sidebarCustomize: Dostosuj pasek boczny
+  sidebarLockLayout: Zablokuj układ
+  sidebarUnlockLayout: Odblokuj układ
+  sidebarLayoutLocked: Układ zablokowany
+  sidebarLayoutUnlocked: Przeciąganie aktywne
+  sidebarFlipOrientation: Odwróć orientację
+  sidebarDockToEdge: Zadokuj do krawędzi
+  sidebarIconSize: Rozmiar ikon
+  sidebarItemGap: Odstęp między ikonami
+  sidebarCornerRadius: Zaokrąglenie rogów
+  sidebarIndicatorStyle: Wskaźnik aktywności
+  sidebarIndicatorPill: Pigułka
+  sidebarIndicatorGlow: Poświata
+  sidebarIndicatorBar: Pasek krawędziowy
+  sidebarIndicatorNone: Brak
+  sidebarHoverEffect: Animacja najechania
+  sidebarHoverNone: Brak
+  sidebarHoverScale: Powiększenie
+  sidebarHoverLift: Uniesienie
+  sidebarShowBorder: Szklana ramka
+  sidebarShowBorderHint: Dodaj subtelną, półprzezroczystą ramkę wokół paska bocznego
+  sidebarAutoHideShortcutHint: Automatycznie ukrywaj, gdy kursor nie jest nad paskiem (Alt+S, aby podejrzeć)
+  sidebarExport: Eksportuj
+  sidebarExportCopied: Skopiowano
+  sidebarImport: Importuj
+  sidebarImportPlaceholder: Wklej wyeksportowaną konfigurację JSON paska bocznego...
+  sidebarImportHint: Wklej wcześniej wyeksportowaną konfigurację JSON, aby ją zastosować
+  sidebarImportInvalid: Nieprawidłowa konfiguracja JSON paska bocznego
+  sidebarImportApply: Zastosuj
+  sidebarCategoryAll: Wszystkie
+  sidebarCategoryInstance: Instancja
+  sidebarCategoryUtility: Narzędzia
   streamerMode: Tryb streamera
   streamerModeDescription: Spowoduje to ukrycie prywatnych informacji, takich jak adres e-mail w launcherze.
   theme:

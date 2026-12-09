@@ -2109,6 +2109,73 @@ setting:
   sidebarShowOnlyPinnedHint: Mostrar apenas as instâncias fixadas na barra lateral
   sidebarStyle: Estilo da barra lateral
   sidebarStyleHint: Escolha o estilo de aparência da barra lateral
+  sidebarTabLayout: Layout
+  sidebarTabItems: Itens e ordem
+  sidebarTabTools: Ferramentas extras
+  sidebarPosLeft: Esquerda
+  sidebarPosRight: Direita
+  sidebarPosTop: Topo
+  sidebarPosBottom: Inferior
+  sidebarIconShape: Formato dos ícones
+  sidebarShapeRounded: Arredondado
+  sidebarShapeCircle: Círculo
+  sidebarShapeSquare: Quadrado
+  sidebarCompact: Modo compacto
+  sidebarCompactHint: Usar uma barra lateral mais fina com espaçamento menor entre os ícones
+  sidebarShowDividers: Mostrar divisores
+  sidebarShowDividersHint: Exibir linhas separadoras entre as seções da barra lateral
+  sidebarShowInstances: Mostrar lista de instâncias
+  sidebarShowInstancesHint: Exibir suas instâncias e pastas diretamente na barra lateral
+  sidebarShowAddInstance: Mostrar botão de adicionar instância
+  sidebarShowAddInstanceHint: Exibir o botão rápido de criar instância (+) na barra lateral
+  sidebarNotchStyle: Estilo de encaixe do entalhe
+  sidebarNotchFloating: Flutuante
+  sidebarNotchAttached: Acoplado à borda
+  sidebarNotchShowTrigger: Mostrar indicador de borda
+  sidebarNotchShowTriggerHint: Mostrar uma pílula sutil na borda quando a barra lateral em entalhe estiver oculta
+  sidebarNotchHideDelay: Atraso de ocultação automática
+  sidebarNotchMaxInstances: Instâncias visíveis
+  sidebarAlwaysVisible: Sempre visível
+  sidebarDragHint: Arraste itens aqui ou diretamente na barra lateral para reordenar ou mover entre seções. Configurações permanece sempre visível.
+  sidebarDragNotchHint: Arraste para mover livremente ou solte perto de uma borda para acoplar
+  sidebarSectionTop: Seção superior
+  sidebarSectionBottom: Seção inferior
+  sidebarMoveUp: Mover para cima
+  sidebarMoveDown: Mover para baixo
+  sidebarSwapSection: Mover para a outra seção
+  sidebarHideItem: Ocultar da barra lateral
+  sidebarCustomize: Personalizar barra lateral
+  sidebarLockLayout: Bloquear layout
+  sidebarUnlockLayout: Desbloquear layout
+  sidebarLayoutLocked: Layout bloqueado
+  sidebarLayoutUnlocked: Arrastar e soltar ativo
+  sidebarFlipOrientation: Inverter orientação
+  sidebarDockToEdge: Acoplar à borda
+  sidebarIconSize: Tamanho dos ícones
+  sidebarItemGap: Espaçamento dos ícones
+  sidebarCornerRadius: Raio dos cantos
+  sidebarIndicatorStyle: Indicador ativo
+  sidebarIndicatorPill: Pílula
+  sidebarIndicatorGlow: Brilho
+  sidebarIndicatorBar: Barra lateral
+  sidebarIndicatorNone: Nenhum
+  sidebarHoverEffect: Animação ao passar o mouse
+  sidebarHoverNone: Nenhuma
+  sidebarHoverScale: Zoom
+  sidebarHoverLift: Elevar
+  sidebarShowBorder: Borda de vidro
+  sidebarShowBorderHint: Adicionar uma borda translúcida sutil ao redor da barra lateral
+  sidebarAutoHideShortcutHint: Ocultar automaticamente quando o mouse não estiver sobre ela (Alt+S para espiar)
+  sidebarExport: Exportar
+  sidebarExportCopied: Copiado
+  sidebarImport: Importar
+  sidebarImportPlaceholder: Cole a configuração JSON exportada da barra lateral...
+  sidebarImportHint: Cole uma configuração JSON exportada anteriormente para aplicá-la
+  sidebarImportInvalid: Configuração JSON da barra lateral inválida
+  sidebarImportApply: Aplicar
+  sidebarCategoryAll: Tudo
+  sidebarCategoryInstance: Instância
+  sidebarCategoryUtility: Utilitários
   streamerMode: Modo de Transmissão
   streamerModeDescription: Isso ocultará suas informações privadas, como e-mail, no launcher.
   theme:

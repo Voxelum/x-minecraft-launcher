@@ -5,11 +5,17 @@
     :to="to"
     :type="clickable && !to ? 'button' : undefined"
     class="sidebar-item non-moveable"
-    :class="{
-      'sidebar-item--active': active,
-      'sidebar-item--clickable': clickable || !!to,
-      'sidebar-item--colored': !!color,
-    }"
+    :class="[
+      {
+        'sidebar-item--active': active,
+        'sidebar-item--clickable': clickable || !!to,
+        'sidebar-item--colored': !!color,
+        'sidebar-item--right': position === 'right',
+        'sidebar-item--drag-over': dragOver,
+      },
+      `sidebar-item--ind-${indicatorStyle}`,
+      `sidebar-item--hover-${hoverEffect}`,
+    ]"
     :style="color ? { '--sidebar-item-color': color } : undefined"
     @click="onClick"
   >
@@ -25,7 +31,9 @@
 </template>
 
 <script lang="ts" setup>
-const props = defineProps<{
+import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+
+defineProps<{
   id?: string
   to?: string
   icon?: string
@@ -33,11 +41,14 @@ const props = defineProps<{
   active?: boolean
   clickable?: boolean
   color?: string
+  dragOver?: boolean
 }>()
 
 const emit = defineEmits<{
   (e: 'click', event: MouseEvent): void
 }>()
+
+const { position, indicatorStyle, hoverEffect } = useInjectSidebarSettings()
 
 function onClick(event: MouseEvent) {
   emit('click', event)
@@ -48,16 +59,28 @@ function onClick(event: MouseEvent) {
 .sidebar-item {
   position: relative;
   display: block;
-  width: 48px;
-  height: 48px;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
   padding: 0;
   border: 0;
   background: transparent;
-  margin: 4px auto;
+  margin: var(--sidebar-item-gap, 4px) auto;
   flex-shrink: 0;
   text-decoration: none;
   color: inherit;
   --sidebar-item-color: var(--color-primary);
+}
+
+.sidebar-item--drag-over::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: -4px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(var(--v-theme-primary));
+  pointer-events: none;
 }
 
 .sidebar-item__content {
@@ -65,11 +88,13 @@ function onClick(event: MouseEvent) {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: var(--sidebar-item-size, 48px);
+  height: var(--sidebar-item-size, 48px);
+  border-radius: var(--sidebar-item-radius, 50%);
   background-color: transparent;
   transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     border-radius 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -82,8 +107,17 @@ function onClick(event: MouseEvent) {
 }
 
 .sidebar-item--clickable:hover .sidebar-item__content {
-  border-radius: 16px;
-  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: var(--sidebar-item-active-radius, 16px);
+  background-color: rgba(var(--v-theme-on-surface), 0.12);
+}
+
+.sidebar-item--hover-scale.sidebar-item--clickable:hover .sidebar-item__content {
+  transform: scale(1.1);
+}
+
+.sidebar-item--hover-lift.sidebar-item--clickable:hover .sidebar-item__content {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
 }
 
 .sidebar-item--clickable.sidebar-item--colored:hover .sidebar-item__content {
@@ -93,9 +127,14 @@ function onClick(event: MouseEvent) {
 
 .sidebar-item--active .sidebar-item__content,
 .sidebar-item.router-link-active .sidebar-item__content {
-  border-radius: 16px;
+  border-radius: var(--sidebar-item-active-radius, 16px);
   background-color: var(--sidebar-item-color);
   color: white;
+}
+
+.sidebar-item--ind-glow.sidebar-item--active .sidebar-item__content,
+.sidebar-item--ind-glow.router-link-active .sidebar-item__content {
+  box-shadow: 0 0 18px rgba(var(--v-theme-primary), 0.65);
 }
 
 .sidebar-item__icon {
@@ -104,7 +143,6 @@ function onClick(event: MouseEvent) {
   transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Discord-style left pill indicator */
 .sidebar-item__indicator {
   position: absolute;
   left: -14px;
@@ -114,7 +152,7 @@ function onClick(event: MouseEvent) {
   height: 0;
 
   border-radius: 0 4px 4px 0;
-  background-color: white;
+  background-color: rgb(var(--v-theme-on-surface));
 
   transform: translateY(-50%);
   transition:
@@ -126,6 +164,23 @@ function onClick(event: MouseEvent) {
   pointer-events: none;
 }
 
+.sidebar-item--right .sidebar-item__indicator {
+  left: auto;
+  right: -14px;
+  border-radius: 4px 0 0 4px;
+}
+
+.sidebar-item--ind-none .sidebar-item__indicator,
+.sidebar-item--ind-glow .sidebar-item__indicator {
+  display: none;
+}
+
+.sidebar-item--ind-bar .sidebar-item__indicator {
+  width: 3px;
+  border-radius: 0;
+  background-color: var(--sidebar-item-color);
+}
+
 .sidebar-item--clickable:hover .sidebar-item__indicator {
   width: 5px;
   height: 20px;
@@ -135,5 +190,10 @@ function onClick(event: MouseEvent) {
 .sidebar-item.router-link-active .sidebar-item__indicator {
   width: 5px;
   height: 36px;
+}
+
+.sidebar-item--ind-bar.sidebar-item--active .sidebar-item__indicator,
+.sidebar-item--ind-bar.router-link-active .sidebar-item__indicator {
+  height: 100%;
 }
 </style>

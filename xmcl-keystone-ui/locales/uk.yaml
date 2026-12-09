@@ -2110,6 +2110,73 @@ setting:
   sidebarShowOnlyPinnedHint: Показувати лише закріплені екземпляри на бічній панелі
   sidebarStyle: Стиль бічної панелі
   sidebarStyleHint: Виберіть між класичним та сучасним дизайном
+  sidebarTabLayout: Макет
+  sidebarTabItems: Іконки та порядок
+  sidebarTabTools: Інструменти
+  sidebarPosLeft: Зліва
+  sidebarPosRight: Справа
+  sidebarPosTop: Зверху
+  sidebarPosBottom: Знизу
+  sidebarIconShape: Форма іконок
+  sidebarShapeRounded: Скруглені
+  sidebarShapeCircle: Круглі
+  sidebarShapeSquare: Квадратні
+  sidebarCompact: Компактний режим
+  sidebarCompactHint: Вужча бічна панель із меншими відступами між іконками
+  sidebarShowDividers: Показувати роздільники
+  sidebarShowDividersHint: Відображати розділювальні лінії між секціями панелі
+  sidebarShowInstances: Показувати список збірок
+  sidebarShowInstancesHint: Відображати екземпляри та папки безпосередньо на бічній панелі
+  sidebarShowAddInstance: Кнопка додавання збірки
+  sidebarShowAddInstanceHint: Показувати кнопку швидкого створення екземпляра (+) на панелі
+  sidebarNotchStyle: Тип панелі Notch
+  sidebarNotchFloating: Плаваюча
+  sidebarNotchAttached: Притиснута до краю
+  sidebarNotchShowTrigger: Індикатор на краю екрана
+  sidebarNotchShowTriggerHint: Показувати тонку мітку біля краю, коли панель Notch прихована
+  sidebarNotchHideDelay: Затримка приховування
+  sidebarNotchMaxInstances: Кількість видимих збірок
+  sidebarAlwaysVisible: Завжди видно
+  sidebarDragHint: Перетягуйте елементи тут або прямо на бічній панелі, щоб змінити порядок чи секцію. Кнопка налаштувань завжди видима.
+  sidebarDragNotchHint: Тягніть, щоб вільно перемістити панель, або підведіть до краю для закріплення
+  sidebarSectionTop: Верхня секція
+  sidebarSectionBottom: Нижня секція
+  sidebarMoveUp: Перемістити вище
+  sidebarMoveDown: Перемістити нижче
+  sidebarSwapSection: Перенести в іншу секцію
+  sidebarHideItem: Приховати з панелі
+  sidebarCustomize: Налаштувати панель
+  sidebarLockLayout: Заблокувати макет
+  sidebarUnlockLayout: Розблокувати макет
+  sidebarLayoutLocked: Макет заблоковано
+  sidebarLayoutUnlocked: Вільне перетягування
+  sidebarFlipOrientation: Змінити орієнтацію
+  sidebarDockToEdge: Прикріпити до краю
+  sidebarIconSize: Розмір іконок
+  sidebarItemGap: Відступ між іконками
+  sidebarCornerRadius: Скруглення панелі
+  sidebarIndicatorStyle: Індикатор активності
+  sidebarIndicatorPill: Пігулка
+  sidebarIndicatorGlow: Сяйво
+  sidebarIndicatorBar: Смуга
+  sidebarIndicatorNone: Без
+  sidebarHoverEffect: Анімація наведення
+  sidebarHoverNone: Без
+  sidebarHoverScale: Масштаб
+  sidebarHoverLift: Підйом
+  sidebarShowBorder: Скляна рамка
+  sidebarShowBorderHint: Тонка напівпрозора рамка навколо бічної панелі
+  sidebarAutoHideShortcutHint: Автоматично ховати без наведення (Alt+S щоб показати)
+  sidebarExport: Експорт
+  sidebarExportCopied: Скопійовано
+  sidebarImport: Імпорт
+  sidebarImportPlaceholder: Вставте експортований JSON конфігурації панелі...
+  sidebarImportHint: Вставте раніше збережену JSON-конфігурацію для застосування
+  sidebarImportInvalid: Некоректний формат JSON конфігурації
+  sidebarImportApply: Застосувати
+  sidebarCategoryAll: Усі
+  sidebarCategoryInstance: Збірка
+  sidebarCategoryUtility: Інструменти
   streamerMode: Режим стрімера
   streamerModeDescription: Це приховає вашу приватну інформацію, таку як електронна пошта, в лаунчері.
   theme:

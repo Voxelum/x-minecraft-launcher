@@ -2209,6 +2209,73 @@ setting:
   sidebarShowOnlyPinnedHint: Hanya tampilkan instansi yang disematkan di bilah samping
   sidebarStyle: Gaya Bilah Samping
   sidebarStyleHint: Pilih antara desain notch klasik dan modern
+  sidebarTabLayout: Tata Letak
+  sidebarTabItems: Item & Urutan
+  sidebarTabTools: Alat Tambahan
+  sidebarPosLeft: Kiri
+  sidebarPosRight: Kanan
+  sidebarPosTop: Atas
+  sidebarPosBottom: Bawah
+  sidebarIconShape: Bentuk Ikon
+  sidebarShapeRounded: Membulat
+  sidebarShapeCircle: Lingkaran
+  sidebarShapeSquare: Persegi
+  sidebarCompact: Mode Ringkas
+  sidebarCompactHint: Gunakan bilah samping yang lebih ramping dengan jarak ikon lebih rapat
+  sidebarShowDividers: Tampilkan Pembatas
+  sidebarShowDividersHint: Tampilkan garis pemisah antar bagian bilah samping
+  sidebarShowInstances: Tampilkan Daftar Instansi
+  sidebarShowInstancesHint: Tampilkan instansi dan folder Anda langsung di dalam bilah samping
+  sidebarShowAddInstance: Tampilkan Tombol Tambah Instansi
+  sidebarShowAddInstanceHint: Tampilkan tombol buat instansi cepat (+) di bilah samping
+  sidebarNotchStyle: Gaya Dock Notch
+  sidebarNotchFloating: Mengambang
+  sidebarNotchAttached: Tempel Tepi
+  sidebarNotchShowTrigger: Tampilkan Indikator Tepi
+  sidebarNotchShowTriggerHint: Tampilkan bilah pil tepi tipis saat bilah samping Notch disembunyikan
+  sidebarNotchHideDelay: Jeda Sembunyi Otomatis
+  sidebarNotchMaxInstances: Instansi Terlihat
+  sidebarAlwaysVisible: Selalu terlihat
+  sidebarDragHint: Seret item di sini atau langsung di bilah samping untuk mengurutkan ulang atau memindahkan antar bagian. Pengaturan selalu tetap terlihat.
+  sidebarDragNotchHint: Seret untuk memindahkan dengan bebas atau lepas di dekat tepi untuk menempelkan
+  sidebarSectionTop: Bagian Atas
+  sidebarSectionBottom: Bagian Bawah
+  sidebarMoveUp: Pindah ke Atas
+  sidebarMoveDown: Pindah ke Bawah
+  sidebarSwapSection: Pindah ke Bagian Lain
+  sidebarHideItem: Sembunyikan dari Bilah Samping
+  sidebarCustomize: Sesuaikan Bilah Samping
+  sidebarLockLayout: Kunci Tata Letak
+  sidebarUnlockLayout: Buka Kunci Tata Letak
+  sidebarLayoutLocked: Tata Letak Terkunci
+  sidebarLayoutUnlocked: Seret & Lepas Aktif
+  sidebarFlipOrientation: Balik Orientasi
+  sidebarDockToEdge: Tempel ke Tepi
+  sidebarIconSize: Ukuran Ikon
+  sidebarItemGap: Jarak Ikon
+  sidebarCornerRadius: Radius Sudut
+  sidebarIndicatorStyle: Indikator Aktif
+  sidebarIndicatorPill: Pil
+  sidebarIndicatorGlow: Cahaya
+  sidebarIndicatorBar: Bilah Tepi
+  sidebarIndicatorNone: Tidak Ada
+  sidebarHoverEffect: Animasi Hover
+  sidebarHoverNone: Tidak Ada
+  sidebarHoverScale: Perbesar
+  sidebarHoverLift: Angkat
+  sidebarShowBorder: Bingkai Kaca
+  sidebarShowBorderHint: Tambahkan bingkai tepi semi-transparan tipis di sekitar bilah samping
+  sidebarAutoHideShortcutHint: Sembunyikan otomatis saat kursor tidak berada di atasnya (Alt+S untuk mengintip)
+  sidebarExport: Ekspor
+  sidebarExportCopied: Disalin
+  sidebarImport: Impor
+  sidebarImportPlaceholder: Tempel konfigurasi JSON bilah samping yang diekspor...
+  sidebarImportHint: Tempel konfigurasi JSON yang sebelumnya diekspor untuk menerapkannya
+  sidebarImportInvalid: JSON konfigurasi bilah samping tidak valid
+  sidebarImportApply: Terapkan
+  sidebarCategoryAll: Semua
+  sidebarCategoryInstance: Instansi
+  sidebarCategoryUtility: Utilitas
   streamerMode: Mode Streaming
   streamerModeDescription: Ini akan menyembunyikan informasi pribadi Anda seperti email di peluncur.
   theme:

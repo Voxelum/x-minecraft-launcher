@@ -2209,6 +2209,73 @@ setting:
   sidebarShowOnlyPinnedHint: Chỉ hiển thị các phiên bản đã ghim trên thanh bên
   sidebarStyle: Kiểu thanh bên
   sidebarStyleHint: Chọn giữa thiết kế cổ điển và thiết kế tai thỏ (notch) hiện đại
+  sidebarTabLayout: Bố cục
+  sidebarTabItems: Mục & Thứ tự
+  sidebarTabTools: Công cụ bổ sung
+  sidebarPosLeft: Trái
+  sidebarPosRight: Phải
+  sidebarPosTop: Trên
+  sidebarPosBottom: Dưới
+  sidebarIconShape: Hình dạng biểu tượng
+  sidebarShapeRounded: Bo góc
+  sidebarShapeCircle: Hình tròn
+  sidebarShapeSquare: Hình vuông
+  sidebarCompact: Chế độ thu gọn
+  sidebarCompactHint: Sử dụng thanh bên mảnh hơn với khoảng cách biểu tượng sát nhau hơn
+  sidebarShowDividers: Hiển thị đường phân cách
+  sidebarShowDividersHint: Hiển thị các đường phân cách giữa các phần của thanh bên
+  sidebarShowInstances: Hiển thị danh sách phiên bản
+  sidebarShowInstancesHint: Hiển thị trực tiếp các phiên bản và thư mục của bạn bên trong thanh bên
+  sidebarShowAddInstance: Hiển thị nút Thêm phiên bản
+  sidebarShowAddInstanceHint: Hiển thị nút tạo nhanh phiên bản (+) trên thanh bên
+  sidebarNotchStyle: Kiểu neo tai thỏ (Notch)
+  sidebarNotchFloating: Nổi
+  sidebarNotchAttached: Neo cạnh
+  sidebarNotchShowTrigger: Hiển thị chỉ báo cạnh
+  sidebarNotchShowTriggerHint: Hiển thị thanh chỉ báo cạnh tinh tế khi thanh bên Notch đang ẩn
+  sidebarNotchHideDelay: Độ trễ tự động ẩn
+  sidebarNotchMaxInstances: Số phiên bản hiển thị
+  sidebarAlwaysVisible: Luôn hiển thị
+  sidebarDragHint: Kéo các mục tại đây hoặc trực tiếp trên thanh bên để sắp xếp lại hoặc chuyển giữa các phần. Mục Cài đặt luôn được giữ hiển thị.
+  sidebarDragNotchHint: Kéo để di chuyển tự do hoặc thả gần cạnh để neo lại
+  sidebarSectionTop: Phần trên
+  sidebarSectionBottom: Phần dưới
+  sidebarMoveUp: Di chuyển lên
+  sidebarMoveDown: Di chuyển xuống
+  sidebarSwapSection: Chuyển sang phần khác
+  sidebarHideItem: Ẩn khỏi thanh bên
+  sidebarCustomize: Tùy chỉnh thanh bên
+  sidebarLockLayout: Khóa bố cục
+  sidebarUnlockLayout: Mở khóa bố cục
+  sidebarLayoutLocked: Đã khóa bố cục
+  sidebarLayoutUnlocked: Đang bật Kéo & Thả
+  sidebarFlipOrientation: Đảo hướng
+  sidebarDockToEdge: Neo vào cạnh
+  sidebarIconSize: Kích thước biểu tượng
+  sidebarItemGap: Khoảng cách biểu tượng
+  sidebarCornerRadius: Độ bo góc
+  sidebarIndicatorStyle: Chỉ báo đang chọn
+  sidebarIndicatorPill: Viên thuốc
+  sidebarIndicatorGlow: Phát sáng
+  sidebarIndicatorBar: Thanh cạnh
+  sidebarIndicatorNone: Không có
+  sidebarHoverEffect: Hiệu ứng di chuột
+  sidebarHoverNone: Không có
+  sidebarHoverScale: Phóng to
+  sidebarHoverLift: Nâng lên
+  sidebarShowBorder: Viền kính
+  sidebarShowBorderHint: Thêm viền cạnh bán trong suốt tinh tế xung quanh thanh bên
+  sidebarAutoHideShortcutHint: Tự động ẩn khi không di chuột vào (nhấn Alt+S để xem nhanh)
+  sidebarExport: Xuất
+  sidebarExportCopied: Đã sao chép
+  sidebarImport: Nhập
+  sidebarImportPlaceholder: Dán cấu hình JSON thanh bên đã xuất...
+  sidebarImportHint: Dán cấu hình JSON đã xuất trước đó để áp dụng
+  sidebarImportInvalid: Cấu hình JSON thanh bên không hợp lệ
+  sidebarImportApply: Áp dụng
+  sidebarCategoryAll: Tất cả
+  sidebarCategoryInstance: Phiên bản
+  sidebarCategoryUtility: Tiện ích
   streamerMode: Chế độ phát trực tuyến (Streamer)
   streamerModeDescription: Điều này sẽ ẩn thông tin cá nhân của bạn như email trên trình khởi chạy.
   theme:
