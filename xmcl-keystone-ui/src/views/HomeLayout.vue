@@ -6,7 +6,8 @@
     @wheel.stop
     @scroll.passive="onScroll"
   >
-    <HomeHeader class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
+    <HomeModrinthHeader v-if="modrinthLayout" class="sticky top-0 z-20" />
+    <HomeHeader v-else class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
 
     <!-- This is to fix strange hover color issue... -->
     <router-view v-slot="{ Component }">
@@ -33,6 +34,8 @@ import { injection } from '@/util/inject'
 import { useScroll } from '@vueuse/core'
 import { useInstanceServerStatus } from '../composables/serverStatus'
 import HomeHeader from './HomeHeader.vue'
+import HomeModrinthHeader from './HomeModrinthHeader.vue'
+import { useModrinthInstanceLayout } from '@/composables/uiLayout'
 import HomeInstanceInstallDialog from './HomeInstanceInstallDialog.vue'
 import HomeLaunchMultiInstanceDialog from './HomeLaunchMultiInstanceDialog.vue'
 import HomeUnresolvedFilesDialog from './HomeUnresolvedFilesDialog.vue'
@@ -42,6 +45,7 @@ import HomeDropModpackDialog from './HomeDropModpackDialog.vue'
 import { useGamepadInnerNav } from '@/composables/gamepad'
 
 const router = useRouter()
+const modrinthLayout = useModrinthInstanceLayout()
 
 // Gamepad triggers (L2/R2) cycle through the instance pages.
 const HOME_GROUP = ['/', '/mods', '/resourcepacks', '/shaderpacks', '/save']

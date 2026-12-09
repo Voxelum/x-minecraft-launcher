@@ -2053,6 +2053,9 @@ setting:
   layoutTitle: Макет інтерфейсу
   expandNewInstances: 'Відкривати нові екземпляри в розгорнутому вигляді'
   expandNewInstancesDescription: 'Нові екземпляри відкриваються з розгорнутою панеллю. Вигляд наявних екземплярів не зміниться.'
+  modrinthLayout: 'Вигляд екземпляра у стилі Modrinth'
+  modrinthLayoutDescription: 'Показувати екземпляри з банером і панеллю вкладок у стилі застосунку Modrinth замість стандартної панелі.'
+  modrinthLayoutOverview: 'Огляд'
   linuxEnableDedicatedGPUOptimization: Оптимізація дискретної відеокарти (Linux)
   linuxEnableDedicatedGPUOptimizationDescription: Запускати гру на потужнішій дискретній GPU через prime-run/DRI_PRIME.
   linuxTitlebar: Нативний заголовок вікна

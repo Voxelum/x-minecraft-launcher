@@ -2118,6 +2118,9 @@ setting:
   layoutTitle: Layout-Stil
   expandNewInstances: 'Neue Instanzen erweitert öffnen'
   expandNewInstancesDescription: 'Neue Instanzen öffnen sich mit erweitertem Dashboard. Bestehende Instanzlayouts bleiben unverändert.'
+  modrinthLayout: 'Instanzansicht im Modrinth-Stil'
+  modrinthLayoutDescription: 'Instanzen mit einem Banner-Kopfbereich und einer Tab-Leiste im Stil der Modrinth App statt des Standard-Dashboards anzeigen.'
+  modrinthLayoutOverview: 'Übersicht'
   linuxEnableDedicatedGPUOptimization: Dedizierte GPU unter Linux bevorzugen
   linuxEnableDedicatedGPUOptimizationDescription: Startet das Spiel mit Umgebungsvariablen für diskrete GPUs (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native Titelleiste

@@ -2035,6 +2035,9 @@ setting:
   layoutTitle: Interface Lay-out
   expandNewInstances: 'Abrir as novas instancias na vista ampliada'
   expandNewInstancesDescription: 'As novas instancias ábrense co panel ampliado. Os deseños das instancias existentes non cambian.'
+  modrinthLayout: 'Vista de instancia ao estilo Modrinth'
+  modrinthLayoutDescription: 'Mostra as instancias cunha cabeceira e unha barra de lapelas ao estilo da aplicación de Modrinth en lugar do panel predeterminado.'
+  modrinthLayoutOverview: 'Resumo'
   linuxEnableDedicatedGPUOptimization: Toewijzing van een toegewijde grafische processor
   linuxEnableDedicatedGPUOptimizationDescription: Deze optie wijst een toegewijde GPU toe aan het Minecraft-proces.
   linuxTitlebar: Native titelbalk

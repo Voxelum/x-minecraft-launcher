@@ -1,0 +1,171 @@
+<template>
+  <div
+    class="modrinth-header select-none px-6 pb-2 pt-10"
+    data-testid="modrinth-header"
+    @wheel.stop
+  >
+    <div class="flex items-center gap-4">
+      <div class="modrinth-header__icon flex shrink-0 items-center justify-center overflow-hidden">
+        <img
+          v-if="instance.icon"
+          :src="instance.icon"
+          alt=""
+          class="h-full w-full object-cover"
+        >
+        <v-icon
+          v-else
+          size="40"
+        >
+          deployed_code
+        </v-icon>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-col gap-1">
+        <h1 class="m-0 overflow-hidden text-ellipsis whitespace-nowrap text-2xl font-bold">
+          {{ name || `Minecraft ${version.minecraft}` }}
+        </h1>
+        <AvatarItemList :items="items" class="modrinth-header__meta" />
+      </div>
+      <div class="flex shrink-0 items-center gap-3">
+        <HomeLaunchButtonStatus :active="active" />
+        <HomeLaunchButton
+          compact
+          @mouseenter="active = true"
+          @mouseleave="active = false"
+        />
+        <v-btn
+          icon
+          variant="text"
+          data-testid="modrinth-header-settings"
+          :aria-label="t('baseSetting.title', 2)"
+          @click="router.push('/base-setting')"
+        >
+          <v-icon>settings</v-icon>
+        </v-btn>
+      </div>
+    </div>
+
+    <nav
+      class="modrinth-header__tabs mt-4 flex items-center gap-1"
+      role="tablist"
+    >
+      <router-link
+        v-for="tab of tabs"
+        :key="tab.to"
+        v-slot="{ navigate }"
+        :to="tab.to"
+        custom
+      >
+        <button
+          role="tab"
+          type="button"
+          class="modrinth-header__tab flex items-center gap-2 px-4 py-2"
+          :class="{ active: isActive(tab.to) }"
+          :aria-selected="isActive(tab.to)"
+          :data-testid="`modrinth-tab-${tab.id}`"
+          @click="navigate"
+        >
+          <v-icon size="18">
+            {{ tab.icon }}
+          </v-icon>
+          {{ tab.label }}
+        </button>
+      </router-link>
+      <div class="flex-grow" />
+      <router-view
+        v-slot="{ Component }"
+        name="actions"
+      >
+        <component
+          :is="Component"
+          v-if="showRouteSlots"
+          class="shrink-0"
+        />
+      </router-view>
+    </nav>
+    <router-view
+      v-if="showRouteSlots"
+      v-slot="{ Component }"
+      name="extensions"
+    >
+      <component
+        :is="Component"
+        class="mt-3"
+      />
+    </router-view>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import AvatarItemList from '@/components/AvatarItemList.vue'
+import { useExtensionItemsGamePlay, useExtensionItemsVersion } from '@/composables/extensionItems'
+import { kInstance } from '@/composables/instance'
+import { kInstanceVersion } from '@/composables/instanceVersion'
+import { injection } from '@/util/inject'
+import HomeLaunchButton from './HomeLaunchButton.vue'
+import HomeLaunchButtonStatus from './HomeLaunchButtonStatus.vue'
+
+const { instance, name, runtime: version } = injection(kInstance)
+const { versionHeader } = injection(kInstanceVersion)
+const { t } = useI18n()
+const router = useRouter()
+const route = useRoute()
+
+const active = ref(false)
+
+const versionItems = useExtensionItemsVersion(instance, versionHeader)
+const playDataItems = useExtensionItemsGamePlay(instance)
+const items = computed(() => [...versionItems.value, ...playDataItems.value])
+
+const tabs = computed(() => [
+  { id: 'overview', to: '/', icon: 'dashboard', label: t('setting.modrinthLayoutOverview') },
+  { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
+  { id: 'resourcepacks', to: '/resourcepacks', icon: 'texture', label: t('resourcepack.name', 2) },
+  { id: 'shaderpacks', to: '/shaderpacks', icon: 'gradient', label: t('shaderPack.name', 2) },
+  { id: 'saves', to: '/save', icon: 'public', label: t('save.name', 2) },
+])
+
+function isActive(to: string) {
+  return to === '/' ? route.path === '/' : route.path.startsWith(to)
+}
+
+// Overview and settings pages already show version/launch info in the banner.
+const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWith('/base-setting'))
+</script>
+
+<style scoped>
+.modrinth-header__meta {
+  justify-content: flex-start !important;
+}
+
+.modrinth-header__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 1rem;
+  background: rgba(var(--v-theme-on-surface), 0.08);
+}
+
+.modrinth-header__tabs {
+  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.modrinth-header__tab {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.modrinth-header__tab:hover {
+  opacity: 1;
+}
+
+.modrinth-header__tab.active {
+  opacity: 1;
+  border-bottom-color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary));
+}
+</style>

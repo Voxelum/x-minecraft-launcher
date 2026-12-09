@@ -1523,6 +1523,9 @@ setting:
   layoutTitle: Вид интерфейса
   expandNewInstances: 'Открывать новые экземпляры в развёрнутом виде'
   expandNewInstancesDescription: 'Новые экземпляры открываются с развёрнутой панелью. Вид существующих экземпляров не изменится.'
+  modrinthLayout: 'Вид экземпляра в стиле Modrinth'
+  modrinthLayoutDescription: 'Показывать экземпляры с баннером и панелью вкладок в стиле приложения Modrinth вместо стандартной панели.'
+  modrinthLayoutOverview: 'Обзор'
   linuxEnableDedicatedGPUOptimization: Назначение выделенного графического процессора
   linuxEnableDedicatedGPUOptimizationDescription: Эта опция назначает выделенный GPU для процесса Minecraft.
   linuxTitlebar: Нативный заголовок окна

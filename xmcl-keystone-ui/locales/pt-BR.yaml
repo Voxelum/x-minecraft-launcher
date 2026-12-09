@@ -2052,6 +2052,9 @@ setting:
   layoutTitle: Layout
   expandNewInstances: 'Abrir novas instâncias na visualização expandida'
   expandNewInstancesDescription: 'Novas instâncias abrem com o painel expandido. O layout das instâncias existentes não é alterado.'
+  modrinthLayout: 'Visualização de instância no estilo Modrinth'
+  modrinthLayoutDescription: 'Mostra as instâncias com um cabeçalho e uma barra de abas no estilo do app Modrinth em vez do painel padrão.'
+  modrinthLayoutOverview: 'Visão geral'
   linuxEnableDedicatedGPUOptimization: Atribuir uma GPU dedicada ao processo do Minecraft
   linuxEnableDedicatedGPUOptimizationDescription: Esta opção atribui uma GPU dedicada ao processo do Minecraft.
   linuxTitlebar: Barra de título nativa

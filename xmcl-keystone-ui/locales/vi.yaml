@@ -2145,6 +2145,9 @@ setting:
   layoutTitle: Bố cục giao diện
   expandNewInstances: 'Mở phiên bản mới ở chế độ mở rộng'
   expandNewInstancesDescription: 'Phiên bản mới mở với bảng điều khiển mở rộng. Bố cục của các phiên bản hiện có không thay đổi.'
+  modrinthLayout: 'Giao diện phiên bản kiểu Modrinth'
+  modrinthLayoutDescription: 'Hiển thị phiên bản với tiêu đề biểu ngữ và thanh tab theo kiểu ứng dụng Modrinth thay cho bố cục bảng điều khiển mặc định.'
+  modrinthLayoutOverview: 'Tổng quan'
   linuxEnableDedicatedGPUOptimization: Chỉ định bộ xử lý đồ họa rời
   linuxEnableDedicatedGPUOptimizationDescription: Tùy chọn này chỉ định một GPU rời cho tiến trình Minecraft.
   linuxTitlebar: Thanh tiêu đề hệ thống

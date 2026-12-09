@@ -2192,6 +2192,9 @@ setting:
   layoutTitle: 佈局
   expandNewInstances: '預設展開新實例'
   expandNewInstancesDescription: '新實例會以展開的儀表板開啟。現有實例的版面配置不會改變。'
+  modrinthLayout: 'Modrinth 風格的實例檢視'
+  modrinthLayoutDescription: '以 Modrinth 應用程式風格的橫幅標題與分頁列顯示實例，而非預設的儀表板版面配置。'
+  modrinthLayoutOverview: '概覽'
   linuxEnableDedicatedGPUOptimization: 指派專用的圖形處理器
   linuxEnableDedicatedGPUOptimizationDescription: 此選項為 Minecraft 程序指定專用 GPU。
   linuxTitlebar: 原生頂端欄

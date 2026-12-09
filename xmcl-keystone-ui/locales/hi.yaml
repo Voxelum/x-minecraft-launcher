@@ -2145,6 +2145,9 @@ setting:
   layoutTitle: इंटरफ़ेस लेआउट
   expandNewInstances: 'नए इंस्टेंस विस्तृत दृश्य में खोलें'
   expandNewInstancesDescription: 'नए इंस्टेंस विस्तृत डैशबोर्ड में खुलेंगे। मौजूदा इंस्टेंस का लेआउट नहीं बदलेगा।'
+  modrinthLayout: 'Modrinth-शैली इंस्टेंस व्यू'
+  modrinthLayoutDescription: 'डिफ़ॉल्ट डैशबोर्ड लेआउट की जगह Modrinth ऐप जैसे बैनर हेडर और टैब बार के साथ इंस्टेंस दिखाएँ।'
+  modrinthLayoutOverview: 'अवलोकन'
   linuxEnableDedicatedGPUOptimization: समर्पित ग्राफिक्स प्रोसेसर सौंपना
   linuxEnableDedicatedGPUOptimizationDescription: यह विकल्प माइनक्राफ्ट प्रक्रिया को एक समर्पित GPU सौंपता है।
   linuxTitlebar: मूल शीर्षक बार (Native title bar)

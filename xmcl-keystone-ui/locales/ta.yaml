@@ -2145,6 +2145,9 @@ setting:
   layoutTitle: இடைமுக தளவமைப்பு
   expandNewInstances: 'புதிய நிகழ்வுகளை விரிவான காட்சியில் திற'
   expandNewInstancesDescription: 'புதிய நிகழ்வுகள் விரிவான முகப்புப் பலகையில் திறக்கும். ஏற்கனவே உள்ள நிகழ்வுகளின் தளவமைப்பு மாறாது.'
+  modrinthLayout: 'Modrinth பாணி நிகழ்வு காட்சி'
+  modrinthLayoutDescription: 'இயல்புநிலை டாஷ்போர்டுக்குப் பதிலாக Modrinth செயலி பாணியில் தலைப்பு மற்றும் தாவல் பட்டையுடன் நிகழ்வுகளைக் காட்டு.'
+  modrinthLayoutOverview: 'மேலோட்டம்'
   linuxEnableDedicatedGPUOptimization: பிரத்யேக கிராபிக்ஸ் செயலி ஒதுக்கீடு
   linuxEnableDedicatedGPUOptimizationDescription: இந்த விருப்பம் மைன்கிராஃப்ட் செயல்முறைக்கு பிரத்யேக GPU-வை ஒதுக்குகிறது.
   linuxTitlebar: சொந்த தலைப்புப் பட்டி

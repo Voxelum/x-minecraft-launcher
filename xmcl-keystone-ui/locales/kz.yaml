@@ -2033,6 +2033,9 @@ setting:
   layoutTitle: Интерфейс макеті
   expandNewInstances: 'Жаңа инстанстарды кеңейтілген көріністе ашу'
   expandNewInstancesDescription: 'Жаңа инстанстар кеңейтілген басқару тақтасында ашылады. Қолданыстағы инстанстардың орналасуы өзгермейді.'
+  modrinthLayout: 'Modrinth стиліндегі даналар көрінісі'
+  modrinthLayoutDescription: 'Әдепкі басқару тақтасының орнына даналарды Modrinth қолданбасы стиліндегі тақырып пен қойындылар жолағымен көрсету.'
+  modrinthLayoutOverview: 'Шолу'
   linuxEnableDedicatedGPUOptimization: Арнайы графикалық процессорды тағайындау
   linuxEnableDedicatedGPUOptimizationDescription: Бұл опция Minecraft процесіне арнайы графикалық процессорды тағайындайды.
   linuxTitlebar: Түпнұсқалы тақырып тақтасы

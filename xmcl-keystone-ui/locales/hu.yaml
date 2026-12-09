@@ -2082,6 +2082,9 @@ setting:
   layoutTitle: Elrendezési stílus
   expandNewInstances: 'Új példányok megnyitása kibontott nézetben'
   expandNewInstancesDescription: 'Az új példányok kibontott irányítópulttal nyílnak meg. A meglévő példányok elrendezése nem változik.'
+  modrinthLayout: 'Modrinth-stílusú példánynézet'
+  modrinthLayoutDescription: 'A példányok megjelenítése a Modrinth alkalmazás stílusú fejléccel és fülsávval az alapértelmezett irányítópult helyett.'
+  modrinthLayoutOverview: 'Áttekintés'
   linuxEnableDedicatedGPUOptimization: Dedikált GPU engedélyezése Linuxon
   linuxEnableDedicatedGPUOptimizationDescription: A játékot dedikált videokártyás környezeti változókkal indítja (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Saját címsáv
