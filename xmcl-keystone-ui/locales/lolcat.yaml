@@ -2035,6 +2035,9 @@ setting:
   layoutTitle: LAYOUT STYLE
   expandNewInstances: 'OPEN NEW INSTANCES IN BIG VIEW'
   expandNewInstancesDescription: 'NEW INSTANCES OPEN WIF TEH BIG DASHBOARD. OLD INSTANCE LAYOUTS STAY TEH SAME.'
+  modrinthLayout: 'MODRINTH STYLE INSTANCE VIEW'
+  modrinthLayoutDescription: 'SHOW INSTANCES WIF MODRINTH APP STYLE BANNER AN TAB BAR INSTEAD OF TEH NORMAL DASHBOARD.'
+  modrinthLayoutOverview: 'OVERVIEW'
   linuxEnableDedicatedGPUOptimization: USE DEDICATED GPU ON LINUX
   linuxEnableDedicatedGPUOptimizationDescription: LAUNCH GAEM WIT DISCRETE GPU ENVS (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: NATIVE TITLE BAR

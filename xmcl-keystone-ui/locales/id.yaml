@@ -2145,6 +2145,9 @@ setting:
   layoutTitle: Tata Letak Antarmuka
   expandNewInstances: 'Buka instance baru dalam tampilan diperluas'
   expandNewInstancesDescription: 'Instance baru dibuka dengan dasbor diperluas. Tata letak instance yang sudah ada tidak berubah.'
+  modrinthLayout: 'Tampilan instance ala Modrinth'
+  modrinthLayoutDescription: 'Tampilkan instance dengan header spanduk dan bilah tab bergaya aplikasi Modrinth, bukan tata letak dasbor bawaan.'
+  modrinthLayoutOverview: 'Ringkasan'
   linuxEnableDedicatedGPUOptimization: Penetapan prosesor grafis khusus
   linuxEnableDedicatedGPUOptimizationDescription: Opsi ini menetapkan GPU khusus ke proses Minecraft.
   linuxTitlebar: Bilah judul bawaan

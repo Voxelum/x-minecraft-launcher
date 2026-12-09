@@ -9,10 +9,10 @@
     }"
   >
     <div class="flex flex-grow-0 flex-row items-center justify-center gap-1">
-      <AvatarItemList :items="items" />
+      <Teleport to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="items" /></Teleport>
     </div>
     <v-spacer />
-    <MarketTextField
+    <Teleport to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
       :clearable="!!curseforgeCategory || !!keyword"
       :value="keyword"
       :placeholder="t('save.search')"
@@ -24,7 +24,7 @@
       @input="keyword = $event ?? ''"
       @clear-category="curseforgeCategory = undefined"
       @blur="focused = false"
-    />
+    /></Teleport>
   </div>
 </template>
 
@@ -37,6 +37,7 @@ import { kCompact } from '@/composables/scrollTop'
 import { kSearchModel } from '@/composables/search'
 import { getExtensionItemsFromRuntime } from '@/util/extensionItems'
 import { injection } from '@/util/inject'
+import { useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useQuery } from '@/composables/query'
 
 const { keyword, source, gameVersion, curseforgeCategory, isCurseforgeActive, sort } = injection(kSearchModel)
@@ -48,6 +49,7 @@ watch(focused, (v) => { if (v) selectedId.value = '' })
 const { runtime: version } = injection(kInstance)
 const { isInstanceLinked } = injection(kInstanceSave)
 const { t } = useI18n()
+const modrinthLayout = useModrinthInstanceLayout()
 
 const items = computed(() => {
   return [

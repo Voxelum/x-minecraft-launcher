@@ -2145,6 +2145,9 @@ setting:
   layoutTitle: ইন্টারফেস লেআউট
   expandNewInstances: 'নতুন ইনস্ট্যান্স বিস্তৃত ভিউতে খুলুন'
   expandNewInstancesDescription: 'নতুন ইনস্ট্যান্স বিস্তৃত ড্যাশবোর্ডে খুলবে। বিদ্যমান ইনস্ট্যান্সের লেআউট অপরিবর্তিত থাকবে।'
+  modrinthLayout: 'Modrinth-স্টাইলের ইনস্ট্যান্স ভিউ'
+  modrinthLayoutDescription: 'ডিফল্ট ড্যাশবোর্ড লেআউটের বদলে Modrinth অ্যাপের মতো ব্যানার হেডার ও ট্যাব বার দিয়ে ইনস্ট্যান্স দেখান।'
+  modrinthLayoutOverview: 'ওভারভিউ'
   linuxEnableDedicatedGPUOptimization: একটি ডেডিকেটেড গ্রাফিক্স প্রসেসর বরাদ্দ করা
   linuxEnableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট (Minecraft) প্রক্রিয়ার জন্য একটি ডেডিকেটেড জিপিইউ (GPU) বরাদ্দ করে।
   linuxTitlebar: নেティブ টাইটেল বার

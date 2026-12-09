@@ -2175,6 +2175,9 @@ setting:
   layoutTitle: Układ
   expandNewInstances: 'Otwieraj nowe instancje w widoku rozwiniętym'
   expandNewInstancesDescription: 'Nowe instancje otwierają się z rozwiniętym panelem. Układ istniejących instancji pozostaje bez zmian.'
+  modrinthLayout: 'Widok instancji w stylu Modrinth'
+  modrinthLayoutDescription: 'Pokazuj instancje z nagłówkiem i paskiem kart w stylu aplikacji Modrinth zamiast domyślnego panelu.'
+  modrinthLayoutOverview: 'Przegląd'
   linuxEnableDedicatedGPUOptimization: Przypisanie dedykowanego procesora graficznego
   linuxEnableDedicatedGPUOptimizationDescription: Ta opcja przypisuje dedykowany procesor graficzny do procesu Minecraft.
   linuxTitlebar: Natywny pasek tytułu

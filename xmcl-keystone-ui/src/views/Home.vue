@@ -10,7 +10,7 @@
     <transition name="slide-y-reverse-transition" mode="out-in">
       <div v-if="!isFocus" class="mx-3 relative">
         <Transition name="slide-y-reverse-transition">
-          <div v-if="!isBedrock" class="flex items-center justify-center gap-1 sticky top-21 z-3">
+          <div v-if="!isBedrock && !modrinthLayout" class="flex items-center justify-center gap-1 sticky top-21 z-3">
             <v-divider class="divider mx-0" />
             <v-btn
               class="z-4"
@@ -61,7 +61,7 @@ import { useGamepadAction } from '@/composables/gamepad'
 import { kUpstream } from '@/composables/instanceUpdate'
 import { kCompact } from '@/composables/scrollTop'
 import { useTutorial } from '@/composables/tutorial'
-import { useInFocusMode } from '@/composables/uiLayout'
+import { useInFocusMode, useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useHomeFocusCards } from '@/composables/homeCards'
 import { vContextMenu } from '@/directives/contextMenu'
 import { injection } from '@/util/inject'
@@ -75,7 +75,13 @@ import HomeUpstreamCurseforge from './HomeUpstreamCurseforge.vue'
 import HomeUpstreamFeedTheBeast from './HomeUpstreamFeedTheBeast.vue'
 import HomeUpstreamModrinth from './HomeUpstreamModrinth.vue'
 
-const isFocus = useInFocusMode()
+const focusMode = useInFocusMode()
+const modrinthLayout = useModrinthInstanceLayout()
+// The Modrinth-style layout always shows the overview dashboard.
+const isFocus = computed({
+  get: () => !modrinthLayout.value && focusMode.value,
+  set: (v) => { focusMode.value = v },
+})
 const { getBackgroundMenu: getFocusBackgroundMenu } = useHomeFocusCards()
 const { instance } = injection(kInstance)
 const isBedrock = computed(() => isBedrockInstance(instance.value))

@@ -2106,6 +2106,9 @@ setting:
   layoutTitle: Diseño de Interfaz
   expandNewInstances: 'Abrir nuevas instancias en vista ampliada'
   expandNewInstancesDescription: 'Las nuevas instancias se abren con el panel ampliado. Los diseños de las instancias existentes no cambian.'
+  modrinthLayout: 'Vista de instancia al estilo Modrinth'
+  modrinthLayoutDescription: 'Muestra las instancias con una cabecera y una barra de pestañas al estilo de la aplicación de Modrinth en lugar del panel predeterminado.'
+  modrinthLayoutOverview: 'Resumen'
   livePreview: Vista previa en vivo
   linuxEnableDedicatedGPUOptimization: Asignación de un procesador gráfico dedicado
   linuxEnableDedicatedGPUOptimizationDescription: Esta opción asigna una GPU dedicada al proceso de Minecraft.

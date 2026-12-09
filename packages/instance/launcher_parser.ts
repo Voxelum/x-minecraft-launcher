@@ -1,9 +1,9 @@
 import { isSystemError } from '@xmcl/utils'
 import { existsSync, readdir, readdirSync } from 'fs-extra'
-import { join } from 'path'
+import { basename, dirname, join } from 'path'
 import type { InstanceType, ThirdPartyLauncherManifest } from './modpack'
 import { parseCurseforgeInstance, parseCurseforgeInstanceFiles } from './parsers/curseforge_parser'
-import { parseModrinthInstance, parseModrinthInstanceFiles } from './parsers/modrinth_parser'
+import { parseModrinthInstanceFiles, parseModrinthRoot } from './parsers/modrinth_parser'
 import {
   detectMMCRoot,
   getMultiMCInstancePath,
@@ -19,7 +19,7 @@ export { getMultiMCGameDirectory, isMultiMCInstance, parseMultiMCInstance, readM
  * Check if a path is a Modrinth instance
  */
 function isModrinthInstance(path: string): boolean {
-  return existsSync(join(path, 'profile.json'))
+  return existsSync(join(path, 'profile.json')) || (basename(dirname(path)) === 'profiles' && existsSync(join(path, '..', '..', 'app.db')))
 }
 
 /**
@@ -113,19 +113,7 @@ export async function parseLauncherData(
       }
 
       case 'modrinth': {
-        const instancesPath = join(path, 'profiles')
-        const instances = await readdir(instancesPath)
-
-        const manifests = await Promise.allSettled(
-          instances.map(async (instance) => {
-            const instancePath = join(instancesPath, instance)
-            const options = await parseModrinthInstance(instancePath)
-            return {
-              options,
-              path: instancePath,
-            }
-          }),
-        )
+        const instances = await parseModrinthRoot(path)
 
         const assets = join(path, 'meta', 'assets')
         const libraries = join(path, 'meta', 'libraries')
@@ -139,9 +127,7 @@ export async function parseLauncherData(
             versions: existsSync(versions) ? versions : '',
             jre: existsSync(jre) ? jre : undefined,
           },
-          instances: manifests
-            .filter((m): m is PromiseFulfilledResult<any> => m.status === 'fulfilled')
-            .map((m) => m.value),
+          instances,
         }
       }
 

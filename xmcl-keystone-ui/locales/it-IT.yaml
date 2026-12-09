@@ -2076,6 +2076,9 @@ setting:
   layoutTitle: Layout
   expandNewInstances: 'Apri le nuove istanze nella vista espansa'
   expandNewInstancesDescription: 'Le nuove istanze si aprono con la dashboard espansa. Il layout delle istanze esistenti non cambia.'
+  modrinthLayout: 'Vista istanza in stile Modrinth'
+  modrinthLayoutDescription: 'Mostra le istanze con un''intestazione e una barra delle schede in stile app Modrinth invece del layout predefinito.'
+  modrinthLayoutOverview: 'Panoramica'
   linuxEnableDedicatedGPUOptimization: Assegnazione di un processore grafico dedicato
   linuxEnableDedicatedGPUOptimizationDescription: Questa opzione assegna una GPU dedicata al processo di Minecraft.
   linuxTitlebar: Barra del titolo nativa Linux

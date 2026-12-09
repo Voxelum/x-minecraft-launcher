@@ -2059,6 +2059,9 @@ setting:
   layoutTitle: تخطيط الواجهة
   expandNewInstances: 'فتح المثيلات الجديدة بالعرض الموسّع'
   expandNewInstancesDescription: 'تُفتح المثيلات الجديدة بلوحة المعلومات الموسّعة. لا تتغير تخطيطات المثيلات الموجودة.'
+  modrinthLayout: 'عرض المثيل بنمط Modrinth'
+  modrinthLayoutDescription: 'اعرض المثيلات بترويسة وشريط تبويبات بنمط تطبيق Modrinth بدلاً من تخطيط لوحة المعلومات الافتراضي.'
+  modrinthLayoutOverview: 'نظرة عامة'
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسومي خاص
   linuxEnableDedicatedGPUOptimizationDescription: يقوم هذا الخيار بتعيين وحدة معالجة رسومات مخصصة لعملية Minecraft.
   linuxTitlebar: شريط العنوان الأصلي

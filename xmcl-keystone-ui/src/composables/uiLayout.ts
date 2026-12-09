@@ -36,3 +36,10 @@ export function useInFocusMode() {
  * Represent whether the UI is in focus mode
  */
 export const kInFocusMode: InjectionKey<Ref<boolean>> = Symbol('InFocusMode')
+
+/**
+ * Whether instance pages mirror the Modrinth App layout (banner header + tab bar).
+ */
+export function useModrinthInstanceLayout() {
+  return useLocalStorage('instanceModrinthLayout', false, { writeDefaults: false })
+}

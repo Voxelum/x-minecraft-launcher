@@ -2143,6 +2143,9 @@ setting:
   layoutTitle: تخطيط الواجهة
   expandNewInstances: 'فتح النسخ الجديدة بالعرض الموسّع'
   expandNewInstancesDescription: 'تفتح النسخ الجديدة بلوحة المعلومات الموسّعة. لن يتغير عرض النسخ الموجودة.'
+  modrinthLayout: 'عرض النسخة بنمط Modrinth'
+  modrinthLayoutDescription: 'اعرض النسخ بترويسة وشريط تبويبات زي تطبيق Modrinth بدل تخطيط لوحة المعلومات الافتراضي.'
+  modrinthLayoutOverview: 'نظرة عامة'
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسوميات (GPU) مخصص
   linuxEnableDedicatedGPUOptimizationDescription: الخيار ده بيخصص كارت شاشة خارجي لعملية ماينكرافت على لينكس.
   linuxTitlebar: شريط العنوان الأصلي للنظام

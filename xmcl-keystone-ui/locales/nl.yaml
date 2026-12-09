@@ -2033,6 +2033,9 @@ setting:
   layoutTitle: Lay-outstijl
   expandNewInstances: 'Nieuwe instanties uitgebreid openen'
   expandNewInstancesDescription: 'Nieuwe instanties openen met het uitgebreide dashboard. De indeling van bestaande instanties blijft ongewijzigd.'
+  modrinthLayout: 'Instantieweergave in Modrinth-stijl'
+  modrinthLayoutDescription: 'Toon instanties met een banner-kop en tabbalk in de stijl van de Modrinth-app in plaats van het standaarddashboard.'
+  modrinthLayoutOverview: 'Overzicht'
   linuxEnableDedicatedGPUOptimization: Toegewezen GPU inschakelen op Linux
   linuxEnableDedicatedGPUOptimizationDescription: Start het spel met omgevingsvariabelen voor afzonderlijke GPU's (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native titelbalk

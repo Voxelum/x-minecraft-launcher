@@ -1967,6 +1967,9 @@ setting:
   layoutTitle: Arayüz Düzeni
   expandNewInstances: 'Yeni örnekleri genişletilmiş görünümde aç'
   expandNewInstancesDescription: 'Yeni örnekler genişletilmiş panelle açılır. Mevcut örneklerin düzeni değişmez.'
+  modrinthLayout: 'Modrinth tarzı örnek görünümü'
+  modrinthLayoutDescription: 'Örnekleri varsayılan panel yerine Modrinth uygulaması tarzında bir başlık ve sekme çubuğuyla göster.'
+  modrinthLayoutOverview: 'Genel bakış'
   linuxEnableDedicatedGPUOptimization: Özel grafik işlemcisi atama
   linuxEnableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel bir GPU atar.
   linuxTitlebar: Yerel başlık çubuğu

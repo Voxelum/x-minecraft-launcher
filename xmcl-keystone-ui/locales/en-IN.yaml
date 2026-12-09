@@ -2145,6 +2145,9 @@ setting:
   layoutTitle: Interface Layout
   expandNewInstances: 'Expand new instances by default'
   expandNewInstancesDescription: 'New instances open in the expanded dashboard. Existing instance layouts are unchanged.'
+  modrinthLayout: 'Modrinth-style instance view'
+  modrinthLayoutDescription: 'Show instances with a Modrinth App-style banner header and tab bar instead of the default dashboard layout.'
+  modrinthLayoutOverview: 'Overview'
   linuxEnableDedicatedGPUOptimization: Assignment of a dedicated graphics processor
   linuxEnableDedicatedGPUOptimizationDescription: This option assigns a dedicated GPU to the Minecraft process.
   linuxTitlebar: Native title bar

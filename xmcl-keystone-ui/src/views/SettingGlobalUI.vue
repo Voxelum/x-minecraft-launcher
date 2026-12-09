@@ -9,6 +9,13 @@
         :description="t('setting.expandNewInstancesDescription')"
         icon="unfold_more"
       />
+      <SettingItemSwitcher
+        v-model="modrinthLayout"
+        data-testid="setting-modrinth-layout"
+        :title="t('setting.modrinthLayout')"
+        :description="t('setting.modrinthLayoutDescription')"
+        icon="view_agenda"
+      />
     </SettingCard>
 
     <SettingCard class="mb-4" :title="t('setting.themeSettings')" icon="style">
@@ -214,13 +221,14 @@ import SettingSidebarCard from '@/components/SettingSidebarCard.vue'
 import { kEnvironment } from '@/composables/environment'
 import { kSettingsState } from '@/composables/setting'
 import { kTheme } from '@/composables/theme'
-import { useInstanceLayoutPreferences } from '@/composables/uiLayout'
+import { useInstanceLayoutPreferences, useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { injection } from '@/util/inject'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const { defaultExpanded } = useInstanceLayoutPreferences()
+const modrinthLayout = useModrinthInstanceLayout()
 
 const env = injection(kEnvironment)
 const {

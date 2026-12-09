@@ -2139,6 +2139,9 @@ setting:
   layoutTitle: Mise en page
   expandNewInstances: 'Ouvrir les nouvelles instances en vue étendue'
   expandNewInstancesDescription: 'Les nouvelles instances s’ouvrent avec le tableau de bord étendu. La disposition des instances existantes reste inchangée.'
+  modrinthLayout: 'Vue d’instance façon Modrinth'
+  modrinthLayoutDescription: 'Affiche les instances avec un en-tête et une barre d’onglets dans le style de l’application Modrinth au lieu de la disposition par défaut.'
+  modrinthLayoutOverview: 'Aperçu'
   linuxEnableDedicatedGPUOptimization: Attribution d'un processeur graphique dédié
   linuxEnableDedicatedGPUOptimizationDescription: Cette option affecte un GPU dédié au processus Minecraft.
   linuxTitlebar: Barre de titre native
