@@ -36,15 +36,17 @@ it('updates the theme and destroys the effect when the component unmounts', asyn
     '@/util/inject': { injection: () => ({ isDark }) },
     '@/composables/theme': { kTheme: 'theme' },
   }
-  const module = { exports: {} as { default: { setup: () => { halo: Vue.Ref<HTMLElement | null> } } } }
+  const module = { exports: {} as { default: { setup: (props: object, context: object) => { halo: Vue.Ref<HTMLElement | null> } } } }
   new Function('require', 'module', 'exports', compiled)((id: string) => {
     if (!(id in modules)) throw new Error(`Unmocked dependency: ${id}`)
     return modules[id]
   }, module, module.exports)
 
-  module.exports.default.setup()
+  const { halo } = module.exports.default.setup({}, { expose: () => {} })
+  const element = {} as HTMLElement
+  halo.value = element
   mount()
-  expect(initHalo).toHaveBeenCalledWith(expect.objectContaining({ lightTheme: 0 }))
+  expect(initHalo).toHaveBeenCalledWith(element, 0)
 
   isDark.value = false
   await Vue.nextTick()

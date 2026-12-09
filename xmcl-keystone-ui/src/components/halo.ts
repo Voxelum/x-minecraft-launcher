@@ -94,7 +94,6 @@ class Halo extends ShaderBase {
     this.bufferFeedback?.dispose()
     this.bufferTarget = null
     this.bufferFeedback = null
-    this.renderer?.dispose()
   }
 
   destroy() {
