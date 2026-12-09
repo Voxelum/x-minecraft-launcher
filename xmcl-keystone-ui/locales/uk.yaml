@@ -2051,6 +2051,8 @@ setting:
     focus: Макет фокусування
   layoutDescription: Налаштування розміщення елементів головного екрана
   layoutTitle: Макет інтерфейсу
+  expandNewInstances: 'Відкривати нові екземпляри в розгорнутому вигляді'
+  expandNewInstancesDescription: 'Нові екземпляри відкриваються з розгорнутою панеллю. Вигляд наявних екземплярів не зміниться.'
   linuxEnableDedicatedGPUOptimization: Оптимізація дискретної відеокарти (Linux)
   linuxEnableDedicatedGPUOptimizationDescription: Запускати гру на потужнішій дискретній GPU через prime-run/DRI_PRIME.
   linuxTitlebar: Нативний заголовок вікна

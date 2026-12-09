@@ -106,9 +106,8 @@ import { kCompact } from '@/composables/scrollTop'
 import { kSettingsState } from '@/composables/setting'
 import { kTheme } from '@/composables/theme'
 import { kTutorial } from '@/composables/tutorial'
-import { kInFocusMode } from '@/composables/uiLayout'
+import { kInFocusMode, useInstanceFocusMode } from '@/composables/uiLayout'
 import { kSidebarSettings, useSidebarSettings } from '@/composables/sidebarSettings'
-import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
 import AppAddInstanceDialog from '@/views/AppAddInstanceDialog.vue'
 import AppBackground from '@/views/AppBackground.vue'
@@ -229,29 +228,9 @@ useFocusClipboardHandlers({
 
 const defaultColor = useInstanceGroupDefaultColor()
 
-const modes = useLocalStorage('instanceEnabledDashboard', {} as Record<string, boolean>)
 const { path } = injection(kInstance)
 const isLessThan490px = useMediaQuery('(max-height: 570px)')
-provide(
-  kInFocusMode,
-  computed({
-    get() {
-      const less = isLessThan490px.value
-      const isDashboard = modes.value[basename(path.value)]
-      if (isDashboard === undefined) {
-        return true // 'focus' is default
-      }
-      if (less) {
-        return false
-      }
-      return !isDashboard
-    },
-    set(inFocus) {
-      const isDashboard = !inFocus
-      modes.value = { ...modes.value, [basename(path.value)]: isDashboard }
-    },
-  }),
-)
+provide(kInFocusMode, useInstanceFocusMode(path, isLessThan490px))
 
 provide(kLaunchButton, useLaunchButton())
 provide(kInstanceLaunchCoordinator, useInstanceLaunchCoordinator())

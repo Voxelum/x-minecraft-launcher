@@ -2241,6 +2241,8 @@ setting:
     focus: Focus Layout
   layoutDescription: Choose your preferred interface style
   layoutTitle: Interface Layout
+  expandNewInstances: 'Expand new instances by default'
+  expandNewInstancesDescription: 'New instances open in the expanded dashboard. Existing instance layouts are unchanged.'
   linuxEnableDedicatedGPUOptimization: Assignment of a dedicated graphics processor
   linuxEnableDedicatedGPUOptimizationDescription: This option assigns a dedicated GPU to the Minecraft process.
   linuxTitlebar: Native title bar

@@ -1,4 +1,4 @@
-export const sep = window.navigator.platform.startsWith('Win') ? '\\' : '/'
+export const sep = typeof window !== 'undefined' && window.navigator.platform.startsWith('Win') ? '\\' : '/'
 
 export function join(...paths: string[]) {
   return paths.join(sep)

@@ -2057,6 +2057,8 @@ setting:
     focus: تخطيط التركيز
   layoutDescription: اختر نمط الواجهة المفضل لديك
   layoutTitle: تخطيط الواجهة
+  expandNewInstances: 'فتح المثيلات الجديدة بالعرض الموسّع'
+  expandNewInstancesDescription: 'تُفتح المثيلات الجديدة بلوحة المعلومات الموسّعة. لا تتغير تخطيطات المثيلات الموجودة.'
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسومي خاص
   linuxEnableDedicatedGPUOptimizationDescription: يقوم هذا الخيار بتعيين وحدة معالجة رسومات مخصصة لعملية Minecraft.
   linuxTitlebar: شريط العنوان الأصلي

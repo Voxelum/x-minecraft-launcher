@@ -2033,6 +2033,8 @@ setting:
     focus: FOCUS LAYOUT
   layoutDescription: PICK UR FAV LAYOUT 4 LAUNCHER.
   layoutTitle: LAYOUT STYLE
+  expandNewInstances: 'OPEN NEW INSTANCES IN BIG VIEW'
+  expandNewInstancesDescription: 'NEW INSTANCES OPEN WIF TEH BIG DASHBOARD. OLD INSTANCE LAYOUTS STAY TEH SAME.'
   linuxEnableDedicatedGPUOptimization: USE DEDICATED GPU ON LINUX
   linuxEnableDedicatedGPUOptimizationDescription: LAUNCH GAEM WIT DISCRETE GPU ENVS (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: NATIVE TITLE BAR
@@ -2907,8 +2909,8 @@ localCollection:
   addToCollection: ADD 2 COLLECSHUN
   corrupted: UR SAVED COLLECSHUNS COULD NOT B READ N WERE RESET. BACKUP KEPT NEXT 2 DATA FILE.
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

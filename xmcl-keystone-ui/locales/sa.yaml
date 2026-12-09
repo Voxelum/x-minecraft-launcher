@@ -2141,6 +2141,8 @@ setting:
     focus: केन्द्रितं विन्यासम्
   layoutDescription: इच्छितं विन्यासप्रकारं चिनोतु
   layoutTitle: अन्तराफलकविन्यासः
+  expandNewInstances: 'नूतनान् दृष्टान्तान् विस्तृतदृश्ये उद्घाटयतु'
+  expandNewInstancesDescription: 'नूतनाः दृष्टान्ताः विस्तृतफलके उद्घटन्ते। वर्तमानदृष्टान्तानां विन्यासः अपरिवर्तितः तिष्ठति।'
   linuxEnableDedicatedGPUOptimization: विशिष्टस्य चित्रसंसाधकस्य (GPU) विनियोगः
   linuxEnableDedicatedGPUOptimizationDescription: एषः विकल्पः माइनक्राफ्ट् प्रक्रिये विशिष्टं GPU विनियुङ्क्ते।
   linuxTitlebar: प्राकृतिकशीर्षकपट्टिका
@@ -2905,8 +2907,8 @@ localCollection:
   noMatchingMods: भवतः अन्वेषणेन सह कोऽपि मोडः न मिलति
   addSelectedMods: '{count} मोड्स योजयतु'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

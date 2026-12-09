@@ -2143,6 +2143,8 @@ setting:
     focus: கவனம் செலுத்தும் தளவமைப்பு
   layoutDescription: உங்களுக்கு விருப்பமான இடைமுக பாணியைத் தேர்வு செய்யவும்
   layoutTitle: இடைமுக தளவமைப்பு
+  expandNewInstances: 'புதிய நிகழ்வுகளை விரிவான காட்சியில் திற'
+  expandNewInstancesDescription: 'புதிய நிகழ்வுகள் விரிவான முகப்புப் பலகையில் திறக்கும். ஏற்கனவே உள்ள நிகழ்வுகளின் தளவமைப்பு மாறாது.'
   linuxEnableDedicatedGPUOptimization: பிரத்யேக கிராபிக்ஸ் செயலி ஒதுக்கீடு
   linuxEnableDedicatedGPUOptimizationDescription: இந்த விருப்பம் மைன்கிராஃப்ட் செயல்முறைக்கு பிரத்யேக GPU-வை ஒதுக்குகிறது.
   linuxTitlebar: சொந்த தலைப்புப் பட்டி
@@ -2907,8 +2909,8 @@ localCollection:
   noMatchingMods: உங்கள் தேடலுடன் எந்த மாட்களும் பொருந்தவில்லை
   addSelectedMods: '{count} மாட்களைச் சேர்'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

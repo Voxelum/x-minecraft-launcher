@@ -2033,6 +2033,8 @@ setting:
     focus: Focus Lay-out
   layoutDescription: Kies je favoriete interfacestijl
   layoutTitle: Interface Lay-out
+  expandNewInstances: 'Abrir as novas instancias na vista ampliada'
+  expandNewInstancesDescription: 'As novas instancias ábrense co panel ampliado. Os deseños das instancias existentes non cambian.'
   linuxEnableDedicatedGPUOptimization: Toewijzing van een toegewijde grafische processor
   linuxEnableDedicatedGPUOptimizationDescription: Deze optie wijst een toegewijde GPU toe aan het Minecraft-proces.
   linuxTitlebar: Native titelbalk
@@ -2907,8 +2909,8 @@ resourceError:
   body: Non se puido analizar "{path}" ({code}). O ficheiro pode estar danado, bloqueado ou incompleto. Tenta descargalo de novo ou eliminalo.
   title: Non se pode ler {file}
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

@@ -1967,6 +1967,8 @@ setting:
     focus: 포커스 레이아웃
   layoutDescription: 런처 UI의 레이아웃
   layoutTitle: 레이아웃
+  expandNewInstances: '새 인스턴스를 확장된 보기로 열기'
+  expandNewInstancesDescription: '새 인스턴스를 확장된 대시보드로 엽니다. 기존 인스턴스의 레이아웃은 변경되지 않습니다.'
   linuxEnableDedicatedGPUOptimization: 전용 그래픽 프로세서 할당
   linuxEnableDedicatedGPUOptimizationDescription: 이 옵션은 마인크래프트 프로세스에 전용 GPU를 할당합니다.
   linuxTitlebar: 네이티브 제목 표시줄

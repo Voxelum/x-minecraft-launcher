@@ -2143,6 +2143,8 @@ setting:
     focus: Tata Letak Fokus
   layoutDescription: Pilih gaya antarmuka yang Anda sukai
   layoutTitle: Tata Letak Antarmuka
+  expandNewInstances: 'Buka instance baru dalam tampilan diperluas'
+  expandNewInstancesDescription: 'Instance baru dibuka dengan dasbor diperluas. Tata letak instance yang sudah ada tidak berubah.'
   linuxEnableDedicatedGPUOptimization: Penetapan prosesor grafis khusus
   linuxEnableDedicatedGPUOptimizationDescription: Opsi ini menetapkan GPU khusus ke proses Minecraft.
   linuxTitlebar: Bilah judul bawaan

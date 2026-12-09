@@ -2080,6 +2080,8 @@ setting:
     focus: Fókusz elrendezés
   layoutDescription: Válaszd ki az indító felületének elrendezését.
   layoutTitle: Elrendezési stílus
+  expandNewInstances: 'Új példányok megnyitása kibontott nézetben'
+  expandNewInstancesDescription: 'Az új példányok kibontott irányítópulttal nyílnak meg. A meglévő példányok elrendezése nem változik.'
   linuxEnableDedicatedGPUOptimization: Dedikált GPU engedélyezése Linuxon
   linuxEnableDedicatedGPUOptimizationDescription: A játékot dedikált videokártyás környezeti változókkal indítja (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Saját címsáv

@@ -161,6 +161,16 @@
         </div>
       </div>
     </SettingCard>
+
+    <SettingCard class="mb-4" :title="t('setting.layoutTitle')" icon="view_quilt">
+      <SettingItemSwitcher
+        v-model="defaultExpanded"
+        :title="t('setting.expandNewInstances')"
+        :description="t('setting.expandNewInstancesDescription')"
+        icon="unfold_more"
+      />
+    </SettingCard>
+
     <SettingCard class="mb-4" :title="t('setting.themeSettings')" icon="style">
       <AppearanceItems :theme="currentTheme" @save="onSave">
         <template #before-theme-select>
@@ -360,15 +370,18 @@ import AppearanceItems from '@/components/AppearanceItems.vue'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
+import SettingItemSwitcher from '@/components/SettingItemSwitcher.vue'
 import { kEnvironment } from '@/composables/environment'
 import { kSettingsState } from '@/composables/setting'
 import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import { useInstanceLayoutPreferences } from '@/composables/uiLayout'
 import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
 import { computed, watch, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+const { defaultExpanded } = useInstanceLayoutPreferences()
 
 const env = injection(kEnvironment)
 const {

@@ -2121,6 +2121,8 @@ setting:
     focus: レイアウトをフォーカス
   layoutDescription: ランチャーUIのレイアウト
   layoutTitle: レイアウト
+  expandNewInstances: '新しいインスタンスを展開表示で開く'
+  expandNewInstancesDescription: '新しいインスタンスを展開されたダッシュボードで開きます。既存のインスタンスの表示は変更されません。'
   linuxEnableDedicatedGPUOptimization: 外部GPUを使用
   linuxEnableDedicatedGPUOptimizationDescription: Minecraftのプロセスに外部GPUを割り当て、外部GPUをDRI PRIME, Optimusなどで優先的に使用します
   linuxTitlebar: システムのタイトルバー

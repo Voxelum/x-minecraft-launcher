@@ -2143,6 +2143,8 @@ setting:
     focus: Bố cục tập trung
   layoutDescription: Chọn phong cách giao diện ưa thích của bạn
   layoutTitle: Bố cục giao diện
+  expandNewInstances: 'Mở phiên bản mới ở chế độ mở rộng'
+  expandNewInstancesDescription: 'Phiên bản mới mở với bảng điều khiển mở rộng. Bố cục của các phiên bản hiện có không thay đổi.'
   linuxEnableDedicatedGPUOptimization: Chỉ định bộ xử lý đồ họa rời
   linuxEnableDedicatedGPUOptimizationDescription: Tùy chọn này chỉ định một GPU rời cho tiến trình Minecraft.
   linuxTitlebar: Thanh tiêu đề hệ thống

@@ -2143,6 +2143,8 @@ setting:
     focus: फोकस लेआउट
   layoutDescription: अपना पसंदीदा इंटरफ़ेस स्टाइल चुनें
   layoutTitle: इंटरफ़ेस लेआउट
+  expandNewInstances: 'नए इंस्टेंस विस्तृत दृश्य में खोलें'
+  expandNewInstancesDescription: 'नए इंस्टेंस विस्तृत डैशबोर्ड में खुलेंगे। मौजूदा इंस्टेंस का लेआउट नहीं बदलेगा।'
   linuxEnableDedicatedGPUOptimization: समर्पित ग्राफिक्स प्रोसेसर सौंपना
   linuxEnableDedicatedGPUOptimizationDescription: यह विकल्प माइनक्राफ्ट प्रक्रिया को एक समर्पित GPU सौंपता है।
   linuxTitlebar: मूल शीर्षक बार (Native title bar)
@@ -2907,8 +2909,8 @@ localCollection:
   noMatchingMods: आपकी खोज से कोई मॉड मेल नहीं खाता
   addSelectedMods: '{count} मॉड जोड़ें'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

@@ -2050,6 +2050,8 @@ setting:
     focus: Layout de foco
   layoutDescription: O layout da interface do usuário do launcher
   layoutTitle: Layout
+  expandNewInstances: 'Abrir novas instâncias na visualização expandida'
+  expandNewInstancesDescription: 'Novas instâncias abrem com o painel expandido. O layout das instâncias existentes não é alterado.'
   linuxEnableDedicatedGPUOptimization: Atribuir uma GPU dedicada ao processo do Minecraft
   linuxEnableDedicatedGPUOptimizationDescription: Esta opção atribui uma GPU dedicada ao processo do Minecraft.
   linuxTitlebar: Barra de título nativa

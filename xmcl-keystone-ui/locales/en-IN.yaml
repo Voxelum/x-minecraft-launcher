@@ -2143,6 +2143,8 @@ setting:
     focus: Focus Layout
   layoutDescription: Choose your preferred interface style
   layoutTitle: Interface Layout
+  expandNewInstances: 'Expand new instances by default'
+  expandNewInstancesDescription: 'New instances open in the expanded dashboard. Existing instance layouts are unchanged.'
   linuxEnableDedicatedGPUOptimization: Assignment of a dedicated graphics processor
   linuxEnableDedicatedGPUOptimizationDescription: This option assigns a dedicated GPU to the Minecraft process.
   linuxTitlebar: Native title bar
@@ -2907,8 +2909,8 @@ localCollection:
   noMatchingMods: No mods match your search
   addSelectedMods: Add {count} mods
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

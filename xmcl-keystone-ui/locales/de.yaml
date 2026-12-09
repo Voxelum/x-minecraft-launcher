@@ -2116,6 +2116,8 @@ setting:
     focus: Layout der Fokussierung
   layoutDescription: Wähle das bevorzugte Layout für die Launcher-Oberfläche.
   layoutTitle: Layout-Stil
+  expandNewInstances: 'Neue Instanzen erweitert öffnen'
+  expandNewInstancesDescription: 'Neue Instanzen öffnen sich mit erweitertem Dashboard. Bestehende Instanzlayouts bleiben unverändert.'
   linuxEnableDedicatedGPUOptimization: Dedizierte GPU unter Linux bevorzugen
   linuxEnableDedicatedGPUOptimizationDescription: Startet das Spiel mit Umgebungsvariablen für diskrete GPUs (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native Titelleiste

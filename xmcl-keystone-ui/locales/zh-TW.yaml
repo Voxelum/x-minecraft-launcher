@@ -2190,6 +2190,8 @@ setting:
     focus: 聚焦佈局
   layoutDescription: 不同佈局有不同的 UI 互動邏輯
   layoutTitle: 佈局
+  expandNewInstances: '預設展開新實例'
+  expandNewInstancesDescription: '新實例會以展開的儀表板開啟。現有實例的版面配置不會改變。'
   linuxEnableDedicatedGPUOptimization: 指派專用的圖形處理器
   linuxEnableDedicatedGPUOptimizationDescription: 此選項為 Minecraft 程序指定專用 GPU。
   linuxTitlebar: 原生頂端欄

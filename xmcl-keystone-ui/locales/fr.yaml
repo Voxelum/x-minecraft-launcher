@@ -2085,8 +2085,8 @@ setting:
   developerMode: Mode développeur
   developerModeDescription: Le mode développeur vise à tester votre propre mod
   apiEnvironment: Environnement API
-  apiEnvironmentDescription: 'Choisissez l''environnement backend XMCL auquel vous connecter. Staging utilise des serveurs de test isolés et des sessions de compte distinctes ; un redémarrage est requis.'
-  apiEnvironmentOverriddenDescription: 'Contrôlé par la variable d''environnement XMCL_API_ENV pour cette session.'
+  apiEnvironmentDescription: "Choisissez l'environnement backend XMCL auquel vous connecter. Staging utilise des serveurs de test isolés et des sessions de compte distinctes ; un redémarrage est requis."
+  apiEnvironmentOverriddenDescription: "Contrôlé par la variable d'environnement XMCL_API_ENV pour cette session."
   apiEnvironmentProduction: Production (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
@@ -2137,6 +2137,8 @@ setting:
     focus: Disposition en concentré
   layoutDescription: La disposition du launcher représentant différentes logiques d'interface utilisateur
   layoutTitle: Mise en page
+  expandNewInstances: 'Ouvrir les nouvelles instances en vue étendue'
+  expandNewInstancesDescription: 'Les nouvelles instances s’ouvrent avec le tableau de bord étendu. La disposition des instances existantes reste inchangée.'
   linuxEnableDedicatedGPUOptimization: Attribution d'un processeur graphique dédié
   linuxEnableDedicatedGPUOptimizationDescription: Cette option affecte un GPU dédié au processus Minecraft.
   linuxTitlebar: Barre de titre native
@@ -3139,12 +3141,12 @@ shareProfile:
   revisionLabel: 'Rév. #{revision}'
   copyLink: 'Copier le lien'
   copied: 'Copié'
-  friendPasteHint: 'Envoyez ce lien à votre ami — le copier puis revenir sur XMCL (ou le coller dans XMCL) ouvrira automatiquement la fenêtre d''importation et le gardera synchronisé.'
+  friendPasteHint: "Envoyez ce lien à votre ami — le copier puis revenir sur XMCL (ou le coller dans XMCL) ouvrira automatiquement la fenêtre d'importation et le gardera synchronisé."
   createLink: 'Créer un lien de partage'
   updateLink: 'Mettre à jour le lien'
   stopSharing: 'Arrêter le partage'
-  confirmStopSharing: 'Confirmer l''arrêt'
-  previewFailed: 'Échec de l''analyse des mods du profil.'
+  confirmStopSharing: "Confirmer l'arrêt"
+  previewFailed: "Échec de l'analyse des mods du profil."
   publishFailed: 'Échec de la publication du lien de profil partagé.'
   deleteFailed: 'Échec de la suppression du lien de profil partagé.'
   upstreamUpdateAvailable: 'Mise à jour du profil partagé disponible (Rév. #{revision})'
@@ -3155,7 +3157,7 @@ shareProfile:
   togetherTabTitle: 'Profils partagés'
   togetherTabDescription: 'Gérez les liens de profils de modpack que vous avez partagés avec vos amis.'
   noSharedLinksTitle: 'Aucun profil partagé pour le moment'
-  noSharedLinksHint: 'Utilisez le bouton Partager en haut à droite de n''importe quel profil pour créer un lien partageable.'
+  noSharedLinksHint: "Utilisez le bouton Partager en haut à droite de n'importe quel profil pour créer un lien partageable."
   updatedAtLabel: 'Mis à jour le {time}'
   linkedInstanceLabel: 'Lié à : {name}'
   overwriteWithCurrent: 'Mettre à jour depuis « {name} »'

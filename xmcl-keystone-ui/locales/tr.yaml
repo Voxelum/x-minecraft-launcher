@@ -1922,8 +1922,8 @@ setting:
   apiEnvironmentProduction: Üretim (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: 'XMCL Staging API''lerine bağlı (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın.'
-  apiEnvironmentRestartHint: 'Yeni API ortamını uygulamak için XMCL''yi yeniden başlatın.'
+  apiEnvironmentStagingTooltip: "XMCL Staging API'lerine bağlı (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın."
+  apiEnvironmentRestartHint: "Yeni API ortamını uygulamak için XMCL'yi yeniden başlatın."
   apiEnvironmentRestartNow: Şimdi Yeniden Başlat
   disableTelemetry: Telemetriyi Devre Dışı Bırak
   disableTelemetryDescription: XMCL oyun başlatma ve kullanıcı giriş olaylarını toplayacaktır.
@@ -1965,6 +1965,8 @@ setting:
     focus: Odak Düzeni
   layoutDescription: Tercih ettiğiniz arayüz stilini seçin
   layoutTitle: Arayüz Düzeni
+  expandNewInstances: 'Yeni örnekleri genişletilmiş görünümde aç'
+  expandNewInstancesDescription: 'Yeni örnekler genişletilmiş panelle açılır. Mevcut örneklerin düzeni değişmez.'
   linuxEnableDedicatedGPUOptimization: Özel grafik işlemcisi atama
   linuxEnableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel bir GPU atar.
   linuxTitlebar: Yerel başlık çubuğu

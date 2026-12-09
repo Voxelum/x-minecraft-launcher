@@ -2258,6 +2258,8 @@ setting:
     focus: 聚焦布局
   layoutDescription: 不同的布局有不同的 UI 交互逻辑
   layoutTitle: 布局
+  expandNewInstances: '默认展开新实例'
+  expandNewInstancesDescription: '新实例将以展开的仪表板打开。现有实例的布局不会改变。'
   linuxEnableDedicatedGPUOptimization: 分配专用图形处理器
   linuxEnableDedicatedGPUOptimizationDescription: 此选项为 Minecraft 进程分配专用 GPU。
   linuxTitlebar: 原生顶端栏

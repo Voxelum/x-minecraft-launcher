@@ -2031,6 +2031,8 @@ setting:
     focus: Фокус макеті
   layoutDescription: Ұнатқан интерфейс стилін таңдаңыз
   layoutTitle: Интерфейс макеті
+  expandNewInstances: 'Жаңа инстанстарды кеңейтілген көріністе ашу'
+  expandNewInstancesDescription: 'Жаңа инстанстар кеңейтілген басқару тақтасында ашылады. Қолданыстағы инстанстардың орналасуы өзгермейді.'
   linuxEnableDedicatedGPUOptimization: Арнайы графикалық процессорды тағайындау
   linuxEnableDedicatedGPUOptimizationDescription: Бұл опция Minecraft процесіне арнайы графикалық процессорды тағайындайды.
   linuxTitlebar: Түпнұсқалы тақырып тақтасы
@@ -2905,8 +2907,8 @@ localCollection:
   noMatchingMods: Іздеуіңізге сәйкес модтар жоқ
   addSelectedMods: '{count} мод қосу'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

@@ -2104,6 +2104,8 @@ setting:
     focus: Diseño de Enfoque
   layoutDescription: Elige tu estilo de interfaz preferido
   layoutTitle: Diseño de Interfaz
+  expandNewInstances: 'Abrir nuevas instancias en vista ampliada'
+  expandNewInstancesDescription: 'Las nuevas instancias se abren con el panel ampliado. Los diseños de las instancias existentes no cambian.'
   livePreview: Vista previa en vivo
   linuxEnableDedicatedGPUOptimization: Asignación de un procesador gráfico dedicado
   linuxEnableDedicatedGPUOptimizationDescription: Esta opción asigna una GPU dedicada al proceso de Minecraft.

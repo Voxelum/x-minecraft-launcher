@@ -2141,6 +2141,8 @@ setting:
     focus: تخطيط التركيز
   layoutDescription: اختر نمط الواجهة المفضل ليك
   layoutTitle: تخطيط الواجهة
+  expandNewInstances: 'فتح النسخ الجديدة بالعرض الموسّع'
+  expandNewInstancesDescription: 'تفتح النسخ الجديدة بلوحة المعلومات الموسّعة. لن يتغير عرض النسخ الموجودة.'
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسوميات (GPU) مخصص
   linuxEnableDedicatedGPUOptimizationDescription: الخيار ده بيخصص كارت شاشة خارجي لعملية ماينكرافت على لينكس.
   linuxTitlebar: شريط العنوان الأصلي للنظام

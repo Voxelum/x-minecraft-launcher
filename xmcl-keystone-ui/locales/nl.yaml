@@ -1988,7 +1988,7 @@ setting:
   apiEnvironmentProduction: Productie (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: 'Verbonden met XMCL Staging-API''s (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen.'
+  apiEnvironmentStagingTooltip: "Verbonden met XMCL Staging-API's (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen."
   apiEnvironmentRestartHint: Herstart XMCL om de nieuwe API-omgeving toe te passen.
   apiEnvironmentRestartNow: Nu herstarten
   disableTelemetry: Telemetrie Uitschakelen
@@ -2031,6 +2031,8 @@ setting:
     focus: Focus Lay-out
   layoutDescription: Kies de gewenste lay-out voor de launcher.
   layoutTitle: Lay-outstijl
+  expandNewInstances: 'Nieuwe instanties uitgebreid openen'
+  expandNewInstancesDescription: 'Nieuwe instanties openen met het uitgebreide dashboard. De indeling van bestaande instanties blijft ongewijzigd.'
   linuxEnableDedicatedGPUOptimization: Toegewezen GPU inschakelen op Linux
   linuxEnableDedicatedGPUOptimizationDescription: Start het spel met omgevingsvariabelen voor afzonderlijke GPU's (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native titelbalk
