@@ -506,12 +506,12 @@ commandPalette:
   empty: Type to search.
   noResults: No matching results.
   searching: Searching…
-  hintNavigate: navigate
-  hintInvoke: invoke
-  hintEnter: enter
-  hintBack: back
-  hintClose: close
-  hintAskAgent: ask Agent
+  hintNavigate: Navigate
+  hintInvoke: Invoke
+  hintEnter: Enter
+  hintBack: Back
+  hintClose: Close
+  hintAskAgent: Ask Agent
 feedback:
   channel: Channels
   description: I found a Bug or I want to make a suggestion
@@ -1480,7 +1480,7 @@ multiplayer:
   joinDiscord: Join Discord
   joinGame: Join game
   joinManual: Join
-  joinOrCreateGroup: Join/Create Group
+  joinOrCreateGroup: Join / Create Group
   joinOrCreateGroupHint: Get group id from your friends or create a group
   joinCreatesMissingRoomHint: If this room does not exist, you will create it and become its master.
   loginRequiredDescription: P2P multiplayer uses XMCL online services. Sign in to an XMCL Account to continue.
@@ -2070,10 +2070,10 @@ server:
   versionHint: The Minecraft Version To Ping
   worldPreserve: Preserve target world
 serverStatus:
-  nohost: §4Cannot find host!
+  nohost: Cannot find host!
   ping: Ping...
-  refuse: §4Server refused!
-  timeout: §4Connect server timeout!
+  refuse: Server refused!
+  timeout: Connect server timeout!
 setting:
   appImageUpdateMode: AppImage update ownership
   appImageExternalMode: External manager / manual replacement (default)
@@ -2123,7 +2123,7 @@ setting:
   aiAgentModel: AI Agent Model
   aiAgentModelDescription: Model name to send in chat completion requests.
   apiSets:
-    auto: Auto (Determine by network)
+    auto: Auto (Determined by network)
     official: Official (Mojang)
   appearance: Appearance
   appearanceDescription: Customize the launcher appearance
@@ -2157,8 +2157,8 @@ setting:
   backgroundVideoDescription: Select or clear video
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Enter HTTP/HTTPS URL for video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: drag to adjust volume
+  backgroundVideoVolume: Video Volume
+  backgroundVideoVolumeDescription: Drag to adjust video volume
   changeRootLocation: Change
   checkUpdate: Check Update
   colorTheme:
@@ -2498,10 +2498,12 @@ task:
   connection:
     connected: Connected
     free: Free
+    hosts: Connection Hosts
     pending: Pending
     queued: Queued
     running: Running connection
     size: total count
+    speed: Speed
   connections: Network Connections
   empty: No Running Tasks
   failed: Failed
@@ -2821,12 +2823,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Enter Big Picture Mode
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

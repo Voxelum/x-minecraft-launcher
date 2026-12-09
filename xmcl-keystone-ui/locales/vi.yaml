@@ -506,12 +506,12 @@ commandPalette:
   empty: Nhập để tìm kiếm.
   noResults: Không có kết quả phù hợp.
   searching: Đang tìm kiếm…
-  hintNavigate: di chuyển
-  hintInvoke: gọi lệnh
-  hintEnter: chọn
-  hintBack: quay lại
-  hintClose: đóng
-  hintAskAgent: hỏi Agent
+  hintNavigate: Di chuyển
+  hintInvoke: Gọi lệnh
+  hintEnter: Chọn
+  hintBack: Quay lại
+  hintClose: Đóng
+  hintAskAgent: Hỏi Agent
 feedback:
   channel: Các kênh phản hồi
   description: Tôi đã tìm thấy lỗi hoặc tôi muốn đưa ra đề xuất
@@ -1466,7 +1466,7 @@ multiplayer:
   initiateConnection: Khởi tạo kết nối
   joinConnection: Nếu bạn bè của bạn đã khởi tạo kết nối, bạn cần Tham gia kết nối.
   joinManual: Tham gia
-  joinOrCreateGroup: Tham gia/Tạo nhóm
+  joinOrCreateGroup: Tham gia / Tạo nhóm
   joinOrCreateGroupHint: Nhận ID nhóm từ bạn bè của bạn hoặc tự tạo một nhóm
   kernel: Nhân P2P (P2P Kernel)
   kernelDescription: Sử dụng WebRTC gốc hoặc node-datachannel. Chỉ chuyển đổi tùy chọn này khi kết nối P2P thỉnh thoảng làm sập cửa sổ trình khởi chạy.
@@ -2000,10 +2000,10 @@ server:
   versionHint: Phiên bản Minecraft cần Ping
   worldPreserve: Bảo lưu thế giới trên máy chủ đích
 serverStatus:
-  nohost: §4Không tìm thấy máy chủ!
+  nohost: Không tìm thấy máy chủ!
   ping: Đang ping...
-  refuse: §4Máy chủ từ chối!
-  timeout: §4Kết nối máy chủ hết thời gian!
+  refuse: Máy chủ từ chối!
+  timeout: Kết nối máy chủ hết thời gian!
 setting:
   aboutLauncherNotice: KHÔNG PHẢI SẢN PHẨM CHÍNH THỨC CỦA MINECRAFT. KHÔNG ĐƯỢC PHÊ DUYỆT BỞI HOẶC LIÊN KẾT VỚI MOJANG HOẶC MICROSOFT.
   about: Giới thiệu
@@ -2060,8 +2060,8 @@ setting:
   backgroundVideoDescription: Chọn hoặc xóa video
   backgroundVideoUrl: URL video
   backgroundVideoUrlPlaceholder: Nhập URL HTTP/HTTPS cho video
-  backgroundVideoVolume: âm lượng
-  backgroundVideoVolumeDescription: kéo để điều chỉnh âm lượng
+  backgroundVideoVolume: Âm lượng video
+  backgroundVideoVolumeDescription: Kéo để điều chỉnh âm lượng video
   changeRootLocation: Thay đổi
   checkUpdate: Kiểm tra cập nhật
   colorTheme:
@@ -2417,6 +2417,8 @@ task:
     queued: Đang xếp hàng
     running: Kết nối đang chạy
     size: tổng số
+    hosts: Máy chủ kết nối
+    speed: Tốc độ
   connections: Kết nối mạng
   empty: Không có tác vụ nào đang chạy
   failed: Thất bại
@@ -2727,12 +2729,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Vào chế độ Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

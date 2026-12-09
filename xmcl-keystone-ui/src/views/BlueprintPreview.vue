@@ -674,7 +674,7 @@ watch(() => [props.instancePath, props.fileName], () => {
   border-radius: 6px;
   background: rgba(24, 24, 27, 0.75);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
   font-size: 11px;
 }
 

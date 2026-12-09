@@ -937,7 +937,7 @@ useGamepadAction('X', {
   height: 110px;
   padding: 8px;
   border-radius: 12px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   background-color: rgba(var(--v-theme-on-surface), 0.02);
   cursor: pointer;
   transition:
@@ -976,7 +976,7 @@ useGamepadAction('X', {
 /* Mod table */
 .server-run__mods {
   background-color: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   border-radius: 8px;
 }
 
@@ -1000,7 +1000,7 @@ useGamepadAction('X', {
   height: 280px;
   overflow: auto;
   padding: 10px 12px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.22);
   font-family: monospace;

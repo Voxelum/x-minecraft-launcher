@@ -1,10 +1,12 @@
 <template>
   <MarketBase
+    class="mod-management"
     :plans="plans"
     :items="groupedItems"
     :selection-mode="isLocalView && selectionMode"
     :auto-selection-mode="isLocalView"
     :item-height="itemHeight"
+    :virtual-item-height="isLocalView ? itemHeight + 2 : undefined"
     :loading="loading"
     :error="error"
     :class="{
@@ -35,7 +37,9 @@
               color="surface-variant"
               variant="tonal"
               class="font-medium cursor-pointer"
-              @click="onUpdateLocalFilter(localFilter === 'disabledOnly' ? undefined : 'disabledOnly')"
+              @click="
+                onUpdateLocalFilter(localFilter === 'disabledOnly' ? undefined : 'disabledOnly')
+              "
             >
               {{ disabledCount }} {{ t('shared.disable') }}
             </v-chip>
@@ -45,7 +49,9 @@
               color="warning"
               variant="tonal"
               class="font-medium cursor-pointer"
-              @click="onUpdateLocalFilter(localFilter === 'hasUpdateOnly' ? undefined : 'hasUpdateOnly')"
+              @click="
+                onUpdateLocalFilter(localFilter === 'hasUpdateOnly' ? undefined : 'hasUpdateOnly')
+              "
             >
               {{ updateCount }} {{ t('shared.checkUpgrade') }}
             </v-chip>
@@ -210,16 +216,18 @@
       </v-alert>
       <v-card
         v-if="Object.keys(conflicted).length > 0"
-        class="mx-3 my-2 border border-red-500/30 bg-red-950/40 rounded-xl cursor-pointer hover:bg-red-950/60 transition-all"
+        class="mod-conflict-card mx-3 my-2 border rounded-xl cursor-pointer transition-all"
         elevation="0"
         @click="showDuplicatedDialog"
       >
         <div class="flex items-center px-4 py-3 gap-3">
-          <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0">
-            <v-icon color="red-lighten-2" size="20">warning</v-icon>
+          <div
+            class="mod-conflict-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+          >
+            <v-icon color="error" size="20">warning</v-icon>
           </div>
           <div class="flex-1 min-w-0">
-            <div class="text-sm font-semibold text-red-100">
+            <div class="text-sm font-semibold">
               {{ localizedTexts.mod.duplicatedDetected }}
             </div>
           </div>
@@ -252,7 +260,12 @@
         :mode="source"
         :game-version="gameVersion"
         :modloader="modLoader"
-        :mod-loaders="[ModLoaderFilter.forge, ModLoaderFilter.neoforge, ModLoaderFilter.fabric, ModLoaderFilter.quilt]"
+        :mod-loaders="[
+          ModLoaderFilter.forge,
+          ModLoaderFilter.neoforge,
+          ModLoaderFilter.fabric,
+          ModLoaderFilter.quilt,
+        ]"
         :modrinth-environment="modrinthEnvironment"
         @update:curseforge-category="curseforgeCategory = $event"
         @update:modrinth-categories="modrinthCategories = $event"
@@ -268,11 +281,13 @@
         <template #local>
           <!-- Quick Filter & Loaders Card -->
           <v-card
-            class="mod-filter-card rounded-xl border border-white/10 bg-white/[0.02] p-4 mb-4"
+            class="mod-filter-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 mb-4"
             elevation="0"
           >
             <!-- Mod Loaders Section -->
-            <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2.5">
+            <div
+              class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2.5"
+            >
               <v-icon size="16" color="primary">extension</v-icon>
               <span>{{ t('modrinth.modLoaders.name') }}</span>
             </div>
@@ -303,7 +318,9 @@
             </div>
 
             <!-- Mod Status Filter Section -->
-            <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2.5">
+            <div
+              class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2.5"
+            >
               <v-icon size="16" color="primary">filter_alt</v-icon>
               <span>{{ t('mod.filter') }}</span>
             </div>
@@ -350,14 +367,18 @@
     <template #item="{ item, hasUpdate, checked, selectionMode, selected, on }">
       <ModItem
         v-if="typeof item === 'object' && 'id' in item"
-        :item="(item as ProjectEntry<ModFile>)"
+        :item="item as ProjectEntry<ModFile>"
         :key="`item-${item.id}`"
-        :indent="isLocalView && !!isInGroup(((item as ProjectEntry<ModFile>).installed?.[0]?.fileName))"
+        :indent="
+          isLocalView && !!isInGroup((item as ProjectEntry<ModFile>).installed?.[0]?.fileName)
+        "
         :indent-color="getGroupColor((item as ProjectEntry<ModFile>).installed?.[0]?.fileName)"
         :item-height="itemHeight"
         :has-update="hasUpdate"
         :upgrading="upgrading"
-        :can-change-version="!!(item.modrinthProjectId || item.curseforgeProjectId || item.modrinth || item.curseforge)"
+        :can-change-version="
+          !!(item.modrinthProjectId || item.curseforgeProjectId || item.modrinth || item.curseforge)
+        "
         :checked="checked"
         :selection-mode="selectionMode"
         :selected="selected"
@@ -374,7 +395,7 @@
       <ModGroupEntryItem
         v-else-if="typeof item === 'object'"
         :key="`folder-${item.name}-${item.projects.length}-${item.color}-${item.icon}-${item.pinned}`"
-        :items="(item.projects as ProjectEntry<ModFile>[])"
+        :items="item.projects as ProjectEntry<ModFile>[]"
         :height="itemHeight"
         :name="item.name"
         :color="item.color"
@@ -392,20 +413,12 @@
         @save-group-rules="syncGroupRules()"
         @drop-mod="handleModDropOnFolder"
       />
-      <v-list-subheader
-        v-else-if="item === 'search'"
-        key="search"
-        class="px-3"
-      >
+      <v-list-subheader v-else-if="item === 'search'" key="search" class="px-3">
         <v-divider class="mr-4" />
         {{ localizedTexts.mod.search }}
         <v-divider class="ml-4" />
       </v-list-subheader>
-      <v-list-subheader
-        v-else-if="item === 'unsupported'"
-        class="px-3"
-        key="unsupported"
-      >
+      <v-list-subheader v-else-if="item === 'unsupported'" class="px-3" key="unsupported">
         <v-divider class="mr-4" />
         {{ localizedTexts.mod.unsupported }}
         <v-divider class="ml-4" />
@@ -425,13 +438,17 @@
         :key="selectedModrinthId"
         :modrinth="selectedItem?.modrinth"
         :project-id="selectedModrinthId"
-        :versions-request="versionsRequest?.id === selectedItem?.id ? versionsRequest?.sequence : undefined"
+        :versions-request="
+          versionsRequest?.id === selectedItem?.id ? versionsRequest?.sequence : undefined
+        "
         :upgrade-version="getModrinthUpgradeVersion(selectedModrinthId)"
         :installed="selectedItem?.installed || getInstalledModrinth(selectedModrinthId)"
         :loader="modLoader"
         :categories="modrinthCategories"
         :all-files="mods"
-        :dependents="getProjectDependents(selectedItem?.installed || getInstalledModrinth(selectedModrinthId))"
+        :dependents="
+          getProjectDependents(selectedItem?.installed || getInstalledModrinth(selectedModrinthId))
+        "
         :updating="updating"
         :game-version="gameVersion"
         :curseforge="selectedItem?.curseforge?.id || selectedCurseforgeId"
@@ -447,13 +464,19 @@
         :key="selectedCurseforgeId"
         :curseforge="selectedItem?.curseforge"
         :curseforge-id="Number(selectedCurseforgeId)"
-        :versions-request="versionsRequest?.id === selectedItem?.id ? versionsRequest?.sequence : undefined"
+        :versions-request="
+          versionsRequest?.id === selectedItem?.id ? versionsRequest?.sequence : undefined
+        "
         :installed="selectedItem?.installed || getInstalledCurseforge(selectedCurseforgeId)"
         :game-version="gameVersion"
         :loader="modLoader"
         :category="curseforgeCategory"
         :all-files="mods"
-        :dependents="getProjectDependents(selectedItem?.installed || getInstalledCurseforge(selectedCurseforgeId))"
+        :dependents="
+          getProjectDependents(
+            selectedItem?.installed || getInstalledCurseforge(selectedCurseforgeId),
+          )
+        "
         :updating="updating"
         :modrinth="selectedModrinthId"
         collection-content-type="mods"
@@ -488,8 +511,7 @@
           <v-list nav>
             <v-list-item v-for="i of wizardModItems" :key="i.title" @click="i.onSelect">
               <template #prepend
-                ><v-avatar>
-                  <img :src="i.icon" /> </v-avatar
+                ><v-avatar> <img :src="i.icon" /> </v-avatar
               ></template>
               <v-list-item-title>
                 {{ i.title }}
@@ -537,7 +559,10 @@ import { kInstanceModsContext } from '@/composables/instanceMods'
 import { ProjectGroup, useModGroups } from '@/composables/modGroup'
 import { useModsSearch } from '@/composables/modSearch'
 import { kModUpgrade } from '@/composables/modUpgrade'
-import { ArtifactLoader, resolveArtifactModrinthDependencies } from '@/composables/modArtifactDependencies'
+import {
+  ArtifactLoader,
+  resolveArtifactModrinthDependencies,
+} from '@/composables/modArtifactDependencies'
 import { useModWizard } from '@/composables/modWizard'
 import { useNotifier } from '@/composables/notifier'
 import { kModrinthInstaller, useModrinthInstaller } from '@/composables/modrinthInstaller'
@@ -636,8 +661,9 @@ const {
   isValidating,
 } = injection(kInstanceModsContext)
 
-const getProjectDependents = (installedFiles: ProjectEntry['installed'] | undefined): ProjectDependent[] =>
-  getModDependents(installedFiles, mods.value, modLoader.value)
+const getProjectDependents = (
+  installedFiles: ProjectEntry['installed'] | undefined,
+): ProjectDependent[] => getModDependents(installedFiles, mods.value, modLoader.value)
 const { state: settingsState } = injection(kSettingsState)
 const modrinthAPI = injection(kModrinthAuthenticatedAPI)
 
@@ -667,18 +693,21 @@ const filterItems = computed(() => {
   const hasUpdate = Object.keys(plans.value).length > 0
   const hasDependenciesInstall = Object.keys(installation.value).length > 0
   const hasUnusedMods = Object.keys(unusedMods.value).length > 0
-  const result = [{
-    icon: 'flash_off',
-    text: t('modFilter.disabledOnly'),
-    label: t('shared.disable'),
-    disabled: false,
-    value: 'disabledOnly',
-  }, {
-    icon: 'info',
-    text: t('modFilter.incompatibleOnly'),
-    label: t('dependencies.incompatible'),
-    value: 'incompatibleOnly',
-  }]
+  const result = [
+    {
+      icon: 'flash_off',
+      text: t('modFilter.disabledOnly'),
+      label: t('shared.disable'),
+      disabled: false,
+      value: 'disabledOnly',
+    },
+    {
+      icon: 'info',
+      text: t('modFilter.incompatibleOnly'),
+      label: t('dependencies.incompatible'),
+      value: 'incompatibleOnly',
+    },
+  ]
   result.push({
     icon: 'recycling',
     disabled: !hasUnusedMods,
@@ -704,32 +733,37 @@ const filterItems = computed(() => {
 })
 
 const modLoaderFilterItems = computed(() => {
-  return [{
-    icon: 'xmcl:forge',
-    text: 'Forge',
-    value: 'forgeOnly',
-  }, {
-    icon: 'xmcl:neoForged',
-    text: 'NeoForge',
-    value: 'neoforgeOnly',
-  }, {
-    icon: 'xmcl:fabric',
-    text: 'Fabric',
-    value: 'fabricOnly',
-  }, {
-    icon: 'xmcl:quilt',
-    text: 'Quilt',
-    value: 'quiltOnly',
-  }]
+  return [
+    {
+      icon: 'xmcl:forge',
+      text: 'Forge',
+      value: 'forgeOnly',
+    },
+    {
+      icon: 'xmcl:neoForged',
+      text: 'NeoForge',
+      value: 'neoforgeOnly',
+    },
+    {
+      icon: 'xmcl:fabric',
+      text: 'Fabric',
+      value: 'fabricOnly',
+    },
+    {
+      icon: 'xmcl:quilt',
+      text: 'Quilt',
+      value: 'quiltOnly',
+    },
+  ]
 })
 
 function getFilterButtonValue() {
-  const idx = filterItems.value.findIndex(i => i.value === localFilter.value)
+  const idx = filterItems.value.findIndex((i) => i.value === localFilter.value)
   return idx >= 0 ? idx : undefined
 }
 
 function getModLoaderFilterValue() {
-  const idx = modLoaderFilterItems.value.findIndex(i => i.value === localFilter.value)
+  const idx = modLoaderFilterItems.value.findIndex((i) => i.value === localFilter.value)
   return idx >= 0 ? idx : undefined
 }
 
@@ -789,7 +823,9 @@ function disableAll(group: ProjectGroup) {
   disable({ path: path.value, files })
 }
 
-const loaderIncompatSet = computed(() => new Set(loaderIncompatibilities.value.map(issue => issue.file)))
+const loaderIncompatSet = computed(
+  () => new Set(loaderIncompatibilities.value.map((issue) => issue.file)),
+)
 
 function isIncompatible(p: ProjectEntry<ModFile>) {
   const installed = p.installed?.[0]
@@ -834,12 +870,12 @@ function handleModDropOnMod({
 
   // Find if target is in a group
   const targetGroupName = Object.entries(currentGroups).find(([_, g]) =>
-    g.files.some(f => normalizeModFileName(f) === normTarget)
+    g.files.some((f) => normalizeModFileName(f) === normTarget),
   )?.[0]
 
   // Find if source is in a group
   const sourceGroupName = Object.entries(currentGroups).find(([_, g]) =>
-    g.files.some(f => normalizeModFileName(f) === normSource)
+    g.files.some((f) => normalizeModFileName(f) === normSource),
   )?.[0]
 
   if (targetGroupName) {
@@ -895,16 +931,15 @@ const groupedItems = computed(() => {
       installed &&
       localFilter.value === 'dependenciesInstallOnly' &&
       !installationSet.has(basename(installed.path))
-    ) return false
-    if (
-      installed &&
-      localFilter.value === 'unusedOnly' &&
-      !unusedSet.has(basename(installed.path))
-    ) return false
+    )
+      return false
+    if (installed && localFilter.value === 'unusedOnly' && !unusedSet.has(basename(installed.path)))
+      return false
     if (
       MODLOADER_FILTERS.includes(localFilter.value) &&
       !matchesModLoaderFilter(item, localFilter.value)
-    ) return false
+    )
+      return false
     return true
   }
 
@@ -914,14 +949,14 @@ const groupedItems = computed(() => {
       sortableEntity,
       matchesLocalFilter,
       groupCollapsedState.value,
-    ).map(item => 'projects' in item ? markRaw(item) : item)
+    ).map((item) => ('projects' in item ? markRaw(item) : item))
   }
 
   const transformed: Array<ProjectEntry<ModFile> | string> = []
   let rest = result
 
   if (groupInstalled.value === 'hide') {
-    rest = rest.filter(i => i.installed.length === 0)
+    rest = rest.filter((i) => i.installed.length === 0)
   } else if (groupInstalled.value === 'group') {
     const [installed, uninstalled] = rest.reduce(
       (acc, i) => {
@@ -976,8 +1011,8 @@ const updateErrorMessage = computed(() => {
   return ''
 })
 
-const enabledCount = computed(() => mods.value.filter(m => m.enabled).length)
-const disabledCount = computed(() => mods.value.filter(m => !m.enabled).length)
+const enabledCount = computed(() => mods.value.filter((m) => m.enabled).length)
+const disabledCount = computed(() => mods.value.filter((m) => !m.enabled).length)
 const updateCount = computed(() => Object.keys(plans.value).length)
 
 const defaultSource = injection(kInstanceDefaultSource)
@@ -1035,9 +1070,12 @@ const route = useRoute()
 const { replace } = useRouter()
 const versionsRequest = shallowRef<{ id: string; sequence: number }>()
 let versionsRequestSequence = 0
-watch(() => route.query.id, (id) => {
-  if (id !== versionsRequest.value?.id) versionsRequest.value = undefined
-})
+watch(
+  () => route.query.id,
+  (id) => {
+    if (id !== versionsRequest.value?.id) versionsRequest.value = undefined
+  },
+)
 
 async function openVersions(id: string) {
   const sequence = ++versionsRequestSequence
@@ -1050,7 +1088,12 @@ async function openVersions(id: string) {
 function onCollapseAllGroups() {
   collapseAllGroups()
   // Match individual collapse: close details only when their group is hidden.
-  if (localGroupedItems.value.some(item => 'projects' in item && isProjectInModGroup(item, route.query.id as string | undefined))) {
+  if (
+    localGroupedItems.value.some(
+      (item) =>
+        'projects' in item && isProjectInModGroup(item, route.query.id as string | undefined),
+    )
+  ) {
     const query = { ...route.query }
     delete query.id
     replace({ query })
@@ -1097,8 +1140,7 @@ const onClickDependency = (modId: string) => {
 }
 
 // install / uninstall / enable / disable
-const { install, uninstall, resolveFromMarket } =
-  useService(InstanceModsServiceKey)
+const { install, uninstall, resolveFromMarket } = useService(InstanceModsServiceKey)
 const onUninstall = (f: ProjectFile[], _path?: string) => {
   uninstall({ path: _path ?? path.value, files: f.map((f) => f.path) }).then(() => {
     setTimeout(revalidate, 1500)
@@ -1234,8 +1276,14 @@ const { onInstallModRuntime, wizardModel, wizardHandleOnEnable, wizardError, wiz
   useModWizard()
 
 // modrinth installer
-const resolveArtifactDependencies = (url: string | undefined, selectedProjects: Set<string>, loaders: string[]) => {
-  const loader = loaders.find((value): value is ArtifactLoader => ['forge', 'neoforge', 'fabric', 'quilt'].includes(value))
+const resolveArtifactDependencies = (
+  url: string | undefined,
+  selectedProjects: Set<string>,
+  loaders: string[],
+) => {
+  const loader = loaders.find((value): value is ArtifactLoader =>
+    ['forge', 'neoforge', 'fabric', 'quilt'].includes(value),
+  )
   return resolveArtifactModrinthDependencies({
     url,
     loader,
@@ -1358,6 +1406,47 @@ usePresence(computed(() => t('presence.mod')))
 </script>
 
 <style scoped>
+.mod-management :deep(.market-left) {
+  container: mod-list / inline-size;
+}
+
+.mod-management :deep(.mod-item-card .v-list-item__content) {
+  min-width: 0;
+}
+
+@container mod-list (max-width: 260px) {
+  .mod-management :deep(.mod-item-card) {
+    padding-inline: 4px;
+  }
+
+  .mod-management :deep(.mod-item-card .v-list-item__prepend > .v-list-item__spacer) {
+    width: 4px;
+  }
+
+  .mod-management :deep(.mod-item-card .v-list-item__prepend > .v-avatar) {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .mod-management :deep(.mod-item-card .v-list-item__append > div) {
+    gap: 0;
+    padding-left: 0;
+  }
+}
+
+.mod-conflict-card {
+  background: rgba(var(--v-theme-error), 0.1) !important;
+  border-color: rgba(var(--v-theme-error), 0.3) !important;
+}
+
+.mod-conflict-card:hover {
+  background: rgba(var(--v-theme-error), 0.16) !important;
+}
+
+.mod-conflict-icon {
+  background: rgba(var(--v-theme-error), 0.2);
+}
+
 .large-button {
   display: none;
 }

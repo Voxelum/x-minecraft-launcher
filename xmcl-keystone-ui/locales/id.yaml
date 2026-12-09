@@ -506,12 +506,12 @@ commandPalette:
   empty: Ketik untuk mencari.
   noResults: Tidak ada hasil yang cocok.
   searching: Mencari…
-  hintNavigate: navigasi
-  hintInvoke: jalankan
-  hintEnter: masuk
-  hintBack: kembali
-  hintClose: tutup
-  hintAskAgent: tanya Agent
+  hintNavigate: Navigasi
+  hintInvoke: Jalankan
+  hintEnter: Masuk
+  hintBack: Kembali
+  hintClose: Tutup
+  hintAskAgent: Tanya Agent
 feedback:
   channel: Saluran
   description: Saya menemukan Bug atau saya ingin memberikan saran
@@ -1466,7 +1466,7 @@ multiplayer:
   initiateConnection: Mulai Koneksi
   joinConnection: Jika rekan Anda telah memulai koneksi, Anda perlu bergabung ke Koneksi.
   joinManual: Gabung
-  joinOrCreateGroup: Gabung/Buat Grup
+  joinOrCreateGroup: Gabung / Buat Grup
   joinOrCreateGroupHint: Dapatkan ID grup dari teman Anda atau buat grup
   kernel: Kernel P2P
   kernelDescription: Gunakan WebRTC bawaan atau node-datachannel. Hanya beralih jika koneksi P2P terkadang menyebabkan jendela peluncur crash.
@@ -2000,10 +2000,10 @@ server:
   versionHint: Versi Minecraft Untuk Di-ping
   worldPreserve: Pertahankan dunia target
 serverStatus:
-  nohost: §4Tidak dapat menemukan host!
+  nohost: Tidak dapat menemukan host!
   ping: Ping...
-  refuse: §4Server menolak!
-  timeout: §4Batas waktu koneksi server habis!
+  refuse: Server menolak!
+  timeout: Batas waktu koneksi server habis!
 setting:
   aboutLauncherNotice: BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI OLEH ATAU TERKAIT DENGAN MOJANG ATAU MICROSOFT.
   about: Tentang
@@ -2060,8 +2060,8 @@ setting:
   backgroundVideoDescription: Pilih atau bersihkan video
   backgroundVideoUrl: URL Video
   backgroundVideoUrlPlaceholder: Masukkan URL HTTP/HTTPS untuk video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: seret untuk menyesuaikan volume
+  backgroundVideoVolume: Volume video
+  backgroundVideoVolumeDescription: Seret untuk menyesuaikan volume video
   changeRootLocation: Ubah
   checkUpdate: Periksa Pembaruan
   colorTheme:
@@ -2417,6 +2417,8 @@ task:
     queued: Antre
     running: Koneksi berjalan
     size: jumlah total
+    hosts: Host koneksi
+    speed: Kecepatan
   connections: Koneksi Jaringan
   empty: Tidak Ada Tugas Berjalan
   failed: Gagal
@@ -2727,12 +2729,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Masuk ke mode Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

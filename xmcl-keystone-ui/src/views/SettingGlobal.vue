@@ -140,17 +140,18 @@
         />
         <v-select
           v-model="selectedResolutionPreset"
+          :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
           :items="resolutionPresets"
           item-title="text"
           item-value="value"
           :label="t('instance.resolutionPreset')"
-          outlined
-          filled
+          variant="outlined"
+          density="compact"
           hide-details
-          dense
         />
         <v-select
           v-if="monitorItems.length > 1"
+          :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
           v-model="resolutionMonitor"
           data-testid="global-monitor-select"
           :items="monitorItems"

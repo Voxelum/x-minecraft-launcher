@@ -10,7 +10,7 @@ import { formatKey } from '@/util/swrvGet'
 import { UpstreamHeaderProps } from '@/views/HomeUpstreamHeader.vue'
 import { useDateString } from './date'
 import { injection } from '@/util/inject'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedCount } from '@/util/size'
 
 export interface ModrinthOptions {
   query: string
@@ -24,13 +24,46 @@ export interface ModrinthOptions {
   page: number
 }
 
-export const kModrinthTags: InjectionKey<ReturnType<typeof useModrinthTags>> = Symbol('ModrinthTags')
+export const kModrinthTags: InjectionKey<ReturnType<typeof useModrinthTags>> =
+  Symbol('ModrinthTags')
 
 export function useModrinthTags() {
-  const { data: gameVersions_, isValidating: isGameVersionValidating, error: errorGameVersions } = useSWRV('/modrinth/tags/gameVersions', () => clientModrinthV2.getGameVersionTags().then(markRaw), inject(kSWRVConfig))
-  const { data: licenses_, isValidating: isLicenseValidating, error: errorLicenses } = useSWRV('/modrinth/tags/licenses', () => clientModrinthV2.getLicenseTags().then(markRaw), inject(kSWRVConfig))
-  const { data: categories_, isValidating: isCategoryValidating, error: errorCategories } = useSWRV('/modrinth/tags/categories', () => clientModrinthV2.getCategoryTags().then(markRaw), inject(kSWRVConfig))
-  const { data: modLoaders_, isValidating: isModLoaderValidating, error: errorModLoaders } = useSWRV('/modrinth/tags/modLoaders', () => clientModrinthV2.getLoaderTags().then(markRaw), inject(kSWRVConfig))
+  const {
+    data: gameVersions_,
+    isValidating: isGameVersionValidating,
+    error: errorGameVersions,
+  } = useSWRV(
+    '/modrinth/tags/gameVersions',
+    () => clientModrinthV2.getGameVersionTags().then(markRaw),
+    inject(kSWRVConfig),
+  )
+  const {
+    data: licenses_,
+    isValidating: isLicenseValidating,
+    error: errorLicenses,
+  } = useSWRV(
+    '/modrinth/tags/licenses',
+    () => clientModrinthV2.getLicenseTags().then(markRaw),
+    inject(kSWRVConfig),
+  )
+  const {
+    data: categories_,
+    isValidating: isCategoryValidating,
+    error: errorCategories,
+  } = useSWRV(
+    '/modrinth/tags/categories',
+    () => clientModrinthV2.getCategoryTags().then(markRaw),
+    inject(kSWRVConfig),
+  )
+  const {
+    data: modLoaders_,
+    isValidating: isModLoaderValidating,
+    error: errorModLoaders,
+  } = useSWRV(
+    '/modrinth/tags/modLoaders',
+    () => clientModrinthV2.getLoaderTags().then(markRaw),
+    inject(kSWRVConfig),
+  )
 
   const gameVersions = computed(() => gameVersions_.value || [])
   const licenses = computed(() => licenses_.value || [])
@@ -41,9 +74,21 @@ export function useModrinthTags() {
   // const environments = computed(() => data.value?.environments || [])
   const environments = computed(() => ['client', 'server'])
 
-  const refreshing = computed(() => isGameVersionValidating.value || isLicenseValidating.value || isCategoryValidating.value || isModLoaderValidating.value)
+  const refreshing = computed(
+    () =>
+      isGameVersionValidating.value ||
+      isLicenseValidating.value ||
+      isCategoryValidating.value ||
+      isModLoaderValidating.value,
+  )
 
-  const error = computed(() => errorGameVersions.value || errorLicenses.value || errorCategories.value || errorModLoaders.value)
+  const error = computed(
+    () =>
+      errorGameVersions.value ||
+      errorLicenses.value ||
+      errorCategories.value ||
+      errorModLoaders.value,
+  )
 
   return {
     errorGameVersions,
@@ -82,24 +127,31 @@ export function getFacatsText(
     facets.push([`license:${license}`])
   }
   if (modLoaders.length > 0) {
-    facets.push(modLoaders.map(v => `categories:${v}`))
+    facets.push(modLoaders.map((v) => `categories:${v}`))
   }
   if (category.length > 0) {
-    facets.push(category.map(c => `categories:${c}`))
+    facets.push(category.map((c) => `categories:${c}`))
   }
   if (projectType) {
     facets.push([`project_type:${projectType}`])
   }
   if (environment) {
     if (environment === 'server') {
-      facets.push(['client_side:optional', 'client_side:unsupported'], ['server_side:optional', 'server_side:required'])
+      facets.push(
+        ['client_side:optional', 'client_side:unsupported'],
+        ['server_side:optional', 'server_side:required'],
+      )
     } else {
-      facets.push(['client_side:optional', 'client_side:required'], ['server_side:optional', 'server_side:unsupported'])
+      facets.push(
+        ['client_side:optional', 'client_side:required'],
+        ['server_side:optional', 'server_side:unsupported'],
+      )
     }
   }
   let facetsText = undefined as string | undefined
   if (facets.length > 0) {
-    facetsText = '[' + facets.map(v => '[' + v.map(v => JSON.stringify(v)).join(',') + ']').join(',') + ']'
+    facetsText =
+      '[' + facets.map((v) => '[' + v.map((v) => JSON.stringify(v)).join(',') + ']').join(',') + ']'
   }
   return facetsText
 }
@@ -111,7 +163,7 @@ export function getModrinthSearchUrl(
   sortBy: string | undefined,
   facetsText: string | undefined,
 ) {
-  return `/modrinth/search?query=${query}&limit=${limit}&offset=${(offset)}&index=${sortBy || ''}&facets=${facetsText || ''}`
+  return `/modrinth/search?query=${query}&limit=${limit}&offset=${offset}&index=${sortBy || ''}&facets=${facetsText || ''}`
 }
 
 export function useModrinthSearchFunc(
@@ -126,14 +178,26 @@ export function useModrinthSearchFunc(
   pageSize: MaybeRef<number>,
 ) {
   async function search(index: number, signal?: AbortSignal) {
-    const facets = getFacatsText(get(gameVersion), get(license), get(category), get(modLoader), get(projectType), get(environment))
-    return clientModrinthV2.searchProjects({
-      query: get(query),
-      limit: get(pageSize),
-      offset: index,
-      index: get(sortBy),
-      facets,
-    }, signal).then(markRaw)
+    const facets = getFacatsText(
+      get(gameVersion),
+      get(license),
+      get(category),
+      get(modLoader),
+      get(projectType),
+      get(environment),
+    )
+    return clientModrinthV2
+      .searchProjects(
+        {
+          query: get(query),
+          limit: get(pageSize),
+          offset: index,
+          index: get(sortBy),
+          facets,
+        },
+        signal,
+      )
+      .then(markRaw)
   }
 
   return search
@@ -163,22 +227,33 @@ export function useModrinth(
     pageSize,
   )
 
-  const { data: searchData, isValidating: refreshing, error, mutate } = useSWRV(
-    computed(() => formatKey('/modrinth/search', {
-      query,
-      pageSize,
-      page,
-      sortBy,
-      gameVersion,
-      license,
-      category,
-      modLoader,
-      environment,
-      projectType,
-    })),
-    () => search((get(page) - 1) * get(pageSize)), useOverrideSWRVConfig({ ttl: 30 * 1000 }))
+  const {
+    data: searchData,
+    isValidating: refreshing,
+    error,
+    mutate,
+  } = useSWRV(
+    computed(() =>
+      formatKey('/modrinth/search', {
+        query,
+        pageSize,
+        page,
+        sortBy,
+        gameVersion,
+        license,
+        category,
+        modLoader,
+        environment,
+        projectType,
+      }),
+    ),
+    () => search((get(page) - 1) * get(pageSize)),
+    useOverrideSWRVConfig({ ttl: 30 * 1000 }),
+  )
 
-  const pages = computed(() => searchData.value ? Math.ceil(searchData.value.total_hits / get(pageSize)) : 0)
+  const pages = computed(() =>
+    searchData.value ? Math.ceil(searchData.value.total_hits / get(pageSize)) : 0,
+  )
 
   const projects = computed(() => searchData.value?.hits || [])
   const debouncedRefresh = useDebounceFn(() => mutate(), 1000)
@@ -199,9 +274,13 @@ export function useModrinth(
   if (isRef(environment)) watchList.push(environment)
   if (isRef(projectType)) watchList.push(projectType)
 
-  watch(watchList, () => {
-    refresh()
-  }, { deep: true })
+  watch(
+    watchList,
+    () => {
+      refresh()
+    },
+    { deep: true },
+  )
 
   return {
     pageCount: pages,
@@ -223,33 +302,42 @@ export function useModrinthHeaderData(project: Ref<Project | undefined>) {
       icon: project.value?.icon_url || '',
       title: project.value?.title || '',
       description: project.value?.description || '',
-      categories: project.value.categories.map((c) => {
-        const cat = categories.value.find(cat => cat.name === c)
-        return !cat ? undefined : {
-          text: t(`modrinth.categories.${cat.name}`) || '',
-          icon: cat.icon || '',
-          id: cat.name || '',
-        }
-      }).filter(notNullish),
+      categories: project.value.categories
+        .map((c) => {
+          const cat = categories.value.find((cat) => cat.name === c)
+          return !cat
+            ? undefined
+            : {
+                text: t(`modrinth.categories.${cat.name}`) || '',
+                icon: cat.icon || '',
+                id: cat.name || '',
+              }
+        })
+        .filter(notNullish),
       type: 'modrinth',
       store: '/store/modrinth/' + project.value.id,
-      infos: [{
-        icon: 'file_download',
-        name: t('modrinth.downloads'),
-        value: getExpectedSize(project.value.downloads, ''),
-      }, {
-        icon: 'favorite',
-        name: t('modrinth.followers'),
-        value: project.value.followers,
-      }, {
-        icon: 'event',
-        name: t('modrinth.createAt'),
-        value: getDateString(project.value.published),
-      }, {
-        icon: 'update',
-        name: t('modrinth.updateAt'),
-        value: getDateString(project.value.updated),
-      }],
+      infos: [
+        {
+          icon: 'file_download',
+          name: t('modrinth.downloads'),
+          value: getExpectedCount(project.value.downloads),
+        },
+        {
+          icon: 'favorite',
+          name: t('modrinth.followers'),
+          value: project.value.followers,
+        },
+        {
+          icon: 'event',
+          name: t('modrinth.createAt'),
+          value: getDateString(project.value.published),
+        },
+        {
+          icon: 'update',
+          name: t('modrinth.updateAt'),
+          value: getDateString(project.value.updated),
+        },
+      ],
     }
 
     return result

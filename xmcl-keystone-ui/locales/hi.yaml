@@ -1466,7 +1466,7 @@ multiplayer:
   initiateConnection: कनेक्शन शुरू करें
   joinConnection: यदि आपके साथी ने पहले ही कनेक्शन शुरू कर दिया है, तो आपको कनेक्शन में शामिल होना होगा।
   joinManual: जॉइन करें
-  joinOrCreateGroup: ग्रुप जॉइन/बनाएँ
+  joinOrCreateGroup: ग्रुप जॉइन / बनाएँ
   joinOrCreateGroupHint: अपने दोस्तों से समूह आईडी प्राप्त करें या एक समूह बनाएं
   kernel: P2P कर्नेल
   kernelDescription: नेटिव WebRTC या node-datachannel का उपयोग करें। इसे केवल तब बदलें जब आपका p2p कनेक्शन कभी-कभी लॉन्चर विंडो क्रैश करे।
@@ -2000,10 +2000,10 @@ server:
   versionHint: पिंग करने के लिए Minecraft संस्करण
   worldPreserve: लक्ष्य विश्व को संरक्षित रखें
 serverStatus:
-  nohost: §4होस्ट नहीं मिल रहा!
+  nohost: होस्ट नहीं मिल रहा!
   ping: पिंग किया जा रहा है...
-  refuse: §4सर्वर ने अस्वीकार कर दिया!
-  timeout: §4सर्वर से कनेक्शन टाइमआउट!
+  refuse: सर्वर ने अस्वीकार कर दिया!
+  timeout: सर्वर से कनेक्शन टाइमआउट!
 setting:
   aboutLauncherNotice: यह आधिकारिक MINECRAFT उत्पाद नहीं है। MOJANG या MICROSOFT द्वारा अनुमोदित या उनसे संबद्ध नहीं है।
   about: के बारे में
@@ -2060,8 +2060,8 @@ setting:
   backgroundVideoDescription: वीडियो चुनें या साफ़ करें
   backgroundVideoUrl: वीडियो यूआरएल
   backgroundVideoUrlPlaceholder: वीडियो के लिए HTTP/HTTPS यूआरएल दर्ज करें
-  backgroundVideoVolume: आवाज
-  backgroundVideoVolumeDescription: आवाज को समायोजित करने के लिए खींचें
+  backgroundVideoVolume: वीडियो की आवाज़
+  backgroundVideoVolumeDescription: वीडियो की आवाज़ समायोजित करने के लिए खींचें
   changeRootLocation: बदलें
   checkUpdate: अपडेट जांचें
   colorTheme:
@@ -2417,6 +2417,8 @@ task:
     queued: कतार में
     running: कनेक्शन चल रहा है
     size: कुल संख्या
+    hosts: कनेक्शन होस्ट
+    speed: गति
   connections: नेटवर्क कनेक्शन
   empty: कोई चल रहा कार्य नहीं
   failed: विफल
@@ -2727,12 +2729,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture मोड में प्रवेश करें
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

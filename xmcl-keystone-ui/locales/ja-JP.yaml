@@ -1397,7 +1397,7 @@ multiplayer:
   initiateConnection: 接続を初期化
   joinConnection: もしあなたのピアがすでに接続を初期化していた場合、接続に参加する必要があります。
   joinManual: 参加
-  joinOrCreateGroup: グループに参加/グループを作成
+  joinOrCreateGroup: グループに参加 / グループを作成
   joinOrCreateGroupHint: あなたのグループIDを取得するかグループを作成してください
   kernel: P2P カーネル
   kernelDescription: ネイティブ WebRTCまたはNode-Datachannelを使用します。P2P接続によりランチャーがクラッシュする時のみ切り替えてください。
@@ -1922,10 +1922,10 @@ server:
   versionHint: PingするMinecraftのバージョン
   worldPreserve: ターゲット側のワールドを保持
 serverStatus:
-  nohost: §4ホストが見つかりません!
+  nohost: ホストが見つかりません!
   ping: Ping...
-  refuse: §4サーバーが拒否しました!
-  timeout: §4サーバーへの接続がタイムアウト!
+  refuse: サーバーが拒否しました!
+  timeout: サーバーへの接続がタイムアウト!
 agent:
   accessRequiredHint: 内蔵エージェントを使用するには XMCL に登録するか、設定で独自の AI プロバイダーを構成してください。
   subscribeXmcl: XMCL に登録
@@ -2046,8 +2046,8 @@ setting:
   backgroundVideoDescription: 映像を選ぶかクリアする
   backgroundVideoUrl: 動画のURL
   backgroundVideoUrlPlaceholder: ビデオのHTTP/HTTPS URLを入力してください
-  backgroundVideoVolume: 音量
-  backgroundVideoVolumeDescription: ドラッグして音量を調整
+  backgroundVideoVolume: 動画の音量
+  backgroundVideoVolumeDescription: ドラッグして動画の音量を調整
   changeRootLocation: 変更
   checkUpdate: アップデートを確認
   colorTheme:
@@ -2404,6 +2404,8 @@ task:
     queued: キュー済み
     running: 接続を実行中
     size: 合計
+    hosts: 接続先ホスト
+    speed: 速度
   connections: ネットワーク接続
   empty: 実行中のタスクなし
   failed: 失敗
@@ -2726,12 +2728,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture モードを開く
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

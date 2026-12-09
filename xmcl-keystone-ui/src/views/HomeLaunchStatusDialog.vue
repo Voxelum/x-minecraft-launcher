@@ -1,153 +1,134 @@
 <template>
-  <v-dialog
-    v-model="isShown"
-    :width="javaIssue ? 580 : 380"
-  >
-    <v-card class="h-full flex flex-col launch-status-card">
-      <v-card-item v-if="exiting">
-        <v-card-title>
-          {{ t('launchStatus.exit') }}
-        </v-card-title>
-      </v-card-item>
-      <AppLoadingCircular
-        v-if="launching || !windowReady || javaIssue"
-        class="mb-4"
-        :texts="launchingSteps"
-        :secondary-hint="launchingStatus !== ''"
-        :hint="hint"
-      >
-        <template v-if="!javaIssue">
-          <div class="mx-10 my-3 flex flex-col items-center justify-center gap-1">
-            <VTypical
-              class="blink"
-              :steps="launchingSteps"
-            />
-            <div
-              v-if="hint"
-              class="transition-all"
-              :class="{ 'text-gray-500': launchingStatus !== '', 'text-transparent': !launchingStatus }"
-            >
-              {{ hint + '...' }}
-            </div>
-          </div>
-        </template>
+  <v-dialog v-model="isShown" :width="javaIssue ? 580 : 380">
+    <v-card class="launch-status-card visible-scroll flex max-h-full flex-col overflow-y-auto">
+      <v-card-title v-if="exiting || javaIssue" class="flex shrink-0 items-center gap-3">
         <div
-          v-else
-          class="mt-5 flex flex-col items-center justify-center"
+          class="surface-rounded-item flex h-10 w-10 shrink-0 items-center justify-center"
+          :class="javaIssue ? 'bg-warning/15 text-warning' : 'bg-error/15 text-error'"
         >
-          <div class="flex items-center gap-1">
-            <v-icon
-              size="15"
-              color="red"
-            >
-              warning
-            </v-icon>
-            {{ javaHints[0] }}
-            <v-icon
-              size="15"
-              color="red"
-            >
-              warning
-            </v-icon>
-          </div>
-          <v-card-text class="py-1 text-center">
-            {{ javaHints[1] }}
-          </v-card-text>
+          <v-icon size="24">{{ javaIssue ? 'warning' : 'logout' }}</v-icon>
         </div>
-      </AppLoadingCircular>
+        <span class="min-w-0 whitespace-normal text-base font-bold">
+          {{ exiting ? t('launchStatus.exit') : javaHints[0] }}
+        </span>
+      </v-card-title>
+
+      <v-card-text v-if="javaIssue && javaHints[1]" class="shrink-0 text-sm opacity-80">
+        {{ javaHints[1] }}
+      </v-card-text>
+
+      <div
+        v-if="!javaIssue && (launching || !windowReady)"
+        class="flex shrink-0 flex-col items-center gap-4 px-5 py-6 text-center"
+      >
+        <div class="relative flex items-center justify-center">
+          <v-progress-circular color="primary" :size="64" :width="4" indeterminate />
+          <v-icon class="absolute" color="primary" size="28">sports_esports</v-icon>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <VTypical class="blink text-base font-semibold" :steps="launchingSteps" />
+          <div v-if="hint" class="text-sm opacity-65">
+            {{ hint }}
+          </div>
+        </div>
+      </div>
 
       <v-alert
         v-if="showElyByWarning && !javaIssue"
         type="warning"
-        dense
-        outlined
-        class="mx-3 mb-3"
+        variant="tonal"
+        density="compact"
+        class="surface-rounded-item mx-4 mb-2 shrink-0"
       >
         <div class="text-sm">
           {{ t('launchStatus.elyByWarning') }}
         </div>
       </v-alert>
 
-      <div
-        class="flex p-3 gap-3"
+      <v-card-actions
+        v-if="exiting || javaIssue || refreshUserTimeout || authLibTimeout"
+        class="flex shrink-0 flex-wrap justify-end gap-2"
       >
         <v-btn
           v-if="exiting || javaIssue"
+          class="mr-auto"
           @click="onCancel"
-         variant="text">
+          variant="text"
+          rounded="pill"
+        >
           {{ t('shared.cancel') }}
         </v-btn>
-        <div class="flex-grow" />
-        <v-btn
-          v-if="exiting"
-          color="red"
-          @click="onKill"
-         variant="text">
-          <v-icon start>
-            exit_to_app
-          </v-icon>
+
+        <v-btn v-if="exiting" color="error" @click="onKill" variant="text" rounded="pill">
+          <v-icon start> exit_to_app </v-icon>
           {{ t('shared.yes') }}
         </v-btn>
-        <v-btn
-          v-if="exiting"
-          color="red darken-2"
-          @click="onForceKill"
-         variant="text">
-          <v-icon start>
-            dangerous
-          </v-icon>
+
+        <v-btn v-if="exiting" color="error" @click="onForceKill" variant="tonal" rounded="pill">
+          <v-icon start> dangerous </v-icon>
           {{ t('launch.forceKill') }}
         </v-btn>
+
         <template v-if="javaIssue && !selected">
           <v-btn
             v-if="javaIssue !== 'missing'"
             color="warning"
             :loading="selected"
             @click="onLaunchAnyway"
-           variant="text">
-            <v-icon start>
-              play_arrow
-            </v-icon>
+            variant="text"
+            rounded="pill"
+          >
+            <v-icon start> play_arrow </v-icon>
             {{ t('launch.launchAnyway') }}
           </v-btn>
+
           <v-btn
             v-if="status?.preferredJava"
             color="primary"
             :loading="selected"
             @click="selectLocalJava"
+            variant="elevated"
+            rounded="pill"
           >
-            <v-icon start>
-              play_arrow
-            </v-icon>
-            {{ t('HomeJavaIssueDialog.optionSwitch.name', {
-              version: status?.javaVersion ?
-                status?.javaVersion.majorVersion : status?.javaVersion ? status?.javaVersion.majorVersion : '' }) }}
+            <v-icon start> play_arrow </v-icon>
+            {{
+              t('HomeJavaIssueDialog.optionSwitch.name', {
+                version: status?.javaVersion
+                  ? status?.javaVersion.majorVersion
+                  : status?.javaVersion
+                    ? status?.javaVersion.majorVersion
+                    : '',
+              })
+            }}
           </v-btn>
         </template>
+
         <v-btn
           v-if="refreshUserTimeout"
           color="primary"
           @click="skipRefresh()"
-         variant="text">
-          <v-icon>
-            skip_next
-          </v-icon>
+          variant="text"
+          rounded="pill"
+        >
+          <v-icon> skip_next </v-icon>
           {{ t('shared.skipForNow') }}
         </v-btn>
+
         <v-btn
           v-if="authLibTimeout"
           color="primary"
           @click="skipAuthLib()"
-         variant="text">
+          variant="text"
+          rounded="pill"
+        >
           {{ t('shared.skipForNow') }}
         </v-btn>
-      </div>
+      </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
 
-<script lang=ts setup>
-import AppLoadingCircular from '@/components/AppLoadingCircular.vue'
+<script lang="ts" setup>
 import VTypical from '@/components/VTyping.vue'
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
@@ -162,7 +143,8 @@ import { kUserContext } from '@/composables/user'
 import { kSettingsState } from '@/composables/setting'
 
 const { t } = useI18n()
-const { launching, windowReady, kill, launchingStatus, launch, skipRefresh, skipAuthLib } = injection(kInstanceLaunch)
+const { launching, windowReady, kill, launchingStatus, launch, skipRefresh, skipAuthLib } =
+  injection(kInstanceLaunch)
 const { bypass } = injection(kInstanceJavaDiagnose)
 const { userProfile } = injection(kUserContext)
 const { state: settings } = injection(kSettingsState)
@@ -173,19 +155,27 @@ const selected = ref(false)
 const javaIssue = ref<InstanceJavaIssue | undefined>()
 
 const isElyBy = computed(() => userProfile.value.authority.indexOf('authserver.ely.by') !== -1)
-const disableElyByAuthlib = computed(() => instance.value.disableElybyAuthlib ?? settings.value?.globalDisableElyByAuthlib ?? false)
-const showElyByWarning = computed(() => isElyBy.value && !disableElyByAuthlib.value && launching.value)
+const disableElyByAuthlib = computed(
+  () => instance.value.disableElybyAuthlib ?? settings.value?.globalDisableElyByAuthlib ?? false,
+)
+const showElyByWarning = computed(
+  () => isElyBy.value && !disableElyByAuthlib.value && launching.value,
+)
 
-const { isShown, show, hide } = useDialog(LaunchStatusDialogKey, (param) => {
-  exiting.value = !!param?.isKill
-  javaIssue.value = param?.javaIssue
-}, () => {
-  exiting.value = false
-  selected.value = false
-  refreshUserTimeout.value = false
-  authLibTimeout.value = false
-  javaIssue.value = undefined
-})
+const { isShown, show, hide } = useDialog(
+  LaunchStatusDialogKey,
+  (param) => {
+    exiting.value = !!param?.isKill
+    javaIssue.value = param?.javaIssue
+  },
+  () => {
+    exiting.value = false
+    selected.value = false
+    refreshUserTimeout.value = false
+    authLibTimeout.value = false
+    javaIssue.value = undefined
+  },
+)
 
 const { path } = injection(kInstance)
 const { editInstance } = useService(InstanceServiceKey)
@@ -223,21 +213,23 @@ watch(launchingStatus, (newStat) => {
   }
 })
 
-const hint = computed(() => launchingStatus.value === 'preparing-authlib'
-  ? t('launchStatus.injectingAuthLib')
-  : launchingStatus.value === 'checking-java-update'
-    ? t('launchStatus.checkingJavaUpdate')
-    : launchingStatus.value === 'confirming-java-update'
-      ? t('launchStatus.confirmingJavaUpdate')
-      : launchingStatus.value === 'updating-java'
-        ? t('launchStatus.updatingJava')
-        : launchingStatus.value === 'assigning-memory'
-          ? t('launchStatus.assigningMemory')
-          : launchingStatus.value === 'refreshing-user'
-            ? t('launchStatus.refreshingUser')
-            : launchingStatus.value === 'spawning-process'
-              ? t('launchStatus.spawningProcess')
-              : '')
+const hint = computed(() =>
+  launchingStatus.value === 'preparing-authlib'
+    ? t('launchStatus.injectingAuthLib')
+    : launchingStatus.value === 'checking-java-update'
+      ? t('launchStatus.checkingJavaUpdate')
+      : launchingStatus.value === 'confirming-java-update'
+        ? t('launchStatus.confirmingJavaUpdate')
+        : launchingStatus.value === 'updating-java'
+          ? t('launchStatus.updatingJava')
+          : launchingStatus.value === 'assigning-memory'
+            ? t('launchStatus.assigningMemory')
+            : launchingStatus.value === 'refreshing-user'
+              ? t('launchStatus.refreshingUser')
+              : launchingStatus.value === 'spawning-process'
+                ? t('launchStatus.spawningProcess')
+                : '',
+)
 
 const { status } = injection(kInstanceJava)
 const javaHints = computed(() => {
@@ -256,15 +248,17 @@ const javaHints = computed(() => {
   }
   if (type === 'incompatible') {
     return [
-      t('HomeJavaIssueDialog.incompatibleJava', { javaVersion: stat.java?.version ?? stat.javaPath ?? '' }),
-      t('diagnosis.incompatibleJava.name', { version: stat.preference.requirement, javaVersion: stat.java?.version || '' }),
+      t('HomeJavaIssueDialog.incompatibleJava', {
+        javaVersion: stat.java?.version ?? stat.javaPath ?? '',
+      }),
+      t('diagnosis.incompatibleJava.name', {
+        version: stat.preference.requirement,
+        javaVersion: stat.java?.version || '',
+      }),
     ]
   }
   if (type === 'missing') {
-    return [
-      t('HomeJavaIssueDialog.missingJava'),
-      t('HomeJavaIssueDialog.missingJavaHint'),
-    ]
+    return [t('HomeJavaIssueDialog.missingJava'), t('HomeJavaIssueDialog.missingJavaHint')]
   }
   return []
 })
@@ -299,7 +293,7 @@ function onLaunchAnyway() {
 }
 </script>
 
-<style scoped="true">
+<style scoped>
 .blink::after {
   content: '|';
   animation: blink 1s infinite step-start;

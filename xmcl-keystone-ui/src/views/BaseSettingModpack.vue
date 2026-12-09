@@ -1,6 +1,10 @@
 <template>
   <SettingCard id="modpack-metadata-card" :title="t('modpack.name', 1)" icon="folder_zip">
-    <SettingItem long-action :title="t('modpack.modpackVersion')" :description="t('modpack.modpackVersionHint')">
+    <SettingItem
+      long-action
+      :title="t('modpack.modpackVersion')"
+      :description="t('modpack.modpackVersionHint')"
+    >
       <template #preaction>
         <v-icon>history</v-icon>
       </template>
@@ -131,8 +135,7 @@ useGamepadAction('X', {
 })
 </script>
 
-
-<style scoped="true">
+<style scoped>
 .flex {
   padding: 6px 8px !important;
 }

@@ -271,7 +271,7 @@ const { t } = useI18n()
 
 .version-card__changelog {
   padding: 4px 16px 12px 16px;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
   margin-top: 2px;
 }
 .version-card__changelog-header {

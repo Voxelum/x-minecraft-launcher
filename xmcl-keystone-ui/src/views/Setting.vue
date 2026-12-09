@@ -4,10 +4,15 @@
     <nav
       v-if="!isNarrowView"
       id="settings-nav"
-      class="setting-sidebar pt-1 pl-3 pr-1"
+      class="setting-sidebar pt-1"
       :aria-label="t('setting.name', 2)"
     >
-      <v-card class="surface-card-subsection" :elevation="tokens.cardSubsectionElevation.value">
+      <v-card
+        class="surface-card-subsection"
+        :elevation="tokens.cardSubsectionElevation.value"
+        :color="cardColor"
+        :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+      >
         <v-list
           ref="sidebarContainer"
           nav
@@ -56,6 +61,10 @@
           align-tabs="center"
           color="primary"
           show-arrows
+          :style="{
+            backgroundColor: cardColor,
+            backdropFilter: `blur(${blurCard}px)`,
+          }"
           :aria-label="t('setting.name', 2)"
           @update:model-value="onTabChange"
         >
@@ -123,7 +132,11 @@
           role="region"
           :aria-label="t('setting.agentControl')"
         >
-          <SettingHeader :title="t('setting.agentControl')" :subtitle="t('setting.agentControlDescription')" icon="hub" />
+          <SettingHeader
+            :title="t('setting.agentControl')"
+            :subtitle="t('setting.agentControlDescription')"
+            icon="hub"
+          />
           <SettingAgentControl />
         </section>
         <section
@@ -151,7 +164,7 @@
         </section>
       </div>
 
-      <SettingJavaInstaller />
+      <SettingJavaInstallerDialog />
 
       <SettingUpdateInfoDialog />
       <SettingMigrationDialog />
@@ -176,7 +189,12 @@ import BackupCreateDialog from './BackupCreateDialog.vue'
 import BackupRestoreDialog from './BackupRestoreDialog.vue'
 import { usePresence } from '@/composables/presence'
 import { useTutorial } from '@/composables/tutorial'
-import { kGlobalLaunchOptionsDraft, kUpdateSettings, useGlobalSettings, useUpdateSettings } from '@/composables/setting'
+import {
+  kGlobalLaunchOptionsDraft,
+  kUpdateSettings,
+  useGlobalSettings,
+  useUpdateSettings,
+} from '@/composables/setting'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { injection } from '@/util/inject'
 import { kTheme } from '@/composables/theme'
@@ -185,11 +203,14 @@ import { useMediaQuery } from '@vueuse/core'
 import SettingAdvanced from './SettingAdvanced.vue'
 import SettingHeader from '@/components/SettingHeader.vue'
 import SettingJava from './SettingJava.vue'
-import SettingJavaInstaller from './SettingJavaInstaller.vue'
+import SettingJavaInstallerDialog from './SettingJavaInstallerDialog.vue'
 import SettingAgentControl from './SettingAgentControl.vue'
 
 const { t } = useI18n()
 const route = useRoute()
+const { cardColor, blurCard, suppressed } = injection(kTheme)
+const tokens = injection(kSurfaceTokens)
+
 usePresence(computed(() => t('presence.setting')))
 
 provide(kUpdateSettings, useUpdateSettings())
@@ -207,9 +228,6 @@ provide(kGlobalLaunchOptionsDraft, {
   vmOptions: sharedVmOptions,
   prependCommand: sharedPrependCommand,
 })
-
-const { suppressed } = injection(kTheme)
-const tokens = injection(kSurfaceTokens)
 
 const NARROW_BREAKPOINT = 960 // Switch to tabs view when window is narrower than this
 const isNarrowView = useMediaQuery(`(max-width: ${NARROW_BREAKPOINT - 1}px)`)
@@ -322,42 +340,42 @@ function onTabChange(index: number) {
 useTutorial(
   computed(() => [
     {
-      element: '#settings-nav',
+      element: '#settings-nav, .sticky-tabs',
       popover: {
         title: t('setting.name', 2),
         description: t('tutorial.settings.navDescription'),
       },
     },
     {
-      element: '#general',
+      element: '#general > .v-heading > h3',
       popover: {
         title: t('setting.general'),
         description: t('tutorial.settings.generalDescription'),
       },
     },
     {
-      element: '#appearance',
+      element: '#appearance > .v-heading > h3',
       popover: {
         title: t('setting.appearance'),
         description: t('tutorial.settings.appearanceDescription'),
       },
     },
     {
-      element: '#global',
+      element: '#global > .v-heading > h3',
       popover: {
         title: t('setting.globalSetting'),
         description: t('tutorial.settings.globalDescription'),
       },
     },
     {
-      element: '#java',
+      element: '#java > .v-heading > h3',
       popover: {
         title: t('setting.java'),
         description: t('tutorial.settings.javaDescription'),
       },
     },
     {
-      element: '#network',
+      element: '#network > .v-heading > h3',
       popover: {
         title: t('setting.network'),
         description: t('tutorial.settings.networkDescription'),
@@ -412,7 +430,9 @@ onUnmounted(() => {
   pointer-events: none;
   transform: translateY(-50%) scaleY(0.4);
   transform-origin: center;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 .setting-sidebar-item.v-list-item--active .setting-sidebar-item-indicator {
@@ -425,6 +445,11 @@ onUnmounted(() => {
   position: relative;
 }
 
+.scroll-container::-webkit-scrollbar-track {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
 .scroll-container.has-sticky-tabs {
   padding-top: 0;
 }
@@ -433,7 +458,7 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 8px 0;
+  padding: 8px;
 }
 
 .sticky-tabs {

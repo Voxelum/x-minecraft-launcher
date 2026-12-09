@@ -266,7 +266,7 @@ const surfaceColor = computed(() => 'surface')
 .app-notifier--bp :deep(.v-snackbar__wrapper) {
   background: rgba(18, 22, 28, 0.96) !important;
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.15)) !important;
   border-left: 5px solid rgba(var(--v-theme-primary), 0.9) !important;
   border-radius: 18px !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 0, 0, 0.4) !important;

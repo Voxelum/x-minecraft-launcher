@@ -3,6 +3,7 @@
     <!-- Download Source -->
     <SettingItemSelect
       v-model="apiSetsPreference"
+      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       :title="''"
       :description="t('setting.useBmclAPIDescription')"
       :items="apiSetItems"
@@ -10,13 +11,13 @@
       <template #title>
         {{ t('setting.useBmclAPI') }}
         <a
-          class="primary ml-1 underline"
+          class="primary ml-1 no-underline"
           target="browser"
           href="https://bmclapidoc.bangbang93.com/"
         >
-          <v-icon size="small">
-            question_mark
-          </v-icon>
+          <div class="flex justify-center ml-1">
+            <v-icon size="small"> question_mark </v-icon>
+          </div>
         </a>
       </template>
     </SettingItemSelect>
@@ -35,7 +36,7 @@
           <v-text-field
             v-model="proxy.host"
             data-testid="settings-proxy-host"
-            variant="filled"
+            variant="outlined"
             density="compact"
             hide-details
             :label="t('proxy.host')"
@@ -45,7 +46,7 @@
           <v-text-field
             v-model="proxy.port"
             class="w-24 flex-grow-0"
-            variant="filled"
+            variant="outlined"
             density="compact"
             hide-details
             type="number"
@@ -58,12 +59,15 @@
 
     <v-divider class="my-2" />
 
-    <SettingItem :title="t('setting.maxSocketsTitle')" :description="t('setting.maxSocketsDescription')">
+    <SettingItem
+      :title="t('setting.maxSocketsTitle')"
+      :description="t('setting.maxSocketsDescription')"
+    >
       <template #action>
         <v-text-field
           v-model="maxSockets"
           class="w-32"
-          variant="filled"
+          variant="outlined"
           density="compact"
           hide-details
           type="number"
@@ -85,11 +89,7 @@ import SettingCard from '@/components/SettingCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 
-const {
-  proxy, httpProxyEnabled, apiSets,
-  apiSetsPreference,
-  maxSockets,
-} = useSettings()
+const { proxy, httpProxyEnabled, apiSets, apiSetsPreference, maxSockets } = useSettings()
 const { t } = useI18n()
 const apiSetItems = computed(() =>
   [
@@ -107,7 +107,9 @@ const apiSetItems = computed(() =>
         text: v.name.toString().toUpperCase(),
         value: v.name,
       }
-    })))
+    }),
+  ),
+)
 const { show } = useDialog('migration')
 </script>
 

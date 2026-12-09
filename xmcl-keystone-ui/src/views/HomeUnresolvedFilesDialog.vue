@@ -11,7 +11,7 @@
       style="background-color: rgba(var(--v-theme-surface), 1)"
     >
       <!-- Header -->
-      <div class="flex items-center px-6 pt-6 pb-3">
+      <div class="flex items-center px-4 pt-4 pb-3">
         <div class="flex items-center gap-3 flex-grow">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -108,7 +108,7 @@
       <v-divider />
 
       <!-- Actions -->
-      <div class="flex items-center gap-2 px-6 py-4">
+      <div class="flex items-center gap-2 px-4 py-4">
         <v-btn
           data-testid="unresolved-files-search"
           variant="tonal"

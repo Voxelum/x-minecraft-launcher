@@ -3,6 +3,10 @@
     ref="el"
     data-testid="store-project-card"
     class="explore-card surface-card-clickable group relative overflow-hidden flex flex-col h-full"
+    :style="{
+      backgroundColor: cardColor,
+      backdropFilter: `blur(${blurCard}px)`,
+    }"
     role="button"
     tabindex="0"
     :aria-label="value?.title || ''"
@@ -107,7 +111,9 @@
 </template>
 
 <script setup lang="ts">
+import { kTheme } from '@/composables/theme'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
+import { injection } from '@/util/inject'
 import { useStoreCardImages } from '@/util/storeCardImages'
 import { useElementHover, useInterval } from '@vueuse/core'
 
@@ -120,6 +126,7 @@ const { t } = useI18n()
 const el = ref<HTMLElement | null>(null)
 const hover = useElementHover(el)
 const { pause, reset, resume, counter } = useInterval(2000, { controls: true, immediate: false })
+const { cardColor, blurCard } = injection(kTheme)
 
 watch(hover, (isHovering) => {
   if (isHovering) {
@@ -245,7 +252,7 @@ export interface ExploreProjectModern {
 .explore-card__source {
   font-size: 10px;
   letter-spacing: 0.06em;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
 }
 
 .explore-card__avatar {

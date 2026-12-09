@@ -51,7 +51,14 @@
     <InstanceScreenshots />
     <AppSharedTooltip />
     <UserProfileDialog :value="userProfileDialogShown" @input="userProfileDialogShown = $event" />
-    <component :is="lazyDialogComponent" v-if="lazyDialogComponent" />
+    <component
+      :is="lazyDialogComponents[name]"
+      v-for="name in retainedDialogs"
+      :key="name"
+      @vue:mounted="onLazyDialogMounted(name)"
+      @after-leave="onLazyDialogAfterLeave(name)"
+    />
+    <HomeLogDialog />
     <AppSideBarGroupSettingDialog :default-color="defaultColor" />
     <AppSideBarAutoGroupDialog />
     <AppGamepadPrompt />
@@ -65,7 +72,13 @@
       <Setup @ready="onReady" />
     </div>
     <UserProfileDialog :value="userProfileDialogShown" @input="userProfileDialogShown = $event" />
-    <component :is="lazyDialogComponent" v-if="lazyDialogComponent" />
+    <component
+      :is="lazyDialogComponents[name]"
+      v-for="name in retainedDialogs"
+      :key="name"
+      @vue:mounted="onLazyDialogMounted(name)"
+      @after-leave="onLazyDialogAfterLeave(name)"
+    />
     <AppGamepadPrompt />
   </v-app>
 </template>
@@ -79,10 +92,13 @@ import { useAuthProfileImportNotification } from '@/composables/authProfileImpor
 import { useAgentChatHotkey } from '@/composables/agentChat'
 import { kAgent, installAgentDevLauncher, useAgent } from '@/composables/agent'
 import { useCommandPaletteHotkey } from '@/composables/commandPalette'
-import { kDialogModel } from '@/composables/dialog'
+import { kDialogModel, useRetainedDialogs } from '@/composables/dialog'
 import { useDefaultErrorHandler } from '@/composables/errorHandler'
 import { kInstance } from '@/composables/instance'
-import { kInstanceLaunchCoordinator, useInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
+import {
+  kInstanceLaunchCoordinator,
+  useInstanceLaunchCoordinator,
+} from '@/composables/instanceLaunchCoordinator'
 import { kLaunchButton, useLaunchButton } from '@/composables/launchButton'
 import { kLocalizedContent, useLocalizedContentControl } from '@/composables/localizedContent'
 import { useNotifier } from '@/composables/notifier'
@@ -116,6 +132,7 @@ import AppSideBarGroupSettingDialog from '@/views/AppSideBarGroupSettingDialog.v
 import AppSideBarAutoGroupDialog from '@/views/AppSideBarAutoGroupDialog.vue'
 import AppGamepadPrompt from '@/views/AppGamepadPrompt.vue'
 import AppBigPictureView from '@/views/AppBigPictureView.vue'
+import HomeLogDialog from '@/views/HomeLogDialog.vue'
 import { kBigPicture, useBigPicture } from '@/composables/bigPicture'
 import { useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { kMultiplayerEntry, useMultiplayerEntry } from '@/composables/multiplayerEntry'
@@ -123,33 +140,51 @@ import { useModpackUrlPaste } from '@/composables/modpackPaste'
 import { useFocusClipboardHandlers } from '@/composables/focusClipboard'
 
 const lazyDialogComponents = {
-  'task': defineAsyncComponent(() => import('@/views/AppTaskDialog.vue')),
-  'feedback': defineAsyncComponent(() => import('@/views/AppFeedbackDialog.vue')),
+  task: defineAsyncComponent(() => import('@/views/AppTaskDialog.vue')),
+  feedback: defineAsyncComponent(() => import('@/views/AppFeedbackDialog.vue')),
   'share-instance': defineAsyncComponent(() => import('@/views/AppShareInstanceDialog.vue')),
   'share-profile': defineAsyncComponent(() => import('@/views/AppShareProfileDialog.vue')),
   'import-url-dialog': defineAsyncComponent(() => import('@/views/AppImportUrlDialog.vue')),
   'delete-instance': defineAsyncComponent(() => import('@/views/AppInstanceDeleteDialog.vue')),
   'launch-blocked': defineAsyncComponent(() => import('@/views/AppLaunchBlockedDialog.vue')),
-  'InstanceInstallSkipDialog': defineAsyncComponent(() => import('@/views/AppInstallSkipDialog.vue')),
-  'modpack-update-or-create': defineAsyncComponent(() => import('@/views/AppModpackUpdateDialog.vue')),
-  'import-url-dialog': defineAsyncComponent(() => import('@/views/AppImportUrlDialog.vue')),
-  'instance-server-edit': defineAsyncComponent(() => import('@/views/AppJoinServerDialog.vue')),
+  InstanceInstallSkipDialog: defineAsyncComponent(() => import('@/views/AppInstallSkipDialog.vue')),
+  'modpack-update-or-create': defineAsyncComponent(
+    () => import('@/views/AppModpackUpdateDialog.vue'),
+  ),
+  'instance-server-edit': defineAsyncComponent(
+    () => import('@/views/AppAddOrEditServerDialog.vue'),
+  ),
   'migrate-wizard': defineAsyncComponent(() => import('@/views/AppMigrateWizardDialog.vue')),
   'minecraft-friends': defineAsyncComponent(() => import('@/views/AppMinecraftFriendsDialog.vue')),
   'mod-group-select': defineAsyncComponent(() => import('@/views/ModGroupSelectDialog.vue')),
   'modrinth-login': defineAsyncComponent(() => import('@/views/AppModrinthLoginDialog.vue')),
-  'modrinth-project-create': defineAsyncComponent(() => import('@/views/AppModrinthProjectCreateDialog.vue')),
-  'modrinth-project-bind': defineAsyncComponent(() => import('@/views/AppModrinthProjectBindDialog.vue')),
-  'modrinth-version-publish': defineAsyncComponent(() => import('@/views/AppModrinthVersionPublishDialog.vue')),
+  'modrinth-project-create': defineAsyncComponent(
+    () => import('@/views/AppModrinthProjectCreateDialog.vue'),
+  ),
+  'modrinth-project-bind': defineAsyncComponent(
+    () => import('@/views/AppModrinthProjectBindDialog.vue'),
+  ),
+  'modrinth-version-publish': defineAsyncComponent(
+    () => import('@/views/AppModrinthVersionPublishDialog.vue'),
+  ),
   'java-update': defineAsyncComponent(() => import('@/views/AppJavaUpdateDialog.vue')),
-  'shaderpack-lang-translate': defineAsyncComponent(() => import('@/views/ShaderPackLangTranslateDialog.vue')),
+  'shaderpack-lang-translate': defineAsyncComponent(
+    () => import('@/views/ShaderPackLangTranslateDialog.vue'),
+  ),
   'instance-repair': defineAsyncComponent(() => import('@/views/AppInstanceRepairDialog.vue')),
 }
 
 const showSetup = ref(location.search.indexOf('bootstrap') !== -1)
 const { state } = injection(kSettingsState)
 const dialogModel = injection(kDialogModel)
-const lazyDialogComponent = computed(() => lazyDialogComponents[dialogModel.current.value.dialog as keyof typeof lazyDialogComponents])
+const {
+  dialogs: retainedDialogs,
+  onMounted: onLazyDialogMounted,
+  onAfterLeave: onLazyDialogAfterLeave,
+} = useRetainedDialogs(
+  computed(() => dialogModel.current.value.dialog),
+  lazyDialogComponents,
+)
 const developerMode = computed(() => state.value?.developerMode ?? false)
 
 const bigPicture = useBigPicture()
@@ -176,7 +211,10 @@ const route = useRoute()
 const hasAttachedWorkspacePanel = computed(
   () => route.meta.workspaceSidePanel === true && sidebarPosition.value === 'left',
 )
-provide(UserSkinRenderPaused, computed(() => !userProfileDialogShown.value && route.path !== '/me'))
+provide(
+  UserSkinRenderPaused,
+  computed(() => !userProfileDialogShown.value && route.path !== '/me'),
+)
 
 // Bind Ctrl/Cmd+Shift+C to open the command palette.
 useCommandPaletteHotkey()
@@ -194,23 +232,26 @@ const defaultColor = useInstanceGroupDefaultColor()
 const modes = useLocalStorage('instanceEnabledDashboard', {} as Record<string, boolean>)
 const { path } = injection(kInstance)
 const isLessThan490px = useMediaQuery('(max-height: 570px)')
-provide(kInFocusMode, computed({
-  get() {
-    const less = isLessThan490px.value
-    const isDashboard = modes.value[basename(path.value)]
-    if (isDashboard === undefined) {
-      return true // 'focus' is default
-    }
-    if (less) {
-      return false
-    }
-    return !isDashboard
-  },
-  set(inFocus) {
-    const isDashboard = !inFocus
-    modes.value = { ...modes.value, [basename(path.value)]: isDashboard }
-  },
-}))
+provide(
+  kInFocusMode,
+  computed({
+    get() {
+      const less = isLessThan490px.value
+      const isDashboard = modes.value[basename(path.value)]
+      if (isDashboard === undefined) {
+        return true // 'focus' is default
+      }
+      if (less) {
+        return false
+      }
+      return !isDashboard
+    },
+    set(inFocus) {
+      const isDashboard = !inFocus
+      modes.value = { ...modes.value, [basename(path.value)]: isDashboard }
+    },
+  }),
+)
 
 provide(kLaunchButton, useLaunchButton())
 provide(kInstanceLaunchCoordinator, useInstanceLaunchCoordinator())
@@ -238,14 +279,15 @@ const mainClasses = computed(() => ({
 const compact = ref(false)
 provide(kCompact, compact)
 
-const headerHeight = ref(0)
-provide('headerHeight', headerHeight)
+const { dark } = injection(kTheme)
 
-const { appBarColor, dark } = injection(kTheme)
-
-watch(dark, (newVal) => {
-  state.value?.themeSet(newVal === 'system' ? newVal : newVal ? 'dark' : 'light')
-}, { immediate: true })
+watch(
+  dark,
+  (newVal) => {
+    state.value?.themeSet(newVal === 'system' ? newVal : newVal ? 'dark' : 'light')
+  },
+  { immediate: true },
+)
 
 const tutor = injection(kTutorial)
 // Set theme and start tutorial

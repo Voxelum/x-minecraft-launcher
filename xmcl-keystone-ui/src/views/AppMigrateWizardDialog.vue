@@ -7,10 +7,12 @@
     max-width="900"
     width="fit-content"
   >
-    <v-card class="overflow-hidden pt-2 w-max max-w-full">
-      <v-toolbar class="flex-1 flex-grow-0 px-3" color="transparent" height="64" flat>
-        <div class="d-flex align-center justify-center ml-2 ga-3 flex-grow-1">
-          <v-icon color="primary" size="24"> local_shipping </v-icon>
+    <v-card class="overflow-hidden pt-1 w-max max-w-full">
+      <v-toolbar class="flex-1 flex-grow-0 pl-5 pr-2" color="transparent" height="64" flat>
+        <div class="d-flex align-center justify-center ml-1 ga-3 flex-grow-1">
+          <v-avatar size="32" color="primary" variant="tonal">
+            <v-icon>local_shipping</v-icon>
+          </v-avatar>
 
           <v-toolbar-title class="text-base font-weight-bold tracking-tight">
             {{ t('setting.migrateFromOther') }}
@@ -31,7 +33,7 @@
         </v-btn>
       </v-toolbar>
 
-      <v-divider class="mx-4 my-n2" />
+      <v-divider class="mx-4 mt-n1 mb-n2" />
 
       <ErrorView v-if="error" class="mx-6 my-4" :error="error" no-refresh />
 
@@ -97,7 +99,7 @@
         <v-divider class="mx-4" />
 
         <StepperFooter
-          class="px-6 pb-4 pt-4"
+          class="px-4 pb-4 pt-4"
           :disabled="importing"
           :importDisabled="!importAvailable"
           :creating="importing"

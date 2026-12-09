@@ -497,12 +497,12 @@ commandPalette:
   empty: Введіть запит для пошуку.
   noResults: Немає збігів.
   searching: Пошук команд...
-  hintNavigate: навігація
-  hintInvoke: виконати
-  hintEnter: відкрити
-  hintBack: назад
-  hintClose: закрити
-  hintAskAgent: запитати в Асистента
+  hintNavigate: Навігація
+  hintInvoke: Виконати
+  hintEnter: Відкрити
+  hintBack: Назад
+  hintClose: Закрити
+  hintAskAgent: Запитати в Асистента
 feedback:
   channel: Канали
   description: Я знайшов помилку або хочу внести пропозицію
@@ -1429,7 +1429,7 @@ multiplayer:
   initiateConnection: Ініціювати з'єднання
   joinConnection: Якщо ваш вузол вже ініціював з'єднання, вам потрібно приєднатися до з'єднання.
   joinManual: Приєднатися
-  joinOrCreateGroup: Приєднатися/Створити групу
+  joinOrCreateGroup: Приєднатися / Створити групу
   joinOrCreateGroupHint: Отримайте ID групи від друзів або створіть групу
   kernel: Ядро P2P
   kernelDescription: Використовуйте нативний WebRTC або node-datachannel. Перемикайте це лише тоді, коли ваше P2P з'єднання іноді призводить до збою вікна лаунчера.
@@ -1900,10 +1900,10 @@ server:
   versionHint: Версія Minecraft для пінгування
   worldPreserve: Зберегти світ на цілі
 serverStatus:
-  nohost: §4Не вдалося знайти хост!
+  nohost: Не вдалося знайти хост!
   ping: Пінг...
-  refuse: §4Сервер відмовив!
-  timeout: §4Час очікування з'єднання з сервером вичерпано!
+  refuse: Сервер відмовив!
+  timeout: Час очікування з'єднання з сервером вичерпано!
 setting:
   aboutLauncherNotice: НЕ Є ОФІЦІЙНИМ ПРОДУКТОМ MINECRAFT. НЕ СХВАЛЕНО І НЕ ПОВʼЯЗАНО З MOJANG АБО MICROSOFT.
   themeStore:
@@ -1977,8 +1977,8 @@ setting:
   backgroundVideoDescription: вибрати або очистити відео
   backgroundVideoUrl: URL відео
   backgroundVideoUrlPlaceholder: Введіть URL-адресу HTTP/HTTPS для відео
-  backgroundVideoVolume: гучність
-  backgroundVideoVolumeDescription: перетягніть для налаштування гучності
+  backgroundVideoVolume: Гучність відео
+  backgroundVideoVolumeDescription: Перетягніть, щоб налаштувати гучність відео
   changeRootLocation: Змінити
   checkUpdate: Перевірити оновлення
   colorTheme:
@@ -2312,6 +2312,8 @@ task:
     queued: В черзі
     running: Активне з'єднання
     size: загальна кількість
+    hosts: Хости з'єднань
+    speed: Швидкість
   connections: Мережеві з'єднання
   empty: Немає активних завдань
   failed: Невдача
@@ -2735,7 +2737,7 @@ blueprint:
 bigPicture:
   title: Режим Big Picture
   description: Повноекранний інтерфейс для дивану та геймпада у стилі Steam Big Picture.
-  enter: Увійти в Big Picture
+  enter: Увійти в режим Big Picture
   exit: Вийти з Big Picture
   launchByDefault: Запускати в Big Picture за замовчуванням
   launchByDefaultHint: Автоматично відкривати лаунчер у режимі Big Picture під час старту.

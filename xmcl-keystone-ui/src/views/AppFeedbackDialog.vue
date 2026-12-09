@@ -8,7 +8,7 @@
   >
     <div class="flex w-full max-h-[85vh] flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center px-6 pt-6 pb-4">
+      <div class="flex items-center px-4 pt-4 pb-3">
         <div class="flex items-center gap-3 flex-grow">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -26,8 +26,10 @@
         <v-btn icon="close" variant="text" size="small" rounded="pill" @click="hide" />
       </div>
 
+      <v-divider class="mx-4" />
+
       <!-- Content -->
-      <div class="flex-1 min-h-0 overflow-y-auto invisible-scroll px-6 pb-6 flex flex-col gap-5">
+      <div class="flex-1 min-h-0 overflow-y-auto invisible-scroll px-4 py-4 flex flex-col gap-5">
         <!-- Description -->
         <div class="surface-panel p-4">
           <div class="mb-2 flex items-center gap-2">

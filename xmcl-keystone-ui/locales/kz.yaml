@@ -442,12 +442,12 @@ commandPalette:
   empty: Іздеу үшін жазыңыз.
   noResults: Сәйкес нәтижелер жоқ.
   searching: Іздеу…
-  hintNavigate: жылжу
-  hintInvoke: іске қосу
-  hintEnter: ашу
-  hintBack: артқа
-  hintClose: жабу
-  hintAskAgent: Агенттен сұрау
+  hintNavigate: Жылжу
+  hintInvoke: Іске қосу
+  hintEnter: Ашу
+  hintBack: Артқа
+  hintClose: Жабу
+  hintAskAgent: Агенттен Сұрау
 feedback:
   channel: Арналар
   description: Мен қате таптым немесе ұсыныс жасағым келеді
@@ -1366,7 +1366,7 @@ multiplayer:
   initiateConnection: Байланысты бастау
   joinConnection: Егер сіздің қарым-қатынас серігіңіз байланысты бастаса, сіз Байланысқа қосылуыңыз керек.
   joinManual: Қосылу
-  joinOrCreateGroup: Топқа қосылу/жасау
+  joinOrCreateGroup: Топқа қосылу / жасау
   joinOrCreateGroupHint: Топ id-ін достарыңыздан алыңыз немесе топ жасаңыз
   kernel: P2P ядросы
   kernelDescription: Түпнұсқалы WebRTC немесе node-datachannel-ды қолданыңыз. P2P байланысы кейде launcher терезесін құлататын болса ғана ауыстырыңыз.
@@ -1837,10 +1837,10 @@ server:
   versionHint: Ping жасау үшін Minecraft нұсқасы
   worldPreserve: Сервердегі әлемді сақтау
 serverStatus:
-  nohost: §4Хост табылмады!
+  nohost: Хост табылмады!
   ping: Ping...
-  refuse: §4Сервер бас тартты!
-  timeout: §4Серверге қосылу уақыты аяқталды!
+  refuse: Сервер бас тартты!
+  timeout: Серверге қосылу уақыты аяқталды!
 agent:
   accessRequiredHint: Кірістірілген агентті пайдалану үшін XMCL қызметіне жазылыңыз немесе баптауларда өз ЖИ провайдеріңізді реттеңіз.
   subscribeXmcl: XMCL қызметіне жазылу
@@ -1961,8 +1961,8 @@ setting:
   backgroundVideoDescription: Видеоны таңдаңыз немесе тазалаңыз
   backgroundVideoUrl: Видео URL-і
   backgroundVideoUrlPlaceholder: Видео үшін HTTP/HTTPS URL-ін енгізіңіз
-  backgroundVideoVolume: дыбыс деңгейі
-  backgroundVideoVolumeDescription: дыбыс деңгейін реттеу үшін тартыңыз
+  backgroundVideoVolume: Бейненің дыбыс деңгейі
+  backgroundVideoVolumeDescription: Бейненің дыбыс деңгейін реттеу үшін сырғытыңыз
   changeRootLocation: Өзгерту
   checkUpdate: Жаңартуды тексеру
   colorTheme:
@@ -2312,6 +2312,8 @@ task:
     queued: Кезекте
     running: Қосылым жұмыс істеп тұр
     size: жалпы саны
+    hosts: Қосылым хосттары
+    speed: Жылдамдық
   connections: Желі қосылымдары
   empty: Орындалып жатқан тапсырмалар жоқ
   failed: Сәтсіз
@@ -2683,12 +2685,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture режиміне кіру
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

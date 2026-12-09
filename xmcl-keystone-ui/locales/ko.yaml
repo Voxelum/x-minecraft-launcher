@@ -1359,7 +1359,7 @@ multiplayer:
   initiateConnection: 연결 시작
   joinConnection: 상대방이 이미 연결을 시작했다면, 연결 참여를 해야 합니다.
   joinManual: 참여
-  joinOrCreateGroup: 그룹 참여/생성
+  joinOrCreateGroup: 그룹 참여 / 생성
   joinOrCreateGroupHint: 친구들로부터 그룹 ID를 받거나 그룹을 생성하세요
   kernel: P2P 커널
   kernelDescription: 네이티브 WebRTC 또는 node-datachannel을 사용합니다. P2P 연결이 때때로 런처 창을 크래시시킬 때만 이 설정을 변경하세요.
@@ -1830,10 +1830,10 @@ server:
   versionHint: 핑을 보낼 마인크래프트 버전
   worldPreserve: 대상 서버 월드 보존
 serverStatus:
-  nohost: §4호스트를 찾을 수 없습니다!
+  nohost: 호스트를 찾을 수 없습니다!
   ping: 핑 중...
-  refuse: §4서버가 거부했습니다!
-  timeout: §4서버 연결 시간 초과!
+  refuse: 서버가 거부했습니다!
+  timeout: 서버 연결 시간 초과!
 setting:
   aboutLauncherNotice: 공식 MINECRAFT 제품이 아닙니다. MOJANG 또는 MICROSOFT의 승인을 받거나 관련이 없습니다.
   themeStore:
@@ -1892,8 +1892,8 @@ setting:
   backgroundVideoDescription: 비디오 선택 또는 지우기
   backgroundVideoUrl: 비디오 URL
   backgroundVideoUrlPlaceholder: 동영상의 HTTP/HTTPS URL을 입력하세요.
-  backgroundVideoVolume: 볼륨
-  backgroundVideoVolumeDescription: 드래그하여 볼륨 조절
+  backgroundVideoVolume: 동영상 음량
+  backgroundVideoVolumeDescription: 드래그하여 동영상 음량 조절
   changeRootLocation: 변경
   checkUpdate: 업데이트 확인
   colorTheme:
@@ -2251,6 +2251,8 @@ task:
     queued: 대기열
     running: 연결 실행 중
     size: 총 개수
+    hosts: 연결 호스트
+    speed: 속도
   connections: 네트워크 연결
   empty: 실행 중인 작업 없음
   failed: 실패
@@ -2731,12 +2733,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture 모드 열기
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

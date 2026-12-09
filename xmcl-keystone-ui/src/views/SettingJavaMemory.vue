@@ -7,14 +7,14 @@
           <v-icon size="small">memory</v-icon>
           {{
             t('java.systemMemory', {
-              free: getExpectedSize(sysmem.free, 'B'),
-              total: getExpectedSize(sysmem.total, 'B'),
+              free: getExpectedSize(sysmem.free),
+              total: getExpectedSize(sysmem.total),
             })
           }}
         </span>
         <span v-if="!off">
-          {{ t('java.allocation') }}: {{ getExpectedSize(displayMin * MB, 'B') }} –
-          {{ getExpectedSize(displayMax * MB, 'B') }}
+          {{ t('java.allocation') }}: {{ getExpectedSize(displayMin * MB) }} –
+          {{ getExpectedSize(displayMax * MB) }}
         </span>
       </div>
       <div class="java-memory__bar">

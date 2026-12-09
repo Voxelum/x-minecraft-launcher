@@ -442,12 +442,12 @@ commandPalette:
   empty: Aramak için yaz.
   noResults: Eşleşen sonuç yok.
   searching: Aranıyor…
-  hintNavigate: gez
-  hintInvoke: çalıştır
-  hintEnter: aç
-  hintBack: geri
-  hintClose: kapat
-  hintAskAgent: Agent'a sor
+  hintNavigate: Gez
+  hintInvoke: Çalıştır
+  hintEnter: Aç
+  hintBack: Geri
+  hintClose: Kapat
+  hintAskAgent: Agent'a Sor
 feedback:
   channel: Kanallar
   description: Bir Hata buldum veya bir öneride bulunmak istiyorum
@@ -1368,7 +1368,7 @@ multiplayer:
   initiateConnection: Bağlantıyı Başlat
   joinConnection: Eşiniz zaten bir bağlantı başlattıysa, Bağlantıya Katılmanız gerekir.
   joinManual: Katıl
-  joinOrCreateGroup: Gruba Katıl/Oluştur
+  joinOrCreateGroup: Gruba Katıl / Oluştur
   joinOrCreateGroupHint: Arkadaşlarınızdan grup kimliğini alın veya bir grup oluşturun
   kernel: P2P Çekirdeği
   kernelDescription: Yerel WebRTC veya node-datachannel kullanın. Bunu yalnızca p2p bağlantınız bazen başlatıcı penceresini çökerttiğinde değiştirin.
@@ -1839,10 +1839,10 @@ server:
   versionHint: Ping Atılacak Minecraft Sürümü
   worldPreserve: Hedef dünyayı koru
 serverStatus:
-  nohost: §4Ana bilgisayar bulunamıyor!
+  nohost: Ana bilgisayar bulunamıyor!
   ping: Ping...
-  refuse: §4Sunucu reddetti!
-  timeout: §4Sunucu bağlantısı zaman aşımı!
+  refuse: Sunucu reddetti!
+  timeout: Sunucu bağlantısı zaman aşımı!
 setting:
   aboutLauncherNotice: RESMİ BİR MINECRAFT ÜRÜNÜ DEĞİLDİR. MOJANG VEYA MICROSOFT TARAFINDAN ONAYLANMAMIŞTIR VEYA ONLARLA İLİŞKİLİ DEĞİLDİR.
   themeStore:
@@ -1895,8 +1895,8 @@ setting:
   backgroundVideoDescription: Video seçin veya temizleyin
   backgroundVideoUrl: Video URL'si
   backgroundVideoUrlPlaceholder: Video için HTTP/HTTPS URL'si girin
-  backgroundVideoVolume: ses seviyesi
-  backgroundVideoVolumeDescription: ses seviyesini ayarlamak için sürükleyin
+  backgroundVideoVolume: Video ses seviyesi
+  backgroundVideoVolumeDescription: Video ses seviyesini ayarlamak için sürükleyin
   changeRootLocation: Değiştir
   checkUpdate: Güncellemeyi Kontrol Et
   colorTheme:
@@ -2256,6 +2256,8 @@ task:
     queued: Sırada
     running: Bağlantı çalışıyor
     size: toplam sayı
+    hosts: Bağlantı sunucuları
+    speed: Hız
   connections: Ağ Bağlantıları
   empty: Çalışan Görev Yok
   failed: Başarısız
@@ -2727,12 +2729,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture modunu aç
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

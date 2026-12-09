@@ -8,6 +8,7 @@
       <template #preaction>
         <v-menu
           v-model="changeIconModel"
+          content-class="card-themed-menu"
           :close-on-content-click="false"
           location="end"
         >
@@ -188,7 +189,7 @@ const highlighted = computed(() => !ready.value && changeIconModel.value)
   outline-color: rgb(var(--v-theme-primary));
 }
 .base-setting-general__icon--empty {
-  border: 1px dashed rgba(var(--v-theme-on-surface), 0.24);
+  border: 1px dashed var(--color-border, rgba(var(--v-theme-on-surface), 0.24));
 }
 .base-setting-general__section-heading {
   display: flex;

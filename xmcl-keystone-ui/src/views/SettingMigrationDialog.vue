@@ -1,9 +1,11 @@
 <template>
   <v-dialog v-model="isShown" width="600" persistent transition="dialog-transition">
-    <v-card class="overflow-hidden pt-2 w-max max-w-full">
-      <v-toolbar class="flex-1 flex-grow-0 px-3" color="transparent" height="64" flat>
-        <div class="d-flex align-center justify-center ml-2 ga-3 flex-grow-1">
-          <v-icon color="primary" size="24"> local_shipping </v-icon>
+    <v-card class="overflow-hidden pt-1 w-max max-w-full">
+      <v-toolbar class="flex-1 flex-grow-0 pl-5 pr-2" color="transparent" height="64" flat>
+        <div class="d-flex align-center justify-center ml-1 ga-3 flex-grow-1">
+          <v-avatar size="32" color="primary" variant="tonal">
+            <v-icon>local_shipping</v-icon>
+          </v-avatar>
 
           <v-toolbar-title class="text-base font-weight-bold tracking-tight">
             {{ t('dataMigration.setRootTitle') }}
@@ -24,9 +26,9 @@
         </v-btn>
       </v-toolbar>
 
-      <v-divider class="mx-4" />
+      <v-divider class="mx-4 mt-n1" />
 
-      <v-card-text class="mx-4 flex flex-col gap-4">
+      <v-card-text class="flex flex-col gap-4">
         <div v-if="!migrating" class="text-center">
           {{ t('dataMigration.setRootDescription') }}
         </div>

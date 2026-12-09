@@ -1368,7 +1368,7 @@ multiplayer:
   initiateConnection: INITIATE CONNEKSHUN
   joinConnection: IF UR PEER HAZ ALREADY INITIATED A CONNEKSHUN, U NEED TO JOIN CONNEKSHUN.
   joinManual: JOIN
-  joinOrCreateGroup: JOIN/MAKE GROUP
+  joinOrCreateGroup: JOIN / MAKE GROUP
   joinOrCreateGroupHint: GET GROUP ID FROM UR FRENS OR MAKE A GROUP
   kernel: P2P KERNEL
   kernelDescription: USE EITHR NATIVE WEBRTC OR NODE-DATACHANNEL. ONLY SWITCH THIS WHEN UR P2P CONNEKSHUN SOMETIME CRASHES DA LAWNCHER WINDOW.
@@ -1839,10 +1839,10 @@ server:
   versionHint: TEH MINECWAFT VERSHUN TO PING
   worldPreserve: KEEP TARGET WORLD
 serverStatus:
-  nohost: §4CANNOT FIND HOST!
+  nohost: CANNOT FIND HOST!
   ping: PING...
-  refuse: §4SERVER REFUSED!
-  timeout: §4CONNECT SERVR TIMEOUT!
+  refuse: SERVER REFUSED!
+  timeout: CONNECT SERVR TIMEOUT!
 agent:
   accessRequiredHint: GIT XMCL SUBSCRIPSHUN OR SET UP UR OWN AI PROVIDER IN SETTINGS.
   subscribeXmcl: SUBSCRIBE 2 XMCL
@@ -1930,7 +1930,7 @@ setting:
   advancedSettings: ADVANCED SETTINGZ
   advancedSettingsHint: DANGR ZONE - RESET OR MANAG LAUNCHER DATA
   apiSets:
-    auto: AUTO (DETERMINE BY NETWORK)
+    auto: AUTO (DETERMINED BY NETWORK)
     official: OFFISHUL (MOJANG)
   appearance: APPEARANCE
   appearanceDescription: CUSTOMIZE DA LAUNCHER APPEARANCE
@@ -1963,8 +1963,8 @@ setting:
   backgroundVideoDescription: PICK OR CLEAR VIDEO
   backgroundVideoUrl: VIDEO URL
   backgroundVideoUrlPlaceholder: ENTER HTTP/HTTPS URL FUR VIDEO
-  backgroundVideoVolume: VOLUME
-  backgroundVideoVolumeDescription: DRAG TO ADJUST VOLUME
+  backgroundVideoVolume: VIDEO VOLUME
+  backgroundVideoVolumeDescription: DRAG TO ADJUST VIDEO VOLUME
   changeRootLocation: CHANGE
   checkUpdate: CHECK UPDAT
   colorTheme:
@@ -2314,6 +2314,8 @@ task:
     queued: QUEUED
     running: RUNNING CONNEKSHUN
     size: TOTAL COUNT
+    hosts: CONNEKSHUN HOSTS
+    speed: SPEED
   connections: NETWORK CONNEKSHUNS
   empty: NO RUNNING TASKZ
   failed: FAILED
@@ -2686,7 +2688,7 @@ gamepad:
 bigPicture:
   title: BIG PICTURE MODE
   description: FULL-SCREEN COUCH AND GAMEPAD EXPERIENCE INSPIRED BY STEAM BIG PICTURE.
-  enter: ENTER BIG PICTURE
+  enter: ENTER BIG PICTURE MODE
   exit: EXIT BIG PICTURE
   launchByDefault: LAUNCH IN BIG PICTURE BY DEFAULT
   launchByDefaultHint: AUTOMATICALLY OPEN THE LAUNCHER IN BIG PICTURE MODE ON STARTUP.

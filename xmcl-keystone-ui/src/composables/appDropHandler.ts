@@ -52,7 +52,10 @@ export function useAppDropHandler() {
               promises.push(onAuthServiceDropped(content))
             } else if (isModpackUrl(content)) {
               showImportUrl({ url: content })
-            } else if (content.startsWith('https://github.com/') || content.startsWith('https://gitlab.com')) {
+            } else if (
+              content.startsWith('https://github.com/') ||
+              content.startsWith('https://gitlab.com')
+            ) {
               promises.push(onGitURLDropped(content))
             }
           }
@@ -63,14 +66,14 @@ export function useAppDropHandler() {
         for (let i = 0; i < dataTransfer.files.length; i++) {
           const file = dataTransfer.files.item(i)!
           const filePath = windowController.getPathForFile(file)
-          if (filePath && items.value.every(p => p.id !== filePath)) {
+          if (filePath && items.value.every((p) => p.id !== filePath)) {
             promises.push(onFileDropped(file))
           }
         }
       }
       dragover.value = false
 
-      await Promise.all(promises).catch(() => { })
+      await Promise.all(promises).catch(() => {})
       if (items.value.length === 0) {
         cancel()
       }
@@ -93,7 +96,7 @@ export function useAppDropHandler() {
     if (!rsize) {
       return url
     }
-    const size = getExpectedSize(rsize, 'B')
+    const size = getExpectedSize(rsize)
     return `${size} ${url}`
   }
 
@@ -162,7 +165,6 @@ export function useAppDropHandler() {
     //   let resource = item.resource
     //   const isModpack = !!resource.metadata['modrinth-modpack'] || !!resource.metadata['curseforge-modpack'] || !!resource.metadata['mcbbs-modpack'] ||
     //    !!resource.metadata['mmc-modpack']
-
     //   if (!isPersistedResource(item.resource) && !isModpack) {
     //     try {
     //       [resource] = await importResources([{
@@ -179,7 +181,6 @@ export function useAppDropHandler() {
     //       item.status = 'failed'
     //     }
     //   }
-
     //   if (isModpack) {
     //     if (shouldHandleModpack) {
     //       show({ type: 'resource', resource: item.resource })
@@ -211,7 +212,6 @@ export function useAppDropHandler() {
     // const object: DropItem = reactive({
     //   enabled: true,
     //   id: file.path,
-
     //   title: file.name,
     //   description: getDescription(file.size, file.path),
     //   icon: 'question_mark',
@@ -234,7 +234,7 @@ export function useAppDropHandler() {
   }
 
   async function onAuthServiceDropped(url: string) {
-    const existed = items.value.find(v => v.id === url)
+    const existed = items.value.find((v) => v.id === url)
     if (!existed) {
       const object: DropItem = reactive({
         enabled: true,
@@ -258,17 +258,14 @@ export function useAppDropHandler() {
     // const object: DropItem = existed ?? reactive({
     //   enabled: false,
     //   id: url,
-
     //   type: getTypes(undefined),
     //   icon: getIcon(undefined),
     //   title: basename(new URL(url).pathname),
     //   description: getDescription(undefined, url),
     //   status: 'loading' as const,
-
     //   uris: [url],
     //   resource: undefined,
     // })
-
     // if (!existed || existed.status === 'failed') {
     //   const promise = previewUrl({ url })
     //   promise.then((result) => {
@@ -277,7 +274,6 @@ export function useAppDropHandler() {
     //       object.title = result.name
     //       object.type = getTypes(result)
     //       object.icon = getIcon(result)
-
     //       object.status = 'idle'
     //       object.uris = result.uris
     //     } else {
@@ -287,7 +283,6 @@ export function useAppDropHandler() {
     //     object.status = 'failed'
     //   })
     // }
-
     // if (!existed) {
     //   items.value.push(object)
     // }

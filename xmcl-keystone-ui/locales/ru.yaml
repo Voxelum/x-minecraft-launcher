@@ -299,11 +299,11 @@ commandPalette:
   empty: Введите запрос для поиска.
   noResults: Нет совпадений.
   searching: Поиск…
-  hintNavigate: навигация
-  hintInvoke: выполнить
-  hintEnter: открыть
-  hintBack: назад
-  hintClose: закрыть
+  hintNavigate: Навигация
+  hintInvoke: Выполнить
+  hintEnter: Открыть
+  hintBack: Назад
+  hintClose: Закрыть
 feedback:
   channel: Каналы
   description: Сообщите о своей проблеме/идее здесь.
@@ -1152,7 +1152,7 @@ multiplayer:
   joinConnection: >-
     Если пользователь уже инициировал соединение, вам нужно присоединиться к соединению.
   joinManual: Присоединиться
-  joinOrCreateGroup: Присоединиться/Создать группу
+  joinOrCreateGroup: Присоединиться / Создать группу
   joinOrCreateGroupHint: Получите ID группы от пользователя или создайте группу
   kernel: Ядро P2P
   kernelDescription: >-
@@ -1360,10 +1360,10 @@ server:
   version: Сервер требует версию
   versionHint: Версия Minecraft для пинга
 serverStatus:
-  nohost: §4Невозможно найти хост!
+  nohost: Невозможно найти хост!
   ping: Соединение...
-  refuse: §4Сервер отказал!
-  timeout: §4Вышло время подключения к серверу!
+  refuse: Сервер отказал!
+  timeout: Вышло время подключения к серверу!
 setting:
   agentControl: Управление агентом
   agentControlDescription: Локальный MCP-сервер на этом компьютере. Он не входит в аккаунт и не читает токены. Локальный клиент может использовать экземпляры лаунчера и редактировать файлы в них.
@@ -1444,8 +1444,8 @@ setting:
   backgroundVideoDescription: Изменить или очистить видео.
   backgroundVideoUrl: URL-адрес видео
   backgroundVideoUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для видео
-  backgroundVideoVolume: Громкость
-  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость.
+  backgroundVideoVolume: Громкость видео
+  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео
   changeRootLocation: Изменить
   checkUpdate: Проверить обновление
   colorTheme:
@@ -1750,6 +1750,8 @@ task:
     queued: В очереди
     running: Текущее соединение
     size: Общее количество
+    hosts: Хосты подключений
+    speed: Скорость
   connections: Сетевые подключения
   empty: Нет запущенных задач
   failed: Не удалось выполнить
@@ -2031,6 +2033,8 @@ blueprint:
     action: Заменить
   formats:
     structure: Структура Vanilla
+bigPicture:
+  enter: Войти в режим Big Picture
 instanceRepair:
   disabledDependency: 'Возможная зависимость установлена, но отключена: {file}. Проверьте её версию перед включением в разделе «Моды».'
   heapOomAdvice: 'Этот отчёт указывает на нехватку памяти кучи Java (OOM). Если проблема повторяется, проверьте настройки памяти перед увеличением объёма.'

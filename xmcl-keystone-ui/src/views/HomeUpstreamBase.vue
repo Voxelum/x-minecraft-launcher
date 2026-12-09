@@ -153,13 +153,16 @@ const listItems = computed(() => {
 const scrollElement = inject('scrollElement', ref(null as HTMLElement | null))
 const offsetTop = ref(0)
 const containerRef = ref(null as HTMLElement | null)
-const virtualizerOptions = computed(() => ({
-  count: props.loading ? 10 : listItems.value.length,
-  getScrollElement: () => getEl(scrollElement.value) as any,
-  paddingStart: offsetTop.value,
-  overscan: 5,
-  estimateSize,
-} satisfies Partial<VirtualizerOptions<HTMLElement, HTMLElement>>))
+const virtualizerOptions = computed(
+  () =>
+    ({
+      count: props.loading ? 10 : listItems.value.length,
+      getScrollElement: () => getEl(scrollElement.value) as any,
+      paddingStart: offsetTop.value,
+      overscan: 5,
+      estimateSize,
+    }) satisfies Partial<VirtualizerOptions<HTMLElement, HTMLElement>>,
+)
 
 watch(
   [containerRef, scrollElement],
@@ -243,7 +246,7 @@ watch(_only, () => {
 
 <style scoped>
 .upstream-base__version-card {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
   transition: border-color 0.5s ease;
 }
 

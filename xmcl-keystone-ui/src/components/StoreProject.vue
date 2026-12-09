@@ -18,7 +18,11 @@
     />
 
     <div class="w-full flex flex-col gap-4 lg:(grid grid-cols-3 gap-4 max-w-360)">
-      <v-card class="col-span-2 flex flex-col gap-1 surface-card-prominent">
+      <v-card
+        class="col-span-2 flex flex-col gap-1 surface-card-prominent"
+        :color="cardColor"
+        :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+      >
         <StoreProjectGallery class="h-full flex-grow" :project="project" />
 
         <StoreProjectHeader
@@ -32,7 +36,11 @@
       </v-card>
 
       <div class="project-sidebar">
-        <v-card class="project-sidebar-card flex flex-col p-4 surface-card-prominent">
+        <v-card
+          class="project-sidebar-card flex flex-col p-4 surface-card-prominent"
+          :color="cardColor"
+          :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+        >
           <template v-if="project.links.length > 0">
             <StoreProjectExternal :project="project" />
             <v-divider class="my-2 w-full flex-shrink-0" />
@@ -52,7 +60,11 @@
       </div>
     </div>
 
-    <v-card class="flex flex-col max-w-360 select-text">
+    <v-card
+      class="flex flex-col max-w-360 select-text"
+      :color="cardColor"
+      :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+    >
       <div
         v-if="project.htmlDescription"
         class="markdown-body p-8"
@@ -83,8 +95,11 @@ import StoreProjectMembers, { TeamMember } from './StoreProjectMembers.vue'
 import StoreProjectTags from './StoreProjectTags.vue'
 import { CategoryChipProps } from './CategoryChip.vue'
 import { useGamepadAction } from '@/composables/gamepad'
+import { injection } from '@/util/inject.js'
+import { kTheme } from '@/composables/theme.js'
 
 const { t } = useI18n()
+const { cardColor, blurCard } = injection(kTheme)
 
 export interface StoreProject {
   id: string
@@ -159,7 +174,7 @@ useGamepadAction('X', {
 
 <style scoped>
 .v-card {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
 }
 
 .project-sidebar {

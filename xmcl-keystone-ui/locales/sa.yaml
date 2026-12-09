@@ -1998,10 +1998,10 @@ server:
   versionHint: पिङ्ग् कर्तुं माइनक्राफ्ट् संस्करणम्
   worldPreserve: लक्ष्यलोकं रक्षतु
 serverStatus:
-  nohost: §4यजमानः न लब्धः!
+  nohost: यजमानः न लब्धः!
   ping: पिङ्ग्...
-  refuse: §4सेवाप्रदाता अस्वीकृतवान्!
-  timeout: §4सम्पर्ककालः समाप्तः!
+  refuse: सेवाप्रदाता अस्वीकृतवान्!
+  timeout: सम्पर्ककालः समाप्तः!
 setting:
   aboutLauncherNotice: इदम् आधिकारिकं MINECRAFT उत्पादं नास्ति। MOJANG अथवा MICROSOFT द्वारा अनुमोदितं सम्बद्धं वा नास्ति।
   about: विषये
@@ -2058,8 +2058,8 @@ setting:
   backgroundVideoDescription: चलचित्रं चिनोतु मार्जयतु वा
   backgroundVideoUrl: चलचित्रसङ्केतः
   backgroundVideoUrlPlaceholder: चलचित्राय HTTP/HTTPS सङ्केतं लिखतु
-  backgroundVideoVolume: ध्वनिप्रमाणम्
-  backgroundVideoVolumeDescription: ध्वनिप्रमाणसमायोजनाय कर्षतु
+  backgroundVideoVolume: चलच्चित्रस्य ध्वनिस्तरः
+  backgroundVideoVolumeDescription: चलच्चित्रस्य ध्वनिस्तरं समायोजयितुं कर्षतु
   changeRootLocation: परिवर्तयतु
   checkUpdate: नवीकरणं परीक्षताम्
   colorTheme:
@@ -2415,6 +2415,8 @@ task:
     queued: पङ्क्तिबद्धम्
     running: चलन् सम्पर्कः
     size: आहत्य सङ्ख्या
+    hosts: सम्पर्कातिथेयाः
+    speed: वेगः
   connections: जालसम्पर्काः
   empty: किमपि चलत् कार्यं नास्ति
   failed: विफलम्
@@ -2725,12 +2727,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture मोडं प्रविशन्तु
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

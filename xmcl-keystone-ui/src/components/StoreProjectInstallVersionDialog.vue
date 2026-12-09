@@ -17,7 +17,7 @@
       />
 
       <!-- Header -->
-      <div class="flex items-center px-6 pt-6 pb-4">
+      <div class="flex items-center px-4 pt-4 pb-3">
         <div class="flex items-center gap-3 flex-grow">
           <v-btn
             v-if="!noBack && selectedDetail"
@@ -44,13 +44,14 @@
           icon="close"
           variant="text"
           size="small"
+          :aria-label="t('shared.close')"
           @click="$emit('update:modelValue', false)"
         />
       </div>
 
       <v-divider />
 
-      <div v-if="!selectedDetail" class="grid flex-grow-0 grid-cols-3 gap-3 px-5 py-4">
+      <div v-if="!selectedDetail" class="grid flex-grow-0 grid-cols-3 gap-3 px-4 py-4">
         <v-select
           v-model="gameVersion"
           clearable
@@ -89,7 +90,7 @@
       </div>
 
       <template v-if="selectedDetail">
-        <div class="flex items-center gap-3 px-5 py-3">
+        <div class="flex items-center gap-3 px-4 py-4">
           <StoreProjectInstallVersionDialogVersion
             class="min-h-22 flex-1"
             :version="selectedDetail.version"
@@ -124,7 +125,7 @@
         <!-- Changelog -->
         <div
           v-if="selectedDetail?.changelog"
-          class="markdown-body z-1 mx-4 overflow-auto p-3 text-base"
+          class="markdown-body z-1 mx-4 overflow-auto p-3 py-6 text-base"
           style="color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity, 0.95))"
           v-html="render(selectedDetail.changelog)"
         />

@@ -5,118 +5,136 @@
     @dragover.prevent
     @drop="onDrop"
   >
-    <aside id="multiplayer-rail" class="desktop-rail workspace-side-panel">
-      <div>
-        <div class="rail-brand">
-          <v-avatar color="primary" variant="tonal" size="38">
-            <v-icon>hub</v-icon>
-          </v-avatar>
+    <div class="multiplayer-rail-container">
+      <aside id="multiplayer-rail" class="desktop-rail workspace-side-panel">
+        <div>
           <div>
-            <div class="text-subtitle-1 font-weight-bold">Together</div>
-            <div class="text-caption text-medium-emphasis">P2P Workspace</div>
+            <div class="rail-brand">
+              <v-avatar color="primary" variant="tonal" size="38">
+                <v-icon>hub</v-icon>
+              </v-avatar>
+
+              <div>
+                <div class="text-subtitle-1 font-weight-bold">Together</div>
+                <div class="text-caption text-medium-emphasis">P2P Workspace</div>
+              </div>
+            </div>
+
+            <v-divider class="mb-2" />
           </div>
+
+          <v-list nav density="comfortable" bg-color="transparent" color="primary" class="rail-nav">
+            <v-list-item
+              :active="section === 'connections'"
+              prepend-icon="group"
+              :title="t('multiplayer.connections')"
+              @click="section = 'connections'"
+            />
+            <v-list-item
+              data-testid="multiplayer-nav-shared-profiles"
+              :active="section === 'shared-profiles'"
+              prepend-icon="folder_shared"
+              :title="t('shareProfile.togetherTabTitle')"
+              @click="section = 'shared-profiles'"
+            />
+            <v-list-item
+              :active="section === 'settings'"
+              prepend-icon="tune"
+              :title="t('setting.name', 2)"
+              @click="section = 'settings'"
+            />
+            <v-list-item
+              :active="section === 'billing'"
+              prepend-icon="payments"
+              :title="t('multiplayer.billing')"
+              @click="section = 'billing'"
+            />
+          </v-list>
         </div>
 
-        <v-list nav density="comfortable" bg-color="transparent" color="primary" class="rail-nav">
-          <v-list-item
-            :active="section === 'connections'"
-            prepend-icon="group"
-            :title="t('multiplayer.connections')"
-            @click="section = 'connections'"
-          />
-          <v-list-item
-            data-testid="multiplayer-nav-shared-profiles"
-            :active="section === 'shared-profiles'"
-            prepend-icon="folder_shared"
-            :title="t('shareProfile.togetherTabTitle')"
-            @click="section = 'shared-profiles'"
-          />
-          <v-list-item
-            :active="section === 'settings'"
-            prepend-icon="tune"
-            :title="t('setting.name', 2)"
-            @click="section = 'settings'"
-          />
-          <v-list-item
-            :active="section === 'billing'"
-            prepend-icon="payments"
-            :title="t('multiplayer.billing')"
-            @click="section = 'billing'"
-          />
-        </v-list>
-      </div>
-
-      <div class="rail-network">
-        <div class="text-overline text-medium-emphasis">
-          {{ t('multiplayer.currentNatTitle') }}
-        </div>
-        <div class="rail-network-row mt-1 flex items-center gap-2 font-weight-medium">
-          <span>{{ natIcons[natType] }}</span>
-          <span>{{ tNatType[natType] }}</span>
-          <v-btn
-            class="ml-auto"
-            :aria-label="t('shared.refresh')"
-            icon="refresh"
-            size="x-small"
-            variant="text"
-            :loading="refreshingNatType"
-            @click="refreshNatType"
-          />
-        </div>
-        <button
-          v-if="device"
-          class="rail-router mt-2"
-          :disabled="!device.modelURL"
-          @click="openRouter"
-        >
-          <v-icon size="18">router</v-icon>
-          <span class="min-w-0">
-            <span class="block truncate text-caption font-weight-medium">{{ device.friendlyName }}</span>
-            <span class="block truncate text-caption text-medium-emphasis">{{ device.modelName }}</span>
-          </span>
-        </button>
-        <button class="rail-ip mt-3" @click="hideIp = !hideIp">
-          <span class="text-caption text-medium-emphasis">{{ t('multiplayer.currentIpTitle') }}</span>
-          <span class="truncate text-body-2 font-weight-medium">
-            {{ hideIp ? '***.***.***.***' : ips.join(', ') || '-' }}
-          </span>
-        </button>
-        <div v-if="relayAllowance" class="rail-relay mt-3">
-          <div class="flex items-center gap-2 text-caption text-success">
-            <v-icon size="16">cloud_done</v-icon>
-            <span>{{ t('multiplayer.relayServiceAvailable') }}</span>
+        <div class="rail-network">
+          <div class="text-overline text-medium-emphasis">
+            {{ t('multiplayer.currentNatTitle') }}
           </div>
-          <div class="mt-1 text-caption font-weight-medium">
-            {{ formatBytes(relayAllowance.remaining) }} / {{ formatBytes(relayAllowance.included) }}
+          <div class="rail-network-row mt-1 flex items-center gap-2 font-weight-medium">
+            <span>{{ natIcons[natType] }}</span>
+            <span>{{ tNatType[natType] }}</span>
+            <v-btn
+              class="ml-auto"
+              :aria-label="t('shared.refresh')"
+              icon="refresh"
+              size="x-small"
+              variant="text"
+              :loading="refreshingNatType"
+              @click="refreshNatType"
+            />
           </div>
-        </div>
-        <div v-if="hasTogetherHome" class="rail-support mt-3">
-          <div class="text-caption text-medium-emphasis">
-            {{ t('multiplayer.togetherSupportHint') }}
-          </div>
-          <v-btn
-            class="mt-2"
-            density="compact"
-            href="https://discord.gg/W5XVwYY7GQ"
-            prepend-icon="xmcl:discord"
-            target="browser"
-            variant="tonal"
+          <button
+            v-if="device"
+            class="rail-router mt-2"
+            :disabled="!device.modelURL"
+            @click="openRouter"
           >
-            {{ t('multiplayer.joinDiscord') }}
-          </v-btn>
+            <v-icon size="18">router</v-icon>
+            <span class="min-w-0">
+              <span class="block truncate text-caption font-weight-medium">{{
+                device.friendlyName
+              }}</span>
+              <span class="block truncate text-caption text-medium-emphasis">{{
+                device.modelName
+              }}</span>
+            </span>
+          </button>
+          <button class="rail-ip mt-3" @click="hideIp = !hideIp">
+            <span class="text-caption text-medium-emphasis">{{
+              t('multiplayer.currentIpTitle')
+            }}</span>
+            <span class="truncate text-body-2 font-weight-medium">
+              {{ hideIp ? '***.***.***.***' : ips.join(', ') || '-' }}
+            </span>
+          </button>
+          <div v-if="relayAllowance" class="rail-relay mt-3">
+            <div class="flex items-center gap-2 text-caption text-success">
+              <v-icon size="16">cloud_done</v-icon>
+              <span>{{ t('multiplayer.relayServiceAvailable') }}</span>
+            </div>
+            <div class="mt-1 text-caption font-weight-medium">
+              {{ formatBytes(relayAllowance.remaining) }} /
+              {{ formatBytes(relayAllowance.included) }}
+            </div>
+          </div>
+          <div v-if="hasTogetherHome" class="rail-support mt-3">
+            <div class="text-caption text-medium-emphasis">
+              {{ t('multiplayer.togetherSupportHint') }}
+            </div>
+            <v-btn
+              class="mt-2"
+              density="compact"
+              href="https://discord.gg/W5XVwYY7GQ"
+              prepend-icon="xmcl:discord"
+              target="browser"
+              variant="tonal"
+            >
+              {{ t('multiplayer.joinDiscord') }}
+            </v-btn>
+          </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </div>
 
     <div class="desktop-main">
       <section id="multiplayer-join" class="join-panel">
         <div class="join-heading">
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-h6 font-weight-bold">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-h6 font-weight-bold my-0">
                 {{ group ? t('multiplayer.connections') : t('multiplayer.joinOrCreateGroup') }}
               </h1>
-              <v-chip size="small" label :color="groupState === 'connected' ? 'success' : undefined">
+              <v-chip
+                size="small"
+                label
+                :color="groupState === 'connected' ? 'success' : undefined"
+              >
                 <v-progress-circular
                   v-if="groupState === 'connecting'"
                   class="mr-2"
@@ -124,14 +142,22 @@
                   :size="14"
                   :width="2"
                 />
-                {{ groupStatus === 'waiting-master' ? t('multiplayer.waitingForMaster') : tGroupState[groupState] }}
+                {{
+                  groupStatus === 'waiting-master'
+                    ? t('multiplayer.waitingForMaster')
+                    : tGroupState[groupState]
+                }}
               </v-chip>
             </div>
             <div class="text-body-2 text-medium-emphasis">
-              {{ group ? t('multiplayer.copyGroupToFriendHint') : t('multiplayer.joinOrCreateGroupHint') }}
+              {{
+                group
+                  ? t('multiplayer.copyGroupToFriendHint')
+                  : t('multiplayer.joinOrCreateGroupHint')
+              }}
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <v-btn
               variant="tonal"
               prepend-icon="share"
@@ -147,8 +173,16 @@
                 </v-btn>
               </template>
               <v-list>
-                <v-list-item prepend-icon="add_call" :title="t('multiplayer.initiateConnection')" @click="showInitiate()" />
-                <v-list-item prepend-icon="login" :title="t('multiplayer.joinManual')" @click="showReceive()" />
+                <v-list-item
+                  prepend-icon="add_call"
+                  :title="t('multiplayer.initiateConnection')"
+                  @click="showInitiate()"
+                />
+                <v-list-item
+                  prepend-icon="login"
+                  :title="t('multiplayer.joinManual')"
+                  @click="showReceive()"
+                />
               </v-list>
             </v-menu>
           </div>
@@ -182,7 +216,9 @@
             :disabled="!group || groupState !== 'connected'"
             @click="copyGroup"
           >
-            <v-icon :color="copied ? 'success' : undefined">{{ copied ? 'check' : 'content_copy' }}</v-icon>
+            <v-icon :color="copied ? 'success' : undefined">{{
+              copied ? 'check' : 'content_copy'
+            }}</v-icon>
           </v-btn>
         </div>
 
@@ -222,11 +258,15 @@
         </v-alert>
       </section>
 
-      <section id="multiplayer-content" class="content-panel">
+      <section
+        id="multiplayer-content"
+        class="content-panel"
+        :class="{ 'content-panel--connections': section === 'connections' }"
+      >
         <template v-if="section === 'connections'">
           <div class="panel-heading">
             <div>
-              <h2 class="text-h6 font-weight-bold">{{ t('multiplayer.connections') }}</h2>
+              <h2 class="text-h6 font-weight-bold my-0">{{ t('multiplayer.connections') }}</h2>
               <div class="text-body-2 text-medium-emphasis">{{ t('multiplayer.placeholder') }}</div>
             </div>
             <div class="flex items-center gap-2">
@@ -235,7 +275,14 @@
           </div>
 
           <div v-if="peerItems.length" class="connection-list">
-            <v-alert v-if="joinError" class="mb-3" density="compact" type="error" closable @click:close="joinError = ''">
+            <v-alert
+              v-if="joinError"
+              class="mb-3"
+              density="compact"
+              type="error"
+              closable
+              @click:close="joinError = ''"
+            >
               {{ joinError }}
             </v-alert>
             <div v-for="peer in peerItems" :key="peer.key" class="connection-row">
@@ -245,11 +292,18 @@
                 :src="peer.connection.userInfo.avatar"
               />
               <v-avatar v-else size="40" color="primary" variant="tonal">
-                <v-icon size="20">{{ peer.member?.peerId === groupMasterPeerId ? 'home' : 'person' }}</v-icon>
+                <v-icon size="20">{{
+                  peer.member?.peerId === groupMasterPeerId ? 'home' : 'person'
+                }}</v-icon>
               </v-avatar>
               <div class="min-w-0 flex-1">
                 <div class="truncate font-weight-medium">
-                  {{ peer.member?.displayName || peer.member?.accountId || peer.connection?.userInfo.name || peer.key }}
+                  {{
+                    peer.member?.displayName ||
+                    peer.member?.accountId ||
+                    peer.connection?.userInfo.name ||
+                    peer.key
+                  }}
                 </div>
                 <div class="mt-1 flex flex-wrap items-center gap-2">
                   <v-chip
@@ -258,14 +312,24 @@
                     label
                     :color="peer.member.peerId === groupMasterPeerId ? 'primary' : undefined"
                   >
-                    <v-icon start>{{ peer.member.peerId === groupMasterPeerId ? 'home' : 'person' }}</v-icon>
-                    {{ peer.member.peerId === groupMasterPeerId ? t('multiplayer.master') : t('multiplayer.member') }}
+                    <v-icon start>{{
+                      peer.member.peerId === groupMasterPeerId ? 'home' : 'person'
+                    }}</v-icon>
+                    {{
+                      peer.member.peerId === groupMasterPeerId
+                        ? t('multiplayer.master')
+                        : t('multiplayer.member')
+                    }}
                   </v-chip>
                   <v-chip
-                    v-if="peer.connectionState && peer.connectionState !== 'connecting' && peer.connectionState !== 'new'"
+                    v-if="
+                      peer.connectionState &&
+                      peer.connectionState !== 'connecting' &&
+                      peer.connectionState !== 'new'
+                    "
                     size="x-small"
                     label
-                    :color="stateToColor[peer.connectionState]"
+                    :color="connectionStateColor(peer.connectionState)"
                   >
                     <v-icon start>signal_cellular_alt</v-icon>
                     {{ tConnectionStates[peer.connectionState] }}
@@ -276,7 +340,11 @@
                     label
                     :color="isRelay(peer.connection) ? 'warning' : 'success'"
                   >
-                    {{ isRelay(peer.connection) ? t('multiplayer.relayConnection') : t('multiplayer.directConnection') }}
+                    {{
+                      isRelay(peer.connection)
+                        ? t('multiplayer.relayConnection')
+                        : t('multiplayer.directConnection')
+                    }}
                   </v-chip>
                   <span
                     v-if="peer.connection?.connectionState === 'connected'"
@@ -291,7 +359,11 @@
                 </div>
               </div>
               <v-progress-circular
-                v-if="!peer.connectionState || peer.connectionState === 'connecting' || peer.connectionState === 'new'"
+                v-if="
+                  !peer.connectionState ||
+                  peer.connectionState === 'connecting' ||
+                  peer.connectionState === 'new'
+                "
                 indeterminate
                 :size="20"
                 :width="2"
@@ -304,7 +376,10 @@
                 variant="tonal"
                 :disabled="!peer.connection?.sharing || isJoinedGameRunning(peer.connection?.id)"
                 :loading="joiningSession === peer.connection?.id"
-                @click="peer.connection && joinPeerGame(peer.connection, peer.lanServer, peer.member?.accountId)"
+                @click="
+                  peer.connection &&
+                  joinPeerGame(peer.connection, peer.lanServer, peer.member?.accountId)
+                "
               >
                 {{ t('multiplayer.joinGame') }}
               </v-btn>
@@ -338,8 +413,10 @@
         <template v-else-if="section === 'settings'">
           <div class="panel-heading">
             <div>
-              <h2 class="text-h6 font-weight-bold">{{ t('setting.name', 2) }}</h2>
-              <div class="text-body-2 text-medium-emphasis">WebRTC transport and local port forwarding</div>
+              <h2 class="text-h6 font-weight-bold my-0">{{ t('setting.name', 2) }}</h2>
+              <div class="text-body-2 text-medium-emphasis">
+                WebRTC transport and local port forwarding
+              </div>
             </div>
           </div>
           <div class="settings-list">
@@ -380,7 +457,10 @@
               </template>
             </SettingItem>
             <v-divider />
-            <SettingItem v-if="turnserverItems.length" :title="t('multiplayer.relayServiceAvailable')">
+            <SettingItem
+              v-if="turnserverItems.length"
+              :title="t('multiplayer.relayServiceAvailable')"
+            >
               <template #action>
                 <v-select
                   v-model="preferredTurnserver"
@@ -395,27 +475,47 @@
               </template>
             </SettingItem>
             <v-divider v-if="turnserverItems.length" />
-            <SettingItem :title="t('multiplayer.exposedPorts')" :description="t('multiplayer.exposedPortDescription')">
+            <SettingItem
+              :title="t('multiplayer.exposedPorts')"
+              :description="t('multiplayer.exposedPortDescription')"
+            >
               <template #action>
                 <div class="flex items-center gap-2">
-                  <v-text-field v-model.number="forwardedPort" class="w-28" variant="outlined" density="compact" hide-details type="number" />
-                  <v-btn icon="add" variant="tonal" size="small" @click="exposePort(forwardedPort, 0)" />
+                  <v-text-field
+                    v-model.number="forwardedPort"
+                    class="w-28"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    type="number"
+                  />
+                  <v-btn
+                    icon="add"
+                    variant="tonal"
+                    size="small"
+                    @click="exposePort(forwardedPort, 0)"
+                  />
                 </div>
               </template>
             </SettingItem>
             <div v-for="port in exposedPorts" :key="port" class="port-row">
               <span>{{ port }}</span>
-              <v-btn icon="delete" size="small" variant="text" color="error" @click="unexposePort(port)" />
+              <v-btn
+                icon="delete"
+                size="small"
+                variant="text"
+                color="error"
+                @click="unexposePort(port)"
+              />
             </div>
           </div>
         </template>
 
-        <MultiplayerSharedProfiles
-          v-else-if="section === 'shared-profiles'"
-        />
+        <MultiplayerSharedProfiles v-else-if="section === 'shared-profiles'" />
 
         <MultiplayerBilling
           v-else
+          class="multiplayer-billing !p-0"
           :overview="togetherOverview"
           :order="togetherOrder"
           :loading="togetherLoading"
@@ -453,7 +553,11 @@
       @confirm="confirmUpdateInstance"
       @cancel="cancelUpdateInstance"
     >
-      {{ t('multiplayer.updateSharedInstanceDescription', { instance: updatingInstance?.instanceName }) }}
+      {{
+        t('multiplayer.updateSharedInstanceDescription', {
+          instance: updatingInstance?.instanceName,
+        })
+      }}
     </SimpleDialog>
   </div>
 </template>
@@ -487,7 +591,16 @@ import {
   updateConnectionProblemSince,
 } from '@/util/multiplayerTogether'
 import { useEventListener, useIntervalFn, useLocalStorage } from '@vueuse/core'
-import { BaseServiceKey, InstanceInstallServiceKey, InstanceManifestServiceKey, InstanceServiceKey, XmclAccountServiceKey, type Peer, type XmclTogetherOrder, type XmclTogetherOverview } from '@xmcl/runtime-api'
+import {
+  BaseServiceKey,
+  InstanceInstallServiceKey,
+  InstanceManifestServiceKey,
+  InstanceServiceKey,
+  XmclAccountServiceKey,
+  type Peer,
+  type XmclTogetherOrder,
+  type XmclTogetherOverview,
+} from '@xmcl/runtime-api'
 import { useDialog, useSimpleDialog } from '../composables/dialog'
 import MultiplayerBilling from './MultiplayerBilling.vue'
 import MultiplayerDialogInitiate from './MultiplayerDialogInitiate.vue'
@@ -497,16 +610,24 @@ import MultiplayerSharedProfiles from './MultiplayerSharedProfiles.vue'
 type MultiplayerSection = 'connections' | 'shared-profiles' | 'settings' | 'billing'
 const route = useRoute()
 function resolveSectionFromQuery(value: unknown): MultiplayerSection | undefined {
-  if (value === 'connections' || value === 'shared-profiles' || value === 'settings' || value === 'billing') {
+  if (
+    value === 'connections' ||
+    value === 'shared-profiles' ||
+    value === 'settings' ||
+    value === 'billing'
+  ) {
     return value
   }
   return undefined
 }
 const section = ref<MultiplayerSection>(resolveSectionFromQuery(route.query.tab) ?? 'connections')
-watch(() => route.query.tab, (tab) => {
-  const next = resolveSectionFromQuery(tab)
-  if (next) section.value = next
-})
+watch(
+  () => route.query.tab,
+  (tab) => {
+    const next = resolveSectionFromQuery(tab)
+    if (next) section.value = next
+  },
+)
 const { t, locale } = useI18n()
 const { handleUrl } = useService(BaseServiceKey)
 const togetherService = useService(XmclAccountServiceKey)
@@ -537,13 +658,11 @@ const {
   groupSelfPeerId,
   groupMembers,
   groupStatus,
-  groupMaxPeers,
   groupState,
   groupMasterPeerId,
   createGroup,
   joinGroup,
   leaveGroup,
-  transferGroupMaster,
   drop,
   ips,
   device,
@@ -563,12 +682,11 @@ const preferredTurnserver = useLocalStorage('peerPreferredTurn', '', { writeDefa
 const joiningGroup = ref(false)
 const joiningSession = ref('')
 const joinedInstancePaths = reactive<Record<string, string>>({})
-const isJoinedGameRunning = (connectionId?: string) => !!connectionId &&
+const isJoinedGameRunning = (connectionId?: string) =>
+  !!connectionId &&
   !!joinedInstancePaths[connectionId] &&
-  (
-    isRunning(joinedInstancePaths[connectionId]) ||
-    runningClientInstances.value.includes(joinedInstancePaths[connectionId])
-  )
+  (isRunning(joinedInstancePaths[connectionId]) ||
+    runningClientInstances.value.includes(joinedInstancePaths[connectionId]))
 const joinError = ref('')
 
 const peerItems = computed(() => {
@@ -579,10 +697,11 @@ const peerItems = computed(() => {
     groupMasterPeerId.value,
   )
   const visibleMemberIds = new Set(visibleMembers.map(({ peerId }) => peerId))
-  const visibleConnections = connections.value.filter((connection) =>
-    !connection.remoteId ||
-    !roomMemberIds.has(connection.remoteId) ||
-    visibleMemberIds.has(connection.remoteId),
+  const visibleConnections = connections.value.filter(
+    (connection) =>
+      !connection.remoteId ||
+      !roomMemberIds.has(connection.remoteId) ||
+      visibleMemberIds.has(connection.remoteId),
   )
   return mergeRoomPeerConnections(visibleMembers, visibleConnections).map((peer) => {
     const { member, connection } = peer
@@ -629,9 +748,13 @@ const hasLongRoomConnectionProblem = computed(
     hasLongConnectionProblem(connectionProblemSince, connectionClock.value),
 )
 
-watch(group, (value) => {
-  if (value) groupId.value = value
-}, { immediate: true })
+watch(
+  group,
+  (value) => {
+    if (value) groupId.value = value
+  },
+  { immediate: true },
+)
 
 const natIcons = computed(() => ({
   Blocked: '⛔',
@@ -674,14 +797,12 @@ const stateToColor: Record<string, string> = {
   failed: 'error',
   closed: 'secondary',
 }
+const connectionStateColor = (state: Peer['connectionState']) => stateToColor[state]
 const isRelay = (connection: (typeof connections.value)[number]) =>
-  connection.selectedCandidate?.local.type === 'relay' || connection.selectedCandidate?.remote.type === 'relay'
+  connection.selectedCandidate?.local.type === 'relay' ||
+  connection.selectedCandidate?.remote.type === 'relay'
 
-async function joinPeerGame(
-  connection: Peer,
-  server: { port: number },
-  accountId?: string,
-) {
+async function joinPeerGame(connection: Peer, server: { port: number }, accountId?: string) {
   if (!connection.sharing || joiningSession.value) return
   joiningSession.value = connection.id
   joinError.value = ''
@@ -704,10 +825,8 @@ async function joinPeerGame(
       if (
         matchedInstance.upstream?.type === 'peer' &&
         (!matchedInstance.upstream.accountId || matchedInstance.upstream.accountId === accountId) &&
-        (
-          matchedInstance.upstream.accountId !== upstream.accountId ||
-          matchedInstance.upstream.fingerprint !== upstream.fingerprint
-        )
+        (matchedInstance.upstream.accountId !== upstream.accountId ||
+          matchedInstance.upstream.fingerprint !== upstream.fingerprint)
       ) {
         await editInstance({ instancePath: matchedInstance.path, upstream })
       }
@@ -748,10 +867,12 @@ async function joinPeerGame(
       })
     }
     joinedInstancePaths[connection.id] = instancePath
-    const pid = await launch(instancePath, () => commandHost.dispatch('instance.launch', {
-      instance: instancePath,
-      server: { host: '127.0.0.1', port: server.port },
-    }))
+    const pid = await launch(instancePath, () =>
+      commandHost.dispatch('instance.launch', {
+        instance: instancePath,
+        server: { host: '127.0.0.1', port: server.port },
+      }),
+    )
     if (typeof pid !== 'number') delete joinedInstancePaths[connection.id]
   } catch (error) {
     delete joinedInstancePaths[connection.id]
@@ -780,7 +901,9 @@ function copyGroup() {
   if (!groupId.value) return
   windowController.writeClipboard(groupId.value)
   copied.value = true
-  setTimeout(() => { copied.value = false }, 3_000)
+  setTimeout(() => {
+    copied.value = false
+  }, 3_000)
 }
 function edit(id: string, initiator: boolean) {
   if (initiator) showInitiate(id)
@@ -802,7 +925,9 @@ const {
 } = useSimpleDialog<string>((id) => {
   if (id) drop(id)
 })
-const deletingName = computed(() => connections.value.find((connection) => connection.id === deleting.value)?.userInfo.name)
+const deletingName = computed(
+  () => connections.value.find((connection) => connection.id === deleting.value)?.userInfo.name,
+)
 
 type InstanceUpdateConfirmation = {
   instanceName: string
@@ -844,11 +969,18 @@ async function runTogether(action: () => Promise<void>) {
   if (togetherLoading.value) return
   togetherLoading.value = true
   togetherError.value = undefined
-  try { await action() } catch (error) { togetherError.value = error } finally { togetherLoading.value = false }
+  try {
+    await action()
+  } catch (error) {
+    togetherError.value = error
+  } finally {
+    togetherLoading.value = false
+  }
 }
 function refreshTogether() {
   return runTogether(async () => {
-    if (togetherOrder.value?.status === 'pending') togetherOrder.value = await togetherService.getTogetherOrder(togetherOrder.value.orderId)
+    if (togetherOrder.value?.status === 'pending')
+      togetherOrder.value = await togetherService.getTogetherOrder(togetherOrder.value.orderId)
     togetherOverview.value = await togetherService.getTogetherOverview()
   })
 }
@@ -914,13 +1046,14 @@ const relayAllowance = computed(() =>
     ? togetherOverview.value.allowances.turnEgressBytes
     : undefined,
 )
-const hasTogetherHome = computed(() =>
-  togetherOverview.value?.subscription?.status === 'active',
+const hasTogetherHome = computed(() => togetherOverview.value?.subscription?.status === 'active')
+const turnserverItems = computed(() =>
+  Object.entries(turnservers.value).map(([value, text]) => ({ value, text })),
 )
-const turnserverItems = computed(() => Object.entries(turnservers.value).map(([value, text]) => ({ value, text })))
 function formatBytes(bytes: number) {
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
-  const index = bytes > 0 ? Math.min(Math.floor(Math.log(bytes) / Math.log(1000)), units.length - 1) : 0
+  const index =
+    bytes > 0 ? Math.min(Math.floor(Math.log(bytes) / Math.log(1000)), units.length - 1) : 0
   return `${new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }).format(bytes / 1000 ** index)} ${units[index]}`
 }
 
@@ -955,8 +1088,13 @@ useTutorial(
 .multiplayer-desktop {
   --workspace-side-panel-width: 280px;
   display: grid;
-  grid-template-columns: var(--workspace-side-panel-width) minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   overflow: hidden;
+}
+
+.multiplayer-rail-container {
+  min-height: 0;
+  padding: 4px;
 }
 
 .desktop-rail {
@@ -965,13 +1103,15 @@ useTutorial(
   flex-direction: column;
   justify-content: space-between;
   padding: 18px 12px 14px;
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--surface-menu-item-radius);
 }
 
 .rail-brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 8px 18px;
+  padding: 0 8px 6px;
 }
 
 .rail-nav {
@@ -1062,20 +1202,20 @@ useTutorial(
   min-width: 0;
   min-height: 0;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px;
+  gap: 4px;
+  padding: 4px 4px 4px 0;
   overflow: hidden;
 }
 
-.join-panel {
+.join-panel,
+.content-panel {
   min-width: 0;
+  padding: 18px 20px;
   border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
   border-radius: 8px;
-  background: rgba(var(--v-theme-surface), 0.86);
-}
-
-.join-panel {
-  padding: 18px 20px;
+  background: var(--color-card-bg, var(--surface-bg));
+  -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
+  backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
 }
 
 .join-heading,
@@ -1086,19 +1226,41 @@ useTutorial(
   gap: 16px;
 }
 
+.join-heading {
+  flex-wrap: wrap;
+}
+
+.join-heading > div:first-child {
+  min-width: 0;
+  flex: 1 1 230px;
+}
+
 .join-controls {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  grid-template-columns: minmax(240px, 1fr) auto auto;
   gap: 10px;
   margin-top: 16px;
 }
 
-.content-panel {
+.join-controls > .v-input {
   min-width: 0;
+  flex: 1 1 220px;
+}
+
+.content-panel {
   min-height: 0;
-  padding: 6px 8px 18px;
+  padding: 20px;
   overflow: auto;
+}
+
+.multiplayer-billing :deep(h2) {
+  margin: 0;
+}
+
+.content-panel--connections {
+  display: flex;
+  flex-direction: column;
 }
 
 .connection-list {
@@ -1118,7 +1280,9 @@ useTutorial(
 }
 
 .connection-empty {
+  height: auto;
   min-height: 150px;
+  flex: 1 0 150px;
   margin-top: 16px;
 }
 
@@ -1136,26 +1300,25 @@ useTutorial(
     --workspace-side-panel-width: 220px;
   }
 
-  .desktop-main {
-    gap: 8px;
-    padding: 8px;
-  }
-
-  .join-panel {
+  .join-panel,
+  .content-panel {
     padding: 12px 14px;
   }
 
   .content-panel {
-    padding: 4px 6px 12px;
+    padding: 14px;
   }
 
   .rail-brand .text-caption {
     display: none;
   }
-
 }
 
 @media (max-height: 520px) {
+  .desktop-main {
+    grid-template-rows: minmax(0, auto) minmax(0, 1fr);
+  }
+
   .desktop-rail {
     padding-top: 10px;
   }
@@ -1171,6 +1334,8 @@ useTutorial(
   }
 
   .join-panel {
+    min-height: 0;
+    overflow: auto;
     padding-top: 10px;
     padding-bottom: 10px;
   }

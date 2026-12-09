@@ -512,12 +512,12 @@ commandPalette:
   empty: Escribe para buscar.
   noResults: Sin resultados.
   searching: Buscando…
-  hintNavigate: navegar
-  hintInvoke: ejecutar
-  hintEnter: entrar
-  hintBack: atrás
-  hintClose: cerrar
-  hintAskAgent: preguntar al Agente
+  hintNavigate: Navegar
+  hintInvoke: Ejecutar
+  hintEnter: Entrar
+  hintBack: Atrás
+  hintClose: Cerrar
+  hintAskAgent: Preguntar al Agente
 feedback:
   channel: Canales
   description: Encontré un error o quiero hacer una sugerencia
@@ -1466,7 +1466,7 @@ multiplayer:
   initiateConnection: Iniciar conexión
   joinConnection: Si tu par ya ha iniciado una conexión, debes Unirte a la Conexión.
   joinManual: Unirse
-  joinOrCreateGroup: Unirse/Crear grupo
+  joinOrCreateGroup: Unirse / Crear grupo
   joinOrCreateGroupHint: Obtén el ID de grupo de tus amigos o crea un grupo
   kernel: Núcleo P2P
   kernelDescription: Usa WebRTC nativo o node-datachannel. Cambia esto solo si tu conexión p2p bloquea la ventana del lanzador.
@@ -1946,10 +1946,10 @@ server:
   versionHint: La Versión de Minecraft para hacer ping
   worldPreserve: Conservar mundo de destino
 serverStatus:
-  nohost: §4¡No se puede encontrar el anfitrión!
+  nohost: ¡No se puede encontrar el anfitrión!
   ping: Realizando ping...
-  refuse: §4¡El servidor lo ha rechazado!
-  timeout: §4¡Conexión al servidor agotada!
+  refuse: ¡El servidor lo ha rechazado!
+  timeout: ¡Conexión al servidor agotada!
 setting:
   aboutLauncherNotice: NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO ESTÁ APROBADO POR MOJANG O MICROSOFT NI ASOCIADO CON ELLOS.
   themeStore:
@@ -2017,8 +2017,8 @@ setting:
   backgroundVideoDescription: selecciona o borra el video
   backgroundVideoUrl: URL del vídeo
   backgroundVideoUrlPlaceholder: Ingrese la URL HTTP/HTTPS para el video
-  backgroundVideoVolume: Volumen
-  backgroundVideoVolumeDescription: arrastra para ajustar el volumen
+  backgroundVideoVolume: Volumen del vídeo
+  backgroundVideoVolumeDescription: Arrastra para ajustar el volumen del vídeo
   changeRootLocation: Cambiar
   checkUpdate: Comprobar Actualización
   customCss:
@@ -2372,6 +2372,8 @@ task:
     queued: Puesto en cola
     running: Conexión en ejecución
     size: cuenta total
+    hosts: Hosts de conexión
+    speed: Velocidad
   connections: Conexiones de red
   empty: No hay Tareas en Ejecución
   failed: Fallida
@@ -2784,12 +2786,12 @@ migrateMinecraft:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Entrar en el modo Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

@@ -442,12 +442,12 @@ commandPalette:
   empty: Typ om te zoeken.
   noResults: Geen resultaten.
   searching: Zoeken…
-  hintNavigate: navigeren
-  hintInvoke: uitvoeren
-  hintEnter: openen
-  hintBack: terug
-  hintClose: sluiten
-  hintAskAgent: vraag het aan de Assistent
+  hintNavigate: Navigeren
+  hintInvoke: Uitvoeren
+  hintEnter: Openen
+  hintBack: Terug
+  hintClose: Sluiten
+  hintAskAgent: Vraag het aan de Assistent
 feedback:
   channel: Kanalen
   description: Ik heb een bug gevonden of ik wil een suggestie doen
@@ -1366,7 +1366,7 @@ multiplayer:
   initiateConnection: Verbinding Initiëren
   joinConnection: Als uw peer al een verbinding heeft geïnitieerd, moet u de Verbinding Joinen.
   joinManual: Joinen
-  joinOrCreateGroup: Groep Joinen/Aanmaken
+  joinOrCreateGroup: Groep Joinen / Aanmaken
   joinOrCreateGroupHint: Krijg groepsid van je vrienden of maak een groep
   kernel: P2P Kernel
   kernelDescription: Gebruik native WebRTC of node-datachannel. Wissel alleen als uw p2p-verbinding soms het launchervenster laat crashen.
@@ -1837,10 +1837,10 @@ server:
   versionHint: De Minecraft Versie Om Te Pingen
   worldPreserve: Doelwereld behouden
 serverStatus:
-  nohost: §4Kan host niet vinden!
+  nohost: Kan host niet vinden!
   ping: Pingen...
-  refuse: §4Server weigert!
-  timeout: §4Verbinden met server timeout!
+  refuse: Server weigert!
+  timeout: Verbinden met server timeout!
 agent:
   accessRequiredHint: Neem een XMCL-abonnement of configureer je eigen AI-provider in de instellingen.
   subscribeXmcl: Abonneren op XMCL
@@ -1961,8 +1961,8 @@ setting:
   backgroundVideoDescription: Selecteer of wis video
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: sleep om het volume aan te passen
+  backgroundVideoVolume: Videovolume
+  backgroundVideoVolumeDescription: Sleep om het videovolume aan te passen
   changeRootLocation: Wijzigen
   checkUpdate: Controleer Update
   colorTheme:
@@ -2312,6 +2312,8 @@ task:
     queued: In Wachtrij
     running: Actieve verbinding
     size: totaal aantal
+    hosts: Verbindingshosts
+    speed: Snelheid
   connections: Netwerkverbindingen
   empty: Geen Actieve Taken
   failed: Mislukt
@@ -2683,12 +2685,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture-modus openen
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

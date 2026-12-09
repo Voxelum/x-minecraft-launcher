@@ -5,33 +5,24 @@
     :max-width="embedded ? 760 : undefined"
     :width="embedded ? 'calc(100% - 48px)' : undefined"
     hide-overlay
-    transition="dialog-bottom-transition"
+    transition="dialog-transition"
     scrollable
   >
     <v-stepper v-model="step" :class="{ 'multiplayer-desktop-dialog': embedded }">
       <v-stepper-header>
-        <v-stepper-item
-          :complete="step > 1"
-          :value="1"
-        >
+        <v-stepper-item :complete="step > 1" :value="1">
           {{ t('multiplayer.initiateConnection') }}
         </v-stepper-item>
 
         <v-divider />
 
-        <v-stepper-item
-          :complete="step > 2"
-          :editable="step > 2"
-          :value="2"
-        >
+        <v-stepper-item :complete="step > 2" :editable="step > 2" :value="2">
           {{ t('multiplayer.createLocalToken') }}
         </v-stepper-item>
 
         <v-divider />
 
-        <v-stepper-item
-          :value="3"
-        >
+        <v-stepper-item :value="3">
           {{ t('multiplayer.enterRemoteToken') }}
         </v-stepper-item>
       </v-stepper-header>
@@ -46,11 +37,7 @@
               </p>
             </div>
             <div class="flex-grow" />
-            <v-btn
-              color="primary"
-              variant="text"
-              @click="initiate"
-            >
+            <v-btn color="primary" variant="text" @click="initiate">
               {{ t('multiplayer.start') }}
             </v-btn>
           </div>
@@ -59,52 +46,27 @@
         <v-stepper-window-item :value="2">
           <div class="pa-4 flex flex-col gap-2">
             <div class="flex items-center justify-center gap-2">
-              <div
-                class="max-w-160"
-                v-html="t('multiplayer.gatheringIce')"
-              />
+              <div class="max-w-160" v-html="t('multiplayer.gatheringIce')" />
               <div class="flex-grow" />
-              <div
-                v-if="gatheringState !== 'complete'"
-                class="text-gray-400"
-              >
+              <div v-if="gatheringState !== 'complete'" class="text-gray-400">
                 {{ t('peerIceGatheringState.gathering') }}
-                <v-progress-circular
-                  class="ml-2"
-                  :width="1"
-                  :size="20"
-                  indeterminate
-                />
+                <v-progress-circular class="ml-2" :width="1" :size="20" indeterminate />
               </div>
             </div>
             <v-textarea
-              :value="localDescription"
+              v-model="localDescription"
               class="mt-4"
-              outlined
+              variant="outlined"
+              :clearable="false"
               readonly
               :label="t('multiplayer.localToken')"
               @mousedown="copyLocalDescription"
             />
             <div v-html="t('multiplayer.copyLocalHint')" />
             <div class="mt-3 flex items-center justify-center gap-2 text-amber-500">
-              <v-btn
-                :disabled="!canCopy"
-                variant="text"
-                @click="copyLocalDescription"
-              >
-                <v-icon
-                  v-if="!copied"
-                  start
-                >
-                  content_copy
-                </v-icon>
-                <v-icon
-                  v-else
-                  start
-                  color="success"
-                >
-                  check
-                </v-icon>
+              <v-btn :disabled="!canCopy" variant="text" @click="copyLocalDescription">
+                <v-icon v-if="!copied" start> content_copy </v-icon>
+                <v-icon v-else start color="success"> check </v-icon>
                 {{ copied ? t('multiplayer.copied') : t('multiplayer.copy') }}
               </v-btn>
               <div class="flex-grow" />
@@ -125,26 +87,18 @@
             {{ t('multiplayer.enterRemoteTokenHint') }}
             <v-textarea
               v-model="remoteDescription"
-              outlined
+              variant="outlined"
               class="mt-4 flex-grow-0"
               :label="t('multiplayer.enterRemoteToken')"
               :error="error"
               :error-messages="errorText"
             />
             <div class="flex mt-3">
-              <v-btn
-                variant="text"
-                @click="step--"
-              >
+              <v-btn variant="text" @click="step--">
                 {{ t('multiplayer.previous') }}
               </v-btn>
               <div class="flex-grow" />
-              <v-btn
-                color="primary"
-                :loading="connecting"
-                variant="text"
-                @click="connect"
-              >
+              <v-btn color="primary" :loading="connecting" variant="text" @click="connect">
                 {{ t('multiplayer.confirm') }}
               </v-btn>
             </div>
@@ -154,7 +108,7 @@
     </v-stepper>
   </v-dialog>
 </template>
-<script lang=ts setup>
+<script lang="ts" setup>
 import { useRefreshable } from '@/composables'
 import { kPeerState } from '@/composables/peers'
 import { injection } from '@/util/inject'
@@ -170,8 +124,10 @@ const { isShown, parameter } = useDialog('peer-initiate')
 
 const id = ref('')
 const gatheringState = computed(() => connection.value?.iceGatheringState)
-const connection = computed(() => connections.value.find(c => c.id === id.value))
-const localDescription = computed(() => connection.value ? (connection.value.localDescriptionSDP) : '')
+const connection = computed(() => connections.value.find((c) => c.id === id.value))
+const localDescription = computed(() =>
+  connection.value ? connection.value.localDescriptionSDP : '',
+)
 const canCopy = computed(() => !!localDescription.value)
 const localUrl = computed(() => createOfferAppUrl(localDescription.value, gameProfile.value.name))
 const { t } = useI18n()
@@ -229,10 +185,11 @@ const { refresh: connect, refreshing: connecting } = useRefreshable(async () => 
 const { refresh: initiate, refreshing: initiating } = useRefreshable(async () => {
   step.value += 1
   id.value = await _initiate()
-  setTimeout(() => { freeze.value = false }, 4000)
+  setTimeout(() => {
+    freeze.value = false
+  }, 4000)
   freeze.value = true
 })
-
 </script>
 
 <style>

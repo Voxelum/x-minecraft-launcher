@@ -1,6 +1,6 @@
-import { createRenderer, defineComponent, h, nextTick, provide } from 'vue'
+import { createRenderer, defineComponent, effectScope, h, nextTick, provide, ref } from 'vue'
 import { describe, expect, it } from 'vitest'
-import { kDialogModel, useDialog, useDialogModel, type DialogModelData } from './dialog'
+import { kDialogModel, useDialog, useDialogModel, useRetainedDialogs, type DialogModelData } from './dialog'
 
 class MemoryDialogChannel {
   static channels: MemoryDialogChannel[] = []
@@ -37,6 +37,49 @@ describe('dialog model', () => {
 
     expect(second.current.value.dialog).toBe('multiplayer-login')
     expect(MemoryDialogChannel.messages).toBe(1)
+  })
+
+  describe('lazy dialog lifecycle', () => {
+    it('retains a closing dialog until its leave transition finishes, even when another opens', () => {
+      const scope = effectScope()
+      scope.run(() => {
+        const current = ref('friends')
+        const lifecycle = useRetainedDialogs(current, { friends: {}, feedback: {} })
+        lifecycle.onMounted('friends')
+
+        current.value = 'feedback'
+        lifecycle.onMounted('feedback')
+        expect(lifecycle.dialogs.value).toEqual(['friends', 'feedback'])
+
+        lifecycle.onAfterLeave('friends')
+        expect(lifecycle.dialogs.value).toEqual(['feedback'])
+        current.value = ''
+        expect(lifecycle.dialogs.value).toEqual(['feedback'])
+        lifecycle.onAfterLeave('feedback')
+        expect(lifecycle.dialogs.value).toEqual([])
+      })
+      scope.stop()
+    })
+
+    it('keeps a reopened dialog and removes one closed before it mounted', () => {
+      const scope = effectScope()
+      scope.run(() => {
+        const current = ref('friends')
+        const lifecycle = useRetainedDialogs(current, { friends: {}, feedback: {} })
+        lifecycle.onMounted('friends')
+        current.value = ''
+        current.value = 'friends'
+        lifecycle.onAfterLeave('friends')
+        expect(lifecycle.dialogs.value).toEqual(['friends'])
+
+        current.value = 'feedback'
+        current.value = ''
+        expect(lifecycle.dialogs.value).toEqual(['friends'])
+        lifecycle.onAfterLeave('friends')
+        expect(lifecycle.dialogs.value).toEqual([])
+      })
+      scope.stop()
+    })
   })
 
   it('runs onShown when a dialog mounts after it was opened', () => {

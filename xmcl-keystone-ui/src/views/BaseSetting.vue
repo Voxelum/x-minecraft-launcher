@@ -10,6 +10,10 @@
         data-testid="base-setting-navigation"
         class="base-setting-sidebar"
         :aria-label="t('baseSetting.title', 2)"
+        :style="{
+          backgroundColor: cardColor,
+          backdropFilter: `blur(${blurCard}px)`,
+        }"
       >
         <div class="base-setting-sidebar__heading">
           <span class="base-setting-sidebar__eyebrow">{{ t('baseSetting.title') }}</span>
@@ -50,6 +54,10 @@
           align-tabs="center"
           color="primary"
           show-arrows
+          :style="{
+            backgroundColor: cardColor,
+            backdropFilter: `blur(${blurCard}px)`,
+          }"
           @update:model-value="(value) => navigate(value as string)"
         >
           <v-tab v-for="section in sections" :key="section.value" :value="section.value">
@@ -153,6 +161,9 @@ import BaseSettingModUpgradeDialog from './BaseSettingModUpgradeDialog.vue'
 import BaseSettingModrinthProject from './BaseSettingModrinthProject.vue'
 import { BaseSettingModUpgradeDialogKey } from '@/composables/instanceUpdate'
 import { useLatestBoundModrinthProject } from '@/composables/modrinthProjectBinding'
+import { kTheme } from '@/composables/theme'
+
+const { cardColor, blurCard } = injection(kTheme)
 
 const { name, instance, runtime } = injection(kInstance)
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
@@ -291,7 +302,7 @@ function updateCardSpan(card: HTMLElement) {
   const rowHeight = Number.parseFloat(style.gridAutoRows)
   const cardGap = Number.parseFloat(style.columnGap)
   if (!rowHeight || Number.isNaN(cardGap)) return
-  const span = Math.ceil((card.getBoundingClientRect().height + cardGap) / rowHeight)
+  const span = Math.ceil((card.offsetHeight + cardGap) / rowHeight)
   card.style.gridRowEnd = `span ${span}`
 }
 
@@ -445,7 +456,7 @@ useTutorial(computed(() => {
   min-width: 0;
   flex-direction: column;
   padding: 12px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   border-radius: 8px;
   background: rgba(var(--v-theme-surface), 0.78);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
@@ -480,8 +491,8 @@ useTutorial(computed(() => {
 
 .base-setting-sidebar__list {
   padding: 4px 0 !important;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 
 .base-setting-nav-item {

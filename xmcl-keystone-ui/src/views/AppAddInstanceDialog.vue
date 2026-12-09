@@ -8,14 +8,15 @@
   >
     <div class="surface-dialog-shell flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center px-6 pt-6 pb-4">
+      <div class="flex items-center px-4 pt-4 pb-3">
         <div class="flex items-center gap-3 flex-grow">
           <div
-            class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+            class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border border-primary/25"
             style="background-color: rgba(var(--v-theme-primary), 0.12)"
           >
             <v-icon size="22" color="primary">add</v-icon>
           </div>
+
           <div
             class="text-base font-bold tracking-tight"
             style="color: rgba(var(--v-theme-on-surface), 0.9)"
@@ -23,11 +24,13 @@
             <template v-if="steps[step - 1] === 'config'">
               {{ t('instances.add') }}
             </template>
+
             <template v-if="steps[step - 1] === 'server'">
               {{ t('AppAddInstanceDialog.serverTitle') }}
             </template>
           </div>
         </div>
+
         <div class="flex items-center gap-3">
           <v-btn-toggle
             v-if="steps[step - 1] === 'config' && hasMinecraftLicense && bedrockSupported"
@@ -50,6 +53,7 @@
               <v-icon start size="16">code</v-icon>
               {{ t('instances.editionJava') }}
             </v-btn>
+
             <v-btn
               data-testid="add-instance-edition-bedrock"
               value="bedrock"
@@ -60,6 +64,7 @@
               {{ t('instances.editionBedrock') }}
             </v-btn>
           </v-btn-toggle>
+
           <v-btn
             color="primary"
             variant="tonal"
@@ -70,15 +75,26 @@
             <v-icon start size="16">local_shipping</v-icon>
             {{ t('setting.migrateFromOther') }}
           </v-btn>
+
+          <v-btn
+            icon
+            size="small"
+            variant="text"
+            :aria-label="t('shared.close')"
+            class="text-medium-emphasis"
+            @click="quit"
+          >
+            <v-icon size="18">close</v-icon>
+          </v-btn>
         </div>
       </div>
 
-      <v-divider class="mx-6 opacity-20" />
+      <v-divider class="mx-4" />
 
       <div
         v-if="steps[step - 1] === 'config' && creation.data.edition === 'bedrock'"
-        class="px-6 pt-3 text-caption"
-        style="color: rgba(var(--v-theme-on-surface), 0.6);"
+        class="px-4 pt-3 text-caption"
+        style="color: rgba(var(--v-theme-on-surface), 0.6)"
       >
         {{ t('instances.editionBedrockHint') }}
       </div>
@@ -89,12 +105,13 @@
         variant="tonal"
         density="compact"
         rounded="lg"
-        class="mx-6 mt-4"
+        class="mx-4 mt-4"
       >
         <div class="flex items-center gap-3 flex-wrap">
           <span class="flex-grow">
             {{ t('modpackUpdateOrCreate.description', { name: existingInstance.name }) }}
           </span>
+
           <v-btn
             color="primary"
             variant="tonal"
@@ -136,13 +153,16 @@
           <StepServer v-if="tStep === 'server'" v-model:valid="valid" />
         </v-window-item>
       </v-window>
-      <v-divider class="mx-6 opacity-20" />
+
+      <v-divider class="mx-4" />
+
       <StepperFooter
-        class="px-6 pb-6 pt-4"
+        class="px-4 pb-4 pt-4"
         :disabled="!valid || loading || !creation.canCreate.value"
         :creating="loading"
         :next="step !== steps.length"
         :create="step === steps.length"
+        :cancel="false"
         @create="onCreate"
         @next="next"
         @quit="quit"
@@ -152,6 +172,7 @@
             location="top end"
             :offset="10"
             transition="slide-y-reverse-transition"
+            content-class="dialog-themed-menu"
           >
             <template #activator="{ props }">
               <v-btn
@@ -167,18 +188,15 @@
                 <v-icon end> arrow_drop_down </v-icon>
               </v-btn>
             </template>
-            <v-list min-width="320">
+
+            <v-list>
               <v-list-item
                 data-testid="add-instance-import-file"
                 :title="t('userSkin.localFile')"
                 :subtitle="t('importModpack.fromFileSubtitle')"
                 prepend-icon="folder_zip"
                 @click="onImportModpack"
-              >
-                <template #append>
-                  <span class="ml-3 text-xs opacity-70">.zip / .mrpack</span>
-                </template>
-              </v-list-item>
+              />
 
               <v-list-item
                 data-testid="add-instance-import-url"
@@ -190,6 +208,7 @@
             </v-list>
           </v-menu>
         </div>
+
         <div v-if="error" class="pointer-events-none left-0 flex w-full justify-center">
           <v-alert density="compact" variant="tonal" rounded="lg" class="w-[50%]" type="error">
             {{ errorText }}
@@ -197,7 +216,6 @@
         </div>
       </StepperFooter>
     </div>
-
   </v-dialog>
 </template>
 
@@ -405,7 +423,14 @@ const { isShown, show, hide } = useDialog(
         showImportUrl(param)
         return
       }
-    } else if (typeof param === 'string' && (param.startsWith('http://') || param.startsWith('https://') || param.startsWith('curseforge://') || param.startsWith('modrinth://') || param.startsWith('technic://'))) {
+    } else if (
+      typeof param === 'string' &&
+      (param.startsWith('http://') ||
+        param.startsWith('https://') ||
+        param.startsWith('curseforge://') ||
+        param.startsWith('modrinth://') ||
+        param.startsWith('technic://'))
+    ) {
       hide()
       showImportUrl(param)
       return
@@ -450,16 +475,26 @@ const { hasMinecraftLicense } = useHasMinecraftLicense()
 // Edition selector (in the dialog header). Only offered when the account is
 // licensed and the platform supports Bedrock.
 const bedrockSupported = ref(false)
-isSupported().then((v) => { bedrockSupported.value = v }).catch(() => { bedrockSupported.value = false })
+isSupported()
+  .then((v) => {
+    bedrockSupported.value = v
+  })
+  .catch(() => {
+    bedrockSupported.value = false
+  })
 
 // Fall back to the Java edition if the Bedrock option is no longer available
 // (e.g. the account lost its license or on unsupported platform), so the
 // mandatory toggle always has a valid selection.
-watch([hasMinecraftLicense, bedrockSupported], ([licensed, supported]) => {
-  if ((!licensed || !supported) && creation.data.edition === 'bedrock') {
-    creation.data.edition = 'java'
-  }
-}, { immediate: true })
+watch(
+  [hasMinecraftLicense, bedrockSupported],
+  ([licensed, supported]) => {
+    if ((!licensed || !supported) && creation.data.edition === 'bedrock') {
+      creation.data.edition = 'java'
+    }
+  },
+  { immediate: true },
+)
 
 const onEditionChange = (edition: InstanceEdition) => {
   creation.data.edition = edition ?? 'java'
@@ -596,7 +631,7 @@ const errorText = computed(() => {
   if (isException(ModpackException, err)) {
     if (err.exception.type === 'invalidModpack') {
       return t('errors.BadInstanceType', {
-        type: err.exception.path
+        type: err.exception.path,
       })
     } else if (err.exception.type === 'requireModpackAFile') {
       return 'errors.RequireModpackAFile'

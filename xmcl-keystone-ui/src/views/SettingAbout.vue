@@ -64,7 +64,7 @@
           </div>
         </div>
 
-        <v-divider class="my-6 opacity-20" />
+        <v-divider class="my-6" />
 
         <!-- Contributors Section -->
         <div class="mb-8">
@@ -93,7 +93,7 @@
           </div>
         </div>
 
-        <v-divider class="my-6 opacity-20" />
+        <v-divider class="my-6" />
 
         <!-- Sponsors Section -->
         <div>
@@ -283,10 +283,6 @@ const { data: contributors } = useSWRV<Contributor[]>(
   border-radius: var(--card-item-radius);
 }
 
-.debug-info::-webkit-scrollbar-track {
-  margin: 8px 0px;
-}
-
 .debug-info-code {
   color: rgba(var(--v-theme-on-surface), 0.85);
   max-height: 262px;
@@ -294,6 +290,10 @@ const { data: contributors } = useSWRV<Contributor[]>(
   overflow-y: auto;
   white-space: pre-wrap;
   word-break: break-all;
+}
+
+.debug-info-code::-webkit-scrollbar {
+  width: 6px;
 }
 
 .contributor-avatar {

@@ -1466,7 +1466,7 @@ multiplayer:
   initiateConnection: இணைப்பைத் தொடங்கு
   joinConnection: உங்கள் இணைப்பாளர் ஏற்கனவே இணைப்பைத் தொடங்கியிருந்தால், நீங்கள் இணைப்பில் சேர வேண்டும்.
   joinManual: சேர்
-  joinOrCreateGroup: குழுவில் சேர்/குழுவை உருவாக்கு
+  joinOrCreateGroup: குழுவில் சேர் / குழுவை உருவாக்கு
   joinOrCreateGroupHint: உங்கள் நண்பர்களிடமிருந்து குழு ஐடியைப் பெறவும் அல்லது ஒரு குழுவை உருவாக்கவும்
   kernel: P2P கெர்னல்
   kernelDescription: நேட்டிவ் WebRTC அல்லது node-datachannel இரண்டில் ஒன்றைப் பயன்படுத்தவும். உங்கள் P2P இணைப்பு எப்போதாவது லான்ச்சர் சாளரத்தை செயலிழக்கச் செய்யும்போது மட்டுமே இதை மாற்றவும்.
@@ -2000,10 +2000,10 @@ server:
   versionHint: பிங் செய்ய வேண்டிய Minecraft பதிப்பு
   worldPreserve: இலக்கு உலகத்தைப் பாதுகாக்கவும்
 serverStatus:
-  nohost: §4ஹோஸ்டைக் கண்டறிய முடியவில்லை!
+  nohost: ஹோஸ்டைக் கண்டறிய முடியவில்லை!
   ping: பிங் செய்யப்படுகிறது...
-  refuse: §4சேவையகம் மறுத்துவிட்டது!
-  timeout: §4சேவையக இணைப்பு காலாவதியானது!
+  refuse: சேவையகம் மறுத்துவிட்டது!
+  timeout: சேவையக இணைப்பு காலாவதியானது!
 setting:
   aboutLauncherNotice: இது அதிகாரப்பூர்வ MINECRAFT தயாரிப்பு அல்ல. MOJANG அல்லது MICROSOFT ஆல் அங்கீகரிக்கப்படவில்லை அல்லது அவற்றுடன் தொடர்புடையது அல்ல.
   about: பற்றி
@@ -2060,8 +2060,8 @@ setting:
   backgroundVideoDescription: வீடியோவைத் தேர்ந்தெடுக்கவும் அல்லது நீக்கவும்
   backgroundVideoUrl: வீடியோ URL
   backgroundVideoUrlPlaceholder: வீடியோவிற்கான HTTP/HTTPS URL-ஐ உள்ளிடவும்
-  backgroundVideoVolume: ஒலி அளவு
-  backgroundVideoVolumeDescription: ஒலி அளவை சரிசெய்ய இழுக்கவும்
+  backgroundVideoVolume: காணொலியின் ஒலி அளவு
+  backgroundVideoVolumeDescription: காணொலியின் ஒலி அளவை சரிசெய்ய இழுக்கவும்
   changeRootLocation: மாற்று
   checkUpdate: புதுப்பிப்பைச் சரிபார்
   colorTheme:
@@ -2417,6 +2417,8 @@ task:
     queued: வரிசையில் உள்ளது
     running: இணைப்பை இயக்குகிறது
     size: மொத்த எண்ணிக்கை
+    hosts: இணைப்பு ஹோஸ்ட்கள்
+    speed: வேகம்
   connections: பிணைய இணைப்புகள்
   empty: இயங்கும் பணிகள் எதுவும் இல்லை
   failed: தோல்வியடைந்தது
@@ -2727,12 +2729,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture பயன்முறையில் நுழை
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

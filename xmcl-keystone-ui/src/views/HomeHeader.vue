@@ -6,6 +6,7 @@
     }"
     :class="{
       compact,
+      'is-scrolled': scrolled,
     }"
     @transitionstart="onTransitionStart"
     @transitionend="onTransitionEnd"
@@ -90,6 +91,8 @@ import { kCompact } from '@/composables/scrollTop'
 import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
 
+defineProps<{ scrolled: boolean }>()
+
 const { name, runtime: version } = injection(kInstance)
 const { blurAppBar } = injection(kTheme)
 const { t } = useI18n()
@@ -143,12 +146,10 @@ const overcount = ref(0)
 /*
  * Faded backdrop so content scrolling underneath the sticky header is masked
  * instead of bleeding through the (otherwise transparent) header. The gradient
- * matches the global app-bar overlay color and lives in the header's own
- * stacking context (z-20), so it sits above the scrolling page content while
- * staying behind the header text (z-index: -1). The backdrop blur is masked
- * with the same gradient so it fades out smoothly instead of cutting off.
+ * lives in the header's own stacking context, above scrolling page content
+ * and behind the header text. The blur fades out instead of cutting off.
  */
-.header::before {
+.header.is-scrolled::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -162,7 +163,7 @@ const overcount = ref(0)
   mask-image: linear-gradient(black 40%, transparent);
 }
 
-.header.compact::before {
+.header.is-scrolled.compact::before {
   bottom: -20px;
 }
 

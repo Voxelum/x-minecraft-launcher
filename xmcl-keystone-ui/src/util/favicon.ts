@@ -2,6 +2,16 @@ import { ServerStatus } from '@xmcl/runtime-api'
 import { BuiltinImages } from '@/constant'
 import { InstanceData } from '@xmcl/instance'
 
+/** Convert a base64-encoded icon string to a data URL. If the input is already a data URL, it is returned as-is. */
+export function toDataUrl(icon?: string) {
+  if (!icon) return ''
+  return icon.startsWith('data:') ? icon : `data:image/png;base64,${icon}`
+}
+
+export function getServerFavicon(favicon?: string, savedIcon?: string) {
+  return toDataUrl(favicon || savedIcon)
+}
+
 export function getInstanceIcon(instance: InstanceData, status: ServerStatus | undefined) {
   if (status?.favicon && status?.favicon !== BuiltinImages.unknownServer) {
     return status?.favicon

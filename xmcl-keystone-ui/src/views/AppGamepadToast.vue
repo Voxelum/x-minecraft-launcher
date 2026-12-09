@@ -4,7 +4,7 @@
       <div
         v-if="toastShown"
         class="gp-hud-toast"
-        :class="toastType === 'connected' ? 'gp-hud-toast--connect' : 'gp-hud-toast--disconnect'"
+        :class="[themeClasses, toastType === 'connected' ? 'gp-hud-toast--connect' : 'gp-hud-toast--disconnect']"
       >
         <!-- Ambient outer glow -->
         <div
@@ -27,7 +27,7 @@
           <!-- Text block -->
           <div class="flex flex-col text-left min-w-0">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-white">
+              <span class="text-xs font-bold uppercase tracking-wider">
                 {{ toastType === 'connected' ? t('gamepad.connected') : t('gamepad.disconnected') }}
               </span>
               <span
@@ -37,7 +37,7 @@
             </div>
             <div
               v-if="padName"
-              class="text-xs text-white/60 font-medium truncate max-w-[260px]"
+              class="text-xs text-medium-emphasis font-medium truncate max-w-[260px]"
             >
               {{ padName }}
             </div>
@@ -52,8 +52,10 @@
 import { ref, watch, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useGamepad, vibrateGamepad } from '@/composables/gamepad'
+import { useTheme } from 'vuetify'
 
 const { t } = useI18n()
+const { themeClasses } = useTheme()
 const gamepad = useGamepad()
 
 const toastShown = ref(false)
@@ -118,10 +120,11 @@ onUnmounted(() => {
   gap: 12px;
   padding: 8px 18px 8px 12px;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.92);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: var(--color-card-bg, var(--surface-bg));
+  backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
+  color: rgb(var(--v-theme-on-surface));
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.15));
+  box-shadow: var(--surface-shadow);
 }
 
 .gp-hud-toast--connect .gp-hud-content {

@@ -3,75 +3,75 @@
     data-testid="command-palette"
     class="palette-card flex max-h-[75vh] w-full flex-col overflow-hidden"
   >
-      <v-progress-linear
-        :active="isSearchingMarket"
-        indeterminate
-        height="2"
-        color="primary"
-        class="palette-progress"
-      />
+    <v-progress-linear
+      :active="isSearchingMarket"
+      indeterminate
+      height="2"
+      color="primary"
+      class="palette-progress"
+    />
 
-      <v-divider />
-
-      <v-list
-        ref="resultsList"
-        density="compact"
-        nav
-        class="palette-list flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2"
-      >
-        <template v-if="recentResults.length > 0">
-          <div role="group" :aria-label="t('commandPalette.recent')">
-            <v-list-subheader>{{ t('commandPalette.recent') }}</v-list-subheader>
-            <v-list-item
-              v-for="(inst, idx) in recentResults"
-              :key="`recent-${inst.path}`"
-              :active="selectedIndex === idx"
-              :data-palette-index="idx"
-              :aria-label="`${inst.name} (Minecraft ${inst.runtime.minecraft})`"
-              @click="enterInstanceMenu(inst)"
-              @mouseenter="selectedIndex = idx"
+    <v-list
+      ref="resultsList"
+      density="compact"
+      nav
+      class="palette-list flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2"
+    >
+      <template v-if="recentResults.length > 0">
+        <div role="group" :aria-label="t('commandPalette.recent')">
+          <v-list-subheader>{{ t('commandPalette.recent') }}</v-list-subheader>
+          <v-list-item
+            v-for="(inst, idx) in recentResults"
+            :key="`recent-${inst.path}`"
+            :active="selectedIndex === idx"
+            :data-palette-index="idx"
+            :aria-label="`${inst.name} (Minecraft ${inst.runtime.minecraft})`"
+            @click="enterInstanceMenu(inst)"
+            @mouseenter="selectedIndex = idx"
+          >
+            <template #prepend>
+              <v-avatar size="36" rounded="lg" class="palette-avatar">
+                <v-img
+                  v-fallback-img="BuiltinImages.craftingTable"
+                  :src="getInstanceIcon(inst, undefined)"
+                />
+              </v-avatar>
+            </template>
+            <v-list-item-title>{{ inst.name }}</v-list-item-title>
+            <v-list-item-subtitle
+              >{{ inst.runtime.minecraft }} · {{ inst.path }}</v-list-item-subtitle
             >
-              <template #prepend>
-                <v-avatar size="36" rounded="lg" class="palette-avatar">
-                  <v-img
-                    v-fallback-img="BuiltinImages.craftingTable"
-                    :src="getInstanceIcon(inst, undefined)"
-                  />
-                </v-avatar>
-              </template>
-              <v-list-item-title>{{ inst.name }}</v-list-item-title>
-              <v-list-item-subtitle>{{ inst.runtime.minecraft }} · {{ inst.path }}</v-list-item-subtitle>
-              <template #append>
-                <v-icon size="small" color="primary" aria-hidden="true">arrow_right</v-icon>
-              </template>
-            </v-list-item>
-          </div>
-        </template>
+            <template #append>
+              <v-icon size="small" color="primary" aria-hidden="true">arrow_right</v-icon>
+            </template>
+          </v-list-item>
+        </div>
+      </template>
 
-        <template v-if="commandResults.length > 0">
-          <div role="group" :aria-label="t('commandPalette.commands')">
-            <v-list-subheader>{{ t('commandPalette.commands') }}</v-list-subheader>
-            <v-list-item
-              v-for="(c, idx) in commandResults"
-              :key="c.id"
-              :active="selectedIndex === recentResults.length + idx"
-              :data-palette-index="recentResults.length + idx"
-              @click="invoke(c)"
-              @mouseenter="selectedIndex = recentResults.length + idx"
-            >
-              <template #prepend>
-                <div class="palette-cmd-icon">
-                  <v-icon size="18">{{ c.ui?.icon || 'play_arrow' }}</v-icon>
-                </div>
-              </template>
-              <v-list-item-title>{{ c.title }}</v-list-item-title>
-              <v-list-item-subtitle>{{ c.description }}</v-list-item-subtitle>
-            </v-list-item>
-          </div>
-        </template>
+      <template v-if="commandResults.length > 0">
+        <div role="group" :aria-label="t('commandPalette.commands')">
+          <v-list-subheader>{{ t('commandPalette.commands') }}</v-list-subheader>
+          <v-list-item
+            v-for="(c, idx) in commandResults"
+            :key="c.id"
+            :active="selectedIndex === recentResults.length + idx"
+            :data-palette-index="recentResults.length + idx"
+            @click="invoke(c)"
+            @mouseenter="selectedIndex = recentResults.length + idx"
+          >
+            <template #prepend>
+              <div class="palette-cmd-icon">
+                <v-icon size="18">{{ c.ui?.icon || 'play_arrow' }}</v-icon>
+              </div>
+            </template>
+            <v-list-item-title>{{ c.title }}</v-list-item-title>
+            <v-list-item-subtitle>{{ c.description }}</v-list-item-subtitle>
+          </v-list-item>
+        </div>
+      </template>
 
-        <template v-if="settingsResults.length > 0">
-          <div role="group" :aria-label="t('setting.name', 2)">
+      <template v-if="settingsResults.length > 0">
+        <div role="group" :aria-label="t('setting.name', 2)">
           <v-list-subheader>{{ t('setting.name', 2) }}</v-list-subheader>
           <v-list-item
             v-for="(s, idx) in settingsResults"
@@ -115,10 +115,7 @@
                 @click.stop
                 @update:model-value="s.value = !!$event"
               />
-              <span
-                v-else
-                class="palette-select-current"
-              >
+              <span v-else class="palette-select-current">
                 <span class="text-caption text-medium-emphasis">
                   {{ s.items.find((i) => i.value === s.value)?.text ?? s.value }}
                 </span>
@@ -126,156 +123,188 @@
               </span>
             </template>
           </v-list-item>
-          </div>
-        </template>
+        </div>
+      </template>
 
-        <template v-if="pendingSetting && pendingSetting.kind === 'select'">
-          <v-list-subheader>{{ pendingSetting.title }}</v-list-subheader>
-          <v-list-item
-            v-for="(opt, idx) in settingOptionResults"
-            :key="opt.value || '__empty__'"
-            :active="selectedIndex === idx"
-            :data-palette-index="idx"
-            @click="applySettingOption(opt)"
-            @mouseenter="selectedIndex = idx"
-          >
-            <template #prepend>
-              <div class="palette-cmd-icon">
-                <v-icon
-                  size="18"
-                  :color="opt.value === pendingSetting.value ? 'primary' : undefined"
-                >
-                  {{ opt.value === pendingSetting.value ? 'radio_button_checked' : 'radio_button_unchecked' }}
-                </v-icon>
-              </div>
-            </template>
-            <v-list-item-title>{{ opt.text }}</v-list-item-title>
-          </v-list-item>
-        </template>
-
-        <template v-if="pendingInstance">
-          <v-list-subheader>{{ pendingInstance.name }}</v-list-subheader>
-          <v-list-item
-            :active="selectedIndex === 0"
-            data-palette-index="0"
-            data-testid="command-palette-instance-select"
-            @click="selectInstance(pendingInstance)"
-            @mouseenter="selectedIndex = 0"
-          >
-            <template #prepend>
-              <div class="palette-cmd-icon">
-                <v-icon size="18">open_in_new</v-icon>
-              </div>
-            </template>
-            <v-list-item-title>{{ t('setting.select') }}</v-list-item-title>
-            <v-list-item-subtitle>{{ pendingInstance.runtime.minecraft }} · {{ pendingInstance.path }}</v-list-item-subtitle>
-          </v-list-item>
-          <v-list-item
-            :active="selectedIndex === 1"
-            data-palette-index="1"
-            data-testid="command-palette-instance-launch"
-            @click="launchInstance(pendingInstance)"
-            @mouseenter="selectedIndex = 1"
-          >
-            <template #prepend>
-              <div class="palette-cmd-icon">
-                <v-icon size="18">play_arrow</v-icon>
-              </div>
-            </template>
-            <v-list-item-title>{{ t('launch.launch') }}</v-list-item-title>
-            <v-list-item-subtitle>{{ pendingInstance.runtime.minecraft }} · {{ pendingInstance.path }}</v-list-item-subtitle>
-          </v-list-item>
-          <v-list-item
-            :active="selectedIndex === 2"
-            data-palette-index="2"
-            data-testid="command-palette-instance-duplicate"
-            @click="duplicateInstance(pendingInstance)"
-            @mouseenter="selectedIndex = 2"
-          >
-            <template #prepend>
-              <div class="palette-cmd-icon">
-                <v-icon size="18">file_copy</v-icon>
-              </div>
-            </template>
-            <v-list-item-title>{{ t('instance.duplicate') }}</v-list-item-title>
-            <v-list-item-subtitle>{{ pendingInstance.runtime.minecraft }} · {{ pendingInstance.path }}</v-list-item-subtitle>
-          </v-list-item>
-          <v-list-item
-            :active="selectedIndex === 3"
-            data-palette-index="3"
-            data-testid="command-palette-instance-delete"
-            @click="deleteInstance(pendingInstance)"
-            @mouseenter="selectedIndex = 3"
-          >
-            <template #prepend>
-              <div class="palette-cmd-icon">
-                <v-icon size="18" color="error">delete</v-icon>
-              </div>
-            </template>
-            <v-list-item-title>{{ t('instance.delete') }}</v-list-item-title>
-            <v-list-item-subtitle>{{ pendingInstance.runtime.minecraft }} · {{ pendingInstance.path }}</v-list-item-subtitle>
-          </v-list-item>
-        </template>
-
-        <template v-if="instanceResults.length > 0">
-          <div role="group" :aria-label="t('commandPalette.instances')">
-            <v-list-subheader>{{ t('commandPalette.instances') }}</v-list-subheader>
-            <v-list-item
-              v-for="(inst, idx) in instanceResults"
-              :key="inst.path"
-              data-testid="command-palette-instance"
-              :active="selectedIndex === recentResults.length + commandResults.length + settingsResults.length + idx"
-              :data-palette-index="recentResults.length + commandResults.length + settingsResults.length + idx"
-              :aria-label="`${pendingInstanceAction ? `${instanceActionLabel}: ` : ''}${inst.name} (Minecraft ${inst.runtime.minecraft})`"
-              @click="pendingInstanceAction ? launchInstance(inst) : enterInstanceMenu(inst)"
-              @mouseenter="selectedIndex = recentResults.length + commandResults.length + settingsResults.length + idx"
-            >
-              <template #prepend>
-                <v-avatar size="36" rounded="lg" class="palette-avatar">
-                  <v-img
-                    v-fallback-img="BuiltinImages.craftingTable"
-                    :src="getInstanceIcon(inst, undefined)"
-                  />
-                </v-avatar>
-              </template>
-              <v-list-item-title>{{ inst.name }}</v-list-item-title>
-              <v-list-item-subtitle>{{ inst.runtime.minecraft }} · {{ inst.path }}</v-list-item-subtitle>
-              <template #append>
-                <v-icon
-                  size="small"
-                  :color="pendingInstanceAction ? instanceActionColor : 'primary'"
-                  aria-hidden="true"
-                >
-                  {{ pendingInstanceAction ? instanceActionIcon : 'arrow_right' }}
-                </v-icon>
-              </template>
-            </v-list-item>
-          </div>
-        </template>
-
+      <template v-if="pendingSetting && pendingSetting.kind === 'select'">
+        <v-list-subheader>{{ pendingSetting.title }}</v-list-subheader>
         <v-list-item
-          v-if="showAiResult"
-          :active="selectedIndex === preMarketResultCount"
-          :data-palette-index="preMarketResultCount"
-          data-testid="command-palette-ask-ai"
-          :aria-label="`${t('agent.title')}: ${query.trim()}`"
-          @click="askAi"
-          @mouseenter="selectedIndex = preMarketResultCount"
+          v-for="(opt, idx) in settingOptionResults"
+          :key="opt.value || '__empty__'"
+          :active="selectedIndex === idx"
+          :data-palette-index="idx"
+          @click="applySettingOption(opt)"
+          @mouseenter="selectedIndex = idx"
         >
           <template #prepend>
-            <div class="palette-cmd-icon palette-ai-icon">
-              <v-icon size="18">smart_toy</v-icon>
+            <div class="palette-cmd-icon">
+              <v-icon size="18" :color="opt.value === pendingSetting.value ? 'primary' : undefined">
+                {{
+                  opt.value === pendingSetting.value
+                    ? 'radio_button_checked'
+                    : 'radio_button_unchecked'
+                }}
+              </v-icon>
             </div>
           </template>
-          <v-list-item-title>{{ t('agent.title') }}</v-list-item-title>
-          <v-list-item-subtitle class="palette-ai-query">{{ query.trim() }}</v-list-item-subtitle>
-          <template #append>
-            <span class="text-caption text-medium-emphasis">{{ t('commandPalette.hintInvoke') }}</span>
-          </template>
+          <v-list-item-title>{{ opt.text }}</v-list-item-title>
         </v-list-item>
+      </template>
 
-        <template v-if="!pendingInstanceAction && !pendingInstancePath && !pendingSettingId && modrinthResults.length > 0">
-          <div role="group" :aria-label="t('commandPalette.modrinth')">
+      <template v-if="pendingInstance">
+        <v-list-subheader>{{ pendingInstance.name }}</v-list-subheader>
+        <v-list-item
+          :active="selectedIndex === 0"
+          data-palette-index="0"
+          data-testid="command-palette-instance-select"
+          @click="selectInstance(pendingInstance)"
+          @mouseenter="selectedIndex = 0"
+        >
+          <template #prepend>
+            <div class="palette-cmd-icon">
+              <v-icon size="18">open_in_new</v-icon>
+            </div>
+          </template>
+          <v-list-item-title>{{ t('setting.select') }}</v-list-item-title>
+          <v-list-item-subtitle
+            >{{ pendingInstance.runtime.minecraft }} ·
+            {{ pendingInstance.path }}</v-list-item-subtitle
+          >
+        </v-list-item>
+        <v-list-item
+          :active="selectedIndex === 1"
+          data-palette-index="1"
+          data-testid="command-palette-instance-launch"
+          @click="launchInstance(pendingInstance)"
+          @mouseenter="selectedIndex = 1"
+        >
+          <template #prepend>
+            <div class="palette-cmd-icon">
+              <v-icon size="18">play_arrow</v-icon>
+            </div>
+          </template>
+          <v-list-item-title>{{ t('launch.launch') }}</v-list-item-title>
+          <v-list-item-subtitle
+            >{{ pendingInstance.runtime.minecraft }} ·
+            {{ pendingInstance.path }}</v-list-item-subtitle
+          >
+        </v-list-item>
+        <v-list-item
+          :active="selectedIndex === 2"
+          data-palette-index="2"
+          data-testid="command-palette-instance-duplicate"
+          @click="duplicateInstance(pendingInstance)"
+          @mouseenter="selectedIndex = 2"
+        >
+          <template #prepend>
+            <div class="palette-cmd-icon">
+              <v-icon size="18">file_copy</v-icon>
+            </div>
+          </template>
+          <v-list-item-title>{{ t('instance.duplicate') }}</v-list-item-title>
+          <v-list-item-subtitle
+            >{{ pendingInstance.runtime.minecraft }} ·
+            {{ pendingInstance.path }}</v-list-item-subtitle
+          >
+        </v-list-item>
+        <v-list-item
+          :active="selectedIndex === 3"
+          data-palette-index="3"
+          data-testid="command-palette-instance-delete"
+          @click="deleteInstance(pendingInstance)"
+          @mouseenter="selectedIndex = 3"
+        >
+          <template #prepend>
+            <div class="palette-cmd-icon">
+              <v-icon size="18" color="error">delete</v-icon>
+            </div>
+          </template>
+          <v-list-item-title>{{ t('instance.delete') }}</v-list-item-title>
+          <v-list-item-subtitle
+            >{{ pendingInstance.runtime.minecraft }} ·
+            {{ pendingInstance.path }}</v-list-item-subtitle
+          >
+        </v-list-item>
+      </template>
+
+      <template v-if="instanceResults.length > 0">
+        <div role="group" :aria-label="t('commandPalette.instances')">
+          <v-list-subheader>{{ t('commandPalette.instances') }}</v-list-subheader>
+          <v-list-item
+            v-for="(inst, idx) in instanceResults"
+            :key="inst.path"
+            data-testid="command-palette-instance"
+            :active="
+              selectedIndex ===
+              recentResults.length + commandResults.length + settingsResults.length + idx
+            "
+            :data-palette-index="
+              recentResults.length + commandResults.length + settingsResults.length + idx
+            "
+            :aria-label="`${pendingInstanceAction ? `${instanceActionLabel}: ` : ''}${inst.name} (Minecraft ${inst.runtime.minecraft})`"
+            @click="pendingInstanceAction ? launchInstance(inst) : enterInstanceMenu(inst)"
+            @mouseenter="
+              selectedIndex =
+                recentResults.length + commandResults.length + settingsResults.length + idx
+            "
+          >
+            <template #prepend>
+              <v-avatar size="36" rounded="lg" class="palette-avatar">
+                <v-img
+                  v-fallback-img="BuiltinImages.craftingTable"
+                  :src="getInstanceIcon(inst, undefined)"
+                />
+              </v-avatar>
+            </template>
+            <v-list-item-title>{{ inst.name }}</v-list-item-title>
+            <v-list-item-subtitle
+              >{{ inst.runtime.minecraft }} · {{ inst.path }}</v-list-item-subtitle
+            >
+            <template #append>
+              <v-icon
+                size="small"
+                :color="pendingInstanceAction ? instanceActionColor : 'primary'"
+                aria-hidden="true"
+              >
+                {{ pendingInstanceAction ? instanceActionIcon : 'arrow_right' }}
+              </v-icon>
+            </template>
+          </v-list-item>
+        </div>
+      </template>
+
+      <v-list-item
+        v-if="showAiResult"
+        :active="selectedIndex === preMarketResultCount"
+        :data-palette-index="preMarketResultCount"
+        data-testid="command-palette-ask-ai"
+        :aria-label="`${t('agent.title')}: ${query.trim()}`"
+        @click="askAi"
+        @mouseenter="selectedIndex = preMarketResultCount"
+      >
+        <template #prepend>
+          <div class="palette-cmd-icon palette-ai-icon">
+            <v-icon size="18">smart_toy</v-icon>
+          </div>
+        </template>
+        <v-list-item-title>{{ t('agent.title') }}</v-list-item-title>
+        <v-list-item-subtitle class="palette-ai-query">{{ query.trim() }}</v-list-item-subtitle>
+        <template #append>
+          <span class="text-caption text-medium-emphasis">{{
+            t('commandPalette.hintInvoke')
+          }}</span>
+        </template>
+      </v-list-item>
+
+      <template
+        v-if="
+          !pendingInstanceAction &&
+          !pendingInstancePath &&
+          !pendingSettingId &&
+          modrinthResults.length > 0
+        "
+      >
+        <div role="group" :aria-label="t('commandPalette.modrinth')">
           <v-list-subheader>{{ t('commandPalette.modrinth') }}</v-list-subheader>
           <v-list-item
             v-for="(p, idx) in modrinthResults"
@@ -305,76 +334,81 @@
               </v-chip>
             </template>
           </v-list-item>
-          </div>
-        </template>
+        </div>
+      </template>
 
-        <v-list-item
-          v-if="!hasAnyResult && !isSearchingMarket"
-          disabled
-        >
-          <v-list-item-title class="text-medium-emphasis">
-            {{ query.trim() ? t('commandPalette.noResults') : t('commandPalette.empty') }}
-          </v-list-item-title>
-        </v-list-item>
-      </v-list>
+      <v-list-item v-if="!hasAnyResult && !isSearchingMarket" disabled>
+        <v-list-item-title class="text-medium-emphasis">
+          {{ query.trim() ? t('commandPalette.noResults') : t('commandPalette.empty') }}
+        </v-list-item-title>
+      </v-list-item>
+    </v-list>
 
-      <Teleport v-if="isShown" defer to="#omni-mode-specific-controls">
-      <div class="palette-footer text-medium-emphasis text-caption flex w-full items-center gap-2 flex-wrap">
-        <template v-if="gamepadActive">
-          <span class="palette-footer__group">
-            <kbd class="gp-btn__key">D-Pad</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintNavigate') }}</span>
-          </span>
-          <span class="palette-footer__group">
-            <kbd class="gp-btn__key">{{ buttonA }}</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintInvoke') }}</span>
-          </span>
-          <span v-if="pendingInstanceAction || pendingInstancePath || pendingSettingId" class="palette-footer__group">
-            <kbd class="gp-btn__key">D-Pad ←</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintBack') }}</span>
-          </span>
-          <span v-else-if="isSelectedCommandMultiStep" class="palette-footer__group">
-            <kbd class="gp-btn__key">D-Pad →</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintEnter') }}</span>
-          </span>
-          <span class="palette-footer__group">
-            <kbd class="gp-btn__key">{{ buttonB }}</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintClose') }}</span>
-          </span>
-          <v-spacer />
-          <span class="palette-footer__group">
-            <kbd class="gp-btn__key">{{ labels.menu }}</kbd>
-          </span>
-        </template>
-        <template v-else>
-          <span class="palette-footer__group">
-            <kbd>↑</kbd><kbd>↓</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintNavigate') }}</span>
-          </span>
-          <span class="palette-footer__group">
-            <kbd>Enter</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintInvoke') }}</span>
-          </span>
-          <span v-if="pendingInstanceAction || pendingInstancePath || pendingSettingId" class="palette-footer__group">
-            <kbd>←</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintBack') }}</span>
-          </span>
-          <span v-else-if="isSelectedCommandMultiStep" class="palette-footer__group">
-            <kbd>→</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintEnter') }}</span>
-          </span>
-          <span class="palette-footer__group">
-            <kbd>Esc</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintClose') }}</span>
-          </span>
-          <v-spacer />
-          <span v-if="canAskAi" class="palette-footer__group">
-            <kbd>Alt</kbd><kbd>Enter</kbd>
-            <span class="palette-footer__label">{{ t('commandPalette.hintAskAgent') }}</span>
-          </span>
-        </template>
+    <Teleport v-if="isShown" defer to="#omni-mode-specific-controls">
+      <div class="flex w-full items-center flex-wrap">
+        <div class="palette-footer text-medium-emphasis text-caption flex w-full gap-2 flex-wrap">
+          <template v-if="gamepadActive">
+            <span class="palette-footer__group">
+              <kbd class="gp-btn__key">D-Pad</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintNavigate') }}</span>
+            </span>
+            <span class="palette-footer__group">
+              <kbd class="gp-btn__key">{{ buttonA }}</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintInvoke') }}</span>
+            </span>
+            <span
+              v-if="pendingInstanceAction || pendingInstancePath || pendingSettingId"
+              class="palette-footer__group"
+            >
+              <kbd class="gp-btn__key">D-Pad ←</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintBack') }}</span>
+            </span>
+            <span v-else-if="isSelectedCommandMultiStep" class="palette-footer__group">
+              <kbd class="gp-btn__key">D-Pad →</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintEnter') }}</span>
+            </span>
+            <span class="palette-footer__group">
+              <kbd class="gp-btn__key">{{ buttonB }}</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintClose') }}</span>
+            </span>
+            <v-spacer />
+            <span class="palette-footer__group">
+              <kbd class="gp-btn__key">{{ labels.menu }}</kbd>
+            </span>
+          </template>
+          <template v-else>
+            <span class="palette-footer__group">
+              <kbd>↑</kbd><kbd>↓</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintNavigate') }}</span>
+            </span>
+            <span class="palette-footer__group">
+              <kbd>Enter</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintInvoke') }}</span>
+            </span>
+            <span
+              v-if="pendingInstanceAction || pendingInstancePath || pendingSettingId"
+              class="palette-footer__group"
+            >
+              <kbd>←</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintBack') }}</span>
+            </span>
+            <span v-else-if="isSelectedCommandMultiStep" class="palette-footer__group">
+              <kbd>→</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintEnter') }}</span>
+            </span>
+            <span class="palette-footer__group">
+              <kbd>Esc</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintClose') }}</span>
+            </span>
+            <v-spacer />
+            <span v-if="canAskAi" class="palette-footer__group">
+              <kbd>Alt</kbd><kbd>Enter</kbd>
+              <span class="palette-footer__label">{{ t('commandPalette.hintAskAgent') }}</span>
+            </span>
+          </template>
+        </div>
       </div>
-      </Teleport>
+    </Teleport>
   </v-card>
 </template>
 
@@ -407,11 +441,14 @@ import { useRouter } from 'vue-router'
 import { useRtl } from 'vuetify'
 import './gamepad.css'
 
-const props = withDefaults(defineProps<{
-  agentEnabled?: boolean
-}>(), {
-  agentEnabled: true,
-})
+const props = withDefaults(
+  defineProps<{
+    agentEnabled?: boolean
+  }>(),
+  {
+    agentEnabled: true,
+  },
+)
 
 const agentEnabled = computed(() => props.agentEnabled)
 
@@ -464,9 +501,7 @@ function hide() {
 }
 
 // ── Internal commands ────────────────────────────────────────────────────────
-const allCommands = computed(() =>
-  host.list()
-)
+const allCommands = computed(() => host.list())
 
 function fuzzyMatches(haystack: string, needle: string): boolean {
   if (!needle) return true
@@ -483,9 +518,9 @@ function fuzzyMatches(haystack: string, needle: string): boolean {
 const commandResults = computed(() => {
   if (pendingInstanceAction.value || pendingInstancePath.value || pendingSettingId.value) return []
   const q = query.value.trim()
-  return allCommands.value.filter((c) =>
-    fuzzyMatches(c.title, q) || fuzzyMatches(c.id, q),
-  ).slice(0, 8)
+  return allCommands.value
+    .filter((c) => fuzzyMatches(c.title, q) || fuzzyMatches(c.id, q))
+    .slice(0, 8)
 })
 
 // ── Recent instances ((default view only) ─────────────────────────────────────
@@ -511,12 +546,15 @@ const settingsResults = computed<SettingsSearchItem[]>(() => {
   if (pendingInstanceAction.value || pendingInstancePath.value || pendingSettingId.value) return []
   const q = query.value.trim()
   if (!q) return []
-  return settingsItems.value.filter((it) =>
-    fuzzyMatches(it.title, q) ||
-    fuzzyMatches(it.id, q) ||
-    fuzzyMatches(it.keywords, q) ||
-    fuzzyMatches(it.description, q),
-  ).slice(0, 8)
+  return settingsItems.value
+    .filter(
+      (it) =>
+        fuzzyMatches(it.title, q) ||
+        fuzzyMatches(it.id, q) ||
+        fuzzyMatches(it.keywords, q) ||
+        fuzzyMatches(it.description, q),
+    )
+    .slice(0, 8)
 })
 
 const settingOptionResults = computed(() => {
@@ -524,9 +562,7 @@ const settingOptionResults = computed(() => {
   if (!cur || cur.kind !== 'select') return [] as { text: string; value: string }[]
   const q = query.value.trim()
   if (!q) return cur.items
-  return cur.items.filter((it) =>
-    fuzzyMatches(it.text, q) || fuzzyMatches(it.value, q),
-  )
+  return cur.items.filter((it) => fuzzyMatches(it.text, q) || fuzzyMatches(it.value, q))
 })
 
 // ── Instance results ─────────────────────────────────────────────────────────
@@ -540,9 +576,7 @@ const instanceResults = computed(() => {
   const q = query.value.trim()
   if (pendingSettingId.value || pendingInstancePath.value) return []
   if (!pendingInstanceAction.value && !q) return []
-  const filtered = sorted.filter((i) =>
-    !q || fuzzyMatches(i.name, q) || fuzzyMatches(i.path, q),
-  )
+  const filtered = sorted.filter((i) => !q || fuzzyMatches(i.name, q) || fuzzyMatches(i.path, q))
   return pendingInstanceAction.value ? filtered : filtered.slice(0, 5)
 })
 
@@ -580,21 +614,24 @@ watch(debouncedQuery, async (q) => {
 })
 
 // ── Selection / invocation ───────────────────────────────────────────────────
-const preMarketResultCount = computed(() =>
-  recentResults.value.length + commandResults.value.length + settingsResults.value.length + instanceResults.value.length,
+const preMarketResultCount = computed(
+  () =>
+    recentResults.value.length +
+    commandResults.value.length +
+    settingsResults.value.length +
+    instanceResults.value.length,
 )
-const normalResultCount = computed(() =>
-  preMarketResultCount.value + modrinthResults.value.length,
-)
+const normalResultCount = computed(() => preMarketResultCount.value + modrinthResults.value.length)
 const showAiResult = computed(() => {
   if (!canAskAi.value) return false
   return query.value.trim().length >= 2
 })
-const canAskAi = computed(() =>
-  agentEnabled.value &&
-  !pendingInstanceAction.value &&
-  !pendingInstancePath.value &&
-  !pendingSettingId.value,
+const canAskAi = computed(
+  () =>
+    agentEnabled.value &&
+    !pendingInstanceAction.value &&
+    !pendingInstancePath.value &&
+    !pendingSettingId.value,
 )
 
 const totalResultCount = computed(() => {
@@ -605,9 +642,21 @@ const totalResultCount = computed(() => {
 })
 const hasAnyResult = computed(() => totalResultCount.value > 0)
 
-watch([recentResults, commandResults, settingsResults, instanceResults, modrinthResults, settingOptionResults, pendingInstancePath, showAiResult], () => {
-  if (selectedIndex.value >= totalResultCount.value) selectedIndex.value = 0
-})
+watch(
+  [
+    recentResults,
+    commandResults,
+    settingsResults,
+    instanceResults,
+    modrinthResults,
+    settingOptionResults,
+    pendingInstancePath,
+    showAiResult,
+  ],
+  () => {
+    if (selectedIndex.value >= totalResultCount.value) selectedIndex.value = 0
+  },
+)
 
 function moveSelection(delta: number) {
   const total = totalResultCount.value
@@ -719,10 +768,14 @@ async function openModrinthProject(p: SearchResultHit) {
 
 function localPageForProjectType(type: string): string | undefined {
   switch (type) {
-    case 'mod': return '/mods'
-    case 'resourcepack': return '/resourcepacks'
-    case 'shader': return '/shaderpacks'
-    default: return undefined
+    case 'mod':
+      return '/mods'
+    case 'resourcepack':
+      return '/resourcepacks'
+    case 'shader':
+      return '/shaderpacks'
+    default:
+      return undefined
   }
 }
 
@@ -783,8 +836,13 @@ function invokeSelected() {
     }
   } else if (showAiResult.value && idx === preMarketResultCount.value) {
     askAi()
-  } else if (idx < preMarketResultCount.value + (showAiResult.value ? 1 : 0) + modrinthResults.value.length) {
-    openModrinthProject(modrinthResults.value[idx - preMarketResultCount.value - (showAiResult.value ? 1 : 0)])
+  } else if (
+    idx <
+    preMarketResultCount.value + (showAiResult.value ? 1 : 0) + modrinthResults.value.length
+  ) {
+    openModrinthProject(
+      modrinthResults.value[idx - preMarketResultCount.value - (showAiResult.value ? 1 : 0)],
+    )
   }
 }
 
@@ -812,12 +870,19 @@ function getProjectTypeLabel(type: string) {
   return te(key) ? t(key) : type
 }
 
-const instanceActionIcon = computed(() => pendingInstanceAction.value === 'instance.delete' ? 'delete' : 'play_arrow')
-const instanceActionColor = computed(() => pendingInstanceAction.value === 'instance.delete' ? 'error' : 'primary')
-const instanceActionLabel = computed(() => pendingInstanceAction.value === 'instance.delete' ? t('delete.yes') : t('launch.launch'))
+const instanceActionIcon = computed(() =>
+  pendingInstanceAction.value === 'instance.delete' ? 'delete' : 'play_arrow',
+)
+const instanceActionColor = computed(() =>
+  pendingInstanceAction.value === 'instance.delete' ? 'error' : 'primary',
+)
+const instanceActionLabel = computed(() =>
+  pendingInstanceAction.value === 'instance.delete' ? t('delete.yes') : t('launch.launch'),
+)
 
 const isSelectedCommandMultiStep = computed(() => {
-  if (pendingInstanceAction.value || pendingInstancePath.value || pendingSettingId.value) return false
+  if (pendingInstanceAction.value || pendingInstancePath.value || pendingSettingId.value)
+    return false
   const recentLen = recentResults.value.length
   const cmdLen = commandResults.value.length
   if (selectedIndex.value < recentLen) return true
@@ -869,7 +934,8 @@ function onArrowLeft(e: KeyboardEvent) {
   if (!pendingInstanceAction.value && !pendingInstancePath.value && !pendingSettingId.value) return
   const target = e.target as HTMLInputElement | null
   // Allow normal cursor movement when there's text and the cursor isn't at the start.
-  if (!pendingInstancePath.value && target && target.value && (target.selectionStart ?? 0) > 0) return
+  if (!pendingInstancePath.value && target && target.value && (target.selectionStart ?? 0) > 0)
+    return
   e.preventDefault()
   pendingInstanceAction.value = undefined
   pendingInstancePath.value = undefined
@@ -904,6 +970,13 @@ defineExpose({
   width: 720px;
   max-width: 100%;
   border-radius: 18px;
+  background: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
+  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
+}
+
+.palette-list {
+  background: transparent;
 }
 
 .palette-progress {
@@ -915,7 +988,9 @@ defineExpose({
   border-radius: 12px;
   margin-bottom: 2px;
   min-height: 48px;
-  transition: background-color 120ms ease, transform 120ms ease;
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease;
 }
 
 .palette-list :deep(.v-list-subheader) {
@@ -1021,6 +1096,13 @@ defineExpose({
 .palette-footer__label {
   margin-left: 2px;
   opacity: 0.8;
+}
+
+.palette-footer .gp-btn__key {
+  width: auto;
+  min-width: 22px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 kbd {

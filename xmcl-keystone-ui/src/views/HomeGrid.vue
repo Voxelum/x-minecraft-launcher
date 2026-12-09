@@ -8,6 +8,7 @@
           </v-btn>
         </div>
       </template>
+
       <v-list density="compact">
         <v-list-item
           v-for="card in hiddenCards"
@@ -21,6 +22,7 @@
         </v-list-item>
       </v-list>
     </v-menu>
+
     <GridLayout
       v-else
       class="z-1"
@@ -51,28 +53,35 @@
         @resized="onResized"
       >
         <HomeModCard v-if="isType(item.i, CardType.Mod)" />
+
         <HomeResourcePacksCard
           v-else-if="isType(item.i, CardType.ResourcePack)"
           :row-count="resourcePackRowCount"
           :row="item.h - 4"
         />
+
         <HomeShaderPackCard v-else-if="isType(item.i, CardType.ShaderPack)" />
+
         <HomeBlueprintCard v-else-if="isType(item.i, CardType.Blueprint)" />
+
         <HomeSavesCard
           v-else-if="isType(item.i, CardType.Save)"
           :row-count="saveRowCount"
           :row="item.h - 4"
         />
+
         <HomeScreenshotCard
           v-else-if="isType(item.i, CardType.Screenshots)"
           :height="screenshotHeight"
           :instance="instance"
           persistent
         />
+
         <HomeServerCard
           v-else-if="isType(item.i, CardType.Server)"
           :server-key="getParam(item.i)"
         />
+
         <HomeWorldCard v-else-if="isType(item.i, CardType.World)" :world="getParam(item.i)" />
       </GridItem>
     </GridLayout>

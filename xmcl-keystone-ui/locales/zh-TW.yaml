@@ -1412,7 +1412,7 @@ multiplayer:
   initiateConnection: 發起連線
   joinConnection: 如果您的聯機夥伴已經建立了連線，您需要選擇加入連結。
   joinManual: 加入連線
-  joinOrCreateGroup: 加入/建立群組
+  joinOrCreateGroup: 加入 / 建立群組
   joinOrCreateGroupHint: 從您的聯機夥伴那獲得群組 ID 或自己建立一個群組
   kernel: P2P 核心
   kernelDescription: |-
@@ -2107,7 +2107,7 @@ setting:
   backgroundVideoUrl: 視頻網址
   backgroundVideoUrlPlaceholder: 輸入視頻的 HTTP/HTTPS URL
   backgroundVideoVolume: 影片音量
-  backgroundVideoVolumeDescription: 拖動以調整音量
+  backgroundVideoVolumeDescription: 拖動以調整影片音量
   changeRootLocation: 變更
   checkUpdate: 檢查更新
   colorTheme:
@@ -2460,6 +2460,8 @@ task:
     queued: 排隊中
     running: 連線中
     size: 總數
+    hosts: 連線主機
+    speed: 速度
   connections: 網路連線
   empty: 目前沒有執行中的任務
   failed: 失敗
@@ -2838,12 +2840,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: 進入 Big Picture 模式
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

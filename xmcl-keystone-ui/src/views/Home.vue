@@ -6,6 +6,7 @@
     v-context-menu="isFocus ? getFocusBackgroundMenu : undefined"
   >
     <HomeCriticalError />
+
     <transition name="slide-y-reverse-transition" mode="out-in">
       <div v-if="!isFocus" class="mx-3 relative">
         <Transition name="slide-y-reverse-transition">
@@ -20,35 +21,42 @@
             >
               <v-icon aria-hidden="true"> keyboard_arrow_down </v-icon>
             </v-btn>
+
             <v-divider class="divider mx-0" />
           </div>
         </Transition>
+
         <HomeBedrock v-if="isBedrock" />
+
         <template v-else>
           <HomeGrid />
+
           <HomeUpstreamCurseforge
             v-if="instance.upstream && instance.upstream.type === 'curseforge-modpack'"
             :id="instance.upstream.modId"
           />
+
           <HomeUpstreamModrinth
             v-else-if="instance.upstream && instance.upstream.type === 'modrinth-modpack'"
             :id="instance.upstream.projectId"
           />
+
           <HomeUpstreamFeedTheBeast
             v-else-if="instance.upstream && instance.upstream.type === 'ftb-modpack'"
             :id="instance.upstream.id"
           />
         </template>
       </div>
+
       <HomeFocusFooter v-else class="absolute bottom-0 left-0 pb-[26px]" />
     </transition>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { useDialog } from '@/composables/dialog'
 import { useGlobalDrop } from '@/composables/dropHandler'
 import { kInstance } from '@/composables/instance'
-import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { useGamepadAction } from '@/composables/gamepad'
 import { kUpstream } from '@/composables/instanceUpdate'
 import { kCompact } from '@/composables/scrollTop'
@@ -72,11 +80,15 @@ const { getBackgroundMenu: getFocusBackgroundMenu } = useHomeFocusCards()
 const { instance } = injection(kInstance)
 const isBedrock = computed(() => isBedrockInstance(instance.value))
 
-watch(isBedrock, (bedrock) => {
-  if (bedrock) {
-    isFocus.value = false
-  }
-}, { immediate: true })
+watch(
+  isBedrock,
+  (bedrock) => {
+    if (bedrock) {
+      isFocus.value = false
+    }
+  },
+  { immediate: true },
+)
 provide(
   kUpstream,
   computed(() => ({

@@ -116,7 +116,7 @@ function onDrop(event: DragEvent) {
   background-color: rgba(var(--v-theme-on-surface), 0.06);
 }
 .change-icon-card__preview--empty {
-  border: 1px dashed rgba(var(--v-theme-on-surface), 0.24);
+  border: 1px dashed var(--color-border, rgba(var(--v-theme-on-surface), 0.24));
 }
 .change-icon-card__drop {
   display: flex;
@@ -125,7 +125,7 @@ function onDrop(event: DragEvent) {
   justify-content: center;
   gap: 4px;
   padding: 16px;
-  border: 1px dashed rgba(var(--v-theme-on-surface), 0.24);
+  border: 1px dashed var(--color-border, rgba(var(--v-theme-on-surface), 0.24));
   border-radius: 8px;
   cursor: pointer;
   transition:

@@ -7,6 +7,7 @@ import { MarketType } from '@xmcl/runtime-api'
 import { useLocaleError } from '../composables/error'
 import { findInstanceForModpack } from '@xmcl/instance'
 import { isXmclSharedProfileUrl, ImportUrlDialogKey } from '../composables/modpackPaste'
+import { useRetainedDialogs } from '../composables/dialog'
 import { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput } from '../composables/modpackUrlInput'
 
 // Compile the real SFC setup, without a DOM or a second copy of its orchestration.
@@ -102,25 +103,32 @@ describe('actual URL import dialog orchestration', () => {
     const sourceFile = ts.createSourceFile('App.ts', app.descriptor.scriptSetup!.content, ts.ScriptTarget.Latest, true)
     const declarations = sourceFile.statements.filter(statement =>
       ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration =>
-        ts.isIdentifier(declaration.name) && ['lazyDialogComponents', 'lazyDialogComponent'].includes(declaration.name.text),
+        ts.isIdentifier(declaration.name) && declaration.name.text === 'lazyDialogComponents',
       ),
     )
     const registry = ts.transpileModule(declarations.map(statement => statement.getText(sourceFile)).join('\n'), {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
     }).outputText
     const component = {}
-    const resolveDialog = new Function('defineAsyncComponent', 'computed', 'dialogModel', 'require',
-      `${registry}\nreturn lazyDialogComponent`,
+    const components: Record<string, () => Promise<unknown>> = new Function('defineAsyncComponent', 'require',
+      `${registry}\nreturn lazyDialogComponents`,
     )(
       (loader: () => Promise<unknown>) => loader,
-      Vue.computed,
-      { current: Vue.ref({ dialog: ImportUrlDialogKey }) },
       (path: string) => {
         if (path !== '@/views/AppImportUrlDialog.vue') throw new Error(`Unexpected dialog: ${path}`)
         return component
       },
     )
-    expect(await resolveDialog.value()).toBe(component)
+    const current = Vue.ref('')
+    const dialogScope = Vue.effectScope()
+    try {
+      const retained = dialogScope.run(() => useRetainedDialogs(current, components))!
+      current.value = String(ImportUrlDialogKey)
+      expect(retained.dialogs.value).toContain(ImportUrlDialogKey)
+      expect(await components[String(ImportUrlDialogKey)]()).toBe(component)
+    } finally {
+      dialogScope.stop()
+    }
   })
 
   it('ignores duplicate Enter while resolving or importing an archive', async () => {

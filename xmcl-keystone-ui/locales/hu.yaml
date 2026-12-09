@@ -453,12 +453,12 @@ commandPalette:
   empty: Írj a kereséshez.
   noResults: Nincs találat.
   searching: Keresés…
-  hintNavigate: navigálás
-  hintInvoke: végrehajtás
-  hintEnter: belépés
-  hintBack: vissza
-  hintClose: bezárás
-  hintAskAgent: kérdezd az Asszisztenst
+  hintNavigate: Navigálás
+  hintInvoke: Végrehajtás
+  hintEnter: Belépés
+  hintBack: Vissza
+  hintClose: Bezárás
+  hintAskAgent: Kérdezd az Asszisztenst
 feedback:
   channel: Csatornák
   description: Találtam egy hibát, vagy szeretnék javasolni valamit
@@ -1409,7 +1409,7 @@ multiplayer:
   initiateConnection: Kapcsolat kezdeményezése
   joinConnection: Ha a társad már kezdeményezett kapcsolatot, akkor a Csatlakozáshoz csatlakozni kell.
   joinManual: Csatlakozás
-  joinOrCreateGroup: Csatlakozás/Csoport létrehozása
+  joinOrCreateGroup: Csatlakozás / Csoport létrehozása
   joinOrCreateGroupHint: Csoport azonosító kérése barátaidtól vagy csoport létrehozása
   kernel: P2P kernel
   kernelDescription: |-
@@ -1882,10 +1882,10 @@ server:
   versionHint: A Minecraft verzió a Pinghez
   worldPreserve: Célvilág megőrzése
 serverStatus:
-  nohost: §4Nem található a kiszolgáló!
+  nohost: Nem található a kiszolgáló!
   ping: Pingelés...
-  refuse: §4A szerver elutasítot!
-  timeout: §4Szerver csatlakozási időtúllépés!
+  refuse: A szerver elutasítot!
+  timeout: Szerver csatlakozási időtúllépés!
 agent:
   accessRequiredHint: Vásárolj XMCL előfizetést, vagy konfigurálj saját MI-szolgáltatót a beállításokban.
   subscribeXmcl: XMCL előfizetés
@@ -2006,8 +2006,8 @@ setting:
   backgroundVideoDescription: válassz vagy törölj videót
   backgroundVideoUrl: Videó URL-je
   backgroundVideoUrlPlaceholder: Adja meg a videó HTTP/HTTPS URL-címét
-  backgroundVideoVolume: hangerő
-  backgroundVideoVolumeDescription: húzd a hangerő beállításához
+  backgroundVideoVolume: Videó hangereje
+  backgroundVideoVolumeDescription: Húzd el a csúszkát a videó hangerejének beállításához
   changeRootLocation: Módosítás
   checkUpdate: Frissítés keresése
   colorTheme:
@@ -2364,6 +2364,8 @@ task:
     queued: Sorban
     running: Futó kapcsolat
     size: teljes számlálás
+    hosts: Kapcsolati kiszolgálók
+    speed: Sebesség
   connections: Hálózati kapcsolatok
   empty: Nincs futó folyamat
   failed: Sikertelen
@@ -2744,12 +2746,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Belépés Big Picture módba
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

@@ -1,10 +1,7 @@
 <template>
   <div
     class="user-skin-card relative flex flex-col items-center rounded-xl cursor-pointer select-none group overflow-hidden"
-    :class="[
-      isSelected ? 'selected' : '',
-      isEquipped ? 'is-equipped' : ''
-    ]"
+    :class="[isSelected ? 'selected' : '', isEquipped ? 'is-equipped' : '']"
     role="button"
     tabindex="0"
     @click="$emit('select', skin)"
@@ -17,7 +14,13 @@
       <div
         v-if="isEquipped"
         class="absolute inset-0 rounded-t-xl"
-        style="background: radial-gradient(ellipse at center bottom, rgba(76,175,80,0.12) 0%, transparent 70%);"
+        style="
+          background: radial-gradient(
+            ellipse at center bottom,
+            rgba(76, 175, 80, 0.12) 0%,
+            transparent 70%
+          );
+        "
       />
 
       <!-- 2D Skin -->
@@ -40,9 +43,7 @@
       <!-- Model type pill -->
       <div
         class="absolute top-2 right-2 z-20 px-1.5 py-px rounded-md text-[9px] font-bold uppercase tracking-wide"
-        :class="skin.slim
-          ? 'bg-purple-500/20 text-purple-300'
-          : 'bg-blue-500/20 text-blue-300'"
+        :class="skin.slim ? 'bg-purple-500/20 text-purple-300' : 'bg-blue-500/20 text-blue-300'"
       >
         {{ skin.slim ? 'Slim' : 'Classic' }}
       </div>
@@ -120,7 +121,9 @@ const { t } = useI18n()
 <style scoped>
 .user-skin-card {
   background: rgba(var(--v-theme-on-surface), 0.03);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .user-skin-card:hover {
@@ -152,7 +155,9 @@ const { t } = useI18n()
 .action-bar {
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .user-skin-card:hover .action-bar {

@@ -42,6 +42,7 @@
       />
       <v-select
         v-model="selectedResolutionKey"
+        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         :items="resolutionPresetItems"
         item-title="text"
         item-value="key"
@@ -52,6 +53,7 @@
       />
       <v-select
         v-if="monitorItems.length > 1"
+        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         v-model="resolutionMonitor"
         data-testid="instance-monitor-select"
         :items="monitorItems"

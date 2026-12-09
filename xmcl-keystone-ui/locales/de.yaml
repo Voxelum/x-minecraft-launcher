@@ -456,12 +456,12 @@ commandPalette:
   empty: Tippe, um zu suchen.
   noResults: Keine passenden Ergebnisse.
   searching: Suche…
-  hintNavigate: navigieren
-  hintInvoke: ausführen
-  hintEnter: öffnen
-  hintBack: zurück
-  hintClose: schließen
-  hintAskAgent: den Assistenten fragen
+  hintNavigate: Navigieren
+  hintInvoke: Ausführen
+  hintEnter: Öffnen
+  hintBack: Zurück
+  hintClose: Schließen
+  hintAskAgent: Den Assistenten fragen
 feedback:
   channel: Kanäle
   description: Ich habe einen Fehler gefunden oder habe eine Anregung
@@ -1436,7 +1436,7 @@ multiplayer:
     Wenn Ihr Freund bereits eine Entnahme begonnen hat, müssen Sie sich
       um ihn zu verbinden.
   joinManual: Beitreten
-  joinOrCreateGroup: Gruppe beitreten/erstellen
+  joinOrCreateGroup: Gruppe beitreten / erstellen
   joinOrCreateGroupHint: Erhalten Sie eine Gruppen-ID von Ihren Freunden oder erstellen Sie eine Gruppe
   kernel: P2P-Kernel
   kernelDescription: |-
@@ -1915,10 +1915,10 @@ server:
   versionHint: Die Ping-Version von Minecraft
   worldPreserve: Zielwelt beibehalten
 serverStatus:
-  nohost: §4Host kann nicht gefunden werden!
+  nohost: Host kann nicht gefunden werden!
   ping: Ping...
-  refuse: §4Der Server wurde abgelehnt!
-  timeout: §4Es ist Zeit, sich mit dem Server zu verbinden!
+  refuse: Der Server wurde abgelehnt!
+  timeout: Es ist Zeit, sich mit dem Server zu verbinden!
 agent:
   accessRequiredHint: Hol dir ein XMCL-Abonnement oder richte deinen eigenen KI-Anbieter in den Einstellungen ein.
   subscribeXmcl: XMCL abonnieren
@@ -2041,8 +2041,8 @@ setting:
   backgroundVideoDescription: Ein Video auswählen oder löschen
   backgroundVideoUrl: Video-URL
   backgroundVideoUrlPlaceholder: Geben Sie die HTTP/HTTPS-URL für das Video ein
-  backgroundVideoVolume: Band
-  backgroundVideoVolumeDescription: Ziehen, um die Lautstärke einzustellen
+  backgroundVideoVolume: Videolautstärke
+  backgroundVideoVolumeDescription: Ziehen, um die Videolautstärke anzupassen
   changeRootLocation: Ändern
   checkUpdate: Nach Aktualisierungen suchen
   colorTheme:
@@ -2424,6 +2424,8 @@ task:
     queued: In Warteschlange
     running: Laufende Verbindung
     size: komplette Anzahl
+    hosts: Verbindungshosts
+    speed: Geschwindigkeit
   connections: Netzwerkverbindungen
   empty: Keine Aufgaben laufen
   failed: Gescheitert
@@ -2816,12 +2818,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big-Picture-Modus öffnen
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

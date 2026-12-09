@@ -444,12 +444,12 @@ commandPalette:
   empty: Digite para pesquisar.
   noResults: Sem resultados.
   searching: Pesquisando…
-  hintNavigate: navegar
-  hintInvoke: executar
-  hintEnter: abrir
-  hintBack: voltar
-  hintClose: fechar
-  hintAskAgent: perguntar ao Agente
+  hintNavigate: Navegar
+  hintInvoke: Executar
+  hintEnter: Abrir
+  hintBack: Voltar
+  hintClose: Fechar
+  hintAskAgent: Perguntar ao Agente
 feedback:
   channel: Opções
   description: Encontrei um Bug ou Quero fazer uma sugestão
@@ -1381,7 +1381,7 @@ multiplayer:
   initiateConnection: Iniciar Conexão
   joinConnection: Se o seu par já iniciou uma conexão, você precisa Conectar à Conexão.
   joinManual: Conectar
-  joinOrCreateGroup: Entrar/Criar Grupo
+  joinOrCreateGroup: Entrar / Criar Grupo
   joinOrCreateGroupHint: Obtenha o ID do grupo de seus amigos ou crie um grupo
   kernel: Kernel P2P
   kernelDescription: Use WebRTC nativo ou node-datachannel. Só altere isso se a sua conexão P2P causar falhas na janela do launcher.
@@ -1852,10 +1852,10 @@ server:
   versionHint: A versão do Minecraft para pingar
   worldPreserve: Preservar mundo de destino
 serverStatus:
-  nohost: §4Não foi possível encontrar o host!
+  nohost: Não foi possível encontrar o host!
   ping: Ping...
-  refuse: §4Servidor recusado!
-  timeout: §4Tempo de conexão do servidor expirado!
+  refuse: Servidor recusado!
+  timeout: Tempo de conexão do servidor expirado!
 agent:
   accessRequiredHint: Assine o XMCL para usar o agente integrado ou configure seu próprio provedor de IA nas configurações.
   subscribeXmcl: Assinar o XMCL
@@ -1976,8 +1976,8 @@ setting:
   backgroundVideoDescription: selecionar ou limpar vídeo
   backgroundVideoUrl: URL do vídeo
   backgroundVideoUrlPlaceholder: Insira o URL HTTP/HTTPS do vídeo
-  backgroundVideoVolume: Volume
-  backgroundVideoVolumeDescription: Arraste para ajustar o volume
+  backgroundVideoVolume: Volume do vídeo
+  backgroundVideoVolumeDescription: Arraste para ajustar o volume do vídeo
   changeRootLocation: Alterar
   checkUpdate: Verificar atualização
   colorTheme:
@@ -2334,6 +2334,8 @@ task:
     queued: Em fila
     running: Conexão em andamento
     size: Contagem total
+    hosts: Hosts de conexão
+    speed: Velocidade
   connections: Conexões de Rede
   empty: Nenhuma Tarefa em Execução
   failed: Falhou
@@ -2710,12 +2712,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Entrar no modo Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

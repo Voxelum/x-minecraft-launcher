@@ -60,7 +60,7 @@ const resultText = computed(() => {
 <style scoped>
 .agent-tool {
   width: 100%;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.14);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.14));
   border-radius: 8px;
   background: rgb(var(--v-theme-surface));
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
@@ -100,7 +100,7 @@ const resultText = computed(() => {
   font-size: 10px;
 }
 .agent-tool__content {
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   padding: 8px;
 }
 .agent-tool__section + .agent-tool__section {

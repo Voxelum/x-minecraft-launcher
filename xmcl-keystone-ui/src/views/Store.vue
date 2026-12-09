@@ -21,6 +21,11 @@ const { start, end } = useBlockSharedTooltip()
 </script>
 
 <style>
+.store::-webkit-scrollbar-track {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
 .store {
   .v-window__container {
     max-height: 360px;

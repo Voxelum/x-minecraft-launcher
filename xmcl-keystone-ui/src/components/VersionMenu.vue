@@ -16,13 +16,9 @@
     density="compact"
     hide-details
     :hide-no-data="false"
-    :menu-props="{ maxHeight: 360 }"
     @update:model-value="onSelect"
   >
-    <template
-      v-if="hasSnapshot"
-      #prepend-inner
-    >
+    <template v-if="hasSnapshot" #prepend-inner>
       <v-btn
         v-shared-tooltip="() => snapshotTooltip"
         icon="bug_report"
@@ -45,27 +41,15 @@
     </template>
     <template #item="{ item, props: itemProps }">
       <v-list-item v-bind="itemProps">
-        <template
-          v-if="item.tag"
-          #append
-        >
-          <v-chip
-            label
-            size="small"
-            :color="item.tagColor"
-          >
+        <template v-if="item.tag" #append>
+          <v-chip label size="small" :color="item.tagColor">
             {{ item.tag }}
           </v-chip>
         </template>
       </v-list-item>
     </template>
     <template #no-data>
-      <ErrorView
-        v-if="error"
-        type="error"
-        :error="error"
-        @refresh="emit('refresh')"
-      />
+      <ErrorView v-if="error" type="error" :error="error" @refresh="emit('refresh')" />
       <v-list-item v-else>
         <v-list-item-title>{{ emptyText }}</v-list-item-title>
       </v-list-item>
@@ -105,18 +89,21 @@ const emit = defineEmits<{
   (event: 'refresh'): void
 }>()
 
-watch(() => props.items, (newItems) => {
-  // Only auto-clear when we actually have a loaded list to compare against.
-  // An empty `items` array typically means the data is still loading (e.g.
-  // when the component is freshly mounted after switching tabs), and
-  // clearing the value in that case would spuriously mark the instance as
-  // modified.
-  if (newItems.length === 0) return
-  if (props.value && !newItems.some((item) => item.name === props.value)) {
-    emit('select', '')
-  }
-}, { immediate: true })
-
+watch(
+  () => props.items,
+  (newItems) => {
+    // Only auto-clear when we actually have a loaded list to compare against.
+    // An empty `items` array typically means the data is still loading (e.g.
+    // when the component is freshly mounted after switching tabs), and
+    // clearing the value in that case would spuriously mark the instance as
+    // modified.
+    if (newItems.length === 0) return
+    if (props.value && !newItems.some((item) => item.name === props.value)) {
+      emit('select', '')
+    }
+  },
+  { immediate: true },
+)
 
 const onSelect = (val: string | null) => {
   emit('select', val ?? '')

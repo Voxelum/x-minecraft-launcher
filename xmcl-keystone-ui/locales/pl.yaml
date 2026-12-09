@@ -440,12 +440,12 @@ commandPalette:
   empty: Wpisz, aby wyszukać.
   noResults: Brak wyników.
   searching: Wyszukiwanie…
-  hintNavigate: nawiguj
-  hintInvoke: wykonaj
-  hintEnter: otwórz
-  hintBack: wstecz
-  hintClose: zamknij
-  hintAskAgent: zapytaj Asystenta
+  hintNavigate: Nawiguj
+  hintInvoke: Wykonaj
+  hintEnter: Otwórz
+  hintBack: Wstecz
+  hintClose: Zamknij
+  hintAskAgent: Zapytaj Asystenta
 feedback:
   channel: Kanały
   description: Znalazłem błąd lub chcę coś zasugerować
@@ -1460,7 +1460,7 @@ multiplayer:
   initiateConnection: Zainicjuj połączenie
   joinConnection: Jeśli Twój partner już zainicjował połączenie, musisz dołączyć Połączenie.
   joinManual: Dołącz
-  joinOrCreateGroup: Dołącz/utwórz grupę
+  joinOrCreateGroup: Dołącz / utwórz grupę
   joinOrCreateGroupHint: Uzyskaj identyfikator grupy od znajomych lub utwórz grupę
   kernel: Jądro P2P
   kernelDescription: |-
@@ -1966,10 +1966,10 @@ server:
   versionHint: Wersja Minecraft do pingowania
   worldPreserve: Zachowaj istniejący świat serwera
 serverStatus:
-  nohost: §4Nie mogę znaleźć hosta!
+  nohost: Nie mogę znaleźć hosta!
   ping: Ping...
-  refuse: §4Serwer nie odpowiada!
-  timeout: §4Limit czasu połączenia z serwerem!
+  refuse: Serwer nie odpowiada!
+  timeout: Limit czasu połączenia z serwerem!
 agent:
   accessRequiredHint: Zdobądź subskrypcję XMCL lub skonfiguruj własnego dostawcę AI w ustawieniach.
   subscribeXmcl: Subskrybuj XMCL
@@ -2057,7 +2057,7 @@ setting:
   advancedSettings: Ustawienia zaawansowane
   advancedSettingsHint: Strefa zagrożenia - resetuj lub zarządzaj danymi launchera
   apiSets:
-    auto: Auto (określane przez sieć)
+    auto: Auto (Określone przez sieć)
     official: Oficjalny (Mojang)
   appearance: Wygląd
   appearanceDescription: Dostosuj wygląd launchera
@@ -2086,13 +2086,13 @@ setting:
     image: Obraz
     none: Brak
     particle: Cząsteczka
-    video: wideo
+    video: Wideo
   backgroundVideo: Wideo w tle
   backgroundVideoDescription: Wybierz lub wyczyść wideo
   backgroundVideoUrl: Adres URL filmu
   backgroundVideoUrlPlaceholder: Wprowadź adres URL HTTP/HTTPS dla wideo
-  backgroundVideoVolume: objętość
-  backgroundVideoVolumeDescription: przeciągnij, aby dostosować głośność
+  backgroundVideoVolume: Głośność wideo
+  backgroundVideoVolumeDescription: Przeciągnij, aby dostosować głośność wideo
   changeRootLocation: Zmień
   checkUpdate: Sprawdź aktualizację
   colorTheme:
@@ -2440,6 +2440,8 @@ task:
     queued: W kolejce
     running: Działające połączenie
     size: całkowita liczba
+    hosts: Hosty połączeń
+    speed: Prędkość
   connections: Połączenia sieciowe
   empty: Brak uruchomionych zadań
   failed: Nie powiodło się
@@ -2811,12 +2813,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Uruchom tryb Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

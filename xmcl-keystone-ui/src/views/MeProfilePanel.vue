@@ -1,7 +1,13 @@
 <template>
   <div class="me-profile-panel-container">
-    <div class="me-profile-panel workspace-side-panel flex flex-col h-full overflow-hidden select-none">
-      <UserAccountSwitcher class="profile-header px-3 pt-3 pb-2 flex-shrink-0" show-inline-delete />
+    <div
+      class="me-profile-panel workspace-side-panel flex flex-col h-full overflow-hidden select-none"
+    >
+      <UserAccountSwitcher
+        class="profile-header px-3 pt-3 pb-2 flex-shrink-0"
+        menu-content-class="profile-sidebar-menu"
+        show-inline-delete
+      />
 
       <!-- Skin & Cape Card -->
       <div class="skin-cape-card surface-panel mx-3 mt-1 mb-2 flex-shrink-0 overflow-hidden">
@@ -16,7 +22,11 @@
         </div>
 
         <!-- Skin Library Button -->
-        <div v-if="canUploadSkin" class="skin-row border-t px-3 py-2" style="border-color: rgba(var(--v-theme-on-surface), 0.06)">
+        <div
+          v-if="canUploadSkin"
+          class="skin-row border-t px-3 py-2"
+          style="border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.06))"
+        >
           <v-btn
             variant="tonal"
             size="small"
@@ -31,10 +41,16 @@
         </div>
 
         <!-- Cape row -->
-        <div v-if="capes.length > 0" class="cape-row border-t px-3 py-2.5" style="border-color: rgba(var(--v-theme-on-surface), 0.06)">
+        <div
+          v-if="capes.length > 0"
+          class="cape-row border-t px-3 py-2.5"
+          style="border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.06))"
+        >
           <div class="text-[10px] font-semibold uppercase tracking-widest opacity-50 mb-1.5">
             {{ t('userCape.changeTitle') }}
           </div>
+
+          <!-- add cape-scroll to its class to enable visual scrollbar-->
           <div
             ref="capeScroller"
             v-roving-tabindex
@@ -60,7 +76,9 @@
               @keydown.enter.prevent="selectCape(undefined)"
               @keydown.space.prevent="selectCape(undefined)"
             >
-              <div class="w-full h-full border border-dashed border-current rounded opacity-30 flex items-center justify-center">
+              <div
+                class="w-full h-full border border-dashed border-current rounded opacity-30 flex items-center justify-center"
+              >
                 <v-icon size="12" aria-hidden="true">block</v-icon>
               </div>
             </div>
@@ -148,7 +166,7 @@
             :close-delay="160"
             open-on-hover
             offset="8"
-            content-class="profile-friends-menu"
+            content-class="profile-friends-menu profile-sidebar-menu"
             :disabled="preferences?.friendsEnabled === false"
           >
             <template #activator="{ props }">
@@ -181,7 +199,9 @@
                   <span v-else class="text-xs opacity-50">
                     {{ friendsData?.friends.length ?? 0 }}
                   </span>
-                  <v-icon v-if="!friendsLoading" size="16" class="opacity-50" aria-hidden="true">chevron_right</v-icon>
+                  <v-icon v-if="!friendsLoading" size="16" class="opacity-50" aria-hidden="true"
+                    >chevron_right</v-icon
+                  >
                 </div>
               </div>
             </template>
@@ -189,7 +209,7 @@
             <v-card
               data-testid="minecraft-friends-menu"
               class="rounded-xl overflow-hidden border profile-friends-menu-card"
-              style="border-color: rgba(var(--v-theme-on-surface), 0.08)"
+              style="border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.08))"
             >
               <div class="flex items-center justify-between px-3 py-2">
                 <div class="text-[10px] font-semibold uppercase tracking-widest opacity-50">
@@ -224,8 +244,12 @@
                   v-else-if="friendsData && friendsData.friends.length === 0"
                   class="flex flex-col items-center text-center gap-2 py-6 px-4"
                 >
-                  <div class="w-10 h-10 rounded-2xl bg-[rgba(var(--v-theme-primary),0.1)] flex items-center justify-center">
-                    <v-icon size="22" color="primary" class="opacity-60" aria-hidden="true">group_add</v-icon>
+                  <div
+                    class="w-10 h-10 rounded-2xl bg-[rgba(var(--v-theme-primary),0.1)] flex items-center justify-center"
+                  >
+                    <v-icon size="22" color="primary" class="opacity-60" aria-hidden="true"
+                      >group_add</v-icon
+                    >
                   </div>
                   <div class="text-xs font-semibold opacity-60">
                     {{ t('minecraftFriends.heroEmptyTitle') }}
@@ -371,18 +395,17 @@ async function onRemoveFriend(f: MinecraftFriend) {
 <style scoped>
 .me-profile-panel-container {
   padding: 4px;
-  /* Smooth transition for padding changes caused by workspace-side-panel-attached */
-  transition: padding-left 1000ms ease-in-out;
 }
 
 .me-profile-panel {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
   border-radius: var(--surface-menu-item-radius);
   --workspace-side-panel-width: 280px;
+  --card-row-bg: transparent;
 }
 
 .skin-cape-card {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
   border-radius: var(--surface-menu-item-radius);
 }
 
@@ -400,15 +423,28 @@ async function onRemoveFriend(f: MinecraftFriend) {
   transform-origin: top left;
 }
 
-.skin-scroll,
-.cape-scroll {
+.skin-scroll {
   scrollbar-width: none;
 }
 
-.skin-scroll::-webkit-scrollbar,
-.cape-scroll::-webkit-scrollbar {
+.skin-scroll::-webkit-scrollbar {
   height: 0;
   display: none;
+}
+
+.cape-scroll {
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+
+.cape-scroll::-webkit-scrollbar {
+  display: unset;
+  height: 4px;
+}
+
+.cape-scroll::-webkit-scrollbar-track {
+  margin-left: 4px;
+  margin-right: 4px;
 }
 
 .profile-friends-menu-list {
@@ -431,9 +467,13 @@ async function onRemoveFriend(f: MinecraftFriend) {
 </style>
 
 <style>
+.v-menu > .v-overlay__content.profile-sidebar-menu > .v-card {
+  background: var(--color-sidebar-bg) !important;
+  -webkit-backdrop-filter: blur(var(--blur-sidebar, 0px));
+  backdrop-filter: blur(var(--blur-sidebar, 0px));
+}
+
 .profile-friends-menu-card {
   width: 300px;
-  background: rgba(var(--v-theme-surface), 0.96);
-  backdrop-filter: blur(12px);
 }
 </style>

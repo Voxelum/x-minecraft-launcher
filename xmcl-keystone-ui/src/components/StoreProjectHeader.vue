@@ -18,8 +18,17 @@
         <span class="text-sm opacity-80 line-clamp-2">
           {{ project.localizedDescription || project.description }}
         </span>
-        <span v-if="project.categories.length" class="flex select-none flex-wrap gap-2 mt-2">
-          <CategoryChip v-for="item of project.categories" :key="item.id" :item="item" small />
+        <span
+          v-if="project.categories.length"
+          class="store-project-header__categories flex select-none flex-wrap gap-2 mt-2"
+        >
+          <CategoryChip
+            v-for="item of project.categories"
+            :key="item.id"
+            :item="item"
+            small
+            outlined
+          />
         </span>
       </div>
       <div class="flex flex-shrink-0 flex-col gap-2 items-stretch">
@@ -31,7 +40,12 @@
           @click="$emit('install')"
         >
           <v-icon start v-if="!isGamepadActive">file_download</v-icon>
-          <span v-else class="gp-btn__key gp-btn__key--primary mr-1" style="transform: scale(0.85); vertical-align: middle;">{{ buttonX }}</span>
+          <span
+            v-else
+            class="gp-btn__key gp-btn__key--primary mr-1"
+            style="transform: scale(0.85); vertical-align: middle"
+            >{{ buttonX }}</span
+          >
           {{ t('shared.install') }}
         </v-btn>
         <v-btn
@@ -62,7 +76,7 @@
 
 <script lang="ts" setup>
 import { useDateString } from '@/composables/date'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedCount } from '@/util/size'
 import CategoryChip from './CategoryChip.vue'
 import { StoreProject } from './StoreProject.vue'
 import { useGamepad } from '@/composables/gamepad'
@@ -84,7 +98,7 @@ const items = computed(() => {
     {
       icon: 'file_download',
       name: t('modrinth.downloads'),
-      value: getExpectedSize(props.project.downloads, ''),
+      value: getExpectedCount(props.project.downloads),
     },
     {
       icon: props.project.followers !== undefined ? 'favorite' : 'star_rate',
@@ -108,6 +122,9 @@ const items = computed(() => {
 </script>
 
 <style scoped>
+.store-project-header__categories :deep(.v-chip) {
+  background-color: rgba(0, 0, 0, 0.2);
+}
 .stat-item {
   display: flex;
   flex-direction: column;
@@ -116,7 +133,11 @@ const items = computed(() => {
   gap: 2px;
   padding: 8px 4px;
   border-radius: 8px;
-  background: rgba(var(--v-theme-on-surface), 0.03);
+  background: rgba(0, 0, 0, 0.2);
+  transition: background-color 0.15s ease;
+}
+.stat-item:hover {
+  background-color: rgba(0, 0, 0, 0.28);
 }
 .stat-item__value {
   font-size: 1.05rem;

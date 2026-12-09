@@ -1481,7 +1481,7 @@ multiplayer:
   joinDiscord: 加入 Discord
   joinGame: 加入游戏
   joinManual: 加入连接
-  joinOrCreateGroup: 加入/创建群组
+  joinOrCreateGroup: 加入 / 创建群组
   joinOrCreateGroupHint: 从您的小伙伴那获得群组 ID 或自己创建一个群组
   joinCreatesMissingRoomHint: 如果该房间不存在，你会创建它并成为房间主控。
   loginRequiredDescription: P2P 联机依赖 XMCL 在线服务。请先登录 XMCL Account 后继续。
@@ -2171,7 +2171,7 @@ setting:
   backgroundVideoUrl: 视频网址
   backgroundVideoUrlPlaceholder: 输入视频的 HTTP/HTTPS URL
   backgroundVideoVolume: 视频音量
-  backgroundVideoVolumeDescription: 拖动以调整音量
+  backgroundVideoVolumeDescription: 拖动以调整视频音量
   changeRootLocation: 更改
   checkUpdate: 检查更新
   colorTheme:
@@ -2516,6 +2516,8 @@ task:
     queued: 排队中
     running: 连接中
     size: 总数
+    hosts: 连接主机
+    speed: 速度
   connections: 网络连接
   empty: 目前没有运行中的任务
   failed: 失败
@@ -2908,12 +2910,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: 进入 Big Picture 模式
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

@@ -5,23 +5,27 @@
     :width="width"
     @update:model-value="onModelUpdate"
   >
-    <v-card :title="title">
+    <v-card>
+      <v-card-title
+        class="text-center text-base font-bold tracking-tight whitespace-normal break-words"
+      >
+        {{ title }}
+      </v-card-title>
+      <v-divider class="mx-4" />
       <v-card-text>
         <slot />
       </v-card-text>
 
-      <v-divider />
+      <v-divider class="mx-4" />
+
       <v-card-actions>
-        <v-btn
-          @click="onCancel"
-         variant="text">
+        <v-btn @click="onCancel" variant="text">
           {{ t('delete.no') }}
         </v-btn>
+
         <v-spacer />
-        <v-btn
-          :color="color ?? 'error'"
-          @click="onConfirm"
-         variant="text">
+
+        <v-btn :color="color ?? 'error'" @click="onConfirm" variant="text">
           <v-icon start>
             {{ confirmIcon ?? 'delete' }}
           </v-icon>
@@ -81,5 +85,4 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('keydown', onKeypress)
 })
-
 </script>

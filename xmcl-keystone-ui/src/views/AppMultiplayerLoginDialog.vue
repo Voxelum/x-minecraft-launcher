@@ -5,18 +5,17 @@
     transition="dialog-transition"
     @update:model-value="onModelUpdate"
   >
-    <v-card
-      data-testid="p2p-login-dialog"
-      class="p2p-login-dialog relative overflow-hidden"
-    >
+    <v-card data-testid="p2p-login-dialog" class="p2p-login-dialog relative overflow-hidden">
       <!-- Ambient background decoration -->
       <div class="ambient-glow pointer-events-none" />
 
       <!-- Dialog Header -->
-      <div class="relative z-1 px-7 pt-7 pb-2">
+      <div class="relative z-1 mx-1 px-4 pt-5">
         <div class="flex items-start justify-between gap-4">
           <div class="flex items-center gap-3.5">
-            <div class="icon-badge flex items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 text-emerald-400 p-3 shadow-lg shadow-emerald-950/40">
+            <div
+              class="icon-badge flex items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 text-emerald-400 p-3 shadow-lg shadow-emerald-950/40"
+            >
               <v-icon size="26">{{ prompt?.icon || 'hub' }}</v-icon>
             </div>
             <div>
@@ -37,7 +36,9 @@
           />
         </div>
 
-        <p class="mt-4 text-sm opacity-70 leading-relaxed">
+        <v-divider class="ml-16.5 mr-2" />
+
+        <p class="mt-4 mx-1 text-sm opacity-70 leading-relaxed">
           {{ prompt?.description || t('multiplayer.loginRequiredDescription') }}
         </p>
       </div>
@@ -48,6 +49,7 @@
           v-if="error"
           type="error"
           variant="tonal"
+          prominent
           class="mb-4 rounded-xl"
           density="comfortable"
         >
@@ -55,7 +57,7 @@
         </v-alert>
 
         <!-- Provider Buttons Grid -->
-        <div class="grid grid-cols-2 gap-3.5 my-2">
+        <div class="grid grid-cols-2 gap-3.5 mb-2">
           <!-- Microsoft -->
           <button
             type="button"
@@ -72,9 +74,7 @@
               color="primary"
             />
             <template v-else>
-              <v-icon size="22" aria-hidden="true" class="provider-icon">
-                xmcl:microsoft
-              </v-icon>
+              <v-icon size="22" aria-hidden="true" class="provider-icon"> xmcl:microsoft </v-icon>
               <span class="provider-name">Microsoft</span>
             </template>
           </button>
@@ -95,9 +95,7 @@
               color="primary"
             />
             <template v-else>
-              <v-icon size="22" aria-hidden="true" class="provider-icon">
-                xmcl:modrinth
-              </v-icon>
+              <v-icon size="22" aria-hidden="true" class="provider-icon"> xmcl:modrinth </v-icon>
               <span class="provider-name">Modrinth</span>
             </template>
           </button>
@@ -118,9 +116,7 @@
               color="primary"
             />
             <template v-else>
-              <v-icon size="22" aria-hidden="true" class="provider-icon">
-                xmcl:google
-              </v-icon>
+              <v-icon size="22" aria-hidden="true" class="provider-icon"> xmcl:google </v-icon>
               <span class="provider-name">Google</span>
             </template>
           </button>
@@ -141,16 +137,16 @@
               color="primary"
             />
             <template v-else>
-              <v-icon size="22" aria-hidden="true" class="provider-icon">
-                xmcl:discord
-              </v-icon>
+              <v-icon size="22" aria-hidden="true" class="provider-icon"> xmcl:discord </v-icon>
               <span class="provider-name">Discord</span>
             </template>
           </button>
         </div>
 
         <!-- Security / Account separation note -->
-        <div class="mt-5 flex items-start gap-2.5 rounded-xl surface-card-row p-3 text-xs opacity-75">
+        <div
+          class="account-separation-note mt-4 mb-2 flex items-start gap-2.5 rounded-xl p-3 text-xs opacity-75"
+        >
           <v-icon size="16" color="primary" class="mt-0.5 shrink-0">verified_user</v-icon>
           <span class="leading-relaxed">
             {{ t('xmclAccount.gameAccountsSeparate') }}
@@ -169,8 +165,7 @@ import { injection } from '@/util/inject'
 import type { XmclOAuthProvider } from '@xmcl/runtime-api'
 
 const { t } = useI18n()
-const { account, busy, error, isShown, prompt, cancel } =
-  injection(kMultiplayerEntry)
+const { account, busy, error, isShown, prompt, cancel } = injection(kMultiplayerEntry)
 const { authorizeMicrosoft, authorizeModrinth, authorizeProvider } = injection(kXmclAccount)
 const { authenticate: authenticateModrinth } = injection(kModrinthAuthenticatedAPI)
 
@@ -215,7 +210,6 @@ async function loginWithBrowser(provider: Extract<XmclOAuthProvider, 'google' | 
 .p2p-login-dialog {
   background: rgba(var(--v-theme-surface), 0.92) !important;
   backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12) !important;
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5) !important;
   border-radius: 24px !important;
 }
@@ -226,12 +220,19 @@ async function loginWithBrowser(provider: Extract<XmclOAuthProvider, 'google' | 
   left: 20%;
   width: 260px;
   height: 200px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, rgba(6, 182, 212, 0.08) 50%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.18) 0%,
+    rgba(6, 182, 212, 0.08) 50%,
+    transparent 70%
+  );
   filter: blur(40px);
 }
 
 .icon-badge {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
 }
 
 .icon-badge:hover {
@@ -247,7 +248,7 @@ async function loginWithBrowser(provider: Extract<XmclOAuthProvider, 'google' | 
   padding: 0 18px;
   border-radius: 14px;
   background: rgba(var(--v-theme-on-surface), 0.04);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.09);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.09));
   font-weight: 600;
   font-size: 0.925rem;
   letter-spacing: -0.01em;
@@ -259,12 +260,21 @@ async function loginWithBrowser(provider: Extract<XmclOAuthProvider, 'google' | 
   overflow: hidden;
 }
 
+.account-separation-note {
+  background: rgba(var(--v-theme-on-surface), 0.04);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.09));
+}
+
 .provider-btn::before {
   content: '';
   position: absolute;
   inset: 0;
   opacity: 0;
-  background: radial-gradient(circle at center, rgba(var(--v-theme-on-surface), 0.08) 0%, transparent 70%);
+  background: radial-gradient(
+    circle at center,
+    rgba(var(--v-theme-on-surface), 0.08) 0%,
+    transparent 70%
+  );
   transition: opacity 0.25s ease;
 }
 

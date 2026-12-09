@@ -1,6 +1,6 @@
 <template>
   <v-card
-    class="surface-card-subsection w-full flex-shrink-0"
+    class="surface-card-subsection theme-card w-full flex-shrink-0"
     variant="flat"
     role="region"
     :aria-labelledby="titleId"

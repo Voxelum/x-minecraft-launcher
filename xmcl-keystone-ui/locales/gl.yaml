@@ -442,12 +442,12 @@ commandPalette:
   empty: Escribe para buscar.
   noResults: Sen resultados.
   searching: Buscando…
-  hintNavigate: navegar
-  hintInvoke: executar
-  hintEnter: entrar
-  hintBack: atrás
-  hintClose: pechar
-  hintAskAgent: preguntar ao Axente
+  hintNavigate: Navegar
+  hintInvoke: Executar
+  hintEnter: Entrar
+  hintBack: Atrás
+  hintClose: Pechar
+  hintAskAgent: Preguntar ao Axente
 feedback:
   channel: Kanalen
   description: Ik heb een Bug gevonden of ik wil een suggestie doen
@@ -1368,7 +1368,7 @@ multiplayer:
   initiateConnection: Verbinding Initiëren
   joinConnection: Als je partner al een verbinding heeft geïnitieerd, moet jij Verbinden (Join Connection).
   joinManual: Deelnemen
-  joinOrCreateGroup: Deelnemen/Maak Groep
+  joinOrCreateGroup: Deelnemen / Maak Groep
   joinOrCreateGroupHint: Krijg groep id van je vrienden of maak een groep
   kernel: P2P Kernel
   kernelDescription: Gebruik ofwel native WebRTC of node-datachannel. Schakel dit alleen om als je p2p verbinding soms het launcher-venster laat crashen.
@@ -1839,10 +1839,10 @@ server:
   versionHint: De Minecraft Versie Om Te Pingen
   worldPreserve: Conservar mundo de destino
 serverStatus:
-  nohost: §4Kan host niet vinden!
+  nohost: Kan host niet vinden!
   ping: Pingen...
-  refuse: §4Server weigerde!
-  timeout: §4Verbind server time-out!
+  refuse: Server weigerde!
+  timeout: Verbind server time-out!
 agent:
   accessRequiredHint: Subscríbete a XMCL para usar o axente integrado ou configura o teu propio provedor de IA nos axustes.
   subscribeXmcl: Subscribirse a XMCL
@@ -1963,8 +1963,8 @@ setting:
   backgroundVideoDescription: Selecteer of wis video
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: sleep om volume aan te passen
+  backgroundVideoVolume: Volume do vídeo
+  backgroundVideoVolumeDescription: Arrastra para axustar o volume do vídeo
   changeRootLocation: Cambiar
   checkUpdate: Controleer Update
   colorTheme:
@@ -2314,6 +2314,8 @@ task:
     queued: In wachtrij
     running: Lopende verbinding
     size: totaal aantal
+    hosts: Hosts de conexión
+    speed: Velocidade
   connections: Netwerkverbindingen
   empty: Geen Lopende Taken
   failed: Mislukt
@@ -2686,12 +2688,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Entrar no modo Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

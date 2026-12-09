@@ -1466,7 +1466,7 @@ multiplayer:
   initiateConnection: সংযোগ শুরু করুন
   joinConnection: আপনার পিয়ার যদি ইতিমধ্যেই একটি সংযোগ শুরু করে থাকে, তবে আপনাকে সংযোগে যোগ দিতে (Join Connection) হবে।
   joinManual: যোগ দিন
-  joinOrCreateGroup: গ্রুপে যোগ দিন/তৈরি করুন
+  joinOrCreateGroup: গ্রুপে যোগ দিন / তৈরি করুন
   joinOrCreateGroupHint: আপনার বন্ধুদের থেকে গ্রুপ আইডি নিন অথবা একটি গ্রুপ তৈরি করুন
   kernel: P2P কার্নেল
   kernelDescription: নেটিভ WebRTC অথবা node-datachannel ব্যবহার করুন। এটি কেবল তখনই পরিবর্তন করুন যখন আপনার p2p সংযোগের কারণে কখনও কখনও লঞ্চার উইন্ডোটি ক্র্যাশ করে।
@@ -2000,10 +2000,10 @@ server:
   versionHint: পিং করার জন্য মাইনক্রাফট সংস্করণ
   worldPreserve: টার্গেট বিশ্ব সংরক্ষণ করুন
 serverStatus:
-  nohost: §4হোস্ট খুঁজে পাওয়া যাচ্ছে না!
+  nohost: হোস্ট খুঁজে পাওয়া যাচ্ছে না!
   ping: পিং করা হচ্ছে...
-  refuse: §4সার্ভার প্রত্যাখ্যান করেছে!
-  timeout: §4সার্ভারে সংযোগের সময়সীমা পার হয়ে গেছে!
+  refuse: সার্ভার প্রত্যাখ্যান করেছে!
+  timeout: সার্ভারে সংযোগের সময়সীমা পার হয়ে গেছে!
 setting:
   aboutLauncherNotice: এটি কোনো অফিসিয়াল MINECRAFT পণ্য নয়। MOJANG বা MICROSOFT দ্বারা অনুমোদিত বা তাদের সাথে সম্পর্কিত নয়।
   about: সম্পর্কে
@@ -2060,8 +2060,8 @@ setting:
   backgroundVideoDescription: ভিডিও নির্বাচন করুন বা সাফ করুন
   backgroundVideoUrl: ভিডিও ইউআরএল
   backgroundVideoUrlPlaceholder: ভিডিওর জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
-  backgroundVideoVolume: ভলিউম
-  backgroundVideoVolumeDescription: ভলিউম সামঞ্জস্য করতে ড্র্যাগ করুন
+  backgroundVideoVolume: ভিডিওর শব্দের মাত্রা
+  backgroundVideoVolumeDescription: ভিডিওর শব্দের মাত্রা সামঞ্জস্য করতে টেনে আনুন
   changeRootLocation: পরিবর্তন করুন
   checkUpdate: আপডেট চেক করুন
   colorTheme:
@@ -2417,6 +2417,8 @@ task:
     queued: সারিবদ্ধ
     running: চলমান সংযোগ
     size: মোট সংখ্যা
+    hosts: সংযোগের হোস্ট
+    speed: গতি
   connections: নেটওয়ার্ক সংযোগসমূহ
   empty: কোনো চলমান কাজ নেই
   failed: ব্যর্থ হয়েছে
@@ -2727,12 +2729,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture মোডে প্রবেশ করুন
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

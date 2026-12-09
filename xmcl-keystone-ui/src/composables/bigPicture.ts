@@ -1,5 +1,5 @@
 import { createGlobalState, useLocalStorage } from '@vueuse/core'
-import { inject, type InjectionKey, ref, watch } from 'vue'
+import { type InjectionKey, ref, watch } from 'vue'
 import { useGamepad } from './gamepad'
 import { BaseServiceKey } from '@xmcl/runtime-api'
 import { useService } from './service'
@@ -7,7 +7,7 @@ import { useService } from './service'
 export const useBigPicture = createGlobalState(() => {
   const isBigPicture = ref(false)
   const defaultLaunch = useLocalStorage('big_picture_default_launch', false)
-  const autoOnGamepad = useLocalStorage('big_picture_auto_gamepad', false)
+  const autoOnGamepad = useLocalStorage('big_picture_auto_gamepad', true)
   const userExitedInSession = ref(false)
 
   const gamepad = useGamepad()
@@ -15,16 +15,18 @@ export const useBigPicture = createGlobalState(() => {
 
   // Detect Steam Deck, Gamescope, or handheld console environment
   const { getEnvironment } = useService(BaseServiceKey)
-  getEnvironment().then((env) => {
-    if (env?.steamDeck) {
-      isConsoleOrDeck.value = true
-      if (!userExitedInSession.value && !isBigPicture.value) {
-        enterBigPicture()
+  getEnvironment()
+    .then((env) => {
+      if (env?.steamDeck) {
+        isConsoleOrDeck.value = true
+        if (!userExitedInSession.value && !isBigPicture.value) {
+          enterBigPicture()
+        }
       }
-    }
-  }).catch(() => {})
+    })
+    .catch(() => {})
 
-  // Only auto-launch in Big Picture mode if:
+  // Only auto-launch in Big Picture Mode if:
   // 1. Running on Steam Deck / handheld console environment, OR
   // 2. A real physical gamepad is connected AND (autoOnGamepad OR defaultLaunch is enabled)
   // When launched on PC without a gamepad or console: ALWAYS start in desktop mode.
@@ -50,7 +52,11 @@ export const useBigPicture = createGlobalState(() => {
     userExitedInSession.value = false
     isBigPicture.value = true
     try {
-      if (typeof document !== 'undefined' && document.documentElement && !document.fullscreenElement) {
+      if (
+        typeof document !== 'undefined' &&
+        document.documentElement &&
+        !document.fullscreenElement
+      ) {
         document.documentElement.requestFullscreen().catch(() => {})
       }
     } catch {}

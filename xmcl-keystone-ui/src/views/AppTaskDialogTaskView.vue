@@ -1,7 +1,10 @@
 <template>
-  <v-card flat class="task-dialog surface-card flex flex-col overflow-hidden min-h-[320px] max-w-full rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+  <v-card
+    flat
+    class="task-dialog surface-card flex flex-col overflow-hidden min-h-[320px] max-w-full rounded-2xl shadow-2xl backdrop-blur-xl"
+  >
     <!-- Header -->
-    <div class="task-dialog__header flex items-center gap-3 px-5 py-4 flex-grow-0 border-b border-white/5">
+    <div class="task-dialog__header flex items-center gap-3 px-4 pt-4 pb-3 flex-grow-0">
       <div
         class="task-dialog__icon flex items-center justify-center rounded-xl"
         :class="{
@@ -21,20 +24,34 @@
         <div class="text-base font-bold leading-tight">
           {{ t('task.manager') }}
         </div>
-        <div class="text-xs text-medium-emphasis mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+        <div
+          class="text-xs text-medium-emphasis mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5"
+        >
           <template v-if="tab === 0">
-            <span v-if="taskStats.running > 0" class="text-primary font-semibold flex items-center gap-1.5">
+            <span
+              v-if="taskStats.running > 0"
+              class="text-primary font-semibold flex items-center gap-1.5"
+            >
               <span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping inline-block" />
               {{ t('task.nTaskRunning', { count: taskStats.running }) }}
             </span>
             <span v-if="taskStats.running > 0 && totalRemainingText" class="opacity-40">•</span>
-            <span v-if="taskStats.running > 0 && totalRemainingText" class="text-white/80 tabular-nums">
+            <span
+              v-if="taskStats.running > 0 && totalRemainingText"
+              class="text-white/80 tabular-nums"
+            >
               {{ totalRemainingText }}
             </span>
-            <span v-if="taskStats.running > 0 && totalEtaText" class="text-amber-400 font-medium tabular-nums">
+            <span
+              v-if="taskStats.running > 0 && totalEtaText"
+              class="text-amber-400 font-medium tabular-nums"
+            >
               • {{ totalEtaText }}
             </span>
-            <span v-if="taskStats.running > 0 && totalSpeedText" class="text-primary font-semibold tabular-nums">
+            <span
+              v-if="taskStats.running > 0 && totalSpeedText"
+              class="text-primary font-semibold tabular-nums"
+            >
               • {{ totalSpeedText }}
             </span>
             <span v-else-if="tasks.length > 0">
@@ -52,8 +69,15 @@
       </v-btn>
     </div>
 
+    <v-divider class="mx-4" />
+
     <!-- Tabs -->
-    <v-tabs v-model="tab" align-tabs="start" density="compact" class="px-3 flex-grow-0 min-h-10 border-b border-white/5">
+    <v-tabs
+      v-model="tab"
+      align-tabs="start"
+      density="compact"
+      class="px-3 mt-1 flex-grow-0 min-h-10"
+    >
       <v-tab :value="0" class="text-none font-semibold">
         <v-icon start size="18">list_alt</v-icon>
         {{ t('task.name', 2) }}
@@ -70,16 +94,13 @@
       <v-tab :value="1" class="text-none font-semibold">
         <v-icon start size="18">lan</v-icon>
         {{ t('task.connections') }}
-        <v-chip
-          v-if="poolCount > 0"
-          size="x-small"
-          class="ml-2"
-          variant="tonal"
-        >
+        <v-chip v-if="poolCount > 0" size="x-small" class="ml-2" variant="tonal">
           {{ poolCount }}
         </v-chip>
       </v-tab>
     </v-tabs>
+
+    <v-divider class="mx-4" />
 
     <!-- Body -->
     <v-card-text class="visible-scroll flex-1 overflow-auto pa-0">
@@ -90,7 +111,9 @@
             v-if="tasks.length === 0"
             class="task-dialog__empty flex flex-col items-center justify-center text-center py-16 px-6"
           >
-            <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3 shadow-inner">
+            <div
+              class="w-16 h-16 rounded-2xl bg-white/5 border border-[var(--color-border)] flex items-center justify-center mb-3 shadow-inner"
+            >
               <v-icon size="32" class="opacity-40">task_alt</v-icon>
             </div>
             <div class="text-sm font-semibold opacity-80">
@@ -165,11 +188,7 @@
           </div>
 
           <v-list v-else class="py-0 bg-transparent">
-            <v-list-item
-              v-for="[host, s] of filteredPools"
-              :key="host"
-              class="task-dialog__pool"
-            >
+            <v-list-item v-for="[host, s] of filteredPools" :key="host" class="task-dialog__pool">
               <template #prepend>
                 <div
                   class="task-dialog__pool-indicator"
@@ -243,12 +262,12 @@
       </v-tabs-window>
     </v-card-text>
 
+    <v-divider class="mx-4" />
+
     <!-- Footer -->
-    <v-divider />
-    <v-card-actions class="px-5 py-2.5 flex-grow-0">
+    <v-card-actions v-if="tab === 0" class="px-5 py-2.5 flex-grow-0">
       <v-spacer />
       <v-btn
-        v-if="tab === 0"
         size="small"
         variant="tonal"
         rounded="pill"
@@ -271,7 +290,7 @@ import { kTaskManager } from '@/composables/taskManager'
 import { kNetworkStatus } from '@/composables/useNetworkStatus'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedSize, getExpectedSpeed } from '@/util/size'
 import { useDuration } from '@/composables/date'
 import { BaseServiceKey, TaskState } from '@xmcl/runtime-api'
 import AppTaskDialogTaskItem from './AppTaskDialogTaskItem.vue'
@@ -297,7 +316,7 @@ const downloadSpeed = computed(() => {
 
 const totalSpeedText = computed(() => {
   if (downloadSpeed.value > 0) {
-    return `${getExpectedSize(downloadSpeed.value)}/s`
+    return getExpectedSpeed(downloadSpeed.value)
   }
   return ''
 })
@@ -328,8 +347,8 @@ const taskStats = computed(() => {
   return stats
 })
 
-const finishedCount = computed(() =>
-  taskStats.value.succeed + taskStats.value.failed + taskStats.value.cancelled,
+const finishedCount = computed(
+  () => taskStats.value.succeed + taskStats.value.failed + taskStats.value.cancelled,
 )
 
 const poolFilter = ref('')
@@ -410,7 +429,8 @@ function onClear() {
 }
 
 @keyframes taskBounceSubtle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
@@ -419,7 +439,8 @@ function onClear() {
 }
 
 @keyframes taskPulseSubtle {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     opacity: 1;
   }
@@ -430,7 +451,8 @@ function onClear() {
 }
 
 @keyframes task-icon-pulse {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
     box-shadow: 0 0 0 0 rgba(var(--v-theme-primary), 0.4);
   }

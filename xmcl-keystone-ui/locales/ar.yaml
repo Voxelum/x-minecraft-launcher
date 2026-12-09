@@ -1382,7 +1382,7 @@ multiplayer:
   initiateConnection: بدء الاتصال
   joinConnection: إذا كان نظيرك قد بدأ الاتصال بالفعل، فستحتاج إلى الانضمام إلى الاتصال.
   joinManual: ينضم
-  joinOrCreateGroup: الانضمام/إنشاء المجموعة
+  joinOrCreateGroup: الانضمام / إنشاء المجموعة
   joinOrCreateGroupHint: احصل على معرف المجموعة من أصدقائك أو أنشئ مجموعة
   kernel: نواة P2P
   kernelDescription: استخدم إما WebRTC الأصلي أو قناة بيانات العقدة. قم بتبديل هذا فقط عندما يتعطل اتصال p2p الخاص بك في وقت ما في نافذة المشغل.
@@ -1856,10 +1856,10 @@ server:
   versionHint: نسخة ماينكرافت إلى Ping
   worldPreserve: الحفاظ على عالم الخادم البعيد
 serverStatus:
-  nohost: §4لا يمكن العثور على المضيف!
+  nohost: لا يمكن العثور على المضيف!
   ping: بينغ...
-  refuse: §4تم رفض الخادم!
-  timeout: §4 مهلة خادم الاتصال!
+  refuse: تم رفض الخادم!
+  timeout: مهلة خادم الاتصال!
 agent:
   accessRequiredHint: اشترك في XMCL لاستخدام العميل المدمج، أو قم بتهيئة موفر الذكاء الاصطناعي الخاص بك في الإعدادات.
   subscribeXmcl: الاشتراك في XMCL
@@ -1974,8 +1974,8 @@ setting:
   backgroundVideoDescription: تحديد أو مسح الفيديو
   backgroundVideoUrl: عنوان URL للفيديو
   backgroundVideoUrlPlaceholder: أدخل عنوان URL الخاص بـ HTTP/HTTPS للفيديو
-  backgroundVideoVolume: مقدار
-  backgroundVideoVolumeDescription: اسحب لضبط مستوى الصوت
+  backgroundVideoVolume: مستوى صوت الفيديو
+  backgroundVideoVolumeDescription: اسحب لضبط مستوى صوت الفيديو
   themeStore:
     name: متجر الموضوع
     description: حفظ وإدارة المواضيع العالمية
@@ -2331,6 +2331,8 @@ task:
     queued: في قائمة الانتظار
     running: اتصال قيد التشغيل
     size: العدد الإجمالي
+    hosts: مضيفو الاتصالات
+    speed: السرعة
   connections: اتصالات الشبكة
   empty: لا توجد مهام قيد التشغيل
   failed: فشل
@@ -2727,12 +2729,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: الدخول إلى وضع Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

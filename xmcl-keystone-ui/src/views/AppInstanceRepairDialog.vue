@@ -7,7 +7,10 @@ import { kInstanceJava } from '@/composables/instanceJava'
 import { getInstanceJavaIssue } from '@/composables/instanceJavaDiagnose'
 import { kInstanceModsContext } from '@/composables/instanceMods'
 import { kInstanceVersion } from '@/composables/instanceVersion'
-import { kInstanceVersionInstall, type InstanceInstallInstruction } from '@/composables/instanceVersionInstall'
+import {
+  kInstanceVersionInstall,
+  type InstanceInstallInstruction,
+} from '@/composables/instanceVersionInstall'
 import { kJavaContext } from '@/composables/java'
 import { kModDependenciesCheck } from '@/composables/modDependenciesCheck'
 import { hasDisabledModDependencyMatch } from '@/composables/modDependencyInstall'
@@ -24,7 +27,14 @@ import {
 } from '@xmcl/runtime-api'
 
 export type RepairCheckId = 'core' | 'libraries' | 'java' | 'files' | 'mods' | 'crash'
-export type RepairCheckStatus = 'pending' | 'checking' | 'healthy' | 'warning' | 'repairing' | 'repaired' | 'error'
+export type RepairCheckStatus =
+  | 'pending'
+  | 'checking'
+  | 'healthy'
+  | 'warning'
+  | 'repairing'
+  | 'repaired'
+  | 'error'
 
 export interface RepairCheckItem {
   id: RepairCheckId
@@ -139,34 +149,30 @@ function createInitialChecks(): Record<RepairCheckId, RepairCheckItem> {
 
 const checks = ref<Record<RepairCheckId, RepairCheckItem>>(createInitialChecks())
 
-const checkList = computed(() => CHECK_ORDER.map(id => checks.value[id]))
+const checkList = computed(() => CHECK_ORDER.map((id) => checks.value[id]))
 
-const totalIssues = computed(() =>
-  checkList.value.reduce((acc, item) => acc + item.issueCount, 0),
-)
+const totalIssues = computed(() => checkList.value.reduce((acc, item) => acc + item.issueCount, 0))
 
 const selectedIssueCount = computed(() =>
   checkList.value
-    .filter(item => item.selected && item.autoFixable)
+    .filter((item) => item.selected && item.autoFixable)
     .reduce((acc, item) => acc + item.issueCount, 0),
 )
 
 const healthScore = computed(() => {
   if (scanning.value) return 0
   const penalty = checkList.value
-    .filter(item => item.issueCount > 0 || item.status === 'error')
+    .filter((item) => item.issueCount > 0 || item.status === 'error')
     .reduce((acc, item) => acc + CHECK_WEIGHTS[item.id], 0)
   return Math.max(0, 100 - penalty)
 })
 
 const runtimeBadges = computed(() => {
   const rt = instance.value?.runtime
-  return RUNTIME_BADGE_DEFS
-    .filter(def => Boolean(rt?.[def.key]))
-    .map(def => ({
-      label: `${def.prefix} ${rt?.[def.key]}`,
-      icon: def.icon,
-    }))
+  return RUNTIME_BADGE_DEFS.filter((def) => Boolean(rt?.[def.key])).map((def) => ({
+    label: `${def.prefix} ${rt?.[def.key]}`,
+    icon: def.icon,
+  }))
 })
 
 const headerChipState = computed(() => {
@@ -196,14 +202,21 @@ function setCheckResult(
   target.details = details
   target.autoFixable = autoFixable
   target.selected = issueCount > 0 && autoFixable
-  target.status = issueCount > 0 ? 'warning' : (postRepair ? 'repaired' : 'healthy')
+  target.status = issueCount > 0 ? 'warning' : postRepair ? 'repaired' : 'healthy'
   target.summary = issueCount > 0 ? warningSummary : healthySummary
 }
 
-function collectCoreIssues(instInstruction: InstanceInstallInstruction, mcVersion: string): string[] {
+function collectCoreIssues(
+  instInstruction: InstanceInstallInstruction,
+  mcVersion: string,
+): string[] {
   return [
-    !instInstruction.resolvedVersion ? t('instanceRepair.issueUnresolvedVersion', { version: mcVersion }) : '',
-    instInstruction.jar ? t('instanceRepair.issueCorruptedVersionJar', { version: instInstruction.jar }) : '',
+    !instInstruction.resolvedVersion
+      ? t('instanceRepair.issueUnresolvedVersion', { version: mcVersion })
+      : '',
+    instInstruction.jar
+      ? t('instanceRepair.issueCorruptedVersionJar', { version: instInstruction.jar })
+      : '',
     instInstruction.forge ? `Forge ${instInstruction.forge.version}` : '',
     instInstruction.optifine ? `OptiFine ${instInstruction.optifine}` : '',
     instInstruction.profile ? `Profile ${instInstruction.profile.version}` : '',
@@ -229,7 +242,7 @@ const { isShown } = useDialog<string | undefined>('instance-repair', async (targ
   if (targetPath && targetPath !== currentInstancePath.value) {
     currentInstancePath.value = targetPath
     await nextTick()
-    await new Promise(resolve => setTimeout(resolve, 150))
+    await new Promise((resolve) => setTimeout(resolve, 150))
   }
   await runDiagnostics()
 })
@@ -268,7 +281,9 @@ async function runDiagnostics(postRepair = false) {
       'core',
       coreIssues.length,
       coreIssues,
-      t('instanceRepair.coreHealthy', { version: instInstruction.resolvedVersion || inst.runtime.minecraft }),
+      t('instanceRepair.coreHealthy', {
+        version: instInstruction.resolvedVersion || inst.runtime.minecraft,
+      }),
       t('instanceRepair.coreIssuesFound', { count: coreIssues.length }),
       postRepair,
     )
@@ -277,7 +292,7 @@ async function runDiagnostics(postRepair = false) {
     const assetCount = (instInstruction.assets?.length ?? 0) + (instInstruction.assetsIndex ? 1 : 0)
     const libDetails = [
       libCount > 0 ? t('instanceRepair.issueLibrariesCount', { count: libCount }) : '',
-      ...(instInstruction.libraries || []).slice(0, 4).map(lib => lib.name),
+      ...(instInstruction.libraries || []).slice(0, 4).map((lib) => lib.name),
       assetCount > 0 ? t('instanceRepair.issueAssetsCount', { count: assetCount }) : '',
     ].filter(Boolean)
 
@@ -312,7 +327,7 @@ async function runDiagnostics(postRepair = false) {
     setCheckResult(
       'files',
       pendingFiles.length,
-      pendingFiles.slice(0, 5).map(f => f.path),
+      pendingFiles.slice(0, 5).map((f) => f.path),
       t('instanceRepair.filesHealthy'),
       t('instanceRepair.filesIssuesFound', { count: pendingFiles.length }),
       postRepair,
@@ -320,7 +335,9 @@ async function runDiagnostics(postRepair = false) {
 
     await dependencyCheck.refresh().catch(() => undefined)
     const missingDeps = dependencyCheck.installation.value ?? []
-    const blockedDeps = missingDeps.filter(([file]) => hasDisabledModDependencyMatch(file, instanceMods.mods.value))
+    const blockedDeps = missingDeps.filter(([file]) =>
+      hasDisabledModDependencyMatch(file, instanceMods.mods.value),
+    )
     const duplicateGroups = Object.entries(instanceMods.conflicted.value ?? {})
     const loaderIncompat = instanceMods.loaderIncompatibilities.value ?? []
     const incompatibleModIds = Object.entries(instanceMods.compatibility.value ?? {})
@@ -329,22 +346,37 @@ async function runDiagnostics(postRepair = false) {
 
     const modDetails = [
       ...blockedDeps.map(([file]) => t('instanceRepair.disabledDependency', { file: file.path })),
-      ...missingDeps.filter(dep => !blockedDeps.includes(dep)).slice(0, 4).map(([depFile, parentMod]) =>
-        `${t('instanceRepair.missingDepLabel')}: ${depFile.path.replace(/^\/?mods\//, '')} (${parentMod.name || parentMod.fileName})`,
-      ),
-      ...duplicateGroups.slice(0, 4).map(([modId, dupList]) =>
-        `${t('instanceRepair.duplicateModLabel')}: ${modId} (${dupList.length}x)`,
-      ),
-      ...loaderIncompat.slice(0, 4).map(inc =>
-        `${t('instanceRepair.incompatibleModLabel')}: ${inc.file} (${inc.supportedLoaders.join(', ')})`,
-      ),
-      ...incompatibleModIds.slice(0, 3).map(modId =>
-        `${t('instanceRepair.versionConflictLabel')}: ${modId}`,
-      ),
+      ...missingDeps
+        .filter((dep) => !blockedDeps.includes(dep))
+        .slice(0, 4)
+        .map(
+          ([depFile, parentMod]) =>
+            `${t('instanceRepair.missingDepLabel')}: ${depFile.path.replace(/^\/?mods\//, '')} (${parentMod.name || parentMod.fileName})`,
+        ),
+      ...duplicateGroups
+        .slice(0, 4)
+        .map(
+          ([modId, dupList]) =>
+            `${t('instanceRepair.duplicateModLabel')}: ${modId} (${dupList.length}x)`,
+        ),
+      ...loaderIncompat
+        .slice(0, 4)
+        .map(
+          (inc) =>
+            `${t('instanceRepair.incompatibleModLabel')}: ${inc.file} (${inc.supportedLoaders.join(', ')})`,
+        ),
+      ...incompatibleModIds
+        .slice(0, 3)
+        .map((modId) => `${t('instanceRepair.versionConflictLabel')}: ${modId}`),
     ]
 
-    const totalModIssues = missingDeps.length + duplicateGroups.length + loaderIncompat.length + incompatibleModIds.length
-    const autoFixableMods = missingDeps.length - blockedDeps.length + duplicateGroups.length + loaderIncompat.length > 0
+    const totalModIssues =
+      missingDeps.length +
+      duplicateGroups.length +
+      loaderIncompat.length +
+      incompatibleModIds.length
+    const autoFixableMods =
+      missingDeps.length - blockedDeps.length + duplicateGroups.length + loaderIncompat.length > 0
     setCheckResult(
       'mods',
       totalModIssues,
@@ -363,9 +395,10 @@ async function runDiagnostics(postRepair = false) {
     const crashContent = latestCrashFile
       ? await logService.getCrashReportContent(inst.path, latestCrashFile).catch(() => '')
       : ''
-    const analysis = latestCrashFile && crashContent
-      ? analyzeCrashReport(latestCrashFile, crashContent)
-      : undefined
+    const analysis =
+      latestCrashFile && crashContent
+        ? analyzeCrashReport(latestCrashFile, crashContent)
+        : undefined
 
     const crashDetails = analysis?.details ?? []
     const crashCount = crashDetails.length
@@ -373,7 +406,11 @@ async function runDiagnostics(postRepair = false) {
       'crash',
       crashCount,
       latestCrashFile && crashCount > 0
-        ? [latestCrashFile, ...(analysis?.needsMoreMemory ? [t('instanceRepair.heapOomAdvice')] : []), ...crashDetails]
+        ? [
+            latestCrashFile,
+            ...(analysis?.needsMoreMemory ? [t('instanceRepair.heapOomAdvice')] : []),
+            ...crashDetails,
+          ]
         : crashDetails,
       t('instanceRepair.crashHealthy'),
       t('instanceRepair.crashIssuesFound', { count: crashCount }),
@@ -397,26 +434,38 @@ async function executeStep(ids: RepairCheckId[], task: () => Promise<number>): P
     ids.forEach((id) => {
       checks.value[id].status = 'repaired'
     })
-    pushLog(t('instanceRepair.logStepDone', { step: ids.map(id => checkTitles.value[id]).join(', '), count: fixed }))
+    pushLog(
+      t('instanceRepair.logStepDone', {
+        step: ids.map((id) => checkTitles.value[id]).join(', '),
+        count: fixed,
+      }),
+    )
     return fixed
   } catch (e) {
     console.error('[instance-repair]', e)
     ids.forEach((id) => {
       checks.value[id].status = 'error'
     })
-    pushLog(t('instanceRepair.logStepFailed', { step: ids.map(id => checkTitles.value[id]).join(', ') }))
+    pushLog(
+      t('instanceRepair.logStepFailed', {
+        step: ids.map((id) => checkTitles.value[id]).join(', '),
+      }),
+    )
     return 0
   }
 }
 
 async function repairJavaStep(instPath: string): Promise<number> {
   const inst = instance.value
-  const javaStat = await getInstanceJavaStatus(resolvedVersion.value, inst).catch(() => javaStatus.value)
+  const javaStat = await getInstanceJavaStatus(resolvedVersion.value, inst).catch(
+    () => javaStatus.value,
+  )
   let fixed = 0
 
   if (hasMemoryConfigIssue()) {
     const safeMax = Math.max(inst.maxMemory || 0, inst.minMemory || 0, 2048)
-    const safeMin = inst.minMemory && inst.minMemory > safeMax ? Math.min(1024, safeMax) : inst.minMemory
+    const safeMin =
+      inst.minMemory && inst.minMemory > safeMax ? Math.min(1024, safeMax) : inst.minMemory
     await instanceService.editInstance({
       instancePath: instPath,
       maxMemory: safeMax,
@@ -452,7 +501,10 @@ async function repairCoreAndLibrariesStep(instPath: string): Promise<number> {
         selectedVersion: inst.version,
       })
       if (installedVer.version && installedVer.version !== inst.version) {
-        await instanceService.editInstance({ instancePath: instPath, version: installedVer.version })
+        await instanceService.editInstance({
+          instancePath: instPath,
+          version: installedVer.version,
+        })
       }
       await Promise.resolve(refreshResolvedVersion()).catch(() => undefined)
       return
@@ -467,8 +519,9 @@ async function repairCoreAndLibrariesStep(instPath: string): Promise<number> {
 
 async function repairModsStep(instPath: string): Promise<number> {
   let fixed = 0
-  const missingDeps = (dependencyCheck.installation.value ?? [])
-    .filter(([file]) => !hasDisabledModDependencyMatch(file, instanceMods.mods.value))
+  const missingDeps = (dependencyCheck.installation.value ?? []).filter(
+    ([file]) => !hasDisabledModDependencyMatch(file, instanceMods.mods.value),
+  )
   if (missingDeps.length > 0) {
     const depFiles = missingDeps.map(([file]) => file)
     const opId = crypto.getRandomValues(new Uint32Array(2)).join('')
@@ -484,18 +537,20 @@ async function repairModsStep(instPath: string): Promise<number> {
   }
 
   const duplicatePaths = Object.values(instanceMods.conflicted.value ?? {})
-    .filter(dupMods => dupMods.length > 1)
-    .flatMap(dupMods =>
+    .filter((dupMods) => dupMods.length > 1)
+    .flatMap((dupMods) =>
       [...dupMods]
         .sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }))
         .slice(1)
-        .map(m => m.path),
+        .map((m) => m.path),
     )
 
-  const incompatibleNames = new Set((instanceMods.loaderIncompatibilities.value ?? []).map(inc => inc.file))
+  const incompatibleNames = new Set(
+    (instanceMods.loaderIncompatibilities.value ?? []).map((inc) => inc.file),
+  )
   const incompatiblePaths = instanceMods.mods.value
-    .filter(m => m.enabled && incompatibleNames.has(m.fileName))
-    .map(m => m.path)
+    .filter((m) => m.enabled && incompatibleNames.has(m.fileName))
+    .map((m) => m.path)
 
   const filesToDisable = Array.from(new Set([...duplicatePaths, ...incompatiblePaths]))
   if (filesToDisable.length > 0) {
@@ -506,7 +561,10 @@ async function repairModsStep(instPath: string): Promise<number> {
   return fixed
 }
 
-const STEP_RUNNERS: Record<Exclude<RepairCheckId, 'crash'>, (instPath: string) => Promise<number>> = {
+const STEP_RUNNERS: Record<
+  Exclude<RepairCheckId, 'crash'>,
+  (instPath: string) => Promise<number>
+> = {
   java: repairJavaStep,
   core: repairCoreAndLibrariesStep,
   libraries: repairCoreAndLibrariesStep,
@@ -549,10 +607,12 @@ async function runAutoRepair() {
     }
 
     const coreLibTargets = (['core', 'libraries'] as const).filter(
-      id => (checks.value[id].selected && checks.value[id].issueCount > 0) || deepReinstall.value,
+      (id) => (checks.value[id].selected && checks.value[id].issueCount > 0) || deepReinstall.value,
     )
     if (coreLibTargets.length > 0) {
-      fixedItemsCount += await executeStep(coreLibTargets, () => repairCoreAndLibrariesStep(instPath))
+      fixedItemsCount += await executeStep(coreLibTargets, () =>
+        repairCoreAndLibrariesStep(instPath),
+      )
     }
 
     if (checks.value.files.selected && checks.value.files.issueCount > 0) {
@@ -574,9 +634,12 @@ async function runAutoRepair() {
   notify({
     level: totalIssues.value === 0 ? 'success' : 'warning',
     title: t('instanceRepair.title'),
-    body: totalIssues.value === 0
-      ? t('instanceRepair.repairSuccessNotify', { name: inst.name || `Minecraft ${inst.runtime.minecraft}` })
-      : t('instanceRepair.repairPartialNotify', { remaining: totalIssues.value }),
+    body:
+      totalIssues.value === 0
+        ? t('instanceRepair.repairSuccessNotify', {
+            name: inst.name || `Minecraft ${inst.runtime.minecraft}`,
+          })
+        : t('instanceRepair.repairPartialNotify', { remaining: totalIssues.value }),
   })
 }
 
@@ -585,14 +648,16 @@ async function copyDiagnosticReport() {
   const lines = [
     `# XMCL Build Repair Report`,
     `- Instance: ${inst?.name || 'Unknown'}`,
-    `- Runtime: ${runtimeBadges.value.map(b => b.label).join(', ')}`,
+    `- Runtime: ${runtimeBadges.value.map((b) => b.label).join(', ')}`,
     `- Health Score: ${healthScore.value}% (${totalIssues.value} issue(s))`,
     '',
-    ...checkList.value.map(item => [
-      `## ${checkTitles.value[item.id]} [${item.status.toUpperCase()}]`,
-      item.summary,
-      ...item.details.map(d => `  - ${d}`),
-    ].join('\n')),
+    ...checkList.value.map((item) =>
+      [
+        `## ${checkTitles.value[item.id]} [${item.status.toUpperCase()}]`,
+        item.summary,
+        ...item.details.map((d) => `  - ${d}`),
+      ].join('\n'),
+    ),
     ...(activityLog.value.length > 0 ? ['', '## Repair Log', ...activityLog.value] : []),
   ]
   const text = lines.join('\n')
@@ -609,14 +674,12 @@ async function copyDiagnosticReport() {
 </script>
 
 <template>
-  <v-dialog
-    v-model="isShown"
-    width="640"
-    :persistent="repairing"
-  >
+  <v-dialog v-model="isShown" width="640" :persistent="repairing">
     <v-card class="flex flex-col overflow-hidden">
       <v-toolbar color="transparent" density="comfortable" class="px-2">
-        <v-icon color="primary" class="ml-2 mr-3">handyman</v-icon>
+        <v-avatar size="32" color="primary" class="ml-2" variant="tonal">
+          <v-icon size="20">handyman</v-icon>
+        </v-avatar>
         <v-toolbar-title class="text-subtitle-1 font-weight-bold">
           {{ t('instanceRepair.title') }}
         </v-toolbar-title>
@@ -627,7 +690,8 @@ async function copyDiagnosticReport() {
           label
           class="mr-2 font-weight-medium"
         >
-          {{ headerChipState.text }}<template v-if="!scanning && !repairing"> · {{ healthScore }}%</template>
+          {{ headerChipState.text
+          }}<template v-if="!scanning && !repairing"> · {{ healthScore }}%</template>
         </v-chip>
         <v-btn
           :icon="copiedReport ? 'check' : 'content_copy'"
@@ -649,22 +713,19 @@ async function copyDiagnosticReport() {
         />
       </v-toolbar>
 
-      <v-progress-linear
-        v-if="scanning || repairing"
-        indeterminate
-        color="primary"
-        height="2"
-      />
-      <v-divider v-else />
+      <v-progress-linear v-if="scanning || repairing" indeterminate color="primary" height="2" />
+      <v-divider v-else class="mx-4" />
 
-      <div class="px-5 py-3 flex items-center justify-between gap-3 flex-wrap repair-meta-bar">
+      <div
+        class="mx-4 my-2 px-2 py-3 flex items-center justify-between gap-3 flex-wrap repair-meta-bar"
+      >
         <div class="flex items-center gap-2.5 min-w-0">
           <img
             v-if="instance"
             :src="getInstanceIcon(instance, undefined)"
             alt=""
             class="w-6 h-6 object-contain rounded shrink-0"
-          >
+          />
           <span class="text-body-2 font-weight-medium truncate">
             {{ instance?.name || `Minecraft ${instance?.runtime?.minecraft || ''}` }}
           </span>
@@ -683,7 +744,7 @@ async function copyDiagnosticReport() {
         </div>
       </div>
 
-      <v-divider />
+      <v-divider class="mx-4" />
 
       <v-card-text class="pa-0 overflow-y-auto max-h-[62vh] visible-scroll">
         <v-alert
@@ -700,7 +761,12 @@ async function copyDiagnosticReport() {
           }}
         </v-alert>
 
-        <v-list bg-color="transparent" class="py-1" role="list" :aria-label="t('instanceRepair.title')">
+        <v-list
+          bg-color="transparent"
+          class="px-4 py-1"
+          role="list"
+          :aria-label="t('instanceRepair.title')"
+        >
           <template v-for="(item, index) in checkList" :key="item.id">
             <v-divider v-if="index > 0" inset />
             <v-list-item
@@ -791,9 +857,9 @@ async function copyDiagnosticReport() {
           </template>
         </v-list>
 
-        <v-divider />
+        <v-divider class="mx-4" />
 
-        <div class="px-5 py-3 flex items-center justify-between gap-4">
+        <div class="px-6 py-3 flex items-center justify-between gap-4">
           <div class="min-w-0">
             <div class="text-body-2 font-weight-medium">
               {{ t('instanceRepair.deepReinstallTitle') }}
@@ -811,7 +877,7 @@ async function copyDiagnosticReport() {
           />
         </div>
 
-        <div v-if="activityLog.length > 0" class="px-5 pb-3">
+        <div v-if="activityLog.length > 0" class="px-6 pb-3">
           <v-btn
             variant="text"
             size="x-small"
@@ -836,7 +902,7 @@ async function copyDiagnosticReport() {
         </div>
       </v-card-text>
 
-      <v-divider />
+      <v-divider class="mx-4" />
 
       <v-card-actions class="px-4 py-3">
         <v-btn
@@ -850,13 +916,6 @@ async function copyDiagnosticReport() {
           {{ t('instanceRepair.rescan') }}
         </v-btn>
         <v-spacer />
-        <v-btn
-          variant="text"
-          :disabled="repairing"
-          @click="isShown = false"
-        >
-          {{ t('shared.close') }}
-        </v-btn>
         <v-btn
           color="primary"
           variant="flat"
@@ -879,6 +938,7 @@ async function copyDiagnosticReport() {
 
 <style scoped>
 .repair-meta-bar {
+  border-radius: 8px;
   background-color: rgba(var(--v-theme-on-surface), 0.03);
 }
 

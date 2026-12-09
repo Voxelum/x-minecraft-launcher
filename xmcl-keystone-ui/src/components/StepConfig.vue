@@ -1,7 +1,7 @@
 <template>
   <div
     ref="scrollElement"
-    class="overflow-auto max-h-[70vh] px-[24px] pt-[24px] pb-[16px]"
+    class="overflow-auto max-h-[70vh] p-4"
   >
     <v-form
       lazy-validation

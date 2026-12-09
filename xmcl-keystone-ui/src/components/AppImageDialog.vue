@@ -1,7 +1,7 @@
 <template>
   <v-dialog v-model="isShown" content-class="image-dialog">
     <div class="image-dialog__content">
-      <transition name="image-fade" mode="out-in">
+      <transition name="image-fade">
         <img
           :key="image"
           class="image-dialog__image"
@@ -265,7 +265,7 @@ onUnmounted(() => {
 
 .image-dialog__content {
   position: relative;
-  display: inline-flex;
+  display: inline-grid;
   align-items: center;
   justify-content: center;
   width: fit-content;
@@ -276,6 +276,7 @@ onUnmounted(() => {
 }
 
 .image-dialog__image {
+  grid-area: 1 / 1;
   display: block;
   width: auto;
   height: auto;

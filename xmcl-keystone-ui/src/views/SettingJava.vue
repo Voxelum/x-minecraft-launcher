@@ -50,7 +50,7 @@
           {{ t('setting.installJava') }}
         </v-btn>
 
-        <v-menu v-model="javaPickerOpen" :close-on-content-click="false" location="bottom end">
+        <v-menu v-model="javaPickerOpen" :close-on-content-click="false" location="bottom end" content-class="card-themed-menu">
           <template #activator="{ props: menuProps }">
             <v-btn v-bind="menuProps" variant="tonal">
               <v-icon start>tune</v-icon>
@@ -73,6 +73,7 @@
       <!-- Java Vendor Preference -->
       <SettingItemSelect
         v-model="preferredVendor"
+        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         :title="t('setting.javaInstaller.preferredVendor')"
         :description="t('setting.javaInstaller.preferredVendorDescription')"
         :default-item="defaultPreferredJavaVendor"
@@ -123,17 +124,27 @@
     <!-- Per-Java Profiles Override Dialog -->
     <v-dialog v-model="perJavaDialogOpen" max-width="760" scrollable>
       <v-card max-height="70vh" class="flex flex-col">
-        <v-card-title class="flex items-center gap-3 px-5 py-4 shrink-0">
-          <v-icon>dns</v-icon>
+        <v-card-title
+          class="flex items-center gap-3 shrink-0 font-weight-bold"
+          style="font-size: 1rem; margin-left: 4px"
+        >
+          <v-avatar size="32" color="primary" variant="tonal">
+            <v-icon>dns</v-icon>
+          </v-avatar>
+
           <span>{{ t('setting.javaPerVersionOverride') }}</span>
+
           <v-spacer />
+
           <v-btn icon variant="text" size="small" @click="perJavaDialogOpen = false">
             <v-icon>close</v-icon>
           </v-btn>
         </v-card-title>
-        <v-divider />
-        <v-card-text class="visible-scroll px-5 py-4 overflow-y-auto">
-          <v-list class="transparent-list pa-0">
+
+        <v-divider class="mx-4 mt-n2" />
+
+        <v-card-text class="installed-java-content-layout pa-0 p-2.5">
+          <v-list class="installed-java-list visible-scroll">
             <div
               v-for="(item, index) in javas"
               :key="item.path"
@@ -180,7 +191,7 @@
                 <v-list-item-title v-else>
                   {{ t('java.invalid') }}
                 </v-list-item-title>
-                <v-list-item-subtitle>{{ item.path }}</v-list-item-subtitle>
+                <v-list-item-subtitle class="mt-1">{{ item.path }}</v-list-item-subtitle>
 
                 <template #append>
                   <div class="flex gap-2">
@@ -372,6 +383,32 @@ useEventListener('beforeunload', saveOnLeave)
 
 .v-card:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.installed-java-content-layout {
+  display: flex;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.installed-java-list {
+  background: transparent !important;
+  padding: 0px 8px;
+
+  width: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+.installed-java-list::-webkit-scrollbar-track {
+  margin-bottom: 20px;
 }
 
 .installed-java-type {
