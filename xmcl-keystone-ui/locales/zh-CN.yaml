@@ -2466,6 +2466,8 @@ shared:
   upgrade: 更新
   'yes': 是
   delete: 删除
+  more: 更多
+  select: 选择
   view: 查看
   failed: 失败
   loading: '加载中...'

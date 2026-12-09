@@ -2453,6 +2453,8 @@ shared:
   upgrade: Upgrade
   'yes': 'Yes'
   delete: Delete
+  more: More
+  select: Select
   view: View
   loading: 'Loading...'
 sidebar:
