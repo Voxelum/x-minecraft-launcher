@@ -1032,7 +1032,12 @@ describe('service launcher port', () => {
               exitCode: 0,
               startedAt: 1735689600000,
               endedAt: 1735690200000,
-              evidenceFiles: ['game.log'],
+              evidence: {
+                gameLog: 'available',
+                debugLog: 'absent',
+                crashReport: 'absent',
+                launcherOutput: 'available',
+              },
             },
           ]
         },
@@ -1040,7 +1045,7 @@ describe('service launcher port', () => {
           if (launchId === 'launch-2' && name === 'crash-report.txt') {
             return 'line1\nline2\nline3\nline4'
           }
-          return undefined
+          return ''
         },
       },
       saves: {
@@ -1106,14 +1111,13 @@ describe('service launcher port', () => {
       },
     })
 
-    // launches_list & launch_evidence_read ('latest' + tailLines)
+    // launches_list & launch_evidence_read ('latest' + tailLines + absent evidence -> not_found)
     const launchesRes = await commandByName('launches_list')!.run({ instanceId: '/inst' }, deps)
     expect(launchesRes.ok).toBe(true)
     if (launchesRes.ok) {
-      expect((launchesRes.data as { launches: Array<{ launchId: string }> }).launches.map((l) => l.launchId)).toEqual([
-        'launch-2',
-        'launch-1',
-      ])
+      const launches = (launchesRes.data as { launches: Array<{ launchId: string; evidenceFiles: string[] }> }).launches
+      expect(launches.map((l) => l.launchId)).toEqual(['launch-2', 'launch-1'])
+      expect(launches[1].evidenceFiles).toEqual(['game.log', 'launcher-output.log'])
     }
 
     const evRes = await commandByName('launch_evidence_read')!.run(
@@ -1130,6 +1134,12 @@ describe('service launcher port', () => {
         returned: 2,
       },
     })
+
+    const missingEv = await commandByName('launch_evidence_read')!.run(
+      { instanceId: '/inst', launchId: 'latest', evidence: 'debug.log' },
+      deps,
+    )
+    expect(missingEv).toMatchObject({ ok: false, error: { code: 'not_found' } })
 
     // worlds_import, worlds_export, worlds_clone
     const imp = await commandByName('worlds_import')!.run(

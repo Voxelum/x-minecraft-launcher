@@ -292,6 +292,12 @@ export interface XmclControlServices {
         startedAt: number
         endedAt?: number
         evidenceFiles?: string[]
+        evidence?: {
+          gameLog?: string
+          debugLog?: string
+          crashReport?: string
+          launcherOutput?: string
+        }
       }>
     >
     getLaunchEvidence?(
@@ -2153,16 +2159,26 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       ? {
           async listLaunches(instanceId: ReturnType<typeof asInstanceId>) {
             const records = await services.logs.listLaunches!(instanceId)
-            return records.map((r) => ({
-              launchId: r.launchId,
-              side: r.side,
-              version: r.version,
-              state: r.state,
-              ...(typeof r.exitCode === 'number' ? { exitCode: r.exitCode } : {}),
-              startedAt: r.startedAt,
-              ...(typeof r.endedAt === 'number' ? { endedAt: r.endedAt } : {}),
-              evidenceFiles: r.evidenceFiles ?? [],
-            }))
+            return records.map((r) => {
+              let evidenceFiles = r.evidenceFiles
+              if (!evidenceFiles && r.evidence) {
+                evidenceFiles = []
+                if (r.evidence.gameLog === 'available') evidenceFiles.push('game.log')
+                if (r.evidence.debugLog === 'available') evidenceFiles.push('debug.log')
+                if (r.evidence.crashReport === 'available') evidenceFiles.push('crash-report.txt')
+                if (r.evidence.launcherOutput === 'available') evidenceFiles.push('launcher-output.log')
+              }
+              return {
+                launchId: r.launchId,
+                side: r.side,
+                version: r.version,
+                state: r.state,
+                ...(typeof r.exitCode === 'number' ? { exitCode: r.exitCode } : {}),
+                startedAt: r.startedAt,
+                ...(typeof r.endedAt === 'number' ? { endedAt: r.endedAt } : {}),
+                evidenceFiles: evidenceFiles ?? [],
+              }
+            })
           },
         }
       : {}),
@@ -2192,7 +2208,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               launchId = launches[0].launchId
             }
             const content = await services.logs.getLaunchEvidence!(input.instanceId, launchId, input.evidence)
-            if (content === undefined) {
+            if (!content) {
               throw Object.assign(
                 new Error(`Evidence "${input.evidence}" not found for launch "${launchId}"`),
                 { code: 'not_found', retryable: false },
