@@ -2357,6 +2357,16 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: 未找到匹配搜尋的本機光影包包。
   noPacksInstalled: 您尚未安装任何光影包包。
+  translate:
+    badge: "譯製"
+    dirInstance: "本實例"
+    dirShared: "本實例與共享目錄"
+    shareLinkedHint: "該實例已開啟目錄共享，譯製包會直接寫入共享目錄。"
+    shareLocalHint: "未勾選時只儲存到本實例光影目錄，其他實例看不到。"
+    shareNotLinkedHint: "勾選後會在共享目錄額外產生一份，其他實例也能使用；本實例列表同樣顯示。"
+    shareTitle: "是否將譯製光影進行目錄共享"
+    writtenTo: "已在{dir}建立 {file}，新增 {count} 條譯文"
+    disclosure: "開始後會將光影包中待補齊的語言條目傳送給你設定的 AI 服務商。原包不會修改，請在遊戲中選擇譯製 ZIP。重複翻譯會覆蓋同名譯製包。"
 shared:
   defaultOption: 預設
   reset: 重設
@@ -2383,6 +2393,7 @@ shared:
   installed: 已安裝
   keepSelected: 保持選擇
   manage: 管理
+  more: "更多"
   name: 名稱
   next: 下一步
   'no': 否
@@ -2393,6 +2404,7 @@ shared:
   remove: 移除
   save: 儲存
   search: 搜尋
+  select: "選擇"
   server: 伺服器
   skipForNow: 暫時跳過
   upgrade: 更新

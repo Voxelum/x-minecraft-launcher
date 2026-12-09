@@ -140,12 +140,13 @@ export class InstanceShaderPacksService extends AbstractInstanceDomainService im
 
     const fileName = buildTranslatedPackName(basename(packPath), target)
     const outputPath = join(instanceDir, fileName)
+    const resolvedSourceHash = sourceHash || await hashFile(packPath)
     // 来源标记写进 zip 内部，跨实例/跨设备都能追溯原包
     const marker = JSON.stringify({
       schema: 1,
       source: {
         fileName: basename(packPath),
-        sha1: sourceHash ?? await hashFile(packPath),
+        sha1: resolvedSourceHash,
       },
       targetLocale: target,
       targetFile: targetPath,
@@ -173,13 +174,13 @@ export class InstanceShaderPacksService extends AbstractInstanceDomainService im
       true,
     )
 
+    // 把源包的市场信息挂到副本 sha1 上，列表与详情即可把它们当成同一个项目
+    await copyTranslatedMetadata(this.app, resolvedSourceHash, outputPath)
+
     // 勾选共享时在全局共享目录再挂一份（硬链接优先，跨卷退回复制）
     const sharedCopyPath = !!share && sharedDir && sharedDir !== instanceDirReal
       ? await publishSharedCopy(sharedDir, outputPath, fileName)
       : undefined
-
-    // 把源包的市场信息挂到副本 sha1 上，列表与详情即可把它们当成同一个项目
-    await copyTranslatedMetadata(this.app, sourceHash ?? await hashFile(packPath), outputPath)
 
     // 失效该实例的光影资源缓存；不阻塞写回结果，实际重扫由资源监听器完成
     revalidateShaderPacks(this.app, this.domain, instancePath)
@@ -188,7 +189,7 @@ export class InstanceShaderPacksService extends AbstractInstanceDomainService im
     return {
       fileName,
       outputPath,
-      shared: !!sharedCopyPath || linked || sourceDir === sharedDir,
+      shared: !!sharedCopyPath || linked || (!!sharedDir && instanceDirReal === sharedDir),
       path: targetPath,
       written,
       bytes: buffer.length,

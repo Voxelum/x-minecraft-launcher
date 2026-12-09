@@ -2314,6 +2314,16 @@ shaderPack:
   showDirectory: Show shader pack directory
   showFile: Show this shader pack in folder
   'off': 'Off'
+  translate:
+    badge: "Translated"
+    dirInstance: "this instance"
+    dirShared: "this instance and the shared folder"
+    shareLinkedHint: "This instance already shares its shaderpacks folder; the copy is written there directly."
+    shareLocalHint: "Unchecked — the copy is saved only in this instance's shaderpacks folder."
+    shareNotLinkedHint: "Checked — an extra copy is created in the shared folder for other instances; this instance still lists it."
+    shareTitle: "Share the translated shader pack folder"
+    writtenTo: "Created {file} in {dir} with {count} new translations"
+    disclosure: "Starting sends missing shader-pack language entries to your configured AI provider. The original stays unchanged. Select the translated ZIP in the game to use it. Translating again overwrites the copy with the same name."
 shared:
   defaultOption: Default
   pressKeyCombination: Press key combination...
@@ -2339,6 +2349,7 @@ shared:
   installed: Installed
   keepSelected: Keep Selected
   manage: Manage
+  more: "More"
   name: Name
   next: Next
   'no': 'No'
@@ -2349,6 +2360,7 @@ shared:
   remove: Remove
   save: Save
   search: Search
+  select: "Select"
   server: Server
   skipForNow: Skip for now
   upgrade: Upgrade

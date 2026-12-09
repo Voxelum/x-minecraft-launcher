@@ -2211,6 +2211,16 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: Non se atoparon paquetes de shaders locais que coincidan coa túa busca.
   noPacksInstalled: Non tes ningún paquete de shaders instalado.
+  translate:
+    badge: "Traducido"
+    dirInstance: "esta instancia"
+    dirShared: "esta instancia e o cartafol compartido"
+    shareLinkedHint: "Esta instancia xa comparte o seu cartafol shaderpacks; a copia gárdase alí directamente."
+    shareLocalHint: "Sen marcar — a copia gárdase só no cartafol shaderpacks desta instancia."
+    shareNotLinkedHint: "Marcado — créase unha copia adicional no cartafol compartido para outras instancias; esta instancia tamén a listará."
+    shareTitle: "Compartir o paquete de shaders traducido"
+    writtenTo: "Creouse {file} en {dir} con {count} traducións novas"
+    disclosure: "Ao comezar, enviaranse as entradas de idioma que faltan do paquete de shaders ao teu provedor de IA configurado. O orixinal permanece sen cambios. Selecciona o ZIP traducido no xogo para usalo. Traducir de novo sobrescribe a copia co mesmo nome."
 shared:
   defaultOption: Predeterminado
   close: Pechar
@@ -2232,6 +2242,7 @@ shared:
   installed: Geïnstalleerd
   keepSelected: Geselecteerde Behouden
   manage: Beheren
+  more: "Máis"
   name: Naam
   next: Volgende
   'no': Nee
@@ -2241,6 +2252,7 @@ shared:
   refresh: Verversen
   remove: Verwijderen
   search: Busca
+  select: "Seleccionar"
   server: Server
   skipForNow: Sla voor nu over
   upgrade: Bijwerken

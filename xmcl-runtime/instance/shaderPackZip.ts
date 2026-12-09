@@ -34,7 +34,7 @@ export const TRANSLATED_PACK_NAME_RE = /\.translated-([a-z]{2,3}(?:_[a-z0-9]{2,8
  * 生成译制包文件名；源文件名必须是 zip。
  */
 export function buildTranslatedPackName(fileName: string, targetLocale: string): string {
-  const base = fileName.replace(/\.zip$/i, '')
+  const base = toSourcePackName(fileName).replace(/\.zip$/i, '')
   return `${base}.translated-${toMcLangCode(targetLocale)}.zip`
 }
 
