@@ -144,7 +144,11 @@
         >
           <!-- Empty State -->
           <div
-            v-if="c.raw.mods.length === 0 && c.raw.resourcepacks.length === 0 && c.raw.shaderpacks.length === 0"
+            v-if="
+              c.raw.mods.length === 0 &&
+              c.raw.resourcepacks.length === 0 &&
+              c.raw.shaderpacks.length === 0
+            "
             class="py-3 px-2 flex flex-col items-center text-center gap-1.5 rounded-lg border border-dashed border-[var(--color-border)] bg-white/[0.02]"
           >
             <v-icon size="24" color="primary" class="opacity-70">playlist_add</v-icon>
@@ -236,6 +240,7 @@
           ref="createField"
           v-model="newName"
           density="compact"
+          variant="outlined"
           hide-details
           autofocus
           :placeholder="t('localCollection.namePlaceholder')"
@@ -380,18 +385,10 @@
             :placeholder="t('localCollection.searchMods')"
             class="flex-1"
           />
-          <v-btn
-            size="small"
-            variant="tonal"
-            @click="selectAllCandidates"
-          >
+          <v-btn size="small" variant="tonal" @click="selectAllCandidates">
             {{ t('localCollection.selectAll') }}
           </v-btn>
-          <v-btn
-            size="small"
-            variant="text"
-            @click="selectedModKeys = []"
-          >
+          <v-btn size="small" variant="text" @click="selectedModKeys = []">
             {{ t('localCollection.deselectAll') }}
           </v-btn>
         </div>
@@ -411,7 +408,8 @@
             :key="mod.key"
             class="flex items-center justify-between p-2 rounded-lg border border-[var(--color-border)] hover:bg-white/5 transition-colors cursor-pointer"
             :class="{
-              'bg-primary/10 border-primary/20': selectedModKeys.includes(mod.key) && !mod.alreadyIn,
+              'bg-primary/10 border-primary/20':
+                selectedModKeys.includes(mod.key) && !mod.alreadyIn,
               'opacity-60 cursor-not-allowed': mod.alreadyIn,
             }"
             @click="!mod.alreadyIn && toggleModSelection(mod.key)"
@@ -432,7 +430,9 @@
               </v-avatar>
               <div class="min-w-0 flex-1">
                 <div class="text-xs font-medium truncate">{{ mod.name }}</div>
-                <div class="text-[11px] text-medium-emphasis truncate font-mono">{{ mod.fileName }}</div>
+                <div class="text-[11px] text-medium-emphasis truncate font-mono">
+                  {{ mod.fileName }}
+                </div>
               </div>
             </div>
 
@@ -445,12 +445,7 @@
               >
                 {{ mod.provider === 'modrinth' ? 'Modrinth' : 'CurseForge' }}
               </v-chip>
-              <v-chip
-                v-if="mod.alreadyIn"
-                size="x-small"
-                variant="flat"
-                color="success"
-              >
+              <v-chip v-if="mod.alreadyIn" size="x-small" variant="flat" color="success">
                 {{ t('localCollection.alreadyInCollection') }}
               </v-chip>
             </div>
@@ -483,6 +478,7 @@
     </v-dialog>
   </div>
 </template>
+
 <script setup lang="ts">
 import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'
