@@ -10,7 +10,7 @@ import { useRouter } from 'vue-router'
 import { kInstances } from '../instances'
 import { useService } from '../service'
 import { kUserContext } from '../user'
-import { requestAgentConfirmation } from './confirm'
+import { requestAgentConfirmationDecision } from './confirm'
 import { openRouteFromAgent } from './routeReturn'
 import { createAgentUiHandler } from './ui'
 
@@ -28,7 +28,7 @@ export interface AgentRendererBridgeDeps {
 }
 
 async function defaultConfirm(payload: AgentUiConfirmPayload, signal?: AbortSignal): Promise<AgentUiConfirmDecision> {
-  const accepted = await requestAgentConfirmation({
+  return await requestAgentConfirmationDecision({
     action: 'confirm',
     title: payload.title,
     message: payload.description || payload.title,
@@ -37,7 +37,6 @@ async function defaultConfirm(payload: AgentUiConfirmPayload, signal?: AbortSign
     destructive: payload.risk === 'high',
     allowAll: payload.risk !== 'high',
   }, signal)
-  return accepted ? 'accept' : 'decline'
 }
 
 export function createAgentRendererBridgeHandler(deps: AgentRendererBridgeDeps) {

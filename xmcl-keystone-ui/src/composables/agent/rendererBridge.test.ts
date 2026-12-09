@@ -1,10 +1,10 @@
 import type { AgentUiRequestEvent } from '@xmcl/runtime-api'
 import { describe, expect, test, vi } from 'vitest'
-import { requestAgentConfirmation } from './confirm'
+import { requestAgentConfirmationDecision } from './confirm'
 import { createAgentRendererBridgeHandler } from './rendererBridge'
 
 vi.mock('./confirm', () => ({
-  requestAgentConfirmation: vi.fn().mockResolvedValue(true),
+  requestAgentConfirmationDecision: vi.fn().mockResolvedValue('accept'),
 }))
 
 vi.mock('./routeReturn', () => ({
@@ -38,8 +38,9 @@ describe('Agent renderer bridge handler', () => {
     expect(agentService.resolveUiRequest).toHaveBeenCalledWith('req-1', 'accept')
   })
 
-  test('defaultConfirm forwards details and confirmLabel to requestAgentConfirmation', async () => {
+  test('defaultConfirm forwards details, confirmLabel, and allow_all decision', async () => {
     const agentService = createMockAgentService()
+    vi.mocked(requestAgentConfirmationDecision).mockResolvedValueOnce('allow_all')
     const handler = createAgentRendererBridgeHandler({ agentService })
 
     await handler({
@@ -54,7 +55,7 @@ describe('Agent renderer bridge handler', () => {
       },
     })
 
-    expect(requestAgentConfirmation).toHaveBeenCalledWith(
+    expect(requestAgentConfirmationDecision).toHaveBeenCalledWith(
       {
         action: 'confirm',
         title: 'Duplicate instance',
@@ -66,7 +67,7 @@ describe('Agent renderer bridge handler', () => {
       },
       expect.any(AbortSignal),
     )
-    expect(agentService.resolveUiRequest).toHaveBeenCalledWith('req-details', 'accept')
+    expect(agentService.resolveUiRequest).toHaveBeenCalledWith('req-details', 'allow_all')
   })
 
   test('aborts in-flight confirmation when agent-ui-cancel fires', async () => {
