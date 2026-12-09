@@ -1900,7 +1900,7 @@ setting:
   changeRootLocation: Değiştir
   checkUpdate: Güncellemeyi Kontrol Et
   colorTheme:
-    appBarColor: Uygulama Çubuğu
+    appBarColor: Uygulama Çubuğu Rengi
     borderColor: Kenarlık Rengi
     backgroundColor: Arka Plan Rengi
     cardColor: Kart Rengi
@@ -1910,7 +1910,7 @@ setting:
     errorColor: Hata Rengi
     name: Tema Rengi ve Bulanıklık
     primaryColor: Birincil Renk
-    sideBarColor: Kenar Çubuğu
+    sideBarColor: Kenar Çubuğu Rengi
     warningColor: Uyarı Rengi
   darkTheme: Tema
   darkThemeDescription: Koyu veya açık tema arasında seçim yapın

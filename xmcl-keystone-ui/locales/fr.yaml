@@ -2067,7 +2067,7 @@ setting:
   changeRootLocation: Changer
   checkUpdate: Vérifier les mises à jour
   colorTheme:
-    appBarColor: Barre d'application
+    appBarColor: Couleur de la barre d'application
     borderColor: Couleur de la bordure
     backgroundColor: Couleur d'arrière plan
     cardColor: Couleur de la carte
@@ -2077,7 +2077,7 @@ setting:
     errorColor: Couleur d'erreur
     name: Couleur du thème et flou
     primaryColor: Couleur primaire
-    sideBarColor: Barre latérale
+    sideBarColor: Couleur de la barre latérale
     warningColor: Couleur d'avertissement
   darkTheme: Thème
   darkThemeDescription: Choisissez le thème sombre ou clair

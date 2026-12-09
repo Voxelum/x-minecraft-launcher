@@ -2063,7 +2063,7 @@ setting:
   changeRootLocation: परिवर्तयतु
   checkUpdate: नवीकरणं परीक्षताम्
   colorTheme:
-    appBarColor: अनुप्रयोगपट्टिका
+    appBarColor: अनुप्रयोगपट्टिकावर्णः
     borderColor: सीमावर्णः
     backgroundColor: पृष्ठभूमिवर्णः
     cardColor: पत्रवर्णः
@@ -2073,7 +2073,7 @@ setting:
     errorColor: दोषवर्णः
     name: प्रसङ्गवर्णः अस्पष्टता च
     primaryColor: मुख्यवर्णः
-    sideBarColor: पार्श्वपट्टिका
+    sideBarColor: पार्श्वपट्टिकावर्णः
     warningColor: चेतावनीवर्णः
   customCss:
     advancedDescription: स्वकीयेन CSS द्वारा प्रचालकस्य वर्तमानशैलीम् अधिलिखतु।

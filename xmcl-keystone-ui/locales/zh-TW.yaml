@@ -2111,7 +2111,7 @@ setting:
   changeRootLocation: 變更
   checkUpdate: 檢查更新
   colorTheme:
-    appBarColor: 頂端欄
+    appBarColor: 頂端欄顏色
     borderColor: 邊框顏色
     backgroundColor: 背景顏色
     cardColor: 卡片顏色
@@ -2121,7 +2121,7 @@ setting:
     errorColor: 錯誤顏色
     name: 主題顏色和模糊
     primaryColor: 主要顏色
-    sideBarColor: 側邊欄
+    sideBarColor: 側邊欄顏色
     warningColor: 警告顏色
   customCss:
     advancedDescription: 使用你自己的 CSS 覆蓋啟動器目前的樣式。

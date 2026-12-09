@@ -1966,7 +1966,7 @@ setting:
   changeRootLocation: Өзгерту
   checkUpdate: Жаңартуды тексеру
   colorTheme:
-    appBarColor: Қосымша тақтасы
+    appBarColor: Қосымша тақтасының түсі
     borderColor: Жиек түсі
     backgroundColor: Фон түсі
     cardColor: Карта түсі
@@ -1976,7 +1976,7 @@ setting:
     errorColor: Қате түсі
     name: Тақырып түсі және бұлдырлау
     primaryColor: Негізгі түс
-    sideBarColor: Бүйір тақта
+    sideBarColor: Бүйір тақтаның түсі
     warningColor: Ескерту түсі
   darkTheme: Тақырып
   darkThemeDescription: Қараңғы немесе жарық тақырыпты таңдаңыз

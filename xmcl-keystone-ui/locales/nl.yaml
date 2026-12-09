@@ -1966,7 +1966,7 @@ setting:
   changeRootLocation: Wijzigen
   checkUpdate: Controleer Update
   colorTheme:
-    appBarColor: App Balk
+    appBarColor: Kleur van de appbalk
     borderColor: Randkleur
     backgroundColor: Achtergrondkleur
     cardColor: Kaartkleur
@@ -1976,7 +1976,7 @@ setting:
     errorColor: Foutkleur
     name: Themakleur en Vervaging
     primaryColor: Primaire Kleur
-    sideBarColor: Zijbalk
+    sideBarColor: Kleur van de zijbalk
     warningColor: Waarschuwingskleur
   darkTheme: Thema
   darkThemeDescription: Kies tussen een donker of licht thema

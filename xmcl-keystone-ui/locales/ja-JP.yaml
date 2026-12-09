@@ -2051,7 +2051,7 @@ setting:
   changeRootLocation: 変更
   checkUpdate: アップデートを確認
   colorTheme:
-    appBarColor: アプリバー
+    appBarColor: アプリバーの色
     borderColor: 枠線の色
     backgroundColor: 背景色
     cardColor: カードの色
@@ -2061,7 +2061,7 @@ setting:
     errorColor: エラーの色
     name: テーマカラー
     primaryColor: プライマリカラー
-    sideBarColor: サイドバー
+    sideBarColor: サイドバーの色
     warningColor: 警告の色
   darkTheme: テーマ
   darkThemeDescription: ダークテーマかライトテーマを選択してください

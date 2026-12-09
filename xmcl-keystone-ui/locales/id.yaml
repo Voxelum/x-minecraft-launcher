@@ -2065,7 +2065,7 @@ setting:
   changeRootLocation: Ubah
   checkUpdate: Periksa Pembaruan
   colorTheme:
-    appBarColor: Bilah Aplikasi
+    appBarColor: Warna Bilah Aplikasi
     borderColor: Warna Bingkai
     backgroundColor: Warna Latar Belakang
     cardColor: Warna Kartu
@@ -2075,7 +2075,7 @@ setting:
     errorColor: Warna Kesalahan
     name: Warna Tema dan Kabur
     primaryColor: Warna Utama
-    sideBarColor: Bilah Samping
+    sideBarColor: Warna Bilah Samping
     warningColor: Warna Peringatan
   customCss:
     advancedDescription: Tindih gaya peluncur saat ini dengan CSS Anda sendiri.

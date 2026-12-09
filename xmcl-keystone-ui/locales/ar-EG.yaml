@@ -2063,7 +2063,7 @@ setting:
   changeRootLocation: تغيير
   checkUpdate: التحقق من وجود تحديثات
   colorTheme:
-    appBarColor: شريط التطبيق (App Bar)
+    appBarColor: لون شريط التطبيق (App Bar)
     borderColor: لون الحدود
     backgroundColor: لون الخلفية
     cardColor: لون الكروت
@@ -2073,7 +2073,7 @@ setting:
     errorColor: لون الخطأ
     name: ألوان المظهر والتغبيش
     primaryColor: اللون الأساسي
-    sideBarColor: الشريط الجانبي (Side Bar)
+    sideBarColor: لون الشريط الجانبي (Sidebar)
     warningColor: لون التحذير
   customCss:
     advancedDescription: خصص مظهر المشغل الحالي بكود CSS بتاعك.

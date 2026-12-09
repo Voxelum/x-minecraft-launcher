@@ -1968,7 +1968,7 @@ setting:
   changeRootLocation: CHANGE
   checkUpdate: CHECK UPDAT
   colorTheme:
-    appBarColor: APP BAR
+    appBarColor: APP BAR COLOR
     borderColor: BORDER COLOR
     backgroundColor: BACKGROUND COLOR
     cardColor: CARD COLOR
@@ -1978,7 +1978,7 @@ setting:
     errorColor: OOPSIE COLOR
     name: THEEM COLOR AN BLUR
     primaryColor: PRIMARY COLOR
-    sideBarColor: SIDE BAR
+    sideBarColor: SIDEBAR COLOR
     warningColor: WARNING COLOR
   darkTheme: THEEM
   darkThemeDescription: PICK BETWEEN DARK OR LIGHT THEEM

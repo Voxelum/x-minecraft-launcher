@@ -2046,7 +2046,7 @@ setting:
   changeRootLocation: Ändern
   checkUpdate: Nach Aktualisierungen suchen
   colorTheme:
-    appBarColor: Anwendungspanel
+    appBarColor: Farbe des Anwendungspanels
     borderColor: Rahmenfarbe
     backgroundColor: Hintergrundfarbe
     cardColor: Farbe der Karte
@@ -2056,7 +2056,7 @@ setting:
     errorColor: Farbe des Fehlers
     name: Themenfarbe und Unschärfe
     primaryColor: Hauptfarbe
-    sideBarColor: Seitenwand
+    sideBarColor: Farbe der Seitenleiste
     warningColor: Warnfarbe
   darkTheme: Thema.
   darkThemeDescription: Wählen Sie ein dunkles oder helles Thema

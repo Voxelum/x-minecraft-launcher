@@ -2011,7 +2011,7 @@ setting:
   changeRootLocation: Módosítás
   checkUpdate: Frissítés keresése
   colorTheme:
-    appBarColor: Alkalmazás sáv
+    appBarColor: Alkalmazássáv színe
     borderColor: Szegély színe
     backgroundColor: Háttér színe
     cardColor: Lap színe
@@ -2021,7 +2021,7 @@ setting:
     errorColor: Hiba színe
     name: Téma színe és elmosódása
     primaryColor: Elsődleges szín
-    sideBarColor: Oldalsáv
+    sideBarColor: Oldalsáv színe
     warningColor: Figyelmeztetés színe
   darkTheme: Téma
   darkThemeDescription: Válaszd a sötét vagy világos témát

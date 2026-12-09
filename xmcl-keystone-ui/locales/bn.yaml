@@ -2065,7 +2065,7 @@ setting:
   changeRootLocation: পরিবর্তন করুন
   checkUpdate: আপডেট চেক করুন
   colorTheme:
-    appBarColor: অ্যাপ বার
+    appBarColor: অ্যাপ বারের রং
     borderColor: সীমানার রং
     backgroundColor: ব্যাকগ্রাউন্ড কালার
     cardColor: কার্ড কালার
@@ -2075,7 +2075,7 @@ setting:
     errorColor: এরর কালার
     name: থিম কালার এবং ব্লার
     primaryColor: প্রাইমারি কালার
-    sideBarColor: সাইড বার
+    sideBarColor: সাইড বারের রং
     warningColor: ওয়ার্নিং কালার
   customCss:
     advancedDescription: আপনার নিজস্ব CSS দিয়ে লঞ্চারের বর্তমান স্টাইল ওভাররাইড করুন।

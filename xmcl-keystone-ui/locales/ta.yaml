@@ -2065,7 +2065,7 @@ setting:
   changeRootLocation: மாற்று
   checkUpdate: புதுப்பிப்பைச் சரிபார்
   colorTheme:
-    appBarColor: ஆப் பார்
+    appBarColor: ஆப் பார் நிறம்
     borderColor: எல்லை நிறம்
     backgroundColor: பின்னணி நிறம்
     cardColor: கார்டு நிறம்
@@ -2075,7 +2075,7 @@ setting:
     errorColor: பிழை நிறம்
     name: தீம் நிறம் மற்றும் மங்கல்
     primaryColor: முதன்மை நிறம்
-    sideBarColor: பக்கப் பட்டி
+    sideBarColor: பக்கப் பட்டி நிறம்
     warningColor: எச்சரிக்கை நிறம்
   customCss:
     advancedDescription: உங்கள் சொந்த CSS மூலம் லாஞ்சரின் தற்போதைய பாணியை மேலெழுதவும்.

@@ -2005,7 +2005,7 @@ setting:
   changeRootLocation: Cambia
   checkUpdate: Controlla aggiornamenti
   colorTheme:
-    appBarColor: Barra dell'app
+    appBarColor: Colore della barra dell'app
     borderColor: Colore del bordo
     backgroundColor: Colore di sfondo
     cardColor: Colore della carta
@@ -2015,7 +2015,7 @@ setting:
     errorColor: Colore dell'errore
     name: Colore e sfocatura del tema
     primaryColor: Colore primario
-    sideBarColor: Barra laterale
+    sideBarColor: Colore della barra laterale
     warningColor: Colore di avviso
   darkTheme: Tema scuro
   darkThemeDescription: Scegli il tema chiaro o scuro

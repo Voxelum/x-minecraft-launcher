@@ -2096,7 +2096,7 @@ setting:
   changeRootLocation: Zmień
   checkUpdate: Sprawdź aktualizację
   colorTheme:
-    appBarColor: App Bar
+    appBarColor: Kolor paska aplikacji
     borderColor: Kolor obramowania
     backgroundColor: Kolor tła
     cardColor: Kolor karty
@@ -2106,7 +2106,7 @@ setting:
     errorColor: Kolor błędu
     name: Kolor motywu i rozmycie
     primaryColor: Kolor podstawowy
-    sideBarColor: Pasek boczny
+    sideBarColor: Kolor paska bocznego
     warningColor: Kolor ostrzeżenia
   customCss:
     advancedDescription: Zastąp aktualny styl launchera własnym CSS.

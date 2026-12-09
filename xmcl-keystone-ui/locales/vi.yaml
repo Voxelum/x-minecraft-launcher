@@ -2065,7 +2065,7 @@ setting:
   changeRootLocation: Thay đổi
   checkUpdate: Kiểm tra cập nhật
   colorTheme:
-    appBarColor: Thanh ứng dụng
+    appBarColor: Màu thanh ứng dụng
     borderColor: Màu đường viền
     backgroundColor: Màu nền
     cardColor: Màu thẻ (Card)
@@ -2075,7 +2075,7 @@ setting:
     errorColor: Màu lỗi
     name: Màu sắc chủ đề và Độ mờ
     primaryColor: Màu chính
-    sideBarColor: Thanh bên (Sidebar)
+    sideBarColor: Màu thanh bên (Sidebar)
     warningColor: Màu cảnh báo
   customCss:
     advancedDescription: Ghi đè phong cách hiện tại của trình khởi chạy bằng mã CSS của riêng bạn.

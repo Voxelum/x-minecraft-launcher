@@ -2065,7 +2065,7 @@ setting:
   changeRootLocation: बदलें
   checkUpdate: अपडेट जांचें
   colorTheme:
-    appBarColor: ऐप बार
+    appBarColor: ऐप बार का रंग
     borderColor: बॉर्डर का रंग
     backgroundColor: पृष्ठभूमि रंग
     cardColor: कार्ड रंग
@@ -2075,7 +2075,7 @@ setting:
     errorColor: त्रुटि रंग
     name: थीम रंग और धुंधलापन
     primaryColor: प्राथमिक रंग
-    sideBarColor: साइड बार
+    sideBarColor: साइड बार का रंग
     warningColor: चेतावनी रंग
   customCss:
     advancedDescription: अपने स्वयं के CSS के साथ लॉन्चर की वर्तमान शैली को ओवरराइड करें।

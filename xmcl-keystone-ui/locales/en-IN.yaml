@@ -2065,7 +2065,7 @@ setting:
   changeRootLocation: Change
   checkUpdate: Check Update
   colorTheme:
-    appBarColor: App Bar
+    appBarColor: App Bar Color
     borderColor: Border Color
     backgroundColor: Background Color
     cardColor: Card Color
@@ -2075,7 +2075,7 @@ setting:
     errorColor: Error Color
     name: Theme Color and Blur
     primaryColor: Primary Color
-    sideBarColor: Side Bar
+    sideBarColor: Sidebar Color
     warningColor: Warning Color
   customCss:
     advancedDescription: Override the launcher's current styling with your own CSS.

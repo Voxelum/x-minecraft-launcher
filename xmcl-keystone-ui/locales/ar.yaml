@@ -1991,7 +1991,7 @@ setting:
   changeRootLocation: تغيير
   checkUpdate: التحقق من التحديث
   colorTheme:
-    appBarColor: شريط التطبيقات
+    appBarColor: لون شريط التطبيقات
     borderColor: لون الحدود
     backgroundColor: لون الخلفية
     cardColor: لون البطاقة
@@ -2001,7 +2001,7 @@ setting:
     errorColor: لون الخطأ
     name: لون الموضوع وطمس
     primaryColor: اللون الأساسي
-    sideBarColor: شريط جانبي
+    sideBarColor: لون الشريط الجانبي
     warningColor: لون التحذير
   darkTheme: سمة
   darkThemeDescription: اختر بين المظهر الداكن أو الفاتح
