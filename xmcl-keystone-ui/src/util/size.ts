@@ -1,15 +1,19 @@
 export const getExpectedCount = (count: number, unitText = '', fix = 2, unitGap = false) => {
-  count = count / 1024
+  const abs = Math.abs(count)
+  if (abs < 1000) {
+    return `${Math.round(abs)}${unitText ? (unitGap ? ' ' : '') + unitText : ''}`
+  }
+  let value = abs / 1000
   let unit = 'K' + unitText
-  if (count > 1024) {
-    count /= 1024
+  if (value >= 1000) {
+    value /= 1000
     unit = 'M' + unitText
   }
-  if (count > 1024) {
-    count /= 1024
+  if (value >= 1000) {
+    value /= 1000
     unit = 'B' + unitText
   }
-  return `${Math.abs(count).toFixed(fix)}${unitGap ? ' ' : ''}${unit}`
+  return `${value.toFixed(fix)}${unitGap ? ' ' : ''}${unit}`
 }
 
 export const getExpectedSize = (size: number, unitText = 'B', fix = 2, unitGap = true) => {

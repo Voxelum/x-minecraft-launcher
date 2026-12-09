@@ -80,12 +80,12 @@
           <h2>{{ t('modpack.projectDiscovery') }}</h2>
         </div>
         <div class="project-grid">
-          <v-combobox v-model="form.license" :items="licenses" :menu-props="{ contentProps: { class: 'card-themed-menu' } }" item-title="name" item-value="short" :return-object="false" :label="t('modpack.publishLicense')" variant="outlined" density="compact" hide-details />
-          <v-autocomplete v-model="form.categories" :items="modpackCategories" :menu-props="{ contentProps: { class: 'card-themed-menu' } }" item-title="name" item-value="name" :label="t('modpack.publishCategories')" multiple chips closable-chips variant="outlined" density="compact" hide-details />
+          <v-combobox v-model="form.license" :items="licenses" item-title="name" item-value="short" :return-object="false" :label="t('modpack.publishLicense')" variant="outlined" density="compact" hide-details />
+          <v-autocomplete v-model="form.categories" :items="modpackCategories" item-title="name" item-value="name" :label="t('modpack.publishCategories')" multiple chips closable-chips variant="outlined" density="compact" hide-details />
         </div>
         <div class="project-grid">
-          <v-select v-model="form.clientSide" :items="sideOptions" :menu-props="{ contentProps: { class: 'card-themed-menu' } }" prepend-inner-icon="desktop_windows" :label="t('shared.client')" variant="outlined" density="compact" hide-details />
-          <v-select v-model="form.serverSide" :items="sideOptions" :menu-props="{ contentProps: { class: 'card-themed-menu' } }" prepend-inner-icon="dns" :label="t('shared.server')" variant="outlined" density="compact" hide-details />
+          <v-select v-model="form.clientSide" :items="sideOptions" prepend-inner-icon="desktop_windows" :label="t('shared.client')" variant="outlined" density="compact" hide-details />
+          <v-select v-model="form.serverSide" :items="sideOptions" prepend-inner-icon="dns" :label="t('shared.server')" variant="outlined" density="compact" hide-details />
         </div>
       </section>
 

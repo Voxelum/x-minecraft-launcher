@@ -257,111 +257,108 @@ onUnmounted(() => {
   container-type: size;
   width: 100%;
 }
-</style>
 
-<style>
 .market-base {
-  padding: 12px !important;
+  padding: 12px;
 }
 
-.v-application .market-base .splitter-pane.splitter-paneL.vertical {
+.market-base :deep(.splitter-pane.splitter-paneL.vertical) {
   padding-right: 6px;
 }
 
-.v-application .market-base .splitter-pane.splitter-paneR.vertical {
+.market-base :deep(.splitter-pane.splitter-paneR.vertical) {
   padding-left: 6px;
 }
 
-.market-base #left-pane .v-virtual-scroll__item {
+.market-base :deep(#left-pane .v-virtual-scroll__item) {
   display: flow-root;
 }
 
-.v-application .market-base .market-left,
-.v-application .market-base .market-right {
-  background: var(--color-card-bg, var(--surface-bg));
-  -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
-  backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+.market-base :deep(.market-left),
+.market-base :deep(.market-right) {
+  background: var(--surface-bg);
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+  border: 1px solid var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)));
   border-radius: var(--card-radius);
 }
 
-.v-application .market-base .splitter-pane-resizer.vertical {
+.market-base :deep(.splitter-pane-resizer.vertical) {
   background-color: transparent;
   border-color: transparent;
 }
 
-.market-base #left-pane::-webkit-scrollbar,
-.market-base .market-right::-webkit-scrollbar,
-.market-base .market-filter-cache::-webkit-scrollbar,
-.market-base .market-filter-card > .overflow-y-auto::-webkit-scrollbar,
-.market-base .market-filter-card .tab::-webkit-scrollbar,
-.market-base .mod-detail::-webkit-scrollbar {
+.market-base :deep(#left-pane::-webkit-scrollbar),
+.market-base :deep(.market-right::-webkit-scrollbar),
+.market-base :deep(.market-filter-cache::-webkit-scrollbar),
+.market-base :deep(.market-filter-card > .overflow-y-auto::-webkit-scrollbar),
+.market-base :deep(.market-filter-card .tab::-webkit-scrollbar),
+.market-base :deep(.mod-detail::-webkit-scrollbar) {
   width: 24px;
 }
 
-.market-base #left-pane::-webkit-scrollbar-thumb:vertical,
-.market-base .market-right::-webkit-scrollbar-thumb:vertical,
-.market-base .market-filter-cache::-webkit-scrollbar-thumb:vertical,
-.market-base .market-filter-card > .overflow-y-auto::-webkit-scrollbar-thumb:vertical,
-.market-base .market-filter-card .tab::-webkit-scrollbar-thumb:vertical,
-.market-base .mod-detail::-webkit-scrollbar-thumb:vertical {
+.market-base :deep(#left-pane::-webkit-scrollbar-thumb:vertical),
+.market-base :deep(.market-right::-webkit-scrollbar-thumb:vertical),
+.market-base :deep(.market-filter-cache::-webkit-scrollbar-thumb:vertical),
+.market-base :deep(.market-filter-card > .overflow-y-auto::-webkit-scrollbar-thumb:vertical),
+.market-base :deep(.market-filter-card .tab::-webkit-scrollbar-thumb:vertical),
+.market-base :deep(.mod-detail::-webkit-scrollbar-thumb:vertical) {
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
   border-radius: 12px / 4px;
   background-clip: padding-box;
 }
 
-.market-base #left-pane::-webkit-scrollbar-track:vertical,
-.market-base .market-right::-webkit-scrollbar-track:vertical,
-.market-base .market-filter-cache::-webkit-scrollbar-track:vertical,
-.market-base .market-filter-card > .overflow-y-auto::-webkit-scrollbar-track:vertical,
-.market-base .market-filter-card .tab::-webkit-scrollbar-track:vertical,
-.market-base .mod-detail::-webkit-scrollbar-track:vertical {
+.market-base :deep(#left-pane::-webkit-scrollbar-track:vertical),
+.market-base :deep(.market-right::-webkit-scrollbar-track:vertical),
+.market-base :deep(.market-filter-cache::-webkit-scrollbar-track:vertical),
+.market-base :deep(.market-filter-card > .overflow-y-auto::-webkit-scrollbar-track:vertical),
+.market-base :deep(.market-filter-card .tab::-webkit-scrollbar-track:vertical),
+.market-base :deep(.mod-detail::-webkit-scrollbar-track:vertical) {
   margin-block: 12px;
 }
 
-.market-base .market-filter-card .tab > .v-card,
-.market-base .market-filter-card .filter-category-column {
-  padding: 4px !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+.market-base :deep(.market-filter-card .tab > .v-card),
+.market-base :deep(.market-filter-card .filter-category-column) {
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-.market-base .mod-detail .header-container {
-  padding: 0 0 8px !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+.market-base :deep(.mod-detail .header-container) {
+  padding: 0 0 8px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-.market-base .market-filter-card .market-tabs {
+.market-base :deep(.market-filter-card .market-tabs) {
   margin: 6px 12px 10px 12px;
   border-radius: 12px;
   padding: 3px;
   border: 1px solid transparent;
-  background: transparent !important;
-  border-color: transparent !important;
+  background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-.market-base .market-filter-card .market-tabs .v-btn__overlay,
-.market-base .market-filter-card .market-tabs .v-btn__underlay,
-.market-base .market-filter-card .market-tabs .v-tab__slider {
-  display: none !important;
+.market-base :deep(.market-filter-card .market-tabs .v-btn__overlay),
+.market-base :deep(.market-filter-card .market-tabs .v-btn__underlay),
+.market-base :deep(.market-filter-card .market-tabs .v-tab__slider) {
+  display: none;
 }
 
-.market-base .market-filter-card .market-tabs .v-slide-group__content {
+.market-base :deep(.market-filter-card .market-tabs .v-slide-group__content) {
   gap: 10px;
 }
 
-.market-base .market-filter-card .market-tab {
-  border-radius: 9px !important;
+.market-base :deep(.market-filter-card .market-tab) {
+  border-radius: 9px;
   font-weight: 500;
   font-size: 0.85rem;
   text-transform: none;
@@ -370,63 +367,48 @@ onUnmounted(() => {
   min-height: 32px;
   height: 32px;
   opacity: 0.65;
-  color: rgba(var(--v-theme-on-surface), 0.7) !important;
+  color: rgba(var(--v-theme-on-surface), 0.7);
 }
 
-.market-base .market-filter-card .market-tab:hover {
+.market-base :deep(.market-filter-card .market-tab:hover) {
   opacity: 1;
   background: rgba(var(--v-theme-on-surface), 0.08);
-  color: rgb(var(--v-theme-on-surface)) !important;
+  color: rgb(var(--v-theme-on-surface));
 }
 
-.market-base .market-filter-card .market-tab.v-tab--selected,
-.market-base .market-filter-card .market-tab--active {
-  background: rgba(var(--v-theme-on-surface), 0.12) !important;
-  color: rgb(var(--v-theme-on-surface)) !important;
-  opacity: 1 !important;
-  font-weight: 600 !important;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1) !important;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
+.market-base :deep(.market-filter-card .market-tab.v-tab--selected),
+.market-base :deep(.market-filter-card .market-tab--active) {
+  background: rgba(var(--v-theme-on-surface), 0.12);
+  color: rgb(var(--v-theme-on-surface));
+  opacity: 1;
+  font-weight: 600;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
-.market-base .mod-detail .v-expansion-panel {
-  background: rgba(var(--v-theme-on-surface), 0.03) !important;
-  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.1)) !important;
+.market-base :deep(.mod-detail .v-expansion-panel) {
+  background: rgba(var(--v-theme-on-surface), 0.03);
+  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-.market-base .mod-detail .market-neutral-surface {
-  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05)) !important;
+.market-base :deep(.mod-detail .market-neutral-surface) {
+  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05));
 }
 
-.market-base .mod-detail .header-container > .flex-col {
+.market-base :deep(.mod-detail .header-container > .flex-col) {
   min-width: 0;
 }
 
-.market-base .mod-detail .header-container [role='toolbar'],
-.market-base .mod-detail .header-container .ml-1.flex {
+.market-base :deep(.mod-detail .header-container [role='toolbar']),
+.market-base :deep(.mod-detail .header-container .ml-1.flex) {
   flex-wrap: wrap;
 }
 
-.market-base .mod-detail .market-detail-stat {
+.market-base :deep(.mod-detail .market-detail-stat) {
   background: rgba(var(--v-theme-on-surface), 0.05);
   white-space: nowrap;
-}
-
-.v-application .market-base .info {
-  background-color: rgba(33, 150, 243, 0.8) !important;
-  border-color: rgba(33, 150, 243, 0.8) !important;
-}
-
-.v-application .market-base .error {
-  background-color: rgba(255, 82, 82, 0.8) !important;
-  border-color: rgba(255, 82, 82, 0.8) !important;
-}
-
-.dark.v-application .market-base .info {
-  background-color: rgba(33, 150, 243, 0.5) !important;
-  border-color: rgba(33, 150, 243, 0.5) !important;
 }
 
 .market-pane-fade-enter-active,
@@ -444,21 +426,11 @@ onUnmounted(() => {
   overflow-y: auto;
 }
 
-.dark.v-application .market-base .error {
-  background-color: rgba(255, 82, 82, 0.5) !important;
-  border-color: rgba(255, 82, 82, 0.5) !important;
+.market-base :deep(.v-sheet.v-alert) {
+  margin: 4px;
 }
 
-.market-base .v-sheet.v-alert {
-    margin: 4px 4px 4px 4px !important;
-}
-
-.market-base .v-virtual-scroll__item {
+.market-base :deep(.v-virtual-scroll__item) {
   left: 6px;
-}
-
-.dark .market-right {
-  background-color: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(4px);
 }
 </style>

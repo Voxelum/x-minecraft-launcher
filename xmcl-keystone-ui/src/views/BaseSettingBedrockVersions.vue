@@ -84,7 +84,6 @@
 
     <v-select
       v-model="typeFilter"
-      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       :items="typeItems"
       :label="t('bedrock.channel')"
       density="compact"

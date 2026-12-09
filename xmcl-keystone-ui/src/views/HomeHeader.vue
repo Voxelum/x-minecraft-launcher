@@ -1,9 +1,6 @@
 <template>
   <div
     class="header sticky max-w-full select-none transition-all px-2"
-    :style="{
-      '--app-bar-blur': blurAppBar + 'px',
-    }"
     :class="{
       compact,
       'is-scrolled': scrolled,
@@ -88,13 +85,11 @@ import { kDropHandler } from '@/composables/dropHandler'
 import { kInstance } from '@/composables/instance'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kCompact } from '@/composables/scrollTop'
-import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
 
 defineProps<{ scrolled: boolean }>()
 
 const { name, runtime: version } = injection(kInstance)
-const { blurAppBar } = injection(kTheme)
 const { t } = useI18n()
 
 const transitioning = ref(false)
@@ -157,8 +152,8 @@ const overcount = ref(0)
   z-index: -1;
   pointer-events: none;
   background-image: linear-gradient(var(--app-bar-color, transparent), transparent);
-  -webkit-backdrop-filter: blur(var(--app-bar-blur, 0));
-  backdrop-filter: blur(var(--app-bar-blur, 0));
+  -webkit-backdrop-filter: blur(var(--blur-appbar, 0px));
+  backdrop-filter: blur(var(--blur-appbar, 0px));
   -webkit-mask-image: linear-gradient(black 40%, transparent);
   mask-image: linear-gradient(black 40%, transparent);
 }

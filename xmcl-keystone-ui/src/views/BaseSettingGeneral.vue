@@ -8,7 +8,6 @@
       <template #preaction>
         <v-menu
           v-model="changeIconModel"
-          content-class="card-themed-menu"
           :close-on-content-click="false"
           location="end"
         >

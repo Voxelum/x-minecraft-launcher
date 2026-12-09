@@ -458,9 +458,10 @@ useTutorial(computed(() => {
   padding: 12px;
   border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   border-radius: 8px;
-  background: rgba(var(--v-theme-surface), 0.78);
+  background: var(--surface-bg);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .base-setting-sidebar__heading {
@@ -581,8 +582,9 @@ useTutorial(computed(() => {
   .base-setting-tabs {
     display: flex;
     flex: 0 0 auto;
-    background: rgba(var(--v-theme-surface), 0.82);
-    backdrop-filter: blur(8px);
+    background: var(--surface-bg);
+    -webkit-backdrop-filter: blur(var(--surface-blur));
+    backdrop-filter: blur(var(--surface-blur));
     border-radius: var(--surface-menu-item-radius);
   }
 

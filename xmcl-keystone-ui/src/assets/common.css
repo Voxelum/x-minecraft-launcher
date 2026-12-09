@@ -77,9 +77,11 @@ html {
   --surface-border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   --surface-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.35);
 
-  /* Frosted-glass background shared by dialogs, menus and popovers. */
-  --surface-bg: rgba(var(--v-theme-surface), 0.82);
-  --surface-blur: 48px;
+  /* Frosted-glass background shared by menus/popovers (card) and dialogs. */
+  --surface-bg: var(--color-card-bg, rgba(var(--v-theme-surface), 0.82));
+  --surface-blur: var(--blur-card, 10px);
+  --surface-dialog-bg: var(--color-dialog-bg, var(--color-card-bg, rgba(var(--v-theme-surface), 0.82)));
+  --surface-dialog-blur: var(--blur-dialog, var(--blur-card, 15px));
 
   /* Menu-only: inner padding + list-item radius (dialogs don't share). */
   --surface-menu-padding: 6px;
@@ -232,9 +234,9 @@ html ::-webkit-scrollbar {
 .v-menu > .v-overlay__content > .v-list,
 .v-menu > .v-overlay__content > .v-card,
 .v-menu > .v-overlay__content > .v-sheet {
-  -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
-  backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
-  background: var(--color-card-bg, var(--surface-bg)) !important;
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+  background: var(--surface-bg) !important;
   color: rgb(var(--v-theme-on-surface));
   border: var(--surface-border);
   border-radius: var(--surface-radius) !important;
@@ -278,23 +280,12 @@ html ::-webkit-scrollbar {
   background-clip: padding-box;
 }
 
-.v-menu > .v-overlay__content.card-themed-menu > .v-list,
-.v-menu > .v-overlay__content.card-themed-menu > .v-card,
-.v-menu > .v-overlay__content.card-themed-menu > .v-sheet {
-  background: var(--color-card-bg) !important;
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  backdrop-filter: blur(var(--blur-card));
-}
-
-.v-menu > .v-overlay__content.card-themed-menu > .v-sheet > .v-list {
-  background: transparent !important;
-}
-
 .v-menu > .v-overlay__content.dialog-themed-menu > .v-list,
+.v-menu > .v-overlay__content.dialog-themed-menu > .v-card,
 .v-menu > .v-overlay__content.dialog-themed-menu > .v-sheet {
-  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, var(--surface-blur))));
-  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, var(--surface-blur))));
-  background: var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg))) !important;
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg) !important;
 }
 
 .v-menu > .v-overlay__content > .v-list .v-list-item,
@@ -334,32 +325,27 @@ html ::-webkit-scrollbar {
    through normal cascade ordering. */
 .v-dialog > .v-overlay__content > .v-card,
 .v-dialog > .v-overlay__content > .v-sheet {
-  -webkit-backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
-  backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
-  background: var(
-    --dialog-bg,
-    var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg)))
-  ) !important;
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg) !important;
   border-radius: var(--surface-dialog-radius);
   border: var(--surface-border);
   box-shadow: var(--surface-shadow);
 }
 
+/* Baseline dialog spacing without !important so explicit Vuetify spacing
+   utilities and user Custom CSS can override cleanly. */
 .v-dialog > .v-overlay__content > .v-card > .v-card-title,
 .v-dialog > .v-overlay__content > .v-card > .v-card-item {
-  padding: 16px !important;
+  padding: 16px;
 }
 
 .v-dialog > .v-overlay__content > .v-card > .v-card-text:not(.pa-0):not(.p-0) {
-  padding: 16px 24px !important;
+  padding: 16px 24px;
 }
 
 .v-dialog > .v-overlay__content > .v-card > .v-card-actions {
-  padding: 16px !important;
+  padding: 16px;
 }
 
 .v-dialog
@@ -369,22 +355,18 @@ html ::-webkit-scrollbar {
   + .v-card-text:not(.pa-0):not(.p-0),
 .v-dialog > .v-overlay__content > .v-card > .v-card-title + .v-card-actions,
 .v-dialog > .v-overlay__content > .v-card > .v-card-text:not(.pa-0):not(.p-0) + .v-card-actions {
-  padding-top: 0 !important;
+  padding-top: 0;
 }
 
 .v-dialog > .v-overlay__content > .bp-subpage-card:not([class~='!p-0']) {
-  padding: 16px !important;
+  padding: 16px;
 }
 
 .surface-dialog-shell,
 .theme-dialog {
-  -webkit-backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
-  backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
-  background: var(--dialog-bg, var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg))));
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg);
   border-radius: var(--surface-dialog-radius);
   border: var(--surface-border);
   box-shadow: var(--surface-shadow);
@@ -419,15 +401,15 @@ html ::-webkit-scrollbar {
 }
 
 .theme-card {
-  background-color: var(--color-card-bg);
-  -webkit-backdrop-filter: blur(var(--blur-card));
-  backdrop-filter: blur(var(--blur-card));
+  background: var(--surface-bg);
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .theme-sidebar {
-  background-color: var(--color-sidebar-bg);
-  -webkit-backdrop-filter: blur(var(--blur-sidebar));
-  backdrop-filter: blur(var(--blur-sidebar));
+  background: var(--color-sidebar-bg, var(--surface-bg));
+  -webkit-backdrop-filter: blur(var(--blur-sidebar, var(--surface-blur)));
+  backdrop-filter: blur(var(--blur-sidebar, var(--surface-blur)));
 }
 
 .surface-card-item {
@@ -914,16 +896,9 @@ a {
 }
 
 .v-dialog > .v-overlay__content > *:first-child {
-  -webkit-backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
-  backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
-  background: var(
-    --dialog-bg,
-    var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg)))
-  ) !important;
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg) !important;
   color: rgb(var(--v-theme-on-surface));
   border: var(--surface-border);
   border-radius: var(--surface-dialog-radius) !important;
@@ -932,13 +907,6 @@ a {
 
 .v-dialog > .v-overlay__content {
   border-radius: var(--surface-dialog-radius) !important;
-  user-select: none;
-}
-
-.v-dialog
-  > .v-overlay__content
-  :is(input, textarea, [contenteditable]:not([contenteditable='false']), pre, code) {
-  user-select: text;
 }
 /* Slim section header used inside filter dropdowns / option panes.
    Mirrors v2's medium-emphasis v-list-subheader without dragging in

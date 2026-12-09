@@ -76,7 +76,6 @@
           />
           <v-select
             v-model="form.authMethod"
-            :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
             :items="authMethodItems"
             prepend-inner-icon="key"
             persistent-hint
@@ -172,7 +171,6 @@
             />
             <v-select
               v-model="category.policy.value"
-              :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
               :items="deploymentPolicyItems"
               density="compact"
               hide-details

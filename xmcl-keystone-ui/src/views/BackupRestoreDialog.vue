@@ -597,12 +597,20 @@
         </v-card>
       </v-card-text>
 
-      <v-divider v-if="dialogMode !== 'config' || manifest" class="mx-4" />
+      <v-divider class="mx-4" />
 
       <!-- Action Buttons Footer -->
-      <v-card-actions v-if="dialogMode !== 'config' || manifest" class="pa-4 px-5">
+      <v-card-actions class="pa-4 px-5">
         <!-- Mode: Config Buttons -->
         <template v-if="dialogMode === 'config'">
+          <v-btn
+            data-testid="backup-restore-cancel"
+            variant="text"
+            :disabled="isRestoring"
+            @click="hide"
+          >
+            {{ t('shared.cancel') }}
+          </v-btn>
           <v-spacer />
           <v-btn
             v-if="manifest"

@@ -192,19 +192,19 @@ const { refresh: initiate, refreshing: initiating } = useRefreshable(async () =>
 })
 </script>
 
-<style>
+<style scoped>
 .hint-text {
   color: rgba(var(--v-theme-on-surface), 0.7);
 }
 
 .multiplayer-desktop-dialog {
   max-height: min(720px, calc(100vh - 64px));
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border: 1px solid var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)));
   border-radius: 8px;
   overflow: hidden;
 }
 
-.multiplayer-desktop-dialog .v-stepper-window {
+.multiplayer-desktop-dialog :deep(.v-stepper-window) {
   overflow-y: auto;
 }
 </style>

@@ -1,6 +1,5 @@
 <template>
   <SettingItemSelect
-    :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
     v-model="darkModel"
     :title="t('setting.darkTheme')"
     :description="t('setting.darkThemeDescription')"
@@ -122,7 +121,6 @@
   <v-divider v-if="!props.dense" class="my-3" />
   <SettingItemSelect
     v-model="backgroundType"
-    :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
     :title="t('setting.backgroundType')"
     :description="t('setting.backgroundTypeDescription')"
     :items="backgroundTypes"
@@ -136,7 +134,6 @@
   <v-divider v-if="!props.dense" class="my-3" />
   <SettingItemSelect
     v-if="backgroundType === 'particle'"
-    :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
     v-model="particleMode"
     :title="t('setting.particleMode.name')"
     :description="t('setting.particleModeDescription')"
@@ -162,7 +159,6 @@
       </v-btn>
       <v-select
         v-model="backgroundImageFit"
-        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         class="mr-4 w-40"
         variant="outlined"
         density="compact"
@@ -175,7 +171,7 @@
       <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearImage">
         {{ t('setting.backgroundImageClear') }}
       </v-btn>
-      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
+      <v-menu open-on-hover close-delay="100">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" v-bind="activatorProps" @click="selectImage">
             {{ t('setting.select') }}
@@ -202,7 +198,6 @@
     <template #action>
       <v-select
         v-model="backgroundImageFit"
-        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         class="mr-4 w-40"
         variant="outlined"
         density="compact"
@@ -215,7 +210,7 @@
       <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearVideo">
         {{ t('setting.backgroundImageClear') }}
       </v-btn>
-      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
+      <v-menu open-on-hover close-delay="100">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" v-bind="activatorProps" @click="selectVideo">
             {{ t('setting.select') }}
@@ -254,7 +249,7 @@
   <v-divider v-if="!props.dense && backgroundType === BackgroundType.VIDEO" class="my-3" />
   <SettingItem :title="t('setting.backgroundMusic')" long-action>
     <template #action>
-      <v-menu :disabled="backgroundMusic.length === 0" content-class="card-themed-menu">
+      <v-menu :disabled="backgroundMusic.length === 0">
         <template #activator="{ props: activatorProps }">
           <v-btn
             variant="outlined"
@@ -282,7 +277,7 @@
           </v-list-item>
         </v-list>
       </v-menu>
-      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
+      <v-menu open-on-hover close-delay="100">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" v-bind="activatorProps" @click="selectMusic">
             {{ t('setting.select') }}
@@ -335,7 +330,7 @@
           <v-icon>text_increase</v-icon>
         </v-btn>
       </div>
-      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
+      <v-menu open-on-hover close-delay="100">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" class="mr-2" v-bind="activatorProps" @click="onSelectFont">
             {{ t('setting.themeSelectFont') }}

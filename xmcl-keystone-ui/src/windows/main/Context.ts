@@ -289,6 +289,15 @@ export default defineComponent({
           ...vuetify.defaults.value?.VSelect,
           rounded: enabled ? DEFAULT_SURFACE_BUTTON_RADIUS : 0,
         },
+        VDialog: {
+          ...vuetify.defaults.value?.VDialog,
+          VCardActions: {
+            ...(vuetify.defaults.value?.VDialog?.VCardActions as Record<string, unknown> | undefined),
+            VBtn: {
+              rounded: enabled ? 'pill' : 0,
+            },
+          },
+        },
         VSwitch: {
           ...vuetify.defaults.value?.VSwitch,
           rounded: enabled ? undefined : 0,

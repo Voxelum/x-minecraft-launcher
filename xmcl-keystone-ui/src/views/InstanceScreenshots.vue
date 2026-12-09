@@ -702,9 +702,9 @@ async function confirmDelete() {
 }
 .screenshot-card,
 .screenshot-list-item {
-  background: var(--dialog-bg, var(--color-dialog-bg, var(--surface-bg))) !important;
-  -webkit-backdrop-filter: blur(var(--dialog-blur, var(--blur-dialog, var(--surface-blur))));
-  backdrop-filter: blur(var(--dialog-blur, var(--blur-dialog, var(--surface-blur))));
+  background: var(--surface-dialog-bg) !important;
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
   color: rgb(var(--v-theme-on-surface));
 }
 .screenshot-card {

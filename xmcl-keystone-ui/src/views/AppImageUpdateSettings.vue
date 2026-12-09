@@ -1,7 +1,6 @@
 <template>
   <div v-if="isAppImage && state" class="px-4 py-2">
     <v-select
-      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       :model-value="state.appImageUpdateMode"
       :label="t('setting.appImageUpdateMode')"
       :items="modes"

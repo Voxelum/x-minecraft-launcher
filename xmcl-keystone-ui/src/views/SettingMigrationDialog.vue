@@ -19,7 +19,8 @@
           variant="text"
           color="medium-emphasis"
           size="small"
-          aria-label="Close dialog"
+          :disabled="migrating"
+          :aria-label="t('shared.close')"
           @click="cancelApply"
         >
           <v-icon size="22">close</v-icon>
@@ -129,6 +130,7 @@ async function pickupFile() {
 }
 
 function cancelApply() {
+  if (migrating.value) return
   hide()
 }
 

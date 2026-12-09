@@ -2,7 +2,6 @@
   <div
     ref="storeViewport"
     class="store-entry h-full w-full flex flex-col overflow-y-auto custom-scrollbar lg:(flex-row overflow-hidden)"
-    :style="{ '--store-card-color': cardColor, '--store-card-blur': `${blurCard}px` }"
   >
       <v-progress-linear
         class="absolute left-0 top-0 z-20 m-0 p-0"
@@ -58,7 +57,6 @@
             <div class="filter-group">
               <h3 class="filter-title">{{ t('modrinth.sort.title') }}</h3>
               <v-select
-                :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
                 v-model="sort"
                 :items="sortBy"
                 :disabled="sources.length === 0 || (sources.length === 1 && sources[0] === 'ftb')"
@@ -111,7 +109,6 @@
                 </div>
               </div>
               <v-autocomplete
-                :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
                 v-model="gameVersion"
                 :items="visibleGameVersions"
                 item-title="version"
@@ -733,8 +730,9 @@ useTutorial(
 }
 
 .card-themed-field :deep(.v-field) {
-  background: var(--store-card-color);
-  backdrop-filter: blur(var(--store-card-blur));
+  background: var(--surface-bg);
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {

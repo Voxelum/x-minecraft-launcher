@@ -3,12 +3,12 @@ import { deserialize, serialize } from '@xmcl/nbt'
 import { InstanceSave, InstanceSaveHeader, ResourceSaveMetadata, SaveMetadata } from '@xmcl/runtime-api'
 import { FileSystem } from '@xmcl/system'
 import { readdir, readFile, readlink, writeFile } from 'fs-extra'
-import { basename, join } from 'path'
+import { basename, join, resolve } from 'path'
 import { exists, isDirectory, readdirIfPresent } from '../util/fs'
 
 export async function listInstanceSaveDirectories(saveRoot: string): Promise<string[]> {
   const entries = await readdirIfPresent(saveRoot)
-  const paths = entries.filter(name => !name.startsWith('.')).map(name => join(saveRoot, name))
+  const paths = entries.filter(name => !name.startsWith('.')).map(name => resolve(saveRoot, name))
   const directories = await Promise.all(paths.map(isDirectory))
   return paths.filter((_, index) => directories[index])
 }

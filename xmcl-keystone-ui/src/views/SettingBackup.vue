@@ -182,7 +182,6 @@
         <template #action>
           <v-select
             :model-value="autoBackupConfig?.intervalMinutes ?? 60"
-            :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
             :items="intervalOptions"
             item-title="title"
             item-value="value"
@@ -205,7 +204,6 @@
         <template #action>
           <v-select
             :model-value="autoBackupConfig?.maxBackups ?? 5"
-            :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
             :items="retentionOptions"
             item-title="title"
             item-value="value"

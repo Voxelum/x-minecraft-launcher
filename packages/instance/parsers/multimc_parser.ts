@@ -2,7 +2,7 @@ import { basename, dirname, extname, join, resolve } from 'path'
 import { pathToFileURL } from 'url'
 import { InstanceFile } from '../files'
 import { getInstanceFiles } from '../files_discovery'
-import { existsSync, readFile, readdir } from 'fs-extra'
+import { existsSync, readFile, readdir, stat } from 'fs-extra'
 import { CreateInstanceOptions } from '../create'
 import { getInstanceConfigFromMmcModpack, type MMCComponentPatch, type MMCModpackManifest } from '../modpack'
 
@@ -164,23 +164,28 @@ export async function parseMultiMCInstance(
   const instanceOptions: CreateInstanceOptions = getInstanceConfigFromMmcModpack(manifest)
 
   const iconKey = instanceCFG.iconKey
-  if (iconKey) {
-    if (iconKey === '.' || iconKey === '..' || /[\\/\0]/.test(iconKey)) {
-      throw new Error(`Invalid MultiMC icon key: ${iconKey}`)
-    }
+  if (iconKey && iconKey !== '.' && iconKey !== '..' && !iconKey.includes('/') && !iconKey.includes('\\') && !iconKey.includes('\0')) {
     const iconDirectory = join(detectMMCRoot(getMultiMCInstancePath(path)), 'icons')
     const icons = await readdir(iconDirectory, { withFileTypes: true }).catch((error) => {
       if (error.code === 'ENOENT') return []
       throw error
     })
     const extensions = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.bmp', '.ico']
-    const icon = icons
-      .filter((entry) => (entry.isFile() || entry.isSymbolicLink()) &&
-        entry.name.slice(0, -extname(entry.name).length) === iconKey &&
-        extensions.includes(extname(entry.name).toLowerCase()))
-      .sort((a, b) => extensions.indexOf(extname(a.name).toLowerCase()) - extensions.indexOf(extname(b.name).toLowerCase()))[0]
-    if (icon) {
-      instanceOptions.icon = `http://launcher/media?path=${encodeURIComponent(resolve(iconDirectory, icon.name))}`
+    const candidates = icons
+      .filter((entry) => {
+        const ext = extname(entry.name)
+        return (entry.isFile() || entry.isSymbolicLink()) &&
+          ext.length > 0 &&
+          entry.name.slice(0, -ext.length) === iconKey &&
+          extensions.includes(ext.toLowerCase())
+      })
+      .sort((a, b) => extensions.indexOf(extname(a.name).toLowerCase()) - extensions.indexOf(extname(b.name).toLowerCase()))
+    for (const candidate of candidates) {
+      const iconPath = resolve(iconDirectory, candidate.name)
+      if (candidate.isFile() || (await stat(iconPath).then((st) => st.isFile(), () => false))) {
+        instanceOptions.icon = `http://launcher/media?path=${encodeURIComponent(iconPath)}`
+        break
+      }
     }
   }
 

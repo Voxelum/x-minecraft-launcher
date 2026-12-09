@@ -321,13 +321,9 @@ watch(
   padding: 22px;
   border-radius: var(--surface-dialog-radius);
   border: var(--surface-border);
-  background: var(--dialog-bg, var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg))));
-  -webkit-backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
-  backdrop-filter: blur(
-    var(--dialog-blur, var(--blur-dialog, var(--blur-card, var(--surface-blur))))
-  );
+  background: var(--surface-dialog-bg);
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
   box-shadow: var(--surface-shadow);
   overflow-x: hidden;
   overflow-y: auto;

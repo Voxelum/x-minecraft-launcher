@@ -6,7 +6,7 @@
     role="toolbar"
     :aria-label="systemBarAriaLabel"
     class="moveable static! flex w-full grow-0 gap-1 p-0 text-[.875rem]! bg-[transparent]! dark:color-[#ffffffb3] pr-0 max-h-[30px]"
-    :style="{ 'backdrop-filter': `blur(${blurAppBar}px)` }"
+    :style="{ '-webkit-backdrop-filter': 'blur(var(--blur-appbar, 0px))', 'backdrop-filter': 'blur(var(--blur-appbar, 0px))' }"
   >
     <div v-if="back && shouldShiftBackControl" class="w-[80px] shrink-0" />
     <button
@@ -155,7 +155,6 @@ import { useWindowStyle } from '@/composables/windowStyle'
 import { kTutorial } from '@/composables/tutorial'
 import AppSystemBarBadge from '@/components/AppSystemBarBadge.vue'
 import AppAudioPlayer from '@/components/AppAudioPlayer.vue'
-import { kTheme } from '@/composables/theme'
 import { useCommandPaletteVisible } from '@/composables/commandPalette'
 import { kNetworkStatus } from '@/composables/useNetworkStatus'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
@@ -173,7 +172,6 @@ const props = defineProps<{
   sidebarLeft?: boolean
 }>()
 
-const { blurAppBar } = injection(kTheme)
 const { state: settingsState } = injection(kSettingsState)
 const { maximize, minimize, close } = windowController
 const { shouldShiftBackControl, hideWindowControl } = useWindowStyle()

@@ -417,7 +417,7 @@ export function useCurseforgeUpstreamHeader(project: Ref<Mod | undefined>) {
         {
           icon: 'star_rate',
           name: t('curseforge.favorites'),
-          value: project.value.favoriteCount,
+          value: project.value.favoriteCount ?? 0,
         },
         {
           icon: 'event',

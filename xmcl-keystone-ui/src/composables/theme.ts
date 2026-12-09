@@ -1,12 +1,11 @@
 import { clearLegacyThemeStorage, loadV1Theme } from '@/util/theme.v0'
-import { areColorsEqual } from '@/util/colors'
+import { areColorsEqual, parseColorString, rgbToHex } from '@/util/colors'
 import { deserialize, deserialize as deserializeV0, serialize } from '@/util/theme.v1'
 import { usePreferredDark, useStyleTag } from '@vueuse/core'
 import { InstanceThemeServiceKey, MediaData, StoredTheme, ThemeService, ThemeServiceKey } from '@xmcl/runtime-api'
 import { useDebounceFn } from '@vueuse/core'
 import { InjectionKey, Ref, computed } from 'vue'
 import { useTheme as useVuetifyTheme } from 'vuetify'
-import { parseColor, RGBtoHex } from 'vuetify/lib/util/colorUtils.js'
 import { useService } from './service'
 
 export const kTheme: InjectionKey<ReturnType<typeof useTheme>> = Symbol('theme')
@@ -415,16 +414,18 @@ export function useThemeWritter(
   })
   const blurCard = computed({
     get() {
-      return currentTheme.value.blur.card ?? defaultBlur.card
+      return currentTheme.value.blur?.card ?? defaultBlur.card
     },
     set(v: number) {
+      if (!currentTheme.value.blur) currentTheme.value.blur = {}
       currentTheme.value.blur.card = v
       writeTheme()
     },
   })
   const blurDialog = computed({
-    get: () => currentTheme.value.blur.dialog ?? defaultBlur.dialog,
+    get: () => currentTheme.value.blur?.dialog ?? defaultBlur.dialog,
     set: (v: number) => {
+      if (!currentTheme.value.blur) currentTheme.value.blur = {}
       currentTheme.value.blur.dialog = v
       writeTheme()
     },
@@ -1105,66 +1106,68 @@ export function useTheme(
   )
 
   watch(
-    primaryColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.primary = newColor
+    [primaryColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.primary = newColor
     },
     { immediate: true },
   )
   watch(
     [fontColor, () => framework.global.name.value],
     ([newColor, themeName]) => {
-      const { r, g, b, a } = parseColor(newColor)
+      const parsed = parseColorString(newColor)
+      if (!parsed) return
       const theme = framework.themes.value[themeName]
-      const rgb = RGBtoHex({ r, g, b })
+      const rgb = rgbToHex({ r: parsed.r, g: parsed.g, b: parsed.b })
       theme.colors['on-surface'] = rgb
       theme.colors['on-background'] = rgb
-      theme.variables['high-emphasis-opacity'] = a ?? 1
+      theme.variables['high-emphasis-opacity'] = parsed.a ?? 1
     },
     { immediate: true },
   )
   watch(
     [borderColor, () => framework.global.name.value],
     ([newColor, themeName]) => {
-      const { r, g, b, a } = parseColor(newColor)
+      const parsed = parseColorString(newColor)
+      if (!parsed) return
       const variables = framework.themes.value[themeName].variables
-      variables['border-color'] = RGBtoHex({ r, g, b })
-      variables['border-opacity'] = a ?? 1
+      variables['border-color'] = rgbToHex({ r: parsed.r, g: parsed.g, b: parsed.b })
+      variables['border-opacity'] = parsed.a ?? 1
     },
     { immediate: true },
   )
   watch(
-    accentColor,
-    (newColor) => {
-      ;(framework.themes.value[framework.global.name.value].colors as any).accent = newColor
+    [accentColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      ;(framework.themes.value[themeName].colors as any).accent = newColor
     },
     { immediate: true },
   )
   watch(
-    infoColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.info = newColor
+    [infoColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.info = newColor
     },
     { immediate: true },
   )
   watch(
-    errorColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.error = newColor
+    [errorColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.error = newColor
     },
     { immediate: true },
   )
   watch(
-    successColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.success = newColor
+    [successColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.success = newColor
     },
     { immediate: true },
   )
   watch(
-    warningColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.warning = newColor
+    [warningColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.warning = newColor
     },
     { immediate: true },
   )
@@ -1206,14 +1209,14 @@ export function useTheme(
     --color-success: ${successColor.value};
     --color-warning: ${warningColor.value};
     --color-border: ${borderColor.value};
-    --color-highlight-bg: ${isDark.value ? 'hsla(0, 0%, 100%, .12)' : 'hsla(0, 0%, 100%, .12)'};
+    --color-highlight-bg: ${isDark.value ? 'hsla(0, 0%, 100%, .12)' : 'hsla(0, 0%, 0%, .08)'};
     --color-secondary-text: ${isDark.value ? 'rgba(156, 163, 175, 1)' : 'rgba(75, 85, 99, 1)'};
     --color-sidebar-bg: ${sideBarColor.value};
     --color-appbar-bg: ${appBarColor.value};
     --color-card-bg: ${cardColor.value};
     --color-dialog-bg: ${dialogColor.value};
-    --color-font: ${fontColor.value};
     --color-bg: ${backgroundColor.value};
+    --blur-appbar: ${blurAppBar.value}px;
     --blur-card: ${blurCard.value}px;
     --blur-dialog: ${blurDialog.value}px;
     --blur-sidebar: ${blurSidebar.value}px;

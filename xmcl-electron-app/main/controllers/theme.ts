@@ -15,7 +15,7 @@ export const themePlugin: ControllerPlugin = function (this: ElectronController)
         nativeTheme.themeSource = 'dark'
       }
     }
-    settings.subscribe('config', (config) => setTheme(config.theme))
+    settings.subscribe('config', (config) => { if (config.theme !== undefined) setTheme(config.theme) })
       .subscribe('themeSet', setTheme)
     setTheme(settings.theme)
   })

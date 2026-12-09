@@ -43,7 +43,7 @@
 
     <v-btn
       v-if="import"
-      data-testid="add-instance-import"
+      data-testid="stepper-import"
       color="primary"
       variant="tonal"
       rounded="pill"

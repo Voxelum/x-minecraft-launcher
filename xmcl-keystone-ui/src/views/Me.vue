@@ -509,7 +509,7 @@ useTutorial(
               class="me-folder-header"
               :style="{
                 '--folder-color': getBaseColor(section.color),
-                '--folder-bg': section.color || 'rgba(255, 255, 255, 0.04)',
+                '--folder-bg': section.color || 'rgba(var(--v-theme-on-surface), 0.04)',
               }"
               :data-gradient="isGradient(section.color)"
               @click="toggleCollapse(section.id)"
@@ -523,7 +523,7 @@ useTutorial(
                       ? section.color
                       : section.color
                         ? section.color
-                        : 'rgba(255, 255, 255, 0.1)',
+                        : 'rgba(var(--v-theme-on-surface), 0.1)',
                     boxShadow: section.color
                       ? `0 4px 14px ${getBaseColor(section.color)}50`
                       : 'none',
@@ -955,7 +955,7 @@ useTutorial(
   margin-bottom: 14px;
   border-radius: 16px;
   border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
-  background: color-mix(in srgb, var(--folder-color) 12%, rgba(255, 255, 255, 0.025));
+  background: color-mix(in srgb, var(--folder-color) 12%, rgba(var(--v-theme-on-surface), 0.03));
   backdrop-filter: blur(12px);
   cursor: pointer;
   user-select: none;
@@ -963,8 +963,8 @@ useTutorial(
 }
 
 .me-folder-header:hover {
-  background: color-mix(in srgb, var(--folder-color) 20%, rgba(255, 255, 255, 0.05));
-  border-color: color-mix(in srgb, var(--folder-color) 40%, rgba(255, 255, 255, 0.2));
+  background: color-mix(in srgb, var(--folder-color) 20%, rgba(var(--v-theme-on-surface), 0.06));
+  border-color: color-mix(in srgb, var(--folder-color) 40%, var(--color-border, rgba(var(--v-theme-on-surface), 0.2)));
   box-shadow: 0 4px 20px color-mix(in srgb, var(--folder-color) 20%, transparent);
 }
 
@@ -972,16 +972,16 @@ useTutorial(
   background-image: linear-gradient(
     90deg,
     color-mix(in srgb, var(--folder-color) 22%, transparent) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+    rgba(var(--v-theme-on-surface), 0.02) 100%
   );
-  border-color: color-mix(in srgb, var(--folder-color) 40%, rgba(255, 255, 255, 0.12));
+  border-color: color-mix(in srgb, var(--folder-color) 40%, var(--color-border, rgba(var(--v-theme-on-surface), 0.12)));
 }
 
 .me-folder-header[data-gradient='true']:hover {
   background-image: linear-gradient(
     90deg,
     color-mix(in srgb, var(--folder-color) 32%, transparent) 0%,
-    rgba(255, 255, 255, 0.05) 100%
+    rgba(var(--v-theme-on-surface), 0.05) 100%
   );
 }
 

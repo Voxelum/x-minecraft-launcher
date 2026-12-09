@@ -89,8 +89,10 @@ export const vuetify = createVuetify({
       offset: 8,
     },
     VDialog: {
-      VBtn: {
-        rounded: 'pill',
+      VCardActions: {
+        VBtn: {
+          rounded: 'pill',
+        },
       },
     },
     VSelect: {

@@ -95,8 +95,8 @@ import StoreProjectMembers, { TeamMember } from './StoreProjectMembers.vue'
 import StoreProjectTags from './StoreProjectTags.vue'
 import { CategoryChipProps } from './CategoryChip.vue'
 import { useGamepadAction } from '@/composables/gamepad'
-import { injection } from '@/util/inject.js'
-import { kTheme } from '@/composables/theme.js'
+import { injection } from '@/util/inject'
+import { kTheme } from '@/composables/theme'
 
 const { t } = useI18n()
 const { cardColor, blurCard } = injection(kTheme)

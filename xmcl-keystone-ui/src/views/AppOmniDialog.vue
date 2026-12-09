@@ -182,11 +182,12 @@ watch([shown, mode], async ([visible]) => {
   align-items: flex-end;
   gap: 8px;
   --surface-blur: 0px;
+  --surface-dialog-blur: 0px;
   --surface-border: none;
   --surface-shadow: none;
   --surface-bg: transparent;
+  --surface-dialog-bg: transparent;
   --surface-dialog-radius: 0px;
-  --dialog-bg: transparent;
   --omni-content-width: 720px;
   transform: translateY(clamp(24px, 5vh, 48px));
   background: transparent !important;

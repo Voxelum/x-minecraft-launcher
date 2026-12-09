@@ -36,6 +36,6 @@ it('applies the requested menu theme without changing the default menu', () => {
   }
 
   expect(findMenu(render({}, []))?.props?.['menu-props']).toBeUndefined()
-  props.menuContentClass = 'card-themed-menu'
-  expect(findMenu(render({}, []))?.props?.['menu-props']).toEqual({ contentProps: { class: 'card-themed-menu' } })
+  props.menuContentClass = 'dialog-themed-menu'
+  expect(findMenu(render({}, []))?.props?.['menu-props']).toEqual({ contentProps: { class: 'dialog-themed-menu' } })
 })

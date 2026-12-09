@@ -3,7 +3,6 @@
     <!-- Download Source -->
     <SettingItemSelect
       v-model="apiSetsPreference"
-      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       :title="''"
       :description="t('setting.useBmclAPIDescription')"
       :items="apiSetItems"

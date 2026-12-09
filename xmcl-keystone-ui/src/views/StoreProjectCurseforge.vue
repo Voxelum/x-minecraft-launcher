@@ -126,7 +126,7 @@ const project = computed(() => {
     description: p.summary,
     categories,
     downloads: p.downloadCount,
-    favorites: p.favoriteCount,
+    favorites: p.favoriteCount ?? 0,
     createDate: p.dateCreated,
     updateDate: p.dateModified,
     links,
@@ -171,7 +171,7 @@ const members = computed(() => {
     result.push({
       id: m.id.toString(),
       name: m.name,
-      avatar: m.avatarUrl,
+      avatar: m.avatarUrl ?? "",
       role: '',
     })
   }

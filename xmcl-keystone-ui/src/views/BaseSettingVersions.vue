@@ -14,7 +14,6 @@
 
     <ModloaderSelector
       :data="data"
-      menu-content-class="card-themed-menu"
       :versions="versions"
       :local-placeholder="versionHeader ? versionHeader.id : undefined"
     />

@@ -73,7 +73,6 @@
         <div class="w-52">
           <v-select
             v-model="sortIndex"
-            :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
             :items="sortOptions"
             item-title="label"
             item-value="value"

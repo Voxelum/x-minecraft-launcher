@@ -5,7 +5,7 @@
     <div class="bp-intro-flash" />
 
     <!-- Top Header -->
-    <header class="bp-header" :style="{ '--bp-appbar-blur': `${blurAppBar}px` }">
+    <header class="bp-header">
       <div class="bp-brand">
         <div class="bp-logo-icon">
           <v-icon size="22" color="primary">videogame_asset</v-icon>
@@ -320,7 +320,6 @@ import { kTaskManager } from '@/composables/taskManager'
 import { kNetworkStatus } from '@/composables/useNetworkStatus'
 import { useLocalizedTaskFunc } from '@/composables/task'
 import { kLaunchButton } from '@/composables/launchButton'
-import { kTheme } from '@/composables/theme'
 import { getExpectedSpeed } from '@/util/size'
 import { getLocalDateString } from '@/util/date'
 import { injection } from '@/util/inject'
@@ -340,7 +339,6 @@ import BigPictureModsDrawer from './BigPictureModsDrawer.vue'
 import './bigPicture.css'
 
 const { t } = useI18n()
-const { blurAppBar } = injection(kTheme)
 const { exitBigPicture, registerVirtualKeyboardHandler } = useBigPicture()
 const gamepad = useGamepad()
 

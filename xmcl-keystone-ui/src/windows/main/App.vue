@@ -241,10 +241,10 @@ provide(kMultiplayerEntry, useMultiplayerEntry())
 const sidebarSettings = useSidebarSettings()
 provide(kSidebarSettings, sidebarSettings)
 const sidebarPosition = computed(() => sidebarSettings.position.value)
+const sidebarStyle = computed(() => sidebarSettings.style.value)
 const classicSidebarLeft = computed(
   () => sidebarStyle.value === 'classic' && sidebarPosition.value === 'left',
 )
-const sidebarStyle = computed(() => sidebarSettings.style.value)
 const layoutClasses = computed(() => ({
   'flex-row': sidebarPosition.value === 'left' || sidebarPosition.value === 'right',
   'flex-col': sidebarPosition.value === 'top' || sidebarPosition.value === 'bottom',

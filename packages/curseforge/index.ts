@@ -145,7 +145,7 @@ export interface Mod {
   /**
    * The mod's favorite count
    */
-  favoriteCount: number
+  favoriteCount?: number
   /**
    * The mod's thumbs up count
    */
@@ -328,7 +328,7 @@ export interface Author {
   /**
    * The avatar url of the author
    */
-  avatarUrl: string
+  avatarUrl?: string
   /**
    * The id of this author
    */

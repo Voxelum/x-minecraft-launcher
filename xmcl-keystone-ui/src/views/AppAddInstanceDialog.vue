@@ -162,7 +162,7 @@
         :creating="loading"
         :next="step !== steps.length"
         :create="step === steps.length"
-        :cancel="false"
+        cancel
         @create="onCreate"
         @next="next"
         @quit="quit"

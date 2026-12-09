@@ -38,7 +38,7 @@
             <span v-if="taskStats.running > 0 && totalRemainingText" class="opacity-40">•</span>
             <span
               v-if="taskStats.running > 0 && totalRemainingText"
-              class="text-white/80 tabular-nums"
+              class="opacity-80 tabular-nums"
             >
               {{ totalRemainingText }}
             </span>
@@ -112,7 +112,7 @@
             class="task-dialog__empty flex flex-col items-center justify-center text-center py-16 px-6"
           >
             <div
-              class="w-16 h-16 rounded-2xl bg-white/5 border border-[var(--color-border)] flex items-center justify-center mb-3 shadow-inner"
+              class="w-16 h-16 rounded-2xl border border-[var(--color-border)] flex items-center justify-center mb-3 shadow-inner" style="background: rgba(var(--v-theme-on-surface), 0.05)"
             >
               <v-icon size="32" class="opacity-40">task_alt</v-icon>
             </div>

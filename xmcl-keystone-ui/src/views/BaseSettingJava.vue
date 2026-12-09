@@ -81,7 +81,7 @@
 
       <JavaActions @added="pickerOpen = true" />
 
-      <v-menu v-model="pickerOpen" :close-on-content-click="false" location="bottom end" content-class="card-themed-menu">
+      <v-menu v-model="pickerOpen" :close-on-content-click="false" location="bottom end">
         <template #activator="{ props: menuProps }">
           <v-btn v-bind="menuProps" variant="tonal" size="small">
             <v-icon start size="small">tune</v-icon>

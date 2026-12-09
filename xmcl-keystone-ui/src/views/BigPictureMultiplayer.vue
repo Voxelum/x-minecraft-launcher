@@ -444,7 +444,7 @@ import { getVisibleRoomPeerMembers, mergeRoomPeerConnections } from '@/util/mult
 import BigPictureServerCard from './BigPictureServerCard.vue'
 import MultiplayerDialogInitiate from './MultiplayerDialogInitiate.vue'
 import MultiplayerDialogReceive from './MultiplayerDialogReceive.vue'
-import { kTheme } from '@/composables/theme.js'
+import { kTheme } from '@/composables/theme'
 
 const { t } = useI18n()
 const { notify } = useNotifier()

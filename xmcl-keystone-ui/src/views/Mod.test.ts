@@ -4,9 +4,9 @@ import { expect, it } from 'vitest'
 
 it('applies scrollbar styles to the scroll containers rather than their descendants', () => {
   const source = readFileSync(new URL('../components/MarketBase.vue', import.meta.url), 'utf8')
-  const style = parse(source).descriptor.styles.find((s) => !s.scoped)
+  const style = parse(source).descriptor.styles.find((s) => s.content.includes('::-webkit-scrollbar'))
   expect(style).toBeDefined()
-  const result = compileStyle({ source: style!.content, filename: 'MarketBase.vue', id: 'data-v-test' })
+  const result = compileStyle({ source: style!.content, filename: 'MarketBase.vue', id: 'data-v-test', scoped: style!.scoped })
   expect(result.errors).toEqual([])
 
   for (const container of [

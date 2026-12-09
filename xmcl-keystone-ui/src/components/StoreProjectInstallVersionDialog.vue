@@ -327,24 +327,34 @@ const all = computed(() => {
     return true
   })
 
-  // Sort game version > loader version > version type
+  const latestGameVersion = (v: StoreProjectVersion) => {
+    let best = ''
+    for (const gv of v.game_versions) {
+      if (!best || gv.localeCompare(best, undefined, { numeric: true, sensitivity: 'base' }) > 0) {
+        best = gv
+      }
+    }
+    return best
+  }
+
+  const publishedTime = (v: StoreProjectVersion) => {
+    if (!v.date_published) return 0
+    const ts = Date.parse(v.date_published)
+    return Number.isNaN(ts) ? 0 : ts
+  }
+
+  // Sort by newest supported game version > release date (newest first) > version type
   const compareVersions = (a: StoreProjectVersion, b: StoreProjectVersion) => {
-    // Game version: newest first
-    const gameCompare = (b.game_versions[0] ?? '').localeCompare(
-      a.game_versions[0] ?? '',
+    const gameCompare = latestGameVersion(b).localeCompare(
+      latestGameVersion(a),
       undefined,
       { numeric: true, sensitivity: 'base' },
     )
-
     if (gameCompare !== 0) return gameCompare
 
-    // Loader version: newest first
-    const loaderCompare = (b.loaders[0] ?? '').localeCompare(a.loaders[0] ?? '', undefined, {
-      numeric: true,
-      sensitivity: 'base',
-    })
+    const dateCompare = publishedTime(b) - publishedTime(a)
+    if (dateCompare !== 0) return dateCompare
 
-    if (loaderCompare !== 0) return loaderCompare
     return (versionTypePriority[a.version_type] ?? 99) - (versionTypePriority[b.version_type] ?? 99)
   }
 

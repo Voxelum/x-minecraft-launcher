@@ -38,7 +38,7 @@
 
       <div
         class="volume-slider"
-        :style="{ 'background-color': appBarColor, 'backdrop-filter': `blur(${blurAppBar}px)` }"
+        :style="{ 'background-color': 'var(--color-appbar-bg)', '-webkit-backdrop-filter': 'blur(var(--blur-appbar, 0px))', 'backdrop-filter': 'blur(var(--blur-appbar, 0px))' }"
       >
         <v-slider
           v-model="volume"
@@ -67,7 +67,7 @@ import { kInstanceLaunch } from '@/composables/instanceLaunch'
 
 defineProps<{}>()
 
-const { appBarColor, blurAppBar, currentTheme } = injection(kTheme)
+const { currentTheme } = injection(kTheme)
 const index = ref(0)
 const currentBackgroundMusics = computed(() => currentTheme.value?.backgroundMusic || [])
 const currentUrl = computed(() => currentBackgroundMusics.value[index.value]?.url)

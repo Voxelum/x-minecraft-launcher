@@ -1,5 +1,5 @@
 <template>
-  <v-menu :close-on-content-click="false" location="top" content-class="card-themed-menu">
+  <v-menu :close-on-content-click="false" location="top">
     <template #activator="{ props: activatorProps }">
       <div
         v-shared-tooltip="() => text"
@@ -83,8 +83,7 @@
 import { kTheme } from '@/composables/theme'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
-import { areColorsEqual } from '@/util/colors'
-import { isParsableColor, parseColor, RGBtoHex } from 'vuetify/lib/util/colorUtils.js'
+import { areColorsEqual, parseColorString, rgbToHex } from '@/util/colors'
 
 const props = defineProps<
   {
@@ -114,12 +113,13 @@ function updateBlur(event: Event) {
   emit('update:blur', input.valueAsNumber)
 }
 
-const shadowColor = computed(() => ({
-  '--shadow-color': isDark.value ? '255 255 255' : '0 0 0',
-  'background-color': isParsableColor(props.modelValue)
-    ? RGBtoHex({ ...parseColor(props.modelValue), a: 1 })
-    : props.modelValue,
-}))
+const shadowColor = computed(() => {
+  const parsed = parseColorString(props.modelValue)
+  return {
+    '--shadow-color': isDark.value ? '255 255 255' : '0 0 0',
+    'background-color': parsed ? rgbToHex({ r: parsed.r, g: parsed.g, b: parsed.b, a: 1 }) : props.modelValue,
+  }
+})
 </script>
 
 <style scoped>

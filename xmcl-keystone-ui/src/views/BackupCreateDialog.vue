@@ -692,6 +692,14 @@
       <v-card-actions class="pa-4 px-5">
         <!-- Mode: Config Buttons -->
         <template v-if="dialogMode === 'config'">
+          <v-btn
+            data-testid="backup-create-cancel"
+            variant="text"
+            :disabled="isCreating || isChoosingDestination"
+            @click="hide"
+          >
+            {{ t('shared.cancel') }}
+          </v-btn>
           <v-spacer />
           <v-btn
             color="primary"

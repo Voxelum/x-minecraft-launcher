@@ -50,7 +50,7 @@
           {{ t('setting.installJava') }}
         </v-btn>
 
-        <v-menu v-model="javaPickerOpen" :close-on-content-click="false" location="bottom end" content-class="card-themed-menu">
+        <v-menu v-model="javaPickerOpen" :close-on-content-click="false" location="bottom end">
           <template #activator="{ props: menuProps }">
             <v-btn v-bind="menuProps" variant="tonal">
               <v-icon start>tune</v-icon>
@@ -73,7 +73,6 @@
       <!-- Java Vendor Preference -->
       <SettingItemSelect
         v-model="preferredVendor"
-        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         :title="t('setting.javaInstaller.preferredVendor')"
         :description="t('setting.javaInstaller.preferredVendorDescription')"
         :default-item="defaultPreferredJavaVendor"
@@ -270,7 +269,7 @@ import SettingJavaMemoryAssign from './SettingJavaMemoryAssign.vue'
 import SettingItemSelect from '@/components/SettingItemSelect.vue'
 import JavaList from './BaseSettingJavaList.vue'
 import JavaActions from '@/components/JavaActions.vue'
-import { useDialog } from '@/composables/dialog.js'
+import { useDialog } from '@/composables/dialog'
 
 const { t } = useI18n()
 const { showItemInDirectory } = useService(BaseServiceKey)

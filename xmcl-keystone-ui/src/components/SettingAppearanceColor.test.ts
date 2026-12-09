@@ -3,8 +3,7 @@ import { compileScript, parse } from '@vue/compiler-sfc'
 import ts from 'typescript'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
-import { isParsableColor, parseColor, RGBtoHex } from 'vuetify/lib/util/colorUtils.js'
-import { areColorsEqual } from '../util/colors'
+import { areColorsEqual, parseColorString, rgbToHex } from '../util/colors'
 
 const source = readFileSync(new URL('./SettingAppearanceColor.vue', import.meta.url), 'utf8')
 const script = compileScript(parse(source).descriptor, { id: 'appearance-color-test', inlineTemplate: true })
@@ -22,8 +21,7 @@ it('resets color and blur independently to the supplied defaults', () => {
     '@/composables/theme': { kTheme: 'theme' },
     '@/directives/sharedTooltip': { vSharedTooltip: {} },
     '@/util/inject': { injection: () => ({ isDark: Vue.ref(true) }) },
-    '@/util/colors': { areColorsEqual },
-    'vuetify/lib/util/colorUtils.js': { isParsableColor, parseColor, RGBtoHex },
+    '@/util/colors': { areColorsEqual, parseColorString, rgbToHex },
   }
   const module = { exports: {} as { default: { setup: (props: object, context: object) => (context: object, cache: unknown[]) => Vue.VNode } } }
   new Function('require', 'module', 'exports', compiled)((id: string) => {
@@ -115,8 +113,7 @@ it('shows the opaque RGB color without changing the saved alpha', () => {
     '@/composables/theme': { kTheme: 'theme' },
     '@/directives/sharedTooltip': { vSharedTooltip: {} },
     '@/util/inject': { injection: () => ({ isDark: Vue.ref(true) }) },
-    '@/util/colors': { areColorsEqual },
-    'vuetify/lib/util/colorUtils.js': { isParsableColor, parseColor, RGBtoHex },
+    '@/util/colors': { areColorsEqual, parseColorString, rgbToHex },
   }
   const module = { exports: {} as { default: { setup: (props: object, context: object) => {
     shadowColor: Vue.ComputedRef<{ 'background-color': string }>

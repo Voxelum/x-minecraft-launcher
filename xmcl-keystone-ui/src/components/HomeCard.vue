@@ -68,6 +68,8 @@
               :src="a.icon"
               width="30"
               v-fallback-img="BuiltinImages.unknownServer"
+              loading="lazy"
+              decoding="async"
               draggable="false"
             />
 

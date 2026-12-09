@@ -709,10 +709,14 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   box-sizing: border-box;
   overflow: hidden;
   --surface-blur: 0px;
+  --surface-dialog-blur: 0px;
   --surface-border: none;
   --surface-shadow: none;
   --surface-bg: transparent;
+  --surface-dialog-bg: transparent;
   --surface-dialog-radius: 0px;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   background: transparent !important;
   box-shadow: none !important;
 }
@@ -726,9 +730,9 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
 }
 .agent-empty-card,
 .agent-disabled-card {
-  background: var(--surface-dialog-bg, var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface)))));
-  -webkit-backdrop-filter: blur(var(--surface-dialog-blur, var(--blur-dialog, var(--blur-card, 0px))));
-  backdrop-filter: blur(var(--surface-dialog-blur, var(--blur-dialog, var(--blur-card, 0px))));
+  background: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
+  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
 }
 .agent-mode-controls {
   display: flex;

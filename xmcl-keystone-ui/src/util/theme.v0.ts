@@ -11,7 +11,7 @@ function getLegacyColors(colors?: Record<string, string>) {
   const defaults = getDefaultTheme().colors
   const result = { ...defaults, ...colors }
   for (const key of Object.keys(defaults) as Array<keyof typeof defaults>) {
-    result[key] = colors?.[key] ?? defaults[key]
+    result[key] = colors?.[key]?.trim() ? colors[key] : defaults[key]
   }
   return result
 }

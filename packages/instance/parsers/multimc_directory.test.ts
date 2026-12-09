@@ -100,14 +100,14 @@ describe('MultiMC directory import discovery', () => {
     }
   })
 
-  it('leaves built-in or missing icons unset and rejects unsafe icon keys', async () => {
+  it('leaves built-in, missing, or unsafe icon keys unset without aborting discovery', async () => {
     const path = await instance()
     await outputFile(join(path, 'instance.cfg'), 'name=GTNH\niconKey=default')
     expect((await parseMultiMCInstance(path)).icon).toBeUndefined()
     await outputFile(join(root, 'icons', 'default.txt'), 'not an icon')
     expect((await parseMultiMCInstance(path)).icon).toBeUndefined()
     await outputFile(join(path, 'instance.cfg'), 'name=GTNH\niconKey=../outside')
-    await expect(parseMultiMCInstance(path)).rejects.toThrow('Invalid MultiMC icon key')
+    expect((await parseMultiMCInstance(path)).icon).toBeUndefined()
   })
 
   it('does not report success after a declared instance patch fails to parse', async () => {

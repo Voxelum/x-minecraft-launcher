@@ -7,7 +7,7 @@ import { useService } from './service'
 export const useBigPicture = createGlobalState(() => {
   const isBigPicture = ref(false)
   const defaultLaunch = useLocalStorage('big_picture_default_launch', false)
-  const autoOnGamepad = useLocalStorage('big_picture_auto_gamepad', true)
+  const autoOnGamepad = useLocalStorage('big_picture_auto_gamepad', false)
   const userExitedInSession = ref(false)
 
   const gamepad = useGamepad()
@@ -26,10 +26,13 @@ export const useBigPicture = createGlobalState(() => {
     })
     .catch(() => {})
 
-  // Only auto-launch in Big Picture Mode if:
+  // Auto-enter Big Picture Mode on startup if:
   // 1. Running on Steam Deck / handheld console environment, OR
-  // 2. A real physical gamepad is connected AND (autoOnGamepad OR defaultLaunch is enabled)
-  // When launched on PC without a gamepad or console: ALWAYS start in desktop mode.
+  // 2. The user explicitly enabled "Launch in Big Picture by default", OR
+  // 3. A real physical gamepad is connected AND "Auto-enter on Controller Connected" is enabled.
+  if (defaultLaunch.value && !userExitedInSession.value && !isBigPicture.value) {
+    enterBigPicture()
+  }
   watch(
     [() => gamepad.connected.value, isConsoleOrDeck],
     ([connected, isConsole]) => {
@@ -40,7 +43,7 @@ export const useBigPicture = createGlobalState(() => {
           enterBigPicture()
         }
       } else if (connected) {
-        if ((autoOnGamepad.value || defaultLaunch.value) && !isBigPicture.value) {
+        if (autoOnGamepad.value && !isBigPicture.value) {
           enterBigPicture()
         }
       }

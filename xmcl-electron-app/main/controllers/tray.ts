@@ -128,12 +128,12 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
         window = this.mainWin
       }
       if (!window || window.isDestroyed()) {
-        throw new Error('Cannot open the launcher window')
+        return undefined
       }
       if (window.isMinimized()) window.restore()
       window.show()
       window.focus()
-      if (this.maximized) {
+      if (this.maximized && !window.isFullScreen?.()) {
         window.maximize()
       }
       return window
@@ -153,6 +153,7 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
       click: () => {
         const open = async () => {
           const window = await show()
+          if (!window || window.isDestroyed()) return
           const contents = window.webContents
           if (contents.isLoadingMainFrame()) {
             await new Promise<void>((resolve, reject) => {
@@ -173,9 +174,10 @@ export const trayPlugin: ControllerPlugin = function (this: ElectronController) 
               contents.once('destroyed', destroyed)
             })
           }
+          if (window.isDestroyed() || contents.isDestroyed?.()) return
           contents.send('enter-big-picture')
           try {
-            await contents.executeJavaScript('document.fullscreenElement ? undefined : document.documentElement.requestFullscreen()', true)
+            await contents.executeJavaScript('!location.search.includes("bootstrap") && !document.fullscreenElement ? document.documentElement.requestFullscreen() : undefined', true)
           } catch (e) {
             this.logger.warn(e as Error)
           }

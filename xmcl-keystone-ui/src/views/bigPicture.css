@@ -167,8 +167,8 @@
   padding: 18px 40px;
   background: var(--color-appbar-bg, var(--surface-bg));
   border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
-  -webkit-backdrop-filter: blur(var(--bp-appbar-blur, 0px));
-  backdrop-filter: blur(var(--bp-appbar-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--blur-appbar, 0px));
+  backdrop-filter: blur(var(--blur-appbar, 0px));
 }
 
 .bp-brand {
@@ -857,7 +857,7 @@
 .bp-card:focus-visible,
 .bp-card.selected {
   transform: scale(1.03) translateY(-2px);
-  background-image: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08));
+  background-image: linear-gradient(rgba(var(--v-theme-on-surface), 0.08), rgba(var(--v-theme-on-surface), 0.08));
   border-color: rgb(var(--v-theme-primary));
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(var(--v-theme-primary), 0.55);
   z-index: 5;
@@ -935,7 +935,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--v-theme-on-surface), 0.08);
   color: rgb(var(--v-theme-on-surface));
 }
 
@@ -1118,7 +1118,7 @@
   justify-content: space-between;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--v-theme-on-surface), 0.02);
   border: 1px solid var(--color-border, rgba(255, 255, 255, 0.04));
   transition: all 0.2s ease;
   cursor: pointer;
@@ -1132,7 +1132,7 @@
 
 .bp-setting-row:hover,
 .bp-setting-row:focus-visible {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(var(--v-theme-on-surface), 0.07);
   border-color: rgba(var(--v-theme-primary), 0.4);
   outline: none;
 }

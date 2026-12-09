@@ -3,7 +3,6 @@
     <!-- Language Selection -->
     <SettingItemSelect
       v-model="selectedLocale"
-      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       icon="language"
       :title="t('setting.language')"
       :description="t('setting.languageDescription')"
@@ -98,7 +97,6 @@
       <v-divider class="my-3" />
       <SettingItemSelect
         v-model="apiEnvironment"
-        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         data-testid="api-environment-select"
         icon="cloud_sync"
         :title="t('setting.apiEnvironment')"
@@ -204,7 +202,6 @@
 
     <SettingItemSelect
       :model-value="replaceNative === false ? '' : replaceNative"
-      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       icon="swap_horiz"
       :title="t('setting.replaceNative')"
       :description="t('setting.replaceNativeDescription')"
@@ -358,9 +355,11 @@
 <script lang="ts" setup>
 import {
   BaseServiceKey,
+  isLocalAgentEndpoint,
   resolveXmclApiEnvironment,
   XMCL_API_ENVIRONMENT_FLIGHT,
   XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT,
+  type AgentProviderApi,
 } from '@xmcl/runtime-api'
 import SettingCard from '@/components/SettingCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
@@ -378,7 +377,6 @@ import { useDialog } from '../composables/dialog'
 import { useAgentSettings } from '../composables/agent/settings'
 import { useGameDirectory, useSettings } from '../composables/setting'
 import { useBigPicture } from '@/composables/bigPicture'
-import { isLocalAgentEndpoint, type AgentProviderApi } from '@xmcl/runtime-api'
 
 const { defaultLaunch: bigPictureDefaultLaunch, autoOnGamepad: bigPictureAutoOnGamepad } =
   useBigPicture()

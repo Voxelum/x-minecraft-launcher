@@ -26,7 +26,7 @@
           variant="text"
           color="medium-emphasis"
           size="small"
-          aria-label="Close dialog"
+          :aria-label="t('shared.close')"
           @click="cancel"
         >
           <v-icon size="22">close</v-icon>
