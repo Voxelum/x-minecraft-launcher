@@ -376,7 +376,7 @@
         <div class="text-caption sidebar-muted px-0.5">
           {{ t('setting.sidebarDragHint') }}
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
           <div
             v-for="section in itemSections"
             :key="section.key"
@@ -609,6 +609,7 @@ const {
   notchFreePos,
   notchFreeOrientation,
   topItems,
+  middleItems,
   bottomItems,
   isItemLocked,
   isItemVisible,
@@ -748,6 +749,7 @@ const notchSliders = computed<SliderEntry[]>(() => {
 
 const itemSections = computed<Array<{ key: SidebarSection; title: string; items: SidebarItemId[] }>>(() => [
   { key: 'top', title: t('setting.sidebarSectionTop'), items: topItems.value },
+  { key: 'middle', title: t('setting.sidebarTabTools'), items: middleItems.value },
   { key: 'bottom', title: t('setting.sidebarSectionBottom'), items: bottomItems.value },
 ])
 
@@ -773,7 +775,7 @@ function toggleExtraTool(toolId: SidebarItemId) {
     removeToolItem(toolId)
     return
   }
-  addToolItem(toolId, catalog[toolId]?.defaultSection || 'bottom')
+  addToolItem(toolId, catalog[toolId]?.defaultSection || 'middle')
 }
 
 function onExportSettings() {

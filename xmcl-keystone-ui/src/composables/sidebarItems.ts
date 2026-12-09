@@ -86,7 +86,7 @@ export interface SidebarItemMeta {
   testId?: string
   domId?: string
   isCore?: boolean
-  defaultSection: 'top' | 'bottom'
+  defaultSection: SidebarSection
   active?: () => boolean
   action?: () => void
 }
@@ -214,7 +214,7 @@ export function useSidebarItemCatalog() {
       icon: SIDEBAR_ITEM_ICONS.quickLaunch,
       label: () => t('launch.launch'),
       category: 'instance',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
       active: () => isActiveInstanceRunning.value,
       action: () => {
         void onLaunchClick()
@@ -226,7 +226,7 @@ export function useSidebarItemCatalog() {
       label: () => t('mod.name', 2),
       category: 'instance',
       to: '/mods',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
     },
     resourcePacks: {
       id: 'resourcePacks',
@@ -234,7 +234,7 @@ export function useSidebarItemCatalog() {
       label: () => t('resourcepack.name', 2),
       category: 'instance',
       to: '/resourcepacks',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
     },
     shaderPacks: {
       id: 'shaderPacks',
@@ -242,7 +242,7 @@ export function useSidebarItemCatalog() {
       label: () => t('shaderPack.name', 2),
       category: 'instance',
       to: '/shaderpacks',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
     },
     saves: {
       id: 'saves',
@@ -250,7 +250,7 @@ export function useSidebarItemCatalog() {
       label: () => t('save.name', 2),
       category: 'instance',
       to: '/save',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
     },
     blueprints: {
       id: 'blueprints',
@@ -258,7 +258,7 @@ export function useSidebarItemCatalog() {
       label: () => t('blueprint.name', 2),
       category: 'instance',
       to: '/blueprints',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
     },
     instanceSettings: {
       id: 'instanceSettings',
@@ -266,14 +266,14 @@ export function useSidebarItemCatalog() {
       label: () => t('baseSetting.title', 2),
       category: 'instance',
       to: '/base-setting',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
     },
     openFolder: {
       id: 'openFolder',
       icon: SIDEBAR_ITEM_ICONS.openFolder,
       label: () => t('instance.showInstance'),
       category: 'instance',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
       action: () => {
         if (instancePath.value) {
           openDirectory(instancePath.value)
@@ -285,7 +285,7 @@ export function useSidebarItemCatalog() {
       icon: SIDEBAR_ITEM_ICONS.tasks,
       label: () => t('task.manager'),
       category: 'utility',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
       action: () => showTasks(),
     },
     logs: {
@@ -293,7 +293,7 @@ export function useSidebarItemCatalog() {
       icon: SIDEBAR_ITEM_ICONS.logs,
       label: () => t('logsCrashes.title'),
       category: 'utility',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
       action: () => showLogs(),
     },
     screenshots: {
@@ -301,7 +301,7 @@ export function useSidebarItemCatalog() {
       icon: SIDEBAR_ITEM_ICONS.screenshots,
       label: () => t('screenshots.manage'),
       category: 'utility',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
       action: () => showScreenshots(),
     },
     friends: {
@@ -309,7 +309,7 @@ export function useSidebarItemCatalog() {
       icon: SIDEBAR_ITEM_ICONS.friends,
       label: () => t('minecraftFriends.title'),
       category: 'utility',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
       action: () => showFriends(),
     },
     bigPicture: {
@@ -317,7 +317,7 @@ export function useSidebarItemCatalog() {
       icon: SIDEBAR_ITEM_ICONS.bigPicture,
       label: () => t('bigPicture.enter'),
       category: 'utility',
-      defaultSection: 'bottom',
+      defaultSection: 'middle',
       action: () => bigPicture.enterBigPicture(),
     },
     commandPalette: {
@@ -325,7 +325,7 @@ export function useSidebarItemCatalog() {
       icon: SIDEBAR_ITEM_ICONS.commandPalette,
       label: () => t('shared.search'),
       category: 'utility',
-      defaultSection: 'top',
+      defaultSection: 'middle',
       action: () => {
         paletteVisible.value = true
       },

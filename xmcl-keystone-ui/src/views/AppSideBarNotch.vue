@@ -111,6 +111,54 @@
 
         <div class="sidebar-notch__spacer" />
 
+        <div
+          v-if="showDividers && visibleMiddleItems.length > 0"
+          class="sidebar-notch__divider moveable"
+        />
+
+        <div
+          v-if="visibleMiddleItems.length > 0"
+          class="sidebar-notch__section"
+          @dragover.prevent
+          @drop.prevent="onDropToSection('middle')"
+        >
+          <AppSideBarNotchItem
+            v-for="item in visibleMiddleItems"
+            :key="item.id"
+            :id="item.domId"
+            :data-testid="item.testId"
+            :icon-size="resolvedIconSize"
+            :tooltip="() => ({ text: item.label(), direction: tooltipDirection })"
+            :context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
+            :to="item.to"
+            :clickable="Boolean(item.action)"
+            :active="item.active ? item.active() : undefined"
+            :drag-over="dragOverId === item.id"
+            :draggable="!lockLayout"
+            @click="item.action?.()"
+            @contextmenu="onItemContextMenu(item, $event)"
+            @dragstart="onItemDragStart(item.id, $event)"
+            @dragover.prevent="onItemDragOver(item.id)"
+            @dragleave="onItemDragLeave(item.id)"
+            @drop.stop.prevent="onItemDrop(item.id, 'middle')"
+            @dragend="onItemDragEnd"
+          >
+            <AppSideBarItemContent
+              :item="item"
+              icon-class="sidebar-notch-item__icon"
+              :icon-size="resolvedIconSize"
+              :avatar-url="gameProfile?.textures?.SKIN?.url"
+              :avatar-dimension="avatarDimension"
+              :agent-confirmation-pending="agentConfirmationPending"
+              :agent-running-in-background="agentRunningInBackground"
+              :has-update-badge="hasUpdateBadge"
+              :active-task-count="activeTaskCount"
+              :is-active-instance-launching="isActiveInstanceLaunching"
+              :is-active-instance-running="isActiveInstanceRunning"
+            />
+          </AppSideBarNotchItem>
+        </div>
+
         <div v-if="showDividers && visibleBottomItems.length > 0" class="sidebar-notch__divider moveable" />
 
         <div
@@ -257,6 +305,7 @@ const {
   notchFreePos,
   notchFreeOrientation,
   topItems,
+  middleItems,
   bottomItems,
   isItemVisible,
   reorderItem,
@@ -278,6 +327,12 @@ const { t } = useI18n()
 
 const visibleTopItems = computed<SidebarItemMeta[]>(() =>
   topItems.value
+    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .map(id => catalog[id]),
+)
+
+const visibleMiddleItems = computed<SidebarItemMeta[]>(() =>
+  middleItems.value
     .filter(id => isItemVisible(id) && Boolean(catalog[id]))
     .map(id => catalog[id]),
 )

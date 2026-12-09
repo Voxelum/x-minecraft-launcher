@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!isHorizontal" class="sidebar-container">
+  <div v-if="!isHorizontal" class="sidebar-container" :class="{ 'sidebar-container--framed': showBorder }">
     <div
       v-context-menu="getSidebarMenuItems"
       data-testid="app-sidebar"
@@ -66,7 +66,59 @@
       </div>
       <div v-else class="flex-1" />
 
-      <div v-if="showDividers && showInstances && visibleBottomItems.length > 0" class="sidebar__divider" />
+      <div
+        v-if="showDividers && (visibleMiddleItems.length > 0 || draggingItemId) && (showInstances || visibleTopItems.length > 0)"
+        class="sidebar__divider"
+      />
+
+      <div
+        v-if="visibleMiddleItems.length > 0 || draggingItemId"
+        v-roving-tabindex
+        role="group"
+        class="sidebar__section sidebar__section--quick-actions"
+        @dragover.prevent
+        @drop.prevent="onDropToSection('middle')"
+      >
+        <AppSideBarItem
+          v-for="item in visibleMiddleItems"
+          :key="item.id"
+          :id="item.domId"
+          :data-testid="item.testId"
+          v-shared-tooltip="() => ({ text: item.label(), direction: tooltipDirection })"
+          v-context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
+          :to="item.to"
+          :clickable="Boolean(item.action)"
+          :active="item.active ? item.active() : undefined"
+          :drag-over="dragOverId === item.id"
+          :draggable="!lockLayout"
+          :aria-label="item.label()"
+          @click="item.action?.()"
+          @contextmenu="onItemContextMenu(item, $event)"
+          @dragstart="onItemDragStart(item.id, $event)"
+          @dragover.prevent="onItemDragOver(item.id)"
+          @dragleave="onItemDragLeave(item.id)"
+          @drop.stop.prevent="onItemDrop(item.id, 'middle')"
+          @dragend="onItemDragEnd"
+        >
+          <AppSideBarItemContent
+            :item="item"
+            icon-class="sidebar-item__icon"
+            :avatar-url="gameProfile?.textures?.SKIN?.url"
+            :avatar-dimension="avatarDimension"
+            :agent-confirmation-pending="agentConfirmationPending"
+            :agent-running-in-background="agentRunningInBackground"
+            :has-update-badge="hasUpdateBadge"
+            :active-task-count="activeTaskCount"
+            :is-active-instance-launching="isActiveInstanceLaunching"
+            :is-active-instance-running="isActiveInstanceRunning"
+          />
+        </AppSideBarItem>
+      </div>
+
+      <div
+        v-if="showDividers && visibleBottomItems.length > 0 && (showInstances || visibleMiddleItems.length > 0 || visibleTopItems.length > 0)"
+        class="sidebar__divider"
+      />
 
       <div
         v-if="visibleBottomItems.length > 0 || draggingItemId"
@@ -167,8 +219,50 @@
     </div>
     <div v-else class="flex-grow-1" />
 
+    <div
+      v-if="visibleMiddleItems.length > 0"
+      v-roving-tabindex
+      role="group"
+      class="flex flex-row items-center flex-grow-0"
+    >
+      <v-divider v-if="showDividers && (showInstances || visibleTopItems.length > 0)" vertical class="mx-2 h-6" />
+
+      <v-btn
+        v-for="item in visibleMiddleItems"
+        :key="item.id"
+        :id="item.domId"
+        :data-testid="item.testId"
+        v-shared-tooltip.bottom="item.label()"
+        v-context-menu="item.id === 'myStuff' ? undefined : () => getItemMenuItems(item.id)"
+        icon
+        :to="item.to"
+        :active="item.active ? item.active() : undefined"
+        :aria-label="item.label()"
+        class="non-moveable mr-1"
+        @click="item.action?.()"
+        @contextmenu="onItemContextMenu(item, $event)"
+      >
+        <AppSideBarItemContent
+          :item="item"
+          :icon-size="22"
+          :avatar-url="gameProfile?.textures?.SKIN?.url"
+          :avatar-dimension="28"
+          :agent-confirmation-pending="agentConfirmationPending"
+          :agent-running-in-background="agentRunningInBackground"
+          :has-update-badge="hasUpdateBadge"
+          :active-task-count="activeTaskCount"
+          :is-active-instance-launching="isActiveInstanceLaunching"
+          :is-active-instance-running="isActiveInstanceRunning"
+        />
+      </v-btn>
+    </div>
+
     <div v-roving-tabindex role="group" class="flex flex-row items-center flex-grow-0">
-      <v-divider v-if="showDividers && showInstances && visibleBottomItems.length > 0" vertical class="mx-2 h-6" />
+      <v-divider
+        v-if="showDividers && visibleBottomItems.length > 0 && (showInstances || visibleMiddleItems.length > 0 || visibleTopItems.length > 0)"
+        vertical
+        class="mx-2 h-6"
+      />
 
       <v-btn
         v-for="item in visibleBottomItems"
@@ -246,6 +340,7 @@ const {
   showDividers,
   showInstances,
   topItems,
+  middleItems,
   bottomItems,
   isItemVisible,
   reorderItem,
@@ -295,6 +390,12 @@ const visibleTopItems = computed<SidebarItemMeta[]>(() =>
     .map(id => catalog[id]),
 )
 
+const visibleMiddleItems = computed<SidebarItemMeta[]>(() =>
+  middleItems.value
+    .filter(id => isItemVisible(id) && Boolean(catalog[id]))
+    .map(id => catalog[id]),
+)
+
 const visibleBottomItems = computed<SidebarItemMeta[]>(() =>
   bottomItems.value
     .filter(id => isItemVisible(id) && Boolean(catalog[id]))
@@ -309,7 +410,7 @@ const avatarDimension = computed(() => Math.max(24, effectiveItemSize.value - 14
 const sidebarClasses = computed(() => ({
   'sidebar--compact': compact.value,
   'sidebar--right': position.value === 'right',
-  'sidebar--borderless': !showBorder.value,
+  'sidebar--framed': showBorder.value,
 }))
 
 const sidebarDynamicStyles = computed(() => {
@@ -351,6 +452,10 @@ useDragAutoScroll(instancesScrollEl)
 
 <style scoped>
 .sidebar-container {
+  padding: 0;
+}
+
+.sidebar-container--framed {
   padding: 4px;
 }
 
@@ -360,15 +465,16 @@ useDragAutoScroll(instancesScrollEl)
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
-  border-radius: var(--surface-menu-item-radius);
+  border: 0;
+  border-radius: 0;
   padding: 8px 0;
   overflow: hidden;
   transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.sidebar--borderless {
-  border-color: transparent;
+.sidebar--framed {
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
+  border-radius: var(--surface-menu-item-radius);
 }
 
 .sidebar--compact {
@@ -389,6 +495,19 @@ useDragAutoScroll(instancesScrollEl)
   align-items: center;
   flex-shrink: 0;
   padding: 0 4px;
+}
+
+.sidebar__section--quick-actions {
+  max-height: 36%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.sidebar__section--quick-actions::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .sidebar__instances {

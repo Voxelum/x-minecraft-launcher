@@ -14,8 +14,7 @@
       v-shared-tooltip.bottom="() => backAriaLabel"
       type="button"
       v-ripple
-      class="system-bar-back-btn non-moveable flex shrink-0 cursor-pointer select-none items-center"
-      :class="{ 'system-bar-back-btn--sidebar-left': sidebarLeft }"
+      class="system-bar-back-btn non-moveable flex shrink-0 cursor-pointer select-none items-center h-full"
       :style="sidebarLeft && sidebarWidth ? { width: `${sidebarWidth}px` } : undefined"
       :aria-label="backAriaLabel"
       @click="onBack"
@@ -322,18 +321,13 @@ const windowControlsAriaLabel = 'Window controls'
 
 .system-bar-back-btn {
   width: 80px;
-  height: calc(100% - 4px);
+  height: 100%;
   background: transparent;
   border: 0;
-  /* Match the bar's curve inside the button inset. */
-  border-radius: max(0px, calc(var(--surface-menu-item-radius) - 3px));
+  border-radius: 0;
   color: inherit;
   appearance: none;
   justify-content: center;
-}
-
-.system-bar-back-btn--sidebar-left {
-  margin-left: 4px;
 }
 
 .palette-hotkey {

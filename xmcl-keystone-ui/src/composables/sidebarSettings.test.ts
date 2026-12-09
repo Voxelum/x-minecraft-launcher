@@ -35,8 +35,12 @@ describe('useSidebarSettings', () => {
     expect(s.isItemInSidebar('settings')).toBe(true)
   })
 
-  test('supports drag-and-drop reordering across top and bottom sections', () => {
+  test('supports drag-and-drop reordering across top, middle, and bottom sections', () => {
     const s = useSidebarSettings()
+    s.addToolItem('quickLaunch')
+    expect(s.middleItems.value).toEqual(['quickLaunch'])
+    expect(s.bottomItems.value).toEqual(['autoGroup', 'multiplayer', 'settings'])
+
     s.reorderItem('agent', 'multiplayer', 'bottom')
     expect(s.topItems.value).toEqual(['myStuff', 'store'])
     expect(s.bottomItems.value).toEqual(['autoGroup', 'agent', 'multiplayer', 'settings'])
@@ -70,15 +74,17 @@ describe('useSidebarSettings', () => {
     s.lockLayout.value = true
     s.indicatorStyle.value = 'bar'
     s.hoverEffect.value = 'lift'
-    s.showBorder.value = false
+    s.showBorder.value = true
     s.notchFreePos.value = { x: 240, y: 120 }
     s.notchFreeOrientation.value = 'horizontal'
-    s.addToolItem('quickLaunch', 'bottom')
+    s.addToolItem('quickLaunch', 'middle')
 
     const exported = s.exportSettings()
     s.resetSidebarSettings()
     expect(s.indicatorStyle.value).toBe('pill')
+    expect(s.showBorder.value).toBe(false)
     expect(s.notchFreePos.value).toBeNull()
+    expect(s.middleItems.value).toEqual([])
 
     expect(s.importSettings(exported)).toBe(true)
     expect(s.iconSize.value).toBe(50)
@@ -87,9 +93,10 @@ describe('useSidebarSettings', () => {
     expect(s.lockLayout.value).toBe(true)
     expect(s.indicatorStyle.value).toBe('bar')
     expect(s.hoverEffect.value).toBe('lift')
-    expect(s.showBorder.value).toBe(false)
+    expect(s.showBorder.value).toBe(true)
     expect(s.notchFreePos.value).toEqual({ x: 240, y: 120 })
     expect(s.notchFreeOrientation.value).toBe('horizontal')
+    expect(s.middleItems.value).toEqual(['quickLaunch'])
     expect(s.isItemVisible('quickLaunch')).toBe(true)
 
     expect(s.importSettings('{invalid json')).toBe(false)
