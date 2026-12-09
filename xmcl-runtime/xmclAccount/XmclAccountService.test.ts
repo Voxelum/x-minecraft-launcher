@@ -941,4 +941,56 @@ describe('XmclAccountService DPoP device key lifecycle', () => {
 
     expect((service as any).dpopKey).toBe(key)
   })
+
+  it('isolates session and DPoP key storage slots when running in staging', async () => {
+    const { service, app } = createXmclService()
+    app.registry.get.mockResolvedValue({ xmclApiEnvironment: 'staging' })
+    const key = generateXmclDpopKey()
+    const credential = {
+      sessionId: 'staging-session-1',
+      accountId: 'staging-account-1',
+      accessToken: 'staging-access',
+      refreshToken: 'staging-refresh',
+      tokenType: 'DPoP' as const,
+      scopes: [],
+      issuedAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 60 * 60 * 1_000).toISOString(),
+    }
+    app.secretStorage.get.mockImplementation(async (_service: string, account: string) => {
+      if (account === 'dpop-device-key-staging') {
+        return JSON.stringify({ privateJwk: serializeXmclDpopKey(key) })
+      }
+      if (account === 'current-session-staging') {
+        return JSON.stringify({
+          credential,
+          snapshot: {
+            account: {
+              accountId: credential.accountId,
+              status: 'active',
+              createdAt: '2026-07-23T00:00:00.000Z',
+            },
+            identities: [],
+            session: credential,
+          },
+        })
+      }
+      return ''
+    })
+
+    const state = await service.getXmclAccountState()
+
+    expect(state.account?.accountId).toBe('staging-account-1')
+    expect(app.secretStorage.get).toHaveBeenCalledWith(
+      'xmcl-xmcl-account',
+      'current-session-staging',
+    )
+    expect(app.secretStorage.get).toHaveBeenCalledWith(
+      'xmcl-xmcl-account',
+      'dpop-device-key-staging',
+    )
+    expect(app.secretStorage.get).not.toHaveBeenCalledWith(
+      'xmcl-xmcl-account',
+      'current-session',
+    )
+  })
 })

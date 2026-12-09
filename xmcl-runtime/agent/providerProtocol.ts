@@ -3,6 +3,7 @@ import {
   isLocalAgentEndpoint,
   resolveAgentProviderRequestUrl,
   resolveXmclApiEndpoints,
+  XMCL_API_ENVIRONMENT_FLIGHT,
 } from '@xmcl/runtime-api'
 import type { Handler } from '~/app'
 import type { ResolvedAgentProvider } from './AgentService'
@@ -38,7 +39,11 @@ export function resolveBuiltinAgentOrigin(
   if (fromEnv) return fromEnv
   const fromAiFlight = parseValidOrigin(flights?.xmclAiApiBaseUrl, false)
   if (fromAiFlight) return fromAiFlight
-  const fromApiFlight = resolveXmclApiEndpoints(flights?.xmclApiBaseUrl).ai
+  const fromApiFlight = resolveXmclApiEndpoints(
+    flights?.xmclApiBaseUrl,
+    undefined,
+    flights?.[XMCL_API_ENVIRONMENT_FLIGHT],
+  ).ai
   return fromApiFlight || BUILTIN_AGENT_ORIGIN
 }
 

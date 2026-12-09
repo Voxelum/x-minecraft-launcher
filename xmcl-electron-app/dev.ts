@@ -6,6 +6,7 @@ import { join, resolve } from 'path'
 import esbuildOptions from './esbuild.config'
 import { existsSync, mkdirSync } from 'fs'
 import debounce from 'lodash.debounce'
+import { ensureSandboxBinaryInDist } from './build/sandbox'
 
 process.once('exit', terminate).once('SIGINT', terminate)
 
@@ -103,6 +104,11 @@ const debouncedReloadElectron = debounce(reloadElectron, 1000)
  * Start esbuild service for main process and preload script
  */
 export async function dev() {
+  if (!existsSync(join(__dirname, './dist/sandbox.node'))) {
+    await ensureSandboxBinaryInDist().catch((err) => {
+      console.warn(chalk.yellow(`[WARN] Failed to prepare dist/sandbox.node: ${err instanceof Error ? err.message : String(err)}`))
+    })
+  }
   const onEndPlugin: Plugin = {
     name: 'dev',
     setup(build) {

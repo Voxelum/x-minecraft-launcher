@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 347 (in 338 Vue files)
+**Total anchors:** 351 (in 338 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -33,8 +33,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `add-instance-next` | [`xmcl-keystone-ui/src/components/StepperFooter.vue#L16`](../xmcl-keystone-ui/src/components/StepperFooter.vue#L16) |
 | `add-server-button` | [`xmcl-keystone-ui/src/views/BaseSettingServer.vue#L64`](../xmcl-keystone-ui/src/views/BaseSettingServer.vue#L64) |
 | `agent-abort` | [`xmcl-keystone-ui/src/views/AppOmniDialog.vue#L41`](../xmcl-keystone-ui/src/views/AppOmniDialog.vue#L41) |
-| `agent-api-key` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L160`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L160) |
-| `agent-api-key-clear` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L184`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L184) |
+| `agent-api-key` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L230`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L230) |
+| `agent-api-key-clear` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L254`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L254) |
 | `agent-confirm-accept` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L157`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L157) |
 | `agent-confirm-allow-all` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L149`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L149) |
 | `agent-confirm-cancel` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L144`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L144) |
@@ -53,6 +53,9 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `agent-switch-css` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L231`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L231) |
 | `agent-tool-call` | [`xmcl-keystone-ui/src/components/AgentToolCall.vue#L2`](../xmcl-keystone-ui/src/components/AgentToolCall.vue#L2) |
 | `agent-transcript` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L31`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L31) |
+| `api-environment-restart-alert` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L111`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L111)<br>[`xmcl-keystone-ui/src/views/SettingGeneral.vue#L134`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L134) |
+| `api-environment-restart-btn` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L119`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L119)<br>[`xmcl-keystone-ui/src/views/SettingGeneral.vue#L142`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L142) |
+| `api-environment-select` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L85`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L85) |
 | `app-sidebar` | [`xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L4`](../xmcl-keystone-ui/src/views/AppSideBarClassic.vue#L4)<br>[`xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L4`](../xmcl-keystone-ui/src/views/AppSideBarNotch.vue#L4) |
 | `auto-backup-delete` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L503`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L503) |
 | `auto-backup-enable-switch` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L134`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L134) |
@@ -136,7 +139,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `custom-css-editor-textarea` | [`xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26`](../xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26) |
 | `custom-css-global-toggle` | [`xmcl-keystone-ui/src/components/AppearanceItems.vue#L320`](../xmcl-keystone-ui/src/components/AppearanceItems.vue#L320) |
 | `developer-mode` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L72`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L72) |
-| `enter-big-picture-btn` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L100`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L100) |
+| `enter-big-picture-btn` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L170`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L170) |
 | `gamepad-hints-card` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L7`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L7) |
 | `gamepad-key-guide` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L13`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L13) |
 | `gamepad-toggle-card` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L37`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L37) |
@@ -328,6 +331,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `share-profile-publish-button` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L192`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L192) |
 | `share-profile-url-input` | [`xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74`](../xmcl-keystone-ui/src/views/AppShareProfileDialog.vue#L74) |
 | `sidebar-account-menu` | [`xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12`](../xmcl-keystone-ui/src/views/AppSideBarAccountMenu.vue#L12) |
+| `staging-env-badge` | [`xmcl-keystone-ui/src/views/AppSystemBar.vue#L44`](../xmcl-keystone-ui/src/views/AppSystemBar.vue#L44) |
 | `store-install` | [`xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47`](../xmcl-keystone-ui/src/components/StoreProjectHeader.vue#L47) |
 | `store-page` | [`xmcl-keystone-ui/src/views/Store.vue#L3`](../xmcl-keystone-ui/src/views/Store.vue#L3) |
 | `store-project-card` | [`xmcl-keystone-ui/src/components/StoreExploreCardModern.vue#L4`](../xmcl-keystone-ui/src/components/StoreExploreCardModern.vue#L4) |

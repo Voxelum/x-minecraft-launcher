@@ -248,7 +248,7 @@ describe('agent protocol', () => {
     })
   })
 
-  test('resolveBuiltinAgentOrigin follows env > xmclAiApiBaseUrl > xmclApiBaseUrl > default priority', () => {
+  test('resolveBuiltinAgentOrigin follows env > xmclAiApiBaseUrl > xmclApiBaseUrl > apiEnvironment > default priority', () => {
     expect(resolveBuiltinAgentOrigin(
       { xmclAiApiBaseUrl: 'https://flight-ai.xmcl.app', xmclApiBaseUrl: 'https://flight-api.xmcl.app' },
       { XMCL_AI_API_BASE_URL: 'http://127.0.0.1:8787/' },
@@ -261,9 +261,12 @@ describe('agent protocol', () => {
       { xmclApiBaseUrl: 'https://flight-api.xmcl.app' },
       {},
     )).toBe('https://flight-api.xmcl.app')
+    expect(resolveBuiltinAgentOrigin(
+      { xmclApiEnvironment: 'staging' },
+      {},
+    )).toBe('https://ai-staging.xmcl.app')
     expect(resolveBuiltinAgentOrigin({}, {})).toBe('https://ai.xmcl.app')
   })
-
   test('ignores unrelated requests', async () => {
     const resolveProvider = vi.fn(async () => ({ mode: 'builtin' as const }))
     const handler = createAgentProtocolHandler(resolveProvider, async () => undefined)

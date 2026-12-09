@@ -2011,12 +2011,23 @@ setting:
   darkThemeDescription: Scegli il tema chiaro o scuro
   developerMode: Modalità sviluppatore
   developerModeDescription: La modalità sviluppatore è destinata a testare i mod scritti personalmente
+  apiEnvironment: Ambiente API
+  apiEnvironmentDescription: Scegli a quale ambiente backend di XMCL connetterti. Staging utilizza server di test isolati e sessioni account separate; è necessario riavviare per applicare la modifica.
+  apiEnvironmentOverriddenDescription: 'Controllato dalla variabile d''ambiente XMCL_API_ENV per questa sessione.'
+  apiEnvironmentProduction: Produzione (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Connesso alle API XMCL Staging (api/ai/signaling-staging.xmcl.app). Fai clic per aprire le Impostazioni.
+  apiEnvironmentRestartHint: Riavvia XMCL per applicare il nuovo ambiente API.
+  apiEnvironmentRestartNow: Riavvia ora
   disableTelemetry: Disabilita telemetria
   disableTelemetryDescription: XMCL racoglie gli eventi di avvio del gioco e di accesso dell'utente.
   enableDedicatedGPUOptimization: Assegna GPU dedicata
   enableDedicatedGPUOptimizationDescription: Questa opzione assegnerà una GPU dedicata al processo di Minecraft.
   enableDiscord: Abilita la presenza di Discord
   enableDiscordDescription: Questo aggiornerà il tuo stato del launcher su Discord
+  enableSandbox: Abilita sandbox dei processi
+  enableSandboxDescription: Isola i processi di Minecraft utilizzando il sandboxing del sistema operativo (AppContainer / Seatbelt / Bubblewrap) per proteggere i file sensibili.
   enterUrl: Inserisci l'URL
   exportSettings: Esporta impostazioni
   exportSettingsHint: Salva le impostazioni correnti in un file

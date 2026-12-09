@@ -2084,12 +2084,23 @@ setting:
   devModeLabel: DEV
   developerMode: डेवलपर मोड
   developerModeDescription: डेवलपर मोड आपके अपने मॉड का परीक्षण करने के लिए है
+  apiEnvironment: API एनवायरनमेंट
+  apiEnvironmentDescription: चुनें कि किस XMCL बैकएंड एनवायरनमेंट से कनेक्ट करना है। Staging अलग टेस्ट सर्वर और अलग खाता सत्र उपयोग करता है; लागू करने के लिए रीस्टार्ट आवश्यक है।
+  apiEnvironmentOverriddenDescription: इस सत्र के लिए XMCL_API_ENV एनवायरनमेंट वेरिएबल द्वारा नियंत्रित।
+  apiEnvironmentProduction: प्रोडक्शन (xmcl.app)
+  apiEnvironmentStaging: 'स्टेजिंग (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging APIs (api/ai/signaling-staging.xmcl.app) से कनेक्टेड। सेटिंग्स खोलने के लिए क्लिक करें।
+  apiEnvironmentRestartHint: नया API एनवायरनमेंट लागू करने के लिए XMCL को रीस्टार्ट करें।
+  apiEnvironmentRestartNow: अभी रीस्टार्ट करें
   disableTelemetry: टेलीमेट्री अक्षम करें
   disableTelemetryDescription: XMCL गेम लॉन्च और उपयोगकर्ता लॉगिन इवेंट एकत्र करेगा।
   enableDedicatedGPUOptimization: समर्पित GPU असाइन करें
   enableDedicatedGPUOptimizationDescription: यह विकल्प Minecraft प्रक्रिया को समर्पित GPU असाइन करेगा।
   enableDiscord: Discord प्रेजेंस सक्षम करें
   enableDiscordDescription: यह लॉन्चर पर Discord स्टेटस अपडेट करेगा
+  enableSandbox: प्रोसेस सैंडबॉक्स सक्षम करें
+  enableSandboxDescription: संवेदनशील फ़ाइलों की सुरक्षा के लिए OS सैंडबॉक्सिंग (AppContainer / Seatbelt / Bubblewrap) का उपयोग करके Minecraft प्रोसेस को अलग करें।
   enterUrl: URL दर्ज करें
   exportSettings: सेटिंग निर्यात करें
   exportSettingsHint: अपनी वर्तमान सेटिंग को एक फ़ाइल में सहेजें

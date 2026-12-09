@@ -1,0 +1,207 @@
+import { join } from 'path'
+import { describe, expect, it, vi } from 'vitest'
+import {
+  createSandboxSpawn,
+  SandboxChildNative,
+  SandboxCommandOptions,
+  SandboxEnvNative,
+  wrapSandboxChild,
+} from './sandbox'
+import { resolveSandboxBinary } from '../../build/sandbox'
+
+function createMockNativeChild(options: {
+  pid?: number | null
+  stdoutChunks?: Array<Buffer | null>
+  stderrChunks?: Array<Buffer | null>
+  exitStatus?: { success: boolean; code?: number; description: string }
+} = {}): { child: SandboxChildNative; killMock: ReturnType<typeof vi.fn>; writeMock: ReturnType<typeof vi.fn>; closeMock: ReturnType<typeof vi.fn> } {
+  const stdoutQueue = [...(options.stdoutChunks ?? [null])]
+  const stderrQueue = [...(options.stderrChunks ?? [null])]
+  let resolveWait!: (status: { success: boolean; code?: number; description: string }) => void
+  const waitPromise = new Promise<{ success: boolean; code?: number; description: string }>((resolve) => {
+    resolveWait = resolve
+  })
+
+  const killMock = vi.fn(async () => {
+    resolveWait(options.exitStatus ?? { success: false, code: 143, description: 'killed' })
+  })
+  const writeMock = vi.fn(async (buf: Buffer) => buf.length)
+  const closeMock = vi.fn()
+
+  if (options.exitStatus) {
+    queueMicrotask(() => resolveWait(options.exitStatus!))
+  }
+
+  const child: SandboxChildNative = {
+    pid: options.pid === undefined ? 4242 : options.pid,
+    getSandboxHandle: () => ({
+      exposePath: () => ({ kind: 'direct' }),
+      isPathReadable: () => true,
+      isPathWritable: () => false,
+      isPathRiskyOrBlocked: () => false,
+    }),
+    tryWait: async () => null,
+    wait: () => waitPromise,
+    kill: killMock,
+    writeStdin: writeMock,
+    closeStdin: closeMock,
+    readStdout: async () => (stdoutQueue.length > 0 ? stdoutQueue.shift()! : null),
+    readStderr: async () => (stderrQueue.length > 0 ? stderrQueue.shift()! : null),
+  }
+
+  return { child, killMock, writeMock, closeMock }
+}
+
+describe('sandbox utils', () => {
+  it('wraps SandboxChildNative with ChildProcess surface (pid, streams, unref/ref, kill, exit)', async () => {
+    const { child, killMock, writeMock, closeMock } = createMockNativeChild({
+      pid: 9876,
+      stdoutChunks: [Buffer.from('hello '), Buffer.from('world'), null],
+      stderrChunks: [Buffer.from('warn'), null],
+    })
+
+    const proc = wrapSandboxChild(child)
+    expect(proc.pid).toBe(9876)
+    expect(typeof proc.unref).toBe('function')
+    expect(typeof proc.ref).toBe('function')
+    expect(proc.unref()).toBe(proc)
+    expect(proc.ref()).toBe(proc)
+
+    const outChunks: Buffer[] = []
+    const errChunks: Buffer[] = []
+    const stdoutEnded = new Promise<void>((resolve) => {
+      proc.stdout?.on('data', (c: Buffer) => outChunks.push(c))
+      proc.stdout?.once('end', resolve)
+    })
+    const stderrEnded = new Promise<void>((resolve) => {
+      proc.stderr?.on('data', (c: Buffer) => errChunks.push(c))
+      proc.stderr?.once('end', resolve)
+    })
+
+    await new Promise<void>((resolve) => {
+      proc.stdin?.end('ping', () => resolve())
+    })
+    expect(writeMock).toHaveBeenCalledTimes(1)
+    expect(closeMock).toHaveBeenCalledTimes(1)
+
+    const exitPromise = new Promise<number | null>((resolve) => {
+      proc.once('exit', (code) => resolve(code))
+    })
+    expect(proc.kill()).toBe(true)
+    expect(proc.killed).toBe(true)
+    expect(killMock).toHaveBeenCalledTimes(1)
+
+    const [code] = await Promise.all([exitPromise, stdoutEnded, stderrEnded])
+    expect(code).toBe(143)
+    expect(Buffer.concat(outChunks).toString('utf8')).toBe('hello world')
+    expect(Buffer.concat(errChunks).toString('utf8')).toBe('warn')
+  })
+
+  it('isolates host process.env, forwards only allowlisted GPU + explicit env vars, and redirects native extract tmpdirs', async () => {
+    let capturedCmd: SandboxCommandOptions | undefined
+    const { child } = createMockNativeChild({
+      pid: 1234,
+      exitStatus: { success: true, code: 0, description: 'exitcode=0' },
+    })
+    const mockEnv: SandboxEnvNative = {
+      spawn: vi.fn(async (cmd) => {
+        capturedCmd = cmd
+        return child
+      }),
+    }
+
+    const gamePath = '/instances/my-mc'
+    const resourcePath = '/data/xmcl'
+    const sandboxTmp = join(gamePath, '.sandbox-tmp')
+    const skinsDir = join(resourcePath, 'assets', 'skins')
+
+    const spawnFn = createSandboxSpawn(mockEnv, {
+      gamePath,
+      resourcePath,
+      javaPath: '/jre/bin/java',
+      readOnlyPaths: ['/jre'],
+      extraEnvironment: { CUSTOM_MOD_FLAG: 'enabled' },
+    })
+
+    const proc = await spawnFn(
+      '/jre/bin/java',
+      [
+        '-Djna.tmpdir=/data/xmcl/versions/1.20.1/natives',
+        '-Dorg.lwjgl.system.SharedLibraryExtractPath=/data/xmcl/versions/1.20.1/natives',
+        '-Dio.netty.native.workdir=/data/xmcl/versions/1.20.1/natives',
+        '-Xmx2G',
+      ],
+      {
+        cwd: gamePath,
+        env: {
+          SECRET_HOST_TOKEN: 'must-not-leak',
+          AWS_SECRET_ACCESS_KEY: 'must-not-leak',
+          DRI_PRIME: '1',
+          __NV_PRIME_RENDER_OFFLOAD: '1',
+        },
+      },
+    )
+
+    expect(proc.pid).toBe(1234)
+    expect(capturedCmd).toBeDefined()
+    expect(capturedCmd!.isJvm).toBe(true)
+    expect(capturedCmd!.allowNetwork).toBe(true)
+    expect(capturedCmd!.readOnlyPaths).toEqual([resourcePath, '/jre'])
+    expect(capturedCmd!.readWritePaths).toEqual([gamePath, skinsDir])
+    expect(capturedCmd!.ensureDirsExist).toEqual([skinsDir, sandboxTmp])
+    expect(capturedCmd!.args).toEqual([
+      `-Djna.tmpdir=${sandboxTmp}`,
+      `-Dorg.lwjgl.system.SharedLibraryExtractPath=${sandboxTmp}`,
+      `-Dio.netty.native.workdir=${sandboxTmp}`,
+      '-Xmx2G',
+    ])
+    expect(capturedCmd!.extraEnvironment).toEqual({
+      INSIDE_MODRINTH_SANDBOX: '1',
+      DRI_PRIME: '1',
+      __NV_PRIME_RENDER_OFFLOAD: '1',
+      CUSTOM_MOD_FLAG: 'enabled',
+    })
+    expect(capturedCmd!.extraEnvironment).not.toHaveProperty('SECRET_HOST_TOKEN')
+    expect(capturedCmd!.extraEnvironment).not.toHaveProperty('AWS_SECRET_ACCESS_KEY')
+  })
+
+  it('returns undefined for unsupported architecture in resolveSandboxBinary', async () => {
+    await expect(resolveSandboxBinary('win32', 'ia32')).resolves.toBeUndefined()
+  })
+
+  it.skipIf(!process.env.XMCL_SANDBOX_E2E)(
+    'downloads and verifies sandbox.node from GitHub Releases and spawns a real sandboxed process',
+    async () => {
+      const binaryPath = await resolveSandboxBinary(process.platform, process.arch)
+      expect(binaryPath).toBeTruthy()
+
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      const mod = require(binaryPath!)
+      expect(mod.getHelperArg()).toBe('--modrinth-sandbox-helper')
+      expect(mod.runHelperDefault()).toBe(false)
+
+      const env = await mod.JsSandboxEnv.create()
+      const spawn = createSandboxSpawn(env, {
+        gamePath: process.cwd(),
+        resourcePath: process.cwd(),
+        javaPath: '/bin/echo',
+      })
+
+      const child = await spawn('/bin/echo', ['xmcl-sandbox-ok'], { cwd: process.cwd() })
+      const stdoutChunks: Buffer[] = []
+      child.stdout?.on('data', (chunk: Buffer) => stdoutChunks.push(chunk))
+
+      const exitCode = await new Promise<number | null>((resolve, reject) => {
+        child.once('error', reject)
+        child.once('exit', (code) => resolve(code))
+      })
+
+      expect(typeof child.pid).toBe('number')
+      expect(exitCode).toBe(0)
+      const out = Buffer.concat(stdoutChunks).toString('utf8').trim()
+      expect(out).toContain('-Djava.io.tmpdir=')
+      expect(out).toContain('xmcl-sandbox-ok')
+    },
+    60_000,
+  )
+})

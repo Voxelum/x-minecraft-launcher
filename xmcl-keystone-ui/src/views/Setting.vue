@@ -170,7 +170,7 @@ import BackupCreateDialog from './BackupCreateDialog.vue'
 import BackupRestoreDialog from './BackupRestoreDialog.vue'
 import { usePresence } from '@/composables/presence'
 import { useTutorial } from '@/composables/tutorial'
-import { kUpdateSettings, useUpdateSettings } from '@/composables/setting'
+import { kGlobalLaunchOptionsDraft, kUpdateSettings, useGlobalSettings, useUpdateSettings } from '@/composables/setting'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { injection } from '@/util/inject'
 import { kTheme } from '@/composables/theme'
@@ -187,6 +187,20 @@ const route = useRoute()
 usePresence(computed(() => t('presence.setting')))
 
 provide(kUpdateSettings, useUpdateSettings())
+
+const { globalVmOptions, globalPrependCommand } = useGlobalSettings()
+const sharedVmOptions = ref(globalVmOptions.value.join(' '))
+const sharedPrependCommand = ref(globalPrependCommand.value)
+watch(globalVmOptions, (value) => {
+  sharedVmOptions.value = value.join(' ')
+})
+watch(globalPrependCommand, (value) => {
+  sharedPrependCommand.value = value
+})
+provide(kGlobalLaunchOptionsDraft, {
+  vmOptions: sharedVmOptions,
+  prependCommand: sharedPrependCommand,
+})
 
 const { suppressed } = injection(kTheme)
 const tokens = injection(kSurfaceTokens)

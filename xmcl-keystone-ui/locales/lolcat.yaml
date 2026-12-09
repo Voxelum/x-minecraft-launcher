@@ -1974,12 +1974,23 @@ setting:
   darkThemeDescription: PICK BETWEEN DARK OR LIGHT THEEM
   developerMode: DEVELOPR MODE
   developerModeDescription: DEVELOPR MODE IS FUR TESTING UR OWN MODZ
+  apiEnvironment: API ENVIRONMNT
+  apiEnvironmentDescription: PICK WHICH XMCL BACKEND 2 CONNECT 2. STAGING USES SEPARATE TEST SERVRZ N ACCOUNT SESHUNZ; GOTTA RESTART 2 APPLY.
+  apiEnvironmentOverriddenDescription: CONTROLLED BY XMCL_API_ENV ENV VAR 4 DIS SESHUN.
+  apiEnvironmentProduction: PRODUKSHUN (xmcl.app)
+  apiEnvironmentStaging: 'STAGING (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: CONNECTD 2 XMCL STAGING APIZ (api/ai/signaling-staging.xmcl.app). CLICK 2 OPEN SETTINZ.
+  apiEnvironmentRestartHint: RESTART XMCL 2 APPLY NEW API ENVIRONMNT.
+  apiEnvironmentRestartNow: RESTART NAO
   disableTelemetry: DISABL TELEMETRY
   disableTelemetryDescription: XMCL WILL COLLECT DA GAME LAUNCH AN USER LOGIN EVENTS.
   enableDedicatedGPUOptimization: ASSIGN DEDICATED GPU
   enableDedicatedGPUOptimizationDescription: THIS OPSHUN WILL ASSIGN DEDICATED GPU TO MINECWAFT PROCESS.
   enableDiscord: ENABL DISCORD PRESENCE
   enableDiscordDescription: THIS WILL UPDAT DISCORD STATUS TO DA LAWNCHER
+  enableSandbox: Enabl Process Sandboks
+  enableSandboxDescription: Isolate Minecraft processez usin OS sandboxin (AppContainer / Seatbelt / Bubblewrap) 2 protecc secret filez.
   enterUrl: ENTER URL
   exportSettings: EXPORT SETTINGZ
   exportSettingsHint: SAVE UR CURREN SETTINGZ TO A FILE

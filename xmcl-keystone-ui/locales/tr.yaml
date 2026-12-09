@@ -1906,12 +1906,23 @@ setting:
   darkThemeDescription: Koyu veya açık tema arasında seçim yapın
   developerMode: Geliştirici Modu
   developerModeDescription: Geliştirici Modu kendi modlarınızı test etmek içindir
+  apiEnvironment: API Ortamı
+  apiEnvironmentDescription: Bağlanılacak XMCL arka uç ortamını seçin. Staging izole test sunucuları ve ayrı hesap oturumları kullanır; uygulanması için yeniden başlatma gerekir.
+  apiEnvironmentOverriddenDescription: Bu oturum için XMCL_API_ENV ortam değişkeni tarafından kontrol ediliyor.
+  apiEnvironmentProduction: Üretim (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'XMCL Staging API''lerine bağlı (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın.'
+  apiEnvironmentRestartHint: 'Yeni API ortamını uygulamak için XMCL''yi yeniden başlatın.'
+  apiEnvironmentRestartNow: Şimdi Yeniden Başlat
   disableTelemetry: Telemetriyi Devre Dışı Bırak
   disableTelemetryDescription: XMCL oyun başlatma ve kullanıcı giriş olaylarını toplayacaktır.
   enableDedicatedGPUOptimization: Özel GPU Ata
   enableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel GPU atayacaktır.
   enableDiscord: Discord Durumunu Etkinleştir
   enableDiscordDescription: Bu, Discord durumunu başlatıcıya güncelleyecektir
+  enableSandbox: İşlem Korumalı Alanını (Sandbox) Etkinleştir
+  enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap) kullanarak izole eder.
   enterUrl: URL Girin
   exportSettings: Ayarları Dışa Aktar
   exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin

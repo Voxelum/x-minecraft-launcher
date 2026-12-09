@@ -2017,12 +2017,23 @@ setting:
   darkThemeDescription: Válaszd a sötét vagy világos témát
   developerMode: Fejlesztői mód
   developerModeDescription: Fejlesztői mód a saját írt mod tesztelésére irányul
+  apiEnvironment: API-környezet
+  apiEnvironmentDescription: 'Válaszd ki, melyik XMCL háttérkörnyezethez csatlakozzon az indító. A Staging elkülönített tesztszervereket és külön fiók-munkameneteket használ; az alkalmazáshoz újraindítás szükséges.'
+  apiEnvironmentOverriddenDescription: Ebben a munkamenetben az XMCL_API_ENV környezeti változó vezérli.
+  apiEnvironmentProduction: Éles (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Csatlakozva az XMCL Staging API-khoz (api/ai/signaling-staging.xmcl.app). Kattints a Beállítások megnyitásához.
+  apiEnvironmentRestartHint: Indítsd újra az XMCL-t az új API-környezet alkalmazásához.
+  apiEnvironmentRestartNow: Újraindítás most
   disableTelemetry: Telemetria kikapcsolása
   disableTelemetryDescription: Az XMCL összegyűjti a játékindítási és a felhasználói bejelentkezési eseményeket.
   enableDedicatedGPUOptimization: Dedikált GPU hozzárendelése
   enableDedicatedGPUOptimizationDescription: Ez az opció dedikált GPU-t rendel a Minecraft folyamathoz.
   enableDiscord: Discord státusz engedélyezése
   enableDiscordDescription: Ez folyamatosan frissíti az launcher állapotát a discordra.
+  enableSandbox: Folyamat-homokozó engedélyezése
+  enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az érzékeny fájlok védelme érdekében.
   enterUrl: Írja be az URL-t
   exportSettings: Beállítások exportálása
   exportSettingsHint: Jelenlegi beállítások mentése fájlba

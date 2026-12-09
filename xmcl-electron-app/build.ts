@@ -14,6 +14,7 @@ import { promisify } from 'util'
 import { buildAppInstaller } from './build/appinstaller-builder'
 import { config as electronBuilderConfig } from './build/electron-builder.config'
 import { resolveKoffiBinary } from './build/koffi'
+import { ensureSandboxBinaryInDist } from './build/sandbox'
 import esbuildConfig from './esbuild.config'
 import { version } from './package.json'
 
@@ -69,6 +70,7 @@ async function buildMain(
   }
   const koffiPlatform = target.platform
   await copyFile(await resolveKoffiBinary(koffiPlatform, targetArch), join(__dirname, 'dist', 'koffi.node'))
+  await ensureSandboxBinaryInDist(koffiPlatform, targetArch, join(__dirname, 'dist'))
   const time = ((Date.now() - startTime) / 1000).toFixed(2)
   if (!slient) console.log(`Build completed in ${time}s.`)
   await copy(path.join(__dirname, '../xmcl-keystone-ui/dist'), path.join(__dirname, './dist/renderer'))

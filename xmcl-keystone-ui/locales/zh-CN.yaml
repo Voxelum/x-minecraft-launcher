@@ -2194,12 +2194,23 @@ setting:
   devModeLabel: 开发
   developerMode: 开发者模式
   developerModeDescription: 开发者模式旨在帮助您测试自己写的模组
+  apiEnvironment: API 环境
+  apiEnvironmentDescription: 选择启动器连接的 XMCL 后端服务环境。Staging 使用独立的测试服与账号登录槽位，切换后需重启生效。
+  apiEnvironmentOverriddenDescription: 当前由环境变量 XMCL_API_ENV 强制指定。
+  apiEnvironmentProduction: 生产环境 (xmcl.app)
+  apiEnvironmentStaging: 测试环境 (*-staging.xmcl.app)
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 当前正连接 XMCL Staging 测试环境 (api/ai/signaling-staging.xmcl.app)，点击打开设置。
+  apiEnvironmentRestartHint: 重启 XMCL 以应用新的 API 环境。
+  apiEnvironmentRestartNow: 立即重启
   disableTelemetry: 关闭遥测
   disableTelemetryDescription: XMCL 会收集游戏启动以及用户登录事件
   enableDedicatedGPUOptimization: 分配专用 GPU
   enableDedicatedGPUOptimizationDescription: 此选项将为 Minecraft 进程分配专用 GPU。
   enableDiscord: 启用 Discord Presence
   enableDiscordDescription: 根据 XMCL 实时更新 Discord 的状态
+  enableSandbox: 启用进程沙箱
+  enableSandboxDescription: 使用操作系统原生沙箱（AppContainer / Seatbelt / Bubblewrap）隔离 Minecraft 进程，防止恶意模组读取敏感文件。
   enterUrl: 输入网址
   exportSettings: 导出设置
   exportSettingsHint: 将当前设置保存到文件

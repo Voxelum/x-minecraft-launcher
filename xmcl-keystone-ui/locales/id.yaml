@@ -2084,12 +2084,23 @@ setting:
   devModeLabel: DEV
   developerMode: Mode Pengembang
   developerModeDescription: Mode Pengembang adalah untuk menguji mod Anda sendiri
+  apiEnvironment: Lingkungan API
+  apiEnvironmentDescription: Pilih lingkungan backend XMCL yang ingin dihubungkan. Staging menggunakan server uji terisolasi dan sesi akun terpisah; diperlukan mulai ulang untuk menerapkan.
+  apiEnvironmentOverriddenDescription: Dikontrol oleh variabel lingkungan XMCL_API_ENV untuk sesi ini.
+  apiEnvironmentProduction: Produksi (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Terhubung ke API XMCL Staging (api/ai/signaling-staging.xmcl.app). Klik untuk membuka Pengaturan.
+  apiEnvironmentRestartHint: Mulai ulang XMCL untuk menerapkan lingkungan API baru.
+  apiEnvironmentRestartNow: Mulai Ulang Sekarang
   disableTelemetry: Nonaktifkan Telemetri
   disableTelemetryDescription: XMCL akan mengumpulkan peristiwa peluncuran game dan masuk pengguna.
   enableDedicatedGPUOptimization: Tetapkan GPU Khusus
   enableDedicatedGPUOptimizationDescription: Opsi ini akan menetapkan GPU khusus ke proses Minecraft.
   enableDiscord: Aktifkan Discord Presence
   enableDiscordDescription: Ini akan memperbarui status Discord ke peluncur
+  enableSandbox: Aktifkan Sandbox Proses
+  enableSandboxDescription: Isolasi proses Minecraft menggunakan sandbox OS (AppContainer / Seatbelt / Bubblewrap) untuk melindungi file sensitif.
   enterUrl: Masukkan URL
   exportSettings: Ekspor Pengaturan
   exportSettingsHint: Simpan pengaturan saat ini ke berkas
