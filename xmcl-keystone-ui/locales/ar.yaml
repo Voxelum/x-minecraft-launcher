@@ -1992,8 +1992,11 @@ setting:
   checkUpdate: التحقق من التحديث
   colorTheme:
     appBarColor: شريط التطبيقات
+    borderColor: لون الحدود
     backgroundColor: لون الخلفية
     cardColor: لون البطاقة
+    dialogColor: لون نافذة الحوار
+    fontColor: لون الخط
     description: تغيير الألوان في الموضوع
     errorColor: لون الخطأ
     name: لون الموضوع وطمس
@@ -2092,6 +2095,8 @@ setting:
   resetAllSettingsSuccess: تمت إعادة ضبط كافة الإعدادات. سيتم إعادة تشغيل المشغل.
   resetSettingsError: 'خطأ في إعادة ضبط الإعدادات: {error}'
   resetToDefault: إعادة التعيين إلى الافتراضي
+  resetTheme: إعادة تعيين السمة
+  resetThemeConfirm: هل تريد إعادة ألوان السمة وإعدادات التمويه إلى قيمها الافتراضية؟ لن تتغير إعدادات السمة الأخرى.
   select: يختار
   settingsExported: تم تصدير الإعدادات بنجاح
   settingsImportError: فشل استيراد الإعدادات. يرجى التحقق من تنسيق الملف.

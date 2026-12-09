@@ -23,7 +23,7 @@ export const DEFAULT_SURFACE_DIALOG_RADIUS = 32
 /** Vuetify `rounded` prop value equivalent to `DEFAULT_SURFACE_RADIUS`. */
 export const DEFAULT_SURFACE_RADIUS_PROP = 'xl' as const
 
-export const DEFAULT_SURFACE_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.10)'
+export const DEFAULT_SURFACE_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.10))'
 export const DEFAULT_SURFACE_SHADOW = '0 12px 40px -8px rgba(0, 0, 0, 0.35)'
 
 /** Frosted-glass background shared by dialogs, menus and popovers. */
@@ -60,13 +60,13 @@ export const DEFAULT_CARD_SUBSECTION_ELEVATION = 0
 export const DEFAULT_CARD_SUBSECTION_BG = 'rgb(var(--v-theme-surface))'
 /** Subsection card border — matches Vuetify's default `border` prop
  * (FilterCard's reference look). */
-export const DEFAULT_CARD_SUBSECTION_BORDER = '1px solid rgba(var(--v-border-color), var(--v-border-opacity))'
+export const DEFAULT_CARD_SUBSECTION_BORDER = '1px solid var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)))'
 
 // Row card — list rows (Me instance, Friends rows). Same border-swap
 // interaction as `.surface-card-clickable` but with the small item
 // radius and no lift / shadow (rows pack too tightly for that).
 export const DEFAULT_CARD_ROW_BG = 'rgb(var(--v-theme-surface))'
-export const DEFAULT_CARD_ROW_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.08)'
+export const DEFAULT_CARD_ROW_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08))'
 export const DEFAULT_CARD_ROW_BORDER_HOVER = '1px solid rgba(var(--v-theme-primary), 0.45)'
 /** Scale applied while the row is being pressed (1 = none). */
 export const DEFAULT_CARD_ROW_ACTIVE_SCALE = 0.98
@@ -81,7 +81,7 @@ export const DEFAULT_CARD_BORDER = 'none'
 // bg-white/5" pattern used inside dialogs (Feedback / Export / Friends).
 export const DEFAULT_PANEL_RADIUS = 24
 export const DEFAULT_PANEL_BG = 'rgba(var(--v-theme-on-surface), 0.04)'
-export const DEFAULT_PANEL_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.10)'
+export const DEFAULT_PANEL_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.10))'
 
 // Prominent cards — Store detail / market tile / large feature cards.
 // Same radius as panels (24px) but no built-in bg/border so the host
@@ -95,7 +95,7 @@ export const DEFAULT_CARD_PROMINENT_RADIUS = 24
 // UnoCSS atomics if a specific tile needs to deviate.
 export const DEFAULT_CARD_CLICKABLE_RADIUS = 24
 export const DEFAULT_CARD_CLICKABLE_BG = 'rgb(var(--v-theme-surface))'
-export const DEFAULT_CARD_CLICKABLE_BORDER = '1px solid rgba(var(--v-theme-on-surface), 0.06)'
+export const DEFAULT_CARD_CLICKABLE_BORDER = '1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.06))'
 export const DEFAULT_CARD_CLICKABLE_BORDER_HOVER = '1px solid rgba(var(--v-theme-primary), 0.35)'
 export const DEFAULT_CARD_CLICKABLE_SHADOW_HOVER = '0 12px 24px -8px rgba(0, 0, 0, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.15)'
 /** Hover lift in px (negative = upward). */

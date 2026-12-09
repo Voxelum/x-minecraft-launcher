@@ -2066,8 +2066,11 @@ setting:
   checkUpdate: Kiểm tra cập nhật
   colorTheme:
     appBarColor: Thanh ứng dụng
+    borderColor: Màu đường viền
     backgroundColor: Màu nền
     cardColor: Màu thẻ (Card)
+    dialogColor: Màu hộp thoại
+    fontColor: Màu phông chữ
     description: Thay đổi màu sắc trong chủ đề
     errorColor: Màu lỗi
     name: Màu sắc chủ đề và Độ mờ
@@ -2178,6 +2181,8 @@ setting:
   resetAllSettingsSuccess: Tất cả cài đặt đã được đặt lại. Trình khởi chạy sẽ khởi động lại.
   resetSettingsError: 'Lỗi khi đặt lại cài đặt: {error}'
   resetToDefault: Đặt lại về mặc định
+  resetTheme: Đặt lại giao diện
+  resetThemeConfirm: Đặt lại màu và cài đặt làm mờ của giao diện về mặc định? Các cài đặt giao diện khác sẽ không thay đổi.
   select: Chọn
   setAsBackground:
     failed: Không thể đặt hình ảnh làm hình nền

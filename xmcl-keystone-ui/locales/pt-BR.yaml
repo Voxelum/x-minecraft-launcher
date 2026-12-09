@@ -1982,8 +1982,11 @@ setting:
   checkUpdate: Verificar atualização
   colorTheme:
     appBarColor: Cor da barra de aplicativos
+    borderColor: Cor da borda
     backgroundColor: Cor de fundo
     cardColor: Cor do cartão
+    dialogColor: Cor da caixa de diálogo
+    fontColor: Cor da fonte
     description: Altere as cores no tema
     errorColor: Cor de erro
     name: Cor tema e borrão
@@ -2084,6 +2087,8 @@ setting:
   resetAllSettingsSuccess: Todas as configurações foram redefinidas. O launcher será reiniciado.
   resetSettingsError: 'Erro ao redefinir configurações: {error}'
   resetToDefault: Restaurar Padrão
+  resetTheme: Redefinir tema
+  resetThemeConfirm: Redefinir as cores e as configurações de desfoque do tema para os valores padrão? As outras configurações do tema não serão alteradas.
   select: Selecionar
   settingsExported: Configurações exportadas com sucesso
   settingsImportError: Falha ao importar configurações. Verifique o formato do arquivo.

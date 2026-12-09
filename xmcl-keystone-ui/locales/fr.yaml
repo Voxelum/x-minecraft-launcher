@@ -2068,8 +2068,11 @@ setting:
   checkUpdate: Vérifier les mises à jour
   colorTheme:
     appBarColor: Barre d'application
+    borderColor: Couleur de la bordure
     backgroundColor: Couleur d'arrière plan
     cardColor: Couleur de la carte
+    dialogColor: Couleur de la boîte de dialogue
+    fontColor: Couleur de la police
     description: Changer les couleurs du thème
     errorColor: Couleur d'erreur
     name: Couleur du thème et flou
@@ -2174,6 +2177,8 @@ setting:
   resetAllSettingsSuccess: Tous les paramètres ont été réinitialisés. Le lanceur va redémarrer.
   resetSettingsError: 'Erreur lors de la réinitialisation des paramètres: {error}'
   resetToDefault: Réinitialiser
+  resetTheme: Réinitialiser le thème
+  resetThemeConfirm: Réinitialiser les couleurs et les paramètres de flou du thème à leurs valeurs par défaut ? Les autres paramètres du thème ne seront pas modifiés.
   select: sélectionner
   settingsExported: Paramètres exportés avec succès
   settingsImportError: Échec de l'importation des paramètres. Veuillez vérifier le format du fichier.

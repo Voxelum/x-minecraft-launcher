@@ -85,6 +85,14 @@ export const vuetify = createVuetify({
     VTextField: {
       rounded: DEFAULT_SURFACE_BUTTON_RADIUS,
     },
+    VMenu: {
+      offset: 8,
+    },
+    VDialog: {
+      VBtn: {
+        rounded: 'pill',
+      },
+    },
     VSelect: {
       rounded: DEFAULT_SURFACE_BUTTON_RADIUS,
     },

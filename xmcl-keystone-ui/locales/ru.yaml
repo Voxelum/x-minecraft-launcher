@@ -1450,8 +1450,11 @@ setting:
   checkUpdate: Проверить обновление
   colorTheme:
     appBarColor: Цвет панели приложения
+    borderColor: Цвет границы
     backgroundColor: Цвет фона
     cardColor: Цвет карточки
+    dialogColor: Цвет диалогового окна
+    fontColor: Цвет шрифта
     description: Изменить цвета в теме
     errorColor: Цвет ошибки
     name: Цвет темы и размытие
@@ -1560,6 +1563,8 @@ setting:
   resetAllSettingsSuccess: Все настройки были сброшены. Лаунчер перезапустится.
   resetSettingsError: 'Ошибка при сбросе настроек: {error}'
   resetToDefault: Сбросить к значениям по умолчанию
+  resetTheme: Сбросить тему
+  resetThemeConfirm: Сбросить цвета и настройки размытия темы до значений по умолчанию? Другие настройки темы не изменятся.
   select: Изменить
   settingsExported: Настройки успешно экспортированы
   settingsImportError: Не удалось импортировать настройки. Проверьте формат файла.

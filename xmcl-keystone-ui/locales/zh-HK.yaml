@@ -2131,8 +2131,11 @@ setting:
   checkUpdate: 檢查更新
   colorTheme:
     appBarColor: 頂端欄
+    borderColor: 邊框顏色
     backgroundColor: 背景顏色
     cardColor: 卡片顏色
+    dialogColor: 對話框顏色
+    fontColor: 字體顏色
     description: 改變主題中的配色
     errorColor: 錯誤顏色
     name: 主題顏色和模糊
@@ -2246,6 +2249,8 @@ setting:
   resetAllSettingsSuccess: 所有設定已重設。啟動器將重新啟動。
   resetSettingsError: '重置設定時出錯: {error}'
   resetToDefault: 重設到預設配色
+  resetTheme: 重設主題
+  resetThemeConfirm: 將主題的顏色和模糊設定重設為預設值？其他主題設定不會變更。
   select: 選擇
   setAsBackground:
     failed: 設定背景圖片失敗

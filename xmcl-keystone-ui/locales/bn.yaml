@@ -2066,8 +2066,11 @@ setting:
   checkUpdate: আপডেট চেক করুন
   colorTheme:
     appBarColor: অ্যাপ বার
+    borderColor: সীমানার রং
     backgroundColor: ব্যাকগ্রাউন্ড কালার
     cardColor: কার্ড কালার
+    dialogColor: ডায়ালগের রং
+    fontColor: ফন্টের রং
     description: থিমের কালার পরিবর্তন করুন
     errorColor: এরর কালার
     name: থিম কালার এবং ব্লার
@@ -2178,6 +2181,8 @@ setting:
   resetAllSettingsSuccess: সব সেটিংস রিসেট করা হয়েছে। লঞ্চারটি পুনরায় চালু হবে।
   resetSettingsError: 'সেটিংস রিসেট করতে ত্রুটি: {error}'
   resetToDefault: ডিফল্ট এ রিসেট করুন
+  resetTheme: থিম রিসেট করুন
+  resetThemeConfirm: থিমের রং ও ব্লার সেটিংস ডিফল্টে ফিরিয়ে আনবেন? অন্যান্য থিম সেটিংস পরিবর্তন হবে না।
   select: নির্বাচন করুন
   setAsBackground:
     failed: ব্যাকগ্রাউন্ড ইমেজ সেট করতে ব্যর্থ হয়েছে

@@ -2176,8 +2176,11 @@ setting:
   checkUpdate: 检查更新
   colorTheme:
     appBarColor: 顶端栏
+    borderColor: 边框颜色
     backgroundColor: 背景颜色
     cardColor: 卡片颜色
+    dialogColor: 对话框颜色
+    fontColor: 字体颜色
     description: 改变主题中的配色
     errorColor: 错误颜色
     name: 主题颜色和模糊
@@ -2295,6 +2298,8 @@ setting:
   resetAllSettingsSuccess: 所有设置已重置。启动器将重新启动。
   resetSettingsError: '重置设置时出错: {error}'
   resetToDefault: 重置到默认配色
+  resetTheme: 重置主题
+  resetThemeConfirm: 将主题的颜色和模糊设置重置为默认值？其他主题设置不会更改。
   select: 选择
   settingsExported: 设置导出成功
   settingsImportError: 导入设置失败。请检查文件格式。

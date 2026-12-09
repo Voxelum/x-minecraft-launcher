@@ -2066,8 +2066,11 @@ setting:
   checkUpdate: अपडेट जांचें
   colorTheme:
     appBarColor: ऐप बार
+    borderColor: बॉर्डर का रंग
     backgroundColor: पृष्ठभूमि रंग
     cardColor: कार्ड रंग
+    dialogColor: संवाद का रंग
+    fontColor: फ़ॉन्ट का रंग
     description: थीम में रंग बदलें
     errorColor: त्रुटि रंग
     name: थीम रंग और धुंधलापन
@@ -2178,6 +2181,8 @@ setting:
   resetAllSettingsSuccess: सभी सेटिंग रीसेट हो गईं। लॉन्चर पुनः आरंभ होगा।
   resetSettingsError: 'सेटिंग रीसेट करने में त्रुटि: {error}'
   resetToDefault: डिफ़ॉल्ट पर रीसेट करें
+  resetTheme: थीम रीसेट करें
+  resetThemeConfirm: थीम के रंग और धुंधलापन सेटिंग डिफ़ॉल्ट पर रीसेट करें? अन्य थीम सेटिंग नहीं बदलेंगी।
   select: चुनें
   setAsBackground:
     failed: पृष्ठभूमि छवि सेट करने में विफल

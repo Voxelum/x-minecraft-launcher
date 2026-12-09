@@ -1967,8 +1967,11 @@ setting:
   checkUpdate: Жаңартуды тексеру
   colorTheme:
     appBarColor: Қосымша тақтасы
+    borderColor: Жиек түсі
     backgroundColor: Фон түсі
     cardColor: Карта түсі
+    dialogColor: Диалог терезесінің түсі
+    fontColor: Қаріп түсі
     description: Тақырыптағы түстерді өзгерту
     errorColor: Қате түсі
     name: Тақырып түсі және бұлдырлау
@@ -2065,6 +2068,8 @@ setting:
   resetAllSettingsSuccess: Барлық баптаулар қалпына келтірілді. Launcher қайта іске қосылады.
   resetSettingsError: 'Баптауларды қалпына келтіру кезінде қате: {error}'
   resetToDefault: Әдепкіге қайтару
+  resetTheme: Тақырыпты қалпына келтіру
+  resetThemeConfirm: Тақырыптың түстері мен бұлдырлау параметрлері әдепкі мәндерге қайтарылсын ба? Басқа тақырып параметрлері өзгермейді.
   select: Таңдау
   settingsExported: Баптаулар сәтті экспортталды
   settingsImportError: Баптауларды импорттау сәтсіз аяқталды. Файл пішімін тексеріңіз.

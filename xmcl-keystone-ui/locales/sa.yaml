@@ -2064,8 +2064,11 @@ setting:
   checkUpdate: नवीकरणं परीक्षताम्
   colorTheme:
     appBarColor: अनुप्रयोगपट्टिका
+    borderColor: सीमावर्णः
     backgroundColor: पृष्ठभूमिवर्णः
     cardColor: पत्रवर्णः
+    dialogColor: संवादवर्णः
+    fontColor: अक्षरवर्णः
     description: प्रसङ्गे वर्णान् परिवर्तयतु
     errorColor: दोषवर्णः
     name: प्रसङ्गवर्णः अस्पष्टता च
@@ -2176,6 +2179,8 @@ setting:
   resetAllSettingsSuccess: सर्वे विकल्पाः पुनः स्थापिताः। प्रवर्तकः पुनः आरप्स्यते।
   resetSettingsError: 'विकल्पपुनःस्थापने दोषः: {error}'
   resetToDefault: पूर्वनिर्धारितरूपेण पुनः स्थापयतु
+  resetTheme: प्रसङ्गं पुनः स्थापयतु
+  resetThemeConfirm: प्रसङ्गस्य वर्णान् अस्पष्टतायाः विन्यासांश्च पूर्वनिर्धारितरूपेण पुनः स्थापयतु किम्? अन्ये प्रसङ्गविन्यासाः न परिवर्तिष्यन्ते।
   select: चिनोतु
   setAsBackground:
     failed: पृष्ठभूमिचित्रव्यवस्थापने विफलीभूतम्

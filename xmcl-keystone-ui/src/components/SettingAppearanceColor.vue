@@ -1,5 +1,5 @@
 <template>
-  <v-menu :close-on-content-click="false" location="top">
+  <v-menu :close-on-content-click="false" location="top" content-class="card-themed-menu">
     <template #activator="{ props: activatorProps }">
       <div
         v-shared-tooltip="() => text"
@@ -22,7 +22,6 @@
         <v-btn
           size="x-small"
           variant="text"
-          color="secondary"
           prepend-icon="replay"
           :disabled="colorIsDefault"
           @click="emit('update:modelValue', props.defaultColor)"
@@ -33,7 +32,7 @@
 
       <template v-if="props.hasBlur">
         <div class="flex items-center mx-4 mt-2">
-          <v-list-subheader class="!bg-transparent select-none">
+          <v-list-subheader class="blur-label !bg-transparent select-none">
             {{ t('setting.backdropBlur') }}
           </v-list-subheader>
 
@@ -84,6 +83,7 @@
 import { kTheme } from '@/composables/theme'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
+import { areColorsEqual } from '@/util/colors'
 import { isParsableColor, parseColor, RGBtoHex } from 'vuetify/lib/util/colorUtils.js'
 
 const props = defineProps<
@@ -105,17 +105,7 @@ const emit = defineEmits<{
 
 const { isDark } = injection(kTheme)
 
-const colorIsDefault = computed(() => {
-  const current = props.modelValue.trim()
-  const expected = props.defaultColor.trim()
-  if (current.toLowerCase() === expected.toLowerCase()) return true
-  if (!isParsableColor(current) || !isParsableColor(expected)) return false
-  const normalize = (color: string) => {
-    const parsed = parseColor(color)
-    return RGBtoHex({ ...parsed, a: parsed.a ?? 1 })
-  }
-  return normalize(current) === normalize(expected)
-})
+const colorIsDefault = computed(() => areColorsEqual(props.modelValue, props.defaultColor))
 
 function updateBlur(event: Event) {
   const input = event.target
@@ -126,11 +116,20 @@ function updateBlur(event: Event) {
 
 const shadowColor = computed(() => ({
   '--shadow-color': isDark.value ? '255 255 255' : '0 0 0',
-  'background-color': props.modelValue,
+  'background-color': isParsableColor(props.modelValue)
+    ? RGBtoHex({ ...parseColor(props.modelValue), a: 1 })
+    : props.modelValue,
 }))
 </script>
 
 <style scoped>
+.blur-label {
+  color: color-mix(
+    in srgb,
+    rgb(var(--v-theme-on-surface)) calc(var(--v-high-emphasis-opacity) * 100%),
+    transparent
+  );
+}
 .blur-value {
   width: 7rem;
   padding: 2px 6px;

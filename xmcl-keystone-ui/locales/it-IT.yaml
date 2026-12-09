@@ -2006,8 +2006,11 @@ setting:
   checkUpdate: Controlla aggiornamenti
   colorTheme:
     appBarColor: Barra dell'app
+    borderColor: Colore del bordo
     backgroundColor: Colore di sfondo
     cardColor: Colore della carta
+    dialogColor: Colore della finestra di dialogo
+    fontColor: Colore del carattere
     description: Cambia i colori del tema
     errorColor: Colore dell'errore
     name: Colore e sfocatura del tema
@@ -2108,6 +2111,8 @@ setting:
   resetAllSettingsSuccess: Tutte le impostazioni sono state ripristinate. Il launcher si riavvierà.
   resetSettingsError: 'Errore nel ripristino delle impostazioni: {error}'
   resetToDefault: Ripristina impostazioni predefinite
+  resetTheme: Ripristina tema
+  resetThemeConfirm: Ripristinare i colori e le impostazioni di sfocatura del tema ai valori predefiniti? Le altre impostazioni del tema non verranno modificate.
   select: seleziona
   settingsExported: Impostazioni esportate con successo
   settingsImportError: Impossibile importare le impostazioni. Verifica il formato del file.

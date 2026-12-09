@@ -2163,8 +2163,11 @@ setting:
   checkUpdate: Check Update
   colorTheme:
     appBarColor: App Bar
+    borderColor: Border Color
     backgroundColor: Background Color
     cardColor: Card Color
+    dialogColor: Dialog Color
+    fontColor: Font Color
     description: Change the colors in the theme
     errorColor: Error Color
     name: Theme Color and Blur
@@ -2276,6 +2279,8 @@ setting:
   resetAllSettingsSuccess: All settings have been reset. The launcher will restart.
   resetSettingsError: 'Error resetting settings: {error}'
   resetToDefault: Reset to Default
+  resetTheme: Reset Theme
+  resetThemeConfirm: Reset theme colors and blur settings to their defaults? Other theme settings will not be changed.
   select: Select
   setAsBackground:
     failed: Failed to set background image

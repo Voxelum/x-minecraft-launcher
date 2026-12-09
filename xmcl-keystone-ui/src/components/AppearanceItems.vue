@@ -1,10 +1,15 @@
 <template>
   <SettingItemSelect
+    :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
     v-model="darkModel"
     :title="t('setting.darkTheme')"
     :description="t('setting.darkThemeDescription')"
     :items="themes"
-  />
+  >
+    <template #before-select>
+      <slot name="before-theme-select" />
+    </template>
+  </SettingItemSelect>
   <div class="color-theme-row">
     <div class="color-theme-row__reset">
       <v-tooltip color="warning" location="end">
@@ -48,13 +53,6 @@
         :text="t('setting.colorTheme.sideBarColor')"
       />
       <SettingAppearanceColor
-        v-model="primaryColor"
-        :default-color="
-          isDark ? defaultTheme.colors.darkPrimaryColor : defaultTheme.colors.lightPrimaryColor
-        "
-        :text="t('setting.colorTheme.primaryColor')"
-      />
-      <SettingAppearanceColor
         v-model="cardColor"
         v-model:blur="blurCard"
         has-blur
@@ -65,6 +63,23 @@
         :text="t('setting.colorTheme.cardColor')"
       />
       <SettingAppearanceColor
+        v-model="dialogColor"
+        v-model:blur="blurDialog"
+        has-blur
+        :default-color="
+          isDark ? defaultTheme.colors.darkDialogColor : defaultTheme.colors.lightDialogColor
+        "
+        :default-blur="defaultTheme.blur.dialog"
+        :text="t('setting.colorTheme.dialogColor')"
+      />
+      <SettingAppearanceColor
+        v-model="borderColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkBorderColor : defaultTheme.colors.lightBorderColor
+        "
+        :text="t('setting.colorTheme.borderColor')"
+      />
+      <SettingAppearanceColor
         v-model="backgroundColor"
         v-model:blur="blur"
         has-blur
@@ -73,6 +88,20 @@
         "
         :default-blur="defaultTheme.blur.background"
         :text="t('setting.colorTheme.backgroundColor')"
+      />
+      <SettingAppearanceColor
+        v-model="fontColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkFontColor : defaultTheme.colors.lightFontColor
+        "
+        :text="t('setting.colorTheme.fontColor')"
+      />
+      <SettingAppearanceColor
+        v-model="primaryColor"
+        :default-color="
+          isDark ? defaultTheme.colors.darkPrimaryColor : defaultTheme.colors.lightPrimaryColor
+        "
+        :text="t('setting.colorTheme.primaryColor')"
       />
       <SettingAppearanceColor
         v-model="warningColor"
@@ -93,6 +122,7 @@
   <v-divider v-if="!props.dense" class="my-3" />
   <SettingItemSelect
     v-model="backgroundType"
+    :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
     :title="t('setting.backgroundType')"
     :description="t('setting.backgroundTypeDescription')"
     :items="backgroundTypes"
@@ -106,6 +136,7 @@
   <v-divider v-if="!props.dense" class="my-3" />
   <SettingItemSelect
     v-if="backgroundType === 'particle'"
+    :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
     v-model="particleMode"
     :title="t('setting.particleMode.name')"
     :description="t('setting.particleModeDescription')"
@@ -131,6 +162,7 @@
       </v-btn>
       <v-select
         v-model="backgroundImageFit"
+        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         class="mr-4 w-40"
         variant="outlined"
         density="compact"
@@ -143,7 +175,7 @@
       <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearImage">
         {{ t('setting.backgroundImageClear') }}
       </v-btn>
-      <v-menu open-on-hover close-delay="100">
+      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" v-bind="activatorProps" @click="selectImage">
             {{ t('setting.select') }}
@@ -170,6 +202,7 @@
     <template #action>
       <v-select
         v-model="backgroundImageFit"
+        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         class="mr-4 w-40"
         variant="outlined"
         density="compact"
@@ -182,7 +215,7 @@
       <v-btn variant="outlined" class="mr-2" :disabled="!backgroundImage" @click="clearVideo">
         {{ t('setting.backgroundImageClear') }}
       </v-btn>
-      <v-menu open-on-hover close-delay="100">
+      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" v-bind="activatorProps" @click="selectVideo">
             {{ t('setting.select') }}
@@ -221,7 +254,7 @@
   <v-divider v-if="!props.dense && backgroundType === BackgroundType.VIDEO" class="my-3" />
   <SettingItem :title="t('setting.backgroundMusic')" long-action>
     <template #action>
-      <v-menu :disabled="backgroundMusic.length === 0">
+      <v-menu :disabled="backgroundMusic.length === 0" content-class="card-themed-menu">
         <template #activator="{ props: activatorProps }">
           <v-btn
             variant="outlined"
@@ -233,18 +266,23 @@
           </v-btn>
         </template>
         <v-list density="compact" lines="two">
-          <v-list-item v-for="(m, i) of backgroundMusic" :key="m.url" @click="viewMusic(m.url)">
+          <v-list-item
+            v-for="(m, i) of backgroundMusic"
+            :key="m.url"
+            class="pr-1"
+            @click="viewMusic(m.url)"
+          >
             <v-list-item-title>{{ basename(m.url, '/') }}</v-list-item-title>
             <v-list-item-subtitle>{{ m.mimeType }}</v-list-item-subtitle>
             <template #append>
-              <v-btn icon variant="outlined" @click.stop="removeMusic(i)">
+              <v-btn icon variant="tonal" class="ml-3" @click.stop="removeMusic(i)">
                 <v-icon color="error">delete</v-icon>
               </v-btn>
             </template>
           </v-list-item>
         </v-list>
       </v-menu>
-      <v-menu open-on-hover close-delay="100">
+      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" v-bind="activatorProps" @click="selectMusic">
             {{ t('setting.select') }}
@@ -297,7 +335,7 @@
           <v-icon>text_increase</v-icon>
         </v-btn>
       </div>
-      <v-menu open-on-hover close-delay="100">
+      <v-menu open-on-hover close-delay="100" content-class="card-themed-menu">
         <template #activator="{ props: activatorProps }">
           <v-btn variant="outlined" class="mr-2" v-bind="activatorProps" @click="onSelectFont">
             {{ t('setting.themeSelectFont') }}
@@ -360,22 +398,26 @@
 
   <!-- Image URL Dialog -->
   <v-dialog v-model="showImageUrlDialog" max-width="500">
-    <v-card :title="t('setting.backgroundImageUrl')">
+    <v-card :title="t('setting.backgroundImageUrl')" class="text-center">
       <v-card-text>
         <v-text-field
           v-model="imageUrlInput"
           autofocus
-          variant="filled"
+          variant="outlined"
+          hide-details
           :label="t('setting.backgroundImageUrlPlaceholder')"
           @keydown.enter="applyImageUrl"
         />
       </v-card-text>
+
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="showImageUrlDialog = false" variant="outlined">
+
+        <v-btn @click="showImageUrlDialog = false" variant="text">
           {{ t('shared.cancel') }}
         </v-btn>
-        <v-btn color="primary" :disabled="!imageUrlInput" @click="applyImageUrl" variant="outlined">
+
+        <v-btn color="primary" :disabled="!imageUrlInput" @click="applyImageUrl" variant="tonal">
           {{ t('shared.ok') }}
         </v-btn>
       </v-card-actions>
@@ -384,22 +426,26 @@
 
   <!-- Video URL Dialog -->
   <v-dialog v-model="showVideoUrlDialog" max-width="500">
-    <v-card :title="t('setting.backgroundVideoUrl')">
+    <v-card :title="t('setting.backgroundVideoUrl')" class="text-center">
       <v-card-text>
         <v-text-field
           v-model="videoUrlInput"
           autofocus
-          variant="filled"
+          variant="outlined"
+          hide-details
           :label="t('setting.backgroundVideoUrlPlaceholder')"
           @keydown.enter="applyVideoUrl"
         />
       </v-card-text>
+
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="showVideoUrlDialog = false" variant="outlined">
+
+        <v-btn @click="showVideoUrlDialog = false" variant="text">
           {{ t('shared.cancel') }}
         </v-btn>
-        <v-btn color="primary" :disabled="!videoUrlInput" @click="applyVideoUrl" variant="outlined">
+
+        <v-btn color="primary" :disabled="!videoUrlInput" @click="applyVideoUrl" variant="tonal">
           {{ t('shared.ok') }}
         </v-btn>
       </v-card-actions>
@@ -408,22 +454,26 @@
 
   <!-- Music URL Dialog -->
   <v-dialog v-model="showMusicUrlDialog" max-width="500">
-    <v-card :title="t('setting.backgroundMusicUrl')">
+    <v-card :title="t('setting.backgroundMusicUrl')" class="text-center">
       <v-card-text>
         <v-text-field
           v-model="musicUrlInput"
           autofocus
-          variant="filled"
+          variant="outlined"
+          hide-details
           :label="t('setting.backgroundMusicUrlPlaceholder')"
           @keydown.enter="applyMusicUrl"
         />
       </v-card-text>
+
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="showMusicUrlDialog = false" variant="outlined">
+
+        <v-btn @click="showMusicUrlDialog = false" variant="text">
           {{ t('shared.cancel') }}
         </v-btn>
-        <v-btn color="primary" :disabled="!musicUrlInput" @click="applyMusicUrl" variant="outlined">
+
+        <v-btn color="primary" :disabled="!musicUrlInput" @click="applyMusicUrl" variant="tonal">
           {{ t('shared.ok') }}
         </v-btn>
       </v-card-actions>
@@ -432,22 +482,26 @@
 
   <!-- Font URL Dialog -->
   <v-dialog v-model="showFontUrlDialog" max-width="500">
-    <v-card :title="t('setting.themeFontUrl')">
+    <v-card :title="t('setting.themeFontUrl')" class="text-center">
       <v-card-text>
         <v-text-field
           v-model="fontUrlInput"
           autofocus
-          variant="filled"
+          variant="outlined"
+          hide-details
           :label="t('setting.themeFontUrlPlaceholder')"
           @keydown.enter="applyFontUrl"
         />
       </v-card-text>
+
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="showFontUrlDialog = false" variant="outlined">
+
+        <v-btn @click="showFontUrlDialog = false" variant="text">
           {{ t('shared.cancel') }}
         </v-btn>
-        <v-btn color="primary" :disabled="!fontUrlInput" @click="applyFontUrl" variant="outlined">
+
+        <v-btn color="primary" :disabled="!fontUrlInput" @click="applyFontUrl" variant="tonal">
           {{ t('shared.ok') }}
         </v-btn>
       </v-card-actions>
@@ -530,12 +584,16 @@ const {
   sideBarColor,
   primaryColor,
   cardColor,
+  dialogColor,
+  fontColor,
+  borderColor,
   backgroundColor,
   warningColor,
   errorColor,
   blurAppBar,
   blurSidebar,
   blurCard,
+  blurDialog,
   blur,
   backgroundColorOverlay,
   backgroundType,

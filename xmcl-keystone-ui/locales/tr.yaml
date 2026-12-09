@@ -1901,8 +1901,11 @@ setting:
   checkUpdate: Güncellemeyi Kontrol Et
   colorTheme:
     appBarColor: Uygulama Çubuğu
+    borderColor: Kenarlık Rengi
     backgroundColor: Arka Plan Rengi
     cardColor: Kart Rengi
+    dialogColor: İletişim Kutusu Rengi
+    fontColor: Yazı Tipi Rengi
     description: Temadaki renkleri değiştirin
     errorColor: Hata Rengi
     name: Tema Rengi ve Bulanıklık
@@ -1999,6 +2002,8 @@ setting:
   resetAllSettingsSuccess: Tüm ayarlar sıfırlandı. Başlatıcı yeniden başlatılacak.
   resetSettingsError: 'Ayarlar sıfırlanırken hata oluştu: {error}'
   resetToDefault: Varsayılana Sıfırla
+  resetTheme: Temayı Sıfırla
+  resetThemeConfirm: Temanın renkleri ve bulanıklık ayarları varsayılan değerlere sıfırlansın mı? Diğer tema ayarları değiştirilmeyecek.
   select: Seç
   settingsExported: Ayarlar başarıyla dışa aktarıldı
   settingsImportError: Ayarlar içe aktarılamadı. Lütfen dosya formatını kontrol edin.

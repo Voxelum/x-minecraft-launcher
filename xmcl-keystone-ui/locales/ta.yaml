@@ -2066,8 +2066,11 @@ setting:
   checkUpdate: புதுப்பிப்பைச் சரிபார்
   colorTheme:
     appBarColor: ஆப் பார்
+    borderColor: எல்லை நிறம்
     backgroundColor: பின்னணி நிறம்
     cardColor: கார்டு நிறம்
+    dialogColor: உரையாடல் சாளர நிறம்
+    fontColor: எழுத்துரு நிறம்
     description: தீமில் உள்ள நிறங்களை மாற்றவும்
     errorColor: பிழை நிறம்
     name: தீம் நிறம் மற்றும் மங்கல்
@@ -2178,6 +2181,8 @@ setting:
   resetAllSettingsSuccess: அனைத்து அமைப்புகளும் மீட்டமைக்கப்பட்டுள்ளன. துவக்கி மீண்டும் தொடங்கும்.
   resetSettingsError: 'அமைப்புகளை மீட்டமைப்பதில் பிழை: {error}'
   resetToDefault: இயல்புநிலைக்கு மீட்டமை
+  resetTheme: தீமை மீட்டமை
+  resetThemeConfirm: தீமின் நிறங்கள் மற்றும் மங்கல் அமைப்புகளை இயல்புநிலைக்கு மீட்டமைக்கவா? மற்ற தீம் அமைப்புகள் மாற்றப்படாது.
   select: தேர்ந்தெடு
   setAsBackground:
     failed: பின்னணிப் படத்தை அமைப்பதில் தோல்வி

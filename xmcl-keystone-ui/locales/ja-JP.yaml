@@ -2052,8 +2052,11 @@ setting:
   checkUpdate: アップデートを確認
   colorTheme:
     appBarColor: アプリバー
+    borderColor: 枠線の色
     backgroundColor: 背景色
     cardColor: カードの色
+    dialogColor: ダイアログの色
+    fontColor: フォントの色
     description: このテーマで色を変える
     errorColor: エラーの色
     name: テーマカラー
@@ -2156,6 +2159,8 @@ setting:
   resetAllSettingsSuccess: すべての設定がリセットされました。ランチャーが再起動します。
   resetSettingsError: '設定のリセット中にエラーが発生しました: {error}'
   resetToDefault: デフォルトにリセット
+  resetTheme: テーマをリセット
+  resetThemeConfirm: テーマの色とぼかし設定をデフォルトに戻しますか？他のテーマ設定は変更されません。
   select: 選択
   settingsExported: 設定のエクスポートに成功しました
   settingsImportError: 設定のインポートに失敗しました。ファイル形式を確認してください。

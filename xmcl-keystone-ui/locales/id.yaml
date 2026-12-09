@@ -2066,8 +2066,11 @@ setting:
   checkUpdate: Periksa Pembaruan
   colorTheme:
     appBarColor: Bilah Aplikasi
+    borderColor: Warna Bingkai
     backgroundColor: Warna Latar Belakang
     cardColor: Warna Kartu
+    dialogColor: Warna Dialog
+    fontColor: Warna Font
     description: Ubah warna dalam tema
     errorColor: Warna Kesalahan
     name: Warna Tema dan Kabur
@@ -2178,6 +2181,8 @@ setting:
   resetAllSettingsSuccess: Semua pengaturan telah diatur ulang. Peluncur akan dimulai ulang.
   resetSettingsError: 'Kesalahan saat mengatur ulang pengaturan: {error}'
   resetToDefault: Atur Ulang ke Default
+  resetTheme: Atur Ulang Tema
+  resetThemeConfirm: Atur ulang warna dan pengaturan keburaman tema ke nilai default? Pengaturan tema lainnya tidak akan berubah.
   select: Pilih
   setAsBackground:
     failed: Gagal menetapkan gambar latar belakang

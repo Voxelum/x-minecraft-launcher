@@ -44,6 +44,9 @@ export function serialize(theme: UIThemeDataV1) {
     if (theme.blur.card !== undefined) {
       settings.blurCard = theme.blur.card
     }
+    if (theme.blur.dialog !== undefined) {
+      settings.blurDialog = theme.blur.dialog
+    }
   }
   if (theme.backgroundColorOverlay !== undefined) {
     settings.backgroundColorOverlay = theme.backgroundColorOverlay
@@ -85,6 +88,9 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
       darkSuccessColor: data.colors?.darkSuccessColor ?? defaultColors.darkSuccessColor,
       darkAccentColor: data.colors?.darkAccentColor ?? defaultColors.darkAccentColor,
       darkCardColor: data.colors?.darkCardColor ?? defaultColors.darkCardColor,
+      darkDialogColor: data.colors?.darkDialogColor ?? defaultColors.darkDialogColor,
+      darkFontColor: data.colors?.darkFontColor ?? defaultColors.darkFontColor,
+      darkBorderColor: data.colors?.darkBorderColor ?? defaultColors.darkBorderColor,
       lightPrimaryColor: data.colors?.lightPrimaryColor ?? defaultColors.lightPrimaryColor,
       lightBackground: data.colors?.lightBackground ?? defaultColors.lightBackground,
       lightInfoColor: data.colors?.lightInfoColor ?? defaultColors.lightInfoColor,
@@ -93,6 +99,9 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
       lightSuccessColor: data.colors?.lightSuccessColor ?? defaultColors.lightSuccessColor,
       lightAccentColor: data.colors?.lightAccentColor ?? defaultColors.lightAccentColor,
       lightCardColor: data.colors?.lightCardColor ?? defaultColors.lightCardColor,
+      lightDialogColor: data.colors?.lightDialogColor ?? defaultColors.lightDialogColor,
+      lightFontColor: data.colors?.lightFontColor ?? defaultColors.lightFontColor,
+      lightBorderColor: data.colors?.lightBorderColor ?? defaultColors.lightBorderColor,
     },
     backgroundMusic: [],
     backgroundMusicPlayOrder: 'sequential',
@@ -152,6 +161,9 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
     }
     if (data.settings.blurCard !== undefined) {
       theme.blur.card = data.settings.blurCard as any
+    }
+    if (data.settings.blurDialog !== undefined) {
+      theme.blur.dialog = data.settings.blurDialog as any
     }
     if (data.settings.customCssEnabled) {
       theme.customCssEnabled = data.settings.customCssEnabled as boolean

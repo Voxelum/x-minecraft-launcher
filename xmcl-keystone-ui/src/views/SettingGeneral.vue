@@ -3,11 +3,11 @@
     <!-- Language Selection -->
     <SettingItemSelect
       v-model="selectedLocale"
+      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       icon="language"
       :title="t('setting.language')"
       :description="t('setting.languageDescription')"
       :items="locales"
-      menu-content-class="visible-scroll spaced-menu-scroll"
     />
 
     <v-divider class="my-3" />

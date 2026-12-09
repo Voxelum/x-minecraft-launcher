@@ -1983,8 +1983,11 @@ setting:
   checkUpdate: Перевірити оновлення
   colorTheme:
     appBarColor: Колір панелі додатків
+    borderColor: Колір рамки
     backgroundColor: Колір фону
     cardColor: Колір картки
+    dialogColor: Колір діалогового вікна
+    fontColor: Колір шрифту
     description: Змінити кольори в темі
     errorColor: Колір помилки
     name: Колір теми та розмиття
@@ -2085,6 +2088,8 @@ setting:
   resetAllSettingsSuccess: Усі налаштування успішно скинуто
   resetSettingsError: 'Помилка скидання налаштувань: {error}'
   resetToDefault: Скинути до типових
+  resetTheme: Скинути тему
+  resetThemeConfirm: Скинути кольори та налаштування розмиття теми до типових значень? Інші налаштування теми не зміняться.
   select: вибрати
   settingsExported: Налаштування успішно експортовано
   settingsImportError: Помилка імпортування налаштувань

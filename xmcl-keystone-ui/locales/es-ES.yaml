@@ -2035,8 +2035,11 @@ setting:
     warning: El CSS personalizado te permite personalizar cualquier aspecto del lanzador. Ten cuidado al pegar CSS de fuentes no confiables, ya que puede modificar el diseño de la interfaz.
   colorTheme:
     appBarColor: Color de la Barra de Aplicaciones
+    borderColor: Color del borde
     backgroundColor: Color de Fondo
     cardColor: Color de Tarjeta
+    dialogColor: Color del cuadro de diálogo
+    fontColor: Color de la fuente
     description: Cambiar los colores en el tema
     errorColor: Color de Error
     name: Color y desenfoque del tema
@@ -2141,6 +2144,8 @@ setting:
   resetAllSettingsSuccess: Toda la configuración ha sido restablecida. El lanzador se reiniciará.
   resetSettingsError: 'Error al restablecer la configuración: {error}'
   resetToDefault: Restablecer a los Valores Predeterminados
+  resetTheme: Restablecer tema
+  resetThemeConfirm: ¿Restablecer los colores y los ajustes de desenfoque del tema a sus valores predeterminados? Los demás ajustes del tema no cambiarán.
   select: seleccionar
   settingsExported: Configuración exportada exitosamente
   settingsImportError: Error al importar la configuración. Por favor, verifica el formato del archivo.

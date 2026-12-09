@@ -2012,9 +2012,11 @@ setting:
   checkUpdate: Frissítés keresése
   colorTheme:
     appBarColor: Alkalmazás sáv
+    borderColor: Szegély színe
     backgroundColor: Háttér színe
     cardColor: Lap színe
     dialogColor: Párbeszédablak színe
+    fontColor: Betűszíne
     description: A téma színeinek módosítása
     errorColor: Hiba színe
     name: Téma színe és elmosódása
@@ -2115,6 +2117,8 @@ setting:
   resetAllSettingsSuccess: Minden beállítás sikeresen visszaállt az alapértelmezettre.
   resetSettingsError: 'Hiba a beállítások visszaállításakor: {error}'
   resetToDefault: Visszaállítás alapértelmezettre
+  resetTheme: Téma visszaállítása
+  resetThemeConfirm: Visszaállítod a téma színeit és elmosási beállításait az alapértelmezett értékekre? A többi témabeállítás nem változik.
   select: kiválasztás
   settingsExported: A beállítások sikeresen exportálva.
   settingsImportError: Hiba a beállítások importálásakor.

@@ -1969,8 +1969,11 @@ setting:
   checkUpdate: CHECK UPDAT
   colorTheme:
     appBarColor: APP BAR
+    borderColor: BORDER COLOR
     backgroundColor: BACKGROUND COLOR
     cardColor: CARD COLOR
+    dialogColor: DIALOG COLOR
+    fontColor: FONT COLOR
     description: CHANGE DA COLORZ IN DA THEEM
     errorColor: OOPSIE COLOR
     name: THEEM COLOR AN BLUR
@@ -2067,6 +2070,8 @@ setting:
   resetAllSettingsSuccess: ALL SETTINGZ RESET 2 DEFAULTZ.
   resetSettingsError: 'ERROR RESETTIN SETTINGS: {error}'
   resetToDefault: RESET TO DEFAULT
+  resetTheme: RESET THEEM
+  resetThemeConfirm: RESET THEEM COLORZ AN BLUR TO DEFAULTZ? OTHER THEEM SETTINGS WONT CHANGE.
   select: PICK
   settingsExported: SETTINGZ EXPORTED OK.
   settingsImportError: ERROR IMPORTIN SETTINGZ.

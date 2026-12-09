@@ -8,6 +8,7 @@
       </template>
     </template>
     <template #action="{ titleId, descriptionId }">
+      <slot name="before-select" />
       <v-select
         v-model="model"
         v-bind="$attrs"
@@ -20,19 +21,10 @@
         :items="items"
         :aria-labelledby="titleId"
         :aria-describedby="description ? descriptionId : undefined"
-        :menu-props="{
-          offset: 8,
-          contentClass: menuContentClass ? `v-select__content ${menuContentClass}` : 'v-select__content',
-        }"
       >
         <!-- Dropdown items -->
-        <template #item="{ props, item, index }">
-          <v-list-item
-            v-bind="props"
-            prepend-gap="0"
-            class="select-none"
-            :class="{ 'mb-1': index < items.length - 1 }"
-          >
+        <template #item="{ props, item }">
+          <v-list-item v-bind="props" prepend-gap="0" class="select-none">
             <template v-if="item.icon" #prepend>
               <UniversalIcon :icon="item.icon" :size="24" class="mr-4" />
             </template>
@@ -66,7 +58,6 @@ const props = defineProps<{
   icon?: string
   /** new item will be added automatically with value set as 'default' */
   defaultItem?: string
-  menuContentClass?: string
   items: Array<{ text: string; value: string; icon?: string }>
 }>()
 
@@ -90,11 +81,6 @@ const items = computed(() => {
 </script>
 
 <style scoped>
-:global(.v-select__content .v-list) {
-  padding: 0 !important;
-  background: transparent !important;
-}
-
 .setting-item-select {
   min-width: 200px;
   max-width: 300px;

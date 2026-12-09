@@ -4,6 +4,7 @@ import ts from 'typescript'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
 import { isParsableColor, parseColor, RGBtoHex } from 'vuetify/lib/util/colorUtils.js'
+import { areColorsEqual } from '../util/colors'
 
 const source = readFileSync(new URL('./SettingAppearanceColor.vue', import.meta.url), 'utf8')
 const script = compileScript(parse(source).descriptor, { id: 'appearance-color-test', inlineTemplate: true })
@@ -21,6 +22,7 @@ it('resets color and blur independently to the supplied defaults', () => {
     '@/composables/theme': { kTheme: 'theme' },
     '@/directives/sharedTooltip': { vSharedTooltip: {} },
     '@/util/inject': { injection: () => ({ isDark: Vue.ref(true) }) },
+    '@/util/colors': { areColorsEqual },
     'vuetify/lib/util/colorUtils.js': { isParsableColor, parseColor, RGBtoHex },
   }
   const module = { exports: {} as { default: { setup: (props: object, context: object) => (context: object, cache: unknown[]) => Vue.VNode } } }
@@ -99,4 +101,36 @@ it('resets color and blur independently to the supplied defaults', () => {
   inputs[0].props?.onChange({ target: input })
   expect(input.reportValidity).toHaveBeenCalledTimes(2)
   expect(emit).not.toHaveBeenCalled()
+})
+
+it('shows the opaque RGB color without changing the saved alpha', () => {
+  vi.stubGlobal('computed', Vue.computed)
+  vi.stubGlobal('useI18n', () => ({ t: (key: string) => key }))
+  const setupScript = compileScript(parse(source).descriptor, { id: 'appearance-color-swatch-test' })
+  const output = ts.transpileModule(setupScript.content, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const modules: Record<string, unknown> = {
+    vue: Vue,
+    '@/composables/theme': { kTheme: 'theme' },
+    '@/directives/sharedTooltip': { vSharedTooltip: {} },
+    '@/util/inject': { injection: () => ({ isDark: Vue.ref(true) }) },
+    '@/util/colors': { areColorsEqual },
+    'vuetify/lib/util/colorUtils.js': { isParsableColor, parseColor, RGBtoHex },
+  }
+  const module = { exports: {} as { default: { setup: (props: object, context: object) => {
+    shadowColor: Vue.ComputedRef<{ 'background-color': string }>
+  } } } }
+  new Function('require', 'module', 'exports', output)((id: string) => {
+    if (!(id in modules)) throw new Error(`Unmocked dependency: ${id}`)
+    return modules[id]
+  }, module, module.exports)
+
+  const props = Vue.reactive({ modelValue: '#12345680', defaultColor: '#12345680', text: 'Color' })
+  const { shadowColor } = module.exports.default.setup(props, { expose() {}, emit() {} })
+  expect(shadowColor.value['background-color']).toBe('#123456FF')
+  expect(props.modelValue).toBe('#12345680')
+  props.modelValue = 'rgba(17, 34, 51, 0.3)'
+  expect(shadowColor.value['background-color']).toBe('#112233FF')
+  expect(props.modelValue).toBe('rgba(17, 34, 51, 0.3)')
 })

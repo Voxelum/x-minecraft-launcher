@@ -1967,8 +1967,11 @@ setting:
   checkUpdate: Controleer Update
   colorTheme:
     appBarColor: App Balk
+    borderColor: Randkleur
     backgroundColor: Achtergrondkleur
     cardColor: Kaartkleur
+    dialogColor: Kleur van dialoogvenster
+    fontColor: Kleur van de lettertype
     description: Verander de kleuren in het thema
     errorColor: Foutkleur
     name: Themakleur en Vervaging
@@ -2065,6 +2068,8 @@ setting:
   resetAllSettingsSuccess: Alle instellingen zijn hersteld naar de standaardwaarden.
   resetSettingsError: 'Fout bij het herstellen van instellingen: {error}'
   resetToDefault: Reset naar Standaard
+  resetTheme: Thema resetten
+  resetThemeConfirm: De kleuren en vervagingsinstellingen van het thema terugzetten naar de standaardwaarden? Andere thema-instellingen blijven ongewijzigd.
   select: Selecteren
   settingsExported: Instellingen succesvol geëxporteerd.
   settingsImportError: Fout bij het importeren van instellingen.

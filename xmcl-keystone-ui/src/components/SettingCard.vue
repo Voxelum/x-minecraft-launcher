@@ -1,6 +1,6 @@
 <template>
   <v-card
-    class="surface-card-subsection"
+    class="surface-card-subsection theme-card"
     :elevation="tokens.cardSubsectionElevation.value"
     role="region"
     :aria-label="title || subtitle || undefined"
@@ -14,7 +14,7 @@
             </v-icon>
             {{ title }}
           </v-card-title>
-          <v-card-subtitle v-if="subtitle" class="pb-0">
+          <v-card-subtitle v-if="subtitle" class="pb-0 mt-2">
             {{ subtitle }}
           </v-card-subtitle>
         </div>
@@ -35,14 +35,14 @@
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { injection } from '@/util/inject'
 
+const tokens = injection(kSurfaceTokens)
+
 defineProps<{
   title?: string
   color?: string
   subtitle?: string
   icon?: string
 }>()
-
-const tokens = injection(kSurfaceTokens)
 </script>
 
 <style scoped>

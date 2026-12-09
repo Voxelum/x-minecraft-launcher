@@ -1,56 +1,40 @@
 /* Driver.js XMCL Theme - Modern Glassmorphic Design */
 
 .driver-popover.driverjs-theme {
-  background: rgba(28, 28, 35, 0.92);
-  color: #f3f4f6;
+  background: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
+  color: rgb(var(--v-theme-on-surface));
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   box-shadow:
     0 24px 48px -12px rgba(0, 0, 0, 0.65),
     0 0 0 1px rgba(255, 255, 255, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
+  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
   padding: 18px 20px;
   min-width: 290px;
   max-width: 360px;
   user-select: none;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-/* Light mode support */
-:root:not(.dark) .driver-popover.driverjs-theme {
-  background: rgba(255, 255, 255, 0.94);
-  color: #1f2937;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow:
-    0 20px 40px -10px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .driver-popover.driverjs-theme .driver-popover-title {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
-  color: #ffffff;
+  color: rgb(var(--v-theme-on-surface));
   margin: 0 0 8px 0;
   padding-right: 24px;
   letter-spacing: -0.01em;
 }
 
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-title {
-  color: #111827;
-}
-
 .driver-popover.driverjs-theme .driver-popover-description {
   font-size: 13.5px;
   line-height: 1.55;
-  color: rgba(243, 244, 246, 0.82);
+  color: rgba(var(--v-theme-on-surface), 0.82);
   margin-bottom: 0;
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-description {
-  color: #4b5563;
 }
 
 .driver-popover.driverjs-theme .driver-popover-footer {
@@ -89,25 +73,14 @@
 
 /* Previous button - secondary style */
 .driver-popover.driverjs-theme .driver-popover-prev-btn {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(var(--v-theme-on-surface), 0.08);
+  color: rgba(var(--v-theme-on-surface), 0.8);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
 }
 
 .driver-popover.driverjs-theme .driver-popover-prev-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-prev-btn {
-  background: rgba(0, 0, 0, 0.04);
-  color: #4b5563;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-prev-btn:hover {
-  background: rgba(0, 0, 0, 0.08);
-  color: #111827;
+  background: rgba(var(--v-theme-on-surface), 0.14);
+  color: rgb(var(--v-theme-on-surface));
 }
 
 /* Next & Done buttons - primary accent */
@@ -140,57 +113,32 @@
   justify-content: center;
   font-size: 16px;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(var(--v-theme-on-surface), 0.45);
   border-radius: 50%;
   transition: all 0.15s ease;
   cursor: pointer;
 }
 
 .driver-popover.driverjs-theme .driver-popover-close-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-close-btn {
-  color: rgba(0, 0, 0, 0.4);
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-close-btn:hover {
-  color: #111827;
-  background: rgba(0, 0, 0, 0.06);
+  color: rgb(var(--v-theme-on-surface));
+  background: rgba(var(--v-theme-on-surface), 0.1);
 }
 
 /* Arrow styling matching the popover surface */
 .driver-popover.driverjs-theme .driver-popover-arrow-side-left.driver-popover-arrow {
-  border-left-color: rgba(28, 28, 35, 0.95);
+  border-left-color: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
 }
 
 .driver-popover.driverjs-theme .driver-popover-arrow-side-right.driver-popover-arrow {
-  border-right-color: rgba(28, 28, 35, 0.95);
+  border-right-color: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
 }
 
 .driver-popover.driverjs-theme .driver-popover-arrow-side-top.driver-popover-arrow {
-  border-top-color: rgba(28, 28, 35, 0.95);
+  border-top-color: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
 }
 
 .driver-popover.driverjs-theme .driver-popover-arrow-side-bottom.driver-popover-arrow {
-  border-bottom-color: rgba(28, 28, 35, 0.95);
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-arrow-side-left.driver-popover-arrow {
-  border-left-color: rgba(255, 255, 255, 0.96);
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-arrow-side-right.driver-popover-arrow {
-  border-right-color: rgba(255, 255, 255, 0.96);
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-arrow-side-top.driver-popover-arrow {
-  border-top-color: rgba(255, 255, 255, 0.96);
-}
-
-:root:not(.dark) .driver-popover.driverjs-theme .driver-popover-arrow-side-bottom.driver-popover-arrow {
-  border-bottom-color: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
 }
 
 /* Stage outline glow */
@@ -198,4 +146,8 @@
   outline: 2px solid rgba(var(--v-theme-primary, 59, 130, 246), 0.8) !important;
   outline-offset: 2px;
   border-radius: inherit;
+}
+
+body.driver-active .setting-page .scroll-container {
+  scroll-behavior: auto;
 }

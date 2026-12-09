@@ -2064,8 +2064,11 @@ setting:
   checkUpdate: التحقق من وجود تحديثات
   colorTheme:
     appBarColor: شريط التطبيق (App Bar)
+    borderColor: لون الحدود
     backgroundColor: لون الخلفية
     cardColor: لون الكروت
+    dialogColor: لون نافذة الحوار
+    fontColor: لون الخط
     description: تغيير الألوان في المظهر
     errorColor: لون الخطأ
     name: ألوان المظهر والتغبيش
@@ -2176,6 +2179,8 @@ setting:
   resetAllSettingsSuccess: تم إعادة ضبط كل الإعدادات. اللانشر هيرستر دلوقتي.
   resetSettingsError: 'حصل خطأ أثناء إعادة ضبط الإعدادات: {error}'
   resetToDefault: إعادة تعيين للافتراضي
+  resetTheme: إعادة تعيين السمة
+  resetThemeConfirm: هل تريد إعادة ألوان السمة وإعدادات التمويه إلى قيمها الافتراضية؟ لن تتغير إعدادات السمة الأخرى.
   select: اختر
   setAsBackground:
     failed: فشل تعيين صورة الخلفية

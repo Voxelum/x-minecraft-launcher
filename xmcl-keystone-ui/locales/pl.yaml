@@ -2097,8 +2097,11 @@ setting:
   checkUpdate: Sprawdź aktualizację
   colorTheme:
     appBarColor: App Bar
+    borderColor: Kolor obramowania
     backgroundColor: Kolor tła
     cardColor: Kolor karty
+    dialogColor: Kolor okien dialogowych
+    fontColor: Kolor czcionki
     description: Zmiana kolorów w motywie
     errorColor: Kolor błędu
     name: Kolor motywu i rozmycie
@@ -2206,6 +2209,8 @@ setting:
   resetAllSettingsSuccess: Wszystkie ustawienia zostały przywrócone do wartości domyślnych.
   resetSettingsError: 'Błąd podczas resetowania ustawień: {error}'
   resetToDefault: Przywróć ustawienia domyślne
+  resetTheme: Resetuj motyw
+  resetThemeConfirm: Przywrócić domyślne kolory i ustawienia rozmycia motywu? Pozostałe ustawienia motywu nie zostaną zmienione.
   select: Wybierz
   settingsExported: Ustawienia wyeksportowane pomyślnie
   settingsImportError: Nie udało się zaimportować ustawień. Sprawdź format pliku.

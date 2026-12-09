@@ -2047,8 +2047,11 @@ setting:
   checkUpdate: Nach Aktualisierungen suchen
   colorTheme:
     appBarColor: Anwendungspanel
+    borderColor: Rahmenfarbe
     backgroundColor: Hintergrundfarbe
     cardColor: Farbe der Karte
+    dialogColor: Dialogfarbe
+    fontColor: Schriftfarbe
     description: Farben im Thema ändern
     errorColor: Farbe des Fehlers
     name: Themenfarbe und Unschärfe
@@ -2155,6 +2158,8 @@ setting:
   resetAllSettingsSuccess: Alle Einstellungen wurden auf die Standardwerte zurückgesetzt.
   resetSettingsError: 'Fehler beim Zurücksetzen der Einstellungen: {error}'
   resetToDefault: Zurücksetzen auf den Standardwert
+  resetTheme: Design zurücksetzen
+  resetThemeConfirm: Farben und Unschärfeeinstellungen des Designs auf die Standardwerte zurücksetzen? Andere Designeinstellungen bleiben unverändert.
   select: Wählen Sie
   settingsExported: Einstellungen erfolgreich exportiert.
   settingsImportError: Fehler beim Importieren der Einstellungen.

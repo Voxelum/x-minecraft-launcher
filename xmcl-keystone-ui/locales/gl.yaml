@@ -1969,8 +1969,11 @@ setting:
   checkUpdate: Controleer Update
   colorTheme:
     appBarColor: App Balk
+    borderColor: Cor do bordo
     backgroundColor: Achtergrondkleur
     cardColor: Kaartkleur
+    dialogColor: Cor da xanela de diálogo
+    fontColor: Cor da tipografía
     description: Verander de kleuren in het thema
     errorColor: Foutkleur
     name: Themakleur en Vervaging
@@ -2067,6 +2070,8 @@ setting:
   resetAllSettingsSuccess: Alle instellingen zijn gereset. De launcher zal herstarten.
   resetSettingsError: 'Fout bij het resetten van instellingen: {error}'
   resetToDefault: Reset naar Standaard
+  resetTheme: Restablecer o tema
+  resetThemeConfirm: Restablecer as cores e os axustes de desenfoque do tema aos seus valores predeterminados? Os demais axustes do tema non cambiarán.
   select: Selecteren
   settingsExported: Instellingen succesvol geëxporteerd
   settingsImportError: Importeren instellingen mislukt. Controleer het bestandsformaat.
