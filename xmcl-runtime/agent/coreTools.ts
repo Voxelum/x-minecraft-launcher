@@ -110,7 +110,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function normalizeVirtualPath(raw: string): string {
-  return raw.trim().replace(/^\/+/, '').replace(/\/+$/, '')
+  return raw
+    .trim()
+    .replace(/\\/g, '/')
+    .replace(/^(?:\.\/)+/, '')
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '')
 }
 
 function hashRevision(content: string): string {
@@ -546,8 +551,9 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
           return { ok: false, error: `Invalid virtual path: ${normalized}` }
         }
 
-        // Try reading as file first; if it's a directory, list it.
-        const fileResult = await readVirtualFile({
+        // Try listing as directory first (handles `mods`, `config`, `logs`, `crash-reports`, etc.),
+        // and fall back to reading as a regular file when the target is not a directory.
+        const dirResult = await listVirtualDirectory({
           instanceRoot,
           instanceId,
           virtualPath: parsedPath.data,
@@ -555,17 +561,11 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
           forbiddenRoots,
           signal,
         })
-        if (fileResult.ok) {
-          const ranged = formatLineRange(fileResult.data.content, args.offset, args.limit, args.tailLines)
-          return {
-            path: fileResult.data.path,
-            revision: fileResult.data.hash,
-            bytes: fileResult.data.bytes,
-            ...ranged,
-          }
+        if (dirResult.ok) {
+          return dirResult.data
         }
-        if (fileResult.error.code === 'validation' || fileResult.error.message.toLowerCase().includes('directory')) {
-          const dirResult = await listVirtualDirectory({
+        if (dirResult.error.code === 'denied' && dirResult.error.message === 'Not a directory') {
+          const fileResult = await readVirtualFile({
             instanceRoot,
             instanceId,
             virtualPath: parsedPath.data,
@@ -573,9 +573,18 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
             forbiddenRoots,
             signal,
           })
-          return dirResult.ok ? dirResult.data : { ok: false, error: dirResult.error }
+          if (fileResult.ok) {
+            const ranged = formatLineRange(fileResult.data.content, args.offset, args.limit, args.tailLines)
+            return {
+              path: fileResult.data.path,
+              revision: fileResult.data.hash,
+              bytes: fileResult.data.bytes,
+              ...ranged,
+            }
+          }
+          return { ok: false, error: fileResult.error }
         }
-        return { ok: false, error: fileResult.error }
+        return { ok: false, error: dirResult.error }
       },
     },
     {

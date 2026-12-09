@@ -230,4 +230,23 @@ describe('coreTools', () => {
     expect(invalid.ok).toBe(false)
     expect(invalid.schema).toBeDefined()
   })
+
+  test('read lists instance subdirectories including mods, config, ./mods, and mods/', async () => {
+    await mkdir(join(instanceDir, 'mods'), { recursive: true })
+    await writeFile(join(instanceDir, 'mods', 'iris-1.7.0.jar'), 'jar-bytes')
+    const { byName } = createHarness()
+    const read = byName.get('read')!
+
+    const modsList = JSON.parse((await read.execute('1', { path: 'mods' })).content[0]!.text)
+    expect(modsList.path).toBe('mods')
+    expect(modsList.entries.some((e: any) => e.name === 'iris-1.7.0.jar')).toBe(true)
+
+    const dottedList = JSON.parse((await read.execute('2', { path: './mods/' })).content[0]!.text)
+    expect(dottedList.path).toBe('mods')
+    expect(dottedList.entries.some((e: any) => e.name === 'iris-1.7.0.jar')).toBe(true)
+
+    const configList = JSON.parse((await read.execute('3', { path: 'config' })).content[0]!.text)
+    expect(configList.path).toBe('config')
+    expect(configList.entries.some((e: any) => e.name === 'example.toml')).toBe(true)
+  })
 })
