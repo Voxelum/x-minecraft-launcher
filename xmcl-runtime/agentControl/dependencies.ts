@@ -80,10 +80,18 @@ function versionRef(version: ProjectVersion): DependencyVersionRef {
   }
 }
 
+function expandCompatibleLoaders(minecraft: string, loaders: string[]): string[] {
+  if (minecraft === '1.20.1' && loaders.includes('neoforge') && !loaders.includes('forge')) {
+    return [...loaders, 'forge']
+  }
+  return loaders
+}
+
 function matchesContext(version: ProjectVersion, minecraft: string, loaders: string[]) {
+  const effectiveLoaders = expandCompatibleLoaders(minecraft, loaders)
   return (
     version.game_versions.includes(minecraft) &&
-    version.loaders.some((loader) => loaders.includes(loader))
+    version.loaders.some((loader) => effectiveLoaders.includes(loader))
   )
 }
 
@@ -230,7 +238,7 @@ export async function planModrinthInstall(input: {
     try {
       compatible = await input.lookup.getCompatibleVersions(
         edge.projectId,
-        input.loaders,
+        expandCompatibleLoaders(input.minecraft, input.loaders),
         input.minecraft,
         input.signal,
       )
@@ -477,8 +485,9 @@ const LOADER_LABEL: Record<string, string> = {
 function curseMatches(file: CurseforgeFileRecord, minecraft: string, loaders: string[]) {
   const versions = file.gameVersions ?? []
   if (!versions.includes(minecraft)) return false
-  if (loaders.length === 0) return false
-  return loaders.some((loader) => versions.includes(LOADER_LABEL[loader] ?? loader))
+  const effectiveLoaders = expandCompatibleLoaders(minecraft, loaders)
+  if (effectiveLoaders.length === 0) return false
+  return effectiveLoaders.some((loader) => versions.includes(LOADER_LABEL[loader] ?? loader))
 }
 
 function curseRef(file: CurseforgeFileRecord): DependencyVersionRef {
@@ -623,7 +632,11 @@ export async function planCurseforgeInstall(input: {
     }
     let files: CurseforgeFileRecord[] = []
     try {
-      files = await input.lookup.getCompatibleFiles(edge.modId, input.minecraft, input.loaders[0], input.signal)
+      const effectiveLoaders = expandCompatibleLoaders(input.minecraft, input.loaders)
+      files = await input.lookup.getCompatibleFiles(edge.modId, input.minecraft, effectiveLoaders[0], input.signal)
+      if (files.length === 0 && effectiveLoaders.length > 1) {
+        files = await input.lookup.getCompatibleFiles(edge.modId, input.minecraft, effectiveLoaders[1], input.signal)
+      }
     } catch (error) {
       const message = `Could not list CurseForge files for ${projectId}: ${error instanceof Error ? error.message : String(error)}`
       plan.dependencies.push({
