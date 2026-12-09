@@ -89,6 +89,27 @@ describe('MultiMC directory import discovery', () => {
     expect((await parseLauncherData(detached, 'mmc')).instances[0].path).toBe(detached)
   })
 
+  it('resolves a Prism custom icon for every supported selection path', async () => {
+    const path = await instance('Pack #1')
+    await outputFile(join(path, 'instance.cfg'), 'name=Pack #1\niconKey=my icon #1')
+    const icon = join(root, 'icons', 'my icon #1.png')
+    await outputFile(icon, 'image')
+    for (const selected of [root, join(root, 'instances'), path, join(path, 'minecraft')]) {
+      const { instances } = await parseLauncherData(selected, 'mmc')
+      expect(instances[0].options.icon).toBe(`http://launcher/media?path=${encodeURIComponent(icon)}`)
+    }
+  })
+
+  it('leaves built-in or missing icons unset and rejects unsafe icon keys', async () => {
+    const path = await instance()
+    await outputFile(join(path, 'instance.cfg'), 'name=GTNH\niconKey=default')
+    expect((await parseMultiMCInstance(path)).icon).toBeUndefined()
+    await outputFile(join(root, 'icons', 'default.txt'), 'not an icon')
+    expect((await parseMultiMCInstance(path)).icon).toBeUndefined()
+    await outputFile(join(path, 'instance.cfg'), 'name=GTNH\niconKey=../outside')
+    await expect(parseMultiMCInstance(path)).rejects.toThrow('Invalid MultiMC icon key')
+  })
+
   it('does not report success after a declared instance patch fails to parse', async () => {
     const path = await instance()
     await outputFile(join(path, 'patches', 'forge.json'), '{bad json')

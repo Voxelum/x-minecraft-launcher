@@ -112,6 +112,26 @@ describe('InstanceService icon storage', () => {
     expect(await pathExists(join(instancePath, 'icon.png'))).toBe(true)
   })
 
+  test('copies an encoded external media icon into a newly created instance', async () => {
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
+    const source = join(appDataPath, 'Prism icons', 'custom #1.png')
+    await ensureDir(join(appDataPath, 'Prism icons'))
+    await writeFile(source, png)
+    const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }
+    state.subscribe = vi.fn()
+    const service = createService(state)
+
+    const path = await service.createInstance({
+      name: 'Imported',
+      runtime: { minecraft: '1.20.1' },
+      icon: `http://launcher/media?path=${encodeURIComponent(source)}`,
+    })
+
+    expect((await readJson(join(path, 'instance.json'))).icon).toBe('icon.png')
+    expect(await readFile(join(path, 'icon.png'))).toEqual(png)
+    expect(state.all[path].icon).toBe(`http://launcher/media?path=${join(path, 'icon.png')}`)
+  })
+
   test('downloads a remote image into the instance folder when setting the icon URL', async () => {
     const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64')
     const state = new InstanceState() as InstanceState & { subscribe: ReturnType<typeof vi.fn> }

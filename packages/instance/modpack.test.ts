@@ -122,6 +122,20 @@ describe('Modpack Conversion Functions', () => {
       expect(result.runtime?.neoForged).toBeUndefined()
     })
 
+    it.each([
+      ['net.neoforged', 'neoForged', '21.1.268'],
+      ['net.neoforge', 'neoForged', '20.4.109'],
+      ['org.quiltmc.quilt-loader', 'quiltLoader', '0.27.0'],
+      ['net.quiltmc.quilt-loader', 'quiltLoader', '0.26.0'],
+    ] as const)('recognizes %s in MultiMC manifests', (uid, field, version) => {
+      const manifest: MMCModpackManifest = {
+        json: { formatVersion: 1, components: [{ uid: 'net.minecraft', version: '1.21.1' }, { uid, version }] },
+        cfg: { name: 'Pack', notes: '' },
+      }
+
+      expect(getInstanceConfigFromMmcModpack(manifest).runtime[field]).toBe(version)
+    })
+
     it('should import per-instance commands when OverrideCommands=true (gh #1386)', () => {
       const manifest: MMCModpackManifest = {
         json: {

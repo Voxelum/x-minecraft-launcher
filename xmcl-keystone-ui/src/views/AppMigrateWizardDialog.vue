@@ -85,6 +85,7 @@
                 :value="included.includes(m.path)"
                 :runtime="m.options.runtime || { minecraft: '' }"
                 :name="m.options.name"
+                :icon="m.options.icon"
                 @select="onEnableFolder(m.path)"
               />
             </v-list>

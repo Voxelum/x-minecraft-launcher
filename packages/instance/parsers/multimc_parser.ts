@@ -1,4 +1,4 @@
-import { basename, dirname, join } from 'path'
+import { basename, dirname, extname, join, resolve } from 'path'
 import { pathToFileURL } from 'url'
 import { InstanceFile } from '../files'
 import { getInstanceFiles } from '../files_discovery'
@@ -163,6 +163,27 @@ export async function parseMultiMCInstance(
   const instanceCFG = manifest.cfg
   const instanceOptions: CreateInstanceOptions = getInstanceConfigFromMmcModpack(manifest)
 
+  const iconKey = instanceCFG.iconKey
+  if (iconKey) {
+    if (iconKey === '.' || iconKey === '..' || /[\\/\0]/.test(iconKey)) {
+      throw new Error(`Invalid MultiMC icon key: ${iconKey}`)
+    }
+    const iconDirectory = join(detectMMCRoot(getMultiMCInstancePath(path)), 'icons')
+    const icons = await readdir(iconDirectory, { withFileTypes: true }).catch((error) => {
+      if (error.code === 'ENOENT') return []
+      throw error
+    })
+    const extensions = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.bmp', '.ico']
+    const icon = icons
+      .filter((entry) => (entry.isFile() || entry.isSymbolicLink()) &&
+        entry.name.slice(0, -extname(entry.name).length) === iconKey &&
+        extensions.includes(extname(entry.name).toLowerCase()))
+      .sort((a, b) => extensions.indexOf(extname(a.name).toLowerCase()) - extensions.indexOf(extname(b.name).toLowerCase()))[0]
+    if (icon) {
+      instanceOptions.icon = `http://launcher/media?path=${encodeURIComponent(resolve(iconDirectory, icon.name))}`
+    }
+  }
+
   if (instanceCFG.JavaPath) {
     instanceOptions.java = instanceCFG.JavaPath
   }
@@ -196,7 +217,7 @@ export async function parseMultiMCInstance(
   }
 
   instanceOptions.runtime!.optifine = manifest.json.components.find((c) => c.uid === 'optifine.Optifine')?.version ?? ''
-  instanceOptions.runtime!.quiltLoader ||= manifest.json.components.find((c) => c.uid === 'org.quiltmc.quilt-loader')?.version ?? ''
+  instanceOptions.runtime!.quiltLoader ||= ''
 
   instanceOptions.resourcepacks = true
   instanceOptions.shaderpacks = true
