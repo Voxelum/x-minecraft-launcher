@@ -12,8 +12,10 @@ import {
   type AgentOneShotToolCallOptions,
   type AgentProviderApi,
   type AgentProviderSettings,
+  type AgentRunStatus,
   type AgentRunTrace,
   type AgentService as IAgentService,
+  type AgentStartRunRequest,
   type LegacyConversationImport,
   type UpdateAgentProviderSettings,
 } from '@xmcl/runtime-api'
@@ -23,6 +25,7 @@ import { kAgentControl, type AgentControlHandle } from '~/agentControl/runtime'
 import { Inject, LauncherAppKey, type LauncherApp } from '~/app'
 import { IS_DEV } from '~/constant'
 import { kFlights } from '~/infra'
+import { LaunchService } from '~/launch'
 import { kSettings } from '~/settings'
 import { AbstractService, ExposeServiceKey } from '~/service'
 import { AgentApiKeyStore } from './apiKey'
@@ -33,8 +36,10 @@ import { AgentDocumentStore, kAgentDocumentDirectory } from './documents'
 import { invokeTool, listTools } from './dynamicTools'
 import { AgentHistoryStore } from './history'
 import { executeOneShotToolCall } from './llmClient'
+import { AgentPassiveEventBuffer } from './passiveEvents'
 import { resolveBuiltinAgentOrigin } from './providerProtocol'
 import { AgentRendererBridge } from './rendererBridge'
+import { AgentRunManager } from './runner'
 
 export { SECRET_SERVICE as AGENT_SECRET_SERVICE } from './apiKey'
 
@@ -58,6 +63,8 @@ export class AgentService extends AbstractService implements IAgentService {
   private documents: AgentDocumentStore
   private agentLogger = this.app.getLogger('Agent', 'agent')
   private oneShotAbortControllers = new Map<string, AbortController>()
+  private passiveEvents = new AgentPassiveEventBuffer()
+  private runManager: AgentRunManager
   private apiKeys = new AgentApiKeyStore(this.app.secretStorage, async () => {
     const settings = await this.app.registry.get(kSettings)
     return settings.agentEndpoint || DEFAULT_AGENT_ENDPOINT
@@ -69,6 +76,67 @@ export class AgentService extends AbstractService implements IAgentService {
   ) {
     super(app)
     this.documents = new AgentDocumentStore(documentDirectory, message => this.warn(message))
+    this.runManager = new AgentRunManager({
+      history: this.history,
+      artifacts: this.artifacts,
+      documents: this.documents,
+      rendererBridge: this.rendererBridge,
+      passiveEvents: this.passiveEvents,
+      resolveProvider: () => this[kResolvedAgentProvider](),
+      resolveXmclAuth: async (request) => {
+        const service = await this.app.registry.getOrCreate(XmclAccountService)
+        return service[kXmclSessionAuthorization](request)
+      },
+      getBuiltinOrigin: async () => {
+        const flights = await this.app.registry.get(kFlights).catch(() => undefined)
+        return resolveBuiltinAgentOrigin(flights as Record<string, unknown> | undefined)
+      },
+      getControlDeps: async () => {
+        const handle = await this.app.registry.get(kAgentControl) as AgentControlHandle | undefined
+        if (!handle) throw new Error('Agent control runtime is not available')
+        return handle.getControlDeps()
+      },
+      emitEvent: (event) => this.emit('agent-run-event', event),
+      reportTrace: (trace) => {
+        this.app.emit('agent-run-trace', trace)
+      },
+    })
+    void this.attachLaunchPassiveEvents()
+  }
+
+  private async attachLaunchPassiveEvents() {
+    const launchService = await this.app.registry.getOrCreate(LaunchService).catch(() => undefined)
+    if (!launchService) return
+    launchService.on('minecraft-start', (event: any) => {
+      const scope = typeof event?.instance === 'string' ? event.instance : ''
+      if (!scope) return
+      const launchId = String(event.pid ?? Date.now())
+      this.passiveEvents.enqueue(scope, {
+        type: 'game-start',
+        pid: Number(event.pid ?? 0),
+        launchId,
+        launchPath: `launches/${launchId}`,
+        side: event.side === 'server' ? 'server' : 'client',
+        version: String(event.version ?? ''),
+        minecraft: String(event.minecraft ?? ''),
+      })
+    })
+    launchService.on('minecraft-exit', (event: any) => {
+      const scope = typeof event?.instance === 'string' ? event.instance : ''
+      if (!scope) return
+      const launchId = String(event.pid ?? Date.now())
+      this.passiveEvents.enqueue(scope, {
+        type: 'game-exit',
+        pid: Number(event.pid ?? 0),
+        launchId,
+        launchPath: `launches/${launchId}`,
+        side: event.side === 'server' ? 'server' : 'client',
+        code: typeof event.code === 'number' ? event.code : undefined,
+        signal: typeof event.signal === 'string' ? event.signal : undefined,
+        duration: Number(event.duration ?? 0),
+        crashed: Boolean(event.crashReport || event.crashReportLocation),
+      })
+    })
   }
 
   async getProviderSettings(): Promise<AgentProviderSettings> {
@@ -267,6 +335,18 @@ export class AgentService extends AbstractService implements IAgentService {
       confirm: (payload) => this.rendererBridge.confirm(payload),
       skipConfirm: options?.skipConfirm,
     })
+  }
+
+  startRun(request: AgentStartRunRequest): Promise<{ runId: string }> {
+    return this.runManager.startRun(request)
+  }
+
+  abortRun(runId: string): Promise<void> {
+    return this.runManager.abortRun(runId)
+  }
+
+  async getRunState(key: AgentConversationKey): Promise<AgentRunStatus> {
+    return this.runManager.getRunState(key)
   }
 
   private logAgent(message: string) {

@@ -11,6 +11,10 @@ vi.mock('~/infra', () => ({
   kFlights: Symbol('kFlights'),
 }))
 
+vi.mock('~/launch', () => ({
+  LaunchService: class {},
+}))
+
 vi.mock('~/settings', () => ({
   kSettings: Symbol('kSettings'),
 }))

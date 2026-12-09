@@ -8,7 +8,7 @@ import { executeOneShotToolCall, resolveCustomAgentBaseUrl } from './llmClient'
 
 function createBaseOptions(overrides: Partial<AgentOneShotToolCallOptions> = {}): AgentOneShotToolCallOptions {
   return {
-    agentId: 'modpack-changelog',
+    taskId: 'modpack-changelog',
     systemPrompt: 'You are a helpful assistant.',
     userPrompt: 'Generate a release changelog.',
     tool: {

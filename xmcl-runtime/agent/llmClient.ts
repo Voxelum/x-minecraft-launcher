@@ -12,8 +12,10 @@ import {
   type AgentOneShotToolCallOptions,
   type AgentProviderApi,
   type BuiltinAgentUpstreamProvider,
+  type LlmAssistantMessage,
   type LlmModelConfig,
   type LlmRequestContext,
+  type LlmStreamOptions,
   type LlmToolCallPart,
 } from '@xmcl/runtime-api'
 import type { ResolvedAgentProvider } from './AgentService'
@@ -56,6 +58,12 @@ export interface ExecuteOneShotToolCallDeps {
   signal?: AbortSignal
 }
 
+export interface ResolvedLlmClientConfig {
+  model: LlmModelConfig
+  apiKey?: string
+  onPayload?: (payload: Record<string, unknown>) => Record<string, unknown>
+}
+
 function isSystemLikeMessage(message: unknown) {
   if (!message || typeof message !== 'object' || Array.isArray(message)) return false
   const role = (message as Record<string, unknown>).role
@@ -68,10 +76,10 @@ function createAbortError(): Error {
   return error
 }
 
-export async function executeOneShotToolCall<TArgs extends Record<string, unknown> = Record<string, unknown>>(
-  options: AgentOneShotToolCallOptions,
+export async function resolveLlmClientConfig(
   deps: ExecuteOneShotToolCallDeps,
-): Promise<TArgs> {
+  builtInContext?: Record<string, unknown>,
+): Promise<ResolvedLlmClientConfig> {
   const { signal } = deps
   signal?.throwIfAborted()
 
@@ -81,10 +89,6 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
   if (provider.mode === 'unconfigured') {
     throw new Error('Agent: provider is not configured')
   }
-
-  let model: LlmModelConfig
-  let apiKey: string | undefined
-  let onPayload: ((payload: Record<string, unknown>) => Record<string, unknown>) | undefined
 
   if (provider.mode === 'builtin') {
     const resolvedOrigin = (deps.builtinOrigin || BUILTIN_AGENT_ORIGIN).replace(/\/+$/, '')
@@ -110,7 +114,7 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
       headers['x-xmcl-ai-provider'] = deps.providerOverride
     }
 
-    model = {
+    const model: LlmModelConfig = {
       id: BUILTIN_AGENT_MODEL,
       api: 'openai-completions',
       provider: resolveAgentProviderId(BUILTIN_AGENT_ENDPOINT),
@@ -119,30 +123,69 @@ export async function executeOneShotToolCall<TArgs extends Record<string, unknow
       contextWindow: AGENT_MODEL_CONTEXT_WINDOW,
       maxTokens: AGENT_MODEL_MAX_TOKENS,
     }
-    if (options.builtInContext) {
-      const builtInContext = deps.providerOverride
-        ? { ...options.builtInContext, provider: deps.providerOverride }
-        : options.builtInContext
+
+    let onPayload: ((payload: Record<string, unknown>) => Record<string, unknown>) | undefined
+    if (builtInContext) {
+      const mergedContext = deps.providerOverride
+        ? { ...builtInContext, provider: deps.providerOverride }
+        : builtInContext
       onPayload = (payload) => {
         const messages = Array.isArray(payload.messages)
           ? payload.messages.filter(message => !isSystemLikeMessage(message))
           : payload.messages
-        return { ...payload, messages, xmcl: builtInContext }
+        return { ...payload, messages, xmcl: mergedContext }
       }
     }
-  } else {
-    const api = provider.api ?? DEFAULT_AGENT_API
-    const baseUrl = resolveCustomAgentBaseUrl(provider.endpoint, api)
-    apiKey = provider.apiKey || (isLocalAgentEndpoint(provider.endpoint) ? 'local' : '')
-    model = {
-      id: provider.model,
-      api,
-      provider: resolveAgentProviderId(provider.endpoint),
-      baseUrl,
-      contextWindow: AGENT_MODEL_CONTEXT_WINDOW,
-      maxTokens: AGENT_MODEL_MAX_TOKENS,
-    }
+
+    return { model, onPayload }
   }
+
+  const api = provider.api ?? DEFAULT_AGENT_API
+  const baseUrl = resolveCustomAgentBaseUrl(provider.endpoint, api)
+  const apiKey = provider.apiKey || (isLocalAgentEndpoint(provider.endpoint) ? 'local' : '')
+  const model: LlmModelConfig = {
+    id: provider.model,
+    api,
+    provider: resolveAgentProviderId(provider.endpoint),
+    baseUrl,
+    contextWindow: AGENT_MODEL_CONTEXT_WINDOW,
+    maxTokens: AGENT_MODEL_MAX_TOKENS,
+  }
+  return { model, apiKey }
+}
+
+export async function executeStreamingCompletion(
+  context: LlmRequestContext,
+  deps: ExecuteOneShotToolCallDeps,
+  options?: {
+    builtInContext?: Record<string, unknown>
+    onUpdate?: LlmStreamOptions['onUpdate']
+  },
+): Promise<LlmAssistantMessage> {
+  const { model, apiKey, onPayload } = await resolveLlmClientConfig(deps, options?.builtInContext)
+  return streamLlmCompletion(model, context, {
+    apiKey,
+    signal: deps.signal,
+    fetch: deps.fetch,
+    onPayload,
+    onUpdate: options?.onUpdate,
+  })
+}
+
+export async function executeOneShotToolCall<TArgs extends Record<string, unknown> = Record<string, unknown>>(
+  options: AgentOneShotToolCallOptions,
+  deps: ExecuteOneShotToolCallDeps,
+): Promise<TArgs> {
+  const { signal } = deps
+  const resolvedTaskId = options.taskId ?? options.agentId
+  const builtInContext = options.builtInContext
+    ? {
+        ...options.builtInContext,
+        ...(resolvedTaskId && !('agentType' in options.builtInContext) ? { agentType: resolvedTaskId } : {}),
+      }
+    : undefined
+
+  const { model, apiKey, onPayload } = await resolveLlmClientConfig(deps, builtInContext)
 
   const context: LlmRequestContext = {
     systemPrompt: options.systemPrompt,

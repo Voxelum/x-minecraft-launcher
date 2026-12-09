@@ -136,7 +136,9 @@ export function resolveAgentSecretAccount(endpoint: string) {
   return host ? `${id}@${host}` : id
 }
 
-export type AgentId = 'launcher' | 'css' | 'modpack-changelog' | 'shader-lang'
+export type AgentId = 'launcher' | 'css'
+export type AgentOneShotTaskId = 'modpack-changelog' | 'shader-lang'
+export type BuiltInAgentPromptType = AgentId | AgentOneShotTaskId | 'compaction'
 
 export interface AgentConversationKey {
   agentId: AgentId
@@ -293,7 +295,7 @@ export type AgentUiAction =
 
 export interface AgentRunTrace {
   runId: string
-  agentId: AgentId
+  agentId: BuiltInAgentPromptType
   provider: string
   model: string
   outcome: AgentRunState
@@ -354,12 +356,35 @@ export interface AgentOneShotToolDefinition {
 }
 
 export interface AgentOneShotToolCallOptions {
-  agentId: AgentId
+  taskId?: AgentOneShotTaskId
+  /** @deprecated Use `taskId` instead. Kept temporarily for Wave 3B/3C transition. */
+  agentId?: AgentId | AgentOneShotTaskId
   systemPrompt: string
   userPrompt: string
   tool: AgentOneShotToolDefinition
   builtInContext?: Record<string, unknown>
   runId?: string
+}
+
+export interface AgentStartRunRequest {
+  key: AgentConversationKey
+  input: string
+  images?: string[]
+  locale: string
+  page?: string
+  userId?: string
+  upstreamProvider?: BuiltinAgentUpstreamProvider
+  readonly?: boolean
+}
+
+export interface AgentRunStatus {
+  running: boolean
+  runId?: string
+}
+
+export interface AgentRunStreamEvent extends AgentRunEvent {
+  key: AgentConversationKey
+  contextUsage?: { used: number; limit: number; ratio: number }
 }
 
 export type AgentUiRequestKind = 'confirm' | 'navigate' | 'inspect-dom' | 'select-instance' | 'select-account'
@@ -398,6 +423,7 @@ export interface AgentDynamicToolResult {
 export interface AgentServiceEvents {
   'agent-ui-request': AgentUiRequestEvent
   'agent-ui-cancel': { requestId: string }
+  'agent-run-event': AgentRunStreamEvent
 }
 
 export interface AgentService extends GenericEventEmitter<AgentServiceEvents> {
@@ -423,6 +449,9 @@ export interface AgentService extends GenericEventEmitter<AgentServiceEvents> {
   resolveUiRequest(requestId: string, result?: unknown, error?: string): Promise<void>
   listDynamicTools(options?: { includeSchema?: boolean }): Promise<AgentDynamicToolSummary[]>
   invokeDynamicTool(name: string, args: Record<string, unknown>, options?: { skipConfirm?: boolean }): Promise<AgentDynamicToolResult>
+  startRun(request: AgentStartRunRequest): Promise<{ runId: string }>
+  abortRun(runId: string): Promise<void>
+  getRunState(key: AgentConversationKey): Promise<AgentRunStatus>
 }
 
 export const AgentServiceKey: ServiceKey<AgentService> = 'AgentService'
