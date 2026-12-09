@@ -40,7 +40,7 @@ export function useModpackChangelogAgent() {
     running.value = true
     try {
       const args = await runOneShotToolCall<{ version?: unknown; changelog?: unknown }>({
-        agentId: 'modpack-changelog',
+        taskId: 'modpack-changelog',
         role: 'modpack-changelog-main',
         locale: 'en',
         sessionContext: { releaseContext: context },

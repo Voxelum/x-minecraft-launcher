@@ -1,18 +1,18 @@
 import {
   AgentServiceKey,
-  type AgentId,
+  type AgentOneShotTaskId,
   type LlmToolDefinition,
 } from '@xmcl/runtime-api'
 import { useService } from '../service'
-import { buildAgentSystemPrompt, type AgentPromptSessionContext, type XmclBuiltInAgentContext } from './prompt'
+import { buildOneShotSystemPrompt, type OneShotPromptRole, type OneShotSessionContext, type XmclOneShotBuiltInContext } from './prompt'
 import { createAgentId } from './protocol'
 import type { useAgentSettings } from './settings'
 
 export interface OneShotToolCallOptions {
-  agentId: AgentId
-  role: Parameters<typeof buildAgentSystemPrompt>[0]['role']
+  taskId: AgentOneShotTaskId
+  role: OneShotPromptRole
   locale?: string
-  sessionContext?: AgentPromptSessionContext
+  sessionContext?: OneShotSessionContext
   tool: LlmToolDefinition
   userPrompt: string
   settings: ReturnType<typeof useAgentSettings>
@@ -38,17 +38,16 @@ export async function runOneShotToolCall<TArgs extends Record<string, unknown> =
 
   const locale = options.locale ?? 'en'
   const isBuiltin = settings.mode.value === 'builtin'
-  const systemPrompt = buildAgentSystemPrompt({
+  const systemPrompt = buildOneShotSystemPrompt({
     role: options.role,
     locale,
-    tools: [{ name: tool.name }],
-    readonly: false,
+    toolName: tool.name,
     sessionContext: options.sessionContext,
   })
-  const builtInContext: XmclBuiltInAgentContext | undefined = isBuiltin
+  const builtInContext: XmclOneShotBuiltInContext | undefined = isBuiltin
     ? {
         promptVersion: 1,
-        agentType: options.agentId,
+        agentType: options.taskId,
         locale,
         sessionContext: options.sessionContext,
       }
@@ -63,7 +62,7 @@ export async function runOneShotToolCall<TArgs extends Record<string, unknown> =
 
   try {
     return await agentService.runOneShotToolCall<TArgs>({
-      agentId: options.agentId,
+      taskId: options.taskId,
       systemPrompt,
       userPrompt: options.userPrompt,
       tool: {

@@ -86,7 +86,7 @@ export function useShaderLangTranslateAgent() {
       if (signal.aborted) throw createCancelledError()
       try {
         const args = await runOneShotToolCall<{ entries?: { key?: unknown; value?: unknown }[] }>({
-          agentId: 'shader-lang',
+          taskId: 'shader-lang',
           role: 'shader-lang-main',
           locale: 'en',
           sessionContext: {
