@@ -1,5 +1,6 @@
-import type { InstanceId } from '@xmcl/runtime-api'
+import type { AgentMarketProjectListPresentation, InstanceId } from '@xmcl/runtime-api'
 import type { DependencyPlan } from './dependencies'
+import type { HttpFetchInput, HttpFetchResult } from './httpFetch'
 
 export interface LauncherProcess {
   pid: number
@@ -39,6 +40,136 @@ export interface ModrinthVersionChoice {
   loaders: string[]
   /** Pass this to install_plan, install_stage, and the other install tools. */
   ref: string
+  installRef?: string
+}
+
+export interface CurseforgeFileSummary {
+  fileId: number
+  projectId: number
+  fileName: string
+  displayName: string
+  gameVersions: string[]
+  releaseType: number
+  fileDate: string
+  /** Pass this to install_plan, install_stage, and the other install tools. */
+  ref: string
+  installRef?: string
+}
+
+export type InstallResourceKind = 'mod' | 'resourcepack' | 'shaderpack' | 'save'
+
+export type ToggleResourceKind = 'mod' | 'resourcepack' | 'shaderpack'
+
+export type ToggleResourceAction = 'enable' | 'disable' | 'remove'
+
+export interface SystemInfoSummary {
+  operatingSystem: {
+    name?: string
+    platform: string
+    release: string
+    arch: string
+  }
+  cpu: {
+    model: string
+    logicalCores: number
+    speedMHz: number
+  }
+  memory: {
+    totalBytes: number
+    freeBytes: number
+  }
+  disk?: {
+    totalBytes: number
+    freeBytes: number
+  }
+  gpus?: Array<{
+    active?: boolean
+    vendorId?: number
+    deviceId?: number
+    name?: string
+    driverVendor?: string
+    driverVersion?: string
+  }>
+}
+
+export interface JavaSummary {
+  path: string
+  version: string
+  majorVersion: number
+  valid: boolean
+}
+
+export interface ResourcePackSummary {
+  fileName: string
+  name: string
+  path: string
+  enabled?: boolean
+}
+
+export type ModrinthProjectType = 'mod' | 'resourcepack' | 'shader' | 'modpack' | 'datapack'
+
+export interface ShaderPackSummary {
+  fileName: string
+  name: string
+  path: string
+  enabled?: boolean
+}
+
+export interface SaveSummary {
+  name: string
+  path: string
+  mode?: number
+  cheat?: boolean
+  gameVersion?: string
+  lastPlayed?: number
+}
+
+export interface VersionMetadataEntry {
+  id: string
+  type?: string
+  stable?: boolean
+  releaseTime?: string
+}
+
+export interface VersionMetadataResult {
+  kind: 'minecraft' | 'fabric' | 'forge' | 'quilt' | 'neoforge'
+  latest?: string
+  versions: VersionMetadataEntry[]
+}
+
+export interface LocalVersionSummary {
+  id: string
+  minecraft: string
+  forge?: string
+  fabric?: string
+  quilt?: string
+  neoForged?: string
+}
+
+export type LaunchEvidenceName = 'game.log' | 'debug.log' | 'crash-report.txt' | 'launcher-output.log'
+
+export interface LaunchHistorySummary {
+  launchId: string
+  side: string
+  version: string
+  state: string
+  exitCode?: number
+  startedAt: number
+  endedAt?: number
+  evidenceFiles: string[]
+}
+
+export interface LaunchEvidenceResult {
+  launchId: string
+  evidence: LaunchEvidenceName
+  lines: string[]
+  truncated: boolean
+  returned: number
+}
+
+export interface CustomCssState {
+  css: string
+  enabled: boolean
 }
 
 export interface LauncherPort {
@@ -52,17 +183,44 @@ export interface LauncherPort {
     quiltLoader?: string
     neoForged?: string
   }): Promise<InstanceSummary & { resolved?: Array<{ field: string; from: string; version: string }> }>
+  editInstance?(input: {
+    instanceId: InstanceId
+    name?: string
+    minecraft?: string
+    fabricLoader?: string
+    forge?: string
+    quiltLoader?: string
+    neoForged?: string
+    clearOtherLoaders?: boolean
+    noLoader?: boolean
+    java?: string
+    minMemory?: number
+    maxMemory?: number
+  }): Promise<InstanceSummary & { resolved?: Array<{ field: string; from: string; version: string }> }>
+  duplicateInstance?(id: InstanceId): Promise<{ instanceId: InstanceId; from: InstanceId }>
   deleteInstance(id: InstanceId, deleteFiles: boolean): Promise<void>
   listAccounts(): Promise<AccountSummary[]>
   searchModrinth(input: {
     query: string
     instanceId?: InstanceId
+    projectType?: ModrinthProjectType
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    categories?: string[]
+    license?: string
+    environment?: 'client' | 'server'
+    index?: 'relevance' | 'downloads' | 'follows' | 'newest' | 'updated'
+    page?: number
     limit?: number
     signal?: AbortSignal
   }): Promise<{
     query: string
     context: { minecraft: string; loaders: string[] }
     total: number
+    page?: number
+    pageSize?: number
+    totalPages?: number
     hits: Array<{
       projectId: string
       slug: string
@@ -70,17 +228,76 @@ export interface LauncherPort {
       description: string
       projectType: string
       best: ModrinthVersionChoice | null
+      installRef?: string
     }>
+    presentation?: AgentMarketProjectListPresentation
   }>
   listModrinthVersions(input: {
     project: string
     instanceId?: InstanceId
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    featured?: boolean
+    page?: number
     limit?: number
     signal?: AbortSignal
   }): Promise<{
     project: string
     context: { minecraft: string; loaders: string[] }
+    total?: number
+    page?: number
+    pageSize?: number
     versions: ModrinthVersionChoice[]
+  }>
+  searchCurseforge?(input: {
+    query: string
+    instanceId?: InstanceId
+    classId?: number
+    category?: number
+    slug?: string
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    sort?: number
+    order?: 'asc' | 'desc'
+    page?: number
+    limit?: number
+    signal?: AbortSignal
+  }): Promise<{
+    query: string
+    classId: number
+    context: { minecraft: string; loaders: string[] }
+    total: number
+    page?: number
+    pageSize?: number
+    totalPages?: number
+    hits: Array<{
+      projectId: number
+      slug: string
+      name: string
+      summary: string
+      classId?: number
+      downloadCount: number
+      latestFiles: CurseforgeFileSummary[]
+    }>
+    presentation?: AgentMarketProjectListPresentation
+  }>
+  listCurseforgeFiles?(input: {
+    projectId: number
+    instanceId?: InstanceId
+    gameVersion?: string
+    loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt'
+    all?: boolean
+    page?: number
+    limit?: number
+    signal?: AbortSignal
+  }): Promise<{
+    projectId: number
+    context: { minecraft: string; loaders: string[] }
+    page?: number
+    pageSize?: number
+    files: CurseforgeFileSummary[]
   }>
   planMarket(input: {
     instanceId: InstanceId
@@ -91,13 +308,22 @@ export interface LauncherPort {
   stageMarket(input: {
     instanceId: InstanceId
     ref: string
+    kind?: InstallResourceKind
     dependencies?: 'required' | 'none'
     includeOptional?: string[]
     signal?: AbortSignal
-  }): Promise<{ staged: boolean; policy: 'required' | 'none'; files: string[]; plan: DependencyPlan }>
+  }): Promise<{
+    staged: boolean
+    policy: 'required' | 'none'
+    files: string[]
+    oldFiles?: string[]
+    guidance?: string
+    plan: DependencyPlan
+  }>
   installStatus(
     instanceId: InstanceId,
   ): Promise<{ pending: boolean; files: string[]; oldFiles: string[] }>
+  discardInstall?(instanceId: InstanceId): Promise<{ discarded: boolean }>
   applyInstall(
     instanceId: InstanceId,
     signal: AbortSignal,
@@ -147,4 +373,148 @@ export interface LauncherPort {
     }>
     guidance: string[]
   }>
+  listJava?(): Promise<JavaSummary[]>
+  listResourcePacks?(instanceId: InstanceId): Promise<ResourcePackSummary[]>
+  listShaderPacks?(instanceId: InstanceId): Promise<ShaderPackSummary[]>
+  listSaves?(instanceId: InstanceId): Promise<SaveSummary[]>
+  getCustomCss?(): Promise<CustomCssState>
+  setCustomCss?(input: { css?: string; enabled?: boolean }): Promise<CustomCssState>
+  toggleResource?(input: {
+    instanceId: InstanceId
+    kind: ToggleResourceKind
+    name: string
+    action: ToggleResourceAction
+  }): Promise<{
+    ok: boolean
+    kind: ToggleResourceKind
+    action: ToggleResourceAction
+    fileName?: string
+    path?: string
+    stagedRemoval?: boolean
+  }>
+  getSystemInfo?(): Promise<SystemInfoSummary>
+  getVersionMetadata?(input: {
+    kind: 'minecraft' | 'fabric' | 'forge' | 'quilt' | 'neoforge'
+    instanceId?: InstanceId
+    minecraft?: string
+    type?: 'release' | 'snapshot' | 'old_beta' | 'old_alpha'
+    includeSnapshots?: boolean
+    refresh?: boolean
+    limit?: number
+  }): Promise<VersionMetadataResult>
+  listLocalVersions?(): Promise<LocalVersionSummary[]>
+  listLaunches?(instanceId: InstanceId): Promise<LaunchHistorySummary[]>
+  readLaunchEvidence?(input: {
+    instanceId: InstanceId
+    launchId: string
+    evidence: LaunchEvidenceName
+    tailLines?: number
+  }): Promise<LaunchEvidenceResult>
+  importWorld?(input: {
+    instanceId: InstanceId
+    path: string
+    name?: string
+  }): Promise<{ path: string }>
+  exportWorld?(input: {
+    instanceId: InstanceId
+    world: string
+    destination: string
+    zip?: boolean
+  }): Promise<{ destination: string; zip: boolean }>
+  cloneWorld?(input: {
+    instanceId: InstanceId
+    world: string
+    name?: string
+    destinationInstanceId?: InstanceId
+  }): Promise<{ world: string; name?: string; destinationInstanceId: InstanceId }>
+
+  // Allowlisted HTTP fetch & VFS removal
+  httpFetch?(input: HttpFetchInput & { signal?: AbortSignal }): Promise<HttpFetchResult>
+  vfsRm?(input: {
+    instanceId?: InstanceId
+    path: string
+    changesRoot: string
+    forbiddenRoots?: readonly string[]
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
+
+  // Local versions / world / game
+  refreshVersion?(input: {
+    id?: string
+    side?: 'client' | 'server'
+  }): Promise<{ ok: true; kind: 'client' | 'server'; refreshed: string; count: number }>
+  deleteVersion?(input: { id: string }): Promise<{ ok: true; deleted: string }>
+  openVersion?(input: { id?: string }): Promise<{ ok: boolean; version: string | null }>
+  linkServerWorld?(input: {
+    instanceId?: InstanceId
+    saveName: string
+  }): Promise<{ ok: true; linked: string }>
+  waitForGame?(input: {
+    instanceId?: InstanceId
+    pid?: number
+    timeoutMs?: number
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
+
+  // Local server & remote server
+  deployServerMods?(input: {
+    instanceId?: InstanceId
+    files?: string[]
+    compatible?: boolean
+  }): Promise<{ ok?: true; deployed: number; files?: string[]; note?: string }>
+  startServer?(input: {
+    instanceId?: InstanceId
+    nogui?: boolean
+    version?: string
+    signal?: AbortSignal
+  }): Promise<{ ok?: boolean; version?: string; error?: string }>
+  stopServer?(input: {
+    instanceId?: InstanceId
+    force?: boolean
+  }): Promise<{ ok: true }>
+  testRemoteServer?(input: { instanceId?: InstanceId }): Promise<unknown>
+  runRemoteService?(input: {
+    instanceId?: InstanceId
+    action: 'install' | 'uninstall' | 'start' | 'stop' | 'restart'
+  }): Promise<unknown>
+
+  // Java & Instance diagnostics/repair
+  diagnoseJava?(input: { instanceId?: InstanceId }): Promise<Record<string, unknown>>
+  installJava?(input: {
+    instanceId?: InstanceId
+    majorVersion?: number
+  }): Promise<Record<string, unknown>>
+  diagnoseInstance?(input: { instanceId?: InstanceId }): Promise<Record<string, unknown>>
+  repairInstance?(input: { instanceId?: InstanceId }): Promise<Record<string, unknown>>
+
+  // Mod maintenance
+  checkModDependencies?(input: {
+    instanceId?: InstanceId
+    signal?: AbortSignal
+  }): Promise<{ missing: Array<{ file: string; requiredBy: string }>; error?: string }>
+  installModDependencies?(input: {
+    instanceId?: InstanceId
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
+  scanUnusedMods?(input: {
+    instanceId?: InstanceId
+    signal?: AbortSignal
+  }): Promise<{ unused: Array<{ path: string }>; error?: string }>
+  checkModUpdates?(input: {
+    instanceId?: InstanceId
+    policy?: 'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'
+    skipVersion?: boolean
+    releaseOnly?: boolean
+    signal?: AbortSignal
+  }): Promise<{
+    updates: Array<{ mod: string; from: string; to: string; source: 'modrinth' | 'curseforge' }>
+    error?: string
+  }>
+  stageModUpdates?(input: {
+    instanceId?: InstanceId
+    policy?: 'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'
+    skipVersion?: boolean
+    releaseOnly?: boolean
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
 }

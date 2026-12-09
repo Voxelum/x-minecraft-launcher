@@ -35,7 +35,7 @@ export class AgentControlHost {
     const command = commandByName(name)
     if (!command)
       return failure(agentError('denied', `Unknown command: ${name}`, { retryable: false }))
-    return command.run(raw ?? {}, this.deps())
+    return command.run(raw ?? {}, this.getDeps())
   }
 
   toolList() {
@@ -46,7 +46,7 @@ export class AgentControlHost {
     }))
   }
 
-  private deps(): ControlDeps {
+  getDeps(): ControlDeps {
     return {
       port: this.port,
       changesRoot: this.changesRoot,

@@ -333,4 +333,27 @@ describe('modrinth dependency plan', () => {
     expect(plan.dependencies).toEqual([])
     expect(plan.install).toEqual([])
   })
+
+  test('1.20.1 NeoForge accepts Forge-tagged Modrinth versions and dependencies', async () => {
+    const plan = await planModrinthInstall({
+      rootVersionId: 'root-forge',
+      minecraft: '1.20.1',
+      loaders: ['neoforge'],
+      lookup: lookup([
+        version(
+          'root-forge',
+          'root',
+          [{ project_id: 'dep', version_id: null, dependency_type: 'required' }],
+          { loaders: ['forge'], game: ['1.20.1'] },
+        ),
+        version('dep-forge', 'dep', [], { loaders: ['forge'], game: ['1.20.1'] }),
+      ]),
+    })
+    expect(plan.blocked).toEqual([])
+    expect(plan.root?.state).toBe('missing')
+    expect(plan.install.map((item) => item.ref)).toEqual([
+      'modrinth:root@root-forge',
+      'modrinth:dep@dep-forge',
+    ])
+  })
 })

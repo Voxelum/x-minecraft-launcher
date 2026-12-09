@@ -1,4 +1,4 @@
-import type { AgentUiAction } from '@xmcl/runtime-api'
+import type { AgentUiAction, AgentUiConfirmDecision } from '@xmcl/runtime-api'
 import { computed, shallowRef } from 'vue'
 
 export type AgentConfirmation = Extract<AgentUiAction, { action: 'confirm' }>
@@ -6,7 +6,7 @@ export type AgentConfirmation = Extract<AgentUiAction, { action: 'confirm' }>
 interface PendingConfirmation {
   id: number
   request: AgentConfirmation
-  resolve(value: boolean): void
+  resolve(value: AgentUiConfirmDecision): void
   permissionScope?: string
   signal?: AbortSignal
   onAbort?: () => void
@@ -26,9 +26,9 @@ function removeAbortListener(item: PendingConfirmation) {
   if (item.signal && item.onAbort) item.signal.removeEventListener('abort', item.onAbort)
 }
 
-function finish(item: PendingConfirmation, value: boolean) {
+function finish(item: PendingConfirmation, decision: AgentUiConfirmDecision) {
   removeAbortListener(item)
-  item.resolve(value)
+  item.resolve(decision)
   if (active.value?.id === item.id) {
     active.value = undefined
   } else {
@@ -38,11 +38,15 @@ function finish(item: PendingConfirmation, value: boolean) {
   showNext()
 }
 
-export function requestAgentConfirmation(request: AgentConfirmation, signal?: AbortSignal, permissionScope?: string): Promise<boolean> {
-  if (signal?.aborted) return Promise.resolve(false)
+export function requestAgentConfirmationDecision(
+  request: AgentConfirmation,
+  signal?: AbortSignal,
+  permissionScope?: string,
+): Promise<AgentUiConfirmDecision> {
+  if (signal?.aborted) return Promise.resolve('decline')
   const resolvedScope = permissionScope ?? (registeredScopes.size === 1 ? registeredScopes.values().next().value : undefined)
-  if (resolvedScope && allowedScopes.has(resolvedScope) && !request.destructive) return Promise.resolve(true)
-  return new Promise<boolean>((resolve) => {
+  if (resolvedScope && allowedScopes.has(resolvedScope) && !request.destructive) return Promise.resolve('allow_all')
+  return new Promise<AgentUiConfirmDecision>((resolve) => {
     const item: PendingConfirmation = {
       id: nextId++,
       request,
@@ -51,12 +55,17 @@ export function requestAgentConfirmation(request: AgentConfirmation, signal?: Ab
       signal,
     }
     if (signal) {
-      item.onAbort = () => finish(item, false)
+      item.onAbort = () => finish(item, 'decline')
       signal.addEventListener('abort', item.onAbort, { once: true })
     }
     queue.push(item)
     showNext()
   })
+}
+
+export async function requestAgentConfirmation(request: AgentConfirmation, signal?: AbortSignal, permissionScope?: string): Promise<boolean> {
+  const decision = await requestAgentConfirmationDecision(request, signal, permissionScope)
+  return decision !== 'decline'
 }
 
 /**
@@ -98,13 +107,13 @@ export function useAgentConfirmation() {
   return {
     request: computed(() => active.value?.request),
     shown: computed(() => !!active.value),
-    accept: () => active.value && finish(active.value, true),
+    accept: () => active.value && finish(active.value, 'accept'),
     allowAll: () => {
       const item = active.value
       if (!item) return
       if (item.permissionScope) allowedScopes.add(item.permissionScope)
-      finish(item, true)
+      finish(item, 'allow_all')
     },
-    decline: () => active.value && finish(active.value, false),
+    decline: () => active.value && finish(active.value, 'decline'),
   }
 }

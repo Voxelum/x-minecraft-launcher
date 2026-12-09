@@ -59,6 +59,7 @@ import AppSharedTooltip from '@/components/AppSharedTooltip.vue'
 import { useAuthProfileImportNotification } from '@/composables/authProfileImport'
 import { useAgentChatHotkey } from '@/composables/agentChat'
 import { kAgent, installAgentDevLauncher, useAgent } from '@/composables/agent'
+import { useAgentRendererBridge } from '@/composables/agent/rendererBridge'
 import { useCommandPaletteHotkey } from '@/composables/commandPalette'
 import { kDialogModel } from '@/composables/dialog'
 import { useDefaultErrorHandler } from '@/composables/errorHandler'
@@ -147,6 +148,7 @@ provide(kMinecraftFriends, useMinecraftFriendsImpl())
 // and `inject` only resolves on descendants.
 const agent = useAgent()
 provide(kAgent, agent)
+useAgentRendererBridge()
 // Keep the window.__xmcl_agent debug surface restricted to developer mode.
 installAgentDevLauncher(agent, developerMode)
 

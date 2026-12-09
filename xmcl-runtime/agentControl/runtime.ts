@@ -4,6 +4,7 @@ import type { AgentControlStatus } from '@xmcl/runtime-api'
 import type { EffectiveAgentControlConfig } from './agentControlConfig'
 import { startAgentControlHttp, type AgentControlEndpoint } from './mcpHttp'
 import type { LauncherPort } from './port'
+import type { ControlDeps } from './registry'
 import { AgentControlHost } from './session'
 import { serveAgentControlStdio } from './stdio'
 
@@ -13,6 +14,7 @@ export interface AgentControlHandle {
   getStatus(config: EffectiveAgentControlConfig): Promise<AgentControlStatus>
   apply(config: EffectiveAgentControlConfig): Promise<void>
   stop(): Promise<void>
+  getControlDeps(): Promise<ControlDeps>
 }
 
 export function createAgentControlRuntime(options: {
@@ -104,6 +106,10 @@ export function createAgentControlRuntime(options: {
         portSource: config.portSource,
         endpoint: endpoint?.url ?? '',
       }
+    },
+    async getControlDeps() {
+      const control = await ensureHost()
+      return control.getDeps()
     },
   }
 }

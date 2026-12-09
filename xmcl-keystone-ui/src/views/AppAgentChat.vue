@@ -75,15 +75,28 @@
           </div>
 
           <div v-else-if="item.kind === 'reasoning'" class="flex justify-start">
-            <button
-              v-shared-tooltip.top="() => ({ text: item.content, ariaLabel: t('agent.reasoning') })"
-              type="button"
+            <details
               class="agent-reasoning"
               :class="{ 'agent-reasoning--running': running && item.key === latestReasoningKey }"
             >
-              <v-icon size="16">psychology</v-icon>
-              <span>{{ t('agent.reasoning') }}</span>
-            </button>
+              <summary class="agent-reasoning__summary">
+                <v-icon size="16" class="agent-reasoning__chevron">chevron_right</v-icon>
+                <v-icon size="16" class="flex-shrink-0">psychology</v-icon>
+                <span class="agent-reasoning__title">{{ t('agent.reasoning') }}</span>
+                <span v-if="reasoningPreview(item.content)" class="agent-reasoning__preview">
+                  {{ reasoningPreview(item.content) }}
+                </span>
+                <v-spacer />
+                <v-progress-circular
+                  v-if="running && item.key === latestReasoningKey"
+                  indeterminate
+                  size="12"
+                  width="2"
+                  class="flex-shrink-0"
+                />
+              </summary>
+              <div class="agent-reasoning__body">{{ item.content }}</div>
+            </details>
           </div>
 
           <div v-else-if="item.kind === 'passive'" class="flex justify-start">
@@ -93,9 +106,15 @@
           <!-- Tool call and its result -->
           <div
             v-else-if="item.kind === 'tool'"
-            class="flex justify-start"
+            class="flex flex-col items-start w-full"
           >
             <AgentToolCall :item="item" />
+            <AgentMarketList
+              v-if="item.presentation"
+              :presentation="item.presentation"
+              class="mt-2 w-full"
+              @navigate="hide"
+            />
           </div>
         </template>
 
@@ -180,6 +199,13 @@
                 {{ displayError }}
               </div>
             </div>
+            <v-btn
+              icon="close"
+              size="x-small"
+              variant="text"
+              class="flex-shrink-0"
+              @click="dismissError"
+            />
           </div>
         </div>
       </div>
@@ -191,8 +217,6 @@
             <span v-else-if="developerMode" data-testid="agent-context-usage" class="tabular-nums" :title="contextUsageTitle">
               Context {{ contextUsageLabel }}
             </span>
-            <v-spacer />
-            <span v-if="displayError" class="text-error truncate" :title="displayError">{{ displayError }}</span>
           </div>
           <v-btn
             class="agent-new-conversation"
@@ -256,7 +280,6 @@ import { useAgentChatStatus, usePendingAgentKind } from '@/composables/agentChat
 import { useMarkdown } from '@/composables/markdown'
 import { useOmniDialog } from '@/composables/omniDialog'
 import { kSettingsState } from '@/composables/setting'
-import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { computed, nextTick, ref, watch } from 'vue'
 import type { AgentContentPart as ContentPart } from '@xmcl/runtime-api'
@@ -278,7 +301,6 @@ const activeAgent = computed(() => (selectedAgent.value === 'css' ? cssAgent : c
 
 const available = computed(() => activeAgent.value.available.value)
 const running = computed(() => activeAgent.value.running.value)
-const anyRunning = computed(() => commonAgent.running.value || cssAgent.running.value)
 const runError = computed(() => activeAgent.value.runError.value)
 const messages = computed(() => activeAgent.value.messages.value)
 const events = computed(() => activeAgent.value.events.value)
@@ -318,7 +340,9 @@ watch(isShown, async (visible, wasVisible) => {
     selectedAgent.value = 'css'
   } else {
     selectedAgent.value = 'common'
-    await commonAgent.loadConversationForCurrentInstance()
+    if (!commonAgent.running.value) {
+      await commonAgent.loadConversationForCurrentInstance()
+    }
   }
   followTranscript.value = true
   await nextTick()
@@ -335,15 +359,36 @@ const {
   decline: declineConfirmation,
 } = useAgentConfirmation()
 
+function formatToolCallLabel(name: string, args: Record<string, unknown> | undefined): string {
+  if (name === 'invoke_tool' && typeof args?.name === 'string' && args.name.trim()) {
+    return args.name.trim()
+  }
+  if ((name === 'read' || name === 'write' || name === 'search') && typeof args?.path === 'string' && args.path.trim()) {
+    return `${name} ${args.path.trim()}`
+  }
+  return name
+}
+
+function reasoningPreview(content: string): string {
+  const firstLine = content.trim().split('\n')[0]?.trim() ?? ''
+  return firstLine.length > 90 ? `${firstLine.slice(0, 90)}...` : firstLine
+}
+
 const liveStatus = computed(() => {
   for (let i = events.value.length - 1; i >= 0; i--) {
     const e = events.value[i]
-    if (e.type === 'tool_start' && e.toolCall) return t('agent.callingTool', { name: e.toolCall.name })
+    if (e.type === 'tool_start' && e.toolCall) {
+      return t('agent.callingTool', { name: formatToolCallLabel(e.toolCall.name, e.toolCall.arguments) })
+    }
     if (e.type === 'tool_end' || e.type === 'message_delta') return t('agent.thinking')
   }
   return t('agent.thinking')
 })
 const displayError = computed(() => lastError.value || runError.value)
+function dismissError() {
+  lastError.value = ''
+  activeAgent.value.runError.value = ''
+}
 
 const suggestions = computed(() => (selectedAgent.value === 'css'
   ? [
@@ -360,12 +405,16 @@ const emptyHint = computed(() => (selectedAgent.value === 'css'
   ? t('setting.customCss.assistantHint')
   : t('agent.emptyHint')))
 
-// Clear any transient error when switching agents.
-watch(selectedAgent, () => {
+// Clear any transient error and reload conversation when switching agents.
+watch(selectedAgent, async (agent) => {
   lastError.value = ''
   followTranscript.value = true
+  if (agent === 'common') {
+    await commonAgent.loadConversationForCurrentInstance().catch(() => undefined)
+  }
+  await nextTick()
+  scrollTranscriptToBottom()
 })
-watch(anyRunning, value => { chatStatus.running.value = value }, { immediate: true })
 
 function messageText(content: string | ContentPart[] | null | undefined): string {
   if (!content) return ''
@@ -395,9 +444,13 @@ function quickSend(text: string) {
 }
 
 function hide() { isShown.value = false }
-function startNewConversation() {
-  activeAgent.value.reset()
+async function startNewConversation() {
   lastError.value = ''
+  try {
+    await activeAgent.value.reset()
+  } catch (err) {
+    lastError.value = err instanceof Error ? err.message : String(err)
+  }
 }
 function abort() { activeAgent.value.abort() }
 
@@ -467,30 +520,69 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   max-width: 95%;
 }
 .agent-reasoning {
-  display: inline-flex;
+  width: 100%;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  border-left: 2px solid rgba(var(--v-theme-primary), 0.5);
+  border-radius: 8px;
+  background: rgba(var(--v-theme-on-surface), 0.03);
+  overflow: hidden;
+}
+.agent-reasoning--running {
+  border-left-color: rgb(var(--v-theme-primary));
+}
+.agent-reasoning__summary {
+  display: flex;
   align-items: center;
+  min-height: 32px;
   gap: 6px;
-  min-height: 30px;
-  padding: 4px 8px;
-  border: 0;
-  border-left: 2px solid rgba(var(--v-theme-primary), 0.45);
-  background: transparent;
+  padding: 3px 8px;
   color: rgba(var(--v-theme-on-surface), 0.72);
-  cursor: pointer;
-  user-select: none;
   font-size: 12px;
   font-weight: 500;
-  text-align: left;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
 }
-.agent-reasoning:hover,
-.agent-reasoning:focus-visible,
-.agent-reasoning--running {
+.agent-reasoning__summary::-webkit-details-marker {
+  display: none;
+}
+.agent-reasoning__summary:hover,
+.agent-reasoning--running .agent-reasoning__summary {
   color: rgb(var(--v-theme-primary));
-  background: rgba(var(--v-theme-primary), 0.08);
 }
-.agent-reasoning:focus-visible {
-  outline: 2px solid rgba(var(--v-theme-primary), 0.6);
-  outline-offset: 2px;
+.agent-reasoning__chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.agent-reasoning[open] .agent-reasoning__chevron {
+  transform: rotate(90deg);
+}
+.agent-reasoning__title {
+  flex-shrink: 0;
+}
+.agent-reasoning__preview {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(var(--v-theme-on-surface), 0.5);
+  font-size: 11px;
+  font-weight: 400;
+}
+.agent-reasoning[open] .agent-reasoning__preview {
+  display: none;
+}
+.agent-reasoning__body {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  color: rgba(var(--v-theme-on-surface), 0.78);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
 }
 .md-content {
   white-space: normal;
