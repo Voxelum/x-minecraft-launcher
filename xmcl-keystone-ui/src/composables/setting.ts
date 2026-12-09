@@ -53,6 +53,11 @@ export function useUpdateSettings() {
 
 export const kSettingsState: InjectionKey<ReturnType<typeof useSettingsState>> = Symbol('Settings')
 
+export const kGlobalLaunchOptionsDraft: InjectionKey<{
+  vmOptions: Ref<string>
+  prependCommand: Ref<string>
+}> = Symbol('GlobalLaunchOptionsDraft')
+
 export function useSettingsState() {
   const { getSettings } = useService(BaseServiceKey)
   return useState(getSettings, Settings)
@@ -212,6 +217,10 @@ export function useSettings() {
     get: () => state.value?.enableDedicatedGPUOptimization ?? false,
     set: (v) => state.value?.enableDedicatedGPUOptimizationSet(v),
   })
+  const enableSandbox = computed({
+    get: () => state.value?.enableSandbox ?? false,
+    set: (v) => state.value?.enableSandboxSet(v),
+  })
   const apiSetsPreference = computed({
     get: () => state.value?.apiSetsPreference ?? '',
     set: (v) => state.value?.apiSetsPreferenceSet(v),
@@ -230,6 +239,10 @@ export function useSettings() {
   const developerMode = computed({
     get: () => state.value?.developerMode ?? false,
     set: (v) => state.value?.developerModeSet(v),
+  })
+  const apiEnvironment = computed({
+    get: () => state.value?.apiEnvironment ?? 'production',
+    set: (v) => state.value?.apiEnvironmentSet(v),
   })
   const disableTelemetry = computed({
     get: () => state.value?.disableTelemetry ?? false,
@@ -281,8 +294,10 @@ export function useSettings() {
 
   return {
     enableDedicatedGPUOptimization,
+    enableSandbox,
     streamerMode,
     developerMode,
+    apiEnvironment,
     httpProxyEnabled,
     enableDiscord,
     quickActionShortcut,

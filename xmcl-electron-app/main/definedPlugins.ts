@@ -2,6 +2,7 @@ import { pluginAutoUpdate } from './pluginAutoUpdate'
 import { pluginAgentDocuments } from './pluginAgentDocuments'
 import { pluginIconProtocol } from './pluginIconProtocol'
 import { pluginDiscreteGPULinux } from './pluginDiscreteGPULinux'
+import { pluginSandbox } from './pluginSandbox'
 import { pluginLinuxDisplay } from './pluginLinuxDisplay'
 import { pluginPowerMonitor } from './pluginPowerMonitor'
 import { pluginMultiplayer } from './pluginMultiplayer'
@@ -99,4 +100,5 @@ export const definedPlugins: LauncherAppPlugin[] = [
   pluginModrinthAccess,
 
   pluginCommonProtocol,
+  pluginSandbox,
 ]

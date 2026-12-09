@@ -1,5 +1,6 @@
 import { type InvalidDirectoryErrorCode } from '../services/BaseService'
 import { DEFAULT_AGENT_ENDPOINT, DEFAULT_AGENT_MODEL } from '../services/AgentService'
+import { type XmclApiEnvironment } from '../services/XmclApiEndpoints'
 import { DEFAULT_MAX_HTTP_SOCKETS, type SettingSchema } from './setting.schema'
 import { type ReleaseInfo, type UpdateCapability } from './update'
 
@@ -30,6 +31,7 @@ export class Settings implements SettingSchema {
   globalResolution: { width?: number; height?: number; fullscreen?: boolean; monitor?: string } = {}
   discordPresence = false
   developerMode = false
+  apiEnvironment: XmclApiEnvironment = 'production'
   disableTelemetry = false
   multiplayerTransport: import('../multiplayer').MultiplayerTransport = 'webrtc'
   agentEndpoint = DEFAULT_AGENT_ENDPOINT
@@ -66,6 +68,7 @@ export class Settings implements SettingSchema {
   autoDownload = false
   appImageUpdateMode: 'external' | 'self-managed' = 'external'
   enableDedicatedGPUOptimization = true
+  enableSandbox = false
   apiSetsPreference: 'mojang' | 'bmcl' | '' = ''
   apiSets = [{ name: 'bmcl', url: 'https://bmclapi2.bangbang93.com' }]
   /**
@@ -128,6 +131,7 @@ export class Settings implements SettingSchema {
     this.globalEnv = config.globalEnv
     this.discordPresence = config.discordPresence
     this.developerMode = config.developerMode
+    this.apiEnvironment = config.apiEnvironment === 'staging' ? 'staging' : 'production'
     this.disableTelemetry = config.disableTelemetry
     this.multiplayerTransport = config.multiplayerTransport
     this.agentEndpoint = config.agentEndpoint
@@ -135,6 +139,7 @@ export class Settings implements SettingSchema {
     this.linuxTitlebar = config.linuxTitlebar
     this.windowTranslucent = config.windowTranslucent
     this.enableDedicatedGPUOptimization = config.enableDedicatedGPUOptimization
+    this.enableSandbox = config.enableSandbox
     this.replaceNatives = config.replaceNatives
     this.globalResolution = config.globalResolution
     this.quickActionShortcut = config.quickActionShortcut ?? ''
@@ -144,6 +149,12 @@ export class Settings implements SettingSchema {
 
   developerModeSet(developerMode: boolean) {
     this.developerMode = developerMode
+  }
+
+  apiEnvironmentSet(apiEnvironment: XmclApiEnvironment) {
+    if (apiEnvironment === 'production' || apiEnvironment === 'staging') {
+      this.apiEnvironment = apiEnvironment
+    }
   }
 
   quickActionShortcutSet(shortcut: string) {
@@ -173,6 +184,10 @@ export class Settings implements SettingSchema {
 
   enableDedicatedGPUOptimizationSet(enabled: boolean) {
     this.enableDedicatedGPUOptimization = enabled
+  }
+
+  enableSandboxSet(enabled: boolean) {
+    this.enableSandbox = enabled
   }
 
   localesSet(

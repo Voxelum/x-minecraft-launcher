@@ -1981,12 +1981,23 @@ setting:
   darkThemeDescription: Kies tussen donker of licht thema
   developerMode: Ontwikkelaarsmodus
   developerModeDescription: Ontwikkelaarsmodus is voor het testen van je eigen mods
+  apiEnvironment: Contorna da API
+  apiEnvironmentDescription: Escolle a que contorna de servidor de XMCL conectarte. Staging usa servidores de probas illados e sesións de conta separadas; cómpre reiniciar para aplicar o cambio.
+  apiEnvironmentOverriddenDescription: Controlado pola variable de contorna XMCL_API_ENV durante esta sesión.
+  apiEnvironmentProduction: Produción (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Conectado ás API de XMCL Staging (api/ai/signaling-staging.xmcl.app). Fai clic para abrir a Configuración.
+  apiEnvironmentRestartHint: Reinicia XMCL para aplicar a nova contorna da API.
+  apiEnvironmentRestartNow: Reiniciar agora
   disableTelemetry: Telemetrie Uitschakelen
   disableTelemetryDescription: XMCL verzamelt de game start- en inloggebeurtenissen.
   enableDedicatedGPUOptimization: Wijs Toegewijde GPU Toe
   enableDedicatedGPUOptimizationDescription: Deze optie wijst toegewijde GPU toe aan Minecraft-proces.
   enableDiscord: Schakel Discord Presence in
   enableDiscordDescription: Dit werkt Discord-status bij naar de launcher
+  enableSandbox: Activar a caixa de area de procesos
+  enableSandboxDescription: Illar os procesos de Minecraft mediante a caixa de area do sistema operativo (AppContainer / Seatbelt / Bubblewrap) para protexer os ficheiros sensibles.
   enterUrl: Voer URL in
   exportSettings: Exporteer Instellingen
   exportSettingsHint: Sla je huidige instellingen op in een bestand

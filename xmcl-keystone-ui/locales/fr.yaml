@@ -2081,12 +2081,23 @@ setting:
   devModeLabel: DEVELOPPEMENT
   developerMode: Mode développeur
   developerModeDescription: Le mode développeur vise à tester votre propre mod
+  apiEnvironment: Environnement API
+  apiEnvironmentDescription: 'Choisissez l''environnement backend XMCL auquel vous connecter. Staging utilise des serveurs de test isolés et des sessions de compte distinctes ; un redémarrage est requis.'
+  apiEnvironmentOverriddenDescription: 'Contrôlé par la variable d''environnement XMCL_API_ENV pour cette session.'
+  apiEnvironmentProduction: Production (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: Connecté aux API XMCL Staging (api/ai/signaling-staging.xmcl.app). Cliquez pour ouvrir les Paramètres.
+  apiEnvironmentRestartHint: Redémarrez XMCL pour appliquer le nouvel environnement API.
+  apiEnvironmentRestartNow: Redémarrer maintenant
   disableTelemetry: Désactiver la télémétrie
   disableTelemetryDescription: XMCL collectera les événements de lancement du jeu et de connexion de l'utilisateur.
   enableDedicatedGPUOptimization: Attribuer un GPU dédié
   enableDedicatedGPUOptimizationDescription: Cette option attribuera un GPU dédié au processus Minecraft.
   enableDiscord: Activer la présence riche Discord
   enableDiscordDescription: Cela affichera votre activité sur le launcher sur votre statut discord
+  enableSandbox: Activer le bac à sable des processus
+  enableSandboxDescription: Isoler les processus Minecraft à l'aide du bac à sable du système (AppContainer / Seatbelt / Bubblewrap) pour protéger les fichiers sensibles.
   enterUrl: Entrez l'URL
   exportSettings: Exporter les paramètres
   exportSettingsHint: Enregistrer vos paramètres actuels dans un fichier

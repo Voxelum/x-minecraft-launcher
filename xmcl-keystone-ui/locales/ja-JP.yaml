@@ -2065,12 +2065,23 @@ setting:
   devModeLabel: 開発
   developerMode: 開発者モード
   developerModeDescription: あなたの作成したModを簡単に試せます
+  apiEnvironment: API 環境
+  apiEnvironmentDescription: 接続先の XMCL バックエンド環境を選択します。Staging では独立したテストサーバーとアカウントセッションが使用され、反映には再起動が必要です。
+  apiEnvironmentOverriddenDescription: このセッションでは環境変数 XMCL_API_ENV によって制御されています。
+  apiEnvironmentProduction: 本番環境 (xmcl.app)
+  apiEnvironmentStaging: 'ステージング環境 (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: XMCL Staging API (api/ai/signaling-staging.xmcl.app) に接続中です。クリックして設定を開きます。
+  apiEnvironmentRestartHint: 新しい API 環境を適用するには XMCL を再起動してください。
+  apiEnvironmentRestartNow: 今すぐ再起動
   disableTelemetry: テレメトリを無効化
   disableTelemetryDescription: XMCLはゲームの立ち上げとユーザーイベントを収集します
   enableDedicatedGPUOptimization: 外部GPUを使用
   enableDedicatedGPUOptimizationDescription: Minecraftのプロセスに外部GPUを割り当てます
   enableDiscord: Discord RPCを有効化
   enableDiscordDescription: XMCLでのリッチプレゼンス
+  enableSandbox: プロセスサンドボックスを有効にする
+  enableSandboxDescription: OSのサンドボックス機能（AppContainer / Seatbelt / Bubblewrap）を使用してMinecraftプロセスを隔離し、機密ファイルを保護します。
   enterUrl: URLを入力してください
   exportSettings: 設定をエクスポート
   exportSettingsHint: 現在の設定をファイルに保存

@@ -2,6 +2,14 @@ import { readFile, writeFile } from 'fs-extra'
 import { join } from 'path'
 import { setTimeout } from 'timers/promises'
 import { LauncherAppPlugin } from '~/app'
+import {
+  getDefaultXmclApiEndpoints,
+  resolveBootXmclApiEnvironment,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+  XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT,
+  type XmclApiEnvironment,
+} from '~/app/xmclApiBaseUrl'
+import { kSettings } from '~/settings'
 import { kClientToken } from '../client_token'
 import { kFlights } from '../flights'
 
@@ -10,53 +18,75 @@ const BUILTIN_FLIGHTS = {
 
 export const DEVELOPMENT_XMCL_BILLING_API_BASE_URL = 'https://api-staging.xmcl.app'
 
-export function applyDevelopmentApiFlight(
+export function flightsCacheFilename(environment: XmclApiEnvironment = 'production'): string {
+  return environment === 'staging' ? 'flights-staging.json' : 'flights.json'
+}
+
+export function applyRuntimeApiEnvironmentFlight(
   flights: Record<string, any>,
-  environment = process.env.NODE_ENV,
+  environment: XmclApiEnvironment,
+  overriddenByEnv = false,
 ) {
-  if (environment === 'development') {
-    flights.xmclBillingApiBaseUrl = DEVELOPMENT_XMCL_BILLING_API_BASE_URL
+  flights[XMCL_API_ENVIRONMENT_FLIGHT] = environment
+  if (overriddenByEnv) {
+    flights[XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT] = true
+  } else {
+    delete flights[XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT]
   }
   return flights
 }
 
+/**
+ * Applies remote flights and returns a sanitized copy for disk persistence
+ * without runtime-only environment metadata.
+ */
 export function applyRemoteFlights(
   flights: Record<string, any>,
   remote: Record<string, any>,
-  environment = process.env.NODE_ENV,
+  environment: XmclApiEnvironment = 'production',
+  overriddenByEnv = false,
 ) {
   Object.assign(flights, remote)
   const persisted = { ...flights }
-  if (
-    environment === 'development' &&
-    !Object.hasOwn(remote, 'xmclBillingApiBaseUrl') &&
-    persisted.xmclBillingApiBaseUrl === DEVELOPMENT_XMCL_BILLING_API_BASE_URL
-  ) {
-    delete persisted.xmclBillingApiBaseUrl
-  }
-  applyDevelopmentApiFlight(flights, environment)
+  delete persisted[XMCL_API_ENVIRONMENT_FLIGHT]
+  delete persisted[XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT]
+  applyRuntimeApiEnvironmentFlight(flights, environment, overriddenByEnv)
   return persisted
 }
 
 export const pluginFlights: LauncherAppPlugin = async (app) => {
   const logger = app.getLogger('Flights')
+  const settings = await app.registry.get(kSettings).catch(() => undefined)
+  const { environment: apiEnvironment, overriddenByEnv } = resolveBootXmclApiEnvironment(settings)
+  const defaultEndpoints = getDefaultXmclApiEndpoints(apiEnvironment)
+  if (apiEnvironment === 'staging') {
+    logger.log(
+      `Using XMCL staging API endpoints (${defaultEndpoints.common}, ${defaultEndpoints.ai}, ${defaultEndpoints.signaling})${overriddenByEnv ? ' [XMCL_API_ENV]' : ''}`,
+    )
+  }
+
   const fetchFlights = async (output: Record<string, any>, cachedPath: string) => {
     try {
       const clientSession = await app.registry.get(kClientToken)
       const build = app.build
       const queryString = `version=${app.version}&build=${build}&locale=${app.host.getLocale()}&clientToken=${clientSession}`
-      const primary = await app.fetch(`https://api.xmcl.app/flights?${queryString}`).catch(() => undefined)
+      const primary = await app
+        .fetch(`${defaultEndpoints.common}/flights?${queryString}`)
+        .catch(() => undefined)
       // Regional edges can return a 404 instead of failing the connection.
-      // Try the Azure fallback for that case too, not only for fetch failures.
-      const resp = primary?.ok
-        ? primary
-        : await app.fetch(`https://xmcl-core-api.azurewebsites.net/api/flights?${queryString}`)
-      if (resp.status !== 200) {
-        logger.error(new Error(`Failed to fetch flights: ${resp.status}`))
+      // Only fall back to the production Azure mirror when running on production.
+      const resp =
+        primary?.ok || apiEnvironment !== 'production'
+          ? primary
+          : await app.fetch(
+              `https://xmcl-core-api.azurewebsites.net/api/flights?${queryString}`,
+            )
+      if (!resp || resp.status !== 200) {
+        logger.error(new Error(`Failed to fetch flights: ${resp?.status ?? 'network_error'}`))
         return
       }
       const result = await resp.json()
-      const persisted = applyRemoteFlights(output, result)
+      const persisted = applyRemoteFlights(output, result, apiEnvironment, overriddenByEnv)
       logger.log('Fetched flights', JSON.stringify(output))
       // Write to cache
       await writeFile(cachedPath, JSON.stringify(persisted))
@@ -73,9 +103,15 @@ export const pluginFlights: LauncherAppPlugin = async (app) => {
     try {
       const cached = JSON.parse(await readFile(cachedPath, 'utf-8'))
       for (const [k, v] of Object.entries(cached)) {
+        if (
+          k === XMCL_API_ENVIRONMENT_FLIGHT ||
+          k === XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT
+        ) {
+          continue
+        }
         output[k] = v
       }
-      applyDevelopmentApiFlight(output)
+      applyRuntimeApiEnvironmentFlight(output, apiEnvironment, overriddenByEnv)
       return false
     } catch {
       return true
@@ -89,8 +125,12 @@ export const pluginFlights: LauncherAppPlugin = async (app) => {
     }
   }
   try {
-    const filtered = applyDevelopmentApiFlight({ ...BUILTIN_FLIGHTS }) as Record<string, string>
-    const cachedPath = join(app.appDataPath, 'flights.json')
+    const filtered = applyRuntimeApiEnvironmentFlight(
+      { ...BUILTIN_FLIGHTS },
+      apiEnvironment,
+      overriddenByEnv,
+    ) as Record<string, any>
+    const cachedPath = join(app.appDataPath, flightsCacheFilename(apiEnvironment))
     const promise = readFlights(filtered, cachedPath).then(() => {
       logger.log('Flights loaded', JSON.stringify(filtered))
     })
@@ -109,6 +149,9 @@ export const pluginFlights: LauncherAppPlugin = async (app) => {
 
     app.registry.register(kFlights, filtered)
   } catch {
-    app.registry.register(kFlights, { ...BUILTIN_FLIGHTS })
+    app.registry.register(
+      kFlights,
+      applyRuntimeApiEnvironmentFlight({ ...BUILTIN_FLIGHTS }, apiEnvironment, overriddenByEnv),
+    )
   }
 }

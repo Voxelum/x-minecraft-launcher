@@ -899,10 +899,11 @@ export class CurseforgeV1Client {
 }
 
 export function guessCurseforgeFileUrl(id: number, name: string) {
-  const fileId = id.toString()
+  const major = Math.floor(id / 1000)
+  const minor = id % 1000
   return [
-    `https://edge.forgecdn.net/files/${fileId.slice(0, 4)}/${fileId.slice(4)}/${name}`,
-    `https://mediafiles.forgecdn.net/files/${fileId.slice(0, 4)}/${fileId.slice(4)}/${name}`,
+    `https://edge.forgecdn.net/files/${major}/${minor}/${name}`,
+    `https://mediafiles.forgecdn.net/files/${major}/${minor}/${name}`,
   ]
 }
 

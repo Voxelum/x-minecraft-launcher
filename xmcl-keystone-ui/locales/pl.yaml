@@ -2121,12 +2121,23 @@ setting:
   darkThemeDescription: Wybierz ciemny lub jasny motyw
   developerMode: Tryb dewelopera
   developerModeDescription: Tryb deweloperski jest przeznaczony do testowania własnych modów
+  apiEnvironment: Środowisko API
+  apiEnvironmentDescription: 'Wybierz środowisko backendu XMCL, z którym chcesz się połączyć. Staging używa odizolowanych serwerów testowych i osobnych sesji konta; zastosowanie wymaga ponownego uruchomienia.'
+  apiEnvironmentOverriddenDescription: Kontrolowane przez zmienną środowiskową XMCL_API_ENV dla tej sesji.
+  apiEnvironmentProduction: Produkcja (xmcl.app)
+  apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: 'Połączono z API XMCL Staging (api/ai/signaling-staging.xmcl.app). Kliknij, aby otworzyć Ustawienia.'
+  apiEnvironmentRestartHint: 'Uruchom ponownie XMCL, aby zastosować nowe środowisko API.'
+  apiEnvironmentRestartNow: Uruchom ponownie teraz
   disableTelemetry: Wyłącz telemetrię
   disableTelemetryDescription: XMCL będzie zbierać zdarzenia uruchomienia gry i logowania użytkownika.
   enableDedicatedGPUOptimization: Przypisanie dedykowanego układu GPU
   enableDedicatedGPUOptimizationDescription: Ta opcja przypisze dedykowany procesor graficzny do procesu Minecraft.
   enableDiscord: Włącz status na Discordzie
   enableDiscordDescription: Spowoduje to aktualizację statusu launchera na Discordzie
+  enableSandbox: Włącz piaskownicę procesów
+  enableSandboxDescription: Izoluj procesy Minecrafta za pomocą piaskownicy systemu operacyjnego (AppContainer / Seatbelt / Bubblewrap), aby chronić wrażliwe pliki.
   enterUrl: Wpisz adres URL
   exportSettings: Eksportuj ustawienia
   exportSettingsHint: Zapisz bieżące ustawienia do pliku

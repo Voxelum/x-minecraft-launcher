@@ -2005,12 +2005,23 @@ setting:
   devModeLabel: ديف
   developerMode: وضع المطور
   developerModeDescription: وضع المطور مخصص لاختبار التعديلات الخاصة بك
+  apiEnvironment: بيئة واجهة برمجة التطبيقات (API)
+  apiEnvironmentDescription: اختر بيئة خوادم XMCL التي سيتصل بها المشغل. تستخدم بيئة Staging خوادم اختبار معزولة وجلسات حساب منفصلة، ويتطلب التطبيق إعادة التشغيل.
+  apiEnvironmentOverriddenDescription: يتم التحكم بها عبر متغير البيئة XMCL_API_ENV لهذه الجلسة.
+  apiEnvironmentProduction: الإنتاج (xmcl.app)
+  apiEnvironmentStaging: 'التجربة (*-staging.xmcl.app)'
+  apiEnvironmentStagingBadge: STAGING
+  apiEnvironmentStagingTooltip: متصل بواجهات XMCL Staging (api/ai/signaling-staging.xmcl.app). انقر لفتح الإعدادات.
+  apiEnvironmentRestartHint: أعد تشغيل XMCL لتطبيق بيئة الـ API الجديدة.
+  apiEnvironmentRestartNow: إعادة التشغيل الآن
   disableTelemetry: تعطيل القياس عن بعد
   disableTelemetryDescription: سيقوم XMCL بجمع أحداث إطلاق اللعبة وتسجيل دخول المستخدم.
   enableDedicatedGPUOptimization: تعيين GPU مخصص
   enableDedicatedGPUOptimizationDescription: سيقوم هذا الخيار بتعيين GPU مخصص لعملية Minecraft.
   enableDiscord: تمكين وجود الخلاف
   enableDiscordDescription: سيؤدي هذا إلى تحديث حالة Discord إلى المشغل
+  enableSandbox: تفعيل وضع الحماية للعمليات (Sandbox)
+  enableSandboxDescription: عزل عمليات Minecraft باستخدام وضع الحماية في نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
   enterUrl: أدخل عنوان URL
   exportSettings: إعدادات التصدير
   exportSettingsHint: احفظ إعداداتك الحالية في ملف
