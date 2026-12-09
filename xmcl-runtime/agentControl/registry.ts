@@ -12,18 +12,13 @@ import {
   asTaskId,
 } from '@xmcl/runtime-api'
 import type { ZodType } from 'zod'
+import { HttpFetchError } from './httpFetch'
 import type { LauncherPort } from './port'
 import {
-  curseforgeCategoriesSchema,
-  curseforgeChangelogSchema,
-  curseforgeDescriptionSchema,
-  curseforgeFileSchema,
-  curseforgeFilesByIdSchema,
   curseforgeFilesSchema,
-  curseforgeFingerprintsSchema,
-  curseforgeProjectSchema,
   curseforgeSearchSchema,
   customCssSetSchema,
+  fetchSchema,
   gameWaitSchema,
   importModpackSchema,
   installApplySchema,
@@ -46,14 +41,7 @@ import {
   modUnusedScanSchema,
   modUpdateCheckSchema,
   modUpdateStageSchema,
-  modrinthCategoriesSchema,
-  modrinthHashSchema,
-  modrinthProjectSchema,
   modrinthSearchSchema,
-  modrinthTagsSchema,
-  modrinthTeamSchema,
-  modrinthUserSchema,
-  modrinthVersionSchema,
   modrinthVersionsSchema,
   noInputSchema,
   parseInput,
@@ -74,6 +62,7 @@ import {
   vfsGrepSchema,
   vfsListSchema,
   vfsReadSchema,
+  vfsRmSchema,
   vfsRollbackSchema,
   vfsWriteSchema,
   worldLinkServerSchema,
@@ -106,6 +95,9 @@ export interface AgentCommand {
 }
 
 function caught(error: unknown) {
+  if (error instanceof HttpFetchError) {
+    return error.agentError
+  }
   const record =
     error && typeof error === 'object'
       ? (error as { code?: unknown; retryable?: unknown })
@@ -136,13 +128,22 @@ function unsafePath(raw: unknown) {
   )
 }
 
-function startTask(
+const DEFAULT_TASK_WAIT_MS = 30_000
+
+async function runLongRunningTask(
   deps: ControlDeps,
   work: (signal: AbortSignal) => Promise<unknown>,
-): CommandResult<{ taskId: TaskId }> {
-  return success({
-    taskId: deps.tasks.start((signal) => work(AbortSignal.any([signal, deps.signal]))),
-  })
+  timeoutMs = DEFAULT_TASK_WAIT_MS,
+): Promise<CommandResult<Record<string, unknown>>> {
+  const taskId = deps.tasks.start((signal) => work(AbortSignal.any([signal, deps.signal])))
+  const view = await deps.tasks.wait(taskId, timeoutMs, deps.signal)
+  if (!view) {
+    return success({ taskId })
+  }
+  if (view.state === 'running') {
+    return success({ ...view, timedOut: timeoutMs > 0 })
+  }
+  return success({ ...view })
 }
 
 export const agentCommands: readonly AgentCommand[] = [
@@ -434,6 +435,72 @@ export const agentCommands: readonly AgentCommand[] = [
     },
   },
   {
+    name: 'vfs_rm',
+    description:
+      'Remove an instance file or world: mods/<file>, resourcepacks/<file>, and shaderpacks/<file> stage removal into the install manifest (no immediate deletion); saves/<name>, logs/<name>, crash-reports/<name>, and config|kubejs|defaultconfigs|scripts|datapacks|server/<rel> delete directly.',
+    inputSchema: vfsRmSchema,
+    async run(raw, deps) {
+      const blocked = unsafePath(raw)
+      if (blocked) return failure(blocked)
+      const input = parseInput('vfs_rm', vfsRmSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.vfsRm) {
+        return failure(
+          agentError('unavailable', 'VFS removal is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      if (input.data.instanceId) {
+        const scope = scoped(deps, asInstanceId(input.data.instanceId))
+        if ('code' in scope) return failure(scope)
+      }
+      try {
+        return success(
+          await deps.port.vfsRm({
+            instanceId: input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined,
+            path: input.data.path,
+            changesRoot: deps.changesRoot,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'fetch',
+    description:
+      'Perform an HTTPS request to allowlisted Minecraft/modding API hosts (api.modrinth.com, api.curseforge.com, launchermeta.mojang.com, piston-meta.mojang.com, piston-data.mojang.com, meta.fabricmc.net, meta.quiltmc.org, maven.neoforged.net, files.minecraftforge.net). Launcher credentials (CurseForge API key, Modrinth OAuth) are injected automatically by the host.',
+    inputSchema: fetchSchema,
+    async run(raw, deps) {
+      const input = parseInput('fetch', fetchSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.httpFetch) {
+        return failure(
+          agentError('unavailable', 'Allowlisted HTTP fetch is not available on this launcher host', {
+            retryable: false,
+          }),
+        )
+      }
+      try {
+        return success(
+          await deps.port.httpFetch({
+            url: input.data.url,
+            method: input.data.method,
+            headers: input.data.headers,
+            body: input.data.body,
+            timeoutMs: input.data.timeoutMs,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
     name: 'accounts_list',
     description:
       'List accounts the launcher can already launch. The account with launchWillUse true is used when launch omits user. Pass accounts[].id as launch.user. This does not log in and does not return tokens. The word offline is an authority alias, not an account id.',
@@ -643,7 +710,7 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'install_apply',
     description:
-      'Apply the pending install manifest. side server or both also copies server-eligible jars into instance/server/mods. Client-only mods (Modrinth server_side unsupported) are skipped. Returns a taskId immediately.',
+      'Apply the pending install manifest. side server or both also copies server-eligible jars into instance/server/mods. Client-only mods (Modrinth server_side unsupported) are skipped. Waits up to timeoutMs (default 30000ms) for completion before returning a running taskId.',
     inputSchema: installApplySchema,
     async run(raw, deps) {
       const input = parseInput('install_apply', installApplySchema, raw)
@@ -651,26 +718,35 @@ export const agentCommands: readonly AgentCommand[] = [
       const id = asInstanceId(input.data.instanceId)
       const scope = scoped(deps, id)
       if ('code' in scope) return failure(scope)
-      return startTask(deps, (signal) => deps.port.applyInstall(id, signal, input.data.side ?? 'client'))
+      return runLongRunningTask(
+        deps,
+        (signal) => deps.port.applyInstall(id, signal, input.data.side ?? 'client'),
+        input.data.timeoutMs,
+      )
     },
   },
   {
     name: 'import_modpack',
-    description: 'Import a local modpack archive into a new instance. Returns a taskId.',
+    description:
+      'Import a local modpack archive into a new instance. Waits up to timeoutMs (default 30000ms) for completion before returning a running taskId.',
     inputSchema: importModpackSchema,
     async run(raw, deps) {
       const input = parseInput('import_modpack', importModpackSchema, raw)
       if (!input.ok) return input.result
-      return startTask(deps, async (signal) => {
-        const imported = await deps.port.importModpack(input.data.path, signal)
-        return imported
-      })
+      return runLongRunningTask(
+        deps,
+        async (signal) => {
+          const imported = await deps.port.importModpack(input.data.path, signal)
+          return imported
+        },
+        input.data.timeoutMs,
+      )
     },
   },
   {
     name: 'runtime_install',
     description:
-      'Install the Minecraft runtime already stored on the instance. Set that version with instances_create minecraft and fabricLoader; this tool does not accept version or loader. side client installs the client. side server installs the dedicated server. Returns a taskId.',
+      'Install the Minecraft runtime already stored on the instance. Set that version with instances_create minecraft and fabricLoader; this tool does not accept version or loader. side client installs the client. side server installs the dedicated server. Waits up to timeoutMs (default 30000ms) for completion before returning a running taskId.',
     inputSchema: runtimeInstallSchema,
     async run(raw, deps) {
       const input = parseInput('runtime_install', runtimeInstallSchema, raw)
@@ -678,15 +754,17 @@ export const agentCommands: readonly AgentCommand[] = [
       const id = asInstanceId(input.data.instanceId)
       const scope = scoped(deps, id)
       if ('code' in scope) return failure(scope)
-      return startTask(deps, (signal) =>
-        deps.port.installRuntime(id, signal, input.data.side ?? 'client'),
+      return runLongRunningTask(
+        deps,
+        (signal) => deps.port.installRuntime(id, signal, input.data.side ?? 'client'),
+        input.data.timeoutMs,
       )
     },
   },
   {
     name: 'launch',
     description:
-      'Launch the instance. Omit user to launch the account accounts_list marks launchWillUse. user is that account id, not the word offline. side server launches a dedicated server. Returns a taskId. The account token is not returned.',
+      'Launch the instance. Omit user to launch the account accounts_list marks launchWillUse. user is that account id, not the word offline. side server launches a dedicated server. Waits up to timeoutMs (default 30000ms) for completion before returning a running taskId. The account token is not returned.',
     inputSchema: launchSchema,
     async run(raw, deps) {
       const input = parseInput('launch', launchSchema, raw)
@@ -694,8 +772,10 @@ export const agentCommands: readonly AgentCommand[] = [
       const id = asInstanceId(input.data.instanceId)
       const scope = scoped(deps, id)
       if ('code' in scope) return failure(scope)
-      return startTask(deps, (signal) =>
-        deps.port.launch(id, signal, { side: input.data.side, user: input.data.user }),
+      return runLongRunningTask(
+        deps,
+        (signal) => deps.port.launch(id, signal, { side: input.data.side, user: input.data.user }),
+        input.data.timeoutMs,
       )
     },
   },
@@ -1163,315 +1243,6 @@ export const agentCommands: readonly AgentCommand[] = [
             world: input.data.world,
             name: input.data.name,
             destinationInstanceId: destId,
-          }),
-        )
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'modrinth_tags',
-    description: 'Read Modrinth tag catalogs (loaders, game_versions, licenses, or all).',
-    inputSchema: modrinthTagsSchema,
-    async run(raw, deps) {
-      const input = parseInput('modrinth_tags', modrinthTagsSchema, raw)
-      if (!input.ok) return input.result
-      if (!deps.port.modrinthTags) {
-        return failure(agentError('unavailable', 'Modrinth tags are not available on this launcher host', { retryable: false }))
-      }
-      const rawKind = input.data.kind ?? input.data.tag
-      const kind = rawKind === 'game-versions' ? 'game_versions' : rawKind
-      try {
-        return success(await deps.port.modrinthTags({ kind, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'modrinth_categories',
-    description: 'Read Modrinth categories, optionally filtered by projectType and/or header.',
-    inputSchema: modrinthCategoriesSchema,
-    async run(raw, deps) {
-      const input = parseInput('modrinth_categories', modrinthCategoriesSchema, raw)
-      if (!input.ok) return input.result
-      if (!deps.port.modrinthCategories) {
-        return failure(agentError('unavailable', 'Modrinth categories are not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(
-          await deps.port.modrinthCategories({
-            projectType: input.data.projectType ?? input.data.type,
-            header: input.data.header,
-            signal: deps.signal,
-          }),
-        )
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'modrinth_project',
-    description: 'Fetch one or more Modrinth projects by id or slug.',
-    inputSchema: modrinthProjectSchema,
-    async run(raw, deps) {
-      const input = parseInput('modrinth_project', modrinthProjectSchema, raw)
-      if (!input.ok) return input.result
-      const ids = input.data.ids ?? (input.data.id ? [input.data.id] : [])
-      if (ids.length === 0) {
-        return failure(agentError('validation', 'modrinth_project requires id or ids', { retryable: true }))
-      }
-      if (!deps.port.modrinthProject) {
-        return failure(agentError('unavailable', 'Modrinth project lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.modrinthProject({ ids, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'modrinth_version',
-    description: 'Fetch one or more Modrinth versions by id. Returned versions include installRef.',
-    inputSchema: modrinthVersionSchema,
-    async run(raw, deps) {
-      const input = parseInput('modrinth_version', modrinthVersionSchema, raw)
-      if (!input.ok) return input.result
-      const ids = input.data.ids ?? (input.data.id ? [input.data.id] : [])
-      if (ids.length === 0) {
-        return failure(agentError('validation', 'modrinth_version requires id or ids', { retryable: true }))
-      }
-      if (!deps.port.modrinthVersion) {
-        return failure(agentError('unavailable', 'Modrinth version lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.modrinthVersion({ ids, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'modrinth_hash',
-    description: 'Look up Modrinth versions by file hash(es) (sha1 or sha512), optionally resolving latest compatible versions. Returned versions include installRef.',
-    inputSchema: modrinthHashSchema,
-    async run(raw, deps) {
-      const input = parseInput('modrinth_hash', modrinthHashSchema, raw)
-      if (!input.ok) return input.result
-      const hashes = input.data.hashes ?? (input.data.hash ? [input.data.hash] : [])
-      if (hashes.length === 0) {
-        return failure(agentError('validation', 'modrinth_hash requires hash or hashes', { retryable: true }))
-      }
-      if (!deps.port.modrinthHash) {
-        return failure(agentError('unavailable', 'Modrinth hash lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(
-          await deps.port.modrinthHash({
-            hashes,
-            algorithm: input.data.algorithm,
-            latest: input.data.latest,
-            loaders: input.data.loaders,
-            gameVersions: input.data.gameVersions,
-            multiple: input.data.multiple,
-            signal: deps.signal,
-          }),
-        )
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'modrinth_user',
-    description: 'Fetch a Modrinth user profile or their projects, followed projects, or collections.',
-    inputSchema: modrinthUserSchema,
-    async run(raw, deps) {
-      const input = parseInput('modrinth_user', modrinthUserSchema, raw)
-      if (!input.ok) return input.result
-      if (!deps.port.modrinthUser) {
-        return failure(agentError('unavailable', 'Modrinth user lookup is not available on this launcher host', { retryable: false }))
-      }
-      const rawInclude = input.data.include ?? input.data.related
-      const include = rawInclude === 'followed' ? 'follows' : rawInclude
-      try {
-        return success(await deps.port.modrinthUser({ id: input.data.id, include, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'modrinth_team',
-    description: 'Fetch Modrinth team members by projectId or teamId.',
-    inputSchema: modrinthTeamSchema,
-    async run(raw, deps) {
-      const input = parseInput('modrinth_team', modrinthTeamSchema, raw)
-      if (!input.ok) return input.result
-      const projectId = input.data.projectId ?? input.data.project
-      const teamId = input.data.teamId
-      if (!projectId && !teamId) {
-        return failure(agentError('validation', 'modrinth_team requires projectId or teamId', { retryable: true }))
-      }
-      if (!deps.port.modrinthTeam) {
-        return failure(agentError('unavailable', 'Modrinth team lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.modrinthTeam({ projectId, teamId, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'curseforge_categories',
-    description: 'Read CurseForge categories, optionally filtered by classId or classesOnly.',
-    inputSchema: curseforgeCategoriesSchema,
-    async run(raw, deps) {
-      const input = parseInput('curseforge_categories', curseforgeCategoriesSchema, raw)
-      if (!input.ok) return input.result
-      if (!deps.port.curseforgeCategories) {
-        return failure(agentError('unavailable', 'CurseForge categories are not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(
-          await deps.port.curseforgeCategories({
-            classId: input.data.classId,
-            classesOnly: input.data.classesOnly,
-            signal: deps.signal,
-          }),
-        )
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'curseforge_project',
-    description: 'Fetch one or more CurseForge projects by numeric id.',
-    inputSchema: curseforgeProjectSchema,
-    async run(raw, deps) {
-      const input = parseInput('curseforge_project', curseforgeProjectSchema, raw)
-      if (!input.ok) return input.result
-      const ids = input.data.ids ?? (input.data.id !== undefined ? [input.data.id] : [])
-      if (ids.length === 0) {
-        return failure(agentError('validation', 'curseforge_project requires id or ids', { retryable: true }))
-      }
-      if (!deps.port.curseforgeProject) {
-        return failure(agentError('unavailable', 'CurseForge project lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.curseforgeProject({ ids, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'curseforge_file',
-    description: 'Fetch a CurseForge file by modId and fileId. Returned file includes installRef.',
-    inputSchema: curseforgeFileSchema,
-    async run(raw, deps) {
-      const input = parseInput('curseforge_file', curseforgeFileSchema, raw)
-      if (!input.ok) return input.result
-      const modId = input.data.modId ?? input.data.project
-      const fileId = input.data.fileId ?? input.data.file
-      if (modId === undefined || fileId === undefined) {
-        return failure(agentError('validation', 'curseforge_file requires modId and fileId', { retryable: true }))
-      }
-      if (!deps.port.curseforgeFile) {
-        return failure(agentError('unavailable', 'CurseForge file lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.curseforgeFile({ modId, fileId, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'curseforge_files_by_id',
-    description: 'Fetch multiple CurseForge files by fileIds. Returned files include installRef.',
-    inputSchema: curseforgeFilesByIdSchema,
-    async run(raw, deps) {
-      const input = parseInput('curseforge_files_by_id', curseforgeFilesByIdSchema, raw)
-      if (!input.ok) return input.result
-      const fileIds = input.data.fileIds ?? input.data.ids ?? []
-      if (fileIds.length === 0) {
-        return failure(agentError('validation', 'curseforge_files_by_id requires fileIds', { retryable: true }))
-      }
-      if (!deps.port.curseforgeFilesById) {
-        return failure(agentError('unavailable', 'CurseForge files lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.curseforgeFilesById({ fileIds, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'curseforge_description',
-    description: 'Fetch the HTML description for a CurseForge project.',
-    inputSchema: curseforgeDescriptionSchema,
-    async run(raw, deps) {
-      const input = parseInput('curseforge_description', curseforgeDescriptionSchema, raw)
-      if (!input.ok) return input.result
-      const modId = input.data.modId ?? input.data.project
-      if (modId === undefined) {
-        return failure(agentError('validation', 'curseforge_description requires modId', { retryable: true }))
-      }
-      if (!deps.port.curseforgeDescription) {
-        return failure(agentError('unavailable', 'CurseForge description lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.curseforgeDescription({ modId, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'curseforge_changelog',
-    description: 'Fetch the HTML changelog for a CurseForge file.',
-    inputSchema: curseforgeChangelogSchema,
-    async run(raw, deps) {
-      const input = parseInput('curseforge_changelog', curseforgeChangelogSchema, raw)
-      if (!input.ok) return input.result
-      const modId = input.data.modId ?? input.data.project
-      const fileId = input.data.fileId ?? input.data.file
-      if (modId === undefined || fileId === undefined) {
-        return failure(agentError('validation', 'curseforge_changelog requires modId and fileId', { retryable: true }))
-      }
-      if (!deps.port.curseforgeChangelog) {
-        return failure(agentError('unavailable', 'CurseForge changelog lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(await deps.port.curseforgeChangelog({ modId, fileId, signal: deps.signal }))
-      } catch (error) {
-        return failure(caught(error))
-      }
-    },
-  },
-  {
-    name: 'curseforge_fingerprints',
-    description: 'Match CurseForge files by murmur2 fingerprints (exact or fuzzy).',
-    inputSchema: curseforgeFingerprintsSchema,
-    async run(raw, deps) {
-      const input = parseInput('curseforge_fingerprints', curseforgeFingerprintsSchema, raw)
-      if (!input.ok) return input.result
-      if (!deps.port.curseforgeFingerprints) {
-        return failure(agentError('unavailable', 'CurseForge fingerprint lookup is not available on this launcher host', { retryable: false }))
-      }
-      try {
-        return success(
-          await deps.port.curseforgeFingerprints({
-            fingerprints: input.data.fingerprints,
-            fuzzy: input.data.fuzzy,
-            signal: deps.signal,
           }),
         )
       } catch (error) {

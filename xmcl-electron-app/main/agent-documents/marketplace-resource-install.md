@@ -17,7 +17,7 @@ Use current tool and provider results as authoritative for available versions an
 
 1. `modrinth_search` accepts `projectType` (`"mod" | "resourcepack" | "shader" | "modpack" | "datapack"`), and `curseforge_files` accepts `projectId`.
 2. `modrinth_search`, `modrinth_versions`, `curseforge_search`, and `curseforge_files` default to the selected instance Minecraft version and mod loader and report their effective filters. Pass `all: true` only when intentionally requesting unfiltered results.
-3. Use `modrinth_project` and `curseforge_project` to inspect specific project metadata when needed.
+3. Use `invoke_tool({ name: "fetch", args: { url: "..." } })` (see `v:skills/marketplace-api`) to inspect specific project metadata, categories, changelogs, or hashes when needed.
 
 ## 3. Resolve exact install references
 

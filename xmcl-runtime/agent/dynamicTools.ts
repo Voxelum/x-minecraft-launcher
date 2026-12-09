@@ -51,7 +51,39 @@ const HIGH_RISK_TOOLS = new Set<string>([
 
 const HIGH_RISK_REMOTE_SERVICE_ACTIONS = new Set<string>(['uninstall', 'stop', 'restart'])
 
+const STAGED_VFS_RM_PREFIXES = ['mods/', 'resourcepacks/', 'shaderpacks/']
+
+function normalizeVfsRmPath(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  return raw.replace(/^\/+/, '').replace(/\\/g, '/')
+}
+
+export function requiresDynamicToolConfirmation(
+  name: string,
+  args: Record<string, unknown> = {},
+): boolean {
+  if (name === 'fetch') {
+    const method = (typeof args.method === 'string' ? args.method : 'GET').toUpperCase()
+    return method !== 'GET'
+  }
+  if (name === 'vfs_rm') {
+    const normalized = normalizeVfsRmPath(args.path)
+    if (STAGED_VFS_RM_PREFIXES.some((prefix) => normalized.startsWith(prefix))) {
+      return false
+    }
+    return true
+  }
+  return MUTATING_DYNAMIC_TOOLS.has(name)
+}
+
 function resolveDynamicToolRisk(name: string, args: Record<string, unknown>): 'high' | 'medium' {
+  if (name === 'fetch') {
+    const method = (typeof args.method === 'string' ? args.method : 'GET').toUpperCase()
+    return method === 'DELETE' ? 'high' : 'medium'
+  }
+  if (name === 'vfs_rm') {
+    return 'high'
+  }
   if (name === 'remote_service') {
     const action = typeof args.action === 'string' ? args.action : ''
     return HIGH_RISK_REMOTE_SERVICE_ACTIONS.has(action) ? 'high' : 'medium'
@@ -397,6 +429,31 @@ export function describeDynamicToolConfirmation(
         actionId: name,
       }
     }
+    case 'fetch': {
+      const method = (typeof args.method === 'string' ? args.method : 'GET').toUpperCase()
+      pushDetail(details, 'Method', method)
+      pushDetail(details, 'URL', args.url)
+      return {
+        title: `Send ${method} request`,
+        description,
+        details,
+        confirmLabel: 'Send',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'vfs_rm': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Path', args.path)
+      return {
+        title: 'Delete instance file',
+        description,
+        details,
+        confirmLabel: 'Delete',
+        risk,
+        actionId: name,
+      }
+    }
     case 'mod_update_stage': {
       pushDetail(details, 'Instance', args.instanceId)
       pushDetail(details, 'Policy', args.policy)
@@ -489,7 +546,7 @@ export async function invokeTool(
     }
   }
 
-  if (isMutatingDynamicTool(name) && !options.skipConfirm && options.confirm) {
+  if (requiresDynamicToolConfirmation(name, args ?? {}) && !options.skipConfirm && options.confirm) {
     const decision = await options.confirm(
       describeDynamicToolConfirmation(name, args ?? {}, command.description),
     )

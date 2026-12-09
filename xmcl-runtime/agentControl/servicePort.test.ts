@@ -1437,35 +1437,37 @@ describe('service launcher port', () => {
     expect(curseforgeQueries[0].gameVersion).toBeUndefined()
   })
 
-  test('decorates installRef on modrinth_version, modrinth_hash, curseforge_file, and curseforge_files_by_id', async () => {
+  test('vfsRm stages removal for mods/resourcepacks/shaderpacks and deletes saves/logs/crash-reports directly', async () => {
+    const staged: Array<{ path: string; oldFiles: unknown[]; files: unknown[] }> = []
+    const deletedSaves: Array<{ saveName: string; instancePath?: string }> = []
+    const removedLogs: Array<{ instancePath: string; name: string }> = []
+    const removedCrashes: Array<{ instancePath: string; name: string }> = []
     const services: XmclControlServices = {
       instances: {
-        async getSharedInstancesState() { return { instances: [], all: {} } },
+        async getSharedInstancesState() {
+          return {
+            path: '/inst',
+            instances: [{ path: '/inst', name: 'Main' }],
+            all: { '/inst': { runtime: { minecraft: '1.21.1', fabricLoader: '0.16.0' } } },
+          }
+        },
         async createInstance() { return '/inst' },
       },
-      catalog: {
-        async searchProjects() { return { hits: [], offset: 0, limit: 10, total_hits: 0 } },
-        async getProjectVersions() { return [] },
-        async getProjectVersion(id) {
-          return { id, project_id: 'AANobbMI', files: [{ filename: 'sodium.jar' }] }
-        },
-        async getProjectVersionByHash(hash) {
-          return { id: 'ver-hash', project_id: 'P7dR8mSH', files: [{ filename: `${hash}.jar` }] }
+      mods: {
+        async installToServer() {},
+        async watch() {
+          return { files: [{ fileName: 'sodium.jar', path: '/inst/mods/sodium.jar', hash: 'abc', size: 100 }] }
         },
       },
-      curseforge: {
-        hasApiKey: () => true,
-        async searchMods() { return { data: [] } },
-        async getModFiles() { return { data: [] } },
-        async getModFile(modId, fileId) {
-          return { id: fileId, modId, fileName: 'jei.jar' }
-        },
-        async getFiles(fileIds) {
-          return fileIds.map((id) => ({ id, modId: 238222, fileName: `file-${id}.jar` }))
-        },
+      saves: {
+        async getInstanceSaves() { return [] },
+        async deleteSave(opts) { deletedSaves.push(opts) },
       },
       install: {
-        async stageInstanceFiles() {},
+        async stageInstanceFiles(opts) {
+          staged.push(opts)
+          return { files: opts.files, oldFiles: opts.oldFiles }
+        },
         async getInstanceInstallManifest() { return undefined },
         async applyInstanceInstallManifest() {},
       },
@@ -1475,22 +1477,36 @@ describe('service launcher port', () => {
         async install() { return '1.21.1' },
       },
       processes: { async kill() {}, async getGameProcesses() { return [] } },
-      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      logs: {
+        async getLogContent() { return '' },
+        async getServerLogContent() { return '' },
+        async removeLog(instancePath, name) { removedLogs.push({ instancePath, name }) },
+        async removeCrashReport(instancePath, name) { removedCrashes.push({ instancePath, name }) },
+      },
       commands: { async dispatch() { return undefined } },
     }
     const port = createServiceLauncherPort(services)
 
-    const modrinthVer = await port.modrinthVersion!({ ids: ['v1'] }) as Record<string, unknown>
-    expect(modrinthVer.installRef).toBe('modrinth:AANobbMI@v1')
+    const modRm = await port.vfsRm!({ path: 'mods/sodium.jar', changesRoot: '/tmp/changes' })
+    expect(modRm.staged).toBe(true)
+    expect(modRm.removed).toBe('mods/sodium.jar')
+    expect(staged).toHaveLength(1)
 
-    const modrinthHash = await port.modrinthHash!({ hashes: ['abc123'] }) as Record<string, unknown>
-    expect(modrinthHash.installRef).toBe('modrinth:P7dR8mSH@ver-hash')
+    const saveRm = await port.vfsRm!({ path: 'saves/World1', changesRoot: '/tmp/changes' })
+    expect(saveRm).toEqual({ deleted: true, path: 'saves/World1' })
+    expect(deletedSaves).toEqual([{ saveName: 'World1', instancePath: '/inst' }])
 
-    const cfFile = await port.curseforgeFile!({ modId: 238222, fileId: 555001 }) as Record<string, unknown>
-    expect(cfFile.installRef).toBe('curseforge:238222/555001')
+    const logRm = await port.vfsRm!({ path: 'logs/latest.log', changesRoot: '/tmp/changes' })
+    expect(logRm).toEqual({ deleted: true, path: 'logs/latest.log' })
+    expect(removedLogs).toEqual([{ instancePath: '/inst', name: 'latest.log' }])
 
-    const cfFiles = await port.curseforgeFilesById!({ fileIds: [555001, 555002] }) as Array<Record<string, unknown>>
-    expect(cfFiles.map((f) => f.installRef)).toEqual(['curseforge:238222/555001', 'curseforge:238222/555002'])
+    const crashRm = await port.vfsRm!({ path: 'crash-reports/crash-1.txt', changesRoot: '/tmp/changes' })
+    expect(crashRm).toEqual({ deleted: true, path: 'crash-reports/crash-1.txt' })
+    expect(removedCrashes).toEqual([{ instancePath: '/inst', name: 'crash-1.txt' }])
+
+    await expect(
+      port.vfsRm!({ path: 'instance.json', changesRoot: '/tmp/changes' }),
+    ).rejects.toThrow(/Invalid removal path|Refusing/)
   })
 
   test('stageMarket replaces older installed versions of the same Modrinth/CurseForge mod via oldFiles', async () => {

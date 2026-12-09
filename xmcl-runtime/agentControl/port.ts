@@ -1,5 +1,6 @@
 import type { AgentMarketProjectListPresentation, InstanceId } from '@xmcl/runtime-api'
 import type { DependencyPlan } from './dependencies'
+import type { HttpFetchInput, HttpFetchResult } from './httpFetch'
 
 export interface LauncherProcess {
   pid: number
@@ -427,94 +428,15 @@ export interface LauncherPort {
     destinationInstanceId?: InstanceId
   }): Promise<{ world: string; name?: string; destinationInstanceId: InstanceId }>
 
-  // Modrinth read-only catalog
-  modrinthTags?(input: {
-    kind?: 'loaders' | 'game_versions' | 'licenses' | 'all'
+  // Allowlisted HTTP fetch & VFS removal
+  httpFetch?(input: HttpFetchInput & { signal?: AbortSignal }): Promise<HttpFetchResult>
+  vfsRm?(input: {
+    instanceId?: InstanceId
+    path: string
+    changesRoot: string
+    forbiddenRoots?: readonly string[]
     signal?: AbortSignal
-  }): Promise<unknown>
-  modrinthCategories?(input: {
-    projectType?: 'mod' | 'resourcepack' | 'shader' | 'modpack' | 'datapack'
-    header?: string
-    signal?: AbortSignal
-  }): Promise<{
-    source: 'modrinth'
-    type?: string
-    header?: string
-    categories: Array<{ id: string; name: string; type: string; group: string }>
-  }>
-  modrinthProject?(input: {
-    ids: string[]
-    signal?: AbortSignal
-  }): Promise<unknown>
-  modrinthVersion?(input: {
-    ids: string[]
-    signal?: AbortSignal
-  }): Promise<unknown>
-  modrinthHash?(input: {
-    hashes: string[]
-    algorithm?: 'sha1' | 'sha512'
-    latest?: boolean
-    loaders?: string[]
-    gameVersions?: string[]
-    multiple?: boolean
-    signal?: AbortSignal
-  }): Promise<unknown>
-  modrinthUser?(input: {
-    id: string
-    include?: 'projects' | 'follows' | 'collections'
-    signal?: AbortSignal
-  }): Promise<unknown>
-  modrinthTeam?(input: {
-    projectId?: string
-    teamId?: string
-    signal?: AbortSignal
-  }): Promise<unknown>
-
-  // CurseForge read-only catalog
-  curseforgeCategories?(input: {
-    classId?: number
-    classesOnly?: boolean
-    signal?: AbortSignal
-  }): Promise<{
-    source: 'curseforge'
-    classId?: number
-    classesOnly?: boolean
-    categories: Array<{
-      id: number
-      name: string
-      slug?: string
-      isClass?: boolean
-      classId?: number
-      parentCategoryId?: number
-    }>
-  }>
-  curseforgeProject?(input: {
-    ids: number[]
-    signal?: AbortSignal
-  }): Promise<unknown>
-  curseforgeFile?(input: {
-    modId: number
-    fileId: number
-    signal?: AbortSignal
-  }): Promise<unknown>
-  curseforgeFilesById?(input: {
-    fileIds: number[]
-    signal?: AbortSignal
-  }): Promise<unknown>
-  curseforgeDescription?(input: {
-    modId: number
-    signal?: AbortSignal
-  }): Promise<string>
-  curseforgeChangelog?(input: {
-    modId: number
-    fileId: number
-    signal?: AbortSignal
-  }): Promise<string>
-  curseforgeFingerprints?(input: {
-    fingerprints: number[]
-    fuzzy?: boolean
-    signal?: AbortSignal
-  }): Promise<unknown>
+  }): Promise<Record<string, unknown>>
 
   // Local versions / world / game
   refreshVersion?(input: {

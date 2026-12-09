@@ -505,13 +505,28 @@ describe('MCP agent control loop', () => {
     )
 
     port.launchDelay = 250
-    const cancelling = await tool(token, session, 'launch', { instanceId })
+    const cancelling = await tool(token, session, 'launch', { instanceId, timeoutMs: 0 })
     const cancel = await tool(token, session, 'task_cancel', { taskId: cancelling.data.taskId })
     expect(cancel.data.cancellation).toBe('requested')
     const cancelled = await poll(token, session, cancelling.data.taskId)
     expect(cancelled.state).toBe('cancelled')
     expect(cancelled.cancellation).toBe('honored')
     expect(cancelled.effect).toBe('none')
+
+    // timeoutMs waits for fast completion in a single call and falls back to running+timedOut when exceeded
+    port.launchDelay = 20
+    const fastLaunch = await tool(token, session, 'launch', { instanceId, timeoutMs: 5000 })
+    expect(fastLaunch.isError).toBe(false)
+    expect(fastLaunch.data.state).toBe('succeeded')
+    expect(fastLaunch.data.result).toBeDefined()
+
+    port.launchDelay = 200
+    const timedOutLaunch = await tool(token, session, 'launch', { instanceId, timeoutMs: 25 })
+    expect(timedOutLaunch.isError).toBe(false)
+    expect(timedOutLaunch.data.state).toBe('running')
+    expect(timedOutLaunch.data.timedOut).toBe(true)
+    const finishedAfterTimeout = await poll(token, session, timedOutLaunch.data.taskId)
+    expect(finishedAfterTimeout.state).toBe('succeeded')
 
     const lines = Array.from({ length: 50 }, (_, index) => `line-${index}`)
     await writeFile(join(instanceId, 'logs', 'latest.log'), lines.join('\n'))
@@ -588,7 +603,7 @@ describe('MCP agent control loop', () => {
     port.holdRuntime = true
     const created = await tool(token, session, 'instances_create', { name: 'Stop' })
     const instanceId = created.data.id as string
-    const runtime = await tool(token, session, 'runtime_install', { instanceId })
+    const runtime = await tool(token, session, 'runtime_install', { instanceId, timeoutMs: 0 })
     await new Promise((resolve) => setTimeout(resolve, 30))
     host.abortWork()
     let done = host.tasks.poll(runtime.data.taskId)

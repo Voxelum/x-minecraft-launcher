@@ -42,9 +42,18 @@ describe('main-process Agent documents', () => {
     expect(JSON.stringify(listed)).not.toContain('installRef')
     const document = await store.read('marketplace-resource-install')
     expect(document.body).toContain('modrinth_search')
-    expect(document.body).toContain('curseforge_project')
+    expect(document.body).toContain('v:skills/marketplace-api')
     expect(document.body).toContain('installRef')
     expect(document.body).toContain('install_apply')
+  })
+
+  test('indexes and reads the marketplace-api skill', async () => {
+    const listed = await store.list()
+    expect(listed.map((doc) => doc.id)).toContain('marketplace-api')
+    const document = await store.read('marketplace-api')
+    expect(document.body).toContain('api.modrinth.com')
+    expect(document.body).toContain('api.curseforge.com')
+    expect(document.body).toContain('fetch')
   })
 
   test('indexes and reads the instance runtime change workflow', async () => {

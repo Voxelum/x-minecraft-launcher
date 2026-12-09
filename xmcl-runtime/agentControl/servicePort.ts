@@ -18,6 +18,7 @@ import {
 } from '@xmcl/instance'
 import {
   asInstanceId,
+  asVirtualPath,
   findMatchedVersion,
   getAutoOrManuallJava,
   getAutoSelectedJava,
@@ -34,6 +35,8 @@ import type { File as CurseforgeFile } from '@xmcl/curseforge'
 import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
 import { resolveLoaderSentinels, type LoaderCatalog } from './loaderResolve'
+import { executeAllowedHttpFetch, type HttpFetchInput, type HttpFetchOptions } from './httpFetch'
+import { deleteVirtualFile, readVirtualFile } from './vfs'
 import type {
   CurseforgeFileSummary,
   InstanceSummary,
@@ -277,6 +280,8 @@ export interface XmclControlServices {
   logs: {
     getLogContent(instancePath: string, name: string): Promise<string>
     getServerLogContent(instancePath: string, name: string): Promise<string>
+    removeLog?(instancePath: string, name: string): Promise<void>
+    removeCrashReport?(instancePath: string, name: string): Promise<void>
     listLaunches?(instancePath: string): Promise<
       Array<{
         launchId: string
@@ -416,6 +421,10 @@ export interface XmclControlServices {
       instancePath: string
       saveName: string
     }): Promise<void>
+    deleteSave?(options: {
+      saveName: string
+      instancePath?: string
+    }): Promise<void>
   }
   versionMetadata?: {
     getMinecraftVersions(force?: boolean): Promise<{
@@ -486,6 +495,7 @@ export interface XmclControlServices {
     getCurrentTheme?(): Promise<{ settings?: Record<string, unknown>; [key: string]: unknown } | undefined>
     setCurrentTheme?(data: Record<string, unknown>): Promise<void>
   }
+  httpFetch?: HttpFetchOptions
 }
 
 const STAGED_INSTALL_GUIDANCE =
@@ -2263,259 +2273,200 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         }
       : {}),
 
-    // Modrinth read-only catalog
-    ...(services.catalog
-      ? {
-          async modrinthTags(input: {
-            kind?: 'loaders' | 'game_versions' | 'licenses' | 'all'
-            signal?: AbortSignal
-          }) {
-            const kind = input.kind ?? 'all'
-            if (kind === 'loaders') {
-              if (!services.catalog!.getLoaderTags) throw Object.assign(new Error('Modrinth loader tags not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getLoaderTags(input.signal)
-            }
-            if (kind === 'game_versions') {
-              if (!services.catalog!.getGameVersionTags) throw Object.assign(new Error('Modrinth game version tags not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getGameVersionTags(input.signal)
-            }
-            if (kind === 'licenses') {
-              if (!services.catalog!.getLicenseTags) throw Object.assign(new Error('Modrinth license tags not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getLicenseTags(input.signal)
-            }
-            const [loaders, gameVersions, licenses] = await Promise.all([
-              services.catalog!.getLoaderTags ? services.catalog!.getLoaderTags(input.signal) : Promise.resolve([]),
-              services.catalog!.getGameVersionTags ? services.catalog!.getGameVersionTags(input.signal) : Promise.resolve([]),
-              services.catalog!.getLicenseTags ? services.catalog!.getLicenseTags(input.signal) : Promise.resolve([]),
-            ])
-            return { loaders, gameVersions, licenses }
-          },
-          async modrinthCategories(input: {
-            projectType?: 'mod' | 'resourcepack' | 'shader' | 'modpack' | 'datapack'
-            header?: string
-            signal?: AbortSignal
-          }) {
-            if (!services.catalog!.getCategoryTags) {
-              throw Object.assign(new Error('Modrinth category tags not available'), { code: 'unavailable', retryable: false })
-            }
-            const raw = await services.catalog!.getCategoryTags(input.signal)
-            const filtered = raw.filter(
-              (cat) =>
-                (!input.projectType || cat.project_type === input.projectType) &&
-                (!input.header || cat.header === input.header),
-            )
-            return {
-              source: 'modrinth' as const,
-              ...(input.projectType ? { type: input.projectType } : {}),
-              ...(input.header ? { header: input.header } : {}),
-              categories: filtered.map((cat) => ({
-                id: cat.name,
-                name: cat.name,
-                type: cat.project_type,
-                group: cat.header,
-              })),
-            }
-          },
-          async modrinthProject(input: { ids: string[]; signal?: AbortSignal }) {
-            if (input.ids.length === 1) {
-              if (!services.catalog!.getProject) throw Object.assign(new Error('Modrinth getProject not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getProject(input.ids[0], input.signal)
-            }
-            if (!services.catalog!.getProjects) throw Object.assign(new Error('Modrinth getProjects not available'), { code: 'unavailable', retryable: false })
-            return services.catalog!.getProjects(input.ids, input.signal)
-          },
-          async modrinthVersion(input: { ids: string[]; signal?: AbortSignal }) {
-            if (input.ids.length === 1) {
-              if (!services.catalog!.getProjectVersion) throw Object.assign(new Error('Modrinth getProjectVersion not available'), { code: 'unavailable', retryable: false })
-              return decorateModrinthVersions(await services.catalog!.getProjectVersion(input.ids[0], input.signal))
-            }
-            if (!services.catalog!.getProjectVersionsById) throw Object.assign(new Error('Modrinth getProjectVersionsById not available'), { code: 'unavailable', retryable: false })
-            return decorateModrinthVersions(await services.catalog!.getProjectVersionsById(input.ids, input.signal))
-          },
-          async modrinthHash(input: {
-            hashes: string[]
-            algorithm?: 'sha1' | 'sha512'
-            latest?: boolean
-            loaders?: string[]
-            gameVersions?: string[]
-            multiple?: boolean
-            signal?: AbortSignal
-          }) {
-            const algorithm = input.algorithm ?? 'sha1'
-            const loaders = input.loaders ?? []
-            const gameVersions = input.gameVersions ?? []
-            if (input.latest) {
-              if (input.hashes.length === 1) {
-                if (!services.catalog!.getLatestProjectVersion) throw Object.assign(new Error('Modrinth getLatestProjectVersion not available'), { code: 'unavailable', retryable: false })
-                return decorateModrinthVersions(
-                  await services.catalog!.getLatestProjectVersion(
-                    input.hashes[0],
-                    { algorithm, loaders, gameVersions },
-                    input.signal,
-                  ),
-                )
-              }
-              if (!services.catalog!.getLatestVersionsFromHashes) throw Object.assign(new Error('Modrinth getLatestVersionsFromHashes not available'), { code: 'unavailable', retryable: false })
-              return decorateModrinthVersions(
-                await services.catalog!.getLatestVersionsFromHashes(
-                  input.hashes,
-                  { algorithm, loaders, gameVersions },
-                  input.signal,
-                ),
-              )
-            }
-            if (input.hashes.length === 1) {
-              if (!services.catalog!.getProjectVersionByHash) throw Object.assign(new Error('Modrinth getProjectVersionByHash not available'), { code: 'unavailable', retryable: false })
-              return decorateModrinthVersions(
-                await services.catalog!.getProjectVersionByHash(
-                  input.hashes[0],
-                  { algorithm, multiple: input.multiple ?? false },
-                  input.signal,
-                ),
-              )
-            }
-            if (!services.catalog!.getProjectVersionsByHash) throw Object.assign(new Error('Modrinth getProjectVersionsByHash not available'), { code: 'unavailable', retryable: false })
-            return decorateModrinthVersions(
-              await services.catalog!.getProjectVersionsByHash(input.hashes, algorithm, input.signal),
-            )
-          },
-          async modrinthUser(input: {
-            id: string
-            include?: 'projects' | 'follows' | 'collections'
-            signal?: AbortSignal
-          }) {
-            if (input.include === 'projects') {
-              if (!services.catalog!.getUserProjects) throw Object.assign(new Error('Modrinth getUserProjects not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getUserProjects(input.id, input.signal)
-            }
-            if (input.include === 'follows') {
-              if (!services.catalog!.getUserFollowedProjects) throw Object.assign(new Error('Modrinth getUserFollowedProjects not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getUserFollowedProjects(input.id, input.signal)
-            }
-            if (input.include === 'collections') {
-              if (!services.catalog!.getCollections) throw Object.assign(new Error('Modrinth getCollections not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getCollections(input.id, input.signal)
-            }
-            if (!services.catalog!.getUser) throw Object.assign(new Error('Modrinth getUser not available'), { code: 'unavailable', retryable: false })
-            return services.catalog!.getUser(input.id, input.signal)
-          },
-          async modrinthTeam(input: { projectId?: string; teamId?: string; signal?: AbortSignal }) {
-            if (input.teamId) {
-              if (!services.catalog!.getTeamMembers) throw Object.assign(new Error('Modrinth getTeamMembers not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getTeamMembers(input.teamId, input.signal)
-            }
-            if (input.projectId) {
-              if (!services.catalog!.getProjectTeamMembers) throw Object.assign(new Error('Modrinth getProjectTeamMembers not available'), { code: 'unavailable', retryable: false })
-              return services.catalog!.getProjectTeamMembers(input.projectId, input.signal)
-            }
-            throw Object.assign(new Error('Either projectId or teamId is required'), { code: 'validation', retryable: true })
-          },
-        }
-      : {}),
+    // Allowlisted HTTP fetch & VFS removal
+    async httpFetch(input: HttpFetchInput & { signal?: AbortSignal }) {
+      const { signal, ...request } = input
+      return executeAllowedHttpFetch(request, {
+        ...services.httpFetch,
+        getCurseforgeApiKey:
+          services.httpFetch?.getCurseforgeApiKey ??
+          (() => process.env.CURSEFORGE_API_KEY),
+        signal,
+      })
+    },
 
-    // CurseForge read-only catalog
-    ...(services.curseforge
-      ? {
-          async curseforgeCategories(input: { classId?: number; classesOnly?: boolean; signal?: AbortSignal }) {
-            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
-              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
-                code: 'unavailable',
-                retryable: false,
-              })
-            }
-            if (!services.curseforge!.getCategories) throw Object.assign(new Error('CurseForge getCategories not available'), { code: 'unavailable', retryable: false })
-            const raw = await services.curseforge!.getCategories(input.signal)
-            const filtered = raw
-              .filter((cat) => {
-                if (input.classesOnly && !cat.isClass) return false
-                if (input.classId !== undefined && cat.parentCategoryId !== input.classId) return false
-                return true
-              })
-              .sort((a, b) => (a.displayIndex ?? 0) - (b.displayIndex ?? 0))
-            return {
-              source: 'curseforge' as const,
-              ...(input.classId !== undefined ? { classId: input.classId } : {}),
-              ...(input.classesOnly !== undefined ? { classesOnly: input.classesOnly } : {}),
-              categories: filtered.map((cat) => ({
-                id: cat.id,
-                name: cat.name,
-                slug: cat.slug ?? undefined,
-                isClass: cat.isClass ?? undefined,
-                classId: cat.classId ?? undefined,
-                parentCategoryId: cat.parentCategoryId ?? undefined,
-              })),
-            }
-          },
-          async curseforgeProject(input: { ids: number[]; signal?: AbortSignal }) {
-            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
-              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
-                code: 'unavailable',
-                retryable: false,
-              })
-            }
-            if (input.ids.length === 1) {
-              if (!services.curseforge!.getMod) throw Object.assign(new Error('CurseForge getMod not available'), { code: 'unavailable', retryable: false })
-              return services.curseforge!.getMod(input.ids[0], input.signal)
-            }
-            if (!services.curseforge!.getMods) throw Object.assign(new Error('CurseForge getMods not available'), { code: 'unavailable', retryable: false })
-            return services.curseforge!.getMods(input.ids, input.signal)
-          },
-          async curseforgeFile(input: { modId: number; fileId: number; signal?: AbortSignal }) {
-            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
-              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
-                code: 'unavailable',
-                retryable: false,
-              })
-            }
-            if (!services.curseforge!.getModFile) throw Object.assign(new Error('CurseForge getModFile not available'), { code: 'unavailable', retryable: false })
-            return decorateCurseforgeFiles(await services.curseforge!.getModFile(input.modId, input.fileId, input.signal))
-          },
-          async curseforgeFilesById(input: { fileIds: number[]; signal?: AbortSignal }) {
-            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
-              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
-                code: 'unavailable',
-                retryable: false,
-              })
-            }
-            if (!services.curseforge!.getFiles) throw Object.assign(new Error('CurseForge getFiles not available'), { code: 'unavailable', retryable: false })
-            return decorateCurseforgeFiles(await services.curseforge!.getFiles(input.fileIds, input.signal))
-          },
-          async curseforgeDescription(input: { modId: number; signal?: AbortSignal }) {
-            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
-              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
-                code: 'unavailable',
-                retryable: false,
-              })
-            }
-            if (!services.curseforge!.getModDescription) throw Object.assign(new Error('CurseForge getModDescription not available'), { code: 'unavailable', retryable: false })
-            return services.curseforge!.getModDescription(input.modId, input.signal)
-          },
-          async curseforgeChangelog(input: { modId: number; fileId: number; signal?: AbortSignal }) {
-            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
-              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
-                code: 'unavailable',
-                retryable: false,
-              })
-            }
-            if (!services.curseforge!.getModFileChangelog) throw Object.assign(new Error('CurseForge getModFileChangelog not available'), { code: 'unavailable', retryable: false })
-            return services.curseforge!.getModFileChangelog(input.modId, input.fileId, input.signal)
-          },
-          async curseforgeFingerprints(input: { fingerprints: number[]; fuzzy?: boolean; signal?: AbortSignal }) {
-            if (services.curseforge!.hasApiKey && !services.curseforge!.hasApiKey()) {
-              throw Object.assign(new Error('CurseForge API key is not configured (CURSEFORGE_API_KEY).'), {
-                code: 'unavailable',
-                retryable: false,
-              })
-            }
-            if (input.fuzzy) {
-              if (!services.curseforge!.getFingerprintsFuzzyMatchesByGameId) throw Object.assign(new Error('CurseForge fuzzy fingerprints not available'), { code: 'unavailable', retryable: false })
-              return services.curseforge!.getFingerprintsFuzzyMatchesByGameId(432, input.fingerprints, input.signal)
-            }
-            if (!services.curseforge!.getFingerprintsMatchesByGameId) throw Object.assign(new Error('CurseForge fingerprints not available'), { code: 'unavailable', retryable: false })
-            return services.curseforge!.getFingerprintsMatchesByGameId(432, input.fingerprints, input.signal)
-          },
+    async vfsRm(input: {
+      instanceId?: string
+      path: string
+      changesRoot: string
+      forbiddenRoots?: readonly string[]
+      signal?: AbortSignal
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const resolvedPath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!resolvedPath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const instanceId = asInstanceId(resolvedPath)
+      const normalized = input.path.replace(/^\/+/, "").replace(/\\/g, "/")
+      const parts = normalized.split("/").filter(Boolean)
+      if (parts.length < 2) {
+        throw Object.assign(new Error(`Invalid removal path: ${input.path}`), {
+          code: "validation",
+          retryable: true,
+        })
+      }
+      const [root, ...rest] = parts
+      const targetName = rest.join("/")
+
+      if (root === "mods" || root === "resourcepacks" || root === "shaderpacks") {
+        if (rest.length !== 1) {
+          throw Object.assign(new Error(`Path under ${root}/ must be a single file name: ${input.path}`), {
+            code: "validation",
+            retryable: true,
+          })
         }
-      : {}),
+        const fileName = rest[0]!
+        let files: Array<{ fileName: string; name?: string; path: string; hash?: string; size?: number }> = []
+        if (root === "mods") {
+          if (!services.mods?.watch) {
+            throw Object.assign(new Error("Mod management is not available in this process"), {
+              code: "unavailable",
+              retryable: false,
+            })
+          }
+          files = (await services.mods.watch(instanceId)).files ?? []
+        } else if (root === "resourcepacks") {
+          if (!services.resourcePacks) {
+            throw Object.assign(new Error("Resource pack management is not available in this process"), {
+              code: "unavailable",
+              retryable: false,
+            })
+          }
+          files = (await services.resourcePacks.watch(instanceId)).files ?? []
+        } else {
+          if (!services.shaderPacks) {
+            throw Object.assign(new Error("Shader pack management is not available in this process"), {
+              code: "unavailable",
+              retryable: false,
+            })
+          }
+          files = (await services.shaderPacks.watch(instanceId)).files ?? []
+        }
+        const target = matchResourceEntry(files, fileName)
+        if (!target) {
+          throw Object.assign(new Error(`Installed file not found: ${normalized}`), {
+            code: "not_found",
+            retryable: false,
+          })
+        }
+        const relPath = `${root}/${target.fileName}`
+        const manifest = await services.install.stageInstanceFiles({
+          path: instanceId,
+          oldFiles: [
+            {
+              path: relPath,
+              hashes: target.hash ? { sha1: target.hash } : {},
+              size: target.size ?? 0,
+            },
+          ],
+          files: [],
+        })
+        return {
+          staged: true,
+          removed: relPath,
+          manifest,
+          guidance: STAGED_INSTALL_GUIDANCE,
+        }
+      }
+
+      if (root === "saves") {
+        if (rest.length !== 1) {
+          throw Object.assign(new Error(`Save removal path must be saves/<name>: ${input.path}`), {
+            code: "validation",
+            retryable: true,
+          })
+        }
+        if (!services.saves?.deleteSave) {
+          throw Object.assign(new Error("World deletion is not available in this process"), {
+            code: "unavailable",
+            retryable: false,
+          })
+        }
+        await services.saves.deleteSave({ saveName: rest[0]!, instancePath: instanceId })
+        return { deleted: true, path: `saves/${rest[0]!}` }
+      }
+
+      if (root === "logs") {
+        if (rest.length !== 1) {
+          throw Object.assign(new Error(`Log removal path must be logs/<name>: ${input.path}`), {
+            code: "validation",
+            retryable: true,
+          })
+        }
+        if (!services.logs.removeLog) {
+          throw Object.assign(new Error("Log deletion is not available in this process"), {
+            code: "unavailable",
+            retryable: false,
+          })
+        }
+        await services.logs.removeLog(instanceId, rest[0]!)
+        return { deleted: true, path: `logs/${rest[0]!}` }
+      }
+
+      if (root === "crash-reports") {
+        if (rest.length !== 1) {
+          throw Object.assign(new Error(`Crash report removal path must be crash-reports/<name>: ${input.path}`), {
+            code: "validation",
+            retryable: true,
+          })
+        }
+        if (!services.logs.removeCrashReport) {
+          throw Object.assign(new Error("Crash report deletion is not available in this process"), {
+            code: "unavailable",
+            retryable: false,
+          })
+        }
+        await services.logs.removeCrashReport(instanceId, rest[0]!)
+        return { deleted: true, path: `crash-reports/${rest[0]!}` }
+      }
+
+      const DIRECT_DELETE_ROOTS = new Set(["config", "kubejs", "defaultconfigs", "scripts", "datapacks", "server"])
+      if (!DIRECT_DELETE_ROOTS.has(root!)) {
+        throw Object.assign(
+          new Error(`Refusing to remove path outside allowlisted roots (${input.path})`),
+          { code: "denied", retryable: false },
+        )
+      }
+
+      const vpath = asVirtualPath(`${root}/${targetName}`)
+      const current = await readVirtualFile({
+        instanceRoot: instanceId,
+        instanceId,
+        virtualPath: vpath,
+        changesRoot: input.changesRoot,
+        forbiddenRoots: input.forbiddenRoots,
+        signal: input.signal,
+      })
+      if (!current.ok) {
+        throw Object.assign(new Error(current.error.message), {
+          code: current.error.code,
+          retryable: current.error.retryable,
+        })
+      }
+      const deleted = await deleteVirtualFile(
+        {
+          instanceRoot: instanceId,
+          instanceId,
+          virtualPath: vpath,
+          changesRoot: input.changesRoot,
+          forbiddenRoots: input.forbiddenRoots,
+          signal: input.signal,
+        },
+        current.data.hash,
+      )
+      if (!deleted.ok) {
+        throw Object.assign(new Error(deleted.error.message), {
+          code: deleted.error.code,
+          retryable: deleted.error.retryable,
+        })
+      }
+      return {
+        deleted: true,
+        path: deleted.data.path,
+        changeId: deleted.data.changeId,
+      }
+    },
 
     // Local versions / world / game
     ...(services.localVersions

@@ -6,6 +6,7 @@ import {
   invokeTool,
   isMutatingDynamicTool,
   listTools,
+  requiresDynamicToolConfirmation,
 } from './dynamicTools'
 
 function createFakeDeps(portOverrides: Record<string, unknown> = {}): ControlDeps {
@@ -363,6 +364,42 @@ describe('dynamicTools', () => {
         'Skip mismatched MC version: yes',
         'Release only: yes',
       ],
+    })
+  })
+
+  test('Wave 3A argument-aware confirmation for fetch and vfs_rm', () => {
+    expect(requiresDynamicToolConfirmation('fetch', { url: 'https://api.modrinth.com/v2/project/sodium' })).toBe(false)
+    expect(requiresDynamicToolConfirmation('fetch', { url: 'https://api.modrinth.com/v2/project/sodium', method: 'GET' })).toBe(false)
+    expect(requiresDynamicToolConfirmation('fetch', { url: 'https://api.curseforge.com/v1/mods/files', method: 'POST' })).toBe(true)
+    expect(requiresDynamicToolConfirmation('fetch', { url: 'https://api.modrinth.com/v2/x', method: 'DELETE' })).toBe(true)
+
+    expect(
+      describeDynamicToolConfirmation('fetch', { url: 'https://api.curseforge.com/v1/mods/files', method: 'POST' }, 'Fetch'),
+    ).toMatchObject({
+      title: 'Send POST request',
+      risk: 'medium',
+      details: ['Method: POST', 'URL: https://api.curseforge.com/v1/mods/files'],
+    })
+    expect(
+      describeDynamicToolConfirmation('fetch', { url: 'https://api.modrinth.com/v2/x', method: 'DELETE' }, 'Fetch'),
+    ).toMatchObject({
+      title: 'Send DELETE request',
+      risk: 'high',
+    })
+
+    expect(requiresDynamicToolConfirmation('vfs_rm', { path: 'mods/sodium.jar' })).toBe(false)
+    expect(requiresDynamicToolConfirmation('vfs_rm', { path: 'resourcepacks/pack.zip' })).toBe(false)
+    expect(requiresDynamicToolConfirmation('vfs_rm', { path: 'shaderpacks/bsl.zip' })).toBe(false)
+    expect(requiresDynamicToolConfirmation('vfs_rm', { path: 'saves/World1' })).toBe(true)
+    expect(requiresDynamicToolConfirmation('vfs_rm', { path: 'config/sodium.json' })).toBe(true)
+
+    expect(
+      describeDynamicToolConfirmation('vfs_rm', { instanceId: 'inst-1', path: 'saves/World1' }, 'Remove file'),
+    ).toMatchObject({
+      title: 'Delete instance file',
+      confirmLabel: 'Delete',
+      risk: 'high',
+      details: ['Instance: inst-1', 'Path: saves/World1'],
     })
   })
 })

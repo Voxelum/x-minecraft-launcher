@@ -227,6 +227,21 @@ export const vfsDeleteSchema = toolObject('vfs_delete', {
     expectedHash: contentHash.describe('Current file hash from vfs_read. The delete is refused when it no longer matches.'),
 })
 
+export const vfsRmSchema = toolObject('vfs_rm', {
+    instanceId: instanceIdSchema.optional().describe('Target instance id. Omit to use the currently selected instance when supported.'),
+    path: virtualPath.describe(
+      'Instance-relative path to remove: mods/<file>, resourcepacks/<file>, shaderpacks/<file> (staged into install manifest), saves/<name>, logs/<name>, crash-reports/<name>, or config|kubejs|defaultconfigs|scripts|datapacks|server/<rel>.',
+    ),
+})
+
+export const fetchSchema = toolObject('fetch', {
+    url: z.string().url().describe('Allowlisted HTTPS URL (api.modrinth.com, api.curseforge.com, launchermeta.mojang.com, piston-meta.mojang.com, piston-data.mojang.com, meta.fabricmc.net, meta.quiltmc.org, maven.neoforged.net, files.minecraftforge.net).'),
+    method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']).optional().describe('HTTP method. Defaults to "GET".'),
+    headers: z.record(z.string(), z.string()).optional().describe('Optional request headers. Auth/cookie/host headers are stripped; host credentials are injected automatically.'),
+    body: z.unknown().optional().describe('Optional request body for POST/PUT/PATCH/DELETE. Plain objects/arrays are JSON-serialized.'),
+    timeoutMs: z.number().int().min(1_000).max(60_000).optional().describe('Request timeout in milliseconds (default 15000, clamped 1000-60000).'),
+})
+
 const marketRef = z
   .string()
   .min(1)
@@ -272,10 +287,12 @@ export const installApplySchema = toolObject('install_apply', {
       .enum(['client', 'server', 'both'])
       .optional()
       .describe('client copies the manifest into the instance. server or both also copies server-eligible jars into server/mods.'),
+    timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const importModpackSchema = toolObject('import_modpack', {
   path: z.string().min(1).describe('Absolute filesystem path of a modpack archive on this computer.'),
+  timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const runtimeInstallSchema = toolObject('runtime_install', {
@@ -286,6 +303,7 @@ export const runtimeInstallSchema = toolObject('runtime_install', {
       .describe(
         'client installs the client runtime. server installs the dedicated-server files. This tool does not accept a Minecraft version; set minecraft and fabricLoader with instances_create.',
       ),
+    timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const launchSchema = toolObject('launch', {
@@ -298,6 +316,7 @@ export const launchSchema = toolObject('launch', {
       .describe(
         'Account id from accounts_list, for example OFFLINE. Omit to use the account with launchWillUse true. "offline" is an authority alias, not an account id.',
       ),
+    timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const processStopSchema = toolObject('process_stop', {
@@ -534,116 +553,6 @@ export const worldsCloneSchema = toolObject('worlds_clone', {
     destinationInstanceId: instanceIdSchema
       .optional()
       .describe('Optional target instance id. Omit to clone into the same instance.'),
-})
-
-export const modrinthTagsSchema = toolObject('modrinth_tags', {
-    kind: z
-      .enum(['loaders', 'game_versions', 'licenses', 'all'])
-      .optional()
-      .describe('Tag kind to fetch: "loaders", "game_versions", "licenses", or "all" (default "all").'),
-    tag: z
-      .enum(['loaders', 'game-versions', 'game_versions', 'licenses', 'all'])
-      .optional()
-      .describe('Alias for kind (accepts "game-versions" as well as "game_versions").'),
-})
-
-export const modrinthCategoriesSchema = toolObject('modrinth_categories', {
-    projectType: z
-      .enum(['mod', 'resourcepack', 'shader', 'modpack', 'datapack'])
-      .optional()
-      .describe('Optional Modrinth project type filter.'),
-    type: z
-      .enum(['mod', 'resourcepack', 'shader', 'modpack', 'datapack'])
-      .optional()
-      .describe('Alias for projectType.'),
-    header: z.string().min(1).optional().describe('Optional category header/group filter.'),
-})
-
-export const modrinthProjectSchema = toolObject('modrinth_project', {
-    id: z.string().min(1).optional().describe('Single Modrinth project id or slug.'),
-    ids: z
-      .array(z.string().min(1))
-      .min(1)
-      .optional()
-      .describe('List of Modrinth project ids or slugs.'),
-})
-
-export const modrinthVersionSchema = toolObject('modrinth_version', {
-    id: z.string().min(1).optional().describe('Single Modrinth version id.'),
-    ids: z.array(z.string().min(1)).min(1).optional().describe('List of Modrinth version ids.'),
-})
-
-export const modrinthHashSchema = toolObject('modrinth_hash', {
-    hash: z.string().min(1).optional().describe('Single file hash to look up on Modrinth.'),
-    hashes: z.array(z.string().min(1)).min(1).optional().describe('List of file hashes to look up on Modrinth.'),
-    algorithm: z.enum(['sha1', 'sha512']).optional().describe('Hash algorithm. Defaults to "sha1".'),
-    latest: z
-      .boolean()
-      .optional()
-      .describe('When true, resolve the latest compatible version for the hash(es). Defaults to false.'),
-    loaders: z.array(z.string().min(1)).optional().describe('Loader filters used when latest is true.'),
-    gameVersions: z.array(z.string().min(1)).optional().describe('Minecraft version filters used when latest is true.'),
-    multiple: z
-      .boolean()
-      .optional()
-      .describe('When true and looking up a single hash without latest, return all matching versions.'),
-})
-
-export const modrinthUserSchema = toolObject('modrinth_user', {
-    id: z.string().min(1).describe('Modrinth user id or username.'),
-    include: z
-      .enum(['projects', 'follows', 'followed', 'collections'])
-      .optional()
-      .describe('Optional related resource to fetch: "projects", "follows" (or "followed"), or "collections".'),
-    related: z
-      .enum(['projects', 'follows', 'followed', 'collections'])
-      .optional()
-      .describe('Alias for include.'),
-})
-
-export const modrinthTeamSchema = toolObject('modrinth_team', {
-    projectId: z.string().min(1).optional().describe('Modrinth project id or slug.'),
-    project: z.string().min(1).optional().describe('Alias for projectId.'),
-    teamId: z.string().min(1).optional().describe('Modrinth team id.'),
-})
-
-export const curseforgeCategoriesSchema = toolObject('curseforge_categories', {
-    classId: z.number().int().positive().optional().describe('Optional CurseForge classId filter.'),
-    classesOnly: z.boolean().optional().describe('When true, return only top-level class categories.'),
-})
-
-export const curseforgeProjectSchema = toolObject('curseforge_project', {
-    id: z.number().int().positive().optional().describe('Single CurseForge project id.'),
-    ids: z.array(z.number().int().positive()).min(1).optional().describe('List of CurseForge project ids.'),
-})
-
-export const curseforgeFileSchema = toolObject('curseforge_file', {
-    modId: z.number().int().positive().optional().describe('CurseForge project/mod id.'),
-    project: z.number().int().positive().optional().describe('Alias for modId.'),
-    fileId: z.number().int().positive().optional().describe('CurseForge file id.'),
-    file: z.number().int().positive().optional().describe('Alias for fileId.'),
-})
-
-export const curseforgeFilesByIdSchema = toolObject('curseforge_files_by_id', {
-    fileIds: z.array(z.number().int().positive()).min(1).optional().describe('CurseForge file ids to fetch.'),
-    ids: z.array(z.number().int().positive()).min(1).optional().describe('Alias for fileIds.'),
-})
-
-export const curseforgeDescriptionSchema = toolObject('curseforge_description', {
-    modId: z.number().int().positive().optional().describe('CurseForge project/mod id.'),
-    project: z.number().int().positive().optional().describe('Alias for modId.'),
-})
-
-export const curseforgeChangelogSchema = toolObject('curseforge_changelog', {
-    modId: z.number().int().positive().optional().describe('CurseForge project/mod id.'),
-    project: z.number().int().positive().optional().describe('Alias for modId.'),
-    fileId: z.number().int().positive().optional().describe('CurseForge file id.'),
-    file: z.number().int().positive().optional().describe('Alias for fileId.'),
-})
-
-export const curseforgeFingerprintsSchema = toolObject('curseforge_fingerprints', {
-    fingerprints: z.array(z.number().int().nonnegative()).min(1).describe('CurseForge murmur2 file fingerprints.'),
-    fuzzy: z.boolean().optional().describe('When true, use fuzzy fingerprint matching. Defaults to false.'),
 })
 
 export const versionRefreshSchema = toolObject('version_refresh', {

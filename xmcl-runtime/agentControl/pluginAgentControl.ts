@@ -7,6 +7,7 @@ import { InstanceLogService, InstanceModsService, InstanceOptionsService, Instan
 import { JavaService } from '~/java'
 import { ThemeService } from '~/theme'
 import { UserService } from '~/user'
+import { formatModrinthAuthorization, getModrinthAccessToken } from '~/user/utils/loginModrinth'
 import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService, VersionService } from '~/launch'
 import { ModpackService } from '~/modpack'
@@ -164,6 +165,13 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         processes,
         logs,
         commands,
+        httpFetch: {
+          getCurseforgeApiKey: () => process.env.CURSEFORGE_API_KEY,
+          getModrinthAuthorization: async () => {
+            const token = await getModrinthAccessToken(app)
+            return token ? formatModrinthAuthorization(token) : undefined
+          },
+        },
         mods: {
           installToServer(instancePath, files) {
             return mods.installToServerInstance({ path: instancePath, files })
