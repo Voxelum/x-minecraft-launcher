@@ -133,6 +133,12 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 </script>
 
 <style scoped>
+.modrinth-header {
+  background: rgba(var(--v-theme-background), 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
 .modrinth-header__meta {
   justify-content: flex-start !important;
 }

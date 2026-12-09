@@ -31,6 +31,16 @@ describe('Modrinth app.db import', () => {
     expect(inst.options.upstream).toEqual({ type: 'modrinth-modpack', projectId: 'AABBCCDD', versionId: 'EEFFGGHH' })
   })
 
+  it('preserves modrinth_modpack link when multiple instance_links exist', async () => {
+    await setup()
+    const { DatabaseSync } = await import('node:sqlite')
+    const db = new DatabaseSync(join(root, 'app.db'))
+    db.exec(`INSERT INTO instance_links VALUES('i1','other_link',NULL,NULL);`)
+    db.close()
+    const [inst] = await parseModrinthRoot(root)
+    expect(inst.options.upstream).toEqual({ type: 'modrinth-modpack', projectId: 'AABBCCDD', versionId: 'EEFFGGHH' })
+  })
+
   it('parseModrinthInstance falls back to app.db', async () => {
     await setup()
     const options = await parseModrinthInstance(join(root, 'profiles', 'Pack1'))

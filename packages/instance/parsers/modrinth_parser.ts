@@ -166,15 +166,21 @@ export async function readModrinthAppDb(dbPath: string): Promise<ModrinthDbInsta
       }
     }
     if (hasTable(db, 'instances') && hasTable(db, 'instance_content_sets')) {
+      const hasLinks = hasTable(db, 'instance_links')
       const rows = db.prepare(
-        `SELECT i.path, i.name, i.icon_path, cs.game_version, cs.loader, cs.loader_version,
-                l.link_kind, l.modrinth_project_id, l.modrinth_version_id
-         FROM instances i
-         JOIN instance_content_sets cs ON cs.id = i.applied_content_set_id
-         LEFT JOIN instance_links l ON l.instance_id = i.id`,
+        hasLinks
+          ? `SELECT i.path, i.name, i.icon_path, cs.game_version, cs.loader, cs.loader_version,
+                    l.modrinth_project_id, l.modrinth_version_id
+             FROM instances i
+             JOIN instance_content_sets cs ON cs.id = i.applied_content_set_id
+             LEFT JOIN instance_links l ON l.instance_id = i.id AND l.link_kind = 'modrinth_modpack'`
+          : `SELECT i.path, i.name, i.icon_path, cs.game_version, cs.loader, cs.loader_version,
+                    NULL AS modrinth_project_id, NULL AS modrinth_version_id
+             FROM instances i
+             JOIN instance_content_sets cs ON cs.id = i.applied_content_set_id`,
       ).all() as any[]
       for (const r of rows) {
-        const linked = r.link_kind === 'modrinth_modpack'
+        const prev = result.get(r.path)
         result.set(r.path, {
           path: r.path,
           name: r.name,
@@ -182,8 +188,8 @@ export async function readModrinthAppDb(dbPath: string): Promise<ModrinthDbInsta
           gameVersion: r.game_version,
           loader: r.loader,
           loaderVersion: r.loader_version ?? undefined,
-          projectId: linked ? r.modrinth_project_id ?? undefined : undefined,
-          versionId: linked ? r.modrinth_version_id ?? undefined : undefined,
+          projectId: r.modrinth_project_id ?? prev?.projectId ?? undefined,
+          versionId: r.modrinth_version_id ?? prev?.versionId ?? undefined,
         })
       }
     }
