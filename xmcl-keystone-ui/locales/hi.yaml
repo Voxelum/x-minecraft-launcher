@@ -2154,6 +2154,23 @@ setting:
   linuxTitlebarDescription: लॉन्चर के लिए मूल लिनक्स शीर्षक बार का उपयोग करें
   livePreview: लाइव पूर्वावलोकन
   location: स्टोरेज का स्थान
+  linkedDirectoriesPrimary: प्राथमिक
+  linkedDirectoriesDescription: अपने प्राथमिक गेम फ़ोल्डर को प्रबंधित करें और बिना कॉपी किए उनके इंस्टेंस, मॉड्स और सेव्स को सीधे लोड करने के लिए अतिरिक्त Minecraft फ़ोल्डर लिंक करें
+  linkedDirectoriesAdd: फ़ोल्डर जोड़ें
+  linkedDirectoriesScanAll: सभी को फिर से स्कैन करें
+  linkedDirectoriesScan: फ़ोल्डर फिर से स्कैन करें
+  linkedDirectoriesRename: फ़ोल्डर का नाम बदलें
+  linkedDirectoriesCount: '{count} इंस्टेंस'
+  linkedDirectoriesUnlink: फ़ोल्डर अनलिंक करें
+  linkedDirectoriesUnlinkHint: लॉन्चर से फ़ोल्डर डिस्कनेक्ट करें (डिस्क पर मौजूद फ़ाइलें हटाई नहीं जाएँगी)
+  linkedDirectoriesAdded: '"{name}" लिंक किया गया ({count} इंस्टेंस मिले)'
+  linkedDirectoriesScanned: स्कैन पूरा हुआ ({count} इंस्टेंस सक्रिय)
+  linkedDirectoriesManagedError: यह फ़ोल्डर पहले से ही आपकी प्राथमिक गेम डायरेक्टरी के रूप में सेट है
+  linkedDirectoriesAddError: चयनित फ़ोल्डर को लिंक करने में विफल
+  linkedDirectoriesConflictTitle: डुप्लिकेट इंस्टेंस मिले
+  linkedDirectoriesConflictDescription: एक ही इंस्टेंस कई फ़ोल्डरों में मिला। चुनें कि किस फ़ोल्डर का संस्करण दिखाना है (डिस्क पर मौजूद फ़ाइलें हटाई नहीं जाएँगी)।
+  linkedDirectoriesConflictKeepBoth: दोनों इंस्टेंस दिखाएँ
+  linkedDirectoriesConflictApply: चयन लागू करें
   manualUpdateHint: संस्करण स्वचालित रूप से अपडेट नहीं किया जा सकता। कृपया आधिकारिक वेबसाइट से लॉन्चर दोबारा डाउनलोड करें!
   maunalUpdateHint: संस्करण स्वचालित रूप से अपडेट नहीं किया जा सकता। कृपया वेबसाइट से लॉन्चर को दोबारा डाउनलोड करें!
   maxSockets: प्रति होस्ट

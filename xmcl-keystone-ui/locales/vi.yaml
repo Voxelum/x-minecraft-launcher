@@ -2154,6 +2154,23 @@ setting:
   linuxTitlebarDescription: Sử dụng thanh tiêu đề mặc định của hệ điều hành Linux cho trình khởi chạy
   livePreview: Xem trước trực tiếp
   location: Vị trí lưu trữ
+  linkedDirectoriesPrimary: Chính
+  linkedDirectoriesDescription: Quản lý thư mục trò chơi chính và liên kết thêm các thư mục Minecraft khác để tải trực tiếp hồ sơ, mod và thế giới lưu mà không cần sao chép
+  linkedDirectoriesAdd: Thêm thư mục
+  linkedDirectoriesScanAll: Quét lại tất cả
+  linkedDirectoriesScan: Quét lại thư mục
+  linkedDirectoriesRename: Đổi tên thư mục
+  linkedDirectoriesCount: '{count} hồ sơ'
+  linkedDirectoriesUnlink: Hủy liên kết thư mục
+  linkedDirectoriesUnlinkHint: Ngắt kết nối thư mục khỏi trình khởi chạy (các tệp trên ổ đĩa sẽ KHÔNG bị xóa)
+  linkedDirectoriesAdded: Đã liên kết "{name}" (tìm thấy {count} hồ sơ)
+  linkedDirectoriesScanned: Quét hoàn tất ({count} hồ sơ đang hoạt động)
+  linkedDirectoriesManagedError: Thư mục này đã được đặt làm thư mục trò chơi chính của bạn
+  linkedDirectoriesAddError: Không thể liên kết thư mục đã chọn
+  linkedDirectoriesConflictTitle: Tìm thấy hồ sơ trùng lặp
+  linkedDirectoriesConflictDescription: Cùng một hồ sơ được tìm thấy trong nhiều thư mục. Chọn phiên bản thư mục để hiển thị (các tệp trên ổ đĩa sẽ không bị xóa).
+  linkedDirectoriesConflictKeepBoth: Hiển thị cả hai hồ sơ
+  linkedDirectoriesConflictApply: Áp dụng lựa chọn
   manualUpdateHint: Phiên bản này không thể cập nhật tự động. Vui lòng tải lại trình khởi chạy từ trang web chính thức!
   maunalUpdateHint: Phiên bản này không thể cập nhật tự động. Vui lòng tải lại trình khởi chạy từ trang web!
   maxSockets: Mỗi máy chủ

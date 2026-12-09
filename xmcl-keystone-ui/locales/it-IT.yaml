@@ -2084,6 +2084,23 @@ setting:
   linuxTitlebar: Barra del titolo nativa Linux
   linuxTitlebarDescription: Usa la barra del titolo nativa di Linux per il launcher
   location: Posizione di archiviazione
+  linkedDirectoriesPrimary: Principale
+  linkedDirectoriesDescription: Gestisci la cartella principale di gioco e collega cartelle Minecraft aggiuntive per caricare direttamente le loro istanze, mod e salvataggi senza copiarli
+  linkedDirectoriesAdd: Aggiungi cartella
+  linkedDirectoriesScanAll: Riscansiona tutto
+  linkedDirectoriesScan: Riscansiona cartella
+  linkedDirectoriesRename: Rinomina cartella
+  linkedDirectoriesCount: '{count} istanze'
+  linkedDirectoriesUnlink: Scollega cartella
+  linkedDirectoriesUnlinkHint: Disconnetti la cartella dal launcher (i file sul disco NON verranno eliminati)
+  linkedDirectoriesAdded: '"{name}" collegata ({count} istanze trovate)'
+  linkedDirectoriesScanned: Scansione completata ({count} istanze attive)
+  linkedDirectoriesManagedError: Questa cartella è già impostata come directory principale di gioco
+  linkedDirectoriesAddError: Impossibile collegare la cartella selezionata
+  linkedDirectoriesConflictTitle: Istanze duplicate trovate
+  linkedDirectoriesConflictDescription: La stessa istanza è stata trovata in più cartelle. Scegli quale versione della cartella mostrare (i file sul disco non verranno eliminati).
+  linkedDirectoriesConflictKeepBoth: Mostra entrambe le istanze
+  linkedDirectoriesConflictApply: Applica selezione
   manualUpdateHint: La versione non può essere aggiornata automaticamente. Scaricate nuovamente il launcher dal sito ufficiale!
   maunalUpdateHint: La versione non può essere aggiornata automaticamente. Per favore, riscarica il launcher dal sito web!
   maxSockets: Per host

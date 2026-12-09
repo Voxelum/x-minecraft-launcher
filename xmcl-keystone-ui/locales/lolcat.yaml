@@ -2043,6 +2043,23 @@ setting:
   linuxTitlebar: NATIVE TITLE BAR
   linuxTitlebarDescription: USE NATIVE LINUX TITLE BAR FUR LAUNCHER
   location: STORAGE LOCASHUN
+  linkedDirectoriesPrimary: MAIN ONE
+  linkedDirectoriesDescription: MANAGE UR MAIN GAEM FOLDR AN LINK MOAR MINECWAFT FOLDRZ TO LOAD DER INSTANCEZ, MODZ, AN SAVEZ DIRECTLY WITHOUT COPYIN
+  linkedDirectoriesAdd: ADD FOLDR
+  linkedDirectoriesScanAll: RESCAN ALL
+  linkedDirectoriesScan: RESCAN FOLDR
+  linkedDirectoriesRename: RENAEM FOLDR
+  linkedDirectoriesCount: '{count} INSTANCEZ'
+  linkedDirectoriesUnlink: UNLINK FOLDR
+  linkedDirectoriesUnlinkHint: DISCONNECT FOLDR FROM LAUNCHER (FILEZ ON DISK WILL NOT BE DELETED)
+  linkedDirectoriesAdded: LINKED "{name}" ({count} INSTANCEZ FOUND)
+  linkedDirectoriesScanned: SCAN DONE ({count} INSTANCEZ ACTIVE)
+  linkedDirectoriesManagedError: DIS FOLDR IZ ALREADY SET AS UR MAIN GAEM FOLDR
+  linkedDirectoriesAddError: FAILED TO LINK DA CHOSEN FOLDR
+  linkedDirectoriesConflictTitle: DUPLICATE INSTANCEZ FOUND
+  linkedDirectoriesConflictDescription: DA SAEM INSTANCE WUZ FOUND IN MULTIPLE FOLDRZ. PICK WHICH FOLDR VERSHUN TO SHOW (FILEZ ON DISK WILL NOT BE DELETED).
+  linkedDirectoriesConflictKeepBoth: SHOW BOTH INSTANCEZ
+  linkedDirectoriesConflictApply: APPLY SELECUSHUN
   manualUpdateHint: CLICK HERE 2 CHECK 4 LAUNCHER UPDATEZ BY HAND.
   maunalUpdateHint: TEH VERSHUN CANNOT BE AUTO-UPDATED. PLZ REDOWNLOD DA LAUNCHER FROM DA WEBSITE!
   maxSockets: PER HOST

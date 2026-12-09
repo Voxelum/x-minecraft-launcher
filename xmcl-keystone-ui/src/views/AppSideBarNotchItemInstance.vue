@@ -17,7 +17,7 @@ const props = defineProps<{
   direction?: 'top' | 'bottom' | 'left' | 'right'
 }>()
 
-const { instances, selectedInstance } = injection(kInstances)
+const { instances, selectedInstance, getInstanceDuplicateFolder } = injection(kInstances)
 const { isLaunching, isRunning, launch } = injection(kInstanceLaunchCoordinator)
 const { onClick: onLaunchClick } = injection(kLaunchButton)
 const { isInstancePinned } = useInjectSidebarSettings()
@@ -26,9 +26,9 @@ const instance = computed(() => instances.value.find((i) => i.path === props.pat
 const isPinned = computed(() => isInstancePinned(props.path))
 const name = computed(() => {
   if (!instance.value) return ''
-  if (instance.value.name) return instance.value.name
-  if (instance.value.runtime.minecraft) return `Minecraft ${instance.value.runtime.minecraft}`
-  return ''
+  const base = instance.value.name || (instance.value.runtime.minecraft ? `Minecraft ${instance.value.runtime.minecraft}` : '')
+  const folder = getInstanceDuplicateFolder(instance.value)
+  return folder ? `${base} (${folder})` : base
 })
 const runtimes = computed(() => {
   const inst = instance.value

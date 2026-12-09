@@ -2041,6 +2041,23 @@ setting:
   linuxTitlebar: Native titelbalk
   linuxTitlebarDescription: Gebruik native linux titelbalk voor de launcher
   location: Opslaglocatie
+  linkedDirectoriesPrimary: Primair
+  linkedDirectoriesDescription: Beheer je primaire spelmap en koppel extra Minecraft-mappen om hun instances, mods en opgeslagen werelden direct te laden zonder te kopiëren
+  linkedDirectoriesAdd: Map toevoegen
+  linkedDirectoriesScanAll: Alles opnieuw scannen
+  linkedDirectoriesScan: Map opnieuw scannen
+  linkedDirectoriesRename: Map hernoemen
+  linkedDirectoriesCount: '{count} instances'
+  linkedDirectoriesUnlink: Map ontkoppelen
+  linkedDirectoriesUnlinkHint: Map loskoppelen van de launcher (bestanden op schijf worden NIET verwijderd)
+  linkedDirectoriesAdded: '"{name}" gekoppeld ({count} instances gevonden)'
+  linkedDirectoriesScanned: Scannen voltooid ({count} instances actief)
+  linkedDirectoriesManagedError: Deze map is al ingesteld als je primaire spelmap
+  linkedDirectoriesAddError: Kan de geselecteerde map niet koppelen
+  linkedDirectoriesConflictTitle: Dubbele instances gevonden
+  linkedDirectoriesConflictDescription: Dezelfde instance is in meerdere mappen gevonden. Kies welke mapversie moet worden weergegeven (bestanden op schijf worden niet verwijderd).
+  linkedDirectoriesConflictKeepBoth: Beide instances tonen
+  linkedDirectoriesConflictApply: Selectie toepassen
   manualUpdateHint: Klik hier om handmatig te controleren op launcher-updates.
   maunalUpdateHint: De versie kan niet auto-updaten. Download de launcher opnieuw van de website!
   maxSockets: Per Host

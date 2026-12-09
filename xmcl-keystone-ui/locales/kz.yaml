@@ -2041,6 +2041,23 @@ setting:
   linuxTitlebar: Түпнұсқалы тақырып тақтасы
   linuxTitlebarDescription: Launcher үшін түпнұсқалы linux тақырып тақтасын қолданыңыз
   location: Сақтау орны
+  linkedDirectoriesPrimary: Негізгі
+  linkedDirectoriesDescription: Негізгі ойын қалтаңызды басқарыңыз және олардың инстанцияларын, модтарын және сақтауларын көшірмей-ақ тікелей жүктеу үшін қосымша Minecraft қалталарын байланыстырыңыз
+  linkedDirectoriesAdd: Қалта қосу
+  linkedDirectoriesScanAll: Барлығын қайта сканерлеу
+  linkedDirectoriesScan: Қалтаны қайта сканерлеу
+  linkedDirectoriesRename: Қалта атын өзгерту
+  linkedDirectoriesCount: '{count} инстанция'
+  linkedDirectoriesUnlink: Қалта байланысын үзу
+  linkedDirectoriesUnlinkHint: Қалтаны іске қосқыштан ажырату (дискідегі файлдар ЖОЙЫЛМАЙДЫ)
+  linkedDirectoriesAdded: '"{name}" байланыстырылды ({count} инстанция табылды)'
+  linkedDirectoriesScanned: Сканерлеу аяқталды ({count} белсенді инстанция)
+  linkedDirectoriesManagedError: Бұл қалта негізгі ойын каталогы ретінде әлдеқашан орнатылған
+  linkedDirectoriesAddError: Таңдалған қалтаны байланыстыру сәтсіз аяқталды
+  linkedDirectoriesConflictTitle: Қайталанатын инстанциялар табылды
+  linkedDirectoriesConflictDescription: Бірдей инстанция бірнеше қалтада табылды. Қай қалтаның нұсқасын көрсету керектігін таңдаңыз (дискідегі файлдар жойылмайды).
+  linkedDirectoriesConflictKeepBoth: Екі инстанцияны да көрсету
+  linkedDirectoriesConflictApply: Таңдауды қолдану
   manualUpdateHint: Нұсқаны автоматты түрде жаңарту мүмкін емес. Launcher-ды ресми веб-сайттан қайта жүктеп алыңыз!
   maunalUpdateHint: Нұсқаны авто-жаңарту мүмкін емес. Launcher-ды веб-сайттан қайта жүктеп алыңыз!
   maxSockets: Хост сайын

@@ -2148,6 +2148,23 @@ setting:
   linuxTitlebarDescription: Utiliser la barre de titre Linux native pour le launcher
   livePreview: Aperçu en direct
   location: Emplacement de stockage
+  linkedDirectoriesPrimary: Principal
+  linkedDirectoriesDescription: Gérez votre dossier de jeu principal et liez des dossiers Minecraft supplémentaires pour charger directement leurs instances, mods et sauvegardes sans les copier
+  linkedDirectoriesAdd: Ajouter un dossier
+  linkedDirectoriesScanAll: Tout réanalyser
+  linkedDirectoriesScan: Réanalyser le dossier
+  linkedDirectoriesRename: Renommer le dossier
+  linkedDirectoriesCount: '{count} instances'
+  linkedDirectoriesUnlink: Dissocier le dossier
+  linkedDirectoriesUnlinkHint: Déconnecter le dossier du lanceur (les fichiers sur le disque ne seront PAS supprimés)
+  linkedDirectoriesAdded: '"{name}" lié ({count} instances trouvées)'
+  linkedDirectoriesScanned: Analyse terminée ({count} instances actives)
+  linkedDirectoriesManagedError: Ce dossier est déjà défini comme votre répertoire de jeu principal
+  linkedDirectoriesAddError: Échec de la liaison du dossier sélectionné
+  linkedDirectoriesConflictTitle: Instances en double détectées
+  linkedDirectoriesConflictDescription: La même instance a été trouvée dans plusieurs dossiers. Choisissez la version du dossier à afficher (les fichiers sur le disque ne seront pas supprimés).
+  linkedDirectoriesConflictKeepBoth: Afficher les deux instances
+  linkedDirectoriesConflictApply: Appliquer la sélection
   manualUpdateHint: La version ne peut pas être mise à jour automatiquement. Veuillez télécharger à nouveau le lanceur à partir du site officiel !
   maunalUpdateHint: "La version ne peut pas être mise à jour automatiquement. \nVeuillez retélécharger le lanceur depuis le site Web\_!"
   maxSockets: Par hôte

@@ -2183,6 +2183,23 @@ setting:
   linuxTitlebar: Natywny pasek tytułu
   linuxTitlebarDescription: Użyj natywnego linuksowego paska tytułu dla launchera
   location: Katalog główny
+  linkedDirectoriesPrimary: Główny
+  linkedDirectoriesDescription: Zarządzaj głównym folderem gry i podłączaj dodatkowe foldery Minecraft, aby wczytywać ich instancje, mody i zapisy bezpośrednio bez kopiowania
+  linkedDirectoriesAdd: Dodaj folder
+  linkedDirectoriesScanAll: Skanuj wszystko ponownie
+  linkedDirectoriesScan: Skanuj folder ponownie
+  linkedDirectoriesRename: Zmień nazwę folderu
+  linkedDirectoriesCount: '{count} instancji'
+  linkedDirectoriesUnlink: Odłącz folder
+  linkedDirectoriesUnlinkHint: Odłącz folder od launchera (pliki na dysku NIE zostaną usunięte)
+  linkedDirectoriesAdded: Podłączono "{name}" (znaleziono {count} instancji)
+  linkedDirectoriesScanned: Skanowanie zakończone ({count} aktywnych instancji)
+  linkedDirectoriesManagedError: Ten folder jest już ustawiony jako główny katalog gry
+  linkedDirectoriesAddError: Nie udało się podłączyć wybranego folderu
+  linkedDirectoriesConflictTitle: Znaleziono zduplikowane instancje
+  linkedDirectoriesConflictDescription: Tę samą instancję znaleziono w wielu folderach. Wybierz, którą wersję folderu wyświetlać (pliki na dysku nie zostaną usunięte).
+  linkedDirectoriesConflictKeepBoth: Pokaż obie instancje
+  linkedDirectoriesConflictApply: Zastosuj wybór
   manualUpdateHint: Wersja nie może zostać zaktualizowana automatycznie. Prosimy o ponowne pobranie launchera z oficjalnej strony!
   maxSockets: Na hosta
   maxSocketsDescription: Ograniczenie maksymalnej liczby gniazd na host lub dla wszystkich hostów łącznie. łącznie. 0 oznacza brak limitu.

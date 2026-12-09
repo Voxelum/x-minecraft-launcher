@@ -18,17 +18,21 @@ export const InstanceGroupDataOrString = z.union([InstanceGroupData, z.string()]
 export type InstanceGroupDataOrString = z.infer<typeof InstanceGroupDataOrString>
 export const InstanceGroupDataOrStringArray = z.array(InstanceGroupDataOrString)
 
-/**
- * Instance selection and import configuration.
- * Zod schema for runtime validation with defaults.
- */
+export const LinkedDirectory = z.object({
+  id: z.string(),
+  name: z.string(),
+  path: z.string(),
+  enabled: z.boolean().default(true),
+}).passthrough()
+export type LinkedDirectory = z.infer<typeof LinkedDirectory>
+export const LinkedDirectoryArray = z.array(LinkedDirectory)
+
 export const InstancesSchema = z.object({
-  /** The selected instance identifier */
   selectedInstance: z.string().default(''),
-  /** The extra imported instance path */
   instances: z.array(z.string()).default([]),
-  /** The instance groups */
   groups: InstanceGroupDataOrStringArray.default([]),
+  linkedDirectories: LinkedDirectoryArray.default([]),
+  excludedInstancePaths: z.array(z.string()).default([]),
 }).passthrough()
 export type InstancesSchema = z.infer<typeof InstancesSchema>
 

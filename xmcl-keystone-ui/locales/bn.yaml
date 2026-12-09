@@ -2154,6 +2154,23 @@ setting:
   linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন
   livePreview: লাইভ প্রিভিউ
   location: স্টোরেজের অবস্থান
+  linkedDirectoriesPrimary: প্রাথমিক
+  linkedDirectoriesDescription: আপনার প্রাথমিক গেম ফোল্ডার পরিচালনা করুন এবং কপি না করেই সরাসরি তাদের ইনস্ট্যান্স, মড এবং সেভ লোড করতে অতিরিক্ত মাইনক্রাফ্ট ফোল্ডার লিঙ্ক করুন
+  linkedDirectoriesAdd: ফোল্ডার যোগ করুন
+  linkedDirectoriesScanAll: সব পুনরায় স্ক্যান করুন
+  linkedDirectoriesScan: ফোল্ডার পুনরায় স্ক্যান করুন
+  linkedDirectoriesRename: ফোল্ডারের নাম পরিবর্তন করুন
+  linkedDirectoriesCount: '{count}টি ইনস্ট্যান্স'
+  linkedDirectoriesUnlink: ফোল্ডার আনলিঙ্ক করুন
+  linkedDirectoriesUnlinkHint: লঞ্চার থেকে ফোল্ডার বিচ্ছিন্ন করুন (ডিস্কে থাকা ফাইল মুছে ফেলা হবে না)
+  linkedDirectoriesAdded: '"{name}" লিঙ্ক করা হয়েছে ({count}টি ইনস্ট্যান্স পাওয়া গেছে)'
+  linkedDirectoriesScanned: স্ক্যান সম্পন্ন ({count}টি ইনস্ট্যান্স সক্রিয়)
+  linkedDirectoriesManagedError: এই ফোল্ডারটি ইতিমধ্যেই আপনার প্রাথমিক গেম ডিরেক্টরি হিসেবে নির্ধারিত রয়েছে
+  linkedDirectoriesAddError: নির্বাচিত ফোল্ডারটি লিঙ্ক করতে ব্যর্থ হয়েছে
+  linkedDirectoriesConflictTitle: একাধিক অনুলিপি ইনস্ট্যান্স পাওয়া গেছে
+  linkedDirectoriesConflictDescription: একই ইনস্ট্যান্স একাধিক ফোল্ডারে পাওয়া গেছে। কোন ফোল্ডারের সংস্করণ দেখানো হবে তা নির্বাচন করুন (ডিস্কে থাকা ফাইল মুছে ফেলা হবে না)।
+  linkedDirectoriesConflictKeepBoth: উভয় ইনস্ট্যান্স দেখান
+  linkedDirectoriesConflictApply: নির্বাচন প্রয়োগ করুন
   manualUpdateHint: এই সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে অফিসিয়াল ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
   maunalUpdateHint: সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
   maxSockets: প্রতি হোস্ট

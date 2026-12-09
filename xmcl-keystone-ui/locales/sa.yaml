@@ -2152,6 +2152,23 @@ setting:
   linuxTitlebarDescription: प्रवर्तके लिनक्स शीर्षकपट्टिकां प्रयुङ्क्त
   livePreview: सजीवपूर्वावलोकनम्
   location: सञ्चयस्थानम्
+  linkedDirectoriesPrimary: मुख्यम्
+  linkedDirectoriesDescription: स्वस्य मुख्यं क्रीडापुटं प्रबन्धयतु तथा प्रतिकृतिं विना तेषां क्षणान्, मोडान्, सञ्चितानि च साक्षात् आरोपयितुम् अतिरिक्त-माइनक्राफ्ट्-पुटानि संयोजयतु
+  linkedDirectoriesAdd: पुटं योजयतु
+  linkedDirectoriesScanAll: सर्वं पुनः परीक्षताम्
+  linkedDirectoriesScan: पुटं पुनः परीक्षताम्
+  linkedDirectoriesRename: पुटस्य नाम परिवर्तयतु
+  linkedDirectoriesCount: '{count} क्षणाः'
+  linkedDirectoriesUnlink: पुटस्य संयोजनं विच्छिन्दतु
+  linkedDirectoriesUnlinkHint: प्रवर्तकात् पुटं वियोजयतु (चक्रिकायां स्थिताः सञ्चिकाः न लोप्यन्ते)
+  linkedDirectoriesAdded: '"{name}" संयोजितम् ({count} क्षणाः प्राप्ताः)'
+  linkedDirectoriesScanned: परीक्षणं समाप्तम् ({count} क्षणाः सक्रियाः)
+  linkedDirectoriesManagedError: एतत् पुटं पूर्वमेव भवतः मुख्यं क्रीडानिर्देशिकारूपेण स्थापितम् अस्ति
+  linkedDirectoriesAddError: चयनितं पुटं संयोजयितुम् असफलम्
+  linkedDirectoriesConflictTitle: द्विरुक्तक्षणाः प्राप्ताः
+  linkedDirectoriesConflictDescription: एकः एव क्षणः बहुषु पुटेषु प्राप्तः। कस्य पुटस्य संस्करणं दर्शनीयम् इति चिनोतु (चक्रिकायां स्थिताः सञ्चिकाः न लोप्यन्ते)।
+  linkedDirectoriesConflictKeepBoth: उभौ क्षणौ दर्शयतु
+  linkedDirectoriesConflictApply: चयनं प्रयुङ्क्त
   manualUpdateHint: संस्करणं स्वयमेव नवीकर्तुं न शक्यते। कृपया मुख्यजालस्थानात् पुनः प्रवर्तकम् अवतारयतु!
   maunalUpdateHint: संस्करणं स्वयं नवीकृतं न भवितुं शक्नोति। जालस्थानात् पुनः अवतारयतु!
   maxSockets: प्रति यजमानः

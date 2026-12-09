@@ -2090,6 +2090,23 @@ setting:
   linuxTitlebar: Saját címsáv
   linuxTitlebarDescription: A natív linuxos címsor használata az launcherhez
   location: Tárolási hely
+  linkedDirectoriesPrimary: Elsődleges
+  linkedDirectoriesDescription: Kezeld az elsődleges játékmappádat, és csatolj további Minecraft mappákat, hogy azok példányait, modjait és mentéseit másolás nélkül, közvetlenül tölthesd be
+  linkedDirectoriesAdd: Mappa hozzáadása
+  linkedDirectoriesScanAll: Összes újravizsgálata
+  linkedDirectoriesScan: Mappa újravizsgálata
+  linkedDirectoriesRename: Mappa átnevezése
+  linkedDirectoriesCount: '{count} példány'
+  linkedDirectoriesUnlink: Mappa leválasztása
+  linkedDirectoriesUnlinkHint: Mappa leválasztása az indítóról (a lemezen lévő fájlok NEM törlődnek)
+  linkedDirectoriesAdded: '"{name}" csatolva ({count} példány található)'
+  linkedDirectoriesScanned: Vizsgálat kész ({count} aktív példány)
+  linkedDirectoriesManagedError: Ez a mappa már be van állítva elsődleges játékkönyvtárként
+  linkedDirectoriesAddError: Nem sikerült csatolni a kiválasztott mappát
+  linkedDirectoriesConflictTitle: Duplikált példányok találhatók
+  linkedDirectoriesConflictDescription: Ugyanaz a példány több mappában is megtalálható. Válaszd ki, melyik mappa verzióját jelenítsük meg (a lemezen lévő fájlok nem törlődnek).
+  linkedDirectoriesConflictKeepBoth: Mindkét példány megjelenítése
+  linkedDirectoriesConflictApply: Kijelölés alkalmazása
   manualUpdateHint: Kattints ide a frissítések kézi kereséséhez.
   maunalUpdateHint: A verzió nem frissíthető automatikusan. Kérlek, töltsd le újra az launchert a weboldalról!
   maxSockets: Kiszolgálónként

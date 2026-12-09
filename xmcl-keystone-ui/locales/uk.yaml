@@ -2061,6 +2061,23 @@ setting:
   linuxTitlebar: Нативний заголовок вікна
   linuxTitlebarDescription: Використовувати нативний заголовок вікна Linux для лаунчера
   location: Розташування сховища
+  linkedDirectoriesPrimary: Основна
+  linkedDirectoriesDescription: Керуйте основною текою даних та підключайте додаткові теки Minecraft, щоб напряму завантажувати їхні збірки, моди й збереження без копіювання
+  linkedDirectoriesAdd: Додати теку
+  linkedDirectoriesScanAll: Пересканувати всі
+  linkedDirectoriesScan: Пересканувати теку
+  linkedDirectoriesRename: Перейменувати теку
+  linkedDirectoriesCount: '{count} збірок'
+  linkedDirectoriesUnlink: Відключити теку
+  linkedDirectoriesUnlinkHint: Відключити теку від лаунчера (файли на диску НЕ будуть видалені)
+  linkedDirectoriesAdded: Підключено «{name}» (знайдено {count} збірок)
+  linkedDirectoriesScanned: Сканування завершено (активно {count} збірок)
+  linkedDirectoriesManagedError: Ця тека вже використовується як основна тека даних
+  linkedDirectoriesAddError: Не вдалося підключити обрану теку
+  linkedDirectoriesConflictTitle: Знайдено дублікати збірок
+  linkedDirectoriesConflictDescription: Однакові збірки знайдено в кількох теках. Оберіть, яку версію та з якої теки відображати (файли на диску не видаляються).
+  linkedDirectoriesConflictKeepBoth: Показувати обидві збірки
+  linkedDirectoriesConflictApply: Застосувати вибір
   manualUpdateHint: Перевіряти наявність нових версій вручну
   maunalUpdateHint: Версію неможливо оновити автоматично. Будь ласка, завантажте лаунчер з вебсайту знову!
   maxSockets: На хост

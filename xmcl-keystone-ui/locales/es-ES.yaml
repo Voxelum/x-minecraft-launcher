@@ -2115,6 +2115,23 @@ setting:
   linuxTitlebar: Barra de Título Nativa en Linux
   linuxTitlebarDescription: Usar la barra de título nativa de Linux para el lanzador
   location: Ubicación de almacenamiento
+  linkedDirectoriesPrimary: Principal
+  linkedDirectoriesDescription: Administra tu carpeta principal del juego y vincula carpetas adicionales de Minecraft para cargar sus instancias, mods y partidas guardadas directamente sin copiarlas
+  linkedDirectoriesAdd: Añadir carpeta
+  linkedDirectoriesScanAll: Volver a escanear todo
+  linkedDirectoriesScan: Volver a escanear carpeta
+  linkedDirectoriesRename: Renombrar carpeta
+  linkedDirectoriesCount: '{count} instancias'
+  linkedDirectoriesUnlink: Desvincular carpeta
+  linkedDirectoriesUnlinkHint: Desconecta la carpeta del lanzador (los archivos en el disco NO se eliminarán)
+  linkedDirectoriesAdded: Se vinculó "{name}" ({count} instancias encontradas)
+  linkedDirectoriesScanned: Escaneo completado ({count} instancias activas)
+  linkedDirectoriesManagedError: Esta carpeta ya está establecida como tu directorio principal del juego
+  linkedDirectoriesAddError: No se pudo vincular la carpeta seleccionada
+  linkedDirectoriesConflictTitle: Instancias duplicadas encontradas
+  linkedDirectoriesConflictDescription: Se encontró la misma instancia en varias carpetas. Elige qué versión de la carpeta mostrar (los archivos en el disco no se eliminarán).
+  linkedDirectoriesConflictKeepBoth: Mostrar ambas instancias
+  linkedDirectoriesConflictApply: Aplicar selección
   manualUpdateHint: La versión no se puede actualizar automáticamente. Vuelve a descargar el lanzador desde el sitio web oficial.
   maunalUpdateHint: |-
     La versión no se puede actualizar automáticamente.

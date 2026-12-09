@@ -2132,6 +2132,23 @@ setting:
   linuxTitlebarDescription: ランチャーでシステム標準のタイトルバーを使用します
   livePreview: ライブプレビュー
   location: 保存場所
+  linkedDirectoriesPrimary: メイン
+  linkedDirectoriesDescription: メインのゲームフォルダを管理し、追加の Minecraft フォルダをリンクして、コピーせずにインスタンス、Mod、セーブデータを直接読み込みます
+  linkedDirectoriesAdd: フォルダを追加
+  linkedDirectoriesScanAll: すべて再スキャン
+  linkedDirectoriesScan: フォルダを再スキャン
+  linkedDirectoriesRename: フォルダ名を変更
+  linkedDirectoriesCount: '{count} 個のインスタンス'
+  linkedDirectoriesUnlink: フォルダのリンクを解除
+  linkedDirectoriesUnlinkHint: ランチャーからフォルダの接続を解除します（ディスク上のファイルは削除されません）
+  linkedDirectoriesAdded: 「{name}」をリンクしました（{count} 個のインスタンスが見つかりました）
+  linkedDirectoriesScanned: スキャン完了（{count} 個のインスタンスが有効）
+  linkedDirectoriesManagedError: このフォルダはすでにメインのゲームディレクトリとして設定されています
+  linkedDirectoriesAddError: 選択したフォルダのリンクに失敗しました
+  linkedDirectoriesConflictTitle: 重複するインスタンスが見つかりました
+  linkedDirectoriesConflictDescription: 複数のフォルダで同じインスタンスが見つかりました。表示するフォルダのバージョンを選択してください（ディスク上のファイルは削除されません）。
+  linkedDirectoriesConflictKeepBoth: 両方のインスタンスを表示
+  linkedDirectoriesConflictApply: 選択を適用
   manualUpdateHint: バージョンの自動更新ができません。公式サイトから再度ランチャーをダウンロードしてください！
   maunalUpdateHint: このバージョンを自動アップデートできません。ウェブサイトからランチャーを再ダウンロードしてください!
   maxSockets: ホスト毎
