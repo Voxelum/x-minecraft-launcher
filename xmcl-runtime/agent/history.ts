@@ -122,11 +122,13 @@ export class AgentHistoryStore {
     })
   }
 
-  async appendMessage(key: AgentConversationKey, message: AgentMessage) {
+  async appendMessages(key: AgentConversationKey, messages: AgentMessage[]) {
+    if (messages.length === 0) return
     return this.queue(key, async () => {
       const file = this.path(key)
       await ensureDir(dirname(file))
       let records = parseRecords(await readFile(file, 'utf8').catch(() => ''))
+      const lines: string[] = []
       if (!records.some(record => record.type === 'session')) {
         const session: SessionRecord = {
           v: 1,
@@ -137,15 +139,24 @@ export class AgentHistoryStore {
           createdAt: Date.now(),
           promptVersion: 1,
         }
-        await appendFile(file, `${JSON.stringify(session)}\n`, 'utf8')
+        lines.push(JSON.stringify(session))
         records = [session]
       }
-      const seq = records.reduce((value, record) => record.type === 'message' ? Math.max(value, record.seq) : value, 0) + 1
-      const record: MessageRecord = { v: 1, type: 'message', seq, at: Date.now(), message }
-      await appendFile(file, `${JSON.stringify(record)}\n`, 'utf8')
+      let seq = records.reduce((value, record) => record.type === 'message' ? Math.max(value, record.seq) : value, 0)
+      const now = Date.now()
+      for (const message of messages) {
+        seq += 1
+        const record: MessageRecord = { v: 1, type: 'message', seq, at: now, message }
+        lines.push(JSON.stringify(record))
+      }
+      await appendFile(file, `${lines.join('\n')}\n`, 'utf8')
       const size = await stat(file).then(value => value.size, () => 0)
-      if (records.length + 1 > MAX_RECORDS || size > MAX_FILE_SIZE) await this.compactUnlocked(key)
+      if (records.length + messages.length > MAX_RECORDS || size > MAX_FILE_SIZE) await this.compactUnlocked(key)
     })
+  }
+
+  async appendMessage(key: AgentConversationKey, message: AgentMessage) {
+    return this.appendMessages(key, [message])
   }
 
   async replaceMessages(key: AgentConversationKey, messages: AgentMessage[]) {

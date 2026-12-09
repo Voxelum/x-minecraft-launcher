@@ -229,7 +229,7 @@
           <v-chip v-if="agentProviderMode === 'builtin'" size="x-small" class="ml-2">
             {{ t('setting.aiAgentBuiltin') }}
           </v-chip>
-          <v-chip v-else-if="agentConfigured" size="x-small" color="success" class="ml-2">
+          <v-chip v-else-if="agentConfigured && !isLocalAgent" size="x-small" color="success" class="ml-2">
             <v-icon start size="x-small">check_circle</v-icon>
             {{ t('setting.aiAgentApiKeySaved') }}
           </v-chip>
@@ -312,6 +312,28 @@
           />
         </template>
     </SettingItem>
+
+    <v-divider class="my-3" />
+
+    <SettingItem title="API Protocol">
+        <template #title>
+          <v-icon start size="small" color="primary">api</v-icon>
+          API Protocol
+        </template>
+        <template #action>
+          <v-select
+            v-model="agentApi"
+            :items="agentApiItems"
+            item-title="title"
+            item-value="value"
+            variant="outlined"
+            density="compact"
+            class="setting-item-input"
+            hide-details
+            :disabled="agentProviderMode === 'builtin'"
+          />
+        </template>
+    </SettingItem>
   </SettingCard>
 </template>
 
@@ -334,6 +356,7 @@ import { useAgentSettings } from '../composables/agent/settings'
 import { useGameDirectory, useSettings } from '../composables/setting'
 import { useBigPicture } from '@/composables/bigPicture'
 import { useGamepad } from '@/composables/gamepad'
+import { isLocalAgentEndpoint, type AgentProviderApi } from '@xmcl/runtime-api'
 
 const {
   enterBigPicture,
@@ -413,6 +436,7 @@ const {
   apiKey: agentApiKey,
   endpoint: agentEndpoint,
   model: agentModel,
+  api: agentApi,
   configured: agentConfigured,
   mode: agentProviderMode,
   error: agentSettingsError,
@@ -421,6 +445,13 @@ const {
   updateApiKey: updateAgentApiKey,
   clearApiKey: clearAgentApiKey,
 } = useAgentSettings()
+const isLocalAgent = computed(() => isLocalAgentEndpoint(agentEndpoint.value))
+const agentApiItems: Array<{ title: string; value: AgentProviderApi }> = [
+  { title: 'OpenAI Chat Completions', value: 'openai-completions' },
+  { title: 'OpenAI Responses', value: 'openai-responses' },
+  { title: 'Anthropic Messages', value: 'anthropic-messages' },
+  { title: 'Google Generative AI', value: 'google-generative-ai' },
+]
 const showAgentApiKey = ref(false)
 // Re-hide the key when the field empties (provider switch, or the user cleared it)
 // so the next key typed does not start out visible.

@@ -129,4 +129,24 @@ describe('AgentApiKeyStore', () => {
     configured = OPENAI
     expect(await keys.get(OPENAI)).toBeUndefined()
   })
+
+  test('concurrent get() calls only migrate the legacy key once', async () => {
+    await storage.put(SECRET_SERVICE, LEGACY_SECRET_ACCOUNT, 'legacy-key')
+    let putCount = 0
+    const originalPut = storage.put.bind(storage)
+    storage.put = async (service: string, account: string, value: string) => {
+      if (account === 'custom-openai@apihub.agnes-ai.com') {
+        putCount += 1
+        await new Promise(resolve => setTimeout(resolve, 10))
+      }
+      return originalPut(service, account, value)
+    }
+
+    const keys = store(AGNES)
+    const results = await Promise.all([keys.get(AGNES), keys.get(AGNES), keys.get(AGNES)])
+
+    expect(results).toEqual(['legacy-key', 'legacy-key', 'legacy-key'])
+    expect(putCount).toBe(1)
+    expect(await storage.get(SECRET_SERVICE, LEGACY_SECRET_ACCOUNT)).toBeUndefined()
+  })
 })

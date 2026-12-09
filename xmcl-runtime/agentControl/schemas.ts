@@ -51,8 +51,55 @@ export const instancesCreateSchema = toolObject('instances_create', {
     ).optional(),
 })
 
+export const instancesEditSchema = toolObject('instances_edit', {
+    instanceId: instanceIdSchema,
+    name: z.string().min(1).optional().describe('New display name for the instance.'),
+    minecraft: versionText('New Minecraft version, for example "1.21.1".').optional(),
+    fabricLoader: z
+      .string()
+      .optional()
+      .describe('Fabric loader version (or "latest"). Pass empty string "" to clear Fabric.'),
+    forge: z
+      .string()
+      .optional()
+      .describe('Forge version (or "latest"). Pass empty string "" to clear Forge.'),
+    quiltLoader: z
+      .string()
+      .optional()
+      .describe('Quilt loader version (or "latest"). Pass empty string "" to clear Quilt.'),
+    neoForged: z
+      .string()
+      .optional()
+      .describe('NeoForge version (or "latest"). Pass empty string "" to clear NeoForge.'),
+    clearOtherLoaders: z
+      .boolean()
+      .optional()
+      .describe('When true, clears any mod loader not explicitly provided in this call (including optifine/labyMod) for atomic loader switching.'),
+    noLoader: z
+      .boolean()
+      .optional()
+      .describe('When true, clears all mod loaders so the instance runs vanilla Minecraft.'),
+    java: z
+      .string()
+      .optional()
+      .describe('Absolute path to a Java executable. Pass empty string "" to reset to auto.'),
+    minMemory: z.number().int().nonnegative().optional().describe('Minimum JVM memory in MiB.'),
+    maxMemory: z.number().int().nonnegative().optional().describe('Maximum JVM memory in MiB.'),
+})
+
 export const modsDiagnoseSchema = toolObject('mods_diagnose', {
     instanceId: instanceIdSchema,
+})
+
+export const customCssSetSchema = toolObject('custom_css_set', {
+    css: z
+      .string()
+      .optional()
+      .describe('Custom CSS text to save for the current theme. Omit to keep the existing CSS.'),
+    enabled: z
+      .boolean()
+      .optional()
+      .describe('Whether custom CSS is enabled in the current theme settings.'),
 })
 
 export const instancesDeleteSchema = toolObject('instances_delete', {
@@ -180,6 +227,21 @@ export const vfsDeleteSchema = toolObject('vfs_delete', {
     expectedHash: contentHash.describe('Current file hash from vfs_read. The delete is refused when it no longer matches.'),
 })
 
+export const vfsRmSchema = toolObject('vfs_rm', {
+    instanceId: instanceIdSchema.optional().describe('Target instance id. Omit to use the currently selected instance when supported.'),
+    path: virtualPath.describe(
+      'Instance-relative path to remove: mods/<file>, resourcepacks/<file>, shaderpacks/<file> (staged into install manifest), saves/<name>, logs/<name>, crash-reports/<name>, or config|kubejs|defaultconfigs|scripts|datapacks|server/<rel>.',
+    ),
+})
+
+export const fetchSchema = toolObject('fetch', {
+    url: z.string().url().describe('Allowlisted HTTPS URL (api.modrinth.com, api.curseforge.com, launchermeta.mojang.com, piston-meta.mojang.com, piston-data.mojang.com, meta.fabricmc.net, meta.quiltmc.org, maven.neoforged.net, files.minecraftforge.net).'),
+    method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']).optional().describe('HTTP method. Defaults to "GET".'),
+    headers: z.record(z.string(), z.string()).optional().describe('Optional request headers. Auth/cookie/host headers are stripped; host credentials are injected automatically.'),
+    body: z.unknown().optional().describe('Optional request body for POST/PUT/PATCH/DELETE. Plain objects/arrays are JSON-serialized.'),
+    timeoutMs: z.number().int().min(1_000).max(60_000).optional().describe('Request timeout in milliseconds (default 15000, clamped 1000-60000).'),
+})
+
 const marketRef = z
   .string()
   .min(1)
@@ -199,6 +261,12 @@ export const installPlanSchema = toolObject('install_plan', {
 export const installStageSchema = toolObject('install_stage', {
     instanceId: instanceIdSchema,
     ref: marketRef,
+    kind: z
+      .enum(['mod', 'resourcepack', 'shaderpack', 'save'])
+      .optional()
+      .describe(
+        'Resource kind to stage. Defaults to "mod". Use "resourcepack", "shaderpack", or "save" for non-mod market assets.',
+      ),
     dependencies: z
       .enum(['required', 'none'])
       .optional()
@@ -219,10 +287,12 @@ export const installApplySchema = toolObject('install_apply', {
       .enum(['client', 'server', 'both'])
       .optional()
       .describe('client copies the manifest into the instance. server or both also copies server-eligible jars into server/mods.'),
+    timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const importModpackSchema = toolObject('import_modpack', {
   path: z.string().min(1).describe('Absolute filesystem path of a modpack archive on this computer.'),
+  timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const runtimeInstallSchema = toolObject('runtime_install', {
@@ -233,6 +303,7 @@ export const runtimeInstallSchema = toolObject('runtime_install', {
       .describe(
         'client installs the client runtime. server installs the dedicated-server files. This tool does not accept a Minecraft version; set minecraft and fabricLoader with instances_create.',
       ),
+    timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const launchSchema = toolObject('launch', {
@@ -245,6 +316,7 @@ export const launchSchema = toolObject('launch', {
       .describe(
         'Account id from accounts_list, for example OFFLINE. Omit to use the account with launchWillUse true. "offline" is an authority alias, not an account id.',
       ),
+    timeoutMs: z.number().int().min(0).max(300_000).optional().describe('Milliseconds to wait for completion before returning a running taskId (default 30000; pass 0 to return immediately).'),
 })
 
 export const processStopSchema = toolObject('process_stop', {
@@ -272,9 +344,38 @@ export const modrinthSearchSchema = toolObject('modrinth_search', {
     instanceId: instanceIdSchema
       .optional()
       .describe(
-        'When set, hits are limited to this instance Minecraft version and loader, and each hit includes best.ref for install_plan.',
+        'When set, hits are limited to this instance Minecraft version and (for mods/modpacks) loader, and each hit includes best.ref for install_plan.',
       ),
-    limit: z.number().int().min(1).max(10).optional().describe('How many projects to return. Default 5, maximum 10.'),
+    projectType: z
+      .enum(['mod', 'resourcepack', 'shader', 'modpack', 'datapack'])
+      .optional()
+      .describe(
+        'Modrinth project type to search for. Defaults to "mod". Shaders, resource packs, and datapacks are not filtered by mod loader.',
+      ),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    categories: z
+      .array(z.string().min(1))
+      .optional()
+      .describe('Optional Modrinth category slugs to filter by.'),
+    license: z.string().min(1).optional().describe('Optional Modrinth license filter.'),
+    environment: z
+      .enum(['client', 'server'])
+      .optional()
+      .describe('Optional environment filter ("client" or "server").'),
+    index: z
+      .enum(['relevance', 'downloads', 'follows', 'newest', 'updated'])
+      .optional()
+      .describe('Sort order for results.'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many projects to return. Default 5, maximum 50.'),
 })
 
 export const modrinthVersionsSchema = toolObject('modrinth_versions', {
@@ -282,7 +383,301 @@ export const modrinthVersionsSchema = toolObject('modrinth_versions', {
     instanceId: instanceIdSchema
       .optional()
       .describe('When set, only versions for this instance Minecraft version and loader are returned.'),
-    limit: z.number().int().min(1).max(20).optional().describe('How many versions to return. Default 5, maximum 20.'),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    featured: z.boolean().optional().describe('When set, filters by featured versions.'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many versions to return. Default 5, maximum 50.'),
+})
+
+export const curseforgeSearchSchema = toolObject('curseforge_search', {
+    query: z.string().min(1).describe('CurseForge search text, for example "jei".'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe('When set, filters by this instance Minecraft version and (for mods) loader.'),
+    classId: z
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe('CurseForge classId. Defaults to 6 (Mods). Examples: 12 Resource Packs, 17 Worlds, 4471 Modpacks, 6552 Shaders.'),
+    category: z.number().int().positive().optional().describe('Optional CurseForge category id.'),
+    slug: z.string().min(1).optional().describe('Optional exact CurseForge project slug filter.'),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    sort: z.number().int().positive().optional().describe('Optional CurseForge sortField id.'),
+    order: z.enum(['asc', 'desc']).optional().describe('Optional sort order ("asc" or "desc").'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many projects to return. Default 10, maximum 50.'),
+})
+
+export const curseforgeFilesSchema = toolObject('curseforge_files', {
+    projectId: z.number().int().positive().describe('CurseForge project id from curseforge_search.'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe('When set, filters files to this instance Minecraft version and (for mods) loader.'),
+    gameVersion: z.string().min(1).optional().describe('Explicit Minecraft version filter override.'),
+    loader: z
+      .enum(['forge', 'neoforge', 'fabric', 'quilt'])
+      .optional()
+      .describe('Explicit mod loader filter override.'),
+    all: z
+      .boolean()
+      .optional()
+      .describe('When true, disables automatic instance Minecraft version and loader filtering.'),
+    page: z.number().int().min(1).optional().describe('1-based page number. Defaults to 1.'),
+    limit: z.number().int().min(1).max(50).optional().describe('How many files to return. Default 10, maximum 50.'),
+})
+
+export const resourceToggleSchema = toolObject('resource_toggle', {
+    instanceId: instanceIdSchema,
+    kind: z
+      .enum(['mod', 'resourcepack', 'shaderpack'])
+      .describe('Kind of resource to enable, disable, or stage for removal.'),
+    name: z
+      .string()
+      .min(1)
+      .describe('File name, resource name, or path of the mod, resource pack, or shader pack.'),
+    action: z
+      .enum(['enable', 'disable', 'remove'])
+      .describe(
+        'enable or disable toggles the resource; remove stages removal into the install manifest (apply with install_apply). For shaderpack, disable deselects the active shader pack.',
+      ),
+})
+
+export const versionMetadataSchema = toolObject('version_metadata', {
+    kind: z
+      .enum(['minecraft', 'fabric', 'forge', 'quilt', 'neoforge'])
+      .describe('Version catalog to query: minecraft, fabric, forge, quilt, or neoforge.'),
+    instanceId: instanceIdSchema
+      .optional()
+      .describe('Optional instance id to auto-default minecraft when kind is forge or neoforge.'),
+    minecraft: z
+      .string()
+      .min(1)
+      .optional()
+      .describe('Minecraft version. Required for forge and neoforge unless instanceId is provided; optional filter for others.'),
+    type: z
+      .enum(['release', 'snapshot', 'old_beta', 'old_alpha'])
+      .optional()
+      .describe('Optional Minecraft version type filter when kind is minecraft.'),
+    includeSnapshots: z
+      .boolean()
+      .optional()
+      .describe('Include snapshot releases when kind is minecraft (ignored if type is set). Defaults to false.'),
+    refresh: z
+      .boolean()
+      .optional()
+      .describe('When true, forces a metadata refresh from the remote catalog.'),
+    limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(200)
+      .optional()
+      .describe('Maximum number of versions to return. Defaults to 20, maximum 200.'),
+})
+
+export const launchEvidenceReadSchema = toolObject('launch_evidence_read', {
+    instanceId: instanceIdSchema,
+    launchId: z
+      .string()
+      .min(1)
+      .describe('Launch id from launches_list, or "latest" for the most recent launch.'),
+    evidence: z
+      .enum(['game.log', 'debug.log', 'crash-report.txt', 'launcher-output.log'])
+      .describe('Evidence file to read from the launch record.'),
+    tailLines: z
+      .number()
+      .int()
+      .positive()
+      .max(2000)
+      .optional()
+      .describe('Maximum trailing lines to return. Defaults to 200, maximum 2000.'),
+})
+
+export const worldsImportSchema = toolObject('worlds_import', {
+    instanceId: instanceIdSchema,
+    path: z
+      .string()
+      .min(1)
+      .describe('Absolute filesystem path to a Minecraft world directory or zip archive.'),
+    name: z
+      .string()
+      .min(1)
+      .optional()
+      .describe('Optional target world folder name inside the instance saves directory.'),
+})
+
+export const worldsExportSchema = toolObject('worlds_export', {
+    instanceId: instanceIdSchema,
+    world: z
+      .string()
+      .min(1)
+      .describe('World folder name inside the instance saves directory (from saves_list).'),
+    destination: z
+      .string()
+      .min(1)
+      .describe('Absolute destination path for the exported zip file or directory.'),
+    zip: z
+      .boolean()
+      .optional()
+      .describe('When true (the default), export as a zip archive. When false, copy as a directory.'),
+})
+
+export const worldsCloneSchema = toolObject('worlds_clone', {
+    instanceId: instanceIdSchema,
+    world: z
+      .string()
+      .min(1)
+      .describe('Source world folder name inside the instance saves directory (from saves_list).'),
+    name: z
+      .string()
+      .min(1)
+      .optional()
+      .describe('Optional new world folder name for the cloned save.'),
+    destinationInstanceId: instanceIdSchema
+      .optional()
+      .describe('Optional target instance id. Omit to clone into the same instance.'),
+})
+
+export const versionRefreshSchema = toolObject('version_refresh', {
+    id: z.string().min(1).optional().describe('Optional local version id to refresh. Omit to refresh all versions.'),
+    side: z.enum(['client', 'server']).optional().describe('Whether to refresh a client or server version. Defaults to "client".'),
+    server: z.boolean().optional().describe('Alias for side: "server".'),
+})
+
+export const versionDeleteSchema = toolObject('version_delete', {
+    id: z.string().min(1).describe('Local client version id to delete.'),
+})
+
+export const versionOpenSchema = toolObject('version_open', {
+    id: z.string().min(1).optional().describe('Optional local version id whose directory should be opened.'),
+})
+
+export const worldLinkServerSchema = toolObject('world_link_server', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    saveName: z.string().min(1).optional().describe('World save folder name or path to link as the server world.'),
+    world: z.string().min(1).optional().describe('Alias for saveName.'),
+})
+
+export const gameWaitSchema = toolObject('game_wait', {
+    instanceId: instanceIdSchema.optional().describe('Optional instance id used to verify process ownership.'),
+    pid: z.number().int().positive().optional().describe('Game process pid to wait for.'),
+    gameProcess: z.number().int().positive().optional().describe('Alias for pid.'),
+    timeoutMs: z.number().nonnegative().optional().describe('Maximum wait time in milliseconds.'),
+    timeoutSeconds: z.number().nonnegative().optional().describe('Alias for timeoutMs in seconds.'),
+})
+
+export const serverModsDeploySchema = toolObject('server_mods_deploy', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    files: z.array(z.string().min(1)).optional().describe('Specific mod paths, file names, or mod ids to deploy to the local server.'),
+    paths: z.array(z.string().min(1)).optional().describe('Alias for files.'),
+    compatible: z
+      .boolean()
+      .optional()
+      .describe('When true (default when files is omitted), deploy all enabled server-compatible mods.'),
+})
+
+export const serverStartSchema = toolObject('server_start', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    nogui: z.boolean().optional().describe('Run the server without GUI. Defaults to true.'),
+    version: z.string().min(1).optional().describe('Optional server version id to launch.'),
+})
+
+export const serverStopSchema = toolObject('server_stop', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    force: z.boolean().optional().describe('When true, force-kill the server process. Defaults to false.'),
+})
+
+export const remoteTestSchema = toolObject('remote_test', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const remoteServiceSchema = toolObject('remote_service', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    action: z
+      .enum(['install', 'uninstall', 'start', 'stop', 'restart'])
+      .describe('Remote server systemd service action to execute.'),
+})
+
+export const javaDiagnoseSchema = toolObject('java_diagnose', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const javaInstallSchema = toolObject('java_install', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    majorVersion: z
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe('Optional Java major version override (e.g. 17 or 21). Omit to install the version required by the instance.'),
+})
+
+export const instanceDiagnoseSchema = toolObject('instance_diagnose', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const instanceRepairSchema = toolObject('instance_repair', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const modDependenciesCheckSchema = toolObject('mod_dependencies_check', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const modDependenciesInstallSchema = toolObject('mod_dependencies_install', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const modUnusedScanSchema = toolObject('mod_unused_scan', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+const modUpdatePolicySchema = z
+  .enum(['modrinth', 'curseforge', 'curseforgeOnly', 'modrinthOnly'])
+  .optional()
+  .describe('Provider priority policy for mod update checks. Defaults to "modrinth".')
+
+export const modUpdateCheckSchema = toolObject('mod_update_check', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    policy: modUpdatePolicySchema,
+    skipVersion: z
+      .boolean()
+      .optional()
+      .describe('When true, skip mods whose current file already targets a different Minecraft version.'),
+    releaseOnly: z
+      .boolean()
+      .optional()
+      .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
+})
+
+export const modUpdateStageSchema = toolObject('mod_update_stage', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    policy: modUpdatePolicySchema,
+    skipVersion: z
+      .boolean()
+      .optional()
+      .describe('When true, skip mods whose current file already targets a different Minecraft version.'),
+    releaseOnly: z
+      .boolean()
+      .optional()
+      .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
 })
 
 const aliases: Record<string, Record<string, string>> = {

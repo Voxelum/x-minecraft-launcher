@@ -118,7 +118,52 @@ describe('Agent URL and key editing', () => {
     const { settings, service, keys } = await setup()
     settings.model.value = ''
     await settings.flush()
-    expect(service.setProviderSettings).toHaveBeenLastCalledWith({ endpoint: '', model: '' })
+    expect(service.setProviderSettings).toHaveBeenLastCalledWith({
+      endpoint: '',
+      model: '',
+      api: 'openai-completions',
+    })
     expect(keys.size).toBe(0)
+  })
+
+  it('does not flash configured to false during refreshStatus after initial load', async () => {
+    const { settings, service } = await setup('https://a.test/v1')
+    await settings.setApiKey('key-a')
+    expect(settings.configured.value).toBe(true)
+
+    let release!: () => void
+    const original = service.getProviderSettings.getMockImplementation()!
+    service.getProviderSettings.mockImplementationOnce(async () => {
+      await new Promise<void>(resolve => { release = resolve })
+      return original()
+    })
+
+    const refreshing = settings.refreshStatus()
+    await vi.waitFor(() => expect(release).toBeTypeOf('function'))
+    // While refreshStatus IPC is in flight, configured must remain true (no UI flash).
+    expect(settings.configured.value).toBe(true)
+    release()
+    await refreshing
+    expect(settings.configured.value).toBe(true)
+  })
+
+  it('exposes api defaulting to openai-completions and persists non-default api', async () => {
+    const { settings, service } = await setup('https://a.test/v1')
+    expect(settings.api.value).toBe('openai-completions')
+    expect(settings.resolvedApi.value).toBe('openai-completions')
+    settings.api.value = 'anthropic-messages'
+    await settings.flush()
+    expect(service.setProviderSettings).toHaveBeenLastCalledWith({
+      endpoint: 'https://a.test/v1',
+      model: 'test-model',
+      api: 'anthropic-messages',
+    })
+    settings.api.value = 'openai-completions'
+    await settings.flush()
+    expect(service.setProviderSettings).toHaveBeenLastCalledWith({
+      endpoint: 'https://a.test/v1',
+      model: 'test-model',
+      api: 'openai-completions',
+    })
   })
 })

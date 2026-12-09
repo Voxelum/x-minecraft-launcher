@@ -1,6 +1,5 @@
-import type { AfterToolCallContext, AgentTool, AgentToolResult, BeforeToolCallContext } from '@earendil-works/pi-agent-core'
-import { Type } from '@earendil-works/pi-ai'
 import type { AgentArtifactInfo } from '@xmcl/runtime-api'
+import type { AfterToolCallContext, AgentTool, AgentToolResult, BeforeToolCallContext } from './loop'
 
 export const AGENT_TOOL_RESULT_INLINE_LIMIT = 32_000
 export const AGENT_TOOL_RESULT_PREVIEW_LIMIT = 4_000
@@ -34,31 +33,6 @@ export function textResult<T>(value: T): AgentToolResult<T> {
     content: [{ type: 'text', text: serializeAgentToolValue(value) }],
     details: value,
   }
-}
-
-/**
- * Build a flat object schema for a tool that dispatches on an `action` field.
- *
- * A `Type.Union` of per-action objects emits a bare `anyOf` with no top-level
- * `type`, which stricter OpenAI-compatible providers (DeepSeek among them)
- * reject outright with "schema must be a JSON Schema of 'type: object'". So the
- * variants are flattened into one object: `action` becomes an enum and every
- * other field is optional, with the per-action requirements described in the
- * field docs and enforced at runtime by the handler.
- */
-export function actionObjectSchema(
-  actions: string[],
-  properties: Record<string, unknown>,
-  actionDescription: string,
-) {
-  return Type.Unsafe({
-    type: 'object',
-    required: ['action'],
-    properties: {
-      action: { type: 'string', enum: actions, description: actionDescription },
-      ...properties,
-    },
-  })
 }
 
 export function normalizeAgentToolError(error: unknown): Error {
@@ -121,25 +95,45 @@ function isAgentToolResultFailure(value: unknown) {
 
 export function createAgentToolFailureGuard(tools: readonly AgentTool[]) {
   let mutatingToolFailed = false
+  const repeatedFailures = new Map<string, number>()
   const isMutating = (name: string) => tools.find(tool => tool.name === name)?.executionMode !== 'parallel'
-  const recordToolResult = (name: string, isError: boolean) => {
+  const callSignature = (name: string, args: Record<string, unknown>) =>
+    `${name}:${serializeAgentToolValue(args)}`
+
+  const recordToolResult = (name: string, args: Record<string, unknown>, isError: boolean) => {
     if (isError && isMutating(name)) mutatingToolFailed = true
+    const sig = callSignature(name, args)
+    if (isError) {
+      repeatedFailures.set(sig, (repeatedFailures.get(sig) ?? 0) + 1)
+    } else {
+      repeatedFailures.delete(sig)
+    }
   }
+
   return {
     beginToolBatch() {
       mutatingToolFailed = false
     },
     recordToolResult,
     async beforeToolCall(context: BeforeToolCallContext) {
-      if (!mutatingToolFailed || !isMutating(context.toolCall.name)) return undefined
-      return {
-        block: true,
-        reason: 'Skipped because an earlier mutating tool call in this assistant batch failed.',
+      if (mutatingToolFailed && isMutating(context.toolCall.name)) {
+        return {
+          block: true,
+          reason: 'Skipped because an earlier mutating tool call in this assistant batch failed.',
+        }
       }
+      const sig = callSignature(context.toolCall.name, context.args)
+      if ((repeatedFailures.get(sig) ?? 0) >= 3) {
+        return {
+          block: true,
+          reason: `Blocked repeated identical failing tool call "${context.toolCall.name}". Inspect the previous error and try a different approach.`,
+        }
+      }
+      return undefined
     },
     async afterToolCall(context: AfterToolCallContext) {
       const isError = context.isError || isAgentToolResultFailure(context.result.details)
-      recordToolResult(context.toolCall.name, isError)
+      recordToolResult(context.toolCall.name, context.args, isError)
       return isError === context.isError ? undefined : { isError }
     },
   }
@@ -169,8 +163,8 @@ export async function spillAgentToolResult(
     '',
     preview,
     '',
-    `Read more with vfs_read using path "${artifact.path}", offset ${preview.length}, and a limit up to 24000.`,
-    `Search it with grep: grep <pattern> ${artifact.path} (case-insensitive: grep -i <pattern> ${artifact.path})`,
+    `Read more with read({ path: "${artifact.path}", offset: ${preview.length}, limit: 24000 }).`,
+    `Search it with search({ path: "${artifact.path}", query: "<pattern>" }) (add ignoreCase: true for case-insensitive search).`,
   ].join('\n')
   return {
     ...result,
@@ -201,7 +195,7 @@ export function createAgentTools(definitions: AgentToolDefinition[]): AgentTool[
     name: definition.name,
     label: definition.label ?? definition.name.replaceAll('_', ' '),
     description: definition.description,
-    parameters: Type.Unsafe(definition.parameters),
+    parameters: definition.parameters,
     executionMode: definition.readonly ? 'parallel' : 'sequential',
     async execute(_toolCallId, args, signal) {
       return textResult(await definition.execute(args, signal))
