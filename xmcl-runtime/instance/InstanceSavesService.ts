@@ -468,7 +468,7 @@ export class InstanceSavesService extends AbstractService implements IInstanceSa
     requireString(saveName)
     requireString(destination)
 
-    const source = join(instancePath, saveName)
+    const source = isAbsolute(saveName) ? saveName : join(instancePath, 'saves', saveName)
 
     if (!this.instanceService.state.all[instancePath]) {
       throw new Error(`Cannot find managed instance ${instancePath}`)

@@ -1,10 +1,10 @@
 <template>
   <details data-testid="agent-tool-call" class="agent-tool">
-    <summary class="agent-tool__summary">
-      <v-icon size="16" class="agent-tool__chevron">chevron_right</v-icon>
-      <v-icon size="16" class="flex-shrink-0">build</v-icon>
-      <code class="agent-tool__name">{{ item.call.name }}</code>
-      <span v-if="argumentPreview" class="agent-tool__preview">{{ argumentPreview }}</span>
+      <summary class="agent-tool__summary">
+        <v-icon size="16" class="agent-tool__chevron">chevron_right</v-icon>
+        <v-icon size="16" class="flex-shrink-0">build</v-icon>
+        <code class="agent-tool__name">{{ displayName }}</code>
+        <span v-if="argumentPreview" class="agent-tool__preview">{{ argumentPreview }}</span>
       <v-spacer />
       <v-progress-circular
         v-if="!item.result"
@@ -44,10 +44,38 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const hasArguments = computed(() => Object.keys(props.item.call.arguments).length > 0)
+
+function truncatePreview(value: string, max = 110): string {
+  return value.length > max ? `${value.slice(0, max)}...` : value
+}
+
+const displayName = computed(() => {
+  const { name, arguments: args } = props.item.call
+  if (name === 'invoke_tool' && typeof args?.name === 'string' && args.name.trim()) {
+    return `invoke_tool · ${args.name.trim()}`
+  }
+  return name
+})
+
 const argumentPreview = computed(() => {
   if (!hasArguments.value) return ''
-  const value = JSON.stringify(props.item.call.arguments)
-  return value.length > 110 ? `${value.slice(0, 110)}...` : value
+  const { name, arguments: args } = props.item.call
+  if (name === 'invoke_tool') {
+    if (args.args && typeof args.args === 'object' && Object.keys(args.args as Record<string, unknown>).length > 0) {
+      return truncatePreview(JSON.stringify(args.args))
+    }
+    return ''
+  }
+  if ((name === 'read' || name === 'write') && typeof args.path === 'string' && args.path.trim()) {
+    return truncatePreview(args.path.trim())
+  }
+  if (name === 'search') {
+    const parts: string[] = []
+    if (typeof args.path === 'string' && args.path.trim()) parts.push(`[${args.path.trim()}]`)
+    if (typeof args.query === 'string' && args.query.trim()) parts.push(`"${args.query.trim()}"`)
+    if (parts.length > 0) return truncatePreview(parts.join(' '))
+  }
+  return truncatePreview(JSON.stringify(args))
 })
 const resultText = computed(() => {
   if (!props.item.result) return t('agent.toolRunning')

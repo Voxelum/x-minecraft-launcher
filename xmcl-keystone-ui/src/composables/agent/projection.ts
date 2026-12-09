@@ -71,7 +71,7 @@ export function parseAgentToolPresentation(message: AgentMessage | undefined): A
   if (!message || message.isError) return undefined
   try {
     const parsed = JSON.parse(contentText(message))
-    const presentation = parsed?.presentation
+    const presentation = parsed?.presentation ?? parsed?.data?.presentation
     if (!isMarketPresentation(presentation)) return undefined
     return {
       ...presentation,

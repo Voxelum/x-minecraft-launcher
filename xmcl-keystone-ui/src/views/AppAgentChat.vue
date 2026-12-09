@@ -1,275 +1,269 @@
 <template>
   <div data-testid="agent-dialog" class="agent-surface">
-    <!-- Disabled state -->
-    <div v-if="!available" class="agent-disabled-card">
-      <v-avatar size="72" color="warning" variant="tonal">
-        <v-icon size="40">vpn_key_off</v-icon>
-      </v-avatar>
-      <div class="text-lg font-medium">
-        {{ t('agent.notConfiguredTitle') }}
-      </div>
-      <div class="text-sm text-medium-emphasis max-w-xs">
-        {{ t('agent.accessRequiredHint') }}
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
-        <v-btn
-          color="primary"
-          variant="flat"
-          prepend-icon="workspace_premium"
-          @click="openSubscription"
-        >
-          {{ t('agent.subscribeXmcl') }}
-        </v-btn>
-        <v-btn color="primary" variant="flat" prepend-icon="settings" @click="openSettings">
-          {{ t('agent.openSettings') }}
-        </v-btn>
-      </div>
-    </div>
-
-    <!-- Transcript -->
-    <div
-      v-else
-      ref="scrollEl"
-      data-testid="agent-transcript"
-      class="agent-transcript"
-      @scroll.passive="onTranscriptScroll"
-    >
-      <div v-if="transcriptItems.length === 0 && !displayError" class="agent-empty-wrap">
-        <div class="agent-empty-card">
-          <v-icon size="48" class="mb-3 opacity-50">forum</v-icon>
-          <div class="text-sm">
-            {{ emptyHint }}
-          </div>
-          <div class="mt-4 flex flex-col gap-2">
-            <button
-              v-for="s in suggestions"
-              :key="s"
-              type="button"
-              class="suggestion-item"
-              @click="quickSend(s)"
-            >
-              {{ s }}
-            </button>
-          </div>
+      <!-- Disabled state -->
+      <div
+        v-if="!available"
+        class="agent-disabled-card"
+      >
+        <v-avatar size="72" color="warning" variant="tonal">
+          <v-icon size="40">vpn_key_off</v-icon>
+        </v-avatar>
+        <div class="text-lg font-medium">
+          {{ t('agent.notConfiguredTitle') }}
+        </div>
+        <div class="text-sm text-medium-emphasis max-w-xs">
+          {{ t('agent.accessRequiredHint') }}
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
+          <v-btn color="primary" variant="flat" prepend-icon="workspace_premium" @click="openSubscription">
+            {{ t('agent.subscribeXmcl') }}
+          </v-btn>
+          <v-btn color="primary" variant="flat" prepend-icon="settings" @click="openSettings">
+            {{ t('agent.openSettings') }}
+          </v-btn>
         </div>
       </div>
 
-      <template v-for="item in transcriptItems" :key="item.key">
-        <!-- User -->
+      <!-- Transcript -->
+      <div
+        v-else
+        ref="scrollEl"
+        data-testid="agent-transcript"
+        class="agent-transcript"
+        @scroll.passive="onTranscriptScroll"
+      >
         <div
-          v-if="item.kind === 'message' && item.message.role === 'user'"
-          class="flex justify-end"
+          v-if="transcriptItems.length === 0 && !displayError"
+          class="agent-empty-wrap"
         >
-          <div class="bubble bubble-user">
-            {{ messageText(item.message.content) }}
+          <div class="agent-empty-card">
+            <v-icon size="48" class="mb-3 opacity-50">forum</v-icon>
+            <div class="text-sm">
+              {{ emptyHint }}
+            </div>
+            <div class="mt-4 flex flex-col gap-2">
+              <button
+                v-for="s in suggestions"
+                :key="s"
+                type="button"
+                class="suggestion-item"
+                @click="quickSend(s)"
+              >
+                {{ s }}
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Assistant text -->
-        <div
-          v-else-if="
-            item.kind === 'message' &&
-            item.message.role === 'assistant' &&
-            messageText(item.message.content)
-          "
-          class="flex justify-start"
-        >
+        <template v-for="item in transcriptItems" :key="item.key">
+          <!-- User -->
+          <div v-if="item.kind === 'message' && item.message.role === 'user'" class="flex justify-end">
+            <div class="bubble bubble-user">
+              {{ messageText(item.message.content) }}
+            </div>
+          </div>
+
+          <!-- Assistant text -->
           <div
-            class="bubble bubble-assistant md-content"
-            v-html="renderAssistant(item.message.content)"
-          />
-        </div>
-
-        <div v-else-if="item.kind === 'reasoning'" class="flex justify-start">
-          <button
-            v-shared-tooltip.top="() => ({ text: item.content, ariaLabel: t('agent.reasoning') })"
-            type="button"
-            class="agent-reasoning"
-            :class="{ 'agent-reasoning--running': running && item.key === latestReasoningKey }"
+            v-else-if="item.kind === 'message' && item.message.role === 'assistant' && messageText(item.message.content)"
+            class="flex justify-start"
           >
-            <v-icon size="16">psychology</v-icon>
-            <span>{{ t('agent.reasoning') }}</span>
-          </button>
-        </div>
-
-        <div v-else-if="item.kind === 'passive'" class="flex justify-start">
-          <AgentPassiveEventCard :event="item.event" />
-        </div>
-
-        <!-- Tool call and its result -->
-        <div v-else-if="item.kind === 'tool'" class="flex justify-start">
-          <AgentToolCall :item="item" />
-        </div>
-      </template>
-
-      <!-- Live progress -->
-      <div v-if="running" class="flex justify-start">
-        <div data-testid="agent-live-status" class="agent-live-card">
-          <v-progress-circular indeterminate size="14" width="2" />
-          <span>{{ liveStatus }}</span>
-        </div>
-      </div>
-
-      <!-- User confirmation -->
-      <div v-if="confirmationShown" class="flex justify-start">
-        <div data-testid="agent-confirm-dialog" class="agent-confirm">
-          <div class="agent-confirm__header">
             <div
-              class="agent-confirm__icon"
-              :class="{ 'agent-confirm__icon--destructive': confirmationRequest?.destructive }"
-            >
-              <v-icon size="18">{{
-                confirmationRequest?.destructive ? 'delete_outline' : 'priority_high'
-              }}</v-icon>
-            </div>
-            <div class="min-w-0">
-              <div class="agent-confirm__title">
-                {{ confirmationRequest?.title || t('agent.confirmTitle') }}
-              </div>
-              <div class="agent-confirm__message">
-                {{ confirmationRequest?.message }}
-              </div>
-            </div>
-          </div>
-          <div v-if="confirmationRequest?.details?.length" class="agent-confirm__details">
-            <div
-              v-for="detail in confirmationRequest.details"
-              :key="detail"
-              class="agent-confirm__detail"
-            >
-              <v-icon size="15" class="flex-shrink-0">subdirectory_arrow_right</v-icon>
-              <code>{{ detail }}</code>
-            </div>
-          </div>
-          <div
-            v-if="confirmationRequest?.presentations?.length"
-            class="agent-confirm__presentations"
-          >
-            <AgentMarketList
-              v-for="presentation in confirmationRequest.presentations"
-              :key="presentation.source"
-              :presentation="presentation"
-              readonly
+              class="bubble bubble-assistant md-content"
+              v-html="renderAssistant(item.message.content)"
             />
           </div>
-          <div class="agent-confirm__actions">
-            <v-btn
-              data-testid="agent-confirm-cancel"
-              size="small"
-              variant="text"
-              @click="declineConfirmation"
-            >
-              {{ t('agent.confirmCancel') }}
-            </v-btn>
-            <v-btn
-              v-if="confirmationRequest?.allowAll"
-              data-testid="agent-confirm-allow-all"
-              size="small"
-              variant="text"
-              @click="allowAllConfirmations"
-            >
-              {{ t('agent.confirmAllowAll') }}
-            </v-btn>
-            <v-btn
-              data-testid="agent-confirm-accept"
-              size="small"
-              :color="confirmationRequest?.destructive ? 'error' : 'primary'"
-              variant="flat"
-              :prepend-icon="confirmationRequest?.destructive ? 'delete_outline' : 'check'"
-              @click="acceptConfirmation"
-            >
-              {{ confirmationRequest?.confirmLabel || t('agent.confirmAccept') }}
-            </v-btn>
-          </div>
-        </div>
-      </div>
 
-      <!-- Failures belong in the transcript: they are part of the conversation
-             and are easy to miss tucked into the footer. -->
-      <div v-if="displayError && !running" data-testid="agent-error" class="flex justify-start">
-        <div class="agent-error">
-          <v-icon size="small" color="error" class="agent-error__icon">error_outline</v-icon>
-          <div class="min-w-0 flex-1">
-            <div class="agent-error__title">
-              {{ t('agent.errorTitle') }}
-            </div>
-            <div class="agent-error__body">
-              {{ displayError }}
-            </div>
+          <div v-else-if="item.kind === 'reasoning'" class="flex justify-start">
+            <details
+              class="agent-reasoning"
+              :class="{ 'agent-reasoning--running': running && item.key === latestReasoningKey }"
+            >
+              <summary class="agent-reasoning__summary">
+                <v-icon size="16" class="agent-reasoning__chevron">chevron_right</v-icon>
+                <v-icon size="16" class="flex-shrink-0">psychology</v-icon>
+                <span class="agent-reasoning__title">{{ t('agent.reasoning') }}</span>
+                <span v-if="reasoningPreview(item.content)" class="agent-reasoning__preview">
+                  {{ reasoningPreview(item.content) }}
+                </span>
+                <v-spacer />
+                <v-progress-circular
+                  v-if="running && item.key === latestReasoningKey"
+                  indeterminate
+                  size="12"
+                  width="2"
+                  class="flex-shrink-0"
+                />
+              </summary>
+              <div class="agent-reasoning__body">{{ item.content }}</div>
+            </details>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <Teleport v-if="isShown" defer to="#omni-mode-specific-controls">
-      <div class="agent-mode-controls">
-        <div class="agent-mode-meta text-xs text-medium-emphasis flex min-w-0 items-center gap-2">
-          <span v-if="!available" class="agent-composer-status">{{
-            t('agent.statusDisabled')
-          }}</span>
-          <span
-            v-else-if="developerMode"
-            data-testid="agent-context-usage"
-            class="tabular-nums"
-            :title="contextUsageTitle"
+          <div v-else-if="item.kind === 'passive'" class="flex justify-start">
+            <AgentPassiveEventCard :event="item.event" />
+          </div>
+
+          <!-- Tool call and its result -->
+          <div
+            v-else-if="item.kind === 'tool'"
+            class="flex flex-col items-start w-full"
           >
-            Context {{ contextUsageLabel }}
-          </span>
-          <v-spacer />
-          <span v-if="displayError" class="text-error truncate" :title="displayError">{{
-            displayError
-          }}</span>
+            <AgentToolCall :item="item" />
+            <AgentMarketList
+              v-if="item.presentation"
+              :presentation="item.presentation"
+              class="mt-2 w-full"
+              @navigate="hide"
+            />
+          </div>
+        </template>
+
+        <!-- Live progress -->
+        <div v-if="running" class="flex justify-start">
+          <div data-testid="agent-live-status" class="agent-live-card">
+            <v-progress-circular indeterminate size="14" width="2" />
+            <span>{{ liveStatus }}</span>
+          </div>
         </div>
-        <v-btn
-          class="agent-new-conversation"
-          icon="add_comment"
-          size="small"
-          variant="text"
-          :disabled="running || !available"
-          :title="t('agent.reset')"
-          @click="startNewConversation"
-        />
-        <v-menu location="bottom end" content-class="dialog-themed-menu">
-          <template #activator="{ props: menuProps }">
+
+        <!-- User confirmation -->
+        <div v-if="confirmationShown" class="flex justify-start">
+          <div data-testid="agent-confirm-dialog" class="agent-confirm">
+            <div class="agent-confirm__header">
+              <div
+                class="agent-confirm__icon"
+                :class="{ 'agent-confirm__icon--destructive': confirmationRequest?.destructive }"
+              >
+                <v-icon size="18">{{ confirmationRequest?.destructive ? 'delete_outline' : 'priority_high' }}</v-icon>
+              </div>
+              <div class="min-w-0">
+                <div class="agent-confirm__title">
+                  {{ confirmationRequest?.title || t('agent.confirmTitle') }}
+                </div>
+                <div class="agent-confirm__message">
+                  {{ confirmationRequest?.message }}
+                </div>
+              </div>
+            </div>
+            <div v-if="confirmationRequest?.details?.length" class="agent-confirm__details">
+              <div v-for="detail in confirmationRequest.details" :key="detail" class="agent-confirm__detail">
+                <v-icon size="15" class="flex-shrink-0">subdirectory_arrow_right</v-icon>
+                <code>{{ detail }}</code>
+              </div>
+            </div>
+            <div v-if="confirmationRequest?.presentations?.length" class="agent-confirm__presentations">
+              <AgentMarketList
+                v-for="presentation in confirmationRequest.presentations"
+                :key="presentation.source"
+                :presentation="presentation"
+                readonly
+              />
+            </div>
+            <div class="agent-confirm__actions">
+              <v-btn data-testid="agent-confirm-cancel" size="small" variant="text" @click="declineConfirmation">
+                {{ t('agent.confirmCancel') }}
+              </v-btn>
+              <v-btn
+                v-if="confirmationRequest?.allowAll"
+                data-testid="agent-confirm-allow-all"
+                size="small"
+                variant="text"
+                @click="allowAllConfirmations"
+              >
+                {{ t('agent.confirmAllowAll') }}
+              </v-btn>
+              <v-btn
+                data-testid="agent-confirm-accept"
+                size="small"
+                :color="confirmationRequest?.destructive ? 'error' : 'primary'"
+                variant="flat"
+                :prepend-icon="confirmationRequest?.destructive ? 'delete_outline' : 'check'"
+                @click="acceptConfirmation"
+              >
+                {{ confirmationRequest?.confirmLabel || t('agent.confirmAccept') }}
+              </v-btn>
+            </div>
+          </div>
+        </div>
+
+        <!-- Failures belong in the transcript: they are part of the conversation
+             and are easy to miss tucked into the footer. -->
+        <div v-if="displayError && !running" data-testid="agent-error" class="flex justify-start">
+          <div class="agent-error">
+            <v-icon size="small" color="error" class="agent-error__icon">error_outline</v-icon>
+            <div class="min-w-0 flex-1">
+              <div class="agent-error__title">
+                {{ t('agent.errorTitle') }}
+              </div>
+              <div class="agent-error__body">
+                {{ displayError }}
+              </div>
+            </div>
             <v-btn
-              v-bind="menuProps"
-              class="agent-selector"
-              size="small"
+              icon="close"
+              size="x-small"
               variant="text"
-              :prepend-icon="selectedAgent === 'css' ? 'code' : 'smart_toy'"
-              append-icon="arrow_drop_down"
-              :aria-label="
-                selectedAgent === 'css' ? t('setting.customCss.assistantTitle') : t('agent.title')
-              "
-            >
-              {{
-                selectedAgent === 'css' ? t('setting.customCss.assistantTitle') : t('agent.title')
-              }}
-            </v-btn>
-          </template>
-          <v-list density="compact" nav min-width="180">
-            <v-list-item
-              data-testid="agent-switch-common"
-              prepend-icon="smart_toy"
-              :active="selectedAgent === 'common'"
-              :aria-label="t('agent.title')"
-              @click="selectedAgent = 'common'"
-            >
-              <v-list-item-title>{{ t('agent.title') }}</v-list-item-title>
-            </v-list-item>
-            <v-list-item
-              data-testid="agent-switch-css"
-              prepend-icon="code"
-              :active="selectedAgent === 'css'"
-              :aria-label="t('setting.customCss.assistantTitle')"
-              @click="selectedAgent = 'css'"
-            >
-              <v-list-item-title>{{ t('setting.customCss.assistantTitle') }}</v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-menu>
+              class="flex-shrink-0"
+              @click="dismissError"
+            />
+          </div>
+        </div>
       </div>
-    </Teleport>
+
+      <Teleport v-if="isShown" defer to="#omni-mode-specific-controls">
+        <div class="agent-mode-controls">
+          <div class="agent-mode-meta text-xs text-medium-emphasis flex min-w-0 items-center gap-2">
+            <span v-if="!available" class="agent-composer-status">{{ t('agent.statusDisabled') }}</span>
+            <span v-else-if="developerMode" data-testid="agent-context-usage" class="tabular-nums" :title="contextUsageTitle">
+              Context {{ contextUsageLabel }}
+            </span>
+          </div>
+          <v-btn
+            class="agent-new-conversation"
+            icon="add_comment"
+            size="small"
+            variant="text"
+            :disabled="running || !available"
+            :title="t('agent.reset')"
+            @click="startNewConversation"
+          />
+          <v-menu location="bottom end">
+            <template #activator="{ props: menuProps }">
+              <v-btn
+                v-bind="menuProps"
+                class="agent-selector"
+                size="small"
+                variant="text"
+                :prepend-icon="selectedAgent === 'css' ? 'code' : 'smart_toy'"
+                append-icon="arrow_drop_down"
+                :aria-label="selectedAgent === 'css' ? t('setting.customCss.assistantTitle') : t('agent.title')"
+              >
+                {{ selectedAgent === 'css' ? t('setting.customCss.assistantTitle') : t('agent.title') }}
+              </v-btn>
+            </template>
+            <v-list density="compact" nav min-width="180">
+              <v-list-item
+                data-testid="agent-switch-common"
+                prepend-icon="smart_toy"
+                :active="selectedAgent === 'common'"
+                :aria-label="t('agent.title')"
+                @click="selectedAgent = 'common'"
+              >
+                <v-list-item-title>{{ t('agent.title') }}</v-list-item-title>
+              </v-list-item>
+              <v-list-item
+                data-testid="agent-switch-css"
+                prepend-icon="code"
+                :active="selectedAgent === 'css'"
+                :aria-label="t('setting.customCss.assistantTitle')"
+                @click="selectedAgent = 'css'"
+              >
+                <v-list-item-title>{{ t('setting.customCss.assistantTitle') }}</v-list-item-title>
+              </v-list-item>
+            </v-list>
+          </v-menu>
+      </div>
+      </Teleport>
   </div>
 </template>
 
@@ -286,7 +280,6 @@ import { useAgentChatStatus, usePendingAgentKind } from '@/composables/agentChat
 import { useMarkdown } from '@/composables/markdown'
 import { useOmniDialog } from '@/composables/omniDialog'
 import { kSettingsState } from '@/composables/setting'
-import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { computed, nextTick, ref, watch } from 'vue'
 import type { AgentContentPart as ContentPart } from '@xmcl/runtime-api'
@@ -308,20 +301,16 @@ const activeAgent = computed(() => (selectedAgent.value === 'css' ? cssAgent : c
 
 const available = computed(() => activeAgent.value.available.value)
 const running = computed(() => activeAgent.value.running.value)
-const anyRunning = computed(() => commonAgent.running.value || cssAgent.running.value)
 const runError = computed(() => activeAgent.value.runError.value)
 const messages = computed(() => activeAgent.value.messages.value)
 const events = computed(() => activeAgent.value.events.value)
 const contextUsage = computed(() => activeAgent.value.contextUsage.value)
 const developerMode = computed(() => settingsState.value?.developerMode ?? false)
-const numberFormat = new Intl.NumberFormat('en-US', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-})
+const numberFormat = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 })
 const contextUsageLabel = computed(() => {
   const { usedTokens, contextWindow } = contextUsage.value
   const used = usedTokens ? numberFormat.format(usedTokens) : '—'
-  const percent = usedTokens ? ` (${Math.round((usedTokens / contextWindow) * 100)}%)` : ''
+  const percent = usedTokens ? ` (${Math.round(usedTokens / contextWindow * 100)}%)` : ''
   return `${used} / ${numberFormat.format(contextWindow)}${percent}`
 })
 const contextUsageTitle = computed(() => {
@@ -351,7 +340,9 @@ watch(isShown, async (visible, wasVisible) => {
     selectedAgent.value = 'css'
   } else {
     selectedAgent.value = 'common'
-    await commonAgent.loadConversationForCurrentInstance()
+    if (!commonAgent.running.value) {
+      await commonAgent.loadConversationForCurrentInstance()
+    }
   }
   followTranscript.value = true
   await nextTick()
@@ -359,9 +350,7 @@ watch(isShown, async (visible, wasVisible) => {
 })
 
 const transcriptItems = computed(() => projectAgentTranscript(messages.value))
-const latestReasoningKey = computed(
-  () => transcriptItems.value.findLast((item) => item.kind === 'reasoning')?.key,
-)
+const latestReasoningKey = computed(() => transcriptItems.value.findLast(item => item.kind === 'reasoning')?.key)
 const {
   request: confirmationRequest,
   shown: confirmationShown,
@@ -370,39 +359,62 @@ const {
   decline: declineConfirmation,
 } = useAgentConfirmation()
 
+function formatToolCallLabel(name: string, args: Record<string, unknown> | undefined): string {
+  if (name === 'invoke_tool' && typeof args?.name === 'string' && args.name.trim()) {
+    return args.name.trim()
+  }
+  if ((name === 'read' || name === 'write' || name === 'search') && typeof args?.path === 'string' && args.path.trim()) {
+    return `${name} ${args.path.trim()}`
+  }
+  return name
+}
+
+function reasoningPreview(content: string): string {
+  const firstLine = content.trim().split('\n')[0]?.trim() ?? ''
+  return firstLine.length > 90 ? `${firstLine.slice(0, 90)}...` : firstLine
+}
+
 const liveStatus = computed(() => {
   for (let i = events.value.length - 1; i >= 0; i--) {
     const e = events.value[i]
-    if (e.type === 'tool_start' && e.toolCall)
-      return t('agent.callingTool', { name: e.toolCall.name })
+    if (e.type === 'tool_start' && e.toolCall) {
+      return t('agent.callingTool', { name: formatToolCallLabel(e.toolCall.name, e.toolCall.arguments) })
+    }
     if (e.type === 'tool_end' || e.type === 'message_delta') return t('agent.thinking')
   }
   return t('agent.thinking')
 })
 const displayError = computed(() => lastError.value || runError.value)
+function dismissError() {
+  lastError.value = ''
+  activeAgent.value.runError.value = ''
+}
 
-const suggestions = computed(() =>
-  selectedAgent.value === 'css'
-    ? [t('setting.customCss.assistantSuggestion1'), t('setting.customCss.assistantSuggestion2')]
-    : [t('agent.suggestion1'), t('agent.suggestion2'), t('agent.suggestion3')],
-)
+const suggestions = computed(() => (selectedAgent.value === 'css'
+  ? [
+    t('setting.customCss.assistantSuggestion1'),
+    t('setting.customCss.assistantSuggestion2'),
+  ]
+  : [
+    t('agent.suggestion1'),
+    t('agent.suggestion2'),
+    t('agent.suggestion3'),
+  ]))
 
-const emptyHint = computed(() =>
-  selectedAgent.value === 'css' ? t('setting.customCss.assistantHint') : t('agent.emptyHint'),
-)
+const emptyHint = computed(() => (selectedAgent.value === 'css'
+  ? t('setting.customCss.assistantHint')
+  : t('agent.emptyHint')))
 
-// Clear any transient error when switching agents.
-watch(selectedAgent, () => {
+// Clear any transient error and reload conversation when switching agents.
+watch(selectedAgent, async (agent) => {
   lastError.value = ''
   followTranscript.value = true
+  if (agent === 'common') {
+    await commonAgent.loadConversationForCurrentInstance().catch(() => undefined)
+  }
+  await nextTick()
+  scrollTranscriptToBottom()
 })
-watch(
-  anyRunning,
-  (value) => {
-    chatStatus.running.value = value
-  },
-  { immediate: true },
-)
 
 function messageText(content: string | ContentPart[] | null | undefined): string {
   if (!content) return ''
@@ -431,16 +443,16 @@ function quickSend(text: string) {
   onSend()
 }
 
-function hide() {
-  isShown.value = false
-}
-function startNewConversation() {
-  activeAgent.value.reset()
+function hide() { isShown.value = false }
+async function startNewConversation() {
   lastError.value = ''
+  try {
+    await activeAgent.value.reset()
+  } catch (err) {
+    lastError.value = err instanceof Error ? err.message : String(err)
+  }
 }
-function abort() {
-  activeAgent.value.abort()
-}
+function abort() { activeAgent.value.abort() }
 
 defineExpose({
   available,
@@ -477,13 +489,13 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   await nextTick()
   if (followTranscript.value) scrollTranscriptToBottom()
 })
+
 </script>
 
 <style scoped>
 .bubble {
   max-width: 100%;
   min-width: 0;
-  user-select: text;
   padding: 9px 13px;
   border-radius: 12px;
   font-size: 13px;
@@ -508,29 +520,69 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   max-width: 95%;
 }
 .agent-reasoning {
-  display: inline-flex;
+  width: 100%;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
+  border-left: 2px solid rgba(var(--v-theme-primary), 0.5);
+  border-radius: 8px;
+  background: rgba(var(--v-theme-on-surface), 0.03);
+  overflow: hidden;
+}
+.agent-reasoning--running {
+  border-left-color: rgb(var(--v-theme-primary));
+}
+.agent-reasoning__summary {
+  display: flex;
   align-items: center;
+  min-height: 32px;
   gap: 6px;
-  min-height: 30px;
-  padding: 4px 8px;
-  border: 0;
-  border-left: 2px solid rgba(var(--v-theme-primary), 0.45);
-  background: transparent;
+  padding: 3px 8px;
   color: rgba(var(--v-theme-on-surface), 0.72);
-  cursor: pointer;
   font-size: 12px;
   font-weight: 500;
-  text-align: left;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
 }
-.agent-reasoning:hover,
-.agent-reasoning:focus-visible,
-.agent-reasoning--running {
+.agent-reasoning__summary::-webkit-details-marker {
+  display: none;
+}
+.agent-reasoning__summary:hover,
+.agent-reasoning--running .agent-reasoning__summary {
   color: rgb(var(--v-theme-primary));
-  background: rgba(var(--v-theme-primary), 0.08);
 }
-.agent-reasoning:focus-visible {
-  outline: 2px solid rgba(var(--v-theme-primary), 0.6);
-  outline-offset: 2px;
+.agent-reasoning__chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.agent-reasoning[open] .agent-reasoning__chevron {
+  transform: rotate(90deg);
+}
+.agent-reasoning__title {
+  flex-shrink: 0;
+}
+.agent-reasoning__preview {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(var(--v-theme-on-surface), 0.5);
+  font-size: 11px;
+  font-weight: 400;
+}
+.agent-reasoning[open] .agent-reasoning__preview {
+  display: none;
+}
+.agent-reasoning__body {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  color: rgba(var(--v-theme-on-surface), 0.78);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
 }
 .md-content {
   white-space: normal;
@@ -564,18 +616,10 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   font-weight: 600;
   line-height: 1.3;
 }
-.md-content :deep(h1) {
-  font-size: 1.25em;
-}
-.md-content :deep(h2) {
-  font-size: 1.15em;
-}
-.md-content :deep(h3) {
-  font-size: 1.05em;
-}
-.md-content :deep(h4) {
-  font-size: 1em;
-}
+.md-content :deep(h1) { font-size: 1.25em; }
+.md-content :deep(h2) { font-size: 1.15em; }
+.md-content :deep(h3) { font-size: 1.05em; }
+.md-content :deep(h4) { font-size: 1em; }
 .md-content :deep(code) {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.85em;
@@ -682,9 +726,9 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
 }
 .agent-empty-card,
 .agent-disabled-card {
-  background: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
-  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
-  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
+  background: var(--surface-dialog-bg, var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface)))));
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur, var(--blur-dialog, var(--blur-card, 0px))));
+  backdrop-filter: blur(var(--surface-dialog-blur, var(--blur-dialog, var(--blur-card, 0px))));
 }
 .agent-mode-controls {
   display: flex;
@@ -743,10 +787,9 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
-  justify-content: safe center;
+  justify-content: center;
   gap: 16px;
   padding: 32px;
-  overflow-y: auto;
   text-align: center;
 }
 .agent-live-card {

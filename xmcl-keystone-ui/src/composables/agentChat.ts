@@ -1,9 +1,27 @@
-import { computed, onMounted, onUnmounted, ref, type Ref } from 'vue'
+import { computed, onMounted, onScopeDispose, onUnmounted, ref, reactive, type Ref } from 'vue'
 import { useAgentConfirmation } from './agent/confirm'
 import { useAgentSettings } from './agent/settings'
 import { useOmniDialog } from './omniDialog'
 
-const agentChatRunning = ref(false)
+const runningSessions = reactive(new Set<Ref<boolean>>())
+const agentChatRunning = computed(() => {
+  for (const r of runningSessions) {
+    if (r.value) return true
+  }
+  return false
+})
+
+/**
+ * Register a reactive `running` ref from an agent session so global UI
+ * indicators (like sidebar spinners) reflect active runs even when
+ * `AppAgentChat` is not mounted. Automatically unregisters on scope dispose.
+ */
+export function registerAgentRunning(runningRef: Ref<boolean>) {
+  runningSessions.add(runningRef)
+  onScopeDispose(() => {
+    runningSessions.delete(runningRef)
+  })
+}
 // Which agent the chat surface should select the next time it transitions
 // from hidden to shown; consumed and reset by AppAgentChat's open watcher.
 const pendingAgentKind = ref<'common' | 'css'>('common')

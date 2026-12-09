@@ -28,7 +28,7 @@ export async function includeAs(zipFile: ZipFile, realPath: string, zipPath = ''
     if (zipPath !== '') {
       zipFile.addEmptyDirectory(zipPath)
     }
-    await Promise.all(files.map(name => includeAs(zipFile, join(realPath, name), `${zipPath}/${name}`)))
+    await Promise.all(files.map(name => includeAs(zipFile, join(realPath, name), zipPath ? `${zipPath}/${name}` : name)))
   } else if (fstat.isFile()) {
     zipFile.addFile(realPath, zipPath)
   }
