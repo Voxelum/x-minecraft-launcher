@@ -2342,6 +2342,16 @@ shaderPack:
   dropHint: Importer un pack de shaders
   searchHint: Rechercher des packs de shaders sur Modrinth et CurseForge
   selectSearchHint: Rechercher et sélectionner un pack de shaders
+  translate:
+    badge: "Traduit"
+    dirInstance: "cette instance"
+    dirShared: "cette instance et le dossier partagé"
+    shareLinkedHint: "Cette instance partage déjà son dossier shaderpacks ; la copie y est enregistrée directement."
+    shareLocalHint: "Décoché — la copie est enregistrée uniquement dans le dossier shaderpacks de cette instance."
+    shareNotLinkedHint: "Coché — une copie supplémentaire est créée dans le dossier partagé pour les autres instances ; cette instance l'affiche toujours."
+    shareTitle: "Partager le pack de shaders traduit"
+    writtenTo: "{file} créé dans {dir} avec {count} nouvelles traductions"
+    disclosure: "Le démarrage envoie les entrées de langue manquantes du pack de shaders à votre fournisseur d'IA configuré. L'original reste inchangé. Sélectionnez le ZIP traduit dans le jeu pour l'utiliser. Une nouvelle traduction écrase la copie portant le même nom."
 shared:
   collapse: Réduire
   expand: Développer
@@ -2365,6 +2375,7 @@ shared:
   installed: Installé
   keepSelected: Garder la sélection
   manage: Gérer les
+  more: "Plus"
   name: Nom
   next: Suivant
   'no': Non
@@ -2374,6 +2385,7 @@ shared:
   refresh: Rafraîchir
   remove: Enlever
   search: Recherche
+  select: "Sélectionner"
   server: Serveur
   showInFolder: Afficher dans le dossier
   skipForNow: Passer pour l'instant

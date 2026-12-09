@@ -2223,6 +2223,16 @@ shaderPack:
   'off': 'Off'
   noLocalPacksFound: Geen lokale shaderpacks gevonden die overeenkomen met je zoekopdracht.
   noPacksInstalled: Je hebt geen shaderpacks geïnstalleerd.
+  translate:
+    badge: "Vertaald"
+    dirInstance: "deze instantie"
+    dirShared: "deze instantie en de gedeelde map"
+    shareLinkedHint: "Deze instantie deelt haar shaderpacks-map al; de kopie wordt daar direct opgeslagen."
+    shareLocalHint: "Uitgevinkt — de kopie wordt alleen in de shaderpacks-map van deze instantie opgeslagen."
+    shareNotLinkedHint: "Aangevinkt — er wordt een extra kopie gemaakt in de gedeelde map voor andere instanties; deze instantie blijft hem ook tonen."
+    shareTitle: "Vertaald shaderpakket delen"
+    writtenTo: "{file} aangemaakt in {dir} met {count} nieuwe vertalingen"
+    disclosure: "Bij het starten worden ontbrekende taalregels van het shaderpakket naar je geconfigureerde AI-provider gestuurd. Het origineel blijft ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam."
 shared:
   collapse: Inklappen
   expand: Uitklappen
@@ -2246,6 +2256,7 @@ shared:
   installed: Geïnstalleerd
   keepSelected: Geselecteerde Behouden
   manage: Beheren
+  more: "Meer"
   name: Naam
   next: Volgende
   'no': Nee
@@ -2255,6 +2266,7 @@ shared:
   refresh: Vernieuwen
   remove: Verwijderen
   search: Zoekopdracht
+  select: "Selecteren"
   server: Server
   showInFolder: In map tonen
   skipForNow: Nu Overslaan

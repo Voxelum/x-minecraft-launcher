@@ -2396,6 +2396,16 @@ shaderPack:
   showDirectory: 顯示光影資料夾
   showFile: 喺資料夾中顯示此光影包
   'off': 'Off'
+  translate:
+    badge: "譯製"
+    dirInstance: "本實例"
+    dirShared: "本實例與共享目錄"
+    shareLinkedHint: "該實例已開啟目錄共享，譯製包會直接寫入共享目錄。"
+    shareLocalHint: "不剔選時只儲存到本實例光影目錄，其他實例睇唔到。"
+    shareNotLinkedHint: "剔選後會喺共享目錄額外生成一份，其他實例都用到；本實例列表同樣會顯示。"
+    shareTitle: "是否將譯製光影進行目錄共享"
+    writtenTo: "已喺{dir}建立 {file}，新增 {count} 條譯文"
+    disclosure: "開始後會將光影包入面待補齊嘅語言條目傳送畀你設定嘅 AI 服務商。原包唔會修改，請喺遊戲入面揀譯製 ZIP。重複翻譯會覆蓋同名譯製包。"
 shared:
   collapse: 收合
   expand: 展開
@@ -2424,6 +2434,7 @@ shared:
   installed: 已安裝
   keepSelected: 保持選擇
   manage: 管理
+  more: "更多"
   name: 名稱
   next: 下一步
   'no': 否
@@ -2434,6 +2445,7 @@ shared:
   remove: 移除
   save: 儲存
   search: 搜尋
+  select: "選擇"
   server: 伺服器
   showInFolder: 在資料夾中顯示
   skipForNow: 暫時跳過

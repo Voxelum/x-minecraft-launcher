@@ -7,10 +7,14 @@ import { pipeline } from 'stream/promises'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { ZipFile } from 'yazl'
 import {
+  TRANSLATION_MARKER_PATH,
+  buildTranslatedPackName,
+  isTranslatedPackName,
   listShaderPackLangEntries,
   readShaderPackLangBuffer,
   resolveShaderLangTargetPath,
   toMcLangCode,
+  toSourcePackName,
   writeShaderPackLangBuffer,
 } from './shaderPackZip'
 
@@ -148,6 +152,50 @@ describe('shaderPackZip', () => {
     const copy = await readFile(outputPath)
     await expect(write('a=三')).rejects.toThrow(/already exists/)
     expect(await readFile(outputPath)).toEqual(copy)
+    expect((await readdir(root)).sort()).toEqual(['pack.zip', 'translated.zip'])
+  })
+
+  it('builds and recognizes translated pack names', () => {
+    expect(buildTranslatedPackName('Photon v1.zip', 'zh-CN')).toBe('Photon v1.translated-zh_cn.zip')
+    expect(isTranslatedPackName('Photon v1.translated-zh_cn.zip')).toBe(true)
+    expect(isTranslatedPackName('Photon v1.zip')).toBe(false)
+    expect(toSourcePackName('Photon v1.translated-zh_cn.zip')).toBe('Photon v1.zip')
+  })
+
+  it('writes and replaces the translation marker', async () => {
+    const packPath = await createPack({
+      'shaders/lang/en_US.lang': 'a=1\n',
+      [TRANSLATION_MARKER_PATH]: '{"old":true}',
+    })
+    const outputPath = join(root, 'translated.zip')
+    await writeShaderPackLangBuffer(packPath, outputPath, 'shaders/lang/zh_CN.lang', Buffer.from('a=一\n'), undefined, [
+      { path: TRANSLATION_MARKER_PATH, content: Buffer.from('{"new":true}') },
+    ])
+
+    const entries = await readPackEntries(outputPath)
+    expect(entries[TRANSLATION_MARKER_PATH]).toBe('{"new":true}')
+    expect(entries['shaders/lang/en_US.lang']).toBe('a=1\n')
+  })
+
+  it('overwrites the same translated copy when requested', async () => {
+    const packPath = await createPack({ 'shaders/lang/en_US.lang': 'a=1\n' })
+    const outputPath = join(root, 'translated.zip')
+    const write = (value: string, marker?: string) => writeShaderPackLangBuffer(
+      packPath,
+      outputPath,
+      'shaders/lang/zh_CN.lang',
+      Buffer.from(value),
+      undefined,
+      marker ? [{ path: TRANSLATION_MARKER_PATH, content: Buffer.from(marker) }] : [],
+      true,
+    )
+    await write('a=一', '{"version":1}')
+    await write('a=二', '{"version":2}')
+
+    const entries = await readPackEntries(outputPath)
+    expect(entries['shaders/lang/zh_CN.lang']).toBe('a=二')
+    expect(entries[TRANSLATION_MARKER_PATH]).toBe('{"version":2}')
+    // 覆盖模式不应留下旧副本或备份
     expect((await readdir(root)).sort()).toEqual(['pack.zip', 'translated.zip'])
   })
 

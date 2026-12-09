@@ -2162,6 +2162,16 @@ shaderPack:
   noLocalPacksFound: 검색어와 일치하는 로컬 셰이더 팩을 찾을 수 없습니다.
   noPacksInstalled: 설치된 셰이더 팩이 없습니다.
   'off': 'Off'
+  translate:
+    badge: "번역됨"
+    dirInstance: "이 인스턴스"
+    dirShared: "이 인스턴스와 공유 폴더"
+    shareLinkedHint: "이 인스턴스는 이미 shaderpacks 폴더를 공유 중이므로 복사본이 해당 폴더에 직접 저장됩니다."
+    shareLocalHint: "선택 해제 — 복사본이 이 인스턴스의 shaderpacks 폴더에만 저장됩니다."
+    shareNotLinkedHint: "선택 — 다른 인스턴스에서도 사용할 수 있도록 공유 폴더에 추가 복사본을 만듭니다. 이 인스턴스 목록에도 계속 표시됩니다."
+    shareTitle: "번역된 셰이더 팩 공유 폴더에 공유"
+    writtenTo: "{dir}에 {count}개의 새 번역으로 {file} 생성됨"
+    disclosure: "시작하면 셰이더 팩의 누락된 언어 항목이 설정된 AI 제공업체로 전송됩니다. 원본은 변경되지 않습니다. 게임에서 번역된 ZIP을 선택해 사용하세요. 다시 번역하면 같은 이름의 복사본을 덮어씁니다."
 shared:
   collapse: 접기
   expand: 펼치기
@@ -2184,6 +2194,7 @@ shared:
   installed: 설치됨
   keepSelected: 선택된 것 유지
   manage: 관리
+  more: "더 보기"
   name: 이름
   next: 다음
   'no': 아니오
@@ -2193,6 +2204,7 @@ shared:
   refresh: 새로고침
   remove: 제거
   search: 찾다
+  select: "선택"
   server: 서버
   showInFolder: 폴더에서 보기
   skipForNow: 지금은 건너뛰기

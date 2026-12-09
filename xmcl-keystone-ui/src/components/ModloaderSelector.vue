@@ -167,7 +167,8 @@ const loaders = [
   { id: 'forge', name: 'Forge', icon: BuiltinImages.forge },
   { id: 'fabric', name: 'Fabric', icon: BuiltinImages.fabric },
   { id: 'quilt', name: 'Quilt', icon: BuiltinImages.quilt },
-  { id: 'neoforge', name: 'NeoForged', icon: BuiltinImages.neoForged },
+  // NeoForge 是品牌名；runtime.neoForged / BuiltinImages.neoForged 才是 XMCL 的字段与图标 key，不能改
+  { id: 'neoforge', name: 'NeoForge', icon: BuiltinImages.neoForged },
   { id: 'optifine', name: 'OptiFine', icon: BuiltinImages.optifine },
   { id: 'labymod', name: 'LabyMod', icon: BuiltinImages.labyMod },
 ]

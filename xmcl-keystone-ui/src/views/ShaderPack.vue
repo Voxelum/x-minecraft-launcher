@@ -201,7 +201,7 @@
                 <AvatarChip
                   :avatar="BuiltinImages.neoForged"
                   small
-                  text="Neoforge"
+                  text="NeoForge"
                 />
                 <AvatarChip
                   :avatar="BuiltinImages.quilt"
@@ -264,7 +264,7 @@
                 <AvatarChip
                   :avatar="BuiltinImages.neoForged"
                   small
-                  text="Neoforge"
+                  text="NeoForge"
                 />
               </v-list-item-action>
             </v-list-item>

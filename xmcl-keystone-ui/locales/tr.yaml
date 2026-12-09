@@ -2167,6 +2167,16 @@ shaderPack:
   noLocalPacksFound: Aramanızla eşleşen yerel gölgelendirici paketi bulunamadı.
   noPacksInstalled: Hiç gölgelendirici paketiniz yüklü değil.
   'off': 'Off'
+  translate:
+    badge: "Çevrildi"
+    dirInstance: "bu örnekte"
+    dirShared: "bu örnekte ve paylaşılan klasörde"
+    shareLinkedHint: "Bu örnek shaderpacks klasörünü zaten paylaşıyor; kopya doğrudan oraya yazılır."
+    shareLocalHint: "İşaretli değil — kopya yalnızca bu örneğin shaderpacks klasörüne kaydedilir."
+    shareNotLinkedHint: "İşaretli — diğer örnekler için paylaşılan klasörde ek bir kopya oluşturulur; bu örnek de onu listelemeye devam eder."
+    shareTitle: "Çevrilmiş shader paketini paylaş"
+    writtenTo: "{dir} konumunda {count} yeni çeviriyle {file} oluşturuldu"
+    disclosure: "Başlatıldığında shader paketindeki eksik dil girdileri yapılandırdığınız yapay zeka sağlayıcısına gönderilir. Orijinal dosya değişmeden kalır. Kullanmak için oyunda çevrilmiş ZIP dosyasını seçin. Tekrar çevirmek aynı adlı kopyanın üzerine yazar."
 shared:
   collapse: Daralt
   expand: Genişlet
@@ -2190,6 +2200,7 @@ shared:
   installed: Yüklü
   keepSelected: Seçileni Tut
   manage: Yönet
+  more: "Daha fazla"
   name: İsim
   next: İleri
   'no': Hayır
@@ -2199,6 +2210,7 @@ shared:
   refresh: Yenile
   remove: Kaldır
   search: Aramak
+  select: "Seç"
   server: Sunucu
   skipForNow: Şimdilik atla
   upgrade: Yükselt

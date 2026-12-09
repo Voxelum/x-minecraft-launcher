@@ -2225,6 +2225,16 @@ shaderPack:
   'off': 'OFF'
   noLocalPacksFound: NO LOCAL SHADR PACKS FOUND MATCHIN SEARCH.
   noPacksInstalled: U DONT HAZ ANY SHADR PACKS INSTALLED.
+  translate:
+    badge: "Tranzlated"
+    dirInstance: "dis instance"
+    dirShared: "dis instance an teh shared foldr"
+    shareLinkedHint: "Dis instance alredi sharez itz shaderpacks foldr; teh copy goez strait dere."
+    shareLocalHint: "Unchekd — teh copy iz saved only in dis instance's shaderpacks foldr."
+    shareNotLinkedHint: "Chekd — an extra copy iz made in teh shared foldr fur othr instancez; dis instance stil listz it."
+    shareTitle: "Share teh tranzlated shader pak"
+    writtenTo: "Made {file} in {dir} wif {count} new tranzlashunz"
+    disclosure: "Startin sendz missin shader-pak lang entriez to ur configured AI providr. Original stayz untouchd. Pick teh tranzlated ZIP in game to uze it. Tranzlatin again overwrites teh copy wif teh same name."
 shared:
   collapse: COLLAPSE
   expand: EXPAND
@@ -2249,6 +2259,7 @@ shared:
   installed: INSTALLED
   keepSelected: KEEP SELECTED
   manage: MANAG
+  more: "Moar"
   name: NAME
   next: NEXT
   'no': 'NO'
@@ -2258,6 +2269,7 @@ shared:
   refresh: REFRESH
   remove: REMOVE
   search: SEARCH
+  select: "Pick"
   server: SERVR
   skipForNow: SKIP FUR NAO
   upgrade: UPGRAYDD
