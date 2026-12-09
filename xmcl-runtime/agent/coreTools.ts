@@ -518,14 +518,36 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
           return { path: 'launches', launches: await controlDeps.port.listLaunches(instanceId) }
         }
         if (normalized.startsWith('launches/')) {
-          if (!controlDeps.port.readLaunchEvidence) return { ok: false, error: 'Launch evidence is unavailable.' }
-          const rest = normalized.slice('launches/'.length).split('/')
+          const rest = normalized.slice('launches/'.length).split('/').filter(Boolean)
           const launchId = rest[0]!
-          const evidence = (rest[1] ?? 'summary.json') as any
+          const evidenceName = rest[1]
+          if (!evidenceName || evidenceName === 'summary.json') {
+            if (!controlDeps.port.listLaunches) return { ok: false, error: 'Launch history is unavailable.' }
+            const launches = await controlDeps.port.listLaunches(instanceId)
+            const target = launchId === 'latest'
+              ? launches[0]
+              : launches.find(l => l.launchId === launchId)
+            if (!target) {
+              return { ok: false, error: `Launch not found: ${launchId}` }
+            }
+            return {
+              path: evidenceName ? `launches/${target.launchId}/summary.json` : `launches/${target.launchId}`,
+              launch: target,
+            }
+          }
+          if (!controlDeps.port.readLaunchEvidence) return { ok: false, error: 'Launch evidence is unavailable.' }
+          if (
+            evidenceName !== 'game.log'
+            && evidenceName !== 'debug.log'
+            && evidenceName !== 'crash-report.txt'
+            && evidenceName !== 'launcher-output.log'
+          ) {
+            return { ok: false, error: `Unknown launch evidence: ${evidenceName}` }
+          }
           return controlDeps.port.readLaunchEvidence({
             instanceId,
             launchId,
-            evidence,
+            evidence: evidenceName,
             tailLines: args.tailLines,
           })
         }

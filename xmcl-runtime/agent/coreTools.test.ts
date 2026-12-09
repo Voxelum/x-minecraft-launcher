@@ -96,6 +96,23 @@ describe('coreTools', () => {
         memory: { totalBytes: 16e9, freeBytes: 8e9 },
       })),
       listLocalVersions: vi.fn(async () => [{ id: '1.21.1-fabric', minecraft: '1.21.1' } as any]),
+      listLaunches: vi.fn(async () => [{
+        launchId: 'launch-1',
+        side: 'client',
+        version: '1.21.1-fabric',
+        state: 'exited',
+        exitCode: 1,
+        startedAt: 1700000000000,
+        endedAt: 1700000005000,
+        evidenceFiles: ['game.log', 'launcher-output.log'],
+      }]),
+      readLaunchEvidence: vi.fn(async ({ launchId, evidence }) => ({
+        launchId: launchId === 'latest' ? 'launch-1' : launchId,
+        evidence,
+        lines: ['[INFO] Game started'],
+        truncated: false,
+        returned: 1,
+      })),
     } as unknown as LauncherPort
 
     const controlDeps: ControlDeps = {
@@ -248,5 +265,26 @@ describe('coreTools', () => {
     const configList = JSON.parse((await read.execute('3', { path: 'config' })).content[0]!.text)
     expect(configList.path).toBe('config')
     expect(configList.entries.some((e: any) => e.name === 'example.toml')).toBe(true)
+  })
+
+  test('read resolves launches/latest, launches/<id>/summary.json, and launch evidence files', async () => {
+    const { byName } = createHarness()
+    const read = byName.get('read')!
+
+    const latest = JSON.parse((await read.execute('1', { path: 'launches/latest' })).content[0]!.text)
+    expect(latest.path).toBe('launches/launch-1')
+    expect(latest.launch.evidenceFiles).toEqual(['game.log', 'launcher-output.log'])
+
+    const summary = JSON.parse((await read.execute('2', { path: 'launches/launch-1/summary.json' })).content[0]!.text)
+    expect(summary.path).toBe('launches/launch-1/summary.json')
+    expect(summary.launch.launchId).toBe('launch-1')
+
+    const gameLog = JSON.parse((await read.execute('3', { path: 'launches/latest/game.log' })).content[0]!.text)
+    expect(gameLog.evidence).toBe('game.log')
+    expect(gameLog.lines).toEqual(['[INFO] Game started'])
+
+    const bad = JSON.parse((await read.execute('4', { path: 'launches/latest/unknown.txt' })).content[0]!.text)
+    expect(bad.ok).toBe(false)
+    expect(bad.error).toMatch(/Unknown launch evidence/)
   })
 })
