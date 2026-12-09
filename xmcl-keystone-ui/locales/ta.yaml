@@ -290,6 +290,7 @@ create: உருவாக்கு
 curseforge:
   category: வகை
   createdDate: உருவாக்கப்பட்ட தேதி
+  favorites: பிடித்தவை
   lastUpdate: கடைசி புதுப்பிப்பு தேதி
   releasedDate: வெளியிடப்பட்ட தேதி
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: வெண்ணிலா+ (Vanilla+)
   World Gen: உலக உருவாக்கம்
 dataMigration:
-  apply: அமைப்பைப் பயன்படுத்து
+  apply: இடமாற்றத்தைத் தொடங்கு
   placeholder: கோப்பகத்தைத் தேர்ந்தெடுக்க இங்கே கிளிக் செய்யவும்
-  setRootCause: இந்தச் செயல்பாட்டின் போது லாஞ்சரை மூடினால் உங்கள் தரவை (வரைபடங்கள், வளப் பொதிகள், மோட்கள்) இழக்க நேரிடும்!
-  setRootDescription: இது இந்த லாஞ்சர் மற்றும் Minecraft இன் மூல தரவு கோப்புறையை மாற்றும்.
-  setRootTitle: புதிய சேமிப்பக இருப்பிடத்திற்கு அமைக்கவும்
+  setRootCause: இடமாற்றச் செயல்முறையின்போது லாஞ்சரை மூடினால், உங்கள் தரவை (வரைபடங்கள், வளப் பொதிகள், மோட்கள்) இழப்பீர்கள்!
+  setRootDescription: இது லாஞ்சரின் சேமிப்பக இருப்பிடத்தை மாற்றும்.
+  setRootTitle: சேமிப்பக இருப்பிடத்தை மாற்று
   unknownError: தெரியாத பிழை! தயவுசெய்து மீண்டும் முயற்சிக்கவும் அல்லது டெவலப்பரைத் தொடர்பு கொள்ளவும்!
-  waitReload: தரவு நகர்த்தப்படுகிறது. லாஞ்சரை மூட வேண்டாம், இல்லையெனும் உங்கள் தரவை இழக்க நேரிடும்.
+  waitReload: தரவு இடமாற்றம் நடைபெறுகிறது... லாஞ்சரை மூட வேண்டாம்; இல்லையெனில் உங்கள் தரவை இழப்பீர்கள்.
 delete:
   name: '{name} ஐ அழி'
   'no': இல்லை
@@ -548,6 +549,7 @@ gameType:
   survival: வாழ்வாதார பயன்முறை
 help: உதவி
 home: முகப்பு
+import: இறக்குமதி
 importModpack:
   fromFileSubtitle: .zip அல்லது .mrpack கோப்பைத் தேர்ந்தெடுக்கவும்
   fromUrl: இணைப்பு / URL மூலம்...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: மூன்று நாட்களில்
   today: இன்று
 instanceAutoGroup:
-  title: "கோப்புறைகளில் தானியங்கி வரிசைப்படுத்து"
-  subtitle: "பக்கவாட்டு பட்டை மற்றும் «என் உருப்படிகள்» என்பதில் உங்கள் நிகழ்வுகளை எவ்வாறு ஒழுங்கமைக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்"
-  autoRouteTitle: "உருவாக்கும் போது / பதிவிறக்கும் போது புதிய நிகழ்வுகளைத் தானாக வரிசைப்படுத்து"
-  autoRouteDescription: "புதிதாக இறக்குமதி செய்யப்பட்ட அல்லது பதிவிறக்கப்பட்ட மோட்பேக்குகள் தானாகவே பொருந்தும் கோப்புறையில் சேரும்."
-  strategySection: "குழுவாக்கும் உத்தி"
-  byModloader: "மோட்லோடர் அடிப்படையில்"
-  byModloaderDescription: "Forge, Fabric, NeoForge, Quilt, Vanilla மற்றும் Bedrock ஆகியவற்றின் மூலம் நிகழ்வுகளை குழுவாக்குங்கள்."
-  byVersion: "Minecraft பதிப்பு அடிப்படையில்"
-  byVersionDescription: "வெளியீட்டு தலைமுறை வாரியாக புதியது முதலில் என்ற வரிசையில் நிகழ்வுகளை குழுவாக்குங்கள்."
-  bySource: "தளம் மற்றும் மூலம் அடிப்படையில்"
-  bySourceDescription: "Modrinth, CurseForge, FTB, சேவையகங்கள் அல்லது தனிப்பயன் அடிப்படையில் நிகழ்வுகளை குழுவாக்குங்கள்."
-  active: "செயலில்"
-  ungroupAll: "அனைத்தையும் குழு நீக்கு"
-  sortAllNow: "இப்போது அனைத்தையும் வரிசைப்படுத்து"
+  title: 'கோப்புறைகளில் தானியங்கி வரிசைப்படுத்து'
+  subtitle: 'பக்கவாட்டு பட்டை மற்றும் «என் உருப்படிகள்» என்பதில் உங்கள் நிகழ்வுகளை எவ்வாறு ஒழுங்கமைக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்'
+  autoRouteTitle: 'உருவாக்கும் போது / பதிவிறக்கும் போது புதிய நிகழ்வுகளைத் தானாக வரிசைப்படுத்து'
+  autoRouteDescription: 'புதிதாக இறக்குமதி செய்யப்பட்ட அல்லது பதிவிறக்கப்பட்ட மோட்பேக்குகள் தானாகவே பொருந்தும் கோப்புறையில் சேரும்.'
+  strategySection: 'குழுவாக்கும் உத்தி'
+  byModloader: 'மோட்லோடர் அடிப்படையில்'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla மற்றும் Bedrock ஆகியவற்றின் மூலம் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  byVersion: 'Minecraft பதிப்பு அடிப்படையில்'
+  byVersionDescription: 'வெளியீட்டு தலைமுறை வாரியாக புதியது முதலில் என்ற வரிசையில் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  bySource: 'தளம் மற்றும் மூலம் அடிப்படையில்'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, சேவையகங்கள் அல்லது தனிப்பயன் அடிப்படையில் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  active: 'செயலில்'
+  ungroupAll: 'அனைத்தையும் குழு நீக்கு'
+  sortAllNow: 'இப்போது அனைத்தையும் வரிசைப்படுத்து'
 
 instanceDiscover:
   gameFolder: '{count} விளையாட்டு கோப்புறைகளைக் கண்டறி'
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: கேலரி
   gameVersions:
     name: விளையாட்டு பதிப்புகள்
+    snapshots: ஸ்னாப்ஷாட்கள்
+    releases: வெளியிடப்பட்ட பதிப்புகள்
+    oldVersions: ஆல்பா / பீட்டா பதிப்புகள் (1.0க்கு முன்)
   headers:
     status: புள்ளிவிவரங்கள்
     support: ஆதரிக்கிறது
@@ -1363,6 +1368,7 @@ modrinth:
     name: Mod ஏற்றிகள்
   modpackSource:
     source: மூலம்
+  otherVersions: பிற பதிப்புகள்
   projectId: திட்ட ஐடி
   projectMembers: திட்ட உறுப்பினர்கள்
   projectType:
@@ -1460,7 +1466,7 @@ multiplayer:
   initiateConnection: இணைப்பைத் தொடங்கு
   joinConnection: உங்கள் இணைப்பாளர் ஏற்கனவே இணைப்பைத் தொடங்கியிருந்தால், நீங்கள் இணைப்பில் சேர வேண்டும்.
   joinManual: சேர்
-  joinOrCreateGroup: குழுவில் சேர்/குழுவை உருவாக்கு
+  joinOrCreateGroup: குழுவில் சேர் / குழுவை உருவாக்கு
   joinOrCreateGroupHint: உங்கள் நண்பர்களிடமிருந்து குழு ஐடியைப் பெறவும் அல்லது ஒரு குழுவை உருவாக்கவும்
   kernel: P2P கெர்னல்
   kernelDescription: நேட்டிவ் WebRTC அல்லது node-datachannel இரண்டில் ஒன்றைப் பயன்படுத்தவும். உங்கள் P2P இணைப்பு எப்போதாவது லான்ச்சர் சாளரத்தை செயலிழக்கச் செய்யும்போது மட்டுமே இதை மாற்றவும்.
@@ -1760,6 +1766,7 @@ screenshots:
   searchPlaceholder: பெயரால் தேடுங்கள்...
   noSearchResults: பொருந்தும் திரைப்பிடிப்புகள் இல்லை
   noSearchResultsHint: உங்கள் தேடலை மாற்றி முயற்சிக்கவும்
+  showInFolder: கோப்புறையில் காட்டு
   sort: வரிசைப்படுத்து
   sortDateDesc: புதியது முதலில்
   sortDateAsc: பழையது முதலில்
@@ -1993,10 +2000,10 @@ server:
   versionHint: பிங் செய்ய வேண்டிய Minecraft பதிப்பு
   worldPreserve: இலக்கு உலகத்தைப் பாதுகாக்கவும்
 serverStatus:
-  nohost: §4ஹோஸ்டைக் கண்டறிய முடியவில்லை!
+  nohost: ஹோஸ்டைக் கண்டறிய முடியவில்லை!
   ping: பிங் செய்யப்படுகிறது...
-  refuse: §4சேவையகம் மறுத்துவிட்டது!
-  timeout: §4சேவையக இணைப்பு காலாவதியானது!
+  refuse: சேவையகம் மறுத்துவிட்டது!
+  timeout: சேவையக இணைப்பு காலாவதியானது!
 setting:
   aboutLauncherNotice: இது அதிகாரப்பூர்வ MINECRAFT தயாரிப்பு அல்ல. MOJANG அல்லது MICROSOFT ஆல் அங்கீகரிக்கப்படவில்லை அல்லது அவற்றுடன் தொடர்புடையது அல்ல.
   about: பற்றி
@@ -2053,19 +2060,22 @@ setting:
   backgroundVideoDescription: வீடியோவைத் தேர்ந்தெடுக்கவும் அல்லது நீக்கவும்
   backgroundVideoUrl: வீடியோ URL
   backgroundVideoUrlPlaceholder: வீடியோவிற்கான HTTP/HTTPS URL-ஐ உள்ளிடவும்
-  backgroundVideoVolume: ஒலி அளவு
-  backgroundVideoVolumeDescription: ஒலி அளவை சரிசெய்ய இழுக்கவும்
-  browseRoot: உலாவுக
+  backgroundVideoVolume: காணொலியின் ஒலி அளவு
+  backgroundVideoVolumeDescription: காணொலியின் ஒலி அளவை சரிசெய்ய இழுக்கவும்
+  changeRootLocation: மாற்று
   checkUpdate: புதுப்பிப்பைச் சரிபார்
   colorTheme:
-    appBarColor: ஆப் பார்
+    appBarColor: ஆப் பார் நிறம்
+    borderColor: எல்லை நிறம்
     backgroundColor: பின்னணி நிறம்
     cardColor: கார்டு நிறம்
+    dialogColor: உரையாடல் சாளர நிறம்
+    fontColor: எழுத்துரு நிறம்
     description: தீமில் உள்ள நிறங்களை மாற்றவும்
     errorColor: பிழை நிறம்
     name: தீம் நிறம் மற்றும் மங்கல்
     primaryColor: முதன்மை நிறம்
-    sideBarColor: பக்கப் பட்டி
+    sideBarColor: பக்கப் பட்டி நிறம்
     warningColor: எச்சரிக்கை நிறம்
   customCss:
     advancedDescription: உங்கள் சொந்த CSS மூலம் லாஞ்சரின் தற்போதைய பாணியை மேலெழுதவும்.
@@ -2133,6 +2143,8 @@ setting:
     focus: கவனம் செலுத்தும் தளவமைப்பு
   layoutDescription: உங்களுக்கு விருப்பமான இடைமுக பாணியைத் தேர்வு செய்யவும்
   layoutTitle: இடைமுக தளவமைப்பு
+  expandNewInstances: 'புதிய நிகழ்வுகளை விரிவான காட்சியில் திற'
+  expandNewInstancesDescription: 'புதிய நிகழ்வுகள் விரிவான முகப்புப் பலகையில் திறக்கும். ஏற்கனவே உள்ள நிகழ்வுகளின் தளவமைப்பு மாறாது.'
   linuxEnableDedicatedGPUOptimization: பிரத்யேக கிராபிக்ஸ் செயலி ஒதுக்கீடு
   linuxEnableDedicatedGPUOptimizationDescription: இந்த விருப்பம் மைன்கிராஃப்ட் செயல்முறைக்கு பிரத்யேக GPU-வை ஒதுக்குகிறது.
   linuxTitlebar: சொந்த தலைப்புப் பட்டி
@@ -2171,6 +2183,8 @@ setting:
   resetAllSettingsSuccess: அனைத்து அமைப்புகளும் மீட்டமைக்கப்பட்டுள்ளன. துவக்கி மீண்டும் தொடங்கும்.
   resetSettingsError: 'அமைப்புகளை மீட்டமைப்பதில் பிழை: {error}'
   resetToDefault: இயல்புநிலைக்கு மீட்டமை
+  resetTheme: தீமை மீட்டமை
+  resetThemeConfirm: தீமின் நிறங்கள் மற்றும் மங்கல் அமைப்புகளை இயல்புநிலைக்கு மீட்டமைக்கவா? மற்ற தீம் அமைப்புகள் மாற்றப்படாது.
   select: தேர்ந்தெடு
   setAsBackground:
     failed: பின்னணிப் படத்தை அமைப்பதில் தோல்வி
@@ -2183,7 +2197,7 @@ setting:
   settingsImported: அமைப்புகள் வெற்றிகரமாக இறக்குமதி செய்யப்பட்டன
   settingsReloadHint: அனைத்து அமைப்புகளையும் பயன்படுத்த துவக்கி மீண்டும் தொடங்கும்.
   showNewsHeader: செய்தி காட்சிப் பெட்டியை மீண்டும் காட்டு
-  showRoot: காட்டு
+  showRootLocation: காட்டு
   sidebarAlign: பக்கப்பட்டி சீரமைப்பு
   sidebarAutoHide: பக்கப்பட்டியைத் தானாக மறை
   sidebarAutoHideHint: பக்கப்பட்டியைத் தானாக மறைத்து, மவுஸை மேலே கொண்டு செல்லும்போது காட்டவும்
@@ -2257,8 +2271,8 @@ setting:
   appImageSelfMode: XMCL சுய மேலாண்மை (இந்த AppImage எனக்கு சொந்தமானது)
   appImageAutoDownload: புதுப்பிப்புகளை தானாக பதிவிறக்குக
   appImageAutoInstall: வெளியேறும்போது பதிவிறக்கிய புதுப்பிப்புகளை நிறுவுக
-  appImageExternalUpdateHint: Shelly அல்லது மற்றொரு மேலாளர் மூலம் நிறுவப்பட்டிருந்தால், அங்கே புதுப்பித்து வெளிப்புற பயன்முறையைத் தக்கவைக்கவும். இல்லையெனில் இருக்கும் பாதையில் நீங்களே மாற்றவும்.
-  appImageSelfUpdateHint: நீங்கள் சொந்தமாக நிர்வகிக்கும் AppImage-க்கு மட்டுமே சுய நிர்வாகத்தைத் தேர்ந்தெடுக்கவும். உள்ளமைக்கப்பட்ட புதுப்பிப்புகளுக்கு கோப்பு பெயரில் பதிப்பு எண் இல்லாத முழுமையான பாதை தேவை (எ.கா xmcl.AppImage).
+  appImageExternalUpdateHint: பயன்பாட்டு மேலாளர் மூலம் நிறுவியிருந்தால், அதிலேயே புதுப்பித்து வெளிப்புற பயன்முறையைத் தக்கவைக்கவும். இல்லையெனில் தற்போதைய பாதையில் உள்ள AppImage கோப்பை நீங்களே மாற்றவும். வெளிப்புற பயன்முறையில் XMCL புதுப்பிப்புகளைப் பதிவிறக்கவோ நிறுவவோ செய்யாது; பயன்பாட்டு மேலாளரின் பதிவுகளையோ மேசைத்தளப் பதிவுகளையோ மாற்றாது.
+  appImageSelfUpdateHint: பயன்பாட்டு மேலாளர் அல்லாமல் நீங்களே நிர்வகிக்கும் AppImage-க்கு மட்டுமே சுய நிர்வாகத்தைத் தேர்ந்தெடுக்கவும். உள்ளமைக்கப்பட்ட புதுப்பிப்புகளுக்கு AppImage-ன் முழுமையான பாதை தேவை; கோப்பின் பெயரில் பதிப்பு எண் இருக்கக்கூடாது (எடுத்துக்காட்டாக xmcl.AppImage). பெயரில் 0.73.0 போன்ற பதிப்பு இருந்தால், XMCL-ஐ மூடி, கோப்பின் பெயரை நீங்களே மாற்றி, உங்கள் மேசைத்தளப் பதிவை அந்த நிலையான பாதைக்குப் புதுப்பித்து, பயன்பாட்டை மீண்டும் தொடங்கவும். அதுவரை புதுப்பிப்புகளைக் கைமுறையாகச் செய்ய வேண்டும். XMCL உங்களுக்காகக் கோப்புகளின் பெயர்களை மாற்றாது. பயன்முறையை மாற்றிய பிறகு புதுப்பிப்புகளை மீண்டும் சரிபார்க்கவும்.
 settingLabel:
   global: உலகளாவிய
   globalHint: இந்த அமைப்பு உலகளாவிய அமைப்பைப் பின்பற்றும்
@@ -2325,6 +2339,8 @@ shaderPack:
     writtenTo: "{dir} இல் {count} புதிய மொழிபெயர்ப்புகளுடன் {file} உருவாக்கப்பட்டது"
     disclosure: "தொடங்கினால், ஷேடர் பேக்கில் விடுபட்ட மொழி உள்ளீடுகள் உங்கள் கட்டமைக்கப்பட்ட AI வழங்குநருக்கு அனுப்பப்படும். மூலக் கோப்பு மாறாது. பயன்படுத்த, விளையாட்டில் மொழிபெயர்க்கப்பட்ட ZIP கோப்பைத் தேர்ந்தெடுக்கவும். மீண்டும் மொழிபெயர்த்தால் அதே பெயருள்ள நகல் மேலெழுதப்படும்."
 shared:
+  collapse: சுருக்கு
+  expand: விரிவாக்கு
   defaultOption: இயல்புநிலை
   pressKeyCombination: விசைச் சேர்க்கையை அழுத்தவும்...
   add: சேர்
@@ -2362,6 +2378,7 @@ shared:
   search: தேடு
   select: "தேர்ந்தெடு"
   server: சர்வர்
+  showInFolder: கோப்புறையில் காட்டு
   skipForNow: இப்போதைக்குத் தவிர்
   upgrade: மேம்படுத்து
   'yes': ஆம்
@@ -2414,6 +2431,8 @@ task:
     queued: வரிசையில் உள்ளது
     running: இணைப்பை இயக்குகிறது
     size: மொத்த எண்ணிக்கை
+    hosts: இணைப்பு ஹோஸ்ட்கள்
+    speed: வேகம்
   connections: பிணைய இணைப்புகள்
   empty: இயங்கும் பணிகள் எதுவும் இல்லை
   failed: தோல்வியடைந்தது
@@ -2724,12 +2743,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture பயன்முறையில் நுழை
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -2902,8 +2921,8 @@ localCollection:
   noMatchingMods: உங்கள் தேடலுடன் எந்த மாட்களும் பொருந்தவில்லை
   addSelectedMods: '{count} மாட்களைச் சேர்'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

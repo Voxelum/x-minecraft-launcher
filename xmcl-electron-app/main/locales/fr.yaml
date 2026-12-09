@@ -12,6 +12,7 @@ quit: Quitter
 relaunch: Relance
 showDiagnosis: Afficher le Diagnostic
 showLauncher: Afficher le Launcher
+enterBigPicture: Mode Big Picture
 showLogsFolder: Afficher le Dossier de Logs
 task:
   continue: Afficher dans le Launcher

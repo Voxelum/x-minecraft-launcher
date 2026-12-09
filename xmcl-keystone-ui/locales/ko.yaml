@@ -232,6 +232,7 @@ create: 만들기
 curseforge:
   category: 카테고리
   createdDate: 만든 날자
+  favorites: 즐겨찾기
   lastUpdate: 마지막 업데이트 날자
   releasedDate: 출시 날자
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: 월드 생성
 dataMigration:
-  apply: 설정 적용
+  apply: 마이그레이션 시작
   placeholder: 여기를 클릭해 디렉터리 선택
-  setRootCause: 이 과정에서 런처를 종료하면 데이터(맵, 리소스 팩, 모드)를 잃게 됩니다!
-  setRootDescription: 이 작업은 런처와 마인크래프트의 루트 데이터 폴더를 변경합니다.
-  setRootTitle: 새 저장 위치로 설정
+  setRootCause: 마이그레이션 중 런처를 종료하면 데이터(맵, 리소스 팩, 모드)가 손실됩니다!
+  setRootDescription: 런처의 저장 위치를 변경합니다.
+  setRootTitle: 저장 위치 변경
   unknownError: 알 수 없는 오류입니다! 다시 시도하거나 개발자에게 문의하세요!
-  waitReload: 데이터를 마이그레이션 중입니다. 종료하면 데이터가 손실될 수 있으니 런처를 닫지 마세요.
+  waitReload: 데이터를 마이그레이션하는 중... 런처를 종료하면 데이터가 손실되므로 종료하지 마세요.
 delete:
   name: '{name} 삭제'
   'no': 아니오
@@ -479,6 +480,7 @@ gameType:
   survival: 서바이벌 모드
 help: 도움말
 home: 홈
+import: 가져오기
 importModpack:
   fromFileSubtitle: .zip 또는 .mrpack 파일 선택
   fromUrl: 링크 / URL에서...
@@ -604,20 +606,20 @@ instanceAge:
   threeDay: 3일 이내
   today: 오늘
 instanceAutoGroup:
-  title: "폴더로 자동 분류"
-  subtitle: "사이드바와 «내 보관함»에서 인스턴스를 구성하는 방식을 선택하세요"
-  autoRouteTitle: "새 인스턴스 생성 / 다운로드 시 자동 분류"
-  autoRouteDescription: "새로 가져오거나 다운로드한 모드팩이 일치하는 폴더에 자동으로 배치됩니다."
-  strategySection: "그룹화 전략"
-  byModloader: "모드로더별"
-  byModloaderDescription: "Forge, Fabric, NeoForge, Quilt, 바닐라, Bedrock별로 인스턴스를 그룹화합니다."
-  byVersion: "Minecraft 버전별"
-  byVersionDescription: "최신 릴리스 세대순으로 인스턴스를 그룹화합니다."
-  bySource: "플랫폼 및 출처별"
-  bySourceDescription: "Modrinth, CurseForge, FTB, 서버, 사용자 지정별로 인스턴스를 그룹화합니다."
-  active: "활성"
-  ungroupAll: "모두 그룹 해제"
-  sortAllNow: "지금 모두 정렬"
+  title: '폴더로 자동 분류'
+  subtitle: '사이드바와 «내 보관함»에서 인스턴스를 구성하는 방식을 선택하세요'
+  autoRouteTitle: '새 인스턴스 생성 / 다운로드 시 자동 분류'
+  autoRouteDescription: '새로 가져오거나 다운로드한 모드팩이 일치하는 폴더에 자동으로 배치됩니다.'
+  strategySection: '그룹화 전략'
+  byModloader: '모드로더별'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, 바닐라, Bedrock별로 인스턴스를 그룹화합니다.'
+  byVersion: 'Minecraft 버전별'
+  byVersionDescription: '최신 릴리스 세대순으로 인스턴스를 그룹화합니다.'
+  bySource: '플랫폼 및 출처별'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, 서버, 사용자 지정별로 인스턴스를 그룹화합니다.'
+  active: '활성'
+  ungroupAll: '모두 그룹 해제'
+  sortAllNow: '지금 모두 정렬'
 
 instanceDiscover:
   gameFolder: 게임 폴더 {count} 개 검색
@@ -1244,6 +1246,9 @@ modrinth:
   gallery: 갤러리
   gameVersions:
     name: 게임 버전
+    snapshots: 스냅샷
+    releases: 정식 버전
+    oldVersions: 알파 / 베타 버전 (1.0 이전)
   headers:
     status: 통계
     support: 지원
@@ -1258,6 +1263,7 @@ modrinth:
     name: 모드 로더
   modpackSource:
     source: 원천
+  otherVersions: 다른 버전
   projectId: 프로젝트 ID
   projectMembers: 프로젝트 멤버
   projectType:
@@ -1353,7 +1359,7 @@ multiplayer:
   initiateConnection: 연결 시작
   joinConnection: 상대방이 이미 연결을 시작했다면, 연결 참여를 해야 합니다.
   joinManual: 참여
-  joinOrCreateGroup: 그룹 참여/생성
+  joinOrCreateGroup: 그룹 참여 / 생성
   joinOrCreateGroupHint: 친구들로부터 그룹 ID를 받거나 그룹을 생성하세요
   kernel: P2P 커널
   kernelDescription: 네이티브 WebRTC 또는 node-datachannel을 사용합니다. P2P 연결이 때때로 런처 창을 크래시시킬 때만 이 설정을 변경하세요.
@@ -1590,6 +1596,7 @@ screenshots:
   searchPlaceholder: 이름으로 검색...
   noSearchResults: 일치하는 스크린샷 없음
   noSearchResultsHint: 검색어를 조정해 보세요
+  showInFolder: 폴더에서 보기
   sort: 정렬
   sortDateDesc: 최신순
   sortDateAsc: 오래된순
@@ -1823,10 +1830,10 @@ server:
   versionHint: 핑을 보낼 마인크래프트 버전
   worldPreserve: 대상 서버 월드 보존
 serverStatus:
-  nohost: §4호스트를 찾을 수 없습니다!
+  nohost: 호스트를 찾을 수 없습니다!
   ping: 핑 중...
-  refuse: §4서버가 거부했습니다!
-  timeout: §4서버 연결 시간 초과!
+  refuse: 서버가 거부했습니다!
+  timeout: 서버 연결 시간 초과!
 setting:
   aboutLauncherNotice: 공식 MINECRAFT 제품이 아닙니다. MOJANG 또는 MICROSOFT의 승인을 받거나 관련이 없습니다.
   themeStore:
@@ -1885,19 +1892,22 @@ setting:
   backgroundVideoDescription: 비디오 선택 또는 지우기
   backgroundVideoUrl: 비디오 URL
   backgroundVideoUrlPlaceholder: 동영상의 HTTP/HTTPS URL을 입력하세요.
-  backgroundVideoVolume: 볼륨
-  backgroundVideoVolumeDescription: 드래그하여 볼륨 조절
-  browseRoot: 찾아보기
+  backgroundVideoVolume: 동영상 음량
+  backgroundVideoVolumeDescription: 드래그하여 동영상 음량 조절
+  changeRootLocation: 변경
   checkUpdate: 업데이트 확인
   colorTheme:
-    appBarColor: 앱 바
+    appBarColor: 앱 바 색상
+    borderColor: 테두리 색상
     backgroundColor: 배경색
     cardColor: 카드 색상
+    dialogColor: 대화상자 색상
+    fontColor: 글꼴 색상
     description: 테마의 색상 변경
     errorColor: 오류 색상
     name: 테마 색상 및 블러
     primaryColor: 기본 색상
-    sideBarColor: 사이드바
+    sideBarColor: 사이드바 색상
     warningColor: 경고 색상
   darkTheme: 테마
   darkThemeDescription: 다크 또는 라이트 테마 중 선택
@@ -1957,6 +1967,8 @@ setting:
     focus: 포커스 레이아웃
   layoutDescription: 런처 UI의 레이아웃
   layoutTitle: 레이아웃
+  expandNewInstances: '새 인스턴스를 확장된 보기로 열기'
+  expandNewInstancesDescription: '새 인스턴스를 확장된 대시보드로 엽니다. 기존 인스턴스의 레이아웃은 변경되지 않습니다.'
   linuxEnableDedicatedGPUOptimization: 전용 그래픽 프로세서 할당
   linuxEnableDedicatedGPUOptimizationDescription: 이 옵션은 마인크래프트 프로세스에 전용 GPU를 할당합니다.
   linuxTitlebar: 네이티브 제목 표시줄
@@ -1995,13 +2007,15 @@ setting:
   resetAllSettingsSuccess: 모든 설정이 재설정되었습니다. 런처가 재시작됩니다.
   resetSettingsError: '설정을 재설정하는 중에 오류가 발생했습니다: {error}'
   resetToDefault: 기본값으로 재설정
+  resetTheme: 테마 초기화
+  resetThemeConfirm: 테마의 색상과 흐림 설정을 기본값으로 초기화하시겠습니까? 다른 테마 설정은 변경되지 않습니다.
   select: 선택
   settingsExported: 설정이 성공적으로 내보내졌습니다
   settingsImportError: 설정 가져오기에 실패했습니다. 파일 형식을 확인하세요.
   settingsImported: 설정이 성공적으로 가져와졌습니다
   settingsReloadHint: 모든 설정을 적용하기 위해 런처를 다시 시작합니다.
   showNewsHeader: 뉴스 쇼케이스 표시
-  showRoot: 표시
+  showRootLocation: 표시
   sidebarAlign: 사이드바 정렬
   sidebarAutoHide: 사이드바 자동 숨김
   sidebarAutoHideHint: 사이드바를 자동으로 숨기고 마우스 오버 시 표시
@@ -2091,8 +2105,8 @@ setting:
   appImageSelfMode: XMCL 자체 관리 (사용자가 직접 AppImage 관리)
   appImageAutoDownload: 업데이트 자동 다운로드
   appImageAutoInstall: 종료 시 다운로드한 업데이트 설치
-  appImageExternalUpdateHint: Shelly 등 외부 패키지 관리자로 설치한 경우 해당 관리자에서 업데이트하고 외부 모드를 유지하세요. 그렇지 않은 경우 기존 경로의 AppImage를 직접 교체하세요. 외부 모드에서는 XMCL이 업데이트를 다운로드하거나 설치하지 않습니다.
-  appImageSelfUpdateHint: '사용자가 직접 관리하는 AppImage인 경우에만 자체 관리를 선택하세요. 내장 업데이트는 파일 이름에 버전 번호가 없는 절대 경로(예: xmcl.AppImage)가 필요합니다. 파일명에 0.73.0 등의 버전이 포함되어 있다면 XMCL을 종료하고 파일 이름을 변경하세요.'
+  appImageExternalUpdateHint: 앱 관리자로 설치한 경우 해당 관리자에서 업데이트하고 외부 모드를 유지하세요. 그렇지 않으면 기존 경로의 AppImage를 직접 교체하세요. 외부 모드에서 XMCL은 업데이트를 다운로드하거나 설치하지 않으며 앱 관리자 기록이나 데스크톱 항목도 변경하지 않습니다.
+  appImageSelfUpdateHint: 앱 관리자가 아닌 사용자가 직접 관리하는 AppImage에만 자체 관리를 선택하세요. 내장 업데이트에는 파일 이름에 버전 번호가 없는 AppImage의 절대 경로가 필요합니다 (예를 들어 xmcl.AppImage). 이름에 0.73.0과 같은 버전이 포함되어 있다면 XMCL을 종료하고 파일 이름을 직접 변경한 다음 데스크톱 항목이 해당 고정 경로를 가리키도록 수정하고 다시 실행하세요. 그때까지 업데이트는 수동으로 해야 합니다. XMCL이 파일 이름을 대신 변경하지 않습니다. 모드를 변경한 후 업데이트를 다시 확인하세요.
 settingLabel:
   global: 전체
   globalHint: 이 설정은 모든 인스턴스에 적용됩니다
@@ -2159,6 +2173,8 @@ shaderPack:
     writtenTo: "{dir}에 {count}개의 새 번역으로 {file} 생성됨"
     disclosure: "시작하면 셰이더 팩의 누락된 언어 항목이 설정된 AI 제공업체로 전송됩니다. 원본은 변경되지 않습니다. 게임에서 번역된 ZIP을 선택해 사용하세요. 다시 번역하면 같은 이름의 복사본을 덮어씁니다."
 shared:
+  collapse: 접기
+  expand: 펼치기
   defaultOption: 기본값
   pressKeyCombination: 키 조합을 누르세요...
   add: 추가
@@ -2190,6 +2206,7 @@ shared:
   search: 찾다
   select: "선택"
   server: 서버
+  showInFolder: 폴더에서 보기
   skipForNow: 지금은 건너뛰기
   upgrade: 업그레이드
   'yes': 예
@@ -2248,6 +2265,8 @@ task:
     queued: 대기열
     running: 연결 실행 중
     size: 총 개수
+    hosts: 연결 호스트
+    speed: 속도
   connections: 네트워크 연결
   empty: 실행 중인 작업 없음
   failed: 실패
@@ -2728,12 +2747,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture 모드 열기
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

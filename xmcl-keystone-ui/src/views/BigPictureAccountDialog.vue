@@ -5,9 +5,11 @@
     content-class="elevation-0"
     transition="dialog-transition"
   >
-    <div class="bp-subpage-card !m-0 !p-8 flex flex-col gap-6 max-h-[85vh] overflow-y-auto custom-scrollbar">
+    <div
+      class="bp-subpage-card !m-0 !p-8 flex flex-col gap-3 max-h-[85vh] overflow-y-auto custom-scrollbar"
+    >
       <!-- Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center">
             <v-icon size="28" color="primary">manage_accounts</v-icon>
@@ -24,7 +26,8 @@
 
         <button
           type="button"
-          class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors text-white/70"
+          class="w-10 h-10 rounded-full border-0 bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors text-white/70"
+          :aria-label="t('shared.close')"
           data-gamepad-focusable
           @click="model = false"
         >
@@ -33,13 +36,19 @@
         </button>
       </div>
 
+      <v-divider class="my-0" />
+
       <!-- Account List -->
       <div class="flex flex-col gap-3">
         <div
           v-for="entry in accountEntries"
           :key="entry.key"
           class="flex items-center justify-between p-4 rounded-2xl border-2 transition-all cursor-pointer"
-          :class="entry.isCurrent ? 'bg-primary/20 border-primary shadow-lg shadow-primary/10' : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-white/20'"
+          :class="
+            entry.isCurrent
+              ? 'bg-primary/20 border-primary shadow-lg shadow-primary/10'
+              : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-white/20'
+          "
           role="button"
           tabindex="0"
           data-gamepad-focusable
@@ -102,7 +111,7 @@
       <!-- Add Account Button -->
       <button
         type="button"
-        class="bp-play-btn !py-4 font-bold flex items-center justify-center gap-3 w-full"
+        class="bp-play-btn bp-add-account-btn !py-4 font-bold flex items-center justify-center gap-3 w-full"
         data-gamepad-focusable
         @click="onAddAccount"
       >
@@ -189,9 +198,12 @@ const accountEntries = computed<AccountEntry[]>(() => {
 
 function getAuthorityLabel(authority: string) {
   switch (authority) {
-    case AUTHORITY_MICROSOFT: return t('userServices.microsoft.name')
-    case AUTHORITY_MOJANG: return t('userServices.mojang.name')
-    case AUTHORITY_DEV: return t('userServices.offline.name')
+    case AUTHORITY_MICROSOFT:
+      return t('userServices.microsoft.name')
+    case AUTHORITY_MOJANG:
+      return t('userServices.mojang.name')
+    case AUTHORITY_DEV:
+      return t('userServices.offline.name')
   }
   return authority
 }
@@ -217,3 +229,10 @@ function onAddAccount() {
   showUserMenu('login')
 }
 </script>
+
+<style scoped>
+.bp-add-account-btn:hover,
+.bp-add-account-btn:focus-visible {
+  transform: none;
+}
+</style>

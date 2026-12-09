@@ -3,6 +3,7 @@
     :key="generation"
     v-model="shown"
     :target="[x, y]"
+    :offset="0"
     absolute
     eager
     z-index="300"
@@ -19,6 +20,7 @@
         <v-menu
           v-if="item.children"
           location="end"
+          :offset="0"
           open-on-hover
           transition="fade-transition"
           :open-delay="0"
@@ -26,7 +28,7 @@
         >
           <template #activator="{ props }">
             <v-list-item
-              class="min-w-40 mx-1"
+              class="min-w-40"
               :title="item.text"
               v-bind="props"
               @click="item.onClick"
@@ -56,7 +58,7 @@
               v-for="child in item.children"
               :key="child.text"
               :title="child.text"
-              class="min-w-40 mx-1"
+              class="min-w-40"
               @click="child.onClick(); shown = false"
             >
               <template
@@ -76,7 +78,7 @@
 
         <v-list-item
           v-else
-          class="min-w-40 mx-1"
+          class="min-w-40"
           :title="item.text"
           @click="item.onClick"
         >

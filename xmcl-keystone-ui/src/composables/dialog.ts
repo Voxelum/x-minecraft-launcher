@@ -1,4 +1,16 @@
-import { computed, inject, InjectionKey, markRaw, provide, Ref, ref, shallowRef, ShallowRef, toRaw, watch } from 'vue'
+import {
+  computed,
+  inject,
+  InjectionKey,
+  markRaw,
+  provide,
+  Ref,
+  ref,
+  shallowRef,
+  ShallowRef,
+  toRaw,
+  watch,
+} from 'vue'
 
 import { injection } from '@/util/inject'
 
@@ -39,6 +51,45 @@ export type DialogModel = {
   registered: Record<string, DialogControl>
 }
 
+export function useRetainedDialogs<T extends string>(
+  current: Ref<string>,
+  components: Record<T, unknown>,
+) {
+  const dialogs = shallowRef<T[]>([])
+  const mounted = new Set<T>()
+
+  function remove(name: T) {
+    mounted.delete(name)
+    dialogs.value = dialogs.value.filter((dialog) => dialog !== name)
+  }
+
+  watch(
+    current,
+    (name, previous) => {
+      if (previous && Object.prototype.hasOwnProperty.call(components, previous)) {
+        const oldName = previous as T
+        if (!mounted.has(oldName)) remove(oldName)
+      }
+      if (Object.prototype.hasOwnProperty.call(components, name)) {
+        const newName = name as T
+        if (!dialogs.value.includes(newName)) dialogs.value = [...dialogs.value, newName]
+      }
+    },
+    { immediate: true, flush: 'sync' },
+  )
+
+  function onMounted(name: T) {
+    if (current.value === name) mounted.add(name)
+    else remove(name)
+  }
+
+  function onAfterLeave(name: T) {
+    if (current.value !== name) remove(name)
+  }
+
+  return { dialogs, onMounted, onAfterLeave }
+}
+
 interface DialogBroadcastChannel {
   addEventListener(type: 'message', listener: (event: MessageEvent) => void): void
   postMessage(message: DialogModelData<any>): void
@@ -76,7 +127,7 @@ export function useDialogModel(
   }
 }
 
-export interface DialogKey<T> extends String { }
+export interface DialogKey<T> extends String {}
 
 function getOrCreate(model: DialogModel, dialogName: DialogKey<any>) {
   const key = `dialog-${dialogName}`
@@ -109,14 +160,14 @@ function getOrCreate(model: DialogModel, dialogName: DialogKey<any>) {
 
   provide(key, {
     isShown,
-    parameter: computed(() => isShown.value ? current.value.parameter : undefined),
+    parameter: computed(() => (isShown.value ? current.value.parameter : undefined)),
     show,
     hide,
   })
 
   return {
     isShown,
-    parameter: computed(() => isShown.value ? current.value.parameter : undefined),
+    parameter: computed(() => (isShown.value ? current.value.parameter : undefined)),
     show,
     hide,
   }
@@ -125,7 +176,11 @@ function getOrCreate(model: DialogModel, dialogName: DialogKey<any>) {
 /**
  * Use a shared dialog between pages
  */
-export function useDialog<T = any>(dialogName: DialogKey<T> = '', onShown?: (param: T) => void, onHide?: () => void) {
+export function useDialog<T = any>(
+  dialogName: DialogKey<T> = '',
+  onShown?: (param: T) => void,
+  onHide?: () => void,
+) {
   const model = injection(kDialogModel)
   const { parameter, isShown, show, hide } = getOrCreate(model, dialogName)
 
@@ -150,7 +205,10 @@ export function useDialog<T = any>(dialogName: DialogKey<T> = '', onShown?: (par
   }
 }
 
-export function useSimpleDialog<T>(onConfirm: (target: T | undefined) => void, onCancel?: (target: T | undefined) => void) {
+export function useSimpleDialog<T>(
+  onConfirm: (target: T | undefined) => void,
+  onCancel?: (target: T | undefined) => void,
+) {
   const target = ref(undefined as T | undefined)
   const model = computed({
     get: () => target.value !== undefined,
@@ -169,7 +227,7 @@ export function useSimpleDialog<T>(onConfirm: (target: T | undefined) => void, o
     target.value = undefined
   }
   const show = (t: T) => {
-    target.value = (t) as any
+    target.value = t as any
   }
   return {
     target,

@@ -5,23 +5,18 @@
     :max-width="embedded ? 720 : undefined"
     :width="embedded ? 'calc(100% - 48px)' : undefined"
     hide-overlay
-    transition="dialog-bottom-transition"
+    transition="dialog-transition"
     scrollable
   >
     <v-stepper v-model="step" :class="{ 'multiplayer-desktop-dialog': embedded }">
       <v-stepper-header>
-        <v-stepper-item
-          :complete="step > 1"
-          :value="1"
-        >
+        <v-stepper-item :complete="step > 1" :value="1">
           {{ t('multiplayer.enterRemoteToken') }}
         </v-stepper-item>
 
         <v-divider />
 
-        <v-stepper-item
-          :value="2"
-        >
+        <v-stepper-item :value="2">
           {{ t('multiplayer.sendTokenToRemote') }}
         </v-stepper-item>
       </v-stepper-header>
@@ -35,19 +30,14 @@
             <v-textarea
               v-model="remoteDescription"
               class="mt-4 flex-grow-0"
-              outlined
+              variant="outlined"
               :label="t('multiplayer.remoteToken')"
               :error="error"
               :error-messages="errorText"
             />
             <div class="flex w-full mt-3">
               <div class="flex-grow" />
-              <v-btn
-                color="primary"
-                :loading="answering"
-                variant="text"
-                @click="answer(); "
-              >
+              <v-btn color="primary" :loading="answering" variant="text" @click="answer()">
                 {{ t('multiplayer.next') }}
               </v-btn>
             </div>
@@ -57,28 +47,18 @@
         <v-stepper-window-item :value="2">
           <div class="pa-4">
             <div class="flex items-center justify-center gap-4">
-              <div
-                class="max-w-160"
-                v-html="t('multiplayer.gatheringIce')"
-              />
+              <div class="max-w-160" v-html="t('multiplayer.gatheringIce')" />
               <div class="flex-grow" />
-              <div
-                v-if="gatheringState === 'gathering'"
-                class="text-gray-400"
-              >
+              <div v-if="gatheringState === 'gathering'" class="text-gray-400">
                 {{ t('peerIceGatheringState.gathering') }}
-                <v-progress-circular
-                  class="ml-2"
-                  :width="1"
-                  :size="20"
-                  indeterminate
-                />
+                <v-progress-circular class="ml-2" :width="1" :size="20" indeterminate />
               </div>
             </div>
             <v-textarea
-              :value="localDescription"
+              v-model="localDescription"
               class="mt-4"
-              outlined
+              variant="outlined"
+              :clearable="false"
               readonly
               :label="t('multiplayer.localToken')"
               @mousedown="copyLocalDescription"
@@ -87,32 +67,13 @@
               {{ t('multiplayer.receiveHint') }}
             </div>
             <div class="flex">
-              <v-btn
-                :disabled="!canCopy"
-                variant="text"
-                @click="copyLocalDescription"
-              >
-                <v-icon
-                  v-if="!copied"
-                  start
-                >
-                  content_copy
-                </v-icon>
-                <v-icon
-                  v-else
-                  start
-                  color="success"
-                >
-                  check
-                </v-icon>
+              <v-btn :disabled="!canCopy" variant="text" @click="copyLocalDescription">
+                <v-icon v-if="!copied" start> content_copy </v-icon>
+                <v-icon v-else start color="success"> check </v-icon>
                 {{ t('multiplayer.copy') }}
               </v-btn>
               <div class="flex-grow" />
-              <v-btn
-                color="primary"
-                :disabled="!canCopy"
-                @click="isShown = false"
-              >
+              <v-btn color="primary" :disabled="!canCopy" @click="isShown = false">
                 {{ t('multiplayer.complete') }}
               </v-btn>
             </div>
@@ -122,7 +83,8 @@
     </v-stepper>
   </v-dialog>
 </template>
-<script lang=ts setup>
+
+<script lang="ts" setup>
 import { useRefreshable } from '@/composables'
 import { kPeerState } from '@/composables/peers'
 import { kUserContext } from '@/composables/user'
@@ -136,10 +98,14 @@ const { isShown, parameter } = useDialog('peer-receive')
 const { gameProfile } = injection(kUserContext)
 const { connections, setRemoteDescription } = injection(kPeerState)
 
-const connection = computed(() => connections.value.find(c => c.id === id.value))
-const localDescription = computed(() => connection.value?.localDescriptionSDP ? (connection.value?.localDescriptionSDP) : '')
+const connection = computed(() => connections.value.find((c) => c.id === id.value))
+const localDescription = computed(() =>
+  connection.value?.localDescriptionSDP ? connection.value?.localDescriptionSDP : '',
+)
 const canCopy = computed(() => !!localDescription.value)
-const localSdpUrl = computed(() => createAnswerAppUrl(localDescription.value, gameProfile.value.name))
+const localSdpUrl = computed(() =>
+  createAnswerAppUrl(localDescription.value, gameProfile.value.name),
+)
 const { t } = useI18n()
 
 const remoteDescription = ref('')
@@ -190,18 +156,17 @@ const { refresh: answer, refreshing: answering } = useRefreshable(async () => {
     console.log(e)
   }
 })
-
 </script>
 
-<style>
+<style scoped>
 .multiplayer-desktop-dialog {
   max-height: min(680px, calc(100vh - 64px));
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border: 1px solid var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)));
   border-radius: 8px;
   overflow: hidden;
 }
 
-.multiplayer-desktop-dialog .v-stepper-window {
+.multiplayer-desktop-dialog :deep(.v-stepper-window) {
   overflow-y: auto;
 }
 </style>

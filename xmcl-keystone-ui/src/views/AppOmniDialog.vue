@@ -1,11 +1,5 @@
 <template>
-  <v-dialog
-    v-model="shown"
-    width="800"
-    max-width="95vw"
-    scrollable
-    transition="dialog-top-transition"
-  >
+  <v-dialog v-model="shown" width="800" max-width="95vw" scrollable transition="dialog-transition">
     <div class="omni-surface" :class="`omni-surface--${mode}`">
       <div class="omni-input-card">
         <v-textarea
@@ -49,7 +43,9 @@
             />
           </template>
         </v-textarea>
-        <v-divider />
+
+        <v-divider class="mx-2 mt-1 mb-2" />
+
         <div class="omni-mode-controls">
           <v-btn-toggle
             v-model="mode"
@@ -68,6 +64,7 @@
               {{ t('agent.title') }}
             </v-btn>
           </v-btn-toggle>
+          <v-divider class="my-1" />
           <div id="omni-mode-specific-controls" class="omni-mode-specific-controls" />
         </div>
       </div>
@@ -76,11 +73,7 @@
         v-show="mode === 'command'"
         :agent-enabled="agentEnabled"
       />
-      <AppAgentChat
-        v-if="agentEnabled"
-        ref="agentPanel"
-        v-show="mode === 'agent'"
-      />
+      <AppAgentChat v-if="agentEnabled" ref="agentPanel" v-show="mode === 'agent'" />
     </div>
   </v-dialog>
 </template>
@@ -105,8 +98,8 @@ const inputRef = ref<{ $el: HTMLElement } | null>(null)
 const composing = ref(false)
 
 const activeInput = computed({
-  get: () => mode.value === 'command' ? commandInput.value : agentInput.value,
-  set: value => {
+  get: () => (mode.value === 'command' ? commandInput.value : agentInput.value),
+  set: (value) => {
     if (mode.value === 'command') commandInput.value = value
     else agentInput.value = value
   },
@@ -114,10 +107,16 @@ const activeInput = computed({
 const agentAvailable = computed(() => agentPanel.value?.available ?? false)
 const agentRunning = computed(() => agentPanel.value?.running ?? false)
 const inputDisabled = computed(() => mode.value === 'agent' && !agentAvailable.value)
-const inputReadonly = computed(() => mode.value === 'command' && (commandPanel.value?.inputReadonly ?? false))
-const inputPlaceholder = computed(() => mode.value === 'command'
-  ? t('commandPalette.placeholder')
-  : agentAvailable.value ? t('agent.inputPlaceholder') : t('agent.disabledPlaceholder'))
+const inputReadonly = computed(
+  () => mode.value === 'command' && (commandPanel.value?.inputReadonly ?? false),
+)
+const inputPlaceholder = computed(() =>
+  mode.value === 'command'
+    ? t('commandPalette.placeholder')
+    : agentAvailable.value
+      ? t('agent.inputPlaceholder')
+      : t('agent.disabledPlaceholder'),
+)
 
 function sendAgentInput() {
   void agentPanel.value?.send()
@@ -153,15 +152,20 @@ function onInputKeydown(event: KeyboardEvent) {
   }
 }
 
-watch(() => props.agentEnabled, (enabled) => {
-  if (!enabled && mode.value === 'agent') close()
-})
+watch(
+  () => props.agentEnabled,
+  (enabled) => {
+    if (!enabled && mode.value === 'agent') close()
+  },
+)
 
 watch([shown, mode], async ([visible]) => {
   if (!visible) return
   await nextTick()
   requestAnimationFrame(() => {
-    inputRef.value?.$el.querySelector<HTMLTextAreaElement>('textarea:not([aria-hidden="true"])')?.focus()
+    inputRef.value?.$el
+      .querySelector<HTMLTextAreaElement>('textarea:not([aria-hidden="true"])')
+      ?.focus()
   })
 })
 </script>
@@ -178,13 +182,18 @@ watch([shown, mode], async ([visible]) => {
   align-items: flex-end;
   gap: 8px;
   --surface-blur: 0px;
+  --surface-dialog-blur: 0px;
   --surface-border: none;
   --surface-shadow: none;
   --surface-bg: transparent;
+  --surface-dialog-bg: transparent;
   --surface-dialog-radius: 0px;
   --omni-content-width: 720px;
   transform: translateY(clamp(24px, 5vh, 48px));
   background: transparent !important;
+  /* Even blur(0px) creates a backdrop root that hides the page from child filters. */
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 .omni-surface--command {
@@ -197,14 +206,25 @@ watch([shown, mode], async ([visible]) => {
   flex: 0 0 auto;
   align-self: center;
   overflow: hidden;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.16);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.16));
   border-radius: 8px;
-  background: rgb(var(--v-theme-surface));
+  background: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
+  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
 }
 
 .omni-input {
   padding: 6px 10px 3px;
+}
+
+.omni-input :deep(.v-field) {
+  min-height: 40px;
+}
+
+.omni-input :deep(.v-field__append-inner) {
+  align-items: center;
+  padding-top: 0;
 }
 
 .omni-input :deep(textarea) {
@@ -215,16 +235,24 @@ watch([shown, mode], async ([visible]) => {
 .omni-mode-controls {
   display: flex;
   min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0px 10px;
+}
+
+.omni-mode-controls > .v-btn-toggle {
+  align-self: flex-start;
+  flex: none;
 }
 
 .omni-mode-specific-controls {
   display: flex;
   min-width: 0;
+  min-height: 44px;
   flex: 1 1 auto;
   align-items: center;
+  padding-bottom: 4px;
 }
 
 @media (max-width: 700px) {

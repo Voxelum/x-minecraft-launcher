@@ -503,7 +503,7 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   white-space: pre-wrap;
   word-break: break-word;
   overflow-wrap: anywhere;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.18);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.18));
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
 }
 .bubble-user {
@@ -515,13 +515,13 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
 }
 .bubble-assistant {
   background: rgb(var(--v-theme-surface));
-  border-color: rgba(var(--v-theme-on-surface), 0.18);
+  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.18));
   border-bottom-left-radius: 4px;
   max-width: 95%;
 }
 .agent-reasoning {
   width: 100%;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   border-left: 2px solid rgba(var(--v-theme-primary), 0.5);
   border-radius: 8px;
   background: rgba(var(--v-theme-on-surface), 0.03);
@@ -576,7 +576,7 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   max-height: 220px;
   overflow-y: auto;
   padding: 8px 10px;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
   color: rgba(var(--v-theme-on-surface), 0.78);
   font-size: 12px;
   line-height: 1.5;
@@ -663,13 +663,13 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
 }
 .md-content :deep(th),
 .md-content :deep(td) {
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.15);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.15));
   padding: 4px 8px;
   text-align: left;
 }
 .md-content :deep(hr) {
   border: none;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.15);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.15));
   margin: 10px 0;
 }
 .md-content :deep(img) {
@@ -709,20 +709,30 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   box-sizing: border-box;
   overflow: hidden;
   --surface-blur: 0px;
+  --surface-dialog-blur: 0px;
   --surface-border: none;
   --surface-shadow: none;
   --surface-bg: transparent;
+  --surface-dialog-bg: transparent;
   --surface-dialog-radius: 0px;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   background: transparent !important;
   box-shadow: none !important;
 }
 .agent-empty-card,
 .agent-disabled-card,
 .agent-live-card {
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.16);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.16));
   border-radius: 8px;
   background: rgb(var(--v-theme-surface));
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+}
+.agent-empty-card,
+.agent-disabled-card {
+  background: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
+  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
 }
 .agent-mode-controls {
   display: flex;
@@ -832,7 +842,7 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.14);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.14));
   border-radius: 8px;
   background: rgb(var(--v-theme-surface));
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
@@ -911,7 +921,7 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   gap: 6px;
   flex-shrink: 0;
   padding: 8px 10px;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   background: rgba(var(--v-theme-on-surface), 0.025);
 }
 @media (max-width: 700px) {

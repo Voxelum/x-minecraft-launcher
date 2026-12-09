@@ -242,6 +242,7 @@ create: erstellen.
 curseforge:
   category: Kategorie.
   createdDate: Datum der Erstellung
+  favorites: Favoriten
   lastUpdate: Datum der letzten Aktualisierung
   releasedDate: Datum der Veröffentlichung
 curseforgeCategory:
@@ -297,15 +298,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Friedensgenerator
 dataMigration:
-  apply: Einstellungen anwenden
+  apply: Migration starten
   placeholder: Klicken Sie hier, um einen Katalog auszuwählen
-  setRootCause: |-
-    Sie verlieren Daten (Maps, Texture Packs, Mods), wenn Sie den
-     den Launcher während dieses Vorgangs schließen!
-  setRootDescription: Dadurch wird der Stammdatenordner dieses Launchers und von minecraft geändert.
-  setRootTitle: Einen neuen Speicherort festlegen
+  setRootCause: Sie verlieren Ihre Daten (Karten, Ressourcenpakete, Mods), wenn Sie den Launcher während der Migration schließen!
+  setRootDescription: Dadurch wird der Speicherort des Launchers geändert.
+  setRootTitle: Speicherort ändern
   unknownError: Unbekannter Fehler! Bitte versuchen Sie es erneut oder kontaktieren Sie den Entwickler!
-  waitReload: Datenübertragung. Schließen Sie den Launcher nicht, da Sie sonst Daten verlieren.
+  waitReload: Daten werden migriert... Schließen Sie den Launcher nicht, da Sie sonst Ihre Daten verlieren.
 delete:
   name: Löschen {name}
   'no': Nein.
@@ -457,12 +456,12 @@ commandPalette:
   empty: Tippe, um zu suchen.
   noResults: Keine passenden Ergebnisse.
   searching: Suche…
-  hintNavigate: navigieren
-  hintInvoke: ausführen
-  hintEnter: öffnen
-  hintBack: zurück
-  hintClose: schließen
-  hintAskAgent: den Assistenten fragen
+  hintNavigate: Navigieren
+  hintInvoke: Ausführen
+  hintEnter: Öffnen
+  hintBack: Zurück
+  hintClose: Schließen
+  hintAskAgent: Den Assistenten fragen
 feedback:
   channel: Kanäle
   description: Ich habe einen Fehler gefunden oder habe eine Anregung
@@ -500,6 +499,7 @@ gameType:
   survival: Überlebensmodus
 help: Referenz.
 home: Startseite
+import: Importieren
 importModpack:
   fromFileSubtitle: Datei im Format .zip oder .mrpack auswählen
   fromUrl: Über Link / URL...
@@ -627,20 +627,20 @@ instanceAge:
   threeDay: Innerhalb von drei Tagen
   today: Heute.
 instanceAutoGroup:
-  title: "Automatisch in Ordner sortieren"
-  subtitle: "Wähle, wie deine Instanzen in der Seitenleiste und unter «Mein Bereich» organisiert werden"
-  autoRouteTitle: "Neue Instanzen beim Erstellen / Herunterladen automatisch einsortieren"
-  autoRouteDescription: "Neu importierte oder heruntergeladene Modpacks landen automatisch im passenden Ordner."
-  strategySection: "Gruppierungsstrategie"
-  byModloader: "Nach Modloader"
-  byModloaderDescription: "Instanzen nach Forge, Fabric, NeoForge, Quilt, Vanilla und Bedrock gruppieren."
-  byVersion: "Nach Minecraft-Version"
-  byVersionDescription: "Instanzen nach Veröffentlichungsgeneration sortiert (neueste zuerst) gruppieren."
-  bySource: "Nach Plattform & Quelle"
-  bySourceDescription: "Instanzen nach Modrinth, CurseForge, FTB, Servern oder Benutzerdefiniert gruppieren."
-  active: "Aktiv"
-  ungroupAll: "Alle Gruppierungen aufheben"
-  sortAllNow: "Jetzt alle sortieren"
+  title: 'Automatisch in Ordner sortieren'
+  subtitle: 'Wähle, wie deine Instanzen in der Seitenleiste und unter «Mein Bereich» organisiert werden'
+  autoRouteTitle: 'Neue Instanzen beim Erstellen / Herunterladen automatisch einsortieren'
+  autoRouteDescription: 'Neu importierte oder heruntergeladene Modpacks landen automatisch im passenden Ordner.'
+  strategySection: 'Gruppierungsstrategie'
+  byModloader: 'Nach Modloader'
+  byModloaderDescription: 'Instanzen nach Forge, Fabric, NeoForge, Quilt, Vanilla und Bedrock gruppieren.'
+  byVersion: 'Nach Minecraft-Version'
+  byVersionDescription: 'Instanzen nach Veröffentlichungsgeneration sortiert (neueste zuerst) gruppieren.'
+  bySource: 'Nach Plattform & Quelle'
+  bySourceDescription: 'Instanzen nach Modrinth, CurseForge, FTB, Servern oder Benutzerdefiniert gruppieren.'
+  active: 'Aktiv'
+  ungroupAll: 'Alle Gruppierungen aufheben'
+  sortAllNow: 'Jetzt alle sortieren'
 
 instanceDiscover:
   gameFolder: Entdecken Sie {count} Spielordner
@@ -1303,6 +1303,9 @@ modrinth:
   gallery: Galerie
   gameVersions:
     name: Spiel-Versionen
+    snapshots: Snapshots
+    releases: Veröffentlichungen
+    oldVersions: Alpha- / Betaversionen (vor 1.0)
   headers:
     status: Werden Sie
     support: Unterstützt
@@ -1319,6 +1322,7 @@ modrinth:
     name: Mod-Downloader
   modpackSource:
     source: Quelle
+  otherVersions: Andere Versionen
   projectId: Projekt-ID
   projectMembers: Projektteilnehmer
   projectType:
@@ -1432,7 +1436,7 @@ multiplayer:
     Wenn Ihr Freund bereits eine Entnahme begonnen hat, müssen Sie sich
       um ihn zu verbinden.
   joinManual: Beitreten
-  joinOrCreateGroup: Gruppe beitreten/erstellen
+  joinOrCreateGroup: Gruppe beitreten / erstellen
   joinOrCreateGroupHint: Erhalten Sie eine Gruppen-ID von Ihren Freunden oder erstellen Sie eine Gruppe
   kernel: P2P-Kernel
   kernelDescription: |-
@@ -1699,6 +1703,7 @@ screenshots:
   searchPlaceholder: Nach Name suchen…
   noSearchResults: Keine passenden Screenshots
   noSearchResultsHint: Versuche es mit einem anderen Suchbegriff
+  showInFolder: Im Ordner anzeigen
   sort: Sortieren
   sortDateDesc: Neueste zuerst
   sortDateAsc: Älteste zuerst
@@ -1910,10 +1915,10 @@ server:
   versionHint: Die Ping-Version von Minecraft
   worldPreserve: Zielwelt beibehalten
 serverStatus:
-  nohost: §4Host kann nicht gefunden werden!
+  nohost: Host kann nicht gefunden werden!
   ping: Ping...
-  refuse: §4Der Server wurde abgelehnt!
-  timeout: §4Es ist Zeit, sich mit dem Server zu verbinden!
+  refuse: Der Server wurde abgelehnt!
+  timeout: Es ist Zeit, sich mit dem Server zu verbinden!
 agent:
   accessRequiredHint: Hol dir ein XMCL-Abonnement oder richte deinen eigenen KI-Anbieter in den Einstellungen ein.
   subscribeXmcl: XMCL abonnieren
@@ -2036,19 +2041,22 @@ setting:
   backgroundVideoDescription: Ein Video auswählen oder löschen
   backgroundVideoUrl: Video-URL
   backgroundVideoUrlPlaceholder: Geben Sie die HTTP/HTTPS-URL für das Video ein
-  backgroundVideoVolume: Band
-  backgroundVideoVolumeDescription: Ziehen, um die Lautstärke einzustellen
-  browseRoot: Überblick.
+  backgroundVideoVolume: Videolautstärke
+  backgroundVideoVolumeDescription: Ziehen, um die Videolautstärke anzupassen
+  changeRootLocation: Ändern
   checkUpdate: Nach Aktualisierungen suchen
   colorTheme:
-    appBarColor: Anwendungspanel
+    appBarColor: Farbe des Anwendungspanels
+    borderColor: Rahmenfarbe
     backgroundColor: Hintergrundfarbe
     cardColor: Farbe der Karte
+    dialogColor: Dialogfarbe
+    fontColor: Schriftfarbe
     description: Farben im Thema ändern
     errorColor: Farbe des Fehlers
     name: Themenfarbe und Unschärfe
     primaryColor: Hauptfarbe
-    sideBarColor: Seitenwand
+    sideBarColor: Farbe der Seitenleiste
     warningColor: Warnfarbe
   darkTheme: Thema.
   darkThemeDescription: Wählen Sie ein dunkles oder helles Thema
@@ -2108,6 +2116,8 @@ setting:
     focus: Layout der Fokussierung
   layoutDescription: Wähle das bevorzugte Layout für die Launcher-Oberfläche.
   layoutTitle: Layout-Stil
+  expandNewInstances: 'Neue Instanzen erweitert öffnen'
+  expandNewInstancesDescription: 'Neue Instanzen öffnen sich mit erweitertem Dashboard. Bestehende Instanzlayouts bleiben unverändert.'
   linuxEnableDedicatedGPUOptimization: Dedizierte GPU unter Linux bevorzugen
   linuxEnableDedicatedGPUOptimizationDescription: Startet das Spiel mit Umgebungsvariablen für diskrete GPUs (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native Titelleiste
@@ -2150,13 +2160,15 @@ setting:
   resetAllSettingsSuccess: Alle Einstellungen wurden auf die Standardwerte zurückgesetzt.
   resetSettingsError: 'Fehler beim Zurücksetzen der Einstellungen: {error}'
   resetToDefault: Zurücksetzen auf den Standardwert
+  resetTheme: Design zurücksetzen
+  resetThemeConfirm: Farben und Unschärfeeinstellungen des Designs auf die Standardwerte zurücksetzen? Andere Designeinstellungen bleiben unverändert.
   select: Wählen Sie
   settingsExported: Einstellungen erfolgreich exportiert.
   settingsImportError: Fehler beim Importieren der Einstellungen.
   settingsImported: Einstellungen erfolgreich importiert.
   settingsReloadHint: Ein Neustart des Launchers ist erforderlich, damit alle Änderungen wirksam werden.
   showNewsHeader: Neuigkeiten-Banner anzeigen
-  showRoot: ВідображатиAnzeige
+  showRootLocation: Anzeigen
   sidebarAlign: Seitenleistenausrichtung
   sidebarAutoHide: Seitenleiste automatisch ausblenden
   sidebarAutoHideHint: Seitenleiste automatisch ausblenden und beim Hover anzeigen
@@ -2244,8 +2256,8 @@ setting:
   appImageSelfMode: XMCL selbstverwaltet (ich verwalte dieses AppImage)
   appImageAutoDownload: Updates automatisch herunterladen
   appImageAutoInstall: Heruntergeladene Updates beim Beenden installieren
-  appImageExternalUpdateHint: Wenn die Installation über Shelly oder einen anderen Manager erfolgte, führen Sie Aktualisierungen dort durch und behalten Sie den externen Modus bei. Andernfalls ersetzen Sie das AppImage am bestehenden Pfad manuell. XMCL lädt im externen Modus keine Updates herunter und ändert keine Desktop-Einträge.
-  appImageSelfUpdateHint: Wählen Sie "Selbstverwaltet" nur für ein AppImage, das Sie selbst verwalten. Integrierte Updates erfordern einen absoluten Pfad ohne Versionsnummer im Dateinamen (z. B. xmcl.AppImage). Wenn der Name eine Versionsnummer wie 0.73.0 enthält, beenden Sie XMCL, benennen Sie die Datei um und passen Sie Ihren Desktop-Eintrag an.
+  appImageExternalUpdateHint: Wenn die Installation über einen App-Manager erfolgte, aktualisieren Sie dort und behalten Sie den externen Modus bei. Andernfalls ersetzen Sie das AppImage selbst am bestehenden Pfad. XMCL lädt im externen Modus keine Updates herunter, installiert keine Updates und ändert weder Einträge des App-Managers noch Desktop-Einträge.
+  appImageSelfUpdateHint: Wählen Sie die Selbstverwaltung nur für ein AppImage, das Sie selbst und nicht über einen App-Manager verwalten. Integrierte Updates erfordern einen absoluten AppImage-Pfad ohne Versionsnummer im Dateinamen (zum Beispiel xmcl.AppImage). Wenn der Name eine Version wie 0.73.0 enthält, beenden Sie XMCL, benennen Sie die Datei selbst um, passen Sie Ihren Desktop-Eintrag an diesen unveränderlichen Pfad an und starten Sie das Programm erneut. Bis dahin müssen Updates manuell durchgeführt werden. XMCL benennt keine Dateien für Sie um. Suchen Sie nach einem Moduswechsel erneut nach Updates.
 settingLabel:
   global: Global
   globalHint: Diese Einstellung entspricht der globalen Einstellung
@@ -2334,6 +2346,8 @@ shaderPack:
     writtenTo: "{file} in {dir} mit {count} neuen Übersetzungen erstellt"
     disclosure: "Beim Start werden fehlende Spracheinträge des Shader-Pakets an deinen konfigurierten KI-Anbieter gesendet. Das Original bleibt unverändert. Wähle die übersetzte ZIP-Datei im Spiel aus, um sie zu verwenden. Erneutes Übersetzen überschreibt die Kopie mit demselben Namen."
 shared:
+  collapse: Einklappen
+  expand: Ausklappen
   defaultOption: Standard
   close: Schließen
   pressKeyCombination: Tastenkombination drücken...
@@ -2366,6 +2380,7 @@ shared:
   search: Suchen
   select: "Auswählen"
   server: Server.
+  showInFolder: Im Ordner anzeigen
   skipForNow: Überspringen Sie es vorerst
   upgrade: Aktualisieren
   'yes': Ja
@@ -2423,6 +2438,8 @@ task:
     queued: In Warteschlange
     running: Laufende Verbindung
     size: komplette Anzahl
+    hosts: Verbindungshosts
+    speed: Geschwindigkeit
   connections: Netzwerkverbindungen
   empty: Keine Aufgaben laufen
   failed: Gescheitert
@@ -2815,12 +2832,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big-Picture-Modus öffnen
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

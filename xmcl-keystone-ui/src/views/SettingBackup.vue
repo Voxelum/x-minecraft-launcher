@@ -72,9 +72,7 @@
     <!-- Background Auto-Backup Card -->
     <SettingCard>
       <!-- Enable Switch & Run Now Header Row -->
-      <SettingItem
-        :description="t('backup.autoBackupDescription')"
-      >
+      <SettingItem :description="t('backup.autoBackupDescription')">
         <template #preaction>
           <v-avatar
             size="40"
@@ -140,7 +138,9 @@
 
       <!-- Compact Status Bar -->
       <div class="px-4 pb-2">
-        <div class="status-pill-bar d-flex align-center justify-space-between flex-wrap gap-2 px-3 py-2 rounded-lg text-caption">
+        <div
+          class="status-pill-bar d-flex align-center justify-space-between flex-wrap gap-2 px-3 py-2 rounded-lg text-caption"
+        >
           <div class="d-flex align-center gap-2 text-medium-emphasis">
             <v-icon size="16" color="primary">history</v-icon>
             <span>{{ t('backup.autoBackupLastRun') }}:</span>
@@ -153,11 +153,19 @@
               variant="tonal"
               class="font-weight-medium"
             >
-              {{ t('backup.selectedCount', { selected: selectedInstancesCount, total: validInstances.length }) }}
+              {{
+                t('backup.selectedCount', {
+                  selected: selectedInstancesCount,
+                  total: validInstances.length,
+                })
+              }}
             </v-chip>
           </div>
         </div>
-        <div v-if="autoBackupConfig?.lastError" class="text-caption text-error mt-2 px-1 d-flex align-center gap-1">
+        <div
+          v-if="autoBackupConfig?.lastError"
+          class="text-caption text-error mt-2 px-1 d-flex align-center gap-1"
+        >
           <v-icon size="14" color="error">error_outline</v-icon>
           <span>{{ autoBackupConfig.lastError }}</span>
         </div>
@@ -265,12 +273,7 @@
             >
               {{ t('backup.selectAll') }}
             </v-btn>
-            <v-btn
-              variant="text"
-              size="x-small"
-              class="text-none"
-              @click="clearSelectedInstances"
-            >
+            <v-btn variant="text" size="x-small" class="text-none" @click="clearSelectedInstances">
               {{ t('backup.deselectAll') }}
             </v-btn>
           </div>
@@ -288,10 +291,7 @@
           class="mb-3"
         />
 
-        <div
-          v-if="filteredInstances.length > 0"
-          class="instance-grid"
-        >
+        <div v-if="filteredInstances.length > 0" class="instance-grid">
           <div
             v-for="inst in filteredInstances"
             :key="inst.path"
@@ -458,10 +458,18 @@
         </div>
 
         <v-card variant="outlined" class="rounded-xl overflow-hidden setting-subcard">
-          <v-list density="compact" class="bg-transparent pa-0" style="max-height: 210px; overflow-y: auto;">
+          <v-list
+            density="compact"
+            class="bg-transparent pa-0"
+            style="max-height: 210px; overflow-y: auto"
+          >
             <template v-for="(entry, idx) in autoBackupFiles" :key="entry.filePath">
               <v-divider v-if="idx > 0" />
-              <v-list-item data-testid="auto-backup-history-row" :data-file-name="entry.fileName" class="py-1.5 px-3">
+              <v-list-item
+                data-testid="auto-backup-history-row"
+                :data-file-name="entry.fileName"
+                class="py-1.5 px-3"
+              >
                 <template #prepend>
                   <v-avatar size="30" color="primary" variant="tonal" rounded="md" class="mr-3">
                     <v-icon size="16" color="primary">inventory_2</v-icon>
@@ -560,9 +568,7 @@ const filteredInstances = computed(() => {
   const q = instanceSearch.value?.trim().toLowerCase()
   if (!q) return validInstances.value
   return validInstances.value.filter(
-    (i) =>
-      i.name.toLowerCase().includes(q) ||
-      i.runtime.minecraft.toLowerCase().includes(q),
+    (i) => i.name.toLowerCase().includes(q) || i.runtime.minecraft.toLowerCase().includes(q),
   )
 })
 
@@ -610,14 +616,16 @@ type ContentToggleKey =
   | 'includeShaderPacks'
   | 'includeSettings'
 
-const contentOptions = computed<Array<{ key: ContentToggleKey; label: string; icon: string }>>(() => [
-  { key: 'includeSaves', label: t('backup.instanceSaves'), icon: 'public' },
-  { key: 'includeConfigs', label: t('backup.instanceConfigs'), icon: 'tune' },
-  { key: 'includeMods', label: t('backup.instanceMods'), icon: 'extension' },
-  { key: 'includeResourcePacks', label: t('backup.instanceResourcePacks'), icon: 'palette' },
-  { key: 'includeShaderPacks', label: t('backup.instanceShaderPacks'), icon: 'wb_sunny' },
-  { key: 'includeSettings', label: t('backup.launcherSettings'), icon: 'settings' },
-])
+const contentOptions = computed<Array<{ key: ContentToggleKey; label: string; icon: string }>>(
+  () => [
+    { key: 'includeSaves', label: t('backup.instanceSaves'), icon: 'public' },
+    { key: 'includeConfigs', label: t('backup.instanceConfigs'), icon: 'tune' },
+    { key: 'includeMods', label: t('backup.instanceMods'), icon: 'extension' },
+    { key: 'includeResourcePacks', label: t('backup.instanceResourcePacks'), icon: 'palette' },
+    { key: 'includeShaderPacks', label: t('backup.instanceShaderPacks'), icon: 'wb_sunny' },
+    { key: 'includeSettings', label: t('backup.launcherSettings'), icon: 'settings' },
+  ],
+)
 
 function isContentEnabled(key: ContentToggleKey): boolean {
   return !!autoBackupConfig.value?.[key]
@@ -729,11 +737,11 @@ function formatSize(bytes: number): string {
 }
 .status-pill-bar {
   background-color: rgba(var(--v-theme-on-surface), 0.03);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 .setting-subcard {
   background-color: rgba(var(--v-theme-on-surface), 0.02);
-  border-color: rgba(var(--v-theme-on-surface), 0.08) !important;
+  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.08)) !important;
 }
 .instance-grid {
   display: grid;
@@ -741,12 +749,17 @@ function formatSize(bytes: number): string {
   gap: 8px;
   max-height: 240px;
   overflow-y: auto;
-  padding-right: 2px;
+  padding-right: 8px;
+}
+.instance-grid::-webkit-scrollbar {
+  width: 6px;
 }
 .instance-tile {
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.09);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.09));
   background-color: rgba(var(--v-theme-on-surface), 0.02);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 .instance-tile:hover {
   background-color: rgba(var(--v-theme-on-surface), 0.05);
@@ -765,9 +778,11 @@ function formatSize(bytes: number): string {
   gap: 8px;
 }
 .content-option-tile {
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.09);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.09));
   background-color: rgba(var(--v-theme-on-surface), 0.02);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 .content-option-tile:hover {
   background-color: rgba(var(--v-theme-on-surface), 0.05);

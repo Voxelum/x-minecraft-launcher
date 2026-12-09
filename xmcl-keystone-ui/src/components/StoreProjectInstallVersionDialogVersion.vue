@@ -1,7 +1,7 @@
 <template>
   <v-list-item
     :key="version.id"
-    class="rounded-2xl"
+    class="rounded-2xl p-4"
     :disabled="disabled"
     :title="version.name"
     v-on="!noClick ? { click: () => emit('click', version) } : {}"
@@ -13,8 +13,8 @@
     </template>
 
     <template #subtitle>
-      <div class="flex">
-        <div class="mr-1">
+      <div class="flex items-center gap-2">
+        <div>
           {{ version.loaders.join(' ') }}
           <template v-if="version.game_versions.length > 0">
             {{
@@ -26,10 +26,16 @@
             }}
           </template>
         </div>
+        <span> • </span>
         <span :style="{ color: getColorCode(getColorForReleaseType(version.version_type)) }">
-          •
           {{ t(`versionType.${version.version_type}`) }}
         </span>
+        <template v-if="version.date_published">
+          <span> • </span>
+          <span class="text-caption">
+            {{ formatDate(version.date_published) }}
+          </span>
+        </template>
       </div>
     </template>
 
@@ -43,6 +49,7 @@
 import { useVuetifyColor } from '@/composables/vuetify'
 import { getColorForReleaseType } from '@/util/color'
 import { StoreProjectVersion } from './StoreProjectInstallVersionDialog.vue'
+import { useDateString } from '@/composables/date'
 
 defineProps<{
   version: StoreProjectVersion
@@ -53,4 +60,9 @@ defineProps<{
 const { t } = useI18n()
 const emit = defineEmits(['click'])
 const { getColorCode } = useVuetifyColor()
+const { getDateString } = useDateString()
+
+function formatDate(dateString: string) {
+  return getDateString(dateString)
+}
 </script>

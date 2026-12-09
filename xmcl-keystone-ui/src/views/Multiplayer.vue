@@ -24,7 +24,7 @@
             <v-icon start>{{ groupRole === 'master' ? 'home' : 'person' }}</v-icon>
             {{ groupRole === 'master' ? t('multiplayer.master') : t('multiplayer.member') }}
             <template v-if="groupMaxPeers">
-              · {{ groupMembers.length }}/{{ groupMaxPeers }}
+              · {{ groupMembers.length }} / {{ groupMaxPeers }}
             </template>
           </v-chip>
 
@@ -43,7 +43,12 @@
 
           <div class="flex-grow" />
           <v-btn
-            v-shared-tooltip.left="() => runningClientInstances.length === 0 ? t('multiplayer.noRunningInstanceToShare') : t('multiplayer.editSharingScope')"
+            v-shared-tooltip.left="
+              () =>
+                runningClientInstances.length === 0
+                  ? t('multiplayer.noRunningInstanceToShare')
+                  : t('multiplayer.editSharingScope')
+            "
             variant="text"
             icon
             :disabled="runningClientInstances.length === 0"
@@ -87,7 +92,7 @@
             data-testid="multiplayer-group-id"
             persistent-hint
             density="compact"
-            variant="filled"
+            variant="outlined"
             prepend-inner-icon="group"
             :label="t('multiplayer.groupId')"
             :hint="!group ? t('multiplayer.joinCreatesMissingRoomHint') : undefined"
@@ -502,7 +507,7 @@
             <template #append>
               <v-select
                 v-model="kernel"
-                variant="filled"
+                variant="outlined"
                 item-title="text"
                 class="max-w-[165px]"
                 hide-details
@@ -518,7 +523,7 @@
             <template #append>
               <v-select
                 v-model="preferredTurnserver"
-                variant="filled"
+                variant="outlined"
                 clearable
                 hide-details
                 item-title="text"
@@ -537,7 +542,7 @@
               v-model.number="forwardedPort"
               hide-details
               class="max-w-32"
-              variant="filled"
+              variant="outlined"
               density="compact"
               type="number"
             />
@@ -591,7 +596,7 @@
           <v-icon>wifi</v-icon>
         </v-btn>
         <v-btn value="settings">
-          <span> {{ t('setting.name') }} </span>
+          <span> {{ t('setting.name', 2) }} </span>
           <v-icon> settings </v-icon>
         </v-btn>
         <v-btn value="billing">
@@ -656,9 +661,12 @@ const route = inject(routeLocationKey, undefined)
 const navigation = ref<'connections' | 'settings' | 'billing'>(
   route?.query.target === 'billing' ? 'billing' : 'connections',
 )
-watch(() => route?.query.target, (target) => {
-  if (target === 'billing') navigation.value = 'billing'
-})
+watch(
+  () => route?.query.target,
+  (target) => {
+    if (target === 'billing') navigation.value = 'billing'
+  },
+)
 const togetherService = useService(XmclAccountServiceKey)
 const togetherOverview = shallowRef<XmclTogetherOverview>()
 const togetherOrder = shallowRef<XmclTogetherOrder>()
@@ -818,15 +826,14 @@ const hasLongRoomConnectionProblem = computed(
 const togetherRecommendationAction = computed(() =>
   getTogetherRecommendationAction(togetherOverview.value?.trial.status),
 )
-const showTogetherRecommendation = computed(
-  () =>
-    shouldRecommendTogether({
-      problematicNat: hasProblematicNat.value,
-      isMaster: groupRole.value === 'master',
-      longConnectionProblem: hasLongRoomConnectionProblem.value,
-      trialStatus: togetherOverview.value?.trial.status,
-      subscriptionStatus: togetherOverview.value?.subscription?.status,
-    }),
+const showTogetherRecommendation = computed(() =>
+  shouldRecommendTogether({
+    problematicNat: hasProblematicNat.value,
+    isMaster: groupRole.value === 'master',
+    longConnectionProblem: hasLongRoomConnectionProblem.value,
+    trialStatus: togetherOverview.value?.trial.status,
+    subscriptionStatus: togetherOverview.value?.subscription?.status,
+  }),
 )
 const relayAllowance = computed(() =>
   togetherOverview.value?.subscription?.status === 'active'
@@ -852,9 +859,8 @@ function getIceServerPingText(value: number | 'timeout' | undefined) {
 
 function formatBytes(bytes: number) {
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
-  const unitIndex = bytes > 0
-    ? Math.min(Math.floor(Math.log(bytes) / Math.log(1000)), units.length - 1)
-    : 0
+  const unitIndex =
+    bytes > 0 ? Math.min(Math.floor(Math.log(bytes) / Math.log(1000)), units.length - 1) : 0
   const value = bytes / 1000 ** unitIndex
   return `${new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }).format(value)} ${units[unitIndex]}`
 }
@@ -1005,10 +1011,36 @@ const onJoin = () => {
   }
 }
 
-useTutorial(computed(() => [
-  { element: '#group-input', popover: { title: t('tutorial.multiplayer.groupTitle'), description: t('tutorial.multiplayer.groupDescription') } },
-  { element: '#join-group-button', popover: { title: t('tutorial.multiplayer.groupTitle'), description: t('tutorial.multiplayer.joinDescription') } },
-  { element: '#multiplayer-content', popover: { title: t('tutorial.multiplayer.contentTitle'), description: t('tutorial.multiplayer.contentDescription') } },
-  { element: '#manual-connect-button', popover: { title: t('multiplayer.manualConnect'), description: t('tutorial.multiplayer.manualDescription') } },
-]))
+useTutorial(
+  computed(() => [
+    {
+      element: '#group-input',
+      popover: {
+        title: t('tutorial.multiplayer.groupTitle'),
+        description: t('tutorial.multiplayer.groupDescription'),
+      },
+    },
+    {
+      element: '#join-group-button',
+      popover: {
+        title: t('tutorial.multiplayer.groupTitle'),
+        description: t('tutorial.multiplayer.joinDescription'),
+      },
+    },
+    {
+      element: '#multiplayer-content',
+      popover: {
+        title: t('tutorial.multiplayer.contentTitle'),
+        description: t('tutorial.multiplayer.contentDescription'),
+      },
+    },
+    {
+      element: '#manual-connect-button',
+      popover: {
+        title: t('multiplayer.manualConnect'),
+        description: t('tutorial.multiplayer.manualDescription'),
+      },
+    },
+  ]),
+)
 </script>

@@ -85,7 +85,7 @@ const emptyValuePlaceholder = '∅'
   border-radius: 8px;
   overflow: hidden;
   background-color: rgba(var(--v-theme-on-surface), 0.02);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 
 .env-var-row {
@@ -99,7 +99,7 @@ const emptyValuePlaceholder = '∅'
 }
 
 .env-var-row + .env-var-row {
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.06);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.06));
 }
 
 .env-var-row:hover {

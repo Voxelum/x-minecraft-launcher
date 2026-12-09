@@ -1,5 +1,5 @@
 <template>
-  <SettingCard :title="t('setting.agentControl')" :subtitle="t('setting.agentControlDescription')" icon="hub">
+  <SettingCard>
     <SettingItemSwitcher
       v-model="enabled"
       data-testid="agent-control-enabled"
@@ -17,7 +17,9 @@
           type="number"
           min="0"
           max="65535"
+          :label="t('setting.agentControlPort')"
           density="compact"
+          variant="outlined"
           hide-details
           style="max-width: 140px"
           :disabled="status?.portSource === 'env'"
@@ -26,11 +28,14 @@
       </template>
     </SettingItem>
     <v-divider class="my-3" />
-    <SettingItem :title="t('setting.agentControlEndpoint')" :description="status?.endpoint || t('setting.agentControlEndpointOff')" />
+    <SettingItem
+      :title="t('setting.agentControlEndpoint')"
+      :description="status?.endpoint || t('setting.agentControlEndpointOff')"
+    />
   </SettingCard>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { AgentControlServiceKey, type AgentControlStatus } from '@xmcl/runtime-api'
@@ -55,16 +60,21 @@ const port = computed({
   set: (value: number) => state.value?.agentControlPortSet(value),
 })
 
-const enabledDescription = computed(() => status.value?.enabledSource === 'env'
-  ? t('setting.agentControlEnabledEnv')
-  : t('setting.agentControlEnabledDescription'))
-const portDescription = computed(() => status.value?.portSource === 'env'
-  ? t('setting.agentControlPortEnv', { port: status.value.port })
-  : t('setting.agentControlPortDescription'))
+const enabledDescription = computed(() =>
+  status.value?.enabledSource === 'env'
+    ? t('setting.agentControlEnabledEnv')
+    : t('setting.agentControlEnabledDescription'),
+)
+const portDescription = computed(() =>
+  status.value?.portSource === 'env'
+    ? t('setting.agentControlPortEnv', { port: status.value.port })
+    : t('setting.agentControlPortDescription'),
+)
 
 function onPort(value: number | string) {
   const parsed = Number(value)
-  if (Number.isInteger(parsed) && parsed >= 0 && parsed <= 65535) state.value?.agentControlPortSet(parsed)
+  if (Number.isInteger(parsed) && parsed >= 0 && parsed <= 65535)
+    state.value?.agentControlPortSet(parsed)
 }
 
 async function refresh() {
@@ -76,8 +86,5 @@ async function refresh() {
 }
 
 onMounted(refresh)
-watch(() => [
-  state.value?.agentControlEnabled,
-  state.value?.agentControlPort,
-], refresh)
+watch(() => [state.value?.agentControlEnabled, state.value?.agentControlPort], refresh)
 </script>

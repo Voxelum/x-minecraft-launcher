@@ -8,22 +8,10 @@
     @mouseleave="onMouseLeave"
   >
     <!-- Trigger zone for detecting hover when sidebar is hidden -->
-    <div
-      v-if="autoHide"
-      class="sidebar-trigger"
-      :class="triggerClasses"
-    />
-    
-    <div
-      class="sidebar-notch"
-      :class="sidebarClasses"
-      :style="wrapperStyles"
-    >
-      <div
-        ref="container"
-        class="sidebar-notch__container"
-        :style="containerStyles"
-      >
+    <div v-if="autoHide" class="sidebar-trigger" :class="triggerClasses" />
+
+    <div class="sidebar-notch" :class="sidebarClasses" :style="wrapperStyles">
+      <div ref="container" class="sidebar-notch__container" :style="containerStyles">
         <!-- My Stuff -->
         <AppSideBarNotchItem
           id="my-stuff-button"
@@ -53,9 +41,7 @@
         <div class="sidebar-notch__divider moveable" />
 
         <!-- Instance List (compact mode) -->
-        <div class="sidebar-notch__instances">
-          
-        </div>
+        <div class="sidebar-notch__instances" />
         <template v-for="i of instanceItems" :key="typeof i === 'string' ? i : i.id">
           <AppSideBarNotchItemInstance
             v-if="typeof i === 'string'"
@@ -63,11 +49,7 @@
             :path="i"
             :direction="tooltipDirection"
           />
-          <AppSideBarNotchItemGroup
-            v-else
-            :group="i"
-            :direction="tooltipDirection"
-          />
+          <AppSideBarNotchItemGroup v-else :group="i" :direction="tooltipDirection" />
         </template>
         <AppSideBarNotchItem
           data-testid="nav-add-instance"
@@ -96,7 +78,9 @@
             dot
             location="top end"
           >
-            <v-icon class="sidebar-notch-item__icon" color="warning" :size="iconSize">priority_high</v-icon>
+            <v-icon class="sidebar-notch-item__icon" color="warning" :size="iconSize">
+              priority_high
+            </v-icon>
           </v-badge>
           <v-progress-circular
             v-else-if="agentRunningInBackground"
@@ -130,11 +114,7 @@
           :tooltip="() => ({ text: t('setting.name', 2), direction: tooltipDirection })"
           to="/setting"
         >
-          <v-badge
-            right
-            overlap
-            :model-value="state?.updateStatus !== 'none'"
-          >
+          <v-badge right overlap :model-value="state?.updateStatus !== 'none'">
             <template #badge>
               <span>{{ 1 }}</span>
             </template>
@@ -146,7 +126,13 @@
 
     <AppSideBarAccountMenu
       ref="accountMenu"
-      :location="tooltipDirection === 'bottom' ? 'bottom start' : tooltipDirection === 'left' ? 'start top' : 'end top'"
+      :location="
+        tooltipDirection === 'bottom'
+          ? 'bottom start'
+          : tooltipDirection === 'left'
+            ? 'start top'
+            : 'end top'
+      "
     />
   </div>
 </template>
@@ -185,12 +171,18 @@ const { position, align, scale, autoHide } = useInjectSidebarSettings()
 const { show: showAddInstance } = useDialog(AddInstanceDialogKey)
 const { open: openAgent } = useAgentChatEntry()
 const agentChatStatus = useAgentChatStatus()
-const agentRunningInBackground = computed(() => agentChatStatus.running.value && !agentChatStatus.shown.value)
+const agentRunningInBackground = computed(
+  () => agentChatStatus.running.value && !agentChatStatus.shown.value,
+)
 const agentConfirmationPending = agentChatStatus.confirmationPending
 
 const { t } = useI18n()
 const route = useRoute()
-const agentAriaLabel = computed(() => agentConfirmationPending.value ? `${t('agent.title')}: ${t('agent.confirmPending')}` : t('agent.title'))
+const agentAriaLabel = computed(() =>
+  agentConfirmationPending.value
+    ? `${t('agent.title')}: ${t('agent.confirmPending')}`
+    : t('agent.title'),
+)
 const isMultiplayerActive = computed(() => route.path === '/multiplayer')
 
 // Hover state for auto-hide
@@ -199,7 +191,7 @@ let hideTimeout: ReturnType<typeof setTimeout> | null = null
 
 const isHorizontal = computed(() => position.value === 'top' || position.value === 'bottom')
 const isVertical = computed(() => position.value === 'left' || position.value === 'right')
-const iconSize = computed(() => isHorizontal.value ? 20 : 22)
+const iconSize = computed(() => (isHorizontal.value ? 20 : 22))
 
 const shouldHide = computed(() => autoHide.value && !isHovered.value)
 
@@ -237,7 +229,7 @@ const containerStyles = computed(() => {
     transform: `scale(${scale.value / 100})`,
     backdropFilter: blurSidebar.value ? `blur(${blurSidebar.value}px)` : 'none',
   }
-  
+
   let originX = 'center'
   let originY = 'center'
 
@@ -250,14 +242,13 @@ const containerStyles = computed(() => {
     if (align.value === 'start') originX = 'left'
     if (align.value === 'end') originX = 'right'
   }
-  
+
   styles.transformOrigin = `${originX} ${originY}`
   return styles
 })
 
 const wrapperStyles = computed(() => {
-  const styles: any = {
-  }
+  const styles: any = {}
 
   if (isVertical.value) {
     if (align.value === 'start') styles.justifyContent = 'flex-start'
@@ -290,12 +281,11 @@ function onMouseEnter() {
 
 function onMouseLeave(e: MouseEvent) {
   if (!autoHide.value) return
-  
+
   hideTimeout = setTimeout(() => {
     isHovered.value = false
   }, 2500)
 }
-
 
 function goMultiplayer() {
   openMultiplayer()
@@ -316,35 +306,35 @@ const { pinnedInstances, showOnlyPinned } = useInjectSidebarSettings()
 
 const instanceItems = computed(() => {
   // Create a map for quick instance lookup
-  const instanceMap = new Map(instances.value.map(inst => [inst.path, inst]))
+  const instanceMap = new Map(instances.value.map((inst) => [inst.path, inst]))
   const pinnedSet = new Set(pinnedInstances.value)
-  
+
   // Check if an item (instance or group) is pinned
-  const isPinned = (item: typeof groups.value[0]): boolean => {
+  const isPinned = (item: (typeof groups.value)[0]): boolean => {
     if (typeof item === 'string') {
       return pinnedSet.has(item)
     } else {
       // For groups, check if any instance in the group is pinned
-      return item.instances.some(path => pinnedSet.has(path))
+      return item.instances.some((path) => pinnedSet.has(path))
     }
   }
-  
+
   // Get the most recent access time for an item (instance or group)
-  const getAccessTime = (item: typeof groups.value[0]): number => {
+  const getAccessTime = (item: (typeof groups.value)[0]): number => {
     if (typeof item === 'string') {
       return instanceMap.get(item)?.lastAccessDate ?? 0
     } else {
       // For groups, use the most recent access time among all instances in the group
-      return Math.max(...item.instances.map(path => instanceMap.get(path)?.lastAccessDate ?? 0))
+      return Math.max(...item.instances.map((path) => instanceMap.get(path)?.lastAccessDate ?? 0))
     }
   }
-  
+
   // Filter by pinned if showOnlyPinned is enabled
   let items = [...groups.value]
   if (showOnlyPinned.value) {
     items = items.filter(isPinned)
   }
-  
+
   // Sort: pinned first, then by most recent access time (descending)
   return items
     .sort((a, b) => {
@@ -365,7 +355,7 @@ const instanceItems = computed(() => {
   display: flex;
   z-index: 10;
   pointer-events: none;
-   /* Let clicks pass through wrapper */
+  /* Let clicks pass through wrapper */
 }
 
 /* When auto-hide is on, use fixed positioning */
@@ -376,18 +366,18 @@ const instanceItems = computed(() => {
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--left {
   left: 0;
-  top: 0; /* Start below window title bar */
+  top: 28px; /* Start below window title bar */
   bottom: 0;
 }
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--right {
   right: 0;
-  top: 0; /* Start below window title bar */
+  top: 28px; /* Start below window title bar */
   bottom: 0;
 }
 
 .sidebar-notch-wrapper.wrapper--auto-hide.wrapper--top {
-  top: 24px;
+  top: 30px;
   left: 0;
   right: 0;
   z-index: 102; /* Ensure top sidebar is above window controls if it MUST be there, but might need offset too */
@@ -424,26 +414,26 @@ const instanceItems = computed(() => {
 }
 
 .wrapper--hovered .trigger--left::after {
-  width: 10px;
+  width: 6px;
   height: 60px;
   border-radius: 0 10px 10px 0;
 }
 
 .wrapper--hovered .trigger--right::after {
-  width: 10px;
+  width: 6px;
   height: 60px;
   border-radius: 10px 0 0 10px;
 }
 
 .wrapper--hovered .trigger--top::after {
   width: 60px;
-  height: 10px;
+  height: 6px;
   border-radius: 0 0 10px 10px;
 }
 
 .wrapper--hovered .trigger--bottom::after {
   width: 60px;
-  height: 10px;
+  height: 6px;
   border-radius: 10px 10px 0 0;
 }
 
@@ -481,8 +471,8 @@ const instanceItems = computed(() => {
 
 .trigger--top {
   top: 0;
-  left: 80px; 
-  right: 120px; 
+  left: 256px;
+  right: 256px;
   height: 52px;
 }
 
@@ -517,7 +507,9 @@ const instanceItems = computed(() => {
   display: flex;
   align-items: center;
   padding: 8px;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
 }
 
 /* Hidden state animations */
@@ -544,14 +536,14 @@ const instanceItems = computed(() => {
 .sidebar-notch--vertical {
   flex-direction: column;
   min-height: 100%;
-  padding: 22px 8px;
+  padding: 8px;
   /* padding-top removed in favor of top offset on wrapper */
 }
 
 .sidebar-notch--horizontal {
   flex-direction: row;
   width: 100%;
-  padding: 8px 22px;
+  padding: 8px;
 }
 
 .sidebar-notch--right {
@@ -566,7 +558,7 @@ const instanceItems = computed(() => {
   display: flex;
   align-items: center;
   gap: 3px;
-  padding: 8px 6px;
+  padding: 8px;
   border-radius: 20px;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -586,8 +578,7 @@ const instanceItems = computed(() => {
 }
 
 .sidebar-notch__divider {
-  background: currentColor;
-  opacity: 0.12;
+  background: var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   border-radius: 1px;
   flex-shrink: 0;
 }

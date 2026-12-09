@@ -16,11 +16,7 @@
     <span class="sidebar-item__indicator" />
     <span class="sidebar-item__content">
       <slot>
-        <v-icon
-          v-if="icon"
-          class="sidebar-item__icon"
-          :size="iconSize ?? 24"
-        >
+        <v-icon v-if="icon" class="sidebar-item__icon" :size="iconSize ?? 24">
           {{ icon }}
         </v-icon>
       </slot>
@@ -111,26 +107,33 @@ function onClick(event: MouseEvent) {
 /* Discord-style left pill indicator */
 .sidebar-item__indicator {
   position: absolute;
-  left: -12px;
+  left: -14px;
   top: 50%;
-  width: 4px;
+
+  width: 0;
   height: 0;
+
   border-radius: 0 4px 4px 0;
   background-color: white;
+
   transform: translateY(-50%);
   transition:
+    width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     height 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
   opacity: 0.85;
   pointer-events: none;
 }
 
 .sidebar-item--clickable:hover .sidebar-item__indicator {
+  width: 5px;
   height: 20px;
 }
 
 .sidebar-item--active .sidebar-item__indicator,
 .sidebar-item.router-link-active .sidebar-item__indicator {
+  width: 5px;
   height: 36px;
 }
 </style>

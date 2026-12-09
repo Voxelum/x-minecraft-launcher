@@ -8,6 +8,7 @@ import { InstanceOrGroupData } from './instanceGroup'
 import { autoGroupConfig } from './instanceAutoGroup'
 import { kUserContext } from './user'
 import { useMinecraftReleaseTimes } from './version'
+import { useInstanceLayoutPreferences } from './uiLayout'
 
 export const kInstances: InjectionKey<ReturnType<typeof useInstances>> = Symbol('Instances')
 
@@ -16,6 +17,7 @@ export const kInstances: InjectionKey<ReturnType<typeof useInstances>> = Symbol(
  */
 export function useInstances() {
   const { getSharedInstancesState, editInstance, deleteInstance, validateInstancePath } = useService(InstanceServiceKey)
+  const { initializeInstance } = useInstanceLayoutPreferences()
   const { state, isValidating, error } = useState(getSharedInstancesState, class extends InstanceState {
     constructor() {
       super()
@@ -30,6 +32,7 @@ export function useInstances() {
 
     override instanceAdd(instance: Instance) {
       if (!this.all[instance.path]) {
+        initializeInstance(instance.path)
         const object = markRaw({
           ...instance,
         })

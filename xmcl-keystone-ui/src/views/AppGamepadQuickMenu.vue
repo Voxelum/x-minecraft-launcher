@@ -1,27 +1,15 @@
 <template>
   <!-- Left: key hints card (floats in from the left) -->
   <Transition name="gp-qm-left">
-    <div
-      v-if="visible"
-      class="gp-qm-card gp-qm-card--left"
-      data-testid="gamepad-hints-card"
-    >
+    <div v-if="visible" class="gp-qm-card gp-qm-card--left" data-testid="gamepad-hints-card">
       <div class="gp-qm-card__title">
         <v-icon size="18" class="mr-2" color="primary">sports_esports</v-icon>
         {{ t('gamepad.guideTitle') }}
       </div>
       <div class="gp-guide" data-testid="gamepad-key-guide">
-        <div
-          v-for="item in keyGuide"
-          :key="item.action"
-          class="gp-guide__row"
-        >
+        <div v-for="item in keyGuide" :key="item.action" class="gp-guide__row">
           <span class="gp-guide__keys">
-            <span
-              v-for="k in item.keys"
-              :key="k"
-              class="gp-btn__key"
-            >{{ k }}</span>
+            <span v-for="k in item.keys" :key="k" class="gp-btn__key">{{ k }}</span>
           </span>
           <span class="gp-guide__label">{{ item.action }}</span>
         </div>
@@ -31,14 +19,12 @@
 
   <!-- Right: enable/disable switcher (floats in from the right) -->
   <Transition name="gp-qm-right">
-    <div
-      v-if="visible"
-      class="gp-qm-card gp-qm-card--right"
-      data-testid="gamepad-toggle-card"
-    >
+    <div v-if="visible" class="gp-qm-card gp-qm-card--right" data-testid="gamepad-toggle-card">
       <div class="gp-qm-card__title">
         <v-icon size="18" class="mr-2">sports_esports</v-icon>
-        {{ gamepadName || (isPlayStation ? 'PlayStation Controller' : 'Xbox / Steam Deck Controller') }}
+        {{
+          gamepadName || (isPlayStation ? 'PlayStation Controller' : 'Xbox / Steam Deck Controller')
+        }}
       </div>
 
       <div
@@ -49,13 +35,7 @@
         <div class="gp-qm-switch__text">
           <div class="gp-qm-switch__label">{{ t('gamepad.autoEnableLabel') }}</div>
         </div>
-        <v-switch
-          v-model="autoEnable"
-          color="primary"
-          hide-details
-          density="comfortable"
-          inset
-        />
+        <v-switch v-model="autoEnable" color="primary" hide-details density="comfortable" inset />
       </div>
 
       <div
@@ -116,7 +96,7 @@
       >
         <div class="gp-qm-switch__text">
           <div class="gp-qm-switch__label flex items-center gap-1">
-            <v-icon size="16" color="primary">tv</v-icon>
+            <v-icon size="16" color="primary" class="mr-1">tv</v-icon>
             {{ t('bigPicture.enter') }}
           </div>
         </div>
@@ -124,8 +104,14 @@
       </div>
 
       <div v-if="!enabled" class="gp-qm-hints">
-        <span class="gp-qm-hint"><span class="gp-btn__key">{{ buttonALabel }}</span> {{ t('gamepad.toggle') }}</span>
-        <span class="gp-qm-hint"><span class="gp-btn__key">{{ buttonBLabel }}</span> {{ t('shared.back') }}</span>
+        <span class="gp-qm-hint">
+          <span class="gp-btn__key">{{ buttonALabel }}</span>
+          {{ t('gamepad.toggle') }}
+        </span>
+        <span class="gp-qm-hint">
+          <span class="gp-btn__key">{{ buttonBLabel }}</span>
+          {{ t('shared.back') }}
+        </span>
       </div>
     </div>
   </Transition>
@@ -206,7 +192,9 @@ const paletteInput = () => document.querySelector<HTMLElement>('.palette-card in
 
 function updateSwitchFocus() {
   nextTick(() => {
-    const switches = Array.from(document.querySelectorAll<HTMLElement>('.gp-qm-card--right .gp-qm-switch'))
+    const switches = Array.from(
+      document.querySelectorAll<HTMLElement>('.gp-qm-card--right .gp-qm-switch'),
+    )
     const target = switches[switchIndex.value]
     if (target) {
       const input = target.querySelector<HTMLElement>('input')
@@ -295,19 +283,23 @@ function onConfirm() {
 
 // While the menu is open: left/right switch zones, A confirms in the current
 // zone, B or Start close it.
-watch(visible, (v) => {
-  if (v) {
-    zone.value = 'list'
-    gamepad.registerContext('gamepad-menu', {
-      onConfirm,
-      onCancel: () => close(),
-      onMenu: () => close(),
-      onNavigate,
-    })
-  } else {
-    gamepad.unregisterContext('gamepad-menu')
-  }
-}, { immediate: true })
+watch(
+  visible,
+  (v) => {
+    if (v) {
+      zone.value = 'list'
+      gamepad.registerContext('gamepad-menu', {
+        onConfirm,
+        onCancel: () => close(),
+        onMenu: () => close(),
+        onNavigate,
+      })
+    } else {
+      gamepad.unregisterContext('gamepad-menu')
+    }
+  },
+  { immediate: true },
+)
 </script>
 
 <style scoped>
@@ -325,13 +317,16 @@ watch(visible, (v) => {
   transform: translateY(-50%);
   z-index: 2500;
   width: min(340px, calc(50vw - min(360px, 46vw) - 32px));
+  max-height: calc(100vh - 32px);
   padding: 22px;
-  border-radius: 20px;
+  border-radius: var(--surface-dialog-radius);
   border: var(--surface-border);
-  background: var(--surface-bg);
-  backdrop-filter: blur(24px) saturate(1.8);
+  background: var(--surface-dialog-bg);
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
   box-shadow: var(--surface-shadow);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   pointer-events: auto;
   box-sizing: border-box;
 }
@@ -359,6 +354,16 @@ watch(visible, (v) => {
   min-width: 0;
 }
 
+.gp-guide {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+
+.gp-guide__label {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 /* Right card: enable/disable switch */
 .gp-qm-switch {
   display: flex;
@@ -368,7 +373,7 @@ watch(visible, (v) => {
   padding: 8px 12px;
   border-radius: 14px;
   background: rgba(var(--v-theme-on-surface), 0.04);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.06));
   transition: all 0.2s ease;
 }
 .gp-qm-switch--focused {
@@ -412,7 +417,9 @@ watch(visible, (v) => {
 .gp-qm-left-leave-active,
 .gp-qm-right-enter-active,
 .gp-qm-right-leave-active {
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease;
 }
 .gp-qm-left-enter-from,
 .gp-qm-left-leave-to {

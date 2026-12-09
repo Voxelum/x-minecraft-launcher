@@ -68,9 +68,10 @@ useGamepadInnerNav({
   handler: (dir) => {
     let idx = VIEW_MODES.indexOf(instanceViewMode.value)
     if (idx === -1) idx = 0
-    idx = dir === 'next'
-      ? (idx + 1) % VIEW_MODES.length
-      : (idx - 1 + VIEW_MODES.length) % VIEW_MODES.length
+    idx =
+      dir === 'next'
+        ? (idx + 1) % VIEW_MODES.length
+        : (idx - 1 + VIEW_MODES.length) % VIEW_MODES.length
     instanceViewMode.value = VIEW_MODES[idx]
   },
 })
@@ -92,7 +93,12 @@ const instanceMap = computed(() => {
 
 function isImageUrl(val?: string): boolean {
   if (!val) return false
-  return val.startsWith('http://') || val.startsWith('https://') || val.startsWith('data:image/') || val.startsWith('image://')
+  return (
+    val.startsWith('http://') ||
+    val.startsWith('https://') ||
+    val.startsWith('data:image/') ||
+    val.startsWith('image://')
+  )
 }
 
 function isGradient(val?: string): boolean {
@@ -223,7 +229,7 @@ const { show: showFolderSetting } = useDialog('folder-setting')
 function openGroupSetting(section: InstanceSection) {
   if (!section.groupId) return
   const id = section.groupId
-  const group = groups.value.find(item => typeof item !== 'string' && item.id === id)
+  const group = groups.value.find((item) => typeof item !== 'string' && item.id === id)
   if (!group || typeof group === 'string') return
   showFolderSetting({
     name: group.name,
@@ -262,7 +268,7 @@ const instanceSections = computed((): InstanceSection[] => {
       sections.push({
         id: 'ungrouped',
         isGroup: false,
-        title: groupedInstances.value.length > 0 ? (t('bigPicture.ungrouped') || 'Ungrouped') : '',
+        title: groupedInstances.value.length > 0 ? t('bigPicture.ungrouped') || 'Ungrouped' : '',
         icon: 'grid_view',
         instances: ungroupedInstances.value,
       })
@@ -360,289 +366,288 @@ useTutorial(
 
     <!-- Right: News + Instances (unchanged content) -->
     <div ref="container" class="my-stuff-page h-full flex-grow overflow-auto min-w-0">
-    <div class="classic-container">
-      <!-- News Section (Hero Style) -->
-      <section v-if="true && allNews.length > 0" class="news-section">
-        <div class="section-header">
-          <v-icon class="section-icon" color="primary">article</v-icon>
-          <h2 class="section-title">{{ t('news.name') }}</h2>
-        </div>
-
-        <div class="news-carousel-wrapper">
-          <v-carousel
-            height="280"
-            hide-delimiter-background
-            show-arrows-on-hover
-            cycle
-            :interval="6000"
-            class="news-carousel"
-          >
-            <template #prev="{ props: btnProps }">
-              <v-btn
-                variant="plain"
-                icon="chevron_left"
-                :color="arrowColor"
-                @click="btnProps.onClick"
-              />
-            </template>
-            <template #next="{ props: btnProps }">
-              <v-btn
-                variant="plain"
-                icon="chevron_right"
-                :color="arrowColor"
-                @click="btnProps.onClick"
-              />
-            </template>
-            <v-carousel-item v-for="(item, index) in allNews.slice(0, 8)" :key="index">
-              <div class="news-slide" @click="openInBrowser(item.link)">
-                <div class="news-image-wrapper">
-                  <v-img :src="item.image.url" height="280" cover class="news-image">
-                    <template v-slot:placeholder>
-                      <div class="d-flex align-center justify-center fill-height">
-                        <v-progress-circular indeterminate color="primary"></v-progress-circular>
-                      </div>
-                    </template>
-                  </v-img>
-                  <div class="news-gradient"></div>
-                </div>
-                <div class="news-info">
-                  <div class="news-meta">
-                    <span class="news-category">{{ item.category }}</span>
-                    <span class="news-dot">•</span>
-                    <span class="news-date">{{
-                      getDateString(item.date, { dateStyle: 'medium' })
-                    }}</span>
-                  </div>
-                  <h3 class="news-title">{{ item.title }}</h3>
-                  <p class="news-description">{{ item.description }}</p>
-                  <v-btn color="primary" class="news-read-more" size="small" variant="text">
-                    {{ t('news.readMore') }}
-                    <v-icon end size="small">open_in_new</v-icon>
-                  </v-btn>
-                </div>
-              </div>
-            </v-carousel-item>
-          </v-carousel>
-        </div>
-      </section>
-
-      <!-- Instances Section -->
-      <section class="instances-section">
-        <div class="section-header">
-          <div class="d-flex align-center">
-            <v-icon class="section-icon" color="primary" aria-hidden="true">apps</v-icon>
-            <h2 class="section-title">{{ t('instance.current', 2) }}</h2>
+      <div class="classic-container">
+        <!-- News Section (Hero Style) -->
+        <section v-if="true && allNews.length > 0" class="news-section">
+          <div class="section-header">
+            <v-icon class="section-icon" color="primary">article</v-icon>
+            <h2 class="section-title">{{ t('news.name') }}</h2>
           </div>
-          <div v-if="instances.length > 0" class="d-flex align-center gap-2">
-            <v-btn-toggle
-              v-roving-tabindex
-              v-model="instanceViewMode"
-              density="compact"
-              mandatory
-              class="mr-2"
-              :aria-label="t('me.instanceViewMode')"
+
+          <div class="news-carousel-wrapper">
+            <v-carousel
+              height="280"
+              hide-delimiter-background
+              show-arrows-on-hover
+              cycle
+              :interval="6000"
+              class="news-carousel"
             >
-              <v-btn
-                v-shared-tooltip="() => t('me.groupByFolder')"
-                value="folder"
-                size="small"
+              <template #prev="{ props: btnProps }">
+                <v-btn
+                  variant="plain"
+                  icon="chevron_left"
+                  :color="arrowColor"
+                  @click="btnProps.onClick"
+                />
+              </template>
+              <template #next="{ props: btnProps }">
+                <v-btn
+                  variant="plain"
+                  icon="chevron_right"
+                  :color="arrowColor"
+                  @click="btnProps.onClick"
+                />
+              </template>
+              <v-carousel-item v-for="(item, index) in allNews.slice(0, 8)" :key="index">
+                <div class="news-slide" @click="openInBrowser(item.link)">
+                  <div class="news-image-wrapper">
+                    <v-img :src="item.image.url" height="280" cover class="news-image">
+                      <template v-slot:placeholder>
+                        <div class="d-flex align-center justify-center fill-height">
+                          <v-progress-circular indeterminate color="primary"></v-progress-circular>
+                        </div>
+                      </template>
+                    </v-img>
+                  </div>
+                  <div class="news-info">
+                    <div class="news-meta">
+                      <span class="news-category">{{ item.category }}</span>
+                      <span class="news-dot">•</span>
+                      <span class="news-date">{{
+                        getDateString(item.date, { dateStyle: 'medium' })
+                      }}</span>
+                    </div>
+                    <h3 class="news-title">{{ item.title }}</h3>
+                    <p class="news-description">{{ item.description }}</p>
+                    <v-btn color="primary" class="news-read-more" size="small" variant="text">
+                      {{ t('news.readMore') }}
+                      <v-icon end size="small">open_in_new</v-icon>
+                    </v-btn>
+                  </div>
+                </div>
+              </v-carousel-item>
+            </v-carousel>
+          </div>
+        </section>
+
+        <!-- Instances Section -->
+        <section class="instances-section">
+          <div class="section-header">
+            <div class="d-flex align-center">
+              <v-icon class="section-icon" color="primary" aria-hidden="true">apps</v-icon>
+              <h2 class="section-title">{{ t('instance.current', 2) }}</h2>
+            </div>
+            <div v-if="instances.length > 0" class="d-flex align-center gap-2">
+              <v-btn-toggle
+                v-roving-tabindex
+                v-model="instanceViewMode"
+                density="compact"
+                mandatory
+                class="grouping-controls mr-2"
+                :aria-label="t('me.instanceViewMode')"
               >
-                <v-icon size="small" aria-hidden="true">folder</v-icon>
+                <v-btn v-shared-tooltip="() => t('me.groupByFolder')" value="folder" size="small">
+                  <v-icon size="small" aria-hidden="true">folder</v-icon>
+                </v-btn>
+                <v-btn v-shared-tooltip="() => t('me.groupByDate')" value="date" size="small">
+                  <v-icon size="small" aria-hidden="true">schedule</v-icon>
+                </v-btn>
+                <v-btn v-shared-tooltip="() => t('me.listView')" value="" size="small">
+                  <v-icon size="small" aria-hidden="true">view_list</v-icon>
+                </v-btn>
+              </v-btn-toggle>
+              <v-btn color="primary" @click="openAddInstanceDialog" size="small">
+                <v-icon start size="small" aria-hidden="true">add</v-icon>
+                {{ t('instances.add') }}
               </v-btn>
-              <v-btn
-                v-shared-tooltip="() => t('me.groupByDate')"
-                value="date"
-                size="small"
-              >
-                <v-icon size="small" aria-hidden="true">schedule</v-icon>
-              </v-btn>
-              <v-btn
-                v-shared-tooltip="() => t('me.listView')"
-                value=""
-                size="small"
-              >
-                <v-icon size="small" aria-hidden="true">view_list</v-icon>
-              </v-btn>
-            </v-btn-toggle>
-            <v-btn color="primary" @click="openAddInstanceDialog" size="small">
-              <v-icon start size="small" aria-hidden="true">add</v-icon>
+            </div>
+          </div>
+
+          <v-text-field
+            v-if="instances.length > 0"
+            ref="filter"
+            v-model="filterKey"
+            :placeholder="t('shared.filter')"
+            prepend-inner-icon="search"
+            variant="outlined"
+            density="compact"
+            hide-details
+            class="search-field mb-4"
+          />
+
+          <Hint
+            v-if="instances.length === 0"
+            icon="sports_esports"
+            :text="t('instances.addDescription')"
+            class="instances-empty"
+          >
+            <v-btn
+              color="primary"
+              variant="flat"
+              prepend-icon="add"
+              size="small"
+              class="mt-2"
+              @click="openAddInstanceDialog"
+            >
               {{ t('instances.add') }}
             </v-btn>
-          </div>
-        </div>
+          </Hint>
 
-        <v-text-field
-          v-if="instances.length > 0"
-          ref="filter"
-          v-model="filterKey"
-          :placeholder="t('shared.filter')"
-          prepend-inner-icon="search"
-          variant="outlined"
-          density="compact"
-          hide-details
-          class="search-field mb-4"
-        />
-
-        <Hint
-          v-if="instances.length === 0"
-          icon="sports_esports"
-          :text="t('instances.addDescription')"
-          class="instances-empty"
-        >
-          <v-btn
-            color="primary"
-            variant="flat"
-            prepend-icon="add"
-            size="small"
-            class="mt-2"
-            @click="openAddInstanceDialog"
-          >
-            {{ t('instances.add') }}
-          </v-btn>
-        </Hint>
-
-        <!-- Unified Instance Sections -->
-        <div
-          v-for="section in instanceSections"
-          :key="section.id"
-          class="mb-6 me-folder-section"
-          :class="{ 'me-folder-section--collapsed': isCollapsed(section.id) }"
-          role="region"
-          :aria-label="section.title || t('instance.name', 2)"
-        >
-          <!-- Special Folder Header when in Folder Mode -->
+          <!-- Unified Instance Sections -->
           <div
-            v-if="section.isGroup"
-            class="me-folder-header"
-            :style="{
-              '--folder-color': getBaseColor(section.color),
-              '--folder-bg': section.color || 'rgba(255, 255, 255, 0.04)',
-            }"
-            :data-gradient="isGradient(section.color)"
-            @click="toggleCollapse(section.id)"
+            v-for="section in instanceSections"
+            :key="section.id"
+            class="mb-6 me-folder-section"
+            :class="{ 'me-folder-section--collapsed': isCollapsed(section.id) }"
+            role="region"
+            :aria-label="section.title || t('instance.name', 2)"
           >
-            <!-- Left side: icon, name, count -->
-            <div class="me-folder-header__left">
-              <div
-                class="me-folder-icon-box"
-                :style="{
-                  background: isGradient(section.color) ? section.color : (section.color ? section.color : 'rgba(255, 255, 255, 0.1)'),
-                  boxShadow: section.color ? `0 4px 14px ${getBaseColor(section.color)}50` : 'none',
-                }"
-              >
-                <img
-                  v-if="isImageUrl(section.icon)"
-                  :src="section.icon"
-                  class="w-full h-full object-cover"
-                >
-                <v-icon
-                  v-else
-                  :size="20"
-                  color="white"
-                  class="me-folder-header-icon"
-                >
-                  {{ section.icon || 'folder' }}
-                </v-icon>
-              </div>
-
-              <div class="me-folder-title-wrap">
-                <span class="me-folder-title truncate">{{ section.title }}</span>
-                <span class="me-folder-count">{{ section.instances.length }}</span>
-              </div>
-            </div>
-
-            <!-- Right side: settings & collapse chevron -->
-            <div class="me-folder-header__actions" @click.stop>
-              <v-btn
-                icon
-                size="small"
-                variant="text"
-                class="me-folder-action-btn"
-                :title="t('instances.folderSetting')"
-                @click="openGroupSetting(section)"
-              >
-                <v-icon size="18">settings</v-icon>
-              </v-btn>
-              <v-btn
-                icon
-                size="small"
-                variant="text"
-                class="me-folder-action-btn me-folder-chevron"
-                :class="{ 'me-folder-chevron--collapsed': isCollapsed(section.id) }"
-                :aria-label="section.title"
-                :aria-expanded="!isCollapsed(section.id)"
-                @click="toggleCollapse(section.id)"
-              >
-                <v-icon size="20">expand_more</v-icon>
-              </v-btn>
-            </div>
-          </div>
-
-          <!-- Regular Section Header (for Date view or Ungrouped) -->
-          <div v-else-if="section.title" class="section-header-item mb-3">
-            <v-icon size="small" class="mr-2" aria-hidden="true">{{ section.icon }}</v-icon>
-            <span class="section-title-item">{{ section.title }}</span>
-            <span class="section-count">({{ section.instances.length }})</span>
-          </div>
-
-          <!-- Instances Grid -->
-          <v-expand-transition>
+            <!-- Special Folder Header when in Folder Mode -->
             <div
-              v-show="!section.isGroup || !isCollapsed(section.id)"
-              v-roving-tabindex
-              role="group"
-              :aria-label="section.title || t('instance.name', 2)"
-              class="instances-grid"
+              v-if="section.isGroup"
+              class="me-folder-header"
+              :style="{
+                '--folder-color': getBaseColor(section.color),
+                '--folder-bg': section.color || 'rgba(var(--v-theme-on-surface), 0.04)',
+              }"
+              :data-gradient="isGradient(section.color)"
+              @click="toggleCollapse(section.id)"
             >
-              <div
-                v-for="instance in section.instances"
-                :key="instance.path"
-                v-context-menu="getInstanceContextMenu(instance)"
-                class="instance-item surface-card-row"
-                :class="{ 'instance-item--active': instance.path === path }"
-                role="button"
-                tabindex="0"
-                :aria-label="`${instance.name} (Minecraft ${instance.runtime.minecraft})`"
-                :aria-pressed="instance.path === path"
-                @click="selectInstance(instance.path)"
-                @keydown.enter.prevent="selectInstance(instance.path)"
-                @keydown.space.prevent="selectInstance(instance.path)"
-              >
-                <div class="instance-avatar-wrapper">
-                  <v-avatar size="44" class="instance-avatar">
-                    <v-img :src="getInstanceIcon(instance, undefined)" />
-                  </v-avatar>
-                  <div v-if="pinnedInstances.includes(instance.path)" class="pin-badge">
-                    <v-icon size="x-small" color="white" class="text-[8px]" aria-hidden="true">push_pin</v-icon>
-                  </div>
+              <!-- Left side: icon, name, count -->
+              <div class="me-folder-header__left">
+                <div
+                  class="me-folder-icon-box"
+                  :style="{
+                    background: isGradient(section.color)
+                      ? section.color
+                      : section.color
+                        ? section.color
+                        : 'rgba(var(--v-theme-on-surface), 0.1)',
+                    boxShadow: section.color
+                      ? `0 4px 14px ${getBaseColor(section.color)}50`
+                      : 'none',
+                  }"
+                >
+                  <img
+                    v-if="isImageUrl(section.icon)"
+                    :src="section.icon"
+                    class="w-full h-full object-cover"
+                  />
+                  <v-icon v-else :size="20" color="white" class="me-folder-header-icon">
+                    {{ section.icon || 'folder' }}
+                  </v-icon>
                 </div>
-                <div class="instance-info">
-                  <div class="instance-name">{{ instance.name }}</div>
-                  <div class="instance-version">{{ instance.runtime.minecraft }}</div>
+
+                <div class="me-folder-title-wrap">
+                  <span class="me-folder-title truncate">{{ section.title }}</span>
+                  <span class="me-folder-count">{{ section.instances.length }}</span>
                 </div>
+              </div>
+
+              <!-- Right side: settings & collapse chevron -->
+              <div class="me-folder-header__actions" @click.stop>
                 <v-btn
-                  v-shared-tooltip="() => t('launch.launch')"
-                  class="instance-play-button"
-                  color="primary"
-                  variant="text"
+                  icon
                   size="small"
-                  icon="play_arrow"
-                  :aria-label="t('launch.launch')"
-                  @click.stop="launchInstance(instance.path)"
-                />
+                  variant="text"
+                  class="me-folder-action-btn"
+                  :title="t('instances.folderSetting')"
+                  @click="openGroupSetting(section)"
+                >
+                  <v-icon size="18">settings</v-icon>
+                </v-btn>
+                <v-btn
+                  icon
+                  size="small"
+                  variant="text"
+                  class="me-folder-action-btn me-folder-chevron"
+                  :class="{ 'me-folder-chevron--collapsed': isCollapsed(section.id) }"
+                  :aria-label="section.title"
+                  :aria-expanded="!isCollapsed(section.id)"
+                  @click="toggleCollapse(section.id)"
+                >
+                  <v-icon size="20">expand_more</v-icon>
+                </v-btn>
               </div>
             </div>
-          </v-expand-transition>
-        </div>
-      </section>
+
+            <!-- Regular Section Header (for Date view or Ungrouped) -->
+            <div v-else-if="section.title" class="section-header-item mb-3">
+              <v-icon size="small" class="mr-2" aria-hidden="true">{{ section.icon }}</v-icon>
+              <span class="section-title-item">{{ section.title }}</span>
+              <span class="section-count">({{ section.instances.length }})</span>
+            </div>
+
+            <!-- Instances Grid -->
+            <v-expand-transition>
+              <div
+                v-show="!section.isGroup || !isCollapsed(section.id)"
+                v-roving-tabindex
+                role="group"
+                :aria-label="section.title || t('instance.name', 2)"
+                class="instances-grid"
+              >
+                <div
+                  v-for="instance in section.instances"
+                  :key="instance.path"
+                  v-context-menu="getInstanceContextMenu(instance)"
+                  class="instance-item surface-card-row"
+                  :class="{ 'instance-item--active': instance.path === path }"
+                  role="button"
+                  tabindex="0"
+                  :aria-label="`${instance.name} (Minecraft ${instance.runtime.minecraft})`"
+                  :aria-pressed="instance.path === path"
+                  @click="selectInstance(instance.path)"
+                  @keydown.enter.prevent="selectInstance(instance.path)"
+                  @keydown.space.prevent="selectInstance(instance.path)"
+                >
+                  <div class="instance-avatar-wrapper">
+                    <v-avatar size="44" class="instance-avatar">
+                      <v-img :src="getInstanceIcon(instance, undefined)" />
+                    </v-avatar>
+                    <div v-if="pinnedInstances.includes(instance.path)" class="pin-badge">
+                      <v-icon size="x-small" color="white" class="text-[8px]" aria-hidden="true"
+                        >push_pin</v-icon
+                      >
+                    </div>
+                  </div>
+                  <div class="instance-info">
+                    <div class="instance-name">{{ instance.name }}</div>
+                    <div class="instance-version">{{ instance.runtime.minecraft }}</div>
+                  </div>
+                  <v-btn
+                    v-shared-tooltip="() => t('launch.launch')"
+                    class="instance-play-button"
+                    color="primary"
+                    variant="text"
+                    size="small"
+                    icon="play_arrow"
+                    :aria-label="t('launch.launch')"
+                    @click.stop="launchInstance(instance.path)"
+                  />
+                </div>
+              </div>
+            </v-expand-transition>
+          </div>
+        </section>
+      </div>
     </div>
-  </div>
   </div>
 </template>
 
 <style scoped>
 .my-stuff-page {
   background: transparent;
+}
+
+.my-stuff-page::-webkit-scrollbar {
+  display: unset;
+}
+
+.my-stuff-page::-webkit-scrollbar-track {
+  margin-top: 4px;
+  margin-bottom: 12px;
 }
 
 .classic-container {
@@ -684,7 +689,9 @@ useTutorial(
 .news-carousel-wrapper {
   border-radius: 16px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--color-card-bg, var(--card-row-bg));
+  -webkit-backdrop-filter: blur(var(--blur-card, 0px));
+  backdrop-filter: blur(var(--blur-card, 0px));
 }
 
 .news-carousel {
@@ -707,23 +714,12 @@ useTutorial(
   position: relative;
   width: 55%;
   flex-shrink: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 100px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 100px), transparent);
 }
 
 .news-image {
   height: 100%;
-}
-
-.news-gradient {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 100px;
-  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.9));
-}
-
-.dark .news-gradient {
-  background: linear-gradient(to right, transparent, rgba(30, 30, 30, 1));
 }
 
 .news-info {
@@ -732,11 +728,6 @@ useTutorial(
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.95);
-}
-
-.dark .news-info {
-  background: rgba(30, 30, 30, 0.95);
 }
 
 .news-meta {
@@ -813,6 +804,16 @@ useTutorial(
   user-select: none;
 }
 
+.grouping-controls {
+  background: var(--color-card-bg, var(--card-row-bg));
+  -webkit-backdrop-filter: blur(var(--blur-card, 0px));
+  backdrop-filter: blur(var(--blur-card, 0px));
+}
+
+.grouping-controls :deep(.v-btn) {
+  background: transparent;
+}
+
 .instances-empty {
   min-height: 180px;
 }
@@ -866,6 +867,9 @@ useTutorial(
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
+  background: var(--color-card-bg, var(--card-row-bg));
+  -webkit-backdrop-filter: blur(var(--blur-card, 0px));
+  backdrop-filter: blur(var(--blur-card, 0px));
   /* radius / border / cursor / transition / hover come from .surface-card-row */
 }
 
@@ -950,8 +954,8 @@ useTutorial(
   padding: 10px 16px;
   margin-bottom: 14px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: color-mix(in srgb, var(--folder-color) 12%, rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+  background: color-mix(in srgb, var(--folder-color) 12%, rgba(var(--v-theme-on-surface), 0.03));
   backdrop-filter: blur(12px);
   cursor: pointer;
   user-select: none;
@@ -959,18 +963,26 @@ useTutorial(
 }
 
 .me-folder-header:hover {
-  background: color-mix(in srgb, var(--folder-color) 20%, rgba(255, 255, 255, 0.05));
-  border-color: color-mix(in srgb, var(--folder-color) 40%, rgba(255, 255, 255, 0.2));
+  background: color-mix(in srgb, var(--folder-color) 20%, rgba(var(--v-theme-on-surface), 0.06));
+  border-color: color-mix(in srgb, var(--folder-color) 40%, var(--color-border, rgba(var(--v-theme-on-surface), 0.2)));
   box-shadow: 0 4px 20px color-mix(in srgb, var(--folder-color) 20%, transparent);
 }
 
-.me-folder-header[data-gradient="true"] {
-  background-image: linear-gradient(90deg, color-mix(in srgb, var(--folder-color) 22%, transparent) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border-color: color-mix(in srgb, var(--folder-color) 40%, rgba(255, 255, 255, 0.12));
+.me-folder-header[data-gradient='true'] {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--folder-color) 22%, transparent) 0%,
+    rgba(var(--v-theme-on-surface), 0.02) 100%
+  );
+  border-color: color-mix(in srgb, var(--folder-color) 40%, var(--color-border, rgba(var(--v-theme-on-surface), 0.12)));
 }
 
-.me-folder-header[data-gradient="true"]:hover {
-  background-image: linear-gradient(90deg, color-mix(in srgb, var(--folder-color) 32%, transparent) 0%, rgba(255, 255, 255, 0.05) 100%);
+.me-folder-header[data-gradient='true']:hover {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--folder-color) 32%, transparent) 0%,
+    rgba(var(--v-theme-on-surface), 0.05) 100%
+  );
 }
 
 .me-folder-header__left {
@@ -989,7 +1001,7 @@ useTutorial(
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.2));
   transition: transform 0.2s ease;
 }
 
@@ -1029,7 +1041,7 @@ useTutorial(
   font-weight: 600;
   background: rgba(var(--v-theme-on-surface), 0.1);
   color: rgba(var(--v-theme-on-surface), 0.85);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
 }
 
 .me-folder-header__actions {
@@ -1041,7 +1053,9 @@ useTutorial(
 
 .me-folder-action-btn {
   color: rgba(var(--v-theme-on-surface), 0.7);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .me-folder-action-btn:hover {
@@ -1070,10 +1084,8 @@ useTutorial(
   .news-image-wrapper {
     width: 100%;
     height: 160px;
-  }
-
-  .news-gradient {
-    display: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .news-info {

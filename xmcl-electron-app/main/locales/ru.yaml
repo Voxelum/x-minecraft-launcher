@@ -12,6 +12,7 @@ quit: Выход
 relaunch: Перезапуск
 showDiagnosis: Показать диагностику
 showLauncher: Показать лаунчер
+enterBigPicture: Режим Big Picture
 showLogsFolder: Открыть папку с логами
 task:
   continue: Посмотреть в лаунчере

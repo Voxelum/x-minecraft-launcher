@@ -14,7 +14,7 @@ function getProjectFileFromCurseforge<T extends ProjectEntry>(i: CurseforgeMod) 
     author: i.authors[0]?.name,
     description: i.summary,
     downloadCount: i.downloadCount,
-    followerCount: i.thumbsUpCount,
+    favoriteCount: i.favoriteCount,
     curseforge: i,
     installed: [] as any[],
   } as T

@@ -4,7 +4,7 @@
       <v-skeleton-loader
         v-for="i in 5"
         :key="i"
-        class="non-moveable my-2 mx-auto sidebar-instances__skeleton"
+        class="!bg-transparent non-moveable my-2 mx-auto sidebar-instances__skeleton"
         type="avatar"
       />
     </template>
@@ -33,7 +33,7 @@
     <AppSideBarItem
       id="auto-group-button"
       data-testid="auto-group-instances"
-      v-shared-tooltip.right="() => t('instanceAutoGroup.title')"
+      v-shared-tooltip="() => ({ text: t('instanceAutoGroup.title'), direction: tooltipDirection })"
       :aria-label="t('instanceAutoGroup.title')"
       icon="sort"
       clickable
@@ -44,7 +44,7 @@
     <AppSideBarItem
       id="create-instance-button"
       data-testid="create-instance"
-      v-shared-tooltip.right="() => t('instances.add')"
+      v-shared-tooltip="() => ({ text: t('instances.add'), direction: tooltipDirection })"
       :aria-label="t('instances.add')"
       icon="add"
       clickable
@@ -53,12 +53,16 @@
     />
   </div>
 </template>
+
 <script setup lang="ts">
 import { useDialog } from '@/composables/dialog'
 import { useInstanceGroup, useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kInstances } from '@/composables/instances'
-import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import {
+  useClassicSidebarTooltipDirection,
+  useInjectSidebarSettings,
+} from '@/composables/sidebarSettings'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import AppSideBarGroupItem from './AppSideBarGroupItem.vue'
@@ -73,7 +77,8 @@ const { show: showAddInstance } = useDialog(AddInstanceDialogKey)
 const { show: showAutoGroup } = useDialog('auto-group-instances')
 
 const { groups, move, group, edit } = useInstanceGroup()
-const { showOnlyPinned, pinnedInstances } = useInjectSidebarSettings()
+const { showOnlyPinned, pinnedInstances, position } = useInjectSidebarSettings()
+const tooltipDirection = useClassicSidebarTooltipDirection(position)
 
 // Check if instance is pinned
 const isPinned = (path: string) => pinnedInstances.value.includes(path)
@@ -94,12 +99,12 @@ const filteredGroups = computed(() => {
 
   // Apply pinned filter
   if (showOnlyPinned.value) {
-    items = items.filter(item => {
+    items = items.filter((item) => {
       if (typeof item === 'string') {
         return isPinned(item) || selectedInstance.value === item
       } else {
         // For groups, check if any instance in the group is pinned
-        return item.instances.some(inst => isPinned(inst) || selectedInstance.value === inst)
+        return item.instances.some((inst) => isPinned(inst) || selectedInstance.value === inst)
       }
     })
   }
@@ -129,7 +134,6 @@ const defaultColor = useInstanceGroupDefaultColor()
 </style>
 
 <style>
-
 .sidebar-instances__skeleton .v-skeleton-loader__avatar {
   margin: 0 auto !important;
 }

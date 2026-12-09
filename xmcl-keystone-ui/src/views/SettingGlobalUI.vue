@@ -39,7 +39,7 @@
           </div>
         </div>
         <div class="md:col-span-7">
-          <v-list class="transparent-list">
+          <v-list class="!bg-transparent">
             <!-- Style -->
             <SettingItem
               :title="t('setting.sidebarStyle')"
@@ -51,6 +51,7 @@
                   v-model="sidebarStyleIndex"
                   mandatory
                   density="compact"
+                  variant="outlined"
                   color="primary"
                   :aria-label="t('setting.sidebarStyle')"
                 >
@@ -75,6 +76,7 @@
                   v-model="sidebarPositionIndex"
                   mandatory
                   density="compact"
+                  variant="outlined"
                   color="primary"
                   :aria-label="t('setting.sidebarPosition')"
                 >
@@ -104,6 +106,7 @@
                     v-model="sidebarAlignIndex"
                     mandatory
                     dense
+                    variant="outlined"
                     color="primary"
                     rounded="pill"
                     :aria-label="t('setting.sidebarAlign')"
@@ -158,8 +161,62 @@
         </div>
       </div>
     </SettingCard>
+
+    <SettingCard class="mb-4" :title="t('setting.layoutTitle')" icon="view_quilt">
+      <SettingItemSwitcher
+        v-model="defaultExpanded"
+        :title="t('setting.expandNewInstances')"
+        :description="t('setting.expandNewInstancesDescription')"
+        icon="unfold_more"
+      />
+    </SettingCard>
+
     <SettingCard class="mb-4" :title="t('setting.themeSettings')" icon="style">
-      <AppearanceItems :theme="currentTheme" @save="onSave" />
+      <AppearanceItems :theme="currentTheme" @save="onSave">
+        <template #before-theme-select>
+          <v-btn
+            class="mr-3"
+            variant="outlined"
+            prepend-icon="restore"
+            :disabled="themeColorsAndBlurDefault"
+            @click="showResetThemeDialog = true"
+          >
+            {{ t('setting.resetTheme') }}
+          </v-btn>
+        </template>
+      </AppearanceItems>
+
+      <v-dialog v-model="showResetThemeDialog" max-width="400">
+        <v-card class="theme-dialog pt-2">
+          <v-card-title
+            class="position-relative text-center text-base font-bold tracking-tight py-4"
+          >
+            <v-avatar size="32" color="primary" class="title-icon" variant="tonal">
+              <v-icon>palette</v-icon>
+            </v-avatar>
+            {{ t('setting.resetTheme') }}
+          </v-card-title>
+          <v-divider class="mx-4" />
+          <v-card-text class="py-4">{{ t('setting.resetThemeConfirm') }}</v-card-text>
+          <v-divider class="mx-4" />
+          <v-card-actions class="px-4 pb-4 pt-4">
+            <v-spacer />
+            <v-btn variant="text" rounded="pill" class="px-4" @click="showResetThemeDialog = false">
+              {{ t('shared.cancel') }}
+            </v-btn>
+            <v-btn
+              color="primary"
+              variant="tonal"
+              rounded="pill"
+              class="px-4"
+              :loading="resettingTheme"
+              @click="confirmResetTheme"
+            >
+              {{ t('setting.resetTheme') }}
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
 
       <!-- Theme Store Management (always shown) -->
       <v-divider class="my-4" />
@@ -176,7 +233,7 @@
       </SettingItem>
 
       <!-- Stored Themes List -->
-      <div v-if="storedThemes.length > 0" class="px-4 pb-2">
+      <div v-if="storedThemes.length > 0" class="mt-1 px-4 pb-2">
         <div class="text-caption grey--text mb-2">{{ t('setting.themeStore.savedThemes') }}</div>
         <div class="flex flex-wrap gap-2">
           <v-chip
@@ -185,41 +242,64 @@
             closable
             density="compact"
             variant="outlined"
+            class="theme-chip"
             @click="onLoadTheme(theme.name)"
             @click:close="onDeleteTheme(theme.name)"
           >
             <template #prepend>
-              <v-icon size="small">palette</v-icon>
+              <v-icon size="small" class="mr-1">palette</v-icon>
             </template>
             {{ theme.name }}
           </v-chip>
         </div>
       </div>
-      <div v-else class="px-4 pb-2 text-caption grey--text">
+      <div v-else class="mt-1 px-4 pb-2 text-caption grey--text">
         {{ t('setting.themeStore.noSavedThemes') }}
       </div>
 
       <!-- Save Theme Dialog -->
       <v-dialog v-model="showSaveDialog" max-width="400">
-        <v-card :title="t('setting.themeStore.saveDialogTitle')">
-          <v-card-text>
+        <v-card class="pt-2">
+          <v-card-title
+            class="position-relative text-center text-base font-bold tracking-tight py-4"
+          >
+            <v-avatar size="32" color="primary" class="title-icon" variant="tonal">
+              <v-icon>palette</v-icon>
+            </v-avatar>
+            {{ t('setting.themeStore.saveDialogTitle') }}
+          </v-card-title>
+
+          <v-divider class="mx-4" />
+
+          <v-card-text class="py-4">
+            <div id="save-theme-name-hint" class="text-body-2 opacity-70 mb-4">
+              {{ t('setting.themeStore.themeNameHint') }}
+            </div>
             <v-text-field
               v-model="newThemeName"
               :label="t('setting.themeStore.themeName')"
-              :hint="t('setting.themeStore.themeNameHint')"
-              persistent-hint
+              aria-describedby="save-theme-name-hint"
+              variant="outlined"
+              hide-details
               autofocus
               @keydown.enter="onSaveToStore"
             />
           </v-card-text>
-          <v-card-actions>
+
+          <v-divider class="mx-4" />
+
+          <v-card-actions class="px-4 pb-4 pt-4">
             <v-spacer />
-            <v-btn @click="showSaveDialog = false" variant="text">{{ t('shared.cancel') }}</v-btn>
+            <v-btn @click="showSaveDialog = false" variant="text" rounded="pill" class="px-4">
+              {{ t('shared.cancel') }}
+            </v-btn>
             <v-btn
               color="primary"
+              variant="tonal"
+              rounded="pill"
+              class="px-4"
               :disabled="!newThemeName.trim()"
               @click="onSaveToStore"
-              variant="text"
             >
               {{ t('modified.save') }}
             </v-btn>
@@ -229,16 +309,43 @@
 
       <!-- Load Theme Confirmation Dialog -->
       <v-dialog v-model="showLoadConfirmDialog" max-width="400">
-        <v-card
-          :title="t('setting.themeStore.loadConfirmTitle')"
-          :text="t('setting.themeStore.loadConfirmMessage')"
-        >
-          <v-card-actions>
+        <v-card class="pt-2">
+          <v-card-title
+            class="position-relative text-center text-base font-bold tracking-tight py-4"
+          >
+            <v-avatar size="32" color="primary" class="title-icon" variant="tonal">
+              <v-icon>palette</v-icon>
+            </v-avatar>
+            {{ t('setting.themeStore.loadConfirmTitle') }}
+          </v-card-title>
+
+          <v-divider class="mx-4" />
+
+          <v-card-text class="py-4">
+            {{ t('setting.themeStore.loadConfirmMessage') }}
+          </v-card-text>
+
+          <v-divider class="mx-4" />
+
+          <v-card-actions class="px-4 pb-4 pt-4">
             <v-spacer />
-            <v-btn @click="showLoadConfirmDialog = false" variant="text">{{
-              t('shared.cancel')
-            }}</v-btn>
-            <v-btn color="warning" @click="confirmLoadTheme" variant="text">
+
+            <v-btn
+              variant="text"
+              rounded="pill"
+              class="px-4"
+              @click="showLoadConfirmDialog = false"
+            >
+              {{ t('shared.cancel') }}
+            </v-btn>
+
+            <v-btn
+              color="primary"
+              variant="tonal"
+              rounded="pill"
+              class="px-4"
+              @click="confirmLoadTheme"
+            >
               {{ t('setting.themeStore.loadTheme') }}
             </v-btn>
           </v-card-actions>
@@ -254,7 +361,6 @@
         />
       </template>
     </SettingCard>
-
   </div>
 </template>
 
@@ -264,26 +370,29 @@ import AppearanceItems from '@/components/AppearanceItems.vue'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
-import { useLocalStorage } from '@vueuse/core'
+import SettingItemSwitcher from '@/components/SettingItemSwitcher.vue'
 import { kEnvironment } from '@/composables/environment'
 import { kSettingsState } from '@/composables/setting'
 import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import { useInstanceLayoutPreferences } from '@/composables/uiLayout'
 import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
-import { Ref, computed, watch, ref } from 'vue'
+import { computed, watch, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+const { defaultExpanded } = useInstanceLayoutPreferences()
 
 const env = injection(kEnvironment)
 const {
   currentTheme,
   saveCurrentTheme,
+  resetThemeColorsAndBlur,
+  themeColorsAndBlurDefault,
   storedThemes,
   saveToStore,
   loadFromStore,
   deleteFromStore,
-  refreshStoredThemes,
 } = injection(kTheme)
 const { state } = injection(kSettingsState)
 
@@ -294,6 +403,18 @@ const linuxTitlebar = computed({
 
 function onSave() {
   saveCurrentTheme()
+}
+
+const showResetThemeDialog = ref(false)
+const resettingTheme = ref(false)
+async function confirmResetTheme() {
+  resettingTheme.value = true
+  try {
+    await resetThemeColorsAndBlur()
+    showResetThemeDialog.value = false
+  } finally {
+    resettingTheme.value = false
+  }
 }
 
 // --- Theme Store Management ---
@@ -333,7 +454,6 @@ const sidebarAlign = sidebarSettings.align
 const sidebarScale = sidebarSettings.scale
 const sidebarAutoHide = sidebarSettings.autoHide
 const sidebarShowOnlyPinned = sidebarSettings.showOnlyPinned
-const myStuffStyle = useLocalStorage('myStuffStyle', 'new', { writeDefaults: false }) as Ref<'old' | 'new'>
 
 // --- Computed Properties for UI Controls ---
 
@@ -358,17 +478,7 @@ const sidebarStyleIndex = computed({
   },
 })
 
-// My Stuff Style Selector
-const myStuffStyles = ['old', 'new'] as const
-const myStuffStyleIndex = computed({
-  get: () => myStuffStyles.indexOf(myStuffStyle.value as any),
-  set: (v) => {
-    myStuffStyle.value = myStuffStyles[v] as 'old' | 'new'
-  },
-})
-
 // Sidebar Alignment Selector
-const sidebarAlignments = ['start', 'center', 'end'] as const
 const sidebarAlignIndex = computed({
   get: () => {
     const aligns = ['start', 'center', 'end']
@@ -393,13 +503,6 @@ watch(sidebarStyle, (newStyle) => {
 </script>
 
 <style scoped>
-.v-card {
-}
-
-.transparent-bg {
-  background-color: transparent !important;
-}
-
 .style-option-card {
   cursor: pointer;
   transition: all 0.2s ease-in-out;
@@ -625,5 +728,18 @@ watch(sidebarStyle, (newStyle) => {
   height: 60%;
   background-color: #f5f5f5;
   border-radius: 2px;
+}
+
+.theme-chip {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  padding-right: 16px;
+}
+
+.title-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 </style>

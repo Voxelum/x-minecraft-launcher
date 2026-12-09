@@ -86,6 +86,7 @@
           role="menuitem"
           :title="t('modpack.export')"
           to="/base-setting?target=modpack"
+          exact
         >
           <template #prepend>
             <v-icon size="20">
@@ -98,6 +99,7 @@
           role="menuitem"
           :title="t('server.export')"
           to="/base-setting?target=server"
+          exact
         >
           <template #prepend>
             <v-icon size="20">

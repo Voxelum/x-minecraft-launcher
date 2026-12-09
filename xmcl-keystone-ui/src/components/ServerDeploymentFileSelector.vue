@@ -36,7 +36,7 @@ provideFileNodes(computed(() => props.files.map(file => ({
 .deployment-file-selector {
   height: 240px;
   overflow: auto;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
   border-radius: 6px;
 }
 </style>

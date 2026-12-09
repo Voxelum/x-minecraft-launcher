@@ -61,7 +61,7 @@ function openAddAccountDialog() {
 
 <style scoped>
 .account-switcher-card {
-  border-color: rgba(var(--v-theme-on-surface), 0.08);
+  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
   background: rgba(var(--v-theme-on-surface), 0.03);
 }
 </style>

@@ -290,6 +290,7 @@ create: তৈরি করুন
 curseforge:
   category: বিভাগ
   createdDate: তৈরি করার তারিখ
+  favorites: প্রিয়
   lastUpdate: সর্বশেষ আপডেটের তারিখ
   releasedDate: প্রকাশের তারিখ
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: ভ্যানিলা+
   World Gen: শান্তি জেনারেটর
 dataMigration:
-  apply: সেটিং প্রয়োগ করুন
+  apply: মাইগ্রেশন শুরু করুন
   placeholder: ডিরেক্টরি নির্বাচন করতে অনুগ্রহ করে এখানে ক্লিক করুন
-  setRootCause: আপনি যদি এই প্রক্রিয়া চলাকালীন লঞ্চারটি বন্ধ করেন, তবে আপনি আপনার ডেটা (মানচিত্র, রিসোর্স প্যাক, মড) হারাবেন!
-  setRootDescription: এটি এই লঞ্চার এবং মাইনক্রাফ্টের রুট ডেটা ফোল্ডারটি পরিবর্তন করবে।
-  setRootTitle: একটি নতুন স্টোরেজ অবস্থান সেট করুন
+  setRootCause: মাইগ্রেশনের সময় লঞ্চার বন্ধ করলে আপনার ডেটা (মানচিত্র, রিসোর্স প্যাক, মড) হারিয়ে যাবে!
+  setRootDescription: এটি লঞ্চারের স্টোরেজের অবস্থান পরিবর্তন করবে।
+  setRootTitle: স্টোরেজের অবস্থান পরিবর্তন করুন
   unknownError: অজানা ত্রুটি! অনুগ্রহ করে পুনরায় চেষ্টা করুন অথবা ডেভেলপারের সাথে যোগাযোগ করুন!
-  waitReload: ডেটা স্থানান্তরিত করা হচ্ছে। অনুগ্রহ করে লঞ্চারটি বন্ধ করবেন না, অন্যথায় আপনি আপনার ডেটা হারাবেন।
+  waitReload: ডেটা স্থানান্তর চলছে... লঞ্চার বন্ধ করবেন না, নইলে আপনার ডেটা হারাবেন।
 delete:
   name: '{name} মুছুন'
   'no': না
@@ -548,6 +549,7 @@ gameType:
   survival: সারভাইভাল মোড
 help: সাহায্য
 home: হোম
+import: আমদানি
 importModpack:
   fromFileSubtitle: .zip বা .mrpack ফাইল বেছে নিন
   fromUrl: লিঙ্ক / URL থেকে...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: তিন দিনের মধ্যে
   today: আজ
 instanceAutoGroup:
-  title: "ফোল্ডারে স্বয়ংক্রিয়ভাবে সাজান"
-  subtitle: "সাইডবার এবং «আমার সামগ্রী»-তে আপনার ইনস্ট্যান্স কীভাবে সাজাতে চান তা চয়ন করুন"
-  autoRouteTitle: "তৈরি / ডাউনলোডের সময় নতুন ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে সাজান"
-  autoRouteDescription: "নতুন আমদানি করা বা ডাউনলোড করা মডপ্যাক স্বয়ংক্রিয়ভাবে ম্যাচিং ফোল্ডারে যাবে।"
-  strategySection: "গ্রুপিং কৌশল"
-  byModloader: "মডলোডার অনুযায়ী"
-  byModloaderDescription: "Forge, Fabric, NeoForge, Quilt, Vanilla এবং Bedrock অনুসারে ইনস্ট্যান্স গ্রুপ করুন।"
-  byVersion: "Minecraft সংস্করণ অনুযায়ী"
-  byVersionDescription: "নতুন রিলিজ প্রজন্ম অনুসারে ইনস্ট্যান্স গ্রুপ করুন।"
-  bySource: "প্ল্যাটফর্ম এবং উৎস অনুযায়ী"
-  bySourceDescription: "Modrinth, CurseForge, FTB, সার্ভার বা কাস্টম অনুসারে ইনস্ট্যান্স গ্রুপ করুন।"
-  active: "সক্রিয়"
-  ungroupAll: "সমস্ত আনগ্রুপ করুন"
-  sortAllNow: "এখনই সব সাজান"
+  title: 'ফোল্ডারে স্বয়ংক্রিয়ভাবে সাজান'
+  subtitle: 'সাইডবার এবং «আমার সামগ্রী»-তে আপনার ইনস্ট্যান্স কীভাবে সাজাতে চান তা চয়ন করুন'
+  autoRouteTitle: 'তৈরি / ডাউনলোডের সময় নতুন ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে সাজান'
+  autoRouteDescription: 'নতুন আমদানি করা বা ডাউনলোড করা মডপ্যাক স্বয়ংক্রিয়ভাবে ম্যাচিং ফোল্ডারে যাবে।'
+  strategySection: 'গ্রুপিং কৌশল'
+  byModloader: 'মডলোডার অনুযায়ী'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla এবং Bedrock অনুসারে ইনস্ট্যান্স গ্রুপ করুন।'
+  byVersion: 'Minecraft সংস্করণ অনুযায়ী'
+  byVersionDescription: 'নতুন রিলিজ প্রজন্ম অনুসারে ইনস্ট্যান্স গ্রুপ করুন।'
+  bySource: 'প্ল্যাটফর্ম এবং উৎস অনুযায়ী'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, সার্ভার বা কাস্টম অনুসারে ইনস্ট্যান্স গ্রুপ করুন।'
+  active: 'সক্রিয়'
+  ungroupAll: 'সমস্ত আনগ্রুপ করুন'
+  sortAllNow: 'এখনই সব সাজান'
 
 instanceDiscover:
   gameFolder: '{count}টি গেম ফোল্ডার সনাক্ত করুন'
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: গ্যালারি
   gameVersions:
     name: গেম সংস্করণ
+    snapshots: স্ন্যাপশট
+    releases: প্রকাশিত সংস্করণ
+    oldVersions: আলফা / বিটা সংস্করণ (১.০-এর আগে)
   headers:
     status: পরিসংখ্যান
     support: সমর্থন করে
@@ -1363,6 +1368,7 @@ modrinth:
     name: মড লোডারসমূহ
   modpackSource:
     source: উৎস
+  otherVersions: অন্যান্য সংস্করণ
   projectId: প্রজেক্ট আইডি
   projectMembers: প্রজেক্টের সদস্যবৃন্দ
   projectType:
@@ -1460,7 +1466,7 @@ multiplayer:
   initiateConnection: সংযোগ শুরু করুন
   joinConnection: আপনার পিয়ার যদি ইতিমধ্যেই একটি সংযোগ শুরু করে থাকে, তবে আপনাকে সংযোগে যোগ দিতে (Join Connection) হবে।
   joinManual: যোগ দিন
-  joinOrCreateGroup: গ্রুপে যোগ দিন/তৈরি করুন
+  joinOrCreateGroup: গ্রুপে যোগ দিন / তৈরি করুন
   joinOrCreateGroupHint: আপনার বন্ধুদের থেকে গ্রুপ আইডি নিন অথবা একটি গ্রুপ তৈরি করুন
   kernel: P2P কার্নেল
   kernelDescription: নেটিভ WebRTC অথবা node-datachannel ব্যবহার করুন। এটি কেবল তখনই পরিবর্তন করুন যখন আপনার p2p সংযোগের কারণে কখনও কখনও লঞ্চার উইন্ডোটি ক্র্যাশ করে।
@@ -1760,6 +1766,7 @@ screenshots:
   searchPlaceholder: নাম দিয়ে অনুসন্ধান করুন...
   noSearchResults: কোনো মিল পাওয়া যায়নি
   noSearchResultsHint: আপনার অনুসন্ধান শব্দ পরিবর্তন করে চেষ্টা করুন
+  showInFolder: ফোল্ডারে দেখান
   sort: সাজান
   sortDateDesc: নতুনগুলো আগে
   sortDateAsc: পুরানোগুলো আগে
@@ -1993,10 +2000,10 @@ server:
   versionHint: পিং করার জন্য মাইনক্রাফট সংস্করণ
   worldPreserve: টার্গেট বিশ্ব সংরক্ষণ করুন
 serverStatus:
-  nohost: §4হোস্ট খুঁজে পাওয়া যাচ্ছে না!
+  nohost: হোস্ট খুঁজে পাওয়া যাচ্ছে না!
   ping: পিং করা হচ্ছে...
-  refuse: §4সার্ভার প্রত্যাখ্যান করেছে!
-  timeout: §4সার্ভারে সংযোগের সময়সীমা পার হয়ে গেছে!
+  refuse: সার্ভার প্রত্যাখ্যান করেছে!
+  timeout: সার্ভারে সংযোগের সময়সীমা পার হয়ে গেছে!
 setting:
   aboutLauncherNotice: এটি কোনো অফিসিয়াল MINECRAFT পণ্য নয়। MOJANG বা MICROSOFT দ্বারা অনুমোদিত বা তাদের সাথে সম্পর্কিত নয়।
   about: সম্পর্কে
@@ -2053,19 +2060,22 @@ setting:
   backgroundVideoDescription: ভিডিও নির্বাচন করুন বা সাফ করুন
   backgroundVideoUrl: ভিডিও ইউআরএল
   backgroundVideoUrlPlaceholder: ভিডিওর জন্য HTTP/HTTPS ইউআরএল প্রবেশ করান
-  backgroundVideoVolume: ভলিউম
-  backgroundVideoVolumeDescription: ভলিউম সামঞ্জস্য করতে ড্র্যাগ করুন
-  browseRoot: ব্রাউজ করুন
+  backgroundVideoVolume: ভিডিওর শব্দের মাত্রা
+  backgroundVideoVolumeDescription: ভিডিওর শব্দের মাত্রা সামঞ্জস্য করতে টেনে আনুন
+  changeRootLocation: পরিবর্তন করুন
   checkUpdate: আপডেট চেক করুন
   colorTheme:
-    appBarColor: অ্যাপ বার
+    appBarColor: অ্যাপ বারের রং
+    borderColor: সীমানার রং
     backgroundColor: ব্যাকগ্রাউন্ড কালার
     cardColor: কার্ড কালার
+    dialogColor: ডায়ালগের রং
+    fontColor: ফন্টের রং
     description: থিমের কালার পরিবর্তন করুন
     errorColor: এরর কালার
     name: থিম কালার এবং ব্লার
     primaryColor: প্রাইমারি কালার
-    sideBarColor: সাইড বার
+    sideBarColor: সাইড বারের রং
     warningColor: ওয়ার্নিং কালার
   customCss:
     advancedDescription: আপনার নিজস্ব CSS দিয়ে লঞ্চারের বর্তমান স্টাইল ওভাররাইড করুন।
@@ -2133,12 +2143,14 @@ setting:
     focus: ফোকাস লেআউট
   layoutDescription: আপনার পছন্দের ইন্টারফেস শৈলী নির্বাচন করুন
   layoutTitle: ইন্টারফেস লেআউট
+  expandNewInstances: 'নতুন ইনস্ট্যান্স বিস্তৃত ভিউতে খুলুন'
+  expandNewInstancesDescription: 'নতুন ইনস্ট্যান্স বিস্তৃত ড্যাশবোর্ডে খুলবে। বিদ্যমান ইনস্ট্যান্সের লেআউট অপরিবর্তিত থাকবে।'
   linuxEnableDedicatedGPUOptimization: একটি ডেডিকেটেড গ্রাফিক্স প্রসেসর বরাদ্দ করা
   linuxEnableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট (Minecraft) প্রক্রিয়ার জন্য একটি ডেডিকেটেড জিপিইউ (GPU) বরাদ্দ করে।
   linuxTitlebar: নেティブ টাইটেল বার
   linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন
   livePreview: লাইভ প্রিভিউ
-  location: সংরক্ষণের স্থান
+  location: স্টোরেজের অবস্থান
   manualUpdateHint: এই সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে অফিসিয়াল ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
   maunalUpdateHint: সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
   maxSockets: প্রতি হোস্ট
@@ -2171,6 +2183,8 @@ setting:
   resetAllSettingsSuccess: সব সেটিংস রিসেট করা হয়েছে। লঞ্চারটি পুনরায় চালু হবে।
   resetSettingsError: 'সেটিংস রিসেট করতে ত্রুটি: {error}'
   resetToDefault: ডিফল্ট এ রিসেট করুন
+  resetTheme: থিম রিসেট করুন
+  resetThemeConfirm: থিমের রং ও ব্লার সেটিংস ডিফল্টে ফিরিয়ে আনবেন? অন্যান্য থিম সেটিংস পরিবর্তন হবে না।
   select: নির্বাচন করুন
   setAsBackground:
     failed: ব্যাকগ্রাউন্ড ইমেজ সেট করতে ব্যর্থ হয়েছে
@@ -2183,7 +2197,7 @@ setting:
   settingsImported: সেটিংস সফলভাবে ইম্পোর্ট করা হয়েছে
   settingsReloadHint: সব সেটিংস প্রয়োগ করতে লঞ্চারটি পুনরায় চালু হবে।
   showNewsHeader: খবরের শোকেস আনহাইড করুন
-  showRoot: দেখান
+  showRootLocation: দেখান
   sidebarAlign: সাইডবার অ্যালাইনমেন্ট
   sidebarAutoHide: সাইডবার অটো-হাইড করুন
   sidebarAutoHideHint: সাইডবার স্বয়ংক্রিয়ভাবে হাইড করুন এবং কার্সার উপরে আনলে দেখান
@@ -2257,8 +2271,8 @@ setting:
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)
   appImageAutoDownload: স্বয়ংক্রিয়ভাবে আপডেট ডাউনলোড করুন
   appImageAutoInstall: প্রস্থান করার সময় ডাউনলোড করা আপডেট ইনস্টল করুন
-  appImageExternalUpdateHint: যদি Shelly বা অন্য ম্যানেজারের মাধ্যমে ইনস্টল করা হয়, তবে সেখানে আপডেট করুন। অন্যথায় বিদ্যমান পাথে নিজে AppImage প্রতিস্থাপন করুন। XMCL বাহ্যিক মোডে আপডেট ডাউনলোড করে না।
-  appImageSelfUpdateHint: কেবলমাত্র নিজের পরিচালিত AppImage-এর জন্য স্ব-পরিচালিত মোড বেছে নিন। অন্তর্নির্মিত আপডেটের জন্য ফাইলের নামে কোনো সংস্করণ নম্বর ছাড়া পরম পাথ প্রয়োজন (যেমন xmcl.AppImage)।
+  appImageExternalUpdateHint: অ্যাপ ম্যানেজারের মাধ্যমে ইনস্টল করা হলে সেখানেই আপডেট করুন এবং বাহ্যিক মোড বজায় রাখুন। অন্যথায় বর্তমান পাথে AppImage নিজেই প্রতিস্থাপন করুন। বাহ্যিক মোডে XMCL আপডেট ডাউনলোড বা ইনস্টল করে না এবং অ্যাপ ম্যানেজারের রেকর্ড বা ডেস্কটপ এন্ট্রি পরিবর্তন করে না।
+  appImageSelfUpdateHint: শুধু নিজের পরিচালিত AppImage-এর জন্য স্ব-পরিচালিত মোড বেছে নিন, অ্যাপ ম্যানেজারের পরিচালিত ফাইলের জন্য নয়। অন্তর্নির্মিত আপডেটের জন্য AppImage-এর পরম পাথ প্রয়োজন এবং ফাইলের নামে সংস্করণ নম্বর থাকা চলবে না (যেমন xmcl.AppImage)। নামে 0.73.0-এর মতো সংস্করণ থাকলে XMCL বন্ধ করুন, নিজে ফাইলের নাম বদলান, আপনার ডেস্কটপ এন্ট্রিতে ওই স্থায়ী পাথ দিন এবং আবার অ্যাপ চালু করুন। ততক্ষণ আপডেট নিজে করতে হবে। XMCL আপনার হয়ে ফাইলের নাম বদলাবে না। মোড বদলানোর পর আবার আপডেট পরীক্ষা করুন।
 settingLabel:
   global: গ্লোবাল
   globalHint: এই সেটিংটি গ্লোবাল সেটিং অনুসরণ করবে
@@ -2325,6 +2339,8 @@ shaderPack:
     writtenTo: "{dir}-এ {count}টি নতুন অনুবাদসহ {file} তৈরি হয়েছে"
     disclosure: "শুরু করলে শেডার প্যাকের অনুপস্থিত ভাষার এন্ট্রিগুলো আপনার কনফিগার করা AI প্রদানকারীর কাছে পাঠানো হবে। মূল ফাইল অপরিবর্তিত থাকবে। ব্যবহার করতে গেমের ভেতরে অনূদিত ZIP নির্বাচন করুন। পুনরায় অনুবাদ করলে একই নামের কপিটি ওভাররাইট হবে।"
 shared:
+  collapse: সংকুচিত করুন
+  expand: প্রসারিত করুন
   defaultOption: ডিফল্ট
   pressKeyCombination: কী সমন্বয় চাপুন...
   add: যোগ করুন
@@ -2362,6 +2378,7 @@ shared:
   search: অনুসন্ধান করুন
   select: "নির্বাচন করুন"
   server: সার্ভার
+  showInFolder: ফোল্ডারে দেখান
   skipForNow: আপাতত এড়িয়ে যান
   'yes': হ্যাঁ
   delete: মুছে ফেলুন
@@ -2414,6 +2431,8 @@ task:
     queued: সারিবদ্ধ
     running: চলমান সংযোগ
     size: মোট সংখ্যা
+    hosts: সংযোগের হোস্ট
+    speed: গতি
   connections: নেটওয়ার্ক সংযোগসমূহ
   empty: কোনো চলমান কাজ নেই
   failed: ব্যর্থ হয়েছে
@@ -2724,12 +2743,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture মোডে প্রবেশ করুন
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -2902,8 +2921,8 @@ localCollection:
   noMatchingMods: আপনার অনুসন্ধানের সাথে কোনো মড মেলেনি
   addSelectedMods: '{count}টি মড যোগ করুন'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

@@ -78,7 +78,7 @@
       <v-list-subheader
         v-if="typeof item === 'string'"
         :style="{ height: itemHeight + 'px' }"
-        class="flex"
+        class="flex ml-3"
       >
         {{ item === 'enabled' ? t("shaderPack.enabled") : item === 'disabled' ? t("shaderPack.disabled") :
           t('modInstall.search') }}

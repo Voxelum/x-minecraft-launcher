@@ -2,12 +2,12 @@
   <v-dialog
     v-model="isShown"
     width="860"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
-    <v-card class="select-none flex max-h-[90vh] flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-xl">
+    <v-card class="flex max-h-[90vh] flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex shrink-0 items-center px-6 pt-6 pb-4 border-b border-white/5">
+      <div class="flex shrink-0 items-center px-4 pt-4 pb-3">
         <div class="flex items-center gap-3 flex-grow">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -15,11 +15,14 @@
           >
             <v-icon size="22" color="primary">system_update_alt</v-icon>
           </div>
-          <div class="text-base font-bold tracking-tight" style="color: rgba(var(--v-theme-on-surface), 0.9);">
+          <div
+            class="text-base font-bold tracking-tight"
+            style="color: rgba(var(--v-theme-on-surface), 0.9)"
+          >
             {{ t('instanceUpdate.title') }}
           </div>
         </div>
-        <div v-if="!refreshing && upgrade" class="flex items-center gap-1.5 mr-2">
+        <div v-if="!refreshing && upgrade" class="flex items-center gap-1.5 mr-3">
           <v-chip
             v-if="counts.add > 0"
             size="small"
@@ -51,17 +54,14 @@
             {{ counts.keep }}
           </v-chip>
         </div>
-        <v-btn
-          icon="close"
-          variant="text"
-          size="small"
-          @click="cancel"
-        />
+        <v-btn icon="close" variant="text" size="small" @click="cancel" />
       </div>
+
+      <v-divider class="mx-4" />
 
       <v-skeleton-loader
         v-if="refreshing"
-        class="px-4 py-2"
+        class="!bg-transparent px-4 py-2"
         type="list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line, list-item-avatar-two-line"
       />
       <ErrorView :error="error" />
@@ -78,7 +78,7 @@
       <div
         v-if="upgrade && !refreshing"
         ref="scrollRef"
-        class="visible-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overflow-x-hidden px-6 py-4"
+        class="visible-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overflow-x-hidden px-4 py-4"
       >
         <v-alert
           v-if="upgrade.incompatible && upgrade.incompatible.length > 0"
@@ -88,7 +88,13 @@
           data-testid="install-incompatible-alert"
         >
           <div class="text-sm font-medium">
-            {{ t('localCollection.incompatibleAlert', { count: upgrade.incompatible.length }, upgrade.incompatible.length) }}
+            {{
+              t(
+                'localCollection.incompatibleAlert',
+                { count: upgrade.incompatible.length },
+                upgrade.incompatible.length,
+              )
+            }}
           </div>
           <ul class="mt-1 ml-4 list-disc text-caption">
             <li v-for="p in upgrade.incompatible" :key="p.id">{{ p.name }}</li>
@@ -183,33 +189,15 @@
           <h3 class="text-base font-medium">{{ t('instanceUpdate.files') }}</h3>
 
           <div class="ml-2 flex items-center gap-1">
-            <v-chip
-              v-if="counts.add > 0"
-              size="x-small"
-              variant="tonal"
-              color="success"
-              label
-            >
+            <v-chip v-if="counts.add > 0" size="x-small" variant="tonal" color="success" label>
               <v-icon start size="x-small">add</v-icon>
               {{ counts.add }}
             </v-chip>
-            <v-chip
-              v-if="counts.remove > 0"
-              size="x-small"
-              variant="tonal"
-              color="error"
-              label
-            >
+            <v-chip v-if="counts.remove > 0" size="x-small" variant="tonal" color="error" label>
               <v-icon start size="x-small">delete</v-icon>
               {{ counts.remove }}
             </v-chip>
-            <v-chip
-              v-if="counts.keep > 0"
-              size="x-small"
-              variant="tonal"
-              color="info"
-              label
-            >
+            <v-chip v-if="counts.keep > 0" size="x-small" variant="tonal" color="info" label>
               <v-icon start size="x-small">save</v-icon>
               {{ counts.keep }}
             </v-chip>
@@ -226,7 +214,9 @@
           />
         </div>
 
-        <div class="shrink-0 rounded-xl border border-white/5 bg-surface-variant/15 p-2 overflow-hidden">
+        <div
+          class="shrink-0 rounded-xl border border-[var(--color-border)] bg-surface-variant/15 p-2 overflow-hidden"
+        >
           <InstanceManifestFileTree
             v-model="selected"
             :selectable="selectable"
@@ -255,11 +245,13 @@
           v-if="fileNodes.length === 0 && counts.hidden > 0"
           class="min-h-60 static"
           icon="visibility_off"
-          :text="t('instanceUpdate.summary', {
-            add: counts.add,
-            remove: counts.remove,
-            keep: counts.keep,
-          })"
+          :text="
+            t('instanceUpdate.summary', {
+              add: counts.add,
+              remove: counts.remove,
+              keep: counts.keep,
+            })
+          "
         />
 
         <!-- Empty state: no file changes at all -->
@@ -272,23 +264,16 @@
         </div>
       </div>
 
-      <v-divider class="mx-6 opacity-20" />
+      <v-divider class="mx-4" />
 
-      <div class="flex shrink-0 items-center px-6 py-4 border-t border-white/5 bg-surface-variant/5">
-        <v-btn
-          :disabled="refreshing"
-          variant="text"
-          @click="cancel"
-        >
-          {{ t('shared.cancel') }}
-        </v-btn>
+      <div class="flex shrink-0 items-center px-4 py-4">
         <v-spacer />
         <v-btn
           data-testid="install-instance-confirm"
           color="primary"
           variant="flat"
           size="large"
-          rounded="lg"
+          rounded="pill"
           class="font-semibold px-6"
           :loading="refreshing"
           :disabled="!upgrade"
@@ -371,7 +356,13 @@ const { isShown } = useDialog(
 )
 
 const { openModpack } = useService(ModpackServiceKey)
-const { applyInstanceInstallManifest, getInstanceInstallManifest, installInstanceFiles, previewInstanceFiles, setInstanceInstallManifest } = useService(InstanceInstallServiceKey)
+const {
+  applyInstanceInstallManifest,
+  getInstanceInstallManifest,
+  installInstanceFiles,
+  previewInstanceFiles,
+  setInstanceInstallManifest,
+} = useService(InstanceInstallServiceKey)
 const { getInstanceModpackMetadata, setInstanceModpackMetadata } = useService(InstanceServiceKey)
 
 const { edit } = injection(kInstances)
@@ -593,9 +584,11 @@ const confirm = async () => {
     const metadata = await getInstanceModpackMetadata(path)
     if (metadata && metadata.emittedFiles && metadata.emittedFiles.length > 0) {
       const delta = up.delta
-      const removedPaths = new Set(delta
-        .filter((f) => f.operation === 'remove' || f.operation === 'backup-remove')
-        .map((f) => f.file.path))
+      const removedPaths = new Set(
+        delta
+          .filter((f) => f.operation === 'remove' || f.operation === 'backup-remove')
+          .map((f) => f.file.path),
+      )
       const addedPaths = delta
         .filter((f) => f.operation === 'add' || f.operation === 'backup-add')
         .map((f) => f.file.path)

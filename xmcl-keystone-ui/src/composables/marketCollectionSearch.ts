@@ -51,7 +51,7 @@ export function useMarketCollectionSearch<T extends ProjectEntry<any>>(projectTy
       author: i.authors?.[0]?.name ?? '',
       description: i.summary,
       downloadCount: i.downloadCount,
-      followerCount: i.thumbsUpCount,
+      favoriteCount: i.favoriteCount,
       curseforge: i,
       curseforgeProjectId: i.id,
       installed: [] as any[],

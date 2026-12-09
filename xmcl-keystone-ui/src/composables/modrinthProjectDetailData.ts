@@ -113,7 +113,7 @@ export function useModrinthProjectDetailData(projectId: Ref<string>, project: Re
       description: project.value?.description ?? search.value?.description ?? '',
       author: search.value?.author ?? '',
       downloadCount: project.value?.downloads ?? search.value?.downloads ?? 0,
-      follows: project.value?.followers ?? search.value?.follows ?? 0,
+      followers: project.value?.followers ?? search.value?.follows ?? 0,
       url: `https://modrinth.com/${project.value?.project_type ?? search.value?.project_type}/${project.value?.slug ?? search.value?.slug}`,
       categories: getCategories(project.value?.categories ?? search.value?.categories ?? []),
       htmlContent: project.value?.body ? render(project.value.body) : '',

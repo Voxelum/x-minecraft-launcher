@@ -33,16 +33,19 @@ export function serialize(theme: UIThemeDataV1) {
   }
   if (theme.blur) {
     if (theme.blur.background !== undefined) {
-      settings.blur = theme.blur.background; // Assuming ThemeData.settings.blur is for background
+      settings.blur = theme.blur.background // Assuming ThemeData.settings.blur is for background
     }
     if (theme.blur.sideBar !== undefined) {
-      settings.blurSidebar = theme.blur.sideBar; // Assuming ThemeData.settings.blurSidebar exists
+      settings.blurSidebar = theme.blur.sideBar // Assuming ThemeData.settings.blurSidebar exists
     }
     if (theme.blur.appBar !== undefined) {
-      settings.blurAppBar = theme.blur.appBar; // Assuming ThemeData.settings.blurAppBar exists
+      settings.blurAppBar = theme.blur.appBar // Assuming ThemeData.settings.blurAppBar exists
     }
     if (theme.blur.card !== undefined) {
-      settings.blurCard = theme.blur.card;
+      settings.blurCard = theme.blur.card
+    }
+    if (theme.blur.dialog !== undefined) {
+      settings.blurDialog = theme.blur.dialog
     }
   }
   if (theme.backgroundColorOverlay !== undefined) {
@@ -71,7 +74,7 @@ export function serialize(theme: UIThemeDataV1) {
 export function deserialize(data: ThemeData): UIThemeDataV1 {
   const defaultColors = getDefaultTheme().colors
   const theme: UIThemeDataV1 = {
-    dark: data.settings?.dark === 'system' ? 'system' : !!(data.settings?.dark),
+    dark: data.settings?.dark === 'system' ? 'system' : !!data.settings?.dark,
     colors: {
       lightAppBarColor: data.colors?.lightAppBarColor ?? defaultColors.lightAppBarColor,
       lightSideBarColor: data.colors?.lightSideBarColor ?? defaultColors.lightSideBarColor,
@@ -85,6 +88,9 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
       darkSuccessColor: data.colors?.darkSuccessColor ?? defaultColors.darkSuccessColor,
       darkAccentColor: data.colors?.darkAccentColor ?? defaultColors.darkAccentColor,
       darkCardColor: data.colors?.darkCardColor ?? defaultColors.darkCardColor,
+      darkDialogColor: data.colors?.darkDialogColor || defaultColors.darkDialogColor,
+      darkFontColor: data.colors?.darkFontColor ?? defaultColors.darkFontColor,
+      darkBorderColor: data.colors?.darkBorderColor ?? defaultColors.darkBorderColor,
       lightPrimaryColor: data.colors?.lightPrimaryColor ?? defaultColors.lightPrimaryColor,
       lightBackground: data.colors?.lightBackground ?? defaultColors.lightBackground,
       lightInfoColor: data.colors?.lightInfoColor ?? defaultColors.lightInfoColor,
@@ -93,6 +99,9 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
       lightSuccessColor: data.colors?.lightSuccessColor ?? defaultColors.lightSuccessColor,
       lightAccentColor: data.colors?.lightAccentColor ?? defaultColors.lightAccentColor,
       lightCardColor: data.colors?.lightCardColor ?? defaultColors.lightCardColor,
+      lightDialogColor: data.colors?.lightDialogColor || defaultColors.lightDialogColor,
+      lightFontColor: data.colors?.lightFontColor ?? defaultColors.lightFontColor,
+      lightBorderColor: data.colors?.lightBorderColor ?? defaultColors.lightBorderColor,
     },
     backgroundMusic: [],
     backgroundMusicPlayOrder: 'sequential',
@@ -152,6 +161,9 @@ export function deserialize(data: ThemeData): UIThemeDataV1 {
     }
     if (data.settings.blurCard !== undefined) {
       theme.blur.card = data.settings.blurCard as any
+    }
+    if (data.settings.blurDialog !== undefined) {
+      theme.blur.dialog = data.settings.blurDialog as any
     }
     if (data.settings.customCssEnabled) {
       theme.customCssEnabled = data.settings.customCssEnabled as boolean

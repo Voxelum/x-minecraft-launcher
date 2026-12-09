@@ -12,6 +12,7 @@ quit: 終了
 relaunch: 再起動
 showDiagnosis: 診断を表示
 showLauncher: ランチャーを表示
+enterBigPicture: Big Picture モード
 showLogsFolder: ログフォルダーを見る
 task:
   continue: ランチャーで見る

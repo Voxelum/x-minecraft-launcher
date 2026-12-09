@@ -12,6 +12,7 @@ quit: Çıkış
 relaunch: Tanıyı Göster
 showDiagnosis: Show Diagnose
 showLauncher: Show Launcher
+enterBigPicture: Big Picture modu
 showLogsFolder: Show Logs Folder
 task:
   continue: View in Launcher

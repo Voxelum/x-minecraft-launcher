@@ -86,6 +86,7 @@ interface WindowControllerEventMap {
   maximize: boolean
   minimize: boolean
   navigate: string
+  'enter-big-picture': void
 }
 
 export interface MonitorInfo {

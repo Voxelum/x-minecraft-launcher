@@ -1,73 +1,97 @@
 <template>
-  <v-dialog
-    v-model="isShown"
-    width="600"
-    persistent
-  >
-    <v-card>
-      <v-toolbar color="warning">
-        <v-icon start>
-          local_shipping
-        </v-icon>
-        {{ t("dataMigration.setRootTitle") }}
-      </v-toolbar>
-      <v-progress-linear
-        color="red"
-        buffer-value="0"
-        stream
-      />
-      <v-card-text class="mt-4">
-        <p>{{ t("dataMigration.setRootDescription") }}</p>
-        <p>{{ t("dataMigration.setRootCause") }}</p>
-        <v-text-field
-          variant="outlined"
-          :model-value="root"
-          readonly
-          :placeholder="t('dataMigration.placeholder')"
-          :error="!!errorText"
-          :error-messages="errorText"
-          append-icon="folder"
-          class="mt-4"
-          @click="pickupFile"
-        />
-        <!-- <p
-          class="text-orange-400"
-          v-html="t('dataMigration.directoryCriteriaHint')"
-        /> -->
+  <v-dialog v-model="isShown" width="600" persistent transition="dialog-transition">
+    <v-card class="overflow-hidden pt-1 w-max max-w-full">
+      <v-toolbar class="flex-1 flex-grow-0 pl-5 pr-2" color="transparent" height="64" flat>
+        <div class="d-flex align-center justify-center ml-1 ga-3 flex-grow-1">
+          <v-avatar size="32" color="primary" variant="tonal">
+            <v-icon>local_shipping</v-icon>
+          </v-avatar>
 
-        <p v-if="migrating">
-          {{ t("dataMigration.waitReload") }}
-        </p>
-      </v-card-text>
-      <v-progress-linear
-        color="red"
-        buffer-value="0"
-        stream
-      />
-      <v-divider />
-      <v-card-actions class="gap-2">
+          <v-toolbar-title class="text-base font-weight-bold tracking-tight">
+            {{ t('dataMigration.setRootTitle') }}
+          </v-toolbar-title>
+        </div>
+
         <v-btn
-          :disable="migrating"
+          class="non-moveable position-absolute"
+          style="right: 8px"
+          icon
+          variant="text"
+          color="medium-emphasis"
+          size="small"
+          :disabled="migrating"
+          :aria-label="t('shared.close')"
           @click="cancelApply"
-         size="large" variant="text">
-          {{ t("shared.cancel") }}
+        >
+          <v-icon size="22">close</v-icon>
         </v-btn>
+      </v-toolbar>
+
+      <v-divider class="mx-4 mt-n1" />
+
+      <v-card-text class="flex flex-col gap-4">
+        <div v-if="!migrating" class="text-center">
+          {{ t('dataMigration.setRootDescription') }}
+        </div>
+
+        <v-btn
+          block
+          height="56"
+          variant="outlined"
+          :disabled="migrating"
+          :color="errorText ? 'error' : 'default'"
+          class="root-picker text-none px-4"
+          @click="pickupFile"
+        >
+          <span class="text-truncate text-center">
+            {{ root || t('dataMigration.placeholder') }}
+          </span>
+
+          <v-icon class="root-picker-icon">folder</v-icon>
+        </v-btn>
+
+        <div v-if="errorText" class="text-error">
+          {{ errorText }}
+        </div>
+
+        <div v-if="!migrating" class="d-flex align-center justify-center ga-3 text-warning">
+          <v-icon size="20">warning</v-icon>
+          {{ t('dataMigration.setRootCause') }}
+        </div>
+
+        <div v-if="migrating" class="flex flex-col gap-4">
+          <div class="d-flex align-center justify-center ga-3 text-warning">
+            <v-icon size="20">warning</v-icon>
+            {{ t('dataMigration.waitReload') }}
+          </div>
+
+          <v-progress-linear color="warning" buffer-value="0" indeterminate />
+        </div>
+      </v-card-text>
+
+      <v-divider class="mx-4" />
+
+      <v-card-actions class="px-6 pb-4 pt-4 gap-2">
         <v-spacer />
+
         <v-btn
           :disabled="!!errorText || !root"
           color="primary"
           :loading="migrating"
           @click="apply()"
-         size="large" variant="text">
-          <v-icon start>
-            local_shipping
-          </v-icon>
-          {{ t("dataMigration.apply") }}
+          size="large"
+          variant="tonal"
+          rounded="pill"
+          class="p-5"
+        >
+          <v-icon start> local_shipping </v-icon>
+          {{ t('dataMigration.apply') }}
         </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
+
 <script lang="ts" setup>
 import { useRefreshable, useService } from '@/composables'
 import { useGetDataDirErrorText } from '@/composables/dataRootErrors'
@@ -106,6 +130,7 @@ async function pickupFile() {
 }
 
 function cancelApply() {
+  if (migrating.value) return
   hide()
 }
 
@@ -124,5 +149,24 @@ const { refresh: apply, refreshing: migrating } = useRefreshable(async () => {
     error.value = e as any
   }
 })
-
 </script>
+
+<style scoped>
+:deep(.v-field__input) {
+  text-align: center;
+}
+
+.root-picker {
+  position: relative;
+  border: var(--surface-border);
+}
+
+.root-picker :deep(.v-btn__content) {
+  width: 100%;
+}
+
+.root-picker-icon {
+  position: absolute;
+  right: 16px;
+}
+</style>

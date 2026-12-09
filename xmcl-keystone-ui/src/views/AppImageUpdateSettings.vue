@@ -7,7 +7,13 @@
       @update:model-value="state.appImageUpdateModeSet($event)"
     />
     <v-alert type="info" variant="tonal" class="mb-2">
-      {{ t(state.appImageUpdateMode === 'self-managed' ? 'setting.appImageSelfUpdateHint' : 'setting.appImageExternalUpdateHint') }}
+      {{
+        t(
+          state.appImageUpdateMode === 'self-managed'
+            ? 'setting.appImageSelfUpdateHint'
+            : 'setting.appImageExternalUpdateHint',
+        )
+      }}
     </v-alert>
     <template v-if="state.appImageUpdateMode === 'self-managed'">
       <v-checkbox

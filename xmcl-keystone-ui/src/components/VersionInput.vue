@@ -23,6 +23,7 @@
     </div>
     <div class="w-60 flex-shrink-0">
       <VersionMenu
+        :menu-props="menuContentClass ? { contentProps: { class: menuContentClass } } : undefined"
         :value="value"
         :items="items"
         :placeholder="placeholder"
@@ -71,6 +72,7 @@ const props = defineProps<{
   hasSnapshot?: boolean
   snapshot?: boolean
   snapshotTooltip?: string
+  menuContentClass?: string
   error?: any
 }>()
 

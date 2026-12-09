@@ -19,6 +19,17 @@ export function useServerStatusCache() {
   return useLocalStorage<Record<string, ServerStatus>>('serverStatusCache', {}, { deep: false, writeDefaults: false })
 }
 
+export function isServerOffline(status: ServerStatus) {
+  return status.ping < 0 && status.players.online < 0
+}
+
+export function normalizeCachedServerStatus(status: ServerStatus): ServerStatus {
+  if (isServerOffline(status) && typeof status.description === 'string' && status.description.startsWith('§4')) {
+    return { ...status, description: status.description.slice(2) }
+  }
+  return status
+}
+
 /**
  * Default freshness window for a cached server status. A ping younger than
  * this is reused instead of re-querying the server.
@@ -131,12 +142,13 @@ export function useServerStatus(serverRef: Ref<{ host: string; port?: number }>,
     }
   }, { immediate: true })
   const status = computed<ServerStatus>({
-    get() { return cache.value[serverId.value] ?? unknownStatus.value },
+    get() { return normalizeCachedServerStatus(cache.value[serverId.value] ?? unknownStatus.value) },
     set(v) {
       cache.value[serverId.value] = v
       localStorage.setItem('serverStatusCache', JSON.stringify(cache.value))
     } })
   const pinging = ref(false)
+  const offline = computed(() => isServerOffline(status.value))
   /**
    * Refresh the server status using a stale-while-revalidate strategy: the
    * currently cached status (favicon, MOTD, players) stays on screen while the
@@ -185,6 +197,7 @@ export function useServerStatus(serverRef: Ref<{ host: string; port?: number }>,
 
   return {
     status,
+    offline,
     pinging,
     refresh,
     refreshIfStale,

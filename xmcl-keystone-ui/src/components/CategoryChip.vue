@@ -15,12 +15,7 @@
           :src="item.icon"
         />
       </v-avatar>
-      <v-avatar
-        v-else-if="item.icon"
-        variant="plain"
-        start
-        v-html="item.icon"
-      />
+      <span v-else-if="item.icon" class="category-chip-icon" v-html="item.icon" />
     </template>
     {{ item.text }}
   </v-chip>
@@ -40,3 +35,18 @@ defineProps<{
 }>()
 
 </script>
+
+<style scoped>
+.category-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+.category-chip-icon :deep(svg) {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+</style>

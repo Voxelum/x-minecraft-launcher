@@ -111,7 +111,7 @@ function createHarness(initial?: Partial<Settings>) {
     }
     if (name === '@/composables/java') return { javaVendors: [], kJavaContext: Symbol('java') }
     if (name === '@/util/javaPin') return { shouldClearPinOnRemove: () => false }
-    if (name === '@/composables/dialog.js') return { useDialog: () => ({ show: vi.fn() }) }
+    if (name === '@/composables/dialog') return { useDialog: () => ({ show: vi.fn() }) }
     if (name === '@xmcl/runtime-api') return { BaseServiceKey: Symbol('base') }
     if (name.endsWith('.vue')) return { default: stub }
     throw new Error(`Unexpected dependency: ${name}`)

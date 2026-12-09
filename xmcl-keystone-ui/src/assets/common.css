@@ -1,59 +1,61 @@
+@import './scrollbar-thumb.css';
+
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 p {
-    margin-bottom: 0px !important;
+  margin-bottom: 0px !important;
 }
 
 .moveable {
-    -webkit-app-region: drag;
-    user-select: none;
+  -webkit-app-region: drag;
+  user-select: none;
 }
 
 .non-moveable {
-    -webkit-app-region: no-drag;
+  -webkit-app-region: no-drag;
 }
 
 .absolute-centered {
-    position: absolute;
-    margin-left: auto;
-    margin-right: auto;
-    left: 0;
-    right: 0;
+  position: absolute;
+  margin-left: auto;
+  margin-right: auto;
+  left: 0;
+  right: 0;
 }
 
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 0.01s;
+  transition: opacity 0.01s;
 }
 
 .fade-enter,
 .fade-leave-to {
-    opacity: 0;
-    transition: all 0.01s;
+  opacity: 0;
+  transition: all 0.01s;
 }
 
 .transition-list-move,
 .transition-list-enter-active,
 .transition-list-leave-active {
-    transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
-    /* transition: all 0.7s !important; */
+  transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
+  /* transition: all 0.7s !important; */
 }
 
 .transition-list-enter,
 .transition-list-leave-to {
-    opacity: 0 !important;
-    transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
-    transform: scaleY(0.01) translate(30px, 0);
-    /* transition: all 0.7s !important; */
-    /* transform: translateY(30px); */
+  opacity: 0 !important;
+  transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
+  transform: scaleY(0.01) translate(30px, 0);
+  /* transition: all 0.7s !important; */
+  /* transform: translateY(30px); */
 }
 
 .transition-list-leave-active {
-    position: absolute;
+  position: absolute;
 }
 
 .dark {
@@ -62,154 +64,155 @@ p {
 }
 
 html {
-    --highlight-color: #fbc02d;
+  --highlight-color: #fbc02d;
 
-    /* ── Shared surface tokens (dialogs, menus, popovers) ──
+  /* ── Shared surface tokens (dialogs, menus, popovers) ──
        These are the FALLBACKS. The real source of truth lives in
        `src/composables/surfaceTokens.ts` — `useSurfaceTokens()` is
        provided at the app root (windows/app/Context.ts) and pushes
        its reactive refs onto <html> as `--surface-*` properties.
        Override them programmatically by injecting `kSurfaceTokens`
        and writing to the refs (a future settings UI will wire here). */
-    --surface-radius: 16px;                                              /* matches Vuetify `rounded="xl"` */
-    --surface-border: 1px solid rgba(var(--v-theme-on-surface), 0.10);
-    --surface-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.35);
+  --surface-radius: 16px; /* matches Vuetify `rounded="xl"` */
+  --surface-border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
+  --surface-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.35);
 
-    /* Frosted-glass background shared by dialogs, menus and popovers. */
-    --surface-bg: rgba(var(--v-theme-surface), 0.82);
-    --surface-blur: 48px;
+  /* Frosted-glass background shared by menus/popovers (card) and dialogs. */
+  --surface-bg: var(--color-card-bg, rgba(var(--v-theme-surface), 0.82));
+  --surface-blur: var(--blur-card, 10px);
+  --surface-dialog-bg: var(--color-dialog-bg, var(--color-card-bg, rgba(var(--v-theme-surface), 0.82)));
+  --surface-dialog-blur: var(--blur-dialog, var(--blur-card, 15px));
 
-    /* Menu-only: inner padding + list-item radius (dialogs don't share). */
-    --surface-menu-padding: 6px;
-    --surface-menu-item-radius: 10px;
-    --surface-dialog-radius: 32px;
-    --surface-tooltip-radius: 10px;
-    --surface-pill-radius: 9999px;
+  /* Menu-only: inner padding + list-item radius (dialogs don't share). */
+  --surface-menu-padding: 6px;
+  --surface-menu-item-radius: 10px;
+  --surface-dialog-radius: 32px;
+  --surface-tooltip-radius: 10px;
+  --surface-pill-radius: 9999px;
 
-    /* Cards — three intentional tiers. Apply with the `.surface-card`,
+  /* Cards — three intentional tiers. Apply with the `.surface-card`,
        `.surface-card-subsection`, `.surface-card-item` utility classes. */
-    --card-radius: 16px;
-    --card-subsection-radius: 12px;
-    --card-item-radius: 10px;
-    --card-subsection-elevation: 0;  /* Vuetify elevation prop number (read via JS, not CSS) */
-    --card-subsection-bg: rgb(var(--v-theme-surface));
-    --card-subsection-border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  --card-radius: 16px;
+  --card-subsection-radius: 12px;
+  --card-item-radius: 10px;
+  --card-subsection-elevation: 0; /* Vuetify elevation prop number (read via JS, not CSS) */
+  --card-subsection-bg: rgb(var(--v-theme-surface));
+  --card-subsection-border: 1px solid var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)));
 
-    /* Row card — list rows (`.surface-card-row`). Same border-swap
+  /* Row card — list rows (`.surface-card-row`). Same border-swap
        interaction as `.surface-card-clickable` but with the small
        item radius and no lift / shadow. */
-    --card-row-bg: rgb(var(--v-theme-surface));
-    --card-row-border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-    --card-row-border-hover: 1px solid rgba(var(--v-theme-primary), 0.45);
-    --card-row-active-scale: 0.98;
-    --card-row-transition: border-color 0.2s ease, background-color 0.15s ease, transform 0.1s ease;
-    --card-bg: transparent;          /* let Vuetify's surface color show through */
-    --card-border: none;             /* most cards have no border */
+  --card-row-bg: rgb(var(--v-theme-surface));
+  --card-row-border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  --card-row-border-hover: 1px solid rgba(var(--v-theme-primary), 0.45);
+  --card-row-active-scale: 0.98;
+  --card-row-transition: border-color 0.2s ease, background-color 0.15s ease, transform 0.1s ease;
+  --card-bg: transparent; /* let Vuetify's surface color show through */
+  --card-border: none; /* most cards have no border */
 
-    /* Frosted info panels — the `.surface-panel` utility class.
+  /* Frosted info panels — the `.surface-panel` utility class.
        Padding is left to callsites (some panels host lists w/ their own). */
-    --panel-radius: 24px;
-    --panel-bg: rgba(var(--v-theme-on-surface), 0.04);
-    --panel-border: 1px solid rgba(var(--v-theme-on-surface), 0.10);
+  --panel-radius: 24px;
+  --panel-bg: rgba(var(--v-theme-on-surface), 0.04);
+  --panel-border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
 
-    /* Prominent cards (store detail / large feature). */
-    --card-prominent-radius: 24px;
+  /* Prominent cards (store detail / large feature). */
+  --card-prominent-radius: 24px;
 
-    /* Clickable card interaction (lift + shadow + primary-tinted border on
+  /* Clickable card interaction (lift + shadow + primary-tinted border on
        hover). Apply via the `.surface-card-clickable` utility — it ships
        a solid surface bg and the prominent 24px radius by default so the
        Store-style tile language is the default. Pair with inner UnoCSS
        atomics if a specific tile needs a different padding / layout. */
-    --card-clickable-radius: 24px;
-    --card-clickable-bg: rgb(var(--v-theme-surface));
-    --card-clickable-border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
-    --card-clickable-border-hover: 1px solid rgba(var(--v-theme-primary), 0.35);
-    --card-clickable-shadow-hover: 0 12px 24px -8px rgba(0, 0, 0, 0.25),
-                                    0 4px 12px -4px rgba(0, 0, 0, 0.15);
-    --card-clickable-lift: -4px;
-    --card-clickable-active-scale: 0.98;
-    --card-clickable-transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                                 box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                                 border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --card-clickable-radius: 24px;
+  --card-clickable-bg: rgb(var(--v-theme-surface));
+  --card-clickable-border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.06));
+  --card-clickable-border-hover: 1px solid rgba(var(--v-theme-primary), 0.35);
+  --card-clickable-shadow-hover:
+    0 12px 24px -8px rgba(0, 0, 0, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.15);
+  --card-clickable-lift: -4px;
+  --card-clickable-active-scale: 0.98;
+  --card-clickable-transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .v-list-item,
 .v-list-item:hover:before,
 .v-list-item:focus:before {
-    border-radius: var(--card-item-radius);
+  border-radius: var(--card-item-radius);
 }
 
 html ::-webkit-scrollbar {
-    display: none;
-    z-index: 1000;
+  display: none;
+  z-index: 1000;
 }
 
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-    cursor: pointer;
-    background: transparent;
-    z-index: 1000;
+  width: 8px;
+  height: 8px;
+  cursor: pointer;
+  background: transparent;
+  z-index: 1000;
 }
 
 ::-webkit-resizer,
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
-    background: transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    width: 8px;
-    height: 8px;
-    cursor: pointer;
-    background: rgba(155, 155, 155, 0.5);
-    transition: all 1s;
-    border-radius: 2px;
-    z-index: 1000;
+  width: 8px;
+  height: 8px;
+  cursor: pointer;
+  background: rgba(var(--v-theme-on-surface, 155, 155, 155), 0.45);
+  transition: all 1s;
+  border-radius: 2px;
+  z-index: 1000;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    width: 8px;
-    background: rgba(192, 192, 192, 0.8);
-    transition: all 1s;
+  width: 8px;
+  background: rgba(var(--v-theme-on-surface, 192, 192, 192), 0.7);
+  transition: all 1s;
 }
 
 .visible-scroll ::-webkit-scrollbar,
 .visible-scroll::-webkit-scrollbar {
-    display: unset;
-    /* width: 0px; */
-    /* height: 0px; */
-    /* background: transparent; */
+  display: unset;
+  /* width: 0px; */
+  /* height: 0px; */
+  /* background: transparent; */
 }
 
 .vue-grid-item.vue-grid-placeholder {
-    background: rgba(0, 0, 0, 0.3) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
 }
 
 .dark .vue-grid-item.vue-grid-placeholder {
-    background: rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
 }
 
 .invisible-scroll ::-webkit-scrollbar,
 .invisible-scroll::-webkit-scrollbar {
-    display: none;
-    /* width: 0px; */
-    /* height: 0px; */
-    /* background: transparent; */
+  display: none;
+  /* width: 0px; */
+  /* height: 0px; */
+  /* background: transparent; */
 }
 
-
 :not(.dark) .v-dialog .v-card {
-    /* background-color: unset;
+  /* background-color: unset;
     border-color: unset; */
 }
 
 .v-tooltip__content {
-    background-color: #000 !important;
+  background-color: #000 !important;
 }
 
 .v-list-item {
-    justify-content: center;
+  justify-content: center;
 }
 
 /* ── Default surface for every v-card / v-sheet ──
@@ -220,67 +223,161 @@ html ::-webkit-scrollbar {
    specificity rules below and remain unaffected. v-system-bar opts
    out — it must stay flat against the window chrome. */
 :where(.v-card, .v-sheet:not(.v-system-bar)) {
-    border-radius: var(--card-radius);
+  border-radius: var(--card-radius);
 }
 
 /* ── Modern frosted-glass menus ── */
 .v-menu > .v-overlay__content {
-    border-radius: var(--surface-radius) !important;
+  border-radius: var(--surface-radius) !important;
 }
 
 .v-menu > .v-overlay__content > .v-list,
 .v-menu > .v-overlay__content > .v-card,
 .v-menu > .v-overlay__content > .v-sheet {
-    -webkit-backdrop-filter: blur(var(--surface-blur));
-    backdrop-filter: blur(var(--surface-blur));
-    background: var(--surface-bg) !important;
-    color: rgb(var(--v-theme-on-surface));
-    border: var(--surface-border);
-    border-radius: var(--surface-radius) !important;
-    box-shadow: var(--surface-shadow);
-    padding: var(--surface-menu-padding) !important;
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+  background: var(--surface-bg) !important;
+  color: rgb(var(--v-theme-on-surface));
+  border: var(--surface-border);
+  border-radius: var(--surface-radius) !important;
+  box-shadow: var(--surface-shadow);
+  padding: var(--surface-menu-padding) !important;
 }
 
-.v-menu > .v-overlay__content > .v-list .v-list-item {
-    border-radius: var(--surface-menu-item-radius);
-    margin: 1px 0;
-    min-height: 40px;
-    transition: background-color 0.15s ease;
+.v-menu > .v-overlay__content > .v-sheet > .v-list {
+  background: transparent !important;
 }
 
-.v-menu > .v-overlay__content > .v-list .v-list-item:hover {
-    background-color: rgba(var(--v-theme-on-surface), 0.08);
+.v-menu > .v-overlay__content > .v-list,
+.v-menu > .v-overlay__content > .v-sheet:has(> .v-list[role='listbox'], > .menu-scrollbar) {
+  padding: 4px 8px !important;
 }
 
-/* ── Dialogs share the menu/popover language ──
-   Same radius, border, frosted-glass bg, blur and shadow as menus.
+.v-menu > .v-overlay__content > .v-sheet > .v-list[role='listbox'],
+.v-menu > .v-overlay__content > .v-sheet > .menu-scrollbar {
+  padding: 0 !important;
+}
+
+:is(.v-select__content, .v-autocomplete__content, .v-combobox__content)
+  .v-list[role='listbox']::-webkit-scrollbar,
+.menu-scrollbar::-webkit-scrollbar {
+  display: unset;
+  width: 16px;
+}
+
+:is(.v-select__content, .v-autocomplete__content, .v-combobox__content)
+  .v-list[role='listbox']::-webkit-scrollbar-track,
+.menu-scrollbar::-webkit-scrollbar-track {
+  margin-block: 4px;
+}
+
+:is(.v-select__content, .v-autocomplete__content, .v-combobox__content)
+  .v-list[role='listbox']::-webkit-scrollbar-thumb,
+.menu-scrollbar::-webkit-scrollbar-thumb {
+  /* Match the menu's 8px edge padding without padding non-scrolling lists. */
+  border-radius: 12px 4px 4px 12px / 4px;
+  border-left: 8px solid transparent;
+  background-clip: padding-box;
+}
+
+.v-menu > .v-overlay__content.dialog-themed-menu > .v-list,
+.v-menu > .v-overlay__content.dialog-themed-menu > .v-card,
+.v-menu > .v-overlay__content.dialog-themed-menu > .v-sheet {
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg) !important;
+}
+
+.v-menu > .v-overlay__content > .v-list .v-list-item,
+.v-menu > .v-overlay__content > .v-sheet > .menu-scrollbar .v-list-item {
+  border-radius: var(--surface-menu-item-radius);
+  margin: 1px 0;
+  min-height: 40px;
+  transition: background-color 0.15s ease;
+}
+
+.v-menu > .v-overlay__content > .v-list .v-list-item:hover,
+.v-menu > .v-overlay__content > .v-sheet > .menu-scrollbar .v-list-item:hover {
+  background-color: rgba(var(--v-theme-on-surface), 0.08);
+}
+
+.v-menu > .v-overlay__content .v-list-item::after {
+  border-radius: inherit;
+}
+
+/* Borders keep spacing inside the measured height of virtualized options. */
+:is(.v-select__content, .v-autocomplete__content, .v-combobox__content)
+  [role='listbox']
+  > .v-list-item[role='option'],
+.v-menu > .v-overlay__content > .v-list > .v-list-item,
+.v-menu > .v-overlay__content > .v-sheet > .menu-scrollbar > .v-list-item {
+  border-block: 4px solid transparent;
+  background-clip: padding-box;
+}
+
+.v-menu > .v-overlay__content > .v-list > .v-list-item,
+.v-menu > .v-overlay__content > .v-sheet > .menu-scrollbar > .v-list-item {
+  margin-block: 0;
+}
+
+/* ── Dialogs share the menu/popover shape and use the dialog theme ──
    Callsites that override via `rounded-*` / `color` props win
    through normal cascade ordering. */
 .v-dialog > .v-overlay__content > .v-card,
 .v-dialog > .v-overlay__content > .v-sheet {
-    -webkit-backdrop-filter: blur(var(--surface-blur));
-    backdrop-filter: blur(var(--surface-blur));
-    background: var(--surface-bg) !important;
-    border-radius: var(--surface-dialog-radius);
-    border: var(--surface-border);
-    box-shadow: var(--surface-shadow);
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg) !important;
+  border-radius: var(--surface-dialog-radius);
+  border: var(--surface-border);
+  box-shadow: var(--surface-shadow);
 }
 
-.surface-dialog-shell {
-    -webkit-backdrop-filter: blur(var(--surface-blur));
-    backdrop-filter: blur(var(--surface-blur));
-    background: var(--surface-bg);
-    border-radius: var(--surface-dialog-radius);
-    border: var(--surface-border);
-    box-shadow: var(--surface-shadow);
+/* Baseline dialog spacing without !important so explicit Vuetify spacing
+   utilities and user Custom CSS can override cleanly. */
+.v-dialog > .v-overlay__content > .v-card > .v-card-title,
+.v-dialog > .v-overlay__content > .v-card > .v-card-item {
+  padding: 16px;
+}
+
+.v-dialog > .v-overlay__content > .v-card > .v-card-text:not(.pa-0):not(.p-0) {
+  padding: 16px 24px;
+}
+
+.v-dialog > .v-overlay__content > .v-card > .v-card-actions {
+  padding: 16px;
+}
+
+.v-dialog
+  > .v-overlay__content
+  > .v-card
+  > :is(.v-card-title, .v-card-item)
+  + .v-card-text:not(.pa-0):not(.p-0),
+.v-dialog > .v-overlay__content > .v-card > .v-card-title + .v-card-actions,
+.v-dialog > .v-overlay__content > .v-card > .v-card-text:not(.pa-0):not(.p-0) + .v-card-actions {
+  padding-top: 0;
+}
+
+.v-dialog > .v-overlay__content > .bp-subpage-card:not([class~='!p-0']) {
+  padding: 16px;
+}
+
+.surface-dialog-shell,
+.theme-dialog {
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg);
+  border-radius: var(--surface-dialog-radius);
+  border: var(--surface-border);
+  box-shadow: var(--surface-shadow);
 }
 
 .surface-rounded-item {
-    border-radius: var(--card-item-radius) !important;
+  border-radius: var(--card-item-radius) !important;
 }
 
 .v-btn.rounded-pill {
-    border-radius: var(--surface-pill-radius) !important;
+  border-radius: var(--surface-pill-radius) !important;
 }
 
 /* ── Card / panel utility classes ──
@@ -288,9 +385,9 @@ html ::-webkit-scrollbar {
    inherit the shared shape/colour tokens. Existing components that
    deliberately pick a different radius/border keep working unchanged. */
 .surface-card {
-    border-radius: var(--card-radius);
-    background: var(--card-bg);
-    border: var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  border: var(--card-border);
 }
 
 /* Subsection card — Setting blocks, HomeFooterCard, any panel that
@@ -298,15 +395,27 @@ html ::-webkit-scrollbar {
    Works on v-card and plain divs alike. Padding / elevation stay
    with the callsite. */
 .surface-card-subsection {
-    border-radius: var(--card-subsection-radius);
-    background: var(--card-subsection-bg);
-    border: var(--card-subsection-border);
+  border-radius: var(--card-subsection-radius);
+  background: var(--card-subsection-bg);
+  border: var(--card-subsection-border);
+}
+
+.theme-card {
+  background: var(--surface-bg);
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
+}
+
+.theme-sidebar {
+  background: var(--color-sidebar-bg, var(--surface-bg));
+  -webkit-backdrop-filter: blur(var(--blur-sidebar, var(--surface-blur)));
+  backdrop-filter: blur(var(--blur-sidebar, var(--surface-blur)));
 }
 
 .surface-card-item {
-    border-radius: var(--card-item-radius);
-    background: var(--card-bg);
-    border: var(--card-border);
+  border-radius: var(--card-item-radius);
+  background: var(--card-bg);
+  border: var(--card-border);
 }
 
 /* Row card — Me instance items, Friends rows, anywhere a tight list
@@ -314,24 +423,24 @@ html ::-webkit-scrollbar {
    clickable feature tile but smaller radius and no lift / shadow.
    Padding stays with the callsite. */
 .surface-card-row {
-    border-radius: var(--card-item-radius);
-    background: var(--card-row-bg);
-    border: var(--card-row-border);
-    cursor: pointer;
-    transition: var(--card-row-transition);
+  border-radius: var(--card-item-radius);
+  background: var(--card-row-bg);
+  border: var(--card-row-border);
+  cursor: pointer;
+  transition: var(--card-row-transition);
 }
 
 .surface-card-row:hover {
-    border: var(--card-row-border-hover);
+  border: var(--card-row-border-hover);
 }
 
 .surface-card-row:active {
-    transform: scale(var(--card-row-active-scale));
+  transform: scale(var(--card-row-active-scale));
 }
 
 .surface-card-row:focus-visible {
-    outline: 2px solid rgb(var(--v-theme-primary));
-    outline-offset: 2px;
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
 }
 
 /* Info / detail panel — the recurring rounded-2xl + subtle bg + 1px
@@ -339,188 +448,188 @@ html ::-webkit-scrollbar {
    is intentionally NOT included: callsites add `p-4` / `px-4 py-3` /
    `p-0` themselves so list containers don't fight a default. */
 .surface-panel {
-    border-radius: var(--panel-radius);
-    background: var(--panel-bg);
-    border: var(--panel-border);
+  border-radius: var(--panel-radius);
+  background: var(--panel-bg);
+  border: var(--panel-border);
 }
 
 /* Full-height route side panel shared by workspace-style pages such as
    the profile and Together views. Content spacing remains page-owned. */
 .workspace-side-panel {
-    width: var(--workspace-side-panel-width, 280px);
-    min-width: var(--workspace-side-panel-width, 280px);
-    height: 100%;
-    overflow: hidden;
-    border-left: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-    border-right: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-    background-color: var(--color-sidebar-bg);
-    backdrop-filter: blur(var(--blur-sidebar, 4px));
+  width: var(--workspace-side-panel-width, 280px);
+  min-width: var(--workspace-side-panel-width, 280px);
+  height: 100%;
+  overflow: hidden;
+  border-left: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  border-right: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  background-color: var(--color-sidebar-bg);
+  backdrop-filter: blur(var(--blur-sidebar, 4px));
 }
 
 /* Prominent card — large feature cards (store project detail, modern
    tiles). Only sets radius; pair with `.surface-card-clickable` for
    the interactive variant. */
 .surface-card-prominent {
-    border-radius: var(--card-prominent-radius);
+  border-radius: var(--card-prominent-radius);
 }
 
 /* Clickable card — Store / market / Me instance language. Solid surface
    bg, prominent 24px radius, lift + shadow + primary-tinted border on
    hover. Padding/layout stays with the callsite. */
 .surface-card-clickable {
-    cursor: pointer;
-    background: var(--card-clickable-bg);
-    border-radius: var(--card-clickable-radius);
-    border: var(--card-clickable-border);
-    transition: var(--card-clickable-transition);
+  cursor: pointer;
+  background: var(--card-clickable-bg);
+  border-radius: var(--card-clickable-radius);
+  border: var(--card-clickable-border);
+  transition: var(--card-clickable-transition);
 }
 
 .surface-card-clickable:hover {
-    transform: translateY(var(--card-clickable-lift));
-    box-shadow: var(--card-clickable-shadow-hover);
-    border: var(--card-clickable-border-hover);
+  transform: translateY(var(--card-clickable-lift));
+  box-shadow: var(--card-clickable-shadow-hover);
+  border: var(--card-clickable-border-hover);
 }
 
 .surface-card-clickable:active {
-    transform: translateY(var(--card-clickable-lift)) scale(var(--card-clickable-active-scale));
+  transform: translateY(var(--card-clickable-lift)) scale(var(--card-clickable-active-scale));
 }
 
 .surface-card-clickable:focus-visible {
-    outline: 2px solid rgb(var(--v-theme-primary));
-    outline-offset: 2px;
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
 }
 
 .main-body .container h1.flex {
-    margin-bottom: 10px;
-    padding: 6px 8px !important;
+  margin-bottom: 10px;
+  padding: 6px 8px !important;
 }
 
 .main-body .container {
-    padding-left: 30px;
-    padding-right: 30px;
+  padding-left: 30px;
+  padding-right: 30px;
 }
 
 .main-body .v-form .container {
-    padding-left: 30px;
-    padding-right: 30px;
+  padding-left: 30px;
+  padding-right: 30px;
 }
 
 .sidebar.v-navigation-drawer .v-list {
-    background: unset;
+  background: unset;
 }
 
 /* Platform specific css */
 
 .darwin .theme--dark.v-navigation-drawer {
-    background-color: rgba(66, 66, 66, 0.4);
+  background-color: rgba(66, 66, 66, 0.4);
 }
 
 .darwin .main-body {
-    background-color: unset;
-    border-color: unset;
+  background-color: unset;
+  border-color: unset;
 }
 
 .win32 .loading-background {
-    background-color: unset;
+  background-color: unset;
 }
 
 .win32 .theme--dark.v-navigation-drawer {
-    background-color: rgba(66, 66, 66, 0.8);
-    /* background-color: rgba(33, 33, 33, 0.85); */
+  background-color: rgba(66, 66, 66, 0.8);
+  /* background-color: rgba(33, 33, 33, 0.85); */
 }
 
 .win32 .main-body {
-    /* background-color: rgba(66, 66, 66, 0.68); */
-    background-color: rgba(33, 33, 33, 0.78);
-    /* background-color: rgba(33, 33, 33, 0.7); */
-    /* border-color: rgba(33, 33, 33, 0.7); */
+  /* background-color: rgba(66, 66, 66, 0.68); */
+  background-color: rgba(33, 33, 33, 0.78);
+  /* background-color: rgba(33, 33, 33, 0.7); */
+  /* border-color: rgba(33, 33, 33, 0.7); */
 }
 
 .win32 .loading-background {
-    background-color: rgba(33, 33, 33, 0.78);
+  background-color: rgba(33, 33, 33, 0.78);
 }
 
 .main-body.solid {
-    background-color: #212121 !important;
-    border-color: #212121 !important;
+  background-color: #212121 !important;
+  border-color: #212121 !important;
 }
 
 /* Draggable card */
 
 .draggable-card {
-    /* transition: all !important; */
-    /* transition-duration: 0.2s !important; */
+  /* transition: all !important; */
+  /* transition-duration: 0.2s !important; */
 }
 
 .draggable-card.dragged {
-    transform: scale(0.8);
+  transform: scale(0.8);
 }
 
 .v-dialog {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 a {
-    -webkit-user-drag: none;
+  -webkit-user-drag: none;
 }
 
 @media only screen and (min-width: 1264px) {
-    .container {
-        max-width: unset;
-    }
+  .container {
+    max-width: unset;
+  }
 }
 
 @media only screen and (min-width: 960px) {
-    .container {
-        max-width: unset;
-    }
+  .container {
+    max-width: unset;
+  }
 }
 
 .v-btn--floating .v-icon {
-    height: unset;
+  height: unset;
 }
 
 .header-bar {
-    @apply lg: px-15 lg:pt-5 flex flex-row md:px-9 md:pt-2;
+  @apply lg: px-15 lg:pt-5 flex flex-row md:px-9 md:pt-2;
 }
 
 .header-bar * {
-    align-self: center;
+  align-self: center;
 }
 
 .v-text-field input {
-    @apply z-7;
+  @apply z-7;
 }
 
 .theme--dark.v-card .v-card__subtitle,
 .theme--dark.v-card .v-card__text {
-    color: hsla(0, 0%, 100%, .7);
+  color: hsla(0, 0%, 100%, 0.7);
 }
 
 .theme--dark .secondary-text {
-    color: hsla(0, 0%, 100%, .7);
+  color: hsla(0, 0%, 100%, 0.7);
 }
 
 .menuable__content__active ::-webkit-scrollbar {
-    display: unset;
+  display: unset;
 }
 
 .v-menu__content::-webkit-scrollbar {
-    display: unset;
+  display: unset;
 }
 
-.card>:last-child,
-.universal-body>:last-child {
-    -webkit-margin-after: 0;
-    margin-block-end: 0;
+.card > :last-child,
+.universal-body > :last-child {
+  -webkit-margin-after: 0;
+  margin-block-end: 0;
 }
 
 .markdown-body li,
 .markdown-body p {
-    padding: 0 !important;
-    line-height: 1.5 !important;
-    word-wrap: break-word !important;
-    word-wrap: anywhere !important;
+  padding: 0 !important;
+  line-height: 1.5 !important;
+  word-wrap: break-word !important;
+  word-wrap: anywhere !important;
 }
 
 .markdown-body blockquote,
@@ -532,126 +641,126 @@ a {
 .markdown-body pre,
 .markdown-body table,
 .markdown-body ul {
-    margin-top: 0 !important;
-    margin-bottom: 16px !important;
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
 }
 
 .markdown-body h1,
 .markdown-body h2 {
-    padding: 10px 0 5px;
-    border-bottom: 1px solid #646c75;
+  padding: 10px 0 5px;
+  border-bottom: 1px solid #646c75;
 }
 
 .markdown-body details {
-    border: 0.15rem solid #434956;
-    border: 0.15rem solid #434956;
-    border-radius: .75rem;
-    padding: 0.5rem 0.5rem 0;
+  border: 0.15rem solid #434956;
+  border: 0.15rem solid #434956;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.5rem 0;
 }
 
 .markdown-body details ul {
-    margin-top: 0.5rem;
-    margin-left: 0.5rem;
-    margin-right: 0.5rem;
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
 }
 
-.markdown-body details[open]>:last-child:not(summary),
-.markdown-body>:last-child {
-    margin-bottom: 0 !important;
+.markdown-body details[open] > :last-child:not(summary),
+.markdown-body > :last-child {
+  margin-bottom: 0 !important;
 }
 
 .markdown-body details[open] {
-    padding: 0.5rem;
-    border-radius: .5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
 }
 
 .markdown-body details summary {
-    background-color: rgba(55, 65, 81, 1);
-    border-radius: .5rem;
-    cursor: pointer;
-    font-weight: 700;
-    margin: -0.5rem -0.5rem 0;
-    padding: 0.5rem 0.8rem;
+  background-color: rgba(55, 65, 81, 1);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-weight: 700;
+  margin: -0.5rem -0.5rem 0;
+  padding: 0.5rem 0.8rem;
 }
 
 .markdown-body details[open] summary {
-    border-radius: .5rem .5rem 0 0;
-    margin-bottom: 0.5rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  margin-bottom: 0.5rem;
 }
 
 .markdown-body details summary:hover {
-    background-color: #494f58;
+  background-color: #494f58;
 }
 
 .markdown-body details summary:hover {
-    filter: brightness(.85);
+  filter: brightness(0.85);
 }
 
 .markdown-body h1 {
-    @apply text-2xl font-bold;
-    margin: 0.67em 0;
+  @apply text-2xl font-bold;
+  margin: 0.67em 0;
 }
 
 .markdown-body h2 {
-    @apply text-xl font-bold;
-    margin: 0.67em 0;
+  @apply text-xl font-bold;
+  margin: 0.67em 0;
 }
 
 .markdown-body h3 {
-    @apply text-lg font-bold;
+  @apply text-lg font-bold;
 }
 
 .markdown-body ul {
-    display: block;
-    list-style-type: disc;
-    margin-block-start: 1em;
-    margin-block-end: 1em;
-    margin-inline-start: 0px;
-    margin-inline-end: 0px;
-    padding-inline-start: 40px;
+  display: block;
+  list-style-type: disc;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  padding-inline-start: 40px;
 }
 
 .markdown-body p {
-    /* margin: 10px 0; */
+  /* margin: 10px 0; */
 }
 
 .markdown-body pre code {
-    border-radius: 0;
-    font-size: 80%;
-    padding: 0;
+  border-radius: 0;
+  font-size: 80%;
+  padding: 0;
 }
 
 .markdown-body pre code {
-    border-radius: 0;
-    font-size: 80%;
-    padding: 0;
+  border-radius: 0;
+  font-size: 80%;
+  padding: 0;
 }
 
 .markdown-body code {
-    background-color: unset !important;
-    border-radius: .75rem;
-    color: #ecf9fb;
-    font-size: 80%;
-    padding: 0.2em 0.4em;
+  background-color: unset !important;
+  border-radius: 0.75rem;
+  color: #ecf9fb;
+  font-size: 80%;
+  padding: 0.2em 0.4em;
 }
 
 .markdown-body pre {
-    background-color: hsla(0, 0%, 100%, .1);
-    border-radius: .75rem;
-    margin-top: 1rem;
-    overflow-x: auto;
-    padding: 14px;
+  background-color: hsla(0, 0%, 100%, 0.1);
+  border-radius: 0.75rem;
+  margin-top: 1rem;
+  overflow-x: auto;
+  padding: 14px;
 }
 
 .markdown-body img,
 .markdown-body video {
-    display: inline;
+  display: inline;
 }
 
 .markdown-body img {
-    height: auto;
-    max-width: 100%;
-    vertical-align: middle;
+  height: auto;
+  max-width: 100%;
+  vertical-align: middle;
 }
 
 /* Badge rows: wrap consecutive link-wrapped image badge paragraphs (e.g.
@@ -660,39 +769,37 @@ a {
    display them. The wrapping <div class="md-badge-row"> is generated by
    useMarkdown(); plain screenshots (bare <img>) are left untouched. */
 .markdown-body .md-badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
 }
 
 .markdown-body .md-badge-row a {
-    display: inline-flex;
-    margin: 0 !important;
+  display: inline-flex;
+  margin: 0 !important;
 }
 
 .markdown-body .md-badge-row a img {
-    display: block;
-    margin: 0 !important;
-    border-radius: 4px;
+  display: block;
+  margin: 0 !important;
+  border-radius: 4px;
 }
-
 
 .markdown-body iframe,
 .markdown-body video {
-    aspect-ratio: 16/9;
-    height: auto;
-    width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  width: 100%;
 }
-
 
 /* Curseforge */
 
 .project-description {
-    position: relative;
-    overflow-wrap: break-word;
-    word-break: break-word;
+  position: relative;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .project-description h1,
@@ -701,107 +808,105 @@ a {
 .project-description h4,
 .project-description h5,
 .project-description h6 {
-    display: block;
-    line-height: 145%;
-    margin-bottom: 24px;
-    font-size: medium
+  display: block;
+  line-height: 145%;
+  margin-bottom: 24px;
+  font-size: medium;
 }
 
 .project-description h1 {
-    font-size: 28px
+  font-size: 28px;
 }
 
 .project-description h2 {
-    font-size: 22px
+  font-size: 22px;
 }
 
 .project-description pre {
-    white-space: pre-wrap;
-    margin-bottom: 1rem
+  white-space: pre-wrap;
+  margin-bottom: 1rem;
 }
 
 .project-description a {
-    text-decoration: underline
+  text-decoration: underline;
 }
 
 .project-description p {
-    margin-bottom: 1rem
+  margin-bottom: 1rem;
 }
 
 .project-description img {
-    height: auto;
-    display: inline;
-    vertical-align: top
+  height: auto;
+  display: inline;
+  vertical-align: top;
 }
 
 .project-description iframe,
 .project-description img {
-    max-width: 100%;
-    margin-bottom: 1rem
+  max-width: 100%;
+  margin-bottom: 1rem;
 }
 
 .project-description ul {
-    list-style: unset;
-    padding-left: 18px;
-    list-style-position: inside;
-    margin-bottom: 2rem
+  list-style: unset;
+  padding-left: 18px;
+  list-style-position: inside;
+  margin-bottom: 2rem;
 }
 
 .project-description ol {
-    list-style: decimal;
-    margin-left: 1em
+  list-style: decimal;
+  margin-left: 1em;
 }
 
 .project-description .codeStyle,
 .project-description code {
-    background-color: #262626;
-    display: inline-block;
-    vertical-align: middle;
-    white-space: pre-wrap;
-    overflow: auto;
-    padding: 2px 4px;
-    border: 1px solid #4d4d4d
+  background-color: #262626;
+  display: inline-block;
+  vertical-align: middle;
+  white-space: pre-wrap;
+  overflow: auto;
+  padding: 2px 4px;
+  border: 1px solid #4d4d4d;
 }
 
 .project-description hr {
-    margin-bottom: 12px
+  margin-bottom: 12px;
 }
 
 /* Curseforge end */
 
-
 .dragover {
-    @apply border-2 border-dashed border-yellow-400 !;
+  @apply border-2 border-dashed border-yellow-400 !;
 }
 
-
-.hide-underline .theme--.v-text-field>.v-input__control>.v-input__slot:before {
-    border: none;
+.hide-underline .theme--.v-text-field > .v-input__control > .v-input__slot:before {
+  border: none;
 }
 
-.hide-underline .v-text-field>.v-input__control>.v-input__slot:before {
-    border: none;
-    border-width: 0px;
+.hide-underline .v-text-field > .v-input__control > .v-input__slot:before {
+  border: none;
+  border-width: 0px;
 }
 
 .v-dialog {
-    overflow: auto;
-    display: flex;
-    flex-direction: column;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .v-dialog > .v-overlay__content > *:first-child {
-    -webkit-backdrop-filter: blur(var(--surface-blur));
-    backdrop-filter: blur(var(--surface-blur));
-    background: var(--surface-bg) !important;
-    color: rgb(var(--v-theme-on-surface));
-    border: var(--surface-border);
-    border-radius: var(--surface-dialog-radius) !important;
-    box-shadow: var(--surface-shadow);
+  -webkit-backdrop-filter: blur(var(--surface-dialog-blur));
+  backdrop-filter: blur(var(--surface-dialog-blur));
+  background: var(--surface-dialog-bg) !important;
+  color: rgb(var(--v-theme-on-surface));
+  border: var(--surface-border);
+  border-radius: var(--surface-dialog-radius) !important;
+  box-shadow: var(--surface-shadow);
 }
 
 .v-dialog > .v-overlay__content {
-    border-radius: var(--surface-dialog-radius) !important;
+  border-radius: var(--surface-dialog-radius) !important;
 }
 /* Slim section header used inside filter dropdowns / option panes.
    Mirrors v2's medium-emphasis v-list-subheader without dragging in
@@ -823,4 +928,24 @@ a {
    theme's surface contrast like other Vuetify dividers. */
 .v-chip--variant-outlined {
   border-color: rgba(var(--v-border-color), var(--v-border-opacity)) !important;
+}
+
+.v-btn--variant-outlined:not(.v-btn--active),
+.v-divider {
+  border-color: var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)));
+}
+
+.v-divider {
+  opacity: 1;
+}
+
+.v-field:not(.v-field--focused):not(.v-field--error) .v-field__outline {
+  --v-field-border-opacity: 1;
+}
+
+.v-field:not(.v-field--focused):not(.v-field--error) :is(.v-field__outline__start, .v-field__outline__end),
+.v-field:not(.v-field--focused):not(.v-field--error) .v-field__outline__notch::before,
+.v-field:not(.v-field--focused):not(.v-field--error) .v-field__outline__notch::after,
+.v-field:not(.v-field--focused):not(.v-field--error) .v-field__outline::before {
+  border-color: var(--color-border, rgba(var(--v-border-color), var(--v-border-opacity)));
 }

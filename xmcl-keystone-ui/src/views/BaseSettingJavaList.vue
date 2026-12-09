@@ -1,5 +1,5 @@
 <template>
-  <v-list lines="two" class="bg-transparent py-0">
+  <v-list lines="two" class="!bg-transparent py-0 select-none">
     <v-list-item
       key="DEFAULT"
       :active="value.path === ''"

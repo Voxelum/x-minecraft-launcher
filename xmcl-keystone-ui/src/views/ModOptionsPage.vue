@@ -1,7 +1,7 @@
 <template>
   <!-- Folder Organization Card -->
   <v-card
-    class="organization-card rounded-xl border border-white/10 bg-white/[0.02] p-4 mb-4"
+    class="organization-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 mb-4"
     elevation="0"
   >
     <div class="flex items-center text-sm font-semibold mb-2 gap-2">
@@ -52,7 +52,7 @@
 
   <!-- Dependencies & Storage Maintenance Card -->
   <v-card
-    class="dependencies-card rounded-xl border border-white/10 bg-white/[0.02] p-4 mb-4"
+    class="dependencies-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 mb-4"
     elevation="0"
   >
     <div class="flex items-center text-sm font-semibold mb-3 gap-2">
@@ -73,18 +73,17 @@
           >
             {{ dependenciesToUpdate.length }} {{ t('shared.missing') }}
           </v-chip>
-          <v-chip
-            v-else-if="checkedDependencies"
-            size="x-small"
-            color="success"
-            variant="tonal"
-          >
+          <v-chip v-else-if="checkedDependencies" size="x-small" color="success" variant="tonal">
             <v-icon start size="12">check</v-icon>
             {{ t('shared.healthy') }}
           </v-chip>
         </div>
         <div class="text-xs text-medium-emphasis mt-0.5">
-          {{ checkedDependencies ? t('modInstall.checkedDependencies') : t('modInstall.checkDependencies') }}
+          {{
+            checkedDependencies
+              ? t('modInstall.checkedDependencies')
+              : t('modInstall.checkDependencies')
+          }}
         </div>
       </div>
       <div class="flex items-center gap-1">
@@ -115,24 +114,23 @@
       </div>
     </div>
 
-    <v-divider class="my-2 opacity-20" />
+    <v-divider class="my-2" />
 
     <!-- Remove Unused Libraries Item -->
     <div class="flex items-center justify-between py-2">
       <div class="flex-1 pr-3">
         <div class="text-sm font-medium flex items-center gap-2">
           <span>{{ t('modInstall.removeUnusedLibraries') }}</span>
-          <v-chip
-            v-if="unusedMods.length > 0"
-            size="x-small"
-            color="error"
-            variant="flat"
-          >
+          <v-chip v-if="unusedMods.length > 0" size="x-small" color="error" variant="flat">
             {{ unusedMods.length }}
           </v-chip>
         </div>
         <div class="text-xs text-medium-emphasis mt-0.5">
-          {{ unusedMods.length > 0 ? `${unusedMods.length} ${t('shared.unused')}` : t('modFilter.unusedOnly') }}
+          {{
+            unusedMods.length > 0
+              ? `${unusedMods.length} ${t('shared.unused')}`
+              : t('modFilter.unusedOnly')
+          }}
         </div>
       </div>
       <div class="flex items-center gap-1">

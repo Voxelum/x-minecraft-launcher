@@ -4,15 +4,26 @@
     <nav
       v-if="!isNarrowView"
       id="settings-nav"
-      class="setting-sidebar pt-6 pl-4 pr-2"
+      class="setting-sidebar pt-1"
       :aria-label="t('setting.name', 2)"
     >
-      <v-card class="surface-card-subsection" :elevation="tokens.cardSubsectionElevation.value">
-        <v-list ref="sidebarContainer" nav density="compact" color="transparent">
+      <v-card
+        class="surface-card-subsection"
+        :elevation="tokens.cardSubsectionElevation.value"
+        :color="cardColor"
+        :style="{ 'backdrop-filter': `blur(${blurCard}px)` }"
+      >
+        <v-list
+          ref="sidebarContainer"
+          nav
+          density="compact"
+          color="transparent"
+          class="!bg-transparent p-3"
+        >
           <v-list-subheader
-            class="text-uppercase font-weight-bold grey--text text--darken-1 text-caption pl-4 mb-1"
+            class="text-uppercase font-weight-bold grey--text text--darken-1 text-caption mb-1"
           >
-            {{ t('setting.name') }}
+            {{ t('setting.name', 2) }}
           </v-list-subheader>
 
           <v-list-item
@@ -20,13 +31,14 @@
             :key="item.id"
             :id="`sidebar-${item.id}`"
             :active="activeSectionIndex === idx"
-            class="mb-1 rounded-lg"
+            class="setting-sidebar-item mb-1 pr-3"
             color="primary"
             :title="t(item.title)"
             @click="scrollTo(item.id)"
           >
             <template #prepend>
-              <v-icon size="small">{{ item.icon }}</v-icon>
+              <span class="setting-sidebar-item-indicator" aria-hidden="true" />
+              <v-icon size="small" class="ml-1">{{ item.icon }}</v-icon>
             </template>
           </v-list-item>
         </v-list>
@@ -45,12 +57,15 @@
       <div v-if="isNarrowView" class="sticky-tabs-wrapper">
         <v-tabs
           v-model="activeSectionIndex"
+          class="sticky-tabs"
           align-tabs="center"
-          bg-color="transparent"
           color="primary"
           show-arrows
+          :style="{
+            backgroundColor: cardColor,
+            backdropFilter: `blur(${blurCard}px)`,
+          }"
           :aria-label="t('setting.name', 2)"
-          class="rounded-lg"
           @update:model-value="onTabChange"
         >
           <v-tab v-for="item in sections" :key="item.id">
@@ -117,7 +132,11 @@
           role="region"
           :aria-label="t('setting.agentControl')"
         >
-          <SettingHeader :title="t('setting.agentControl')" :subtitle="t('setting.agentControlDescription')" icon="hub" />
+          <SettingHeader
+            :title="t('setting.agentControl')"
+            :subtitle="t('setting.agentControlDescription')"
+            icon="hub"
+          />
           <SettingAgentControl />
         </section>
         <section
@@ -145,7 +164,7 @@
         </section>
       </div>
 
-      <SettingJavaInstaller />
+      <SettingJavaInstallerDialog />
 
       <SettingUpdateInfoDialog />
       <SettingMigrationDialog />
@@ -170,7 +189,12 @@ import BackupCreateDialog from './BackupCreateDialog.vue'
 import BackupRestoreDialog from './BackupRestoreDialog.vue'
 import { usePresence } from '@/composables/presence'
 import { useTutorial } from '@/composables/tutorial'
-import { kGlobalLaunchOptionsDraft, kUpdateSettings, useGlobalSettings, useUpdateSettings } from '@/composables/setting'
+import {
+  kGlobalLaunchOptionsDraft,
+  kUpdateSettings,
+  useGlobalSettings,
+  useUpdateSettings,
+} from '@/composables/setting'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { injection } from '@/util/inject'
 import { kTheme } from '@/composables/theme'
@@ -179,11 +203,14 @@ import { useMediaQuery } from '@vueuse/core'
 import SettingAdvanced from './SettingAdvanced.vue'
 import SettingHeader from '@/components/SettingHeader.vue'
 import SettingJava from './SettingJava.vue'
-import SettingJavaInstaller from './SettingJavaInstaller.vue'
+import SettingJavaInstallerDialog from './SettingJavaInstallerDialog.vue'
 import SettingAgentControl from './SettingAgentControl.vue'
 
 const { t } = useI18n()
 const route = useRoute()
+const { cardColor, blurCard, suppressed } = injection(kTheme)
+const tokens = injection(kSurfaceTokens)
+
 usePresence(computed(() => t('presence.setting')))
 
 provide(kUpdateSettings, useUpdateSettings())
@@ -201,9 +228,6 @@ provide(kGlobalLaunchOptionsDraft, {
   vmOptions: sharedVmOptions,
   prependCommand: sharedPrependCommand,
 })
-
-const { suppressed } = injection(kTheme)
-const tokens = injection(kSurfaceTokens)
 
 const NARROW_BREAKPOINT = 960 // Switch to tabs view when window is narrower than this
 const isNarrowView = useMediaQuery(`(max-width: ${NARROW_BREAKPOINT - 1}px)`)
@@ -316,42 +340,42 @@ function onTabChange(index: number) {
 useTutorial(
   computed(() => [
     {
-      element: '#settings-nav',
+      element: '#settings-nav, .sticky-tabs',
       popover: {
         title: t('setting.name', 2),
         description: t('tutorial.settings.navDescription'),
       },
     },
     {
-      element: '#general',
+      element: '#general > .v-heading > h3',
       popover: {
         title: t('setting.general'),
         description: t('tutorial.settings.generalDescription'),
       },
     },
     {
-      element: '#appearance',
+      element: '#appearance > .v-heading > h3',
       popover: {
         title: t('setting.appearance'),
         description: t('tutorial.settings.appearanceDescription'),
       },
     },
     {
-      element: '#global',
+      element: '#global > .v-heading > h3',
       popover: {
         title: t('setting.globalSetting'),
         description: t('tutorial.settings.globalDescription'),
       },
     },
     {
-      element: '#java',
+      element: '#java > .v-heading > h3',
       popover: {
         title: t('setting.java'),
         description: t('tutorial.settings.javaDescription'),
       },
     },
     {
-      element: '#network',
+      element: '#network > .v-heading > h3',
       popover: {
         title: t('setting.network'),
         description: t('tutorial.settings.networkDescription'),
@@ -389,9 +413,41 @@ onUnmounted(() => {
   max-height: 100vh;
 }
 
+:deep(.v-list-subheader) {
+  justify-content: center;
+}
+
+.setting-sidebar-item-indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 2;
+  width: 3px;
+  height: 22px;
+  border-radius: 0 3px 3px 0;
+  background: rgb(var(--v-theme-primary));
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scaleY(0.4);
+  transform-origin: center;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.setting-sidebar-item.v-list-item--active .setting-sidebar-item-indicator {
+  opacity: 1;
+  transform: translateY(-50%) scaleY(1);
+}
+
 .scroll-container {
   scroll-behavior: smooth;
   position: relative;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  margin-top: 4px;
+  margin-bottom: 12px;
 }
 
 .scroll-container.has-sticky-tabs {
@@ -402,10 +458,13 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(var(--v-theme-surface), 0.95);
+  padding: 8px;
+}
+
+.sticky-tabs {
+  background: rgba(var(--v-theme-surface), 0.82);
   backdrop-filter: blur(8px);
-  padding: 8px 0;
-  margin-bottom: 16px;
+  border-radius: var(--surface-menu-item-radius);
 }
 
 .content-wrapper {

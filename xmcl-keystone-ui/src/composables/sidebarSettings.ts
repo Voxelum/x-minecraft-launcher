@@ -1,4 +1,4 @@
-import { InjectionKey, Ref } from 'vue'
+import { computed, InjectionKey, Ref } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
 import { injection } from '@/util/inject'
 
@@ -40,4 +40,8 @@ export function useSidebarSettings(): SidebarSettings {
 
 export function useInjectSidebarSettings(): SidebarSettings {
   return injection(kSidebarSettings)
+}
+
+export function useClassicSidebarTooltipDirection(position: Ref<SidebarPosition>) {
+  return computed(() => position.value === 'right' ? 'left' : 'right')
 }

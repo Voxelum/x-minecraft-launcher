@@ -6,7 +6,6 @@
   position: relative;
   overflow: hidden;
   border-radius: 20px;
-  border: var(--surface-border);
   background: var(--surface-bg);
   backdrop-filter: blur(24px) saturate(1.8);
   box-shadow: var(--surface-shadow);
@@ -71,7 +70,7 @@
   padding: 6px 16px;
   border-radius: 100px;
   background: rgba(var(--v-theme-on-surface), 0.06);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 
 /* Key mapping legend */
@@ -83,7 +82,7 @@
   padding: 14px 16px;
   border-radius: 14px;
   background: rgba(var(--v-theme-on-surface), 0.04);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.06));
 }
 .gp-guide__row {
   display: flex;
@@ -154,7 +153,7 @@
   padding: 16px;
   border-radius: 14px;
   background: rgba(var(--v-theme-on-surface), 0.04);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.06));
   text-align: left;
   transition: all 0.2s ease;
 }
@@ -227,7 +226,6 @@
   outline: 2px solid rgba(var(--v-theme-primary), 0.8) !important;
   outline-offset: 2px !important;
   box-shadow: 0 0 0 4px rgba(var(--v-theme-primary), 0.15), 0 0 16px rgba(var(--v-theme-primary), 0.1) !important;
-  border-radius: 4px !important;
   transition: outline 0.15s ease, box-shadow 0.15s ease !important;
 }
 

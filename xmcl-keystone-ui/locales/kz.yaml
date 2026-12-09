@@ -230,6 +230,7 @@ copyClipboard:
   success: Алмасу буферіне көшірілді
 create: Жасау
 curseforge:
+  favorites: Таңдаулылар
   category: Санат
   createdDate: Жасалған күні
   lastUpdate: Соңғы жаңарту күні
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Әлем генераторы
 dataMigration:
-  apply: Баптауды қолдану
+  apply: Көшіруді бастау
   placeholder: Каталогты таңдау үшін осы жерді басыңыз
-  setRootCause: Осы процесс кезінде Launcher-ды жапсаңыз, деректеріңізді (Карталар, Ресурстар жинағы, Модтар) жоғалтасыз!
-  setRootDescription: Бұл осы launcher және minecraft үшін түбірлік деректер қалтасын өзгертеді.
-  setRootTitle: Жаңа сақтау орнына орнату
+  setRootCause: Көшіру кезінде лаунчерді жапсаңыз, деректеріңізді (карталар, ресурс жинақтары, модтар) жоғалтасыз!
+  setRootDescription: Бұл лаунчердің сақтау орнын өзгертеді.
+  setRootTitle: Сақтау орнын өзгерту
   unknownError: Белгісіз қате! Қайталап көріңіз немесе әзірлегенге хабарласыңыз!
-  waitReload: Деректер көшіруде. Launcher-ды жаппаңыз, әйтпесе деректеріңіз жоғалады.
+  waitReload: Деректер көшірілуде... Лаунчерді жаппаңыз, әйтпесе деректеріңізді жоғалтасыз.
 delete:
   name: '{name} жою'
   'no': Жоқ
@@ -441,12 +442,12 @@ commandPalette:
   empty: Іздеу үшін жазыңыз.
   noResults: Сәйкес нәтижелер жоқ.
   searching: Іздеу…
-  hintNavigate: жылжу
-  hintInvoke: іске қосу
-  hintEnter: ашу
-  hintBack: артқа
-  hintClose: жабу
-  hintAskAgent: Агенттен сұрау
+  hintNavigate: Жылжу
+  hintInvoke: Іске қосу
+  hintEnter: Ашу
+  hintBack: Артқа
+  hintClose: Жабу
+  hintAskAgent: Агенттен Сұрау
 feedback:
   channel: Арналар
   description: Мен қате таптым немесе ұсыныс жасағым келеді
@@ -484,6 +485,7 @@ gameType:
   survival: Тіршілік ету режимі
 help: Көмек
 home: Басты бет
+import: Импорттау
 importModpack:
   fromFileSubtitle: .zip немесе .mrpack файлын таңдаңыз
   fromUrl: Сілтеме / URL арқылы...
@@ -609,20 +611,20 @@ instanceAge:
   threeDay: Үш күн ішінде
   today: Бүгін
 instanceAutoGroup:
-  title: "Бумаларға автоматты сұрыптау"
-  subtitle: "Бүйірлік тақтада және «Менің деректерім» бөлімінде инстанстарды қалай реттеу керектігін таңдаңыз"
-  autoRouteTitle: "Жасау / жүктеу кезінде жаңа инстанстарды автоматты сұрыптау"
-  autoRouteDescription: "Жаңа импортталған немесе жүктелген модпактер сәйкес бумаға автоматты түрде түседі."
-  strategySection: "Топтастыру стратегиясы"
-  byModloader: "Мод жүктеуіш бойынша"
-  byModloaderDescription: "Инстанстарды Forge, Fabric, NeoForge, Quilt, Vanilla және Bedrock бойынша топтастыру."
-  byVersion: "Minecraft нұсқасы бойынша"
-  byVersionDescription: "Инстанстарды шығарылым ұрпағы бойынша, жаңасынан бастап топтастыру."
-  bySource: "Платформа және көз бойынша"
-  bySourceDescription: "Инстанстарды Modrinth, CurseForge, FTB, серверлер немесе таңдамалы бойынша топтастыру."
-  active: "Белсенді"
-  ungroupAll: "Барлығын топтан шығару"
-  sortAllNow: "Барлығын қазір сұрыптау"
+  title: 'Бумаларға автоматты сұрыптау'
+  subtitle: 'Бүйірлік тақтада және «Менің деректерім» бөлімінде инстанстарды қалай реттеу керектігін таңдаңыз'
+  autoRouteTitle: 'Жасау / жүктеу кезінде жаңа инстанстарды автоматты сұрыптау'
+  autoRouteDescription: 'Жаңа импортталған немесе жүктелген модпактер сәйкес бумаға автоматты түрде түседі.'
+  strategySection: 'Топтастыру стратегиясы'
+  byModloader: 'Мод жүктеуіш бойынша'
+  byModloaderDescription: 'Инстанстарды Forge, Fabric, NeoForge, Quilt, Vanilla және Bedrock бойынша топтастыру.'
+  byVersion: 'Minecraft нұсқасы бойынша'
+  byVersionDescription: 'Инстанстарды шығарылым ұрпағы бойынша, жаңасынан бастап топтастыру.'
+  bySource: 'Платформа және көз бойынша'
+  bySourceDescription: 'Инстанстарды Modrinth, CurseForge, FTB, серверлер немесе таңдамалы бойынша топтастыру.'
+  active: 'Белсенді'
+  ungroupAll: 'Барлығын топтан шығару'
+  sortAllNow: 'Барлығын қазір сұрыптау'
 
 instanceDiscover:
   gameFolder: '{count} ойын қалтасы табылды'
@@ -1138,6 +1140,7 @@ modpackUpdateOrCreate:
   title: Дана әлдеқашан бар
   update: Бар данасын жаңарту
 modrinth:
+  otherVersions: Басқа нұсқалар
   browseUrl: Браузерде ашу {url}
   categories:
     128x: 128x
@@ -1253,6 +1256,9 @@ modrinth:
   gallery: Галерея
   gameVersions:
     name: Ойын нұсқалары
+    snapshots: Snapshot нұсқалары
+    releases: Тұрақты нұсқалар
+    oldVersions: Альфа / бета нұсқалары (1.0-ге дейін)
   headers:
     status: Статистика
     support: Қолдау
@@ -1360,7 +1366,7 @@ multiplayer:
   initiateConnection: Байланысты бастау
   joinConnection: Егер сіздің қарым-қатынас серігіңіз байланысты бастаса, сіз Байланысқа қосылуыңыз керек.
   joinManual: Қосылу
-  joinOrCreateGroup: Топқа қосылу/жасау
+  joinOrCreateGroup: Топқа қосылу / жасау
   joinOrCreateGroupHint: Топ id-ін достарыңыздан алыңыз немесе топ жасаңыз
   kernel: P2P ядросы
   kernelDescription: Түпнұсқалы WebRTC немесе node-datachannel-ды қолданыңыз. P2P байланысы кейде launcher терезесін құлататын болса ғана ауыстырыңыз.
@@ -1561,6 +1567,7 @@ save:
   noSavesInstalled: Сізде сақтаулар жоқ.
   world: Әлем
 screenshots:
+  showInFolder: Қалтада көрсету
   empty: Сізде ешқандай скриншот жоқ
   playRandom: Араластыру
   playSequence: Ретімен ойнату
@@ -1830,10 +1837,10 @@ server:
   versionHint: Ping жасау үшін Minecraft нұсқасы
   worldPreserve: Сервердегі әлемді сақтау
 serverStatus:
-  nohost: §4Хост табылмады!
+  nohost: Хост табылмады!
   ping: Ping...
-  refuse: §4Сервер бас тартты!
-  timeout: §4Серверге қосылу уақыты аяқталды!
+  refuse: Сервер бас тартты!
+  timeout: Серверге қосылу уақыты аяқталды!
 agent:
   accessRequiredHint: Кірістірілген агентті пайдалану үшін XMCL қызметіне жазылыңыз немесе баптауларда өз ЖИ провайдеріңізді реттеңіз.
   subscribeXmcl: XMCL қызметіне жазылу
@@ -1954,19 +1961,22 @@ setting:
   backgroundVideoDescription: Видеоны таңдаңыз немесе тазалаңыз
   backgroundVideoUrl: Видео URL-і
   backgroundVideoUrlPlaceholder: Видео үшін HTTP/HTTPS URL-ін енгізіңіз
-  backgroundVideoVolume: дыбыс деңгейі
-  backgroundVideoVolumeDescription: дыбыс деңгейін реттеу үшін тартыңыз
-  browseRoot: Шолу
+  backgroundVideoVolume: Бейненің дыбыс деңгейі
+  backgroundVideoVolumeDescription: Бейненің дыбыс деңгейін реттеу үшін сырғытыңыз
+  changeRootLocation: Өзгерту
   checkUpdate: Жаңартуды тексеру
   colorTheme:
-    appBarColor: Қосымша тақтасы
+    appBarColor: Қосымша тақтасының түсі
+    borderColor: Жиек түсі
     backgroundColor: Фон түсі
     cardColor: Карта түсі
+    dialogColor: Диалог терезесінің түсі
+    fontColor: Қаріп түсі
     description: Тақырыптағы түстерді өзгерту
     errorColor: Қате түсі
     name: Тақырып түсі және бұлдырлау
     primaryColor: Негізгі түс
-    sideBarColor: Бүйір тақта
+    sideBarColor: Бүйір тақтаның түсі
     warningColor: Ескерту түсі
   darkTheme: Тақырып
   darkThemeDescription: Қараңғы немесе жарық тақырыпты таңдаңыз
@@ -2021,6 +2031,8 @@ setting:
     focus: Фокус макеті
   layoutDescription: Ұнатқан интерфейс стилін таңдаңыз
   layoutTitle: Интерфейс макеті
+  expandNewInstances: 'Жаңа инстанстарды кеңейтілген көріністе ашу'
+  expandNewInstancesDescription: 'Жаңа инстанстар кеңейтілген басқару тақтасында ашылады. Қолданыстағы инстанстардың орналасуы өзгермейді.'
   linuxEnableDedicatedGPUOptimization: Арнайы графикалық процессорды тағайындау
   linuxEnableDedicatedGPUOptimizationDescription: Бұл опция Minecraft процесіне арнайы графикалық процессорды тағайындайды.
   linuxTitlebar: Түпнұсқалы тақырып тақтасы
@@ -2058,13 +2070,15 @@ setting:
   resetAllSettingsSuccess: Барлық баптаулар қалпына келтірілді. Launcher қайта іске қосылады.
   resetSettingsError: 'Баптауларды қалпына келтіру кезінде қате: {error}'
   resetToDefault: Әдепкіге қайтару
+  resetTheme: Тақырыпты қалпына келтіру
+  resetThemeConfirm: Тақырыптың түстері мен бұлдырлау параметрлері әдепкі мәндерге қайтарылсын ба? Басқа тақырып параметрлері өзгермейді.
   select: Таңдау
   settingsExported: Баптаулар сәтті экспортталды
   settingsImportError: Баптауларды импорттау сәтсіз аяқталды. Файл пішімін тексеріңіз.
   settingsImported: Баптаулар сәтті импортталды
   settingsReloadHint: Барлық баптауларды қолдану үшін іске қосқыш қайта қосылады.
   showNewsHeader: Жаңалықтар көрмесін
-  showRoot: Көрсету
+  showRootLocation: Көрсету
   sidebarAlign: Бүйір тақтаны туралау
   sidebarAutoHide: Бүйір тақтаны автоматты түрде жасыру
   sidebarAutoHideHint: Бүйір тақтаны автоматты түрде жасырып, үстінен өткенде көрсету
@@ -2152,8 +2166,8 @@ setting:
   appImageSelfMode: XMCL өзіндік басқаруы (осы AppImage-ді өзім басқарамын)
   appImageAutoDownload: Жаңартуларды автоматты түрде жүктеп алу
   appImageAutoInstall: Шығу кезінде жүктелген жаңартуларды орнату
-  appImageExternalUpdateHint: Егер Shelly немесе басқа менеджер арқылы орнатылса, сол жерде жаңартып, сыртқы режимді сақтаңыз. Әйтпесе, бар жолдағы AppImage файлын өзіңіз ауыстырыңыз. XMCL сыртқы режимде жаңартуларды жүктемейді немесе орнатпайды.
-  appImageSelfUpdateHint: Өзіңіз басқаратын AppImage үшін ғана осы режимді таңдаңыз. Кірістірілген жаңартулар файл атында нұсқа нөмірі жоқ абсолютті жолды қажет етеді (мысалы, xmcl.AppImage). Егер атауында 0.73.0 сияқты нұсқа болса, XMCL-ді жауып, файлдың атын өзгертіңіз.
+  appImageExternalUpdateHint: Қолданба менеджері арқылы орнатылса, сол жерде жаңартып, сыртқы режимді сақтаңыз. Әйтпесе, AppImage файлын қазіргі жолында өзіңіз ауыстырыңыз. Сыртқы режимде XMCL жаңартуларды жүктемейді немесе орнатпайды және қолданба менеджерінің жазбаларын не жұмыс үстеліндегі таңбашаларды өзгертпейді.
+  appImageSelfUpdateHint: Өзіндік басқаруды қолданба менеджері емес, өзіңіз басқаратын AppImage үшін ғана таңдаңыз. Кірістірілген жаңартулар үшін AppImage файлының абсолютті жолы қажет және файл атауында нұсқа нөмірі болмауы тиіс (мысалы, xmcl.AppImage). Атауында 0.73.0 сияқты нұсқа болса, XMCL-ді жауып, файлдың атын өзіңіз өзгертіңіз, жұмыс үстеліндегі таңбашаңызды сол тұрақты жолға жаңартыңыз да, қолданбаны қайта іске қосыңыз. Оған дейін жаңартулар қолмен орындалады. XMCL файлдардың атын сіз үшін өзгертпейді. Режимді өзгерткеннен кейін жаңартуларды қайта тексеріңіз.
 settingLabel:
   global: Глобалды
   globalHint: Бұл баптау глобалды баптауға ереді
@@ -2220,6 +2234,9 @@ shaderPack:
     writtenTo: "{dir} ішінде {count} жаңа аудармамен {file} жасалды"
     disclosure: "Бастаған кезде шейдер бумасының жетіспейтін тіл жолдары бапталған AI провайдеріне жіберіледі. Түпнұсқа өзгермейді. Пайдалану үшін ойында аударылған ZIP файлын таңдаңыз. Қайта аудару сол аттас көшірмені үстінен жазады."
 shared:
+  collapse: Жию
+  expand: Жаю
+  showInFolder: Қалтада көрсету
   defaultOption: Әдепкі
   close: Жабу
   pressKeyCombination: Пернелер тіркесімін басыңыз...
@@ -2309,6 +2326,8 @@ task:
     queued: Кезекте
     running: Қосылым жұмыс істеп тұр
     size: жалпы саны
+    hosts: Қосылым хосттары
+    speed: Жылдамдық
   connections: Желі қосылымдары
   empty: Орындалып жатқан тапсырмалар жоқ
   failed: Сәтсіз
@@ -2680,12 +2699,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture режиміне кіру
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -2900,8 +2919,8 @@ localCollection:
   noMatchingMods: Іздеуіңізге сәйкес модтар жоқ
   addSelectedMods: '{count} мод қосу'
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

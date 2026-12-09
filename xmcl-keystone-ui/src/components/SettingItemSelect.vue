@@ -8,6 +8,7 @@
       </template>
     </template>
     <template #action="{ titleId, descriptionId }">
+      <slot name="before-select" />
       <v-select
         v-model="model"
         v-bind="$attrs"
@@ -22,25 +23,26 @@
         :aria-describedby="description ? descriptionId : undefined"
       >
         <!-- Dropdown items -->
-        <template #item="{ props, item, index }">
-          <v-list-item v-bind="props" prepend-gap="0" :class="{ 'mb-1': index < items.length - 1 }">
+        <template #item="{ props, item }">
+          <v-list-item v-bind="props" prepend-gap="0" class="select-none">
             <template v-if="item.icon" #prepend>
-              <SettingIcon :icon="item.icon" :size="24" class="mr-4" />
+              <UniversalIcon :icon="item.icon" :size="24" class="mr-4" />
             </template>
           </v-list-item>
         </template>
 
         <!-- Selected item -->
         <template #selection="{ item }">
-          <SettingIcon :icon="item.icon" :size="24" class="mr-4" />
+          <UniversalIcon :icon="item.icon" :size="24" class="mr-4" />
           {{ item.text }}
         </template>
       </v-select>
     </template>
   </SettingItem>
 </template>
+
 <script setup lang="ts">
-import SettingIcon from './SettingIcon.vue'
+import UniversalIcon from './UniversalIcon.vue'
 import SettingItem from './SettingItem.vue'
 
 const { t } = useI18n()

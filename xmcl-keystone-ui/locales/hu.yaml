@@ -238,6 +238,7 @@ copyClipboard:
   success: Másolás vágólapra
 create: Létrehozás
 curseforge:
+  favorites: Kedvencek
   category: Kategória
   createdDate: Létrehozás dátuma
   lastUpdate: Legutóbbi frissítés dátuma
@@ -295,13 +296,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Világgenerátor
 dataMigration:
-  apply: Alkalmazás
+  apply: Migrálás indítása
   placeholder: Kérlek kattints ide a könyvtár kiválasztásához
-  setRootCause: Elveszíted az adataidat (pályák, forráscsomagok, modok), ha bezárod a Launcher-t ebben a folyamatban!
-  setRootDescription: Ez megváltoztatja az minecraft gyökér adatmappáját a Launchernek.
-  setRootTitle: Új tárolási hely beállítása
+  setRootCause: Elveszíted az adataidat (világok, erőforráscsomagok, modok), ha bezárod a launchert a migrálás során!
+  setRootDescription: Ez megváltoztatja a launcher tárolási helyét.
+  setRootTitle: Tárolási hely módosítása
   unknownError: Ismeretlen hiba! Kérlek próbáld újra, vagy lépj kapcsolatba a fejlesztővel!
-  waitReload: Adatok áthelyezése. Kérlek, ne zárd be a Launcher-t, különben elveszíted az adataidat.
+  waitReload: Adatok migrálása... Kérlek, ne zárd be a launchert, különben elveszíted az adataidat.
 delete:
   name: Törlöd {name}
   'no': Nem
@@ -452,12 +453,12 @@ commandPalette:
   empty: Írj a kereséshez.
   noResults: Nincs találat.
   searching: Keresés…
-  hintNavigate: navigálás
-  hintInvoke: végrehajtás
-  hintEnter: belépés
-  hintBack: vissza
-  hintClose: bezárás
-  hintAskAgent: kérdezd az Asszisztenst
+  hintNavigate: Navigálás
+  hintInvoke: Végrehajtás
+  hintEnter: Belépés
+  hintBack: Vissza
+  hintClose: Bezárás
+  hintAskAgent: Kérdezd az Asszisztenst
 feedback:
   channel: Csatornák
   description: Találtam egy hibát, vagy szeretnék javasolni valamit
@@ -495,6 +496,7 @@ gameType:
   survival: Túlélő mód
 help: Súgó
 home: Kezdőlap
+import: Importálás
 importModpack:
   fromFileSubtitle: Válassz egy .zip vagy .mrpack fájlt
   fromUrl: Hivatkozásból / URL-ből...
@@ -622,20 +624,20 @@ instanceAge:
   threeDay: Három napon belül
   today: Ma
 instanceAutoGroup:
-  title: "Automatikus mappákba rendezés"
-  subtitle: "Válassza ki a példányok elrendezését az oldalsávon és az «Enyém» nézetben"
-  autoRouteTitle: "Új példányok automatikus rendezése létrehozáskor / letöltéskor"
-  autoRouteDescription: "Az újonnan importált vagy letöltött modcsomagok automatikusan a megfelelő mappába kerülnek."
-  strategySection: "Csoportosítási stratégia"
-  byModloader: "Modbetöltő szerint"
-  byModloaderDescription: "Példányok csoportosítása Forge, Fabric, NeoForge, Quilt, Vanilla és Bedrock szerint."
-  byVersion: "Minecraft verzió szerint"
-  byVersionDescription: "Példányok csoportosítása kiadási generáció szerint, a legújabbakkal elöl."
-  bySource: "Platform és forrás szerint"
-  bySourceDescription: "Példányok csoportosítása Modrinth, CurseForge, FTB, Szerverek vagy Egyéni szerint."
-  active: "Aktív"
-  ungroupAll: "Összes szétbontása"
-  sortAllNow: "Összes rendezése most"
+  title: 'Automatikus mappákba rendezés'
+  subtitle: 'Válassza ki a példányok elrendezését az oldalsávon és az «Enyém» nézetben'
+  autoRouteTitle: 'Új példányok automatikus rendezése létrehozáskor / letöltéskor'
+  autoRouteDescription: 'Az újonnan importált vagy letöltött modcsomagok automatikusan a megfelelő mappába kerülnek.'
+  strategySection: 'Csoportosítási stratégia'
+  byModloader: 'Modbetöltő szerint'
+  byModloaderDescription: 'Példányok csoportosítása Forge, Fabric, NeoForge, Quilt, Vanilla és Bedrock szerint.'
+  byVersion: 'Minecraft verzió szerint'
+  byVersionDescription: 'Példányok csoportosítása kiadási generáció szerint, a legújabbakkal elöl.'
+  bySource: 'Platform és forrás szerint'
+  bySourceDescription: 'Példányok csoportosítása Modrinth, CurseForge, FTB, Szerverek vagy Egyéni szerint.'
+  active: 'Aktív'
+  ungroupAll: 'Összes szétbontása'
+  sortAllNow: 'Összes rendezése most'
 
 instanceDiscover:
   gameFolder: Fedezzen fel {count} játékmappát
@@ -1177,6 +1179,7 @@ modpackUpdateOrCreate:
   title: A példány már létezik
   update: Meglévő frissítése
 modrinth:
+  otherVersions: További verziók
   browseUrl: Megnyitás böngészőben {url}
   categories:
     128x: 128x
@@ -1292,6 +1295,9 @@ modrinth:
   gallery: Galéria
   gameVersions:
     name: Játék verziók
+    snapshots: Pillanatképek
+    releases: Kiadások
+    oldVersions: Alfa- / bétaverziók (1.0 előtt)
   headers:
     status: Statisztika
     support: Támogatás
@@ -1403,7 +1409,7 @@ multiplayer:
   initiateConnection: Kapcsolat kezdeményezése
   joinConnection: Ha a társad már kezdeményezett kapcsolatot, akkor a Csatlakozáshoz csatlakozni kell.
   joinManual: Csatlakozás
-  joinOrCreateGroup: Csatlakozás/Csoport létrehozása
+  joinOrCreateGroup: Csatlakozás / Csoport létrehozása
   joinOrCreateGroupHint: Csoport azonosító kérése barátaidtól vagy csoport létrehozása
   kernel: P2P kernel
   kernelDescription: |-
@@ -1606,6 +1612,7 @@ save:
   noSavesInstalled: Nincsenek mentéseid.
   world: Világ
 screenshots:
+  showInFolder: Megjelenítés a mappában
   empty: Nincsenek képernyőképeid
   playRandom: Játék véletlenszerűen
   playSequence: Játék sorrendben
@@ -1875,10 +1882,10 @@ server:
   versionHint: A Minecraft verzió a Pinghez
   worldPreserve: Célvilág megőrzése
 serverStatus:
-  nohost: §4Nem található a kiszolgáló!
+  nohost: Nem található a kiszolgáló!
   ping: Pingelés...
-  refuse: §4A szerver elutasítot!
-  timeout: §4Szerver csatlakozási időtúllépés!
+  refuse: A szerver elutasítot!
+  timeout: Szerver csatlakozási időtúllépés!
 agent:
   accessRequiredHint: Vásárolj XMCL előfizetést, vagy konfigurálj saját MI-szolgáltatót a beállításokban.
   subscribeXmcl: XMCL előfizetés
@@ -1999,19 +2006,22 @@ setting:
   backgroundVideoDescription: válassz vagy törölj videót
   backgroundVideoUrl: Videó URL-je
   backgroundVideoUrlPlaceholder: Adja meg a videó HTTP/HTTPS URL-címét
-  backgroundVideoVolume: hangerő
-  backgroundVideoVolumeDescription: húzd a hangerő beállításához
-  browseRoot: Böngészés
+  backgroundVideoVolume: Videó hangereje
+  backgroundVideoVolumeDescription: Húzd el a csúszkát a videó hangerejének beállításához
+  changeRootLocation: Módosítás
   checkUpdate: Frissítés keresése
   colorTheme:
-    appBarColor: Alkalmazás sáv
+    appBarColor: Alkalmazássáv színe
+    borderColor: Szegély színe
     backgroundColor: Háttér színe
     cardColor: Lap színe
+    dialogColor: Párbeszédablak színe
+    fontColor: Betűszíne
     description: A téma színeinek módosítása
     errorColor: Hiba színe
     name: Téma színe és elmosódása
     primaryColor: Elsődleges szín
-    sideBarColor: Oldalsáv
+    sideBarColor: Oldalsáv színe
     warningColor: Figyelmeztetés színe
   darkTheme: Téma
   darkThemeDescription: Válaszd a sötét vagy világos témát
@@ -2070,11 +2080,13 @@ setting:
     focus: Fókusz elrendezés
   layoutDescription: Válaszd ki az indító felületének elrendezését.
   layoutTitle: Elrendezési stílus
+  expandNewInstances: 'Új példányok megnyitása kibontott nézetben'
+  expandNewInstancesDescription: 'Az új példányok kibontott irányítópulttal nyílnak meg. A meglévő példányok elrendezése nem változik.'
   linuxEnableDedicatedGPUOptimization: Dedikált GPU engedélyezése Linuxon
   linuxEnableDedicatedGPUOptimizationDescription: A játékot dedikált videokártyás környezeti változókkal indítja (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Saját címsáv
   linuxTitlebarDescription: A natív linuxos címsor használata az launcherhez
-  location: Áruház helye
+  location: Tárolási hely
   manualUpdateHint: Kattints ide a frissítések kézi kereséséhez.
   maunalUpdateHint: A verzió nem frissíthető automatikusan. Kérlek, töltsd le újra az launchert a weboldalról!
   maxSockets: Kiszolgálónként
@@ -2107,13 +2119,15 @@ setting:
   resetAllSettingsSuccess: Minden beállítás sikeresen visszaállt az alapértelmezettre.
   resetSettingsError: 'Hiba a beállítások visszaállításakor: {error}'
   resetToDefault: Visszaállítás alapértelmezettre
+  resetTheme: Téma visszaállítása
+  resetThemeConfirm: Visszaállítod a téma színeit és elmosási beállításait az alapértelmezett értékekre? A többi témabeállítás nem változik.
   select: kiválasztás
   settingsExported: A beállítások sikeresen exportálva.
   settingsImportError: Hiba a beállítások importálásakor.
   settingsImported: A beállítások sikeresen importálva.
   settingsReloadHint: Az indító újraindítása szükséges a változtatások érvénybe lépéséhez.
   showNewsHeader: Hírszalag megjelenítése
-  showRoot: Megjelenítés
+  showRootLocation: Megjelenítés
   sidebarAlign: Oldalsáv igazítása
   sidebarAutoHide: Oldalsáv automatikus elrejtése
   sidebarAutoHideHint: Az oldalsáv automatikus elrejtése, amikor az egér eltávozik
@@ -2201,8 +2215,8 @@ setting:
   appImageSelfMode: XMCL által kezelt (én kezelem ezt az AppImage-et)
   appImageAutoDownload: Frissítések automatikus letöltése
   appImageAutoInstall: Letöltött frissítések telepítése kilépéskor
-  appImageExternalUpdateHint: Ha Shelly-n vagy más kezelőn keresztül telepítette, ott frissítse, és tartsa meg a külső módot. Ellenkező esetben cserélje le az AppImage fájlt a meglévő elérési úton. Az XMCL külső módban nem tölt le és nem telepít frissítéseket.
-  appImageSelfUpdateHint: Csak olyan AppImage esetén válassza a saját kezelést, amelyet maga kezel. A beépített frissítésekhez verziószám nélküli abszolút elérési út szükséges (pl. xmcl.AppImage). Ha a név verziószámot tartalmaz, zárja be az XMCL-t és nevezze át a fájlt.
+  appImageExternalUpdateHint: Ha alkalmazáskezelővel telepítette, ott frissítse, és tartsa meg a külső módot. Ellenkező esetben maga cserélje le az AppImage fájlt a meglévő elérési útján. Külső módban az XMCL nem tölt le és nem telepít frissítéseket, és nem módosítja az alkalmazáskezelő bejegyzéseit vagy az asztali indítókat.
+  appImageSelfUpdateHint: Csak olyan AppImage esetén válassza az önálló kezelést, amelyet maga kezel, nem pedig egy alkalmazáskezelő. A beépített frissítésekhez az AppImage abszolút elérési útja szükséges, amelynek fájlneve nem tartalmaz verziószámot (például xmcl.AppImage). Ha a név verziószámot tartalmaz, például 0.73.0, zárja be az XMCL-t, nevezze át maga a fájlt, módosítsa az asztali indítóját erre az állandó elérési útra, majd indítsa újra az alkalmazást. Addig a frissítéseket kézzel kell elvégezni. Az XMCL nem nevezi át ön helyett a fájlokat. A mód megváltoztatása után keressen újra frissítéseket.
 settingLabel:
   global: Globális
   globalHint: Ez a beállítás követi a globális beállítást
@@ -2272,6 +2286,9 @@ shaderPack:
     writtenTo: "{file} létrehozva ({dir}), {count} új fordítással"
     disclosure: "Az indítás elküldi a shader csomag hiányzó nyelvi bejegyzéseit a beállított AI szolgáltatódnak. Az eredeti fájl változatlan marad. Használathoz válaszd ki a lefordított ZIP fájlt a játékban. Újrafordításkor az azonos nevű másolat felülíródik."
 shared:
+  collapse: Összecsukás
+  expand: Kibontás
+  showInFolder: Megjelenítés a mappában
   defaultOption: Alapértelmezett
   close: Bezárás
   pressKeyCombination: Nyomjon meg egy billentyűkombinációt...
@@ -2361,6 +2378,8 @@ task:
     queued: Sorban
     running: Futó kapcsolat
     size: teljes számlálás
+    hosts: Kapcsolati kiszolgálók
+    speed: Sebesség
   connections: Hálózati kapcsolatok
   empty: Nincs futó folyamat
   failed: Sikertelen
@@ -2741,12 +2760,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Belépés Big Picture módba
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

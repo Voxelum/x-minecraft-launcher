@@ -9,7 +9,7 @@
         <v-alert v-if="parameter" type="info" variant="tonal" density="compact">
           {{ parameter.projectSlug }} · {{ parameter.files.length }} {{ t('modpack.publishFiles') }}
         </v-alert>
-        <v-skeleton-loader v-if="linkagePreviewLoading" type="text" />
+        <v-skeleton-loader v-if="linkagePreviewLoading" type="text" class="!bg-transparent" />
         <v-alert v-else-if="linkagePreview" type="info" variant="tonal" density="compact">
           <div>{{ t('modpack.publishLinkageSummary', { linked: linkagePreview.linked, total: linkagePreview.total }) }}</div>
           <div v-if="linkagePreview.embedded > 0" class="mt-1">{{ t('modpack.publishLinkageEmbeddedSummary', { count: linkagePreview.embedded }) }}</div>

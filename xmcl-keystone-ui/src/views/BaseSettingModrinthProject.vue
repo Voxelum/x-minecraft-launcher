@@ -1,6 +1,6 @@
 <template>
   <div data-testid="modrinth-project-page" class="project-page">
-    <v-skeleton-loader v-if="loading" type="article, article, actions" />
+    <v-skeleton-loader v-if="loading" type="article, article, actions" class="!bg-transparent" />
     <v-alert v-else-if="!projectId" type="warning" variant="tonal">{{ t('modpack.projectNotBound') }}</v-alert>
     <template v-else-if="project">
       <section class="project-overview surface-card-subsection">
@@ -307,7 +307,7 @@ async function deleteGalleryImage(url: string) { if (!project.value) return; gal
 .project-section__header h2 { margin: 0; font-size: 1rem; font-weight: 650; }
 .project-section__icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 8px; color: rgb(var(--v-theme-primary)); background: rgba(var(--v-theme-primary), .1); }
 .identity-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 22px; }
-.icon-editor { display: flex; align-items: center; flex-direction: column; gap: 11px; padding: 14px; border: 1px solid rgba(var(--v-theme-on-surface), .09); border-radius: 8px; background: rgba(var(--v-theme-on-surface), .025); }
+.icon-editor { display: flex; align-items: center; flex-direction: column; gap: 11px; padding: 14px; border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), .09)); border-radius: 8px; background: rgba(var(--v-theme-on-surface), .025); }
 .icon-editor__copy { display: flex; width: 100%; min-width: 0; flex-direction: column; text-align: center; }
 .icon-editor__copy strong { font-size: .875rem; font-weight: 600; }
 .icon-editor__copy span { overflow: hidden; color: rgba(var(--v-theme-on-surface), .55); font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
@@ -318,11 +318,11 @@ async function deleteGalleryImage(url: string) { if (!project.value) return; gal
 .section-heading { justify-content: space-between; }.section-heading p { margin: 2px 0 0; color: rgba(var(--v-theme-on-surface), .58); font-size: .78rem; }
 .gallery-actions { display: flex; flex-shrink: 0; gap: 8px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-.gallery-item { overflow: hidden; border: 1px solid rgba(var(--v-theme-on-surface),.12); border-radius: 8px; }
+.gallery-item { overflow: hidden; border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface),.12)); border-radius: 8px; }
 .gallery-fields { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
-.gallery-empty { display: flex; min-height: 104px; align-items: center; justify-content: center; flex-direction: column; gap: 8px; border: 1px dashed rgba(var(--v-theme-on-surface), .18); border-radius: 8px; color: rgba(var(--v-theme-on-surface), .5); font-size: .82rem; }
+.gallery-empty { display: flex; min-height: 104px; align-items: center; justify-content: center; flex-direction: column; gap: 8px; border: 1px dashed var(--color-border, rgba(var(--v-theme-on-surface), .18)); border-radius: 8px; color: rgba(var(--v-theme-on-surface), .5); font-size: .82rem; }
 .screenshot-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.screenshot-picker__item { overflow: hidden; padding: 0; border: 1px solid rgba(var(--v-theme-on-surface), .12); border-radius: 8px; color: inherit; background: rgba(var(--v-theme-on-surface), .03); text-align: left; transition: border-color .15s ease, background-color .15s ease; }
+.screenshot-picker__item { overflow: hidden; padding: 0; border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), .12)); border-radius: 8px; color: inherit; background: rgba(var(--v-theme-on-surface), .03); text-align: left; transition: border-color .15s ease, background-color .15s ease; }
 .screenshot-picker__item:hover { border-color: rgba(var(--v-theme-primary), .6); background: rgba(var(--v-theme-primary), .08); }
 .screenshot-picker__item span { display: block; overflow: hidden; padding: 8px 10px; font-size: .75rem; text-overflow: ellipsis; white-space: nowrap; }
 .change-row { padding: 10px 0; border-bottom: 1px solid rgba(128,128,128,.2); overflow-wrap:anywhere; }

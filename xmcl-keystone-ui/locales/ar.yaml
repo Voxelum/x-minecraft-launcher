@@ -232,6 +232,7 @@ create: يخلق
 curseforge:
   category: فئة
   createdDate: تاريخ الإنشاء
+  favorites: المفضلة
   lastUpdate: تاريخ التحديث الأخير
   releasedDate: تاريخ الإصدار
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: فانيليا+
   World Gen: مولد السلام
 dataMigration:
-  apply: تطبيق الإعداد
+  apply: بدء الترحيل
   placeholder: الرجاء الضغط هنا لاختيار الدليل
-  setRootCause: ستفقد بياناتك (الخرائط، وحزم الموارد، والتعديلات) إذا قمت بإغلاق المشغل في هذه العملية!
-  setRootDescription: سيؤدي هذا إلى تغيير مجلد البيانات الجذر لهذا المشغل وماين كرافت.
-  setRootTitle: اضبط على موقع تخزين جديد
+  setRootCause: ستفقد بياناتك (الخرائط، وحزم الموارد، والتعديلات) إذا أغلقت المشغّل أثناء عملية الترحيل!
+  setRootDescription: سيؤدي ذلك إلى تغيير موقع تخزين المشغّل.
+  setRootTitle: تغيير موقع التخزين
   unknownError: خطأ غير معروف! يرجى إعادة المحاولة أو الاتصال بالمطور!
-  waitReload: ترحيل البيانات. من فضلك لا تغلق المشغل وإلا ستفقد بياناتك.
+  waitReload: جارٍ ترحيل البيانات... لا تغلق المشغّل وإلا ستفقد بياناتك.
 delete:
   name: حذف {name}
   'no': لا
@@ -490,6 +491,7 @@ gameType:
   survival: وضع البقاء على قيد الحياة
 help: يساعد
 home: بيت
+import: استيراد
 importModpack:
   fromFileSubtitle: اختر ملف .zip أو .mrpack
   fromUrl: من رابط / URL...
@@ -619,20 +621,20 @@ instanceAge:
   threeDay: في ثلاثة أيام
   today: اليوم
 instanceAutoGroup:
-  title: "فرز تلقائي في المجلدات"
-  subtitle: "اختر كيف تريد تنظيم الحالات في الشريط الجانبي وصفحة «أشيائي»"
-  autoRouteTitle: "فرز الحالات الجديدة تلقائيًا عند الإنشاء / التنزيل"
-  autoRouteDescription: "حزم التعديل المستوردة أو المنزلة حديثًا ستوضع تلقائيًا في المجلد المطابق."
-  strategySection: "استراتيجية التجميع"
-  byModloader: "حسب محمل التعديل"
-  byModloaderDescription: "تجميع الحالات حسب Forge و Fabric و NeoForge و Quilt و Vanilla و Bedrock."
-  byVersion: "حسب إصدار Minecraft"
-  byVersionDescription: "تجميع الحالات حسب جيل الإصدار مرتبة من الأحدث أولاً."
-  bySource: "حسب المنصة والمصدر"
-  bySourceDescription: "تجميع الحالات حسب Modrinth و CurseForge و FTB أو الخوادم أو مخصص."
-  active: "نشط"
-  ungroupAll: "إلغاء تجميع الكل"
-  sortAllNow: "فرز الكل الآن"
+  title: 'فرز تلقائي في المجلدات'
+  subtitle: 'اختر كيف تريد تنظيم الحالات في الشريط الجانبي وصفحة «أشيائي»'
+  autoRouteTitle: 'فرز الحالات الجديدة تلقائيًا عند الإنشاء / التنزيل'
+  autoRouteDescription: 'حزم التعديل المستوردة أو المنزلة حديثًا ستوضع تلقائيًا في المجلد المطابق.'
+  strategySection: 'استراتيجية التجميع'
+  byModloader: 'حسب محمل التعديل'
+  byModloaderDescription: 'تجميع الحالات حسب Forge و Fabric و NeoForge و Quilt و Vanilla و Bedrock.'
+  byVersion: 'حسب إصدار Minecraft'
+  byVersionDescription: 'تجميع الحالات حسب جيل الإصدار مرتبة من الأحدث أولاً.'
+  bySource: 'حسب المنصة والمصدر'
+  bySourceDescription: 'تجميع الحالات حسب Modrinth و CurseForge و FTB أو الخوادم أو مخصص.'
+  active: 'نشط'
+  ungroupAll: 'إلغاء تجميع الكل'
+  sortAllNow: 'فرز الكل الآن'
 
 instanceDiscover:
   gameFolder: اكتشف مجلدات اللعبة {count}
@@ -1265,6 +1267,9 @@ modrinth:
   gallery: معرض
   gameVersions:
     name: إصدارات اللعبة
+    snapshots: اللقطات التجريبية
+    releases: الإصدارات المستقرة
+    oldVersions: إصدارات ألفا / بيتا (قبل 1.0)
   headers:
     status: احصائيات
     support: يدعم
@@ -1279,6 +1284,7 @@ modrinth:
     name: محمل وزارة الدفاع
   modpackSource:
     source: مصدر
+  otherVersions: إصدارات أخرى
   projectId: معرف المشروع
   projectMembers: أعضاء المشروع
   projectType:
@@ -1376,7 +1382,7 @@ multiplayer:
   initiateConnection: بدء الاتصال
   joinConnection: إذا كان نظيرك قد بدأ الاتصال بالفعل، فستحتاج إلى الانضمام إلى الاتصال.
   joinManual: ينضم
-  joinOrCreateGroup: الانضمام/إنشاء المجموعة
+  joinOrCreateGroup: الانضمام / إنشاء المجموعة
   joinOrCreateGroupHint: احصل على معرف المجموعة من أصدقائك أو أنشئ مجموعة
   kernel: نواة P2P
   kernelDescription: استخدم إما WebRTC الأصلي أو قناة بيانات العقدة. قم بتبديل هذا فقط عندما يتعطل اتصال p2p الخاص بك في وقت ما في نافذة المشغل.
@@ -1616,6 +1622,7 @@ screenshots:
   searchPlaceholder: البحث بالاسم...
   noSearchResults: لا توجد لقطات شاشة مطابقة
   noSearchResultsHint: حاول تعديل استعلام البحث الخاص بك
+  showInFolder: إظهار في المجلد
   sort: فرز
   sortDateDesc: الأحدث أولاً
   sortDateAsc: الأقدم أولاً
@@ -1849,10 +1856,10 @@ server:
   versionHint: نسخة ماينكرافت إلى Ping
   worldPreserve: الحفاظ على عالم الخادم البعيد
 serverStatus:
-  nohost: §4لا يمكن العثور على المضيف!
+  nohost: لا يمكن العثور على المضيف!
   ping: بينغ...
-  refuse: §4تم رفض الخادم!
-  timeout: §4 مهلة خادم الاتصال!
+  refuse: تم رفض الخادم!
+  timeout: مهلة خادم الاتصال!
 agent:
   accessRequiredHint: اشترك في XMCL لاستخدام العميل المدمج، أو قم بتهيئة موفر الذكاء الاصطناعي الخاص بك في الإعدادات.
   subscribeXmcl: الاشتراك في XMCL
@@ -1967,8 +1974,8 @@ setting:
   backgroundVideoDescription: تحديد أو مسح الفيديو
   backgroundVideoUrl: عنوان URL للفيديو
   backgroundVideoUrlPlaceholder: أدخل عنوان URL الخاص بـ HTTP/HTTPS للفيديو
-  backgroundVideoVolume: مقدار
-  backgroundVideoVolumeDescription: اسحب لضبط مستوى الصوت
+  backgroundVideoVolume: مستوى صوت الفيديو
+  backgroundVideoVolumeDescription: اسحب لضبط مستوى صوت الفيديو
   themeStore:
     name: متجر الموضوع
     description: حفظ وإدارة المواضيع العالمية
@@ -1981,17 +1988,20 @@ setting:
     loadConfirmTitle: هل تريد استبدال المظهر الحالي؟
     loadConfirmMessage: سيؤدي تحميل السمة المخزنة إلى استبدال السمة الحالية. يرجى عمل نسخة احتياطية إذا لزم الأمر.
     loadTheme: تحميل الموضوع
-  browseRoot: تصفح
+  changeRootLocation: تغيير
   checkUpdate: التحقق من التحديث
   colorTheme:
-    appBarColor: شريط التطبيقات
+    appBarColor: لون شريط التطبيقات
+    borderColor: لون الحدود
     backgroundColor: لون الخلفية
     cardColor: لون البطاقة
+    dialogColor: لون نافذة الحوار
+    fontColor: لون الخط
     description: تغيير الألوان في الموضوع
     errorColor: لون الخطأ
     name: لون الموضوع وطمس
     primaryColor: اللون الأساسي
-    sideBarColor: شريط جانبي
+    sideBarColor: لون الشريط الجانبي
     warningColor: لون التحذير
   darkTheme: سمة
   darkThemeDescription: اختر بين المظهر الداكن أو الفاتح
@@ -2047,12 +2057,14 @@ setting:
     focus: تخطيط التركيز
   layoutDescription: اختر نمط الواجهة المفضل لديك
   layoutTitle: تخطيط الواجهة
+  expandNewInstances: 'فتح المثيلات الجديدة بالعرض الموسّع'
+  expandNewInstancesDescription: 'تُفتح المثيلات الجديدة بلوحة المعلومات الموسّعة. لا تتغير تخطيطات المثيلات الموجودة.'
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسومي خاص
   linuxEnableDedicatedGPUOptimizationDescription: يقوم هذا الخيار بتعيين وحدة معالجة رسومات مخصصة لعملية Minecraft.
   linuxTitlebar: شريط العنوان الأصلي
   linuxTitlebarDescription: استخدم شريط عنوان Linux الأصلي للمشغل
   livePreview: المعاينة المباشرة
-  location: موقع المتجر
+  location: موقع التخزين
   manualUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى تنزيل المشغل مرة أخرى من الموقع الرسمي!
   maunalUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى إعادة تنزيل المشغل من الموقع!
   maxSockets: لكل مضيف
@@ -2085,13 +2097,15 @@ setting:
   resetAllSettingsSuccess: تمت إعادة ضبط كافة الإعدادات. سيتم إعادة تشغيل المشغل.
   resetSettingsError: 'خطأ في إعادة ضبط الإعدادات: {error}'
   resetToDefault: إعادة التعيين إلى الافتراضي
+  resetTheme: إعادة تعيين السمة
+  resetThemeConfirm: هل تريد إعادة ألوان السمة وإعدادات التمويه إلى قيمها الافتراضية؟ لن تتغير إعدادات السمة الأخرى.
   select: يختار
   settingsExported: تم تصدير الإعدادات بنجاح
   settingsImportError: فشل استيراد الإعدادات. يرجى التحقق من تنسيق الملف.
   settingsImported: تم استيراد الإعدادات بنجاح
   settingsReloadHint: سيتم إعادة تشغيل المشغل لتطبيق جميع الإعدادات.
   showNewsHeader: إظهار عرض الأخبار
-  showRoot: يعرض
+  showRootLocation: إظهار
   sidebarAlign: محاذاة الشريط الجانبي
   sidebarAutoHide: إخفاء الشريط الجانبي تلقائيًا
   sidebarAutoHideHint: إخفاء الشريط الجانبي تلقائيًا وإظهاره عند التمرير
@@ -2171,8 +2185,8 @@ setting:
   appImageSelfMode: مُدار ذاتيًا بواسطة XMCL (أنا أمتلك هذا الـ AppImage)
   appImageAutoDownload: تنزيل التحديثات تلقائيًا
   appImageAutoInstall: تثبيت التحديثات المنزلة عند الإغلاق
-  appImageExternalUpdateHint: إذا تم التثبيت عبر Shelly أو مدير آخر، فقم بالتحديث من هناك واحتفظ بالوضع الخارجي. وإلا فاستبدل ملف AppImage بنفسك في مساره الحالي. لا يقوم XMCL بتنزيل التحديثات في الوضع الخارجي.
-  appImageSelfUpdateHint: اختر الإدارة الذاتية فقط لملف AppImage تديره بنفسك. تتطلب التحديثات المضمنة مسارًا مطلقًا دون رقم إصدار في اسم الملف (مثل xmcl.AppImage). إذا كان الاسم يحتوي على إصدار مثل 0.73.0، فأغلق XMCL وأعد تسمية الملف.
+  appImageExternalUpdateHint: إذا تم التثبيت عبر مدير تطبيقات، فحدّث التطبيق من خلاله وأبقِ الوضع الخارجي مفعّلًا. وإلا فاستبدل ملف AppImage بنفسك في مساره الحالي. في الوضع الخارجي، لا ينزّل XMCL التحديثات أو يثبّتها، ولا يغيّر سجلات مدير التطبيقات أو اختصارات سطح المكتب.
+  appImageSelfUpdateHint: اختر الإدارة الذاتية فقط لملف AppImage تديره بنفسك، لا ملف يديره مدير التطبيقات. تتطلب التحديثات المضمنة مسارًا مطلقًا لملف AppImage دون رقم إصدار في اسم الملف (مثل xmcl.AppImage). إذا احتوى الاسم على إصدار مثل 0.73.0، فأغلق XMCL وأعد تسمية الملف بنفسك، وحدّث اختصار سطح المكتب الخاص بك ليشير إلى ذلك المسار الثابت، ثم شغّل التطبيق مجددًا. حتى ذلك الحين تظل التحديثات يدوية. لن يعيد XMCL تسمية الملفات نيابةً عنك. بعد تغيير الوضع، تحقّق من التحديثات مجددًا.
 settingLabel:
   global: عالمي
   globalHint: سيتبع هذا الإعداد الإعداد العام
@@ -2239,6 +2253,8 @@ shaderPack:
     writtenTo: "تم إنشاء {file} في {dir} مع {count} ترجمة جديدة"
     disclosure: "عند البدء، سيتم إرسال نصوص لغة حزمة التظليل الناقصة إلى مزود الذكاء الاصطناعي المُعدّ لديك. يبقى الملف الأصلي دون تغيير. اختر ملف ZIP المترجم داخل اللعبة لاستخدامه. تؤدي إعادة الترجمة إلى استبدال النسخة التي تحمل الاسم نفسه."
 shared:
+  collapse: طي
+  expand: توسيع
   defaultOption: افتراضي
   close: إغلاق
   pressKeyCombination: اضغط مجموعة مفاتيح...
@@ -2271,6 +2287,7 @@ shared:
   search: يبحث
   select: "تحديد"
   server: الخادم
+  showInFolder: إظهار في المجلد
   skipForNow: تخطي الآن
   upgrade: ترقية
   'yes': نعم
@@ -2328,6 +2345,8 @@ task:
     queued: في قائمة الانتظار
     running: اتصال قيد التشغيل
     size: العدد الإجمالي
+    hosts: مضيفو الاتصالات
+    speed: السرعة
   connections: اتصالات الشبكة
   empty: لا توجد مهام قيد التشغيل
   failed: فشل
@@ -2724,12 +2743,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: الدخول إلى وضع Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

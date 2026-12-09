@@ -1,6 +1,6 @@
 <template>
   <v-card
-    class="surface-card-subsection"
+    class="surface-card-subsection theme-card"
     :elevation="tokens.cardSubsectionElevation.value"
     role="region"
     :aria-label="title || subtitle || undefined"
@@ -8,27 +8,34 @@
     <v-card-item v-if="title || subtitle || $slots['header-action']">
       <div class="setting-card__header">
         <div class="setting-card__header-text">
-          <v-card-title v-if="title" class="pt-4 select-none">
-            <v-icon start :color="color || 'primary'" size="small" v-if="icon">{{ icon }}</v-icon>
+          <v-card-title v-if="title" class="flex align-center pt-4 select-none">
+            <v-icon v-if="icon" start :color="color || 'primary'" size="small">
+              {{ icon }}
+            </v-icon>
             {{ title }}
           </v-card-title>
-          <v-card-subtitle v-if="subtitle" class="pb-0">
+          <v-card-subtitle v-if="subtitle" class="pb-0 mt-2">
             {{ subtitle }}
           </v-card-subtitle>
         </div>
+
         <div v-if="$slots['header-action']" class="setting-card__header-action">
           <slot name="header-action" />
         </div>
       </div>
     </v-card-item>
+
     <v-card-text class="px-4 py-4">
       <slot />
     </v-card-text>
   </v-card>
 </template>
-<script setup lang="ts">
+
+<script lang="ts" setup>
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { injection } from '@/util/inject'
+
+const tokens = injection(kSurfaceTokens)
 
 defineProps<{
   title?: string
@@ -36,9 +43,8 @@ defineProps<{
   subtitle?: string
   icon?: string
 }>()
-
-const tokens = injection(kSurfaceTokens)
 </script>
+
 <style scoped>
 .setting-card__header {
   display: flex;

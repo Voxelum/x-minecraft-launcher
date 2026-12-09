@@ -234,6 +234,7 @@ create: 作成
 curseforge:
   category: カテゴリ
   createdDate: 作成日
+  favorites: お気に入り
   lastUpdate: 最終アップデート日
   releasedDate: リリース日
 curseforgeCategory:
@@ -289,13 +290,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: ワールド生成
 dataMigration:
-  apply: 設定を適用
+  apply: 移行を開始
   placeholder: ここをクリックしてディレクトリを選択
-  setRootCause: このプロセス中にランチャーを閉じると、データ(マップ、リソースパック、Mod)は失われます!
-  setRootDescription: このランチャーとMinecraftのルートフォルダーを変更します。
-  setRootTitle: ストレージ上の新しい場所に設定
+  setRootCause: 移行中にランチャーを閉じると、データ（マップ、リソースパック、Mod）が失われます！
+  setRootDescription: ランチャーの保存場所を変更します。
+  setRootTitle: 保存場所を変更
   unknownError: 未知のエラーが発生しました! 再度試すか、開発者に連絡してください!
-  waitReload: データを移行中です。ランチャーを閉じないでください。
+  waitReload: データを移行中... ランチャーを閉じるとデータが失われるため、閉じないでください。
 delete:
   name: '{name} を削除'
   'no': いいえ
@@ -484,6 +485,7 @@ gameType:
   survival: サバイバルモード
 help: ヘルプ
 home: ホーム
+import: インポート
 importModpack:
   fromFileSubtitle: .zip または .mrpack ファイルを選択
   fromUrl: リンク / URL から...
@@ -611,20 +613,20 @@ instanceAge:
   threeDay: 三日以内
   today: 今日
 instanceAutoGroup:
-  title: "フォルダーへ自動分類"
-  subtitle: "サイドバーや「マイ」画面でのインスタンスの整理方法を選択します"
-  autoRouteTitle: "新規インスタンス作成 / ダウンロード時に自動分類"
-  autoRouteDescription: "新しくインポートまたはダウンロードしたModパックは対応するフォルダーに自動配置されます。"
-  strategySection: "グループ化の戦略"
-  byModloader: "Modローダー別"
-  byModloaderDescription: "Forge、Fabric、NeoForge、Quilt、バニラ、Bedrockでインスタンスをグループ化します。"
-  byVersion: "Minecraftバージョン別"
-  byVersionDescription: "最新のリリース世代順にインスタンスをグループ化します。"
-  bySource: "プラットフォーム・ソース別"
-  bySourceDescription: "Modrinth、CurseForge、FTB、サーバー、カスタムでインスタンスをグループ化します。"
-  active: "有効"
-  ungroupAll: "すべてグループ解除"
-  sortAllNow: "今すぐすべて分類"
+  title: 'フォルダーへ自動分類'
+  subtitle: 'サイドバーや「マイ」画面でのインスタンスの整理方法を選択します'
+  autoRouteTitle: '新規インスタンス作成 / ダウンロード時に自動分類'
+  autoRouteDescription: '新しくインポートまたはダウンロードしたModパックは対応するフォルダーに自動配置されます。'
+  strategySection: 'グループ化の戦略'
+  byModloader: 'Modローダー別'
+  byModloaderDescription: 'Forge、Fabric、NeoForge、Quilt、バニラ、Bedrockでインスタンスをグループ化します。'
+  byVersion: 'Minecraftバージョン別'
+  byVersionDescription: '最新のリリース世代順にインスタンスをグループ化します。'
+  bySource: 'プラットフォーム・ソース別'
+  bySourceDescription: 'Modrinth、CurseForge、FTB、サーバー、カスタムでインスタンスをグループ化します。'
+  active: '有効'
+  ungroupAll: 'すべてグループ解除'
+  sortAllNow: '今すぐすべて分類'
 
 instanceDiscover:
   gameFolder: '{count} 個のゲーム フォルダーを発見する'
@@ -1274,6 +1276,9 @@ modrinth:
   gallery: ギャラリー
   gameVersions:
     name: ゲームバージョン
+    snapshots: スナップショット
+    releases: 正式版
+    oldVersions: アルファ版 / ベータ版（1.0 より前）
   headers:
     status: 状態
     support: サポート
@@ -1290,6 +1295,7 @@ modrinth:
     name: Modローダー
   modpackSource:
     source: ソース
+  otherVersions: 他のバージョン
   projectId: プロジェクトID
   projectMembers: プロジェクトメンバー
   projectType:
@@ -1391,7 +1397,7 @@ multiplayer:
   initiateConnection: 接続を初期化
   joinConnection: もしあなたのピアがすでに接続を初期化していた場合、接続に参加する必要があります。
   joinManual: 参加
-  joinOrCreateGroup: グループに参加/グループを作成
+  joinOrCreateGroup: グループに参加 / グループを作成
   joinOrCreateGroupHint: あなたのグループIDを取得するかグループを作成してください
   kernel: P2P カーネル
   kernelDescription: ネイティブ WebRTCまたはNode-Datachannelを使用します。P2P接続によりランチャーがクラッシュする時のみ切り替えてください。
@@ -1682,6 +1688,7 @@ screenshots:
   searchPlaceholder: 名前で検索...
   noSearchResults: 一致するスクリーンショットがありません
   noSearchResultsHint: 検索キーワードを変更してみてください
+  showInFolder: フォルダーに表示
   sort: 並べ替え
   sortDateDesc: 新しい順
   sortDateAsc: 古い順
@@ -1915,10 +1922,10 @@ server:
   versionHint: PingするMinecraftのバージョン
   worldPreserve: ターゲット側のワールドを保持
 serverStatus:
-  nohost: §4ホストが見つかりません!
+  nohost: ホストが見つかりません!
   ping: Ping...
-  refuse: §4サーバーが拒否しました!
-  timeout: §4サーバーへの接続がタイムアウト!
+  refuse: サーバーが拒否しました!
+  timeout: サーバーへの接続がタイムアウト!
 agent:
   accessRequiredHint: 内蔵エージェントを使用するには XMCL に登録するか、設定で独自の AI プロバイダーを構成してください。
   subscribeXmcl: XMCL に登録
@@ -2039,19 +2046,22 @@ setting:
   backgroundVideoDescription: 映像を選ぶかクリアする
   backgroundVideoUrl: 動画のURL
   backgroundVideoUrlPlaceholder: ビデオのHTTP/HTTPS URLを入力してください
-  backgroundVideoVolume: 音量
-  backgroundVideoVolumeDescription: ドラッグして音量を調整
-  browseRoot: 見る
+  backgroundVideoVolume: 動画の音量
+  backgroundVideoVolumeDescription: ドラッグして動画の音量を調整
+  changeRootLocation: 変更
   checkUpdate: アップデートを確認
   colorTheme:
-    appBarColor: アプリバー
+    appBarColor: アプリバーの色
+    borderColor: 枠線の色
     backgroundColor: 背景色
     cardColor: カードの色
+    dialogColor: ダイアログの色
+    fontColor: フォントの色
     description: このテーマで色を変える
     errorColor: エラーの色
     name: テーマカラー
     primaryColor: プライマリカラー
-    sideBarColor: サイドバー
+    sideBarColor: サイドバーの色
     warningColor: 警告の色
   darkTheme: テーマ
   darkThemeDescription: ダークテーマかライトテーマを選択してください
@@ -2111,12 +2121,14 @@ setting:
     focus: レイアウトをフォーカス
   layoutDescription: ランチャーUIのレイアウト
   layoutTitle: レイアウト
+  expandNewInstances: '新しいインスタンスを展開表示で開く'
+  expandNewInstancesDescription: '新しいインスタンスを展開されたダッシュボードで開きます。既存のインスタンスの表示は変更されません。'
   linuxEnableDedicatedGPUOptimization: 外部GPUを使用
   linuxEnableDedicatedGPUOptimizationDescription: Minecraftのプロセスに外部GPUを割り当て、外部GPUをDRI PRIME, Optimusなどで優先的に使用します
   linuxTitlebar: システムのタイトルバー
   linuxTitlebarDescription: ランチャーでシステム標準のタイトルバーを使用します
   livePreview: ライブプレビュー
-  location: 保管場所
+  location: 保存場所
   manualUpdateHint: バージョンの自動更新ができません。公式サイトから再度ランチャーをダウンロードしてください！
   maunalUpdateHint: このバージョンを自動アップデートできません。ウェブサイトからランチャーを再ダウンロードしてください!
   maxSockets: ホスト毎
@@ -2149,13 +2161,15 @@ setting:
   resetAllSettingsSuccess: すべての設定がリセットされました。ランチャーが再起動します。
   resetSettingsError: '設定のリセット中にエラーが発生しました: {error}'
   resetToDefault: デフォルトにリセット
+  resetTheme: テーマをリセット
+  resetThemeConfirm: テーマの色とぼかし設定をデフォルトに戻しますか？他のテーマ設定は変更されません。
   select: 選択
   settingsExported: 設定のエクスポートに成功しました
   settingsImportError: 設定のインポートに失敗しました。ファイル形式を確認してください。
   settingsImported: 設定のインポートに成功しました
   settingsReloadHint: ランチャーは再起動して、すべての設定を適用します。
   showNewsHeader: ニュースを隠さない
-  showRoot: 見る
+  showRootLocation: 表示
   sidebarAlign: サイドバーの配置
   sidebarAutoHide: サイドバーを自動的に隠す
   sidebarAutoHideHint: サイドバーを自動的に隠し、ホバー時に表示する
@@ -2241,8 +2255,8 @@ setting:
   appImageSelfMode: XMCL セルフマネージド（自身で AppImage を管理）
   appImageAutoDownload: 更新を自動ダウンロード
   appImageAutoInstall: 終了時にダウンロード済み更新をインストール
-  appImageExternalUpdateHint: Shelly や他のパッケージマネージャー経由でインストールした場合はそちらで更新し、外部モードを維持してください。それ以外の場合は既存パスの AppImage を手動で置き換えてください。外部モードでは XMCL は更新をダウンロード・インストールしません。
-  appImageSelfUpdateHint: 'ご自身で直接管理している AppImage の場合のみセルフマネージドを選択してください。組み込み更新にはファイル名にバージョン番号を含まない絶対パス（例: xmcl.AppImage）が必要です。名前が 0.73.0 などのバージョンを含む場合は、XMCL を終了して手動でファイル名を変更してください。'
+  appImageExternalUpdateHint: アプリ管理ツールからインストールした場合は、外部モードのままそのツールで更新してください。それ以外の場合は、現在のパスにある AppImage をご自身で置き換えてください。外部モードでは XMCL は更新をダウンロード・インストールせず、アプリ管理ツールの記録やデスクトップエントリも変更しません。
+  appImageSelfUpdateHint: アプリ管理ツールではなく、ご自身で管理する AppImage に限り自己管理を選択してください。組み込み更新には、ファイル名にバージョン番号を含まない AppImage の絶対パス（例として xmcl.AppImage）が必要です。名前に 0.73.0 などのバージョンが含まれている場合は、XMCL を終了し、ご自身でファイル名を変更して、デスクトップエントリをその固定パスに更新した後、再起動してください。それまでは手動で更新する必要があります。XMCL がファイル名を変更することはありません。モード変更後は、再度更新を確認してください。
 settingLabel:
   global: グローバル
   globalHint: グローバル設定に従います
@@ -2312,6 +2326,8 @@ shaderPack:
     writtenTo: "{dir} に {file} を作成しました（新規翻訳 {count} 件）"
     disclosure: "開始すると、シェーダーパックの未翻訳言語エントリが設定済みの AI プロバイダーへ送信されます。元のファイルは変更されません。使用する際はゲーム内で翻訳済み ZIP を選択してください。再翻訳すると同名のコピーが上書きされます。"
 shared:
+  collapse: 折りたたむ
+  expand: 展開
   defaultOption: デフォルト
   close: 閉じる
   pressKeyCombination: キーの組み合わせを押してください...
@@ -2344,6 +2360,7 @@ shared:
   search: 検索
   select: "選択"
   server: サーバー
+  showInFolder: フォルダーに表示
   skipForNow: 今すぐスキップする
   upgrade: アップグレード
   'yes': はい
@@ -2401,6 +2418,8 @@ task:
     queued: キュー済み
     running: 接続を実行中
     size: 合計
+    hosts: 接続先ホスト
+    speed: 速度
   connections: ネットワーク接続
   empty: 実行中のタスクなし
   failed: 失敗
@@ -2723,12 +2742,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture モードを開く
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

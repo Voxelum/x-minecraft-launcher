@@ -11,11 +11,7 @@
       v-if="sourceLabel"
       class="upstream-header__source absolute top-3 right-3 z-2 flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-md"
     >
-      <v-icon
-        v-if="sourceIcon"
-        size="14"
-        :color="sourceColor"
-      >
+      <v-icon v-if="sourceIcon" size="14" :color="sourceColor">
         {{ sourceIcon }}
       </v-icon>
       <span class="text-[10px] font-bold uppercase tracking-wider">
@@ -26,7 +22,9 @@
     <!-- Hero block: icon + title -->
     <div
       class="upstream-header__hero flex"
-      :class="dense ? 'flex-row items-center gap-4 p-4 pr-14' : 'flex-col items-center gap-4 px-6 pt-8'"
+      :class="
+        dense ? 'flex-row items-center gap-4 p-4 pr-14' : 'flex-col items-center gap-4 px-6 pt-8'
+      "
     >
       <v-img
         :src="value.icon"
@@ -65,19 +63,11 @@
       class="upstream-header__categories flex justify-center gap-1.5 px-6 mt-4"
       :class="{ 'flex-wrap': !dense }"
     >
-      <CategoryChip
-        v-for="v of value.categories"
-        :key="v.id"
-        :item="v"
-        :small="dense"
-        outlined
-      />
+      <CategoryChip v-for="v of value.categories" :key="v.id" :item="v" :small="dense" outlined />
     </div>
 
     <!-- Info stats (compact pill rows) -->
-    <div
-      class="upstream-header__infos px-6 mt-5"
-    >
+    <div class="upstream-header__infos px-6 mt-5">
       <div class="upstream-header__infos-grid">
         <div
           v-for="info of value.infos"
@@ -88,7 +78,9 @@
           <div class="upstream-header__info-text">
             <div class="upstream-header__info-value">{{ info.value }}</div>
             <div class="upstream-header__info-label">
-              <v-icon size="11" class="material-icons-outlined upstream-header__info-label-icon">{{ info.icon }}</v-icon>
+              <v-icon size="11" class="material-icons-outlined upstream-header__info-label-icon">{{
+                info.icon
+              }}</v-icon>
               <span>{{ info.name }}</span>
             </div>
           </div>
@@ -97,16 +89,8 @@
     </div>
 
     <!-- CTA -->
-    <div
-      v-if="!dense"
-      class="upstream-header__cta px-6 pb-6 pt-5 flex justify-center"
-    >
-      <v-btn
-        color="primary"
-        variant="tonal"
-        append-icon="open_in_new"
-        @click="push(value.store)"
-      >
+    <div v-if="!dense" class="upstream-header__cta px-6 pb-6 pt-5 flex justify-center">
+      <v-btn color="primary" variant="tonal" append-icon="open_in_new" @click="push(value.store)">
         {{ t('store.name') }}
       </v-btn>
     </div>
@@ -142,26 +126,36 @@ const { cardColor, blurCard } = injection(kTheme)
 
 const sourceIcon = computed(() => {
   switch (props.value.type) {
-    case 'modrinth': return 'xmcl:modrinth'
-    case 'curseforge': return 'xmcl:curseforge'
-    default: return ''
+    case 'modrinth':
+      return 'xmcl:modrinth'
+    case 'curseforge':
+      return 'xmcl:curseforge'
+    default:
+      return ''
   }
 })
 
 const sourceColor = computed(() => {
   switch (props.value.type) {
-    case 'modrinth': return '#00AF5C'
-    case 'curseforge': return '#F16436'
-    default: return undefined
+    case 'modrinth':
+      return '#00AF5C'
+    case 'curseforge':
+      return '#F16436'
+    default:
+      return undefined
   }
 })
 
 const sourceLabel = computed(() => {
   switch (props.value.type) {
-    case 'modrinth': return 'Modrinth'
-    case 'curseforge': return 'CurseForge'
-    case 'ftb': return 'FTB'
-    default: return ''
+    case 'modrinth':
+      return 'Modrinth'
+    case 'curseforge':
+      return 'CurseForge'
+    case 'ftb':
+      return 'FTB'
+    default:
+      return ''
   }
 })
 </script>
@@ -178,7 +172,7 @@ const sourceLabel = computed(() => {
 
 .upstream-header__source {
   background-color: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
   color: white;
 }
 
@@ -234,25 +228,31 @@ const sourceLabel = computed(() => {
   }
 }
 
+.upstream-header__categories :deep(.v-chip) {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
 .upstream-header__info-cell {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
   border-radius: 8px;
-  background-color: rgba(128, 128, 128, 0.08);
+  background-color: rgba(0, 0, 0, 0.2);
   transition: background-color 0.15s ease;
   min-width: 0;
 }
 
 .upstream-header__info-cell:hover {
-  background-color: rgba(128, 128, 128, 0.14);
+  background-color: rgba(0, 0, 0, 0.28);
 }
 
 .upstream-header__info-text {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   min-width: 0;
   flex: 1;
   overflow: hidden;

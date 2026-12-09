@@ -4,33 +4,39 @@
     data-testid="blueprint-page"
     :min-percentage="20"
     :items="items as any"
-    :item-height="72"
+    :item-height="itemHeight"
+    :virtual-item-height="itemHeight + 2"
     :plans="{}"
     :loading="isRemote ? marketLoading : isValidating"
     :error="errorText"
     @load="loadMoreMarket"
   >
+    <template #actions>
+      <MarketListHeader
+        v-model:dense="denseView"
+        :label="`${items.length} ${t('blueprint.name', items.length)}`"
+      />
+    </template>
     <template #filter>
       <v-card
         rounded="0"
         flat
         color="transparent"
-        class="flex flex-col w-full h-full"
+        class="market-filter-card flex flex-col w-full h-full"
         @mousedown.prevent
       >
         <v-tabs
           :model-value="isRemote ? 0 : 1"
-          color="primary"
-          slider-color="primary"
           align-tabs="center"
           fixed-tabs
-          class="min-h-[48px]"
+          hide-slider
+          class="market-tabs"
           @update:model-value="source = $event === 0 ? 'market' : ''"
         >
-          <v-tab :value="0" prepend-icon="storefront" data-testid="blueprint-market-tab">
+          <v-tab :value="0" prepend-icon="storefront" variant="text" class="market-tab" selected-class="market-tab--active" data-testid="blueprint-market-tab">
             {{ t('search.market') }}
           </v-tab>
-          <v-tab :value="1" prepend-icon="inventory_2" data-testid="blueprint-local-tab">
+          <v-tab :value="1" prepend-icon="inventory_2" variant="text" class="market-tab" selected-class="market-tab--active" data-testid="blueprint-local-tab">
             {{ t('search.local') }}
           </v-tab>
         </v-tabs>
@@ -69,19 +75,22 @@
       <v-list-item
         v-if="isMarketEntry(rawItem)"
         :key="asMarket(rawItem).provider + asMarket(rawItem).id"
-        class="rounded mx-1 mb-1 bg-[rgba(255,255,255,0.05)]"
+        class="blueprint-list-item"
+        :style="{ minHeight: `${itemHeight}px`, maxHeight: `${itemHeight}px` }"
         :active="selected"
+        :lines="denseView ? 'one' : 'two'"
+        link
         data-testid="blueprint-market-item"
         v-on="on"
       >
         <template #prepend>
-          <v-avatar rounded size="56" class="mr-3">
+          <v-avatar :size="denseView ? 30 : 40">
             <v-img v-if="asMarket(rawItem).icon" :src="asMarket(rawItem).icon" />
             <v-icon v-else> view_in_ar </v-icon>
           </v-avatar>
         </template>
         <v-list-item-title>{{ asMarket(rawItem).title }}</v-list-item-title>
-        <v-list-item-subtitle class="flex items-center gap-2 mt-1">
+        <v-list-item-subtitle v-if="!denseView" class="flex items-center gap-2 mt-1">
           <v-chip size="x-small" label color="primary">
             {{ providerLabel(asMarket(rawItem).provider) }}
           </v-chip>
@@ -109,17 +118,22 @@
       <v-list-item
         v-else
         :key="asBp(rawItem).path"
-        class="rounded mx-1 mb-1 bg-[rgba(255,255,255,0.04)]"
+        class="blueprint-list-item"
+        :style="{ minHeight: `${itemHeight}px`, maxHeight: `${itemHeight}px` }"
         :active="selected"
+        :lines="denseView ? 'one' : 'two'"
+        link
         data-testid="blueprint-item"
         v-on="on"
         @vue:mounted="requestMaterials(asBp(rawItem))"
       >
         <template #prepend>
-          <v-icon class="mr-3"> view_in_ar </v-icon>
+          <v-avatar :size="denseView ? 30 : 40">
+            <v-icon> view_in_ar </v-icon>
+          </v-avatar>
         </template>
         <v-list-item-title>{{ asBp(rawItem).fileName }}</v-list-item-title>
-        <v-list-item-subtitle class="flex items-center gap-2 mt-1">
+        <v-list-item-subtitle v-if="!denseView" class="flex items-center gap-2 mt-1">
           <v-chip size="x-small" label>
             {{ formatLabel(formatOf(asBp(rawItem))) }}
           </v-chip>
@@ -464,6 +478,7 @@
 
 <script lang="ts" setup>
 import MarketBase from '@/components/MarketBase.vue'
+import MarketListHeader from '@/components/MarketListHeader.vue'
 import { useBlueprintMarketSearch } from '@/composables/blueprintMarketSearch'
 import BlueprintPreview from './BlueprintPreview.vue'
 import SplitPane from '@/components/SplitPane.vue'
@@ -497,6 +512,8 @@ const previewSplitPercent = computed(() => {
 })
 
 const { t, locale } = useI18n()
+const denseView = useLocalStorage('blueprintsDenseView', false, { writeDefaults: false })
+const itemHeight = computed(() => denseView.value ? 40 : 90)
 const { push } = useRouter()
 const { path } = injection(kInstance)
 const { enabledMods, mods } = injection(kInstanceModsContext)
@@ -922,6 +939,15 @@ useTutorial(
 </script>
 
 <style scoped>
+.blueprint-list-item {
+  border-radius: 8px;
+  margin: 1px 4px;
+}
+
+.blueprint-list-item :deep(.v-list-item__content) {
+  min-width: 0;
+}
+
 .blueprint-mat-icon {
   width: 22px;
   height: 22px;

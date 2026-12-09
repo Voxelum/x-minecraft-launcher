@@ -11,7 +11,7 @@
         <v-btn data-testid="modrinth-project-create" color="primary" variant="flat" prepend-icon="add" :loading="createLoading" :disabled="bindLoading" @click="$emit('create')">{{ t('modpack.publishCreateProject') }}</v-btn>
       </div>
     </div>
-    <div v-else-if="loading" class="pa-4"><v-skeleton-loader type="list-item-avatar-two-line, actions" /></div>
+    <div v-else-if="loading" class="pa-4"><v-skeleton-loader type="list-item-avatar-two-line, actions" class="!bg-transparent" /></div>
     <div v-else-if="project" class="bound-project">
       <div class="project-summary">
         <v-avatar size="58" rounded="sm" color="surface-variant"><v-img v-if="project.icon_url" :src="project.icon_url" cover /><v-icon v-else size="28">folder_zip</v-icon></v-avatar>

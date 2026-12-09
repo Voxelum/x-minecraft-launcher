@@ -284,7 +284,7 @@ async function setup() {
 }
 
 .setup-stepper-header {
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
   backdrop-filter: blur(10px);
 }
 

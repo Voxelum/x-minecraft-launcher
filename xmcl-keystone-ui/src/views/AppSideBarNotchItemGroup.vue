@@ -8,15 +8,19 @@
     <template #activator="{ props }">
       <AppSideBarNotchItem
         v-bind="props"
-        :tooltip="() => ({ text: group.name, list: instances.map(instance => instance.name || `Minecraft ${instance.runtime.minecraft}`), direction: props.direction })"
+        :tooltip="
+          () => ({
+            text: group.name,
+            list: instances.map(
+              (instance) => instance.name || `Minecraft ${instance.runtime.minecraft}`,
+            ),
+            direction: props.direction,
+          })
+        "
         clickable
       >
         <div v-if="group.icon" class="instance-custom-icon">
-          <img
-            v-if="isImageUrl(group.icon)"
-            class="instance-custom-img"
-            :src="group.icon"
-          >
+          <img v-if="isImageUrl(group.icon)" class="instance-custom-img" :src="group.icon" />
           <v-icon
             v-else
             size="22"
@@ -32,15 +36,18 @@
             :key="i.path"
             class="instance-grid-item"
             :src="getInstanceIcon(i, i.server ? undefined : undefined)"
-          >
+          />
         </div>
       </AppSideBarNotchItem>
     </template>
 
     <v-card class="rounded-lg elevation-4 p-2" outlined>
-      <v-list-subheader class="pl-2">
+      <div class="select-none text-center mt-1">
         {{ group.name || t('instances.folder') }}
-      </v-list-subheader>
+      </div>
+
+      <v-divider class="my-2" />
+
       <div class="grid grid-cols-2 gap-2 items-center justify-center">
         <AppSideBarNotchItemInstance
           v-for="(instance, index) in group.instances"
@@ -72,13 +79,18 @@ const { instances: allInstances } = injection(kInstances)
 
 const instances = computed(() => {
   return props.group.instances
-    .map(path => allInstances.value.find(i => i.path === path))
+    .map((path) => allInstances.value.find((i) => i.path === path))
     .filter(notNullish)
 })
 
 function isImageUrl(val?: string): boolean {
   if (!val) return false
-  return val.startsWith('http://') || val.startsWith('https://') || val.startsWith('data:image/') || val.startsWith('image://')
+  return (
+    val.startsWith('http://') ||
+    val.startsWith('https://') ||
+    val.startsWith('data:image/') ||
+    val.startsWith('image://')
+  )
 }
 
 function isGradient(val?: string): boolean {
@@ -132,5 +144,11 @@ function isGradient(val?: string): boolean {
 <style>
 .sidebar-notch-group-menu {
   margin-left: 8px;
+}
+
+.v-menu > .v-overlay__content.sidebar-notch-group-menu > .v-card {
+  background: var(--color-sidebar-bg) !important;
+  -webkit-backdrop-filter: blur(var(--blur-sidebar));
+  backdrop-filter: blur(var(--blur-sidebar));
 }
 </style>

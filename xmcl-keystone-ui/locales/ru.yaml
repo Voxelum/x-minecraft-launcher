@@ -105,6 +105,7 @@ copyClipboard:
   success: Скопировано в буфер обмена
 create: Создать
 curseforge:
+  favorites: Избранное
   category: Категория
   createdDate: Дата создания
   lastUpdate: Дата последнего обновления
@@ -162,16 +163,14 @@ curseforgeCategory:
   Vanilla+: Ванила+
   World Gen: Генератор мира
 dataMigration:
-  apply: Применить настройки
+  apply: Начать перенос
   placeholder: Нажмите здесь, чтобы выбрать каталог
-  setRootCause: >-
-    Вы потеряете свои данные (карты, наборы ресурсов, моды), если закроете лаунчер во время переноса!
-  setRootDescription: Это изменит корневой каталог данных этого лаунчера и Minecraft.
-  setRootTitle: Установить новое расположение хранилища
+  setRootCause: Вы потеряете свои данные (карты, наборы ресурсов, моды), если закроете лаунчер во время переноса!
+  setRootDescription: Это изменит расположение хранилища лаунчера.
+  setRootTitle: Изменить расположение хранилища
   unknownError: >-
     Неизвестная ошибка! Пожалуйста, попробуйте ещё раз или свяжитесь с разработчиком!
-  waitReload: >-
-    Миграция данных. Пожалуйста, не закрывайте лаунчер или вы потеряете свои данные.
+  waitReload: Перенос данных... Не закрывайте лаунчер, иначе вы потеряете свои данные.
 delete:
   name: Удалить {name}
   'no': Нет
@@ -300,11 +299,11 @@ commandPalette:
   empty: Введите запрос для поиска.
   noResults: Нет совпадений.
   searching: Поиск…
-  hintNavigate: навигация
-  hintInvoke: выполнить
-  hintEnter: открыть
-  hintBack: назад
-  hintClose: закрыть
+  hintNavigate: Навигация
+  hintInvoke: Выполнить
+  hintEnter: Открыть
+  hintBack: Назад
+  hintClose: Закрыть
 feedback:
   channel: Каналы
   description: Сообщите о своей проблеме/идее здесь.
@@ -342,6 +341,7 @@ gameType:
   survival: Режим выживания
 help: Справка
 home: Главная
+import: Импортировать
 importModpack:
   fromFileSubtitle: Выберите файл .zip или .mrpack
   fromUrl: По ссылке / URL...
@@ -920,6 +920,7 @@ modpackUpdateOrCreate:
   title: 'Экземпляр уже существует'
   update: 'Обновить существующий'
 modrinth:
+  otherVersions: Другие версии
   browseUrl: Открыть в браузере {url}
   categories:
     128x: 128x
@@ -1035,6 +1036,9 @@ modrinth:
   gallery: Галерея
   gameVersions:
     name: Версии игры
+    snapshots: Снапшоты
+    releases: Релизы
+    oldVersions: Альфа- / бета-версии (до 1.0)
   headers:
     status: Статус
     support: Поддерживает
@@ -1148,7 +1152,7 @@ multiplayer:
   joinConnection: >-
     Если пользователь уже инициировал соединение, вам нужно присоединиться к соединению.
   joinManual: Присоединиться
-  joinOrCreateGroup: Присоединиться/Создать группу
+  joinOrCreateGroup: Присоединиться / Создать группу
   joinOrCreateGroupHint: Получите ID группы от пользователя или создайте группу
   kernel: Ядро P2P
   kernelDescription: >-
@@ -1305,6 +1309,7 @@ save:
   searchHint: Поиск миров на CurseForge
   searchSaves: Поиск сохранений
 screenshots:
+  showInFolder: Показать в папке
   empty: У вас нет снимков экрана
   playRandom: Показывать случайным образом
   playSequence: Показывать по порядку
@@ -1355,10 +1360,10 @@ server:
   version: Сервер требует версию
   versionHint: Версия Minecraft для пинга
 serverStatus:
-  nohost: §4Невозможно найти хост!
+  nohost: Невозможно найти хост!
   ping: Соединение...
-  refuse: §4Сервер отказал!
-  timeout: §4Вышло время подключения к серверу!
+  refuse: Сервер отказал!
+  timeout: Вышло время подключения к серверу!
 setting:
   agentControl: Управление агентом
   agentControlDescription: Локальный MCP-сервер на этом компьютере. Он не входит в аккаунт и не читает токены. Локальный клиент может использовать экземпляры лаунчера и редактировать файлы в них.
@@ -1370,6 +1375,8 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT использует порт {port}.
   agentControlEndpoint: Конечная точка
   agentControlEndpointOff: Не слушает
+  appImageExternalUpdateHint: Если приложение установлено через менеджер приложений, обновляйте его там и сохраняйте внешний режим. Иначе самостоятельно замените AppImage по текущему пути. Во внешнем режиме XMCL не скачивает и не устанавливает обновления, а также не изменяет записи менеджера приложений или ярлыки рабочего стола.
+  appImageSelfUpdateHint: Выбирайте самостоятельное управление только для AppImage, которым управляете вы сами, а не менеджер приложений. Для встроенных обновлений нужен абсолютный путь к AppImage без номера версии в имени файла (например, xmcl.AppImage). Если имя содержит версию, например 0.73.0, закройте XMCL, самостоятельно переименуйте файл, измените свой ярлык рабочего стола на этот постоянный путь и снова запустите приложение. До этого обновления выполняются вручную. XMCL не переименует файлы за вас. После смены режима снова проверьте наличие обновлений.
   themeStore:
     name: Хранилище тем
     description: Сохраняйте и управляйте глобальными темами
@@ -1437,14 +1444,17 @@ setting:
   backgroundVideoDescription: Изменить или очистить видео.
   backgroundVideoUrl: URL-адрес видео
   backgroundVideoUrlPlaceholder: Введите URL-адрес HTTP/HTTPS для видео
-  backgroundVideoVolume: Громкость
-  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость.
-  browseRoot: Изменить
+  backgroundVideoVolume: Громкость видео
+  backgroundVideoVolumeDescription: Перетащите, чтобы отрегулировать громкость видео
+  changeRootLocation: Изменить
   checkUpdate: Проверить обновление
   colorTheme:
     appBarColor: Цвет панели приложения
+    borderColor: Цвет границы
     backgroundColor: Цвет фона
     cardColor: Цвет карточки
+    dialogColor: Цвет диалогового окна
+    fontColor: Цвет шрифта
     description: Изменить цвета в теме
     errorColor: Цвет ошибки
     name: Цвет темы и размытие
@@ -1511,12 +1521,14 @@ setting:
   layoutDescription: >-
     Вид интерфейса лаунчера, представляющий различную логику пользовательского интерфейса.
   layoutTitle: Вид интерфейса
+  expandNewInstances: 'Открывать новые экземпляры в развёрнутом виде'
+  expandNewInstancesDescription: 'Новые экземпляры открываются с развёрнутой панелью. Вид существующих экземпляров не изменится.'
   linuxEnableDedicatedGPUOptimization: Назначение выделенного графического процессора
   linuxEnableDedicatedGPUOptimizationDescription: Эта опция назначает выделенный GPU для процесса Minecraft.
   linuxTitlebar: Нативный заголовок окна
   linuxTitlebarDescription: Использовать нативный заголовок окна Linux для лаунчера.
   livePreview: Живой предпросмотр
-  location: Место для хранения файлов лаунчера
+  location: Расположение хранилища
   manualUpdateHint: >-
     Версия не может быть обновлена автоматически. Пожалуйста, скачайте пусковую установку заново с официального сайта!
   maunalUpdateHint: >-
@@ -1553,13 +1565,15 @@ setting:
   resetAllSettingsSuccess: Все настройки были сброшены. Лаунчер перезапустится.
   resetSettingsError: 'Ошибка при сбросе настроек: {error}'
   resetToDefault: Сбросить к значениям по умолчанию
+  resetTheme: Сбросить тему
+  resetThemeConfirm: Сбросить цвета и настройки размытия темы до значений по умолчанию? Другие настройки темы не изменятся.
   select: Изменить
   settingsExported: Настройки успешно экспортированы
   settingsImportError: Не удалось импортировать настройки. Проверьте формат файла.
   settingsImported: Настройки успешно импортированы
   settingsReloadHint: Лаунчер перезагрузится для применения всех настроек.
   showNewsHeader: Показать витрину новостей
-  showRoot: Открыть папку
+  showRootLocation: Открыть папку
   sidebarAlign: Выравнивание боковой панели
   sidebarAutoHide: Авто-скрытие боковой панели
   sidebarAutoHideHint: Скрывать боковую панель автоматически и показывать при наведении
@@ -1678,6 +1692,9 @@ shaderPack:
     writtenTo: "Создан файл {file} в {dir}, добавлено переводов: {count}"
     disclosure: "При запуске недостающие языковые строки шейдерпака отправляются выбранному вами ИИ-провайдеру. Оригинал не изменяется. Выберите переведённый ZIP в игре, чтобы использовать его. Повторный перевод перезаписывает копию с тем же именем."
 shared:
+  collapse: Свернуть
+  expand: Развернуть
+  showInFolder: Показать в папке
   reset: Сбросить
   close: Закрыть
   pressKeyCombination: Нажмите сочетание клавиш...
@@ -1747,6 +1764,8 @@ task:
     queued: В очереди
     running: Текущее соединение
     size: Общее количество
+    hosts: Хосты подключений
+    speed: Скорость
   connections: Сетевые подключения
   empty: Нет запущенных задач
   failed: Не удалось выполнить
@@ -2028,6 +2047,8 @@ blueprint:
     action: Заменить
   formats:
     structure: Структура Vanilla
+bigPicture:
+  enter: Войти в режим Big Picture
 instanceRepair:
   disabledDependency: 'Возможная зависимость установлена, но отключена: {file}. Проверьте её версию перед включением в разделе «Моды».'
   heapOomAdvice: 'Этот отчёт указывает на нехватку памяти кучи Java (OOM). Если проблема повторяется, проверьте настройки памяти перед увеличением объёма.'

@@ -2,7 +2,7 @@
   <v-dialog
     v-model="isShown"
     fullscreen
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="screenshot-lightbox"
     :content-props="{ style: { '--surface-dialog-radius': '0px' } }"
   >
@@ -17,19 +17,19 @@
       <!-- Top header bar -->
       <div class="screenshot-lightbox__topbar flex items-center justify-between px-6 py-3 z-20">
         <div class="flex items-center gap-3 min-w-0">
-          <v-chip size="small" variant="tonal" color="white" class="font-mono">
+          <v-chip size="small" variant="tonal" class="font-mono">
             {{ currentIndex + 1 }} / {{ items.length }}
           </v-chip>
-          <span class="text-sm font-semibold text-white/90 truncate max-w-sm">
+          <span class="text-sm font-semibold truncate max-w-sm">
             {{ currentItem.name }}
           </span>
-          <v-chip v-if="dimensionsText" size="x-small" variant="outlined" color="white" class="opacity-70 font-mono">
+          <v-chip v-if="dimensionsText" size="x-small" variant="outlined" class="opacity-70 font-mono">
             {{ dimensionsText }}
           </v-chip>
-          <v-chip size="x-small" variant="outlined" color="white" class="opacity-70 font-mono">
+          <v-chip size="x-small" variant="outlined" class="opacity-70 font-mono">
             {{ getExpectedSize(currentItem.size) }}
           </v-chip>
-          <span class="text-xs text-white/50 hidden sm:inline">
+          <span class="text-xs text-medium-emphasis hidden sm:inline">
             {{ getDateString(currentItem.createdAt) }}
           </span>
         </div>
@@ -40,7 +40,6 @@
             icon="zoom_in"
             variant="text"
             size="small"
-            color="white"
             :disabled="zoomLevel >= 3"
             @click="zoomIn"
           />
@@ -48,7 +47,6 @@
             icon="zoom_out"
             variant="text"
             size="small"
-            color="white"
             :disabled="zoomLevel <= 0.5"
             @click="zoomOut"
           />
@@ -56,7 +54,6 @@
             icon="restart_alt"
             variant="text"
             size="small"
-            color="white"
             :disabled="zoomLevel === 1"
             @click="resetZoom"
           />
@@ -65,7 +62,6 @@
             icon="close"
             variant="text"
             size="small"
-            color="white"
             @click="close"
           />
         </div>
@@ -81,7 +77,7 @@
         @mouseleave="endPan"
         @wheel.prevent="onWheel"
       >
-        <transition name="fade-transition">
+        <Transition name="lightbox-image">
           <img
             :key="currentItem.url"
             ref="imageEl"
@@ -92,14 +88,13 @@
             }"
             @load="onImageLoad"
           />
-        </transition>
+        </Transition>
 
         <!-- Prev button -->
         <v-btn
           v-if="items.length > 1"
           icon="chevron_left"
           variant="tonal"
-          color="white"
           size="large"
           class="screenshot-lightbox__nav screenshot-lightbox__nav--left absolute left-4 z-10"
           @click.stop="prev"
@@ -110,7 +105,6 @@
           v-if="items.length > 1"
           icon="chevron_right"
           variant="tonal"
-          color="white"
           size="large"
           class="screenshot-lightbox__nav screenshot-lightbox__nav--right absolute right-4 z-10"
           @click.stop="next"
@@ -119,12 +113,11 @@
 
       <!-- Bottom action toolbar -->
       <div class="screenshot-lightbox__bottombar flex items-center justify-center px-4 py-3 z-20">
-        <div class="flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/10 shadow-2xl">
+        <div class="screenshot-lightbox__actions flex items-center gap-2 px-4 py-2 rounded-2xl border border-white/10 shadow-2xl">
           <v-btn
             v-if="!isGif(currentItem)"
             variant="text"
             size="small"
-            color="white"
             prepend-icon="brush"
             @click="onEdit"
           >
@@ -134,7 +127,6 @@
           <v-btn
             variant="text"
             size="small"
-            color="white"
             prepend-icon="content_copy"
             @click="onCopy"
           >
@@ -152,7 +144,6 @@
           <v-btn
             variant="text"
             size="small"
-            color="white"
             prepend-icon="wallpaper"
             @click="onSetWallpaper"
           >
@@ -164,17 +155,15 @@
           <v-btn
             variant="text"
             size="small"
-            color="white"
             prepend-icon="folder_open"
             @click="onShowInFolder"
           >
-            {{ t('screenshots.openFolder') }}
+            {{ t('screenshots.showInFolder') }}
           </v-btn>
 
           <v-btn
             variant="text"
             size="small"
-            color="white"
             prepend-icon="save_alt"
             @click="onExport"
           >
@@ -391,25 +380,41 @@ onUnmounted(() => {
 
 <style scoped>
 .screenshot-lightbox__root {
-  background: rgba(10, 10, 12, 0.95);
-  backdrop-filter: blur(24px);
+  color: rgb(var(--v-theme-on-surface));
+  background: var(--color-dialog-bg, var(--surface-bg));
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--surface-blur)));
+  backdrop-filter: blur(var(--blur-dialog, var(--surface-blur)));
 }
 
-.screenshot-lightbox__topbar {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
-}
-
-.screenshot-lightbox__bottombar {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+.screenshot-lightbox__actions {
+  background: var(--color-dialog-bg, var(--surface-bg));
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--surface-blur)));
+  backdrop-filter: blur(var(--blur-dialog, var(--surface-blur)));
 }
 
 .screenshot-lightbox__nav {
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(8px);
+  background: rgba(var(--v-theme-on-surface), 0.1) !important;
 }
+
 .screenshot-lightbox__nav:hover {
-  background: rgba(255, 255, 255, 0.25) !important;
+  background: rgba(var(--v-theme-on-surface), 0.25) !important;
+}
+
+.lightbox-image-enter-active,
+.lightbox-image-leave-active {
+  position: absolute;
+  transition: opacity 350ms ease-in-out;
+}
+
+.lightbox-image-enter-from,
+.lightbox-image-leave-to {
+  opacity: 0;
+}
+
+.lightbox-image-enter-to,
+.lightbox-image-leave-from {
+  opacity: 1;
 }
 </style>

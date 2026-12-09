@@ -1,5 +1,33 @@
 import { injection } from '@/util/inject'
-import { InjectionKey } from 'vue'
+import { basename } from '@/util/basename'
+import { useLocalStorage } from '@vueuse/core'
+import { computed, InjectionKey, Ref } from 'vue'
+
+export function useInstanceLayoutPreferences() {
+  const defaultExpanded = useLocalStorage('defaultInstanceExpanded', false, { writeDefaults: false })
+  const modes = useLocalStorage('instanceEnabledDashboard', {} as Record<string, boolean>)
+
+  function initializeInstance(path: string) {
+    modes.value = { ...modes.value, [basename(path)]: defaultExpanded.value }
+  }
+
+  return { defaultExpanded, modes, initializeInstance }
+}
+
+export function useInstanceFocusMode(path: Ref<string>, isSmall: Ref<boolean>) {
+  const { modes } = useInstanceLayoutPreferences()
+  return computed({
+    get() {
+      const isDashboard = modes.value[basename(path.value)]
+      if (isDashboard === undefined) return true
+      if (isSmall.value) return false
+      return !isDashboard
+    },
+    set(inFocus) {
+      modes.value = { ...modes.value, [basename(path.value)]: !inFocus }
+    },
+  })
+}
 
 export function useInFocusMode() {
   return injection(kInFocusMode)
