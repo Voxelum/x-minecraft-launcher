@@ -63,12 +63,68 @@
             </span>
           </template>
         </div>
+        <!-- 游戏版本只占一行：按可用宽度显示前几个，其余收进「+N」气泡 -->
         <div
-          v-if="version.minecraftVersion"
+          v-if="minecraftVersions.length"
+          ref="mcEl"
           class="version-card__mc"
+          @click.stop
         >
           <v-icon size="x-small">sports_esports</v-icon>
-          {{ version.minecraftVersion }}
+          <v-menu
+            v-if="hiddenCount > 0"
+            open-on-hover
+            location="bottom start"
+            :close-on-content-click="false"
+            :open-delay="120"
+            :close-delay="120"
+            scroll-strategy="close"
+          >
+            <template #activator="{ props: activatorProps }">
+              <div
+                v-bind="activatorProps"
+                class="version-card__mc-list version-card__mc-list--interactive"
+              >
+                <span
+                  v-for="v in visibleVersions"
+                  :key="v"
+                  class="version-card__mc-item"
+                >{{ v }}</span>
+                <v-chip
+                  size="x-small"
+                  variant="tonal"
+                  color="primary"
+                  class="version-card__mc-more"
+                >
+                  +{{ hiddenCount }}
+                </v-chip>
+              </div>
+            </template>
+            <!-- 用 v-card 提供不透明表面色，避免浮层背景透明、与背后的 changelog 文字混在一起 -->
+            <v-card
+              class="version-card__mc-popover"
+              elevation="8"
+              style="max-width: 320px; max-height: 240px; overflow: auto;"
+            >
+              <div style="display: flex; flex-wrap: wrap; gap: 4px; padding: 8px;">
+                <v-chip
+                  v-for="v in minecraftVersions"
+                  :key="v"
+                  size="x-small"
+                  variant="tonal"
+                >
+                  {{ v }}
+                </v-chip>
+              </div>
+            </v-card>
+          </v-menu>
+          <div v-else class="version-card__mc-list">
+            <span
+              v-for="v in minecraftVersions"
+              :key="v"
+              class="version-card__mc-item"
+            >{{ v }}</span>
+          </div>
         </div>
       </div>
 
@@ -115,6 +171,8 @@ import { useVuetifyColor } from '@/composables/vuetify'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { getColorForReleaseType } from '@/util/color'
 import { getLocalDateString } from '@/util/date'
+import { getVisibleMinecraftVersionCount, parseMinecraftVersions } from '@/util/minecraftVersions'
+import { useElementSize } from '@vueuse/core'
 
 const props = defineProps<{
   version: ProjectVersion
@@ -139,6 +197,17 @@ export interface ProjectVersion {
   installedFile?: any
   files?: string[]
 }
+
+/**
+ * 游戏版本可能是一长串逗号拼接（Modrinth / CurseForge），在展示层拆开后按容器宽度收窄，
+ * 避免窄列里折行把整个版本卡片撑高。
+ */
+const mcEl = ref<HTMLElement>()
+const { width: mcWidth } = useElementSize(mcEl)
+const minecraftVersions = computed(() => parseMinecraftVersions(props.version.minecraftVersion))
+const visibleCount = computed(() => getVisibleMinecraftVersionCount(minecraftVersions.value.length, mcWidth.value))
+const visibleVersions = computed(() => minecraftVersions.value.slice(0, visibleCount.value))
+const hiddenCount = computed(() => Math.max(0, minecraftVersions.value.length - visibleVersions.value.length))
 
 const loaders = computed(() => props.version.loaders.map(l => {
   if (l.toLowerCase() === 'vanilla') return { icon: 'xmcl:minecraft', loader: l }
@@ -236,12 +305,34 @@ const { t } = useI18n()
   opacity: 0.75;
 }
 .version-card__mc {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 4px;
   font-size: 0.75rem;
   opacity: 0.7;
   margin-top: 4px;
+  /* 单行显示，放不下的版本交给「+N」气泡，避免长列表把卡片撑高 */
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.version-card__mc-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+.version-card__mc-list--interactive {
+  cursor: pointer;
+}
+.version-card__mc-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.version-card__mc-more {
+  flex: 0 0 auto;
 }
 
 .version-card__meta {
