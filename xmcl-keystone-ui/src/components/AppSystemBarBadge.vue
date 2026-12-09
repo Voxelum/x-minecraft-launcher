@@ -1,34 +1,25 @@
 <template>
   <button
+    v-ripple
     type="button"
-    class="system-bar-badge non-moveable flex flex-grow-0 cursor-pointer items-center rounded px-2 py-1 transition-all"
+    class="system-bar-badge non-moveable flex flex-grow-0 cursor-pointer items-center rounded px-2 py-0.5 transition-all"
     :aria-label="ariaLabel || text || undefined"
     @click="$emit('click', $event)"
   >
-    <v-icon
-      v-if="icon"
-      size="22"
-      :start="!!text"
-      class="badge-icon"
-      aria-hidden="true"
-    >
+    <v-icon v-if="icon" size="22" :start="!!text" class="badge-icon" aria-hidden="true">
       {{ icon }}
     </v-icon>
     <template v-else>
-      <slot
-        class="badge-icon"
-      />
+      <slot class="badge-icon" />
     </template>
-    <span
-      v-if="text"
-      class="whitespace-nowrap"
-      :class="{ 'badge-text': canHideText }"
-    >
+
+    <span v-if="text" class="whitespace-nowrap" :class="{ 'badge-text': canHideText }">
       {{ text }}
     </span>
     <slot name="append" />
   </button>
 </template>
+
 <script setup lang="ts">
 defineProps<{
   icon?: string
@@ -36,8 +27,8 @@ defineProps<{
   canHideText?: boolean
   ariaLabel?: string
 }>()
-
 </script>
+
 <style scoped>
 .system-bar-badge {
   background: transparent;

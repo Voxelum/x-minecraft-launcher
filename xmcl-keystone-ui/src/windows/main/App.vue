@@ -1,19 +1,38 @@
 <template>
-  <v-app v-if="!showSetup" class="h-full max-h-screen overflow-hidden select-none" :class="{ dark: isDark }">
-    <AppBackground />
-    <div v-if="!isBigPicture" class="w-full h-full absolute left-0 header-overlay" :style="{
-      height: headerHeight + 70 + 'px',
-      'background-image': `linear-gradient(${appBarColor} 0%, color-mix(in srgb, ${appBarColor}, transparent) 65%, transparent 100%)`
-    }">
-    </div>
-    <AppSystemBar v-if="!isBigPicture" :back="sidebarStyle === 'notch'" />
+  <v-app
+    v-if="!showSetup"
+    class="h-full max-h-screen overflow-hidden select-none"
+    :class="{ dark: isDark }"
+  >
+    <AppBackground class="launcher-background" />
+    <AppSystemBar
+      v-if="!isBigPicture"
+      class="main-system-bar"
+      back
+      :sidebar-left="classicSidebarLeft"
+    />
     <div
+      v-show="!isBigPicture"
       class="app-layout flex-grow relative flex overflow-auto"
-      :class="[layoutClasses, { 'workspace-side-panel-attached': hasAttachedWorkspacePanel }]"
+      :class="[
+        layoutClasses,
+        {
+          'workspace-side-panel-aligned':
+            sidebarPosition === 'left' ||
+            (sidebarStyle === 'classic' && sidebarPosition === 'right'),
+          'classic-sidebar-right': sidebarStyle === 'classic' && sidebarPosition === 'right',
+        },
+      ]"
     >
       <AppSideBarClassic v-if="sidebarStyle === 'classic'" />
       <AppSideBarNotch v-else />
-      <main class="relative flex max-h-full flex-1 flex-col overflow-auto" :class="mainClasses">
+      <main
+        class="relative flex max-h-full flex-1 flex-col overflow-auto"
+        :class="[
+          mainClasses,
+          { 'content-left-inset': sidebarStyle === 'notch' || sidebarPosition === 'right' },
+        ]"
+      >
         <router-view v-slot="{ Component }">
           <transition name="fade-transition" mode="out-in">
             <component :is="Component" class="z-2" />
@@ -200,8 +219,10 @@ provide(kMultiplayerEntry, useMultiplayerEntry())
 const sidebarSettings = useSidebarSettings()
 provide(kSidebarSettings, sidebarSettings)
 const sidebarPosition = computed(() => sidebarSettings.position.value)
+const classicSidebarLeft = computed(
+  () => sidebarStyle.value === 'classic' && sidebarPosition.value === 'left',
+)
 const sidebarStyle = computed(() => sidebarSettings.style.value)
-
 const layoutClasses = computed(() => ({
   'flex-row': sidebarPosition.value === 'left' || sidebarPosition.value === 'right',
   'flex-col': sidebarPosition.value === 'top' || sidebarPosition.value === 'bottom',
@@ -255,6 +276,16 @@ useAuthProfileImportNotification(notify)
 </script>
 
 <style scoped>
+.main-system-bar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  background: var(--color-appbar-bg) !important;
+}
+
+.content-left-inset {
+  padding-left: 4px;
+}
+
 .clip-head {
   clip-path: inset(0px 30px 30px 0px) !important;
   width: 64px;
@@ -272,8 +303,12 @@ img {
   object-fit: contain;
 }
 
-/* remove extra padding from the me-profile-panel container */
-.workspace-side-panel-attached :deep(.me-profile-panel-container) {
+.workspace-side-panel-aligned :deep(.me-profile-panel-container),
+.workspace-side-panel-aligned :deep(.multiplayer-rail-container) {
   padding-left: 0;
+}
+
+.classic-sidebar-right :deep(.multiplayer-desktop .desktop-main) {
+  padding-right: 0;
 }
 </style>

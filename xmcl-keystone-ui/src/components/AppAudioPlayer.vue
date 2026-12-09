@@ -1,46 +1,63 @@
 <template>
-  <div v-if="currentUrl" class="non-moveable flex flex-grow-0 items-center">
+  <div
+    v-if="currentUrl"
+    class="audio-player non-moveable flex h-full flex-grow-0 items-center box-border py-0.5"
+  >
     <span class="max-w-40 overflow-hidden overflow-ellipsis whitespace-nowrap">
       <span class="bar_content">
         {{ basename(currentUrl, '/') }}
       </span>
     </span>
+
     <v-btn icon variant="text" size="x-small" @click="prev">
       <v-icon class="mr-0"> skip_previous </v-icon>
     </v-btn>
+
     <v-btn icon variant="text" size="x-small" @click="play">
       <v-icon class="mr-0">
         {{ playing ? 'pause' : 'play_arrow' }}
       </v-icon>
     </v-btn>
+
     <v-btn icon variant="text" size="x-small" @click="next">
       <v-icon class="mr-0"> skip_next </v-icon>
     </v-btn>
+
     <v-btn icon variant="text" size="x-small" @click="shuffle = !shuffle">
       <v-icon class="mr-0">
         {{ shuffle ? 'shuffle' : 'repeat' }}
       </v-icon>
     </v-btn>
+
     <v-menu location="top">
       <template #activator="{ props }">
         <v-btn icon variant="text" size="x-small" v-bind="props" @wheel="onWheel">
           <v-icon class="mr-0"> volume_up </v-icon>
         </v-btn>
       </template>
-      <v-slider
-        v-model="volume"
-        direction="vertical"
-        hide-details
-        :step="0.01"
-        :max="1"
-        :min="0"
-        density="compact"
-        @wheel="onWheel"
-      />
+
+      <div
+        class="volume-slider"
+        :style="{ 'background-color': appBarColor, 'backdrop-filter': `blur(${blurAppBar}px)` }"
+      >
+        <v-slider
+          v-model="volume"
+          direction="vertical"
+          hide-details
+          :step="0.01"
+          :max="1"
+          :min="0"
+          :thumb-size="10"
+          density="compact"
+          @wheel="onWheel"
+        />
+      </div>
     </v-menu>
+
     <audio ref="audio" :src="currentUrl" :type="currentMineType" />
   </div>
 </template>
+
 <script lang="ts" setup>
 import { injection } from '@/util/inject'
 import { basename } from '@/util/basename'
@@ -50,7 +67,7 @@ import { kInstanceLaunch } from '@/composables/instanceLaunch'
 
 defineProps<{}>()
 
-const { currentTheme } = injection(kTheme)
+const { appBarColor, blurAppBar, currentTheme } = injection(kTheme)
 const index = ref(0)
 const currentBackgroundMusics = computed(() => currentTheme.value?.backgroundMusic || [])
 const currentUrl = computed(() => currentBackgroundMusics.value[index.value]?.url)
@@ -139,7 +156,19 @@ const onWheel = (e: WheelEvent) => {
   volume.value = Math.max(0, Math.min(1, volume.value - e.deltaY / 1000))
 }
 </script>
+
 <style scoped>
+.audio-player {
+  min-height: 0;
+  align-self: stretch;
+}
+
+.audio-player :deep(.v-btn) {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
 .bar_content {
   display: block;
   width: fit-content;
@@ -154,5 +183,10 @@ const onWheel = (e: WheelEvent) => {
   to {
     transform: translateX(-100%);
   }
+}
+
+.volume-slider {
+  border: 0;
+  border-radius: max(0px, var(--surface-menu-item-radius));
 }
 </style>

@@ -98,6 +98,7 @@
       <v-divider class="my-3" />
       <SettingItemSelect
         v-model="apiEnvironment"
+        :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
         data-testid="api-environment-select"
         icon="cloud_sync"
         :title="t('setting.apiEnvironment')"
@@ -172,36 +173,23 @@
       icon="videocam"
     />
 
-    <!-- Big Picture Mode (only visible when a gamepad is connected) -->
-    <template v-if="gamepadConnected">
-      <v-divider class="my-3" />
-      <SettingItem :title="t('bigPicture.title')" :description="t('bigPicture.description')">
-        <template #title>
-          <v-icon start size="small" color="primary">tv</v-icon>
-          {{ t('bigPicture.title') }}
-        </template>
-        <template #action>
-          <v-btn color="primary" data-testid="enter-big-picture-btn" @click="enterBigPicture">
-            <v-icon start size="small">sports_esports</v-icon>
-            {{ t('bigPicture.enter') }}
-          </v-btn>
-        </template>
-      </SettingItem>
+    <!-- Auto Big Picture Mode on launch -->
+    <v-divider class="my-3" />
+    <SettingItemSwitcher
+      v-model="bigPictureDefaultLaunch"
+      :title="t('bigPicture.launchByDefault')"
+      :description="t('bigPicture.launchByDefaultHint')"
+      icon="login"
+    />
 
-      <SettingItemSwitcher
-        v-model="bigPictureDefaultLaunch"
-        :title="t('bigPicture.launchByDefault')"
-        :description="t('bigPicture.launchByDefaultHint')"
-        icon="login"
-      />
-
-      <SettingItemSwitcher
-        v-model="bigPictureAutoOnGamepad"
-        :title="t('bigPicture.autoOnGamepad')"
-        :description="t('bigPicture.autoOnGamepadHint')"
-        icon="sports_esports"
-      />
-    </template>
+    <!-- Auto Big Picture Mode when a gamepad is connected -->
+    <v-divider class="my-3" />
+    <SettingItemSwitcher
+      v-model="bigPictureAutoOnGamepad"
+      :title="t('bigPicture.autoOnGamepad')"
+      :description="t('bigPicture.autoOnGamepadHint')"
+      icon="sports_esports"
+    />
 
     <!-- Quick Action Shortcut -->
     <v-divider class="my-3" />
@@ -216,6 +204,7 @@
 
     <SettingItemSelect
       :model-value="replaceNative === false ? '' : replaceNative"
+      :menu-props="{ contentProps: { class: 'card-themed-menu' } }"
       icon="swap_horiz"
       :title="t('setting.replaceNative')"
       :description="t('setting.replaceNativeDescription')"
@@ -345,7 +334,12 @@
 </template>
 
 <script lang="ts" setup>
-import { BaseServiceKey, resolveXmclApiEnvironment, XMCL_API_ENVIRONMENT_FLIGHT, XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT } from '@xmcl/runtime-api'
+import {
+  BaseServiceKey,
+  resolveXmclApiEnvironment,
+  XMCL_API_ENVIRONMENT_FLIGHT,
+  XMCL_API_ENVIRONMENT_OVERRIDE_FLIGHT,
+} from '@xmcl/runtime-api'
 import SettingCard from '@/components/SettingCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemSelect from '@/components/SettingItemSelect.vue'
@@ -362,14 +356,9 @@ import { useDialog } from '../composables/dialog'
 import { useAgentSettings } from '../composables/agent/settings'
 import { useGameDirectory, useSettings } from '../composables/setting'
 import { useBigPicture } from '@/composables/bigPicture'
-import { useGamepad } from '@/composables/gamepad'
 
-const {
-  enterBigPicture,
-  defaultLaunch: bigPictureDefaultLaunch,
-  autoOnGamepad: bigPictureAutoOnGamepad,
-} = useBigPicture()
-const { connected: gamepadConnected } = useGamepad()
+const { defaultLaunch: bigPictureDefaultLaunch, autoOnGamepad: bigPictureAutoOnGamepad } =
+  useBigPicture()
 
 const { isNoEmptySpace, invalidGameDataPath } = injection(kCriticalStatus)
 const getDirErroText = useGetDataDirErrorText()
@@ -406,9 +395,10 @@ const apiEnvironmentOverridden = computed(() =>
 const effectiveConfiguredApiEnvironment = computed(() =>
   developerMode.value ? apiEnvironment.value : 'production',
 )
-const apiEnvironmentRestartRequired = computed(() =>
-  !apiEnvironmentOverridden.value &&
-  effectiveConfiguredApiEnvironment.value !== activeApiEnvironment.value,
+const apiEnvironmentRestartRequired = computed(
+  () =>
+    !apiEnvironmentOverridden.value &&
+    effectiveConfiguredApiEnvironment.value !== activeApiEnvironment.value,
 )
 const apiEnvironmentItems = computed(() => [
   {

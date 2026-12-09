@@ -41,12 +41,16 @@ const strategies = computed(() => [
 const selectedStrategy = ref<AutoGroupStrategy>(
   autoGroupConfig.value.strategy === 'version' || autoGroupConfig.value.strategy === 'source'
     ? autoGroupConfig.value.strategy
-    : 'modloader'
+    : 'modloader',
 )
 
 watch(isShown, (shown) => {
   if (shown) {
-    if (autoGroupConfig.value.strategy === 'version' || autoGroupConfig.value.strategy === 'source' || autoGroupConfig.value.strategy === 'modloader') {
+    if (
+      autoGroupConfig.value.strategy === 'version' ||
+      autoGroupConfig.value.strategy === 'source' ||
+      autoGroupConfig.value.strategy === 'modloader'
+    ) {
       selectedStrategy.value = autoGroupConfig.value.strategy
     } else {
       selectedStrategy.value = 'modloader'
@@ -66,9 +70,10 @@ function onSelectStrategy(stratId: AutoGroupStrategy) {
 }
 // ТИПУ ТУТ ПОМИЛКА...АЛЕ ЇЇ НЕМАЄ ЯКЩО ЩО :3
 function onGroupNow(strategy?: AutoGroupStrategy | unknown) {
-  const validStrategy: AutoGroupStrategy = (typeof strategy === 'string' && strategies.value.some(s => s.id === strategy))
-    ? (strategy as AutoGroupStrategy)
-    : selectedStrategy.value
+  const validStrategy: AutoGroupStrategy =
+    typeof strategy === 'string' && strategies.value.some((s) => s.id === strategy)
+      ? (strategy as AutoGroupStrategy)
+      : selectedStrategy.value
   selectedStrategy.value = validStrategy
   autoGroupConfig.value.strategy = validStrategy
 
@@ -90,17 +95,20 @@ function onUngroupNow() {
 
 <template>
   <v-dialog v-model="isShown" width="540">
-    <v-card theme="dark" class="flex flex-col overflow-hidden" elevation="0">
-      <div class="flex items-center justify-between px-6 pt-5 pb-3">
+    <v-card class="flex flex-col overflow-hidden" elevation="0">
+      <div class="flex items-center justify-between px-4 pt-4 pb-4">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center border border-primary/25 shadow-sm">
+          <div
+            class="w-9 h-9 rounded-xl flex items-center justify-center border border-primary/25"
+            style="background-color: rgba(var(--v-theme-primary), 0.12)"
+          >
             <v-icon size="20" color="primary">sort</v-icon>
           </div>
           <div>
-            <h2 class="text-base font-bold text-white tracking-wide">
+            <h2 class="m-0 text-base font-bold text-[rgb(var(--v-theme-on-surface))] tracking-wide">
               {{ t('instanceAutoGroup.title') }}
             </h2>
-            <p class="text-xs text-white/50 m-0">
+            <p class="text-xs text-[rgba(var(--v-theme-on-surface),0.5)] m-0">
               {{ t('instanceAutoGroup.subtitle') }}
             </p>
           </div>
@@ -110,36 +118,43 @@ function onUngroupNow() {
           size="small"
           variant="text"
           :aria-label="t('shared.close')"
-          :title="t('shared.close')"
-          class="text-white/50 hover:text-white"
+          class="text-[rgba(var(--v-theme-on-surface),0.5)] hover:text-[rgb(var(--v-theme-on-surface))]"
           @click="isShown = false"
         >
           <v-icon size="18">close</v-icon>
         </v-btn>
       </div>
 
-      <v-divider />
+      <v-divider class="mx-4" />
 
       <v-card-text class="overflow-y-auto max-h-[75vh] px-6 py-5 visible-scroll space-y-5">
         <div
           class="flex items-center justify-between p-4 rounded-2xl border transition-all cursor-pointer select-none"
-          :class="autoGroupConfig.enabled
-            ? 'bg-primary/[0.06] border-primary/30 shadow-sm'
-            : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.04]'"
+          :class="
+            autoGroupConfig.enabled
+              ? 'bg-primary/[0.06] border-primary/30 shadow-sm'
+              : 'bg-[rgba(var(--v-theme-on-surface),0.02)] border-[var(--color-border)] hover:bg-[rgba(var(--v-theme-on-surface),0.04)]'
+          "
           @click="autoGroupConfig.enabled = !autoGroupConfig.enabled"
         >
           <div class="flex items-center gap-3.5 pr-2 min-w-0">
             <div
               class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-colors"
-              :class="autoGroupConfig.enabled ? 'bg-primary/20 text-primary border-primary/30' : 'bg-white/5 text-white/60 border-white/10'"
+              :class="
+                autoGroupConfig.enabled
+                  ? 'bg-primary/20 text-primary border-primary/30'
+                  : 'bg-[rgba(var(--v-theme-on-surface),0.05)] text-[rgba(var(--v-theme-on-surface),0.6)] border-[var(--color-border)]'
+              "
             >
-              <v-icon size="22">{{ autoGroupConfig.enabled ? 'check_circle' : 'drive_file_move' }}</v-icon>
+              <v-icon size="22">{{
+                autoGroupConfig.enabled ? 'check_circle' : 'drive_file_move'
+              }}</v-icon>
             </div>
             <div class="min-w-0">
-              <div class="text-sm font-semibold text-white">
+              <div class="text-sm font-semibold text-[rgb(var(--v-theme-on-surface))]">
                 {{ t('instanceAutoGroup.autoRouteTitle') }}
               </div>
-              <div class="text-xs text-white/50 truncate">
+              <div class="text-xs text-[rgba(var(--v-theme-on-surface),0.5)] truncate">
                 {{ t('instanceAutoGroup.autoRouteDescription') }}
               </div>
             </div>
@@ -153,7 +168,9 @@ function onUngroupNow() {
           />
         </div>
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-white/50 mb-3 px-1">
+          <div
+            class="text-[11px] font-bold uppercase tracking-wider text-[rgba(var(--v-theme-on-surface),0.5)] mb-3 px-1"
+          >
             {{ t('instanceAutoGroup.strategySection') }}
           </div>
 
@@ -162,9 +179,11 @@ function onUngroupNow() {
               v-for="strat in strategies"
               :key="strat.id"
               class="p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 select-none"
-              :class="selectedStrategy === strat.id
-                ? 'bg-primary/[0.12] border-primary ring-2 ring-primary/40 shadow-lg'
-                : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-white/20'"
+              :class="
+                selectedStrategy === strat.id
+                  ? 'bg-primary/[0.12] border-primary ring-2 ring-primary/40 shadow-lg'
+                  : 'bg-[rgba(var(--v-theme-on-surface),0.02)] border-[var(--color-border)] hover:bg-[rgba(var(--v-theme-on-surface),0.05)] hover:border-[rgba(var(--v-theme-on-surface),0.2)]'
+              "
               role="button"
               tabindex="0"
               :aria-pressed="selectedStrategy === strat.id"
@@ -175,16 +194,20 @@ function onUngroupNow() {
               <div class="flex items-center gap-3.5 min-w-0 flex-1">
                 <div
                   class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-all"
-                  :class="selectedStrategy === strat.id
-                    ? 'bg-primary text-black font-bold border-transparent shadow-md'
-                    : 'bg-white/5 text-white/70 border-white/10'"
+                  :class="
+                    selectedStrategy === strat.id
+                      ? 'bg-primary text-[rgb(var(--v-theme-on-primary))] font-bold border-transparent shadow-md'
+                      : 'bg-[rgba(var(--v-theme-on-surface),0.05)] text-[rgba(var(--v-theme-on-surface),0.7)] border-[var(--color-border)]'
+                  "
                 >
                   <v-icon size="22">{{ strat.icon }}</v-icon>
                 </div>
 
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2">
-                    <span class="text-sm font-bold text-white tracking-wide">
+                    <span
+                      class="text-sm font-bold text-[rgb(var(--v-theme-on-surface))] tracking-wide"
+                    >
                       {{ strat.title }}
                     </span>
                     <span
@@ -195,7 +218,7 @@ function onUngroupNow() {
                     </span>
                   </div>
 
-                  <div class="text-xs text-white/60 truncate mt-0.5">
+                  <div class="text-xs text-[rgba(var(--v-theme-on-surface),0.6)] truncate mt-0.5">
                     {{ strat.subtitle }}
                   </div>
 
@@ -204,9 +227,11 @@ function onUngroupNow() {
                       v-for="ex in strat.examples"
                       :key="ex"
                       class="px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors"
-                      :class="selectedStrategy === strat.id
-                        ? 'bg-primary/10 text-white border-primary/25'
-                        : 'bg-white/5 text-white/60 border-white/5'"
+                      :class="
+                        selectedStrategy === strat.id
+                          ? 'bg-primary/10 text-[rgb(var(--v-theme-on-surface))] border-primary/25'
+                          : 'bg-[rgba(var(--v-theme-on-surface),0.05)] text-[rgba(var(--v-theme-on-surface),0.6)] border-[var(--color-border)]'
+                      "
                     >
                       {{ ex }}
                     </span>
@@ -217,9 +242,11 @@ function onUngroupNow() {
               <div class="shrink-0 flex items-center gap-2 pl-2">
                 <div
                   class="w-6 h-6 rounded-full flex items-center justify-center transition-all"
-                  :class="selectedStrategy === strat.id
-                    ? 'bg-primary text-black shadow-sm'
-                    : 'border-2 border-white/20'"
+                  :class="
+                    selectedStrategy === strat.id
+                      ? 'bg-primary text-[rgb(var(--v-theme-on-primary))] shadow-sm'
+                      : 'border-2 border-[var(--color-border)]'
+                  "
                 >
                   <v-icon v-if="selectedStrategy === strat.id" size="16">check</v-icon>
                 </div>
@@ -229,9 +256,9 @@ function onUngroupNow() {
         </div>
       </v-card-text>
 
-      <v-divider />
+      <v-divider class="mx-4" />
 
-      <div class="flex items-center justify-between px-6 py-4">
+      <div class="flex items-center justify-between px-4 py-4">
         <v-btn
           variant="text"
           color="error"
@@ -244,26 +271,18 @@ function onUngroupNow() {
           {{ t('instanceAutoGroup.ungroupAll') }}
         </v-btn>
 
-        <div class="flex items-center gap-2.5">
-          <v-btn
-            variant="text"
-            rounded="xl"
-            class="text-white/70 hover:text-white"
-            @click="isShown = false"
-          >
-            {{ t('shared.cancel') }}
-          </v-btn>
-          <v-btn
-            color="primary"
-            variant="flat"
-            rounded="xl"
-            prepend-icon="sort"
-            class="font-bold px-6 shadow-md"
-            @click="() => onGroupNow()"
-          >
-            {{ t('instanceAutoGroup.sortAllNow') }}
-          </v-btn>
-        </div>
+        <v-spacer />
+
+        <v-btn
+          color="primary"
+          variant="flat"
+          rounded="xl"
+          prepend-icon="sort"
+          class="font-bold px-6 shadow-md"
+          @click="() => onGroupNow()"
+        >
+          {{ t('instanceAutoGroup.sortAllNow') }}
+        </v-btn>
       </div>
     </v-card>
   </v-dialog>

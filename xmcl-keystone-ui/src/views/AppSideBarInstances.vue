@@ -33,7 +33,7 @@
     <AppSideBarItem
       id="auto-group-button"
       data-testid="auto-group-instances"
-      v-shared-tooltip.right="() => t('instanceAutoGroup.title')"
+      v-shared-tooltip="() => ({ text: t('instanceAutoGroup.title'), direction: tooltipDirection })"
       :aria-label="t('instanceAutoGroup.title')"
       icon="sort"
       clickable
@@ -44,7 +44,7 @@
     <AppSideBarItem
       id="create-instance-button"
       data-testid="create-instance"
-      v-shared-tooltip.right="() => t('instances.add')"
+      v-shared-tooltip="() => ({ text: t('instances.add'), direction: tooltipDirection })"
       :aria-label="t('instances.add')"
       icon="add"
       clickable
@@ -59,7 +59,10 @@ import { useDialog } from '@/composables/dialog'
 import { useInstanceGroup, useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kInstances } from '@/composables/instances'
-import { useInjectSidebarSettings } from '@/composables/sidebarSettings'
+import {
+  useClassicSidebarTooltipDirection,
+  useInjectSidebarSettings,
+} from '@/composables/sidebarSettings'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import AppSideBarGroupItem from './AppSideBarGroupItem.vue'
@@ -74,7 +77,8 @@ const { show: showAddInstance } = useDialog(AddInstanceDialogKey)
 const { show: showAutoGroup } = useDialog('auto-group-instances')
 
 const { groups, move, group, edit } = useInstanceGroup()
-const { showOnlyPinned, pinnedInstances } = useInjectSidebarSettings()
+const { showOnlyPinned, pinnedInstances, position } = useInjectSidebarSettings()
+const tooltipDirection = useClassicSidebarTooltipDirection(position)
 
 // Check if instance is pinned
 const isPinned = (path: string) => pinnedInstances.value.includes(path)
