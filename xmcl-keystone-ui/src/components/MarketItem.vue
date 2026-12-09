@@ -1,12 +1,18 @@
 <template>
   <v-list-item
     v-context-menu="getContextMenuItems"
-    v-shared-tooltip="() => ({ text: tooltip, ariaLabel: (isEnabled ? item.localizedTitle : '') || title || item.title, color: hasUpdate ? 'primary' : 'black' })"
+    v-shared-tooltip="
+      () => ({
+        text: tooltip,
+        ariaLabel: (isEnabled ? item.localizedTitle : '') || title || item.title,
+        color: hasUpdate ? 'primary' : 'black',
+      })
+    "
     :style="{
       minHeight: height ? height + 'px' : undefined,
       maxHeight: height ? height + 'px' : undefined,
     }"
-    style="pointer-events: initial;"
+    style="pointer-events: initial"
     :draggable="draggable"
     :class="{
       'v-list-item--disabled': disabled || item.disabled || item.unsupported,
@@ -31,11 +37,7 @@
   >
     <template #prepend>
       <slot name="prepend" />
-      <div
-        v-if="selectionMode"
-        class="market-item__selection"
-        aria-hidden="true"
-      >
+      <div v-if="selectionMode" class="market-item__selection" aria-hidden="true">
         <v-checkbox-btn
           :model-value="checked"
           tabindex="-1"
@@ -45,9 +47,7 @@
           class="market-item__checkbox pointer-events-none"
         />
       </div>
-      <v-avatar
-        :size="dense ? 30 : 40"
-      >
+      <v-avatar :size="dense ? 30 : 40">
         <img
           ref="iconImage"
           alt=""
@@ -55,7 +55,7 @@
           class="market-item__icon"
           :class="{ 'opacity-20': item.installed.length === 0 && hover && !item.unsupported }"
           :src="icon || item.icon || BuiltinImages.unknownServer"
-        >
+        />
         <v-btn
           v-if="install && item.installed.length === 0 && !item.unsupported"
           data-testid="market-item-install"
@@ -67,10 +67,7 @@
           :disabled="installing"
           @click.stop="onInstall()"
         >
-          <v-icon
-            class="material-icons-outlined"
-            :class="{ 'opacity-0': !hover }"
-          >
+          <v-icon class="material-icons-outlined" :class="{ 'opacity-0': !hover }">
             file_download
           </v-icon>
         </v-btn>
@@ -79,7 +76,9 @@
       <div
         v-if="indent"
         class="market-item__indent-guide"
-        :style="{ '--market-item-indent-color': getBaseColor(indentColor) || 'rgb(var(--v-theme-primary))' }"
+        :style="{
+          '--market-item-indent-color': getBaseColor(indentColor) || 'rgb(var(--v-theme-primary))',
+        }"
       />
     </template>
 
@@ -89,16 +88,11 @@
           {{ (isEnabled ? item.localizedTitle : '') || title || item.title }}
         </span>
         <slot name="title-chip" />
-        <v-badge
-          v-if="hasUpdate"
-          color="red"
-          dot
-          inline
-        />
+        <v-badge v-if="hasUpdate" color="red" dot inline />
         <template v-if="!slots.append && item.installed.length > 0 && getContextMenuItems">
           <v-icon
             v-if="hasDuplicate"
-            v-shared-tooltip="props.item.installed.map(v => basename(v.path)).join(', ')"
+            v-shared-tooltip="props.item.installed.map((v) => basename(v.path)).join(', ')"
             size="15"
             color="red"
           >
@@ -111,9 +105,7 @@
             density="comfortable"
             @click.stop="onSettingClick"
           >
-            <v-icon size="15">
-              settings
-            </v-icon>
+            <v-icon size="15"> settings </v-icon>
           </v-btn>
         </template>
         <template v-else-if="dense && !slots.append">
@@ -126,7 +118,11 @@
 
     <template v-if="!dense" #subtitle>
       <div class="market-item__description">
-        <template v-if="typeof descriptionTextOrObject === 'object' || descriptionTextOrObject?.includes('§')">
+        <template
+          v-if="
+            typeof descriptionTextOrObject === 'object' || descriptionTextOrObject?.includes('§')
+          "
+        >
           <TextComponent :source="descriptionTextOrObject" />
         </template>
         <template v-else>
@@ -134,16 +130,10 @@
         </template>
       </div>
       <div class="invisible-scroll flex gap-2 mt-1 market-item__tags">
-        <slot
-          v-if="slots.labels"
-          name="labels"
-        />
+        <slot v-if="slots.labels" name="labels" />
         <template v-else>
           <template v-for="(tag, i) of tags" :key="i">
-            <v-divider
-              v-if="i > 0"
-              vertical
-            />
+            <v-divider v-if="i > 0" vertical />
             <div class="flex items-center flex-grow-0">
               <v-icon
                 v-if="tag.icon"
@@ -181,7 +171,7 @@ import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
 import { ProjectEntry, ProjectFile } from '@/util/search'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedCount, getExpectedSize } from '@/util/size'
 import { getSWRV } from '@/util/swrvGet'
 import { Ref } from 'vue'
 import { Resource } from '@xmcl/resource'
@@ -215,10 +205,18 @@ const icon = ref(undefined as undefined | string)
 const title = ref(undefined as undefined | string)
 const description = ref(undefined as undefined | string)
 const downloadCount = ref(undefined as undefined | number)
+const favoriteCount = ref(undefined as undefined | number)
 const followerCount = ref(undefined as undefined | number)
 const { open } = useContextMenu()
 
-const descriptionTextOrObject = computed(() => props.item.localizedDescription || description.value || props.item.description || props.item.descriptionTextComponent || '')
+const descriptionTextOrObject = computed(
+  () =>
+    props.item.localizedDescription ||
+    description.value ||
+    props.item.description ||
+    props.item.descriptionTextComponent ||
+    '',
+)
 const hasDuplicate = computed(() => props.noDuplicate && props.item.installed.length > 1)
 
 const { isEnabled } = inject(kLocalizedContent, useLocalizedContentControl())
@@ -240,7 +238,8 @@ function onDragStart(e: DragEvent) {
   e.dataTransfer!.effectAllowed = 'move'
   e.dataTransfer?.setData('id', props.item.id)
   const installedFile = props.item.installed?.[0] as any
-  const fn = installedFile?.fileName || (installedFile?.path ? basename(installedFile.path) : undefined)
+  const fn =
+    installedFile?.fileName || (installedFile?.path ? basename(installedFile.path) : undefined)
   if (fn) {
     e.dataTransfer?.setData('fileName', fn)
   }
@@ -248,15 +247,16 @@ function onDragStart(e: DragEvent) {
     e.dataTransfer!.setDragImage(iconImage.value, 0, 0)
   }
 }
-function onDragEnd(e: DragEvent) {
-}
+function onDragEnd(e: DragEvent) {}
 function onDrop(e: DragEvent) {
   dragover.value = 0
   const files = e.dataTransfer?.files
   if (props.droppable && files && files.length > 0) {
     e.preventDefault()
     e.stopPropagation()
-    const paths = Array.from(files).map((f) => (f as any).path as string).filter(Boolean)
+    const paths = Array.from(files)
+      .map((f) => (f as any).path as string)
+      .filter(Boolean)
     if (paths.length > 0) {
       emit('drop-files', paths)
     }
@@ -279,44 +279,59 @@ function isFileDrag(e: DragEvent) {
   return Array.from(e.dataTransfer?.types ?? []).includes('Files')
 }
 
-watch(() => props.item, (newVal, old) => {
-  if (newVal && newVal.id !== old?.id) {
-    icon.value = undefined
-    title.value = undefined
-    description.value = undefined
-    downloadCount.value = undefined
-    followerCount.value = undefined
+watch(
+  () => props.item,
+  (newVal, old) => {
+    if (newVal && newVal.id !== old?.id) {
+      icon.value = undefined
+      title.value = undefined
+      description.value = undefined
+      downloadCount.value = undefined
+      favoriteCount.value = undefined
+      followerCount.value = undefined
 
-    // Optimize: only fetch online details if icon or description is not already provided locally
-    if (!newVal.curseforge && !newVal.modrinth && (!newVal.icon || (!newVal.description && !newVal.localizedDescription))) {
-      const { curseforgeProjectId, modrinthProjectId } = newVal
-      if (modrinthProjectId) {
-        getSWRV(getModrinthProjectModel(ref(modrinthProjectId)), config).then((project) => {
-          if (project) {
-            icon.value = project.icon_url
-            title.value = project.title
-            description.value = project.description
-            downloadCount.value = project.downloads
-            followerCount.value = project.followers
-          }
-        })
-      } else if (curseforgeProjectId) {
-        getSWRV(getCurseforgeProjectModel(ref(curseforgeProjectId)), config).then((project) => {
-          if (project) {
-            icon.value = project.logo?.url
-            title.value = project.name
-            description.value = project.summary
-            downloadCount.value = project.downloadCount
-            followerCount.value = project.thumbsUpCount
-          }
-        })
+      // Optimize: only fetch online details if icon or description is not already provided locally
+      if (
+        !newVal.curseforge &&
+        !newVal.modrinth &&
+        (!newVal.icon || (!newVal.description && !newVal.localizedDescription))
+      ) {
+        const { curseforgeProjectId, modrinthProjectId } = newVal
+        if (modrinthProjectId) {
+          getSWRV(getModrinthProjectModel(ref(modrinthProjectId)), config).then((project) => {
+            if (project) {
+              icon.value = project.icon_url
+              title.value = project.title
+              description.value = project.description
+              downloadCount.value = project.downloads
+              followerCount.value = project.followers
+            }
+          })
+        } else if (curseforgeProjectId) {
+          getSWRV(getCurseforgeProjectModel(ref(curseforgeProjectId)), config).then((project) => {
+            if (project) {
+              icon.value = project.logo?.url
+              title.value = project.name
+              description.value = project.summary
+              downloadCount.value = project.downloadCount
+              favoriteCount.value = project.favoriteCount
+            }
+          })
+        }
       }
     }
-  }
-}, { immediate: true })
+  },
+  { immediate: true },
+)
 const { t } = useI18n()
 
-const tooltip = computed(() => props.hasUpdate ? t('mod.hasUpdate') : (typeof descriptionTextOrObject.value === 'string' ? descriptionTextOrObject.value.trim() : descriptionTextOrObject.value?.text) || props.item.title.trim())
+const tooltip = computed(() =>
+  props.hasUpdate
+    ? t('mod.hasUpdate')
+    : (typeof descriptionTextOrObject.value === 'string'
+        ? descriptionTextOrObject.value.trim()
+        : descriptionTextOrObject.value?.text) || props.item.title.trim(),
+)
 const onSettingClick = (event: MouseEvent) => {
   const button = event.target as any // Get the button element
   const rect = button.getBoundingClientRect() // Get the position of the button
@@ -349,13 +364,20 @@ const tags = computed(() => {
   if (downloadCount.value || props.item.downloadCount) {
     tags.push({
       icon: 'file_download',
-      text: getExpectedSize(downloadCount.value || props.item.downloadCount || 0, ''),
+      text: getExpectedCount(downloadCount.value || props.item.downloadCount || 0),
+    })
+  }
+  if (favoriteCount.value || props.item.favoriteCount) {
+    tags.push({
+      icon: 'star_rate',
+      color: 'orange',
+      text: (favoriteCount.value || props.item.favoriteCount || 0).toString(),
     })
   }
   if (followerCount.value || props.item.followerCount) {
     tags.push({
-      icon: 'star_rate',
-      color: 'orange',
+      icon: 'favorite',
+      color: 'red',
       text: (followerCount.value || props.item.followerCount || 0).toString(),
     })
   }
@@ -402,7 +424,6 @@ const onInstall = async () => {
     }, 1000)
   }
 }
-
 </script>
 
 <style scoped>

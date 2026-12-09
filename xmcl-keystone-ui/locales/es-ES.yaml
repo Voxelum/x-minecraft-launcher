@@ -295,6 +295,7 @@ create: Crear
 curseforge:
   category: Categoría
   createdDate: Fecha de creación
+  favorites: Favoritos
   lastUpdate: Última Fecha de Actualización
   releasedDate: Fecha de lanzamiento
 curseforgeCategory:
@@ -357,13 +358,13 @@ dependencies:
   optional: Opcional
   required: Requerida
 dataMigration:
-  apply: Aplicar Configuración
+  apply: Iniciar migración
   placeholder: Haga clic aquí para seleccionar el directorio
-  setRootCause: ¡Perderá sus datos (Mapas, Paquetes de Recursos, Mods) si cierra el Launcher en este proceso!
-  setRootDescription: Esto cambiará la carpeta de datos raíz de este launcher y Minecraft.
-  setRootTitle: Establecer en una nueva ubicación de almacenamiento
+  setRootCause: ¡Perderás tus datos (mapas, paquetes de recursos y mods) si cierras el launcher durante la migración!
+  setRootDescription: Esto cambiará la ubicación de almacenamiento del launcher.
+  setRootTitle: Cambiar ubicación de almacenamiento
   unknownError: ¡Error Desconocido! Vuelva a intentarlo o comuníquese con el desarrollador.
-  waitReload: Migrando datos. Por favor, no cierres el Launcher o perderás tus datos.
+  waitReload: Migrando datos... No cierres el launcher o perderás tus datos.
 delete:
   name: Eliminar {name}
   'no': 'No'
@@ -511,12 +512,12 @@ commandPalette:
   empty: Escribe para buscar.
   noResults: Sin resultados.
   searching: Buscando…
-  hintNavigate: navegar
-  hintInvoke: ejecutar
-  hintEnter: entrar
-  hintBack: atrás
-  hintClose: cerrar
-  hintAskAgent: preguntar al Agente
+  hintNavigate: Navegar
+  hintInvoke: Ejecutar
+  hintEnter: Entrar
+  hintBack: Atrás
+  hintClose: Cerrar
+  hintAskAgent: Preguntar al Agente
 feedback:
   channel: Canales
   description: Encontré un error o quiero hacer una sugerencia
@@ -554,6 +555,7 @@ gameType:
   survival: Modo Supervivencia
 help: Ayuda
 home: Inicio
+import: Importar
 importModpack:
   fromFileSubtitle: Elige un archivo .zip o .mrpack
   fromUrl: Desde un enlace / URL...
@@ -681,20 +683,20 @@ instanceAge:
   threeDay: En Tres Días
   today: Hoy
 instanceAutoGroup:
-  title: "Clasificar automáticamente en carpetas"
-  subtitle: "Elige cómo organizar tus instancias en la barra lateral y «Mis cosas»"
-  autoRouteTitle: "Clasificar automáticamente nuevas instancias al crear / descargar"
-  autoRouteDescription: "Los modpacks recién importados o descargados se colocarán automáticamente en la carpeta correspondiente."
-  strategySection: "Estrategia de agrupación"
-  byModloader: "Por cargador de mods"
-  byModloaderDescription: "Agrupar instancias por Forge, Fabric, NeoForge, Quilt, Vanilla y Bedrock."
-  byVersion: "Por versión de Minecraft"
-  byVersionDescription: "Agrupar instancias por generación de versión, las más nuevas primero."
-  bySource: "Por plataforma y fuente"
-  bySourceDescription: "Agrupar instancias por Modrinth, CurseForge, FTB, Servidores o Personalizado."
-  active: "Activo"
-  ungroupAll: "Desagrupar todo"
-  sortAllNow: "Clasificar todo ahora"
+  title: 'Clasificar automáticamente en carpetas'
+  subtitle: 'Elige cómo organizar tus instancias en la barra lateral y «Mis cosas»'
+  autoRouteTitle: 'Clasificar automáticamente nuevas instancias al crear / descargar'
+  autoRouteDescription: 'Los modpacks recién importados o descargados se colocarán automáticamente en la carpeta correspondiente.'
+  strategySection: 'Estrategia de agrupación'
+  byModloader: 'Por cargador de mods'
+  byModloaderDescription: 'Agrupar instancias por Forge, Fabric, NeoForge, Quilt, Vanilla y Bedrock.'
+  byVersion: 'Por versión de Minecraft'
+  byVersionDescription: 'Agrupar instancias por generación de versión, las más nuevas primero.'
+  bySource: 'Por plataforma y fuente'
+  bySourceDescription: 'Agrupar instancias por Modrinth, CurseForge, FTB, Servidores o Personalizado.'
+  active: 'Activo'
+  ungroupAll: 'Desagrupar todo'
+  sortAllNow: 'Clasificar todo ahora'
 
 instanceDiscover:
   gameFolder: Descubre {count} carpetas de juegos
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: Galería
   gameVersions:
     name: Versiones del Juego
+    snapshots: Versiones snapshot
+    releases: Versiones estables
+    oldVersions: Versiones alfa / beta (anteriores a 1.0)
   headers:
     status: Estadísticas
     support: Soporta
@@ -1365,6 +1370,7 @@ modrinth:
     name: Cargadores de Mods
   modpackSource:
     source: Fuente
+  otherVersions: Otras versiones
   projectId: ID del Proyecto
   projectMembers: Miembros del Proyecto
   projectType:
@@ -1460,7 +1466,7 @@ multiplayer:
   initiateConnection: Iniciar conexión
   joinConnection: Si tu par ya ha iniciado una conexión, debes Unirte a la Conexión.
   joinManual: Unirse
-  joinOrCreateGroup: Unirse/Crear grupo
+  joinOrCreateGroup: Unirse / Crear grupo
   joinOrCreateGroupHint: Obtén el ID de grupo de tus amigos o crea un grupo
   kernel: Núcleo P2P
   kernelDescription: Usa WebRTC nativo o node-datachannel. Cambia esto solo si tu conexión p2p bloquea la ventana del lanzador.
@@ -1706,6 +1712,7 @@ screenshots:
   searchPlaceholder: Buscar por nombre...
   noSearchResults: No se encontraron capturas coincidentes
   noSearchResultsHint: Prueba ajustando tu término de búsqueda
+  showInFolder: Mostrar en la carpeta
   sort: Ordenar
   sortDateDesc: Más recientes primero
   sortDateAsc: Más antiguas primero
@@ -1939,10 +1946,10 @@ server:
   versionHint: La Versión de Minecraft para hacer ping
   worldPreserve: Conservar mundo de destino
 serverStatus:
-  nohost: §4¡No se puede encontrar el anfitrión!
+  nohost: ¡No se puede encontrar el anfitrión!
   ping: Realizando ping...
-  refuse: §4¡El servidor lo ha rechazado!
-  timeout: §4¡Conexión al servidor agotada!
+  refuse: ¡El servidor lo ha rechazado!
+  timeout: ¡Conexión al servidor agotada!
 setting:
   aboutLauncherNotice: NO ES UN PRODUCTO OFICIAL DE MINECRAFT. NO ESTÁ APROBADO POR MOJANG O MICROSOFT NI ASOCIADO CON ELLOS.
   themeStore:
@@ -2010,9 +2017,9 @@ setting:
   backgroundVideoDescription: selecciona o borra el video
   backgroundVideoUrl: URL del vídeo
   backgroundVideoUrlPlaceholder: Ingrese la URL HTTP/HTTPS para el video
-  backgroundVideoVolume: Volumen
-  backgroundVideoVolumeDescription: arrastra para ajustar el volumen
-  browseRoot: Navegar
+  backgroundVideoVolume: Volumen del vídeo
+  backgroundVideoVolumeDescription: Arrastra para ajustar el volumen del vídeo
+  changeRootLocation: Cambiar
   checkUpdate: Comprobar Actualización
   customCss:
     advancedDescription: Sobrescribe el estilo actual del lanzador con tu propio CSS.
@@ -2028,8 +2035,11 @@ setting:
     warning: El CSS personalizado te permite personalizar cualquier aspecto del lanzador. Ten cuidado al pegar CSS de fuentes no confiables, ya que puede modificar el diseño de la interfaz.
   colorTheme:
     appBarColor: Color de la Barra de Aplicaciones
+    borderColor: Color del borde
     backgroundColor: Color de Fondo
     cardColor: Color de Tarjeta
+    dialogColor: Color del cuadro de diálogo
+    fontColor: Color de la fuente
     description: Cambiar los colores en el tema
     errorColor: Color de Error
     name: Color y desenfoque del tema
@@ -2094,12 +2104,14 @@ setting:
     focus: Diseño de Enfoque
   layoutDescription: Elige tu estilo de interfaz preferido
   layoutTitle: Diseño de Interfaz
+  expandNewInstances: 'Abrir nuevas instancias en vista ampliada'
+  expandNewInstancesDescription: 'Las nuevas instancias se abren con el panel ampliado. Los diseños de las instancias existentes no cambian.'
   livePreview: Vista previa en vivo
   linuxEnableDedicatedGPUOptimization: Asignación de un procesador gráfico dedicado
   linuxEnableDedicatedGPUOptimizationDescription: Esta opción asigna una GPU dedicada al proceso de Minecraft.
   linuxTitlebar: Barra de Título Nativa en Linux
   linuxTitlebarDescription: Usar la barra de título nativa de Linux para el lanzador
-  location: Ubicación del Almacenamiento
+  location: Ubicación de almacenamiento
   manualUpdateHint: La versión no se puede actualizar automáticamente. Vuelve a descargar el lanzador desde el sitio web oficial.
   maunalUpdateHint: |-
     La versión no se puede actualizar automáticamente.
@@ -2134,13 +2146,15 @@ setting:
   resetAllSettingsSuccess: Toda la configuración ha sido restablecida. El lanzador se reiniciará.
   resetSettingsError: 'Error al restablecer la configuración: {error}'
   resetToDefault: Restablecer a los Valores Predeterminados
+  resetTheme: Restablecer tema
+  resetThemeConfirm: ¿Restablecer los colores y los ajustes de desenfoque del tema a sus valores predeterminados? Los demás ajustes del tema no cambiarán.
   select: seleccionar
   settingsExported: Configuración exportada exitosamente
   settingsImportError: Error al importar la configuración. Por favor, verifica el formato del archivo.
   settingsImported: Configuración importada exitosamente
   settingsReloadHint: El launcher se reiniciará para aplicar toda la configuración.
   showNewsHeader: Mostrar escaparate de noticias
-  showRoot: Mostrar
+  showRootLocation: Mostrar
   sidebarAlign: Alineación de la barra lateral
   sidebarAutoHide: Ocultar barra lateral automáticamente
   sidebarAutoHideHint: Oculta automáticamente la barra lateral cuando el ratón se aleja
@@ -2152,6 +2166,73 @@ setting:
   sidebarShowOnlyPinnedHint: Mostrar solo las instancias fijadas en la barra lateral
   sidebarStyle: Estilo de la barra lateral
   sidebarStyleHint: Elige el estilo de apariencia de la barra lateral
+  sidebarTabLayout: Diseño
+  sidebarTabItems: Elementos y orden
+  sidebarTabTools: Herramientas adicionales
+  sidebarPosLeft: Izquierda
+  sidebarPosRight: Derecha
+  sidebarPosTop: Arriba
+  sidebarPosBottom: Abajo
+  sidebarIconShape: Forma de los iconos
+  sidebarShapeRounded: Redondeado
+  sidebarShapeCircle: Circular
+  sidebarShapeSquare: Cuadrado
+  sidebarCompact: Modo compacto
+  sidebarCompactHint: Usa una barra lateral más estrecha con menor espacio entre iconos
+  sidebarShowDividers: Mostrar separadores
+  sidebarShowDividersHint: Muestra líneas separadoras entre las secciones de la barra lateral
+  sidebarShowInstances: Mostrar lista de instancias
+  sidebarShowInstancesHint: Muestra tus instancias y carpetas directamente en la barra lateral
+  sidebarShowAddInstance: Mostrar botón de añadir instancia
+  sidebarShowAddInstanceHint: Muestra el botón rápido de crear instancia (+) en la barra lateral
+  sidebarNotchStyle: Estilo de anclaje de la muesca
+  sidebarNotchFloating: Flotante
+  sidebarNotchAttached: Acoplado al borde
+  sidebarNotchShowTrigger: Mostrar indicador de borde
+  sidebarNotchShowTriggerHint: Muestra una píldora sutil en el borde cuando la barra lateral con muesca está oculta
+  sidebarNotchHideDelay: Retraso de ocultación automática
+  sidebarNotchMaxInstances: Instancias visibles
+  sidebarAlwaysVisible: Siempre visible
+  sidebarDragHint: Arrastra elementos aquí o directamente en la barra lateral para reordenarlos o moverlos entre secciones. Configuración siempre permanece visible.
+  sidebarDragNotchHint: Arrastra para mover libremente o suelta cerca de un borde para acoplar
+  sidebarSectionTop: Sección superior
+  sidebarSectionBottom: Sección inferior
+  sidebarMoveUp: Subir
+  sidebarMoveDown: Bajar
+  sidebarSwapSection: Mover a la otra sección
+  sidebarHideItem: Ocultar de la barra lateral
+  sidebarCustomize: Personalizar barra lateral
+  sidebarLockLayout: Bloquear diseño
+  sidebarUnlockLayout: Desbloquear diseño
+  sidebarLayoutLocked: Diseño bloqueado
+  sidebarLayoutUnlocked: Arrastrar y soltar activo
+  sidebarFlipOrientation: Invertir orientación
+  sidebarDockToEdge: Acoplar al borde
+  sidebarIconSize: Tamaño de iconos
+  sidebarItemGap: Espacio entre iconos
+  sidebarCornerRadius: Radio de esquinas
+  sidebarIndicatorStyle: Indicador activo
+  sidebarIndicatorPill: Píldora
+  sidebarIndicatorGlow: Resplandor
+  sidebarIndicatorBar: Barra lateral
+  sidebarIndicatorNone: Ninguno
+  sidebarHoverEffect: Animación al pasar el ratón
+  sidebarHoverNone: Ninguna
+  sidebarHoverScale: Acercar
+  sidebarHoverLift: Elevar
+  sidebarShowBorder: Borde de cristal
+  sidebarShowBorderHint: Añade un sutil borde translúcido alrededor de la barra lateral
+  sidebarAutoHideShortcutHint: Ocultar automáticamente al alejar el ratón (Alt+S para asomar)
+  sidebarExport: Exportar
+  sidebarExportCopied: Copiado
+  sidebarImport: Importar
+  sidebarImportPlaceholder: Pega aquí la configuración JSON exportada de la barra lateral...
+  sidebarImportHint: Pega una configuración JSON exportada previamente para aplicarla
+  sidebarImportInvalid: Configuración JSON de la barra lateral no válida
+  sidebarImportApply: Aplicar
+  sidebarCategoryAll: Todo
+  sidebarCategoryInstance: Instancia
+  sidebarCategoryUtility: Utilidades
   streamerMode: Modo de transmisión
   streamerModeDescription: Esto ocultará su información privada, como el correo electrónico, en el iniciador.
   theme:
@@ -2209,8 +2290,8 @@ setting:
   appImageSelfMode: Autogestionado por XMCL (yo controlo este AppImage)
   appImageAutoDownload: Descargar actualizaciones automáticamente
   appImageAutoInstall: Instalar actualizaciones descargadas al salir
-  appImageExternalUpdateHint: Si se instaló mediante Shelly u otro gestor, actualice allí y conserve el modo externo. De lo contrario, reemplace el AppImage usted mismo en su ruta existente. XMCL no descarga ni instala actualizaciones en modo externo.
-  appImageSelfUpdateHint: Elija autogestionado solo para un AppImage que gestione usted mismo. Las actualizaciones integradas requieren una ruta absoluta sin número de versión en el nombre de archivo (por ejemplo xmcl.AppImage). Si contiene una versión como 0.73.0, cierre XMCL y cambie el nombre del archivo.
+  appImageExternalUpdateHint: Si se instaló mediante un gestor de aplicaciones, actualice allí y mantenga el modo externo. De lo contrario, sustituya usted mismo el AppImage en su ruta actual. En modo externo, XMCL no descarga ni instala actualizaciones, ni modifica los registros del gestor de aplicaciones ni las entradas de escritorio.
+  appImageSelfUpdateHint: Elija la autogestión solo para un AppImage que gestione usted mismo y no un gestor de aplicaciones. Las actualizaciones integradas requieren una ruta absoluta al AppImage sin número de versión en el nombre del archivo (por ejemplo, xmcl.AppImage). Si el nombre contiene una versión como 0.73.0, cierre XMCL, cambie usted mismo el nombre del archivo, actualice su entrada de escritorio para usar esa ruta estable y vuelva a iniciar la aplicación. Hasta entonces, las actualizaciones serán manuales. XMCL no cambiará el nombre de los archivos por usted. Después de cambiar de modo, busque actualizaciones de nuevo.
 settingLabel:
   global: Global
   globalHint: Esta configuración seguirá la configuración global
@@ -2280,6 +2361,8 @@ shaderPack:
     writtenTo: "Se creó {file} en {dir} con {count} traducciones nuevas"
     disclosure: "Al iniciar, se enviarán las entradas de idioma faltantes del paquete de shaders a tu proveedor de IA configurado. El archivo original no se modifica. Selecciona el ZIP traducido en el juego para usarlo. Volver a traducir sobrescribirá la copia con el mismo nombre."
 shared:
+  collapse: Contraer
+  expand: Expandir
   defaultOption: Predeterminado
   pressKeyCombination: Pulsa una combinación de teclas...
   add: Añadir
@@ -2318,6 +2401,7 @@ shared:
   search: Buscar
   select: "Seleccionar"
   server: Servidor
+  showInFolder: Mostrar en la carpeta
   skipForNow: Saltar por ahora
   upgrade: Actualizar
   'yes': Sí
@@ -2369,6 +2453,8 @@ task:
     queued: Puesto en cola
     running: Conexión en ejecución
     size: cuenta total
+    hosts: Hosts de conexión
+    speed: Velocidad
   connections: Conexiones de red
   empty: No hay Tareas en Ejecución
   failed: Fallida
@@ -2781,12 +2867,12 @@ migrateMinecraft:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Entrar en el modo Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

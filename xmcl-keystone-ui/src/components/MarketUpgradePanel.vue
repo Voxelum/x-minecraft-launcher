@@ -1,6 +1,6 @@
 <template>
   <v-card
-    class="market-upgrade-card rounded-xl border border-white/10 bg-white/[0.02] p-4 mb-4"
+    class="market-upgrade-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 mb-4"
     elevation="0"
   >
     <div class="flex items-center text-sm font-semibold mb-3 gap-2">
@@ -59,7 +59,7 @@
       </template>
     </SettingItem>
     <slot name="extra" />
-    <div class="flex items-center gap-2 mt-4 pt-3 border-t border-white/10">
+    <div class="flex items-center gap-2 mt-4 pt-3 border-t border-[var(--color-border)]">
       <v-btn
         :loading="refreshing"
         variant="tonal"

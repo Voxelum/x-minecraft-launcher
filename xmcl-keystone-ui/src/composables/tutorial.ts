@@ -82,8 +82,10 @@ export function useTutorialModel() {
       popoverOffset: 12,
       animate: true,
       allowClose: true,
+      onDestroyed: () => document.removeEventListener('scroll', driverObj.refresh, true),
       steps: activeSteps,
     })
+    document.addEventListener('scroll', driverObj.refresh, true)
     driverObj.drive()
   }
 

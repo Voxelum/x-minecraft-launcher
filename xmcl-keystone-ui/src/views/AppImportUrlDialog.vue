@@ -2,31 +2,41 @@
   <v-dialog
     v-model="isShownDialog"
     max-width="560"
-    transition="fade-transition"
+    transition="dialog-transition"
     :persistent="versionLoading"
   >
     <!-- Step 1: Modpack URL Input -->
-    <v-card v-if="dialogStep === 'input'" class="p-5 flex flex-col">
+    <v-card v-if="dialogStep === 'input'" class="flex flex-col">
       <v-card-title class="shrink-0 flex items-center gap-3 px-2 pt-1 pb-2">
-        <div class="surface-rounded-item w-10 h-10 flex items-center justify-center bg-primary/15 text-primary">
+        <div
+          class="surface-rounded-item w-10 h-10 flex items-center justify-center bg-primary/15 text-primary"
+        >
           <v-icon size="24">link</v-icon>
         </div>
+
         <div class="flex flex-col">
           <span class="text-base font-bold">{{ t('importModpack.name') }}</span>
-          <span class="text-xs opacity-60 font-normal">{{ t('importModpack.fromUrlSubtitle') }}</span>
+          <span class="text-xs opacity-60 font-normal">{{
+            t('importModpack.fromUrlSubtitle')
+          }}</span>
         </div>
       </v-card-title>
+
+      <v-divider class="mx-4 mb-n3" />
+
       <v-card-text class="min-h-0 overflow-y-auto px-2 py-3">
-        <p class="text-sm opacity-80 mb-3">
+        <p class="text-sm opacity-80">
           {{ t('importModpack.fromUrlDescription') }}
         </p>
+
         <v-text-field
           v-model="modpackUrl"
+          class="mt-3"
           placeholder="https://..."
           :aria-label="t('importModpack.fromUrlDescription')"
           :error-messages="urlError"
           :loading="urlLoading"
-          variant="filled"
+          variant="outlined"
           density="comfortable"
           :disabled="urlLoading"
           clearable
@@ -37,6 +47,7 @@
           <template #prepend-inner>
             <v-icon size="20" class="opacity-60">travel_explore</v-icon>
           </template>
+
           <template #append-inner>
             <v-btn
               icon
@@ -52,10 +63,14 @@
           </template>
         </v-text-field>
       </v-card-text>
+
+      <v-divider class="mx-4" />
+
       <v-card-actions class="shrink-0 justify-end gap-2 px-2 pb-1">
-        <v-btn variant="text" rounded="pill" @click="closeAll">
+        <v-btn variant="text" rounded="pill" class="!px-4" @click="closeAll">
           {{ t('shared.cancel') }}
         </v-btn>
+
         <v-btn
           color="primary"
           variant="elevated"
@@ -72,32 +87,49 @@
     </v-card>
 
     <!-- Step 2: Version Select Dialog -->
-    <v-card v-else class="p-5 flex flex-col">
+    <v-card v-else class="flex flex-col">
       <v-card-title class="shrink-0 flex items-center gap-3 px-2 pt-1 pb-2">
-        <div class="surface-rounded-item w-10 h-10 shrink-0 flex items-center justify-center bg-primary/15 text-primary">
+        <div
+          class="surface-rounded-item w-10 h-10 shrink-0 flex items-center justify-center bg-primary/15 text-primary"
+        >
           <v-icon size="24" :icon="selectedSourceIcon" />
         </div>
+
         <div class="flex flex-col min-w-0">
           <span class="text-base font-bold">{{ t('importModpack.selectVersion') }}</span>
           <span class="text-xs opacity-60 font-normal truncate">{{ selectedProjectName }}</span>
         </div>
       </v-card-title>
+
+      <v-divider class="mx-4 mb-n3" />
+
       <v-card-text class="min-h-0 overflow-y-auto px-2 py-3">
-        <p class="text-sm opacity-80 mb-3">
+        <p class="text-sm opacity-80">
           {{ t('importModpack.selectVersionDescription', { name: selectedProjectName }) }}
         </p>
+
         <v-select
           v-model="selectedVersionId"
+          class="mt-4"
           :items="availableVersions"
           item-title="title"
           item-value="id"
           :label="t('importModpack.selectVersion')"
           :disabled="versionLoading"
           :error-messages="urlError"
-          variant="filled"
+          :menu-props="{
+            contentClass: 'v-select__content dialog-themed-menu',
+          }"
+          variant="outlined"
           density="comfortable"
           hide-details="auto"
-        />
+        >
+          <template #item="{ props: { ref: itemRef, ...props } }">
+            <div :ref="itemRef as VNodeRef" class="py-1">
+              <v-list-item v-bind="props" role="option" class="select-none" />
+            </div>
+          </template>
+        </v-select>
 
         <!-- Netdisk notice if version is hosted on a cloud disk -->
         <v-alert
@@ -111,19 +143,39 @@
             <v-icon size="16">cloud_download</v-icon>
             {{ t('importModpack.netdiskTitle') }}
           </div>
+
           <div class="opacity-80 leading-relaxed">
             {{ t('importModpack.netdiskDescription') }}
           </div>
         </v-alert>
       </v-card-text>
+
+      <v-divider class="mx-4" />
+
       <v-card-actions class="shrink-0 justify-end gap-2 px-2 pb-1">
-        <v-btn variant="text" rounded="pill" :disabled="versionLoading" @click="dialogStep = 'input'; urlError = ''">
+        <v-btn
+          variant="text"
+          rounded="pill"
+          class="!px-4"
+          :disabled="versionLoading"
+          @click="((dialogStep = 'input'), (urlError = ''))"
+        >
           <v-icon start size="16">arrow_back</v-icon>
           {{ t('shared.back') }}
         </v-btn>
-        <v-btn variant="text" rounded="pill" :disabled="versionLoading" @click="closeAll">
+
+        <v-spacer />
+
+        <v-btn
+          variant="text"
+          rounded="pill"
+          class="!px-4"
+          :disabled="versionLoading"
+          @click="closeAll"
+        >
           {{ t('shared.cancel') }}
         </v-btn>
+
         <v-btn
           color="primary"
           variant="elevated"
@@ -133,7 +185,9 @@
           :disabled="!selectedVersionId || versionLoading"
           @click="confirmVersionSelect"
         >
-          <v-icon start class="!ml-0">{{ isSelectedVersionNetdisk ? 'open_in_new' : 'download' }}</v-icon>
+          <v-icon start class="!ml-0">{{
+            isSelectedVersionNetdisk ? 'open_in_new' : 'download'
+          }}</v-icon>
           {{ isSelectedVersionNetdisk ? t('importModpack.openNetdisk') : t('shared.install') }}
         </v-btn>
       </v-card-actions>
@@ -142,13 +196,26 @@
 </template>
 
 <script lang="ts" setup>
+import type { VNodeRef } from 'vue'
 import { useDialog } from '@/composables/dialog'
 import { InstanceInstallDialog } from '@/composables/instanceUpdate'
 import { ImportUrlDialogKey, isXmclSharedProfileUrl } from '@/composables/modpackPaste'
-import { getModpackProviderPath, parseModpackUrlInput, routeModpackUrlInput } from '@/composables/modpackUrlInput'
+import {
+  getModpackProviderPath,
+  parseModpackUrlInput,
+  routeModpackUrlInput,
+} from '@/composables/modpackUrlInput'
 import { useModpackInstaller, useModpackFinishInstall } from '@/composables/modpackInstaller'
 import { useService } from '@/composables'
-import { BaseServiceKey, MarketType, ModpackServiceKey, InstanceInstallServiceKey, InstanceServiceKey, SharedProfileServiceKey, type SharedProfilePayload } from '@xmcl/runtime-api'
+import {
+  BaseServiceKey,
+  MarketType,
+  ModpackServiceKey,
+  InstanceInstallServiceKey,
+  InstanceServiceKey,
+  SharedProfileServiceKey,
+  type SharedProfilePayload,
+} from '@xmcl/runtime-api'
 import { clientCurseforgeV1, clientModrinthV2 } from '@/util/clients'
 import { useNotifier } from '@/composables/notifier'
 import { injection } from '@/util/inject'
@@ -172,7 +239,8 @@ const { fetchSharedProfile, resolveSharedProfile } = useService(SharedProfileSer
 const { show: showInstallDialog } = useDialog(InstanceInstallDialog)
 const installModpack = useModpackInstaller()
 const finishModpackInstall = useModpackFinishInstall()
-const { getInstanceLock, getInstallInstruction, handleInstallInstruction } = injection(kInstanceVersionInstall)
+const { getInstanceLock, getInstallInstruction, handleInstallInstruction } =
+  injection(kInstanceVersionInstall)
 const { all: javas } = injection(kJavaContext)
 
 // Dialog states
@@ -187,7 +255,9 @@ const selectedProjectName = ref('')
 const selectedVersionId = ref<number | string | undefined>(undefined)
 const availableVersions = ref<{ id: number | string; title: string; raw?: any }[]>([])
 const selectedMarketType = ref<MarketType>(MarketType.Modrinth)
-const selectedSource = ref<'modrinth' | 'curseforge' | 'atlauncher' | 'bbsmc' | 'github' | 'technic' | 'xmcl-profile' | 'url'>('url')
+const selectedSource = ref<
+  'modrinth' | 'curseforge' | 'atlauncher' | 'bbsmc' | 'github' | 'technic' | 'xmcl-profile' | 'url'
+>('url')
 const versionLoading = ref(false)
 let revision = 0
 
@@ -211,7 +281,9 @@ const xmclProfileData = ref<SharedProfilePayload | null>(null)
 
 function isNetdiskUrl(url?: string): boolean {
   if (!url) return false
-  return /pan\.quark\.cn|pan\.baidu\.com|123pan\.com|123684\.com|lanzou|sharepoint|drive\.google\.com\/drive/i.test(url)
+  return /pan\.quark\.cn|pan\.baidu\.com|123pan\.com|123684\.com|lanzou|sharepoint|drive\.google\.com\/drive/i.test(
+    url,
+  )
 }
 
 function resolveAtlDownloadUrl(url: string): string {
@@ -237,13 +309,20 @@ const isSelectedVersionNetdisk = computed(() => {
 
 const selectedSourceIcon = computed(() => {
   switch (selectedSource.value) {
-    case 'modrinth': return 'xmcl:modrinth'
-    case 'curseforge': return 'xmcl:curseforge'
-    case 'atlauncher': return 'rocket_launch'
-    case 'bbsmc': return 'forum'
-    case 'github': return 'xmcl:github'
-    case 'technic': return 'xmcl:technic'
-    default: return 'folder_zip'
+    case 'modrinth':
+      return 'xmcl:modrinth'
+    case 'curseforge':
+      return 'xmcl:curseforge'
+    case 'atlauncher':
+      return 'rocket_launch'
+    case 'bbsmc':
+      return 'forum'
+    case 'github':
+      return 'xmcl:github'
+    case 'technic':
+      return 'xmcl:technic'
+    default:
+      return 'folder_zip'
   }
 })
 
@@ -303,19 +382,27 @@ const { isShown, show, hide } = useDialog(ImportUrlDialogKey, (param) => {
   }
 })
 
-watch(isShownDialog, (val) => {
-  if (!val) {
-    revision++
-    hide()
-  }
-}, { flush: 'sync' })
+watch(
+  isShownDialog,
+  (val) => {
+    if (!val) {
+      revision++
+      hide()
+    }
+  },
+  { flush: 'sync' },
+)
 
-watch(isShown, (val) => {
-  if (!val) {
-    revision++
-    isShownDialog.value = false
-  }
-}, { flush: 'sync' })
+watch(
+  isShown,
+  (val) => {
+    if (!val) {
+      revision++
+      isShownDialog.value = false
+    }
+  },
+  { flush: 'sync' },
+)
 
 async function confirmVersionSelect() {
   if (!selectedVersionId.value || versionLoading.value || urlLoading.value) return
@@ -362,20 +449,32 @@ async function confirmVersionSelect() {
         optifine: profile.runtime.optifine || '',
         labyMod: profile.runtime.labyMod || '',
       }
-      const newPath = await op.wait(createInstance({
-        name: profile.name,
-        runtime,
-        upstream,
-      }))
-      await op.wait(installInstanceFiles({
-        path: newPath,
-        files: resolved.files,
-        upstream,
-      }))
-      await op.wait(getInstanceLock(newPath).runExclusive(async () => {
-        const instruction = await getInstallInstruction(newPath, runtime, '', undefined, javas.value)
-        await handleInstallInstruction(instruction)
-      }))
+      const newPath = await op.wait(
+        createInstance({
+          name: profile.name,
+          runtime,
+          upstream,
+        }),
+      )
+      await op.wait(
+        installInstanceFiles({
+          path: newPath,
+          files: resolved.files,
+          upstream,
+        }),
+      )
+      await op.wait(
+        getInstanceLock(newPath).runExclusive(async () => {
+          const instruction = await getInstallInstruction(
+            newPath,
+            runtime,
+            '',
+            undefined,
+            javas.value,
+          )
+          await handleInstallInstruction(instruction)
+        }),
+      )
 
       selectedInstance.value = newPath
       if (router.currentRoute.value.path !== '/') {
@@ -395,11 +494,13 @@ async function confirmVersionSelect() {
     if (selectedSource.value === 'modrinth') {
       const selectedVer = availableVersions.value.find((v) => v.id === selectedVersionId.value)
       const projectId = (selectedVer?.raw as any)?.project_id || targetProjectName
-      await op.wait(installModpack({
-        market: MarketType.Modrinth,
-        projectId,
-        versionId: selectedVersionId.value as string,
-      }))
+      await op.wait(
+        installModpack({
+          market: MarketType.Modrinth,
+          projectId,
+          versionId: selectedVersionId.value as string,
+        }),
+      )
       closeAll()
       return
     }
@@ -408,11 +509,13 @@ async function confirmVersionSelect() {
     if (selectedSource.value === 'curseforge') {
       const selectedVer = availableVersions.value.find((v) => v.id === selectedVersionId.value)
       const modId = (selectedVer?.raw as any)?.modId
-      await op.wait(installModpack({
-        market: MarketType.CurseForge,
-        modId,
-        fileId: selectedVersionId.value as number,
-      }))
+      await op.wait(
+        installModpack({
+          market: MarketType.CurseForge,
+          modId,
+          fileId: selectedVersionId.value as number,
+        }),
+      )
       closeAll()
       return
     }
@@ -435,7 +538,8 @@ async function confirmVersionSelect() {
         minecraft: config.minecraft,
       }
       if (config.loader?.type === 'neoforge') {
-        runtime.neoForged = config.loader.metadata?.version || config.loader.metadata?.rawVersion || ''
+        runtime.neoForged =
+          config.loader.metadata?.version || config.loader.metadata?.rawVersion || ''
       } else if (config.loader?.type === 'forge') {
         runtime.forge = config.loader.metadata?.version || config.loader.metadata?.rawVersion || ''
       } else if (config.loader?.type === 'fabric') {
@@ -446,10 +550,16 @@ async function confirmVersionSelect() {
 
       // Collect mod files
       const modFiles: InstanceFile[] = (config.mods || [])
-        .filter((m: any) => m.client !== false && m.url && (m.type === 'mods' || !m.type) && (!m.optional || m.recommended || m.selected))
+        .filter(
+          (m: any) =>
+            m.client !== false &&
+            m.url &&
+            (m.type === 'mods' || !m.type) &&
+            (!m.optional || m.recommended || m.selected),
+        )
         .map((m: any) => ({
           path: `mods/${m.file || m.name + '.jar'}`,
-          hashes: m.md5 ? { md5: m.md5 } : (m.sha1 ? { sha1: m.sha1 } : {}),
+          hashes: m.md5 ? { md5: m.md5 } : m.sha1 ? { sha1: m.sha1 } : {},
           downloads: [resolveAtlDownloadUrl(m.url)],
           size: m.filesize,
         }))
@@ -457,27 +567,40 @@ async function confirmVersionSelect() {
       // Overrides have no modpack manifest and must never supply a guessed runtime.
       let overrides: InstanceFile[] = []
       if (config.configs && config.configs.filesize > 0) {
-        overrides = await op.wait(getModpackArchiveFiles(configUrl.replace(/Configs\.json$/, 'Configs.zip')))
+        overrides = await op.wait(
+          getModpackArchiveFiles(configUrl.replace(/Configs\.json$/, 'Configs.zip')),
+        )
       }
 
       const instanceName = `${packName} - ${versionStr}`
       const source = `${safeName}/${versionStr}`
-      const newPath = atlauncherInstallTarget.value?.source === source
-        ? atlauncherInstallTarget.value.path
-        : await op.wait(createInstance({ name: instanceName, runtime }))
+      const newPath =
+        atlauncherInstallTarget.value?.source === source
+          ? atlauncherInstallTarget.value.path
+          : await op.wait(createInstance({ name: instanceName, runtime }))
       atlauncherInstallTarget.value = { source, path: newPath }
       // Both layers belong to one install operation, not competing replacement locks.
       if (modFiles.length > 0 || overrides.length > 0) {
-        await op.wait(installInstanceFiles({
-          path: newPath,
-          oldFiles: [],
-          files: [...overrides, ...modFiles],
-        }))
+        await op.wait(
+          installInstanceFiles({
+            path: newPath,
+            oldFiles: [],
+            files: [...overrides, ...modFiles],
+          }),
+        )
       }
-      await op.wait(getInstanceLock(newPath).runExclusive(async () => {
-        const instruction = await getInstallInstruction(newPath, runtime, '', undefined, javas.value)
-        await handleInstallInstruction(instruction)
-      }))
+      await op.wait(
+        getInstanceLock(newPath).runExclusive(async () => {
+          const instruction = await getInstallInstruction(
+            newPath,
+            runtime,
+            '',
+            undefined,
+            javas.value,
+          )
+          await handleInstallInstruction(instruction)
+        }),
+      )
 
       selectedInstance.value = newPath
       if (router.currentRoute.value.path !== '/') {
@@ -497,7 +620,8 @@ async function confirmVersionSelect() {
     if (selectedSource.value === 'bbsmc' && bbsmcData.value) {
       const selectedVer = currentSelectedVersion.value
       const rawVer = selectedVer?.raw
-      const file = rawVer?.files?.find((file: { primary?: boolean }) => file.primary) || rawVer?.files?.[0]
+      const file =
+        rawVer?.files?.find((file: { primary?: boolean }) => file.primary) || rawVer?.files?.[0]
       const fileUrl = (file?.url as string) || ''
       const diskUrl = rawVer?.disk_urls?.[0]?.url || (isNetdiskUrl(fileUrl) ? fileUrl : '')
 
@@ -519,17 +643,21 @@ async function confirmVersionSelect() {
 
       if (fileUrl) {
         // Check if CurseForge download URL
-        const cfMatch = getModpackProviderPath(fileUrl).match(/^(?:www\.)?curseforge\.com\/minecraft\/modpacks\/[^/]+\/(?:download|files)\/(\d+)/i)
+        const cfMatch = getModpackProviderPath(fileUrl).match(
+          /^(?:www\.)?curseforge\.com\/minecraft\/modpacks\/[^/]+\/(?:download|files)\/(\d+)/i,
+        )
         if (cfMatch) {
           const fileId = parseInt(cfMatch[1], 10)
           const files = await op.wait(clientCurseforgeV1.getFiles([fileId]))
-          const file = files.find(file => file.id === fileId)
+          const file = files.find((file) => file.id === fileId)
           if (!file) throw new Error(t('importModpack.noReleasesFound'))
-          await op.wait(installModpack({
-            market: MarketType.CurseForge,
-            modId: file.modId,
-            fileId,
-          }))
+          await op.wait(
+            installModpack({
+              market: MarketType.CurseForge,
+              modId: file.modId,
+              fileId,
+            }),
+          )
           closeAll()
           return
         }
@@ -557,7 +685,8 @@ async function confirmVersionSelect() {
     // 5. Direct URL / GitHub / other
     if (
       typeof selectedVersionId.value === 'string' &&
-      (selectedVersionId.value.startsWith('http://') || selectedVersionId.value.startsWith('https://'))
+      (selectedVersionId.value.startsWith('http://') ||
+        selectedVersionId.value.startsWith('https://'))
     ) {
       const targetUrl = selectedVersionId.value
       const opened = await op.wait(openModpack(targetUrl))
@@ -621,19 +750,25 @@ async function submitModpackUrl() {
         `Minecraft ${profile.runtime.minecraft}`,
         loaderText,
         t('shareProfile.includedModsCount', { count: profile.mods.length }),
-      ].filter(Boolean).join(' · ')
-      availableVersions.value = [{
-        id: `rev-${profile.revision}`,
-        title: `${t('shareProfile.revisionLabel', { revision: profile.revision })} (${meta})`,
-        raw: profile,
-      }]
+      ]
+        .filter(Boolean)
+        .join(' · ')
+      availableVersions.value = [
+        {
+          id: `rev-${profile.revision}`,
+          title: `${t('shareProfile.revisionLabel', { revision: profile.revision })} (${meta})`,
+          raw: profile,
+        },
+      ]
       selectedVersionId.value = `rev-${profile.revision}`
       dialogStep.value = 'version'
       return
     }
 
     // 1. Modrinth URL
-    const modrinthMatch = providerPath.match(/^(?:www\.)?modrinth\.com\/(?:modpack|project)\/([a-zA-Z0-9\-_]+)/i)
+    const modrinthMatch = providerPath.match(
+      /^(?:www\.)?modrinth\.com\/(?:modpack|project)\/([a-zA-Z0-9\-_]+)/i,
+    )
     if (modrinthMatch) {
       const slug = modrinthMatch[1]
       const versionMatch = providerPath.match(/\/version\/([a-zA-Z0-9\-_]+)/i)
@@ -653,7 +788,10 @@ async function submitModpackUrl() {
         }))
 
         if (reqVersionId) {
-          const directMatch = versions.find((v: any) => v.id === reqVersionId || v.version_number === reqVersionId || v.name === reqVersionId)
+          const directMatch = versions.find(
+            (v: any) =>
+              v.id === reqVersionId || v.version_number === reqVersionId || v.name === reqVersionId,
+          )
           if (!directMatch) throw new Error(t('importModpack.noReleasesFound'))
           selectedVersionId.value = directMatch.id
         } else {
@@ -667,7 +805,9 @@ async function submitModpackUrl() {
     }
 
     // 2. CurseForge URL
-    const curseforgeMatch = providerPath.match(/^(?:www\.)?curseforge\.com\/minecraft\/modpacks\/([a-zA-Z0-9\-_]+)/i)
+    const curseforgeMatch = providerPath.match(
+      /^(?:www\.)?curseforge\.com\/minecraft\/modpacks\/([a-zA-Z0-9\-_]+)/i,
+    )
     if (curseforgeMatch) {
       const slug = curseforgeMatch[1]
       const fileIdMatch = providerPath.match(/\/(?:files|download)\/(\d+)/i)
@@ -684,9 +824,9 @@ async function submitModpackUrl() {
         if (mod) {
           selectedProjectName.value = mod.name || slug
           const filesRes = await op.wait(clientCurseforgeV1.getModFiles({ modId: mod.id }))
-          if (reqFileId && !filesRes.data.some(file => file.id === reqFileId)) {
+          if (reqFileId && !filesRes.data.some((file) => file.id === reqFileId)) {
             const requested = await op.wait(clientCurseforgeV1.getFiles([reqFileId]))
-            const file = requested.find(file => file.id === reqFileId && file.modId === mod.id)
+            const file = requested.find((file) => file.id === reqFileId && file.modId === mod.id)
             if (!file) throw new Error(t('importModpack.noReleasesFound'))
             filesRes.data.push(file)
           }
@@ -720,7 +860,9 @@ async function submitModpackUrl() {
     }
 
     // 3. ATLauncher URL: e.g. https://atlauncher.com/pack/PixelmonMod
-    const atlauncherMatch = providerPath.match(/^(?:www\.)?atlauncher\.com\/pack\/([a-zA-Z0-9\-_]+)/i)
+    const atlauncherMatch = providerPath.match(
+      /^(?:www\.)?atlauncher\.com\/pack\/([a-zA-Z0-9\-_]+)/i,
+    )
     if (atlauncherMatch) {
       const packSlug = atlauncherMatch[1]
       const res = await op.wait(fetch(`https://api.atlauncher.com/v1/pack/${packSlug}`))
@@ -750,7 +892,9 @@ async function submitModpackUrl() {
     if (atlauncherMatch) throw new Error(t('importModpack.noReleasesFound'))
 
     // 4. BBSMC URL: e.g. https://bbsmc.net/modpack/vefc or https://bbsmc.net/project/the-fool
-    const bbsmcMatch = providerPath.match(/^(?:www\.)?bbsmc\.net\/(?:modpack|project)\/([a-zA-Z0-9\-_]+)/i)
+    const bbsmcMatch = providerPath.match(
+      /^(?:www\.)?bbsmc\.net\/(?:modpack|project)\/([a-zA-Z0-9\-_]+)/i,
+    )
     if (bbsmcMatch) {
       const slug = bbsmcMatch[1]
       const versionMatch = providerPath.match(/\/version\/([a-zA-Z0-9\-_]+)/i)
@@ -758,7 +902,8 @@ async function submitModpackUrl() {
 
       const projRes = await op.wait(fetch(`https://api.bbsmc.net/v2/project/${slug}`))
       const verRes = await op.wait(fetch(`https://api.bbsmc.net/v2/project/${slug}/version`))
-      if (!projRes.ok || !verRes.ok) throw new Error(`BBSMC: ${!projRes.ok ? projRes.status : verRes.status}`)
+      if (!projRes.ok || !verRes.ok)
+        throw new Error(`BBSMC: ${!projRes.ok ? projRes.status : verRes.status}`)
 
       if (verRes && verRes.ok) {
         const versions = await op.wait(verRes.json())
@@ -790,7 +935,9 @@ async function submitModpackUrl() {
     if (bbsmcMatch) throw new Error(t('importModpack.noReleasesFound'))
 
     // 5. Planet Minecraft URL: e.g. https://www.planetminecraft.com/mod/...
-    const pmcMatch = providerPath.match(/^(?:www\.)?planetminecraft\.com\/(?:mod|data-pack|texture-pack|project|mods\/tag\/modpacks)(?:\/|$)/i)
+    const pmcMatch = providerPath.match(
+      /^(?:www\.)?planetminecraft\.com\/(?:mod|data-pack|texture-pack|project|mods\/tag\/modpacks)(?:\/|$)/i,
+    )
     if (pmcMatch) {
       // Planet Minecraft has Cloudflare challenge on direct scraper requests
       urlError.value = t('importModpack.pmcProtected')
@@ -798,11 +945,15 @@ async function submitModpackUrl() {
     }
 
     // 6. Technic URL: e.g. https://www.technicpack.net/modpack/the-1122-pack.1406454
-    const technicMatch = providerPath.match(/^(?:(?:www\.)?technicpack\.net\/modpack\/|technic:\/\/modpack\/)([a-zA-Z0-9\-_.]+)/i)
+    const technicMatch = providerPath.match(
+      /^(?:(?:www\.)?technicpack\.net\/modpack\/|technic:\/\/modpack\/)([a-zA-Z0-9\-_.]+)/i,
+    )
     if (technicMatch) {
       const slugOrId = technicMatch[1]
       {
-        const res = await op.wait(fetch(`https://api.technicpack.net/modpack/${slugOrId}?build=launchercore`))
+        const res = await op.wait(
+          fetch(`https://api.technicpack.net/modpack/${slugOrId}?build=launchercore`),
+        )
         if (!res.ok) throw new Error(`Technic: ${res.status} ${res.statusText}`)
         if (res && res.ok) {
           const pack = await op.wait(res.json())
@@ -811,7 +962,9 @@ async function submitModpackUrl() {
             const opened = await op.wait(openModpack(pack.url))
             if (opened.error) throw opened.error
             if (opened.modpackPath) {
-              await op.wait(finishModpackInstall(opened.modpackPath, pack.icon?.url, undefined, undefined))
+              await op.wait(
+                finishModpackInstall(opened.modpackPath, pack.icon?.url, undefined, undefined),
+              )
             }
             closeAll()
             return
@@ -822,7 +975,9 @@ async function submitModpackUrl() {
     }
 
     // 7. GitHub URL: e.g. https://github.com/Fabulously-Optimized/fabulously-optimized
-    const githubMatch = providerPath.match(/^(?:www\.)?github\.com\/([^/\s]+)\/([^/?#\s]+)(?:\/releases(?:\/|$)|\/?$)/i)
+    const githubMatch = providerPath.match(
+      /^(?:www\.)?github\.com\/([^/\s]+)\/([^/?#\s]+)(?:\/releases(?:\/|$)|\/?$)/i,
+    )
     if (githubMatch) {
       const owner = githubMatch[1]
       const repo = githubMatch[2].replace(/\.git$/, '')
@@ -853,7 +1008,9 @@ async function submitModpackUrl() {
           const headers: Record<string, string> = {
             Accept: 'application/vnd.github.v3+json',
           }
-          const res = await op.wait(fetch(`https://api.github.com/repos/${owner}/${repo}/releases`, { headers }))
+          const res = await op.wait(
+            fetch(`https://api.github.com/repos/${owner}/${repo}/releases`, { headers }),
+          )
           if (!res.ok) throw new Error(`GitHub: ${res.status} ${res.statusText}`)
           const releases = await op.wait(res.json())
           if (Array.isArray(releases) && releases.length > 0) {
@@ -883,7 +1040,8 @@ async function submitModpackUrl() {
 
       if (versionsList.length === 0) {
         const pageRes = await op.wait(fetch(`https://github.com/${owner}/${repo}/releases`))
-        if (!pageRes.ok) throw releaseError || new Error(`GitHub: ${pageRes.status} ${pageRes.statusText}`)
+        if (!pageRes.ok)
+          throw releaseError || new Error(`GitHub: ${pageRes.status} ${pageRes.statusText}`)
         if (pageRes && pageRes.ok) {
           const html = await op.wait(pageRes.text())
           const assetRegex = /href="(\/[^/]+\/[^/]+\/releases\/download\/[^"]+\.(?:mrpack|zip))"/gi
@@ -907,7 +1065,7 @@ async function submitModpackUrl() {
         availableVersions.value = versionsList
 
         if (targetTag) {
-          const matched = versionsList.find(v => {
+          const matched = versionsList.find((v) => {
             const tag = new URL(v.id).pathname.match(/\/releases\/download\/([^/]+)\//)?.[1]
             return tag !== undefined && decodeURIComponent(tag) === targetTag
           })
@@ -926,13 +1084,17 @@ async function submitModpackUrl() {
       }
     }
 
-    const handled = await routeModpackUrlInput(input, async (url) => {
-      const opened = await op.wait(openModpack(url))
-      if (opened.error) throw opened.error
-      if (opened.modpackPath) {
-        await op.wait(finishModpackInstall(opened.modpackPath, undefined, undefined, undefined))
-      }
-    }, (url) => op.wait(handleUrl(url)))
+    const handled = await routeModpackUrlInput(
+      input,
+      async (url) => {
+        const opened = await op.wait(openModpack(url))
+        if (opened.error) throw opened.error
+        if (opened.modpackPath) {
+          await op.wait(finishModpackInstall(opened.modpackPath, undefined, undefined, undefined))
+        }
+      },
+      (url) => op.wait(handleUrl(url)),
+    )
     if (handled) {
       closeAll()
       return

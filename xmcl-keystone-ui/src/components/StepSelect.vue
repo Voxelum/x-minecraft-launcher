@@ -1,19 +1,16 @@
 <template>
   <v-list
-    color="transparent"
-    class="w-200 stepper-select mx-auto flex max-h-full flex-grow-0 flex-col gap-2 overflow-auto px-2"
+    class="!bg-transparent w-200 stepper-select mx-auto flex max-h-full flex-grow-0 flex-col gap-2 overflow-auto p-4"
   >
     <v-list-item
       v-for="item of items"
       :key="item.value"
-      class="rounded-lg"
+      class="py-2"
       @click="emit('select', item.value)"
     >
       <template #prepend>
         <v-avatar class="self-center">
-          <v-icon
-            :color="item.color"
-          >
+          <v-icon :color="item.color">
             {{ item.icon }}
           </v-icon>
         </v-avatar>
@@ -25,15 +22,13 @@
       </v-list-item-subtitle>
 
       <template #append>
-        <v-icon>
-          arrow_right
-        </v-icon>
+        <v-icon>arrow_right</v-icon>
       </template>
     </v-list-item>
   </v-list>
 </template>
-<script setup lang="ts">
 
+<script setup lang="ts">
 const { t } = useI18n()
 
 const emit = defineEmits(['select'])
@@ -86,8 +81,8 @@ const items = computed(() => {
     value: 'manual',
   } */]
 })
-
 </script>
+
 <style>
 .stepper-select .v-list-item--link:before {
   @apply rounded-lg;

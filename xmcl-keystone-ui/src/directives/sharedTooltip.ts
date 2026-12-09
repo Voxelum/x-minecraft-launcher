@@ -45,7 +45,9 @@ function removeFromStack(el: HTMLElement) {
   }
   if (next.length !== stack.value.length) {
     stack.value = next
+    return true
   }
+  return false
 }
 
 function buildData(el: HTMLElement, bindings: DirectiveBinding<any>): SharedTooltipData | undefined {
@@ -178,8 +180,9 @@ function unbind(el: AttachedEl) {
   // any other zombies, then re-evaluate visibility. Without this the tooltip
   // can stay visible after the hovered element is removed (the original
   // FunctionDirective had no unmount hook at all — that was the leak).
-  removeFromStack(el)
-  setValue(stack.value.length > 0)
+  if (removeFromStack(el)) {
+    setValue(stack.value.length > 0)
+  }
   if (el[ARIA_SCOPE_KEY]) {
     el[ARIA_SCOPE_KEY]!.stop()
     delete el[ARIA_SCOPE_KEY]

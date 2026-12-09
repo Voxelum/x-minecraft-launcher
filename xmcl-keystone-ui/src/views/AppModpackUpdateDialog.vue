@@ -1,37 +1,60 @@
 <template>
   <v-dialog
     v-model="isShown"
-    width="500"
+    max-width="560"
+    transition="dialog-transition"
     :persistent="installing"
   >
-    <v-card>
-      <v-card-title class="text-lg font-bold">
-        {{ t('modpackUpdateOrCreate.title') }}
+    <v-card class="flex flex-col">
+      <v-card-title class="shrink-0 flex items-center gap-3 px-2 pt-1 pb-2 whitespace-normal">
+        <div
+          class="surface-rounded-item w-10 h-10 shrink-0 flex items-center justify-center bg-primary/15 text-primary"
+        >
+          <v-icon size="24">system_update_alt</v-icon>
+        </div>
+
+        <span class="text-base font-bold">{{ t('modpackUpdateOrCreate.title') }}</span>
       </v-card-title>
-      <v-card-text class="select-none">
-        {{ t('modpackUpdateOrCreate.description', { name: instanceName }) }}
+
+      <v-divider class="mx-4 mt-n2" />
+
+      <v-card-text class="min-h-0 overflow-y-auto px-2 pb-3 pt-0">
+        <p class="mt-0 text-sm opacity-80 leading-relaxed break-words">
+          {{ t('modpackUpdateOrCreate.description', { name: instanceName }) }}
+        </p>
       </v-card-text>
-      <v-divider />
-      <v-card-actions>
+
+      <v-divider class="mx-4" />
+
+      <v-card-actions class="shrink-0 flex-wrap justify-end gap-2 px-2 pt-3 pb-1">
         <v-btn
           variant="text"
+          rounded="pill"
+          class="!px-4"
           :disabled="installing"
           @click="isShown = false"
         >
           {{ t('shared.cancel') }}
         </v-btn>
+
         <v-spacer />
+
         <v-btn
-          variant="text"
+          variant="tonal"
+          rounded="pill"
+          class="!px-4"
           :disabled="installing"
           @click="onCreateNew"
         >
           <v-icon start>add</v-icon>
           {{ t('modpackUpdateOrCreate.createNew') }}
         </v-btn>
+
         <v-btn
           color="primary"
-          variant="text"
+          variant="elevated"
+          rounded="pill"
+          class="!px-5"
           :loading="installing"
           @click="onUpdate"
         >
@@ -42,6 +65,7 @@
     </v-card>
   </v-dialog>
 </template>
+
 <script setup lang="ts">
 import { toRaw } from 'vue'
 import { useDialog } from '@/composables/dialog'

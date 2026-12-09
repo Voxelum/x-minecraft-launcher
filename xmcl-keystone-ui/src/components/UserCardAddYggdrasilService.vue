@@ -1,8 +1,8 @@
 <template>
   <div class="flex flex-col overflow-hidden w-full h-full relative">
     <div
-      class="relative flex items-center px-4 pt-2 z-10 pointer-events-none pb-2 border-b"
-      style="border-color: rgba(var(--v-theme-on-surface), 0.08)"
+      class="relative flex items-center px-4 pt-4 z-10 pointer-events-none pb-2"
+      style="border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.08))"
     >
       <v-btn
         icon="arrow_back"
@@ -13,15 +13,19 @@
       <span
         class="ml-4 text-xl font-bold tracking-tight"
         style="color: rgba(var(--v-theme-on-surface), 0.9)"
-        >{{ t('userService.title') }}</span
       >
+        {{ t('userService.title') }}
+      </span>
     </div>
+
+    <v-divider class="mx-4" />
+
     <div class="flex-1 min-h-0 p-6 flex flex-col gap-6 text-left overflow-y-auto invisible-scroll">
       <v-card
         v-for="(a, i) in items"
         :key="i"
         variant="flat"
-        class="overflow-hidden border backdrop-blur-md rounded-[2rem] transition-all hover:shadow-lg flex-shrink-0"
+        class="user-service-card overflow-hidden border rounded-[2rem] transition-all hover:shadow-lg flex-shrink-0"
       >
         <div class="flex gap-4 flex-col md:flex-row items-center px-6 pt-6 pb-2">
           <v-text-field
@@ -41,7 +45,7 @@
             v-else-if="resolvePreview(a.url)"
             class="flex-grow rounded-xl border border-dashed px-4 py-3 text-sm w-full md:w-auto"
             style="
-              border-color: rgba(var(--v-theme-on-surface), 0.2);
+              border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.2));
               background: rgba(var(--v-theme-on-surface), 0.02);
             "
           >
@@ -75,7 +79,7 @@
         </div>
 
         <v-card
-          variant="tonal"
+          variant="flat"
           rounded="xl"
           class="mx-6 my-4 px-5 py-4"
           style="background: rgba(var(--v-theme-on-surface), 0.03)"
@@ -95,8 +99,8 @@
               <div
                 class="p-3 rounded-lg border"
                 style="
-                  background: rgba(var(--v-theme-surface), 0.4);
-                  border-color: rgba(var(--v-theme-on-surface), 0.05);
+                  background: rgba(var(--v-theme-on-surface), 0.03);
+                  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05));
                 "
               >
                 <div class="text-[10px] uppercase tracking-wider opacity-60 font-bold mb-1">
@@ -109,8 +113,8 @@
               <div
                 class="p-3 rounded-lg border"
                 style="
-                  background: rgba(var(--v-theme-surface), 0.4);
-                  border-color: rgba(var(--v-theme-on-surface), 0.05);
+                  background: rgba(var(--v-theme-on-surface), 0.03);
+                  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05));
                 "
               >
                 <div class="text-[10px] uppercase tracking-wider opacity-60 font-bold mb-1">
@@ -123,8 +127,8 @@
               <div
                 class="p-3 rounded-lg border"
                 style="
-                  background: rgba(var(--v-theme-surface), 0.4);
-                  border-color: rgba(var(--v-theme-on-surface), 0.05);
+                  background: rgba(var(--v-theme-on-surface), 0.03);
+                  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05));
                 "
               >
                 <div class="text-[10px] uppercase tracking-wider opacity-60 font-bold mb-1">
@@ -137,8 +141,8 @@
               <div
                 class="p-3 rounded-lg border"
                 style="
-                  background: rgba(var(--v-theme-surface), 0.4);
-                  border-color: rgba(var(--v-theme-on-surface), 0.05);
+                  background: rgba(var(--v-theme-on-surface), 0.03);
+                  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05));
                 "
                 v-if="a.authlibInjector.skinDomains?.length"
               >
@@ -176,8 +180,8 @@
               <div
                 class="p-3 rounded-lg border"
                 style="
-                  background: rgba(var(--v-theme-surface), 0.4);
-                  border-color: rgba(var(--v-theme-on-surface), 0.05);
+                  background: rgba(var(--v-theme-on-surface), 0.03);
+                  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05));
                 "
               >
                 <div
@@ -198,8 +202,8 @@
               <div
                 class="p-3 rounded-lg border"
                 style="
-                  background: rgba(var(--v-theme-surface), 0.4);
-                  border-color: rgba(var(--v-theme-on-surface), 0.05);
+                  background: rgba(var(--v-theme-on-surface), 0.03);
+                  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.05));
                 "
               >
                 <div
@@ -230,6 +234,7 @@
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
 import { useService } from '@/composables'
 import { kSupportedAuthorityMetadata } from '@/composables/yggrasil'
@@ -339,3 +344,10 @@ const remove = async (api: AuthorityItem) => {
 
 const resolvePreview = (v: string) => normalizeInputToUrl(v) || ''
 </script>
+
+<style scoped>
+.user-service-card {
+  background: var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg))) !important;
+  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, var(--surface-blur))));
+}
+</style>

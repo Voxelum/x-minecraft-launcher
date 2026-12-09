@@ -3,6 +3,10 @@
     ref="el"
     data-testid="store-project-card"
     class="explore-card surface-card-clickable group relative overflow-hidden flex flex-col h-full"
+    :style="{
+      backgroundColor: cardColor,
+      backdropFilter: `blur(${blurCard}px)`,
+    }"
     role="button"
     tabindex="0"
     :aria-label="value?.title || ''"
@@ -12,15 +16,15 @@
   >
     <!-- Image Area -->
     <div class="explore-card__media aspect-[16/9] relative overflow-hidden">
-      <transition name="fade-transition" mode="out-in">
+      <Transition name="fade">
         <img
           :key="imgSrc"
           :src="imgSrc"
-          @error="onImageError"
           class="explore-card__img w-full h-full object-cover"
           loading="lazy"
+          @error="onImageError"
         />
-      </transition>
+      </Transition>
 
       <!-- Gradient overlay -->
       <div class="explore-card__gradient absolute inset-0 pointer-events-none" />
@@ -107,7 +111,9 @@
 </template>
 
 <script setup lang="ts">
+import { kTheme } from '@/composables/theme'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
+import { injection } from '@/util/inject'
 import { useStoreCardImages } from '@/util/storeCardImages'
 import { useElementHover, useInterval } from '@vueuse/core'
 
@@ -120,6 +126,7 @@ const { t } = useI18n()
 const el = ref<HTMLElement | null>(null)
 const hover = useElementHover(el)
 const { pause, reset, resume, counter } = useInterval(2000, { controls: true, immediate: false })
+const { cardColor, blurCard } = injection(kTheme)
 
 watch(hover, (isHovering) => {
   if (isHovering) {
@@ -209,8 +216,19 @@ export interface ExploreProjectModern {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
-.explore-card__img {
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+.explore-card__img.fade-enter-active,
+.explore-card__img.fade-leave-active {
+  transition: opacity 600ms ease;
+}
+
+.explore-card__img.fade-enter-from,
+.explore-card__img.fade-leave-to {
+  opacity: 0;
+}
+
+.explore-card__img.fade-leave-active {
+  position: absolute;
+  inset: 0;
 }
 
 .explore-card:hover .explore-card__img {
@@ -234,7 +252,7 @@ export interface ExploreProjectModern {
 .explore-card__source {
   font-size: 10px;
   letter-spacing: 0.06em;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
 }
 
 .explore-card__avatar {

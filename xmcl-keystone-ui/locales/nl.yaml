@@ -232,6 +232,7 @@ create: Aanmaken
 curseforge:
   category: Categorie
   createdDate: Aanmaakdatum
+  favorites: Favorieten
   lastUpdate: Laatste Update Datum
   releasedDate: Releasedatum
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Wereld Generatie
 dataMigration:
-  apply: Instelling Toepassen
+  apply: Migratie starten
   placeholder: Klik hier om een map te selecteren
-  setRootCause: U verliest uw gegevens (Kaarten, Resource Packs, Mods) als u de launcher tijdens dit proces sluit!
-  setRootDescription: Dit wijzigt de hoofddatamap van deze launcher en minecraft.
-  setRootTitle: Instellen op een nieuwe opslaglocatie
+  setRootCause: U verliest uw gegevens (kaarten, resourcepacks en mods) als u de launcher tijdens de migratie sluit!
+  setRootDescription: Hiermee wijzigt u de opslaglocatie van de launcher.
+  setRootTitle: Opslaglocatie wijzigen
   unknownError: Onbekende Fout! Probeer het opnieuw of neem contact op met de ontwikkelaar!
-  waitReload: Gegevens migreren. Sluit de launcher niet anders verliest u uw gegevens.
+  waitReload: Gegevens worden gemigreerd... Sluit de launcher niet, anders verliest u uw gegevens.
 delete:
   name: Verwijder {name}
   'no': Nee
@@ -441,12 +442,12 @@ commandPalette:
   empty: Typ om te zoeken.
   noResults: Geen resultaten.
   searching: Zoeken…
-  hintNavigate: navigeren
-  hintInvoke: uitvoeren
-  hintEnter: openen
-  hintBack: terug
-  hintClose: sluiten
-  hintAskAgent: vraag het aan de Assistent
+  hintNavigate: Navigeren
+  hintInvoke: Uitvoeren
+  hintEnter: Openen
+  hintBack: Terug
+  hintClose: Sluiten
+  hintAskAgent: Vraag het aan de Assistent
 feedback:
   channel: Kanalen
   description: Ik heb een bug gevonden of ik wil een suggestie doen
@@ -484,6 +485,7 @@ gameType:
   survival: Overlevingsmodus
 help: Help
 home: Home
+import: Importeren
 importModpack:
   fromFileSubtitle: Kies een .zip- of .mrpack-bestand
   fromUrl: Via link / URL...
@@ -609,20 +611,20 @@ instanceAge:
   threeDay: Binnen Drie Dagen
   today: Vandaag
 instanceAutoGroup:
-  title: "Automatisch in mappen sorteren"
-  subtitle: "Kies hoe je instanties wilt ordenen in de zijbalk en «Mijn spullen»"
-  autoRouteTitle: "Nieuwe instanties automatisch sorteren bij aanmaken / downloaden"
-  autoRouteDescription: "Nieuw geïmporteerde of gedownloade modpacks komen automatisch in de bijbehorende map terecht."
-  strategySection: "Groeperingsstrategie"
-  byModloader: "Op modloader"
-  byModloaderDescription: "Groepeer instanties op Forge, Fabric, NeoForge, Quilt, Vanilla en Bedrock."
-  byVersion: "Op Minecraft-versie"
-  byVersionDescription: "Groepeer instanties op release-generatie, nieuwste eerst."
-  bySource: "Op platform & bron"
-  bySourceDescription: "Groepeer instanties op Modrinth, CurseForge, FTB, Servers of Aangepast."
-  active: "Actief"
-  ungroupAll: "Alles degroeperen"
-  sortAllNow: "Alles nu sorteren"
+  title: 'Automatisch in mappen sorteren'
+  subtitle: 'Kies hoe je instanties wilt ordenen in de zijbalk en «Mijn spullen»'
+  autoRouteTitle: 'Nieuwe instanties automatisch sorteren bij aanmaken / downloaden'
+  autoRouteDescription: 'Nieuw geïmporteerde of gedownloade modpacks komen automatisch in de bijbehorende map terecht.'
+  strategySection: 'Groeperingsstrategie'
+  byModloader: 'Op modloader'
+  byModloaderDescription: 'Groepeer instanties op Forge, Fabric, NeoForge, Quilt, Vanilla en Bedrock.'
+  byVersion: 'Op Minecraft-versie'
+  byVersionDescription: 'Groepeer instanties op release-generatie, nieuwste eerst.'
+  bySource: 'Op platform & bron'
+  bySourceDescription: 'Groepeer instanties op Modrinth, CurseForge, FTB, Servers of Aangepast.'
+  active: 'Actief'
+  ungroupAll: 'Alles degroeperen'
+  sortAllNow: 'Alles nu sorteren'
 
 instanceDiscover:
   gameFolder: '{count} spelmappen gevonden'
@@ -1253,6 +1255,9 @@ modrinth:
   gallery: Galerij
   gameVersions:
     name: Game Versies
+    snapshots: Snapshots
+    releases: Stabiele versies
+    oldVersions: Alpha- / bètaversies (vóór 1.0)
   headers:
     status: Stats
     support: Ondersteuning
@@ -1267,6 +1272,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Bron
+  otherVersions: Andere versies
   projectId: Project Id
   projectMembers: Project Leden
   projectType:
@@ -1360,7 +1366,7 @@ multiplayer:
   initiateConnection: Verbinding Initiëren
   joinConnection: Als uw peer al een verbinding heeft geïnitieerd, moet u de Verbinding Joinen.
   joinManual: Joinen
-  joinOrCreateGroup: Groep Joinen/Aanmaken
+  joinOrCreateGroup: Groep Joinen / Aanmaken
   joinOrCreateGroupHint: Krijg groepsid van je vrienden of maak een groep
   kernel: P2P Kernel
   kernelDescription: Gebruik native WebRTC of node-datachannel. Wissel alleen als uw p2p-verbinding soms het launchervenster laat crashen.
@@ -1571,7 +1577,7 @@ screenshots:
   manage: Screenshotbeheer
   emptyTitle: Nog geen screenshots
   emptyDescription: Druk op F2 in het spel om screenshots te maken. Ze verschijnen automatisch hier.
-  importSuccess: '{count} foto''s succesvol geïmporteerd'
+  importSuccess: "{count} foto's succesvol geïmporteerd"
   exportSuccess: Screenshot succesvol geëxporteerd
   exportSelectedSuccess: '{count} screenshots succesvol geëxporteerd'
   deleteSuccess: Screenshot succesvol verwijderd
@@ -1619,6 +1625,7 @@ screenshots:
   searchPlaceholder: Zoeken op naam…
   noSearchResults: Geen overeenkomende screenshots
   noSearchResultsHint: Probeer je zoekopdracht aan te passen
+  showInFolder: In map tonen
   sort: Sorteren
   sortDateDesc: Nieuwste eerst
   sortDateAsc: Oudste eerst
@@ -1830,10 +1837,10 @@ server:
   versionHint: De Minecraft Versie Om Te Pingen
   worldPreserve: Doelwereld behouden
 serverStatus:
-  nohost: §4Kan host niet vinden!
+  nohost: Kan host niet vinden!
   ping: Pingen...
-  refuse: §4Server weigert!
-  timeout: §4Verbinden met server timeout!
+  refuse: Server weigert!
+  timeout: Verbinden met server timeout!
 agent:
   accessRequiredHint: Neem een XMCL-abonnement of configureer je eigen AI-provider in de instellingen.
   subscribeXmcl: Abonneren op XMCL
@@ -1954,19 +1961,22 @@ setting:
   backgroundVideoDescription: Selecteer of wis video
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: sleep om het volume aan te passen
-  browseRoot: Bladeren
+  backgroundVideoVolume: Videovolume
+  backgroundVideoVolumeDescription: Sleep om het videovolume aan te passen
+  changeRootLocation: Wijzigen
   checkUpdate: Controleer Update
   colorTheme:
-    appBarColor: App Balk
+    appBarColor: Kleur van de appbalk
+    borderColor: Randkleur
     backgroundColor: Achtergrondkleur
     cardColor: Kaartkleur
+    dialogColor: Kleur van dialoogvenster
+    fontColor: Kleur van de lettertype
     description: Verander de kleuren in het thema
     errorColor: Foutkleur
     name: Themakleur en Vervaging
     primaryColor: Primaire Kleur
-    sideBarColor: Zijbalk
+    sideBarColor: Kleur van de zijbalk
     warningColor: Waarschuwingskleur
   darkTheme: Thema
   darkThemeDescription: Kies tussen een donker of licht thema
@@ -1978,7 +1988,7 @@ setting:
   apiEnvironmentProduction: Productie (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: 'Verbonden met XMCL Staging-API''s (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen.'
+  apiEnvironmentStagingTooltip: "Verbonden met XMCL Staging-API's (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen."
   apiEnvironmentRestartHint: Herstart XMCL om de nieuwe API-omgeving toe te passen.
   apiEnvironmentRestartNow: Nu herstarten
   disableTelemetry: Telemetrie Uitschakelen
@@ -2021,6 +2031,8 @@ setting:
     focus: Focus Lay-out
   layoutDescription: Kies de gewenste lay-out voor de launcher.
   layoutTitle: Lay-outstijl
+  expandNewInstances: 'Nieuwe instanties uitgebreid openen'
+  expandNewInstancesDescription: 'Nieuwe instanties openen met het uitgebreide dashboard. De indeling van bestaande instanties blijft ongewijzigd.'
   linuxEnableDedicatedGPUOptimization: Toegewezen GPU inschakelen op Linux
   linuxEnableDedicatedGPUOptimizationDescription: Start het spel met omgevingsvariabelen voor afzonderlijke GPU's (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native titelbalk
@@ -2058,13 +2070,15 @@ setting:
   resetAllSettingsSuccess: Alle instellingen zijn hersteld naar de standaardwaarden.
   resetSettingsError: 'Fout bij het herstellen van instellingen: {error}'
   resetToDefault: Reset naar Standaard
+  resetTheme: Thema resetten
+  resetThemeConfirm: De kleuren en vervagingsinstellingen van het thema terugzetten naar de standaardwaarden? Andere thema-instellingen blijven ongewijzigd.
   select: Selecteren
   settingsExported: Instellingen succesvol geëxporteerd.
   settingsImportError: Fout bij het importeren van instellingen.
   settingsImported: Instellingen succesvol geïmporteerd.
   settingsReloadHint: De launcher moet opnieuw worden gestart om de wijzigingen toe te passen.
   showNewsHeader: Nieuwsbanner weergeven
-  showRoot: Tonen
+  showRootLocation: Tonen
   sidebarAlign: Uitlijning van de zijbalk
   sidebarAutoHide: Zijbalk automatisch verbergen
   sidebarAutoHideHint: Verberg de zijbalk automatisch en toon bij hover
@@ -2074,6 +2088,73 @@ setting:
   sidebarScale: Schaal van de zijbalk
   sidebarStyle: Stijl van de zijbalk
   sidebarStyleHint: Kies tussen klassiek en modern inkeping ontwerp
+  sidebarTabLayout: Indeling
+  sidebarTabItems: Items & volgorde
+  sidebarTabTools: Extra hulpmiddelen
+  sidebarPosLeft: Links
+  sidebarPosRight: Rechts
+  sidebarPosTop: Boven
+  sidebarPosBottom: Onder
+  sidebarIconShape: Pictogramvorm
+  sidebarShapeRounded: Afgerond
+  sidebarShapeCircle: Cirkel
+  sidebarShapeSquare: Vierkant
+  sidebarCompact: Compacte modus
+  sidebarCompactHint: Gebruik een smallere zijbalk met kleinere afstand tussen pictogrammen
+  sidebarShowDividers: Scheidingslijnen tonen
+  sidebarShowDividersHint: Scheidingslijnen weergeven tussen secties van de zijbalk
+  sidebarShowInstances: Instantielijst tonen
+  sidebarShowInstancesHint: Instanties en mappen rechtstreeks in de zijbalk weergeven
+  sidebarShowAddInstance: Knop voor instantie toevoegen tonen
+  sidebarShowAddInstanceHint: De snelle knop (+) voor het maken van een instantie in de zijbalk weergeven
+  sidebarNotchStyle: Inkeping-dockstijl
+  sidebarNotchFloating: Zwevend
+  sidebarNotchAttached: Randdock
+  sidebarNotchShowTrigger: Randindicator tonen
+  sidebarNotchShowTriggerHint: Toon een subtiele randpil wanneer de inkeping-zijbalk verborgen is
+  sidebarNotchHideDelay: Vertraging bij automatisch verbergen
+  sidebarNotchMaxInstances: Zichtbare instanties
+  sidebarAlwaysVisible: Altijd zichtbaar
+  sidebarDragHint: Sleep items hierheen of rechtstreeks op de zijbalk om ze opnieuw te ordenen of tussen secties te verplaatsen. Instellingen blijven altijd zichtbaar.
+  sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten
+  sidebarSectionTop: Bovenste sectie
+  sidebarSectionBottom: Onderste sectie
+  sidebarMoveUp: Omhoog verplaatsen
+  sidebarMoveDown: Omlaag verplaatsen
+  sidebarSwapSection: Naar andere sectie verplaatsen
+  sidebarHideItem: Verbergen uit zijbalk
+  sidebarCustomize: Zijbalk aanpassen
+  sidebarLockLayout: Indeling vergrendelen
+  sidebarUnlockLayout: Indeling ontgrendelen
+  sidebarLayoutLocked: Indeling vergrendeld
+  sidebarLayoutUnlocked: Slepen en neerzetten actief
+  sidebarFlipOrientation: Oriëntatie omdraaien
+  sidebarDockToEdge: Aan rand vastzetten
+  sidebarIconSize: Pictogramgrootte
+  sidebarItemGap: Pictogramafstand
+  sidebarCornerRadius: Hoekradius
+  sidebarIndicatorStyle: Actieve indicator
+  sidebarIndicatorPill: Pil
+  sidebarIndicatorGlow: Gloed
+  sidebarIndicatorBar: Randbalk
+  sidebarIndicatorNone: Geen
+  sidebarHoverEffect: Hover-animatie
+  sidebarHoverNone: Geen
+  sidebarHoverScale: Zoomen
+  sidebarHoverLift: Optillen
+  sidebarShowBorder: Glasrand
+  sidebarShowBorderHint: Voeg een subtiele doorschijnende rand toe rond de zijbalk
+  sidebarAutoHideShortcutHint: Automatisch verbergen wanneer niet aangewezen (Alt+S om te bekijken)
+  sidebarExport: Exporteren
+  sidebarExportCopied: Gekopieerd
+  sidebarImport: Importeren
+  sidebarImportPlaceholder: Plak geëxporteerde JSON-configuratie van de zijbalk...
+  sidebarImportHint: Plak een eerder geëxporteerde JSON-configuratie om deze toe te passen
+  sidebarImportInvalid: Ongeldige JSON-configuratie voor de zijbalk
+  sidebarImportApply: Toepassen
+  sidebarCategoryAll: Alle
+  sidebarCategoryInstance: Instantie
+  sidebarCategoryUtility: Hulpmiddelen
   streamerMode: Streamer Modus
   streamerModeDescription: Dit zal uw privé-informatie zoals e-mail in de launcher verbergen.
   theme:
@@ -2152,8 +2233,8 @@ setting:
   appImageSelfMode: Zelfbeheerd door XMCL (ik beheer deze AppImage)
   appImageAutoDownload: Updates automatisch downloaden
   appImageAutoInstall: Gedownloade updates installeren bij afsluiten
-  appImageExternalUpdateHint: Als dit via Shelly of een andere beheerder is geïnstalleerd, update dan daar en behoud de externe modus. Vervang anders zelf de AppImage op het bestaande pad. XMCL downloadt of installeert geen updates in externe modus.
-  appImageSelfUpdateHint: Kies alleen zelfbeheerd voor een AppImage die u zelf beheert. Ingebouwde updates vereisen een absoluut pad zonder versienummer in de bestandsnaam (bijv. xmcl.AppImage). Als de naam een versienummer bevat, sluit dan XMCL af en hernoem het bestand.
+  appImageExternalUpdateHint: Als de toepassing via een appbeheerder is geïnstalleerd, werk deze dan daar bij en behoud de externe modus. Vervang anders zelf de AppImage op het bestaande pad. In de externe modus downloadt of installeert XMCL geen updates en wijzigt het geen gegevens van de appbeheerder of bureaubladvermeldingen.
+  appImageSelfUpdateHint: Kies alleen voor zelfbeheer bij een AppImage die u zelf beheert en niet door een appbeheerder laat beheren. Ingebouwde updates vereisen een absoluut AppImage-pad zonder versienummer in de bestandsnaam (bijvoorbeeld xmcl.AppImage). Als de naam een versie zoals 0.73.0 bevat, sluit XMCL dan af, hernoem het bestand zelf, pas uw bureaubladvermelding aan naar dat vaste pad en start de toepassing opnieuw. Tot die tijd blijven updates handmatig. XMCL hernoemt geen bestanden voor u. Controleer na het wijzigen van de modus opnieuw op updates.
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling
@@ -2220,6 +2301,8 @@ shaderPack:
     writtenTo: "{file} aangemaakt in {dir} met {count} nieuwe vertalingen"
     disclosure: "Bij het starten worden ontbrekende taalregels van het shaderpakket naar je geconfigureerde AI-provider gestuurd. Het origineel blijft ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam."
 shared:
+  collapse: Inklappen
+  expand: Uitklappen
   defaultOption: Standaard
   close: Sluiten
   pressKeyCombination: Druk op een toetsencombinatie...
@@ -2252,6 +2335,7 @@ shared:
   search: Zoekopdracht
   select: "Selecteren"
   server: Server
+  showInFolder: In map tonen
   skipForNow: Nu Overslaan
   upgrade: Bijwerken
   'yes': Ja
@@ -2309,6 +2393,8 @@ task:
     queued: In Wachtrij
     running: Actieve verbinding
     size: totaal aantal
+    hosts: Verbindingshosts
+    speed: Snelheid
   connections: Netwerkverbindingen
   empty: Geen Actieve Taken
   failed: Mislukt
@@ -2680,12 +2766,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture-modus openen
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

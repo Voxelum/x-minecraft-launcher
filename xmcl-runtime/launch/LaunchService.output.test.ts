@@ -76,7 +76,7 @@ describe('Minecraft exit output processing', () => {
       all.mockRestore()
     }
     const [event] = await exited
-    expect(event.stdLog.split('\n')).toHaveLength(2_000)
+    expect(event.stdLog).toBe('test log'.repeat(2_000))
     expect(h.complete).toHaveBeenCalledOnce()
   })
 

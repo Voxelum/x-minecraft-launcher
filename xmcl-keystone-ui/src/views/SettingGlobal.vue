@@ -144,10 +144,9 @@
           item-title="text"
           item-value="value"
           :label="t('instance.resolutionPreset')"
-          outlined
-          filled
+          variant="outlined"
+          density="compact"
           hide-details
-          dense
         />
         <v-select
           v-if="monitorItems.length > 1"

@@ -3,23 +3,18 @@
     ref="containerRef"
     class="home-page visible-scroll relative flex max-h-full flex-1 flex-col overflow-x-hidden"
     :style="{ scrollbarGutter: 'stable' }"
-    @wheel="onScroll"
+    @wheel.stop
+    @scroll.passive="onScroll"
   >
-    <HomeHeader ref="headerEl" class="sticky top-0 z-20" />
+    <HomeHeader class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
 
     <!-- This is to fix strange hover color issue... -->
     <router-view v-slot="{ Component }">
-      <transition
-        name="fade-transition"
-        mode="out-in"
-        @after-enter="end"
-        @leave="start"
-      >
+      <transition name="fade-transition" mode="out-in" @after-enter="end" @leave="start">
         <component :is="Component" />
       </transition>
     </router-view>
 
-    <HomeLogDialog />
     <HomeDropModpackDialog />
     <HomeLaunchMultiInstanceDialog />
     <HomeLaunchStatusDialog />
@@ -29,20 +24,19 @@
   </div>
 </template>
 
-<script lang=ts setup>
+<script lang="ts" setup>
 import { kInstance } from '@/composables/instance'
 import { usePresence } from '@/composables/presence'
 import { kCompact, useCompactScroll } from '@/composables/scrollTop'
 import { useBlockSharedTooltip } from '@/composables/sharedTooltip'
 import { injection } from '@/util/inject'
-import { useElementBounding, useElementSize, useScroll } from '@vueuse/core'
+import { useScroll } from '@vueuse/core'
 import { useInstanceServerStatus } from '../composables/serverStatus'
 import HomeHeader from './HomeHeader.vue'
 import HomeInstanceInstallDialog from './HomeInstanceInstallDialog.vue'
 import HomeLaunchMultiInstanceDialog from './HomeLaunchMultiInstanceDialog.vue'
 import HomeUnresolvedFilesDialog from './HomeUnresolvedFilesDialog.vue'
 import HomeLaunchStatusDialog from './HomeLaunchStatusDialog.vue'
-import HomeLogDialog from './HomeLogDialog.vue'
 import AppCollectionDialog from './AppCollectionDialog.vue'
 import HomeDropModpackDialog from './HomeDropModpackDialog.vue'
 import { useGamepadInnerNav } from '@/composables/gamepad'
@@ -56,9 +50,10 @@ useGamepadInnerNav({
     const cur = router.currentRoute.value.path
     const idx = HOME_GROUP.indexOf(cur)
     if (idx === -1) return
-    const next = dir === 'next'
-      ? (idx + 1) % HOME_GROUP.length
-      : (idx - 1 + HOME_GROUP.length) % HOME_GROUP.length
+    const next =
+      dir === 'next'
+        ? (idx + 1) % HOME_GROUP.length
+        : (idx - 1 + HOME_GROUP.length) % HOME_GROUP.length
     router.push(HOME_GROUP[next])
   },
   disabled: () => !HOME_GROUP.includes(router.currentRoute.value.path),
@@ -75,13 +70,6 @@ onUnmounted(() => {
   removeAfterEach()
 })
 
-const headerEl = ref(null as null | HTMLDivElement)
-const { height } = useElementBounding(headerEl)
-const hightTracker = inject('headerHeight', ref(0))
-watch(height, (h) => {
-  hightTracker.value = h
-}, { immediate: true })
-
 const { isServer, instance } = injection(kInstance)
 
 const { refreshIfStale } = useInstanceServerStatus(instance)
@@ -94,12 +82,16 @@ onMounted(() => {
 })
 
 const { t } = useI18n()
-usePresence(computed(() => t('presence.instance', {
-  instance: instance.value.name,
-  minecraft: instance.value.runtime.minecraft || '',
-  forge: instance.value.runtime.forge || '',
-  fabric: instance.value.runtime.fabricLoader || '',
-})))
+usePresence(
+  computed(() =>
+    t('presence.instance', {
+      instance: instance.value.name,
+      minecraft: instance.value.runtime.minecraft || '',
+      forge: instance.value.runtime.forge || '',
+      fabric: instance.value.runtime.fabricLoader || '',
+    }),
+  ),
+)
 
 const compact = injection(kCompact)
 const onScroll = useCompactScroll(compact)
@@ -114,6 +106,11 @@ provide('scrollElement', containerRef)
 </script>
 
 <style>
+.home-page::-webkit-scrollbar-track {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
 .v-dialog__content--active {
   -webkit-app-region: no-drag;
   user-select: auto;
@@ -126,5 +123,4 @@ provide('scrollElement', containerRef)
 .pointer * {
   cursor: pointer !important;
 }
-
 </style>

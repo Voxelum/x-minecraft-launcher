@@ -20,38 +20,51 @@
       <div
         ref="container"
         :style="{
-          height: `${totalHeight}px`,
+          height: preload ? undefined : `${totalHeight}px`,
           position: 'relative',
           width: '100%',
-          marginTop: `${-offsetTop}px`,
+          marginTop: preload ? undefined : `${-offsetTop}px`,
         }"
       >
         <div
-          v-for="virtualRow in virtualRows"
-          :key="displayLogs[virtualRow.index].raw + virtualRow.index"
-          :ref="measureElement"
-          :data-index="virtualRow.index"
-          :style="{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            transform: `translateY(${virtualRow.start}px)`
-          }"
+          v-for="row in rows"
+          :key="preload ? row.index : displayLogs[row.index].raw + row.index"
+          :ref="preload ? undefined : measureElement"
+          :data-index="row.index"
+          :style="
+            preload
+              ? undefined
+              : {
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  transform: `translateY(${row.start}px)`,
+                }
+          "
         >
-          <div
-            :class="levelClasses[displayLogs[virtualRow.index].level]"
-            class="log-record"
-          >
-            <div class="">
+          <div :class="levelClasses[displayLogs[row.index].level]" class="log-record">
+            <div>
+              <span class="level">{{
+                levelText[displayLogs[row.index].level]
+                  ? levelText[displayLogs[row.index].level]
+                  : displayLogs[row.index].level.toUpperCase()
+              }}</span>
+              <span v-if="displayLogs[row.index].date" class="date">{{
+                displayLogs[row.index].date
+              }}</span>
+              <span v-if="displayLogs[row.index].source" class="source">{{
+                displayLogs[row.index].source
+              }}</span>
               <span
-                class="level"
-              >{{ levelText[displayLogs[virtualRow.index].level] ? levelText[displayLogs[virtualRow.index].level] : displayLogs[virtualRow.index].level.toUpperCase() }}</span>
-              <span v-if="displayLogs[virtualRow.index].date" class="date">{{ displayLogs[virtualRow.index].date }}</span>
-              <span v-if="displayLogs[virtualRow.index].source" class="source">{{ displayLogs[virtualRow.index].source }}</span>
-              <span v-if="displayLogs[virtualRow.index].groupCount && Number(displayLogs[virtualRow.index].groupCount) > 1" class="group-count">×{{ displayLogs[virtualRow.index].groupCount }}</span>
+                v-if="
+                  displayLogs[row.index].groupCount && Number(displayLogs[row.index].groupCount) > 1
+                "
+                class="group-count"
+                >×{{ displayLogs[row.index].groupCount }}</span
+              >
             </div>
-            <span class="content">{{ displayLogs[virtualRow.index].content }}</span>
+            <span class="content">{{ displayLogs[row.index].content }}</span>
           </div>
         </div>
       </div>
@@ -63,10 +76,11 @@
           elevation="2"
           color="primary"
           @click="scrollToBottom"
-         icon>
-        <v-icon>arrow_downward</v-icon>
-      </v-btn>
-    </v-fab-transition>
+          icon
+        >
+          <v-icon>arrow_downward</v-icon>
+        </v-btn>
+      </v-fab-transition>
     </div>
   </div>
 </template>
@@ -86,6 +100,7 @@ interface DisplayLogRecord extends LogRecord {
 
 const props = defineProps<{
   logs: LogRecord[]
+  preload?: boolean
 }>()
 const { isDark } = injection(kTheme)
 
@@ -107,10 +122,10 @@ const filteredLogs = computed(() => {
     return props.logs
   }
   const results = fuzzyFilter(debouncedSearchText.value, props.logs, {
-    extract: (log: LogRecord) => `${log.level} ${log.source} ${log.content}`
+    extract: (log: LogRecord) => `${log.level} ${log.source} ${log.content}`,
   })
   // eslint-disable-next-line
-  return results.filter(r => r.original != null).map(r => r.original as LogRecord)
+  return results.filter((r) => r.original != null).map((r) => r.original as LogRecord)
 })
 
 // Group consecutive logs with identical metadata (level, date, source) to reduce repetition
@@ -124,10 +139,12 @@ const displayLogs = computed<DisplayLogRecord[]>(() => {
   let currentGroup: DisplayLogRecord | null = null
 
   for (const log of logs) {
-    if (currentGroup &&
-        currentGroup.level === log.level &&
-        currentGroup.date === log.date &&
-        currentGroup.source === log.source) {
+    if (
+      currentGroup &&
+      currentGroup.level === log.level &&
+      currentGroup.date === log.date &&
+      currentGroup.source === log.source
+    ) {
       // Same metadata - add to current group
       currentGroup.groupCount = (currentGroup.groupCount || 1) + 1
       // Collect parts in arrays, join later
@@ -159,20 +176,30 @@ const displayLogs = computed<DisplayLogRecord[]>(() => {
   return result
 })
 
-watch(container, container => {
+watch(container, (container) => {
   if (container) {
-    nextTick().then(() => { offsetTop.value = container.offsetTop })
+    nextTick().then(() => {
+      offsetTop.value = container.offsetTop
+    })
   }
 })
-const virtualizerOptions = computed(() => ({
-  count: displayLogs.value.length,
-  getScrollElement: () => scroller.value || null,
-  estimateSize: () => 56,
-  overscan: 10,
-  paddingStart: offsetTop.value,
-} satisfies Partial<VirtualizerOptions<HTMLElement, HTMLElement>>))
+const virtualizerOptions = computed(
+  () =>
+    ({
+      count: props.preload ? 0 : displayLogs.value.length,
+      getScrollElement: () => scroller.value || null,
+      estimateSize: () => 56,
+      overscan: 10,
+      paddingStart: offsetTop.value,
+    }) satisfies Partial<VirtualizerOptions<HTMLElement, HTMLElement>>,
+)
 const totalHeight = computed(() => virtualizer.value.getTotalSize())
-const virtualRows = computed(() => virtualizer.value.getVirtualItems() as (Omit<VirtualItem, 'key'> & { key: number })[])
+const virtualRows = computed(
+  () => virtualizer.value.getVirtualItems() as (Omit<VirtualItem, 'key'> & { key: number })[],
+)
+const rows = computed(() =>
+  props.preload ? displayLogs.value.map((_, index) => ({ index, start: 0 })) : virtualRows.value,
+)
 
 const measureElement = (el: any) => {
   if (!el) return
@@ -191,25 +218,31 @@ const levelText: Record<string, string> = reactive({
   warn: computed(() => t('logLevel.warning')),
 })
 const levelClasses: Record<string, string> = reactive({
-  info: computed(() => isDark.value ? 'text-gray-300' : 'text-black-500'),
+  info: computed(() => (isDark.value ? 'text-gray-300' : 'text-black-500')),
   warn: computed(() => 'text-orange-600'),
   error: computed(() => 'text-rose-600'),
 })
 
 const locked = ref(true)
-watch(computed(() => arrivedState.bottom), (bottom) => {
-  if (bottom) {
-    locked.value = true
-  }
-})
+watch(
+  computed(() => arrivedState.bottom),
+  (bottom) => {
+    if (bottom) {
+      locked.value = true
+    }
+  },
+)
 
-watch(() => displayLogs.value.length, () => {
-  if (locked.value) {
-    nextTick(() => {
-      scrollToBottom()
-    })
-  }
-})
+watch(
+  () => displayLogs.value.length,
+  () => {
+    if (locked.value) {
+      nextTick(() => {
+        scrollToBottom()
+      })
+    }
+  },
+)
 
 // Follow the end when locked. Watch totalHeight (not displayLogs.length)
 // because consecutive identical logs are merged into a single group: a new log
@@ -230,9 +263,12 @@ function onWheel(e: WheelEvent) {
 }
 
 function scrollToBottom() {
-  virtualizer.value.scrollToIndex(displayLogs.value.length - 1, { align: 'end' })
+  if (props.preload) {
+    scroller.value?.scrollTo({ top: scroller.value.scrollHeight })
+  } else {
+    virtualizer.value.scrollToIndex(displayLogs.value.length - 1, { align: 'end' })
+  }
 }
-
 </script>
 
 <style scoped>
@@ -265,11 +301,10 @@ function scrollToBottom() {
 }
 
 .log-record {
-  @apply px-2 leading-7 border-l-3 border-current;
+  @apply px-2 leading-7 border-l-3 border-current rounded-xl pt-2;
 }
 
 .log-record:hover {
   @apply bg-[rgba(255,255,255,0.05)] cursor-text;
 }
-
 </style>

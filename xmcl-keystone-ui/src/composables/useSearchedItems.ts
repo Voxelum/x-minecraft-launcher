@@ -7,7 +7,7 @@ import { useModrinth } from '@/composables/modrinth'
 import { useService } from '@/composables/service'
 import { getCursforgeModLoadersFromString } from '@/util/curseforge'
 import { injection } from '@/util/inject'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedCount } from '@/util/size'
 import { getCurseforgeCardImages } from '@/util/storeCardImages'
 import { getStoreSources, mergeStoreResults, StoreSortMetrics } from '@/util/storeSort'
 import { getSWRV } from '@/util/swrvGet'
@@ -45,7 +45,9 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
   const { getDateString } = useDateString()
   const { lookupBatch } = useService(ProjectMappingServiceKey)
   const { modrinthSort, curseforgeSort } = useMarketSort(sort)
-  const sources = computed(() => getStoreSources(omitSources.value, modrinthCategories.value, curseforgeCategory.value))
+  const sources = computed(() =>
+    getStoreSources(omitSources.value, modrinthCategories.value, curseforgeCategory.value),
+  )
   const config = injection(kSWRVConfig)
 
   // FTB
@@ -54,46 +56,54 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
   // FTB
   type StoreProject = ExploreProjectModern & { sortMetrics: StoreSortMetrics }
   const ftbItems = shallowRef<StoreProject[]>([])
-  watch([ftbData, page], async ([packs, pageNum], _, onCleanup) => {
-    let cancelled = false
-    onCleanup(() => { cancelled = true })
-    ftbItems.value = []
-    if (!packs) {
+  watch(
+    [ftbData, page],
+    async ([packs, pageNum], _, onCleanup) => {
+      let cancelled = false
+      onCleanup(() => {
+        cancelled = true
+      })
       ftbItems.value = []
-      return
-    }
-    if (!('packs' in packs)) {
-      ftbItems.value = []
-      return
-    }
-
-    // each page show 5 items
-    const offset = (pageNum - 1) * 5
-
-    const result = await Promise.all(packs.packs.slice(offset, offset + 5).map(async (p: any) => {
-      const data = await getSWRV(getFeedTheBeastProjectModel(ref(p)), config)
-      const result: StoreProject = {
-        sortMetrics: {
-          downloads: data?.installs ?? 0,
-          updated: (data?.updated ?? 0) * 1000,
-          newest: (data?.released ?? 0) * 1000,
-        },
-        id: p.toString(),
-        type: 'ftb',
-        title: data?.name ?? '',
-        iconUrl: data?.art.find((v: any) => v.type === 'square')?.url ?? '',
-        description: data?.synopsis || '',
-        author: data?.authors[0]?.name ?? '',
-        downloadCount: getExpectedSize(data?.installs ?? 0, ''),
-        updatedAt: getDateString((data?.updated ?? 0) * 1000),
-        version: data?.plays.toString() ?? '0',
-        gallery: data?.art.map((a: any) => a.url) ?? [],
+      if (!packs) {
+        ftbItems.value = []
+        return
       }
-      return result
-    }))
+      if (!('packs' in packs)) {
+        ftbItems.value = []
+        return
+      }
 
-    if (!cancelled) ftbItems.value = result
-  }, { immediate: true })
+      // each page show 5 items
+      const offset = (pageNum - 1) * 5
+
+      const result = await Promise.all(
+        packs.packs.slice(offset, offset + 5).map(async (p: any) => {
+          const data = await getSWRV(getFeedTheBeastProjectModel(ref(p)), config)
+          const result: StoreProject = {
+            sortMetrics: {
+              downloads: data?.installs ?? 0,
+              updated: (data?.updated ?? 0) * 1000,
+              newest: (data?.released ?? 0) * 1000,
+            },
+            id: p.toString(),
+            type: 'ftb',
+            title: data?.name ?? '',
+            iconUrl: data?.art.find((v: any) => v.type === 'square')?.url ?? '',
+            description: data?.synopsis || '',
+            author: data?.authors[0]?.name ?? '',
+            downloadCount: getExpectedCount(data?.installs ?? 0),
+            updatedAt: getDateString((data?.updated ?? 0) * 1000),
+            version: data?.plays.toString() ?? '0',
+            gallery: data?.art.map((a: any) => a.url) ?? [],
+          }
+          return result
+        }),
+      )
+
+      if (!cancelled) ftbItems.value = result
+    },
+    { immediate: true },
+  )
 
   // Modrinth
   const {
@@ -115,7 +125,11 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
   )
 
   // Curseforge
-  const { projects: curseforgeProjects, pages: curseforgePageCount, isValidating: isCurseforgeSearching } = useCurseforge(
+  const {
+    projects: curseforgeProjects,
+    pages: curseforgePageCount,
+    isValidating: isCurseforgeSearching,
+  } = useCurseforge(
     CurseforgeBuiltinClassId.modpack,
     query,
     page,
@@ -129,30 +143,34 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
   // Mappings for search results
   const mappings = ref<Record<string, { name: string; description: string }>>({})
 
-  watch([projects, curseforgeProjects], async ([modrinthProjects, cfProjects]) => {
-    const modrinthIds = modrinthProjects.map(p => p.project_id)
-    const curseforgeIds = cfProjects.map(p => p.id)
+  watch(
+    [projects, curseforgeProjects],
+    async ([modrinthProjects, cfProjects]) => {
+      const modrinthIds = modrinthProjects.map((p) => p.project_id)
+      const curseforgeIds = cfProjects.map((p) => p.id)
 
-    const result = await lookupBatch(modrinthIds, curseforgeIds)
-    const newMappings: Record<string, { name: string; description: string }> = {}
+      const result = await lookupBatch(modrinthIds, curseforgeIds)
+      const newMappings: Record<string, { name: string; description: string }> = {}
 
-    for (const mapping of result) {
-      if (mapping.modrinthId) {
-        newMappings[`modrinth:${mapping.modrinthId}`] = {
-          name: mapping.name,
-          description: mapping.description,
+      for (const mapping of result) {
+        if (mapping.modrinthId) {
+          newMappings[`modrinth:${mapping.modrinthId}`] = {
+            name: mapping.name,
+            description: mapping.description,
+          }
+        }
+        if (mapping.curseforgeId) {
+          newMappings[`curseforge:${mapping.curseforgeId}`] = {
+            name: mapping.name,
+            description: mapping.description,
+          }
         }
       }
-      if (mapping.curseforgeId) {
-        newMappings[`curseforge:${mapping.curseforgeId}`] = {
-          name: mapping.name,
-          description: mapping.description,
-        }
-      }
-    }
 
-    mappings.value = newMappings
-  }, { immediate: true })
+      mappings.value = newMappings
+    },
+    { immediate: true },
+  )
 
   const items = computed(() => {
     const modrinths = projects.value.map((p) => {
@@ -169,7 +187,7 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
         iconUrl: p.icon_url,
         description: p.description,
         author: p.author,
-        downloadCount: getExpectedSize(p.downloads, ''),
+        downloadCount: getExpectedCount(p.downloads),
         updatedAt: getDateString(p.date_modified),
         version: p.versions[p.versions.length - 1],
         gallery: p.gallery,
@@ -192,7 +210,7 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
         ...getCurseforgeCardImages(p),
         description: p.summary,
         author: p.authors[0]?.name ?? '',
-        downloadCount: getExpectedSize(p.downloadCount, ''),
+        downloadCount: getExpectedCount(p.downloadCount),
         updatedAt: getDateString(p.dateModified),
         version: p.latestFilesIndexes[0]?.gameVersion,
         localizedTitle: mapping?.name,
@@ -204,16 +222,26 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
     const results = { modrinth: modrinths, curseforge: curseforges, ftb: ftbItems.value }
     // A single provider's server-side ordering must survive unchanged across pages.
     if (sources.value.length === 1) return results[sources.value[0]]
-    return mergeStoreResults(sources.value.map(source => results[source]), modrinthSort.value)
+    return mergeStoreResults(
+      sources.value.map((source) => results[source]),
+      modrinthSort.value,
+    )
   })
 
-  const pageCount = computed(() => Math.max(0, ...sources.value.map(source => {
-    if (source === 'modrinth') return modrinthPageCount.value
-    if (source === 'curseforge') return curseforgePageCount.value
-    const data = ftbData.value
-    return data && 'packs' in data ? Math.ceil(data.packs.length / 5) : 0
-  })))
-  const isSearching = computed(() => isModrinthSearching.value || isCurseforgeSearching.value || ftbLoading.value)
+  const pageCount = computed(() =>
+    Math.max(
+      0,
+      ...sources.value.map((source) => {
+        if (source === 'modrinth') return modrinthPageCount.value
+        if (source === 'curseforge') return curseforgePageCount.value
+        const data = ftbData.value
+        return data && 'packs' in data ? Math.ceil(data.packs.length / 5) : 0
+      }),
+    ),
+  )
+  const isSearching = computed(
+    () => isModrinthSearching.value || isCurseforgeSearching.value || ftbLoading.value,
+  )
 
   return {
     items,

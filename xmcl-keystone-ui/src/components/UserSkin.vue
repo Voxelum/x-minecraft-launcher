@@ -253,7 +253,7 @@ const save_ = async () => {
 .skin-model-toggle {
   background: rgba(var(--v-theme-on-surface), 0.08) !important;
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1) !important;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1)) !important;
 }
 
 .skin-model-toggle .v-btn {

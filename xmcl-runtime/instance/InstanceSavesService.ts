@@ -36,7 +36,7 @@ import { InstanceService } from '~/instance'
 import { LaunchService } from '~/launch'
 import { kMarketProvider } from '~/market'
 import { kResourceManager } from '~/resource'
-import { getInstanceSaveHeader, readInstanceSaveMetadata, readWorldGenSettings, updateSaveMetadata, listSaveDimensions, getSaveRegions, deleteSaveChunks, readSaveChunks, writeSaveChunks, relocateSaveChunks, readSaveProgress, kSaveWorker, type SaveWorker } from '~/save'
+import { getInstanceSaveHeader, listInstanceSaveDirectories, readInstanceSaveMetadata, readWorldGenSettings, updateSaveMetadata, listSaveDimensions, getSaveRegions, deleteSaveChunks, readSaveChunks, writeSaveChunks, relocateSaveChunks, readSaveProgress, kSaveWorker, type SaveWorker } from '~/save'
 import { AbstractService, ExposeServiceKey, ServiceStateManager } from '~/service'
 import { LauncherApp } from '../app/LauncherApp'
 import { copyPassively, isDirectory, linkDirectory, missing, pipeline, readdirIfPresent } from '../util/fs'
@@ -149,9 +149,8 @@ export class InstanceSavesService extends AbstractService implements IInstanceSa
   async getInstanceSaves(path: string) {
     const baseName = basename(path)
     const saveRoot = join(path, 'saves')
-    const saves = await readdirIfPresent(saveRoot).then(a => a.filter(s => !s.startsWith('.')))
+    const saves = await listInstanceSaveDirectories(saveRoot)
     const metadatas = Promise.all(saves
-      .map(s => resolve(saveRoot, s))
       .map((p) => getInstanceSaveHeader(p, baseName)))
     return metadatas
   }
@@ -244,10 +243,13 @@ export class InstanceSavesService extends AbstractService implements IInstanceSa
         .add(savesDir)
 
       const revalidate = async () => {
-        const saves = await readdirIfPresent(savesDir).then(a => a.filter(s => !s.startsWith('.')))
+        const saves = await listInstanceSaveDirectories(savesDir)
         const metadatas = await Promise.all(saves
-          .map(s => resolve(savesDir, s))
-          .map((p) => readInstanceSaveMetadata(p, baseName).catch(() => undefined)))
+          .map((p) => readInstanceSaveMetadata(p, baseName).catch((e) => {
+            this.warn(`Parse save in ${p} failed. Skip it.`)
+            this.warn(e)
+            return undefined
+          })))
         state.instanceSaves(metadatas.filter(isNonnull))
       }
 

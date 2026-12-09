@@ -92,28 +92,41 @@ export default defineComponent({
     const localVersions = useLocalVersions()
     const instances = useInstances()
     const router = useRouter()
-    const onNavigate = (route: string) => { void router.push(route) }
+    const onNavigate = (route: string) => {
+      void router.push(route)
+    }
     windowController.on('navigate', onNavigate)
     onUnmounted(() => windowController.removeListener('navigate', onNavigate))
     watch([instances.ready, instances.allInstances], ([ready, current], [wasReady, previous]) => {
-      if (ready && current.length === 0 && (!wasReady || previous.length > 0) && router.currentRoute.value.path !== '/me') {
+      if (
+        ready &&
+        current.length === 0 &&
+        (!wasReady || previous.length > 0) &&
+        router.currentRoute.value.path !== '/me'
+      ) {
         router.replace('/me')
       }
     })
     const instance = useInstance(instances.selectedInstance, instances.instances)
     const settings = useSettingsState()
-    const multiplayerTransport = computed(() => settings.state.value?.multiplayerTransport ?? 'webrtc')
-    const togetherMultiplayer = typeof multiplayerNetworkDiagnostics !== 'undefined'
-      ? useTogetherMultiplayer(multiplayerTransport)
-      : undefined
+    const multiplayerTransport = computed(
+      () => settings.state.value?.multiplayerTransport ?? 'webrtc',
+    )
+    const togetherMultiplayer =
+      typeof multiplayerNetworkDiagnostics !== 'undefined'
+        ? useTogetherMultiplayer(multiplayerTransport)
+        : undefined
     if (togetherMultiplayer) {
-      provide(kPeerState, usePeerState(
-        user.gameProfile,
-        togetherMultiplayer.multiplayer,
-        togetherMultiplayer.state,
-        togetherMultiplayer.refreshNat,
-        instances.selectedInstance,
-      ))
+      provide(
+        kPeerState,
+        usePeerState(
+          user.gameProfile,
+          togetherMultiplayer.multiplayer,
+          togetherMultiplayer.state,
+          togetherMultiplayer.refreshNat,
+          instances.selectedInstance,
+        ),
+      )
     }
     const instanceVersion = useInstanceVersion(
       instance.instance,
@@ -135,9 +148,16 @@ export default defineComponent({
     const instanceMods = useInstanceMods(instance.path, instance.runtime, instanceJava.java)
     const bigPicture = useBigPicture()
     provide(kBigPicture, bigPicture)
+    windowController.on('enter-big-picture', bigPicture.enterBigPicture)
+    onUnmounted(() =>
+      windowController.removeListener('enter-big-picture', bigPicture.enterBigPicture),
+    )
     const blueprints = useInstanceBlueprints(
       instance.path,
-      computed(() => router.currentRoute.value.meta.blueprintState === true || bigPicture.isBigPicture.value),
+      computed(
+        () =>
+          router.currentRoute.value.meta.blueprintState === true || bigPicture.isBigPicture.value,
+      ),
     )
     const shaderPacks = useInstanceShaderPacks(
       instance.path,
@@ -160,10 +180,7 @@ export default defineComponent({
 
     const modrinthAPI = useModrinthAuthenticatedAPI()
     provide(kModrinthAuthenticatedAPI, modrinthAPI)
-    provide(
-      kXmclAccount,
-      useXmclAccount(),
-    )
+    provide(kXmclAccount, useXmclAccount())
     provide(kLocalCollections, useLocalCollections())
     const searchModel = useSearchModel(instance.runtime)
     provide(kSearchModel, searchModel)
@@ -271,6 +288,15 @@ export default defineComponent({
         VSelect: {
           ...vuetify.defaults.value?.VSelect,
           rounded: enabled ? DEFAULT_SURFACE_BUTTON_RADIUS : 0,
+        },
+        VDialog: {
+          ...vuetify.defaults.value?.VDialog,
+          VCardActions: {
+            ...(vuetify.defaults.value?.VDialog?.VCardActions as Record<string, unknown> | undefined),
+            VBtn: {
+              rounded: enabled ? 'pill' : 0,
+            },
+          },
         },
         VSwitch: {
           ...vuetify.defaults.value?.VSwitch,

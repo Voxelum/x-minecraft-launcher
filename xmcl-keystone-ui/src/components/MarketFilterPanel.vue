@@ -15,13 +15,32 @@
       class="market-tabs"
       @update:model-value="onTabSelect"
     >
-      <v-tab :value="0" prepend-icon="storefront" variant="text" class="market-tab" :selected-class="'market-tab--active'">
+      <v-tab
+        :value="0"
+        prepend-icon="storefront"
+        variant="text"
+        class="market-tab"
+        :selected-class="'market-tab--active'"
+      >
         {{ t('search.market') }}
       </v-tab>
-      <v-tab :value="1" prepend-icon="inventory_2" variant="text" class="market-tab" :selected-class="'market-tab--active'">
+      <v-tab
+        :value="1"
+        prepend-icon="inventory_2"
+        variant="text"
+        class="market-tab"
+        :selected-class="'market-tab--active'"
+      >
         {{ t('search.local') }}
       </v-tab>
-      <v-tab :value="2" prepend-icon="favorite" variant="text" class="market-tab" :selected-class="'market-tab--active'" data-testid="market-filter-favorite-tab">
+      <v-tab
+        :value="2"
+        prepend-icon="favorite"
+        variant="text"
+        class="market-tab"
+        :selected-class="'market-tab--active'"
+        data-testid="market-filter-favorite-tab"
+      >
         {{ t('search.favorate') }}
       </v-tab>
     </v-tabs>
@@ -29,13 +48,12 @@
     <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
       <div v-show="tab === 0" class="tab">
         <!-- Sort & Page Size Card -->
-        <v-card
-          class="rounded-xl border border-white/10 bg-white/[0.02] p-3 mb-3"
-          elevation="0"
-        >
+        <v-card class="rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-3 mb-3" elevation="0">
           <div class="filter-sort-size-row">
             <div class="min-w-0">
-              <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2">
+              <div
+                class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2"
+              >
                 <v-icon size="16" color="primary">sort</v-icon>
                 <span>{{ t('modrinth.sort.title') }}</span>
               </div>
@@ -65,7 +83,9 @@
             </div>
 
             <div class="min-w-0">
-              <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2">
+              <div
+                class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2"
+              >
                 <v-icon size="16" color="primary">density_medium</v-icon>
                 <span>{{ t('search.pageSize') }}</span>
               </div>
@@ -96,11 +116,10 @@
         </v-card>
 
         <!-- Game Version & Platform Card -->
-        <v-card
-          class="rounded-xl border border-white/10 bg-white/[0.02] p-3 mb-3"
-          elevation="0"
-        >
-          <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2">
+        <v-card class="rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-3 mb-3" elevation="0">
+          <div
+            class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2"
+          >
             <v-icon size="16" color="primary">view_in_ar</v-icon>
             <span>{{ t('minecraftVersion.name') }}</span>
           </div>
@@ -124,10 +143,13 @@
           </v-chip-group>
 
           <template v-if="modLoaders || modrinthCategoryFilter">
-            <v-divider class="my-3 opacity-20" />
+            <v-divider class="my-3" />
+
             <div class="filter-loader-env-row">
               <div v-if="modLoaders" class="min-w-0">
-                <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2">
+                <div
+                  class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2"
+                >
                   <v-icon size="16" color="primary">extension</v-icon>
                   <span>{{ t('modrinth.modLoaders.name') }}</span>
                 </div>
@@ -153,7 +175,9 @@
                 </v-btn-toggle>
               </div>
               <div v-if="modrinthCategoryFilter" class="min-w-0">
-                <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2">
+                <div
+                  class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2"
+                >
                   <v-icon size="16" color="primary">devices</v-icon>
                   <span>{{ t('modrinth.environments.name') }}</span>
                 </div>
@@ -204,15 +228,19 @@
         <!-- Content Categories -->
         <div
           class="filter-category-groups"
-          :class="{ 'filter-category-groups--dual': modrinthCategoryFilter && curseforgeCategoryFilter }"
+          :class="{
+            'filter-category-groups--dual': modrinthCategoryFilter && curseforgeCategoryFilter,
+          }"
         >
           <v-card
             v-if="modrinthCategoryFilter"
-            class="filter-category-column rounded-xl border border-white/10 bg-white/[0.02] p-3 mb-3"
+            class="filter-category-column rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-3 mb-3"
             elevation="0"
           >
             <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-medium-emphasis">
+              <div
+                class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-medium-emphasis"
+              >
                 <ModrinthIcon class="h-4 w-4" style="color: #1bd96a" />
                 <span>Modrinth</span>
               </div>
@@ -243,11 +271,13 @@
 
           <v-card
             v-if="curseforgeCategoryFilter"
-            class="filter-category-column rounded-xl border border-white/10 bg-white/[0.02] p-3 mb-3"
+            class="filter-category-column rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-3 mb-3"
             elevation="0"
           >
             <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-medium-emphasis">
+              <div
+                class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-medium-emphasis"
+              >
                 <CurseforgeIcon class="h-4 w-4" style="color: #f16436" />
                 <span>CurseForge</span>
               </div>
@@ -278,10 +308,15 @@
               />
             </v-chip-group>
             <template v-if="curseforgeSecondaryCategoryFilter">
-              <v-divider class="my-2.5 opacity-20" />
-              <div v-if="curseforgeSecondaryCategoryLabel" class="text-xs text-medium-emphasis mb-1.5">
+              <v-divider class="my-2.5" />
+
+              <div
+                v-if="curseforgeSecondaryCategoryLabel"
+                class="text-xs text-medium-emphasis mb-1.5"
+              >
                 {{ curseforgeSecondaryCategoryLabel }}
               </div>
+
               <v-chip-group
                 v-roving-tabindex="'vertical'"
                 :aria-label="t('modrinth.categories.name')"
@@ -302,10 +337,12 @@
       </div>
       <div v-show="tab === 1" class="tab">
         <v-card
-          class="sort-card rounded-xl border border-white/10 bg-white/[0.02] p-4 mb-4"
+          class="sort-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 mb-4"
           elevation="0"
         >
-          <div class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2.5">
+          <div
+            class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2.5"
+          >
             <v-icon size="16" color="primary">sort</v-icon>
             <span>{{ t('modrinth.sort.title') }}</span>
           </div>
@@ -433,12 +470,15 @@ const { pageSize } = useMarketPageSize()
 const pageSizeOptions = MARKET_PAGE_SIZE_OPTIONS
 const tab = ref(props.mode === 'local' ? 1 : props.mode === 'remote' ? 0 : 2)
 
-watch(() => props.mode, (mode) => {
-  const target = mode === 'local' ? 1 : mode === 'remote' ? 0 : 2
-  if (tab.value !== target) {
-    tab.value = target
-  }
-})
+watch(
+  () => props.mode,
+  (mode) => {
+    const target = mode === 'local' ? 1 : mode === 'remote' ? 0 : 2
+    if (tab.value !== target) {
+      tab.value = target
+    }
+  },
+)
 
 function onTabSelect(v: any) {
   tab.value = v
@@ -522,7 +562,9 @@ const curseforgeSelectModel = computed({
 })
 const curseforgeSecondarySelectModel = computed({
   get() {
-    return curseforgeSecondaryCategories.value.findIndex((v) => v.id === props.curseforgeSecondaryCategory)
+    return curseforgeSecondaryCategories.value.findIndex(
+      (v) => v.id === props.curseforgeSecondaryCategory,
+    )
   },
   set(v) {
     emit('update:curseforgeSecondaryCategory', !v ? v : curseforgeSecondaryCategories.value[v].id)
@@ -651,48 +693,6 @@ function getIcon(loader: string) {
   height: 100%;
   max-height: 100%;
   min-width: 0;
-}
-.market-filter-card .market-tabs {
-  margin: 6px 12px 10px 12px;
-  background: rgba(var(--v-theme-on-surface), 0.05);
-  backdrop-filter: blur(8px);
-  border-radius: 12px;
-  padding: 3px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-}
-.market-filter-card .market-tabs .v-btn__overlay,
-.market-filter-card .market-tabs .v-btn__underlay,
-.market-filter-card .market-tabs .v-tab__slider {
-  display: none !important;
-}
-.market-filter-card .market-tabs .v-slide-group__content {
-  gap: 3px;
-}
-.market-filter-card .market-tab {
-  border-radius: 9px !important;
-  font-weight: 500;
-  font-size: 0.85rem;
-  text-transform: none;
-  letter-spacing: normal;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  min-height: 32px;
-  height: 32px;
-  opacity: 0.65;
-  color: rgba(var(--v-theme-on-surface), 0.7) !important;
-}
-.market-filter-card .market-tab:hover {
-  opacity: 1;
-  background: rgba(var(--v-theme-on-surface), 0.08);
-  color: rgb(var(--v-theme-on-surface)) !important;
-}
-.market-filter-card .market-tab.v-tab--selected,
-.market-filter-card .market-tab--active {
-  background: rgba(var(--v-theme-on-surface), 0.12) !important;
-  color: rgb(var(--v-theme-on-surface)) !important;
-  opacity: 1 !important;
-  font-weight: 600 !important;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1) !important;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15) !important;
 }
 </style>
 <style scoped>

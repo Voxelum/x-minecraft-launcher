@@ -1,73 +1,77 @@
 <template>
-  <v-dialog
-    v-model="data.isShown"
-  >
-    <v-card class="visible-scroll flex max-h-[80vh] flex-col overflow-auto">
-      <v-toolbar color="error">
-        <v-toolbar-title
-          class="white--text"
-        >
+  <v-dialog v-model="data.isShown">
+    <v-card class="visible-scroll flex flex-col overflow-auto">
+      <v-toolbar color="error" class="px-2">
+        <v-icon class="ml-2" size="22" aria-hidden="true">error_outline</v-icon>
+        <v-toolbar-title class="white--text !ml-2">
           {{ data.isCrash ? t('launchFailed.crash') : t('launchFailed.title') }}
         </v-toolbar-title>
-        <v-spacer />
-        <v-toolbar-items v-if="!data.launcherError">
-          <v-btn
-            prepend-icon="handyman"
-            variant="text"
-            @click="openBuildRepair"
-          >
+
+        <div v-if="!data.launcherError" class="flex items-center gap-1 flex-shrink-0">
+          <v-btn prepend-icon="handyman" variant="text" size="small" @click="openBuildRepair">
             {{ t('instanceRepair.title') }}
           </v-btn>
-          <v-btn
-            @click="openFolder"
-           variant="text">
+
+          <v-btn prepend-icon="folder" variant="text" size="small" @click="openFolder">
             {{ data.isCrash ? t('instance.openCrashReportFolder') : t('instance.openLogFolder') }}
           </v-btn>
-        </v-toolbar-items>
-        <v-btn
-          icon
-          @click="data.isShown=false"
-        >
+        </div>
+
+        <v-btn icon @click="data.isShown = false">
           <v-icon>close</v-icon>
         </v-btn>
       </v-toolbar>
-      <v-card-text class="grid grid-cols-12 overflow-auto gap-4">
-        <div class="col-span-9 flex flex-col overflow-auto mt-4">
+
+      <v-card-text class="game-exit-scroll pa-0 grid grid-cols-12 overflow-auto gap-4 !p-4">
+        <div class="col-span-10 min-w-0 flex flex-col gap-2 overflow-auto">
           <div
             v-if="data.elyByWarning"
             class="surface-rounded-item mb-4 bg-orange-100 dark:bg-orange-900 p-4 border-s-4 border-orange-500"
           >
             <div class="flex items-center gap-2 mb-2">
-              <v-icon color="orange">
-                warning
-              </v-icon>
+              <v-icon color="orange">warning</v-icon>
               <span class="font-bold">{{ t('launchFailed.elyByAuthlib.title') }}</span>
             </div>
+
             <div class="text-sm">
-              {{ t('launchFailed.elyByAuthlib.description', { version: data.elyByMinecraftVersion }) }}
+              {{
+                t('launchFailed.elyByAuthlib.description', { version: data.elyByMinecraftVersion })
+              }}
             </div>
+
             <div class="text-sm mt-2">
               {{ t('launchFailed.elyByAuthlib.suggestion') }}
             </div>
           </div>
-          <div
-            v-if="data.errorLog"
-          >
-            {{ data.launcherError ? t('launchFailed.failedToLaunch') : data.isCrash ? t(`launchFailed.crash`) : t(`launchFailed.description`) }}
+
+          <div v-if="data.errorLog">
+            {{
+              data.launcherError
+                ? t('launchFailed.failedToLaunch')
+                : data.isCrash
+                  ? t(`launchFailed.crash`)
+                  : t(`launchFailed.description`)
+            }}
           </div>
+
           <pre
             v-if="data.errorLog"
-            class="surface-rounded-item overflow-auto min-h-[200px] bg-[rgba(0,0,0,0.1)] p-5 hover:bg-[rgba(0,0,0,0.2)]"
-          >{{ data.errorLog }}</pre>
-          <div
-            v-if="!data.isCrash"
-          >
+            class="surface-rounded-item game-exit-log-scroll overflow-auto text-sm min-h-[200px] bg-[rgba(0,0,0,0.1)] !m-0 p-4 hover:bg-[rgba(0,0,0,0.2)]"
+            v-text="data.errorLog"
+          />
+
+          <div v-if="!data.isCrash">
             {{ t(`launchFailed.latestLog`) }}
           </div>
-          <pre class="surface-rounded-item overflow-auto bg-[rgba(0,0,0,0.1)] p-5 hover:bg-[rgba(0,0,0,0.2)]">{{ data.log }}</pre>
+
+          <pre
+            class="surface-rounded-item game-exit-log-scroll overflow-auto text-sm bg-[rgba(0,0,0,0.1)] !m-0 p-4 hover:bg-[rgba(0,0,0,0.2)]"
+            v-text="data.log"
+          />
         </div>
+
         <AppCrashAIHint
-          class="col-span-3 mt-2"
+          class="col-span-2 min-w-0"
           :useCNAI="useCNAI"
           :getPrompt="getPrompt"
           :getAgentPrompt="getAgentPrompt"
@@ -78,7 +82,7 @@
   </v-dialog>
 </template>
 
-<script lang=ts setup>
+<script lang="ts" setup>
 import AppCrashAIHint from '@/components/AppCrashAIHint.vue'
 import { useService } from '@/composables'
 import { useDialog } from '@/composables/dialog'
@@ -102,23 +106,27 @@ const data = reactive({
   elyByWarning: false,
   elyByMinecraftVersion: '',
 })
-watch(() => data.isShown, (isShown) => {
-  if (!isShown) {
-    data.log = ''
-    data.isCrash = false
-    data.isServer = false
-    data.launcherError = false
-    data.launchId = ''
-    data.crashReportLocation = ''
-    data.errorLog = ''
-    data.elyByWarning = false
-    data.elyByMinecraftVersion = ''
-  }
-})
+watch(
+  () => data.isShown,
+  (isShown) => {
+    if (!isShown) {
+      data.log = ''
+      data.isCrash = false
+      data.isServer = false
+      data.launcherError = false
+      data.launchId = ''
+      data.crashReportLocation = ''
+      data.errorLog = ''
+      data.elyByWarning = false
+      data.elyByMinecraftVersion = ''
+    }
+  },
+)
 const { t } = useI18n()
 const { path } = injection(kInstance)
 const { show: showRepairDialog } = useDialog<string | undefined>('instance-repair')
-const { getLogContent, getCrashReportContent, getServerLogContent, showLog, showServerLog } = useService(InstanceLogServiceKey)
+const { getLogContent, getCrashReportContent, getServerLogContent, showLog, showServerLog } =
+  useService(InstanceLogServiceKey)
 
 function openBuildRepair() {
   data.isShown = false
@@ -141,34 +149,49 @@ async function displayLog() {
   data.isShown = true
 }
 async function displayCrash(crashReport: string | undefined) {
-  const log = await getCrashReportContent(path.value, data.crashReportLocation) || crashReport || ''
+  const log =
+    (await getCrashReportContent(path.value, data.crashReportLocation)) || crashReport || ''
   data.log = log
   data.isShown = true
 }
-on('minecraft-exit', ({ code, signal, launchId, crashReport, crashReportLocation, errorLog, stdLog, side, elyByAuthlibReplaced, elyByMinecraftVersion }) => {
-  if (!code && signal === 'SIGTERM') {
-    return
-  }
-  if (code !== 0) {
-    data.isServer = side === 'server'
-    data.launchId = launchId
-    data.errorLog = `${errorLog || ''}\n${stdLog || ''}`.trim()
-    
-    // Check if Ely.by authlib was used
-    if (elyByAuthlibReplaced) {
-      data.elyByWarning = true
-      data.elyByMinecraftVersion = elyByMinecraftVersion || ''
+on(
+  'minecraft-exit',
+  ({
+    code,
+    signal,
+    launchId,
+    crashReport,
+    crashReportLocation,
+    errorLog,
+    stdLog,
+    side,
+    elyByAuthlibReplaced,
+    elyByMinecraftVersion,
+  }) => {
+    if (!code && signal === 'SIGTERM') {
+      return
     }
-    
-    if (crashReportLocation) {
-      data.crashReportLocation = crashReportLocation
-      data.isCrash = true
-      displayCrash(crashReport)
-    } else {
-      displayLog()
+    if (code !== 0) {
+      data.isServer = side === 'server'
+      data.launchId = launchId
+      data.errorLog = [errorLog?.trim(), stdLog?.trim()].filter(Boolean).join('\n')
+
+      // Check if Ely.by authlib was used
+      if (elyByAuthlibReplaced) {
+        data.elyByWarning = true
+        data.elyByMinecraftVersion = elyByMinecraftVersion || ''
+      }
+
+      if (crashReportLocation) {
+        data.crashReportLocation = crashReportLocation
+        data.isCrash = true
+        displayCrash(crashReport)
+      } else {
+        displayLog()
+      }
     }
-  }
-})
+  },
+)
 function openFolder() {
   if (data.isCrash) {
     showItemInDirectory(data.crashReportLocation)
@@ -192,11 +215,54 @@ function getPrompt(raw?: boolean) {
   return getCrashPrompt(useCNAI.value, data.log, data.errorLog, state.value?.locale || 'en-US')
 }
 function getAgentPrompt() {
-  const crashPath = data.crashReportLocation ? toVirtualInstancePath(data.crashReportLocation, path.value) : undefined
-  const logPath = toVirtualInstancePath(`${path.value}/${data.isServer ? 'server/logs' : 'logs'}/latest.log`, path.value)
-  return getCrashAgentPrompt(data.log, data.errorLog, crashPath, logPath, data.launchId || undefined)
+  const crashPath = data.crashReportLocation
+    ? toVirtualInstancePath(data.crashReportLocation, path.value)
+    : undefined
+  const logPath = toVirtualInstancePath(
+    `${path.value}/${data.isServer ? 'server/logs' : 'logs'}/latest.log`,
+    path.value,
+  )
+  return getCrashAgentPrompt(
+    data.log,
+    data.errorLog,
+    crashPath,
+    logPath,
+    data.launchId || undefined,
+  )
 }
 </script>
 
-<style>
+<style scoped>
+.game-exit-scroll::-webkit-scrollbar,
+.game-exit-log-scroll::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.game-exit-scroll::-webkit-scrollbar-thumb,
+.game-exit-log-scroll::-webkit-scrollbar-thumb {
+  background-clip: padding-box;
+  border-radius: 6px;
+}
+
+.game-exit-scroll::-webkit-scrollbar-thumb:vertical,
+.game-exit-log-scroll::-webkit-scrollbar-thumb:vertical {
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+.game-exit-scroll::-webkit-scrollbar-thumb:horizontal,
+.game-exit-log-scroll::-webkit-scrollbar-thumb:horizontal {
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.game-exit-scroll::-webkit-scrollbar-track {
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+.game-exit-log-scroll::-webkit-scrollbar-track {
+  margin: 16px;
+}
 </style>

@@ -20,10 +20,10 @@ const props = defineProps<{
 const { instances, selectedInstance } = injection(kInstances)
 const { isLaunching, isRunning, launch } = injection(kInstanceLaunchCoordinator)
 const { onClick: onLaunchClick } = injection(kLaunchButton)
-const { pinnedInstances } = useInjectSidebarSettings()
+const { isInstancePinned } = useInjectSidebarSettings()
 
 const instance = computed(() => instances.value.find((i) => i.path === props.path))
-const isPinned = computed(() => pinnedInstances.value.includes(props.path))
+const isPinned = computed(() => isInstancePinned(props.path))
 const name = computed(() => {
   if (!instance.value) return ''
   if (instance.value.name) return instance.value.name
@@ -78,9 +78,16 @@ const launchInstance = () => {
   }).catch(console.error)
 }
 
+function onDragStart(event: DragEvent) {
+  event.dataTransfer?.setData('instance', props.path)
+  if (event.dataTransfer) {
+    event.dataTransfer.effectAllowed = 'move'
+  }
+}
+
 </script>
 <template>
-  <div class="notch-instance-wrapper">
+  <div class="notch-instance-wrapper" draggable="true" @dragstart="onDragStart">
     <AppSideBarNotchItem
       :image="favicon"
       :tooltip="() => ({ text: name, items: runtimes, direction: props.direction })"
@@ -95,7 +102,6 @@ const launchInstance = () => {
     <div v-else-if="isRunning(path)" class="instance-status instance-status--running">
       <v-icon :size="11" color="white">play_arrow</v-icon>
     </div>
-    <!-- Pin indicator -->
     <div
       v-if="isPinned"
       class="pin-badge"

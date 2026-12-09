@@ -3,12 +3,12 @@
     v-model="isShown"
     width="560"
     :persistent="false"
-    transition="fade-transition"
+    transition="dialog-transition"
     content-class="elevation-0"
   >
     <div class="flex w-full max-h-[85vh] flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center px-6 pt-6 pb-4">
+      <div class="flex items-center px-4 pt-4 pb-3">
         <div class="flex items-center gap-3 flex-grow">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -16,20 +16,20 @@
           >
             <v-icon size="22" color="primary">feedback</v-icon>
           </div>
-          <div class="text-base font-bold tracking-tight" style="color: rgba(var(--v-theme-on-surface), 0.9);">
+          <div
+            class="text-base font-bold tracking-tight"
+            style="color: rgba(var(--v-theme-on-surface), 0.9)"
+          >
             {{ t('feedback.name') }}
           </div>
         </div>
-        <v-btn
-          icon="close"
-          variant="text"
-          size="small"
-          @click="hide"
-        />
+        <v-btn icon="close" variant="text" size="small" rounded="pill" @click="hide" />
       </div>
 
+      <v-divider class="mx-4" />
+
       <!-- Content -->
-      <div class="flex-1 min-h-0 overflow-y-auto invisible-scroll px-6 pb-6 flex flex-col gap-5">
+      <div class="flex-1 min-h-0 overflow-y-auto invisible-scroll px-4 py-4 flex flex-col gap-5">
         <!-- Description -->
         <div class="surface-panel p-4">
           <div class="mb-2 flex items-center gap-2">
@@ -54,12 +54,10 @@
             >
               <div class="flex items-center justify-between gap-3">
                 <div class="flex min-w-0 flex-grow items-center gap-3">
-                  <v-avatar
-                    :color="channel.color"
-                    size="36"
-                    class="flex-shrink-0"
-                  >
-                    <v-icon size="18" color="white">{{ channel.icon }}</v-icon>
+                  <v-avatar :color="channel.color" size="36" class="flex-shrink-0">
+                    <v-icon size="18" color="white" class="feedback-channel-icon">{{
+                      channel.icon
+                    }}</v-icon>
                   </v-avatar>
                   <div class="min-w-0 flex-1">
                     <div class="text-sm font-semibold">{{ channel.title }}</div>
@@ -100,11 +98,11 @@ const feedbackChannels = computed(() => [
   {
     title: t('feedback.github'),
     description: t('feedback.githubDescription'),
-    icon: 'code',
+    icon: 'xmcl:github',
     color: 'black',
     link: 'https://github.com/Voxelum/x-minecraft-launcher/issues/new',
     target: 'browser',
-    buttonText: t('feedback.githubOpenIssue')
+    buttonText: t('feedback.githubOpenIssue'),
   },
   {
     title: t('feedback.reddit'),
@@ -113,7 +111,7 @@ const feedbackChannels = computed(() => [
     color: 'deep-orange darken-1',
     link: 'https://www.reddit.com/r/XMCL/',
     target: 'browser',
-    buttonText: t('feedback.discordJoin')
+    buttonText: t('feedback.discordJoin'),
   },
   {
     title: t('feedback.qq'),
@@ -122,7 +120,7 @@ const feedbackChannels = computed(() => [
     color: 'blue',
     link: 'https://jq.qq.com/?_wv=1027&k=5Py5zM1',
     target: '_blank',
-    buttonText: t('feedback.qqEnterGroup')
+    buttonText: t('feedback.qqEnterGroup'),
   },
   {
     title: t('feedback.kook'),
@@ -131,7 +129,7 @@ const feedbackChannels = computed(() => [
     color: 'purple',
     link: 'https://kook.top/gqjSHh',
     target: 'browser',
-    buttonText: t('feedback.qqEnterGroup')
+    buttonText: t('feedback.qqEnterGroup'),
   },
   {
     title: t('feedback.discord'),
@@ -140,8 +138,8 @@ const feedbackChannels = computed(() => [
     color: 'indigo darken-2',
     link: 'https://discord.gg/W5XVwYY7GQ',
     target: 'browser',
-    buttonText: t('feedback.discordJoin')
-  }
+    buttonText: t('feedback.discordJoin'),
+  },
 ])
 
 watch(isShown, (v) => {
@@ -150,3 +148,9 @@ watch(isShown, (v) => {
   }
 })
 </script>
+
+<style scoped>
+.feedback-channel-icon :deep(path) {
+  fill: currentColor;
+}
+</style>

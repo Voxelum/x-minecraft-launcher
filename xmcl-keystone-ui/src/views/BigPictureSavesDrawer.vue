@@ -7,7 +7,7 @@
   >
     <div class="bp-subpage-card !m-0 !p-6 max-h-[85vh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center justify-between pb-4 border-b border-[var(--color-border)]">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
             <v-icon color="primary" size="24">map</v-icon>
@@ -44,8 +44,14 @@
       <!-- Saves List -->
       <div class="flex-1 overflow-y-auto py-3 custom-scrollbar flex flex-col gap-3">
         <!-- Empty State -->
+        <v-alert v-if="error" type="error" variant="tonal">
+          {{ error.message || String(error) }}
+        </v-alert>
+        <div v-else-if="isValidating && saves.length === 0" class="flex justify-center py-12">
+          <v-progress-circular indeterminate color="primary" />
+        </div>
         <div
-          v-if="saves.length === 0"
+          v-else-if="saves.length === 0"
           class="flex flex-col items-center justify-center py-12 text-center text-white/50"
         >
           <v-icon size="48" class="mb-2">public_off</v-icon>
@@ -76,7 +82,7 @@
             <img
               v-if="world.icon"
               :src="world.icon"
-              class="w-12 h-12 rounded-lg object-cover bg-black/40 flex-shrink-0 border border-white/10"
+              class="w-12 h-12 rounded-lg object-cover bg-black/40 flex-shrink-0 border border-[var(--color-border)]"
               alt="Icon"
             >
             <div v-else class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
@@ -110,7 +116,7 @@
       </div>
 
       <!-- Footer legend -->
-      <div v-if="gamepadConnected" class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+      <div v-if="gamepadConnected" class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-xs text-white/60">
         <div class="flex items-center gap-2">
           <span class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
           <span>{{ t('bigPicture.play') }}</span>
@@ -125,9 +131,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { kInstanceSave } from '@/composables/instanceSave'
+import { kInstanceSave, type InstanceSaveFile } from '@/composables/instanceSave'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { useGamepad } from '@/composables/gamepad'
 import { useNotifier } from '@/composables/notifier'
@@ -147,19 +153,21 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const { notify } = useNotifier()
-const saveContext = injection(kInstanceSave)
-const saves = computed(() => saveContext?.saves?.value || [])
+const { saves, isValidating, error, revalidate } = injection(kInstanceSave)
 const { launch } = injection(kInstanceLaunch)
+watch(() => props.modelValue, async (open) => {
+  if (open) await revalidate()
+}, { immediate: true })
 
 const gamepad = useGamepad()
 const gamepadConnected = gamepad.connected
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 
-async function playWorld(world: any) {
+async function playWorld(world: InstanceSaveFile) {
   try {
     emit('update:modelValue', false)
-    await launch('client', { world: world.path })
+    await launch('client', { world: world.name })
   } catch (e: any) {
     notify({ level: 'error', title: e.message || 'Failed to launch world' })
   }

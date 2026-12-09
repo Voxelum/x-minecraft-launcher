@@ -96,7 +96,7 @@ watch(draft, (v) => {
   position: relative;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12));
 }
 
 .css-editor__textarea-wrapper--dragging {

@@ -1,11 +1,9 @@
 <template>
   <div
     class="header sticky max-w-full select-none transition-all px-2"
-    :style="{
-      '--app-bar-blur': blurAppBar + 'px',
-    }"
     :class="{
       compact,
+      'is-scrolled': scrolled,
     }"
     @transitionstart="onTransitionStart"
     @transitionend="onTransitionEnd"
@@ -87,11 +85,11 @@ import { kDropHandler } from '@/composables/dropHandler'
 import { kInstance } from '@/composables/instance'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kCompact } from '@/composables/scrollTop'
-import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
 
+defineProps<{ scrolled: boolean }>()
+
 const { name, runtime: version } = injection(kInstance)
-const { blurAppBar } = injection(kTheme)
 const { t } = useI18n()
 
 const transitioning = ref(false)
@@ -143,12 +141,10 @@ const overcount = ref(0)
 /*
  * Faded backdrop so content scrolling underneath the sticky header is masked
  * instead of bleeding through the (otherwise transparent) header. The gradient
- * matches the global app-bar overlay color and lives in the header's own
- * stacking context (z-20), so it sits above the scrolling page content while
- * staying behind the header text (z-index: -1). The backdrop blur is masked
- * with the same gradient so it fades out smoothly instead of cutting off.
+ * lives in the header's own stacking context, above scrolling page content
+ * and behind the header text. The blur fades out instead of cutting off.
  */
-.header::before {
+.header.is-scrolled::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -156,13 +152,13 @@ const overcount = ref(0)
   z-index: -1;
   pointer-events: none;
   background-image: linear-gradient(var(--app-bar-color, transparent), transparent);
-  -webkit-backdrop-filter: blur(var(--app-bar-blur, 0));
-  backdrop-filter: blur(var(--app-bar-blur, 0));
+  -webkit-backdrop-filter: blur(var(--blur-appbar, 0px));
+  backdrop-filter: blur(var(--blur-appbar, 0px));
   -webkit-mask-image: linear-gradient(black 40%, transparent);
   mask-image: linear-gradient(black 40%, transparent);
 }
 
-.header.compact::before {
+.header.is-scrolled.compact::before {
   bottom: -20px;
 }
 

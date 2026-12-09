@@ -230,6 +230,7 @@ copyClipboard:
   success: Panoya kopyalandı
 create: Oluştur
 curseforge:
+  favorites: Favoriler
   category: Kategori
   createdDate: Oluşturulma Tarihi
   lastUpdate: Son Güncelleme Tarihi
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Dünya Oluşturma
 dataMigration:
-  apply: Ayarları Uygula
+  apply: Taşımayı başlat
   placeholder: Dizin seçmek için lütfen buraya tıklayın
-  setRootCause: Bu işlem sırasında Başlatıcıyı kapatırsanız verilerinizi (Haritalar, Kaynak Paketleri, Modlar) kaybedeceksiniz!
-  setRootDescription: Bu işlem, bu başlatıcının ve Minecraft'ın kök veri klasörünü değiştirecektir.
-  setRootTitle: Yeni bir depolama konumuna ayarla
+  setRootCause: Taşıma sırasında başlatıcıyı kapatırsanız verilerinizi (haritalar, kaynak paketleri, modlar) kaybedersiniz!
+  setRootDescription: Bu işlem başlatıcının depolama konumunu değiştirir.
+  setRootTitle: Depolama konumunu değiştir
   unknownError: Bilinmeyen Hata! Lütfen tekrar deneyin veya geliştiriciyle iletişime geçin!
-  waitReload: Veriler taşınıyor. Lütfen Başlatıcıyı kapatmayın, aksi takdirde verilerinizi kaybedersiniz.
+  waitReload: Veriler taşınıyor... Başlatıcıyı kapatmayın, aksi takdirde verilerinizi kaybedersiniz.
 delete:
   name: Sil {name}
   'no': Hayır
@@ -441,12 +442,12 @@ commandPalette:
   empty: Aramak için yaz.
   noResults: Eşleşen sonuç yok.
   searching: Aranıyor…
-  hintNavigate: gez
-  hintInvoke: çalıştır
-  hintEnter: aç
-  hintBack: geri
-  hintClose: kapat
-  hintAskAgent: Agent'a sor
+  hintNavigate: Gez
+  hintInvoke: Çalıştır
+  hintEnter: Aç
+  hintBack: Geri
+  hintClose: Kapat
+  hintAskAgent: Agent'a Sor
 feedback:
   channel: Kanallar
   description: Bir Hata buldum veya bir öneride bulunmak istiyorum
@@ -484,6 +485,7 @@ gameType:
   survival: Hayatta Kalma Modu
 help: Yardım
 home: Ana Sayfa
+import: İçe Aktar
 importModpack:
   fromFileSubtitle: Bir .zip veya .mrpack dosyası seçin
   fromUrl: Bağlantı / URL ile...
@@ -609,20 +611,20 @@ instanceAge:
   threeDay: Üç Gün İçinde
   today: Bugün
 instanceAutoGroup:
-  title: "Klasörlere otomatik sırala"
-  subtitle: "Örneklerinizin kenar çubuğunda ve «Benimkiler» bölümünde nasıl düzenleneceğini seçin"
-  autoRouteTitle: "Oluşturma / indirmede yeni örnekleri otomatik sırala"
-  autoRouteDescription: "Yeni içe aktarılan veya indirilen mod paketleri otomatik olarak eşleşen klasöre yerleştirilir."
-  strategySection: "Gruplandırma Stratejisi"
-  byModloader: "Mod Yükleyicisine Göre"
+  title: 'Klasörlere otomatik sırala'
+  subtitle: 'Örneklerinizin kenar çubuğunda ve «Benimkiler» bölümünde nasıl düzenleneceğini seçin'
+  autoRouteTitle: 'Oluşturma / indirmede yeni örnekleri otomatik sırala'
+  autoRouteDescription: 'Yeni içe aktarılan veya indirilen mod paketleri otomatik olarak eşleşen klasöre yerleştirilir.'
+  strategySection: 'Gruplandırma Stratejisi'
+  byModloader: 'Mod Yükleyicisine Göre'
   byModloaderDescription: "Örnekleri Forge, Fabric, NeoForge, Quilt, Vanilla ve Bedrock'a göre gruplandırın."
-  byVersion: "Minecraft Sürümüne Göre"
-  byVersionDescription: "Örnekleri en yeniden başlayarak sürüm nesline göre gruplandırın."
-  bySource: "Platform ve Kaynağa Göre"
+  byVersion: 'Minecraft Sürümüne Göre'
+  byVersionDescription: 'Örnekleri en yeniden başlayarak sürüm nesline göre gruplandırın.'
+  bySource: 'Platform ve Kaynağa Göre'
   bySourceDescription: "Örnekleri Modrinth, CurseForge, FTB, Sunucular veya Özel'e göre gruplandırın."
-  active: "Etkin"
-  ungroupAll: "Tüm Grupları Çöz"
-  sortAllNow: "Şimdi Tümünü Sırala"
+  active: 'Etkin'
+  ungroupAll: 'Tüm Grupları Çöz'
+  sortAllNow: 'Şimdi Tümünü Sırala'
 
 instanceDiscover:
   gameFolder: '{count} oyun klasörü keşfet'
@@ -1138,6 +1140,7 @@ modpackUpdateOrCreate:
   title: Örnek zaten mevcut
   update: Mevcut olanı güncelle
 modrinth:
+  otherVersions: Diğer Sürümler
   browseUrl: Tarayıcıda Aç {url}
   categories:
     128x: 128x
@@ -1253,6 +1256,9 @@ modrinth:
   gallery: Galeri
   gameVersions:
     name: Oyun Sürümleri
+    snapshots: Snapshot sürümleri
+    releases: Kararlı sürümler
+    oldVersions: Alfa / beta sürümleri (1.0 öncesi)
   headers:
     status: İstatistikler
     support: Destekler
@@ -1362,7 +1368,7 @@ multiplayer:
   initiateConnection: Bağlantıyı Başlat
   joinConnection: Eşiniz zaten bir bağlantı başlattıysa, Bağlantıya Katılmanız gerekir.
   joinManual: Katıl
-  joinOrCreateGroup: Gruba Katıl/Oluştur
+  joinOrCreateGroup: Gruba Katıl / Oluştur
   joinOrCreateGroupHint: Arkadaşlarınızdan grup kimliğini alın veya bir grup oluşturun
   kernel: P2P Çekirdeği
   kernelDescription: Yerel WebRTC veya node-datachannel kullanın. Bunu yalnızca p2p bağlantınız bazen başlatıcı penceresini çökerttiğinde değiştirin.
@@ -1563,6 +1569,7 @@ save:
   world: Dünya
   empty: No worlds found
 screenshots:
+  showInFolder: Klasörde Göster
   empty: Hiç ekran görüntünüz yok
   playRandom: Karıştır
   playSequence: Sırayla oynat
@@ -1832,10 +1839,10 @@ server:
   versionHint: Ping Atılacak Minecraft Sürümü
   worldPreserve: Hedef dünyayı koru
 serverStatus:
-  nohost: §4Ana bilgisayar bulunamıyor!
+  nohost: Ana bilgisayar bulunamıyor!
   ping: Ping...
-  refuse: §4Sunucu reddetti!
-  timeout: §4Sunucu bağlantısı zaman aşımı!
+  refuse: Sunucu reddetti!
+  timeout: Sunucu bağlantısı zaman aşımı!
 setting:
   aboutLauncherNotice: RESMİ BİR MINECRAFT ÜRÜNÜ DEĞİLDİR. MOJANG VEYA MICROSOFT TARAFINDAN ONAYLANMAMIŞTIR VEYA ONLARLA İLİŞKİLİ DEĞİLDİR.
   themeStore:
@@ -1888,19 +1895,22 @@ setting:
   backgroundVideoDescription: Video seçin veya temizleyin
   backgroundVideoUrl: Video URL'si
   backgroundVideoUrlPlaceholder: Video için HTTP/HTTPS URL'si girin
-  backgroundVideoVolume: ses seviyesi
-  backgroundVideoVolumeDescription: ses seviyesini ayarlamak için sürükleyin
-  browseRoot: Gözat
+  backgroundVideoVolume: Video ses seviyesi
+  backgroundVideoVolumeDescription: Video ses seviyesini ayarlamak için sürükleyin
+  changeRootLocation: Değiştir
   checkUpdate: Güncellemeyi Kontrol Et
   colorTheme:
-    appBarColor: Uygulama Çubuğu
+    appBarColor: Uygulama Çubuğu Rengi
+    borderColor: Kenarlık Rengi
     backgroundColor: Arka Plan Rengi
     cardColor: Kart Rengi
+    dialogColor: İletişim Kutusu Rengi
+    fontColor: Yazı Tipi Rengi
     description: Temadaki renkleri değiştirin
     errorColor: Hata Rengi
     name: Tema Rengi ve Bulanıklık
     primaryColor: Birincil Renk
-    sideBarColor: Kenar Çubuğu
+    sideBarColor: Kenar Çubuğu Rengi
     warningColor: Uyarı Rengi
   darkTheme: Tema
   darkThemeDescription: Koyu veya açık tema arasında seçim yapın
@@ -1912,8 +1922,8 @@ setting:
   apiEnvironmentProduction: Üretim (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: 'XMCL Staging API''lerine bağlı (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın.'
-  apiEnvironmentRestartHint: 'Yeni API ortamını uygulamak için XMCL''yi yeniden başlatın.'
+  apiEnvironmentStagingTooltip: "XMCL Staging API'lerine bağlı (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın."
+  apiEnvironmentRestartHint: "Yeni API ortamını uygulamak için XMCL'yi yeniden başlatın."
   apiEnvironmentRestartNow: Şimdi Yeniden Başlat
   disableTelemetry: Telemetriyi Devre Dışı Bırak
   disableTelemetryDescription: XMCL oyun başlatma ve kullanıcı giriş olaylarını toplayacaktır.
@@ -1955,11 +1965,13 @@ setting:
     focus: Odak Düzeni
   layoutDescription: Tercih ettiğiniz arayüz stilini seçin
   layoutTitle: Arayüz Düzeni
+  expandNewInstances: 'Yeni örnekleri genişletilmiş görünümde aç'
+  expandNewInstancesDescription: 'Yeni örnekler genişletilmiş panelle açılır. Mevcut örneklerin düzeni değişmez.'
   linuxEnableDedicatedGPUOptimization: Özel grafik işlemcisi atama
   linuxEnableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel bir GPU atar.
   linuxTitlebar: Yerel başlık çubuğu
   linuxTitlebarDescription: Başlatıcı için yerel linux başlık çubuğunu kullan
-  location: Mağaza Konumu
+  location: Depolama konumu
   manualUpdateHint: Sürüm otomatik olarak güncellenemez. Lütfen başlatıcıyı resmi web sitesinden tekrar indirin!
   maunalUpdateHint: Sürüm otomatik güncellenemez. Lütfen başlatıcıyı web sitesinden yeniden indirin!
   maxSockets: Ana Bilgisayar Başına
@@ -1992,13 +2004,15 @@ setting:
   resetAllSettingsSuccess: Tüm ayarlar sıfırlandı. Başlatıcı yeniden başlatılacak.
   resetSettingsError: 'Ayarlar sıfırlanırken hata oluştu: {error}'
   resetToDefault: Varsayılana Sıfırla
+  resetTheme: Temayı Sıfırla
+  resetThemeConfirm: Temanın renkleri ve bulanıklık ayarları varsayılan değerlere sıfırlansın mı? Diğer tema ayarları değiştirilmeyecek.
   select: Seç
   settingsExported: Ayarlar başarıyla dışa aktarıldı
   settingsImportError: Ayarlar içe aktarılamadı. Lütfen dosya formatını kontrol edin.
   settingsImported: Ayarlar başarıyla içe aktarıldı
   settingsReloadHint: Tüm ayarları uygulamak için başlatıcı yeniden başlatılacak.
   showNewsHeader: Haber vitrinini göster
-  showRoot: Göster
+  showRootLocation: Göster
   sidebarAlign: Kenar Çubuğu Hizalaması
   sidebarAutoHide: Kenar Çubuğunu Otomatik Gizle
   sidebarAutoHideHint: Kenar çubuğunu otomatik olarak gizle ve üzerine gelindiğinde göster
@@ -2008,6 +2022,73 @@ setting:
   sidebarScale: Kenar Çubuğu Ölçeği
   sidebarStyle: Kenar Çubuğu Stili
   sidebarStyleHint: Klasik ve modern çentik tasarımı arasında seçim yapın
+  sidebarTabLayout: Düzen
+  sidebarTabItems: Öğeler ve Sıralama
+  sidebarTabTools: Ek Araçlar
+  sidebarPosLeft: Sol
+  sidebarPosRight: Sağ
+  sidebarPosTop: Üst
+  sidebarPosBottom: Alt
+  sidebarIconShape: Simge Şekli
+  sidebarShapeRounded: Yuvarlatılmış
+  sidebarShapeCircle: Daire
+  sidebarShapeSquare: Kare
+  sidebarCompact: Kompakt Mod
+  sidebarCompactHint: Daha dar simge aralığıyla daha ince bir kenar çubuğu kullan
+  sidebarShowDividers: Ayırıcıları Göster
+  sidebarShowDividersHint: Kenar çubuğu bölümleri arasında ayırıcı çizgiler göster
+  sidebarShowInstances: Örnek Listesini Göster
+  sidebarShowInstancesHint: Örneklerinizi ve klasörlerinizi doğrudan kenar çubuğunda göster
+  sidebarShowAddInstance: Örnek Ekle Düğmesini Göster
+  sidebarShowAddInstanceHint: Kenar çubuğunda hızlı örnek oluşturma (+) düğmesini göster
+  sidebarNotchStyle: Çentik Yerleştirme Stili
+  sidebarNotchFloating: Yüzen
+  sidebarNotchAttached: Kenara Sabitlenmiş
+  sidebarNotchShowTrigger: Kenar Göstergesini Göster
+  sidebarNotchShowTriggerHint: Çentik kenar çubuğu gizliyken kenarda hafif bir gösterge göster
+  sidebarNotchHideDelay: Otomatik Gizleme Gecikmesi
+  sidebarNotchMaxInstances: Görünür Örnekler
+  sidebarAlwaysVisible: Her zaman görünür
+  sidebarDragHint: Sıralamak veya bölümler arasında taşımak için öğeleri buraya ya da doğrudan kenar çubuğuna sürükleyin. Ayarlar her zaman görünür kalır.
+  sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir kenara yakın bırakın
+  sidebarSectionTop: Üst Bölüm
+  sidebarSectionBottom: Alt Bölüm
+  sidebarMoveUp: Yukarı Taşı
+  sidebarMoveDown: Aşağı Taşı
+  sidebarSwapSection: Diğer Bölüme Taşı
+  sidebarHideItem: Kenar Çubuğundan Gizle
+  sidebarCustomize: Kenar Çubuğunu Özelleştir
+  sidebarLockLayout: Düzeni Kilitle
+  sidebarUnlockLayout: Düzen Kilidini Aç
+  sidebarLayoutLocked: Düzen Kilitli
+  sidebarLayoutUnlocked: Sürükle ve Bırak Etkin
+  sidebarFlipOrientation: Yönü Çevir
+  sidebarDockToEdge: Kenara Sabitle
+  sidebarIconSize: Simge Boyutu
+  sidebarItemGap: Simge Aralığı
+  sidebarCornerRadius: Köşe Yuvarlaklığı
+  sidebarIndicatorStyle: Etkin Gösterge
+  sidebarIndicatorPill: Hap
+  sidebarIndicatorGlow: Parlama
+  sidebarIndicatorBar: Kenar Çubuğu Çizgisi
+  sidebarIndicatorNone: Yok
+  sidebarHoverEffect: Üzerine Gelme Animasyonu
+  sidebarHoverNone: Yok
+  sidebarHoverScale: Yakınlaştır
+  sidebarHoverLift: Yükselt
+  sidebarShowBorder: Cam Kenarlık
+  sidebarShowBorderHint: Kenar çubuğunun etrafına hafif, yarı saydam bir kenarlık ekle
+  sidebarAutoHideShortcutHint: Üzerine gelinmediğinde otomatik gizle (göz atmak için Alt+S)
+  sidebarExport: Dışa Aktar
+  sidebarExportCopied: Kopyalandı
+  sidebarImport: İçe Aktar
+  sidebarImportPlaceholder: Dışa aktarılan kenar çubuğu JSON yapılandırmasını yapıştırın...
+  sidebarImportHint: Uygulamak için daha önce dışa aktarılan bir JSON yapılandırması yapıştırın
+  sidebarImportInvalid: Geçersiz kenar çubuğu JSON yapılandırması
+  sidebarImportApply: Uygula
+  sidebarCategoryAll: Tümü
+  sidebarCategoryInstance: Örnek
+  sidebarCategoryUtility: Yardımcı Araçlar
   streamerMode: Yayıncı Modu
   streamerModeDescription: Bu, başlatıcıda e-posta gibi özel bilgilerinizi gizleyecektir.
   theme:
@@ -2096,8 +2177,8 @@ setting:
   appImageSelfMode: XMCL tarafından yönetilen (bu AppImage bana ait)
   appImageAutoDownload: Güncellemeleri otomatik olarak indir
   appImageAutoInstall: Çıkışta indirilen güncellemeleri yükle
-  appImageExternalUpdateHint: Shelly veya başka bir yönetici üzerinden yüklendiyse, güncellemeyi oradan yapın ve harici modu koruyun. Aksi takdirde AppImage dosyasını mevcut yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya yüklemez.
-  appImageSelfUpdateHint: Yalnızca kendiniz yönettiğiniz bir AppImage için otomatik yönetimi seçin. Yerleşik güncellemeler, dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir (örneğin xmcl.AppImage). İsimde sürüm varsa, XMCL'yi kapatıp dosyayı kendiniz yeniden adlandırın.
+  appImageExternalUpdateHint: Bir uygulama yöneticisiyle yüklendiyse güncellemeyi oradan yapın ve harici modu koruyun. Aksi halde AppImage dosyasını mevcut yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya yüklemez; uygulama yöneticisi kayıtlarını ya da masaüstü girişlerini de değiştirmez.
+  appImageSelfUpdateHint: Kendi kendine yönetimi yalnızca uygulama yöneticisinin değil, sizin yönettiğiniz bir AppImage için seçin. Yerleşik güncellemeler, dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir (örneğin xmcl.AppImage). Ad 0.73.0 gibi bir sürüm içeriyorsa XMCL'yi kapatın, dosyayı kendiniz yeniden adlandırın, masaüstü girişinizi bu sabit yolu kullanacak şekilde güncelleyin ve uygulamayı yeniden başlatın. O zamana kadar güncellemeler elle yapılmalıdır. XMCL dosyaları sizin için yeniden adlandırmaz. Modu değiştirdikten sonra güncellemeleri tekrar kontrol edin.
 settingLabel:
   global: Global
   globalHint: Bu ayar global ayarı takip edecektir
@@ -2164,6 +2245,9 @@ shaderPack:
     writtenTo: "{dir} konumunda {count} yeni çeviriyle {file} oluşturuldu"
     disclosure: "Başlatıldığında shader paketindeki eksik dil girdileri yapılandırdığınız yapay zeka sağlayıcısına gönderilir. Orijinal dosya değişmeden kalır. Kullanmak için oyunda çevrilmiş ZIP dosyasını seçin. Tekrar çevirmek aynı adlı kopyanın üzerine yazar."
 shared:
+  collapse: Daralt
+  expand: Genişlet
+  showInFolder: Klasörde Göster
   defaultOption: Varsayılan
   pressKeyCombination: Tuş kombinasyonuna basın...
   add: Ekle
@@ -2253,6 +2337,8 @@ task:
     queued: Sırada
     running: Bağlantı çalışıyor
     size: toplam sayı
+    hosts: Bağlantı sunucuları
+    speed: Hız
   connections: Ağ Bağlantıları
   empty: Çalışan Görev Yok
   failed: Başarısız
@@ -2724,12 +2810,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Big Picture modunu aç
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

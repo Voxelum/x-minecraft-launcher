@@ -1,5 +1,6 @@
 import { i18n } from '@/i18n'
 import { vuetify } from '@/vuetify'
+import '@/assets/scrollbar-thumb.css'
 import 'virtual:uno.css'
 import { createApp, h } from 'vue'
 import BrowseVue from './Browse.vue'

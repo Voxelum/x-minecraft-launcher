@@ -45,6 +45,7 @@ function useLocalSearch(enabled: Ref<InstanceResourcePack[]>, disabled: Ref<Inst
           descriptionTextComponent: typeof m.description === 'object' ? m.description as TextComponent : undefined,
           installed: [m],
           downloadCount: 0,
+          favoriteCount: 0,
           followerCount: 0,
           modrinthProjectId: modrinthId,
           curseforgeProjectId: curseforgeId,

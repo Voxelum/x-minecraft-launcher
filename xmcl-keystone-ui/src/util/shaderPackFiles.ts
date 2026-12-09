@@ -40,6 +40,7 @@ export function groupLocalShaderPackFiles(files: readonly InstanceShaderFile[]):
       description: name,
       installed: [file],
       downloadCount: 0,
+      favoriteCount: 0,
       followerCount: 0,
       modrinthProjectId: file.modrinth?.projectId,
       curseforgeProjectId: file.curseforge?.projectId,

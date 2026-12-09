@@ -1,14 +1,12 @@
 <template>
-  <section
-    data-testid="xmcl-account-panel"
-    class="xmcl-account-panel surface-card-subsection rounded-xl"
-    :aria-label="t('xmclAccount.title')"
-  >
+  <SettingCard data-testid="xmcl-account-panel" :aria-label="t('xmclAccount.title')">
     <div class="flex items-start justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <v-icon color="primary" aria-hidden="true">verified_user</v-icon>
-          <h2 class="text-lg font-semibold">{{ t('xmclAccount.title') }}</h2>
+          <v-icon color="primary" aria-hidden="true" class="!m-0">verified_user</v-icon>
+          <h2 class="m-0 text-lg font-semibold">
+            {{ t('xmclAccount.title') }}
+          </h2>
         </div>
         <p class="mt-1 text-sm opacity-60">{{ t('xmclAccount.description') }}</p>
       </div>
@@ -143,9 +141,7 @@
           :disabled="busy || isProviderLinked('microsoft')"
           @click="openMicrosoftLogin"
         >
-          <v-icon size="20" aria-hidden="true" class="provider-icon">
-            xmcl:microsoft
-          </v-icon>
+          <v-icon size="20" aria-hidden="true" class="provider-icon"> xmcl:microsoft </v-icon>
           <span class="provider-name">Microsoft</span>
           <v-icon v-if="isProviderLinked('microsoft')" color="success" size="18">
             check_circle
@@ -168,9 +164,7 @@
             width="2"
             color="primary"
           />
-          <v-icon v-else size="20" aria-hidden="true" class="provider-icon">
-            xmcl:modrinth
-          </v-icon>
+          <v-icon v-else size="20" aria-hidden="true" class="provider-icon"> xmcl:modrinth </v-icon>
           <span class="provider-name">Modrinth</span>
           <v-icon v-if="isProviderLinked('modrinth')" color="success" size="18">
             check_circle
@@ -193,9 +187,7 @@
             width="2"
             color="primary"
           />
-          <v-icon v-else size="20" aria-hidden="true" class="provider-icon">
-            xmcl:google
-          </v-icon>
+          <v-icon v-else size="20" aria-hidden="true" class="provider-icon"> xmcl:google </v-icon>
           <span class="provider-name">Google</span>
           <v-icon v-if="isProviderLinked('google')" color="success" size="18">
             check_circle
@@ -218,9 +210,7 @@
             width="2"
             color="primary"
           />
-          <v-icon v-else size="20" aria-hidden="true" class="provider-icon">
-            xmcl:discord
-          </v-icon>
+          <v-icon v-else size="20" aria-hidden="true" class="provider-icon"> xmcl:discord </v-icon>
           <span class="provider-name">Discord</span>
           <v-icon v-if="isProviderLinked('discord')" color="success" size="18">
             check_circle
@@ -229,7 +219,7 @@
       </div>
       <p class="mt-3 text-xs opacity-60">{{ t('xmclAccount.gameAccountsSeparate') }}</p>
     </div>
-  </section>
+  </SettingCard>
 </template>
 
 <script lang="ts" setup>
@@ -238,6 +228,7 @@ import { kModrinthAuthenticatedAPI } from '@/composables/modrinthAuthenticatedAP
 import { injection } from '@/util/inject'
 import { getLocalDateString } from '@/util/date'
 import type { XmclAccountStatus, XmclOAuthProvider } from '@xmcl/runtime-api'
+import SettingCard from './SettingCard.vue'
 
 const { t } = useI18n()
 const {
@@ -277,10 +268,6 @@ function providerName(provider: XmclOAuthProvider) {
   return provider[0].toUpperCase() + provider.slice(1)
 }
 
-function providerIcon(provider: XmclOAuthProvider) {
-  return `xmcl:${provider}`
-}
-
 function isProviderLinked(provider: XmclOAuthProvider) {
   return identities.value.some((identity) => identity.provider === provider)
 }
@@ -306,10 +293,6 @@ async function openModrinthLogin() {
 </script>
 
 <style scoped>
-.xmcl-account-panel {
-  padding: 20px;
-}
-
 .xmcl-account-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -325,7 +308,7 @@ async function openModrinthLogin() {
   padding: 0 16px;
   border-radius: 12px;
   background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
   font-weight: 500;
   font-size: 0.875rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);

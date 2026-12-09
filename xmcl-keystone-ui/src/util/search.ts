@@ -24,6 +24,8 @@ export interface ProjectEntry<T extends ProjectFile = ProjectFile> {
   disabled?: boolean
 
   downloadCount?: number
+
+  favoriteCount?: number
   followerCount?: number
 
   /**

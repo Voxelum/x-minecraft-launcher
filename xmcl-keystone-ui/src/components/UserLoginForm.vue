@@ -216,7 +216,7 @@
         class="flex items-center gap-3 flex-wrap justify-center py-2 px-4 rounded-xl border w-full backdrop-blur-sm"
         style="
           background: rgba(var(--v-theme-on-surface), 0.03);
-          border-color: rgba(var(--v-theme-on-surface), 0.08);
+          border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
         "
       >
         <a

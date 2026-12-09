@@ -10,6 +10,7 @@
     item-value="value"
     return-object
     :label="t('user.authMode')"
+    :menu-props="{ contentClass: 'v-select__content dialog-themed-menu' }"
     flat
   >
     <template #item="{ item, props: itemProps }">
@@ -32,15 +33,9 @@
         </template>
       </v-list-item>
     </template>
-    <template
-      v-if="allowAddService"
-      #append-item
-    >
-      <v-divider />
-      <v-list-item
-        :title="t('userService.add')"
-        @click="$emit('add-service')"
-      >
+    <template v-if="allowAddService" #append-item>
+      <v-divider class="my-1" />
+      <v-list-item :title="t('userService.add')" @click="$emit('add-service')">
         <template #prepend>
           <v-avatar>
             <v-icon>add</v-icon>
@@ -50,6 +45,7 @@
     </template>
   </v-select>
 </template>
+
 <script setup lang="ts">
 import { AuthorityItem, useAllowThirdparty } from '@/composables/login'
 import { AUTHORITY_DEV, AUTHORITY_MICROSOFT, AUTHORITY_MOJANG } from '@xmcl/runtime-api'
@@ -85,10 +81,11 @@ const allowThirdParty = useAllowThirdparty()
 const allowAddService = computed(() => allowThirdParty.value)
 
 const selected = computed<AuthorityItem | undefined>({
-  get() { return props.items.find(a => a.value === props.modelValue) },
+  get() {
+    return props.items.find((a) => a.value === props.modelValue)
+  },
   set(v) {
     if (v) emit('update:modelValue', v.value)
   },
 })
-
 </script>

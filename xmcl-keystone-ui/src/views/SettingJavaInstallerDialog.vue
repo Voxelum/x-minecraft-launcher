@@ -6,10 +6,10 @@
     max-width="950"
     transition="dialog-transition"
   >
-    <v-card class="rounded-xl overflow-hidden java-installer-card">
+    <v-card class="rounded-xl overflow-hidden java-installer-card pt-1">
       <!-- Toolbar Header -->
-      <v-toolbar color="surface" density="comfortable" class="px-5 border-b">
-        <v-avatar size="32" color="primary" class="mr-3" variant="tonal">
+      <v-toolbar color="transparent" density="comfortable" class="pl-5 pr-2">
+        <v-avatar size="32" color="primary" variant="tonal">
           <v-icon size="20">coffee</v-icon>
         </v-avatar>
 
@@ -66,6 +66,8 @@
         </div>
       </v-toolbar>
 
+      <v-divider class="mx-4 mb-1" />
+
       <!-- Main Content -->
       <div class="content-layout">
         <!-- Sidebar -->
@@ -84,7 +86,7 @@
               >
                 <template #prepend>
                   <span>
-                    <SettingIcon :icon="vendor.icon" :size="24" class="mr-2" />
+                    <UniversalIcon :icon="vendor.icon" :size="24" class="mr-2" />
                   </span>
                 </template>
                 <template #append>
@@ -126,7 +128,13 @@
           @scroll="onScroll"
           @scrollend="onScrollEnd"
         >
-          <v-alert v-if="installError" type="error" variant="tonal" closable @click:close="installError = ''">
+          <v-alert
+            v-if="installError"
+            type="error"
+            variant="tonal"
+            closable
+            @click:close="installError = ''"
+          >
             {{ installError }}
           </v-alert>
           <v-alert v-if="catalogError" type="error" variant="tonal">
@@ -239,18 +247,30 @@ import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { useDialog } from '@/composables/dialog'
 import { useService } from '@/composables'
 import { javaVendors, kJavaContext } from '@/composables/java'
-import { useJavaInstallerCatalog, type JavaInstallerRuntime as RuntimeVersion, type JavaInstallerVendor as JavaVendor } from '@/composables/javaInstallerCatalog'
+import {
+  useJavaInstallerCatalog,
+  type JavaInstallerRuntime as RuntimeVersion,
+  type JavaInstallerVendor as JavaVendor,
+} from '@/composables/javaInstallerCatalog'
 import { VersionInstallServiceKey, JavaServiceKey, BaseServiceKey } from '@xmcl/runtime-api'
 import { injection } from '@/util/inject'
 import { useDateString } from '@/composables/date'
 import { formatJavaRuntimeVersion, isJavaRuntimeInstalled } from '@/util/javaState'
-import SettingIcon from '@/components/SettingIcon.vue'
+import UniversalIcon from '@/components/UniversalIcon.vue'
 
 const { t } = useI18n()
 const { isShown, hide } = useDialog('java-installer')
 const installService = useService(VersionInstallServiceKey)
 const { install } = installService
-const { vendors, loading, error: catalogError, supportedMajors, reload, loadVendor, reset } = useJavaInstallerCatalog(installService, javaVendors)
+const {
+  vendors,
+  loading,
+  error: catalogError,
+  supportedMajors,
+  reload,
+  loadVendor,
+  reset,
+} = useJavaInstallerCatalog(installService, javaVendors)
 const { refreshLocalJava } = useService(JavaServiceKey)
 const { getGameDataDirectory, openDirectory } = useService(BaseServiceKey)
 const { getDateString } = useDateString()
@@ -291,9 +311,9 @@ async function resolveJavaInstallDirectory() {
 function getVendorVersionGroups(vendor: JavaVendor) {
   const majorVersions = new Set(vendor.versions.map(getMajor))
   return [...majorVersions]
-    .filter(major => supportedMajors.value?.includes(major) ?? true)
+    .filter((major) => supportedMajors.value?.includes(major) ?? true)
     .sort((a, b) => b - a)
-    .map(major => ({ id: `java${major}`, major, title: `Java ${major}` }))
+    .map((major) => ({ id: `java${major}`, major, title: `Java ${major}` }))
 }
 
 async function refreshCatalog(force = false) {
@@ -464,7 +484,6 @@ watch([isShown, showAllVersions], ([shown], [wasShown]) => {
   min-height: 0;
 
   flex: 1;
-  min-height: 0;
 
   overflow: hidden;
 

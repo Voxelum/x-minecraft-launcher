@@ -10,12 +10,12 @@
   >
     <v-card
       data-testid="sidebar-account-menu"
-      class="sidebar-account-menu rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-xl shadow-2xl overflow-hidden"
+      class="sidebar-account-menu rounded-2xl bg-surface/95 backdrop-blur-xl shadow-2xl overflow-hidden"
       :min-width="260"
       :max-width="320"
       elevation="8"
     >
-      <div class="flex items-center justify-between px-3.5 pt-3 pb-2 border-b border-white/5">
+      <div class="flex items-center justify-between px-3.5 pt-3 pb-2">
         <div class="flex items-center gap-2">
           <v-icon size="16" color="primary">manage_accounts</v-icon>
           <span class="text-xs font-bold tracking-wider uppercase text-medium-emphasis">
@@ -25,17 +25,19 @@
         <v-btn
           icon="close"
           :aria-label="t('shared.close')"
-          :title="t('shared.close')"
           variant="text"
+          rounded="pill"
           size="x-small"
           class="opacity-60 hover:opacity-100"
           @click="shown = false"
         />
       </div>
 
+      <v-divider />
+
       <v-list
         density="compact"
-        class="py-1 max-h-[340px] overflow-y-auto visible-scroll"
+        class="!bg-transparent py-1 max-h-[340px] overflow-y-auto visible-scroll"
         bg-color="transparent"
         role="menu"
       >
@@ -44,7 +46,7 @@
             v-for="entry in accountEntries"
             :key="entry.key"
             data-testid="account-item"
-            class="mx-1.5 my-0.5 rounded-xl cursor-pointer transition-colors"
+            class="mx-1 my-0.5 rounded-xl cursor-pointer transition-colors"
             :class="{
               'bg-primary/15 text-primary border border-primary/30': entry.isCurrent,
               'hover:bg-white/5': !entry.isCurrent,
@@ -68,7 +70,11 @@
               class="text-xs truncate"
               :class="isUserExpired(entry.user) ? 'text-error font-medium' : 'opacity-60'"
             >
-              {{ isUserExpired(entry.user) ? t('user.tokenExpired') : getAuthorityName(entry.user.authority) }}
+              {{
+                isUserExpired(entry.user)
+                  ? t('user.tokenExpired')
+                  : getAuthorityName(entry.user.authority)
+              }}
             </v-list-item-subtitle>
 
             <template #append>
@@ -81,9 +87,9 @@
         </div>
       </v-list>
 
-      <v-divider class="border-white/5" />
+      <v-divider />
 
-      <div class="p-2 flex flex-col gap-1 bg-white/[0.02]">
+      <div class="p-2 flex flex-col gap-1">
         <v-btn
           block
           data-testid="accounts-add"
@@ -128,13 +134,16 @@ import {
 import { computed, nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-withDefaults(defineProps<{
-  location?: any
-  offset?: number
-}>(), {
-  location: 'end top',
-  offset: 12,
-})
+withDefaults(
+  defineProps<{
+    location?: any
+    offset?: number
+  }>(),
+  {
+    location: 'end top',
+    offset: 12,
+  },
+)
 
 const { t } = useI18n()
 const router = useRouter()
@@ -158,7 +167,12 @@ const accountEntries = computed<AccountEntry[]>(() => {
   for (const u of users.value) {
     const pids = Object.keys(u.profiles)
     if (!pids.length) {
-      result.push({ key: u.id, user: u, profile: undefined, isCurrent: u.id === userProfile.value.id })
+      result.push({
+        key: u.id,
+        user: u,
+        profile: undefined,
+        isCurrent: u.id === userProfile.value.id,
+      })
     } else {
       for (const pid of pids) {
         result.push({
@@ -178,7 +192,7 @@ const authorityMap: Record<string, string> = {
   [AUTHORITY_MOJANG]: 'userServices.mojang.name',
   [AUTHORITY_DEV]: 'userServices.offline.name',
 }
-const getAuthorityName = (auth: string) => authorityMap[auth] ? t(authorityMap[auth]) : auth
+const getAuthorityName = (auth: string) => (authorityMap[auth] ? t(authorityMap[auth]) : auth)
 const isUserExpired = (u: UserProfile) => u.invalidated || u.expiredAt < Date.now()
 
 async function onSelectAccount(entry: AccountEntry) {
@@ -209,11 +223,15 @@ function onGoToMyStuff() {
 function open(event: MouseEvent) {
   target.value = (event.currentTarget as HTMLElement) || [event.clientX, event.clientY]
   shown.value = false
-  nextTick(() => { shown.value = true })
+  nextTick(() => {
+    shown.value = true
+  })
 }
 
 defineExpose({
   open,
-  close: () => { shown.value = false },
+  close: () => {
+    shown.value = false
+  },
 })
 </script>

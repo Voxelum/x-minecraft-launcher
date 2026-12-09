@@ -2,7 +2,12 @@
 import StoreProject, { StoreProject as IStoreProject } from '@/components/StoreProject.vue'
 import { StoreProjectVersion } from '@/components/StoreProjectInstallVersionDialog.vue'
 import { TeamMember } from '@/components/StoreProjectMembers.vue'
-import { getCurseforgeProjectDescriptionModel, getCurseforgeProjectFilesModel, getCurseforgeProjectModel, useCurseforgeCategoryI18n } from '@/composables/curseforge'
+import {
+  getCurseforgeProjectDescriptionModel,
+  getCurseforgeProjectFilesModel,
+  getCurseforgeProjectModel,
+  useCurseforgeCategoryI18n,
+} from '@/composables/curseforge'
 import { getCurseforgeChangelogModel } from '@/composables/curseforgeChangelog'
 import { useDateString } from '@/composables/date'
 import { kInstances } from '@/composables/instances'
@@ -23,10 +28,10 @@ import { watchCommunityTranslation } from '@/composables/watchCommunityTranslati
 
 const props = defineProps<{ id: number }>()
 
-const { t, te, locale } = useI18n()
+const { t, locale } = useI18n()
 const projectId = computed(() => props.id)
 
-const { data: proj, isValidating, mutate, error } = useSWRVModel(getCurseforgeProjectModel(projectId))
+const { data: proj, isValidating, error } = useSWRVModel(getCurseforgeProjectModel(projectId))
 const { getDateString } = useDateString()
 const tCategory = useCurseforgeCategoryI18n()
 const description = useSWRVModel(getCurseforgeProjectDescriptionModel(projectId))
@@ -34,12 +39,16 @@ const description = useSWRVModel(getCurseforgeProjectDescriptionModel(projectId)
 const { lookupByCurseforge } = useService(ProjectMappingServiceKey)
 const curseforgeProjectMapping = shallowRef(undefined as ProjectMapping | undefined)
 
-watch(projectId, async (id) => {
-  const result = await lookupByCurseforge(id).catch(() => undefined)
-  if (id === projectId.value) {
-    curseforgeProjectMapping.value = result
-  }
-}, { immediate: true })
+watch(
+  projectId,
+  async (id) => {
+    const result = await lookupByCurseforge(id).catch(() => undefined)
+    if (id === projectId.value) {
+      curseforgeProjectMapping.value = result
+    }
+  },
+  { immediate: true },
+)
 
 const i18nSearch = useI18nSearchFlights()
 const localizedBody = ref('')
@@ -100,11 +109,14 @@ const project = computed(() => {
       value: p.slug,
     })
   }
-  const categories: IStoreProject['categories'] = p?.categories.map(c => reactive({
-    id: c.id.toString(),
-    text: computed(() => tCategory(c.name)),
-    icon: c.iconUrl,
-  })) || []
+  const categories: IStoreProject['categories'] =
+    p?.categories.map((c) =>
+      reactive({
+        id: c.id.toString(),
+        text: computed(() => tCategory(c.name)),
+        icon: c.iconUrl,
+      }),
+    ) || []
 
   const result: IStoreProject = reactive({
     id: p.id.toString(),
@@ -114,7 +126,7 @@ const project = computed(() => {
     description: p.summary,
     categories,
     downloads: p.downloadCount,
-    follows: p.thumbsUpCount,
+    favorites: p.favoriteCount ?? 0,
     createDate: p.dateCreated,
     updateDate: p.dateModified,
     links,
@@ -122,7 +134,7 @@ const project = computed(() => {
     htmlDescription: computed(() => localizedBody.value || description.data.value || ''),
     localizedTitle: curseforgeProjectMapping.value?.name,
     localizedDescription: curseforgeProjectMapping.value?.description,
-    gallery: p.screenshots.map(g => ({
+    gallery: p.screenshots.map((g) => ({
       rawUrl: g.url,
       url: g?.thumbnailUrl ?? '',
       description: g.description,
@@ -131,17 +143,21 @@ const project = computed(() => {
   return result
 })
 
-const allVersions = useSWRVModel(getCurseforgeProjectFilesModel(projectId, ref(undefined), ref(undefined)), inject(kSWRVConfig))
+const allVersions = useSWRVModel(
+  getCurseforgeProjectFilesModel(projectId, ref(undefined), ref(undefined)),
+  inject(kSWRVConfig),
+)
 const versions = computed(() => {
   if (!proj.value) return []
   const result: StoreProjectVersion[] = []
-  for (const v of (allVersions.data.value?.data || proj.value.latestFiles)) {
+  for (const v of allVersions.data.value?.data || proj.value.latestFiles) {
     const x: StoreProjectVersion = {
       id: v.id.toString(),
       name: v.displayName,
       version_type: v.releaseType === 1 ? 'release' : v.releaseType === 2 ? 'beta' : 'alpha',
       game_versions: getCurseforgeFileGameVersions(v),
       loaders: getCursforgeFileModLoaders(v),
+      date_published: v.fileDate,
     }
     result.push(x)
   }
@@ -155,7 +171,7 @@ const members = computed(() => {
     result.push({
       id: m.id.toString(),
       name: m.name,
-      avatar: '',
+      avatar: m.avatarUrl ?? "",
       role: '',
     })
   }
@@ -178,7 +194,11 @@ const onInstall = (v: StoreProjectVersion) => {
 }
 
 const { instances, selectedInstance } = injection(kInstances)
-const existed = computed(() => instances.value.find(i => i.upstream?.type === 'curseforge-modpack' && i.upstream?.modId === props.id))
+const existed = computed(() =>
+  instances.value.find(
+    (i) => i.upstream?.type === 'curseforge-modpack' && i.upstream?.modId === props.id,
+  ),
+)
 const { push } = useRouter()
 const onOpen = () => {
   const i = existed.value
@@ -199,7 +219,7 @@ const installModpack = useModpackInstaller()
 const config = injection(kSWRVConfig)
 
 async function getVersionDetail(version: StoreProjectVersion) {
-  const target = allVersions.data.value?.data.find(v => v.id === Number(version.id))
+  const target = allVersions.data.value?.data.find((v) => v.id === Number(version.id))
   if (!target) return { changelog: '', dependencies: [], version }
 
   const mapping = {
@@ -210,12 +230,14 @@ async function getVersionDetail(version: StoreProjectVersion) {
     [FileRelationType.Tool]: 'optional',
     [FileRelationType.Incompatible]: 'incompatible',
   }
-  const lookup = Object.fromEntries(target.dependencies.map(p => [p.modId, mapping[p.relationType]]))
+  const lookup = Object.fromEntries(
+    target.dependencies.map((p) => [p.modId, mapping[p.relationType]]),
+  )
   const detail =
     target.dependencies.length > 0
-      ? await clientCurseforgeV1.getMods(target.dependencies.map(d => d.modId))
+      ? await clientCurseforgeV1.getMods(target.dependencies.map((d) => d.modId))
       : []
-  const dependencies = detail.map(d => ({
+  const dependencies = detail.map((d) => ({
     title: d.name,
     description: d.summary,
     icon: d.logo.url,
@@ -229,8 +251,8 @@ async function getVersionDetail(version: StoreProjectVersion) {
     version,
   }
 }
-
 </script>
+
 <template>
   <StoreProject
     :project="project"

@@ -1,8 +1,8 @@
-import { injection } from '@/util/inject'
 import { clearLegacyThemeStorage, loadV1Theme } from '@/util/theme.v0'
+import { areColorsEqual, parseColorString, rgbToHex } from '@/util/colors'
 import { deserialize, deserialize as deserializeV0, serialize } from '@/util/theme.v1'
-import { useDark, usePreferredDark, useStyleTag } from '@vueuse/core'
-import { InstanceThemeServiceKey, MediaData, StoredTheme, ThemeServiceKey } from '@xmcl/runtime-api'
+import { usePreferredDark, useStyleTag } from '@vueuse/core'
+import { InstanceThemeServiceKey, MediaData, StoredTheme, ThemeService, ThemeServiceKey } from '@xmcl/runtime-api'
 import { useDebounceFn } from '@vueuse/core'
 import { InjectionKey, Ref, computed } from 'vue'
 import { useTheme as useVuetifyTheme } from 'vuetify'
@@ -14,20 +14,20 @@ export enum ParticleMode {
   PUSH = 'push',
   REMOVE = 'remove',
   REPULSE = 'repulse',
-  BUBBLE = 'bubble' }
+  BUBBLE = 'bubble',
+}
 
 export enum BackgroundType {
   NONE = 'none',
   PARTICLE = 'particle',
   HALO = 'halo',
   IMAGE = 'image',
-  VIDEO = 'video' }
+  VIDEO = 'video',
+}
 
 export interface UIThemeDataV1 {
   dark: boolean | 'system'
   colors: {
-    lightAppBarColor: string
-    lightSideBarColor: string
     darkAppBarColor: string
     darkSideBarColor: string
     darkPrimaryColor: string
@@ -38,6 +38,12 @@ export interface UIThemeDataV1 {
     darkSuccessColor: string
     darkAccentColor: string
     darkCardColor: string
+    darkDialogColor: string
+    darkFontColor: string
+    darkBorderColor: string
+
+    lightAppBarColor: string
+    lightSideBarColor: string
     lightPrimaryColor: string
     lightBackground: string
     lightInfoColor: string
@@ -46,6 +52,9 @@ export interface UIThemeDataV1 {
     lightSuccessColor: string
     lightAccentColor: string
     lightCardColor: string
+    lightDialogColor: string
+    lightFontColor: string
+    lightBorderColor: string
   }
 
   blur: {
@@ -53,6 +62,7 @@ export interface UIThemeDataV1 {
     sideBar?: number
     background?: number
     card?: number
+    dialog?: number
   }
 
   backgroundMusic: MediaData[]
@@ -67,9 +77,9 @@ export interface UIThemeDataV1 {
   font?: MediaData
   fontSize?: number
   /**
-    * Whether shared surface/card radii are enabled.
+   * Whether shared surface/card radii are enabled.
    */
-    borderRadiusEnabled?: boolean
+  borderRadiusEnabled?: boolean
   particleMode?: ParticleMode
   /**
    * Whether the theme's custom CSS is applied. The CSS content itself is stored
@@ -78,33 +88,53 @@ export interface UIThemeDataV1 {
   customCssEnabled?: boolean
 }
 
-export function getDefaultTheme(): UIThemeDataV1 {
+export function getDefaultTheme(): UIThemeDataV1 &
+  Required<
+    Pick<
+      UIThemeDataV1,
+      | 'backgroundType'
+      | 'backgroundColorOverlay'
+      | 'backgroundVolume'
+      | 'fontSize'
+      | 'borderRadiusEnabled'
+      | 'customCssEnabled'
+    >
+  > & {
+    blur: Required<UIThemeDataV1['blur']>
+  } {
   return {
     dark: 'system',
     backgroundMusic: [],
     backgroundMusicPlayOrder: 'sequential',
     colors: {
-      lightAppBarColor: '#e0e0e0FF',
-      lightSideBarColor: '#FFFFFFFF',
-      darkAppBarColor: '#111111FF',
-      darkSideBarColor: '#11111166',
+      darkAppBarColor: '#0c0c0ccc',
+      darkSideBarColor: '#0c0c0ccc',
       darkPrimaryColor: '#4caf50',
-      darkBackground: '#121212A5',
+      darkBackground: '#12121280',
       darkInfoColor: '#2196F3',
       darkErrorColor: '#FF5252',
       darkWarningColor: '#FB8C00',
-
       darkSuccessColor: '#4CAF50',
       darkAccentColor: '#00e676',
       darkCardColor: '#0c0c0ccc',
-      lightPrimaryColor: '#1976D2',
-      lightBackground: '#FFFFFF',
+      darkDialogColor: '#0c0c0ccc',
+      darkFontColor: '#ffffffe0',
+      darkBorderColor: '#ffffff1f',
+
+      lightAppBarColor: '#f3f3f3cc',
+      lightSideBarColor: '#f3f3f3cc',
+      lightPrimaryColor: '#2e7d32',
+      lightBackground: '#dedede80',
       lightInfoColor: '#2196F3',
       lightErrorColor: '#FF5252',
       lightWarningColor: '#FB8C00',
       lightSuccessColor: '#4CAF50',
-      lightAccentColor: '#82B1FF',
-      lightCardColor: '#e0e0e080' },
+      lightAccentColor: '#008447',
+      lightCardColor: '#f3f3f3cc',
+      lightDialogColor: '#f3f3f3cc',
+      lightFontColor: '#000000de',
+      lightBorderColor: '#0000001f',
+    },
     backgroundColorOverlay: true,
     backgroundVolume: 1,
     backgroundImage: undefined,
@@ -116,10 +146,32 @@ export function getDefaultTheme(): UIThemeDataV1 {
     borderRadiusEnabled: true,
     customCssEnabled: false,
     blur: {
-      background: 3,
-      card: 20,
-      appBar: 3,
-      sideBar: 3 } }
+      appBar: 10,
+      background: 0,
+      card: 10,
+      dialog: 15,
+      sideBar: 10,
+    },
+  }
+}
+
+function themeColorKeys(isDark: boolean): Array<keyof UIThemeDataV1['colors']> {
+  const keys = Object.keys(getDefaultTheme().colors) as Array<keyof UIThemeDataV1['colors']>
+  return keys.filter(key => key.startsWith(isDark ? 'dark' : 'light'))
+}
+
+function resetThemeColors(theme: UIThemeDataV1, isDark: boolean) {
+  const defaults = getDefaultTheme().colors
+  for (const key of themeColorKeys(isDark)) {
+    theme.colors[key] = defaults[key]
+  }
+}
+
+export function areThemeColorsAndBlurDefault(theme: UIThemeDataV1, isDark: boolean): boolean {
+  const defaults = getDefaultTheme()
+  const blurKeys = Object.keys(defaults.blur) as Array<keyof UIThemeDataV1['blur']>
+  return themeColorKeys(isDark).every(key => areColorsEqual(theme.colors[key], defaults.colors[key])) &&
+    blurKeys.every(key => (theme.blur[key] ?? defaults.blur[key]) === defaults.blur[key])
 }
 
 export function useStoredThemes() {
@@ -134,15 +186,14 @@ export function useStoredThemes() {
 
   return {
     storedThemes,
-    refresh }
+    refresh,
+  }
 }
 
 export interface UIThemeData {
   name: string
 
   colors: {
-    lightAppBarColor: string
-    lightSideBarColor: string
     darkAppBarColor: string
     darkSideBarColor: string
     darkPrimaryColor: string
@@ -153,6 +204,9 @@ export interface UIThemeData {
     darkSuccessColor: string
     darkAccentColor: string
     darkCardColor: string
+
+    lightAppBarColor: string
+    lightSideBarColor: string
     lightPrimaryColor: string
     lightBackground: string
     lightInfoColor: string
@@ -289,7 +343,8 @@ async function resolveMediaFromUrl(
   return {
     url,
     type,
-    mimeType }
+    mimeType,
+  }
 }
 
 export interface ThemeWritterOptions {
@@ -313,9 +368,12 @@ export function useThemeWritter(
   save: () => void,
   options: ThemeWritterOptions = {},
 ) {
-  const { addMedia, removeMedia, exportTheme, importTheme, getDesktopWallpaper } = useService(ThemeServiceKey)
+  const { addMedia, removeMedia, exportTheme, importTheme, getDesktopWallpaper } =
+    useService(ThemeServiceKey)
   const instanceThemeService = useService(InstanceThemeServiceKey)
   const { instancePath } = options
+  const defaults = getDefaultTheme()
+  const defaultBlur = defaults.blur
 
   // Use instance-specific methods when instancePath is provided
   const _addMedia = (filePath: string) =>
@@ -333,32 +391,45 @@ export function useThemeWritter(
     set: (v: boolean | 'system') => {
       currentTheme.value.dark = v
       writeTheme()
-    } })
+    },
+  })
   const backgroundType = computed({
     get() {
-      return currentTheme.value.backgroundType ?? BackgroundType.NONE
+      return currentTheme.value.backgroundType ?? defaults.backgroundType
     },
     set(v: BackgroundType) {
       currentTheme.value.backgroundType = v
       writeTheme()
-    } })
+    },
+  })
   const blur = computed({
     get() {
-      return currentTheme.value.blur?.background ?? 0
+      return currentTheme.value.blur?.background ?? defaultBlur.background
     },
     set(v: number) {
       if (!currentTheme.value.blur) currentTheme.value.blur = {}
       currentTheme.value.blur.background = v
       writeTheme()
-    } })
+    },
+  })
   const blurCard = computed({
     get() {
-      return currentTheme.value.blur.card ?? 22
+      return currentTheme.value.blur?.card ?? defaultBlur.card
     },
     set(v: number) {
+      if (!currentTheme.value.blur) currentTheme.value.blur = {}
       currentTheme.value.blur.card = v
       writeTheme()
-    } })
+    },
+  })
+  const blurDialog = computed({
+    get: () => currentTheme.value.blur?.dialog ?? defaultBlur.dialog,
+    set: (v: number) => {
+      if (!currentTheme.value.blur) currentTheme.value.blur = {}
+      currentTheme.value.blur.dialog = v
+      writeTheme()
+    },
+  })
   const backgroundImage = computed(() =>
     isDark.value
       ? (currentTheme.value.backgroundImageDark ?? currentTheme.value.backgroundImage)
@@ -366,12 +437,13 @@ export function useThemeWritter(
   )
   const backgroundColorOverlay = computed({
     get() {
-      return currentTheme.value.backgroundColorOverlay ?? false
+      return currentTheme.value.backgroundColorOverlay ?? defaults.backgroundColorOverlay
     },
     set(v: boolean) {
       currentTheme.value.backgroundColorOverlay = v
       writeTheme()
-    } })
+    },
+  })
   const backgroundMusic = computed(() => currentTheme.value.backgroundMusic ?? [])
   const backgroundImageFit = computed({
     get() {
@@ -380,7 +452,8 @@ export function useThemeWritter(
     set(v: 'cover' | 'contain') {
       currentTheme.value.backgroundImageFit = v
       writeTheme()
-    } })
+    },
+  })
   const particleMode = computed({
     get() {
       return currentTheme.value.particleMode ?? ParticleMode.PUSH
@@ -388,41 +461,45 @@ export function useThemeWritter(
     set(v: ParticleMode) {
       currentTheme.value.particleMode = v
       writeTheme()
-    } })
+    },
+  })
   const blurSidebar = computed({
     get() {
-      return currentTheme.value.blur?.sideBar ?? 4
+      return currentTheme.value.blur?.sideBar ?? defaultBlur.sideBar
     },
     set(v: number) {
       if (!currentTheme.value) return
       if (!currentTheme.value.blur) currentTheme.value.blur = {}
       currentTheme.value.blur.sideBar = v
       writeTheme()
-    } })
+    },
+  })
   const blurAppBar = computed({
     get() {
-      return currentTheme.value.blur?.appBar ?? 4
+      return currentTheme.value.blur?.appBar ?? defaultBlur.appBar
     },
     set(v: number) {
       if (!currentTheme.value) return
       if (!currentTheme.value.blur) currentTheme.value.blur = {}
       currentTheme.value.blur.appBar = v
       writeTheme()
-    } })
+    },
+  })
   const volume = computed({
     get() {
-      return currentTheme.value.backgroundVolume ?? 0
+      return currentTheme.value.backgroundVolume ?? defaults.backgroundVolume
     },
     set(v: number) {
       if (!currentTheme.value) return
       currentTheme.value.backgroundVolume = v
       writeTheme()
-    } })
+    },
+  })
   const appBarColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkAppBarColor
-        : (currentTheme.value.colors.lightAppBarColor ?? ''),
+        : currentTheme.value.colors.lightAppBarColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkAppBarColor = v
@@ -430,12 +507,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightAppBarColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const sideBarColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkSideBarColor
-        : (currentTheme.value.colors.lightSideBarColor ?? ''),
+        : currentTheme.value.colors.lightSideBarColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkSideBarColor = v
@@ -443,12 +521,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightSideBarColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const primaryColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkPrimaryColor
-        : (currentTheme.value.colors.lightPrimaryColor ?? ''),
+        : currentTheme.value.colors.lightPrimaryColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkPrimaryColor = v
@@ -456,12 +535,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightPrimaryColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const backgroundColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkBackground
-        : (currentTheme.value.colors.lightBackground ?? ''),
+        : currentTheme.value.colors.lightBackground,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkBackground = v
@@ -469,12 +549,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightBackground = v
       }
       writeTheme()
-    } })
+    },
+  })
   const infoColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkInfoColor
-        : (currentTheme.value.colors.lightInfoColor ?? ''),
+        : currentTheme.value.colors.lightInfoColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkInfoColor = v
@@ -482,12 +563,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightInfoColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const errorColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkErrorColor
-        : (currentTheme.value.colors.lightErrorColor ?? ''),
+        : currentTheme.value.colors.lightErrorColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkErrorColor = v
@@ -495,12 +577,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightErrorColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const warningColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkWarningColor
-        : (currentTheme.value.colors.lightWarningColor ?? ''),
+        : currentTheme.value.colors.lightWarningColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkWarningColor = v
@@ -508,12 +591,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightWarningColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const successColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkSuccessColor
-        : (currentTheme.value.colors.lightSuccessColor ?? ''),
+        : currentTheme.value.colors.lightSuccessColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkSuccessColor = v
@@ -521,12 +605,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightSuccessColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const accentColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkAccentColor
-        : (currentTheme.value.colors.lightAccentColor ?? ''),
+        : currentTheme.value.colors.lightAccentColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkAccentColor = v
@@ -534,12 +619,13 @@ export function useThemeWritter(
         currentTheme.value.colors.lightAccentColor = v
       }
       writeTheme()
-    } })
+    },
+  })
   const cardColor = computed({
     get: () =>
       isDark.value
         ? currentTheme.value.colors.darkCardColor
-        : (currentTheme.value.colors.lightCardColor ?? ''),
+        : currentTheme.value.colors.lightCardColor,
     set: (v: string) => {
       if (isDark.value) {
         currentTheme.value.colors.darkCardColor = v
@@ -547,19 +633,62 @@ export function useThemeWritter(
         currentTheme.value.colors.lightCardColor = v
       }
       writeTheme()
-    } })
+    },
+  })
+  const dialogColor = computed({
+    get: () =>
+      isDark.value
+        ? currentTheme.value.colors.darkDialogColor
+        : currentTheme.value.colors.lightDialogColor,
+    set: (v: string) => {
+      if (isDark.value) {
+        currentTheme.value.colors.darkDialogColor = v
+      } else {
+        currentTheme.value.colors.lightDialogColor = v
+      }
+      writeTheme()
+    },
+  })
+  const fontColor = computed({
+    get: () =>
+      isDark.value
+        ? currentTheme.value.colors.darkFontColor
+        : currentTheme.value.colors.lightFontColor,
+    set: (v: string) => {
+      if (isDark.value) {
+        currentTheme.value.colors.darkFontColor = v
+      } else {
+        currentTheme.value.colors.lightFontColor = v
+      }
+      writeTheme()
+    },
+  })
+  const borderColor = computed({
+    get: () => isDark.value
+      ? currentTheme.value.colors.darkBorderColor
+      : currentTheme.value.colors.lightBorderColor,
+    set: (v: string) => {
+      if (isDark.value) {
+        currentTheme.value.colors.darkBorderColor = v
+      } else {
+        currentTheme.value.colors.lightBorderColor = v
+      }
+      writeTheme()
+    },
+  })
   const font = computed(() => currentTheme.value.font)
   const fontSize = computed({
     get() {
-      return currentTheme.value.fontSize ?? 16
+      return currentTheme.value.fontSize ?? defaults.fontSize
     },
     set(v: number) {
       currentTheme.value.fontSize = v
       writeTheme()
-    } })
+    },
+  })
   const borderRadiusEnabled = computed({
     get() {
-      return currentTheme.value.borderRadiusEnabled ?? true
+      return currentTheme.value.borderRadiusEnabled ?? defaults.borderRadiusEnabled
     },
     set(v: boolean) {
       currentTheme.value.borderRadiusEnabled = v
@@ -568,34 +697,12 @@ export function useThemeWritter(
   })
 
   function resetDarkToDefault() {
-    const colors = currentTheme.value.colors
-    const defaultColors = getDefaultTheme().colors
-    colors.darkAppBarColor = defaultColors.darkAppBarColor
-    colors.darkSideBarColor = defaultColors.darkSideBarColor
-    colors.darkPrimaryColor = defaultColors.darkPrimaryColor
-    colors.darkBackground = defaultColors.darkBackground
-    colors.darkInfoColor = defaultColors.darkInfoColor
-    colors.darkErrorColor = defaultColors.darkErrorColor
-    colors.darkWarningColor = defaultColors.darkWarningColor
-    colors.darkSuccessColor = defaultColors.darkSuccessColor
-    colors.darkAccentColor = defaultColors.darkAccentColor
-    colors.darkCardColor = defaultColors.darkCardColor
+    resetThemeColors(currentTheme.value, true)
     writeTheme()
   }
 
   function resetLightToDefault() {
-    const colors = currentTheme.value.colors
-    const defaultColors = getDefaultTheme().colors
-    colors.lightAppBarColor = defaultColors.lightAppBarColor
-    colors.lightSideBarColor = defaultColors.lightSideBarColor
-    colors.lightPrimaryColor = defaultColors.lightPrimaryColor
-    colors.lightBackground = defaultColors.lightBackground
-    colors.lightInfoColor = defaultColors.lightInfoColor
-    colors.lightErrorColor = defaultColors.lightErrorColor
-    colors.lightWarningColor = defaultColors.lightWarningColor
-    colors.lightSuccessColor = defaultColors.lightSuccessColor
-    colors.lightAccentColor = defaultColors.lightAccentColor
-    colors.lightCardColor = defaultColors.lightCardColor
+    resetThemeColors(currentTheme.value, false)
     writeTheme()
   }
 
@@ -735,6 +842,7 @@ export function useThemeWritter(
 
   return {
     dark,
+    isDark,
     backgroundImage,
     backgroundImageFit,
     backgroundMusic,
@@ -743,6 +851,7 @@ export function useThemeWritter(
     blurSidebar,
     blurAppBar,
     blurCard,
+    blurDialog,
     volume,
     blur,
     backgroundColorOverlay,
@@ -756,6 +865,9 @@ export function useThemeWritter(
     successColor,
     accentColor,
     cardColor,
+    dialogColor,
+    fontColor,
+    borderColor,
     font,
     fontSize,
     borderRadiusEnabled,
@@ -773,7 +885,8 @@ export function useThemeWritter(
     setFontUrl,
     resetFont,
     exportTheme: _exportTheme,
-    importTheme: _importTheme }
+    importTheme: _importTheme,
+  }
 }
 
 /**
@@ -787,10 +900,16 @@ function normalizeThemeColors(theme: UIThemeDataV1) {
   c.darkSideBarColor = ensureRGBAHex(c.darkSideBarColor)
   c.darkBackground = ensureRGBAHex(c.darkBackground)
   c.darkCardColor = ensureRGBAHex(c.darkCardColor)
+  c.darkDialogColor = ensureRGBAHex(c.darkDialogColor)
+  c.darkFontColor = ensureRGBAHex(c.darkFontColor)
+  c.darkBorderColor = ensureRGBAHex(c.darkBorderColor)
   c.lightAppBarColor = ensureRGBAHex(c.lightAppBarColor)
   c.lightSideBarColor = ensureRGBAHex(c.lightSideBarColor)
   c.lightBackground = ensureRGBAHex(c.lightBackground)
   c.lightCardColor = ensureRGBAHex(c.lightCardColor)
+  c.lightDialogColor = ensureRGBAHex(c.lightDialogColor)
+  c.lightFontColor = ensureRGBAHex(c.lightFontColor)
+  c.lightBorderColor = ensureRGBAHex(c.lightBorderColor)
   return theme
 }
 
@@ -802,10 +921,13 @@ export function useTheme(
     saveThemeToStore,
     loadThemeFromStore,
     getStoredThemes,
-    deleteStoredTheme } = useService(ThemeServiceKey),
+    deleteStoredTheme,
+  }: Pick<ThemeService, 'getCurrentTheme' | 'setCurrentTheme' | 'saveThemeToStore' | 'loadThemeFromStore' | 'getStoredThemes' | 'deleteStoredTheme'> = useService(ThemeServiceKey),
 ) {
   const framework = useVuetifyTheme()
   const currentTheme = ref<UIThemeDataV1>(getDefaultTheme())
+  const currentThemeIsDark = useIsDark(currentTheme)
+  const themeColorsAndBlurDefault = computed(() => areThemeColorsAndBlurDefault(currentTheme.value, currentThemeIsDark.value))
   const storedThemes = ref<StoredTheme[]>([])
 
   async function refreshStoredThemes() {
@@ -855,6 +977,14 @@ export function useTheme(
     await setCurrentTheme(cloned)
   }
 
+  async function resetThemeColorsAndBlur() {
+    const defaults = getDefaultTheme()
+    const theme = { ...currentTheme.value, colors: { ...currentTheme.value.colors }, blur: defaults.blur }
+    resetThemeColors(theme, currentThemeIsDark.value)
+    currentTheme.value = theme
+    await saveCurrentTheme()
+  }
+
   async function saveToStore(name: string) {
     // First save current theme
     await saveCurrentTheme()
@@ -893,59 +1023,75 @@ export function useTheme(
     override.value && !suppressed.value ? override.value : currentTheme.value,
   )
 
+  const defaults = getDefaultTheme()
+  const defaultBlur = defaults.blur
   const isDark = useIsDark(targetTheme)
   const dark = computed(() => targetTheme.value.dark)
-  const backgroundType = computed(() => targetTheme.value.backgroundType ?? BackgroundType.NONE)
-  const blur = computed(() => targetTheme.value.blur?.background ?? 0)
-  const blurCard = computed(() => targetTheme.value.blur?.card ?? 22)
+  const backgroundType = computed(() => targetTheme.value.backgroundType ?? defaults.backgroundType)
+  const blur = computed(() => targetTheme.value.blur?.background ?? defaultBlur.background)
+  const blurCard = computed(() => targetTheme.value.blur?.card ?? defaultBlur.card)
+  const blurDialog = computed(() => targetTheme.value.blur?.dialog ?? defaultBlur.dialog)
   const backgroundImage = computed(() =>
     isDark.value
       ? (targetTheme.value.backgroundImageDark ?? targetTheme.value.backgroundImage)
       : targetTheme.value.backgroundImage,
   )
-  const backgroundColorOverlay = computed(() => targetTheme.value.backgroundColorOverlay ?? false)
+  const backgroundColorOverlay = computed(
+    () => targetTheme.value.backgroundColorOverlay ?? defaults.backgroundColorOverlay,
+  )
   const backgroundMusic = computed(() => targetTheme.value.backgroundMusic ?? [])
   const backgroundImageFit = computed(() => targetTheme.value.backgroundImageFit)
   const particleMode = computed(() => targetTheme.value.particleMode ?? ParticleMode.PUSH)
-  const blurSidebar = computed(() => targetTheme.value.blur?.sideBar ?? 4)
-  const blurAppBar = computed(() => targetTheme.value.blur?.appBar ?? 4)
-  const volume = computed(() => targetTheme.value.backgroundVolume ?? 0)
+  const blurSidebar = computed(() => targetTheme.value.blur?.sideBar ?? defaultBlur.sideBar)
+  const blurAppBar = computed(() => targetTheme.value.blur?.appBar ?? defaultBlur.appBar)
+  const volume = computed(() => targetTheme.value.backgroundVolume ?? defaults.backgroundVolume)
   const colors = computed(() => targetTheme.value.colors)
   const appBarColor = computed(() =>
-    isDark.value ? colors.value.darkAppBarColor : (colors.value.lightAppBarColor ?? ''),
+    isDark.value ? colors.value.darkAppBarColor : colors.value.lightAppBarColor,
   )
   const sideBarColor = computed(() =>
-    isDark.value ? colors.value.darkSideBarColor : (colors.value.lightSideBarColor ?? ''),
+    isDark.value ? colors.value.darkSideBarColor : colors.value.lightSideBarColor,
   )
   const primaryColor = computed(() =>
-    isDark.value ? colors.value.darkPrimaryColor : (colors.value.lightPrimaryColor ?? ''),
+    isDark.value ? colors.value.darkPrimaryColor : colors.value.lightPrimaryColor,
   )
   const backgroundColor = computed(() =>
-    isDark.value ? colors.value.darkBackground : (colors.value.lightBackground ?? ''),
+    isDark.value ? colors.value.darkBackground : colors.value.lightBackground,
   )
   const infoColor = computed(() =>
-    isDark.value ? colors.value.darkInfoColor : (colors.value.lightInfoColor ?? ''),
+    isDark.value ? colors.value.darkInfoColor : colors.value.lightInfoColor,
   )
   const errorColor = computed(() =>
-    isDark.value ? colors.value.darkErrorColor : (colors.value.lightErrorColor ?? ''),
+    isDark.value ? colors.value.darkErrorColor : colors.value.lightErrorColor,
   )
   const warningColor = computed(() =>
-    isDark.value ? colors.value.darkWarningColor : (colors.value.lightWarningColor ?? ''),
+    isDark.value ? colors.value.darkWarningColor : colors.value.lightWarningColor,
   )
   const successColor = computed(() =>
-    isDark.value ? colors.value.darkSuccessColor : (colors.value.lightSuccessColor ?? ''),
+    isDark.value ? colors.value.darkSuccessColor : colors.value.lightSuccessColor,
   )
   const accentColor = computed(() =>
-    isDark.value ? colors.value.darkAccentColor : (colors.value.lightAccentColor ?? ''),
+    isDark.value ? colors.value.darkAccentColor : colors.value.lightAccentColor,
   )
   const cardColor = computed(() =>
-    isDark.value ? colors.value.darkCardColor : (colors.value.lightCardColor ?? ''),
+    isDark.value ? colors.value.darkCardColor : colors.value.lightCardColor,
+  )
+  const dialogColor = computed(() =>
+    isDark.value ? colors.value.darkDialogColor : colors.value.lightDialogColor,
+  )
+  const fontColor = computed(() =>
+    isDark.value ? colors.value.darkFontColor : colors.value.lightFontColor,
+  )
+  const borderColor = computed(() =>
+    isDark.value ? colors.value.darkBorderColor : colors.value.lightBorderColor,
   )
   const font = computed(() => targetTheme.value.font)
-  const fontSize = computed(() => targetTheme.value.fontSize ?? 16)
-  const borderRadiusEnabled = computed(() => targetTheme.value.borderRadiusEnabled ?? true)
+  const fontSize = computed(() => targetTheme.value.fontSize ?? defaults.fontSize)
+  const borderRadiusEnabled = computed(
+    () => targetTheme.value.borderRadiusEnabled ?? defaults.borderRadiusEnabled,
+  )
   const customCssEnabled = computed({
-    get: () => currentTheme.value.customCssEnabled ?? false,
+    get: () => currentTheme.value.customCssEnabled ?? defaults.customCssEnabled,
     set: (v: boolean) => {
       currentTheme.value.customCssEnabled = v
       saveCurrentTheme()
@@ -960,44 +1106,68 @@ export function useTheme(
   )
 
   watch(
-    primaryColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.primary = newColor
+    [primaryColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.primary = newColor
     },
     { immediate: true },
   )
   watch(
-    accentColor,
-    (newColor) => {
-      ;(framework.themes.value[framework.global.name.value].colors as any).accent = newColor
+    [fontColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      const parsed = parseColorString(newColor)
+      if (!parsed) return
+      const theme = framework.themes.value[themeName]
+      const rgb = rgbToHex({ r: parsed.r, g: parsed.g, b: parsed.b })
+      theme.colors['on-surface'] = rgb
+      theme.colors['on-background'] = rgb
+      theme.variables['high-emphasis-opacity'] = parsed.a ?? 1
     },
     { immediate: true },
   )
   watch(
-    infoColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.info = newColor
+    [borderColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      const parsed = parseColorString(newColor)
+      if (!parsed) return
+      const variables = framework.themes.value[themeName].variables
+      variables['border-color'] = rgbToHex({ r: parsed.r, g: parsed.g, b: parsed.b })
+      variables['border-opacity'] = parsed.a ?? 1
     },
     { immediate: true },
   )
   watch(
-    errorColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.error = newColor
+    [accentColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      ;(framework.themes.value[themeName].colors as any).accent = newColor
     },
     { immediate: true },
   )
   watch(
-    successColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.success = newColor
+    [infoColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.info = newColor
     },
     { immediate: true },
   )
   watch(
-    warningColor,
-    (newColor) => {
-      framework.themes.value[framework.global.name.value].colors.warning = newColor
+    [errorColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.error = newColor
+    },
+    { immediate: true },
+  )
+  watch(
+    [successColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.success = newColor
+    },
+    { immediate: true },
+  )
+  watch(
+    [warningColor, () => framework.global.name.value],
+    ([newColor, themeName]) => {
+      framework.themes.value[themeName].colors.warning = newColor
     },
     { immediate: true },
   )
@@ -1024,7 +1194,8 @@ export function useTheme(
     ),
     {
       immediate: true,
-      id: 'font-style' },
+      id: 'font-style',
+    },
   )
 
   useStyleTag(
@@ -1037,14 +1208,17 @@ export function useTheme(
     --color-error: ${errorColor.value};
     --color-success: ${successColor.value};
     --color-warning: ${warningColor.value};
-    --color-border: ${isDark.value ? 'hsla(0, 0%, 100%, .12)' : 'hsla(0, 0%, 100%, .12)'};
-    --color-highlight-bg: ${isDark.value ? 'hsla(0, 0%, 100%, .12)' : 'hsla(0, 0%, 100%, .12)'};
+    --color-border: ${borderColor.value};
+    --color-highlight-bg: ${isDark.value ? 'hsla(0, 0%, 100%, .12)' : 'hsla(0, 0%, 0%, .08)'};
     --color-secondary-text: ${isDark.value ? 'rgba(156, 163, 175, 1)' : 'rgba(75, 85, 99, 1)'};
     --color-sidebar-bg: ${sideBarColor.value};
     --color-appbar-bg: ${appBarColor.value};
     --color-card-bg: ${cardColor.value};
+    --color-dialog-bg: ${dialogColor.value};
     --color-bg: ${backgroundColor.value};
+    --blur-appbar: ${blurAppBar.value}px;
     --blur-card: ${blurCard.value}px;
+    --blur-dialog: ${blurDialog.value}px;
     --blur-sidebar: ${blurSidebar.value}px;
   }
 
@@ -1079,6 +1253,7 @@ export function useTheme(
     blurSidebar,
     blurAppBar,
     blurCard,
+    blurDialog,
     volume,
     blur,
     backgroundColorOverlay,
@@ -1092,14 +1267,20 @@ export function useTheme(
     successColor,
     accentColor,
     cardColor,
+    dialogColor,
+    fontColor,
+    borderColor,
     font,
     fontSize,
     borderRadiusEnabled,
     customCssEnabled,
     saveCurrentTheme,
+    resetThemeColorsAndBlur,
+    themeColorsAndBlurDefault,
     saveToStore,
     loadFromStore,
     deleteFromStore,
     refreshStoredThemes,
-    serialize }
+    serialize,
+  }
 }

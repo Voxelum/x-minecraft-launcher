@@ -297,6 +297,7 @@ create: 创建
 curseforge:
   category: 分类
   createdDate: 创建日期
+  favorites: 收藏
   lastUpdate: 上次更新日期
   releasedDate: 发布日期
 curseforgeCategory:
@@ -354,11 +355,11 @@ curseforgeCategory:
 dataMigration:
   apply: 开始迁移
   placeholder: 点击此处以选择新的根目录
-  setRootCause: 请确保启动器在此过程中不被中断，否则某些数据会遗失！
-  setRootDescription: 启动器的根目录将会被改变
-  setRootTitle: 迁移根目录到新的位置
+  setRootCause: 迁移过程中关闭启动器会导致数据（地图、资源包、模组）丢失！
+  setRootDescription: 这将更改启动器的存储位置。
+  setRootTitle: 更改存储位置
   unknownError: 未知错误，请联系作者或重试。
-  waitReload: 迁移数据中。请不要关闭启动器，否则您可能会丢失一部分数据
+  waitReload: 正在迁移数据……请勿关闭启动器，否则数据将会丢失。
 delete:
   name: 删除 {name}
   'no': 取消
@@ -558,6 +559,7 @@ gameType:
   survival: 生存模式
 help: 帮助
 home: 主页
+import: 导入
 importModpack:
   fromFileSubtitle: 选择 .zip 或 .mrpack 文件
   fromUrl: 通过链接 / URL...
@@ -691,20 +693,20 @@ instanceAge:
   threeDay: 三天内
   today: 今天
 instanceAutoGroup:
-  title: "自动归类至文件夹"
-  subtitle: "选择在侧边栏和“我的”页面中如何组织管理您的实例"
-  autoRouteTitle: "创建 / 下载新实例时自动归类"
-  autoRouteDescription: "新导入或下载的整合包将自动放入对应文件夹中。"
-  strategySection: "分组策略"
-  byModloader: "按模组加载器"
-  byModloaderDescription: "按 Forge、Fabric、NeoForge、Quilt、原版和基岩版对实例分组。"
-  byVersion: "按 Minecraft 版本"
-  byVersionDescription: "按游戏主版本代际分组，最新版本排在最前。"
-  bySource: "按平台与来源"
-  bySourceDescription: "按 Modrinth、CurseForge、FTB、服务器或自定义对实例分组。"
-  active: "当前生效"
-  ungroupAll: "全部解散分组"
-  sortAllNow: "立即全部整理"
+  title: '自动归类至文件夹'
+  subtitle: '选择在侧边栏和“我的”页面中如何组织管理您的实例'
+  autoRouteTitle: '创建 / 下载新实例时自动归类'
+  autoRouteDescription: '新导入或下载的整合包将自动放入对应文件夹中。'
+  strategySection: '分组策略'
+  byModloader: '按模组加载器'
+  byModloaderDescription: '按 Forge、Fabric、NeoForge、Quilt、原版和基岩版对实例分组。'
+  byVersion: '按 Minecraft 版本'
+  byVersionDescription: '按游戏主版本代际分组，最新版本排在最前。'
+  bySource: '按平台与来源'
+  bySourceDescription: '按 Modrinth、CurseForge、FTB、服务器或自定义对实例分组。'
+  active: '当前生效'
+  ungroupAll: '全部解散分组'
+  sortAllNow: '立即全部整理'
 
 instanceDiscover:
   gameFolder: 发现 {count} 个游戏文件夹
@@ -1381,6 +1383,9 @@ modrinth:
   gallery: 图片展示
   gameVersions:
     name: 游戏版本
+    snapshots: 快照版
+    releases: 正式版
+    oldVersions: Alpha / Beta 版本（1.0 之前）
   headers:
     status: 状态
     support: 支持
@@ -1397,6 +1402,7 @@ modrinth:
     name: 模组加载器
   modpackSource:
     source: 来源
+  otherVersions: 其他版本
   projectId: 项目 ID
   projectMembers: 项目成员
   projectType:
@@ -1475,7 +1481,7 @@ multiplayer:
   joinDiscord: 加入 Discord
   joinGame: 加入游戏
   joinManual: 加入连接
-  joinOrCreateGroup: 加入/创建群组
+  joinOrCreateGroup: 加入 / 创建群组
   joinOrCreateGroupHint: 从您的小伙伴那获得群组 ID 或自己创建一个群组
   joinCreatesMissingRoomHint: 如果该房间不存在，你会创建它并成为房间主控。
   loginRequiredDescription: P2P 联机依赖 XMCL 在线服务。请先登录 XMCL Account 后继续。
@@ -1793,6 +1799,7 @@ screenshots:
   searchPlaceholder: 按名称搜索……
   noSearchResults: 没有匹配的截图
   noSearchResultsHint: 请尝试调整搜索内容
+  showInFolder: 在文件夹中显示
   sort: 排序
   sortDateDesc: 最新优先
   sortDateAsc: 最早优先
@@ -2070,8 +2077,8 @@ setting:
   appImageSelfMode: XMCL 自维护（此 AppImage 由我自行管理）
   appImageAutoDownload: 自动下载更新
   appImageAutoInstall: 退出时安装已下载的更新
-  appImageExternalUpdateHint: 如果通过 Shelly 等管理器安装，请保留外部管理模式并使用该管理器更新；否则请自行替换原路径上的 AppImage。外部管理模式下 XMCL 不下载或安装更新，也不修改管理器记录或桌面入口。
-  appImageSelfUpdateHint: 仅对自行管理、而非 Shelly 等管理器维护的 AppImage 选择自维护。内置更新要求 AppImage 使用绝对路径且文件名不含版本号（例如 xmcl.AppImage）。如果文件名含 0.73.0 等版本号，请先退出 XMCL，自行重命名文件，将自己的桌面入口改为该稳定路径，再重新启动。在此之前仅允许手动更新。XMCL 不会代为重命名。切换模式后请重新检查更新。
+  appImageExternalUpdateHint: 如果通过应用管理器安装，请使用该管理器更新并保留外部管理模式；否则请自行替换原路径上的 AppImage。外部管理模式下 XMCL 不下载或安装更新，也不修改应用管理器记录或桌面入口。
+  appImageSelfUpdateHint: 仅对自行管理、而非由应用管理器管理的 AppImage 选择自维护。内置更新要求 AppImage 使用绝对路径且文件名不含版本号（例如 xmcl.AppImage）。如果文件名含 0.73.0 等版本号，请先退出 XMCL，自行重命名文件，将自己的桌面入口改为该稳定路径，再重新启动。在此之前仍需手动更新。XMCL 不会代为重命名文件。切换模式后请重新检查更新。
   multiplayerTransport: Together 传输核心
   multiplayerTransportDescription: 选择 Together 使用的 WebRTC 实现。切换核心会断开当前连接。
   themeStore:
@@ -2164,18 +2171,21 @@ setting:
   backgroundVideoUrl: 视频网址
   backgroundVideoUrlPlaceholder: 输入视频的 HTTP/HTTPS URL
   backgroundVideoVolume: 视频音量
-  backgroundVideoVolumeDescription: 拖动以调整音量
-  browseRoot: 更改
+  backgroundVideoVolumeDescription: 拖动以调整视频音量
+  changeRootLocation: 更改
   checkUpdate: 检查更新
   colorTheme:
-    appBarColor: 顶端栏
+    appBarColor: 顶端栏颜色
+    borderColor: 边框颜色
     backgroundColor: 背景颜色
     cardColor: 卡片颜色
+    dialogColor: 对话框颜色
+    fontColor: 字体颜色
     description: 改变主题中的配色
     errorColor: 错误颜色
     name: 主题颜色和模糊
     primaryColor: 主要颜色
-    sideBarColor: 侧边栏
+    sideBarColor: 侧边栏颜色
     warningColor: 警告颜色
   customCss:
     advancedDescription: 使用你自己的 CSS 覆盖启动器当前的样式。
@@ -2248,12 +2258,14 @@ setting:
     focus: 聚焦布局
   layoutDescription: 不同的布局有不同的 UI 交互逻辑
   layoutTitle: 布局
+  expandNewInstances: '默认展开新实例'
+  expandNewInstancesDescription: '新实例将以展开的仪表板打开。现有实例的布局不会改变。'
   linuxEnableDedicatedGPUOptimization: 分配专用图形处理器
   linuxEnableDedicatedGPUOptimizationDescription: 此选项为 Minecraft 进程分配专用 GPU。
   linuxTitlebar: 原生顶端栏
   linuxTitlebarDescription: 使用 Linux 系统原生的顶端栏
   livePreview: 实时预览
-  location: 数据存储位置
+  location: 存储位置
   manualUpdateHint: 版本无法自动更新。请从官方网站重新下载启动器！
   maunalUpdateHint: |-
     版本无法自动更新。
@@ -2288,13 +2300,15 @@ setting:
   resetAllSettingsSuccess: 所有设置已重置。启动器将重新启动。
   resetSettingsError: '重置设置时出错: {error}'
   resetToDefault: 重置到默认配色
+  resetTheme: 重置主题
+  resetThemeConfirm: 将主题的颜色和模糊设置重置为默认值？其他主题设置不会更改。
   select: 选择
   settingsExported: 设置导出成功
   settingsImportError: 导入设置失败。请检查文件格式。
   settingsImported: 设置导入成功
   settingsReloadHint: 启动器将重新启动以应用所有设置。
   showNewsHeader: 取消隐藏新闻展示
-  showRoot: 浏览
+  showRootLocation: 显示
   sidebarAlign: 侧边栏对齐
   sidebarAutoHide: 自动隐藏侧边栏
   sidebarAutoHideHint: 自动隐藏侧边栏，鼠标悬停时显示
@@ -2306,6 +2320,73 @@ setting:
   sidebarShowOnlyPinnedHint: 仅在侧边栏中显示固定的实例
   sidebarStyle: 侧边栏样式
   sidebarStyleHint: 在经典和现代凹槽设计之间选择
+  sidebarTabLayout: 布局
+  sidebarTabItems: 项目与排序
+  sidebarTabTools: 扩展工具
+  sidebarPosLeft: 左侧
+  sidebarPosRight: 右侧
+  sidebarPosTop: 顶部
+  sidebarPosBottom: 底部
+  sidebarIconShape: 图标形状
+  sidebarShapeRounded: 圆角
+  sidebarShapeCircle: 圆形
+  sidebarShapeSquare: 方形
+  sidebarCompact: 紧凑模式
+  sidebarCompactHint: 使用更窄的侧边栏和更紧凑的图标间距
+  sidebarShowDividers: 显示分隔线
+  sidebarShowDividersHint: 在侧边栏各区域之间显示分隔线
+  sidebarShowInstances: 显示实例列表
+  sidebarShowInstancesHint: 直接在侧边栏中显示你的实例和文件夹
+  sidebarShowAddInstance: 显示新建实例按钮
+  sidebarShowAddInstanceHint: 在侧边栏中显示快速创建实例 (+) 按钮
+  sidebarNotchStyle: 凹槽停靠样式
+  sidebarNotchFloating: 悬浮
+  sidebarNotchAttached: 边缘停靠
+  sidebarNotchShowTrigger: 显示边缘指示器
+  sidebarNotchShowTriggerHint: 在凹槽侧边栏隐藏时显示一个低调的边缘药丸指示条
+  sidebarNotchHideDelay: 自动隐藏延迟
+  sidebarNotchMaxInstances: 可见实例数量
+  sidebarAlwaysVisible: 始终可见
+  sidebarDragHint: 在此处或直接在侧边栏中拖动项目以重新排序或在区域间移动。设置项将始终保持可见。
+  sidebarDragNotchHint: 拖动以自由移动，或拖放到边缘附近以停靠
+  sidebarSectionTop: 顶部区域
+  sidebarSectionBottom: 底部区域
+  sidebarMoveUp: 上移
+  sidebarMoveDown: 下移
+  sidebarSwapSection: 移动到另一区域
+  sidebarHideItem: 从侧边栏隐藏
+  sidebarCustomize: 自定义侧边栏
+  sidebarLockLayout: 锁定布局
+  sidebarUnlockLayout: 解锁布局
+  sidebarLayoutLocked: 布局已锁定
+  sidebarLayoutUnlocked: 拖放已启用
+  sidebarFlipOrientation: 翻转方向
+  sidebarDockToEdge: 停靠到边缘
+  sidebarIconSize: 图标大小
+  sidebarItemGap: 图标间距
+  sidebarCornerRadius: 圆角半径
+  sidebarIndicatorStyle: 选中指示器
+  sidebarIndicatorPill: 药丸
+  sidebarIndicatorGlow: 辉光
+  sidebarIndicatorBar: 边缘条
+  sidebarIndicatorNone: 无
+  sidebarHoverEffect: 悬停动画
+  sidebarHoverNone: 无
+  sidebarHoverScale: 缩放
+  sidebarHoverLift: 上浮
+  sidebarShowBorder: 玻璃边框
+  sidebarShowBorderHint: 在侧边栏周围添加细微的半透明边缘边框
+  sidebarAutoHideShortcutHint: 未悬停时自动隐藏（按 Alt+S 快速查看）
+  sidebarExport: 导出
+  sidebarExportCopied: 已复制
+  sidebarImport: 导入
+  sidebarImportPlaceholder: 粘贴导出的侧边栏 JSON 配置...
+  sidebarImportHint: 粘贴先前导出的 JSON 配置以应用
+  sidebarImportInvalid: 无效的侧边栏配置 JSON
+  sidebarImportApply: 应用
+  sidebarCategoryAll: 全部
+  sidebarCategoryInstance: 实例
+  sidebarCategoryUtility: 实用工具
   streamerMode: 屏幕共享屏蔽
   streamerModeDescription: 此功能可以保护您的隐私。打开后，您的邮箱地址等隐私信息将会被隐藏。
   theme:
@@ -2429,6 +2510,8 @@ shaderPack:
     noMissing: 目标语言没有缺失的键，未创建副本。
   'off': 'Off'
 shared:
+  collapse: 收起
+  expand: 展开
   defaultOption: 默认
   reset: 重置
   missing: 缺失
@@ -2470,6 +2553,7 @@ shared:
   search: 搜索
   select: 选择
   server: 服务端
+  showInFolder: 在文件夹中显示
   skipForNow: 先跳过
   upgrade: 更新
   'yes': 是
@@ -2509,6 +2593,8 @@ task:
     queued: 排队中
     running: 连接中
     size: 总数
+    hosts: 连接主机
+    speed: 速度
   connections: 网络连接
   empty: 目前没有运行中的任务
   failed: 失败
@@ -2901,12 +2987,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: 进入 Big Picture 模式
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

@@ -140,12 +140,16 @@
         <!-- Expanded view: show list of mods in collection -->
         <div
           v-if="expandedIds[c.id]"
-          class="ml-6 mr-2 mb-2 p-2.5 rounded-xl border border-white/10 bg-white/[0.03] flex flex-col gap-1.5"
+          class="ml-6 mr-2 mb-2 p-2.5 rounded-xl border border-[var(--color-border)] bg-white/[0.03] flex flex-col gap-1.5"
         >
           <!-- Empty State -->
           <div
-            v-if="c.raw.mods.length === 0 && c.raw.resourcepacks.length === 0 && c.raw.shaderpacks.length === 0"
-            class="py-3 px-2 flex flex-col items-center text-center gap-1.5 rounded-lg border border-dashed border-white/15 bg-white/[0.02]"
+            v-if="
+              c.raw.mods.length === 0 &&
+              c.raw.resourcepacks.length === 0 &&
+              c.raw.shaderpacks.length === 0
+            "
+            class="py-3 px-2 flex flex-col items-center text-center gap-1.5 rounded-lg border border-dashed border-[var(--color-border)] bg-white/[0.02]"
           >
             <v-icon size="24" color="primary" class="opacity-70">playlist_add</v-icon>
             <div class="text-xs font-semibold">{{ t('localCollection.noModsInCollection') }}</div>
@@ -178,7 +182,7 @@
 
           <!-- Entries List -->
           <template v-else>
-            <div class="flex items-center justify-between px-1 pb-1 border-b border-white/5">
+            <div class="flex items-center justify-between px-1 pb-1 border-b border-[var(--color-border)]">
               <span class="text-[11px] font-semibold text-medium-emphasis uppercase tracking-wider">
                 {{ t('localCollection.projects', { count: c.count }, c.count) }}
               </span>
@@ -236,6 +240,7 @@
           ref="createField"
           v-model="newName"
           density="compact"
+          variant="outlined"
           hide-details
           autofocus
           :placeholder="t('localCollection.namePlaceholder')"
@@ -272,7 +277,7 @@
 
     <!-- Edit Collection Dialog -->
     <v-dialog v-model="showEditDialog" max-width="480">
-      <v-card class="rounded-2xl border border-white/10 p-4">
+      <v-card class="rounded-2xl p-4">
         <div class="text-base font-bold mb-3 flex items-center gap-2">
           <v-icon color="primary" size="20">edit</v-icon>
           {{ t('localCollection.editCollection') }}
@@ -314,7 +319,7 @@
 
     <!-- Save Current Instance Mods Dialog -->
     <v-dialog v-model="showSaveModsDialog" max-width="480">
-      <v-card class="rounded-2xl border border-white/10 p-4">
+      <v-card class="rounded-2xl p-4">
         <div class="text-base font-bold mb-2 flex items-center gap-2">
           <v-icon color="primary" size="20">bookmark_add</v-icon>
           {{ t('localCollection.saveCurrentMods') }}
@@ -352,7 +357,7 @@
 
     <!-- Add Mods to Collection Dialog -->
     <v-dialog v-model="showAddModsDialog" max-width="560">
-      <v-card class="rounded-2xl border border-white/10 p-4 max-h-[80vh] flex flex-col">
+      <v-card class="rounded-2xl p-4 max-h-[80vh] flex flex-col">
         <div class="text-base font-bold mb-2 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <v-icon color="primary" size="20">playlist_add</v-icon>
@@ -380,18 +385,10 @@
             :placeholder="t('localCollection.searchMods')"
             class="flex-1"
           />
-          <v-btn
-            size="small"
-            variant="tonal"
-            @click="selectAllCandidates"
-          >
+          <v-btn size="small" variant="tonal" @click="selectAllCandidates">
             {{ t('localCollection.selectAll') }}
           </v-btn>
-          <v-btn
-            size="small"
-            variant="text"
-            @click="selectedModKeys = []"
-          >
+          <v-btn size="small" variant="text" @click="selectedModKeys = []">
             {{ t('localCollection.deselectAll') }}
           </v-btn>
         </div>
@@ -409,9 +406,10 @@
           <div
             v-for="mod in filteredCandidates"
             :key="mod.key"
-            class="flex items-center justify-between p-2 rounded-lg border border-white/5 hover:bg-white/5 transition-colors cursor-pointer"
+            class="flex items-center justify-between p-2 rounded-lg border border-[var(--color-border)] hover:bg-white/5 transition-colors cursor-pointer"
             :class="{
-              'bg-primary/10 border-primary/20': selectedModKeys.includes(mod.key) && !mod.alreadyIn,
+              'bg-primary/10 border-primary/20':
+                selectedModKeys.includes(mod.key) && !mod.alreadyIn,
               'opacity-60 cursor-not-allowed': mod.alreadyIn,
             }"
             @click="!mod.alreadyIn && toggleModSelection(mod.key)"
@@ -426,13 +424,15 @@
                 class="flex-grow-0 shrink-0"
                 @click.stop="!mod.alreadyIn && toggleModSelection(mod.key)"
               />
-              <v-avatar size="28" rounded="md" class="border border-white/10 shrink-0">
+              <v-avatar size="28" rounded="md" class="border border-[var(--color-border)] shrink-0">
                 <v-img v-if="mod.icon" :src="mod.icon" />
                 <v-icon v-else size="16">xmcl:package</v-icon>
               </v-avatar>
               <div class="min-w-0 flex-1">
                 <div class="text-xs font-medium truncate">{{ mod.name }}</div>
-                <div class="text-[11px] text-medium-emphasis truncate font-mono">{{ mod.fileName }}</div>
+                <div class="text-[11px] text-medium-emphasis truncate font-mono">
+                  {{ mod.fileName }}
+                </div>
               </div>
             </div>
 
@@ -445,12 +445,7 @@
               >
                 {{ mod.provider === 'modrinth' ? 'Modrinth' : 'CurseForge' }}
               </v-chip>
-              <v-chip
-                v-if="mod.alreadyIn"
-                size="x-small"
-                variant="flat"
-                color="success"
-              >
+              <v-chip v-if="mod.alreadyIn" size="x-small" variant="flat" color="success">
                 {{ t('localCollection.alreadyInCollection') }}
               </v-chip>
             </div>
@@ -458,7 +453,7 @@
         </div>
 
         <!-- Footer Actions -->
-        <div class="flex items-center justify-between pt-3 mt-2 border-t border-white/10">
+        <div class="flex items-center justify-between pt-3 mt-2 border-t border-[var(--color-border)]">
           <span class="text-xs text-medium-emphasis">
             {{ selectedModKeys.length }} {{ t('localCollection.selected') }}
           </span>
@@ -483,6 +478,7 @@
     </v-dialog>
   </div>
 </template>
+
 <script setup lang="ts">
 import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'

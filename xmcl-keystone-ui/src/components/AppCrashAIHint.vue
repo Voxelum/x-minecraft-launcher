@@ -164,7 +164,7 @@ function onCopyRaw() {
 .ai-platform-item {
   text-decoration: none;
   color: inherit;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
   background: rgba(var(--v-theme-on-surface), 0.02);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }

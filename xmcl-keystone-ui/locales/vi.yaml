@@ -290,6 +290,7 @@ create: Tạo
 curseforge:
   category: Danh mục
   createdDate: Ngày tạo
+  favorites: Yêu thích
   lastUpdate: Ngày cập nhật gần nhất
   releasedDate: Ngày phát hành
 curseforgeCategory:
@@ -345,13 +346,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Tạo thế giới
 dataMigration:
-  apply: Áp dụng cài đặt
+  apply: Bắt đầu di chuyển
   placeholder: Vui lòng nhấp vào đây để chọn thư mục
-  setRootCause: Bạn sẽ mất dữ liệu của mình (Bản đồ, Gói tài nguyên, Mod) nếu bạn đóng Trình khởi chạy trong quá trình này!
-  setRootDescription: Thao tác này sẽ thay đổi thư mục dữ liệu gốc của trình khởi chạy này và minecraft.
-  setRootTitle: Đặt vị trí lưu trữ mới
+  setRootCause: Nếu đóng trình khởi chạy trong quá trình di chuyển, bạn sẽ mất dữ liệu (bản đồ, gói tài nguyên, mod)!
+  setRootDescription: Thao tác này sẽ thay đổi vị trí lưu trữ của trình khởi chạy.
+  setRootTitle: Thay đổi vị trí lưu trữ
   unknownError: Lỗi không xác định! Vui lòng thử lại hoặc liên hệ với nhà phát triển!
-  waitReload: Đang di chuyển dữ liệu. Vui lòng không đóng Trình khởi chạy, nếu không bạn sẽ mất dữ liệu.
+  waitReload: Đang di chuyển dữ liệu... Vui lòng không đóng trình khởi chạy, nếu không bạn sẽ mất dữ liệu.
 delete:
   name: Xóa {name}
   'no': Không
@@ -505,12 +506,12 @@ commandPalette:
   empty: Nhập để tìm kiếm.
   noResults: Không có kết quả phù hợp.
   searching: Đang tìm kiếm…
-  hintNavigate: di chuyển
-  hintInvoke: gọi lệnh
-  hintEnter: chọn
-  hintBack: quay lại
-  hintClose: đóng
-  hintAskAgent: hỏi Agent
+  hintNavigate: Di chuyển
+  hintInvoke: Gọi lệnh
+  hintEnter: Chọn
+  hintBack: Quay lại
+  hintClose: Đóng
+  hintAskAgent: Hỏi Agent
 feedback:
   channel: Các kênh phản hồi
   description: Tôi đã tìm thấy lỗi hoặc tôi muốn đưa ra đề xuất
@@ -548,6 +549,7 @@ gameType:
   survival: Chế độ sinh tồn
 help: Trợ giúp
 home: Trang chủ
+import: Nhập
 importModpack:
   fromFileSubtitle: Chọn tệp .zip hoặc .mrpack
   fromUrl: Từ liên kết / URL...
@@ -677,20 +679,20 @@ instanceAge:
   threeDay: Trong vòng ba ngày
   today: Hôm nay
 instanceAutoGroup:
-  title: "Tự động sắp xếp vào thư mục"
-  subtitle: "Chọn cách sắp xếp các phiên bản của bạn trong thanh bên & «Của tôi»"
-  autoRouteTitle: "Tự động sắp xếp phiên bản mới khi tạo / tải về"
-  autoRouteDescription: "Các gói mod mới nhập hoặc tải về sẽ tự động chuyển vào thư mục phù hợp."
-  strategySection: "Chiến lược nhóm"
-  byModloader: "Theo trình tải mod"
-  byModloaderDescription: "Nhóm các phiên bản theo Forge, Fabric, NeoForge, Quilt, Vanilla và Bedrock."
-  byVersion: "Theo phiên bản Minecraft"
-  byVersionDescription: "Nhóm các phiên bản theo thế hệ phát hành, mới nhất lên đầu."
-  bySource: "Theo nền tảng & nguồn"
-  bySourceDescription: "Nhóm các phiên bản theo Modrinth, CurseForge, FTB, Máy chủ hoặc Tùy chỉnh."
-  active: "Đang kích hoạt"
-  ungroupAll: "Hủy nhóm tất cả"
-  sortAllNow: "Sắp xếp tất cả ngay"
+  title: 'Tự động sắp xếp vào thư mục'
+  subtitle: 'Chọn cách sắp xếp các phiên bản của bạn trong thanh bên & «Của tôi»'
+  autoRouteTitle: 'Tự động sắp xếp phiên bản mới khi tạo / tải về'
+  autoRouteDescription: 'Các gói mod mới nhập hoặc tải về sẽ tự động chuyển vào thư mục phù hợp.'
+  strategySection: 'Chiến lược nhóm'
+  byModloader: 'Theo trình tải mod'
+  byModloaderDescription: 'Nhóm các phiên bản theo Forge, Fabric, NeoForge, Quilt, Vanilla và Bedrock.'
+  byVersion: 'Theo phiên bản Minecraft'
+  byVersionDescription: 'Nhóm các phiên bản theo thế hệ phát hành, mới nhất lên đầu.'
+  bySource: 'Theo nền tảng & nguồn'
+  bySourceDescription: 'Nhóm các phiên bản theo Modrinth, CurseForge, FTB, Máy chủ hoặc Tùy chỉnh.'
+  active: 'Đang kích hoạt'
+  ungroupAll: 'Hủy nhóm tất cả'
+  sortAllNow: 'Sắp xếp tất cả ngay'
 
 instanceDiscover:
   gameFolder: Phát hiện {count} thư mục game
@@ -1349,6 +1351,9 @@ modrinth:
   gallery: Bộ sưu tập ảnh
   gameVersions:
     name: Phiên bản trò chơi
+    snapshots: Các bản thử nghiệm
+    releases: Các bản phát hành
+    oldVersions: Các bản alpha / beta (trước 1.0)
   headers:
     status: Thống kê
     support: Hỗ trợ
@@ -1363,6 +1368,7 @@ modrinth:
     name: Mod Loader
   modpackSource:
     source: Nguồn
+  otherVersions: Các phiên bản khác
   projectId: ID Dự án
   projectMembers: Thành viên dự án
   projectType:
@@ -1460,7 +1466,7 @@ multiplayer:
   initiateConnection: Khởi tạo kết nối
   joinConnection: Nếu bạn bè của bạn đã khởi tạo kết nối, bạn cần Tham gia kết nối.
   joinManual: Tham gia
-  joinOrCreateGroup: Tham gia/Tạo nhóm
+  joinOrCreateGroup: Tham gia / Tạo nhóm
   joinOrCreateGroupHint: Nhận ID nhóm từ bạn bè của bạn hoặc tự tạo một nhóm
   kernel: Nhân P2P (P2P Kernel)
   kernelDescription: Sử dụng WebRTC gốc hoặc node-datachannel. Chỉ chuyển đổi tùy chọn này khi kết nối P2P thỉnh thoảng làm sập cửa sổ trình khởi chạy.
@@ -1760,6 +1766,7 @@ screenshots:
   searchPlaceholder: Tìm kiếm theo tên...
   noSearchResults: Không tìm thấy ảnh chụp màn hình phù hợp
   noSearchResultsHint: Hãy thử điều chỉnh cụm từ tìm kiếm của bạn
+  showInFolder: Hiển thị trong thư mục
   sort: Sắp xếp
   sortDateDesc: Mới nhất trước
   sortDateAsc: Cũ nhất trước
@@ -1993,10 +2000,10 @@ server:
   versionHint: Phiên bản Minecraft cần Ping
   worldPreserve: Bảo lưu thế giới trên máy chủ đích
 serverStatus:
-  nohost: §4Không tìm thấy máy chủ!
+  nohost: Không tìm thấy máy chủ!
   ping: Đang ping...
-  refuse: §4Máy chủ từ chối!
-  timeout: §4Kết nối máy chủ hết thời gian!
+  refuse: Máy chủ từ chối!
+  timeout: Kết nối máy chủ hết thời gian!
 setting:
   aboutLauncherNotice: KHÔNG PHẢI SẢN PHẨM CHÍNH THỨC CỦA MINECRAFT. KHÔNG ĐƯỢC PHÊ DUYỆT BỞI HOẶC LIÊN KẾT VỚI MOJANG HOẶC MICROSOFT.
   about: Giới thiệu
@@ -2053,19 +2060,22 @@ setting:
   backgroundVideoDescription: Chọn hoặc xóa video
   backgroundVideoUrl: URL video
   backgroundVideoUrlPlaceholder: Nhập URL HTTP/HTTPS cho video
-  backgroundVideoVolume: âm lượng
-  backgroundVideoVolumeDescription: kéo để điều chỉnh âm lượng
-  browseRoot: Duyệt tìm
+  backgroundVideoVolume: Âm lượng video
+  backgroundVideoVolumeDescription: Kéo để điều chỉnh âm lượng video
+  changeRootLocation: Thay đổi
   checkUpdate: Kiểm tra cập nhật
   colorTheme:
-    appBarColor: Thanh ứng dụng
+    appBarColor: Màu thanh ứng dụng
+    borderColor: Màu đường viền
     backgroundColor: Màu nền
     cardColor: Màu thẻ (Card)
+    dialogColor: Màu hộp thoại
+    fontColor: Màu phông chữ
     description: Thay đổi màu sắc trong chủ đề
     errorColor: Màu lỗi
     name: Màu sắc chủ đề và Độ mờ
     primaryColor: Màu chính
-    sideBarColor: Thanh bên (Sidebar)
+    sideBarColor: Màu thanh bên (Sidebar)
     warningColor: Màu cảnh báo
   customCss:
     advancedDescription: Ghi đè phong cách hiện tại của trình khởi chạy bằng mã CSS của riêng bạn.
@@ -2133,6 +2143,8 @@ setting:
     focus: Bố cục tập trung
   layoutDescription: Chọn phong cách giao diện ưa thích của bạn
   layoutTitle: Bố cục giao diện
+  expandNewInstances: 'Mở phiên bản mới ở chế độ mở rộng'
+  expandNewInstancesDescription: 'Phiên bản mới mở với bảng điều khiển mở rộng. Bố cục của các phiên bản hiện có không thay đổi.'
   linuxEnableDedicatedGPUOptimization: Chỉ định bộ xử lý đồ họa rời
   linuxEnableDedicatedGPUOptimizationDescription: Tùy chọn này chỉ định một GPU rời cho tiến trình Minecraft.
   linuxTitlebar: Thanh tiêu đề hệ thống
@@ -2171,6 +2183,8 @@ setting:
   resetAllSettingsSuccess: Tất cả cài đặt đã được đặt lại. Trình khởi chạy sẽ khởi động lại.
   resetSettingsError: 'Lỗi khi đặt lại cài đặt: {error}'
   resetToDefault: Đặt lại về mặc định
+  resetTheme: Đặt lại giao diện
+  resetThemeConfirm: Đặt lại màu và cài đặt làm mờ của giao diện về mặc định? Các cài đặt giao diện khác sẽ không thay đổi.
   select: Chọn
   setAsBackground:
     failed: Không thể đặt hình ảnh làm hình nền
@@ -2183,7 +2197,7 @@ setting:
   settingsImported: Đã nhập cài đặt thành công
   settingsReloadHint: Trình khởi chạy sẽ khởi động lại để áp dụng toàn bộ cài đặt.
   showNewsHeader: Hiện phần hiển thị Tin tức
-  showRoot: Hiển thị
+  showRootLocation: Hiển thị
   sidebarAlign: Căn chỉnh thanh bên
   sidebarAutoHide: Tự động ẩn thanh bên
   sidebarAutoHideHint: Tự động ẩn thanh bên và hiện khi di chuột lên
@@ -2195,6 +2209,73 @@ setting:
   sidebarShowOnlyPinnedHint: Chỉ hiển thị các phiên bản đã ghim trên thanh bên
   sidebarStyle: Kiểu thanh bên
   sidebarStyleHint: Chọn giữa thiết kế cổ điển và thiết kế tai thỏ (notch) hiện đại
+  sidebarTabLayout: Bố cục
+  sidebarTabItems: Mục & Thứ tự
+  sidebarTabTools: Công cụ bổ sung
+  sidebarPosLeft: Trái
+  sidebarPosRight: Phải
+  sidebarPosTop: Trên
+  sidebarPosBottom: Dưới
+  sidebarIconShape: Hình dạng biểu tượng
+  sidebarShapeRounded: Bo góc
+  sidebarShapeCircle: Hình tròn
+  sidebarShapeSquare: Hình vuông
+  sidebarCompact: Chế độ thu gọn
+  sidebarCompactHint: Sử dụng thanh bên mảnh hơn với khoảng cách biểu tượng sát nhau hơn
+  sidebarShowDividers: Hiển thị đường phân cách
+  sidebarShowDividersHint: Hiển thị các đường phân cách giữa các phần của thanh bên
+  sidebarShowInstances: Hiển thị danh sách phiên bản
+  sidebarShowInstancesHint: Hiển thị trực tiếp các phiên bản và thư mục của bạn bên trong thanh bên
+  sidebarShowAddInstance: Hiển thị nút Thêm phiên bản
+  sidebarShowAddInstanceHint: Hiển thị nút tạo nhanh phiên bản (+) trên thanh bên
+  sidebarNotchStyle: Kiểu neo tai thỏ (Notch)
+  sidebarNotchFloating: Nổi
+  sidebarNotchAttached: Neo cạnh
+  sidebarNotchShowTrigger: Hiển thị chỉ báo cạnh
+  sidebarNotchShowTriggerHint: Hiển thị thanh chỉ báo cạnh tinh tế khi thanh bên Notch đang ẩn
+  sidebarNotchHideDelay: Độ trễ tự động ẩn
+  sidebarNotchMaxInstances: Số phiên bản hiển thị
+  sidebarAlwaysVisible: Luôn hiển thị
+  sidebarDragHint: Kéo các mục tại đây hoặc trực tiếp trên thanh bên để sắp xếp lại hoặc chuyển giữa các phần. Mục Cài đặt luôn được giữ hiển thị.
+  sidebarDragNotchHint: Kéo để di chuyển tự do hoặc thả gần cạnh để neo lại
+  sidebarSectionTop: Phần trên
+  sidebarSectionBottom: Phần dưới
+  sidebarMoveUp: Di chuyển lên
+  sidebarMoveDown: Di chuyển xuống
+  sidebarSwapSection: Chuyển sang phần khác
+  sidebarHideItem: Ẩn khỏi thanh bên
+  sidebarCustomize: Tùy chỉnh thanh bên
+  sidebarLockLayout: Khóa bố cục
+  sidebarUnlockLayout: Mở khóa bố cục
+  sidebarLayoutLocked: Đã khóa bố cục
+  sidebarLayoutUnlocked: Đang bật Kéo & Thả
+  sidebarFlipOrientation: Đảo hướng
+  sidebarDockToEdge: Neo vào cạnh
+  sidebarIconSize: Kích thước biểu tượng
+  sidebarItemGap: Khoảng cách biểu tượng
+  sidebarCornerRadius: Độ bo góc
+  sidebarIndicatorStyle: Chỉ báo đang chọn
+  sidebarIndicatorPill: Viên thuốc
+  sidebarIndicatorGlow: Phát sáng
+  sidebarIndicatorBar: Thanh cạnh
+  sidebarIndicatorNone: Không có
+  sidebarHoverEffect: Hiệu ứng di chuột
+  sidebarHoverNone: Không có
+  sidebarHoverScale: Phóng to
+  sidebarHoverLift: Nâng lên
+  sidebarShowBorder: Viền kính
+  sidebarShowBorderHint: Thêm viền cạnh bán trong suốt tinh tế xung quanh thanh bên
+  sidebarAutoHideShortcutHint: Tự động ẩn khi không di chuột vào (nhấn Alt+S để xem nhanh)
+  sidebarExport: Xuất
+  sidebarExportCopied: Đã sao chép
+  sidebarImport: Nhập
+  sidebarImportPlaceholder: Dán cấu hình JSON thanh bên đã xuất...
+  sidebarImportHint: Dán cấu hình JSON đã xuất trước đó để áp dụng
+  sidebarImportInvalid: Cấu hình JSON thanh bên không hợp lệ
+  sidebarImportApply: Áp dụng
+  sidebarCategoryAll: Tất cả
+  sidebarCategoryInstance: Phiên bản
+  sidebarCategoryUtility: Tiện ích
   streamerMode: Chế độ phát trực tuyến (Streamer)
   streamerModeDescription: Điều này sẽ ẩn thông tin cá nhân của bạn như email trên trình khởi chạy.
   theme:
@@ -2257,8 +2338,8 @@ setting:
   appImageSelfMode: XMCL tự quản lý (tôi sở hữu AppImage này)
   appImageAutoDownload: Tự động tải xuống bản cập nhật
   appImageAutoInstall: Cài đặt bản cập nhật đã tải xuống khi thoát
-  appImageExternalUpdateHint: Nếu cài đặt qua Shelly hoặc trình quản lý khác, hãy cập nhật tại đó và giữ chế độ bên ngoài. Nếu không, hãy tự thay thế AppImage tại đường dẫn hiện có. XMCL không tải xuống hoặc cài đặt bản cập nhật ở chế độ bên ngoài.
-  appImageSelfUpdateHint: Chỉ chọn tự quản lý cho AppImage mà bạn tự quản lý. Bản cập nhật tích hợp yêu cầu đường dẫn tuyệt đối không có số phiên bản trong tên tệp (ví dụ xmcl.AppImage). Nếu tên chứa phiên bản như 0.73.0, hãy thoát XMCL và đổi tên tệp.
+  appImageExternalUpdateHint: Nếu cài đặt qua trình quản lý ứng dụng, hãy cập nhật ở đó và giữ chế độ bên ngoài. Nếu không, hãy tự thay thế AppImage tại đường dẫn hiện tại. Trong chế độ bên ngoài, XMCL không tải xuống hoặc cài đặt bản cập nhật và không thay đổi bản ghi của trình quản lý ứng dụng hay mục trên màn hình nền.
+  appImageSelfUpdateHint: Chỉ chọn tự quản lý cho AppImage do bạn tự quản lý, không phải do trình quản lý ứng dụng quản lý. Bản cập nhật tích hợp yêu cầu đường dẫn tuyệt đối đến AppImage và tên tệp không chứa số phiên bản (ví dụ xmcl.AppImage). Nếu tên chứa phiên bản như 0.73.0, hãy thoát XMCL, tự đổi tên tệp, cập nhật mục trên màn hình nền để trỏ đến đường dẫn cố định đó, rồi khởi chạy lại ứng dụng. Trước khi thực hiện, bạn vẫn phải cập nhật thủ công. XMCL sẽ không đổi tên tệp giúp bạn. Sau khi đổi chế độ, hãy kiểm tra bản cập nhật lại.
 settingLabel:
   global: Toàn cục
   globalHint: Cài đặt này sẽ áp dụng theo cài đặt toàn cục
@@ -2325,6 +2406,8 @@ shaderPack:
     writtenTo: "Đã tạo {file} trong {dir} với {count} bản dịch mới"
     disclosure: "Khi bắt đầu, các mục ngôn ngữ còn thiếu của gói shader sẽ được gửi đến nhà cung cấp AI bạn đã cấu hình. Tệp gốc không bị thay đổi. Chọn tệp ZIP đã dịch trong trò chơi để sử dụng. Dịch lại sẽ ghi đè bản sao cùng tên."
 shared:
+  collapse: Thu gọn
+  expand: Mở rộng
   defaultOption: Mặc định
   pressKeyCombination: Nhấn tổ hợp phím...
   add: Thêm
@@ -2362,6 +2445,7 @@ shared:
   search: Tìm kiếm
   select: "Chọn"
   server: Máy chủ (Server)
+  showInFolder: Hiển thị trong thư mục
   skipForNow: Bỏ qua lúc này
   upgrade: Nâng cấp
   'yes': Có
@@ -2414,6 +2498,8 @@ task:
     queued: Đang xếp hàng
     running: Kết nối đang chạy
     size: tổng số
+    hosts: Máy chủ kết nối
+    speed: Tốc độ
   connections: Kết nối mạng
   empty: Không có tác vụ nào đang chạy
   failed: Thất bại
@@ -2724,12 +2810,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Vào chế độ Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer

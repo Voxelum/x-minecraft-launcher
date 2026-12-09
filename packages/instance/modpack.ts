@@ -191,7 +191,9 @@ export interface MMCModpackManifest {
         | 'net.minecraftforge'
         | 'net.fabricmc.fabric-loader'
         | 'net.quiltmc.quilt-loader'
+        | 'org.quiltmc.quilt-loader'
         | 'net.neoforge'
+        | 'net.neoforged'
         | string
       version?: string
     }>
@@ -390,8 +392,10 @@ export function getInstanceConfigFromMcbbsModpack(manifest: McbbsModpackManifest
 export function getInstanceConfigFromMmcModpack(manifest: MMCModpackManifest) {
   const forge = manifest.json.components.find((c) => c.uid === 'net.minecraftforge')
   const fabric = manifest.json.components.find((c) => c.uid === 'net.fabricmc.fabric-loader')
-  const quilt = manifest.json.components.find((c) => c.uid === 'net.quiltmc.quilt-loader')
-  const neoForge = manifest.json.components.find((c) => c.uid === 'net.neoforge')
+  const quilt = manifest.json.components.find((c) => c.uid === 'net.quiltmc.quilt-loader') ||
+    manifest.json.components.find((c) => c.uid === 'org.quiltmc.quilt-loader')
+  const neoForge = manifest.json.components.find((c) => c.uid === 'net.neoforged') ||
+    manifest.json.components.find((c) => c.uid === 'net.neoforge')
 
   const result: {
     name: string

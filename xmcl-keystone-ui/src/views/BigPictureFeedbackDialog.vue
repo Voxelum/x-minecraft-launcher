@@ -7,7 +7,7 @@
   >
     <div class="bp-subpage-card !m-0 !p-6 max-h-[85vh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center justify-between pb-2">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
             <v-icon color="primary" size="24">bug_report</v-icon>
@@ -20,19 +20,24 @@
           </div>
         </div>
 
-        <v-btn
-          icon="close"
-          variant="text"
-          size="small"
+        <button
+          type="button"
+          class="w-10 h-10 rounded-full border-0 bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors text-white/70"
+          :aria-label="t('shared.close')"
           data-gamepad-focusable
           @click="$emit('update:modelValue', false)"
-        />
+        >
+          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <v-icon v-else size="20">close</v-icon>
+        </button>
       </div>
 
+      <v-divider />
+
       <!-- Content -->
-      <div class="flex-1 overflow-y-auto py-4 custom-scrollbar flex flex-col gap-4">
+      <div class="flex-1 overflow-y-auto pt-3 custom-scrollbar flex flex-col gap-4">
         <!-- Community Channels -->
-        <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-2">
           <!-- GitHub -->
           <div
             class="bp-setting-row !p-4 cursor-pointer"
@@ -43,9 +48,15 @@
             @keydown.enter="openUrl('https://github.com/Voxelum/x-minecraft-launcher/issues')"
           >
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white">
+              <div
+                class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-white"
+              >
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                  />
                 </svg>
               </div>
               <div class="flex flex-col">
@@ -120,20 +131,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Footer -->
-      <div class="pt-3 border-t border-white/10 flex items-center justify-end">
-        <v-btn
-          color="primary"
-          variant="tonal"
-          class="rounded-xl font-semibold"
-          data-gamepad-focusable
-          @click="$emit('update:modelValue', false)"
-        >
-          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b mr-1">{{ buttonBLabel }}</span>
-          {{ t('shared.close') }}
-        </v-btn>
-      </div>
     </div>
   </v-dialog>
 </template>
@@ -142,16 +139,19 @@
 import { useI18n } from 'vue-i18n'
 import { useDialog } from '@/composables/dialog'
 import { useService } from '@/composables/service'
-import { useGamepad } from '@/composables/gamepad'
 import { BaseServiceKey } from '@xmcl/runtime-api'
+import { useGamepad } from '@/composables/gamepad'
 
-const props = withDefaults(defineProps<{
-  modelValue?: boolean
-}>(), {
-  modelValue: false,
-})
+const props = withDefaults(
+  defineProps<{
+    modelValue?: boolean
+  }>(),
+  {
+    modelValue: false,
+  },
+)
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'update:modelValue', val: boolean): void
 }>()
 
@@ -168,6 +168,7 @@ function openUrl(url: string) {
 }
 
 function exportLogs() {
+  emit('update:modelValue', false)
   showLogDialog()
 }
 </script>

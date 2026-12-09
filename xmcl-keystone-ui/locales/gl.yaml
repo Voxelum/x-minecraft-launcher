@@ -232,6 +232,7 @@ create: Aanmaken
 curseforge:
   category: Categorie
   createdDate: Aanmaakdatum
+  favorites: Favoritos
   lastUpdate: Datum laatste update
   releasedDate: Uitgavedatum
 curseforgeCategory:
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: Vanilla+
   World Gen: Xeración de mundo
 dataMigration:
-  apply: Instelling toepassen
+  apply: Iniciar a migración
   placeholder: Klik hier om een map te selecteren
-  setRootCause: Je verliest je gegevens (Mappen, Resourcepacks, Mods) als je de Launcher sluit tijdens dit proces!
-  setRootDescription: Dit verandert de hoofdgegevensmap van deze launcher en minecraft.
-  setRootTitle: Instellen op een nieuwe opslaglocatie
+  setRootCause: Perderás os teus datos (mapas, paquetes de recursos e mods) se pechas o launcher durante a migración!
+  setRootDescription: Isto cambiará a localización de almacenamento do launcher.
+  setRootTitle: Cambiar a localización de almacenamento
   unknownError: Onbekende fout! Probeer het opnieuw of neem contact op met de ontwikkelaar!
-  waitReload: Gegevens migreren. Sluit de Launcher niet, anders verlies je gegevens.
+  waitReload: Migrando datos... Non peches o launcher ou perderás os teus datos.
 delete:
   name: Verwijder {name}
   'no': Nee
@@ -441,12 +442,12 @@ commandPalette:
   empty: Escribe para buscar.
   noResults: Sen resultados.
   searching: Buscando…
-  hintNavigate: navegar
-  hintInvoke: executar
-  hintEnter: entrar
-  hintBack: atrás
-  hintClose: pechar
-  hintAskAgent: preguntar ao Axente
+  hintNavigate: Navegar
+  hintInvoke: Executar
+  hintEnter: Entrar
+  hintBack: Atrás
+  hintClose: Pechar
+  hintAskAgent: Preguntar ao Axente
 feedback:
   channel: Kanalen
   description: Ik heb een Bug gevonden of ik wil een suggestie doen
@@ -484,6 +485,7 @@ gameType:
   survival: Survivalmodus
 help: Help
 home: Home
+import: Importar
 importModpack:
   fromFileSubtitle: Escolle un ficheiro .zip ou .mrpack
   fromUrl: Desde unha ligazón / URL...
@@ -609,20 +611,20 @@ instanceAge:
   threeDay: Binnen drie dagen
   today: Vandaag
 instanceAutoGroup:
-  title: "Clasificar automaticamente en cartafoles"
-  subtitle: "Escolla como organizar as súas instancias na barra lateral e en «As miñas cousas»"
-  autoRouteTitle: "Clasificar automaticamente novas instancias ao crear / descargar"
-  autoRouteDescription: "Os modpacks recén importados ou descargados colocaranse automaticamente no cartafol correspondente."
-  strategySection: "Estratexia de agrupación"
-  byModloader: "Por cargador de mods"
-  byModloaderDescription: "Agrupar instancias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock."
-  byVersion: "Por versión de Minecraft"
-  byVersionDescription: "Agrupar instancias por xeración de lanzamento, as máis novas primeiro."
-  bySource: "Por plataforma e fonte"
-  bySourceDescription: "Agrupar instancias por Modrinth, CurseForge, FTB, Servidores ou Personalizado."
-  active: "Activo"
-  ungroupAll: "Desagrupar todo"
-  sortAllNow: "Clasificar todo agora"
+  title: 'Clasificar automaticamente en cartafoles'
+  subtitle: 'Escolla como organizar as súas instancias na barra lateral e en «As miñas cousas»'
+  autoRouteTitle: 'Clasificar automaticamente novas instancias ao crear / descargar'
+  autoRouteDescription: 'Os modpacks recén importados ou descargados colocaranse automaticamente no cartafol correspondente.'
+  strategySection: 'Estratexia de agrupación'
+  byModloader: 'Por cargador de mods'
+  byModloaderDescription: 'Agrupar instancias por Forge, Fabric, NeoForge, Quilt, Vanilla e Bedrock.'
+  byVersion: 'Por versión de Minecraft'
+  byVersionDescription: 'Agrupar instancias por xeración de lanzamento, as máis novas primeiro.'
+  bySource: 'Por plataforma e fonte'
+  bySourceDescription: 'Agrupar instancias por Modrinth, CurseForge, FTB, Servidores ou Personalizado.'
+  active: 'Activo'
+  ungroupAll: 'Desagrupar todo'
+  sortAllNow: 'Clasificar todo agora'
 
 instanceDiscover:
   gameFolder: Ontdek {count} gamemappen
@@ -1253,6 +1255,9 @@ modrinth:
   gallery: Galerij
   gameVersions:
     name: Gameversies
+    snapshots: Snapshots
+    releases: Versións estables
+    oldVersions: Versións alfa / beta (anteriores á 1.0)
   headers:
     status: Stats
     support: Ondersteunt
@@ -1267,6 +1272,7 @@ modrinth:
     name: Mod Loaders
   modpackSource:
     source: Bron
+  otherVersions: Outras versións
   projectId: Project Id
   projectMembers: Projectleden
   projectType:
@@ -1362,7 +1368,7 @@ multiplayer:
   initiateConnection: Verbinding Initiëren
   joinConnection: Als je partner al een verbinding heeft geïnitieerd, moet jij Verbinden (Join Connection).
   joinManual: Deelnemen
-  joinOrCreateGroup: Deelnemen/Maak Groep
+  joinOrCreateGroup: Deelnemen / Maak Groep
   joinOrCreateGroupHint: Krijg groep id van je vrienden of maak een groep
   kernel: P2P Kernel
   kernelDescription: Gebruik ofwel native WebRTC of node-datachannel. Schakel dit alleen om als je p2p verbinding soms het launcher-venster laat crashen.
@@ -1599,6 +1605,7 @@ screenshots:
   searchPlaceholder: Buscar por nome...
   noSearchResults: Non se atoparon capturas coincidentes
   noSearchResultsHint: Proba a axustar o termo de busca
+  showInFolder: Mostrar no cartafol
   sort: Ordenar
   sortDateDesc: Máis recentes primeiro
   sortDateAsc: Máis antigas primeiro
@@ -1832,10 +1839,10 @@ server:
   versionHint: De Minecraft Versie Om Te Pingen
   worldPreserve: Conservar mundo de destino
 serverStatus:
-  nohost: §4Kan host niet vinden!
+  nohost: Kan host niet vinden!
   ping: Pingen...
-  refuse: §4Server weigerde!
-  timeout: §4Verbind server time-out!
+  refuse: Server weigerde!
+  timeout: Verbind server time-out!
 agent:
   accessRequiredHint: Subscríbete a XMCL para usar o axente integrado ou configura o teu propio provedor de IA nos axustes.
   subscribeXmcl: Subscribirse a XMCL
@@ -1956,19 +1963,22 @@ setting:
   backgroundVideoDescription: Selecteer of wis video
   backgroundVideoUrl: Video URL
   backgroundVideoUrlPlaceholder: Voer HTTP/HTTPS URL in voor video
-  backgroundVideoVolume: volume
-  backgroundVideoVolumeDescription: sleep om volume aan te passen
-  browseRoot: Bladeren
+  backgroundVideoVolume: Volume do vídeo
+  backgroundVideoVolumeDescription: Arrastra para axustar o volume do vídeo
+  changeRootLocation: Cambiar
   checkUpdate: Controleer Update
   colorTheme:
-    appBarColor: App Balk
+    appBarColor: Cor da barra de aplicacións
+    borderColor: Cor do bordo
     backgroundColor: Achtergrondkleur
     cardColor: Kaartkleur
+    dialogColor: Cor da xanela de diálogo
+    fontColor: Cor da tipografía
     description: Verander de kleuren in het thema
     errorColor: Foutkleur
     name: Themakleur en Vervaging
     primaryColor: Primaire Kleur
-    sideBarColor: Zijbalk
+    sideBarColor: Cor da barra lateral
     warningColor: Waarschuwingskleur
   darkTheme: Thema
   darkThemeDescription: Kies tussen donker of licht thema
@@ -2023,11 +2033,13 @@ setting:
     focus: Focus Lay-out
   layoutDescription: Kies je favoriete interfacestijl
   layoutTitle: Interface Lay-out
+  expandNewInstances: 'Abrir as novas instancias na vista ampliada'
+  expandNewInstancesDescription: 'As novas instancias ábrense co panel ampliado. Os deseños das instancias existentes non cambian.'
   linuxEnableDedicatedGPUOptimization: Toewijzing van een toegewijde grafische processor
   linuxEnableDedicatedGPUOptimizationDescription: Deze optie wijst een toegewijde GPU toe aan het Minecraft-proces.
   linuxTitlebar: Native titelbalk
   linuxTitlebarDescription: Gebruik native linux titelbalk voor launcher
-  location: Opslaglocatie
+  location: Localización de almacenamento
   manualUpdateHint: De versie kan niet automatisch worden bijgewerkt. Download de launcher opnieuw van de officiële website!
   maunalUpdateHint: De versie kan niet automatisch worden bijgewerkt. Download de launcher opnieuw van de website!
   maxSockets: Per Host
@@ -2060,13 +2072,15 @@ setting:
   resetAllSettingsSuccess: Alle instellingen zijn gereset. De launcher zal herstarten.
   resetSettingsError: 'Fout bij het resetten van instellingen: {error}'
   resetToDefault: Reset naar Standaard
+  resetTheme: Restablecer o tema
+  resetThemeConfirm: Restablecer as cores e os axustes de desenfoque do tema aos seus valores predeterminados? Os demais axustes do tema non cambiarán.
   select: Selecteren
   settingsExported: Instellingen succesvol geëxporteerd
   settingsImportError: Importeren instellingen mislukt. Controleer het bestandsformaat.
   settingsImported: Instellingen succesvol geïmporteerd
   settingsReloadHint: De launcher zal opnieuw starten om alle instellingen toe te passen.
   showNewsHeader: Toon Nieuws showcase
-  showRoot: Tonen
+  showRootLocation: Mostrar
   sidebarAlign: Zijbalk Uitlijning
   sidebarAutoHide: Auto-verberg Zijbalk
   sidebarAutoHideHint: Verberg zijbalk automatisch en toon bij hover
@@ -2076,6 +2090,73 @@ setting:
   sidebarScale: Zijbalk Schaal
   sidebarStyle: Zijbalk Stijl
   sidebarStyleHint: Kies tussen klassiek en modern notch ontwerp
+  sidebarTabLayout: Deseño
+  sidebarTabItems: Elementos e orde
+  sidebarTabTools: Ferramentas adicionais
+  sidebarPosLeft: Esquerda
+  sidebarPosRight: Dereita
+  sidebarPosTop: Arriba
+  sidebarPosBottom: Abaixo
+  sidebarIconShape: Forma das iconas
+  sidebarShapeRounded: Redondeada
+  sidebarShapeCircle: Círculo
+  sidebarShapeSquare: Cadrada
+  sidebarCompact: Modo compacto
+  sidebarCompactHint: Usar unha barra lateral máis estreita con menos espazo entre iconas
+  sidebarShowDividers: Amosar separadores
+  sidebarShowDividersHint: Amosar liñas separadoras entre as seccións da barra lateral
+  sidebarShowInstances: Amosar lista de instancias
+  sidebarShowInstancesHint: Amosar as túas instancias e cartafoles directamente dentro da barra lateral
+  sidebarShowAddInstance: Amosar botón de engadir instancia
+  sidebarShowAddInstanceHint: Amosar o botón rápido para crear instancia (+) na barra lateral
+  sidebarNotchStyle: Estilo de ancoraxe do Notch
+  sidebarNotchFloating: Flotante
+  sidebarNotchAttached: Acoplado ao bordo
+  sidebarNotchShowTrigger: Amosar indicador de bordo
+  sidebarNotchShowTriggerHint: Amosar unha pílula sutil no bordo cando a barra lateral Notch está oculta
+  sidebarNotchHideDelay: Atraso de ocultación automática
+  sidebarNotchMaxInstances: Instancias visibles
+  sidebarAlwaysVisible: Sempre visible
+  sidebarDragHint: Arrastra elementos aquí ou directamente na barra lateral para reordenalos ou movelos entre seccións. Configuración mantense sempre visible.
+  sidebarDragNotchHint: Arrastra para mover libremente ou solta preto dun bordo para acoplar
+  sidebarSectionTop: Sección superior
+  sidebarSectionBottom: Sección inferior
+  sidebarMoveUp: Subir
+  sidebarMoveDown: Baixar
+  sidebarSwapSection: Mover á outra sección
+  sidebarHideItem: Ocultar da barra lateral
+  sidebarCustomize: Personalizar barra lateral
+  sidebarLockLayout: Bloquear deseño
+  sidebarUnlockLayout: Desbloquear deseño
+  sidebarLayoutLocked: Deseño bloqueado
+  sidebarLayoutUnlocked: Arrastrar e soltar activo
+  sidebarFlipOrientation: Inverter orientación
+  sidebarDockToEdge: Acoplar ao bordo
+  sidebarIconSize: Tamaño das iconas
+  sidebarItemGap: Espazado entre iconas
+  sidebarCornerRadius: Radio das esquinas
+  sidebarIndicatorStyle: Indicador activo
+  sidebarIndicatorPill: Pílula
+  sidebarIndicatorGlow: Brillo
+  sidebarIndicatorBar: Barra de bordo
+  sidebarIndicatorNone: Ningún
+  sidebarHoverEffect: Animación ao pasar o rato
+  sidebarHoverNone: Ningunha
+  sidebarHoverScale: Zoom
+  sidebarHoverLift: Elevar
+  sidebarShowBorder: Bordo de cristal
+  sidebarShowBorderHint: Engade un sutil bordo translúcido arredor da barra lateral
+  sidebarAutoHideShortcutHint: Ocultar automaticamente cando non está o rato enriba (Alt+S para asomar)
+  sidebarExport: Exportar
+  sidebarExportCopied: Copiado
+  sidebarImport: Importar
+  sidebarImportPlaceholder: Pega a configuración JSON exportada da barra lateral...
+  sidebarImportHint: Pega unha configuración JSON exportada previamente para aplicala
+  sidebarImportInvalid: Configuración JSON da barra lateral non válida
+  sidebarImportApply: Aplicar
+  sidebarCategoryAll: Todo
+  sidebarCategoryInstance: Instancia
+  sidebarCategoryUtility: Utilidades
   streamerMode: Streaming Modus
   streamerModeDescription: Dit verbergt je privégegevens zoals e-mail in launcher.
   theme:
@@ -2154,8 +2235,8 @@ setting:
   appImageSelfMode: Xestionado por XMCL (eu controlo esta AppImage)
   appImageAutoDownload: Descargar actualizacións automaticamente
   appImageAutoInstall: Instalar actualizacións descargadas ao saír
-  appImageExternalUpdateHint: Se se instalou a través de Shelly ou outro xestor, actualice alí e manteña o modo externo. En caso contrario, substitúa a AppImage vostede mesmo na súa ruta existente. XMCL non descarga nin instala actualizacións en modo externo.
-  appImageSelfUpdateHint: Elixa autoxestionado só para unha AppImage que xestione vostede mesmo. As actualizacións integradas requiren unha ruta absoluta sen número de versión no nome do ficheiro (ex. xmcl.AppImage). Se contén unha versión como 0.73.0, saia de XMCL e renomee o ficheiro.
+  appImageExternalUpdateHint: Se se instalou mediante un xestor de aplicacións, actualice desde el e manteña o modo externo. En caso contrario, substitúa vostede mesmo a AppImage na súa ruta actual. No modo externo, XMCL non descarga nin instala actualizacións e non modifica os rexistros do xestor de aplicacións nin as entradas do escritorio.
+  appImageSelfUpdateHint: Escolla a autoxestión só para unha AppImage que xestione vostede mesmo, non un xestor de aplicacións. As actualizacións integradas requiren unha ruta absoluta á AppImage sen número de versión no nome do ficheiro (por exemplo xmcl.AppImage). Se o nome contén unha versión como 0.73.0, peche XMCL, renomee vostede mesmo o ficheiro, actualice a súa entrada do escritorio para usar esa ruta estable e inicie de novo a aplicación. Ata entón as actualizacións serán manuais. XMCL non renomeará os ficheiros por vostede. Despois de cambiar de modo, comprobe de novo se hai actualizacións.
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling
@@ -2222,6 +2303,8 @@ shaderPack:
     writtenTo: "Creouse {file} en {dir} con {count} traducións novas"
     disclosure: "Ao comezar, enviaranse as entradas de idioma que faltan do paquete de shaders ao teu provedor de IA configurado. O orixinal permanece sen cambios. Selecciona o ZIP traducido no xogo para usalo. Traducir de novo sobrescribe a copia co mesmo nome."
 shared:
+  collapse: Contraer
+  expand: Expandir
   defaultOption: Predeterminado
   close: Pechar
   pressKeyCombination: Preme unha combinación de teclas...
@@ -2254,6 +2337,7 @@ shared:
   search: Busca
   select: "Seleccionar"
   server: Server
+  showInFolder: Mostrar no cartafol
   skipForNow: Sla voor nu over
   upgrade: Bijwerken
   'yes': Ja
@@ -2311,6 +2395,8 @@ task:
     queued: In wachtrij
     running: Lopende verbinding
     size: totaal aantal
+    hosts: Hosts de conexión
+    speed: Velocidade
   connections: Netwerkverbindingen
   empty: Geen Lopende Taken
   failed: Mislukt
@@ -2683,12 +2769,12 @@ gamepad:
 bigPicture:
   title: Big Picture Mode
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
+  enter: Entrar no modo Big Picture
   exit: Exit Big Picture
   launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
+  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
   autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
+  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
   library: Library
   discover: Discover
   multiplayer: Multiplayer
@@ -2902,8 +2988,8 @@ resourceError:
   body: Non se puido analizar "{path}" ({code}). O ficheiro pode estar danado, bloqueado ou incompleto. Tenta descargalo de novo ou eliminalo.
   title: Non se pode ler {file}
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

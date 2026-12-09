@@ -99,13 +99,13 @@
       v-else
       data-testid="base-setting-bedrock-available"
       class="max-h-[280px] overflow-auto rounded-lg"
-      style="border: 1px solid rgba(var(--v-theme-on-surface), 0.12)"
+      style="border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.12))"
     >
       <div
         v-for="version in filteredAvailable"
         :key="version.version"
         class="flex items-center gap-2 px-3 py-1.5"
-        style="border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08)"
+        style="border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08))"
       >
         <span class="font-mono">{{ version.version }}</span>
         <v-chip v-if="version.type !== 'release'" size="x-small" label>

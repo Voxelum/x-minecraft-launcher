@@ -7,7 +7,7 @@
   >
     <div class="bp-subpage-card !m-0 !p-0 h-[85vh] flex flex-col overflow-hidden relative">
       <!-- Header -->
-      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 flex-shrink-0 bg-white/5">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--color-border)] flex-shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
             <v-icon color="primary" size="24">settings</v-icon>
@@ -28,7 +28,7 @@
       </div>
 
       <!-- Instance Folder Strip -->
-      <div class="px-6 py-3 border-b border-white/10 bg-white/[0.03] flex items-center justify-between gap-4 flex-wrap flex-shrink-0">
+      <div class="px-4 py-2 border-b border-[var(--color-border)] flex items-center justify-between gap-4 flex-wrap flex-shrink-0">
         <div class="flex items-center gap-3">
           <div
             class="w-8 h-8 rounded-lg flex items-center justify-center"
@@ -51,7 +51,7 @@
         <!-- Folder Actions -->
         <div class="flex items-center gap-2 flex-wrap">
           <!-- Folder Selector Menu -->
-          <v-menu location="bottom end">
+          <v-menu location="bottom end" content-class="dialog-themed-menu">
             <template #activator="{ props: menuProps }">
               <button
                 type="button"
@@ -64,14 +64,14 @@
                 <v-icon size="14">arrow_drop_down</v-icon>
               </button>
             </template>
-            <v-list density="compact" class="bg-[#141a29] text-white rounded-xl border border-white/15 min-w-[220px] shadow-2xl">
+            <v-list density="compact" class="rounded-xl min-w-[220px] shadow-2xl">
               <v-list-item
                 :title="t('bigPicture.folderNone')"
                 prepend-icon="folder_off"
                 data-gamepad-focusable
                 @click="onRemoveFromFolder"
               />
-              <v-divider class="my-1 border-white/10" />
+              <v-divider class="my-1" />
               <v-list-item
                 v-for="g in existingGroups"
                 :key="g.id"
@@ -83,7 +83,7 @@
                   <v-icon size="18" :style="g.color ? { color: getBaseColor(g.color) } : {}">folder</v-icon>
                 </template>
               </v-list-item>
-              <v-divider class="my-1 border-white/10" />
+              <v-divider class="my-1" />
               <v-list-item
                 :title="t('bigPicture.createFolder')"
                 prepend-icon="create_new_folder"
@@ -122,7 +122,7 @@
       </div>
 
       <!-- Settings Content -->
-      <div class="flex-1 overflow-hidden relative bg-black/20">
+      <div class="bp-settings-content flex-1 min-h-0 overflow-hidden relative">
         <BaseSetting />
       </div>
     </div>
@@ -169,7 +169,7 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10 mt-2">
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-[var(--color-border)]">
           <button
             type="button"
             class="bp-sec-btn !px-5 !py-2.5 text-sm"
@@ -233,7 +233,7 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10 mt-2">
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-[var(--color-border)]">
           <button
             type="button"
             class="bp-sec-btn !px-5 !py-2.5 text-sm"
@@ -369,3 +369,36 @@ function onConfirmCreateFolder() {
   notify({ level: 'success', title: `${t('bigPicture.createFolder')}: ${name}` })
 }
 </script>
+
+<style scoped>
+.bp-settings-content :deep(.base-setting-layout) {
+  padding: 16px 0 16px 24px;
+}
+
+.bp-settings-content :deep(.base-setting-scroll) {
+  padding: 0 20px 16px 0;
+}
+
+.bp-settings-content :deep(.surface-card-subsection),
+.bp-settings-content :deep(.base-setting-sidebar),
+.bp-settings-content :deep(.base-setting-tabs) {
+  background-color: var(--color-dialog-bg, var(--color-card-bg, var(--surface-bg))) !important;
+  -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, var(--surface-blur)))) !important;
+  backdrop-filter: blur(var(--blur-dialog, var(--blur-card, var(--surface-blur)))) !important;
+}
+
+.bp-settings-content :deep(.base-setting-scroll::-webkit-scrollbar) {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .bp-settings-content :deep(.base-setting-layout) {
+    padding: 16px 16px 0;
+  }
+
+  .bp-settings-content :deep(.base-setting-scroll) {
+    min-height: 0;
+    padding: 16px 0;
+  }
+}
+</style>

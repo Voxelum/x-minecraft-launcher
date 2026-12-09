@@ -116,7 +116,7 @@ const details = computed(() => {
   align-items: start;
   gap: 9px;
   padding: 10px 12px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.14);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.14));
   border-left: 3px solid rgba(var(--v-theme-on-surface), 0.35);
   border-radius: 8px;
   background: rgba(var(--v-theme-surface), 0.82);

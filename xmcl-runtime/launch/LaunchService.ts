@@ -9,7 +9,6 @@ import vbTextContent from 'create-desktop-shortcuts/src/windows.vbs'
 import { randomUUID } from 'crypto'
 import { constants, existsSync } from 'fs'
 import { access, stat, writeFile } from 'fs-extra'
-import { EOL } from 'os'
 import { basename, dirname, join } from 'path'
 import { Readable } from 'stream'
 import { finished } from 'stream/promises'
@@ -585,25 +584,26 @@ export class LaunchService extends AbstractService implements ILaunchService {
 
         let encoding = undefined as string | undefined
         const processError = async (buf: Buffer) => {
+          const index = errorLogs.push('') - 1
           if (!encoding) {
             encoding = await this.encoder.guessEncodingByBuffer(buf).catch(e => UTF8) || UTF8
           }
           const result = await this.encoder.decode(buf, encoding)
           appendLaunchOutput('stderr', result)
           this.emit('minecraft-stderr', { pid: process.pid, stderr: result })
-          const lines = result.split(EOL)
-          errorLogs.push(...lines)
+          errorLogs[index] = result
           this.warn(result)
         }
         const processLog = async (buf: Buffer) => {
+          const index = processData.ready ? -1 : stdLogs.push('') - 1
           if (!encoding) {
             encoding = await this.encoder.guessEncodingByBuffer(buf).catch(e => UTF8) || UTF8
           }
           const result = await this.encoder.decode(buf, encoding)
           appendLaunchOutput('stdout', result)
           this.emit('minecraft-stdout', { pid: process.pid, stdout: result })
-          if (!processData.ready) {
-            stdLogs.push(...result.split(EOL))
+          if (!processData.ready && index !== -1) {
+            stdLogs[index] = result
           }
         }
 
@@ -643,8 +643,8 @@ export class LaunchService extends AbstractService implements ILaunchService {
           exited = true
           if (pendingLogChunks === 0) logsDrained.resolve()
           void logsDrained.promise.then(async () => {
-            const errorLog = errorLogs.join('\n');
-            const stdLog = stdLogs.join('\n')
+            const errorLog = errorLogs.join('')
+            const stdLog = stdLogs.join('')
             for (const plugin of this.middlewares) {
               try {
                 plugin.onAfterLaunch?.({ code, signal, crashReport, crashReportLocation, errorLog }, options, { version, options: launchOptions, side } as any, context)

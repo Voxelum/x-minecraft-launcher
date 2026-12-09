@@ -46,24 +46,24 @@ askAICrash:
   setupAgent: SET UP AI HALPR
 authProfileAddedNotification: AUTH PROFILE {name} ADDED
 bedrock:
-  installBedrockVersion: Downloading Bedrock {version}
-  versionsTitle: Version manager
-  versionsHint: Download multiple Bedrock versions from Microsoft's servers and switch between them. Windows can register only one version at a time.
-  versionsError: Failed to load the version list. Check your network and try again.
-  channel: Channel
-  channelRelease: Release
-  channelBeta: Beta
-  channelPreview: Preview
-  active: Active
-  play: Play
-  download: Download
-  installedTag: Installed
-  developerModeRequired: Registering a downloaded version requires Windows Developer Mode.
-  enableDeveloperMode: Enable Developer Mode
-  enableDeveloperModeFailed: Failed to enable Developer Mode
-  downloadFailed: Failed to download Bedrock {version}
-  launchFailed: Failed to launch this Bedrock version
-  removeFailed: Failed to remove Bedrock {version}
+  installBedrockVersion: DOWNLOADING BEDROCK {version}
+  versionsTitle: VERSION MANAGER
+  versionsHint: DOWNLOAD MULTIPLE BEDROCK VERSIONS FROM MICROSOFT'S SERVERS AND SWITCH BETWEEN THEM. WINDOWS CAN REGISTER ONLY ONE VERSION AT A TIME.
+  versionsError: FAILED TO LOAD THE VERSION LIST. CHECK YOUR NETWORK AND TRY AGAIN.
+  channel: CHANNEL
+  channelRelease: RELEASE
+  channelBeta: BETA
+  channelPreview: PREVIEW
+  active: ACTIVE
+  play: PLAY
+  download: DOWNLOAD
+  installedTag: INSTALLED
+  developerModeRequired: REGISTERING A DOWNLOADED VERSION REQUIRES WINDOWS DEVELOPER MODE.
+  enableDeveloperMode: ENABLE DEVELOPER MODE
+  enableDeveloperModeFailed: FAILED TO ENABLE DEVELOPER MODE
+  downloadFailed: FAILED TO DOWNLOAD BEDROCK {version}
+  launchFailed: FAILED TO LAUNCH THIS BEDROCK VERSION
+  removeFailed: FAILED TO REMOVE BEDROCK {version}
   description: MINECWAFT BEDROCK EDISHUN IZ INSTALLED N LAUNCHED THRU MICROSOFT STORE. U NEED 2 OWN BEDROCK ON UR MICROSOFT AKKOUNT.
   install: GIT FROM MICROSOFT STORE
   installFailed: FAILED 2 OPEN MICROSOFT STORE
@@ -72,132 +72,132 @@ bedrock:
   licenseRequired: SIGN IN WIT MICROSOFT AKKOUNT DAT OWNZ MINECWAFT 2 INSTALL N PLAY BEDROCK EDISHUN.
   refresh: REFRESH
 backup:
-  title: Backup & Restorez
-  description: Back up and restore your settings, collections, themes, and game instances
-  launcherData: Launcher Data
-  includeSettingsTitle: Launcher Settings
-  includeSettingsHint: General preferences, language, developer mode, and appearance settings
-  includeCollectionsTitle: Saved Collections
-  includeCollectionsHint: Launcher-managed mod and resource collections
-  includeThemesTitle: Custom Themes & Media
-  includeThemesHint: Theme colors, custom CSS styles, and background media
-  instances: Instances
-  selectAll: Select All
-  deselectAll: Deselect All
-  instanceDataOptions: Instance Data Options
-  includeConfigs: Configs & Options
-  includeSaves: Saves (Worlds)
-  includeResourcePacks: Resource Packs
-  includeShaderPacks: Shader Packs
-  modsMode: Mods
-  modsFull: Full files (.jar)
-  modsListOnly: Mod list only (lightweight)
-  modsNone: Exclude mods
-  noInstancesFound: No instances found in launcher.
-  excludeLibrariesNotice: Core library files, Minecraft assets, and temporary caches are excluded automatically to keep the archive compact. They will be downloaded automatically when launched.
-  create: Mek Backup
-  createTitle: Create XMCL Backup Archive
-  saveDialogTitle: Save XMCL Backup Archive
-  fileFilterName: XMCL Backup Archive (*.xmclbackup, *.zip)
-  createError: Failed to create backup
-  loadManifestError: Failed to read backup archive
-  restore: Bring Bak
-  restoreTitle: Restore from Backup
-  preparing: Preparing...
-  workingTitle: Creating Backup Archive...
-  restoringTitle: Restoring from Backup...
-  elapsedTime: Elapsed
-  remainingTime: Estimated remaining
-  calculatingRemaining: Calculating...
-  lessThanMinute: < 1 min
+  title: BACKUP & RESTOREZ
+  description: BACK UP AND RESTORE YOUR SETTINGS, COLLECTIONS, THEMES, AND GAME INSTANCES
+  launcherData: LAUNCHER DATA
+  includeSettingsTitle: LAUNCHER SETTINGS
+  includeSettingsHint: GENERAL PREFERENCES, LANGUAGE, DEVELOPER MODE, AND APPEARANCE SETTINGS
+  includeCollectionsTitle: SAVED COLLECTIONS
+  includeCollectionsHint: LAUNCHER-MANAGED MOD AND RESOURCE COLLECTIONS
+  includeThemesTitle: CUSTOM THEMES & MEDIA
+  includeThemesHint: THEME COLORS, CUSTOM CSS STYLES, AND BACKGROUND MEDIA
+  instances: INSTANCES
+  selectAll: SELECT ALL
+  deselectAll: DESELECT ALL
+  instanceDataOptions: INSTANCE DATA OPTIONS
+  includeConfigs: CONFIGS & OPTIONS
+  includeSaves: SAVES (WORLDS)
+  includeResourcePacks: RESOURCE PACKS
+  includeShaderPacks: SHADER PACKS
+  modsMode: MODS
+  modsFull: FULL FILES (.jar)
+  modsListOnly: MOD LIST ONLY (LIGHTWEIGHT)
+  modsNone: EXCLUDE MODS
+  noInstancesFound: NO INSTANCES FOUND IN LAUNCHER.
+  excludeLibrariesNotice: CORE LIBRARY FILES, MINECRAFT ASSETS, AND TEMPORARY CACHES ARE EXCLUDED AUTOMATICALLY TO KEEP THE ARCHIVE COMPACT. THEY WILL BE DOWNLOADED AUTOMATICALLY WHEN LAUNCHED.
+  create: MEK BACKUP
+  createTitle: CREATE XMCL BACKUP ARCHIVE
+  saveDialogTitle: SAVE XMCL BACKUP ARCHIVE
+  fileFilterName: XMCL BACKUP ARCHIVE (*.xmclbackup, *.zip)
+  createError: FAILED TO CREATE BACKUP
+  loadManifestError: FAILED TO READ BACKUP ARCHIVE
+  restore: BRING BAK
+  restoreTitle: RESTORE FROM BACKUP
+  preparing: PREPARING...
+  workingTitle: CREATING BACKUP ARCHIVE...
+  restoringTitle: RESTORING FROM BACKUP...
+  elapsedTime: ELAPSED
+  remainingTime: ESTIMATED REMAINING
+  calculatingRemaining: CALCULATING...
+  lessThanMinute: < 1 MIN
   itemsProgress: '{current}/{total}'
-  savesCategory: Saves
-  modsCategory: Mods
-  resourcePacksCategory: Resource Packs
-  shaderPacksCategory: Shader Packs
-  configsCategory: Configs
-  activityLog: Activity Log
-  copyLog: Copy Log
-  copiedLog: Log copied to clipboard
-  openFolder: Show in Folder
-  done: Done
-  backupDone: Backup Complete!
-  backupDoneHint: Your backup archive has been created and verified.
-  restoreDone: Restore Complete!
-  restoreDoneHint: All selected data and instances have been restored successfully.
-  timeTaken: 'Time taken: {time}'
-  destinationFile: 'Saved to: {path}'
-  stagePreparing: Preparing
-  stageSettings: Launcher Settings
-  stageCollections: Saved Collections
-  stageThemes: Themes & Media
-  stageInstances: Game Instances
-  stageCompressing: Compressing Archive
-  stageComplete: Complete
-  stageLabel: 'Stage: {stage}'
-  searchInstancesPlaceholder: Search instances by name or version...
-  selectBackupFilePrompt: Select a backup archive to restore
-  selectBackupFileDescription: Choose a .xmclbackup or .zip file containing your saved XMCL data and instances.
-  selectFile: Choose File
-  selectBackupFileTitle: Open XMCL Backup Archive
-  createdOn: Created on {date}
-  changeFile: Change File
-  dataToRestore: Data to Restore
-  restoreSettings: Restore Settings
-  restoreSettingsHint: Overwrite current launcher preferences with the backup copy
-  restoreCollections: Restore Collections
-  restoreCollectionsHint: Import and merge saved collections into the launcher
-  restoreThemes: Restore Themes & Media
-  restoreThemesHint: Reinstall themes, custom CSS, and background media
-  noLauncherDataInBackup: No launcher settings or themes found in this backup archive.
-  conflictStrategyTitle: Instance Name Conflict Handling
-  conflictRename: Keep existing and rename restored instance (e.g. name-restored)
-  conflictOverwrite: Overwrite existing instance files
-  conflictSkip: Skip instances that already exist on disk
-  restoreError: Failed to restore backup
-  restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
-  restoreFailedCategory: Failed to restore {category}
-  instancesSkipped: Skipped {count} already existing instance(s)
-  instancesFailed: Failed to restore {count} instance(s)
-  createBackupTitle: Create Backup
-  createBackupDescription: Save your launcher settings, collections, custom themes, and instances to a single portable archive file.
-  restoreBackupTitle: Restore Backup
-  restoreBackupDescription: Restore settings, themes, collections, or game instances from a previously saved backup archive.
-  portableArchiveNoticeTitle: Portable Single-File Backups
-  portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
-  autoBackupTitle: Sneaky Background Auto-Backup
-  autoBackupDescription: Automatikally savin ur favrit instances in teh background
-  autoBackupStatusRunning: Backing up...
-  autoBackupStatusEnabled: Active
-  autoBackupStatusDisabled: Disabled
-  autoBackupRunNow: Do It Meow
-  autoBackupLastRun: Last auto-backup
-  autoBackupNeverRun: Never
-  selectedCount: '{selected} / {total} selected'
-  autoBackupSelectInstances: Instances to Auto-Backup (Select one or more)
-  searchInstances: Search instances...
-  autoBackupInterval: Backup Frequency
-  autoBackupRetention: Backup Retention
-  autoBackupDestination: Auto-Backup Folder
-  browse: Browse
-  autoBackupContentLabel: Content to Include in Background Backups
-  instanceSaves: Worlds & Saves
-  instanceConfigs: Configs & Options
-  instanceMods: Mods
-  instanceResourcePacks: Resource Packs
-  instanceShaderPacks: Shader Packs
-  launcherSettings: Launcher Settings
-  autoBackupHistoryTitle: Recent Auto-Backups
-  autoBackupError: Auto-backup failed
-  interval30m: Every 30 minutes
-  interval1h: Every 1 hour
-  interval2h: Every 2 hours
-  interval4h: Every 4 hours
-  interval6h: Every 6 hours
-  interval12h: Every 12 hours
-  interval24h: Every 24 hours
-  keepCount: Keep last {count} backups
+  savesCategory: SAVES
+  modsCategory: MODS
+  resourcePacksCategory: RESOURCE PACKS
+  shaderPacksCategory: SHADER PACKS
+  configsCategory: CONFIGS
+  activityLog: ACTIVITY LOG
+  copyLog: COPY LOG
+  copiedLog: LOG COPIED TO CLIPBOARD
+  openFolder: SHOW IN FOLDER
+  done: DONE
+  backupDone: BACKUP COMPLETE!
+  backupDoneHint: YOUR BACKUP ARCHIVE HAS BEEN CREATED AND VERIFIED.
+  restoreDone: RESTORE COMPLETE!
+  restoreDoneHint: ALL SELECTED DATA AND INSTANCES HAVE BEEN RESTORED SUCCESSFULLY.
+  timeTaken: 'TIME TAKEN: {time}'
+  destinationFile: 'SAVED TO: {path}'
+  stagePreparing: PREPARING
+  stageSettings: LAUNCHER SETTINGS
+  stageCollections: SAVED COLLECTIONS
+  stageThemes: THEMES & MEDIA
+  stageInstances: GAME INSTANCES
+  stageCompressing: COMPRESSING ARCHIVE
+  stageComplete: COMPLETE
+  stageLabel: 'STAGE: {stage}'
+  searchInstancesPlaceholder: SEARCH INSTANCES BY NAME OR VERSION...
+  selectBackupFilePrompt: SELECT A BACKUP ARCHIVE TO RESTORE
+  selectBackupFileDescription: CHOOSE A .xmclbackup OR .zip FILE CONTAINING YOUR SAVED XMCL DATA AND INSTANCES.
+  selectFile: CHOOSE FILE
+  selectBackupFileTitle: OPEN XMCL BACKUP ARCHIVE
+  createdOn: CREATED ON {date}
+  changeFile: CHANGE FILE
+  dataToRestore: DATA TO RESTORE
+  restoreSettings: RESTORE SETTINGS
+  restoreSettingsHint: OVERWRITE CURRENT LAUNCHER PREFERENCES WITH THE BACKUP COPY
+  restoreCollections: RESTORE COLLECTIONS
+  restoreCollectionsHint: IMPORT AND MERGE SAVED COLLECTIONS INTO THE LAUNCHER
+  restoreThemes: RESTORE THEMES & MEDIA
+  restoreThemesHint: REINSTALL THEMES, CUSTOM CSS, AND BACKGROUND MEDIA
+  noLauncherDataInBackup: NO LAUNCHER SETTINGS OR THEMES FOUND IN THIS BACKUP ARCHIVE.
+  conflictStrategyTitle: INSTANCE NAME CONFLICT HANDLING
+  conflictRename: KEEP EXISTING AND RENAME RESTORED INSTANCE (E.G. NAME-RESTORED)
+  conflictOverwrite: OVERWRITE EXISTING INSTANCE FILES
+  conflictSkip: SKIP INSTANCES THAT ALREADY EXIST ON DISK
+  restoreError: FAILED TO RESTORE BACKUP
+  restorePartialTitle: RESTORE COMPLETED WITH WARNINGS
+  restorePartialHint: SOME COMPONENTS OR INSTANCES COULD NOT BE RESTORED. CHECK THE ACTIVITY LOG FOR DETAILS.
+  restoreFailedCategory: FAILED TO RESTORE {category}
+  instancesSkipped: SKIPPED {count} ALREADY EXISTING INSTANCE(S)
+  instancesFailed: FAILED TO RESTORE {count} INSTANCE(S)
+  createBackupTitle: CREATE BACKUP
+  createBackupDescription: SAVE YOUR LAUNCHER SETTINGS, COLLECTIONS, CUSTOM THEMES, AND INSTANCES TO A SINGLE PORTABLE ARCHIVE FILE.
+  restoreBackupTitle: RESTORE BACKUP
+  restoreBackupDescription: RESTORE SETTINGS, THEMES, COLLECTIONS, OR GAME INSTANCES FROM A PREVIOUSLY SAVED BACKUP ARCHIVE.
+  portableArchiveNoticeTitle: PORTABLE SINGLE-FILE BACKUPS
+  portableArchiveNoticeDescription: BACKUPS ARE SAVED AS SINGLE .xmclbackup ARCHIVES. YOU CAN EASILY KEEP THEM SAFE, COPY THEM TO A USB DRIVE, OR SYNC THEM WITH CLOUD SERVICES LIKE GOOGLE DRIVE OR ONEDRIVE.
+  autoBackupTitle: SNEAKY BACKGROUND AUTO-BACKUP
+  autoBackupDescription: AUTOMATIKALLY SAVIN UR FAVRIT INSTANCES IN TEH BACKGROUND
+  autoBackupStatusRunning: BACKING UP...
+  autoBackupStatusEnabled: ACTIVE
+  autoBackupStatusDisabled: DISABLED
+  autoBackupRunNow: DO IT MEOW
+  autoBackupLastRun: LAST AUTO-BACKUP
+  autoBackupNeverRun: NEVER
+  selectedCount: '{selected} / {total} SELECTED'
+  autoBackupSelectInstances: INSTANCES TO AUTO-BACKUP (SELECT ONE OR MORE)
+  searchInstances: SEARCH INSTANCES...
+  autoBackupInterval: BACKUP FREQUENCY
+  autoBackupRetention: BACKUP RETENTION
+  autoBackupDestination: AUTO-BACKUP FOLDER
+  browse: BROWSE
+  autoBackupContentLabel: CONTENT TO INCLUDE IN BACKGROUND BACKUPS
+  instanceSaves: WORLDS & SAVES
+  instanceConfigs: CONFIGS & OPTIONS
+  instanceMods: MODS
+  instanceResourcePacks: RESOURCE PACKS
+  instanceShaderPacks: SHADER PACKS
+  launcherSettings: LAUNCHER SETTINGS
+  autoBackupHistoryTitle: RECENT AUTO-BACKUPS
+  autoBackupError: AUTO-BACKUP FAILED
+  interval30m: EVERY 30 MINUTES
+  interval1h: EVERY 1 HOUR
+  interval2h: EVERY 2 HOURS
+  interval4h: EVERY 4 HOURS
+  interval6h: EVERY 6 HOURS
+  interval12h: EVERY 12 HOURS
+  interval24h: EVERY 24 HOURS
+  keepCount: KEEP LAST {count} BACKUPS
 baseSetting:
   title: BASE SETTINGZ
   info:
@@ -230,6 +230,7 @@ copyClipboard:
   success: COPY TO CLIPBORD
 create: MAKE
 curseforge:
+  favorites: FAVRITZ
   category: CATEGORY
   createdDate: CREATED DATE
   lastUpdate: LAST UPDAT DATE
@@ -287,13 +288,13 @@ curseforgeCategory:
   Vanilla+: VANILLA+
   World Gen: WORLD MAKR
 dataMigration:
-  apply: APPLY SETTING
-  placeholder: PLZ CLICK HERE TO PICK DIRECTORY
-  setRootCause: U WILL LOSE UR DATA (MAPS, RESOURCE PAKS, MODZ) IF U CLOSE DA LAWNCHER AT THIS PROCESS!
-  setRootDescription: THIS WILL CHANGE DA ROOT DATA FOLDR OF THIS LAUNCHER AN MINECWAFT.
-  setRootTitle: SET TO A NEW STORAGE LOCASHUN
+  apply: START MIGRATION
+  placeholder: PLZ CLICK HERE TO SELECT DIRECTORY
+  setRootCause: U WILL LOSE UR DATA (MAPS, RESOURCE PAKS, MODZ) IF U CLOSE DA LAWNCHER DURING MIGRATION PROCESS!
+  setRootDescription: THIS WILL CHANGE DA STORAGE LOCASHUN OF DA LAUNCHER.
+  setRootTitle: CHANGE STORAGE LOCASHUN
   unknownError: UNKNOWN OOPSIE! PLZ RETRY OR CONTACT DA DEVELOPR!
-  waitReload: MIGRATING DATA. PLZ DONT CLOSE DA LAWNCHER OR U LOSE UR DATA.
+  waitReload: MIGRATING DATA... PLZ DONT CLOSE DA LAWNCHER OR U LOSE UR DATA.
 delete:
   name: DELET {name}
   'no': 'NO'
@@ -338,8 +339,8 @@ diagnosis:
     message: CLICK TO INSTALL THIS VERSHUN
     name: TEH VERSHUN {version} IS NOT INSTALLED!
   unresolvedFiles:
-    description: '{count} fil cudnt b rezolvd durin install | {count} filez cudnt b rezolvd durin install'
-    title: Unrezolvd Filez
+    description: '{count} FIL CUDNT B REZOLVD DURIN INSTALL | {count} FILEZ CUDNT B REZOLVD DURIN INSTALL'
+    title: UNREZOLVD FILEZ
   unzipFileNotFound:
     description: CANNOT FIND {file}
     title: MODPACK FILE NOT FOUND
@@ -353,7 +354,7 @@ disk:
   used: USED
 downloadCount: '{count} DOWNLODS'
 downloadUpdate:
-  name: Downloadz Updaet {version}
+  name: DOWNLOADZ UPDAET {version}
 duration:
   day: '{duration} DAY | {duration} DAYZ'
   hour: '{duration} HOUR | {duration} HOURZ'
@@ -416,20 +417,20 @@ command:
   instance:
     launch:
       title: LAUNCH INSTANCEZ
-      description: Launch a Minecraft instance
+      description: LAUNCH A MINECRAFT INSTANCE
     create:
       title: MAEK NEW INSTANCEZ
-      description: Create a new instance
+      description: CREATE A NEW INSTANCE
     delete:
       title: DELETEZ INSTANCEZ
-      description: Delete an existing instance
+      description: DELETE AN EXISTING INSTANCE
   user:
     login:
       title: LOG IN USERZ
-      description: Log in to your account
+      description: LOG IN TO YOUR ACCOUNT
     refresh:
       title: REFRESHEZ USERZ
-      description: Refresh user session
+      description: REFRESH USER SESSION
 commandPalette:
   placeholder: SEARCH COMMANDZ, INSTANCEZ, MODZ…
   commands: COMMANDZ
@@ -484,6 +485,7 @@ gameType:
   survival: SURVIVUL MODE
 help: HALP
 home: HOME
+import: IMPORT
 importModpack:
   fromFileSubtitle: PICK A .zip OR .mrpack FILE
   fromUrl: FROM LINK / URL...
@@ -492,7 +494,7 @@ importModpack:
   invalidUrl: PLZ GIV VALID URL (http:// OR https://)
   selectVersion: PICK MODPACK VERSHUN
   selectVersionDescription: 'PICK TEH VERSHUN OF {name} TO INSTALL:'
-  pmcProtected: Planet Minecraft IZ GUARDED BY Cloudflare. PLZ COPY DIRECT DOWNLOD OR MIRROR LINK FROM TEH PAGE.
+  pmcProtected: PLANET MINECRAFT IZ GUARDED BY CLOUDFLARE. PLZ COPY DIRECT DOWNLOD OR MIRROR LINK FROM TEH PAGE.
   netdiskTitle: CLOUD DRIVE DOWNLOD
   netdiskDescription: DIS MODPACK VERSHUN LIVES ON AN OUTSIDE CLOUD DRIVE. CLICK BELOW TO OPEN DOWNLOD PAGE IN UR BROWSER, THEN DRAG AN DROP TEH DOWNLOADED .zip OR .mrpack INTO XMCL.
   openNetdisk: OPEN CLOUD DRIVE
@@ -589,11 +591,11 @@ instance:
   vmVar: ENVIRONMENT VARIABLEZ
   vmVarHint: CLICK + BUTTON TO ADD ENVIRONMENT VARIABLEZ
   width: WIDTH
-  envVarKey: Keey
-  envVarValue: Vallue
+  envVarKey: KEEY
+  envVarValue: VALLUE
   envVarKeyPlaceholder: MY_VAR
-  envVarValuePlaceholder: vallue
-  fileApiPlaceholder: Type ur sync URLz heer if u wanna keepz reswurzes synchd
+  envVarValuePlaceholder: VALLUE
+  fileApiPlaceholder: TYPE UR SYNC URLZ HEER IF U WANNA KEEPZ RESWURZES SYNCHD
   deleteHintBedrock: MINECWAFT BEDROCK EDISHUN N ALL ITS DATA WILL B COMPLETELI GONE FROM UR COMPUTAH. U SHUR?
   monitor: FULLSCREEN MONITR
   monitorDefault: DEFAULT (MAIN MONITR)
@@ -609,20 +611,20 @@ instanceAge:
   threeDay: IN THREE DAYZ
   today: TODAY
 instanceAutoGroup:
-  title: "Auto-sort in foldrz"
-  subtitle: "Choos how ur gamez r organized in sidebar & Mah Stuffz"
-  autoRouteTitle: "Auto-sort new gamez on makin / downloadin"
-  autoRouteDescription: "Freshly nommed modpackz will drop rite in da matchin foldr."
-  strategySection: "Groopin Strategiez"
-  byModloader: "By Modloadr"
-  byModloaderDescription: "Groop gamez by Forge, Fabric, NeoForge, Quilt, Vanilla, and Bedrock."
-  byVersion: "By Minecraft Vershun"
-  byVersionDescription: "Groop gamez by relees generashun newest first kthx."
-  bySource: "By Platfurm & Source"
-  bySourceDescription: "Groop gamez by Modrinth, CurseForge, FTB, Serverz, or Custom."
-  active: "Doin It"
-  ungroupAll: "Ungroop All Teh Thingz"
-  sortAllNow: "Sort All Rite Meow"
+  title: 'AUTO-SORT IN FOLDRZ'
+  subtitle: 'CHOOS HOW UR GAMEZ R ORGANIZED IN SIDEBAR & MAH STUFFZ'
+  autoRouteTitle: 'AUTO-SORT NEW GAMEZ ON MAKIN / DOWNLOADIN'
+  autoRouteDescription: 'FRESHLY NOMMED MODPACKZ WILL DROP RITE IN DA MATCHIN FOLDR.'
+  strategySection: 'GROOPIN STRATEGIEZ'
+  byModloader: 'BY MODLOADR'
+  byModloaderDescription: 'GROOP GAMEZ BY FORGE, FABRIC, NEOFORGE, QUILT, VANILLA, AND BEDROCK.'
+  byVersion: 'BY MINECRAFT VERSHUN'
+  byVersionDescription: 'GROOP GAMEZ BY RELEES GENERASHUN NEWEST FIRST KTHX.'
+  bySource: 'BY PLATFURM & SOURCE'
+  bySourceDescription: 'GROOP GAMEZ BY MODRINTH, CURSEFORGE, FTB, SERVERZ, OR CUSTOM.'
+  active: 'DOIN IT'
+  ungroupAll: 'UNGROOP ALL TEH THINGZ'
+  sortAllNow: 'SORT ALL RITE MEOW'
 
 instanceDiscover:
   gameFolder: DISCOVER {count} GAME FOLDRZ
@@ -639,9 +641,9 @@ instanceInstallSkip:
   title: POTENTIAL BAD FILE SOURC
   warning: SOME FILEZ ARE DOWNLODED MULTIPLE TIMES WITH CHECKSUM UNMATCHING. THIS MAY BE DUE TO DA FACT THAT DA ORIGINAL CHECKSUM IS INCORRECT. PLZ CHECK. IF U CONFIRM DA CURREN FILEZ ARE VALID, U CAN SKIP DA VALIDASHUN CHECK.
 instanceLauncher:
-  search: Sniff instncez...
-  showAll: Sho All Instncez
-  title: All Instncez
+  search: SNIFF INSTNCEZ...
+  showAll: SHO ALL INSTNCEZ
+  title: ALL INSTNCEZ
 instanceSetting:
   disableAuthlibInjector: DISABL AUTHLIB INJECTOR
   disableAuthlibInjectorDescription: IF U R USING THIRD-PARTY SKIN SYSTEM. TEH AUTHLIB INJECTOR CAN HALP U TO DISPLAY SKIN IN GAME.
@@ -687,7 +689,7 @@ instances:
   linkSharedFolders: SHARE FOLDERZ AKROSS INSTANCEZ
   linkSharedFoldersHint: MAEK DEEZ FOLDERZ INTO LINKZ TO DA LAUNCHR SHARD FOLDERZ SO DIS INSTANCE SHARE STUFFZ WIF ALL OTHR LINKD INSTANCEZ. DIS NOT A COPY — CHANGEZ IN ONE INSTANCE SHOW UP IN ALL OF DEM. UNCHEKD FOLDERZ STAY PRIVATE TO DIS INSTANCE.
   linkFailed: COULD NOT LINK DA {folder} FOLDR TO DA SHARD FOLDR
-  addPrismDescription: Imprt exsting PrismLauncher instnce.
+  addPrismDescription: IMPRT EXSTING PRISMLAUNCHER INSTNCE.
   instanceCount: '{count} INSTANCEZ'
 items:
   count: '{count} ITEMZ'
@@ -695,11 +697,11 @@ items:
 java:
   allocatedLong: USE DEFAULT SYSTEM JAVA
   allocatedShort: AUTO ALLOCATED
-  importedJava: Outside Java
-  importedJavaHint: Hooman imported frum a file
+  importedJava: OUTSIDE JAVA
+  importedJavaHint: HOOMAN IMPORTED FRUM A FILE
   importFromFile: IMPORT JAVA FROM FILE
-  internalJava: Inside Java
-  internalJavaHint: XMCL put it heer
+  internalJava: INSIDE JAVA
+  internalJavaHint: XMCL PUT IT HEER
   invalid: BAD JAVA LOCASHUN
   location: JAVA LOCASHUN
   maxMemory: MAX MEMRY
@@ -708,23 +710,23 @@ java:
   memoryManual: MANUAL
   memoryUnassigned: UNASSIGN
   minMemory: MIN MEMRY
-  name: Java
+  name: JAVA
   noMemory: DO NOT LIMIT MEMRY USAG
   refresh: REFRESH LOCAL JAVA
   systemMemory: 'SYSTEM FREE MEMRY: {free} / {total}'
-  allocation: Allocaeted
-  autoHint: Min growz wif moar modz; max uzes ur freeshmemz.
-  change: Chaneg
-  locationHint: No Java pikd — uzin systmm defawlt
-  openFolder: Open Java fldr
-  presets: Presetz
+  allocation: ALLOCAETED
+  autoHint: MIN GROWZ WIF MOAR MODZ; MAX UZES UR FREESHMEMZ.
+  change: CHANEG
+  locationHint: NO JAVA PIKD — UZIN SYSTMM DEFAWLT
+  openFolder: OPEN JAVA FLDR
+  presets: PRESETZ
 javaUpdate:
-  title: Java update iz heer
-  description: Newer Java iz heer. Update befor playin?
-  currentVersion: Current vershun
-  newVersion: Available vershun
-  ok: Update nao
-  later: Laterz
+  title: JAVA UPDATE IZ HEER
+  description: NEWER JAVA IZ HEER. UPDATE BEFOR PLAYIN?
+  currentVersion: CURRENT VERSHUN
+  newVersion: AVAILABLE VERSHUN
+  ok: UPDATE NAO
+  later: LATERZ
 labyMod:
   disable: DISABL LABYMOD
   empty: LABYMOD DOES NOT SUPPORT CURREN MINECWAFT
@@ -789,8 +791,8 @@ launchPreExecuteCommandFailed:
   title: PRE-EXECUTE COMMAND FAILED
 launchStatus:
   assigningMemory: ASSIGNING MEMRY
-  checkingJavaUpdate: Lookin fer Java updates
-  confirmingJavaUpdate: Waitin fer u to say yes to Java update
+  checkingJavaUpdate: LOOKIN FER JAVA UPDATES
+  confirmingJavaUpdate: WAITIN FER U TO SAY YES TO JAVA UPDATE
   elyByWarning: ELY.BY AUTHLIB REPLACEMENT IS ENABLED. SOME MINECWAFT VERSHUNS MAY NOT BE COMPATIBLE AN CUD CRASH. U CAN DISABL IT IN INSTANCE SETTINGZ IF ISSUES OCCUR.
   exit: EXIT GAME?
   injectingAuthLib: SETTING UP THIRD-PARTY AUTHLIB
@@ -798,7 +800,7 @@ launchStatus:
   launchingSlow: STILL LAUNCHING... STARTING GRAPHICS ENGINE CAN BE SLOW...
   refreshingUser: REFRESHING USER TOKEN
   spawningProcess: SPAWNING PROCESS
-  updatingJava: Updatin Java
+  updatingJava: UPDATIN JAVA
 launcherUpdate:
   alreadyLatest: UP TO DATE
   installAndQuit: RESTART TO INSTALL
@@ -852,14 +854,14 @@ loginError:
   cyrillicNotAllowed: CYRILLIC CHARS R NOT ALLOWED
   illegalOfflineUsername: USERNAEM MUST B 3-16 CHARS N ONLY ENGLISH LETTERZ, NUMBERZ, N UNDERSCOREZ
   loginMinecraftByXboxRateLimited: MICROSOFT MINECWAFT AUTH SERVICE IZ LIMITIN REQUESTS (HTTP 429). PLZ WAIT A BIT N TRY AGAIN.
-  loginMinecraftByXboxRateLimitedWithRetry: MICROSOFT MINECWAFT AUTH SERVICE IZ SLOWIN DOWN REQUESTS (HTTP 429). PLZ WAIT ~{seconds}s N TRY AGAIN.
+  loginMinecraftByXboxRateLimitedWithRetry: MICROSOFT MINECWAFT AUTH SERVICE IZ SLOWIN DOWN REQUESTS (HTTP 429). PLZ WAIT ~{seconds}S N TRY AGAIN.
   loginMinecraftByXboxServerError: MICROSOFT MINECWAFT AUTH SERVICE GAVE SERVER ERROR (HTTP {status}). DIS IZ DEIR FAULT. PLZ TRY AGAIN IN FEW MINITZ.
   loginMinecraftByXboxStatus: FAILED 2 SWAP XBOX TOKEN 4 MINECWAFT TOKEN (HTTP {status}). MAEK SHUR UR XBOX PROFILE HAZ MINECWAFT, OR TRY AGAIN.
   loginXboxAdultVerification: UR MICROSOFT AKKOUNT NEEDZ GROWN-UP VERIFIKASHUN BEFORE XBOX SIGN-IN. OPEN {url} IN BROWSER 2 FIX IT, DEN TRY AGAIN.
   loginXboxBadXsts: MICROSOFT GAVE XSTS REPLY WITOUT EXPECTED USER DATA. DIS IZ USUALLY TEMPORARI — TRY AGAIN SOON.
   loginXboxBanned: DIS MICROSOFT / XBOX AKKOUNT WAS SUSPENDED OR BANNED BY MICROSOFT. U CANNOT SIGN IN 2 MINECWAFT. TALK 2 MICROSOFT/XBOX SUPPORD.
   loginXboxChildAccount: UR MICROSOFT AKKOUNT IZ A KID AKKOUNT N MUST B ADDED 2 MICROSOFT FAMILI BEFORE XBOX/MINECWAFT SIGN-IN. OPEN {url} IN BROWSER 2 FIX IT, DEN TRY AGAIN.
-  loginXboxFailedWithCode: FAILED 2 SIGN IN 2 XBOX WIT MICROSOFT TOKEN (XErr {code}). SEARCH DIS CODE 4 HALP OR TRY AGAIN LATER.
+  loginXboxFailedWithCode: FAILED 2 SIGN IN 2 XBOX WIT MICROSOFT TOKEN (XERR {code}). SEARCH DIS CODE 4 HALP OR TRY AGAIN LATER.
   loginXboxNoXboxProfile: DIS MICROSOFT AKKOUNT HAZ NO XBOX PROFILE YET. OPEN {url} IN BROWSER 2 MAEK ONE, DEN TRY AGAIN.
   loginXboxRegionLocked: XBOX LIVE IZ NOT AVAILABLE IN UR MICROSOFT AKKOUNT REGION. CHANGE COUNTRY/REGION IN MICROSOFT SETTINGS N TRY AGAIN.
   xboxErrorGuideHint: HAVIN TROUBLE SIGNIN IN? LEARN HOW 2 FIX MICROSOFT N XBOX LOGIN ISSUEZ.
@@ -886,7 +888,7 @@ migrationWindow:
   scanning: COUNTIN STUFFS…
   migrating: MUVIN UR STUFFS
   done: ALL DUN MUVIN
-  files: filez
+  files: FILEZ
   warning: KEEP DA LAWNCHER OPEN OR U LOSE UR STUFFS.
   error: MUVIN BROKE
 minecraftVersion:
@@ -1133,11 +1135,12 @@ modpackImportConfirm:
   description: DETECT U DROP A FILE INTO DA LAWNCHER. ARE U TRYING TO IMPORT A MODPACK?
   title: ARE U TRYING TO IMPORT A MODPACK?
 modpackUpdateOrCreate:
-  createNew: Maek noo wan
-  description: An instance "{name}" fur dis modpak already haz. U wants updat it or maek noo wan?
+  createNew: MAEK NOO WAN
+  description: AN INSTANCE "{name}" FUR DIS MODPAK ALREADY HAZ. U WANTS UPDAT IT OR MAEK NOO WAN?
   title: INSTANCE ALREADY HAZ
-  update: Updat old wan
+  update: UPDAT OLD WAN
 modrinth:
+  otherVersions: OTHER VERZHUNS
   browseUrl: OPEN IN BROWSR {url}
   categories:
     128x: 128X
@@ -1240,7 +1243,7 @@ modrinth:
   description: DESCRIPSHUN
   downloads: DOWNLODS
   environments:
-    all: Everytin
+    all: EVERYTIN
     default: DEFAULT
     name: ENVIRONMENT
     optional: OPSHUNAL
@@ -1253,6 +1256,9 @@ modrinth:
   gallery: GALLRY
   gameVersions:
     name: GAME VERSHUNS
+    snapshots: SNAPSHOTS
+    releases: RELEASES
+    oldVersions: ALPHAS / BETAS (< 1.0)
   headers:
     status: STATS
     support: SUPPORTZ
@@ -1279,8 +1285,8 @@ modrinth:
   projects: '{count} PROJECTS'
   serverSide: SERVER SIDE
   sort:
-    downloads: DOWNLOD COUNTS
-    follows: FOLLOW COUNT
+    downloads: DOWNLODS
+    follows: FOLLOWERS
     newest: RECENTLY CREATED
     relevance: RELEVANCE
     title: SORT BY
@@ -1305,37 +1311,37 @@ multiplayer:
   updateSharedInstanceConfirm: UPDAET AN PLAY
   updateSharedInstanceDescription: SHARED MODZ R DIFFRUNT FROM {instance}. UPDAET DIS INSTANCE TO MATCH TEH HOST BFORE PLAYIN? CHANGED FILEZ WILL BE BAKD UP.
   updateSharedInstanceTitle: UPDAET SHARED INSTANCE?
-  addFunds: Add moar funds
-  availableBalance: Funds nao available
-  balanceHint: Usable for XMCL Together servicez
-  billing: Billz
-  billingDescription: Manage relay access, ur Together Home plan, and payz.
-  billingError: Together billz cud not load. Try again in a lil moment.
-  buyTogether: Buy Together
-  cancelTogether: Cancel plan
-  checkout: Open Waffo checkout
-  connectionTogetherWarning: Room member haz been unable to connect to u fur a while. Try XMCL Together to make connectivity better fur everybuddy in teh room. Only teh room master needs Together.
-  masterPurchaseHint: Only teh room master needs Together Home to make connectivity better fur everybuddy in teh room.
-  natTogetherWarning: Ur router may haf trouble connecting to teh room master. If connections fail, try XMCL Together to improve connectivity between u and ur frenz. Only teh room master needs to buy Together fur teh room.
-  togetherName: Minecraft Together
-  trialDescription: One 7-day trial with 1 GB relay traffic. Much connect.
-  trialTitle: Connectivity trial
-  tryTogether: Try Together
-  month: month
-  orderStatus: 'Waffo order: {status}'
-  planDescription: 20 GB managed relay traffic every month, plus AI troubleshooting fur ur modpack.
-  waffoHint: Payments happen securely on Waffo Pancake. XMCL never gets ur card number, promise.
+  addFunds: ADD MOAR FUNDS
+  availableBalance: FUNDS NAO AVAILABLE
+  balanceHint: USABLE FOR XMCL TOGETHER SERVICEZ
+  billing: BILLZ
+  billingDescription: MANAGE RELAY ACCESS, UR TOGETHER HOME PLAN, AND PAYZ.
+  billingError: TOGETHER BILLZ CUD NOT LOAD. TRY AGAIN IN A LIL MOMENT.
+  buyTogether: BUY TOGETHER
+  cancelTogether: CANCEL PLAN
+  checkout: OPEN WAFFO CHECKOUT
+  connectionTogetherWarning: ROOM MEMBER HAZ BEEN UNABLE TO CONNECT TO U FUR A WHILE. TRY XMCL TOGETHER TO MAKE CONNECTIVITY BETTER FUR EVERYBUDDY IN TEH ROOM. ONLY TEH ROOM MASTER NEEDS TOGETHER.
+  masterPurchaseHint: ONLY TEH ROOM MASTER NEEDS TOGETHER HOME TO MAKE CONNECTIVITY BETTER FUR EVERYBUDDY IN TEH ROOM.
+  natTogetherWarning: UR ROUTER MAY HAF TROUBLE CONNECTING TO TEH ROOM MASTER. IF CONNECTIONS FAIL, TRY XMCL TOGETHER TO IMPROVE CONNECTIVITY BETWEEN U AND UR FRENZ. ONLY TEH ROOM MASTER NEEDS TO BUY TOGETHER FUR TEH ROOM.
+  togetherName: MINECRAFT TOGETHER
+  trialDescription: ONE 7-DAY TRIAL WITH 1 GB RELAY TRAFFIC. MUCH CONNECT.
+  trialTitle: CONNECTIVITY TRIAL
+  tryTogether: TRY TOGETHER
+  month: MONTH
+  orderStatus: 'WAFFO ORDER: {status}'
+  planDescription: 20 GB MANAGED RELAY TRAFFIC EVERY MONTH, PLUS AI TROUBLESHOOTING FUR UR MODPACK.
+  waffoHint: PAYMENTS HAPPEN SECURELY ON WAFFO PANCAKE. XMCL NEVER GETS UR CARD NUMBER, PROMISE.
   subscription:
-    active: Active nao
-    cancelled: Cancelled nao
-    payment_due: Payment due nao
+    active: ACTIVE NAO
+    cancelled: CANCELLED NAO
+    payment_due: PAYMENT DUE NAO
   trial:
-    active: Trial active nao
-    available: Free trial available, yay
-    expired: Trial used up
-    unavailable: Trial unavailable nao
-  loginRequiredDescription: P2P multiplayer uses XMCL onlinez. Sign in 2 an XMCL Account 2 continue.
-  loginRequiredTitle: Sign in 4 P2P multiplayer
+    active: TRIAL ACTIVE NAO
+    available: FREE TRIAL AVAILABLE, YAY
+    expired: TRIAL USED UP
+    unavailable: TRIAL UNAVAILABLE NAO
+  loginRequiredDescription: P2P MULTIPLAYER USES XMCL ONLINEZ. SIGN IN 2 AN XMCL ACCOUNT 2 CONTINUE.
+  loginRequiredTitle: SIGN IN 4 P2P MULTIPLAYER
   complete: COMPLETE
   confirm: CONFIRM
   connections: CONNEKSHUNS
@@ -1362,7 +1368,7 @@ multiplayer:
   initiateConnection: INITIATE CONNEKSHUN
   joinConnection: IF UR PEER HAZ ALREADY INITIATED A CONNEKSHUN, U NEED TO JOIN CONNEKSHUN.
   joinManual: JOIN
-  joinOrCreateGroup: JOIN/MAKE GROUP
+  joinOrCreateGroup: JOIN / MAKE GROUP
   joinOrCreateGroupHint: GET GROUP ID FROM UR FRENS OR MAKE A GROUP
   kernel: P2P KERNEL
   kernelDescription: USE EITHR NATIVE WEBRTC OR NODE-DATACHANNEL. ONLY SWITCH THIS WHEN UR P2P CONNEKSHUN SOMETIME CRASHES DA LAWNCHER WINDOW.
@@ -1385,7 +1391,7 @@ multiplayer:
   start: START
   startNewP2PConnection: CLICK DA START BUTTON TO MAKE A NEW PEER CONNEKSHUN
   connectionError: CONNEKSHN BORKED
-  connectionFailedHint: Cant connectz. Bof NAT typez maybe sad.
+  connectionFailedHint: CANT CONNECTZ. BOF NAT TYPEZ MAYBE SAD.
   connectedToMaster: CONNECTED 2 ROOM MASTR
   directConnection: DIRECT
   master: MASTR
@@ -1465,38 +1471,38 @@ resourcepack:
   enable: '{count} RESOURC PAKS ENABLED'
   incompatible: INCOMPATIBLE RESOURC PAK FORMAT({format}). FITIN {accept}. CURREN {actual}.
   name: RESOURC PAK | RESOURC PAKS
-  searchHint: Search resource packs
+  searchHint: SEARCH RESOURCE PACKS
   selected: SELECTED RESOURC PAKS
   showDirectory: SHOW RESOURC PAK DIRECTORY
   showFile: SHOW RESOURC PAK IN FOLDR {file}
   unselected: UNSELECTED RESOURC PAKS
-  noPacks: No reswurz packz fownd
-  search: Sniff reswurz packz...
+  noPacks: NO RESWURZ PACKZ FOWND
+  search: SNIFF RESWURZ PACKZ...
   noLocalPacksFound: NO LOCAL RESORCE PACKS FOUND MATCHIN SEARCH.
   noPacksInstalled: U DONT HAZ ANY RESORCE PACKS INSTALLED.
 save:
-  resetView: Reset da view
-  mapHintPan: Drag 2 move
+  resetView: RESET DA VIEW
+  mapHintPan: DRAG 2 MOVE
   map:
-    tabTitle: Wurld Map
+    tabTitle: WURLD MAP
   progress:
-    zoomIn: Zoom in
-    zoomOut: Zoom out
-    loading: Loadin ur progress...
-    noData: No progress heer
-    noDataHint: Play in dis wurld to get shiny advancements, stats, an quest progress!
-    quests: Questz
-    advancements: Shiny Advancements
-    done: Dun!
-    inProgress: Workin on it
-    all: All da thingz
-    treeView: Tree Viewz
-    filterPlaceholder: Find by naem...
-    root: Rootz
-    exitFullscreen: Leave da big screen
-    locked: No can haz yet
+    zoomIn: ZOOM IN
+    zoomOut: ZOOM OUT
+    loading: LOADIN UR PROGRESS...
+    noData: NO PROGRESS HEER
+    noDataHint: PLAY IN DIS WURLD TO GET SHINY ADVANCEMENTS, STATS, AN QUEST PROGRESS!
+    quests: QUESTZ
+    advancements: SHINY ADVANCEMENTS
+    done: DUN!
+    inProgress: WORKIN ON IT
+    all: ALL DA THINGZ
+    treeView: TREE VIEWZ
+    filterPlaceholder: FIND BY NAEM...
+    root: ROOTZ
+    exitFullscreen: LEAVE DA BIG SCREEN
+    locked: NO CAN HAZ YET
   linkShared: SHARE UR SAVEZ ACROSS ALL INSTANCEZ
-  linkSharedHint: LINKZ DIS INSTANCE saves FOLDR 2 DA BIG SHARY FOLDR SO ALL INSTANCEZ CAN HAZ SAME WERLDZ. OLD SAVEZ GETS MERGD IN2 DA SHARY FOLDR.
+  linkSharedHint: LINKZ DIS INSTANCE SAVES FOLDR 2 DA BIG SHARY FOLDR SO ALL INSTANCEZ CAN HAZ SAME WERLDZ. OLD SAVEZ GETS MERGD IN2 DA SHARY FOLDR.
   allowCheats: ALLOW CHEATZ
   copy:
     name: COPY
@@ -1531,7 +1537,7 @@ save:
   openFolder: OPEN FOLDER
   searchHint: SEARCH SAVES…
   searchSaves: SEARCH SAVES
-  empty: No worlds found
+  empty: NO WORLDS FOUND
   datapack:
     name: DATAPACK | DATAPACKS
     packFormat: 'PACK FORMAT: {format}'
@@ -1563,12 +1569,13 @@ save:
   noSavesInstalled: U DONT HAZ ANY SAVES.
   world: WORLD
 screenshots:
+  showInFolder: SHOW IN FOLDER
   empty: U DONT HAZ ANY SCREENSHOTS
   playRandom: SHUFFLE
   playSequence: PLAY IN ORDER
-  gallery: Screenshotz Gallery
-  hint: Pres F2 in gaem to maek screenshotz
-  openFolder: Open screenshotz fldr
+  gallery: SCREENSHOTZ GALLERY
+  hint: PRES F2 IN GAEM TO MAEK SCREENSHOTZ
+  openFolder: OPEN SCREENSHOTZ FLDR
   title: SCREENSHOTS & PHOETOS
   manage: SCREENSHOT MANAGR
   emptyTitle: NO SCREENSHOTS YET
@@ -1646,13 +1653,13 @@ screenshots:
   textPlacementHint: ENTER 2 PLACE • ESC 2 CANCEL
   layerMoveUp: MOVE UP
   layerMoveDown: MOVE DOWN
-  pixels: px
+  pixels: PX
   saveOverwrite: OVERWRITE
-  toolMove: MOVE & TRANSFORM (Ctrl+T / V)
-  toolPan: PAN (Space+Drag)
+  toolMove: MOVE & TRANSFORM (CTRL+T / V)
+  toolPan: PAN (SPACE+DRAG)
   transformLayer: FREE TRANSFORM
-  applyTransform: APPLY TRANSFORM (Enter)
-  cancelTransform: CANCEL (Esc)
+  applyTransform: APPLY TRANSFORM (ENTER)
+  cancelTransform: CANCEL (ESC)
   layerBackground: BACKGROUND
   layerPaint: DRAWIN
   layerText: TEXT
@@ -1686,7 +1693,7 @@ server:
   acceptingMinecraftVersion: ACCEPTING MINECWAFT VERSHUN
   addServer: ADD SERVR
   address: SERVR ADDRSS
-  addressHint: E.G. mc.hypixel.net
+  addressHint: E.G. MC.HYPIXEL.NET
   bindUpstream: BIND 2 UPSTREAM
   boundUpstream: UPSTREAM SERVR BOUND
   boundUpstreamHint: DIS INSTANC FOLLOWZ MINECRAFT VERSION OF DIS SERVR.
@@ -1726,7 +1733,7 @@ server:
   clearLog: CLEAR LOG
   log: SERVR LOG
   logWaiting: SERVR OUTPUT APPEARS HER AFTUR LAUNCH.
-  remoteActionSuccess: Done.
+  remoteActionSuccess: DONE.
   remoteAdmin: REMOTE SERVR BOSS
   remoteAuthMethod: LOGIN WAY
   remoteAuthPassword: PASSWURD
@@ -1757,17 +1764,17 @@ server:
   remotePolicyPreserve: KEEP ALONE
   remotePreview: PREVIEW CHANGEZ
   remotePhase:
-    connect: Connecting
-    error: Reconciliation failed
-    idle: Ready to reconcile
-    inspect: Inspecting target
-    install: Installing server
-    logs: Attaching console
-    ready: Desired state applied
-    service: Ensuring systemd service
-    start: Starting server
-    sync: Syncing desired state
-    world: Applying world policy
+    connect: CONNECTING
+    error: RECONCILIATION FAILED
+    idle: READY TO RECONCILE
+    inspect: INSPECTING TARGET
+    install: INSTALLING SERVER
+    logs: ATTACHING CONSOLE
+    ready: DESIRED STATE APPLIED
+    service: ENSURING systemd SERVICE
+    start: STARTING SERVER
+    sync: SYNCING DESIRED STATE
+    world: APPLYING WORLD POLICY
   remoteRememberCredentials: REMEMBER LOGINS (KEYCHAIN)
   remoteReconcileReady: TARGET MATCHES INSTANC N CONSOLE IS CONNECTED.
   remoteRestartService: RESTART
@@ -1810,18 +1817,18 @@ server:
   serviceNotInstalled: NOT INSTALLD
   serviceStartCommand: START COMMND
   serviceSystemd: systemd --user
-  serviceWindows: Windows Servic
+  serviceWindows: WINDOWS SERVIC
   serviceWindowsCommandHint: JAVA COMMND IS GENERATD FRUM DIS INSTANZ.
   serversListTitle: SERVR LIST
   target: SERVR TARGET
-  targetLocal: localhost
+  targetLocal: LOCALHOST
   targetLocalHint: INSTALL N RUN SERVR ON DIS COMPUTUR.
   targetRemote: SSH TARGET
   targetRemoteHint: CONNECT, INSTALL, LAUNCH N WATCH SERVR OVER SSH.
   unbindUpstream: UNBIND
   unknown: UNKNOWN SERVR
   unknownDescription: UNKNOWN SERVR. PLZ REFRESH
-  unpin: Unpin
+  unpin: UNPIN
   upload: UPLOAD SERVR
   upstreamUpToDate: UR INSTANC MATCHES SERVR ({version}).
   upstreamUpToDateHint: NO UPGRADE NEEDED. CLICK 2 PING AGAIN.
@@ -1832,10 +1839,10 @@ server:
   versionHint: TEH MINECWAFT VERSHUN TO PING
   worldPreserve: KEEP TARGET WORLD
 serverStatus:
-  nohost: §4CANNOT FIND HOST!
+  nohost: CANNOT FIND HOST!
   ping: PING...
-  refuse: §4SERVER REFUSED!
-  timeout: §4CONNECT SERVR TIMEOUT!
+  refuse: SERVER REFUSED!
+  timeout: CONNECT SERVR TIMEOUT!
 agent:
   accessRequiredHint: GIT XMCL SUBSCRIPSHUN OR SET UP UR OWN AI PROVIDER IN SETTINGS.
   subscribeXmcl: SUBSCRIBE 2 XMCL
@@ -1870,11 +1877,11 @@ agent:
   marketInstalled: INSTALLED
   marketInstallFailed: FAILED 2 INSTALL {type}
   marketType:
-    datapack: datapack
-    mod: mod
-    modpack: modpack
-    resourcepack: resorsepack
-    shader: shadrpack
+    datapack: DATAPACK
+    mod: MOD
+    modpack: MODPACK
+    resourcepack: RESORSEPACK
+    shader: SHADRPACK
   marketResultCount: '{count} RESULTZ'
   passiveGameStarted: GAEM STARTED
   passiveGameStartedSummary: MINECWAFT {minecraft} · {version} · PID {pid}
@@ -1923,7 +1930,7 @@ setting:
   advancedSettings: ADVANCED SETTINGZ
   advancedSettingsHint: DANGR ZONE - RESET OR MANAG LAUNCHER DATA
   apiSets:
-    auto: AUTO (DETERMINE BY NETWORK)
+    auto: AUTO (DETERMINED BY NETWORK)
     official: OFFISHUL (MOJANG)
   appearance: APPEARANCE
   appearanceDescription: CUSTOMIZE DA LAUNCHER APPEARANCE
@@ -1956,19 +1963,22 @@ setting:
   backgroundVideoDescription: PICK OR CLEAR VIDEO
   backgroundVideoUrl: VIDEO URL
   backgroundVideoUrlPlaceholder: ENTER HTTP/HTTPS URL FUR VIDEO
-  backgroundVideoVolume: VOLUME
-  backgroundVideoVolumeDescription: DRAG TO ADJUST VOLUME
-  browseRoot: BROWSE
+  backgroundVideoVolume: VIDEO VOLUME
+  backgroundVideoVolumeDescription: DRAG TO ADJUST VIDEO VOLUME
+  changeRootLocation: CHANGE
   checkUpdate: CHECK UPDAT
   colorTheme:
-    appBarColor: APP BAR
+    appBarColor: APP BAR COLOR
+    borderColor: BORDER COLOR
     backgroundColor: BACKGROUND COLOR
     cardColor: CARD COLOR
+    dialogColor: DIALOG COLOR
+    fontColor: FONT COLOR
     description: CHANGE DA COLORZ IN DA THEEM
     errorColor: OOPSIE COLOR
     name: THEEM COLOR AN BLUR
     primaryColor: PRIMARY COLOR
-    sideBarColor: SIDE BAR
+    sideBarColor: SIDEBAR COLOR
     warningColor: WARNING COLOR
   darkTheme: THEEM
   darkThemeDescription: PICK BETWEEN DARK OR LIGHT THEEM
@@ -1996,25 +2006,25 @@ setting:
   exportSettingsHint: SAVE UR CURREN SETTINGZ TO A FILE
   general: GENERAL
   githubRelease: GITHUB RELEASE
-  globalJava: Favrit Java
-  globalJavaHint: In auto moad dis Java getz tride furst, an only fallz bak to auto-detekshun when it no can play nice wif teh gaem verzhun.
+  globalJava: FAVRIT JAVA
+  globalJavaHint: IN AUTO MOAD DIS JAVA GETZ TRIDE FURST, AN ONLY FALLZ BAK TO AUTO-DETEKSHUN WHEN IT NO CAN PLAY NICE WIF TEH GAEM VERZHUN.
   globalSetting: GLOBAL INSTANCE SETTINGZ
   globalSettingHint: INSTANCE WILL USE THESE SETTINGZ BY DEFAULT.
   importSettings: IMPORT SETTINGZ
   importSettingsHint: LOAD SETTINGZ FROM A PREVIOUSLY EXPORTED FILE
-  installJava: Install Java
+  installJava: INSTALL JAVA
   instanceTheme:
     activeDescription: THIS INSTANCE IS USING A CUSTOM THEEM. U CAN DELET IT TO USE DA GLOBAL THEEM.
     description: ENABL A CUSTOM THEEM FUR THIS INSTANCE. THIS WILL MAKE A COPY OF DA CURREN GLOBAL THEEM.
     name: INSTANCE THEEM
-  java: Java settinz
+  java: JAVA SETTINZ
   javaInstaller:
-    noCompatibleBuilds: Cant find any Java buildz dat fit.
-    retry: Try againz
-    preferredVendor: Favrit Java vendor
-    preferredVendorDescription: We pick dis vendor furst when installin Java automatically.
-    showAllVersions: All vershunz
-  javaProfiles: Java profilez
+    noCompatibleBuilds: CANT FIND ANY JAVA BUILDZ DAT FIT.
+    retry: TRY AGAINZ
+    preferredVendor: FAVRIT JAVA VENDOR
+    preferredVendorDescription: WE PICK DIS VENDOR FURST WHEN INSTALLIN JAVA AUTOMATICALLY.
+    showAllVersions: ALL VERSHUNZ
+  javaProfiles: JAVA PROFILEZ
   language: LANGUAG
   languageDescription: TEH DISPLAY LANGUAG
   latestVersion: LATEST VERSHUN
@@ -2023,11 +2033,13 @@ setting:
     focus: FOCUS LAYOUT
   layoutDescription: PICK UR FAV LAYOUT 4 LAUNCHER.
   layoutTitle: LAYOUT STYLE
+  expandNewInstances: 'OPEN NEW INSTANCES IN BIG VIEW'
+  expandNewInstancesDescription: 'NEW INSTANCES OPEN WIF TEH BIG DASHBOARD. OLD INSTANCE LAYOUTS STAY TEH SAME.'
   linuxEnableDedicatedGPUOptimization: USE DEDICATED GPU ON LINUX
   linuxEnableDedicatedGPUOptimizationDescription: LAUNCH GAEM WIT DISCRETE GPU ENVS (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: NATIVE TITLE BAR
   linuxTitlebarDescription: USE NATIVE LINUX TITLE BAR FUR LAUNCHER
-  location: STORE LOCASHUN
+  location: STORAGE LOCASHUN
   manualUpdateHint: CLICK HERE 2 CHECK 4 LAUNCHER UPDATEZ BY HAND.
   maunalUpdateHint: TEH VERSHUN CANNOT BE AUTO-UPDATED. PLZ REDOWNLOD DA LAUNCHER FROM DA WEBSITE!
   maxSockets: PER HOST
@@ -2060,13 +2072,15 @@ setting:
   resetAllSettingsSuccess: ALL SETTINGZ RESET 2 DEFAULTZ.
   resetSettingsError: 'ERROR RESETTIN SETTINGS: {error}'
   resetToDefault: RESET TO DEFAULT
+  resetTheme: RESET THEEM
+  resetThemeConfirm: RESET THEEM COLORZ AN BLUR TO DEFAULTZ? OTHER THEEM SETTINGS WONT CHANGE.
   select: PICK
   settingsExported: SETTINGZ EXPORTED OK.
   settingsImportError: ERROR IMPORTIN SETTINGZ.
   settingsImported: SETTINGZ IMPORTED OK.
   settingsReloadHint: NEED 2 RESTART LAUNCHER 2 APPLY ALL CHANGEZ.
   showNewsHeader: SHOW NEWS BANNER
-  showRoot: SHOW
+  showRootLocation: SHOW
   sidebarAlign: SIDEBAR ALIGNMENT
   sidebarAutoHide: AUTO-HIDE SIDEBAR
   sidebarAutoHideHint: HIDE SIDEBAR AUTOMATICALLY AN SHOW ON HOVER
@@ -2076,6 +2090,73 @@ setting:
   sidebarScale: SIDEBAR SCALE
   sidebarStyle: SIDEBAR STYLE
   sidebarStyleHint: PICK BETWEEN CLASSIC AN MODERN NOTCH DESIGN
+  sidebarTabLayout: LAYOUT
+  sidebarTabItems: THINGZ AN ORDER
+  sidebarTabTools: XTRA TOOLZ
+  sidebarPosLeft: LEFT
+  sidebarPosRight: RITE
+  sidebarPosTop: TOP
+  sidebarPosBottom: BOTTOM
+  sidebarIconShape: ICON SHAEP
+  sidebarShapeRounded: ROUNDY
+  sidebarShapeCircle: CIRCL
+  sidebarShapeSquare: SKWARE
+  sidebarCompact: SMOL MODE
+  sidebarCompactHint: USE SLIMMER SIDEBAR WIT TITER ICON SPACIN
+  sidebarShowDividers: SHOW DIVIDRZ
+  sidebarShowDividersHint: SHOW SEPARATOR LINEZ BETWEEN SIDEBAR SECSHUNZ
+  sidebarShowInstances: SHOW GAEMS LIST
+  sidebarShowInstancesHint: SHOW UR GAEMS AN FOLDERS RITE INSIDE DA SIDEBAR
+  sidebarShowAddInstance: SHOW ADD GAEM BUTTN
+  sidebarShowAddInstanceHint: SHOW DA KWIK MAEK GAEM (+) BUTTN IN DA SIDEBAR
+  sidebarNotchStyle: NOTCH DOCK STYLE
+  sidebarNotchFloating: FLOATIN
+  sidebarNotchAttached: EDGE DOCK
+  sidebarNotchShowTrigger: SHOW EDGE PILL
+  sidebarNotchShowTriggerHint: SHOW SNEAKY EDGE PILL WEN NOTCH SIDEBAR IS HIDIN
+  sidebarNotchHideDelay: AUTO-HIDE WAIT TIEM
+  sidebarNotchMaxInstances: VISIBLE GAEMS
+  sidebarAlwaysVisible: ALWAYS VISIBLE
+  sidebarDragHint: DRAG THINGZ HERE OR RITE ON DA SIDEBAR 2 REORDER OR MOOV BETWEEN SECSHUNZ. SETTINGZ ALWAYS STAYS VISIBLE.
+  sidebarDragNotchHint: DRAG 2 MOOV FREELY OR DROP NEAR AN EDGE 2 DOCK
+  sidebarSectionTop: TOP SECSHUN
+  sidebarSectionBottom: BOTTOM SECSHUN
+  sidebarMoveUp: MOOV UP
+  sidebarMoveDown: MOOV DOWN
+  sidebarSwapSection: MOOV 2 OTHER SECSHUN
+  sidebarHideItem: HIDE FROM SIDEBAR
+  sidebarCustomize: CUSTOMIZE SIDEBAR
+  sidebarLockLayout: LOCK LAYOUT
+  sidebarUnlockLayout: UNLOCK LAYOUT
+  sidebarLayoutLocked: LAYOUT LOCKED
+  sidebarLayoutUnlocked: DRAG AN DROP ACTIVE
+  sidebarFlipOrientation: FLIP ORIENTASHUN
+  sidebarDockToEdge: DOCK 2 EDGE
+  sidebarIconSize: ICON SIZE
+  sidebarItemGap: ICON SPACIN
+  sidebarCornerRadius: CORNER ROUNDNES
+  sidebarIndicatorStyle: ACTIVE INDICATOR
+  sidebarIndicatorPill: PILL
+  sidebarIndicatorGlow: GLOWY
+  sidebarIndicatorBar: EDGE BAR
+  sidebarIndicatorNone: NONE
+  sidebarHoverEffect: HOVER ANIMASHUN
+  sidebarHoverNone: NONE
+  sidebarHoverScale: ZOOMIES
+  sidebarHoverLift: LIFT UP
+  sidebarShowBorder: GLASS BORDR
+  sidebarShowBorderHint: ADD SHINY TRANSLUCENT EDGE BORDR AROUND DA SIDEBAR
+  sidebarAutoHideShortcutHint: AUTO HIDE WEN NOT HOVERED (ALT+S 2 PEEK)
+  sidebarExport: EXPORT
+  sidebarExportCopied: COPIED
+  sidebarImport: IMPORT
+  sidebarImportPlaceholder: PASTE EXPORTED SIDEBAR JSON CONFIG...
+  sidebarImportHint: PASTE A PREVIOUSLY EXPORTED JSON CONFIG 2 APPLY IT
+  sidebarImportInvalid: INVALID SIDEBAR JSON CONFIG
+  sidebarImportApply: APPLY
+  sidebarCategoryAll: ALL
+  sidebarCategoryInstance: GAEM
+  sidebarCategoryUtility: TOOLZ
   streamerMode: STREAMING MODE
   streamerModeDescription: THIS WILL HIDE UR PRIVATE INFORMASHUN LIKE EMAIL IN LAUNCHER.
   theme:
@@ -2104,9 +2185,9 @@ setting:
   setAsBackground:
     global: MAEK LANCHRZ BAKGROUND
     instance: MAEK INSTNCE BAKGROUND
-    successGlobal: Bakgrnd pic chaengd.
-    successInstance: Instnce bakgrnd pic chaengd.
-    failed: Cudnt set bakgrnd pic
+    successGlobal: BAKGRND PIC CHAENGD.
+    successInstance: INSTNCE BAKGRND PIC CHAENGD.
+    failed: CUDNT SET BAKGRND PIC
   multiplayerTransport: TOGETHR TRANSPORT
   multiplayerTransportDescription: CHOOZ WEBRTC USED BY TOGETHR. CHANGIN WILL DISCONNECT PEERS.
   aiAgentApiKey: AI HALPR API KEY
@@ -2149,13 +2230,13 @@ setting:
   livePreview: LIVE PREVIEW
   sidebarShowOnlyPinned: ONLY SHOW PINNED GAEMS
   sidebarShowOnlyPinnedHint: ONLY DISPLAY PINNED GAEMS IN SIDEBAR
-  appImageUpdateMode: AppImage update boss
-  appImageExternalMode: Outsyd managr / hand swap (defawlt)
-  appImageSelfMode: XMCL self-boss (I owns dis AppImage)
-  appImageAutoDownload: Auto leech updates plz
-  appImageAutoInstall: Put in downloded updates wen bai bai
-  appImageExternalUpdateHint: If put by Shelly or othr boss, update thr n keep outsyd mode. Else swap AppImage urself. XMCL no leech or put in updates in outsyd mode.
-  appImageSelfUpdateHint: Only pik self-boss for AppImage u owns urself. In-hous updates wunts absoloot path wid no vershun numbr in naem (liek xmcl.AppImage). Bai bai XMCL, renaem file, den play agin.
+  appImageUpdateMode: APPIMAGE UPDATE BOSS
+  appImageExternalMode: OUTSYD MANAGR / HAND SWAP (DEFAWLT)
+  appImageSelfMode: XMCL SELF-BOSS (I OWNS DIS APPIMAGE)
+  appImageAutoDownload: AUTO LEECH UPDATES PLZ
+  appImageAutoInstall: PUT IN DOWNLODED UPDATES WEN BAI BAI
+  appImageExternalUpdateHint: IF APP MANAGR PUT IT IN, UPDATE THR N KEEP OUTSYD MODE. ELSE SWAP APPIMAGE URSELF AT SAME PATH. IN OUTSYD MODE XMCL NO LEECH OR INSTALL UPDATES, N NO CHANGE APP MANAGR RECORDS OR DESKTOP ENTRIES.
+  appImageSelfUpdateHint: ONLY PIK SELF-BOSS FOR APPIMAGE U MANAGE URSELF, NOT APP MANAGR. IN-HOUS UPDATES WUNTS ABSOLOOT APPIMAGE PATH WID NO VERSHUN NUMBR IN FILE NAEM (LIEK XMCL.APPIMAGE). IF NAEM HAS VERSHUN LIEK 0.73.0, QUIT XMCL, RENAEM FILE URSELF, UPDATE UR DESKTOP ENTRY TO DAT STAY-PUT PATH, DEN START AGIN. TIL DEN, UPDATE BY PAW. XMCL WONT RENAEM FILES FOR U. AFTUR CHANGIN MODES, CHECK FOR UPDATES AGIN.
 settingLabel:
   global: GLOBAL
   globalHint: THIS SETTING WILL FOLLOW DA GLOBAL SETTING
@@ -2205,10 +2286,10 @@ shaderPack:
   selectSearchHint: SEARCH AN PICK SHADER PAK
   showDirectory: SHOW SHADER PAK DIRECTORY
   showFile: SHOW THIS SHADER PAK IN FOLDR
-  market: Shadr Markit
-  noPacks: No shadr packz instold
-  search: Sniff shadr packz...
-  'off': 'Off'
+  market: SHADR MARKIT
+  noPacks: NO SHADR PACKZ INSTOLD
+  search: SNIFF SHADR PACKZ...
+  'off': 'OFF'
   noLocalPacksFound: NO LOCAL SHADR PACKS FOUND MATCHIN SEARCH.
   noPacksInstalled: U DONT HAZ ANY SHADR PACKS INSTALLED.
   translate:
@@ -2222,8 +2303,11 @@ shaderPack:
     writtenTo: "Made {file} in {dir} wif {count} new tranzlashunz"
     disclosure: "Startin sendz missin shader-pak lang entriez to ur configured AI providr. Original stayz untouchd. Pick teh tranzlated ZIP in game to uze it. Tranzlatin again overwrites teh copy wif teh same name."
 shared:
-  defaultOption: Defaultz
-  close: Close dis
+  collapse: COLLAPSE
+  expand: EXPAND
+  showInFolder: SHOW IN FOLDER
+  defaultOption: DEFAULTZ
+  close: CLOSE DIS
   pressKeyCombination: PRESS KEY COMBO...
   add: ADD
   author: AUTHOR
@@ -2247,11 +2331,11 @@ shared:
   next: NEXT
   'no': 'NO'
   ok: OK
-  openFolder: Open teh folder
+  openFolder: OPEN TEH FOLDER
   previous: PREVIOUS
   refresh: REFRESH
   remove: REMOVE
-  search: Search
+  search: SEARCH
   select: "Pick"
   server: SERVR
   skipForNow: SKIP FUR NAO
@@ -2278,16 +2362,16 @@ sortBy:
   alphabetDesc: SORT BY ALPHABET (DESCENDING)
   timeAsc: SORT BY MODIFICASHUN TIME (ASCENDING)
   timeDesc: SORT BY MODIFICASHUN TIME (DESCENDING)
-  name: Sorrt By
+  name: SORRT BY
 store:
-  popularity: POPULARITY / FOLLOW COUNT
-  discover: Discover
+  popularity: POPULARITY / FOLLOWERS
+  discover: DISCOVER
   latestMinecraft: LATEST MINECWAFT VERSHUN
   name: MODPACK MARKET
-  searchResult: Search Result
-  trending: Trending
-  empty: No modpaks fownd
-  emptyHint: Tweekz ur filterz or sniff query.
+  searchResult: SEARCH RESULT
+  trending: TRENDING
+  empty: NO MODPAKS FOWND
+  emptyHint: TWEEKZ UR FILTERZ OR SNIFF QUERY.
   searchHint: LOOK 4 MODPAX...
 tag:
   create: MAKE TAG
@@ -2311,6 +2395,8 @@ task:
     queued: QUEUED
     running: RUNNING CONNEKSHUN
     size: TOTAL COUNT
+    hosts: CONNEKSHUN HOSTS
+    speed: SPEED
   connections: NETWORK CONNEKSHUNS
   empty: NO RUNNING TASKZ
   failed: FAILED
@@ -2331,9 +2417,9 @@ transportType:
   srflx: SERVER REFLEXIVE CANDIDATE
 turnRegion:
   fr: FRENCE
-  guangzhou: Guangzhou, China
+  guangzhou: GUANGZHOU, CHINA
   hk: HONG KONG
-  liaoning: Liaoning, China
+  liaoning: LIAONING, CHINA
   po: POLAND
 tutorial:
   feedbackDescription: IF U ENCOUNTER ANY PROBLEMZ, PLZ CLICK THIS BUTTON TO SEND FEEDBACK!
@@ -2418,7 +2504,7 @@ tutorial:
     detailTitle: WORLD DETAILZ & BUTTONZ
     detailDescription: BACKUP, EXPORT N CHECK LEVEL.DAT.
   settings:
-    javaDescription: Set default Java runtimez, preferred Java vendor, memoryz an JVM launch argz. Here u can also install Java frum diffrent vendorz.
+    javaDescription: SET DEFAULT JAVA RUNTIMEZ, PREFERRED JAVA VENDOR, MEMORYZ AN JVM LAUNCH ARGZ. HERE U CAN ALSO INSTALL JAVA FRUM DIFFRENT VENDORZ.
     navDescription: SWITCH GENRAL, LOOKS, GAME OPTS N NETWERK.
     generalDescription: LANGUAGE, DATA FOLDER, UPDATEZ N STARTUP.
     appearanceDescription: THEMES, PURR-TY WALLPAPERS N COLORS.
@@ -2440,20 +2526,20 @@ tutorial:
 universalDrop:
   unknownResource: UNKNOWN
 unresolvedFiles:
-  description: Deez filez cudnt b downloaded durin install. Sniff out a matchin sourse, install da matchez, or ignor filez 2 launch anyway.
-  empty: All filez r rezolvd! Yay!
-  ignoreSelected: Ignor {count}
-  install: Install {count} matchd
-  matched: Matchd
-  noMatch: No findz
-  search: Sniff sourcez
+  description: DEEZ FILEZ CUDNT B DOWNLOADED DURIN INSTALL. SNIFF OUT A MATCHIN SOURSE, INSTALL DA MATCHEZ, OR IGNOR FILEZ 2 LAUNCH ANYWAY.
+  empty: ALL FILEZ R REZOLVD! YAY!
+  ignoreSelected: IGNOR {count}
+  install: INSTALL {count} MATCHD
+  matched: MATCHD
+  noMatch: NO FINDZ
+  search: SNIFF SOURCEZ
   source:
-    curseforge-name: CurseForge
-    dependency: Dependinsy
-    modrinth-hash: Modrinth hash
-    modrinth-name: Modrinth
-  title: Unrezolvd Filez
-  via: via {source}
+    curseforge-name: CURSEFORGE
+    dependency: DEPENDINSY
+    modrinth-hash: MODRINTH HASH
+    modrinth-name: MODRINTH
+  title: UNREZOLVD FILEZ
+  via: VIA {source}
 upstream:
   downgrade: DOWNGRADE
   onlyShowCurrentVersion: ONLY SHOW CURREN MINECWAFT VERSHUN
@@ -2540,7 +2626,7 @@ userSkin:
   urlOrPlayerPlaceholder: TYPE SKIN IMAGE URL OR MINECRAFT YOOZRNAME
   urlOrPlayerHint: TYPE DIRECT PNG URL OR PLAYR NAEM TO GET SKIN FROM MOJANG
   dropFileHere: DROP SKIN PNG HERE OR KLIK TO BROWZ
-  supportedFormats: 'FORMATZ: 64x64 OR 64x32 PNG IMAGE'
+  supportedFormats: 'FORMATZ: 64X64 OR 64X32 PNG IMAGE'
   preview: SKIN PREVYU
   previewPlaceholder: NO SKIN PREVYU, SRY
   saveToLibrary: SAV TO CLOZET
@@ -2572,67 +2658,67 @@ versionType:
   name: STATUS
   release: RELEASE
 downloadModMetadataDb:
-  name: Downloadz Mod Metadataz DB
+  name: DOWNLOADZ MOD METADATAZ DB
 duplicateInstance:
-  name: Coyp Instnce
+  name: COYP INSTNCE
 exportModpack:
-  name: Exportz Modpak
+  name: EXPORTZ MODPAK
 installProfile:
-  name: Instol Profile {version}
+  name: INSTOL PROFILE {version}
 installQuilt:
-  name: Instol Quilt {version}
+  name: INSTOL QUILT {version}
 migrateMinecraft:
-  name: Migrate Minecraft Filez
+  name: MIGRATE MINECRAFT FILEZ
 reinstall:
-  name: Reinstol {version}
+  name: REINSTOL {version}
 blueprint:
-  name: BlooPrint | BlooPrints
-  count: '{count} blooPrints'
-  searchLocal: Find blooPrints here...
-  searchOnline: Find blooPrints on teh interwebs...
-  market: Market
-  provider: Source
-  import: Import
-  openFolder: Open teh folder
-  refresh: Refresh
-  empty: No blooPrints found. Import a .litematic / .schem / .nbt file or browse teh market.
-  dropHint: Drop blooPrint files (.litematic / .schem / .nbt) here 2 import.
-  selectHint: Pick a blooPrint 2 preview it.
-  blocks: '{count} blockz'
-  materials: Stuffz
-  findMod: Find teh mod 4 this namespace
-  compatible: Works good
-  incompatible: Missing modz
-  missingNamespaces: 'Missing modz 4: {namespaces}'
-  install: Install
-  goTo: Web site
-  byAuthor: by {author}
-  noDescription: No description, soz.
-  mixedSources: Results mixed from all sources. Some iz browse-only — open teh web site 2 download.
+  name: BLOOPRINT | BLOOPRINTS
+  count: '{count} BLOOPRINTS'
+  searchLocal: FIND BLOOPRINTS HERE...
+  searchOnline: FIND BLOOPRINTS ON TEH INTERWEBS...
+  market: MARKET
+  provider: SOURCE
+  import: IMPORT
+  openFolder: OPEN TEH FOLDER
+  refresh: REFRESH
+  empty: NO BLOOPRINTS FOUND. IMPORT A .LITEMATIC / .SCHEM / .NBT FILE OR BROWSE TEH MARKET.
+  dropHint: DROP BLOOPRINT FILES (.LITEMATIC / .SCHEM / .NBT) HERE 2 IMPORT.
+  selectHint: PICK A BLOOPRINT 2 PREVIEW IT.
+  blocks: '{count} BLOCKZ'
+  materials: STUFFZ
+  findMod: FIND TEH MOD 4 THIS NAMESPACE
+  compatible: WORKS GOOD
+  incompatible: MISSING MODZ
+  missingNamespaces: 'MISSING MODZ 4: {namespaces}'
+  install: INSTALL
+  goTo: WEB SITE
+  byAuthor: BY {author}
+  noDescription: NO DESCRIPTION, SOZ.
+  mixedSources: RESULTS MIXED FROM ALL SOURCES. SOME IZ BROWSE-ONLY — OPEN TEH WEB SITE 2 DOWNLOAD.
   preview:
-    loading: Loading preview...
-    empty: This blooPrint has no blockz 2 show.
-    hint: '{count} blockz · {x}×{y}×{z}'
-    controls: 'WASD: movez · Space/Shift: up/down · Drag: lookz · Scroll: zoomz'
+    loading: LOADING PREVIEW...
+    empty: THIS BLOOPRINT HAS NO BLOCKZ 2 SHOW.
+    hint: '{count} BLOCKZ · {x}×{y}×{z}'
+    controls: 'WASD: MOVEZ · SPACE/SHIFT: UP/DOWN · DRAG: LOOKZ · SCROLL: ZOOMZ'
     title: PREVIEW
   convert:
-    title: Convert format
-    hint: Convert this blooPrint 2 another format. A new file will be made.
-    target: Target format
-    action: Convert
+    title: CONVERT FORMAT
+    hint: CONVERT THIS BLOOPRINT 2 ANOTHER FORMAT. A NEW FILE WILL BE MADE.
+    target: TARGET FORMAT
+    action: CONVERT
   replace:
-    title: Replace blockz
-    simple: Simple replace
-    precise: Precise replace
-    simpleHint: Replace all blockz of one type.
-    preciseHint: Replace only blockz matching teh given properties.
-    from: From
-    to: To
-    addRule: Add rule
-    newFile: New file
-    action: Replace
+    title: REPLACE BLOCKZ
+    simple: SIMPLE REPLACE
+    precise: PRECISE REPLACE
+    simpleHint: REPLACE ALL BLOCKZ OF ONE TYPE.
+    preciseHint: REPLACE ONLY BLOCKZ MATCHING TEH GIVEN PROPERTIES.
+    from: FROM
+    to: TO
+    addRule: ADD RULE
+    newFile: NEW FILE
+    action: REPLACE
   formats:
-    structure: Vanilla Structure
+    structure: VANILLA STRUCTURE
   local: LOCAL
   allNamespaces: ALL
   delete: DELETE
@@ -2640,159 +2726,159 @@ blueprint:
   cmsBrowseOnly: BROWSE ONLY
   loadMore: LOAD MORE
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
+  connected: CONTROLLER CONNECTED
+  guideTitle: CONTROLLER CONTROLS
+  enableSwitchLabel: GAMEPAD CONTROLS
+  enabledState: ENABLED
+  disabledState: DISABLED
+  toggle: TOGGLE
+  disabledNotify: GAMEPAD CONTROLS DISABLED.
+  disconnected: CONTROLLER DISCONNECTED
+  enabledNotify: GAMEPAD CONTROLS ENABLED! USE D-PAD/LEFT STICK TO NAVIGATE, {btnA} TO SELECT, {btnB} TO GO BACK.
   guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
+    confirm: SELECT
+    navigate: NAVIGATE
+    tabs: SWITCH TABS
+    sections: SWITCH SECTIONS
+    launch: LAUNCH GAME
+    instanceSettings: INSTANCE SETTINGS
+  modSuggestTitle: CONTROLLER MOD
+  modSuggestBody: TO USE YOUR GAMEPAD INSIDE MINECRAFT, A CONTROLLER MOD IS RECOMMENDED. WOULD YOU LIKE TO INSTALL THE APPROPRIATE MOD FOR YOUR MODLOADER?
+  modInstall: INSTALL MOD
+  modSkip: SKIP
+  modDone: DONE
+  modInstalled: CONTROLLER MOD INSTALLED SUCCESSFULLY! IT WILL BE ACTIVE NEXT TIME YOU LAUNCH MINECRAFT.
+  modInstalledNotify: '{name} HAS BEEN INSTALLED FOR IN-GAME CONTROLLER SUPPORT.'
+  modNotFound: NO COMPATIBLE VERSION FOUND FOR {loader} ON MINECRAFT {version}.
+  autoEnableLabel: AUTO ENABLE CONTROLS
+  autoEnableHint: AUTOMATICALLY ENABLE GAMEPAD NAVIGATION WHEN A CONTROLLER IS DETECTED.
+  autoOpenKeyboardLabel: AUTO OPEN STEAM KEYBOARD
+  autoOpenKeyboardHint: OPEN STEAM ON-SCREEN KEYBOARD WHEN FOCUSING TEXT INPUT FIELDS.
+  focusTooltipsLabel: SHOW TOOLTIPS ON FOCUS
+  focusTooltipsHint: DISPLAY HOVER TOOLTIPS WHEN NAVIGATING ELEMENTS USING GAMEPAD FOCUS.
+  disableModPromptLabel: DISABLE CONTROLLER MOD SUGGESTIONS
+  disableModPromptHint: DO NOT PROMPT TO INSTALL CONTROLLER MODS WHEN LAUNCHING WITH A GAMEPAD.
+  settingSteamTitle: ADD LAUNCHER TO STEAM
+  steamAddedNotify: LAUNCHER ADDED TO STEAM LIBRARY SUCCESSFULLY! PLEASE RESTART STEAM TO SEE IT.
+  steamAlreadyAddedNotify: LAUNCHER IS ALREADY IN YOUR STEAM LIBRARY.
+  steamDeckTitle: STEAM DECK DETECTED
+  steamDeckDesc: WE DETECTED THAT YOU ARE RUNNING ON STEAM DECK. WOULD YOU LIKE TO ADD XMCL TO YOUR STEAM LIBRARY AS A NON-STEAM GAME FOR FULL STEAM OVERLAY AND CONTROLLER INTEGRATION IN GAMING MODE?
+  steamDeckAddBtn: ADD TO STEAM ({btn})
+  steamDeckCancelBtn: CANCEL ({btn})
   detectedTitle: GAMEPAD DETECTED
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Enter Big Picture
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
+  title: BIG PICTURE MODE
+  description: FULL-SCREEN COUCH AND GAMEPAD EXPERIENCE INSPIRED BY STEAM BIG PICTURE.
+  enter: ENTER BIG PICTURE MODE
+  exit: EXIT BIG PICTURE
+  launchByDefault: LAUNCH IN BIG PICTURE BY DEFAULT
+  launchByDefaultHint: AUTOMATICALLY OPEN THE LAUNCHER IN BIG PICTURE MODE ON STARTUP.
+  autoOnGamepad: AUTO-ENTER ON CONTROLLER CONNECTED
+  autoOnGamepadHint: SWITCH TO BIG PICTURE MODE WHEN A GAMEPAD IS DETECTED.
+  library: LIBRARY
+  discover: DISCOVER
+  multiplayer: MULTIPLAYER
+  settings: SETTINGS
+  play: PLAY
+  launching: LAUNCHING...
+  running: RUNNING
+  stop: STOP
+  manage: MANAGE
+  instanceSettings: OPTIONS
+  openFolder: OPEN FOLDER
+  addInstance: ADD INSTANCE
+  noInstances: NO INSTANCES FOUND
+  createFirstInstance: CREATE OR IMPORT AN INSTANCE TO GET STARTED
+  recentInstances: INSTANCES
+  controllerConnected: CONTROLLER CONNECTED
+  noController: KEYBOARD & MOUSE
+  virtualKeyboard: VIRTUAL KEYBOARD
+  switchTab: SWITCH TABS
+  quickMenu: QUICK MENU
+  quickMenuDesc: QUICK ACCESS TO GAMES, SETTINGS AND LAUNCHER ACTIONS
+  quickActions: QUICK ACTIONS
+  mods: MODS & PLUGINS
+  noRunningTasksHint: ALL DOWNLOADS, INSTALLATIONS, AND BACKGROUND TASKS HAVE FINISHED.
+  tasks: TASKS
+  battery: BATTERY
+  charging: CHARGING
+  desktopMode: DESKTOP MODE
+  testRumble: TEST VIBRATION
+  testRumbleSuccess: CONTROLLER VIBRATION SENT!
+  filterCompatibleOnly: COMPATIBLE WITH {version}
+  showAllVersions: ALL VERSIONS
+  installedSuccess: '{title} INSTALLED SUCCESSFULLY!'
+  noVersionsFound: NO COMPATIBLE VERSIONS FOUND FOR THIS ITEM.
+  joinRoom: JOIN ROOM
+  shareGame: HOST & SHARE GAME
+  changeBackground: CHANGE BACKGROUND
+  backgroundDialogTitle: GAME BACKGROUND SETTINGS
+  bgModeAuto: DEFAULT (AUTO)
+  bgModeTheme: INSTANCE THEME BACKGROUND
+  bgModeThemeSubtitle: USE WALLPAPER CONFIGURED IN INSTANCE THEME
+  bgModeScreenshots: IN-GAME SCREENSHOTS
+  bgModeScreenshotsSubtitle: SLIDESHOW OR SPECIFIC SCREENSHOT FROM GAME
+  bgModeIcon: INSTANCE ICON
+  bgModeIconSubtitle: USE GAME ICON AS A SUBTLE BACKDROP
+  bgModeCustom: CUSTOM IMAGE
+  bgModeCustomSubtitle: CHOOSE CUSTOM IMAGE FROM YOUR COMPUTER
+  selectImageFile: CHOOSE FILE...
+  slideshowAll: SLIDESHOW OF ALL SCREENSHOTS
+  noScreenshotsAvailable: NO SCREENSHOTS FOUND IN THIS INSTANCE
+  noThemeBgAvailable: NO THEME BACKGROUND CONFIGURED FOR THIS INSTANCE
+  resetDefaultBg: RESET TO DEFAULT
+  newInstanceTitle: CREATE GAME INSTANCE
+  newInstanceDesc: CHOOSE A MODLOADER AND VERSION FOR YOUR NEW GAME
+  editionToggle: GAME EDITION
+  loaderTitle: MOD LOADER
+  mcVersion: MINECRAFT VERSION
+  createGame: CREATE GAME
+  creatingGame: CREATING…
+  accountSwitcherTitle: ACCOUNTS
+  accountSwitcherHint: SELECT AN ACTIVE ACCOUNT OR ADD A NEW ONE
+  currentAccount: CURRENT
+  tokenExpired: SESSION EXPIRED
+  addAccount: ADD NEW ACCOUNT
+  connectedRoom: P2P ROOM
+  roomMembers: ROOM MEMBERS
+  copyRoomCode: COPY ROOM CODE
+  roomCodeCopied: ROOM CODE COPIED TO CLIPBOARD!
   tagMap: MAP
   tagDatapack: DATAPACK
   tagModpack: MODPACK
   tagResourcepack: RESOURCE PACK
   tagShader: SHADER
   tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  allInstances: ALL INSTANCES
+  folder: FOLDER
+  ungrouped: UNGROUPED
+  stopGame: STOP GAME
+  forceKill: FORCE CLOSE
+  forceKillHint: FORCE TERMINATE THE GAME PROCESS IMMEDIATELY (EMERGENCY STOP)
+  gameStopped: GAME STOPPED
+  gameKilled: GAME TERMINATED
+  gameKilledBody: THE GAME PROCESS WAS FORCIBLY CLOSED.
+  clickToViewGame: 'RUNNING: {name} (CLICK TO VIEW)'
+  createFolder: CREATE FOLDER
+  folderName: FOLDER NAME
+  folderColor: FOLDER COLOR
+  folderNone: UNGROUPED
+  removeFromFolder: REMOVE FROM FOLDER
+  editFolder: EDIT FOLDER STYLE
+  folderSettingTitle: INSTANCE FOLDER
+  qaLaunchDesc: LAUNCH GAME
+  qaLaunchInstance: LAUNCH {name}
+  qaAddInstanceDesc: CREATE NEW MINECRAFT INSTANCE
+  qaTasksDesc: VIEW DOWNLOADS AND CONNECTIONS
+  qaModsDesc: MANAGE INSTALLED MODS
+  qaInstanceSettingsDesc: MEMORY, RESOLUTION, VERSIONS
+  qaFolderDesc: OPEN FOLDER IN FILE EXPLORER
+  qaBackgroundDesc: CUSTOMIZE BACKGROUND WALLPAPER
+  qaAccountDesc: SWITCH OR ADD USER PROFILE
+  qaDiscoverDesc: BROWSE MODS, RESOURCE PACKS AND MAPS
+  qaHelpDesc: CONTROLLER CONTROLS AND GUIDE
+  qaFeedbackDesc: REPORT AN ISSUE OR GIVE FEEDBACK
+  qaExitDesc: RETURN TO DESKTOP MODE
 xmclAccount:
   accountSummary: AKKOUNT
   confirmMerge: CONFIRM AKKOUNT MERGE
@@ -2902,8 +2988,8 @@ localCollection:
   addToCollection: ADD 2 COLLECSHUN
   corrupted: UR SAVED COLLECSHUNS COULD NOT B READ N WERE RESET. BACKUP KEPT NEXT 2 DATA FILE.
 instanceRepair:
-  disabledDependency: "Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods."
-  heapOomAdvice: "This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap."
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...

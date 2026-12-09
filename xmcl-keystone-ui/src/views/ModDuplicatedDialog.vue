@@ -18,7 +18,7 @@ const conflictList = computed(() => {
 })
 
 function selectDefault(files: ModFile[]) {
-  return files.toSorted((a, b) => !a.enabled ? 1 : b.mtime - a.mtime)[0]
+  return files.toSorted((a, b) => (!a.enabled ? 1 : b.mtime - a.mtime))[0]
 }
 
 function selectDefaults(all: Record<string, ModFile[]>) {
@@ -81,14 +81,12 @@ function formatSize(bytes?: number) {
 </script>
 
 <template>
-  <v-dialog
-    v-model="isShown"
-    width="820"
-    content-class="elevation-0"
-  >
-    <v-card class="flex flex-col overflow-hidden max-h-[85vh] rounded-2xl border border-white/10 bg-surface/95 backdrop-blur-xl">
+  <v-dialog v-model="isShown" width="820" content-class="elevation-0">
+    <v-card
+      class="flex flex-col overflow-hidden max-h-[85vh] rounded-2xl bg-surface/95 backdrop-blur-xl"
+    >
       <!-- Header -->
-      <div class="flex items-center gap-3 p-6 pb-4 border-b border-white/5">
+      <div class="flex items-center gap-3 px-4 pt-4 pb-3 border-b border-[var(--color-border)]">
         <div
           class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
           style="background-color: rgba(var(--v-theme-warning), 0.15)"
@@ -96,27 +94,25 @@ function formatSize(bytes?: number) {
           <v-icon size="22" color="warning">warning_amber</v-icon>
         </div>
         <div class="flex flex-col flex-grow">
-          <div class="text-base font-bold tracking-tight" style="color: rgba(var(--v-theme-on-surface), 0.9);">
+          <div
+            class="text-base font-bold tracking-tight"
+            style="color: rgba(var(--v-theme-on-surface), 0.9)"
+          >
             {{ t('mod.duplicatedDetected', { count: Object.keys(conflicted).length }) }}
           </div>
           <div class="text-xs text-medium-emphasis mt-0.5">
             {{ t('mod.duplicatedDetectedDescription') }}
           </div>
         </div>
-        <v-btn
-          icon="close"
-          variant="text"
-          size="small"
-          @click="isShown = false"
-        />
+        <v-btn icon="close" variant="text" size="small" @click="isShown = false" />
       </div>
 
       <!-- Conflicted Groups List -->
-      <div class="overflow-y-auto visible-scroll p-6 flex flex-col gap-4">
+      <div class="overflow-y-auto visible-scroll px-4 py-4 flex flex-col gap-4">
         <div
           v-for="group in conflictList"
           :key="group.modId"
-          class="rounded-xl border border-white/10 bg-white/[0.02] p-4 flex flex-col gap-2.5"
+          class="rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 flex flex-col gap-2.5"
         >
           <div class="flex items-center justify-between pb-1">
             <div class="flex items-center gap-2">
@@ -142,9 +138,11 @@ function formatSize(bytes?: number) {
               v-for="file in group.files"
               :key="file.fileName"
               class="flex items-center justify-between p-3 rounded-lg border transition-all duration-200 cursor-pointer"
-              :class="omitted[group.modId] === file
-                ? 'border-primary/50 bg-primary/10 shadow-sm'
-                : 'border-white/5 bg-white/[0.01] hover:bg-white/[0.03] opacity-60'"
+              :class="
+                omitted[group.modId] === file
+                  ? 'border-primary/50 bg-primary/10 shadow-sm'
+                  : 'border-[var(--color-border)] bg-white/[0.01] hover:bg-white/[0.03] opacity-60'
+              "
               @click="onSelect(file)"
             >
               <div class="flex items-center gap-3 min-w-0">
@@ -191,7 +189,7 @@ function formatSize(bytes?: number) {
       </div>
 
       <!-- Actions -->
-      <div class="flex items-center px-6 py-4 border-t border-white/5 bg-surface-variant/5">
+      <div class="flex items-center px-4 py-4 border-t border-[var(--color-border)] bg-surface-variant/5">
         <v-btn
           variant="tonal"
           size="small"
@@ -201,12 +199,7 @@ function formatSize(bytes?: number) {
           {{ t('shared.filter') }}
         </v-btn>
         <v-spacer />
-        <v-btn
-          variant="text"
-          size="small"
-          class="mr-2"
-          @click="isShown = false"
-        >
+        <v-btn variant="text" size="small" class="mr-2" @click="isShown = false">
           {{ t('shared.cancel') }}
         </v-btn>
         <v-btn

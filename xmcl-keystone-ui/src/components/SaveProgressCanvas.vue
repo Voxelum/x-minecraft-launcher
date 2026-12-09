@@ -1,7 +1,9 @@
 <template>
   <div class="progress-root h-full min-w-0 flex flex-col overflow-hidden relative select-none">
     <!-- Top Toolbar -->
-    <div class="progress-toolbar flex items-center justify-between px-3 py-2 border-b gap-2 flex-wrap flex-shrink-0 z-20">
+    <div
+      class="progress-toolbar flex items-center justify-between px-3 py-2 border-b gap-2 flex-wrap flex-shrink-0 z-20"
+    >
       <!-- Category Mode & Progress -->
       <div class="flex items-center gap-2">
         <template v-if="!category">
@@ -21,19 +23,31 @@
               {{ t('save.progress.advancements') }}
             </v-btn>
           </v-btn-toggle>
-          <div v-else class="flex items-center gap-1.5 font-semibold text-xs" :class="hasQuests ? 'text-amber-400' : 'text-emerald-400'">
+          <div
+            v-else
+            class="flex items-center gap-1.5 font-semibold text-xs"
+            :class="hasQuests ? 'text-amber-400' : 'text-emerald-400'"
+          >
             <v-icon size="16">{{ hasQuests ? 'military_tech' : 'emoji_events' }}</v-icon>
-            <span>{{ hasQuests ? t('save.progress.quests') : t('save.progress.advancements') }}</span>
+            <span>{{
+              hasQuests ? t('save.progress.quests') : t('save.progress.advancements')
+            }}</span>
           </div>
         </template>
 
         <v-chip
           size="x-small"
           variant="tonal"
-          :color="activeTabStats.completed === activeTabStats.total && activeTabStats.total > 0 ? 'success' : undefined"
+          :color="
+            activeTabStats.completed === activeTabStats.total && activeTabStats.total > 0
+              ? 'success'
+              : undefined
+          "
           class="font-mono font-bold"
         >
-          {{ activeTabStats.completed }} / {{ activeTabStats.total }} ({{ activeTabStats.percent }}%)
+          {{ activeTabStats.completed }} / {{ activeTabStats.total }} ({{
+            activeTabStats.percent
+          }}%)
         </v-chip>
       </div>
 
@@ -53,21 +67,52 @@
 
         <!-- Zoom Controls -->
         <div v-if="viewMode === 'graph'" class="progress-zoom flex items-center border p-0.5">
-          <v-btn icon size="small" density="comfortable" variant="text" :aria-label="t('save.progress.zoomOut')" :title="t('save.progress.zoomOut')" @click="zoomOut">
+          <v-btn
+            icon
+            size="small"
+            density="comfortable"
+            variant="text"
+            :aria-label="t('save.progress.zoomOut')"
+            :title="t('save.progress.zoomOut')"
+            @click="zoomOut"
+          >
             <v-icon size="18">remove</v-icon>
           </v-btn>
-          <span class="text-[10px] font-mono px-1 min-w-[32px] text-center">{{ Math.round(scale * 100) }}%</span>
-          <v-btn icon size="small" density="comfortable" variant="text" :aria-label="t('save.progress.zoomIn')" :title="t('save.progress.zoomIn')" @click="zoomIn">
+          <span class="text-[10px] font-mono px-1 min-w-[32px] text-center"
+            >{{ Math.round(scale * 100) }}%</span
+          >
+          <v-btn
+            icon
+            size="small"
+            density="comfortable"
+            variant="text"
+            :aria-label="t('save.progress.zoomIn')"
+            :title="t('save.progress.zoomIn')"
+            @click="zoomIn"
+          >
             <v-icon size="18">add</v-icon>
           </v-btn>
-          <v-btn icon size="small" density="comfortable" variant="text" :aria-label="t('save.resetView')" :title="t('save.resetView')" @click="centerCamera">
+          <v-btn
+            icon
+            size="small"
+            density="comfortable"
+            variant="text"
+            :aria-label="t('save.resetView')"
+            :title="t('save.resetView')"
+            @click="centerCamera"
+          >
             <v-icon size="18">center_focus_strong</v-icon>
           </v-btn>
         </div>
 
         <!-- View Mode Switcher -->
         <v-btn-toggle v-model="viewMode" mandatory density="compact" variant="outlined">
-          <v-btn value="graph" size="small" :title="t('save.progress.treeView')" :aria-label="t('save.progress.treeView')">
+          <v-btn
+            value="graph"
+            size="small"
+            :title="t('save.progress.treeView')"
+            :aria-label="t('save.progress.treeView')"
+          >
             <v-icon size="16">hub</v-icon>
           </v-btn>
           <v-btn value="list" size="small" :title="t('me.listView')" :aria-label="t('me.listView')">
@@ -90,7 +135,10 @@
     </div>
 
     <!-- Chapter / Branch Tabs (Native Launcher v-tabs) -->
-    <div v-if="currentTabs.length > 1" class="progress-chapters border-b flex-shrink-0 z-10 px-2 min-w-0">
+    <div
+      v-if="currentTabs.length > 1"
+      class="progress-chapters border-b flex-shrink-0 z-10 px-2 min-w-0"
+    >
       <v-tabs
         v-model="selectedTabId"
         density="compact"
@@ -105,8 +153,14 @@
           :title="tab.title"
           class="text-xs font-medium"
         >
-          <img v-if="tab.iconDataUrl" :src="tab.iconDataUrl" class="w-4 h-4 mr-1.5 pixelated object-contain flex-shrink-0" />
-          <v-icon v-else size="15" class="mr-1.5 flex-shrink-0">{{ tab.fallbackIcon || 'military_tech' }}</v-icon>
+          <img
+            v-if="tab.iconDataUrl"
+            :src="tab.iconDataUrl"
+            class="w-4 h-4 mr-1.5 pixelated object-contain flex-shrink-0"
+          />
+          <v-icon v-else size="15" class="mr-1.5 flex-shrink-0">{{
+            tab.fallbackIcon || 'military_tech'
+          }}</v-icon>
           <span class="truncate max-w-[140px]">{{ tab.title }}</span>
           <v-chip
             size="x-small"
@@ -114,7 +168,7 @@
             class="ml-2 font-mono text-[10px] flex-shrink-0"
             :color="tab.completed === tab.total && tab.total > 0 ? 'success' : undefined"
           >
-            {{ tab.completed }}/{{ tab.total }}
+            {{ tab.completed }} / {{ tab.total }}
           </v-chip>
         </v-tab>
       </v-tabs>
@@ -136,7 +190,10 @@
         :style="{ transform: `translate3d(${panX}px, ${panY}px, 0px) scale(${scale})` }"
       >
         <!-- Connecting Lines -->
-        <svg class="absolute overflow-visible pointer-events-none" style="width: 1px; height: 1px; left: 0; top: 0;">
+        <svg
+          class="absolute overflow-visible pointer-events-none"
+          style="width: 1px; height: 1px; left: 0; top: 0"
+        >
           <path
             v-for="(line, idx) in activeLines"
             :key="idx"
@@ -171,7 +228,9 @@
           <div
             class="progress-node flex items-center justify-center relative"
             :class="[
-              activeCategory === 'advancements' ? `adv-frame--${node.shape}` : `ftb-shape--${node.shape}`,
+              activeCategory === 'advancements'
+                ? `adv-frame--${node.shape}`
+                : `ftb-shape--${node.shape}`,
               {
                 'node--done': node.done,
                 'node--locked': node.locked,
@@ -180,7 +239,11 @@
             ]"
           >
             <!-- SVG gear teeth background for gear nodes -->
-            <svg v-if="node.shape === 'gear'" viewBox="0 0 64 64" class="absolute inset-0 w-full h-full pointer-events-none">
+            <svg
+              v-if="node.shape === 'gear'"
+              viewBox="0 0 64 64"
+              class="absolute inset-0 w-full h-full pointer-events-none"
+            >
               <path
                 d="M26,4 L38,4 L39.5,11.5 L44.5,13.5 L50,8.5 L58.5,17 L53.5,22.5 L55.5,27.5 L63,29 L63,41 L55.5,42.5 L53.5,47.5 L58.5,53 L50,61.5 L44.5,56.5 L39.5,58.5 L38,66 L26,66 L24.5,58.5 L19.5,56.5 L14,61.5 L5.5,53 L10.5,47.5 L8.5,42.5 L1,41 L1,29 L8.5,27.5 L10.5,22.5 L5.5,17 L14,8.5 L19.5,13.5 L24.5,11.5 Z"
                 class="gear-path"
@@ -188,8 +251,14 @@
             </svg>
 
             <!-- Icon -->
-            <img v-if="node.iconDataUrl" :src="node.iconDataUrl" class="w-6 h-6 pixelated object-contain relative z-1" />
-            <v-icon v-else size="20" :color="node.done ? 'amber' : 'grey'" class="relative z-1">{{ node.fallbackIcon }}</v-icon>
+            <img
+              v-if="node.iconDataUrl"
+              :src="node.iconDataUrl"
+              class="w-6 h-6 pixelated object-contain relative z-1"
+            />
+            <v-icon v-else size="20" :color="node.done ? 'amber' : 'grey'" class="relative z-1">{{
+              node.fallbackIcon
+            }}</v-icon>
 
             <!-- Lock badge for locked/uncompleted items -->
             <div v-if="node.locked" class="lock-badge">
@@ -200,7 +269,9 @@
       </div>
 
       <!-- Drag Hint (Floating Bottom Left) -->
-      <div class="progress-pan-hint absolute bottom-3 left-3 pointer-events-none text-xs text-neutral-200 flex items-center gap-1 bg-black/80 px-2.5 py-1 border border-white/10">
+      <div
+        class="progress-pan-hint absolute bottom-3 left-3 pointer-events-none text-xs text-neutral-200 flex items-center gap-1 bg-black/80 px-2.5 py-1 border border-white/10"
+      >
         <v-icon size="12">pan_tool</v-icon>
         <span>{{ t('save.mapHintPan') }}</span>
       </div>
@@ -210,10 +281,21 @@
         v-if="hasStats"
         class="progress-stats absolute bottom-3 right-3 flex items-center gap-3 bg-black/80 px-3 py-1 text-xs text-neutral-200 border border-white/10 pointer-events-none z-10 font-mono"
       >
-        <span class="flex items-center gap-1"><v-icon size="13" color="cyan">schedule</v-icon> {{ formattedPlayTime }}</span>
-        <span class="flex items-center gap-1"><v-icon size="13" color="red">heart_broken</v-icon> {{ progress?.stats?.deaths ?? 0 }}</span>
-        <span class="flex items-center gap-1"><v-icon size="13" color="amber">swords</v-icon> {{ progress?.stats?.mobKills ?? 0 }}</span>
-        <span class="flex items-center gap-1"><v-icon size="13" color="emerald">construction</v-icon> {{ progress?.stats?.minedBlocksTotal ?? 0 }}</span>
+        <span class="flex items-center gap-1"
+          ><v-icon size="13" color="cyan">schedule</v-icon> {{ formattedPlayTime }}</span
+        >
+        <span class="flex items-center gap-1"
+          ><v-icon size="13" color="red">heart_broken</v-icon>
+          {{ progress?.stats?.deaths ?? 0 }}</span
+        >
+        <span class="flex items-center gap-1"
+          ><v-icon size="13" color="amber">swords</v-icon>
+          {{ progress?.stats?.mobKills ?? 0 }}</span
+        >
+        <span class="flex items-center gap-1"
+          ><v-icon size="13" color="emerald">construction</v-icon>
+          {{ progress?.stats?.minedBlocksTotal ?? 0 }}</span
+        >
       </div>
     </div>
 
@@ -225,7 +307,7 @@
         class="absolute pointer-events-none z-30"
         :style="{ left: `${tooltipPos.x}px`, top: `${tooltipPos.y}px` }"
       >
-        <v-card class="progress-tooltip p-3 flex flex-col gap-2 border" color="surface">
+        <v-card class="progress-tooltip p-3 flex flex-col gap-2 border">
           <div class="flex items-center justify-between gap-2">
             <span class="font-bold text-sm min-w-0">{{ hoveredNode.title }}</span>
             <v-chip
@@ -234,35 +316,68 @@
               variant="tonal"
               class="font-bold flex-shrink-0"
             >
-              {{ hoveredNode.done ? t('save.progress.done') : hoveredNode.locked ? t('save.progress.locked') : t('save.progress.inProgress') }}
+              {{
+                hoveredNode.done
+                  ? t('save.progress.done')
+                  : hoveredNode.locked
+                    ? t('save.progress.locked')
+                    : t('save.progress.inProgress')
+              }}
             </v-chip>
           </div>
-          <span v-if="hoveredNode.subtitle" class="text-xs text-medium-emphasis">{{ hoveredNode.subtitle }}</span>
-          <p v-if="hoveredNode.description" class="text-xs whitespace-pre-line leading-snug">{{ hoveredNode.description }}</p>
-          <div class="flex items-center justify-between pt-1 border-t text-xs font-mono text-medium-emphasis">
-            <span v-if="hoveredNode.tasksCount !== undefined">{{ hoveredNode.tasksCompleted }}/{{ hoveredNode.tasksCount }}</span>
-            <span v-if="hoveredNode.completedTime" class="ml-auto">{{ hoveredNode.completedTime }}</span>
+          <span v-if="hoveredNode.subtitle" class="text-xs text-medium-emphasis">{{
+            hoveredNode.subtitle
+          }}</span>
+          <p v-if="hoveredNode.description" class="text-xs whitespace-pre-line leading-snug">
+            {{ hoveredNode.description }}
+          </p>
+          <div
+            class="flex items-center justify-between pt-1 border-t text-xs font-mono text-medium-emphasis"
+          >
+            <span v-if="hoveredNode.tasksCount !== undefined"
+              >{{ hoveredNode.tasksCompleted }} / {{ hoveredNode.tasksCount }}</span
+            >
+            <span v-if="hoveredNode.completedTime" class="ml-auto">{{
+              hoveredNode.completedTime
+            }}</span>
           </div>
         </v-card>
       </div>
     </transition>
 
     <!-- Alternative List View -->
-    <div v-if="viewMode === 'list'" class="progress-list flex-1 min-h-0 overflow-y-auto p-3 flex flex-col gap-2">
+    <div
+      v-if="viewMode === 'list'"
+      class="progress-list flex-1 min-h-0 overflow-y-auto p-3 flex flex-col gap-2"
+    >
       <div
         v-for="item in currentNodes"
         :key="item.id"
         class="progress-row surface-card-subsection p-3 flex items-center justify-between gap-3"
       >
         <div class="flex items-center gap-3 min-w-0">
-          <div class="progress-item-icon w-9 h-9 flex items-center justify-center border flex-shrink-0">
-            <img v-if="item.iconDataUrl" :src="item.iconDataUrl" class="w-6 h-6 pixelated object-contain" />
-            <v-icon v-else size="18" :color="item.done ? 'success' : undefined">{{ item.fallbackIcon }}</v-icon>
+          <div
+            class="progress-item-icon w-9 h-9 flex items-center justify-center border flex-shrink-0"
+          >
+            <img
+              v-if="item.iconDataUrl"
+              :src="item.iconDataUrl"
+              class="w-6 h-6 pixelated object-contain"
+            />
+            <v-icon v-else size="18" :color="item.done ? 'success' : undefined">{{
+              item.fallbackIcon
+            }}</v-icon>
           </div>
           <div class="flex flex-col min-w-0">
             <span class="font-semibold text-sm progress-item-title">{{ item.title }}</span>
-            <span v-if="item.subtitle" class="text-xs text-medium-emphasis progress-item-title">{{ item.subtitle }}</span>
-            <span v-if="item.description" class="text-xs text-medium-emphasis progress-item-title">{{ item.description }}</span>
+            <span v-if="item.subtitle" class="text-xs text-medium-emphasis progress-item-title">{{
+              item.subtitle
+            }}</span>
+            <span
+              v-if="item.description"
+              class="text-xs text-medium-emphasis progress-item-title"
+              >{{ item.description }}</span
+            >
           </div>
         </div>
         <v-chip
@@ -271,7 +386,13 @@
           variant="tonal"
           class="font-medium flex-shrink-0"
         >
-          {{ item.done ? t('save.progress.done') : item.locked ? t('save.progress.locked') : t('save.progress.inProgress') }}
+          {{
+            item.done
+              ? t('save.progress.done')
+              : item.locked
+                ? t('save.progress.locked')
+                : t('save.progress.inProgress')
+          }}
         </v-chip>
       </div>
     </div>
@@ -316,7 +437,9 @@ function cleanTitle(title?: string): string {
 }
 
 const hasAdvancements = computed(() => (props.progress?.advancements?.items?.length ?? 0) > 0)
-const hasQuests = computed(() => !!props.progress?.quests && props.progress.quests.chapters.length > 0)
+const hasQuests = computed(
+  () => !!props.progress?.quests && props.progress.quests.chapters.length > 0,
+)
 const hasStats = computed(() => !!props.progress?.stats)
 
 const activeCategory = ref<'quests' | 'advancements'>(props.category || 'advancements')
@@ -338,18 +461,26 @@ let startMouseY = 0
 let initialPanX = 0
 let initialPanY = 0
 
-watch(() => props.category, (c) => {
-  if (c) activeCategory.value = c
-}, { immediate: true })
+watch(
+  () => props.category,
+  (c) => {
+    if (c) activeCategory.value = c
+  },
+  { immediate: true },
+)
 
-watch([hasQuests, hasAdvancements], ([q, a]) => {
-  if (props.category) {
-    activeCategory.value = props.category
-    return
-  }
-  if (q) activeCategory.value = 'quests'
-  else if (a) activeCategory.value = 'advancements'
-}, { immediate: true })
+watch(
+  [hasQuests, hasAdvancements],
+  ([q, a]) => {
+    if (props.category) {
+      activeCategory.value = props.category
+      return
+    }
+    if (q) activeCategory.value = 'quests'
+    else if (a) activeCategory.value = 'advancements'
+  },
+  { immediate: true },
+)
 
 interface TabInfo {
   id: string
@@ -363,7 +494,7 @@ interface TabInfo {
 
 const currentTabs = computed<TabInfo[]>(() => {
   if (activeCategory.value === 'quests' && props.progress?.quests) {
-    return props.progress.quests.chapters.map(ch => ({
+    return props.progress.quests.chapters.map((ch) => ({
       id: ch.id,
       title: cleanTitle(ch.title) || ch.id,
       icon: ch.icon,
@@ -375,7 +506,16 @@ const currentTabs = computed<TabInfo[]>(() => {
   }
 
   const items = props.progress?.advancements?.items || []
-  const branchMap: Record<string, { completed: number; total: number; title?: string; rootIcon?: string; rootIconDataUrl?: string }> = {}
+  const branchMap: Record<
+    string,
+    {
+      completed: number
+      total: number
+      title?: string
+      rootIcon?: string
+      rootIconDataUrl?: string
+    }
+  > = {}
 
   for (const item of items) {
     const key = getBranchKey(item.id)
@@ -413,7 +553,7 @@ const currentTabs = computed<TabInfo[]>(() => {
       title: t('save.progress.all'),
       icon: 'military_tech',
       fallbackIcon: 'military_tech',
-      completed: items.filter(i => i.done).length,
+      completed: items.filter((i) => i.done).length,
       total: items.length,
     })
   }
@@ -422,7 +562,7 @@ const currentTabs = computed<TabInfo[]>(() => {
 })
 
 const activeTabStats = computed(() => {
-  const tab = currentTabs.value.find(t => t.id === selectedTabId.value)
+  const tab = currentTabs.value.find((t) => t.id === selectedTabId.value)
   if (!tab) return { completed: 0, total: 0, percent: 0 }
   const percent = tab.total > 0 ? Math.round((tab.completed / tab.total) * 100) : 0
   return { completed: tab.completed, total: tab.total, percent }
@@ -452,7 +592,9 @@ const currentNodes = computed<RenderNode[]>(() => {
   const gridSpacing = 68
 
   if (activeCategory.value === 'quests' && props.progress?.quests) {
-    const ch = props.progress.quests.chapters.find(c => c.id === selectedTabId.value) || props.progress.quests.chapters[0]
+    const ch =
+      props.progress.quests.chapters.find((c) => c.id === selectedTabId.value) ||
+      props.progress.quests.chapters[0]
     if (ch) {
       for (const q of ch.quests) {
         if (searchQuery.value) {
@@ -481,13 +623,14 @@ const currentNodes = computed<RenderNode[]>(() => {
   } else {
     let items = props.progress?.advancements?.items || []
     if (selectedTabId.value && selectedTabId.value !== 'all') {
-      items = items.filter(i => getBranchKey(i.id) === selectedTabId.value)
+      items = items.filter((i) => getBranchKey(i.id) === selectedTabId.value)
     }
 
     for (const adv of items) {
       if (searchQuery.value) {
         const s = searchQuery.value.toLowerCase()
-        if (!adv.id.toLowerCase().includes(s) && !(adv.title || '').toLowerCase().includes(s)) continue
+        if (!adv.id.toLowerCase().includes(s) && !(adv.title || '').toLowerCase().includes(s))
+          continue
       }
       const x = adv.x ?? 0
       const y = adv.y ?? 0
@@ -561,7 +704,10 @@ function centerCamera() {
   const h = canvasRef.value.clientHeight
   if (!w || !h) return
 
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+  let minX = Infinity,
+    maxX = -Infinity,
+    minY = Infinity,
+    maxY = -Infinity
   for (const n of nodes) {
     if (n.screenX < minX) minX = n.screenX
     if (n.screenX > maxX) maxX = n.screenX
@@ -658,7 +804,13 @@ function showNodeDetails(node: RenderNode, clientX: number, clientY: number) {
 }
 
 function nodeStatus(node: RenderNode) {
-  return t(node.done ? 'save.progress.done' : node.locked ? 'save.progress.locked' : 'save.progress.inProgress')
+  return t(
+    node.done
+      ? 'save.progress.done'
+      : node.locked
+        ? 'save.progress.locked'
+        : 'save.progress.inProgress',
+  )
 }
 
 function onNodeMouseLeave() {
@@ -698,9 +850,9 @@ function formatBranchTitle(branchKey: string): string {
   const parts = branchKey.split(':')
   const mod = parts[0]
   const path = parts[1] || parts[0]
-  const formatted = path.replace(/[_-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+  const formatted = path.replace(/[_-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   if (mod === 'minecraft') return formatted
-  const cleanMod = mod.replace(/[_-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+  const cleanMod = mod.replace(/[_-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   if (formatted.toLowerCase() === cleanMod.toLowerCase()) return formatted
   return `${formatted} · ${cleanMod}`
 }
@@ -711,7 +863,7 @@ function formatAdvancementTitle(id: string): string {
   const slashIdx = clean.lastIndexOf('/')
   const leaf = slashIdx !== -1 ? clean.substring(slashIdx + 1) : clean
   if (leaf.toLowerCase() === 'root') return t('save.progress.root')
-  return leaf.replace(/[_-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+  return leaf.replace(/[_-]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
 const ITEM_ICONS: [RegExp, string][] = [
@@ -738,24 +890,39 @@ const formattedPlayTime = computed(() => {
   const ticks = props.progress?.stats?.playTimeTicks || 0
   const [text, value, unit] = getHumanizeDuration(ticks * 50)
   switch (unit) {
-    case TimeUnit.Second: return t('duration.second', { duration: text }, { plural: value })
-    case TimeUnit.Minute: return t('duration.minute', { duration: text }, { plural: value })
-    case TimeUnit.Hour: return t('duration.hour', { duration: text }, { plural: value })
-    default: return t('duration.day', { duration: text }, { plural: value })
+    case TimeUnit.Second:
+      return t('duration.second', { duration: text }, { plural: value })
+    case TimeUnit.Minute:
+      return t('duration.minute', { duration: text }, { plural: value })
+    case TimeUnit.Hour:
+      return t('duration.hour', { duration: text }, { plural: value })
+    default:
+      return t('duration.day', { duration: text }, { plural: value })
   }
 })
 
-watch(currentTabs, (tabs) => {
-  if (tabs.length > 0 && (!selectedTabId.value || !tabs.find(t => t.id === selectedTabId.value))) {
-    selectedTabId.value = tabs[0].id
-  }
-}, { immediate: true })
+watch(
+  currentTabs,
+  (tabs) => {
+    if (
+      tabs.length > 0 &&
+      (!selectedTabId.value || !tabs.find((t) => t.id === selectedTabId.value))
+    ) {
+      selectedTabId.value = tabs[0].id
+    }
+  },
+  { immediate: true },
+)
 
-watch([selectedTabId, activeCategory], () => {
-  hoveredNode.value = null
-  selectedNode.value = null
-  nextTick(() => centerCamera())
-}, { immediate: true })
+watch(
+  [selectedTabId, activeCategory],
+  () => {
+    hoveredNode.value = null
+    selectedNode.value = null
+    nextTick(() => centerCamera())
+  },
+  { immediate: true },
+)
 
 watch(currentNodes, () => {
   nextTick(() => centerCamera())
@@ -821,7 +988,7 @@ watch(currentNodes, () => {
 }
 
 .graph-node-button:focus-visible,
-.graph-node-button[aria-pressed="true"] {
+.graph-node-button[aria-pressed='true'] {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
@@ -884,7 +1051,9 @@ watch(currentNodes, () => {
   border-radius: 6px;
   background: #232733;
   border: 2px solid #4a5568;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 3px 6px rgba(0,0,0,0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 3px 6px rgba(0, 0, 0, 0.5);
 }
 .adv-frame--goal {
   width: 38px;
@@ -892,7 +1061,9 @@ watch(currentNodes, () => {
   border-radius: 14px;
   background: #232733;
   border: 2px solid #4a5568;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 3px 6px rgba(0,0,0,0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 3px 6px rgba(0, 0, 0, 0.5);
 }
 .adv-frame--challenge {
   width: 38px;
@@ -928,7 +1099,7 @@ watch(currentNodes, () => {
   border-radius: 50%;
   background: #1c212c;
   border: 2px solid #374151;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
 }
 .ftb-shape--square {
   width: 38px;
@@ -936,7 +1107,7 @@ watch(currentNodes, () => {
   border-radius: 6px;
   background: #1c212c;
   border: 2px solid #374151;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
 }
 .ftb-shape--diamond {
   width: 34px;
@@ -945,7 +1116,7 @@ watch(currentNodes, () => {
   border-radius: 3px;
   background: #1c212c;
   border: 2px solid #374151;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
 }
 .ftb-shape--diamond > * {
   transform: rotate(-45deg);
@@ -999,7 +1170,7 @@ watch(currentNodes, () => {
   align-items: center;
   justify-content: center;
   z-index: 5;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
 }
 
 .pixelated {

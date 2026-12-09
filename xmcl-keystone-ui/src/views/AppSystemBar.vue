@@ -6,147 +6,148 @@
     role="toolbar"
     :aria-label="systemBarAriaLabel"
     class="moveable static! flex w-full grow-0 gap-1 p-0 text-[.875rem]! bg-[transparent]! dark:color-[#ffffffb3] pr-0 max-h-[30px]"
-    :style="{ 'backdrop-filter': `blur(${blurAppBar}px)` }"
+    :style="{ '-webkit-backdrop-filter': 'blur(var(--blur-appbar, 0px))', 'backdrop-filter': 'blur(var(--blur-appbar, 0px))' }"
   >
-    <span
-      v-if="back"
-      class="flex shrink grow-0 p-0 h-full items-center"
-    >
-      <div
-        v-if="shouldShiftBackControl"
-        class="w-[80px]"
-      />
-      <button
-        type="button"
-        v-ripple
-        class="system-bar-back-btn non-moveable flex cursor-pointer select-none items-center h-full w-[80px]"
-        :aria-label="backAriaLabel"
-        @click="onBack"
-      >
-        <v-icon size="small" aria-hidden="true">
-          arrow_back
-        </v-icon>
-      </button>
-    </span>
-    <slot />
-
-    <AppAudioPlayer
-      v-if="!noDebug"
-      class="ml-22"
-    />
-
-    <div class="flex-grow"/>
-
+    <div v-if="back && shouldShiftBackControl" class="w-[80px] shrink-0" />
     <button
-      v-if="isStagingApi"
+      v-if="back"
+      v-shared-tooltip.bottom="() => backAriaLabel"
       type="button"
-      v-shared-tooltip.bottom="() => t('setting.apiEnvironmentStagingTooltip')"
-      data-testid="staging-env-badge"
-      class="non-moveable staging-env-badge"
-      :aria-label="t('setting.apiEnvironmentStagingTooltip')"
-      @click="openApiEnvironmentSetting"
+      v-ripple
+      class="system-bar-back-btn non-moveable flex shrink-0 cursor-pointer select-none items-center"
+      :class="{ 'system-bar-back-btn--sidebar-left': sidebarLeft }"
+      :style="sidebarLeft && sidebarWidth ? { width: `${sidebarWidth}px` } : undefined"
+      :aria-label="backAriaLabel"
+      @click="onBack"
     >
-      <v-icon size="12" aria-hidden="true">science</v-icon>
-      <span>{{ t('setting.apiEnvironmentStagingBadge') }}</span>
+      <v-icon size="small" aria-hidden="true"> arrow_back </v-icon>
     </button>
+    <div class="system-bar-controls flex flex-1 min-w-0 h-full items-center gap-1">
+      <slot />
 
-    <AppSystemBarBadge
-      v-if="gamepadConnected"
-      v-shared-tooltip.bottom="() => gamepadLabel"
-      icon="sports_esports"
-      :text="gamepadLabel"
-      :aria-label="gamepadLabel"
-      can-hide-text
-      class="gamepad-badge"
-      @click="openPalette"
-    />
+      <AppAudioPlayer v-if="!noDebug" />
 
+      <v-spacer />
 
-    <AppSystemBarBadge
-      v-if="!noUser"
-      v-shared-tooltip.bottom="() => t('commandPalette.openHint', { shortcut: paletteShortcut })"
-      icon="search"
-      :text="t('commandPalette.open')"
-      :aria-label="t('commandPalette.openHint', { shortcut: paletteShortcut })"
-      can-hide-text
-      @click="openPalette"
-    >
-      <template #append>
-        <kbd class="palette-hotkey">{{ paletteShortcut }}</kbd>
-      </template>
-    </AppSystemBarBadge>
-
-
-    <AppSystemBarBadge
-      v-if="!noTask"
-      v-shared-tooltip.bottom="() => taskTooltip"
-      icon="assignment"
-      :can-hide-text="!taskInlineText"
-      :text="taskInlineText"
-      @click="showTaskDialog()"
-    />
-    <AppSystemBarBadge
-      v-if="tutor"
-      id="tutor-button"
-      v-shared-tooltip.bottom="() => t('tutorial.tooltip')"
-      icon="quiz"
-      :text="t('help')"
-      can-hide-text
-      @click="tutor.start()"
-    />
-    <AppSystemBarBadge
-      v-if="!noDebug"
-      id="feedback-button"
-      icon="bug_report"
-      :text="t('feedback.name')"
-      can-hide-text
-      @click="showFeedbackDialog"
-    />
-
-    <span
-      v-roving-tabindex
-      class="flex h-full shrink grow-0 p-0"
-      role="group"
-      :aria-label="windowControlsAriaLabel"
-    >
       <button
-        v-if="!hideWindowControl"
+        v-if="isStagingApi"
         type="button"
-        v-ripple
-        :aria-label="minimizeAriaLabel"
-        class="non-moveable system-btn"
-        @click="minimize"
+        v-shared-tooltip.bottom="() => t('setting.apiEnvironmentStagingTooltip')"
+        data-testid="staging-env-badge"
+        class="non-moveable staging-env-badge"
+        :aria-label="t('setting.apiEnvironmentStagingTooltip')"
+        @click="openApiEnvironmentSetting"
       >
-        <v-icon size="small" aria-hidden="true">minimize</v-icon>
+        <v-icon size="12" aria-hidden="true">science</v-icon>
+        <span>{{ t('setting.apiEnvironmentStagingBadge') }}</span>
       </button>
-      <button
-        v-if="!hideWindowControl"
-        type="button"
-        v-ripple
-        :aria-label="maximizeAriaLabel"
-        class="non-moveable system-btn"
-        @click="maximize"
+
+      <AppSystemBarBadge
+        v-if="gamepadConnected"
+        v-shared-tooltip.bottom="() => gamepadLabel"
+        icon="sports_esports"
+        :text="gamepadLabel"
+        :aria-label="gamepadLabel"
+        can-hide-text
+        class="gamepad-badge"
+        @click="openPalette"
+      />
+
+      <AppSystemBarBadge
+        v-if="!noUser"
+        v-shared-tooltip.bottom="() => t('commandPalette.openHint', { shortcut: paletteShortcut })"
+        icon="search"
+        :text="t('commandPalette.open')"
+        :aria-label="t('commandPalette.openHint', { shortcut: paletteShortcut })"
+        can-hide-text
+        @click="openPalette"
       >
-        <v-icon size="small" aria-hidden="true">crop_din</v-icon>
-      </button>
-      <button
-        v-if="!hideWindowControl"
-        type="button"
-        v-ripple
-        :aria-label="closeAriaLabel"
-        class="non-moveable system-btn system-btn--close"
-        @click="close"
+        <template #append>
+          <kbd class="palette-hotkey">{{ paletteShortcut }}</kbd>
+        </template>
+      </AppSystemBarBadge>
+
+      <AppSystemBarBadge
+        v-if="!noTask"
+        v-shared-tooltip.bottom="() => taskTooltip"
+        icon="assignment"
+        :can-hide-text="!taskInlineText"
+        :text="taskInlineText"
+        @click="showTaskDialog()"
+      />
+      <AppSystemBarBadge
+        v-if="!noDebug"
+        id="feedback-button"
+        v-shared-tooltip.bottom="() => t('feedback.name')"
+        icon="bug_report"
+        can-hide-text
+        @click="showFeedbackDialog"
+      />
+      <AppSystemBarBadge
+        v-if="tutor"
+        id="tutor-button"
+        v-shared-tooltip.bottom="() => t('tutorial.tooltip')"
+        icon="quiz"
+        can-hide-text
+        @click="tutor.start()"
+      />
+      <AppSystemBarBadge
+        v-if="!noUser && bigPicture"
+        v-shared-tooltip.bottom="() => t('bigPicture.enter')"
+        icon="tv"
+        :aria-label="t('bigPicture.enter')"
+        can-hide-text
+        data-testid="enter-big-picture-btn"
+        @click="bigPicture.enterBigPicture()"
+      />
+
+      <span
+        v-roving-tabindex
+        class="flex h-full shrink grow-0 p-0"
+        role="group"
+        :aria-label="windowControlsAriaLabel"
       >
-        <v-icon size="small" aria-hidden="true">close</v-icon>
-      </button>
-    </span>
+        <button
+          v-if="!hideWindowControl"
+          type="button"
+          v-ripple
+          :aria-label="minimizeAriaLabel"
+          class="non-moveable system-btn"
+          @click="minimize"
+        >
+          <v-icon size="small" aria-hidden="true">minimize</v-icon>
+        </button>
+        <button
+          v-if="!hideWindowControl"
+          type="button"
+          v-ripple
+          :aria-label="maximizeAriaLabel"
+          class="non-moveable system-btn"
+          @click="maximize"
+        >
+          <v-icon size="small" aria-hidden="true">crop_din</v-icon>
+        </button>
+        <button
+          v-if="!hideWindowControl"
+          type="button"
+          v-ripple
+          :aria-label="closeAriaLabel"
+          class="non-moveable system-btn system-btn--close"
+          @click="close"
+        >
+          <v-icon size="small" aria-hidden="true">close</v-icon>
+        </button>
+      </span>
+    </div>
   </v-system-bar>
 </template>
+
 <script lang="ts" setup>
 import { resolveXmclApiEnvironment, XMCL_API_ENVIRONMENT_FLIGHT } from '@xmcl/runtime-api'
 import { useDialog } from '../composables/dialog'
 import { useTaskCount } from '../composables/task'
 import { useGamepad } from '@/composables/gamepad'
+import { kBigPicture } from '@/composables/bigPicture'
 import { kEnvironment } from '@/composables/environment'
 import { kFlights } from '@/composables/flights'
 
@@ -155,12 +156,11 @@ import { useWindowStyle } from '@/composables/windowStyle'
 import { kTutorial } from '@/composables/tutorial'
 import AppSystemBarBadge from '@/components/AppSystemBarBadge.vue'
 import AppAudioPlayer from '@/components/AppAudioPlayer.vue'
-import { kTheme } from '@/composables/theme'
 import { useCommandPaletteVisible } from '@/composables/commandPalette'
 import { kNetworkStatus } from '@/composables/useNetworkStatus'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
-import { getExpectedSize } from '@/util/size'
+import { getExpectedSpeed } from '@/util/size'
 
 import { kSettingsState } from '@/composables/setting'
 import { formatShortcutDisplay } from '@/util/shortcut'
@@ -170,11 +170,12 @@ const props = defineProps<{
   noTask?: boolean
   noDebug?: boolean
   back?: boolean
+  sidebarLeft?: boolean
+  sidebarWidth?: number
 }>()
 
-const { blurAppBar } = injection(kTheme)
 const { state: settingsState } = injection(kSettingsState)
-const { maximize, minimize, close, hide } = windowController
+const { maximize, minimize, close } = windowController
 const { shouldShiftBackControl, hideWindowControl } = useWindowStyle()
 const { show: showFeedbackDialog } = useDialog('feedback')
 const { show: showTaskDialog } = useDialog('task')
@@ -183,13 +184,14 @@ const { count } = useTaskCount()
 // Optional: the standalone multiplayer/app windows don't provide network status.
 const networkStatus = inject(kNetworkStatus, undefined)?.status ?? ref(null)
 const tutor = inject(kTutorial, undefined)
+const bigPicture = inject(kBigPicture, undefined)
 
-const taskSpeedText = computed(() => networkStatus.value?.downloadSpeed
-  ? `${getExpectedSize(networkStatus.value.downloadSpeed)}/s`
-  : '')
-const taskCountText = computed(() => count.value === 0
-  ? t('task.empty')
-  : t('task.nTaskRunning', { count: count.value }))
+const taskSpeedText = computed(() =>
+  networkStatus.value?.downloadSpeed ? getExpectedSpeed(networkStatus.value.downloadSpeed) : '',
+)
+const taskCountText = computed(() =>
+  count.value === 0 ? t('task.empty') : t('task.nTaskRunning', { count: count.value }),
+)
 const taskInlineText = computed(() => {
   if (count.value === 0) return ''
   return taskSpeedText.value || taskCountText.value
@@ -201,7 +203,12 @@ const taskTooltip = computed(() => {
 })
 
 const paletteShown = useCommandPaletteVisible()
-const { isActive: gamepadActive, connected: gamepadConnected, name: gamepadName, labels: gamepadLabels } = useGamepad()
+const {
+  isActive: gamepadActive,
+  connected: gamepadConnected,
+  name: gamepadName,
+  labels: gamepadLabels,
+} = useGamepad()
 const paletteShortcut = computed(() => {
   if (gamepadActive.value) {
     // Start / Menu button opens the palette in gamepad mode.
@@ -211,7 +218,9 @@ const paletteShortcut = computed(() => {
   return formatShortcutDisplay(custom || '')
 })
 const gamepadLabel = computed(() => gamepadName.value || t('gamepad.connected'))
-const openPalette = () => { paletteShown.value = true }
+const openPalette = () => {
+  paletteShown.value = true
+}
 
 const router = useRouter()
 const onBack = () => {
@@ -220,8 +229,11 @@ const onBack = () => {
 
 const env = inject(kEnvironment, undefined)
 const flights = inject(kFlights, {})
-const isStagingApi = computed(() =>
-  resolveXmclApiEnvironment(env?.value?.apiEnvironment ?? flights[XMCL_API_ENVIRONMENT_FLIGHT]) === 'staging',
+const isStagingApi = computed(
+  () =>
+    resolveXmclApiEnvironment(
+      env?.value?.apiEnvironment ?? flights[XMCL_API_ENVIRONMENT_FLIGHT],
+    ) === 'staging',
 )
 const openApiEnvironmentSetting = () => {
   router.push('/setting')
@@ -234,6 +246,7 @@ const maximizeAriaLabel = 'Maximize'
 const closeAriaLabel = 'Close'
 const windowControlsAriaLabel = 'Window controls'
 </script>
+
 <style lang="css" scoped>
 .staging-env-badge {
   display: inline-flex;
@@ -253,7 +266,9 @@ const windowControlsAriaLabel = 'Window controls'
   cursor: pointer;
   user-select: none;
   appearance: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .staging-env-badge:hover {
@@ -278,7 +293,7 @@ const windowControlsAriaLabel = 'Window controls'
 }
 
 .system-btn {
-  @apply  h-full top-0 mr-0 flex cursor-pointer select-none items-center justify-center px-3 py-1 after:hidden! w-[40px] min-w-[40px];
+  @apply h-full top-0 mr-0 flex cursor-pointer select-none items-center justify-center px-3 py-1 after:hidden! w-[40px] min-w-[40px];
   font-size: 16px !important;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
   background: transparent;
@@ -306,11 +321,19 @@ const windowControlsAriaLabel = 'Window controls'
 }
 
 .system-bar-back-btn {
+  width: 80px;
+  height: calc(100% - 4px);
   background: transparent;
   border: 0;
+  /* Match the bar's curve inside the button inset. */
+  border-radius: max(0px, calc(var(--surface-menu-item-radius) - 3px));
   color: inherit;
   appearance: none;
   justify-content: center;
+}
+
+.system-bar-back-btn--sidebar-left {
+  margin-left: 4px;
 }
 
 .palette-hotkey {

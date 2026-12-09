@@ -10,10 +10,13 @@
         data-testid="base-setting-navigation"
         class="base-setting-sidebar"
         :aria-label="t('baseSetting.title', 2)"
+        :style="{
+          backgroundColor: cardColor,
+          backdropFilter: `blur(${blurCard}px)`,
+        }"
       >
         <div class="base-setting-sidebar__heading">
           <span class="base-setting-sidebar__eyebrow">{{ t('baseSetting.title') }}</span>
-          <strong>{{ name }}</strong>
         </div>
         <v-list
           nav
@@ -21,43 +24,43 @@
           color="transparent"
           class="base-setting-sidebar__list bg-transparent"
           :selected="[activeSection]"
-          @update:selected="v => navigate((v[0] as string) ?? '')"
+          @update:selected="(v) => navigate((v[0] as string) ?? '')"
         >
           <v-list-item
             v-for="section in sections"
             :key="section.value"
             :value="section.value"
-            class="base-setting-nav-item"
+            class="base-setting-nav-item pr-3"
             color="primary"
             :title="section.title"
             :data-testid="section.value === 'server' ? 'base-setting-server-tab' : undefined"
             @click="navigate(section.value)"
           >
             <template #prepend>
-              <span class="base-setting-nav-indicator" aria-hidden="true" />
-              <v-icon size="20">{{ section.icon }}</v-icon>
+              <span class="base-setting-nav-item-indicator" aria-hidden="true" />
+              <v-icon size="20" class="ml-1">{{ section.icon }}</v-icon>
             </template>
           </v-list-item>
         </v-list>
         <div class="base-setting-sidebar__meta">
-          <v-icon size="16">deployed_code</v-icon>
           <span>Minecraft {{ runtime.minecraft }}</span>
         </div>
       </nav>
 
       <main class="base-setting-main">
         <v-tabs
-          class="base-setting-tabs"
           :model-value="activeSection"
+          class="base-setting-tabs"
+          align-tabs="center"
           color="primary"
           show-arrows
-          @update:model-value="value => navigate(value as string)"
+          :style="{
+            backgroundColor: cardColor,
+            backdropFilter: `blur(${blurCard}px)`,
+          }"
+          @update:model-value="(value) => navigate(value as string)"
         >
-          <v-tab
-            v-for="section in sections"
-            :key="section.value"
-            :value="section.value"
-          >
+          <v-tab v-for="section in sections" :key="section.value" :value="section.value">
             <v-icon start size="18">{{ section.icon }}</v-icon>
             {{ section.title }}
           </v-tab>
@@ -65,36 +68,36 @@
 
         <div class="base-setting-scroll">
           <div ref="content" class="base-setting-content">
-          <template v-if="!targetQuery || targetQuery === 'general'">
-            <template v-if="isBedrock">
-              <BaseSettingGeneral />
-              <BaseSettingBedrockVersions />
+            <template v-if="!targetQuery || targetQuery === 'general'">
+              <template v-if="isBedrock">
+                <BaseSettingGeneral />
+                <BaseSettingBedrockVersions />
+              </template>
+              <template v-else>
+                <BaseSettingGeneral />
+                <BaseSettingVersions />
+                <BaseSettingJava />
+                <BaseSettingSync />
+                <BaseSettingLaunch />
+                <BaseSettingServer />
+              </template>
             </template>
-            <template v-else>
-              <BaseSettingGeneral />
-              <BaseSettingVersions />
-              <BaseSettingJava />
-              <BaseSettingSync />
-              <BaseSettingLaunch />
-              <BaseSettingServer />
+            <template v-else-if="targetQuery === 'modpack'">
+              <BaseSettingModpack />
+              <BaseSettingModpackFiles />
             </template>
-          </template>
-          <template v-else-if="targetQuery === 'modpack'">
-            <BaseSettingModpack />
-            <BaseSettingModpackFiles />
-          </template>
-          <template v-else-if="targetQuery === 'modrinth-project'">
-            <BaseSettingModrinthProject />
-          </template>
-          <template v-else-if="targetQuery === 'advanced'">
-            <BaseSettingAdvanced />
-          </template>
-          <template v-else-if="targetQuery === 'appearance'">
-            <BaseSettingAppearance />
-          </template>
-          <template v-else-if="targetQuery === 'server' && !isBedrock">
-            <BaseSettingServerManage />
-          </template>
+            <template v-else-if="targetQuery === 'modrinth-project'">
+              <BaseSettingModrinthProject />
+            </template>
+            <template v-else-if="targetQuery === 'advanced'">
+              <BaseSettingAdvanced />
+            </template>
+            <template v-else-if="targetQuery === 'appearance'">
+              <BaseSettingAppearance />
+            </template>
+            <template v-else-if="targetQuery === 'server' && !isBedrock">
+              <BaseSettingServerManage />
+            </template>
           </div>
         </div>
       </main>
@@ -112,29 +115,19 @@
       </div>
 
       <template #actions>
-        <v-btn
-          variant="text"
-          @click.stop="onReset"
-        >
+        <v-btn variant="text" @click.stop="onReset">
           {{ t('modified.reset') }}
         </v-btn>
-        <v-btn
-          color="primary"
-          variant="flat"
-          @click.stop="onSave"
-        >
+        <v-btn color="primary" variant="flat" @click.stop="onSave">
           {{ t('modified.save') }}
         </v-btn>
       </template>
     </v-snackbar>
-    <BaseSettingModUpgradeDialog
-      @upgrade="onUpgradeMods"
-      @skip="onSkipUpgrade"
-    />
+    <BaseSettingModUpgradeDialog @upgrade="onUpgradeMods" @skip="onSkipUpgrade" />
   </div>
 </template>
 
-<script lang=ts setup>
+<script lang="ts" setup>
 import { useAutoSaveLoad } from '@/composables'
 import { useBeforeLeave } from '@/composables/beforeLeave'
 import { useDialog } from '@/composables/dialog'
@@ -155,7 +148,6 @@ import BaseSettingJava from './BaseSettingJava.vue'
 import BaseSettingLaunch from './BaseSettingLaunch.vue'
 import BaseSettingSync from './BaseSettingSync.vue'
 import BaseSettingVersions from './BaseSettingVersions.vue'
-import { templateRef } from '@vueuse/core'
 import { kCompact } from '@/composables/scrollTop'
 import { useQuery } from '@/composables/query'
 import BaseSettingModpack from './BaseSettingModpack.vue'
@@ -169,8 +161,11 @@ import BaseSettingModUpgradeDialog from './BaseSettingModUpgradeDialog.vue'
 import BaseSettingModrinthProject from './BaseSettingModrinthProject.vue'
 import { BaseSettingModUpgradeDialogKey } from '@/composables/instanceUpdate'
 import { useLatestBoundModrinthProject } from '@/composables/modrinthProjectBinding'
+import { kTheme } from '@/composables/theme'
 
-const { isServer, name, instance, runtime } = injection(kInstance)
+const { cardColor, blurCard } = injection(kTheme)
+
+const { name, instance, runtime } = injection(kInstance)
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
 const { edit: _edit } = injection(kInstances)
 const edit = useInstanceEdit(instance, _edit)
@@ -187,7 +182,13 @@ provide('modpackMetadata', modpackMetadataContext)
 
 // Mod upgrade feature
 const { mods } = injection(kInstanceModsContext)
-const { refresh: checkUpgrade, upgrade, upgradePolicy, skipVersion, getModsWithoutUpgrade } = injection(kModUpgrade)
+const {
+  refresh: checkUpgrade,
+  upgrade,
+  upgradePolicy,
+  skipVersion,
+  getModsWithoutUpgrade,
+} = injection(kModUpgrade)
 const { show: showModUpgradeDialog } = useDialog(BaseSettingModUpgradeDialogKey)
 
 // Check if the instance is modded (has a mod loader)
@@ -301,7 +302,7 @@ function updateCardSpan(card: HTMLElement) {
   const rowHeight = Number.parseFloat(style.gridAutoRows)
   const cardGap = Number.parseFloat(style.columnGap)
   if (!rowHeight || Number.isNaN(cardGap)) return
-  const span = Math.ceil((card.getBoundingClientRect().height + cardGap) / rowHeight)
+  const span = Math.ceil((card.offsetHeight + cardGap) / rowHeight)
   card.style.gridRowEnd = `span ${span}`
 }
 
@@ -315,7 +316,7 @@ function observeSettingCards() {
 }
 
 onMounted(() => {
-  cardResizeObserver = new ResizeObserver(entries => {
+  cardResizeObserver = new ResizeObserver((entries) => {
     for (const entry of entries) {
       updateCardSpan(entry.target as HTMLElement)
     }
@@ -427,7 +428,6 @@ useTutorial(computed(() => {
     },
   ]
 }))
-
 </script>
 
 <style>
@@ -444,7 +444,7 @@ useTutorial(computed(() => {
 
 .base-setting-layout {
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-columns: minmax(224px, max-content) minmax(0, 1fr);
   gap: 24px;
   height: 100%;
   padding: 0px 0 0 28px;
@@ -455,16 +455,19 @@ useTutorial(computed(() => {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 10px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  padding: 12px;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   border-radius: 8px;
-  background: rgba(var(--v-theme-surface), 0.78);
+  background: var(--surface-bg);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 
 .base-setting-sidebar__heading {
   display: flex;
+  justify-content: center;
+  align-items: center;
   min-width: 0;
   flex-direction: column;
   gap: 3px;
@@ -489,17 +492,16 @@ useTutorial(computed(() => {
 
 .base-setting-sidebar__list {
   padding: 4px 0 !important;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 
 .base-setting-nav-item {
   min-height: 42px !important;
   margin: 3px 0;
-  border-radius: 6px !important;
 }
 
-.base-setting-nav-indicator {
+.base-setting-nav-item-indicator {
   position: absolute;
   top: 50%;
   left: 0;
@@ -515,13 +517,14 @@ useTutorial(computed(() => {
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.base-setting-nav-item.v-list-item--active .base-setting-nav-indicator {
+.base-setting-nav-item.v-list-item--active .base-setting-nav-item-indicator {
   opacity: 1;
   transform: translateY(-50%) scaleY(1);
 }
 
 .base-setting-sidebar__meta {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
   padding: 12px 12px 8px;
@@ -579,9 +582,10 @@ useTutorial(computed(() => {
   .base-setting-tabs {
     display: flex;
     flex: 0 0 auto;
-    border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
-    background: rgba(var(--v-theme-surface), 0.82);
-    backdrop-filter: blur(16px);
+    background: var(--surface-bg);
+    -webkit-backdrop-filter: blur(var(--surface-blur));
+    backdrop-filter: blur(var(--surface-blur));
+    border-radius: var(--surface-menu-item-radius);
   }
 
   .base-setting-scroll {
@@ -591,11 +595,10 @@ useTutorial(computed(() => {
   }
 }
 
-
 .base-setting .v-text-field--box input,
 .v-text-field--full-width input,
 .v-text-field--outlined input {
-  margin-top: 0
+  margin-top: 0;
 }
 
 .v-snack__wrapper {
@@ -621,7 +624,7 @@ useTutorial(computed(() => {
 
 .shake-animation {
   animation-name: shake;
-  animation-duration: .5s;
+  animation-duration: 0.5s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }

@@ -4,11 +4,17 @@ import MutexManager from '../app/MutexManager'
 import { withJavaRuntimeLock } from '../java/javaRuntimeLock'
 import { LaunchService } from './LaunchService'
 
-const h = vi.hoisted(() => ({ launchServer: vi.fn(), historyBegin: vi.fn() }))
+const h = vi.hoisted(() => ({
+  launchServer: vi.fn(),
+  historyBegin: vi.fn(),
+  historyComplete: vi.fn(),
+  historyMarkReady: vi.fn(),
+  watcher: undefined as EventEmitter | undefined,
+}))
 vi.mock('@xmcl/core', async (importOriginal) => ({
   ...await importOriginal<typeof import('@xmcl/core')>(),
   launchServer: h.launchServer,
-  createMinecraftProcessWatcher: () => new EventEmitter(),
+  createMinecraftProcessWatcher: () => (h.watcher = new EventEmitter()),
 }))
 vi.mock('create-desktop-shortcuts/src/windows.vbs', () => ({ default: '' }))
 vi.mock('~/app', () => ({
@@ -37,6 +43,8 @@ vi.mock('../infra/telemetry_context', () => ({ runWithInternalSpan: (_name: stri
 vi.mock('./LaunchHistoryStore', () => ({
   LaunchHistoryStore: class {
     begin = h.historyBegin
+    complete = h.historyComplete
+    markReady = h.historyMarkReady
   },
 }))
 
@@ -81,12 +89,15 @@ describe('Java lock during launch', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     h.historyBegin.mockResolvedValue(undefined)
+    h.historyComplete.mockResolvedValue(undefined)
+    h.historyMarkReady.mockResolvedValue(undefined)
+    h.watcher = undefined
   })
-  function setup() {
+  function setup(encoder: unknown = {}) {
     const app = { mutex: undefined as unknown, platform: { os: 'linux' } }
     app.mutex = new MutexManager(app as never)
     const versionService = { resolveServerVersion: vi.fn() }
-    const service = new LaunchService(app as never, (() => '/data') as never, {} as never, {} as never, versionService as never)
+    const service = new LaunchService(app as never, (() => '/data') as never, {} as never, encoder as never, versionService as never)
     vi.spyOn(service, 'generateServerOptions').mockResolvedValue({ javaPath: '/jre/actual/bin/java' } as never)
     return { app, service, versionService }
   }
@@ -137,5 +148,62 @@ describe('Java lock during launch', () => {
     await expect(service.launch(options)).resolves.toBe(44)
     await expect(withJavaRuntimeLock(app as never, '/jre/actual/bin/java', async () => 'available')).resolves.toBe('available')
     finish()
+  })
+
+  it('preserves stream chunk boundaries and intentional blank lines in exit logs', async () => {
+    const encoder = {
+      guessEncodingByBuffer: vi.fn().mockResolvedValue('utf8'),
+      decode: vi.fn(async (buffer: Buffer) => {
+        const text = buffer.toString('utf8')
+        if (text === 'one\n' || text === 'error\r\n') {
+          await new Promise(resolve => setTimeout(resolve, 30))
+        }
+        return text
+      }),
+    }
+    const { service, versionService } = setup(encoder)
+    const emitted = vi.spyOn(service, 'emit')
+    versionService.resolveServerVersion.mockResolvedValue({ id: 'v', minecraftVersion: '1' })
+    const process = Object.assign(child(45), { stdout: new EventEmitter(), stderr: new EventEmitter() })
+    h.launchServer.mockResolvedValue(process)
+    await service.launch({ java: '/jre/old/bin/java', side: 'server', version: 'v', gameDirectory: '/game' } as never)
+
+    process.stdout.emit('data', Buffer.from('one\n'))
+    process.stdout.emit('data', Buffer.from('two'))
+    process.stdout.emit('data', Buffer.from(' fragment\n\nintended\n'))
+    process.stderr.emit('data', Buffer.from('error\r\n'))
+    process.stderr.emit('data', Buffer.from('continued'))
+    await vi.waitFor(() => expect(emitted).toHaveBeenCalledWith('minecraft-stderr', expect.objectContaining({ stderr: 'continued' })))
+    h.watcher!.emit('minecraft-exit', { code: 1, signal: null })
+
+    await vi.waitFor(() => expect(emitted).toHaveBeenCalledWith('minecraft-exit', expect.objectContaining({
+      stdLog: 'one\ntwo fragment\n\nintended\n',
+      errorLog: 'error\r\ncontinued',
+    })))
+  })
+
+  it('discards pending and subsequent stdout when the game becomes ready', async () => {
+    let finishDecode!: (text: string) => void
+    const encoder = {
+      guessEncodingByBuffer: vi.fn().mockResolvedValue('utf8'),
+      decode: vi.fn(() => new Promise<string>(resolve => { finishDecode = resolve })),
+    }
+    const { service, versionService } = setup(encoder)
+    const emitted = vi.spyOn(service, 'emit')
+    versionService.resolveServerVersion.mockResolvedValue({ id: 'v', minecraftVersion: '1' })
+    const process = Object.assign(child(46), { stdout: new EventEmitter() })
+    h.launchServer.mockResolvedValue(process)
+    await service.launch({ java: '/jre/old/bin/java', side: 'server', version: 'v', gameDirectory: '/game' } as never)
+
+    process.stdout.emit('data', Buffer.from('before ready'))
+    await vi.waitFor(() => expect(encoder.decode).toHaveBeenCalledOnce())
+    h.watcher!.emit('minecraft-window-ready')
+    finishDecode('before ready')
+    await vi.waitFor(() => expect(emitted).toHaveBeenCalledWith('minecraft-stdout', expect.objectContaining({ stdout: 'before ready' })))
+    encoder.decode.mockResolvedValueOnce('after ready')
+    process.stdout.emit('data', Buffer.from('after ready'))
+    await vi.waitFor(() => expect(emitted).toHaveBeenCalledWith('minecraft-stdout', expect.objectContaining({ stdout: 'after ready' })))
+    h.watcher!.emit('minecraft-exit', { code: 1, signal: null })
+    await vi.waitFor(() => expect(emitted).toHaveBeenCalledWith('minecraft-exit', expect.objectContaining({ stdLog: '' })))
   })
 })

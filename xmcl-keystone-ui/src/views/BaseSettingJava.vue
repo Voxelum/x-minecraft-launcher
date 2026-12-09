@@ -88,7 +88,7 @@
             {{ t('java.change') }}
           </v-btn>
         </template>
-        <v-card width="540" max-width="90vw" max-height="60vh" class="overflow-auto">
+        <v-card width="540" max-width="90vw" max-height="60vh" class="overflow-auto mt-3">
           <JavaList :value="java" :items="javas" :remove="onRemoveJava" @input="onPickJava" />
         </v-card>
       </v-menu>

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="border-t border-[rgba(var(--v-theme-on-surface),0.1)] px-4 py-4"
+    class="border-t border-[var(--color-border)] px-4 py-4"
     data-testid="base-setting-server-remote"
   >
     <div class="flex flex-col gap-5">
@@ -718,7 +718,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .remote-reconcile {
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
   border-radius: 8px;
   background: rgba(var(--v-theme-on-surface), 0.025);
 }
@@ -728,7 +728,7 @@ onBeforeUnmount(() => {
 }
 
 .deployment-categories {
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
 }
 
 .deployment-category {
@@ -736,7 +736,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 12px;
   min-height: 64px;
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
+  border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
 }
 
 .policy-select {

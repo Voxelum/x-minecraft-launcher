@@ -106,6 +106,7 @@ import { CompatibleDetail } from '@/util/modCompatible'
 import { kInstanceModsContext } from '@/composables/instanceMods'
 import { kTheme } from '@/composables/theme'
 import { BuiltinImages } from '../constant'
+import { scrollHorizontallyOnWheel } from '@/util/scrollHorizontallyOnWheel'
 
 const props = defineProps<{
   modid?: string
@@ -137,20 +138,8 @@ const { isDark } = injection(kTheme)
 
 const container = ref(null as null | HTMLElement)
 function onWheel(e: WheelEvent) {
-  // Walk up to find the nearest horizontally-scrollable ancestor.
-  // The container itself may not scroll because the parent (MarketItem.market-item__tags)
-  // is the actual overflow:auto container, so we need to scroll that.
-  let el: HTMLElement | null = container.value
-  while (el) {
-    const style = getComputedStyle(el)
-    const overflowX = style.overflowX
-    if ((overflowX === 'auto' || overflowX === 'scroll') && el.scrollWidth > el.clientWidth) {
-      el.scrollLeft += e.deltaY / 2
-      e.preventDefault()
-      return
-    }
-    el = el.parentElement
-  }
+  const tags = container.value?.closest<HTMLElement>('.market-item__tags')
+  if (tags) scrollHorizontallyOnWheel(tags, e)
 }
 
 const { t } = useI18n()

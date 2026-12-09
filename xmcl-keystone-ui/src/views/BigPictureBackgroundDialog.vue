@@ -7,7 +7,7 @@
   >
     <div class="bp-subpage-card !m-0 !p-6 max-h-[85vh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div class="flex items-center justify-between pb-2 border-b border-[var(--color-border)]">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
             <v-icon color="primary" size="24">wallpaper</v-icon>
@@ -44,11 +44,11 @@
       </div>
 
       <!-- Content -->
-      <div class="flex-1 overflow-y-auto py-4 custom-scrollbar flex flex-col gap-4">
+      <div class="flex-1 overflow-y-auto py-2 custom-scrollbar flex flex-col gap-4">
         <!-- Mode: Auto -->
         <div
-          class="surface-panel p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between"
-          :class="config.mode === 'auto' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 border-white/10 hover:bg-white/10'"
+          class="surface-panel p-4 rounded-xl cursor-pointer transition-all flex items-center justify-between"
+          :class="config.mode === 'auto' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 hover:bg-white/10'"
           role="button"
           tabindex="0"
           data-gamepad-focusable
@@ -68,8 +68,8 @@
 
         <!-- Mode: Instance Theme Background -->
         <div
-          class="surface-panel p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between"
-          :class="config.mode === 'theme' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 border-white/10 hover:bg-white/10'"
+          class="surface-panel p-4 rounded-xl cursor-pointer transition-all flex items-center justify-between"
+          :class="config.mode === 'theme' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 hover:bg-white/10'"
           role="button"
           tabindex="0"
           data-gamepad-focusable
@@ -91,7 +91,7 @@
             <img
               v-if="themeBgUrl"
               :src="themeBgUrl"
-              class="w-16 h-10 rounded-lg object-cover border border-white/20"
+              class="w-16 h-10 rounded-lg object-cover border border-[var(--color-border)]"
               alt="Theme BG"
             >
             <v-icon v-if="config.mode === 'theme'" color="primary" size="22">check_circle</v-icon>
@@ -100,8 +100,8 @@
 
         <!-- Mode: In-game Screenshots -->
         <div
-          class="surface-panel p-4 rounded-xl border transition-all flex flex-col gap-3"
-          :class="config.mode === 'screenshots' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 border-white/10'"
+          class="surface-panel p-4 rounded-xl transition-all flex flex-col gap-3"
+          :class="config.mode === 'screenshots' ? 'bg-primary/15 border-primary/50' : 'bg-white/5'"
         >
           <div
             class="flex items-center justify-between cursor-pointer"
@@ -123,12 +123,12 @@
           </div>
 
           <!-- Screenshots selector if screenshots exist -->
-          <div v-if="screenshotUrls.length > 0" class="pt-2 border-t border-white/10 flex flex-col gap-2">
+          <div v-if="screenshotUrls.length > 0" class="pt-2 border-t border-[var(--color-border)] flex flex-col gap-2">
             <div class="flex items-center justify-between text-xs text-white/70">
               <button
                 type="button"
                 class="px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-2 transition-colors"
-                :class="!config.selectedScreenshot ? 'bg-primary text-black border-primary' : 'bg-white/5 border-white/20 hover:bg-white/10'"
+                :class="!config.selectedScreenshot ? 'bg-primary text-black border-primary' : 'bg-white/5 border-[var(--color-border)] hover:bg-white/10'"
                 data-gamepad-focusable
                 @click="selectSlideshow"
               >
@@ -143,7 +143,7 @@
                 v-for="(url, idx) in screenshotUrls"
                 :key="url"
                 class="relative aspect-video rounded-lg overflow-hidden border-2 cursor-pointer transition-transform hover:scale-105"
-                :class="config.selectedScreenshot === url ? 'border-primary shadow-lg ring-2 ring-primary/50' : 'border-white/10 hover:border-white/40'"
+                :class="config.selectedScreenshot === url ? 'border-primary shadow-lg ring-2 ring-primary/50' : 'border-[var(--color-border)] hover:border-white/40'"
                 role="button"
                 tabindex="0"
                 data-gamepad-focusable
@@ -174,8 +174,8 @@
 
         <!-- Mode: Instance Icon -->
         <div
-          class="surface-panel p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between"
-          :class="config.mode === 'icon' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 border-white/10 hover:bg-white/10'"
+          class="surface-panel p-4 rounded-xl cursor-pointer transition-all flex items-center justify-between"
+          :class="config.mode === 'icon' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 hover:bg-white/10'"
           role="button"
           tabindex="0"
           data-gamepad-focusable
@@ -195,8 +195,8 @@
 
         <!-- Mode: Custom Image from PC -->
         <div
-          class="surface-panel p-4 rounded-xl border transition-all flex flex-col gap-3"
-          :class="config.mode === 'custom' ? 'bg-primary/15 border-primary/50' : 'bg-white/5 border-white/10'"
+          class="surface-panel p-4 rounded-xl transition-all flex flex-col gap-3"
+          :class="config.mode === 'custom' ? 'bg-primary/15 border-primary/50' : 'bg-white/5'"
         >
           <div
             class="flex items-center justify-between cursor-pointer"
@@ -217,7 +217,7 @@
             <v-icon v-if="config.mode === 'custom'" color="primary" size="22">check_circle</v-icon>
           </div>
 
-          <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
+          <div class="pt-2 border-t border-[var(--color-border)] flex items-center justify-between gap-3">
             <v-btn
               variant="outlined"
               color="primary"
@@ -232,7 +232,7 @@
             <div v-if="config.customUrl" class="flex items-center gap-2">
               <img
                 :src="config.customUrl"
-                class="w-16 h-10 rounded-lg object-cover border border-white/20"
+                class="w-16 h-10 rounded-lg object-cover border border-[var(--color-border)]"
                 alt="Custom BG"
               >
               <v-btn
@@ -249,7 +249,7 @@
       </div>
 
       <!-- Footer -->
-      <div class="pt-4 border-t border-white/10 flex justify-end">
+      <div class="pt-2 border-t border-[var(--color-border)] flex justify-end">
         <v-btn
           color="primary"
           class="rounded-xl font-bold px-6"

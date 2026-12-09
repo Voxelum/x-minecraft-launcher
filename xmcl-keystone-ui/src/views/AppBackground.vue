@@ -1,5 +1,10 @@
 <template>
   <div class="absolute z-0 h-full w-full">
+    <div
+      v-if="!customBackgroundVideo && (backgroundType === BackgroundType.PARTICLE || backgroundType === BackgroundType.HALO)"
+      class="absolute z-0 h-full w-full"
+      :style="{ background: backgroundColor }"
+    />
     <transition
       name="fade-transition"
     >
@@ -17,7 +22,8 @@
       />
       <Particles
         v-else-if="backgroundType === BackgroundType.PARTICLE"
-        color="#dedede"
+        :color="isDark ? '#dedede' : '#404040'"
+        :lines-color="isDark ? '#dedede' : '#404040'"
         class="absolute z-0 h-full w-full"
         :style="{ filter: `blur(${blur}px)` }"
         :click-mode="particleMode"
@@ -52,7 +58,7 @@
       name="fade-transition"
     >
       <div
-        v-if="((backgroundColorOverlay && !isHome) || backgroundType === BackgroundType.NONE) && !customBackgroundVideo"
+        v-if="!customBackgroundVideo && (backgroundType === BackgroundType.NONE || (backgroundColorOverlay && (backgroundType === BackgroundType.IMAGE || backgroundType === BackgroundType.VIDEO)))"
         class="z-3 absolute h-full w-full"
         :style="{ 'background': backgroundColor }"
       />
@@ -71,12 +77,9 @@ import { inject } from 'vue'
 const customCss = inject(kCustomCss)
 const customBackgroundVideo = computed(() => customCss?.customBackgroundVideo.value || '')
 
-const { sideBarColor, backgroundColorOverlay, backgroundColor, blur, backgroundImage, backgroundType, particleMode, backgroundImageFit, volume } = injection(kTheme)
+const { sideBarColor, isDark, backgroundColorOverlay, backgroundColor, blur, backgroundImage, backgroundType, particleMode, backgroundImageFit, volume } = injection(kTheme)
 const videoRef = ref(null as null | HTMLVideoElement)
 const isMuted = computed(() => volume.value <= 0)
-
-const route = useRoute()
-const isHome = computed(() => route.path === '/')
 
 watch(volume, (newVolume) => {
   if (videoRef.value) {
