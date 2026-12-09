@@ -1,6 +1,7 @@
 <template>
   <div
-    class="modrinth-header select-none px-6 pb-2 pt-10"
+    class="modrinth-header select-none px-6 pb-0 pt-6"
+    :class="{ 'is-scrolled': scrolled }"
     data-testid="modrinth-header"
     @wheel.stop
   >
@@ -23,7 +24,10 @@
         <h1 class="m-0 overflow-hidden text-ellipsis whitespace-nowrap text-2xl font-bold">
           {{ name || `Minecraft ${version.minecraft}` }}
         </h1>
-        <AvatarItemList :items="items" class="modrinth-header__meta" />
+        <div class="flex flex-wrap items-center gap-1">
+          <AvatarItemList v-if="!showRouteSlots" :items="items" class="modrinth-header__meta" />
+          <div id="modrinth-header-meta-slot" class="flex items-center" />
+        </div>
       </div>
       <div class="flex shrink-0 items-center gap-3">
         <HomeLaunchButtonStatus :active="active" />
@@ -45,7 +49,7 @@
     </div>
 
     <nav
-      class="modrinth-header__tabs mt-4 flex items-center gap-1"
+      class="modrinth-header__tabs mt-3 flex items-center gap-1"
       role="tablist"
     >
       <router-link
@@ -58,7 +62,7 @@
         <button
           role="tab"
           type="button"
-          class="modrinth-header__tab flex items-center gap-2 px-4 py-2"
+          class="modrinth-header__tab flex shrink-0 items-center gap-2 px-4 py-2"
           :class="{ active: isActive(tab.to) }"
           :aria-selected="isActive(tab.to)"
           :data-testid="`modrinth-tab-${tab.id}`"
@@ -71,6 +75,7 @@
         </button>
       </router-link>
       <div class="flex-grow" />
+      <div id="modrinth-header-search-slot" class="mr-2 flex items-center" />
       <router-view
         v-slot="{ Component }"
         name="actions"
@@ -87,10 +92,7 @@
       v-slot="{ Component }"
       name="extensions"
     >
-      <component
-        :is="Component"
-        class="mt-3"
-      />
+      <component :is="Component" class="modrinth-header__extensions" />
     </router-view>
   </div>
 </template>
@@ -103,6 +105,8 @@ import { kInstanceVersion } from '@/composables/instanceVersion'
 import { injection } from '@/util/inject'
 import HomeLaunchButton from './HomeLaunchButton.vue'
 import HomeLaunchButtonStatus from './HomeLaunchButtonStatus.vue'
+
+defineProps<{ scrolled?: boolean }>()
 
 const { instance, name, runtime: version } = injection(kInstance)
 const { versionHeader } = injection(kInstanceVersion)
@@ -133,10 +137,18 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 </script>
 
 <style scoped>
-.modrinth-header {
-  background: rgba(var(--v-theme-background), 0.92);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+.modrinth-header.is-scrolled::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  bottom: -24px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--app-bar-color, rgb(var(--v-theme-background))), transparent);
+  -webkit-backdrop-filter: blur(var(--blur-appbar, 12px));
+  backdrop-filter: blur(var(--blur-appbar, 12px));
+  -webkit-mask-image: linear-gradient(black 70%, transparent);
+  mask-image: linear-gradient(black 70%, transparent);
 }
 
 .modrinth-header__meta {
@@ -144,10 +156,15 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 }
 
 .modrinth-header__icon {
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   border-radius: 1rem;
   background: rgba(var(--v-theme-on-surface), 0.08);
+}
+
+.modrinth-header__extensions {
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .modrinth-header__tabs {

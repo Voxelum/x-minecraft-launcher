@@ -5,9 +5,9 @@
     <div
       class="flex flex-1 flex-grow-0 flex-row items-center justify-center gap-2"
     >
-      <AvatarItemList :items="extensionItems" />
+      <Teleport to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="extensionItems" /></Teleport>
       <div class="flex-grow" />
-      <MarketTextField
+      <Teleport to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
         :clearable="modrinthCategories.length > 0 || !!keyword"
         :value="keyword"
         :placeholder="t('shaderPack.searchHint')"
@@ -19,7 +19,7 @@
         @input="keyword = $event ?? ''"
         @clear-category="modrinthCategories = []"
         @blur="focused = false"
-      />
+      /></Teleport>
     </div>
     <MarketExtensions
       :modrinth="0"
@@ -38,6 +38,7 @@ import { kInstanceShaderPacks } from '@/composables/instanceShaderPack'
 import { kSearchModel } from '@/composables/search'
 import { getExtensionItemsFromRuntime } from '@/util/extensionItems'
 import { injection } from '@/util/inject'
+import { useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useQuery } from '@/composables/query'
 
 const { runtime: version } = injection(kInstance)
@@ -73,4 +74,5 @@ const selectedId = useQuery('id')
 watch(focused, (v) => { if (v) selectedId.value = '' })
 const { shaderMod } = injection(kInstanceShaderPacks)
 const { t } = useI18n()
+const modrinthLayout = useModrinthInstanceLayout()
 </script>

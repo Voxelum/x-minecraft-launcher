@@ -2,11 +2,11 @@
   <div class="mb-0 flex flex-col">
     <div class="flex flex-1 flex-grow-0 flex-row items-center justify-center">
       <div class="flex flex-grow-0 flex-row items-center justify-center gap-1">
-        <AvatarItemList :items="extensionItems" />
+        <Teleport to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="extensionItems" /></Teleport>
       </div>
       <div class="flex-grow" />
       <div class="invisible-scroll flex flex-grow justify-end gap-4 overflow-x-auto">
-        <MarketTextField
+        <Teleport to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
           :clearable="!!curseforgeCategory || modrinthCategories.length > 0 || !!keywordBuffer"
           :value="keywordBuffer"
           :placeholder="t('mod.search') + ' / ' + (source === 'remote' ? t('search.market') : source === 'local' ? t('search.local') : t('search.favorate')) "
@@ -18,7 +18,7 @@
           @input="keywordBuffer = $event ?? ''"
           @clear-category="onClear"
           @blur="focused = false"
-        />
+        /></Teleport>
       </div>
     </div>
     <MarketExtensions />
@@ -33,6 +33,7 @@ import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'
 import { getExtensionItemsFromRuntime } from '@/util/extensionItems'
 import { injection } from '@/util/inject'
+import { useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useDebounceFn } from '@vueuse/core'
 import { kSearchModel } from '@/composables/search'
 import { useQuery } from '@/composables/query'
@@ -41,6 +42,7 @@ const { runtime: version } = injection(kInstance)
 const { curseforgeCategory, modrinthCategories, gameVersion, source } = injection(kSearchModel)
 const { mods: modFiles } = injection(kInstanceModsContext)
 const { t } = useI18n()
+const modrinthLayout = useModrinthInstanceLayout()
 
 // Focusing the search field deselects the current item so the filter panel
 // (the default "nothing selected" right-pane content) is shown.

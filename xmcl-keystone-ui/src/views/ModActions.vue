@@ -11,7 +11,6 @@
       v-shared-tooltip="() => 'Alt'"
       icon
       variant="text"
-      size="large"
       :aria-pressed="isEnabledState"
       :class="{ 'v-btn--active': isEnabledState }"
       @click="isEnabledState = !isEnabledState"
@@ -21,7 +20,6 @@
     <v-btn
       v-shared-tooltip="() => t('mod.showDirectory')"
       icon
-      size="large"
       variant="text"
       @click="showDirectory(path)"
     >

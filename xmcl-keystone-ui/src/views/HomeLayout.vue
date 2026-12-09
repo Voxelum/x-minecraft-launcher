@@ -6,7 +6,7 @@
     @wheel.stop
     @scroll.passive="onScroll"
   >
-    <HomeModrinthHeader v-if="modrinthLayout" class="sticky top-0 z-20" />
+    <HomeModrinthHeader v-if="modrinthLayout" class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
     <HomeHeader v-else class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
 
     <!-- This is to fix strange hover color issue... -->

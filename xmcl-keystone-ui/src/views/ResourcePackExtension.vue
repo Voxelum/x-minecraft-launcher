@@ -6,10 +6,10 @@
       <div
         class="flex flex-grow-0 flex-row items-center justify-center gap-1"
       >
-        <AvatarItemList :items="extensionItems" />
+        <Teleport to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="extensionItems" /></Teleport>
       </div>
       <div class="flex-grow" />
-      <MarketTextField
+      <Teleport to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
         :clearable="!!curseforgeCategory || modrinthCategories.length > 0 || !!keyword"
         :value="keyword"
         :placeholder="t('resourcepack.searchHint')"
@@ -21,7 +21,7 @@
         @input="keyword = $event ?? ''"
         @clear-category="onClear"
         @blur="focused = false"
-      />
+      /></Teleport>
     </div>
     <MarketExtensions
     />
@@ -37,6 +37,7 @@ import { kInstanceResourcePacks } from '@/composables/instanceResourcePack'
 import { kSearchModel } from '@/composables/search'
 import { getExtensionItemsFromRuntime } from '@/util/extensionItems'
 import { injection } from '@/util/inject'
+import { useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useQuery } from '@/composables/query'
 
 const { runtime } = injection(kInstance)
@@ -62,4 +63,5 @@ const onClear = () => {
   modrinthCategories.value = []
 }
 const { t } = useI18n()
+const modrinthLayout = useModrinthInstanceLayout()
 </script>
