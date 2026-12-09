@@ -34,6 +34,10 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'server_start',
   'server_stop',
   'remote_service',
+  'java_install',
+  'instance_repair',
+  'mod_dependencies_install',
+  'mod_update_stage',
 ])
 
 const HIGH_RISK_TOOLS = new Set<string>([
@@ -355,6 +359,54 @@ export function describeDynamicToolConfirmation(
         description,
         details,
         confirmLabel: label.confirmLabel,
+        risk,
+        actionId: name,
+      }
+    }
+    case 'java_install': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Major version', args.majorVersion)
+      return {
+        title: 'Install Java runtime',
+        description,
+        details,
+        confirmLabel: 'Install',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'instance_repair': {
+      pushDetail(details, 'Instance', args.instanceId)
+      return {
+        title: 'Repair instance',
+        description,
+        details,
+        confirmLabel: 'Repair',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'mod_dependencies_install': {
+      pushDetail(details, 'Instance', args.instanceId)
+      return {
+        title: 'Stage missing mod dependencies',
+        description,
+        details,
+        confirmLabel: 'Stage',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'mod_update_stage': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Policy', args.policy)
+      if (args.skipVersion !== undefined) pushDetail(details, 'Skip mismatched MC version', args.skipVersion)
+      if (args.releaseOnly !== undefined) pushDetail(details, 'Release only', args.releaseOnly)
+      return {
+        title: 'Stage mod updates',
+        description,
+        details,
+        confirmLabel: 'Stage',
         risk,
         actionId: name,
       }

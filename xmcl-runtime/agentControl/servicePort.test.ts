@@ -1631,4 +1631,421 @@ describe('service launcher port', () => {
     expect(exited).toMatchObject({ ok: true, pid: 42, exited: true, code: 0 })
     expect(listeners.size).toBe(0)
   })
+
+  test('Wave 2B: java_diagnose and java_install resolve compatibility and install target Java', async () => {
+    const installedRequests: Array<{ type: 'java'; target: { majorVersion: number; component: string } }> = []
+    let refreshed = false
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            path: '/inst/mc21',
+            instances: [{ path: '/inst/mc21', name: 'MC 1.21.1', runtime: { minecraft: '1.21.1' }, version: '1.21.1' }],
+            all: {
+              '/inst/mc21': { name: 'MC 1.21.1', runtime: { minecraft: '1.21.1' }, version: '1.21.1' },
+            },
+          }
+        },
+        async createInstance() { return '/inst/mc21' },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst/mc21' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+        async installJava(req) {
+          installedRequests.push(req)
+          return { path: '/jre/21/bin/java', version: '21.0.5', majorVersion: req.target.majorVersion }
+        },
+      },
+      localVersions: {
+        async getLocalVersions() {
+          return { local: [{ id: '1.21.1', minecraft: '1.21.1' }] }
+        },
+        async resolveLocalVersion(id) {
+          return { id, minecraftVersion: '1.21.1', javaVersion: { majorVersion: 21, component: 'java-runtime-delta' } }
+        },
+      },
+      java: {
+        async getJavaState() {
+          return {
+            all: [{ path: '/usr/bin/java17', version: '17.0.10', majorVersion: 17, valid: true }],
+          }
+        },
+        async refreshLocalJava() {
+          refreshed = true
+        },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const diag = await port.diagnoseJava!({})
+    expect(diag).toMatchObject({
+      available: true,
+      issue: 'missing',
+      noJavaFound: false,
+      requiredMajorVersion: 21,
+      selectedJava: null,
+    })
+
+    const installed = await port.installJava!({})
+    expect(installedRequests).toEqual([{ type: 'java', target: { majorVersion: 21, component: 'java-runtime-delta' } }])
+    expect(refreshed).toBe(true)
+    expect(installed).toMatchObject({
+      ok: true,
+      sourcePreference: 'globalPreferredJavaVendor',
+      requiredMajorVersion: 21,
+      path: '/jre/21/bin/java',
+      version: '21.0.5',
+      majorVersion: 21,
+    })
+  })
+
+  test('Wave 2B: instance_diagnose and instance_repair diagnose issues and repair version', async () => {
+    let repaired = false
+    const edited: Array<{ instancePath: string; version?: string }> = []
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            path: '/inst/mc',
+            instances: [{ path: '/inst/mc', name: 'MC', runtime: { minecraft: '1.21.1' }, version: '' }],
+            all: {
+              '/inst/mc': { name: 'MC', runtime: { minecraft: '1.21.1' }, version: '' },
+            },
+          }
+        },
+        async createInstance() { return '/inst/mc' },
+        async editInstance(opts) {
+          edited.push({ instancePath: opts.instancePath, version: opts.version })
+        },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst/mc' } } },
+      versions: {
+        async installInstance() {
+          repaired = true
+          return { version: '1.21.1-fabric' }
+        },
+        async install() { return '1.21.1' },
+        async diagnose() {
+          return repaired
+            ? { libraries: [], assets: [] }
+            : { libraries: [{ name: 'lib1' }], assets: [{ name: 'a1' }, { name: 'a2' }] }
+        },
+      },
+      localVersions: {
+        async getLocalVersions() {
+          return { local: [{ id: '1.21.1', minecraft: '1.21.1' }] }
+        },
+        async resolveLocalVersion(id) {
+          return { id, minecraftVersion: '1.21.1', javaVersion: { majorVersion: 21, component: 'java-runtime-delta' } }
+        },
+      },
+      java: {
+        async getJavaState() {
+          return { all: [{ path: '/jre/21/bin/java', version: '21.0.5', majorVersion: 21, valid: true }] }
+        },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const before = await port.diagnoseInstance!({})
+    expect(before).toMatchObject({
+      available: true,
+      healthy: false,
+      counts: { libraries: 1, assets: 2 },
+    })
+
+    const repair = await port.repairInstance!({})
+    expect(repair).toMatchObject({
+      ok: true,
+      before: { healthy: false },
+      after: { healthy: true, counts: { libraries: 0, assets: 0 } },
+    })
+    expect(edited).toEqual([{ instancePath: '/inst/mc', version: '1.21.1-fabric' }])
+  })
+
+  test('Wave 2B: mod_dependencies_check and stateless mod_dependencies_install stage missing deps', async () => {
+    const stagedCalls: Array<{ path: string; oldFiles: unknown[]; files: unknown[] }> = []
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            path: '/inst/modded',
+            instances: [{ path: '/inst/modded', name: 'Modded', runtime: { minecraft: '1.21.1', fabricLoader: '0.16.14' } }],
+            all: { '/inst/modded': { name: 'Modded', runtime: { minecraft: '1.21.1', fabricLoader: '0.16.14' } } },
+          }
+        },
+        async createInstance() { return '/inst/modded' },
+      },
+      install: {
+        async stageInstanceFiles(opts) {
+          stagedCalls.push(opts)
+          return { files: opts.files }
+        },
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst/modded' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      mods: {
+        async installToServer() {},
+        async getInstalledMods() {
+          return [
+            {
+              fileName: 'sodium-0.6.0.jar',
+              path: '/inst/modded/mods/sodium-0.6.0.jar',
+              hash: 'sha1-sodium',
+              enabled: true,
+              name: 'Sodium',
+              metadata: { modrinth: { projectId: 'AANobbMI', versionId: 'v-sodium' } },
+            },
+          ]
+        },
+      },
+      catalog: {
+        async searchProjects() { return { hits: [], offset: 0, limit: 10, total_hits: 0 } },
+        async getProjectVersions() { return [] },
+        async getProjectVersionsByHash() {
+          return {
+            'sha1-sodium': {
+              project_id: 'AANobbMI',
+              dependencies: [{ project_id: 'P7dR8mSH', version_id: 'v-fapi', dependency_type: 'required' }],
+            },
+          }
+        },
+        async getProjectVersionsById() {
+          return [
+            {
+              id: 'v-fapi',
+              project_id: 'P7dR8mSH',
+              version_number: '0.100.0',
+              files: [{ filename: 'fabric-api-0.100.0.jar', primary: true, hashes: { sha1: 'sha1-fapi' } }],
+            },
+          ]
+        },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const checked = await port.checkModDependencies!({})
+    expect(checked).toEqual({
+      missing: [{ file: 'mods/fabric-api-0.100.0.jar', requiredBy: 'Sodium' }],
+    })
+
+    const staged = await port.installModDependencies!({})
+    expect(staged).toMatchObject({
+      staged: 1,
+      files: ['mods/fabric-api-0.100.0.jar'],
+    })
+    expect(stagedCalls).toHaveLength(1)
+  })
+
+  test('Wave 2B: mod_unused_scan identifies unused library mods only', async () => {
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            path: '/inst/libs',
+            instances: [{ path: '/inst/libs', name: 'Libs', runtime: { minecraft: '1.21.1', fabricLoader: '0.16.14' } }],
+            all: { '/inst/libs': { name: 'Libs', runtime: { minecraft: '1.21.1', fabricLoader: '0.16.14' } } },
+          }
+        },
+        async createInstance() { return '/inst/libs' },
+      },
+      install: {
+        async stageInstanceFiles() {},
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst/libs' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      mods: {
+        async installToServer() {},
+        async getInstalledMods() {
+          return [
+            {
+              fileName: 'cloth-config.jar',
+              path: '/inst/libs/mods/cloth-config.jar',
+              hash: 'h1',
+              enabled: true,
+              metadata: {
+                fabric: { id: 'cloth-config', version: '1.0.0' },
+                modrinth: { projectId: 'cloth-proj' },
+              },
+            },
+            {
+              fileName: 'sodium.jar',
+              path: '/inst/libs/mods/sodium.jar',
+              hash: 'h2',
+              enabled: true,
+              metadata: {
+                fabric: { id: 'sodium', version: '0.6.0' },
+                modrinth: { projectId: 'sodium-proj' },
+              },
+            },
+          ]
+        },
+      },
+      catalog: {
+        async searchProjects() { return { hits: [], offset: 0, limit: 10, total_hits: 0 } },
+        async getProjectVersions() { return [] },
+        async getProjects() {
+          return [
+            { id: 'cloth-proj', categories: ['library'] },
+            { id: 'sodium-proj', categories: ['optimization'] },
+          ]
+        },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const scanned = await port.scanUnusedMods!({})
+    expect(scanned).toEqual({
+      unused: [{ path: 'mods/cloth-config.jar' }],
+    })
+  })
+
+  test('Wave 2B: mod_update_check fixes CurseForge skipVersion and mod_update_stage reuses cache or recomputes statelessly', async () => {
+    let cfModFilesCalls = 0
+    const stagedCalls: Array<{ path: string; oldFiles: unknown[]; files: unknown[] }> = []
+    const services: XmclControlServices = {
+      instances: {
+        async getSharedInstancesState() {
+          return {
+            path: '/inst/up',
+            instances: [{ path: '/inst/up', name: 'Up', runtime: { minecraft: '1.21.1', forge: '51.0.0' } }],
+            all: { '/inst/up': { name: 'Up', runtime: { minecraft: '1.21.1', forge: '51.0.0' } } },
+          }
+        },
+        async createInstance() { return '/inst/up' },
+      },
+      install: {
+        async stageInstanceFiles(opts) {
+          stagedCalls.push(opts)
+          return { files: opts.files }
+        },
+        async getInstanceInstallManifest() { return undefined },
+        async applyInstanceInstallManifest() {},
+      },
+      modpack: { async importModpack() { return { instancePath: '/inst/up' } } },
+      versions: {
+        async installInstance() { return { version: '1.21.1' } },
+        async install() { return '1.21.1' },
+      },
+      mods: {
+        async installToServer() {},
+        async getInstalledMods() {
+          return [
+            {
+              fileName: 'jei-old.jar',
+              path: '/inst/up/mods/jei-old.jar',
+              hash: 'sha1-jei-old',
+              size: 100,
+              enabled: true,
+              name: 'JEI',
+              version: '19.0.0',
+              metadata: { curseforge: { projectId: 238222, fileId: 1001 } },
+            },
+            {
+              fileName: 'legacy-mod.jar',
+              path: '/inst/up/mods/legacy-mod.jar',
+              hash: 'sha1-legacy',
+              size: 200,
+              enabled: true,
+              name: 'LegacyMod',
+              version: '1.0.0',
+              metadata: { curseforge: { projectId: 999999, fileId: 2001 } },
+            },
+          ]
+        },
+      },
+      curseforge: {
+        hasApiKey: () => true,
+        async searchMods() { return { data: [] } },
+        async getFiles() {
+          return [
+            { id: 1001, modId: 238222, gameVersions: ['1.21.1'] },
+            { id: 2001, modId: 999999, gameVersions: ['1.20.1'] },
+          ]
+        },
+        async getModFiles(opts) {
+          cfModFilesCalls++
+          if (opts.modId === 238222) {
+            return {
+              data: [
+                {
+                  id: 1002,
+                  modId: 238222,
+                  fileName: 'jei-new.jar',
+                  displayName: 'JEI 19.1.0',
+                  gameVersions: ['1.21.1'],
+                  releaseType: 1,
+                  fileDate: '2025-01-01T00:00:00Z',
+                  hashes: [{ algo: 1, value: 'sha1-jei-new' }],
+                  fileLength: 150,
+                } as never,
+              ],
+            }
+          }
+          return { data: [] }
+        },
+      },
+      processes: { async kill() {}, async getGameProcesses() { return [] } },
+      logs: { async getLogContent() { return '' }, async getServerLogContent() { return '' } },
+      commands: { async dispatch() { return undefined } },
+    }
+
+    const port = createServiceLauncherPort(services)
+    const checked = await port.checkModUpdates!({ policy: 'curseforgeOnly', skipVersion: true })
+    // legacy-mod (fileId 2001, modId 999999) was skipped because its file targeted 1.20.1, not 1.21.1
+    expect(checked).toEqual({
+      updates: [{ mod: 'JEI', from: '19.0.0', to: 'JEI 19.1.0', source: 'curseforge' }],
+    })
+    expect(cfModFilesCalls).toBe(1)
+
+    // Subsequent stage with no explicit options reuses cached plans without re-fetching
+    const staged = await port.stageModUpdates!({})
+    expect(cfModFilesCalls).toBe(1)
+    expect(staged).toMatchObject({
+      staged: 1,
+      mods: ['JEI'],
+    })
+    expect(stagedCalls).toHaveLength(1)
+
+    // Stateless fallback after cache was cleared recomputes fresh
+    const stagedAgain = await port.stageModUpdates!({ policy: 'curseforgeOnly', skipVersion: true })
+    expect(cfModFilesCalls).toBe(2)
+    expect(stagedAgain).toMatchObject({
+      staged: 1,
+      mods: ['JEI'],
+    })
+  })
 })

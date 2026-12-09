@@ -1,11 +1,15 @@
 import os from 'node:os'
 import { access, stat } from 'node:fs/promises'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import {
   type CompatibleDetail,
+  type InstanceFile,
   type ModLoaderCheckTarget,
   type ModResourceLike,
+  collectMissingCurseforgeDependencies,
+  collectMissingModrinthDependencies,
   createAgentModDiagnosis,
+  deduplicateModDependencyInstallations,
   getAgentModCompatibilityGuidance,
   getModDependencies,
   getModLoaderIncompatibilities,
@@ -14,9 +18,19 @@ import {
 } from '@xmcl/instance'
 import {
   asInstanceId,
+  findMatchedVersion,
+  getAutoOrManuallJava,
+  getAutoSelectedJava,
+  getInstanceFileFromCurseforgeFile,
+  getInstanceFileFromModrinthVersion,
+  JavaCompatibleState,
   type AgentMarketProjectListPresentation,
   type AgentMarketProjectType,
+  type Java,
+  type JavaRecord,
+  type VersionHeader,
 } from '@xmcl/runtime-api'
+import type { File as CurseforgeFile } from '@xmcl/curseforge'
 import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
 import { resolveLoaderSentinels, type LoaderCatalog } from './loaderResolve'
@@ -32,8 +46,8 @@ export interface XmclControlServices {
   instances: {
     getSharedInstancesState(): Promise<{
       path?: string
-      instances: Array<{ path: string; name: string; runtime?: object; version?: string; remoteServer?: unknown }>
-      all: Record<string, { name?: string; runtime?: object; version?: string; remoteServer?: unknown }>
+      instances: Array<{ path: string; name: string; runtime?: object; version?: string; java?: string; remoteServer?: unknown }>
+      all: Record<string, { name?: string; runtime?: object; version?: string; java?: string; remoteServer?: unknown }>
     }>
     createInstance(options: { name: string; runtime?: Record<string, string> }): Promise<string>
     duplicateInstance?(path: string): Promise<string>
@@ -225,6 +239,25 @@ export interface XmclControlServices {
       selectedVersion?: string
     }): Promise<{ version: string }>
     install(request: { type: 'server'; runtime: object; path: string }): Promise<string>
+    installJava?(request: {
+      type: 'java'
+      target: { majorVersion: number; component: string }
+    }): Promise<Java>
+    diagnose?(options: {
+      version: string
+      side?: 'client' | 'server'
+    }): Promise<
+      | {
+          jar?: string
+          forge?: { version: string }
+          optifine?: string | { type: string; patch: string }
+          profile?: unknown
+          assetsIndex?: unknown
+          libraries?: unknown[]
+          assets?: unknown[]
+        }
+      | undefined
+    >
   }
   processes: {
     kill(pid: number, force?: boolean): Promise<void>
@@ -281,6 +314,7 @@ export interface XmclControlServices {
     installToServer(instancePath: string, files: string[]): Promise<void>
     enable?(options: { path: string; files: string[] }): Promise<void>
     disable?(options: { path: string; files: string[] }): Promise<void>
+    refreshMetadata?(instancePath: string): Promise<void>
     watch?(instancePath: string): Promise<{
       files: Array<{
         fileName: string
@@ -296,6 +330,10 @@ export interface XmclControlServices {
       hash?: string
       size?: number
       enabled: boolean
+      name?: string
+      version?: string
+      modId?: string
+      modLoaders?: string[]
       metadata: {
         fabric?: unknown
         forge?: unknown
@@ -317,8 +355,12 @@ export interface XmclControlServices {
         version: string
         majorVersion: number
         valid: boolean
+        arch?: string
       }>
     }>
+    resolveJava?(path: string, expectedMajorVersion?: number): Promise<Java | undefined>
+    refreshLocalJava?(force?: boolean): Promise<unknown>
+    getGlobalJava?(): string | undefined
   }
   resourcePacks?: {
     watch(instancePath: string): Promise<{
@@ -409,6 +451,11 @@ export interface XmclControlServices {
     deleteVersion?(id: string): Promise<unknown>
     showVersionDirectory?(id: string): Promise<boolean>
     showVersionsDirectory?(): Promise<boolean>
+    resolveLocalVersion?(id: string): Promise<{
+      id: string
+      minecraftVersion: string
+      javaVersion?: { majorVersion: number; component: string }
+    }>
     resolveServerVersion?(id: string): Promise<unknown>
   }
   options?: {
@@ -2841,5 +2888,976 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           },
         }
       : {}),
+
+    ...createWave2BTools(services),
+  }
+}
+
+type InstalledModEntry = NonNullable<
+  Awaited<ReturnType<NonNullable<NonNullable<XmclControlServices['mods']>['getInstalledMods']>>>
+>[number]
+
+type ModUpgradePolicy = 'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'
+
+type ModUpgradePlan =
+  | {
+      source: 'modrinth'
+      version: ProjectVersion
+      mod: InstalledModEntry
+      filePath: string
+    }
+  | {
+      source: 'curseforge'
+      file: CurseforgeFile
+      mod: InstalledModEntry
+      filePath: string
+    }
+
+function javaCompatibilityLabel(compatible: number | undefined) {
+  if (compatible === undefined) return 'unknown' as const
+  if (compatible === JavaCompatibleState.Matched) return 'matched' as const
+  if (compatible === JavaCompatibleState.MayIncompatible) return 'may-incompatible' as const
+  if (compatible === JavaCompatibleState.VeryLikelyIncompatible) return 'very-likely-incompatible' as const
+  return 'unknown' as const
+}
+
+function getModDisplayName(mod: InstalledModEntry): string {
+  if (mod.name) return mod.name
+  const fabric = mod.metadata.fabric as { name?: string } | Array<{ name?: string }> | undefined
+  if (Array.isArray(fabric) && fabric[0]?.name) return fabric[0].name
+  if (fabric && !Array.isArray(fabric) && fabric.name) return fabric.name
+  const forge = mod.metadata.forge as { modList?: Array<{ name?: string }>; modsToml?: Array<{ displayName?: string }> } | undefined
+  if (forge?.modsToml?.[0]?.displayName) return forge.modsToml[0].displayName
+  if (forge?.modList?.[0]?.name) return forge.modList[0].name
+  const neoforge = mod.metadata.neoforge as { modsToml?: Array<{ displayName?: string }> } | undefined
+  if (neoforge?.modsToml?.[0]?.displayName) return neoforge.modsToml[0].displayName
+  const quilt = mod.metadata.quilt as { quilt_loader?: { metadata?: { name?: string } } } | undefined
+  if (quilt?.quilt_loader?.metadata?.name) return quilt.quilt_loader.metadata.name
+  return mod.fileName
+}
+
+function getModVersionString(mod: InstalledModEntry): string {
+  if (mod.version) return mod.version
+  const fabric = mod.metadata.fabric as { version?: string } | Array<{ version?: string }> | undefined
+  if (Array.isArray(fabric) && fabric[0]?.version) return fabric[0].version
+  if (fabric && !Array.isArray(fabric) && fabric.version) return fabric.version
+  const forge = mod.metadata.forge as { modList?: Array<{ version?: string }>; modsToml?: Array<{ version?: string }> } | undefined
+  if (forge?.modsToml?.[0]?.version) return forge.modsToml[0].version
+  if (forge?.modList?.[0]?.version) return forge.modList[0].version
+  const neoforge = mod.metadata.neoforge as { modsToml?: Array<{ version?: string }> } | undefined
+  if (neoforge?.modsToml?.[0]?.version) return neoforge.modsToml[0].version
+  const quilt = mod.metadata.quilt as { quilt_loader?: { version?: string } } | undefined
+  if (quilt?.quilt_loader?.version) return quilt.quilt_loader.version
+  return ''
+}
+
+function getRuntimeModrinthLoaders(runtime: {
+  fabricLoader?: string
+  forge?: string
+  quiltLoader?: string
+  neoForged?: string
+}): string[] {
+  const loaders: string[] = []
+  if (runtime.neoForged) loaders.push('neoforge')
+  if (runtime.forge) loaders.push('forge')
+  if (runtime.fabricLoader) loaders.push('fabric')
+  if (runtime.quiltLoader) loaders.push('quilt')
+  return loaders
+}
+
+function getRuntimeCurseforgeLoaderType(runtime: {
+  fabricLoader?: string
+  forge?: string
+  quiltLoader?: string
+  neoForged?: string
+}): number {
+  if (runtime.neoForged) return 6
+  if (runtime.forge) return 1
+  if (runtime.fabricLoader) return 4
+  if (runtime.quiltLoader) return 5
+  return 0
+}
+
+function getJavaComponentForMajor(majorVersion: number): string {
+  if (majorVersion <= 8) return 'jre-legacy'
+  if (majorVersion <= 16) return 'java-runtime-alpha'
+  if (majorVersion === 17) return 'java-runtime-gamma'
+  return 'java-runtime-delta'
+}
+
+function createWave2BTools(services: XmclControlServices): Partial<LauncherPort> {
+  type UpgradeCacheEntry = {
+    optionsKey: string
+    modSignature: string
+    plans: ModUpgradePlan[]
+  }
+  const upgradeCache = new Map<string, UpgradeCacheEntry>()
+
+  async function resolveInstanceContext(instanceId?: string) {
+    const state = await services.instances.getSharedInstancesState()
+    const instancePath = instanceId ?? state.path ?? state.instances[0]?.path
+    if (!instancePath) {
+      throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+    }
+    const inst = state.all[instancePath] ?? state.instances.find((item) => item.path === instancePath)
+    if (!inst) {
+      throw Object.assign(new Error(`Instance not found: ${instancePath}`), { code: 'not_found', retryable: false })
+    }
+    const runtime = (inst.runtime ?? {}) as {
+      minecraft?: string
+      fabricLoader?: string
+      forge?: string
+      quiltLoader?: string
+      neoForged?: string
+      optifine?: string
+      labyMod?: string
+    }
+    return {
+      instancePath,
+      version: inst.version ?? '',
+      java: inst.java,
+      runtime,
+    }
+  }
+
+  async function resolveMatchedLocalVersion(runtime: {
+    minecraft?: string
+    fabricLoader?: string
+    forge?: string
+    quiltLoader?: string
+    neoForged?: string
+    optifine?: string
+    labyMod?: string
+  }, selectedVersion: string) {
+    if (!services.localVersions) return undefined
+    const state = await services.localVersions.getLocalVersions()
+    const matched = findMatchedVersion(
+      state.local as unknown as VersionHeader[],
+      selectedVersion,
+      {
+        minecraft: runtime.minecraft ?? '',
+        forge: runtime.forge,
+        fabricLoader: runtime.fabricLoader,
+        quiltLoader: runtime.quiltLoader,
+        neoForged: runtime.neoForged,
+        optifine: runtime.optifine,
+        labyMod: runtime.labyMod,
+      },
+    )
+    if (!matched) return undefined
+    if (services.localVersions.resolveLocalVersion) {
+      try {
+        return await services.localVersions.resolveLocalVersion(matched.id)
+      } catch {
+        return undefined
+      }
+    }
+    return { id: matched.id, minecraftVersion: matched.minecraft }
+  }
+
+  async function diagnoseJavaImpl(instanceId?: string) {
+    if (!services.java) {
+      throw Object.assign(new Error('Java service is not available'), { code: 'unavailable', retryable: false })
+    }
+    const ctx = await resolveInstanceContext(instanceId)
+    const [javaState, resolvedVersion] = await Promise.all([
+      services.java.getJavaState(),
+      resolveMatchedLocalVersion(ctx.runtime, ctx.version),
+    ])
+    const allJavas = javaState.all as JavaRecord[]
+    const globalJava = services.java.getGlobalJava?.() || undefined
+    const auto = getAutoSelectedJava(
+      allJavas,
+      ctx.runtime.minecraft ?? '',
+      ctx.runtime.forge,
+      resolvedVersion as Parameters<typeof getAutoSelectedJava>[3],
+      globalJava,
+    )
+    const resolveJavaFn = services.java.resolveJava
+      ? (p: string) => services.java!.resolveJava!(p)
+      : async (p: string) => allJavas.find((j) => j.path === p)
+    const resolved = await getAutoOrManuallJava(auto, resolveJavaFn, ctx.java)
+    const selected = resolved.java || resolved.auto.java
+    let issue: 'none' | 'invalid' | 'incompatible' | 'missing' = 'none'
+    if (ctx.java) {
+      if (!selected?.valid) {
+        issue = 'invalid'
+      } else if (resolved.quality !== undefined && resolved.quality !== JavaCompatibleState.Matched) {
+        issue = 'incompatible'
+      }
+    } else if (!selected) {
+      issue = 'missing'
+    }
+    return {
+      available: true,
+      issue,
+      noJavaFound: !!resolved.auto.noJava,
+      requiredMajorVersion: resolved.auto.javaVersion?.majorVersion,
+      compatibility: javaCompatibilityLabel(resolved.quality),
+      selectedJava: selected
+        ? {
+            path: selected.path,
+            version: selected.version,
+            majorVersion: selected.majorVersion,
+            valid: selected.valid,
+          }
+        : null,
+      installedJavas: allJavas.map((j) => ({
+        path: j.path,
+        version: j.version,
+        majorVersion: j.majorVersion,
+        valid: j.valid,
+      })),
+    }
+  }
+
+  async function diagnoseInstanceImpl(instanceId?: string) {
+    const ctx = await resolveInstanceContext(instanceId)
+    const resolved = await resolveMatchedLocalVersion(ctx.runtime, ctx.version)
+    const issues: string[] = []
+    let missingLibraries = 0
+    let missingAssets = 0
+
+    if (!resolved) {
+      issues.push('version is not resolved')
+    } else {
+      if (!ctx.java && services.java) {
+        const javaState = await services.java.getJavaState()
+        const selected = getAutoSelectedJava(
+          javaState.all as JavaRecord[],
+          ctx.runtime.minecraft ?? resolved.minecraftVersion,
+          ctx.runtime.forge,
+          resolved as Parameters<typeof getAutoSelectedJava>[3],
+          services.java.getGlobalJava?.() || undefined,
+        )
+        if (!selected.java && selected.javaVersion) {
+          issues.push(`required Java ${selected.javaVersion.majorVersion} is not installed`)
+        }
+      }
+      if (services.versions.diagnose) {
+        const diag = await services.versions.diagnose({ version: resolved.id, side: 'client' })
+        if (diag) {
+          missingLibraries = diag.libraries?.length ?? 0
+          missingAssets = diag.assets?.length ?? 0
+          if (diag.jar) issues.push(`minecraft jar missing or corrupted (${diag.jar})`)
+          if (diag.forge) issues.push(`forge is not installed (${diag.forge.version})`)
+          if (diag.optifine) {
+            const label = typeof diag.optifine === 'string' ? diag.optifine : `${diag.optifine.type}_${diag.optifine.patch}`
+            issues.push(`optifine is not installed (${label})`)
+          }
+          if (diag.profile) issues.push('mod-loader install profile must run')
+          if (diag.assetsIndex) issues.push('assets index missing or corrupted')
+          if (missingLibraries) issues.push(`${missingLibraries} libraries missing or corrupted`)
+          if (missingAssets) issues.push(`${missingAssets} assets missing`)
+        }
+      }
+    }
+
+    return {
+      available: true,
+      instance: ctx.instancePath,
+      runtime: ctx.runtime,
+      selectedVersion: ctx.version,
+      resolvedVersion: resolved?.id,
+      healthy: issues.length === 0,
+      issues,
+      counts: {
+        libraries: missingLibraries,
+        assets: missingAssets,
+      },
+    }
+  }
+
+  async function computeMissingModDependencies(
+    instancePath: string,
+    runtime: {
+      minecraft?: string
+      fabricLoader?: string
+      forge?: string
+      quiltLoader?: string
+      neoForged?: string
+    },
+    signal?: AbortSignal,
+  ): Promise<{ installations: Array<[InstanceFile, InstalledModEntry]>; error?: string }> {
+    if (!services.mods?.getInstalledMods) {
+      throw Object.assign(new Error('Installed mods service is not available'), { code: 'unavailable', retryable: false })
+    }
+    if (services.mods.refreshMetadata) {
+      await services.mods.refreshMetadata(instancePath).catch(() => undefined)
+    }
+    const allMods = await services.mods.getInstalledMods(instancePath)
+    const mods = allMods.filter((m) => m.enabled)
+    const result: Array<[InstanceFile, InstalledModEntry]> = []
+    const errors: string[] = []
+
+    const checkModrinth = async () => {
+      if (!services.catalog?.getProjectVersionsByHash) return
+      const modrinthTarget = mods.filter((m) => m.metadata.modrinth?.projectId && m.hash)
+      if (modrinthTarget.length === 0) return
+      const hashes = modrinthTarget.map((m) => m.hash!)
+      const versions = (await services.catalog.getProjectVersionsByHash(hashes, 'sha1', signal)) as Record<
+        string,
+        {
+          project_id: string
+          dependencies: Array<{ project_id?: string | null; version_id?: string | null; dependency_type: string }>
+        }
+      >
+      const installedProjectIds = new Set(modrinthTarget.map((m) => m.metadata.modrinth!.projectId))
+      const missing = collectMissingModrinthDependencies(installedProjectIds, versions)
+      const deps: Record<string, string> = {}
+      const reverseDeps: Record<string, string> = {}
+      for (const item of missing) {
+        deps[item.projectId] = item.versionId ?? ''
+        reverseDeps[item.projectId] = item.requiredByProjectId
+      }
+
+      const depVersions = Object.values(deps).filter(Boolean)
+      if (depVersions.length > 0 && services.catalog.getProjectVersionsById) {
+        const toInstall = (await services.catalog.getProjectVersionsById(depVersions, signal)) as ProjectVersion[]
+        for (const v of toInstall) {
+          delete deps[v.project_id]
+          const sourceDep = reverseDeps[v.project_id]
+          const mod = modrinthTarget.find((m) => m.metadata.modrinth?.projectId === sourceDep)
+          if (mod) {
+            result.push([getInstanceFileFromModrinthVersion(v), mod])
+          }
+        }
+      }
+
+      const loaders = getRuntimeModrinthLoaders(runtime)
+      const depProjects = Object.keys(deps)
+      await Promise.allSettled(
+        depProjects.map(async (projectId) => {
+          const versionsList = await services.catalog!.getProjectVersions(
+            projectId,
+            {
+              loaders: loaders.length > 0 ? [loaders[0]] : undefined,
+              gameVersions: runtime.minecraft ? [runtime.minecraft] : undefined,
+            },
+            signal,
+          )
+          if (versionsList[0]) {
+            const sourceDep = reverseDeps[projectId]
+            const mod = modrinthTarget.find((m) => m.metadata.modrinth?.projectId === sourceDep)
+            if (mod) {
+              result.push([getInstanceFileFromModrinthVersion(versionsList[0]), mod])
+            }
+          }
+        }),
+      )
+    }
+
+    const checkCurseforge = async () => {
+      const cf = services.curseforge
+      if (!cf?.getFiles || (cf.hasApiKey && !cf.hasApiKey())) return
+      const fileIds = mods
+        .map((m) => (!m.metadata.modrinth ? m.metadata.curseforge?.fileId : undefined))
+        .filter((id): id is number => typeof id === 'number')
+      if (fileIds.length === 0) return
+      const files = (await cf.getFiles(fileIds, signal)) as Array<{
+        modId: number
+        dependencies: Array<{ modId: number; relationType: number }>
+      }>
+      const installedModIds = new Set(
+        mods
+          .map((m) => m.metadata.curseforge?.projectId)
+          .filter((id): id is number => typeof id === 'number'),
+      )
+      const missing = collectMissingCurseforgeDependencies(installedModIds, files)
+      const reverseDeps = Object.fromEntries(missing.map((item) => [item.modId, item.requiredByModId])) as Record<
+        number,
+        number
+      >
+      const loader = getRuntimeCurseforgeLoaderType(runtime)
+      await Promise.allSettled(
+        missing.map(async (item) => {
+          const { data } = await cf.getModFiles(
+            {
+              modId: item.modId,
+              modLoaderType: loader || undefined,
+              gameVersion: runtime.minecraft || undefined,
+              pageSize: 1,
+            },
+            signal,
+          )
+          if (data[0]) {
+            const sourceDep = reverseDeps[item.modId]
+            const mod = mods.find((m) => m.metadata.curseforge?.projectId === sourceDep)
+            if (mod) {
+              result.push([getInstanceFileFromCurseforgeFile(data[0] as unknown as CurseforgeFile), mod])
+            }
+          }
+        }),
+      )
+    }
+
+    const settled = await Promise.allSettled([checkModrinth(), checkCurseforge()])
+    for (const s of settled) {
+      if (s.status === 'rejected') {
+        errors.push(s.reason instanceof Error ? s.reason.message : String(s.reason))
+      }
+    }
+
+    type WrappedModTarget = {
+      enabled: boolean
+      fileName: string
+      path: string
+      hash?: string
+      modrinth?: { projectId: string; versionId?: string }
+      curseforge?: { projectId: number; fileId?: number }
+      __raw: InstalledModEntry
+    }
+
+    const deduped = deduplicateModDependencyInstallations<WrappedModTarget>(
+      result.map(([file, mod]) => [
+        file,
+        {
+          enabled: mod.enabled,
+          fileName: mod.fileName,
+          path: mod.path ?? `mods/${mod.fileName}`,
+          hash: mod.hash,
+          modrinth: mod.metadata.modrinth,
+          curseforge: mod.metadata.curseforge,
+          __raw: mod,
+        },
+      ]),
+      mods.map((mod) => ({
+        enabled: mod.enabled,
+        fileName: mod.fileName,
+        path: mod.path ?? `mods/${mod.fileName}`,
+        hash: mod.hash,
+        modrinth: mod.metadata.modrinth,
+        curseforge: mod.metadata.curseforge,
+      })),
+    ).map(([file, wrapped]) => [file, wrapped.__raw] as [InstanceFile, InstalledModEntry])
+
+    return {
+      installations: deduped,
+      ...(errors.length > 0 ? { error: errors.join('; ') } : {}),
+    }
+  }
+
+  function buildModSignature(
+    runtime: {
+      minecraft?: string
+      fabricLoader?: string
+      forge?: string
+      quiltLoader?: string
+      neoForged?: string
+    },
+    mods: InstalledModEntry[],
+  ): string {
+    const rt = `${runtime.minecraft ?? ''}|${runtime.fabricLoader ?? ''}|${runtime.forge ?? ''}|${runtime.quiltLoader ?? ''}|${runtime.neoForged ?? ''}`
+    const modParts = mods
+      .map((m) => `${m.fileName}:${m.hash ?? ''}:${m.metadata.modrinth?.versionId ?? ''}:${m.metadata.curseforge?.fileId ?? ''}`)
+      .sort()
+      .join(',')
+    return `${rt}::${modParts}`
+  }
+
+  async function computeModUpgradePlans(
+    instancePath: string,
+    runtime: {
+      minecraft?: string
+      fabricLoader?: string
+      forge?: string
+      quiltLoader?: string
+      neoForged?: string
+    },
+    options: {
+      policy: ModUpgradePolicy
+      skipVersion: boolean
+      releaseOnly: boolean
+    },
+    signal?: AbortSignal,
+  ): Promise<{ plans: ModUpgradePlan[]; modSignature: string; error?: string }> {
+    if (!services.mods?.getInstalledMods) {
+      throw Object.assign(new Error('Installed mods service is not available'), { code: 'unavailable', retryable: false })
+    }
+    if (services.mods.refreshMetadata) {
+      await services.mods.refreshMetadata(instancePath).catch(() => undefined)
+    }
+    const allMods = await services.mods.getInstalledMods(instancePath)
+    const activeMods = allMods.filter((m) => !m.fileName.endsWith('.disabled'))
+    const modSignature = buildModSignature(runtime, activeMods)
+    const pool = new Set(activeMods)
+    const result: Record<string, ModUpgradePlan> = {}
+    const errors: string[] = []
+
+    const select = (predicate: (mod: InstalledModEntry) => boolean) => {
+      const selected: InstalledModEntry[] = []
+      for (const mod of pool) {
+        if (predicate(mod)) {
+          selected.push(mod)
+          pool.delete(mod)
+        }
+      }
+      return selected
+    }
+
+    const checkModrinth = async () => {
+      if (!services.catalog?.getLatestVersionsFromHashes) return
+      let targets = select((m) => !!m.metadata.modrinth?.projectId && !!m.hash)
+      if (targets.length === 0) return
+
+      let hashes = targets.map((m) => m.hash!)
+      if (options.skipVersion && services.catalog.getProjectVersionsByHash && runtime.minecraft) {
+        const vers = (await services.catalog.getProjectVersionsByHash(hashes, 'sha1', signal)) as Record<
+          string,
+          { project_id: string; game_versions: string[] }
+        >
+        const shouldIgnore = new Set<string>()
+        for (const v of Object.values(vers)) {
+          if (!v.game_versions.includes(runtime.minecraft)) {
+            shouldIgnore.add(v.project_id)
+          }
+        }
+        targets = targets.filter((m) => !shouldIgnore.has(m.metadata.modrinth!.projectId))
+        hashes = targets.map((m) => m.hash!)
+      }
+      if (hashes.length === 0) return
+
+      const loaders = getRuntimeModrinthLoaders(runtime)
+      const gameVersions = runtime.minecraft ? [runtime.minecraft] : undefined
+      const byProjectId = new Map(targets.map((m) => [m.metadata.modrinth!.projectId, m]))
+      const updates = (await services.catalog.getLatestVersionsFromHashes(
+        hashes,
+        {
+          algorithm: 'sha1',
+          gameVersions,
+          loaders: loaders.length > 0 ? loaders : undefined,
+        },
+        signal,
+      )) as Record<string, ProjectVersion>
+
+      await Promise.allSettled(
+        Object.values(updates).map(async (version) => {
+          const mod = byProjectId.get(version.project_id)
+          if (!mod) return
+          let resolved: ProjectVersion | undefined = version
+          if (options.releaseOnly && version.version_type !== 'release') {
+            const versions = await services.catalog!.getProjectVersions(
+              mod.metadata.modrinth!.projectId,
+              { loaders: loaders.length > 0 ? loaders : undefined, gameVersions },
+              signal,
+            )
+            resolved = versions.find((v) => v.version_type === 'release')
+          }
+          if (resolved && resolved.id !== mod.metadata.modrinth?.versionId) {
+            result[mod.metadata.modrinth!.projectId] = {
+              source: 'modrinth',
+              version: resolved,
+              mod,
+              filePath: basename(mod.path ?? mod.fileName),
+            }
+          }
+        }),
+      )
+    }
+
+    const checkCurseforge = async () => {
+      const cf = services.curseforge
+      if (!cf || (cf.hasApiKey && !cf.hasApiKey())) return
+      let targets = select((m) => typeof m.metadata.curseforge?.projectId === 'number')
+      if (targets.length === 0) return
+
+      if (options.skipVersion && cf.getFiles && runtime.minecraft) {
+        const fileIds = targets
+          .map((m) => m.metadata.curseforge?.fileId)
+          .filter((id): id is number => typeof id === 'number')
+        if (fileIds.length > 0) {
+          const files = (await cf.getFiles(fileIds, signal)) as Array<{
+            id: number
+            modId: number
+            gameVersions: string[]
+          }>
+          const ignoredFileIds = new Set<number>()
+          const ignoredModIds = new Set<number>()
+          for (const f of files) {
+            if (!f.gameVersions.includes(runtime.minecraft)) {
+              ignoredFileIds.add(f.id)
+              ignoredModIds.add(f.modId)
+            }
+          }
+          targets = targets.filter((m) => {
+            const cfMeta = m.metadata.curseforge!
+            if (typeof cfMeta.fileId === 'number' && ignoredFileIds.has(cfMeta.fileId)) return false
+            if (ignoredModIds.has(cfMeta.projectId)) return false
+            return true
+          })
+        }
+      }
+
+      const modLoaderType = getRuntimeCurseforgeLoaderType(runtime)
+      const batch = 8
+      for (let i = 0; i < targets.length; i += batch) {
+        await Promise.allSettled(
+          targets.slice(i, i + batch).map(async (mod) => {
+            const projectId = mod.metadata.curseforge!.projectId
+            const files = await cf.getModFiles(
+              {
+                modId: projectId,
+                gameVersion: runtime.minecraft || undefined,
+                modLoaderType: modLoaderType || undefined,
+              },
+              signal,
+            )
+            const candidates = options.releaseOnly
+              ? files.data.filter((f) => f.releaseType === 1)
+              : files.data
+            if (candidates.length > 0) {
+              const file = candidates[0] as unknown as CurseforgeFile
+              if (file.id !== mod.metadata.curseforge?.fileId) {
+                const planKey = mod.metadata.modrinth?.projectId ?? String(projectId)
+                if (!result[planKey]) {
+                  result[planKey] = {
+                    source: 'curseforge',
+                    file,
+                    mod,
+                    filePath: basename(mod.path ?? mod.fileName),
+                  }
+                }
+              }
+            }
+          }),
+        )
+      }
+    }
+
+    try {
+      if (options.policy === 'curseforge') {
+        await checkCurseforge()
+        await checkModrinth()
+      } else if (options.policy === 'modrinth') {
+        await checkModrinth()
+        await checkCurseforge()
+      } else if (options.policy === 'curseforgeOnly') {
+        await checkCurseforge()
+      } else if (options.policy === 'modrinthOnly') {
+        await checkModrinth()
+      }
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error))
+    }
+
+    return {
+      plans: Object.values(result),
+      modSignature,
+      ...(errors.length > 0 ? { error: errors.join('; ') } : {}),
+    }
+  }
+
+  return {
+    async diagnoseJava(input) {
+      return diagnoseJavaImpl(input.instanceId)
+    },
+
+    async installJava(input) {
+      const ctx = await resolveInstanceContext(input.instanceId)
+      let target: { majorVersion: number; component: string } | undefined
+      if (typeof input.majorVersion === 'number') {
+        target = {
+          majorVersion: input.majorVersion,
+          component: getJavaComponentForMajor(input.majorVersion),
+        }
+      } else {
+        const [javaState, resolvedVersion] = await Promise.all([
+          services.java ? services.java.getJavaState() : Promise.resolve({ all: [] }),
+          resolveMatchedLocalVersion(ctx.runtime, ctx.version),
+        ])
+        const auto = getAutoSelectedJava(
+          javaState.all as JavaRecord[],
+          ctx.runtime.minecraft ?? '',
+          ctx.runtime.forge,
+          resolvedVersion as Parameters<typeof getAutoSelectedJava>[3],
+          services.java?.getGlobalJava?.() || undefined,
+        )
+        target = auto.javaVersion
+      }
+      if (!target) {
+        return { error: 'selected instance has no resolved Java requirement' }
+      }
+      const installed = services.versions.installJava
+        ? await services.versions.installJava({ type: 'java', target })
+        : await (services.versions.install as unknown as (req: {
+            type: 'java'
+            target: { majorVersion: number; component: string }
+          }) => Promise<Java>)({
+            type: 'java',
+            target,
+          })
+      if (services.java?.refreshLocalJava) {
+        await services.java.refreshLocalJava(true).catch(() => undefined)
+      }
+      return {
+        ok: true,
+        sourcePreference: 'globalPreferredJavaVendor',
+        requiredMajorVersion: target.majorVersion,
+        path: installed.path,
+        version: installed.version,
+        majorVersion: installed.majorVersion,
+      }
+    },
+
+    async diagnoseInstance(input) {
+      return diagnoseInstanceImpl(input.instanceId)
+    },
+
+    async repairInstance(input) {
+      const ctx = await resolveInstanceContext(input.instanceId)
+      const before = await diagnoseInstanceImpl(ctx.instancePath)
+      const installed = await services.versions.installInstance({
+        type: 'instance',
+        instancePath: ctx.instancePath,
+        runtime: ctx.runtime,
+        selectedVersion: ctx.version || undefined,
+      })
+      if (installed.version && installed.version !== before.resolvedVersion && services.instances.editInstance) {
+        await services.instances.editInstance({
+          instancePath: ctx.instancePath,
+          version: installed.version,
+        })
+      }
+      const after = await diagnoseInstanceImpl(ctx.instancePath)
+      return {
+        ok: true,
+        before,
+        after,
+      }
+    },
+
+    async checkModDependencies(input) {
+      const ctx = await resolveInstanceContext(input.instanceId)
+      const { installations, error } = await computeMissingModDependencies(
+        ctx.instancePath,
+        ctx.runtime,
+        input.signal,
+      )
+      return {
+        missing: installations.map(([file, mod]) => ({
+          file: file.path,
+          requiredBy: getModDisplayName(mod),
+        })),
+        ...(error ? { error } : {}),
+      }
+    },
+
+    async installModDependencies(input) {
+      const ctx = await resolveInstanceContext(input.instanceId)
+      const { installations, error } = await computeMissingModDependencies(
+        ctx.instancePath,
+        ctx.runtime,
+        input.signal,
+      )
+      const files = installations.map(([file]) => file)
+      if (files.length === 0) {
+        return {
+          installed: 0,
+          note: 'No missing dependencies.',
+          ...(error ? { error } : {}),
+        }
+      }
+      const manifest = await services.install.stageInstanceFiles({
+        path: ctx.instancePath,
+        oldFiles: [],
+        files,
+      })
+      return {
+        staged: files.length,
+        files: files.map((f) => f.path),
+        manifest,
+        guidance: STAGED_INSTALL_GUIDANCE,
+      }
+    },
+
+    async scanUnusedMods(input) {
+      if (!services.mods?.getInstalledMods) {
+        throw Object.assign(new Error('Installed mods service is not available'), { code: 'unavailable', retryable: false })
+      }
+      const ctx = await resolveInstanceContext(input.instanceId)
+      if (services.mods.refreshMetadata) {
+        await services.mods.refreshMetadata(ctx.instancePath).catch(() => undefined)
+      }
+      const allMods = await services.mods.getInstalledMods(ctx.instancePath)
+      const enabledMods = allMods.filter((m) => m.enabled)
+      const activeLoaders = getRuntimeModrinthLoaders(ctx.runtime)
+
+      // Build provider -> mod map and dependent set across active loaders
+      const dependedIds = new Set<string>()
+      const modProvides = new Map<InstalledModEntry, Set<string>>()
+      const allowedLoaderSet = activeLoaders.length > 0 ? new Set(activeLoaders) : undefined
+      for (const mod of enabledMods) {
+        const resourceLike: ModResourceLike = {
+          metadata: mod.metadata as ModResourceLike['metadata'],
+        }
+        const provides = new Set<string>()
+        for (const provideId of Object.keys(getModProvides(resourceLike))) {
+          provides.add(provideId.toLowerCase())
+        }
+        const depsByLoader = getModDependencies(resourceLike)
+        for (const [loader, deps] of Object.entries(depsByLoader)) {
+          if (allowedLoaderSet && !allowedLoaderSet.has(loader)) continue
+          for (const dep of deps) {
+            if (dep.modId) dependedIds.add(dep.modId.toLowerCase())
+          }
+        }
+        if (mod.modId) provides.add(mod.modId.toLowerCase())
+        modProvides.set(mod, provides)
+      }
+
+      const orphan = enabledMods.filter((mod) => {
+        const provides = modProvides.get(mod)
+        if (!provides || provides.size === 0) return true
+        for (const id of provides) {
+          if (dependedIds.has(id)) return false
+        }
+        return true
+      })
+
+      const modrinthMods = orphan.filter((m) => !!m.metadata.modrinth?.projectId)
+      const curseforgeMods = orphan.filter((m) => !m.metadata.modrinth?.projectId && typeof m.metadata.curseforge?.projectId === 'number')
+      const omit = new Set<string | number>()
+      const errors: string[] = []
+
+      if (modrinthMods.length > 0 && services.catalog?.getProjects) {
+        try {
+          const projects = (await services.catalog.getProjects(
+            modrinthMods.map((m) => m.metadata.modrinth!.projectId),
+            input.signal,
+          )) as Array<{ id: string; categories?: string[] }>
+          for (const p of projects) {
+            if (Array.isArray(p.categories) && p.categories.includes('library')) {
+              omit.add(p.id)
+            }
+          }
+        } catch (error) {
+          errors.push(error instanceof Error ? error.message : String(error))
+        }
+      }
+
+      if (
+        curseforgeMods.length > 0 &&
+        services.curseforge?.getMods &&
+        (!services.curseforge.hasApiKey || services.curseforge.hasApiKey())
+      ) {
+        try {
+          const projects = (await services.curseforge.getMods(
+            curseforgeMods.map((m) => m.metadata.curseforge!.projectId),
+            input.signal,
+          )) as Array<{ id: number; categories?: Array<{ id: number }> }>
+          for (const p of projects) {
+            if (Array.isArray(p.categories) && p.categories.some((c) => c.id === 421 || c.id === 6945)) {
+              omit.add(p.id)
+            }
+          }
+        } catch (error) {
+          errors.push(error instanceof Error ? error.message : String(error))
+        }
+      }
+
+      const unused = orphan
+        .filter((m) => {
+          const key = m.metadata.modrinth?.projectId ?? m.metadata.curseforge?.projectId
+          return key !== undefined && omit.has(key)
+        })
+        .map((m) => ({
+          path: `mods/${basename(m.path ?? m.fileName)}`,
+        }))
+
+      return {
+        unused,
+        ...(errors.length > 0 ? { error: errors.join('; ') } : {}),
+      }
+    },
+
+    async checkModUpdates(input) {
+      const ctx = await resolveInstanceContext(input.instanceId)
+      const options = {
+        policy: (input.policy ?? 'modrinth') as ModUpgradePolicy,
+        skipVersion: input.skipVersion ?? false,
+        releaseOnly: input.releaseOnly ?? true,
+      }
+      const { plans, modSignature, error } = await computeModUpgradePlans(
+        ctx.instancePath,
+        ctx.runtime,
+        options,
+        input.signal,
+      )
+      const optionsKey = `${options.policy}:${options.skipVersion}:${options.releaseOnly}`
+      upgradeCache.set(ctx.instancePath, { optionsKey, modSignature, plans })
+      return {
+        updates: plans.map((plan) => ({
+          mod: getModDisplayName(plan.mod),
+          from: getModVersionString(plan.mod),
+          to:
+            plan.source === 'modrinth'
+              ? plan.version.version_number || plan.version.name
+              : plan.file.displayName || plan.file.fileName,
+          source: plan.source,
+        })),
+        ...(error ? { error } : {}),
+      }
+    },
+
+    async stageModUpdates(input) {
+      const ctx = await resolveInstanceContext(input.instanceId)
+      const hasExplicitOptions =
+        input.policy !== undefined || input.skipVersion !== undefined || input.releaseOnly !== undefined
+      const cached = upgradeCache.get(ctx.instancePath)
+      let plans: ModUpgradePlan[] | undefined
+
+      if (!hasExplicitOptions && cached && services.mods?.getInstalledMods) {
+        const currentMods = (await services.mods.getInstalledMods(ctx.instancePath)).filter(
+          (m) => !m.fileName.endsWith('.disabled'),
+        )
+        const currentSig = buildModSignature(ctx.runtime, currentMods)
+        if (currentSig === cached.modSignature) {
+          plans = cached.plans
+        }
+      }
+
+      if (!plans) {
+        const options = {
+          policy: (input.policy ?? 'modrinth') as ModUpgradePolicy,
+          skipVersion: input.skipVersion ?? false,
+          releaseOnly: input.releaseOnly ?? true,
+        }
+        const computed = await computeModUpgradePlans(ctx.instancePath, ctx.runtime, options, input.signal)
+        plans = computed.plans
+      }
+
+      if (plans.length === 0) {
+        return { upgraded: 0, note: 'No updates available.' }
+      }
+
+      const oldFiles: InstanceFile[] = []
+      const files: InstanceFile[] = []
+      for (const plan of plans) {
+        oldFiles.push({
+          path: `mods/${plan.filePath}`,
+          hashes: plan.mod.hash ? { sha1: plan.mod.hash } : {},
+          size: plan.mod.size ?? 0,
+        })
+        if (plan.source === 'modrinth') {
+          files.push(getInstanceFileFromModrinthVersion(plan.version))
+        } else {
+          files.push(getInstanceFileFromCurseforgeFile(plan.file))
+        }
+      }
+
+      const manifest = await services.install.stageInstanceFiles({
+        path: ctx.instancePath,
+        oldFiles,
+        files,
+      })
+      upgradeCache.delete(ctx.instancePath)
+
+      return {
+        staged: files.length,
+        mods: plans.map((plan) => getModDisplayName(plan.mod)),
+        manifest,
+        guidance: STAGED_INSTALL_GUIDANCE,
+      }
+    },
   }
 }

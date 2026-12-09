@@ -21,16 +21,7 @@ function createMockOps(): AgentCommandOperations {
     getServerStatus: vi.fn(async () => ({ running: false })),
     getRemoteServerStatus: vi.fn(async () => ({ remote: 'ok' })),
     selectAccount: vi.fn(async (input) => ({ selectedAccount: input.ref })),
-    diagnoseJava: vi.fn(async () => ({ javaOk: true })),
     listJava: vi.fn(async (input) => ({ javaRefresh: input.refresh })),
-    installJava: vi.fn(async () => ({ javaInstalled: true })),
-    checkModDependencies: vi.fn(async () => ({ missing: [] })),
-    installModDependencies: vi.fn(async () => ({ installedDeps: true })),
-    scanUnusedMods: vi.fn(async () => ({ unused: [] })),
-    checkModUpdates: vi.fn(async (input) => ({ updates: input })),
-    stageModUpdates: vi.fn(async () => ({ stagedUpdates: true })),
-    diagnoseInstance: vi.fn(async () => ({ problems: [] })),
-    repairInstance: vi.fn(async () => ({ repaired: true })),
     listVfs: vi.fn(async (path) => ({ path })),
     readVfs: vi.fn(async (input) => ({ read: input.path })),
     removeVfs: vi.fn(async (paths) => ({ removed: paths })),
@@ -40,6 +31,76 @@ function createMockOps(): AgentCommandOperations {
 }
 
 describe('dynamicToolCatalog', () => {
+  test('exposes exactly the 10 renderer-side local tools and none of the 9 Wave 2B main-process tools', async () => {
+    const ops = createMockOps()
+    const localTools = createLauncherDynamicTools(ops)
+    const localNames = localTools.map((tool) => tool.name)
+
+    expect(localTools).toHaveLength(10)
+    expect(localNames).toEqual([
+      'vfs_rm',
+      'modrinth_me',
+      'modrinth_follow',
+      'modrinth_unfollow',
+      'modrinth_collection_create',
+      'modrinth_collection_add',
+      'modrinth_collection_remove',
+      'modrinth_collection_delete',
+      'user_select',
+      'ui_navigate',
+    ])
+
+    const wave2BTools = [
+      'java_diagnose',
+      'java_install',
+      'instance_diagnose',
+      'instance_repair',
+      'mod_dependencies_check',
+      'mod_dependencies_install',
+      'mod_unused_scan',
+      'mod_update_check',
+      'mod_update_stage',
+    ] as const
+
+    for (const toolName of wave2BTools) {
+      expect(localNames).not.toContain(toolName)
+      expect(LAUNCHER_EXCLUDED_MAIN_TOOLS.has(toolName)).toBe(false)
+    }
+
+    const mainBridge = {
+      listDynamicTools: vi.fn(async ({ includeSchema } = {}) =>
+        wave2BTools.map((name) => ({
+          name,
+          description: `Main-process ${name}`,
+          ...(includeSchema
+            ? {
+                inputSchema: {
+                  type: 'object',
+                  properties: { instanceId: { type: 'string' } },
+                },
+              }
+            : {}),
+        })),
+      ),
+      invokeDynamicTool: vi.fn(async (name, args) => ({ fromMain: true, name, args })),
+    }
+
+    const catalog = createUnifiedDynamicToolCatalog(localTools, mainBridge, {
+      excludeMainTools: LAUNCHER_EXCLUDED_MAIN_TOOLS,
+      defaultInstanceId: '/instances/selected',
+    })
+
+    const listedNames = (await catalog.list()).map((tool) => tool.name)
+    for (const toolName of wave2BTools) {
+      expect(listedNames).toContain(toolName)
+      await expect(catalog.invoke(toolName, {})).resolves.toEqual({
+        fromMain: true,
+        name: toolName,
+        args: { instanceId: '/instances/selected' },
+      })
+    }
+  })
+
   test('lists, filters by prefix/query, includes schemas on demand, and merges main-process tools without duplicates', async () => {
     const ops = createMockOps()
     const localTools = createLauncherDynamicTools(ops)
@@ -130,15 +191,6 @@ describe('dynamicToolCatalog', () => {
     })
     await expect(catalog.invoke('modrinth_follow', { project: 'AANobbMI' })).resolves.toEqual({
       modrinthMutation: { kind: 'follow', project: 'AANobbMI' },
-    })
-    await expect(catalog.invoke('java_diagnose', {})).resolves.toEqual({
-      javaOk: true,
-    })
-    await expect(catalog.invoke('instance_diagnose', {})).resolves.toEqual({
-      problems: [],
-    })
-    await expect(catalog.invoke('mod_dependencies_check', {})).resolves.toEqual({
-      missing: [],
     })
     await expect(catalog.invoke('user_select', { ref: 'player1' })).resolves.toEqual({
       selectedAccount: 'player1',
@@ -363,7 +415,14 @@ describe('dynamicToolCatalog', () => {
 
   test('tokenized multi-word and plural-tolerant search ranks relevant tools first', async () => {
     const ops = createMockOps()
-    const catalog = createUnifiedDynamicToolCatalog(createLauncherDynamicTools(ops))
+    const mainBridge = {
+      listDynamicTools: vi.fn(async () => [
+        { name: 'java_install', description: 'Install a compatible Java runtime' },
+        { name: 'mod_update_check', description: 'Check for available mod updates' },
+      ]),
+      invokeDynamicTool: vi.fn(async () => ({})),
+    }
+    const catalog = createUnifiedDynamicToolCatalog(createLauncherDynamicTools(ops), mainBridge)
 
     // Multi-word query that previously returned empty with literal substring match
     const javaInstall = await catalog.list({ query: 'install java' })
@@ -431,13 +490,13 @@ describe('dynamicToolCatalog', () => {
     expect(prompt).not.toContain('vfs_shell')
   })
 
-  test('Wave 1 + Wave 2A consolidated tools are no longer local and main-process canonical tools are exposed with default instanceId', async () => {
+  test('Wave 1 + Wave 2A + Wave 2B consolidated tools are no longer local and main-process canonical tools are exposed with default instanceId', async () => {
     const ops = createMockOps()
     const localTools = createLauncherDynamicTools(ops)
     const localNames = new Set(localTools.map((t) => t.name))
 
-    // Local tool count is down to the remaining 19 Wave 2B / renderer-only tools
-    expect(localTools).toHaveLength(19)
+    // Local tool count is down to the remaining 10 renderer-only tools
+    expect(localTools).toHaveLength(10)
 
     // All Wave 1 + Wave 2A removed local duplicates must not be registered locally
     for (const removed of [

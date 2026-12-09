@@ -27,19 +27,7 @@ export interface AgentCommandOperations {
   getServerStatus(signal?: AbortSignal): Promise<unknown>
   getRemoteServerStatus(signal?: AbortSignal): Promise<unknown>
   selectAccount(input: { ref: string }, signal?: AbortSignal): Promise<unknown>
-  diagnoseJava(signal?: AbortSignal): Promise<unknown>
   listJava(input: { refresh: boolean }, signal?: AbortSignal): Promise<unknown>
-  installJava(signal?: AbortSignal): Promise<unknown>
-  checkModDependencies(signal?: AbortSignal): Promise<unknown>
-  installModDependencies(signal?: AbortSignal): Promise<unknown>
-  scanUnusedMods(signal?: AbortSignal): Promise<unknown>
-  checkModUpdates(
-    input: { policy?: string; skipVersion?: boolean },
-    signal?: AbortSignal,
-  ): Promise<unknown>
-  stageModUpdates(signal?: AbortSignal): Promise<unknown>
-  diagnoseInstance(signal?: AbortSignal): Promise<unknown>
-  repairInstance(signal?: AbortSignal): Promise<unknown>
   listVfs(path: string, signal?: AbortSignal): Promise<unknown>
   readVfs(
     input: { path: string; tailLines?: number; offset?: number; limit?: number },
@@ -313,90 +301,6 @@ export function createLauncherDynamicTools(ops: AgentCommandOperations): LocalDy
       }),
       execute: (args, signal) =>
         ops.mutateModrinth({ kind: 'collection-delete', collection: String(args.collection) }, signal),
-    },
-
-    // --- Instance ---
-    {
-      name: 'instance_diagnose',
-      category: 'instance',
-      readonly: true,
-      description: 'Diagnose issues with the selected instance (files, libraries, assets, Java).',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.diagnoseInstance(signal),
-    },
-    {
-      name: 'instance_repair',
-      category: 'instance',
-      description: 'Repair missing or corrupted files in the selected instance (requires confirmation).',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.repairInstance(signal),
-    },
-
-    // --- Java ---
-    {
-      name: 'java_diagnose',
-      category: 'java',
-      readonly: true,
-      description: 'Diagnose Java compatibility for the selected instance.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.diagnoseJava(signal),
-    },
-    {
-      name: 'java_install',
-      category: 'java',
-      description: 'Install a compatible Java runtime for the selected instance (requires confirmation).',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.installJava(signal),
-    },
-
-    // --- Mods Maintenance ---
-    {
-      name: 'mod_dependencies_check',
-      category: 'mod',
-      readonly: true,
-      description: 'Check missing mod dependencies in the selected instance.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.checkModDependencies(signal),
-    },
-    {
-      name: 'mod_dependencies_install',
-      category: 'mod',
-      description: 'Install missing mod dependencies in the selected instance.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.installModDependencies(signal),
-    },
-    {
-      name: 'mod_unused_scan',
-      category: 'mod',
-      readonly: true,
-      description: 'Scan for unused library mods in the selected instance.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.scanUnusedMods(signal),
-    },
-    {
-      name: 'mod_update_check',
-      category: 'mod',
-      readonly: true,
-      description: 'Check for available mod updates in the selected instance.',
-      schema: Schema.Object({
-        policy: Schema.Optional(Schema.String()),
-        skipVersion: Schema.Optional(Schema.Boolean()),
-      }),
-      execute: (args, signal) =>
-        ops.checkModUpdates(
-          {
-            policy: typeof args.policy === 'string' ? args.policy : undefined,
-            skipVersion: typeof args.skipVersion === 'boolean' ? args.skipVersion : undefined,
-          },
-          signal,
-        ),
-    },
-    {
-      name: 'mod_update_stage',
-      category: 'mod',
-      description: 'Stage available mod updates in the instance manifest.',
-      schema: EmptyObjectSchema,
-      execute: (_args, signal) => ops.stageModUpdates(signal),
     },
 
     // --- User & UI ---

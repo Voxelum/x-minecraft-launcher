@@ -29,14 +29,23 @@ import {
   installApplySchema,
   installPlanSchema,
   installStageSchema,
+  instanceDiagnoseSchema,
   instanceOnlySchema,
+  instanceRepairSchema,
   instancesCreateSchema,
   instancesDeleteSchema,
   instancesEditSchema,
+  javaDiagnoseSchema,
+  javaInstallSchema,
   launchEvidenceReadSchema,
   launchSchema,
   logsReadSchema,
+  modDependenciesCheckSchema,
+  modDependenciesInstallSchema,
   modsDiagnoseSchema,
+  modUnusedScanSchema,
+  modUpdateCheckSchema,
+  modUpdateStageSchema,
   modrinthCategoriesSchema,
   modrinthHashSchema,
   modrinthProjectSchema,
@@ -1663,6 +1672,184 @@ export const agentCommands: readonly AgentCommand[] = [
       const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
       try {
         return success(await deps.port.runRemoteService({ instanceId, action: input.data.action }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'java_diagnose',
+    description: 'Diagnose Java compatibility for an instance.',
+    inputSchema: javaDiagnoseSchema,
+    async run(raw, deps) {
+      const input = parseInput('java_diagnose', javaDiagnoseSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.diagnoseJava) {
+        return failure(agentError('unavailable', 'Java diagnostics are not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.diagnoseJava({ instanceId }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'java_install',
+    description: 'Install a compatible Java runtime for an instance (or a specific major version).',
+    inputSchema: javaInstallSchema,
+    async run(raw, deps) {
+      const input = parseInput('java_install', javaInstallSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.installJava) {
+        return failure(agentError('unavailable', 'Java installation is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.installJava({ instanceId, majorVersion: input.data.majorVersion }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'instance_diagnose',
+    description: 'Diagnose issues with an instance (version resolution, libraries, assets, Java).',
+    inputSchema: instanceDiagnoseSchema,
+    async run(raw, deps) {
+      const input = parseInput('instance_diagnose', instanceDiagnoseSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.diagnoseInstance) {
+        return failure(agentError('unavailable', 'Instance diagnostics are not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.diagnoseInstance({ instanceId }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'instance_repair',
+    description: 'Repair missing or corrupted files in an instance.',
+    inputSchema: instanceRepairSchema,
+    async run(raw, deps) {
+      const input = parseInput('instance_repair', instanceRepairSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.repairInstance) {
+        return failure(agentError('unavailable', 'Instance repair is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.repairInstance({ instanceId }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'mod_dependencies_check',
+    description: 'Check for missing required mod dependencies in an instance.',
+    inputSchema: modDependenciesCheckSchema,
+    async run(raw, deps) {
+      const input = parseInput('mod_dependencies_check', modDependenciesCheckSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.checkModDependencies) {
+        return failure(agentError('unavailable', 'Mod dependency checking is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.checkModDependencies({ instanceId, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'mod_dependencies_install',
+    description: 'Stage missing required mod dependencies into the pending instance install manifest.',
+    inputSchema: modDependenciesInstallSchema,
+    async run(raw, deps) {
+      const input = parseInput('mod_dependencies_install', modDependenciesInstallSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.installModDependencies) {
+        return failure(agentError('unavailable', 'Mod dependency installation is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.installModDependencies({ instanceId, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'mod_unused_scan',
+    description: 'Scan for unused library mods in an instance.',
+    inputSchema: modUnusedScanSchema,
+    async run(raw, deps) {
+      const input = parseInput('mod_unused_scan', modUnusedScanSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.scanUnusedMods) {
+        return failure(agentError('unavailable', 'Unused mod scanning is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.scanUnusedMods({ instanceId, signal: deps.signal }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'mod_update_check',
+    description: 'Check for available compatible mod updates in an instance.',
+    inputSchema: modUpdateCheckSchema,
+    async run(raw, deps) {
+      const input = parseInput('mod_update_check', modUpdateCheckSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.checkModUpdates) {
+        return failure(agentError('unavailable', 'Mod update checking is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.checkModUpdates({
+            instanceId,
+            policy: input.data.policy,
+            skipVersion: input.data.skipVersion,
+            releaseOnly: input.data.releaseOnly,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'mod_update_stage',
+    description: 'Stage available compatible mod updates into the pending instance install manifest.',
+    inputSchema: modUpdateStageSchema,
+    async run(raw, deps) {
+      const input = parseInput('mod_update_stage', modUpdateStageSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.stageModUpdates) {
+        return failure(agentError('unavailable', 'Mod update staging is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.stageModUpdates({
+            instanceId,
+            policy: input.data.policy,
+            skipVersion: input.data.skipVersion,
+            releaseOnly: input.data.releaseOnly,
+            signal: deps.signal,
+          }),
+        )
       } catch (error) {
         return failure(caught(error))
       }

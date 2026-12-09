@@ -555,4 +555,44 @@ export interface LauncherPort {
     instanceId?: InstanceId
     action: 'install' | 'uninstall' | 'start' | 'stop' | 'restart'
   }): Promise<unknown>
+
+  // Java & Instance diagnostics/repair
+  diagnoseJava?(input: { instanceId?: InstanceId }): Promise<Record<string, unknown>>
+  installJava?(input: {
+    instanceId?: InstanceId
+    majorVersion?: number
+  }): Promise<Record<string, unknown>>
+  diagnoseInstance?(input: { instanceId?: InstanceId }): Promise<Record<string, unknown>>
+  repairInstance?(input: { instanceId?: InstanceId }): Promise<Record<string, unknown>>
+
+  // Mod maintenance
+  checkModDependencies?(input: {
+    instanceId?: InstanceId
+    signal?: AbortSignal
+  }): Promise<{ missing: Array<{ file: string; requiredBy: string }>; error?: string }>
+  installModDependencies?(input: {
+    instanceId?: InstanceId
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
+  scanUnusedMods?(input: {
+    instanceId?: InstanceId
+    signal?: AbortSignal
+  }): Promise<{ unused: Array<{ path: string }>; error?: string }>
+  checkModUpdates?(input: {
+    instanceId?: InstanceId
+    policy?: 'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'
+    skipVersion?: boolean
+    releaseOnly?: boolean
+    signal?: AbortSignal
+  }): Promise<{
+    updates: Array<{ mod: string; from: string; to: string; source: 'modrinth' | 'curseforge' }>
+    error?: string
+  }>
+  stageModUpdates?(input: {
+    instanceId?: InstanceId
+    policy?: 'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'
+    skipVersion?: boolean
+    releaseOnly?: boolean
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
 }

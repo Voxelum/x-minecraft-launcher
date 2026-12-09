@@ -63,9 +63,15 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const theme = await app.registry.getOrCreate(ThemeService)
       const base = await app.registry.getOrCreate(BaseService)
       const remoteServer = await app.registry.getOrCreate(RemoteServerService)
+      const settings = await app.registry.get(kSettings)
       const port = createServiceLauncherPort({
         instances,
-        java,
+        java: {
+          getJavaState: () => java.getJavaState(),
+          resolveJava: (path, expectedMajorVersion) => java.resolveJava(path, expectedMajorVersion),
+          refreshLocalJava: (force) => java.refreshLocalJava(force),
+          getGlobalJava: () => settings.globalJava || undefined,
+        },
         resourcePacks,
         shaderPacks,
         saves,
@@ -130,7 +136,12 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         },
         install,
         modpack,
-        versions,
+        versions: {
+          installInstance: (request) => versions.installInstance(request as Parameters<VersionInstallService['installInstance']>[0]),
+          install: (request) => versions.install(request as unknown as Parameters<VersionInstallService['install']>[0]) as unknown as Promise<string>,
+          installJava: (request) => versions.install(request),
+          diagnose: (options) => versions.diagnose({ version: options.version, side: options.side ?? 'client' }),
+        },
         versionMetadata: metadata,
         localVersions,
         loaders: {
@@ -165,6 +176,9 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
           },
           watch(instancePath) {
             return mods.watch(instancePath)
+          },
+          refreshMetadata(instancePath) {
+            return mods.refreshMetadata(instancePath)
           },
           async getInstalledMods(instancePath) {
             const modsDir = join(instancePath, ResourceDomain.Mods)
@@ -410,7 +424,6 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         stdio: { input: process.stdin, output: process.stdout },
       })
       app.registry.register(kAgentControl, runtime)
-      const settings = await app.registry.get(kSettings)
       const current = () => resolveAgentControlConfig(settings)
       const ignoredHost = ignoredAgentControlHost()
       if (ignoredHost) logger.warn(`Ignoring XMCL_AGENT_CONTROL_HOST=${ignoredHost}. Agent control stays on loopback.`)

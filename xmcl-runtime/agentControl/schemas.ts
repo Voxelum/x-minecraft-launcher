@@ -706,6 +706,71 @@ export const remoteServiceSchema = toolObject('remote_service', {
       .describe('Remote server systemd service action to execute.'),
 })
 
+export const javaDiagnoseSchema = toolObject('java_diagnose', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const javaInstallSchema = toolObject('java_install', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    majorVersion: z
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe('Optional Java major version override (e.g. 17 or 21). Omit to install the version required by the instance.'),
+})
+
+export const instanceDiagnoseSchema = toolObject('instance_diagnose', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const instanceRepairSchema = toolObject('instance_repair', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const modDependenciesCheckSchema = toolObject('mod_dependencies_check', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const modDependenciesInstallSchema = toolObject('mod_dependencies_install', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const modUnusedScanSchema = toolObject('mod_unused_scan', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+const modUpdatePolicySchema = z
+  .enum(['modrinth', 'curseforge', 'curseforgeOnly', 'modrinthOnly'])
+  .optional()
+  .describe('Provider priority policy for mod update checks. Defaults to "modrinth".')
+
+export const modUpdateCheckSchema = toolObject('mod_update_check', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    policy: modUpdatePolicySchema,
+    skipVersion: z
+      .boolean()
+      .optional()
+      .describe('When true, skip mods whose current file already targets a different Minecraft version.'),
+    releaseOnly: z
+      .boolean()
+      .optional()
+      .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
+})
+
+export const modUpdateStageSchema = toolObject('mod_update_stage', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    policy: modUpdatePolicySchema,
+    skipVersion: z
+      .boolean()
+      .optional()
+      .describe('When true, skip mods whose current file already targets a different Minecraft version.'),
+    releaseOnly: z
+      .boolean()
+      .optional()
+      .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
+})
+
 const aliases: Record<string, Record<string, string>> = {
   instances_create: {
     version: 'minecraft',

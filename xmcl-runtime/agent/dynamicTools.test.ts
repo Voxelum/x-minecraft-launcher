@@ -295,4 +295,74 @@ describe('dynamicTools', () => {
       })
     }
   })
+
+  test('Wave 2B: 4 mutating tools confirm as medium risk and 5 read-only tools do not confirm', () => {
+    for (const readonlyTool of [
+      'java_diagnose',
+      'instance_diagnose',
+      'mod_dependencies_check',
+      'mod_unused_scan',
+      'mod_update_check',
+    ]) {
+      expect(isMutatingDynamicTool(readonlyTool)).toBe(false)
+    }
+
+    for (const mutatingTool of [
+      'java_install',
+      'instance_repair',
+      'mod_dependencies_install',
+      'mod_update_stage',
+    ]) {
+      expect(isMutatingDynamicTool(mutatingTool)).toBe(true)
+    }
+
+    expect(
+      describeDynamicToolConfirmation('java_install', { instanceId: 'inst-1', majorVersion: 21 }, 'Install Java'),
+    ).toMatchObject({
+      title: 'Install Java runtime',
+      confirmLabel: 'Install',
+      risk: 'medium',
+      actionId: 'java_install',
+      details: ['Instance: inst-1', 'Major version: 21'],
+    })
+
+    expect(
+      describeDynamicToolConfirmation('instance_repair', { instanceId: 'inst-1' }, 'Repair instance'),
+    ).toMatchObject({
+      title: 'Repair instance',
+      confirmLabel: 'Repair',
+      risk: 'medium',
+      actionId: 'instance_repair',
+      details: ['Instance: inst-1'],
+    })
+
+    expect(
+      describeDynamicToolConfirmation('mod_dependencies_install', { instanceId: 'inst-1' }, 'Stage deps'),
+    ).toMatchObject({
+      title: 'Stage missing mod dependencies',
+      confirmLabel: 'Stage',
+      risk: 'medium',
+      actionId: 'mod_dependencies_install',
+      details: ['Instance: inst-1'],
+    })
+
+    expect(
+      describeDynamicToolConfirmation(
+        'mod_update_stage',
+        { instanceId: 'inst-1', policy: 'modrinth', skipVersion: true, releaseOnly: true },
+        'Stage updates',
+      ),
+    ).toMatchObject({
+      title: 'Stage mod updates',
+      confirmLabel: 'Stage',
+      risk: 'medium',
+      actionId: 'mod_update_stage',
+      details: [
+        'Instance: inst-1',
+        'Policy: modrinth',
+        'Skip mismatched MC version: yes',
+        'Release only: yes',
+      ],
+    })
+  })
 })

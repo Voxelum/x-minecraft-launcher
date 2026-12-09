@@ -156,46 +156,6 @@ function summarizeResource(resource: Resource) {
   }
 }
 
-function compatibilityLabel(compatible: number | undefined) {
-  if (compatible === undefined) return 'unknown'
-  if (compatible === 0) return 'matched'
-  if (compatible === 1) return 'may-incompatible'
-  if (compatible === 2) return 'very-likely-incompatible'
-  return String(compatible)
-}
-
-function summarizeInstallInstruction(
-  instruction: ReturnType<
-    typeof useAgentCapabilityContext
-  >['context']['installInstruction']['value'],
-) {
-  if (!instruction)
-    return { available: false, note: 'Installation diagnosis is not available yet.' }
-  const missingLibraries = instruction.libraries?.length ?? 0
-  const missingAssets = instruction.assets?.length ?? 0
-  const issues: string[] = []
-  if (!instruction.resolvedVersion) issues.push('version is not resolved')
-  if (instruction.jar) issues.push(`minecraft jar missing or corrupted (${instruction.jar})`)
-  if (instruction.forge) issues.push(`forge is not installed (${instruction.forge.version})`)
-  if (instruction.optifine) issues.push(`optifine is not installed (${instruction.optifine})`)
-  if (instruction.profile) issues.push('mod-loader install profile must run')
-  if (instruction.assetsIndex) issues.push('assets index missing or corrupted')
-  if (missingLibraries) issues.push(`${missingLibraries} libraries missing or corrupted`)
-  if (missingAssets) issues.push(`${missingAssets} assets missing`)
-  if (instruction.java)
-    issues.push(`required Java ${instruction.java.majorVersion} is not installed`)
-  return {
-    available: true,
-    instance: instruction.instance,
-    runtime: instruction.runtime,
-    selectedVersion: instruction.version,
-    resolvedVersion: instruction.resolvedVersion,
-    healthy: issues.length === 0,
-    issues,
-    counts: { libraries: missingLibraries, assets: missingAssets },
-  }
-}
-
 function confirmAgentActionForRun(
   context: AgentRunContext,
   input: Parameters<typeof confirmAgentAction>[0],
@@ -1174,32 +1134,6 @@ export function useAgentToolFactory() {
         capabilities.context.selectAccount(account.id)
         return { ok: true, id: account.id, username: account.username }
       },
-      async diagnoseJava() {
-        const status = capabilities.context.javaStatus.value
-        if (!status) return { available: false, note: 'Java status is not available yet.' }
-        const selected = status.java
-        return {
-          available: true,
-          issue: capabilities.context.javaIssue.value ?? 'none',
-          noJavaFound: !!status.noJava,
-          requiredMajorVersion: status.javaVersion?.majorVersion,
-          compatibility: compatibilityLabel(status.compatible),
-          selectedJava: selected
-            ? {
-                path: selected.path,
-                version: selected.version,
-                majorVersion: selected.majorVersion,
-                valid: selected.valid,
-              }
-            : null,
-          installedJavas: capabilities.context.javaList.value.map((java) => ({
-            path: java.path,
-            version: java.version,
-            majorVersion: java.majorVersion,
-            valid: java.valid,
-          })),
-        }
-      },
       async listJava(input) {
         if (input.refresh) await capabilities.context.refreshJavaList(true)
         return capabilities.context.javaList.value.map((java) => ({
@@ -1210,64 +1144,6 @@ export function useAgentToolFactory() {
           valid: java.valid,
           selected: java.path === currentInstance(context).java,
         }))
-      },
-      async installJava(input) {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Install Java',
-          message: 'Install a compatible Java runtime for the selected instance?',
-          details: [instance.name],
-          confirmLabel: 'Continue',
-        })
-        return capabilities.context.installJava()
-      },
-      async checkModDependencies() {
-        return capabilities.context.checkModDependencies()
-      },
-      async installModDependencies() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Install mod dependencies',
-          message: 'Install the missing required mod dependencies?',
-          details: [instance.name],
-          confirmLabel: 'Continue',
-        })
-        return capabilities.context.installModDependencies()
-      },
-      async scanUnusedMods() {
-        return capabilities.context.scanUnusedMods()
-      },
-      async checkModUpdates(input) {
-        return capabilities.context.checkModUpdates(input)
-      },
-      async stageModUpdates() {
-        const instance = currentInstance(context)
-        await confirmAgentActionForRun(context, {
-          title: 'Stage mod updates',
-          message: 'Add the available compatible mod updates to the instance manifest?',
-          details: [instance.name],
-          confirmLabel: 'Continue',
-        })
-        return capabilities.context.stageModUpdates()
-      },
-      async diagnoseInstance() {
-        return summarizeInstallInstruction(capabilities.context.installInstruction.value)
-      },
-      async repairInstance() {
-        const instance = currentInstance(context)
-        await confirmInstall(
-          context,
-          'Repair instance',
-          'Install missing files for the selected instance?',
-          instance.name,
-        )
-        const before = summarizeInstallInstruction(capabilities.context.installInstruction.value)
-        await capabilities.context.fixInstanceInstall()
-        return {
-          ok: true,
-          before,
-          after: summarizeInstallInstruction(capabilities.context.installInstruction.value),
-        }
       },
       async grepConfig(input) {
         if (!input.pattern) throw new Error('pattern must not be empty')
