@@ -2412,14 +2412,20 @@ shaderPack:
     sameLanguage: 选中的源文件已经是目标语言。
     sourceTitle: 源语言文件
     start: 开始翻译
-    success: '已创建 {path}，新增 {count} 条译文'
+    badge: 译制
+    dirInstance: 本实例
+    dirShared: 本实例与共享目录
+    shareLinkedHint: 该实例已开启目录共享，译制包会直接写入共享目录。
+    shareLocalHint: 不勾选时只保存到本实例光影目录，其它实例看不到。
+    shareNotLinkedHint: 勾选后会在共享目录额外生成一份，其它实例也能使用；本实例列表同样显示。
+    shareTitle: 是否将译制光影进行目录共享
+    writtenTo: '已在{dir}创建 {file}，新增 {count} 条译文'
     targetExists: 副本只补齐缺失的键，保留已有翻译。
     targetPath: 包内目标文件
     targetTitle: 目标语言
     title: AI 语言翻译
     writing: 正在保存译制副本（此阶段不可取消）…
-    disclosure: 开始后会将光影包中待补齐的语言条目发送给你配置的 AI 服务商。原包不会修改，请在游戏中选择译制 ZIP。若已存在同名文件，不会覆盖。
-    sharedFolder: 请先取消该实例的光影目录共享。译制副本仅保存到该实例的本地光影目录。
+    disclosure: 开始后会将光影包中待补齐的语言条目发送给你配置的 AI 服务商。原包不会修改，请在游戏中选择译制 ZIP。重复翻译会覆盖同名译制包。
     noMissing: 目标语言没有缺失的键，未创建副本。
   'off': 'Off'
 shared:
@@ -2451,6 +2457,7 @@ shared:
   installed: 已安装
   keepSelected: 只留下勾选的 Mod
   manage: 配置
+  more: 更多
   name: 名称
   next: 下一步
   'no': 否
@@ -2461,6 +2468,7 @@ shared:
   remove: 移除
   save: 保存
   search: 搜索
+  select: 选择
   server: 服务端
   skipForNow: 先跳过
   upgrade: 更新

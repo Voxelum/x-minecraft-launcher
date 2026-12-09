@@ -45,7 +45,7 @@ export interface ShaderPackLangDocument {
  * 写回翻译结果的参数。
  */
 export interface ShaderPackLangWriteOptions {
-  /** 实例根目录，用于确认译制副本写入非共享的实例目录 */
+  /** 实例根目录，用于确认源包属于该实例或全局共享目录 */
   instancePath: string
   /** 光影包 zip 的绝对路径（来自资源的 `path`） */
   packPath: string
@@ -55,6 +55,10 @@ export interface ShaderPackLangWriteOptions {
   targetLocale: string
   /** 翻译结果，键必须来自源语言文件 */
   translations: ShaderPackLangEntry[]
+  /** 是否把译制副本写入全局共享光影目录；实例已链接共享时忽略并强制共享 */
+  share?: boolean
+  /** 源包 sha1（资源扫描器已算好），用于写入来源标记并复制市场元数据 */
+  sourceHash?: string
 }
 
 /**
@@ -63,7 +67,11 @@ export interface ShaderPackLangWriteOptions {
 export interface ShaderPackLangWriteResult {
   /** ZIP copy filename, absent when there were no missing keys. */
   fileName?: string
-  /** 实际写回的 zip 内路径 */
+  /** 译制 zip 的绝对路径，方便界面展示实际落点 */
+  outputPath?: string
+  /** 译制副本是否写入了全局共享目录 */
+  shared?: boolean
+  /** 注意：这里仍是 zip 内的目标语言文件路径，不是译制 zip 的路径 */
   path: string
   /** 补齐的条目数 */
   written: number

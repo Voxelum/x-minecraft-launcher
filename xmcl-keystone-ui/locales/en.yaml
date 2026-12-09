@@ -2398,14 +2398,20 @@ shaderPack:
     sameLanguage: The selected source file is already in the target language.
     sourceTitle: Source language file
     start: Start translation
-    success: 'Created {path} with {count} new translations'
+    badge: Translated
+    dirInstance: this instance
+    dirShared: this instance and the shared folder
+    shareLinkedHint: This instance already shares its shaderpacks folder; the copy is written there directly.
+    shareLocalHint: Unchecked — the copy is saved only in this instance's shaderpacks folder.
+    shareNotLinkedHint: Checked — an extra copy is created in the shared folder for other instances; this instance still lists it.
+    shareTitle: Share the translated shader pack folder
+    writtenTo: 'Created {file} in {dir} with {count} new translations'
     targetExists: Only missing keys are added to the copy. Existing translations are preserved.
     targetPath: Target file in the pack
     targetTitle: Target language
     title: AI language translation
     writing: Saving the translated copy (cannot cancel at this stage)…
-    disclosure: Starting sends missing shader-pack language entries to your configured AI provider. The original stays unchanged. Select the translated ZIP in the game to use it. If that filename already exists, it will not be overwritten.
-    sharedFolder: Unlink this instance’s shared shaderpacks folder before translating. The copy is saved only in the instance’s local shaderpacks folder.
+    disclosure: Starting sends missing shader-pack language entries to your configured AI provider. The original stays unchanged. Select the translated ZIP in the game to use it. Translating again overwrites the copy with the same name.
     noMissing: No keys are missing. No copy was created.
   'off': 'Off'
 shared:
@@ -2439,6 +2445,7 @@ shared:
   installed: Installed
   keepSelected: Keep Selected
   manage: Manage
+  more: More
   name: Name
   next: Next
   'no': 'No'
@@ -2448,6 +2455,7 @@ shared:
   remove: Remove
   save: Save
   search: Search
+  select: Select
   server: Server
   skipForNow: Skip for now
   upgrade: Upgrade

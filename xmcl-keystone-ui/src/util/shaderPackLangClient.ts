@@ -15,6 +15,33 @@ export const SHADER_LANG_PARALLELISM_KEY = 'shaderLangParallelism'
 /** 每批条数在 localStorage 中的键 */
 export const SHADER_LANG_BATCH_SIZE_KEY = 'shaderLangBatchSize'
 
+/** 是否把译制副本写入全局共享目录，在 localStorage 中的键 */
+export const SHADER_LANG_SHARE_KEY = 'shaderLangShareTranslated'
+
+/**
+ * 译制包文件名规则，必须和主进程 `TRANSLATED_PACK_NAME_RE` 一致。
+ *
+ * 例：`photon.translated-zh_cn.zip`。列表分组与「译」标签都依赖这个规则，
+ * 这样即使市场元数据复制失败，纯本地光影包也能正确合并与标记。
+ */
+export const TRANSLATED_SHADER_PACK_RE = /\.translated-([a-z]{2,3}(?:_[a-z0-9]{2,8})?)\.zip$/i
+
+/** 该文件名是否是 AI 译制包 */
+export function isTranslatedShaderPackFileName(fileName: string): boolean {
+  return TRANSLATED_SHADER_PACK_RE.test(fileName)
+}
+
+/** 去掉译制后缀，拿到原包文件名（用于合并到同一张卡片） */
+export function toSourceShaderPackFileName(fileName: string): string {
+  const match = TRANSLATED_SHADER_PACK_RE.exec(fileName)
+  return match ? `${fileName.slice(0, match.index)}.zip` : fileName
+}
+
+/** 取译制包的目标语言代码 */
+export function getTranslatedShaderPackLocale(fileName: string): string | undefined {
+  return TRANSLATED_SHADER_PACK_RE.exec(fileName)?.[1]?.toLowerCase()
+}
+
 /** 单语言代码到常用地区的映射，和主进程保持一致的规则 */
 const SHADER_LANG_DEFAULT_REGION: Record<string, string> = {
   ar: 'ar_sa',

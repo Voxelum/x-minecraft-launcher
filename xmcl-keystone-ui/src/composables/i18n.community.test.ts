@@ -6,7 +6,11 @@ const { trackRendererException, loadTelemetry } = vi.hoisted(() => {
   return { trackRendererException, loadTelemetry: vi.fn(() => ({ trackRendererException })) }
 })
 vi.mock('@/telemetry', loadTelemetry)
-vi.mock('@xmcl/runtime-api', () => ({ resolveXmclApiEndpoints: () => ({ common: 'https://example.invalid' }) }))
+// i18n.ts 还会读取 XMCL_API_ENVIRONMENT_FLIGHT 常量，mock 必须一并提供，否则 vitest 会报缺失导出
+vi.mock('@xmcl/runtime-api', () => ({
+  resolveXmclApiEndpoints: () => ({ common: 'https://example.invalid' }),
+  XMCL_API_ENVIRONMENT_FLIGHT: 'xmclApiEnvironment',
+}))
 vi.mock('./flights', () => ({ kFlights: Symbol(), useI18nSearchFlights: vi.fn() }))
 
 describe('community translation composable integration', () => {

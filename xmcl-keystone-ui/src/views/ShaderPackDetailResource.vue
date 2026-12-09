@@ -9,6 +9,7 @@ import { ShaderPackProject } from '@/composables/shaderPackSearch'
 import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
 import { getExpectedSize } from '@/util/size'
+import { isTranslatedShaderPackFileName } from '@/util/shaderPackLangClient'
 import { RuntimeVersions } from '@xmcl/instance'
 import { InstanceShaderPacksServiceKey } from '@xmcl/runtime-api'
 
@@ -21,9 +22,11 @@ const props = defineProps<{
 const versions = computed(() => {
   const files = props.shaderPack.files || []
   const all: ProjectVersion[] = files.map((f) => {
+    const translated = isTranslatedShaderPackFileName(f.fileName ?? '')
     const version: ProjectVersion = {
       id: f.path,
-      name: f.fileName,
+      // 版本列表里也标出译制包，避免和原包混淆
+      name: translated ? `${f.fileName} · ${t('shaderPack.translate.badge')}` : f.fileName,
       version: f.fileName,
       downloadCount: 0,
       installed: true,
@@ -94,7 +97,10 @@ const { shaderPack: selectedShaderPack } = injection(kInstanceShaderPacks)
 const { uninstall } = useService(InstanceShaderPacksServiceKey)
 const onDelete = async () => {
   updating.value = true
-  await uninstall({ path: path.value, files: props.installed.map(i => basename(i.path)) })
+  // 原包与译制包是同一张卡片的两个版本，这里只删除当前选中的那个
+  const selected = props.installed.find(f => f.path === selectedVersion.value?.id)
+  const files = selected ? [basename(selected.path)] : props.installed.map(i => basename(i.path))
+  await uninstall({ path: path.value, files })
 }
 
 const onEnable = (v: boolean) => {
