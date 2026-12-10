@@ -324,6 +324,15 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
 
       const gameProfileResponse = await this.mojangClient.getProfile(mcResponse.access_token, signal).catch((e) => {
         logError(e)
+        this.app.emit('microsoft-auth-telemetry', {
+          name: 'microsoft-auth-profile-failed',
+          properties: {
+            ownGame,
+            errorType: e instanceof MojangError ? (e.name || 'MojangError') : 'Unknown',
+            errorCode: e instanceof MojangError ? String((e as any).error || 'unknown') : 'unknown',
+            likelyNoLicense: !ownGame || (e instanceof MojangError && String((e as any).error || '').toUpperCase() === 'NOT_FOUND'),
+          },
+        })
         if (e instanceof MojangError) {
           throw new UserException({
             type: 'fetchMinecraftProfileFailed',

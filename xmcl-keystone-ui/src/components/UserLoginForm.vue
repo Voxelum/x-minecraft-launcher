@@ -242,6 +242,7 @@
 </template>
 
 <script lang="ts" setup>
+import { uiJourney } from '@/uiJourney'
 import Hint from '@/components/Hint.vue'
 import { useRefreshable, useService } from '@/composables'
 import { useLocalStorage } from '@vueuse/core'
@@ -535,6 +536,7 @@ const { refresh: onLogin, error } = useRefreshable(async () => {
     history.value = [data.username, ...history.value]
   }
   isLogining.value = true
+  uiJourney.recordAction('account.login_submit')
   const profile = await login({
     username: data.username,
     password: data.password,
