@@ -9,6 +9,8 @@ import {
   type InstanceModpackMetadataSchema,
   type InstanceGroupDataOrString,
   InstanceGroupDataOrStringArray,
+  type LinkedDirectory,
+  LinkedDirectoryArray,
 } from '../entities/instance.schema'
 import type { Task } from '../task'
 import type { SharedState } from '../util/SharedState'
@@ -19,6 +21,21 @@ export interface DuplicateInstanceTask extends Task {
   type: 'duplicateInstance'
   from: string
   to: string
+}
+
+export interface LinkedDirectoryConflictCandidate {
+  path: string
+  name: string
+  sourceName: string
+  sourcePath: string
+  isPrimary: boolean
+  minecraft: string
+  modloader?: string
+}
+
+export interface LinkedDirectoryConflict {
+  name: string
+  candidates: LinkedDirectoryConflictCandidate[]
 }
 
 export type CreateInstanceOption = CreateInstanceOptions
@@ -37,8 +54,30 @@ export /* @__PURE__ */ class /* @__PURE__ */ InstanceState {
    */
   groups: InstanceGroupDataOrString[] = []
 
+  linkedDirectories: LinkedDirectory[] = []
+
   instanceGroupsSet(groups: InstanceGroupDataOrString[]) {
     this.groups = InstanceGroupDataOrStringArray.parse(groups)
+  }
+
+  linkedDirectoriesSet(directories: LinkedDirectory[]) {
+    this.linkedDirectories = LinkedDirectoryArray.parse(directories)
+  }
+
+  linkedDirectoryAdd(directory: LinkedDirectory) {
+    if (!this.linkedDirectories.some(d => d.id === directory.id)) {
+      this.linkedDirectories = [...this.linkedDirectories, { ...directory }]
+    }
+  }
+
+  linkedDirectoryUpdate(update: Partial<LinkedDirectory> & { id: string }) {
+    this.linkedDirectories = this.linkedDirectories.map(d =>
+      d.id === update.id ? { ...d, ...update } : d,
+    )
+  }
+
+  linkedDirectoryRemove(id: string) {
+    this.linkedDirectories = this.linkedDirectories.filter(d => d.id !== id)
   }
 
   instanceAdd(instance: Instance) {
@@ -130,6 +169,33 @@ export interface InstanceService {
     path: string,
     metadata: InstanceModpackMetadataSchema | undefined,
   ): Promise<void>
+
+  addLinkedDirectory(options: { path: string; name?: string }): Promise<{
+    directory: LinkedDirectory
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }>
+
+  removeLinkedDirectory(id: string): Promise<void>
+
+  toggleLinkedDirectory(id: string, enabled: boolean): Promise<{
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }>
+
+  renameLinkedDirectory(id: string, name: string): Promise<void>
+
+  scanLinkedDirectory(id: string): Promise<{
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }>
+
+  scanAllLinkedDirectories(): Promise<{
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }>
+
+  resolveLinkedDirectoryConflicts(resolutions: Array<{ keepPaths: string[]; hidePaths: string[] }>): Promise<void>
 }
 
 export const InstanceServiceKey: ServiceKey<InstanceService> = 'InstanceService'

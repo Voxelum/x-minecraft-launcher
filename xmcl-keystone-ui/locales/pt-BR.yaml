@@ -2060,6 +2060,23 @@ setting:
   linuxTitlebar: Barra de título nativa
   linuxTitlebarDescription: Use a barra de título nativa do Linux para o launcher
   location: Local de armazenamento
+  linkedDirectoriesPrimary: Principal
+  linkedDirectoriesDescription: Gerencie sua pasta principal do jogo e vincule pastas adicionais do Minecraft para carregar suas instâncias, mods e mundos salvos diretamente sem copiar
+  linkedDirectoriesAdd: Adicionar pasta
+  linkedDirectoriesScanAll: Reexaminar tudo
+  linkedDirectoriesScan: Reexaminar pasta
+  linkedDirectoriesRename: Renomear pasta
+  linkedDirectoriesCount: '{count} instâncias'
+  linkedDirectoriesUnlink: Desvincular pasta
+  linkedDirectoriesUnlinkHint: Desconectar a pasta do launcher (os arquivos no disco NÃO serão excluídos)
+  linkedDirectoriesAdded: '"{name}" vinculada ({count} instâncias encontradas)'
+  linkedDirectoriesScanned: Varredura concluída ({count} instâncias ativas)
+  linkedDirectoriesManagedError: Esta pasta já está definida como seu diretório principal do jogo
+  linkedDirectoriesAddError: Falha ao vincular a pasta selecionada
+  linkedDirectoriesConflictTitle: Instâncias duplicadas encontradas
+  linkedDirectoriesConflictDescription: A mesma instância foi encontrada em várias pastas. Escolha qual versão da pasta exibir (os arquivos no disco não serão excluídos).
+  linkedDirectoriesConflictKeepBoth: Mostrar ambas as instâncias
+  linkedDirectoriesConflictApply: Aplicar seleção
   manualUpdateHint: A versão não pode ser atualizada automaticamente. Por favor, baixe o launcher novamente no site oficial!
   maunalUpdateHint: Esta versão não pode ser atualizada automaticamente. Faça o download do Launcher do site novamente!
   maxSockets: Máx. Sockets por Host

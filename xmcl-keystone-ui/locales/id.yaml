@@ -2154,6 +2154,23 @@ setting:
   linuxTitlebarDescription: Gunakan bilah judul linux bawaan untuk peluncur
   livePreview: Pratinjau Langsung
   location: Lokasi penyimpanan
+  linkedDirectoriesPrimary: Utama
+  linkedDirectoriesDescription: Kelola folder game utama Anda dan tautkan folder Minecraft tambahan untuk memuat profil, mod, dan simpanannya secara langsung tanpa menyalin
+  linkedDirectoriesAdd: Tambah Folder
+  linkedDirectoriesScanAll: Pindai Ulang Semua
+  linkedDirectoriesScan: Pindai ulang folder
+  linkedDirectoriesRename: Ubah nama folder
+  linkedDirectoriesCount: '{count} profil'
+  linkedDirectoriesUnlink: Putuskan tautan folder
+  linkedDirectoriesUnlinkHint: Putuskan folder dari peluncur (file di disk TIDAK akan dihapus)
+  linkedDirectoriesAdded: Menautkan "{name}" ({count} profil ditemukan)
+  linkedDirectoriesScanned: Pemindaian selesai ({count} profil aktif)
+  linkedDirectoriesManagedError: Folder ini sudah ditetapkan sebagai direktori game utama Anda
+  linkedDirectoriesAddError: Gagal menautkan folder yang dipilih
+  linkedDirectoriesConflictTitle: Profil Duplikat Ditemukan
+  linkedDirectoriesConflictDescription: Profil yang sama ditemukan di beberapa folder. Pilih versi folder mana yang akan ditampilkan (file di disk tidak akan dihapus).
+  linkedDirectoriesConflictKeepBoth: Tampilkan kedua profil
+  linkedDirectoriesConflictApply: Terapkan Pilihan
   manualUpdateHint: Versi tidak dapat diperbarui secara otomatis. Silakan unduh peluncur kembali dari situs web resmi!
   maunalUpdateHint: Versi tidak dapat diperbarui otomatis. Silakan unduh ulang peluncur dari situs web!
   maxSockets: Per Host

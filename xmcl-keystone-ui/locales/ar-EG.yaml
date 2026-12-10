@@ -2152,6 +2152,23 @@ setting:
   linuxTitlebarDescription: استخدام شريط العنوان الأصلي لنظام لينكس للانشر
   livePreview: المعاينة الحية
   location: موقع التخزين
+  linkedDirectoriesPrimary: أساسي
+  linkedDirectoriesDescription: أدر مجلد اللعبة الأساسي واربط مجلدات ماينكرافت إضافية عشان تحمّل النسخ والمودات وملفات الحفظ بتاعتها مباشرة من غير ما تنسخها
+  linkedDirectoriesAdd: إضافة مجلد
+  linkedDirectoriesScanAll: إعادة فحص الكل
+  linkedDirectoriesScan: إعادة فحص المجلد
+  linkedDirectoriesRename: إعادة تسمية المجلد
+  linkedDirectoriesCount: '{count} نسخ'
+  linkedDirectoriesUnlink: فك ربط المجلد
+  linkedDirectoriesUnlinkHint: افصل المجلد عن اللانشر (الملفات اللي على القرص مش هتتمسح)
+  linkedDirectoriesAdded: 'تم ربط "{name}" (لقينا {count} نسخ)'
+  linkedDirectoriesScanned: الفحص خلص ({count} نسخ شغالة)
+  linkedDirectoriesManagedError: المجلد ده متعين أصلاً كمجلد اللعبة الأساسي بتاعك
+  linkedDirectoriesAddError: فشل ربط المجلد اللي اخترته
+  linkedDirectoriesConflictTitle: لقينا نسخ مكررة
+  linkedDirectoriesConflictDescription: نفس النسخة موجودة في أكتر من مجلد. اختار أي نسخة مجلد عايز تعرضها (الملفات اللي على القرص مش هتتمسح).
+  linkedDirectoriesConflictKeepBoth: اعرض النسختين
+  linkedDirectoriesConflictApply: تطبيق الاختيار
   manualUpdateHint: مش قادرين نحدث الإصدار ده تلقائياً. يا ريت تنزل اللانشر تاني من الموقع الرسمي!
   maunalUpdateHint: مش قادرين نحدث اللانشر تلقائياً. يا ريت تعيد تنزيل اللانشر من الموقع!
   maxSockets: لكل مضيف (Per Host)

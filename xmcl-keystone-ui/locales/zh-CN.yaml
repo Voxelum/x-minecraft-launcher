@@ -2269,6 +2269,23 @@ setting:
   linuxTitlebarDescription: 使用 Linux 系统原生的顶端栏
   livePreview: 实时预览
   location: 存储位置
+  linkedDirectoriesPrimary: 主目录
+  linkedDirectoriesDescription: 管理您的主游戏文件夹并链接其他 Minecraft 文件夹，无需复制即可直接加载其中的实例、模组和存档
+  linkedDirectoriesAdd: 添加文件夹
+  linkedDirectoriesScanAll: 全部重新扫描
+  linkedDirectoriesScan: 重新扫描文件夹
+  linkedDirectoriesRename: 重命名文件夹
+  linkedDirectoriesCount: '{count} 个实例'
+  linkedDirectoriesUnlink: 取消链接文件夹
+  linkedDirectoriesUnlinkHint: 断开文件夹与启动器的连接（磁盘上的文件不会被删除）
+  linkedDirectoriesAdded: 已链接“{name}”（找到 {count} 个实例）
+  linkedDirectoriesScanned: 扫描完成（{count} 个实例可用）
+  linkedDirectoriesManagedError: 此文件夹已设为主游戏目录
+  linkedDirectoriesAddError: 无法链接所选文件夹
+  linkedDirectoriesConflictTitle: 发现重复实例
+  linkedDirectoriesConflictDescription: 在多个文件夹中发现了相同的实例。请选择要显示哪个文件夹中的版本（磁盘上的文件不会被删除）。
+  linkedDirectoriesConflictKeepBoth: 同时显示两个实例
+  linkedDirectoriesConflictApply: 应用选择
   manualUpdateHint: 版本无法自动更新。请从官方网站重新下载启动器！
   maunalUpdateHint: |-
     版本无法自动更新。

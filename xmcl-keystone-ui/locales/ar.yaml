@@ -2068,6 +2068,23 @@ setting:
   linuxTitlebarDescription: استخدم شريط عنوان Linux الأصلي للمشغل
   livePreview: المعاينة المباشرة
   location: موقع التخزين
+  linkedDirectoriesPrimary: أساسي
+  linkedDirectoriesDescription: قم بإدارة مجلد اللعبة الأساسي وربط مجلدات ماين كرافت إضافية لتحميل مثيلاتها وموداتها وملفات الحفظ الخاصة بها مباشرة دون نسخ
+  linkedDirectoriesAdd: إضافة مجلد
+  linkedDirectoriesScanAll: إعادة فحص الكل
+  linkedDirectoriesScan: إعادة فحص المجلد
+  linkedDirectoriesRename: إعادة تسمية المجلد
+  linkedDirectoriesCount: '{count} مثيلات'
+  linkedDirectoriesUnlink: إلغاء ربط المجلد
+  linkedDirectoriesUnlinkHint: فصل المجلد عن المشغل (لن يتم حذف الملفات من القرص)
+  linkedDirectoriesAdded: 'تم ربط "{name}" (تم العثور على {count} مثيلات)'
+  linkedDirectoriesScanned: اكتمل الفحص ({count} مثيلات نشطة)
+  linkedDirectoriesManagedError: تم تعيين هذا المجلد بالفعل كمجلد اللعبة الأساسي الخاص بك
+  linkedDirectoriesAddError: فشل ربط المجلد المحدد
+  linkedDirectoriesConflictTitle: تم العثور على مثيلات مكررة
+  linkedDirectoriesConflictDescription: تم العثور على نفس المثيل في مجلدات متعددة. اختر نسخة المجلد التي تريد عرضها (لن يتم حذف الملفات من القرص).
+  linkedDirectoriesConflictKeepBoth: إظهار كلا المثيلين
+  linkedDirectoriesConflictApply: تطبيق الاختيار
   manualUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى تنزيل المشغل مرة أخرى من الموقع الرسمي!
   maunalUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى إعادة تنزيل المشغل من الموقع!
   maxSockets: لكل مضيف

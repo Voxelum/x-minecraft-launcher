@@ -54,7 +54,7 @@ const allNews = computed((): LauncherNews[] => {
 
 const filterKey = ref('')
 const displayNewsHeader = useLocalStorage('displayNewsHeader', true, { writeDefaults: false })
-const { instances } = injection(kInstances)
+const { instances, getInstanceDuplicateFolder } = injection(kInstances)
 const { path } = injection(kInstance)
 const { groups, edit } = useInstanceGroup()
 const { pinnedInstances } = useInjectSidebarSettings()
@@ -538,7 +538,6 @@ useTutorial(
                     {{ section.icon || 'folder' }}
                   </v-icon>
                 </div>
-
                 <div class="me-folder-title-wrap">
                   <span class="me-folder-title truncate">{{ section.title }}</span>
                   <span class="me-folder-count">{{ section.instances.length }}</span>
@@ -614,7 +613,17 @@ useTutorial(
                   </div>
                   <div class="instance-info">
                     <div class="instance-name">{{ instance.name }}</div>
-                    <div class="instance-version">{{ instance.runtime.minecraft }}</div>
+                    <div class="instance-version flex items-center gap-1.5 min-w-0">
+                      <span class="shrink-0">{{ instance.runtime.minecraft }}</span>
+                      <span
+                        v-if="getInstanceDuplicateFolder(instance)"
+                        class="instance-source-badge truncate"
+                        :title="instance.path"
+                      >
+                        <v-icon size="12" class="mr-0.5">folder</v-icon>
+                        {{ getInstanceDuplicateFolder(instance) }}
+                      </span>
+                    </div>
                   </div>
                   <v-btn
                     v-shared-tooltip="() => t('launch.launch')"
@@ -939,6 +948,18 @@ useTutorial(
 
 .dark .instance-version {
   color: rgba(255, 255, 255, 0.5);
+}
+
+.instance-source-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  line-height: 16px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background-color: rgba(var(--v-theme-primary), 0.14);
+  color: rgb(var(--v-theme-primary));
+  font-weight: 500;
 }
 
 /* My Stuff Folder Header & Section */

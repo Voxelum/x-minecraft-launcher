@@ -2043,6 +2043,23 @@ setting:
   linuxTitlebar: Native titelbalk
   linuxTitlebarDescription: Gebruik native linux titelbalk voor launcher
   location: Localización de almacenamento
+  linkedDirectoriesPrimary: Principal
+  linkedDirectoriesDescription: Xestiona o teu cartafol principal do xogo e vincula cartafoles adicionais de Minecraft para cargar as súas instancias, mods e partidas gardadas directamente sen copialos
+  linkedDirectoriesAdd: Engadir cartafol
+  linkedDirectoriesScanAll: Volver analizar todo
+  linkedDirectoriesScan: Volver analizar cartafol
+  linkedDirectoriesRename: Renomear cartafol
+  linkedDirectoriesCount: '{count} instancias'
+  linkedDirectoriesUnlink: Desvincular cartafol
+  linkedDirectoriesUnlinkHint: Desconecta o cartafol do iniciador (os ficheiros no disco NON se eliminarán)
+  linkedDirectoriesAdded: Vinculouse "{name}" ({count} instancias atopadas)
+  linkedDirectoriesScanned: Análise completada ({count} instancias activas)
+  linkedDirectoriesManagedError: Este cartafol xa está establecido como o teu directorio principal do xogo
+  linkedDirectoriesAddError: Non se puido vincular o cartafol seleccionado
+  linkedDirectoriesConflictTitle: Atopáronse instancias duplicadas
+  linkedDirectoriesConflictDescription: Atopouse a mesma instancia en varios cartafoles. Escolle que versión do cartafol mostrar (os ficheiros no disco non se eliminarán).
+  linkedDirectoriesConflictKeepBoth: Mostrar ambas as instancias
+  linkedDirectoriesConflictApply: Aplicar selección
   manualUpdateHint: De versie kan niet automatisch worden bijgewerkt. Download de launcher opnieuw van de officiële website!
   maunalUpdateHint: De versie kan niet automatisch worden bijgewerkt. Download de launcher opnieuw van de website!
   maxSockets: Per Host

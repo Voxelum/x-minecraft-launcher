@@ -12,32 +12,13 @@
     <v-divider class="my-3" />
 
     <!-- Data Directory -->
-    <SettingItem
-      :description="errorText || root"
-      :title-class="`${errorText ? 'error--text' : ''}`"
-      long-action
-    >
-      <template #title>
-        <v-icon start size="small" :color="errorText ? 'error' : 'primary'">folder</v-icon>
-        {{ t('setting.location') }}
-      </template>
-      <template #action>
-        <div class="flex gap-2 justify-end">
-          <v-btn color="primary" @click="onMigrateFromOther">
-            <v-icon start size="small">local_shipping</v-icon>
-            {{ t('setting.migrateFromOther') }}
-          </v-btn>
-          <v-btn color="primary" @click="browseRootDir">
-            <v-icon start size="small">edit</v-icon>
-            {{ t('setting.changeRootLocation') }}
-          </v-btn>
-          <v-btn color="primary" @click="showGameDirectory()">
-            <v-icon start size="small">folder_open</v-icon>
-            {{ t('setting.showRootLocation') }}
-          </v-btn>
-        </div>
-      </template>
-    </SettingItem>
+    <SettingLinkedDirectoriesCard
+      :root="root"
+      :error-text="errorText"
+      @browse="browseRootDir"
+      @show="showGameDirectory()"
+      @migrate="onMigrateFromOther"
+    />
 
     <v-divider class="my-3" />
 
@@ -363,6 +344,7 @@ import {
 } from '@xmcl/runtime-api'
 import SettingCard from '@/components/SettingCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
+import SettingLinkedDirectoriesCard from '@/components/SettingLinkedDirectoriesCard.vue'
 import SettingItemSelect from '@/components/SettingItemSelect.vue'
 import SettingItemSwitcher from '@/components/SettingItemSwitcher.vue'
 import SettingItemHotkey from '@/components/SettingItemHotkey.vue'

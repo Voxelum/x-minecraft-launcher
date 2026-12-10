@@ -16,11 +16,16 @@ import {
   InstanceServiceKey,
   InstanceState,
   InstancesSchema,
+  type LinkedDirectory,
+  type LinkedDirectoryConflict,
+  type LinkedDirectoryConflictCandidate,
   LockKey,
   DuplicateInstanceTask,
   type InstanceService as IInstanceService,
   type SharedState,
 } from '@xmcl/runtime-api'
+import { randomUUID } from 'crypto'
+import { scanLinkedDirectoryPath, type DiscoveredInstance } from './linkedDirectoryScanner'
 import { AnyError, isSystemError } from '@xmcl/utils'
 import filenamify from 'filenamify'
 import { fileTypeFromBuffer, fileTypeFromFile } from 'file-type'
@@ -52,6 +57,10 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   // by InstanceInstallService) eligible for GC mid-install and break
   // the install/delete cancellation handshake.
   #removeHandlers: Record<string, Array<() => Promise<void> | void>> = {}
+  #linkedDirInstances = new Map<string, Set<string>>()
+  #excludedPaths = new Set<string>()
+  #pendingDiscovered = new Map<string, { dirId: string; item: DiscoveredInstance }>()
+  #scheduleMetadataWrite?: () => void
   private selectedInstance = ''
   #onRenamedInstancePath?: (oldPath: string, newPath: string) => void
 
@@ -79,6 +88,9 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           .catch(() => readJson(legacyInstancesPath))
           .then(InstancesSchema.parse)
           .catch(() => InstancesSchema.parse({}))
+        for (const p of instanceConfig.excludedInstancePaths) {
+          this.#excludedPaths.add(this.#toComparePath(p))
+        }
         const managed = (await readdirEnsured(this.getPathUnder())).map((p) => this.getPathUnder(p))
 
         this.log(
@@ -96,6 +108,9 @@ export class InstanceService extends StatefulService<InstanceState> implements I
             }
             if (!isAbsolute(path)) {
               path = this.getPathUnder(path)
+            }
+            if (this.#excludedPaths.has(this.#toComparePath(path))) {
+              return
             }
             if (!(await this.loadInstance(path, (old, newPath) => rename.push([old, newPath])))) {
               staleInstances.add(path)
@@ -143,6 +158,15 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         }
 
         this.state.instanceGroupsSet(groups)
+        this.state.linkedDirectoriesSet(instanceConfig.linkedDirectories)
+        for (const d of this.state.linkedDirectories) {
+          if (!d.enabled) continue
+          try {
+            await this.#syncLinkedDirectory(d)
+          } catch (e) {
+            this.warn(`Failed to scan linked directory ${d.path}: ${e}`)
+          }
+        }
 
         this.#onRenamedInstancePath = (oldPath: string, newPath: string) => {
           const groups = this.state.groups
@@ -169,6 +193,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
               .filter((p) => !staleInstances.has(p))
               .map(normalizeInstancePath),
             groups,
+            linkedDirectories: instanceConfig.linkedDirectories,
+            excludedInstancePaths: [...this.#excludedPaths],
           })
         }
 
@@ -176,9 +202,14 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         const metadataWriter = gate.writer(async () => {
           await writeFile(instancesPath, this.prepareRestoreInstances([]))
         })
+        this.#scheduleMetadataWrite = () => metadataWriter.schedule()
         this.state.subscribe('instanceGroupsSet', () => metadataWriter.schedule())
         this.state.subscribe('instanceAdd', () => metadataWriter.schedule())
         this.state.subscribe('instanceRemove', () => metadataWriter.schedule())
+        this.state.subscribe('linkedDirectoriesSet', () => metadataWriter.schedule())
+        this.state.subscribe('linkedDirectoryAdd', () => metadataWriter.schedule())
+        this.state.subscribe('linkedDirectoryUpdate', () => metadataWriter.schedule())
+        this.state.subscribe('linkedDirectoryRemove', () => metadataWriter.schedule())
         const instanceWriters = new Map<string, RestoreWriter>()
         this.state.subscribe('instanceEdit', ({ path }) => {
           if (gate.suppressPersistence) return
@@ -203,7 +234,22 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     )
     const gate = getRestoreGate(app)
     gate.guardState(this.state)
-    gate.guardMethods(this, ['loadInstance', 'createInstance', 'duplicateInstance', 'deleteInstance', 'editInstance', 'setInstanceModpackMetadata', 'acquireInstanceById'])
+    gate.guardMethods(this, [
+      'loadInstance',
+      'createInstance',
+      'duplicateInstance',
+      'deleteInstance',
+      'editInstance',
+      'setInstanceModpackMetadata',
+      'acquireInstanceById',
+      'addLinkedDirectory',
+      'removeLinkedDirectory',
+      'toggleLinkedDirectory',
+      'renameLinkedDirectory',
+      'scanLinkedDirectory',
+      'scanAllLinkedDirectories',
+      'resolveLinkedDirectoryConflicts',
+    ])
     const javaGate = getJavaReferenceGate(app)
     javaGate.guardReferenceMutation<InstanceDataWithTime>(this.state, 'instanceAdd', instance => [instance.java])
     javaGate.guardReferenceMutation<Partial<InstanceDataWithTime>>(this.state, 'instanceEdit', changes => [changes.java])
@@ -211,17 +257,21 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     javaGate.guardMethods(this, ['loadInstance', 'createInstance', 'duplicateInstance', 'editInstance'])
   }
 
-  /** Pure prospective launcher metadata; never loads, renames, or writes. */
   prepareRestoreInstances(incoming: RestoreInstancePlan[]): Buffer {
     const root = resolve(this.getPathUnder())
     const normalize = (path: string) => {
       const full = resolve(path)
       return full === root || full.startsWith(root + sep) ? relative(root, full) : path
     }
+    const nonLinkedInstances = this.state.instances
+      .map(i => i.path)
+      .filter(p => !this.#isOwnedByLinkedDirectory(p))
     const data = InstancesSchema.parse({
       selectedInstance: normalize(this.selectedInstance),
-      instances: [...new Set([...this.state.instances.map(i => i.path), ...incoming.map(i => i.path)])].map(normalize),
+      instances: [...new Set([...nonLinkedInstances, ...incoming.map(i => i.path)])].map(normalize),
       groups: this.state.groups.map(g => typeof g === 'string' ? normalize(g) : { ...g, instances: g.instances.map(normalize) }),
+      linkedDirectories: this.state.linkedDirectories,
+      excludedInstancePaths: [...this.#excludedPaths],
     })
     return Buffer.from(JSON.stringify(data, null, 2))
   }
@@ -659,6 +709,14 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       })
     }
 
+    if (this.#isOwnedByLinkedDirectory(path)) {
+      const normalized = resolve(path)
+      for (const set of this.#linkedDirInstances.values()) {
+        set.delete(normalized)
+      }
+      this.#excludedPaths.add(this.#toComparePath(normalized))
+    }
+
     this.state.instanceRemove(path)
   }
 
@@ -767,5 +825,352 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       return undefined
     }
     return (await this.loadInstance(path).catch(() => 'bad')) ? undefined : 'bad'
+  }
+
+  #toComparePath(p: string): string {
+    const normalized = resolve(p)
+    return process.platform === 'win32' || process.platform === 'darwin'
+      ? normalized.toLowerCase()
+      : normalized
+  }
+
+  #isSameOrNestedPath(a: string, b: string): boolean {
+    return a === b || a.startsWith(b + sep) || b.startsWith(a + sep)
+  }
+
+  #formatModloader(runtime: { forge?: string; neoForged?: string; fabricLoader?: string; quiltLoader?: string }): string | undefined {
+    if (runtime.neoForged) return `NeoForge ${runtime.neoForged}`
+    if (runtime.forge) return `Forge ${runtime.forge}`
+    if (runtime.fabricLoader) return `Fabric ${runtime.fabricLoader}`
+    if (runtime.quiltLoader) return `Quilt ${runtime.quiltLoader}`
+    return undefined
+  }
+
+  #resolveSourceInfo(targetPath: string): { isPrimary: boolean; sourceName: string; sourcePath: string } {
+    const cmp = this.#toComparePath(targetPath)
+    const managedRoot = this.#toComparePath(this.getPath())
+    if (cmp === managedRoot || cmp.startsWith(managedRoot + sep)) {
+      return {
+        isPrimary: true,
+        sourceName: basename(this.getPath()) || this.getPath(),
+        sourcePath: this.getPath(),
+      }
+    }
+    const dir = this.state.linkedDirectories.find((d) => {
+      const base = this.#toComparePath(d.path)
+      return cmp === base || cmp.startsWith(base + sep)
+    })
+    if (dir) {
+      return {
+        isPrimary: false,
+        sourceName: dir.name,
+        sourcePath: dir.path,
+      }
+    }
+    return {
+      isPrimary: false,
+      sourceName: basename(dirname(targetPath)),
+      sourcePath: dirname(targetPath),
+    }
+  }
+
+  async #resolveDiscoveredMeta(item: DiscoveredInstance): Promise<{ name: string; minecraft: string; modloader?: string }> {
+    if (item.hasInstanceJson) {
+      try {
+        const parsed = await readJson(join(item.path, 'instance.json')).then(InstanceSchema.parse)
+        const name = parsed.name?.trim() || item.name
+        const runtime = parsed.runtime || item.runtime
+        return {
+          name,
+          minecraft: runtime.minecraft || '',
+          modloader: this.#formatModloader(runtime),
+        }
+      } catch {
+      }
+    }
+    return {
+      name: item.name,
+      minecraft: item.runtime.minecraft || '',
+      modloader: this.#formatModloader(item.runtime),
+    }
+  }
+
+  #isOwnedByLinkedDirectory(path: string, excludeDirId?: string): boolean {
+    const normalized = resolve(path)
+    for (const [id, paths] of this.#linkedDirInstances.entries()) {
+      if (id === excludeDirId) continue
+      if (paths.has(normalized)) return true
+    }
+    return false
+  }
+
+  async #mountDiscoveredInstance(item: DiscoveredInstance): Promise<boolean> {
+    const targetPath = resolve(item.path)
+    if (this.state.all[targetPath]) {
+      return true
+    }
+    if (item.hasInstanceJson) {
+      return this.loadInstance(targetPath)
+    }
+    const instance = createInstance(
+      {
+        name: item.name,
+        runtime: item.runtime,
+      },
+      () => targetPath,
+      this.versionMetadataService.getLatestRelease,
+      false,
+    )
+    instance.path = targetPath
+    instance.icon = resolveInstanceIcon(instance.icon, targetPath)
+    this.state.instanceAdd(instance)
+    return true
+  }
+
+  async #syncLinkedDirectory(dir: LinkedDirectory): Promise<{ discoveredCount: number; conflicts: LinkedDirectoryConflict[] }> {
+    const previous = this.#linkedDirInstances.get(dir.id) ?? new Set<string>()
+    for (const [key, entry] of this.#pendingDiscovered.entries()) {
+      if (entry.dirId === dir.id) {
+        this.#pendingDiscovered.delete(key)
+      }
+    }
+    if (!dir.enabled) {
+      this.#linkedDirInstances.delete(dir.id)
+      for (const p of previous) {
+        if (!this.isUnderManaged(p) && !this.#isOwnedByLinkedDirectory(p, dir.id)) {
+          this.state.instanceRemove(p)
+        }
+      }
+      return { discoveredCount: 0, conflicts: [] }
+    }
+
+    const discovered = await scanLinkedDirectoryPath(dir.path)
+    const next = new Set<string>()
+    const conflicts: LinkedDirectoryConflict[] = []
+
+    const existingByName = new Map<string, typeof this.state.instances[number]>()
+    for (const inst of this.state.instances) {
+      const key = (inst.name || basename(inst.path)).trim().toLowerCase()
+      if (key && !existingByName.has(key)) {
+        existingByName.set(key, inst)
+      }
+    }
+
+    for (const item of discovered) {
+      const normalized = resolve(item.path)
+      const cmp = this.#toComparePath(normalized)
+      if (this.isUnderManaged(normalized) || this.#excludedPaths.has(cmp)) continue
+      const alreadyTrackedElsewhere = Boolean(this.state.all[normalized]) && !previous.has(normalized)
+      if (alreadyTrackedElsewhere) continue
+
+      if (previous.has(normalized) && this.state.all[normalized]) {
+        next.add(normalized)
+        continue
+      }
+
+      const meta = await this.#resolveDiscoveredMeta(item)
+      const nameKey = meta.name.trim().toLowerCase()
+      const duplicate = nameKey ? existingByName.get(nameKey) : undefined
+      if (duplicate && this.#toComparePath(duplicate.path) !== cmp) {
+        this.#pendingDiscovered.set(cmp, { dirId: dir.id, item })
+        const existingSource = this.#resolveSourceInfo(duplicate.path)
+        const existingCandidate: LinkedDirectoryConflictCandidate = {
+          path: duplicate.path,
+          name: duplicate.name || basename(duplicate.path),
+          sourceName: existingSource.sourceName,
+          sourcePath: existingSource.sourcePath,
+          isPrimary: existingSource.isPrimary,
+          minecraft: duplicate.runtime.minecraft || '',
+          modloader: this.#formatModloader(duplicate.runtime),
+        }
+        const incomingCandidate: LinkedDirectoryConflictCandidate = {
+          path: normalized,
+          name: meta.name,
+          sourceName: dir.name,
+          sourcePath: dir.path,
+          isPrimary: false,
+          minecraft: meta.minecraft,
+          modloader: meta.modloader,
+        }
+        conflicts.push({
+          name: meta.name,
+          candidates: [existingCandidate, incomingCandidate],
+        })
+        continue
+      }
+
+      const ok = await this.#mountDiscoveredInstance(item).catch(() => false)
+      if (ok) {
+        next.add(normalized)
+        if (nameKey && this.state.all[normalized] && !existingByName.has(nameKey)) {
+          existingByName.set(nameKey, this.state.all[normalized])
+        }
+      }
+    }
+
+    for (const oldPath of previous) {
+      if (!next.has(oldPath) && !this.isUnderManaged(oldPath) && !this.#isOwnedByLinkedDirectory(oldPath, dir.id)) {
+        this.state.instanceRemove(oldPath)
+      }
+    }
+
+    this.#linkedDirInstances.set(dir.id, next)
+    return { discoveredCount: next.size, conflicts }
+  }
+
+  async addLinkedDirectory(options: { path: string; name?: string }): Promise<{
+    directory: LinkedDirectory
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }> {
+    await this.initialize()
+    requireObject(options)
+    requireString(options.path)
+
+    const normalizedPath = resolve(options.path.trim())
+    const cmpPath = this.#toComparePath(normalizedPath)
+    const cmpManaged = this.#toComparePath(this.getPathUnder())
+    const cmpRoot = this.#toComparePath(this.getPath())
+
+    if (!(await isDirectory(normalizedPath))) {
+      throw new AnyError('LinkedDirectoryInvalidError', `Directory does not exist: ${normalizedPath}`)
+    }
+    if (this.#isSameOrNestedPath(cmpPath, cmpManaged) || this.#isSameOrNestedPath(cmpPath, cmpRoot)) {
+      throw new AnyError('LinkedDirectoryManagedError', 'Cannot link the primary managed directory')
+    }
+
+    const existing = this.state.linkedDirectories.find(d => this.#toComparePath(d.path) === cmpPath)
+    if (existing) {
+      if (!existing.enabled) {
+        this.state.linkedDirectoryUpdate({ id: existing.id, enabled: true })
+      }
+      const updated = this.state.linkedDirectories.find(d => d.id === existing.id) || existing
+      const { discoveredCount, conflicts } = await this.#syncLinkedDirectory(updated)
+      return { directory: updated, discoveredCount, conflicts }
+    }
+
+    const overlapping = this.state.linkedDirectories.find(d => this.#isSameOrNestedPath(cmpPath, this.#toComparePath(d.path)))
+    if (overlapping) {
+      throw new AnyError('LinkedDirectoryOverlapError', `Directory overlaps with linked directory: ${overlapping.path}`)
+    }
+
+    const directory: LinkedDirectory = {
+      id: randomUUID(),
+      name: options.name?.trim() || basename(normalizedPath) || normalizedPath,
+      path: normalizedPath,
+      enabled: true,
+    }
+    this.state.linkedDirectoryAdd(directory)
+    const { discoveredCount, conflicts } = await this.#syncLinkedDirectory(directory)
+    this.log(`Linked directory ${directory.path} (${discoveredCount} instances discovered, ${conflicts.length} conflicts)`)
+    return { directory, discoveredCount, conflicts }
+  }
+
+  async removeLinkedDirectory(id: string): Promise<void> {
+    await this.initialize()
+    requireString(id)
+    const dir = this.state.linkedDirectories.find(d => d.id === id)
+    if (!dir) return
+    const dirCmp = this.#toComparePath(dir.path)
+    for (const p of [...this.#excludedPaths]) {
+      if (p === dirCmp || p.startsWith(dirCmp + sep)) {
+        this.#excludedPaths.delete(p)
+      }
+    }
+    await this.#syncLinkedDirectory({ ...dir, enabled: false })
+    this.state.linkedDirectoryRemove(id)
+    this.#scheduleMetadataWrite?.()
+    this.log(`Unlinked directory ${dir.path}`)
+  }
+
+  async toggleLinkedDirectory(id: string, enabled: boolean): Promise<{
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }> {
+    await this.initialize()
+    requireString(id)
+    const dir = this.state.linkedDirectories.find(d => d.id === id)
+    if (!dir) return { discoveredCount: 0, conflicts: [] }
+    this.state.linkedDirectoryUpdate({ id, enabled })
+    const updated = this.state.linkedDirectories.find(d => d.id === id) || { ...dir, enabled }
+    return this.#syncLinkedDirectory(updated)
+  }
+
+  async renameLinkedDirectory(id: string, name: string): Promise<void> {
+    await this.initialize()
+    requireString(id)
+    const trimmed = name.trim()
+    if (!trimmed) return
+    this.state.linkedDirectoryUpdate({ id, name: trimmed })
+  }
+
+  async scanLinkedDirectory(id: string): Promise<{
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }> {
+    await this.initialize()
+    requireString(id)
+    const dir = this.state.linkedDirectories.find(d => d.id === id)
+    if (!dir) return { discoveredCount: 0, conflicts: [] }
+    return this.#syncLinkedDirectory(dir)
+  }
+
+  async scanAllLinkedDirectories(): Promise<{
+    discoveredCount: number
+    conflicts: LinkedDirectoryConflict[]
+  }> {
+    await this.initialize()
+    let discoveredCount = 0
+    const conflicts: LinkedDirectoryConflict[] = []
+    for (const d of this.state.linkedDirectories) {
+      if (!d.enabled) continue
+      try {
+        const res = await this.#syncLinkedDirectory(d)
+        discoveredCount += res.discoveredCount
+        conflicts.push(...res.conflicts)
+      } catch (e) {
+        this.warn(`Failed to scan linked directory ${d.path}: ${e}`)
+      }
+    }
+    return { discoveredCount, conflicts }
+  }
+
+  async resolveLinkedDirectoryConflicts(resolutions: Array<{ keepPaths: string[]; hidePaths: string[] }>): Promise<void> {
+    await this.initialize()
+    for (const res of resolutions) {
+      for (const rawHide of res.hidePaths) {
+        const normalized = resolve(rawHide)
+        const cmp = this.#toComparePath(normalized)
+        this.#excludedPaths.add(cmp)
+        this.#pendingDiscovered.delete(cmp)
+        for (const set of this.#linkedDirInstances.values()) {
+          set.delete(normalized)
+        }
+        if (this.state.all[normalized]) {
+          this.state.instanceRemove(normalized)
+        }
+      }
+      for (const rawKeep of res.keepPaths) {
+        const normalized = resolve(rawKeep)
+        const cmp = this.#toComparePath(normalized)
+        this.#excludedPaths.delete(cmp)
+        const pending = this.#pendingDiscovered.get(cmp)
+        if (pending) {
+          this.#pendingDiscovered.delete(cmp)
+          const ok = await this.#mountDiscoveredInstance(pending.item).catch(() => false)
+          if (ok) {
+            let set = this.#linkedDirInstances.get(pending.dirId)
+            if (!set) {
+              set = new Set<string>()
+              this.#linkedDirInstances.set(pending.dirId, set)
+            }
+            set.add(normalized)
+          }
+        } else if (!this.state.all[normalized]) {
+          await this.loadInstance(normalized).catch(() => false)
+        }
+      }
+    }
+    this.#scheduleMetadataWrite?.()
   }
 }

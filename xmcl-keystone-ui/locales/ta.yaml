@@ -2154,6 +2154,23 @@ setting:
   linuxTitlebarDescription: துவக்கிக்கு சொந்த லினக்ஸ் தலைப்புப் பட்டியைப் பயன்படுத்தவும்
   livePreview: நேரடி முன்னோட்டம்
   location: சேமிப்பக இருப்பிடம்
+  linkedDirectoriesPrimary: முதன்மை
+  linkedDirectoriesDescription: உங்கள் முதன்மை விளையாட்டுக் கோப்புறையை நிர்வகித்து, நகலெடுக்காமல் நேரடியாக நிகழ்வுகள், மோட்கள் மற்றும் சேமிப்புகளை ஏற்ற கூடுதல் மைன்கிராஃப்ட் கோப்புறைகளை இணைக்கவும்
+  linkedDirectoriesAdd: கோப்புறையைச் சேர்
+  linkedDirectoriesScanAll: அனைத்தையும் மீண்டும் வருடு
+  linkedDirectoriesScan: கோப்புறையை மீண்டும் வருடு
+  linkedDirectoriesRename: கோப்புறையின் பெயரை மாற்று
+  linkedDirectoriesCount: '{count} நிகழ்வுகள்'
+  linkedDirectoriesUnlink: கோப்புறை இணைப்பை நீக்கு
+  linkedDirectoriesUnlinkHint: துவக்கியிலிருந்து கோப்புறையைத் துண்டிக்கவும் (வட்டில் உள்ள கோப்புகள் நீக்கப்படாது)
+  linkedDirectoriesAdded: '"{name}" இணைக்கப்பட்டது ({count} நிகழ்வுகள் கண்டறியப்பட்டன)'
+  linkedDirectoriesScanned: வருடல் முடிந்தது ({count} நிகழ்வுகள் செயலில் உள்ளன)
+  linkedDirectoriesManagedError: இந்தக் கோப்புறை ஏற்கனவே உங்கள் முதன்மை விளையாட்டுக் கோப்புறையாக அமைக்கப்பட்டுள்ளது
+  linkedDirectoriesAddError: தேர்ந்தெடுக்கப்பட்ட கோப்புறையை இணைப்பதில் தோல்வி
+  linkedDirectoriesConflictTitle: நகல் நிகழ்வுகள் கண்டறியப்பட்டன
+  linkedDirectoriesConflictDescription: ஒரே நிகழ்வு பல கோப்புறைகளில் கண்டறியப்பட்டது. எந்தக் கோப்புறைப் பதிப்பைக் காட்ட வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும் (வட்டில் உள்ள கோப்புகள் நீக்கப்படாது).
+  linkedDirectoriesConflictKeepBoth: இரண்டு நிகழ்வுகளையும் காட்டு
+  linkedDirectoriesConflictApply: தேர்வைப் பயன்படுத்து
   manualUpdateHint: பதிப்பை தானாகவே புதுப்பிக்க முடியாது. அதிகாரப்பூர்வ வலைத்தளத்திலிருந்து துவக்கியை மீண்டும் பதிவிறக்கவும்!
   maunalUpdateHint: பதிப்பைத் தானாகப் புதுப்பிக்க முடியாது. வலைத்தளத்திலிருந்து துவக்கியை மீண்டும் பதிவிறக்கவும்!
   maxSockets: ஒரு ஹோஸ்ட்டிற்கு

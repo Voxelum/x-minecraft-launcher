@@ -93,15 +93,15 @@ const emit = defineEmits(['arrange', 'drop-save', 'group', 'toggle-pin'])
 
 const { position } = useInjectSidebarSettings()
 const tooltipDirection = useClassicSidebarTooltipDirection(position)
-const { instances, selectedInstance } = injection(kInstances)
+const { instances, selectedInstance, getInstanceDuplicateFolder } = injection(kInstances)
 const { isLaunching, isRunning, launch } = injection(kInstanceLaunchCoordinator)
 const { onClick: onLaunchClick } = injection(kLaunchButton)
 const instance = computed(() => instances.value.find((i) => i.path === props.path))
 const name = computed(() => {
   if (!instance.value) return ''
-  if (instance.value.name) return instance.value.name
-  if (instance.value.runtime.minecraft) return `Minecraft ${instance.value.runtime.minecraft}`
-  return ''
+  const base = instance.value.name || (instance.value.runtime.minecraft ? `Minecraft ${instance.value.runtime.minecraft}` : '')
+  const folder = getInstanceDuplicateFolder(instance.value)
+  return folder ? `${base} (${folder})` : base
 })
 const runtimes = computed(() => {
   const inst = instance.value

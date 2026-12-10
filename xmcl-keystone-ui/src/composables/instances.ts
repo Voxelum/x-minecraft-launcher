@@ -93,6 +93,43 @@ export function useInstances() {
   })
 
   const allInstances = computed(() => state.value?.instances ?? [])
+  const linkedDirectories = computed(() => state.value?.linkedDirectories ?? [])
+
+  const duplicateInstanceNames = computed<ReadonlySet<string>>(() => {
+    const counts = new Map<string, number>()
+    for (const inst of allInstances.value) {
+      const key = (inst.name || '').trim().toLowerCase()
+      if (!key) continue
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
+    const dupes = new Set<string>()
+    for (const [key, count] of counts.entries()) {
+      if (count > 1) dupes.add(key)
+    }
+    return dupes
+  })
+
+  const getInstanceDuplicateFolder = (instance?: { path: string; name?: string }): string | undefined => {
+    if (!instance) return undefined
+    const key = (instance.name || '').trim().toLowerCase()
+    if (!key || !duplicateInstanceNames.value.has(key)) return undefined
+    const norm = (p: string) => {
+      const slash = p.replace(/\\/g, '/').replace(/\/+$/, '')
+      return /^[a-zA-Z]:/.test(slash) ? slash.toLowerCase() : slash
+    }
+    const instNorm = norm(instance.path)
+    for (const dir of linkedDirectories.value) {
+      const dirNorm = norm(dir.path)
+      if (instNorm === dirNorm || instNorm.startsWith(`${dirNorm}/`)) {
+        return dir.name
+      }
+    }
+    const parts = instance.path.replace(/\\/g, '/').replace(/\/+$/, '').split('/').filter(Boolean)
+    if (parts.length >= 3 && parts[parts.length - 2].toLowerCase() === 'instances') {
+      return parts[parts.length - 3]
+    }
+    return parts.length >= 2 ? parts[parts.length - 2] : instance.path
+  }
 
   const _path = useLocalStorage('selectedInstancePath', '' as string)
   const path = ref('')
@@ -222,6 +259,8 @@ export function useInstances() {
     ready,
     instances,
     allInstances,
+    linkedDirectories,
+    getInstanceDuplicateFolder,
     isValidating,
     error,
     edit,

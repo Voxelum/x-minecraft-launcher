@@ -2127,6 +2127,23 @@ setting:
   linuxTitlebarDescription: Verwenden Sie die native Linux-Titelleiste für den Launcher
   livePreview: Live-Vorschau
   location: Speicherort
+  linkedDirectoriesPrimary: Primär
+  linkedDirectoriesDescription: Verwalte deinen primären Spielordner und verknüpfe weitere Minecraft-Ordner, um deren Instanzen, Mods und Spielstände direkt ohne Kopieren zu laden
+  linkedDirectoriesAdd: Ordner hinzufügen
+  linkedDirectoriesScanAll: Alle neu scannen
+  linkedDirectoriesScan: Ordner neu scannen
+  linkedDirectoriesRename: Ordner umbenennen
+  linkedDirectoriesCount: '{count} Instanzen'
+  linkedDirectoriesUnlink: Verknüpfung aufheben
+  linkedDirectoriesUnlinkHint: Ordner vom Launcher trennen (Dateien auf der Festplatte werden NICHT gelöscht)
+  linkedDirectoriesAdded: '"{name}" verknüpft ({count} Instanzen gefunden)'
+  linkedDirectoriesScanned: Scan abgeschlossen ({count} Instanzen aktiv)
+  linkedDirectoriesManagedError: Dieser Ordner ist bereits als primäres Spielverzeichnis festgelegt
+  linkedDirectoriesAddError: Ausgewählter Ordner konnte nicht verknüpft werden
+  linkedDirectoriesConflictTitle: Doppelte Instanzen gefunden
+  linkedDirectoriesConflictDescription: Dieselbe Instanz wurde in mehreren Ordnern gefunden. Wähle aus, welche Ordnerversion angezeigt werden soll (Dateien auf der Festplatte werden nicht gelöscht).
+  linkedDirectoriesConflictKeepBoth: Beide Instanzen anzeigen
+  linkedDirectoriesConflictApply: Auswahl anwenden
   manualUpdateHint: Klicke hier, um manuell nach Launcher-Updates zu suchen.
   maunalUpdateHint: |-
     Die Version kann nicht automatisch aktualisiert werden.

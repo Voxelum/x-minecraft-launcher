@@ -2252,6 +2252,23 @@ setting:
   linuxTitlebarDescription: Use native linux title bar for launcher
   livePreview: Live Preview
   location: Storage Location
+  linkedDirectoriesPrimary: Primary
+  linkedDirectoriesDescription: Manage your primary game folder and link additional Minecraft folders to load their instances, mods, and saves directly without copying
+  linkedDirectoriesAdd: Add Folder
+  linkedDirectoriesScanAll: Rescan All
+  linkedDirectoriesScan: Rescan folder
+  linkedDirectoriesRename: Rename folder
+  linkedDirectoriesCount: '{count} instances'
+  linkedDirectoriesUnlink: Unlink folder
+  linkedDirectoriesUnlinkHint: Disconnect folder from launcher (files on disk will NOT be deleted)
+  linkedDirectoriesAdded: Linked "{name}" ({count} instances found)
+  linkedDirectoriesScanned: Scan complete ({count} instances active)
+  linkedDirectoriesManagedError: This folder is already set as your primary game directory
+  linkedDirectoriesAddError: Failed to link the selected folder
+  linkedDirectoriesConflictTitle: Duplicate Instances Found
+  linkedDirectoriesConflictDescription: The same instance was found in multiple folders. Choose which folder version to display (files on disk will not be deleted).
+  linkedDirectoriesConflictKeepBoth: Show both instances
+  linkedDirectoriesConflictApply: Apply Selection
   manualUpdateHint: The version cannot be updated automatically. Please download the launcher again from the official website!
   maunalUpdateHint: The version cannot be auto-updated. Please redownload the launcher from the website!
   maxSockets: Per Host

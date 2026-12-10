@@ -2220,6 +2220,23 @@ setting:
   linuxTitlebarDescription: 使用 Linux 系統原生嘅頂端欄
   livePreview: 實時預覽
   location: 儲存位置
+  linkedDirectoriesPrimary: 主目錄
+  linkedDirectoriesDescription: 管理你嘅主遊戲資料夾並連結其他 Minecraft 資料夾，無需複製即可直接載入入面嘅實例、模組同存檔
+  linkedDirectoriesAdd: 新增資料夾
+  linkedDirectoriesScanAll: 全部重新掃描
+  linkedDirectoriesScan: 重新掃描資料夾
+  linkedDirectoriesRename: 重新命名資料夾
+  linkedDirectoriesCount: '{count} 個實例'
+  linkedDirectoriesUnlink: 取消連結資料夾
+  linkedDirectoriesUnlinkHint: 中斷資料夾與啟動器嘅連接（磁碟上嘅檔案唔會被刪除）
+  linkedDirectoriesAdded: 已連結「{name}」（搵到 {count} 個實例）
+  linkedDirectoriesScanned: 掃描完成（{count} 個實例有效）
+  linkedDirectoriesManagedError: 此資料夾已設為主遊戲目錄
+  linkedDirectoriesAddError: 無法連結所選資料夾
+  linkedDirectoriesConflictTitle: 發現重複實例
+  linkedDirectoriesConflictDescription: 喺多個資料夾中發現咗相同嘅實例。請選擇要顯示邊個資料夾嘅版本（磁碟上嘅檔案唔會被刪除）。
+  linkedDirectoriesConflictKeepBoth: 同時顯示兩個實例
+  linkedDirectoriesConflictApply: 套用選擇
   manualUpdateHint: 版本無法自動更新。請從官方網站重新下載啟動器！
   maunalUpdateHint: |-
     版本無法自動更新。
