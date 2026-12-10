@@ -2688,6 +2688,9 @@ upstream:
   onlyShowCurrentVersion: Nur die aktuelle Version von Minecraft anzeigen
   update: Update
 user:
+  demo: "Demo"
+  demoLoginBody: "Dieses Microsoft-Konto besitzt kein Minecraft. Das Spiel startet im Demo-Modus. Aktualisiere dein Konto nach dem Kauf, um die Vollversion freizuschalten."
+  demoLoginTitle: "Mit Demo-Konto angemeldet"
   accessToken: Zugangstoken
   authMode: Autorisierungsdienst
   authService: Dienstgenehmigung

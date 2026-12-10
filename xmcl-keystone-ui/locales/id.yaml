@@ -2674,6 +2674,9 @@ upstream:
   onlyShowCurrentVersion: Hanya Tampilkan Versi Minecraft Saat Ini
   update: Perbarui
 user:
+  demo: "Demo"
+  demoLoginBody: "Akun Microsoft ini belum memiliki Minecraft. Gim akan diluncurkan dalam mode Demo. Segarkan akun Anda setelah membeli untuk membuka versi penuh."
+  demoLoginTitle: "Masuk dengan Akun Demo"
   accessToken: Token Akses
   authMode: Layanan Autentikasi
   authService: Layanan Otorisasi

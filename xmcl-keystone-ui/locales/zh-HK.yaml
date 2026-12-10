@@ -2757,6 +2757,9 @@ upstream:
   onlyShowCurrentVersion: 只顯示適合目前 Minecraft 嘅版本
   update: 更新
 user:
+  demo: "試玩"
+  demoLoginBody: "此 Microsoft 帳號尚未購買 Minecraft，啟動遊戲時將進入 Demo 試玩模式。購買後重新整理帳號即可切換為完整版。"
+  demoLoginTitle: "已使用試玩帳號登入"
   accessToken: 存取Token
   authMode: 驗證服務
   authService: 驗證服務

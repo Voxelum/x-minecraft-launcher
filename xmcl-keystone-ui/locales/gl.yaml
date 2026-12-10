@@ -2565,6 +2565,9 @@ upstream:
   onlyShowCurrentVersion: Toon Alleen Huidige Minecraft Versie
   update: Update
 user:
+  demo: "Demo"
+  demoLoginBody: "Esta conta de Microsoft non posúe Minecraft. O xogo iniciarase en modo Demo. Actualiza a túa conta despois de mercalo para desbloquear a versión completa."
+  demoLoginTitle: "Sesión iniciada con conta Demo"
   accessToken: Toegangstoken
   authMode: Auth Service
   authService: Autoriseer Service

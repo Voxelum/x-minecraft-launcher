@@ -186,8 +186,16 @@
               :dimension="28"
             />
           </template>
-          <template v-if="isUserRunning(user)" #append>
-            <v-icon size="16" color="error">cancel</v-icon>
+          <template v-if="isUserRunning(user) || isDemoUserProfile(user)" #append>
+            <v-icon v-if="isUserRunning(user)" size="16" color="error">cancel</v-icon>
+            <v-chip
+              v-else-if="isDemoUserProfile(user)"
+              size="x-small"
+              color="warning"
+              variant="tonal"
+            >
+              {{ t('user.demo') }}
+            </v-chip>
           </template>
         </v-list-item>
       </v-list>
@@ -291,7 +299,7 @@ import { useInstanceVersionServerInstall } from '@/composables/instanceVersionSe
 import { join } from '@/util/basename';
 import { getInstanceIcon } from '@/util/favicon';
 import { injection } from '@/util/inject'
-import { BaseServiceKey, BedrockServiceKey, BedrockStoragePaths, InstanceOptionsServiceKey, LaunchServiceKey, ModpackServiceKey, parseServerAddress, UserProfile, waitModpackFiles } from '@xmcl/runtime-api';
+import { BaseServiceKey, BedrockServiceKey, BedrockStoragePaths, InstanceOptionsServiceKey, LaunchServiceKey, ModpackServiceKey, parseServerAddress, UserProfile, waitModpackFiles, isDemoUserProfile } from '@xmcl/runtime-api';
 import { isBedrockInstance } from '@xmcl/instance';
 
 const { t } = useI18n()

@@ -45,9 +45,20 @@
             </button>
           </div>
           <div class="flex flex-col flex-grow min-w-0">
-            <span class="font-bold truncate" :class="comfortable ? 'text-base' : 'text-sm'">
-              {{ gameProfile?.name || t('login.login') }}
-            </span>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-bold truncate" :class="comfortable ? 'text-base' : 'text-sm'">
+                {{ hasUsers ? (gameProfile?.name || userProfile.username) : t('login.login') }}
+              </span>
+              <v-chip
+                v-if="currentUserDemo"
+                size="x-small"
+                color="warning"
+                variant="tonal"
+                class="flex-shrink-0"
+              >
+                {{ t('user.demo') }}
+              </v-chip>
+            </div>
             <span
               class="truncate"
               :class="[
@@ -103,8 +114,17 @@
                 :dimension="32"
               />
             </template>
-            <v-list-item-title class="text-sm font-medium">
-              {{ entry.profile?.name || entry.user.username }}
+            <v-list-item-title class="text-sm font-medium flex items-center gap-1.5">
+              <span class="truncate">{{ entry.profile?.name || entry.user.username }}</span>
+              <v-chip
+                v-if="isDemoUserProfile(entry.user)"
+                size="x-small"
+                color="warning"
+                variant="tonal"
+                class="flex-shrink-0"
+              >
+                {{ t('user.demo') }}
+              </v-chip>
             </v-list-item-title>
             <v-list-item-subtitle
               class="text-xs"
@@ -160,6 +180,7 @@ import {
   AUTHORITY_MICROSOFT,
   AUTHORITY_MOJANG,
   UserServiceKey,
+  isDemoUserProfile,
 } from '@xmcl/runtime-api'
 import type { GameProfileAndTexture, UserProfile } from '@xmcl/runtime-api'
 
@@ -188,11 +209,14 @@ const currentUserExpired = computed(
   () =>
     hasUsers.value && (userProfile.value.invalidated || userProfile.value.expiredAt < Date.now()),
 )
+const currentUserDemo = computed(
+  () => hasUsers.value && isDemoUserProfile(userProfile.value),
+)
 const userMenuOpen = ref(false)
 
 const identityAriaLabel = computed(() => {
   if (!hasUsers.value) return t('login.login')
-  const name = gameProfile.value?.name || ''
+  const name = gameProfile.value?.name || userProfile.value.username || ''
   const status = currentUserExpired.value ? t('user.tokenExpired') : authorityLabel.value
   return `${name} — ${status}`.trim()
 })

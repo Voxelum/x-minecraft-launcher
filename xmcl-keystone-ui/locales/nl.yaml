@@ -2562,6 +2562,9 @@ upstream:
   onlyShowCurrentVersion: Alleen Huidige Minecraft Versie Tonen
   update: Updaten
 user:
+  demo: "Demo"
+  demoLoginBody: "Dit Microsoft-account bezit geen Minecraft. Het spel start in de demo-modus. Vernieuw je account na aankoop om de volledige versie te ontgrendelen."
+  demoLoginTitle: "Aangemeld met Demo-account"
   accessToken: Access Token
   authMode: Auth Service
   authService: Autoriseer Service

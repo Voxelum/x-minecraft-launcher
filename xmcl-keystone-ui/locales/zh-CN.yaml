@@ -2787,6 +2787,9 @@ upstream:
   onlyShowCurrentVersion: 只显示适合当前 Minecraft 的版本
   update: 更新
 user:
+  demo: "试玩"
+  demoLoginBody: "该微软账号未购买 Minecraft，启动游戏时将进入 Demo 试玩模式。购买后刷新账号即可切换为完整版。"
+  demoLoginTitle: "已使用试玩账号登录"
   accessToken: 访问令牌
   authMode: 验证服务
   authService: 验证服务

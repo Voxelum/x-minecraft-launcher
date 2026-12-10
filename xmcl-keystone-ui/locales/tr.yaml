@@ -2507,6 +2507,9 @@ upstream:
   onlyShowCurrentVersion: Sadece Mevcut Minecraft Sürümünü Göster
   update: Güncelle
 user:
+  demo: "Demo"
+  demoLoginBody: "Bu Microsoft hesabı Minecraft'a sahip değil. Oyun Demo modunda başlatılacak. Satın aldıktan sonra hesabınızı yenileyerek tam sürümü açabilirsiniz."
+  demoLoginTitle: "Demo Hesapla Giriş Yapıldı"
   accessToken: Erişim Belirteci
   authMode: Yetkilendirme Servisi
   authService: Yetkilendirme Servisi

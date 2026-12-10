@@ -2655,6 +2655,9 @@ upstream:
   onlyShowCurrentVersion: 現在のMinecraftバージョンのみ表示
   update: アップデート
 user:
+  demo: "体験版"
+  demoLoginBody: "この Microsoft アカウントは Minecraft を所有していません。ゲームは体験版モードで起動します。購入後にアカウントを更新すると製品版が利用できます。"
+  demoLoginTitle: "体験版アカウントでログインしました"
   accessToken: アクセストークン
   authMode: 認証サービス
   authService: 認証サービス

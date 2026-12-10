@@ -2674,6 +2674,9 @@ upstream:
   onlyShowCurrentVersion: केवल वर्तमान Minecraft संस्करण दिखाएँ
   update: अपडेट
 user:
+  demo: "डेमो"
+  demoLoginBody: "इस Microsoft खाते में Minecraft नहीं है। गेम डेमो मोड में चलेगा। खरीदने के बाद पूर्ण संस्करण के लिए अपना खाता रीफ़्रेश करें।"
+  demoLoginTitle: "डेमो खाते से साइन इन किया गया"
   accessToken: एक्सेस टोकन
   authMode: प्रमाणीकरण सेवा
   authService: प्राधिकरण सेवा
