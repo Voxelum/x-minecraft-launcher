@@ -165,6 +165,7 @@ function createMicrosoftFlowSystem(options: {
   const app = {
     platform: { os: 'linux' },
     fetch: options.fetch ?? vi.fn().mockResolvedValue({ ok: true, status: 204 }),
+    emit: vi.fn(),
   }
   const account = new MicrosoftAccountSystem(
     logger,
