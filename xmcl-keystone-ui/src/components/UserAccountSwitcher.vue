@@ -60,22 +60,22 @@
                 {{ t('user.demo') }}
               </v-chip>
             </div>
-            <span
-              class="truncate"
-              :class="[
-                comfortable ? 'text-sm' : 'text-xs',
-                currentUserExpired ? 'text-error' : currentUserDemo ? 'text-warning' : 'opacity-60',
-              ]"
-              :title="currentUserDemo && !currentUserExpired ? t('user.demoHint') : undefined"
-            >
-              {{
-                currentUserExpired
-                  ? t('user.tokenExpired')
-                  : currentUserDemo
+              <span
+                class="truncate"
+                :class="[
+                  comfortable ? 'text-sm' : 'text-xs',
+                  currentUserDemo ? 'text-warning' : currentUserExpired ? 'text-error' : 'opacity-60',
+                ]"
+                :title="currentUserDemo ? t('user.demoHint') : undefined"
+              >
+                {{
+                  currentUserDemo
                     ? t('user.demoSubtitle')
-                    : authorityLabel
-              }}
-            </span>
+                    : currentUserExpired
+                      ? t('user.tokenExpired')
+                      : authorityLabel
+                }}
+              </span>
           </div>
           <v-btn
             v-if="showInlineDelete && hasUsers"
@@ -138,18 +138,18 @@
             <v-list-item-subtitle
               class="text-xs"
               :class="
-                isUserExpired(entry.user)
-                  ? 'text-error'
-                  : isDemoUserProfile(entry.user)
-                    ? 'text-warning'
+                isDemoUserProfile(entry.user)
+                  ? 'text-warning'
+                  : isUserExpired(entry.user)
+                    ? 'text-error'
                     : ''
               "
             >
               {{
-                isUserExpired(entry.user)
-                  ? t('user.tokenExpired')
-                  : isDemoUserProfile(entry.user)
-                    ? t('user.demoSubtitle')
+                isDemoUserProfile(entry.user)
+                  ? t('user.demoSubtitle')
+                  : isUserExpired(entry.user)
+                    ? t('user.tokenExpired')
                     : getExpiryLabel(entry.user)
               }}
             </v-list-item-subtitle>

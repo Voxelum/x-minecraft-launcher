@@ -79,18 +79,18 @@
             <v-list-item-subtitle
               class="text-xs truncate"
               :class="
-                isUserExpired(entry.user)
-                  ? 'text-error font-medium'
-                  : isDemoUserProfile(entry.user)
-                    ? 'text-warning'
+                isDemoUserProfile(entry.user)
+                  ? 'text-warning'
+                  : isUserExpired(entry.user)
+                    ? 'text-error font-medium'
                     : 'opacity-60'
               "
             >
               {{
-                isUserExpired(entry.user)
-                  ? t('user.tokenExpired')
-                  : isDemoUserProfile(entry.user)
-                    ? t('user.demoSubtitle')
+                isDemoUserProfile(entry.user)
+                  ? t('user.demoSubtitle')
+                  : isUserExpired(entry.user)
+                    ? t('user.tokenExpired')
                     : getAuthorityName(entry.user.authority)
               }}
             </v-list-item-subtitle>
