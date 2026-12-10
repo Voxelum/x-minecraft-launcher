@@ -59,6 +59,7 @@ function loadDatabaseConfig(app: LauncherApp, dbPath: string): NodeSqliteDialect
       const db = new DatabaseSync(dbPath)
       db.exec('PRAGMA locking_mode = EXCLUSIVE')
       db.exec('PRAGMA journal_mode = WAL')
+      db.exec('PRAGMA synchronous = NORMAL')
       return db
     },
     onError,
