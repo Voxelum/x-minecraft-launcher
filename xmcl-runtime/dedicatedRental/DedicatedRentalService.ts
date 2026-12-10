@@ -222,7 +222,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     onlineMode?: boolean
     motd?: string
   }): Promise<DedicatedRentalDeployInstanceResult> {
-    const manifestService = await this.app.registry.get(InstanceManifestService)
+    const manifestService = await this.app.registry.getOrCreate(InstanceManifestService)
     const manifest = await manifestService.getInstanceManifest({
       path: input.instancePath,
       hashes: ['sha1', 'sha256'],

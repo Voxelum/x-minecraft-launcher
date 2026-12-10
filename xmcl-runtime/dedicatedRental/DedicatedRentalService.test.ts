@@ -104,4 +104,50 @@ describe('DedicatedRentalService', () => {
     await expect(svc.listDedicatedRentalServices()).rejects.toThrow('Sign in to manage dedicated servers.')
     expect(app.fetch).not.toHaveBeenCalled()
   })
+
+  it('uses registry.getOrCreate(InstanceManifestService) when deploying an instance', async () => {
+    const getInstanceManifest = vi.fn().mockResolvedValue({
+      runtime: { minecraft: '1.20.1', fabricLoader: '0.16.10' },
+      files: [
+        {
+          path: 'mods/fabric-api.jar',
+          hashes: { sha1: 'aaa', sha256: 'bbb' },
+          size: 123,
+          downloads: ['https://cdn.modrinth.com/data/P7dR8mSH/versions/yrEIcolH/fabric-api.jar'],
+          modrinth: { projectId: 'P7dR8mSH', versionId: 'yrEIcolH' },
+        },
+      ],
+    })
+    const getOrCreate = vi.fn().mockResolvedValue({ getInstanceManifest })
+    const app = {
+      fetch: vi.fn(async () => new Response(JSON.stringify({ serviceId: 'dsvc_1' }), { status: 200 })),
+      getLogger: () => ({ warn: vi.fn(), log: vi.fn(), error: vi.fn() }),
+      registry: {
+        get: vi.fn().mockResolvedValue({
+          [XMCL_API_ENVIRONMENT_FLIGHT]: 'staging',
+        }),
+        getOrCreate,
+      },
+    }
+    const account = {
+      [kXmclSessionAuthorization]: vi.fn(async () => ({
+        accessToken: 'tok',
+        accountId: 'acct_1',
+        tokenType: 'Bearer' as const,
+      })),
+    }
+
+    const svc = new DedicatedRentalService(app as any, account as any)
+    const res = await svc.deployInstanceToDedicatedRental({
+      serviceId: 'dsvc_1',
+      instancePath: '/tmp/inst',
+    })
+    expect(getOrCreate).toHaveBeenCalledTimes(1)
+    expect(getInstanceManifest).toHaveBeenCalledWith({
+      path: '/tmp/inst',
+      hashes: ['sha1', 'sha256'],
+    })
+    expect(res.remoteModCount).toBe(1)
+    expect(res.bundledModCount).toBe(0)
+  })
 })
