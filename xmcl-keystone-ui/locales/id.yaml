@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: 'Perbarui dari "{name}"'
   listFailed: 'Gagal memuat daftar profil bersama Anda.'
 dedicatedServer:
+  remoteModsCount: "{count} mod CDN"
+  bundleSize: "Paket ringkas {size}"
+  selectInstance: "Pilih instans lokal untuk dipasang…"
+  syncModpack: "Pasang Modpack"
+  syncDone: "Tersinkron: {remote} mod CDN (diunduh server) · {bundled} berkas paket ({size})."
+  syncError: "Gagal memasang modpack ke server khusus."
   tabTitle: "Server Khusus"
   title: "Server Khusus"
   previewBadge: "Pratinjau"

@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: 'UPDATE FROM "{name}"'
   listFailed: 'NO CAN LOAD UR SHARED PROFILEZ.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN modz"
+  bundleSize: "Tiny bundul {size}"
+  selectInstance: "Pik lokal instans to deploy…"
+  syncModpack: "Deploy Modpak"
+  syncDone: "Synkd: {remote} CDN modz (survur fetches) · {bundled} bunduld filez ({size})."
+  syncError: "Cud not deploy modpak to dedikated survur."
   tabTitle: "Dedikated Survurs"
   title: "Dedikated Survurs"
   previewBadge: "Sneak Peek"

@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: '"{name}" থেকে আপডেট করুন'
   listFailed: 'আপনার শেয়ার করা প্রোফাইলগুলো লোড করতে ব্যর্থ হয়েছে।'
 dedicatedServer:
+  remoteModsCount: "{count}টি CDN মড"
+  bundleSize: "হালকা বান্ডেল {size}"
+  selectInstance: "ডিপ্লয় করতে লোকাল ইনস্ট্যান্স বেছে নিন…"
+  syncModpack: "মডপ্যাক ডিপ্লয় করুন"
+  syncDone: "সিঙ্ক হয়েছে: {remote}টি CDN মড (সার্ভার ডাউনলোড করবে) · {bundled}টি বান্ডেল ফাইল ({size})।"
+  syncError: "ডেডিকেটেড সার্ভারে মডপ্যাক ডিপ্লয় করা যায়নি।"
   tabTitle: "ডেডিকেটেড সার্ভার"
   title: "ডেডিকেটেড সার্ভার"
   previewBadge: "প্রিভিউ"

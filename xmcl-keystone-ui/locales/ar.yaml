@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: 'تحديث من "{name}"'
   listFailed: 'فشل تحميل ملفاتك المشتركة.'
 dedicatedServer:
+  remoteModsCount: "{count} مود عبر CDN"
+  bundleSize: "حزمة خفيفة {size}"
+  selectInstance: "اختر نسخة محلية للنشر…"
+  syncModpack: "نشر حزمة المودات"
+  syncDone: "تمت المزامنة: {remote} مود عبر CDN (يحملها الخادم) · {bundled} ملفات مرفقة ({size})."
+  syncError: "تعذر نشر حزمة المودات على الخادم المخصص."
   tabTitle: "خوادم مخصصة"
   title: "خوادم مخصصة"
   previewBadge: "معاينة"

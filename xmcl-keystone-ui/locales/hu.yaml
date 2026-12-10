@@ -3301,6 +3301,12 @@ shareProfile:
   overwriteWithCurrent: 'Frissítés innen: „{name}”'
   listFailed: 'Nem sikerült betölteni a megosztott profiljaidat.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN mod"
+  bundleSize: "Könnyű csomag {size}"
+  selectInstance: "Válassz helyi példányt…"
+  syncModpack: "Modcsomag telepítése"
+  syncDone: "Szinkronizálva: {remote} CDN mod (szerver tölti le) · {bundled} csomagolt fájl ({size})."
+  syncError: "Nem sikerült telepíteni a modcsomagot a dedikált szerverre."
   tabTitle: "Dedikált szerverek"
   title: "Dedikált szerverek"
   previewBadge: "Előnézet"

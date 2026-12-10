@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: '"{name}" ile güncelle'
   listFailed: 'Paylaşılan profilleriniz yüklenemedi.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN modu"
+  bundleSize: "Hafif paket {size}"
+  selectInstance: "Dağıtılacak yerel örneği seç…"
+  syncModpack: "Mod paketini dağıt"
+  syncDone: "Eşitlendi: {remote} CDN modu (sunucu indirir) · {bundled} paketli dosya ({size})."
+  syncError: "Mod paketi özel sunucuya dağıtılamadı."
   tabTitle: "Özel Sunucular"
   title: "Özel Sunucular"
   previewBadge: "Önizleme"

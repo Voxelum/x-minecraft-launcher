@@ -3287,6 +3287,12 @@ shareProfile:
   overwriteWithCurrent: 'Zaktualizuj z „{name}”'
   listFailed: 'Nie udało się wczytać udostępnionych profili.'
 dedicatedServer:
+  remoteModsCount: "{count} modów CDN"
+  bundleSize: "Lekka paczka {size}"
+  selectInstance: "Wybierz lokalną instancję…"
+  syncModpack: "Wdróż paczkę modów"
+  syncDone: "Zsynchronizowano: {remote} modów CDN (pobierze serwer) · {bundled} plików w paczce ({size})."
+  syncError: "Nie udało się wdrożyć paczki modów na serwer dedykowany."
   tabTitle: "Serwery dedykowane"
   title: "Serwery dedykowane"
   previewBadge: "Podgląd"

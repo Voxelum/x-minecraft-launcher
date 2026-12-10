@@ -3296,6 +3296,12 @@ shareProfile:
   overwriteWithCurrent: 'Aggiorna da "{name}"'
   listFailed: 'Impossibile caricare i tuoi profili condivisi.'
 dedicatedServer:
+  remoteModsCount: "{count} mod CDN"
+  bundleSize: "Pacchetto leggero {size}"
+  selectInstance: "Seleziona istanza locale…"
+  syncModpack: "Distribuisci modpack"
+  syncDone: "Sincronizzato: {remote} mod CDN (scaricate dal server) · {bundled} file inclusi ({size})."
+  syncError: "Impossibile distribuire il modpack sul server dedicato."
   tabTitle: "Server dedicati"
   title: "Server dedicati"
   previewBadge: "Anteprima"

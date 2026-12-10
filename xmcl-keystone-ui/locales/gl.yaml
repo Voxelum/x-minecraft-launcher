@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: 'Actualizar desde «{name}»'
   listFailed: 'Non se puideron cargar os teus perfís compartidos.'
 dedicatedServer:
+  remoteModsCount: "{count} mods CDN"
+  bundleSize: "Paquete lixeiro {size}"
+  selectInstance: "Seleccionar instancia local…"
+  syncModpack: "Despregar modpack"
+  syncDone: "Sincronizado: {remote} mods CDN (descargados polo servidor) · {bundled} ficheiros no paquete ({size})."
+  syncError: "Non se puido despregar o modpack no servidor dedicado."
   tabTitle: "Servidores dedicados"
   title: "Servidores dedicados"
   previewBadge: "Vista previa"

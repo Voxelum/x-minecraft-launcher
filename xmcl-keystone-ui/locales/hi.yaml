@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: '"{name}" से अपडेट करें'
   listFailed: 'आपकी साझा प्रोफ़ाइलें लोड करने में विफल।'
 dedicatedServer:
+  remoteModsCount: "{count} CDN मॉड"
+  bundleSize: "हल्का बंडल {size}"
+  selectInstance: "तैनात करने के लिए स्थानीय इंस्टेंस चुनें…"
+  syncModpack: "मॉडपैक तैनात करें"
+  syncDone: "सिंक हुआ: {remote} CDN मॉड (सर्वर डाउनलोड करेगा) · {bundled} बंडल फ़ाइलें ({size})।"
+  syncError: "डेडिकेटेड सर्वर पर मॉडपैक तैनात करने में विफल।"
   tabTitle: "डेडिकेटेड सर्वर"
   title: "डेडिकेटेड सर्वर"
   previewBadge: "पूर्वावलोकन"

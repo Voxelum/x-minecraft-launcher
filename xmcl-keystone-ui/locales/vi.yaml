@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: 'Cập nhật từ "{name}"'
   listFailed: 'Không thể tải danh sách hồ sơ đã chia sẻ của bạn.'
 dedicatedServer:
+  remoteModsCount: "{count} mod CDN"
+  bundleSize: "Gói gọn {size}"
+  selectInstance: "Chọn phiên bản cục bộ để triển khai…"
+  syncModpack: "Triển khai Modpack"
+  syncDone: "Đã đồng bộ: {remote} mod CDN (máy chủ tự tải) · {bundled} tệp đóng gói ({size})."
+  syncError: "Không thể triển khai modpack lên máy chủ riêng."
   tabTitle: "Máy chủ riêng"
   title: "Máy chủ riêng"
   previewBadge: "Xem trước"

@@ -3241,6 +3241,12 @@ shareProfile:
   overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
   listFailed: 'Kan je gedeelde profielen niet laden.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN-mods"
+  bundleSize: "Compact pakket {size}"
+  selectInstance: "Selecteer lokale instantie…"
+  syncModpack: "Modpack implementeren"
+  syncDone: "Gesynchroniseerd: {remote} CDN-mods (door server gedownload) · {bundled} gebundelde bestanden ({size})."
+  syncError: "Kan modpack niet implementeren op dedicated server."
   tabTitle: "Dedicated servers"
   title: "Dedicated servers"
   previewBadge: "Voorbeeld"

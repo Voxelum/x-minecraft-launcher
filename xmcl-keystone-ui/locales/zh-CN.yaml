@@ -3353,6 +3353,12 @@ shareProfile:
   overwriteWithCurrent: '用“{name}”覆盖更新'
   listFailed: '加载我的分享列表失败。'
 dedicatedServer:
+  remoteModsCount: "{count} 个官方源 Mod"
+  bundleSize: "瘦身包 {size}"
+  selectInstance: "选择要部署的本地实例…"
+  syncModpack: "部署整合包"
+  syncDone: "已同步：{remote} 个 Mod 将由云主机直拉 · {bundled} 个本地配置/兜底文件已上传（{size}）。"
+  syncError: "部署整合包到独享服务器失败。"
   tabTitle: "独享服务器"
   title: "独享服务器"
   previewBadge: "预览"

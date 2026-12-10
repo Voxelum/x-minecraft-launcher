@@ -3378,6 +3378,12 @@ shareProfile:
   overwriteWithCurrent: 'Mit „{name}“ aktualisieren'
   listFailed: 'Deine geteilten Profile konnten nicht geladen werden.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN-Mods"
+  bundleSize: "Schlankes Paket {size}"
+  selectInstance: "Lokale Instanz zum Bereitstellen wählen…"
+  syncModpack: "Modpack bereitstellen"
+  syncDone: "Synchronisiert: {remote} CDN-Mods (vom Server geladen) · {bundled} gepackte Dateien ({size})."
+  syncError: "Modpack konnte nicht auf dem dedizierten Server bereitgestellt werden."
   tabTitle: "Dedizierte Server"
   title: "Dedizierte Server"
   previewBadge: "Vorschau"

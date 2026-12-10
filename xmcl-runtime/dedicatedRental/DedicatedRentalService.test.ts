@@ -15,6 +15,11 @@ vi.mock('~/service', () => ({
     }
   },
   ExposeServiceKey: () => () => {},
+  Singleton: () => () => {},
+}))
+
+vi.mock('~/instanceIO', () => ({
+  InstanceManifestService: class {},
 }))
 
 vi.mock('~/xmclAccount', () => ({

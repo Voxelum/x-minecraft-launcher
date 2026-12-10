@@ -3,6 +3,7 @@ import {
   Exception,
   type DedicatedRentalAllocation,
   type DedicatedRentalBootstrapResult,
+  type DedicatedRentalDeployInstanceResult,
   type DedicatedRentalOffer,
   type DedicatedRentalReconcileResult,
   type DedicatedRentalReleaseResult,
@@ -14,8 +15,10 @@ import { randomUUID } from 'crypto'
 import { Inject, LauncherApp, LauncherAppKey } from '~/app'
 import { resolveXmclApiEndpoints, XMCL_API_ENVIRONMENT_FLIGHT } from '~/app/xmclApiBaseUrl'
 import { kFlights } from '~/infra'
+import { InstanceManifestService } from '~/instanceIO'
 import { AbstractService, ExposeServiceKey } from '~/service'
 import { kXmclSessionAuthorization, XmclAccountService } from '~/xmclAccount'
+import { buildLeanServerBundleZip, planLeanServerBundle } from './leanBundle'
 
 export class DedicatedRentalApiError extends Exception<{
   type: 'dedicatedRentalApi'
@@ -65,7 +68,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
 
   private async request<T>(
     path: string,
-    init: { method: 'GET' | 'POST'; body?: unknown; idempotencyKey?: string },
+    init: { method: 'GET' | 'POST' | 'PUT'; body?: unknown; idempotencyKey?: string },
   ): Promise<T> {
     const baseUrl = await this.resolveBaseUrl()
     const url = new URL(path.replace(/^\/+/, ''), `${baseUrl.replace(/\/+$/, '')}/`).toString()
@@ -211,5 +214,88 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
         ...(forceEmergency ? { body: { forceEmergency: true } } : {}),
       },
     )
+  }
+
+  async deployInstanceToDedicatedRental(input: {
+    serviceId: string
+    instancePath: string
+    onlineMode?: boolean
+    motd?: string
+  }): Promise<DedicatedRentalDeployInstanceResult> {
+    const manifestService = await this.app.registry.get(InstanceManifestService)
+    const manifest = await manifestService.getInstanceManifest({
+      path: input.instancePath,
+      hashes: ['sha1', 'sha256'],
+    })
+    const plan = planLeanServerBundle(manifest.runtime, manifest.files)
+
+    let bundleId: string | undefined
+    let bundleSizeBytes = 0
+    if (plan.bundledConfigs.length > 0 || plan.bundledMods.length > 0) {
+      const built = await buildLeanServerBundleZip(input.instancePath, plan)
+      bundleSizeBytes = built.sizeBytes
+      const grant = await this.request<{
+        bundleId: string
+        uploadUrl: string
+        headers?: Record<string, string>
+      }>(
+        `/v1/dedicated-rental/services/${encodeURIComponent(input.serviceId)}/bundle/prepare`,
+        {
+          method: 'POST',
+          body: {
+            sha256: built.sha256,
+            sizeBytes: built.sizeBytes,
+          },
+        },
+      )
+
+      const putHeaders: Record<string, string> = {
+        'Content-Type': 'application/zip',
+        ...grant.headers,
+      }
+      if (!putHeaders['x-ms-blob-type'] && grant.uploadUrl.includes('.blob.core.windows.net')) {
+        putHeaders['x-ms-blob-type'] = 'BlockBlob'
+      }
+      const uploadResp = await this.app.fetch(grant.uploadUrl, {
+        method: 'PUT',
+        headers: putHeaders,
+        body: new Uint8Array(built.zipBytes),
+      })
+      if (!uploadResp.ok) {
+        throw new DedicatedRentalApiError(
+          uploadResp.status,
+          'bundle_upload_failed',
+          `Failed to upload lean server bundle (HTTP ${uploadResp.status})`,
+        )
+      }
+      bundleId = grant.bundleId
+    }
+
+    const service = await this.request<DedicatedRentalServiceRecord>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(input.serviceId)}/modpack`,
+      {
+        method: 'PUT',
+        body: {
+          minecraftVersion: plan.minecraftVersion,
+          loaderKind: plan.loaderKind,
+          ...(plan.loaderVersion ? { loaderVersion: plan.loaderVersion } : {}),
+          remoteMods: plan.remoteMods,
+          ...(bundleId ? { bundleId } : {}),
+          ...(typeof input.onlineMode === 'boolean' ? { onlineMode: input.onlineMode } : {}),
+          ...(input.motd?.trim() ? { motd: input.motd.trim() } : {}),
+        },
+      },
+    )
+
+    return {
+      service,
+      minecraftVersion: plan.minecraftVersion,
+      loaderKind: plan.loaderKind,
+      ...(plan.loaderVersion ? { loaderVersion: plan.loaderVersion } : {}),
+      remoteModCount: plan.remoteMods.length,
+      bundledModCount: plan.bundledMods.length,
+      bundledConfigCount: plan.bundledConfigs.length,
+      bundleSizeBytes,
+    }
   }
 }

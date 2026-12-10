@@ -68,6 +68,62 @@
               {{ stageHint(service) }}
             </div>
 
+            <div v-if="service.modpack" class="mt-2 flex flex-wrap gap-1.5">
+              <v-chip size="x-small" color="primary" variant="tonal">
+                MC {{ service.modpack.minecraftVersion }} · {{ service.modpack.loader.kind }}
+                {{ service.modpack.loader.version ?? '' }}
+              </v-chip>
+              <v-chip
+                v-if="service.modpack.remoteMods.length"
+                size="x-small"
+                variant="outlined"
+              >
+                {{ t('dedicatedServer.remoteModsCount', { count: service.modpack.remoteMods.length }) }}
+              </v-chip>
+              <v-chip
+                v-if="service.modpack.bundleSizeBytes"
+                size="x-small"
+                variant="outlined"
+              >
+                {{ t('dedicatedServer.bundleSize', { size: formatBytes(service.modpack.bundleSizeBytes) }) }}
+              </v-chip>
+            </div>
+
+            <div
+              v-if="canStart(service) && deployableInstances.length"
+              class="mt-3 flex flex-wrap items-center gap-2"
+            >
+              <v-select
+                v-model="selectedInstances[service.serviceId]"
+                :items="deployableInstances"
+                item-title="title"
+                item-value="path"
+                density="compact"
+                hide-details
+                variant="outlined"
+                class="max-w-72"
+                :placeholder="t('dedicatedServer.selectInstance')"
+                :disabled="deployingServiceId === service.serviceId"
+              />
+              <v-btn
+                size="small"
+                variant="tonal"
+                color="primary"
+                prepend-icon="cloud_upload"
+                :disabled="!selectedInstances[service.serviceId]"
+                :loading="deployingServiceId === service.serviceId"
+                @click="deployInstance(service)"
+              >
+                {{ t('dedicatedServer.syncModpack') }}
+              </v-btn>
+            </div>
+            <div
+              v-if="deploySummary[service.serviceId]"
+              class="mt-1.5 text-xs text-success"
+            >
+              {{ deploySummary[service.serviceId] }}
+            </div>
+
             <div v-if="serverAddress(service)" class="mt-3">
               <div class="mb-1 text-xs opacity-60">{{ t('dedicatedServer.address') }}</div>
               <AppCopyChip :value="serverAddress(service)" outlined />
@@ -184,6 +240,7 @@
 <script lang="ts" setup>
 import AppCopyChip from '@/components/AppCopyChip.vue'
 import { useService } from '@/composables'
+import { kInstances } from '@/composables/instances'
 import {
   advanceDedicatedServerStep,
   formatDedicatedMoney,
@@ -191,6 +248,7 @@ import {
   isDedicatedServerTransitional,
 } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
+import { injection } from '@/util/inject'
 import { useIntervalFn } from '@vueuse/core'
 import {
   DedicatedRentalServiceKey,
@@ -204,6 +262,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n()
 const dedicatedService = useService(DedicatedRentalServiceKey)
+const { instances } = injection(kInstances)
 
 const loading = ref(false)
 const errorMessage = ref<string>()
@@ -211,10 +270,31 @@ const requiresSignIn = ref(false)
 const offers = ref<DedicatedRentalOffer[]>([])
 const services = ref<DedicatedRentalServiceRecord[]>([])
 const newNames = reactive<Record<string, string>>({})
+const selectedInstances = reactive<Record<string, string>>({})
+const deploySummary = reactive<Record<string, string>>({})
 const creatingOfferId = ref<string>()
+const deployingServiceId = ref<string>()
 const busyServiceId = ref<string>()
 const bootstrappedAllocations = new Set<string>()
 let polling = false
+
+const deployableInstances = computed(() =>
+  instances.value
+    .filter((i) => i.edition !== 'bedrock' && i.runtime?.minecraft)
+    .map((i) => {
+      const loader = i.runtime.neoForged
+        ? `NeoForge ${i.runtime.neoForged}`
+        : i.runtime.fabricLoader
+          ? `Fabric ${i.runtime.fabricLoader}`
+          : i.runtime.forge
+            ? `Forge ${i.runtime.forge}`
+            : 'Vanilla'
+      return {
+        path: i.path,
+        title: `${i.name || i.runtime.minecraft} (${i.runtime.minecraft} · ${loader})`,
+      }
+    }),
+)
 
 const hasTransitional = computed(() =>
   services.value.some((s) => isDedicatedServerTransitional(s.activeAllocation?.stage)),
@@ -331,6 +411,30 @@ async function start(service: DedicatedRentalServiceRecord) {
     errorMessage.value = getErrorMessage(err) || t('dedicatedServer.startError')
   } finally {
     busyServiceId.value = undefined
+  }
+}
+
+async function deployInstance(service: DedicatedRentalServiceRecord) {
+  const instancePath = selectedInstances[service.serviceId]
+  if (!instancePath) return
+  deployingServiceId.value = service.serviceId
+  errorMessage.value = undefined
+  deploySummary[service.serviceId] = ''
+  try {
+    const res = await dedicatedService.deployInstanceToDedicatedRental({
+      serviceId: service.serviceId,
+      instancePath,
+    })
+    deploySummary[service.serviceId] = t('dedicatedServer.syncDone', {
+      remote: res.remoteModCount,
+      bundled: res.bundledModCount + res.bundledConfigCount,
+      size: formatBytes(res.bundleSizeBytes),
+    })
+    await refresh()
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.syncError')
+  } finally {
+    deployingServiceId.value = undefined
   }
 }
 

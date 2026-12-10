@@ -80,6 +80,60 @@ export interface DedicatedRentalAllocation {
   updatedAt: string
 }
 
+export type DedicatedRentalLoaderKind = 'vanilla' | 'fabric' | 'forge' | 'neoforge'
+
+export interface DedicatedRentalRemoteModRef {
+  provider: 'modrinth' | 'curseforge'
+  projectId: string
+  fileId: string
+  path: string
+  filename?: string
+  sha256?: string
+}
+
+export interface DedicatedRentalResolvedMod {
+  provider: 'modrinth' | 'curseforge'
+  projectId: string
+  fileId: string
+  path: string
+  url: string
+  sha256?: string
+  sha512?: string
+  sha1?: string
+  sizeBytes?: number
+}
+
+export interface DedicatedRentalModpackConfig {
+  minecraftVersion: string
+  loader: {
+    kind: DedicatedRentalLoaderKind
+    version?: string
+    jarUrl: string
+    jarSha256?: string
+    jarSha1?: string
+  }
+  bundleBlobKey?: string
+  bundleSha256?: string
+  bundleSizeBytes?: number
+  remoteMods: DedicatedRentalResolvedMod[]
+  onlineMode?: boolean
+  motd?: string
+  maxPlayers?: number
+  viewDistance?: number
+  updatedAt: string
+}
+
+export interface DedicatedRentalDeployInstanceResult {
+  service: DedicatedRentalServiceRecord
+  minecraftVersion: string
+  loaderKind: DedicatedRentalLoaderKind
+  loaderVersion?: string
+  remoteModCount: number
+  bundledModCount: number
+  bundledConfigCount: number
+  bundleSizeBytes: number
+}
+
 export interface DedicatedRentalServiceRecord {
   serviceId: string
   accountId: string
@@ -89,6 +143,7 @@ export interface DedicatedRentalServiceRecord {
   generation: number
   activeAllocationId?: string | null
   canonical?: DedicatedRentalCanonicalSnapshot
+  modpack?: DedicatedRentalModpackConfig
   currentPeriodStartedAt: string
   currentPeriodEndsAt: string
   createdAt: string
@@ -153,6 +208,21 @@ export interface DedicatedRentalService {
     serviceId: string,
     forceEmergency?: boolean,
   ): Promise<DedicatedRentalReleaseResult>
+  /**
+   * Builds a lean `.xmcl-server-bundle` ZIP from a local launcher instance:
+   * - Known Modrinth / CurseForge mods with public download URLs are omitted from
+   *   the ZIP and sent as trusted `(provider, projectId, fileId, path)` references
+   *   so the cloud VM downloads them directly from official CDNs.
+   * - Local/custom mods, CurseForge opt-out mods, and server configs (`config/`,
+   *   `defaultconfigs/`, `kubejs/`, `scripts/`, `datapacks/`, etc.) are packed into
+   *   the lean ZIP and uploaded to Azure Blob SAS.
+   */
+  deployInstanceToDedicatedRental(input: {
+    serviceId: string
+    instancePath: string
+    onlineMode?: boolean
+    motd?: string
+  }): Promise<DedicatedRentalDeployInstanceResult>
 }
 
 export const DedicatedRentalServiceKey: ServiceKey<DedicatedRentalService> =

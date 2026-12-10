@@ -3291,6 +3291,12 @@ shareProfile:
   overwriteWithCurrent: '「{name}」で上書き更新'
   listFailed: '共有プロファイル一覧の読み込みに失敗しました。'
 dedicatedServer:
+  remoteModsCount: "CDN Mod {count} 件"
+  bundleSize: "軽量バンドル {size}"
+  selectInstance: "デプロイするローカルインスタンスを選択…"
+  syncModpack: "Modpackをデプロイ"
+  syncDone: "同期完了: {remote} 件の Mod はサーバーが直接取得 · {bundled} 件の設定/同梱ファイル ({size})。"
+  syncError: "専用サーバーへの Modpack デプロイに失敗しました。"
   tabTitle: "専用サーバー"
   title: "専用サーバー"
   previewBadge: "プレビュー"

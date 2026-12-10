@@ -3243,6 +3243,12 @@ shareProfile:
   overwriteWithCurrent: '"{name}" இலிருந்து புதுப்பி'
   listFailed: 'உங்கள் பகிர்ந்த சுயவிவரங்களை ஏற்ற முடியவில்லை.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN மோட்கள்"
+  bundleSize: "எளிய தொகுப்பு {size}"
+  selectInstance: "பயன்படுத்த உள்ளூர் நிகழ்வைத் தேர்ந்தெடுக்கவும்…"
+  syncModpack: "மோட்பேக் பயன்படுத்து"
+  syncDone: "ஒத்திசைக்கப்பட்டது: {remote} CDN மோட்கள் (சேவையகம் பதிவிறக்கும்) · {bundled} தொகுப்பு கோப்புகள் ({size})."
+  syncError: "பிரத்யேக சேவையகத்தில் மோட்பேக்கை நிறுவ முடியவில்லை."
   tabTitle: "பிரத்யேக சேவையகங்கள்"
   title: "பிரத்யேக சேவையகங்கள்"
   previewBadge: "முன்னோட்டம்"

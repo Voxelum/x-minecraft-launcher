@@ -3266,6 +3266,12 @@ shareProfile:
   overwriteWithCurrent: 'Update from "{name}"'
   listFailed: 'Failed to load your shared profiles.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN mods"
+  bundleSize: "Lean bundle {size}"
+  selectInstance: "Select local instance to deploy…"
+  syncModpack: "Deploy Modpack"
+  syncDone: "Synced: {remote} CDN mods (downloaded by server) · {bundled} bundled files ({size})."
+  syncError: "Failed to deploy modpack to dedicated server."
   tabTitle: "Dedicated Servers"
   title: "Dedicated Servers"
   previewBadge: "Preview"

@@ -2355,6 +2355,12 @@ shareProfile:
   overwriteWithCurrent: 'Обновить из «{name}»'
   listFailed: 'Не удалось загрузить список общих профилей.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN-модов"
+  bundleSize: "Лёгкий пакет {size}"
+  selectInstance: "Выберите локальный экземпляр…"
+  syncModpack: "Развернуть сборку"
+  syncDone: "Синхронизировано: {remote} модов с CDN (скачает сервер) · {bundled} файлов в пакете ({size})."
+  syncError: "Не удалось развернуть сборку на выделенном сервере."
   tabTitle: "Выделенные серверы"
   title: "Выделенные серверы"
   previewBadge: "Предпросмотр"

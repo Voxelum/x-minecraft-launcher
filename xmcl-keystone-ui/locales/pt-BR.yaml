@@ -3272,6 +3272,12 @@ shareProfile:
   overwriteWithCurrent: 'Atualizar com "{name}"'
   listFailed: 'Falha ao carregar seus perfis compartilhados.'
 dedicatedServer:
+  remoteModsCount: "{count} mods CDN"
+  bundleSize: "Pacote leve {size}"
+  selectInstance: "Selecionar instância local…"
+  syncModpack: "Implantar modpack"
+  syncDone: "Sincronizado: {remote} mods CDN (baixados pelo servidor) · {bundled} arquivos no pacote ({size})."
+  syncError: "Falha ao implantar o modpack no servidor dedicado."
   tabTitle: "Servidores dedicados"
   title: "Servidores dedicados"
   previewBadge: "Prévia"

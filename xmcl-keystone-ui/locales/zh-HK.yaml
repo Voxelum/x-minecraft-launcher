@@ -3318,6 +3318,12 @@ shareProfile:
   overwriteWithCurrent: '用「{name}」覆寫更新'
   listFailed: '載入我的分享清單失敗。'
 dedicatedServer:
+  remoteModsCount: "{count} 個官方來源 Mod"
+  bundleSize: "精簡包 {size}"
+  selectInstance: "選擇要部署的本機實例…"
+  syncModpack: "部署整合包"
+  syncDone: "已同步：{remote} 個 Mod 將由雲端主機直接下載 · {bundled} 個本機設定／備援檔案已上載（{size}）。"
+  syncError: "部署整合包至獨享伺服器失敗。"
   tabTitle: "獨享伺服器"
   title: "獨享伺服器"
   previewBadge: "預覽"

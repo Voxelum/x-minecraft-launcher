@@ -3251,6 +3251,12 @@ shareProfile:
   overwriteWithCurrent: 'Оновити з «{name}»'
   listFailed: 'Не вдалося завантажити ваші спільні профілі.'
 dedicatedServer:
+  remoteModsCount: "{count} CDN-модів"
+  bundleSize: "Легкий пакет {size}"
+  selectInstance: "Виберіть локальний екземпляр…"
+  syncModpack: "Розгорнути збірку"
+  syncDone: "Синхронізовано: {remote} модів із CDN (завантажить сервер) · {bundled} файлів у пакеті ({size})."
+  syncError: "Не вдалося розгорнути збірку на виділеному сервері."
   tabTitle: "Виділені сервери"
   title: "Виділені сервери"
   previewBadge: "Попередній перегляд"

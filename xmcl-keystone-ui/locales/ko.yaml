@@ -3247,6 +3247,12 @@ shareProfile:
   overwriteWithCurrent: '"{name}"으로 덮어쓰기 업데이트'
   listFailed: '공유 프로필 목록을 불러오지 못했습니다.'
 dedicatedServer:
+  remoteModsCount: "CDN 모드 {count}개"
+  bundleSize: "경량 번들 {size}"
+  selectInstance: "배포할 로컬 인스턴스 선택…"
+  syncModpack: "모드팩 배포"
+  syncDone: "동기화됨: 서버 직접 다운로드 모드 {remote}개 · 번들 파일 {bundled}개 ({size})."
+  syncError: "전용 서버에 모드팩을 배포하지 못했습니다."
   tabTitle: "전용 서버"
   title: "전용 서버"
   previewBadge: "미리보기"
