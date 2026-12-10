@@ -2700,6 +2700,8 @@ upstream:
   update: Mettre à jour
 user:
   demo: "Démo"
+  demoHint: "Achetez Minecraft pour jouer à la version complète avec ce compte Microsoft. En attendant, le jeu se lancera en mode Démo."
+  demoSubtitle: "Veuillez acheter Minecraft"
   demoLoginBody: "Ce compte Microsoft ne possède pas Minecraft. Le jeu se lancera en mode Démo. Actualisez votre compte après achat pour débloquer la version complète."
   demoLoginTitle: "Connecté avec un compte Démo"
   accessToken: Token d'Accès

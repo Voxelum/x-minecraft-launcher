@@ -2758,6 +2758,8 @@ upstream:
   update: 更新
 user:
   demo: "試玩"
+  demoHint: "購買 Minecraft 後才能使用此 Microsoft 帳號遊玩完整版，在此之前將以 Demo 試玩模式啟動。"
+  demoSubtitle: "請購買 Minecraft"
   demoLoginBody: "此 Microsoft 帳號尚未購買 Minecraft，啟動遊戲時將進入 Demo 試玩模式。購買後重新整理帳號即可切換為完整版。"
   demoLoginTitle: "已使用試玩帳號登入"
   accessToken: 存取Token

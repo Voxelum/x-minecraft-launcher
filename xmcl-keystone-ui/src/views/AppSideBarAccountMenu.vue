@@ -70,6 +70,7 @@
                 color="warning"
                 variant="tonal"
                 class="flex-shrink-0"
+                :title="t('user.demoHint')"
               >
                 {{ t('user.demo') }}
               </v-chip>
@@ -77,12 +78,20 @@
 
             <v-list-item-subtitle
               class="text-xs truncate"
-              :class="isUserExpired(entry.user) ? 'text-error font-medium' : 'opacity-60'"
+              :class="
+                isUserExpired(entry.user)
+                  ? 'text-error font-medium'
+                  : isDemoUserProfile(entry.user)
+                    ? 'text-warning'
+                    : 'opacity-60'
+              "
             >
               {{
                 isUserExpired(entry.user)
                   ? t('user.tokenExpired')
-                  : getAuthorityName(entry.user.authority)
+                  : isDemoUserProfile(entry.user)
+                    ? t('user.demoSubtitle')
+                    : getAuthorityName(entry.user.authority)
               }}
             </v-list-item-subtitle>
 

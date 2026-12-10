@@ -2656,6 +2656,8 @@ upstream:
   update: アップデート
 user:
   demo: "体験版"
+  demoHint: "この Microsoft アカウントで製品版をプレイするには Minecraft を購入する必要があります。それまでは体験版モードで起動します。"
+  demoSubtitle: "Minecraft を購入してください"
   demoLoginBody: "この Microsoft アカウントは Minecraft を所有していません。ゲームは体験版モードで起動します。購入後にアカウントを更新すると製品版が利用できます。"
   demoLoginTitle: "体験版アカウントでログインしました"
   accessToken: アクセストークン

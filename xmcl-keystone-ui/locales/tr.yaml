@@ -2508,6 +2508,8 @@ upstream:
   update: Güncelle
 user:
   demo: "Demo"
+  demoHint: "Bu Microsoft hesabıyla tam sürümü oynamak için Minecraft satın alın. O zamana kadar oyun Demo modunda başlatılacak."
+  demoSubtitle: "Lütfen Minecraft satın alın"
   demoLoginBody: "Bu Microsoft hesabı Minecraft'a sahip değil. Oyun Demo modunda başlatılacak. Satın aldıktan sonra hesabınızı yenileyerek tam sürümü açabilirsiniz."
   demoLoginTitle: "Demo Hesapla Giriş Yapıldı"
   accessToken: Erişim Belirteci

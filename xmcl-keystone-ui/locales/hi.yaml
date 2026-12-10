@@ -2675,6 +2675,8 @@ upstream:
   update: अपडेट
 user:
   demo: "डेमो"
+  demoHint: "इस Microsoft खाते से पूर्ण संस्करण खेलने के लिए Minecraft खरीदें। तब तक गेम डेमो मोड में चलेगा।"
+  demoSubtitle: "कृपया Minecraft खरीदें"
   demoLoginBody: "इस Microsoft खाते में Minecraft नहीं है। गेम डेमो मोड में चलेगा। खरीदने के बाद पूर्ण संस्करण के लिए अपना खाता रीफ़्रेश करें।"
   demoLoginTitle: "डेमो खाते से साइन इन किया गया"
   accessToken: एक्सेस टोकन

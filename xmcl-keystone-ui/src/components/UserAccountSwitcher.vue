@@ -55,6 +55,7 @@
                 color="warning"
                 variant="tonal"
                 class="flex-shrink-0"
+                :title="t('user.demoHint')"
               >
                 {{ t('user.demo') }}
               </v-chip>
@@ -63,10 +64,17 @@
               class="truncate"
               :class="[
                 comfortable ? 'text-sm' : 'text-xs',
-                currentUserExpired ? 'text-error' : 'opacity-60',
+                currentUserExpired ? 'text-error' : currentUserDemo ? 'text-warning' : 'opacity-60',
               ]"
+              :title="currentUserDemo && !currentUserExpired ? t('user.demoHint') : undefined"
             >
-              {{ currentUserExpired ? t('user.tokenExpired') : authorityLabel }}
+              {{
+                currentUserExpired
+                  ? t('user.tokenExpired')
+                  : currentUserDemo
+                    ? t('user.demoSubtitle')
+                    : authorityLabel
+              }}
             </span>
           </div>
           <v-btn
@@ -122,15 +130,28 @@
                 color="warning"
                 variant="tonal"
                 class="flex-shrink-0"
+                :title="t('user.demoHint')"
               >
                 {{ t('user.demo') }}
               </v-chip>
             </v-list-item-title>
             <v-list-item-subtitle
               class="text-xs"
-              :class="isUserExpired(entry.user) ? 'text-error' : ''"
+              :class="
+                isUserExpired(entry.user)
+                  ? 'text-error'
+                  : isDemoUserProfile(entry.user)
+                    ? 'text-warning'
+                    : ''
+              "
             >
-              {{ isUserExpired(entry.user) ? t('user.tokenExpired') : getExpiryLabel(entry.user) }}
+              {{
+                isUserExpired(entry.user)
+                  ? t('user.tokenExpired')
+                  : isDemoUserProfile(entry.user)
+                    ? t('user.demoSubtitle')
+                    : getExpiryLabel(entry.user)
+              }}
             </v-list-item-subtitle>
             <template #append>
               <v-icon v-if="entry.isCurrent" size="16" color="primary" aria-hidden="true"

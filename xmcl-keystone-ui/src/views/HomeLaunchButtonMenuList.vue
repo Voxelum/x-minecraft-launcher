@@ -193,6 +193,7 @@
               size="x-small"
               color="warning"
               variant="tonal"
+              :title="t('user.demoHint')"
             >
               {{ t('user.demo') }}
             </v-chip>
