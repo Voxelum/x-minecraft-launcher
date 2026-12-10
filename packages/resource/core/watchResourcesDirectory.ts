@@ -1,5 +1,7 @@
 import { AggregateExecutor, AnyError, WorkerQueue, isSystemError } from '@xmcl/utils'
 import { FSWatcher } from 'chokidar'
+import { watch as fsWatch, type FSWatcher as NodeFSWatcher } from 'fs'
+import { stat as fsStat } from 'fs/promises'
 import { basename, join, resolve, sep } from 'path'
 import { File } from '../File'
 import { ResourceContext } from '../ResourceContext'
@@ -199,6 +201,97 @@ function createWorkerQueue(
   return workerQueue
 }
 
+function createNativeWatcher(
+  path: string,
+  domain: ResourceDomain,
+  onResourceUpdate: (file: File) => void,
+  onResourceRemove: (file: string) => void,
+  revalidate: () => void,
+  onError: (error: Error) => void,
+): { close(): void } {
+  const recursive = domain === ResourceDomain.Blueprints
+  const pendingTimers = new Map<string, ReturnType<typeof setTimeout>>()
+  let closed = false
+  let watcher: NodeFSWatcher | undefined
+
+  const scheduleStat = (filename: string, attempt: number, delayMs: number) => {
+    const existing = pendingTimers.get(filename)
+    if (existing) clearTimeout(existing)
+
+    const timer = setTimeout(async () => {
+      pendingTimers.delete(filename)
+      if (closed) return
+      const fullPath = join(path, filename)
+      try {
+        const st = await fsStat(fullPath)
+        if (shouldIgnoreFile(filename, domain, st.isDirectory())) return
+        if (domain === ResourceDomain.Blueprints && st.isDirectory()) return
+        onResourceUpdate({
+          path: fullPath,
+          fileName: basename(filename),
+          size: st.size,
+          mtime: st.mtimeMs,
+          atime: st.atimeMs,
+          ctime: st.ctimeMs,
+          ino: st.ino,
+          isDirectory: st.isDirectory(),
+        })
+      } catch (e) {
+        if (isSystemError(e) && e.code === 'ENOENT') {
+          onResourceRemove(fullPath)
+        } else if (isSystemError(e) && e.code === 'EBUSY' && attempt < 3) {
+          scheduleStat(filename, attempt + 1, delayMs * 2)
+        } else if (isSystemError(e) && (e.code === 'EBUSY' || e.code === 'EPERM')) {
+          return
+        } else if (e) {
+          onError(e instanceof Error ? e : Object.assign(new Error(), e))
+        }
+      }
+    }, delayMs)
+    pendingTimers.set(filename, timer)
+  }
+
+  const handleFileEvent = (filename: string) => {
+    if (closed) return
+    const depth = filename.split(sep).length
+    if (!recursive && depth > 1) return
+    if (filename.endsWith('.txt')) return
+    if (shouldIgnoreFile(filename, domain)) return
+
+    scheduleStat(filename, 0, 50)
+  }
+
+  try {
+    watcher = fsWatch(path, { recursive, persistent: false }, (_eventType, filename) => {
+      if (closed) return
+      if (!filename) {
+        revalidate()
+        return
+      }
+      handleFileEvent(String(filename))
+    })
+    watcher.on('error', (e) => {
+      if (isSystemError(e) && (e.code === 'EBUSY' || e.code === 'EPERM' || e.code === 'ENOENT')) {
+        return
+      }
+      onError(e instanceof Error ? e : Object.assign(new Error(), e))
+    })
+  } catch (e) {
+    if (!isSystemError(e) || (e.code !== 'ENOENT' && e.code !== 'EPERM' && e.code !== 'EBUSY')) {
+      onError(e instanceof Error ? e : Object.assign(new Error(), e))
+    }
+  }
+
+  return {
+    close() {
+      closed = true
+      for (const timer of pendingTimers.values()) clearTimeout(timer)
+      pendingTimers.clear()
+      watcher?.close()
+    },
+  }
+}
+
 function createWatcher(
   path: string,
   domain: ResourceDomain,
@@ -207,6 +300,14 @@ function createWatcher(
   revalidate: () => void,
   onError: (error: Error) => void,
 ) {
+  // On Windows and macOS, native fs.watch uses a single OS directory handle
+  // (ReadDirectoryChangesW / FSEvents) instead of chokidar's per-file
+  // fs.watch handles, avoiding multi-second main-thread stalls on large
+  // resource directories (e.g. mods/).
+  if (process.platform === 'win32' || process.platform === 'darwin') {
+    return createNativeWatcher(path, domain, onResourceUpdate, onResourceRemove, revalidate, onError)
+  }
+
   const watcher = new FSWatcher({
     cwd: path,
     depth: domain === ResourceDomain.Blueprints ? Infinity : 1,

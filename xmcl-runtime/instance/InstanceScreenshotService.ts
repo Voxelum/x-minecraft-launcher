@@ -36,10 +36,15 @@ export class InstanceScreenshotService
 
   async getScreenshotItems(instancePath: string): Promise<ScreenshotItem[]> {
     const screenshotsPath = join(instancePath, "screenshots");
-    if (!existsSync(screenshotsPath)) {
-      return [];
+    let entries;
+    try {
+      entries = await readdir(screenshotsPath, { withFileTypes: true });
+    } catch (e: any) {
+      if (e?.code === "ENOENT") {
+        return [];
+      }
+      throw e;
     }
-    const entries = await readdir(screenshotsPath, { withFileTypes: true });
 
     const imageFiles = entries
       .filter((entry) => {

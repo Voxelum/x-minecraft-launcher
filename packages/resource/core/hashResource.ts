@@ -46,14 +46,38 @@ export async function hashAndFiletypeResource(path: string, size: number, dir?: 
 
     return [hash.digest('hex'), 'directory'] as [string, string]
   }
-  const { fileTypeStream, fileTypeFromBuffer } = await import('file-type')
+  const { fileTypeFromBuffer } = await import('file-type')
   if (size > THREASHOLD) {
+    // Only read the first 4100 bytes for magic-byte file type detection instead
+    // of piping the whole archive through fileTypeStream (which scans ZIP data
+    // descriptors and allocates non-pooled buffers on every chunk).
     const hash = createHash('sha1').setEncoding('hex')
-    const readable = await (fileTypeStream as any)(createReadStream(path))
-    await pipeline(readable, hash)
-    return [hash.read() as string, readable.fileType?.ext ?? ''] as [string, string]
+    let headerChunks: Buffer[] | undefined = []
+    let headerLen = 0
+    const HEADER_LIMIT = 4100
+    const stream = createReadStream(path)
+    stream.on('data', (chunk: Buffer | string) => {
+      if (!headerChunks) return
+      const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk
+      headerChunks.push(buf)
+      headerLen += buf.length
+      if (headerLen >= HEADER_LIMIT) {
+        const merged = Buffer.concat(headerChunks, Math.min(headerLen, HEADER_LIMIT))
+        headerChunks = undefined
+        // keep only the capped slice in closure via headerBuf
+        headerBuf = merged
+      }
+    })
+    let headerBuf: Buffer | undefined
+    await pipeline(stream, hash)
+    if (!headerBuf && headerChunks && headerChunks.length > 0) {
+      headerBuf = Buffer.concat(headerChunks, Math.min(headerLen, HEADER_LIMIT))
+    }
+    const detected = headerBuf ? await fileTypeFromBuffer(headerBuf) : undefined
+    return [hash.read() as string, detected?.ext ?? ''] as [string, string]
   }
   const buf = await readFile(path)
   const hash = createHash('sha1').update(new Uint8Array(buf)).digest('hex')
-  return [hash, (await fileTypeFromBuffer(buf))?.ext ?? ''] as [string, string]
+  const sample = buf.length > 4100 ? buf.subarray(0, 4100) : buf
+  return [hash, (await fileTypeFromBuffer(sample))?.ext ?? ''] as [string, string]
 }

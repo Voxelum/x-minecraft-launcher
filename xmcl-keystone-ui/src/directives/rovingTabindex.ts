@@ -65,6 +65,9 @@ function isVisible(el: HTMLElement): boolean {
 }
 
 function isHidden(el: HTMLElement): boolean {
+  if (typeof el.checkVisibility === 'function') {
+    return !el.checkVisibility()
+  }
   return el.offsetParent === null && getComputedStyle(el).position !== 'fixed'
 }
 
