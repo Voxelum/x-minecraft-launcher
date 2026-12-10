@@ -4,12 +4,6 @@
     style="box-sizing: border-box"
     @wheel.stop
   >
-    <v-progress-linear
-      class="absolute left-0 top-0 z-20 m-0 p-0"
-      :active="loading"
-      height="3"
-      :indeterminate="true"
-    />
     <SplitPane
       flex-left
       :min-percent="minPercentage ?? 30"
@@ -18,7 +12,13 @@
       class="flex h-full w-full overflow-auto py-0"
     >
       <template #left>
-        <div class="market-left flex flex-col h-full overflow-hidden">
+        <div class="market-left relative flex flex-col h-full overflow-hidden">
+          <v-progress-linear
+            class="absolute left-0 right-0 top-0 z-20 m-0 p-0"
+            :active="loading"
+            height="3"
+            :indeterminate="true"
+          />
           <div v-roving-tabindex role="toolbar">
             <slot
               name="actions"

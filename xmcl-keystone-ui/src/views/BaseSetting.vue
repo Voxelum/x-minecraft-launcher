@@ -447,7 +447,7 @@ useTutorial(computed(() => {
   grid-template-columns: minmax(224px, max-content) minmax(0, 1fr);
   gap: 24px;
   height: 100%;
-  padding: 0px 0 0 28px;
+  padding: 16px 0 0 28px;
 }
 
 .base-setting-sidebar {
