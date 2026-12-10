@@ -1983,6 +1983,10 @@ agent:
     resourcepack: pack de ressources
     shader: pack de shaders
   marketResultCount: '{count} résultats'
+  preview3dBlock: "Bloc"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3e pers."
+  preview3dFirstPerson: "1re pers."
   callingTool: appel de {name}…
   disabledPlaceholder: Agent désactivé
   emptyHint: Demandez à l'agent d'inspecter votre instance, d'activer/désactiver des mods, de lire les journaux ou de diagnostiquer un crash.

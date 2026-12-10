@@ -1959,6 +1959,10 @@ agent:
     resourcepack: Ressourcenpaket
     shader: Shader-Paket
   marketResultCount: '{count} Ergebnisse'
+  preview3dBlock: "Block"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. Pers."
+  preview3dFirstPerson: "1. Pers."
   passiveGameStarted: Spiel gestartet
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Mod-Kompatibilitätsbericht

@@ -1901,6 +1901,10 @@ agent:
     resourcepack: حزمة موارد
     shader: حزمة تظليل
   marketResultCount: '{count} نتيجة'
+  preview3dBlock: "مكعب"
+  preview3dGui: "واجهة"
+  preview3dThirdPerson: "شخص ثالث"
+  preview3dFirstPerson: "شخص أول"
   callingTool: استدعاء {name}…
   disabledPlaceholder: الوكيل معطّل
   emptyHint: اطلب من الوكيل فحص نسختك، أو تبديل تعديلاتك، أو قراءة السجلات، أو تشخيص سبب الانهيار.

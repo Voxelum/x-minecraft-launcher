@@ -1899,6 +1899,10 @@ agent:
     resourcepack: ресурстар жинағы
     shader: шейдерлер жинағы
   marketResultCount: '{count} нәтиже'
+  preview3dBlock: "Блок"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3-жақ"
+  preview3dFirstPerson: "1-жақ"
 setting:
   aboutLauncherNotice: РЕСМИ MINECRAFT ӨНІМІ ЕМЕС. MOJANG НЕМЕСЕ MICROSOFT МАҚҰЛДАМАҒАН ЖӘНЕ ОЛАРМЕН БАЙЛАНЫСЫ ЖОҚ.
   aiAgentApiKeyDescription: OpenAI-мен үйлесімді провайдерді баптаңыз, мысалы OpenAI немесе Claude үшін шлюз. Кілт осы құрылғыда жергілікті сақталады.

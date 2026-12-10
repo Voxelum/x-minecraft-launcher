@@ -65,4 +65,18 @@ describe('AgentArtifactStore', () => {
     expect(result.matches[0].text).not.toContain('"padding"')
     expect(result.matches[0].text.length).toBeLessThanOrEqual(400)
   })
+
+  test('writes and reads binary PNG artifacts and blocks text read/grep on PNGs', async () => {
+    const store = new AgentArtifactStore(await tempRoot())
+    const key = { agentId: 'launcher' as const, scope: '/instance/a' }
+    const payload = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3])
+    const artifact = await store.writeBinary(key, payload, 'model_render', 'png')
+
+    expect(artifact.path).toMatch(/^artifacts\/model-render-.+\.png$/)
+    expect(artifact.length).toBe(payload.length)
+    expect(await store.list(key)).toMatchObject([{ path: artifact.path, length: payload.length }])
+    expect(await store.readBinary(key, artifact.path)).toEqual(payload)
+    await expect(store.read(key, artifact.path)).rejects.toThrow('Binary PNG artifact cannot be read as text')
+    await expect(store.grep(key, artifact.path, 'abc', true)).rejects.toThrow('Binary PNG artifact cannot be searched as text')
+  })
 })

@@ -89,6 +89,10 @@ agent:
     resourcepack: paket sumber daya
     shader: paket shader
   marketResultCount: '{count} hasil'
+  preview3dBlock: "Blok"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "Orang ke-3"
+  preview3dFirstPerson: "Orang ke-1"
 ago:
   day: '{duration} hari yang lalu | {duration} hari yang lalu'
   hour: '{duration} jam yang lalu | {duration} jam yang lalu'

@@ -89,6 +89,10 @@ agent:
     resourcepack: resource pack
     shader: shader pack
   marketResultCount: '{count} results'
+  preview3dBlock: "Block"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3rd"
+  preview3dFirstPerson: "1st"
 ago:
   day: '{duration} day ago | {duration} days ago'
   hour: '{duration} hour ago | {duration} hours ago'

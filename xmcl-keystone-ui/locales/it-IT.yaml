@@ -1921,6 +1921,10 @@ agent:
     resourcepack: pacchetto di risorse
     shader: pacchetto shader
   marketResultCount: '{count} risultati'
+  preview3dBlock: "Blocco"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3ª pers."
+  preview3dFirstPerson: "1ª pers."
   callingTool: chiamata a {name}…
   disabledPlaceholder: Agente disabilitato
   emptyHint: Chiedi all'agente di ispezionare l'istanza, attivare/disattivare mod, leggere i log o diagnosticare un crash.

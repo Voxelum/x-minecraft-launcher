@@ -32,6 +32,10 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: மூல கோப்பகத்தைத் தேர்ந்தெடுக்கவும்
 agent:
+  preview3dBlock: "கட்டம்"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3ம் நபர்"
+  preview3dFirstPerson: "1ம் நபர்"
   accessRequiredHint: உள்ளமைந்த முகவரைப் பயன்படுத்த XMCL-க்கு சந்தா செலுத்தவும் அல்லது அமைப்புகளில் உங்கள் சொந்த AI வழங்குநரைக் கட்டமைக்கவும்.
   subscribeXmcl: XMCL-க்கு சந்தா செலுத்தவும்
   callingTool: '{name} ஐ அழைக்கிறது...'

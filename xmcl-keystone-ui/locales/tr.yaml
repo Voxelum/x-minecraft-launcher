@@ -2634,6 +2634,10 @@ migrateMinecraft:
 reinstall:
   name: '{version} yeniden kur'
 agent:
+  preview3dBlock: "Blok"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. Şahıs"
+  preview3dFirstPerson: "1. Şahıs"
   accessRequiredHint: Yerleşik temsilciyi kullanmak için XMCL’ye abone olun veya ayarlarda kendi yapay zeka sağlayıcınızı yapılandırın.
   subscribeXmcl: XMCL’ye abone ol
   callingTool: '{name} çağrılıyor…'

@@ -3,10 +3,15 @@ import {
   type AgentUiAction,
   type AgentUiConfirmDecision,
   type AgentUiConfirmPayload,
+  type AgentUiRenderPreviewPayload,
+  type AgentUiRenderPreviewResult,
   type AgentUiRequestEvent,
 } from '@xmcl/runtime-api'
 import { inject, onScopeDispose } from 'vue'
 import { useRouter } from 'vue-router'
+import { renderBlueprintPreviewPng } from '@/util/blueprintOffscreenRenderer'
+import { renderMcModelPreviewPng } from '@/util/mcModelRenderer'
+import { renderSkinPreviewPng } from '@/util/skinOffscreenRenderer'
 import { kInstances } from '../instances'
 import { useService } from '../service'
 import { kUserContext } from '../user'
@@ -25,6 +30,7 @@ export interface AgentRendererBridgeDeps {
   selectAccount?: (accountId: string) => boolean
   inspectDom?: (action: Extract<AgentUiAction, { action: 'query_dom' | 'get_computed_style' | 'get_dom_outline' }>) => Promise<unknown>
   confirm?: (payload: AgentUiConfirmPayload, signal?: AbortSignal) => Promise<AgentUiConfirmDecision>
+  renderPreview?: (payload: AgentUiRenderPreviewPayload) => Promise<AgentUiRenderPreviewResult>
 }
 
 async function defaultConfirm(payload: AgentUiConfirmPayload, signal?: AbortSignal): Promise<AgentUiConfirmDecision> {
@@ -103,6 +109,21 @@ export function createAgentRendererBridgeHandler(deps: AgentRendererBridgeDeps) 
           const accountId = typeof payload.accountId === 'string' ? payload.accountId.trim() : ''
           const ok = !!accountId && !!deps.selectAccount?.(accountId)
           result = { ok }
+          break
+        }
+        case 'render-preview': {
+          const previewPayload = payload as unknown as AgentUiRenderPreviewPayload
+          if (deps.renderPreview) {
+            result = await deps.renderPreview(previewPayload)
+          } else if (previewPayload?.kind === 'model') {
+            result = await renderMcModelPreviewPng(previewPayload)
+          } else if (previewPayload?.kind === 'blueprint') {
+            result = await renderBlueprintPreviewPng(previewPayload)
+          } else if (previewPayload?.kind === 'skin') {
+            result = await renderSkinPreviewPng(previewPayload)
+          } else {
+            throw new Error(`Unsupported render-preview kind: ${String((payload as any)?.kind)}`)
+          }
           break
         }
         default: {

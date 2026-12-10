@@ -1,6 +1,8 @@
 import type { AgentProviderApi } from './AgentService'
 
 export interface LlmTextPart { type: 'text'; text: string }
+export interface LlmImagePart { type: 'image'; data: string; mimeType: string }
+export type LlmToolResultContentPart = LlmTextPart | LlmImagePart
 export interface LlmThinkingPart { type: 'thinking'; thinking: string; signature?: string; redacted?: boolean }
 export interface LlmToolCallPart { type: 'toolCall'; id: string; name: string; arguments: Record<string, unknown> }
 export type LlmAssistantPart = LlmTextPart | LlmThinkingPart | LlmToolCallPart
@@ -17,7 +19,7 @@ export type LlmStopReason = 'stop' | 'length' | 'toolUse' | 'error' | 'aborted'
 
 export interface LlmUserMessage {
   role: 'user'
-  content: string | Array<{ type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string }>
+  content: string | Array<LlmTextPart | LlmImagePart>
   timestamp: number
 }
 
@@ -37,8 +39,10 @@ export interface LlmToolResultMessage {
   role: 'toolResult'
   toolCallId: string
   toolName: string
-  content: LlmTextPart[]
+  content: LlmToolResultContentPart[]
   isError: boolean
+  /** Optional rich UI presentation attached for chat display (never serialized to the LLM provider). */
+  presentation?: unknown
   timestamp: number
 }
 
@@ -302,7 +306,31 @@ function buildOpenAICompletionsPayload(model: LlmModelConfig, context: LlmReques
   if (context.systemPrompt) {
     messages.push({ role: 'system', content: context.systemPrompt })
   }
+  // OpenAI-compatible APIs require ALL `role: "tool"` messages for a batch of parallel
+  // `tool_calls` to appear contiguously right after the assistant message before any
+  // follow-up `role: "user"` visual attachment message. Buffer tool images until the
+  // contiguous run of `toolResult` messages finishes.
+  const pendingToolImages: Array<{ toolName: string; toolCallId: string; parts: LlmImagePart[] }> = []
+  const flushPendingToolImages = () => {
+    if (pendingToolImages.length === 0) return
+    const contentParts: Array<Record<string, unknown>> = []
+    for (const item of pendingToolImages) {
+      contentParts.push({ type: 'text', text: `[Visual output from tool "${item.toolName}" (${item.toolCallId})]` })
+      for (const part of item.parts) {
+        contentParts.push({
+          type: 'image_url',
+          image_url: { url: `data:${part.mimeType};base64,${part.data}` },
+        })
+      }
+    }
+    messages.push({ role: 'user', content: contentParts })
+    pendingToolImages.length = 0
+  }
+
   for (const msg of context.messages) {
+    if (msg.role !== 'toolResult') {
+      flushPendingToolImages()
+    }
     if (msg.role === 'user') {
       if (typeof msg.content === 'string') {
         messages.push({ role: 'user', content: msg.content })
@@ -342,14 +370,24 @@ function buildOpenAICompletionsPayload(model: LlmModelConfig, context: LlmReques
       }
       messages.push(entry)
     } else if (msg.role === 'toolResult') {
+      const textParts = msg.content.filter((p): p is LlmTextPart => p.type === 'text')
+      const imageParts = msg.content.filter((p): p is LlmImagePart => p.type === 'image')
       messages.push({
         role: 'tool',
         tool_call_id: msg.toolCallId,
         name: msg.toolName,
-        content: msg.content.map(p => p.text).join('\n'),
+        content: textParts.map(p => p.text).join('\n'),
       })
+      if (imageParts.length > 0) {
+        pendingToolImages.push({
+          toolName: msg.toolName,
+          toolCallId: msg.toolCallId,
+          parts: imageParts,
+        })
+      }
     }
   }
+  flushPendingToolImages()
 
   const payload: Record<string, unknown> = {
     model: model.id,
@@ -589,10 +627,17 @@ function buildOpenAIResponsesPayload(model: LlmModelConfig, context: LlmRequestC
         })
       }
     } else if (msg.role === 'toolResult') {
+      const hasImages = msg.content.some(p => p.type === 'image')
       input.push({
         type: 'function_call_output',
         call_id: msg.toolCallId,
-        output: msg.content.map(p => p.text).join('\n'),
+        output: hasImages
+          ? msg.content.map(part =>
+            part.type === 'text'
+              ? { type: 'input_text', text: part.text }
+              : { type: 'input_image', image_url: `data:${part.mimeType};base64,${part.data}` },
+          )
+          : msg.content.map(p => (p as LlmTextPart).text).join('\n'),
       })
     }
   }
@@ -822,10 +867,24 @@ function buildAnthropicMessagesPayload(model: LlmModelConfig, context: LlmReques
         messages.push({ role: 'assistant', content: blocks })
       }
     } else if (msg.role === 'toolResult') {
+      const hasImages = msg.content.some(p => p.type === 'image')
       const block: Record<string, unknown> = {
         type: 'tool_result',
         tool_use_id: msg.toolCallId,
-        content: msg.content.map(p => p.text).join('\n'),
+        content: hasImages
+          ? msg.content.map(part =>
+            part.type === 'text'
+              ? { type: 'text', text: part.text }
+              : {
+                type: 'image',
+                source: {
+                  type: 'base64',
+                  media_type: part.mimeType,
+                  data: part.data,
+                },
+              },
+          )
+          : msg.content.map(p => (p as LlmTextPart).text).join('\n'),
       }
       if (msg.isError) {
         block.is_error = true
@@ -1029,18 +1088,21 @@ function buildGoogleGenerativeAIPayload(context: LlmRequestContext): Record<stri
       }
       contents.push({ role: 'model', parts })
     } else if (msg.role === 'toolResult') {
-      contents.push({
-        role: 'user',
-        parts: [{
-          functionResponse: {
-            name: msg.toolName,
-            response: {
-              result: msg.content.map(p => p.text).join('\n'),
-              ...(msg.isError ? { isError: true } : {}),
-            },
+      const textParts = msg.content.filter((p): p is LlmTextPart => p.type === 'text')
+      const imageParts = msg.content.filter((p): p is LlmImagePart => p.type === 'image')
+      const parts: Array<Record<string, unknown>> = [{
+        functionResponse: {
+          name: msg.toolName,
+          response: {
+            result: textParts.map(p => p.text).join('\n'),
+            ...(msg.isError ? { isError: true } : {}),
           },
-        }],
-      })
+        },
+      }]
+      for (const part of imageParts) {
+        parts.push({ inlineData: { mimeType: part.mimeType, data: part.data } })
+      }
+      contents.push({ role: 'user', parts })
     }
   }
 

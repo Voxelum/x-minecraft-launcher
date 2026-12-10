@@ -110,10 +110,15 @@
           >
             <AgentToolCall :item="item" />
             <AgentMarketList
-              v-if="item.presentation"
+              v-if="item.presentation?.type === 'market-project-list'"
               :presentation="item.presentation"
               class="mt-2 w-full"
               @navigate="hide"
+            />
+            <AgentImagePreview
+              v-else-if="item.presentation?.type === 'image-preview'"
+              :presentation="item.presentation"
+              class="mt-2 w-full"
             />
           </div>
         </template>
@@ -268,6 +273,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentImagePreview from '@/components/AgentImagePreview.vue'
 import AgentMarketList from '@/components/AgentMarketList.vue'
 import AgentPassiveEventCard from '@/components/AgentPassiveEventCard.vue'
 import AgentToolCall from '@/components/AgentToolCall.vue'

@@ -11,6 +11,11 @@ import { createMainAgentTools, LAUNCHER_EXCLUDED_MAIN_TOOLS } from './coreTools'
 import { AgentDocumentStore } from './documents'
 import { AgentRendererBridge } from './rendererBridge'
 
+function firstText(result: { content: Array<{ type: string; text?: string }> }): string {
+  const part = result.content.find(p => p.type === 'text')
+  return part?.text ?? ''
+}
+
 describe('coreTools', () => {
   let rootDir: string
   let instanceDir: string
@@ -151,39 +156,39 @@ describe('coreTools', () => {
     const { byName, artifacts } = createHarness()
     const read = byName.get('read')!
 
-    const skills = JSON.parse((await read.execute('1', { path: 'v:skills/' })).content[0]!.text)
+    const skills = JSON.parse(firstText(await read.execute('1', { path: 'v:skills/' })))
     expect(skills.skills).toEqual([
       expect.objectContaining({ id: 'marketplace-api' }),
     ])
 
-    const toolsList = JSON.parse((await read.execute('2', { path: 'v:tools/' })).content[0]!.text)
+    const toolsList = JSON.parse(firstText(await read.execute('2', { path: 'v:tools/' })))
     expect(toolsList.tools.some((t: any) => t.name === 'vfs_rollback')).toBe(true)
     expect(toolsList.tools.some((t: any) => t.name === 'ui_navigate')).toBe(true)
 
-    const sys = JSON.parse((await read.execute('3', { path: 'v:system' })).content[0]!.text)
+    const sys = JSON.parse(firstText(await read.execute('3', { path: 'v:system' })))
     expect(sys.cpu.model).toBe('Apple M3')
 
-    const instances = JSON.parse((await read.execute('4', { path: 'v:instances' })).content[0]!.text)
+    const instances = JSON.parse(firstText(await read.execute('4', { path: 'v:instances' })))
     expect(instances.selected).toBe(instanceDir)
     expect(instances.instances).toHaveLength(1)
 
-    const accounts = JSON.parse((await read.execute('5', { path: 'v:accounts' })).content[0]!.text)
+    const accounts = JSON.parse(firstText(await read.execute('5', { path: 'v:accounts' })))
     expect(accounts.accounts[0].username).toBe('Steve')
 
-    const java = JSON.parse((await read.execute('6', { path: 'v:java' })).content[0]!.text)
+    const java = JSON.parse(firstText(await read.execute('6', { path: 'v:java' })))
     expect(java.java[0].majorVersion).toBe(21)
 
-    const versions = JSON.parse((await read.execute('7', { path: 'v:versions' })).content[0]!.text)
+    const versions = JSON.parse(firstText(await read.execute('7', { path: 'v:versions' })))
     expect(versions.versions[0].id).toBe('1.21.1-fabric')
 
-    const manifest = JSON.parse((await read.execute('8', { path: 'v:manifest' })).content[0]!.text)
+    const manifest = JSON.parse(firstText(await read.execute('8', { path: 'v:manifest' })))
     expect(manifest).toEqual({ pending: [], removed: [] })
 
     const saved = await artifacts.write(key, 'hello artifact line 1\nline 2', 'test_tool')
-    const artRead = JSON.parse((await read.execute('9', { path: saved.path })).content[0]!.text)
+    const artRead = JSON.parse(firstText(await read.execute('9', { path: saved.path })))
     expect(artRead.content).toContain('hello artifact line 1')
 
-    const cfg = JSON.parse((await read.execute('10', { path: 'config/example.toml' })).content[0]!.text)
+    const cfg = JSON.parse(firstText(await read.execute('10', { path: 'config/example.toml' })))
     expect(cfg.content).toContain('enabled = true')
     expect(cfg.revision).toMatch(/^sha256:/)
   })
@@ -194,21 +199,21 @@ describe('coreTools', () => {
     const write = byName.get('write')!
     const invoke = byName.get('invoke_tool')!
 
-    const initial = JSON.parse((await read.execute('1', { path: 'config/example.toml' })).content[0]!.text)
-    const written = JSON.parse((await write.execute('2', {
+    const initial = JSON.parse(firstText(await read.execute('1', { path: 'config/example.toml' })))
+    const written = JSON.parse(firstText(await write.execute('2', {
       path: 'config/example.toml',
       baseRevision: initial.revision,
       replacements: [{ oldText: 'mode = "fast"', newText: 'mode = "fancy"' }],
-    })).content[0]!.text)
+    })))
 
     expect(written.ok).toBe(true)
     expect(written.changeId).toBeTruthy()
     expect(await readFile(join(instanceDir, 'config', 'example.toml'), 'utf8')).toContain('mode = "fancy"')
 
-    const rolled = JSON.parse((await invoke.execute('3', {
+    const rolled = JSON.parse(firstText(await invoke.execute('3', {
       name: 'vfs_rollback',
       args: { changeId: written.changeId },
-    })).content[0]!.text)
+    })))
     expect(rolled.ok).toBe(true)
     expect(await readFile(join(instanceDir, 'config', 'example.toml'), 'utf8')).toContain('mode = "fast"')
   })
@@ -217,17 +222,17 @@ describe('coreTools', () => {
     const { byName, artifacts } = createHarness()
     const search = byName.get('search')!
 
-    const skillSearch = JSON.parse((await search.execute('1', { path: 'v:skills', query: 'modrinth fetch' })).content[0]!.text)
+    const skillSearch = JSON.parse(firstText(await search.execute('1', { path: 'v:skills', query: 'modrinth fetch' })))
     expect(skillSearch.skills[0].id).toBe('marketplace-api')
 
-    const toolSearch = JSON.parse((await search.execute('2', { path: 'v:tools', query: 'mod update' })).content[0]!.text)
+    const toolSearch = JSON.parse(firstText(await search.execute('2', { path: 'v:tools', query: 'mod update' })))
     expect(toolSearch.tools.some((t: any) => t.name === 'mod_update_check')).toBe(true)
 
     const saved = await artifacts.write(key, 'alpha\nModConflictError: foo\nomega', 'test')
-    const artSearch = JSON.parse((await search.execute('3', { path: saved.path, query: 'modconflict' })).content[0]!.text)
+    const artSearch = JSON.parse(firstText(await search.execute('3', { path: saved.path, query: 'modconflict' })))
     expect(artSearch.matches).toHaveLength(1)
 
-    const logSearch = JSON.parse((await search.execute('4', { path: 'logs', query: 'Mod conflict' })).content[0]!.text)
+    const logSearch = JSON.parse(firstText(await search.execute('4', { path: 'logs', query: 'Mod conflict' })))
     expect(logSearch.matches).toHaveLength(1)
   })
 
@@ -235,15 +240,15 @@ describe('coreTools', () => {
     const { byName, rendererBridge } = createHarness()
     const invoke = byName.get('invoke_tool')!
 
-    const nav = JSON.parse((await invoke.execute('1', { name: 'ui_navigate', args: { path: '/mods' } })).content[0]!.text)
+    const nav = JSON.parse(firstText(await invoke.execute('1', { name: 'ui_navigate', args: { path: '/mods' } })))
     expect(nav.ok).toBe(true)
     expect(rendererBridge.navigate).toHaveBeenCalledWith('/mods')
 
-    const sel = JSON.parse((await invoke.execute('2', { name: 'user_select', args: { name: 'Steve' } })).content[0]!.text)
+    const sel = JSON.parse(firstText(await invoke.execute('2', { name: 'user_select', args: { name: 'Steve' } })))
     expect(sel.ok).toBe(true)
     expect(rendererBridge.selectAccount).toHaveBeenCalledWith('acc-1')
 
-    const invalid = JSON.parse((await invoke.execute('3', { name: 'ui_navigate', args: {} })).content[0]!.text)
+    const invalid = JSON.parse(firstText(await invoke.execute('3', { name: 'ui_navigate', args: {} })))
     expect(invalid.ok).toBe(false)
     expect(invalid.schema).toBeDefined()
   })
@@ -254,15 +259,15 @@ describe('coreTools', () => {
     const { byName } = createHarness()
     const read = byName.get('read')!
 
-    const modsList = JSON.parse((await read.execute('1', { path: 'mods' })).content[0]!.text)
+    const modsList = JSON.parse(firstText(await read.execute('1', { path: 'mods' })))
     expect(modsList.path).toBe('mods')
     expect(modsList.entries.some((e: any) => e.name === 'iris-1.7.0.jar')).toBe(true)
 
-    const dottedList = JSON.parse((await read.execute('2', { path: './mods/' })).content[0]!.text)
+    const dottedList = JSON.parse(firstText(await read.execute('2', { path: './mods/' })))
     expect(dottedList.path).toBe('mods')
     expect(dottedList.entries.some((e: any) => e.name === 'iris-1.7.0.jar')).toBe(true)
 
-    const configList = JSON.parse((await read.execute('3', { path: 'config' })).content[0]!.text)
+    const configList = JSON.parse(firstText(await read.execute('3', { path: 'config' })))
     expect(configList.path).toBe('config')
     expect(configList.entries.some((e: any) => e.name === 'example.toml')).toBe(true)
   })
@@ -271,19 +276,19 @@ describe('coreTools', () => {
     const { byName } = createHarness()
     const read = byName.get('read')!
 
-    const latest = JSON.parse((await read.execute('1', { path: 'launches/latest' })).content[0]!.text)
+    const latest = JSON.parse(firstText(await read.execute('1', { path: 'launches/latest' })))
     expect(latest.path).toBe('launches/launch-1')
     expect(latest.launch.evidenceFiles).toEqual(['game.log', 'launcher-output.log'])
 
-    const summary = JSON.parse((await read.execute('2', { path: 'launches/launch-1/summary.json' })).content[0]!.text)
+    const summary = JSON.parse(firstText(await read.execute('2', { path: 'launches/launch-1/summary.json' })))
     expect(summary.path).toBe('launches/launch-1/summary.json')
     expect(summary.launch.launchId).toBe('launch-1')
 
-    const gameLog = JSON.parse((await read.execute('3', { path: 'launches/latest/game.log' })).content[0]!.text)
+    const gameLog = JSON.parse(firstText(await read.execute('3', { path: 'launches/latest/game.log' })))
     expect(gameLog.evidence).toBe('game.log')
     expect(gameLog.lines).toEqual(['[INFO] Game started'])
 
-    const bad = JSON.parse((await read.execute('4', { path: 'launches/latest/unknown.txt' })).content[0]!.text)
+    const bad = JSON.parse(firstText(await read.execute('4', { path: 'launches/latest/unknown.txt' })))
     expect(bad.ok).toBe(false)
     expect(bad.error).toMatch(/Unknown launch evidence/)
   })

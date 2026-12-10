@@ -1984,6 +1984,10 @@ agent:
     resourcepack: リソースパック
     shader: シェーダーパック
   marketResultCount: '{count} 件の結果'
+  preview3dBlock: "ブロック"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "三人称"
+  preview3dFirstPerson: "一人称"
 setting:
   aboutLauncherNotice: MINECRAFT の公式製品ではありません。MOJANG または MICROSOFT によって承認されたものではなく、関連もありません。
   aiAgentApiKeyDescription: OpenAI や Claude 用ゲートウェイなど、OpenAI 互換プロバイダーを設定します。キーはこのデバイスにローカル保存されます。

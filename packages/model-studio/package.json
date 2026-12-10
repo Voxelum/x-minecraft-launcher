@@ -1,0 +1,36 @@
+{
+  "name": "@xmcl/model-studio",
+  "version": "0.1.0",
+  "main": "./index.ts",
+  "description": "AI-first headless Minecraft Java model, UV atlas, and pixel texture studio engine",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:type": "tsc --noEmit",
+    "build:cjs": "esbuild --target=node16 --platform=node --external:@xmcl/* --sourcemap --format=cjs --bundle --outfile=dist/index.js index.ts",
+    "build:esm": "esbuild --target=node16 --platform=node --external:@xmcl/* --sourcemap --format=esm --bundle --outfile=dist/index.mjs index.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs"
+  },
+  "dependencies": {
+    "@xmcl/schematic": "workspace:^"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voxelum/x-minecraft-launcher.git"
+  },
+  "author": "ci010 <cijhn@hotmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@xmcl/oxlint-config": "workspace:^",
+    "esbuild": "^0.25.12",
+    "oxlint": "^1.63.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}

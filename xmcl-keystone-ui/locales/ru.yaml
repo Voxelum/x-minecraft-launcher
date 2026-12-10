@@ -37,6 +37,10 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Выбрать корневой каталог
 agent:
+  preview3dBlock: "Блок"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3-е лицо"
+  preview3dFirstPerson: "1-е лицо"
   accessRequiredHint: Оформите подписку XMCL, чтобы использовать встроенный Agent, или настройте собственного поставщика ИИ в настройках.
   subscribeXmcl: Оформить подписку XMCL
   title: XMCL Agent

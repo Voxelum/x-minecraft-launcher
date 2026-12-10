@@ -22,8 +22,11 @@ import type { AgentDocumentStore } from './documents'
 import { invokeTool, listTools } from './dynamicTools'
 import type { AgentTool } from './loop'
 import type { AgentRendererBridge } from './rendererBridge'
+import type { LlmImagePart } from '@xmcl/runtime-api'
+import type { StudioToolImageAttachment, StudioVisualToolData } from '../agentControl/studioCommands'
 import {
   createAgentTools,
+  multimodalResult,
   wrapAgentToolsWithErrorNormalization,
   wrapAgentToolsWithResultSpill,
   type AgentToolDefinition,
@@ -886,7 +889,7 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
         },
         required: ['name'],
       },
-      async execute(args: { name: string; args?: Record<string, unknown> }): Promise<AgentDynamicToolResult> {
+      async execute(args: { name: string; args?: Record<string, unknown> }): Promise<unknown> {
         const toolName = String(args.name ?? '').trim()
         const toolArgs = isRecord(args.args) ? args.args : {}
 
@@ -948,13 +951,61 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
           }
         }
 
-        return invokeTool(toolName, invokeArgs, {
-          deps: controlDeps,
+        const result = await invokeTool(toolName, invokeArgs, {
+          deps: {
+            ...controlDeps,
+            renderModelPreview: controlDeps.renderModelPreview
+              ?? ((payload, signal) => rendererBridge.renderPreview(payload, { signal })),
+          },
           confirm: isReadonly
             ? async () => 'decline'
             : confirm,
           skipConfirm: false,
         })
+
+        if (result.ok && isRecord(result.data) && Array.isArray((result.data as StudioVisualToolData).__images)) {
+          const rawData = result.data as StudioVisualToolData
+          const attachments = rawData.__images as StudioToolImageAttachment[]
+          const imageParts: LlmImagePart[] = []
+          const savedPaths: string[] = []
+          for (const attachment of attachments) {
+            if (!attachment?.data || !attachment.mimeType) continue
+            imageParts.push({
+              type: 'image',
+              mimeType: attachment.mimeType,
+              data: attachment.data,
+            })
+            try {
+              const info = await artifacts.writeBinary(key, Buffer.from(attachment.data, 'base64'), toolName, 'png')
+              savedPaths.push(info.path)
+            } catch {
+              // Ignore artifact persistence failure; still deliver inline image to LLM
+            }
+          }
+          const sanitizedData: Record<string, unknown> = { ...rawData }
+          delete sanitizedData.__images
+          // Keep the rich UI presentation (base64 image preview + 3D model/blueprint payload) out of
+          // the LLM's text tool result so it neither bloats context nor triggers the 32KB spill
+          // wrapper, while attaching it directly to `AgentToolResult.presentation` for chat display!
+          const presentation = sanitizedData.presentation
+          delete sanitizedData.presentation
+          if (savedPaths.length > 0) {
+            sanitizedData.artifactImages = savedPaths
+          }
+          if (imageParts.length > 0) {
+            return multimodalResult({ ...result, data: sanitizedData }, imageParts, presentation)
+          }
+          return presentation !== undefined
+            ? {
+                __agentToolResult: true as const,
+                content: [{ type: 'text' as const, text: JSON.stringify({ ...result, data: sanitizedData }) }],
+                details: { ...result, data: sanitizedData },
+                presentation,
+              }
+            : { ...result, data: sanitizedData }
+        }
+
+        return result
       },
     },
   ]

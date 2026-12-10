@@ -25,6 +25,7 @@ import { kAgentControl, type AgentControlHandle } from '~/agentControl/runtime'
 import { Inject, LauncherAppKey, type LauncherApp } from '~/app'
 import { IS_DEV } from '~/constant'
 import { kFlights } from '~/infra'
+import { InstanceBlueprintsService } from '~/instance'
 import { LaunchService } from '~/launch'
 import { kSettings } from '~/settings'
 import { AbstractService, ExposeServiceKey } from '~/service'
@@ -331,7 +332,16 @@ export class AgentService extends AbstractService implements IAgentService {
     }
     const deps = await handle.getControlDeps()
     return invokeTool(name, args, {
-      deps,
+      deps: {
+        ...deps,
+        renderModelPreview: deps.renderModelPreview
+          ?? (async (payload, signal) => {
+            if (payload.kind === 'blueprint') {
+              await this.app.registry.getOrCreate(InstanceBlueprintsService).catch(() => undefined)
+            }
+            return this.rendererBridge.renderPreview(payload, { signal })
+          }),
+      },
       confirm: (payload) => this.rendererBridge.confirm(payload),
       skipConfirm: options?.skipConfirm,
     })

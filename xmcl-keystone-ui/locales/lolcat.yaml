@@ -1883,6 +1883,10 @@ agent:
     resourcepack: RESORSEPACK
     shader: SHADRPACK
   marketResultCount: '{count} RESULTZ'
+  preview3dBlock: "Blok"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3rd"
+  preview3dFirstPerson: "1st"
   passiveGameStarted: GAEM STARTED
   passiveGameStartedSummary: MINECWAFT {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: MOD KOMPATIBILITY REPORT

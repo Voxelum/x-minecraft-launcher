@@ -89,6 +89,10 @@ agent:
     resourcepack: रिसोर्स पैक
     shader: शेडर पैक
   marketResultCount: '{count} परिणाम'
+  preview3dBlock: "ब्लॉक"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "तृतीय"
+  preview3dFirstPerson: "प्रथम"
 ago:
   day: '{duration} दिन पहले | {duration} दिन पहले'
   hour: '{duration} घंटे पहले | {duration} घंटे पहले'

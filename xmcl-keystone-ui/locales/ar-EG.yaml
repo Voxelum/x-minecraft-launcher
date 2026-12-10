@@ -89,6 +89,10 @@ agent:
     resourcepack: حزمة موارد
     shader: حزمة شيدر
   marketResultCount: '{count} نتيجة'
+  preview3dBlock: "بلوك"
+  preview3dGui: "واجهة"
+  preview3dThirdPerson: "منظور ٣"
+  preview3dFirstPerson: "منظور ١"
 ago:
   day: من {duration} يوم | من {duration} يوم
   hour: من {duration} ساعة | من {duration} ساعة

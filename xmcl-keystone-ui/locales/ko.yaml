@@ -2690,6 +2690,10 @@ agent:
     resourcepack: 리소스 팩
     shader: 셰이더 팩
   marketResultCount: '{count}개 결과'
+  preview3dBlock: "블록"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3인칭"
+  preview3dFirstPerson: "1인칭"
 difficulty:
   easy: 쉬움
   hard: 어려움

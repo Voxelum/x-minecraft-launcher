@@ -102,6 +102,10 @@ agent:
     resourcepack: paquete de recursos
     shader: paquete de shaders
   marketResultCount: '{count} resultados'
+  preview3dBlock: "Bloque"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3.ª pers."
+  preview3dFirstPerson: "1.ª pers."
 ago:
   day: hace {duration} día | hace {duration} días
   hour: hace {duration} hora | hace {duration} horas

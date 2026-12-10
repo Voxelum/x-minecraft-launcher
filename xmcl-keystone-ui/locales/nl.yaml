@@ -1881,6 +1881,10 @@ agent:
     resourcepack: resourcepack
     shader: shaderpack
   marketResultCount: '{count} resultaten'
+  preview3dBlock: "Blok"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3e pers."
+  preview3dFirstPerson: "1e pers."
   passiveGameStarted: Spel gestart
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Mod-compatibiliteitsrapport

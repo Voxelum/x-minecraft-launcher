@@ -27,7 +27,7 @@ export const DEFAULT_AGENT_API: AgentProviderApi = 'openai-completions'
 /** Working context target used to trigger compaction for agent models. */
 export const AGENT_MODEL_CONTEXT_WINDOW = 256_000
 /** Conservative max output tokens assumed for OpenAI-compatible agent models. */
-export const AGENT_MODEL_MAX_TOKENS = 8_192
+export const AGENT_MODEL_MAX_TOKENS = 16_384
 
 /** Provider id used for external OpenAI-compatible endpoints. */
 export const CUSTOM_AGENT_PROVIDER_ID = 'custom-openai'
@@ -165,6 +165,8 @@ export interface AgentMessage {
   toolCallId?: string
   name?: string
   isError?: boolean
+  /** Optional rich UI presentation (e.g. image/3D preview card or market list) preserved even when raw tool text is compacted or spilled. */
+  presentation?: AgentToolPresentation
   compaction?: { tokensBefore: number }
   contextTokens?: number
 }
@@ -273,7 +275,67 @@ export interface AgentMarketProjectListPresentation {
   items: AgentMarketProject[]
 }
 
-export type AgentToolPresentation = AgentMarketProjectListPresentation
+export interface AgentImagePreviewItem {
+  label: string
+  /** Data URL (`data:image/png;base64,...`) or launcher URL for rendering in UI. */
+  src: string
+  width?: number
+  height?: number
+  artifactPath?: string
+}
+
+export interface BlueprintCustomModelDefinition {
+  /** Resolved Minecraft Java model JSON (elements, textures, display, etc.) */
+  model: Record<string, unknown>
+  /** Map of texture resource keys / variable targets to data URLs (`data:image/png;base64,...`) */
+  textures: Record<string, string>
+}
+
+export interface BlueprintCustomModelPlacement {
+  /** Key into `customModels` (Model Studio project id or item_model id) */
+  modelId: string
+  /** Voxel position in blueprint space (integers sit on the unit block cell `[x..x+1]`, centered at `x+0.5`) */
+  x: number
+  y: number
+  z: number
+  /** Clockwise Y rotation in degrees (e.g. 0, 90, 180, 270) */
+  rotationY?: number
+  /** Optional uniform or `[x, y, z]` scale multiplier (default 1 = 16 MC units = 1 voxel block) */
+  scale?: number | [number, number, number]
+}
+
+export interface AgentImagePreviewPresentation {
+  type: 'image-preview'
+  title: string
+  subtitle?: string
+  images: AgentImagePreviewItem[]
+  /** Optional model JSON + textures payload so the user can open an interactive 3D preview modal. */
+  modelPreview?: {
+    model: Record<string, unknown>
+    textures: Record<string, string>
+    display?: string
+  }
+  /** Optional blueprint voxel payload so the user can open an interactive 3D preview modal. */
+  blueprintPreview?: {
+    size: { x: number; y: number; z: number }
+    palette: Array<{ name: string; properties?: Record<string, string> }>
+    voxels: number[]
+    instancePath?: string
+    /** Custom 3D models referenced by `customPlacements` or custom block ids in `palette`. */
+    customModels?: Record<string, BlueprintCustomModelDefinition>
+    /** Explicit custom 3D model placements (e.g. `minecraft:item_display` props/furniture inside the building). */
+    customPlacements?: BlueprintCustomModelPlacement[]
+  }
+  /** Optional player skin payload so the user can open an interactive 3D skin viewer modal. */
+  skinPreview?: {
+    /** Flattened 64x64 PNG data URL (`data:image/png;base64,...`) */
+    skinUrl: string
+    slim: boolean
+    name?: string
+  }
+}
+
+export type AgentToolPresentation = AgentMarketProjectListPresentation | AgentImagePreviewPresentation
 
 export type AgentUiAction =
   | { action: 'navigate'; path: string }
@@ -387,7 +449,77 @@ export interface AgentRunStreamEvent extends AgentRunEvent {
   contextUsage?: { used: number; limit: number; ratio: number }
 }
 
-export type AgentUiRequestKind = 'confirm' | 'navigate' | 'inspect-dom' | 'select-instance' | 'select-account'
+export type AgentUiRequestKind = 'confirm' | 'navigate' | 'inspect-dom' | 'select-instance' | 'select-account' | 'render-preview'
+
+export interface AgentUiRenderPreviewModelPayload {
+  kind: 'model'
+  /** Resolved Minecraft Java model JSON (elements, textures, display, etc.) */
+  model: Record<string, unknown>
+  /** Map of texture resource keys / variable targets to data URLs (`data:image/png;base64,...`) */
+  textures: Record<string, string>
+  /**
+   * Preset views to render into a single composite PNG or individual images.
+   * - `sheet`: 2x2 grid (iso_ne, iso_sw, front, side/top) with reference grid
+   * - `display`: 2x2 grid (gui, thirdperson_righthand, firstperson_righthand, ground)
+   * - `single`: single camera preset (`iso_ne` | `iso_sw` | `iso_nw` | `iso_se` | `front` | `back` | `left` | `right` | `top` | `bottom` | `gui`)
+   */
+  mode?: 'sheet' | 'display' | 'single'
+  view?: string
+  size?: number
+  showGrid?: boolean
+}
+
+export interface AgentUiRenderPreviewBlueprintPayload {
+  kind: 'blueprint'
+  size: { x: number; y: number; z: number }
+  palette: Array<{ name: string; properties?: Record<string, string> }>
+  /** Flattened `[x, y, z, paletteIndex]` voxel list */
+  voxels: number[]
+  /** Instance path for resolving vanilla & mod block textures over `http://launcher/block-texture` */
+  instancePath?: string
+  /** Custom 3D models keyed by model project id / item_model id / palette block name. */
+  customModels?: Record<string, BlueprintCustomModelDefinition>
+  /** Explicit custom 3D model placements (e.g. `minecraft:item_display` entities placed inside the building). */
+  customPlacements?: BlueprintCustomModelPlacement[]
+  /**
+   * - `sheet`: 2x2 grid (iso_se, iso_nw, front, top)
+   * - `single`: single camera preset (`iso_se` | `iso_nw` | `iso_ne` | `iso_sw` | `front` | `back` | `left` | `right` | `top`)
+   */
+  mode?: 'sheet' | 'single'
+  view?: string
+  sizePx?: number
+}
+
+export interface AgentUiRenderPreviewSkinPayload {
+  kind: 'skin'
+  /** Flattened 64x64 PNG data URL (`data:image/png;base64,...`) */
+  skinUrl: string
+  /** `true` for Slim (Alex 3px arms), `false` for Classic (Steve 4px arms) */
+  slim: boolean
+  /**
+   * - `sheet`: 2x2 grid (Front-Right ISO, Back-Left ISO, Front, Back)
+   * - `single`: single camera preset (`front` | `back` | `left` | `right` | `iso_front` | `iso_back`)
+   */
+  mode?: 'sheet' | 'single'
+  view?: string
+  sizePx?: number
+  /** Show outer 2nd-layer skin overlays (hat/jacket/sleeves/pants). Default `true`. */
+  showOverlay?: boolean
+}
+
+export type AgentUiRenderPreviewPayload =
+  | AgentUiRenderPreviewModelPayload
+  | AgentUiRenderPreviewBlueprintPayload
+  | AgentUiRenderPreviewSkinPayload
+
+export interface AgentUiRenderPreviewResult {
+  mimeType: 'image/png'
+  /** Base64-encoded PNG bytes (without `data:` prefix) */
+  data: string
+  width: number
+  height: number
+  views: string[]
+}
 
 export interface AgentUiConfirmPayload {
   title: string

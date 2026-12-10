@@ -37,6 +37,10 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: 選擇新嘅根目錄
 agent:
+  preview3dBlock: "方塊"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "第三人稱"
+  preview3dFirstPerson: "第一人稱"
   accessRequiredHint: 訂閱 XMCL 即可使用內置 AI 助理，或者去設定自行配置 AI 供應商。
   subscribeXmcl: 訂閱 XMCL
   callingTool: 正在呼叫 {name}…

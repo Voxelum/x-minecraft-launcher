@@ -32,6 +32,10 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Вибрати кореневий каталог
 agent:
+  preview3dBlock: "Блок"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3-тя ос."
+  preview3dFirstPerson: "1-ша ос."
   accessRequiredHint: Отримайте підписку XMCL або налаштуйте власного постачальника ШІ в налаштуваннях.
   subscribeXmcl: Підписатися на XMCL
   title: XMCL Асистент

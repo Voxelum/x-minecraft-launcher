@@ -2010,6 +2010,10 @@ agent:
     resourcepack: paczka zasobów
     shader: shaderpack
   marketResultCount: '{count} wyników'
+  preview3dBlock: "Blok"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. os."
+  preview3dFirstPerson: "1. os."
   passiveGameStarted: Gra została uruchomiona
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Raport zgodności modów

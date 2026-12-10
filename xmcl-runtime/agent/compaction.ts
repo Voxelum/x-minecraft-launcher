@@ -65,6 +65,7 @@ export function fromLlmMessage(message: LlmMessage): AgentMessage | undefined {
       name: message.toolName,
       content: contentText(message.content),
       isError: message.isError,
+      ...(message.presentation !== undefined ? { presentation: message.presentation as AgentMessage['presentation'] } : {}),
     }
   }
 }
@@ -162,6 +163,7 @@ export function estimateTokens(message: LlmMessage): number {
   } else if (message.role === 'toolResult') {
     for (const part of message.content) {
       if (part.type === 'text') chars += part.text.length
+      else chars += 4800
     }
   }
   return Math.ceil(chars / 4)

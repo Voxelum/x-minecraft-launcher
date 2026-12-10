@@ -1,4 +1,4 @@
-import type { AgentArtifactInfo } from '@xmcl/runtime-api'
+import type { AgentArtifactInfo, LlmImagePart, LlmToolResultContentPart } from '@xmcl/runtime-api'
 import type { AfterToolCallContext, AgentTool, AgentToolResult, BeforeToolCallContext } from './loop'
 
 export const AGENT_TOOL_RESULT_INLINE_LIMIT = 32_000
@@ -32,6 +32,30 @@ export function textResult<T>(value: T): AgentToolResult<T> {
   return {
     content: [{ type: 'text', text: serializeAgentToolValue(value) }],
     details: value,
+  }
+}
+
+export function isAgentToolResultLike(value: unknown): value is AgentToolResult<unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const candidate = value as { content?: unknown; __agentToolResult?: unknown }
+  if (candidate.__agentToolResult !== true) return false
+  return Array.isArray(candidate.content)
+}
+
+export function multimodalResult<T>(
+  value: T,
+  images: LlmImagePart[],
+  presentation?: unknown,
+): AgentToolResult<T> & { __agentToolResult: true } {
+  const content: LlmToolResultContentPart[] = [
+    { type: 'text', text: serializeAgentToolValue(value) },
+    ...images,
+  ]
+  return {
+    __agentToolResult: true,
+    content,
+    details: value,
+    ...(presentation !== undefined ? { presentation } : {}),
   }
 }
 
@@ -198,7 +222,9 @@ export function createAgentTools(definitions: AgentToolDefinition[]): AgentTool[
     parameters: definition.parameters,
     executionMode: definition.readonly ? 'parallel' : 'sequential',
     async execute(_toolCallId, args, signal) {
-      return textResult(await definition.execute(args, signal))
+      const value = await definition.execute(args, signal)
+      if (isAgentToolResultLike(value)) return value
+      return textResult(value)
     },
   }))
 }

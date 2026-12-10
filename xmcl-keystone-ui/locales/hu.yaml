@@ -1926,6 +1926,10 @@ agent:
     resourcepack: erőforráscsomag
     shader: shader csomag
   marketResultCount: '{count} találat'
+  preview3dBlock: "Blokk"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. szem."
+  preview3dFirstPerson: "1. szem."
   passiveGameStarted: A játék elindult
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Modkompatibilitási jelentés
