@@ -5,128 +5,84 @@
     data-testid="setup-root"
     class="setup flex h-full w-full flex-col overflow-hidden select-none"
   >
-    <v-stepper
-      v-model="data.step"
-      flat
-      class="setup-stepper non-moveable flex h-full min-h-0 flex-col overflow-hidden bg-transparent"
-    >
-      <v-stepper-header class="setup-stepper-header px-4 py-2">
-        <v-stepper-item
-          :complete="data.step > 1"
-          :editable="data.step > 1"
-          :value="1"
-          color="primary"
-          class="setup-stepper-item"
-        >
-          {{ t('setup.locale.name') }}
-        </v-stepper-item>
-
-        <v-divider class="mx-1" />
-
-        <v-stepper-item
-          :complete="data.step > 2"
-          :editable="data.step > 2"
-          :value="2"
-          color="primary"
-          class="setup-stepper-item"
-        >
-          {{ t('setup.appearance.name') }}
-        </v-stepper-item>
-
-        <v-divider class="mx-1" />
-
-        <v-stepper-item
-          :complete="data.step > 3"
-          :editable="data.step > 3"
-          :value="3"
-          color="primary"
-          class="setup-stepper-item"
-        >
-          {{ t('setup.dataRoot.name') }}
-        </v-stepper-item>
-
-        <v-divider class="mx-1" />
-
-        <v-stepper-item :value="4" color="primary" class="setup-stepper-item">
-          {{ t('setup.account.name') }}
-        </v-stepper-item>
-      </v-stepper-header>
-
-      <v-stepper-window
-        class="setup-stepper-window"
-        transition="setup-step-forward"
-        reverse-transition="setup-step-back"
-      >
-        <v-stepper-window-item
-          class="setup-stepper-window-item"
-          :value="1"
-        >
-          <div class="setup-pane-wrap">
-            <AppMoodSurface fill>
-              <SetLocale
-                v-model="localeRef"
-              />
-            </AppMoodSurface>
-          </div>
-        </v-stepper-window-item>
-        <v-stepper-window-item
-          class="setup-stepper-window-item"
-          :value="2"
-        >
-          <div class="setup-pane-wrap">
-            <AppMoodSurface fill>
-              <SetupAppearance
-                v-model="data.path"
-                class="h-full"
-                :default-path="data.defaultPath"
-                :drives="data.drives"
-              />
-            </AppMoodSurface>
-          </div>
-        </v-stepper-window-item>
-        <v-stepper-window-item
-          class="setup-stepper-window-item"
-          :value="3"
-        >
-          <div class="setup-pane-wrap">
-            <AppMoodSurface fill>
-              <SetDataRoot
-                v-model="data.path"
-                class="h-full"
-                :error="data.pathError"
-                :default-path="data.defaultPath"
-                :drives="data.drives"
-              />
-            </AppMoodSurface>
-          </div>
-        </v-stepper-window-item>
-        <v-stepper-window-item
-          class="setup-stepper-window-item"
-          :value="4"
-        >
-          <div class="setup-pane-wrap">
-            <AppMoodSurface fill>
-              <SetupAccount
-                v-model="data.instancePath"
-                :loading="data.loading"
-                @skip="setup"
-              />
-            </AppMoodSurface>
-          </div>
-        </v-stepper-window-item>
-      </v-stepper-window>
-      <slot name="actions">
-        <SetupFooter
-          :prev="data.step !== 1"
-          next
-          :disabled="data.step === 3 && hasError"
-          :loading="data.loading"
-          :finish="data.step === 4"
-          @prev="prev"
-          @next="data.step === 4 ? setup() : next()"
+    <!-- Minimalist 5-act progress header -->
+    <div class="setup-story-header flex items-center justify-between px-6 py-3">
+      <div class="flex items-center gap-2">
+        <button
+          v-for="s in 5"
+          :key="s"
+          type="button"
+          class="story-dot h-2 rounded-full transition-all duration-300"
+          :class="{
+            'story-dot--active w-8': data.step === s,
+            'story-dot--done w-2.5': data.step > s,
+            'story-dot--todo w-2': data.step < s,
+          }"
+          :disabled="s > data.step"
+          @click="s < data.step && (data.step = s)"
         />
-      </slot>
-    </v-stepper>
+      </div>
+      <div class="text-xs font-medium opacity-60">
+        {{ data.step }} / 5 · {{ stepTitle }}
+      </div>
+    </div>
+
+    <div class="setup-stage relative flex min-h-0 flex-1 flex-col overflow-hidden px-5 pb-3 pt-1">
+      <transition
+        :name="transitionName"
+        mode="out-in"
+      >
+        <div
+          :key="data.step"
+          class="setup-pane-wrap h-full w-full"
+        >
+          <AppMoodSurface fill class="h-full">
+            <SetupWelcome
+              v-if="data.step === 1"
+              :locale-value="localeRef"
+              :theme-value="data.theme"
+              @update:locale-value="localeRef = $event"
+              @update:theme-value="data.theme = $event"
+            />
+            <SetupSource
+              v-else-if="data.step === 2"
+              v-model="data.sourceLauncher"
+              @migrate="onOpenMigrate"
+            />
+            <SetupIntent
+              v-else-if="data.step === 3"
+              v-model="data.intents"
+            />
+            <SetupLayoutPreview
+              v-else-if="data.step === 4"
+              v-model="data.layoutId"
+              :recommended-id="recommendedLayout"
+            />
+            <SetupAccount
+              v-else
+              v-model:data-path="data.path"
+              :loading="data.loading"
+              :default-path="data.defaultPath"
+              :path-error="data.pathError"
+              :drives="data.drives"
+              @skip="onAccountSkip"
+            />
+          </AppMoodSurface>
+        </div>
+      </transition>
+    </div>
+
+    <slot name="actions">
+      <SetupFooter
+        :prev="data.step !== 1"
+        next
+        :disabled="data.step === 5 && hasError"
+        :loading="data.loading"
+        :finish="data.step === 5"
+        @prev="prev"
+        @next="data.step === 5 ? setup() : next()"
+      />
+    </slot>
   </AppMoodBackground>
   <v-card
     v-else
@@ -144,29 +100,54 @@ import AppMoodBackground from '@/components/AppMoodBackground.vue'
 import AppMoodSurface from '@/components/AppMoodSurface.vue'
 import { useService } from '@/composables'
 import { kSettingsState } from '@/composables/setting'
+import {
+  applySetupLayout,
+  inferRecommendedLayout,
+  saveUserOnboardingProfile,
+  type RecommendedLayoutId,
+  type UserIntent,
+  type UserSourceLauncher,
+} from '@/composables/setupPresets'
+import { kSidebarSettings } from '@/composables/sidebarSettings'
 import { BackgroundType, kTheme } from '@/composables/theme'
+import { useInstanceLayoutPreferences, useModrinthInstanceLayout } from '@/composables/uiLayout'
+import { kUserContext } from '@/composables/user'
+import { trackRendererEvent } from '@/telemetry'
 import { injection } from '@/util/inject'
 import { BaseServiceKey, Drive, InvalidDirectoryErrorCode } from '@xmcl/runtime-api'
 import SetupAccount from './SetupAccount.vue'
-import SetupAppearance from './SetupAppearance.vue'
-import SetDataRoot from './SetupDataRoot.vue'
 import SetupFooter from './SetupFooter.vue'
-import SetLocale from './SetupLocale.vue'
+import SetupIntent from './SetupIntent.vue'
+import SetupLayoutPreview from './SetupLayoutPreview.vue'
+import SetupSource from './SetupSource.vue'
+import SetupWelcome from './SetupWelcome.vue'
 
 const emit = defineEmits(['ready'])
 const { validateDataDictionary, getEnvironment } = useService(BaseServiceKey)
+const sidebarSettings = injection(kSidebarSettings)
+const { defaultExpanded } = useInstanceLayoutPreferences()
+const modrinthLayout = useModrinthInstanceLayout()
+const { users } = injection(kUserContext)
 
-const next = () => {
-  data.step = Number(data.step) + 1
+const STEP_NAMES: Record<number, string> = {
+  1: 'welcome',
+  2: 'source',
+  3: 'intent',
+  4: 'layout',
+  5: 'account',
 }
-const prev = () => {
-  data.step = Number(data.step) - 1
-}
+
+const transitionName = ref('setup-step-forward')
+const wizardStartTime = Date.now()
+let stepEnterTime = Date.now()
 
 const { locale, t } = useI18n()
+const { state } = injection(kSettingsState)
+
 const localeRef = computed({
   get: () => state.value?.locale ?? locale.value,
   set: (v) => {
+    locale.value = v ?? locale.value
     state.value?.localeSet(v ?? locale.value)
   },
 })
@@ -182,8 +163,98 @@ const data = reactive({
   loading: false,
   drives: [] as Drive[],
   theme: 'system',
+  sourceLauncher: 'new_player' as UserSourceLauncher,
+  intents: [] as UserIntent[],
+  layoutId: 'multi_instance' as RecommendedLayoutId,
+  layoutManuallyPicked: false,
+  openedMigrate: false,
+  skippedAccount: false,
 })
 provide('setup', data)
+
+const recommendedLayout = computed(() =>
+  inferRecommendedLayout(data.sourceLauncher, data.intents),
+)
+
+watch(recommendedLayout, (nextRec) => {
+  if (!data.layoutManuallyPicked) {
+    data.layoutId = nextRec
+  }
+}, { immediate: true })
+
+watch(() => data.layoutId, (val) => {
+  if (val !== recommendedLayout.value) {
+    data.layoutManuallyPicked = true
+  }
+})
+
+const stepTitle = computed(() => {
+  switch (data.step) {
+    case 1: return t('setup.welcome.name')
+    case 2: return t('setup.source.name')
+    case 3: return t('setup.intent.name')
+    case 4: return t('setup.layout.name')
+    default: return t('setup.account.name')
+  }
+})
+
+const trackStepAction = (action: 'next' | 'back' | 'skip') => {
+  const now = Date.now()
+  void trackRendererEvent(
+    'setup-wizard-step',
+    {
+      step: STEP_NAMES[Number(data.step)] ?? String(data.step),
+      action,
+    },
+    {
+      durationMs: Math.max(0, now - stepEnterTime),
+    },
+  )
+  stepEnterTime = now
+}
+
+const next = () => {
+  transitionName.value = 'setup-step-forward'
+  if (Number(data.step) === 2) {
+    void trackRendererEvent('setup-wizard-source-select', {
+      sourceLauncher: data.sourceLauncher,
+      openedMigrate: data.openedMigrate,
+    })
+  } else if (Number(data.step) === 3) {
+    void trackRendererEvent('setup-wizard-intent-select', {
+      intents: data.intents.join(','),
+      intentCount: data.intents.length,
+    })
+  } else if (Number(data.step) === 4) {
+    void trackRendererEvent('setup-wizard-layout-select', {
+      layoutId: data.layoutId,
+      recommendedLayout: recommendedLayout.value,
+      followedRecommendation: data.layoutId === recommendedLayout.value,
+    })
+  }
+  trackStepAction('next')
+  data.step = Number(data.step) + 1
+}
+
+const prev = () => {
+  transitionName.value = 'setup-step-back'
+  trackStepAction('back')
+  data.step = Number(data.step) - 1
+}
+
+const onOpenMigrate = () => {
+  data.openedMigrate = true
+  void trackRendererEvent('setup-wizard-migrate-open', {
+    sourceLauncher: data.sourceLauncher,
+  })
+}
+
+const onAccountSkip = () => {
+  data.skippedAccount = true
+  trackStepAction('skip')
+  void setup()
+}
+
 bootstrap.preset().then(({ minecraftPath, defaultPath, locale: locale_, drives }) => {
   data.fetching = false
   if (locale_.startsWith('en')) {
@@ -195,6 +266,10 @@ bootstrap.preset().then(({ minecraftPath, defaultPath, locale: locale_, drives }
   data.path = defaultPath
   data.defaultPath = defaultPath
   data.drives = drives
+  stepEnterTime = Date.now()
+  void trackRendererEvent('setup-wizard-start', {
+    locale: locale_,
+  })
 })
 
 const hasError = computed(() => !!data.pathError && data.pathError !== 'exists')
@@ -229,14 +304,7 @@ watch(() => data.theme, () => {
   updateTheme(data.theme as any)
 })
 
-const { state } = injection(kSettingsState)
-
 async function persistInitialTheme() {
-  // The wizard mutates `currentTheme` in-place when it picks defaults
-  // (dark mode + Halo background on GPU machines). `useTheme()` does not
-  // auto-persist those mutations, so we must explicitly save here —
-  // otherwise the first launch shows Halo but `theme.json` is never
-  // written and the next launch falls back to `BackgroundType.NONE`.
   try {
     const e = await getEnvironment()
     if (e.gpu && isDark.value) {
@@ -261,6 +329,24 @@ async function setup() {
     data.loading = false
     throw err
   }
+  saveUserOnboardingProfile(data.sourceLauncher, data.intents)
+  applySetupLayout(data.layoutId, sidebarSettings, defaultExpanded, modrinthLayout)
+  void trackRendererEvent(
+    'setup-wizard-complete',
+    {
+      sourceLauncher: data.sourceLauncher,
+      intents: data.intents.join(','),
+      intentCount: data.intents.length,
+      layoutId: data.layoutId,
+      recommendedLayout: recommendedLayout.value,
+      openedMigrate: data.openedMigrate,
+      skippedAccount: data.skippedAccount,
+      hasAccount: users.value.length > 0,
+    },
+    {
+      totalDurationMs: Math.max(0, Date.now() - wizardStartTime),
+    },
+  )
   emit('ready', data)
   if (state.value) {
     state.value.localeSet(locale.value)
@@ -272,57 +358,39 @@ async function setup() {
       }
     })
   }
-  // Environment detection may wait on the network. It should never block the
-  // user from leaving onboarding after the data root has been accepted.
   void persistInitialTheme()
 }
 </script>
 
 <style>
-.setup .v-stepper-header {
+.setup-story-header {
   flex: 0 0 auto;
 }
 
-.setup-stepper-header {
-  border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
-  backdrop-filter: blur(10px);
+.story-dot {
+  cursor: pointer;
 }
 
-.setup-stepper-item {
-  border-radius: 12px;
-  transition:
-    background-color 0.18s ease,
-    transform 0.18s ease;
+.story-dot:disabled {
+  cursor: default;
 }
 
-.setup-stepper-item:hover {
-  background: rgba(var(--v-theme-on-surface), 0.05);
-  transform: translateY(-1px);
+.story-dot--active {
+  background: rgb(var(--v-theme-primary));
+  box-shadow: 0 0 10px rgba(var(--v-theme-primary), 0.55);
 }
 
-.setup .v-stepper-window {
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 0;
-  overflow: hidden;
+.story-dot--done {
+  background: rgba(var(--v-theme-primary), 0.55);
 }
 
-.setup .v-stepper-window .v-window__container {
-  height: 100%;
-}
-
-.setup .v-stepper-window-item {
-  height: 100%;
-  overflow: auto;
-  overflow-x: hidden;
+.story-dot--todo {
+  background: rgba(var(--v-theme-on-surface), 0.22);
 }
 
 .setup-pane-wrap {
-  padding: 12px 16px 16px;
-}
-
-.setup .v-stepper.v-sheet {
-  overflow: hidden;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .setup-step-forward-enter-active,
@@ -330,30 +398,27 @@ async function setup() {
 .setup-step-back-enter-active,
 .setup-step-back-leave-active {
   transition:
-    opacity 0.22s ease,
-    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.setup-step-forward-enter-from,
-.setup-step-back-leave-to {
+.setup-step-forward-enter-from {
   opacity: 0;
-  transform: translateX(22px) scale(0.985);
+  transform: translateX(22px) scale(0.99);
 }
 
-.setup-step-forward-leave-to,
+.setup-step-forward-leave-to {
+  opacity: 0;
+  transform: translateX(-22px) scale(0.99);
+}
+
 .setup-step-back-enter-from {
   opacity: 0;
-  transform: translateX(-22px) scale(0.985);
+  transform: translateX(-22px) scale(0.99);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .setup-step-forward-enter-active,
-  .setup-step-forward-leave-active,
-  .setup-step-back-enter-active,
-  .setup-step-back-leave-active,
-  .setup-stepper-item {
-    transition: none;
-  }
+.setup-step-back-leave-to {
+  opacity: 0;
+  transform: translateX(22px) scale(0.99);
 }
-
 </style>

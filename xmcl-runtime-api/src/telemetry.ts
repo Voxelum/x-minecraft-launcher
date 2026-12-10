@@ -33,7 +33,14 @@ export interface RendererActionEnd {
   attributes?: Record<string, RendererTelemetryAttribute>
 }
 
+export interface RendererEventTelemetry {
+  name: string
+  properties?: Record<string, RendererTelemetryAttribute>
+  measurements?: Record<string, number>
+}
+
 export interface RendererTelemetryChannel {
+  trackEvent(event: RendererEventTelemetry): Promise<void>
   trackException(exception: RendererExceptionTelemetry): Promise<void>
   flush(): Promise<void>
   startAction(action: RendererActionStart): Promise<RendererActionContext | undefined>

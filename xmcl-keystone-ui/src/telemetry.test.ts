@@ -19,6 +19,7 @@ describe('renderer telemetry bridge', () => {
 
   it('forwards renderer exceptions through the preload channel', async () => {
     const channel: RendererTelemetryChannel = {
+      trackEvent: vi.fn().mockResolvedValue(undefined),
       trackException: vi.fn().mockResolvedValue(undefined),
       flush: vi.fn().mockResolvedValue(undefined),
       startAction: vi.fn().mockResolvedValue(undefined),
@@ -39,6 +40,7 @@ describe('renderer telemetry bridge', () => {
 
   it('does not forward ignored or disabled telemetry', async () => {
     const channel: RendererTelemetryChannel = {
+      trackEvent: vi.fn().mockResolvedValue(undefined),
       trackException: vi.fn().mockResolvedValue(undefined),
       flush: vi.fn().mockResolvedValue(undefined),
       startAction: vi.fn().mockResolvedValue(undefined),
@@ -57,6 +59,7 @@ describe('renderer telemetry bridge', () => {
 
   it('does not resend errors already recorded by a runtime service span', async () => {
     const channel: RendererTelemetryChannel = {
+      trackEvent: vi.fn().mockResolvedValue(undefined),
       trackException: vi.fn().mockResolvedValue(undefined),
       flush: vi.fn().mockResolvedValue(undefined),
       startAction: vi.fn().mockResolvedValue(undefined),
@@ -82,6 +85,7 @@ describe('renderer telemetry bridge', () => {
       traceparent: '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01',
     }
     const channel: RendererTelemetryChannel = {
+      trackEvent: vi.fn().mockResolvedValue(undefined),
       trackException: vi.fn().mockResolvedValue(undefined),
       flush: vi.fn().mockResolvedValue(undefined),
       startAction: vi.fn().mockResolvedValue(actionContext),
@@ -110,6 +114,7 @@ describe('renderer telemetry bridge', () => {
       traceparent: '00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01',
     }
     const channel: RendererTelemetryChannel = {
+      trackEvent: vi.fn().mockResolvedValue(undefined),
       trackException: vi.fn().mockResolvedValue(undefined),
       flush: vi.fn().mockResolvedValue(undefined),
       startAction: vi.fn().mockResolvedValue(actionContext),
