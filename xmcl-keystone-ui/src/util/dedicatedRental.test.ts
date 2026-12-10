@@ -6,6 +6,7 @@ import {
   formatDedicatedServerAddress,
   isDedicatedServerTransitional,
   isValidDedicatedSubdomain,
+  resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
 } from './dedicatedRental'
 
@@ -136,5 +137,41 @@ describe('dedicatedRental UI helpers', () => {
     expect(reconcileDedicatedRentalService).toHaveBeenCalledTimes(2)
     expect(bootstrapDedicatedRentalService).toHaveBeenCalledTimes(1)
     expect(releaseDedicatedRentalService).toHaveBeenCalledTimes(1)
+  })
+
+  it('resolves short Camp / Lodge / Village tier titles without Together prefix', () => {
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'together-camp-tpe',
+        tier: 'camp',
+        displayName: 'Together Camp (Taipei II)',
+        regionCode: 'cn-taiwan-2',
+      }),
+    ).toEqual({ tier: 'camp', shortTitle: 'Camp', regionLabel: 'Taipei II' })
+
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'together-lodge-tpe',
+        displayName: 'Together Lodge (Taipei II)',
+        regionCode: 'cn-taiwan-2',
+      }),
+    ).toEqual({ tier: 'lodge', shortTitle: 'Lodge', regionLabel: 'Taipei II' })
+
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'together-village-tpe',
+        tier: 'village',
+        displayName: 'Together Village (Taipei II)',
+        regionCode: 'cn-taiwan-2',
+      }),
+    ).toEqual({ tier: 'village', shortTitle: 'Village', regionLabel: 'Taipei II' })
+
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'dedicated-tpe-4g',
+        displayName: 'Together Custom Plan (Tokyo)',
+        regionCode: 'jp-tokyo-1',
+      }),
+    ).toEqual({ tier: 'custom', shortTitle: 'Custom Plan', regionLabel: 'Tokyo' })
   })
 })

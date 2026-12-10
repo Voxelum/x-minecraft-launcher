@@ -1343,8 +1343,8 @@ useTutorial(
   flex-direction: column;
   justify-content: space-between;
   padding: 18px 12px 14px;
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
-  border-radius: var(--surface-menu-item-radius);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  border-radius: var(--card-subsection-radius, 12px);
 }
 
 .rail-brand {
@@ -1361,7 +1361,7 @@ useTutorial(
 .rail-network,
 .rail-context {
   padding: 14px 10px 4px;
-  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 
 .rail-stat-list {
@@ -1480,8 +1480,8 @@ useTutorial(
 .content-panel {
   min-width: 0;
   padding: 18px 20px;
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  border-radius: 10px;
+  border: var(--card-subsection-border, 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08)));
+  border-radius: var(--card-subsection-radius, 12px);
   background: var(--color-card-bg, var(--surface-bg));
   -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
   backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
@@ -1549,8 +1549,9 @@ useTutorial(
   align-items: center;
   gap: 12px;
   padding: 11px 12px;
-  border: 1px solid rgba(var(--v-border-color), calc(var(--v-border-opacity) * 0.75));
-  border-radius: 6px;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  border-radius: var(--card-item-radius, 10px);
+  background: rgba(var(--v-theme-on-surface), 0.025);
 }
 
 .connection-empty {

@@ -1,6 +1,7 @@
 import type {
   DedicatedRentalAllocation,
   DedicatedRentalAllocationStage,
+  DedicatedRentalOffer,
   DedicatedRentalService,
   DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
@@ -70,6 +71,52 @@ export function suggestDefaultSubdomain(accountName?: string, fallbackSeed?: str
   const alnumSeed = seed.replace(/[^a-z0-9]/g, '')
   const suffix = alnumSeed.length >= 6 ? alnumSeed.slice(0, 6) : hashSeedToAlnum(seed)
   return `player-${suffix}`
+}
+
+export interface DedicatedOfferTierMeta {
+  tier: 'camp' | 'lodge' | 'village' | 'custom'
+  shortTitle: string
+  regionLabel: string
+}
+
+export function resolveDedicatedOfferTierMeta(
+  offer: Pick<DedicatedRentalOffer, 'offerId' | 'tier' | 'displayName' | 'regionCode'>,
+): DedicatedOfferTierMeta {
+  const display = (offer.displayName || '').trim()
+  const regionMatch = display.match(/\(([^)]+)\)\s*$/)
+  const regionLabel = regionMatch?.[1]?.trim() || offer.regionCode
+
+  const explicitTier = offer.tier
+  if (explicitTier === 'camp') {
+    return { tier: 'camp', shortTitle: 'Camp', regionLabel }
+  }
+  if (explicitTier === 'lodge') {
+    return { tier: 'lodge', shortTitle: 'Lodge', regionLabel }
+  }
+  if (explicitTier === 'village') {
+    return { tier: 'village', shortTitle: 'Village', regionLabel }
+  }
+
+  const normalized = `${offer.offerId} ${display}`.toLowerCase()
+  if (/\bcamp\b/.test(normalized) || normalized.includes('together-camp')) {
+    return { tier: 'camp', shortTitle: 'Camp', regionLabel }
+  }
+  if (/\blodge\b/.test(normalized) || normalized.includes('together-lodge')) {
+    return { tier: 'lodge', shortTitle: 'Lodge', regionLabel }
+  }
+  if (/\bvillage\b/.test(normalized) || normalized.includes('together-village')) {
+    return { tier: 'village', shortTitle: 'Village', regionLabel }
+  }
+
+  const stripped = display
+    .replace(/^together\s+/i, '')
+    .replace(/\s*\([^)]+\)\s*$/, '')
+    .trim()
+  return {
+    tier: 'custom',
+    shortTitle: stripped || offer.offerId,
+    regionLabel,
+  }
 }
 
 export function formatDedicatedServerAddress(

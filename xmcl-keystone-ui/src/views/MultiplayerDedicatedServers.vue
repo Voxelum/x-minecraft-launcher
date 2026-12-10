@@ -32,6 +32,7 @@
       {{ errorMessage }}
     </v-alert>
 
+    <!-- Allocated / Existing Servers -->
     <div v-if="services.length" class="grid gap-4">
       <div class="flex items-center gap-2">
         <span class="text-xs font-semibold uppercase tracking-wide opacity-60">
@@ -41,17 +42,19 @@
           {{ services.length }}
         </v-chip>
       </div>
+
       <v-card
         v-for="service in services"
         :key="service.serviceId"
         data-testid="dedicated-server-card"
-        variant="outlined"
-        class="pa-5"
+        class="server-card surface-card-subsection theme-card pa-5"
+        :elevation="tokens.cardSubsectionElevation.value"
       >
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div class="min-w-0 flex-1">
+            <!-- Title & Status -->
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-lg font-semibold">{{ service.name }}</h3>
+              <h3 class="text-lg font-semibold my-0">{{ service.name }}</h3>
               <v-chip size="small" :color="stageColor(service)" variant="tonal">
                 <v-progress-circular
                   v-if="isTransitional(service)"
@@ -63,67 +66,51 @@
                 <v-icon v-else start size="small">{{ stageIcon(service) }}</v-icon>
                 {{ stageLabel(service) }}
               </v-chip>
-              <v-chip size="x-small" variant="outlined">
+              <v-chip
+                size="x-small"
+                variant="tonal"
+                :color="tierColor(service.offer)"
+                class="font-semibold"
+              >
+                {{ offerMeta(service.offer).shortTitle }}
+              </v-chip>
+              <v-chip size="x-small" variant="tonal">
                 {{ t('dedicatedServer.generation', { count: service.generation }) }}
               </v-chip>
             </div>
-            <div class="mt-1 text-sm opacity-70">
-              {{ service.offer.displayName }} ·
-              {{ formatMoney(service.offer.currency, service.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }} ·
-              {{ service.offer.vcpu }} vCPU / {{ service.offer.memoryGiB }} GiB
+
+            <!-- Spec badges & hourly rate -->
+            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+              <div class="spec-badge">
+                <v-icon size="14" :color="tierColor(service.offer)">speed</v-icon>
+                <span class="spec-badge__label">{{ t('dedicatedServer.cpuLabel') }}</span>
+                <span class="spec-badge__value">{{ service.offer.vcpu }} vCPU</span>
+              </div>
+              <div class="spec-badge">
+                <v-icon size="14" :color="tierColor(service.offer)">memory</v-icon>
+                <span class="spec-badge__label">{{ t('dedicatedServer.memoryLabel') }}</span>
+                <span class="spec-badge__value">{{ service.offer.memoryGiB }} GiB</span>
+              </div>
+              <span class="text-xs opacity-65">
+                {{ offerMeta(service.offer).regionLabel }} ·
+                {{ formatMoney(service.offer.currency, service.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
+              </span>
             </div>
-            <div class="mt-2 text-sm opacity-80">
+
+            <div class="mt-2.5 text-sm opacity-80">
               {{ stageHint(service) }}
             </div>
 
-            <div v-if="service.modpack" class="mt-2 flex flex-wrap gap-1.5">
-              <v-chip size="x-small" color="primary" variant="tonal">
-                MC {{ service.modpack.minecraftVersion }} · {{ service.modpack.loader.kind }}
-                {{ service.modpack.loader.version ?? '' }}
-              </v-chip>
-              <v-chip
-                v-if="service.modpack.remoteMods.length"
-                size="x-small"
-                variant="outlined"
-              >
-                {{ t('dedicatedServer.remoteModsCount', { count: service.modpack.remoteMods.length }) }}
-              </v-chip>
-              <v-chip
-                v-if="service.modpack.bundleSizeBytes"
-                size="x-small"
-                variant="outlined"
-              >
-                {{ t('dedicatedServer.bundleSize', { size: formatBytes(service.modpack.bundleSizeBytes) }) }}
-              </v-chip>
-            </div>
-
-            <div class="mt-3 flex flex-wrap items-center gap-2">
-              <v-btn
-                v-if="boundInstance(service)"
-                size="small"
-                variant="tonal"
-                color="primary"
-                prepend-icon="tune"
-                data-testid="dedicated-server-open-instance"
-                @click="openInstanceServerSettings(boundInstance(service)!.path)"
-              >
-                {{ t('dedicatedServer.openInstance', { name: boundInstance(service)!.name || boundInstance(service)!.runtime.minecraft }) }}
-              </v-btn>
-              <v-btn
-                v-else
-                size="small"
-                variant="text"
-                prepend-icon="tune"
-                data-testid="dedicated-server-configure-instance"
-                @click="openInstanceServerSettings()"
-              >
-                {{ t('dedicatedServer.configureInInstance') }}
-              </v-btn>
-            </div>
-
-            <div class="mt-3">
-              <div class="mb-1 flex items-center gap-2 text-xs opacity-60">
-                <span>{{ t('dedicatedServer.subdomainLabel') }}</span>
+            <!-- Connection Address / IP Panel (always visible for allocated servers) -->
+            <div
+              class="address-panel mt-3.5 rounded-xl px-3.5 py-3"
+              data-testid="dedicated-server-address-panel"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-xs font-medium opacity-70">
+                  <v-icon size="14" color="primary">public</v-icon>
+                  <span>{{ t('dedicatedServer.connectionAddressLabel') }}</span>
+                </div>
                 <v-btn
                   v-if="editingSubdomainServiceId !== service.serviceId"
                   size="x-small"
@@ -132,12 +119,13 @@
                   data-testid="dedicated-server-edit-subdomain-btn"
                   @click="startEditSubdomain(service)"
                 >
-                  {{ t('dedicatedServer.subdomainEdit') }}
+                  {{ service.hostname ? t('dedicatedServer.subdomainEdit') : t('dedicatedServer.subdomainSet') }}
                 </v-btn>
               </div>
+
               <div
                 v-if="editingSubdomainServiceId === service.serviceId"
-                class="flex max-w-md flex-wrap items-center gap-2"
+                class="mt-2 flex max-w-lg flex-wrap items-center gap-2"
               >
                 <v-text-field
                   v-model="editingSubdomainValue"
@@ -169,33 +157,95 @@
                   {{ t('dedicatedServer.subdomainCancel') }}
                 </v-btn>
               </div>
-              <div v-else-if="service.hostname" class="flex items-center gap-2">
-                <AppCopyChip :value="service.hostname" outlined />
+
+              <div v-else class="mt-2 flex flex-wrap items-center gap-2.5">
+                <AppCopyChip
+                  v-if="primaryAddress(service)"
+                  :value="primaryAddress(service)"
+                  large
+                  label
+                  data-testid="dedicated-server-address-chip"
+                />
+                <span
+                  v-else
+                  class="text-xs opacity-60"
+                >
+                  {{ t('dedicatedServer.addressPendingHint') }}
+                </span>
+
+                <div
+                  v-if="service.activeAllocation?.ip"
+                  class="flex items-center gap-1.5 text-xs opacity-75"
+                >
+                  <span class="opacity-70">{{ t('dedicatedServer.directIpShort') }}</span>
+                  <AppCopyChip
+                    :value="rawIpAddress(service)"
+                    label
+                    data-testid="dedicated-server-ip-chip"
+                  />
+                </div>
               </div>
             </div>
 
-            <div v-if="serverAddress(service)" class="mt-3">
-              <div class="mb-1 text-xs opacity-60">{{ t('dedicatedServer.address') }}</div>
-              <AppCopyChip :value="serverAddress(service)" outlined />
-              <div
-                v-if="service.hostname && service.activeAllocation?.ip"
-                class="mt-1 text-xs opacity-60"
+            <!-- Modpack chips -->
+            <div v-if="service.modpack" class="mt-3 flex flex-wrap gap-1.5">
+              <v-chip size="x-small" color="primary" variant="tonal">
+                MC {{ service.modpack.minecraftVersion }} · {{ service.modpack.loader.kind }}
+                {{ service.modpack.loader.version ?? '' }}
+              </v-chip>
+              <v-chip
+                v-if="service.modpack.remoteMods.length"
+                size="x-small"
+                variant="tonal"
               >
-                {{ t('dedicatedServer.rawIpLabel', { ip: rawIpAddress(service) }) }}
-              </div>
+                {{ t('dedicatedServer.remoteModsCount', { count: service.modpack.remoteMods.length }) }}
+              </v-chip>
+              <v-chip
+                v-if="service.modpack.bundleSizeBytes"
+                size="x-small"
+                variant="tonal"
+              >
+                {{ t('dedicatedServer.bundleSize', { size: formatBytes(service.modpack.bundleSizeBytes) }) }}
+              </v-chip>
             </div>
 
-            <div class="mt-3 flex flex-wrap gap-2 text-xs opacity-70">
-              <span v-if="service.canonical">
-                {{
-                  t('dedicatedServer.lastSaved', {
-                    size: formatBytes(service.canonical.sizeBytes),
-                    time: formatDateTime(service.canonical.committedAt),
-                  })
-                }}
+            <!-- Instance link & Snapshot footer -->
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <v-btn
+                v-if="boundInstance(service)"
+                size="small"
+                variant="tonal"
+                color="primary"
+                prepend-icon="tune"
+                data-testid="dedicated-server-open-instance"
+                @click="openInstanceServerSettings(boundInstance(service)!.path)"
+              >
+                {{ t('dedicatedServer.openInstance', { name: boundInstance(service)!.name || boundInstance(service)!.runtime.minecraft }) }}
+              </v-btn>
+              <v-btn
+                v-else
+                size="small"
+                variant="text"
+                prepend-icon="tune"
+                data-testid="dedicated-server-configure-instance"
+                @click="openInstanceServerSettings()"
+              >
+                {{ t('dedicatedServer.configureInInstance') }}
+              </v-btn>
+
+              <span class="text-xs opacity-65">
+                <template v-if="service.canonical">
+                  {{
+                    t('dedicatedServer.lastSaved', {
+                      size: formatBytes(service.canonical.sizeBytes),
+                      time: formatDateTime(service.canonical.committedAt),
+                    })
+                  }}
+                </template>
+                <template v-else>{{ t('dedicatedServer.noSnapshotYet') }}</template>
               </span>
-              <span v-else>{{ t('dedicatedServer.noSnapshotYet') }}</span>
             </div>
+
             <div
               v-if="service.activeAllocation?.lastError"
               class="mt-2 text-xs text-error"
@@ -229,82 +279,130 @@
       </v-card>
     </div>
 
+    <!-- Available Plans: Camp / Lodge / Village -->
     <div v-if="offers.length" class="grid gap-3">
       <div class="text-xs font-semibold uppercase tracking-wide opacity-60">
         {{ t('dedicatedServer.availableOffers') }}
       </div>
       <div class="grid gap-4 md:grid-cols-3">
-        <v-card
+        <div
           v-for="offer in offers"
           :key="`${offer.offerId}@${offer.version}`"
-          variant="tonal"
-          class="flex flex-col justify-between pa-5"
+          role="button"
+          tabindex="0"
+          data-testid="dedicated-offer-card"
+          :data-tier="offerMeta(offer).tier"
+          class="plan-card surface-card-clickable theme-card flex flex-col justify-between p-5"
+          :class="`plan-card--${offerMeta(offer).tier}`"
+          @click="openCreateDialog(offer)"
+          @keydown.enter.prevent="openCreateDialog(offer)"
+          @keydown.space.prevent="openCreateDialog(offer)"
         >
           <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold uppercase opacity-70">{{ offer.regionCode }}</span>
-              <v-chip size="x-small" variant="outlined">
-                {{ offer.vcpu }} vCPU · {{ offer.memoryGiB }} GiB · {{ offer.maxStorageGiB }} GiB
+            <!-- Top row: Prominent color-coded tier name + region pill -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div
+                  class="plan-card__title text-3xl font-extrabold tracking-tight leading-none"
+                  :class="tierTitleClass(offer)"
+                >
+                  {{ offerMeta(offer).shortTitle }}
+                </div>
+                <div
+                  v-if="offer.recommendedPlayers"
+                  class="mt-1.5 text-xs font-medium opacity-70"
+                >
+                  {{ offer.recommendedPlayers }}
+                </div>
+              </div>
+              <v-chip
+                size="x-small"
+                variant="tonal"
+                :color="tierColor(offer)"
+                class="shrink-0 font-medium"
+              >
+                {{ offerMeta(offer).regionLabel }}
               </v-chip>
             </div>
-            <div class="mt-2 text-base font-semibold">{{ offer.displayName }}</div>
-            <div class="mt-1 flex items-baseline gap-2">
-              <span class="text-2xl font-semibold">
-                {{ formatMoney(offer.currency, offer.monthlyBaseMinor) }}
-              </span>
-              <span class="text-xs opacity-70">{{ t('dedicatedServer.perMonth') }}</span>
+
+            <!-- Two distinct, prominent CPU and RAM labels -->
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+              <div class="spec-tile" :class="`spec-tile--${offerMeta(offer).tier}`">
+                <div class="spec-tile__head">
+                  <v-icon size="15" :color="tierColor(offer)">speed</v-icon>
+                  <span>{{ t('dedicatedServer.cpuLabel') }}</span>
+                </div>
+                <div class="spec-tile__val">{{ offer.vcpu }} vCPU</div>
+              </div>
+              <div class="spec-tile" :class="`spec-tile--${offerMeta(offer).tier}`">
+                <div class="spec-tile__head">
+                  <v-icon size="15" :color="tierColor(offer)">memory</v-icon>
+                  <span>{{ t('dedicatedServer.memoryLabel') }}</span>
+                </div>
+                <div class="spec-tile__val">{{ offer.memoryGiB }} GiB</div>
+              </div>
             </div>
-            <div class="mt-1 text-xs opacity-75">
-              {{
-                t('dedicatedServer.hourlyRate', {
-                  hourly: formatMoney(offer.currency, offer.hourlyMinor),
-                  hours: Math.max(1, Math.round(offer.minimumSeconds / 3600)),
-                })
-              }}
+
+            <!-- Secondary storage metadata -->
+            <div class="mt-2.5 flex items-center gap-1.5 text-xs opacity-65">
+              <v-icon size="14">storage</v-icon>
+              <span>{{ t('dedicatedServer.storageQuota', { size: offer.maxStorageGiB }) }}</span>
+            </div>
+
+            <!-- Pricing -->
+            <div class="mt-4 pt-3.5 plan-card__pricing">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-2xl font-bold">
+                  {{ formatMoney(offer.currency, offer.monthlyBaseMinor) }}
+                </span>
+                <span class="text-xs opacity-70">{{ t('dedicatedServer.perMonth') }}</span>
+              </div>
+              <div class="mt-1 text-xs opacity-70">
+                {{
+                  t('dedicatedServer.hourlyRate', {
+                    hourly: formatMoney(offer.currency, offer.hourlyMinor),
+                    hours: Math.max(1, Math.round(offer.minimumSeconds / 3600)),
+                  })
+                }}
+              </div>
             </div>
           </div>
-          <div class="mt-4 flex flex-col gap-2">
-            <v-text-field
-              v-model="newNames[offer.offerId]"
-              density="compact"
-              hide-details
-              variant="outlined"
-              maxlength="48"
-              :placeholder="t('dedicatedServer.namePlaceholder')"
-              :disabled="creatingOfferId === offer.offerId"
-            />
-            <v-text-field
-              :model-value="newSubdomains[offer.offerId]"
-              density="compact"
-              hide-details
-              variant="outlined"
-              maxlength="32"
-              :label="t('dedicatedServer.subdomainLabel')"
-              :suffix="`.${dnsBaseDomain}`"
-              :placeholder="t('dedicatedServer.subdomainPlaceholder')"
-              :disabled="creatingOfferId === offer.offerId"
-              data-testid="dedicated-offer-subdomain-input"
-              @update:model-value="onOfferSubdomainInput(offer.offerId, $event)"
-            />
+
+          <!-- Single action trigger (opens shared creation dialog) -->
+          <div class="mt-5">
             <v-btn
-              color="primary"
-              :loading="creatingOfferId === offer.offerId"
-              @click="create(offer)"
+              block
+              :color="tierColor(offer)"
+              variant="tonal"
+              append-icon="arrow_forward"
+              data-testid="dedicated-offer-select-btn"
+              @click.stop="openCreateDialog(offer)"
             >
-              {{ t('dedicatedServer.create') }}
+              {{ t('dedicatedServer.selectPlan') }}
             </v-btn>
           </div>
-        </v-card>
+        </div>
       </div>
     </div>
 
     <v-card
       v-else-if="!loading && !errorMessage && !services.length"
-      variant="tonal"
-      class="pa-4 text-sm opacity-75"
+      class="surface-card-subsection theme-card pa-4 text-sm opacity-75"
+      :elevation="tokens.cardSubsectionElevation.value"
     >
       {{ t('dedicatedServer.unavailable') }}
     </v-card>
+
+    <!-- Shared Server Creation Dialog -->
+    <MultiplayerDedicatedCreateDialog
+      v-model="createDialogOpen"
+      :offer="selectedOffer"
+      :dns-base-domain="dnsBaseDomain"
+      :default-subdomain="defaultSubdomain"
+      :creating="creating"
+      :error="createDialogError"
+      @confirm="confirmCreate"
+    />
   </div>
 </template>
 
@@ -313,12 +411,14 @@ import AppCopyChip from '@/components/AppCopyChip.vue'
 import { useService } from '@/composables'
 import { useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
 import { kInstances } from '@/composables/instances'
+import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
 import {
   advanceDedicatedServerStep,
   formatDedicatedMoney,
   formatDedicatedServerAddress,
   isDedicatedServerTransitional,
+  resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
@@ -329,6 +429,7 @@ import {
   type DedicatedRentalOffer,
   type DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
+import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
 
 const emit = defineEmits<{
   (e: 'balance-changed'): void
@@ -337,6 +438,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n()
 const router = useRouter()
+const tokens = injection(kSurfaceTokens)
 const dedicatedService = useService(DedicatedRentalServiceKey)
 const { instances, selectedInstance } = injection(kInstances)
 const { gameProfile, userProfile } = injection(kUserContext)
@@ -348,10 +450,12 @@ const requiresSignIn = ref(false)
 const offers = ref<DedicatedRentalOffer[]>([])
 const dnsBaseDomain = ref('play.xmcl.app')
 const services = ref<DedicatedRentalServiceRecord[]>([])
-const newNames = reactive<Record<string, string>>({})
-const newSubdomains = reactive<Record<string, string>>({})
-const editedOfferSubdomains = new Set<string>()
-const creatingOfferId = ref<string>()
+
+const createDialogOpen = ref(false)
+const selectedOffer = ref<DedicatedRentalOffer>()
+const creating = ref(false)
+const createDialogError = ref<string>()
+
 const busyServiceId = ref<string>()
 const editingSubdomainServiceId = ref<string>()
 const editingSubdomainValue = ref('')
@@ -366,21 +470,40 @@ const defaultSubdomain = computed(() =>
   ),
 )
 
-watch(
-  [offers, defaultSubdomain],
-  ([nextOffers, suggested]) => {
-    for (const offer of nextOffers) {
-      if (!editedOfferSubdomains.has(offer.offerId) && !newSubdomains[offer.offerId]) {
-        newSubdomains[offer.offerId] = suggested
-      }
-    }
-  },
-  { immediate: true },
-)
+function offerMeta(offer: DedicatedRentalOffer) {
+  return resolveDedicatedOfferTierMeta(offer)
+}
 
-function onOfferSubdomainInput(offerId: string, value: string) {
-  editedOfferSubdomains.add(offerId)
-  newSubdomains[offerId] = value
+function tierColor(offer: DedicatedRentalOffer) {
+  switch (offerMeta(offer).tier) {
+    case 'camp':
+      return 'success'
+    case 'lodge':
+      return 'info'
+    case 'village':
+      return 'warning'
+    default:
+      return 'primary'
+  }
+}
+
+function tierTitleClass(offer: DedicatedRentalOffer) {
+  switch (offerMeta(offer).tier) {
+    case 'camp':
+      return 'text-success'
+    case 'lodge':
+      return 'text-info'
+    case 'village':
+      return 'text-warning'
+    default:
+      return 'text-primary'
+  }
+}
+
+function openCreateDialog(offer: DedicatedRentalOffer) {
+  selectedOffer.value = offer
+  createDialogError.value = undefined
+  createDialogOpen.value = true
 }
 
 function formatSubdomainError(err: unknown, fallbackKey: string): string {
@@ -499,26 +622,28 @@ async function pollTick() {
   }
 }
 
-async function create(offer: DedicatedRentalOffer) {
-  creatingOfferId.value = offer.offerId
-  errorMessage.value = undefined
+async function confirmCreate(payload: {
+  offer: DedicatedRentalOffer
+  name: string
+  subdomain: string
+}) {
+  creating.value = true
+  createDialogError.value = undefined
   try {
     await dedicatedService.createDedicatedRentalService({
-      offerId: offer.offerId,
-      offerVersion: offer.version,
-      name: newNames[offer.offerId],
-      subdomain: newSubdomains[offer.offerId]?.trim() || undefined,
+      offerId: payload.offer.offerId,
+      offerVersion: payload.offer.version,
+      name: payload.name || undefined,
+      subdomain: payload.subdomain || undefined,
       idempotencyKey: createIdempotencyKey('create'),
     })
-    newNames[offer.offerId] = ''
-    editedOfferSubdomains.delete(offer.offerId)
-    newSubdomains[offer.offerId] = defaultSubdomain.value
+    createDialogOpen.value = false
     await refresh()
     emit('balance-changed')
   } catch (err) {
-    errorMessage.value = formatSubdomainError(err, 'dedicatedServer.createError')
+    createDialogError.value = formatSubdomainError(err, 'dedicatedServer.createError')
   } finally {
-    creatingOfferId.value = undefined
+    creating.value = false
   }
 }
 
@@ -602,9 +727,11 @@ function isTransitional(service: DedicatedRentalServiceRecord) {
   return isDedicatedServerTransitional(service.activeAllocation?.stage)
 }
 
-function serverAddress(service: DedicatedRentalServiceRecord) {
-  if (service.activeAllocation?.stage !== 'ready') return ''
-  return formatDedicatedServerAddress(service.activeAllocation, service)
+function primaryAddress(service: DedicatedRentalServiceRecord) {
+  const byHostname = formatDedicatedServerAddress(service.activeAllocation, service)
+  if (byHostname) return byHostname
+  if (service.hostname) return service.hostname
+  return formatDedicatedServerAddress(service.activeAllocation)
 }
 
 function rawIpAddress(service: DedicatedRentalServiceRecord) {
@@ -653,3 +780,97 @@ function formatDateTime(iso: string) {
   }).format(new Date(iso))
 }
 </script>
+
+<style scoped>
+.server-card {
+  border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+
+.address-panel {
+  background: rgba(var(--v-theme-on-surface), 0.04);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+
+.spec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-on-surface), 0.05);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.spec-badge__label {
+  opacity: 0.65;
+}
+
+.spec-badge__value {
+  font-weight: 600;
+}
+
+.plan-card {
+  border-radius: var(--card-radius, 16px);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  background: var(--surface-bg);
+}
+
+.plan-card--camp:hover {
+  border-color: rgba(var(--v-theme-success), 0.45);
+}
+
+.plan-card--lodge:hover {
+  border-color: rgba(var(--v-theme-info), 0.45);
+}
+
+.plan-card--village:hover {
+  border-color: rgba(var(--v-theme-warning), 0.45);
+}
+
+.plan-card__pricing {
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+
+.spec-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(var(--v-theme-on-surface), 0.045);
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
+}
+
+.spec-tile--camp {
+  background: rgba(var(--v-theme-success), 0.07);
+  border-color: rgba(var(--v-theme-success), 0.14);
+}
+
+.spec-tile--lodge {
+  background: rgba(var(--v-theme-info), 0.07);
+  border-color: rgba(var(--v-theme-info), 0.14);
+}
+
+.spec-tile--village {
+  background: rgba(var(--v-theme-warning), 0.07);
+  border-color: rgba(var(--v-theme-warning), 0.14);
+}
+
+.spec-tile__head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+.spec-tile__val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+</style>

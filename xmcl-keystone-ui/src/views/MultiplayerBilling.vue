@@ -17,7 +17,10 @@
 
     <!-- Section 1: Balance & Top-Up -->
     <div class="grid gap-4 md:grid-cols-5">
-      <v-card variant="tonal" class="pa-5 md:col-span-2 flex flex-col justify-between">
+      <v-card
+        class="billing-balance-card surface-card-subsection theme-card pa-5 md:col-span-2 flex flex-col justify-between"
+        :elevation="tokens.cardSubsectionElevation.value"
+      >
         <div>
           <div class="text-xs font-semibold uppercase tracking-wide opacity-60">
             {{ t('multiplayer.availableBalance') }}
@@ -29,7 +32,10 @@
         <div class="mt-3 text-xs opacity-65">{{ t('multiplayer.balanceHint') }}</div>
       </v-card>
 
-      <v-card variant="outlined" class="pa-5 md:col-span-3 flex flex-col justify-between">
+      <v-card
+        class="surface-card-subsection theme-card pa-5 md:col-span-3 flex flex-col justify-between"
+        :elevation="tokens.cardSubsectionElevation.value"
+      >
         <div>
           <div class="text-base font-semibold">{{ t('multiplayer.addFunds') }}</div>
           <div class="mt-1 text-xs opacity-65">{{ t('multiplayer.waffoHint') }}</div>
@@ -73,7 +79,10 @@
         {{ t('multiplayer.subscriptionsTitle') }}
       </div>
 
-      <v-card variant="outlined" class="divide-y divide-white/10">
+      <v-card
+        class="surface-card-subsection theme-card billing-subscriptions-card"
+        :elevation="tokens.cardSubsectionElevation.value"
+      >
         <!-- Together Home row -->
         <div class="flex flex-wrap items-center justify-between gap-4 pa-5">
           <div class="min-w-0 flex-1">
@@ -88,7 +97,7 @@
               >
                 {{ t(`multiplayer.subscription.${overview?.subscription?.status}`) }}
               </v-chip>
-              <v-chip v-else size="x-small" variant="outlined">
+              <v-chip v-else size="x-small" variant="tonal">
                 {{ t('multiplayer.notSubscribed') }}
               </v-chip>
             </div>
@@ -129,6 +138,8 @@
           </div>
         </div>
 
+        <v-divider v-if="showServersRow" />
+
         <!-- Servers row -->
         <div
           v-if="showServersRow"
@@ -141,7 +152,7 @@
               <v-chip
                 size="x-small"
                 :color="activeServerCount > 0 ? 'primary' : undefined"
-                :variant="activeServerCount > 0 ? 'tonal' : 'outlined'"
+                variant="tonal"
               >
                 {{ t('multiplayer.billingServersCount', { count: activeServerCount }) }}
               </v-chip>
@@ -192,7 +203,9 @@
 </template>
 
 <script lang="ts" setup>
+import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { formatDedicatedMoney } from '@/util/dedicatedRental'
+import { injection } from '@/util/inject'
 import { isTogetherSessionMissing } from '@/util/multiplayerTogether'
 import type {
   DedicatedRentalServiceRecord,
@@ -200,6 +213,8 @@ import type {
   XmclTogetherOrder,
   XmclTogetherOverview,
 } from '@xmcl/runtime-api'
+
+const tokens = injection(kSurfaceTokens)
 
 defineEmits<{
   refresh: []
@@ -255,3 +270,13 @@ function formatMoney(money: XmclTogetherMoney) {
   return formatter.format(money.amountMinor / 10 ** digits)
 }
 </script>
+
+<style scoped>
+.billing-balance-card {
+  background: linear-gradient(
+    145deg,
+    rgba(var(--v-theme-primary), 0.1),
+    var(--surface-bg) 70%
+  );
+}
+</style>

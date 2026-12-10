@@ -99,7 +99,11 @@
         </v-btn>
       </div>
 
-      <v-card v-if="activeService" variant="outlined" class="pa-4">
+      <v-card
+        v-if="activeService"
+        class="surface-card-subsection theme-card pa-4"
+        :elevation="tokens.cardSubsectionElevation.value"
+      >
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
@@ -115,43 +119,35 @@
                 <v-icon v-else start size="small">{{ stageIcon(activeService) }}</v-icon>
                 {{ stageLabel(activeService) }}
               </v-chip>
-              <v-chip size="x-small" variant="outlined">
+              <v-chip size="x-small" variant="tonal">
                 {{ t('dedicatedServer.generation', { count: activeService.generation }) }}
               </v-chip>
             </div>
-            <div class="mt-1 text-sm opacity-70">
-              {{ activeService.offer.displayName }} ·
-              {{ formatMoney(activeService.offer.currency, activeService.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }} ·
-              {{ activeService.offer.vcpu }} vCPU / {{ activeService.offer.memoryGiB }} GiB
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <span class="spec-badge">
+                <v-icon size="14" color="primary">speed</v-icon>
+                <span class="opacity-65">{{ t('dedicatedServer.cpuLabel') }}</span>
+                <span class="font-semibold">{{ activeService.offer.vcpu }} vCPU</span>
+              </span>
+              <span class="spec-badge">
+                <v-icon size="14" color="primary">memory</v-icon>
+                <span class="opacity-65">{{ t('dedicatedServer.memoryLabel') }}</span>
+                <span class="font-semibold">{{ activeService.offer.memoryGiB }} GiB</span>
+              </span>
+              <span class="text-xs opacity-65">
+                {{ formatMoney(activeService.offer.currency, activeService.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
+              </span>
             </div>
             <div class="mt-2 text-sm opacity-80">
               {{ stageHint(activeService) }}
             </div>
 
-            <div v-if="activeService.modpack" class="mt-2 flex flex-wrap gap-1.5">
-              <v-chip size="x-small" color="primary" variant="tonal">
-                MC {{ activeService.modpack.minecraftVersion }} · {{ activeService.modpack.loader.kind }}
-                {{ activeService.modpack.loader.version ?? '' }}
-              </v-chip>
-              <v-chip
-                v-if="activeService.modpack.remoteMods.length"
-                size="x-small"
-                variant="outlined"
-              >
-                {{ t('dedicatedServer.remoteModsCount', { count: activeService.modpack.remoteMods.length }) }}
-              </v-chip>
-              <v-chip
-                v-if="activeService.modpack.bundleSizeBytes"
-                size="x-small"
-                variant="outlined"
-              >
-                {{ t('dedicatedServer.bundleSize', { size: formatBytes(activeService.modpack.bundleSizeBytes) }) }}
-              </v-chip>
-            </div>
-
-            <div class="mt-3">
-              <div class="mb-1 flex items-center gap-2 text-xs opacity-60">
-                <span>{{ t('dedicatedServer.subdomainLabel') }}</span>
+            <div class="address-panel mt-3 rounded-xl px-3.5 py-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-xs font-medium opacity-70">
+                  <v-icon size="14" color="primary">public</v-icon>
+                  <span>{{ t('dedicatedServer.connectionAddressLabel') }}</span>
+                </div>
                 <v-btn
                   v-if="!editingSubdomain"
                   size="x-small"
@@ -160,12 +156,12 @@
                   data-testid="together-server-edit-subdomain-btn"
                   @click="startEditSubdomain(activeService)"
                 >
-                  {{ t('dedicatedServer.subdomainEdit') }}
+                  {{ activeService.hostname ? t('dedicatedServer.subdomainEdit') : t('dedicatedServer.subdomainSet') }}
                 </v-btn>
               </div>
               <div
                 v-if="editingSubdomain"
-                class="flex max-w-md flex-wrap items-center gap-2"
+                class="mt-2 flex max-w-md flex-wrap items-center gap-2"
               >
                 <v-text-field
                   v-model="editingSubdomainValue"
@@ -197,20 +193,45 @@
                   {{ t('dedicatedServer.subdomainCancel') }}
                 </v-btn>
               </div>
-              <div v-else-if="activeService.hostname" class="flex items-center gap-2">
-                <AppCopyChip :value="activeService.hostname" outlined />
+              <div v-else class="mt-2 flex flex-wrap items-center gap-2.5">
+                <AppCopyChip
+                  v-if="primaryAddress(activeService)"
+                  :value="primaryAddress(activeService)"
+                  large
+                  label
+                />
+                <span v-else class="text-xs opacity-60">
+                  {{ t('dedicatedServer.addressPendingHint') }}
+                </span>
+                <div
+                  v-if="activeService.activeAllocation?.ip"
+                  class="flex items-center gap-1.5 text-xs opacity-75"
+                >
+                  <span class="opacity-70">{{ t('dedicatedServer.directIpShort') }}</span>
+                  <AppCopyChip :value="rawIpAddress(activeService)" label />
+                </div>
               </div>
             </div>
 
-            <div v-if="serverAddress(activeService)" class="mt-3">
-              <div class="mb-1 text-xs opacity-60">{{ t('dedicatedServer.address') }}</div>
-              <AppCopyChip :value="serverAddress(activeService)" outlined />
-              <div
-                v-if="activeService.hostname && activeService.activeAllocation?.ip"
-                class="mt-1 text-xs opacity-60"
+            <div v-if="activeService.modpack" class="mt-2.5 flex flex-wrap gap-1.5">
+              <v-chip size="x-small" color="primary" variant="tonal">
+                MC {{ activeService.modpack.minecraftVersion }} · {{ activeService.modpack.loader.kind }}
+                {{ activeService.modpack.loader.version ?? '' }}
+              </v-chip>
+              <v-chip
+                v-if="activeService.modpack.remoteMods.length"
+                size="x-small"
+                variant="tonal"
               >
-                {{ t('dedicatedServer.rawIpLabel', { ip: rawIpAddress(activeService) }) }}
-              </div>
+                {{ t('dedicatedServer.remoteModsCount', { count: activeService.modpack.remoteMods.length }) }}
+              </v-chip>
+              <v-chip
+                v-if="activeService.modpack.bundleSizeBytes"
+                size="x-small"
+                variant="tonal"
+              >
+                {{ t('dedicatedServer.bundleSize', { size: formatBytes(activeService.modpack.bundleSizeBytes) }) }}
+              </v-chip>
             </div>
 
             <div class="mt-3 flex flex-wrap gap-2 text-xs opacity-70">
@@ -284,6 +305,7 @@ import { useService } from '@/composables'
 import { useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
 import { kInstance } from '@/composables/instance'
 import { kInstanceServerLaunch } from '@/composables/instanceServerLaunch'
+import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
 import {
   advanceDedicatedServerStep,
@@ -302,6 +324,7 @@ import {
 
 const { t, locale } = useI18n()
 const router = useRouter()
+const tokens = injection(kSurfaceTokens)
 const { path } = injection(kInstance)
 const serverLaunch = injection(kInstanceServerLaunch)
 const { gameProfile, userProfile } = injection(kUserContext)
@@ -600,9 +623,11 @@ async function saveSubdomain(service: DedicatedRentalServiceRecord) {
   }
 }
 
-function serverAddress(service: DedicatedRentalServiceRecord) {
-  if (service.activeAllocation?.stage !== 'ready') return ''
-  return formatDedicatedServerAddress(service.activeAllocation, service)
+function primaryAddress(service: DedicatedRentalServiceRecord) {
+  const byHostname = formatDedicatedServerAddress(service.activeAllocation, service)
+  if (byHostname) return byHostname
+  if (service.hostname) return service.hostname
+  return formatDedicatedServerAddress(service.activeAllocation)
 }
 
 function rawIpAddress(service: DedicatedRentalServiceRecord) {
@@ -651,3 +676,21 @@ function formatDateTime(iso: string) {
   return date.toLocaleString(locale.value)
 }
 </script>
+
+<style scoped>
+.address-panel {
+  background: rgba(var(--v-theme-on-surface), 0.04);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+
+.spec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-on-surface), 0.05);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+</style>
