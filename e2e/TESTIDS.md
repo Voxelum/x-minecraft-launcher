@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 377 (in 351 Vue files)
+**Total anchors:** 380 (in 352 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -145,6 +145,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `create-instance` | [`xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36`](../xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36) |
 | `custom-css-editor-textarea` | [`xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26`](../xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26) |
 | `custom-css-global-toggle` | [`xmcl-keystone-ui/src/components/AppearanceItems.vue#L376`](../xmcl-keystone-ui/src/components/AppearanceItems.vue#L376) |
+| `dedicated-server-card` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L39`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L39) |
 | `developer-mode` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L66`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L66) |
 | `enter-big-picture-btn` | [`xmcl-keystone-ui/src/views/AppSystemBar.vue#L99`](../xmcl-keystone-ui/src/views/AppSystemBar.vue#L99) |
 | `gamepad-hints-card` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L4`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L4) |
@@ -269,8 +270,10 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `modrinth-version-publish-confirm` | [`xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L54`](../xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L54) |
 | `modrinth-version-publish-dialog` | [`xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L3`](../xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L3) |
 | `modrinth-version-submit` | [`xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L53`](../xmcl-keystone-ui/src/views/AppModrinthVersionPublishDialog.vue#L53) |
-| `multiplayer-group-id` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L92`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L92)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L194`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L194) |
-| `multiplayer-join` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L103`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L103)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L204`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L204) |
+| `multiplayer-dedicated-servers` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L2`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L2) |
+| `multiplayer-group-id` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L92`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L92)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L202`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L202) |
+| `multiplayer-join` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L103`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L103)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L212`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L212) |
+| `multiplayer-nav-dedicated-servers` | [`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L42`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L42) |
 | `multiplayer-nav-shared-profiles` | [`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L34`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L34) |
 | `multiplayer-page` | [`xmcl-keystone-ui/src/views/Multiplayer.vue#L3`](../xmcl-keystone-ui/src/views/Multiplayer.vue#L3)<br>[`xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L3`](../xmcl-keystone-ui/src/views/MultiplayerDesktop.vue#L3) |
 | `multiplayer-shared-profiles` | [`xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L2`](../xmcl-keystone-ui/src/views/MultiplayerSharedProfiles.vue#L2) |

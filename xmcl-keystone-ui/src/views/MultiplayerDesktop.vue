@@ -38,6 +38,14 @@
               @click="section = 'shared-profiles'"
             />
             <v-list-item
+              v-if="showDedicatedServersTab"
+              data-testid="multiplayer-nav-dedicated-servers"
+              :active="section === 'dedicated-servers'"
+              prepend-icon="dns"
+              :title="t('dedicatedServer.tabTitle')"
+              @click="section = 'dedicated-servers'"
+            />
+            <v-list-item
               :active="section === 'settings'"
               prepend-icon="tune"
               :title="t('setting.name', 2)"
@@ -513,6 +521,11 @@
 
         <MultiplayerSharedProfiles v-else-if="section === 'shared-profiles'" />
 
+        <MultiplayerDedicatedServers
+          v-else-if="section === 'dedicated-servers' && showDedicatedServersTab"
+          @balance-changed="refreshTogether"
+        />
+
         <MultiplayerBilling
           v-else
           class="multiplayer-billing !p-0"
@@ -572,6 +585,7 @@ import SimpleDialog from '@/components/SimpleDialog.vue'
 import { useService } from '@/composables'
 import { useAgentSettings } from '@/composables/agent/settings'
 import { useRendererCommandHost } from '@/composables/commandHost'
+import { kFlights } from '@/composables/flights'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstances } from '@/composables/instances'
 import { kPeerState } from '@/composables/peers'
@@ -597,6 +611,8 @@ import {
   InstanceInstallServiceKey,
   InstanceManifestServiceKey,
   InstanceServiceKey,
+  resolveXmclApiEnvironment,
+  XMCL_API_ENVIRONMENT_FLIGHT,
   XmclAccountServiceKey,
   type Peer,
   type XmclTogetherOrder,
@@ -604,16 +620,29 @@ import {
 } from '@xmcl/runtime-api'
 import { useDialog, useSimpleDialog } from '../composables/dialog'
 import MultiplayerBilling from './MultiplayerBilling.vue'
+import MultiplayerDedicatedServers from './MultiplayerDedicatedServers.vue'
 import MultiplayerDialogInitiate from './MultiplayerDialogInitiate.vue'
 import MultiplayerDialogReceive from './MultiplayerDialogReceive.vue'
 import MultiplayerSharedProfiles from './MultiplayerSharedProfiles.vue'
 
-type MultiplayerSection = 'connections' | 'shared-profiles' | 'settings' | 'billing'
+type MultiplayerSection =
+  | 'connections'
+  | 'shared-profiles'
+  | 'dedicated-servers'
+  | 'settings'
+  | 'billing'
+const flights = inject(kFlights, {})
+const showDedicatedServersTab = computed(
+  () =>
+    resolveXmclApiEnvironment(flights[XMCL_API_ENVIRONMENT_FLIGHT]) === 'staging' ||
+    flights.dedicatedRentalV1 === true,
+)
 const route = useRoute()
 function resolveSectionFromQuery(value: unknown): MultiplayerSection | undefined {
   if (
     value === 'connections' ||
     value === 'shared-profiles' ||
+    (value === 'dedicated-servers' && showDedicatedServersTab.value) ||
     value === 'settings' ||
     value === 'billing'
   ) {
