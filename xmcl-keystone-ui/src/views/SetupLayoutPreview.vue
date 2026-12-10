@@ -85,6 +85,9 @@
               <div class="mini-nav-icon flex h-6 w-6 items-center justify-center rounded-lg">
                 <v-icon size="13">storefront</v-icon>
               </div>
+              <div class="mini-nav-icon flex h-6 w-6 items-center justify-center rounded-lg">
+                <v-icon size="13">smart_toy</v-icon>
+              </div>
               <div class="my-0.5 h-px w-5 bg-white/10" />
 
               <!-- Middle section morphs: Pinned Tools (lightweight) vs Instances (multi/modrinth) -->
@@ -99,6 +102,9 @@
                   </div>
                   <div class="mini-pinned-tool flex h-6 w-6 items-center justify-center rounded-lg">
                     <v-icon size="13" :style="{ color: activeLayout.accent }">palette</v-icon>
+                  </div>
+                  <div class="mini-pinned-tool flex h-6 w-6 items-center justify-center rounded-lg">
+                    <v-icon size="13" :style="{ color: activeLayout.accent }">gradient</v-icon>
                   </div>
                   <div class="mini-pinned-tool flex h-6 w-6 items-center justify-center rounded-lg">
                     <v-icon size="13" :style="{ color: activeLayout.accent }">map</v-icon>
