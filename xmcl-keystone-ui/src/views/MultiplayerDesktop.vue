@@ -131,7 +131,7 @@
     </div>
 
     <div class="desktop-main">
-      <section id="multiplayer-join" class="join-panel">
+      <section v-if="section === 'connections'" id="multiplayer-join" class="join-panel">
         <div class="join-heading">
           <div>
             <div class="flex flex-wrap items-center gap-2">
@@ -650,9 +650,11 @@ function resolveSectionFromQuery(value: unknown): MultiplayerSection | undefined
   }
   return undefined
 }
-const section = ref<MultiplayerSection>(resolveSectionFromQuery(route.query.tab) ?? 'connections')
+const section = ref<MultiplayerSection>(
+  resolveSectionFromQuery(route.query.section ?? route.query.tab) ?? 'connections',
+)
 watch(
-  () => route.query.tab,
+  () => route.query.section ?? route.query.tab,
   (tab) => {
     const next = resolveSectionFromQuery(tab)
     if (next) section.value = next

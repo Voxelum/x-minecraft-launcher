@@ -4,6 +4,9 @@ export interface DedicatedRentalOffer {
   offerId: string
   version: number
   displayName: string
+  tier?: 'camp' | 'lodge' | 'village'
+  description?: string
+  recommendedPlayers?: string
   provider: 'lightnode'
   regionCode: string
   zoneCode: string
@@ -15,6 +18,11 @@ export interface DedicatedRentalOffer {
   monthlyBaseMinor: number
   hourlyMinor: number
   minimumSeconds: number
+}
+
+export interface DedicatedRentalCatalog {
+  offers: DedicatedRentalOffer[]
+  dnsBaseDomain?: string
 }
 
 export type DedicatedRentalAllocationStage =
@@ -138,6 +146,8 @@ export interface DedicatedRentalServiceRecord {
   serviceId: string
   accountId: string
   name: string
+  subdomain?: string
+  hostname?: string
   offer: DedicatedRentalOffer
   status: 'active' | 'cancelled'
   generation: number
@@ -186,14 +196,20 @@ export interface DedicatedRentalReleaseResult {
 
 export interface DedicatedRentalService {
   listDedicatedRentalOffers(): Promise<DedicatedRentalOffer[]>
+  getDedicatedRentalCatalog(): Promise<DedicatedRentalCatalog>
   listDedicatedRentalServices(): Promise<DedicatedRentalServiceRecord[]>
   getDedicatedRentalService(serviceId: string): Promise<DedicatedRentalServiceDetail>
   createDedicatedRentalService(input: {
     offerId: string
     offerVersion: number
     name?: string
+    subdomain?: string
     idempotencyKey: string
   }): Promise<DedicatedRentalServiceRecord>
+  updateDedicatedRentalSubdomain(
+    serviceId: string,
+    subdomain: string,
+  ): Promise<DedicatedRentalServiceRecord>
   startDedicatedRentalService(
     serviceId: string,
     idempotencyKey: string,

@@ -66,7 +66,7 @@
           :prepend-icon="isGamepadActive ? undefined : (serverLaunch.running.value ? 'stop' : 'play_arrow')"
           data-testid="server-tab-launch"
           :loading="serverLaunch.loading.value"
-          :disabled="serverLaunch.target.value === 'remote' && !serverLaunch.canLaunch.value"
+          :disabled="(serverLaunch.target.value === 'remote' || serverLaunch.target.value === 'together') && !serverLaunch.canLaunch.value"
           @click="serverLaunch.running.value ? serverLaunch.killServer() : serverLaunch.launchServer()"
         >
           <span
@@ -207,6 +207,18 @@ const contextItems = computed<AvatarItemProps[]>(() => {
     }]
   }
   if (activeTab.value === 'server') {
+    if (serverLaunch.target.value === 'together') {
+      return [{
+        icon: 'cloud',
+        title: t('server.target'),
+        text: t('server.targetTogether'),
+      }, {
+        icon: serverLaunch.running.value ? 'play_circle' : 'stop_circle',
+        title: t('baseSetting.info.status'),
+        text: serverLaunch.running.value ? t('baseSetting.info.running') : t('baseSetting.info.stopped'),
+        color: serverLaunch.running.value ? 'success' : undefined,
+      }]
+    }
     if (serverLaunch.target.value === 'remote') {
       const profile = instance.value.remoteServer
       return [{

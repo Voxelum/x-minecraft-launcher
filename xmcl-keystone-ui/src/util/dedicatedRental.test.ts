@@ -5,6 +5,8 @@ import {
   formatDedicatedMoney,
   formatDedicatedServerAddress,
   isDedicatedServerTransitional,
+  isValidDedicatedSubdomain,
+  suggestDefaultSubdomain,
 } from './dedicatedRental'
 
 const offer = {
@@ -73,10 +75,45 @@ describe('dedicatedRental UI helpers', () => {
   it('formats server address and ISO currency minor units', () => {
     expect(formatDedicatedServerAddress({ ip: '130.94.36.106', mcPort: 25565 })).toBe('130.94.36.106')
     expect(formatDedicatedServerAddress({ ip: '130.94.36.106', mcPort: 25566 })).toBe('130.94.36.106:25566')
+    expect(
+      formatDedicatedServerAddress(
+        { ip: '130.94.36.106', mcPort: 25565 },
+        { hostname: 'ci010.play-staging.xmcl.app' },
+      ),
+    ).toBe('ci010.play-staging.xmcl.app')
+    expect(
+      formatDedicatedServerAddress(
+        { ip: '130.94.36.106', mcPort: 25566 },
+        { hostname: 'ci010.play-staging.xmcl.app' },
+      ),
+    ).toBe('ci010.play-staging.xmcl.app:25566')
     expect(formatDedicatedServerAddress(undefined)).toBe('')
     expect(formatDedicatedMoney('USD', 499, 'en-US')).toBe('$4.99')
     expect(isDedicatedServerTransitional('bootstrapping')).toBe(true)
     expect(isDedicatedServerTransitional('ready')).toBe(false)
+  })
+
+  it('suggests valid default subdomains from game account names with safe fallbacks', () => {
+    // Standard ASCII username
+    expect(suggestDefaultSubdomain('Ci010', 'uuid-123456')).toBe('ci010')
+    // Underscores and spaces converted to hyphens
+    expect(suggestDefaultSubdomain('Steve_The_Builder 99', 'uuid-123456')).toBe('steve-the-builder-99')
+    // Purely Chinese / unsupported chars fall back deterministically
+    const cjk = suggestDefaultSubdomain('我的世界玩家', 'acct-abcdef1234')
+    expect(cjk).toBe('player-acctab')
+    expect(isValidDedicatedSubdomain(cjk)).toBe(true)
+    // Too-short username falls back deterministically
+    const shortName = suggestDefaultSubdomain('ab', 'seed-999999')
+    expect(shortName).toBe('player-seed99')
+    expect(isValidDedicatedSubdomain(shortName)).toBe(true)
+    // Reserved word falls back deterministically
+    const reserved = suggestDefaultSubdomain('admin', 'user-xyz789')
+    expect(reserved).toBe('player-userxy')
+    expect(isValidDedicatedSubdomain(reserved)).toBe(true)
+    // Empty inputs still produce a valid deterministic label
+    const empty = suggestDefaultSubdomain('', '')
+    expect(empty).toMatch(/^player-[a-z0-9]{6}$/)
+    expect(isValidDedicatedSubdomain(empty)).toBe(true)
   })
 
   it('advances creating -> bootstrapping (once) -> saved -> releasing', async () => {

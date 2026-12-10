@@ -3,6 +3,7 @@ import {
   Exception,
   type DedicatedRentalAllocation,
   type DedicatedRentalBootstrapResult,
+  type DedicatedRentalCatalog,
   type DedicatedRentalDeployInstanceResult,
   type DedicatedRentalOffer,
   type DedicatedRentalReconcileResult,
@@ -125,10 +126,23 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
   }
 
   async listDedicatedRentalOffers(): Promise<DedicatedRentalOffer[]> {
-    const res = await this.request<{ offers: DedicatedRentalOffer[] }>('/v1/dedicated-rental/offers', {
-      method: 'GET',
-    })
-    return res.offers ?? []
+    const catalog = await this.getDedicatedRentalCatalog()
+    return catalog.offers
+  }
+
+  async getDedicatedRentalCatalog(): Promise<DedicatedRentalCatalog> {
+    const baseUrl = await this.resolveBaseUrl()
+    const res = await this.request<{ offers?: DedicatedRentalOffer[]; dnsBaseDomain?: string }>(
+      '/v1/dedicated-rental/offers',
+      { method: 'GET' },
+    )
+    const fallbackDomain = baseUrl.includes('staging')
+      ? 'play-staging.xmcl.app'
+      : 'play.xmcl.app'
+    return {
+      offers: res.offers ?? [],
+      dnsBaseDomain: res.dnsBaseDomain || fallbackDomain,
+    }
   }
 
   async listDedicatedRentalServices(): Promise<DedicatedRentalServiceRecord[]> {
@@ -150,6 +164,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     offerId: string
     offerVersion: number
     name?: string
+    subdomain?: string
     idempotencyKey: string
   }): Promise<DedicatedRentalServiceRecord> {
     return await this.request<DedicatedRentalServiceRecord>('/v1/dedicated-rental/services', {
@@ -159,8 +174,22 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
         offerId: input.offerId,
         offerVersion: input.offerVersion,
         ...(input.name?.trim() ? { name: input.name.trim() } : {}),
+        ...(input.subdomain?.trim() ? { subdomain: input.subdomain.trim() } : {}),
       },
     })
+  }
+
+  async updateDedicatedRentalSubdomain(
+    serviceId: string,
+    subdomain: string,
+  ): Promise<DedicatedRentalServiceRecord> {
+    return await this.request<DedicatedRentalServiceRecord>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/subdomain`,
+      {
+        method: 'PUT',
+        body: { subdomain: subdomain.trim() },
+      },
+    )
   }
 
   async startDedicatedRentalService(

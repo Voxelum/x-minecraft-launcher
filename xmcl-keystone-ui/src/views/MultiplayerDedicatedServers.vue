@@ -89,44 +89,92 @@
               </v-chip>
             </div>
 
-            <div
-              v-if="canStart(service) && deployableInstances.length"
-              class="mt-3 flex flex-wrap items-center gap-2"
-            >
-              <v-select
-                v-model="selectedInstances[service.serviceId]"
-                :items="deployableInstances"
-                item-title="title"
-                item-value="path"
-                density="compact"
-                hide-details
-                variant="outlined"
-                class="max-w-72"
-                :placeholder="t('dedicatedServer.selectInstance')"
-                :disabled="deployingServiceId === service.serviceId"
-              />
+            <div class="mt-3 flex flex-wrap items-center gap-2">
               <v-btn
+                v-if="boundInstance(service)"
                 size="small"
                 variant="tonal"
                 color="primary"
-                prepend-icon="cloud_upload"
-                :disabled="!selectedInstances[service.serviceId]"
-                :loading="deployingServiceId === service.serviceId"
-                @click="deployInstance(service)"
+                prepend-icon="tune"
+                data-testid="dedicated-server-open-instance"
+                @click="openInstanceServerSettings(boundInstance(service)!.path)"
               >
-                {{ t('dedicatedServer.syncModpack') }}
+                {{ t('dedicatedServer.openInstance', { name: boundInstance(service)!.name || boundInstance(service)!.runtime.minecraft }) }}
+              </v-btn>
+              <v-btn
+                v-else
+                size="small"
+                variant="text"
+                prepend-icon="tune"
+                data-testid="dedicated-server-configure-instance"
+                @click="openInstanceServerSettings()"
+              >
+                {{ t('dedicatedServer.configureInInstance') }}
               </v-btn>
             </div>
-            <div
-              v-if="deploySummary[service.serviceId]"
-              class="mt-1.5 text-xs text-success"
-            >
-              {{ deploySummary[service.serviceId] }}
+
+            <div class="mt-3">
+              <div class="mb-1 flex items-center gap-2 text-xs opacity-60">
+                <span>{{ t('dedicatedServer.subdomainLabel') }}</span>
+                <v-btn
+                  v-if="editingSubdomainServiceId !== service.serviceId"
+                  size="x-small"
+                  variant="text"
+                  prepend-icon="edit"
+                  data-testid="dedicated-server-edit-subdomain-btn"
+                  @click="startEditSubdomain(service)"
+                >
+                  {{ t('dedicatedServer.subdomainEdit') }}
+                </v-btn>
+              </div>
+              <div
+                v-if="editingSubdomainServiceId === service.serviceId"
+                class="flex max-w-md flex-wrap items-center gap-2"
+              >
+                <v-text-field
+                  v-model="editingSubdomainValue"
+                  density="compact"
+                  hide-details
+                  variant="outlined"
+                  maxlength="32"
+                  :suffix="`.${dnsBaseDomain}`"
+                  :placeholder="t('dedicatedServer.subdomainPlaceholder')"
+                  :disabled="savingSubdomainServiceId === service.serviceId"
+                  data-testid="dedicated-server-subdomain-input"
+                  @keyup.enter="saveSubdomain(service)"
+                />
+                <v-btn
+                  size="small"
+                  color="primary"
+                  :loading="savingSubdomainServiceId === service.serviceId"
+                  data-testid="dedicated-server-subdomain-save"
+                  @click="saveSubdomain(service)"
+                >
+                  {{ t('dedicatedServer.subdomainSave') }}
+                </v-btn>
+                <v-btn
+                  size="small"
+                  variant="text"
+                  :disabled="savingSubdomainServiceId === service.serviceId"
+                  @click="cancelEditSubdomain"
+                >
+                  {{ t('dedicatedServer.subdomainCancel') }}
+                </v-btn>
+              </div>
+              <div v-else-if="service.hostname" class="flex items-center gap-2">
+                <AppCopyChip :value="service.hostname" outlined />
+              </div>
             </div>
 
             <div v-if="serverAddress(service)" class="mt-3">
               <div class="mb-1 text-xs opacity-60">{{ t('dedicatedServer.address') }}</div>
               <AppCopyChip :value="serverAddress(service)" outlined />
+              <div
+                v-if="service.hostname && service.activeAllocation?.ip"
+                class="mt-1 text-xs opacity-60"
+              >
+                {{ t('dedicatedServer.rawIpLabel', { ip: rawIpAddress(service) }) }}
+              </div>
             </div>
 
             <div class="mt-3 flex flex-wrap gap-2 text-xs opacity-70">
@@ -177,35 +225,37 @@
       <div class="text-xs font-semibold uppercase opacity-60">
         {{ t('dedicatedServer.availableOffers') }}
       </div>
-      <div class="mt-3 grid gap-3 md:grid-cols-2">
+      <div class="mt-3 grid gap-3 md:grid-cols-3">
         <v-card
           v-for="offer in offers"
           :key="`${offer.offerId}@${offer.version}`"
           variant="tonal"
-          class="pa-4"
+          class="flex flex-col justify-between pa-4"
         >
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase opacity-70">{{ offer.regionCode }}</span>
-            <v-chip size="x-small" variant="outlined">
-              {{ offer.vcpu }} vCPU · {{ offer.memoryGiB }} GiB · {{ offer.maxStorageGiB }} GiB
-            </v-chip>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase opacity-70">{{ offer.regionCode }}</span>
+              <v-chip size="x-small" variant="outlined">
+                {{ offer.vcpu }} vCPU · {{ offer.memoryGiB }} GiB · {{ offer.maxStorageGiB }} GiB
+              </v-chip>
+            </div>
+            <div class="mt-2 text-base font-semibold">{{ offer.displayName }}</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span class="text-2xl font-semibold">
+                {{ formatMoney(offer.currency, offer.monthlyBaseMinor) }}
+              </span>
+              <span class="text-xs opacity-70">{{ t('dedicatedServer.perMonth') }}</span>
+            </div>
+            <div class="mt-1 text-xs opacity-75">
+              {{
+                t('dedicatedServer.hourlyRate', {
+                  hourly: formatMoney(offer.currency, offer.hourlyMinor),
+                  hours: Math.max(1, Math.round(offer.minimumSeconds / 3600)),
+                })
+              }}
+            </div>
           </div>
-          <div class="mt-2 text-base font-semibold">{{ offer.displayName }}</div>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span class="text-2xl font-semibold">
-              {{ formatMoney(offer.currency, offer.monthlyBaseMinor) }}
-            </span>
-            <span class="text-xs opacity-70">{{ t('dedicatedServer.perMonth') }}</span>
-          </div>
-          <div class="mt-1 text-xs opacity-75">
-            {{
-              t('dedicatedServer.hourlyRate', {
-                hourly: formatMoney(offer.currency, offer.hourlyMinor),
-                hours: Math.max(1, Math.round(offer.minimumSeconds / 3600)),
-              })
-            }}
-          </div>
-          <div class="mt-3 flex items-center gap-2">
+          <div class="mt-4 flex flex-col gap-2">
             <v-text-field
               v-model="newNames[offer.offerId]"
               density="compact"
@@ -214,6 +264,19 @@
               maxlength="48"
               :placeholder="t('dedicatedServer.namePlaceholder')"
               :disabled="creatingOfferId === offer.offerId"
+            />
+            <v-text-field
+              :model-value="newSubdomains[offer.offerId]"
+              density="compact"
+              hide-details
+              variant="outlined"
+              maxlength="32"
+              :label="t('dedicatedServer.subdomainLabel')"
+              :suffix="`.${dnsBaseDomain}`"
+              :placeholder="t('dedicatedServer.subdomainPlaceholder')"
+              :disabled="creatingOfferId === offer.offerId"
+              data-testid="dedicated-offer-subdomain-input"
+              @update:model-value="onOfferSubdomainInput(offer.offerId, $event)"
             />
             <v-btn
               color="primary"
@@ -240,12 +303,15 @@
 <script lang="ts" setup>
 import AppCopyChip from '@/components/AppCopyChip.vue'
 import { useService } from '@/composables'
+import { useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
 import { kInstances } from '@/composables/instances'
+import { kUserContext } from '@/composables/user'
 import {
   advanceDedicatedServerStep,
   formatDedicatedMoney,
   formatDedicatedServerAddress,
   isDedicatedServerTransitional,
+  suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
@@ -261,40 +327,81 @@ const emit = defineEmits<{
 }>()
 
 const { t, locale } = useI18n()
+const router = useRouter()
 const dedicatedService = useService(DedicatedRentalServiceKey)
-const { instances } = injection(kInstances)
+const { instances, selectedInstance } = injection(kInstances)
+const { gameProfile, userProfile } = injection(kUserContext)
+const { getBoundInstance } = useDedicatedServerBindings()
 
 const loading = ref(false)
 const errorMessage = ref<string>()
 const requiresSignIn = ref(false)
 const offers = ref<DedicatedRentalOffer[]>([])
+const dnsBaseDomain = ref('play.xmcl.app')
 const services = ref<DedicatedRentalServiceRecord[]>([])
 const newNames = reactive<Record<string, string>>({})
-const selectedInstances = reactive<Record<string, string>>({})
-const deploySummary = reactive<Record<string, string>>({})
+const newSubdomains = reactive<Record<string, string>>({})
+const editedOfferSubdomains = new Set<string>()
 const creatingOfferId = ref<string>()
-const deployingServiceId = ref<string>()
 const busyServiceId = ref<string>()
+const editingSubdomainServiceId = ref<string>()
+const editingSubdomainValue = ref('')
+const savingSubdomainServiceId = ref<string>()
 const bootstrappedAllocations = new Set<string>()
 let polling = false
 
-const deployableInstances = computed(() =>
-  instances.value
-    .filter((i) => i.edition !== 'bedrock' && i.runtime?.minecraft)
-    .map((i) => {
-      const loader = i.runtime.neoForged
-        ? `NeoForge ${i.runtime.neoForged}`
-        : i.runtime.fabricLoader
-          ? `Fabric ${i.runtime.fabricLoader}`
-          : i.runtime.forge
-            ? `Forge ${i.runtime.forge}`
-            : 'Vanilla'
-      return {
-        path: i.path,
-        title: `${i.name || i.runtime.minecraft} (${i.runtime.minecraft} · ${loader})`,
-      }
-    }),
+const defaultSubdomain = computed(() =>
+  suggestDefaultSubdomain(
+    gameProfile.value?.name || userProfile.value?.username,
+    gameProfile.value?.id || userProfile.value?.id,
+  ),
 )
+
+watch(
+  [offers, defaultSubdomain],
+  ([nextOffers, suggested]) => {
+    for (const offer of nextOffers) {
+      if (!editedOfferSubdomains.has(offer.offerId) && !newSubdomains[offer.offerId]) {
+        newSubdomains[offer.offerId] = suggested
+      }
+    }
+  },
+  { immediate: true },
+)
+
+function onOfferSubdomainInput(offerId: string, value: string) {
+  editedOfferSubdomains.add(offerId)
+  newSubdomains[offerId] = value
+}
+
+function formatSubdomainError(err: unknown, fallbackKey: string): string {
+  const msg = getErrorMessage(err)
+  const code = (err as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
+    ?? (err as { code?: string } | undefined)?.code
+    ?? ''
+  const combined = `${code} ${msg}`.toLowerCase()
+  if (combined.includes('subdomain_taken')) {
+    return t('dedicatedServer.subdomainTaken')
+  }
+  if (combined.includes('subdomain_reserved')) {
+    return t('dedicatedServer.subdomainReserved')
+  }
+  if (combined.includes('invalid_subdomain')) {
+    return t('dedicatedServer.subdomainInvalid')
+  }
+  return msg || t(fallbackKey)
+}
+
+function boundInstance(service: DedicatedRentalServiceRecord) {
+  return getBoundInstance(service.serviceId, instances.value)
+}
+
+function openInstanceServerSettings(instancePath?: string) {
+  if (instancePath) {
+    selectedInstance.value = instancePath
+  }
+  router.push({ path: '/base-setting', query: { target: 'server' } })
+}
 
 const hasTransitional = computed(() =>
   services.value.some((s) => isDedicatedServerTransitional(s.activeAllocation?.stage)),
@@ -330,11 +437,14 @@ async function refresh() {
   errorMessage.value = undefined
   requiresSignIn.value = false
   try {
-    const [nextOffers, nextServices] = await Promise.all([
-      dedicatedService.listDedicatedRentalOffers(),
+    const [catalog, nextServices] = await Promise.all([
+      dedicatedService.getDedicatedRentalCatalog(),
       dedicatedService.listDedicatedRentalServices(),
     ])
-    offers.value = nextOffers
+    offers.value = catalog.offers
+    if (catalog.dnsBaseDomain) {
+      dnsBaseDomain.value = catalog.dnsBaseDomain
+    }
     services.value = nextServices
   } catch (err) {
     const msg = getErrorMessage(err)
@@ -385,15 +495,51 @@ async function create(offer: DedicatedRentalOffer) {
       offerId: offer.offerId,
       offerVersion: offer.version,
       name: newNames[offer.offerId],
+      subdomain: newSubdomains[offer.offerId]?.trim() || undefined,
       idempotencyKey: createIdempotencyKey('create'),
     })
     newNames[offer.offerId] = ''
+    editedOfferSubdomains.delete(offer.offerId)
+    newSubdomains[offer.offerId] = defaultSubdomain.value
     await refresh()
     emit('balance-changed')
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.createError')
+    errorMessage.value = formatSubdomainError(err, 'dedicatedServer.createError')
   } finally {
     creatingOfferId.value = undefined
+  }
+}
+
+function startEditSubdomain(service: DedicatedRentalServiceRecord) {
+  editingSubdomainServiceId.value = service.serviceId
+  editingSubdomainValue.value = service.subdomain || defaultSubdomain.value
+  errorMessage.value = undefined
+}
+
+function cancelEditSubdomain() {
+  editingSubdomainServiceId.value = undefined
+  editingSubdomainValue.value = ''
+}
+
+async function saveSubdomain(service: DedicatedRentalServiceRecord) {
+  const nextSubdomain = editingSubdomainValue.value.trim()
+  if (!nextSubdomain) return
+  savingSubdomainServiceId.value = service.serviceId
+  errorMessage.value = undefined
+  try {
+    const updated = await dedicatedService.updateDedicatedRentalSubdomain(
+      service.serviceId,
+      nextSubdomain,
+    )
+    const idx = services.value.findIndex((s) => s.serviceId === service.serviceId)
+    if (idx >= 0) {
+      services.value[idx] = { ...services.value[idx], ...updated }
+    }
+    editingSubdomainServiceId.value = undefined
+  } catch (err) {
+    errorMessage.value = formatSubdomainError(err, 'dedicatedServer.subdomainUpdateError')
+  } finally {
+    savingSubdomainServiceId.value = undefined
   }
 }
 
@@ -411,30 +557,6 @@ async function start(service: DedicatedRentalServiceRecord) {
     errorMessage.value = getErrorMessage(err) || t('dedicatedServer.startError')
   } finally {
     busyServiceId.value = undefined
-  }
-}
-
-async function deployInstance(service: DedicatedRentalServiceRecord) {
-  const instancePath = selectedInstances[service.serviceId]
-  if (!instancePath) return
-  deployingServiceId.value = service.serviceId
-  errorMessage.value = undefined
-  deploySummary[service.serviceId] = ''
-  try {
-    const res = await dedicatedService.deployInstanceToDedicatedRental({
-      serviceId: service.serviceId,
-      instancePath,
-    })
-    deploySummary[service.serviceId] = t('dedicatedServer.syncDone', {
-      remote: res.remoteModCount,
-      bundled: res.bundledModCount + res.bundledConfigCount,
-      size: formatBytes(res.bundleSizeBytes),
-    })
-    await refresh()
-  } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.syncError')
-  } finally {
-    deployingServiceId.value = undefined
   }
 }
 
@@ -469,6 +591,10 @@ function isTransitional(service: DedicatedRentalServiceRecord) {
 
 function serverAddress(service: DedicatedRentalServiceRecord) {
   if (service.activeAllocation?.stage !== 'ready') return ''
+  return formatDedicatedServerAddress(service.activeAllocation, service)
+}
+
+function rawIpAddress(service: DedicatedRentalServiceRecord) {
   return formatDedicatedServerAddress(service.activeAllocation)
 }
 

@@ -5,13 +5,82 @@ import type {
   DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
 
+const SUBDOMAIN_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,30}[a-z0-9])?$/
+
+const RESERVED_SUBDOMAINS = new Set([
+  'www',
+  'api',
+  'api-staging',
+  'ai',
+  'ai-staging',
+  'signaling',
+  'signaling-staging',
+  'play',
+  'play-staging',
+  'staging',
+  'admin',
+  'support',
+  'billing',
+  'mail',
+  'ns1',
+  'ns2',
+  'ftp',
+  'cdn',
+  'status',
+  'auth',
+  'oauth',
+  'xmcl',
+  'together',
+  'localhost',
+  'root',
+])
+
+function hashSeedToAlnum(seed: string): string {
+  // Deterministic 32-bit FNV-1a hash converted to 6 base36 characters
+  let hash = 0x811c9dc5
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  return (hash >>> 0).toString(36).padStart(6, '0').slice(0, 6)
+}
+
+export function sanitizeSubdomainLabel(raw?: string): string {
+  if (!raw) return ''
+  return raw
+    .toLowerCase()
+    .replace(/[_\s]+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 32)
+    .replace(/-+$/g, '')
+}
+
+export function isValidDedicatedSubdomain(label: string): boolean {
+  return SUBDOMAIN_PATTERN.test(label) && !RESERVED_SUBDOMAINS.has(label)
+}
+
+export function suggestDefaultSubdomain(accountName?: string, fallbackSeed?: string): string {
+  const sanitized = sanitizeSubdomainLabel(accountName)
+  if (sanitized.length >= 3 && isValidDedicatedSubdomain(sanitized)) {
+    return sanitized
+  }
+  const seed = (fallbackSeed?.trim() || accountName?.trim() || 'xmcl').toLowerCase()
+  const alnumSeed = seed.replace(/[^a-z0-9]/g, '')
+  const suffix = alnumSeed.length >= 6 ? alnumSeed.slice(0, 6) : hashSeedToAlnum(seed)
+  return `player-${suffix}`
+}
+
 export function formatDedicatedServerAddress(
   allocation?: Pick<DedicatedRentalAllocation, 'ip' | 'mcPort'>,
+  service?: Pick<DedicatedRentalServiceRecord, 'hostname'>,
 ): string {
-  if (!allocation?.ip) return ''
-  return allocation.mcPort && allocation.mcPort !== 25565
-    ? `${allocation.ip}:${allocation.mcPort}`
-    : allocation.ip
+  const host = service?.hostname?.trim() || allocation?.ip?.trim()
+  if (!host) return ''
+  return allocation?.mcPort && allocation.mcPort !== 25565
+    ? `${host}:${allocation.mcPort}`
+    : host
 }
 
 export function isDedicatedServerTransitional(stage?: DedicatedRentalAllocationStage): boolean {

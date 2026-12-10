@@ -150,4 +150,48 @@ describe('DedicatedRentalService', () => {
     expect(res.remoteModCount).toBe(1)
     expect(res.bundledModCount).toBe(0)
   })
+
+  it('sends PUT /subdomain when updating dedicated rental subdomain and resolves staging dnsBaseDomain', async () => {
+    const calls: Array<{ url: string; init?: RequestInit }> = []
+    const app = {
+      fetch: vi.fn(async (input: string | URL, init?: RequestInit) => {
+        calls.push({ url: String(input), init })
+        if (String(input).endsWith('/offers')) {
+          return new Response(JSON.stringify({ offers: [] }), { status: 200 })
+        }
+        return new Response(
+          JSON.stringify({
+            serviceId: 'dsvc_1',
+            subdomain: 'my-smp',
+            hostname: 'my-smp.play-staging.xmcl.app',
+          }),
+          { status: 200 },
+        )
+      }),
+      getLogger: () => ({ warn: vi.fn(), log: vi.fn(), error: vi.fn() }),
+      registry: {
+        get: vi.fn().mockResolvedValue({
+          [XMCL_API_ENVIRONMENT_FLIGHT]: 'staging',
+        }),
+      },
+    }
+    const account = {
+      [kXmclSessionAuthorization]: vi.fn(async () => ({
+        accessToken: 'tok',
+        accountId: 'acct_1',
+        tokenType: 'Bearer' as const,
+      })),
+    }
+
+    const svc = new DedicatedRentalService(app as any, account as any)
+    const catalog = await svc.getDedicatedRentalCatalog()
+    expect(catalog.dnsBaseDomain).toBe('play-staging.xmcl.app')
+
+    const updated = await svc.updateDedicatedRentalSubdomain('dsvc_1', ' my-smp ')
+    expect(updated.subdomain).toBe('my-smp')
+    expect(updated.hostname).toBe('my-smp.play-staging.xmcl.app')
+    expect(calls[1].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/subdomain')
+    expect(calls[1].init?.method).toBe('PUT')
+    expect(calls[1].init?.body).toBe(JSON.stringify({ subdomain: 'my-smp' }))
+  })
 })

@@ -22,7 +22,7 @@ export function useInstanceServerLaunch() {
   const port = ref(25565)
   const maxPlayers = ref(20)
   /** Current management target shown by the server tab. */
-  const target = ref<'local' | 'remote'>('local')
+  const target = ref<'local' | 'remote' | 'together'>('local')
 
   let onLaunch: (() => Promise<void> | void) | undefined
   let onKill: (() => void) | undefined
