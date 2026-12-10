@@ -16,6 +16,19 @@
         </v-icon>
       </template>
     </v-list-item>
+    <v-list-item
+      v-if="!isBedrock"
+      role="menuitem"
+      data-testid="instance-auto-repair"
+      :title="t('instanceRepair.title')"
+      @click="showRepairDialog(path)"
+    >
+      <template #prepend>
+        <v-icon size="20">
+          handyman
+        </v-icon>
+      </template>
+    </v-list-item>
     <v-menu
       submenu
       :close-on-content-click="true"
@@ -65,19 +78,6 @@
           <template #prepend>
             <v-icon size="20">
               folder
-            </v-icon>
-          </template>
-        </v-list-item>
-        <v-list-item
-          v-if="!isBedrock"
-          role="menuitem"
-          data-testid="instance-auto-repair"
-          :title="t('instanceRepair.title')"
-          @click="showRepairDialog(path)"
-        >
-          <template #prepend>
-            <v-icon size="20">
-              handyman
             </v-icon>
           </template>
         </v-list-item>

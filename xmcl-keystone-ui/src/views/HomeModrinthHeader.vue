@@ -36,15 +36,6 @@
           @mouseenter="active = true"
           @mouseleave="active = false"
         />
-        <v-btn
-          icon
-          variant="text"
-          data-testid="modrinth-header-settings"
-          :aria-label="t('baseSetting.title', 2)"
-          @click="router.push('/base-setting')"
-        >
-          <v-icon>settings</v-icon>
-        </v-btn>
       </div>
     </div>
 
@@ -75,17 +66,19 @@
         </button>
       </router-link>
       <div class="flex-grow" />
-      <div id="modrinth-header-search-slot" class="mr-2 flex items-center" />
-      <router-view
-        v-slot="{ Component }"
-        name="actions"
-      >
-        <component
-          :is="Component"
-          v-if="showRouteSlots"
-          class="shrink-0"
-        />
-      </router-view>
+      <div class="modrinth-header__right flex items-center gap-2">
+        <div id="modrinth-header-search-slot" class="modrinth-header__search flex items-center" />
+        <router-view
+          v-slot="{ Component }"
+          name="actions"
+        >
+          <component
+            :is="Component"
+            v-if="showRouteSlots"
+            class="modrinth-header__actions shrink-0"
+          />
+        </router-view>
+      </div>
     </nav>
     <router-view
       v-if="showRouteSlots"
@@ -111,7 +104,6 @@ defineProps<{ scrolled?: boolean }>()
 const { instance, name, runtime: version } = injection(kInstance)
 const { versionHeader } = injection(kInstanceVersion)
 const { t } = useI18n()
-const router = useRouter()
 const route = useRoute()
 
 const active = ref(false)
@@ -122,6 +114,7 @@ const items = computed(() => [...versionItems.value, ...playDataItems.value])
 
 const tabs = computed(() => [
   { id: 'overview', to: '/', icon: 'dashboard', label: t('setting.modrinthLayoutOverview') },
+  { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.title', 2) },
   { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
   { id: 'resourcepacks', to: '/resourcepacks', icon: 'texture', label: t('resourcepack.name', 2) },
   { id: 'shaderpacks', to: '/shaderpacks', icon: 'gradient', label: t('shaderPack.name', 2) },
@@ -169,6 +162,36 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 
 .modrinth-header__tabs {
   border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.modrinth-header__right {
+  padding-bottom: 6px;
+}
+
+.modrinth-header__search :deep(.market-search-field) {
+  width: 240px;
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.modrinth-header__search :deep(.v-field) {
+  min-height: 34px;
+  height: 34px;
+}
+
+.modrinth-header__search :deep(.v-field__input) {
+  min-height: 34px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.modrinth-header__actions :deep(.v-btn--icon) {
+  width: 34px;
+  height: 34px;
+}
+
+.modrinth-header__actions :deep(.v-btn--icon .v-icon) {
+  font-size: 20px;
 }
 
 .modrinth-header__tab {
