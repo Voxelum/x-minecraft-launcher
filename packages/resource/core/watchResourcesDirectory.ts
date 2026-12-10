@@ -214,13 +214,7 @@ function createNativeWatcher(
   let closed = false
   let watcher: NodeFSWatcher | undefined
 
-  const handleFileEvent = (filename: string) => {
-    if (closed) return
-    const depth = filename.split(sep).length
-    if (!recursive && depth > 1) return
-    if (filename.endsWith('.txt')) return
-    if (shouldIgnoreFile(filename, domain)) return
-
+  const scheduleStat = (filename: string, attempt: number, delayMs: number) => {
     const existing = pendingTimers.get(filename)
     if (existing) clearTimeout(existing)
 
@@ -245,14 +239,26 @@ function createNativeWatcher(
       } catch (e) {
         if (isSystemError(e) && e.code === 'ENOENT') {
           onResourceRemove(fullPath)
+        } else if (isSystemError(e) && e.code === 'EBUSY' && attempt < 3) {
+          scheduleStat(filename, attempt + 1, delayMs * 2)
         } else if (isSystemError(e) && (e.code === 'EBUSY' || e.code === 'EPERM')) {
           return
         } else if (e) {
           onError(e instanceof Error ? e : Object.assign(new Error(), e))
         }
       }
-    }, 50)
+    }, delayMs)
     pendingTimers.set(filename, timer)
+  }
+
+  const handleFileEvent = (filename: string) => {
+    if (closed) return
+    const depth = filename.split(sep).length
+    if (!recursive && depth > 1) return
+    if (filename.endsWith('.txt')) return
+    if (shouldIgnoreFile(filename, domain)) return
+
+    scheduleStat(filename, 0, 50)
   }
 
   try {
