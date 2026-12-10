@@ -9,10 +9,10 @@
     }"
   >
     <div class="flex flex-grow-0 flex-row items-center justify-center gap-1">
-      <Teleport to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="items" /></Teleport>
+      <Teleport defer to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="items" /></Teleport>
     </div>
     <v-spacer />
-    <Teleport to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
+    <Teleport defer to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
       :clearable="!!curseforgeCategory || !!keyword"
       :value="keyword"
       :placeholder="t('save.search')"

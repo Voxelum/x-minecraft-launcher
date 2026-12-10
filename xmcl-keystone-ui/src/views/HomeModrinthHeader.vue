@@ -156,8 +156,7 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 }
 
 .modrinth-header__extensions {
-  margin: 0 !important;
-  padding: 0 !important;
+  display: none !important;
 }
 
 .modrinth-header__tabs {

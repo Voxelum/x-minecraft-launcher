@@ -6,10 +6,10 @@
       <div
         class="flex flex-grow-0 flex-row items-center justify-center gap-1"
       >
-        <Teleport to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="extensionItems" /></Teleport>
+        <Teleport defer to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="extensionItems" /></Teleport>
       </div>
       <div class="flex-grow" />
-      <Teleport to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
+      <Teleport defer to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
         :clearable="!!curseforgeCategory || modrinthCategories.length > 0 || !!keyword"
         :value="keyword"
         :placeholder="t('resourcepack.searchHint')"

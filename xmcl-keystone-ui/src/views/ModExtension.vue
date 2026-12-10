@@ -2,11 +2,11 @@
   <div class="mb-0 flex flex-col">
     <div class="flex flex-1 flex-grow-0 flex-row items-center justify-center">
       <div class="flex flex-grow-0 flex-row items-center justify-center gap-1">
-        <Teleport to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="extensionItems" /></Teleport>
+        <Teleport defer to="#modrinth-header-meta-slot" :disabled="!modrinthLayout"><AvatarItemList :items="extensionItems" /></Teleport>
       </div>
       <div class="flex-grow" />
       <div class="invisible-scroll flex flex-grow justify-end gap-4 overflow-x-auto">
-        <Teleport to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
+        <Teleport defer to="#modrinth-header-search-slot" :disabled="!modrinthLayout"><MarketTextField
           :clearable="!!curseforgeCategory || modrinthCategories.length > 0 || !!keywordBuffer"
           :value="keywordBuffer"
           :placeholder="t('mod.search') + ' / ' + (source === 'remote' ? t('search.market') : source === 'local' ? t('search.local') : t('search.favorate')) "
