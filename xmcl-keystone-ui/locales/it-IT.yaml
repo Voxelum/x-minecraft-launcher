@@ -2609,6 +2609,11 @@ upstream:
   onlyShowCurrentVersion: Mostra solo la versione corrente di Minecraft
   update: Aggiornare
 user:
+  demo: "Demo"
+  demoHint: "Acquista Minecraft per giocare alla versione completa con questo account Microsoft. Fino ad allora, il gioco si avvierà in modalità Demo."
+  demoSubtitle: "Acquista Minecraft"
+  demoLoginBody: "Questo account Microsoft non possiede Minecraft. Il gioco si avvierà in modalità Demo. Aggiorna il tuo account dopo l'acquisto per sbloccare la versione completa."
+  demoLoginTitle: "Accesso effettuato con account Demo"
   accessToken: Token d'accesso
   authMode: Servizio Autenticazione
   authService: Servizio di autorizzazione

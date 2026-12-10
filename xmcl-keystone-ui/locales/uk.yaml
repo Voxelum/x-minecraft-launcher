@@ -2572,6 +2572,11 @@ upstream:
   onlyShowCurrentVersion: Показувати лише поточну версію Minecraft
   update: Оновити
 user:
+  demo: "Демо"
+  demoHint: "Придбайте Minecraft, щоб грати у повну версію з цим обліковим записом Microsoft. До того часу гра запускатиметься в демо-режимі."
+  demoSubtitle: "Будь ласка, придбайте Minecraft"
+  demoLoginBody: "Цей обліковий запис Microsoft не має придбаного Minecraft. Гра запуститься в демо-режимі. Оновіть акаунт після покупки, щоб відкрити повну версію."
+  demoLoginTitle: "Вхід виконано з демо-акаунтом"
   accessToken: Токен доступу
   authMode: Служба автентифікації
   authService: Служба авторизації

@@ -254,6 +254,7 @@ import {
   AUTHORITY_MOJANG,
   UserException,
   UserServiceKey,
+  isDemoUserProfile,
   isException,
 } from '@xmcl/runtime-api'
 import { Ref, watch } from 'vue'
@@ -549,6 +550,13 @@ const { refresh: onLogin, error } = useRefreshable(async () => {
     isLogining.value = false
   })
   select(profile.id)
+  if (isDemoUserProfile(profile)) {
+    notify({
+      level: 'info',
+      title: t('user.demoLoginTitle'),
+      body: t('user.demoLoginBody'),
+    })
+  }
   emit('login', profile)
 })
 

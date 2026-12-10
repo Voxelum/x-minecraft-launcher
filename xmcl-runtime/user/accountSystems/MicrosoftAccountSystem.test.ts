@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { AUTHORITY_MICROSOFT, UserException } from '@xmcl/runtime-api'
+import { AUTHORITY_DEV, AUTHORITY_MICROSOFT, UserException, isDemoUserProfile } from '@xmcl/runtime-api'
 import { AnyError } from '@xmcl/utils'
 import { MicrosoftAccountSystem } from './MicrosoftAccountSystem'
-import { MicrosoftMinecraftXboxLoginError, SetSkinError } from '@xmcl/user'
+import { MicrosoftMinecraftXboxLoginError, MojangError, ProfileNotFoundError, SetSkinError } from '@xmcl/user'
 import { isAccountSuspendedError, isNetworkError, isUserCanceledError, isExpectedMicrosoftOAuthError, normalizeMicrosoftWebViewLoadError } from './MicrosoftAuthErrors'
 import { toSkinUploadException } from './SkinUploadErrors'
 
@@ -125,5 +125,182 @@ describe('Electron Microsoft WebView load failures', () => {
     const error = Object.assign(new Error('Invalid navigation URL'), { code: 'ERR_INVALID_URL' })
     expect(normalizeMicrosoftWebViewLoadError(error)).toBe(error)
     expect(isExpectedMicrosoftOAuthError(error)).toBe(false)
+  })
+})
+
+function createMicrosoftFlowSystem(options: {
+  getProfile: ReturnType<typeof vi.fn>
+  checkGameOwnership?: ReturnType<typeof vi.fn>
+  fetch?: ReturnType<typeof vi.fn>
+}) {
+  const logger = { log: vi.fn(), warn: vi.fn(), error: vi.fn() }
+  const oauth = {
+    authenticate: vi.fn().mockResolvedValue({
+      result: { accessToken: 'ms-oauth-token', account: { username: 'demo@example.invalid' } },
+      extra: undefined,
+    }),
+  }
+  const authenticator = {
+    acquireXBoxToken: vi.fn().mockResolvedValue({
+      minecraftXstsResponse: {
+        Token: 'mc-xsts-token',
+        DisplayClaims: { xui: [{ uhs: 'uhs-1', xid: 'xid-1' }] },
+      },
+      liveXstsResponse: undefined,
+    }),
+    loginMinecraftWithXBox: vi.fn().mockResolvedValue({
+      access_token: 'mc-access-token',
+      username: 'mc-user-id',
+      expires_in: 86400,
+    }),
+  }
+  const mojangClient = {
+    checkGameOwnership: options.checkGameOwnership ?? vi.fn().mockResolvedValue({ items: [] }),
+    getProfile: options.getProfile,
+  }
+  const tokenStorage = {
+    get: vi.fn().mockResolvedValue('mc-access-token'),
+    put: vi.fn().mockResolvedValue(undefined),
+  }
+  const app = {
+    platform: { os: 'linux' },
+    fetch: options.fetch ?? vi.fn().mockResolvedValue({ ok: true, status: 204 }),
+    emit: vi.fn(),
+  }
+  const account = new MicrosoftAccountSystem(
+    logger,
+    authenticator as any,
+    mojangClient as any,
+    vi.fn().mockResolvedValue(tokenStorage),
+    oauth as any,
+    app as any,
+  )
+  return { account, logger, tokenStorage, app, mojangClient }
+}
+
+describe('MicrosoftAccountSystem demo account login and refresh', () => {
+  it('logs in as a demo account when Minecraft profile is not found', async () => {
+    const { account, logger, tokenStorage } = createMicrosoftFlowSystem({
+      getProfile: vi.fn().mockRejectedValue(new ProfileNotFoundError({ error: 'NOT_FOUND', errorMessage: 'The server has not found anything matching the request URI' })),
+    })
+
+    const profile = await account.login(
+      { authority: AUTHORITY_MICROSOFT, username: 'demo@example.invalid' },
+      new AbortController().signal,
+    )
+
+    expect(profile.authority).toBe(AUTHORITY_MICROSOFT)
+    expect(profile.username).toBe('demo@example.invalid')
+    expect(profile.profiles).toEqual({})
+    expect(profile.selectedProfile).toBe('')
+    expect(isDemoUserProfile(profile)).toBe(true)
+    expect(tokenStorage.put).toHaveBeenCalledWith(profile, 'mc-access-token')
+    expect(logger.warn).toHaveBeenCalledWith(
+      'Microsoft account has no Minecraft game profile; logging in as demo mode',
+      expect.any(ProfileNotFoundError),
+    )
+    expect(logger.error).not.toHaveBeenCalled()
+  })
+
+  it('still fails login on non-NOT_FOUND profile fetch errors', async () => {
+    const serverError = new MojangError({ error: 'INTERNAL_SERVER_ERROR', errorMessage: 'Service unavailable' })
+    const { account } = createMicrosoftFlowSystem({
+      getProfile: vi.fn().mockRejectedValue(serverError),
+    })
+
+    await expect(account.login(
+      { authority: AUTHORITY_MICROSOFT, username: 'demo@example.invalid' },
+      new AbortController().signal,
+    )).rejects.toMatchObject({
+      exception: {
+        type: 'fetchMinecraftProfileFailed',
+        error: 'INTERNAL_SERVER_ERROR',
+      },
+    })
+  })
+
+  it('skips sessionserver join validation when refreshing a valid demo account', async () => {
+    const fetch = vi.fn()
+    const getProfile = vi.fn()
+    const { account } = createMicrosoftFlowSystem({ getProfile, fetch })
+
+    const demoUser = {
+      id: 'https://mc-user-id@api.minecraftservices.com/authentication/login_with_xbox',
+      username: 'demo@example.invalid',
+      invalidated: false,
+      authority: AUTHORITY_MICROSOFT,
+      expiredAt: Date.now() + 3600_000,
+      profiles: {},
+      selectedProfile: '',
+    }
+
+    const refreshed = await account.refresh(demoUser, new AbortController().signal, { validate: true })
+    expect(fetch).not.toHaveBeenCalled()
+    expect(getProfile).not.toHaveBeenCalled()
+    expect(isDemoUserProfile(refreshed)).toBe(true)
+  })
+
+  it('upgrades a demo account to a full profile when force-refreshed after purchase', async () => {
+    const { account } = createMicrosoftFlowSystem({
+      getProfile: vi.fn().mockResolvedValue({
+        id: '1234567890abcdef',
+        name: 'NewPlayer',
+        skins: [{ state: 'ACTIVE', url: 'https://textures.minecraft.net/skin.png', variant: 'CLASSIC' }],
+        capes: [],
+      }),
+    })
+
+    const demoUser = {
+      id: 'https://mc-user-id@api.minecraftservices.com/authentication/login_with_xbox',
+      username: 'demo@example.invalid',
+      invalidated: false,
+      authority: AUTHORITY_MICROSOFT,
+      expiredAt: Date.now() + 3600_000,
+      profiles: {},
+      selectedProfile: '',
+    }
+
+    const refreshed = await account.refresh(demoUser, new AbortController().signal, { force: true })
+    expect(refreshed.selectedProfile).toBe('1234567890abcdef')
+    expect(refreshed.profiles['1234567890abcdef']?.name).toBe('NewPlayer')
+    expect(isDemoUserProfile(refreshed)).toBe(false)
+  })
+})
+
+describe('isDemoUserProfile', () => {
+  it('classifies empty user and profileless Microsoft user as demo, but not full Microsoft or offline users', () => {
+    expect(isDemoUserProfile({
+      id: '',
+      username: '',
+      authority: '',
+      selectedProfile: '',
+      profiles: {},
+    })).toBe(true)
+
+    expect(isDemoUserProfile({
+      id: 'ms-id',
+      username: 'demo@example.invalid',
+      authority: AUTHORITY_MICROSOFT,
+      selectedProfile: '',
+      profiles: {},
+    })).toBe(true)
+
+    expect(isDemoUserProfile({
+      id: 'ms-id',
+      username: 'paid@example.invalid',
+      authority: AUTHORITY_MICROSOFT,
+      selectedProfile: 'uuid-1',
+      profiles: {
+        'uuid-1': { id: 'uuid-1', name: 'PaidPlayer', textures: { SKIN: { url: '' } } },
+      },
+    })).toBe(false)
+
+    expect(isDemoUserProfile({
+      id: 'offline-id',
+      username: 'OfflinePlayer',
+      authority: AUTHORITY_DEV,
+      selectedProfile: '',
+      profiles: {},
+    })).toBe(false)
   })
 })

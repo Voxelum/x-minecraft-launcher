@@ -2672,6 +2672,11 @@ upstream:
   onlyShowCurrentVersion: केवलम् वर्तमानं माइनक्राफ्ट् संस्करणं दर्शयतु
   update: नवीकरोतु
 user:
+  demo: "प्रदर्शनम्"
+  demoHint: "अनेन Microsoft खातेन पूर्णसंस्करणं क्रीडितुं Minecraft क्रीणीत। तावत् क्रीडा प्रदर्शनविधौ आरप्स्यते।"
+  demoSubtitle: "कृपया Minecraft क्रीणीत"
+  demoLoginBody: "अस्मिन् Microsoft खाते Minecraft नास्ति। क्रीडा प्रदर्शनविधौ आरप्स्यते। क्रयणानन्तरं पूर्णसंस्करणाय खातं नवीकुरुत।"
+  demoLoginTitle: "प्रदर्शनखातेन प्रवेशः कृतः"
   accessToken: प्रवेशप्रतीकम् (Access Token)
   authMode: प्रमाणीकरणसेवा
   authService: प्रमाणीकरणसेवा

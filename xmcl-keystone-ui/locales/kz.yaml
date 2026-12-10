@@ -2562,6 +2562,11 @@ upstream:
   onlyShowCurrentVersion: Тек ағымдағы Minecraft нұсқасын көрсету
   update: Жаңарту
 user:
+  demo: "Демо"
+  demoHint: "Осы Microsoft тіркелгісімен толық нұсқаны ойнау үшін Minecraft сатып алыңыз. Оған дейін ойын Демо режимінде іске қосылады."
+  demoSubtitle: "Minecraft сатып алыңыз"
+  demoLoginBody: "Бұл Microsoft тіркелгісінде Minecraft сатып алынбаған. Ойын Демо режимінде іске қосылады. Сатып алғаннан кейін толық нұсқаны ашу үшін тіркелгіні жаңартыңыз."
+  demoLoginTitle: "Демо тіркелгімен кірдіңіз"
   accessToken: Кіру токені
   authMode: Аутентификация қызметі
   authService: Авторизация қызметі

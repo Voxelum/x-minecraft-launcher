@@ -2619,6 +2619,11 @@ upstream:
   onlyShowCurrentVersion: Csak az aktuális Minecraft verzió megjelenítése
   update: Frissítés
 user:
+  demo: "Demó"
+  demoHint: "Vásárold meg a Minecraftot, hogy ezzel a Microsoft-fiókkal a teljes verziót játszhasd. Addig a játék Demó módban indul el."
+  demoSubtitle: "Kérjük, vásárold meg a Minecraftot"
+  demoLoginBody: "Ez a Microsoft-fiók nem rendelkezik Minecrafttal. A játék Demó módban indul el. Vásárlás után frissítsd a fiókodat a teljes verzió feloldásához."
+  demoLoginTitle: "Bejelentkezve Demó fiókkal"
   accessToken: Hozzáférési token
   authMode: Auth szolgáltatás
   authService: Szolgáltatás engedélyezése

@@ -2674,6 +2674,11 @@ upstream:
   onlyShowCurrentVersion: শুধুমাত্র বর্তমান মাইনক্রাফ্ট সংস্করণ দেখান
   update: আপডেট
 user:
+  demo: "ডেমো"
+  demoHint: "এই Microsoft অ্যাকাউন্ট দিয়ে সম্পূর্ণ সংস্করণ খেলতে Minecraft কিনুন। ততক্ষণ পর্যন্ত গেমটি ডেমো মোডে চালু হবে।"
+  demoSubtitle: "অনুগ্রহ করে Minecraft কিনুন"
+  demoLoginBody: "এই Microsoft অ্যাকাউন্টে Minecraft কেনা নেই। গেমটি ডেমো মোডে চালু হবে। কেনার পর সম্পূর্ণ সংস্করণ পেতে অ্যাকাউন্ট রিফ্রেশ করুন।"
+  demoLoginTitle: "ডেমো অ্যাকাউন্টে সাইন ইন করা হয়েছে"
   accessToken: অ্যাক্সেস টোকেন
   authMode: প্রমাণীকরণ পরিষেবা
   authService: অনুমোদন পরিষেবা
