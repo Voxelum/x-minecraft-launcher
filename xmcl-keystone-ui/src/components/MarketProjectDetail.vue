@@ -194,7 +194,7 @@
               {{ !hasInstalledVersion ? t('shared.install') : t('modInstall.switch') }}
             </v-btn>
             <div
-              v-if="!selectedInstalled"
+              v-if="!selectedInstalled && (versions.length > 0 || (supportedVersions && supportedVersions.length > 0))"
               class="v-card border-transparent bg-transparent!"
               :class="{ 'theme--dark': isDark, 'theme--light': !isDark }"
             >
@@ -286,19 +286,24 @@
       </div>
     </div>
 
-    <div v-roving-tabindex role="tablist" class="px-4 py-2">
+    <div
+      v-if="$slots.tabs || hasMultipleTabs"
+      v-roving-tabindex
+      role="tablist"
+      class="px-4 py-2"
+    >
       <slot name="tabs">
         <v-tabs v-model="tab" density="comfortable" hide-slider class="detail-tabs">
           <v-tab :value="0" class="detail-tab">
             <v-icon start size="16">description</v-icon>
             {{ t('modrinth.description') }}
           </v-tab>
-          <v-tab v-if="props.detail?.galleries?.length" :value="1" class="detail-tab">
+          <v-tab v-if="hasGalleryTab" :value="1" class="detail-tab">
             <v-icon start size="16">photo_library</v-icon>
             {{ t('modrinth.gallery') }}
           </v-tab>
           <v-tab
-            v-if="(versions.length > 0 || tab === 2) && !noVersion"
+            v-if="hasVersionsTab"
             :value="2"
             class="detail-tab"
           >
@@ -947,6 +952,9 @@ export interface ProjectDetail {
   archived?: boolean
 }
 const tab = ref(props.versionsRequest ? 2 : 0)
+const hasGalleryTab = computed(() => Boolean(props.detail?.galleries?.length))
+const hasVersionsTab = computed(() => (props.versions.length > 0 || tab.value === 2) && !props.noVersion)
+const hasMultipleTabs = computed(() => hasGalleryTab.value || hasVersionsTab.value)
 watch(
   () => props.versionsRequest,
   (request) => {

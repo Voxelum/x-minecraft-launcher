@@ -28,14 +28,14 @@ const emit = defineEmits<{
 
 const versions = computed(() => {
   const files = props.files
-  const all: ProjectVersion[] = files.filter(f => f.forge).map((f) => {
+  const all: ProjectVersion[] = files.map((f) => {
     const installed = props.installed.some(i => i.path === f.path)
     const version: ProjectVersion = {
       id: f.path,
       name: f.fileName,
       version: f.version,
       downloadCount: 0,
-      installed: props.installed.some(i => i.path === f.path),
+      installed,
       loaders: f.modLoaders,
       minecraftVersion: isModFile(f) ? getModMinecraftVersion(f) : undefined,
       type: 'release',
@@ -47,17 +47,13 @@ const versions = computed(() => {
 })
 
 const installedVersions = computed(() => {
-  const ver = props.mod.installed.map(v => versions.value.find(f => f.id === v.modId)).filter((v): v is ProjectVersion => !!v)
+  const ver = props.mod.installed.map(v => versions.value.find(f => f.id === v.path)).filter((v): v is ProjectVersion => !!v)
   return ver
 })
 const selectedVersion = shallowRef(installedVersions.value[0] ?? versions.value[0])
 provide('selectedVersion', selectedVersion)
-watch(installedVersions, (v) => {
-  if (v) {
-    selectedVersion.value = installedVersions.value[0]
-  } else {
-    selectedVersion.value = versions.value[0]
-  }
+watch([installedVersions, versions], ([installedVers, allVers]) => {
+  selectedVersion.value = installedVers[0] ?? allVers[0]
 })
 
 const { t } = useI18n()
