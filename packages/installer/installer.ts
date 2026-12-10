@@ -86,13 +86,15 @@ export async function diagnoseServerInstallation(
   options: DiagnoseOptions = {},
 ): Promise<InstallIssue | undefined> {
   const issue: InstallIssue = {}
+  const vanillaServerJar = minecraft.getVersionJar(version.minecraftVersion, 'server')
   const jarPath = version.jar
     ? minecraft.getLibraryByPath(version.jar)
-    : minecraft.getVersionJar(version.minecraftVersion, 'server')
+    : vanillaServerJar
+  const isVanillaServerJar = jarPath === vanillaServerJar
   const jarIssue = await diagnoseFile(
     {
       file: jarPath,
-      expectedChecksum: baseVersion.downloads.server?.sha1 ?? '',
+      expectedChecksum: isVanillaServerJar ? (baseVersion.downloads.server?.sha1 ?? '') : '',
       role: 'minecraftServerJar',
       hint: 'Reinstall the server version.',
     },

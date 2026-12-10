@@ -204,7 +204,7 @@ export class VersionService extends StatefulService<LocalVersions> implements IV
           }
         }
         const [existed] = Object.entries(resolved).filter(([_, v]) => !!v)
-        type = existed?.[0] as any
+        type = (existed?.[0] as any) ?? 'vanilla'
         minecraft = profile.minecraftVersion
         version = existed?.[1]
       }

@@ -122,20 +122,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
   }
 
   async generateServerOptions(options: LaunchOptions, version: ResolvedServerVersion) {
-    let javaPath = options.java
-
-    if (javaPath.endsWith('java.exe')) {
-      // use javaw.exe if javaw exists and has permission to execute
-      const javawPath = javaPath.substring(0, javaPath.length - 4) + 'w.exe'
-      if (await this.#isValidAndExeucatable(javawPath)) {
-        javaPath = javawPath
-      }
-    } else if (javaPath.endsWith('java')) {
-      const javawPath = javaPath + 'w'
-      if (await this.#isValidAndExeucatable(javawPath)) {
-        javaPath = javawPath
-      }
-    }
+    const javaPath = options.java
 
     const yggdrasilAgent = options.yggdrasilAgent
 
@@ -152,11 +139,14 @@ export class LaunchService extends AbstractService implements ILaunchService {
       mcArgs.push(...options.mcOptions)
     }
 
-    const mc = MinecraftFolder.from(options.gameDirectory)
-    const classPath = [
-      ...version.libraries.filter((lib) => !lib.isNative).map((lib) => mc.getLibraryByPath(lib.download.path)),
-      mc.getVersionJar(version.minecraftVersion, 'server'),
-    ]
+    const mc = MinecraftFolder.from(this.getPath())
+    const classPath = version.libraries
+      .filter((lib) => !lib.isNative)
+      .map((lib) => mc.getLibraryByPath(lib.download.path))
+    const usesModulePath = jvmArgs.some((arg) => arg === '-p' || arg === '--module-path')
+    if (!version.jar && version.mainClass && !usesModulePath) {
+      classPath.push(mc.getVersionJar(version.minecraftVersion, 'server'))
+    }
     const prepend = normalizeCommandLine(options.prependCommand)
 
     /**
@@ -175,6 +165,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
       extraExecOption: {
         shell: prepend && prepend.length > 0,
         detached: true,
+        windowsHide: true,
         cwd: minecraftFolder.getPath('server'),
         env: { ...process.env, ...options.env },
       },
@@ -505,6 +496,9 @@ export class LaunchService extends AbstractService implements ILaunchService {
         this.log('Launching server with these option...')
         this.log(JSON.stringify(launchOptions, (k, v) => (k === 'accessToken' ? '***' : v), 2))
         const serverOptions = launchOptions
+        if (typeof serverOptions.extraExecOption?.cwd === 'string') {
+          await ensureDir(serverOptions.extraExecOption.cwd)
+        }
         spawnProcess = () => this.#track(() => launchServer(serverOptions), 'spawn_process')
       }
 
@@ -744,6 +738,28 @@ export class LaunchService extends AbstractService implements ILaunchService {
         }
       }
     }
+  }
+
+  async sendServerCommand(pid: number, command: string): Promise<boolean> {
+    const process = this.processes[pid]
+    if (!process || process.side !== 'server') {
+      return false
+    }
+    const stdin = process.process.stdin
+    if (!stdin || stdin.destroyed || !stdin.writable) {
+      return false
+    }
+    const line = command.endsWith('\n') ? command : `${command}\n`
+    return await new Promise<boolean>((resolve) => {
+      stdin.write(line, (err) => {
+        if (err) {
+          this.warn(`Failed to write server command to pid ${pid}: ${err.message}`)
+          resolve(false)
+        } else {
+          resolve(true)
+        }
+      })
+    })
   }
 
   /**

@@ -3,6 +3,7 @@
     <div class="flex flex-col gap-5" data-testid="server-shared-settings">
       <v-alert
         v-if="error"
+        data-testid="server-launch-error"
         type="error"
         variant="tonal"
         density="compact"
@@ -25,6 +26,7 @@
       >
         <v-checkbox
           v-model="isAcceptEula"
+          data-testid="server-eula-checkbox"
           density="compact"
           hide-details
           class="flex-shrink-0"
@@ -71,7 +73,8 @@
             hide-details
           />
           <v-text-field
-            v-model="port"
+            v-model.number="port"
+            data-testid="server-prop-port"
             :label="t('server.port')"
             variant="outlined"
             density="compact"
@@ -79,7 +82,8 @@
             hide-details
           />
           <v-text-field
-            v-model="maxPlayers"
+            v-model.number="maxPlayers"
+            data-testid="server-prop-max-players"
             :label="t('server.maxPlayers')"
             variant="outlined"
             density="compact"
@@ -296,6 +300,30 @@
           <div v-if="targetLogLines.length === 0" class="opacity-50">{{ t('server.logWaiting') }}</div>
           <div v-for="(line, index) in targetLogLines" :key="index">{{ line }}</div>
         </div>
+        <div
+          v-if="target === 'local' && !localServiceEnabled"
+          class="mt-2 flex items-center gap-2"
+        >
+          <v-text-field
+            v-model="consoleCommand"
+            data-testid="server-console-input"
+            variant="outlined"
+            density="compact"
+            hide-details
+            :disabled="!isServerRunning"
+            placeholder="help / list / op <player> / stop"
+            @keyup.enter="onSendConsoleCommand"
+          />
+          <v-btn
+            data-testid="server-console-send"
+            color="primary"
+            variant="tonal"
+            :disabled="!isServerRunning || !consoleCommand.trim()"
+            @click="onSendConsoleCommand"
+          >
+            {{ t('friends.send') }}
+          </v-btn>
+        </div>
       </section>
     </div>
   </SettingCard>
@@ -428,6 +456,20 @@ function onServerExit(event: { pid: number; code?: number; signal?: string }) {
   localLogLines.value.push(`[XMCL] Server process exited (${event.code ?? event.signal ?? 'unknown'}).`)
 }
 
+const consoleCommand = ref('')
+async function onSendConsoleCommand() {
+  const cmd = consoleCommand.value.trim()
+  if (!cmd || !isServerRunning.value) return
+  const serverProcess = gameProcesses.value.find(p => p.side === 'server')
+  const pid = serverProcess?.pid ?? serverPids.values().next().value
+  if (typeof pid !== 'number') return
+  const ok = await launchService.sendServerCommand(pid, cmd)
+  if (ok) {
+    localLogLines.value = localLogLines.value.concat(`> ${cmd}`).slice(-2000)
+    consoleCommand.value = ''
+  }
+}
+
 async function loadLocalLog() {
   const instancePath = path.value
   const content = await getServerLogContent(instancePath, 'latest.log').catch(() => '')
@@ -468,10 +510,14 @@ if (target === 'local') {
         return
       }
       if (!localServiceEnabled.value) return onPlay()
-      await prepareServer()
-      const result = await serverService.start(path.value, 'local')
-      if (!result.ok) throw new Error(result.message || 'Failed to start Windows service.')
-      await refreshLocalServiceStatus()
+      try {
+        await prepareServer()
+        const result = await serverService.start(path.value, 'local')
+        if (!result.ok) throw new Error(result.message || 'Failed to start Windows service.')
+        await refreshLocalServiceStatus()
+      } catch (e) {
+        error.value = e
+      }
     },
     kill: onKill,
   })
@@ -555,7 +601,7 @@ async function refresh() {
     getEULA(path.value),
   ])
   const p = properties
-  const parsedPort = parseInt(p.port, 10)
+  const parsedPort = parseInt(p['server-port'] ?? p.port, 10)
   port.value = isNaN(parsedPort) ? 25565 : parsedPort
   motd.value = p.motd || 'A Minecraft Server'
   const parsedMaxPlayers = parseInt(p['max-players'], 10)
@@ -574,18 +620,28 @@ async function refresh() {
 let lastPath = ''
 const initialized = ref(false)
 async function init() {
-  if (lastPath === path.value) {
+  const currentPath = path.value
+  if (lastPath === currentPath) {
     serverModsLocked.value = serverModsDetected.value
     return
   }
   initialized.value = false
-  lastPath = path.value
+  localLogLines.value = []
+  logRemainders.clear()
+  error.value = undefined
+  errorTitle.value = ''
+  errorDescription.value = ''
   revalidate()
   await refresh()
+  if (path.value !== currentPath) return
+  if (target === 'local') {
+    loadLocalLog()
+  }
   loadingSelectedMods.value = true
   selectNone()
   // Existing server mods are authoritative until the user explicitly unlocks the list.
-  await getServerInstanceMods(path.value).then((mods) => {
+  await getServerInstanceMods(currentPath).then((mods) => {
+    if (path.value !== currentPath) return
     const all = enabled.value
     serverModsDetected.value = mods.length > 0
     const desiredMods = instance.value.serverConfig?.mods
@@ -599,6 +655,7 @@ async function init() {
       serverModsLocked.value = false
       selectedMods.value = getFitsMods()
     }
+    lastPath = currentPath
   }).finally(() => {
     loadingSelectedMods.value = false
   })
@@ -672,7 +729,7 @@ function getSide(mod: ModFile) {
   const side = sides.value[mod.hash]
   if (!side) return '?'
   if (side === 'CLIENT') return t('shared.client')
-  if (side === 'SERVER') return t('shared.client') + '/' + t('shared.server')
+  if (side === 'SERVER') return t('shared.server')
   return t('shared.client') + '/' + t('shared.server')
 }
 
@@ -830,7 +887,7 @@ async function applyLocalConfiguration(action?: RendererActionScope) {
   await persistDesiredConfiguration(action)
   await runInRendererAction(action, () => setEULA(instPath, isAcceptEula.value))
   await runInRendererAction(action, () => setServerProperties(instPath, {
-    port: _port ?? 25565,
+    'server-port': _port ?? 25565,
     motd: _motd || 'A Minecraft Server',
     'max-players': _maxPlayers ?? 20,
     'online-mode': _onlineMode ?? false,
@@ -843,7 +900,7 @@ async function applyConfiguration(action?: RendererActionScope) {
   await runInRendererAction(action, () => remote.writeRemoteFile('eula.txt', `#By agreeing to the Minecraft EULA.\neula=${isAcceptEula.value}\n`))
   await runInRendererAction(action, () => remote.writeRemoteFile('server.properties', stringifyServerProperties({
     ...original,
-    port: port.value ?? 25565,
+    'server-port': port.value ?? 25565,
     motd: motd.value || 'A Minecraft Server',
     'max-players': maxPlayers.value ?? 20,
     'online-mode': onlineMode.value ?? false,
@@ -894,7 +951,7 @@ useGamepadAction('X', {
       triggerEulaShake()
       return
     }
-    onPlay()
+    serverLaunch.launchServer()
   },
 })
 </script>
