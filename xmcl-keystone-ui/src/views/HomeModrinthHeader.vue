@@ -161,11 +161,12 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 }
 
 .modrinth-header__tabs {
+  min-height: 44px;
   border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
 
 .modrinth-header__right {
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 
 .modrinth-header__search :deep(.market-search-field) {
