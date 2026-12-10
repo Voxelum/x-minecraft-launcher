@@ -62,18 +62,36 @@
               />
             </template>
 
-            <v-list-item-title class="text-sm font-semibold truncate">
-              {{ entry.profile?.name || entry.user.username }}
+            <v-list-item-title class="text-sm font-semibold truncate flex items-center gap-1.5">
+              <span class="truncate">{{ entry.profile?.name || entry.user.username }}</span>
+              <v-chip
+                v-if="isDemoUserProfile(entry.user)"
+                size="x-small"
+                color="warning"
+                variant="tonal"
+                class="flex-shrink-0"
+                :title="t('user.demoHint')"
+              >
+                {{ t('user.demo') }}
+              </v-chip>
             </v-list-item-title>
 
             <v-list-item-subtitle
               class="text-xs truncate"
-              :class="isUserExpired(entry.user) ? 'text-error font-medium' : 'opacity-60'"
+              :class="
+                isDemoUserProfile(entry.user)
+                  ? 'text-warning'
+                  : isUserExpired(entry.user)
+                    ? 'text-error font-medium'
+                    : 'opacity-60'
+              "
             >
               {{
-                isUserExpired(entry.user)
-                  ? t('user.tokenExpired')
-                  : getAuthorityName(entry.user.authority)
+                isDemoUserProfile(entry.user)
+                  ? t('user.demoSubtitle')
+                  : isUserExpired(entry.user)
+                    ? t('user.tokenExpired')
+                    : getAuthorityName(entry.user.authority)
               }}
             </v-list-item-subtitle>
 
@@ -130,6 +148,7 @@ import {
   GameProfileAndTexture,
   UserProfile,
   UserServiceKey,
+  isDemoUserProfile,
 } from '@xmcl/runtime-api'
 import { computed, nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'

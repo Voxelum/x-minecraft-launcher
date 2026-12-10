@@ -2771,6 +2771,11 @@ upstream:
   onlyShowCurrentVersion: Chỉ hiển thị phiên bản Minecraft hiện tại
   update: Cập nhật
 user:
+  demo: "Dùng thử"
+  demoHint: "Hãy mua Minecraft để chơi bản đầy đủ bằng tài khoản Microsoft này. Trước đó, trò chơi sẽ khởi chạy ở chế độ Demo."
+  demoSubtitle: "Vui lòng mua Minecraft"
+  demoLoginBody: "Tài khoản Microsoft này chưa sở hữu Minecraft. Trò chơi sẽ khởi chạy ở chế độ Demo. Hãy làm mới tài khoản sau khi mua để mở khóa bản đầy đủ."
+  demoLoginTitle: "Đã đăng nhập bằng tài khoản dùng thử"
   accessToken: Mã truy cập
   authMode: Dịch vụ xác thực
   authService: Dịch vụ ủy quyền

@@ -1,8 +1,16 @@
+import { AUTHORITY_MICROSOFT } from '../util/authority'
 import { GameProfileAndTexture, UserProfile } from './user.schema'
 
 export interface UserGameProfile extends Omit<UserProfile, 'profiles'>, GameProfileAndTexture {
   userId: string
   id: string
+}
+
+export function isDemoUserProfile(user?: Pick<UserProfile, 'id' | 'username' | 'authority' | 'selectedProfile' | 'profiles'>): boolean {
+  if (!user) return true
+  if (!user.id && !user.selectedProfile && !user.username) return true
+  if (user.authority === AUTHORITY_MICROSOFT && !user.profiles?.[user.selectedProfile]) return true
+  return false
 }
 
 export const EMPTY_USER = Object.freeze({ id: '', username: '', profileService: '', authService: '', accessToken: '', profiles: [], properties: {} })

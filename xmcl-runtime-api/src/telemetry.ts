@@ -42,6 +42,7 @@ export interface RendererEventTelemetry {
 export interface RendererTelemetryChannel {
   trackEvent(event: RendererEventTelemetry): Promise<void>
   trackException(exception: RendererExceptionTelemetry): Promise<void>
+  trackEvent?(event: RendererEventTelemetry): Promise<void>
   flush(): Promise<void>
   startAction(action: RendererActionStart): Promise<RendererActionContext | undefined>
   endAction(action: RendererActionEnd): Promise<boolean>

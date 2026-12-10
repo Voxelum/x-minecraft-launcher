@@ -2031,6 +2031,11 @@ upstream:
   onlyShowCurrentVersion: Показывать только текущую версию Minecraft
   update: Обновить
 user:
+  demo: "Демо"
+  demoHint: "Купите Minecraft, чтобы играть в полную версию с этой учётной записью Microsoft. До тех пор игра будет запускаться в демо-режиме."
+  demoSubtitle: "Пожалуйста, купите Minecraft"
+  demoLoginBody: "У этой учётной записи Microsoft нет купленного Minecraft. Игра запустится в демо-режиме. Обновите аккаунт после покупки, чтобы открыть полную версию."
+  demoLoginTitle: "Вход выполнен в демо-аккаунт"
   accessToken: Токен доступа
   authMode: Сервис аутентификации
   authService: Сервис авторизации

@@ -2771,6 +2771,11 @@ upstream:
   onlyShowCurrentVersion: Only Show Current Minecraft Version
   update: Update
 user:
+  demo: "Demo"
+  demoHint: "Purchase Minecraft to play the full version with this Microsoft account. Until then, the game will launch in Demo mode."
+  demoSubtitle: "Please purchase Minecraft"
+  demoLoginBody: "This Microsoft account does not own Minecraft. The game will launch in Demo mode. Refresh your account after purchasing to unlock the full version."
+  demoLoginTitle: "Signed in with Demo Account"
   accessToken: Access Token
   authMode: Auth Service
   authService: Authorize Service

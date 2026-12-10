@@ -2679,6 +2679,11 @@ upstream:
   onlyShowCurrentVersion: عرض إصدار Minecraft الحالي فقط
   update: تحديث
 user:
+  demo: "تجريبي"
+  demoHint: "اشترِ Minecraft للعب النسخة الكاملة باستخدام حساب Microsoft هذا. وحتى ذلك الحين، ستعمل اللعبة في الوضع التجريبي."
+  demoSubtitle: "يرجى شراء Minecraft"
+  demoLoginBody: "حساب Microsoft هذا لا يمتلك Minecraft. ستعمل اللعبة في الوضع التجريبي. قم بتحديث حسابك بعد الشراء لفتح النسخة الكاملة."
+  demoLoginTitle: "تم تسجيل الدخول بحساب تجريبي"
   accessToken: رمز الوصول
   authMode: خدمة المصادقة
   authService: تفويض الخدمة

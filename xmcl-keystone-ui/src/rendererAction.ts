@@ -1,3 +1,4 @@
+import { uiJourney } from './uiJourney'
 import type {
   RendererActionContext,
   RendererActionEnd,
@@ -66,6 +67,9 @@ export async function withRendererAction<T>(
   operation: (action: RendererActionScope) => Promise<T>,
   attributes?: Record<string, RendererTelemetryAttribute>,
 ): Promise<T> {
+  if (enabled) {
+    uiJourney.recordAction(name)
+  }
   let actionContext: RendererActionContext | undefined
   try {
     actionContext = enabled ? await rendererTelemetry.startAction({ name, attributes }) : undefined

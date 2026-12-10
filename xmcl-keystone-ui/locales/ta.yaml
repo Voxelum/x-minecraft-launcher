@@ -2771,6 +2771,11 @@ upstream:
   onlyShowCurrentVersion: தற்போதைய மைன்கிராஃப்ட் பதிப்பை மட்டும் காட்டு
   update: புதுப்பி
 user:
+  demo: "டெமோ"
+  demoHint: "இந்த Microsoft கணக்கில் முழு பதிப்பை விளையாட Minecraft வாங்கவும். அதுவரை விளையாட்டு டெமோ பயன்முறையில் தொடங்கும்."
+  demoSubtitle: "தயவுசெய்து Minecraft வாங்கவும்"
+  demoLoginBody: "இந்த Microsoft கணக்கில் Minecraft இல்லை. விளையாட்டு டெமோ பயன்முறையில் தொடங்கும். வாங்கிய பிறகு முழு பதிப்பைப் பெற கணக்கைப் புதுப்பிக்கவும்."
+  demoLoginTitle: "டெமோ கணக்கில் உள்நுழைந்தது"
   accessToken: அணுகல் டோக்கன்
   authMode: அங்கீகார சேவை
   authService: அங்கீகரிக்கும் சேவை

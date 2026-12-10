@@ -38,6 +38,7 @@ import {
   trackCompletedSpan,
 } from '~/infra'
 import { takeCompletedMigrationTelemetry } from '~/app/migrate'
+import { InstanceService } from '~/instance'
 import { LaunchService } from '~/launch'
 import { createPostprocessTelemetryTracker } from '~/install/postprocessTelemetry'
 import { kResourceDatabaseTelemetry, kResourceManager } from '~/resource'
@@ -45,7 +46,7 @@ import { kSettings } from '~/settings'
 import { UserService } from '~/user'
 import { XmclAccountService } from '~/xmclAccount'
 import { ErrorDiagnose } from '../errors/ErrorDiagnose'
-import { getMinecraftExitTelemetry, getMinecraftStartTelemetry } from '../launchTelemetry'
+import { getCountBucket, getMinecraftExitTelemetry, getMinecraftStartTelemetry } from '../launchTelemetry'
 import { setupResourceTelemetryClient } from '../telemetry_resource'
 import {
   AGENT_SUCCESS_SAMPLE_RATE,
@@ -150,6 +151,20 @@ export const pluginTelemetry: LauncherAppPlugin = async (app) => {
       })
     },
   )
+  app.controller.handle('renderer-telemetry-event', (_, payload: RendererEventTelemetry) => {
+    if (!payload || typeof payload.name !== 'string' || !/^[a-z0-9_.-]{1,64}$/i.test(payload.name)) {
+      throw new TypeError('Invalid renderer event telemetry payload')
+    }
+    runtimeTelemetry.trackEvent({
+      name: payload.name,
+      properties: {
+        ...payload.properties,
+        'xmcl.client.type': 'Browser',
+        'xmcl.telemetry.origin': 'renderer',
+      },
+      measurements: payload.measurements,
+    })
+  })
   app.controller.handle('renderer-telemetry-flush', async () => {
     await Promise.all([traceProvider.forceFlush(), logProvider.forceFlush()])
   })
@@ -271,10 +286,20 @@ export const pluginTelemetry: LauncherAppPlugin = async (app) => {
     }
     settings.subscribe('disableTelemetrySet', updateTelemetryEnabled)
     if (!settings.disableTelemetry) {
+      let instanceCountBucket = 'unknown'
+      try {
+        const instanceService = await app.registry.get(InstanceService)
+        const state = await instanceService.getSharedInstancesState()
+        instanceCountBucket = getCountBucket(state.instances.length)
+      } catch {
+        // InstanceService may not be ready in minimal/test environments
+      }
       runtimeTelemetry.trackEvent({
         name: 'app-start',
         properties: {
           isNewClient,
+          instanceCountBucket,
+          hasCustomApiSets: Boolean(settings.apiSetsPreference),
         },
         measurements: {
           uptimeMs: process.uptime() * 1_000,
@@ -350,7 +375,7 @@ export const pluginTelemetry: LauncherAppPlugin = async (app) => {
         name: payload.name,
         properties: payload.properties,
         measurements: payload.measurements,
-        operationId: String(payload.properties.authAttemptId),
+        operationId: payload.properties.authAttemptId ? String(payload.properties.authAttemptId) : undefined,
         operationName: 'microsoft-auth',
       })
     })

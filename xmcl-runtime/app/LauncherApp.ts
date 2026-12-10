@@ -31,7 +31,7 @@ import { kSettings } from '~/settings'
 export const LauncherAppKey: InjectionKey<LauncherApp> = Symbol('LauncherAppKey')
 
 export interface MicrosoftAuthTelemetryEvent {
-  name: 'microsoft-auth-start' | 'microsoft-auth-broker-result' | 'microsoft-auth-webview-result' | 'microsoft-auth-complete'
+  name: 'microsoft-auth-start' | 'microsoft-auth-broker-result' | 'microsoft-auth-webview-result' | 'microsoft-auth-complete' | 'microsoft-auth-profile-failed'
   properties: Record<string, string | number | boolean>
   measurements?: Record<string, number>
 }

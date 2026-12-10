@@ -53,6 +53,7 @@ function setup() {
       }),
     },
     '@/composables/notifier': { useNotifier: () => ({ notify }) },
+    '@/uiJourney': { uiJourney: { recordAction: vi.fn() } },
     '../composables/login': {
       useAccountSystemHistory: () => ({
         authority: Vue.ref(RuntimeApi.AUTHORITY_MICROSOFT),
