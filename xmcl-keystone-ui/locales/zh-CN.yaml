@@ -1574,6 +1574,13 @@ multiplayer:
   updateSharedInstanceDescription: 房主分享的模组与 {instance} 不一致。是否先将该实例更新为与房主一致再启动？被替换的文件会自动备份。
   updateSharedInstanceTitle: 更新共享实例？
   waitingForMaster: 正在等待房间主控重新连接
+  subscriptionsTitle: 我的订阅
+  notSubscribed: 未订阅
+  openP2p: 前往 P2P 联机
+  openServers: 前往服务器
+  billingServersCount: 已开启 {count} 台
+  billingServersMonthlySpend: 每月基础费用 {amount} + 按运行小时计费
+  billingServersNone: 暂未开启云端服务器。
 myStuff: 个人中心
 migrateMinecraft:
   name: 迁移 Minecraft 文件
@@ -3366,6 +3373,13 @@ dedicatedServer:
   previewBadge: "预览"
   description: "游玩时按需启动云端服务器，停服后自动校验并归档存档、释放主机并停止小时计费。"
   availableOffers: "可用方案"
+  myServers: "我的服务器"
+  railSummaryTitle: "服务器概览"
+  railActiveCount: "运行中"
+  railRunningRatio: "{running} / {total} 台"
+  railMonthlyBase: "每月基础费用"
+  railRunningHourly: "当前运行费率"
+  railTopUpOrBilling: "充值 / 账单"
   perMonth: "/ 月"
   perHourShort: "/小时"
   hourlyRate: "+ {hourly} / 运行小时 · 每次开机最低计费 {hours} 小时"

@@ -1574,6 +1574,13 @@ multiplayer:
   relayServiceAvailable: XMCL Together relay service available
   waffoHint: Payments are completed securely on Waffo Pancake. XMCL never receives your card number.
   waitingForMaster: Waiting for the room master to reconnect
+  subscriptionsTitle: Subscriptions
+  notSubscribed: Not subscribed
+  openP2p: Open P2P
+  openServers: Open Servers
+  billingServersCount: '{count} active'
+  billingServersMonthlySpend: '{amount} / month base + hourly runtime billing'
+  billingServersNone: No active cloud servers yet.
 myStuff: My Stuff
 natType:
   blocked: Blocked
@@ -3279,6 +3286,13 @@ dedicatedServer:
   previewBadge: "Preview"
   description: "Provision a cloud server when your group plays, then stop to snapshot the world and pause hourly billing."
   availableOffers: "Available plans"
+  myServers: "My servers"
+  railSummaryTitle: "Servers summary"
+  railActiveCount: "Running"
+  railRunningRatio: "{running} / {total}"
+  railMonthlyBase: "Monthly base"
+  railRunningHourly: "Current rate"
+  railTopUpOrBilling: "Top up / Billing"
   perMonth: "/ month"
   perHourShort: "/hr"
   hourlyRate: "+ {hourly} / running hour · {hours}h cold-start minimum"

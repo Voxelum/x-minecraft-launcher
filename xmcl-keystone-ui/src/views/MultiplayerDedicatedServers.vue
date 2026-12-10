@@ -1,10 +1,10 @@
 <template>
-  <div data-testid="multiplayer-dedicated-servers" class="grid w-full gap-4 px-4 pb-16 pt-2">
+  <div data-testid="multiplayer-dedicated-servers" class="grid w-full gap-6 pb-8">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <div class="flex items-center gap-2">
           <v-icon color="primary">dns</v-icon>
-          <h2 class="text-xl font-semibold">{{ t('dedicatedServer.title') }}</h2>
+          <h2 class="text-xl font-semibold my-0">{{ t('dedicatedServer.title') }}</h2>
           <v-chip size="x-small" color="warning" variant="tonal">
             {{ t('dedicatedServer.previewBadge') }}
           </v-chip>
@@ -32,13 +32,21 @@
       {{ errorMessage }}
     </v-alert>
 
-    <template v-if="services.length">
+    <div v-if="services.length" class="grid gap-4">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wide opacity-60">
+          {{ t('dedicatedServer.myServers') }}
+        </span>
+        <v-chip size="x-small" variant="tonal" color="primary">
+          {{ services.length }}
+        </v-chip>
+      </div>
       <v-card
         v-for="service in services"
         :key="service.serviceId"
         data-testid="dedicated-server-card"
         variant="outlined"
-        class="pa-4"
+        class="pa-5"
       >
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div class="min-w-0 flex-1">
@@ -219,18 +227,18 @@
           </div>
         </div>
       </v-card>
-    </template>
+    </div>
 
-    <v-card v-if="offers.length" variant="outlined" class="pa-4">
-      <div class="text-xs font-semibold uppercase opacity-60">
+    <div v-if="offers.length" class="grid gap-3">
+      <div class="text-xs font-semibold uppercase tracking-wide opacity-60">
         {{ t('dedicatedServer.availableOffers') }}
       </div>
-      <div class="mt-3 grid gap-3 md:grid-cols-3">
+      <div class="grid gap-4 md:grid-cols-3">
         <v-card
           v-for="offer in offers"
           :key="`${offer.offerId}@${offer.version}`"
           variant="tonal"
-          class="flex flex-col justify-between pa-4"
+          class="flex flex-col justify-between pa-5"
         >
           <div>
             <div class="flex items-center justify-between gap-2">
@@ -288,7 +296,7 @@
           </div>
         </v-card>
       </div>
-    </v-card>
+    </div>
 
     <v-card
       v-else-if="!loading && !errorMessage && !services.length"
@@ -324,6 +332,7 @@ import {
 
 const emit = defineEmits<{
   (e: 'balance-changed'): void
+  (e: 'services-updated', services: DedicatedRentalServiceRecord[]): void
 }>()
 
 const { t, locale } = useI18n()
@@ -446,6 +455,7 @@ async function refresh() {
       dnsBaseDomain.value = catalog.dnsBaseDomain
     }
     services.value = nextServices
+    emit('services-updated', nextServices)
   } catch (err) {
     const msg = getErrorMessage(err)
     if (msg.includes('xmcl_account_session_missing') || msg.includes('Sign in')) {
@@ -454,6 +464,7 @@ async function refresh() {
     } else if (msg.includes('not_found') || msg.includes('404')) {
       offers.value = []
       services.value = []
+      emit('services-updated', [])
     } else {
       errorMessage.value = msg || t('dedicatedServer.loadError')
     }
@@ -479,6 +490,7 @@ async function pollTick() {
     const prevStages = services.value.map((s) => s.activeAllocation?.stage).join(',')
     const nextServices = await dedicatedService.listDedicatedRentalServices()
     services.value = nextServices
+    emit('services-updated', nextServices)
     if (nextServices.map((s) => s.activeAllocation?.stage).join(',') !== prevStages) {
       emit('balance-changed')
     }
@@ -534,6 +546,7 @@ async function saveSubdomain(service: DedicatedRentalServiceRecord) {
     const idx = services.value.findIndex((s) => s.serviceId === service.serviceId)
     if (idx >= 0) {
       services.value[idx] = { ...services.value[idx], ...updated }
+      emit('services-updated', [...services.value])
     }
     editingSubdomainServiceId.value = undefined
   } catch (err) {

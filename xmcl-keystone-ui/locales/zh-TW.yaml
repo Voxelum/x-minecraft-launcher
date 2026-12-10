@@ -1448,6 +1448,13 @@ multiplayer:
   relayAllowanceSummary: 本週期剩餘 {remaining}，共 {total}
   relayServiceAvailable: XMCL Together 中繼服务可用
   waitingForMaster: 正在等待房間主控重新連接
+  subscriptionsTitle: 我的訂閱
+  notSubscribed: 未訂閱
+  openP2p: 前往 P2P 連線
+  openServers: 前往伺服器
+  billingServersCount: 已開啟 {count} 台
+  billingServersMonthlySpend: 每月基礎費用 {amount} + 按執行小時計費
+  billingServersNone: 尚未開啟雲端伺服器。
 myStuff: 個人中心
 natType:
   blocked: 無法存取網際網路
@@ -3331,6 +3338,13 @@ dedicatedServer:
   previewBadge: "預覽"
   description: "遊玩時按需啟動雲端伺服器，停服後自動校驗並歸檔存檔、釋放主機並停止小時計費。"
   availableOffers: "可用方案"
+  myServers: "我的伺服器"
+  railSummaryTitle: "伺服器概覽"
+  railActiveCount: "執行中"
+  railRunningRatio: "{running} / {total} 台"
+  railMonthlyBase: "每月基礎費用"
+  railRunningHourly: "目前執行費率"
+  railTopUpOrBilling: "儲值 / 帳單"
   perMonth: "/ 月"
   perHourShort: "/小時"
   hourlyRate: "+ {hourly} / 執行小時 · 每次開機最低計費 {hours} 小時"

@@ -60,7 +60,8 @@
           </v-list>
         </div>
 
-        <div class="rail-network">
+        <!-- Contextual Left Rail Footer -->
+        <div v-if="section === 'connections'" class="rail-network">
           <div class="text-overline text-medium-emphasis">
             {{ t('multiplayer.currentNatTitle') }}
           </div>
@@ -111,6 +112,47 @@
               {{ formatBytes(relayAllowance.included) }}
             </div>
           </div>
+          <div
+            v-else-if="togetherOverview?.trial.status === 'available'"
+            class="rail-trial mt-3"
+          >
+            <div class="text-caption font-weight-medium">
+              {{ t('multiplayer.trialTitle') }}
+            </div>
+            <div class="mt-0.5 text-caption text-medium-emphasis">
+              {{ t('multiplayer.trialDescription') }}
+            </div>
+            <v-btn
+              class="mt-2"
+              block
+              color="primary"
+              density="compact"
+              variant="tonal"
+              :loading="togetherLoading"
+              @click="claimTogetherTrial"
+            >
+              {{ t('multiplayer.tryTogether') }}
+            </v-btn>
+          </div>
+          <div
+            v-else-if="togetherOverview && !hasTogetherHome"
+            class="rail-trial mt-3"
+          >
+            <div class="text-caption font-weight-medium">Together Home</div>
+            <div class="mt-0.5 text-caption text-medium-emphasis">
+              {{ t('multiplayer.planDescription') }}
+            </div>
+            <v-btn
+              class="mt-2"
+              block
+              color="primary"
+              density="compact"
+              variant="tonal"
+              @click="section = 'billing'"
+            >
+              {{ t('multiplayer.buyTogether') }}
+            </v-btn>
+          </div>
           <div v-if="hasTogetherHome" class="rail-support mt-3">
             <div class="text-caption text-medium-emphasis">
               {{ t('multiplayer.togetherSupportHint') }}
@@ -127,10 +169,116 @@
             </v-btn>
           </div>
         </div>
+
+        <div v-else-if="section === 'dedicated-servers'" class="rail-context">
+          <div class="text-overline text-medium-emphasis">
+            {{ t('dedicatedServer.railSummaryTitle') }}
+          </div>
+          <div class="rail-stat-list mt-2">
+            <div class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('dedicatedServer.railActiveCount')
+              }}</span>
+              <span class="text-body-2 font-weight-medium">
+                {{
+                  t('dedicatedServer.railRunningRatio', {
+                    running: runningDedicatedServersCount,
+                    total: activeDedicatedServers.length,
+                  })
+                }}
+              </span>
+            </div>
+            <div v-if="activeDedicatedServers.length" class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('dedicatedServer.railMonthlyBase')
+              }}</span>
+              <span class="text-body-2 font-weight-medium">
+                {{ formattedDedicatedMonthlyBase }}
+              </span>
+            </div>
+            <div v-if="runningDedicatedHourlyCost" class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('dedicatedServer.railRunningHourly')
+              }}</span>
+              <span class="text-body-2 font-weight-medium text-warning">
+                {{ runningDedicatedHourlyCost }}{{ t('dedicatedServer.perHourShort') }}
+              </span>
+            </div>
+            <div class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('multiplayer.availableBalance')
+              }}</span>
+              <span class="text-body-2 font-weight-medium">
+                {{
+                  togetherOverview
+                    ? formatTogetherMoney(togetherOverview.balance.available)
+                    : '—'
+                }}
+              </span>
+            </div>
+          </div>
+          <v-btn
+            class="mt-3"
+            block
+            density="compact"
+            prepend-icon="payments"
+            variant="tonal"
+            @click="section = 'billing'"
+          >
+            {{ t('dedicatedServer.railTopUpOrBilling') }}
+          </v-btn>
+        </div>
+
+        <div v-else-if="section === 'shared-profiles'" class="rail-context">
+          <div class="text-caption text-medium-emphasis">
+            {{ t('shareProfile.togetherTabDescription') }}
+          </div>
+          <v-btn
+            class="mt-3"
+            block
+            density="compact"
+            href="https://discord.gg/W5XVwYY7GQ"
+            prepend-icon="xmcl:discord"
+            target="browser"
+            variant="tonal"
+          >
+            {{ t('multiplayer.joinDiscord') }}
+          </v-btn>
+        </div>
+
+        <div v-else-if="section === 'billing'" class="rail-context">
+          <div class="text-overline text-medium-emphasis">
+            {{ t('multiplayer.availableBalance') }}
+          </div>
+          <div class="mt-1 text-h6 font-weight-bold">
+            {{
+              togetherOverview
+                ? formatTogetherMoney(togetherOverview.balance.available)
+                : '—'
+            }}
+          </div>
+          <v-btn
+            class="mt-3"
+            block
+            density="compact"
+            href="https://pancake.waffo.ai/consumer/portal/login"
+            prepend-icon="open_in_new"
+            target="browser"
+            variant="tonal"
+          >
+            {{ t('multiplayer.openConsumerPortal') }}
+          </v-btn>
+        </div>
       </aside>
     </div>
 
-    <div class="desktop-main">
+    <div
+      class="desktop-main"
+      :class="{
+        'desktop-main--connections': section === 'connections',
+        'desktop-main--canvas': section !== 'connections',
+      }"
+    >
       <section v-if="section === 'connections'" id="multiplayer-join" class="join-panel">
         <div class="join-heading">
           <div>
@@ -269,7 +417,10 @@
       <section
         id="multiplayer-content"
         class="content-panel"
-        :class="{ 'content-panel--connections': section === 'connections' }"
+        :class="{
+          'content-panel--connections': section === 'connections',
+          'content-panel--canvas': section !== 'connections',
+        }"
       >
         <template v-if="section === 'connections'">
           <div class="panel-heading">
@@ -524,6 +675,7 @@
         <MultiplayerDedicatedServers
           v-else-if="section === 'dedicated-servers' && showDedicatedServersTab"
           @balance-changed="refreshTogether"
+          @services-updated="dedicatedServices = $event"
         />
 
         <MultiplayerBilling
@@ -533,11 +685,15 @@
           :order="togetherOrder"
           :loading="togetherLoading"
           :error="togetherError"
+          :dedicated-services="dedicatedServices"
+          :show-dedicated-servers="showDedicatedServersTab"
+          show-navigation
           @refresh="refreshTogether"
           @claim-trial="claimTogetherTrial"
           @top-up="createTogetherTopUp"
           @subscribe="subscribeTogether"
           @cancel="cancelTogether"
+          @navigate="section = $event"
         />
       </section>
     </div>
@@ -590,6 +746,7 @@ import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordina
 import { kInstances } from '@/composables/instances'
 import { kPeerState } from '@/composables/peers'
 import { useSettings } from '@/composables/setting'
+import { formatDedicatedMoney } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { generateBaseName, generateDistinctName } from '@/util/instanceName'
@@ -608,13 +765,16 @@ import {
 import { useEventListener, useIntervalFn, useLocalStorage } from '@vueuse/core'
 import {
   BaseServiceKey,
+  DedicatedRentalServiceKey,
   InstanceInstallServiceKey,
   InstanceManifestServiceKey,
   InstanceServiceKey,
   resolveXmclApiEnvironment,
   XMCL_API_ENVIRONMENT_FLIGHT,
   XmclAccountServiceKey,
+  type DedicatedRentalServiceRecord,
   type Peer,
+  type XmclTogetherMoney,
   type XmclTogetherOrder,
   type XmclTogetherOverview,
 } from '@xmcl/runtime-api'
@@ -663,6 +823,43 @@ watch(
 const { t, locale } = useI18n()
 const { handleUrl } = useService(BaseServiceKey)
 const togetherService = useService(XmclAccountServiceKey)
+const dedicatedRentalService = useService(DedicatedRentalServiceKey)
+const dedicatedServices = shallowRef<DedicatedRentalServiceRecord[]>([])
+async function refreshDedicatedServices() {
+  if (!showDedicatedServersTab.value) return
+  try {
+    dedicatedServices.value = await dedicatedRentalService.listDedicatedRentalServices()
+  } catch {
+    // Non-fatal: dedicated servers tab itself surfaces auth/load errors.
+  }
+}
+const activeDedicatedServers = computed(() =>
+  dedicatedServices.value.filter((s) => s.status === 'active'),
+)
+const runningDedicatedServers = computed(() =>
+  activeDedicatedServers.value.filter((s) => {
+    const stage = s.activeAllocation?.stage
+    return stage === 'ready' || stage === 'enrolled' || stage === 'creating' || stage === 'bootstrapping'
+  }),
+)
+const runningDedicatedServersCount = computed(() => runningDedicatedServers.value.length)
+const formattedDedicatedMonthlyBase = computed(() => {
+  const list = activeDedicatedServers.value
+  if (!list.length) return ''
+  const currency = list[0].offer.currency || 'USD'
+  const totalMinor = list.reduce((sum, s) => sum + (s.offer.monthlyBaseMinor || 0), 0)
+  return formatDedicatedMoney(currency, totalMinor, locale.value)
+})
+const runningDedicatedHourlyCost = computed(() => {
+  const list = runningDedicatedServers.value
+  if (!list.length) return ''
+  const currency = list[0].offer.currency || 'USD'
+  const totalMinor = list.reduce((sum, s) => sum + (s.offer.hourlyMinor || 0), 0)
+  return formatDedicatedMoney(currency, totalMinor, locale.value)
+})
+function formatTogetherMoney(money: XmclTogetherMoney) {
+  return formatDedicatedMoney(money.currency, money.amountMinor, locale.value)
+}
 const { show: showInitiate } = useDialog('peer-initiate')
 const { show: showReceive } = useDialog('peer-receive')
 const { show: showShareInstance } = useDialog('share-instance')
@@ -1073,6 +1270,12 @@ function onTogetherAction() {
 onMounted(() => {
   void refreshTogether()
   void refreshNatType()
+  void refreshDedicatedServices()
+})
+watch(section, (next) => {
+  if (next === 'billing' || next === 'dedicated-servers') {
+    void refreshDedicatedServices()
+  }
 })
 useEventListener(window, 'focus', () => {
   if (togetherOrder.value?.status === 'pending') void refreshTogether()
@@ -1131,7 +1334,7 @@ useTutorial(
 
 .multiplayer-rail-container {
   min-height: 0;
-  padding: 4px;
+  padding: 12px;
 }
 
 .desktop-rail {
@@ -1155,9 +1358,30 @@ useTutorial(
   padding: 0;
 }
 
-.rail-network {
+.rail-network,
+.rail-context {
   padding: 14px 10px 4px;
   border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.rail-stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rail-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rail-trial {
+  padding: 10px;
+  border: 1px solid rgba(var(--v-theme-primary), 0.25);
+  border-radius: 6px;
+  background: rgba(var(--v-theme-primary), 0.06);
 }
 
 .rail-network-row {
@@ -1238,10 +1462,18 @@ useTutorial(
   display: grid;
   min-width: 0;
   min-height: 0;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 4px;
-  padding: 4px 4px 4px 0;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 12px 12px 0;
   overflow: hidden;
+}
+
+.desktop-main--connections {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.desktop-main--canvas {
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .join-panel,
@@ -1249,7 +1481,7 @@ useTutorial(
   min-width: 0;
   padding: 18px 20px;
   border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--color-card-bg, var(--surface-bg));
   -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
   backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
@@ -1287,8 +1519,13 @@ useTutorial(
 
 .content-panel {
   min-height: 0;
+  height: 100%;
   padding: 20px;
   overflow: auto;
+}
+
+.content-panel--canvas {
+  padding: 24px 28px;
 }
 
 .multiplayer-billing :deep(h2) {
@@ -1352,7 +1589,7 @@ useTutorial(
 }
 
 @media (max-height: 520px) {
-  .desktop-main {
+  .desktop-main--connections {
     grid-template-rows: minmax(0, auto) minmax(0, 1fr);
   }
 
