@@ -2484,6 +2484,10 @@ setup:
     name: 使用場景
     reconfigureHint: 這只會設定你的初始版面，之後隨時可以在設定中自由調整側邊欄與主頁內容。
   source:
+    chooseFolder: 選擇資料夾
+    selectFolderPrompt: 請選擇 {launcher} 的資料目錄以匯入實例（可跳過）
+    selectFolderTitle: 選擇 {launcher} 資料夾
+    willImportOnFinish: 完成引導後將在背景自動匯入該目錄中的實例
     freshStartHint: 全新開始！我們會為你準備好一切，無需任何遷移。
     storyTitle: 老玩家回歸，還是第一次踏入方塊世界？
     description: 告訴我們你之前使用的啟動器，方便為你提供實例與資料遷移引導。

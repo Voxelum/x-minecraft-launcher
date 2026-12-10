@@ -2499,6 +2499,10 @@ setup:
     name: 使用场景
     reconfigureHint: 这只会设置你的初始布局，之后随时可以在设置中自由调整侧边栏与主页内容。
   source:
+    chooseFolder: 选择文件夹
+    selectFolderPrompt: 请选择 {launcher} 的数据目录以导入实例（可跳过）
+    selectFolderTitle: 选择 {launcher} 文件夹
+    willImportOnFinish: 完成引导后将在后台自动导入该目录中的实例
     freshStartHint: 全新开始！我们会为你准备好一切，无需任何迁移。
     storyTitle: 老玩家回归，还是第一次踏入方块世界？
     description: 告诉我们你之前使用的启动器，方便为你提供实例与数据迁移引导。

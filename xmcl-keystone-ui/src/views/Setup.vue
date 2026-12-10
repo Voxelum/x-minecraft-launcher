@@ -47,7 +47,7 @@
             <SetupSource
               v-else-if="data.step === 2"
               v-model="data.sourceLauncher"
-              @migrate="onOpenMigrate"
+              v-model:source-folder="data.sourceFolder"
             />
             <SetupIntent
               v-else-if="data.step === 3"
@@ -114,7 +114,7 @@ import { useInstanceLayoutPreferences, useModrinthInstanceLayout } from '@/compo
 import { kUserContext } from '@/composables/user'
 import { trackRendererEvent } from '@/telemetry'
 import { injection } from '@/util/inject'
-import { BaseServiceKey, Drive, InvalidDirectoryErrorCode } from '@xmcl/runtime-api'
+import { BaseServiceKey, Drive, InstanceIOServiceKey, InvalidDirectoryErrorCode, type InstanceType } from '@xmcl/runtime-api'
 import SetupAccount from './SetupAccount.vue'
 import SetupFooter from './SetupFooter.vue'
 import SetupIntent from './SetupIntent.vue'
@@ -124,6 +124,7 @@ import SetupWelcome from './SetupWelcome.vue'
 
 const emit = defineEmits(['ready'])
 const { validateDataDictionary, getEnvironment } = useService(BaseServiceKey)
+const { parseLauncherData, importLauncherData } = useService(InstanceIOServiceKey)
 const sidebarSettings = injection(kSidebarSettings)
 const { defaultExpanded } = useInstanceLayoutPreferences()
 const modrinthLayout = useModrinthInstanceLayout()
@@ -164,10 +165,10 @@ const data = reactive({
   drives: [] as Drive[],
   theme: 'system',
   sourceLauncher: 'new_player' as UserSourceLauncher,
+  sourceFolder: '',
   intents: [] as UserIntent[],
   layoutId: 'multi_instance' as RecommendedLayoutId,
   layoutManuallyPicked: false,
-  openedMigrate: false,
   skippedAccount: false,
 })
 provide('setup', data)
@@ -218,7 +219,7 @@ const next = () => {
   if (Number(data.step) === 2) {
     void trackRendererEvent('setup-wizard-source-select', {
       sourceLauncher: data.sourceLauncher,
-      openedMigrate: data.openedMigrate,
+      hasSourceFolder: Boolean(data.sourceFolder),
     })
   } else if (Number(data.step) === 3) {
     void trackRendererEvent('setup-wizard-intent-select', {
@@ -242,17 +243,28 @@ const prev = () => {
   data.step = Number(data.step) - 1
 }
 
-const onOpenMigrate = () => {
-  data.openedMigrate = true
-  void trackRendererEvent('setup-wizard-migrate-open', {
-    sourceLauncher: data.sourceLauncher,
-  })
-}
-
 const onAccountSkip = () => {
   data.skippedAccount = true
   trackStepAction('skip')
   void setup()
+}
+
+function mapSourceToParserType(source: UserSourceLauncher): InstanceType | undefined {
+  if (source === 'vanilla') return 'vanilla'
+  if (source === 'prism_mmc') return 'mmc'
+  if (source === 'curseforge') return 'curseforge'
+  if (source === 'modrinth') return 'modrinth'
+  return undefined
+}
+
+async function importSelectedSourceFolder(folder: string, source: UserSourceLauncher) {
+  if (!folder) return
+  try {
+    const manifest = await parseLauncherData(folder, mapSourceToParserType(source))
+    await importLauncherData(manifest)
+  } catch (err) {
+    console.warn('Failed to import selected launcher folder after setup', err)
+  }
 }
 
 bootstrap.preset().then(({ minecraftPath, defaultPath, locale: locale_, drives }) => {
@@ -335,11 +347,11 @@ async function setup() {
     'setup-wizard-complete',
     {
       sourceLauncher: data.sourceLauncher,
+      hasSourceFolder: Boolean(data.sourceFolder),
       intents: data.intents.join(','),
       intentCount: data.intents.length,
       layoutId: data.layoutId,
       recommendedLayout: recommendedLayout.value,
-      openedMigrate: data.openedMigrate,
       skippedAccount: data.skippedAccount,
       hasAccount: users.value.length > 0,
     },
@@ -348,6 +360,9 @@ async function setup() {
     },
   )
   emit('ready', data)
+  if (data.sourceFolder) {
+    void importSelectedSourceFolder(data.sourceFolder, data.sourceLauncher)
+  }
   if (state.value) {
     state.value.localeSet(locale.value)
   } else {

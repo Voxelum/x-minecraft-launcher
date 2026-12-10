@@ -2410,6 +2410,10 @@ setup:
     name: Your Playstyle
     reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
+    chooseFolder: Choose Folder
+    selectFolderPrompt: Select your {launcher} folder to import instances (optional)
+    selectFolderTitle: Select {launcher} Folder
+    willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
     description: Tell us which launcher you used before so we can help you migrate your instances.

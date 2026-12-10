@@ -50,7 +50,7 @@
         class="setup-option-card flex flex-col items-start gap-1 rounded-2xl border p-3 text-left transition-all"
         :class="{ 'setup-option-card--active': modelValue === item.id }"
         :style="{ '--card-accent': item.accent, animationDelay: `${idx * 35}ms` }"
-        @click="selectSource(item.id)"
+        @click="selectLauncherAndPickFolder(item.id)"
       >
         <div class="flex w-full items-center justify-between">
           <div class="launcher-dot flex h-9 w-9 items-center justify-center rounded-xl">
@@ -92,26 +92,45 @@
       </div>
       <div
         v-else
-        key="migrate-hint"
+        key="folder-picker"
         class="mt-auto pt-3"
       >
         <div class="flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 setup-hint-banner">
-          <div class="flex items-center gap-2.5 text-sm">
-            <v-icon color="primary" size="20">
-              drive_file_move
+          <div class="flex min-w-0 items-center gap-2.5 text-sm">
+            <v-icon :color="sourceFolder ? 'primary' : undefined" size="20">
+              {{ sourceFolder ? 'folder_open' : 'drive_file_move' }}
             </v-icon>
-            <span>{{ t('setup.source.migrateHint') }}</span>
+            <div class="min-w-0">
+              <div class="truncate font-medium">
+                {{ sourceFolder || t('setup.source.selectFolderPrompt', { launcher: t(`setup.source.items.${modelValue}.title`) }) }}
+              </div>
+              <div v-if="sourceFolder" class="text-xs opacity-65">
+                {{ t('setup.source.willImportOnFinish') }}
+              </div>
+            </div>
           </div>
-          <v-btn
-            data-testid="setup-source-migrate-btn"
-            variant="tonal"
-            color="primary"
-            size="small"
-            rounded="xl"
-            @click="openMigrateWizard"
-          >
-            {{ t('setup.source.openMigrate') }}
-          </v-btn>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <v-btn
+              v-if="sourceFolder"
+              variant="text"
+              size="small"
+              rounded="xl"
+              @click="clearFolder"
+            >
+              {{ t('delete.name') }}
+            </v-btn>
+            <v-btn
+              data-testid="setup-source-pick-folder-btn"
+              variant="tonal"
+              color="primary"
+              size="small"
+              rounded="xl"
+              @click="pickFolder(modelValue)"
+            >
+              <v-icon start size="16">folder</v-icon>
+              {{ sourceFolder ? t('setup.dataRoot.change') : t('setup.source.chooseFolder') }}
+            </v-btn>
+          </div>
         </div>
       </div>
     </transition>
@@ -120,20 +139,22 @@
 
 <script lang="ts" setup>
 import SetupMinecraftIcon from '@/components/SetupMinecraftIcon.vue'
+import { useService } from '@/composables'
 import type { UserSourceLauncher } from '@/composables/setupPresets'
-import { useDialog } from '@/composables/dialog'
+import { InstanceIOServiceKey } from '@xmcl/runtime-api'
 
-defineProps<{
+const props = defineProps<{
   modelValue: UserSourceLauncher
+  sourceFolder: string
 }>()
 
 const emit = defineEmits<{
   (event: 'update:modelValue', value: UserSourceLauncher): void
-  (event: 'migrate'): void
+  (event: 'update:sourceFolder', value: string): void
 }>()
 
 const { t } = useI18n()
-const { show: showMigrate } = useDialog('migrate-wizard')
+const { getGameDefaultPath } = useService(InstanceIOServiceKey)
 
 const existingLaunchers: Array<{ id: UserSourceLauncher; icon: string; mcIcon: string; accent: string }> = [
   { id: 'vanilla', icon: 'videogame_asset', mcIcon: 'vanilla', accent: '#22c55e' },
@@ -147,11 +168,45 @@ const existingLaunchers: Array<{ id: UserSourceLauncher; icon: string; mcIcon: s
 
 function selectSource(id: UserSourceLauncher) {
   emit('update:modelValue', id)
+  if (id === 'new_player') {
+    emit('update:sourceFolder', '')
+  }
 }
 
-function openMigrateWizard() {
-  emit('migrate')
-  showMigrate()
+async function getDefaultPathForLauncher(id: UserSourceLauncher): Promise<string | undefined> {
+  try {
+    if (id === 'vanilla') return await getGameDefaultPath('vanilla')
+    if (id === 'curseforge') return await getGameDefaultPath('curseforge')
+    if (id === 'modrinth') return await getGameDefaultPath('modrinth')
+  } catch {
+    // ignore detection errors
+  }
+  return undefined
+}
+
+async function selectLauncherAndPickFolder(id: UserSourceLauncher) {
+  const changed = props.modelValue !== id
+  emit('update:modelValue', id)
+  if (changed) {
+    emit('update:sourceFolder', '')
+  }
+  await pickFolder(id)
+}
+
+async function pickFolder(id: UserSourceLauncher) {
+  const defaultPath = await getDefaultPathForLauncher(id)
+  const { canceled, filePaths } = await windowController.showOpenDialog({
+    title: t('setup.source.selectFolderTitle', { launcher: t(`setup.source.items.${id}.title`) }),
+    defaultPath,
+    properties: ['openDirectory'],
+  })
+  if (!canceled && filePaths?.[0]) {
+    emit('update:sourceFolder', filePaths[0])
+  }
+}
+
+function clearFolder() {
+  emit('update:sourceFolder', '')
 }
 </script>
 
