@@ -159,14 +159,14 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
         this.state.instanceGroupsSet(groups)
         this.state.linkedDirectoriesSet(instanceConfig.linkedDirectories)
-        await Promise.all(
-          this.state.linkedDirectories
-            .filter(d => d.enabled)
-            .map(d => this.#syncLinkedDirectory(d).catch((e) => {
-              this.warn(`Failed to scan linked directory ${d.path}: ${e}`)
-              return 0
-            })),
-        )
+        for (const d of this.state.linkedDirectories) {
+          if (!d.enabled) continue
+          try {
+            await this.#syncLinkedDirectory(d)
+          } catch (e) {
+            this.warn(`Failed to scan linked directory ${d.path}: ${e}`)
+          }
+        }
 
         this.#onRenamedInstancePath = (oldPath: string, newPath: string) => {
           const groups = this.state.groups
@@ -194,6 +194,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
               .map(normalizeInstancePath),
             groups,
             linkedDirectories: instanceConfig.linkedDirectories,
+            excludedInstancePaths: [...this.#excludedPaths],
           })
         }
 
@@ -233,7 +234,22 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     )
     const gate = getRestoreGate(app)
     gate.guardState(this.state)
-    gate.guardMethods(this, ['loadInstance', 'createInstance', 'duplicateInstance', 'deleteInstance', 'editInstance', 'setInstanceModpackMetadata', 'acquireInstanceById'])
+    gate.guardMethods(this, [
+      'loadInstance',
+      'createInstance',
+      'duplicateInstance',
+      'deleteInstance',
+      'editInstance',
+      'setInstanceModpackMetadata',
+      'acquireInstanceById',
+      'addLinkedDirectory',
+      'removeLinkedDirectory',
+      'toggleLinkedDirectory',
+      'renameLinkedDirectory',
+      'scanLinkedDirectory',
+      'scanAllLinkedDirectories',
+      'resolveLinkedDirectoryConflicts',
+    ])
     const javaGate = getJavaReferenceGate(app)
     javaGate.guardReferenceMutation<InstanceDataWithTime>(this.state, 'instanceAdd', instance => [instance.java])
     javaGate.guardReferenceMutation<Partial<InstanceDataWithTime>>(this.state, 'instanceEdit', changes => [changes.java])
@@ -693,6 +709,14 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       })
     }
 
+    if (this.#isOwnedByLinkedDirectory(path)) {
+      const normalized = resolve(path)
+      for (const set of this.#linkedDirInstances.values()) {
+        set.delete(normalized)
+      }
+      this.#excludedPaths.add(this.#toComparePath(normalized))
+    }
+
     this.state.instanceRemove(path)
   }
 
@@ -805,7 +829,13 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
   #toComparePath(p: string): string {
     const normalized = resolve(p)
-    return process.platform === 'win32' ? normalized.toLowerCase() : normalized
+    return process.platform === 'win32' || process.platform === 'darwin'
+      ? normalized.toLowerCase()
+      : normalized
+  }
+
+  #isSameOrNestedPath(a: string, b: string): boolean {
+    return a === b || a.startsWith(b + sep) || b.startsWith(a + sep)
   }
 
   #formatModloader(runtime: { forge?: string; neoForged?: string; fabricLoader?: string; quiltLoader?: string }): string | undefined {
@@ -899,6 +929,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
   async #syncLinkedDirectory(dir: LinkedDirectory): Promise<{ discoveredCount: number; conflicts: LinkedDirectoryConflict[] }> {
     const previous = this.#linkedDirInstances.get(dir.id) ?? new Set<string>()
+    for (const [key, entry] of this.#pendingDiscovered.entries()) {
+      if (entry.dirId === dir.id) {
+        this.#pendingDiscovered.delete(key)
+      }
+    }
     if (!dir.enabled) {
       this.#linkedDirInstances.delete(dir.id)
       for (const p of previous) {
@@ -1000,7 +1035,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     if (!(await isDirectory(normalizedPath))) {
       throw new AnyError('LinkedDirectoryInvalidError', `Directory does not exist: ${normalizedPath}`)
     }
-    if (cmpPath === cmpManaged || cmpPath === cmpRoot || cmpPath.startsWith(cmpManaged + sep)) {
+    if (this.#isSameOrNestedPath(cmpPath, cmpManaged) || this.#isSameOrNestedPath(cmpPath, cmpRoot)) {
       throw new AnyError('LinkedDirectoryManagedError', 'Cannot link the primary managed directory')
     }
 
@@ -1012,6 +1047,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       const updated = this.state.linkedDirectories.find(d => d.id === existing.id) || existing
       const { discoveredCount, conflicts } = await this.#syncLinkedDirectory(updated)
       return { directory: updated, discoveredCount, conflicts }
+    }
+
+    const overlapping = this.state.linkedDirectories.find(d => this.#isSameOrNestedPath(cmpPath, this.#toComparePath(d.path)))
+    if (overlapping) {
+      throw new AnyError('LinkedDirectoryOverlapError', `Directory overlaps with linked directory: ${overlapping.path}`)
     }
 
     const directory: LinkedDirectory = {
@@ -1080,15 +1120,19 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     conflicts: LinkedDirectoryConflict[]
   }> {
     await this.initialize()
-    const results = await Promise.all(
-      this.state.linkedDirectories
-        .filter(d => d.enabled)
-        .map(d => this.#syncLinkedDirectory(d).catch(() => ({ discoveredCount: 0, conflicts: [] as LinkedDirectoryConflict[] }))),
-    )
-    return {
-      discoveredCount: results.reduce((sum, r) => sum + r.discoveredCount, 0),
-      conflicts: results.flatMap(r => r.conflicts),
+    let discoveredCount = 0
+    const conflicts: LinkedDirectoryConflict[] = []
+    for (const d of this.state.linkedDirectories) {
+      if (!d.enabled) continue
+      try {
+        const res = await this.#syncLinkedDirectory(d)
+        discoveredCount += res.discoveredCount
+        conflicts.push(...res.conflicts)
+      } catch (e) {
+        this.warn(`Failed to scan linked directory ${d.path}: ${e}`)
+      }
     }
+    return { discoveredCount, conflicts }
   }
 
   async resolveLinkedDirectoryConflicts(resolutions: Array<{ keepPaths: string[]; hidePaths: string[] }>): Promise<void> {

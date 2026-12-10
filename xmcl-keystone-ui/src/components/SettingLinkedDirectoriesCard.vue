@@ -351,9 +351,18 @@ function openConflictDialog(conflicts: LinkedDirectoryConflict[]) {
 }
 
 function closeConflictDialog() {
+  const unresolved = pendingConflicts.value
   conflictDialogOpen.value = false
   pendingConflicts.value = []
   conflictSelections.value = []
+  if (unresolved.length > 0) {
+    // Keep existing (first candidate) and hide incoming duplicates so pending entries don't linger
+    const resolutions = unresolved.map(conflict => ({
+      keepPaths: conflict.candidates.slice(0, 1).map(c => c.path),
+      hidePaths: conflict.candidates.slice(1).map(c => c.path),
+    }))
+    void resolveLinkedDirectoryConflicts(resolutions).catch(() => undefined)
+  }
 }
 
 async function applyConflictResolutions() {
@@ -373,7 +382,9 @@ async function applyConflictResolutions() {
       }
     })
     await resolveLinkedDirectoryConflicts(resolutions)
-    closeConflictDialog()
+    conflictDialogOpen.value = false
+    pendingConflicts.value = []
+    conflictSelections.value = []
   } finally {
     resolvingConflicts.value = false
   }
@@ -430,13 +441,27 @@ async function onAddDirectory() {
 
 async function onToggle(id: string, enabled: boolean) {
   feedback.value = null
-  const { conflicts } = await toggleLinkedDirectory(id, enabled)
-  openConflictDialog(conflicts)
+  try {
+    const { conflicts } = await toggleLinkedDirectory(id, enabled)
+    openConflictDialog(conflicts)
+  } catch {
+    feedback.value = {
+      type: 'error',
+      text: t('setting.linkedDirectoriesAddError'),
+    }
+  }
 }
 
 async function onRemove(id: string) {
   feedback.value = null
-  await removeLinkedDirectory(id)
+  try {
+    await removeLinkedDirectory(id)
+  } catch {
+    feedback.value = {
+      type: 'error',
+      text: t('setting.linkedDirectoriesAddError'),
+    }
+  }
 }
 
 async function onScanOne(id: string) {
@@ -449,6 +474,11 @@ async function onScanOne(id: string) {
       text: t('setting.linkedDirectoriesScanned', { count: discoveredCount }),
     }
     openConflictDialog(conflicts)
+  } catch {
+    feedback.value = {
+      type: 'error',
+      text: t('setting.linkedDirectoriesAddError'),
+    }
   } finally {
     scanningId.value = null
   }
@@ -464,6 +494,11 @@ async function onScanAll() {
       text: t('setting.linkedDirectoriesScanned', { count: discoveredCount }),
     }
     openConflictDialog(conflicts)
+  } catch {
+    feedback.value = {
+      type: 'error',
+      text: t('setting.linkedDirectoriesAddError'),
+    }
   } finally {
     scanningAll.value = false
   }
