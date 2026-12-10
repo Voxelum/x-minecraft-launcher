@@ -1,3 +1,4 @@
+import { uiJourney } from '@/uiJourney'
 import { kXmclAccount } from '@/composables/xmclAccount'
 import { injection } from '@/util/inject'
 import { ref, watch, type InjectionKey, type Ref } from 'vue'
@@ -72,6 +73,7 @@ export function createMultiplayerEntryController<T>(
   }
 
   function request() {
+    uiJourney.recordAction('multiplayer.open')
     requestWith(openWindow, undefined)
   }
 

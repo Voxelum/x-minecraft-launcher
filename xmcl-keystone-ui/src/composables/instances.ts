@@ -1,3 +1,4 @@
+import { uiJourney } from '@/uiJourney'
 import { useEventBus, useLocalStorage } from '@vueuse/core'
 import type { EditInstanceOptions, Instance, InstanceDataWithTime } from '@xmcl/instance'
 import { InstanceServiceKey, InstanceState, AUTHORITY_DEV, AUTHORITY_MICROSOFT } from '@xmcl/runtime-api'
@@ -198,7 +199,10 @@ export function useInstances() {
       initialized.value = true
     }
   })
-  watch(path, (newPath) => {
+  watch(path, (newPath, oldPath) => {
+    if (initialized.value && oldPath && newPath && newPath !== oldPath) {
+      uiJourney.recordAction('instance.switch')
+    }
     if (newPath !== _path.value) {
       // save to local storage
       _path.value = newPath

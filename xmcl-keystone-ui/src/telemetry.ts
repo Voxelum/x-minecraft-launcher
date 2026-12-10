@@ -1,5 +1,6 @@
 import { i18n } from './i18n'
 import { isRuntimeServiceError, setRendererActionEnabled } from './rendererAction'
+import { setUiJourneyEnabled, uiJourney } from './uiJourney'
 
 export { isRuntimeServiceError } from './rendererAction'
 
@@ -65,6 +66,7 @@ function isIgnoredRendererException(message: string) {
 export function setRendererTelemetryEnabled(value: boolean) {
   enabled = value
   setRendererActionEnabled(value)
+  setUiJourneyEnabled(value)
 }
 
 export async function trackRendererException(exception: unknown) {
@@ -89,6 +91,7 @@ export async function trackRendererException(exception: unknown) {
 export async function flushRendererTelemetry() {
   if (!enabled) return
   try {
+    await uiJourney.flush('beforeunload')
     await rendererTelemetry.flush()
   } catch (error) {
     console.warn('Failed to flush renderer telemetry', error)
