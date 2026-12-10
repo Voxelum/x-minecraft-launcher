@@ -69,6 +69,23 @@ export function setRendererTelemetryEnabled(value: boolean) {
   setUiJourneyEnabled(value)
 }
 
+export async function trackRendererEvent(
+  name: string,
+  properties?: Record<string, string | number | boolean>,
+  measurements?: Record<string, number>,
+) {
+  if (!enabled) return
+  try {
+    await rendererTelemetry.trackEvent?.({
+      name,
+      properties,
+      measurements,
+    })
+  } catch (error) {
+    console.warn('Failed to send renderer event telemetry', error)
+  }
+}
+
 export async function trackRendererException(exception: unknown) {
   if (!enabled) return
   if (isRuntimeServiceError(exception)) return
