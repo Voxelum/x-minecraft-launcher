@@ -2,9 +2,6 @@ import type { RendererTelemetryChannel } from '@xmcl/runtime-api'
 import { contextBridge, ipcRenderer } from 'electron'
 
 const telemetry: RendererTelemetryChannel = {
-  trackEvent(event) {
-    return ipcRenderer.invoke('renderer-telemetry-event', event)
-  },
   trackException(exception) {
     return ipcRenderer.invoke('renderer-telemetry-exception', exception)
   },

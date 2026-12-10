@@ -76,7 +76,7 @@ export async function trackRendererEvent(
 ) {
   if (!enabled) return
   try {
-    await rendererTelemetry.trackEvent({
+    await rendererTelemetry.trackEvent?.({
       name,
       properties,
       measurements,

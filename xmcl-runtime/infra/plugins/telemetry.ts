@@ -114,23 +114,6 @@ export const pluginTelemetry: LauncherAppPlugin = async (app) => {
   setRuntimeTelemetryIdentity(clientSession)
 
   app.controller.handle(
-    'renderer-telemetry-event',
-    (_, payload: RendererEventTelemetry) => {
-      if (!payload || typeof payload.name !== 'string' || !payload.name.trim()) {
-        throw new TypeError('Invalid renderer event telemetry payload')
-      }
-      runtimeTelemetry.trackEvent({
-        name: payload.name,
-        properties: {
-          ...payload.properties,
-          'xmcl.client.type': 'Browser',
-          'xmcl.telemetry.origin': 'renderer',
-        },
-        measurements: payload.measurements,
-      })
-    },
-  )
-  app.controller.handle(
     'renderer-telemetry-exception',
     (_, payload: RendererExceptionTelemetry) => {
       if (!payload || typeof payload.name !== 'string' || typeof payload.message !== 'string') {
