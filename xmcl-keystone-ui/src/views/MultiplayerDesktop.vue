@@ -570,6 +570,7 @@ import SettingItem from '@/components/SettingItem.vue'
 import SettingItemSelect from '@/components/SettingItemSelect.vue'
 import SimpleDialog from '@/components/SimpleDialog.vue'
 import { useService } from '@/composables'
+import { useAgentSettings } from '@/composables/agent/settings'
 import { useRendererCommandHost } from '@/composables/commandHost'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstances } from '@/composables/instances'
@@ -984,11 +985,14 @@ function refreshTogether() {
     togetherOverview.value = await togetherService.getTogetherOverview()
   })
 }
+const agentSettings = useAgentSettings()
+
 function claimTogetherTrial() {
   return runTogether(async () => {
     await togetherService.claimTogetherTrial()
     togetherOverview.value = await togetherService.getTogetherOverview()
     await refreshIceServers()
+    void agentSettings.refreshStatus().catch(() => {})
   })
 }
 function createTogetherTopUp(amountMinor: number) {
@@ -1006,12 +1010,14 @@ function subscribeTogether() {
     await togetherService.subscribeTogether()
     togetherOverview.value = await togetherService.getTogetherOverview()
     await refreshIceServers()
+    void agentSettings.refreshStatus().catch(() => {})
   })
 }
 function cancelTogether() {
   return runTogether(async () => {
     await togetherService.cancelTogether()
     togetherOverview.value = await togetherService.getTogetherOverview()
+    void agentSettings.refreshStatus().catch(() => {})
   })
 }
 const togetherRecommendationAction = computed(() =>

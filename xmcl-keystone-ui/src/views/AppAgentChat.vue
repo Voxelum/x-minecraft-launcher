@@ -347,7 +347,7 @@ watch(isShown, async (visible, wasVisible) => {
   followTranscript.value = true
   await nextTick()
   scrollTranscriptToBottom()
-})
+}, { immediate: true })
 
 const transcriptItems = computed(() => projectAgentTranscript(messages.value))
 const latestReasoningKey = computed(() => transcriptItems.value.findLast(item => item.kind === 'reasoning')?.key)

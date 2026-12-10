@@ -1243,6 +1243,7 @@ function onDescriptionLinkClicked(e: MouseEvent, href: string) {
 .side-content {
   grid-column: span 4 / span 4;
   margin-bottom: 10px;
+  padding-right: 16px;
 }
 .header-container {
   flex-direction: column;
@@ -1482,7 +1483,13 @@ span {
   border-radius: 12px;
   padding: 3px;
   width: fit-content;
+  height: auto !important;
+  --v-tabs-height: 32px;
   border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+.detail-tabs :deep(.v-slide-group__container),
+.detail-tabs :deep(.v-slide-group__content) {
+  align-items: center;
 }
 .detail-tabs :deep(.v-btn__overlay),
 .detail-tabs :deep(.v-btn__underlay),

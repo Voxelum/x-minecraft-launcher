@@ -627,6 +627,7 @@ import { useTutorial } from '@/composables/tutorial'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
 import SimpleDialog from '@/components/SimpleDialog.vue'
 import { useService } from '@/composables'
+import { useAgentSettings } from '@/composables/agent/settings'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { kPeerState } from '@/composables/peers'
 import { kTheme } from '@/composables/theme'
@@ -695,11 +696,14 @@ function refreshTogether() {
   })
 }
 
+const agentSettings = useAgentSettings()
+
 function claimTogetherTrial() {
   return runTogether(async () => {
     await togetherService.claimTogetherTrial()
     togetherOverview.value = await togetherService.getTogetherOverview()
     await refreshIceServers()
+    void agentSettings.refreshStatus().catch(() => {})
   })
 }
 
@@ -719,6 +723,7 @@ function subscribeTogether() {
     await togetherService.subscribeTogether()
     togetherOverview.value = await togetherService.getTogetherOverview()
     await refreshIceServers()
+    void agentSettings.refreshStatus().catch(() => {})
   })
 }
 
@@ -726,6 +731,7 @@ function cancelTogether() {
   return runTogether(async () => {
     await togetherService.cancelTogether()
     togetherOverview.value = await togetherService.getTogetherOverview()
+    void agentSettings.refreshStatus().catch(() => {})
   })
 }
 
