@@ -465,7 +465,7 @@ function createIdempotencyKey(prefix: string) {
 }
 
 function goToTogetherServers() {
-  router.push({ path: '/multiplayer', query: { section: 'dedicated-servers' } })
+  router.push({ path: '/multiplayer', hash: '#dedicated-servers' })
 }
 
 async function refresh() {

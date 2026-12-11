@@ -30,7 +30,7 @@
               :active="section === 'connections'"
               prepend-icon="group"
               :title="t('multiplayer.connections')"
-              @click="section = 'connections'"
+              @click="navigateSection('connections')"
             />
             <v-list-item
               v-if="showDedicatedServersTab"
@@ -38,26 +38,27 @@
               :active="section === 'dedicated-servers'"
               prepend-icon="dns"
               :title="t('dedicatedServer.tabTitle')"
-              @click="section = 'dedicated-servers'"
+              @click="navigateSection('dedicated-servers')"
             />
             <v-list-item
               data-testid="multiplayer-nav-shared-profiles"
               :active="section === 'shared-profiles'"
               prepend-icon="folder_shared"
               :title="t('shareProfile.togetherTabTitle')"
-              @click="section = 'shared-profiles'"
+              @click="navigateSection('shared-profiles')"
             />
             <v-list-item
               :active="section === 'billing'"
               prepend-icon="payments"
               :title="t('multiplayer.billing')"
-              @click="section = 'billing'"
+              @click="navigateSection('billing')"
             />
           </v-list>
         </div>
 
         <!-- Contextual Left Rail Footer -->
-        <div v-if="section === 'connections'" class="rail-network">
+        <Transition name="together-rail-fade" mode="out-in">
+        <div v-if="section === 'connections'" key="rail-connections" class="rail-network">
           <div class="text-overline text-medium-emphasis">
             {{ t('multiplayer.currentNatTitle') }}
           </div>
@@ -144,7 +145,7 @@
               color="primary"
               density="compact"
               variant="tonal"
-              @click="section = 'billing'"
+              @click="navigateSection('billing')"
             >
               {{ t('multiplayer.buyTogether') }}
             </v-btn>
@@ -166,7 +167,7 @@
           </div>
         </div>
 
-        <div v-else-if="section === 'dedicated-servers'" class="rail-context">
+        <div v-else-if="section === 'dedicated-servers'" key="rail-dedicated-servers" class="rail-context">
           <div class="text-overline text-medium-emphasis">
             {{ t('dedicatedServer.railSummaryTitle') }}
           </div>
@@ -219,13 +220,13 @@
             density="compact"
             prepend-icon="payments"
             variant="tonal"
-            @click="section = 'billing'"
+            @click="navigateSection('billing')"
           >
             {{ t('dedicatedServer.railTopUpOrBilling') }}
           </v-btn>
         </div>
 
-        <div v-else-if="section === 'shared-profiles'" class="rail-context">
+        <div v-else-if="section === 'shared-profiles'" key="rail-shared-profiles" class="rail-context">
           <div class="text-caption text-medium-emphasis">
             {{ t('shareProfile.togetherTabDescription') }}
           </div>
@@ -242,7 +243,7 @@
           </v-btn>
         </div>
 
-        <div v-else-if="section === 'billing'" class="rail-context">
+        <div v-else-if="section === 'billing'" key="rail-billing" class="rail-context">
           <div class="text-overline text-medium-emphasis">
             {{ t('multiplayer.availableBalance') }}
           </div>
@@ -265,17 +266,18 @@
             {{ t('multiplayer.openConsumerPortal') }}
           </v-btn>
         </div>
+        </Transition>
       </aside>
     </div>
 
-    <div
-      class="desktop-main"
-      :class="{
-        'desktop-main--connections': section === 'connections',
-        'desktop-main--canvas': section !== 'connections',
-      }"
-    >
-      <section v-if="section === 'connections'" id="multiplayer-join" class="join-panel">
+    <div class="desktop-main">
+      <Transition :name="sectionTransitionName" mode="out-in">
+        <div
+          v-if="section === 'connections'"
+          key="section-connections"
+          class="desktop-section desktop-section--connections"
+        >
+          <section id="multiplayer-join" class="join-panel">
         <div class="join-heading">
           <div>
             <div class="flex flex-wrap items-center gap-2">
@@ -420,14 +422,9 @@
 
       <section
         id="multiplayer-content"
-        class="content-panel"
-        :class="{
-          'content-panel--connections': section === 'connections',
-          'content-panel--canvas': section !== 'connections',
-        }"
+        class="content-panel content-panel--connections"
       >
-        <template v-if="section === 'connections'">
-          <div class="panel-heading">
+        <div class="panel-heading">
             <div>
               <h2 class="text-h6 font-weight-bold my-0">{{ t('multiplayer.connections') }}</h2>
               <div class="text-body-2 text-medium-emphasis">{{ t('multiplayer.placeholder') }}</div>
@@ -571,34 +568,54 @@
             :size="64"
             :text="t('multiplayer.placeholder')"
           />
-        </template>
+          </section>
+        </div>
 
-        <MultiplayerSharedProfiles v-else-if="section === 'shared-profiles'" />
-
-        <MultiplayerDedicatedServers
+        <section
           v-else-if="section === 'dedicated-servers' && showDedicatedServersTab"
-          @balance-changed="refreshTogether"
-          @services-updated="dedicatedServices = $event"
-        />
+          id="multiplayer-content"
+          key="section-dedicated-servers"
+          class="content-panel content-panel--canvas"
+        >
+          <MultiplayerDedicatedServers
+            @balance-changed="refreshTogether"
+            @services-updated="dedicatedServices = $event"
+          />
+        </section>
 
-        <MultiplayerBilling
+        <section
+          v-else-if="section === 'shared-profiles'"
+          id="multiplayer-content"
+          key="section-shared-profiles"
+          class="content-panel content-panel--canvas"
+        >
+          <MultiplayerSharedProfiles />
+        </section>
+
+        <section
           v-else
-          class="multiplayer-billing !p-0"
-          :overview="togetherOverview"
-          :order="togetherOrder"
-          :loading="togetherLoading"
-          :error="togetherError"
-          :dedicated-services="dedicatedServices"
-          :show-dedicated-servers="showDedicatedServersTab"
-          show-navigation
-          @refresh="refreshTogether"
-          @claim-trial="claimTogetherTrial"
-          @top-up="createTogetherTopUp"
-          @subscribe="subscribeTogether"
-          @cancel="cancelTogether"
-          @navigate="section = $event"
-        />
-      </section>
+          id="multiplayer-content"
+          key="section-billing"
+          class="content-panel content-panel--canvas"
+        >
+          <MultiplayerBilling
+            class="multiplayer-billing !p-0"
+            :overview="togetherOverview"
+            :order="togetherOrder"
+            :loading="togetherLoading"
+            :error="togetherError"
+            :dedicated-services="dedicatedServices"
+            :show-dedicated-servers="showDedicatedServersTab"
+            show-navigation
+            @refresh="refreshTogether"
+            @claim-trial="claimTogetherTrial"
+            @top-up="createTogetherTopUp"
+            @subscribe="subscribeTogether"
+            @cancel="cancelTogether"
+            @navigate="navigateSection($event)"
+          />
+        </section>
+      </Transition>
     </div>
 
     <MultiplayerDialogInitiate embedded />
@@ -807,6 +824,14 @@ type MultiplayerSection =
   | 'dedicated-servers'
   | 'shared-profiles'
   | 'billing'
+
+const SECTION_ORDER: readonly MultiplayerSection[] = [
+  'connections',
+  'dedicated-servers',
+  'shared-profiles',
+  'billing',
+]
+
 const p2pSettingsOpen = ref(false)
 const flights = inject(kFlights, {})
 const showDedicatedServersTab = computed(
@@ -815,32 +840,118 @@ const showDedicatedServersTab = computed(
     flights.dedicatedRentalV1 === true,
 )
 const route = useRoute()
-function resolveSectionFromQuery(value: unknown): MultiplayerSection | undefined {
-  if (
-    value === 'connections' ||
-    value === 'shared-profiles' ||
-    (value === 'dedicated-servers' && showDedicatedServersTab.value) ||
-    value === 'billing'
-  ) {
-    return value
+const router = useRouter()
+
+function normalizeSectionToken(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  return raw.trim().replace(/^#+/, '').toLowerCase()
+}
+
+function resolveSectionFromToken(value: unknown): MultiplayerSection | undefined {
+  const token = normalizeSectionToken(value)
+  if (!token) return undefined
+  if (token === 'connections' || token === 'p2p') {
+    return 'connections'
   }
-  if (value === 'settings') {
+  if ((token === 'dedicated-servers' || token === 'servers') && showDedicatedServersTab.value) {
+    return 'dedicated-servers'
+  }
+  if (token === 'shared-profiles' || token === 'shared') {
+    return 'shared-profiles'
+  }
+  if (token === 'billing') {
+    return 'billing'
+  }
+  if (token === 'settings') {
     return 'connections'
   }
   return undefined
 }
-const section = ref<MultiplayerSection>(
-  resolveSectionFromQuery(route.query.section ?? route.query.tab) ?? 'connections',
+
+function resolveSectionFromRoute(): MultiplayerSection {
+  return (
+    resolveSectionFromToken(route.hash) ??
+    resolveSectionFromToken(route.query.section ?? route.query.tab ?? route.query.target) ??
+    'connections'
+  )
+}
+
+const section = ref<MultiplayerSection>(resolveSectionFromRoute())
+const sectionDirection = ref<'forward' | 'backward'>('forward')
+const sectionTransitionName = computed(() =>
+  sectionDirection.value === 'forward' ? 'together-section-up' : 'together-section-down',
 )
-if ((route.query.section ?? route.query.tab) === 'settings') {
+
+function updateSectionDirection(prev: MultiplayerSection, next: MultiplayerSection) {
+  const prevIdx = SECTION_ORDER.indexOf(prev)
+  const nextIdx = SECTION_ORDER.indexOf(next)
+  sectionDirection.value = nextIdx >= prevIdx ? 'forward' : 'backward'
+}
+
+function navigateSection(next: MultiplayerSection) {
+  if (next === 'dedicated-servers' && !showDedicatedServersTab.value) {
+    return
+  }
+  if (section.value !== next) {
+    updateSectionDirection(section.value, next)
+    section.value = next
+  }
+  const targetHash = `#${next}`
+  if (
+    route.hash !== targetHash ||
+    route.query.section !== undefined ||
+    route.query.tab !== undefined ||
+    route.query.target !== undefined
+  ) {
+    const nextQuery = { ...route.query }
+    delete nextQuery.section
+    delete nextQuery.tab
+    delete nextQuery.target
+    void router.push({
+      path: route.path,
+      query: nextQuery,
+      hash: targetHash,
+    })
+  }
+}
+
+if (
+  normalizeSectionToken(route.hash) === 'settings' ||
+  normalizeSectionToken(route.query.section ?? route.query.tab ?? route.query.target) === 'settings'
+) {
   p2pSettingsOpen.value = true
 }
+
+// Keep URL hash in sync when landing on /multiplayer without a hash (replace so back button stays clean)
+onMounted(() => {
+  const expectedHash = `#${section.value}`
+  if (route.hash !== expectedHash) {
+    const nextQuery = { ...route.query }
+    delete nextQuery.section
+    delete nextQuery.tab
+    delete nextQuery.target
+    void router.replace({
+      path: route.path,
+      query: nextQuery,
+      hash: expectedHash,
+    })
+  }
+})
+
 watch(
-  () => route.query.section ?? route.query.tab,
-  (tab) => {
-    const next = resolveSectionFromQuery(tab)
-    if (next) section.value = next
-    if (tab === 'settings') p2pSettingsOpen.value = true
+  () => [route.hash, route.query.section, route.query.tab, route.query.target] as const,
+  ([hash, querySection, queryTab, queryTarget]) => {
+    const next = resolveSectionFromRoute()
+    if (next !== section.value) {
+      updateSectionDirection(section.value, next)
+      section.value = next
+    }
+    if (
+      normalizeSectionToken(hash) === 'settings' ||
+      normalizeSectionToken(querySection ?? queryTab ?? queryTarget) === 'settings'
+    ) {
+      p2pSettingsOpen.value = true
+    }
   },
 )
 const { t, locale } = useI18n()
@@ -1287,7 +1398,7 @@ function onTogetherAction() {
   if (togetherRecommendationAction.value === 'try') {
     void claimTogetherTrial()
   } else {
-    section.value = 'billing'
+    navigateSection('billing')
   }
 }
 onMounted(() => {
@@ -1486,17 +1597,85 @@ useTutorial(
   min-width: 0;
   min-height: 0;
   grid-template-rows: minmax(0, 1fr);
-  gap: 12px;
   padding: 12px 12px 12px 0;
   overflow: hidden;
 }
 
-.desktop-main--connections {
+.desktop-section {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  gap: 12px;
+}
+
+.desktop-section--connections {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
-.desktop-main--canvas {
-  grid-template-rows: minmax(0, 1fr);
+/* Smooth directional transitions when switching Together sidebar tabs */
+.together-section-up-enter-active,
+.together-section-up-leave-active,
+.together-section-down-enter-active,
+.together-section-down-leave-active {
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.together-section-up-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.together-section-up-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.together-section-down-enter-from {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.together-section-down-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.together-rail-fade-enter-active,
+.together-rail-fade-leave-active {
+  transition: opacity 0.16s ease, transform 0.18s ease;
+}
+
+.together-rail-fade-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.together-rail-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .together-section-up-enter-active,
+  .together-section-up-leave-active,
+  .together-section-down-enter-active,
+  .together-section-down-leave-active,
+  .together-rail-fade-enter-active,
+  .together-rail-fade-leave-active {
+    transition: opacity 0.1s ease;
+  }
+
+  .together-section-up-enter-from,
+  .together-section-up-leave-to,
+  .together-section-down-enter-from,
+  .together-section-down-leave-to,
+  .together-rail-fade-enter-from,
+  .together-rail-fade-leave-to {
+    transform: none;
+  }
 }
 
 .join-panel,
