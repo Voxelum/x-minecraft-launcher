@@ -182,6 +182,12 @@ export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap
    */
   kill(pid: number, force?: boolean): Promise<void>
   /**
+   * Write a line of input to a running server process stdin.
+   * @param pid The process id
+   * @param command Command text (newline appended automatically if missing)
+   */
+  sendServerCommand(pid: number, command: string): Promise<boolean>
+  /**
    * Get the game process
    * @param pid The process id
    */

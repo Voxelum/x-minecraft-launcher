@@ -159,7 +159,10 @@ export class InstanceOptionsService extends AbstractService implements IInstance
     const optionsPath = join(instancePath, 'server', 'eula.txt')
     try {
       const content = await readFile(optionsPath, 'utf-8')
-      return content.includes('eula=true')
+      return content
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .some((line) => !line.startsWith('#') && /^eula\s*=\s*true$/i.test(line))
     } catch {
       return false
     }
@@ -168,7 +171,7 @@ export class InstanceOptionsService extends AbstractService implements IInstance
   async setEULA(instancePath: string, value: boolean): Promise<void> {
     const optionsPath = join(instancePath, 'server', 'eula.txt')
     await ensureFile(optionsPath)
-    return writeFile(optionsPath, `eula=${Boolean(value)}`)
+    return writeFile(optionsPath, `eula=${Boolean(value)}\n`)
   }
 
   async watch(path: string) {

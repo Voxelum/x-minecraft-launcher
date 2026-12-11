@@ -901,7 +901,19 @@ export class InstallCoordinator {
       }
       // Refresh only logs parse failures. Do not report a successful install unless
       // the profile required by launch/export/deployment really exists and resolves.
-      await this.versionService.resolveServerVersion(version)
+      const resolvedServer = await this.versionService.resolveServerVersion(version)
+      if (runtime.fabricLoader || runtime.quiltLoader) {
+        const loaderFiles = resolveLibraryInstallFiles(resolvedServer.libraries, folder, options)
+        if (loaderFiles.length > 0) {
+          await this.executePrimitivePlan(
+            {
+              schemaVersion: 1,
+              tasks: [{ id: 'server-loader-libraries', type: 'files', files: loaderFiles }],
+            },
+            options,
+          )
+        }
+      }
       await this.versionService.refreshServerVersion(version)
       task.complete()
       return version

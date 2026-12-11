@@ -616,8 +616,13 @@ export function createMinecraftProcessWatcher(
       crashReportLocation,
     })
   })
+  let stdoutBuffer = ''
   process.stdout?.on('data', (s) => {
     const string = s.toString()
+    stdoutBuffer += string
+    const lines = stdoutBuffer.split(/\r?\n/)
+    stdoutBuffer = lines.pop() ?? ''
+    const inspectText = lines.length > 0 ? `${lines.join('\n')}\n${string}` : string
     if (string.indexOf('---- Minecraft Crash Report ----') !== -1) {
       crashReport = string
     } else if (string.indexOf('Crash report saved to:') !== -1) {
@@ -632,15 +637,18 @@ export function createMinecraftProcessWatcher(
       crashReportLocation = crashReportLocation.replace(EOL, '').trim()
     } else if (
       waitForReady &&
-      (string.indexOf('Missing metadata in pack') !== -1 ||
-        string.indexOf('Registering resource reload listener') !== -1 ||
-        string.indexOf('Reloading ResourceManager') !== -1 ||
-        string.indexOf('LWJGL Version: ') !== -1 ||
-        string.indexOf('OpenAL initialized.') !== -1)
+      (inspectText.indexOf('Missing metadata in pack') !== -1 ||
+        inspectText.indexOf('Registering resource reload listener') !== -1 ||
+        inspectText.indexOf('Reloading ResourceManager') !== -1 ||
+        inspectText.indexOf('LWJGL Version: ') !== -1 ||
+        inspectText.indexOf('OpenAL initialized.') !== -1)
     ) {
       waitForReady = false
       emitter.emit('minecraft-window-ready')
-    } else if (waitForReady && string.indexOf(' Preparing level ') !== -1) {
+    } else if (
+      waitForReady &&
+      (inspectText.indexOf(' Preparing level ') !== -1 || inspectText.indexOf('Done (') !== -1)
+    ) {
       waitForReady = false
       emitter.emit('minecraft-window-ready')
     } else if (string.indexOf('Failed to start the minecraft server') !== -1) {
