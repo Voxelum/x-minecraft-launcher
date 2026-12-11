@@ -615,6 +615,117 @@ export const remoteServiceSchema = toolObject('remote_service', {
       .describe('Remote server systemd service action to execute.'),
 })
 
+const dedicatedServerIdSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .describe('Dedicated rental server serviceId (e.g. dsvc_...).')
+
+export const dedicatedServerCatalogSchema = toolObject('dedicated_server_catalog', {})
+
+export const dedicatedServerListSchema = toolObject('dedicated_server_list', {})
+
+export const dedicatedServerGetSchema = toolObject('dedicated_server_get', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerConsoleReadSchema = toolObject('dedicated_server_console_read', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerWorldDownloadSchema = toolObject('dedicated_server_world_download', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerCreateSchema = toolObject('dedicated_server_create', {
+  offerId: z.string().trim().min(1).describe('Offer ID from dedicated_server_catalog.'),
+  offerVersion: z.number().int().positive().describe('Offer version from dedicated_server_catalog.'),
+  name: z.string().trim().min(1).max(64).optional().describe('Optional friendly display name for the server.'),
+  subdomain: z
+    .string()
+    .trim()
+    .min(1)
+    .max(63)
+    .optional()
+    .describe('Optional custom subdomain prefix (e.g. "my-smp" for my-smp.play.xmcl.app).'),
+  idempotencyKey: z.string().trim().min(1).optional().describe('Optional idempotency key.'),
+})
+
+export const dedicatedServerUpdateSchema = toolObject('dedicated_server_update', {
+  serviceId: dedicatedServerIdSchema,
+  name: z.string().trim().min(1).max(64).optional().describe('Server display name.'),
+  subdomain: z.string().trim().min(1).max(63).optional().describe('Custom subdomain prefix.'),
+  idleAutoStopMinutes: z
+    .number()
+    .int()
+    .min(0)
+    .max(1440)
+    .optional()
+    .describe('Auto-stop server after N minutes with 0 players (0 disables auto-stop).'),
+  onlineMode: z.boolean().optional().describe('Require Mojang/Microsoft online-mode authentication.'),
+  motd: z.string().max(256).optional().describe('Server MOTD shown in the multiplayer list.'),
+  maxPlayers: z.number().int().min(1).max(1000).optional().describe('Maximum concurrent players.'),
+  viewDistance: z.number().int().min(2).max(32).optional().describe('Server chunk view distance.'),
+  difficulty: z
+    .enum(['peaceful', 'easy', 'normal', 'hard'])
+    .optional()
+    .describe('World difficulty.'),
+  gamemode: z
+    .enum(['survival', 'creative', 'adventure', 'spectator'])
+    .optional()
+    .describe('Default player gamemode.'),
+  pvp: z.boolean().optional().describe('Enable player-vs-player combat.'),
+  whitelistEnabled: z.boolean().optional().describe('Enable server whitelist.'),
+})
+
+export const dedicatedServerDeployInstanceSchema = toolObject('dedicated_server_deploy_instance', {
+  serviceId: dedicatedServerIdSchema,
+  instanceId: instanceIdSchema
+    .optional()
+    .describe('Local launcher instance id to deploy. Omit to use the active instance.'),
+  onlineMode: z.boolean().optional().describe('Optional online-mode override for server.properties.'),
+  motd: z.string().max(256).optional().describe('Optional MOTD override for server.properties.'),
+})
+
+export const dedicatedServerStartSchema = toolObject('dedicated_server_start', {
+  serviceId: dedicatedServerIdSchema,
+  idempotencyKey: z.string().trim().min(1).optional().describe('Optional idempotency key.'),
+})
+
+export const dedicatedServerAdvanceSchema = toolObject('dedicated_server_advance', {
+  serviceId: dedicatedServerIdSchema,
+  action: z
+    .enum(['reconcile', 'bootstrap', 'release'])
+    .describe('Lifecycle step to advance: reconcile (check VM status), bootstrap (install & start MC), or release (free stopped VM).'),
+  forceEmergency: z
+    .boolean()
+    .optional()
+    .describe('Only for action="release": force emergency release if stuck.'),
+})
+
+export const dedicatedServerStopSchema = toolObject('dedicated_server_stop', {
+  serviceId: dedicatedServerIdSchema,
+  idempotencyKey: z.string().trim().min(1).optional().describe('Optional idempotency key.'),
+})
+
+export const dedicatedServerConsoleCommandSchema = toolObject('dedicated_server_console_command', {
+  serviceId: dedicatedServerIdSchema,
+  command: z
+    .string()
+    .trim()
+    .min(1)
+    .max(512)
+    .describe('Minecraft server console command (e.g. "op Steve", "whitelist add Alex", "gamerule keepInventory true").'),
+})
+
+export const dedicatedServerWorldResetSchema = toolObject('dedicated_server_world_reset', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerCancelSchema = toolObject('dedicated_server_cancel', {
+  serviceId: dedicatedServerIdSchema,
+})
+
 export const javaDiagnoseSchema = toolObject('java_diagnose', {
     instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
 })

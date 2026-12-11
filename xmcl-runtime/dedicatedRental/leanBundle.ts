@@ -5,8 +5,8 @@ import type {
 } from '@xmcl/runtime-api'
 import { createHash } from 'crypto'
 import { readFile } from 'fs/promises'
-import { join } from 'path'
-import { deflateRawSync } from 'zlib'
+import { basename, join } from 'path'
+import { deflateRawSync, inflateRawSync } from 'zlib'
 
 const ALLOWED_SERVER_DIRS = [
   'mods/',
@@ -25,6 +25,66 @@ const ALLOWED_ROOT_FILES = new Set([
   'server-icon.png',
 ])
 
+/**
+ * Strictly client-only render/UI/HUD mods that must never be deployed to a
+ * headless dedicated server (would crash or waste memory/startup time).
+ * Intentionally conservative: mods with optional server sync (e.g. appleskin,
+ * jei, rei, emi) are NOT listed here.
+ */
+export const KNOWN_CLIENT_ONLY_MOD_IDS: ReadonlySet<string> = new Set([
+  'sodium',
+  'iris',
+  'oculus',
+  'rubidium',
+  'embeddium',
+  'optifine',
+  'optifabric',
+  'modmenu',
+  'zoomify',
+  'lambdynamiclights',
+  'entityculling',
+  'immediatelyfast',
+  'continuity',
+  'indium',
+  'reeses-sodium-options',
+  'reeses_sodium_options',
+  'sodium-extra',
+  'sodium_extra',
+  'ferritecore-client',
+  'dynamicfps',
+  'dynamic-fps',
+  'dynamic_fps',
+  'capes',
+  'betterf3',
+  'sound-physics-remastered',
+  'presencefootsteps',
+  'ambientsounds',
+  'visuality',
+  'falling-leaves',
+  'fallingleaves',
+  'blur',
+  'xaerominimap',
+  'xaeroworldmap',
+  'journeymap-client',
+  'replaymod',
+  'flashback',
+  'freecam',
+  'litematica',
+  'minihud',
+  'tweakeroo',
+  'itemscroller',
+  'malilib',
+  'legendarytooltips',
+  'eatinganimationid',
+  'firstperson',
+  'notenoughanimations',
+  '3dskinlayers',
+  'skinlayers3d',
+  'shulkerboxtooltip-client',
+  'chat_heads',
+  'chatheads',
+])
+
 export interface LeanBundlePlan {
   loaderKind: DedicatedRentalLoaderKind
   loaderVersion?: string
@@ -32,6 +92,19 @@ export interface LeanBundlePlan {
   remoteMods: DedicatedRentalRemoteModRef[]
   bundledMods: InstanceFile[]
   bundledConfigs: InstanceFile[]
+  skippedClientOnlyMods: string[]
+}
+
+export interface LeanBundlePlanOptions {
+  /**
+   * Optional set of Modrinth project IDs known to have `server_side === 'unsupported'`.
+   */
+  clientOnlyModrinthProjectIds?: ReadonlySet<string>
+  /**
+   * Optional map of normalized relative mod path (e.g. `mods/foo.jar`) to
+   * detected client-only flag (e.g. from fabric.mod.json / quilt.mod.json).
+   */
+  clientOnlyModPaths?: ReadonlySet<string>
 }
 
 export function resolveInstanceLoaderSpec(runtime: Partial<RuntimeVersions>): {
@@ -48,6 +121,13 @@ export function resolveInstanceLoaderSpec(runtime: Partial<RuntimeVersions>): {
       minecraftVersion,
       loaderKind: 'neoforge',
       loaderVersion: runtime.neoForged.trim(),
+    }
+  }
+  if (runtime.quiltLoader) {
+    return {
+      minecraftVersion,
+      loaderKind: 'quilt',
+      loaderVersion: runtime.quiltLoader.trim(),
     }
   }
   if (runtime.fabricLoader) {
@@ -68,6 +148,149 @@ export function resolveInstanceLoaderSpec(runtime: Partial<RuntimeVersions>): {
     minecraftVersion,
     loaderKind: 'vanilla',
   }
+}
+
+/**
+ * Extracts a specific small text entry (e.g. `fabric.mod.json` or `quilt.mod.json`)
+ * from a ZIP/JAR buffer without external dependencies.
+ */
+function readZipTextEntry(zipBuf: Buffer, targetName: string): string | undefined {
+  // Locate End of Central Directory (EOCD) signature 0x06054b50 from the end
+  let eocdOffset = -1
+  const minOffset = Math.max(0, zipBuf.length - 65557)
+  for (let i = zipBuf.length - 22; i >= minOffset; i -= 1) {
+    if (zipBuf.readUInt32LE(i) === 0x06054b50) {
+      eocdOffset = i
+      break
+    }
+  }
+  if (eocdOffset < 0) return undefined
+
+  const totalEntries = zipBuf.readUInt16LE(eocdOffset + 10)
+  let cdOffset = zipBuf.readUInt32LE(eocdOffset + 16)
+
+  for (let i = 0; i < totalEntries && cdOffset + 46 <= zipBuf.length; i += 1) {
+    if (zipBuf.readUInt32LE(cdOffset) !== 0x02014b50) break
+    const method = zipBuf.readUInt16LE(cdOffset + 10)
+    const compressedSize = zipBuf.readUInt32LE(cdOffset + 20)
+    const nameLen = zipBuf.readUInt16LE(cdOffset + 28)
+    const extraLen = zipBuf.readUInt16LE(cdOffset + 30)
+    const commentLen = zipBuf.readUInt16LE(cdOffset + 32)
+    const localHeaderOffset = zipBuf.readUInt32LE(cdOffset + 42)
+    const name = zipBuf.subarray(cdOffset + 46, cdOffset + 46 + nameLen).toString('utf8')
+
+    if (name === targetName) {
+      if (localHeaderOffset + 30 > zipBuf.length) return undefined
+      if (zipBuf.readUInt32LE(localHeaderOffset) !== 0x04034b50) return undefined
+      const localNameLen = zipBuf.readUInt16LE(localHeaderOffset + 26)
+      const localExtraLen = zipBuf.readUInt16LE(localHeaderOffset + 28)
+      const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen
+      const dataEnd = dataStart + compressedSize
+      if (dataEnd > zipBuf.length) return undefined
+      const payload = zipBuf.subarray(dataStart, dataEnd)
+      if (method === 0) {
+        return payload.toString('utf8')
+      }
+      if (method === 8) {
+        try {
+          return inflateRawSync(payload).toString('utf8')
+        } catch {
+          return undefined
+        }
+      }
+      return undefined
+    }
+
+    cdOffset += 46 + nameLen + extraLen + commentLen
+  }
+  return undefined
+}
+
+/**
+ * Inspects a local `.jar` file for explicit client-only metadata in
+ * `fabric.mod.json` (`"environment": "client"`) or `quilt.mod.json`
+ * (`"quilt_loader": { "metadata": ... }` / `"minecraft": { "environment": "client" }`),
+ * or a known strictly client-only mod ID.
+ */
+export async function isLocalModJarClientOnly(jarPath: string): Promise<boolean> {
+  try {
+    const buf = await readFile(jarPath)
+    const fabricRaw = readZipTextEntry(buf, 'fabric.mod.json')
+    if (fabricRaw) {
+      try {
+        const meta = JSON.parse(fabricRaw) as { id?: string; environment?: string }
+        if (meta.environment === 'client') return true
+        if (typeof meta.id === 'string' && KNOWN_CLIENT_ONLY_MOD_IDS.has(meta.id.toLowerCase())) {
+          return true
+        }
+      } catch {
+        // ignore malformed json
+      }
+    }
+    const quiltRaw = readZipTextEntry(buf, 'quilt.mod.json')
+    if (quiltRaw) {
+      try {
+        const meta = JSON.parse(quiltRaw) as {
+          quilt_loader?: { id?: string }
+          minecraft?: { environment?: string }
+          environment?: string
+        }
+        if (meta.minecraft?.environment === 'client' || meta.environment === 'client') {
+          return true
+        }
+        const id = meta.quilt_loader?.id
+        if (typeof id === 'string' && KNOWN_CLIENT_ONLY_MOD_IDS.has(id.toLowerCase())) {
+          return true
+        }
+      } catch {
+        // ignore malformed json
+      }
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
+function matchesKnownClientOnlyFilename(relPath: string): boolean {
+  const file = basename(relPath).toLowerCase().replace(/\.jar$/, '')
+  for (const modId of KNOWN_CLIENT_ONLY_MOD_IDS) {
+    if (
+      file === modId ||
+      file.startsWith(`${modId}-`) ||
+      file.startsWith(`${modId}_`) ||
+      file.startsWith(`${modId}+`)
+    ) {
+      return true
+    }
+  }
+  return false
+}
+
+/**
+ * Scans local mod JARs in `instancePath` to detect client-only mods via
+ * `fabric.mod.json` / `quilt.mod.json`. Returns a Set of normalized relative paths.
+ */
+export async function detectClientOnlyModPaths(
+  instancePath: string,
+  files: readonly InstanceFile[],
+): Promise<Set<string>> {
+  const result = new Set<string>()
+  const modPaths: string[] = []
+  for (const file of files) {
+    const rel = file.path.replaceAll('\\', '/').replace(/^\.\//, '')
+    if (rel.startsWith('mods/') && rel.toLowerCase().endsWith('.jar')) {
+      modPaths.push(rel)
+    }
+  }
+  await Promise.all(
+    modPaths.map(async (rel) => {
+      if (await isLocalModJarClientOnly(join(instancePath, rel))) {
+        result.add(rel)
+      }
+    }),
+  )
+  return result
 }
 
 function isAllowedServerPath(relPath: string): boolean {
@@ -109,21 +332,35 @@ function hasDirectOfficialDownload(file: InstanceFile): boolean {
  * - `bundledMods`: local/custom mods or CurseForge distribution-disabled mods that must
  *   be included in the lean ZIP
  * - `bundledConfigs`: server-relevant configs/scripts/datapacks packed into the lean ZIP
+ * - `skippedClientOnlyMods`: client-only mods excluded from deployment
  */
 export function planLeanServerBundle(
   runtime: Partial<RuntimeVersions>,
   files: readonly InstanceFile[],
+  options?: LeanBundlePlanOptions,
 ): LeanBundlePlan {
   const loader = resolveInstanceLoaderSpec(runtime)
   const remoteMods: DedicatedRentalRemoteModRef[] = []
   const bundledMods: InstanceFile[] = []
   const bundledConfigs: InstanceFile[] = []
+  const skippedClientOnlyMods: string[] = []
 
   for (const file of files) {
     const rel = file.path.replaceAll('\\', '/').replace(/^\.\//, '')
     if (!isAllowedServerPath(rel)) continue
 
     if (rel.startsWith('mods/') && rel.toLowerCase().endsWith('.jar')) {
+      const isClientOnly =
+        options?.clientOnlyModPaths?.has(rel) ||
+        (file.modrinth?.projectId &&
+          options?.clientOnlyModrinthProjectIds?.has(file.modrinth.projectId)) ||
+        matchesKnownClientOnlyFilename(rel)
+
+      if (isClientOnly) {
+        skippedClientOnlyMods.push(basename(rel))
+        continue
+      }
+
       const canDownloadRemotely = hasDirectOfficialDownload(file)
       if (canDownloadRemotely && file.modrinth?.projectId && file.modrinth?.versionId) {
         remoteMods.push({
@@ -157,6 +394,7 @@ export function planLeanServerBundle(
     remoteMods,
     bundledMods,
     bundledConfigs,
+    skippedClientOnlyMods,
   }
 }
 
@@ -214,7 +452,7 @@ function crc32(buf: Buffer): number {
   return (c ^ 0xffffffff) >>> 0
 }
 
-function createSimpleZip(entries: Array<{ name: string; data: Buffer }>): Buffer {
+export function createSimpleZip(entries: Array<{ name: string; data: Buffer }>): Buffer {
   const localParts: Buffer[] = []
   const centralParts: Buffer[] = []
   let offset = 0

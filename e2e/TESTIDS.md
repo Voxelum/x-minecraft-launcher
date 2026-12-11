@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 411 (in 355 Vue files)
+**Total anchors:** 442 (in 357 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -146,24 +146,52 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `create-instance` | [`xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36`](../xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36) |
 | `custom-css-editor-textarea` | [`xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26`](../xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26) |
 | `custom-css-global-toggle` | [`xmcl-keystone-ui/src/components/AppearanceItems.vue#L376`](../xmcl-keystone-ui/src/components/AppearanceItems.vue#L376) |
+| `dedicated-confirm-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L482`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L482) |
+| `dedicated-confirm-submit-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L505`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L505) |
+| `dedicated-console-command-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L116`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L116) |
+| `dedicated-console-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L7`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L7) |
+| `dedicated-console-last-error` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L67`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L67) |
+| `dedicated-console-log` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L75`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L75) |
+| `dedicated-console-online-badge` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L21`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L21) |
+| `dedicated-console-refresh-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L47`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L47) |
+| `dedicated-console-send-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L124`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L124) |
 | `dedicated-create-confirm-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L127`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L127) |
 | `dedicated-create-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L8`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L8) |
 | `dedicated-create-name-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L90`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L90) |
-| `dedicated-offer-card` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L269`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L269) |
-| `dedicated-offer-select-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L352`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L352) |
+| `dedicated-offer-card` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L350`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L350) |
+| `dedicated-offer-select-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L433`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L433) |
 | `dedicated-offer-subdomain-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L107`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L107) |
 | `dedicated-region-map` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L3`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L3) |
 | `dedicated-region-nearest-indicator` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L32`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L32) |
 | `dedicated-region-switch-nearest` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L42`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L42) |
-| `dedicated-server-address-chip` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L194`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L194) |
-| `dedicated-server-address-panel` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L149`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L149) |
+| `dedicated-server-address-chip` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L225`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L225) |
+| `dedicated-server-address-panel` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L180`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L180) |
+| `dedicated-server-cancel-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L292`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L292) |
 | `dedicated-server-card` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L49`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L49) |
-| `dedicated-server-configure-instance` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L111`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L111) |
-| `dedicated-server-edit-subdomain-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L226`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L226) |
-| `dedicated-server-ip-chip` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L208`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L208) |
-| `dedicated-server-open-instance` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L101`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L101) |
-| `dedicated-server-subdomain-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L165`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L165) |
-| `dedicated-server-subdomain-save` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L172`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L172) |
+| `dedicated-server-configure-instance` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L142`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L142) |
+| `dedicated-server-console-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L101`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L101) |
+| `dedicated-server-download-world-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L268`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L268) |
+| `dedicated-server-edit-subdomain-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L257`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L257) |
+| `dedicated-server-error-alert` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L307`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L307) |
+| `dedicated-server-ip-chip` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L239`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L239) |
+| `dedicated-server-online-badge` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L111`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L111) |
+| `dedicated-server-open-instance` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L132`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L132) |
+| `dedicated-server-reset-world-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L280`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L280) |
+| `dedicated-server-settings-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L121`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L121) |
+| `dedicated-server-subdomain-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L196`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L196) |
+| `dedicated-server-subdomain-save` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L203`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L203) |
+| `dedicated-settings-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L8`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L8) |
+| `dedicated-settings-difficulty-select` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L143`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L143) |
+| `dedicated-settings-gamemode-select` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L155`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L155) |
+| `dedicated-settings-idle-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L76`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L76) |
+| `dedicated-settings-max-players-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L116`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L116) |
+| `dedicated-settings-motd-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L102`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L102) |
+| `dedicated-settings-name-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L60`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L60) |
+| `dedicated-settings-online-mode-switch` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L167`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L167) |
+| `dedicated-settings-pvp-switch` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L176`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L176) |
+| `dedicated-settings-save-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L202`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L202) |
+| `dedicated-settings-view-distance-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L128`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L128) |
+| `dedicated-settings-whitelist-switch` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L185`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedSettingsDialog.vue#L185) |
 | `developer-mode` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L66`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L66) |
 | `enter-big-picture-btn` | [`xmcl-keystone-ui/src/views/AppSystemBar.vue#L99`](../xmcl-keystone-ui/src/views/AppSystemBar.vue#L99) |
 | `gamepad-hints-card` | [`xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L4`](../xmcl-keystone-ui/src/views/AppGamepadQuickMenu.vue#L4) |
@@ -387,13 +415,16 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `store-project-card` | [`xmcl-keystone-ui/src/components/StoreExploreCardModern.vue#L4`](../xmcl-keystone-ui/src/components/StoreExploreCardModern.vue#L4) |
 | `store-search` | [`xmcl-keystone-ui/src/views/StoreEntry.vue#L180`](../xmcl-keystone-ui/src/views/StoreEntry.vue#L180) |
 | `together-server-buy-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L54`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L54) |
-| `together-server-deploy-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L268`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L268) |
+| `together-server-console-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L292`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L292) |
+| `together-server-deploy-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L313`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L313) |
 | `together-server-edit-subdomain-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L156`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L156) |
 | `together-server-empty-card` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L38`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L38) |
+| `together-server-error-alert` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L270`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L270) |
 | `together-server-select` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L84`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L84) |
 | `together-server-signin-card` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L15`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L15) |
-| `together-server-start-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L279`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L279) |
-| `together-server-stop-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L290`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L290) |
+| `together-server-skipped-mods-alert` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L259`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L259) |
+| `together-server-start-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L324`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L324) |
+| `together-server-stop-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L335`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L335) |
 | `together-server-subdomain-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L175`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L175) |
 | `together-server-subdomain-save` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L182`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L182) |
 | `unbind-server-upstream` | [`xmcl-keystone-ui/src/views/BaseSettingServer.vue#L41`](../xmcl-keystone-ui/src/views/BaseSettingServer.vue#L41) |

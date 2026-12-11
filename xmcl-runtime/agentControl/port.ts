@@ -1,4 +1,19 @@
-import type { AgentMarketProjectListPresentation, InstanceId } from '@xmcl/runtime-api'
+import type {
+  AgentMarketProjectListPresentation,
+  DedicatedRentalAllocation,
+  DedicatedRentalBootstrapResult,
+  DedicatedRentalCatalog,
+  DedicatedRentalConsoleCommandResult,
+  DedicatedRentalConsoleSnapshot,
+  DedicatedRentalDeployInstanceResult,
+  DedicatedRentalReconcileResult,
+  DedicatedRentalReleaseResult,
+  DedicatedRentalServiceDetail,
+  DedicatedRentalServiceRecord,
+  DedicatedRentalUpdateInput,
+  DedicatedRentalWorldDownloadResult,
+  InstanceId,
+} from '@xmcl/runtime-api'
 import type { DependencyPlan } from './dependencies'
 import type { HttpFetchInput, HttpFetchResult } from './httpFetch'
 
@@ -555,4 +570,47 @@ export interface LauncherPort {
     skinUrl: string
     slim: boolean
   }): Promise<{ ok: true; userId: string; profileId: string; profileName: string; authority: string; slim: boolean }>
+
+  // Dedicated Rental Servers (Together Cloud Dedicated Servers)
+  getDedicatedRentalCatalog?(): Promise<DedicatedRentalCatalog>
+  listDedicatedRentalServices?(): Promise<DedicatedRentalServiceRecord[]>
+  getDedicatedRentalService?(serviceId: string): Promise<DedicatedRentalServiceDetail>
+  createDedicatedRentalService?(input: {
+    offerId: string
+    offerVersion: number
+    name?: string
+    subdomain?: string
+    idempotencyKey?: string
+  }): Promise<DedicatedRentalServiceRecord>
+  updateDedicatedRentalService?(
+    serviceId: string,
+    input: DedicatedRentalUpdateInput,
+  ): Promise<DedicatedRentalServiceRecord>
+  deployInstanceToDedicatedRental?(input: {
+    serviceId: string
+    instanceId?: InstanceId
+    onlineMode?: boolean
+    motd?: string
+  }): Promise<DedicatedRentalDeployInstanceResult>
+  startDedicatedRentalService?(input: {
+    serviceId: string
+    idempotencyKey?: string
+  }): Promise<DedicatedRentalAllocation>
+  advanceDedicatedRentalService?(input: {
+    serviceId: string
+    action: 'reconcile' | 'bootstrap' | 'release'
+    forceEmergency?: boolean
+  }): Promise<DedicatedRentalReconcileResult | DedicatedRentalBootstrapResult | DedicatedRentalReleaseResult>
+  stopDedicatedRentalService?(input: {
+    serviceId: string
+    idempotencyKey?: string
+  }): Promise<DedicatedRentalAllocation>
+  getDedicatedRentalConsole?(serviceId: string): Promise<DedicatedRentalConsoleSnapshot>
+  sendDedicatedRentalConsoleCommand?(input: {
+    serviceId: string
+    command: string
+  }): Promise<DedicatedRentalConsoleCommandResult>
+  getDedicatedRentalWorldDownload?(serviceId: string): Promise<DedicatedRentalWorldDownloadResult>
+  resetDedicatedRentalWorld?(serviceId: string): Promise<DedicatedRentalServiceRecord>
+  cancelDedicatedRentalService?(serviceId: string): Promise<DedicatedRentalServiceRecord>
 }

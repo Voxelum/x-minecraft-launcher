@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import os from 'node:os'
 import { access, stat } from 'node:fs/promises'
 import { basename, join } from 'node:path'
@@ -29,6 +30,8 @@ import {
   JavaCompatibleState,
   type AgentMarketProjectListPresentation,
   type AgentMarketProjectType,
+  type DedicatedRentalService as IDedicatedRentalService,
+  type DedicatedRentalUpdateInput,
   type Java,
   type JavaRecord,
   type VersionHeader,
@@ -519,6 +522,7 @@ export interface XmclControlServices {
     stopService(instancePath: string): Promise<unknown>
     restartService(instancePath: string): Promise<unknown>
   }
+  dedicatedRental?: IDedicatedRentalService
   system?: {
     getSystemInfo(): Promise<SystemInfoSummary>
   }
@@ -2879,6 +2883,103 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               case 'restart':
                 return services.remoteServer!.restartService(instancePath)
             }
+          },
+        }
+      : {}),
+
+    ...(services.dedicatedRental
+      ? {
+          async getDedicatedRentalCatalog() {
+            return services.dedicatedRental!.getDedicatedRentalCatalog()
+          },
+          async listDedicatedRentalServices() {
+            return services.dedicatedRental!.listDedicatedRentalServices()
+          },
+          async getDedicatedRentalService(serviceId: string) {
+            return services.dedicatedRental!.getDedicatedRentalService(serviceId)
+          },
+          async createDedicatedRentalService(input: {
+            offerId: string
+            offerVersion: number
+            name?: string
+            subdomain?: string
+            idempotencyKey?: string
+          }) {
+            return services.dedicatedRental!.createDedicatedRentalService({
+              offerId: input.offerId,
+              offerVersion: input.offerVersion,
+              name: input.name,
+              subdomain: input.subdomain,
+              idempotencyKey: input.idempotencyKey || randomUUID(),
+            })
+          },
+          async updateDedicatedRentalService(serviceId: string, input: DedicatedRentalUpdateInput) {
+            return services.dedicatedRental!.updateDedicatedRentalService(serviceId, input)
+          },
+          async deployInstanceToDedicatedRental(input: {
+            serviceId: string
+            instanceId?: ReturnType<typeof asInstanceId>
+            onlineMode?: boolean
+            motd?: string
+          }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            return services.dedicatedRental!.deployInstanceToDedicatedRental({
+              serviceId: input.serviceId,
+              instancePath,
+              onlineMode: input.onlineMode,
+              motd: input.motd,
+            })
+          },
+          async startDedicatedRentalService(input: { serviceId: string; idempotencyKey?: string }) {
+            return services.dedicatedRental!.startDedicatedRentalService(
+              input.serviceId,
+              input.idempotencyKey || randomUUID(),
+            )
+          },
+          async advanceDedicatedRentalService(input: {
+            serviceId: string
+            action: 'reconcile' | 'bootstrap' | 'release'
+            forceEmergency?: boolean
+          }) {
+            switch (input.action) {
+              case 'reconcile':
+                return services.dedicatedRental!.reconcileDedicatedRentalService(input.serviceId)
+              case 'bootstrap':
+                return services.dedicatedRental!.bootstrapDedicatedRentalService(input.serviceId)
+              case 'release':
+                return services.dedicatedRental!.releaseDedicatedRentalService(
+                  input.serviceId,
+                  input.forceEmergency,
+                )
+            }
+          },
+          async stopDedicatedRentalService(input: { serviceId: string; idempotencyKey?: string }) {
+            return services.dedicatedRental!.stopDedicatedRentalService(
+              input.serviceId,
+              input.idempotencyKey || randomUUID(),
+            )
+          },
+          async getDedicatedRentalConsole(serviceId: string) {
+            return services.dedicatedRental!.getDedicatedRentalConsole(serviceId)
+          },
+          async sendDedicatedRentalConsoleCommand(input: { serviceId: string; command: string }) {
+            return services.dedicatedRental!.sendDedicatedRentalConsoleCommand(
+              input.serviceId,
+              input.command,
+            )
+          },
+          async getDedicatedRentalWorldDownload(serviceId: string) {
+            return services.dedicatedRental!.getDedicatedRentalWorldDownload(serviceId)
+          },
+          async resetDedicatedRentalWorld(serviceId: string) {
+            return services.dedicatedRental!.resetDedicatedRentalWorld(serviceId)
+          },
+          async cancelDedicatedRentalService(serviceId: string) {
+            return services.dedicatedRental!.cancelDedicatedRentalService(serviceId)
           },
         }
       : {}),

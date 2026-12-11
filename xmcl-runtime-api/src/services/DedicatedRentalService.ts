@@ -85,6 +85,11 @@ export interface DedicatedRentalAllocation {
   savedRevisionId?: string
   lastError?: string | null
   lastHeartbeatAt?: string
+  onlinePlayers?: number
+  onlinePlayerNames?: string[]
+  idleSince?: string
+  stopReason?: string
+  consoleTail?: string[]
   leaseExpiresAt: string
   usage: DedicatedRentalUsage
   createdAt: string
@@ -94,7 +99,7 @@ export interface DedicatedRentalAllocation {
   updatedAt: string
 }
 
-export type DedicatedRentalLoaderKind = 'vanilla' | 'fabric' | 'forge' | 'neoforge'
+export type DedicatedRentalLoaderKind = 'vanilla' | 'fabric' | 'forge' | 'neoforge' | 'quilt' | 'paper'
 
 export interface DedicatedRentalRemoteModRef {
   provider: 'modrinth' | 'curseforge'
@@ -134,6 +139,10 @@ export interface DedicatedRentalModpackConfig {
   motd?: string
   maxPlayers?: number
   viewDistance?: number
+  difficulty?: string
+  gamemode?: string
+  pvp?: boolean
+  whitelistEnabled?: boolean
   updatedAt: string
 }
 
@@ -146,6 +155,44 @@ export interface DedicatedRentalDeployInstanceResult {
   bundledModCount: number
   bundledConfigCount: number
   bundleSizeBytes: number
+  skippedClientOnlyMods: string[]
+}
+
+export interface DedicatedRentalUpdateInput {
+  name?: string
+  subdomain?: string
+  idleAutoStopMinutes?: number
+  onlineMode?: boolean
+  motd?: string
+  maxPlayers?: number
+  viewDistance?: number
+  difficulty?: string
+  gamemode?: string
+  pvp?: boolean
+  whitelistEnabled?: boolean
+}
+
+export interface DedicatedRentalConsoleSnapshot {
+  allocationId?: string
+  stage?: string
+  lines: string[]
+  onlinePlayers?: number
+  onlinePlayerNames?: string[]
+  lastError?: string | null
+}
+
+export interface DedicatedRentalConsoleCommandResult {
+  ok: true
+  commandId: string
+}
+
+export interface DedicatedRentalWorldDownloadResult {
+  url: string
+  revisionId: string
+  sizeBytes: number
+  sha256: string
+  committedAt: string
+  expiresAt: string
 }
 
 export interface DedicatedRentalServiceRecord {
@@ -157,6 +204,7 @@ export interface DedicatedRentalServiceRecord {
   offer: DedicatedRentalOffer
   status: 'active' | 'cancelled'
   generation: number
+  idleAutoStopMinutes?: number
   activeAllocationId?: string | null
   canonical?: DedicatedRentalCanonicalSnapshot
   modpack?: DedicatedRentalModpackConfig
@@ -216,6 +264,18 @@ export interface DedicatedRentalService {
     serviceId: string,
     subdomain: string,
   ): Promise<DedicatedRentalServiceRecord>
+  updateDedicatedRentalService(
+    serviceId: string,
+    input: DedicatedRentalUpdateInput,
+  ): Promise<DedicatedRentalServiceRecord>
+  cancelDedicatedRentalService(serviceId: string): Promise<DedicatedRentalServiceRecord>
+  getDedicatedRentalConsole(serviceId: string): Promise<DedicatedRentalConsoleSnapshot>
+  sendDedicatedRentalConsoleCommand(
+    serviceId: string,
+    command: string,
+  ): Promise<DedicatedRentalConsoleCommandResult>
+  getDedicatedRentalWorldDownload(serviceId: string): Promise<DedicatedRentalWorldDownloadResult>
+  resetDedicatedRentalWorld(serviceId: string): Promise<DedicatedRentalServiceRecord>
   startDedicatedRentalService(
     serviceId: string,
     idempotencyKey: string,

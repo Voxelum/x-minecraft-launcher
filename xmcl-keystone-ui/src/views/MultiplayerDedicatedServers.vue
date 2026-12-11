@@ -92,7 +92,38 @@
             </div>
           </div>
 
-          <div class="flex shrink-0 items-center gap-2">
+          <div class="flex shrink-0 flex-wrap items-center gap-2">
+            <v-btn
+              v-if="hasConsole(service)"
+              size="small"
+              variant="tonal"
+              prepend-icon="terminal"
+              data-testid="dedicated-server-console-btn"
+              @click="openConsole(service)"
+            >
+              <span>{{ t('dedicatedServer.console') }}</span>
+              <v-chip
+                v-if="service.activeAllocation?.onlinePlayers !== undefined"
+                size="x-small"
+                color="success"
+                variant="flat"
+                class="ml-1.5"
+                data-testid="dedicated-server-online-badge"
+              >
+                {{ t('dedicatedServer.onlineCount', { count: service.activeAllocation.onlinePlayers }) }}
+              </v-chip>
+            </v-btn>
+
+            <v-btn
+              size="small"
+              variant="text"
+              prepend-icon="settings"
+              data-testid="dedicated-server-settings-btn"
+              @click="openSettings(service)"
+            >
+              {{ t('dedicatedServer.settings') }}
+            </v-btn>
+
             <v-btn
               v-if="boundInstance(service)"
               size="small"
@@ -210,7 +241,7 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
               <span v-if="service.canonical" class="text-[11px] opacity-55 hidden sm:inline">
                 {{
                   t('dedicatedServer.lastSaved', {
@@ -228,16 +259,66 @@
               >
                 {{ service.hostname ? t('dedicatedServer.subdomainEdit') : t('dedicatedServer.subdomainSet') }}
               </v-btn>
+              <v-btn
+                v-if="service.canonical"
+                size="x-small"
+                variant="text"
+                prepend-icon="download"
+                :loading="downloadingServiceId === service.serviceId"
+                data-testid="dedicated-server-download-world-btn"
+                @click="downloadWorld(service)"
+              >
+                {{ t('dedicatedServer.downloadWorld') }}
+              </v-btn>
+              <v-btn
+                v-if="canResetWorld(service)"
+                size="x-small"
+                variant="text"
+                color="warning"
+                prepend-icon="restart_alt"
+                :loading="busyServiceId === service.serviceId"
+                data-testid="dedicated-server-reset-world-btn"
+                @click="promptResetWorld(service)"
+              >
+                {{ t('dedicatedServer.resetWorld') }}
+              </v-btn>
+              <v-btn
+                v-if="canCancelService(service)"
+                size="x-small"
+                variant="text"
+                color="error"
+                prepend-icon="delete_outline"
+                :loading="busyServiceId === service.serviceId"
+                data-testid="dedicated-server-cancel-btn"
+                @click="promptCancelService(service)"
+              >
+                {{ t('dedicatedServer.cancelServer') }}
+              </v-btn>
             </div>
           </div>
         </div>
 
-        <div
+        <v-alert
           v-if="service.activeAllocation?.lastError"
-          class="mt-2 text-xs text-error"
+          type="error"
+          variant="tonal"
+          density="compact"
+          class="mt-3"
+          data-testid="dedicated-server-error-alert"
         >
-          {{ service.activeAllocation.lastError }}
-        </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs">{{ service.activeAllocation.lastError }}</span>
+            <v-btn
+              size="x-small"
+              variant="text"
+              color="error"
+              prepend-icon="terminal"
+              @click="openConsole(service)"
+            >
+              {{ t('dedicatedServer.inspectLogs') }}
+            </v-btn>
+          </div>
+        </v-alert>
       </v-card>
     </div>
 
@@ -378,6 +459,57 @@
       :error="createDialogError"
       @confirm="confirmCreate"
     />
+
+    <!-- Live Console Dialog -->
+    <MultiplayerDedicatedConsoleDialog
+      v-model="consoleDialogOpen"
+      :service="activeConsoleService"
+    />
+
+    <!-- Server Settings Dialog -->
+    <MultiplayerDedicatedSettingsDialog
+      v-model="settingsDialogOpen"
+      :service="activeSettingsService"
+      @saved="onSettingsSaved"
+    />
+
+    <!-- Destructive Action Confirmation Dialog (Reset World / Cancel Server) -->
+    <v-dialog
+      v-model="confirmDialogOpen"
+      max-width="440"
+      :persistent="confirmingAction"
+    >
+      <v-card v-if="confirmAction" data-testid="dedicated-confirm-dialog">
+        <v-card-title class="text-base font-semibold">
+          {{ confirmAction.type === 'reset-world' ? t('dedicatedServer.resetWorldConfirmTitle') : t('dedicatedServer.cancelServerConfirmTitle') }}
+        </v-card-title>
+        <v-card-text class="text-sm opacity-80">
+          {{
+            confirmAction.type === 'reset-world'
+              ? t('dedicatedServer.resetWorldConfirmBody', { name: confirmAction.service.name })
+              : t('dedicatedServer.cancelServerConfirmBody', { name: confirmAction.service.name })
+          }}
+        </v-card-text>
+        <v-card-actions class="gap-2">
+          <v-spacer />
+          <v-btn
+            variant="text"
+            :disabled="confirmingAction"
+            @click="confirmDialogOpen = false"
+          >
+            {{ t('shared.cancel') }}
+          </v-btn>
+          <v-btn
+            :color="confirmAction.type === 'reset-world' ? 'warning' : 'error'"
+            :loading="confirmingAction"
+            data-testid="dedicated-confirm-submit-btn"
+            @click="executeConfirmAction"
+          >
+            {{ confirmAction.type === 'reset-world' ? t('dedicatedServer.resetWorldConfirmAction') : t('dedicatedServer.cancelServerConfirmAction') }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -406,8 +538,10 @@ import {
   type DedicatedRentalOffer,
   type DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
+import MultiplayerDedicatedConsoleDialog from './MultiplayerDedicatedConsoleDialog.vue'
 import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
 import MultiplayerDedicatedRegionMap from './MultiplayerDedicatedRegionMap.vue'
+import MultiplayerDedicatedSettingsDialog from './MultiplayerDedicatedSettingsDialog.vue'
 
 const emit = defineEmits<{
   (e: 'balance-changed'): void
@@ -437,9 +571,27 @@ const creating = ref(false)
 const createDialogError = ref<string>()
 
 const busyServiceId = ref<string>()
+const downloadingServiceId = ref<string>()
 const editingSubdomainServiceId = ref<string>()
 const editingSubdomainValue = ref('')
 const savingSubdomainServiceId = ref<string>()
+
+const consoleDialogOpen = ref(false)
+const consoleServiceId = ref<string>()
+const activeConsoleService = computed(() =>
+  services.value.find((s) => s.serviceId === consoleServiceId.value),
+)
+
+const settingsDialogOpen = ref(false)
+const settingsServiceId = ref<string>()
+const activeSettingsService = computed(() =>
+  services.value.find((s) => s.serviceId === settingsServiceId.value),
+)
+
+const confirmDialogOpen = ref(false)
+const confirmingAction = ref(false)
+const confirmAction = ref<{ type: 'reset-world' | 'cancel-service'; service: DedicatedRentalServiceRecord }>()
+
 const bootstrappedAllocations = new Set<string>()
 let polling = false
 
@@ -753,6 +905,93 @@ function canStart(service: DedicatedRentalServiceRecord) {
 function canStop(service: DedicatedRentalServiceRecord) {
   const stage = service.activeAllocation?.stage
   return stage === 'ready' || stage === 'enrolled'
+}
+
+function hasConsole(service: DedicatedRentalServiceRecord) {
+  const stage = service.activeAllocation?.stage
+  return !!stage && stage !== 'released'
+}
+
+function isStopped(service: DedicatedRentalServiceRecord) {
+  const stage = service.activeAllocation?.stage
+  return !stage || stage === 'released' || stage === 'failed'
+}
+
+function canResetWorld(service: DedicatedRentalServiceRecord) {
+  return service.status === 'active' && isStopped(service) && !!service.canonical
+}
+
+function canCancelService(service: DedicatedRentalServiceRecord) {
+  return service.status === 'active' && isStopped(service)
+}
+
+function openConsole(service: DedicatedRentalServiceRecord) {
+  consoleServiceId.value = service.serviceId
+  consoleDialogOpen.value = true
+}
+
+function openSettings(service: DedicatedRentalServiceRecord) {
+  settingsServiceId.value = service.serviceId
+  settingsDialogOpen.value = true
+}
+
+function onSettingsSaved(updated: DedicatedRentalServiceRecord) {
+  const idx = services.value.findIndex((s) => s.serviceId === updated.serviceId)
+  if (idx >= 0) {
+    services.value[idx] = { ...services.value[idx], ...updated }
+    emit('services-updated', [...services.value])
+  } else {
+    void refresh()
+  }
+}
+
+async function downloadWorld(service: DedicatedRentalServiceRecord) {
+  downloadingServiceId.value = service.serviceId
+  errorMessage.value = undefined
+  try {
+    const res = await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId)
+    window.open(res.url, '_blank', 'noopener,noreferrer')
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.downloadWorldError')
+  } finally {
+    downloadingServiceId.value = undefined
+  }
+}
+
+function promptResetWorld(service: DedicatedRentalServiceRecord) {
+  confirmAction.value = { type: 'reset-world', service }
+  confirmDialogOpen.value = true
+}
+
+function promptCancelService(service: DedicatedRentalServiceRecord) {
+  confirmAction.value = { type: 'cancel-service', service }
+  confirmDialogOpen.value = true
+}
+
+async function executeConfirmAction() {
+  const action = confirmAction.value
+  if (!action) return
+  confirmingAction.value = true
+  busyServiceId.value = action.service.serviceId
+  errorMessage.value = undefined
+  try {
+    if (action.type === 'reset-world') {
+      await dedicatedService.resetDedicatedRentalWorld(action.service.serviceId)
+    } else {
+      await dedicatedService.cancelDedicatedRentalService(action.service.serviceId)
+    }
+    confirmDialogOpen.value = false
+    confirmAction.value = undefined
+    await refresh()
+    emit('balance-changed')
+  } catch (err) {
+    errorMessage.value =
+      getErrorMessage(err) ||
+      t(action.type === 'reset-world' ? 'dedicatedServer.resetWorldError' : 'dedicatedServer.cancelServerError')
+  } finally {
+    confirmingAction.value = false
+    busyServiceId.value = undefined
+  }
 }
 
 function isTransitional(service: DedicatedRentalServiceRecord) {

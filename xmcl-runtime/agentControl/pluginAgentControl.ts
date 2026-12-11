@@ -12,6 +12,7 @@ import { formatModrinthAuthorization, getModrinthAccessToken } from '~/user/util
 import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService, VersionService } from '~/launch'
 import { ModpackService } from '~/modpack'
+import { DedicatedRentalService } from '~/dedicatedRental'
 import { RemoteServerService } from '~/remoteServer'
 import { CurseforgeV1Client, FileModLoaderType } from '@xmcl/curseforge'
 import { ModrinthV2Client } from '@xmcl/modrinth'
@@ -66,6 +67,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const theme = await app.registry.getOrCreate(ThemeService)
       const base = await app.registry.getOrCreate(BaseService)
       const remoteServer = await app.registry.getOrCreate(RemoteServerService)
+      const dedicatedRental = await app.registry.getOrCreate(DedicatedRentalService)
       const settings = await app.registry.get(kSettings)
       const getGameDataPath = await app.registry.get(kGameDataPath)
       const port = createServiceLauncherPort({
@@ -81,6 +83,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         shaderPacks,
         saves,
         remoteServer,
+        dedicatedRental,
         system: {
           getSystemInfo: () => base.getSystemInfo(),
         },

@@ -194,4 +194,93 @@ describe('DedicatedRentalService', () => {
     expect(calls[1].init?.method).toBe('PUT')
     expect(calls[1].init?.body).toBe(JSON.stringify({ subdomain: 'my-smp' }))
   })
+
+  it('supports P1 endpoints: update, cancel, console read/command, world download/reset', async () => {
+    const calls: Array<{ url: string; method?: string; body?: string }> = []
+    const app = {
+      fetch: vi.fn(async (input: string | URL, init?: RequestInit) => {
+        const url = String(input)
+        calls.push({ url, method: init?.method, body: init?.body as string | undefined })
+        if (url.endsWith('/console') && init?.method === 'GET') {
+          return new Response(
+            JSON.stringify({
+              allocationId: 'alloc_1',
+              stage: 'ready',
+              lines: ['[Server thread/INFO]: Done!'],
+              onlinePlayers: 2,
+              onlinePlayerNames: ['Steve', 'Alex'],
+            }),
+            { status: 200 },
+          )
+        }
+        if (url.endsWith('/console') && init?.method === 'POST') {
+          return new Response(JSON.stringify({ ok: true, commandId: 'cmd_1' }), { status: 200 })
+        }
+        if (url.endsWith('/world/download')) {
+          return new Response(
+            JSON.stringify({
+              url: 'https://blob.example/world.tar.zst',
+              revisionId: 'rev_1',
+              sizeBytes: 1024,
+              sha256: 'a'.repeat(64),
+              committedAt: '2026-01-01T00:00:00Z',
+              expiresAt: '2026-01-01T01:00:00Z',
+            }),
+            { status: 200 },
+          )
+        }
+        return new Response(JSON.stringify({ serviceId: 'dsvc_1', status: 'active' }), { status: 200 })
+      }),
+      getLogger: () => ({ warn: vi.fn(), log: vi.fn(), error: vi.fn() }),
+      registry: {
+        get: vi.fn().mockResolvedValue({ [XMCL_API_ENVIRONMENT_FLIGHT]: 'staging' }),
+      },
+    }
+    const account = {
+      [kXmclSessionAuthorization]: vi.fn(async () => ({
+        accessToken: 'tok',
+        accountId: 'acct_1',
+        tokenType: 'Bearer' as const,
+      })),
+    }
+
+    const svc = new DedicatedRentalService(app as any, account as any)
+
+    await svc.updateDedicatedRentalService('dsvc_1', {
+      name: ' My SMP ',
+      idleAutoStopMinutes: 30,
+      difficulty: 'hard',
+      pvp: true,
+    })
+    expect(calls[0]).toEqual({
+      url: 'https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1',
+      method: 'PATCH',
+      body: JSON.stringify({ name: 'My SMP', idleAutoStopMinutes: 30, difficulty: 'hard', pvp: true }),
+    })
+
+    const consoleSnap = await svc.getDedicatedRentalConsole('dsvc_1')
+    expect(consoleSnap.onlinePlayers).toBe(2)
+    expect(consoleSnap.lines).toEqual(['[Server thread/INFO]: Done!'])
+    expect(calls[1].method).toBe('GET')
+
+    const cmdRes = await svc.sendDedicatedRentalConsoleCommand('dsvc_1', ' op Steve ')
+    expect(cmdRes).toEqual({ ok: true, commandId: 'cmd_1' })
+    expect(calls[2]).toEqual({
+      url: 'https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/console',
+      method: 'POST',
+      body: JSON.stringify({ command: 'op Steve' }),
+    })
+
+    const dl = await svc.getDedicatedRentalWorldDownload('dsvc_1')
+    expect(dl.revisionId).toBe('rev_1')
+    expect(calls[3].method).toBe('GET')
+
+    await svc.resetDedicatedRentalWorld('dsvc_1')
+    expect(calls[4].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/world/reset')
+    expect(calls[4].method).toBe('POST')
+
+    await svc.cancelDedicatedRentalService('dsvc_1')
+    expect(calls[5].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/services/dsvc_1/cancel')
+    expect(calls[5].method).toBe('POST')
+  })
 })

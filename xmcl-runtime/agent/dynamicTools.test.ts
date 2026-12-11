@@ -402,4 +402,49 @@ describe('dynamicTools', () => {
       details: ['Instance: inst-1', 'Path: saves/World1'],
     })
   })
+
+  test('dedicated_server_* tools are discoverable via listTools with proper confirmation and high-risk classification', () => {
+    const tools = listTools()
+    const byName = new Map(tools.map((t) => [t.name, t]))
+
+    const readOnlyTools = [
+      'dedicated_server_catalog',
+      'dedicated_server_list',
+      'dedicated_server_get',
+      'dedicated_server_console_read',
+      'dedicated_server_world_download',
+    ]
+    for (const name of readOnlyTools) {
+      expect(byName.get(name), `${name} should be in listTools`).toBeDefined()
+      expect(byName.get(name)?.mutating).toBe(false)
+      expect(requiresDynamicToolConfirmation(name)).toBe(false)
+    }
+
+    const mediumMutatingTools = [
+      'dedicated_server_update',
+      'dedicated_server_deploy_instance',
+      'dedicated_server_start',
+      'dedicated_server_advance',
+      'dedicated_server_console_command',
+    ]
+    for (const name of mediumMutatingTools) {
+      expect(byName.get(name), `${name} should be in listTools`).toBeDefined()
+      expect(byName.get(name)?.mutating).toBe(true)
+      expect(requiresDynamicToolConfirmation(name)).toBe(true)
+      expect(describeDynamicToolConfirmation(name, { serviceId: 'dsvc_1' }, 'desc').risk).toBe('medium')
+    }
+
+    const highRiskMutatingTools = [
+      'dedicated_server_create',
+      'dedicated_server_stop',
+      'dedicated_server_world_reset',
+      'dedicated_server_cancel',
+    ]
+    for (const name of highRiskMutatingTools) {
+      expect(byName.get(name), `${name} should be in listTools`).toBeDefined()
+      expect(byName.get(name)?.mutating).toBe(true)
+      expect(requiresDynamicToolConfirmation(name)).toBe(true)
+      expect(describeDynamicToolConfirmation(name, { serviceId: 'dsvc_1' }, 'desc').risk).toBe('high')
+    }
+  })
 })

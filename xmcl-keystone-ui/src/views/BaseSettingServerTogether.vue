@@ -249,15 +249,60 @@
             <div v-if="deploySummary" class="mt-2 text-xs text-success">
               {{ deploySummary }}
             </div>
-            <div
-              v-if="activeService.activeAllocation?.lastError"
-              class="mt-2 text-xs text-error"
+            <v-alert
+              v-if="skippedClientModsNotice"
+              type="info"
+              variant="tonal"
+              density="compact"
+              closable
+              class="mt-2"
+              data-testid="together-server-skipped-mods-alert"
+              @click:close="skippedClientModsNotice = ''"
             >
-              {{ activeService.activeAllocation.lastError }}
-            </div>
+              <span class="text-xs">{{ skippedClientModsNotice }}</span>
+            </v-alert>
+            <v-alert
+              v-if="activeService.activeAllocation?.lastError"
+              type="error"
+              variant="tonal"
+              density="compact"
+              class="mt-2"
+              data-testid="together-server-error-alert"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs">{{ activeService.activeAllocation.lastError }}</span>
+                <v-btn
+                  size="x-small"
+                  variant="text"
+                  color="error"
+                  prepend-icon="terminal"
+                  @click="consoleDialogOpen = true"
+                >
+                  {{ t('dedicatedServer.inspectLogs') }}
+                </v-btn>
+              </div>
+            </v-alert>
           </div>
 
           <div class="flex shrink-0 flex-wrap items-center gap-2">
+            <v-btn
+              v-if="hasConsole(activeService)"
+              variant="tonal"
+              prepend-icon="terminal"
+              data-testid="together-server-console-btn"
+              @click="consoleDialogOpen = true"
+            >
+              <span>{{ t('dedicatedServer.console') }}</span>
+              <v-chip
+                v-if="activeService.activeAllocation?.onlinePlayers !== undefined"
+                size="x-small"
+                color="success"
+                variant="flat"
+                class="ml-1.5"
+              >
+                {{ t('dedicatedServer.onlineCount', { count: activeService.activeAllocation.onlinePlayers }) }}
+              </v-chip>
+            </v-btn>
             <v-btn
               v-if="canStart(activeService)"
               variant="tonal"
@@ -296,6 +341,11 @@
         </div>
       </v-card>
     </div>
+
+    <MultiplayerDedicatedConsoleDialog
+      v-model="consoleDialogOpen"
+      :service="activeService"
+    />
   </div>
 </template>
 
@@ -321,6 +371,7 @@ import {
   DedicatedRentalServiceKey,
   type DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
+import MultiplayerDedicatedConsoleDialog from './MultiplayerDedicatedConsoleDialog.vue'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -339,6 +390,8 @@ const dnsBaseDomain = ref('play.xmcl.app')
 const busy = ref(false)
 const deploying = ref(false)
 const deploySummary = ref('')
+const skippedClientModsNotice = ref('')
+const consoleDialogOpen = ref(false)
 const editingSubdomain = ref(false)
 const editingSubdomainValue = ref('')
 const savingSubdomain = ref(false)
@@ -521,6 +574,7 @@ async function deployCurrentInstance() {
   deploying.value = true
   errorMessage.value = undefined
   deploySummary.value = ''
+  skippedClientModsNotice.value = ''
   try {
     bind(service.serviceId, path.value)
     const res = await dedicatedService.deployInstanceToDedicatedRental({
@@ -532,6 +586,14 @@ async function deployCurrentInstance() {
       bundled: res.bundledModCount + res.bundledConfigCount,
       size: formatBytes(res.bundleSizeBytes),
     })
+    if (res.skippedClientOnlyMods?.length) {
+      const preview = res.skippedClientOnlyMods.slice(0, 5).join(', ')
+      const suffix = res.skippedClientOnlyMods.length > 5 ? '…' : ''
+      skippedClientModsNotice.value = t('dedicatedServer.skippedClientMods', {
+        count: res.skippedClientOnlyMods.length,
+        mods: `${preview}${suffix}`,
+      })
+    }
     await refresh()
   } catch (err) {
     errorMessage.value = getErrorMessage(err) || t('dedicatedServer.syncError')
@@ -584,6 +646,11 @@ function canStart(service: DedicatedRentalServiceRecord) {
 function canStop(service: DedicatedRentalServiceRecord) {
   const stage = service.activeAllocation?.stage
   return stage === 'ready' || stage === 'enrolled'
+}
+
+function hasConsole(service: DedicatedRentalServiceRecord) {
+  const stage = service.activeAllocation?.stage
+  return !!stage && stage !== 'released'
 }
 
 function isTransitional(service: DedicatedRentalServiceRecord) {

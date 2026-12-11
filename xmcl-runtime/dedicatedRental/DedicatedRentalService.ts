@@ -4,6 +4,8 @@ import {
   type DedicatedRentalAllocation,
   type DedicatedRentalBootstrapResult,
   type DedicatedRentalCatalog,
+  type DedicatedRentalConsoleCommandResult,
+  type DedicatedRentalConsoleSnapshot,
   type DedicatedRentalDeployInstanceResult,
   type DedicatedRentalOffer,
   type DedicatedRentalReconcileResult,
@@ -11,7 +13,10 @@ import {
   type DedicatedRentalService as IDedicatedRentalService,
   type DedicatedRentalServiceDetail,
   type DedicatedRentalServiceRecord,
+  type DedicatedRentalUpdateInput,
+  type DedicatedRentalWorldDownloadResult,
 } from '@xmcl/runtime-api'
+import { ModrinthV2Client } from '@xmcl/modrinth'
 import { randomUUID } from 'crypto'
 import { Inject, LauncherApp, LauncherAppKey } from '~/app'
 import { resolveXmclApiEndpoints, XMCL_API_ENVIRONMENT_FLIGHT } from '~/app/xmclApiBaseUrl'
@@ -19,7 +24,7 @@ import { kFlights } from '~/infra'
 import { InstanceManifestService } from '~/instanceIO'
 import { AbstractService, ExposeServiceKey } from '~/service'
 import { kXmclSessionAuthorization, XmclAccountService } from '~/xmclAccount'
-import { buildLeanServerBundleZip, planLeanServerBundle } from './leanBundle'
+import { buildLeanServerBundleZip, detectClientOnlyModPaths, planLeanServerBundle } from './leanBundle'
 
 export class DedicatedRentalApiError extends Exception<{
   type: 'dedicatedRentalApi'
@@ -69,7 +74,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
 
   private async request<T>(
     path: string,
-    init: { method: 'GET' | 'POST' | 'PUT'; body?: unknown; idempotencyKey?: string },
+    init: { method: 'GET' | 'POST' | 'PUT' | 'PATCH'; body?: unknown; idempotencyKey?: string },
   ): Promise<T> {
     const baseUrl = await this.resolveBaseUrl()
     const url = new URL(path.replace(/^\/+/, ''), `${baseUrl.replace(/\/+$/, '')}/`).toString()
@@ -199,6 +204,72 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     )
   }
 
+  async updateDedicatedRentalService(
+    serviceId: string,
+    input: DedicatedRentalUpdateInput,
+  ): Promise<DedicatedRentalServiceRecord> {
+    const body: Record<string, unknown> = {}
+    if (input.name !== undefined) body.name = input.name.trim()
+    if (input.subdomain !== undefined) body.subdomain = input.subdomain.trim()
+    if (input.idleAutoStopMinutes !== undefined) body.idleAutoStopMinutes = input.idleAutoStopMinutes
+    if (input.onlineMode !== undefined) body.onlineMode = input.onlineMode
+    if (input.motd !== undefined) body.motd = input.motd
+    if (input.maxPlayers !== undefined) body.maxPlayers = input.maxPlayers
+    if (input.viewDistance !== undefined) body.viewDistance = input.viewDistance
+    if (input.difficulty !== undefined) body.difficulty = input.difficulty
+    if (input.gamemode !== undefined) body.gamemode = input.gamemode
+    if (input.pvp !== undefined) body.pvp = input.pvp
+    if (input.whitelistEnabled !== undefined) body.whitelistEnabled = input.whitelistEnabled
+    return await this.request<DedicatedRentalServiceRecord>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}`,
+      {
+        method: 'PATCH',
+        body,
+      },
+    )
+  }
+
+  async cancelDedicatedRentalService(serviceId: string): Promise<DedicatedRentalServiceRecord> {
+    return await this.request<DedicatedRentalServiceRecord>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/cancel`,
+      { method: 'POST' },
+    )
+  }
+
+  async getDedicatedRentalConsole(serviceId: string): Promise<DedicatedRentalConsoleSnapshot> {
+    return await this.request<DedicatedRentalConsoleSnapshot>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/console`,
+      { method: 'GET' },
+    )
+  }
+
+  async sendDedicatedRentalConsoleCommand(
+    serviceId: string,
+    command: string,
+  ): Promise<DedicatedRentalConsoleCommandResult> {
+    return await this.request<DedicatedRentalConsoleCommandResult>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/console`,
+      {
+        method: 'POST',
+        body: { command: command.trim() },
+      },
+    )
+  }
+
+  async getDedicatedRentalWorldDownload(serviceId: string): Promise<DedicatedRentalWorldDownloadResult> {
+    return await this.request<DedicatedRentalWorldDownloadResult>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/download`,
+      { method: 'GET' },
+    )
+  }
+
+  async resetDedicatedRentalWorld(serviceId: string): Promise<DedicatedRentalServiceRecord> {
+    return await this.request<DedicatedRentalServiceRecord>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/world/reset`,
+      { method: 'POST' },
+    )
+  }
+
   async startDedicatedRentalService(
     serviceId: string,
     idempotencyKey: string,
@@ -263,7 +334,17 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
       path: input.instancePath,
       hashes: ['sha1', 'sha256'],
     })
-    const plan = planLeanServerBundle(manifest.runtime, manifest.files)
+
+    // Detect client-only mods from local jar metadata + Modrinth server_side === 'unsupported'
+    const [clientOnlyModPaths, clientOnlyModrinthProjectIds] = await Promise.all([
+      detectClientOnlyModPaths(input.instancePath, manifest.files).catch(() => new Set<string>()),
+      this.resolveClientOnlyModrinthProjectIds(manifest.files),
+    ])
+
+    const plan = planLeanServerBundle(manifest.runtime, manifest.files, {
+      clientOnlyModPaths,
+      clientOnlyModrinthProjectIds,
+    })
 
     let bundleId: string | undefined
     let bundleSizeBytes = 0
@@ -332,6 +413,33 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
       bundledModCount: plan.bundledMods.length,
       bundledConfigCount: plan.bundledConfigs.length,
       bundleSizeBytes,
+      skippedClientOnlyMods: plan.skippedClientOnlyMods,
     }
+  }
+
+  private async resolveClientOnlyModrinthProjectIds(
+    files: ReadonlyArray<{ modrinth?: { projectId?: string } }>,
+  ): Promise<Set<string>> {
+    const result = new Set<string>()
+    const ids = Array.from(
+      new Set(
+        files
+          .map((f) => f.modrinth?.projectId)
+          .filter((id): id is string => typeof id === 'string' && id.length > 0),
+      ),
+    )
+    if (ids.length === 0) return result
+    try {
+      const modrinth = await this.app.registry.get(ModrinthV2Client)
+      const projects = await modrinth.getProjects(ids)
+      for (const proj of projects) {
+        if (proj && proj.server_side === 'unsupported' && proj.id) {
+          result.add(proj.id)
+        }
+      }
+    } catch {
+      // Best-effort: fall back to jar metadata + curated client-only list
+    }
+    return result
   }
 }
