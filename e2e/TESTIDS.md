@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 443 (in 357 Vue files)
+**Total anchors:** 447 (in 358 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -146,8 +146,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `create-instance` | [`xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36`](../xmcl-keystone-ui/src/views/AppSideBarInstances.vue#L36) |
 | `custom-css-editor-textarea` | [`xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26`](../xmcl-keystone-ui/src/components/CustomCssEditor.vue#L26) |
 | `custom-css-global-toggle` | [`xmcl-keystone-ui/src/components/AppearanceItems.vue#L376`](../xmcl-keystone-ui/src/components/AppearanceItems.vue#L376) |
-| `dedicated-confirm-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L482`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L482) |
-| `dedicated-confirm-submit-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L505`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L505) |
+| `dedicated-confirm-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L371`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L371) |
+| `dedicated-confirm-submit-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L394`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L394) |
 | `dedicated-console-command-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L116`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L116) |
 | `dedicated-console-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L7`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L7) |
 | `dedicated-console-last-error` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L67`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedConsoleDialog.vue#L67) |
@@ -158,8 +158,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `dedicated-create-confirm-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L127`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L127) |
 | `dedicated-create-dialog` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L8`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L8) |
 | `dedicated-create-name-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L90`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L90) |
-| `dedicated-offer-card` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L350`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L350) |
-| `dedicated-offer-select-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L433`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedServers.vue#L433) |
+| `dedicated-offer-card` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedOfferCatalog.vue#L26`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedOfferCatalog.vue#L26) |
+| `dedicated-offer-select-btn` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedOfferCatalog.vue#L110`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedOfferCatalog.vue#L110) |
 | `dedicated-offer-subdomain-input` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L107`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedCreateDialog.vue#L107) |
 | `dedicated-region-map` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L3`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L3) |
 | `dedicated-region-nearest-indicator` | [`xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L32`](../xmcl-keystone-ui/src/views/MultiplayerDedicatedRegionMap.vue#L32) |
@@ -415,19 +415,23 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `store-page` | [`xmcl-keystone-ui/src/views/Store.vue#L3`](../xmcl-keystone-ui/src/views/Store.vue#L3) |
 | `store-project-card` | [`xmcl-keystone-ui/src/components/StoreExploreCardModern.vue#L4`](../xmcl-keystone-ui/src/components/StoreExploreCardModern.vue#L4) |
 | `store-search` | [`xmcl-keystone-ui/src/views/StoreEntry.vue#L180`](../xmcl-keystone-ui/src/views/StoreEntry.vue#L180) |
-| `together-server-buy-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L54`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L54) |
-| `together-server-console-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L292`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L292) |
-| `together-server-deploy-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L313`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L313) |
-| `together-server-edit-subdomain-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L156`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L156) |
-| `together-server-empty-card` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L38`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L38) |
-| `together-server-error-alert` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L270`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L270) |
-| `together-server-select` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L84`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L84) |
+| `together-server-bound-card` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L84`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L84) |
+| `together-server-console-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L282`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L282) |
+| `together-server-deploy-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L311`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L311) |
+| `together-server-download-world-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L232`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L232) |
+| `together-server-edit-subdomain-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L135`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L135) |
+| `together-server-error-alert` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L260`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L260) |
+| `together-server-link-confirm-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L405`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L405) |
+| `together-server-link-existing-card` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L381`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L381) |
+| `together-server-link-select` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L398`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L398) |
+| `together-server-settings-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L299`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L299) |
 | `together-server-signin-card` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L15`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L15) |
-| `together-server-skipped-mods-alert` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L259`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L259) |
-| `together-server-start-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L324`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L324) |
-| `together-server-stop-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L335`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L335) |
-| `together-server-subdomain-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L175`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L175) |
-| `together-server-subdomain-save` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L182`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L182) |
+| `together-server-skipped-mods-alert` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L249`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L249) |
+| `together-server-start-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L322`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L322) |
+| `together-server-stop-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L333`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L333) |
+| `together-server-subdomain-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L154`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L154) |
+| `together-server-subdomain-save` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L161`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L161) |
+| `together-server-unbind-btn` | [`xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L65`](../xmcl-keystone-ui/src/views/BaseSettingServerTogether.vue#L65) |
 | `unbind-server-upstream` | [`xmcl-keystone-ui/src/views/BaseSettingServer.vue#L41`](../xmcl-keystone-ui/src/views/BaseSettingServer.vue#L41) |
 | `unresolved-file-item` | [`xmcl-keystone-ui/src/views/HomeUnresolvedFilesDialog.vue#L58`](../xmcl-keystone-ui/src/views/HomeUnresolvedFilesDialog.vue#L58) |
 | `unresolved-files-dialog` | [`xmcl-keystone-ui/src/views/HomeUnresolvedFilesDialog.vue#L9`](../xmcl-keystone-ui/src/views/HomeUnresolvedFilesDialog.vue#L9) |

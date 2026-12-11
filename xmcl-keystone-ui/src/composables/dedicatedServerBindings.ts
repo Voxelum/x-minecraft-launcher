@@ -52,6 +52,30 @@ export function resolveBoundInstance<T extends { path: string }>(
   return instances.find((instance) => instance.path === instancePath)
 }
 
+export function resolveInstanceBoundService<T extends { serviceId: string; status: string }>(
+  services: readonly T[],
+  bindings: DedicatedServerBindingMap,
+  instancePath: string,
+): T | undefined {
+  if (!instancePath) return undefined
+  const serviceId = findServiceIdForInstance(bindings, instancePath)
+  if (!serviceId) return undefined
+  return services.find((service) => service.serviceId === serviceId && service.status === 'active')
+}
+
+export function getUnassignedDedicatedServices<T extends { serviceId: string; status: string }>(
+  services: readonly T[],
+  bindings: DedicatedServerBindingMap,
+  instances: readonly { path: string }[],
+): T[] {
+  const existingPaths = new Set(instances.map((instance) => instance.path))
+  return services.filter((service) => {
+    if (service.status !== 'active') return false
+    const boundPath = bindings[service.serviceId]
+    return !boundPath || !existingPaths.has(boundPath)
+  })
+}
+
 export function useDedicatedServerBindings() {
   const bindings = useLocalStorage<DedicatedServerBindingMap>(
     DEDICATED_SERVER_BINDINGS_STORAGE_KEY,

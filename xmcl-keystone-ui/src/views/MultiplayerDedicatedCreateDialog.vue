@@ -143,6 +143,7 @@ const props = defineProps<{
   offer?: DedicatedRentalOffer
   dnsBaseDomain: string
   defaultSubdomain: string
+  defaultName?: string
   creating: boolean
   error?: string
 }>()
@@ -158,13 +159,13 @@ const serverName = ref('')
 const subdomain = ref('')
 
 watch(
-  () => [props.modelValue, props.offer?.offerId, props.defaultSubdomain] as const,
-  ([open, , suggested], prev) => {
+  () => [props.modelValue, props.offer?.offerId, props.defaultSubdomain, props.defaultName] as const,
+  ([open, , suggestedSubdomain, suggestedName], prev) => {
     const wasOpen = prev?.[0] ?? false
     const offerChanged = prev?.[1] !== props.offer?.offerId
     if (open && (!wasOpen || offerChanged)) {
-      serverName.value = ''
-      subdomain.value = suggested || ''
+      serverName.value = suggestedName || ''
+      subdomain.value = suggestedSubdomain || ''
     }
   },
   { immediate: true },

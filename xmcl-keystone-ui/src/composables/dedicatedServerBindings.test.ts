@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   findServiceIdForInstance,
+  getUnassignedDedicatedServices,
   removeDedicatedServerBinding,
   resolveBoundInstance,
+  resolveInstanceBoundService,
   setDedicatedServerBinding,
 } from './dedicatedServerBindings'
 
@@ -40,5 +42,45 @@ describe('dedicatedServerBindings', () => {
     const afterUnbind = removeDedicatedServerBinding(map, 'dsvc_1')
     expect(afterUnbind).toEqual({})
     expect(resolveBoundInstance(afterUnbind, 'dsvc_1', instances)).toBeUndefined()
+  })
+
+  it('resolves only explicitly bound active services without cross-instance fallback', () => {
+    const services = [
+      { serviceId: 'dsvc_1', status: 'active' },
+      { serviceId: 'dsvc_2', status: 'cancelled' },
+    ]
+    const bindings = {
+      dsvc_1: '/instances/alpha',
+      dsvc_2: '/instances/gamma',
+    }
+
+    expect(resolveInstanceBoundService(services, bindings, '/instances/alpha')).toEqual(services[0])
+    // Unbound instance must NOT inherit dsvc_1 even if it is the only active server
+    expect(resolveInstanceBoundService(services, bindings, '/instances/beta')).toBeUndefined()
+    expect(resolveInstanceBoundService([services[0]], {}, '/instances/beta')).toBeUndefined()
+    // Non-active bound service returns undefined
+    expect(resolveInstanceBoundService(services, bindings, '/instances/gamma')).toBeUndefined()
+  })
+
+  it('lists only active services not bound to any live instance', () => {
+    const services = [
+      { serviceId: 'dsvc_live_bound', status: 'active' },
+      { serviceId: 'dsvc_unbound', status: 'active' },
+      { serviceId: 'dsvc_deleted_instance', status: 'active' },
+      { serviceId: 'dsvc_cancelled', status: 'cancelled' },
+    ]
+    const bindings = {
+      dsvc_live_bound: '/instances/alpha',
+      dsvc_deleted_instance: '/instances/removed',
+    }
+    const instances = [
+      { path: '/instances/alpha' },
+      { path: '/instances/beta' },
+    ]
+
+    expect(getUnassignedDedicatedServices(services, bindings, instances)).toEqual([
+      { serviceId: 'dsvc_unbound', status: 'active' },
+      { serviceId: 'dsvc_deleted_instance', status: 'active' },
+    ])
   })
 })
