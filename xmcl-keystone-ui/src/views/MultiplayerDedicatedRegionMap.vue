@@ -47,246 +47,181 @@
       </div>
     </div>
 
-    <!-- Interactive SVG World Map -->
-    <div class="region-map-canvas relative px-3 pb-2">
-      <svg
-        viewBox="0 0 1000 480"
-        class="region-map-svg w-full h-auto block select-none"
-        role="img"
-        :aria-label="t('dedicatedServer.regionLabel')"
-      >
-        <defs>
-          <!-- Ambient spotlight centered on the selected region -->
-          <radialGradient
-            id="dedicated-region-spotlight"
-            gradientUnits="userSpaceOnUse"
+    <!-- Interactive Natural Earth SVG World Map + Crisp Native-Resolution HTML Beacon Overlays -->
+    <div class="region-map-canvas px-3 pb-2">
+      <div class="region-map-stage">
+        <svg
+          viewBox="0 0 1000 480"
+          class="region-map-svg w-full h-full block select-none"
+          role="img"
+          :aria-label="t('dedicatedServer.regionLabel')"
+        >
+          <defs>
+            <!-- Ambient spotlight centered on the selected region -->
+            <radialGradient
+              id="dedicated-region-spotlight"
+              gradientUnits="userSpaceOnUse"
+              :cx="selectedCoord.x"
+              :cy="selectedCoord.y"
+              r="220"
+            >
+              <stop offset="0%" stop-color="rgb(var(--v-theme-primary))" stop-opacity="0.22" />
+              <stop offset="50%" stop-color="rgb(var(--v-theme-primary))" stop-opacity="0.07" />
+              <stop offset="100%" stop-color="rgb(var(--v-theme-primary))" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Soft glow filter for active beacon -->
+            <filter id="dedicated-beacon-glow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Latitude / Longitude Graticule -->
+          <g class="map-graticule" stroke="currentColor" stroke-width="0.6" opacity="0.08" fill="none">
+            <!-- Latitudes: 60N(68.6), 30N(171.4), 0(274.3), 30S(377.1) -->
+            <line x1="0" y1="68.6" x2="1000" y2="68.6" stroke-dasharray="3 5" />
+            <line x1="0" y1="171.4" x2="1000" y2="171.4" stroke-dasharray="3 5" />
+            <line x1="0" y1="274.3" x2="1000" y2="274.3" stroke-dasharray="4 4" opacity="1.5" />
+            <line x1="0" y1="377.1" x2="1000" y2="377.1" stroke-dasharray="3 5" />
+            <!-- Longitudes: -120(166.7), -60(333.3), 0(500), 60(666.7), 120(833.3) -->
+            <line x1="166.7" y1="0" x2="166.7" y2="480" stroke-dasharray="3 5" />
+            <line x1="333.3" y1="0" x2="333.3" y2="480" stroke-dasharray="3 5" />
+            <line x1="500" y1="0" x2="500" y2="480" stroke-dasharray="3 5" />
+            <line x1="666.7" y1="0" x2="666.7" y2="480" stroke-dasharray="3 5" />
+            <line x1="833.3" y1="0" x2="833.3" y2="480" stroke-dasharray="3 5" />
+          </g>
+
+          <!-- Ambient spotlight behind selected node -->
+          <circle
             :cx="selectedCoord.x"
             :cy="selectedCoord.y"
-            r="230"
-          >
-            <stop offset="0%" stop-color="rgb(var(--v-theme-primary))" stop-opacity="0.24" />
-            <stop offset="50%" stop-color="rgb(var(--v-theme-primary))" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="rgb(var(--v-theme-primary))" stop-opacity="0" />
-          </radialGradient>
-
-          <!-- Subtle dot pattern for ocean/land texture -->
-          <pattern
-            id="dedicated-region-dot-grid"
-            width="16"
-            height="16"
-            patternUnits="userSpaceOnUse"
-          >
-            <circle cx="1.5" cy="1.5" r="0.7" fill="currentColor" opacity="0.08" />
-          </pattern>
-
-          <!-- Soft glow filter for active beacon -->
-          <filter id="dedicated-beacon-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        <!-- Subtle dotted canvas background -->
-        <rect x="0" y="0" width="1000" height="480" fill="url(#dedicated-region-dot-grid)" />
-
-        <!-- Latitude / Longitude Graticule -->
-        <g class="map-graticule" stroke="currentColor" stroke-width="0.6" opacity="0.1" fill="none">
-          <!-- Latitudes: 60N(68.6), 30N(171.4), 0(274.3), 30S(377.1) -->
-          <line x1="0" y1="68.6" x2="1000" y2="68.6" stroke-dasharray="3 5" />
-          <line x1="0" y1="171.4" x2="1000" y2="171.4" stroke-dasharray="3 5" />
-          <line x1="0" y1="274.3" x2="1000" y2="274.3" stroke-dasharray="4 4" opacity="1.5" />
-          <line x1="0" y1="377.1" x2="1000" y2="377.1" stroke-dasharray="3 5" />
-          <!-- Longitudes: -120(166.7), -60(333.3), 0(500), 60(666.7), 120(833.3) -->
-          <line x1="166.7" y1="0" x2="166.7" y2="480" stroke-dasharray="3 5" />
-          <line x1="333.3" y1="0" x2="333.3" y2="480" stroke-dasharray="3 5" />
-          <line x1="500" y1="0" x2="500" y2="480" stroke-dasharray="3 5" />
-          <line x1="666.7" y1="0" x2="666.7" y2="480" stroke-dasharray="3 5" />
-          <line x1="833.3" y1="0" x2="833.3" y2="480" stroke-dasharray="3 5" />
-        </g>
-
-        <!-- Ambient spotlight behind selected node -->
-        <circle
-          :cx="selectedCoord.x"
-          :cy="selectedCoord.y"
-          r="230"
-          fill="url(#dedicated-region-spotlight)"
-          class="map-spotlight"
-        />
-
-        <!-- Clean Equirectangular World Continent Silhouettes (lon -180..180 -> 0..1000, lat 80..-60 -> 0..480) -->
-        <g class="map-continents">
-          <!-- North America -->
-          <path
-            d="M 48 68 L 76 58 L 116 54 L 154 64 L 182 54 L 222 50 L 256 64 L 284 82 L 306 96 L 318 118 L 302 134 L 292 146 L 278 164 L 268 182 L 248 186 L 238 198 L 224 206 L 234 220 L 254 234 L 264 246 L 248 244 L 230 230 L 210 218 L 194 200 L 180 184 L 166 164 L 150 144 L 138 122 L 122 104 L 96 96 L 72 90 L 52 82 Z"
+            r="220"
+            fill="url(#dedicated-region-spotlight)"
+            class="map-spotlight"
           />
-          <!-- Greenland -->
-          <path
-            d="M 332 32 L 372 22 L 408 30 L 420 50 L 402 74 L 374 88 L 352 80 L 336 58 Z"
-          />
-          <!-- Caribbean (Cuba / Hispaniola) -->
-          <path d="M 262 204 L 286 202 L 294 210 L 272 212 Z" />
-          <!-- South America -->
-          <path
-            d="M 278 240 L 302 238 L 328 250 L 358 268 L 386 286 L 398 306 L 392 332 L 376 356 L 358 380 L 340 404 L 324 428 L 312 446 L 302 444 L 298 418 L 294 388 L 290 356 L 278 326 L 266 298 L 264 270 Z"
-          />
-          <!-- Europe (Mainland + Scandinavia + Iberia + Italy + Balkans) -->
-          <path
-            d="M 468 134 L 486 124 L 502 114 L 516 96 L 524 72 L 542 54 L 564 48 L 578 58 L 568 78 L 556 96 L 574 92 L 594 84 L 614 96 L 616 118 L 600 136 L 582 146 L 566 154 L 552 162 L 542 152 L 530 158 L 518 144 L 500 148 L 482 154 L 468 148 Z"
-          />
-          <!-- UK & Ireland -->
-          <path d="M 476 102 L 488 94 L 494 106 L 488 120 L 476 118 Z" />
-          <path d="M 466 108 L 474 106 L 474 116 L 466 116 Z" />
-          <!-- Iceland -->
-          <path d="M 434 58 L 452 54 L 456 64 L 438 66 Z" />
-          <!-- Africa -->
-          <path
-            d="M 466 170 L 498 164 L 534 168 L 568 176 L 594 184 L 608 206 L 622 230 L 636 244 L 626 266 L 610 294 L 596 322 L 582 350 L 562 378 L 544 388 L 528 378 L 518 352 L 512 322 L 504 294 L 494 268 L 472 258 L 454 242 L 450 216 L 454 190 Z"
-          />
-          <!-- Madagascar -->
-          <path d="M 618 326 L 628 320 L 632 342 L 622 354 L 614 344 Z" />
-          <!-- Asia (Russia, Middle East, India, China, SE Asia) -->
-          <path
-            d="M 594 84 L 634 62 L 688 52 L 752 50 L 818 54 L 882 62 L 934 74 L 948 90 L 924 106 L 896 116 L 884 134 L 866 144 L 854 162 L 844 182 L 830 202 L 812 216 L 796 232 L 788 252 L 782 268 L 772 254 L 764 236 L 752 224 L 736 226 L 720 246 L 708 260 L 696 242 L 686 218 L 668 206 L 650 214 L 632 224 L 614 214 L 602 194 L 594 176 L 582 160 L 598 144 L 614 126 L 612 104 Z"
-          />
-          <!-- Sri Lanka -->
-          <path d="M 718 264 L 724 262 L 725 271 L 719 272 Z" />
-          <!-- Taiwan -->
-          <path d="M 835 190 L 841 186 L 842 197 L 836 199 Z" />
-          <!-- Japan -->
-          <path d="M 874 136 L 888 126 L 896 138 L 886 154 L 874 164 L 866 156 L 872 146 Z" />
-          <!-- Philippines -->
-          <path d="M 832 222 L 842 220 L 846 238 L 836 246 L 828 236 Z" />
-          <!-- Sumatra / Java / Borneo / Sulawesi (Indonesia & Malaysia) -->
-          <path d="M 768 268 L 786 280 L 798 294 L 788 298 L 772 284 Z" />
-          <path d="M 796 296 L 824 300 L 834 306 L 802 304 Z" />
-          <path d="M 804 264 L 824 260 L 830 278 L 814 284 L 802 276 Z" />
-          <path d="M 832 274 L 844 272 L 846 286 L 834 288 Z" />
-          <!-- New Guinea -->
-          <path d="M 868 282 L 896 286 L 912 298 L 894 302 L 870 294 Z" />
-          <!-- Australia -->
-          <path
-            d="M 822 336 L 852 322 L 884 324 L 912 338 L 926 362 L 920 390 L 900 408 L 874 406 L 850 396 L 824 392 L 812 372 L 814 352 Z"
-          />
-          <!-- Tasmania -->
-          <path d="M 902 418 L 912 418 L 910 426 L 902 425 Z" />
-          <!-- New Zealand -->
-          <path d="M 956 404 L 968 396 L 974 408 L 962 422 L 950 434 L 942 428 L 952 414 Z" />
-        </g>
 
-        <!-- Decorative Global Mesh Arcs -->
-        <g class="map-mesh-arcs" fill="none">
+          <!-- Natural Earth 110m Landmass Vector Path -->
           <path
-            v-for="arc in meshArcs"
-            :key="arc.id"
-            :d="arc.d"
-            :class="[
-              'map-arc',
-              { 'map-arc--active': arc.connectedToSelected },
-            ]"
+            :d="WORLD_MAP_LAND_PATH"
+            fill-rule="evenodd"
+            class="map-continents"
           />
-        </g>
 
-        <!-- Interactive Region Beacons -->
-        <g
-          v-for="node in regionNodes"
-          :key="node.region.regionCode"
-          :data-testid="`dedicated-region-pin-${node.region.regionCode}`"
-          class="map-beacon"
-          :class="{
-            'map-beacon--selected': node.selected,
-            'map-beacon--nearest': node.nearest,
-            'map-beacon--unavailable': !node.region.available,
-          }"
-          role="button"
-          tabindex="0"
-          :aria-label="`${node.region.regionName} (${formatMoney(node.region.currency, node.region.minHourlyMinor)}/hr)`"
-          :aria-pressed="node.selected"
-          @click="emit('select', node.region.regionCode)"
-          @keydown.enter.prevent="emit('select', node.region.regionCode)"
-          @keydown.space.prevent="emit('select', node.region.regionCode)"
-        >
-          <!-- Generous invisible hit area -->
-          <circle :cx="node.coord.x" :cy="node.coord.y" r="22" fill="transparent" />
-
-          <!-- Dual animated radar pulse rings for selected node -->
-          <template v-if="node.selected">
-            <circle
-              :cx="node.coord.x"
-              :cy="node.coord.y"
-              r="10"
-              class="beacon-pulse beacon-pulse--outer"
+          <!-- Decorative Global Mesh Arcs -->
+          <g class="map-mesh-arcs" fill="none">
+            <path
+              v-for="arc in meshArcs"
+              :key="arc.id"
+              :d="arc.d"
+              :class="[
+                'map-arc',
+                { 'map-arc--active': arc.connectedToSelected },
+              ]"
             />
-            <circle
-              :cx="node.coord.x"
-              :cy="node.coord.y"
-              r="10"
-              class="beacon-pulse beacon-pulse--inner"
-            />
-          </template>
-
-          <!-- Nearest subtle halo when not selected -->
-          <circle
-            v-else-if="node.nearest"
-            :cx="node.coord.x"
-            :cy="node.coord.y"
-            r="11"
-            class="beacon-nearest-halo"
-          />
-
-          <!-- Hover / Selection Ring -->
-          <circle
-            :cx="node.coord.x"
-            :cy="node.coord.y"
-            :r="node.selected ? 9 : 6.5"
-            class="beacon-ring"
-          />
-
-          <!-- Core Dot -->
-          <circle
-            :cx="node.coord.x"
-            :cy="node.coord.y"
-            :r="node.selected ? 4.8 : 3.6"
-            class="beacon-core"
-            :filter="node.selected ? 'url(#dedicated-beacon-glow)' : undefined"
-          />
-
-          <!-- Floating Label Pill -->
-          <g
-            :transform="`translate(${node.labelPos.x}, ${node.labelPos.y})`"
-            class="beacon-label"
-            :class="{ 'beacon-label--selected': node.selected }"
-          >
-            <rect
-              :x="node.labelBox.x"
-              :y="node.labelBox.y"
-              :width="node.labelBox.width"
-              :height="node.labelBox.height"
-              rx="8"
-              class="beacon-label__bg"
-            />
-            <text
-              :x="node.labelBox.textX"
-              :y="node.selected ? -2 : 4"
-              text-anchor="middle"
-              class="beacon-label__title"
-            >
-              {{ node.region.regionName }}
-            </text>
-            <text
-              v-if="node.selected"
-              :x="node.labelBox.textX"
-              y="11"
-              text-anchor="middle"
-              class="beacon-label__price"
-            >
-              {{ t('dedicatedServer.fromHourly', { hourly: formatMoney(node.region.currency, node.region.minHourlyMinor) }) }}
-            </text>
           </g>
-        </g>
-      </svg>
+
+          <!-- Interactive Region Beacons (pure crisp geometry, no tiny scaled SVG text) -->
+          <g
+            v-for="node in regionNodes"
+            :key="node.region.regionCode"
+            :data-testid="`dedicated-region-pin-${node.region.regionCode}`"
+            class="map-beacon"
+            :class="{
+              'map-beacon--selected': node.selected,
+              'map-beacon--hovered': hoveredRegionCode === node.region.regionCode,
+              'map-beacon--nearest': node.nearest,
+              'map-beacon--unavailable': !node.region.available,
+            }"
+            role="button"
+            tabindex="0"
+            :aria-label="`${node.region.regionName} (${formatMoney(node.region.currency, node.region.minHourlyMinor)}/hr)`"
+            :aria-pressed="node.selected"
+            @mouseenter="hoveredRegionCode = node.region.regionCode"
+            @mouseleave="hoveredRegionCode = undefined"
+            @focus="hoveredRegionCode = node.region.regionCode"
+            @blur="hoveredRegionCode = undefined"
+            @click="emit('select', node.region.regionCode)"
+            @keydown.enter.prevent="emit('select', node.region.regionCode)"
+            @keydown.space.prevent="emit('select', node.region.regionCode)"
+          >
+            <!-- Generous invisible hit area -->
+            <circle :cx="node.coord.x" :cy="node.coord.y" r="26" fill="transparent" />
+
+            <!-- Dual animated radar pulse rings for selected node -->
+            <template v-if="node.selected">
+              <circle
+                :cx="node.coord.x"
+                :cy="node.coord.y"
+                r="11"
+                class="beacon-pulse beacon-pulse--outer"
+              />
+              <circle
+                :cx="node.coord.x"
+                :cy="node.coord.y"
+                r="11"
+                class="beacon-pulse beacon-pulse--inner"
+              />
+            </template>
+
+            <!-- Nearest subtle halo when not selected -->
+            <circle
+              v-else-if="node.nearest"
+              :cx="node.coord.x"
+              :cy="node.coord.y"
+              r="12"
+              class="beacon-nearest-halo"
+            />
+
+            <!-- Outer Ring -->
+            <circle
+              :cx="node.coord.x"
+              :cy="node.coord.y"
+              :r="node.selected ? 10 : 7"
+              class="beacon-ring"
+            />
+
+            <!-- Core Dot -->
+            <circle
+              :cx="node.coord.x"
+              :cy="node.coord.y"
+              :r="node.selected ? 5.2 : 4"
+              class="beacon-core"
+              :filter="node.selected ? 'url(#dedicated-beacon-glow)' : undefined"
+            />
+          </g>
+        </svg>
+
+        <!-- Native-resolution HTML floating callout (never shrunk by SVG viewBox) -->
+        <div
+          v-if="calloutNode"
+          class="map-callout"
+          :class="[
+            `map-callout--${calloutNode.calloutSide}`,
+            { 'map-callout--selected': calloutNode.selected },
+          ]"
+          :style="{
+            left: `${(calloutNode.coord.x / 1000) * 100}%`,
+            top: `${(calloutNode.coord.y / 480) * 100}%`,
+          }"
+        >
+          <span
+            class="map-callout__dot"
+            :class="{
+              'map-callout__dot--selected': calloutNode.selected,
+              'map-callout__dot--nearest': calloutNode.nearest && !calloutNode.selected,
+            }"
+          />
+          <span class="map-callout__name">{{ calloutNode.region.regionName }}</span>
+          <span class="map-callout__sep">·</span>
+          <span class="map-callout__price">
+            {{ formatMoney(calloutNode.region.currency, calloutNode.region.minHourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
+          </span>
+        </div>
+      </div>
     </div>
 
     <!-- Compact Region Quick-Select Pills Strip -->
@@ -303,6 +238,8 @@
             'region-pill--unavailable': !region.available,
           }"
           :aria-pressed="region.regionCode === selectedRegionCode"
+          @mouseenter="hoveredRegionCode = region.regionCode"
+          @mouseleave="hoveredRegionCode = undefined"
           @click="emit('select', region.regionCode)"
         >
           <div class="flex items-center justify-between gap-1.5 min-w-0">
@@ -347,6 +284,7 @@ import {
   getDedicatedRegionMapCoord,
   type DedicatedOfferRegionGroup,
 } from '@/util/dedicatedRental'
+import { WORLD_MAP_LAND_PATH } from '@/util/worldMapLandPath'
 
 const props = defineProps<{
   regions: DedicatedOfferRegionGroup[]
@@ -359,6 +297,7 @@ const emit = defineEmits<{
 }>()
 
 const { t, locale } = useI18n()
+const hoveredRegionCode = ref<string>()
 
 function formatMoney(currency: string, minor: number) {
   return formatDedicatedMoney(currency, minor, locale.value || 'en-US')
@@ -390,69 +329,34 @@ const regionNodes = computed(() =>
     const coord = getDedicatedRegionMapCoord(region.regionCode, region.continent)
     const selected = region.regionCode === props.selectedRegionCode
     const nearest = region.regionCode === props.nearestRegionCode
-
-    // Compute non-overlapping label offset based on anchor
-    // Taipei II (top-right) and Singapore (bottom-left) stay well separated.
-    const labelWidth = Math.max(selected ? 116 : 82, region.regionName.length * 6.8 + 26)
-    const labelHeight = selected ? 34 : 20
-
-    let dx = 0
-    let dy = selected ? -30 : -22
-    switch (coord.labelAnchor) {
-      case 'top-right':
-        dx = labelWidth * 0.42 + 12
-        dy = selected ? -26 : -18
-        break
-      case 'top-left':
-        dx = -(labelWidth * 0.42 + 12)
-        dy = selected ? -26 : -18
-        break
-      case 'bottom-left':
-        dx = -(labelWidth * 0.42 + 12)
-        dy = selected ? 28 : 20
-        break
-      case 'bottom-right':
-        dx = labelWidth * 0.42 + 12
-        dy = selected ? 28 : 20
-        break
-      case 'bottom':
-        dx = 0
-        dy = selected ? 30 : 22
-        break
-      default:
-        dx = 0
-        dy = selected ? -30 : -22
-        break
-    }
-
-    // Clamp label within SVG bounds [8, 992] × [8, 472]
-    const rawX = coord.x + dx
-    const rawY = coord.y + dy
-    const clampedX = Math.max(labelWidth / 2 + 8, Math.min(1000 - labelWidth / 2 - 8, rawX))
-    const clampedY = Math.max(labelHeight / 2 + 8, Math.min(480 - labelHeight / 2 - 8, rawY))
-
+    // Position callout toward map interior so it never clips outside edges
+    const calloutSide = coord.x > 740
+      ? 'left'
+      : coord.y < 120
+        ? 'bottom'
+        : 'top'
     return {
       region,
       coord,
       selected,
       nearest,
-      labelPos: { x: clampedX, y: clampedY },
-      labelBox: {
-        x: -labelWidth / 2,
-        y: -labelHeight / 2,
-        width: labelWidth,
-        height: labelHeight,
-        textX: 0,
-      },
+      calloutSide,
     }
   }),
 )
+
+const calloutNode = computed(() => {
+  if (hoveredRegionCode.value) {
+    const hovered = regionNodes.value.find((n) => n.region.regionCode === hoveredRegionCode.value)
+    if (hovered) return hovered
+  }
+  return regionNodes.value.find((n) => n.selected)
+})
 
 const meshArcs = computed(() => {
   const nodes = regionNodes.value
   if (nodes.length < 2) return []
 
-  // Connect adjacent global edge hubs in a clean backbone ring/tree
   const pairs: Array<[number, number]> = []
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
@@ -486,14 +390,18 @@ const meshArcs = computed(() => {
   background: var(--surface-bg, rgba(var(--v-theme-surface), 0.72));
 }
 
-.region-map-svg {
-  max-height: 290px;
+.region-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 1000 / 480;
+  margin: 0 auto;
 }
 
 .map-continents {
-  fill: rgba(var(--v-theme-on-surface), 0.11);
-  stroke: rgba(var(--v-theme-on-surface), 0.2);
-  stroke-width: 0.9;
+  fill: rgba(var(--v-theme-on-surface), 0.14);
+  stroke: rgba(var(--v-theme-on-surface), 0.26);
+  stroke-width: 0.75;
   stroke-linejoin: round;
 }
 
@@ -509,8 +417,8 @@ const meshArcs = computed(() => {
 }
 
 .map-arc--active {
-  stroke: rgba(var(--v-theme-primary), 0.42);
-  stroke-width: 1.35;
+  stroke: rgba(var(--v-theme-primary), 0.45);
+  stroke-width: 1.4;
   stroke-dasharray: 4 4;
 }
 
@@ -520,32 +428,34 @@ const meshArcs = computed(() => {
 }
 
 .beacon-ring {
-  fill: rgba(var(--v-theme-surface), 0.85);
-  stroke: rgba(var(--v-theme-on-surface), 0.45);
-  stroke-width: 1.6;
+  fill: rgba(var(--v-theme-surface), 0.88);
+  stroke: rgba(var(--v-theme-on-surface), 0.52);
+  stroke-width: 1.7;
   transition: r 0.2s ease, stroke 0.2s ease, fill 0.2s ease;
 }
 
 .beacon-core {
-  fill: rgba(var(--v-theme-on-surface), 0.75);
+  fill: rgba(var(--v-theme-on-surface), 0.82);
   transition: r 0.2s ease, fill 0.2s ease;
 }
 
 .map-beacon:hover .beacon-ring,
-.map-beacon:focus-visible .beacon-ring {
+.map-beacon:focus-visible .beacon-ring,
+.map-beacon--hovered .beacon-ring {
   stroke: rgb(var(--v-theme-primary));
-  stroke-width: 2;
+  stroke-width: 2.2;
 }
 
 .map-beacon:hover .beacon-core,
-.map-beacon:focus-visible .beacon-core {
+.map-beacon:focus-visible .beacon-core,
+.map-beacon--hovered .beacon-core {
   fill: rgb(var(--v-theme-primary));
 }
 
 .map-beacon--selected .beacon-ring {
-  fill: rgba(var(--v-theme-primary), 0.2);
+  fill: rgba(var(--v-theme-primary), 0.22);
   stroke: rgb(var(--v-theme-primary));
-  stroke-width: 2;
+  stroke-width: 2.2;
 }
 
 .map-beacon--selected .beacon-core {
@@ -554,8 +464,8 @@ const meshArcs = computed(() => {
 
 .beacon-nearest-halo {
   fill: rgba(var(--v-theme-success), 0.16);
-  stroke: rgba(var(--v-theme-success), 0.48);
-  stroke-width: 1;
+  stroke: rgba(var(--v-theme-success), 0.55);
+  stroke-width: 1.2;
 }
 
 .beacon-pulse {
@@ -582,40 +492,69 @@ const meshArcs = computed(() => {
   }
 }
 
-.beacon-label {
+/* Native-resolution HTML callout pill (always crisp 12px UI typography) */
+.map-callout {
+  position: absolute;
   pointer-events: none;
-  opacity: 0.78;
-  transition: opacity 0.2s ease;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.2;
+  background: rgba(var(--v-theme-surface), 0.94);
+  color: rgb(var(--v-theme-on-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(8px);
+  transition: left 0.2s ease, top 0.2s ease, border-color 0.2s ease;
 }
 
-.map-beacon:hover .beacon-label,
-.map-beacon:focus-visible .beacon-label,
-.beacon-label--selected {
-  opacity: 1;
+.map-callout--selected {
+  border-color: rgba(var(--v-theme-primary), 0.65);
 }
 
-.beacon-label__bg {
-  fill: rgba(var(--v-theme-surface), 0.88);
-  stroke: rgba(var(--v-theme-on-surface), 0.18);
-  stroke-width: 1;
+.map-callout--top {
+  transform: translate(-50%, calc(-100% - 14px));
 }
 
-.beacon-label--selected .beacon-label__bg {
-  fill: rgba(var(--v-theme-surface), 0.96);
-  stroke: rgba(var(--v-theme-primary), 0.65);
-  stroke-width: 1.3;
+.map-callout--bottom {
+  transform: translate(-50%, 14px);
 }
 
-.beacon-label__title {
-  fill: rgb(var(--v-theme-on-surface));
-  font-size: 10.5px;
+.map-callout--left {
+  transform: translate(calc(-100% - 14px), -50%);
+}
+
+.map-callout__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(var(--v-theme-on-surface), 0.55);
+}
+
+.map-callout__dot--selected {
+  background: rgb(var(--v-theme-primary));
+}
+
+.map-callout__dot--nearest {
+  background: rgb(var(--v-theme-success));
+}
+
+.map-callout__name {
   font-weight: 600;
 }
 
-.beacon-label__price {
-  fill: rgb(var(--v-theme-primary));
-  font-size: 9.5px;
+.map-callout__sep {
+  opacity: 0.45;
+}
+
+.map-callout__price {
   font-weight: 600;
+  color: rgb(var(--v-theme-primary));
 }
 
 .region-pill {
@@ -684,6 +623,7 @@ const meshArcs = computed(() => {
     opacity: 0.35;
   }
   .map-spotlight,
+  .map-callout,
   .region-pill,
   .beacon-ring,
   .beacon-core {
