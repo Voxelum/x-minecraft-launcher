@@ -1927,6 +1927,9 @@ serverStatus:
   refuse: サーバーが拒否しました!
   timeout: サーバーへの接続がタイムアウト!
 agent:
+  bubbleQuickReply: "返信"
+  bubbleQuickReplyPlaceholder: "クイック返信…（Enterで送信・Escで閉じる）"
+  bubbleQuickReplySend: "返信を送信"
   bubbleReply: "チャットを開く"
   createSkinTitle: "AIでスキンをデザイン"
   createSkinDesc: "好みのスタイルを伝えるか現在のスキンをアレンジ。Classic (4px) / Slim (3px) と3D外層に対応。"

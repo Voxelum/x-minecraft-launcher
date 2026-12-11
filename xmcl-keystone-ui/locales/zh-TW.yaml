@@ -1977,6 +1977,9 @@ serverStatus:
   refuse: 伺服器中斷了連線！
   timeout: 伺服器響應超時！
 agent:
+  bubbleQuickReply: "快速回覆"
+  bubbleQuickReplyPlaceholder: "快速回覆…（Enter 傳送，Esc 關閉）"
+  bubbleQuickReplySend: "傳送回覆"
   bubbleReply: "開啟對話"
   createSkinTitle: "讓 AI 為你繪製外觀"
   createSkinDesc: "描述你想要的風格，或載入現有外觀二次創作；支援 Classic (4px) 與 Slim (3px) 及 3D 外層。"

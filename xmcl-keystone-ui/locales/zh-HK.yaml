@@ -37,6 +37,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: 選擇新嘅根目錄
 agent:
+  bubbleQuickReply: "快速回覆"
+  bubbleQuickReplyPlaceholder: "快速回覆…（Enter 發送，Esc 關閉）"
+  bubbleQuickReplySend: "發送回覆"
   bubbleReply: "開啟對話"
   createSkinTitle: "叫 AI 幫你畫外觀"
   createSkinDesc: "講出你想要嘅風格，或者載入現有外觀二次創作；支援 Classic (4px) 同 Slim (3px) 及 3D 外層。"

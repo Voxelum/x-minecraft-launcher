@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: மூல கோப்பகத்தைத் தேர்ந்தெடுக்கவும்
 agent:
+  bubbleQuickReply: "பதிலளி"
+  bubbleQuickReplyPlaceholder: "விரைவு பதில்… (அனுப்ப Enter, மூட Esc)"
+  bubbleQuickReplySend: "பதில் அனுப்பு"
   bubbleReply: "உரையாடலைத் திற"
   createSkinTitle: "AI மூலம் ஸ்கின் வடிவமைக்கவும்"
   createSkinDesc: "விரும்பும் பாணியைச் சொல்லுங்கள் அல்லது தற்போதைய ஸ்கின்னை மாற்றவும் — 3D அடுக்குகளுடன் Classic (4px) & Slim (3px) ஆதரவு."

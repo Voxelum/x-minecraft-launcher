@@ -1857,6 +1857,9 @@ serverStatus:
   refuse: Servidor recusado!
   timeout: Tempo de conexão do servidor expirado!
 agent:
+  bubbleQuickReply: "Responder"
+  bubbleQuickReplyPlaceholder: "Resposta rápida… (Enter para enviar, Esc para fechar)"
+  bubbleQuickReplySend: "Enviar resposta"
   bubbleReply: "Abrir chat"
   createSkinTitle: "Criar skin com IA"
   createSkinDesc: "Descreva o estilo desejado ou remixe sua skin atual — suporta Classic (4px) e Slim (3px) com camadas 3D."

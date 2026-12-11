@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Pilih Direktori Utama
 agent:
+  bubbleQuickReply: "Balas"
+  bubbleQuickReplyPlaceholder: "Balas cepat… (Enter untuk kirim, Esc untuk tutup)"
+  bubbleQuickReplySend: "Kirim balasan"
   bubbleReply: "Buka obrolan"
   createSkinTitle: "Desain skin dengan AI"
   createSkinDesc: "Jelaskan gaya yang kamu mau atau ubah skin saat ini — mendukung Classic (4px) & Slim (3px) dengan lapisan 3D."

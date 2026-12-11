@@ -37,6 +37,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Выбрать корневой каталог
 agent:
+  bubbleQuickReply: "Ответить"
+  bubbleQuickReplyPlaceholder: "Быстрый ответ… (Enter — отправить, Esc — закрыть)"
+  bubbleQuickReplySend: "Отправить ответ"
   bubbleReply: "Открыть чат"
   createSkinTitle: "Создать скин с ИИ"
   createSkinDesc: "Опишите стиль или доработайте текущий скин — поддержка Classic (4px) и Slim (3px) и 3D-слоёв."

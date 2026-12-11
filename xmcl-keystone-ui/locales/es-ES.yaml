@@ -45,6 +45,9 @@ askAICrash:
   selectPlatform: Abre una plataforma de IA y pega el prompt que acabas de copiar.
   setupAgent: Configurar el agente de IA
 agent:
+  bubbleQuickReply: "Responder"
+  bubbleQuickReplyPlaceholder: "Respuesta rápida… (Enter para enviar, Esc para cerrar)"
+  bubbleQuickReplySend: "Enviar respuesta"
   bubbleReply: "Abrir chat"
   createSkinTitle: "Diseñar una skin con IA"
   createSkinDesc: "Describe el estilo que quieres o modifica tu skin actual — compatible con Classic (4px) y Slim (3px) y capas 3D."

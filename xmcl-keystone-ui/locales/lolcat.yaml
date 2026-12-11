@@ -1844,6 +1844,9 @@ serverStatus:
   refuse: SERVER REFUSED!
   timeout: CONNECT SERVR TIMEOUT!
 agent:
+  bubbleQuickReply: "Reply"
+  bubbleQuickReplyPlaceholder: "Quick meow reply… (Enter 2 send, Esc 2 close)"
+  bubbleQuickReplySend: "Send reply"
   bubbleReply: "Open Meow Chat"
   createSkinTitle: "Draw Skin wif AI"
   createSkinDesc: "Tell AI wut look u want or remix ur skin — Classic (4px) & Slim (3px) wif 3D layerz!"

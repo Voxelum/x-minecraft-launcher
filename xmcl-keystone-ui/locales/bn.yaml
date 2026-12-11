@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: রুট ডিরেক্টরি নির্বাচন করুন
 agent:
+  bubbleQuickReply: "দ্রুত উত্তর"
+  bubbleQuickReplyPlaceholder: "দ্রুত উত্তর লিখুন… (পাঠাতে Enter, বন্ধ করতে Esc)"
+  bubbleQuickReplySend: "উত্তর পাঠান"
   bubbleReply: "চ্যাট খুলুন"
   createSkinTitle: "AI দিয়ে স্কিন ডিজাইন করুন"
   createSkinDesc: "পছন্দের স্টাইল বলুন বা বর্তমান স্কিন বদলান — 3D লেয়ারসহ Classic (4px) ও Slim (3px) সমর্থিত।"

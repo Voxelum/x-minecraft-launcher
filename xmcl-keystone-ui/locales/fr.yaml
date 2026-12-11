@@ -1943,6 +1943,9 @@ serverStatus:
   refuse: Serveur refusé !
   timeout: Timeout de la connexion !
 agent:
+  bubbleQuickReply: "Répondre"
+  bubbleQuickReplyPlaceholder: "Réponse rapide… (Entrée pour envoyer, Échap pour fermer)"
+  bubbleQuickReplySend: "Envoyer la réponse"
   bubbleReply: "Ouvrir le chat"
   createSkinTitle: "Créer un skin avec l’IA"
   createSkinDesc: "Décris ton style ou remixe ton skin actuel — compatible Classic (4px) et Slim (3px) avec couches 3D."

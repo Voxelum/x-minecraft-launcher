@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Chọn thư mục gốc
 agent:
+  bubbleQuickReply: "Trả lời"
+  bubbleQuickReplyPlaceholder: "Trả lời nhanh… (Enter để gửi, Esc để đóng)"
+  bubbleQuickReplySend: "Gửi trả lời"
   bubbleReply: "Mở trò chuyện"
   createSkinTitle: "Thiết kế skin bằng AI"
   createSkinDesc: "Mô tả phong cách bạn muốn hoặc chỉnh sửa skin hiện tại — hỗ trợ Classic (4px), Slim (3px) và lớp 3D."

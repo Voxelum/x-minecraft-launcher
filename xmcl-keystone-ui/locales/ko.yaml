@@ -2633,6 +2633,9 @@ migrateMinecraft:
 reinstall:
   name: '{version} 재설치'
 agent:
+  bubbleQuickReply: "답장"
+  bubbleQuickReplyPlaceholder: "빠른 답장… (Enter 전송, Esc 닫기)"
+  bubbleQuickReplySend: "답장 보내기"
   bubbleReply: "채팅 열기"
   createSkinTitle: "AI로 스킨 디자인하기"
   createSkinDesc: "원하는 스타일을 설명하거나 현재 스킨을 리믹스하세요. Classic(4px) 및 Slim(3px) 3D 외층을 지원합니다."

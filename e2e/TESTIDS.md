@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 361 (in 346 Vue files)
+**Total anchors:** 367 (in 346 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -35,8 +35,14 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `agent-abort` | [`xmcl-keystone-ui/src/views/AppOmniDialog.vue#L35`](../xmcl-keystone-ui/src/views/AppOmniDialog.vue#L35) |
 | `agent-api-key` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L213`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L213) |
 | `agent-api-key-clear` | [`xmcl-keystone-ui/src/views/SettingGeneral.vue#L245`](../xmcl-keystone-ui/src/views/SettingGeneral.vue#L245) |
-| `agent-bubble` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L19`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L19) |
+| `agent-bubble` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L21`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L21) |
+| `agent-bubble-open-chat-btn` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L55`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L55) |
+| `agent-bubble-quick-reply` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L115`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L115) |
+| `agent-bubble-quick-reply-input` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L125`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L125) |
+| `agent-bubble-quick-reply-send` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L144`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L144) |
+| `agent-bubble-reply-btn` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L46`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L46) |
 | `agent-bubble-stack` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L6`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L6) |
+| `agent-bubble-working` | [`xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L87`](../xmcl-keystone-ui/src/components/AgentBubbleOverlay.vue#L87) |
 | `agent-confirm-accept` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L181`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L181) |
 | `agent-confirm-allow-all` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L173`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L173) |
 | `agent-confirm-cancel` | [`xmcl-keystone-ui/src/views/AppAgentChat.vue#L168`](../xmcl-keystone-ui/src/views/AppAgentChat.vue#L168) |

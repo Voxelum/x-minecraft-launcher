@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Select Root Directory
 agent:
+  bubbleQuickReply: "Reply"
+  bubbleQuickReplyPlaceholder: "Quick reply… (Enter to send, Esc to close)"
+  bubbleQuickReplySend: "Send reply"
   bubbleReply: "Open chat"
   createSkinTitle: "Design a skin with AI"
   createSkinDesc: "Describe the style you want or remix your current skin — supports Classic (4px) & Slim (3px) with 3D outer layers."

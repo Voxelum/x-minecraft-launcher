@@ -1842,6 +1842,9 @@ serverStatus:
   refuse: Сервер бас тартты!
   timeout: Серверге қосылу уақыты аяқталды!
 agent:
+  bubbleQuickReply: "Жауап беру"
+  bubbleQuickReplyPlaceholder: "Жылдам жауап… (Жіберу: Enter, Жабу: Esc)"
+  bubbleQuickReplySend: "Жауап жіберу"
   bubbleReply: "Чатты ашу"
   createSkinTitle: "ЖИ көмегімен скин жасау"
   createSkinDesc: "Қалаған стильді сипаттаңыз немесе ағымдағы скинді өзгертіңіз — Classic (4px), Slim (3px) және 3D қабаттар қолдауымен."

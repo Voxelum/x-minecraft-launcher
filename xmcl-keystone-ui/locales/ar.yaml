@@ -1861,6 +1861,9 @@ serverStatus:
   refuse: تم رفض الخادم!
   timeout: مهلة خادم الاتصال!
 agent:
+  bubbleQuickReply: "رد سريع"
+  bubbleQuickReplyPlaceholder: "اكتب رداً سريعاً… (Enter للإرسال، Esc للإغلاق)"
+  bubbleQuickReplySend: "إرسال الرد"
   bubbleReply: "فتح المحادثة"
   createSkinTitle: "تصميم مظهر بالذكاء الاصطناعي"
   createSkinDesc: "صِف النمط الذي تريده أو عدّل مظهرك الحالي — يدعم Classic (4px) وSlim (3px) مع الطبقات ثلاثية الأبعاد."

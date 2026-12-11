@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: मूलनिर्देशिकां चिनोतु
 agent:
+  bubbleQuickReply: "प्रतिवदतु"
+  bubbleQuickReplyPlaceholder: "शीघ्रप्रतिवचनम्… (प्रेषणाय Enter, पिधानाय Esc)"
+  bubbleQuickReplySend: "प्रतिवचनं प्रेषयतु"
   bubbleReply: "संवादं उद्घाटयतु"
   createSkinTitle: "कृत्रिमबुद्ध्या चर्मरचना"
   createSkinDesc: "इष्टां शैलीं वर्णयतु वा वर्तमानं चर्म परिष्करोतु — त्रिविमस्तरैः सह Classic (4px) तथा Slim (3px) समर्थितम्।"

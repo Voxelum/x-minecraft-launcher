@@ -37,6 +37,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: 选择新的根目录
 agent:
+  bubbleQuickReply: "快速回复"
+  bubbleQuickReplyPlaceholder: "快速回复…（Enter 发送，Esc 关闭）"
+  bubbleQuickReplySend: "发送回复"
   bubbleReply: "打开对话"
   createSkinTitle: "让 AI 为你绘制皮肤"
   createSkinDesc: "描述你想要的风格，或直接加载现有皮肤二创；支持 Classic (4px) 与 Slim (3px) 及 3D 外层。"

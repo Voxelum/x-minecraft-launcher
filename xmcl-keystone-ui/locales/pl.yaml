@@ -1971,6 +1971,9 @@ serverStatus:
   refuse: Serwer nie odpowiada!
   timeout: Limit czasu połączenia z serwerem!
 agent:
+  bubbleQuickReply: "Odpowiedz"
+  bubbleQuickReplyPlaceholder: "Szybka odpowiedź… (Enter wysyła, Esc zamyka)"
+  bubbleQuickReplySend: "Wyślij odpowiedź"
   bubbleReply: "Otwórz czat"
   createSkinTitle: "Zaprojektuj skórkę z AI"
   createSkinDesc: "Opisz styl lub przerób obecną skórkę — obsługa Classic (4px) i Slim (3px) z warstwami 3D."

@@ -4,7 +4,7 @@ import { readonly, ref } from 'vue'
 export interface ActiveAgentBubble extends AgentBubblePayload {
   /** Remaining duration timer id for auto-fade */
   timerId?: ReturnType<typeof setTimeout>
-  /** Whether the user is hovering this bubble (pauses auto-fade) */
+  /** Whether auto-fade is currently paused (hovered or user is composing quick reply) */
   paused?: boolean
 }
 
@@ -12,10 +12,12 @@ const MAX_VISIBLE_BUBBLES = 4
 const DEFAULT_BUBBLE_DURATION_MS = 7000
 
 const bubbles = ref<ActiveAgentBubble[]>([])
+const stackPinned = ref(false)
 
 function scheduleDismiss(id: string, durationMs: number) {
+  if (stackPinned.value) return
   const item = bubbles.value.find(b => b.id === id)
-  if (!item) return
+  if (!item || item.paused) return
   if (item.timerId) clearTimeout(item.timerId)
   item.timerId = setTimeout(() => {
     dismissAgentBubble(id)
@@ -79,6 +81,27 @@ export function resumeAgentBubble(id: string) {
   scheduleDismiss(id, Math.min(item.durationMs ?? DEFAULT_BUBBLE_DURATION_MS, 4500))
 }
 
+/** Pin all bubbles (e.g. while typing in the quick-reply box or waiting for a reply). */
+export function setAgentBubbleStackPinned(pinned: boolean) {
+  stackPinned.value = pinned
+  if (pinned) {
+    for (const item of bubbles.value) {
+      if (item.timerId) {
+        clearTimeout(item.timerId)
+        item.timerId = undefined
+      }
+    }
+  } else {
+    // Stagger fade-out from oldest to newest so older messages drift out first
+    bubbles.value.forEach((item, index) => {
+      if (!item.paused) {
+        const stagger = 3500 + index * 1400
+        scheduleDismiss(item.id, Math.min(item.durationMs ?? DEFAULT_BUBBLE_DURATION_MS, stagger))
+      }
+    })
+  }
+}
+
 export function clearAgentBubbles() {
   for (const item of bubbles.value) {
     if (item.timerId) clearTimeout(item.timerId)
@@ -89,10 +112,12 @@ export function clearAgentBubbles() {
 export function useAgentBubbles() {
   return {
     bubbles: readonly(bubbles),
+    pinned: readonly(stackPinned),
     push: pushAgentBubble,
     dismiss: dismissAgentBubble,
     pause: pauseAgentBubble,
     resume: resumeAgentBubble,
+    setPinned: setAgentBubbleStackPinned,
     clear: clearAgentBubbles,
   }
 }

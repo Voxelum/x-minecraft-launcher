@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: اختر المجلد الرئيسي
 agent:
+  bubbleQuickReply: "رد سريع"
+  bubbleQuickReplyPlaceholder: "اكتب رد سريع… (Enter للإرسال، Esc للإغلاق)"
+  bubbleQuickReplySend: "إرسال الرد"
   bubbleReply: "افتح الشات"
   createSkinTitle: "صمّم سكن بالذكاء الاصطناعي"
   createSkinDesc: "اوصف الشكل اللي عايزه أو عدّل السكن الحالي بتاعك — بيدعم Classic (4px) وSlim (3px) وطبقات 3D."

@@ -32,6 +32,9 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Вибрати кореневий каталог
 agent:
+  bubbleQuickReply: "Відповісти"
+  bubbleQuickReplyPlaceholder: "Швидка відповідь… (Enter — надіслати, Esc — закрити)"
+  bubbleQuickReplySend: "Надіслати відповідь"
   bubbleReply: "Відкрити чат"
   createSkinTitle: "Створити скін із ШІ"
   createSkinDesc: "Опишіть бажаний стиль або змініть поточний скін — підтримка Classic (4px) і Slim (3px) із 3D-шарами."

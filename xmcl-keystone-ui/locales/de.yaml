@@ -1920,6 +1920,9 @@ serverStatus:
   refuse: Der Server wurde abgelehnt!
   timeout: Es ist Zeit, sich mit dem Server zu verbinden!
 agent:
+  bubbleQuickReply: "Antworten"
+  bubbleQuickReplyPlaceholder: "Schnellantwort… (Enter zum Senden, Esc zum Schließen)"
+  bubbleQuickReplySend: "Antwort senden"
   bubbleReply: "Chat öffnen"
   createSkinTitle: "Skin mit KI gestalten"
   createSkinDesc: "Beschreibe deinen Stil oder bearbeite deinen aktuellen Skin – unterstützt Classic (4px) & Slim (3px) mit 3D-Ebenen."

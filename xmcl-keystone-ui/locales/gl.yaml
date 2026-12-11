@@ -1844,6 +1844,9 @@ serverStatus:
   refuse: Server weigerde!
   timeout: Verbind server time-out!
 agent:
+  bubbleQuickReply: "Responder"
+  bubbleQuickReplyPlaceholder: "Resposta rápida… (Enter para enviar, Esc para pechar)"
+  bubbleQuickReplySend: "Enviar resposta"
   bubbleReply: "Abrir chat"
   createSkinTitle: "Deseñar unha skin con IA"
   createSkinDesc: "Describe o estilo que queres ou modifica a túa skin actual — compatible con Classic (4px) e Slim (3px) con capas 3D."

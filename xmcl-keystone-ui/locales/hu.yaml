@@ -1887,6 +1887,9 @@ serverStatus:
   refuse: A szerver elutasítot!
   timeout: Szerver csatlakozási időtúllépés!
 agent:
+  bubbleQuickReply: "Válasz"
+  bubbleQuickReplyPlaceholder: "Gyors válasz… (Enter: küldés, Esc: bezárás)"
+  bubbleQuickReplySend: "Válasz küldése"
   bubbleReply: "Csevegés megnyitása"
   createSkinTitle: "Kinézet tervezése AI-val"
   createSkinDesc: "Írd le a kívánt stílust, vagy alakítsd át a jelenlegi kinézetedet — Classic (4px) és Slim (3px) 3D rétegekkel."

@@ -239,7 +239,7 @@ export interface LegacyConversationImport {
   updatedAt?: number
 }
 
-export type AgentBubbleTone = 'chat' | 'info' | 'success' | 'warning'
+export type AgentBubbleTone = 'chat' | 'info' | 'success' | 'warning' | 'user'
 
 export interface AgentBubblePayload {
   id: string

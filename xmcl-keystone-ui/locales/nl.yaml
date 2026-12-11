@@ -1842,6 +1842,9 @@ serverStatus:
   refuse: Server weigert!
   timeout: Verbinden met server timeout!
 agent:
+  bubbleQuickReply: "Reageer"
+  bubbleQuickReplyPlaceholder: "Snel antwoord… (Enter om te verzenden, Esc om te sluiten)"
+  bubbleQuickReplySend: "Antwoord verzenden"
   bubbleReply: "Open chat"
   createSkinTitle: "Ontwerp een skin met AI"
   createSkinDesc: "Beschrijf je stijl of bewerk je huidige skin — ondersteunt Classic (4px) & Slim (3px) met 3D-lagen."
