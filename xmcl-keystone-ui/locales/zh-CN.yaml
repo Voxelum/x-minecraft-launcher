@@ -2479,13 +2479,110 @@ settingLabel:
   local: 实例配置
   localHint: 此配置已被当前实例修改
 setup:
+  layout:
+    description: 根据你之前的启动器和玩法偏好，我们为你推荐了最顺手的初始布局，你也可以随时自由切换。
+    items:
+      lightweight:
+        badge: 轻度快捷
+        desc: 隐藏多实例列表，把模组、资源包、存档直接固定在侧边栏，一键直达。
+        title: 轻度快捷模式
+      modrinth_pro:
+        badge: 整合包 / Modrinth 风格
+        desc: 多实例侧边栏搭配 Modrinth 风格横幅与标签页，适合重度整合包与作者。
+        title: 重度整合包模式
+      multi_instance:
+        badge: 经典多实例
+        desc: 侧边栏快速切换多个实例，主页保持清爽的 Focus 专注启动体验。
+        title: 多实例专注模式
+    name: 推荐布局
+    recommended: 推荐
+    storyTitle: 为你推荐的启动器布局
+  welcome:
+    name: 欢迎
+    subtitle: 只需几步，为你量身打造清爽好用的 Minecraft 启动器。
+    title: 欢迎来到 X Minecraft Launcher
+  intent:
+    multiSelectDesc: 可以多选你平时会玩的玩法，帮助我们更好地了解你并推荐合适的初始布局。
+    profileOnlyHint: 这些偏好仅用于记录你的玩家画像与推荐初始布局，不会限制任何功能。
+    selectedCount: 已选 {count} 项
+    dashboardLayout: 仪表盘布局
+    focusLayout: 专注布局
+    livePreview: 实时预览
+    storyTitle: 定制你的专属启动器
+    description: 选择你使用 XMCL 的主要场景，我们会据此生成更贴合你的初始侧边栏与主页布局。
+    items:
+      builder:
+        desc: 蓝图原理图、光影、资源包与建筑存档
+        title: 玩建筑
+      full:
+        desc: 保留全部功能与面板入口
+        title: 完整模式
+      modded_play:
+        desc: 游玩 Mod 及 Modrinth / CurseForge 整合包
+        title: 玩 Mod / 整合包
+      modpack_author:
+        desc: 制作、维护与导出整合包
+        title: 做整合包
+      pvp:
+        desc: 快速启动、服务器与 PvP 资源包
+        title: 玩 PvP
+      redstone_tech:
+        desc: 红石生电、投影蓝图与功能模组
+        title: 玩红石 / 生电
+      server_host:
+        desc: 开服管理、联机与多实例维护
+        title: 做服务器
+      vanilla_play:
+        desc: 纯净简洁的原版 Minecraft 体验
+        title: 纯玩 / 原版
+    name: 使用场景
+    reconfigureHint: 这只会设置你的初始布局，之后随时可以在设置中自由调整侧边栏与主页内容。
+  source:
+    chooseFolder: 选择文件夹
+    selectFolderPrompt: 请选择 {launcher} 的数据目录以导入实例（可跳过）
+    selectFolderTitle: 选择 {launcher} 文件夹
+    willImportOnFinish: 完成引导后将在后台自动导入该目录中的实例
+    freshStartHint: 全新开始！我们会为你准备好一切，无需任何迁移。
+    storyTitle: 老玩家回归，还是第一次踏入方块世界？
+    description: 告诉我们你之前使用的启动器，方便为你提供实例与数据迁移引导。
+    items:
+      curseforge:
+        desc: 导入 CurseForge 整合包与实例
+        title: CurseForge
+      hmcl:
+        desc: 从 HMCL 迁移数据
+        title: HMCL
+      modrinth:
+        desc: 导入 Modrinth App 实例
+        title: Modrinth App
+      new_player:
+        desc: 首次游玩 Minecraft 或全新开始
+        title: 首次游玩
+      other:
+        desc: 其他启动器或自定义环境
+        title: 其他启动器
+      pcl2:
+        desc: 从 PCL2 迁移数据
+        title: PCL2
+      prism_mmc:
+        desc: 导入 Prism Launcher 或 MultiMC 实例
+        title: Prism / MultiMC
+      vanilla:
+        desc: 从 Minecraft 官方启动器导入
+        title: 官方启动器
+    migrateHint: 你现在就可以导入旧启动器的实例与数据，也可以稍后在设置中随时迁移。
+    name: 来源启动器
+    openMigrate: 打开迁移向导
   account:
+    storyTitle: 谁来开启这场冒险？
     description: 添加您常用的账号。如果您还没有账号，您可以跳过此步骤。
     name: 添加游戏账号
     skip: 先不登录了
   appearance:
     name: '@:setting.appearance'
   dataRoot:
+    change: 更改目录
+    compactLabel: 游戏数据将保存至 {path}
     description: 数据存储目录不是常规的 .minecraft 目录。因为 XMCL 的数据目录格式特殊，不建议将常规 .minecraft 目录设置为数据目录。
     drives: 推荐路径
     name: 设置数据存储目录
@@ -2826,6 +2923,11 @@ upstream:
   onlyShowCurrentVersion: 只显示适合当前 Minecraft 的版本
   update: 更新
 user:
+  demo: "试玩"
+  demoHint: "购买 Minecraft 后才能使用此微软账号游玩完整版，在此之前将以 Demo 试玩模式启动。"
+  demoSubtitle: "请购买 Minecraft"
+  demoLoginBody: "该微软账号未购买 Minecraft，启动游戏时将进入 Demo 试玩模式。购买后刷新账号即可切换为完整版。"
+  demoLoginTitle: "已使用试玩账号登录"
   accessToken: 访问令牌
   authMode: 验证服务
   authService: 验证服务

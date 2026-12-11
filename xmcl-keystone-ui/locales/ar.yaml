@@ -2319,13 +2319,110 @@ settingLabel:
   local: محلي
   localHint: تم تعديل هذا الإعداد بواسطة المثيل الحالي
 setup:
+  layout:
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
+    items:
+      lightweight:
+        badge: Lightweight
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
+        title: Lightweight Shortcuts
+      modrinth_pro:
+        badge: Modpack / Modrinth Style
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
+        title: Heavy Modpack Mode
+      multi_instance:
+        badge: Classic Multi-Instance
+        desc: Switch instances in the sidebar with a clean Focus Home for everyday play.
+        title: Multi-Instance Focus
+    name: Layout Preview
+    recommended: Recommended
+    storyTitle: Recommended layout for you
+  welcome:
+    name: Welcome
+    subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
+    title: Welcome to X Minecraft Launcher
+  intent:
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
+    selectedCount: '{count} selected'
+    dashboardLayout: Dashboard Layout
+    focusLayout: Focus Layout
+    livePreview: Live Preview
+    storyTitle: Tailor your launcher
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
+    items:
+      builder:
+        desc: Blueprints, shaders, resource packs and creative worlds
+        title: Building
+      full:
+        desc: Keep all features and panels visible
+        title: Full Mode
+      modded_play:
+        desc: Play mods and modpacks from Modrinth or CurseForge
+        title: Mods & Modpacks
+      modpack_author:
+        desc: Create, maintain and export modpacks
+        title: Modpack Author
+      pvp:
+        desc: Fast launch, servers and PvP resource packs
+        title: PvP
+      redstone_tech:
+        desc: Technical Minecraft, blueprints and mods
+        title: Redstone & Tech
+      server_host:
+        desc: Manage servers, multiplayer and instances
+        title: Server Host
+      vanilla_play:
+        desc: Clean and simple vanilla Minecraft experience
+        title: Vanilla Play
+    name: Your Playstyle
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
+  source:
+    chooseFolder: Choose Folder
+    selectFolderPrompt: Select your {launcher} folder to import instances (optional)
+    selectFolderTitle: Select {launcher} Folder
+    willImportOnFinish: Instances from this folder will be imported after setup completes
+    freshStartHint: Starting fresh! We will get everything ready for you automatically.
+    storyTitle: Returning player, or brand new to Minecraft?
+    description: Tell us which launcher you used before so we can help you migrate your instances.
+    items:
+      curseforge:
+        desc: Import CurseForge modpacks and instances
+        title: CurseForge
+      hmcl:
+        desc: Migrate from HMCL
+        title: HMCL
+      modrinth:
+        desc: Import Modrinth App profiles
+        title: Modrinth App
+      new_player:
+        desc: First time playing Minecraft or starting fresh
+        title: New to Minecraft
+      other:
+        desc: Another launcher or custom setup
+        title: Other
+      pcl2:
+        desc: Migrate from PCL2
+        title: PCL2
+      prism_mmc:
+        desc: Import Prism Launcher or MultiMC instances
+        title: Prism / MultiMC
+      vanilla:
+        desc: Import from the official Minecraft Launcher
+        title: Official Launcher
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
+    name: Previous Launcher
+    openMigrate: Open Migration Wizard
   account:
+    storyTitle: Who is joining the adventure?
     description: تسجيل الدخول إلى حساب اللعبة الخاص بك. إذا لم يكن لديك واحدة، يمكنك تخطيها الآن.
     name: إضافة حساب اللعبة
     skip: تخطي الآن
   appearance:
     name: '@:الإعدادات.المظهر'
   dataRoot:
+    change: Change
+    compactLabel: Game data will be stored at {path}
     description: جذر البيانات ليس دليلاً شائعًا لـ .minecraft. نظرًا لأن بنية دليل بيانات XMCL تختلف عن الفانيليا، فإننا لا نوصي باستخدام دليل .minecraft الشائع كجذر للبيانات.
     drives: يوصي المواقع
     name: قم بتعيين دليل البيانات
@@ -2621,6 +2718,11 @@ upstream:
   onlyShowCurrentVersion: عرض إصدار Minecraft الحالي فقط
   update: تحديث
 user:
+  demo: "تجريبي"
+  demoHint: "اشترِ Minecraft للعب النسخة الكاملة باستخدام حساب Microsoft هذا. وحتى ذلك الحين، ستعمل اللعبة في الوضع التجريبي."
+  demoSubtitle: "يرجى شراء Minecraft"
+  demoLoginBody: "حساب Microsoft هذا لا يمتلك Minecraft. ستعمل اللعبة في الوضع التجريبي. قم بتحديث حسابك بعد الشراء لفتح النسخة الكاملة."
+  demoLoginTitle: "تم تسجيل الدخول بحساب تجريبي"
   accessToken: رمز الوصول
   authMode: خدمة المصادقة
   authService: تفويض الخدمة

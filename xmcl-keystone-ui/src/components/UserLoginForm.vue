@@ -242,6 +242,7 @@
 </template>
 
 <script lang="ts" setup>
+import { uiJourney } from '@/uiJourney'
 import Hint from '@/components/Hint.vue'
 import { useRefreshable, useService } from '@/composables'
 import { useLocalStorage } from '@vueuse/core'
@@ -253,6 +254,7 @@ import {
   AUTHORITY_MOJANG,
   UserException,
   UserServiceKey,
+  isDemoUserProfile,
   isException,
 } from '@xmcl/runtime-api'
 import { Ref, watch } from 'vue'
@@ -535,6 +537,7 @@ const { refresh: onLogin, error } = useRefreshable(async () => {
     history.value = [data.username, ...history.value]
   }
   isLogining.value = true
+  uiJourney.recordAction('account.login_submit')
   const profile = await login({
     username: data.username,
     password: data.password,
@@ -547,6 +550,13 @@ const { refresh: onLogin, error } = useRefreshable(async () => {
     isLogining.value = false
   })
   select(profile.id)
+  if (isDemoUserProfile(profile)) {
+    notify({
+      level: 'info',
+      title: t('user.demoLoginTitle'),
+      body: t('user.demoLoginBody'),
+    })
+  }
   emit('login', profile)
 })
 

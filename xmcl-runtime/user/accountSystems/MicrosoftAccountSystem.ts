@@ -1,5 +1,5 @@
-import { AUTHORITY_MICROSOFT, AuthorityMetadata, GameProfileAndTexture, LoginOptions, RefreshUserOptions, Skin, SkinPayload, UserException, UserProfile, normalizeUserId } from '@xmcl/runtime-api'
-import { MicrosoftAuthenticator, MicrosoftMinecraftProfile, MicrosoftMinecraftXboxLoginError, MojangClient, MojangError } from '@xmcl/user'
+import { AUTHORITY_MICROSOFT, AuthorityMetadata, GameProfileAndTexture, LoginOptions, RefreshUserOptions, Skin, SkinPayload, UserException, UserProfile, isDemoUserProfile, normalizeUserId } from '@xmcl/runtime-api'
+import { MicrosoftAuthenticator, MicrosoftMinecraftProfile, MicrosoftMinecraftXboxLoginError, MojangClient, MojangError, ProfileNotFoundError } from '@xmcl/user'
 import { randomUUID } from 'crypto'
 import { LauncherApp } from '~/app'
 import { Logger } from '~/infra'
@@ -64,6 +64,7 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
     this.logger.log(`Try to refresh Microsoft account ${user.username}(${user.id}) token. Expired at ${user.expiredAt}, validate: ${validate}, force: ${force}, diff: ${diff}, silent: ${silent}`)
     const isExpired = async () => {
       if (!validate) return false
+      if (isDemoUserProfile(user)) return false
       const userTokenStorage = await this.getUserTokenStorage()
       const accessToken = await userTokenStorage.get(user)
       const response = await this.app.fetch('https://sessionserver.mojang.com/session/minecraft/join', {
@@ -118,6 +119,9 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
   }
 
   async setSkin(userProfile: UserProfile, gameProfile: GameProfileAndTexture, options: SkinPayload, signal: AbortSignal): Promise<UserProfile> {
+    if (isDemoUserProfile(userProfile)) {
+      return userProfile
+    }
     const userTokenStorage = await this.getUserTokenStorage()
     const token = await userTokenStorage.get(userProfile)
     if (!token) {
@@ -323,7 +327,20 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       this.logger.log(`Successfully check ownership: ${ownGame}`)
 
       const gameProfileResponse = await this.mojangClient.getProfile(mcResponse.access_token, signal).catch((e) => {
+        if (e instanceof ProfileNotFoundError || (e instanceof MojangError && (e as any).error === 'NOT_FOUND')) {
+          this.logger.warn('Microsoft account has no Minecraft game profile; logging in as demo mode', e)
+          return undefined
+        }
         logError(e)
+        this.app.emit('microsoft-auth-telemetry', {
+          name: 'microsoft-auth-profile-failed',
+          properties: {
+            ownGame,
+            errorType: e instanceof MojangError ? (e.name || 'MojangError') : 'Unknown',
+            errorCode: e instanceof MojangError ? String((e as any).error || 'unknown') : 'unknown',
+            likelyNoLicense: !ownGame || (e instanceof MojangError && String((e as any).error || '').toUpperCase() === 'NOT_FOUND'),
+          },
+        })
         if (e instanceof MojangError) {
           throw new UserException({
             type: 'fetchMinecraftProfileFailed',
@@ -341,6 +358,17 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
           developerMessage: '',
         }, 'Failed to get Microsoft account game profile', { cause: e })
       })
+      if (!gameProfileResponse) {
+        return {
+          username: result.account?.username,
+          userId: mcResponse.username,
+          accessToken: mcResponse.access_token,
+          gameProfiles: [] as GameProfileAndTexture[],
+          msAccessToken: extra?.accessToken,
+          selectedProfile: undefined,
+          expiredAt: mcResponse.expires_in * 1000 + Date.now(),
+        }
+      }
       this.logger.log('Successfully get game profile')
       const skin: Skin | undefined = gameProfileResponse.skins?.find(s => s.state === 'ACTIVE') || gameProfileResponse.skins?.[0]
       const activeCape = gameProfileResponse.capes?.find(c => c.state === 'ACTIVE')
