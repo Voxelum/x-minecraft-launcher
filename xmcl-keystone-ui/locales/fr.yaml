@@ -1943,6 +1943,41 @@ serverStatus:
   refuse: Serveur refusé !
   timeout: Timeout de la connexion !
 agent:
+  bubbleQuickReply: "Répondre"
+  bubbleQuickReplyPlaceholder: "Réponse rapide… (Entrée pour envoyer, Échap pour fermer)"
+  bubbleQuickReplySend: "Envoyer la réponse"
+  bubbleReply: "Ouvrir le chat"
+  createSkinTitle: "Créer un skin avec l’IA"
+  createSkinDesc: "Décris ton style ou remixe ton skin actuel — compatible Classic (4px) et Slim (3px) avec couches 3D."
+  createSkinCta: "Créer avec l’IA"
+  createSkinPrompt: "Aide-moi à concevoir un skin Minecraft personnalisé. Demande-moi le thème, le modèle de bras (Classic ou Slim), les couleurs et la tenue."
+  createSkinChipNew: "Nouveau skin"
+  createSkinChipRemix: "Remixer mon skin"
+  createSkinRemixPrompt: "Charge mon skin Minecraft actuel pour que nous ajoutions ensemble des vêtements ou accessoires sur un calque séparé."
+  createBlueprintTitle: "Construire un plan avec l’IA"
+  createBlueprintDesc: "Décris une maison, une tour ou un décor et l’IA génère un plan voxel 3D prêt à prévisualiser et exporter."
+  createBlueprintCta: "Créer avec l’IA"
+  createBlueprintPrompt: "Aide-moi à construire un plan voxel Minecraft personnalisé. Demande-moi le type de structure, le style et la taille."
+  createBlueprintChipHouse: "Chalet médiéval"
+  createBlueprintHousePrompt: "Construis un plan de chalet médiéval chaleureux en bois et pierre avec toit en pente, porche à lanternes et mobilier intérieur."
+  createBlueprintChipTower: "Tour de guet"
+  createBlueprintTowerPrompt: "Construis un plan de tour de guet médiévale en pierre avec escalier en colimaçon, créneaux et lanternes lumineuses."
+  createResourcePackTitle: "Créer des modèles et textures avec l’IA"
+  createResourcePackDesc: "Conçois des blocs/objets 3D ou retexturages et exporte-les directement comme pack de ressources activé."
+  createResourcePackCta: "Créer avec l’IA"
+  createResourcePackPrompt: "Aide-moi à créer un pack de ressources Minecraft avec des modèles 3D ou textures pixel. Demande-moi ce que je veux créer."
+  createResourcePackChipModel: "Objet 3D personnalisé"
+  createResourcePackModelPrompt: "Aide-moi à concevoir un modèle 3D d’objet ou de bloc Minecraft et à l’exporter en pack de ressources pour cette instance."
+  createResourcePackChipRetexture: "Retexturer du vanilla"
+  createResourcePackRetexturePrompt: "Aide-moi à inspecter et retexturer un bloc ou objet Minecraft vanilla dans un nouveau pack de ressources."
+  createDatapackTitle: "Créer des datapacks et structures avec l’IA"
+  createDatapackDesc: "Génère des objets personnalisés, blocs interactifs ou structures de génération mondiale pour ta sauvegarde."
+  createDatapackCta: "Créer avec l’IA"
+  createDatapackPrompt: "Aide-moi à créer un datapack ou une structure Minecraft pour ma sauvegarde. Demande-moi ce que je souhaite ajouter."
+  createDatapackChipItem: "Objet & recette"
+  createDatapackItemPrompt: "Aide-moi à créer un datapack avec un objet 3D personnalisé et sa recette de fabrication pour mon monde."
+  createDatapackChipStructure: "Structure naturelle"
+  createDatapackStructurePrompt: "Aide-moi à construire un plan de structure et à l’empaqueter en datapack de génération naturelle pour mon monde."
   accessRequiredHint: Abonnez-vous à XMCL pour utiliser l’agent intégré, ou configurez votre propre fournisseur d’IA dans les paramètres.
   subscribeXmcl: S’abonner à XMCL
   notConfiguredHint: Définissez une clé API, un modèle et un endpoint compatible OpenAI dans Paramètres → Général → Agent IA. Par exemple, utilisez OpenAI ou une passerelle compatible avec Claude.
@@ -1983,6 +2018,10 @@ agent:
     resourcepack: pack de ressources
     shader: pack de shaders
   marketResultCount: '{count} résultats'
+  preview3dBlock: "Bloc"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3e pers."
+  preview3dFirstPerson: "1re pers."
   callingTool: appel de {name}…
   disabledPlaceholder: Agent désactivé
   emptyHint: Demandez à l'agent d'inspecter votre instance, d'activer/désactiver des mods, de lire les journaux ou de diagnostiquer un crash.

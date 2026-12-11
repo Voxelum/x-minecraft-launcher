@@ -1,4 +1,5 @@
 import type {
+  AgentImagePreviewPresentation,
   AgentMarketProjectListPresentation,
   AgentMarketProject,
   AgentMessage,
@@ -67,11 +68,39 @@ function isMarketPresentation(value: unknown): value is AgentMarketProjectListPr
       && typeof item.description === 'string')
 }
 
+function isImagePreviewPresentation(value: unknown): value is AgentImagePreviewPresentation {
+  if (!value || typeof value !== 'object') return false
+  const p = value as Partial<AgentImagePreviewPresentation>
+  return p.type === 'image-preview'
+    && typeof p.title === 'string'
+    && Array.isArray(p.images)
+    && p.images.length > 0
+    && p.images.every(img => !!img && typeof img === 'object' && typeof img.src === 'string' && typeof img.label === 'string')
+}
+
 export function parseAgentToolPresentation(message: AgentMessage | undefined): AgentToolPresentation | undefined {
   if (!message || message.isError) return undefined
+  // Prefer structured presentation attached out-of-band on the tool message (never bloated into LLM text or spilled)
+  if (message.presentation) {
+    if (isImagePreviewPresentation(message.presentation)) {
+      return message.presentation
+    }
+    if (isMarketPresentation(message.presentation)) {
+      return {
+        ...message.presentation,
+        items: message.presentation.items.map((item: AgentMarketProject) => ({
+          ...item,
+          projectType: item.projectType ?? 'mod',
+        })),
+      }
+    }
+  }
   try {
     const parsed = JSON.parse(contentText(message))
     const presentation = parsed?.presentation ?? parsed?.data?.presentation
+    if (isImagePreviewPresentation(presentation)) {
+      return presentation
+    }
     if (!isMarketPresentation(presentation)) return undefined
     return {
       ...presentation,

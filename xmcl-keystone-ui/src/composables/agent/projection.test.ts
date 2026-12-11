@@ -152,4 +152,28 @@ describe('agent run projection', () => {
       items: [{ id: '394468', title: 'Sodium', projectType: 'mod' }],
     })
   })
+
+  test('prefers out-of-band image-preview presentation attached to AgentMessage even when text content is compact', () => {
+    const presentation = parseAgentToolPresentation({
+      role: 'tool',
+      content: JSON.stringify({ ok: true, data: { id: 'e2e-shrine', width: 768, height: 768 } }),
+      presentation: {
+        type: 'image-preview',
+        title: 'Blueprint · Cyber Shrine',
+        subtitle: '9×8×9 · 180 blocks · 5 custom models',
+        images: [{ label: 'ISO SE', src: 'data:image/png;base64,iVBORw0KGgo=', width: 768, height: 768 }],
+        blueprintPreview: {
+          size: { x: 9, y: 8, z: 9 },
+          palette: [{ name: 'minecraft:air' }, { name: 'minecraft:deepslate_bricks' }],
+          voxels: [0, 0, 0, 1],
+        },
+      },
+    })
+
+    expect(presentation).toMatchObject({
+      type: 'image-preview',
+      title: 'Blueprint · Cyber Shrine',
+      blueprintPreview: { size: { x: 9, y: 8, z: 9 } },
+    })
+  })
 })

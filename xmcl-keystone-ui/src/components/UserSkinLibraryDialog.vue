@@ -309,6 +309,18 @@
             </div>
 
             <div class="flex items-center gap-2">
+              <v-btn
+                color="primary"
+                variant="tonal"
+                size="default"
+                class="font-medium"
+                data-testid="skin-library-ai-create-btn"
+                @click="openAiSkinCreator()"
+              >
+                <v-icon start size="18">auto_awesome</v-icon>
+                {{ t('agent.createSkinCta') }}
+              </v-btn>
+
               <v-btn color="primary" size="default" class="font-medium" @click="openAddEditor">
                 <v-icon start size="18">add</v-icon>
                 {{ t('userSkin.newSkin') }}
@@ -371,13 +383,24 @@
             <!-- Empty State -->
             <div
               v-else
-              class="w-full h-full flex flex-col items-center justify-center text-center opacity-50 py-16"
+              class="w-full h-full flex flex-col items-center justify-center text-center py-8 px-4 gap-4"
             >
-              <v-icon size="56" class="mb-3">face</v-icon>
-              <div class="text-base font-semibold">{{ t('userSkin.noSkinsFound') }}</div>
-              <div class="text-xs opacity-60 mt-1 max-w-[280px]">
-                {{ t('userSkin.tryAddingOne') }}
+              <div class="opacity-60 flex flex-col items-center">
+                <v-icon size="52" class="mb-2">face</v-icon>
+                <div class="text-base font-semibold">{{ t('userSkin.noSkinsFound') }}</div>
+                <div class="text-xs opacity-70 mt-1 max-w-[300px]">
+                  {{ t('userSkin.tryAddingOne') }}
+                </div>
               </div>
+              <AgentCreativeEntryCard
+                icon="auto_awesome"
+                :title="t('agent.createSkinTitle')"
+                :description="t('agent.createSkinDesc')"
+                :button-text="t('agent.createSkinCta')"
+                :prompt="t('agent.createSkinPrompt')"
+                :suggestions="skinAiSuggestions"
+                @before-open="$emit('update:modelValue', false)"
+              />
             </div>
           </div>
         </template>
@@ -387,8 +410,10 @@
 </template>
 
 <script lang="ts" setup>
+import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
 import SkinView from '@/components/SkinView.vue'
 import UserSkinCard from '@/components/UserSkinCard.vue'
+import { useAgentBubblePrompt } from '@/composables/agent'
 import { getDropFilePaths } from '@/composables/dropHandler'
 import { useLocaleError } from '@/composables/error'
 import { useNotifier } from '@/composables/notifier'
@@ -416,6 +441,17 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { notify } = useNotifier()
 const toLocaleError = useLocaleError()
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
+
+const skinAiSuggestions = computed(() => [
+  { label: t('agent.createSkinChipNew'), prompt: t('agent.createSkinPrompt') },
+  { label: t('agent.createSkinChipRemix'), prompt: t('agent.createSkinRemixPrompt') },
+])
+
+function openAiSkinCreator(promptText = t('agent.createSkinPrompt')) {
+  emit('update:modelValue', false)
+  void sendAgentBubblePrompt(promptText)
+}
 const {
   customSkins,
   allSkins,

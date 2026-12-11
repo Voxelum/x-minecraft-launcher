@@ -335,7 +335,7 @@
           </v-card>
         </div>
       </div>
-      <div v-show="tab === 1" class="tab">
+      <div v-show="tab === 1" class="tab tab--local">
         <v-card
           class="sort-card rounded-xl border border-[var(--color-border)] bg-white/[0.02] p-4 mb-4"
           elevation="0"
@@ -374,6 +374,9 @@
         </v-card>
 
         <slot name="local" />
+        <div v-if="$slots['local-footer']" class="tab-local-footer">
+          <slot name="local-footer" />
+        </div>
       </div>
       <div v-show="tab === 2" class="tab h-full overflow-y-auto">
         <AppLocalCollectionList
@@ -698,6 +701,17 @@ function getIcon(loader: string) {
 <style scoped>
 .tab {
   @apply px-2 w-full min-w-0 max-h-full overflow-x-hidden gap-2;
+}
+.tab--local {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-height: none;
+  padding-bottom: 12px;
+}
+.tab-local-footer {
+  margin-top: auto;
+  padding-top: 12px;
 }
 /* When both Modrinth and CurseForge category groups are present, lay them out
    side by side as two columns. With a single source the column just takes the

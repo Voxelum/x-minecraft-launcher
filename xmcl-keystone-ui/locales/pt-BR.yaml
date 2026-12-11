@@ -1857,6 +1857,41 @@ serverStatus:
   refuse: Servidor recusado!
   timeout: Tempo de conexão do servidor expirado!
 agent:
+  bubbleQuickReply: "Responder"
+  bubbleQuickReplyPlaceholder: "Resposta rápida… (Enter para enviar, Esc para fechar)"
+  bubbleQuickReplySend: "Enviar resposta"
+  bubbleReply: "Abrir chat"
+  createSkinTitle: "Criar skin com IA"
+  createSkinDesc: "Descreva o estilo desejado ou remixe sua skin atual — suporta Classic (4px) e Slim (3px) com camadas 3D."
+  createSkinCta: "Criar com IA"
+  createSkinPrompt: "Me ajude a criar uma skin personalizada de Minecraft. Pergunte o tema, modelo de braços (Classic ou Slim), cores e roupas."
+  createSkinChipNew: "Nova skin"
+  createSkinChipRemix: "Remixar minha skin"
+  createSkinRemixPrompt: "Carregue minha skin atual do Minecraft para personalizarmos juntos com novas roupas ou acessórios em outra camada."
+  createBlueprintTitle: "Construir planta com IA"
+  createBlueprintDesc: "Descreva uma casa, torre ou cenário e a IA criará uma planta voxel 3D para visualizar e exportar."
+  createBlueprintCta: "Criar com IA"
+  createBlueprintPrompt: "Me ajude a construir uma planta voxel personalizada de Minecraft. Pergunte o tipo de construção, estilo e tamanho."
+  createBlueprintChipHouse: "Chalé aconchegante"
+  createBlueprintHousePrompt: "Construa uma planta de chalé medieval aconchegante de madeira e pedra com telhado inclinado, varanda com lanternas e móveis."
+  createBlueprintChipTower: "Torre de vigia"
+  createBlueprintTowerPrompt: "Construa uma planta de torre de vigia medieval de pedra com escada em espiral, ameias e lanternas brilhantes."
+  createResourcePackTitle: "Criar modelos e texturas com IA"
+  createResourcePackDesc: "Crie blocos/itens 3D ou novas texturas e exporte diretamente como pacote de recursos ativado."
+  createResourcePackCta: "Criar com IA"
+  createResourcePackPrompt: "Me ajude a criar um pacote de recursos do Minecraft com modelos 3D ou texturas em pixel. Pergunte o que quero criar."
+  createResourcePackChipModel: "Item 3D próprio"
+  createResourcePackModelPrompt: "Me ajude a criar um modelo 3D personalizado de item ou bloco do Minecraft e exportar como pacote de recursos."
+  createResourcePackChipRetexture: "Retexturizar vanilla"
+  createResourcePackRetexturePrompt: "Me ajude a inspecionar e retexturizar um bloco ou item vanilla do Minecraft em um novo pacote de recursos."
+  createDatapackTitle: "Criar pacotes de dados e estruturas com IA"
+  createDatapackDesc: "Gere itens personalizados, blocos interativos ou estruturas naturais e ative diretamente no seu mundo."
+  createDatapackCta: "Criar com IA"
+  createDatapackPrompt: "Me ajude a criar um pacote de dados ou estrutura para meu mundo do Minecraft. Pergunte qual recurso ou estrutura eu quero."
+  createDatapackChipItem: "Item e receita"
+  createDatapackItemPrompt: "Me ajude a criar um pacote de dados com um item de modelo personalizado e receita de criação para meu mundo."
+  createDatapackChipStructure: "Estrutura natural"
+  createDatapackStructurePrompt: "Me ajude a construir uma planta de estrutura e empacotá-la como pacote de dados de geração natural no meu mundo."
   accessRequiredHint: Assine o XMCL para usar o agente integrado ou configure seu próprio provedor de IA nas configurações.
   subscribeXmcl: Assinar o XMCL
   notConfiguredHint: Configure uma chave de API, modelo e endpoint compatível com OpenAI em Configurações → Geral → Agente de IA. Por exemplo, use OpenAI ou um gateway compatível com Claude.
@@ -1897,6 +1932,10 @@ agent:
     resourcepack: pacote de recursos
     shader: pacote de shaders
   marketResultCount: '{count} resultados'
+  preview3dBlock: "Bloco"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3ª pess."
+  preview3dFirstPerson: "1ª pess."
   callingTool: chamando {name}…
   disabledPlaceholder: Agente desativado
   emptyHint: Peça ao agente para inspecionar sua instância, alternar mods, ler logs ou diagnosticar um travamento.

@@ -43,6 +43,7 @@
     </div>
     <AppContextMenu :class="{ 'workspace-side-panel-attached': hasAttachedWorkspacePanel }" />
     <AppNotifier />
+    <AgentBubbleOverlay v-if="!isBigPicture" />
     <AppOmniDialog :agent-enabled="true" />
     <AppAddInstanceDialog />
     <AppGameExitDialog />
@@ -86,6 +87,7 @@
 
 <script lang="ts" setup>
 import '@/assets/common.css'
+import AgentBubbleOverlay from '@/components/AgentBubbleOverlay.vue'
 import AppImageDialog from '@/components/AppImageDialog.vue'
 import InstanceScreenshots from '@/views/InstanceScreenshots.vue'
 import AppSharedTooltip from '@/components/AppSharedTooltip.vue'

@@ -524,4 +524,164 @@ describe('streamLlmCompletion', () => {
     expect(responsesResult.stopReason).toBe('error')
     expect(responsesResult.errorMessage).toBe('Responses failed')
   })
+
+  test('serializes multimodal image parts in toolResult messages across all 4 provider APIs', async () => {
+    const context: LlmRequestContext = {
+      messages: [
+        { role: 'user', content: 'render sword', timestamp: 1 },
+        {
+          role: 'assistant',
+          content: [{ type: 'toolCall', id: 'call_img', name: 'model_render', arguments: { id: 'sword' } }],
+          api: 'openai-completions',
+          provider: 'test',
+          model: 'test',
+          usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0 },
+          stopReason: 'toolUse',
+          timestamp: 2,
+        },
+        {
+          role: 'toolResult',
+          toolCallId: 'call_img',
+          toolName: 'model_render',
+          content: [
+            { type: 'text', text: '{"ok":true}' },
+            { type: 'image', mimeType: 'image/png', data: 'iVBORw0KGgo=' },
+          ],
+          isError: false,
+          timestamp: 3,
+        },
+      ],
+    }
+
+    const capturePayload = async (api: LlmModelConfig['api'], sse: string[]) => {
+      let body: Record<string, unknown> = {}
+      const fetchMock = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
+        body = JSON.parse(String(init?.body ?? '{}'))
+        return createSseResponse(sse)
+      }) as unknown as typeof globalThis.fetch
+      await streamLlmCompletion(
+        { id: 'test-model', api, provider: 'test', baseUrl: 'https://example.com/v1' },
+        context,
+        { fetch: fetchMock, apiKey: 'k' },
+      )
+      return body
+    }
+
+    // 1. OpenAI Completions: emits tool message + synthetic user image_url message
+    const oaiComp = await capturePayload('openai-completions', ['data: [DONE]\n\n'])
+    const oaiMsgs = oaiComp.messages as Array<Record<string, unknown>>
+    expect(oaiMsgs[2]).toMatchObject({ role: 'tool', tool_call_id: 'call_img', content: '{"ok":true}' })
+    expect(oaiMsgs[3]).toMatchObject({
+      role: 'user',
+      content: [
+        { type: 'text', text: '[Visual output from tool "model_render" (call_img)]' },
+        { type: 'image_url', image_url: { url: 'data:image/png;base64,iVBORw0KGgo=' } },
+      ],
+    })
+
+    // 2. OpenAI Responses: emits array output with input_text + input_image
+    const oaiResp = await capturePayload('openai-responses', ['event: response.completed\ndata: {"type":"response.completed","response":{}}\n\n'])
+    const respInput = oaiResp.input as Array<Record<string, unknown>>
+    expect(respInput[2]).toEqual({
+      type: 'function_call_output',
+      call_id: 'call_img',
+      output: [
+        { type: 'input_text', text: '{"ok":true}' },
+        { type: 'input_image', image_url: 'data:image/png;base64,iVBORw0KGgo=' },
+      ],
+    })
+
+    // 3. Anthropic Messages: native tool_result content array with text + base64 image block
+    const ant = await capturePayload('anthropic-messages', ['event: message_stop\ndata: {"type":"message_stop"}\n\n'])
+    const antMsgs = ant.messages as Array<Record<string, unknown>>
+    expect(antMsgs[2]).toEqual({
+      role: 'user',
+      content: [{
+        type: 'tool_result',
+        tool_use_id: 'call_img',
+        content: [
+          { type: 'text', text: '{"ok":true}' },
+          { type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'iVBORw0KGgo=' } },
+        ],
+      }],
+    })
+
+    // 4. Google Generative AI: functionResponse + inlineData part
+    const goog = await capturePayload('google-generative-ai', ['data: {"candidates":[]}\n\n'])
+    const googContents = goog.contents as Array<Record<string, unknown>>
+    expect(googContents[2]).toEqual({
+      role: 'user',
+      parts: [
+        { functionResponse: { name: 'model_render', response: { result: '{"ok":true}' } } },
+        { inlineData: { mimeType: 'image/png', data: 'iVBORw0KGgo=' } },
+      ],
+    })
+  })
+
+  test('openai-completions keeps parallel tool results contiguous before flushing combined visual user message', async () => {
+    let capturedBody: Record<string, unknown> = {}
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      capturedBody = JSON.parse(String(init?.body ?? '{}'))
+      return createSseResponse(['data: [DONE]\n\n'])
+    }) as unknown as typeof globalThis.fetch
+
+    await streamLlmCompletion(
+      { id: 'xmcl-agent', api: 'openai-completions', provider: 'xmcl', baseUrl: 'https://ai.xmcl.app/v1' },
+      {
+        messages: [
+          { role: 'user', content: 'render both', timestamp: 1 },
+          {
+            role: 'assistant',
+            content: [
+              { type: 'toolCall', id: 'call_1', name: 'invoke_tool', arguments: { name: 'model_render' } },
+              { type: 'toolCall', id: 'call_2', name: 'invoke_tool', arguments: { name: 'blueprint_render' } },
+            ],
+            api: 'openai-completions',
+            provider: 'xmcl',
+            model: 'xmcl-agent',
+            usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 0 },
+            stopReason: 'toolUse',
+            timestamp: 2,
+          },
+          {
+            role: 'toolResult',
+            toolCallId: 'call_1',
+            toolName: 'invoke_tool',
+            content: [
+              { type: 'text', text: '{"ok":true,"id":"m1"}' },
+              { type: 'image', mimeType: 'image/png', data: 'AAA=' },
+            ],
+            isError: false,
+            timestamp: 3,
+          },
+          {
+            role: 'toolResult',
+            toolCallId: 'call_2',
+            toolName: 'invoke_tool',
+            content: [
+              { type: 'text', text: '{"ok":true,"id":"bp1"}' },
+              { type: 'image', mimeType: 'image/png', data: 'BBB=' },
+            ],
+            isError: false,
+            timestamp: 4,
+          },
+        ],
+      },
+      { fetch: fetchMock },
+    )
+
+    const msgs = capturedBody.messages as Array<Record<string, unknown>>
+    expect(msgs.map(m => m.role)).toEqual(['user', 'assistant', 'tool', 'tool', 'user'])
+    expect(msgs[2]).toMatchObject({ role: 'tool', tool_call_id: 'call_1' })
+    expect(msgs[3]).toMatchObject({ role: 'tool', tool_call_id: 'call_2' })
+    expect(msgs[4]).toMatchObject({
+      role: 'user',
+      content: [
+        { type: 'text', text: '[Visual output from tool "invoke_tool" (call_1)]' },
+        { type: 'image_url', image_url: { url: 'data:image/png;base64,AAA=' } },
+        { type: 'text', text: '[Visual output from tool "invoke_tool" (call_2)]' },
+        { type: 'image_url', image_url: { url: 'data:image/png;base64,BBB=' } },
+      ],
+    })
+  })
 })

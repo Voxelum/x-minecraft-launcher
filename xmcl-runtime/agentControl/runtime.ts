@@ -6,6 +6,7 @@ import { startAgentControlHttp, type AgentControlEndpoint } from './mcpHttp'
 import type { LauncherPort } from './port'
 import type { ControlDeps } from './registry'
 import { AgentControlHost } from './session'
+import type { RenderModelPreviewFn } from './studioCommands'
 import { serveAgentControlStdio } from './stdio'
 
 export const kAgentControl = Symbol('AgentControl')
@@ -21,6 +22,7 @@ export function createAgentControlRuntime(options: {
   directory: string
   logger: { log: (message: string) => void; warn: (message: string) => void; error: (error: Error) => void }
   createPort: () => Promise<LauncherPort>
+  renderModelPreview?: RenderModelPreviewFn
   stdio?: { input: NodeJS.ReadableStream; output: NodeJS.WritableStream }
 }): AgentControlHandle {
   let endpoint: AgentControlEndpoint | undefined
@@ -35,7 +37,7 @@ export function createAgentControlRuntime(options: {
 
   async function ensureHost() {
     if (!port) port = await options.createPort()
-    if (!host) host = new AgentControlHost(port, join(options.directory, 'changes'))
+    if (!host) host = new AgentControlHost(port, join(options.directory, 'changes'), options.renderModelPreview)
     return host
   }
 

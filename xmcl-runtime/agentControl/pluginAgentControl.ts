@@ -1,12 +1,13 @@
 import { mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { BaseService, LauncherAppPlugin } from '~/app'
+import { AgentService } from '~/agent'
+import { BaseService, kGameDataPath, LauncherAppPlugin } from '~/app'
 import { kCommandHost } from '~/commands/kCommandHost'
 import { VersionInstallService, VersionMetadataService } from '~/install'
-import { InstanceLogService, InstanceModsService, InstanceOptionsService, InstanceResourcePackService, InstanceSavesService, InstanceService, InstanceShaderPacksService } from '~/instance'
+import { InstanceBlueprintsService, InstanceLogService, InstanceModsService, InstanceOptionsService, InstanceResourcePackService, InstanceSavesService, InstanceService, InstanceShaderPacksService } from '~/instance'
 import { JavaService } from '~/java'
 import { ThemeService } from '~/theme'
-import { UserService } from '~/user'
+import { LocalSkinService, UserService } from '~/user'
 import { formatModrinthAuthorization, getModrinthAccessToken } from '~/user/utils/loginModrinth'
 import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService, VersionService } from '~/launch'
@@ -45,6 +46,7 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       logger.log('Agent control is waiting for the game data path and launcher services')
       const instances = await app.registry.getOrCreate(InstanceService)
       const users = await app.registry.getOrCreate(UserService)
+      const localSkins = await app.registry.getOrCreate(LocalSkinService)
       const install = await app.registry.getOrCreate(InstanceInstallService)
       const modpack = await app.registry.getOrCreate(ModpackService)
       const versions = await app.registry.getOrCreate(VersionInstallService)
@@ -65,8 +67,10 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const base = await app.registry.getOrCreate(BaseService)
       const remoteServer = await app.registry.getOrCreate(RemoteServerService)
       const settings = await app.registry.get(kSettings)
+      const getGameDataPath = await app.registry.get(kGameDataPath)
       const port = createServiceLauncherPort({
         instances,
+        getGameDataPath: () => getGameDataPath(),
         java: {
           getJavaState: () => java.getJavaState(),
           resolveJava: (path, expectedMajorVersion) => java.resolveJava(path, expectedMajorVersion),
@@ -99,6 +103,15 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         },
         users: {
           getUserState: () => users.getUserState(),
+          uploadSkin: (opts) => users.uploadSkin(opts),
+        },
+        localSkins: {
+          getState: () => localSkins.getState(),
+          resolveSkin: (authority, username) => localSkins.resolveSkin(authority, username),
+          addSkin: (opts) => localSkins.addSkin(opts),
+          updateSkin: (id, opts) => localSkins.updateSkin(id, opts),
+          removeSkin: (id) => localSkins.removeSkin(id),
+          setEquippedSkin: (account, id) => localSkins.setEquippedSkin(account, id),
         },
         catalog: {
           searchProjects: (options, signal) => modrinth.searchProjects(options, signal),
@@ -429,6 +442,14 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         directory,
         logger,
         createPort: async () => port,
+        renderModelPreview: async (payload, signal) => {
+          // Ensure InstanceBlueprintsService is initialized so its `http://launcher/block-texture` protocol handler is registered
+          if (payload.kind === 'blueprint') {
+            await app.registry.getOrCreate(InstanceBlueprintsService).catch(() => undefined)
+          }
+          const agentService = await app.registry.getOrCreate(AgentService)
+          return agentService.rendererBridge.renderPreview(payload, { signal })
+        },
         stdio: { input: process.stdin, output: process.stdout },
       })
       app.registry.register(kAgentControl, runtime)

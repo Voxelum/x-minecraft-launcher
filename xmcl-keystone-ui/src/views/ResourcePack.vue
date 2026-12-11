@@ -37,7 +37,19 @@
       </MarketListHeader>
     </template>
     <template #placeholder>
-      <MarketEmptyPlaceholder />
+      <MarketEmptyPlaceholder>
+        <template #local-action>
+          <v-btn
+            color="primary"
+            variant="tonal"
+            prepend-icon="auto_awesome"
+            data-testid="resourcepack-empty-ai-btn"
+            @click="sendAgentBubblePrompt(t('agent.createResourcePackPrompt'))"
+          >
+            {{ t('agent.createResourcePackCta') }}
+          </v-btn>
+        </template>
+      </MarketEmptyPlaceholder>
     </template>
     <template #filter>
       <MarketFilterPanel
@@ -71,6 +83,20 @@
             @check-upgrade="refresh({ skipVersion: false, policy: upgradePolicy as any })"
             @upgrade="upgrade"
           />
+        </template>
+        <template #local-footer>
+          <div class="px-1">
+            <AgentCreativeEntryCard
+              compact
+              icon="palette"
+              :title="t('agent.createResourcePackTitle')"
+              :description="t('agent.createResourcePackDesc')"
+              :button-text="t('agent.createResourcePackCta')"
+              :prompt="t('agent.createResourcePackPrompt')"
+              :suggestions="resourcePackAiSuggestions"
+              data-testid="resourcepack-ai-create-card"
+            />
+          </div>
         </template>
       </MarketFilterPanel>
     </template>
@@ -207,6 +233,8 @@ import { useToggleCategories } from '@/composables/toggleCategories'
 import { injection } from '@/util/inject'
 import { ProjectEntry, ProjectFile } from '@/util/search'
 import { ContextMenuItem } from '@/composables/contextMenu'
+import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
+import { useAgentBubblePrompt } from '@/composables/agent'
 import { useDialog } from '@/composables/dialog'
 import { flattenVisibleModGroups } from '@/util/modGroupFilter'
 import { InstanceResourcePacksServiceKey } from '@xmcl/runtime-api'
@@ -352,6 +380,11 @@ onUnmounted(() => {
 
 // Presence
 const { t } = useI18n()
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
+const resourcePackAiSuggestions = computed(() => [
+  { label: t('agent.createResourcePackChipModel'), prompt: t('agent.createResourcePackModelPrompt') },
+  { label: t('agent.createResourcePackChipRetexture'), prompt: t('agent.createResourcePackRetexturePrompt') },
+])
 const resourcePackCountLabel = (count: number) => `${count} ${t('resourcepack.name', count)}`
 const { name } = injection(kInstance)
 usePresence(computed(() => t('presence.resourcePack', { instance: name.value })))

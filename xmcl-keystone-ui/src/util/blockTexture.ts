@@ -47,7 +47,8 @@ export function loadBlockTexture(block: string, instancePath?: string, face?: st
       },
       undefined,
       () => {
-        cache.set(cacheKey, null)
+        // Do not permanently negative-cache transient 404s (e.g. if the protocol handler initializes lazily)
+        cache.delete(cacheKey)
         resolve(null)
       },
     )

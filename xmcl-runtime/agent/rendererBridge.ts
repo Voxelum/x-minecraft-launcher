@@ -2,6 +2,8 @@ import { randomUUID } from 'crypto'
 import type {
   AgentUiConfirmDecision,
   AgentUiConfirmPayload,
+  AgentUiRenderPreviewPayload,
+  AgentUiRenderPreviewResult,
   AgentUiRequestEvent,
   AgentUiRequestKind,
 } from '@xmcl/runtime-api'
@@ -125,6 +127,17 @@ export class AgentRendererBridge {
 
   selectAccount(accountId: string): Promise<{ ok: boolean }> {
     return this.request<{ ok: boolean }>('select-account', { accountId })
+  }
+
+  renderPreview(
+    payload: AgentUiRenderPreviewPayload,
+    options?: { timeoutMs?: number; signal?: AbortSignal },
+  ): Promise<AgentUiRenderPreviewResult> {
+    return this.request<AgentUiRenderPreviewResult>(
+      'render-preview',
+      payload as unknown as Record<string, unknown>,
+      { timeoutMs: options?.timeoutMs ?? 20_000, signal: options?.signal },
+    )
   }
 
   dispose(): void {

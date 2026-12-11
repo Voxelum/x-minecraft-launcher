@@ -172,6 +172,26 @@ export interface CustomCssState {
   enabled: boolean
 }
 
+export interface LocalSkinSummary {
+  id: string
+  name: string
+  url: string
+  slim: boolean
+  dateAdded: number
+}
+
+export interface AccountSkinDetails {
+  userId: string
+  username: string
+  authority: string
+  profileId: string
+  profileName: string
+  skinUrl?: string
+  slim: boolean
+  uploadable: boolean
+  invalidated?: boolean
+}
+
 export interface LauncherPort {
   listInstances(): Promise<InstanceSummary[]>
   instanceRoot(id: InstanceId): string | undefined
@@ -517,4 +537,22 @@ export interface LauncherPort {
     releaseOnly?: boolean
     signal?: AbortSignal
   }): Promise<Record<string, unknown>>
+
+  /** Game data root path (contains `versions/`, `assets/`, `resourcepacks/`) for inspecting vanilla & mod assets. */
+  gameDataPath?(): string
+
+  // Player skins (Local Closet + Account Skin Upload)
+  listLocalSkins?(): Promise<{ skins: LocalSkinSummary[]; equippedSkinIds: Record<string, string> }>
+  resolvePlayerSkin?(input: { username: string; authority?: string }): Promise<{ url: string; slim: boolean; authority: string }>
+  saveLocalSkin?(input: { name: string; source: string; slim: boolean }): Promise<LocalSkinSummary>
+  updateLocalSkin?(input: { id: string; name?: string; slim?: boolean }): Promise<LocalSkinSummary>
+  removeLocalSkin?(input: { id: string }): Promise<{ ok: true }>
+  setEquippedLocalSkin?(input: { account: string; id: string }): Promise<{ ok: true }>
+  getAccountSkinDetails?(input?: { userId?: string }): Promise<AccountSkinDetails[]>
+  uploadAccountSkin?(input: {
+    userId?: string
+    gameProfileId?: string
+    skinUrl: string
+    slim: boolean
+  }): Promise<{ ok: true; userId: string; profileId: string; profileName: string; authority: string; slim: boolean }>
 }

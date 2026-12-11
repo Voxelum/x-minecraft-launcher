@@ -6,13 +6,16 @@ import {
   type LlmStreamOptions,
   type LlmToolCallPart,
   type LlmToolDefinition,
+  type LlmToolResultContentPart,
   type LlmToolResultMessage,
   type LlmUserMessage,
 } from '@xmcl/runtime-api'
 
 export interface AgentToolResult<TDetails = unknown> {
-  content: Array<{ type: 'text'; text: string }>
+  content: LlmToolResultContentPart[]
   details?: TDetails
+  /** Optional UI presentation preserved across spill/compaction and attached to the persisted AgentMessage. */
+  presentation?: unknown
 }
 
 export interface AgentTool<TArgs = any, TDetails = unknown> {
@@ -49,7 +52,7 @@ export interface AfterToolCallContext {
 }
 
 export interface AfterToolCallResult {
-  content?: Array<{ type: 'text'; text: string }>
+  content?: LlmToolResultContentPart[]
   isError?: boolean
 }
 
@@ -210,6 +213,7 @@ export async function runAgentLoop(options: RunAgentLoopOptions): Promise<RunAge
       toolName: toolCall.name,
       content: result.content,
       isError,
+      ...(result.presentation !== undefined ? { presentation: result.presentation } : {}),
       timestamp: Date.now(),
     }
   }
@@ -257,6 +261,20 @@ export async function runAgentLoop(options: RunAgentLoopOptions): Promise<RunAge
       (part): part is LlmToolCallPart => part.type === 'toolCall',
     )
     if (toolCalls.length === 0) {
+      // If a thinking model hit the output token limit before emitting any visible text or
+      // tool calls, prompt it once to continue immediately with its next concrete tool call
+      // instead of ending the turn with an empty bubble.
+      const hasVisibleText = assistantMessage.content.some(
+        part => part.type === 'text' && part.text.trim().length > 0,
+      )
+      if (assistantMessage.stopReason === 'length' && !hasVisibleText && turn + 1 < maxTurns) {
+        messages.push({
+          role: 'user',
+          content: 'Your previous reasoning hit the output token limit before emitting a tool call or response. Keep reasoning brief and execute the next concrete tool call now (one project/step at a time).',
+          timestamp: Date.now(),
+        })
+        continue
+      }
       break
     }
 

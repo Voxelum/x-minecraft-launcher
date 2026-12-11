@@ -227,6 +227,7 @@ export class InstanceBlueprintsService extends AbstractInstanceDomainService imp
       const base = name.slice(0, -7)
       variantCandidates.push(
         `assets/${namespace}/textures/block/${base}.png`,
+        `assets/${namespace}/textures/block/${base}s.png`,
         `assets/${namespace}/textures/block/${base}_planks.png`,
         `assets/${namespace}/textures/block/${base}_bricks.png`,
       )
@@ -235,6 +236,7 @@ export class InstanceBlueprintsService extends AbstractInstanceDomainService imp
       const base = name.slice(0, -5)
       variantCandidates.push(
         `assets/${namespace}/textures/block/${base}.png`,
+        `assets/${namespace}/textures/block/${base}s.png`,
         `assets/${namespace}/textures/block/${base}_side.png`,
         `assets/${namespace}/textures/block/${name}_side.png`,
         `assets/${namespace}/textures/block/${base}_planks.png`,
@@ -245,6 +247,7 @@ export class InstanceBlueprintsService extends AbstractInstanceDomainService imp
       const base = name.slice(0, -5)
       variantCandidates.push(
         `assets/${namespace}/textures/block/${base}.png`,
+        `assets/${namespace}/textures/block/${base}s.png`,
         `assets/${namespace}/textures/block/${base}_bricks.png`,
       )
     }

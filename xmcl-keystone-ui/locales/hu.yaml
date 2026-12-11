@@ -1887,6 +1887,41 @@ serverStatus:
   refuse: A szerver elutasítot!
   timeout: Szerver csatlakozási időtúllépés!
 agent:
+  bubbleQuickReply: "Válasz"
+  bubbleQuickReplyPlaceholder: "Gyors válasz… (Enter: küldés, Esc: bezárás)"
+  bubbleQuickReplySend: "Válasz küldése"
+  bubbleReply: "Csevegés megnyitása"
+  createSkinTitle: "Kinézet tervezése AI-val"
+  createSkinDesc: "Írd le a kívánt stílust, vagy alakítsd át a jelenlegi kinézetedet — Classic (4px) és Slim (3px) 3D rétegekkel."
+  createSkinCta: "Tervezés AI-val"
+  createSkinPrompt: "Segíts egyedi Minecraft kinézetet tervezni. Kérdezd meg a témát, karmodellt (Classic vagy Slim), színeket és ruházatot."
+  createSkinChipNew: "Új kinézet"
+  createSkinChipRemix: "Saját kinézet átalakítása"
+  createSkinRemixPrompt: "Töltsd be a jelenlegi Minecraft kinézetemet, hogy külön rétegen ruhákat vagy kiegészítőket adhassunk hozzá."
+  createBlueprintTitle: "Tervrajz építése AI-val"
+  createBlueprintDesc: "Írj le egy házat, tornyot vagy jelenetet, és az AI 3D voxel tervrajzot készít hozzá."
+  createBlueprintCta: "Létrehozás AI-val"
+  createBlueprintPrompt: "Segíts egyedi Minecraft voxel tervrajzot építeni. Kérdezd meg, milyen épületet, stílust és méretet szeretnék."
+  createBlueprintChipHouse: "Hangulatos kunyhó"
+  createBlueprintHousePrompt: "Készíts egy hangulatos középkori fa-kő kunyhó tervrajzot nyeregtetővel, lámpásos tornáccal és bútorokkal."
+  createBlueprintChipTower: "Őrtorony"
+  createBlueprintTowerPrompt: "Készíts egy középkori kő őrtorony tervrajzot csigalépcsővel, bástyával és világító lámpásokkal."
+  createResourcePackTitle: "Modellek és textúrák AI-val"
+  createResourcePackDesc: "Tervezz egyedi 3D blokkokat, tárgyakat vagy textúrákat, és exportáld azonnal engedélyezett erőforráscsomagként."
+  createResourcePackCta: "Létrehozás AI-val"
+  createResourcePackPrompt: "Segíts 3D modelleket vagy pixeltextúrákat tartalmazó Minecraft erőforráscsomagot készíteni. Kérdezd meg, mit szeretnék tervezni."
+  createResourcePackChipModel: "Egyedi 3D tárgy"
+  createResourcePackModelPrompt: "Segíts egyedi 3D Minecraft tárgy- vagy blokkmodellt tervezni és erőforráscsomagként exportálni."
+  createResourcePackChipRetexture: "Alap textúra átrajzolása"
+  createResourcePackRetexturePrompt: "Segíts megvizsgálni és átrajzolni egy alap Minecraft blokk vagy tárgy textúráját egy új erőforráscsomagba."
+  createDatapackTitle: "Adatcsomagok és építmények AI-val"
+  createDatapackDesc: "Készíts egyedi tárgyakat, interaktív blokkokat vagy természetesen generálódó építményeket a világodhoz."
+  createDatapackCta: "Létrehozás AI-val"
+  createDatapackPrompt: "Segíts egyedi Minecraft adatcsomagot vagy világépítményt készíteni a mentésemhez. Kérdezd meg, mit szeretnék."
+  createDatapackChipItem: "Tárgy és recept"
+  createDatapackItemPrompt: "Segíts készíteni egy adatcsomagot egyedi 3D tárggyal és barkácsrecepttel a világomhoz."
+  createDatapackChipStructure: "Világépítmény"
+  createDatapackStructurePrompt: "Segíts építmény-tervrajzot készíteni és természetesen generálódó adatcsomaggá csomagolni a világomhoz."
   accessRequiredHint: Vásárolj XMCL előfizetést, vagy konfigurálj saját MI-szolgáltatót a beállításokban.
   subscribeXmcl: XMCL előfizetés
   notConfiguredHint: Állítson be egy API-kulcsot, modellt és OpenAI-kompatibilis végpontot a Beállítások → Általános → AI ügynök alatt. Használhat például OpenAI-t vagy Claude-kompatibilis átjárót.
@@ -1926,6 +1961,10 @@ agent:
     resourcepack: erőforráscsomag
     shader: shader csomag
   marketResultCount: '{count} találat'
+  preview3dBlock: "Blokk"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. szem."
+  preview3dFirstPerson: "1. szem."
   passiveGameStarted: A játék elindult
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Modkompatibilitási jelentés
