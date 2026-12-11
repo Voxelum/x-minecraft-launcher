@@ -258,6 +258,7 @@ function makeRegionCoord(
 }
 
 export const DEDICATED_REGION_COORDINATES: Record<string, DedicatedRegionMapCoord> = {
+  'us-siliconvalley-2': makeRegionCoord(37.35, -121.95, 'top-left'),
   'us-washington-1': makeRegionCoord(38.9, -77.0, 'top-left'),
   'br-saopaulo-1': makeRegionCoord(-23.5, -46.6, 'bottom-right'),
   'ger-frankfurt-1': makeRegionCoord(50.1, 8.7, 'top-right'),
@@ -402,7 +403,7 @@ function inferRegionFromTimeZone(timeZone?: string): string | undefined {
     || tz.startsWith('Mexico/')
     || tz === 'Pacific/Honolulu'
   ) {
-    return 'us-washington-1'
+    return 'us-siliconvalley-2'
   }
   return undefined
 }
@@ -458,7 +459,7 @@ function inferRegionFromLocaleTag(tag?: string): string | undefined {
     || normalized === 'es-mx'
     || normalized === 'fr-ca'
   ) {
-    return 'us-washington-1'
+    return 'us-siliconvalley-2'
   }
   if (
     normalized === 'es-es'

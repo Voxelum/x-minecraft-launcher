@@ -281,7 +281,7 @@ describe('dedicatedRental UI helpers', () => {
       'cn-taiwan-2',
       'sgp-singapore-1',
       'ger-frankfurt-1',
-      'us-washington-1',
+      'us-siliconvalley-2',
       'br-saopaulo-1',
     ]
 
@@ -314,8 +314,8 @@ describe('dedicatedRental UI helpers', () => {
     expect(inferNearestDedicatedRegion({ timeZone: 'Europe/Berlin', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
     expect(inferNearestDedicatedRegion({ timeZone: 'Europe/Moscow', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
     expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Dubai', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
-    expect(inferNearestDedicatedRegion({ timeZone: 'America/New_York', availableRegionCodes: allFive })).toBe('us-washington-1')
-    expect(inferNearestDedicatedRegion({ timeZone: 'America/Los_Angeles', availableRegionCodes: allFive })).toBe('us-washington-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/New_York', availableRegionCodes: allFive })).toBe('us-siliconvalley-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/Los_Angeles', availableRegionCodes: allFive })).toBe('us-siliconvalley-2')
     expect(inferNearestDedicatedRegion({ timeZone: 'America/Sao_Paulo', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
     expect(inferNearestDedicatedRegion({ timeZone: 'America/Argentina/Buenos_Aires', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
 
@@ -324,13 +324,13 @@ describe('dedicatedRental UI helpers', () => {
     expect(inferNearestDedicatedRegion({ locale: 'pt-BR', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
     expect(inferNearestDedicatedRegion({ locale: 'en-IN', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
     expect(inferNearestDedicatedRegion({ locale: 'de-DE', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
-    expect(inferNearestDedicatedRegion({ languages: ['en-US'], availableRegionCodes: allFive })).toBe('us-washington-1')
+    expect(inferNearestDedicatedRegion({ languages: ['en-US'], availableRegionCodes: allFive })).toBe('us-siliconvalley-2')
 
     // Priority 4: Fallback when matched region is unavailable
     expect(
       inferNearestDedicatedRegion({
         timeZone: 'America/Sao_Paulo',
-        availableRegionCodes: ['cn-taiwan-2', 'us-washington-1'],
+        availableRegionCodes: ['cn-taiwan-2', 'us-siliconvalley-2'],
       }),
     ).toBe('cn-taiwan-2')
     expect(inferNearestDedicatedRegion({})).toBe('cn-taiwan-2')
@@ -344,8 +344,8 @@ describe('dedicatedRental UI helpers', () => {
       expect(coord.y).toBeGreaterThan(0)
       expect(coord.y).toBeLessThan(480)
     }
-    // Geographic west-to-east ordering: Washington < Sao Paulo < Frankfurt < Singapore < Taipei
-    expect(getDedicatedRegionMapCoord('us-washington-1').x).toBeLessThan(getDedicatedRegionMapCoord('br-saopaulo-1').x)
+    // Geographic west-to-east ordering: Silicon Valley < Sao Paulo < Frankfurt < Singapore < Taipei
+    expect(getDedicatedRegionMapCoord('us-siliconvalley-2').x).toBeLessThan(getDedicatedRegionMapCoord('br-saopaulo-1').x)
     expect(getDedicatedRegionMapCoord('br-saopaulo-1').x).toBeLessThan(getDedicatedRegionMapCoord('ger-frankfurt-1').x)
     expect(getDedicatedRegionMapCoord('ger-frankfurt-1').x).toBeLessThan(getDedicatedRegionMapCoord('sgp-singapore-1').x)
     expect(getDedicatedRegionMapCoord('sgp-singapore-1').x).toBeLessThan(getDedicatedRegionMapCoord('cn-taiwan-2').x)
