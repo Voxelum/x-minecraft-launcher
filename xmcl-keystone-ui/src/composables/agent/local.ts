@@ -1,6 +1,7 @@
 import {
   AGENT_MODEL_CONTEXT_WINDOW,
   AgentServiceKey,
+  type AgentBubblePayload,
   type AgentConversationKey,
   type AgentId,
   type AgentMessage,
@@ -36,9 +37,12 @@ export interface AgentContextUsage {
 export interface LocalAgentOptions {
   agentId: AgentId
   getScope(): string
+  /** Optional currently selected instance path (when conversation scope is global/personal). */
+  getInstancePath?(): string | undefined
   getLocale(): string
   getUserId?(): string | undefined
   getPage?(): string | undefined
+  onBubble?(bubble: AgentBubblePayload): void
 }
 
 export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
@@ -82,6 +86,11 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         usedTokens: event.contextUsage.used,
         contextWindow: event.contextUsage.limit,
       }
+    }
+
+    if (event.type === 'bubble' && event.bubble) {
+      options.onBubble?.(event.bubble)
+      return
     }
 
     if (event.type === 'state') {
@@ -238,6 +247,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         key: key(scope),
         input,
         locale: options.getLocale(),
+        instancePath: options.getInstancePath?.(),
         page: options.getPage?.(),
         userId: options.getUserId?.(),
         upstreamProvider: settings.mode.value === 'builtin' ? providerOverride.value : undefined,

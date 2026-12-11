@@ -137,6 +137,8 @@ export function resolveAgentSecretAccount(endpoint: string) {
 }
 
 export type AgentId = 'launcher' | 'css'
+export const PERSONAL_AGENT_SCOPE = 'personal'
+
 export type AgentOneShotTaskId = 'modpack-changelog' | 'shader-lang'
 export type BuiltInAgentPromptType = AgentId | AgentOneShotTaskId | 'compaction'
 
@@ -237,15 +239,32 @@ export interface LegacyConversationImport {
   updatedAt?: number
 }
 
+export type AgentBubbleTone = 'chat' | 'info' | 'success' | 'warning'
+
+export interface AgentBubblePayload {
+  id: string
+  text: string
+  tone?: AgentBubbleTone
+  /** Optional click action: navigate to a route or open the full Agent chat */
+  actionLabel?: string
+  route?: string
+  /** Optional thumbnail preview (e.g. freshly rendered skin/model/blueprint) */
+  imageSrc?: string
+  /** Auto-dismiss duration in ms (default 7000) */
+  durationMs?: number
+  timestamp: number
+}
+
 export interface AgentRunEvent {
   runId: string
   seq: number
-  type: 'state' | 'message_delta' | 'message_end' | 'tool_start' | 'tool_end' | 'complete' | 'error'
+  type: 'state' | 'message_delta' | 'message_end' | 'tool_start' | 'tool_end' | 'bubble' | 'complete' | 'error'
   state?: AgentRunState
   message?: AgentMessage
   delta?: string
   toolCall?: AgentToolCall
   toolResult?: { id: string; name: string; result: string; isError?: boolean }
+  bubble?: AgentBubblePayload
   error?: string
 }
 
@@ -433,6 +452,8 @@ export interface AgentStartRunRequest {
   input: string
   images?: string[]
   locale: string
+  /** Currently selected Minecraft instance path (decoupled from unified Personal Agent conversation scope). */
+  instancePath?: string
   page?: string
   userId?: string
   upstreamProvider?: BuiltinAgentUpstreamProvider

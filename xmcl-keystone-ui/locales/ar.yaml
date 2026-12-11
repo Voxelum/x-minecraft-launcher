@@ -1861,6 +1861,38 @@ serverStatus:
   refuse: تم رفض الخادم!
   timeout: مهلة خادم الاتصال!
 agent:
+  bubbleReply: "فتح المحادثة"
+  createSkinTitle: "تصميم مظهر بالذكاء الاصطناعي"
+  createSkinDesc: "صِف النمط الذي تريده أو عدّل مظهرك الحالي — يدعم Classic (4px) وSlim (3px) مع الطبقات ثلاثية الأبعاد."
+  createSkinCta: "تصميم بالذكاء الاصطناعي"
+  createSkinPrompt: "ساعدني في تصميم مظهر Minecraft مخصص. اسألني عن النمط ونوع الأذرع (Classic أو Slim) والألوان وتفاصيل الملابس."
+  createSkinChipNew: "مظهر جديد"
+  createSkinChipRemix: "تعديل مظهري"
+  createSkinRemixPrompt: "حمّل مظهر Minecraft الحالي الخاص بي لنعدّله معاً بإضافة ملابس أو إكسسوارات في طبقة منفصلة."
+  createBlueprintTitle: "بناء مخطط بالذكاء الاصطناعي"
+  createBlueprintDesc: "صِف منزلاً أو برجاً أو مشهداً وسيولّد الذكاء الاصطناعي مخططاً ثلاثي الأبعاد للمعاينة والتصدير."
+  createBlueprintCta: "إنشاء بالذكاء الاصطناعي"
+  createBlueprintPrompt: "ساعدني في بناء مخطط Minecraft ثلاثي الأبعاد. اسألني عن نوع المبنى والنمط والحجم المطلوب."
+  createBlueprintChipHouse: "كوخ دافئ"
+  createBlueprintHousePrompt: "ابنِ مخططاً لكوخ قروسطي دافئ من الخشب والحجر بسقف مائل وشرفة فوانيس وأثاث داخلي."
+  createBlueprintChipTower: "برج مراقبة"
+  createBlueprintTowerPrompt: "ابنِ مخططاً لبرج مراقبة حجري من العصور الوسطى بدرج حلزوني وشرفات وفوانيس مضيئة."
+  createResourcePackTitle: "إنشاء نماذج ومواد بالذكاء الاصطناعي"
+  createResourcePackDesc: "صمّم كتلاً وعناصر ثلاثية الأبعاد أو أعد رسم القوام وصدّرها مباشرة كحزمة موارد مفعّلة."
+  createResourcePackCta: "إنشاء بالذكاء الاصطناعي"
+  createResourcePackPrompt: "ساعدني في إنشاء حزمة موارد Minecraft بنماذج ثلاثية الأبعاد أو قوام بكسل. اسألني ما الذي أريد تصميمه."
+  createResourcePackChipModel: "عنصر ثلاثي الأبعاد"
+  createResourcePackModelPrompt: "ساعدني في تصميم نموذج ثلاثي الأبعاد مخصص لعنصر أو كتلة Minecraft وتصديره كحزمة موارد."
+  createResourcePackChipRetexture: "إعادة رسم الأصل"
+  createResourcePackRetexturePrompt: "ساعدني في فحص وإعادة رسم قوام كتلة أو عنصر Minecraft أصلي في حزمة موارد جديدة."
+  createDatapackTitle: "إنشاء حزم بيانات ومنشآت بالذكاء الاصطناعي"
+  createDatapackDesc: "ولّد عناصر مخصصة وكتلاً تفاعلية أو منشآت تتولد طبيعياً في العالم وفعّلها في حفظك."
+  createDatapackCta: "إنشاء بالذكاء الاصطناعي"
+  createDatapackPrompt: "ساعدني في إنشاء حزمة بيانات أو منشأة لعالمي في Minecraft. اسألني عن الميزة أو المنشأة التي أريدها."
+  createDatapackChipItem: "عنصر ووصفة"
+  createDatapackItemPrompt: "ساعدني في إنشاء حزمة بيانات تحتوي على عنصر بنموذج ثلاثي الأبعاد ووصفة تصنيع لعالمي."
+  createDatapackChipStructure: "منشأة طبيعية"
+  createDatapackStructurePrompt: "ساعدني في بناء مخطط لمنشأة وتغليفه كحزمة بيانات تتولد طبيعياً في عالمي."
   accessRequiredHint: اشترك في XMCL لاستخدام العميل المدمج، أو قم بتهيئة موفر الذكاء الاصطناعي الخاص بك في الإعدادات.
   subscribeXmcl: الاشتراك في XMCL
   notConfiguredHint: اضبط مفتاح API والنموذج ونقطة نهاية متوافقة مع OpenAI في الإعدادات → عام → عميل الذكاء الاصطناعي. على سبيل المثال، استخدم OpenAI أو بوابة متوافقة مع Claude.

@@ -2633,6 +2633,38 @@ migrateMinecraft:
 reinstall:
   name: '{version} 재설치'
 agent:
+  bubbleReply: "채팅 열기"
+  createSkinTitle: "AI로 스킨 디자인하기"
+  createSkinDesc: "원하는 스타일을 설명하거나 현재 스킨을 리믹스하세요. Classic(4px) 및 Slim(3px) 3D 외층을 지원합니다."
+  createSkinCta: "AI로 디자인"
+  createSkinPrompt: "나만의 Minecraft 플레이어 스킨을 디자인해 주세요. 원하는 테마, 팔 모델(Classic 또는 Slim), 색상, 의상 디테일을 먼저 물어봐 주세요."
+  createSkinChipNew: "새 커스텀 스킨"
+  createSkinChipRemix: "내 스킨 리믹스"
+  createSkinRemixPrompt: "현재 내 Minecraft 스킨을 불러와서 별도 레이어에 새 의상이나 액세서리를 함께 꾸며 주세요."
+  createBlueprintTitle: "AI로 설계도 만들기"
+  createBlueprintDesc: "집, 탑 또는 장면을 설명하면 AI가 3D 미리보기 및 내보내기가 가능한 복셀 설계도를 생성합니다."
+  createBlueprintCta: "AI로 만들기"
+  createBlueprintPrompt: "Minecraft 복셀 건축 설계도를 만들고 싶어요. 원하는 건물 종류, 스타일, 크기를 먼저 물어봐 주세요."
+  createBlueprintChipHouse: "아늑한 오두막"
+  createBlueprintHousePrompt: "박공지붕, 랜턴 현관, 실내 가구가 있는 아늑한 중세 목재·석재 오두막 설계도를 만들어 주세요."
+  createBlueprintChipTower: "돌 감시탑"
+  createBlueprintTowerPrompt: "나선형 계단, 성가퀴, 빛나는 랜턴이 있는 중세 돌 감시탑 설계도를 만들어 주세요."
+  createResourcePackTitle: "AI로 모델 및 리소스 팩 만들기"
+  createResourcePackDesc: "커스텀 3D 블록, 아이템 또는 리텍스처를 디자인하고 활성화된 리소스 팩으로 바로 내보냅니다."
+  createResourcePackCta: "AI로 만들기"
+  createResourcePackPrompt: "3D 모델이나 픽셀 텍스처가 포함된 커스텀 Minecraft 리소스 팩을 만들고 싶어요. 어떤 아이템이나 블록을 디자인할지 물어봐 주세요."
+  createResourcePackChipModel: "커스텀 3D 아이템"
+  createResourcePackModelPrompt: "커스텀 3D Minecraft 아이템 또는 블록 모델을 디자인하고 이 인스턴스의 리소스 팩으로 내보내 주세요."
+  createResourcePackChipRetexture: "바닐라 리텍스처"
+  createResourcePackRetexturePrompt: "기존 바닐라 Minecraft 블록이나 아이템을 확인해 새 텍스처로 다시 그려 리소스 팩으로 만들어 주세요."
+  createDatapackTitle: "AI로 데이터 팩 및 구조물 만들기"
+  createDatapackDesc: "커스텀 아이템, 상호작용 블록 또는 자연 생성 구조물을 만들어 월드에 바로 적용합니다."
+  createDatapackCta: "AI로 만들기"
+  createDatapackPrompt: "내 월드를 위한 커스텀 Minecraft 데이터 팩이나 월드 구조물을 만들고 싶어요. 어떤 기능이나 구조물을 원하는지 물어봐 주세요."
+  createDatapackChipItem: "커스텀 아이템과 조합법"
+  createDatapackItemPrompt: "커스텀 모델 아이템과 조합법이 포함된 데이터 팩을 내 월드용으로 만들어 주세요."
+  createDatapackChipStructure: "자연 생성 구조물"
+  createDatapackStructurePrompt: "건축 설계도를 만들고 월드에 자연 생성되는 데이터 팩 구조물로 패키징해 주세요."
   accessRequiredHint: 기본 제공 에이전트를 사용하려면 XMCL을 구독하거나 설정에서 자체 AI 제공자를 구성하세요.
   subscribeXmcl: XMCL 구독
   callingTool: '{name} 호출 중…'

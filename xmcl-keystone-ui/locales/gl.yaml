@@ -1844,6 +1844,38 @@ serverStatus:
   refuse: Server weigerde!
   timeout: Verbind server time-out!
 agent:
+  bubbleReply: "Abrir chat"
+  createSkinTitle: "Deseñar unha skin con IA"
+  createSkinDesc: "Describe o estilo que queres ou modifica a túa skin actual — compatible con Classic (4px) e Slim (3px) con capas 3D."
+  createSkinCta: "Deseñar con IA"
+  createSkinPrompt: "Axúdame a deseñar unha skin personalizada de Minecraft. Pregúntame polo tema, modelo de brazos (Classic ou Slim), cores e roupa."
+  createSkinChipNew: "Nova skin"
+  createSkinChipRemix: "Modificar a miña skin"
+  createSkinRemixPrompt: "Carga a miña skin actual de Minecraft para personalizala xuntos con roupa ou accesorios nunha capa separada."
+  createBlueprintTitle: "Crear un plano con IA"
+  createBlueprintDesc: "Describe unha casa, torre ou escena e a IA xerará un plano voxel 3D para previsualizar e exportar."
+  createBlueprintCta: "Crear con IA"
+  createBlueprintPrompt: "Axúdame a construír un plano voxel personalizado de Minecraft. Pregúntame que estrutura, estilo e tamaño quero."
+  createBlueprintChipHouse: "Cabana acolledora"
+  createBlueprintHousePrompt: "Constrúe o plano dunha cabana medieval acolledora de madeira e pedra con tellado inclinado, soportal con lanternas e mobles."
+  createBlueprintChipTower: "Torre de vixía"
+  createBlueprintTowerPrompt: "Constrúe o plano dunha torre de vixía medieval de pedra con escaleira de caracol, ameas e lanternas."
+  createResourcePackTitle: "Crear modelos e texturas con IA"
+  createResourcePackDesc: "Deseña bloques ou obxectos 3D ou novas texturas e expórtaos directamente como paquete de recursos activo."
+  createResourcePackCta: "Crear con IA"
+  createResourcePackPrompt: "Axúdame a crear un paquete de recursos de Minecraft con modelos 3D ou texturas píxel. Pregúntame que quero deseñar."
+  createResourcePackChipModel: "Obxecto 3D propio"
+  createResourcePackModelPrompt: "Axúdame a deseñar un modelo 3D personalizado de obxecto ou bloque de Minecraft e exportalo como paquete de recursos."
+  createResourcePackChipRetexture: "Retexturizar vanilla"
+  createResourcePackRetexturePrompt: "Axúdame a revisar e retexturizar un bloque ou obxecto vanilla de Minecraft nun novo paquete de recursos."
+  createDatapackTitle: "Crear paquetes de datos e estruturas con IA"
+  createDatapackDesc: "Xera obxectos personalizados, bloques interactivos ou estruturas naturais e actívaos no teu mundo."
+  createDatapackCta: "Crear con IA"
+  createDatapackPrompt: "Axúdame a crear un paquete de datos ou estrutura para o meu mundo de Minecraft. Pregúntame que función ou estrutura quero."
+  createDatapackChipItem: "Obxecto e receita"
+  createDatapackItemPrompt: "Axúdame a crear un paquete de datos cun obxecto 3D personalizado e receita de fabricación para o meu mundo."
+  createDatapackChipStructure: "Estrutura natural"
+  createDatapackStructurePrompt: "Axúdame a construír un plano de estrutura e empaquetalo como paquete de datos de xeración natural para o meu mundo."
   accessRequiredHint: Subscríbete a XMCL para usar o axente integrado ou configura o teu propio provedor de IA nos axustes.
   subscribeXmcl: Subscribirse a XMCL
   notConfiguredHint: Stel een API-sleutel, model en OpenAI-compatibel endpoint in via Instellingen → Algemeen → AI-agent. Gebruik bijvoorbeeld OpenAI of een Claude-compatibele gateway.

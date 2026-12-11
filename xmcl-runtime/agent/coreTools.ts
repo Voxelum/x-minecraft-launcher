@@ -2,14 +2,17 @@ import {
   asContentHash,
   asInstanceId,
   VirtualPathSchema,
+  type AgentBubblePayload,
+  type AgentBubbleTone,
   type AgentConversationKey,
   type AgentDynamicToolResult,
   type AgentDynamicToolSummary,
+  type AgentToolPresentation,
   type AgentUiConfirmDecision,
   type AgentUiConfirmPayload,
   type InstanceId,
 } from '@xmcl/runtime-api'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import type { ControlDeps } from '../agentControl/registry'
 import {
   grepVirtualFiles,
@@ -98,14 +101,37 @@ const WRITE_ALLOWLIST_FILES = new Set<string>([
   'optionsshaders.txt',
 ])
 
+export interface SubagentRunInput {
+  task: string
+  role?: 'creative' | 'modpack' | 'troubleshoot' | 'general'
+  instancePath?: string
+  maxTurns?: number
+}
+
+export interface SubagentRunOutput {
+  summary: string
+  presentation?: AgentToolPresentation
+  turns: number
+  toolCalls: number
+  truncated?: boolean
+}
+
 export interface CreateMainAgentToolsDeps {
   key: AgentConversationKey
+  /** Active Minecraft instance path for VFS/instance-scoped tools (decoupled from unified personal scope). */
+  instancePath?: string
   controlDeps: ControlDeps
   documents: AgentDocumentStore
   artifacts: AgentArtifactStore
   rendererBridge: AgentRendererBridge
   confirm: (payload: AgentUiConfirmPayload) => Promise<AgentUiConfirmDecision>
   readonly?: boolean
+  /** Emit a short companion speech bubble to the launcher's bottom-right overlay. */
+  emitBubble?: (bubble: AgentBubblePayload) => void
+  /** Spawn an isolated child subagent run for focused multi-step work (creative studio, crash diagnosis, modpack planning). */
+  runSubagent?: (input: SubagentRunInput, signal?: AbortSignal) => Promise<SubagentRunOutput>
+  /** True when creating tools inside a spawned subagent (prevents recursive spawning). */
+  isSubagent?: boolean
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -383,16 +409,17 @@ function createCssToolDefinitions(
 function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToolDefinition[] {
   const { key, controlDeps, documents, artifacts, rendererBridge, confirm } = deps
   const isReadonly = deps.readonly === true
-  const instanceId: InstanceId = asInstanceId(key.scope)
+  const effectiveInstancePath = deps.instancePath || key.scope
+  const instanceId: InstanceId = asInstanceId(effectiveInstancePath)
 
   const resolveInstanceRoot = (): string => {
     const root = controlDeps.port.instanceRoot(instanceId)
-    if (!root) throw new Error(`Instance not found: ${key.scope}`)
+    if (!root) throw new Error(`Instance not found: ${effectiveInstancePath}`)
     return root
   }
   const forbiddenRoots: readonly string[] | undefined = undefined
 
-  return [
+  const definitions: AgentToolDefinition[] = [
     {
       name: 'read',
       description: 'Read an instance VFS directory/file, artifact, or virtual resource (`v:skills/`, `v:tools/`, `v:system`, `v:instances`, `v:accounts`, `v:java`, `v:versions`, `v:manifest`, `v:server`, `v:remote`, `v:processes`).',
@@ -436,7 +463,7 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
           }
           if (vPath === 'instances') {
             const instances = await controlDeps.port.listInstances()
-            return { selected: key.scope, instances }
+            return { selected: effectiveInstancePath, instances }
           }
           if (vPath === 'accounts') {
             return { accounts: await controlDeps.port.listAccounts() }
@@ -1009,4 +1036,90 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
       },
     },
   ]
+
+  if (deps.emitBubble) {
+    const emitBubble = deps.emitBubble
+    definitions.push({
+      name: 'notify_bubble',
+      description:
+        'Pop a brief in-game-style companion speech bubble at the bottom-right corner of the launcher (1–2 short sentences max, <= 140 chars). Use for quick status updates, milestones, or friendly remarks while the player browses the launcher; keep long explanations in the chat transcript.',
+      parameters: {
+        type: 'object',
+        properties: {
+          text: { type: 'string', minLength: 1, maxLength: 160, description: 'Short, conversational 1–2 sentence bubble text.' },
+          tone: { type: 'string', enum: ['chat', 'info', 'success', 'warning'], description: 'Visual accent tone (default "chat").' },
+          actionLabel: { type: 'string', maxLength: 32, description: 'Optional short button label on the bubble (e.g. "Open Skins", "View Chat").' },
+          route: { type: 'string', description: 'Optional launcher route to navigate to when clicked (e.g. "/me", "/blueprints", "/resourcepacks", "/save").' },
+          durationMs: { type: 'number', minimum: 2500, maximum: 15000, description: 'Auto-dismiss time in ms (default 7000).' },
+        },
+        required: ['text'],
+      },
+      async execute(args: { text: string; tone?: AgentBubbleTone; actionLabel?: string; route?: string; durationMs?: number }) {
+        const clean = String(args.text ?? '').replace(/\s+/g, ' ').trim().slice(0, 160)
+        if (!clean) return { ok: false, error: 'text is required.' }
+        const bubble: AgentBubblePayload = {
+          id: randomUUID(),
+          text: clean,
+          tone: args.tone ?? 'chat',
+          ...(args.actionLabel?.trim() ? { actionLabel: args.actionLabel.trim().slice(0, 32) } : {}),
+          ...(args.route?.trim() ? { route: args.route.trim() } : {}),
+          durationMs: typeof args.durationMs === 'number' ? Math.max(2500, Math.min(15000, Math.round(args.durationMs))) : 7000,
+          timestamp: Date.now(),
+        }
+        emitBubble(bubble)
+        return { ok: true, id: bubble.id, shown: true }
+      },
+    })
+  }
+
+  if (deps.runSubagent && !deps.isSubagent) {
+    const runSubagent = deps.runSubagent
+    definitions.push({
+      name: 'spawn_subagent',
+      description:
+        'Delegate a heavy or noisy multi-step task (e.g. designing a 3D model/voxel blueprint/data pack/player skin, deep crash log investigation, or multi-mod installation planning) to an isolated child subagent with its own clean context window. Returns only the concise result + any 3D/image preview presentation so the unified Personal Agent conversation stays clean and fast.',
+      parameters: {
+        type: 'object',
+        properties: {
+          task: { type: 'string', minLength: 1, description: 'Clear, self-contained assignment including desired outcome, target project/instance, constraints, and expected result.' },
+          role: { type: 'string', enum: ['creative', 'modpack', 'troubleshoot', 'general'], description: 'Specialist focus for the subagent (default "general").' },
+          instancePath: { type: 'string', description: 'Optional target Minecraft instance path (defaults to the currently selected instance).' },
+          maxTurns: { type: 'number', minimum: 2, maximum: 24, description: 'Maximum tool-calling turns for the subagent (default 14).' },
+        },
+        required: ['task'],
+      },
+      async execute(args: SubagentRunInput, signal?: AbortSignal) {
+        const task = String(args.task ?? '').trim()
+        if (!task) return { ok: false, error: 'task is required.' }
+        const out = await runSubagent(
+          {
+            task,
+            role: args.role ?? 'general',
+            instancePath: args.instancePath?.trim() || undefined,
+            maxTurns: args.maxTurns,
+          },
+          signal,
+        )
+        const payload = {
+          ok: true,
+          role: args.role ?? 'general',
+          turns: out.turns,
+          toolCalls: out.toolCalls,
+          ...(out.truncated ? { truncated: true } : {}),
+          summary: out.summary,
+        }
+        if (out.presentation) {
+          return {
+            __agentToolResult: true as const,
+            content: [{ type: 'text' as const, text: JSON.stringify(payload) }],
+            details: payload,
+            presentation: out.presentation,
+          }
+        }
+        return payload
+      },
+    })
+  }
+
+  return definitions
 }

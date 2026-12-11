@@ -32,6 +32,38 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: اختر المجلد الرئيسي
 agent:
+  bubbleReply: "افتح الشات"
+  createSkinTitle: "صمّم سكن بالذكاء الاصطناعي"
+  createSkinDesc: "اوصف الشكل اللي عايزه أو عدّل السكن الحالي بتاعك — بيدعم Classic (4px) وSlim (3px) وطبقات 3D."
+  createSkinCta: "صمّم بالذكاء الاصطناعي"
+  createSkinPrompt: "ساعدني أصمّم سكن Minecraft مخصص. اسألني عن الفكرة ونوع الدراع (Classic ولا Slim) والألوان واللبس."
+  createSkinChipNew: "سكن جديد"
+  createSkinChipRemix: "عدّل سكني"
+  createSkinRemixPrompt: "حمّل سكن Minecraft الحالي بتاعي عشان نعدّله سوا ونضيف لبس أو إكسسوارات في طبقة لوحدها."
+  createBlueprintTitle: "ابني مخطط بالذكاء الاصطناعي"
+  createBlueprintDesc: "اوصف بيت أو برج أو مشهد والذكاء الاصطناعي هيعملك مخطط 3D تقدر تعاينه وتصدّره."
+  createBlueprintCta: "اعمل بالذكاء الاصطناعي"
+  createBlueprintPrompt: "ساعدني أبني مخطط مبنى Minecraft. اسألني عن نوع المبنى والستايل والحجم اللي عايزه."
+  createBlueprintChipHouse: "كوخ دافي"
+  createBlueprintHousePrompt: "اعمل مخطط لكوخ قروسطي دافي من الخشب والحجر بسقف مايل وبلكونة فوانيس وعفش جوه."
+  createBlueprintChipTower: "برج مراقبة"
+  createBlueprintTowerPrompt: "اعمل مخطط لبرج مراقبة حجري بسلم حلزوني وشرفات وفوانيس منورة."
+  createResourcePackTitle: "اعمل موديلات وتكستشر بالذكاء الاصطناعي"
+  createResourcePackDesc: "صمّم بلوكات وآيتمز 3D أو ارسم تكستشر جديد وصدّره على طول كباك موارد شغال."
+  createResourcePackCta: "اعمل بالذكاء الاصطناعي"
+  createResourcePackPrompt: "ساعدني أعمل باك موارد Minecraft بموديلات 3D أو تكستشر بكسل. اسألني عايز أصمّم إيه."
+  createResourcePackChipModel: "آيتم 3D مخصص"
+  createResourcePackModelPrompt: "ساعدني أصمّم موديل 3D مخصص لآيتم أو بلوك Minecraft وأصدّره كباك موارد."
+  createResourcePackChipRetexture: "إعادة رسم الفانيلا"
+  createResourcePackRetexturePrompt: "ساعدني أشوف وأعيد رسم تكستشر بلوك أو آيتم Minecraft أصلي في باك موارد جديد."
+  createDatapackTitle: "اعمل داتاباك ومنشآت بالذكاء الاصطناعي"
+  createDatapackDesc: "اعمل آيتمز مخصصة أو بلوكات تفاعلية أو منشآت بتظهر لوحدها في العالم وشغّلها في عالمك."
+  createDatapackCta: "اعمل بالذكاء الاصطناعي"
+  createDatapackPrompt: "ساعدني أعمل داتاباك أو منشأة لعالمي في Minecraft. اسألني عن الميزة أو المبنى اللي عايزه."
+  createDatapackChipItem: "آيتم ووصفة"
+  createDatapackItemPrompt: "ساعدني أعمل داتاباك فيه آيتم بموديل 3D ووصفة تصنيع لعالمي."
+  createDatapackChipStructure: "منشأة طبيعية"
+  createDatapackStructurePrompt: "ساعدني أبني مخطط منشأة وأجهّزه كداتاباك بيظهر طبيعي في عالمي."
   accessRequiredHint: اشترك في XMCL عشان تستخدم العميل المدمج، أو ظبّط مزود الذكاء الاصطناعي بتاعك في الإعدادات.
   subscribeXmcl: اشترك في XMCL
   callingTool: بيستدعي {name}…

@@ -1842,6 +1842,38 @@ serverStatus:
   refuse: Server weigert!
   timeout: Verbinden met server timeout!
 agent:
+  bubbleReply: "Open chat"
+  createSkinTitle: "Ontwerp een skin met AI"
+  createSkinDesc: "Beschrijf je stijl of bewerk je huidige skin — ondersteunt Classic (4px) & Slim (3px) met 3D-lagen."
+  createSkinCta: "Ontwerp met AI"
+  createSkinPrompt: "Help me een eigen Minecraft-skin te ontwerpen. Vraag me naar het thema, armmodel (Classic of Slim), kleuren en outfit."
+  createSkinChipNew: "Nieuwe skin"
+  createSkinChipRemix: "Bewerk mijn skin"
+  createSkinRemixPrompt: "Laad mijn huidige Minecraft-skin zodat we op een aparte laag kleding of accessoires kunnen toevoegen."
+  createBlueprintTitle: "Bouw een blauwdruk met AI"
+  createBlueprintDesc: "Beschrijf een huis, toren of scène en AI maakt een 3D-voxelblauwdruk om te bekijken en exporteren."
+  createBlueprintCta: "Maak met AI"
+  createBlueprintPrompt: "Help me een eigen Minecraft-voxelblauwdruk te bouwen. Vraag me naar het type bouwwerk, de stijl en grootte."
+  createBlueprintChipHouse: "Gezellig huisje"
+  createBlueprintHousePrompt: "Bouw een blauwdruk van een gezellig middeleeuws hout-en-stenen huisje met puntdak, lantaarnveranda en meubels."
+  createBlueprintChipTower: "Wachttoren"
+  createBlueprintTowerPrompt: "Bouw een blauwdruk van een middeleeuwse stenen wachttoren met wenteltrap, kantelen en gloeiende lantaarns."
+  createResourcePackTitle: "Maak modellen & textures met AI"
+  createResourcePackDesc: "Ontwerp eigen 3D-blokken, items of textures en exporteer direct als ingeschakeld bronpakket."
+  createResourcePackCta: "Maak met AI"
+  createResourcePackPrompt: "Help me een Minecraft-bronpakket met 3D-modellen of pixeltextures te maken. Vraag me wat ik wil ontwerpen."
+  createResourcePackChipModel: "Eigen 3D-item"
+  createResourcePackModelPrompt: "Help me een eigen 3D-Minecraft-item of blokmodel te ontwerpen en als bronpakket te exporteren."
+  createResourcePackChipRetexture: "Vanilla hertekenen"
+  createResourcePackRetexturePrompt: "Help me een bestaand vanilla Minecraft-blok of item te bekijken en opnieuw te tekenen als nieuw bronpakket."
+  createDatapackTitle: "Maak datapacks & structuren met AI"
+  createDatapackDesc: "Genereer eigen items, interactieve blokken of wereldstructuren en activeer ze direct in je wereld."
+  createDatapackCta: "Maak met AI"
+  createDatapackPrompt: "Help me een Minecraft-datapack of wereldstructuur voor mijn wereld te maken. Vraag me wat ik wil toevoegen."
+  createDatapackChipItem: "Item & recept"
+  createDatapackItemPrompt: "Help me een datapack te maken met een eigen 3D-item en crafting-recept voor mijn wereld."
+  createDatapackChipStructure: "Wereldstructuur"
+  createDatapackStructurePrompt: "Help me een bouwblauwdruk te maken en die te verpakken als natuurlijk genererende structuur in een datapack."
   accessRequiredHint: Neem een XMCL-abonnement of configureer je eigen AI-provider in de instellingen.
   subscribeXmcl: Abonneren op XMCL
   notConfiguredHint: Stel een API-sleutel, model en OpenAI-compatibel endpoint in via Instellingen → Algemeen → AI-agent. Gebruik bijvoorbeeld OpenAI of een Claude-compatibele gateway.

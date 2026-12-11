@@ -17,7 +17,19 @@
       />
     </template>
     <template #placeholder>
-      <MarketEmptyPlaceholder />
+      <MarketEmptyPlaceholder>
+        <template #local-action>
+          <v-btn
+            color="primary"
+            variant="tonal"
+            prepend-icon="auto_awesome"
+            data-testid="save-empty-ai-btn"
+            @click="openAgentChat({ prompt: t('agent.createDatapackPrompt'), kind: 'common' })"
+          >
+            {{ t('agent.createDatapackCta') }}
+          </v-btn>
+        </template>
+      </MarketEmptyPlaceholder>
     </template>
     <template #filter>
       <MarketFilterPanel
@@ -44,6 +56,18 @@
       >
         <template #local>
           <LinkSharedFolderSetting domain="saves" @changed="revalidate" />
+          <div class="px-3 pt-2">
+            <AgentCreativeEntryCard
+              compact
+              icon="extension"
+              :title="t('agent.createDatapackTitle')"
+              :description="t('agent.createDatapackDesc')"
+              :button-text="t('agent.createDatapackCta')"
+              :prompt="t('agent.createDatapackPrompt')"
+              :suggestions="datapackAiSuggestions"
+              data-testid="save-ai-create-card"
+            />
+          </div>
         </template>
       </MarketFilterPanel>
     </template>
@@ -209,6 +233,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
 import Hint from '@/components/Hint.vue'
 import MarketBase from '@/components/MarketBase.vue'
 import MarketFilterPanel from '@/components/MarketFilterPanel.vue'
@@ -219,6 +244,7 @@ import LinkSharedFolderSetting from '@/components/LinkSharedFolderSetting.vue'
 import MarketProjectDetailCurseforge from '@/components/MarketProjectDetailCurseforge.vue'
 import MarketProjectDetailModrinth from '@/components/MarketProjectDetailModrinth.vue'
 import { useService } from '@/composables'
+import { useAgentChatOpen } from '@/composables/agentChat'
 import { useLocalStorage } from '@vueuse/core'
 import { ContextMenuItem } from '@/composables/contextMenu'
 import { CurseforgeBuiltinClassId } from '@/composables/curseforge'
@@ -482,6 +508,11 @@ const onImportDatapack = async ({ save, paths }: { save: InstanceSaveFile; paths
 }
 
 const { t } = useI18n()
+const { open: openAgentChat } = useAgentChatOpen()
+const datapackAiSuggestions = computed(() => [
+  { label: t('agent.createDatapackChipItem'), prompt: t('agent.createDatapackItemPrompt') },
+  { label: t('agent.createDatapackChipStructure'), prompt: t('agent.createDatapackStructurePrompt') },
+])
 const { name } = injection(kInstance)
 usePresence(computed(() => t('presence.save', { instance: name.value })))
 

@@ -32,6 +32,38 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Select Root Directory
 agent:
+  bubbleReply: "Open chat"
+  createSkinTitle: "Design a skin with AI"
+  createSkinDesc: "Describe the style you want or remix your current skin — supports Classic (4px) & Slim (3px) with 3D outer layers."
+  createSkinCta: "Design with AI"
+  createSkinPrompt: "Help me design a custom Minecraft player skin. Ask me what theme, arm model (Classic or Slim), colors, and outfit details I want."
+  createSkinChipNew: "New custom skin"
+  createSkinChipRemix: "Remix my skin"
+  createSkinRemixPrompt: "Load my current Minecraft skin so we can customize it together with new clothing or accessories on a separate layer."
+  createBlueprintTitle: "Build a blueprint with AI"
+  createBlueprintDesc: "Describe a house, tower, or scene and AI will generate a 3D voxel blueprint you can preview and export."
+  createBlueprintCta: "Create with AI"
+  createBlueprintPrompt: "Help me build a custom Minecraft voxel blueprint. Ask me what kind of structure, style, and size I want."
+  createBlueprintChipHouse: "Cozy cottage"
+  createBlueprintHousePrompt: "Build a cozy medieval timber-and-stone cottage blueprint with a pitched roof, lantern porch, and interior furniture."
+  createBlueprintChipTower: "Watchtower"
+  createBlueprintTowerPrompt: "Build a medieval stone watchtower blueprint with a spiral staircase, battlements, and glowing lanterns."
+  createResourcePackTitle: "Create models & textures with AI"
+  createResourcePackDesc: "Design custom 3D blocks, items, or retextures and export directly as an enabled resource pack."
+  createResourcePackCta: "Create with AI"
+  createResourcePackPrompt: "Help me create a custom Minecraft resource pack with 3D models or pixel textures. Ask me what item or block I want to design."
+  createResourcePackChipModel: "Custom 3D item"
+  createResourcePackModelPrompt: "Help me design a custom 3D Minecraft item or block model and export it as a resource pack for this instance."
+  createResourcePackChipRetexture: "Retexture vanilla"
+  createResourcePackRetexturePrompt: "Help me inspect and retexture an existing vanilla Minecraft block or item into a new resource pack."
+  createDatapackTitle: "Create data packs & structures with AI"
+  createDatapackDesc: "Generate custom items, interactive display blocks, or worldgen structures and activate them in your world."
+  createDatapackCta: "Create with AI"
+  createDatapackPrompt: "Help me create a custom Minecraft data pack or world structure for my save. Ask me what gameplay feature or structure I want."
+  createDatapackChipItem: "Custom item & recipe"
+  createDatapackItemPrompt: "Help me create a data pack with a custom-modeled item and crafting recipe for my world."
+  createDatapackChipStructure: "Worldgen structure"
+  createDatapackStructurePrompt: "Help me build a structure blueprint and package it as a naturally generating worldgen data pack for my world."
   accessRequiredHint: Subscribe to XMCL to use the built-in Agent, or configure your own AI provider in Settings.
   abort: Stop generation
   callingTool: calling {name}…

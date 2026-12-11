@@ -1927,6 +1927,38 @@ serverStatus:
   refuse: サーバーが拒否しました!
   timeout: サーバーへの接続がタイムアウト!
 agent:
+  bubbleReply: "チャットを開く"
+  createSkinTitle: "AIでスキンをデザイン"
+  createSkinDesc: "好みのスタイルを伝えるか現在のスキンをアレンジ。Classic (4px) / Slim (3px) と3D外層に対応。"
+  createSkinCta: "AIでデザイン"
+  createSkinPrompt: "オリジナルのMinecraftプレイヤースキンを作りたいです。テーマ、腕モデル（ClassicまたはSlim）、配色、衣装の希望を聞いてください。"
+  createSkinChipNew: "新規カスタムスキン"
+  createSkinChipRemix: "現在のスキンをアレンジ"
+  createSkinRemixPrompt: "現在のMinecraftスキンを読み込んで、別レイヤーで衣装やアクセサリーを追加アレンジしてください。"
+  createBlueprintTitle: "AIでブループリントを作成"
+  createBlueprintDesc: "家や塔などのイメージを伝えると、3Dプレビュー・書き出し可能なボクセル設計図を生成します。"
+  createBlueprintCta: "AIで作成"
+  createBlueprintPrompt: "Minecraftのボクセル建築ブループリントを作りたいです。建物の種類、スタイル、サイズを聞いてください。"
+  createBlueprintChipHouse: "中世のコテージ"
+  createBlueprintHousePrompt: "切妻屋根、ランタン付きの玄関、内装家具を備えた温かみのある中世の木石コテージのブループリントを作って。"
+  createBlueprintChipTower: "石造りの見張り塔"
+  createBlueprintTowerPrompt: "螺旋階段、胸壁、光るランタンを備えた中世の石造り見張り塔のブループリントを作って。"
+  createResourcePackTitle: "AIでモデルとリソースパック作成"
+  createResourcePackDesc: "3Dブロック・アイテムやテクスチャを作成し、有効化したリソースパックとして直接書き出せます。"
+  createResourcePackCta: "AIで作成"
+  createResourcePackPrompt: "3Dモデルやピクセルテクスチャを含むカスタムMinecraftリソースパックを作りたいです。何を作りたいか聞いてください。"
+  createResourcePackChipModel: "カスタム3Dアイテム"
+  createResourcePackModelPrompt: "カスタム3DのMinecraftアイテムまたはブロックモデルをデザインして、このインスタンスのリソースパックとして書き出して。"
+  createResourcePackChipRetexture: "バニラのリテクスチャ"
+  createResourcePackRetexturePrompt: "既存のバニラMinecraftブロックまたはアイテムのテクスチャを確認して描き直し、新しいリソースパックにして。"
+  createDatapackTitle: "AIでデータパックと構造物を作成"
+  createDatapackDesc: "カスタムアイテムや展示ブロック、自然生成される遺跡構造物を作成してワールドに有効化します。"
+  createDatapackCta: "AIで作成"
+  createDatapackPrompt: "ワールド用のカスタムMinecraftデータパックや構造物を作りたいです。どんな機能や建築にしたいか聞いてください。"
+  createDatapackChipItem: "カスタムアイテムとレシピ"
+  createDatapackItemPrompt: "カスタムモデル付きアイテムとクラフトレシピを含むデータパックをワールド用に作って。"
+  createDatapackChipStructure: "自然生成構造物"
+  createDatapackStructurePrompt: "建築ブループリントを作成し、ワールドで自然生成されるデータパック構造物としてパッケージ化して。"
   accessRequiredHint: 内蔵エージェントを使用するには XMCL に登録するか、設定で独自の AI プロバイダーを構成してください。
   subscribeXmcl: XMCL に登録
   notConfiguredHint: 設定 → 一般 → AIエージェントで API キー、モデル、OpenAI 互換エンドポイントを設定してください。たとえば、OpenAI または Claude 互換ゲートウェイを使用します。

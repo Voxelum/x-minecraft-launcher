@@ -32,6 +32,38 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Pilih Direktori Utama
 agent:
+  bubbleReply: "Buka obrolan"
+  createSkinTitle: "Desain skin dengan AI"
+  createSkinDesc: "Jelaskan gaya yang kamu mau atau ubah skin saat ini — mendukung Classic (4px) & Slim (3px) dengan lapisan 3D."
+  createSkinCta: "Desain dengan AI"
+  createSkinPrompt: "Bantu saya mendesain skin Minecraft kustom. Tanyakan tema, model lengan (Classic atau Slim), warna, dan pakaian yang saya inginkan."
+  createSkinChipNew: "Skin baru"
+  createSkinChipRemix: "Ubah skin saya"
+  createSkinRemixPrompt: "Muat skin Minecraft saya saat ini agar kita bisa menambahkan pakaian atau aksesori baru di lapisan terpisah."
+  createBlueprintTitle: "Buat cetak biru dengan AI"
+  createBlueprintDesc: "Jelaskan rumah, menara, atau adegan dan AI akan membuat cetak biru voxel 3D untuk dipratinjau dan diekspor."
+  createBlueprintCta: "Buat dengan AI"
+  createBlueprintPrompt: "Bantu saya membangun cetak biru voxel Minecraft kustom. Tanyakan jenis bangunan, gaya, dan ukurannya."
+  createBlueprintChipHouse: "Pondok nyaman"
+  createBlueprintHousePrompt: "Buat cetak biru pondok kayu dan batu abad pertengahan yang nyaman dengan atap miring, teras lentera, dan perabot."
+  createBlueprintChipTower: "Menara pengawas"
+  createBlueprintTowerPrompt: "Buat cetak biru menara pengawas batu abad pertengahan dengan tangga spiral, benteng atas, dan lentera menyala."
+  createResourcePackTitle: "Buat model & tekstur dengan AI"
+  createResourcePackDesc: "Desain blok/item 3D kustom atau tekstur ulang dan ekspor langsung sebagai paket sumber daya aktif."
+  createResourcePackCta: "Buat dengan AI"
+  createResourcePackPrompt: "Bantu saya membuat paket sumber daya Minecraft dengan model 3D atau tekstur piksel. Tanyakan item atau blok apa yang ingin didesain."
+  createResourcePackChipModel: "Item 3D kustom"
+  createResourcePackModelPrompt: "Bantu saya mendesain model item atau blok 3D Minecraft kustom dan ekspor sebagai paket sumber daya."
+  createResourcePackChipRetexture: "Tekstur ulang vanilla"
+  createResourcePackRetexturePrompt: "Bantu saya melihat dan menggambar ulang tekstur blok atau item Minecraft vanilla menjadi paket sumber daya baru."
+  createDatapackTitle: "Buat paket data & struktur dengan AI"
+  createDatapackDesc: "Buat item kustom, blok interaktif, atau struktur dunia alami lalu aktifkan langsung di dunia kamu."
+  createDatapackCta: "Buat dengan AI"
+  createDatapackPrompt: "Bantu saya membuat paket data atau struktur dunia untuk penyimpanan Minecraft saya. Tanyakan fitur atau struktur yang saya mau."
+  createDatapackChipItem: "Item & resep kustom"
+  createDatapackItemPrompt: "Bantu saya membuat paket data dengan item bermodel 3D dan resep kerajinan untuk dunia saya."
+  createDatapackChipStructure: "Struktur alami"
+  createDatapackStructurePrompt: "Bantu saya membuat cetak biru struktur dan mengemasnya sebagai paket data generasi alami untuk dunia saya."
   accessRequiredHint: Berlangganan XMCL untuk menggunakan Agen bawaan, atau konfigurasikan penyedia AI Anda sendiri di Pengaturan.
   subscribeXmcl: Berlangganan XMCL
   callingTool: memanggil {name}…

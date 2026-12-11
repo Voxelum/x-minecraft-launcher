@@ -45,6 +45,38 @@ askAICrash:
   selectPlatform: Abre una plataforma de IA y pega el prompt que acabas de copiar.
   setupAgent: Configurar el agente de IA
 agent:
+  bubbleReply: "Abrir chat"
+  createSkinTitle: "Diseñar una skin con IA"
+  createSkinDesc: "Describe el estilo que quieres o modifica tu skin actual — compatible con Classic (4px) y Slim (3px) y capas 3D."
+  createSkinCta: "Diseñar con IA"
+  createSkinPrompt: "Ayúdame a diseñar una skin personalizada de Minecraft. Pregúntame el tema, modelo de brazos (Classic o Slim), colores y ropa."
+  createSkinChipNew: "Nueva skin"
+  createSkinChipRemix: "Modificar mi skin"
+  createSkinRemixPrompt: "Carga mi skin actual de Minecraft para personalizarla juntos con ropa o accesorios en una capa separada."
+  createBlueprintTitle: "Crear un plano con IA"
+  createBlueprintDesc: "Describe una casa, torre o escena y la IA generará un plano voxel 3D para previsualizar y exportar."
+  createBlueprintCta: "Crear con IA"
+  createBlueprintPrompt: "Ayúdame a construir un plano voxel personalizado de Minecraft. Pregúntame qué estructura, estilo y tamaño quiero."
+  createBlueprintChipHouse: "Cabaña acogedora"
+  createBlueprintHousePrompt: "Construye el plano de una cabaña medieval acogedora de madera y piedra con tejado inclinado, porche con faroles y muebles."
+  createBlueprintChipTower: "Torre de vigilancia"
+  createBlueprintTowerPrompt: "Construye el plano de una torre de vigilancia medieval de piedra con escalera de caracol, almenas y faroles."
+  createResourcePackTitle: "Crear modelos y texturas con IA"
+  createResourcePackDesc: "Diseña bloques u objetos 3D o nuevas texturas y expórtalos directamente como paquete de recursos activo."
+  createResourcePackCta: "Crear con IA"
+  createResourcePackPrompt: "Ayúdame a crear un paquete de recursos de Minecraft con modelos 3D o texturas pixeladas. Pregúntame qué quiero diseñar."
+  createResourcePackChipModel: "Objeto 3D propio"
+  createResourcePackModelPrompt: "Ayúdame a diseñar un modelo 3D personalizado de bloque u objeto de Minecraft y exportarlo como paquete de recursos."
+  createResourcePackChipRetexture: "Retexturizar vanilla"
+  createResourcePackRetexturePrompt: "Ayúdame a inspeccionar y retexturizar un bloque u objeto vanilla de Minecraft en un nuevo paquete de recursos."
+  createDatapackTitle: "Crear paquetes de datos y estructuras con IA"
+  createDatapackDesc: "Genera objetos personalizados, bloques interactivos o estructuras naturales y actívalos en tu mundo."
+  createDatapackCta: "Crear con IA"
+  createDatapackPrompt: "Ayúdame a crear un paquete de datos o estructura para mi mundo de Minecraft. Pregúntame qué función o estructura quiero."
+  createDatapackChipItem: "Objeto y receta"
+  createDatapackItemPrompt: "Ayúdame a crear un paquete de datos con un objeto con modelo personalizado y receta de fabricación para mi mundo."
+  createDatapackChipStructure: "Estructura natural"
+  createDatapackStructurePrompt: "Ayúdame a construir un plano de estructura y empaquetarlo como paquete de datos de generación natural para mi mundo."
   accessRequiredHint: Suscríbete a XMCL para usar el agente integrado o configura tu propio proveedor de IA en Ajustes.
   subscribeXmcl: Suscribirse a XMCL
   callingTool: llamando a {name}…

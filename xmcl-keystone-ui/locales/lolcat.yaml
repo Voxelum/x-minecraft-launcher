@@ -1844,6 +1844,38 @@ serverStatus:
   refuse: SERVER REFUSED!
   timeout: CONNECT SERVR TIMEOUT!
 agent:
+  bubbleReply: "Open Meow Chat"
+  createSkinTitle: "Draw Skin wif AI"
+  createSkinDesc: "Tell AI wut look u want or remix ur skin — Classic (4px) & Slim (3px) wif 3D layerz!"
+  createSkinCta: "Draw wif AI"
+  createSkinPrompt: "Halp me design a custom Minecraft skin! Ask me bout theme, arm size (Classic or Slim), colorz, n outfit."
+  createSkinChipNew: "Brand new skin"
+  createSkinChipRemix: "Remix mah skin"
+  createSkinRemixPrompt: "Load mah current Minecraft skin so we can add fancy hatz or jacketz on a new layer."
+  createBlueprintTitle: "Build Blueprint wif AI"
+  createBlueprintDesc: "Tell AI bout a house or tower n it makes a 3D voxel blueprint u can preview n export."
+  createBlueprintCta: "Build wif AI"
+  createBlueprintPrompt: "Halp me build a custom Minecraft voxel blueprint! Ask me wut building, style, n size I want."
+  createBlueprintChipHouse: "Cozy cottage"
+  createBlueprintHousePrompt: "Build a cozy medieval wood-n-stone cottage blueprint wif sloped roof, lantern porch, n furniture."
+  createBlueprintChipTower: "Stone tower"
+  createBlueprintTowerPrompt: "Build a medieval stone watchtower blueprint wif spiral stairz, battlements, n shiny lanternz."
+  createResourcePackTitle: "Make Modelz & Texturez wif AI"
+  createResourcePackDesc: "Design custom 3D blokz, itemz, or retexturez n export right into an enabled resource pack."
+  createResourcePackCta: "Make wif AI"
+  createResourcePackPrompt: "Halp me make a custom Minecraft resource pack wif 3D modelz or pixel texturez! Ask wut I wanna design."
+  createResourcePackChipModel: "Custom 3D item"
+  createResourcePackModelPrompt: "Halp me design a custom 3D Minecraft item or blok model n export it as a resource pack."
+  createResourcePackChipRetexture: "Retexture vanilla"
+  createResourcePackRetexturePrompt: "Halp me inspect n repaint a vanilla Minecraft blok or item into a shiny new resource pack."
+  createDatapackTitle: "Make Data Packz & Structurez wif AI"
+  createDatapackDesc: "Make custom itemz, interactive blokz, or worldgen structurez n turn em on in ur world."
+  createDatapackCta: "Make wif AI"
+  createDatapackPrompt: "Halp me make a custom Minecraft data pack or world structure for mah save! Ask me wut I wanna add."
+  createDatapackChipItem: "Custom item & recipe"
+  createDatapackItemPrompt: "Halp me make a data pack wif a custom 3D item n crafting recipe for mah world."
+  createDatapackChipStructure: "Worldgen structure"
+  createDatapackStructurePrompt: "Halp me build a structure blueprint n pack it as a naturally spawning worldgen data pack."
   accessRequiredHint: GIT XMCL SUBSCRIPSHUN OR SET UP UR OWN AI PROVIDER IN SETTINGS.
   subscribeXmcl: SUBSCRIBE 2 XMCL
   notConfiguredHint: SET AN API KEY, MODEL AN OPENAI-COMPATIBL ENDPOINT IN SETTINGZ → GENERAL → AI AGENT. FUR EXAMPL, USE OPENAI OR A CLAUDE-COMPATIBL GATEWAY.

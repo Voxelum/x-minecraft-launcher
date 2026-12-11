@@ -32,6 +32,38 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: রুট ডিরেক্টরি নির্বাচন করুন
 agent:
+  bubbleReply: "চ্যাট খুলুন"
+  createSkinTitle: "AI দিয়ে স্কিন ডিজাইন করুন"
+  createSkinDesc: "পছন্দের স্টাইল বলুন বা বর্তমান স্কিন বদলান — 3D লেয়ারসহ Classic (4px) ও Slim (3px) সমর্থিত।"
+  createSkinCta: "AI দিয়ে ডিজাইন"
+  createSkinPrompt: "আমাকে একটি কাস্টম Minecraft প্লেয়ার স্কিন বানাতে সাহায্য করুন। থিম, হাতের মডেল (Classic বা Slim), রঙ ও পোশাক সম্পর্কে জিজ্ঞাসা করুন।"
+  createSkinChipNew: "নতুন স্কিন"
+  createSkinChipRemix: "আমার স্কিন রিমিক্স"
+  createSkinRemixPrompt: "আমার বর্তমান Minecraft স্কিনটি লোড করুন যাতে আলাদা লেয়ারে নতুন পোশাক বা অ্যাক্সেসরি যোগ করতে পারি।"
+  createBlueprintTitle: "AI দিয়ে ব্লুপ্রিন্ট তৈরি করুন"
+  createBlueprintDesc: "বাড়ি, টাওয়ার বা দৃশ্য বর্ণনা করুন—AI প্রিভিউ ও এক্সপোর্টযোগ্য 3D ভক্সেল ব্লুপ্রিন্ট তৈরি করবে।"
+  createBlueprintCta: "AI দিয়ে তৈরি"
+  createBlueprintPrompt: "আমাকে একটি কাস্টম Minecraft ভক্সেল ব্লুপ্রিন্ট বানাতে সাহায্য করুন। কী ধরনের স্থাপনা, স্টাইল ও আকার চাই জিজ্ঞাসা করুন।"
+  createBlueprintChipHouse: "আরামদায়ক কটেজ"
+  createBlueprintHousePrompt: "ঢালু ছাদ, লণ্ঠন বারান্দা ও আসবাবপত্রসহ একটি মধ্যযুগীয় কাঠ-পাথরের কটেজের ব্লুপ্রিন্ট তৈরি করুন।"
+  createBlueprintChipTower: "ওয়াচটাওয়ার"
+  createBlueprintTowerPrompt: "প্যাঁচানো সিঁড়ি, প্রাকার ও উজ্জ্বল লণ্ঠনসহ একটি মধ্যযুগীয় পাথরের ওয়াচটাওয়ার ব্লুপ্রিন্ট তৈরি করুন।"
+  createResourcePackTitle: "AI দিয়ে মডেল ও টেক্সচার বানান"
+  createResourcePackDesc: "কাস্টম 3D ব্লক, আইটেম বা টেক্সচার ডিজাইন করে সরাসরি সক্রিয় রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
+  createResourcePackCta: "AI দিয়ে তৈরি"
+  createResourcePackPrompt: "3D মডেল বা পিক্সেল টেক্সচারসহ কাস্টম Minecraft রিসোর্স প্যাক বানাতে সাহায্য করুন। কী ডিজাইন করতে চাই জিজ্ঞাসা করুন।"
+  createResourcePackChipModel: "কাস্টম 3D আইটেম"
+  createResourcePackModelPrompt: "একটি কাস্টম 3D Minecraft আইটেম বা ব্লক মডেল ডিজাইন করে এই ইনস্ট্যান্সের রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
+  createResourcePackChipRetexture: "ভ্যানিলা রিটেক্সচার"
+  createResourcePackRetexturePrompt: "বিদ্যমান একটি ভ্যানিলা Minecraft ব্লক বা আইটেমের টেক্সচার নতুন করে এঁকে রিসোর্স প্যাক বানাতে সাহায্য করুন।"
+  createDatapackTitle: "AI দিয়ে ডেটাপ্যাক ও স্থাপনা বানান"
+  createDatapackDesc: "কাস্টম আইটেম, ইন্টারঅ্যাক্টিভ ব্লক বা প্রাকৃতিকভাবে তৈরি হওয়া স্থাপনা বানিয়ে ওয়ার্ল্ডে চালু করুন।"
+  createDatapackCta: "AI দিয়ে তৈরি"
+  createDatapackPrompt: "আমার Minecraft ওয়ার্ল্ডের জন্য কাস্টম ডেটাপ্যাক বা স্থাপনা বানাতে সাহায্য করুন। কী ফিচার বা স্থাপনা চাই জিজ্ঞাসা করুন।"
+  createDatapackChipItem: "আইটেম ও রেসিপি"
+  createDatapackItemPrompt: "আমার ওয়ার্ল্ডের জন্য কাস্টম 3D মডেলের আইটেম ও ক্রাফটিং রেসিপিসহ একটি ডেটাপ্যাক তৈরি করুন।"
+  createDatapackChipStructure: "ওয়ার্ল্ডজেন স্থাপনা"
+  createDatapackStructurePrompt: "একটি স্থাপনার ব্লুপ্রিন্ট তৈরি করে আমার ওয়ার্ল্ডে প্রাকৃতিকভাবে জেনারেট হওয়া ডেটাপ্যাক হিসেবে প্যাকেজ করুন।"
   accessRequiredHint: বিল্ট-ইন এজেন্ট ব্যবহার করতে XMCL-এ সাবস্ক্রাইব করুন, অথবা সেটিংসে নিজের AI প্রদানকারী কনফিগার করুন।
   subscribeXmcl: XMCL-এ সাবস্ক্রাইব করুন
   callingTool: '{name}-কে কল করা হচ্ছে…'

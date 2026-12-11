@@ -292,4 +292,98 @@ describe('coreTools', () => {
     expect(bad.ok).toBe(false)
     expect(bad.error).toMatch(/Unknown launch evidence/)
   })
+
+  test('supports personal global scope with decoupled instancePath, notify_bubble, and spawn_subagent', async () => {
+    const bubbles: any[] = []
+    const subagentCalls: any[] = []
+    const artifacts = new AgentArtifactStore(artifactsDir)
+    const documents = new AgentDocumentStore(docsDir)
+    const rendererBridge = {
+      confirm: vi.fn(async () => 'accept' as const),
+      navigate: vi.fn(async () => ({ ok: true })),
+      selectAccount: vi.fn(async () => ({ ok: true })),
+      inspectDom: vi.fn(async () => ({})),
+    } as unknown as AgentRendererBridge
+
+    const tools = createMainAgentTools({
+      key: { agentId: 'launcher', scope: 'personal' },
+      instancePath: instanceDir,
+      controlDeps: {
+        port: {
+          listInstances: async () => [{ id: asInstanceId(instanceDir), name: 'Main', minecraft: '1.21.1', fabricLoader: '0.16.0', forge: '', quiltLoader: '', neoForged: '', version: '' }],
+          instanceRoot: (id: string) => (id === instanceDir ? instanceDir : undefined),
+          listAccounts: async () => [],
+        } as unknown as LauncherPort,
+        changesRoot: changesDir,
+        tasks: new TaskBook(),
+        signal: new AbortController().signal,
+      },
+      documents,
+      artifacts,
+      rendererBridge,
+      confirm: async () => 'accept',
+      emitBubble: (b) => bubbles.push(b),
+      runSubagent: async (input) => {
+        subagentCalls.push(input)
+        return {
+          summary: 'Designed custom red lantern model and rendered 3D sheet.',
+          turns: 3,
+          toolCalls: 4,
+          presentation: {
+            type: 'image-preview',
+            title: 'Red Lantern',
+            images: [{ label: 'sheet', src: 'data:image/png;base64,AA==' }],
+          },
+        }
+      },
+    })
+
+    const byName = new Map(tools.map(t => [t.name, t]))
+    expect(byName.has('notify_bubble')).toBe(true)
+    expect(byName.has('spawn_subagent')).toBe(true)
+
+    // v:instances reports active instancePath even though conversation key.scope is "personal"
+    const instRes = JSON.parse(firstText(await byName.get('read')!.execute('1', { path: 'v:instances' })))
+    expect(instRes.selected).toBe(instanceDir)
+
+    // notify_bubble emits concise speech bubble payload
+    const bubbleRes = JSON.parse(firstText(await byName.get('notify_bubble')!.execute('2', {
+      text: 'Your new skin is ready!',
+      tone: 'success',
+      actionLabel: 'View Skins',
+      route: '/me',
+    })))
+    expect(bubbleRes.ok).toBe(true)
+    expect(bubbles).toHaveLength(1)
+    expect(bubbles[0]).toMatchObject({ text: 'Your new skin is ready!', tone: 'success', route: '/me' })
+
+    // spawn_subagent delegates and preserves out-of-band presentation
+    const subRes = await byName.get('spawn_subagent')!.execute('3', {
+      task: 'Design a red lantern 3D model',
+      role: 'creative',
+    })
+    expect(subagentCalls).toHaveLength(1)
+    expect(subagentCalls[0]).toMatchObject({ role: 'creative', task: 'Design a red lantern 3D model' })
+    expect(subRes.presentation).toMatchObject({ type: 'image-preview', title: 'Red Lantern' })
+    expect(JSON.parse(firstText(subRes)).summary).toContain('red lantern')
+
+    // Child subagent toolset does NOT expose recursive spawn_subagent
+    const childTools = createMainAgentTools({
+      key: { agentId: 'launcher', scope: 'personal' },
+      instancePath: instanceDir,
+      controlDeps: {
+        port: { listInstances: async () => [], instanceRoot: () => instanceDir, listAccounts: async () => [] } as unknown as LauncherPort,
+        changesRoot: changesDir,
+        tasks: new TaskBook(),
+        signal: new AbortController().signal,
+      },
+      documents,
+      artifacts,
+      rendererBridge,
+      confirm: async () => 'accept',
+      runSubagent: async () => ({ summary: '', turns: 1, toolCalls: 0 }),
+      isSubagent: true,
+    })
+    expect(childTools.some(t => t.name === 'spawn_subagent')).toBe(false)
+  })
 })

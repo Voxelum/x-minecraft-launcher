@@ -55,19 +55,40 @@
             {{ t('blueprint.mixedSources') }}
           </v-alert>
         </div>
-        <div v-else class="flex flex-1 flex-col items-center justify-center opacity-50">
-          <v-icon size="64"> view_in_ar </v-icon>
-          <span class="mt-2">{{ t('blueprint.selectHint') }}</span>
+        <div v-else class="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-6 text-center">
+          <div class="flex flex-col items-center opacity-60">
+            <v-icon size="52"> view_in_ar </v-icon>
+            <span class="mt-2 text-sm">{{ t('blueprint.selectHint') }}</span>
+          </div>
+          <AgentCreativeEntryCard
+            icon="architecture"
+            :title="t('agent.createBlueprintTitle')"
+            :description="t('agent.createBlueprintDesc')"
+            :button-text="t('agent.createBlueprintCta')"
+            :prompt="t('agent.createBlueprintPrompt')"
+            :suggestions="blueprintAiSuggestions"
+            data-testid="blueprint-ai-create-card"
+          />
         </div>
       </v-card>
     </template>
 
     <template #placeholder>
-      <div class="flex h-full flex-col items-center justify-center opacity-60">
-        <v-icon size="72"> view_in_ar </v-icon>
-        <span class="mt-3 text-lg">{{
+      <div class="flex h-full flex-col items-center justify-center gap-3 px-4 text-center">
+        <v-icon size="64" class="opacity-55"> view_in_ar </v-icon>
+        <span class="text-base opacity-70">{{
           isRemote ? t('blueprint.searchOnline') : t('blueprint.empty')
         }}</span>
+        <v-btn
+          v-if="!isRemote"
+          color="primary"
+          variant="tonal"
+          prepend-icon="auto_awesome"
+          data-testid="blueprint-empty-ai-btn"
+          @click="openAgentChat({ prompt: t('agent.createBlueprintPrompt'), kind: 'common' })"
+        >
+          {{ t('agent.createBlueprintCta') }}
+        </v-btn>
       </div>
     </template>
 
@@ -482,7 +503,9 @@ import MarketListHeader from '@/components/MarketListHeader.vue'
 import { useBlueprintMarketSearch } from '@/composables/blueprintMarketSearch'
 import BlueprintPreview from './BlueprintPreview.vue'
 import SplitPane from '@/components/SplitPane.vue'
+import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
 import Hint from '@/components/Hint.vue'
+import { useAgentChatOpen } from '@/composables/agentChat'
 import { blockTextureUrl } from '@/util/blockTexture'
 import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'
@@ -512,6 +535,11 @@ const previewSplitPercent = computed(() => {
 })
 
 const { t, locale } = useI18n()
+const { open: openAgentChat } = useAgentChatOpen()
+const blueprintAiSuggestions = computed(() => [
+  { label: t('agent.createBlueprintChipHouse'), prompt: t('agent.createBlueprintHousePrompt') },
+  { label: t('agent.createBlueprintChipTower'), prompt: t('agent.createBlueprintTowerPrompt') },
+])
 const denseView = useLocalStorage('blueprintsDenseView', false, { writeDefaults: false })
 const itemHeight = computed(() => denseView.value ? 40 : 90)
 const { push } = useRouter()

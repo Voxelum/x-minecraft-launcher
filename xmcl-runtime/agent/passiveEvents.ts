@@ -3,9 +3,9 @@ import type { AgentMessage } from '@xmcl/runtime-api'
 export const AGENT_PASSIVE_CONTEXT_MESSAGE_NAME = 'passive-context'
 
 export type AgentPassiveEvent =
-  | { type: 'game-start'; pid: number; launchId: string; launchPath: string; side: 'client' | 'server'; version: string; minecraft: string }
-  | { type: 'game-exit'; pid: number; launchId: string; launchPath: string; side: 'client' | 'server'; code?: number; signal?: string; duration: number; crashed: boolean }
-  | { type: 'mod-diagnosis'; diagnosis: unknown }
+  | { type: 'game-start'; instance?: string; pid: number; launchId: string; launchPath: string; side: 'client' | 'server'; version: string; minecraft: string }
+  | { type: 'game-exit'; instance?: string; pid: number; launchId: string; launchPath: string; side: 'client' | 'server'; code?: number; signal?: string; duration: number; crashed: boolean }
+  | { type: 'mod-diagnosis'; instance?: string; diagnosis: unknown }
 
 const MAX_BUFFERED_EVENTS_PER_SCOPE = 20
 const DEDUP_WINDOW_MS = 10_000
@@ -61,6 +61,7 @@ export function createAgentPassiveEventMessage(event: AgentPassiveEvent): AgentM
   let detail: string
   if (event.type === 'game-start') {
     detail = `Game started: ${JSON.stringify({
+      ...(event.instance ? { instance: event.instance } : {}),
       pid: event.pid,
       launchId: event.launchId,
       launchPath: event.launchPath,
@@ -70,6 +71,7 @@ export function createAgentPassiveEventMessage(event: AgentPassiveEvent): AgentM
     })}`
   } else if (event.type === 'game-exit') {
     detail = `Game exited: ${JSON.stringify({
+      ...(event.instance ? { instance: event.instance } : {}),
       pid: event.pid,
       launchId: event.launchId,
       launchPath: event.launchPath,
@@ -93,6 +95,8 @@ export function createAgentPassiveEventMessage(event: AgentPassiveEvent): AgentM
 }
 
 export interface AgentPassiveContext {
+  instancePath?: string
+  instanceName?: string
   userId?: string
   page?: string
 }
@@ -102,6 +106,10 @@ export function createAgentPassiveContextMessage(
   current: AgentPassiveContext,
 ): AgentMessage | undefined {
   const details: string[] = []
+  if (current.instancePath && previous?.instancePath && previous.instancePath !== current.instancePath) {
+    const label = current.instanceName ? `${current.instanceName} (${current.instancePath})` : current.instancePath
+    details.push(`Selected Minecraft instance changed to: ${label}`)
+  }
   if (previous && previous.userId !== current.userId) {
     details.push(`Selected user id: ${current.userId || '(none)'}`)
   }

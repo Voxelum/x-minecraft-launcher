@@ -5,6 +5,7 @@ import {
   DEFAULT_AGENT_ENDPOINT,
   DEFAULT_AGENT_MODEL,
   isLocalAgentEndpoint,
+  PERSONAL_AGENT_SCOPE,
   type AgentConversationKey,
   type AgentDynamicToolResult,
   type AgentDynamicToolSummary,
@@ -109,34 +110,40 @@ export class AgentService extends AbstractService implements IAgentService {
     const launchService = await this.app.registry.getOrCreate(LaunchService).catch(() => undefined)
     if (!launchService) return
     launchService.on('minecraft-start', (event: any) => {
-      const scope = typeof event?.instance === 'string' ? event.instance : ''
-      if (!scope) return
+      const instance = typeof event?.instance === 'string' ? event.instance : ''
+      if (!instance) return
       const launchId = String(event.pid ?? Date.now())
-      this.passiveEvents.enqueue(scope, {
-        type: 'game-start',
+      const payload = {
+        type: 'game-start' as const,
+        instance,
         pid: Number(event.pid ?? 0),
         launchId,
         launchPath: `launches/${launchId}`,
-        side: event.side === 'server' ? 'server' : 'client',
+        side: event.side === 'server' ? 'server' as const : 'client' as const,
         version: String(event.version ?? ''),
         minecraft: String(event.minecraft ?? ''),
-      })
+      }
+      this.passiveEvents.enqueue(PERSONAL_AGENT_SCOPE, payload)
+      this.passiveEvents.enqueue(instance, payload)
     })
     launchService.on('minecraft-exit', (event: any) => {
-      const scope = typeof event?.instance === 'string' ? event.instance : ''
-      if (!scope) return
+      const instance = typeof event?.instance === 'string' ? event.instance : ''
+      if (!instance) return
       const launchId = String(event.pid ?? Date.now())
-      this.passiveEvents.enqueue(scope, {
-        type: 'game-exit',
+      const payload = {
+        type: 'game-exit' as const,
+        instance,
         pid: Number(event.pid ?? 0),
         launchId,
         launchPath: `launches/${launchId}`,
-        side: event.side === 'server' ? 'server' : 'client',
+        side: event.side === 'server' ? 'server' as const : 'client' as const,
         code: typeof event.code === 'number' ? event.code : undefined,
         signal: typeof event.signal === 'string' ? event.signal : undefined,
         duration: Number(event.duration ?? 0),
         crashed: Boolean(event.crashReport || event.crashReportLocation),
-      })
+      }
+      this.passiveEvents.enqueue(PERSONAL_AGENT_SCOPE, payload)
+      this.passiveEvents.enqueue(instance, payload)
     })
   }
 
