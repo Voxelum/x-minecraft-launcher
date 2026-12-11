@@ -172,6 +172,11 @@ export interface RemoteServerService {
   stopService(instancePath: string): Promise<RemoteServerActionResult>
   restartService(instancePath: string): Promise<RemoteServerActionResult>
   /**
+   * Send a single-line Minecraft console command to the running remote
+   * `systemd --user` server via its stdin FIFO socket.
+   */
+  sendCommand(instancePath: string, command: string): Promise<RemoteServerActionResult>
+  /**
    * Read an allowlisted top-level file under `remotePath` (server.properties,
    * eula.txt, ops.json, whitelist.json, banned-ips.json, banned-players.json,
    * usercache.json) over SFTP. Returns an empty string if the remote file

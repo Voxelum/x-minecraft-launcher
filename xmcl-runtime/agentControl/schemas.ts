@@ -604,6 +604,12 @@ export const serverStopSchema = toolObject('server_stop', {
     force: z.boolean().optional().describe('When true, force-kill the server process. Defaults to false.'),
 })
 
+export const serverConsoleCommandSchema = toolObject('server_console_command', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    command: z.string().trim().min(1).max(500).describe('Single-line Minecraft server console command (e.g. "list", "say Hello", "op Steve").'),
+    pid: z.number().int().positive().optional().describe('Optional local server process PID when multiple servers are running.'),
+})
+
 export const remoteTestSchema = toolObject('remote_test', {
     instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
 })
@@ -613,6 +619,59 @@ export const remoteServiceSchema = toolObject('remote_service', {
     action: z
       .enum(['install', 'uninstall', 'start', 'stop', 'restart'])
       .describe('Remote server systemd service action to execute.'),
+})
+
+const remoteServerFileSchema = z
+  .enum([
+    'server.properties',
+    'eula.txt',
+    'ops.json',
+    'whitelist.json',
+    'banned-ips.json',
+    'banned-players.json',
+    'usercache.json',
+  ])
+  .describe('Allowlisted top-level file under the remote server directory.')
+
+const remoteDeploymentPolicySchema = z.enum(['mirror', 'overlay', 'initialize', 'preserve'])
+
+export const remoteStatusSchema = toolObject('remote_status', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const remoteLogsReadSchema = toolObject('remote_logs_read', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    lines: z.number().int().min(1).max(500).optional().describe('Number of tail lines to read from logs/latest.log (default 100, max 500).'),
+})
+
+export const remoteConsoleCommandSchema = toolObject('remote_console_command', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    command: z.string().trim().min(1).max(500).describe('Single-line Minecraft server console command to send via the remote systemd stdin socket.'),
+})
+
+export const remoteFileReadSchema = toolObject('remote_file_read', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    file: remoteServerFileSchema,
+})
+
+export const remoteFileWriteSchema = toolObject('remote_file_write', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    file: remoteServerFileSchema,
+    content: z.string().describe('Full replacement UTF-8 text content for the remote server file.'),
+})
+
+export const remoteDeploySchema = toolObject('remote_deploy', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    previewOnly: z.boolean().optional().describe('When true, only compute and return the deployment diff preview without uploading files.'),
+    policies: z
+      .object({
+        config: remoteDeploymentPolicySchema.optional(),
+        mods: remoteDeploymentPolicySchema.optional(),
+        world: remoteDeploymentPolicySchema.optional(),
+        extra: remoteDeploymentPolicySchema.optional(),
+      })
+      .optional()
+      .describe('Optional per-category deployment policy overrides (mirror, overlay, initialize, preserve).'),
 })
 
 const dedicatedServerIdSchema = z

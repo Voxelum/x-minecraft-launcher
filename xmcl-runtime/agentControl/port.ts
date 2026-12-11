@@ -507,10 +507,33 @@ export interface LauncherPort {
     instanceId?: InstanceId
     force?: boolean
   }): Promise<{ ok: true }>
+  sendServerConsoleCommand?(input: {
+    instanceId?: InstanceId
+    command: string
+    pid?: number
+  }): Promise<{ ok: true; pid: number; command: string }>
   testRemoteServer?(input: { instanceId?: InstanceId }): Promise<unknown>
   runRemoteService?(input: {
     instanceId?: InstanceId
     action: 'install' | 'uninstall' | 'start' | 'stop' | 'restart'
+  }): Promise<unknown>
+  getRemoteServerStatus?(input: { instanceId?: InstanceId }): Promise<unknown>
+  readRemoteServerLogs?(input: { instanceId?: InstanceId; lines?: number }): Promise<{ lines: number; content: string }>
+  sendRemoteServerConsoleCommand?(input: {
+    instanceId?: InstanceId
+    command: string
+  }): Promise<{ ok: boolean; message?: string; command?: string }>
+  readRemoteServerFile?(input: { instanceId?: InstanceId; file: string }): Promise<{ file: string; content: string }>
+  writeRemoteServerFile?(input: {
+    instanceId?: InstanceId
+    file: string
+    content: string
+  }): Promise<{ ok: true; file: string }>
+  deployRemoteServer?(input: {
+    instanceId?: InstanceId
+    previewOnly?: boolean
+    policies?: Partial<Record<'config' | 'mods' | 'world' | 'extra', 'mirror' | 'overlay' | 'initialize' | 'preserve'>>
+    signal?: AbortSignal
   }): Promise<unknown>
 
   // Java & Instance diagnostics/repair

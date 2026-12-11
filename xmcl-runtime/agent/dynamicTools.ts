@@ -33,7 +33,11 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'server_mods_deploy',
   'server_start',
   'server_stop',
+  'server_console_command',
   'remote_service',
+  'remote_console_command',
+  'remote_file_write',
+  'remote_deploy',
   'java_install',
   'instance_repair',
   'mod_dependencies_install',
@@ -89,6 +93,9 @@ export function requiresDynamicToolConfirmation(
       return false
     }
     return true
+  }
+  if (name === 'remote_deploy' && args.previewOnly === true) {
+    return false
   }
   return MUTATING_DYNAMIC_TOOLS.has(name)
 }
@@ -478,6 +485,55 @@ export function describeDynamicToolConfirmation(
         description,
         details,
         confirmLabel: label.confirmLabel,
+        risk,
+        actionId: name,
+      }
+    }
+    case 'server_console_command': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Command', args.command)
+      pushDetail(details, 'PID', args.pid)
+      return {
+        title: 'Run local server console command',
+        description,
+        details,
+        confirmLabel: 'Run command',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'remote_console_command': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Command', args.command)
+      return {
+        title: 'Run remote server console command',
+        description,
+        details,
+        confirmLabel: 'Run command',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'remote_file_write': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'File', args.file)
+      return {
+        title: 'Write remote server file',
+        description,
+        details,
+        confirmLabel: 'Write file',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'remote_deploy': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Preview only', args.previewOnly)
+      return {
+        title: 'Deploy instance to remote server',
+        description,
+        details,
+        confirmLabel: 'Deploy',
         risk,
         actionId: name,
       }

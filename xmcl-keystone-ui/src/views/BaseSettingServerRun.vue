@@ -301,28 +301,42 @@
           <div v-for="(line, index) in targetLogLines" :key="index">{{ line }}</div>
         </div>
         <div
-          v-if="target === 'local' && !localServiceEnabled"
-          class="mt-2 flex items-center gap-2"
+          v-if="(target === 'local' && !localServiceEnabled) || target === 'remote'"
+          class="mt-2 flex flex-col gap-2"
         >
-          <v-text-field
-            v-model="consoleCommand"
-            data-testid="server-console-input"
-            variant="outlined"
-            density="compact"
-            hide-details
-            :disabled="!isServerRunning"
-            placeholder="help / list / op <player> / stop"
-            @keyup.enter="onSendConsoleCommand"
-          />
-          <v-btn
-            data-testid="server-console-send"
-            color="primary"
+          <div class="flex items-center gap-2">
+            <v-text-field
+              v-model="consoleCommand"
+              data-testid="server-console-input"
+              variant="outlined"
+              density="compact"
+              hide-details
+              :disabled="!isTargetRunning || sendingConsoleCommand"
+              placeholder="help / list / op <player> / stop"
+              @keyup.enter="onSendConsoleCommand"
+            />
+            <v-btn
+              data-testid="server-console-send"
+              color="primary"
+              variant="tonal"
+              :loading="sendingConsoleCommand"
+              :disabled="!isTargetRunning || sendingConsoleCommand || !consoleCommand.trim()"
+              @click="onSendConsoleCommand"
+            >
+              {{ t('minecraftFriends.send') }}
+            </v-btn>
+          </div>
+          <v-alert
+            v-if="consoleError"
+            data-testid="server-console-error"
+            type="warning"
             variant="tonal"
-            :disabled="!isServerRunning || !consoleCommand.trim()"
-            @click="onSendConsoleCommand"
+            density="compact"
+            closable
+            @click:close="consoleError = ''"
           >
-            {{ t('minecraftFriends.send') }}
-          </v-btn>
+            {{ consoleError }}
+          </v-alert>
         </div>
       </section>
     </div>
@@ -457,9 +471,28 @@ function onServerExit(event: { pid: number; code?: number; signal?: string }) {
 }
 
 const consoleCommand = ref('')
+const sendingConsoleCommand = ref(false)
+const consoleError = ref('')
 async function onSendConsoleCommand() {
   const cmd = consoleCommand.value.trim()
-  if (!cmd || !isServerRunning.value) return
+  if (!cmd || !isTargetRunning.value || sendingConsoleCommand.value) return
+  consoleError.value = ''
+  if (target === 'remote') {
+    sendingConsoleCommand.value = true
+    try {
+      const res = await remote.sendCommand(cmd)
+      if (res.ok) {
+        consoleCommand.value = ''
+      } else {
+        consoleError.value = res.message || 'Failed to send command to remote server.'
+      }
+    } catch (e) {
+      consoleError.value = e instanceof Error ? e.message : String(e)
+    } finally {
+      sendingConsoleCommand.value = false
+    }
+    return
+  }
   const serverProcess = gameProcesses.value.find(p => p.side === 'server')
   const pid = serverProcess?.pid ?? serverPids.values().next().value
   if (typeof pid !== 'number') return

@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 442 (in 357 Vue files)
+**Total anchors:** 443 (in 357 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -359,8 +359,9 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `save-world-map-legend` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L70`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L70) |
 | `save-world-map-paste` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L116`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L116) |
 | `save-world-map-place-bar` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L155`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L155) |
-| `server-console-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L309`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L309) |
-| `server-console-send` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L318`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L318) |
+| `server-console-error` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L331`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L331) |
+| `server-console-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L310`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L310) |
+| `server-console-send` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L319`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L319) |
 | `server-eula` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L23`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L23) |
 | `server-eula-checkbox` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L29`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L29) |
 | `server-launch-error` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L6`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L6) |

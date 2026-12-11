@@ -60,10 +60,17 @@ import {
   noInputSchema,
   parseInput,
   processStopSchema,
+  remoteConsoleCommandSchema,
+  remoteDeploySchema,
+  remoteFileReadSchema,
+  remoteFileWriteSchema,
+  remoteLogsReadSchema,
   remoteServiceSchema,
+  remoteStatusSchema,
   remoteTestSchema,
   resourceToggleSchema,
   runtimeInstallSchema,
+  serverConsoleCommandSchema,
   serverModsDeploySchema,
   serverStartSchema,
   serverStopSchema,
@@ -1429,6 +1436,33 @@ export const agentCommands: readonly AgentCommand[] = [
     },
   },
   {
+    name: 'server_console_command',
+    description: 'Send a single-line Minecraft console command to a running local server for an instance.',
+    inputSchema: serverConsoleCommandSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_console_command', serverConsoleCommandSchema, raw)
+      if (!input.ok) return input.result
+      if (/[\r\n]/.test(input.data.command)) {
+        return failure(agentError('validation', 'Console command must be a single line.', { retryable: false }))
+      }
+      if (!deps.port.sendServerConsoleCommand) {
+        return failure(agentError('unavailable', 'Sending local server console commands is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.sendServerConsoleCommand({
+            instanceId,
+            command: input.data.command,
+            pid: input.data.pid,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
     name: 'remote_test',
     description: 'Test the SSH connection to the configured remote server for an instance.',
     inputSchema: remoteTestSchema,
@@ -1459,6 +1493,135 @@ export const agentCommands: readonly AgentCommand[] = [
       const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
       try {
         return success(await deps.port.runRemoteService({ instanceId, action: input.data.action }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_status',
+    description: 'Probe live status of the configured remote SSH server (connectivity, systemd service state, PID, load, memory, disk).',
+    inputSchema: remoteStatusSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_status', remoteStatusSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.getRemoteServerStatus) {
+        return failure(agentError('unavailable', 'Remote server status is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.getRemoteServerStatus({ instanceId }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_logs_read',
+    description: 'Read the tail of logs/latest.log from the configured remote SSH server.',
+    inputSchema: remoteLogsReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_logs_read', remoteLogsReadSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.readRemoteServerLogs) {
+        return failure(agentError('unavailable', 'Reading remote server logs is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.readRemoteServerLogs({ instanceId, lines: input.data.lines ?? 100 }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_console_command',
+    description: 'Send a single-line Minecraft console command to the running remote SSH server via its systemd stdin socket.',
+    inputSchema: remoteConsoleCommandSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_console_command', remoteConsoleCommandSchema, raw)
+      if (!input.ok) return input.result
+      if (/[\r\n]/.test(input.data.command)) {
+        return failure(agentError('validation', 'Console command must be a single line.', { retryable: false }))
+      }
+      if (!deps.port.sendRemoteServerConsoleCommand) {
+        return failure(agentError('unavailable', 'Sending remote server console commands is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.sendRemoteServerConsoleCommand({
+            instanceId,
+            command: input.data.command,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_file_read',
+    description: 'Read an allowlisted server configuration file (e.g. server.properties, ops.json, whitelist.json) from the remote SSH server.',
+    inputSchema: remoteFileReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_file_read', remoteFileReadSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.readRemoteServerFile) {
+        return failure(agentError('unavailable', 'Reading remote server files is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.readRemoteServerFile({ instanceId, file: input.data.file }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_file_write',
+    description: 'Overwrite an allowlisted server configuration file on the remote SSH server.',
+    inputSchema: remoteFileWriteSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_file_write', remoteFileWriteSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.writeRemoteServerFile) {
+        return failure(agentError('unavailable', 'Writing remote server files is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.writeRemoteServerFile({
+            instanceId,
+            file: input.data.file,
+            content: input.data.content,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_deploy',
+    description: 'Preview or deploy the instance server runtime, mods, configs, and world to the configured remote SSH server.',
+    inputSchema: remoteDeploySchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_deploy', remoteDeploySchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.deployRemoteServer) {
+        return failure(agentError('unavailable', 'Remote server deployment is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.deployRemoteServer({
+            instanceId,
+            previewOnly: input.data.previewOnly,
+            policies: input.data.policies,
+            signal: deps.signal,
+          }),
+        )
       } catch (error) {
         return failure(caught(error))
       }

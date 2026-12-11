@@ -29,6 +29,7 @@ import { InstanceService } from '~/instance'
 import { LaunchService, VersionService } from '~/launch'
 import { AbstractService, ExposeServiceKey, ServiceStateManager } from '~/service'
 import { createDeploymentFilePlan, type DeploymentManifest } from './deploymentPlan'
+import { buildSendCommandScript, buildSocketFile, buildUnitFile, shQuote, validateRemoteConsoleCommand } from './systemdUnits'
 
 const SECRET_SERVICE = 'xmcl/remote-server'
 const DEPLOYMENT_MANIFEST = '.xmcl-deploy-manifest.json'
@@ -54,31 +55,8 @@ interface StoredCredentials {
   passphrase?: string
 }
 
-function shQuote(value: string): string {
-  return `'${value.replace(/'/g, "'\\''")}'`
-}
-
 function isSafeDeploymentPath(path: string): boolean {
   return !!path && !path.includes('\\') && !posix.isAbsolute(path) && posix.normalize(path) === path && path !== '..' && !path.startsWith('../')
-}
-
-function buildUnitFile(profile: RemoteServerConnection, serviceName: string, startCommand: string): string {
-  return [
-    '[Unit]',
-    `Description=XMCL managed Minecraft server (${serviceName})`,
-    'After=network.target',
-    '',
-    '[Service]',
-    'Type=simple',
-    `WorkingDirectory=${profile.remotePath}`,
-    `ExecStart=${startCommand}`,
-    'Restart=on-failure',
-    'RestartSec=5',
-    '',
-    '[Install]',
-    'WantedBy=default.target',
-    '',
-  ].join('\n')
 }
 
 /**
@@ -543,10 +521,15 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
 
     const unitDir = `${home}/.config/systemd/user`
     const unitPath = `${unitDir}/${service.name}.service`
+    const socketPath = `${unitDir}/${service.name}.socket`
     const unitContent = buildUnitFile(profile, service.name, service.startCommand)
+    const socketContent = buildSocketFile(service.name)
 
     const mkdir = await manager.exec(client, `mkdir -p ${shQuote(unitDir)}`)
     if (mkdir.code !== 0) return { ok: false, message: mkdir.stderr.trim() || 'Failed to create systemd user directory.' }
+
+    const writeSocket = await manager.exec(client, `cat > ${shQuote(socketPath)} <<'XMCL_UNIT_EOF'\n${socketContent}XMCL_UNIT_EOF`)
+    if (writeSocket.code !== 0) return { ok: false, message: writeSocket.stderr.trim() || 'Failed to write socket unit file.' }
 
     const write = await manager.exec(client, `cat > ${shQuote(unitPath)} <<'XMCL_UNIT_EOF'\n${unitContent}XMCL_UNIT_EOF`)
     if (write.code !== 0) return { ok: false, message: write.stderr.trim() || 'Failed to write unit file.' }
@@ -557,6 +540,9 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
 
     const reload = await manager.exec(client, 'systemctl --user daemon-reload')
     if (reload.code !== 0) return { ok: false, message: reload.stderr.trim() || 'daemon-reload failed.' }
+
+    const enableSocket = await manager.exec(client, `systemctl --user enable --now ${shQuote(service.name + '.socket')}`)
+    if (enableSocket.code !== 0) return { ok: false, message: enableSocket.stderr.trim() || 'Failed to enable socket unit.' }
 
     const enable = await manager.exec(client, `systemctl --user enable ${shQuote(service.name + '.service')}`)
     if (enable.code !== 0) return { ok: false, message: enable.stderr.trim() || 'Failed to enable service.' }
@@ -570,12 +556,14 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
     if (!service.name) return { ok: false, message: 'No service configured.' }
     const manager = await this.app.registry.getOrCreate(SSHManager)
     const unit = `${service.name}.service`
+    const socket = `${service.name}.socket`
 
-    await manager.exec(client, `systemctl --user disable --now ${shQuote(unit)}`).catch(() => undefined)
+    await manager.exec(client, `systemctl --user disable --now ${shQuote(unit)} ${shQuote(socket)}`).catch(() => undefined)
 
     const home = (await manager.exec(client, 'echo $HOME')).stdout.trim()
     const unitPath = `${home}/.config/systemd/user/${unit}`
-    const rm = await manager.exec(client, `rm -f ${shQuote(unitPath)}`)
+    const socketPath = `${home}/.config/systemd/user/${socket}`
+    const rm = await manager.exec(client, `rm -f ${shQuote(unitPath)} ${shQuote(socketPath)}`)
     await manager.exec(client, 'systemctl --user daemon-reload').catch(() => undefined)
 
     if (rm.code !== 0) return { ok: false, message: rm.stderr.trim() || 'Failed to remove unit file.' }
@@ -587,6 +575,13 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
     const service = this.#getServiceConfig(instancePath, profile)
     if (!service.name) return { ok: false, message: 'No service configured. Install the service first.' }
     const manager = await this.app.registry.getOrCreate(SSHManager)
+    if (action === 'start' || action === 'restart') {
+      const socket = `${service.name}.socket`
+      await manager.exec(
+        client,
+        `systemctl --user cat ${shQuote(socket)} >/dev/null 2>&1 && systemctl --user start ${shQuote(socket)} || true`,
+      ).catch(() => undefined)
+    }
     const result = await manager.exec(client, `systemctl --user ${action} ${shQuote(service.name + '.service')}`)
     if (result.code !== 0) return { ok: false, message: result.stderr.trim() || `Failed to ${action} service.` }
     return { ok: true }
@@ -602,6 +597,38 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
 
   restartService(instancePath: string): Promise<RemoteServerActionResult> {
     return this.#systemctl(instancePath, 'restart')
+  }
+
+  async sendCommand(instancePath: string, command: string): Promise<RemoteServerActionResult> {
+    const validated = validateRemoteConsoleCommand(command)
+    if (!validated.ok) {
+      return validated
+    }
+
+    const { client, profile } = await this.#connect(instancePath)
+    const service = this.#getServiceConfig(instancePath, profile)
+    if (!service.name) {
+      return { ok: false, message: 'No service configured. Install the service first.' }
+    }
+
+    const manager = await this.app.registry.getOrCreate(SSHManager)
+    const script = buildSendCommandScript(service.name, validated.command)
+
+    const result = await manager.exec(client, script)
+    const out = result.stdout.trim()
+    if (out.includes('__XMCL_NOT_ACTIVE__')) {
+      return { ok: false, message: 'Remote server service is not running.' }
+    }
+    if (out.includes('__XMCL_NO_FIFO__')) {
+      return {
+        ok: false,
+        message: 'Console input pipe is not enabled for this remote service. Reinstall the remote service from Server Settings to enable console commands.',
+      }
+    }
+    if (result.code !== 0) {
+      return { ok: false, message: result.stderr.trim() || 'Failed to send command to remote server.' }
+    }
+    return { ok: true }
   }
 
   #resolveRemoteFile(profile: RemoteServerConnection, file: string) {
