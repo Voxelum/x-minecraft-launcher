@@ -280,26 +280,60 @@
     </div>
 
     <!-- Available Plans: Camp / Lodge / Village -->
-    <div v-if="offers.length" class="grid gap-3">
+    <div v-if="regionGroups.length" class="grid gap-3">
       <div class="text-xs font-semibold uppercase tracking-wide opacity-60">
         {{ t('dedicatedServer.availableOffers') }}
       </div>
+
+      <div v-if="regionGroups.length > 1" class="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+        <button
+          v-for="region in regionGroups"
+          :key="region.regionCode"
+          type="button"
+          class="region-picker-card surface-card-subsection theme-card text-left"
+          :class="{ 'region-picker-card--active': selectedRegionGroup?.regionCode === region.regionCode }"
+          @click="selectRegion(region.regionCode)"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-sm font-semibold">{{ region.regionName }}</div>
+              <div v-if="region.regionGroup" class="text-xs opacity-70 mt-0.5">{{ region.regionGroup }}</div>
+              <div class="text-xs opacity-75 mt-1">
+                {{ t('dedicatedServer.fromHourly', { hourly: formatMoney(region.currency, region.minHourlyMinor) }) }}
+              </div>
+            </div>
+            <v-chip v-if="!region.available" size="x-small" variant="tonal" color="warning">
+              {{ t('dedicatedServer.comingSoon') }}
+            </v-chip>
+          </div>
+        </button>
+      </div>
+
+      <div v-if="selectedRegionGroup" class="text-xs opacity-75">
+        {{ t('dedicatedServer.regionLabel') }}: {{ selectedRegionGroup.regionName }}
+        <template v-if="!selectedRegionGroup.available">
+          · {{ t('dedicatedServer.regionUnavailableHint') }}
+        </template>
+      </div>
+
       <div class="grid gap-4 md:grid-cols-3">
         <div
-          v-for="offer in offers"
+          v-for="offer in displayedOffers"
           :key="`${offer.offerId}@${offer.version}`"
           role="button"
-          tabindex="0"
+          :tabindex="isOfferAvailable(offer) ? 0 : -1"
           data-testid="dedicated-offer-card"
           :data-tier="offerMeta(offer).tier"
           class="plan-card surface-card-clickable theme-card flex flex-col justify-between p-5"
-          :class="`plan-card--${offerMeta(offer).tier}`"
+          :class="[
+            `plan-card--${offerMeta(offer).tier}`,
+            { 'plan-card--disabled': !isOfferAvailable(offer) },
+          ]"
           @click="openCreateDialog(offer)"
           @keydown.enter.prevent="openCreateDialog(offer)"
           @keydown.space.prevent="openCreateDialog(offer)"
         >
           <div>
-            <!-- Top row: Prominent color-coded tier name + region pill -->
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div
@@ -316,16 +350,15 @@
                 </div>
               </div>
               <v-chip
+                v-if="offer.availabilityStatus === 'coming_soon'"
                 size="x-small"
                 variant="tonal"
-                :color="tierColor(offer)"
-                class="shrink-0 font-medium"
+                color="warning"
               >
-                {{ offerMeta(offer).regionLabel }}
+                {{ t('dedicatedServer.comingSoon') }}
               </v-chip>
             </div>
 
-            <!-- Two distinct, prominent CPU and RAM labels -->
             <div class="mt-4 grid grid-cols-2 gap-2.5">
               <div class="spec-tile" :class="`spec-tile--${offerMeta(offer).tier}`">
                 <div class="spec-tile__head">
@@ -343,13 +376,11 @@
               </div>
             </div>
 
-            <!-- Secondary storage metadata -->
             <div class="mt-2.5 flex items-center gap-1.5 text-xs opacity-65">
               <v-icon size="14">storage</v-icon>
               <span>{{ t('dedicatedServer.storageQuota', { size: offer.maxStorageGiB }) }}</span>
             </div>
 
-            <!-- Pricing -->
             <div class="mt-4 pt-3.5 plan-card__pricing">
               <div class="flex items-baseline gap-1.5">
                 <span class="text-2xl font-bold">
@@ -368,7 +399,6 @@
             </div>
           </div>
 
-          <!-- Single action trigger (opens shared creation dialog) -->
           <div class="mt-5">
             <v-btn
               block
@@ -376,9 +406,10 @@
               variant="tonal"
               append-icon="arrow_forward"
               data-testid="dedicated-offer-select-btn"
+              :disabled="!isOfferAvailable(offer)"
               @click.stop="openCreateDialog(offer)"
             >
-              {{ t('dedicatedServer.selectPlan') }}
+              {{ isOfferAvailable(offer) ? t('dedicatedServer.selectPlan') : t('dedicatedServer.comingSoon') }}
             </v-btn>
           </div>
         </div>
@@ -417,6 +448,7 @@ import {
   advanceDedicatedServerStep,
   formatDedicatedMoney,
   formatDedicatedServerAddress,
+  groupDedicatedOffersByRegion,
   isDedicatedServerTransitional,
   resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
@@ -448,6 +480,7 @@ const loading = ref(false)
 const errorMessage = ref<string>()
 const requiresSignIn = ref(false)
 const offers = ref<DedicatedRentalOffer[]>([])
+const selectedRegionCode = ref<string>()
 const dnsBaseDomain = ref('play.xmcl.app')
 const services = ref<DedicatedRentalServiceRecord[]>([])
 
@@ -469,6 +502,27 @@ const defaultSubdomain = computed(() =>
     gameProfile.value?.id || userProfile.value?.id,
   ),
 )
+
+const regionGroups = computed(() => groupDedicatedOffersByRegion(offers.value))
+
+const selectedRegionGroup = computed(() => {
+  const selected = selectedRegionCode.value
+  if (!selected) return regionGroups.value[0]
+  return regionGroups.value.find((group) => group.regionCode === selected) || regionGroups.value[0]
+})
+
+const displayedOffers = computed(() => selectedRegionGroup.value?.offers.slice(0, 3) ?? [])
+
+watch(regionGroups, (groups) => {
+  if (!groups.length) {
+    selectedRegionCode.value = undefined
+    return
+  }
+  if (selectedRegionCode.value && groups.some((group) => group.regionCode === selectedRegionCode.value)) {
+    return
+  }
+  selectedRegionCode.value = groups.find((group) => group.available)?.regionCode || groups[0].regionCode
+}, { immediate: true })
 
 function offerMeta(offer: DedicatedRentalOffer) {
   return resolveDedicatedOfferTierMeta(offer)
@@ -500,7 +554,16 @@ function tierTitleClass(offer: DedicatedRentalOffer) {
   }
 }
 
+function isOfferAvailable(offer: DedicatedRentalOffer) {
+  return offer.availabilityStatus !== 'coming_soon'
+}
+
+function selectRegion(regionCode: string) {
+  selectedRegionCode.value = regionCode
+}
+
 function openCreateDialog(offer: DedicatedRentalOffer) {
+  if (!isOfferAvailable(offer)) return
   selectedOffer.value = offer
   createDialogError.value = undefined
   createDialogOpen.value = true
@@ -830,6 +893,23 @@ function formatDateTime(iso: string) {
 
 .plan-card__pricing {
   border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+
+.region-picker-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  background: var(--surface-bg);
+}
+
+.region-picker-card--active {
+  border-color: rgba(var(--v-theme-primary), 0.4);
+  background: rgba(var(--v-theme-primary), 0.06);
+}
+
+.plan-card--disabled {
+  opacity: 0.72;
+  cursor: default;
 }
 
 .spec-tile {

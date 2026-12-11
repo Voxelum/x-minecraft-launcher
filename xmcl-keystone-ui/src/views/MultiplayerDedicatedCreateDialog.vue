@@ -23,6 +23,9 @@
             <div class="mt-1 text-xs opacity-70">
               {{ t('dedicatedServer.createDialogTitle') }}
             </div>
+            <div class="mt-1 text-xs opacity-75">
+              {{ t('dedicatedServer.regionLabel') }}: {{ tierMeta.regionLabel }}
+            </div>
           </div>
           <v-btn
             icon="close"

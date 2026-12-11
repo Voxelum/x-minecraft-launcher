@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { DedicatedRentalServiceRecord } from '@xmcl/runtime-api'
+import type { DedicatedRentalOffer, DedicatedRentalServiceRecord } from '@xmcl/runtime-api'
 import {
   advanceDedicatedServerStep,
   formatDedicatedMoney,
   formatDedicatedServerAddress,
+  groupDedicatedOffersByRegion,
   isDedicatedServerTransitional,
   isValidDedicatedSubdomain,
   resolveDedicatedOfferTierMeta,
@@ -72,6 +73,32 @@ function makeRecord(
   }
 }
 
+function makeOffer(input: Partial<DedicatedRentalOffer> & Pick<DedicatedRentalOffer, 'offerId' | 'displayName' | 'regionCode'>): DedicatedRentalOffer {
+  return {
+    offerId: input.offerId,
+    version: input.version ?? 1,
+    displayName: input.displayName,
+    tier: input.tier,
+    description: input.description,
+    recommendedPlayers: input.recommendedPlayers,
+    provider: 'lightnode',
+    regionCode: input.regionCode,
+    regionName: input.regionName,
+    regionGroup: input.regionGroup,
+    continent: input.continent,
+    availabilityStatus: input.availabilityStatus,
+    zoneCode: input.zoneCode ?? `${input.regionCode}-a`,
+    packageCode: input.packageCode ?? `${input.offerId}-pkg`,
+    vcpu: input.vcpu ?? 2,
+    memoryGiB: input.memoryGiB ?? 4,
+    maxStorageGiB: input.maxStorageGiB ?? 10,
+    currency: input.currency ?? 'USD',
+    monthlyBaseMinor: input.monthlyBaseMinor ?? 499,
+    hourlyMinor: input.hourlyMinor ?? 25,
+    minimumSeconds: input.minimumSeconds ?? 3600,
+  }
+}
+
 describe('dedicatedRental UI helpers', () => {
   it('formats server address and ISO currency minor units', () => {
     expect(formatDedicatedServerAddress({ ip: '130.94.36.106', mcPort: 25565 })).toBe('130.94.36.106')
@@ -95,23 +122,17 @@ describe('dedicatedRental UI helpers', () => {
   })
 
   it('suggests valid default subdomains from game account names with safe fallbacks', () => {
-    // Standard ASCII username
     expect(suggestDefaultSubdomain('Ci010', 'uuid-123456')).toBe('ci010')
-    // Underscores and spaces converted to hyphens
     expect(suggestDefaultSubdomain('Steve_The_Builder 99', 'uuid-123456')).toBe('steve-the-builder-99')
-    // Purely Chinese / unsupported chars fall back deterministically
     const cjk = suggestDefaultSubdomain('我的世界玩家', 'acct-abcdef1234')
     expect(cjk).toBe('player-acctab')
     expect(isValidDedicatedSubdomain(cjk)).toBe(true)
-    // Too-short username falls back deterministically
     const shortName = suggestDefaultSubdomain('ab', 'seed-999999')
     expect(shortName).toBe('player-seed99')
     expect(isValidDedicatedSubdomain(shortName)).toBe(true)
-    // Reserved word falls back deterministically
     const reserved = suggestDefaultSubdomain('admin', 'user-xyz789')
     expect(reserved).toBe('player-userxy')
     expect(isValidDedicatedSubdomain(reserved)).toBe(true)
-    // Empty inputs still produce a valid deterministic label
     const empty = suggestDefaultSubdomain('', '')
     expect(empty).toMatch(/^player-[a-z0-9]{6}$/)
     expect(isValidDedicatedSubdomain(empty)).toBe(true)
@@ -168,10 +189,87 @@ describe('dedicatedRental UI helpers', () => {
 
     expect(
       resolveDedicatedOfferTierMeta({
-        offerId: 'dedicated-tpe-4g',
-        displayName: 'Together Custom Plan (Tokyo)',
-        regionCode: 'jp-tokyo-1',
+        offerId: 'dedicated-frankfurt-4g',
+        displayName: 'Together Camp (Frankfurt Legacy Label)',
+        regionCode: 'de-fra-1',
+        regionName: 'Frankfurt',
       }),
-    ).toEqual({ tier: 'custom', shortTitle: 'Custom Plan', regionLabel: 'Tokyo' })
+    ).toEqual({ tier: 'camp', shortTitle: 'Camp', regionLabel: 'Frankfurt' })
+  })
+
+  it('keeps single-region backward compatibility when grouping legacy offers', () => {
+    const legacyOffers: DedicatedRentalOffer[] = [
+      makeOffer({ offerId: 'camp-tpe', displayName: 'Together Camp (Taipei II)', regionCode: 'cn-taiwan-2', hourlyMinor: 20 }),
+      makeOffer({ offerId: 'lodge-tpe', displayName: 'Together Lodge (Taipei II)', regionCode: 'cn-taiwan-2', hourlyMinor: 30 }),
+      makeOffer({ offerId: 'village-tpe', displayName: 'Together Village (Taipei II)', regionCode: 'cn-taiwan-2', hourlyMinor: 40 }),
+    ]
+
+    const groups = groupDedicatedOffersByRegion(legacyOffers)
+    expect(groups).toHaveLength(1)
+    expect(groups[0]).toMatchObject({
+      regionCode: 'cn-taiwan-2',
+      regionName: 'Taipei II',
+      available: true,
+      minHourlyMinor: 20,
+      currency: 'USD',
+    })
+    expect(groups[0].offers.map((o) => o.offerId)).toEqual(['camp-tpe', 'lodge-tpe', 'village-tpe'])
+  })
+
+  it('groups multi-region offers preserving region order and canonical tier sorting', () => {
+    const regions = [
+      { code: 'cn-taiwan-2', name: 'Taipei II', group: 'East Asia', continent: 'asia', base: 20, available: true },
+      { code: 'de-fra-1', name: 'Frankfurt', group: 'Europe', continent: 'europe', base: 22, available: false },
+      { code: 'us-dc-1', name: 'Washington, D.C.', group: 'North America', continent: 'north-america', base: 24, available: true },
+      { code: 'sg-sin-1', name: 'Singapore', group: 'Southeast Asia & India', continent: 'asia', base: 23, available: true },
+      { code: 'br-sao-1', name: 'São Paulo', group: 'South America', continent: 'south-america', base: 26, available: false },
+    ] as const
+
+    const shuffledTiers = ['village', 'camp', 'lodge'] as const
+    const offers: DedicatedRentalOffer[] = []
+    for (const region of regions) {
+      for (const tier of shuffledTiers) {
+        offers.push(
+          makeOffer({
+            offerId: `${tier}-${region.code}`,
+            displayName: `Together ${tier[0].toUpperCase()}${tier.slice(1)} (${region.name})`,
+            tier,
+            regionCode: region.code,
+            regionName: region.name,
+            regionGroup: region.group,
+            continent: region.continent,
+            hourlyMinor: region.base + (tier === 'camp' ? 0 : tier === 'lodge' ? 10 : 20),
+            monthlyBaseMinor: 500 + region.base,
+            availabilityStatus: region.available ? 'available' : 'coming_soon',
+          }),
+        )
+      }
+    }
+
+    const groups = groupDedicatedOffersByRegion(offers)
+    expect(groups).toHaveLength(5)
+    expect(groups.map((g) => g.regionCode)).toEqual(regions.map((r) => r.code))
+
+    expect(groups[0]).toMatchObject({
+      regionName: 'Taipei II',
+      regionGroup: 'East Asia',
+      continent: 'asia',
+      available: true,
+      minHourlyMinor: 20,
+    })
+    expect(groups[1]).toMatchObject({
+      regionName: 'Frankfurt',
+      available: false,
+      minHourlyMinor: 22,
+    })
+    expect(groups[4]).toMatchObject({
+      regionName: 'São Paulo',
+      available: false,
+      minHourlyMinor: 26,
+    })
+
+    for (const group of groups) {
+      expect(group.offers.map((o) => o.tier)).toEqual(['camp', 'lodge', 'village'])
+    }
   })
 })

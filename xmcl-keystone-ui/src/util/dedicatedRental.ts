@@ -79,32 +79,60 @@ export interface DedicatedOfferTierMeta {
   regionLabel: string
 }
 
+export interface DedicatedOfferRegionGroup {
+  regionCode: string
+  regionName: string
+  regionGroup?: string
+  continent?: 'asia' | 'europe' | 'north-america' | 'south-america' | string
+  available: boolean
+  minHourlyMinor: number
+  currency: string
+  offers: DedicatedRentalOffer[]
+}
+
+function inferDedicatedOfferTier(
+  offer: Pick<DedicatedRentalOffer, 'offerId' | 'tier' | 'displayName'>,
+): DedicatedOfferTierMeta['tier'] {
+  const explicitTier = offer.tier
+  if (explicitTier === 'camp' || explicitTier === 'lodge' || explicitTier === 'village') {
+    return explicitTier
+  }
+
+  const normalized = `${offer.offerId} ${offer.displayName || ''}`.toLowerCase()
+  if (/\bcamp\b/.test(normalized) || normalized.includes('together-camp')) {
+    return 'camp'
+  }
+  if (/\blodge\b/.test(normalized) || normalized.includes('together-lodge')) {
+    return 'lodge'
+  }
+  if (/\bvillage\b/.test(normalized) || normalized.includes('together-village')) {
+    return 'village'
+  }
+  return 'custom'
+}
+
+const TIER_SORT_ORDER: Record<DedicatedOfferTierMeta['tier'], number> = {
+  camp: 0,
+  lodge: 1,
+  village: 2,
+  custom: 3,
+}
+
 export function resolveDedicatedOfferTierMeta(
-  offer: Pick<DedicatedRentalOffer, 'offerId' | 'tier' | 'displayName' | 'regionCode'>,
+  offer: Pick<DedicatedRentalOffer, 'offerId' | 'tier' | 'displayName' | 'regionCode' | 'regionName'>,
 ): DedicatedOfferTierMeta {
   const display = (offer.displayName || '').trim()
   const regionMatch = display.match(/\(([^)]+)\)\s*$/)
-  const regionLabel = regionMatch?.[1]?.trim() || offer.regionCode
+  const regionLabel = offer.regionName?.trim() || regionMatch?.[1]?.trim() || offer.regionCode
 
-  const explicitTier = offer.tier
-  if (explicitTier === 'camp') {
+  const tier = inferDedicatedOfferTier(offer)
+  if (tier === 'camp') {
     return { tier: 'camp', shortTitle: 'Camp', regionLabel }
   }
-  if (explicitTier === 'lodge') {
+  if (tier === 'lodge') {
     return { tier: 'lodge', shortTitle: 'Lodge', regionLabel }
   }
-  if (explicitTier === 'village') {
-    return { tier: 'village', shortTitle: 'Village', regionLabel }
-  }
-
-  const normalized = `${offer.offerId} ${display}`.toLowerCase()
-  if (/\bcamp\b/.test(normalized) || normalized.includes('together-camp')) {
-    return { tier: 'camp', shortTitle: 'Camp', regionLabel }
-  }
-  if (/\blodge\b/.test(normalized) || normalized.includes('together-lodge')) {
-    return { tier: 'lodge', shortTitle: 'Lodge', regionLabel }
-  }
-  if (/\bvillage\b/.test(normalized) || normalized.includes('together-village')) {
+  if (tier === 'village') {
     return { tier: 'village', shortTitle: 'Village', regionLabel }
   }
 
@@ -117,6 +145,78 @@ export function resolveDedicatedOfferTierMeta(
     shortTitle: stripped || offer.offerId,
     regionLabel,
   }
+}
+
+export function groupDedicatedOffersByRegion(offers: DedicatedRentalOffer[]): DedicatedOfferRegionGroup[] {
+  const grouped = new Map<string, {
+    regionCode: string
+    regionName: string
+    regionGroup?: string
+    continent?: DedicatedOfferRegionGroup['continent']
+    currency: string
+    minHourlyMinor: number
+    available: boolean
+    offers: Array<{ index: number; offer: DedicatedRentalOffer }>
+  }>()
+
+  for (let i = 0; i < offers.length; i++) {
+    const offer = offers[i]
+    const key = offer.regionCode
+    const display = (offer.displayName || '').trim()
+    const regionMatch = display.match(/\(([^)]+)\)\s*$/)
+    const inferredRegionName = offer.regionName?.trim() || regionMatch?.[1]?.trim() || offer.regionCode
+
+    const existing = grouped.get(key)
+    if (!existing) {
+      grouped.set(key, {
+        regionCode: key,
+        regionName: inferredRegionName,
+        regionGroup: offer.regionGroup,
+        continent: offer.continent,
+        currency: offer.currency,
+        minHourlyMinor: offer.hourlyMinor,
+        available: offer.availabilityStatus !== 'coming_soon',
+        offers: [{ index: i, offer }],
+      })
+      continue
+    }
+
+    if (!existing.regionName && inferredRegionName) {
+      existing.regionName = inferredRegionName
+    }
+    if (!existing.regionGroup && offer.regionGroup) {
+      existing.regionGroup = offer.regionGroup
+    }
+    if (!existing.continent && offer.continent) {
+      existing.continent = offer.continent
+    }
+    existing.minHourlyMinor = Math.min(existing.minHourlyMinor, offer.hourlyMinor)
+    existing.available = existing.available || offer.availabilityStatus !== 'coming_soon'
+    existing.offers.push({ index: i, offer })
+  }
+
+  return Array.from(grouped.values()).map((group) => {
+    const offersInTierOrder = [...group.offers]
+      .sort((a, b) => {
+        const tierA = inferDedicatedOfferTier(a.offer)
+        const tierB = inferDedicatedOfferTier(b.offer)
+        const orderDiff = TIER_SORT_ORDER[tierA] - TIER_SORT_ORDER[tierB]
+        if (orderDiff !== 0) return orderDiff
+        return a.index - b.index
+      })
+      .map((it) => it.offer)
+
+    return {
+      regionCode: group.regionCode,
+      regionName: group.regionName,
+      regionGroup: group.regionGroup,
+      continent: group.continent,
+      available: group.available,
+      minHourlyMinor: group.minHourlyMinor,
+      currency: group.currency,
+      offers: offersInTierOrder,
+    }
+  })
 }
 
 export function formatDedicatedServerAddress(

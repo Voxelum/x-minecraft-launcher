@@ -9,6 +9,10 @@ export interface DedicatedRentalOffer {
   recommendedPlayers?: string
   provider: 'lightnode'
   regionCode: string
+  regionName?: string
+  regionGroup?: string
+  continent?: 'asia' | 'europe' | 'north-america' | 'south-america' | string
+  availabilityStatus?: 'available' | 'coming_soon'
   zoneCode: string
   packageCode: string
   vcpu: number
