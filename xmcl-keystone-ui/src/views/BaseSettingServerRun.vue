@@ -321,7 +321,7 @@
             :disabled="!isServerRunning || !consoleCommand.trim()"
             @click="onSendConsoleCommand"
           >
-            {{ t('friends.send') }}
+            {{ t('minecraftFriends.send') }}
           </v-btn>
         </div>
       </section>
