@@ -1418,6 +1418,9 @@ neoForgedVersion:
 news:
   name: NEWZ
   readMore: READ MORE
+  sourceAll: ALL
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL BLOGZ
 optifineVersion:
   disable: DISABL OPTIFINE
   empty: OPTIFINE DOES NOT SUPPORT MINECWAFT {version}

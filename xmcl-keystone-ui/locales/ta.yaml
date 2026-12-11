@@ -1553,6 +1553,9 @@ neoForgedVersion:
 news:
   name: செய்திகள்
   readMore: மேலும் படிக்க
+  sourceAll: அனைத்தும்
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL வலைப்பதிவு
 optifineVersion:
   disable: Optifine முடக்கு
   empty: Optifine Minecraft {version} ஐ ஆதரிக்கவில்லை

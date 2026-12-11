@@ -1551,6 +1551,9 @@ neoForgedVersion:
 news:
   name: वृत्तान्ताः
   readMore: अधिकं पठतु
+  sourceAll: सर्वम्
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL चिट्ठा
 optifineVersion:
   disable: Optifine निष्क्रियं करोतु
   empty: Optifine माइनक्राफ्ट् {version} समर्थयति

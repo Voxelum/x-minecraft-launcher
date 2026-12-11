@@ -22,7 +22,7 @@ import { getInstanceIcon } from '@/util/favicon'
 import { injection } from '@/util/inject'
 import { useFocus, useLocalStorage } from '@vueuse/core'
 import { Instance } from '@xmcl/instance'
-import { Ref, computed, nextTick, ref } from 'vue'
+import { Ref, computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import MeProfilePanel from './MeProfilePanel.vue'
 
@@ -33,24 +33,60 @@ const { news } = useMojangNews()
 const { news: launcherNews } = useLauncherNews()
 const { getDateString } = useDateString()
 
-const allNews = computed((): LauncherNews[] => {
-  const result: LauncherNews[] = [
-    ...launcherNews.value,
-    ...news.value.map((n) => ({
+const newsSource = useLocalStorage<'all' | 'minecraft' | 'xmcl'>('meNewsSource', 'all')
+const newsCarouselIndex = ref(0)
+
+const mojangNewsItems = computed((): LauncherNews[] => {
+  return [...news.value]
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .map((n) => ({
       title: n.title,
       category: n.tag,
       date: n.date,
       description: n.text,
+      source: 'mojang' as const,
       image: {
         url: n.newsPageImage.url,
         width: n.newsPageImage.dimensions.width,
         height: n.newsPageImage.dimensions.height,
       },
       link: n.readMoreLink,
-    })),
-  ]
-  return result.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    }))
 })
+
+const hasAnyNews = computed(
+  () => launcherNews.value.length > 0 || mojangNewsItems.value.length > 0,
+)
+
+const displayedNews = computed((): LauncherNews[] => {
+  if (newsSource.value === 'minecraft') {
+    return mojangNewsItems.value.slice(0, 8)
+  }
+  if (newsSource.value === 'xmcl') {
+    return launcherNews.value.slice(0, 8)
+  }
+  const xmcl = launcherNews.value
+  const mojang = mojangNewsItems.value
+  const merged: LauncherNews[] = []
+  const maxLen = Math.max(xmcl.length, mojang.length)
+  for (let i = 0; i < maxLen && merged.length < 8; i++) {
+    if (i < xmcl.length && merged.length < 8) merged.push(xmcl[i])
+    if (i < mojang.length && merged.length < 8) merged.push(mojang[i])
+  }
+  return merged
+})
+
+watch([newsSource, () => displayedNews.value.length], () => {
+  newsCarouselIndex.value = 0
+})
+
+function formatNewsDate(item: LauncherNews): string {
+  if (item.dateLabel) return item.dateLabel
+  if (item.date && !Number.isNaN(Date.parse(item.date))) {
+    return getDateString(item.date, { dateStyle: 'medium' })
+  }
+  return item.date || ''
+}
 
 const filterKey = ref('')
 const displayNewsHeader = useLocalStorage('displayNewsHeader', true, { writeDefaults: false })
@@ -367,15 +403,33 @@ useTutorial(
     <!-- Right: News + Instances (unchanged content) -->
     <div ref="container" class="my-stuff-page h-full flex-grow overflow-auto min-w-0">
       <div class="classic-container">
-        <!-- News Section (Hero Style) -->
-        <section v-if="true && allNews.length > 0" class="news-section">
+        <section v-if="hasAnyNews" class="news-section">
           <div class="section-header">
-            <v-icon class="section-icon" color="primary">article</v-icon>
-            <h2 class="section-title">{{ t('news.name') }}</h2>
+            <div class="d-flex align-center">
+              <v-icon class="section-icon" color="primary">article</v-icon>
+              <h2 class="section-title">{{ t('news.name') }}</h2>
+            </div>
+            <v-btn-toggle
+              v-model="newsSource"
+              density="compact"
+              mandatory
+              class="grouping-controls news-source-toggle"
+            >
+              <v-btn value="all" size="small" class="news-source-btn">
+                {{ t('news.sourceAll') }}
+              </v-btn>
+              <v-btn value="minecraft" size="small" class="news-source-btn">
+                {{ t('news.sourceMinecraft') }}
+              </v-btn>
+              <v-btn value="xmcl" size="small" class="news-source-btn">
+                {{ t('news.sourceXmcl') }}
+              </v-btn>
+            </v-btn-toggle>
           </div>
 
-          <div class="news-carousel-wrapper">
+          <div v-if="displayedNews.length > 0" class="news-carousel-wrapper">
             <v-carousel
+              v-model="newsCarouselIndex"
               height="280"
               hide-delimiter-background
               show-arrows-on-hover
@@ -399,24 +453,72 @@ useTutorial(
                   @click="btnProps.onClick"
                 />
               </template>
-              <v-carousel-item v-for="(item, index) in allNews.slice(0, 8)" :key="index">
+              <v-carousel-item v-for="(item, index) in displayedNews" :key="`${item.link}-${index}`">
                 <div class="news-slide" @click="openInBrowser(item.link)">
                   <div class="news-image-wrapper">
-                    <v-img :src="item.image.url" height="280" cover class="news-image">
+                    <div
+                      v-if="item.images && item.images.length >= 2"
+                      class="news-image-grid"
+                      :class="`news-image-grid--${Math.min(item.images.length, 4)}`"
+                    >
+                      <div
+                        v-for="(imgUrl, imgIndex) in item.images.slice(0, 4)"
+                        :key="`${imgUrl}-${imgIndex}`"
+                        class="news-image-grid-cell"
+                      >
+                        <img
+                          :src="imgUrl"
+                          :alt="item.title"
+                          loading="lazy"
+                          class="news-image-grid-img"
+                        />
+                      </div>
+                    </div>
+                    <v-img
+                      v-else-if="item.image.url"
+                      :src="item.image.url"
+                      height="280"
+                      cover
+                      class="news-image"
+                    >
                       <template v-slot:placeholder>
                         <div class="d-flex align-center justify-center fill-height">
                           <v-progress-circular indeterminate color="primary"></v-progress-circular>
                         </div>
                       </template>
                     </v-img>
+                    <div v-else class="news-xmcl-cover">
+                      <div class="news-xmcl-cover-grid" />
+                      <div class="news-xmcl-cover-content">
+                        <div class="news-xmcl-badge">
+                          <v-icon size="16" color="primary">auto_stories</v-icon>
+                          <span>{{ t('news.sourceXmcl') }}</span>
+                        </div>
+                        <div class="news-xmcl-pill">
+                          <span v-if="item.categoryIcon" class="mr-1">{{ item.categoryIcon }}</span>
+                          <span>{{ item.category }}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div class="news-info">
                     <div class="news-meta">
-                      <span class="news-category">{{ item.category }}</span>
+                      <span
+                        class="news-source-tag"
+                        :class="item.source === 'xmcl' ? 'news-source-tag--xmcl' : ''"
+                      >
+                        {{
+                          item.source === 'xmcl'
+                            ? t('news.sourceXmcl')
+                            : t('news.sourceMinecraft')
+                        }}
+                      </span>
                       <span class="news-dot">•</span>
-                      <span class="news-date">{{
-                        getDateString(item.date, { dateStyle: 'medium' })
-                      }}</span>
+                      <span class="news-category">{{ item.category }}</span>
+                      <template v-if="formatNewsDate(item)">
+                        <span class="news-dot">•</span>
+                        <span class="news-date">{{ formatNewsDate(item) }}</span>
+                      </template>
                     </div>
                     <h3 class="news-title">{{ item.title }}</h3>
                     <p class="news-description">{{ item.description }}</p>
@@ -729,6 +831,149 @@ useTutorial(
 
 .news-image {
   height: 100%;
+}
+
+.news-image-grid {
+  display: grid;
+  width: 100%;
+  height: 280px;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.news-image-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+}
+
+.news-image-grid--3 {
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.news-image-grid--3 .news-image-grid-cell:first-child {
+  grid-row: 1 / span 2;
+}
+
+.news-image-grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.news-image-grid-cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.news-image-grid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-source-toggle {
+  border-radius: 8px;
+}
+
+.news-source-btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  padding-inline: 12px;
+}
+
+.news-xmcl-cover {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  padding: 28px 40px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(var(--v-theme-primary), 0.28), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(var(--v-theme-primary), 0.16), transparent 55%),
+    rgba(0, 0, 0, 0.04);
+}
+
+.dark .news-xmcl-cover {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(var(--v-theme-primary), 0.25), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(var(--v-theme-primary), 0.14), transparent 55%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.news-xmcl-cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128, 128, 128, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.news-xmcl-cover-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.news-xmcl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  background: rgba(var(--v-theme-primary), 0.14);
+  border: 1px solid rgba(var(--v-theme-primary), 0.3);
+  color: rgb(var(--v-theme-primary));
+}
+
+.news-xmcl-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.dark .news-xmcl-pill {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.news-source-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(128, 128, 128, 0.16);
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.dark .news-source-tag {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.news-source-tag--xmcl {
+  background: rgba(var(--v-theme-primary), 0.16);
+  color: rgb(var(--v-theme-primary));
 }
 
 .news-info {

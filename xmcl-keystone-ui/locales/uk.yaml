@@ -1518,6 +1518,9 @@ neoForgedVersion:
 news:
   name: Новини
   readMore: Читати далі
+  sourceAll: Усі
+  sourceMinecraft: Minecraft
+  sourceXmcl: Блог XMCL
 optifineVersion:
   disable: Вимкнути Optifine
   empty: Optifine не підтримує Minecraft {version}

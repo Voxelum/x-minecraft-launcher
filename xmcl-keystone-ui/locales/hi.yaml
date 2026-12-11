@@ -1553,6 +1553,9 @@ neoForgedVersion:
 news:
   name: समाचार
   readMore: और पढ़ें
+  sourceAll: सभी
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL ब्लॉग
 optifineVersion:
   disable: Optifine अक्षम करें
   empty: Optifine Minecraft {version} को समर्थन नहीं करता

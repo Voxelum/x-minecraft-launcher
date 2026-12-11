@@ -1409,6 +1409,9 @@ neoForgedVersion:
 news:
   name: 뉴스
   readMore: 더 읽기
+  sourceAll: 전체
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL 블로그
 optifineVersion:
   disable: Optifine 비활성화
   empty: Optifine은 마인크래프트 {version} 을(를) 지원하지 않습니다

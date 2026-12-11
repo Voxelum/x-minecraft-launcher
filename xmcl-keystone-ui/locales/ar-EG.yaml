@@ -1551,6 +1551,9 @@ neoForgedVersion:
 news:
   name: الأخبار
   readMore: اقرأ المزيد
+  sourceAll: الكل
+  sourceMinecraft: Minecraft
+  sourceXmcl: مدونة XMCL
 optifineVersion:
   disable: تعطيل Optifine
   empty: Optifine مش بتدعم ماينكرافت {version}

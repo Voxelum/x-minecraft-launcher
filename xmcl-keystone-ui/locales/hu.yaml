@@ -1461,6 +1461,9 @@ neoForgedVersion:
 news:
   name: Hírek
   readMore: Bővebben
+  sourceAll: Mind
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL Blog
 optifineVersion:
   disable: Optifine letiltása
   empty: Optifine nem támogatja a {version} verziót

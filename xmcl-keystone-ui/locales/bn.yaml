@@ -1553,6 +1553,9 @@ neoForgedVersion:
 news:
   name: সংবাদ
   readMore: আরও পড়ুন
+  sourceAll: সব
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL ব্লগ
 optifineVersion:
   disable: Optifine নিষ্ক্রিয় করুন
   empty: Optifine মাইনক্রাফট {version} সমর্থন করে না

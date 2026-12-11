@@ -88,27 +88,6 @@
             <v-icon size="20" class="text-white/40">open_in_new</v-icon>
           </div>
 
-          <!-- Reddit -->
-          <div
-            class="bp-setting-row !p-4 cursor-pointer"
-            tabindex="0"
-            role="button"
-            data-gamepad-focusable
-            @click="openUrl('https://www.reddit.com/r/XMCL/')"
-            @keydown.enter="openUrl('https://www.reddit.com/r/XMCL/')"
-          >
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-[#FF4500]/20 flex items-center justify-center">
-                <v-icon size="24" color="#FF4500">xmcl:reddit</v-icon>
-              </div>
-              <div class="flex flex-col">
-                <div class="font-bold text-sm text-white">{{ t('feedback.reddit') }}</div>
-                <div class="text-xs text-white/50">{{ t('feedback.redditDescription') }}</div>
-              </div>
-            </div>
-            <v-icon size="20" class="text-white/40">open_in_new</v-icon>
-          </div>
-
           <!-- Export Diagnostic Logs -->
           <div
             class="bp-setting-row !p-4 cursor-pointer"

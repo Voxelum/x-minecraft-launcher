@@ -1464,6 +1464,9 @@ neoForgedVersion:
 news:
   name: 最新消息
   readMore: 閱讀更多
+  sourceAll: 全部
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL 部落格
 optifineVersion:
   disable: 不使用 Optifine
   empty: Minecraft {version} 不支援 Optifine
