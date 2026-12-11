@@ -1534,7 +1534,9 @@ multiplayer:
   confirm: 確定
   connectionError: 連線錯誤
   connectionFailedHint: 無法建立連線。請檢查雙方嘅 NAT 類型是否相容。
-  connections: 使用者連線管理
+  connections: 透過 P2P 連線
+  togetherTagline: 同朋友一齊玩 Minecraft
+  p2pSettingsSubtitle: P2P 傳輸協定、中繼與本機連接埠轉發設定
   copied: 已複製！
   copy: 複製
   copyGroupToFriendHint: 讓你嘅連線夥伴使用此 ID 加入連線群組
@@ -3331,7 +3333,7 @@ dedicatedServer:
   syncModpack: "部署整合包"
   syncDone: "已同步：{remote} 個 Mod 將由雲端主機直接下載 · {bundled} 個本機設定／備援檔案已上載（{size}）。"
   syncError: "部署整合包至伺服器失敗。"
-  tabTitle: "伺服器"
+  tabTitle: "透過伺服器連線"
   title: "伺服器"
   previewBadge: "預覽"
   description: "遊玩時按需啟動雲端伺服器，停服後自動校驗並歸檔存檔、釋放主機並停止小時計費。"

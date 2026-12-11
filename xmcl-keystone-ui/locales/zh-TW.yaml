@@ -1388,7 +1388,9 @@ multiplayer:
   loginRequiredTitle: 登入以使用 P2P 多人遊戲
   complete: 完成
   confirm: 確定
-  connections: 使用者連線管理
+  connections: 透過 P2P 連線
+  togetherTagline: 和朋友一起玩 Minecraft
+  p2pSettingsSubtitle: P2P 傳輸協定、中繼與本機連接埠轉發設定
   copied: 已複製！
   copy: 複製
   copyGroupToFriendHint: 讓您的聯機夥伴使用此 ID 加入聯機群組
@@ -3333,7 +3335,7 @@ dedicatedServer:
   syncModpack: "部署整合包"
   syncDone: "已同步：{remote} 個 Mod 將由雲端主機直接下載 · {bundled} 個本機設定／備援檔案已上傳（{size}）。"
   syncError: "部署整合包到伺服器失敗。"
-  tabTitle: "伺服器"
+  tabTitle: "透過伺服器連線"
   title: "伺服器"
   previewBadge: "預覽"
   description: "遊玩時按需啟動雲端伺服器，停服後自動校驗並歸檔存檔、釋放主機並停止小時計費。"

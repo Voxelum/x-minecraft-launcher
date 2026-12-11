@@ -47,23 +47,23 @@
         v-for="service in services"
         :key="service.serviceId"
         data-testid="dedicated-server-card"
-        class="server-card surface-card-subsection theme-card pa-5"
+        class="server-card surface-card-subsection theme-card pa-4"
         :elevation="tokens.cardSubsectionElevation.value"
       >
-        <div class="flex flex-wrap items-start justify-between gap-4">
+        <!-- Row 1: Identity, Status & Primary Action -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <!-- Title & Status -->
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-lg font-semibold my-0">{{ service.name }}</h3>
-              <v-chip size="small" :color="stageColor(service)" variant="tonal">
+              <h3 class="text-base font-semibold my-0 truncate">{{ service.name }}</h3>
+              <v-chip size="x-small" :color="stageColor(service)" variant="tonal" class="font-medium">
                 <v-progress-circular
                   v-if="isTransitional(service)"
                   indeterminate
-                  size="12"
+                  size="11"
                   width="2"
                   class="mr-1.5"
                 />
-                <v-icon v-else start size="small">{{ stageIcon(service) }}</v-icon>
+                <v-icon v-else start size="13">{{ stageIcon(service) }}</v-icon>
                 {{ stageLabel(service) }}
               </v-chip>
               <v-chip
@@ -74,189 +74,49 @@
               >
                 {{ offerMeta(service.offer).shortTitle }}
               </v-chip>
-              <v-chip size="x-small" variant="tonal">
-                {{ t('dedicatedServer.generation', { count: service.generation }) }}
-              </v-chip>
             </div>
 
-            <!-- Spec badges & hourly rate -->
-            <div class="mt-2.5 flex flex-wrap items-center gap-2">
-              <div class="spec-badge">
-                <v-icon size="14" :color="tierColor(service.offer)">speed</v-icon>
-                <span class="spec-badge__label">{{ t('dedicatedServer.cpuLabel') }}</span>
-                <span class="spec-badge__value">{{ service.offer.vcpu }} vCPU</span>
-              </div>
-              <div class="spec-badge">
-                <v-icon size="14" :color="tierColor(service.offer)">memory</v-icon>
-                <span class="spec-badge__label">{{ t('dedicatedServer.memoryLabel') }}</span>
-                <span class="spec-badge__value">{{ service.offer.memoryGiB }} GiB</span>
-              </div>
-              <span class="text-xs opacity-65">
-                {{ offerMeta(service.offer).regionLabel }} ·
-                {{ formatMoney(service.offer.currency, service.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
-              </span>
-            </div>
-
-            <div class="mt-2.5 text-sm opacity-80">
-              {{ stageHint(service) }}
-            </div>
-
-            <!-- Connection Address / IP Panel (always visible for allocated servers) -->
-            <div
-              class="address-panel mt-3.5 rounded-xl px-3.5 py-3"
-              data-testid="dedicated-server-address-panel"
-            >
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 text-xs font-medium opacity-70">
-                  <v-icon size="14" color="primary">public</v-icon>
-                  <span>{{ t('dedicatedServer.connectionAddressLabel') }}</span>
-                </div>
-                <v-btn
-                  v-if="editingSubdomainServiceId !== service.serviceId"
-                  size="x-small"
-                  variant="text"
-                  prepend-icon="edit"
-                  data-testid="dedicated-server-edit-subdomain-btn"
-                  @click="startEditSubdomain(service)"
-                >
-                  {{ service.hostname ? t('dedicatedServer.subdomainEdit') : t('dedicatedServer.subdomainSet') }}
-                </v-btn>
-              </div>
-
-              <div
-                v-if="editingSubdomainServiceId === service.serviceId"
-                class="mt-2 flex max-w-lg flex-wrap items-center gap-2"
-              >
-                <v-text-field
-                  v-model="editingSubdomainValue"
-                  density="compact"
-                  hide-details
-                  variant="outlined"
-                  maxlength="32"
-                  :suffix="`.${dnsBaseDomain}`"
-                  :placeholder="t('dedicatedServer.subdomainPlaceholder')"
-                  :disabled="savingSubdomainServiceId === service.serviceId"
-                  data-testid="dedicated-server-subdomain-input"
-                  @keyup.enter="saveSubdomain(service)"
-                />
-                <v-btn
-                  size="small"
-                  color="primary"
-                  :loading="savingSubdomainServiceId === service.serviceId"
-                  data-testid="dedicated-server-subdomain-save"
-                  @click="saveSubdomain(service)"
-                >
-                  {{ t('dedicatedServer.subdomainSave') }}
-                </v-btn>
-                <v-btn
-                  size="small"
-                  variant="text"
-                  :disabled="savingSubdomainServiceId === service.serviceId"
-                  @click="cancelEditSubdomain"
-                >
-                  {{ t('dedicatedServer.subdomainCancel') }}
-                </v-btn>
-              </div>
-
-              <div v-else class="mt-2 flex flex-wrap items-center gap-2.5">
-                <AppCopyChip
-                  v-if="primaryAddress(service)"
-                  :value="primaryAddress(service)"
-                  large
-                  label
-                  data-testid="dedicated-server-address-chip"
-                />
-                <span
-                  v-else
-                  class="text-xs opacity-60"
-                >
-                  {{ t('dedicatedServer.addressPendingHint') }}
+            <!-- Concise single-line spec summary -->
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs opacity-70">
+              <span>{{ service.offer.vcpu }} vCPU · {{ service.offer.memoryGiB }} GiB</span>
+              <span class="opacity-40">·</span>
+              <span>{{ offerMeta(service.offer).regionLabel }}</span>
+              <span class="opacity-40">·</span>
+              <span>{{ formatMoney(service.offer.currency, service.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}</span>
+              <template v-if="service.modpack">
+                <span class="opacity-40">·</span>
+                <span class="font-medium text-primary">
+                  MC {{ service.modpack.minecraftVersion }} {{ service.modpack.loader.kind }}
                 </span>
-
-                <div
-                  v-if="service.activeAllocation?.ip"
-                  class="flex items-center gap-1.5 text-xs opacity-75"
-                >
-                  <span class="opacity-70">{{ t('dedicatedServer.directIpShort') }}</span>
-                  <AppCopyChip
-                    :value="rawIpAddress(service)"
-                    label
-                    data-testid="dedicated-server-ip-chip"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <!-- Modpack chips -->
-            <div v-if="service.modpack" class="mt-3 flex flex-wrap gap-1.5">
-              <v-chip size="x-small" color="primary" variant="tonal">
-                MC {{ service.modpack.minecraftVersion }} · {{ service.modpack.loader.kind }}
-                {{ service.modpack.loader.version ?? '' }}
-              </v-chip>
-              <v-chip
-                v-if="service.modpack.remoteMods.length"
-                size="x-small"
-                variant="tonal"
-              >
-                {{ t('dedicatedServer.remoteModsCount', { count: service.modpack.remoteMods.length }) }}
-              </v-chip>
-              <v-chip
-                v-if="service.modpack.bundleSizeBytes"
-                size="x-small"
-                variant="tonal"
-              >
-                {{ t('dedicatedServer.bundleSize', { size: formatBytes(service.modpack.bundleSizeBytes) }) }}
-              </v-chip>
-            </div>
-
-            <!-- Instance link & Snapshot footer -->
-            <div class="mt-3 flex flex-wrap items-center gap-3">
-              <v-btn
-                v-if="boundInstance(service)"
-                size="small"
-                variant="tonal"
-                color="primary"
-                prepend-icon="tune"
-                data-testid="dedicated-server-open-instance"
-                @click="openInstanceServerSettings(boundInstance(service)!.path)"
-              >
-                {{ t('dedicatedServer.openInstance', { name: boundInstance(service)!.name || boundInstance(service)!.runtime.minecraft }) }}
-              </v-btn>
-              <v-btn
-                v-else
-                size="small"
-                variant="text"
-                prepend-icon="tune"
-                data-testid="dedicated-server-configure-instance"
-                @click="openInstanceServerSettings()"
-              >
-                {{ t('dedicatedServer.configureInInstance') }}
-              </v-btn>
-
-              <span class="text-xs opacity-65">
-                <template v-if="service.canonical">
-                  {{
-                    t('dedicatedServer.lastSaved', {
-                      size: formatBytes(service.canonical.sizeBytes),
-                      time: formatDateTime(service.canonical.committedAt),
-                    })
-                  }}
-                </template>
-                <template v-else>{{ t('dedicatedServer.noSnapshotYet') }}</template>
-              </span>
-            </div>
-
-            <div
-              v-if="service.activeAllocation?.lastError"
-              class="mt-2 text-xs text-error"
-            >
-              {{ service.activeAllocation.lastError }}
+              </template>
             </div>
           </div>
 
           <div class="flex shrink-0 items-center gap-2">
             <v-btn
+              v-if="boundInstance(service)"
+              size="small"
+              variant="tonal"
+              prepend-icon="tune"
+              data-testid="dedicated-server-open-instance"
+              @click="openInstanceServerSettings(boundInstance(service)!.path)"
+            >
+              {{ boundInstance(service)!.name || boundInstance(service)!.runtime.minecraft }}
+            </v-btn>
+            <v-btn
+              v-else
+              size="small"
+              variant="text"
+              prepend-icon="tune"
+              data-testid="dedicated-server-configure-instance"
+              @click="openInstanceServerSettings()"
+            >
+              {{ t('dedicatedServer.configureInInstance') }}
+            </v-btn>
+
+            <v-btn
               v-if="canStart(service)"
+              size="small"
               color="primary"
               prepend-icon="play_arrow"
               :loading="busyServiceId === service.serviceId"
@@ -266,6 +126,7 @@
             </v-btn>
             <v-btn
               v-if="canStop(service)"
+              size="small"
               color="warning"
               variant="tonal"
               prepend-icon="stop"
@@ -275,6 +136,107 @@
               {{ t('dedicatedServer.stop') }}
             </v-btn>
           </div>
+        </div>
+
+        <!-- Transitional progress hint (only when actively booting/stopping) -->
+        <div v-if="isTransitional(service)" class="mt-2.5 text-xs opacity-75">
+          {{ stageHint(service) }}
+        </div>
+
+        <!-- Row 2: Compact Connection Address Bar -->
+        <div
+          class="address-panel mt-3 rounded-lg px-3 py-2"
+          data-testid="dedicated-server-address-panel"
+        >
+          <div
+            v-if="editingSubdomainServiceId === service.serviceId"
+            class="flex flex-wrap items-center gap-2"
+          >
+            <v-text-field
+              v-model="editingSubdomainValue"
+              class="max-w-sm flex-1"
+              density="compact"
+              hide-details
+              variant="outlined"
+              maxlength="32"
+              :suffix="`.${dnsBaseDomain}`"
+              :placeholder="t('dedicatedServer.subdomainPlaceholder')"
+              :disabled="savingSubdomainServiceId === service.serviceId"
+              data-testid="dedicated-server-subdomain-input"
+              @keyup.enter="saveSubdomain(service)"
+            />
+            <v-btn
+              size="small"
+              color="primary"
+              :loading="savingSubdomainServiceId === service.serviceId"
+              data-testid="dedicated-server-subdomain-save"
+              @click="saveSubdomain(service)"
+            >
+              {{ t('dedicatedServer.subdomainSave') }}
+            </v-btn>
+            <v-btn
+              size="small"
+              variant="text"
+              :disabled="savingSubdomainServiceId === service.serviceId"
+              @click="cancelEditSubdomain"
+            >
+              {{ t('dedicatedServer.subdomainCancel') }}
+            </v-btn>
+          </div>
+
+          <div v-else class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <v-icon size="15" color="primary" class="opacity-80">public</v-icon>
+              <AppCopyChip
+                v-if="primaryAddress(service)"
+                :value="primaryAddress(service)"
+                label
+                data-testid="dedicated-server-address-chip"
+              />
+              <span v-else class="text-xs opacity-60">
+                {{ t('dedicatedServer.addressPendingHint') }}
+              </span>
+
+              <div
+                v-if="service.activeAllocation?.ip && service.hostname"
+                class="flex items-center gap-1 text-xs opacity-70"
+              >
+                <span>{{ t('dedicatedServer.directIpShort') }}</span>
+                <AppCopyChip
+                  :value="rawIpAddress(service)"
+                  label
+                  data-testid="dedicated-server-ip-chip"
+                />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <span v-if="service.canonical" class="text-[11px] opacity-55 hidden sm:inline">
+                {{
+                  t('dedicatedServer.lastSaved', {
+                    size: formatBytes(service.canonical.sizeBytes),
+                    time: formatDateTime(service.canonical.committedAt),
+                  })
+                }}
+              </span>
+              <v-btn
+                size="x-small"
+                variant="text"
+                prepend-icon="edit"
+                data-testid="dedicated-server-edit-subdomain-btn"
+                @click="startEditSubdomain(service)"
+              >
+                {{ service.hostname ? t('dedicatedServer.subdomainEdit') : t('dedicatedServer.subdomainSet') }}
+              </v-btn>
+            </div>
+          </div>
+        </div>
+
+        <div
+          v-if="service.activeAllocation?.lastError"
+          class="mt-2 text-xs text-error"
+        >
+          {{ service.activeAllocation.lastError }}
         </div>
       </v-card>
     </div>

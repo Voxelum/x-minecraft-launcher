@@ -1534,6 +1534,8 @@ multiplayer:
   manualConnect: 手动连接
   name: 跨局域网联机
   togetherName: Minecraft Together
+  togetherTagline: 和朋友一起玩 Minecraft
+  p2pSettingsSubtitle: P2P 传输协议、中继与本地端口转发设置
   togetherSupportHint: 如果联机无法正常工作，请加入 Discord 联系开发团队，我们会帮助您解决问题。
   trial:
     active: 试用中
@@ -3368,7 +3370,7 @@ dedicatedServer:
   syncModpack: "部署整合包"
   syncDone: "已同步：{remote} 个 Mod 将由云主机直拉 · {bundled} 个本地配置/兜底文件已上传（{size}）。"
   syncError: "部署整合包到服务器失败。"
-  tabTitle: "服务器"
+  tabTitle: "通过服务器联机"
   title: "服务器"
   previewBadge: "预览"
   description: "游玩时按需启动云端服务器，停服后自动校验并归档存档、释放主机并停止小时计费。"

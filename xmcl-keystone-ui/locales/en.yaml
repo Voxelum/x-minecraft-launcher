@@ -1487,7 +1487,9 @@ multiplayer:
   connectionFailedHint: Unable to establish connection. Check if both peers have compatible NAT types.
   connectionTogetherWarning: A room member has been unable to connect to you for a while. Try XMCL Together to improve connectivity for everyone in the room. Only the room master needs Together.
   connectedToMaster: Connected to the room master
-  connections: Connections
+  connections: Play via P2P
+  togetherTagline: Play Minecraft with friends
+  p2pSettingsSubtitle: WebRTC transport, relay, and local port forwarding
   copied: Copied!
   copy: Copy
   copyGroupToFriendHint: Let your friends join the group with this id
@@ -3281,7 +3283,7 @@ dedicatedServer:
   syncModpack: "Deploy Modpack"
   syncDone: "Synced: {remote} CDN mods (downloaded by server) · {bundled} bundled files ({size})."
   syncError: "Failed to deploy modpack to server."
-  tabTitle: "Servers"
+  tabTitle: "Play via Server"
   title: "Servers"
   previewBadge: "Preview"
   description: "Provision a cloud server when your group plays, then stop to snapshot the world and pause hourly billing."

@@ -99,7 +99,12 @@ function inferDedicatedOfferTier(
   }
 
   const normalized = `${offer.offerId} ${offer.displayName || ''}`.toLowerCase()
-  if (/\bcamp\b/.test(normalized) || normalized.includes('together-camp')) {
+  if (
+    /\bcamp\b/.test(normalized)
+    || normalized.includes('together-camp')
+    || normalized.includes('dedicated-tpe-4g')
+    || /\b2\s*vcpu\b.*\b4\s*gib\b/.test(normalized)
+  ) {
     return 'camp'
   }
   if (/\blodge\b/.test(normalized) || normalized.includes('together-lodge')) {

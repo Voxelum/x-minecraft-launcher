@@ -16,7 +16,9 @@
 
               <div>
                 <div class="text-subtitle-1 font-weight-bold">Together</div>
-                <div class="text-caption text-medium-emphasis">P2P Workspace</div>
+                <div class="text-caption text-medium-emphasis">
+                  {{ t('multiplayer.togetherTagline') }}
+                </div>
               </div>
             </div>
 
@@ -31,13 +33,6 @@
               @click="section = 'connections'"
             />
             <v-list-item
-              data-testid="multiplayer-nav-shared-profiles"
-              :active="section === 'shared-profiles'"
-              prepend-icon="folder_shared"
-              :title="t('shareProfile.togetherTabTitle')"
-              @click="section = 'shared-profiles'"
-            />
-            <v-list-item
               v-if="showDedicatedServersTab"
               data-testid="multiplayer-nav-dedicated-servers"
               :active="section === 'dedicated-servers'"
@@ -46,10 +41,11 @@
               @click="section = 'dedicated-servers'"
             />
             <v-list-item
-              :active="section === 'settings'"
-              prepend-icon="tune"
-              :title="t('setting.name', 2)"
-              @click="section = 'settings'"
+              data-testid="multiplayer-nav-shared-profiles"
+              :active="section === 'shared-profiles'"
+              prepend-icon="folder_shared"
+              :title="t('shareProfile.togetherTabTitle')"
+              @click="section = 'shared-profiles'"
             />
             <v-list-item
               :active="section === 'billing'"
@@ -341,6 +337,14 @@
                 />
               </v-list>
             </v-menu>
+            <v-btn
+              variant="tonal"
+              prepend-icon="tune"
+              data-testid="multiplayer-p2p-settings-btn"
+              @click="p2pSettingsOpen = true"
+            >
+              {{ t('setting.name', 2) }}
+            </v-btn>
           </div>
         </div>
 
@@ -569,15 +573,57 @@
           />
         </template>
 
-        <template v-else-if="section === 'settings'">
-          <div class="panel-heading">
+        <MultiplayerSharedProfiles v-else-if="section === 'shared-profiles'" />
+
+        <MultiplayerDedicatedServers
+          v-else-if="section === 'dedicated-servers' && showDedicatedServersTab"
+          @balance-changed="refreshTogether"
+          @services-updated="dedicatedServices = $event"
+        />
+
+        <MultiplayerBilling
+          v-else
+          class="multiplayer-billing !p-0"
+          :overview="togetherOverview"
+          :order="togetherOrder"
+          :loading="togetherLoading"
+          :error="togetherError"
+          :dedicated-services="dedicatedServices"
+          :show-dedicated-servers="showDedicatedServersTab"
+          show-navigation
+          @refresh="refreshTogether"
+          @claim-trial="claimTogetherTrial"
+          @top-up="createTogetherTopUp"
+          @subscribe="subscribeTogether"
+          @cancel="cancelTogether"
+          @navigate="section = $event"
+        />
+      </section>
+    </div>
+
+    <MultiplayerDialogInitiate embedded />
+    <MultiplayerDialogReceive embedded />
+    <v-dialog v-model="p2pSettingsOpen" max-width="640" scrollable>
+      <v-card data-testid="multiplayer-p2p-settings-dialog">
+        <v-card-item>
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <h2 class="text-h6 font-weight-bold my-0">{{ t('setting.name', 2) }}</h2>
+              <div class="text-h6 font-weight-bold">{{ t('setting.name', 2) }}</div>
               <div class="text-body-2 text-medium-emphasis">
-                WebRTC transport and local port forwarding
+                {{ t('multiplayer.p2pSettingsSubtitle') }}
               </div>
             </div>
+            <v-btn
+              icon="close"
+              variant="text"
+              size="small"
+              :aria-label="t('shared.close')"
+              @click="p2pSettingsOpen = false"
+            />
           </div>
+        </v-card-item>
+        <v-divider />
+        <v-card-text class="pa-4">
           <div class="settings-list">
             <SettingItemSelect
               v-model="multiplayerTransport"
@@ -668,38 +714,9 @@
               />
             </div>
           </div>
-        </template>
-
-        <MultiplayerSharedProfiles v-else-if="section === 'shared-profiles'" />
-
-        <MultiplayerDedicatedServers
-          v-else-if="section === 'dedicated-servers' && showDedicatedServersTab"
-          @balance-changed="refreshTogether"
-          @services-updated="dedicatedServices = $event"
-        />
-
-        <MultiplayerBilling
-          v-else
-          class="multiplayer-billing !p-0"
-          :overview="togetherOverview"
-          :order="togetherOrder"
-          :loading="togetherLoading"
-          :error="togetherError"
-          :dedicated-services="dedicatedServices"
-          :show-dedicated-servers="showDedicatedServersTab"
-          show-navigation
-          @refresh="refreshTogether"
-          @claim-trial="claimTogetherTrial"
-          @top-up="createTogetherTopUp"
-          @subscribe="subscribeTogether"
-          @cancel="cancelTogether"
-          @navigate="section = $event"
-        />
-      </section>
-    </div>
-
-    <MultiplayerDialogInitiate embedded />
-    <MultiplayerDialogReceive embedded />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
     <SimpleDialog
       v-model="deleteModel"
       :title="t('multiplayer.disconnected')"
@@ -787,10 +804,10 @@ import MultiplayerSharedProfiles from './MultiplayerSharedProfiles.vue'
 
 type MultiplayerSection =
   | 'connections'
-  | 'shared-profiles'
   | 'dedicated-servers'
-  | 'settings'
+  | 'shared-profiles'
   | 'billing'
+const p2pSettingsOpen = ref(false)
 const flights = inject(kFlights, {})
 const showDedicatedServersTab = computed(
   () =>
@@ -803,21 +820,27 @@ function resolveSectionFromQuery(value: unknown): MultiplayerSection | undefined
     value === 'connections' ||
     value === 'shared-profiles' ||
     (value === 'dedicated-servers' && showDedicatedServersTab.value) ||
-    value === 'settings' ||
     value === 'billing'
   ) {
     return value
+  }
+  if (value === 'settings') {
+    return 'connections'
   }
   return undefined
 }
 const section = ref<MultiplayerSection>(
   resolveSectionFromQuery(route.query.section ?? route.query.tab) ?? 'connections',
 )
+if ((route.query.section ?? route.query.tab) === 'settings') {
+  p2pSettingsOpen.value = true
+}
 watch(
   () => route.query.section ?? route.query.tab,
   (tab) => {
     const next = resolveSectionFromQuery(tab)
     if (next) section.value = next
+    if (tab === 'settings') p2pSettingsOpen.value = true
   },
 )
 const { t, locale } = useI18n()
