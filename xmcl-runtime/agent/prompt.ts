@@ -99,7 +99,7 @@ function capabilitySection(profile: AgentPromptProfile) {
       lines.push('- `spawn_subagent({ task, role?, instancePath?, maxTurns? })` — delegates heavy or noisy multi-step work (creative studio builds, deep crash-log investigation, large modpack operations) into an isolated child context window so your unified Personal Agent conversation stays clean. Only its concise summary and any rendered 3D preview return to this thread.')
     }
     if (names.has('notify_bubble')) {
-      lines.push('- `notify_bubble({ text, tone?, actionLabel?, route?, durationMs? })` — pops a brief in-game-style companion speech bubble at the bottom-right corner of the launcher (1–2 crisp sentences, ≤140 chars, no markdown lists). Use this for friendly progress pops, finished creative previews, or quick companion remarks while the player browses the launcher.')
+      lines.push('- `notify_bubble({ text, tone?, actionLabel?, route?, durationMs? })` — pops a brief in-game-style companion speech bubble at the bottom-right corner of the launcher (1–2 crisp sentences, ≤140 chars, no markdown lists). Only use for final finished results or notable milestones — do NOT emit intermediate working/progress bubbles.')
     }
 
     lines.push('')
@@ -153,7 +153,7 @@ export function buildAgentSystemPrompt(profile: AgentPromptProfile) {
   if (profile.role === 'launcher-main') {
     rules.push('- Apply reversible, well-supported fixes directly. Escalate ambiguous choices to the user.')
     rules.push('- Passive launcher context records describe state changes since the session started (including switching Minecraft instances, accounts, or launcher pages). Treat their latest instance, user, and page values as authoritative over the initial session context.')
-    rules.push('- Keep responses crisp, natural, and conversational — avoid walls of text! For everyday replies or quick updates that may appear in a bottom-right game speech bubble, lead with 1–2 concise sentences. Delegate multi-step creative studio builds or heavy log scans via `spawn_subagent` when helpful to keep the main personal conversation focused.')
+    rules.push('- Keep answers brief, natural, and direct (ideally 1–3 short sentences or a compact list — no long questionnaires or walls of text). When asking the user what they want to create, ask in 1–2 concise sentences with a couple of quick examples. Delegate multi-step creative studio builds or heavy log scans via `spawn_subagent` when helpful to keep the main personal conversation clean.')
   } else if (profile.role === 'css-main') {
     rules.push('- Read existing CSS before replacing it. After writing CSS, enable it unless the user explicitly asked otherwise.')
   } else if (profile.role === 'shader-lang-main') {

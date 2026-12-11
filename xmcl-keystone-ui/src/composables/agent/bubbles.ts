@@ -4,8 +4,12 @@ import { readonly, ref } from 'vue'
 export interface ActiveAgentBubble extends AgentBubblePayload {
   /** Remaining duration timer id for auto-fade */
   timerId?: ReturnType<typeof setTimeout>
-  /** Whether auto-fade is currently paused (hovered or user is composing quick reply) */
+  /** Whether auto-fade is currently paused (hovered) */
   paused?: boolean
+  /** Timestamp when the current auto-fade timer started (for gradual opacity decay) */
+  fadeStartedAt: number
+  /** Duration of the current auto-fade cycle in ms */
+  fadeDurationMs: number
 }
 
 const MAX_VISIBLE_BUBBLES = 4
@@ -19,9 +23,12 @@ function scheduleDismiss(id: string, durationMs: number) {
   const item = bubbles.value.find(b => b.id === id)
   if (!item || item.paused) return
   if (item.timerId) clearTimeout(item.timerId)
+  const effectiveDuration = Math.max(2000, durationMs)
+  item.fadeStartedAt = Date.now()
+  item.fadeDurationMs = effectiveDuration
   item.timerId = setTimeout(() => {
     dismissAgentBubble(id)
-  }, Math.max(2000, durationMs))
+  }, effectiveDuration)
 }
 
 export function pushAgentBubble(payload: Omit<AgentBubblePayload, 'id' | 'timestamp'> & { id?: string; timestamp?: number }) {
@@ -29,6 +36,7 @@ export function pushAgentBubble(payload: Omit<AgentBubblePayload, 'id' | 'timest
   if (!text) return
   const id = payload.id || `bubble-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
   const durationMs = payload.durationMs ?? DEFAULT_BUBBLE_DURATION_MS
+  const now = payload.timestamp ?? Date.now()
 
   // Replace if identical id already exists
   const existingIdx = bubbles.value.findIndex(b => b.id === id)
@@ -44,7 +52,9 @@ export function pushAgentBubble(payload: Omit<AgentBubblePayload, 'id' | 'timest
     text,
     tone: payload.tone ?? 'chat',
     durationMs,
-    timestamp: payload.timestamp ?? Date.now(),
+    timestamp: now,
+    fadeStartedAt: now,
+    fadeDurationMs: Math.max(2000, durationMs),
   }
 
   // Push newest to the bottom of the stack; older bubbles are pushed upward
@@ -81,7 +91,7 @@ export function resumeAgentBubble(id: string) {
   scheduleDismiss(id, Math.min(item.durationMs ?? DEFAULT_BUBBLE_DURATION_MS, 4500))
 }
 
-/** Pin all bubbles (e.g. while typing in the quick-reply box or waiting for a reply). */
+/** Pin all bubbles (e.g. while hovered or actively typing in the quick-reply box). */
 export function setAgentBubbleStackPinned(pinned: boolean) {
   stackPinned.value = pinned
   if (pinned) {

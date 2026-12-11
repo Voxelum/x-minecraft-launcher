@@ -44,7 +44,7 @@
             variant="tonal"
             prepend-icon="auto_awesome"
             data-testid="resourcepack-empty-ai-btn"
-            @click="openAgentChat({ prompt: t('agent.createResourcePackPrompt'), kind: 'common' })"
+            @click="sendAgentBubblePrompt(t('agent.createResourcePackPrompt'))"
           >
             {{ t('agent.createResourcePackCta') }}
           </v-btn>
@@ -83,7 +83,9 @@
             @check-upgrade="refresh({ skipVersion: false, policy: upgradePolicy as any })"
             @upgrade="upgrade"
           />
-          <div class="px-3 pt-2">
+        </template>
+        <template #local-footer>
+          <div class="px-1">
             <AgentCreativeEntryCard
               compact
               icon="palette"
@@ -232,7 +234,7 @@ import { injection } from '@/util/inject'
 import { ProjectEntry, ProjectFile } from '@/util/search'
 import { ContextMenuItem } from '@/composables/contextMenu'
 import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
-import { useAgentChatOpen } from '@/composables/agentChat'
+import { useAgentBubblePrompt } from '@/composables/agent'
 import { useDialog } from '@/composables/dialog'
 import { flattenVisibleModGroups } from '@/util/modGroupFilter'
 import { InstanceResourcePacksServiceKey } from '@xmcl/runtime-api'
@@ -378,7 +380,7 @@ onUnmounted(() => {
 
 // Presence
 const { t } = useI18n()
-const { open: openAgentChat } = useAgentChatOpen()
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
 const resourcePackAiSuggestions = computed(() => [
   { label: t('agent.createResourcePackChipModel'), prompt: t('agent.createResourcePackModelPrompt') },
   { label: t('agent.createResourcePackChipRetexture'), prompt: t('agent.createResourcePackRetexturePrompt') },

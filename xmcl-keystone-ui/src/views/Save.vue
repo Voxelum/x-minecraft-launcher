@@ -24,7 +24,7 @@
             variant="tonal"
             prepend-icon="auto_awesome"
             data-testid="save-empty-ai-btn"
-            @click="openAgentChat({ prompt: t('agent.createDatapackPrompt'), kind: 'common' })"
+            @click="sendAgentBubblePrompt(t('agent.createDatapackPrompt'))"
           >
             {{ t('agent.createDatapackCta') }}
           </v-btn>
@@ -56,7 +56,9 @@
       >
         <template #local>
           <LinkSharedFolderSetting domain="saves" @changed="revalidate" />
-          <div class="px-3 pt-2">
+        </template>
+        <template #local-footer>
+          <div class="px-1">
             <AgentCreativeEntryCard
               compact
               icon="extension"
@@ -244,7 +246,7 @@ import LinkSharedFolderSetting from '@/components/LinkSharedFolderSetting.vue'
 import MarketProjectDetailCurseforge from '@/components/MarketProjectDetailCurseforge.vue'
 import MarketProjectDetailModrinth from '@/components/MarketProjectDetailModrinth.vue'
 import { useService } from '@/composables'
-import { useAgentChatOpen } from '@/composables/agentChat'
+import { useAgentBubblePrompt } from '@/composables/agent'
 import { useLocalStorage } from '@vueuse/core'
 import { ContextMenuItem } from '@/composables/contextMenu'
 import { CurseforgeBuiltinClassId } from '@/composables/curseforge'
@@ -508,7 +510,7 @@ const onImportDatapack = async ({ save, paths }: { save: InstanceSaveFile; paths
 }
 
 const { t } = useI18n()
-const { open: openAgentChat } = useAgentChatOpen()
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
 const datapackAiSuggestions = computed(() => [
   { label: t('agent.createDatapackChipItem'), prompt: t('agent.createDatapackItemPrompt') },
   { label: t('agent.createDatapackChipStructure'), prompt: t('agent.createDatapackStructurePrompt') },

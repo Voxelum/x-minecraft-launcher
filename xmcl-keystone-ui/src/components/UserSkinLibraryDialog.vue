@@ -413,7 +413,7 @@
 import AgentCreativeEntryCard from '@/components/AgentCreativeEntryCard.vue'
 import SkinView from '@/components/SkinView.vue'
 import UserSkinCard from '@/components/UserSkinCard.vue'
-import { useAgentChatOpen } from '@/composables/agentChat'
+import { useAgentBubblePrompt } from '@/composables/agent'
 import { getDropFilePaths } from '@/composables/dropHandler'
 import { useLocaleError } from '@/composables/error'
 import { useNotifier } from '@/composables/notifier'
@@ -441,7 +441,7 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { notify } = useNotifier()
 const toLocaleError = useLocaleError()
-const { open: openAgentChat } = useAgentChatOpen()
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
 
 const skinAiSuggestions = computed(() => [
   { label: t('agent.createSkinChipNew'), prompt: t('agent.createSkinPrompt') },
@@ -450,7 +450,7 @@ const skinAiSuggestions = computed(() => [
 
 function openAiSkinCreator(promptText = t('agent.createSkinPrompt')) {
   emit('update:modelValue', false)
-  openAgentChat({ prompt: promptText, kind: 'common' })
+  void sendAgentBubblePrompt(promptText)
 }
 const {
   customSkins,

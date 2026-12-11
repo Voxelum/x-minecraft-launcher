@@ -1042,7 +1042,7 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
     definitions.push({
       name: 'notify_bubble',
       description:
-        'Pop a brief in-game-style companion speech bubble at the bottom-right corner of the launcher (1–2 short sentences max, <= 140 chars). Use for quick status updates, milestones, or friendly remarks while the player browses the launcher; keep long explanations in the chat transcript.',
+        'Pop a brief in-game-style companion speech bubble at the bottom-right corner of the launcher (1–2 short sentences max, <= 140 chars). Only use for final outcomes or key milestones — do not emit intermediate thinking/progress bubbles; the final assistant reply automatically appears as a bubble when chat is closed.',
       parameters: {
         type: 'object',
         properties: {

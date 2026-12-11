@@ -42,7 +42,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useAgentChatOpen } from '@/composables/agentChat'
+import { useAgentBubblePrompt } from '@/composables/agent'
 
 export interface AiCreateSuggestion {
   label: string
@@ -68,11 +68,11 @@ const emit = defineEmits<{
   (e: 'before-open'): void
 }>()
 
-const { open: openAgentChat } = useAgentChatOpen()
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
 
 function trigger(promptText: string) {
   emit('before-open')
-  openAgentChat({ prompt: promptText, kind: 'common' })
+  void sendAgentBubblePrompt(promptText)
 }
 </script>
 

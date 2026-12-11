@@ -331,7 +331,7 @@ import UserAccountSwitcher from '@/components/UserAccountSwitcher.vue'
 import UserSkin from '@/components/UserSkin.vue'
 import UserSkinLibraryDialog from '@/components/UserSkinLibraryDialog.vue'
 import { useService } from '@/composables'
-import { useAgentChatOpen } from '@/composables/agentChat'
+import { useAgentBubblePrompt } from '@/composables/agent'
 import { useDialog } from '@/composables/dialog'
 import { kMinecraftFriends } from '@/composables/minecraftFriends'
 import { kUserContext } from '@/composables/user'
@@ -366,10 +366,10 @@ provide(UserSkinModel, skinModel)
 const { canUploadSkin } = skinModel
 
 const isSkinLibraryOpen = ref(false)
-const { open: openAgentChat } = useAgentChatOpen()
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
 
 function openAiSkinStudio() {
-  openAgentChat({ prompt: t('agent.createSkinPrompt'), kind: 'common' })
+  void sendAgentBubblePrompt(t('agent.createSkinPrompt'))
 }
 
 const capes = computed(() => gameProfile.value?.capes ?? [])

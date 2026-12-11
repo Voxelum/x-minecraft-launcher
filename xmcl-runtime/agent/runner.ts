@@ -580,9 +580,8 @@ export class AgentRunManager {
         emit({ type: 'error', error: errMsg, state: 'failed' })
         emit({ type: 'state', state: 'failed' })
       } else {
-        // If this is the personal launcher agent and it did not explicitly pop a custom bubble,
-        // emit a concise summary bubble for the bottom-right game-bubble overlay (UI suppresses
-        // it automatically if the full chat dialog is currently open).
+        // Always emit a concise final reply bubble for the personal launcher agent when it finishes
+        // (UI suppresses bubbles automatically when the full chat dialog is open).
         if (key.agentId === 'launcher' && !emittedBubbleInRun && loopResult.lastAssistantMessage) {
           const finalRaw = contentText(loopResult.lastAssistantMessage.content)
             .replace(/```[\s\S]*?```/g, '')
@@ -590,7 +589,7 @@ export class AgentRunManager {
             .replace(/\s+/g, ' ')
             .trim()
           if (finalRaw) {
-            const snippet = finalRaw.length > 120 ? `${finalRaw.slice(0, 117).trimEnd()}…` : finalRaw
+            const snippet = finalRaw.length > 160 ? `${finalRaw.slice(0, 157).trimEnd()}…` : finalRaw
             // Attach latest rendered preview thumbnail if one was produced in this run
             let imageSrc: string | undefined
             for (let i = persistedNewMessages.length - 1; i >= 0; i--) {
@@ -607,7 +606,7 @@ export class AgentRunManager {
                 text: snippet,
                 tone: 'chat',
                 ...(imageSrc ? { imageSrc } : {}),
-                durationMs: 7500,
+                durationMs: 9000,
                 timestamp: Date.now(),
               },
             })

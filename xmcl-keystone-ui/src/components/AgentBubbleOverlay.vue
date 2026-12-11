@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="!chatStatus.shown.value && (bubbles.length > 0 || showQuickReply || isRunning)"
+    v-if="!chatStatus.shown.value && (bubbles.length > 0 || showQuickReply)"
     class="agent-bubble-stack"
     aria-live="polite"
     data-testid="agent-bubble-stack"
@@ -14,8 +14,10 @@
         class="agent-bubble"
         :class="[
           `agent-bubble--${item.tone || 'chat'}`,
-          { 'agent-bubble--aged': index < bubbles.length - 1 && !showQuickReply },
+          { 'agent-bubble--aged': index < bubbles.length - 1 && !showQuickReply && !stackHovered },
+          { 'agent-bubble--fading': !stackPinned && !item.paused },
         ]"
+        :style="bubbleFadeStyle(item)"
         role="button"
         tabindex="0"
         data-testid="agent-bubble"
@@ -76,35 +78,6 @@
           <v-icon size="14">close</v-icon>
         </button>
       </div>
-
-      <!-- Live working/thinking pill while Personal Agent is processing a background or quick-reply turn -->
-      <div
-        v-if="isRunning"
-        key="__agent_working_bubble__"
-        class="agent-bubble agent-bubble--working"
-        role="button"
-        tabindex="0"
-        data-testid="agent-bubble-working"
-        @click="openFullChat()"
-      >
-        <div class="agent-bubble__avatar">
-          <v-progress-circular indeterminate size="14" width="2" color="primary" />
-        </div>
-        <div class="agent-bubble__body">
-          <p class="agent-bubble__text agent-bubble__text--working">
-            {{ activeToolLabel || t('agent.thinking') }}
-          </p>
-        </div>
-        <button
-          type="button"
-          class="agent-bubble__close agent-bubble__close--visible"
-          :title="t('agent.abort')"
-          :aria-label="t('agent.abort')"
-          @click.stop="agent.abort()"
-        >
-          <v-icon size="14">stop</v-icon>
-        </button>
-      </div>
     </transition-group>
 
     <!-- Compact inline Quick-Reply Bar anchored right beneath the newest bubble -->
@@ -153,7 +126,7 @@
 <script lang="ts" setup>
 import type { AgentBubblePayload, AgentBubbleTone } from '@xmcl/runtime-api'
 import { kAgent } from '@/composables/agent'
-import { useAgentBubbles } from '@/composables/agent/bubbles'
+import { useAgentBubbles, type ActiveAgentBubble } from '@/composables/agent/bubbles'
 import { useAgentChatOpen, useAgentChatStatus } from '@/composables/agentChat'
 import { injection } from '@/util/inject'
 import { computed, nextTick, ref, watch } from 'vue'
@@ -163,7 +136,7 @@ const router = useRouter()
 const agent = injection(kAgent)
 const chatStatus = useAgentChatStatus()
 const { open: openAgentChat } = useAgentChatOpen()
-const { bubbles, push, dismiss, pause, resume, setPinned } = useAgentBubbles()
+const { bubbles, pinned: stackPinned, push, dismiss, pause, resume, setPinned } = useAgentBubbles()
 
 const showQuickReply = ref(false)
 const replyText = ref('')
@@ -174,26 +147,12 @@ const replyInputRef = ref<HTMLInputElement | null>(null)
 const isRunning = computed(() => agent.running.value)
 const canSend = computed(() => !!replyText.value.trim() && !isRunning.value && agent.available.value)
 
-const activeToolLabel = computed(() => {
-  const evts = agent.events.value
-  for (let i = evts.length - 1; i >= 0; i--) {
-    const e = evts[i]
-    if (e.type === 'tool_end') return ''
-    if (e.type === 'tool_start' && e.toolCall?.name) {
-      const toolName = e.toolCall.name === 'invoke_tool' && typeof e.toolCall.arguments?.name === 'string'
-        ? e.toolCall.arguments.name
-        : e.toolCall.name
-      return t('agent.callingTool', { name: toolName })
-    }
-  }
-  return ''
-})
-
-// Keep bubble stack pinned whenever hovered, composing a quick reply, or while a run is active
+// Only pin auto-fade when hovered or actively composing a quick reply;
+// otherwise let all bubbles (both user and AI replies) gradually fade out.
 watch(
-  [stackHovered, showQuickReply, inputFocused, isRunning],
-  ([hovered, open, focused, running]) => {
-    setPinned(hovered || open || focused || running)
+  [stackHovered, showQuickReply, inputFocused],
+  ([hovered, open, focused]) => {
+    setPinned(hovered || open || focused)
   },
   { immediate: true },
 )
@@ -208,6 +167,14 @@ watch(
     }
   },
 )
+
+function bubbleFadeStyle(item: ActiveAgentBubble) {
+  if (stackPinned.value || item.paused) return undefined
+  const duration = Math.max(2000, item.fadeDurationMs || item.durationMs || 7000)
+  return {
+    '--bubble-fade-duration': `${duration}ms`,
+  }
+}
 
 function onStackEnter() {
   stackHovered.value = true
@@ -248,7 +215,7 @@ function closeQuickReply() {
 
 function onInputBlur() {
   inputFocused.value = false
-  if (!replyText.value.trim() && !stackHovered.value && !isRunning.value) {
+  if (!replyText.value.trim() && !stackHovered.value) {
     showQuickReply.value = false
   }
 }
@@ -257,10 +224,12 @@ async function submitQuickReply() {
   const text = replyText.value.trim()
   if (!text || isRunning.value || !agent.available.value) return
   replyText.value = ''
+  showQuickReply.value = false
+  inputFocused.value = false
   push({
     text,
     tone: 'user',
-    durationMs: 9000,
+    durationMs: 6500,
   })
   try {
     await agent.send(text)
@@ -294,14 +263,8 @@ function openFullChat(dismissId?: string) {
 }
 
 async function onBubbleClick(item: AgentBubblePayload) {
-  if (item.tone === 'user') {
-    openFullChat()
-    return
-  }
   if (item.route) {
     await onRouteAction(item)
-  } else if (agent.available.value) {
-    await openQuickReply()
   } else {
     openFullChat(item.id)
   }
@@ -315,7 +278,7 @@ async function onBubbleClick(item: AgentBubblePayload) {
   bottom: 24px;
   z-index: 2100;
   pointer-events: none;
-  width: 356px;
+  width: 340px;
   max-width: calc(100vw - 40px);
   display: flex;
   flex-direction: column;
@@ -340,44 +303,56 @@ async function onBubbleClick(item: AgentBubblePayload) {
   max-width: 100%;
   padding: 10px 12px;
   border-radius: 16px 16px 4px 16px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.14);
-  background: rgba(var(--v-theme-surface), 0.94);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.34);
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.16);
+  background: rgb(var(--v-theme-surface));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.42);
   cursor: pointer;
   transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.agent-bubble--fading {
+  animation: agent-bubble-gradual-fade var(--bubble-fade-duration, 7000ms) linear forwards;
+}
+
 .agent-bubble:hover {
-  border-color: rgba(var(--v-theme-primary), 0.55);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.42);
+  border-color: rgba(var(--v-theme-primary), 0.65);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.5);
   transform: translateY(-1px);
+  animation-play-state: paused;
   opacity: 1 !important;
 }
 
 .agent-bubble--aged {
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .agent-bubble--user {
   border-radius: 16px 16px 16px 4px;
-  background: rgba(var(--v-theme-primary), 0.22);
-  border-color: rgba(var(--v-theme-primary), 0.45);
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+  border-color: rgb(var(--v-theme-primary));
   padding: 8px 12px;
 }
 
-.agent-bubble--working {
-  align-items: center;
-  padding: 8px 12px;
-  border-color: rgba(var(--v-theme-primary), 0.35);
+.agent-bubble--user .agent-bubble__text {
+  color: rgb(var(--v-theme-on-primary));
+}
+
+.agent-bubble--user .agent-bubble__close {
+  color: rgba(var(--v-theme-on-primary), 0.72);
+}
+
+.agent-bubble--user .agent-bubble__close:hover {
+  background: rgba(var(--v-theme-on-primary), 0.18);
+  color: rgb(var(--v-theme-on-primary));
 }
 
 .agent-bubble--success {
-  border-color: rgba(var(--v-theme-success), 0.35);
+  border-color: rgba(var(--v-theme-success), 0.5);
 }
 
 .agent-bubble--warning {
-  border-color: rgba(var(--v-theme-warning), 0.4);
+  border-color: rgba(var(--v-theme-warning), 0.55);
 }
 
 .agent-bubble__avatar {
@@ -388,12 +363,8 @@ async function onBubbleClick(item: AgentBubblePayload) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(var(--v-theme-primary), 0.14);
+  background: rgba(var(--v-theme-primary), 0.16);
   margin-top: 1px;
-}
-
-.agent-bubble--working .agent-bubble__avatar {
-  margin-top: 0;
 }
 
 .agent-bubble__body {
@@ -411,12 +382,7 @@ async function onBubbleClick(item: AgentBubblePayload) {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.agent-bubble__text--working {
-  font-size: 12px;
-  opacity: 0.85;
-  -webkit-line-clamp: 1;
+  max-height: calc(1.45em * 3);
 }
 
 .agent-bubble__footer {
@@ -461,7 +427,7 @@ async function onBubbleClick(item: AgentBubblePayload) {
   border-radius: 8px;
   object-fit: cover;
   image-rendering: pixelated;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.14);
   background: #1b1f2a;
 }
 
@@ -481,7 +447,6 @@ async function onBubbleClick(item: AgentBubblePayload) {
   transition: opacity 0.15s ease, background-color 0.15s ease;
 }
 
-.agent-bubble__close--visible,
 .agent-bubble:hover .agent-bubble__close,
 .agent-bubble:focus-within .agent-bubble__close {
   opacity: 1;
@@ -501,10 +466,9 @@ async function onBubbleClick(item: AgentBubblePayload) {
   gap: 6px;
   padding: 6px 8px 6px 12px;
   border-radius: 14px;
-  border: 1px solid rgba(var(--v-theme-primary), 0.45);
-  background: rgba(var(--v-theme-surface), 0.96);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.4);
+  border: 1px solid rgba(var(--v-theme-primary), 0.55);
+  background: rgb(var(--v-theme-surface));
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.48);
 }
 
 .agent-bubble-reply__input {
@@ -556,13 +520,25 @@ async function onBubbleClick(item: AgentBubblePayload) {
   cursor: not-allowed;
 }
 
+@keyframes agent-bubble-gradual-fade {
+  0% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+
 /* Game-style speech bubble stack animations: new enters from bottom, older glides upward, fades out upward */
 .agent-bubble-item-enter-active {
   transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .agent-bubble-item-leave-active {
-  transition: opacity 0.38s ease, transform 0.38s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .agent-bubble-item-move {

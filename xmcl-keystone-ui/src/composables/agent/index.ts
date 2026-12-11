@@ -13,7 +13,8 @@ import { kUserContext } from '../user'
 import { injection } from '@/util/inject'
 import { pushAgentBubble, clearAgentBubbles } from './bubbles'
 import { useLocalAgent, type AgentContextUsage } from './local'
-import { useAgentChatStatus } from '../agentChat'
+import { useAgentSettings } from './settings'
+import { useAgentChatOpen, useAgentChatStatus } from '../agentChat'
 import { migrateLegacyLauncherConversations } from './migration'
 
 export * from './bubbles'
@@ -94,6 +95,47 @@ export function useAgent(): AgentSession {
       await local.reset()
     },
   }
+}
+
+export function useAgentBubblePrompt() {
+  const agent = injection(kAgent)
+  const settings = useAgentSettings()
+  const { open: openAgentChat } = useAgentChatOpen()
+
+  async function send(promptText: string) {
+    const text = promptText.trim()
+    if (!text) return
+    await settings.ready
+    if (!agent.available.value) {
+      await settings.refreshStatus().catch(() => undefined)
+    }
+    if (!agent.available.value) {
+      openAgentChat({ prompt: text, kind: 'common' })
+      return
+    }
+    if (agent.running.value) {
+      // Stop the previous in-flight run? Better: open chat only if user wants to see running turn,
+      // or show a brief notice bubble without leaving an unsent prompt in the input box.
+      openAgentChat({ kind: 'common' })
+      return
+    }
+    pushAgentBubble({
+      text,
+      tone: 'user',
+      durationMs: 6500,
+    })
+    try {
+      await agent.send(text)
+    } catch (err) {
+      pushAgentBubble({
+        text: err instanceof Error ? err.message : String(err),
+        tone: 'warning',
+        durationMs: 8000,
+      })
+    }
+  }
+
+  return { send }
 }
 
 export const kAgent: InjectionKey<AgentSession> = Symbol('Agent')
