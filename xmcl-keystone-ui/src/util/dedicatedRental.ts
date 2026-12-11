@@ -219,6 +219,307 @@ export function groupDedicatedOffersByRegion(offers: DedicatedRentalOffer[]): De
   })
 }
 
+export interface DedicatedRegionMapCoord {
+  x: number
+  y: number
+  lat: number
+  lon: number
+  labelAnchor?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top' | 'bottom'
+}
+
+export const DEDICATED_REGION_MAP_WIDTH = 1000
+export const DEDICATED_REGION_MAP_HEIGHT = 480
+
+/**
+ * Projects WGS84 latitude/longitude onto our equirectangular 1000×480 SVG world map.
+ * Longitude spans [-180, 180] → [0, 1000].
+ * Latitude spans [80, -60] → [0, 480] (clips Antarctica for cleaner visual balance).
+ */
+export function projectLatLonToWorldMap(lat: number, lon: number): { x: number; y: number } {
+  const clampedLon = Math.max(-180, Math.min(180, lon))
+  const clampedLat = Math.max(-60, Math.min(80, lat))
+  const x = Math.round(((clampedLon + 180) / 360) * DEDICATED_REGION_MAP_WIDTH * 10) / 10
+  const y = Math.round(((80 - clampedLat) / 140) * DEDICATED_REGION_MAP_HEIGHT * 10) / 10
+  return { x, y }
+}
+
+function makeRegionCoord(
+  lat: number,
+  lon: number,
+  labelAnchor: DedicatedRegionMapCoord['labelAnchor'],
+): DedicatedRegionMapCoord {
+  const { x, y } = projectLatLonToWorldMap(lat, lon)
+  return { x, y, lat, lon, labelAnchor }
+}
+
+export const DEDICATED_REGION_COORDINATES: Record<string, DedicatedRegionMapCoord> = {
+  'us-washington-1': makeRegionCoord(38.9, -77.0, 'top-left'),
+  'br-saopaulo-1': makeRegionCoord(-23.5, -46.6, 'bottom-right'),
+  'ger-frankfurt-1': makeRegionCoord(50.1, 8.7, 'top-right'),
+  'sgp-singapore-1': makeRegionCoord(1.35, 103.8, 'bottom-left'),
+  'cn-taiwan-2': makeRegionCoord(25.03, 121.56, 'top-right'),
+}
+
+const CONTINENT_FALLBACK_COORDINATES: Record<string, DedicatedRegionMapCoord> = {
+  'north-america': makeRegionCoord(40.0, -98.0, 'top-left'),
+  'south-america': makeRegionCoord(-16.0, -58.0, 'bottom-right'),
+  europe: makeRegionCoord(49.0, 12.0, 'top-right'),
+  asia: makeRegionCoord(26.0, 108.0, 'top-right'),
+  africa: makeRegionCoord(4.0, 20.0, 'bottom-right'),
+  oceania: makeRegionCoord(-25.0, 134.0, 'bottom-right'),
+}
+
+export function getDedicatedRegionMapCoord(
+  regionCode: string,
+  continent?: string,
+): DedicatedRegionMapCoord {
+  const direct = DEDICATED_REGION_COORDINATES[regionCode]
+  if (direct) return direct
+  const normalizedContinent = continent?.toLowerCase().trim()
+  if (normalizedContinent && CONTINENT_FALLBACK_COORDINATES[normalizedContinent]) {
+    return CONTINENT_FALLBACK_COORDINATES[normalizedContinent]
+  }
+  return DEDICATED_REGION_COORDINATES['cn-taiwan-2']
+}
+
+const EAST_ASIA_TIMEZONES = new Set([
+  'Asia/Shanghai',
+  'Asia/Chongqing',
+  'Asia/Harbin',
+  'Asia/Urumqi',
+  'Asia/Taipei',
+  'Asia/Hong_Kong',
+  'Asia/Macau',
+  'Asia/Tokyo',
+  'Asia/Seoul',
+  'Asia/Pyongyang',
+  'Asia/Ulaanbaatar',
+  'Asia/Vladivostok',
+  'Asia/Sakhalin',
+  'Asia/Yakutsk',
+  'Asia/Irkutsk',
+])
+
+const SE_ASIA_INDIA_OCEANIA_TIMEZONES = new Set([
+  'Asia/Singapore',
+  'Asia/Kuala_Lumpur',
+  'Asia/Bangkok',
+  'Asia/Ho_Chi_Minh',
+  'Asia/Saigon',
+  'Asia/Jakarta',
+  'Asia/Makassar',
+  'Asia/Jayapura',
+  'Asia/Manila',
+  'Asia/Kolkata',
+  'Asia/Calcutta',
+  'Asia/Karachi',
+  'Asia/Dhaka',
+  'Asia/Colombo',
+  'Asia/Kathmandu',
+  'Asia/Yangon',
+  'Asia/Rangoon',
+  'Asia/Phnom_Penh',
+  'Asia/Vientiane',
+  'Asia/Brunei',
+  'Pacific/Auckland',
+  'Pacific/Fiji',
+])
+
+const EUROPE_MENA_AFRICA_TIMEZONES = new Set([
+  'Atlantic/Reykjavik',
+  'Atlantic/Canary',
+  'Atlantic/Madeira',
+  'Asia/Dubai',
+  'Asia/Riyadh',
+  'Asia/Qatar',
+  'Asia/Kuwait',
+  'Asia/Jerusalem',
+  'Asia/Tehran',
+  'Asia/Istanbul',
+  'Asia/Yekaterinburg',
+  'Asia/Novosibirsk',
+  'Asia/Omsk',
+  'Asia/Almaty',
+  'Asia/Tashkent',
+  'Asia/Baku',
+  'Asia/Tbilisi',
+  'Asia/Yerevan',
+])
+
+const SOUTH_AMERICA_TIMEZONES = new Set([
+  'America/Sao_Paulo',
+  'America/Fortaleza',
+  'America/Recife',
+  'America/Bahia',
+  'America/Belem',
+  'America/Manaus',
+  'America/Cuiaba',
+  'America/Campo_Grande',
+  'America/Buenos_Aires',
+  'America/Santiago',
+  'America/Bogota',
+  'America/Lima',
+  'America/Caracas',
+  'America/Guayaquil',
+  'America/La_Paz',
+  'America/Asuncion',
+  'America/Montevideo',
+  'America/Guyana',
+  'America/Paramaribo',
+  'America/Cayenne',
+])
+
+function inferRegionFromTimeZone(timeZone?: string): string | undefined {
+  const tz = timeZone?.trim()
+  if (!tz) return undefined
+  if (EAST_ASIA_TIMEZONES.has(tz)) return 'cn-taiwan-2'
+  if (
+    SE_ASIA_INDIA_OCEANIA_TIMEZONES.has(tz)
+    || tz.startsWith('Australia/')
+    || tz.startsWith('Indian/')
+  ) {
+    return 'sgp-singapore-1'
+  }
+  if (
+    EUROPE_MENA_AFRICA_TIMEZONES.has(tz)
+    || tz.startsWith('Europe/')
+    || tz.startsWith('Africa/')
+  ) {
+    return 'ger-frankfurt-1'
+  }
+  if (SOUTH_AMERICA_TIMEZONES.has(tz) || tz.startsWith('America/Argentina/')) {
+    return 'br-saopaulo-1'
+  }
+  if (
+    tz.startsWith('America/')
+    || tz.startsWith('US/')
+    || tz.startsWith('Canada/')
+    || tz.startsWith('Mexico/')
+    || tz === 'Pacific/Honolulu'
+  ) {
+    return 'us-washington-1'
+  }
+  return undefined
+}
+
+function inferRegionFromLocaleTag(tag?: string): string | undefined {
+  const normalized = tag?.trim().replace(/_/g, '-').toLowerCase()
+  if (!normalized) return undefined
+
+  // Explicit region-qualified tags first
+  if (
+    normalized === 'zh-cn'
+    || normalized === 'zh-tw'
+    || normalized === 'zh-hk'
+    || normalized === 'zh-mo'
+    || normalized === 'zh-hans'
+    || normalized === 'zh-hant'
+    || normalized.startsWith('ja')
+    || normalized.startsWith('ko')
+  ) {
+    return 'cn-taiwan-2'
+  }
+  if (
+    normalized === 'pt-br'
+    || normalized === 'es-ar'
+    || normalized === 'es-cl'
+    || normalized === 'es-co'
+    || normalized === 'es-pe'
+    || normalized === 'es-ve'
+    || normalized === 'es-uy'
+    || normalized === 'es-ec'
+    || normalized === 'es-py'
+    || normalized === 'es-bo'
+  ) {
+    return 'br-saopaulo-1'
+  }
+  if (
+    normalized === 'en-in'
+    || normalized === 'en-sg'
+    || normalized === 'en-au'
+    || normalized === 'en-nz'
+    || normalized === 'zh-sg'
+    || normalized.startsWith('hi')
+    || normalized.startsWith('id')
+    || normalized.startsWith('vi')
+    || normalized.startsWith('th')
+    || normalized.startsWith('ms')
+  ) {
+    return 'sgp-singapore-1'
+  }
+  if (
+    normalized === 'en-us'
+    || normalized === 'en-ca'
+    || normalized === 'es-mx'
+    || normalized === 'fr-ca'
+  ) {
+    return 'us-washington-1'
+  }
+  if (
+    normalized === 'es-es'
+    || normalized === 'en-gb'
+    || normalized.startsWith('de')
+    || normalized.startsWith('fr')
+    || normalized.startsWith('ru')
+    || normalized.startsWith('pl')
+    || normalized.startsWith('uk')
+    || normalized.startsWith('tr')
+    || normalized.startsWith('it')
+    || normalized.startsWith('nl')
+    || normalized.startsWith('sv')
+    || normalized.startsWith('cs')
+    || normalized.startsWith('pt')
+  ) {
+    return 'ger-frankfurt-1'
+  }
+  if (normalized.startsWith('zh')) {
+    return 'cn-taiwan-2'
+  }
+  return undefined
+}
+
+export function inferNearestDedicatedRegion(input: {
+  recommendedRegionCode?: string
+  timeZone?: string
+  locale?: string
+  languages?: readonly string[]
+  availableRegionCodes?: readonly string[]
+}): string {
+  const available = input.availableRegionCodes?.length
+    ? new Set(input.availableRegionCodes)
+    : undefined
+  const isAllowed = (code?: string): code is string =>
+    Boolean(code && (!available || available.has(code)))
+
+  // Priority 1: Backend geo recommendation
+  if (isAllowed(input.recommendedRegionCode)) {
+    return input.recommendedRegionCode
+  }
+
+  // Priority 2: Client IANA timeZone hotspot
+  const byTz = inferRegionFromTimeZone(input.timeZone)
+  if (isAllowed(byTz)) {
+    return byTz
+  }
+
+  // Priority 3: Client locale / languages fallback
+  const localeCandidates: string[] = []
+  if (input.locale) localeCandidates.push(input.locale)
+  if (input.languages?.length) localeCandidates.push(...input.languages)
+  for (const tag of localeCandidates) {
+    const byLocale = inferRegionFromLocaleTag(tag)
+    if (isAllowed(byLocale)) {
+      return byLocale
+    }
+  }
+
+  // Priority 4: First available region code or default Taipei II
+  if (input.availableRegionCodes?.length) {
+    return input.availableRegionCodes[0]
+  }
+  return 'cn-taiwan-2'
+}
+
 export function formatDedicatedServerAddress(
   allocation?: Pick<DedicatedRentalAllocation, 'ip' | 'mcPort'>,
   service?: Pick<DedicatedRentalServiceRecord, 'hostname'>,

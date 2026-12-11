@@ -132,7 +132,12 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
 
   async getDedicatedRentalCatalog(): Promise<DedicatedRentalCatalog> {
     const baseUrl = await this.resolveBaseUrl()
-    const res = await this.request<{ offers?: DedicatedRentalOffer[]; dnsBaseDomain?: string }>(
+    const res = await this.request<{
+      offers?: DedicatedRentalOffer[]
+      dnsBaseDomain?: string
+      recommendedRegionCode?: string
+      clientCountry?: string
+    }>(
       '/v1/dedicated-rental/offers',
       { method: 'GET' },
     )
@@ -142,6 +147,8 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     return {
       offers: res.offers ?? [],
       dnsBaseDomain: res.dnsBaseDomain || fallbackDomain,
+      ...(res.recommendedRegionCode ? { recommendedRegionCode: res.recommendedRegionCode } : {}),
+      ...(res.clientCountry ? { clientCountry: res.clientCountry } : {}),
     }
   }
 

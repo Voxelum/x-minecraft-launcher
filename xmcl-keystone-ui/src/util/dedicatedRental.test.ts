@@ -2,9 +2,12 @@ import { describe, expect, it, vi } from 'vitest'
 import type { DedicatedRentalOffer, DedicatedRentalServiceRecord } from '@xmcl/runtime-api'
 import {
   advanceDedicatedServerStep,
+  DEDICATED_REGION_COORDINATES,
   formatDedicatedMoney,
   formatDedicatedServerAddress,
+  getDedicatedRegionMapCoord,
   groupDedicatedOffersByRegion,
+  inferNearestDedicatedRegion,
   isDedicatedServerTransitional,
   isValidDedicatedSubdomain,
   resolveDedicatedOfferTierMeta,
@@ -271,5 +274,85 @@ describe('dedicatedRental UI helpers', () => {
     for (const group of groups) {
       expect(group.offers.map((o) => o.tier)).toEqual(['camp', 'lodge', 'village'])
     }
+  })
+
+  it('infers nearest dedicated region with server recommendation > timezone > locale > fallback precedence', () => {
+    const allFive = [
+      'cn-taiwan-2',
+      'sgp-singapore-1',
+      'ger-frankfurt-1',
+      'us-washington-1',
+      'br-saopaulo-1',
+    ]
+
+    // Priority 1: Backend geo recommendation wins over timezone/locale
+    expect(
+      inferNearestDedicatedRegion({
+        recommendedRegionCode: 'ger-frankfurt-1',
+        timeZone: 'Asia/Shanghai',
+        locale: 'zh-CN',
+        availableRegionCodes: allFive,
+      }),
+    ).toBe('ger-frankfurt-1')
+
+    // Unavailable server recommendation falls through to timezone
+    expect(
+      inferNearestDedicatedRegion({
+        recommendedRegionCode: 'jp-tokyo-1',
+        timeZone: 'Asia/Tokyo',
+        availableRegionCodes: allFive,
+      }),
+    ).toBe('cn-taiwan-2')
+
+    // Priority 2: Timezone hotspot mapping across all 5 global regions
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Shanghai', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Taipei', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Tokyo', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Kolkata', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Singapore', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Australia/Sydney', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Europe/Berlin', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Europe/Moscow', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Dubai', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/New_York', availableRegionCodes: allFive })).toBe('us-washington-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/Los_Angeles', availableRegionCodes: allFive })).toBe('us-washington-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/Sao_Paulo', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/Argentina/Buenos_Aires', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
+
+    // Priority 3: Locale / languages fallback when timezone is missing or unknown
+    expect(inferNearestDedicatedRegion({ locale: 'zh-CN', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ locale: 'pt-BR', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
+    expect(inferNearestDedicatedRegion({ locale: 'en-IN', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ locale: 'de-DE', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ languages: ['en-US'], availableRegionCodes: allFive })).toBe('us-washington-1')
+
+    // Priority 4: Fallback when matched region is unavailable
+    expect(
+      inferNearestDedicatedRegion({
+        timeZone: 'America/Sao_Paulo',
+        availableRegionCodes: ['cn-taiwan-2', 'us-washington-1'],
+      }),
+    ).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({})).toBe('cn-taiwan-2')
+  })
+
+  it('provides accurate equirectangular SVG map coordinates for all 5 regions and continent fallbacks', () => {
+    for (const code of Object.keys(DEDICATED_REGION_COORDINATES)) {
+      const coord = getDedicatedRegionMapCoord(code)
+      expect(coord.x).toBeGreaterThan(0)
+      expect(coord.x).toBeLessThan(1000)
+      expect(coord.y).toBeGreaterThan(0)
+      expect(coord.y).toBeLessThan(480)
+    }
+    // Geographic west-to-east ordering: Washington < Sao Paulo < Frankfurt < Singapore < Taipei
+    expect(getDedicatedRegionMapCoord('us-washington-1').x).toBeLessThan(getDedicatedRegionMapCoord('br-saopaulo-1').x)
+    expect(getDedicatedRegionMapCoord('br-saopaulo-1').x).toBeLessThan(getDedicatedRegionMapCoord('ger-frankfurt-1').x)
+    expect(getDedicatedRegionMapCoord('ger-frankfurt-1').x).toBeLessThan(getDedicatedRegionMapCoord('sgp-singapore-1').x)
+    expect(getDedicatedRegionMapCoord('sgp-singapore-1').x).toBeLessThan(getDedicatedRegionMapCoord('cn-taiwan-2').x)
+
+    // Unknown region falls back by continent
+    const euFallback = getDedicatedRegionMapCoord('eu-custom-1', 'europe')
+    expect(euFallback.x).toBeGreaterThan(450)
+    expect(euFallback.x).toBeLessThan(650)
   })
 })

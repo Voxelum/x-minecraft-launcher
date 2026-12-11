@@ -27,6 +27,8 @@ export interface DedicatedRentalOffer {
 export interface DedicatedRentalCatalog {
   offers: DedicatedRentalOffer[]
   dnsBaseDomain?: string
+  recommendedRegionCode?: string
+  clientCountry?: string
 }
 
 export type DedicatedRentalAllocationStage =

@@ -285,35 +285,17 @@
         {{ t('dedicatedServer.availableOffers') }}
       </div>
 
-      <div v-if="regionGroups.length > 1" class="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
-        <button
-          v-for="region in regionGroups"
-          :key="region.regionCode"
-          type="button"
-          class="region-picker-card surface-card-subsection theme-card text-left"
-          :class="{ 'region-picker-card--active': selectedRegionGroup?.regionCode === region.regionCode }"
-          @click="selectRegion(region.regionCode)"
-        >
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-sm font-semibold">{{ region.regionName }}</div>
-              <div v-if="region.regionGroup" class="text-xs opacity-70 mt-0.5">{{ region.regionGroup }}</div>
-              <div class="text-xs opacity-75 mt-1">
-                {{ t('dedicatedServer.fromHourly', { hourly: formatMoney(region.currency, region.minHourlyMinor) }) }}
-              </div>
-            </div>
-            <v-chip v-if="!region.available" size="x-small" variant="tonal" color="warning">
-              {{ t('dedicatedServer.comingSoon') }}
-            </v-chip>
-          </div>
-        </button>
-      </div>
+      <MultiplayerDedicatedRegionMap
+        v-if="regionGroups.length > 1"
+        :regions="regionGroups"
+        :selected-region-code="selectedRegionGroup?.regionCode"
+        :nearest-region-code="nearestRegionCode"
+        @select="selectRegion"
+      />
 
-      <div v-if="selectedRegionGroup" class="text-xs opacity-75">
-        {{ t('dedicatedServer.regionLabel') }}: {{ selectedRegionGroup.regionName }}
-        <template v-if="!selectedRegionGroup.available">
-          · {{ t('dedicatedServer.regionUnavailableHint') }}
-        </template>
+      <div v-if="selectedRegionGroup && !selectedRegionGroup.available" class="text-xs opacity-75">
+        {{ t('dedicatedServer.regionLabel') }}: {{ selectedRegionGroup.regionName }} ·
+        {{ t('dedicatedServer.regionUnavailableHint') }}
       </div>
 
       <div class="grid gap-4 md:grid-cols-3">
@@ -449,6 +431,7 @@ import {
   formatDedicatedMoney,
   formatDedicatedServerAddress,
   groupDedicatedOffersByRegion,
+  inferNearestDedicatedRegion,
   isDedicatedServerTransitional,
   resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
@@ -462,6 +445,7 @@ import {
   type DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
 import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
+import MultiplayerDedicatedRegionMap from './MultiplayerDedicatedRegionMap.vue'
 
 const emit = defineEmits<{
   (e: 'balance-changed'): void
@@ -480,6 +464,7 @@ const loading = ref(false)
 const errorMessage = ref<string>()
 const requiresSignIn = ref(false)
 const offers = ref<DedicatedRentalOffer[]>([])
+const recommendedRegionCode = ref<string>()
 const selectedRegionCode = ref<string>()
 const dnsBaseDomain = ref('play.xmcl.app')
 const services = ref<DedicatedRentalServiceRecord[]>([])
@@ -505,6 +490,27 @@ const defaultSubdomain = computed(() =>
 
 const regionGroups = computed(() => groupDedicatedOffersByRegion(offers.value))
 
+const nearestRegionCode = computed(() => {
+  const groups = regionGroups.value
+  if (!groups.length) return undefined
+  const availableCodes = groups.filter((g) => g.available).map((g) => g.regionCode)
+  const candidateCodes = availableCodes.length ? availableCodes : groups.map((g) => g.regionCode)
+  let timeZone: string | undefined
+  try {
+    timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  } catch {
+    timeZone = undefined
+  }
+  const languages = typeof navigator !== 'undefined' ? navigator.languages : undefined
+  return inferNearestDedicatedRegion({
+    recommendedRegionCode: recommendedRegionCode.value,
+    timeZone,
+    locale: locale.value,
+    languages,
+    availableRegionCodes: candidateCodes,
+  })
+})
+
 const selectedRegionGroup = computed(() => {
   const selected = selectedRegionCode.value
   if (!selected) return regionGroups.value[0]
@@ -513,7 +519,7 @@ const selectedRegionGroup = computed(() => {
 
 const displayedOffers = computed(() => selectedRegionGroup.value?.offers.slice(0, 3) ?? [])
 
-watch(regionGroups, (groups) => {
+watch([regionGroups, nearestRegionCode], ([groups, nearest]) => {
   if (!groups.length) {
     selectedRegionCode.value = undefined
     return
@@ -521,7 +527,7 @@ watch(regionGroups, (groups) => {
   if (selectedRegionCode.value && groups.some((group) => group.regionCode === selectedRegionCode.value)) {
     return
   }
-  selectedRegionCode.value = groups.find((group) => group.available)?.regionCode || groups[0].regionCode
+  selectedRegionCode.value = nearest || groups.find((group) => group.available)?.regionCode || groups[0].regionCode
 }, { immediate: true })
 
 function offerMeta(offer: DedicatedRentalOffer) {
@@ -637,6 +643,7 @@ async function refresh() {
       dedicatedService.listDedicatedRentalServices(),
     ])
     offers.value = catalog.offers
+    recommendedRegionCode.value = catalog.recommendedRegionCode
     if (catalog.dnsBaseDomain) {
       dnsBaseDomain.value = catalog.dnsBaseDomain
     }
