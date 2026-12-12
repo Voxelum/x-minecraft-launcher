@@ -141,6 +141,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "3.ª pers."
   preview3dFirstPerson: "1.ª pers."
+  aiBalanceInsufficient: "Tu saldo de XMCL Together es insuficiente para más diagnósticos con IA. Recarga tu saldo en Multijugador → Facturación."
 ago:
   day: hace {duration} día | hace {duration} días
   hour: hace {duration} hora | hace {duration} horas
@@ -1547,6 +1548,13 @@ multiplayer:
   billingServersCount: "{count} activo(s)"
   billingServersMonthlySpend: "{amount} / mes base + facturación por hora de ejecución"
   billingServersNone: "Aún no hay servidores en la nube activos."
+  billingAiTroubleshootingTitle: "Diagnóstico con IA"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} incidencias gratis restantes"
+  billingAiTroubleshootingHint: "Turnos ilimitados por incidencia. Las incidencias adicionales se cobran de tu saldo."
+  p2pQuickDiagLabel: "Diagnóstico IA rápido:"
+  p2pDiagCantConnect: "P2P no conecta"
+  p2pDiagFriendCantJoin: "Amigo no puede unirse"
+  p2pDiagHighPingRelay: "Ping alto / Relé"
 myStuff: Mis Cosas
 natType:
   blocked: Bloqueado
@@ -3523,3 +3531,9 @@ dedicatedServer:
   syncStopFirstHint: "Detén el servidor antes de volver a desplegar los cambios del modpack."
   worldArchiveTitle: "Archivo del mundo en la nube"
   settingsSaved: "Ajustes del servidor guardados."
+  valuePropAiTroubleshooting: "{count} diagnósticos IA gratis / mes · turnos ilimitados por incidencia · adicionales con cargo al saldo"
+  quickDiagLabel: "Diagnóstico IA rápido:"
+  quickDiagStartFailed: "No inicia"
+  quickDiagCrash: "Servidor caído"
+  quickDiagLagConnection: "Lag / Conexión"
+  quickDiagDiagnoseError: "Diagnosticar con IA"

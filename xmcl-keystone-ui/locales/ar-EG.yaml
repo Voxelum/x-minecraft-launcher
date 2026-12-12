@@ -128,6 +128,7 @@ agent:
   preview3dGui: "واجهة"
   preview3dThirdPerson: "منظور ٣"
   preview3dFirstPerson: "منظور ١"
+  aiBalanceInsufficient: "رصيد XMCL Together مش كفاية لتشخيص ذكاء اصطناعي إضافي. اشحن رصيدك من اللعب الجماعي ← الفوترة."
 ago:
   day: من {duration} يوم | من {duration} يوم
   hour: من {duration} ساعة | من {duration} ساعة
@@ -1545,6 +1546,13 @@ multiplayer:
   billingServersCount: "{count} شغال"
   billingServersMonthlySpend: "{amount} / شهر أساسي + حساب بالساعة وقت التشغيل"
   billingServersNone: "مفيش سيرفرات سحابية شغالة لسه."
+  billingAiTroubleshootingTitle: "تشخيص الذكاء الاصطناعي"
+  billingAiTroubleshootingRemaining: "باقي {remaining} / {included} مجاناً"
+  billingAiTroubleshootingHint: "رسايل غير محدودة لكل مشكلة. المشاكل الإضافية بتتخصم من رصيدك."
+  p2pQuickDiagLabel: "تشخيص ذكاء اصطناعي سريع:"
+  p2pDiagCantConnect: "P2P مش بيتصل"
+  p2pDiagFriendCantJoin: "صاحبي مش عارف يدخل"
+  p2pDiagHighPingRelay: "بينج عالي / ريلاي"
 myStuff: حاجاتي
 natType:
   blocked: محظور
@@ -3464,3 +3472,9 @@ dedicatedServer:
   syncStopFirstHint: "وقف السيرفر الأول قبل ما تعيد نشر تعديلات حزمة المودات."
   worldArchiveTitle: "أرشيف العالم السحابي"
   settingsSaved: "تم حفظ إعدادات السيرفر."
+  valuePropAiTroubleshooting: "{count} حالات تشخيص ذكاء اصطناعي مجانية / شهر · رسايل غير محدودة لكل حالة · الإضافي من الرصيد"
+  quickDiagLabel: "تشخيص ذكاء اصطناعي سريع:"
+  quickDiagStartFailed: "مش بيشتغل"
+  quickDiagCrash: "السيرفر وقع"
+  quickDiagLagConnection: "لاج / اتصال"
+  quickDiagDiagnoseError: "شخّص بالذكاء الاصطناعي"

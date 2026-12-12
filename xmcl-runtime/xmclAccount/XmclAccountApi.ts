@@ -620,7 +620,8 @@ function parseTogetherOffer(value: unknown): XmclTogetherOffer {
     value.offerId !== 'xmcl-plus' ||
     typeof value.displayName !== 'string' ||
     !Number.isSafeInteger(value.aiUnitsPerPeriod) ||
-    !Number.isSafeInteger(value.turnEgressBytesPerPeriod)
+    !Number.isSafeInteger(value.turnEgressBytesPerPeriod) ||
+    (value.aiEscalationsPerPeriod !== undefined && !Number.isSafeInteger(value.aiEscalationsPerPeriod))
   ) {
     throw new TypeError('Invalid Together offer response')
   }
@@ -630,6 +631,9 @@ function parseTogetherOffer(value: unknown): XmclTogetherOffer {
     monthlyPrice: parseTogetherMoney(value.monthlyPrice),
     aiUnitsPerPeriod: value.aiUnitsPerPeriod,
     turnEgressBytesPerPeriod: value.turnEgressBytesPerPeriod,
+    ...(value.aiEscalationsPerPeriod !== undefined
+      ? { aiEscalationsPerPeriod: value.aiEscalationsPerPeriod as number }
+      : {}),
   }
 }
 
@@ -709,6 +713,7 @@ function parseTogetherAllowances(value: unknown): XmclTogetherAllowances {
       typeof source.referenceId !== 'string' ||
       !Number.isSafeInteger(source.aiUnits) ||
       !Number.isSafeInteger(source.turnEgressBytes) ||
+      (source.aiEscalations !== undefined && !Number.isSafeInteger(source.aiEscalations)) ||
       typeof source.periodStartedAt !== 'string' ||
       typeof source.periodEndsAt !== 'string'
     ) {
@@ -719,14 +724,36 @@ function parseTogetherAllowances(value: unknown): XmclTogetherAllowances {
       referenceId: source.referenceId,
       aiUnits: source.aiUnits as number,
       turnEgressBytes: source.turnEgressBytes as number,
+      ...(source.aiEscalations !== undefined ? { aiEscalations: source.aiEscalations as number } : {}),
       periodStartedAt: source.periodStartedAt,
       periodEndsAt: source.periodEndsAt,
     }
   })
+  let aiEscalations: XmclTogetherAllowances['aiEscalations']
+  if (value.aiEscalations !== undefined) {
+    const parsed = parseTogetherAllowance(value.aiEscalations)
+    const rawEsc = value.aiEscalations as Record<string, unknown>
+    if (rawEsc.perServicePerPeriod !== undefined && !Number.isSafeInteger(rawEsc.perServicePerPeriod)) {
+      throw new TypeError('Invalid Together aiEscalations.perServicePerPeriod response')
+    }
+    if (rawEsc.perPlusPerPeriod !== undefined && !Number.isSafeInteger(rawEsc.perPlusPerPeriod)) {
+      throw new TypeError('Invalid Together aiEscalations.perPlusPerPeriod response')
+    }
+    aiEscalations = {
+      ...parsed,
+      ...(rawEsc.perServicePerPeriod !== undefined
+        ? { perServicePerPeriod: rawEsc.perServicePerPeriod as number }
+        : {}),
+      ...(rawEsc.perPlusPerPeriod !== undefined
+        ? { perPlusPerPeriod: rawEsc.perPlusPerPeriod as number }
+        : {}),
+    }
+  }
   return {
     sources,
     aiUnits: parseTogetherAllowance(value.aiUnits),
     turnEgressBytes: parseTogetherAllowance(value.turnEgressBytes),
+    ...(aiEscalations ? { aiEscalations } : {}),
   }
 }
 

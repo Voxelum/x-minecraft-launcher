@@ -531,6 +531,24 @@ export interface XmclControlServices {
     uploadServer?(instancePath: string, options: unknown, plan: unknown): Promise<void>
   }
   dedicatedRental?: IDedicatedRentalService
+  multiplayer?: {
+    getPeerState(): Promise<Record<string, unknown>>
+    refreshNatType?(): Promise<void>
+    getNetworkSettings?(): {
+      httpProxy?: string
+      httpProxyEnabled?: boolean
+      multiplayerTransport?: string
+      apiSets?: unknown
+    }
+    getTogetherOverview?(): Promise<{
+      subscription?: { status?: string } | null
+      allowances?: {
+        turnEgressBytes?: unknown
+        aiEscalations?: unknown
+      }
+    } | undefined>
+    getLogsDir?(): Promise<string>
+  }
   system?: {
     getSystemInfo(): Promise<SystemInfoSummary>
   }
@@ -3265,6 +3283,160 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           },
           async cancelDedicatedRentalService(serviceId: string) {
             return services.dedicatedRental!.cancelDedicatedRentalService(serviceId)
+          },
+        }
+      : {}),
+
+    ...(services.multiplayer
+      ? {
+          async getMultiplayerStatus() {
+            const raw = (await services.multiplayer!.getPeerState()) as Record<string, any>
+            const sanitizeIceServer = (s: any) => {
+              if (!s || typeof s !== 'object') return undefined
+              return { urls: s.urls }
+            }
+            const rawConns = Array.isArray(raw.connections) ? raw.connections : []
+            const connections = rawConns.map((c: any) => ({
+              id: c?.id,
+              remoteId: c?.remoteId,
+              userName: c?.userInfo?.name,
+              initiator: Boolean(c?.initiator),
+              connectionState: c?.connectionState,
+              iceGatheringState: c?.iceGatheringState,
+              signalingState: c?.signalingState,
+              ping: c?.ping,
+              selectedCandidate: c?.selectedCandidate
+                ? {
+                    local: c.selectedCandidate.local
+                      ? {
+                          type: c.selectedCandidate.local.type,
+                          transport: c.selectedCandidate.local.transport,
+                        }
+                      : undefined,
+                    remote: c.selectedCandidate.remote
+                      ? {
+                          type: c.selectedCandidate.remote.type,
+                          transport: c.selectedCandidate.remote.transport,
+                        }
+                      : undefined,
+                  }
+                : undefined,
+              iceServer: sanitizeIceServer(c?.iceServer),
+              triedIceServers: Array.isArray(c?.triedIceServers)
+                ? c.triedIceServers.map((s: any) => (typeof s === 'string' ? s : s?.urls)).filter(Boolean)
+                : [],
+            }))
+            const turnservers = Array.isArray(raw.turnservers)
+              ? raw.turnservers.map((t: any) => ({
+                  name: t?.name,
+                  urls: t?.urls,
+                  region: t?.region,
+                }))
+              : []
+            return {
+              group: raw.group,
+              groupRole: raw.groupRole,
+              groupStatus: raw.groupStatus,
+              groupState: raw.groupState,
+              groupError: raw.groupError,
+              groupMembers: Array.isArray(raw.groupMembers)
+                ? raw.groupMembers.map((m: any) => ({ id: m?.id, name: m?.name }))
+                : [],
+              groupMaxPeers: raw.groupMaxPeers,
+              natType: raw.natType,
+              natDeviceInfo: raw.natDeviceInfo
+                ? {
+                    friendlyName: raw.natDeviceInfo.friendlyName,
+                    manufacturer: raw.natDeviceInfo.manufacturer,
+                    modelName: raw.natDeviceInfo.modelName,
+                  }
+                : undefined,
+              ips: Array.isArray(raw.ips) ? raw.ips : [],
+              exposedPorts: Array.isArray(raw.exposedPorts) ? raw.exposedPorts : [],
+              validIceServers: Array.isArray(raw.validIceServers) ? raw.validIceServers : [],
+              icsServersPings: raw.icsServersPings ?? {},
+              turnservers,
+              connections,
+            }
+          },
+          async getMultiplayerNetworkDiagnostics(input?: { refreshNat?: boolean }) {
+            if (input?.refreshNat && services.multiplayer!.refreshNatType) {
+              await services.multiplayer!.refreshNatType().catch(() => undefined)
+            }
+            const osMod = await import('node:os')
+            const ifaces = osMod.networkInterfaces()
+            const interfaces: Array<{ name: string; family: string; address: string; internal: boolean }> = []
+            for (const [name, list] of Object.entries(ifaces)) {
+              for (const item of list ?? []) {
+                interfaces.push({
+                  name,
+                  family: String(item.family),
+                  address: item.address,
+                  internal: item.internal,
+                })
+              }
+            }
+            const redactProxyUrl = (rawUrl?: string) => {
+              if (!rawUrl) return undefined
+              try {
+                const u = new URL(rawUrl)
+                return `${u.protocol}//${u.host}`
+              } catch {
+                return '(configured)'
+              }
+            }
+            const envProxy = {
+              HTTP_PROXY: redactProxyUrl(process.env.HTTP_PROXY || process.env.http_proxy),
+              HTTPS_PROXY: redactProxyUrl(process.env.HTTPS_PROXY || process.env.https_proxy),
+              ALL_PROXY: redactProxyUrl(process.env.ALL_PROXY || process.env.all_proxy),
+            }
+            const launcherSettings = services.multiplayer!.getNetworkSettings?.()
+            const sanitizedSettings = launcherSettings
+              ? {
+                  httpProxyEnabled: Boolean(launcherSettings.httpProxyEnabled),
+                  httpProxy: redactProxyUrl(launcherSettings.httpProxy),
+                  multiplayerTransport: launcherSettings.multiplayerTransport,
+                }
+              : undefined
+            const together = services.multiplayer!.getTogetherOverview
+              ? await services.multiplayer!.getTogetherOverview().catch(() => undefined)
+              : undefined
+            return {
+              platform: process.platform,
+              arch: process.arch,
+              interfaces,
+              envProxy,
+              launcherSettings: sanitizedSettings,
+              togetherHomeActive: together?.subscription?.status === 'active',
+              turnRelayAllowance: together?.allowances?.turnEgressBytes,
+              aiEscalationsAllowance: together?.allowances?.aiEscalations,
+            }
+          },
+          async readMultiplayerLogs(input?: { tailLines?: number; filter?: string }) {
+            const tailLines = Math.max(1, Math.min(300, Math.round(input?.tailLines ?? 100)))
+            const logsDir = services.multiplayer!.getLogsDir
+              ? await services.multiplayer!.getLogsDir()
+              : undefined
+            if (!logsDir) {
+              return { path: '', lines: [], totalLines: 0, truncated: false }
+            }
+            const logPath = join(logsDir, 'multiplayer.log')
+            let rawText = ''
+            try {
+              const fsMod = await import('node:fs/promises')
+              rawText = await fsMod.readFile(logPath, 'utf-8')
+            } catch {
+              return { path: logPath, lines: [], totalLines: 0, truncated: false }
+            }
+            let allLines = rawText.split(/\r?\n/).filter((l) => l.length > 0)
+            if (input?.filter) {
+              const needle = input.filter.toLowerCase()
+              allLines = allLines.filter((l) => l.toLowerCase().includes(needle))
+            }
+            const totalLines = allLines.length
+            const truncated = totalLines > tailLines
+            const lines = truncated ? allLines.slice(-tailLines) : allLines
+            return { path: logPath, lines, totalLines, truncated }
           },
         }
       : {}),

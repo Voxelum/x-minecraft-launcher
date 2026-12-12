@@ -387,6 +387,53 @@
         <v-alert v-if="groupError" class="mt-3" density="compact" type="error" closable>
           {{ t('multiplayer.connectionError') }}: {{ groupError }}
         </v-alert>
+
+        <!-- Quick AI Diagnostics Strip for Together Home P2P -->
+        <div
+          class="mt-3 flex flex-wrap items-center gap-1.5"
+          data-testid="p2p-quick-diagnostics"
+        >
+          <span class="flex items-center gap-1 text-xs font-medium opacity-70 mr-1">
+            <v-icon size="14" color="secondary">auto_awesome</v-icon>
+            {{ t('multiplayer.p2pQuickDiagLabel') }}
+          </span>
+          <v-btn
+            size="x-small"
+            :variant="groupError ? 'flat' : 'tonal'"
+            :color="groupError ? 'error' : 'secondary'"
+            prepend-icon="link_off"
+            :loading="diagnosingP2pKind === 'cant_connect'"
+            :disabled="!!diagnosingP2pKind"
+            data-testid="p2p-quick-diag-cant-connect"
+            @click="runP2pQuickDiagnostic('cant_connect')"
+          >
+            {{ t('multiplayer.p2pDiagCantConnect') }}
+          </v-btn>
+          <v-btn
+            size="x-small"
+            variant="tonal"
+            color="secondary"
+            prepend-icon="person_off"
+            :loading="diagnosingP2pKind === 'friend_cant_join'"
+            :disabled="!!diagnosingP2pKind"
+            data-testid="p2p-quick-diag-friend-cant-join"
+            @click="runP2pQuickDiagnostic('friend_cant_join')"
+          >
+            {{ t('multiplayer.p2pDiagFriendCantJoin') }}
+          </v-btn>
+          <v-btn
+            size="x-small"
+            variant="tonal"
+            color="secondary"
+            prepend-icon="network_check"
+            :loading="diagnosingP2pKind === 'high_ping_relay'"
+            :disabled="!!diagnosingP2pKind"
+            data-testid="p2p-quick-diag-high-ping"
+            @click="runP2pQuickDiagnostic('high_ping_relay')"
+          >
+            {{ t('multiplayer.p2pDiagHighPingRelay') }}
+          </v-btn>
+        </div>
         <v-alert
           v-if="showTogetherRecommendation"
           class="mt-3"
@@ -578,6 +625,7 @@
           class="content-panel content-panel--canvas"
         >
           <MultiplayerDedicatedServers
+            :ai-escalations-per-period="togetherOverview?.allowances?.aiEscalations?.perServicePerPeriod"
             @balance-changed="refreshTogether"
             @services-updated="dedicatedServices = $event"
           />
@@ -782,6 +830,13 @@ import { kPeerState } from '@/composables/peers'
 import { useSettings } from '@/composables/setting'
 import { formatDedicatedMoney } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
+import { kAgent } from '@/composables/agent'
+import { useAgentChatOpen } from '@/composables/agentChat'
+import { createAiEscalationId } from '@/util/dedicatedDiagnostics'
+import {
+  formatP2pDiagnosticPrompt,
+  type P2pQuickDiagnosticKind,
+} from '@/util/multiplayerDiagnostics'
 import { injection } from '@/util/inject'
 import { generateBaseName, generateDistinctName } from '@/util/instanceName'
 import {
@@ -803,6 +858,7 @@ import {
   InstanceInstallServiceKey,
   InstanceManifestServiceKey,
   InstanceServiceKey,
+  PeerServiceKey,
   XmclAccountServiceKey,
   type DedicatedRentalServiceRecord,
   type Peer,
@@ -950,6 +1006,40 @@ watch(
 const { t, locale } = useI18n()
 const { handleUrl } = useService(BaseServiceKey)
 const togetherService = useService(XmclAccountServiceKey)
+const peerService = useService(PeerServiceKey)
+const agent = injection(kAgent)
+const p2pAgentSettings = useAgentSettings()
+const { open: openAgentChat } = useAgentChatOpen()
+const diagnosingP2pKind = ref<P2pQuickDiagnosticKind | undefined>()
+
+async function runP2pQuickDiagnostic(kind: P2pQuickDiagnosticKind) {
+  if (diagnosingP2pKind.value) return
+  diagnosingP2pKind.value = kind
+  try {
+    const livePeerState = await peerService.getPeerState().catch(() => undefined)
+    const prompt = formatP2pDiagnosticPrompt({
+      kind,
+      peerState: livePeerState,
+      turnAllowance: togetherOverview.value?.allowances?.turnEgressBytes,
+      hasActiveTogetherHome: hasTogetherHome.value,
+    })
+    const escalationId = createAiEscalationId()
+    await p2pAgentSettings.ready
+    if (!agent.available.value) {
+      await p2pAgentSettings.refreshStatus().catch(() => undefined)
+    }
+    if (!agent.available.value) {
+      openAgentChat({ prompt, kind: 'common' })
+      return
+    }
+    openAgentChat({ kind: 'common' })
+    if (!agent.running.value) {
+      void agent.send(prompt, { escalationId }).catch(() => undefined)
+    }
+  } finally {
+    diagnosingP2pKind.value = undefined
+  }
+}
 const dedicatedRentalService = useService(DedicatedRentalServiceKey)
 const dedicatedServices = shallowRef<DedicatedRentalServiceRecord[]>([])
 async function refreshDedicatedServices() {

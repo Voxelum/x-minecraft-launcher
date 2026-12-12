@@ -1412,6 +1412,13 @@ multiplayer:
   billingServersCount: "{count} aktiv"
   billingServersMonthlySpend: "{amount} / monf base + hourly runz billin"
   billingServersNone: "No aktiv cloud servurz yet."
+  billingAiTroubleshootingTitle: "AI Fixin"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} free fixins left"
+  billingAiTroubleshootingHint: "Unlimted turns per issue. Extra issues use ur moneys."
+  p2pQuickDiagLabel: "Quick AI Fixin:"
+  p2pDiagCantConnect: "P2P Wont Connect"
+  p2pDiagFriendCantJoin: "Fren Cant Join"
+  p2pDiagHighPingRelay: "High Ping / Relay"
 myStuff: MAH STUFF
 natType:
   blocked: BLOCKED
@@ -1952,6 +1959,7 @@ agent:
   suggestion2: MY MODZ R CRASHIN — FIND WHY N HALP ME FIX IT
   suggestion3: 'MAEK A MODPACK: FIND MODZ I WANT N PUT IN DIS GAEM'
   toggleHint: 2 TOGGLE
+  aiBalanceInsufficient: "Ur XMCL Togethr moneys iz too low for moar AI fixin. Plz add moneys in Multiplayr → Billin."
 setting:
   aboutLauncherNotice: NOT AN OFFICIAL MINECRAFT PRODUCTZ. NOT APPROVED BY OR ASSOCIATED WIF MOJANG OR MICROSOFT.
   aiAgentApiKeyDescription: CONFIGUR AN OPENAI-COMPATIBL PROVIDR, SUCH AS OPENAI OR A GATEWAY FUR CLAUDE. TEH KEY IZ STORED LOCALY ON DIS DEVICE.
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "Stop teh servur b4 redeployin modpak changez."
   worldArchiveTitle: "Cloud Wurld Archive"
   settingsSaved: "Servur settingz savd."
+  valuePropAiTroubleshooting: "{count} free AI fixin issues / mo · unlimted turns per issue · extra from moneys"
+  quickDiagLabel: "Quick AI Fixin:"
+  quickDiagStartFailed: "Wont Start"
+  quickDiagCrash: "Servr Ded"
+  quickDiagLagConnection: "Lag / No Connect"
+  quickDiagDiagnoseError: "Fix wif AI"

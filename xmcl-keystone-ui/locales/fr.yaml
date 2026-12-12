@@ -1512,6 +1512,13 @@ multiplayer:
   billingServersCount: "{count} actif(s)"
   billingServersMonthlySpend: "{amount} / mois de base + facturation horaire d’exécution"
   billingServersNone: "Aucun serveur cloud actif pour le moment."
+  billingAiTroubleshootingTitle: "Dépannage IA"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} incidents gratuits restants"
+  billingAiTroubleshootingHint: "Échanges illimités par incident. Les incidents supplémentaires sont facturés sur votre solde."
+  p2pQuickDiagLabel: "Diagnostic IA rapide :"
+  p2pDiagCantConnect: "P2P ne se connecte pas"
+  p2pDiagFriendCantJoin: "Un ami ne peut pas rejoindre"
+  p2pDiagHighPingRelay: "Ping élevé / Relais"
 myStuff: Mon inventaire
 natType:
   blocked: Bloqué
@@ -2051,6 +2058,7 @@ agent:
   thinking: réflexion…
   title: Agent XMCL
   toggleHint: pour basculer
+  aiBalanceInsufficient: "Votre solde XMCL Together est insuffisant pour un dépannage IA supplémentaire. Veuillez recharger votre solde dans Multijoueur → Facturation."
 setting:
   aboutLauncherNotice: CECI N'EST PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ PAR MOJANG OU MICROSOFT ET NON ASSOCIÉ À EUX.
   aiAgentApiKeyDescription: Configurez un fournisseur compatible OpenAI, comme OpenAI ou une passerelle pour Claude. La clé est stockée localement sur cet appareil.
@@ -3626,3 +3634,9 @@ dedicatedServer:
   syncStopFirstHint: "Arrêtez le serveur avant de redéployer les modifications du modpack."
   worldArchiveTitle: "Archive cloud du monde"
   settingsSaved: "Paramètres du serveur enregistrés."
+  valuePropAiTroubleshooting: "{count} dépannages IA gratuits / mois · échanges illimités par incident · supplément facturé sur le solde"
+  quickDiagLabel: "Diagnostic IA rapide :"
+  quickDiagStartFailed: "Ne démarre pas"
+  quickDiagCrash: "Serveur planté"
+  quickDiagLagConnection: "Lag / Connexion"
+  quickDiagDiagnoseError: "Diagnostiquer avec l’IA"

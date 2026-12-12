@@ -363,6 +363,53 @@
           </div>
         </div>
 
+        <!-- Quick AI Diagnostics Strip -->
+        <div
+          class="flex flex-wrap items-center gap-1.5"
+          data-testid="together-quick-diagnostics"
+        >
+          <span class="flex items-center gap-1 text-xs font-medium opacity-70 mr-1">
+            <v-icon size="14" color="secondary">auto_awesome</v-icon>
+            {{ t('dedicatedServer.quickDiagLabel') }}
+          </span>
+          <v-btn
+            size="x-small"
+            :variant="activeService.activeAllocation?.lastError ? 'flat' : 'tonal'"
+            :color="activeService.activeAllocation?.lastError ? 'error' : 'secondary'"
+            prepend-icon="play_disabled"
+            :loading="diagnosingKind === 'start_failed'"
+            :disabled="!!diagnosingKind"
+            data-testid="together-quick-diag-start-failed"
+            @click="runQuickDiagnostic('start_failed')"
+          >
+            {{ t('dedicatedServer.quickDiagStartFailed') }}
+          </v-btn>
+          <v-btn
+            size="x-small"
+            variant="tonal"
+            color="secondary"
+            prepend-icon="bug_report"
+            :loading="diagnosingKind === 'crash'"
+            :disabled="!!diagnosingKind"
+            data-testid="together-quick-diag-crash"
+            @click="runQuickDiagnostic('crash')"
+          >
+            {{ t('dedicatedServer.quickDiagCrash') }}
+          </v-btn>
+          <v-btn
+            size="x-small"
+            variant="tonal"
+            color="secondary"
+            prepend-icon="wifi_off"
+            :loading="diagnosingKind === 'lag_connection'"
+            :disabled="!!diagnosingKind"
+            data-testid="together-quick-diag-lag"
+            @click="runQuickDiagnostic('lag_connection')"
+          >
+            {{ t('dedicatedServer.quickDiagLagConnection') }}
+          </v-btn>
+        </div>
+
         <!-- Startup / Runtime Error Banner -->
         <v-alert
           v-if="activeService.activeAllocation?.lastError"
@@ -371,7 +418,21 @@
           density="compact"
           data-testid="together-server-error-alert"
         >
-          <span class="text-xs">{{ activeService.activeAllocation.lastError }}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs">{{ activeService.activeAllocation.lastError }}</span>
+            <v-btn
+              size="x-small"
+              variant="flat"
+              color="error"
+              prepend-icon="auto_awesome"
+              :loading="diagnosingKind === 'start_failed'"
+              :disabled="!!diagnosingKind"
+              data-testid="together-server-diagnose-error-btn"
+              @click="runQuickDiagnostic('start_failed')"
+            >
+              {{ t('dedicatedServer.quickDiagDiagnoseError') }}
+            </v-btn>
+          </div>
         </v-alert>
       </div>
     </SettingCard>
@@ -768,6 +829,14 @@ import {
   resolveDedicatedTierLimits,
   suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
+import { kAgent } from '@/composables/agent'
+import { useAgentChatOpen } from '@/composables/agentChat'
+import { useAgentSettings } from '@/composables/agent/settings'
+import {
+  createAiEscalationId,
+  formatDedicatedDiagnosticPrompt,
+  type DedicatedQuickDiagnosticKind,
+} from '@/util/dedicatedDiagnostics'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { useIntervalFn } from '@vueuse/core'
@@ -794,6 +863,49 @@ const { enabledMods } = injection(kInstanceModsContext)
 const { gameProfile, userProfile } = injection(kUserContext)
 const dedicatedService = useService(DedicatedRentalServiceKey)
 const { bindings, bind, unbind } = useDedicatedServerBindings()
+const agent = injection(kAgent)
+const agentSettings = useAgentSettings()
+const { open: openAgentChat } = useAgentChatOpen()
+const diagnosingKind = ref<DedicatedQuickDiagnosticKind | undefined>()
+
+async function runQuickDiagnostic(kind: DedicatedQuickDiagnosticKind) {
+  const svc = activeService.value
+  if (!svc || diagnosingKind.value) return
+  diagnosingKind.value = kind
+  try {
+    const consoleRes = await dedicatedService
+      .getDedicatedRentalConsole(svc.serviceId)
+      .catch(() => undefined)
+    const prompt = formatDedicatedDiagnosticPrompt({
+      kind,
+      service: svc,
+      console: consoleRes,
+      serverSettings: {
+        viewDistance: settingsForm.viewDistance,
+        maxPlayers: settingsForm.maxPlayers,
+        difficulty: settingsForm.difficulty,
+        onlineMode: settingsForm.onlineMode,
+      },
+      onlinePlayers: onlinePlayerNames.value,
+      localRuntime: instance.value?.runtime,
+    })
+    const escalationId = createAiEscalationId()
+    await agentSettings.ready
+    if (!agent.available.value) {
+      await agentSettings.refreshStatus().catch(() => undefined)
+    }
+    if (!agent.available.value) {
+      openAgentChat({ prompt, kind: 'common' })
+      return
+    }
+    openAgentChat({ kind: 'common' })
+    if (!agent.running.value) {
+      void agent.send(prompt, { escalationId }).catch(() => undefined)
+    }
+  } finally {
+    diagnosingKind.value = undefined
+  }
+}
 
 const loading = ref(false)
 const requiresSignIn = ref(false)

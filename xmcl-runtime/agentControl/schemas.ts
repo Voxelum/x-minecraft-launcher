@@ -1515,6 +1515,31 @@ export function formatInputError(tool: string, schema: z.ZodType, error: z.ZodEr
   return `${tool} input does not match its schema. ${issues.join(' ')} Expected: ${expectedShape(schema)}`
 }
 
+export const multiplayerStatusSchema = toolObject('multiplayer_status', {})
+
+export const multiplayerNetworkDiagnosticsSchema = toolObject('multiplayer_network_diagnostics', {
+  refreshNat: z
+    .boolean()
+    .optional()
+    .describe('If true, triggers a fresh NAT type probe before returning diagnostics.'),
+})
+
+export const multiplayerLogsReadSchema = toolObject('multiplayer_logs_read', {
+  tailLines: z
+    .number()
+    .int()
+    .min(1)
+    .max(300)
+    .optional()
+    .describe('Number of trailing lines to read from multiplayer.log (default 100, max 300).'),
+  filter: z
+    .string()
+    .min(1)
+    .max(120)
+    .optional()
+    .describe('Optional case-insensitive substring filter applied before taking the tail.'),
+})
+
 export function parseInput<T>(
   tool: string,
   schema: z.ZodType<T>,

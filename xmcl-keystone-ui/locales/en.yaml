@@ -128,6 +128,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "3rd"
   preview3dFirstPerson: "1st"
+  aiBalanceInsufficient: "Your XMCL Together balance is insufficient for extra AI troubleshooting. Please top up your balance in Multiplayer → Billing."
 ago:
   day: '{duration} day ago | {duration} days ago'
   hour: '{duration} hour ago | {duration} hours ago'
@@ -1584,6 +1585,13 @@ multiplayer:
   billingServersCount: '{count} active'
   billingServersMonthlySpend: '{amount} / month base + hourly runtime billing'
   billingServersNone: No active cloud servers yet.
+  billingAiTroubleshootingTitle: "AI Troubleshooting"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} free issues left"
+  billingAiTroubleshootingHint: "Unlimited turns per issue. Extra issues are billed from your balance."
+  p2pQuickDiagLabel: "Quick AI Diagnostics:"
+  p2pDiagCantConnect: "P2P Won't Connect"
+  p2pDiagFriendCantJoin: "Friend Can't Join"
+  p2pDiagHighPingRelay: "High Ping / Relay"
 myStuff: My Stuff
 natType:
   blocked: Blocked
@@ -3489,3 +3497,9 @@ dedicatedServer:
   syncStopFirstHint: "Stop the server before redeploying modpack changes."
   worldArchiveTitle: "Cloud World Archive"
   settingsSaved: "Server settings saved."
+  valuePropAiTroubleshooting: "{count} free AI troubleshooting issues / mo · unlimited turns per issue · extra billed from balance"
+  quickDiagLabel: "Quick AI Diagnostics:"
+  quickDiagStartFailed: "Won't Start"
+  quickDiagCrash: "Server Crashed"
+  quickDiagLagConnection: "Lag / Connection"
+  quickDiagDiagnoseError: "Diagnose with AI"

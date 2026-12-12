@@ -1412,6 +1412,13 @@ multiplayer:
   billingServersCount: "{count} etkin"
   billingServersMonthlySpend: "{amount} / ay taban + saatlik çalışma faturalandırması"
   billingServersNone: "Henüz etkin bulut sunucusu yok."
+  billingAiTroubleshootingTitle: "YZ Sorun Giderme"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} ücretsiz hak kaldı"
+  billingAiTroubleshootingHint: "Sorun başına sınırsız tur. Ek sorunlar bakiyenizden ücretlendirilir."
+  p2pQuickDiagLabel: "Hızlı YZ Tanılama:"
+  p2pDiagCantConnect: "P2P Bağlanmıyor"
+  p2pDiagFriendCantJoin: "Arkadaş Katılamıyor"
+  p2pDiagHighPingRelay: "Yüksek Ping / Aktarıcı"
 myStuff: Eşyalarım
 natType:
   blocked: Engellendi
@@ -2844,6 +2851,7 @@ agent:
     resourcepack: kaynak paketi
     shader: gölgelendirici paketi
   marketResultCount: '{count} sonuç'
+  aiBalanceInsufficient: "Ek yapay zeka sorun giderme için XMCL Together bakiyeniz yetersiz. Çok Oyunculu → Faturalandırma bölümünden bakiye yükleyin."
 minecraftFriends:
   accept: Kabul Et
   add: Arkadaş ekle
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "Mod paketi değişikliklerini yeniden dağıtmadan önce sunucuyu durdurun."
   worldArchiveTitle: "Bulut Dünya Arşivi"
   settingsSaved: "Sunucu ayarları kaydedildi."
+  valuePropAiTroubleshooting: "Ayda {count} ücretsiz YZ sorun giderme · sorun başına sınırsız tur · fazlası bakiyeden düşülür"
+  quickDiagLabel: "Hızlı YZ Tanılama:"
+  quickDiagStartFailed: "Başlamıyor"
+  quickDiagCrash: "Sunucu Çöktü"
+  quickDiagLagConnection: "Gecikme / Bağlantı"
+  quickDiagDiagnoseError: "YZ ile Tanıla"

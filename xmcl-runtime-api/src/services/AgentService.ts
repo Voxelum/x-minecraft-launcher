@@ -457,6 +457,8 @@ export interface AgentStartRunRequest {
   page?: string
   userId?: string
   upstreamProvider?: BuiltinAgentUpstreamProvider
+  /** Optional troubleshooting escalation ID shared across all turns, tool calls, subagents, and compactions in one issue. */
+  escalationId?: string
   readonly?: boolean
 }
 

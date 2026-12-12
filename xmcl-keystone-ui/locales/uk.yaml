@@ -128,6 +128,7 @@ agent:
     resourcepack: ресурспак
     shader: шейдерпак
   marketResultCount: '{count} результатів'
+  aiBalanceInsufficient: "Недостатньо коштів на балансі XMCL Together для додаткової ШІ-діагностики. Поповніть баланс у розділі «Мультиплеєр → Оплата»."
 ago:
   day: '{duration} день тому | {duration} дні тому | {duration} днів тому'
   hour: '{duration} годину тому | {duration} години тому | {duration} годин тому'
@@ -1512,6 +1513,13 @@ multiplayer:
   billingServersCount: "{count} активн."
   billingServersMonthlySpend: "{amount} / міс. база + погодинна оплата роботи"
   billingServersNone: "Активних хмарних серверів ще немає."
+  billingAiTroubleshootingTitle: "ШІ-діагностика"
+  billingAiTroubleshootingRemaining: "Залишилось {remaining} / {included} безкоштовних"
+  billingAiTroubleshootingHint: "Необмежено повідомлень на проблему. Додаткові випадки оплачуються з балансу."
+  p2pQuickDiagLabel: "Швидка ШІ-діагностика:"
+  p2pDiagCantConnect: "P2P не підключається"
+  p2pDiagFriendCantJoin: "Друг не може приєднатися"
+  p2pDiagHighPingRelay: "Високий пінг / Реле"
 myStuff: Мої речі
 natType:
   blocked: Заблоковано
@@ -3474,3 +3482,9 @@ dedicatedServer:
   syncStopFirstHint: "Зупиніть сервер перед повторним розгортанням змін збірки."
   worldArchiveTitle: "Хмарний архів світу"
   settingsSaved: "Налаштування сервера збережено."
+  valuePropAiTroubleshooting: "{count} безкоштовних ШІ-діагностик / міс. · необмежено повідомлень на випадок · додаткові з балансу"
+  quickDiagLabel: "Швидка ШІ-діагностика:"
+  quickDiagStartFailed: "Не запускається"
+  quickDiagCrash: "Збій сервера"
+  quickDiagLagConnection: "Лаги / З’єднання"
+  quickDiagDiagnoseError: "Діагностувати з ШІ"

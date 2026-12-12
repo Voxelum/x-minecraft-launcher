@@ -1403,6 +1403,13 @@ multiplayer:
   billingServersCount: "{count}개 활성"
   billingServersMonthlySpend: "월 기본 {amount} + 실행 시간당 과금"
   billingServersNone: "활성 클라우드 서버가 아직 없습니다."
+  billingAiTroubleshootingTitle: "AI 문제 해결"
+  billingAiTroubleshootingRemaining: "무료 {remaining} / {included}건 남음"
+  billingAiTroubleshootingHint: "문제당 대화 턴 무제한. 초과 시 잔액에서 사용량만큼 차감됩니다."
+  p2pQuickDiagLabel: "빠른 AI 진단:"
+  p2pDiagCantConnect: "P2P 연결 안 됨"
+  p2pDiagFriendCantJoin: "친구가 방에 못 들어옴"
+  p2pDiagHighPingRelay: "높은 핑 / 릴레이 오류"
 myStuff: 내 자료
 natType:
   blocked: 차단됨
@@ -2843,6 +2850,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "3인칭"
   preview3dFirstPerson: "1인칭"
+  aiBalanceInsufficient: "추가 AI 문제 해결을 위한 XMCL Together 잔액이 부족합니다. 멀티플레이 → 결제에서 충전해 주세요."
 difficulty:
   easy: 쉬움
   hard: 어려움
@@ -3470,3 +3478,9 @@ dedicatedServer:
   syncStopFirstHint: "모드팩 변경 사항을 다시 배포하기 전에 서버를 중지하세요."
   worldArchiveTitle: "클라우드 월드 아카이브"
   settingsSaved: "서버 설정이 저장되었습니다."
+  valuePropAiTroubleshooting: "월 {count}건 무료 AI 문제 해결 · 건당 턴 무제한 · 초과 시 잔액에서 차감"
+  quickDiagLabel: "빠른 AI 진단:"
+  quickDiagStartFailed: "시작 실패"
+  quickDiagCrash: "서버 충돌"
+  quickDiagLagConnection: "렉 / 연결 문제"
+  quickDiagDiagnoseError: "AI로 진단"

@@ -90,6 +90,9 @@ import {
   worldsCloneSchema,
   worldsExportSchema,
   worldsImportSchema,
+  multiplayerLogsReadSchema,
+  multiplayerNetworkDiagnosticsSchema,
+  multiplayerStatusSchema,
 } from './schemas'
 import { studioCommands, type RenderModelPreviewFn } from './studioCommands'
 import { TaskBook } from './tasks'
@@ -2017,8 +2020,65 @@ export const agentCommands: readonly AgentCommand[] = [
       return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
     },
   },
+  {
+    name: 'multiplayer_status',
+    description:
+      'Read live Together Home P2P / WebRTC multiplayer status (group/room state, members, NAT type, UPnP router, local IPs, exposed LAN ports, ICE/TURN server metadata, and sanitized peer connections without SDP or credentials).',
+    inputSchema: multiplayerStatusSchema,
+    async run(raw, deps) {
+      const input = parseInput('multiplayer_status', multiplayerStatusSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getMultiplayerStatus
+      return runMultiplayerPortCall(fn ? () => fn() : undefined)
+    },
+  },
+  {
+    name: 'multiplayer_network_diagnostics',
+    description:
+      'Inspect local launcher network environment for P2P troubleshooting (OS platform, network interfaces, launcher proxy/transport settings, redacted env proxy presence, and Together Home TURN relay allowance).',
+    inputSchema: multiplayerNetworkDiagnosticsSchema,
+    async run(raw, deps) {
+      const input = parseInput('multiplayer_network_diagnostics', multiplayerNetworkDiagnosticsSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getMultiplayerNetworkDiagnostics
+      return runMultiplayerPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
+  {
+    name: 'multiplayer_logs_read',
+    description:
+      'Read recent lines from the launcher multiplayer/WebRTC log file (multiplayer.log) for P2P, ICE, signaling, and TURN relay troubleshooting.',
+    inputSchema: multiplayerLogsReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('multiplayer_logs_read', multiplayerLogsReadSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.readMultiplayerLogs
+      return runMultiplayerPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
   ...studioCommands,
 ]
+
+function multiplayerDiagnosticsUnavailable() {
+  return failure(
+    agentError(
+      'unavailable',
+      'Multiplayer P2P diagnostics are not available on this launcher host.',
+      { retryable: false },
+    ),
+  )
+}
+
+async function runMultiplayerPortCall<T>(
+  fn: (() => Promise<T>) | undefined,
+): Promise<CommandResult<unknown>> {
+  if (!fn) return multiplayerDiagnosticsUnavailable()
+  try {
+    return success(await fn())
+  } catch (error) {
+    return failure(caught(error))
+  }
+}
 
 function dedicatedServerUnavailable() {
   return failure(

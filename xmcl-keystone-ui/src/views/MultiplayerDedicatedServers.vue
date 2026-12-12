@@ -310,15 +310,29 @@
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs">{{ service.activeAllocation.lastError }}</span>
-            <v-btn
-              size="x-small"
-              variant="text"
-              color="error"
-              prepend-icon="terminal"
-              @click="openConsole(service)"
-            >
-              {{ t('dedicatedServer.inspectLogs') }}
-            </v-btn>
+            <div class="flex items-center gap-1">
+              <v-btn
+                size="x-small"
+                variant="flat"
+                color="error"
+                prepend-icon="auto_awesome"
+                :loading="diagnosingServiceId === service.serviceId"
+                :disabled="!!diagnosingServiceId"
+                data-testid="dedicated-server-diagnose-error-btn"
+                @click="diagnoseServiceError(service)"
+              >
+                {{ t('dedicatedServer.quickDiagDiagnoseError') }}
+              </v-btn>
+              <v-btn
+                size="x-small"
+                variant="text"
+                color="error"
+                prepend-icon="terminal"
+                @click="openConsole(service)"
+              >
+                {{ t('dedicatedServer.inspectLogs') }}
+              </v-btn>
+            </div>
           </div>
         </v-alert>
       </v-card>
@@ -329,6 +343,7 @@
       v-if="offers.length"
       :offers="offers"
       :recommended-region-code="recommendedRegionCode"
+      :ai-escalations-per-period="aiEscalationsPerPeriod"
       @select="openCreateDialog"
     />
 
@@ -424,6 +439,13 @@ import {
   resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
+import { kAgent } from '@/composables/agent'
+import { useAgentChatOpen } from '@/composables/agentChat'
+import { useAgentSettings } from '@/composables/agent/settings'
+import {
+  createAiEscalationId,
+  formatDedicatedDiagnosticPrompt,
+} from '@/util/dedicatedDiagnostics'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { useIntervalFn } from '@vueuse/core'
@@ -437,6 +459,10 @@ import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
 import MultiplayerDedicatedSettingsDialog from './MultiplayerDedicatedSettingsDialog.vue'
 
+const props = defineProps<{
+  aiEscalationsPerPeriod?: number
+}>()
+
 const emit = defineEmits<{
   (e: 'balance-changed'): void
   (e: 'services-updated', services: DedicatedRentalServiceRecord[]): void
@@ -449,6 +475,40 @@ const dedicatedService = useService(DedicatedRentalServiceKey)
 const { instances, selectedInstance } = injection(kInstances)
 const { gameProfile, userProfile } = injection(kUserContext)
 const { getBoundInstance } = useDedicatedServerBindings()
+const agent = injection(kAgent)
+const agentSettings = useAgentSettings()
+const { open: openAgentChat } = useAgentChatOpen()
+const diagnosingServiceId = ref<string | undefined>()
+
+async function diagnoseServiceError(service: DedicatedRentalServiceRecord) {
+  if (diagnosingServiceId.value) return
+  diagnosingServiceId.value = service.serviceId
+  try {
+    const consoleRes = await dedicatedService
+      .getDedicatedRentalConsole(service.serviceId)
+      .catch(() => undefined)
+    const prompt = formatDedicatedDiagnosticPrompt({
+      kind: 'start_failed',
+      service,
+      console: consoleRes,
+    })
+    const escalationId = createAiEscalationId()
+    await agentSettings.ready
+    if (!agent.available.value) {
+      await agentSettings.refreshStatus().catch(() => undefined)
+    }
+    if (!agent.available.value) {
+      openAgentChat({ prompt, kind: 'common' })
+      return
+    }
+    openAgentChat({ kind: 'common' })
+    if (!agent.running.value) {
+      void agent.send(prompt, { escalationId }).catch(() => undefined)
+    }
+  } finally {
+    diagnosingServiceId.value = undefined
+  }
+}
 
 const loading = ref(false)
 const errorMessage = ref<string>()

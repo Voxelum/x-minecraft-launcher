@@ -128,6 +128,7 @@ agent:
     resourcepack: साधनसङ्ग्रहः (Resource Pack)
     shader: शेडरपेक् (Shader Pack)
   marketResultCount: '{count} परिणामाः'
+  aiBalanceInsufficient: "अतिरिक्त AI समस्या-निवारणाय भवतः XMCL Together धनराशिः अपर्याप्ता अस्ति। कृपया बहुक्रीडक → देयकम् इत्यत्र धनं योजयतु।"
 ago:
   day: '{duration} दिनं पूर्वम् | {duration} दिनानि पूर्वम्'
   hour: '{duration} होरा पूर्वम् | {duration} होराः पूर्वम्'
@@ -1545,6 +1546,13 @@ multiplayer:
   billingServersCount: "{count} सक्रियाः"
   billingServersMonthlySpend: "{amount} / मासः आधारः + प्रतिघण्टं संचालनशुल्कम्"
   billingServersNone: "अद्यापि कोऽपि सक्रियः मेघसेवकः नास्ति।"
+  billingAiTroubleshootingTitle: "AI समस्या-निवारणम्"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} निःशुल्कानि अवशिष्टानि"
+  billingAiTroubleshootingHint: "प्रतिसमस्याम् असीमितसंवादाः। अतिरिक्तसमस्याः शेषात् गण्यन्ते।"
+  p2pQuickDiagLabel: "त्वरित AI निदानम्:"
+  p2pDiagCantConnect: "P2P न सम्बध्यते"
+  p2pDiagFriendCantJoin: "मित्रं न प्रविशति"
+  p2pDiagHighPingRelay: "उच्च पिङ्ग् / रिले"
 myStuff: मम सामग्री
 natType:
   blocked: अवरुद्धम्
@@ -3464,3 +3472,9 @@ dedicatedServer:
   syncStopFirstHint: "परिवर्तनसमूहस्य परिवर्तनानि पुनः स्थापयितुं पूर्वं सेवकं स्थगयतु।"
   worldArchiveTitle: "मेघलोकसंग्रहः"
   settingsSaved: "सेवकविन्यासाः संरक्षिताः।"
+  valuePropAiTroubleshooting: "मासे {count} निःशुल्क AI निदानानि · प्रतिसमस्याम् असीमितसंवादाः · अतिरिक्तं शेषात्"
+  quickDiagLabel: "त्वरित AI निदानम्:"
+  quickDiagStartFailed: "न प्रारभ्यते"
+  quickDiagCrash: "सर्वरः नष्टः"
+  quickDiagLagConnection: "विलम्बः / सम्पर्कः"
+  quickDiagDiagnoseError: "AI द्वारा निदानम्"

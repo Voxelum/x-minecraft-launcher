@@ -1412,6 +1412,13 @@ multiplayer:
   billingServersCount: "{count} activo(s)"
   billingServersMonthlySpend: "{amount} / mes base + facturación por hora de execución"
   billingServersNone: "Aínda non hai servidores na nube activos."
+  billingAiTroubleshootingTitle: "Diagnóstico con IA"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} incidencias gratis restantes"
+  billingAiTroubleshootingHint: "Quendas ilimitadas por incidencia. As incidencias adicionais cóbranse do teu saldo."
+  p2pQuickDiagLabel: "Diagnóstico IA rápido:"
+  p2pDiagCantConnect: "P2P non conecta"
+  p2pDiagFriendCantJoin: "Amigo non pode unirse"
+  p2pDiagHighPingRelay: "Ping alto / Relé"
 myStuff: Mijn Spullen
 natType:
   blocked: Geblokkeerd
@@ -1952,6 +1959,7 @@ agent:
   thinking: pensando…
   title: Axente de XMCL
   toggleHint: para alternar
+  aiBalanceInsufficient: "O teu saldo de XMCL Together é insuficiente para máis diagnósticos con IA. Recarga en Multixogador → Facturación."
 setting:
   aboutLauncherNotice: NON É UN PRODUTO OFICIAL DE MINECRAFT. NON ESTÁ APROBADO POR MOJANG OU MICROSOFT NIN ASOCIADO CON ELES.
   aiAgentApiKeyDescription: Configureer een OpenAI-compatibele provider, zoals OpenAI of een gateway voor Claude. De sleutel wordt lokaal op dit apparaat opgeslagen.
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "Detén o servidor antes de volver despregar os cambios do modpack."
   worldArchiveTitle: "Arquivo do mundo na nube"
   settingsSaved: "Axustes do servidor gardados."
+  valuePropAiTroubleshooting: "{count} diagnósticos IA gratis / mes · quendas ilimitadas por incidencia · adicionais con cargo ao saldo"
+  quickDiagLabel: "Diagnóstico IA rápido:"
+  quickDiagStartFailed: "Non inicia"
+  quickDiagCrash: "Servidor caído"
+  quickDiagLagConnection: "Lag / Conexión"
+  quickDiagDiagnoseError: "Diagnosticar con IA"

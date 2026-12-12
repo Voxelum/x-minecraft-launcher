@@ -368,59 +368,59 @@ describe('dedicatedRental UI helpers', () => {
 
   it('estimates monthly total for example weekly play hours (4 weeks/month)', () => {
     expect(DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS).toBe(8)
-    // Camp Silicon Valley: $4.99 + 32 × $0.21 = $11.71
-    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 21 })).toBe(1171)
-    // Camp Taipei II: $4.99 + 32 × $0.26 = $13.31
-    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 26 })).toBe(1331)
-    // Lodge Silicon Valley: $6.99 + 32 × $0.34 = $17.87
-    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 699, hourlyMinor: 34 })).toBe(1787)
-    // Village Silicon Valley: $8.99 + 32 × $0.51 = $25.31
-    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 899, hourlyMinor: 51 })).toBe(2531)
+    // Camp Silicon Valley: $3.99 + 32 × $0.21 = $10.71
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 21 })).toBe(1071)
+    // Camp Taipei II: $3.99 + 32 × $0.26 = $12.31
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 26 })).toBe(1231)
+    // Lodge Silicon Valley: $3.99 + 32 × $0.34 = $14.87
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 34 })).toBe(1487)
+    // Village Silicon Valley: $3.99 + 32 × $0.51 = $20.31
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 51 })).toBe(2031)
     // Custom weekly hours override
-    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 25 }, 6)).toBe(1099)
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 25 }, 6)).toBe(999)
   })
 
   it('estimates monthly savings vs. typical fixed-monthly server hosts for hourly offers', () => {
-    // Camp Silicon Valley: $17.90 - $11.71 = $6.19
+    // Camp Silicon Valley: $17.90 - $10.71 = $7.19
     expect(
       estimateDedicatedMonthlySavingsForWeeklyHours({
         offerId: 'together-camp-us-sv',
         tier: 'camp',
         displayName: 'Together Camp (Silicon Valley)',
-        monthlyBaseMinor: 499,
+        monthlyBaseMinor: 399,
         hourlyMinor: 21,
       }),
-    ).toBe(619)
-    // Camp Taipei II: $17.90 - $13.31 = $4.59
+    ).toBe(719)
+    // Camp Taipei II: $17.90 - $12.31 = $5.59
     expect(
       estimateDedicatedMonthlySavingsForWeeklyHours({
         offerId: 'together-camp-tpe',
         tier: 'camp',
         displayName: 'Together Camp (Taipei II)',
-        monthlyBaseMinor: 499,
+        monthlyBaseMinor: 399,
         hourlyMinor: 26,
       }),
-    ).toBe(459)
-    // Lodge Silicon Valley: $23.80 - $17.87 = $5.93
+    ).toBe(559)
+    // Lodge Silicon Valley: $23.80 - $14.87 = $8.93
     expect(
       estimateDedicatedMonthlySavingsForWeeklyHours({
         offerId: 'together-lodge-us-sv',
         tier: 'lodge',
         displayName: 'Together Lodge (Silicon Valley)',
-        monthlyBaseMinor: 699,
+        monthlyBaseMinor: 399,
         hourlyMinor: 34,
       }),
-    ).toBe(593)
-    // Village Silicon Valley: $35.00 - $25.31 = $9.69
+    ).toBe(893)
+    // Village Silicon Valley: $35.00 - $20.31 = $14.69
     expect(
       estimateDedicatedMonthlySavingsForWeeklyHours({
         offerId: 'together-village-us-sv',
         tier: 'village',
         displayName: 'Together Village (Silicon Valley)',
-        monthlyBaseMinor: 899,
+        monthlyBaseMinor: 399,
         hourlyMinor: 51,
       }),
-    ).toBe(969)
+    ).toBe(1469)
     // Monthly flat offers return 0 savings
     expect(
       estimateDedicatedMonthlySavingsForWeeklyHours({

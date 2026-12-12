@@ -1441,6 +1441,13 @@ multiplayer:
   billingServersCount: "{count} 台稼働中"
   billingServersMonthlySpend: "月額基本料 {amount} + 稼働時間に応じた従量課金"
   billingServersNone: "稼働中のクラウドサーバーはまだありません。"
+  billingAiTroubleshootingTitle: "AI トラブルシューティング"
+  billingAiTroubleshootingRemaining: "残り {remaining} / {included} 件（無料）"
+  billingAiTroubleshootingHint: "1件の診断につきターン数無制限。超過分は残高から従量課金されます。"
+  p2pQuickDiagLabel: "クイック AI 診断:"
+  p2pDiagCantConnect: "P2P に接続できない"
+  p2pDiagFriendCantJoin: "フレンドが参加できない"
+  p2pDiagHighPingRelay: "高 Ping / リレー異常"
 myStuff: 私の作品
 natType:
   blocked: ブロックされた
@@ -2035,6 +2042,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "三人称"
   preview3dFirstPerson: "一人称"
+  aiBalanceInsufficient: "追加の AI トラブルシューティングを行うための XMCL Together 残高が不足しています。「マルチプレイ → 請求」からチャージしてください。"
 setting:
   aboutLauncherNotice: MINECRAFT の公式製品ではありません。MOJANG または MICROSOFT によって承認されたものではなく、関連もありません。
   aiAgentApiKeyDescription: OpenAI や Claude 用ゲートウェイなど、OpenAI 互換プロバイダーを設定します。キーはこのデバイスにローカル保存されます。
@@ -3514,3 +3522,9 @@ dedicatedServer:
   syncStopFirstHint: "MODパックの変更を再デプロイする前にサーバーを停止してください。"
   worldArchiveTitle: "クラウドワールドアーカイブ"
   settingsSaved: "サーバー設定を保存しました。"
+  valuePropAiTroubleshooting: "月 {count} 件の無料 AI トラブルシューティング · 1件あたりターン無制限 · 超過分は残高から課金"
+  quickDiagLabel: "クイック AI 診断:"
+  quickDiagStartFailed: "起動できない"
+  quickDiagCrash: "サーバークラッシュ"
+  quickDiagLagConnection: "ラグ / 接続問題"
+  quickDiagDiagnoseError: "AI で診断"

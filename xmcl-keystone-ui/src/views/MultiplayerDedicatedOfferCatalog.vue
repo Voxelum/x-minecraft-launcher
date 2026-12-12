@@ -29,6 +29,10 @@
           <v-icon size="13" color="info">cloud_done</v-icon>
           <span>{{ t('dedicatedServer.valuePropWorld') }}</span>
         </span>
+        <span class="value-prop-chip" data-testid="dedicated-value-prop-ai">
+          <v-icon size="13" color="secondary">auto_awesome</v-icon>
+          <span>{{ t('dedicatedServer.valuePropAiTroubleshooting', { count: effectiveAiEscalationsPerPeriod }) }}</span>
+        </span>
       </div>
     </div>
 
@@ -197,9 +201,12 @@ import MultiplayerDedicatedRegionMap from './MultiplayerDedicatedRegionMap.vue'
 const props = defineProps<{
   offers: DedicatedRentalOffer[]
   recommendedRegionCode?: string
+  aiEscalationsPerPeriod?: number
   compact?: boolean
   hideHeader?: boolean
 }>()
+
+const effectiveAiEscalationsPerPeriod = computed(() => props.aiEscalationsPerPeriod ?? 10)
 
 const emit = defineEmits<{
   (e: 'select', offer: DedicatedRentalOffer): void

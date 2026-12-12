@@ -128,6 +128,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "तृतीय"
   preview3dFirstPerson: "प्रथम"
+  aiBalanceInsufficient: "अतिरिक्त AI समस्या निवारण के लिए आपका XMCL Together बैलेंस पर्याप्त नहीं है। कृपया मल्टीप्लेयर → बिलिंग में बैलेंस जोड़ें।"
 ago:
   day: '{duration} दिन पहले | {duration} दिन पहले'
   hour: '{duration} घंटे पहले | {duration} घंटे पहले'
@@ -1547,6 +1548,13 @@ multiplayer:
   billingServersCount: "{count} सक्रिय"
   billingServersMonthlySpend: "{amount} / माह आधार + प्रति घंटा रनटाइम बिलिंग"
   billingServersNone: "अभी तक कोई सक्रिय क्लाउड सर्वर नहीं है।"
+  billingAiTroubleshootingTitle: "AI समस्या निवारण"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} मुफ़्त शेष"
+  billingAiTroubleshootingHint: "प्रति समस्या असीमित संदेश। अतिरिक्त समस्याओं का शुल्क बैलेंस से कटेगा।"
+  p2pQuickDiagLabel: "त्वरित AI निदान:"
+  p2pDiagCantConnect: "P2P कनेक्ट नहीं हो रहा"
+  p2pDiagFriendCantJoin: "दोस्त जुड़ नहीं पा रहा"
+  p2pDiagHighPingRelay: "हाई पिंग / रिले"
 myStuff: मेरी चीजें
 natType:
   blocked: अवरुद्ध
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "मॉडपैक बदलाव फिर से डिप्लॉय करने से पहले सर्वर बंद करें।"
   worldArchiveTitle: "क्लाउड वर्ल्ड आर्काइव"
   settingsSaved: "सर्वर सेटिंग्स सहेजी गईं।"
+  valuePropAiTroubleshooting: "{count} मुफ़्त AI समस्या निवारण / माह · प्रति समस्या असीमित संदेश · अतिरिक्त बैलेंस से"
+  quickDiagLabel: "त्वरित AI निदान:"
+  quickDiagStartFailed: "शुरू नहीं हो रहा"
+  quickDiagCrash: "सर्वर क्रैश"
+  quickDiagLagConnection: "लैग / कनेक्शन"
+  quickDiagDiagnoseError: "AI से निदान करें"

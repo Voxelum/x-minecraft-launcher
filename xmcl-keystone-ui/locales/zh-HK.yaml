@@ -133,6 +133,7 @@ agent:
     resourcepack: 資源包
     shader: 光影包包
   marketResultCount: 共 {count} 個結果
+  aiBalanceInsufficient: "你的 XMCL Together 餘額不足，無法進行額外 AI 排障。請前往「多人連線 → 帳單」增值。"
 ago:
   day: '{duration} 天前'
   hour: '{duration} 小時前'
@@ -1602,6 +1603,13 @@ multiplayer:
   billingServersCount: 已開啟 {count} 台
   billingServersMonthlySpend: 每月基礎費用 {amount} + 按運行小時計費
   billingServersNone: 暫未開啟雲端伺服器。
+  billingAiTroubleshootingTitle: "AI 智能排障"
+  billingAiTroubleshootingRemaining: "剩餘 {remaining} / {included} 次免費排障"
+  billingAiTroubleshootingHint: "每次排障不限對話輪次，超出免費次數後由帳戶餘額按量計費。"
+  p2pQuickDiagLabel: "一鍵 AI 排障："
+  p2pDiagCantConnect: "P2P 連唔上"
+  p2pDiagFriendCantJoin: "好友入唔到房"
+  p2pDiagHighPingRelay: "延遲高 / 中繼異常"
 myStuff: 個人中心
 natType:
   blocked: 無法存取網際網絡
@@ -3541,3 +3549,9 @@ dedicatedServer:
   syncStopFirstHint: "請先停止伺服器，再重新部署整合包變更。"
   worldArchiveTitle: "雲端世界封存"
   settingsSaved: "伺服器設定已儲存。"
+  valuePropAiTroubleshooting: "每月 {count} 次免費 AI 排障 · 每次問題不限對話輪次 · 超出按餘額計費"
+  quickDiagLabel: "一鍵 AI 排障："
+  quickDiagStartFailed: "無法啟動"
+  quickDiagCrash: "伺服器崩潰"
+  quickDiagLagConnection: "延遲 / 連線問題"
+  quickDiagDiagnoseError: "AI 診斷錯誤"

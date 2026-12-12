@@ -636,4 +636,14 @@ export interface LauncherPort {
   getDedicatedRentalWorldDownload?(serviceId: string): Promise<DedicatedRentalWorldDownloadResult>
   resetDedicatedRentalWorld?(serviceId: string): Promise<DedicatedRentalServiceRecord>
   cancelDedicatedRentalService?(serviceId: string): Promise<DedicatedRentalServiceRecord>
+
+  // Together Home P2P / Multiplayer Diagnostics (read-only)
+  getMultiplayerStatus?(): Promise<Record<string, unknown>>
+  getMultiplayerNetworkDiagnostics?(input?: { refreshNat?: boolean }): Promise<Record<string, unknown>>
+  readMultiplayerLogs?(input?: { tailLines?: number; filter?: string }): Promise<{
+    path: string
+    lines: string[]
+    totalLines: number
+    truncated: boolean
+  }>
 }

@@ -1484,6 +1484,13 @@ multiplayer:
   billingServersCount: "{count} aktiv"
   billingServersMonthlySpend: "{amount} / Monat Grundgebühr + stündliche Laufzeitabrechnung"
   billingServersNone: "Noch keine aktiven Cloud-Server."
+  billingAiTroubleshootingTitle: "KI-Fehlerbehebung"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} kostenlose Fälle übrig"
+  billingAiTroubleshootingHint: "Unbegrenzte Nachrichten pro Fall. Zusätzliche Fälle werden vom Guthaben abgerechnet."
+  p2pQuickDiagLabel: "KI-Schnelldiagnose:"
+  p2pDiagCantConnect: "P2P verbindet nicht"
+  p2pDiagFriendCantJoin: "Freund kann nicht beitreten"
+  p2pDiagHighPingRelay: "Hoher Ping / Relay"
 myStuff: Meine Materialien
 natType:
   blocked: Blockiert
@@ -2028,6 +2035,7 @@ agent:
   suggestion2: Meine Mods stürzen ab – finde die Ursache und sag mir, wie ich es beheben kann
   suggestion3: 'Ein Modpack erstellen: Finde Mods für gewünschte Funktionen und installiere sie in dieser Instanz'
   toggleHint: zum Umschalten
+  aiBalanceInsufficient: "Dein XMCL-Together-Guthaben reicht für zusätzliche KI-Fehlerbehebung nicht aus. Bitte lade dein Guthaben unter Mehrspieler → Abrechnung auf."
 setting:
   aboutLauncherNotice: KEIN OFFIZIELLES MINECRAFT-PRODUKT. NICHT VON MOJANG ODER MICROSOFT GENEHMIGT ODER MIT IHNEN VERBUNDEN.
   aiAgentApiKeyDescription: Konfigurieren Sie einen OpenAI-kompatiblen Anbieter, z. B. OpenAI oder ein Gateway für Claude. Der Schlüssel wird lokal auf diesem Gerät gespeichert.
@@ -3601,3 +3609,9 @@ dedicatedServer:
   syncStopFirstHint: "Stoppe den Server, bevor du Modpack-Änderungen erneut bereitstellst."
   worldArchiveTitle: "Cloud-Weltarchiv"
   settingsSaved: "Servereinstellungen gespeichert."
+  valuePropAiTroubleshooting: "{count} kostenlose KI-Fehlerbehebungen / Monat · unbegrenzte Züge pro Fall · weitere über Guthaben"
+  quickDiagLabel: "KI-Schnelldiagnose:"
+  quickDiagStartFailed: "Startet nicht"
+  quickDiagCrash: "Server abgestürzt"
+  quickDiagLagConnection: "Lag / Verbindung"
+  quickDiagDiagnoseError: "Mit KI diagnostizieren"

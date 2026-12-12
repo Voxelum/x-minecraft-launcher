@@ -1424,6 +1424,13 @@ multiplayer:
   billingServersCount: "{count} نشط"
   billingServersMonthlySpend: "{amount} / شهر أساسي + فوترة بالساعة أثناء التشغيل"
   billingServersNone: "لا توجد خوادم سحابية نشطة بعد."
+  billingAiTroubleshootingTitle: "تشخيص الذكاء الاصطناعي"
+  billingAiTroubleshootingRemaining: "متبقي {remaining} / {included} مجاناً"
+  billingAiTroubleshootingHint: "رسائل غير محدودة لكل مشكلة. تُحتسب المشكلات الإضافية من رصيدك."
+  p2pQuickDiagLabel: "تشخيص ذكاء اصطناعي سريع:"
+  p2pDiagCantConnect: "فشل اتصال P2P"
+  p2pDiagFriendCantJoin: "لا يمكن للصديق الانضمام"
+  p2pDiagHighPingRelay: "بينج مرتفع / مرحّل"
 myStuff: أشيائي
 natType:
   blocked: محظور
@@ -1969,6 +1976,7 @@ agent:
   thinking: جارٍ التفكير…
   title: وكيل XMCL
   toggleHint: للتبديل
+  aiBalanceInsufficient: "رصيد XMCL Together غير كافٍ لاستكشاف الأخطاء الإضافي بالذكاء الاصطناعي. يرجى شحن الرصيد من اللعب الجماعي ← الفوترة."
 setting:
   aboutLauncherNotice: ليس منتجًا رسميًا من MINECRAFT. غير معتمد من MOJANG أو MICROSOFT ولا يرتبط بهما.
   aiAgentApiKeyDescription: قم بتكوين موفر متوافق مع OpenAI، مثل OpenAI أو بوابة لـ Claude. يتم تخزين المفتاح محليًا على هذا الجهاز.
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "أوقف الخادم قبل إعادة نشر تغييرات حزمة التعديلات."
   worldArchiveTitle: "أرشيف العالم السحابي"
   settingsSaved: "تم حفظ إعدادات الخادم."
+  valuePropAiTroubleshooting: "{count} حالات تشخيص ذكاء اصطناعي مجانية / شهر · رسائل غير محدودة لكل حالة · الإضافي من الرصيد"
+  quickDiagLabel: "تشخيص ذكاء اصطناعي سريع:"
+  quickDiagStartFailed: "لا يبدأ التشغيل"
+  quickDiagCrash: "تعطل الخادم"
+  quickDiagLagConnection: "تأخير / اتصال"
+  quickDiagDiagnoseError: "تشخيص بالذكاء الاصطناعي"

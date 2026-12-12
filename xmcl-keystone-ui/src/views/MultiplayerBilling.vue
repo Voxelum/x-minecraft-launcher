@@ -182,6 +182,36 @@
             </v-btn>
           </div>
         </div>
+
+        <template v-if="aiEscalationsAllowance && aiEscalationsAllowance.included > 0">
+          <v-divider />
+          <div
+            class="flex flex-wrap items-center justify-between gap-4 pa-5"
+            data-testid="billing-ai-escalations-row"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <v-icon size="20" color="secondary">auto_awesome</v-icon>
+                <span class="text-base font-semibold">{{ t('multiplayer.billingAiTroubleshootingTitle') }}</span>
+                <v-chip
+                  size="x-small"
+                  :color="aiEscalationsAllowance.remaining > 0 ? 'success' : 'warning'"
+                  variant="tonal"
+                >
+                  {{
+                    t('multiplayer.billingAiTroubleshootingRemaining', {
+                      remaining: aiEscalationsAllowance.remaining,
+                      included: aiEscalationsAllowance.included,
+                    })
+                  }}
+                </v-chip>
+              </div>
+              <div class="mt-1 text-sm opacity-75">
+                {{ t('multiplayer.billingAiTroubleshootingHint') }}
+              </div>
+            </div>
+          </div>
+        </template>
       </v-card>
     </div>
 
@@ -255,6 +285,8 @@ const validTopUpAmount = computed(
 const hasActiveSubscription = computed(
   () => !!props.overview?.subscription && props.overview.subscription.status !== 'cancelled',
 )
+
+const aiEscalationsAllowance = computed(() => props.overview?.allowances?.aiEscalations)
 
 const activeServers = computed(() =>
   (props.dedicatedServices ?? []).filter((s) => s.status === 'active'),

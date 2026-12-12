@@ -99,6 +99,7 @@ agent:
   inputPlaceholder: Спросите агента… (Enter — отправить, Shift+Enter — новая строка)
   disabledPlaceholder: Agent отключен
   toggleHint: переключить
+  aiBalanceInsufficient: "Недостаточно средств на балансе XMCL Together для дополнительной ИИ-диагностики. Пополните баланс в разделе «Мультиплеер → Оплата»."
 ago:
   day: '{duration} день назад | {duration} дней назад'
   hour: '{duration} час назад | {duration} часов назад'
@@ -1229,6 +1230,13 @@ multiplayer:
   billingServersCount: "{count} активн."
   billingServersMonthlySpend: "{amount} / мес. база + почасовая оплата работы"
   billingServersNone: "Активных облачных серверов пока нет."
+  billingAiTroubleshootingTitle: "ИИ-диагностика"
+  billingAiTroubleshootingRemaining: "Осталось {remaining} / {included} бесплатных"
+  billingAiTroubleshootingHint: "Неограниченное число сообщений в рамках одной проблемы. Дополнительные списываются с баланса."
+  p2pQuickDiagLabel: "Быстрая ИИ-диагностика:"
+  p2pDiagCantConnect: "P2P не подключается"
+  p2pDiagFriendCantJoin: "Друг не может войти"
+  p2pDiagHighPingRelay: "Высокий пинг / Реле"
 myStuff: Мой контент
 natType:
   blocked: Заблокирован
@@ -2578,3 +2586,9 @@ dedicatedServer:
   syncStopFirstHint: "Остановите сервер перед повторным развёртыванием изменений сборки."
   worldArchiveTitle: "Облачный архив мира"
   settingsSaved: "Настройки сервера сохранены."
+  valuePropAiTroubleshooting: "{count} бесплатных ИИ-диагностик / мес. · без ограничений по сообщениям · сверх лимита с баланса"
+  quickDiagLabel: "Быстрая ИИ-диагностика:"
+  quickDiagStartFailed: "Не запускается"
+  quickDiagCrash: "Краш сервера"
+  quickDiagLagConnection: "Лаги / Подключение"
+  quickDiagDiagnoseError: "Диагностика с ИИ"

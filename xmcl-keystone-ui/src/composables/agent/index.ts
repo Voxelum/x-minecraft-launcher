@@ -12,7 +12,7 @@ import { useService } from '../service'
 import { kUserContext } from '../user'
 import { injection } from '@/util/inject'
 import { pushAgentBubble, clearAgentBubbles } from './bubbles'
-import { useLocalAgent, type AgentContextUsage } from './local'
+import { useLocalAgent, type AgentContextUsage, type AgentSendOptions } from './local'
 import { useAgentSettings } from './settings'
 import { useAgentChatOpen, useAgentChatStatus } from '../agentChat'
 import { migrateLegacyLauncherConversations } from './migration'
@@ -32,7 +32,7 @@ export interface AgentSession {
   readonly providerOverride: Ref<BuiltinAgentUpstreamProvider | undefined>
   loadConversationForCurrentInstance(): Promise<void>
   replaceMessages(messages: AgentMessage[]): Promise<void>
-  send(userInput: string): Promise<void>
+  send(userInput: string, options?: AbortSignal | AgentSendOptions): Promise<void>
   reset(): Promise<void>
   abort(): void
 }
@@ -82,9 +82,9 @@ export function useAgent(): AgentSession {
       await ensureActivated()
       await local.load(PERSONAL_AGENT_SCOPE)
     },
-    send: async (userInput: string) => {
+    send: async (userInput: string, options?: AbortSignal | AgentSendOptions) => {
       await ensureActivated()
-      await local.send(userInput)
+      await local.send(userInput, options)
     },
     replaceMessages: async (messages: AgentMessage[]) => {
       await ensureActivated()

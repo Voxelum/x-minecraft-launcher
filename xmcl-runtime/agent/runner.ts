@@ -185,6 +185,15 @@ export class AgentRunManager {
 
       controller.signal.throwIfAborted()
 
+      const storedContext = isRecord(conversation.context) ? conversation.context : {}
+      const activeEscalationId = (
+        typeof request.escalationId === 'string' && request.escalationId.trim()
+          ? request.escalationId.trim()
+          : typeof storedContext.escalationId === 'string' && storedContext.escalationId.trim()
+            ? storedContext.escalationId.trim()
+            : undefined
+      )
+
       // Per-run confirmation wrapper: allow_all auto-approves non-high-risk actions only
       const confirm = async (payload: AgentUiConfirmPayload): Promise<AgentUiConfirmDecision> => {
         if (active.allowAll && payload.risk !== 'high') {
@@ -305,6 +314,7 @@ export class AgentRunManager {
           agentType: 'launcher',
           locale: request.locale,
           ...(request.upstreamProvider ? { provider: request.upstreamProvider } : {}),
+          ...(activeEscalationId ? { escalationId: activeEscalationId } : {}),
           ...(documents.length > 0 ? { documents } : {}),
           sessionContext: childSessionContext,
         }
@@ -395,6 +405,7 @@ export class AgentRunManager {
         agentType: key.agentId,
         locale: request.locale,
         ...(request.upstreamProvider ? { provider: request.upstreamProvider } : {}),
+        ...(activeEscalationId ? { escalationId: activeEscalationId } : {}),
         ...(documents.length > 0 ? { documents } : {}),
         sessionContext,
       }
@@ -404,7 +415,6 @@ export class AgentRunManager {
       modelId = clientConfig.model.id
 
       // Drain passive events & passive context changes
-      const storedContext = isRecord(conversation.context) ? conversation.context : {}
       const prevPassive = isRecord(storedContext.passiveContext)
         ? (storedContext.passiveContext as AgentPassiveContext)
         : undefined
@@ -440,6 +450,7 @@ export class AgentRunManager {
           promptVersion: 1,
           agentType: 'compaction',
           locale: request.locale,
+          ...(activeEscalationId ? { escalationId: activeEscalationId } : {}),
         })
         const summaryMsg = await streamFn(
           compactionConfig.model,
@@ -467,6 +478,7 @@ export class AgentRunManager {
         ...storedContext,
         systemPrompt,
         passiveContext: currentPassive,
+        ...(activeEscalationId ? { escalationId: activeEscalationId } : {}),
       })
 
       const priorLlmMessages: LlmMessage[] = historyMessages

@@ -133,6 +133,7 @@ agent:
   passiveModDiagnosisSummary: 已检查 {checked} 个模组 · {incompatibilities} 个不兼容 · {duplicates} 个重复
   passiveModDuplicate: 重复的 {mod}：{files}
   passiveModInstalled: 已安装 {version}
+  aiBalanceInsufficient: "你的 XMCL Together 余额不足，无法继续额外 AI 排障。请前往「多人联机 → 账单」充值。"
 ago:
   day: '{duration} 天前'
   hour: '{duration} 小时前'
@@ -1584,6 +1585,13 @@ multiplayer:
   billingServersCount: 已开启 {count} 台
   billingServersMonthlySpend: 每月基础费用 {amount} + 按运行小时计费
   billingServersNone: 暂未开启云端服务器。
+  billingAiTroubleshootingTitle: "AI 智能排障"
+  billingAiTroubleshootingRemaining: "剩余 {remaining} / {included} 次免费排障"
+  billingAiTroubleshootingHint: "每次排障不限对话轮次，超出免费次数后从账户余额按量计费。"
+  p2pQuickDiagLabel: "一键 AI 排障："
+  p2pDiagCantConnect: "P2P 连不上"
+  p2pDiagFriendCantJoin: "好友进不去房间"
+  p2pDiagHighPingRelay: "延迟高 / 中继异常"
 myStuff: 个人中心
 migrateMinecraft:
   name: 迁移 Minecraft 文件
@@ -3576,3 +3584,9 @@ dedicatedServer:
   syncStopFirstHint: "请先停服存档，再重新部署整合包变更。"
   worldArchiveTitle: "云端世界存档"
   settingsSaved: "服务器设置已保存。"
+  valuePropAiTroubleshooting: "每月 {count} 次免费 AI 排障 · 每次问题不限对话轮次 · 超出按余额计费"
+  quickDiagLabel: "一键 AI 排障："
+  quickDiagStartFailed: "启动失败"
+  quickDiagCrash: "服务器崩溃"
+  quickDiagLagConnection: "卡顿 / 连不上"
+  quickDiagDiagnoseError: "AI 诊断错误"

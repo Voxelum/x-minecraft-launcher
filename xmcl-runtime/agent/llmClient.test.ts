@@ -174,7 +174,12 @@ describe('executeOneShotToolCall', () => {
       dpopProof: 'staging-proof',
     })
 
-    const builtInContext = { promptVersion: 1, agentType: 'modpack-changelog', locale: 'en' }
+    const builtInContext = {
+      promptVersion: 1,
+      agentType: 'modpack-changelog',
+      locale: 'en',
+      escalationId: 'esc_test123456',
+    }
     await executeOneShotToolCall(createBaseOptions({ builtInContext }), {
       resolveProvider: async () => ({ mode: 'builtin' }),
       resolveXmclAuth,
@@ -193,6 +198,7 @@ describe('executeOneShotToolCall', () => {
       'x-xmcl-account-id': 'acc-99',
       DPoP: 'staging-proof',
       'x-xmcl-ai-provider': 'deepseek',
+      'x-xmcl-ai-escalation-id': 'esc_test123456',
     })
     expect(capturedBody.xmcl).toEqual({ ...builtInContext, provider: 'deepseek' })
   })

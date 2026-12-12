@@ -1410,6 +1410,13 @@ multiplayer:
   billingServersCount: "{count} actief"
   billingServersMonthlySpend: "{amount} / maand basis + uurtarief tijdens gebruik"
   billingServersNone: "Nog geen actieve cloudservers."
+  billingAiTroubleshootingTitle: "AI-probleemoplossing"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} gratis gevallen over"
+  billingAiTroubleshootingHint: "Onbeperkte beurten per probleem. Extra gevallen worden van je saldo afgeschreven."
+  p2pQuickDiagLabel: "Snelle AI-diagnose:"
+  p2pDiagCantConnect: "P2P verbindt niet"
+  p2pDiagFriendCantJoin: "Vriend kan niet meedoen"
+  p2pDiagHighPingRelay: "Hoge ping / Relay"
 myStuff: Mijn Spullen
 natType:
   blocked: Geblokkeerd
@@ -1950,6 +1957,7 @@ agent:
   suggestion2: Mijn mods crashen — zoek de oorzaak en vertel me hoe ik het kan oplossen
   suggestion3: 'Bouw een modpack: zoek mods voor een gewenste functie en installeer ze in deze instantie'
   toggleHint: om te schakelen
+  aiBalanceInsufficient: "Je XMCL Together-saldo is onvoldoende voor extra AI-probleemoplossing. Waardeer op bij Multiplayer → Facturering."
 setting:
   aboutLauncherNotice: GEEN OFFICIEEL MINECRAFT-PRODUCT. NIET GOEDGEKEURD DOOR OF VERBONDEN MET MOJANG OF MICROSOFT.
   aiAgentApiKeyDescription: Configureer een OpenAI-compatibele provider, zoals OpenAI of een gateway voor Claude. De sleutel wordt lokaal op dit apparaat opgeslagen.
@@ -3464,3 +3472,9 @@ dedicatedServer:
   syncStopFirstHint: "Stop de server voordat je wijzigingen in het modpack opnieuw uitrolt."
   worldArchiveTitle: "Cloud-wereldarchief"
   settingsSaved: "Serverinstellingen opgeslagen."
+  valuePropAiTroubleshooting: "{count} gratis AI-diagnoses / mnd · onbeperkte beurten per probleem · extra via saldo"
+  quickDiagLabel: "Snelle AI-diagnose:"
+  quickDiagStartFailed: "Start niet"
+  quickDiagCrash: "Server gecrasht"
+  quickDiagLagConnection: "Lag / Verbinding"
+  quickDiagDiagnoseError: "Diagnose met AI"

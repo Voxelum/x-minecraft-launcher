@@ -2,6 +2,7 @@ import { mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { AgentService } from '~/agent'
 import { BaseService, kGameDataPath, LauncherAppPlugin } from '~/app'
+import { kLogRoot } from '~/infra/log_consumer'
 import { kCommandHost } from '~/commands/kCommandHost'
 import { VersionInstallService, VersionMetadataService } from '~/install'
 import { InstanceBlueprintsService, InstanceLogService, InstanceModsService, InstanceOptionsService, InstanceResourcePackService, InstanceSavesService, InstanceService, InstanceShaderPacksService } from '~/instance'
@@ -13,7 +14,9 @@ import { InstanceInstallService } from '~/instanceIO'
 import { LaunchService, VersionService } from '~/launch'
 import { ModpackService } from '~/modpack'
 import { DedicatedRentalService } from '~/dedicatedRental'
+import { PeerService } from '~/peer'
 import { RemoteServerService } from '~/remoteServer'
+import { XmclAccountService } from '~/xmclAccount'
 import { CurseforgeV1Client, FileModLoaderType } from '@xmcl/curseforge'
 import { ModrinthV2Client } from '@xmcl/modrinth'
 import { parseMarketRef } from '@xmcl/runtime-api'
@@ -68,6 +71,8 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
       const base = await app.registry.getOrCreate(BaseService)
       const remoteServer = await app.registry.getOrCreate(RemoteServerService)
       const dedicatedRental = await app.registry.getOrCreate(DedicatedRentalService)
+      const peerService = await app.registry.getOrCreate(PeerService)
+      const xmclAccount = await app.registry.getOrCreate(XmclAccountService)
       const settings = await app.registry.get(kSettings)
       const getGameDataPath = await app.registry.get(kGameDataPath)
       const port = createServiceLauncherPort({
@@ -84,6 +89,18 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
         saves,
         remoteServer,
         dedicatedRental,
+        multiplayer: {
+          getPeerState: async () => (await peerService.getPeerState()) as unknown as Record<string, unknown>,
+          refreshNatType: () => (peerService as unknown as { refreshNat?: () => Promise<void> }).refreshNat?.() ?? Promise.resolve(),
+          getNetworkSettings: () => ({
+            httpProxy: settings.httpProxy,
+            httpProxyEnabled: settings.httpProxyEnabled,
+            multiplayerTransport: (settings as unknown as { multiplayerTransport?: string }).multiplayerTransport,
+            apiSets: settings.apiSets,
+          }),
+          getTogetherOverview: () => xmclAccount.getTogetherOverview().catch(() => undefined),
+          getLogsDir: () => app.registry.get(kLogRoot),
+        },
         system: {
           getSystemInfo: () => base.getSystemInfo(),
         },

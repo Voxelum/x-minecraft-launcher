@@ -1506,6 +1506,13 @@ multiplayer:
   billingServersCount: "{count} aktywn."
   billingServersMonthlySpend: "{amount} / mies. baza + rozliczanie godzinowe za czas pracy"
   billingServersNone: "Brak aktywnych serwerów w chmurze."
+  billingAiTroubleshootingTitle: "Diagnostyka AI"
+  billingAiTroubleshootingRemaining: "Pozostało {remaining} / {included} darmowych"
+  billingAiTroubleshootingHint: "Nielimitowana liczba wiadomości w jednym zgłoszeniu. Dodatkowe są rozliczane z salda."
+  p2pQuickDiagLabel: "Szybka diagnostyka AI:"
+  p2pDiagCantConnect: "P2P nie łączy"
+  p2pDiagFriendCantJoin: "Znajomy nie może dołączyć"
+  p2pDiagHighPingRelay: "Wysoki ping / Przekaźnik"
 myStuff: Moje rzeczy
 natType:
   blocked: Zablokowany
@@ -2079,6 +2086,7 @@ agent:
   suggestion2: Moje mody ulegają awarii — znajdź przyczynę i powiedz mi, jak to naprawić
   suggestion3: 'Zbuduj paczkę modów: znajdź mody dla wybranej funkcji i zainstaluj je w tej instancji'
   toggleHint: aby przełączyć
+  aiBalanceInsufficient: "Twoje saldo XMCL Together jest niewystarczające na dodatkową diagnostykę AI. Doładuj konto w Tryb wieloosobowy → Rozliczenia."
 setting:
   aiAgentApiKeyDescription: Skonfiguruj dostawcę zgodnego z OpenAI, takiego jak OpenAI lub bramka dla Claude. Klucz jest przechowywany lokalnie na tym urządzeniu.
   aiAgentApiKeyPlaceholder: Wklej klucz API…
@@ -3510,3 +3518,9 @@ dedicatedServer:
   syncStopFirstHint: "Zatrzymaj serwer przed ponownym wdrożeniem zmian paczki modów."
   worldArchiveTitle: "Archiwum świata w chmurze"
   settingsSaved: "Ustawienia serwera zostały zapisane."
+  valuePropAiTroubleshooting: "{count} darmowych diagnostyk AI / mies. · nielimitowane tury na zgłoszenie · dodatkowe z salda"
+  quickDiagLabel: "Szybka diagnostyka AI:"
+  quickDiagStartFailed: "Nie uruchamia się"
+  quickDiagCrash: "Awaria serwera"
+  quickDiagLagConnection: "Lagi / Połączenie"
+  quickDiagDiagnoseError: "Diagnozuj z AI"

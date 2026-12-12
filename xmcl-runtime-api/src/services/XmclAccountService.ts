@@ -19,6 +19,7 @@ export interface XmclTogetherOffer {
   monthlyPrice: XmclTogetherMoney
   aiUnitsPerPeriod: number
   turnEgressBytesPerPeriod: number
+  aiEscalationsPerPeriod?: number
 }
 
 export interface XmclTogetherTrial {
@@ -45,6 +46,7 @@ export interface XmclTogetherAllowanceSource {
   referenceId: string
   aiUnits: number
   turnEgressBytes: number
+  aiEscalations?: number
   periodStartedAt: string
   periodEndsAt: string
 }
@@ -60,6 +62,10 @@ export interface XmclTogetherAllowances {
   sources: XmclTogetherAllowanceSource[]
   aiUnits: XmclTogetherAllowance
   turnEgressBytes: XmclTogetherAllowance
+  aiEscalations?: XmclTogetherAllowance & {
+    perServicePerPeriod?: number
+    perPlusPerPeriod?: number
+  }
 }
 
 export interface XmclTogetherOrder {

@@ -1455,6 +1455,13 @@ multiplayer:
   billingServersCount: "{count} aktív"
   billingServersMonthlySpend: "{amount} / hó alapdíj + óránkénti futásidejű számlázás"
   billingServersNone: "Még nincs aktív felhőszerver."
+  billingAiTroubleshootingTitle: "AI hibaelhárítás"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} ingyenes maradt"
+  billingAiTroubleshootingHint: "Korlátlan üzenet egy problémához. A további esetek az egyenlegből kerülnek levonásra."
+  p2pQuickDiagLabel: "Gyors AI diagnosztika:"
+  p2pDiagCantConnect: "A P2P nem csatlakozik"
+  p2pDiagFriendCantJoin: "Barát nem tud csatlakozni"
+  p2pDiagHighPingRelay: "Magas ping / Relay"
 myStuff: Dolgaid
 natType:
   blocked: Blokkolva
@@ -1995,6 +2002,7 @@ agent:
   suggestion2: A modjaim összeomlanak — keresd meg az okát és mondd el, hogyan javítsam meg
   suggestion3: 'Modcsomag készítése: keress modokat egy adott funkcióhoz és telepítsd őket ide'
   toggleHint: a váltáshoz
+  aiBalanceInsufficient: "Nincs elegendő XMCL Together egyenleged további AI hibaelhárításhoz. Töltsd fel az egyenleged a Többjátékos → Számlázás menüben."
 setting:
   aboutLauncherNotice: NEM HIVATALOS MINECRAFT TERMÉK. NEM HAGYTA JÓVÁ A MOJANG VAGY A MICROSOFT, ÉS NEM KAPCSOLÓDIK HOZZÁJUK.
   aiAgentApiKeyDescription: Állítson be OpenAI-kompatibilis szolgáltatót, például OpenAI-t vagy Claude-hoz használható átjárót. A kulcs helyileg, ezen az eszközön lesz tárolva.
@@ -3524,3 +3532,9 @@ dedicatedServer:
   syncStopFirstHint: "A modcsomag módosításainak újratelepítése előtt állítsd le a szervert."
   worldArchiveTitle: "Felhős világarchívum"
   settingsSaved: "Szerverbeállítások elmentve."
+  valuePropAiTroubleshooting: "Havi {count} ingyenes AI hibaelhárítás · korlátlan üzenet esetenként · további az egyenlegből"
+  quickDiagLabel: "Gyors AI diagnosztika:"
+  quickDiagStartFailed: "Nem indul"
+  quickDiagCrash: "Szerver összeomlott"
+  quickDiagLagConnection: "Lag / Kapcsolat"
+  quickDiagDiagnoseError: "Diagnosztika AI-val"

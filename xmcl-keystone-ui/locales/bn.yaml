@@ -128,6 +128,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "৩য় ব্যক্তি"
   preview3dFirstPerson: "১ম ব্যক্তি"
+  aiBalanceInsufficient: "অতিরিক্ত AI সমস্যা সমাধানের জন্য আপনার XMCL Together ব্যালেন্স পর্যাপ্ত নয়। মাল্টিপ্লেয়ার → বিলিং থেকে ব্যালেন্স যোগ করুন।"
 ago:
   day: '{duration} দিন আগে | {duration} দিন আগে'
   hour: '{duration} ঘণ্টা আগে | {duration} ঘণ্টা আগে'
@@ -1547,6 +1548,13 @@ multiplayer:
   billingServersCount: "{count}টি সক্রিয়"
   billingServersMonthlySpend: "{amount} / মাস বেস + প্রতি ঘণ্টা রানটাইম বিলিং"
   billingServersNone: "এখনও কোনো সক্রিয় ক্লাউড সার্ভার নেই।"
+  billingAiTroubleshootingTitle: "AI সমস্যা সমাধান"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} ফ্রি বাকি আছে"
+  billingAiTroubleshootingHint: "প্রতি সমস্যায় সীমাহীন বার্তা। অতিরিক্ত সমস্যা ব্যালেন্স থেকে চার্জ হবে।"
+  p2pQuickDiagLabel: "দ্রুত AI ডায়াগনস্টিকস:"
+  p2pDiagCantConnect: "P2P সংযুক্ত হচ্ছে না"
+  p2pDiagFriendCantJoin: "বন্ধু যোগ দিতে পারছে না"
+  p2pDiagHighPingRelay: "উচ্চ পিং / রিলে"
 myStuff: আমার জিনিসপত্র
 natType:
   blocked: অবরুদ্ধ
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "মডপ্যাকের পরিবর্তন পুনরায় ডিপ্লয় করার আগে সার্ভার বন্ধ করুন।"
   worldArchiveTitle: "ক্লাউড ওয়ার্ল্ড আর্কাইভ"
   settingsSaved: "সার্ভার সেটিংস সংরক্ষিত হয়েছে।"
+  valuePropAiTroubleshooting: "মাসে {count}টি ফ্রি AI সমস্যা সমাধান · প্রতি সমস্যায় সীমাহীন বার্তা · অতিরিক্ত ব্যালেন্স থেকে কাটা হবে"
+  quickDiagLabel: "দ্রুত AI ডায়াগনস্টিকস:"
+  quickDiagStartFailed: "চালু হচ্ছে না"
+  quickDiagCrash: "সার্ভার ক্র্যাশ"
+  quickDiagLagConnection: "ল্যাগ / সংযোগ"
+  quickDiagDiagnoseError: "AI দিয়ে নির্ণয় করুন"

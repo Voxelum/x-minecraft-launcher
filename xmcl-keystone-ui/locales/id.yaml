@@ -128,6 +128,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "Orang ke-3"
   preview3dFirstPerson: "Orang ke-1"
+  aiBalanceInsufficient: "Saldo XMCL Together kamu tidak cukup untuk pemecahan masalah AI tambahan. Silakan isi saldo di Multipemain → Penagihan."
 ago:
   day: '{duration} hari yang lalu | {duration} hari yang lalu'
   hour: '{duration} jam yang lalu | {duration} jam yang lalu'
@@ -1547,6 +1548,13 @@ multiplayer:
   billingServersCount: "{count} aktif"
   billingServersMonthlySpend: "{amount} / bulan dasar + tagihan per jam berjalan"
   billingServersNone: "Belum ada server cloud yang aktif."
+  billingAiTroubleshootingTitle: "Pemecahan Masalah AI"
+  billingAiTroubleshootingRemaining: "Tersisa {remaining} / {included} gratis"
+  billingAiTroubleshootingHint: "Giliran tak terbatas per masalah. Masalah tambahan ditagihkan dari saldo."
+  p2pQuickDiagLabel: "Diagnostik AI Cepat:"
+  p2pDiagCantConnect: "P2P Tidak Terhubung"
+  p2pDiagFriendCantJoin: "Teman Tidak Bisa Masuk"
+  p2pDiagHighPingRelay: "Ping Tinggi / Relay"
 myStuff: Barang Saya
 natType:
   blocked: Diblokir
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "Hentikan server sebelum menerapkan ulang perubahan modpack."
   worldArchiveTitle: "Arsip Dunia Cloud"
   settingsSaved: "Pengaturan server disimpan."
+  valuePropAiTroubleshooting: "{count} pemecahan masalah AI gratis / bln · giliran tak terbatas per masalah · tambahan dari saldo"
+  quickDiagLabel: "Diagnostik AI Cepat:"
+  quickDiagStartFailed: "Gagal Mulai"
+  quickDiagCrash: "Server Crash"
+  quickDiagLagConnection: "Lag / Koneksi"
+  quickDiagDiagnoseError: "Diagnosis dengan AI"

@@ -128,6 +128,7 @@ agent:
     resourcepack: ரிசோர்ஸ் பேக்
     shader: ஷேடர் பேக்
   marketResultCount: '{count} முடிவுகள்'
+  aiBalanceInsufficient: "கூடுதல் AI சிக்கல் தீர்வுக்கு உங்கள் XMCL Together இருப்பு போதாது. மல்டிபிளேயர் → பில்லிங் பகுதியில் நிரப்பவும்."
 ago:
   day: '{duration} நாளுக்கு முன்பு | {duration} நாட்களுக்கு முன்பு'
   hour: '{duration} மணிநேரத்திற்கு முன்பு | {duration} மணிநேரத்திற்கு முன்பு'
@@ -1547,6 +1548,13 @@ multiplayer:
   billingServersCount: "{count} செயலில்"
   billingServersMonthlySpend: "{amount} / மாதம் அடிப்படை + மணிநேர இயக்கக் கட்டணம்"
   billingServersNone: "செயலில் உள்ள கிளவுட் சர்வர்கள் இன்னும் இல்லை."
+  billingAiTroubleshootingTitle: "AI சிக்கல் தீர்வு"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} இலவசம் மீதம்"
+  billingAiTroubleshootingHint: "ஒரு சிக்கலுக்கு வரம்பற்ற உரையாடல். கூடுதல் சிக்கல்கள் இருப்பிலிருந்து வசூலிக்கப்படும்."
+  p2pQuickDiagLabel: "விரைவு AI கண்டறிதல்:"
+  p2pDiagCantConnect: "P2P இணைக்கப்படவில்லை"
+  p2pDiagFriendCantJoin: "நண்பர் சேர முடியவில்லை"
+  p2pDiagHighPingRelay: "அதிக பிங் / ரிலே"
 myStuff: எனது பொருட்கள்
 natType:
   blocked: தடுக்கப்பட்டது
@@ -3466,3 +3474,9 @@ dedicatedServer:
   syncStopFirstHint: "மோட்பேக் மாற்றங்களை மீண்டும் நிறுவும் முன் சேவையகத்தை நிறுத்தவும்."
   worldArchiveTitle: "கிளவுட் உலகக் காப்பகம்"
   settingsSaved: "சேவையக அமைப்புகள் சேமிக்கப்பட்டன."
+  valuePropAiTroubleshooting: "மாதம் {count} இலவச AI சிக்கல் தீர்வுகள் · ஒரு சிக்கலுக்கு வரம்பற்ற உரையாடல் · கூடுதல் இருப்பிலிருந்து"
+  quickDiagLabel: "விரைவு AI கண்டறிதல்:"
+  quickDiagStartFailed: "தொடங்கவில்லை"
+  quickDiagCrash: "சர்வர் செயலிழந்தது"
+  quickDiagLagConnection: "தாமதம் / இணைப்பு"
+  quickDiagDiagnoseError: "AI மூலம் கண்டறி"

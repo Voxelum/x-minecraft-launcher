@@ -1410,6 +1410,13 @@ multiplayer:
   billingServersCount: "{count} белсенді"
   billingServersMonthlySpend: "{amount} / ай негізгі + сағаттық жұмыс ақысы"
   billingServersNone: "Әзірге белсенді бұлтты серверлер жоқ."
+  billingAiTroubleshootingTitle: "ЖИ диагностикасы"
+  billingAiTroubleshootingRemaining: "{remaining} / {included} тегін қалды"
+  billingAiTroubleshootingHint: "Әр мәселе бойынша шексіз хабарлама. Қосымша жағдайлар баланстан алынады."
+  p2pQuickDiagLabel: "Жылдам ЖИ диагностикасы:"
+  p2pDiagCantConnect: "P2P қосылмайды"
+  p2pDiagFriendCantJoin: "Досым кіре алмайды"
+  p2pDiagHighPingRelay: "Жоғары пинг / Реле"
 myStuff: Менің заттарым
 natType:
   blocked: Блокталған
@@ -1950,6 +1957,7 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "3-жақ"
   preview3dFirstPerson: "1-жақ"
+  aiBalanceInsufficient: "Қосымша ЖИ диагностикасы үшін XMCL Together балансы жеткіліксіз. Көпойыншы → Төлем бөлімінен толтырыңыз."
 setting:
   aboutLauncherNotice: РЕСМИ MINECRAFT ӨНІМІ ЕМЕС. MOJANG НЕМЕСЕ MICROSOFT МАҚҰЛДАМАҒАН ЖӘНЕ ОЛАРМЕН БАЙЛАНЫСЫ ЖОҚ.
   aiAgentApiKeyDescription: OpenAI-мен үйлесімді провайдерді баптаңыз, мысалы OpenAI немесе Claude үшін шлюз. Кілт осы құрылғыда жергілікті сақталады.
@@ -3464,3 +3472,9 @@ dedicatedServer:
   syncStopFirstHint: "Модпак өзгерістерін қайта орналастырмас бұрын серверді тоқтатыңыз."
   worldArchiveTitle: "Бұлтты әлем мұрағаты"
   settingsSaved: "Сервер баптаулары сақталды."
+  valuePropAiTroubleshooting: "Айына {count} тегін ЖИ диагностикасы · әр мәселеге шексіз хабарлама · қосымшасы баланстан"
+  quickDiagLabel: "Жылдам ЖИ диагностикасы:"
+  quickDiagStartFailed: "Іске қосылмайды"
+  quickDiagCrash: "Сервер істен шықты"
+  quickDiagLagConnection: "Лаг / Қосылу"
+  quickDiagDiagnoseError: "ЖИ арқылы тексеру"
