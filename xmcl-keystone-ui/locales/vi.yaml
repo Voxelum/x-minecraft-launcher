@@ -1553,6 +1553,9 @@ neoForgedVersion:
 news:
   name: Tin tức
   readMore: Đọc thêm
+  sourceAll: Tất cả
+  sourceMinecraft: Minecraft
+  sourceXmcl: Blog XMCL
 optifineVersion:
   disable: Vô hiệu hóa Optifine
   empty: Optifine không hỗ trợ Minecraft {version}

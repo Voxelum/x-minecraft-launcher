@@ -3308,6 +3308,9 @@ neoForgedVersion:
 news:
   name: Actualités
   readMore: Lire la suite
+  sourceAll: Tout
+  sourceMinecraft: Minecraft
+  sourceXmcl: Blog XMCL
 instanceRepair:
   disabledDependency: 'Une dépendance possible est installée mais désactivée : {file}. Vérifiez sa version avant de l’activer dans Mods.'
   heapOomAdvice: 'Ce rapport indique une saturation du tas Java (OOM). Si cela se reproduit, vérifiez les paramètres mémoire avant d’augmenter le tas.'

@@ -1416,6 +1416,9 @@ neoForgedVersion:
 news:
   name: Жаңалықтар
   readMore: Толығырақ оқу
+  sourceAll: Барлығы
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL блогы
 optifineVersion:
   disable: Optifine-ты өшіру
   empty: Optifine Minecraft {version} нұсқасын қолдамайды

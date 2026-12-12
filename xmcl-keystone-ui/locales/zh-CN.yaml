@@ -1592,6 +1592,9 @@ neoForgedVersion:
 news:
   name: 新闻
   readMore: 阅读更多
+  sourceAll: 全部
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL 博客
 optifineVersion:
   disable: 不使用 Optifine
   empty: Minecraft {version} 不支持 Optifine

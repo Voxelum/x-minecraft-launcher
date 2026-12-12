@@ -1430,6 +1430,9 @@ neoForgedVersion:
 news:
   name: أخبار
   readMore: اقرأ المزيد
+  sourceAll: الكل
+  sourceMinecraft: Minecraft
+  sourceXmcl: مدونة XMCL
 optifineVersion:
   disable: تعطيل أوبتيفاين
   empty: Optifine لا يدعم لعبة Minecraft {version}

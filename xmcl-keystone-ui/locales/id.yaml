@@ -1553,6 +1553,9 @@ neoForgedVersion:
 news:
   name: Berita
   readMore: Baca Selengkapnya
+  sourceAll: Semua
+  sourceMinecraft: Minecraft
+  sourceXmcl: Blog XMCL
 optifineVersion:
   disable: Nonaktifkan Optifine
   empty: Optifine tidak mendukung Minecraft {version}

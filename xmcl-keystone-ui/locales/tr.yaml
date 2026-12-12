@@ -1418,6 +1418,9 @@ neoForgedVersion:
 news:
   name: Haberler
   readMore: Devamını Oku
+  sourceAll: Tümü
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL Blogu
 optifineVersion:
   disable: Optifine'ı Devre Dışı Bırak
   empty: Optifine Minecraft {version} sürümünü desteklemiyor

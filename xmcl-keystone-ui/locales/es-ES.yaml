@@ -1553,6 +1553,9 @@ neoForgedVersion:
 news:
   name: Noticias
   readMore: Leer más
+  sourceAll: Todo
+  sourceMinecraft: Minecraft
+  sourceXmcl: Blog de XMCL
 optifineVersion:
   disable: Desactivar Optifine
   empty: Optifine no es compatible con Minecraft {version}

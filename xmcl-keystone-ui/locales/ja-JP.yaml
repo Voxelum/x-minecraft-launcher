@@ -1447,6 +1447,9 @@ neoForgedVersion:
 news:
   name: ニュース
   readMore: さらに読む
+  sourceAll: すべて
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL ブログ
 optifineVersion:
   disable: Optifine を使用しない
   empty: OptifineはMinecraft {version} をサポートしていません
