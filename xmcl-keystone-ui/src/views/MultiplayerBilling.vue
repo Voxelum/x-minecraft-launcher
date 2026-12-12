@@ -204,7 +204,7 @@
 
 <script lang="ts" setup>
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
-import { formatDedicatedMoney } from '@/util/dedicatedRental'
+import { extractDedicatedErrorCode, formatDedicatedMoney } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { isTogetherSessionMissing } from '@/util/multiplayerTogether'
@@ -241,9 +241,7 @@ const requiresSignIn = computed(() => isTogetherSessionMissing(props.error))
 const errorText = computed(() => {
   if (requiresSignIn.value) return t('multiplayer.billingSignInRequired')
   const msg = getErrorMessage(props.error)
-  const code = (props.error as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
-    ?? (props.error as { code?: string } | undefined)?.code
-    ?? ''
+  const code = extractDedicatedErrorCode(props.error) ?? ''
   if (`${code} ${msg}`.toLowerCase().includes('top_up_below_minimum')) {
     return t('multiplayer.topUpBelowMinimum')
   }

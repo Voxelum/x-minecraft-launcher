@@ -61,7 +61,7 @@
               {{ formatMoney(offer.currency, offer.monthlyBaseMinor) }}
               <span class="text-xs font-normal opacity-70">{{ t('dedicatedServer.perMonth') }}</span>
             </div>
-            <div class="text-xs opacity-70">
+            <div v-if="isDedicatedOfferHourly(offer)" class="text-xs opacity-70">
               + {{ formatMoney(offer.currency, offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
             </div>
           </div>
@@ -135,7 +135,12 @@
 </template>
 
 <script lang="ts" setup>
-import { formatDedicatedMoney, resolveDedicatedOfferTierMeta } from '@/util/dedicatedRental'
+import {
+  formatDedicatedMoney,
+  getDedicatedTierPresentation,
+  isDedicatedOfferHourly,
+  resolveDedicatedOfferTierMeta,
+} from '@/util/dedicatedRental'
 import type { DedicatedRentalOffer } from '@xmcl/runtime-api'
 
 const props = defineProps<{
@@ -177,18 +182,9 @@ const tierMeta = computed(() =>
     : { tier: 'custom' as const, shortTitle: '', regionLabel: '' },
 )
 
-const tierColor = computed(() => {
-  switch (tierMeta.value.tier) {
-    case 'camp':
-      return 'success'
-    case 'lodge':
-      return 'info'
-    case 'village':
-      return 'warning'
-    default:
-      return 'primary'
-  }
-})
+const tierColor = computed(() =>
+  props.offer ? getDedicatedTierPresentation(props.offer).color : 'primary',
+)
 
 const tierTitleClass = computed(() => {
   switch (tierMeta.value.tier) {

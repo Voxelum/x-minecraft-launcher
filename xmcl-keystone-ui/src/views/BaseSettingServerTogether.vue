@@ -307,7 +307,7 @@
             <div class="mt-1 text-sm font-semibold">
               {{ activeService.offer.vcpu }} vCPU · {{ activeService.offer.memoryGiB }} GiB
             </div>
-            <div class="text-[11px] opacity-60">
+            <div v-if="isDedicatedOfferHourly(activeService.offer)" class="text-[11px] opacity-60">
               {{ formatMoney(activeService.offer.currency, activeService.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
             </div>
           </div>
@@ -591,125 +591,13 @@
           <span class="text-xs">{{ settingsFeedback.text }}</span>
         </v-alert>
 
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <v-text-field
-            v-model="settingsForm.name"
-            density="compact"
-            hide-details
-            variant="outlined"
-            maxlength="48"
-            :label="t('dedicatedServer.nameLabel')"
-            :disabled="savingSettings"
-            data-testid="together-inline-settings-name"
-          />
-          <v-text-field
-            v-model="settingsForm.motd"
-            density="compact"
-            hide-details
-            variant="outlined"
-            maxlength="120"
-            :label="t('dedicatedServer.motdLabel')"
-            :placeholder="t('dedicatedServer.motdPlaceholder')"
-            :disabled="savingSettings"
-            data-testid="together-inline-settings-motd"
-          />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <v-text-field
-            v-model.number="settingsForm.maxPlayers"
-            type="number"
-            min="1"
-            :max="maxPlayersLimit"
-            density="compact"
-            hide-details
-            variant="outlined"
-            :label="t('dedicatedServer.maxPlayersLabel')"
-            :disabled="savingSettings"
-          />
-          <v-text-field
-            v-model.number="settingsForm.viewDistance"
-            type="number"
-            min="2"
-            :max="maxViewDistance"
-            density="compact"
-            hide-details
-            variant="outlined"
-            :label="t('dedicatedServer.viewDistanceLabel')"
-            :disabled="savingSettings"
-          />
-          <v-select
-            v-model="settingsForm.gamemode"
-            :items="gamemodeItems"
-            item-title="title"
-            item-value="value"
-            density="compact"
-            hide-details
-            variant="outlined"
-            :label="t('dedicatedServer.gamemodeLabel')"
-            :disabled="savingSettings"
-          />
-          <v-select
-            v-model="settingsForm.difficulty"
-            :items="difficultyItems"
-            item-title="title"
-            item-value="value"
-            density="compact"
-            hide-details
-            variant="outlined"
-            :label="t('dedicatedServer.difficultyLabel')"
-            :disabled="savingSettings"
-          />
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <v-switch
-            v-model="settingsForm.onlineMode"
-            color="primary"
-            density="compact"
-            hide-details
-            :label="t('dedicatedServer.onlineModeLabel')"
-            :disabled="savingSettings"
-          />
-          <v-switch
-            v-model="settingsForm.pvp"
-            color="primary"
-            density="compact"
-            hide-details
-            :label="t('dedicatedServer.pvpLabel')"
-            :disabled="savingSettings"
-          />
-          <v-switch
-            v-model="settingsForm.whitelistEnabled"
-            color="primary"
-            density="compact"
-            hide-details
-            :label="t('dedicatedServer.whitelistLabel')"
-            :disabled="savingSettings"
-          />
-        </div>
-
-        <div class="sub-panel rounded-lg px-3 py-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-medium">{{ t('dedicatedServer.idleAutoStopLabel') }}</div>
-              <div class="text-[11px] opacity-65">{{ t('dedicatedServer.idleAutoStopHint') }}</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <v-chip
-                v-for="preset in idlePresets"
-                :key="preset"
-                size="x-small"
-                :color="settingsForm.idleAutoStopMinutes === preset ? 'primary' : undefined"
-                :variant="settingsForm.idleAutoStopMinutes === preset ? 'tonal' : 'outlined'"
-                :disabled="savingSettings"
-                @click="settingsForm.idleAutoStopMinutes = preset"
-              >
-                {{ preset === 0 ? t('dedicatedServer.idleAutoStopOff') : t('dedicatedServer.idleAutoStopPreset', { minutes: preset }) }}
-              </v-chip>
-            </div>
-          </div>
-        </div>
+        <DedicatedServerSettingsFields
+          :form="settingsForm"
+          :offer="activeService.offer"
+          :disabled="savingSettings"
+          layout="inline"
+          test-id-prefix="together-inline-settings"
+        />
       </div>
     </SettingCard>
 
@@ -869,10 +757,15 @@ import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
 import {
   advanceDedicatedServerStep,
+  createDedicatedIdempotencyKey,
   formatDedicatedMoney,
+  formatDedicatedRentalError,
   formatDedicatedServerAddress,
+  getDedicatedStagePresentation,
+  isDedicatedOfferHourly,
   isDedicatedServerTransitional,
   resolveDedicatedOfferTierMeta,
+  resolveDedicatedTierLimits,
   suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
@@ -885,6 +778,7 @@ import {
   type DedicatedRentalUpdateInput,
 } from '@xmcl/runtime-api'
 import BaseSettingServerTogetherConsole from './BaseSettingServerTogetherConsole.vue'
+import DedicatedServerSettingsFields, { type DedicatedServerSettingsFormState } from './DedicatedServerSettingsFields.vue'
 import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
 
@@ -1079,6 +973,7 @@ const sessionUptimeLabel = computed(() => {
 const sessionCostHint = computed(() => {
   const svc = activeService.value
   if (!svc) return ''
+  if (!isDedicatedOfferHourly(svc.offer)) return ''
   const alloc = svc.activeAllocation
   if (!alloc?.readyAt) {
     return t('dedicatedServer.metricPausedBilling')
@@ -1211,11 +1106,10 @@ function playAndJoinServer() {
 }
 
 // Inline server settings form
-const idlePresets = [0, 15, 20, 30, 60]
 const savingSettings = ref(false)
 const settingsFeedback = ref<{ type: 'success' | 'error'; text: string }>()
 
-const settingsForm = reactive({
+const settingsForm = reactive<DedicatedServerSettingsFormState>({
   name: '',
   idleAutoStopMinutes: 20,
   motd: '',
@@ -1276,33 +1170,9 @@ watch(
   { immediate: true },
 )
 
-const difficultyItems = computed(() => [
-  { value: 'peaceful', title: t('dedicatedServer.difficulty.peaceful') },
-  { value: 'easy', title: t('dedicatedServer.difficulty.easy') },
-  { value: 'normal', title: t('dedicatedServer.difficulty.normal') },
-  { value: 'hard', title: t('dedicatedServer.difficulty.hard') },
-])
-
-const gamemodeItems = computed(() => [
-  { value: 'survival', title: t('dedicatedServer.gamemode.survival') },
-  { value: 'creative', title: t('dedicatedServer.gamemode.creative') },
-  { value: 'adventure', title: t('dedicatedServer.gamemode.adventure') },
-  { value: 'spectator', title: t('dedicatedServer.gamemode.spectator') },
-])
-
-const activeTierLimits = computed(() => {
-  const offer = activeService.value?.offer
-  const tier = offer?.tier
-  if (tier === 'village' || (!tier && (offer?.memoryGiB ?? 0) >= 16)) {
-    return { maxViewDistance: 16, maxPlayersLimit: 40 }
-  }
-  if (tier === 'lodge' || (!tier && (offer?.memoryGiB ?? 0) >= 8)) {
-    return { maxViewDistance: 12, maxPlayersLimit: 20 }
-  }
-  return { maxViewDistance: 10, maxPlayersLimit: 10 }
-})
+const activeTierLimits = computed(() => resolveDedicatedTierLimits(activeService.value?.offer))
 const maxViewDistance = computed(() => activeTierLimits.value.maxViewDistance)
-const maxPlayersLimit = computed(() => activeTierLimits.value.maxPlayersLimit)
+const maxPlayersLimit = computed(() => activeTierLimits.value.maxPlayers)
 
 async function saveInlineSettings() {
   const service = activeService.value
@@ -1362,26 +1232,11 @@ async function confirmResetWorld() {
 }
 
 function formatDedicatedError(err: unknown, fallbackKey: string): string {
-  const msg = getErrorMessage(err)
-  const code = (err as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
-    ?? (err as { code?: string } | undefined)?.code
-    ?? ''
-  const combined = `${code} ${msg}`.toLowerCase()
-  if (combined.includes('dedicated_start_rate_limited')) return t('dedicatedServer.startRateLimited')
-  if (combined.includes('world_download_rate_limited')) return t('dedicatedServer.downloadWorldRateLimited')
-  return msg || t(fallbackKey)
+  return formatDedicatedRentalError(err, t, fallbackKey)
 }
 
 function formatSubdomainError(err: unknown, fallbackKey: string): string {
-  const msg = getErrorMessage(err)
-  const code = (err as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
-    ?? (err as { code?: string } | undefined)?.code
-    ?? ''
-  const combined = `${code} ${msg}`.toLowerCase()
-  if (combined.includes('subdomain_taken')) return t('dedicatedServer.subdomainTaken')
-  if (combined.includes('subdomain_reserved')) return t('dedicatedServer.subdomainReserved')
-  if (combined.includes('invalid_subdomain')) return t('dedicatedServer.subdomainInvalid')
-  return msg || t(fallbackKey)
+  return formatDedicatedRentalError(err, t, fallbackKey)
 }
 
 const hasTransitional = computed(() =>
@@ -1453,7 +1308,7 @@ onBeforeUnmount(() => {
 })
 
 function createIdempotencyKey(prefix: string) {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  return createDedicatedIdempotencyKey(prefix)
 }
 
 function goToTogetherServers() {
@@ -1750,28 +1605,19 @@ function rawIpAddress(service: DedicatedRentalServiceRecord) {
 }
 
 function stageColor(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage
-  if (!stage || stage === 'released') return 'default'
-  if (stage === 'ready') return 'success'
-  if (stage === 'failed') return 'error'
-  return 'warning'
+  return getDedicatedStagePresentation(service, t).color
 }
 
 function stageIcon(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage
-  if (stage === 'ready') return 'check_circle'
-  if (stage === 'failed') return 'error'
-  return 'pause_circle'
+  return getDedicatedStagePresentation(service, t).icon
 }
 
 function stageLabel(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage ?? 'idle'
-  return t(`dedicatedServer.stage.${stage}`)
+  return getDedicatedStagePresentation(service, t).label
 }
 
 function stageHint(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage ?? 'idle'
-  return t(`dedicatedServer.stageHint.${stage}`)
+  return getDedicatedStagePresentation(service, t).hint
 }
 
 function formatMoney(currency: string, amountMinor: number) {

@@ -130,11 +130,6 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     return (await response.json()) as T
   }
 
-  async listDedicatedRentalOffers(): Promise<DedicatedRentalOffer[]> {
-    const catalog = await this.getDedicatedRentalCatalog()
-    return catalog.offers
-  }
-
   async getDedicatedRentalCatalog(): Promise<DedicatedRentalCatalog> {
     const baseUrl = await this.resolveBaseUrl()
     const res = await this.request<{

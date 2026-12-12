@@ -81,8 +81,10 @@
               <span>{{ service.offer.vcpu }} vCPU · {{ service.offer.memoryGiB }} GiB</span>
               <span class="opacity-40">·</span>
               <span>{{ offerMeta(service.offer).regionLabel }}</span>
-              <span class="opacity-40">·</span>
-              <span>{{ formatMoney(service.offer.currency, service.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}</span>
+              <template v-if="isDedicatedOfferHourly(service.offer)">
+                <span class="opacity-40">·</span>
+                <span>{{ formatMoney(service.offer.currency, service.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}</span>
+              </template>
               <template v-if="service.modpack">
                 <span class="opacity-40">·</span>
                 <span class="font-medium text-primary">
@@ -411,8 +413,13 @@ import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
 import {
   advanceDedicatedServerStep,
+  createDedicatedIdempotencyKey,
   formatDedicatedMoney,
+  formatDedicatedRentalError,
   formatDedicatedServerAddress,
+  getDedicatedStagePresentation,
+  getDedicatedTierPresentation,
+  isDedicatedOfferHourly,
   isDedicatedServerTransitional,
   resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
@@ -493,16 +500,7 @@ function offerMeta(offer: DedicatedRentalOffer) {
 }
 
 function tierColor(offer: DedicatedRentalOffer) {
-  switch (offerMeta(offer).tier) {
-    case 'camp':
-      return 'success'
-    case 'lodge':
-      return 'info'
-    case 'village':
-      return 'warning'
-    default:
-      return 'primary'
-  }
+  return getDedicatedTierPresentation(offer).color
 }
 
 function openCreateDialog(offer: DedicatedRentalOffer) {
@@ -513,21 +511,7 @@ function openCreateDialog(offer: DedicatedRentalOffer) {
 }
 
 function formatSubdomainError(err: unknown, fallbackKey: string): string {
-  const msg = getErrorMessage(err)
-  const code = (err as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
-    ?? (err as { code?: string } | undefined)?.code
-    ?? ''
-  const combined = `${code} ${msg}`.toLowerCase()
-  if (combined.includes('subdomain_taken')) {
-    return t('dedicatedServer.subdomainTaken')
-  }
-  if (combined.includes('subdomain_reserved')) {
-    return t('dedicatedServer.subdomainReserved')
-  }
-  if (combined.includes('invalid_subdomain')) {
-    return t('dedicatedServer.subdomainInvalid')
-  }
-  return msg || t(fallbackKey)
+  return formatDedicatedRentalError(err, t, fallbackKey)
 }
 
 function boundInstance(service: DedicatedRentalServiceRecord) {
@@ -567,7 +551,7 @@ onBeforeUnmount(() => {
 })
 
 function createIdempotencyKey(prefix: string) {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  return createDedicatedIdempotencyKey(prefix)
 }
 
 async function refresh() {
@@ -699,7 +683,7 @@ async function start(service: DedicatedRentalServiceRecord) {
     await refresh()
     emit('balance-changed')
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.startError')
+    errorMessage.value = formatDedicatedRentalError(err, t, 'dedicatedServer.startError')
   } finally {
     busyServiceId.value = undefined
   }
@@ -715,7 +699,7 @@ async function stop(service: DedicatedRentalServiceRecord) {
     )
     await refresh()
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.stopError')
+    errorMessage.value = formatDedicatedRentalError(err, t, 'dedicatedServer.stopError')
   } finally {
     busyServiceId.value = undefined
   }
@@ -775,7 +759,7 @@ async function downloadWorld(service: DedicatedRentalServiceRecord) {
     const res = await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId)
     window.open(res.url, '_blank', 'noopener,noreferrer')
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.downloadWorldError')
+    errorMessage.value = formatDedicatedRentalError(err, t, 'dedicatedServer.downloadWorldError')
   } finally {
     downloadingServiceId.value = undefined
   }
@@ -808,9 +792,11 @@ async function executeConfirmAction() {
     await refresh()
     emit('balance-changed')
   } catch (err) {
-    errorMessage.value =
-      getErrorMessage(err) ||
-      t(action.type === 'reset-world' ? 'dedicatedServer.resetWorldError' : 'dedicatedServer.cancelServerError')
+    errorMessage.value = formatDedicatedRentalError(
+      err,
+      t,
+      action.type === 'reset-world' ? 'dedicatedServer.resetWorldError' : 'dedicatedServer.cancelServerError',
+    )
   } finally {
     confirmingAction.value = false
     busyServiceId.value = undefined
@@ -833,28 +819,19 @@ function rawIpAddress(service: DedicatedRentalServiceRecord) {
 }
 
 function stageColor(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage
-  if (!stage || stage === 'released') return 'default'
-  if (stage === 'ready') return 'success'
-  if (stage === 'failed') return 'error'
-  return 'warning'
+  return getDedicatedStagePresentation(service, t).color
 }
 
 function stageIcon(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage
-  if (stage === 'ready') return 'check_circle'
-  if (stage === 'failed') return 'error'
-  return 'pause_circle'
+  return getDedicatedStagePresentation(service, t).icon
 }
 
 function stageLabel(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage ?? 'idle'
-  return t(`dedicatedServer.stage.${stage}`)
+  return getDedicatedStagePresentation(service, t).label
 }
 
 function stageHint(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage ?? 'idle'
-  return t(`dedicatedServer.stageHint.${stage}`)
+  return getDedicatedStagePresentation(service, t).hint
 }
 
 function formatMoney(currency: string, amountMinor: number) {

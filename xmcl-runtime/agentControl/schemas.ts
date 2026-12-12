@@ -723,8 +723,20 @@ export const dedicatedServerUpdateSchema = toolObject('dedicated_server_update',
     .describe('Auto-stop server after N minutes with 0 players (0 disables auto-stop).'),
   onlineMode: z.boolean().optional().describe('Require Mojang/Microsoft online-mode authentication.'),
   motd: z.string().max(256).optional().describe('Server MOTD shown in the multiplayer list.'),
-  maxPlayers: z.number().int().min(1).max(1000).optional().describe('Maximum concurrent players.'),
-  viewDistance: z.number().int().min(2).max(32).optional().describe('Server chunk view distance.'),
+  maxPlayers: z
+    .number()
+    .int()
+    .min(1)
+    .max(40)
+    .optional()
+    .describe('Maximum concurrent players (tier ceilings: Camp 10, Lodge 20, Village 40).'),
+  viewDistance: z
+    .number()
+    .int()
+    .min(2)
+    .max(16)
+    .optional()
+    .describe('Server chunk view distance (tier ceilings: Camp 10, Lodge 12, Village 16).'),
   difficulty: z
     .enum(['peaceful', 'easy', 'normal', 'hard'])
     .optional()

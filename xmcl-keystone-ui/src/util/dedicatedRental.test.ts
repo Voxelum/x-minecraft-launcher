@@ -2,17 +2,24 @@ import { describe, expect, it, vi } from 'vitest'
 import type { DedicatedRentalOffer, DedicatedRentalServiceRecord } from '@xmcl/runtime-api'
 import {
   advanceDedicatedServerStep,
+  createDedicatedIdempotencyKey,
   DEDICATED_REGION_COORDINATES,
   DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
   estimateDedicatedMonthlyTotalForWeeklyHours,
+  extractDedicatedErrorCode,
   formatDedicatedMoney,
+  formatDedicatedRentalError,
   formatDedicatedServerAddress,
   getDedicatedRegionMapCoord,
+  getDedicatedStagePresentation,
+  getDedicatedTierPresentation,
   groupDedicatedOffersByRegion,
   inferNearestDedicatedRegion,
+  isDedicatedOfferHourly,
   isDedicatedServerTransitional,
   isValidDedicatedSubdomain,
   resolveDedicatedOfferTierMeta,
+  resolveDedicatedTierLimits,
   suggestDefaultSubdomain,
 } from './dedicatedRental'
 
@@ -370,5 +377,75 @@ describe('dedicatedRental UI helpers', () => {
     expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 899, hourlyMinor: 51 })).toBe(1715)
     // Custom weekly hours override
     expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 25 }, 6)).toBe(1099)
+  })
+
+  it('resolves tier limits for camp, lodge, village, memory fallback, and undefined', () => {
+    expect(resolveDedicatedTierLimits(undefined)).toEqual({ maxPlayers: 10, maxViewDistance: 10 })
+    expect(resolveDedicatedTierLimits({ offerId: 'together-camp-tpe', tier: 'camp', displayName: 'Together Camp', memoryGiB: 4 })).toEqual({ maxPlayers: 10, maxViewDistance: 10 })
+    expect(resolveDedicatedTierLimits({ offerId: 'together-lodge-tpe', tier: 'lodge', displayName: 'Together Lodge', memoryGiB: 8 })).toEqual({ maxPlayers: 20, maxViewDistance: 12 })
+    expect(resolveDedicatedTierLimits({ offerId: 'together-village-tpe', tier: 'village', displayName: 'Together Village', memoryGiB: 16 })).toEqual({ maxPlayers: 40, maxViewDistance: 16 })
+    expect(resolveDedicatedTierLimits({ offerId: 'custom-16g', displayName: 'Custom', memoryGiB: 16 })).toEqual({ maxPlayers: 40, maxViewDistance: 16 })
+    expect(resolveDedicatedTierLimits({ offerId: 'custom-8g', displayName: 'Custom', memoryGiB: 8 })).toEqual({ maxPlayers: 20, maxViewDistance: 12 })
+    expect(resolveDedicatedTierLimits({ offerId: 'custom-2g', displayName: 'Custom', memoryGiB: 2 })).toEqual({ maxPlayers: 10, maxViewDistance: 10 })
+  })
+
+  it('extracts error codes and formats dedicated rental errors consistently', () => {
+    const t = (key: string) => `i18n:${key}`
+    expect(extractDedicatedErrorCode({ exception: { code: 'dedicated_start_rate_limited' } })).toBe('dedicated_start_rate_limited')
+    expect(extractDedicatedErrorCode({ code: 'subdomain_taken' })).toBe('subdomain_taken')
+    expect(extractDedicatedErrorCode(new Error('plain'))).toBeUndefined()
+
+    expect(formatDedicatedRentalError({ exception: { code: 'dedicated_start_rate_limited' } }, t)).toBe('i18n:dedicatedServer.startRateLimited')
+    expect(formatDedicatedRentalError({ code: 'world_download_rate_limited' }, t)).toBe('i18n:dedicatedServer.downloadWorldRateLimited')
+    expect(formatDedicatedRentalError({ code: 'top_up_below_minimum' }, t)).toBe('i18n:multiplayer.topUpBelowMinimum')
+    expect(formatDedicatedRentalError({ code: 'subdomain_taken' }, t)).toBe('i18n:dedicatedServer.subdomainTaken')
+    expect(formatDedicatedRentalError({ code: 'reserved_subdomain' }, t)).toBe('i18n:dedicatedServer.subdomainReserved')
+    expect(formatDedicatedRentalError({ code: 'subdomain_reserved' }, t)).toBe('i18n:dedicatedServer.subdomainReserved')
+    expect(formatDedicatedRentalError({ code: 'invalid_subdomain' }, t)).toBe('i18n:dedicatedServer.subdomainInvalid')
+    expect(formatDedicatedRentalError({ code: 'subdomain_invalid' }, t)).toBe('i18n:dedicatedServer.subdomainInvalid')
+    expect(formatDedicatedRentalError(new Error('boom'), t, 'dedicatedServer.startError')).toBe('boom')
+    expect(formatDedicatedRentalError('', t, 'dedicatedServer.startError')).toBe('i18n:dedicatedServer.startError')
+  })
+
+  it('returns consistent tier & stage presentations, idempotency keys, and billing mode check', () => {
+    const t = (key: string) => key
+    expect(getDedicatedTierPresentation({ offerId: 'together-camp-tpe', tier: 'camp', displayName: 'Camp' })).toEqual({
+      color: 'success',
+      titleClass: 'text-emerald-400',
+    })
+    expect(getDedicatedTierPresentation({ offerId: 'together-lodge-tpe', tier: 'lodge', displayName: 'Lodge' })).toEqual({
+      color: 'info',
+      titleClass: 'text-sky-400',
+    })
+    expect(getDedicatedTierPresentation({ offerId: 'together-village-tpe', tier: 'village', displayName: 'Village' })).toEqual({
+      color: 'warning',
+      titleClass: 'text-amber-400',
+    })
+    expect(getDedicatedTierPresentation({ offerId: 'custom', displayName: 'Custom' })).toEqual({
+      color: 'primary',
+      titleClass: 'text-primary',
+    })
+
+    expect(getDedicatedStagePresentation(makeRecord('ready', '1.2.3.4'), t)).toEqual({
+      color: 'success',
+      icon: 'check_circle',
+      label: 'dedicatedServer.stage.ready',
+      hint: 'dedicatedServer.stageHint.ready',
+      canStart: false,
+      canStop: true,
+    })
+    expect(getDedicatedStagePresentation({ activeAllocation: undefined }, t)).toEqual({
+      color: 'default',
+      icon: 'pause_circle',
+      label: 'dedicatedServer.stage.idle',
+      hint: 'dedicatedServer.stageHint.idle',
+      canStart: true,
+      canStop: false,
+    })
+
+    expect(createDedicatedIdempotencyKey('start')).toMatch(/^xmcl-start-/)
+    expect(isDedicatedOfferHourly({ billingMode: 'hourly', hourlyMinor: 25 })).toBe(true)
+    expect(isDedicatedOfferHourly({ billingMode: 'monthly_flat', hourlyMinor: 25 })).toBe(false)
+    expect(isDedicatedOfferHourly({ hourlyMinor: 0 })).toBe(false)
   })
 })

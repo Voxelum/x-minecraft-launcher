@@ -22,7 +22,7 @@ Managed Together servers are cloud-hosted by XMCL. There is no raw root SSH acce
 ## 3. Deploy a local instance and modpack
 
 1. Deploy the current or specified instance via `invoke_tool({ name: "dedicated_server_deploy_instance", args: { serviceId, instanceId?, onlineMode?, motd? } })`.
-2. Official Modrinth and CurseForge mods are downloaded directly on the cloud VM CDN. Client-only mods are automatically excluded and returned in `skippedClientOnlyMods` — always report any skipped mods back to the user so they know what was omitted.
+2. Official Modrinth and CurseForge mods are downloaded directly on the dedicated server instance from official CDNs. Client-only mods are automatically excluded and returned in `skippedClientOnlyMods` — always report any skipped mods back to the user so they know what was omitted.
 
 ## 4. Configure settings and idle auto-stop
 
@@ -42,7 +42,7 @@ Managed Together servers are cloud-hosted by XMCL. There is no raw root SSH acce
 
 ## 7. Stop, world backup/reset, and cancel
 
-- **Stop & save world cleanly** (HIGH RISK): `invoke_tool({ name: "dedicated_server_stop", args: { serviceId } })` — saves the world snapshot to cloud storage and releases the VM.
+- **Stop & save world cleanly** (HIGH RISK): `invoke_tool({ name: "dedicated_server_stop", args: { serviceId } })` — saves the world snapshot to cloud storage and releases the dedicated server instance.
 - **Download latest saved world snapshot** (read-only): `invoke_tool({ name: "dedicated_server_world_download", args: { serviceId } })` — returns a signed download URL.
 - **Wipe / reset world** (stopped servers only, HIGH RISK): `invoke_tool({ name: "dedicated_server_world_reset", args: { serviceId } })`.
 - **Cancel subscription** (stopped servers only, HIGH RISK): `invoke_tool({ name: "dedicated_server_cancel", args: { serviceId } })`.

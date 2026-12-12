@@ -405,7 +405,16 @@ describe('XmclAccountApi', () => {
       if (path === '/v1/xmcl-plus/status') return Response.json(null)
       if (path === '/v1/xmcl-plus/allowances') {
         return Response.json({
-          sources: [],
+          sources: [
+            {
+              source: 'dedicated_rental',
+              referenceId: 'dsvc_123',
+              aiUnits: 500,
+              turnEgressBytes: 5_000_000_000,
+              periodStartedAt: '2026-04-01T00:00:00.000Z',
+              periodEndsAt: '2026-05-01T00:00:00.000Z',
+            },
+          ],
           aiUnits: {
             included: 0,
             consumed: 0,
@@ -439,6 +448,12 @@ describe('XmclAccountApi', () => {
       },
       subscription: null,
       allowances: {
+        sources: [
+          expect.objectContaining({
+            source: 'dedicated_rental',
+            referenceId: 'dsvc_123',
+          }),
+        ],
         turnEgressBytes: {
           included: 20_000_000_000,
           consumed: 2_500_000_000,

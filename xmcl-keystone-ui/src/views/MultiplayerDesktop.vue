@@ -775,7 +775,7 @@ import SimpleDialog from '@/components/SimpleDialog.vue'
 import { useService } from '@/composables'
 import { useAgentSettings } from '@/composables/agent/settings'
 import { useRendererCommandHost } from '@/composables/commandHost'
-import { kFlights } from '@/composables/flights'
+import { useDedicatedServersFeatureEnabled } from '@/composables/dedicatedServerBindings'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstances } from '@/composables/instances'
 import { kPeerState } from '@/composables/peers'
@@ -803,8 +803,6 @@ import {
   InstanceInstallServiceKey,
   InstanceManifestServiceKey,
   InstanceServiceKey,
-  resolveXmclApiEnvironment,
-  XMCL_API_ENVIRONMENT_FLIGHT,
   XmclAccountServiceKey,
   type DedicatedRentalServiceRecord,
   type Peer,
@@ -833,12 +831,7 @@ const SECTION_ORDER: readonly MultiplayerSection[] = [
 ]
 
 const p2pSettingsOpen = ref(false)
-const flights = inject(kFlights, {})
-const showDedicatedServersTab = computed(
-  () =>
-    resolveXmclApiEnvironment(flights[XMCL_API_ENVIRONMENT_FLIGHT]) === 'staging' ||
-    flights.dedicatedRentalV1 === true,
-)
+const showDedicatedServersTab = useDedicatedServersFeatureEnabled()
 const route = useRoute()
 const router = useRouter()
 

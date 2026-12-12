@@ -49,142 +49,13 @@
           {{ errorMessage }}
         </v-alert>
 
-        <v-text-field
-          v-model="form.name"
-          density="compact"
-          hide-details="auto"
-          variant="outlined"
-          maxlength="48"
-          :label="t('dedicatedServer.nameLabel')"
+        <DedicatedServerSettingsFields
+          :form="form"
+          :offer="service.offer"
           :disabled="saving"
-          data-testid="dedicated-settings-name-input"
+          layout="dialog"
+          test-id-prefix="dedicated-settings"
         />
-
-        <div>
-          <v-text-field
-            v-model.number="form.idleAutoStopMinutes"
-            type="number"
-            min="0"
-            max="1440"
-            density="compact"
-            hide-details="auto"
-            variant="outlined"
-            :label="t('dedicatedServer.idleAutoStopLabel')"
-            :hint="t('dedicatedServer.idleAutoStopHint')"
-            persistent-hint
-            :disabled="saving"
-            data-testid="dedicated-settings-idle-input"
-          />
-          <div class="mt-1.5 flex flex-wrap gap-1.5">
-            <v-chip
-              v-for="preset in idlePresets"
-              :key="preset"
-              size="x-small"
-              :color="form.idleAutoStopMinutes === preset ? 'primary' : undefined"
-              :variant="form.idleAutoStopMinutes === preset ? 'tonal' : 'outlined'"
-              :disabled="saving"
-              @click="form.idleAutoStopMinutes = preset"
-            >
-              {{ preset === 0 ? t('dedicatedServer.idleAutoStopOff') : t('dedicatedServer.idleAutoStopPreset', { minutes: preset }) }}
-            </v-chip>
-          </div>
-        </div>
-
-        <v-text-field
-          v-model="form.motd"
-          density="compact"
-          hide-details="auto"
-          variant="outlined"
-          maxlength="120"
-          :label="t('dedicatedServer.motdLabel')"
-          :placeholder="t('dedicatedServer.motdPlaceholder')"
-          :disabled="saving"
-          data-testid="dedicated-settings-motd-input"
-        />
-
-        <div class="grid grid-cols-2 gap-3">
-          <v-text-field
-            v-model.number="form.maxPlayers"
-            type="number"
-            min="1"
-            max="200"
-            density="compact"
-            hide-details="auto"
-            variant="outlined"
-            :label="t('dedicatedServer.maxPlayersLabel')"
-            :disabled="saving"
-            data-testid="dedicated-settings-max-players-input"
-          />
-          <v-text-field
-            v-model.number="form.viewDistance"
-            type="number"
-            min="2"
-            max="32"
-            density="compact"
-            hide-details="auto"
-            variant="outlined"
-            :label="t('dedicatedServer.viewDistanceLabel')"
-            :disabled="saving"
-            data-testid="dedicated-settings-view-distance-input"
-          />
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <v-select
-            v-model="form.difficulty"
-            :items="difficultyItems"
-            item-title="title"
-            item-value="value"
-            density="compact"
-            hide-details="auto"
-            variant="outlined"
-            :label="t('dedicatedServer.difficultyLabel')"
-            :disabled="saving"
-            data-testid="dedicated-settings-difficulty-select"
-          />
-          <v-select
-            v-model="form.gamemode"
-            :items="gamemodeItems"
-            item-title="title"
-            item-value="value"
-            density="compact"
-            hide-details="auto"
-            variant="outlined"
-            :label="t('dedicatedServer.gamemodeLabel')"
-            :disabled="saving"
-            data-testid="dedicated-settings-gamemode-select"
-          />
-        </div>
-
-        <div class="grid grid-cols-1 gap-1 sm:grid-cols-3">
-          <v-switch
-            v-model="form.onlineMode"
-            color="primary"
-            density="compact"
-            hide-details
-            :label="t('dedicatedServer.onlineModeLabel')"
-            :disabled="saving"
-            data-testid="dedicated-settings-online-mode-switch"
-          />
-          <v-switch
-            v-model="form.pvp"
-            color="primary"
-            density="compact"
-            hide-details
-            :label="t('dedicatedServer.pvpLabel')"
-            :disabled="saving"
-            data-testid="dedicated-settings-pvp-switch"
-          />
-          <v-switch
-            v-model="form.whitelistEnabled"
-            color="primary"
-            density="compact"
-            hide-details
-            :label="t('dedicatedServer.whitelistLabel')"
-            :disabled="saving"
-            data-testid="dedicated-settings-whitelist-switch"
-          />
-        </div>
       </v-card-text>
 
       <v-card-actions class="gap-2">
@@ -211,12 +82,13 @@
 
 <script lang="ts" setup>
 import { useService } from '@/composables'
-import { getErrorMessage } from '@/util/error'
+import { formatDedicatedRentalError, resolveDedicatedTierLimits } from '@/util/dedicatedRental'
 import {
   DedicatedRentalServiceKey,
   type DedicatedRentalServiceRecord,
   type DedicatedRentalUpdateInput,
 } from '@xmcl/runtime-api'
+import DedicatedServerSettingsFields, { type DedicatedServerSettingsFormState } from './DedicatedServerSettingsFields.vue'
 
 const props = defineProps<{
   modelValue: boolean
@@ -234,13 +106,11 @@ const dedicatedService = useService(DedicatedRentalServiceKey)
 const saving = ref(false)
 const errorMessage = ref<string>()
 
-const idlePresets = [0, 15, 20, 30, 60]
-
-const form = reactive({
+const form = reactive<DedicatedServerSettingsFormState>({
   name: '',
   idleAutoStopMinutes: 20,
   motd: '',
-  maxPlayers: 20,
+  maxPlayers: 10,
   viewDistance: 10,
   difficulty: 'normal',
   gamemode: 'survival',
@@ -249,19 +119,7 @@ const form = reactive({
   whitelistEnabled: false,
 })
 
-const difficultyItems = computed(() => [
-  { value: 'peaceful', title: t('dedicatedServer.difficulty.peaceful') },
-  { value: 'easy', title: t('dedicatedServer.difficulty.easy') },
-  { value: 'normal', title: t('dedicatedServer.difficulty.normal') },
-  { value: 'hard', title: t('dedicatedServer.difficulty.hard') },
-])
-
-const gamemodeItems = computed(() => [
-  { value: 'survival', title: t('dedicatedServer.gamemode.survival') },
-  { value: 'creative', title: t('dedicatedServer.gamemode.creative') },
-  { value: 'adventure', title: t('dedicatedServer.gamemode.adventure') },
-  { value: 'spectator', title: t('dedicatedServer.gamemode.spectator') },
-])
+const tierLimits = computed(() => resolveDedicatedTierLimits(props.service?.offer))
 
 const isRunning = computed(() => {
   const stage = props.service?.activeAllocation?.stage
@@ -273,11 +131,12 @@ watch(
   ([open, service]) => {
     if (!open || !service) return
     errorMessage.value = undefined
+    const limits = resolveDedicatedTierLimits(service.offer)
     form.name = service.name || ''
     form.idleAutoStopMinutes = service.idleAutoStopMinutes ?? 20
     form.motd = service.modpack?.motd ?? ''
-    form.maxPlayers = service.modpack?.maxPlayers ?? 20
-    form.viewDistance = service.modpack?.viewDistance ?? 10
+    form.maxPlayers = Math.min(limits.maxPlayers, service.modpack?.maxPlayers ?? limits.maxPlayers)
+    form.viewDistance = Math.min(limits.maxViewDistance, service.modpack?.viewDistance ?? Math.min(10, limits.maxViewDistance))
     form.difficulty = service.modpack?.difficulty ?? 'normal'
     form.gamemode = service.modpack?.gamemode ?? 'survival'
     form.onlineMode = service.modpack?.onlineMode ?? true
@@ -303,12 +162,13 @@ async function save() {
   saving.value = true
   errorMessage.value = undefined
   try {
+    const limits = tierLimits.value
     const payload: DedicatedRentalUpdateInput = {
       name: form.name.trim() || undefined,
-      idleAutoStopMinutes: Math.max(0, Math.round(Number(form.idleAutoStopMinutes) || 0)),
+      idleAutoStopMinutes: Math.max(0, Math.min(1440, Math.round(Number(form.idleAutoStopMinutes) || 0))),
       motd: form.motd.trim(),
-      maxPlayers: Math.max(1, Math.min(200, Math.round(Number(form.maxPlayers) || 20))),
-      viewDistance: Math.max(2, Math.min(32, Math.round(Number(form.viewDistance) || 10))),
+      maxPlayers: Math.max(1, Math.min(limits.maxPlayers, Math.round(Number(form.maxPlayers) || limits.maxPlayers))),
+      viewDistance: Math.max(2, Math.min(limits.maxViewDistance, Math.round(Number(form.viewDistance) || 10))),
       difficulty: form.difficulty,
       gamemode: form.gamemode,
       onlineMode: form.onlineMode,
@@ -319,7 +179,7 @@ async function save() {
     emit('saved', updated)
     emit('update:modelValue', false)
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.settingsSaveError')
+    errorMessage.value = formatDedicatedRentalError(err, t, 'dedicatedServer.settingsSaveError')
   } finally {
     saving.value = false
   }

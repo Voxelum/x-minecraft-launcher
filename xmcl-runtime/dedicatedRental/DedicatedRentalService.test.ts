@@ -77,8 +77,9 @@ describe('DedicatedRentalService', () => {
     }
 
     const svc = new DedicatedRentalService(app as any, account as any)
-    const offers = await svc.listDedicatedRentalOffers()
-    expect(offers).toHaveLength(1)
+    const catalog = await svc.getDedicatedRentalCatalog()
+    expect(catalog.offers).toHaveLength(1)
+    expect(catalog.dnsBaseDomain).toBe('play-staging.xmcl.app')
     expect(calls[0].url).toBe('https://api-staging.xmcl.app/v1/dedicated-rental/offers')
     const headers = calls[0].init?.headers as Record<string, string>
     expect(headers.Authorization).toBe('DPoP tok-dpop')

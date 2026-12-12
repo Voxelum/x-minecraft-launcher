@@ -41,7 +41,7 @@ export interface XmclTogetherSubscription {
 }
 
 export interface XmclTogetherAllowanceSource {
-  source: 'plus' | 'shared_hosting'
+  source: 'plus' | 'shared_hosting' | 'dedicated_rental' | (string & {})
   referenceId: string
   aiUnits: number
   turnEgressBytes: number

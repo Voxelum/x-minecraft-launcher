@@ -8,6 +8,7 @@ import type {
   XmclSessionSummary,
   XmclTogetherAllowance,
   XmclTogetherAllowances,
+  XmclTogetherAllowanceSource,
   XmclTogetherBalance,
   XmclTogetherOffer,
   XmclTogetherOrder,
@@ -703,7 +704,8 @@ function parseTogetherAllowances(value: unknown): XmclTogetherAllowances {
   const sources = value.sources.map((source) => {
     if (
       !isRecord(source) ||
-      !['plus', 'shared_hosting'].includes(source.source as string) ||
+      typeof source.source !== 'string' ||
+      source.source.length === 0 ||
       typeof source.referenceId !== 'string' ||
       !Number.isSafeInteger(source.aiUnits) ||
       !Number.isSafeInteger(source.turnEgressBytes) ||
@@ -713,7 +715,7 @@ function parseTogetherAllowances(value: unknown): XmclTogetherAllowances {
       throw new TypeError('Invalid Together allowance source response')
     }
     return {
-      source: source.source as 'plus' | 'shared_hosting',
+      source: source.source as XmclTogetherAllowanceSource['source'],
       referenceId: source.referenceId,
       aiUnits: source.aiUnits as number,
       turnEgressBytes: source.turnEgressBytes as number,

@@ -1837,20 +1837,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_catalog', dedicatedServerCatalogSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.getDedicatedRentalCatalog) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.getDedicatedRentalCatalog())
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.getDedicatedRentalCatalog
+      return runDedicatedPortCall(fn ? () => fn() : undefined)
     },
   },
   {
@@ -1861,20 +1849,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_list', dedicatedServerListSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.listDedicatedRentalServices) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success({ services: await deps.port.listDedicatedRentalServices() })
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.listDedicatedRentalServices
+      return runDedicatedPortCall(fn ? async () => ({ services: await fn() }) : undefined)
     },
   },
   {
@@ -1885,20 +1861,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_get', dedicatedServerGetSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.getDedicatedRentalService) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.getDedicatedRentalService(input.data.serviceId))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.getDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
     },
   },
   {
@@ -1909,20 +1873,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_console_read', dedicatedServerConsoleReadSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.getDedicatedRentalConsole) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.getDedicatedRentalConsole(input.data.serviceId))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.getDedicatedRentalConsole
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
     },
   },
   {
@@ -1933,20 +1885,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_world_download', dedicatedServerWorldDownloadSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.getDedicatedRentalWorldDownload) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.getDedicatedRentalWorldDownload(input.data.serviceId))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.getDedicatedRentalWorldDownload
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
     },
   },
   {
@@ -1957,20 +1897,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_create', dedicatedServerCreateSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.createDedicatedRentalService) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.createDedicatedRentalService(input.data))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.createDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
     },
   },
   {
@@ -1981,21 +1909,9 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_update', dedicatedServerUpdateSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.updateDedicatedRentalService) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
+      const fn = deps.port.updateDedicatedRentalService
       const { serviceId, ...patch } = input.data
-      try {
-        return success(await deps.port.updateDedicatedRentalService(serviceId, patch))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      return runDedicatedPortCall(fn ? () => fn(serviceId, patch) : undefined)
     },
   },
   {
@@ -2010,52 +1926,31 @@ export const agentCommands: readonly AgentCommand[] = [
         raw,
       )
       if (!input.ok) return input.result
-      if (!deps.port.deployInstanceToDedicatedRental) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
+      const fn = deps.port.deployInstanceToDedicatedRental
       const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
-      try {
-        return success(
-          await deps.port.deployInstanceToDedicatedRental({
-            serviceId: input.data.serviceId,
-            instanceId,
-            onlineMode: input.data.onlineMode,
-            motd: input.data.motd,
-          }),
-        )
-      } catch (error) {
-        return failure(caught(error))
-      }
+      return runDedicatedPortCall(
+        fn
+          ? () =>
+              fn({
+                serviceId: input.data.serviceId,
+                instanceId,
+                onlineMode: input.data.onlineMode,
+                motd: input.data.motd,
+              })
+          : undefined,
+      )
     },
   },
   {
     name: 'dedicated_server_start',
     description:
-      'Start a rented Together Dedicated Server (provisions VM and begins hourly usage billing).',
+      'Start a rented Together Dedicated Server (provisions dedicated server instance and begins usage billing).',
     inputSchema: dedicatedServerStartSchema,
     async run(raw, deps) {
       const input = parseInput('dedicated_server_start', dedicatedServerStartSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.startDedicatedRentalService) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.startDedicatedRentalService(input.data))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.startDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
     },
   },
   {
@@ -2066,20 +1961,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_advance', dedicatedServerAdvanceSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.advanceDedicatedRentalService) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.advanceDedicatedRentalService(input.data))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.advanceDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
     },
   },
   {
@@ -2090,20 +1973,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_stop', dedicatedServerStopSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.stopDedicatedRentalService) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.stopDedicatedRentalService(input.data))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.stopDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
     },
   },
   {
@@ -2118,20 +1989,8 @@ export const agentCommands: readonly AgentCommand[] = [
         raw,
       )
       if (!input.ok) return input.result
-      if (!deps.port.sendDedicatedRentalConsoleCommand) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.sendDedicatedRentalConsoleCommand(input.data))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.sendDedicatedRentalConsoleCommand
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
     },
   },
   {
@@ -2142,20 +2001,8 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_world_reset', dedicatedServerWorldResetSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.resetDedicatedRentalWorld) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.resetDedicatedRentalWorld(input.data.serviceId))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.resetDedicatedRentalWorld
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
     },
   },
   {
@@ -2166,24 +2013,33 @@ export const agentCommands: readonly AgentCommand[] = [
     async run(raw, deps) {
       const input = parseInput('dedicated_server_cancel', dedicatedServerCancelSchema, raw)
       if (!input.ok) return input.result
-      if (!deps.port.cancelDedicatedRentalService) {
-        return failure(
-          agentError(
-            'unavailable',
-            'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
-            { retryable: false },
-          ),
-        )
-      }
-      try {
-        return success(await deps.port.cancelDedicatedRentalService(input.data.serviceId))
-      } catch (error) {
-        return failure(caught(error))
-      }
+      const fn = deps.port.cancelDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
     },
   },
   ...studioCommands,
 ]
+
+function dedicatedServerUnavailable() {
+  return failure(
+    agentError(
+      'unavailable',
+      'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
+      { retryable: false },
+    ),
+  )
+}
+
+async function runDedicatedPortCall<T>(
+  fn: (() => Promise<T>) | undefined,
+): Promise<CommandResult<unknown>> {
+  if (!fn) return dedicatedServerUnavailable()
+  try {
+    return success(await fn())
+  } catch (error) {
+    return failure(caught(error))
+  }
+}
 
 export function commandByName(name: string) {
   return agentCommands.find((command) => command.name === name)

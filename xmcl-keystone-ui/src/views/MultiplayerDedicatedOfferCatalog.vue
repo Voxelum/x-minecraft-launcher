@@ -90,7 +90,7 @@
               </span>
               <span class="text-xs opacity-70">{{ t('dedicatedServer.perMonth') }}</span>
             </div>
-            <div class="mt-1 text-xs opacity-70">
+            <div v-if="isDedicatedOfferHourly(offer)" class="mt-1 text-xs opacity-70">
               {{
                 t('dedicatedServer.hourlyRate', {
                   hourly: formatMoney(offer.currency, offer.hourlyMinor),
@@ -99,6 +99,7 @@
               }}
             </div>
             <div
+              v-if="isDedicatedOfferHourly(offer)"
               class="weekly-pitch mt-2.5 text-xs font-medium"
               :class="`weekly-pitch--${offerMeta(offer).tier}`"
             >
@@ -138,8 +139,10 @@ import {
   DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
   estimateDedicatedMonthlyTotalForWeeklyHours,
   formatDedicatedMoney,
+  getDedicatedTierPresentation,
   groupDedicatedOffersByRegion,
   inferNearestDedicatedRegion,
+  isDedicatedOfferHourly,
   resolveDedicatedOfferTierMeta,
 } from '@/util/dedicatedRental'
 import type { DedicatedRentalOffer } from '@xmcl/runtime-api'
@@ -215,16 +218,7 @@ function offerMeta(offer: DedicatedRentalOffer) {
 }
 
 function tierColor(offer: DedicatedRentalOffer) {
-  switch (offerMeta(offer).tier) {
-    case 'camp':
-      return 'success'
-    case 'lodge':
-      return 'info'
-    case 'village':
-      return 'warning'
-    default:
-      return 'primary'
-  }
+  return getDedicatedTierPresentation(offer).color
 }
 
 function tierTitleClass(offer: DedicatedRentalOffer) {

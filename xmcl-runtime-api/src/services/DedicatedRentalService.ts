@@ -7,7 +7,8 @@ export interface DedicatedRentalOffer {
   tier?: 'camp' | 'lodge' | 'village'
   description?: string
   recommendedPlayers?: string
-  provider: 'lightnode'
+  provider: 'azure-aci' | 'lightnode' | (string & {})
+  billingMode?: 'hourly' | 'monthly_flat'
   regionCode: string
   regionName?: string
   regionGroup?: string
@@ -78,7 +79,7 @@ export interface DedicatedRentalAllocation {
   deleteTaskUUID?: string
   ip?: string
   mcPort: number
-  sshPort: number
+  sshPort?: number
   sshHostFingerprint?: string
   sshPinnedAt?: string
   enrollmentConsumed?: boolean
@@ -249,7 +250,6 @@ export interface DedicatedRentalReleaseResult {
 }
 
 export interface DedicatedRentalService {
-  listDedicatedRentalOffers(): Promise<DedicatedRentalOffer[]>
   getDedicatedRentalCatalog(): Promise<DedicatedRentalCatalog>
   listDedicatedRentalServices(): Promise<DedicatedRentalServiceRecord[]>
   getDedicatedRentalService(serviceId: string): Promise<DedicatedRentalServiceDetail>

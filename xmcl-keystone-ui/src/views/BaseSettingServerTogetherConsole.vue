@@ -1,7 +1,7 @@
 <template>
   <div
     class="together-console flex flex-col gap-3"
-    data-testid="together-inline-console"
+    :data-testid="testIdPrefix"
   >
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
@@ -10,7 +10,7 @@
           size="small"
           :color="onlinePlayersCount > 0 ? 'success' : 'default'"
           variant="tonal"
-          data-testid="together-inline-console-online-badge"
+          :data-testid="`${testIdPrefix}-online-badge`"
         >
           <v-icon start size="14">group</v-icon>
           {{ t('dedicatedServer.onlineCount', { count: onlinePlayersCount }) }}
@@ -42,7 +42,7 @@
           size="x-small"
           :loading="loading"
           :aria-label="t('shared.refresh')"
-          data-testid="together-inline-console-refresh-btn"
+          :data-testid="`${testIdPrefix}-refresh-btn`"
           @click="fetchConsole"
         />
       </div>
@@ -53,7 +53,7 @@
       type="error"
       variant="tonal"
       density="compact"
-      data-testid="together-inline-console-error"
+      :data-testid="`${testIdPrefix}-error`"
     >
       {{ displayError }}
     </v-alert>
@@ -62,7 +62,7 @@
       ref="logContainerRef"
       class="together-console__log rounded-xl p-3 font-mono text-xs leading-relaxed"
       :class="{ 'together-console__log--compact': compact }"
-      data-testid="together-inline-console-log"
+      :data-testid="`${testIdPrefix}-log`"
     >
       <div v-if="loading && !lines.length" class="opacity-60">
         {{ t('dedicatedServer.consoleLoading') }}
@@ -104,7 +104,7 @@
         prepend-inner-icon="chevron_right"
         :placeholder="t('dedicatedServer.consoleCommandPlaceholder')"
         :disabled="!canSendCommand || sending"
-        data-testid="together-inline-console-input"
+        :data-testid="`${testIdPrefix}-input`"
         @keyup.enter="sendCommand"
       />
       <v-btn
@@ -112,7 +112,7 @@
         :loading="sending"
         :disabled="!canSendCommand || !command.trim()"
         prepend-icon="send"
-        data-testid="together-inline-console-send-btn"
+        :data-testid="`${testIdPrefix}-send-btn`"
         @click="sendCommand"
       >
         {{ t('dedicatedServer.consoleSend') }}
@@ -142,10 +142,16 @@ import {
   type DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   service: DedicatedRentalServiceRecord
   compact?: boolean
-}>()
+  active?: boolean
+  testIdPrefix?: string
+}>(), {
+  compact: false,
+  active: true,
+  testIdPrefix: 'together-inline-console',
+})
 
 const { t } = useI18n()
 const dedicatedService = useService(DedicatedRentalServiceKey)
@@ -256,11 +262,15 @@ const { pause, resume } = useIntervalFn(
 )
 
 watch(
-  () => [props.service.serviceId, props.service.activeAllocation?.allocationId, isServerActive.value] as const,
-  ([serviceId, , active]) => {
-    if (serviceId && active) {
+  () => [props.active, props.service.serviceId, props.service.activeAllocation?.allocationId, isServerActive.value] as const,
+  ([enabled, serviceId, , serverActive]) => {
+    if (enabled && serviceId) {
       void fetchConsole()
-      resume()
+      if (serverActive) {
+        resume()
+      } else {
+        pause()
+      }
     } else {
       pause()
     }

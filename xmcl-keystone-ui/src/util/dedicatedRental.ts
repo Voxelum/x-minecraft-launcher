@@ -5,6 +5,7 @@ import type {
   DedicatedRentalService,
   DedicatedRentalServiceRecord,
 } from '@xmcl/runtime-api'
+import { getErrorMessage } from './error'
 
 const SUBDOMAIN_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,30}[a-z0-9])?$/
 
@@ -603,4 +604,144 @@ export async function advanceDedicatedServerStep(
   if (alloc.stage === 'releasing') {
     await serviceApi.reconcileDedicatedRentalService(record.serviceId)
   }
+}
+
+export interface DedicatedTierLimits {
+  maxPlayers: number
+  maxViewDistance: number
+}
+
+export function resolveDedicatedTierLimits(
+  offer?: Pick<DedicatedRentalOffer, 'offerId' | 'tier' | 'displayName' | 'memoryGiB'>,
+): DedicatedTierLimits {
+  if (!offer) {
+    return { maxPlayers: 10, maxViewDistance: 10 }
+  }
+  const tier = inferDedicatedOfferTier(offer)
+  if (tier === 'camp') {
+    return { maxPlayers: 10, maxViewDistance: 10 }
+  }
+  if (tier === 'lodge') {
+    return { maxPlayers: 20, maxViewDistance: 12 }
+  }
+  if (tier === 'village') {
+    return { maxPlayers: 40, maxViewDistance: 16 }
+  }
+  if (offer.memoryGiB >= 16) {
+    return { maxPlayers: 40, maxViewDistance: 16 }
+  }
+  if (offer.memoryGiB >= 8) {
+    return { maxPlayers: 20, maxViewDistance: 12 }
+  }
+  return { maxPlayers: 10, maxViewDistance: 10 }
+}
+
+export function extractDedicatedErrorCode(error: unknown): string | undefined {
+  const err = error as { exception?: { code?: unknown }; code?: unknown } | undefined
+  if (typeof err?.exception?.code === 'string' && err.exception.code.trim()) {
+    return err.exception.code.trim()
+  }
+  if (typeof err?.code === 'string' && err.code.trim()) {
+    return err.code.trim()
+  }
+  return undefined
+}
+
+export function formatDedicatedRentalError(
+  error: unknown,
+  t: (key: string, params?: Record<string, unknown>) => string,
+  fallbackKey?: string,
+): string {
+  const msg = getErrorMessage(error)
+  const code = extractDedicatedErrorCode(error) ?? ''
+  const combined = `${code} ${msg}`.toLowerCase()
+  if (combined.includes('dedicated_start_rate_limited')) {
+    return t('dedicatedServer.startRateLimited')
+  }
+  if (combined.includes('world_download_rate_limited')) {
+    return t('dedicatedServer.downloadWorldRateLimited')
+  }
+  if (combined.includes('top_up_below_minimum')) {
+    return t('multiplayer.topUpBelowMinimum')
+  }
+  if (combined.includes('subdomain_taken')) {
+    return t('dedicatedServer.subdomainTaken')
+  }
+  if (combined.includes('subdomain_reserved') || combined.includes('reserved_subdomain')) {
+    return t('dedicatedServer.subdomainReserved')
+  }
+  if (combined.includes('invalid_subdomain') || combined.includes('subdomain_invalid')) {
+    return t('dedicatedServer.subdomainInvalid')
+  }
+  return msg || (fallbackKey ? t(fallbackKey) : '')
+}
+
+export interface DedicatedTierPresentation {
+  color: 'success' | 'info' | 'warning' | 'primary'
+  titleClass: string
+}
+
+export function getDedicatedTierPresentation(
+  offer: Pick<DedicatedRentalOffer, 'offerId' | 'tier' | 'displayName'>,
+): DedicatedTierPresentation {
+  switch (inferDedicatedOfferTier(offer)) {
+    case 'camp':
+      return { color: 'success', titleClass: 'text-emerald-400' }
+    case 'lodge':
+      return { color: 'info', titleClass: 'text-sky-400' }
+    case 'village':
+      return { color: 'warning', titleClass: 'text-amber-400' }
+    default:
+      return { color: 'primary', titleClass: 'text-primary' }
+  }
+}
+
+export interface DedicatedStagePresentation {
+  color: 'default' | 'success' | 'error' | 'warning'
+  icon: 'check_circle' | 'error' | 'pause_circle'
+  label: string
+  hint: string
+  canStart: boolean
+  canStop: boolean
+}
+
+export function getDedicatedStagePresentation(
+  service: Pick<DedicatedRentalServiceRecord, 'activeAllocation'>,
+  t: (key: string, params?: Record<string, unknown>) => string,
+): DedicatedStagePresentation {
+  const stage = service.activeAllocation?.stage
+  const stageKey = stage ?? 'idle'
+  const color: DedicatedStagePresentation['color'] = !stage || stage === 'released'
+    ? 'default'
+    : stage === 'ready'
+      ? 'success'
+      : stage === 'failed'
+        ? 'error'
+        : 'warning'
+  const icon: DedicatedStagePresentation['icon'] = stage === 'ready'
+    ? 'check_circle'
+    : stage === 'failed'
+      ? 'error'
+      : 'pause_circle'
+  return {
+    color,
+    icon,
+    label: t(`dedicatedServer.stage.${stageKey}`),
+    hint: t(`dedicatedServer.stageHint.${stageKey}`),
+    canStart: !stage || stage === 'released' || stage === 'failed',
+    canStop: stage === 'ready' || stage === 'enrolled' || stage === 'bootstrapping' || stage === 'creating',
+  }
+}
+
+export function createDedicatedIdempotencyKey(prefix: string): string {
+  const rand = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  return `xmcl-${prefix}-${rand}`
+}
+
+export function isDedicatedOfferHourly(
+  offer?: Pick<DedicatedRentalOffer, 'billingMode' | 'hourlyMinor'>,
+): boolean {
+  return !!offer && offer.billingMode !== 'monthly_flat' && offer.hourlyMinor > 0
 }
