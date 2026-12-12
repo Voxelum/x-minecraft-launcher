@@ -18,7 +18,7 @@ import type { ControlDeps } from '../agentControl/registry'
 import { executeAllowedHttpFetch, type HttpFetchOptions } from '../agentControl/httpFetch'
 import { TaskBook } from '../agentControl/tasks'
 import { AgentArtifactStore } from './artifacts'
-import { AgentDocumentStore } from './documents'
+import { AgentSkillStore } from './skills'
 import { AgentHistoryStore } from './history'
 import { AgentPassiveEventBuffer } from './passiveEvents'
 import { AgentRendererBridge } from './rendererBridge'
@@ -97,7 +97,7 @@ describe('Main-process Agent 6-scenario deterministic eval suite', () => {
   }) {
     const history = new AgentHistoryStore(join(rootDir, 'history'), () => {})
     const artifacts = new AgentArtifactStore(join(rootDir, 'artifacts'))
-    const documents = new AgentDocumentStore(docsDir)
+    const skills = new AgentSkillStore(docsDir)
     const passiveEvents = new AgentPassiveEventBuffer()
     const rendererBridge = new AgentRendererBridge(() => {})
     const confirmCalls: AgentUiConfirmPayload[] = []
@@ -210,7 +210,7 @@ describe('Main-process Agent 6-scenario deterministic eval suite', () => {
     const manager = new AgentRunManager({
       history,
       artifacts,
-      documents,
+      skills,
       rendererBridge,
       passiveEvents,
       resolveProvider: async () => ({

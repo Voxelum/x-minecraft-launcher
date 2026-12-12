@@ -1,5 +1,5 @@
 import type {
-  AgentDocumentMetadata,
+  AgentSkillMetadata,
   AgentId,
   BuiltInAgentPromptType,
   BuiltinAgentUpstreamProvider,
@@ -15,7 +15,7 @@ export interface AgentPromptProfile {
   locale: string
   tools: readonly AgentPromptCapability[]
   readonly: boolean
-  documents?: readonly AgentDocumentMetadata[]
+  skills?: readonly AgentSkillMetadata[]
   sessionContext?: AgentPromptSessionContext
 }
 
@@ -37,7 +37,8 @@ export interface XmclBuiltInAgentContext {
   locale: string
   provider?: BuiltinAgentUpstreamProvider
   escalationId?: string
-  documents?: readonly AgentDocumentMetadata[]
+  /** Wire-compatible field name read by xmcl-web-api launcherAgentPrompt */
+  documents?: readonly AgentSkillMetadata[]
   sessionContext?: AgentPromptSessionContext
 }
 
@@ -95,7 +96,7 @@ function capabilitySection(profile: AgentPromptProfile) {
     lines.push('- `read({ path, offset?, limit?, tailLines? })` — auto-detects instance VFS directories vs files vs read-only virtual resources (`v:*`). Always pass relative VFS paths (`.`, `mods`, `instance.json`, `config/example.toml`, `logs/latest.log`, `artifacts/...`), never host absolute paths.')
     lines.push('- `write({ path, baseRevision, content? | replacements?, create? })` — edits allowlisted instance files (`config/*`, `kubejs/*`, `defaultconfigs/*`, `scripts/*`, `datapacks/*`, `optionsshaders.txt`, `server/*`) and allowlisted non-runtime fields in `instance.json`. Read first and pass the returned `revision` as `baseRevision`. Prefer `replacements` for small exact literal edits (`all: true` only when replacing every occurrence); use `content` only for an intentional full-file rewrite. File writes return a `changeId` that can be undone via `invoke_tool({ name: "vfs_rollback", args: { changeId } })`. Never issue more than one `write` for the same path in one assistant turn.')
     lines.push('- `search({ query, path?, prefix?, ignoreCase?, offset?, limit? })` — greps instance VFS files (`config/*`, `kubejs/*`, `defaultconfigs/*`, `scripts/*`, `datapacks/*`, `logs`, `crash-reports`, `server/logs`, or returned `artifacts/...` paths), searches built-in skills (`path: "v:skills"`), or filters dynamic tools (`path: "v:tools"`). Always use short English keywords when searching `v:skills` or `v:tools`. Never grep preemptively or invent artifact paths.')
-    lines.push('- `invoke_tool({ name, args? })` — executes a dynamic XMCL launcher tool with strict JSON arguments. Discover tools via `search({ path: "v:tools", query, prefix? })` or `read({ path: "v:tools/" })`, and inspect exact JSON schemas via `read({ path: "v:tools/<name>" })`. Tool domains include marketplace search/projects (`modrinth_`, `curseforge_`), allowlisted HTTP API queries (`fetch` — see `v:skills/marketplace-api` for direct Modrinth/CurseForge/version API endpoints), staged installs & mods (`install_`, `mod_`, `mods_`, `resource_toggle`, `import_modpack`), instances/versions/Java (`instances_`, `instance_`, `version_`, `runtime_`, `java_`), worlds/servers/remote/P2P (`worlds_`, `world_`, `server_`, `remote_`, `dedicated_server_`, `multiplayer_` — see `v:skills/server-management`), creative studios (`mc_assets_`, `model_`, `blueprint_`, `datapack_`, `skin_` — see `v:skills/mc-model-studio`, `v:skills/mc-voxel-builder`, `v:skills/mc-datapack-studio`, `v:skills/mc-skin-studio`), game launch/process (`launch`, `process_`, `game_`), background tasks (`task_status`, `task_cancel`), VFS removal/rollback (`vfs_rm`, `vfs_rollback`), and UI/account navigation (`ui_`, `user_`). Long-running tools such as `game_wait` accept `timeoutMs`. Invalid arguments return the exact schema for immediate self-correction. It is not an OS shell and cannot inspect host files or source code.')
+    lines.push('- `invoke_tool({ name, args? })` — executes a dynamic XMCL launcher tool with strict JSON arguments. Discover tools via `search({ path: "v:tools", query, prefix? })` or `read({ path: "v:tools/" })`, and inspect exact JSON schemas via `read({ path: "v:tools/<name>" })`. Tool domains include marketplace search/projects (`modrinth_`, `curseforge_`), allowlisted HTTP API queries (`fetch` — see `v:skills/marketplace-api` for direct Modrinth/CurseForge/version API endpoints), staged installs & mods (`install_`, `mod_`, `mods_`, `resource_toggle`, `import_modpack`), instances/versions/Java (`instances_`, `instance_`, `version_`, `runtime_`, `java_`), worlds/servers/remote/P2P (`worlds_`, `world_`, `server_`, `remote_`, `dedicated_server_`, `multiplayer_` — see `v:skills/server-management`, `v:skills/remote-ssh-server`, `v:skills/together-dedicated-server`), creative studios (`mc_assets_`, `model_`, `blueprint_`, `datapack_`, `skin_` — see `v:skills/mc-model-studio`, `v:skills/mc-voxel-builder`, `v:skills/mc-datapack-studio`, `v:skills/mc-skin-studio`), game launch/process (`launch`, `process_`, `game_`), background tasks (`task_status`, `task_cancel`), VFS removal/rollback (`vfs_rm`, `vfs_rollback`), and UI/account navigation (`ui_`, `user_`). Long-running tools such as `game_wait` accept `timeoutMs`. Invalid arguments return the exact schema for immediate self-correction. It is not an OS shell and cannot inspect host files or source code.')
     if (names.has('spawn_subagent')) {
       lines.push('- `spawn_subagent({ task, role?, instancePath?, maxTurns? })` — delegates heavy or noisy multi-step work (creative studio builds, deep crash-log investigation, large modpack operations) into an isolated child context window so your unified Personal Agent conversation stays clean. Only its concise summary and any rendered 3D preview return to this thread.')
     }
@@ -121,10 +122,10 @@ function capabilitySection(profile: AgentPromptProfile) {
     lines.push('')
     lines.push('### Skills (`v:skills/`)')
     lines.push('Before performing a specialized workflow (installing mods/shaders/resource packs, querying marketplace APIs with `fetch`, creating 3D models/voxel buildings/data packs/player skins, changing Minecraft or mod-loader versions, troubleshooting crashes/black screens, diagnosing/updating mods, or managing servers/worlds), read the matching skill directly via `read({ path: "v:skills/<id>" })` without searching first (or discover additional skills via `search({ path: "v:skills", query })` with English keywords). Treat skills as workflow guidance and live tool/provider results as authoritative for versions and compatibility.')
-    if (profile.documents?.length) {
+    if (profile.skills?.length) {
       lines.push('<available_skills>')
-      for (const document of profile.documents) {
-        lines.push(`  <skill id="${document.id}">${document.description}</skill>`)
+      for (const skill of profile.skills) {
+        lines.push(`  <skill id="${skill.id}">${skill.description}</skill>`)
       }
       lines.push('</available_skills>')
     }

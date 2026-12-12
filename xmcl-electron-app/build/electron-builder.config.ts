@@ -41,8 +41,8 @@ export const config = {
     filter: 'package.json',
   }],
   extraResources: [{
-    from: 'main/agent-documents',
-    to: 'agent-documents',
+    from: 'main/agent-skills',
+    to: 'agent-skills',
     filter: ['**/*.md'],
   }],
   artifactName: 'xmcl-${version}-${platform}-${arch}.${ext}',

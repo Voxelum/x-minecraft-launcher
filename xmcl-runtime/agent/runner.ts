@@ -32,7 +32,7 @@ import {
   toLlmMessage,
 } from './compaction'
 import { createMainAgentTools, type SubagentRunInput, type SubagentRunOutput } from './coreTools'
-import type { AgentDocumentStore } from './documents'
+import type { AgentSkillStore } from './skills'
 import type { AgentHistoryStore } from './history'
 import { resolveLlmClientConfig, type ExecuteOneShotToolCallDeps } from './llmClient'
 import { runAgentLoop } from './loop'
@@ -55,7 +55,7 @@ import { createAgentToolFailureGuard, stringifyAgentToolEventResult } from './to
 export interface AgentRunManagerDeps {
   history: AgentHistoryStore
   artifacts: AgentArtifactStore
-  documents: AgentDocumentStore
+  skills: AgentSkillStore
   rendererBridge: AgentRendererBridge
   passiveEvents: AgentPassiveEventBuffer
   resolveProvider: () => Promise<ResolvedAgentProvider>
@@ -176,9 +176,9 @@ export class AgentRunManager {
     try {
       emit({ type: 'state', state: 'running' })
 
-      const [conversation, documents, controlDeps, builtinOrigin] = await Promise.all([
+      const [conversation, skills, controlDeps, builtinOrigin] = await Promise.all([
         this.deps.history.load(key),
-        key.agentId === 'launcher' ? this.deps.documents.list().catch(() => []) : Promise.resolve([]),
+        key.agentId === 'launcher' ? this.deps.skills.list().catch(() => []) : Promise.resolve([]),
         this.deps.getControlDeps(),
         this.deps.getBuiltinOrigin?.() ?? Promise.resolve(undefined),
       ])
@@ -283,7 +283,7 @@ export class AgentRunManager {
           key,
           instancePath: childInst ? String(childInst.id) : childInstancePath,
           controlDeps,
-          documents: this.deps.documents,
+          skills: this.deps.skills,
           artifacts: this.deps.artifacts,
           rendererBridge: this.deps.rendererBridge,
           confirm,
@@ -303,7 +303,7 @@ export class AgentRunManager {
             locale: request.locale,
             tools: childTools.map(t => ({ name: t.name, readonly: t.executionMode === 'parallel' })),
             readonly: request.readonly === true,
-            documents,
+            skills,
             sessionContext: childSessionContext,
           }),
           `## Subagent Assignment\n${roleFocus[subInput.role ?? 'general']}\nDo not ask the user follow-up questions unless blocked; return a concise summary of exact IDs, file paths, renders, and outcomes.`,
@@ -315,7 +315,7 @@ export class AgentRunManager {
           locale: request.locale,
           ...(request.upstreamProvider ? { provider: request.upstreamProvider } : {}),
           ...(activeEscalationId ? { escalationId: activeEscalationId } : {}),
-          ...(documents.length > 0 ? { documents } : {}),
+          ...(skills.length > 0 ? { documents: skills } : {}),
           sessionContext: childSessionContext,
         }
         const childConfig = await resolveLlmClientConfig(llmDeps, childBuiltInContext as unknown as Record<string, unknown>)
@@ -382,7 +382,7 @@ export class AgentRunManager {
         key,
         instancePath: activeInstancePath,
         controlDeps,
-        documents: this.deps.documents,
+        skills: this.deps.skills,
         artifacts: this.deps.artifacts,
         rendererBridge: this.deps.rendererBridge,
         confirm,
@@ -396,7 +396,7 @@ export class AgentRunManager {
         locale: request.locale,
         tools: tools.map(t => ({ name: t.name, readonly: t.executionMode === 'parallel' })),
         readonly: request.readonly === true,
-        documents,
+        skills,
         sessionContext,
       })
 
@@ -406,7 +406,7 @@ export class AgentRunManager {
         locale: request.locale,
         ...(request.upstreamProvider ? { provider: request.upstreamProvider } : {}),
         ...(activeEscalationId ? { escalationId: activeEscalationId } : {}),
-        ...(documents.length > 0 ? { documents } : {}),
+        ...(skills.length > 0 ? { documents: skills } : {}),
         sessionContext,
       }
 

@@ -2,9 +2,9 @@ import { mkdtemp, rm, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { AgentDocumentStore } from './documents'
+import { AgentSkillStore } from './skills'
 
-const shaderpackDocument = `---
+const shaderpackSkill = `---
 id: shaderpack-enable
 description: Evaluate the GPU and configure a compatible shader implementation.
 tags: [shaderpack, gpu, iris]
@@ -12,12 +12,12 @@ tags: [shaderpack, gpu, iris]
 # First version
 `
 
-describe('AgentDocumentStore', () => {
+describe('AgentSkillStore', () => {
   let directory: string
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), 'xmcl-agent-documents-'))
-    await writeFile(join(directory, 'shaderpack-enable.md'), shaderpackDocument)
+    directory = await mkdtemp(join(tmpdir(), 'xmcl-agent-skills-'))
+    await writeFile(join(directory, 'shaderpack-enable.md'), shaderpackSkill)
     await writeFile(join(directory, 'ignored.json'), '{ invalid json')
   })
 
@@ -26,7 +26,7 @@ describe('AgentDocumentStore', () => {
   })
 
   test('lists and searches frontmatter metadata without returning the body', async () => {
-    const store = new AgentDocumentStore(directory)
+    const store = new AgentSkillStore(directory)
     await expect(store.list()).resolves.toEqual([
       expect.objectContaining({
         id: 'shaderpack-enable',
@@ -42,39 +42,39 @@ describe('AgentDocumentStore', () => {
   })
 
   test('reads bodies without frontmatter and without caching files', async () => {
-    const store = new AgentDocumentStore(directory)
+    const store = new AgentSkillStore(directory)
     await expect(store.read('shaderpack-enable')).resolves.toMatchObject({ body: '# First version\n' })
-    await writeFile(join(directory, 'shaderpack-enable.md'), shaderpackDocument.replace('First version', 'Updated version'))
+    await writeFile(join(directory, 'shaderpack-enable.md'), shaderpackSkill.replace('First version', 'Updated version'))
     await expect(store.read('shaderpack-enable')).resolves.toMatchObject({ body: '# Updated version\n' })
   })
 
   test('rejects invalid frontmatter', async () => {
     await writeFile(join(directory, 'invalid.md'), '---\nid: invalid\n---\nBody\n')
-    const store = new AgentDocumentStore(directory)
+    const store = new AgentSkillStore(directory)
     await expect(store.list()).rejects.toThrow('has no description')
   })
 
-  test('rejects document ids that are not kebab-case', async () => {
+  test('rejects skill ids that are not kebab-case', async () => {
     await writeFile(join(directory, 'invalid.md'), '---\nid: invalid.id\ndescription: Invalid id.\ntags: []\n---\nBody\n')
-    const store = new AgentDocumentStore(directory)
+    const store = new AgentSkillStore(directory)
     await expect(store.list()).rejects.toThrow('id must use kebab-case')
   })
 
   test('rejects Markdown without frontmatter', async () => {
     await writeFile(join(directory, 'missing.md'), '# Missing frontmatter\n')
-    const store = new AgentDocumentStore(directory)
+    const store = new AgentSkillStore(directory)
     await expect(store.list()).rejects.toThrow('has no valid frontmatter')
   })
 
   test('rejects duplicate ids across Markdown files', async () => {
-    await writeFile(join(directory, 'duplicate.md'), shaderpackDocument)
-    const store = new AgentDocumentStore(directory)
-    await expect(store.list()).rejects.toThrow('Duplicate Agent document id')
+    await writeFile(join(directory, 'duplicate.md'), shaderpackSkill)
+    const store = new AgentSkillStore(directory)
+    await expect(store.list()).rejects.toThrow('Duplicate Agent skill id')
   })
 
-  test('continues without documents when the packaged directory is missing and warns once', async () => {
+  test('continues without skills when the packaged directory is missing and warns once', async () => {
     const warn = vi.fn()
-    const store = new AgentDocumentStore(directory, warn)
+    const store = new AgentSkillStore(directory, warn)
     await rm(directory, { recursive: true })
 
     await expect(store.list()).resolves.toEqual([])

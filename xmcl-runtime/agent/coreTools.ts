@@ -21,7 +21,7 @@ import {
   writeVirtualFile,
 } from '../agentControl/vfs'
 import type { AgentArtifactStore } from './artifacts'
-import type { AgentDocumentStore } from './documents'
+import type { AgentSkillStore } from './skills'
 import { invokeTool, listTools } from './dynamicTools'
 import type { AgentTool } from './loop'
 import type { AgentRendererBridge } from './rendererBridge'
@@ -121,7 +121,7 @@ export interface CreateMainAgentToolsDeps {
   /** Active Minecraft instance path for VFS/instance-scoped tools (decoupled from unified personal scope). */
   instancePath?: string
   controlDeps: ControlDeps
-  documents: AgentDocumentStore
+  skills: AgentSkillStore
   artifacts: AgentArtifactStore
   rendererBridge: AgentRendererBridge
   confirm: (payload: AgentUiConfirmPayload) => Promise<AgentUiConfirmDecision>
@@ -288,7 +288,7 @@ function formatLineRange(content: string, offset?: number, limit?: number, tailL
 }
 
 export function createMainAgentTools(deps: CreateMainAgentToolsDeps): AgentTool[] {
-  const { key, controlDeps, documents, artifacts, rendererBridge, confirm } = deps
+  const { key, controlDeps, skills, artifacts, rendererBridge, confirm } = deps
   const isReadonly = deps.readonly === true
 
   const definitions: AgentToolDefinition[] = key.agentId === 'css'
@@ -407,7 +407,7 @@ function createCssToolDefinitions(
 }
 
 function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToolDefinition[] {
-  const { key, controlDeps, documents, artifacts, rendererBridge, confirm } = deps
+  const { key, controlDeps, skills, artifacts, rendererBridge, confirm } = deps
   const isReadonly = deps.readonly === true
   const effectiveInstancePath = deps.instancePath || key.scope
   const instanceId: InstanceId = asInstanceId(effectiveInstancePath)
@@ -442,11 +442,11 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
         if (rawPath.startsWith('v:')) {
           const vPath = rawPath.slice(2).replace(/^\/+/, '')
           if (vPath === 'skills' || vPath === 'skills/') {
-            return { skills: await documents.list() }
+            return { skills: await skills.list() }
           }
           if (vPath.startsWith('skills/')) {
             const id = vPath.slice('skills/'.length).replace(/\/+$/, '')
-            return documents.read(id)
+            return skills.read(id)
           }
           if (vPath === 'tools' || vPath === 'tools/') {
             return { tools: listUnifiedDynamicTools(false) }
@@ -854,7 +854,7 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
 
         if (scopePath === 'v:skills' || scopePath === 'v:skills/') {
           const limit = Math.min(Math.max(1, args.limit ?? 10), 20)
-          return { skills: await documents.search(query, limit) }
+          return { skills: await skills.search(query, limit) }
         }
 
         if (scopePath === 'v:tools' || scopePath === 'v:tools/') {

@@ -1,5 +1,5 @@
 import { pluginAutoUpdate } from './pluginAutoUpdate'
-import { pluginAgentDocuments } from './pluginAgentDocuments'
+import { pluginAgentSkills } from './pluginAgentSkills'
 import { pluginIconProtocol } from './pluginIconProtocol'
 import { pluginDiscreteGPULinux } from './pluginDiscreteGPULinux'
 import { pluginSandbox } from './pluginSandbox'
@@ -53,7 +53,7 @@ import { definedServices } from './definedServices'
 
 export const definedPlugins: LauncherAppPlugin[] = [
   pluginMultiplayer,
-  pluginAgentDocuments,
+  pluginAgentSkills,
   pluginAgentProtocol,
   pluginAgentControl,
   pluginCommandHost({ services: definedServices }),

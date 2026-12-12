@@ -34,7 +34,7 @@ import { AgentApiKeyStore } from './apiKey'
 import { kXmclSessionAuthorization, XmclAccountService } from '~/xmclAccount'
 import { sanitizeAgentEndpoint, sanitizeAgentLog } from './debug'
 import { AgentArtifactStore } from './artifacts'
-import { AgentDocumentStore, kAgentDocumentDirectory } from './documents'
+import { AgentSkillStore, kAgentSkillDirectory } from './skills'
 import { invokeTool, listTools } from './dynamicTools'
 import { AgentHistoryStore } from './history'
 import { executeOneShotToolCall } from './llmClient'
@@ -62,7 +62,7 @@ export class AgentService extends AbstractService implements IAgentService {
   )
   private history = new AgentHistoryStore(join(this.app.appDataPath, 'agent', 'history'), message => this.warn(message))
   private artifacts = new AgentArtifactStore(join(this.app.appDataPath, 'agent', 'artifacts'))
-  private documents: AgentDocumentStore
+  private skills: AgentSkillStore
   private agentLogger = this.app.getLogger('Agent', 'agent')
   private oneShotAbortControllers = new Map<string, AbortController>()
   private passiveEvents = new AgentPassiveEventBuffer()
@@ -74,14 +74,14 @@ export class AgentService extends AbstractService implements IAgentService {
 
   constructor(
     @Inject(LauncherAppKey) app: LauncherApp,
-    @Inject(kAgentDocumentDirectory) private readonly documentDirectory: string,
+    @Inject(kAgentSkillDirectory) private readonly skillDirectory: string,
   ) {
     super(app)
-    this.documents = new AgentDocumentStore(documentDirectory, message => this.warn(message))
+    this.skills = new AgentSkillStore(skillDirectory, message => this.warn(message))
     this.runManager = new AgentRunManager({
       history: this.history,
       artifacts: this.artifacts,
-      documents: this.documents,
+      skills: this.skills,
       rendererBridge: this.rendererBridge,
       passiveEvents: this.passiveEvents,
       resolveProvider: () => this[kResolvedAgentProvider](),
@@ -261,16 +261,16 @@ export class AgentService extends AbstractService implements IAgentService {
     return this.artifacts.grep(key, input.path, input.pattern, input.ignoreCase, input.offset, input.limit)
   }
 
-  listDocuments() {
-    return this.documents.list()
+  listSkills() {
+    return this.skills.list()
   }
 
-  searchDocuments(input: { query: string; limit?: number }) {
-    return this.documents.search(input.query, input.limit)
+  searchSkills(input: { query: string; limit?: number }) {
+    return this.skills.search(input.query, input.limit)
   }
 
-  readDocument(id: string) {
-    return this.documents.read(id)
+  readSkill(id: string) {
+    return this.skills.read(id)
   }
 
   importLegacyConversation(input: LegacyConversationImport) {

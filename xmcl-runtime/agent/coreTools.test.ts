@@ -8,7 +8,7 @@ import type { ControlDeps } from '../agentControl/registry'
 import { TaskBook } from '../agentControl/tasks'
 import { AgentArtifactStore } from './artifacts'
 import { createMainAgentTools, LAUNCHER_EXCLUDED_MAIN_TOOLS } from './coreTools'
-import { AgentDocumentStore } from './documents'
+import { AgentSkillStore } from './skills'
 import { AgentRendererBridge } from './rendererBridge'
 
 function firstText(result: { content: Array<{ type: string; text?: string }> }): string {
@@ -127,7 +127,7 @@ describe('coreTools', () => {
       signal: new AbortController().signal,
     }
 
-    const documents = new AgentDocumentStore(docsDir)
+    const skills = new AgentSkillStore(docsDir)
     const artifacts = new AgentArtifactStore(artifactsDir)
     const rendererBridge = new AgentRendererBridge(() => {})
     vi.spyOn(rendererBridge, 'navigate').mockResolvedValue({ ok: true })
@@ -137,7 +137,7 @@ describe('coreTools', () => {
     const tools = createMainAgentTools({
       key,
       controlDeps,
-      documents,
+      skills,
       artifacts,
       rendererBridge,
       confirm,
@@ -297,7 +297,7 @@ describe('coreTools', () => {
     const bubbles: any[] = []
     const subagentCalls: any[] = []
     const artifacts = new AgentArtifactStore(artifactsDir)
-    const documents = new AgentDocumentStore(docsDir)
+    const skills = new AgentSkillStore(docsDir)
     const rendererBridge = {
       confirm: vi.fn(async () => 'accept' as const),
       navigate: vi.fn(async () => ({ ok: true })),
@@ -318,7 +318,7 @@ describe('coreTools', () => {
         tasks: new TaskBook(),
         signal: new AbortController().signal,
       },
-      documents,
+      skills,
       artifacts,
       rendererBridge,
       confirm: async () => 'accept',
@@ -377,7 +377,7 @@ describe('coreTools', () => {
         tasks: new TaskBook(),
         signal: new AbortController().signal,
       },
-      documents,
+      skills,
       artifacts,
       rendererBridge,
       confirm: async () => 'accept',

@@ -16,7 +16,7 @@ import type { LauncherPort } from '../agentControl/port'
 import type { ControlDeps } from '../agentControl/registry'
 import { TaskBook } from '../agentControl/tasks'
 import { AgentArtifactStore } from './artifacts'
-import { AgentDocumentStore } from './documents'
+import { AgentSkillStore } from './skills'
 import { AgentHistoryStore } from './history'
 import { AgentPassiveEventBuffer } from './passiveEvents'
 import { AgentRendererBridge } from './rendererBridge'
@@ -63,7 +63,7 @@ describe('AgentRunManager', () => {
   }) {
     const history = new AgentHistoryStore(join(rootDir, 'history'), () => {})
     const artifacts = new AgentArtifactStore(join(rootDir, 'artifacts'))
-    const documents = new AgentDocumentStore(join(rootDir, 'docs'))
+    const skills = new AgentSkillStore(join(rootDir, 'docs'))
     const passiveEvents = new AgentPassiveEventBuffer()
     const rendererBridge = new AgentRendererBridge(() => {})
     const confirmSpy = vi.spyOn(rendererBridge, 'confirm').mockImplementation(async (payload) => {
@@ -113,7 +113,7 @@ describe('AgentRunManager', () => {
     const manager = new AgentRunManager({
       history,
       artifacts,
-      documents,
+      skills,
       rendererBridge,
       passiveEvents,
       resolveProvider: async () => ({
@@ -253,7 +253,7 @@ describe('AgentRunManager', () => {
 
     const history = new AgentHistoryStore(join(rootDir, 'history-dpop'), () => {})
     const artifacts = new AgentArtifactStore(join(rootDir, 'artifacts-dpop'))
-    const documents = new AgentDocumentStore(join(rootDir, 'docs-dpop'), () => {})
+    const skills = new AgentSkillStore(join(rootDir, 'docs-dpop'), () => {})
     const rendererBridge = new AgentRendererBridge(() => {})
     const passiveEvents = new AgentPassiveEventBuffer()
 
@@ -275,7 +275,7 @@ describe('AgentRunManager', () => {
     const manager = new AgentRunManager({
       history,
       artifacts,
-      documents,
+      skills,
       rendererBridge,
       passiveEvents,
       resolveProvider: async () => ({ mode: 'builtin' }),

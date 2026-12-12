@@ -1,4 +1,4 @@
 export * from './AgentService'
-export * from './documents'
+export * from './skills'
 export * from './history'
 export * from './pluginAgentProtocol'
