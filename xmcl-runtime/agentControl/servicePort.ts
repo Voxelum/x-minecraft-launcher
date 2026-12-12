@@ -3065,8 +3065,12 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       // Server runtime diagnosis (side: 'server')
       let runtimeDiagnosis: Record<string, unknown> | undefined
       if (services.localVersions?.getLocalVersions) {
-        const localVersions = await services.localVersions.getLocalVersions()
-        const serverVersions = (localVersions.server ?? []) as Array<{
+        const localVersions = await services.localVersions.getLocalVersions() as {
+          local: unknown[]
+          server?: unknown[]
+          servers?: unknown[]
+        }
+        const serverVersions = (localVersions.servers ?? localVersions.server ?? []) as Array<{
           id: string
           minecraft?: string
           fabric?: string

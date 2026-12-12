@@ -250,7 +250,7 @@ export function analyzeServerCrashEvidence(input: {
     /Incompatible mods found!|Missing or unsupported mandatory dependencies|ModResolutionException|Unsatisfied dependency|requires any version of|requires version .* of/i.test(combined)
   const hasClientOnly =
     /Invalid dist DEDICATED_SERVER|Attempted to load class .* for invalid dist DEDICATED_SERVER|Cannot load class .* in environment type SERVER|Environment type SERVER/i.test(combined) ||
-    ((/NoClassDefFoundError|ClassNotFoundException|MixinTransformerError|InvalidMixinException/i.test(combined)) &&
+    ((/NoClassDefFoundError|ClassNotFoundException|MixinTransformerError|InvalidMixinException|EntrypointException|Could not execute entrypoint stage/i.test(combined)) &&
       CLIENT_CLASS_PREFIXES.some((prefix) => combined.includes(prefix)))
   const hasMixinConflict =
     /MixinApplyError|MixinTransformerError|InvalidMixinException|Critical injection failure|@Inject|@Redirect|@Overwrite.*failed/i.test(combined)
