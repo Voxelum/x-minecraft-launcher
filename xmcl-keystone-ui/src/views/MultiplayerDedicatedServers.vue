@@ -627,6 +627,11 @@ function clearError() {
   lastErrorInsufficientBalance.value = false
 }
 
+const offers = ref<DedicatedRentalOffer[]>([])
+const recommendedRegionCode = ref<string>()
+const dnsBaseDomain = ref('play.xmcl.app')
+const services = ref<DedicatedRentalServiceRecord[]>([])
+
 const nowMs = ref(Date.now())
 const hasGracePeriod = computed(() =>
   services.value.some((s) => !!s.activeAllocation?.graceExpiresAt),
@@ -666,10 +671,6 @@ async function onStarterPackFulfilled() {
   await refresh()
   emit('balance-changed')
 }
-const offers = ref<DedicatedRentalOffer[]>([])
-const recommendedRegionCode = ref<string>()
-const dnsBaseDomain = ref('play.xmcl.app')
-const services = ref<DedicatedRentalServiceRecord[]>([])
 
 const createDialogOpen = ref(false)
 const selectedOffer = ref<DedicatedRentalOffer>()
