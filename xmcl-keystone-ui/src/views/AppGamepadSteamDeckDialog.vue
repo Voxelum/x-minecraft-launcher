@@ -39,20 +39,22 @@
             class="flex-1 gp-btn gp-btn--secondary"
             variant="flat"
             size="large"
+            :disabled="addingSteam"
             @click="cancelSteamDeckPrompt"
           >
             <span class="gp-btn__key mr-2">{{ buttonBLabel }}</span>
-            {{ $t('gamepad.steamDeckCancelBtn', { btn: '' }).replace('()', '').trim() }}
+            {{ t('shared.cancel') }}
           </v-btn>
           <v-btn
             class="flex-1 gp-btn gp-btn--primary"
             variant="flat"
             size="large"
             :loading="addingSteam"
+            :disabled="addingSteam"
             @click="addSteamFromDeck"
           >
             <span class="gp-btn__key gp-btn__key--primary mr-2">{{ buttonALabel }}</span>
-            {{ $t('gamepad.steamDeckAddBtn', { btn: '' }).replace('()', '').trim() }}
+            {{ t('gamepad.settingSteamTitle') }}
           </v-btn>
         </div>
       </div>
@@ -61,7 +63,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watch, onMounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useNotifier } from '@/composables/notifier'
 import { useDialog } from '@/composables/dialog'
@@ -81,21 +83,23 @@ const { addSteamShortcut, getEnvironment } = useService(BaseServiceKey)
 
 const { isShown: dialogShown, show, hide } = useDialog('gamepadSteamDeck')
 const addingSteam = ref(false)
+let unmounted = false
 
 async function checkSteamDeck() {
   const dismissed = localStorage.getItem('steam_deck_prompt_dismissed') === 'true'
   if (dismissed) return
   try {
     const envData = await getEnvironment()
-    if (envData && envData.steamDeck) {
+    if (!unmounted && envData && envData.steamDeck) {
       show()
     }
-  } catch (err) {
+  } catch {
     // Ignore error
   }
 }
 
 async function addSteamFromDeck() {
+  if (addingSteam.value) return
   addingSteam.value = true
   try {
     const added = await addSteamShortcut()
@@ -117,7 +121,7 @@ async function addSteamFromDeck() {
   } catch (err: any) {
     notify({
       title: t('gamepad.settingSteamTitle'),
-      body: err.message || String(err),
+      body: err?.message || String(err),
       level: 'error',
     })
   } finally {
@@ -126,24 +130,38 @@ async function addSteamFromDeck() {
 }
 
 function cancelSteamDeckPrompt() {
+  if (addingSteam.value) return
   hide()
   localStorage.setItem('steam_deck_prompt_dismissed', 'true')
 }
 
 onMounted(() => {
-  checkSteamDeck()
+  void checkSteamDeck()
 })
 
-// Route A/B while the dialog is open.
+// Route A/B while the dialog is open (respects focused Cancel button).
 watch(dialogShown, (shown) => {
   if (shown) {
     gamepad.registerContext('steam-deck', {
-      onConfirm: addSteamFromDeck,
+      onConfirm: () => {
+        if (addingSteam.value) return
+        const active = document.activeElement as HTMLElement | null
+        if (active && active.closest('.gp-steamdeck-dialog') && active.tagName === 'BUTTON') {
+          active.click()
+          return
+        }
+        void addSteamFromDeck()
+      },
       onCancel: cancelSteamDeckPrompt,
       root: () => document.querySelector('.gp-steamdeck-dialog'),
     })
   } else {
     gamepad.unregisterContext('steam-deck')
   }
+})
+
+onUnmounted(() => {
+  unmounted = true
+  gamepad.unregisterContext('steam-deck')
 })
 </script>

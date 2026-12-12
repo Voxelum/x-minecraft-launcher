@@ -4,6 +4,9 @@
 /* ─── Dialog container ─── */
 .gp-dialog {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
   overflow: hidden;
   border-radius: 20px;
   background: var(--surface-bg);
@@ -19,6 +22,8 @@
   align-items: center;
   text-align: center;
   padding: 32px 28px 24px;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 /* Decorative top glow */

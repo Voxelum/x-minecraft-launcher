@@ -145,7 +145,9 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
       return Promise.resolve()
     }
 
-    this.state.javaUpdate({ ...found, prependCommand, vmOptions })
+    // javaUpdate keeps the current value for undefined fields, so a cleared
+    // setting is stored as empty instead.
+    this.state.javaUpdate({ ...found, prependCommand: prependCommand ?? '', vmOptions: vmOptions ?? [] })
     return Promise.resolve()
   }
 

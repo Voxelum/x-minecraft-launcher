@@ -36,7 +36,7 @@
               {{ suggestedMod.name }}
             </div>
             <div class="text-xs" style="color: rgba(var(--v-theme-on-surface), 0.5); line-height: 1.5;">
-              {{ suggestedMod.description }}
+              {{ t(suggestedMod.descriptionKey) }}
             </div>
             <div class="flex items-center gap-2 mt-2">
               <span class="gp-tag">
@@ -45,7 +45,7 @@
               </span>
               <span class="gp-tag">
                 <v-icon size="11" class="mr-0.5">public</v-icon>
-                Modrinth
+                {{ suggestedMod.sourceLabel }}
               </span>
             </div>
           </div>
@@ -78,6 +78,7 @@
             class="flex-1 gp-btn gp-btn--secondary"
             variant="flat"
             size="large"
+            :disabled="modInstalling"
             @click="hide"
           >
             <span class="gp-btn__key mr-2">{{ buttonBLabel }}</span>
@@ -89,6 +90,7 @@
             variant="flat"
             size="large"
             :loading="modInstalling"
+            :disabled="modInstalling"
             @click="installSuggestedMod"
           >
             <span class="gp-btn__key gp-btn__key--primary mr-2">{{ buttonALabel }}</span>
@@ -111,7 +113,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useNotifier } from '@/composables/notifier'
 import { useDialog } from '@/composables/dialog'
@@ -119,6 +121,7 @@ import { useService } from '@/composables/service'
 import { kInstance } from '@/composables/instance'
 import { injection } from '@/util/inject'
 import { InstanceModsServiceKey, MarketType } from '@xmcl/runtime-api'
+import { FileModLoaderType } from '@xmcl/curseforge'
 import { clientModrinthV2, clientCurseforgeV1 } from '@/util/clients'
 import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
@@ -140,32 +143,40 @@ const { isShown: dialogShown, show, hide } = useDialog('gamepadMod')
 const modInstalling = ref(false)
 const modInstallError = ref('')
 const modInstallSuccess = ref(false)
+let installSessionSeq = 0
 
 // Known controller mods on Modrinth / CurseForge
-const CONTROLLER_MODS: Record<string, { slug: string; name: string; description: string; loader: string }> = {
+const CONTROLLER_MODS: Record<
+  string,
+  { slug: string; name: string; descriptionKey: string; loader: string; sourceLabel: string }
+> = {
   fabric: {
     slug: 'midnightcontrols',
     name: 'MidnightControls',
-    description: 'Full controller support with on-screen hints for Fabric/Quilt',
+    descriptionKey: 'gamepad.modMidnightControlsDesc',
     loader: 'Fabric',
+    sourceLabel: 'Modrinth',
   },
   quilt: {
     slug: 'midnightcontrols',
     name: 'MidnightControls',
-    description: 'Full controller support with on-screen hints for Fabric/Quilt',
+    descriptionKey: 'gamepad.modMidnightControlsDesc',
     loader: 'Quilt',
+    sourceLabel: 'Modrinth',
   },
   forge: {
     slug: 'controllable',
     name: 'Controllable',
-    description: 'Xbox / PlayStation controller support for Forge',
+    descriptionKey: 'gamepad.modControllableDesc',
     loader: 'Forge',
+    sourceLabel: 'CurseForge',
   },
   neoforge: {
     slug: 'controllable',
     name: 'Controllable',
-    description: 'Xbox / PlayStation controller support for NeoForge',
+    descriptionKey: 'gamepad.modControllableDesc',
     loader: 'NeoForge',
+    sourceLabel: 'CurseForge',
   },
 }
 
@@ -185,20 +196,23 @@ const suggestedMod = computed(() => {
 })
 
 async function installSuggestedMod() {
+  if (modInstalling.value) return
   const mod = suggestedMod.value
   const loader = detectedLoader.value
-  if (!mod || !loader) return
+  const targetInstancePath = instancePath.value
+  const mcVersion = runtime.value.minecraft
+  if (!mod || !loader || !targetInstancePath) return
 
+  const session = ++installSessionSeq
   modInstalling.value = true
   modInstallError.value = ''
   modInstallSuccess.value = false
 
   try {
-    const mcVersion = runtime.value.minecraft
-
     if (loader === 'forge' || loader === 'neoforge') {
-      // Forge & NeoForge: Install Controllable from CurseForge
-      const loaderType = loader === 'neoforge' ? 5 : 1
+      // Forge & NeoForge: Install Controllable + required dependencies from CurseForge
+      const loaderType =
+        loader === 'neoforge' ? FileModLoaderType.NeoForge : FileModLoaderType.Forge
       const { data: files } = await clientCurseforgeV1.getModFiles({
         modId: 317269, // Controllable CurseForge ID
         gameVersion: mcVersion,
@@ -206,40 +220,78 @@ async function installSuggestedMod() {
       })
 
       if (!files || files.length === 0) {
-        modInstallError.value = t('gamepad.modNotFound', { loader: mod.loader, version: mcVersion })
+        if (session === installSessionSeq) {
+          modInstallError.value = t('gamepad.modNotFound', { loader: mod.loader, version: mcVersion })
+        }
         return
       }
 
       const latestFile = files[0]
+      const fileIdsToInstall: Array<{ fileId: number }> = [{ fileId: latestFile.id }]
+      const requiredDeps = (latestFile.dependencies || []).filter((d) => d.relationType === 3)
+      for (const dep of requiredDeps) {
+        try {
+          const { data: depFiles } = await clientCurseforgeV1.getModFiles({
+            modId: dep.modId,
+            gameVersion: mcVersion,
+            modLoaderType: loaderType,
+          })
+          if (depFiles?.[0]) {
+            fileIdsToInstall.push({ fileId: depFiles[0].id })
+          }
+        } catch {}
+      }
 
       await installFromMarket({
         market: MarketType.CurseForge,
-        file: { fileId: latestFile.id },
-        instancePath: instancePath.value,
+        file: fileIdsToInstall,
+        instancePath: targetInstancePath,
       })
     } else {
-      // Fabric & Quilt: Install MidnightControls from Modrinth
+      // Fabric & Quilt: Install MidnightControls + required Modrinth dependencies
       const versions = await clientModrinthV2.getProjectVersions(
         mod.slug,
         { loaders: [loader], gameVersions: [mcVersion] },
       )
 
       if (!versions || versions.length === 0) {
-        modInstallError.value = t('gamepad.modNotFound', { loader: mod.loader, version: mcVersion })
+        if (session === installSessionSeq) {
+          modInstallError.value = t('gamepad.modNotFound', { loader: mod.loader, version: mcVersion })
+        }
         return
       }
 
       const version = versions[0]
+      const versionsToInstall: Array<{ versionId: string }> = [{ versionId: version.id }]
+      const requiredDeps = (version.dependencies || []).filter((d) => d.dependency_type === 'required')
+      for (const dep of requiredDeps) {
+        try {
+          if (dep.version_id) {
+            versionsToInstall.push({ versionId: dep.version_id })
+          } else if (dep.project_id) {
+            const depVersions = await clientModrinthV2.getProjectVersions(dep.project_id, {
+              loaders: [loader],
+              gameVersions: [mcVersion],
+            })
+            if (depVersions?.[0]) {
+              versionsToInstall.push({ versionId: depVersions[0].id })
+            }
+          }
+        } catch {}
+      }
 
       await installFromMarket({
         market: MarketType.Modrinth,
-        version: { versionId: version.id },
-        instancePath: instancePath.value,
+        version: versionsToInstall,
+        instancePath: targetInstancePath,
       })
     }
 
-    modInstallSuccess.value = true
-    localStorage.setItem(`gamepad_mod_offered_${instancePath.value}`, 'installed')
+    localStorage.setItem(`gamepad_mod_offered_${targetInstancePath}`, 'installed')
+
+    if (session === installSessionSeq) {
+      modInstallSuccess.value = true
+    }
 
     notify({
       title: t('gamepad.modSuggestTitle'),
@@ -247,9 +299,26 @@ async function installSuggestedMod() {
       level: 'success',
     })
   } catch (e: any) {
-    modInstallError.value = e?.message ?? String(e)
+    if (session === installSessionSeq) {
+      modInstallError.value = `${t('bigPicture.installFailed')}: ${e?.message ?? String(e)}`
+    }
   } finally {
-    modInstalling.value = false
+    if (session === installSessionSeq) {
+      modInstalling.value = false
+    }
+  }
+}
+
+let suggestTimer: ReturnType<typeof setTimeout> | null = null
+function scheduleSuggest(delayMs = 0) {
+  if (suggestTimer) clearTimeout(suggestTimer)
+  if (delayMs > 0) {
+    suggestTimer = setTimeout(() => {
+      suggestTimer = null
+      maybeSuggestControllerMod()
+    }, delayMs)
+  } else {
+    maybeSuggestControllerMod()
   }
 }
 
@@ -258,7 +327,7 @@ function maybeSuggestControllerMod() {
   if (isBigPicture.value) return
   if (gamepad.disableModPrompt.value) return
   if (!gamepad.enabled.value || !gamepad.connected.value) return
-  if (!suggestedMod.value) return
+  if (!suggestedMod.value || !instancePath.value) return
   const key = `gamepad_mod_offered_${instancePath.value}`
   if (localStorage.getItem(key)) return
   localStorage.setItem(key, 'offered')
@@ -267,16 +336,20 @@ function maybeSuggestControllerMod() {
   show()
 }
 
-// Trigger when the gamepad is turned on, when the instance changes, and on mount.
-watch(gamepad.enabled, (value, old) => {
-  if (value && !old && gamepad.connected.value) {
-    setTimeout(() => maybeSuggestControllerMod(), 500)
-  }
-})
-watch(instancePath, () => maybeSuggestControllerMod())
+// Trigger when enabled/connected, instance, or detected loader changes, and on mount.
+watch(
+  [gamepad.enabled, gamepad.connected, instancePath, detectedLoader],
+  ([en, conn], [oldEn, oldConn]) => {
+    if (en && conn) {
+      const newlyActive = !oldEn || !oldConn
+      scheduleSuggest(newlyActive ? 500 : 0)
+    }
+  },
+)
+
 onMounted(() => {
   if (gamepad.enabled.value && gamepad.connected.value) {
-    setTimeout(() => maybeSuggestControllerMod(), 1000)
+    scheduleSuggest(1000)
   }
 })
 
@@ -285,19 +358,27 @@ watch(dialogShown, (shown) => {
   if (shown) {
     gamepad.registerContext('mod-suggest', {
       onConfirm: () => {
-        const active = document.activeElement as HTMLElement
+        if (modInstalling.value) return
+        const active = document.activeElement as HTMLElement | null
         if (active && active.closest('.gp-mod-dialog') && active.tagName === 'BUTTON') {
           active.click()
           return
         }
-        if (!modInstallSuccess.value) installSuggestedMod()
+        if (!modInstallSuccess.value) void installSuggestedMod()
         else hide()
       },
-      onCancel: () => hide(),
+      onCancel: () => {
+        if (!modInstalling.value) hide()
+      },
       root: () => document.querySelector('.gp-mod-dialog'),
     })
   } else {
     gamepad.unregisterContext('mod-suggest')
   }
+})
+
+onUnmounted(() => {
+  if (suggestTimer) clearTimeout(suggestTimer)
+  gamepad.unregisterContext('mod-suggest')
 })
 </script>

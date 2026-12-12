@@ -164,7 +164,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 40px;
+  gap: 16px;
+  padding: 16px 32px;
   background: var(--color-appbar-bg, var(--surface-bg));
   border-bottom: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
   -webkit-backdrop-filter: blur(var(--blur-appbar, 0px));
@@ -174,7 +175,8 @@
 .bp-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .bp-logo-icon {
@@ -187,6 +189,7 @@
   background: linear-gradient(135deg, rgba(var(--v-theme-primary), 0.3) 0%, rgba(var(--v-theme-primary), 0.1) 100%);
   border: 1px solid rgba(var(--v-theme-primary), 0.4);
   box-shadow: 0 0 16px rgba(var(--v-theme-primary), 0.25);
+  flex-shrink: 0;
 }
 
 .bp-title {
@@ -194,6 +197,7 @@
   font-weight: 800;
   letter-spacing: 0.05em;
   color: rgb(var(--v-theme-on-surface));
+  white-space: nowrap;
 }
 
 .bp-tag {
@@ -206,19 +210,21 @@
   background: rgba(var(--v-theme-primary), 0.2);
   color: rgb(var(--v-theme-primary));
   border: 1px solid rgba(var(--v-theme-primary), 0.3);
+  white-space: nowrap;
 }
 
 /* Top Nav Tabs */
 .bp-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: var(--color-card-bg, var(--surface-bg));
   -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
   backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
   padding: 4px;
   border-radius: 9999px;
   border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
+  flex-shrink: 0;
 }
 
 .bp-header .bp-nav {
@@ -231,7 +237,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 20px;
+  padding: 8px 18px;
   border-radius: 9999px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -241,6 +247,8 @@
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .bp-nav-item:hover,
@@ -268,14 +276,32 @@
   border-radius: var(--surface-menu-item-radius);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1380px) {
+  .bp-header {
+    padding: 14px 20px;
+    gap: 10px;
+  }
+
+  .bp-brand .bp-tag {
+    display: none;
+  }
+
+  .bp-header .bp-nav-item {
+    padding: 8px 14px;
+  }
+
+  .bp-header .bp-status-bar {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1120px) {
   .bp-header {
     gap: 8px;
     padding: 12px 16px;
   }
 
   .bp-brand .bp-title,
-  .bp-brand .bp-tag,
   .bp-header .bp-nav-item > span,
   .bp-header-btn > span.text-xs {
     display: none;
@@ -305,7 +331,8 @@
 .bp-status-bar {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .bp-clock {
@@ -359,7 +386,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: rgba(var(--v-theme-on-surface), 0.06);
   border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.1));
@@ -367,6 +394,8 @@
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .bp-header-btn:hover,
@@ -752,6 +781,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
   background: var(--color-card-bg, var(--surface-bg));
   -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
   backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
@@ -760,9 +793,15 @@
   border: 1px solid var(--color-border, rgba(255, 255, 255, 0.08));
 }
 
+.bp-folder-tabs::-webkit-scrollbar {
+  display: none;
+}
+
 .bp-folder-tab {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   gap: 6px;
   padding: 4px 12px;
   border-radius: 9999px;
@@ -952,6 +991,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   padding: 12px 40px;
   background: var(--color-sidebar-bg, var(--surface-bg));
   border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
@@ -962,7 +1003,9 @@
 .bp-legend-group {
   display: flex;
   align-items: center;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  min-width: 0;
 }
 
 .bp-legend-item {
@@ -971,7 +1014,22 @@
   gap: 8px;
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
   color: rgba(var(--v-theme-on-surface), 0.75);
+}
+
+@media (max-width: 1100px) {
+  .bp-footer {
+    padding: 8px 16px;
+  }
+
+  .bp-legend-group {
+    gap: 6px 12px;
+  }
+
+  .bp-legend-group--secondary {
+    display: none;
+  }
 }
 
 /* Controller Button Glyphs */

@@ -15,7 +15,7 @@
           <div>
             <h2 class="text-xl font-bold">{{ t('bigPicture.backgroundDialogTitle') }}</h2>
             <div class="text-xs text-white/60">
-              {{ instanceName || t('instance.name') }}
+              {{ instanceName || t('bigPicture.unnamedInstance') }}
             </div>
           </div>
         </div>
@@ -37,6 +37,7 @@
             icon="close"
             variant="text"
             size="small"
+            :aria-label="t('shared.close')"
             data-gamepad-focusable
             @click="$emit('update:modelValue', false)"
           />
@@ -53,7 +54,7 @@
           tabindex="0"
           data-gamepad-focusable
           @click="setMode('auto')"
-          @keydown.enter="setMode('auto')"
+          @keydown.enter.prevent="setMode('auto')"
           @keydown.space.prevent="setMode('auto')"
         >
           <div class="flex items-center gap-3">
@@ -74,7 +75,7 @@
           tabindex="0"
           data-gamepad-focusable
           @click="setMode('theme')"
-          @keydown.enter="setMode('theme')"
+          @keydown.enter.prevent="setMode('theme')"
           @keydown.space.prevent="setMode('theme')"
         >
           <div class="flex items-center gap-3">
@@ -89,10 +90,10 @@
           </div>
           <div class="flex items-center gap-3">
             <img
-              v-if="themeBgUrl"
+              v-if="themeBgUrl && !themeBgIsVideo"
               :src="themeBgUrl"
               class="w-16 h-10 rounded-lg object-cover border border-[var(--color-border)]"
-              alt="Theme BG"
+              alt=""
             >
             <v-icon v-if="config.mode === 'theme'" color="primary" size="22">check_circle</v-icon>
           </div>
@@ -109,7 +110,7 @@
             tabindex="0"
             data-gamepad-focusable
             @click="setMode('screenshots')"
-            @keydown.enter="setMode('screenshots')"
+            @keydown.enter.prevent="setMode('screenshots')"
             @keydown.space.prevent="setMode('screenshots')"
           >
             <div class="flex items-center gap-3">
@@ -128,14 +129,14 @@
               <button
                 type="button"
                 class="px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-2 transition-colors"
-                :class="!config.selectedScreenshot ? 'bg-primary text-black border-primary' : 'bg-white/5 border-[var(--color-border)] hover:bg-white/10'"
+                :class="config.mode === 'screenshots' && !config.selectedScreenshot ? 'bg-primary text-black border-primary' : 'bg-white/5 border-[var(--color-border)] hover:bg-white/10'"
                 data-gamepad-focusable
                 @click="selectSlideshow"
               >
                 <v-icon size="16">slideshow</v-icon>
                 <span>{{ t('bigPicture.slideshowAll') }}</span>
               </button>
-              <span>{{ screenshotUrls.length }} {{ t('screenshots.gallery') }}</span>
+              <span>{{ t('bigPicture.screenshotsCount', { count: screenshotUrls.length }) }}</span>
             </div>
 
             <div class="grid grid-cols-4 sm:grid-cols-5 gap-2 max-h-48 overflow-y-auto p-1 custom-scrollbar">
@@ -143,23 +144,23 @@
                 v-for="(url, idx) in screenshotUrls"
                 :key="url"
                 class="relative aspect-video rounded-lg overflow-hidden border-2 cursor-pointer transition-transform hover:scale-105"
-                :class="config.selectedScreenshot === url ? 'border-primary shadow-lg ring-2 ring-primary/50' : 'border-[var(--color-border)] hover:border-white/40'"
+                :class="config.mode === 'screenshots' && config.selectedScreenshot === url ? 'border-primary shadow-lg ring-2 ring-primary/50' : 'border-[var(--color-border)] hover:border-white/40'"
                 role="button"
                 tabindex="0"
                 data-gamepad-focusable
-                :aria-label="'Screenshot ' + (idx + 1)"
+                :aria-label="t('bigPicture.screenshotNumber', { number: idx + 1 })"
                 @click="selectSingleScreenshot(url)"
-                @keydown.enter="selectSingleScreenshot(url)"
+                @keydown.enter.prevent="selectSingleScreenshot(url)"
                 @keydown.space.prevent="selectSingleScreenshot(url)"
               >
                 <img
                   :src="url"
                   class="w-full h-full object-cover"
                   loading="lazy"
-                  alt="Screenshot"
+                  alt=""
                 >
                 <div
-                  v-if="config.selectedScreenshot === url"
+                  v-if="config.mode === 'screenshots' && config.selectedScreenshot === url"
                   class="absolute inset-0 bg-primary/20 flex items-center justify-center"
                 >
                   <v-icon color="white" size="20">check</v-icon>
@@ -180,7 +181,7 @@
           tabindex="0"
           data-gamepad-focusable
           @click="setMode('icon')"
-          @keydown.enter="setMode('icon')"
+          @keydown.enter.prevent="setMode('icon')"
           @keydown.space.prevent="setMode('icon')"
         >
           <div class="flex items-center gap-3">
@@ -203,9 +204,9 @@
             role="button"
             tabindex="0"
             data-gamepad-focusable
-            @click="setMode('custom')"
-            @keydown.enter="setMode('custom')"
-            @keydown.space.prevent="setMode('custom')"
+            @click="config.customUrl ? setMode('custom') : chooseCustomFile()"
+            @keydown.enter.prevent="config.customUrl ? setMode('custom') : chooseCustomFile()"
+            @keydown.space.prevent="config.customUrl ? setMode('custom') : chooseCustomFile()"
           >
             <div class="flex items-center gap-3">
               <v-icon :color="config.mode === 'custom' ? 'primary' : 'white'" size="24">add_photo_alternate</v-icon>
@@ -222,6 +223,7 @@
               variant="outlined"
               color="primary"
               class="rounded-xl font-bold"
+              :disabled="pickingFile"
               data-gamepad-focusable
               @click="chooseCustomFile"
             >
@@ -233,13 +235,14 @@
               <img
                 :src="config.customUrl"
                 class="w-16 h-10 rounded-lg object-cover border border-[var(--color-border)]"
-                alt="Custom BG"
+                alt=""
               >
               <v-btn
                 icon="delete"
                 variant="text"
                 color="error"
                 size="small"
+                :aria-label="t('delete.name')"
                 data-gamepad-focusable
                 @click="clearCustomUrl"
               />
@@ -264,9 +267,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, toRef, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useInstanceScreenshots } from '@/composables/screenshot'
 import { kInstanceTheme } from '@/composables/instanceTheme'
+import { kTheme } from '@/composables/theme'
 import { injection } from '@/util/inject'
 
 export interface BigPictureBgConfig {
@@ -274,6 +278,14 @@ export interface BigPictureBgConfig {
   selectedScreenshot?: string
   customUrl?: string
 }
+
+const VALID_MODES = new Set<BigPictureBgConfig['mode']>([
+  'auto',
+  'theme',
+  'screenshots',
+  'icon',
+  'custom',
+])
 
 const props = defineProps<{
   modelValue: boolean
@@ -287,38 +299,60 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const { isDark } = injection(kTheme)
 
-const instancePathRef = toRef(props, 'instancePath')
-const { urls: screenshotUrls } = useInstanceScreenshots(instancePathRef)
+// Only fetch screenshots while the dialog is open to avoid duplicating reads on every shelf selection.
+const activePath = computed(() => (props.modelValue ? props.instancePath : ''))
+const { urls: screenshotUrls } = useInstanceScreenshots(activePath)
 const { instanceTheme } = injection(kInstanceTheme)
 
-const themeBgUrl = computed(() => {
-  return instanceTheme.value?.backgroundImage?.url || instanceTheme.value?.backgroundImageDark?.url || ''
+const themeBgMedia = computed(() => {
+  const th = instanceTheme.value
+  if (!th) return undefined
+  return isDark.value
+    ? th.backgroundImageDark || th.backgroundImage
+    : th.backgroundImage || th.backgroundImageDark
 })
+const themeBgUrl = computed(() => themeBgMedia.value?.url || '')
+const themeBgIsVideo = computed(() => themeBgMedia.value?.type === 'video')
 
 const config = ref<BigPictureBgConfig>({ mode: 'auto' })
+const pickingFile = ref(false)
 
 function loadConfig() {
-  if (!props.instancePath) return
+  if (!props.instancePath) {
+    config.value = { mode: 'auto' }
+    return
+  }
   try {
     const raw = localStorage.getItem(`xmcl:bp:bg:${props.instancePath}`)
     if (raw) {
-      config.value = JSON.parse(raw)
-      return
+      const parsed = JSON.parse(raw)
+      if (parsed && typeof parsed === 'object' && VALID_MODES.has(parsed.mode)) {
+        config.value = {
+          mode: parsed.mode,
+          selectedScreenshot:
+            typeof parsed.selectedScreenshot === 'string' ? parsed.selectedScreenshot : undefined,
+          customUrl: typeof parsed.customUrl === 'string' ? parsed.customUrl : undefined,
+        }
+        return
+      }
     }
   } catch {}
   config.value = { mode: 'auto' }
 }
 
-function saveConfig() {
-  if (!props.instancePath) return
+function saveConfig(targetPath = props.instancePath, nextConfig = config.value) {
+  if (!targetPath) return
   try {
-    localStorage.setItem(`xmcl:bp:bg:${props.instancePath}`, JSON.stringify(config.value))
+    localStorage.setItem(`xmcl:bp:bg:${targetPath}`, JSON.stringify(nextConfig))
   } catch {}
-  emit('change', config.value)
+  if (targetPath === props.instancePath) {
+    emit('change', { ...nextConfig })
+  }
 }
 
-watch(() => props.instancePath, loadConfig, { immediate: true })
+watch([() => props.instancePath, () => props.modelValue], loadConfig, { immediate: true })
 
 function setMode(mode: BigPictureBgConfig['mode']) {
   config.value.mode = mode
@@ -338,22 +372,30 @@ function selectSingleScreenshot(url: string) {
 }
 
 async function chooseCustomFile() {
-  const result = await windowController.showOpenDialog({
-    title: t('bigPicture.selectImageFile'),
-    properties: ['openFile'],
-    filters: [{
-      name: 'Image',
-      extensions: ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif'],
-    }],
-  })
+  if (pickingFile.value) return
+  const pathSnapshot = props.instancePath
+  if (!pathSnapshot) return
+  pickingFile.value = true
+  try {
+    const result = await windowController.showOpenDialog({
+      title: t('bigPicture.selectImageFile'),
+      properties: ['openFile'],
+      filters: [{
+        name: t('bigPicture.imageFileFilter'),
+        extensions: ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif'],
+      }],
+    })
 
-  const filePath = result.filePaths?.[0]
-  if (filePath) {
-    const url = new URL('http://launcher/media')
-    url.searchParams.append('path', filePath)
-    config.value.customUrl = url.toString()
-    config.value.mode = 'custom'
-    saveConfig()
+    const filePath = result.filePaths?.[0]
+    if (filePath && pathSnapshot === props.instancePath) {
+      const url = new URL('http://launcher/media')
+      url.searchParams.append('path', filePath)
+      config.value.customUrl = url.toString()
+      config.value.mode = 'custom'
+      saveConfig(pathSnapshot, config.value)
+    }
+  } finally {
+    pickingFile.value = false
   }
 }
 

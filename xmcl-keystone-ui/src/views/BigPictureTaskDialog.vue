@@ -47,6 +47,17 @@
             </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          class="w-10 h-10 rounded-full border-0 bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors text-white/70"
+          :aria-label="t('shared.close')"
+          data-gamepad-focusable
+          @click="$emit('update:modelValue', false)"
+        >
+          <span v-if="gamepadActive" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <v-icon v-else size="20">close</v-icon>
+        </button>
       </div>
 
       <v-divider />
@@ -118,10 +129,7 @@
               {{ t('task.empty') }}
             </div>
             <div class="text-xs text-white/50 max-w-sm">
-              {{
-                t('bigPicture.noRunningTasksHint') ||
-                'All downloads, installations, and background operations have completed.'
-              }}
+              {{ t('bigPicture.noRunningTasksHint') }}
             </div>
           </div>
 
@@ -130,8 +138,6 @@
             v-for="task in tasks"
             :key="task.id"
             class="p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-[var(--color-border)] transition-all flex flex-col gap-2.5"
-            tabindex="0"
-            data-gamepad-focusable
           >
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3 min-w-0 flex-1">
@@ -185,8 +191,9 @@
                 <button
                   v-if="task.state === TaskState.Running"
                   type="button"
-                  class="w-7 h-7 rounded-lg bg-white/5 hover:bg-rose-500/20 text-white/60 hover:text-rose-400 flex items-center justify-center transition-colors"
+                  class="w-7 h-7 rounded-lg bg-white/5 hover:bg-rose-500/20 text-white/60 hover:text-rose-400 flex items-center justify-center transition-colors border-0 cursor-pointer"
                   :title="t('shared.cancel')"
+                  :aria-label="t('shared.cancel')"
                   data-gamepad-focusable
                   @click.stop="cancel(task)"
                 >
@@ -220,7 +227,12 @@
         </div>
 
         <!-- Network Connections Tab -->
-        <div v-else-if="activeTab === 'network'" class="flex flex-col gap-4">
+        <div
+          v-else-if="activeTab === 'network'"
+          class="flex flex-col gap-4"
+          tabindex="0"
+          data-gamepad-focusable
+        >
           <!-- Summary Cards -->
           <div class="grid grid-cols-3 gap-3">
             <div
@@ -246,7 +258,7 @@
                 t('task.connection.speed')
               }}</span>
               <span class="text-xl font-black text-primary">{{
-                downloadSpeedStr || '0 KB/s'
+                downloadSpeedStr || getExpectedSpeed(0)
               }}</span>
             </div>
           </div>
@@ -259,16 +271,16 @@
             <div
               v-for="[host, pool] in allPools"
               :key="host"
-              class="p-3.5 rounded-xl bg-white/[0.02] border border-[var(--color-border)] flex items-center justify-between text-xs"
+              class="p-3.5 rounded-xl bg-white/[0.02] border border-[var(--color-border)] flex items-center justify-between text-xs gap-2"
             >
               <div class="flex items-center gap-2 text-white font-medium truncate max-w-sm">
                 <v-icon size="16" color="primary">public</v-icon>
                 <span class="truncate">{{ host }}</span>
               </div>
               <div class="flex items-center gap-3 text-white/60 font-semibold shrink-0">
-                <span>{{ pool.connected }}</span>
+                <span>{{ t('task.connection.connected') }}: {{ pool.connected }}</span>
                 <span>·</span>
-                <span>{{ pool.free }}</span>
+                <span>{{ t('task.connection.free') }}: {{ pool.free }}</span>
               </div>
             </div>
           </div>
@@ -283,11 +295,11 @@
         <div>
           <button
             type="button"
-            class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-white/70 hover:text-white transition-all flex items-center gap-2 cursor-pointer select-none"
+            class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-white/70 hover:text-white transition-all flex items-center gap-2 cursor-pointer select-none border-0"
             data-gamepad-focusable
             @click="clear"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--x !mr-0">{{
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--x !mr-0">{{
               buttonXLabel
             }}</span>
             <v-icon v-else size="16">clear_all</v-icon>
@@ -306,7 +318,7 @@ import { injection } from '@/util/inject'
 import { kTaskManager } from '@/composables/taskManager'
 import { kNetworkStatus } from '@/composables/useNetworkStatus'
 import { useLocalizedTaskFunc } from '@/composables/task'
-import { useGamepad } from '@/composables/gamepad'
+import { useGamepad, useGamepadAction } from '@/composables/gamepad'
 import { TaskState, type Tasks } from '@xmcl/runtime-api'
 import { getExpectedSpeed } from '@/util/size'
 
@@ -329,7 +341,7 @@ const { status: networkStatus } = injection(kNetworkStatus)
 const localizeTask = useLocalizedTaskFunc()
 
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonBLabel = gamepad.buttonB
 const buttonXLabel = gamepad.buttonX
 
@@ -349,6 +361,14 @@ const taskStats = computed(() => {
 const finishedCount = computed(
   () => taskStats.value.succeed + taskStats.value.failed + taskStats.value.cancelled,
 )
+
+// Bind advertised X button to Clear while this dialog is open on the Tasks tab.
+useGamepadAction('X', {
+  label: () => t('task.clear'),
+  handler: () => clear(),
+  disabled: () => !props.modelValue || activeTab.value !== 'tasks' || finishedCount.value === 0,
+  priority: 10,
+})
 
 const downloadSpeedStr = computed(() => {
   const speed = networkStatus.value?.downloadSpeed

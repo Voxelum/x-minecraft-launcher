@@ -131,7 +131,7 @@ export class ElectronController implements LauncherAppController {
       }
     })
 
-    this.app.on('second-instance', () => {
+    this.app.on('second-instance', (argv?: string[]) => {
       if (this.parking) {
         if (this.mainWin) {
           if (this.mainWin.isMinimized()) {
@@ -140,6 +140,11 @@ export class ElectronController implements LauncherAppController {
             this.mainWin.show()
           }
           this.mainWin.focus()
+        }
+      }
+      if (Array.isArray(argv) && (argv.includes('--big-picture') || argv.includes('--gamepad'))) {
+        if (this.mainWin && !this.mainWin.isDestroyed()) {
+          this.mainWin.webContents.send('enter-big-picture')
         }
       }
     })

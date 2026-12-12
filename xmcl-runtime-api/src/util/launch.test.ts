@@ -59,6 +59,24 @@ describe('generateLaunchOptionsWithGlobal Java options', () => {
     expect(options.vmOptions).toEqual(['-Xmx4G'])
   })
 
+  test('falls back to global options when the Java profile settings were cleared', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance(),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      {
+        ...baseOptions,
+        globalPrependCommand: 'gamemoderun mangohud',
+        globalVmOptions: ['-XX:+UseG1GC'],
+        globalJavaPrependCommand: '',
+        globalJavaVmOptions: [],
+      },
+    )
+
+    expect(options.prependCommand).toBe('gamemoderun mangohud')
+    expect(options.vmOptions).toEqual(['-XX:+UseG1GC'])
+  })
+
   test('uses explicit empty instance settings instead of per-Java and global options', async () => {
     const options = await generateLaunchOptionsWithGlobal(
       createInstance({ prependCommand: '', vmOptions: [] }),

@@ -3,6 +3,8 @@
     <transition name="gp-hud">
       <div
         v-if="toastShown"
+        role="status"
+        aria-live="polite"
         class="gp-hud-toast"
         :class="[themeClasses, toastType === 'connected' ? 'gp-hud-toast--connect' : 'gp-hud-toast--disconnect']"
       >
@@ -83,16 +85,20 @@ function triggerToast(type: 'connected' | 'disconnected', name = '') {
   }, 3500)
 }
 
-watch(gamepad.connected, (connected, prev) => {
-  if (prev === undefined) return
-  if (connected) {
-    const currentName = gamepad.name.value
-    if (currentName) lastKnownName.value = currentName
-    triggerToast('connected', currentName)
-  } else {
-    triggerToast('disconnected', lastKnownName.value)
-  }
-})
+watch(
+  [gamepad.connected, gamepad.name],
+  ([connected, currentName], [prevConnected]) => {
+    if (connected && currentName) {
+      lastKnownName.value = currentName
+    }
+    if (prevConnected === undefined || connected === prevConnected) return
+    if (connected) {
+      triggerToast('connected', currentName)
+    } else {
+      triggerToast('disconnected', lastKnownName.value)
+    }
+  },
+)
 
 onUnmounted(() => {
   if (hideTimer) clearTimeout(hideTimer)

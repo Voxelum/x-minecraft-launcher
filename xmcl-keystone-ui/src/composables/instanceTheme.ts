@@ -17,20 +17,32 @@ export function useInstanceTheme(instancePath: Ref<string>) {
   const customCss = ref('')
   const loading = ref(false)
 
+  let loadSeq = 0
   async function loadTheme() {
-    if (!instancePath.value) return
+    const targetPath = instancePath.value
+    const seq = ++loadSeq
+    if (!targetPath) {
+      instanceTheme.value = undefined
+      customCss.value = ''
+      return
+    }
     loading.value = true
     try {
-      const theme = await getInstanceTheme(instancePath.value)
+      const theme = await getInstanceTheme(targetPath)
+      if (seq !== loadSeq || instancePath.value !== targetPath) return
       if (!theme) {
         instanceTheme.value = undefined
         customCss.value = ''
         return
       }
+      const css = await getInstanceCustomCss(targetPath).catch(() => '')
+      if (seq !== loadSeq || instancePath.value !== targetPath) return
       instanceTheme.value = deserialize(theme)
-      customCss.value = await getInstanceCustomCss(instancePath.value).catch(() => '')
+      customCss.value = css
     } finally {
-      loading.value = false
+      if (seq === loadSeq) {
+        loading.value = false
+      }
     }
   }
 

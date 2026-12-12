@@ -1,13 +1,14 @@
 <template>
   <div class="flex-1 flex flex-col overflow-hidden px-2 pt-2">
     <!-- Subtabs: Dedicated Servers & Together P2P -->
-    <div class="flex items-center justify-between pb-4 border-b border-[var(--color-border)] mb-4">
+    <div class="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-[var(--color-border)] mb-4">
       <div class="bp-nav bp-multiplayer-nav" role="tablist">
         <button
           type="button"
           class="bp-nav-item !px-5 !py-2"
           :class="{ active: activeSubtab === 'servers' }"
           role="tab"
+          :aria-selected="activeSubtab === 'servers'"
           data-gamepad-focusable
           @click="activeSubtab = 'servers'"
         >
@@ -15,15 +16,17 @@
           <span>{{ t('server.serversListTitle') }}</span>
         </button>
         <button
+          v-if="peerSupported"
           type="button"
           class="bp-nav-item !px-5 !py-2"
           :class="{ active: activeSubtab === 'together' }"
           role="tab"
+          :aria-selected="activeSubtab === 'together'"
           data-gamepad-focusable
           @click="activeSubtab = 'together'"
         >
           <v-icon size="18">hub</v-icon>
-          <span>Together P2P</span>
+          <span>{{ t('bigPicture.togetherP2P') }}</span>
           <v-chip
             v-if="groupState === 'connected'"
             size="x-small"
@@ -31,24 +34,25 @@
             label
             class="ml-1 font-bold"
           >
-            Online
+            {{ t('peerGroupState.connected') }}
           </v-chip>
         </button>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
         <v-btn
           v-if="activeSubtab === 'servers'"
           color="primary"
           prepend-icon="add"
           class="rounded-xl font-bold"
+          :disabled="!currentInstancePath"
           data-gamepad-focusable
           @click="addServerDialog = true"
         >
           {{ t('server.addServer') }}
         </v-btn>
 
-        <template v-else>
+        <template v-else-if="peerSupported">
           <v-btn
             :color="runningClientInstances.length === 0 ? undefined : 'primary'"
             variant="flat"
@@ -106,7 +110,7 @@
 
         <!-- Typography -->
         <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight my-0">
-          {{ t('server.nameHint') }}
+          {{ t('bigPicture.noServersTitle') }}
         </h3>
         <p class="text-sm text-white/60 max-w-md mx-auto leading-relaxed mt-1 mb-8">
           {{ t('server.emptyHint') }}
@@ -117,11 +121,12 @@
           <button
             type="button"
             class="bp-play-btn !px-8 !py-3.5 !h-14 font-extrabold text-base flex items-center gap-3 rounded-2xl shadow-[0_8px_32px_rgba(var(--v-theme-primary),0.4)]"
+            :disabled="!currentInstancePath"
             tabindex="0"
             data-gamepad-focusable
             @click="addServerDialog = true"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a !text-xs">{{
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--a !text-xs">{{
               buttonALabel
             }}</span>
             <v-icon size="22">add_circle</v-icon>
@@ -129,6 +134,7 @@
           </button>
 
           <button
+            v-if="peerSupported"
             type="button"
             class="bp-sec-btn !px-6 !py-3.5 !h-14 font-bold text-base flex items-center gap-2.5 rounded-2xl"
             tabindex="0"
@@ -136,17 +142,17 @@
             @click="activeSubtab = 'together'"
           >
             <v-icon size="20" color="primary">hub</v-icon>
-            <span>Minecraft Together</span>
+            <span>{{ t('bigPicture.togetherP2P') }}</span>
           </button>
         </div>
       </div>
 
       <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 p-4 pt-2 pb-8">
         <BigPictureServerCard
-          v-for="server in serverList"
-          :key="server.ip"
+          v-for="(server, idx) in serverList"
+          :key="`${server.ip}#${idx}`"
           :server="server"
-          :gamepad-connected="gamepadConnected"
+          :gamepad-connected="gamepadActive"
           :button-a-label="buttonALabel"
           @join="joinServer(server)"
         />
@@ -154,7 +160,7 @@
     </div>
 
     <!-- Together P2P Section -->
-    <div v-else class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-6 p-4 pt-2 pb-6">
+    <div v-else-if="peerSupported" class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-6 p-4 pt-2 pb-6">
       <!-- Room Control Card -->
       <div
         class="bp-subpage-card !m-0 !p-6 flex flex-col md:flex-row items-center justify-between gap-6"
@@ -166,7 +172,7 @@
             <v-icon size="32" color="primary">hub</v-icon>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 flex-wrap">
               <h2 class="text-xl font-bold text-white">
                 {{ group ? t('bigPicture.connectedRoom') : t('multiplayer.joinOrCreateGroup') }}
               </h2>
@@ -214,7 +220,7 @@
         </div>
 
         <!-- Room Input & Join/Leave Actions -->
-        <div class="flex items-center gap-3 w-full md:w-auto">
+        <div class="flex items-center gap-3 w-full md:w-auto flex-wrap">
           <v-text-field
             v-model="groupId"
             :placeholder="t('multiplayer.groupId')"
@@ -233,6 +239,7 @@
             variant="tonal"
             class="rounded-xl"
             :title="t('bigPicture.copyRoomCode')"
+            :aria-label="t('bigPicture.copyRoomCode')"
             data-gamepad-focusable
             @click="copyGroup"
           >
@@ -246,11 +253,12 @@
             :variant="group ? 'tonal' : 'flat'"
             :prepend-icon="group ? 'logout' : 'group_add'"
             :loading="joiningGroup"
+            :disabled="joiningGroup"
             class="rounded-xl font-bold px-6 h-10"
             data-gamepad-focusable
             @click="onJoinToggle"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a !mr-1">{{
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--a !mr-1">{{
               buttonALabel
             }}</span>
             {{ group ? t('multiplayer.leaveGroup') : t('multiplayer.joinOrCreateGroup') }}
@@ -281,8 +289,6 @@
             v-for="peer in peerItems"
             :key="peer.key"
             class="bp-subpage-card !m-0 !p-5 flex items-center justify-between gap-4"
-            tabindex="0"
-            data-gamepad-focusable
           >
             <div class="flex items-center gap-3 min-w-0">
               <PlayerAvatar
@@ -309,7 +315,7 @@
                     peer.key
                   }}
                 </div>
-                <div class="flex items-center gap-2 mt-0.5">
+                <div class="flex items-center gap-2 mt-0.5 flex-wrap">
                   <v-chip
                     v-if="peer.member"
                     size="x-small"
@@ -326,7 +332,7 @@
                     v-if="peer.connection?.connectionState === 'connected'"
                     class="text-xs text-white/50"
                   >
-                    {{ peer.connection.ping }}ms
+                    {{ peer.connection.ping }} ms
                   </span>
                   <v-chip v-if="peer.lanServer" size="x-small" label color="success">
                     {{ t('multiplayer.gameAvailable') }}
@@ -341,8 +347,10 @@
                 size="small"
                 class="rounded-xl font-bold"
                 prepend-icon="login"
+                :loading="joiningPeerId === peer.key"
+                :disabled="!!joiningPeerId"
                 data-gamepad-focusable
-                @click="joinPeerGame(peer.lanServer)"
+                @click="joinPeerGame(peer)"
               >
                 {{ t('launch.launch') }}
               </v-btn>
@@ -366,16 +374,18 @@
       <!-- Not Connected State -->
       <div v-else class="flex flex-col items-center justify-center py-16 text-center text-white/50">
         <v-icon size="64" class="mb-4 text-primary/40">hub</v-icon>
-        <h3 class="text-xl font-bold mb-2 text-white">Together P2P Multiplayer</h3>
+        <h3 class="text-xl font-bold mb-2 text-white">{{ t('bigPicture.togetherP2P') }}</h3>
         <p class="text-sm text-white/60 max-w-md mb-6">
           {{ t('multiplayer.joinOrCreateGroupHint') }}
         </p>
       </div>
     </div>
 
-    <!-- Manual SDP WebRTC Connection Dialogs -->
-    <MultiplayerDialogInitiate embedded />
-    <MultiplayerDialogReceive embedded />
+    <!-- Manual SDP WebRTC Connection Dialogs (avoid duplicating when hidden desktop route is /multiplayer) -->
+    <template v-if="peerSupported && !isDesktopMultiplayerMounted">
+      <MultiplayerDialogInitiate embedded />
+      <MultiplayerDialogReceive embedded />
+    </template>
 
     <!-- Add Server Dialog -->
     <v-dialog v-model="addServerDialog" max-width="500">
@@ -397,6 +407,7 @@
             density="compact"
             rounded="lg"
             hide-details
+            data-gamepad-focusable
           />
           <v-text-field
             v-model="newServerHost"
@@ -406,17 +417,23 @@
             density="compact"
             rounded="lg"
             hide-details
+            data-gamepad-focusable
+            @keydown.enter="onAddServer"
           />
         </div>
 
         <v-divider class="my-3" />
 
         <div class="flex justify-end gap-3">
-          <v-btn variant="text" @click="addServerDialog = false">{{ t('shared.cancel') }}</v-btn>
+          <v-btn variant="text" :disabled="addingServer" data-gamepad-focusable @click="addServerDialog = false">
+            {{ t('shared.cancel') }}
+          </v-btn>
           <v-btn
             color="primary"
             class="rounded-lg font-bold"
-            :disabled="!newServerHost"
+            :loading="addingServer"
+            :disabled="!newServerHost.trim() || !currentInstancePath || addingServer"
+            data-gamepad-focusable
             @click="onAddServer"
           >
             {{ t('shared.add') }}
@@ -428,34 +445,58 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, inject, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
 import { kInstance } from '@/composables/instance'
+import { kInstances } from '@/composables/instances'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstanceServerInfo } from '@/composables/instanceServerInfo'
+import { useRendererCommandHost } from '@/composables/commandHost'
 import { kPeerState } from '@/composables/peers'
 import { useGamepad } from '@/composables/gamepad'
 import { useNotifier } from '@/composables/notifier'
 import { useDialog } from '@/composables/dialog'
+import { useService } from '@/composables/service'
 import { injection } from '@/util/inject'
-import { parseServerAddress } from '@xmcl/runtime-api'
-import { getVisibleRoomPeerMembers, mergeRoomPeerConnections } from '@/util/multiplayerTogether'
+import { generateBaseName, generateDistinctName } from '@/util/instanceName'
+import {
+  findInstanceManifestMatch,
+  getVisibleRoomPeerMembers,
+  mergeRoomPeerConnections,
+} from '@/util/multiplayerTogether'
+import {
+  InstanceInstallServiceKey,
+  InstanceManifestServiceKey,
+  InstanceServiceKey,
+  parseServerAddress,
+} from '@xmcl/runtime-api'
 import BigPictureServerCard from './BigPictureServerCard.vue'
 import MultiplayerDialogInitiate from './MultiplayerDialogInitiate.vue'
 import MultiplayerDialogReceive from './MultiplayerDialogReceive.vue'
-import { kTheme } from '@/composables/theme'
 
 const { t } = useI18n()
+const route = useRoute()
 const { notify } = useNotifier()
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonALabel = gamepad.buttonA
 
-const { cardColor, blurCard } = injection(kTheme)
 const { path: currentInstancePath } = injection(kInstance)
+const { instances } = injection(kInstances)
 const { servers: datServers, addServer } = injection(kInstanceServerInfo)
 const { launch } = injection(kInstanceLaunch)
+const { launch: coordinatedLaunch } = injection(kInstanceLaunchCoordinator)
+const commandHost = useRendererCommandHost()
+const { getInstanceManifest } = useService(InstanceManifestServiceKey)
+const { createInstance, editInstance } = useService(InstanceServiceKey)
+const { installInstanceFiles } = useService(InstanceInstallServiceKey)
+
+const peerState = inject(kPeerState, undefined)
+const peerSupported = computed(() => !!peerState)
+const isDesktopMultiplayerMounted = computed(() => route.path.startsWith('/multiplayer'))
 
 const activeSubtab = ref<'servers' | 'together'>('servers')
 
@@ -483,7 +524,11 @@ async function joinServer(server: { ip: string }) {
       },
     })
   } catch (e: any) {
-    notify({ level: 'error', title: e.message || 'Failed to launch server' })
+    notify({
+      level: 'error',
+      title: t('bigPicture.serverLaunchFailed'),
+      body: e?.message || String(e),
+    })
   }
 }
 
@@ -491,43 +536,53 @@ async function joinServer(server: { ip: string }) {
 const addServerDialog = ref(false)
 const newServerName = ref('')
 const newServerHost = ref('')
+const addingServer = ref(false)
 
 async function onAddServer() {
-  if (!newServerHost.value || !currentInstancePath.value) return
-  const parsed = parseServerAddress(newServerHost.value.trim())
-  if (!parsed) {
-    notify({ level: 'error', title: 'Invalid server address' })
+  if (addingServer.value || !currentInstancePath.value) return
+  const raw = newServerHost.value.trim()
+  if (!raw) return
+  const parsed = parseServerAddress(raw)
+  if (!parsed || !parsed.host || (parsed.port !== undefined && (parsed.port < 1 || parsed.port > 65535))) {
+    notify({ level: 'error', title: t('bigPicture.invalidServerAddress') })
     return
   }
-  await addServer({
-    instancePath: currentInstancePath.value,
-    name: newServerName.value.trim() || parsed.host,
-    host: parsed.host,
-    port: parsed.port,
-  })
-  addServerDialog.value = false
-  newServerName.value = ''
-  newServerHost.value = ''
-  notify({ level: 'success', title: 'Server added!' })
+  addingServer.value = true
+  try {
+    await addServer({
+      instancePath: currentInstancePath.value,
+      name: newServerName.value.trim() || parsed.host,
+      host: parsed.host,
+      port: parsed.port,
+    })
+    addServerDialog.value = false
+    newServerName.value = ''
+    newServerHost.value = ''
+    notify({ level: 'success', title: t('bigPicture.serverAdded') })
+  } catch (e: any) {
+    notify({
+      level: 'error',
+      title: t('bigPicture.serverAddFailed'),
+      body: e?.message || String(e),
+    })
+  } finally {
+    addingServer.value = false
+  }
 }
 
-// Together Peer State
-const {
-  group,
-  groupRole,
-  groupSelfPeerId,
-  groupMasterPeerId,
-  groupMembers,
-  groupStatus,
-  groupMaxPeers,
-  groupState,
-  connections,
-  otherExposedPorts,
-  joinGroup,
-  leaveGroup,
-  runningClientInstances,
-  error: groupError,
-} = injection(kPeerState)
+// Together Peer State (safe when optional kPeerState is absent)
+const group = computed(() => peerState?.group.value ?? '')
+const groupRole = computed(() => peerState?.groupRole.value ?? 'member')
+const groupSelfPeerId = computed(() => peerState?.groupSelfPeerId.value ?? '')
+const groupMasterPeerId = computed(() => peerState?.groupMasterPeerId.value ?? '')
+const groupMembers = computed(() => peerState?.groupMembers.value ?? [])
+const groupStatus = computed(() => peerState?.groupStatus.value ?? 'idle')
+const groupMaxPeers = computed(() => peerState?.groupMaxPeers.value ?? 0)
+const groupState = computed(() => peerState?.groupState.value ?? 'closed')
+const connections = computed(() => peerState?.connections.value ?? [])
+const otherExposedPorts = computed(() => peerState?.otherExposedPorts.value ?? [])
+const runningClientInstances = computed(() => peerState?.runningClientInstances.value ?? [])
+const groupError = computed(() => peerState?.error.value ?? '')
 
 const { show: showInitiate } = useDialog('peer-initiate')
 const { show: showReceive } = useDialog('peer-receive')
@@ -536,6 +591,7 @@ const { show: showShareInstance } = useDialog('share-instance')
 const groupId = ref(group.value || '')
 const joiningGroup = ref(false)
 const copied = ref(false)
+let copyTimer: ReturnType<typeof setTimeout> | null = null
 
 watch(
   group,
@@ -545,6 +601,10 @@ watch(
   { immediate: true },
 )
 
+onUnmounted(() => {
+  if (copyTimer) clearTimeout(copyTimer)
+})
+
 const tGroupState = computed(() => ({
   connected: t('peerGroupState.connected'),
   connecting: t('peerGroupState.connecting'),
@@ -553,16 +613,25 @@ const tGroupState = computed(() => ({
 }))
 
 async function onJoinToggle() {
-  if (group.value) {
-    leaveGroup()
-    return
-  }
-  if (!groupId.value) return
+  if (!peerState || joiningGroup.value) return
   joiningGroup.value = true
   try {
-    await joinGroup(groupId.value)
+    if (group.value) {
+      await peerState.leaveGroup()
+    } else {
+      const roomId = groupId.value.trim()
+      if (roomId) {
+        await peerState.joinGroup(roomId)
+      } else {
+        await peerState.createGroup()
+      }
+    }
   } catch (e: any) {
-    notify({ level: 'error', title: e?.message || 'Failed to join group' })
+    notify({
+      level: 'error',
+      title: t('bigPicture.joinRoomFailed'),
+      body: e?.message || String(e),
+    })
   } finally {
     joiningGroup.value = false
   }
@@ -571,13 +640,24 @@ async function onJoinToggle() {
 async function copyGroup() {
   if (!groupId.value) return
   try {
-    await navigator.clipboard.writeText(groupId.value)
+    if (typeof windowController !== 'undefined' && windowController.writeClipboard) {
+      await windowController.writeClipboard(groupId.value)
+    } else {
+      await navigator.clipboard.writeText(groupId.value)
+    }
     copied.value = true
     notify({ level: 'success', title: t('bigPicture.roomCodeCopied') })
-    setTimeout(() => {
+    if (copyTimer) clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => {
       copied.value = false
     }, 2000)
-  } catch {}
+  } catch (e: any) {
+    notify({
+      level: 'error',
+      title: t('bigPicture.copyFailed'),
+      body: e?.message || String(e),
+    })
+  }
 }
 
 const peerItems = computed(() => {
@@ -607,16 +687,88 @@ const peerItems = computed(() => {
   })
 })
 
-async function joinPeerGame(lanServer: any) {
+const joiningPeerId = ref('')
+async function joinPeerGame(peer: (typeof peerItems.value)[number]) {
+  if (!peer.lanServer || joiningPeerId.value) return
+  joiningPeerId.value = peer.key
   try {
-    await launch('client', {
-      server: {
-        host: '127.0.0.1',
-        port: lanServer.port,
-      },
-    })
+    const connection = peer.connection
+    const accountId = peer.member?.accountId
+    let targetPath: string | undefined
+
+    // If the peer shared an instance manifest, match or provision a compatible instance
+    // just like MultiplayerDesktop instead of blindly launching the unrelated active instance.
+    if (connection?.sharing) {
+      const manifest = connection.sharing
+      const upstream = {
+        type: 'peer' as const,
+        id: accountId || '',
+        ...(accountId ? { accountId } : {}),
+        ...(manifest.fingerprint ? { fingerprint: manifest.fingerprint } : {}),
+      }
+      const matched = await findInstanceManifestMatch(
+        instances.value,
+        manifest,
+        accountId,
+        (candidate) => getInstanceManifest({ path: candidate.path }),
+      )
+      if (matched) {
+        targetPath = matched.path
+        if (
+          matched.upstream?.type === 'peer' &&
+          (!matched.upstream.accountId || matched.upstream.accountId === accountId) &&
+          (matched.upstream.accountId !== upstream.accountId ||
+            matched.upstream.fingerprint !== upstream.fingerprint)
+        ) {
+          await editInstance({ instancePath: matched.path, upstream })
+        }
+      } else {
+        const name = generateDistinctName(
+          manifest.name || generateBaseName(manifest.runtime),
+          instances.value.map((instance) => instance.name),
+        )
+        targetPath = await createInstance({
+          name,
+          description: manifest.description,
+          runtime: { ...manifest.runtime },
+          vmOptions: manifest.vmOptions ? [...manifest.vmOptions] : undefined,
+          mcOptions: manifest.mcOptions ? [...manifest.mcOptions] : undefined,
+          minMemory: manifest.minMemory,
+          maxMemory: manifest.maxMemory,
+          upstream,
+        })
+        await installInstanceFiles({
+          path: targetPath,
+          files: JSON.parse(JSON.stringify(manifest.files)),
+          upstream,
+        })
+      }
+    }
+
+    if (targetPath) {
+      const resolvedPath = targetPath
+      await coordinatedLaunch(resolvedPath, () =>
+        commandHost.dispatch('instance.launch', {
+          instance: resolvedPath,
+          server: { host: '127.0.0.1', port: peer.lanServer!.port },
+        }),
+      )
+    } else {
+      await launch('client', {
+        server: {
+          host: '127.0.0.1',
+          port: peer.lanServer.port,
+        },
+      })
+    }
   } catch (e: any) {
-    notify({ level: 'error', title: e?.message || 'Failed to connect to LAN game' })
+    notify({
+      level: 'error',
+      title: t('bigPicture.joinLanFailed'),
+      body: e?.message || String(e),
+    })
+  } finally {
+    joiningPeerId.value = ''
   }
 }
 </script>

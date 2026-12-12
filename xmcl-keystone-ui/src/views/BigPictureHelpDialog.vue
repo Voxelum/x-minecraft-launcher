@@ -13,9 +13,9 @@
             <v-icon color="primary" size="24">quiz</v-icon>
           </div>
           <div>
-            <h2 class="text-xl font-bold">{{ t('help') }} & {{ t('gamepad.guideTitle') }}</h2>
+            <h2 class="text-xl font-bold">{{ t('bigPicture.helpTitle') }}</h2>
             <div class="text-xs text-white/60">
-              Steam Big Picture style navigation and gamepad controls
+              {{ t('bigPicture.helpSubtitle') }}
             </div>
           </div>
         </div>
@@ -27,54 +27,82 @@
           data-gamepad-focusable
           @click="$emit('update:modelValue', false)"
         >
-          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <span v-if="gamepadActive" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
           <v-icon v-else size="20">close</v-icon>
         </button>
       </div>
 
       <v-divider />
 
-      <!-- Content -->
-      <div class="flex-1 overflow-y-auto pt-4 custom-scrollbar flex flex-col gap-4">
+      <!-- Content (focusable scroll region so controller D-pad/right stick can scroll at 800x400) -->
+      <div
+        class="flex-1 overflow-y-auto pt-4 custom-scrollbar flex flex-col gap-4"
+        tabindex="0"
+        data-gamepad-focusable
+      >
         <!-- Controller Layout Mapping -->
         <div class="surface-panel p-4 rounded-xl bg-white/5">
           <div class="text-sm font-bold text-white/90 mb-3 flex items-center gap-2">
             <v-icon size="18" color="primary">sports_esports</v-icon>
-            <span>Gamepad Controls</span>
+            <span>{{ t('gamepad.guideTitle') }}</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
               <span class="bp-glyph bp-glyph--a">{{ gamepad.buttonA }}</span>
-              <span><strong>Confirm / Play</strong> — Launch game, activate item</span>
+              <span>
+                <strong>{{ t('bigPicture.play') }} / {{ t('gamepad.guide.confirm') }}</strong>
+                — {{ t('bigPicture.helpConfirmDesc') }}
+              </span>
             </div>
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
               <span class="bp-glyph bp-glyph--b">{{ gamepad.buttonB }}</span>
-              <span><strong>Back / Cancel</strong> — Exit view or close modal</span>
+              <span>
+                <strong>{{ t('shared.back') }}</strong>
+                — {{ t('bigPicture.helpBackDesc') }}
+              </span>
             </div>
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
               <span class="bp-glyph bp-glyph--x">{{ gamepad.buttonX }}</span>
-              <span><strong>Options</strong> — Instance settings & options</span>
+              <span>
+                <strong>{{ t('bigPicture.instanceSettings') }}</strong>
+                — {{ t('bigPicture.qaInstanceSettingsDesc') }}
+              </span>
             </div>
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
               <span class="bp-glyph bp-glyph--y">{{ gamepad.buttonY }}</span>
-              <span><strong>Folder</strong> — Open instance directory</span>
+              <span>
+                <strong>{{ t('bigPicture.openFolder') }}</strong>
+                — {{ t('bigPicture.qaFolderDesc') }}
+              </span>
             </div>
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
               <span class="bp-glyph">{{ gamepad.labels.value.bumpers }}</span>
-              <span><strong>Switch Tabs</strong> — Library, Market, Multiplayer, Settings</span>
+              <span>
+                <strong>{{ t('bigPicture.switchTab') }}</strong>
+                — {{ t('bigPicture.helpSwitchTabDesc') }}
+              </span>
             </div>
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
               <span class="bp-glyph">{{ gamepad.labels.value.menu }}</span>
-              <span><strong>Quick Menu</strong> — Search & commands palette</span>
+              <span>
+                <strong>{{ t('bigPicture.quickMenu') }}</strong>
+                — {{ t('bigPicture.quickMenuDesc') }}
+              </span>
             </div>
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
               <span class="bp-glyph">{{ gamepad.labels.value.back }}</span>
-              <span><strong>Tasks</strong> — Background downloads & task queue</span>
+              <span>
+                <strong>{{ t('task.name', 2) }}</strong>
+                — {{ t('bigPicture.qaTasksDesc') }}
+              </span>
             </div>
             <div class="flex items-center gap-3 p-2 rounded-lg bg-white/5">
-              <span class="bp-glyph">D-Pad / L-Stick</span>
-              <span><strong>Navigate</strong> — Spatial focus movement</span>
+              <span class="bp-glyph">{{ t('bigPicture.dpadAndStick') }}</span>
+              <span>
+                <strong>{{ t('gamepad.guide.navigate') }}</strong>
+                — {{ t('bigPicture.helpNavigateDesc') }}
+              </span>
             </div>
           </div>
         </div>
@@ -83,25 +111,25 @@
         <div class="surface-panel p-4 rounded-xl bg-white/5">
           <div class="text-sm font-bold text-white/90 mb-3 flex items-center gap-2">
             <v-icon size="18" color="primary">keyboard</v-icon>
-            <span>Keyboard Shortcuts</span>
+            <span>{{ t('bigPicture.keyboardShortcuts') }}</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/70">
-            <div class="flex gap-2">
+            <div class="flex items-center gap-2">
               <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Esc</kbd>
-              Back / Return to Library / Exit
+              <span>{{ t('bigPicture.helpEscDesc') }}</span>
             </div>
-            <div class="flex gap-2">
+            <div class="flex items-center gap-2">
               <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Enter</kbd>
-              Select / Activate
+              <span>{{ t('gamepad.guide.confirm') }}</span>
             </div>
-            <div class="flex gap-2">
+            <div class="flex items-center gap-2">
               <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">F11</kbd>
-              Toggle Fullscreen
+              <span>{{ t('bigPicture.helpF11Desc') }}</span>
             </div>
-            <div class="flex gap-2">
-              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Ctrl+Shift+C</kbd>
-              Quick Action Palette
+            <div class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">{{ quickActionShortcutDisplay }}</kbd>
+              <span>{{ t('bigPicture.quickMenu') }}</span>
             </div>
           </div>
         </div>
@@ -111,10 +139,14 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useGamepad } from '@/composables/gamepad'
+import { kSettingsState } from '@/composables/setting'
+import { injection } from '@/util/inject'
+import { formatShortcutDisplay } from '@/util/shortcut'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     modelValue?: boolean
   }>(),
@@ -123,12 +155,17 @@ const props = withDefaults(
   },
 )
 
-const emit = defineEmits<{
+defineEmits<{
   (e: 'update:modelValue', val: boolean): void
 }>()
 
 const { t } = useI18n()
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonBLabel = gamepad.buttonB
+
+const { state: settingsState } = injection(kSettingsState)
+const quickActionShortcutDisplay = computed(() =>
+  formatShortcutDisplay(settingsState.value?.quickActionShortcut ?? ''),
+)
 </script>

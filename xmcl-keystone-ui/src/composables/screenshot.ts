@@ -27,12 +27,16 @@ export function useInstanceScreenshots(path: Ref<string>) {
   const items = shallowRef<ScreenshotItem[]>([])
   const urls = computed(() => items.value.map((i) => i.url))
 
+  let loadSeq = 0
   const { refresh, refreshing } = useRefreshable(async () => {
-    if (!path.value) {
+    const targetPath = path.value
+    const seq = ++loadSeq
+    if (!targetPath) {
       items.value = []
       return
     }
-    const result = await getScreenshotItems(path.value)
+    const result = await getScreenshotItems(targetPath)
+    if (seq !== loadSeq || path.value !== targetPath) return
     items.value = result || []
   })
 

@@ -128,7 +128,7 @@ export function useInstanceGroupDefaultColor() {
  * the sidebar item context menu) without duplicating side effects.
  */
 export function useInstanceGroupOps() {
-  const { groups: groupsData, groupsSet } = injection(kInstances)
+  const { groups: groupsData, persistedGroups, groupsSet } = injection(kInstances)
 
   const isEqualGroup = (a: InstanceOrGroupData, b: InstanceOrGroupData) => {
     if (typeof a === 'string') {
@@ -137,12 +137,13 @@ export function useInstanceGroupOps() {
     return typeof b !== 'string' && a.id === b.id
   }
 
+  const cloneGroups = (source: InstanceOrGroupData[]) =>
+    source.map((item) => (typeof item === 'string' ? item : { ...item, instances: [...item.instances] }))
+
   const group = (from: string, to: InstanceOrGroupData) => {
     if (isEqualGroup(from, to)) return
-    // make from and to to be group
-    // the previous from should be removed
-    // the previous to should be the new group with the union of from and to
-    const data = groupsData.value
+    // Mutate persistedGroups so hidden Bedrock memberships are preserved when offline.
+    const data = cloneGroups(persistedGroups.value)
     const newOrders = [] as InstanceOrGroupData[]
 
     for (let i = 0; i < data.length; i++) {
@@ -178,7 +179,7 @@ export function useInstanceGroupOps() {
   const move = (from: InstanceOrGroupData, to: InstanceOrGroupData, previous?: boolean) => {
     if (isEqualGroup(from, to)) return
     // move a group or a instance around
-    const data = groupsData.value
+    const data = cloneGroups(persistedGroups.value)
     const pivot = typeof to === 'string' ? to : to.id
     const newOrders = [] as InstanceOrGroupData[]
 
@@ -241,7 +242,7 @@ export function useInstanceGroupOps() {
   }
 
   const edit = (id: string, changes: Partial<Omit<InstanceGroupData, 'id' | 'instances'>>) => {
-    const data = groupsData.value
+    const data = persistedGroups.value
     const newOrders = data.map(item => {
       if (typeof item !== 'string' && item.id === id) {
         return { ...item, ...changes }
@@ -251,13 +252,32 @@ export function useInstanceGroupOps() {
     groupsSet(newOrders)
   }
 
+  const removeFromGroup = (instancePath: string, groupId: string) => {
+    const data = persistedGroups.value
+    const newOrders = [] as InstanceOrGroupData[]
+    for (const item of data) {
+      if (typeof item === 'string') {
+        newOrders.push(item)
+      } else if (item.id === groupId) {
+        const remaining = item.instances.filter((p) => p !== instancePath)
+        if (remaining.length > 0) {
+          newOrders.push({ ...item, instances: remaining })
+        }
+        newOrders.push(instancePath)
+      } else {
+        newOrders.push(item)
+      }
+    }
+    groupsSet(newOrders)
+  }
+
   /**
    * Create a brand new group that contains only the given instance. The
    * instance is removed from wherever it currently lives (top-level or another
    * group) and a new named group is placed where it used to be.
    */
   const createGroup = (from: string, name: string, color = '') => {
-    const data = groupsData.value
+    const data = persistedGroups.value
     const newGroup: InstanceGroupData = {
       id: crypto.getRandomValues(new Uint32Array(2))[0].toString(16),
       name,
@@ -289,11 +309,13 @@ export function useInstanceGroupOps() {
 
   return {
     groups: groupsData,
+    persistedGroups,
     groupsSet,
     move,
     group,
     edit,
     createGroup,
+    removeFromGroup,
   }
 }
 

@@ -1,6 +1,7 @@
 import { computed, onMounted, onUnmounted } from 'vue'
 import { useOmniDialog } from './omniDialog'
 import { kSettingsState } from './setting'
+import { kBigPicture } from './bigPicture'
 import { injection } from '@/util/inject'
 import { matchShortcut, parseShortcut } from '@/util/shortcut'
 
@@ -23,9 +24,11 @@ export function useCommandPaletteVisible() {
 /** Bind configured shortcut (default Ctrl/Cmd+Shift+C) to open the command palette. */
 export function useCommandPaletteHotkey() {
   const surface = useOmniDialog()
+  const bp = injection(kBigPicture)
   const { state: settingsState } = injection(kSettingsState)
 
   function onKeyDown(e: KeyboardEvent) {
+    if (bp.isBigPicture.value) return
     const configuredShortcut = settingsState.value?.quickActionShortcut ?? ''
     const parsed = parseShortcut(configuredShortcut)
     if (matchShortcut(e, parsed)) {

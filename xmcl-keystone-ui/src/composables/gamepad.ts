@@ -1,4 +1,4 @@
-import { useGamepad as useBrowserGamepad, createGlobalState, useLocalStorage } from '@vueuse/core'
+import { createGlobalState, useLocalStorage } from '@vueuse/core'
 import { computed, isRef, onScopeDispose, ref, watch, type InjectionKey, type Ref } from 'vue'
 
 /**
@@ -138,8 +138,8 @@ export function getGamepadLabels(type: GamepadType): GamepadLabels {
       }
     case 'switch':
       return {
-        confirm: 'A',
-        cancel: 'B',
+        confirm: 'B',
+        cancel: 'A',
         keyboard: 'X',
         backspace: 'Y',
         bumpers: 'L/R',
@@ -202,30 +202,39 @@ interface GamepadRumbleOptions {
   strongMagnitude?: number
   /** High-frequency (light) motor intensity, 0..1. */
   weakMagnitude?: number
+  /** Optional hardware index to prefer over the first available pad. */
+  gamepadIndex?: number | null
 }
 
 /**
- * Fire a short rumble on the first connected controller that exposes a haptic
- * actuator. It is a best-effort no-op when no gamepad is present or the pad has
- * no vibration support, so callers can invoke it unconditionally to add tactile
- * feedback to visual error cues (e.g. the unsaved-changes shake, the
- * EULA-required shake).
+ * Fire a short rumble on the active (or first) connected controller that exposes
+ * a haptic actuator. Returns whether a vibration request was dispatched.
  */
-export function vibrateGamepad(options?: GamepadRumbleOptions) {
-  if (typeof navigator === 'undefined' || !navigator.getGamepads) return
-  const { duration = 200, strongMagnitude = 0.6, weakMagnitude = 0.35 } = options ?? {}
-  for (const pad of navigator.getGamepads()) {
-    if (!pad) continue
+export async function vibrateGamepad(options?: GamepadRumbleOptions): Promise<boolean> {
+  if (typeof navigator === 'undefined' || !navigator.getGamepads) return false
+  const {
+    duration = 200,
+    strongMagnitude = 0.6,
+    weakMagnitude = 0.35,
+    gamepadIndex = null,
+  } = options ?? {}
+  const pads = Array.from(navigator.getGamepads()).filter((p): p is Gamepad => !!p && p.connected)
+  if (gamepadIndex !== null) {
+    pads.sort((a, b) => (a.index === gamepadIndex ? -1 : b.index === gamepadIndex ? 1 : 0))
+  }
+  for (const pad of pads) {
     const actuator = (
       pad as Gamepad & {
         vibrationActuator?: { playEffect?: (type: string, params: object) => Promise<unknown> }
       }
     ).vibrationActuator
     if (actuator && typeof actuator.playEffect === 'function') {
-      actuator
-        .playEffect('dual-rumble', { duration, strongMagnitude, weakMagnitude })
-        .catch(() => {})
-      return
+      try {
+        await actuator.playEffect('dual-rumble', { duration, strongMagnitude, weakMagnitude })
+        return true
+      } catch {
+        continue
+      }
     }
     // Legacy Chromium haptics fallback.
     const legacy = (
@@ -234,10 +243,15 @@ export function vibrateGamepad(options?: GamepadRumbleOptions) {
       }
     ).hapticActuators
     if (legacy && legacy[0] && typeof legacy[0].pulse === 'function') {
-      legacy[0].pulse(Math.max(strongMagnitude, weakMagnitude), duration).catch(() => {})
-      return
+      try {
+        await legacy[0].pulse(Math.max(strongMagnitude, weakMagnitude), duration)
+        return true
+      } catch {
+        continue
+      }
     }
   }
+  return false
 }
 
 /**
@@ -248,7 +262,76 @@ export function vibrateGamepad(options?: GamepadRumbleOptions) {
  * component or composable touches it first. Every consumer of {@link useGamepad}
  * shares it, so the Gamepad API is never polled twice.
  */
-const useSharedGamepads = createGlobalState(() => useBrowserGamepad())
+export function useSharedGamepads() {
+  return _useSharedGamepads()
+}
+
+const _useSharedGamepads = createGlobalState(() => {
+  const gamepads = ref<Gamepad[]>([])
+  const connectHandlers = new Set<(index: number) => void>()
+  const disconnectHandlers = new Set<(index: number) => void>()
+  let rafId: number | null = null
+
+  function poll() {
+    if (typeof navigator === 'undefined' || !navigator.getGamepads) {
+      rafId = null
+      return
+    }
+    const raw = navigator.getGamepads()
+    const next: Gamepad[] = []
+    for (let i = 0; i < raw.length; i++) {
+      const pad = raw[i]
+      if (pad && pad.connected) {
+        next.push(pad)
+      }
+    }
+    gamepads.value = next
+    if (next.length > 0) {
+      rafId = requestAnimationFrame(poll)
+    } else {
+      rafId = null
+    }
+  }
+
+  function resume() {
+    if (rafId === null && typeof requestAnimationFrame !== 'undefined') {
+      rafId = requestAnimationFrame(poll)
+    }
+  }
+
+  function pause() {
+    if (rafId !== null && typeof cancelAnimationFrame !== 'undefined') {
+      cancelAnimationFrame(rafId)
+      rafId = null
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('gamepadconnected', (e) => {
+      poll()
+      resume()
+      for (const h of connectHandlers) h(e.gamepad.index)
+    })
+    window.addEventListener('gamepaddisconnected', (e) => {
+      poll()
+      for (const h of disconnectHandlers) h(e.gamepad.index)
+    })
+    // Initial scan for pads that were already connected before the renderer mounted.
+    poll()
+  }
+
+  return {
+    gamepads,
+    onConnected(handler: (index: number) => void) {
+      connectHandlers.add(handler)
+    },
+    onDisconnected(handler: (index: number) => void) {
+      disconnectHandlers.add(handler)
+    },
+    pause,
+    resume,
+  }
+})
 
 export function isNonGamepadDevice(id: string): boolean {
   const s = (id || '').toLowerCase()
@@ -487,26 +570,46 @@ function isElementVisible(el: HTMLElement): boolean {
  * the top-most visible overlay that has focusable children is used, falling
  * back to the whole document.
  */
-function resolveNavigationRoot(explicit?: HTMLElement | null): Document | HTMLElement {
-  if (explicit) return explicit
-
+function getVisibleActiveOverlays(): HTMLElement[] {
   const overlays = Array.from(
-    document.querySelectorAll<HTMLElement>('.v-overlay__content, .v-dialog'),
+    document.querySelectorAll<HTMLElement>('.v-overlay--active > .v-overlay__content, .v-dialog--active'),
   )
-  const visibleOverlays = overlays.filter((el) => {
+  const visible = overlays.filter((el) => {
     const rect = el.getBoundingClientRect()
     if (rect.width === 0 || rect.height === 0) return false
     const style = window.getComputedStyle(el)
-    if (style.display === 'none' || style.visibility === 'hidden') return false
+    if (style.display === 'none' || style.visibility === 'hidden' || style.pointerEvents === 'none')
+      return false
     return el.querySelectorAll(FOCUSABLE_SELECTOR).length > 0
   })
+  // Sort by effective stacking z-index of the owning `.v-overlay` so the
+  // visually topmost dialog/menu always wins even if mounted earlier in DOM.
+  return visible.sort((a, b) => {
+    const za = Number(window.getComputedStyle(a.closest('.v-overlay') || a).zIndex) || 0
+    const zb = Number(window.getComputedStyle(b.closest('.v-overlay') || b).zIndex) || 0
+    return za - zb
+  })
+}
 
+function resolveNavigationRoot(explicit?: HTMLElement | null): Document | HTMLElement {
+  if (explicit) return explicit
+
+  const visibleOverlays = getVisibleActiveOverlays()
   if (visibleOverlays.length > 0) return visibleOverlays[visibleOverlays.length - 1]
 
   const bpContainer = document.querySelector<HTMLElement>('.bp-container')
   if (bpContainer) return bpContainer
 
   return document
+}
+
+function isDisabledOrInert(el: HTMLElement): boolean {
+  if (el.inert || el.closest('[inert]')) return true
+  if (el.getAttribute('aria-disabled') === 'true') return true
+  if ((el as HTMLButtonElement).disabled === true) return true
+  if (el.classList.contains('v-btn--disabled') || el.classList.contains('v-list-item--disabled'))
+    return true
+  return false
 }
 
 export function getFocusableElements(explicitRoot?: HTMLElement | null): HTMLElement[] {
@@ -520,6 +623,7 @@ export function getFocusableElements(explicitRoot?: HTMLElement | null): HTMLEle
     }
     // Let pages opt an element (or a whole subtree) out of gamepad navigation.
     if (el.closest('[data-gamepad-skip]')) return false
+    if (isDisabledOrInert(el)) return false
     // Vuetify text fields / selects wrap a visually-collapsed native input in a
     // `.v-field`. Use the visible field as the single focus target and skip the
     // inner input, otherwise focus lands on an invisible element (or duplicates).
@@ -819,6 +923,9 @@ export interface GamepadActions {
 export interface GamepadContext {
   onConfirm?: () => void
   onCancel?: () => void
+  /** X / Y face button actions while this context is active. */
+  onActionX?: () => void
+  onActionY?: () => void
   /** Start pressed while this context is active (e.g. to close the menu). */
   onMenu?: () => void
   /** Select pressed while this context is active (e.g. to open task manager). */
@@ -833,6 +940,8 @@ export interface GamepadContext {
   onTab?: (direction: 'prev' | 'next') => void
   /** Overrides the default focus navigation (moveFocus) when provided. */
   onNavigate?: (direction: 'up' | 'down' | 'left' | 'right') => void
+  /** Allow this context to process input even while gamepad controls are disabled (e.g. onboarding menu). */
+  allowWhenDisabled?: boolean
   root?: () => HTMLElement | null
 }
 
@@ -873,11 +982,18 @@ const useGamepadCore = createGlobalState(() => {
   // The pad currently driving input: the one most recently interacted with,
   // else the first physical controller. Everything user-visible is derived live.
   const preferredIndex = ref<number | null>(null)
+  const optedInVirtualIndex = ref<number | null>(null)
   const activeGamepad = computed<Gamepad | undefined>(() => {
     const pads = gamepads.value
     if (preferredIndex.value !== null) {
       const found = pads.find((g) => g.index === preferredIndex.value && g.connected)
-      if (found) return found
+      if (
+        found &&
+        (isRealGamepad(found) ||
+          (isVirtualGamepad(found.id) && optedInVirtualIndex.value === found.index))
+      ) {
+        return found
+      }
     }
     return pickGamepad(pads)
   })
@@ -957,39 +1073,52 @@ const useGamepadCore = createGlobalState(() => {
   let lastInputTime = 0
 
   // --- focus restoration across overlays ---
-  let prevOverlayCount = 0
-  let lastOutsideFocus: HTMLElement | null = null
+  let lastFocusElement: HTMLElement | null = null
   let lastOverlayCheck = 0
-  const focusStack: (HTMLElement | null)[] = []
-
-  const countOpenOverlays = () =>
-    document.querySelectorAll('.v-overlay--active.v-dialog, .v-dialog--active').length
-
-  const isInsideOverlay = (el: Element | null) =>
-    !!el && !!el.closest('.v-overlay__content, .v-dialog')
+  const openOverlayRecords: Array<{ el: HTMLElement; opener: HTMLElement | null }> = []
 
   function trackFocusRestore(now: number) {
     // Throttle the DOM query — overlay open/close doesn't need per-frame polling.
     if (now - lastOverlayCheck < 80) return
     lastOverlayCheck = now
-    const overlayCount = countOpenOverlays()
-    if (overlayCount > prevOverlayCount) {
-      // An overlay just opened — remember what was focused beforehand.
-      focusStack.push(lastOutsideFocus)
-    } else if (overlayCount < prevOverlayCount) {
-      // An overlay closed — return focus to the opener.
-      const target = focusStack.pop()
-      if (target && document.contains(target)) {
-        requestAnimationFrame(() => target.focus())
+
+    const currentOverlays = getVisibleActiveOverlays()
+    const currentSet = new Set(currentOverlays)
+
+    // Pop any overlays that closed (from top down) and restore focus to the opener
+    // of the topmost closed overlay that still lives inside the surviving root.
+    let closedOpener: HTMLElement | null = null
+    for (let i = openOverlayRecords.length - 1; i >= 0; i--) {
+      if (!currentSet.has(openOverlayRecords[i].el)) {
+        const removed = openOverlayRecords.splice(i, 1)[0]
+        if (!closedOpener) closedOpener = removed.opener
       }
     }
-    prevOverlayCount = overlayCount
-
-    if (overlayCount === 0) {
-      const active = document.activeElement as HTMLElement | null
-      if (active && active !== document.body && !isInsideOverlay(active)) {
-        lastOutsideFocus = active
+    if (closedOpener && document.contains(closedOpener)) {
+      const survivingTop = currentOverlays[currentOverlays.length - 1]
+      if (!survivingTop || survivingTop.contains(closedOpener)) {
+        const target = closedOpener
+        requestAnimationFrame(() => {
+          if (document.contains(target)) target.focus()
+        })
       }
+    }
+
+    // Record any newly opened overlays with the element that was focused right before.
+    const recordedSet = new Set(openOverlayRecords.map((r) => r.el))
+    for (const overlay of currentOverlays) {
+      if (!recordedSet.has(overlay)) {
+        const opener =
+          lastFocusElement && document.contains(lastFocusElement) && !overlay.contains(lastFocusElement)
+            ? lastFocusElement
+            : null
+        openOverlayRecords.push({ el: overlay, opener })
+      }
+    }
+
+    const active = document.activeElement as HTMLElement | null
+    if (active && active !== document.body) {
+      lastFocusElement = active
     }
   }
 
@@ -997,14 +1126,20 @@ const useGamepadCore = createGlobalState(() => {
   function updatePreferred() {
     for (const gp of gamepads.value) {
       if (!gp || !gp.connected) continue
+      if (isNonGamepadDevice(gp.id)) continue
       const anyButton = gp.buttons.some((b) => b.pressed)
       const anyAxis = gp.axes.some((a) => Math.abs(a) > 0.35)
       if (anyButton || anyAxis) {
-        preferredIndex.value = gp.index
-        if (!isVirtualGamepad(gp.id)) {
+        if (isRealGamepad(gp)) {
+          preferredIndex.value = gp.index
           hasEverConnectedGamepad.value = true
+          return
         }
-        return
+        if (isVirtualGamepad(gp.id)) {
+          optedInVirtualIndex.value = gp.index
+          preferredIndex.value = gp.index
+          return
+        }
       }
     }
   }
@@ -1046,55 +1181,50 @@ const useGamepadCore = createGlobalState(() => {
     return !!(buttons[index] && buttons[index].pressed) && !prevButtons[index]
   }
 
-  function activateFocused() {
-    const current = document.activeElement as HTMLElement
-    if (current && current !== document.body) {
-      current.click()
-      current.dispatchEvent(
-        new MouseEvent('click', { bubbles: true, cancelable: true, view: window }),
-      )
+  function activateFocused(explicitRoot?: HTMLElement | null) {
+    const root = resolveNavigationRoot(explicitRoot)
+    const current = document.activeElement as HTMLElement | null
+    if (!current || current === document.body) return
+    if (root !== document && !root.contains(current)) return
+    if (isDisabledOrInert(current)) return
 
-      if (
-        current.tagName === 'INPUT' ||
-        current.tagName === 'TEXTAREA' ||
-        current.tagName === 'SELECT' ||
-        current.classList.contains('v-field') ||
-        current.closest('.v-input') ||
-        current.closest('.v-select') ||
-        current.closest('.v-combobox')
-      ) {
-        const enterDown = new KeyboardEvent('keydown', {
-          key: 'Enter',
-          code: 'Enter',
-          bubbles: true,
-          cancelable: true,
-        })
-        const enterUp = new KeyboardEvent('keyup', {
-          key: 'Enter',
-          code: 'Enter',
-          bubbles: true,
-          cancelable: true,
-        })
-        current.dispatchEvent(enterDown)
-        current.dispatchEvent(enterUp)
-        const field = current.closest('.v-field') as HTMLElement
-        if (field && field !== current) field.click()
+    const isFieldOrInput =
+      current.tagName === 'INPUT' ||
+      current.tagName === 'TEXTAREA' ||
+      current.tagName === 'SELECT' ||
+      current.classList.contains('v-field') ||
+      !!current.closest('.v-select') ||
+      !!current.closest('.v-combobox')
 
-        const input =
-          current.tagName === 'INPUT' || current.tagName === 'TEXTAREA'
-            ? (current as HTMLInputElement)
-            : current.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea')
-        if (input) {
-          input.focus()
-          input.select?.()
-          if (autoOpenKeyboard.value) {
-            try {
-              window.open('steam://open/keyboard', 'browser')
-            } catch {}
-          }
+    if (isFieldOrInput) {
+      const input =
+        current.tagName === 'INPUT' || current.tagName === 'TEXTAREA'
+          ? (current as HTMLInputElement | HTMLTextAreaElement)
+          : current.querySelector<HTMLInputElement | HTMLTextAreaElement>('input, textarea')
+      const field = current.classList.contains('v-field')
+        ? current
+        : (current.closest('.v-field') as HTMLElement | null)
+      if (field) {
+        field.click()
+      } else {
+        current.click()
+      }
+      if (input && !input.readOnly && !input.disabled) {
+        input.focus()
+        input.select?.()
+        // In Big Picture Mode, AppBigPictureView handles virtual keyboard opening via focusin.
+        // Only fall back to steam://open/keyboard in desktop mode when autoOpenKeyboard is enabled.
+        if (autoOpenKeyboard.value && !document.querySelector('.bp-container')) {
+          try {
+            window.open('steam://open/keyboard', 'browser')
+          } catch {}
         }
       }
+      return
     }
+
+    // Single native click — never dispatch a second synthetic MouseEvent('click').
+    current.click()
   }
 
   function handleMainView(buttons: readonly GamepadButton[], axes: readonly number[], now: number) {
@@ -1107,8 +1237,8 @@ const useGamepadCore = createGlobalState(() => {
 
     // B -> back / close.
     if (justPressed(buttons, GamepadButtonIndex.B)) {
-      const activeDialog = document.querySelector('.v-dialog')
-      if (activeDialog) {
+      const activeOverlays = getVisibleActiveOverlays()
+      if (activeOverlays.length > 0) {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       } else {
         actions!.back()
@@ -1156,15 +1286,44 @@ const useGamepadCore = createGlobalState(() => {
     axes: readonly number[],
     now: number,
   ) {
+    const explicitRoot = ctx.root?.() ?? null
+    const hasTopOverlay = !explicitRoot && getVisibleActiveOverlays().length > 0
+
     if (justPressed(buttons, GamepadButtonIndex.A)) {
       if (ctx.onConfirm) ctx.onConfirm()
-      else activateFocused()
+      else activateFocused(explicitRoot)
       return
     }
     if (justPressed(buttons, GamepadButtonIndex.B)) {
       if (ctx.onCancel) ctx.onCancel()
-      else actions?.back()
+      else if (hasTopOverlay) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      } else {
+        actions?.back()
+      }
       return
+    }
+    if (justPressed(buttons, GamepadButtonIndex.X)) {
+      if (ctx.onActionX) {
+        ctx.onActionX()
+        return
+      }
+      const action = topGamepadAction('X')
+      if (action) {
+        action.handler()
+        return
+      }
+    }
+    if (justPressed(buttons, GamepadButtonIndex.Y)) {
+      if (ctx.onActionY) {
+        ctx.onActionY()
+        return
+      }
+      const action = topGamepadAction('Y')
+      if (action) {
+        action.handler()
+        return
+      }
     }
     if (justPressed(buttons, GamepadButtonIndex.Start) && ctx.onMenu) {
       ctx.onMenu()
@@ -1206,8 +1365,34 @@ const useGamepadCore = createGlobalState(() => {
     else if (pressed(buttons, GamepadButtonIndex.DpadRight) || stickX > 0.5) dir = 'right'
     if (dir && now - lastInputTime > COOLDOWN_MS) {
       if (ctx.onNavigate) ctx.onNavigate(dir)
-      else moveFocus(dir, ctx.root?.() ?? null)
+      else moveFocus(dir, explicitRoot)
       lastInputTime = now
+    }
+
+    // Right stick -> continuous vertical scrolling inside the active context/overlay.
+    const rStickY = axes[3] ?? 0
+    if (Math.abs(rStickY) > 0.2) {
+      const activeOverlays = getVisibleActiveOverlays()
+      const scrollRoot =
+        explicitRoot ?? (activeOverlays.length > 0 ? activeOverlays[activeOverlays.length - 1] : null)
+      if (scrollRoot) {
+        // Scroll the largest scrollable region inside the active overlay/root.
+        const scrollables = Array.from(scrollRoot.querySelectorAll<HTMLElement>('*')).filter(
+          (node) => {
+            if (node.scrollHeight <= node.clientHeight + 1) return false
+            const oy = window.getComputedStyle(node).overflowY
+            return oy === 'auto' || oy === 'scroll'
+          },
+        )
+        const target =
+          scrollables.sort((a, b) => b.clientHeight - a.clientHeight)[0] ??
+          (scrollRoot.scrollHeight > scrollRoot.clientHeight + 1 ? scrollRoot : null)
+        if (target) {
+          target.scrollBy({ top: rStickY * SCROLL_SPEED, behavior: 'instant' })
+        }
+      } else {
+        scrollFocusedRegion(rStickY * SCROLL_SPEED)
+      }
     }
   }
 
@@ -1232,14 +1417,31 @@ const useGamepadCore = createGlobalState(() => {
     const axes = active.axes
     if (prevButtons.length === 0) prevButtons = new Array(buttons.length).fill(false)
 
+    const ctx = activeContext()
+
+    // When disabled, only allow explicitly opted-in onboarding contexts (and open onboarding
+    // only when no other modal context is already active).
+    if (!enabled.value) {
+      if (ctx?.allowWhenDisabled) {
+        handleContext(ctx, buttons, axes, now)
+      } else if (!ctx && !promptDismissed.value && onEnablePrompt) {
+        if (buttons.some((button, i) => button.pressed && !prevButtons[i])) {
+          onEnablePrompt()
+        }
+      }
+      syncPreviousButtons(buttons)
+      return
+    }
+
     // Steam's on-screen keyboard shares the controller with the launcher.
-    // Do not let its navigation move focus, scroll, or activate launcher UI.
-    if (isTextEntryFocused()) {
+    // Do not let its navigation move focus, scroll, or activate launcher UI,
+    // except for contexts that explicitly manage their own input (e.g. Quick Menu).
+    if (isTextEntryFocused() && !ctx?.onNavigate) {
       if (justPressed(buttons, GamepadButtonIndex.B)) {
-        const active = document.activeElement as HTMLElement | null
-        if (active) {
-          active.blur?.()
-          const input = active.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        const activeEl = document.activeElement as HTMLElement | null
+        if (activeEl) {
+          activeEl.blur?.()
+          const input = activeEl.querySelector<HTMLInputElement | HTMLTextAreaElement>(
             'input, textarea',
           )
           input?.blur?.()
@@ -1258,18 +1460,20 @@ const useGamepadCore = createGlobalState(() => {
       (justPressed(buttons, GamepadButtonIndex.R3) && pressed(buttons, GamepadButtonIndex.L3))
     ) {
       window.dispatchEvent(new CustomEvent('gamepad-force-kill'))
-      vibrateGamepad({ duration: 300, strongMagnitude: 0.8, weakMagnitude: 0.8 })
+      void vibrateGamepad({
+        duration: 300,
+        strongMagnitude: 0.8,
+        weakMagnitude: 0.8,
+        gamepadIndex: active.index,
+      })
+      // Consume the chord so it never falls through into normal B / L3 / R3 handling.
+      syncPreviousButtons(buttons)
+      return
     }
 
-    // Prompt to enable when a button is pressed and we are not active yet.
-    if (!enabled.value && !promptDismissed.value && onEnablePrompt) {
-      if (buttons.some((button) => button.pressed)) onEnablePrompt()
-    }
-
-    const ctx = activeContext()
     if (ctx) {
       handleContext(ctx, buttons, axes, now)
-    } else if (enabled.value && actions) {
+    } else if (actions) {
       handleMainView(buttons, axes, now)
     }
 
@@ -1283,23 +1487,25 @@ const useGamepadCore = createGlobalState(() => {
     // A fresh controller re-opens the enable prompt for this session.
     promptDismissed.value = false
     const pad = gamepads.value.find((g) => g.index === index)
-    if (pad && !isVirtualGamepad(pad.id)) {
+    if (pad && isRealGamepad(pad)) {
       preferredIndex.value = index
       hasEverConnectedGamepad.value = true
-    } else if (preferredIndex.value === null) {
-      preferredIndex.value = index
     }
   })
   onDisconnected((index) => {
     if (preferredIndex.value === index) preferredIndex.value = null
+    if (optedInVirtualIndex.value === index) optedInVirtualIndex.value = null
     prevButtons = []
     // vueuse leaves its loop running after a disconnect; pause it ourselves
     // when nothing is left to poll so idle users pay no per-frame cost.
     if (gamepads.value.length === 0) pause()
   })
 
+  const activeIndex = computed(() => activeGamepad.value?.index ?? null)
+
   return {
     isActive,
+    activeIndex,
     enabled,
     autoEnable,
     autoOpenKeyboard,

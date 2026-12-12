@@ -105,15 +105,6 @@ const feedbackChannels = computed(() => [
     buttonText: t('feedback.githubOpenIssue'),
   },
   {
-    title: t('feedback.reddit'),
-    description: t('feedback.redditDescription'),
-    icon: 'xmcl:reddit',
-    color: 'deep-orange darken-1',
-    link: 'https://www.reddit.com/r/XMCL/',
-    target: 'browser',
-    buttonText: t('feedback.discordJoin'),
-  },
-  {
     title: t('feedback.qq'),
     description: t('feedback.qqDescription', { number: 858391850 }),
     icon: 'chat',

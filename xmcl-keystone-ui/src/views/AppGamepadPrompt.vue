@@ -8,7 +8,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, provide, watch } from 'vue'
+import { computed, onUnmounted, provide, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useGamepad, kGamepad } from '@/composables/gamepad'
 import { useCommandPaletteVisible } from '@/composables/commandPalette'
@@ -33,7 +33,8 @@ function navigateTab(direction: 'prev' | 'next') {
   let idx = ROUTES.indexOf(currentPath)
   if (idx === -1) {
     idx = ROUTES.findIndex((r) => r !== '/' && currentPath.startsWith(r))
-    if (idx === -1) idx = 0
+    // Routes that aren't under /me, /store, or /setting are Home children (e.g. /mods, /save).
+    if (idx === -1) idx = ROUTES.indexOf('/')
   }
   idx = direction === 'next' ? (idx + 1) % ROUTES.length : (idx - 1 + ROUTES.length) % ROUTES.length
   router.push(ROUTES[idx])
@@ -63,4 +64,8 @@ watch(
   },
   { immediate: true },
 )
+
+onUnmounted(() => {
+  document.documentElement.classList.remove('gamepad-active')
+})
 </script>

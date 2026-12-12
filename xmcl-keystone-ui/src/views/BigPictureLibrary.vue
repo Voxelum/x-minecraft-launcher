@@ -4,11 +4,22 @@
     <div v-if="backdropUrl" class="bp-backdrop">
       <transition name="fade-transition">
         <div :key="backdropUrl" class="bp-backdrop-inner">
+          <video
+            v-if="isVideoBackdrop"
+            :src="backdropUrl"
+            class="bp-backdrop-ambient"
+            autoplay
+            loop
+            muted
+            playsinline
+          />
           <img
+            v-else
             :src="backdropUrl"
             class="bp-backdrop-ambient"
             :class="{ 'bp-backdrop-ambient--icon': isIconBackdrop }"
-            alt="Backdrop Ambient"
+            alt=""
+            @error="backdropLoadFailed = true"
           >
         </div>
       </transition>
@@ -23,7 +34,7 @@
           <img
             :src="heroFavicon"
             class="bp-hero-icon"
-            alt="Instance Icon"
+            alt=""
           >
         </div>
 
@@ -37,7 +48,7 @@
             <template v-if="isBedrockInstance">
               <span class="bp-chip bp-chip--primary">
                 <v-icon size="16">view_in_ar</v-icon>
-                Minecraft Bedrock Edition
+                {{ t('instances.editionBedrock') }}
               </span>
               <span v-if="!bedrockSupported" class="bp-chip text-warning">
                 <v-icon size="16">warning</v-icon>
@@ -56,11 +67,11 @@
             <!-- Java Edition Chips -->
             <template v-else>
               <span v-if="currentInstance.runtime.minecraft" class="bp-chip bp-chip--primary">
-                <img :src="BuiltinImages.minecraft" class="w-4 h-4 object-contain inline-block mr-1" alt="MC" />
+                <img :src="BuiltinImages.minecraft" class="w-4 h-4 object-contain inline-block mr-1" alt="" />
                 Minecraft {{ currentInstance.runtime.minecraft }}
               </span>
               <span v-if="modLoaderBadge" class="bp-chip">
-                <img v-if="modLoaderImage" :src="modLoaderImage" class="w-4 h-4 object-contain inline-block mr-1" alt="Loader" />
+                <img v-if="modLoaderImage" :src="modLoaderImage" class="w-4 h-4 object-contain inline-block mr-1" alt="" />
                 <v-icon v-else size="16">extension</v-icon>
                 {{ modLoaderBadge }}
               </span>
@@ -99,7 +110,7 @@
                 data-gamepad-focusable
                 @click="onInstallBedrock"
               >
-                <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+                <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
                 <v-progress-circular
                   v-if="bedrockInstalling"
                   indeterminate
@@ -116,11 +127,12 @@
                 <button
                   type="button"
                   class="bp-play-btn bp-play-btn--stop"
+                  :disabled="stoppingGame"
                   tabindex="0"
                   data-gamepad-focusable
                   @click="onStopGame(false)"
                 >
-                  <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+                  <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
                   <v-icon size="24">stop</v-icon>
                   <span>{{ t('bigPicture.stopGame') }}</span>
                 </button>
@@ -128,6 +140,7 @@
                 <button
                   type="button"
                   class="bp-sec-btn bp-sec-btn--kill"
+                  :disabled="stoppingGame"
                   tabindex="0"
                   data-gamepad-focusable
                   :title="t('bigPicture.forceKillHint')"
@@ -147,7 +160,7 @@
                 data-gamepad-focusable
                 @click="onCancelLaunch"
               >
-                <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+                <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
                 <v-progress-circular
                   indeterminate
                   size="20"
@@ -157,18 +170,24 @@
                 <span>{{ t('launch.cancel') }}</span>
               </button>
 
-              <!-- Large Play Button -->
+              <!-- Large Play Button (reflects actual launch facade state when busy/installing) -->
               <button
                 v-else
-                ref="playButtonRef"
                 type="button"
                 class="bp-play-btn"
                 tabindex="0"
                 data-gamepad-focusable
                 @click="onPlayClick"
               >
-                <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
-                <v-icon size="24">play_arrow</v-icon>
+                <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+                <v-progress-circular
+                  v-if="launchButtonLoading"
+                  indeterminate
+                  size="20"
+                  width="3"
+                  color="white"
+                />
+                <v-icon v-else size="24">{{ launchButtonIcon || 'play_arrow' }}</v-icon>
                 <span>{{ playButtonText }}</span>
               </button>
 
@@ -180,7 +199,7 @@
                 data-gamepad-focusable
                 @click="onOpenSettings"
               >
-                <span v-if="gamepadConnected" class="bp-glyph bp-glyph--x">{{ buttonXLabel }}</span>
+                <span v-if="gamepadActive" class="bp-glyph bp-glyph--x">{{ buttonXLabel }}</span>
                 <v-icon size="20">settings</v-icon>
                 <span>{{ t('bigPicture.instanceSettings') }}</span>
               </button>
@@ -193,7 +212,7 @@
                 data-gamepad-focusable
                 @click="onOpenFolder"
               >
-                <span v-if="gamepadConnected" class="bp-glyph bp-glyph--y">{{ buttonYLabel }}</span>
+                <span v-if="gamepadActive" class="bp-glyph bp-glyph--y">{{ buttonYLabel }}</span>
                 <v-icon size="20">folder_open</v-icon>
                 <span>{{ t('bigPicture.openFolder') }}</span>
               </button>
@@ -204,7 +223,7 @@
                 class="bp-sec-btn"
                 tabindex="0"
                 data-gamepad-focusable
-                @click="backgroundDialog = true"
+                @click="emit('open-background')"
               >
                 <v-icon size="20">wallpaper</v-icon>
                 <span>{{ t('bigPicture.changeBackground') }}</span>
@@ -217,7 +236,7 @@
                 tabindex="0"
                 data-gamepad-focusable
                 :title="t('instance.delete')"
-                @click="deleteConfirmDialog = true"
+                @click="openDeleteConfirm"
               >
                 <v-icon size="20" color="error">delete</v-icon>
                 <span>{{ t('instance.delete') }}</span>
@@ -232,7 +251,7 @@
                 class="bp-content-btn"
                 tabindex="0"
                 data-gamepad-focusable
-                @click="modsDrawer = true"
+                @click="emit('open-mods')"
               >
                 <v-icon size="18">extension</v-icon>
                 <span>{{ t('mod.name', 2) }}</span>
@@ -306,7 +325,7 @@
             data-gamepad-focusable
             @click="openAddInstance()"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a !text-xs">{{ buttonALabel }}</span>
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--a !text-xs">{{ buttonALabel }}</span>
             <v-icon size="24">add_circle</v-icon>
             <span>{{ t('bigPicture.addInstance') }}</span>
           </button>
@@ -316,7 +335,7 @@
             class="bp-sec-btn !px-6 !py-3.5 !h-14 font-bold text-base flex items-center gap-2.5 rounded-2xl"
             tabindex="0"
             data-gamepad-focusable
-            @click="$emit('browse-market')"
+            @click="emit('browse-market')"
           >
             <v-icon size="22" color="primary">storefront</v-icon>
             <span>{{ t('bigPicture.discover') }}</span>
@@ -328,13 +347,13 @@
     <!-- Horizontal Shelf / Carousel of Instances -->
     <div class="bp-shelf relative z-10 mx-8 mb-1 mt-1">
       <div class="bp-shelf-header">
-        <div class="flex items-center gap-3 flex-wrap">
-          <span class="bp-shelf-title">
+        <div class="flex items-center gap-3 min-w-0 w-full">
+          <span class="bp-shelf-title shrink-0">
             {{ t('bigPicture.recentInstances') }} ({{ displayInstances.length }})
           </span>
 
-          <!-- Folder filter tabs -->
-          <div v-if="folderTabs.length > 0" class="bp-folder-tabs">
+          <!-- Folder filter tabs + Create Folder (always available when an instance exists) -->
+          <div v-if="folderTabs.length > 0 || currentInstance" class="bp-folder-tabs">
             <button
               v-for="folder in folderTabs"
               :key="folder.id"
@@ -355,6 +374,7 @@
 
             <!-- Create Folder Button -->
             <button
+              v-if="currentInstance"
               type="button"
               class="bp-folder-tab bp-folder-tab--add"
               tabindex="0"
@@ -370,7 +390,13 @@
         </div>
       </div>
 
-      <div ref="carouselRef" class="bp-carousel" role="region" aria-label="Instances Shelf" @wheel="onCarouselWheel">
+      <div
+        ref="carouselRef"
+        class="bp-carousel"
+        role="region"
+        :aria-label="t('bigPicture.recentInstances')"
+        @wheel="onCarouselWheel"
+      >
         <div
           v-for="(inst, idx) in displayInstances"
           :id="'bp-card-' + idx"
@@ -384,9 +410,9 @@
           role="button"
           tabindex="0"
           data-gamepad-focusable
-          :aria-label="inst.name || 'Instance'"
-          @click="selectInstance(inst.path)"
-          @keydown.enter.prevent="onCardEnter(inst.path)"
+          :aria-label="inst.name || t('instance.name')"
+          @click="onCardActivate(inst.path)"
+          @keydown.enter.prevent="onCardActivate(inst.path)"
           @keydown.space.prevent="selectInstance(inst.path)"
           @focus="selectInstance(inst.path)"
         >
@@ -394,7 +420,7 @@
             <img
               :src="getCardIcon(inst)"
               class="bp-card-image"
-              alt="Icon"
+              alt=""
               loading="lazy"
             >
             <div v-if="isRunning(inst.path)" class="bp-card-status-badge bp-card-status-badge--running">
@@ -411,8 +437,10 @@
               {{ inst.name || 'Minecraft' }}
             </div>
             <div class="bp-card-meta flex items-center justify-between">
-              <span v-if="inst.edition === 'bedrock'" class="text-primary font-bold">Bedrock</span>
-              <span v-else>{{ inst.runtime.minecraft ? `MC ${inst.runtime.minecraft}` : 'Default' }}</span>
+              <span v-if="inst.edition === 'bedrock'" class="text-primary font-bold">
+                {{ t('instances.editionBedrock') }}
+              </span>
+              <span v-else>{{ inst.runtime.minecraft ? `MC ${inst.runtime.minecraft}` : t('bigPicture.defaultVersion') }}</span>
               <span
                 v-if="getInstanceFolder(inst.path)"
                 class="bp-card-folder-badge"
@@ -447,35 +475,17 @@
       </div>
     </div>
 
-    <!-- Drawers & Dialogs -->
-    <BigPictureModsDrawer
-      v-model="modsDrawer"
-      @browse-market="$emit('browse-market', 'mod')"
-    />
+    <!-- Library-only Drawers -->
     <BigPictureShadersDrawer
       v-model="shadersDrawer"
-      @browse-market="$emit('browse-market', 'shader')"
+      @browse-market="emit('browse-market', 'shader')"
     />
     <BigPictureSavesDrawer
       v-model="savesDrawer"
-      @browse-market="$emit('browse-market', 'datapack')"
+      @browse-market="emit('browse-market', 'datapack')"
     />
     <BigPictureBlueprintsDrawer
       v-model="blueprintsDrawer"
-      @browse-market="$emit('browse-market', 'blueprint')"
-    />
-    <BigPictureBackgroundDialog
-      v-model="backgroundDialog"
-      :instance-path="selectedPath"
-      :instance-name="heroName"
-      @change="onBgConfigChange"
-    />
-    <BigPictureInstanceSettingsDialog
-      v-model="instanceSettingsDialog"
-      :instance-name="heroName"
-    />
-    <BigPictureAddInstanceDialog
-      v-model="addInstanceDialog"
     />
 
     <!-- Create Folder Dialog -->
@@ -506,11 +516,14 @@
 
         <div class="flex flex-col gap-2">
           <span class="text-xs font-semibold text-white/70">{{ t('bigPicture.folderColor') }}</span>
-          <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap" role="radiogroup" :aria-label="t('bigPicture.folderColor')">
             <button
               v-for="color in folderColorPresets"
               :key="color"
               type="button"
+              role="radio"
+              :aria-checked="newFolderColor === color"
+              :aria-label="`${t('bigPicture.folderColor')} ${color}`"
               class="w-8 h-8 rounded-full border-2 transition-transform cursor-pointer"
               :class="newFolderColor === color ? 'border-white scale-110 shadow-lg' : 'border-transparent hover:scale-105'"
               :style="{ backgroundColor: color }"
@@ -527,7 +540,7 @@
             data-gamepad-focusable
             @click="createFolderDialog = false"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b">{{ buttonBLabel }}</span>
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--b">{{ buttonBLabel }}</span>
             <span>{{ t('shared.cancel') }}</span>
           </button>
           <button
@@ -537,14 +550,14 @@
             data-gamepad-focusable
             @click="onConfirmCreateFolder"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
             <span>{{ t('create') }}</span>
           </button>
         </div>
       </div>
     </v-dialog>
 
-    <!-- Delete Instance Confirmation Dialog -->
+    <!-- Delete Instance Confirmation Dialog (bound to snapshotted target) -->
     <v-dialog v-model="deleteConfirmDialog" max-width="480">
       <div class="bp-subpage-card !m-0 !p-6 flex flex-col gap-4">
         <div class="flex items-center gap-3">
@@ -553,33 +566,35 @@
           </div>
           <div>
             <h3 class="text-xl font-bold text-white">{{ t('instance.delete') }}</h3>
-            <div class="text-xs text-white/50">{{ heroName }}</div>
+            <div class="text-xs text-white/50">{{ pendingDeleteTarget?.name }}</div>
           </div>
         </div>
         <p class="text-sm text-white/70">
-          {{ isBedrockInstance ? t('instance.deleteHintBedrock') : t('instance.deleteHint') }}
+          {{ pendingDeleteTarget?.isBedrock ? t('instance.deleteHintBedrock') : t('instance.deleteHint') }}
         </p>
         <div class="bg-white/5 p-3 rounded-xl border border-[var(--color-border)]">
-          <div class="font-bold text-white">{{ heroName }}</div>
-          <div class="text-xs text-white/40 font-mono truncate">{{ selectedPath }}</div>
+          <div class="font-bold text-white">{{ pendingDeleteTarget?.name }}</div>
+          <div class="text-xs text-white/40 font-mono truncate">{{ pendingDeleteTarget?.path }}</div>
         </div>
         <div class="flex items-center justify-end gap-3 pt-2">
           <button
             type="button"
             class="bp-sec-btn !px-5 !py-2.5"
+            :disabled="deletingInstance"
             data-gamepad-focusable
             @click="deleteConfirmDialog = false"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b">{{ buttonBLabel }}</span>
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--b">{{ buttonBLabel }}</span>
             <span>{{ t('shared.cancel') }}</span>
           </button>
           <button
             type="button"
             class="bp-play-btn !bg-red-600 hover:!bg-red-500 !px-6 !py-2.5 font-bold"
+            :disabled="deletingInstance"
             data-gamepad-focusable
             @click="confirmDeleteInstance"
           >
-            <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+            <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
             <v-icon size="18">delete</v-icon>
             <span>{{ t('delete.yes') }}</span>
           </button>
@@ -591,27 +606,23 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import BigPictureModsDrawer from './BigPictureModsDrawer.vue'
 import BigPictureShadersDrawer from './BigPictureShadersDrawer.vue'
 import BigPictureSavesDrawer from './BigPictureSavesDrawer.vue'
 import BigPictureBlueprintsDrawer from './BigPictureBlueprintsDrawer.vue'
-import BigPictureBackgroundDialog, { type BigPictureBgConfig } from './BigPictureBackgroundDialog.vue'
-import BigPictureInstanceSettingsDialog from './BigPictureInstanceSettingsDialog.vue'
-import BigPictureAddInstanceDialog from './BigPictureAddInstanceDialog.vue'
+import type { BigPictureBgConfig } from './BigPictureBackgroundDialog.vue'
+import type { BigPictureMarketCategory } from './BigPictureMarket.vue'
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
 import { kInstanceTheme } from '@/composables/instanceTheme'
+import { kTheme } from '@/composables/theme'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { useInstanceScreenshots } from '@/composables/screenshot'
 import { useHasMinecraftLicense } from '@/composables/minecraftLicense'
 import { useNotifier } from '@/composables/notifier'
 import { kLaunchButton } from '@/composables/launchButton'
-import { useDialog } from '@/composables/dialog'
-import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
 import { useGamepad } from '@/composables/gamepad'
-import { useInstanceGroup, useInstanceGroupOps } from '@/composables/instanceGroup'
+import { useInstanceGroupOps } from '@/composables/instanceGroup'
 import { useService } from '@/composables/service'
 import { getInstanceIcon } from '@/util/favicon'
 import { scrollHorizontallyOnWheel } from '@/util/scrollHorizontallyOnWheel'
@@ -620,21 +631,31 @@ import { BuiltinImages } from '@/constant'
 import { BaseServiceKey, LaunchServiceKey, BedrockServiceKey, InstanceServiceKey, type BedrockInstallation } from '@xmcl/runtime-api'
 import type { Instance } from '@xmcl/instance'
 
+const props = withDefaults(
+  defineProps<{
+    bgConfigVersion?: number
+  }>(),
+  {
+    bgConfigVersion: 0,
+  },
+)
+
 const emit = defineEmits<{
-  (e: 'browse-market', category?: string): void
+  (e: 'browse-market', category?: BigPictureMarketCategory): void
+  (e: 'open-mods'): void
+  (e: 'open-instance-settings'): void
+  (e: 'open-add-instance'): void
+  (e: 'open-background'): void
 }>()
 
-const modsDrawer = ref(false)
 const shadersDrawer = ref(false)
 const savesDrawer = ref(false)
 const blueprintsDrawer = ref(false)
-const backgroundDialog = ref(false)
-const instanceSettingsDialog = ref(false)
 
 const { t } = useI18n()
-const router = useRouter()
 const { notify } = useNotifier()
 const { hasMinecraftLicense } = useHasMinecraftLicense()
+const { isDark } = injection(kTheme)
 const {
   isSupported: isBedrockSupported,
   getInstallation: getBedrockInstallation,
@@ -663,26 +684,32 @@ async function refreshBedrockStatus() {
 }
 
 onMounted(() => {
-  refreshBedrockStatus()
+  void refreshBedrockStatus()
 })
 
 const { instances } = injection(kInstances)
 const { path: selectedPath, select } = injection(kInstance)
 const { isLaunching, isRunning } = injection(kInstanceLaunchCoordinator)
-const { onClick: onLaunchClick } = injection(kLaunchButton)
-const { kill: killJavaLaunch, abort: abortJavaLaunch } = injection(kInstanceLaunch)
+const {
+  onClick: onLaunchClick,
+  text: launchButtonFacadeText,
+  icon: launchButtonIcon,
+  loading: launchButtonLoading,
+} = injection(kLaunchButton)
+const { abort: abortJavaLaunch } = injection(kInstanceLaunch)
 const { getGameProcesses, kill: killProcess } = useService(LaunchServiceKey)
 const { killGame: killBedrockGame } = useService(BedrockServiceKey)
 
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 const buttonXLabel = gamepad.buttonX
 const buttonYLabel = gamepad.buttonY
 
-const addInstanceDialog = ref(false)
-const openAddInstance = () => { addInstanceDialog.value = true }
+const openAddInstance = () => {
+  emit('open-add-instance')
+}
 const { openDirectory } = useService(BaseServiceKey)
 
 const currentInstance = computed(() => instances.value.find((i) => i.path === selectedPath.value))
@@ -700,24 +727,40 @@ const heroFavicon = computed(() => {
 const { instanceTheme } = injection(kInstanceTheme)
 const { urls: screenshotUrls } = useInstanceScreenshots(selectedPath)
 
+const VALID_BG_MODES = new Set<BigPictureBgConfig['mode']>([
+  'auto',
+  'theme',
+  'screenshots',
+  'icon',
+  'custom',
+])
+
 function getBgConfig(path: string): BigPictureBgConfig {
   if (!path) return { mode: 'auto' }
   try {
     const raw = localStorage.getItem(`xmcl:bp:bg:${path}`)
-    if (raw) return JSON.parse(raw)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (parsed && typeof parsed === 'object' && VALID_BG_MODES.has(parsed.mode)) {
+        return {
+          mode: parsed.mode,
+          selectedScreenshot:
+            typeof parsed.selectedScreenshot === 'string' ? parsed.selectedScreenshot : undefined,
+          customUrl: typeof parsed.customUrl === 'string' ? parsed.customUrl : undefined,
+        }
+      }
+    }
   } catch {}
   return { mode: 'auto' }
 }
 
 const bgConfig = ref<BigPictureBgConfig>(getBgConfig(selectedPath.value))
+const backdropLoadFailed = ref(false)
 
-watch(selectedPath, (newPath) => {
+watch([selectedPath, () => props.bgConfigVersion], ([newPath]) => {
   bgConfig.value = getBgConfig(newPath)
+  backdropLoadFailed.value = false
 })
-
-function onBgConfigChange(newConfig: BigPictureBgConfig) {
-  bgConfig.value = newConfig
-}
 
 // Screenshot slideshow cycling
 const currentScreenshotIndex = ref(0)
@@ -739,17 +782,24 @@ function stopSlideshow() {
   }
 }
 
-watch(screenshotUrls, () => {
-  currentScreenshotIndex.value = 0
-  startSlideshow()
-}, { immediate: true })
+watch(
+  screenshotUrls,
+  () => {
+    currentScreenshotIndex.value = 0
+    startSlideshow()
+  },
+  { immediate: true },
+)
 
 onUnmounted(() => {
   stopSlideshow()
 })
 
 const activeScreenshotUrl = computed(() => {
-  if (bgConfig.value.selectedScreenshot) {
+  if (
+    bgConfig.value.selectedScreenshot &&
+    screenshotUrls.value.includes(bgConfig.value.selectedScreenshot)
+  ) {
     return bgConfig.value.selectedScreenshot
   }
   if (screenshotUrls.value.length > 0) {
@@ -758,42 +808,61 @@ const activeScreenshotUrl = computed(() => {
   return ''
 })
 
-const backdropUrl = computed(() => {
+const themeBgMedia = computed(() => {
+  const th = instanceTheme.value
+  if (!th) return undefined
+  return isDark.value
+    ? th.backgroundImageDark || th.backgroundImage
+    : th.backgroundImage || th.backgroundImageDark
+})
+
+const rawBackdrop = computed<{ url: string; isVideo: boolean; isIcon: boolean }>(() => {
   const mode = bgConfig.value.mode || 'auto'
-  const customBg = instanceTheme.value?.backgroundImage?.url || instanceTheme.value?.backgroundImageDark?.url
+  const themeMedia = themeBgMedia.value
+  const themeUrl = themeMedia?.url || ''
+  const themeIsVideo = themeMedia?.type === 'video'
 
   if (mode === 'custom' && bgConfig.value.customUrl) {
-    return bgConfig.value.customUrl
+    return { url: bgConfig.value.customUrl, isVideo: false, isIcon: false }
   }
   if (mode === 'screenshots') {
-    return activeScreenshotUrl.value || heroFavicon.value || ''
+    if (activeScreenshotUrl.value) {
+      return { url: activeScreenshotUrl.value, isVideo: false, isIcon: false }
+    }
+    return { url: heroFavicon.value || '', isVideo: false, isIcon: !!heroFavicon.value }
   }
   if (mode === 'icon') {
+    return { url: heroFavicon.value || '', isVideo: false, isIcon: !!heroFavicon.value }
+  }
+  if (mode === 'theme') {
+    if (themeUrl) return { url: themeUrl, isVideo: themeIsVideo, isIcon: false }
+    return { url: heroFavicon.value || '', isVideo: false, isIcon: !!heroFavicon.value }
+  }
+
+  // mode === 'auto'
+  if (themeUrl) return { url: themeUrl, isVideo: themeIsVideo, isIcon: false }
+  if (activeScreenshotUrl.value) {
+    return { url: activeScreenshotUrl.value, isVideo: false, isIcon: false }
+  }
+  return { url: heroFavicon.value || '', isVideo: false, isIcon: !!heroFavicon.value }
+})
+
+const backdropUrl = computed(() => {
+  if (backdropLoadFailed.value && !rawBackdrop.value.isIcon) {
     return heroFavicon.value || ''
   }
-  if (mode === 'theme') {
-    return customBg || heroFavicon.value || ''
-  }
-
-  // mode === 'auto'
-  if (customBg) return customBg
-  if (activeScreenshotUrl.value) return activeScreenshotUrl.value
-  return heroFavicon.value || ''
+  return rawBackdrop.value.url
 })
 
-const isIconBackdrop = computed(() => {
-  const mode = bgConfig.value.mode || 'auto'
-  if (mode === 'icon') return true
-  if (mode === 'custom' && bgConfig.value.customUrl) return false
-  if (mode === 'screenshots') return !activeScreenshotUrl.value && !!heroFavicon.value
-  if (mode === 'theme') {
-    const customBg = instanceTheme.value?.backgroundImage?.url || instanceTheme.value?.backgroundImageDark?.url
-    return !customBg && !!heroFavicon.value
-  }
-  // mode === 'auto'
-  const customBg = instanceTheme.value?.backgroundImage?.url || instanceTheme.value?.backgroundImageDark?.url
-  return !customBg && !activeScreenshotUrl.value && !!heroFavicon.value
-})
+const isVideoBackdrop = computed(() => !backdropLoadFailed.value && rawBackdrop.value.isVideo)
+const isIconBackdrop = computed(() => backdropLoadFailed.value || rawBackdrop.value.isIcon)
+
+watch(
+  () => rawBackdrop.value.url,
+  () => {
+    backdropLoadFailed.value = false
+  },
+)
 
 function getCardIcon(inst: Instance) {
   return getInstanceIcon(inst, undefined)
@@ -824,21 +893,44 @@ const modLoaderImage = computed(() => {
 })
 
 const deleteConfirmDialog = ref(false)
+const deletingInstance = ref(false)
+const pendingDeleteTarget = ref<{ path: string; name: string; isBedrock: boolean } | null>(null)
 const { deleteInstance } = useService(InstanceServiceKey)
 
+function openDeleteConfirm() {
+  if (!currentInstance.value?.path) return
+  pendingDeleteTarget.value = {
+    path: currentInstance.value.path,
+    name: heroName.value,
+    isBedrock: currentInstance.value.edition === 'bedrock',
+  }
+  deleteConfirmDialog.value = true
+}
+
 async function confirmDeleteInstance() {
-  if (!selectedPath.value) return
-  const pathToDelete = selectedPath.value
+  const target = pendingDeleteTarget.value
+  if (!target || deletingInstance.value) return
+  deletingInstance.value = true
   deleteConfirmDialog.value = false
   try {
-    await deleteInstance(pathToDelete)
-    notify({ level: 'success', title: t('instance.delete') + ' successful' })
-    const remaining = instances.value.filter((i) => i.path !== pathToDelete)
-    if (remaining.length > 0) {
-      select(remaining[0].path)
+    await deleteInstance(target.path)
+    notify({ level: 'success', title: t('bigPicture.deleteInstanceSuccess', { name: target.name }) })
+    // Only adjust selection if the deleted instance is still the active selection.
+    if (selectedPath.value === target.path) {
+      const remaining = instances.value.filter((i) => i.path !== target.path)
+      if (remaining.length > 0) {
+        select(remaining[0].path)
+      }
     }
   } catch (e: any) {
-    notify({ level: 'error', title: 'Failed to delete instance', body: e.message })
+    notify({
+      level: 'error',
+      title: t('bigPicture.deleteInstanceFailed'),
+      body: e?.message || String(e),
+    })
+  } finally {
+    deletingInstance.value = false
+    pendingDeleteTarget.value = null
   }
 }
 
@@ -846,6 +938,9 @@ const playButtonText = computed(() => {
   if (!currentInstance.value) return t('bigPicture.play')
   if (isLaunching(currentInstance.value.path)) return t('bigPicture.launching')
   if (isRunning(currentInstance.value.path)) return t('bigPicture.running')
+  if (launchButtonLoading.value && launchButtonFacadeText.value) {
+    return launchButtonFacadeText.value
+  }
   return t('bigPicture.play')
 })
 
@@ -854,8 +949,8 @@ function formatPlaytime(ms: number) {
   const totalMinutes = Math.floor(ms / (60 * 1000))
   const hours = Math.floor(totalMinutes / 60)
   const minutes = totalMinutes % 60
-  if (hours > 0) return `${hours}h ${minutes}m`
-  return `${minutes}m`
+  if (hours > 0) return t('bigPicture.playtimeHoursMinutes', { hours, minutes })
+  return t('bigPicture.playtimeMinutes', { minutes })
 }
 
 function selectInstance(path: string) {
@@ -868,33 +963,60 @@ function onPlayClick() {
   onLaunchClick()
 }
 
+const stoppingGame = ref(false)
 async function onStopGame(force = false) {
-  if (!currentInstance.value) return
+  if (!currentInstance.value || stoppingGame.value) return
   const targetPath = currentInstance.value.path
+  const isBedrockTarget = currentInstance.value.edition === 'bedrock'
+  stoppingGame.value = true
   try {
-    if (currentInstance.value.edition === 'bedrock') {
+    if (isBedrockTarget) {
       await killBedrockGame()
-    } else {
-      const processes = await getGameProcesses().catch(() => [])
-      const matched = processes.filter((p) => p.options.gameDirectory === targetPath)
-      if (matched.length > 0) {
-        for (const p of matched) {
-          await killProcess(p.pid, force).catch(() => {})
-        }
-      } else {
-        await killJavaLaunch('client', force).catch(() => {})
-      }
-      if (force) {
-        abortJavaLaunch()
+      notify({
+        level: force ? 'warning' : 'info',
+        title: force ? t('bigPicture.gameKilled') : t('bigPicture.gameStopped'),
+        body: force ? t('bigPicture.gameKilledBody') : undefined,
+      })
+      return
+    }
+    const processes = await getGameProcesses()
+    const matched = processes.filter(
+      (p) => p.options.gameDirectory === targetPath && p.options.side !== 'server',
+    )
+    let stoppedAny = false
+    let firstError: unknown
+    for (const p of matched) {
+      try {
+        await killProcess(p.pid, force)
+        stoppedAny = true
+      } catch (err) {
+        firstError ??= err
       }
     }
-    notify({
-      level: force ? 'warning' : 'info',
-      title: force ? t('bigPicture.gameKilled') : t('bigPicture.gameStopped'),
-      body: force ? t('bigPicture.gameKilledBody') : undefined,
-    })
+    if (force && selectedPath.value === targetPath && isLaunching(targetPath)) {
+      abortJavaLaunch()
+    }
+    if (stoppedAny) {
+      notify({
+        level: force ? 'warning' : 'info',
+        title: force ? t('bigPicture.gameKilled') : t('bigPicture.gameStopped'),
+        body: force ? t('bigPicture.gameKilledBody') : undefined,
+      })
+    } else if (firstError) {
+      notify({
+        level: 'error',
+        title: t('bigPicture.stopGameFailed'),
+        body: firstError instanceof Error ? firstError.message : String(firstError),
+      })
+    }
   } catch (err: any) {
-    notify({ level: 'error', title: 'Error stopping game', body: err?.message })
+    notify({
+      level: 'error',
+      title: t('bigPicture.stopGameFailed'),
+      body: err?.message || String(err),
+    })
+  } finally {
+    stoppingGame.value = false
   }
 }
 
@@ -906,9 +1028,11 @@ function onCancelLaunch() {
   })
 }
 
-function onCardEnter(path: string) {
+function onCardActivate(path: string) {
   if (selectedPath.value === path) {
-    onPlayClick()
+    if (!isRunning(path) && !isLaunching(path)) {
+      onPlayClick()
+    }
   } else {
     select(path)
   }
@@ -917,6 +1041,7 @@ function onCardEnter(path: string) {
 const isBedrockInstance = computed(() => currentInstance.value?.edition === 'bedrock')
 
 async function onInstallBedrock() {
+  if (bedrockInstalling.value) return
   bedrockInstalling.value = true
   try {
     await installBedrockService()
@@ -928,8 +1053,7 @@ async function onInstallBedrock() {
   }
 }
 
-const { groups } = useInstanceGroup()
-const { createGroup } = useInstanceGroupOps()
+const { groups, createGroup } = useInstanceGroupOps()
 
 const createFolderDialog = ref(false)
 const newFolderName = ref('')
@@ -949,7 +1073,7 @@ function onConfirmCreateFolder() {
     createGroup(currentInstance.value.path, name, newFolderColor.value)
     notify({
       level: 'success',
-      title: `${t('bigPicture.createFolder')}: ${name}`,
+      title: t('bigPicture.folderCreated', { name }),
     })
   }
   createFolderDialog.value = false
@@ -977,7 +1101,9 @@ const folderTabs = computed<FolderTab[]>(() => {
     if (typeof g !== 'string') {
       const paths = g.instances.filter((p) => allList.some((inst) => inst.path === p))
       for (const p of paths) groupedPaths.add(p)
-      const folderName = g.name?.trim() ? g.name : `${t('bigPicture.folder')} ${folderIdx++}`
+      const folderName = g.name?.trim()
+        ? g.name
+        : t('bigPicture.folderNumbered', { number: folderIdx++ })
       namedFolders.push({
         id: g.id,
         name: folderName,
@@ -1062,7 +1188,9 @@ function getInstanceFolder(path: string) {
   let folderIdx = 1
   for (const g of groupsList) {
     if (typeof g !== 'string') {
-      const folderName = g.name?.trim() ? g.name : `${t('bigPicture.folder')} ${folderIdx++}`
+      const folderName = g.name?.trim()
+        ? g.name
+        : t('bigPicture.folderNumbered', { number: folderIdx++ })
       if (g.instances.includes(path)) {
         return {
           name: folderName,
@@ -1080,7 +1208,7 @@ const currentInstanceFolder = computed(() => {
 })
 
 function onOpenSettings() {
-  instanceSettingsDialog.value = true
+  emit('open-instance-settings')
 }
 
 function onOpenFolder() {
@@ -1098,7 +1226,7 @@ function onCarouselWheel(event: WheelEvent) {
 // Auto-scroll selected card into view
 watch(selectedPath, (newPath) => {
   if (currentInstance.value?.edition === 'bedrock') {
-    refreshBedrockStatus()
+    void refreshBedrockStatus()
   }
   if (!newPath || !carouselRef.value) return
   const idx = displayInstances.value.findIndex((i) => i.path === newPath)

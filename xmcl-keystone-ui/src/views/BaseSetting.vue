@@ -128,6 +128,15 @@
 </template>
 
 <script lang="ts" setup>
+const props = withDefaults(
+  defineProps<{
+    embedded?: boolean
+  }>(),
+  {
+    embedded: false,
+  },
+)
+
 import { useAutoSaveLoad } from '@/composables'
 import { useBeforeLeave } from '@/composables/beforeLeave'
 import { useDialog } from '@/composables/dialog'
@@ -229,22 +238,37 @@ async function onSkipUpgrade() {
 }
 
 const targetQuery = useQuery('target')
+const localTarget = ref('')
+const effectiveTarget = computed({
+  get: () => (props.embedded ? localTarget.value : targetQuery.value),
+  set: (v: string) => {
+    if (props.embedded) {
+      localTarget.value = v
+    } else {
+      targetQuery.value = v
+    }
+  },
+})
 const latestBoundModrinthProject = useLatestBoundModrinthProject()
 const boundModrinthProjectId = computed(() => modpackMetadataContext.modpackMetadata.modrinth.projectId || latestBoundModrinthProject.value?.id || '')
 const sections = computed(() => [
   { value: '', title: t('BaseSettingGeneral.title'), icon: 'settings_heart' },
   ...(!isBedrock.value ? [
     { value: 'modpack', title: t('modpack.name', 1), icon: 'folder_zip' },
-    ...(boundModrinthProjectId.value || targetQuery.value === 'modrinth-project' ? [
+    ...(boundModrinthProjectId.value || effectiveTarget.value === 'modrinth-project' ? [
       { value: 'modrinth-project', title: 'Modrinth', icon: 'xmcl:modrinth' },
     ] : []),
     { value: 'server', title: t('server.launch'), icon: 'dns' },
   ] : []),
   { value: 'appearance', title: t('setting.appearance'), icon: 'invert_colors' },
 ])
-const activeSection = computed(() => targetQuery.value === 'general' ? '' : targetQuery.value || '')
+const activeSection = computed(() => effectiveTarget.value === 'general' ? '' : effectiveTarget.value || '')
 const router = useRouter()
 function navigate(target: string) {
+  if (props.embedded) {
+    localTarget.value = target
+    return
+  }
   if (router.currentRoute.value.query.target === target) {
     return
   }
@@ -255,11 +279,11 @@ function navigate(target: string) {
   }
 }
 
-watch([isBedrock, targetQuery], ([bedrock, target]) => {
+watch([isBedrock, effectiveTarget], ([bedrock, target]) => {
   if (target === 'remote-server') {
-    targetQuery.value = 'server'
+    effectiveTarget.value = 'server'
   } else if (bedrock && (target === 'modpack' || target === 'server')) {
-    targetQuery.value = 'general'
+    effectiveTarget.value = props.embedded ? '' : 'general'
   }
 }, { immediate: true })
 
@@ -269,7 +293,7 @@ function onReset() {
 
 const snackbarColor = ref('black')
 const hasAnimation = ref(false)
-useBeforeLeave(() => {
+function confirmCanLeave(): boolean {
   if (isModified.value) {
     if (edit.data.path !== instance.value.path) {
       edit.load()
@@ -285,6 +309,16 @@ useBeforeLeave(() => {
     return false
   }
   return true
+}
+
+useBeforeLeave(() => {
+  if (props.embedded) return true
+  return confirmCanLeave()
+})
+
+defineExpose({
+  confirmCanLeave,
+  isModified,
 })
 
 // Page compact

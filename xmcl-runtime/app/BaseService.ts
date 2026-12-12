@@ -124,7 +124,8 @@ export class BaseService extends AbstractService implements IBaseService {
         process.env.SteamTenfoot === '1' ||
         Boolean(process.env.GAMESCOPE_WAYLAND_DISPLAY) ||
         Boolean(process.env.XDG_CURRENT_DESKTOP?.toLowerCase().includes('gamescope')) ||
-        (process.platform === 'linux' && os.release().toLowerCase().includes('steamdeck')) ||
+        (process.platform === 'linux' && os.release().toLowerCase().includes('steamdeck')),
+      bigPictureRequested:
         process.argv.includes('--big-picture') ||
         process.argv.includes('--gamepad'),
     }
@@ -235,6 +236,31 @@ export class BaseService extends AbstractService implements IBaseService {
     return this.app.shell.openDirectory(path)
   }
 
+  private spawnDetached(command: string, args: string[]): Promise<boolean> {
+    return new Promise((resolve) => {
+      try {
+        const child = spawn(command, args, { detached: true, stdio: 'ignore' })
+        let settled = false
+        const finish = (ok: boolean) => {
+          if (settled) return
+          settled = true
+          resolve(ok)
+        }
+        child.once('error', (err) => {
+          this.logger.warn(`Failed to launch ${command}: ${err}`)
+          finish(false)
+        })
+        child.once('spawn', () => {
+          child.unref()
+          finish(true)
+        })
+      } catch (err) {
+        this.logger.warn(`Failed to launch ${command}: ${err}`)
+        resolve(false)
+      }
+    })
+  }
+
   /**
    * Show on-screen / virtual keyboard (Steam Deck virtual keyboard or Windows touch keyboard / OSK)
    */
@@ -249,10 +275,9 @@ export class BaseService extends AbstractService implements IBaseService {
       } catch (err) {
         this.logger.warn(`Failed to open steam://open/keyboard: ${err}`)
         if (process.platform === 'linux') {
-          try {
-            spawn('steam', ['-open', 'steam://open/keyboard'], { detached: true, stdio: 'ignore' }).unref()
+          if (await this.spawnDetached('steam', ['-open', 'steam://open/keyboard'])) {
             return true
-          } catch {}
+          }
         }
       }
     }
@@ -261,21 +286,15 @@ export class BaseService extends AbstractService implements IBaseService {
       const commonProgramFiles = process.env.CommonProgramFiles || 'C:\\Program Files\\Common Files'
       const tabTipPath = join(commonProgramFiles, 'microsoft shared', 'ink', 'TabTip.exe')
       if (await pathExists(tabTipPath)) {
-        try {
-          spawn(tabTipPath, [], { detached: true, stdio: 'ignore' }).unref()
+        if (await this.spawnDetached(tabTipPath, [])) {
           return true
-        } catch (err) {
-          this.logger.warn(`Failed to launch TabTip.exe: ${err}`)
         }
       }
 
       const systemRoot = process.env.SystemRoot || 'C:\\Windows'
       const oskPath = join(systemRoot, 'System32', 'osk.exe')
-      try {
-        spawn(oskPath, [], { detached: true, stdio: 'ignore' }).unref()
+      if (await this.spawnDetached(oskPath, [])) {
         return true
-      } catch (err) {
-        this.logger.warn(`Failed to launch osk.exe: ${err}`)
       }
       return false
     }
