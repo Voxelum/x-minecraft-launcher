@@ -1308,6 +1308,7 @@ multiplayer:
   billing: 결제
   billingDescription: 릴레이 액세스, Together Home 플랜 및 결제를 관리합니다.
   billingError: Together 결제를 불러오지 못했습니다. 잠시 후 다시 시도하세요.
+  topUpBelowMinimum: "최소 충전 금액은 $5.00입니다."
   buyTogether: Together 구매
   cancelTogether: 플랜 취소
   checkout: Waffo 결제 열기
@@ -3285,6 +3286,7 @@ dedicatedServer:
   loadError: "전용 서버 목록을 불러오지 못했습니다."
   createError: "전용 서버를 생성하지 못했습니다."
   startError: "전용 서버를 시작하지 못했습니다."
+  startRateLimited: "서버 시작 시도가 너무 많습니다. 몇 분 후에 다시 시도해 주세요."
   stopError: "전용 서버를 중지하지 못했습니다."
   stage:
     idle: "일시 중지됨"
@@ -3402,6 +3404,7 @@ dedicatedServer:
     spectator: "관전"
   downloadWorld: "월드 다운로드"
   downloadWorldError: "월드 다운로드 링크를 생성하지 못했습니다."
+  downloadWorldRateLimited: "월드 다운로드 요청이 너무 많습니다. 몇 분 후에 다시 시도해 주세요."
   resetWorld: "월드 초기화"
   resetWorldConfirmTitle: "서버 월드를 초기화할까요?"
   resetWorldConfirmBody: "\"{name}\"의 보관된 월드 스냅샷이 삭제됩니다. 다음 시작 시 새 월드가 생성됩니다."

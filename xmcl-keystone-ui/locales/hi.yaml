@@ -1452,6 +1452,7 @@ multiplayer:
   billing: बिलिंग
   billingDescription: रिले एक्सेस, अपने Together Home प्लान और भुगतानों को प्रबंधित करें।
   billingError: Together की बिलिंग लोड नहीं की जा सकी। कुछ देर बाद फिर कोशिश करें।
+  topUpBelowMinimum: "न्यूनतम टॉप-अप राशि $5.00 है।"
   buyTogether: Together खरीदें
   cancelTogether: प्लान रद्द करें
   checkout: Waffo चेकआउट खोलें
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "डेडिकेटेड सर्वर लोड करने में विफल।"
   createError: "डेडिकेटेड सर्वर बनाने में विफल।"
   startError: "डेडिकेटेड सर्वर शुरू करने में विफल।"
+  startRateLimited: "सर्वर शुरू करने के बहुत अधिक प्रयास। कृपया कुछ मिनट प्रतीक्षा करें और पुनः प्रयास करें।"
   stopError: "डेडिकेटेड सर्वर बंद करने में विफल।"
   stage:
     idle: "रोका गया"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "दर्शक"
   downloadWorld: "वर्ल्ड डाउनलोड करें"
   downloadWorldError: "वर्ल्ड डाउनलोड लिंक बनाने में विफल।"
+  downloadWorldRateLimited: "वर्ल्ड डाउनलोड के बहुत अधिक अनुरोध। कृपया कुछ मिनट प्रतीक्षा करें और पुनः प्रयास करें।"
   resetWorld: "वर्ल्ड रीसेट करें"
   resetWorldConfirmTitle: "सर्वर वर्ल्ड रीसेट करें?"
   resetWorldConfirmBody: "इससे \"{name}\" का संग्रहीत वर्ल्ड स्नैपशॉट हट जाएगा। अगली बार शुरू होने पर नया वर्ल्ड बनेगा।"

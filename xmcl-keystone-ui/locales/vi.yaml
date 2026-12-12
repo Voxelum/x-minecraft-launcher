@@ -1452,6 +1452,7 @@ multiplayer:
   billing: Thanh toán
   billingDescription: Quản lý quyền truy cập relay, gói Together Home và các khoản thanh toán.
   billingError: Không thể tải thông tin thanh toán Together. Vui lòng thử lại sau ít phút.
+  topUpBelowMinimum: "Số tiền nạp tối thiểu là $5.00."
   buyTogether: Mua Together
   cancelTogether: Hủy gói
   checkout: Mở trang thanh toán Waffo
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "Không thể tải danh sách máy chủ riêng."
   createError: "Không thể tạo máy chủ riêng."
   startError: "Không thể khởi động máy chủ riêng."
+  startRateLimited: "Quá nhiều lần thử khởi động máy chủ. Vui lòng đợi vài phút rồi thử lại."
   stopError: "Không thể dừng máy chủ riêng."
   stage:
     idle: "Đã tạm dừng"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "Khán giả"
   downloadWorld: "Tải xuống thế giới"
   downloadWorldError: "Không thể tạo liên kết tải xuống thế giới."
+  downloadWorldRateLimited: "Quá nhiều yêu cầu tải xuống thế giới. Vui lòng đợi vài phút rồi thử lại."
   resetWorld: "Đặt lại thế giới"
   resetWorldConfirmTitle: "Đặt lại thế giới máy chủ?"
   resetWorldConfirmBody: "Thao tác này sẽ xóa bản sao lưu thế giới đã lưu trữ của \"{name}\". Một thế giới hoàn toàn mới sẽ được tạo ở lần khởi động tiếp theo."

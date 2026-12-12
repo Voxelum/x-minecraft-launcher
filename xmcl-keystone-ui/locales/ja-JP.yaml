@@ -1340,6 +1340,7 @@ multiplayer:
   billing: 請求
   billingDescription: リレーアクセス、Together Home プラン、お支払いを管理します。
   billingError: Together の請求情報を読み込めませんでした。しばらくしてからもう一度お試しください。
+  topUpBelowMinimum: "最低チャージ金額は $5.00 です。"
   buyTogether: Together を購入
   cancelTogether: プランを解約
   checkout: Waffo の決済を開く
@@ -3329,6 +3330,7 @@ dedicatedServer:
   loadError: "専用サーバーの読み込みに失敗しました。"
   createError: "専用サーバーの作成に失敗しました。"
   startError: "専用サーバーの起動に失敗しました。"
+  startRateLimited: "サーバーの起動回数が多すぎます。数分待ってから再試行してください。"
   stopError: "専用サーバーの停止に失敗しました。"
   stage:
     idle: "一時停止中"
@@ -3446,6 +3448,7 @@ dedicatedServer:
     spectator: "スペクテイター"
   downloadWorld: "ワールドをダウンロード"
   downloadWorldError: "ワールドのダウンロードリンク生成に失敗しました。"
+  downloadWorldRateLimited: "ワールドのダウンロード要求が多すぎます。数分待ってから再試行してください。"
   resetWorld: "ワールドをリセット"
   resetWorldConfirmTitle: "サーバーワールドをリセットしますか？"
   resetWorldConfirmBody: "「{name}」の保存済みワールドスナップショットを削除します。次回起動時に新しいワールドが生成されます。"

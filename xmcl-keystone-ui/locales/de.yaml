@@ -1367,6 +1367,7 @@ multiplayer:
   billing: Abrechnung
   billingDescription: Verwalte Relay-Zugriff, deinen Together Home-Tarif und Zahlungen.
   billingError: Die Together-Abrechnung konnte nicht geladen werden. Versuche es gleich noch einmal.
+  topUpBelowMinimum: "Der Mindestaufladebetrag beträgt 5,00 $."
   buyTogether: Together kaufen
   cancelTogether: Tarif kündigen
   checkout: Waffo-Kasse öffnen
@@ -3416,6 +3417,7 @@ dedicatedServer:
   loadError: "Dedizierte Server konnten nicht geladen werden."
   createError: "Dedizierter Server konnte nicht erstellt werden."
   startError: "Dedizierter Server konnte nicht gestartet werden."
+  startRateLimited: "Zu viele Server-Startversuche. Bitte warte einige Minuten, bevor du es erneut versuchst."
   stopError: "Dedizierter Server konnte nicht gestoppt werden."
   stage:
     idle: "Pausiert"
@@ -3533,6 +3535,7 @@ dedicatedServer:
     spectator: "Zuschauer"
   downloadWorld: "Welt herunterladen"
   downloadWorldError: "Download-Link für die Welt konnte nicht erstellt werden."
+  downloadWorldRateLimited: "Zu viele Welt-Download-Anfragen. Bitte warte einige Minuten, bevor du es erneut versuchst."
   resetWorld: "Welt zurücksetzen"
   resetWorldConfirmTitle: "Serverwelt zurücksetzen?"
   resetWorldConfirmBody: "Dadurch wird der archivierte Welt-Snapshot für „{name}“ gelöscht. Beim nächsten Start wird eine neue Welt erstellt."

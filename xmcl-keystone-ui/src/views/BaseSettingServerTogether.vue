@@ -620,7 +620,7 @@
             v-model.number="settingsForm.maxPlayers"
             type="number"
             min="1"
-            max="200"
+            :max="maxPlayersLimit"
             density="compact"
             hide-details
             variant="outlined"
@@ -631,7 +631,7 @@
             v-model.number="settingsForm.viewDistance"
             type="number"
             min="2"
-            max="32"
+            :max="maxViewDistance"
             density="compact"
             hide-details
             variant="outlined"
@@ -1290,6 +1290,20 @@ const gamemodeItems = computed(() => [
   { value: 'spectator', title: t('dedicatedServer.gamemode.spectator') },
 ])
 
+const activeTierLimits = computed(() => {
+  const offer = activeService.value?.offer
+  const tier = offer?.tier
+  if (tier === 'village' || (!tier && (offer?.memoryGiB ?? 0) >= 16)) {
+    return { maxViewDistance: 16, maxPlayersLimit: 40 }
+  }
+  if (tier === 'lodge' || (!tier && (offer?.memoryGiB ?? 0) >= 8)) {
+    return { maxViewDistance: 12, maxPlayersLimit: 20 }
+  }
+  return { maxViewDistance: 10, maxPlayersLimit: 10 }
+})
+const maxViewDistance = computed(() => activeTierLimits.value.maxViewDistance)
+const maxPlayersLimit = computed(() => activeTierLimits.value.maxPlayersLimit)
+
 async function saveInlineSettings() {
   const service = activeService.value
   if (!service) return
@@ -1300,8 +1314,8 @@ async function saveInlineSettings() {
       name: settingsForm.name.trim() || undefined,
       idleAutoStopMinutes: Math.max(0, Math.round(Number(settingsForm.idleAutoStopMinutes) || 0)),
       motd: settingsForm.motd.trim(),
-      maxPlayers: Math.max(1, Math.min(200, Math.round(Number(settingsForm.maxPlayers) || 10))),
-      viewDistance: Math.max(2, Math.min(32, Math.round(Number(settingsForm.viewDistance) || 10))),
+      maxPlayers: Math.max(1, Math.min(maxPlayersLimit.value, Math.round(Number(settingsForm.maxPlayers) || 10))),
+      viewDistance: Math.max(2, Math.min(maxViewDistance.value, Math.round(Number(settingsForm.viewDistance) || 10))),
       difficulty: settingsForm.difficulty,
       gamemode: settingsForm.gamemode,
       onlineMode: settingsForm.onlineMode,
@@ -1345,6 +1359,17 @@ async function confirmResetWorld() {
   } finally {
     resettingWorld.value = false
   }
+}
+
+function formatDedicatedError(err: unknown, fallbackKey: string): string {
+  const msg = getErrorMessage(err)
+  const code = (err as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
+    ?? (err as { code?: string } | undefined)?.code
+    ?? ''
+  const combined = `${code} ${msg}`.toLowerCase()
+  if (combined.includes('dedicated_start_rate_limited')) return t('dedicatedServer.startRateLimited')
+  if (combined.includes('world_download_rate_limited')) return t('dedicatedServer.downloadWorldRateLimited')
+  return msg || t(fallbackKey)
 }
 
 function formatSubdomainError(err: unknown, fallbackKey: string): string {
@@ -1572,7 +1597,7 @@ async function downloadWorld(service: DedicatedRentalServiceRecord) {
     const res = await dedicatedService.getDedicatedRentalWorldDownload(service.serviceId)
     window.open(res.url, '_blank', 'noopener,noreferrer')
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.downloadWorldError')
+    errorMessage.value = formatDedicatedError(err, 'dedicatedServer.downloadWorldError')
   } finally {
     downloading.value = false
   }
@@ -1625,7 +1650,7 @@ async function startActiveServer() {
     )
     await refresh()
   } catch (err) {
-    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.startError')
+    errorMessage.value = formatDedicatedError(err, 'dedicatedServer.startError')
   } finally {
     busy.value = false
   }

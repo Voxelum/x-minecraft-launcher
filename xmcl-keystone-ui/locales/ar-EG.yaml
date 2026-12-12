@@ -1452,6 +1452,7 @@ multiplayer:
   billing: الفوترة
   billingDescription: إدارة الوصول للترحيل، وخطة Together Home، والمدفوعات.
   billingError: مش قادرين نحمّل فواتير Together. جرّب تاني بعد شوية.
+  topUpBelowMinimum: "الحد الأدنى للشحن هو 5.00 دولار."
   buyTogether: اشتري Together
   cancelTogether: إلغاء الخطة
   checkout: افتح الدفع على Waffo
@@ -3279,6 +3280,7 @@ dedicatedServer:
   loadError: "فشل تحميل السيرفرات المخصصة."
   createError: "فشل إنشاء السيرفر المخصص."
   startError: "فشل تشغيل السيرفر المخصص."
+  startRateLimited: "محاولات تشغيل السيرفر كتير أوي. استنى كام دقيقة وجرب تاني."
   stopError: "فشل إيقاف السيرفر المخصص."
   stage:
     idle: "متوقف مؤقتاً"
@@ -3396,6 +3398,7 @@ dedicatedServer:
     spectator: "المشاهد"
   downloadWorld: "تحميل العالم"
   downloadWorldError: "فشل إنشاء رابط تحميل العالم."
+  downloadWorldRateLimited: "طلبات تحميل العالم كتير أوي. استنى كام دقيقة وجرب تاني."
   resetWorld: "إعادة تعيين العالم"
   resetWorldConfirmTitle: "إعادة تعيين عالم السيرفر؟"
   resetWorldConfirmBody: "ده هيمسح نسخة العالم المحفوظة لـ \"{name}\". هيتعمل عالم جديد تماماً في التشغيل الجاي."

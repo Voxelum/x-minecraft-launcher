@@ -1452,6 +1452,7 @@ multiplayer:
   billing: Penagihan
   billingDescription: Kelola akses relay, paket Together Home, dan pembayaran Anda.
   billingError: Penagihan Together tidak dapat dimuat. Coba lagi sebentar.
+  topUpBelowMinimum: "Jumlah isi ulang minimum adalah $5,00."
   buyTogether: Beli Together
   cancelTogether: Batalkan paket
   checkout: Buka pembayaran Waffo
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "Gagal memuat server khusus."
   createError: "Gagal membuat server khusus."
   startError: "Gagal memulai server khusus."
+  startRateLimited: "Terlalu banyak percobaan memulai server. Harap tunggu beberapa menit sebelum mencoba lagi."
   stopError: "Gagal menghentikan server khusus."
   stage:
     idle: "Dijeda"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "Penonton"
   downloadWorld: "Unduh dunia"
   downloadWorldError: "Gagal membuat tautan unduhan dunia."
+  downloadWorldRateLimited: "Terlalu banyak permintaan unduhan dunia. Harap tunggu beberapa menit sebelum mencoba lagi."
   resetWorld: "Reset dunia"
   resetWorldConfirmTitle: "Reset dunia server?"
   resetWorldConfirmBody: "Ini akan menghapus snapshot dunia yang diarsipkan untuk \"{name}\". Dunia baru akan dibuat saat mulai berikutnya."

@@ -1452,6 +1452,7 @@ multiplayer:
   billing: भुगतानम्
   billingDescription: रिले-प्रवेशं, भवतः Together Home योजनां, भुगतांश्च प्रबन्धयतु।
   billingError: Together-भुगतानं लोडितुं न शक्यम्। किञ्चित्कालानन्तरं पुनः प्रयतताम्।
+  topUpBelowMinimum: "न्यूनतमपूरणराशिः $5.00 अस्ति।"
   buyTogether: Together क्रीणातु
   cancelTogether: योजना निरस्यतु
   checkout: Waffo-भुगतानं उद्घाटयतु
@@ -3279,6 +3280,7 @@ dedicatedServer:
   loadError: "समर्पितसर्वराणि आरोपयितुं न शक्तम्।"
   createError: "समर्पितसर्वरं निर्मातुं न शक्तम्।"
   startError: "समर्पितसर्वरं प्रारब्धुं न शक्तम्।"
+  startRateLimited: "अतिबहवः सर्वरप्रारम्भप्रयासाः। कृपया कतिपयनिमेषान् प्रतीक्ष्य पुनः प्रयतताम्।"
   stopError: "समर्पितसर्वरं विरामयितुं न शक्तम्।"
   stage:
     idle: "स्थगितम्"
@@ -3396,6 +3398,7 @@ dedicatedServer:
     spectator: "दर्शकः"
   downloadWorld: "जगत् अवतारय"
   downloadWorldError: "जगत्-अवतरणसम्पर्कनिर्माणं विफलम्।"
+  downloadWorldRateLimited: "अतिबहूनि जगत्-अवतरणनिवेदनानि। कृपया कतिपयनिमेषान् प्रतीक्ष्य पुनः प्रयतताम्।"
   resetWorld: "जगत् पुनःस्थापय"
   resetWorldConfirmTitle: "सेवक-जगत् पुनःस्थापनीयम्?"
   resetWorldConfirmBody: "एतेन \"{name}\" इत्यस्य रक्षितं जगत्-चित्रं लुप्यते। अग्रिमप्रारम्भे नूतनं जगत् निर्मीयते।"

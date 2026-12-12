@@ -1403,6 +1403,7 @@ multiplayer:
   billing: Rozliczenia
   billingDescription: Zarządzaj dostępem do przekaźnika, planem Together Home i płatnościami.
   billingError: Nie udało się wczytać rozliczeń Together. Spróbuj ponownie za chwilę.
+  topUpBelowMinimum: "Minimalna kwota doładowania to 5,00 $."
   buyTogether: Kup Together
   cancelTogether: Anuluj plan
   checkout: Otwórz płatność Waffo
@@ -3325,6 +3326,7 @@ dedicatedServer:
   loadError: "Nie udało się wczytać serwerów dedykowanych."
   createError: "Nie udało się utworzyć serwera dedykowanego."
   startError: "Nie udało się uruchomić serwera dedykowanego."
+  startRateLimited: "Zbyt wiele prób uruchomienia serwera. Poczekaj kilka minut przed ponowną próbą."
   stopError: "Nie udało się zatrzymać serwera dedykowanego."
   stage:
     idle: "Wstrzymany"
@@ -3442,6 +3444,7 @@ dedicatedServer:
     spectator: "Widz"
   downloadWorld: "Pobierz świat"
   downloadWorldError: "Nie udało się wygenerować linku do pobrania świata."
+  downloadWorldRateLimited: "Zbyt wiele żądań pobrania świata. Poczekaj kilka minut przed ponowną próbą."
   resetWorld: "Zresetuj świat"
   resetWorldConfirmTitle: "Zresetować świat serwera?"
   resetWorldConfirmBody: "Spowoduje to usunięcie zarchiwizowanej kopii świata dla „{name}”. Przy następnym uruchomieniu powstanie nowy świat."

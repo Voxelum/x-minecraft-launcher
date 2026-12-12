@@ -1317,6 +1317,7 @@ multiplayer:
   billing: Facturación
   billingDescription: Xestiona o acceso ao relay, o teu plan Together Home e os pagamentos.
   billingError: Non se puido cargar a facturación de Together. Téntao de novo nun momento.
+  topUpBelowMinimum: "O importe mínimo de recarga é de 5,00 $."
   buyTogether: Mercar Together
   cancelTogether: Cancelar o plan
   checkout: Abrir o pagamento de Waffo
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "Non se puideron cargar os servidores dedicados."
   createError: "Non se puido crear o servidor dedicado."
   startError: "Non se puido iniciar o servidor dedicado."
+  startRateLimited: "Demasiados intentos de iniciar o servidor. Agarda uns minutos antes de tentalo de novo."
   stopError: "Non se puido deter o servidor dedicado."
   stage:
     idle: "En pausa"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "Espectador"
   downloadWorld: "Descargar mundo"
   downloadWorldError: "Non se puido xerar a ligazón de descarga do mundo."
+  downloadWorldRateLimited: "Demasiadas solicitudes de descarga do mundo. Agarda uns minutos antes de tentalo de novo."
   resetWorld: "Restablecer mundo"
   resetWorldConfirmTitle: "Restablecer o mundo do servidor?"
   resetWorldConfirmBody: "Isto borrará a instantánea arquivada do mundo de \"{name}\". Xerarase un mundo novo no próximo inicio."

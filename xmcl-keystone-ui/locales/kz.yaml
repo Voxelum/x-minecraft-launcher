@@ -1317,6 +1317,7 @@ multiplayer:
   billing: Төлемдер
   billingDescription: Реле қатынасын, Together Home жоспарын және төлемдерді басқарыңыз.
   billingError: Together төлемдері жүктелмеді. Біраздан кейін қайталап көріңіз.
+  topUpBelowMinimum: "Ең төменгі толықтыру сомасы — $5.00."
   buyTogether: Together сатып алу
   cancelTogether: Жоспардан бас тарту
   checkout: Waffo төлем бетін ашу
@@ -3279,6 +3280,7 @@ dedicatedServer:
   loadError: "Арнайы серверлерді жүктеу сәтсіз аяқталды."
   createError: "Арнайы серверді жасау сәтсіз аяқталды."
   startError: "Арнайы серверді қосу сәтсіз аяқталды."
+  startRateLimited: "Серверді іске қосу әрекеттері тым көп. Бірнеше минут күтіп, қайта көріңіз."
   stopError: "Арнайы серверді тоқтату сәтсіз аяқталды."
   stage:
     idle: "Кідіртілген"
@@ -3396,6 +3398,7 @@ dedicatedServer:
     spectator: "Бақылаушы"
   downloadWorld: "Әлемді жүктеп алу"
   downloadWorldError: "Әлемді жүктеп алу сілтемесін жасау сәтсіз аяқталды."
+  downloadWorldRateLimited: "Әлемді жүктеу сұраулары тым көп. Бірнеше минут күтіп, қайта көріңіз."
   resetWorld: "Әлемді қалпына келтіру"
   resetWorldConfirmTitle: "Сервер әлемін қалпына келтіру керек пе?"
   resetWorldConfirmBody: "Бұл \"{name}\" үшін мұрағатталған әлем көшірмесін өшіреді. Келесі іске қосуда жаңа әлем жасалады."

@@ -1452,6 +1452,7 @@ multiplayer:
   billing: বিলিং
   billingDescription: রিলে অ্যাক্সেস, আপনার Together Home প্ল্যান এবং পেমেন্ট পরিচালনা করুন।
   billingError: Together-এর বিলিং লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।
+  topUpBelowMinimum: "সর্বনিম্ন টপ-আপ পরিমাণ $5.00।"
   buyTogether: Together কিনুন
   cancelTogether: প্ল্যান বাতিল করুন
   checkout: Waffo চেকআউট খুলুন
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "ডেডিকেটেড সার্ভার লোড করা যায়নি।"
   createError: "ডেডিকেটেড সার্ভার তৈরি করা যায়নি।"
   startError: "ডেডিকেটেড সার্ভার চালু করা যায়নি।"
+  startRateLimited: "খুব বেশি সার্ভার শুরুর চেষ্টা করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
   stopError: "ডেডিকেটেড সার্ভার বন্ধ করা যায়নি।"
   stage:
     idle: "বিরতিতে"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "দর্শক"
   downloadWorld: "ওয়ার্ল্ড ডাউনলোড করুন"
   downloadWorldError: "ওয়ার্ল্ড ডাউনলোড লিঙ্ক তৈরি করতে ব্যর্থ হয়েছে।"
+  downloadWorldRateLimited: "খুব বেশি ওয়ার্ল্ড ডাউনলোড অনুরোধ করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
   resetWorld: "ওয়ার্ল্ড রিসেট করুন"
   resetWorldConfirmTitle: "সার্ভার ওয়ার্ল্ড রিসেট করবেন?"
   resetWorldConfirmBody: "এটি \"{name}\"-এর সংরক্ষিত ওয়ার্ল্ড স্ন্যাপশট মুছে ফেলবে। পরবর্তীবার চালু হলে একটি নতুন ওয়ার্ল্ড তৈরি হবে।"

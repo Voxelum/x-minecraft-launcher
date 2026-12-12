@@ -1317,6 +1317,7 @@ multiplayer:
   billing: Faturalandırma
   billingDescription: Aktarma erişimini, Together Home planını ve ödemelerini yönet.
   billingError: Together faturalandırması yüklenemedi. Biraz sonra tekrar dene.
+  topUpBelowMinimum: "Minimum bakiye yükleme tutarı 5,00 $ tutarındadır."
   buyTogether: Together satın al
   cancelTogether: Planı iptal et
   checkout: Waffo ödeme sayfasını aç
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "Özel sunucular yüklenemedi."
   createError: "Özel sunucu oluşturulamadı."
   startError: "Özel sunucu başlatılamadı."
+  startRateLimited: "Çok fazla sunucu başlatma denemesi. Lütfen birkaç dakika bekleyip tekrar deneyin."
   stopError: "Özel sunucu durdurulamadı."
   stage:
     idle: "Duraklatıldı"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "İzleyici"
   downloadWorld: "Dünyayı indir"
   downloadWorldError: "Dünya indirme bağlantısı oluşturulamadı."
+  downloadWorldRateLimited: "Çok fazla dünya indirme isteği. Lütfen birkaç dakika bekleyip tekrar deneyin."
   resetWorld: "Dünyayı sıfırla"
   resetWorldConfirmTitle: "Sunucu dünyası sıfırlansın mı?"
   resetWorldConfirmBody: "Bu işlem \"{name}\" için arşivlenmiş dünya yedeğini siler. Bir sonraki başlatmada yeni bir dünya oluşturulur."

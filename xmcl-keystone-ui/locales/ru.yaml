@@ -1138,6 +1138,7 @@ multiplayer:
   billing: 'Оплата'
   billingDescription: 'Управляйте доступом к ретранслятору, планом Together Home и платежами.'
   billingError: 'Не удалось загрузить данные об оплате Together. Повторите попытку через некоторое время.'
+  topUpBelowMinimum: "Минимальная сумма пополнения — $5.00."
   buyTogether: 'Купить Together'
   cancelTogether: 'Отменить план'
   checkout: 'Открыть оплату Waffo'
@@ -2393,6 +2394,7 @@ dedicatedServer:
   loadError: "Не удалось загрузить список выделенных серверов."
   createError: "Не удалось создать выделенный сервер."
   startError: "Не удалось запустить выделенный сервер."
+  startRateLimited: "Слишком много попыток запуска сервера. Подождите несколько минут и повторите попытку."
   stopError: "Не удалось остановить выделенный сервер."
   stage:
     idle: "На паузе"
@@ -2510,6 +2512,7 @@ dedicatedServer:
     spectator: "Наблюдатель"
   downloadWorld: "Скачать мир"
   downloadWorldError: "Не удалось создать ссылку для скачивания мира."
+  downloadWorldRateLimited: "Слишком много запросов на скачивание мира. Подождите несколько минут и повторите попытку."
   resetWorld: "Сбросить мир"
   resetWorldConfirmTitle: "Сбросить мир сервера?"
   resetWorldConfirmBody: "Это удалит архивный снимок мира для «{name}». При следующем запуске будет создан новый мир."

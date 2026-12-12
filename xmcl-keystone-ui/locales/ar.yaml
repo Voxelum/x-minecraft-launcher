@@ -1329,6 +1329,7 @@ multiplayer:
   billing: الفوترة
   billingDescription: إدارة الوصول إلى الترحيل، وخطة Together Home، والمدفوعات.
   billingError: تعذر تحميل فواتير Together. حاول مرة أخرى بعد قليل.
+  topUpBelowMinimum: "الحد الأدنى لمبلغ الشحن هو 5.00 دولارات."
   buyTogether: شراء Together
   cancelTogether: إلغاء الخطة
   checkout: فتح صفحة الدفع في Waffo
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "تعذر تحميل الخوادم المخصصة."
   createError: "تعذر إنشاء الخادم المخصص."
   startError: "تعذر تشغيل الخادم المخصص."
+  startRateLimited: "محاولات تشغيل الخادم كثيرة جدًا. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى."
   stopError: "تعذر إيقاف الخادم المخصص."
   stage:
     idle: "متوقف مؤقتاً"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "المشاهد"
   downloadWorld: "تنزيل العالم"
   downloadWorldError: "فشل إنشاء رابط تنزيل العالم."
+  downloadWorldRateLimited: "طلبات تنزيل العالم كثيرة جدًا. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى."
   resetWorld: "إعادة تعيين العالم"
   resetWorldConfirmTitle: "إعادة تعيين عالم الخادم؟"
   resetWorldConfirmBody: "سيؤدي هذا إلى مسح نسخة العالم المؤرشفة لـ \"{name}\". سيتم إنشاء عالم جديد تماماً عند التشغيل التالي."

@@ -1452,6 +1452,7 @@ multiplayer:
   billing: Billing
   billingDescription: Manage relay access, your Together Home plan, and payments.
   billingError: Together billing could not be loaded. Please try again in a moment.
+  topUpBelowMinimum: "Minimum top-up amount is $5.00."
   buyTogether: Buy Together
   cancelTogether: Cancel plan
   checkout: Open Waffo checkout
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "Failed to load dedicated servers."
   createError: "Failed to create dedicated server."
   startError: "Failed to start dedicated server."
+  startRateLimited: "Too many server start attempts. Please wait a few minutes before trying again."
   stopError: "Failed to stop dedicated server."
   stage:
     idle: "Paused"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "Spectator"
   downloadWorld: "Download world"
   downloadWorldError: "Failed to generate world download link."
+  downloadWorldRateLimited: "Too many world download requests. Please wait a few minutes before trying again."
   resetWorld: "Reset world"
   resetWorldConfirmTitle: "Reset server world?"
   resetWorldConfirmBody: "This will clear the archived world snapshot for \"{name}\". A brand new world will be generated on next start."

@@ -1361,6 +1361,7 @@ multiplayer:
   billing: 帳務
   billingDescription: 管理轉送連線存取權、Together Home 方案與付款。
   billingError: 無法載入 Together 帳務資訊。請稍後再試。
+  topUpBelowMinimum: "最低儲值金額為 $5.00。"
   buyTogether: 購買 Together
   cancelTogether: 取消方案
   checkout: 開啟 Waffo 付款頁面
@@ -3407,6 +3408,7 @@ dedicatedServer:
   loadError: "載入伺服器列表失敗。"
   createError: "建立伺服器失敗。"
   startError: "啟動伺服器失敗。"
+  startRateLimited: "啟動伺服器過於頻繁，請等待幾分鐘後再試。"
   stopError: "停止伺服器失敗。"
   stage:
     idle: "已暫停"
@@ -3473,6 +3475,7 @@ dedicatedServer:
     spectator: "旁觀"
   downloadWorld: "下載存檔"
   downloadWorldError: "取得存檔下載連結失敗。"
+  downloadWorldRateLimited: "下載世界過於頻繁，請等待幾分鐘後再試。"
   resetWorld: "重設世界"
   resetWorldConfirmTitle: "確認重設伺服器世界？"
   resetWorldConfirmBody: "此操作將清除「{name}」已封存的世界存檔，下次啟動時將產生全新世界。"

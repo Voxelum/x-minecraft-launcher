@@ -1317,6 +1317,7 @@ multiplayer:
   billing: BILLZ
   billingDescription: MANAGE RELAY ACCESS, UR TOGETHER HOME PLAN, AND PAYZ.
   billingError: TOGETHER BILLZ CUD NOT LOAD. TRY AGAIN IN A LIL MOMENT.
+  topUpBelowMinimum: "Min top-up iz $5.00, kthx."
   buyTogether: BUY TOGETHER
   cancelTogether: CANCEL PLAN
   checkout: OPEN WAFFO CHECKOUT
@@ -3281,6 +3282,7 @@ dedicatedServer:
   loadError: "Cud not load dedikated survurs."
   createError: "Cud not maek dedikated survur."
   startError: "Cud not start dedikated survur."
+  startRateLimited: "2 many servr startz! Wait a few minz n try again."
   stopError: "Cud not stahp dedikated survur."
   stage:
     idle: "Nappin"
@@ -3398,6 +3400,7 @@ dedicatedServer:
     spectator: "Watchin"
   downloadWorld: "Download wurld"
   downloadWorldError: "Faild to make wurld download link."
+  downloadWorldRateLimited: "2 many world downloadz! Wait a few minz n try again."
   resetWorld: "Reset wurld"
   resetWorldConfirmTitle: "Reset servr wurld?"
   resetWorldConfirmBody: "Dis will clear teh saved wurld snapshot for \"{name}\". A brand new wurld will be made nex start."

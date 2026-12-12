@@ -1475,6 +1475,7 @@ multiplayer:
   billing: 账单
   billingDescription: 管理中继服务、Together Home 套餐和付款。
   billingError: 暂时无法加载 Together 账单，请稍后重试。
+  topUpBelowMinimum: "最低充值金额为 $5.00。"
   billingSignInRequired: 请登录 XMCL 账户以管理 Together 账单。
   buyTogether: 购买 Together
   cancelTogether: 取消套餐
@@ -3442,6 +3443,7 @@ dedicatedServer:
   loadError: "加载服务器列表失败。"
   createError: "创建服务器失败。"
   startError: "启动服务器失败。"
+  startRateLimited: "启动服务器过于频繁，请等待几分钟后再试。"
   stopError: "停止服务器失败。"
   stage:
     idle: "已暂停"
@@ -3508,6 +3510,7 @@ dedicatedServer:
     spectator: "旁观"
   downloadWorld: "下载存档"
   downloadWorldError: "获取存档下载链接失败。"
+  downloadWorldRateLimited: "下载世界过于频繁，请等待几分钟后再试。"
   resetWorld: "重置世界"
   resetWorldConfirmTitle: "确认重置服务器世界？"
   resetWorldConfirmBody: "此操作将清除“{name}”已归档的世界存档，下次启动时将生成全新世界。"

@@ -12,7 +12,7 @@
     </div>
 
     <v-alert v-if="error" :type="requiresSignIn ? 'info' : 'error'" variant="tonal">
-      {{ t(requiresSignIn ? 'multiplayer.billingSignInRequired' : 'multiplayer.billingError') }}
+      {{ errorText }}
     </v-alert>
 
     <!-- Section 1: Balance & Top-Up -->
@@ -46,7 +46,7 @@
             class="max-w-40"
             density="compact"
             hide-details
-            min="1"
+            min="5"
             prefix="$"
             step="1"
             type="number"
@@ -205,6 +205,7 @@
 <script lang="ts" setup>
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { formatDedicatedMoney } from '@/util/dedicatedRental'
+import { getErrorMessage } from '@/util/error'
 import { injection } from '@/util/inject'
 import { isTogetherSessionMissing } from '@/util/multiplayerTogether'
 import type {
@@ -237,9 +238,20 @@ const props = defineProps<{
 
 const { t, locale } = useI18n()
 const requiresSignIn = computed(() => isTogetherSessionMissing(props.error))
+const errorText = computed(() => {
+  if (requiresSignIn.value) return t('multiplayer.billingSignInRequired')
+  const msg = getErrorMessage(props.error)
+  const code = (props.error as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
+    ?? (props.error as { code?: string } | undefined)?.code
+    ?? ''
+  if (`${code} ${msg}`.toLowerCase().includes('top_up_below_minimum')) {
+    return t('multiplayer.topUpBelowMinimum')
+  }
+  return t('multiplayer.billingError')
+})
 const topUpAmount = ref(5)
 const validTopUpAmount = computed(
-  () => Number.isFinite(topUpAmount.value) && topUpAmount.value >= 1,
+  () => Number.isFinite(topUpAmount.value) && topUpAmount.value >= 5,
 )
 
 const hasActiveSubscription = computed(

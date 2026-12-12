@@ -1317,6 +1317,7 @@ multiplayer:
   billing: Facturering
   billingDescription: Beheer relaytoegang, je Together Home-abonnement en betalingen.
   billingError: De facturering van Together kon niet worden geladen. Probeer het zo opnieuw.
+  topUpBelowMinimum: "Het minimale opwaardeerbedrag is $5,00."
   buyTogether: Together kopen
   cancelTogether: Abonnement opzeggen
   checkout: Waffo-betaling openen
@@ -3279,6 +3280,7 @@ dedicatedServer:
   loadError: "Kan dedicated servers niet laden."
   createError: "Kan dedicated server niet aanmaken."
   startError: "Kan dedicated server niet starten."
+  startRateLimited: "Te veel pogingen om de server te starten. Wacht een paar minuten voordat je het opnieuw probeert."
   stopError: "Kan dedicated server niet stoppen."
   stage:
     idle: "Gepauzeerd"
@@ -3396,6 +3398,7 @@ dedicatedServer:
     spectator: "Toeschouwer"
   downloadWorld: "Wereld downloaden"
   downloadWorldError: "Kon downloadlink voor wereld niet genereren."
+  downloadWorldRateLimited: "Te veel verzoeken om de wereld te downloaden. Wacht een paar minuten voordat je het opnieuw probeert."
   resetWorld: "Wereld resetten"
   resetWorldConfirmTitle: "Serverwereld resetten?"
   resetWorldConfirmBody: "Dit verwijdert de gearchiveerde wereldsnapshots voor \"{name}\". Bij de volgende start wordt een nieuwe wereld aangemaakt."

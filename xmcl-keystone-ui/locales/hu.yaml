@@ -1358,6 +1358,7 @@ multiplayer:
   billing: Számlázás
   billingDescription: Kezeld a relay-hozzáférést, a Together Home-csomagodat és a fizetéseidet.
   billingError: A Together számlázása nem tölthető be. Próbáld újra egy pillanat múlva.
+  topUpBelowMinimum: "A minimális feltöltési összeg 5,00 $."
   buyTogether: Together megvásárlása
   cancelTogether: Csomag lemondása
   checkout: Waffo fizetés megnyitása
@@ -3339,6 +3340,7 @@ dedicatedServer:
   loadError: "Nem sikerült betölteni a dedikált szervereket."
   createError: "Nem sikerült létrehozni a dedikált szervert."
   startError: "Nem sikerült elindítani a dedikált szervert."
+  startRateLimited: "Túl sok szerverindítási kísérlet. Kérjük, várj néhány percet, mielőtt újra próbálkozol."
   stopError: "Nem sikerült leállítani a dedikált szervert."
   stage:
     idle: "Szüneteltetve"
@@ -3456,6 +3458,7 @@ dedicatedServer:
     spectator: "Szemlélő"
   downloadWorld: "Világ letöltése"
   downloadWorldError: "Nem sikerült létrehozni a világ letöltési linkjét."
+  downloadWorldRateLimited: "Túl sok világletöltési kérés. Kérjük, várj néhány percet, mielőtt újra próbálkozol."
   resetWorld: "Világ visszaállítása"
   resetWorldConfirmTitle: "Visszaállítod a szerver világát?"
   resetWorldConfirmBody: "Ez törli a(z) „{name}” archivált világpillanatképét. A következő indításkor egy teljesen új világ jön létre."
