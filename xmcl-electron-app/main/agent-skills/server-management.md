@@ -45,6 +45,6 @@ XMCL supports three server deployment targets. Follow the matching skill for the
    - If the active target is a **Managed Together server** (or `dedicatedServiceId` is bound and running), follow `v:skills/together-dedicated-server` and call `dedicated_server_console_command({ serviceId, command: "op <profileName>" })`.
    - If the active target is a **Remote SSH server**, follow `v:skills/remote-ssh-server` and call `remote_console_command({ command: "op <profileName>" })` (or edit `ops.json` via `remote_file_read` / `remote_file_write` when stopped).
    - If the active target is a **Local server**:
-     - When `v:server` shows `running: true`: run `invoke_tool({ name: "server_console_command", args: { command: "op <profileName>" } })`.
-     - When stopped: read `server/ops.json` (or create it if missing) and add `{ "uuid": "<hyphenated-profileId>", "name": "<profileName>", "level": 4, "bypassesPlayerLimit": false }` via `write`.
+     - When `v:server` shows `running: true`: ALWAYS run `invoke_tool({ name: "server_console_command", args: { command: "op <profileName>" } })` directly (the launcher shows a native confirmation dialog automatically). **Never edit `server/ops.json` while the server is running** — Minecraft ignores disk edits while running and overwrites `ops.json`.
+     - When stopped (`running: false`): read `server/ops.json` (or create it if missing) and add `{ "uuid": "<hyphenated-profileId>", "name": "<profileName>", "level": 4, "bypassesPlayerLimit": false }` via `write`.
 

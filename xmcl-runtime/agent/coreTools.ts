@@ -535,6 +535,7 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
               running: serverProcesses.length > 0,
               processes: serverProcesses,
               installedVersionsCount: versions.length,
+              ...(serverProcesses.length > 0 ? { consoleCommandTool: 'server_console_command' } : {}),
               ...(deps.serverTarget ? { serverTarget: deps.serverTarget } : {}),
               ...(deps.dedicatedServiceId ? { dedicatedServiceId: deps.dedicatedServiceId } : {}),
               ...(dedicatedServer !== undefined ? { dedicatedServer } : {}),
