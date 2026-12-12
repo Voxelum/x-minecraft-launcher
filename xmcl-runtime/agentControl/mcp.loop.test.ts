@@ -358,6 +358,7 @@ describe('MCP agent control loop', () => {
           'versions_list',
           'dedicated_server_catalog',
           'dedicated_server_list',
+          'multiplayer_status',
         ].includes(tool.name)
       ) {
         expect(Object.keys(schema.properties ?? {}).length).toBeGreaterThan(0)
