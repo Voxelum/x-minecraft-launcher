@@ -216,14 +216,14 @@ export function useInstanceEdit(
   })
 
   const prependCommand = computed({
-    get: () => data.prependCommand ?? selectedJava.value?.prependCommand ?? globalPrependCommand.value,
+    get: () => data.prependCommand ?? (selectedJava.value?.prependCommand || undefined) ?? globalPrependCommand.value,
     set: (v) => {
       data['prependCommand'] = v
       saveJIT()
     },
   })
   const vmOptions = computed({
-    get: () => data.vmOptions ?? selectedJava.value?.vmOptions?.join(' ') ?? globalVmOptions.value.join(' '),
+    get: () => data.vmOptions ?? (selectedJava.value?.vmOptions?.join(' ') || undefined) ?? globalVmOptions.value.join(' '),
     set: (v) => {
       data['vmOptions'] = v
       saveJIT()
