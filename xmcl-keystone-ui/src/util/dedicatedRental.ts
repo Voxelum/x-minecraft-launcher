@@ -551,6 +551,62 @@ export function isDedicatedServerTransitional(stage?: DedicatedRentalAllocationS
 
 export const DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS = 8
 
+export type DedicatedPlayerTier = 'camp' | 'lodge' | 'village'
+
+export const DEFAULT_DEDICATED_PLAYER_TIER: DedicatedPlayerTier = 'lodge'
+
+export const DEDICATED_PLAYER_COUNT_RANGES: Record<DedicatedPlayerTier, string> = {
+  camp: '2–6',
+  lodge: '4–12',
+  village: '8–25',
+}
+
+export interface DedicatedPlayerCountOption {
+  tier: DedicatedPlayerTier
+  rangeLabel: string
+  maxViewDistance: number
+  offer: DedicatedRentalOffer
+}
+
+export function getDedicatedPlayerCountOptions(
+  offers: DedicatedRentalOffer[],
+): DedicatedPlayerCountOption[] {
+  const byTier = new Map<DedicatedPlayerTier, DedicatedRentalOffer>()
+  for (const offer of offers) {
+    const tier = inferDedicatedOfferTier(offer)
+    if ((tier === 'camp' || tier === 'lodge' || tier === 'village') && !byTier.has(tier)) {
+      byTier.set(tier, offer)
+    }
+  }
+  const orderedTiers: DedicatedPlayerTier[] = ['camp', 'lodge', 'village']
+  const options: DedicatedPlayerCountOption[] = []
+  for (const tier of orderedTiers) {
+    const offer = byTier.get(tier)
+    if (!offer) continue
+    options.push({
+      tier,
+      rangeLabel: DEDICATED_PLAYER_COUNT_RANGES[tier],
+      maxViewDistance: resolveDedicatedTierLimits(offer).maxViewDistance,
+      offer,
+    })
+  }
+  return options
+}
+
+export function resolveDedicatedOfferForPlayerTier(
+  offers: DedicatedRentalOffer[],
+  preferredTier: DedicatedPlayerTier = DEFAULT_DEDICATED_PLAYER_TIER,
+): DedicatedRentalOffer | undefined {
+  if (!offers.length) return undefined
+  const preferred = offers.find((o) => inferDedicatedOfferTier(o) === preferredTier)
+  if (preferred) return preferred
+  if (preferredTier !== DEFAULT_DEDICATED_PLAYER_TIER) {
+    const defaultTier = offers.find((o) => inferDedicatedOfferTier(o) === DEFAULT_DEDICATED_PLAYER_TIER)
+    if (defaultTier) return defaultTier
+  }
+  return offers.find((o) => o.availabilityStatus !== 'coming_soon') ?? offers[0]
+}
+
 export function estimateDedicatedMonthlyTotalForWeeklyHours(
   offer: Pick<DedicatedRentalOffer, 'monthlyBaseMinor' | 'hourlyMinor'>,
   weeklyHours = DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,

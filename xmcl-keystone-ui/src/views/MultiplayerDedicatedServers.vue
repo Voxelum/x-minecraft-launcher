@@ -429,7 +429,7 @@
       </v-card>
     </div>
 
-    <!-- Available Plans: Camp / Lodge / Village -->
+    <!-- Unified Together Lodge Catalog -->
     <MultiplayerDedicatedOfferCatalog
       v-if="offers.length"
       :offers="offers"

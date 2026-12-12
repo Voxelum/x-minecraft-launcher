@@ -5,9 +5,11 @@ import {
   buildDedicatedFundingShareUrl,
   calculateStarterPackTotalMinor,
   createDedicatedIdempotencyKey,
+  DEDICATED_PLAYER_COUNT_RANGES,
   DEDICATED_REGION_COORDINATES,
   DEDICATED_STARTER_PACK_PRESETS_MINOR,
   DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+  DEFAULT_DEDICATED_PLAYER_TIER,
   estimateDedicatedHoursFromMinor,
   estimateDedicatedMonthlySavingsForWeeklyHours,
   estimateDedicatedMonthlyTotalForWeeklyHours,
@@ -17,6 +19,7 @@ import {
   formatDedicatedServerAddress,
   formatEstimatedHours,
   formatGraceCountdown,
+  getDedicatedPlayerCountOptions,
   getDedicatedRegionMapCoord,
   getDedicatedStagePresentation,
   getDedicatedTierPresentation,
@@ -28,6 +31,7 @@ import {
   isValidDedicatedSubdomain,
   mapLocaleToWaffoLanguage,
   mapLocaleToWebLocale,
+  resolveDedicatedOfferForPlayerTier,
   resolveDedicatedOfferTierMeta,
   resolveDedicatedTierLimits,
   suggestDefaultSubdomain,
@@ -572,5 +576,84 @@ describe('dedicatedRental UI helpers', () => {
     expect(isWaffoCheckoutUrl('https://pancake.waffo.ai/checkout/123')).toBe(true)
     expect(isWaffoCheckoutUrl('https://evil.example.com/pay/123')).toBe(false)
     expect(isWaffoCheckoutUrl('http://checkout.waffo.ai/pay/123')).toBe(false)
+  })
+
+  it('maps Together Lodge player-count tiers with default lodge selection and preserves underlying offerId/version', () => {
+    expect(DEFAULT_DEDICATED_PLAYER_TIER).toBe('lodge')
+    expect(DEDICATED_PLAYER_COUNT_RANGES).toEqual({
+      camp: '2–6',
+      lodge: '4–12',
+      village: '8–25',
+    })
+
+    const regionOffers: DedicatedRentalOffer[] = [
+      makeOffer({
+        offerId: 'together-village-us-sv',
+        version: 3,
+        tier: 'village',
+        displayName: 'Together Village (Silicon Valley)',
+        regionCode: 'us-siliconvalley-2',
+        monthlyBaseMinor: 399,
+        hourlyMinor: 51,
+        vcpu: 8,
+        memoryGiB: 16,
+      }),
+      makeOffer({
+        offerId: 'together-camp-us-sv',
+        version: 2,
+        tier: 'camp',
+        displayName: 'Together Camp (Silicon Valley)',
+        regionCode: 'us-siliconvalley-2',
+        monthlyBaseMinor: 399,
+        hourlyMinor: 21,
+        vcpu: 2,
+        memoryGiB: 4,
+      }),
+      makeOffer({
+        offerId: 'together-lodge-us-sv',
+        version: 4,
+        tier: 'lodge',
+        displayName: 'Together Lodge (Silicon Valley)',
+        regionCode: 'us-siliconvalley-2',
+        monthlyBaseMinor: 399,
+        hourlyMinor: 34,
+        vcpu: 4,
+        memoryGiB: 8,
+      }),
+    ]
+
+    const options = getDedicatedPlayerCountOptions(regionOffers)
+    expect(options.map((o) => [o.tier, o.rangeLabel, o.maxViewDistance, o.offer.offerId])).toEqual([
+      ['camp', '2–6', 10, 'together-camp-us-sv'],
+      ['lodge', '4–12', 12, 'together-lodge-us-sv'],
+      ['village', '8–25', 16, 'together-village-us-sv'],
+    ])
+
+    // Default resolves to lodge (4-12 players) and preserves exact offerId + version
+    const defaultOffer = resolveDedicatedOfferForPlayerTier(regionOffers)
+    expect(defaultOffer?.offerId).toBe('together-lodge-us-sv')
+    expect(defaultOffer?.version).toBe(4)
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours(defaultOffer!)).toBe(1487)
+    expect(estimateDedicatedMonthlySavingsForWeeklyHours(defaultOffer!)).toBe(893)
+
+    // Switching to camp (2-6) and village (8-25) updates hourly/monthly/savings & preserves offerId
+    const campOffer = resolveDedicatedOfferForPlayerTier(regionOffers, 'camp')
+    expect(campOffer?.offerId).toBe('together-camp-us-sv')
+    expect(campOffer?.version).toBe(2)
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours(campOffer!)).toBe(1071)
+    expect(estimateDedicatedMonthlySavingsForWeeklyHours(campOffer!)).toBe(719)
+
+    const villageOffer = resolveDedicatedOfferForPlayerTier(regionOffers, 'village')
+    expect(villageOffer?.offerId).toBe('together-village-us-sv')
+    expect(villageOffer?.version).toBe(3)
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours(villageOffer!)).toBe(2031)
+    expect(estimateDedicatedMonthlySavingsForWeeklyHours(villageOffer!)).toBe(1469)
+
+    // Graceful fallback when a region lacks the preferred tier
+    const partialOffers = regionOffers.filter((o) => o.tier !== 'village')
+    expect(resolveDedicatedOfferForPlayerTier(partialOffers, 'village')?.offerId).toBe('together-lodge-us-sv')
+    const campOnlyOffers = regionOffers.filter((o) => o.tier === 'camp')
+    expect(resolveDedicatedOfferForPlayerTier(campOnlyOffers, 'lodge')?.offerId).toBe('together-camp-us-sv')
+    expect(resolveDedicatedOfferForPlayerTier([], 'lodge')).toBeUndefined()
   })
 })
