@@ -558,6 +558,29 @@ export function estimateDedicatedMonthlyTotalForWeeklyHours(
   return offer.monthlyBaseMinor + Math.round(weeklyHours * 4 * offer.hourlyMinor)
 }
 
+const TYPICAL_MONTHLY_HOST_BASELINE_MINOR: Record<DedicatedOfferTierMeta['tier'], number> = {
+  camp: 1790,
+  lodge: 2380,
+  village: 3500,
+  custom: 0,
+}
+
+export function estimateDedicatedMonthlySavingsForWeeklyHours(
+  offer: Pick<DedicatedRentalOffer, 'offerId' | 'tier' | 'displayName' | 'monthlyBaseMinor' | 'hourlyMinor' | 'billingMode'>,
+  weeklyHours = DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+): number {
+  if (!isDedicatedOfferHourly(offer)) {
+    return 0
+  }
+  const tier = inferDedicatedOfferTier(offer)
+  const baseline = TYPICAL_MONTHLY_HOST_BASELINE_MINOR[tier]
+  if (baseline <= 0) {
+    return 0
+  }
+  const estimated = estimateDedicatedMonthlyTotalForWeeklyHours(offer, weeklyHours)
+  return Math.max(0, baseline - estimated)
+}
+
 export function formatDedicatedMoney(currency: string, amountMinor: number, locale: string): string {
   const fractionDigits =
     new Intl.NumberFormat(locale, { style: 'currency', currency }).resolvedOptions()

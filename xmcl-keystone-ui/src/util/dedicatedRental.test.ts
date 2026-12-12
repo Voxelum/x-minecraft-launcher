@@ -5,6 +5,7 @@ import {
   createDedicatedIdempotencyKey,
   DEDICATED_REGION_COORDINATES,
   DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+  estimateDedicatedMonthlySavingsForWeeklyHours,
   estimateDedicatedMonthlyTotalForWeeklyHours,
   extractDedicatedErrorCode,
   formatDedicatedMoney,
@@ -377,6 +378,60 @@ describe('dedicatedRental UI helpers', () => {
     expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 899, hourlyMinor: 51 })).toBe(1715)
     // Custom weekly hours override
     expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 25 }, 6)).toBe(1099)
+  })
+
+  it('estimates monthly savings vs. typical fixed-monthly server hosts for hourly offers', () => {
+    // Camp Silicon Valley: $17.90 - $8.35 = $9.55
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-camp-us-sv',
+        tier: 'camp',
+        displayName: 'Together Camp (Silicon Valley)',
+        monthlyBaseMinor: 499,
+        hourlyMinor: 21,
+      }),
+    ).toBe(955)
+    // Camp Taipei II: $17.90 - $9.15 = $8.75
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-camp-tpe',
+        tier: 'camp',
+        displayName: 'Together Camp (Taipei II)',
+        monthlyBaseMinor: 499,
+        hourlyMinor: 26,
+      }),
+    ).toBe(875)
+    // Lodge Silicon Valley: $23.80 - $12.43 = $11.37
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-lodge-us-sv',
+        tier: 'lodge',
+        displayName: 'Together Lodge (Silicon Valley)',
+        monthlyBaseMinor: 699,
+        hourlyMinor: 34,
+      }),
+    ).toBe(1137)
+    // Village Silicon Valley: $35.00 - $17.15 = $17.85
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-village-us-sv',
+        tier: 'village',
+        displayName: 'Together Village (Silicon Valley)',
+        monthlyBaseMinor: 899,
+        hourlyMinor: 51,
+      }),
+    ).toBe(1785)
+    // Monthly flat offers return 0 savings
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-camp-flat',
+        tier: 'camp',
+        displayName: 'Together Camp',
+        monthlyBaseMinor: 1790,
+        hourlyMinor: 0,
+        billingMode: 'monthly_flat',
+      }),
+    ).toBe(0)
   })
 
   it('resolves tier limits for camp, lodge, village, memory fallback, and undefined', () => {

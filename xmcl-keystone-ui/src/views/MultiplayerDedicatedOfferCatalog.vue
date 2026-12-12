@@ -1,5 +1,37 @@
 <template>
   <div v-if="regionGroups.length" class="grid gap-3">
+    <div
+      class="value-prop-card surface-card theme-card"
+      :class="compact ? 'p-3.5' : 'p-4'"
+      data-testid="dedicated-value-prop"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <v-chip size="x-small" variant="tonal" color="primary" prepend-icon="schedule">
+          {{ t('dedicatedServer.valuePropEyebrow') }}
+        </v-chip>
+      </div>
+      <div class="mt-2 text-base font-bold leading-snug">
+        {{ t('dedicatedServer.valuePropTitle') }}
+      </div>
+      <div class="mt-1 text-xs leading-relaxed opacity-80">
+        {{ t('dedicatedServer.valuePropDescription') }}
+      </div>
+      <div class="mt-2.5 flex flex-wrap gap-1.5">
+        <span class="value-prop-chip">
+          <v-icon size="13" color="primary">play_circle</v-icon>
+          <span>{{ t('dedicatedServer.valuePropStart') }}</span>
+        </span>
+        <span class="value-prop-chip">
+          <v-icon size="13" color="success">pause_circle</v-icon>
+          <span>{{ t('dedicatedServer.valuePropPause') }}</span>
+        </span>
+        <span class="value-prop-chip">
+          <v-icon size="13" color="info">cloud_done</v-icon>
+          <span>{{ t('dedicatedServer.valuePropWorld') }}</span>
+        </span>
+      </div>
+    </div>
+
     <div v-if="!hideHeader" class="text-xs font-semibold uppercase tracking-wide opacity-60">
       {{ t('dedicatedServer.availableOffers') }}
     </div>
@@ -44,11 +76,15 @@
               >
                 {{ offerMeta(offer).shortTitle }}
               </div>
-              <div
-                v-if="offer.recommendedPlayers"
-                class="mt-1.5 text-xs font-medium opacity-70"
-              >
-                {{ offer.recommendedPlayers }}
+              <div v-if="offer.recommendedPlayers" class="mt-2">
+                <v-chip
+                  size="x-small"
+                  variant="tonal"
+                  :color="tierColor(offer)"
+                  prepend-icon="groups"
+                >
+                  {{ offer.recommendedPlayers }}
+                </v-chip>
               </div>
             </div>
             <v-chip
@@ -59,31 +95,51 @@
             >
               {{ t('dedicatedServer.comingSoon') }}
             </v-chip>
+            <v-chip
+              v-else-if="offerMeta(offer).tier === 'lodge'"
+              size="x-small"
+              variant="tonal"
+              color="info"
+            >
+              {{ t('dedicatedServer.tierRecommendedBadge') }}
+            </v-chip>
           </div>
 
-          <div class="mt-4 grid grid-cols-2 gap-2.5">
-            <div class="spec-tile" :class="`spec-tile--${offerMeta(offer).tier}`">
-              <div class="spec-tile__head">
-                <v-icon size="15" :color="tierColor(offer)">speed</v-icon>
-                <span>{{ t('dedicatedServer.cpuLabel') }}</span>
+          <div v-if="tierPitch(offer)" class="mt-2.5 text-xs leading-relaxed opacity-80">
+            {{ tierPitch(offer) }}
+          </div>
+
+          <div
+            v-if="isDedicatedOfferHourly(offer)"
+            class="value-hero mt-3.5"
+            :class="`value-hero--${offerMeta(offer).tier}`"
+          >
+            <div class="flex items-start gap-2">
+              <v-icon size="16" :color="tierColor(offer)" class="mt-0.5 shrink-0">savings</v-icon>
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-snug">
+                  {{
+                    t('dedicatedServer.weeklyValuePitch', {
+                      hours: DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+                      price: formatMoney(offer.currency, estimateDedicatedMonthlyTotalForWeeklyHours(offer)),
+                    })
+                  }}
+                </div>
+                <div
+                  v-if="monthlySavings(offer) > 0"
+                  class="mt-0.5 text-[11px] font-medium opacity-80"
+                >
+                  {{
+                    t('dedicatedServer.weeklySavings', {
+                      savings: formatMoney(offer.currency, monthlySavings(offer)),
+                    })
+                  }}
+                </div>
               </div>
-              <div class="spec-tile__val">{{ offer.vcpu }} vCPU</div>
-            </div>
-            <div class="spec-tile" :class="`spec-tile--${offerMeta(offer).tier}`">
-              <div class="spec-tile__head">
-                <v-icon size="15" :color="tierColor(offer)">memory</v-icon>
-                <span>{{ t('dedicatedServer.memoryLabel') }}</span>
-              </div>
-              <div class="spec-tile__val">{{ offer.memoryGiB }} GiB</div>
             </div>
           </div>
 
-          <div class="mt-2.5 flex items-center gap-1.5 text-xs opacity-65">
-            <v-icon size="14">storage</v-icon>
-            <span>{{ t('dedicatedServer.storageQuota', { size: offer.maxStorageGiB }) }}</span>
-          </div>
-
-          <div class="mt-4 pt-3.5 plan-card__pricing">
+          <div class="mt-3.5 pt-3 plan-card__pricing">
             <div class="flex items-baseline gap-1.5">
               <span class="text-2xl font-bold">
                 {{ formatMoney(offer.currency, offer.monthlyBaseMinor) }}
@@ -98,25 +154,14 @@
                 })
               }}
             </div>
-            <div
-              v-if="isDedicatedOfferHourly(offer)"
-              class="weekly-pitch mt-2.5 text-xs font-medium"
-              :class="`weekly-pitch--${offerMeta(offer).tier}`"
-            >
-              <v-icon size="14" :color="tierColor(offer)">savings</v-icon>
-              <span>
-                {{
-                  t('dedicatedServer.weeklyValuePitch', {
-                    hours: DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
-                    price: formatMoney(offer.currency, estimateDedicatedMonthlyTotalForWeeklyHours(offer)),
-                  })
-                }}
-              </span>
-            </div>
           </div>
         </div>
 
-        <div class="mt-5">
+        <div class="mt-4">
+          <div class="mb-2.5 text-[11px] opacity-60">
+            {{ offer.vcpu }} vCPU · {{ offer.memoryGiB }} GiB RAM ·
+            {{ t('dedicatedServer.storageQuota', { size: offer.maxStorageGiB }) }}
+          </div>
           <v-btn
             block
             :color="tierColor(offer)"
@@ -137,6 +182,7 @@
 <script lang="ts" setup>
 import {
   DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+  estimateDedicatedMonthlySavingsForWeeklyHours,
   estimateDedicatedMonthlyTotalForWeeklyHours,
   formatDedicatedMoney,
   getDedicatedTierPresentation,
@@ -234,6 +280,23 @@ function tierTitleClass(offer: DedicatedRentalOffer) {
   }
 }
 
+function tierPitch(offer: DedicatedRentalOffer) {
+  switch (offerMeta(offer).tier) {
+    case 'camp':
+      return t('dedicatedServer.tierPitchCamp')
+    case 'lodge':
+      return t('dedicatedServer.tierPitchLodge')
+    case 'village':
+      return t('dedicatedServer.tierPitchVillage')
+    default:
+      return offer.description || ''
+  }
+}
+
+function monthlySavings(offer: DedicatedRentalOffer) {
+  return estimateDedicatedMonthlySavingsForWeeklyHours(offer)
+}
+
 function isOfferAvailable(offer: DedicatedRentalOffer) {
   return offer.availabilityStatus !== 'coming_soon'
 }
@@ -253,6 +316,28 @@ function formatMoney(currency: string, amountMinor: number) {
 </script>
 
 <style scoped>
+.value-prop-card {
+  border-radius: var(--card-radius, 16px);
+  border: 1px solid rgba(var(--v-theme-primary), 0.22);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--v-theme-primary), 0.08) 0%,
+    rgba(var(--v-theme-success), 0.05) 100%
+  );
+}
+
+.value-prop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: rgba(var(--v-theme-on-surface), 0.06);
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+}
+
 .plan-card {
   border-radius: var(--card-radius, 16px);
   border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
@@ -280,71 +365,25 @@ function formatMoney(currency: string, amountMinor: number) {
   cursor: default;
 }
 
-.spec-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.value-hero {
   padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(var(--v-theme-on-surface), 0.045);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.06);
-}
-
-.spec-tile--camp {
-  background: rgba(var(--v-theme-success), 0.07);
-  border-color: rgba(var(--v-theme-success), 0.14);
-}
-
-.spec-tile--lodge {
-  background: rgba(var(--v-theme-info), 0.07);
-  border-color: rgba(var(--v-theme-info), 0.14);
-}
-
-.spec-tile--village {
-  background: rgba(var(--v-theme-warning), 0.07);
-  border-color: rgba(var(--v-theme-warning), 0.14);
-}
-
-.spec-tile__head {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  opacity: 0.72;
-}
-
-.spec-tile__val {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.weekly-pitch {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  line-height: 1.3;
+  border-radius: 12px;
   background: rgba(var(--v-theme-on-surface), 0.05);
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.09);
 }
 
-.weekly-pitch--camp {
+.value-hero--camp {
   background: rgba(var(--v-theme-success), 0.09);
-  border-color: rgba(var(--v-theme-success), 0.2);
+  border-color: rgba(var(--v-theme-success), 0.22);
 }
 
-.weekly-pitch--lodge {
+.value-hero--lodge {
   background: rgba(var(--v-theme-info), 0.09);
-  border-color: rgba(var(--v-theme-info), 0.2);
+  border-color: rgba(var(--v-theme-info), 0.22);
 }
 
-.weekly-pitch--village {
+.value-hero--village {
   background: rgba(var(--v-theme-warning), 0.09);
-  border-color: rgba(var(--v-theme-warning), 0.2);
+  border-color: rgba(var(--v-theme-warning), 0.22);
 }
 </style>
