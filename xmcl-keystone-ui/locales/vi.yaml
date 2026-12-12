@@ -1770,7 +1770,7 @@ save:
   useMouseRotate: Sử dụng chuột để xoay góc nhìn
   useScrollZoom: Sử dụng bánh xe cuộn để thu phóng
   world: Thế giới
-  empty: No worlds found
+  empty: Không tìm thấy thế giới nào
 screenshots:
   empty: Bạn chưa có ảnh chụp màn hình nào
   gallery: Thư viện ảnh chụp màn hình
@@ -2553,7 +2553,7 @@ shaderPack:
   selectSearchHint: Tìm kiếm và chọn gói Shader
   showDirectory: Hiển thị thư mục gói shader
   showFile: Hiển thị gói shader này trong thư mục
-  'off': 'Off'
+  'off': Tắt
   translate:
     badge: "Đã dịch"
     dirInstance: "phiên bản này"
@@ -2955,6 +2955,16 @@ gamepad:
   modInstalled: Đã cài đặt mod hỗ trợ tay cầm thành công! Nó sẽ hoạt động trong lần khởi chạy Minecraft tiếp theo.
   modInstalledNotify: '{name} đã được cài đặt để hỗ trợ tay cầm trong game.'
   modNotFound: Không tìm thấy phiên bản tương thích nào cho {loader} trên phiên bản Minecraft {version}.
+  modMidnightControlsDesc: Hỗ trợ tay cầm đầy đủ kèm gợi ý trên màn hình cho Fabric và Quilt.
+  modControllableDesc: Hỗ trợ tay cầm Xbox và PlayStation cho Forge và NeoForge.
+  autoEnableLabel: Tự động bật điều khiển
+  autoEnableHint: Tự động bật điều hướng bằng tay cầm khi phát hiện bộ điều khiển.
+  autoOpenKeyboardLabel: Tự động mở bàn phím Steam
+  autoOpenKeyboardHint: Mở bàn phím ảo của Steam khi chọn vào ô nhập văn bản.
+  focusTooltipsLabel: Hiện chú thích khi chọn
+  focusTooltipsHint: Hiển thị chú thích khi di chuyển tiêu điểm bằng tay cầm.
+  disableModPromptLabel: Tắt gợi ý mod tay cầm
+  disableModPromptHint: Không nhắc cài đặt mod tay cầm khi khởi chạy bằng tay cầm.
   settingSteamTitle: Thêm trình khởi chạy vào Steam
   steamAddedNotify: Đã thêm trình khởi chạy vào Thư viện Steam thành công! Vui lòng khởi động lại Steam để áp dụng.
   steamAlreadyAddedNotify: Trình khởi chạy đã có sẵn trong Thư viện Steam của bạn.
@@ -2962,128 +2972,188 @@ gamepad:
   steamDeckDesc: Chúng tôi phát hiện bạn đang chạy trên Steam Deck. Bạn có muốn thêm XMCL vào Thư viện Steam của mình dưới dạng trò chơi ngoài Steam để tích hợp đầy đủ lớp phủ Steam và điều khiển trong Gaming Mode không?
   steamDeckAddBtn: Thêm vào Steam ({btn})
   steamDeckCancelBtn: Hủy ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: Đã ngắt kết nối bộ điều khiển
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Chế độ Big Picture
+  description: Trải nghiệm toàn màn hình và tay cầm lấy cảm hứng từ Steam Big Picture.
   enter: Vào chế độ Big Picture
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
+  exit: Thoát Big Picture
+  launchByDefault: Mặc định khởi chạy ở chế độ Big Picture
+  launchByDefaultHint: Tự động mở trình khởi chạy ở chế độ Big Picture khi khởi động.
+  autoOnGamepad: Tự động vào khi kết nối tay cầm
+  autoOnGamepadHint: Chuyển sang chế độ Big Picture khi phát hiện tay cầm.
+  library: Thư viện
+  discover: Khám phá
+  multiplayer: Chơi mạng
+  settings: Cài đặt
+  play: Chơi
+  launching: Đang khởi chạy...
+  running: Đang chạy
+  stop: Dừng
+  manage: Quản lý
+  instanceSettings: Tùy chọn
+  openFolder: Mở thư mục
+  addInstance: Thêm phiên bản
+  noInstances: Không tìm thấy phiên bản nào
+  createFirstInstance: Tạo hoặc nhập một phiên bản để bắt đầu
+  recentInstances: Phiên bản
+  controllerConnected: Đã kết nối bộ điều khiển
+  noController: Bàn phím & Chuột
+  virtualKeyboard: Bàn phím ảo
+  switchTab: Chuyển thẻ
+  quickMenu: Menu nhanh
+  quickMenuDesc: Truy cập nhanh trò chơi, cài đặt và thao tác trình khởi chạy
+  quickActions: Thao tác nhanh
+  mods: Mod & Plugin
+  noRunningTasksHint: Mọi tác vụ tải xuống, cài đặt và chạy nền đều đã hoàn tất.
+  tasks: Tác vụ
+  battery: Pin
+  charging: Đang sạc
+  desktopMode: Chế độ máy tính
+  testRumble: Thử rung
+  testRumbleSuccess: Đã gửi tín hiệu rung tới tay cầm!
+  filterCompatibleOnly: Tương thích với {version}
+  showAllVersions: Tất cả phiên bản
+  installedSuccess: Đã cài đặt {title} thành công!
+  noVersionsFound: Không tìm thấy phiên bản tương thích cho mục này.
+  joinRoom: Tham gia phòng
+  shareGame: Tạo & Chia sẻ phòng
+  changeBackground: Đổi hình nền
+  backgroundDialogTitle: Cài đặt hình nền trò chơi
+  bgModeAuto: Mặc định (Tự động)
+  bgModeTheme: Hình nền chủ đề phiên bản
+  bgModeThemeSubtitle: Dùng hình nền được thiết lập trong chủ đề phiên bản
+  bgModeScreenshots: Ảnh chụp trong game
+  bgModeScreenshotsSubtitle: Trình chiếu hoặc chọn một ảnh chụp từ trò chơi
+  bgModeIcon: Biểu tượng phiên bản
+  bgModeIconSubtitle: Dùng biểu tượng trò chơi làm phông nền nhẹ
+  bgModeCustom: Ảnh tùy chỉnh
+  bgModeCustomSubtitle: Chọn ảnh tùy chỉnh từ máy tính của bạn
+  selectImageFile: Chọn tệp...
+  slideshowAll: Trình chiếu tất cả ảnh chụp
+  noScreenshotsAvailable: Không tìm thấy ảnh chụp nào trong phiên bản này
+  noThemeBgAvailable: Chưa thiết lập hình nền chủ đề cho phiên bản này
+  resetDefaultBg: Đặt lại mặc định
+  newInstanceTitle: Tạo phiên bản trò chơi
+  newInstanceDesc: Chọn bộ nạp mod và phiên bản cho trò chơi mới
+  editionToggle: Phiên bản trò chơi
+  loaderTitle: Bộ nạp Mod
+  mcVersion: Phiên bản Minecraft
+  createGame: Tạo trò chơi
+  creatingGame: Đang tạo…
+  accountSwitcherTitle: Tài khoản
+  accountSwitcherHint: Chọn tài khoản đang dùng hoặc thêm tài khoản mới
+  currentAccount: Hiện tại
+  tokenExpired: Phiên đã hết hạn
+  addAccount: Thêm tài khoản mới
+  connectedRoom: Phòng P2P
+  roomMembers: Thành viên phòng
+  copyRoomCode: Sao chép mã phòng
+  roomCodeCopied: Đã sao chép mã phòng vào bộ nhớ tạm!
+  tagMap: BẢN ĐỒ
+  tagDatapack: GÓI DỮ LIỆU
   tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
+  tagResourcepack: GÓI TÀI NGUYÊN
   tagShader: SHADER
   tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  allInstances: Tất cả phiên bản
+  folder: Thư mục
+  ungrouped: Chưa phân nhóm
+  stopGame: Dừng trò chơi
+  forceKill: Buộc đóng
+  forceKillHint: Buộc kết thúc tiến trình trò chơi ngay lập tức (Dừng khẩn cấp)
+  gameStopped: Đã dừng trò chơi
+  gameKilled: Đã kết thúc trò chơi
+  gameKilledBody: Tiến trình trò chơi đã bị buộc đóng.
+  clickToViewGame: 'Đang chạy: {name} (Nhấp để xem)'
+  createFolder: Tạo thư mục
+  folderName: Tên thư mục
+  folderColor: Màu thư mục
+  folderNone: Chưa phân nhóm
+  removeFromFolder: Xóa khỏi thư mục
+  editFolder: Sửa kiểu thư mục
+  folderSettingTitle: Thư mục phiên bản
+  qaLaunchDesc: Khởi chạy trò chơi
+  qaLaunchInstance: Khởi chạy {name}
+  qaAddInstanceDesc: Tạo phiên bản Minecraft mới
+  qaTasksDesc: Xem tải xuống và kết nối
+  qaModsDesc: Quản lý mod đã cài
+  qaInstanceSettingsDesc: Bộ nhớ, độ phân giải, phiên bản
+  qaFolderDesc: Mở thư mục trong trình quản lý tệp
+  qaBackgroundDesc: Tùy chỉnh hình nền
+  qaAccountDesc: Chuyển đổi hoặc thêm hồ sơ người dùng
+  qaDiscoverDesc: Duyệt mod, gói tài nguyên và bản đồ
+  qaHelpDesc: Điều khiển tay cầm và hướng dẫn
+  qaFeedbackDesc: Báo lỗi hoặc gửi phản hồi
+  qaExitDesc: Quay lại chế độ máy tính
+  helpTitle: Trợ giúp & Điều khiển tay cầm
+  helpSubtitle: Điều hướng kiểu máy chơi game và phím tắt tay cầm
+  helpConfirmDesc: Khởi chạy trò chơi hoặc kích hoạt mục đang chọn
+  helpBackDesc: Đóng hộp thoại hiện tại hoặc quay lại màn hình trước
+  helpSwitchTabDesc: Chuyển giữa Thư viện, Khám phá, Chơi mạng và Cài đặt
+  helpNavigateDesc: Di chuyển tiêu điểm giữa các nút điều khiển
+  helpEscDesc: Đóng hộp thoại hoặc quay lại Thư viện
+  helpF11Desc: Bật/tắt toàn màn hình
+  keyboardShortcuts: Phím tắt bàn phím
+  dpad: D-Pad
+  dpadAndStick: D-Pad / Cần trái
+  launchingGame: 'Đang khởi chạy: {name}'
+  stopGameFailed: Không thể dừng trò chơi
+  defaultVersion: Mặc định
+  deleteInstanceSuccess: Đã xóa {name}
+  deleteInstanceFailed: Không thể xóa phiên bản
+  playtimeHoursMinutes: '{hours} giờ {minutes} phút'
+  playtimeMinutes: '{minutes} phút'
+  folderCreated: 'Đã tạo thư mục: {name}'
+  folderNumbered: Thư mục {number}
+  unnamedInstance: Phiên bản
+  screenshotsCount: '{count} ảnh chụp'
+  screenshotNumber: Ảnh chụp {number}
+  imageFileFilter: Hình ảnh
+  createInstanceFailed: Không thể tạo phiên bản
+  instanceCreatedSuccess: Đã tạo {title} thành công!
+  removeAccount: Xóa tài khoản
+  removeAccountConfirm: Xóa tài khoản "{name}" khỏi trình khởi chạy này? Bạn có thể đăng nhập lại sau.
+  quickMenuSearchPlaceholder: Tìm thao tác hoặc phiên bản...
+  modsEnabledSummary: Đã bật {enabled} / {total}
+  modToggleFailed: Không thể bật/tắt mod
+  worldsCount: '{count} thế giới trong phiên bản này'
+  noWorldsHint: Chưa có thế giới nào trong phiên bản này.
+  launchWorldFailed: Không thể khởi chạy thế giới
+  shaderEngineActive: Đang dùng {name}
+  shaderEngineRecommended: Khuyên dùng Iris hoặc OptiFine
+  shaderEngineRequiredHint: Cài đặt Iris, Oculus hoặc OptiFine vào phiên bản này để bật gói shader.
+  installedCount: Đã cài {count}
+  shaderOffDesc: Tắt shader bên ngoài
+  blueprintsCount: '{count} bản thiết kế và sơ đồ trong phiên bản này'
+  blocksCount: '{count} khối'
+  byAuthor: bởi {author}
+  downloadsCount: '{count} lượt tải'
+  marketEmpty: Không tìm thấy kết quả phù hợp
+  targetInstance: Phiên bản đích
+  noJavaInstanceSelected: Không có phiên bản Java Edition khả dụng
+  targetWorld: Thế giới đích
+  noWorldsForDatapack: Hãy tạo hoặc mở một thế giới trong phiên bản này trước khi cài gói dữ liệu.
+  loadingVersions: Đang tải phiên bản…
+  loadVersionsFailed: Không thể tải phiên bản dự án
+  datapacks: Gói dữ liệu
+  sortDownloads: Tải nhiều nhất
+  sortPopularity: Phổ biến
+  sortNewest: Mới nhất
+  sortUpdated: Mới cập nhật
+  searchFailed: Tìm kiếm dự án thất bại
+  installFailed: Cài đặt thất bại
+  togetherP2P: Together P2P
+  noServersTitle: Chưa có máy chủ nào
+  serverLaunchFailed: Không thể khởi chạy máy chủ
+  invalidServerAddress: Địa chỉ máy chủ không hợp lệ
+  serverAdded: Đã thêm máy chủ
+  serverAddFailed: Không thể thêm máy chủ
+  joinRoomFailed: Không thể cập nhật phòng P2P
+  copyFailed: Không thể sao chép vào bộ nhớ tạm
+  joinLanFailed: Không thể kết nối trò chơi LAN
+  testRumbleHint: Gửi một xung rung ngắn tới tay cầm đang hoạt động
+  testRumbleUnavailable: Không phát hiện tay cầm hỗ trợ rung
 xmclAccount:
   accountSummary: Tài khoản
   confirmMerge: Xác nhận hợp nhất tài khoản

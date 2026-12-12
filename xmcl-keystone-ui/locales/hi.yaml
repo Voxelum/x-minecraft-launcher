@@ -1770,7 +1770,7 @@ save:
   useMouseRotate: व्यू घुमाने के लिए माउस का उपयोग करें
   useScrollZoom: ज़ूम करने के लिए स्क्रॉल व्हील का उपयोग करें
   world: वर्ल्ड
-  empty: No worlds found
+  empty: कोई दुनिया नहीं मिली
 screenshots:
   empty: आपके पास कोई स्क्रीनशॉट नहीं है
   gallery: स्क्रीनशॉट गैलरी
@@ -2553,7 +2553,7 @@ shaderPack:
   selectSearchHint: शेडर पैक खोजें और चुनें
   showDirectory: शेडर पैक डायरेक्टरी दिखाएँ
   showFile: इस शेडर पैक को फ़ोल्डर में दिखाएँ
-  'off': 'Off'
+  'off': 'बंद'
   translate:
     badge: "अनुवादित"
     dirInstance: "इस इंस्टेंस"
@@ -2955,6 +2955,16 @@ gamepad:
   modInstalled: कंट्रोलर मॉड सफलतापूर्वक स्थापित हो गया! अगली बार जब आप माइनक्राफ्ट लॉन्च करेंगे तो यह सक्रिय हो जाएगा।
   modInstalledNotify: '{name} इन-गेम कंट्रोलर समर्थन के लिए स्थापित किया गया है।'
   modNotFound: माइनक्राफ्ट {version} पर {loader} के लिए कोई संगत संस्करण नहीं मिला।
+  modMidnightControlsDesc: Fabric और Quilt के लिए ऑन-स्क्रीन संकेतों के साथ पूर्ण कंट्रोलर समर्थन।
+  modControllableDesc: Forge और NeoForge के लिए Xbox और PlayStation कंट्रोलर समर्थन।
+  autoEnableLabel: नियंत्रण स्वतः सक्षम करें
+  autoEnableHint: कंट्रोलर का पता चलने पर गेमपैड नेविगेशन स्वतः सक्षम करें।
+  autoOpenKeyboardLabel: Steam कीबोर्ड स्वतः खोलें
+  autoOpenKeyboardHint: टेक्स्ट इनपुट फ़ील्ड पर फ़ोकस करने पर Steam ऑन-स्क्रीन कीबोर्ड खोलें।
+  focusTooltipsLabel: फ़ोकस पर टूलटिप्स दिखाएँ
+  focusTooltipsHint: गेमपैड फ़ोकस से तत्वों के बीच नेविगेट करते समय टूलटिप्स प्रदर्शित करें।
+  disableModPromptLabel: कंट्रोलर मॉड सुझाव अक्षम करें
+  disableModPromptHint: गेमपैड के साथ गेम लॉन्च करते समय कंट्रोलर मॉड इंस्टॉल करने के लिए न पूछें।
   settingSteamTitle: लॉन्चर को स्टीम (Steam) में जोड़ें
   steamAddedNotify: लॉन्चर स्टीम लाइब्रेरी में सफलतापूर्वक जुड़ गया! कृपया इसे देखने के लिए स्टीम को रीस्टार्ट करें।
   steamAlreadyAddedNotify: लॉन्चर पहले से ही आपकी स्टीम लाइब्रेरी में है।
@@ -2962,128 +2972,188 @@ gamepad:
   steamDeckDesc: 'हमें पता चला कि आप स्टीम डेक पर चल रहे हैं। क्या आप गेमिंग मोड में पूर्ण स्टीम ओवरले और कंट्रोलर एकीकरण के लिए X माइनक्राफ्ट लॉन्चर को एक गैर-स्टीम गेम के रूप में अपनी स्टीम लाइब्रेरी में जोड़ना चाहेंगे? '
   steamDeckAddBtn: स्टीम में जोड़ें ({btn})
   steamDeckCancelBtn: रद्द करें ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: कंट्रोलर डिस्कनेक्ट हो गया
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Big Picture मोड में प्रवेश करें
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  title: बिग पिक्चर मोड
+  description: Steam Big Picture से प्रेरित फ़ुल-स्क्रीन काउच और गेमपैड अनुभव।
+  enter: बिग पिक्चर मोड में प्रवेश करें
+  exit: बिग पिक्चर से बाहर निकलें
+  launchByDefault: डिफ़ॉल्ट रूप से बिग पिक्चर में लॉन्च करें
+  launchByDefaultHint: स्टार्टअप पर लॉन्चर को स्वतः बिग पिक्चर मोड में खोलें।
+  autoOnGamepad: कंट्रोलर जुड़ने पर स्वतः प्रवेश करें
+  autoOnGamepadHint: गेमपैड का पता चलने पर बिग पिक्चर मोड में स्विच करें।
+  library: लाइब्रेरी
+  discover: खोजें
+  multiplayer: मल्टीप्लेयर
+  settings: सेटिंग्स
+  play: खेलें
+  launching: लॉन्च हो रहा है...
+  running: चल रहा है
+  stop: रोकें
+  manage: प्रबंधित करें
+  instanceSettings: विकल्प
+  openFolder: फ़ोल्डर खोलें
+  addInstance: इंस्टेंस जोड़ें
+  noInstances: कोई इंस्टेंस नहीं मिला
+  createFirstInstance: शुरू करने के लिए एक इंस्टेंस बनाएँ या आयात करें
+  recentInstances: इंस्टेंस
+  controllerConnected: कंट्रोलर जुड़ा हुआ है
+  noController: कीबोर्ड और माउस
+  virtualKeyboard: वर्चुअल कीबोर्ड
+  switchTab: टैब बदलें
+  quickMenu: त्वरित मेनू
+  quickMenuDesc: गेम, सेटिंग्स और लॉन्चर क्रियाओं तक त्वरित पहुँच
+  quickActions: त्वरित क्रियाएँ
+  mods: मॉड्स और प्लगइन्स
+  noRunningTasksHint: सभी डाउनलोड, इंस्टॉलेशन और बैकग्राउंड कार्य पूरे हो गए हैं।
+  tasks: कार्य
+  battery: बैटरी
+  charging: चार्ज हो रहा है
+  desktopMode: डेस्कटॉप मोड
+  testRumble: वाइब्रेशन जाँचें
+  testRumbleSuccess: कंट्रोलर पर वाइब्रेशन भेजा गया!
+  filterCompatibleOnly: '{version} के साथ संगत'
+  showAllVersions: सभी संस्करण
+  installedSuccess: '{title} सफलतापूर्वक इंस्टॉल हो गया!'
+  noVersionsFound: इस आइटम के लिए कोई संगत संस्करण नहीं मिला।
+  joinRoom: रूम में शामिल हों
+  shareGame: गेम होस्ट और साझा करें
+  changeBackground: बैकग्राउंड बदलें
+  backgroundDialogTitle: गेम बैकग्राउंड सेटिंग्स
+  bgModeAuto: डिफ़ॉल्ट (स्वतः)
+  bgModeTheme: इंस्टेंस थीम बैकग्राउंड
+  bgModeThemeSubtitle: इंस्टेंस थीम में कॉन्फ़िगर किए गए वॉलपेपर का उपयोग करें
+  bgModeScreenshots: इन-गेम स्क्रीनशॉट
+  bgModeScreenshotsSubtitle: गेम से स्लाइडशो या कोई विशिष्ट स्क्रीनशॉट
+  bgModeIcon: इंस्टेंस आइकन
+  bgModeIconSubtitle: गेम आइकन को हल्के बैकग्राउंड के रूप में उपयोग करें
+  bgModeCustom: कस्टम छवि
+  bgModeCustomSubtitle: अपने कंप्यूटर से कस्टम छवि चुनें
+  selectImageFile: फ़ाइल चुनें...
+  slideshowAll: सभी स्क्रीनशॉट का स्लाइडशो
+  noScreenshotsAvailable: इस इंस्टेंस में कोई स्क्रीनशॉट नहीं मिला
+  noThemeBgAvailable: इस इंस्टेंस के लिए कोई थीम बैकग्राउंड कॉन्फ़िगर नहीं है
+  resetDefaultBg: डिफ़ॉल्ट पर रीसेट करें
+  newInstanceTitle: गेम इंस्टेंस बनाएँ
+  newInstanceDesc: अपने नए गेम के लिए एक मॉडलोडर और संस्करण चुनें
+  editionToggle: गेम संस्करण
+  loaderTitle: मॉड लोडर
+  mcVersion: Minecraft संस्करण
+  createGame: गेम बनाएँ
+  creatingGame: बनाया जा रहा है…
+  accountSwitcherTitle: खाते
+  accountSwitcherHint: एक सक्रिय खाता चुनें या नया खाता जोड़ें
+  currentAccount: वर्तमान
+  tokenExpired: सत्र समाप्त
+  addAccount: नया खाता जोड़ें
+  connectedRoom: P2P रूम
+  roomMembers: रूम सदस्य
+  copyRoomCode: रूम कोड कॉपी करें
+  roomCodeCopied: रूम कोड क्लिपबोर्ड पर कॉपी हो गया!
+  tagMap: मानचित्र
+  tagDatapack: डेटापैक
+  tagModpack: मॉडपैक
+  tagResourcepack: रिसोर्स पैक
+  tagShader: शेडर
+  tagMod: मॉड
+  allInstances: सभी इंस्टेंस
+  folder: फ़ोल्डर
+  ungrouped: असमूहीकृत
+  stopGame: गेम रोकें
+  forceKill: ज़बरदस्ती बंद करें
+  forceKillHint: गेम प्रक्रिया को तुरंत समाप्त करें (आपातकालीन रोक)
+  gameStopped: गेम रुक गया
+  gameKilled: गेम समाप्त कर दिया गया
+  gameKilledBody: गेम प्रक्रिया को ज़बरदस्ती बंद कर दिया गया।
+  clickToViewGame: 'चल रहा है: {name} (देखने के लिए क्लिक करें)'
+  createFolder: फ़ोल्डर बनाएँ
+  folderName: फ़ोल्डर का नाम
+  folderColor: फ़ोल्डर का रंग
+  folderNone: असमूहीकृत
+  removeFromFolder: फ़ोल्डर से हटाएँ
+  editFolder: फ़ोल्डर शैली संपादित करें
+  folderSettingTitle: इंस्टेंस फ़ोल्डर
+  qaLaunchDesc: गेम लॉन्च करें
+  qaLaunchInstance: '{name} लॉन्च करें'
+  qaAddInstanceDesc: नया Minecraft इंस्टेंस बनाएँ
+  qaTasksDesc: डाउनलोड और कनेक्शन देखें
+  qaModsDesc: इंस्टॉल किए गए मॉड्स प्रबंधित करें
+  qaInstanceSettingsDesc: मेमोरी, रिज़ॉल्यूशन, संस्करण
+  qaFolderDesc: फ़ाइल एक्सप्लोरर में फ़ोल्डर खोलें
+  qaBackgroundDesc: बैकग्राउंड वॉलपेपर कस्टमाइज़ करें
+  qaAccountDesc: उपयोगकर्ता प्रोफ़ाइल बदलें या जोड़ें
+  qaDiscoverDesc: मॉड्स, रिसोर्स पैक और मानचित्र ब्राउज़ करें
+  qaHelpDesc: कंट्रोलर नियंत्रण और मार्गदर्शिका
+  qaFeedbackDesc: समस्या की रिपोर्ट करें या प्रतिक्रिया दें
+  qaExitDesc: डेस्कटॉप मोड पर वापस जाएँ
+  helpTitle: सहायता और कंट्रोलर नियंत्रण
+  helpSubtitle: कंसोल-शैली नेविगेशन और कंट्रोलर शॉर्टकट
+  helpConfirmDesc: गेम लॉन्च करें या फ़ोकस किए गए आइटम को सक्रिय करें
+  helpBackDesc: वर्तमान विंडो बंद करें या पिछले दृश्य पर लौटें
+  helpSwitchTabDesc: लाइब्रेरी, खोजें, मल्टीप्लेयर और सेटिंग्स के बीच स्विच करें
+  helpNavigateDesc: नियंत्रणों के बीच फ़ोकस ले जाएँ
+  helpEscDesc: विंडो बंद करें या लाइब्रेरी पर लौटें
+  helpF11Desc: फ़ुलस्क्रीन टॉगल करें
+  keyboardShortcuts: कीबोर्ड शॉर्टकट
+  dpad: D-पैड
+  dpadAndStick: D-पैड / बायाँ स्टिक
+  launchingGame: 'लॉन्च हो रहा है: {name}'
+  stopGameFailed: गेम रोकने में विफल
+  defaultVersion: डिफ़ॉल्ट
+  deleteInstanceSuccess: '{name} हटाया गया'
+  deleteInstanceFailed: इंस्टेंस हटाने में विफल
+  playtimeHoursMinutes: '{hours}घं {minutes}मि'
+  playtimeMinutes: '{minutes}मि'
+  folderCreated: 'फ़ोल्डर बनाया गया: {name}'
+  folderNumbered: फ़ोल्डर {number}
+  unnamedInstance: इंस्टेंस
+  screenshotsCount: '{count} स्क्रीनशॉट'
+  screenshotNumber: स्क्रीनशॉट {number}
+  imageFileFilter: छवि
+  createInstanceFailed: इंस्टेंस बनाने में विफल
+  instanceCreatedSuccess: '{title} सफलतापूर्वक बनाया गया!'
+  removeAccount: खाता हटाएँ
+  removeAccountConfirm: क्या आप इस लॉन्चर से खाता "{name}" हटाना चाहते हैं? आप बाद में फिर से साइन इन कर सकते हैं।
+  quickMenuSearchPlaceholder: क्रियाएँ या इंस्टेंस खोजें...
+  modsEnabledSummary: '{enabled} / {total} सक्षम'
+  modToggleFailed: मॉड टॉगल करने में विफल
+  worldsCount: इस इंस्टेंस में {count} दुनियाएँ
+  noWorldsHint: इस इंस्टेंस में अभी तक कोई दुनिया नहीं मिली।
+  launchWorldFailed: दुनिया लॉन्च करने में विफल
+  shaderEngineActive: '{name} सक्रिय'
+  shaderEngineRecommended: Iris या OptiFine अनुशंसित
+  shaderEngineRequiredHint: शेडर पैक सक्रिय करने के लिए इस इंस्टेंस में Iris, Oculus या OptiFine इंस्टॉल करें।
+  installedCount: '{count} इंस्टॉल किए गए'
+  shaderOffDesc: बाहरी शेडर्स अक्षम करें
+  blueprintsCount: इस इंस्टेंस में {count} ब्लूप्रिंट और स्कीमैटिक्स
+  blocksCount: '{count} ब्लॉक'
+  byAuthor: '{author} द्वारा'
+  downloadsCount: '{count} डाउनलोड'
+  marketEmpty: कोई मेल खाने वाला परिणाम नहीं मिला
+  targetInstance: लक्ष्य इंस्टेंस
+  noJavaInstanceSelected: कोई Java Edition इंस्टेंस उपलब्ध नहीं है
+  targetWorld: लक्ष्य दुनिया
+  noWorldsForDatapack: डेटापैक इंस्टॉल करने से पहले इस इंस्टेंस में एक दुनिया बनाएँ या खोलें।
+  loadingVersions: संस्करण लोड हो रहे हैं…
+  loadVersionsFailed: प्रोजेक्ट संस्करण लोड करने में विफल
+  datapacks: डेटापैक
+  sortDownloads: सर्वाधिक डाउनलोड
+  sortPopularity: लोकप्रियता
+  sortNewest: नवीनतम
+  sortUpdated: अद्यतन
+  searchFailed: प्रोजेक्ट खोजने में विफल
+  installFailed: इंस्टॉलेशन विफल
+  togetherP2P: टुगेदर P2P
+  noServersTitle: अभी कोई सर्वर नहीं
+  serverLaunchFailed: सर्वर लॉन्च करने में विफल
+  invalidServerAddress: अमान्य सर्वर पता
+  serverAdded: सर्वर जोड़ा गया
+  serverAddFailed: सर्वर जोड़ने में विफल
+  joinRoomFailed: P2P रूम अपडेट करने में विफल
+  copyFailed: क्लिपबोर्ड पर कॉपी करने में विफल
+  joinLanFailed: LAN गेम से कनेक्ट करने में विफल
+  testRumbleHint: अपने सक्रिय कंट्रोलर पर एक छोटा वाइब्रेशन पल्स भेजें
+  testRumbleUnavailable: वाइब्रेशन समर्थन वाला कोई कंट्रोलर नहीं मिला
 xmclAccount:
   accountSummary: खाता
   confirmMerge: खाता विलय की पुष्टि करें

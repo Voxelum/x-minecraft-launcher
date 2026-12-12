@@ -22,25 +22,49 @@
     <div v-if="visible" class="gp-qm-card gp-qm-card--right" data-testid="gamepad-toggle-card">
       <div class="gp-qm-card__title">
         <v-icon size="18" class="mr-2">sports_esports</v-icon>
-        {{
-          gamepadName || (isPlayStation ? 'PlayStation Controller' : 'Xbox / Steam Deck Controller')
-        }}
+        {{ gamepadName || t('gamepad.connected') }}
       </div>
 
+      <!-- Immediate Enable/Disable Gamepad Controls -->
       <div
         class="gp-qm-switch cursor-pointer mb-2"
         :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 0 }"
-        @click="autoEnable = !autoEnable"
+        @click="setEnabled(!enabled)"
       >
         <div class="gp-qm-switch__text">
-          <div class="gp-qm-switch__label">{{ t('gamepad.autoEnableLabel') }}</div>
+          <div class="gp-qm-switch__label">{{ t('gamepad.enableSwitchLabel') }}</div>
         </div>
-        <v-switch v-model="autoEnable" color="primary" hide-details density="comfortable" inset />
+        <v-switch
+          :model-value="enabled"
+          color="primary"
+          hide-details
+          density="comfortable"
+          inset
+          @click.stop="setEnabled(!enabled)"
+        />
       </div>
 
       <div
         class="gp-qm-switch cursor-pointer mb-2"
         :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 1 }"
+        @click="autoEnable = !autoEnable"
+      >
+        <div class="gp-qm-switch__text">
+          <div class="gp-qm-switch__label">{{ t('gamepad.autoEnableLabel') }}</div>
+        </div>
+        <v-switch
+          v-model="autoEnable"
+          color="primary"
+          hide-details
+          density="comfortable"
+          inset
+          @click.stop
+        />
+      </div>
+
+      <div
+        class="gp-qm-switch cursor-pointer mb-2"
+        :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 2 }"
         @click="autoOpenKeyboard = !autoOpenKeyboard"
       >
         <div class="gp-qm-switch__text">
@@ -52,12 +76,13 @@
           hide-details
           density="comfortable"
           inset
+          @click.stop
         />
       </div>
 
       <div
         class="gp-qm-switch cursor-pointer mb-2"
-        :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 2 }"
+        :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 3 }"
         @click="focusTooltips = !focusTooltips"
       >
         <div class="gp-qm-switch__text">
@@ -69,12 +94,13 @@
           hide-details
           density="comfortable"
           inset
+          @click.stop
         />
       </div>
 
       <div
         class="gp-qm-switch cursor-pointer"
-        :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 3 }"
+        :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 4 }"
         @click="disableModPrompt = !disableModPrompt"
       >
         <div class="gp-qm-switch__text">
@@ -86,12 +112,14 @@
           hide-details
           density="comfortable"
           inset
+          @click.stop
         />
       </div>
 
-      <div
-        class="gp-qm-switch cursor-pointer mt-2"
-        :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 4 }"
+      <button
+        type="button"
+        class="gp-qm-switch cursor-pointer mt-2 w-full text-left"
+        :class="{ 'gp-qm-switch--focused': zone === 'switch' && switchIndex === 5 }"
         @click="onEnterBigPicture"
       >
         <div class="gp-qm-switch__text">
@@ -101,7 +129,7 @@
           </div>
         </div>
         <v-icon size="18" color="primary">chevron_right</v-icon>
-      </div>
+      </button>
 
       <div v-if="!enabled" class="gp-qm-hints">
         <span class="gp-qm-hint">
@@ -118,11 +146,11 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref, watch, nextTick } from 'vue'
+import { computed, ref, watch, nextTick, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useMediaQuery } from '@vueuse/core'
 import { useNotifier } from '@/composables/notifier'
 import { useCommandPaletteVisible } from '@/composables/commandPalette'
-import { injection } from '@/util/inject'
 import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
 import './gamepad.css'
@@ -145,8 +173,9 @@ const disableModPrompt = gamepad.disableModPrompt
 const gamepadName = gamepad.name
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
-const isPlayStation = gamepad.isPlayStation
 const labels = gamepad.labels
+
+const wideEnoughForSideCards = useMediaQuery('(min-width: 1025px)')
 
 // The cards flank the command palette: shown while it's open and a controller
 // is connected (they slide in from the left / right around the centred palette).
@@ -159,7 +188,7 @@ const keyGuide = computed(() => [
   { keys: [buttonBLabel.value], action: t('shared.back') },
   { keys: [labels.value.backspace], action: t('gamepad.guide.launch') },
   { keys: [labels.value.keyboard], action: t('gamepad.guide.instanceSettings') },
-  { keys: ['D-Pad'], action: t('gamepad.guide.navigate') },
+  { keys: [t('bigPicture.dpad')], action: t('gamepad.guide.navigate') },
   { keys: [labels.value.bumpers], action: t('gamepad.guide.tabs') },
   { keys: [labels.value.triggers], action: t('gamepad.guide.sections') },
   { keys: [labels.value.menu], action: t('shared.search') },
@@ -186,9 +215,12 @@ function close() {
 type Zone = 'list' | 'switch'
 const zone = ref<Zone>('list')
 const switchIndex = ref<number>(0)
-const SWITCH_COUNT = 5
+const SWITCH_COUNT = 6
 
-const paletteInput = () => document.querySelector<HTMLElement>('.palette-card input')
+const paletteInput = () =>
+  document.querySelector<HTMLElement>(
+    '[data-testid="command-palette-input"] textarea:not([aria-hidden="true"]), .omni-input textarea:not([aria-hidden="true"])',
+  )
 
 function updateSwitchFocus() {
   nextTick(() => {
@@ -197,6 +229,7 @@ function updateSwitchFocus() {
     )
     const target = switches[switchIndex.value]
     if (target) {
+      target.scrollIntoView({ block: 'nearest' })
       const input = target.querySelector<HTMLElement>('input')
       if (input) input.focus({ preventScroll: true })
       else target.focus({ preventScroll: true })
@@ -210,6 +243,7 @@ function focusList() {
 }
 
 function focusSwitch(index = 0) {
+  if (!wideEnoughForSideCards.value) return
   zone.value = 'switch'
   switchIndex.value = Math.max(0, Math.min(index, SWITCH_COUNT - 1))
   updateSwitchFocus()
@@ -226,7 +260,13 @@ function sendToList(key: string) {
 function onNavigate(dir: 'up' | 'down' | 'left' | 'right') {
   if (zone.value === 'list') {
     if (dir === 'right') {
-      focusSwitch(0)
+      if (wideEnoughForSideCards.value) {
+        focusSwitch(0)
+      }
+      return
+    }
+    if (dir === 'left') {
+      sendToList('ArrowLeft')
       return
     }
     sendToList(dir === 'up' ? 'ArrowUp' : 'ArrowDown')
@@ -256,25 +296,28 @@ function onNavigate(dir: 'up' | 'down' | 'left' | 'right') {
 function toggleCurrentSwitch() {
   switch (switchIndex.value) {
     case 0:
-      autoEnable.value = !autoEnable.value
+      setEnabled(!enabled.value)
       break
     case 1:
-      autoOpenKeyboard.value = !autoOpenKeyboard.value
+      autoEnable.value = !autoEnable.value
       break
     case 2:
-      focusTooltips.value = !focusTooltips.value
+      autoOpenKeyboard.value = !autoOpenKeyboard.value
       break
     case 3:
-      disableModPrompt.value = !disableModPrompt.value
+      focusTooltips.value = !focusTooltips.value
       break
     case 4:
+      disableModPrompt.value = !disableModPrompt.value
+      break
+    case 5:
       onEnterBigPicture()
       break
   }
 }
 
 function onConfirm() {
-  if (zone.value === 'switch') {
+  if (zone.value === 'switch' && wideEnoughForSideCards.value) {
     toggleCurrentSwitch()
   } else {
     sendToList('Enter')
@@ -282,17 +325,23 @@ function onConfirm() {
 }
 
 // While the menu is open: left/right switch zones, A confirms in the current
-// zone, B or Start close it.
+// zone, B or Start close it. Opts into `allowWhenDisabled` so disabled-pad
+// onboarding can immediately toggle gamepad controls back on.
 watch(
   visible,
   (v) => {
     if (v) {
-      zone.value = 'list'
+      zone.value = !enabled.value && wideEnoughForSideCards.value ? 'switch' : 'list'
+      if (zone.value === 'switch') {
+        switchIndex.value = 0
+        updateSwitchFocus()
+      }
       gamepad.registerContext('gamepad-menu', {
         onConfirm,
         onCancel: () => close(),
         onMenu: () => close(),
         onNavigate,
+        allowWhenDisabled: true,
       })
     } else {
       gamepad.unregisterContext('gamepad-menu')
@@ -300,6 +349,10 @@ watch(
   },
   { immediate: true },
 )
+
+onUnmounted(() => {
+  gamepad.unregisterContext('gamepad-menu')
+})
 </script>
 
 <style scoped>
@@ -382,21 +435,10 @@ watch(
   box-shadow: 0 0 16px rgba(var(--v-theme-primary), 0.25) !important;
 }
 
-.gp-qm-switch :focus,
-.gp-qm-switch :focus-visible,
-.gp-qm-switch input:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
 .gp-qm-switch__label {
   font-size: 0.9rem;
   font-weight: 600;
   color: rgba(var(--v-theme-on-surface), 0.9);
-}
-.gp-qm-switch__state {
-  font-size: 0.75rem;
-  color: rgba(var(--v-theme-on-surface), 0.5);
 }
 
 .gp-qm-hints {

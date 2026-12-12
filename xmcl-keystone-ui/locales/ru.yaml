@@ -1295,6 +1295,7 @@ resourcepack:
   search: Поиск ресурс-паков...
 save:
   resetView: Сбросить вид
+  empty: Миры не найдены
   linkShared: Общие сохранения для всех сборок
   linkSharedHint: >-
     Связать папку saves этой сборки с общей глобальной папкой, чтобы все сборки использовали одни и те же миры. Существующие сохранения будут перемещены в общую папку.
@@ -1872,6 +1873,7 @@ shaderPack:
   disabled: Невыбранные наборы шейдеров
   dropHint: Перетащите сюда файл набора шейдеров (.zip)
   empty: Не выделен ни один набор шейдеров
+  'off': Выкл.
   enable: 'Используется набор шейдеров: {name}'
   enabled: Выбранные наборы шейдеров
   manage: Шейдера
@@ -2258,8 +2260,230 @@ blueprint:
     action: Заменить
   formats:
     structure: Структура Vanilla
+gamepad:
+  detectedTitle: Обнаружен геймпад
+  connected: Геймпад подключён
+  guideTitle: Управление с геймпада
+  enableSwitchLabel: Управление геймпадом
+  enabledState: Включено
+  disabledState: Отключено
+  toggle: Переключить
+  disabledNotify: Управление геймпадом отключено.
+  enabledNotify: 'Управление геймпадом включено! Используйте крестовину или левый стик для навигации, {btnA} для выбора, {btnB} для возврата.'
+  guide:
+    confirm: Выбрать
+    navigate: Навигация
+    tabs: Переключение вкладок
+    sections: Переключение разделов
+    launch: Запустить игру
+    instanceSettings: Настройки экземпляра
+  modSuggestTitle: Мод для геймпада
+  modSuggestBody: Для использования геймпада в Minecraft рекомендуется установить мод поддержки контроллера. Установить подходящий мод для вашего загрузчика?
+  modInstall: Установить мод
+  modSkip: Пропустить
+  modDone: Готово
+  modInstalled: Мод для геймпада успешно установлен! Он станет активен при следующем запуске Minecraft.
+  modInstalledNotify: '{name} установлен для поддержки геймпада в игре.'
+  modNotFound: Не найдена совместимая версия для {loader} на Minecraft {version}.
+  modMidnightControlsDesc: Полная поддержка геймпада с экранными подсказками для Fabric и Quilt.
+  modControllableDesc: Поддержка контроллеров Xbox и PlayStation для Forge и NeoForge.
+  autoEnableLabel: Автовключение управления
+  autoEnableHint: Автоматически включать навигацию с геймпада при его обнаружении.
+  autoOpenKeyboardLabel: Автооткрытие клавиатуры Steam
+  autoOpenKeyboardHint: Открывать экранную клавиатуру Steam при фокусе на текстовых полях.
+  focusTooltipsLabel: Подсказки при фокусе
+  focusTooltipsHint: Показывать всплывающие подсказки при перемещении фокуса с помощью геймпада.
+  disableModPromptLabel: Отключить предложения модов для геймпада
+  disableModPromptHint: Не предлагать установку модов для геймпада при запуске игры с контроллером.
+  settingSteamTitle: Добавить лаунчер в Steam
+  steamAddedNotify: Лаунчер успешно добавлен в библиотеку Steam! Перезапустите Steam, чтобы увидеть его.
+  steamAlreadyAddedNotify: Лаунчер уже добавлен в вашу библиотеку Steam.
+  steamDeckTitle: Обнаружен Steam Deck
+  steamDeckDesc: Мы обнаружили, что вы используете Steam Deck. Добавить XMCL в библиотеку Steam как стороннюю игру для полной поддержки оверлея Steam и управления в игровом режиме?
+  steamDeckAddBtn: Добавить в Steam ({btn})
+  steamDeckCancelBtn: Отмена ({btn})
+  disconnected: Геймпад отключён
 bigPicture:
+  title: Режим Big Picture
+  description: Полноэкранный режим для дивана и геймпада в стиле Steam Big Picture.
   enter: Войти в режим Big Picture
+  exit: Выйти из Big Picture
+  launchByDefault: Запускать в Big Picture по умолчанию
+  launchByDefaultHint: Автоматически открывать лаунчер в режиме Big Picture при запуске.
+  autoOnGamepad: Автовход при подключении геймпада
+  autoOnGamepadHint: Переключаться в режим Big Picture при обнаружении геймпада.
+  library: Библиотека
+  discover: Обзор
+  multiplayer: Сетевая игра
+  settings: Настройки
+  play: Играть
+  launching: Запуск...
+  running: Запущено
+  stop: Остановить
+  manage: Управление
+  instanceSettings: Параметры
+  openFolder: Открыть папку
+  addInstance: Добавить экземпляр
+  noInstances: Экземпляры не найдены
+  createFirstInstance: Создайте или импортируйте экземпляр, чтобы начать
+  recentInstances: Экземпляры
+  controllerConnected: Геймпад подключён
+  noController: Клавиатура и мышь
+  virtualKeyboard: Виртуальная клавиатура
+  switchTab: Переключить вкладки
+  quickMenu: Быстрое меню
+  quickMenuDesc: Быстрый доступ к играм, настройкам и действиям лаунчера
+  quickActions: Быстрые действия
+  mods: Моды и плагины
+  noRunningTasksHint: Все загрузки, установки и фоновые задачи завершены.
+  tasks: Задачи
+  battery: Батарея
+  charging: Зарядка
+  desktopMode: Обычный режим
+  testRumble: Проверить вибрацию
+  testRumbleSuccess: Сигнал вибрации отправлен на геймпад!
+  filterCompatibleOnly: Совместимо с {version}
+  showAllVersions: Все версии
+  installedSuccess: '{title} успешно установлен!'
+  noVersionsFound: Для этого элемента не найдено совместимых версий.
+  joinRoom: Войти в комнату
+  shareGame: Создать и поделиться игрой
+  changeBackground: Изменить фон
+  backgroundDialogTitle: Настройки фона игры
+  bgModeAuto: По умолчанию (Авто)
+  bgModeTheme: Фон темы экземпляра
+  bgModeThemeSubtitle: Использовать обои из настроек темы экземпляра
+  bgModeScreenshots: Скриншоты из игры
+  bgModeScreenshotsSubtitle: Слайд-шоу или выбранный скриншот из игры
+  bgModeIcon: Иконка экземпляра
+  bgModeIconSubtitle: Использовать иконку игры как лёгкий фон
+  bgModeCustom: Своё изображение
+  bgModeCustomSubtitle: Выбрать изображение с компьютера
+  selectImageFile: Выбрать файл...
+  slideshowAll: Слайд-шоу из всех скриншотов
+  noScreenshotsAvailable: В этом экземпляре нет скриншотов
+  noThemeBgAvailable: Для этого экземпляра не задан фон темы
+  resetDefaultBg: Сбросить по умолчанию
+  newInstanceTitle: Создать экземпляр игры
+  newInstanceDesc: Выберите загрузчик модов и версию для нового экземпляра
+  editionToggle: Издание игры
+  loaderTitle: Загрузчик модов
+  mcVersion: Версия Minecraft
+  createGame: Создать игру
+  creatingGame: Создание…
+  accountSwitcherTitle: Аккаунты
+  accountSwitcherHint: Выберите активный аккаунт или добавьте новый
+  currentAccount: Текущий
+  tokenExpired: Сеанс истёк
+  addAccount: Добавить аккаунт
+  connectedRoom: P2P-комната
+  roomMembers: Участники комнаты
+  copyRoomCode: Скопировать код комнаты
+  roomCodeCopied: Код комнаты скопирован в буфер обмена!
+  tagMap: КАРТА
+  tagDatapack: ДАТАПАК
+  tagModpack: СБОРКА
+  tagResourcepack: РЕСУРСПАК
+  tagShader: ШЕЙДЕР
+  tagMod: МОД
+  allInstances: Все экземпляры
+  folder: Папка
+  ungrouped: Без папки
+  stopGame: Остановить игру
+  forceKill: Принудительно закрыть
+  forceKillHint: Немедленно завершить процесс игры (аварийная остановка)
+  gameStopped: Игра остановлена
+  gameKilled: Игра принудительно завершена
+  gameKilledBody: Процесс игры был принудительно закрыт.
+  clickToViewGame: 'Запущено: {name} (Нажмите для просмотра)'
+  createFolder: Создать папку
+  folderName: Название папки
+  folderColor: Цвет папки
+  folderNone: Без папки
+  removeFromFolder: Убрать из папки
+  editFolder: Изменить стиль папки
+  folderSettingTitle: Папка экземпляра
+  qaLaunchDesc: Запустить игру
+  qaLaunchInstance: Запустить {name}
+  qaAddInstanceDesc: Создать новый экземпляр Minecraft
+  qaTasksDesc: Просмотр загрузок и подключений
+  qaModsDesc: Управление установленными модами
+  qaInstanceSettingsDesc: Память, разрешение, версии
+  qaFolderDesc: Открыть папку в проводнике
+  qaBackgroundDesc: Настроить фоновое изображение
+  qaAccountDesc: Переключить или добавить профиль
+  qaDiscoverDesc: Просмотр модов, ресурспаков и карт
+  qaHelpDesc: Управление с геймпада и справка
+  qaFeedbackDesc: Сообщить о проблеме или оставить отзыв
+  qaExitDesc: Вернуться в обычный режим
+  helpTitle: Справка и управление с геймпада
+  helpSubtitle: Консольная навигация и сочетания клавиш геймпада
+  helpConfirmDesc: Запустить игру или активировать выбранный элемент
+  helpBackDesc: Закрыть текущее окно или вернуться назад
+  helpSwitchTabDesc: Переключаться между Библиотекой, Обзором, Сетевой игрой и Настройками
+  helpNavigateDesc: Перемещать фокус по элементам управления
+  helpEscDesc: Закрыть окно или вернуться в Библиотеку
+  helpF11Desc: Переключить полноэкранный режим
+  keyboardShortcuts: Сочетания клавиш
+  dpad: Крестовина
+  dpadAndStick: Крестовина / Левый стик
+  launchingGame: 'Запуск: {name}'
+  stopGameFailed: Не удалось остановить игру
+  defaultVersion: По умолчанию
+  deleteInstanceSuccess: '{name} удалён'
+  deleteInstanceFailed: Не удалось удалить экземпляр
+  playtimeHoursMinutes: '{hours} ч {minutes} мин'
+  playtimeMinutes: '{minutes} мин'
+  folderCreated: 'Папка создана: {name}'
+  folderNumbered: 'Папка {number}'
+  unnamedInstance: Экземпляр
+  screenshotsCount: 'Скриншотов: {count}'
+  screenshotNumber: 'Скриншот {number}'
+  imageFileFilter: Изображение
+  createInstanceFailed: Не удалось создать экземпляр
+  instanceCreatedSuccess: '{title} успешно создан!'
+  removeAccount: Удалить аккаунт
+  removeAccountConfirm: 'Удалить аккаунт «{name}» из этого лаунчера? Вы сможете войти снова позже.'
+  quickMenuSearchPlaceholder: Поиск действий или экземпляров...
+  modsEnabledSummary: 'Включено: {enabled} / {total}'
+  modToggleFailed: Не удалось переключить мод
+  worldsCount: 'Миров в этом экземпляре: {count}'
+  noWorldsHint: В этом экземпляре пока нет миров.
+  launchWorldFailed: Не удалось запустить мир
+  shaderEngineActive: '{name} активен'
+  shaderEngineRecommended: Рекомендуется Iris или OptiFine
+  shaderEngineRequiredHint: Установите Iris, Oculus или OptiFine в этот экземпляр, чтобы включить наборы шейдеров.
+  installedCount: 'Установлено: {count}'
+  shaderOffDesc: Отключить внешние шейдеры
+  blueprintsCount: 'Схем и чертежей в этом экземпляре: {count}'
+  blocksCount: 'Блоков: {count}'
+  byAuthor: 'от {author}'
+  downloadsCount: 'Загрузок: {count}'
+  marketEmpty: Подходящих результатов не найдено
+  targetInstance: Целевой экземпляр
+  noJavaInstanceSelected: Нет доступного экземпляра Java Edition
+  targetWorld: Целевой мир
+  noWorldsForDatapack: Создайте или откройте мир в этом экземпляре перед установкой датапака.
+  loadingVersions: Загрузка версий…
+  loadVersionsFailed: Не удалось загрузить версии проекта
+  datapacks: Датапаки
+  sortDownloads: По загрузкам
+  sortPopularity: По популярности
+  sortNewest: Новые
+  sortUpdated: Обновлённые
+  searchFailed: Не удалось выполнить поиск проектов
+  installFailed: Ошибка установки
+  togetherP2P: Совместная игра P2P
+  noServersTitle: Серверов пока нет
+  serverLaunchFailed: Не удалось подключиться к серверу
+  invalidServerAddress: Некорректный адрес сервера
+  serverAdded: Сервер добавлен
+  serverAddFailed: Не удалось добавить сервер
+  joinRoomFailed: Не удалось обновить P2P-комнату
+  copyFailed: Не удалось скопировать в буфер обмена
+  joinLanFailed: Не удалось подключиться к игре по локальной сети
+  testRumbleHint: Отправить короткий импульс вибрации на активный геймпад
+  testRumbleUnavailable: Геймпад с поддержкой вибрации не обнаружен
 instanceRepair:
   disabledDependency: 'Возможная зависимость установлена, но отключена: {file}. Проверьте её версию перед включением в разделе «Моды».'
   heapOomAdvice: 'Этот отчёт указывает на нехватку памяти кучи Java (OOM). Если проблема повторяется, проверьте настройки памяти перед увеличением объёма.'

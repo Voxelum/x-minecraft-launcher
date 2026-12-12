@@ -1768,7 +1768,7 @@ save:
   useMouseRotate: استخدم الماوس لتدوير المنظور
   useScrollZoom: استخدم بكرة الماوس للتكبير والتصغير
   world: العالم
-  empty: No worlds found
+  empty: ملقناش عوالم
 screenshots:
   empty: معندكش أي لقطات شاشة
   gallery: معرض لقطات الشاشة
@@ -2551,7 +2551,7 @@ shaderPack:
   selectSearchHint: ابحث واختر حزمة الشيدر
   showDirectory: عرض مجلد حزم الشيدر
   showFile: عرض حزمة الشيدر دي في المجلد
-  'off': 'Off'
+  'off': 'مقفول'
   translate:
     badge: "مترجم"
     dirInstance: "النسخة دي"
@@ -2953,6 +2953,16 @@ gamepad:
   modInstalled: تم تثبيت مود الدراع بنجاح! هيشتغل المرة الجاية لما تشغل ماينكرافت.
   modInstalledNotify: تم تثبيت {name} لدعم دراع التحكم جوة اللعبة.
   modNotFound: ملقناش إصدار متوافق لـ {loader} على ماينكرافت {version}.
+  modMidnightControlsDesc: دعم كامل لدراع التحكم مع تلميحات على الشاشة لـ Fabric و Quilt.
+  modControllableDesc: دعم دراعات Xbox و PlayStation لـ Forge و NeoForge.
+  autoEnableLabel: تفعيل التحكم تلقائياً
+  autoEnableHint: تفعيل التنقل بالدراع تلقائياً لما يتوصل دراع تحكم.
+  autoOpenKeyboardLabel: فتح كيبورد Steam تلقائياً
+  autoOpenKeyboardHint: فتح كيبورد Steam على الشاشة لما تقف على خانة كتابة.
+  focusTooltipsLabel: عرض التلميحات عند التركيز
+  focusTooltipsHint: عرض التلميحات لما تتنقل بين العناصر باستخدام الدراع.
+  disableModPromptLabel: تعطيل اقتراحات مود الدراع
+  disableModPromptHint: عدم طلب تثبيت مودات الدراع لما تشغل اللعبة بالدراع.
   settingSteamTitle: إضافة اللانشر لـ Steam
   steamAddedNotify: اللانشر انضاف لمكتبة Steam بنجاح! يا ريت ترستر Steam عشان تشوفه.
   steamAlreadyAddedNotify: اللانشر موجود بالفعل في مكتبة Steam بتاعتك.
@@ -2960,128 +2970,188 @@ gamepad:
   steamDeckDesc: اكتشفنا إنك بتشغل اللعبة على Steam Deck. تحب تضيف XMCL لمكتبة Steam كأداة مش من Steam عشان تستمتع بمميزات الـ Steam overlay ودعم الدراع الكامل في Gaming Mode؟
   steamDeckAddBtn: إضافة لـ Steam ({btn})
   steamDeckCancelBtn: إلغاء ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: الدراع اتفصل
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: الدخول إلى وضع Big Picture
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  title: وضع الشاشة الكبيرة
+  description: تجربة ملء الشاشة للعب من الكنبة وبالدراع مستوحاة من Steam Big Picture.
+  enter: الدخول لوضع الشاشة الكبيرة
+  exit: الخروج من الشاشة الكبيرة
+  launchByDefault: التشغيل في وضع الشاشة الكبيرة افتراضياً
+  launchByDefaultHint: فتح اللانشر في وضع الشاشة الكبيرة تلقائياً عند التشغيل.
+  autoOnGamepad: الدخول التلقائي عند توصيل الدراع
+  autoOnGamepadHint: التحويل لوضع الشاشة الكبيرة لما يتم اكتشاف دراع تحكم.
+  library: المكتبة
+  discover: استكشف
+  multiplayer: اللعب الجماعي
+  settings: الإعدادات
+  play: العب
+  launching: جاري التشغيل...
+  running: شغالة
+  stop: إيقاف
+  manage: إدارة
+  instanceSettings: الخيارات
+  openFolder: فتح المجلد
+  addInstance: إضافة نسخة
+  noInstances: مفيش نسخ موجودة
+  createFirstInstance: اعمل نسخة جديدة أو استورد نسخة عشان تبدأ
+  recentInstances: النسخ
+  controllerConnected: الدراع متوصل
+  noController: الكيبورد والماوس
+  virtualKeyboard: الكيبورد الافتراضي
+  switchTab: تبديل التبويبات
+  quickMenu: القائمة السريعة
+  quickMenuDesc: وصول سريع للألعاب والإعدادات وإجراءات اللانشر
+  quickActions: إجراءات سريعة
+  mods: المودات والإضافات
+  noRunningTasksHint: كل التحميلات والتثبيتات والمهام اللي في الخلفية خلصت.
+  tasks: المهام
+  battery: البطارية
+  charging: بيشحن
+  desktopMode: وضع سطح المكتب
+  testRumble: تجربة الاهتزاز
+  testRumbleSuccess: تم إرسال اهتزاز للدراع!
+  filterCompatibleOnly: متوافق مع {version}
+  showAllVersions: كل الإصدارات
+  installedSuccess: تم تثبيت {title} بنجاح!
+  noVersionsFound: ملقناش إصدارات متوافقة للعنصر ده.
+  joinRoom: الانضمام لغرفة
+  shareGame: استضافة ومشاركة اللعبة
+  changeBackground: تغيير الخلفية
+  backgroundDialogTitle: إعدادات خلفية اللعبة
+  bgModeAuto: افتراضي (تلقائي)
+  bgModeTheme: خلفية سمة النسخة
+  bgModeThemeSubtitle: استخدام الخلفية المتظبطة في سمة النسخة
+  bgModeScreenshots: لقطات من جوة اللعبة
+  bgModeScreenshotsSubtitle: عرض شرائح أو لقطة معينة من اللعبة
+  bgModeIcon: أيقونة النسخة
+  bgModeIconSubtitle: استخدام أيقونة اللعبة كخلفية هادية
+  bgModeCustom: صورة مخصصة
+  bgModeCustomSubtitle: اختار صورة مخصصة من جهازك
+  selectImageFile: اختيار ملف...
+  slideshowAll: عرض شرائح لكل اللقطات
+  noScreenshotsAvailable: مفيش لقطات شاشة في النسخة دي
+  noThemeBgAvailable: مفيش خلفية سمة متظبطة للنسخة دي
+  resetDefaultBg: إرجاع للافتراضي
+  newInstanceTitle: إنشاء نسخة لعبة
+  newInstanceDesc: اختار المودلودر والإصدار للعبتك الجديدة
+  editionToggle: إصدار اللعبة
+  loaderTitle: محمّل المودات
+  mcVersion: إصدار ماينكرافت
+  createGame: إنشاء اللعبة
+  creatingGame: جاري الإنشاء…
+  accountSwitcherTitle: الحسابات
+  accountSwitcherHint: اختار حساب نشط أو ضيف حساب جديد
+  currentAccount: الحالي
+  tokenExpired: الجلسة انتهت
+  addAccount: إضافة حساب جديد
+  connectedRoom: غرفة P2P
+  roomMembers: أعضاء الغرفة
+  copyRoomCode: نسخ كود الغرفة
+  roomCodeCopied: تم نسخ كود الغرفة للحافظة!
+  tagMap: خريطة
+  tagDatapack: داتاباك
+  tagModpack: حزمة مودات
+  tagResourcepack: حزمة موارد
+  tagShader: شيدر
+  tagMod: مود
+  allInstances: كل النسخ
+  folder: مجلد
+  ungrouped: بدون مجموعة
+  stopGame: إيقاف اللعبة
+  forceKill: إغلاق إجباري
+  forceKillHint: إنهاء عملية اللعبة فوراً (إيقاف طوارئ)
+  gameStopped: اللعبة وقفت
+  gameKilled: تم إنهاء اللعبة
+  gameKilledBody: تم إغلاق عملية اللعبة بالقوة.
+  clickToViewGame: 'شغالة: {name} (اضغط للعرض)'
+  createFolder: إنشاء مجلد
+  folderName: اسم المجلد
+  folderColor: لون المجلد
+  folderNone: بدون مجموعة
+  removeFromFolder: إزالة من المجلد
+  editFolder: تعديل شكل المجلد
+  folderSettingTitle: مجلد النسخة
+  qaLaunchDesc: تشغيل اللعبة
+  qaLaunchInstance: تشغيل {name}
+  qaAddInstanceDesc: إنشاء نسخة ماينكرافت جديدة
+  qaTasksDesc: عرض التحميلات والاتصالات
+  qaModsDesc: إدارة المودات المثبتة
+  qaInstanceSettingsDesc: الذاكرة، الدقة، الإصدارات
+  qaFolderDesc: فتح المجلد في مستكشف الملفات
+  qaBackgroundDesc: تخصيص صورة الخلفية
+  qaAccountDesc: تبديل أو إضافة حساب مستخدم
+  qaDiscoverDesc: تصفح المودات وحزم الموارد والخرائط
+  qaHelpDesc: أزرار التحكم والدليل
+  qaFeedbackDesc: الإبلاغ عن مشكلة أو إرسال ملاحظات
+  qaExitDesc: الرجوع لوضع سطح المكتب
+  helpTitle: المساعدة وأزرار التحكم
+  helpSubtitle: تنقل بأسلوب الكونسول واختصارات الدراع
+  helpConfirmDesc: تشغيل اللعبة أو تفعيل العنصر المحدد
+  helpBackDesc: قفل النافذة الحالية أو الرجوع للشاشة اللي فاتت
+  helpSwitchTabDesc: التبديل بين المكتبة واستكشف واللعب الجماعي والإعدادات
+  helpNavigateDesc: تحريك التركيز بين عناصر التحكم
+  helpEscDesc: قفل النافذة أو الرجوع للمكتبة
+  helpF11Desc: تبديل وضع ملء الشاشة
+  keyboardShortcuts: اختصارات الكيبورد
+  dpad: أزرار الاتجاهات
+  dpadAndStick: أزرار الاتجاهات / العصاية الشمال
+  launchingGame: 'جاري تشغيل: {name}'
+  stopGameFailed: فشل إيقاف اللعبة
+  defaultVersion: افتراضي
+  deleteInstanceSuccess: تم حذف {name}
+  deleteInstanceFailed: فشل حذف النسخة
+  playtimeHoursMinutes: '{hours} س {minutes} د'
+  playtimeMinutes: '{minutes} د'
+  folderCreated: 'تم إنشاء المجلد: {name}'
+  folderNumbered: مجلد {number}
+  unnamedInstance: نسخة
+  screenshotsCount: '{count} لقطات شاشة'
+  screenshotNumber: لقطة شاشة {number}
+  imageFileFilter: صورة
+  createInstanceFailed: فشل إنشاء النسخة
+  instanceCreatedSuccess: تم إنشاء {title} بنجاح!
+  removeAccount: حذف الحساب
+  removeAccountConfirm: تحب تحذف الحساب "{name}" من اللانشر ده؟ تقدر تسجل دخول تاني بعدين.
+  quickMenuSearchPlaceholder: ابحث في الإجراءات أو النسخ...
+  modsEnabledSummary: '{enabled} / {total} مفعّل'
+  modToggleFailed: فشل تبديل حالة المود
+  worldsCount: '{count} عوالم في النسخة دي'
+  noWorldsHint: مفيش عوالم في النسخة دي لسه.
+  launchWorldFailed: فشل تشغيل العالم
+  shaderEngineActive: '{name} شغال'
+  shaderEngineRecommended: بننصح بـ Iris أو OptiFine
+  shaderEngineRequiredHint: ثبّت Iris أو Oculus أو OptiFine في النسخة دي عشان تفعل حزم الشيدر.
+  installedCount: '{count} مثبت'
+  shaderOffDesc: تعطيل الشيدرات الخارجية
+  blueprintsCount: '{count} مخططات وتصاميم في النسخة دي'
+  blocksCount: '{count} بلوك'
+  byAuthor: بواسطة {author}
+  downloadsCount: '{count} تحميل'
+  marketEmpty: مفيش نتائج مطابقة
+  targetInstance: النسخة المستهدفة
+  noJavaInstanceSelected: مفيش نسخة Java Edition متاحة
+  targetWorld: العالم المستهدف
+  noWorldsForDatapack: اعمل أو افتح عالم في النسخة دي قبل ما تثبت داتاباك.
+  loadingVersions: جاري تحميل الإصدارات…
+  loadVersionsFailed: فشل تحميل إصدارات المشروع
+  datapacks: الداتاباك
+  sortDownloads: الأكثر تحميلاً
+  sortPopularity: الأكثر شهرة
+  sortNewest: الأحدث
+  sortUpdated: آخر تحديث
+  searchFailed: فشل البحث في المشاريع
+  installFailed: فشل التثبيت
+  togetherP2P: اللعب معاً P2P
+  noServersTitle: مفيش سيرفرات لسه
+  serverLaunchFailed: فشل تشغيل السيرفر
+  invalidServerAddress: عنوان السيرفر مش صحيح
+  serverAdded: تم إضافة السيرفر
+  serverAddFailed: فشل إضافة السيرفر
+  joinRoomFailed: فشل تحديث غرفة P2P
+  copyFailed: فشل النسخ للحافظة
+  joinLanFailed: فشل الاتصال بلعبة الشبكة المحلية (LAN)
+  testRumbleHint: إرسال نبضة اهتزاز قصيرة للدراع الشغال دلوقتي
+  testRumbleUnavailable: مفيش دراع بيدعم الاهتزاز متوصل حالياً
 xmclAccount:
   accountSummary: الحساب
   confirmMerge: تأكيد دمج الحسابات

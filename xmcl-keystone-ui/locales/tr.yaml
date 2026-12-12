@@ -1570,7 +1570,7 @@ save:
   noSavesFound: Dünya kaydı bulunamadı
   noSavesInstalled: Hiç dünya kaydınız yok.
   world: Dünya
-  empty: No worlds found
+  empty: Dünya bulunamadı
 screenshots:
   showInFolder: Klasörde Göster
   empty: Hiç ekran görüntünüz yok
@@ -2353,7 +2353,7 @@ shaderPack:
   search: Shader paketleri ara...
   noLocalPacksFound: Aramanızla eşleşen yerel gölgelendirici paketi bulunamadı.
   noPacksInstalled: Hiç gölgelendirici paketiniz yüklü değil.
-  'off': 'Off'
+  'off': Kapalı
   translate:
     badge: "Çevrildi"
     dirInstance: "bu örnekte"
@@ -2955,6 +2955,8 @@ gamepad:
   modInstalled: Kontrolcü modu başarıyla yüklendi! Minecraft'ı bir sonraki başlatışınızda etkin olacaktır.
   modInstalledNotify: Oyun içi kontrolcü desteği için {name} yüklendi.
   modNotFound: Minecraft {version} üzerindeki {loader} için uyumlu sürüm bulunamadı.
+  modMidnightControlsDesc: Fabric ve Quilt için ekran üstü ipuçlarıyla tam kontrolcü desteği.
+  modControllableDesc: Forge ve NeoForge için Xbox ve PlayStation kontrolcü desteği.
   settingSteamTitle: Başlatıcıyı Steam'e Ekle
   steamAddedNotify: Başlatıcı Steam Kütüphanesine başarıyla eklendi! Görmek için lütfen Steam'i yeniden başlatın.
   steamAlreadyAddedNotify: Başlatıcı zaten Steam Kütüphanenizde var.
@@ -2962,128 +2964,196 @@ gamepad:
   steamDeckDesc: Steam Deck üzerinde çalıştığınızı algıladık. Oyun Modunda tam Steam arayüzü ve kontrolcü entegrasyonu için X Minecraft Başlatıcısını Steam Kütüphanenize Steam dışı bir oyun olarak eklemek ister misiniz?
   steamDeckAddBtn: Steam'e Ekle ({btn})
   steamDeckCancelBtn: İptal Et ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: Kontrolcü Bağlantısı Kesildi
+  autoEnableLabel: Kontrolleri Otomatik Etkinleştir
+  autoEnableHint: Bir kontrolcü algılandığında oyun kumandası gezintisini otomatik olarak etkinleştir.
+  autoOpenKeyboardLabel: Steam Klavyesini Otomatik Aç
+  autoOpenKeyboardHint: Metin giriş alanlarına odaklanıldığında Steam Ekran Klavyesini aç.
+  focusTooltipsLabel: Odaklanınca İpuçlarını Göster
+  focusTooltipsHint: Oyun kumandası odağıyla öğeler arasında gezinirken araç ipuçlarını göster.
+  disableModPromptLabel: Kontrolcü Modu Önerilerini Devre Dışı Bırak
+  disableModPromptHint: Oyun kumandasıyla başlatırken kontrolcü modu yükleme önerisi gösterme.
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture Modu
+  description: Steam Big Picture'dan ilham alan, tam ekran koltuk ve oyun kumandası deneyimi.
   enter: Big Picture modunu aç
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
+  exit: Big Picture'dan Çık
+  launchByDefault: Varsayılan olarak Big Picture modunda başlat
+  launchByDefaultHint: Başlangıçta başlatıcıyı otomatik olarak Big Picture Modunda aç.
+  autoOnGamepad: Kontrolcü Bağlandığında Otomatik Gir
+  autoOnGamepadHint: Bir oyun kumandası algılandığında Big Picture Moduna geç.
+  library: Kütüphane
+  discover: Keşfet
+  multiplayer: Çok Oyunculu
+  settings: Ayarlar
+  play: Oyna
+  launching: Başlatılıyor...
+  running: Çalışıyor
+  stop: Durdur
+  manage: Yönet
+  instanceSettings: Seçenekler
+  openFolder: Klasörü Aç
+  addInstance: Örnek Ekle
+  noInstances: Örnek bulunamadı
+  createFirstInstance: Başlamak için bir örnek oluşturun veya içe aktarın
+  recentInstances: Örnekler
+  controllerConnected: Kontrolcü Bağlandı
+  noController: Klavye ve Fare
+  virtualKeyboard: Sanal Klavye
+  switchTab: Sekmeleri Değiştir
+  quickMenu: Hızlı Menü
+  quickMenuDesc: Oyunlara, ayarlara ve başlatıcı eylemlerine hızlı erişim
+  quickActions: Hızlı Eylemler
+  mods: Modlar ve Eklentiler
+  noRunningTasksHint: Tüm indirmeler, yüklemeler ve arka plan görevleri tamamlandı.
+  tasks: Görevler
+  battery: Pil
+  charging: Şarj Oluyor
+  desktopMode: Masaüstü Modu
+  testRumble: Titreşimi Test Et
+  testRumbleSuccess: Kontrolcüye titreşim sinyali gönderildi!
+  filterCompatibleOnly: '{version} ile uyumlu'
+  showAllVersions: Tüm sürümler
+  installedSuccess: '{title} başarıyla yüklendi!'
+  noVersionsFound: Bu öğe için uyumlu sürüm bulunamadı.
+  joinRoom: Odaya Katıl
+  shareGame: Oyunu Barındır ve Paylaş
+  changeBackground: Arka Planı Değiştir
+  backgroundDialogTitle: Oyun Arka Plan Ayarları
+  bgModeAuto: Varsayılan (Otomatik)
+  bgModeTheme: Örnek Teması Arka Planı
+  bgModeThemeSubtitle: Örnek temasında yapılandırılmış duvar kağıdını kullan
+  bgModeScreenshots: Oyun İçi Ekran Görüntüleri
+  bgModeScreenshotsSubtitle: Slayt gösterisi veya oyundan belirli bir ekran görüntüsü
+  bgModeIcon: Örnek Simgesi
+  bgModeIconSubtitle: Oyun simgesini sade bir arka plan olarak kullan
+  bgModeCustom: Özel Görsel
+  bgModeCustomSubtitle: Bilgisayarınızdan özel bir görsel seçin
+  selectImageFile: Dosya Seç...
+  slideshowAll: Tüm ekran görüntülerinin slayt gösterisi
+  noScreenshotsAvailable: Bu örnekte ekran görüntüsü bulunamadı
+  noThemeBgAvailable: Bu örnek için tema arka planı yapılandırılmamış
+  resetDefaultBg: Varsayılana Sıfırla
+  newInstanceTitle: Oyun Örneği Oluştur
+  newInstanceDesc: Yeni oyununuz için bir mod yükleyici ve sürüm seçin
+  editionToggle: Oyun Sürümü
+  loaderTitle: Mod Yükleyici
+  mcVersion: Minecraft Sürümü
+  createGame: Oyun Oluştur
+  creatingGame: Oluşturuluyor…
+  accountSwitcherTitle: Hesaplar
+  accountSwitcherHint: Etkin bir hesap seçin veya yeni bir hesap ekleyin
+  currentAccount: Geçerli
+  tokenExpired: Oturum Süresi Doldu
+  addAccount: Yeni Hesap Ekle
+  connectedRoom: P2P Odası
+  roomMembers: Oda Üyeleri
+  copyRoomCode: Oda Kodunu Kopyala
+  roomCodeCopied: Oda kodu panoya kopyalandı!
+  tagMap: HARİTA
+  tagDatapack: VERİ PAKETİ
+  tagModpack: MOD PAKETİ
+  tagResourcepack: KAYNAK PAKETİ
+  tagShader: GÖLGELENDİRİCİ
   tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  allInstances: Tüm Örnekler
+  folder: Klasör
+  ungrouped: Gruplanmamış
+  stopGame: Oyunu Durdur
+  forceKill: Zorla Kapat
+  forceKillHint: Oyun işlemini hemen zorla sonlandır (Acil Durdurma)
+  gameStopped: Oyun Durduruldu
+  gameKilled: Oyun Sonlandırıldı
+  gameKilledBody: Oyun işlemi zorla kapatıldı.
+  clickToViewGame: 'Çalışıyor: {name} (Görüntülemek için tıklayın)'
+  createFolder: Klasör Oluştur
+  folderName: Klasör Adı
+  folderColor: Klasör Rengi
+  folderNone: Gruplanmamış
+  removeFromFolder: Klasörden Kaldır
+  editFolder: Klasör Stilini Düzenle
+  folderSettingTitle: Örnek Klasörü
+  qaLaunchDesc: Oyunu başlat
+  qaLaunchInstance: '{name} başlat'
+  qaAddInstanceDesc: Yeni Minecraft örneği oluştur
+  qaTasksDesc: İndirmeleri ve bağlantıları görüntüle
+  qaModsDesc: Yüklü modları yönet
+  qaInstanceSettingsDesc: Bellek, çözünürlük, sürümler
+  qaFolderDesc: Klasörü dosya gezgininde aç
+  qaBackgroundDesc: Arka plan duvar kağıdını özelleştir
+  qaAccountDesc: Kullanıcı profilini değiştir veya ekle
+  qaDiscoverDesc: Modlara, kaynak paketlerine ve haritalara göz at
+  qaHelpDesc: Kontrolcü kontrolleri ve rehber
+  qaFeedbackDesc: Sorun bildir veya geri bildirim gönder
+  qaExitDesc: Masaüstü moduna dön
+  helpTitle: Yardım ve Kontrolcü Kontrolleri
+  helpSubtitle: Konsol tarzı gezinme ve kontrolcü kısayolları
+  helpConfirmDesc: Oyunu başlat veya odaklanılan öğeyi etkinleştir
+  helpBackDesc: Geçerli pencereyi kapat veya önceki görünüme dön
+  helpSwitchTabDesc: Kütüphane, Keşfet, Çok Oyunculu ve Ayarlar arasında geçiş yap
+  helpNavigateDesc: Odağı kontroller arasında taşı
+  helpEscDesc: Pencereyi kapat veya Kütüphaneye dön
+  helpF11Desc: Tam ekranı aç/kapat
+  keyboardShortcuts: Klavye Kısayolları
+  dpad: D-Pad
+  dpadAndStick: D-Pad / Sol Analog
+  launchingGame: 'Başlatılıyor: {name}'
+  stopGameFailed: Oyun durdurulamadı
+  defaultVersion: Varsayılan
+  deleteInstanceSuccess: '{name} silindi'
+  deleteInstanceFailed: Örnek silinemedi
+  playtimeHoursMinutes: '{hours} sa {minutes} dk'
+  playtimeMinutes: '{minutes} dk'
+  folderCreated: 'Klasör oluşturuldu: {name}'
+  folderNumbered: 'Klasör {number}'
+  unnamedInstance: Örnek
+  screenshotsCount: '{count} ekran görüntüsü'
+  screenshotNumber: 'Ekran Görüntüsü {number}'
+  imageFileFilter: Görsel
+  createInstanceFailed: Örnek oluşturulamadı
+  instanceCreatedSuccess: '{title} başarıyla oluşturuldu!'
+  removeAccount: Hesabı Kaldır
+  removeAccountConfirm: '"{name}" hesabı bu başlatıcıdan kaldırılsın mı? Daha sonra tekrar giriş yapabilirsiniz.'
+  quickMenuSearchPlaceholder: Eylem veya örnek ara...
+  modsEnabledSummary: '{enabled} / {total} etkin'
+  modToggleFailed: Mod durumu değiştirilemedi
+  worldsCount: 'Bu örnekte {count} dünya'
+  noWorldsHint: Bu örnekte henüz dünya bulunamadı.
+  launchWorldFailed: Dünya başlatılamadı
+  shaderEngineActive: '{name} etkin'
+  shaderEngineRecommended: Iris veya OptiFine önerilir
+  shaderEngineRequiredHint: Gölgelendirici paketlerini etkinleştirmek için bu örneğe Iris, Oculus veya OptiFine yükleyin.
+  installedCount: '{count} yüklü'
+  shaderOffDesc: Harici gölgelendiricileri devre dışı bırak
+  blueprintsCount: 'Bu örnekte {count} şema ve plan'
+  blocksCount: '{count} blok'
+  byAuthor: '{author} tarafından'
+  downloadsCount: '{count} indirme'
+  marketEmpty: Eşleşen sonuç bulunamadı
+  targetInstance: Hedef Örnek
+  noJavaInstanceSelected: Kullanılabilir Java Edition örneği yok
+  targetWorld: Hedef Dünya
+  noWorldsForDatapack: Veri paketi yüklemeden önce bu örnekte bir dünya oluşturun veya açın.
+  loadingVersions: Sürümler yükleniyor…
+  loadVersionsFailed: Proje sürümleri yüklenemedi
+  datapacks: Veri Paketleri
+  sortDownloads: En Çok İndirilen
+  sortPopularity: Popülerlik
+  sortNewest: En Yeni
+  sortUpdated: Güncellenen
+  searchFailed: Proje araması başarısız oldu
+  installFailed: Kurulum başarısız oldu
+  togetherP2P: Birlikte P2P
+  noServersTitle: Henüz sunucu yok
+  serverLaunchFailed: Sunucu başlatılamadı
+  invalidServerAddress: Geçersiz sunucu adresi
+  serverAdded: Sunucu eklendi
+  serverAddFailed: Sunucu eklenemedi
+  joinRoomFailed: P2P odası güncellenemedi
+  copyFailed: Panoya kopyalanamadı
+  joinLanFailed: Yerel ağ oyununa bağlanılamadı
+  testRumbleHint: Etkin kontrolcünüze kısa bir titreşim darbesi gönderin
+  testRumbleUnavailable: Titreşim destekli kontrolcü algılanmadı
 xmclAccount:
   accountSummary: Hesap
   confirmMerge: Hesap birleştirmeyi onayla

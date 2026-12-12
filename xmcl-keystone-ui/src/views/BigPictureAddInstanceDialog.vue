@@ -31,7 +31,7 @@
           data-gamepad-focusable
           @click="model = false"
         >
-          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <span v-if="gamepadActive" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
           <v-icon v-else size="20">close</v-icon>
         </button>
       </div>
@@ -56,7 +56,7 @@
             <img
               :src="BuiltinImages.minecraft"
               class="w-6 h-6 object-contain drop-shadow"
-              alt="Java"
+              alt=""
             />
             <span class="text-sm tracking-wide">{{ t('instances.editionJava') }}</span>
             <v-icon v-if="creation.data.edition === 'java'" size="18" color="primary" class="ml-0.5"
@@ -71,13 +71,15 @@
                 ? 'bg-gradient-to-r from-primary/25 to-primary/10 border-2 border-primary text-white font-bold shadow-[0_0_24px_rgba(var(--v-theme-primary),0.35)] scale-[1.01]'
                 : 'bg-white/[0.04] hover:bg-white/[0.09] border border-[var(--color-border)] text-white/70 font-medium'
             "
+            :disabled="!hasMinecraftLicense"
+            :title="!hasMinecraftLicense ? t('bedrock.licenseRequired') : undefined"
             data-gamepad-focusable
             @click="onSelectEdition('bedrock')"
           >
             <img
               :src="BuiltinImages.bedrock"
               class="w-6 h-6 object-contain drop-shadow"
-              alt="Bedrock"
+              alt=""
             />
             <span class="text-sm tracking-wide">{{ t('instances.editionBedrock') }}</span>
             <v-icon
@@ -89,6 +91,9 @@
             >
           </button>
         </div>
+        <div v-if="!hasMinecraftLicense" class="text-xs text-warning">
+          {{ t('bedrock.licenseRequired') }}
+        </div>
       </div>
 
       <!-- Instance Name Input -->
@@ -98,8 +103,8 @@
         </div>
         <v-text-field
           v-model="creation.data.name"
-          :placeholder="placeHolderName"
-          :append-inner-icon="gamepadConnected ? 'keyboard' : undefined"
+          :placeholder="effectivePlaceholderName"
+          :append-inner-icon="gamepadActive ? 'keyboard' : undefined"
           variant="outlined"
           density="comfortable"
           rounded="xl"
@@ -130,7 +135,7 @@
           data-gamepad-focusable
           @click="onCreateInstance"
         >
-          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+          <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
           <v-progress-circular v-if="creating" indeterminate size="20" width="3" color="white" />
           <v-icon v-else size="20">add</v-icon>
           <span>{{ creating ? t('bigPicture.creatingGame') : t('bigPicture.createGame') }}</span>
@@ -179,14 +184,14 @@ const { t } = useI18n()
 const { notify } = useNotifier()
 const { openVirtualKeyboard } = useBigPicture()
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 
 const { gameProfile } = injection(kUserContext)
 const { instances } = injection(kInstances)
-const { path: currentPath, select } = injection(kInstance)
-const { fix } = injection(kInstanceVersionInstall)
+const { select } = injection(kInstance)
+const { installRuntime } = injection(kInstanceVersionInstall)
 const { versions: localVersions } = injection(kLocalVersions)
 
 const creation = useInstanceCreation(gameProfile, instances)
@@ -203,18 +208,18 @@ isSupported()
   })
 const { hasMinecraftLicense } = useHasMinecraftLicense()
 
-// Editions
+const effectivePlaceholderName = computed(() =>
+  creation.data.edition === 'bedrock' ? t('instances.editionBedrock') : placeHolderName.value,
+)
+
+// Editions (preserve user-typed name instead of overwriting with hardcoded 'Bedrock')
 function onSelectEdition(edition: InstanceEdition) {
+  if (edition === 'bedrock' && !hasMinecraftLicense.value) return
   creation.data.edition = edition
-  if (edition === 'bedrock') {
-    creation.data.name = 'Bedrock'
-  } else if (creation.data.name === 'Bedrock') {
-    creation.data.name = ''
-  }
 }
 
 // Minecraft Versions
-const { versions: allMinecraftVersions, release: latestRelease } = useMinecraftVersions()
+const { release: latestRelease } = useMinecraftVersions()
 
 watch(
   latestRelease,
@@ -228,6 +233,7 @@ watch(
 
 // Creation
 const creating = ref(false)
+let dialogSessionId = 0
 
 async function onCreateInstance() {
   if (creating.value) return
@@ -235,51 +241,66 @@ async function onCreateInstance() {
   if (isBedrock && !hasMinecraftLicense.value) {
     notify({
       level: 'error',
-      title: t('bedrock.installFailed'),
+      title: t('bigPicture.createInstanceFailed'),
       body: t('bedrock.licenseRequired'),
     })
     return
   }
 
+  // Snapshot draft metadata before creation.create() resets the form.
+  const sessionAtStart = dialogSessionId
+  const createdNameSnapshot = creation.data.name.trim() || effectivePlaceholderName.value
+  const runtimeSnapshot = { ...creation.data.runtime }
+
   creating.value = true
   try {
+    let selectedOnce = false
     const newPath = await creation.create((path) => {
+      selectedOnce = true
       select(path)
-      currentPath.value = path
-      model.value = false
+      if (sessionAtStart === dialogSessionId) {
+        model.value = false
+      }
     })
 
     if (newPath) {
-      select(newPath)
-      currentPath.value = newPath
-      model.value = false
+      if (!selectedOnce) {
+        select(newPath)
+        if (sessionAtStart === dialogSessionId) {
+          model.value = false
+        }
+      }
+
+      notify({
+        level: 'success',
+        title: t('bigPicture.instanceCreatedSuccess', { title: createdNameSnapshot }),
+      })
 
       if (isBedrock) {
         try {
           const instStatus = await getInstallation()
           if (!instStatus.installed) {
-            installBedrock().catch((err) => console.error('Failed to auto install Bedrock:', err))
+            await installBedrock()
           }
-        } catch (e) {
-          console.error(e)
+        } catch (err: any) {
+          notify({
+            level: 'error',
+            title: t('bedrock.installFailed'),
+            body: err?.message || String(err),
+          })
         }
-      } else {
-        await fix().catch(() => {})
+      } else if (runtimeSnapshot.minecraft) {
+        void installRuntime(newPath, runtimeSnapshot).catch((err: any) => {
+          notify({
+            level: 'error',
+            title: t('bigPicture.installFailed'),
+            body: err?.message || String(err),
+          })
+        })
       }
-      notify({
-        level: 'success',
-        title: t('bigPicture.installedSuccess', {
-          title: creation.data.name || placeHolderName.value,
-        }),
-      })
-      creation.reset()
     }
-  } catch (err: any) {
-    notify({
-      level: 'error',
-      title: 'Failed to create instance',
-      body: err?.message,
-    })
+  } catch {
+    // useInstanceCreation already notifies the user on creation failure.
   } finally {
     creating.value = false
   }
@@ -287,6 +308,7 @@ async function onCreateInstance() {
 
 watch(model, (open) => {
   if (open) {
+    dialogSessionId++
     creation.reset()
     if (latestRelease.value) {
       creation.data.runtime.minecraft = latestRelease.value.id

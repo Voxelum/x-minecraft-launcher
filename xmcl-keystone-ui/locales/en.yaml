@@ -3045,6 +3045,8 @@ gamepad:
   modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
   modInstalledNotify: '{name} has been installed for in-game controller support.'
   modNotFound: No compatible version found for {loader} on Minecraft {version}.
+  modMidnightControlsDesc: Full controller support with on-screen hints for Fabric and Quilt.
+  modControllableDesc: Xbox and PlayStation controller support for Forge and NeoForge.
   autoEnableLabel: Auto Enable Controls
   autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
   autoOpenKeyboardLabel: Auto Open Steam Keyboard
@@ -3174,6 +3176,74 @@ bigPicture:
   qaHelpDesc: Controller controls and guide
   qaFeedbackDesc: Report an issue or give feedback
   qaExitDesc: Return to desktop mode
+  helpTitle: Help & Controller Controls
+  helpSubtitle: Console-style navigation and controller shortcuts
+  helpConfirmDesc: Launch game or activate the focused item
+  helpBackDesc: Close the current modal or return to the previous view
+  helpSwitchTabDesc: Switch between Library, Discover, Multiplayer, and Settings
+  helpNavigateDesc: Move focus across controls
+  helpEscDesc: Close modal or return to Library
+  helpF11Desc: Toggle fullscreen
+  keyboardShortcuts: Keyboard Shortcuts
+  dpad: D-Pad
+  dpadAndStick: D-Pad / L-Stick
+  launchingGame: 'Launching: {name}'
+  stopGameFailed: Failed to stop game
+  defaultVersion: Default
+  deleteInstanceSuccess: '{name} deleted'
+  deleteInstanceFailed: Failed to delete instance
+  playtimeHoursMinutes: '{hours}h {minutes}m'
+  playtimeMinutes: '{minutes}m'
+  folderCreated: 'Folder created: {name}'
+  folderNumbered: 'Folder {number}'
+  unnamedInstance: Instance
+  screenshotsCount: '{count} screenshots'
+  screenshotNumber: 'Screenshot {number}'
+  imageFileFilter: Image
+  createInstanceFailed: Failed to create instance
+  instanceCreatedSuccess: '{title} created successfully!'
+  removeAccount: Remove Account
+  removeAccountConfirm: 'Remove account "{name}" from this launcher? You can sign in again later.'
+  quickMenuSearchPlaceholder: Search actions or instances...
+  modsEnabledSummary: '{enabled} / {total} enabled'
+  modToggleFailed: Failed to toggle mod
+  worldsCount: '{count} worlds in this instance'
+  noWorldsHint: No worlds found in this instance yet.
+  launchWorldFailed: Failed to launch world
+  shaderEngineActive: '{name} active'
+  shaderEngineRecommended: Iris or OptiFine recommended
+  shaderEngineRequiredHint: Install Iris, Oculus, or OptiFine in this instance to activate shader packs.
+  installedCount: '{count} installed'
+  shaderOffDesc: Disable external shaders
+  blueprintsCount: '{count} blueprints and schematics in this instance'
+  blocksCount: '{count} blocks'
+  byAuthor: 'by {author}'
+  downloadsCount: '{count} downloads'
+  marketEmpty: No matching results found
+  targetInstance: Target Instance
+  noJavaInstanceSelected: No Java Edition instance available
+  targetWorld: Target World
+  noWorldsForDatapack: Create or open a world in this instance before installing a datapack.
+  loadingVersions: Loading versions…
+  loadVersionsFailed: Failed to load project versions
+  datapacks: Datapacks
+  sortDownloads: Most Downloads
+  sortPopularity: Popularity
+  sortNewest: Newest
+  sortUpdated: Updated
+  searchFailed: Failed to search projects
+  installFailed: Installation failed
+  togetherP2P: Together P2P
+  noServersTitle: No servers yet
+  serverLaunchFailed: Failed to launch server
+  invalidServerAddress: Invalid server address
+  serverAdded: Server added
+  serverAddFailed: Failed to add server
+  joinRoomFailed: Failed to update P2P room
+  copyFailed: Failed to copy to clipboard
+  joinLanFailed: Failed to connect to LAN game
+  testRumbleHint: Send a short vibration pulse to your active controller
+  testRumbleUnavailable: No controller with vibration support detected
 instanceRepair:
   disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
   heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'

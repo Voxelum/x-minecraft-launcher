@@ -1538,7 +1538,7 @@ save:
   openFolder: Map openen
   searchHint: Werelden doorzoeken…
   searchSaves: Werelden zoeken
-  empty: No worlds found
+  empty: Geen werelden gevonden
   datapack:
     name: Datapack | Datapacks
     packFormat: 'Pakketformaat: {format}'
@@ -2446,7 +2446,7 @@ shaderPack:
   market: Shadermarkt
   noPacks: Geen shaderpakketten geïnstalleerd
   search: Shaderpakketten zoeken...
-  'off': 'Off'
+  'off': Uit
   noLocalPacksFound: Geen lokale shaderpacks gevonden die overeenkomen met je zoekopdracht.
   noPacksInstalled: Je hebt geen shaderpacks geïnstalleerd.
   translate:
@@ -2887,159 +2887,229 @@ blueprint:
   cmsBrowseOnly: Alleen bladeren
   loadMore: Meer laden
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
-  guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
   detectedTitle: Gamepad gedetecteerd
+  connected: Controller verbonden
+  guideTitle: Controllerbesturing
+  enableSwitchLabel: Gamepadbesturing
+  enabledState: Ingeschakeld
+  disabledState: Uitgeschakeld
+  toggle: Schakelen
+  disabledNotify: Gamepadbesturing uitgeschakeld.
+  enabledNotify: Gamepadbesturing ingeschakeld! Gebruik de D-pad/linkerstick om te navigeren, {btnA} om te selecteren, {btnB} om terug te gaan.
+  guide:
+    confirm: Selecteren
+    navigate: Navigeren
+    tabs: Tabbladen wisselen
+    sections: Secties wisselen
+    launch: Spel starten
+    instanceSettings: Instantie-instellingen
+  modSuggestTitle: Controllermod
+  modSuggestBody: Om je gamepad in Minecraft te gebruiken wordt een controllermod aanbevolen. Wil je de juiste mod voor je modloader installeren?
+  modInstall: Mod installeren
+  modSkip: Overslaan
+  modDone: Klaar
+  modInstalled: Controllermod succesvol geïnstalleerd! Deze is actief de volgende keer dat je Minecraft start.
+  modInstalledNotify: '{name} is geïnstalleerd voor controllerondersteuning in het spel.'
+  modNotFound: Geen compatibele versie gevonden voor {loader} op Minecraft {version}.
+  modMidnightControlsDesc: Volledige controllerondersteuning met schermtips voor Fabric en Quilt.
+  modControllableDesc: Ondersteuning voor Xbox- en PlayStation-controllers voor Forge en NeoForge.
+  autoEnableLabel: Besturing automatisch inschakelen
+  autoEnableHint: Gamepadnavigatie automatisch inschakelen wanneer een controller wordt gedetecteerd.
+  autoOpenKeyboardLabel: Steam-toetsenbord automatisch openen
+  autoOpenKeyboardHint: Open het Steam-schermtoetsenbord bij het focussen op tekstinvoervelden.
+  focusTooltipsLabel: Tooltips tonen bij focus
+  focusTooltipsHint: Toon tooltips tijdens het navigeren tussen elementen met gamepadfocus.
+  disableModPromptLabel: Suggesties voor controllermods uitschakelen
+  disableModPromptHint: Vraag niet om controllermods te installeren bij het starten met een gamepad.
+  settingSteamTitle: Launcher toevoegen aan Steam
+  steamAddedNotify: Launcher succesvol toegevoegd aan je Steam-bibliotheek! Herstart Steam om hem te zien.
+  steamAlreadyAddedNotify: De launcher staat al in je Steam-bibliotheek.
+  steamDeckTitle: Steam Deck gedetecteerd
+  steamDeckDesc: We hebben gedetecteerd dat je op een Steam Deck draait. Wil je XMCL als niet-Steam-game aan je Steam-bibliotheek toevoegen voor volledige Steam-overlay en controllerintegratie in de Gaming-modus?
+  steamDeckAddBtn: Toevoegen aan Steam ({btn})
+  steamDeckCancelBtn: Annuleren ({btn})
+  disconnected: Controller losgekoppeld
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture-modus
+  description: Volledig scherm voor op de bank met gamepad, geïnspireerd op Steam Big Picture.
   enter: Big Picture-modus openen
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
+  exit: Big Picture verlaten
+  launchByDefault: Standaard starten in Big Picture
+  launchByDefaultHint: Open de launcher automatisch in Big Picture-modus bij het opstarten.
+  autoOnGamepad: Automatisch openen bij verbonden controller
+  autoOnGamepadHint: Schakel naar Big Picture-modus wanneer een gamepad wordt gedetecteerd.
+  library: Bibliotheek
+  discover: Ontdekken
   multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
+  settings: Instellingen
+  play: Spelen
+  launching: Starten...
+  running: Actief
+  stop: Stoppen
+  manage: Beheren
+  instanceSettings: Opties
+  openFolder: Map openen
+  addInstance: Instantie toevoegen
+  noInstances: Geen instanties gevonden
+  createFirstInstance: Maak of importeer een instantie om te beginnen
+  recentInstances: Instanties
+  controllerConnected: Controller verbonden
+  noController: Toetsenbord & muis
+  virtualKeyboard: Virtueel toetsenbord
+  switchTab: Tabbladen wisselen
+  quickMenu: Snelmenu
+  quickMenuDesc: Snelle toegang tot spellen, instellingen en launcheracties
+  quickActions: Snelle acties
+  mods: Mods & plug-ins
+  noRunningTasksHint: Alle downloads, installaties en achtergrondtaken zijn voltooid.
+  tasks: Taken
+  battery: Batterij
+  charging: Opladen
+  desktopMode: Bureaubladmodus
+  testRumble: Trilling testen
+  testRumbleSuccess: Controllertrilling verzonden!
+  filterCompatibleOnly: Compatibel met {version}
+  showAllVersions: Alle versies
+  installedSuccess: '{title} succesvol geïnstalleerd!'
+  noVersionsFound: Geen compatibele versies gevonden voor dit item.
+  joinRoom: Deelnemen aan kamer
+  shareGame: Spel hosten & delen
+  changeBackground: Achtergrond wijzigen
+  backgroundDialogTitle: Instellingen voor spelachtergrond
+  bgModeAuto: Standaard (Auto)
+  bgModeTheme: Instantiethema-achtergrond
+  bgModeThemeSubtitle: Gebruik de achtergrond die in het instantiethema is ingesteld
+  bgModeScreenshots: Screenshots uit het spel
+  bgModeScreenshotsSubtitle: Diavoorstelling of specifieke screenshot uit het spel
+  bgModeIcon: Instantiepictogram
+  bgModeIconSubtitle: Gebruik het spelpictogram als subtiele achtergrond
+  bgModeCustom: Aangepaste afbeelding
+  bgModeCustomSubtitle: Kies een aangepaste afbeelding van je computer
+  selectImageFile: Bestand kiezen...
+  slideshowAll: Diavoorstelling van alle screenshots
+  noScreenshotsAvailable: Geen screenshots gevonden in deze instantie
+  noThemeBgAvailable: Geen thema-achtergrond ingesteld voor deze instantie
+  resetDefaultBg: Standaard herstellen
+  newInstanceTitle: Spelinstantie maken
+  newInstanceDesc: Kies een modloader en versie voor je nieuwe spel
+  editionToggle: Speleditie
+  loaderTitle: Modloader
+  mcVersion: Minecraft-versie
+  createGame: Spel maken
+  creatingGame: Maken…
   accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
+  accountSwitcherHint: Selecteer een actief account of voeg een nieuw account toe
+  currentAccount: Actief
+  tokenExpired: Sessie verlopen
+  addAccount: Nieuw account toevoegen
+  connectedRoom: P2P-kamer
+  roomMembers: Kamerleden
+  copyRoomCode: Kamercode kopiëren
+  roomCodeCopied: Kamercode gekopieerd naar het klembord!
+  tagMap: WERELD
   tagDatapack: DATAPACK
   tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
+  tagResourcepack: BRONNENPAKKET
   tagShader: SHADER
   tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  allInstances: Alle instanties
+  folder: Map
+  ungrouped: Ongegroepeerd
+  stopGame: Spel stoppen
+  forceKill: Geforceerd sluiten
+  forceKillHint: Beëindig het spelproces onmiddellijk (noodstop)
+  gameStopped: Spel gestopt
+  gameKilled: Spel beëindigd
+  gameKilledBody: Het spelproces is geforceerd gesloten.
+  clickToViewGame: 'Actief: {name} (Klik om te bekijken)'
+  createFolder: Map maken
+  folderName: Mapnaam
+  folderColor: Mapkleur
+  folderNone: Ongegroepeerd
+  removeFromFolder: Uit map verwijderen
+  editFolder: Mapstijl bewerken
+  folderSettingTitle: Instantiemap
+  qaLaunchDesc: Spel starten
+  qaLaunchInstance: '{name} starten'
+  qaAddInstanceDesc: Nieuwe Minecraft-instantie maken
+  qaTasksDesc: Downloads en verbindingen bekijken
+  qaModsDesc: Geïnstalleerde mods beheren
+  qaInstanceSettingsDesc: Geheugen, resolutie, versies
+  qaFolderDesc: Map openen in bestandsverkenner
+  qaBackgroundDesc: Achtergrond aanpassen
+  qaAccountDesc: Gebruikersprofiel wisselen of toevoegen
+  qaDiscoverDesc: Blader door mods, bronnenpakketten en werelden
+  qaHelpDesc: Controllerbesturing en gids
+  qaFeedbackDesc: Probleem melden of feedback geven
+  qaExitDesc: Terugkeren naar bureaubladmodus
+  helpTitle: Hulp & controllerbesturing
+  helpSubtitle: Navigatie in consolestijl en controllersneltoetsen
+  helpConfirmDesc: Spel starten of geselecteerd item activeren
+  helpBackDesc: Huidig venster sluiten of terugkeren naar de vorige weergave
+  helpSwitchTabDesc: Schakelen tussen Bibliotheek, Ontdekken, Multiplayer en Instellingen
+  helpNavigateDesc: Focus verplaatsen tussen besturingselementen
+  helpEscDesc: Venster sluiten of terugkeren naar Bibliotheek
+  helpF11Desc: Volledig scherm in-/uitschakelen
+  keyboardShortcuts: Sneltoetsen
+  dpad: D-pad
+  dpadAndStick: D-pad / Linkerstick
+  launchingGame: 'Starten: {name}'
+  stopGameFailed: Kan het spel niet stoppen
+  defaultVersion: Standaard
+  deleteInstanceSuccess: '{name} verwijderd'
+  deleteInstanceFailed: Kan instantie niet verwijderen
+  playtimeHoursMinutes: '{hours} u {minutes} min'
+  playtimeMinutes: '{minutes} min'
+  folderCreated: 'Map aangemaakt: {name}'
+  folderNumbered: Map {number}
+  unnamedInstance: Instantie
+  screenshotsCount: '{count} screenshots'
+  screenshotNumber: Screenshot {number}
+  imageFileFilter: Afbeelding
+  createInstanceFailed: Kan instantie niet maken
+  instanceCreatedSuccess: '{title} succesvol aangemaakt!'
+  removeAccount: Account verwijderen
+  removeAccountConfirm: 'Account "{name}" verwijderen uit deze launcher? Je kunt later opnieuw inloggen.'
+  quickMenuSearchPlaceholder: Acties of instanties zoeken...
+  modsEnabledSummary: '{enabled} / {total} ingeschakeld'
+  modToggleFailed: Kan mod niet schakelen
+  worldsCount: '{count} werelden in deze instantie'
+  noWorldsHint: Nog geen werelden gevonden in deze instantie.
+  launchWorldFailed: Kan wereld niet starten
+  shaderEngineActive: '{name} actief'
+  shaderEngineRecommended: Iris of OptiFine aanbevolen
+  shaderEngineRequiredHint: Installeer Iris, Oculus of OptiFine in deze instantie om shaderpakketten te activeren.
+  installedCount: '{count} geïnstalleerd'
+  shaderOffDesc: Externe shaders uitschakelen
+  blueprintsCount: '{count} blauwdrukken en schematics in deze instantie'
+  blocksCount: '{count} blokken'
+  byAuthor: door {author}
+  downloadsCount: '{count} downloads'
+  marketEmpty: Geen overeenkomende resultaten gevonden
+  targetInstance: Doelinstantie
+  noJavaInstanceSelected: Geen Java Edition-instantie beschikbaar
+  targetWorld: Doelwereld
+  noWorldsForDatapack: Maak of open eerst een wereld in deze instantie voordat je een datapack installeert.
+  loadingVersions: Versies laden…
+  loadVersionsFailed: Kan projectversies niet laden
+  datapacks: Datapacks
+  sortDownloads: Meeste downloads
+  sortPopularity: Populariteit
+  sortNewest: Nieuwste
+  sortUpdated: Bijgewerkt
+  searchFailed: Zoeken naar projecten mislukt
+  installFailed: Installatie mislukt
+  togetherP2P: Together P2P
+  noServersTitle: Nog geen servers
+  serverLaunchFailed: Kan server niet starten
+  invalidServerAddress: Ongeldig serveradres
+  serverAdded: Server toegevoegd
+  serverAddFailed: Kan server niet toevoegen
+  joinRoomFailed: Kan P2P-kamer niet bijwerken
+  copyFailed: Kopiëren naar klembord mislukt
+  joinLanFailed: Kan geen verbinding maken met LAN-spel
+  testRumbleHint: Stuur een korte trilpuls naar je actieve controller
+  testRumbleUnavailable: Geen controller met trilondersteuning gedetecteerd
 xmclAccount:
   accountSummary: Account
   confirmMerge: Accountkoppeling bevestigen

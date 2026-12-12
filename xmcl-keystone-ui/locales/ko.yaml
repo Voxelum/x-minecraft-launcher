@@ -1561,7 +1561,7 @@ save:
   useMouseRotate: 마우스로 화면 회전
   useScrollZoom: 마우스 휠로 확대/축소
   world: 월드
-  empty: No worlds found
+  empty: 월드를 찾을 수 없습니다
 screenshots:
   empty: 스크린샷이 없습니다
   playRandom: 무작위 재생
@@ -2348,7 +2348,7 @@ shaderPack:
   search: 셰이더 팩 검색...
   noLocalPacksFound: 검색어와 일치하는 로컬 셰이더 팩을 찾을 수 없습니다.
   noPacksInstalled: 설치된 셰이더 팩이 없습니다.
-  'off': 'Off'
+  'off': 끄기
   translate:
     badge: "번역됨"
     dirInstance: "이 인스턴스"
@@ -2959,135 +2959,205 @@ gamepad:
   modInstalled: 컨트롤러 모드가 성공적으로 설치되었습니다! 다음 번에 마인크래프트를 실행할 때 활성화됩니다.
   modInstalledNotify: 인게임 컨트롤러 지원을 위해 {name}이(가) 설치되었습니다.
   modNotFound: 마인크래프트 {version} 버전의 {loader}와(과) 호환되는 버전을 찾을 수 없습니다.
+  modMidnightControlsDesc: Fabric 및 Quilt용 화면 버튼 안내가 포함된 완전한 컨트롤러 지원.
+  modControllableDesc: Forge 및 NeoForge용 Xbox 및 PlayStation 컨트롤러 지원.
+  autoEnableLabel: 컨트롤 자동 활성화
+  autoEnableHint: 컨트롤러가 감지되면 게임패드 탐색을 자동으로 활성화합니다.
+  autoOpenKeyboardLabel: Steam 키보드 자동 열기
+  autoOpenKeyboardHint: 텍스트 입력란에 포커스할 때 Steam 화상 키보드를 자동으로 엽니다.
+  focusTooltipsLabel: 포커스 시 툴팁 표시
+  focusTooltipsHint: 게임패드 포커스로 요소를 탐색할 때 호버 툴팁을 표시합니다.
+  disableModPromptLabel: 컨트롤러 모드 추천 비활성화
+  disableModPromptHint: 게임패드로 실행할 때 컨트롤러 모드 설치 안내를 표시하지 않습니다.
   settingSteamTitle: Steam에 런처 추가
   steamAddedNotify: Steam 라이브러리에 런처를 추가했습니다! 라이브러리에서 확인하려면 Steam을 다시 시작해 주세요.
   steamAlreadyAddedNotify: 런처가 이미 Steam 라이브러리에 있습니다.
   steamDeckTitle: Steam Deck 감지됨
-  steamDeckDesc: Steam Deck에서 실행 중임이 감지되었습니다. 게이밍 모드에서 온전한 Steam 오버레이 및 컨트롤러 연동을 위해 X Minecraft 런처를 Steam 라이브러리에 비 Steam 게임으로 추가하시겠습니까?
+  steamDeckDesc: Steam Deck에서 실행 중임이 감지되었습니다. 게이밍 모드에서 온전한 Steam 오버레이 및 컨트롤러 연동을 위해 XMCL을 Steam 라이브러리에 비 Steam 게임으로 추가하시겠습니까?
   steamDeckAddBtn: Steam에 추가 ({btn})
   steamDeckCancelBtn: 취소 ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: 컨트롤러 연결 끊김
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture 모드
+  description: Steam Big Picture에서 영감을 받은 전체 화면 거실 및 게임패드 경험.
   enter: Big Picture 모드 열기
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  exit: Big Picture 종료
+  launchByDefault: 기본적으로 Big Picture 모드로 실행
+  launchByDefaultHint: 시작 시 런처를 자동으로 Big Picture 모드로 엽니다.
+  autoOnGamepad: 컨트롤러 연결 시 자동 전환
+  autoOnGamepadHint: 게임패드가 감지되면 Big Picture 모드로 전환합니다.
+  library: 라이브러리
+  discover: 탐색
+  multiplayer: 멀티플레이어
+  settings: 설정
+  play: 플레이
+  launching: 실행 중...
+  running: 실행 중
+  stop: 중지
+  manage: 관리
+  instanceSettings: 옵션
+  openFolder: 폴더 열기
+  addInstance: 인스턴스 추가
+  noInstances: 인스턴스를 찾을 수 없습니다
+  createFirstInstance: 인스턴스를 생성하거나 가져와서 시작하세요
+  recentInstances: 인스턴스
+  controllerConnected: 컨트롤러 연결됨
+  noController: 키보드 및 마우스
+  virtualKeyboard: 가상 키보드
+  switchTab: 탭 전환
+  quickMenu: 빠른 메뉴
+  quickMenuDesc: 게임, 설정 및 런처 작업에 빠르게 접근
+  quickActions: 빠른 작업
+  mods: 모드 및 플러그인
+  noRunningTasksHint: 모든 다운로드, 설치 및 백그라운드 작업이 완료되었습니다.
+  tasks: 작업
+  battery: 배터리
+  charging: 충전 중
+  desktopMode: 데스크톱 모드
+  testRumble: 진동 테스트
+  testRumbleSuccess: 컨트롤러 진동을 전송했습니다!
+  filterCompatibleOnly: '{version} 호환'
+  showAllVersions: 모든 버전
+  installedSuccess: '{title} 설치 완료!'
+  noVersionsFound: 이 항목과 호환되는 버전을 찾을 수 없습니다.
+  joinRoom: 방 참가
+  shareGame: 게임 호스트 및 공유
+  changeBackground: 배경 변경
+  backgroundDialogTitle: 게임 배경 설정
+  bgModeAuto: 기본값 (자동)
+  bgModeTheme: 인스턴스 테마 배경
+  bgModeThemeSubtitle: 인스턴스 테마에 설정된 배경화면 사용
+  bgModeScreenshots: 인게임 스크린샷
+  bgModeScreenshotsSubtitle: 게임 스크린샷 슬라이드쇼 또는 특정 스크린샷 사용
+  bgModeIcon: 인스턴스 아이콘
+  bgModeIconSubtitle: 게임 아이콘을 은은한 배경으로 사용
+  bgModeCustom: 사용자 지정 이미지
+  bgModeCustomSubtitle: 컴퓨터에서 사용자 지정 이미지 선택
+  selectImageFile: 파일 선택...
+  slideshowAll: 모든 스크린샷 슬라이드쇼
+  noScreenshotsAvailable: 이 인스턴스에서 스크린샷을 찾을 수 없습니다
+  noThemeBgAvailable: 이 인스턴스에 설정된 테마 배경이 없습니다
+  resetDefaultBg: 기본값으로 재설정
+  newInstanceTitle: 게임 인스턴스 생성
+  newInstanceDesc: 새 게임의 모드로더와 버전을 선택하세요
+  editionToggle: 게임 에디션
+  loaderTitle: 모드 로더
+  mcVersion: Minecraft 버전
+  createGame: 게임 생성
+  creatingGame: 생성 중…
+  accountSwitcherTitle: 계정
+  accountSwitcherHint: 사용할 계정을 선택하거나 새 계정을 추가하세요
+  currentAccount: 현재 계정
+  tokenExpired: 세션 만료됨
+  addAccount: 새 계정 추가
+  connectedRoom: P2P 방
+  roomMembers: 방 멤버
+  copyRoomCode: 방 코드 복사
+  roomCodeCopied: 방 코드가 클립보드에 복사되었습니다!
+  tagMap: 맵
+  tagDatapack: 데이터팩
+  tagModpack: 모드팩
+  tagResourcepack: 리소스 팩
+  tagShader: 셰이더
+  tagMod: 모드
+  allInstances: 모든 인스턴스
+  folder: 폴더
+  ungrouped: 미분류
+  stopGame: 게임 중지
+  forceKill: 강제 종료
+  forceKillHint: 게임 프로세스를 즉시 강제 종료합니다 (긴급 중지)
+  gameStopped: 게임 중지됨
+  gameKilled: 게임 강제 종료됨
+  gameKilledBody: 게임 프로세스가 강제 종료되었습니다.
+  clickToViewGame: '실행 중: {name} (클릭하여 보기)'
+  createFolder: 폴더 생성
+  folderName: 폴더 이름
+  folderColor: 폴더 색상
+  folderNone: 미분류
+  removeFromFolder: 폴더에서 제거
+  editFolder: 폴더 스타일 편집
+  folderSettingTitle: 인스턴스 폴더
+  qaLaunchDesc: 게임 실행
+  qaLaunchInstance: '{name} 실행'
+  qaAddInstanceDesc: 새 Minecraft 인스턴스 생성
+  qaTasksDesc: 다운로드 및 연결 상태 보기
+  qaModsDesc: 설치된 모드 관리
+  qaInstanceSettingsDesc: 메모리, 해상도, 버전
+  qaFolderDesc: 파일 탐색기에서 폴더 열기
+  qaBackgroundDesc: 배경화면 사용자 지정
+  qaAccountDesc: 사용자 프로필 전환 또는 추가
+  qaDiscoverDesc: 모드, 리소스 팩 및 맵 탐색
+  qaHelpDesc: 컨트롤러 조작법 및 가이드
+  qaFeedbackDesc: 문제 신고 또는 피드백 보내기
+  qaExitDesc: 데스크톱 모드로 돌아가기
+  helpTitle: 도움말 및 컨트롤러 조작법
+  helpSubtitle: 콘솔 스타일 탐색 및 컨트롤러 단축키
+  helpConfirmDesc: 게임 실행 또는 포커스된 항목 활성화
+  helpBackDesc: 현재 창 닫기 또는 이전 화면으로 돌아가기
+  helpSwitchTabDesc: 라이브러리, 탐색, 멀티플레이어, 설정 간 전환
+  helpNavigateDesc: 컨트롤 간 포커스 이동
+  helpEscDesc: 창 닫기 또는 라이브러리로 돌아가기
+  helpF11Desc: 전체 화면 전환
+  keyboardShortcuts: 키보드 단축키
+  dpad: 방향패드
+  dpadAndStick: 방향패드 / 왼쪽 스틱
+  launchingGame: '실행 중: {name}'
+  stopGameFailed: 게임 중지 실패
+  defaultVersion: 기본값
+  deleteInstanceSuccess: '{name} 삭제됨'
+  deleteInstanceFailed: 인스턴스 삭제 실패
+  playtimeHoursMinutes: '{hours}시간 {minutes}분'
+  playtimeMinutes: '{minutes}분'
+  folderCreated: '폴더 생성됨: {name}'
+  folderNumbered: 폴더 {number}
+  unnamedInstance: 인스턴스
+  screenshotsCount: 스크린샷 {count}개
+  screenshotNumber: 스크린샷 {number}
+  imageFileFilter: 이미지
+  createInstanceFailed: 인스턴스 생성 실패
+  instanceCreatedSuccess: '{title} 생성 완료!'
+  removeAccount: 계정 제거
+  removeAccountConfirm: 이 런처에서 "{name}" 계정을 제거하시겠습니까? 나중에 다시 로그인할 수 있습니다.
+  quickMenuSearchPlaceholder: 작업 또는 인스턴스 검색...
+  modsEnabledSummary: '{enabled} / {total} 활성화됨'
+  modToggleFailed: 모드 전환 실패
+  worldsCount: 이 인스턴스에 {count}개의 월드
+  noWorldsHint: 이 인스턴스에 아직 월드가 없습니다.
+  launchWorldFailed: 월드 실행 실패
+  shaderEngineActive: '{name} 활성'
+  shaderEngineRecommended: Iris 또는 OptiFine 권장
+  shaderEngineRequiredHint: 셰이더 팩을 활성화하려면 이 인스턴스에 Iris, Oculus 또는 OptiFine을 설치하세요.
+  installedCount: '{count}개 설치됨'
+  shaderOffDesc: 외부 셰이더 비활성화
+  blueprintsCount: 이 인스턴스에 {count}개의 설계도 및 스키매틱
+  blocksCount: '{count}개 블록'
+  byAuthor: '제작: {author}'
+  downloadsCount: 다운로드 {count}회
+  marketEmpty: 일치하는 결과가 없습니다
+  targetInstance: 대상 인스턴스
+  noJavaInstanceSelected: 사용 가능한 Java Edition 인스턴스가 없습니다
+  targetWorld: 대상 월드
+  noWorldsForDatapack: 데이터팩을 설치하기 전에 이 인스턴스에서 월드를 생성하거나 열어 주세요.
+  loadingVersions: 버전 불러오는 중…
+  loadVersionsFailed: 프로젝트 버전 불러오기 실패
+  datapacks: 데이터팩
+  sortDownloads: 다운로드순
+  sortPopularity: 인기순
+  sortNewest: 최신순
+  sortUpdated: 업데이트순
+  searchFailed: 프로젝트 검색 실패
+  installFailed: 설치 실패
+  togetherP2P: Together P2P
+  noServersTitle: 아직 서버가 없습니다
+  serverLaunchFailed: 서버 실행 실패
+  invalidServerAddress: 유효하지 않은 서버 주소입니다
+  serverAdded: 서버 추가됨
+  serverAddFailed: 서버 추가 실패
+  joinRoomFailed: P2P 방 업데이트 실패
+  copyFailed: 클립보드 복사 실패
+  joinLanFailed: LAN 게임 연결 실패
+  testRumbleHint: 활성 컨트롤러에 짧은 진동 펄스를 보냅니다
+  testRumbleUnavailable: 진동을 지원하는 컨트롤러가 감지되지 않았습니다
 xmclAccount:
   accountSummary: 계정
   confirmMerge: 계정 병합 확인

@@ -1802,7 +1802,7 @@ save:
   useCurrent: 使用当前世界
   useMouseRotate: 使用鼠标旋转视图
   useScrollZoom: 使用滚轮缩放
-  empty: No worlds found
+  empty: 未找到任何存档世界
   world: 世界
 screenshots:
   empty: 您还没有截图
@@ -2667,7 +2667,7 @@ shaderPack:
     writing: 正在保存译制副本（此阶段不可取消）…
     disclosure: 开始后会将光影包中待补齐的语言条目发送给你配置的 AI 服务商。原包不会修改，请在游戏中选择译制 ZIP。重复翻译会覆盖同名译制包。
     noMissing: 目标语言没有缺失的键，未创建副本。
-  'off': 'Off'
+  'off': 关闭
 shared:
   collapse: 收起
   expand: 展开
@@ -3108,159 +3108,229 @@ relative:
   hoursAgo: '{count} 小时前'
   daysAgo: '{count} 天前'
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
-  guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
   detectedTitle: 检测到手柄
+  connected: 手柄已连接
+  guideTitle: 手柄控制
+  enableSwitchLabel: 手柄控制
+  enabledState: 已启用
+  disabledState: 已禁用
+  toggle: 切换
+  disabledNotify: 已禁用手柄控制。
+  enabledNotify: 已启用手柄控制！使用方向键/左摇杆导航，按 {btnA} 选择，按 {btnB} 返回。
+  guide:
+    confirm: 选择
+    navigate: 导航
+    tabs: 切换标签页
+    sections: 切换区域
+    launch: 启动游戏
+    instanceSettings: 实例设置
+  modSuggestTitle: 手柄模组
+  modSuggestBody: 为了在 Minecraft 游戏内使用手柄，建议安装手柄支持模组。是否要为当前模组加载器安装合适的模组？
+  modInstall: 安装模组
+  modSkip: 跳过
+  modDone: 完成
+  modInstalled: 手柄模组安装成功！将在下次启动 Minecraft 时生效。
+  modInstalledNotify: 已安装 {name} 以提供游戏内手柄支持。
+  modNotFound: 未找到适用于 Minecraft {version}（{loader}）的兼容版本。
+  modMidnightControlsDesc: 适用于 Fabric 和 Quilt 的完整手柄支持与屏幕按键提示。
+  modControllableDesc: 适用于 Forge 和 NeoForge 的 Xbox 与 PlayStation 手柄支持。
+  autoEnableLabel: 自动启用手柄控制
+  autoEnableHint: 检测到手柄连接时自动启用手柄导航。
+  autoOpenKeyboardLabel: 自动打开 Steam 虚拟键盘
+  autoOpenKeyboardHint: 聚焦文本输入框时自动打开 Steam 屏幕键盘。
+  focusTooltipsLabel: 聚焦时显示提示
+  focusTooltipsHint: 使用手柄焦点导航元素时显示悬停提示。
+  disableModPromptLabel: 禁用手柄模组推荐
+  disableModPromptHint: 使用手柄启动游戏时不再提示安装手柄支持模组。
+  settingSteamTitle: 将启动器添加到 Steam
+  steamAddedNotify: 启动器已成功添加到 Steam 库！请重启 Steam 查看。
+  steamAlreadyAddedNotify: 启动器已在您的 Steam 库中。
+  steamDeckTitle: 检测到 Steam Deck
+  steamDeckDesc: 检测到您正在 Steam Deck 上运行。是否将 XMCL 作为非 Steam 游戏添加到 Steam 库，以便在游戏模式下获得完整的 Steam 浮层与手柄集成体验？
+  steamDeckAddBtn: 添加到 Steam ({btn})
+  steamDeckCancelBtn: 取消 ({btn})
+  disconnected: 手柄已断开连接
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture 大屏模式
+  description: 灵感源自 Steam 大屏模式的全屏客厅与手柄体验。
   enter: 进入 Big Picture 模式
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  exit: 退出大屏模式
+  launchByDefault: 默认以大屏模式启动
+  launchByDefaultHint: 启动器打开时自动进入 Big Picture 大屏模式。
+  autoOnGamepad: 连接手柄时自动进入
+  autoOnGamepadHint: 检测到手柄连接时自动切换至大屏模式。
+  library: 游戏库
+  discover: 发现
+  multiplayer: 联机
+  settings: 设置
+  play: 开始游戏
+  launching: 正在启动...
+  running: 运行中
+  stop: 停止
+  manage: 管理
+  instanceSettings: 选项
+  openFolder: 打开文件夹
+  addInstance: 添加实例
+  noInstances: 未找到游戏实例
+  createFirstInstance: 创建或导入一个实例即可开始
+  recentInstances: 游戏实例
+  controllerConnected: 手柄已连接
+  noController: 键盘与鼠标
+  virtualKeyboard: 虚拟键盘
+  switchTab: 切换标签页
+  quickMenu: 快捷菜单
+  quickMenuDesc: 快速访问游戏、设置和启动器操作
+  quickActions: 快捷操作
+  mods: 模组与插件
+  noRunningTasksHint: 所有下载、安装和后台任务均已完成。
+  tasks: 任务
+  battery: 电量
+  charging: 充电中
+  desktopMode: 桌面模式
+  testRumble: 测试震动
+  testRumbleSuccess: 已发送手柄震动信号！
+  filterCompatibleOnly: 仅兼容 {version}
+  showAllVersions: 全部版本
+  installedSuccess: '{title} 安装成功！'
+  noVersionsFound: 未找到此项目的兼容版本。
+  joinRoom: 加入房间
+  shareGame: 创建并共享房间
+  changeBackground: 更改背景
+  backgroundDialogTitle: 游戏背景设置
+  bgModeAuto: 默认（自动）
+  bgModeTheme: 实例主题背景
+  bgModeThemeSubtitle: 使用实例主题中配置的壁纸
+  bgModeScreenshots: 游戏内截图
+  bgModeScreenshotsSubtitle: 幻灯片轮播或指定游戏截图
+  bgModeIcon: 实例图标
+  bgModeIconSubtitle: 将游戏图标作为柔和背景
+  bgModeCustom: 自定义图片
+  bgModeCustomSubtitle: 从电脑中选择自定义图片
+  selectImageFile: 选择文件...
+  slideshowAll: 轮播所有截图
+  noScreenshotsAvailable: 此实例中未找到截图
+  noThemeBgAvailable: 此实例未配置主题背景
+  resetDefaultBg: 恢复默认
+  newInstanceTitle: 创建游戏实例
+  newInstanceDesc: 为新游戏选择模组加载器和版本
+  editionToggle: 游戏版本
+  loaderTitle: 模组加载器
+  mcVersion: Minecraft 版本
+  createGame: 创建游戏
+  creatingGame: 正在创建…
+  accountSwitcherTitle: 账号
+  accountSwitcherHint: 选择当前使用的账号或添加新账号
+  currentAccount: 当前使用
+  tokenExpired: 登录已过期
+  addAccount: 添加新账号
+  connectedRoom: P2P 房间
+  roomMembers: 房间成员
+  copyRoomCode: 复制房间号
+  roomCodeCopied: 房间号已复制到剪贴板！
+  tagMap: 地图
+  tagDatapack: 数据包
+  tagModpack: 整合包
+  tagResourcepack: 资源包
+  tagShader: 光影
+  tagMod: 模组
+  allInstances: 全部实例
+  folder: 文件夹
+  ungrouped: 未分组
+  stopGame: 停止游戏
+  forceKill: 强制关闭
+  forceKillHint: 立即强制终止游戏进程（紧急停止）
+  gameStopped: 游戏已停止
+  gameKilled: 游戏已终止
+  gameKilledBody: 游戏进程已被强制关闭。
+  clickToViewGame: 运行中：{name}（点击查看）
+  createFolder: 新建文件夹
+  folderName: 文件夹名称
+  folderColor: 文件夹颜色
+  folderNone: 未分组
+  removeFromFolder: 移出文件夹
+  editFolder: 编辑文件夹样式
+  folderSettingTitle: 实例文件夹
+  qaLaunchDesc: 启动游戏
+  qaLaunchInstance: 启动 {name}
+  qaAddInstanceDesc: 创建新的 Minecraft 实例
+  qaTasksDesc: 查看下载与网络连接
+  qaModsDesc: 管理已安装的模组
+  qaInstanceSettingsDesc: 内存、分辨率与版本设置
+  qaFolderDesc: 在文件资源管理器中打开文件夹
+  qaBackgroundDesc: 自定义背景壁纸
+  qaAccountDesc: 切换或添加账号配置
+  qaDiscoverDesc: 浏览模组、资源包与地图
+  qaHelpDesc: 手柄操作与使用指南
+  qaFeedbackDesc: 报告问题或提交反馈
+  qaExitDesc: 返回桌面模式
+  helpTitle: 帮助与手柄控制
+  helpSubtitle: 主机风格导航与手柄快捷键
+  helpConfirmDesc: 启动游戏或激活当前聚焦项
+  helpBackDesc: 关闭当前弹窗或返回上一视图
+  helpSwitchTabDesc: 在游戏库、发现、联机和设置之间切换
+  helpNavigateDesc: 在控件之间移动焦点
+  helpEscDesc: 关闭弹窗或返回游戏库
+  helpF11Desc: 切换全屏
+  keyboardShortcuts: 键盘快捷键
+  dpad: 方向键
+  dpadAndStick: 方向键 / 左摇杆
+  launchingGame: 正在启动：{name}
+  stopGameFailed: 停止游戏失败
+  defaultVersion: 默认
+  deleteInstanceSuccess: 已删除 {name}
+  deleteInstanceFailed: 删除实例失败
+  playtimeHoursMinutes: '{hours}小时 {minutes}分钟'
+  playtimeMinutes: '{minutes}分钟'
+  folderCreated: 已创建文件夹：{name}
+  folderNumbered: 文件夹 {number}
+  unnamedInstance: 实例
+  screenshotsCount: '{count} 张截图'
+  screenshotNumber: 截图 {number}
+  imageFileFilter: 图片
+  createInstanceFailed: 创建实例失败
+  instanceCreatedSuccess: '{title} 创建成功！'
+  removeAccount: 移除账号
+  removeAccountConfirm: 确定要从启动器移除账号“{name}”吗？之后可以随时重新登录。
+  quickMenuSearchPlaceholder: 搜索操作或实例...
+  modsEnabledSummary: 已启用 {enabled} / {total}
+  modToggleFailed: 切换模组状态失败
+  worldsCount: 此实例中有 {count} 个世界
+  noWorldsHint: 此实例中尚无存档世界。
+  launchWorldFailed: 启动世界失败
+  shaderEngineActive: 已启用 {name}
+  shaderEngineRecommended: 推荐使用 Iris 或 OptiFine
+  shaderEngineRequiredHint: 请先在此实例中安装 Iris、Oculus 或 OptiFine 以启用光影包。
+  installedCount: 已安装 {count} 项
+  shaderOffDesc: 禁用外部光影
+  blueprintsCount: 此实例中有 {count} 个蓝图与原理图
+  blocksCount: '{count} 个方块'
+  byAuthor: 作者：{author}
+  downloadsCount: '{count} 次下载'
+  marketEmpty: 未找到匹配结果
+  targetInstance: 目标实例
+  noJavaInstanceSelected: 没有可用的 Java 版实例
+  targetWorld: 目标世界
+  noWorldsForDatapack: 安装数据包前，请先在此实例中创建或打开一个世界。
+  loadingVersions: 正在加载版本…
+  loadVersionsFailed: 加载项目版本失败
+  datapacks: 数据包
+  sortDownloads: 最多下载
+  sortPopularity: 最受欢迎
+  sortNewest: 最新发布
+  sortUpdated: 最近更新
+  searchFailed: 搜索项目失败
+  installFailed: 安装失败
+  togetherP2P: Together P2P 联机
+  noServersTitle: 暂无服务器
+  serverLaunchFailed: 启动服务器失败
+  invalidServerAddress: 服务器地址无效
+  serverAdded: 已添加服务器
+  serverAddFailed: 添加服务器失败
+  joinRoomFailed: 更新 P2P 房间失败
+  copyFailed: 复制到剪贴板失败
+  joinLanFailed: 连接局域网游戏失败
+  testRumbleHint: 向当前活动手柄发送短促震动脉冲
+  testRumbleUnavailable: 未检测到支持震动的手柄
 instanceRepair:
   disabledDependency: '可能需要的依赖已安装但被禁用：{file}。请在模组页面检查其版本后再启用。'
   heapOomAdvice: '该报告表明发生了 Java 堆内存不足（OOM）。如果反复出现，请先检查内存设置再增加堆内存。'

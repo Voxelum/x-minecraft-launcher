@@ -1,7 +1,6 @@
 <template>
   <div class="bp-container" data-testid="big-picture-container">
-    <!-- Ambient top glow & intro cinematic burst -->
-    <div class="bp-ambient-glow" />
+    <!-- Ambient intro cinematic burst -->
     <div class="bp-intro-flash" />
 
     <!-- Top Header -->
@@ -41,41 +40,48 @@
         <div
           v-if="primaryRunningInstance"
           class="bp-game-status-pill bp-game-status-pill--running"
-          role="button"
-          tabindex="0"
-          data-gamepad-focusable
-          :title="`${t('bigPicture.running')}: ${primaryRunningInstance.name}`"
-          @click="switchToInstance(primaryRunningInstance.path)"
-          @keydown.enter.prevent="switchToInstance(primaryRunningInstance.path)"
         >
-          <span class="bp-status-pulse" />
-          <v-icon size="16" color="success">sports_esports</v-icon>
-          <span class="bp-game-status-name">{{ primaryRunningInstance.name }}</span>
+          <button
+            type="button"
+            class="flex items-center gap-2 bg-transparent border-0 p-0 text-inherit cursor-pointer outline-none"
+            tabindex="0"
+            data-gamepad-focusable
+            :title="t('bigPicture.clickToViewGame', { name: primaryRunningInstance.name })"
+            :aria-label="t('bigPicture.clickToViewGame', { name: primaryRunningInstance.name })"
+            @click="switchToInstance(primaryRunningInstance.path)"
+          >
+            <span class="bp-status-pulse" />
+            <v-icon size="16" color="success">sports_esports</v-icon>
+            <span class="bp-game-status-name">{{ primaryRunningInstance.name }}</span>
+          </button>
           <button
             type="button"
             class="bp-game-status-kill"
+            tabindex="0"
+            data-gamepad-focusable
             :title="t('bigPicture.forceKill')"
-            @click.stop="forceKillInstance(primaryRunningInstance.path)"
+            :aria-label="t('bigPicture.forceKill')"
+            @click="forceKillInstance(primaryRunningInstance.path)"
           >
             <v-icon size="14">close</v-icon>
           </button>
         </div>
 
-        <div
+        <button
           v-else-if="primaryLaunchingInstance"
+          type="button"
           class="bp-game-status-pill bp-game-status-pill--launching"
-          role="button"
           tabindex="0"
           data-gamepad-focusable
-          :title="`${t('bigPicture.launching')}: ${primaryLaunchingInstance.name}`"
+          :title="t('bigPicture.launchingGame', { name: primaryLaunchingInstance.name })"
+          :aria-label="t('bigPicture.launchingGame', { name: primaryLaunchingInstance.name })"
           @click="switchToInstance(primaryLaunchingInstance.path)"
-          @keydown.enter.prevent="switchToInstance(primaryLaunchingInstance.path)"
         >
           <v-icon size="16" color="primary" class="animate-spin">sync</v-icon>
-          <span class="bp-game-status-name"
-            >{{ t('bigPicture.launching') }}: {{ primaryLaunchingInstance.name }}</span
-          >
-        </div>
+          <span class="bp-game-status-name">
+            {{ t('bigPicture.launchingGame', { name: primaryLaunchingInstance.name }) }}
+          </span>
+        </button>
 
         <!-- Quick Action (Menu) -->
         <button
@@ -84,8 +90,8 @@
           tabindex="0"
           data-gamepad-focusable
           :title="`${t('bigPicture.quickMenu')} (${menuLabel})`"
+          :aria-label="t('bigPicture.quickMenu')"
           @click="quickActionDialog = true"
-          @keydown.enter.prevent="quickActionDialog = true"
         >
           <v-icon size="18" color="warning">bolt</v-icon>
           <span class="text-xs font-semibold">{{ t('bigPicture.quickMenu') }}</span>
@@ -103,8 +109,8 @@
           tabindex="0"
           data-gamepad-focusable
           :title="`${t('task.name', 2)} (${backLabel})`"
+          :aria-label="t('task.name', 2)"
           @click="taskDialog = true"
-          @keydown.enter.prevent="taskDialog = true"
         >
           <v-icon v-if="runningTaskCount > 0" size="18" color="primary" class="animate-spin">
             sync
@@ -138,8 +144,8 @@
           tabindex="0"
           data-gamepad-focusable
           :title="`${t('help')} (L3)`"
+          :aria-label="t('help')"
           @click="helpDialog = true"
-          @keydown.enter.prevent="helpDialog = true"
         >
           <v-icon size="18">quiz</v-icon>
         </button>
@@ -151,8 +157,8 @@
           tabindex="0"
           data-gamepad-focusable
           :title="t('feedback.name')"
+          :aria-label="t('feedback.name')"
           @click="feedbackDialog = true"
-          @keydown.enter.prevent="feedbackDialog = true"
         >
           <v-icon size="18">bug_report</v-icon>
         </button>
@@ -165,14 +171,18 @@
           tabindex="0"
           data-gamepad-focusable
           :title="`${t('bigPicture.virtualKeyboard')} (R3)`"
+          :aria-label="t('bigPicture.virtualKeyboard')"
           @click="() => triggerVirtualKeyboard()"
-          @keydown.enter.prevent="() => triggerVirtualKeyboard()"
         >
           <v-icon size="18">keyboard</v-icon>
         </button>
 
         <!-- Battery (if supported) -->
-        <div v-if="batterySupported" class="bp-indicator">
+        <div
+          v-if="batterySupported"
+          class="bp-indicator"
+          :title="`${t('bigPicture.battery')}: ${batteryLevel}%${batteryCharging ? ` (${t('bigPicture.charging')})` : ''}`"
+        >
           <v-icon size="18" :color="batteryCharging ? 'warning' : 'white'">
             {{ batteryCharging ? 'battery_charging_full' : 'battery_full' }}
           </v-icon>
@@ -185,22 +195,22 @@
         </div>
 
         <!-- User Profile Avatar -->
-        <div
+        <button
           v-if="userProfile"
-          class="cursor-pointer flex items-center gap-2 pl-2"
-          role="button"
+          type="button"
+          class="cursor-pointer flex items-center gap-2 pl-2 bg-transparent border-0"
           tabindex="0"
           data-gamepad-focusable
           :title="gameProfileName"
+          :aria-label="gameProfileName || t('bigPicture.accountSwitcherTitle')"
           @click="openUserProfile"
-          @keydown.enter.prevent="openUserProfile"
         >
           <PlayerAvatar
             class="overflow-hidden rounded-full ring-2 ring-white/20"
             :src="avatarUrl"
             :dimension="32"
           />
-        </div>
+        </button>
 
         <!-- Exit Big Picture Button -->
         <button
@@ -211,7 +221,6 @@
           :aria-label="t('bigPicture.exit')"
           :title="t('bigPicture.exit')"
           @click="exitBigPicture"
-          @keydown.enter.prevent="exitBigPicture"
         >
           <v-icon size="20">power_settings_new</v-icon>
         </button>
@@ -221,7 +230,15 @@
     <!-- Main Content Area -->
     <main class="bp-content">
       <transition name="bp-tab" mode="out-in">
-        <BigPictureLibrary v-if="currentTab === 'library'" @browse-market="onBrowseMarket" />
+        <BigPictureLibrary
+          v-if="currentTab === 'library'"
+          :bg-config-version="bgConfigVersion"
+          @browse-market="onBrowseMarket"
+          @open-mods="modsDrawer = true"
+          @open-instance-settings="instanceSettingsDialog = true"
+          @open-add-instance="addInstanceDialog = true"
+          @open-background="backgroundDialog = true"
+        />
         <BigPictureMarket
           v-else-if="currentTab === 'discover'"
           :initial-category="marketCategory"
@@ -231,21 +248,30 @@
       </transition>
     </main>
 
-    <!-- Dialogs -->
+    <!-- Single-hosted Shell Dialogs & Drawers -->
     <BigPictureAccountDialog v-model="accountDialog" />
     <BigPictureHelpDialog v-model="helpDialog" />
     <BigPictureFeedbackDialog v-model="feedbackDialog" />
     <BigPictureTaskDialog v-model="taskDialog" />
     <BigPictureQuickActionDialog v-model="quickActionDialog" @action="onQuickAction" />
     <BigPictureAddInstanceDialog v-model="addInstanceDialog" />
-    <BigPictureInstanceSettingsDialog v-model="instanceSettingsDialog" />
-    <BigPictureModsDrawer v-model="modsDrawer" />
+    <BigPictureInstanceSettingsDialog
+      v-model="instanceSettingsDialog"
+      :instance-name="currentInstanceDisplayName"
+    />
+    <BigPictureModsDrawer v-model="modsDrawer" @browse-market="onBrowseMarket('mod')" />
+    <BigPictureBackgroundDialog
+      v-model="backgroundDialog"
+      :instance-path="currentInstance?.path || ''"
+      :instance-name="currentInstanceDisplayName"
+      @change="bgConfigVersion++"
+    />
 
-    <!-- Bottom Action Legend Bar (shown only when gamepad is connected) -->
-    <footer v-if="gamepadConnected" class="bp-footer">
-      <div class="bp-footer-left flex items-center gap-4">
+    <!-- Bottom Action Legend Bar (shown only when gamepad is active: connected & enabled) -->
+    <footer v-if="gamepadActive" class="bp-footer">
+      <div class="bp-footer-left flex items-center gap-4 min-w-0">
         <!-- Controller Status Badge at Bottom Left -->
-        <div class="bp-controller-badge" :title="gamepadName || t('gamepad.connected')">
+        <div class="bp-controller-badge shrink-0" :title="gamepadName || t('gamepad.connected')">
           <div class="bp-controller-badge-icon">
             <v-icon size="16" color="primary">sports_esports</v-icon>
           </div>
@@ -263,11 +289,11 @@
             <span class="bp-glyph bp-glyph--b">{{ buttonBLabel }}</span>
             <span>{{ t('shared.back') }}</span>
           </div>
-          <div v-if="currentTab === 'library'" class="bp-legend-item">
+          <div v-if="currentTab === 'library' && currentInstance" class="bp-legend-item">
             <span class="bp-glyph bp-glyph--x">{{ buttonXLabel }}</span>
             <span>{{ t('bigPicture.instanceSettings') }}</span>
           </div>
-          <div v-if="currentTab === 'library'" class="bp-legend-item">
+          <div v-if="currentTab === 'library' && currentInstance" class="bp-legend-item">
             <span class="bp-glyph bp-glyph--y">{{ buttonYLabel }}</span>
             <span>{{ t('bigPicture.openFolder') }}</span>
           </div>
@@ -276,13 +302,13 @@
             <span>{{ t('bigPicture.switchTab') }}</span>
           </div>
           <div v-if="primaryRunningInstance" class="bp-legend-item text-red-400">
-            <span class="bp-glyph !border-red-500/60 !text-red-400">LB+RB+B</span>
+            <span class="bp-glyph !border-red-500/60 !text-red-400">{{ forceKillComboLabel }}</span>
             <span>{{ t('bigPicture.forceKill') }}</span>
           </div>
         </div>
       </div>
 
-      <div class="bp-legend-group">
+      <div class="bp-legend-group bp-legend-group--secondary">
         <div class="bp-legend-item">
           <span class="bp-glyph">{{ menuLabel }}</span>
           <span>{{ t('bigPicture.quickMenu') }}</span>
@@ -318,44 +344,51 @@ import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { useNotifier } from '@/composables/notifier'
 import { kTaskManager } from '@/composables/taskManager'
 import { kNetworkStatus } from '@/composables/useNetworkStatus'
+import { kSettingsState } from '@/composables/setting'
 import { useLocalizedTaskFunc } from '@/composables/task'
 import { kLaunchButton } from '@/composables/launchButton'
 import { getExpectedSpeed } from '@/util/size'
 import { getLocalDateString } from '@/util/date'
+import { matchShortcut, parseShortcut } from '@/util/shortcut'
 import { injection } from '@/util/inject'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
 import BigPictureLibrary from './BigPictureLibrary.vue'
-import BigPictureMarket from './BigPictureMarket.vue'
+import BigPictureMarket, { type BigPictureMarketCategory } from './BigPictureMarket.vue'
 import BigPictureMultiplayer from './BigPictureMultiplayer.vue'
 import BigPictureSettings from './BigPictureSettings.vue'
 import BigPictureHelpDialog from './BigPictureHelpDialog.vue'
 import BigPictureFeedbackDialog from './BigPictureFeedbackDialog.vue'
 import BigPictureAccountDialog from './BigPictureAccountDialog.vue'
 import BigPictureTaskDialog from './BigPictureTaskDialog.vue'
-import BigPictureQuickActionDialog from './BigPictureQuickActionDialog.vue'
+import BigPictureQuickActionDialog, { type BigPictureQuickActionId } from './BigPictureQuickActionDialog.vue'
 import BigPictureAddInstanceDialog from './BigPictureAddInstanceDialog.vue'
 import BigPictureInstanceSettingsDialog from './BigPictureInstanceSettingsDialog.vue'
 import BigPictureModsDrawer from './BigPictureModsDrawer.vue'
+import BigPictureBackgroundDialog from './BigPictureBackgroundDialog.vue'
 import './bigPicture.css'
 
 const { t } = useI18n()
-const { exitBigPicture, registerVirtualKeyboardHandler } = useBigPicture()
+const { exitBigPicture, toggleFullscreen, registerVirtualKeyboardHandler } = useBigPicture()
 const gamepad = useGamepad()
+const { state: settingsState } = injection(kSettingsState)
 
 const { showVirtualKeyboard, getEnvironment, openDirectory } = useService(BaseServiceKey)
 
 const isSteamDeck = ref(false)
+let unmounted = false
 onMounted(async () => {
   try {
     const env = await getEnvironment()
-    if (env?.steamDeck) {
+    if (!unmounted && env?.steamDeck) {
       isSteamDeck.value = true
     }
   } catch {}
 })
 
 const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const gamepadName = gamepad.name
+const autoOpenKeyboard = gamepad.autoOpenKeyboard
 const isSteamController = computed(() => {
   const name = (gamepadName.value || '').toLowerCase()
   return (
@@ -366,42 +399,44 @@ const isSteamController = computed(() => {
   )
 })
 
-async function triggerVirtualKeyboard(preferSteam?: boolean) {
+async function triggerVirtualKeyboard(preferSteam?: boolean): Promise<boolean> {
   try {
-    await showVirtualKeyboard(preferSteam ?? isSteamController.value)
+    return await showVirtualKeyboard(preferSteam ?? isSteamController.value)
   } catch (err) {
     console.warn('Failed to open virtual keyboard:', err)
+    return false
   }
 }
 
-registerVirtualKeyboardHandler((preferSteam) =>
-  triggerVirtualKeyboard(preferSteam)
-    .then(() => true)
-    .catch(() => false),
+const unregisterVirtualKeyboard = registerVirtualKeyboardHandler((preferSteam) =>
+  triggerVirtualKeyboard(preferSteam),
 )
 
 let lastKeyboardTrigger = 0
 function handleFocusIn(e: FocusEvent) {
+  if (!autoOpenKeyboard.value) return
+  if (!gamepadActive.value && !isSteamDeck.value) return
   const target = e.target as HTMLElement | null
   if (!target) return
   const tag = target.tagName ? target.tagName.toLowerCase() : ''
   const isTextInput =
-    tag === 'textarea' ||
+    (tag === 'textarea' && !(target as HTMLTextAreaElement).readOnly && !(target as HTMLTextAreaElement).disabled) ||
     (tag === 'input' &&
+      !(target as HTMLInputElement).readOnly &&
+      !(target as HTMLInputElement).disabled &&
       !['checkbox', 'radio', 'button', 'submit', 'file', 'range', 'color', 'hidden'].includes(
         (target as HTMLInputElement).type?.toLowerCase(),
       ))
 
-  if (isTextInput && (gamepadConnected.value || isSteamController.value)) {
+  if (isTextInput) {
     const now = Date.now()
     if (now - lastKeyboardTrigger > 1200) {
       lastKeyboardTrigger = now
-      triggerVirtualKeyboard()
+      void triggerVirtualKeyboard()
     }
   }
 }
 
-const isPlayStation = gamepad.isPlayStation
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 const buttonXLabel = gamepad.buttonX
@@ -409,15 +444,32 @@ const buttonYLabel = gamepad.buttonY
 const bumpersLabel = computed(() => gamepad.labels.value.bumpers)
 const menuLabel = computed(() => gamepad.labels.value.menu)
 const backLabel = computed(() => gamepad.labels.value.back)
+const forceKillComboLabel = computed(() => {
+  const [left, right] = gamepad.labels.value.bumpers.split('/')
+  if (left && right) {
+    return `${left}+${right}+${buttonBLabel.value}`
+  }
+  return `LB+RB+${buttonBLabel.value}`
+})
 
 const { userProfile, gameProfile } = injection(kUserContext)
 const { instance: currentInstance, select } = injection(kInstance)
 const { instances } = injection(kInstances)
 const { isRunning, isLaunching } = injection(kInstanceLaunchCoordinator)
-const { kill: killJavaLaunch, abort: abortJavaLaunch } = injection(kInstanceLaunch)
+const { abort: abortJavaLaunch } = injection(kInstanceLaunch)
 const { getGameProcesses, kill: killProcess } = useService(LaunchServiceKey)
 const { killGame: killBedrockGame } = useService(BedrockServiceKey)
 const { notify } = useNotifier()
+
+const currentInstanceDisplayName = computed(() => {
+  if (!currentInstance.value) return ''
+  return (
+    currentInstance.value.name ||
+    (currentInstance.value.runtime.minecraft
+      ? `Minecraft ${currentInstance.value.runtime.minecraft}`
+      : '')
+  )
+})
 
 const primaryRunningInstance = computed(() => {
   return instances.value.find((i) => isRunning(i.path))
@@ -434,42 +486,77 @@ function switchToInstance(path: string) {
   }
 }
 
+const killingPaths = new Set<string>()
 async function forceKillInstance(instancePath?: string) {
   const targetPath =
     instancePath || primaryRunningInstance.value?.path || currentInstance.value?.path
-  if (!targetPath) return
+  if (!targetPath || killingPaths.has(targetPath)) return
 
   const targetInstance = instances.value.find((i) => i.path === targetPath)
-  const isBedrockTarget = targetInstance?.edition === 'bedrock'
+  if (!targetInstance) return
+  const isBedrockTarget = targetInstance.edition === 'bedrock'
 
+  killingPaths.add(targetPath)
   try {
     if (isBedrockTarget) {
       await killBedrockGame()
-    } else {
-      const processes = await getGameProcesses().catch(() => [])
-      const matched = processes.filter((p) => p.options.gameDirectory === targetPath)
-      if (matched.length > 0) {
-        for (const p of matched) {
-          await killProcess(p.pid, true).catch(() => {})
-        }
-      } else {
-        await killJavaLaunch('client', true).catch(() => {})
+      notify({
+        level: 'warning',
+        title: t('bigPicture.gameKilled'),
+        body: t('bigPicture.gameKilledBody'),
+      })
+      return
+    }
+
+    // Only match client processes belonging to this exact gameDirectory (never kill dedicated servers or another instance).
+    const processes = await getGameProcesses()
+    const matched = processes.filter(
+      (p) => p.options.gameDirectory === targetPath && p.options.side !== 'server',
+    )
+    let killedAny = false
+    let firstError: unknown
+    for (const p of matched) {
+      try {
+        await killProcess(p.pid, true)
+        killedAny = true
+      } catch (err) {
+        firstError ??= err
       }
+    }
+    // Only abort the launch pipeline if the target itself is the currently selected instance.
+    if (currentInstance.value?.path === targetPath && isLaunching(targetPath)) {
       abortJavaLaunch()
     }
-    notify({
-      level: 'warning',
-      title: t('bigPicture.gameKilled') || 'Гру примусово завершено',
-      body: t('bigPicture.gameKilledBody') || 'Процес гри було примусово закрито.',
-    })
+    if (killedAny) {
+      notify({
+        level: 'warning',
+        title: t('bigPicture.gameKilled'),
+        body: t('bigPicture.gameKilledBody'),
+      })
+    } else if (firstError) {
+      notify({
+        level: 'error',
+        title: t('bigPicture.stopGameFailed'),
+        body: firstError instanceof Error ? firstError.message : String(firstError),
+      })
+    }
   } catch (err: any) {
     console.error('Failed to kill game:', err)
+    notify({
+      level: 'error',
+      title: t('bigPicture.stopGameFailed'),
+      body: err?.message || String(err),
+    })
+  } finally {
+    killingPaths.delete(targetPath)
   }
 }
 
 function onGamepadForceKill() {
-  if (primaryRunningInstance.value || isRunning(currentInstance.value?.path || '')) {
-    forceKillInstance()
+  if (primaryRunningInstance.value) {
+    void forceKillInstance(primaryRunningInstance.value.path)
+  } else if (currentInstance.value?.path && isRunning(currentInstance.value.path)) {
+    void forceKillInstance(currentInstance.value.path)
   }
 }
 
@@ -507,7 +594,15 @@ watch(isBedrock, (bedrock) => {
   }
 })
 
+function hasActiveOverlay(): boolean {
+  return (
+    document.querySelectorAll('.v-overlay--active > .v-overlay__content, .v-dialog--active').length >
+    0
+  )
+}
+
 function nextTab() {
+  if (hasActiveOverlay()) return
   const list = tabs.value
   const idx = list.findIndex((t) => t.id === currentTab.value)
   if (idx === -1) {
@@ -518,6 +613,7 @@ function nextTab() {
 }
 
 function prevTab() {
+  if (hasActiveOverlay()) return
   const list = tabs.value
   const idx = list.findIndex((t) => t.id === currentTab.value)
   if (idx === -1) {
@@ -532,17 +628,19 @@ const currentTime = ref('')
 function updateTime() {
   currentTime.value = getLocalDateString(Date.now(), { timeStyle: 'short' })
 }
-let timeInterval: any = null
+let timeInterval: ReturnType<typeof setInterval> | null = null
 
-// Battery status via Web Battery API
+// Battery status via Web Battery API (with proper listener cleanup on unmount)
 const batterySupported = ref(false)
 const batteryLevel = ref(100)
 const batteryCharging = ref(false)
+let disposeBattery: (() => void) | null = null
 
 async function setupBattery() {
   if (typeof navigator !== 'undefined' && 'getBattery' in navigator) {
     try {
       const battery = await (navigator as any).getBattery()
+      if (unmounted) return
       batterySupported.value = true
       const updateBattery = () => {
         batteryLevel.value = Math.round(battery.level * 100)
@@ -551,6 +649,10 @@ async function setupBattery() {
       updateBattery()
       battery.addEventListener('levelchange', updateBattery)
       battery.addEventListener('chargingchange', updateBattery)
+      disposeBattery = () => {
+        battery.removeEventListener('levelchange', updateBattery)
+        battery.removeEventListener('chargingchange', updateBattery)
+      }
     } catch {}
   }
 }
@@ -584,20 +686,24 @@ const activeTaskSummary = computed(() => {
   return loc.title + speedStr
 })
 
-// Dialogs & Drawers
+// Single-hosted Dialogs & Drawers
 const taskDialog = ref(false)
 const quickActionDialog = ref(false)
 const addInstanceDialog = ref(false)
 const instanceSettingsDialog = ref(false)
 const modsDrawer = ref(false)
+const backgroundDialog = ref(false)
 const helpDialog = ref(false)
 const feedbackDialog = ref(false)
-const marketCategory = ref<any>('modpack')
+const bgConfigVersion = ref(0)
+const marketCategory = ref<BigPictureMarketCategory>('modpack')
 
-function onQuickAction(id: string) {
+function onQuickAction(id: BigPictureQuickActionId) {
   switch (id) {
     case 'launch':
-      onLaunchClick()
+      if (currentInstance.value?.path) {
+        onLaunchClick()
+      }
       break
     case 'add-instance':
       addInstanceDialog.value = true
@@ -606,14 +712,23 @@ function onQuickAction(id: string) {
       taskDialog.value = true
       break
     case 'mods':
-      modsDrawer.value = true
+      if (currentInstance.value && !isBedrock.value) {
+        modsDrawer.value = true
+      }
       break
     case 'instance-settings':
-      instanceSettingsDialog.value = true
+      if (currentInstance.value) {
+        instanceSettingsDialog.value = true
+      }
       break
     case 'folder':
       if (currentInstance.value?.path) {
         openDirectory(currentInstance.value.path)
+      }
+      break
+    case 'background':
+      if (currentInstance.value?.path) {
+        backgroundDialog.value = true
       }
       break
     case 'account':
@@ -634,7 +749,7 @@ function onQuickAction(id: string) {
   }
 }
 
-function onBrowseMarket(cat?: string) {
+function onBrowseMarket(cat?: BigPictureMarketCategory) {
   marketCategory.value = cat || 'modpack'
   currentTab.value = 'discover'
 }
@@ -643,44 +758,61 @@ function onBrowseMarket(cat?: string) {
 onMounted(() => {
   updateTime()
   timeInterval = setInterval(updateTime, 1000)
-  setupBattery()
+  void setupBattery()
 
   gamepad.registerContext('big-picture', {
     onCancel: () => {
-      if (quickActionDialog.value) {
-        quickActionDialog.value = false
-      } else if (taskDialog.value) {
-        taskDialog.value = false
-      } else if (helpDialog.value) {
-        helpDialog.value = false
-      } else if (feedbackDialog.value) {
-        feedbackDialog.value = false
-      } else if (accountDialog.value) {
-        accountDialog.value = false
-      } else if (addInstanceDialog.value) {
-        addInstanceDialog.value = false
-      } else if (instanceSettingsDialog.value) {
-        instanceSettingsDialog.value = false
-      } else if (modsDrawer.value) {
-        modsDrawer.value = false
-      } else if (currentTab.value !== 'library') {
+      // Let Vuetify close whichever dialog/menu/nested modal is actually topmost.
+      if (hasActiveOverlay()) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+        return
+      }
+      if (currentTab.value !== 'library') {
         currentTab.value = 'library'
       }
     },
+    onActionX: () => {
+      if (hasActiveOverlay()) return
+      if (currentTab.value === 'library' && currentInstance.value) {
+        instanceSettingsDialog.value = true
+      }
+    },
+    onActionY: () => {
+      if (hasActiveOverlay()) return
+      if (currentTab.value === 'library' && currentInstance.value?.path) {
+        openDirectory(currentInstance.value.path)
+      }
+    },
     onMenu: () => {
-      quickActionDialog.value = !quickActionDialog.value
+      if (quickActionDialog.value) {
+        quickActionDialog.value = false
+      } else if (!hasActiveOverlay()) {
+        quickActionDialog.value = true
+      }
     },
     onSelect: () => {
-      taskDialog.value = !taskDialog.value
+      if (taskDialog.value) {
+        taskDialog.value = false
+      } else if (!hasActiveOverlay()) {
+        taskDialog.value = true
+      }
     },
     onHelp: () => {
-      helpDialog.value = !helpDialog.value
+      if (helpDialog.value) {
+        helpDialog.value = false
+      } else if (!hasActiveOverlay()) {
+        helpDialog.value = true
+      }
     },
     onFeedback: () => {
-      feedbackDialog.value = !feedbackDialog.value
+      if (feedbackDialog.value) {
+        feedbackDialog.value = false
+      } else if (!hasActiveOverlay()) {
+        feedbackDialog.value = true
+      }
     },
     onKeyboard: () => {
-      triggerVirtualKeyboard()
+      void triggerVirtualKeyboard()
     },
     onTab: (direction) => {
       if (direction === 'next') nextTab()
@@ -690,38 +822,54 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  unmounted = true
   if (timeInterval) clearInterval(timeInterval)
+  disposeBattery?.()
+  disposeBattery = null
+  unregisterVirtualKeyboard()
   gamepad.unregisterContext('big-picture')
 })
 
-// Keyboard navigation listener (Escape goes back / closes dialogs, Tab cycles tabs)
+// Keyboard navigation listener:
+// - Escape: Vuetify closes active dialogs/menus on its own; only return to Library when no overlay is open.
+// - Configured Quick Action shortcut (default Ctrl/Cmd+Shift+C): toggle Big Picture Quick Menu.
+// - F11: toggle fullscreen (matches Help documentation).
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') {
-    if (quickActionDialog.value) {
-      quickActionDialog.value = false
-    } else if (taskDialog.value) {
-      taskDialog.value = false
-    } else if (helpDialog.value) {
-      helpDialog.value = false
-    } else if (feedbackDialog.value) {
-      feedbackDialog.value = false
-    } else if (accountDialog.value) {
-      accountDialog.value = false
-    } else if (addInstanceDialog.value) {
-      addInstanceDialog.value = false
-    } else if (instanceSettingsDialog.value) {
-      instanceSettingsDialog.value = false
-    } else if (modsDrawer.value) {
-      modsDrawer.value = false
-    } else if (currentTab.value !== 'library') {
+    if (hasActiveOverlay()) {
+      return
+    }
+    if (currentTab.value !== 'library') {
       currentTab.value = 'library'
     }
-  } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+    return
+  }
+
+  const configuredShortcut = settingsState.value?.quickActionShortcut ?? ''
+  const parsed = parseShortcut(configuredShortcut)
+  if (matchShortcut(e, parsed)) {
+    const target = e.target as HTMLElement | null
+    const isInput =
+      target &&
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+    const isFuncKey = /^f[1-9][0-2]?$/i.test(parsed.key)
+    const hasModifier =
+      parsed.ctrl || parsed.shift || parsed.alt || parsed.meta || parsed.cmdOrCtrl
+    if (isInput && !hasModifier && !isFuncKey) {
+      return
+    }
     e.preventDefault()
-    quickActionDialog.value = !quickActionDialog.value
-  } else if (e.key === 'F11') {
+    if (quickActionDialog.value) {
+      quickActionDialog.value = false
+    } else if (!hasActiveOverlay()) {
+      quickActionDialog.value = true
+    }
+    return
+  }
+
+  if (e.key === 'F11') {
     e.preventDefault()
-    exitBigPicture()
+    toggleFullscreen()
   }
 }
 

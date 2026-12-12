@@ -1560,7 +1560,7 @@ save:
   useCurrent: استخدام العالم الحالي
   useMouseRotate: استخدم الماوس لتدوير العرض
   useScrollZoom: استخدم عجلة التمرير للتكبير
-  empty: No worlds found
+  empty: لم يتم العثور على عوالم
   datapack:
     name: حزمة بيانات | حزم بيانات
     noSaveHint: أنشئ عالمًا أو حدده أولاً لتثبيت حزمة البيانات هذه
@@ -2467,7 +2467,7 @@ shaderPack:
   selectSearchHint: ابحث وحدد Shader Pack
   showDirectory: إظهار دليل حزمة التظليل
   showFile: إظهار حزمة التظليل هذه في المجلد
-  'off': 'Off'
+  'off': إيقاف
   translate:
     badge: "مُترجَم"
     dirInstance: "هذا المثيل"
@@ -2931,159 +2931,229 @@ blueprint:
   loadMore: تحميل المزيد
   cmsBrowseOnly: هذا المصدر للتصفح فقط؛ افتح الموقع للتنزيل.
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
-  guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
   detectedTitle: تم اكتشاف يد التحكم
+  connected: تم توصيل يد التحكم
+  guideTitle: أزرار يد التحكم
+  enableSwitchLabel: التحكم بيد التحكم
+  enabledState: مفعّل
+  disabledState: معطّل
+  toggle: تبديل
+  disabledNotify: تم تعطيل التحكم بيد التحكم.
+  enabledNotify: تم تفعيل التحكم بيد التحكم! استخدم أزرار الاتجاهات أو العصا اليسرى للتنقل، {btnA} للتحديد، {btnB} للرجوع.
+  guide:
+    confirm: تحديد
+    navigate: التنقل
+    tabs: تبديل علامات التبويب
+    sections: تبديل الأقسام
+    launch: تشغيل اللعبة
+    instanceSettings: إعدادات المثيل
+  modSuggestTitle: مود يد التحكم
+  modSuggestBody: لاستخدام يد التحكم داخل Minecraft، يُنصح بتثبيت مود لدعم يد التحكم. هل ترغب في تثبيت المود المناسب لمحمّل المودات لديك؟
+  modInstall: تثبيت المود
+  modSkip: تخطي
+  modDone: تم
+  modInstalled: تم تثبيت مود يد التحكم بنجاح! سيكون نشطًا في المرة القادمة التي تشغّل فيها Minecraft.
+  modInstalledNotify: 'تم تثبيت {name} لدعم يد التحكم داخل اللعبة.'
+  modNotFound: لم يتم العثور على إصدار متوافق لـ {loader} على Minecraft {version}.
+  modMidnightControlsDesc: دعم كامل ليد التحكم مع تلميحات على الشاشة لـ Fabric وQuilt.
+  modControllableDesc: دعم أيادي تحكم Xbox وPlayStation لـ Forge وNeoForge.
+  autoEnableLabel: تفعيل التحكم تلقائيًا
+  autoEnableHint: تفعيل التنقل بيد التحكم تلقائيًا عند اكتشاف يد تحكم.
+  autoOpenKeyboardLabel: فتح لوحة مفاتيح Steam تلقائيًا
+  autoOpenKeyboardHint: فتح لوحة مفاتيح Steam على الشاشة عند التركيز على حقول إدخال النص.
+  focusTooltipsLabel: إظهار التلميحات عند التركيز
+  focusTooltipsHint: عرض تلميحات الأدوات عند التنقل بين العناصر باستخدام تركيز يد التحكم.
+  disableModPromptLabel: تعطيل اقتراحات مودات يد التحكم
+  disableModPromptHint: عدم المطالبة بتثبيت مودات يد التحكم عند التشغيل باستخدام يد تحكم.
+  settingSteamTitle: إضافة المشغّل إلى Steam
+  steamAddedNotify: تمت إضافة المشغّل إلى مكتبة Steam بنجاح! يرجى إعادة تشغيل Steam لرؤيته.
+  steamAlreadyAddedNotify: المشغّل موجود بالفعل في مكتبة Steam الخاصة بك.
+  steamDeckTitle: تم اكتشاف Steam Deck
+  steamDeckDesc: اكتشفنا أنك تستخدم جهاز Steam Deck. هل ترغب في إضافة XMCL إلى مكتبة Steam كلعبة خارجية للحصول على تكامل كامل لواجهة Steam ويد التحكم في وضع الألعاب؟
+  steamDeckAddBtn: إضافة إلى Steam ({btn})
+  steamDeckCancelBtn: إلغاء ({btn})
+  disconnected: تم فصل يد التحكم
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: وضع Big Picture
+  description: تجربة ملء الشاشة للأريكة ويد التحكم مستوحاة من Steam Big Picture.
   enter: الدخول إلى وضع Big Picture
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  exit: الخروج من Big Picture
+  launchByDefault: التشغيل في وضع Big Picture افتراضيًا
+  launchByDefaultHint: فتح المشغّل تلقائيًا في وضع Big Picture عند بدء التشغيل.
+  autoOnGamepad: الدخول التلقائي عند توصيل يد التحكم
+  autoOnGamepadHint: التبديل إلى وضع Big Picture عند اكتشاف يد تحكم.
+  library: المكتبة
+  discover: استكشاف
+  multiplayer: اللعب الجماعي
+  settings: الإعدادات
+  play: لعب
+  launching: جارٍ التشغيل...
+  running: قيد التشغيل
+  stop: إيقاف
+  manage: إدارة
+  instanceSettings: خيارات
+  openFolder: فتح المجلد
+  addInstance: إضافة مثيل
+  noInstances: لم يتم العثور على مثيلات
+  createFirstInstance: أنشئ مثيلاً أو استورده للبدء
+  recentInstances: المثيلات
+  controllerConnected: تم توصيل يد التحكم
+  noController: لوحة المفاتيح والفأرة
+  virtualKeyboard: لوحة المفاتيح الافتراضية
+  switchTab: تبديل علامات التبويب
+  quickMenu: القائمة السريعة
+  quickMenuDesc: وصول سريع إلى الألعاب والإعدادات وإجراءات المشغّل
+  quickActions: إجراءات سريعة
+  mods: المودات والإضافات
+  noRunningTasksHint: اكتملت جميع التنزيلات وعمليات التثبيت والمهام في الخلفية.
+  tasks: المهام
+  battery: البطارية
+  charging: قيد الشحن
+  desktopMode: وضع سطح المكتب
+  testRumble: اختبار الاهتزاز
+  testRumbleSuccess: تم إرسال إشارة الاهتزاز إلى يد التحكم!
+  filterCompatibleOnly: متوافق مع {version}
+  showAllVersions: جميع الإصدارات
+  installedSuccess: 'تم تثبيت {title} بنجاح!'
+  noVersionsFound: لم يتم العثور على إصدارات متوافقة لهذا العنصر.
+  joinRoom: الانضمام إلى غرفة
+  shareGame: استضافة ومشاركة اللعبة
+  changeBackground: تغيير الخلفية
+  backgroundDialogTitle: إعدادات خلفية اللعبة
+  bgModeAuto: افتراضي (تلقائي)
+  bgModeTheme: خلفية سمة المثيل
+  bgModeThemeSubtitle: استخدام الخلفية المُعدة في سمة المثيل
+  bgModeScreenshots: لقطات الشاشة داخل اللعبة
+  bgModeScreenshotsSubtitle: عرض شرائح أو لقطة شاشة محددة من اللعبة
+  bgModeIcon: أيقونة المثيل
+  bgModeIconSubtitle: استخدام أيقونة اللعبة كخلفية هادئة
+  bgModeCustom: صورة مخصصة
+  bgModeCustomSubtitle: اختيار صورة مخصصة من جهازك
+  selectImageFile: اختيار ملف...
+  slideshowAll: عرض شرائح لجميع لقطات الشاشة
+  noScreenshotsAvailable: لم يتم العثور على لقطات شاشة في هذا المثيل
+  noThemeBgAvailable: لم يتم تعيين خلفية سمة لهذا المثيل
+  resetDefaultBg: إعادة التعيين إلى الافتراضي
+  newInstanceTitle: إنشاء مثيل لعبة
+  newInstanceDesc: اختر محمّل مودات وإصدارًا للعبتك الجديدة
+  editionToggle: إصدار اللعبة
+  loaderTitle: محمّل المودات
+  mcVersion: إصدار Minecraft
+  createGame: إنشاء اللعبة
+  creatingGame: جارٍ الإنشاء…
+  accountSwitcherTitle: الحسابات
+  accountSwitcherHint: اختر حسابًا نشطًا أو أضف حسابًا جديدًا
+  currentAccount: الحالي
+  tokenExpired: انتهت الجلسة
+  addAccount: إضافة حساب جديد
+  connectedRoom: غرفة P2P
+  roomMembers: أعضاء الغرفة
+  copyRoomCode: نسخ رمز الغرفة
+  roomCodeCopied: تم نسخ رمز الغرفة إلى الحافظة!
+  tagMap: خريطة
+  tagDatapack: حزمة بيانات
+  tagModpack: حزمة مودات
+  tagResourcepack: حزمة موارد
+  tagShader: شادر
+  tagMod: مود
+  allInstances: جميع المثيلات
+  folder: المجلد
+  ungrouped: غير مجمّع
+  stopGame: إيقاف اللعبة
+  forceKill: إغلاق إجباري
+  forceKillHint: إنهاء عملية اللعبة فورًا بالقوة (إيقاف طارئ)
+  gameStopped: تم إيقاف اللعبة
+  gameKilled: تم إنهاء اللعبة
+  gameKilledBody: تم إغلاق عملية اللعبة بالقوة.
+  clickToViewGame: 'قيد التشغيل: {name} (انقر للعرض)'
+  createFolder: إنشاء مجلد
+  folderName: اسم المجلد
+  folderColor: لون المجلد
+  folderNone: غير مجمّع
+  removeFromFolder: إزالة من المجلد
+  editFolder: تعديل نمط المجلد
+  folderSettingTitle: مجلد المثيل
+  qaLaunchDesc: تشغيل اللعبة
+  qaLaunchInstance: تشغيل {name}
+  qaAddInstanceDesc: إنشاء مثيل Minecraft جديد
+  qaTasksDesc: عرض التنزيلات والاتصالات
+  qaModsDesc: إدارة المودات المثبتة
+  qaInstanceSettingsDesc: الذاكرة، الدقة، الإصدارات
+  qaFolderDesc: فتح المجلد في مستكشف الملفات
+  qaBackgroundDesc: تخصيص صورة الخلفية
+  qaAccountDesc: تبديل أو إضافة ملف مستخدم
+  qaDiscoverDesc: تصفح المودات وحزم الموارد والخرائط
+  qaHelpDesc: أزرار يد التحكم والدليل
+  qaFeedbackDesc: الإبلاغ عن مشكلة أو تقديم ملاحظات
+  qaExitDesc: العودة إلى وضع سطح المكتب
+  helpTitle: المساعدة وأزرار يد التحكم
+  helpSubtitle: تنقل بنمط أجهزة الألعاب واختصارات يد التحكم
+  helpConfirmDesc: تشغيل اللعبة أو تنشيط العنصر المحدد
+  helpBackDesc: إغلاق النافذة الحالية أو العودة إلى العرض السابق
+  helpSwitchTabDesc: التبديل بين المكتبة والاستكشاف واللعب الجماعي والإعدادات
+  helpNavigateDesc: نقل التركيز بين عناصر التحكم
+  helpEscDesc: إغلاق النافذة أو العودة إلى المكتبة
+  helpF11Desc: تبديل وضع ملء الشاشة
+  keyboardShortcuts: اختصارات لوحة المفاتيح
+  dpad: أزرار الاتجاهات
+  dpadAndStick: أزرار الاتجاهات / العصا اليسرى
+  launchingGame: 'جارٍ التشغيل: {name}'
+  stopGameFailed: فشل إيقاف اللعبة
+  defaultVersion: افتراضي
+  deleteInstanceSuccess: 'تم حذف {name}'
+  deleteInstanceFailed: فشل حذف المثيل
+  playtimeHoursMinutes: '{hours} س {minutes} د'
+  playtimeMinutes: '{minutes} د'
+  folderCreated: 'تم إنشاء المجلد: {name}'
+  folderNumbered: 'المجلد {number}'
+  unnamedInstance: مثيل
+  screenshotsCount: '{count} لقطة شاشة'
+  screenshotNumber: 'لقطة الشاشة {number}'
+  imageFileFilter: صورة
+  createInstanceFailed: فشل إنشاء المثيل
+  instanceCreatedSuccess: 'تم إنشاء {title} بنجاح!'
+  removeAccount: إزالة الحساب
+  removeAccountConfirm: 'هل تريد إزالة الحساب "{name}" من هذا المشغّل؟ يمكنك تسجيل الدخول مرة أخرى لاحقًا.'
+  quickMenuSearchPlaceholder: البحث في الإجراءات أو المثيلات...
+  modsEnabledSummary: '{enabled} / {total} مفعّل'
+  modToggleFailed: فشل تبديل حالة المود
+  worldsCount: '{count} عالم في هذا المثيل'
+  noWorldsHint: لم يتم العثور على عوالم في هذا المثيل بعد.
+  launchWorldFailed: فشل تشغيل العالم
+  shaderEngineActive: '{name} نشط'
+  shaderEngineRecommended: يُنصح باستخدام Iris أو OptiFine
+  shaderEngineRequiredHint: ثبّت Iris أو Oculus أو OptiFine في هذا المثيل لتفعيل حزم التظليل.
+  installedCount: '{count} مثبت'
+  shaderOffDesc: تعطيل حزم التظليل الخارجية
+  blueprintsCount: '{count} مخطط في هذا المثيل'
+  blocksCount: '{count} كتلة'
+  byAuthor: 'بواسطة {author}'
+  downloadsCount: '{count} تنزيل'
+  marketEmpty: لم يتم العثور على نتائج مطابقة
+  targetInstance: المثيل المستهدف
+  noJavaInstanceSelected: لا يوجد مثيل Java Edition متاح
+  targetWorld: العالم المستهدف
+  noWorldsForDatapack: أنشئ عالمًا أو افتحه في هذا المثيل قبل تثبيت حزمة بيانات.
+  loadingVersions: جارٍ تحميل الإصدارات…
+  loadVersionsFailed: فشل تحميل إصدارات المشروع
+  datapacks: حزم البيانات
+  sortDownloads: الأكثر تنزيلاً
+  sortPopularity: الأكثر شعبية
+  sortNewest: الأحدث
+  sortUpdated: آخر تحديث
+  searchFailed: فشل البحث في المشاريع
+  installFailed: فشل التثبيت
+  togetherP2P: معًا P2P
+  noServersTitle: لا توجد خوادم بعد
+  serverLaunchFailed: فشل تشغيل الخادم
+  invalidServerAddress: عنوان الخادم غير صالح
+  serverAdded: تمت إضافة الخادم
+  serverAddFailed: فشل إضافة الخادم
+  joinRoomFailed: فشل تحديث غرفة P2P
+  copyFailed: فشل النسخ إلى الحافظة
+  joinLanFailed: فشل الاتصال بلعبة الشبكة المحلية (LAN)
+  testRumbleHint: إرسال نبضة اهتزاز قصيرة إلى يد التحكم النشطة
+  testRumbleUnavailable: لم يتم اكتشاف يد تحكم تدعم الاهتزاز
 xmclAccount:
   accountSummary: الحساب
   confirmMerge: تأكيد دمج الحسابات

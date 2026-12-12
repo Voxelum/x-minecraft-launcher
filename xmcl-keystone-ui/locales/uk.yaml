@@ -2895,6 +2895,8 @@ gamepad:
   modInstalled: Мод контролера успішно встановлено! Він буде активний при наступному запуску Minecraft.
   modInstalledNotify: '{name} встановлено для підтримки контролера в грі.'
   modNotFound: Сумісну версію для {loader} на Minecraft {version} не знайдено.
+  modMidnightControlsDesc: Повна підтримка контролера з екранними підказками для Fabric і Quilt.
+  modControllableDesc: Підтримка контролерів Xbox і PlayStation для Forge та NeoForge.
   autoEnableLabel: Авто-увімкнення керування
   autoEnableHint: Автоматично вмикати навігацію геймпадом при натисканні кнопок
   autoOpenKeyboardLabel: Відкривати клавіатуру Steam
@@ -3092,6 +3094,74 @@ bigPicture:
   qaHelpDesc: Керування геймпадом та довідка
   qaFeedbackDesc: Повідомити про помилку або пропозицію
   qaExitDesc: Повернутися у стандартний режим
+  helpTitle: Довідка та керування геймпадом
+  helpSubtitle: Консольна навігація та комбінації кнопок контролера
+  helpConfirmDesc: Запустити гру або активувати вибраний елемент
+  helpBackDesc: Закрити поточне вікно або повернутися назад
+  helpSwitchTabDesc: Перемикатися між Бібліотекою, Каталогом, Мультиплеєром та Налаштуваннями
+  helpNavigateDesc: Переміщувати фокус по елементах керування
+  helpEscDesc: Закрити вікно або повернутися до Бібліотеки
+  helpF11Desc: Перемкнути повноекранний режим
+  keyboardShortcuts: Гарячі клавіші
+  dpad: Хрестовина
+  dpadAndStick: Хрестовина / Лівий стік
+  launchingGame: 'Запуск: {name}'
+  stopGameFailed: Не вдалося зупинити гру
+  defaultVersion: За замовчуванням
+  deleteInstanceSuccess: '{name} видалено'
+  deleteInstanceFailed: Не вдалося видалити екземпляр
+  playtimeHoursMinutes: '{hours} год {minutes} хв'
+  playtimeMinutes: '{minutes} хв'
+  folderCreated: 'Створено папку: {name}'
+  folderNumbered: 'Папка {number}'
+  unnamedInstance: Екземпляр
+  screenshotsCount: 'Скріншотів: {count}'
+  screenshotNumber: 'Скріншот {number}'
+  imageFileFilter: Зображення
+  createInstanceFailed: Не вдалося створити екземпляр
+  instanceCreatedSuccess: '{title} успішно створено!'
+  removeAccount: Видалити акаунт
+  removeAccountConfirm: 'Видалити акаунт «{name}» із цього лаунчера? Ви зможете увійти знову пізніше.'
+  quickMenuSearchPlaceholder: Пошук дій або екземплярів...
+  modsEnabledSummary: 'Увімкнено: {enabled} / {total}'
+  modToggleFailed: Не вдалося перемкнути мод
+  worldsCount: 'Світів у цьому екземплярі: {count}'
+  noWorldsHint: У цьому екземплярі ще немає світів.
+  launchWorldFailed: Не вдалося запустити світ
+  shaderEngineActive: '{name} активний'
+  shaderEngineRecommended: Рекомендовано Iris або OptiFine
+  shaderEngineRequiredHint: Встановіть Iris, Oculus або OptiFine у цей екземпляр, щоб увімкнути пакети шейдерів.
+  installedCount: 'Встановлено: {count}'
+  shaderOffDesc: Вимкнути зовнішні шейдери
+  blueprintsCount: 'Креслень і схем у цьому екземплярі: {count}'
+  blocksCount: 'Блоків: {count}'
+  byAuthor: 'від {author}'
+  downloadsCount: 'Завантажень: {count}'
+  marketEmpty: Відповідних результатів не знайдено
+  targetInstance: Цільовий екземпляр
+  noJavaInstanceSelected: Немає доступного екземпляра Java Edition
+  targetWorld: Цільовий світ
+  noWorldsForDatapack: Створіть або відкрийте світ у цьому екземплярі перед встановленням датапака.
+  loadingVersions: Завантаження версій…
+  loadVersionsFailed: Не вдалося завантажити версії проєкту
+  datapacks: Датапаки
+  sortDownloads: За завантаженнями
+  sortPopularity: За популярністю
+  sortNewest: Новіші
+  sortUpdated: Оновлені
+  searchFailed: Не вдалося виконати пошук проєктів
+  installFailed: Помилка встановлення
+  togetherP2P: Спільна гра P2P
+  noServersTitle: Серверів ще немає
+  serverLaunchFailed: Не вдалося підключитися до сервера
+  invalidServerAddress: Некоректна адреса сервера
+  serverAdded: Сервер додано
+  serverAddFailed: Не вдалося додати сервер
+  joinRoomFailed: Не вдалося оновити кімнату P2P
+  copyFailed: Не вдалося скопіювати до буфера обміну
+  joinLanFailed: Не вдалося підключитися до гри по локальній мережі
+  testRumbleHint: Надіслати короткий імпульс вібрації на активний контролер
+  testRumbleUnavailable: Контролер із підтримкою вібрації не виявлено
 localCollection:
   title: Колекції лаунчера
   newCollection: Нова колекція

@@ -1583,7 +1583,7 @@ save:
   openFolder: Mappa megnyitása
   searchHint: Mentések keresése…
   searchSaves: Mentések keresése
-  empty: No worlds found
+  empty: Nem található világ
   datapack:
     packFormat: 'Csomagformátum: {format}'
     imported: 'Adatcsomag importálva ide: {save}'
@@ -2498,7 +2498,7 @@ shaderPack:
   market: Shaderpiac
   noPacks: Nincs shadercsomag telepítve
   search: Shadercsomagok keresése...
-  'off': 'Off'
+  'off': Ki
   noLocalPacksFound: Nem található a keresésnek megfelelő helyi shader csomag.
   noPacksInstalled: Nincsenek telepített shader csomagjaid.
   translate:
@@ -2948,159 +2948,229 @@ blueprint:
   cmsBrowseOnly: Csak böngészés
   loadMore: Továbbiak betöltése
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
-  guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
   detectedTitle: Vezérlő észlelve
+  connected: Vezérlő csatlakoztatva
+  guideTitle: Vezérlő irányítás
+  enableSwitchLabel: Vezérlő irányítás
+  enabledState: Engedélyezve
+  disabledState: Letiltva
+  toggle: Átkapcsolás
+  disabledNotify: Vezérlő irányítás letiltva.
+  enabledNotify: Vezérlő irányítás engedélyezve! Használd az iránygombokat vagy a bal kart a navigáláshoz, a(z) {btnA} gombot a kiválasztáshoz, a(z) {btnB} gombot a visszalépéshez.
+  guide:
+    confirm: Kiválasztás
+    navigate: Navigálás
+    tabs: Lapok váltása
+    sections: Szekciók váltása
+    launch: Játék indítása
+    instanceSettings: Példány beállításai
+  modSuggestTitle: Vezérlő mod
+  modSuggestBody: A vezérlő Minecrafton belüli használatához vezérlő mod ajánlott. Szeretnéd telepíteni a modbetöltődhöz megfelelő modot?
+  modInstall: Mod telepítése
+  modSkip: Kihagyás
+  modDone: Kész
+  modInstalled: A vezérlő mod sikeresen telepítve! A Minecraft következő indításakor aktív lesz.
+  modInstalledNotify: '{name} telepítve a játékbeli vezérlőtámogatáshoz.'
+  modNotFound: Nem található kompatibilis verzió a(z) {loader} betöltőhöz Minecraft {version} verzióra.
+  modMidnightControlsDesc: Teljes vezérlőtámogatás képernyőn megjelenő tippekkel Fabric és Quilt esetén.
+  modControllableDesc: Xbox és PlayStation vezérlőtámogatás Forge és NeoForge esetén.
+  autoEnableLabel: Irányítás automatikus engedélyezése
+  autoEnableHint: Automatikusan engedélyezi a vezérlővel való navigálást, ha vezérlőt észlel.
+  autoOpenKeyboardLabel: Steam billentyűzet automatikus megnyitása
+  autoOpenKeyboardHint: Megnyitja a Steam képernyő-billentyűzetet szövegbeviteli mezők fókuszálásakor.
+  focusTooltipsLabel: Eszköztippek megjelenítése fókuszkor
+  focusTooltipsHint: Megjeleníti az eszköztippeket, amikor vezérlővel navigálsz az elemek között.
+  disableModPromptLabel: Vezérlő mod javaslatok letiltása
+  disableModPromptHint: Ne ajánlja fel vezérlő modok telepítését vezérlővel való indításkor.
+  settingSteamTitle: Indító hozzáadása a Steamhez
+  steamAddedNotify: Az indító sikeresen hozzáadva a Steam könyvtárhoz! A megjelenítéshez indítsd újra a Steamet.
+  steamAlreadyAddedNotify: Az indító már szerepel a Steam könyvtáradban.
+  steamDeckTitle: Steam Deck észlelve
+  steamDeckDesc: Észleltük, hogy Steam Decken futtatod az alkalmazást. Szeretnéd hozzáadni az XMCL-t nem Steam játékként a Steam könyvtáradhoz a teljes Steam átfedés és vezérlőintegráció érdekében Játék módban?
+  steamDeckAddBtn: Hozzáadás a Steamhez ({btn})
+  steamDeckCancelBtn: Mégse ({btn})
+  disconnected: Vezérlő leválasztva
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture mód
+  description: Teljes képernyős, kanapéra és vezérlőre tervezett felület a Steam Big Picture ihletésével.
   enter: Belépés Big Picture módba
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
+  exit: Kilépés a Big Picture módból
+  launchByDefault: Indítás alapértelmezetten Big Picture módban
+  launchByDefaultHint: Indításkor automatikusan Big Picture módban nyitja meg az indítót.
+  autoOnGamepad: Automatikus belépés vezérlő csatlakoztatásakor
+  autoOnGamepadHint: Átvált Big Picture módra, ha vezérlőt észlel.
+  library: Könyvtár
+  discover: Felfedezés
+  multiplayer: Többjátékos
+  settings: Beállítások
+  play: Játék
+  launching: Indítás...
+  running: Fut
+  stop: Leállítás
+  manage: Kezelés
+  instanceSettings: Beállítások
+  openFolder: Mappa megnyitása
+  addInstance: Példány hozzáadása
+  noInstances: Nem találhatók példányok
+  createFirstInstance: Hozz létre vagy importálj egy példányt a kezdéshez
+  recentInstances: Példányok
+  controllerConnected: Vezérlő csatlakoztatva
+  noController: Billentyűzet és egér
+  virtualKeyboard: Virtuális billentyűzet
+  switchTab: Lapok váltása
+  quickMenu: Gyorsmenü
+  quickMenuDesc: Gyors hozzáférés a játékokhoz, beállításokhoz és az indító műveleteihez
+  quickActions: Gyorsműveletek
+  mods: Modok és bővítmények
+  noRunningTasksHint: Minden letöltés, telepítés és háttérfeladat befejeződött.
+  tasks: Feladatok
+  battery: Akkumulátor
+  charging: Töltés
+  desktopMode: Asztali mód
+  testRumble: Rezgés tesztelése
+  testRumbleSuccess: Rezgésjel elküldve a vezérlőnek!
+  filterCompatibleOnly: 'Kompatibilis ezzel: {version}'
+  showAllVersions: Összes verzió
+  installedSuccess: '{title} sikeresen telepítve!'
+  noVersionsFound: Nem található kompatibilis verzió ehhez az elemhez.
+  joinRoom: Csatlakozás szobához
+  shareGame: Játék hosztolása és megosztása
+  changeBackground: Háttér módosítása
+  backgroundDialogTitle: Játék háttérbeállításai
+  bgModeAuto: Alapértelmezett (Automatikus)
+  bgModeTheme: Példány téma háttere
+  bgModeThemeSubtitle: A példány témájában beállított háttérkép használata
+  bgModeScreenshots: Játékbeli képernyőképek
+  bgModeScreenshotsSubtitle: Diavetítés vagy konkrét képernyőkép a játékból
+  bgModeIcon: Példány ikonja
+  bgModeIconSubtitle: A játék ikonjának használata finom háttérként
+  bgModeCustom: Egyéni kép
+  bgModeCustomSubtitle: Egyéni kép kiválasztása a számítógépről
+  selectImageFile: Fájl kiválasztása...
+  slideshowAll: Az összes képernyőkép diavetítése
+  noScreenshotsAvailable: Nem találhatók képernyőképek ebben a példányban
+  noThemeBgAvailable: Nincs beállítva témaháttér ehhez a példányhoz
+  resetDefaultBg: Visszaállítás alapértelmezettre
+  newInstanceTitle: Játékpéldány létrehozása
+  newInstanceDesc: Válassz modbetöltőt és verziót az új játékhoz
+  editionToggle: Játék kiadása
+  loaderTitle: Modbetöltő
+  mcVersion: Minecraft verzió
+  createGame: Játék létrehozása
+  creatingGame: Létrehozás…
+  accountSwitcherTitle: Fiókok
+  accountSwitcherHint: Válassz aktív fiókot vagy adj hozzá újat
+  currentAccount: Jelenlegi
+  tokenExpired: A munkamenet lejárt
+  addAccount: Új fiók hozzáadása
+  connectedRoom: P2P szoba
+  roomMembers: Szoba tagjai
+  copyRoomCode: Szobakód másolása
+  roomCodeCopied: A szobakód vágólapra másolva!
+  tagMap: TÉRKÉP
+  tagDatapack: ADATCSOMAG
+  tagModpack: MODCSOMAG
+  tagResourcepack: FORRÁSCSOMAG
   tagShader: SHADER
   tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  allInstances: Összes példány
+  folder: Mappa
+  ungrouped: Csoportosítatlan
+  stopGame: Játék leállítása
+  forceKill: Kényszerített bezárás
+  forceKillHint: A játékfolyamat azonnali kényszerített leállítása (Vészleállítás)
+  gameStopped: Játék leállítva
+  gameKilled: Játék leállítva
+  gameKilledBody: A játékfolyamat kényszerítetten be lett zárva.
+  clickToViewGame: 'Fut: {name} (Kattints a megtekintéshez)'
+  createFolder: Mappa létrehozása
+  folderName: Mappa neve
+  folderColor: Mappa színe
+  folderNone: Csoportosítatlan
+  removeFromFolder: Eltávolítás a mappából
+  editFolder: Mappa stílusának szerkesztése
+  folderSettingTitle: Példány mappája
+  qaLaunchDesc: Játék indítása
+  qaLaunchInstance: '{name} indítása'
+  qaAddInstanceDesc: Új Minecraft példány létrehozása
+  qaTasksDesc: Letöltések és kapcsolatok megtekintése
+  qaModsDesc: Telepített modok kezelése
+  qaInstanceSettingsDesc: Memória, felbontás, verziók
+  qaFolderDesc: Mappa megnyitása fájlkezelőben
+  qaBackgroundDesc: Háttérkép testreszabása
+  qaAccountDesc: Felhasználói profil váltása vagy hozzáadása
+  qaDiscoverDesc: Modok, forráscsomagok és térképek böngészése
+  qaHelpDesc: Vezérlő irányítás és útmutató
+  qaFeedbackDesc: Hiba jelentése vagy visszajelzés küldése
+  qaExitDesc: Visszatérés asztali módba
+  helpTitle: Súgó és vezérlő irányítás
+  helpSubtitle: Konzolszerű navigáció és vezérlőparancsok
+  helpConfirmDesc: Játék indítása vagy a kijelölt elem aktiválása
+  helpBackDesc: Az aktuális ablak bezárása vagy visszalépés az előző nézetre
+  helpSwitchTabDesc: Váltás a Könyvtár, Felfedezés, Többjátékos és Beállítások között
+  helpNavigateDesc: Fókusz mozgatása a vezérlőelemek között
+  helpEscDesc: Ablak bezárása vagy visszatérés a Könyvtárba
+  helpF11Desc: Teljes képernyő váltása
+  keyboardShortcuts: Billentyűparancsok
+  dpad: Iránygombok
+  dpadAndStick: Iránygombok / Bal kar
+  launchingGame: 'Indítás: {name}'
+  stopGameFailed: Nem sikerült leállítani a játékot
+  defaultVersion: Alapértelmezett
+  deleteInstanceSuccess: '{name} törölve'
+  deleteInstanceFailed: Nem sikerült törölni a példányt
+  playtimeHoursMinutes: '{hours} ó {minutes} p'
+  playtimeMinutes: '{minutes} p'
+  folderCreated: 'Mappa létrehozva: {name}'
+  folderNumbered: '{number}. mappa'
+  unnamedInstance: Példány
+  screenshotsCount: '{count} képernyőkép'
+  screenshotNumber: '{number}. képernyőkép'
+  imageFileFilter: Kép
+  createInstanceFailed: Nem sikerült létrehozni a példányt
+  instanceCreatedSuccess: '{title} sikeresen létrehozva!'
+  removeAccount: Fiók eltávolítása
+  removeAccountConfirm: 'Eltávolítod a(z) „{name}” fiókot ebből az indítóból? Később újra bejelentkezhetsz.'
+  quickMenuSearchPlaceholder: Műveletek vagy példányok keresése...
+  modsEnabledSummary: '{enabled} / {total} engedélyezve'
+  modToggleFailed: Nem sikerült átkapcsolni a modot
+  worldsCount: '{count} világ ebben a példányban'
+  noWorldsHint: Még nincsenek világok ebben a példányban.
+  launchWorldFailed: Nem sikerült elindítani a világot
+  shaderEngineActive: '{name} aktív'
+  shaderEngineRecommended: Iris vagy OptiFine ajánlott
+  shaderEngineRequiredHint: Telepítsd az Iris, Oculus vagy OptiFine modot ebbe a példányba a shader csomagok aktiválásához.
+  installedCount: '{count} telepítve'
+  shaderOffDesc: Külső shaderek letiltása
+  blueprintsCount: '{count} tervrajz és séma ebben a példányban'
+  blocksCount: '{count} blokk'
+  byAuthor: 'készítette: {author}'
+  downloadsCount: '{count} letöltés'
+  marketEmpty: Nem található megfelelő találat
+  targetInstance: Célpéldány
+  noJavaInstanceSelected: Nincs elérhető Java Edition példány
+  targetWorld: Célvilág
+  noWorldsForDatapack: Hozz létre vagy nyiss meg egy világot ebben a példányban adatcsomag telepítése előtt.
+  loadingVersions: Verziók betöltése…
+  loadVersionsFailed: Nem sikerült betölteni a projekt verzióit
+  datapacks: Adatcsomagok
+  sortDownloads: Legtöbb letöltés
+  sortPopularity: Népszerűség
+  sortNewest: Legújabb
+  sortUpdated: Frissítve
+  searchFailed: Nem sikerült keresni a projektek között
+  installFailed: A telepítés sikertelen
+  togetherP2P: Együtt P2P
+  noServersTitle: Még nincsenek szerverek
+  serverLaunchFailed: Nem sikerült elindítani a szervert
+  invalidServerAddress: Érvénytelen szervercím
+  serverAdded: Szerver hozzáadva
+  serverAddFailed: Nem sikerült hozzáadni a szervert
+  joinRoomFailed: Nem sikerült frissíteni a P2P szobát
+  copyFailed: Nem sikerült a vágólapra másolni
+  joinLanFailed: Nem sikerült csatlakozni a LAN játékhoz
+  testRumbleHint: Rövid rezgésimpulzus küldése az aktív vezérlőre
+  testRumbleUnavailable: Nem észlelhető rezgést támogató vezérlő
 xmclAccount:
   accountSummary: Fiók
   confirmMerge: Fiókok egyesítésének megerősítése

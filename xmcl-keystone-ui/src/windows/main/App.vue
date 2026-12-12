@@ -136,7 +136,7 @@ import AppSideBarAutoGroupDialog from '@/views/AppSideBarAutoGroupDialog.vue'
 import AppGamepadPrompt from '@/views/AppGamepadPrompt.vue'
 import AppBigPictureView from '@/views/AppBigPictureView.vue'
 import HomeLogDialog from '@/views/HomeLogDialog.vue'
-import { kBigPicture, useBigPicture } from '@/composables/bigPicture'
+import { kBigPicture } from '@/composables/bigPicture'
 import { useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { kMultiplayerEntry, useMultiplayerEntry } from '@/composables/multiplayerEntry'
 import { useModpackUrlPaste } from '@/composables/modpackPaste'
@@ -190,8 +190,7 @@ const {
 )
 const developerMode = computed(() => state.value?.developerMode ?? false)
 
-const bigPicture = useBigPicture()
-provide(kBigPicture, bigPicture)
+const bigPicture = injection(kBigPicture)
 const { isBigPicture } = bigPicture
 
 provide('streamerMode', useLocalStorage('streamerMode', false, { writeDefaults: false }))
@@ -282,6 +281,7 @@ const onReady = async (data: any) => {
   await nextTick()
   showSetup.value = false
   await nextTick()
+  bigPicture.flushPendingBigPicture()
   if (state.value) {
     state.value.themeSet(data.theme)
   } else {

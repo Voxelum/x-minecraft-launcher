@@ -15,7 +15,7 @@
           <div>
             <h2 class="text-xl font-bold">{{ t('mod.name', 2) }}</h2>
             <div class="text-xs text-white/60">
-              {{ enabledCount }} / {{ mods.length }} {{ t('mod.enabled', enabledCount) }}
+              {{ t('bigPicture.modsEnabledSummary', { enabled: enabledCount, total: mods.length }) }}
             </div>
           </div>
         </div>
@@ -26,6 +26,7 @@
             variant="tonal"
             prepend-icon="shopping_bag"
             class="rounded-xl font-semibold"
+            data-gamepad-focusable
             @click="onBrowseMore"
           >
             {{ t('bigPicture.discover') }}
@@ -34,6 +35,8 @@
             icon="close"
             variant="text"
             size="small"
+            :aria-label="t('shared.close')"
+            data-gamepad-focusable
             @click="$emit('update:modelValue', false)"
           />
         </div>
@@ -44,7 +47,7 @@
         <v-text-field
           v-model="search"
           prepend-inner-icon="search"
-          :append-inner-icon="gamepadConnected ? 'keyboard' : undefined"
+          :append-inner-icon="gamepadActive ? 'keyboard' : undefined"
           :placeholder="t('mod.filter')"
           variant="outlined"
           density="compact"
@@ -52,14 +55,19 @@
           rounded="lg"
           clearable
           class="bg-white/5"
+          data-gamepad-focusable
           @click:append-inner="openVirtualKeyboard()"
+          @click:clear="search = ''"
         />
       </div>
 
       <!-- Mods List -->
       <div class="flex-1 overflow-y-auto py-2 custom-scrollbar flex flex-col gap-2">
+        <div v-if="isValidating && mods.length === 0" class="flex justify-center py-12">
+          <v-progress-circular indeterminate color="primary" />
+        </div>
         <div
-          v-if="filteredMods.length === 0"
+          v-else-if="filteredMods.length === 0"
           class="flex flex-col items-center justify-center py-12 text-center text-white/50"
         >
           <v-icon size="48" class="mb-2">extension_off</v-icon>
@@ -83,7 +91,7 @@
               v-if="mod.icon"
               :src="mod.icon"
               class="w-10 h-10 rounded-lg object-contain bg-black/40 flex-shrink-0"
-              alt="Icon"
+              alt=""
             >
             <div v-else class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
               <v-icon size="20">extension</v-icon>
@@ -94,8 +102,8 @@
                 {{ mod.name || mod.modId }}
               </div>
               <div class="text-xs text-white/50 truncate flex items-center gap-2">
-                <span>{{ mod.version || '1.0.0' }}</span>
-                <span v-if="mod.modLoaders && mod.modLoaders.length" class="text-white/30">•</span>
+                <span v-if="mod.version">{{ mod.version }}</span>
+                <span v-if="mod.version && mod.modLoaders && mod.modLoaders.length" class="text-white/30">•</span>
                 <span v-if="mod.modLoaders && mod.modLoaders.length">{{ mod.modLoaders.join(', ') }}</span>
               </div>
             </div>
@@ -108,6 +116,8 @@
               hide-details
               density="compact"
               inset
+              data-gamepad-skip
+              tabindex="-1"
               @click.stop="toggleMod(mod)"
             />
           </div>
@@ -115,7 +125,7 @@
       </div>
 
       <!-- Footer legend -->
-      <div v-if="gamepadConnected" class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-xs text-white/60">
+      <div v-if="gamepadActive" class="pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-xs text-white/60">
         <div class="flex items-center gap-2">
           <span class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
           <span>{{ t('gamepad.toggle') }}</span>
@@ -130,15 +140,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'
 import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
+import { useNotifier } from '@/composables/notifier'
 import { injection } from '@/util/inject'
 import type { ModFile } from '@/util/mod'
 
 const { openVirtualKeyboard } = useBigPicture()
+const { notify } = useNotifier()
 
 const props = withDefaults(defineProps<{
   modelValue?: boolean
@@ -153,19 +165,26 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const { path: instancePath } = injection(kInstance)
-const { mods, enable, disable } = injection(kInstanceModsContext)
+const { mods, isValidating, enable, disable } = injection(kInstanceModsContext)
 
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 
-const search = ref('')
+const search = ref<string | null>('')
+
+watch(
+  [() => props.modelValue, instancePath],
+  ([open]) => {
+    if (open) search.value = ''
+  },
+)
 
 const enabledCount = computed(() => mods.value.filter(m => m.enabled).length)
 
 const filteredMods = computed(() => {
-  const query = search.value.trim().toLowerCase()
+  const query = (search.value ?? '').trim().toLowerCase()
   if (!query) return mods.value
   return mods.value.filter(m =>
     (m.name && m.name.toLowerCase().includes(query)) ||
@@ -173,11 +192,25 @@ const filteredMods = computed(() => {
   )
 })
 
-function toggleMod(mod: ModFile) {
-  if (mod.enabled) {
-    disable({ path: instancePath.value, files: [mod.path] })
-  } else {
-    enable({ path: instancePath.value, files: [mod.path] })
+const togglingPaths = new Set<string>()
+async function toggleMod(mod: ModFile) {
+  if (togglingPaths.has(mod.path)) return
+  const targetInstancePath = instancePath.value
+  togglingPaths.add(mod.path)
+  try {
+    if (mod.enabled) {
+      await disable({ path: targetInstancePath, files: [mod.path] })
+    } else {
+      await enable({ path: targetInstancePath, files: [mod.path] })
+    }
+  } catch (e: any) {
+    notify({
+      level: 'error',
+      title: t('bigPicture.modToggleFailed'),
+      body: e?.message || String(e),
+    })
+  } finally {
+    togglingPaths.delete(mod.path)
   }
 }
 
