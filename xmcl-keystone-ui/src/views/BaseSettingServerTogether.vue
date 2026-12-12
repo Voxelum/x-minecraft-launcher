@@ -1,359 +1,102 @@
 <template>
-  <div
-    class="border-t border-[var(--color-border)] px-4 py-4"
+  <!-- Loading state -->
+  <SettingCard
+    v-if="loading && !services.length && !offers.length && !requiresSignIn"
+    class="base-setting-card--wide"
     data-testid="base-setting-server-together"
   >
-    <div v-if="loading && !services.length && !offers.length && !requiresSignIn" class="flex items-center gap-3 py-4">
+    <div class="flex items-center gap-3 py-4">
       <v-progress-circular indeterminate size="20" width="2" color="primary" />
       <span class="text-sm opacity-70">{{ t('shared.loading') }}</span>
     </div>
+  </SettingCard>
 
-    <v-card
-      v-else-if="requiresSignIn"
-      variant="tonal"
-      class="pa-4"
+  <!-- Sign-in prompt -->
+  <SettingCard
+    v-else-if="requiresSignIn"
+    class="base-setting-card--wide"
+    data-testid="base-setting-server-together"
+  >
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 py-1"
       data-testid="together-server-signin-card"
     >
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="min-w-0 flex-1">
-          <div class="text-base font-semibold">{{ t('dedicatedServer.signInTitle') }}</div>
-          <div class="mt-1 text-sm opacity-75">
-            {{ t('dedicatedServer.signInRequired') }}
-          </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-base font-semibold">{{ t('dedicatedServer.signInTitle') }}</div>
+        <div class="mt-1 text-sm opacity-75">
+          {{ t('dedicatedServer.signInRequired') }}
         </div>
-        <v-btn
-          color="primary"
-          prepend-icon="login"
-          @click="goToTogetherServers"
-        >
-          {{ t('dedicatedServer.goToTogether') }}
-        </v-btn>
       </div>
-    </v-card>
-
-    <div v-else class="flex flex-col gap-4">
-      <v-alert
-        v-if="errorMessage"
-        type="error"
-        variant="tonal"
-        closable
-        @click:close="errorMessage = undefined"
+      <v-btn
+        color="primary"
+        prepend-icon="login"
+        @click="goToTogetherServers"
       >
-        {{ errorMessage }}
-      </v-alert>
+        {{ t('dedicatedServer.goToTogether') }}
+      </v-btn>
+    </div>
+  </SettingCard>
 
-      <!-- Bound server management view -->
-      <template v-if="activeService">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide opacity-65">
-            <v-icon size="16" color="primary">cloud_done</v-icon>
-            <span>{{ t('dedicatedServer.title') }}</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <v-btn
-              :aria-label="t('shared.refresh')"
-              icon="refresh"
-              size="small"
-              variant="text"
-              :loading="loading"
-              @click="refresh"
-            />
-            <v-btn
-              size="small"
-              variant="text"
-              prepend-icon="link_off"
-              data-testid="together-server-unbind-btn"
-              @click="unbindActiveServer"
-            >
-              {{ t('dedicatedServer.unbindInstance') }}
-            </v-btn>
-            <v-btn
-              size="small"
-              variant="tonal"
-              prepend-icon="open_in_new"
-              @click="goToTogetherServers"
-            >
-              {{ t('dedicatedServer.manageInTogether') }}
-            </v-btn>
-          </div>
-        </div>
-
-        <v-card
-          class="surface-card-subsection theme-card pa-4"
-          :elevation="tokens.cardSubsectionElevation.value"
-          data-testid="together-server-bound-card"
+  <!-- Bound server: multi-card dashboard -->
+  <template v-else-if="activeService">
+    <!-- 1. Hero Status & Connection Card -->
+    <SettingCard
+      class="base-setting-card--wide together-hero-card"
+      :class="`together-hero-card--${stageTone}`"
+      data-testid="base-setting-server-together"
+    >
+      <div class="flex flex-col gap-4" data-testid="together-server-bound-card">
+        <v-alert
+          v-if="errorMessage"
+          type="error"
+          variant="tonal"
+          density="compact"
+          closable
+          @click:close="errorMessage = undefined"
         >
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-lg font-semibold">{{ activeService.name }}</h3>
-                <v-chip size="small" :color="stageColor(activeService)" variant="tonal">
-                  <v-progress-circular
-                    v-if="isTransitional(activeService)"
-                    indeterminate
-                    size="12"
-                    width="2"
-                    class="mr-1.5"
-                  />
-                  <v-icon v-else start size="small">{{ stageIcon(activeService) }}</v-icon>
-                  {{ stageLabel(activeService) }}
-                </v-chip>
-                <v-chip size="x-small" variant="tonal">
-                  {{ t('dedicatedServer.generation', { count: activeService.generation }) }}
-                </v-chip>
-              </div>
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <span class="spec-badge">
-                  <v-icon size="14" color="primary">speed</v-icon>
-                  <span class="opacity-65">{{ t('dedicatedServer.cpuLabel') }}</span>
-                  <span class="font-semibold">{{ activeService.offer.vcpu }} vCPU</span>
-                </span>
-                <span class="spec-badge">
-                  <v-icon size="14" color="primary">memory</v-icon>
-                  <span class="opacity-65">{{ t('dedicatedServer.memoryLabel') }}</span>
-                  <span class="font-semibold">{{ activeService.offer.memoryGiB }} GiB</span>
-                </span>
-                <span class="text-xs opacity-65">
-                  {{ formatMoney(activeService.offer.currency, activeService.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
-                </span>
-              </div>
-              <div class="mt-2 text-sm opacity-80">
-                {{ stageHint(activeService) }}
-              </div>
+          {{ errorMessage }}
+        </v-alert>
 
-              <div class="address-panel mt-3 rounded-xl px-3.5 py-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 text-xs font-medium opacity-70">
-                    <v-icon size="14" color="primary">public</v-icon>
-                    <span>{{ t('dedicatedServer.connectionAddressLabel') }}</span>
-                  </div>
-                  <v-btn
-                    v-if="!editingSubdomain"
-                    size="x-small"
-                    variant="text"
-                    prepend-icon="edit"
-                    data-testid="together-server-edit-subdomain-btn"
-                    @click="startEditSubdomain(activeService)"
-                  >
-                    {{ activeService.hostname ? t('dedicatedServer.subdomainEdit') : t('dedicatedServer.subdomainSet') }}
-                  </v-btn>
-                </div>
-                <div
-                  v-if="editingSubdomain"
-                  class="mt-2 flex max-w-md flex-wrap items-center gap-2"
-                >
-                  <v-text-field
-                    v-model="editingSubdomainValue"
-                    density="compact"
-                    hide-details
-                    variant="outlined"
-                    maxlength="32"
-                    :suffix="`.${dnsBaseDomain}`"
-                    :placeholder="t('dedicatedServer.subdomainPlaceholder')"
-                    :disabled="savingSubdomain"
-                    data-testid="together-server-subdomain-input"
-                    @keyup.enter="saveSubdomain(activeService)"
-                  />
-                  <v-btn
-                    size="small"
-                    color="primary"
-                    :loading="savingSubdomain"
-                    data-testid="together-server-subdomain-save"
-                    @click="saveSubdomain(activeService)"
-                  >
-                    {{ t('dedicatedServer.subdomainSave') }}
-                  </v-btn>
-                  <v-btn
-                    size="small"
-                    variant="text"
-                    :disabled="savingSubdomain"
-                    @click="cancelEditSubdomain"
-                  >
-                    {{ t('dedicatedServer.subdomainCancel') }}
-                  </v-btn>
-                </div>
-                <div v-else class="mt-2 flex flex-wrap items-center gap-2.5">
-                  <AppCopyChip
-                    v-if="primaryAddress(activeService)"
-                    :value="primaryAddress(activeService)"
-                    large
-                    label
-                  />
-                  <span v-else class="text-xs opacity-60">
-                    {{ t('dedicatedServer.addressPendingHint') }}
-                  </span>
-                  <div
-                    v-if="activeService.activeAllocation?.ip"
-                    class="flex items-center gap-1.5 text-xs opacity-75"
-                  >
-                    <span class="opacity-70">{{ t('dedicatedServer.directIpShort') }}</span>
-                    <AppCopyChip :value="rawIpAddress(activeService)" label />
-                  </div>
-                </div>
-              </div>
-
-              <div v-if="activeService.modpack" class="mt-2.5 flex flex-wrap gap-1.5">
-                <v-chip size="x-small" color="primary" variant="tonal">
-                  MC {{ activeService.modpack.minecraftVersion }} · {{ activeService.modpack.loader.kind }}
-                  {{ activeService.modpack.loader.version ?? '' }}
-                </v-chip>
-                <v-chip
-                  v-if="activeService.modpack.remoteMods.length"
-                  size="x-small"
-                  variant="tonal"
-                >
-                  {{ t('dedicatedServer.remoteModsCount', { count: activeService.modpack.remoteMods.length }) }}
-                </v-chip>
-                <v-chip
-                  v-if="activeService.modpack.bundleSizeBytes"
-                  size="x-small"
-                  variant="tonal"
-                >
-                  {{ t('dedicatedServer.bundleSize', { size: formatBytes(activeService.modpack.bundleSizeBytes) }) }}
-                </v-chip>
-              </div>
-
-              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs opacity-70">
-                <span v-if="activeService.canonical">
-                  {{
-                    t('dedicatedServer.lastSaved', {
-                      size: formatBytes(activeService.canonical.sizeBytes),
-                      time: formatDateTime(activeService.canonical.committedAt),
-                    })
-                  }}
-                </span>
-                <span v-else>{{ t('dedicatedServer.noSnapshotYet') }}</span>
-                <v-btn
-                  v-if="activeService.canonical"
-                  size="x-small"
-                  variant="text"
-                  prepend-icon="download"
-                  :loading="downloading"
-                  data-testid="together-server-download-world-btn"
-                  @click="downloadWorld(activeService)"
-                >
-                  {{ t('dedicatedServer.downloadWorld') }}
-                </v-btn>
-              </div>
-
-              <div v-if="deploySummary" class="mt-2 text-xs text-success">
-                {{ deploySummary }}
-              </div>
-              <v-alert
-                v-if="skippedClientModsNotice"
-                type="info"
-                variant="tonal"
-                density="compact"
-                closable
-                class="mt-2"
-                data-testid="together-server-skipped-mods-alert"
-                @click:close="skippedClientModsNotice = ''"
-              >
-                <span class="text-xs">{{ skippedClientModsNotice }}</span>
-              </v-alert>
-              <v-alert
-                v-if="activeService.activeAllocation?.lastError"
-                type="error"
-                variant="tonal"
-                density="compact"
-                class="mt-2"
-                data-testid="together-server-error-alert"
-              >
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs">{{ activeService.activeAllocation.lastError }}</span>
-                  <v-btn
-                    size="x-small"
-                    variant="text"
-                    color="error"
-                    prepend-icon="terminal"
-                    @click="consoleDialogOpen = true"
-                  >
-                    {{ t('dedicatedServer.inspectLogs') }}
-                  </v-btn>
-                </div>
-              </v-alert>
-            </div>
-
-            <div class="flex shrink-0 flex-wrap items-center gap-2">
-              <v-btn
-                v-if="hasConsole(activeService)"
-                variant="tonal"
-                prepend-icon="terminal"
-                data-testid="together-server-console-btn"
-                @click="consoleDialogOpen = true"
-              >
-                <span>{{ t('dedicatedServer.console') }}</span>
-                <v-chip
-                  v-if="activeService.activeAllocation?.onlinePlayers !== undefined"
-                  size="x-small"
-                  color="success"
-                  variant="flat"
-                  class="ml-1.5"
-                >
-                  {{ t('dedicatedServer.onlineCount', { count: activeService.activeAllocation.onlinePlayers }) }}
-                </v-chip>
-              </v-btn>
-              <v-btn
-                variant="text"
-                prepend-icon="settings"
-                data-testid="together-server-settings-btn"
-                @click="settingsDialogOpen = true"
-              >
-                {{ t('dedicatedServer.settings') }}
-              </v-btn>
-              <v-btn
-                v-if="canStart(activeService)"
-                variant="tonal"
-                color="primary"
-                prepend-icon="cloud_upload"
-                :loading="deploying"
-                :disabled="busy"
-                data-testid="together-server-deploy-btn"
-                @click="deployCurrentInstance"
-              >
-                {{ t('dedicatedServer.syncModpack') }}
-              </v-btn>
-              <v-btn
-                v-if="canStart(activeService)"
-                color="primary"
-                prepend-icon="play_arrow"
-                :loading="busy"
-                :disabled="deploying"
-                data-testid="together-server-start-btn"
-                @click="startActiveServer"
-              >
-                {{ t('dedicatedServer.start') }}
-              </v-btn>
-              <v-btn
-                v-if="canStop(activeService)"
-                color="warning"
-                variant="tonal"
-                prepend-icon="stop"
-                :loading="busy"
-                data-testid="together-server-stop-btn"
-                @click="stopActiveServer"
-              >
-                {{ t('dedicatedServer.stop') }}
-              </v-btn>
-            </div>
-          </div>
-        </v-card>
-      </template>
-
-      <!-- Unbound instance: direct Together offer catalog + optional link to unassigned server -->
-      <template v-else>
+        <!-- Header row: server identity + status + overflow menu -->
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2">
-              <v-icon color="primary">cloud</v-icon>
-              <h3 class="text-base font-semibold my-0">
-                {{ t('dedicatedServer.deployInstanceTitle') }}
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class="status-dot"
+                :class="`status-dot--${stageTone}`"
+                aria-hidden="true"
+              />
+              <h3 class="text-xl font-semibold leading-tight truncate">
+                {{ activeService.name }}
               </h3>
+              <v-chip
+                size="small"
+                :color="stageColor(activeService)"
+                variant="tonal"
+                data-testid="together-server-stage-chip"
+              >
+                <v-progress-circular
+                  v-if="isTransitional(activeService)"
+                  indeterminate
+                  size="12"
+                  width="2"
+                  class="mr-1.5"
+                />
+                <v-icon v-else start size="small">{{ stageIcon(activeService) }}</v-icon>
+                {{ stageLabel(activeService) }}
+              </v-chip>
+              <v-chip size="x-small" variant="outlined" prepend-icon="location_on">
+                {{ regionLabel(activeService) }}
+              </v-chip>
+              <v-chip size="x-small" variant="tonal">
+                {{ t('dedicatedServer.generation', { count: activeService.generation }) }}
+              </v-chip>
             </div>
-            <p class="mt-1 text-sm opacity-75">
-              {{ t('dedicatedServer.deployInstanceDescription') }}
+            <p class="mt-1.5 text-sm opacity-75">
+              {{ stageHint(activeService) }}
             </p>
           </div>
+
           <div class="flex shrink-0 items-center gap-1.5">
             <v-btn
               :aria-label="t('shared.refresh')"
@@ -371,61 +114,727 @@
             >
               {{ t('dedicatedServer.manageInTogether') }}
             </v-btn>
+            <v-menu location="bottom end">
+              <template #activator="{ props: menuProps }">
+                <v-btn
+                  v-bind="menuProps"
+                  icon="more_vert"
+                  size="small"
+                  variant="text"
+                  :aria-label="t('dedicatedServer.moreActions')"
+                  data-testid="together-server-more-btn"
+                />
+              </template>
+              <v-list density="compact">
+                <v-list-item
+                  prepend-icon="link_off"
+                  data-testid="together-server-unbind-btn"
+                  @click="unbindActiveServer"
+                >
+                  <v-list-item-title>{{ t('dedicatedServer.unbindInstance') }}</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
           </div>
         </div>
 
-        <v-card
-          v-if="unassignedServices.length"
-          variant="tonal"
-          class="pa-3"
-          data-testid="together-server-link-existing-card"
+        <!-- Transitional Stepper (startup / shutdown progress) -->
+        <div
+          v-if="progressSteps.length"
+          class="progress-stepper rounded-xl p-3.5"
+          data-testid="together-server-progress-stepper"
         >
-          <div class="flex flex-wrap items-center gap-3">
-            <v-icon size="18" color="primary">link</v-icon>
-            <span class="text-xs font-medium opacity-80">
-              {{ t('dedicatedServer.linkExistingServer') }}
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold opacity-85">
+              {{ isStoppingPhase ? t('dedicatedServer.progressStoppingTitle') : t('dedicatedServer.progressStartingTitle') }}
             </span>
-            <v-select
-              v-model="pendingLinkServiceId"
-              :items="unassignedServiceItems"
-              item-title="title"
-              item-value="serviceId"
+            <span v-if="elapsedPhaseLabel" class="font-mono opacity-70">
+              {{ t('dedicatedServer.elapsedLabel', { time: elapsedPhaseLabel }) }}
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div
+              v-for="(step, idx) in progressSteps"
+              :key="step.key"
+              class="progress-step rounded-lg px-2.5 py-2"
+              :class="`progress-step--${step.state}`"
+            >
+              <div class="flex items-center gap-1.5 text-xs font-medium">
+                <v-progress-circular
+                  v-if="step.state === 'active'"
+                  indeterminate
+                  size="12"
+                  width="2"
+                  color="primary"
+                />
+                <v-icon
+                  v-else-if="step.state === 'done'"
+                  size="14"
+                  color="success"
+                >
+                  check_circle
+                </v-icon>
+                <span v-else class="progress-step__index">{{ idx + 1 }}</span>
+                <span class="truncate">{{ step.label }}</span>
+              </div>
+              <div v-if="step.sub" class="mt-0.5 text-[11px] opacity-60 truncate">
+                {{ step.sub }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connection Address & Direct Join Bar -->
+        <div class="address-panel rounded-xl px-4 py-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-xs font-medium opacity-70">
+              <v-icon size="15" color="primary">public</v-icon>
+              <span>{{ t('dedicatedServer.connectionAddressLabel') }}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <v-btn
+                v-if="activeService.activeAllocation?.ip && activeService.hostname"
+                size="x-small"
+                variant="text"
+                @click="showBackupIp = !showBackupIp"
+              >
+                {{ showBackupIp ? t('dedicatedServer.hideDirectIp') : t('dedicatedServer.showDirectIp') }}
+              </v-btn>
+              <v-btn
+                v-if="!editingSubdomain"
+                size="x-small"
+                variant="text"
+                prepend-icon="edit"
+                data-testid="together-server-edit-subdomain-btn"
+                @click="startEditSubdomain(activeService)"
+              >
+                {{ activeService.hostname ? t('dedicatedServer.subdomainEdit') : t('dedicatedServer.subdomainSet') }}
+              </v-btn>
+            </div>
+          </div>
+
+          <div
+            v-if="editingSubdomain"
+            class="mt-2.5 flex max-w-lg flex-wrap items-center gap-2"
+          >
+            <v-text-field
+              v-model="editingSubdomainValue"
               density="compact"
               hide-details
               variant="outlined"
-              class="max-w-sm flex-1"
-              :label="t('dedicatedServer.selectServer')"
-              data-testid="together-server-link-select"
+              maxlength="32"
+              :suffix="`.${dnsBaseDomain}`"
+              :placeholder="t('dedicatedServer.subdomainPlaceholder')"
+              :disabled="savingSubdomain"
+              data-testid="together-server-subdomain-input"
+              @keyup.enter="saveSubdomain(activeService)"
             />
             <v-btn
               size="small"
               color="primary"
-              variant="tonal"
-              :disabled="!pendingLinkServiceId"
-              data-testid="together-server-link-confirm-btn"
-              @click="bindExistingService"
+              :loading="savingSubdomain"
+              data-testid="together-server-subdomain-save"
+              @click="saveSubdomain(activeService)"
             >
-              {{ t('dedicatedServer.linkExistingServerAction') }}
+              {{ t('dedicatedServer.subdomainSave') }}
+            </v-btn>
+            <v-btn
+              size="small"
+              variant="text"
+              :disabled="savingSubdomain"
+              @click="cancelEditSubdomain"
+            >
+              {{ t('dedicatedServer.subdomainCancel') }}
             </v-btn>
           </div>
-        </v-card>
 
-        <MultiplayerDedicatedOfferCatalog
-          v-if="offers.length"
-          :offers="offers"
-          :recommended-region-code="recommendedRegionCode"
-          compact
-          @select="openCreateDialog"
-        />
+          <div v-else class="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+              <AppCopyChip
+                v-if="primaryAddress(activeService)"
+                :value="primaryAddress(activeService)"
+                large
+                label
+              />
+              <span v-else class="text-xs opacity-60">
+                {{ t('dedicatedServer.addressPendingHint') }}
+              </span>
+              <div
+                v-if="activeService.activeAllocation?.ip && (!activeService.hostname || showBackupIp)"
+                class="flex items-center gap-1.5 text-xs opacity-75"
+              >
+                <span class="opacity-70">{{ t('dedicatedServer.directIpShort') }}</span>
+                <AppCopyChip :value="rawIpAddress(activeService)" label />
+              </div>
+            </div>
 
-        <v-card
-          v-else-if="!loading && !errorMessage"
-          class="surface-card-subsection theme-card pa-4 text-sm opacity-75"
-          :elevation="tokens.cardSubsectionElevation.value"
+            <!-- Player join actions -->
+            <div v-if="primaryAddress(activeService)" class="flex shrink-0 flex-wrap items-center gap-2">
+              <v-btn
+                size="small"
+                variant="tonal"
+                :color="isAddressInServersDat ? 'success' : undefined"
+                :prepend-icon="isAddressInServersDat ? 'check' : 'playlist_add'"
+                :loading="addingToServerList"
+                :disabled="isAddressInServersDat"
+                data-testid="together-server-add-to-list-btn"
+                @click="addToServersList"
+              >
+                {{ isAddressInServersDat ? t('dedicatedServer.inServersList') : t('dedicatedServer.addToServersList') }}
+              </v-btn>
+              <v-btn
+                v-if="isReady"
+                size="small"
+                color="success"
+                variant="flat"
+                prepend-icon="sports_esports"
+                data-testid="together-server-play-join-btn"
+                @click="playAndJoinServer"
+              >
+                {{ t('dedicatedServer.playAndJoin') }}
+              </v-btn>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Metrics Row -->
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-testid="together-server-metrics">
+          <div class="metric-tile rounded-xl px-3 py-2.5">
+            <div class="flex items-center gap-1.5 text-[11px] opacity-65">
+              <v-icon size="14" color="primary">memory</v-icon>
+              <span>{{ t('dedicatedServer.metricPlan') }}</span>
+            </div>
+            <div class="mt-1 text-sm font-semibold">
+              {{ activeService.offer.vcpu }} vCPU · {{ activeService.offer.memoryGiB }} GiB
+            </div>
+            <div class="text-[11px] opacity-60">
+              {{ formatMoney(activeService.offer.currency, activeService.offer.hourlyMinor) }}{{ t('dedicatedServer.perHourShort') }}
+            </div>
+          </div>
+
+          <div class="metric-tile rounded-xl px-3 py-2.5">
+            <div class="flex items-center gap-1.5 text-[11px] opacity-65">
+              <v-icon size="14" :color="onlineCount > 0 ? 'success' : 'primary'">group</v-icon>
+              <span>{{ t('dedicatedServer.metricPlayers') }}</span>
+            </div>
+            <div class="mt-1 text-sm font-semibold">
+              <template v-if="isReady">
+                {{ onlineCount }} / {{ configuredMaxPlayers }}
+              </template>
+              <template v-else>—</template>
+            </div>
+            <div class="text-[11px] opacity-60 truncate">
+              <template v-if="isReady && onlinePlayerNames.length">
+                {{ onlinePlayerNames.slice(0, 3).join(', ') }}
+              </template>
+              <template v-else-if="isReady">
+                {{ t('dedicatedServer.noPlayersOnline') }}
+              </template>
+              <template v-else>
+                {{ t('dedicatedServer.metricOffline') }}
+              </template>
+            </div>
+          </div>
+
+          <div class="metric-tile rounded-xl px-3 py-2.5">
+            <div class="flex items-center gap-1.5 text-[11px] opacity-65">
+              <v-icon size="14" color="primary">schedule</v-icon>
+              <span>{{ t('dedicatedServer.metricSession') }}</span>
+            </div>
+            <div class="mt-1 text-sm font-semibold font-mono">
+              {{ sessionUptimeLabel || '—' }}
+            </div>
+            <div class="text-[11px] opacity-60 truncate">
+              {{ sessionCostHint }}
+            </div>
+          </div>
+
+          <div class="metric-tile rounded-xl px-3 py-2.5">
+            <div class="flex items-center gap-1.5 text-[11px] opacity-65">
+              <v-icon size="14" :color="idleCountdownText ? 'warning' : 'primary'">bedtime</v-icon>
+              <span>{{ t('dedicatedServer.metricAutoStop') }}</span>
+            </div>
+            <div class="mt-1 text-sm font-semibold truncate">
+              {{ idleStatusPrimary }}
+            </div>
+            <div class="text-[11px] opacity-60 truncate">
+              {{ idleStatusSecondary }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Startup / Runtime Error Banner -->
+        <v-alert
+          v-if="activeService.activeAllocation?.lastError"
+          type="error"
+          variant="tonal"
+          density="compact"
+          data-testid="together-server-error-alert"
         >
-          {{ t('dedicatedServer.unavailable') }}
-        </v-card>
+          <span class="text-xs">{{ activeService.activeAllocation.lastError }}</span>
+        </v-alert>
+      </div>
+    </SettingCard>
+
+    <!-- 2. Inline Live Console Card (always visible when active, collapsible when idle) -->
+    <SettingCard
+      v-if="showConsoleCard"
+      class="base-setting-card--wide"
+      :title="t('dedicatedServer.consoleTitle')"
+      icon="terminal"
+      data-testid="together-console-card"
+    >
+      <template #header-action>
+        <v-chip
+          v-if="isReady"
+          size="x-small"
+          color="success"
+          variant="tonal"
+        >
+          {{ t('dedicatedServer.consoleLiveBadge') }}
+        </v-chip>
       </template>
+      <BaseSettingServerTogetherConsole
+        :service="activeService"
+        :compact="isTransitional(activeService)"
+      />
+    </SettingCard>
+
+    <!-- 3. Modpack & Instance Sync Card -->
+    <SettingCard
+      :title="t('dedicatedServer.modpackCardTitle')"
+      icon="extension"
+      data-testid="together-modpack-card"
+    >
+      <template #header-action>
+        <v-btn
+          size="small"
+          variant="tonal"
+          color="primary"
+          prepend-icon="cloud_upload"
+          :loading="deploying"
+          :disabled="!canStart(activeService) || busy"
+          data-testid="together-server-deploy-btn"
+          @click="deployCurrentInstance"
+        >
+          {{ t('dedicatedServer.syncModpack') }}
+        </v-btn>
+      </template>
+
+      <div class="flex flex-col gap-3">
+        <!-- Cloud vs Local Runtime Comparison -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="sub-panel rounded-lg px-3 py-2.5">
+            <div class="text-[11px] opacity-60">{{ t('dedicatedServer.cloudRuntimeLabel') }}</div>
+            <div class="mt-1 text-sm font-semibold truncate">
+              <template v-if="activeService.modpack">
+                MC {{ activeService.modpack.minecraftVersion }} · {{ formatLoader(activeService.modpack.loader.kind, activeService.modpack.loader.version) }}
+              </template>
+              <template v-else>
+                {{ t('dedicatedServer.notDeployedYet') }}
+              </template>
+            </div>
+            <div v-if="activeService.modpack" class="mt-1 flex flex-wrap gap-1.5 text-[11px] opacity-70">
+              <span>{{ t('dedicatedServer.remoteModsCount', { count: activeService.modpack.remoteMods.length }) }}</span>
+              <span v-if="activeService.modpack.bundleSizeBytes">
+                · {{ t('dedicatedServer.bundleSize', { size: formatBytes(activeService.modpack.bundleSizeBytes) }) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="sub-panel rounded-lg px-3 py-2.5">
+            <div class="text-[11px] opacity-60">{{ t('dedicatedServer.localInstanceLabel') }}</div>
+            <div class="mt-1 text-sm font-semibold truncate">
+              MC {{ instance.runtime.minecraft }} · {{ localLoaderSummary }}
+            </div>
+            <div class="mt-1 text-[11px] opacity-70">
+              {{ t('dedicatedServer.localModsCount', { count: localEnabledModCount }) }}
+            </div>
+          </div>
+        </div>
+
+        <v-alert
+          v-if="runtimeMismatchHint"
+          type="warning"
+          variant="tonal"
+          density="compact"
+        >
+          <span class="text-xs">{{ runtimeMismatchHint }}</span>
+        </v-alert>
+
+        <v-alert
+          v-if="!canStart(activeService)"
+          type="info"
+          variant="tonal"
+          density="compact"
+        >
+          <span class="text-xs">{{ t('dedicatedServer.syncStopFirstHint') }}</span>
+        </v-alert>
+
+        <div v-if="deploySummary" class="text-xs text-success">
+          {{ deploySummary }}
+        </div>
+
+        <v-alert
+          v-if="skippedClientModsNotice"
+          type="info"
+          variant="tonal"
+          density="compact"
+          closable
+          data-testid="together-server-skipped-mods-alert"
+          @click:close="skippedClientModsNotice = ''"
+        >
+          <span class="text-xs">{{ skippedClientModsNotice }}</span>
+        </v-alert>
+
+        <!-- World Snapshot section inside the same left card -->
+        <v-divider class="my-1" />
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-semibold opacity-75">
+            <v-icon size="16" color="primary">cloud_done</v-icon>
+            <span>{{ t('dedicatedServer.worldArchiveTitle') }}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <v-btn
+              v-if="activeService.canonical"
+              size="x-small"
+              variant="tonal"
+              prepend-icon="download"
+              :loading="downloading"
+              data-testid="together-server-download-world-btn"
+              @click="downloadWorld(activeService)"
+            >
+              {{ t('dedicatedServer.downloadWorld') }}
+            </v-btn>
+            <v-btn
+              v-if="activeService.canonical && canStart(activeService)"
+              size="x-small"
+              variant="text"
+              color="error"
+              prepend-icon="restart_alt"
+              data-testid="together-server-reset-world-btn"
+              @click="resetWorldDialogOpen = true"
+            >
+              {{ t('dedicatedServer.resetWorld') }}
+            </v-btn>
+          </div>
+        </div>
+
+        <div class="sub-panel rounded-lg px-3 py-2.5 text-xs">
+          <template v-if="activeService.canonical">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-medium">
+                {{ formatBytes(activeService.canonical.sizeBytes) }}
+                <span class="opacity-60">
+                  / {{ t('dedicatedServer.storageQuota', { size: activeService.offer.maxStorageGiB }) }}
+                </span>
+              </span>
+              <span class="opacity-70">
+                {{ formatDateTime(activeService.canonical.committedAt) }}
+              </span>
+            </div>
+            <v-progress-linear
+              class="mt-2"
+              :model-value="storageUsagePercent"
+              color="primary"
+              height="5"
+              rounded
+            />
+          </template>
+          <div v-else class="opacity-70">
+            {{ t('dedicatedServer.noSnapshotYet') }}
+          </div>
+        </div>
+      </div>
+    </SettingCard>
+
+    <!-- 4. Inline Server Gameplay & Auto-Stop Settings Card -->
+    <SettingCard
+      :title="t('dedicatedServer.settingsTitle')"
+      icon="tune"
+      data-testid="together-settings-card"
+    >
+      <template #header-action>
+        <v-btn
+          size="small"
+          :color="settingsDirty ? 'primary' : undefined"
+          :variant="settingsDirty ? 'flat' : 'tonal'"
+          prepend-icon="save"
+          :loading="savingSettings"
+          :disabled="!settingsDirty"
+          data-testid="together-inline-settings-save-btn"
+          @click="saveInlineSettings"
+        >
+          {{ t('dedicatedServer.settingsSave') }}
+        </v-btn>
+      </template>
+
+      <div class="flex flex-col gap-3">
+        <v-alert
+          v-if="!canStart(activeService)"
+          type="info"
+          variant="tonal"
+          density="compact"
+        >
+          <span class="text-xs">{{ t('dedicatedServer.settingsNextStartHint') }}</span>
+        </v-alert>
+
+        <v-alert
+          v-if="settingsFeedback"
+          :type="settingsFeedback.type"
+          variant="tonal"
+          density="compact"
+          closable
+          @click:close="settingsFeedback = undefined"
+        >
+          <span class="text-xs">{{ settingsFeedback.text }}</span>
+        </v-alert>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <v-text-field
+            v-model="settingsForm.name"
+            density="compact"
+            hide-details
+            variant="outlined"
+            maxlength="48"
+            :label="t('dedicatedServer.nameLabel')"
+            :disabled="savingSettings"
+            data-testid="together-inline-settings-name"
+          />
+          <v-text-field
+            v-model="settingsForm.motd"
+            density="compact"
+            hide-details
+            variant="outlined"
+            maxlength="120"
+            :label="t('dedicatedServer.motdLabel')"
+            :placeholder="t('dedicatedServer.motdPlaceholder')"
+            :disabled="savingSettings"
+            data-testid="together-inline-settings-motd"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <v-text-field
+            v-model.number="settingsForm.maxPlayers"
+            type="number"
+            min="1"
+            max="200"
+            density="compact"
+            hide-details
+            variant="outlined"
+            :label="t('dedicatedServer.maxPlayersLabel')"
+            :disabled="savingSettings"
+          />
+          <v-text-field
+            v-model.number="settingsForm.viewDistance"
+            type="number"
+            min="2"
+            max="32"
+            density="compact"
+            hide-details
+            variant="outlined"
+            :label="t('dedicatedServer.viewDistanceLabel')"
+            :disabled="savingSettings"
+          />
+          <v-select
+            v-model="settingsForm.gamemode"
+            :items="gamemodeItems"
+            item-title="title"
+            item-value="value"
+            density="compact"
+            hide-details
+            variant="outlined"
+            :label="t('dedicatedServer.gamemodeLabel')"
+            :disabled="savingSettings"
+          />
+          <v-select
+            v-model="settingsForm.difficulty"
+            :items="difficultyItems"
+            item-title="title"
+            item-value="value"
+            density="compact"
+            hide-details
+            variant="outlined"
+            :label="t('dedicatedServer.difficultyLabel')"
+            :disabled="savingSettings"
+          />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <v-switch
+            v-model="settingsForm.onlineMode"
+            color="primary"
+            density="compact"
+            hide-details
+            :label="t('dedicatedServer.onlineModeLabel')"
+            :disabled="savingSettings"
+          />
+          <v-switch
+            v-model="settingsForm.pvp"
+            color="primary"
+            density="compact"
+            hide-details
+            :label="t('dedicatedServer.pvpLabel')"
+            :disabled="savingSettings"
+          />
+          <v-switch
+            v-model="settingsForm.whitelistEnabled"
+            color="primary"
+            density="compact"
+            hide-details
+            :label="t('dedicatedServer.whitelistLabel')"
+            :disabled="savingSettings"
+          />
+        </div>
+
+        <div class="sub-panel rounded-lg px-3 py-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-medium">{{ t('dedicatedServer.idleAutoStopLabel') }}</div>
+              <div class="text-[11px] opacity-65">{{ t('dedicatedServer.idleAutoStopHint') }}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <v-chip
+                v-for="preset in idlePresets"
+                :key="preset"
+                size="x-small"
+                :color="settingsForm.idleAutoStopMinutes === preset ? 'primary' : undefined"
+                :variant="settingsForm.idleAutoStopMinutes === preset ? 'tonal' : 'outlined'"
+                :disabled="savingSettings"
+                @click="settingsForm.idleAutoStopMinutes = preset"
+              >
+                {{ preset === 0 ? t('dedicatedServer.idleAutoStopOff') : t('dedicatedServer.idleAutoStopPreset', { minutes: preset }) }}
+              </v-chip>
+            </div>
+          </div>
+        </div>
+      </div>
+    </SettingCard>
+
+    <!-- Reset world confirmation dialog -->
+    <v-dialog v-model="resetWorldDialogOpen" max-width="440">
+      <v-card>
+        <v-card-title class="text-base font-semibold">
+          {{ t('dedicatedServer.resetWorldConfirmTitle') }}
+        </v-card-title>
+        <v-card-text class="text-sm opacity-80">
+          {{ t('dedicatedServer.resetWorldConfirmBody', { name: activeService.name }) }}
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer />
+          <v-btn variant="text" :disabled="resettingWorld" @click="resetWorldDialogOpen = false">
+            {{ t('shared.cancel') }}
+          </v-btn>
+          <v-btn color="error" variant="flat" :loading="resettingWorld" @click="confirmResetWorld">
+            {{ t('dedicatedServer.resetWorldConfirmAction') }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+  </template>
+
+  <!-- Unbound instance: direct Together offer catalog + optional link to unassigned server -->
+  <SettingCard
+    v-else
+    class="base-setting-card--wide"
+    data-testid="base-setting-server-together"
+  >
+    <div class="flex flex-col gap-4">
+      <v-alert
+        v-if="errorMessage"
+        type="error"
+        variant="tonal"
+        closable
+        @click:close="errorMessage = undefined"
+      >
+        {{ errorMessage }}
+      </v-alert>
+
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <v-icon color="primary">cloud</v-icon>
+            <h3 class="text-base font-semibold my-0">
+              {{ t('dedicatedServer.deployInstanceTitle') }}
+            </h3>
+          </div>
+          <p class="mt-1 text-sm opacity-75">
+            {{ t('dedicatedServer.deployInstanceDescription') }}
+          </p>
+        </div>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <v-btn
+            :aria-label="t('shared.refresh')"
+            icon="refresh"
+            size="small"
+            variant="text"
+            :loading="loading"
+            @click="refresh"
+          />
+          <v-btn
+            size="small"
+            variant="tonal"
+            prepend-icon="open_in_new"
+            @click="goToTogetherServers"
+          >
+            {{ t('dedicatedServer.manageInTogether') }}
+          </v-btn>
+        </div>
+      </div>
+
+      <v-card
+        v-if="unassignedServices.length"
+        variant="tonal"
+        class="pa-3"
+        data-testid="together-server-link-existing-card"
+      >
+        <div class="flex flex-wrap items-center gap-3">
+          <v-icon size="18" color="primary">link</v-icon>
+          <span class="text-xs font-medium opacity-80">
+            {{ t('dedicatedServer.linkExistingServer') }}
+          </span>
+          <v-select
+            v-model="pendingLinkServiceId"
+            :items="unassignedServiceItems"
+            item-title="title"
+            item-value="serviceId"
+            density="compact"
+            hide-details
+            variant="outlined"
+            class="max-w-sm flex-1"
+            :label="t('dedicatedServer.selectServer')"
+            data-testid="together-server-link-select"
+          />
+          <v-btn
+            size="small"
+            color="primary"
+            variant="tonal"
+            :disabled="!pendingLinkServiceId"
+            data-testid="together-server-link-confirm-btn"
+            @click="bindExistingService"
+          >
+            {{ t('dedicatedServer.linkExistingServerAction') }}
+          </v-btn>
+        </div>
+      </v-card>
+
+      <MultiplayerDedicatedOfferCatalog
+        v-if="offers.length"
+        :offers="offers"
+        :recommended-region-code="recommendedRegionCode"
+        compact
+        @select="openCreateDialog"
+      />
+
+      <v-card
+        v-else-if="!loading && !errorMessage"
+        class="surface-card-subsection theme-card pa-4 text-sm opacity-75"
+        :elevation="tokens.cardSubsectionElevation.value"
+      >
+        {{ t('dedicatedServer.unavailable') }}
+      </v-card>
     </div>
 
     <MultiplayerDedicatedCreateDialog
@@ -438,22 +847,12 @@
       :error="createDialogError"
       @confirm="confirmCreate"
     />
-
-    <MultiplayerDedicatedConsoleDialog
-      v-model="consoleDialogOpen"
-      :service="activeService"
-    />
-
-    <MultiplayerDedicatedSettingsDialog
-      v-model="settingsDialogOpen"
-      :service="activeService"
-      @saved="onSettingsSaved"
-    />
-  </div>
+  </SettingCard>
 </template>
 
 <script setup lang="ts">
 import AppCopyChip from '@/components/AppCopyChip.vue'
+import SettingCard from '@/components/SettingCard.vue'
 import { useService } from '@/composables'
 import {
   getUnassignedDedicatedServices,
@@ -461,7 +860,10 @@ import {
   useDedicatedServerBindings,
 } from '@/composables/dedicatedServerBindings'
 import { kInstance } from '@/composables/instance'
+import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import { kInstanceModsContext } from '@/composables/instanceMods'
 import { kInstances } from '@/composables/instances'
+import { kInstanceServerInfo } from '@/composables/instanceServerInfo'
 import { kInstanceServerLaunch } from '@/composables/instanceServerLaunch'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
@@ -470,6 +872,7 @@ import {
   formatDedicatedMoney,
   formatDedicatedServerAddress,
   isDedicatedServerTransitional,
+  resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
@@ -479,11 +882,11 @@ import {
   DedicatedRentalServiceKey,
   type DedicatedRentalOffer,
   type DedicatedRentalServiceRecord,
+  type DedicatedRentalUpdateInput,
 } from '@xmcl/runtime-api'
-import MultiplayerDedicatedConsoleDialog from './MultiplayerDedicatedConsoleDialog.vue'
+import BaseSettingServerTogetherConsole from './BaseSettingServerTogetherConsole.vue'
 import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
-import MultiplayerDedicatedSettingsDialog from './MultiplayerDedicatedSettingsDialog.vue'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -491,6 +894,9 @@ const tokens = injection(kSurfaceTokens)
 const { path, instance } = injection(kInstance)
 const { instances } = injection(kInstances)
 const serverLaunch = injection(kInstanceServerLaunch)
+const { launch } = injection(kInstanceLaunch)
+const { servers: datServers, addServer } = injection(kInstanceServerInfo)
+const { enabledMods } = injection(kInstanceModsContext)
 const { gameProfile, userProfile } = injection(kUserContext)
 const dedicatedService = useService(DedicatedRentalServiceKey)
 const { bindings, bind, unbind } = useDedicatedServerBindings()
@@ -506,6 +912,10 @@ const dnsBaseDomain = ref('play.xmcl.app')
 const busy = ref(false)
 const deploying = ref(false)
 const downloading = ref(false)
+const addingToServerList = ref(false)
+const resettingWorld = ref(false)
+const resetWorldDialogOpen = ref(false)
+const showBackupIp = ref(false)
 const deploySummary = ref('')
 const skippedClientModsNotice = ref('')
 
@@ -513,16 +923,23 @@ const createDialogOpen = ref(false)
 const selectedOffer = ref<DedicatedRentalOffer>()
 const creating = ref(false)
 const createDialogError = ref<string>()
-
 const pendingLinkServiceId = ref<string>()
 
-const consoleDialogOpen = ref(false)
-const settingsDialogOpen = ref(false)
 const editingSubdomain = ref(false)
 const editingSubdomainValue = ref('')
 const savingSubdomain = ref(false)
 const bootstrappedAllocations = new Set<string>()
 let polling = false
+
+// Clock tick every second while active/transitional for live uptime & idle countdown
+const nowMs = ref(Date.now())
+const { pause: pauseClock, resume: resumeClock } = useIntervalFn(
+  () => {
+    nowMs.value = Date.now()
+  },
+  1000,
+  { immediate: false },
+)
 
 const defaultSubdomain = computed(() =>
   suggestDefaultSubdomain(
@@ -556,21 +973,389 @@ watch(unassignedServices, (list) => {
   }
 })
 
+// Stage helpers
+const currentStage = computed(() => activeService.value?.activeAllocation?.stage)
+const isReady = computed(() => currentStage.value === 'ready')
+const isStoppingPhase = computed(() => {
+  const s = currentStage.value
+  return s === 'stopping' || s === 'saved' || s === 'releasing'
+})
+
+const stageTone = computed<'ready' | 'transitional' | 'error' | 'idle'>(() => {
+  const s = currentStage.value
+  if (s === 'ready') return 'ready'
+  if (s === 'failed') return 'error'
+  if (isDedicatedServerTransitional(s)) return 'transitional'
+  return 'idle'
+})
+
+const showConsoleCard = computed(() => {
+  const s = currentStage.value
+  return !!s && s !== 'released'
+})
+
+// Live clock activation when server is active/transitional
+watch(
+  () => !!activeService.value?.activeAllocation,
+  (hasAlloc) => {
+    nowMs.value = Date.now()
+    if (hasAlloc) resumeClock()
+    else pauseClock()
+  },
+  { immediate: true },
+)
+
+// Startup / Shutdown 4-step progress bar
+interface ProgressStep {
+  key: string
+  label: string
+  sub?: string
+  state: 'done' | 'active' | 'pending'
+}
+
+const progressSteps = computed<ProgressStep[]>(() => {
+  const stage = currentStage.value
+  if (!isDedicatedServerTransitional(stage)) return []
+
+  if (stage === 'stopping' || stage === 'saved' || stage === 'releasing') {
+    const order = ['stopping', 'saved', 'releasing', 'done']
+    const idx = order.indexOf(stage)
+    const stateAt = (i: number): ProgressStep['state'] => (i < idx ? 'done' : i === idx ? 'active' : 'pending')
+    return [
+      { key: 'save', label: t('dedicatedServer.stepSaveWorld'), sub: t('dedicatedServer.stepSaveWorldSub'), state: stateAt(0) },
+      { key: 'verify', label: t('dedicatedServer.stepVerifyArchive'), sub: t('dedicatedServer.stepVerifyArchiveSub'), state: stateAt(1) },
+      { key: 'release', label: t('dedicatedServer.stepReleaseHost'), sub: t('dedicatedServer.stepReleaseHostSub'), state: stateAt(2) },
+      { key: 'settle', label: t('dedicatedServer.stepSettleBilling'), sub: t('dedicatedServer.stepSettleBillingSub'), state: stateAt(3) },
+    ]
+  }
+
+  // Startup steps: creating -> bootstrapping -> enrolled (downloading/booting/binding) -> ready
+  let activeIdx = 0
+  if (stage === 'bootstrapping') activeIdx = 1
+  else if (stage === 'enrolled') {
+    const tail = activeService.value?.activeAllocation?.consoleTail ?? []
+    if (tail.some((line) => /Done\s*\(|Timings Reset|RCON running/i.test(line))) {
+      activeIdx = 3
+    } else if (tail.length > 0) {
+      activeIdx = 2
+    } else {
+      activeIdx = 1
+    }
+  }
+  const stateAt = (i: number): ProgressStep['state'] => (i < activeIdx ? 'done' : i === activeIdx ? 'active' : 'pending')
+  return [
+    { key: 'provision', label: t('dedicatedServer.stepProvisionHost'), sub: t('dedicatedServer.stepProvisionHostSub'), state: stateAt(0) },
+    { key: 'sync', label: t('dedicatedServer.stepSyncFiles'), sub: t('dedicatedServer.stepSyncFilesSub'), state: stateAt(1) },
+    { key: 'boot', label: t('dedicatedServer.stepBootMinecraft'), sub: t('dedicatedServer.stepBootMinecraftSub'), state: stateAt(2) },
+    { key: 'dns', label: t('dedicatedServer.stepBindDomain'), sub: t('dedicatedServer.stepBindDomainSub'), state: stateAt(3) },
+  ]
+})
+
+const elapsedPhaseLabel = computed(() => {
+  const alloc = activeService.value?.activeAllocation
+  if (!alloc) return ''
+  const anchorIso = isStoppingPhase.value ? (alloc.stoppedAt || alloc.updatedAt) : alloc.createdAt
+  const anchor = Date.parse(anchorIso)
+  if (!Number.isFinite(anchor)) return ''
+  const sec = Math.max(0, Math.floor((nowMs.value - anchor) / 1000))
+  return formatDuration(sec)
+})
+
+// Live metrics
+const onlineCount = computed(() => activeService.value?.activeAllocation?.onlinePlayers ?? 0)
+const onlinePlayerNames = computed(() => activeService.value?.activeAllocation?.onlinePlayerNames ?? [])
+const configuredMaxPlayers = computed(() => activeService.value?.modpack?.maxPlayers ?? 10)
+
+const sessionUptimeLabel = computed(() => {
+  const alloc = activeService.value?.activeAllocation
+  if (!alloc?.readyAt) return ''
+  const start = Date.parse(alloc.readyAt)
+  if (!Number.isFinite(start)) return ''
+  const end = alloc.stoppedAt ? Date.parse(alloc.stoppedAt) : nowMs.value
+  const sec = Math.max(0, Math.floor((end - start) / 1000))
+  return formatDuration(sec)
+})
+
+const sessionCostHint = computed(() => {
+  const svc = activeService.value
+  if (!svc) return ''
+  const alloc = svc.activeAllocation
+  if (!alloc?.readyAt) {
+    return t('dedicatedServer.metricPausedBilling')
+  }
+  const start = Date.parse(alloc.readyAt)
+  const sec = Math.max(0, Math.floor((nowMs.value - start) / 1000))
+  const billedSeconds = Math.max(sec, svc.offer.minimumSeconds || 3600)
+  const estMinor = Math.round((svc.offer.hourlyMinor * billedSeconds) / 3600)
+  return t('dedicatedServer.metricEstimatedCost', {
+    amount: formatMoney(svc.offer.currency, estMinor),
+  })
+})
+
+const configuredIdleMinutes = computed(() => activeService.value?.idleAutoStopMinutes ?? 20)
+
+const idleCountdownText = computed(() => {
+  const alloc = activeService.value?.activeAllocation
+  const mins = configuredIdleMinutes.value
+  if (!alloc || alloc.stage !== 'ready' || mins <= 0 || onlineCount.value > 0) return ''
+  const idleAnchor = alloc.idleSince || alloc.readyAt
+  if (!idleAnchor) return ''
+  const idleStart = Date.parse(idleAnchor)
+  if (!Number.isFinite(idleStart)) return ''
+  const remainSec = Math.max(0, Math.ceil((idleStart + mins * 60_000 - nowMs.value) / 1000))
+  return formatDuration(remainSec)
+})
+
+const idleStatusPrimary = computed(() => {
+  const mins = configuredIdleMinutes.value
+  if (mins <= 0) return t('dedicatedServer.idleAutoStopOff')
+  if (idleCountdownText.value) {
+    return t('dedicatedServer.idleCountdown', { time: idleCountdownText.value })
+  }
+  return t('dedicatedServer.idleAutoStopPreset', { minutes: mins })
+})
+
+const idleStatusSecondary = computed(() => {
+  const mins = configuredIdleMinutes.value
+  if (mins <= 0) return t('dedicatedServer.idleDisabledSub')
+  if (isReady.value && onlineCount.value > 0) return t('dedicatedServer.idleActivePlayersSub')
+  if (idleCountdownText.value) return t('dedicatedServer.idleEmptySub')
+  return t('dedicatedServer.idleStandbySub')
+})
+
+// Local instance runtime & mods comparison
+const localEnabledModCount = computed(() => enabledMods.value?.length ?? 0)
+
+const localLoaderInfo = computed(() => {
+  const rt = instance.value?.runtime
+  if (!rt) return { kind: 'vanilla', version: '' }
+  if (rt.fabricLoader) return { kind: 'fabric', version: rt.fabricLoader }
+  if (rt.neoForged) return { kind: 'neoforge', version: rt.neoForged }
+  if (rt.forge) return { kind: 'forge', version: rt.forge }
+  if (rt.quiltLoader) return { kind: 'quilt', version: rt.quiltLoader }
+  return { kind: 'vanilla', version: '' }
+})
+
+const localLoaderSummary = computed(() =>
+  formatLoader(localLoaderInfo.value.kind, localLoaderInfo.value.version),
+)
+
+const runtimeMismatchHint = computed(() => {
+  const cloud = activeService.value?.modpack
+  if (!cloud) return t('dedicatedServer.deployBeforeStartHint')
+  const localMc = instance.value?.runtime?.minecraft
+  if (localMc && cloud.minecraftVersion !== localMc) {
+    return t('dedicatedServer.runtimeMismatchHint', {
+      cloud: `MC ${cloud.minecraftVersion}`,
+      local: `MC ${localMc}`,
+    })
+  }
+  if (cloud.loader.kind !== 'paper' && cloud.loader.kind !== localLoaderInfo.value.kind) {
+    return t('dedicatedServer.runtimeMismatchHint', {
+      cloud: cloud.loader.kind,
+      local: localLoaderInfo.value.kind,
+    })
+  }
+  return ''
+})
+
+const storageUsagePercent = computed(() => {
+  const svc = activeService.value
+  if (!svc?.canonical || !svc.offer.maxStorageGiB) return 0
+  const maxBytes = svc.offer.maxStorageGiB * 1024 * 1024 * 1024
+  return Math.min(100, Math.max(1, (svc.canonical.sizeBytes / maxBytes) * 100))
+})
+
+// Direct join & servers.dat integration
+const activePrimaryAddress = computed(() =>
+  activeService.value ? primaryAddress(activeService.value) : '',
+)
+
+const isAddressInServersDat = computed(() => {
+  const addr = activePrimaryAddress.value.toLowerCase()
+  if (!addr) return false
+  return datServers.value.some((s) => s.ip.trim().toLowerCase() === addr)
+})
+
+async function addToServersList() {
+  const svc = activeService.value
+  const addr = activePrimaryAddress.value
+  if (!svc || !addr || isAddressInServersDat.value) return
+  const [host, rawPort] = addr.split(':')
+  const parsedPort = rawPort ? Number.parseInt(rawPort, 10) : 25565
+  addingToServerList.value = true
+  try {
+    await addServer({
+      instancePath: path.value,
+      name: svc.name,
+      host,
+      port: Number.isFinite(parsedPort) ? parsedPort : 25565,
+    })
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err)
+  } finally {
+    addingToServerList.value = false
+  }
+}
+
+function playAndJoinServer() {
+  const svc = activeService.value
+  const addr = activePrimaryAddress.value
+  if (!svc || !addr) return
+  const [host, rawPort] = addr.split(':')
+  const port = rawPort ? Number.parseInt(rawPort, 10) : 25565
+  if (!isAddressInServersDat.value) {
+    void addToServersList()
+  }
+  void launch('client', { server: { host, port: Number.isFinite(port) ? port : 25565 } })
+}
+
+// Inline server settings form
+const idlePresets = [0, 15, 20, 30, 60]
+const savingSettings = ref(false)
+const settingsFeedback = ref<{ type: 'success' | 'error'; text: string }>()
+
+const settingsForm = reactive({
+  name: '',
+  idleAutoStopMinutes: 20,
+  motd: '',
+  maxPlayers: 10,
+  viewDistance: 10,
+  difficulty: 'normal',
+  gamemode: 'survival',
+  onlineMode: true,
+  pvp: true,
+  whitelistEnabled: false,
+})
+
+const settingsBaseline = ref('')
+
+function snapshotSettingsForm() {
+  return JSON.stringify({
+    name: settingsForm.name.trim(),
+    idleAutoStopMinutes: settingsForm.idleAutoStopMinutes,
+    motd: settingsForm.motd.trim(),
+    maxPlayers: settingsForm.maxPlayers,
+    viewDistance: settingsForm.viewDistance,
+    difficulty: settingsForm.difficulty,
+    gamemode: settingsForm.gamemode,
+    onlineMode: settingsForm.onlineMode,
+    pvp: settingsForm.pvp,
+    whitelistEnabled: settingsForm.whitelistEnabled,
+  })
+}
+
+const settingsDirty = computed(() =>
+  !!activeService.value && snapshotSettingsForm() !== settingsBaseline.value,
+)
+
+function syncSettingsFromService(service?: DedicatedRentalServiceRecord) {
+  if (!service) return
+  settingsForm.name = service.name || ''
+  settingsForm.idleAutoStopMinutes = service.idleAutoStopMinutes ?? 20
+  settingsForm.motd = service.modpack?.motd ?? ''
+  settingsForm.maxPlayers = service.modpack?.maxPlayers ?? 10
+  settingsForm.viewDistance = service.modpack?.viewDistance ?? 10
+  settingsForm.difficulty = service.modpack?.difficulty ?? 'normal'
+  settingsForm.gamemode = service.modpack?.gamemode ?? 'survival'
+  settingsForm.onlineMode = service.modpack?.onlineMode ?? true
+  settingsForm.pvp = service.modpack?.pvp ?? true
+  settingsForm.whitelistEnabled = service.modpack?.whitelistEnabled ?? false
+  settingsBaseline.value = snapshotSettingsForm()
+}
+
+watch(
+  () => [activeService.value?.serviceId, activeService.value?.updatedAt] as const,
+  (next, prev) => {
+    if (!activeService.value) return
+    const prevId = prev?.[0]
+    if (next[0] !== prevId || !settingsDirty.value) {
+      syncSettingsFromService(activeService.value)
+    }
+  },
+  { immediate: true },
+)
+
+const difficultyItems = computed(() => [
+  { value: 'peaceful', title: t('dedicatedServer.difficulty.peaceful') },
+  { value: 'easy', title: t('dedicatedServer.difficulty.easy') },
+  { value: 'normal', title: t('dedicatedServer.difficulty.normal') },
+  { value: 'hard', title: t('dedicatedServer.difficulty.hard') },
+])
+
+const gamemodeItems = computed(() => [
+  { value: 'survival', title: t('dedicatedServer.gamemode.survival') },
+  { value: 'creative', title: t('dedicatedServer.gamemode.creative') },
+  { value: 'adventure', title: t('dedicatedServer.gamemode.adventure') },
+  { value: 'spectator', title: t('dedicatedServer.gamemode.spectator') },
+])
+
+async function saveInlineSettings() {
+  const service = activeService.value
+  if (!service) return
+  savingSettings.value = true
+  settingsFeedback.value = undefined
+  try {
+    const payload: DedicatedRentalUpdateInput = {
+      name: settingsForm.name.trim() || undefined,
+      idleAutoStopMinutes: Math.max(0, Math.round(Number(settingsForm.idleAutoStopMinutes) || 0)),
+      motd: settingsForm.motd.trim(),
+      maxPlayers: Math.max(1, Math.min(200, Math.round(Number(settingsForm.maxPlayers) || 10))),
+      viewDistance: Math.max(2, Math.min(32, Math.round(Number(settingsForm.viewDistance) || 10))),
+      difficulty: settingsForm.difficulty,
+      gamemode: settingsForm.gamemode,
+      onlineMode: settingsForm.onlineMode,
+      pvp: settingsForm.pvp,
+      whitelistEnabled: settingsForm.whitelistEnabled,
+    }
+    const updated = await dedicatedService.updateDedicatedRentalService(service.serviceId, payload)
+    const idx = services.value.findIndex((s) => s.serviceId === updated.serviceId)
+    if (idx >= 0) {
+      services.value[idx] = { ...services.value[idx], ...updated }
+    }
+    syncSettingsFromService(updated)
+    settingsFeedback.value = {
+      type: 'success',
+      text: t('dedicatedServer.settingsSaved'),
+    }
+  } catch (err) {
+    settingsFeedback.value = {
+      type: 'error',
+      text: getErrorMessage(err) || t('dedicatedServer.settingsSaveError'),
+    }
+  } finally {
+    savingSettings.value = false
+  }
+}
+
+async function confirmResetWorld() {
+  const service = activeService.value
+  if (!service) return
+  resettingWorld.value = true
+  errorMessage.value = undefined
+  try {
+    const updated = await dedicatedService.resetDedicatedRentalWorld(service.serviceId)
+    const idx = services.value.findIndex((s) => s.serviceId === updated.serviceId)
+    if (idx >= 0) {
+      services.value[idx] = { ...services.value[idx], ...updated }
+    }
+    resetWorldDialogOpen.value = false
+  } catch (err) {
+    errorMessage.value = getErrorMessage(err) || t('dedicatedServer.resetWorldError')
+  } finally {
+    resettingWorld.value = false
+  }
+}
+
 function formatSubdomainError(err: unknown, fallbackKey: string): string {
   const msg = getErrorMessage(err)
   const code = (err as { exception?: { code?: string }; code?: string } | undefined)?.exception?.code
     ?? (err as { code?: string } | undefined)?.code
     ?? ''
   const combined = `${code} ${msg}`.toLowerCase()
-  if (combined.includes('subdomain_taken')) {
-    return t('dedicatedServer.subdomainTaken')
-  }
-  if (combined.includes('subdomain_reserved')) {
-    return t('dedicatedServer.subdomainReserved')
-  }
-  if (combined.includes('invalid_subdomain')) {
-    return t('dedicatedServer.subdomainInvalid')
-  }
+  if (combined.includes('subdomain_taken')) return t('dedicatedServer.subdomainTaken')
+  if (combined.includes('subdomain_reserved')) return t('dedicatedServer.subdomainReserved')
+  if (combined.includes('invalid_subdomain')) return t('dedicatedServer.subdomainInvalid')
   return msg || t(fallbackKey)
 }
 
@@ -591,16 +1376,33 @@ watch(hasTransitional, (active) => {
   else pause()
 })
 
-// Sync header Start/Stop button in BaseSettingExtension.vue
+// Single unified primary CTA in the page header (BaseSettingExtension.vue) — no duplicate start/stop buttons!
 watch(
-  [activeService, busy, deploying],
-  ([service, isBusy, isDeploying]) => {
+  [activeService, busy, deploying, isReady, activePrimaryAddress],
+  ([service, isBusy, isDeploying, ready, address]) => {
     const running = service ? canStop(service) : false
     const transitional = service ? isTransitional(service) : false
     serverLaunch.running.value = running
     serverLaunch.loading.value = isBusy || transitional
     serverLaunch.canLaunch.value =
       !!service && !isBusy && !isDeploying && (canStart(service) || canStop(service))
+    serverLaunch.primaryLabel.value = service
+      ? (running ? t('dedicatedServer.stop') : t('dedicatedServer.start'))
+      : undefined
+    serverLaunch.secondaryAction.value = ready && address
+      ? {
+          label: t('dedicatedServer.playAndJoin'),
+          icon: 'sports_esports',
+        }
+      : undefined
+    serverLaunch.togetherMeta.value = service
+      ? {
+          region: regionLabel(service),
+          address: address || undefined,
+          statusText: stageLabel(service),
+          statusColor: stageColor(service) === 'default' ? undefined : stageColor(service),
+        }
+      : undefined
   },
   { immediate: true },
 )
@@ -610,13 +1412,18 @@ onMounted(() => {
   serverLaunch.setHandlers({
     launch: startActiveServer,
     kill: stopActiveServer,
+    secondary: playAndJoinServer,
   })
   void refresh()
 })
 
 onBeforeUnmount(() => {
   pause()
+  pauseClock()
   serverLaunch.active.value = false
+  serverLaunch.primaryLabel.value = undefined
+  serverLaunch.secondaryAction.value = undefined
+  serverLaunch.togetherMeta.value = undefined
   serverLaunch.setHandlers({})
 })
 
@@ -671,7 +1478,7 @@ async function pollTick() {
       try {
         await advanceDedicatedServerStep(dedicatedService, service, bootstrappedAllocations)
       } catch {
-        // Fresh VMs may still be warming up sshd; retry on next poll tick.
+        // Retry on next poll tick.
       }
     }
     services.value = await dedicatedService.listDedicatedRentalServices()
@@ -709,7 +1516,6 @@ async function confirmCreate(payload: {
     createDialogOpen.value = false
     creating.value = false
 
-    // Immediately deploy the current instance modpack to the newly created server
     deploying.value = true
     try {
       const res = await dedicatedService.deployInstanceToDedicatedRental({
@@ -730,7 +1536,6 @@ async function confirmCreate(payload: {
         })
       }
     } catch (deployErr) {
-      // Keep the binding so the user can retry deployment without losing the created server
       errorMessage.value = getErrorMessage(deployErr) || t('dedicatedServer.syncError')
     } finally {
       deploying.value = false
@@ -758,15 +1563,6 @@ function unbindActiveServer() {
   editingSubdomain.value = false
   deploySummary.value = ''
   skippedClientModsNotice.value = ''
-}
-
-function onSettingsSaved(updated: DedicatedRentalServiceRecord) {
-  const idx = services.value.findIndex((s) => s.serviceId === updated.serviceId)
-  if (idx >= 0) {
-    services.value[idx] = { ...services.value[idx], ...updated }
-  } else {
-    void refresh()
-  }
 }
 
 async function downloadWorld(service: DedicatedRentalServiceRecord) {
@@ -862,11 +1658,6 @@ function canStop(service: DedicatedRentalServiceRecord) {
   return stage === 'ready' || stage === 'enrolled'
 }
 
-function hasConsole(service: DedicatedRentalServiceRecord) {
-  const stage = service.activeAllocation?.stage
-  return !!stage && stage !== 'released'
-}
-
 function isTransitional(service: DedicatedRentalServiceRecord) {
   return isDedicatedServerTransitional(service.activeAllocation?.stage)
 }
@@ -902,6 +1693,24 @@ async function saveSubdomain(service: DedicatedRentalServiceRecord) {
   } finally {
     savingSubdomain.value = false
   }
+}
+
+function regionLabel(service: DedicatedRentalServiceRecord) {
+  return resolveDedicatedOfferTierMeta(service.offer).regionLabel
+}
+
+function formatLoader(kind: string, version?: string) {
+  const label = kind === 'neoforge' ? 'NeoForge' : kind.charAt(0).toUpperCase() + kind.slice(1)
+  return version ? `${label} ${version}` : label
+}
+
+function formatDuration(totalSec: number) {
+  const h = Math.floor(totalSec / 3600)
+  const m = Math.floor((totalSec % 3600) / 60)
+  const s = totalSec % 60
+  if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`
+  if (m > 0) return `${m}m ${String(s).padStart(2, '0')}s`
+  return `${s}s`
 }
 
 function primaryAddress(service: DedicatedRentalServiceRecord) {
@@ -959,19 +1768,91 @@ function formatDateTime(iso: string) {
 </script>
 
 <style scoped>
-.address-panel {
+.together-hero-card {
+  position: relative;
+}
+
+.together-hero-card--ready {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.together-hero-card--transitional {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.together-hero-card--error {
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background: rgba(var(--v-theme-on-surface), 0.32);
+}
+
+.status-dot--ready {
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+}
+
+.status-dot--transitional {
+  background: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+  animation: together-pulse 1.5s ease-in-out infinite;
+}
+
+.status-dot--error {
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22);
+}
+
+@keyframes together-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+}
+
+.address-panel,
+.progress-stepper,
+.metric-tile,
+.sub-panel {
   background: rgba(var(--v-theme-on-surface), 0.04);
   border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 
-.spec-badge {
+.progress-step {
+  background: rgba(var(--v-theme-on-surface), 0.03);
+  border: 1px solid transparent;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.progress-step--done {
+  opacity: 0.92;
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.progress-step--active {
+  opacity: 1;
+  background: rgba(var(--v-theme-primary), 0.1);
+  border-color: rgba(var(--v-theme-primary), 0.4);
+}
+
+.progress-step__index {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: rgba(var(--v-theme-on-surface), 0.05);
-  font-size: 0.78rem;
-  line-height: 1.25;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  font-size: 10px;
+  background: rgba(var(--v-theme-on-surface), 0.14);
 }
 </style>

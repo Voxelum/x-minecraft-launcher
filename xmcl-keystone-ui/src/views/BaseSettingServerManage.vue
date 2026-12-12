@@ -1,5 +1,6 @@
 <template>
   <SettingCard
+    class="base-setting-card--wide"
     :title="t('server.target')"
     icon="dns"
     data-testid="server-target-selector"
@@ -38,8 +39,9 @@
       </span>
     </div>
     <BaseSettingServerRemote v-if="target === 'remote'" />
-    <BaseSettingServerTogether v-else-if="target === 'together' && showTogetherTarget" />
   </SettingCard>
+
+  <BaseSettingServerTogether v-if="target === 'together' && showTogetherTarget" />
 
   <template v-if="target !== 'together'">
     <BaseSettingServerService :target="target" />

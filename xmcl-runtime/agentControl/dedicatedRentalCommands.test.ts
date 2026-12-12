@@ -14,8 +14,9 @@ function makeDeps(portOverrides: Partial<LauncherPort> = {}): ControlDeps {
   } as unknown as LauncherPort
   return {
     port,
+    changesRoot: '/tmp/xmcl-test-changes',
     tasks: new TaskBook(),
-    changes: new Map(),
+    signal: new AbortController().signal,
   }
 }
 

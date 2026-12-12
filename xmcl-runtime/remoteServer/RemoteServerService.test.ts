@@ -81,7 +81,7 @@ describe('RemoteServerService systemd socket & sendCommand helpers', () => {
     expect(socket).toContain('Service=xmcl-smp.service')
 
     const unit = buildUnitFile(
-      { host: '10.0.0.5', port: 22, username: 'mc', remotePath: '/srv/mc', authMethod: 'password' },
+      { name: 'test-smp', host: '10.0.0.5', port: 22, username: 'mc', remotePath: '/srv/mc', authMethod: 'password' },
       'xmcl-smp',
       '/bin/sh server.sh',
     )

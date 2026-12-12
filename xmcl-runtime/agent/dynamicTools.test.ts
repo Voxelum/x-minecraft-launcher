@@ -464,7 +464,7 @@ describe('dynamicTools', () => {
       expect(requiresDynamicToolConfirmation(name, {})).toBe(true)
       const card = describeDynamicToolConfirmation(name, { instanceId: 'inst-1', command: 'list', file: 'server.properties' }, 'desc')
       expect(card.title.length).toBeGreaterThan(0)
-      expect(card.confirmLabel.length).toBeGreaterThan(0)
+      expect(card.confirmLabel?.length ?? 0).toBeGreaterThan(0)
     }
 
     // remote_deploy previewOnly: true is read-only and skips confirmation
