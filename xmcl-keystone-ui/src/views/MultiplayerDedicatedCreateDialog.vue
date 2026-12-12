@@ -68,6 +68,16 @@
         </div>
 
         <v-alert
+          v-if="migrationNotice"
+          type="info"
+          variant="tonal"
+          density="compact"
+          data-testid="dedicated-create-migration-notice"
+        >
+          <span class="text-xs">{{ migrationNotice }}</span>
+        </v-alert>
+
+        <v-alert
           v-if="displayError"
           type="error"
           variant="tonal"
@@ -279,6 +289,7 @@ const props = defineProps<{
   defaultSubdomain: string
   defaultName?: string
   availableBalanceMinor?: number
+  migrationNotice?: string
   creating: boolean
   error?: string
 }>()

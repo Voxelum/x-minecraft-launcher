@@ -200,4 +200,33 @@ describe('dedicatedRental leanBundle', () => {
       loaderKind: 'vanilla',
     })
   })
+
+  it('respects explicit selectedModPaths from local instance.serverConfig.mods', () => {
+    const plan = planLeanServerBundle(
+      { minecraft: '1.21.1', fabricLoader: '0.16.10' },
+      [
+        {
+          path: 'mods/lithium.jar',
+          hashes: { sha1: '1'.repeat(40) },
+          modrinth: { projectId: 'gvQqBUqZ', versionId: 'v1' },
+          downloads: ['https://cdn.modrinth.com/data/gvQqBUqZ/versions/v1/lithium.jar'],
+        },
+        {
+          path: 'mods/custom-conflict.jar',
+          hashes: { sha1: '2'.repeat(40) },
+        },
+        {
+          path: 'config/lithium.properties',
+          hashes: { sha1: '3'.repeat(40) },
+        },
+      ],
+      {
+        selectedModPaths: ['C:\\Games\\instances\\smp\\mods\\lithium.jar'],
+      },
+    )
+
+    expect(plan.remoteMods.map((m) => m.path)).toEqual(['mods/lithium.jar'])
+    expect(plan.bundledMods).toEqual([])
+    expect(plan.bundledConfigs.map((c) => c.path)).toEqual(['config/lithium.properties'])
+  })
 })

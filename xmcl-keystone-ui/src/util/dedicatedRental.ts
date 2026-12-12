@@ -740,6 +740,18 @@ export function formatDedicatedRentalError(
   if (combined.includes('world_download_rate_limited')) {
     return t('dedicatedServer.downloadWorldRateLimited')
   }
+  if (combined.includes('dedicated_world_upload_requires_stopped')) {
+    return t('dedicatedServer.uploadWorldRequiresStopped')
+  }
+  if (combined.includes('world_upload_exceeds_quota')) {
+    return t('dedicatedServer.uploadWorldExceedsQuota')
+  }
+  if (combined.includes('world_upload_rate_limited')) {
+    return t('dedicatedServer.uploadWorldRateLimited')
+  }
+  if (combined.includes('world_upload_missing_or_size_mismatch') || combined.includes('world_upload_failed')) {
+    return t('dedicatedServer.uploadWorldError')
+  }
   if (combined.includes('top_up_below_minimum')) {
     return t('multiplayer.topUpBelowMinimum')
   }

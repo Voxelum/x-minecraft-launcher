@@ -605,6 +605,68 @@
           </div>
         </div>
 
+        <!-- One-Click Migration Pipeline Progress -->
+        <v-alert
+          v-if="migrationStep"
+          type="info"
+          variant="tonal"
+          density="compact"
+          data-testid="together-migration-progress"
+        >
+          <div class="flex items-center gap-2.5">
+            <v-progress-circular indeterminate size="14" width="2" color="primary" />
+            <span class="text-xs font-medium">{{ migrationStep }}</span>
+          </div>
+        </v-alert>
+
+        <v-alert
+          v-if="migrationCompleteNotice"
+          type="success"
+          variant="tonal"
+          density="compact"
+          closable
+          data-testid="together-migration-complete"
+          @click:close="migrationCompleteNotice = ''"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium">{{ migrationCompleteNotice }}</span>
+            <v-btn
+              v-if="canStart(activeService)"
+              size="x-small"
+              color="success"
+              variant="flat"
+              prepend-icon="play_arrow"
+              :loading="busy"
+              @click="startActiveServer"
+            >
+              {{ t('dedicatedServer.startNow') }}
+            </v-btn>
+          </div>
+        </v-alert>
+
+        <!-- Mod Selection Source Hint -->
+        <div
+          v-if="localMigration?.selectedModCount !== undefined"
+          class="flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 sub-panel text-xs"
+          data-testid="together-local-mod-selection-banner"
+        >
+          <div class="flex items-center gap-1.5 opacity-85">
+            <v-icon size="15" color="success">checklist</v-icon>
+            <span>
+              {{ t('dedicatedServer.usingLocalModSelection', { count: localMigration.selectedModCount }) }}
+            </span>
+          </div>
+          <v-btn
+            size="x-small"
+            variant="text"
+            color="primary"
+            prepend-icon="tune"
+            @click="emit('edit-local-mods')"
+          >
+            {{ t('dedicatedServer.editLocalModSelection') }}
+          </v-btn>
+        </div>
+
         <v-alert
           v-if="runtimeMismatchHint"
           type="warning"
@@ -648,6 +710,18 @@
             <span>{{ t('dedicatedServer.worldArchiveTitle') }}</span>
           </div>
           <div class="flex items-center gap-1.5">
+            <v-btn
+              v-if="canStart(activeService) && uploadableWorldChoices.length > 0"
+              size="x-small"
+              variant="tonal"
+              color="primary"
+              prepend-icon="upload"
+              :loading="uploadingWorld"
+              data-testid="together-server-upload-world-btn"
+              @click="openUploadWorldDialog"
+            >
+              {{ t('dedicatedServer.uploadWorld') }}
+            </v-btn>
             <v-btn
               v-if="activeService.canonical"
               size="x-small"
@@ -753,6 +827,65 @@
       </div>
     </SettingCard>
 
+    <!-- Upload local world dialog -->
+    <v-dialog v-model="uploadWorldDialogOpen" max-width="480" :persistent="uploadingWorld">
+      <v-card data-testid="together-upload-world-dialog">
+        <v-card-title class="text-base font-semibold">
+          {{ t('dedicatedServer.uploadWorldDialogTitle') }}
+        </v-card-title>
+        <v-card-text class="flex flex-col gap-3 text-sm">
+          <p class="my-0 opacity-80">
+            {{ t('dedicatedServer.uploadWorldDialogDescription') }}
+          </p>
+          <v-select
+            v-model="selectedUploadWorldPath"
+            :items="uploadableWorldChoices"
+            item-title="title"
+            item-value="path"
+            density="comfortable"
+            variant="outlined"
+            hide-details
+            :label="t('dedicatedServer.selectLocalWorldLabel')"
+            :disabled="uploadingWorld"
+            data-testid="together-upload-world-select"
+          />
+          <v-alert
+            v-if="activeService.canonical"
+            type="warning"
+            variant="tonal"
+            density="compact"
+          >
+            <span class="text-xs">{{ t('dedicatedServer.uploadWorldOverwriteWarning') }}</span>
+          </v-alert>
+          <v-alert
+            v-if="uploadWorldError"
+            type="error"
+            variant="tonal"
+            density="compact"
+          >
+            <span class="text-xs">{{ uploadWorldError }}</span>
+          </v-alert>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer />
+          <v-btn variant="text" :disabled="uploadingWorld" @click="uploadWorldDialogOpen = false">
+            {{ t('shared.cancel') }}
+          </v-btn>
+          <v-btn
+            color="primary"
+            variant="flat"
+            prepend-icon="cloud_upload"
+            :loading="uploadingWorld"
+            :disabled="!selectedUploadWorldPath"
+            data-testid="together-upload-world-confirm-btn"
+            @click="confirmUploadWorld"
+          >
+            {{ t('dedicatedServer.uploadWorldConfirm') }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
     <!-- Reset world confirmation dialog -->
     <v-dialog v-model="resetWorldDialogOpen" max-width="440">
       <v-card>
@@ -824,6 +957,102 @@
         </div>
       </div>
 
+      <!-- Local Environment Migration Checklist (shown when local setup/world/mods are detected) -->
+      <v-card
+        v-if="showMigrationPreview"
+        variant="tonal"
+        color="success"
+        class="pa-4 migration-preview-card"
+        data-testid="together-local-migration-card"
+      >
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <v-icon size="20" color="success">task_alt</v-icon>
+              <span class="text-sm font-semibold">
+                {{ t('dedicatedServer.migrationCardTitle') }}
+              </span>
+            </div>
+            <v-chip size="x-small" color="success" variant="flat">
+              {{ t('dedicatedServer.migrationReadyBadge') }}
+            </v-chip>
+          </div>
+
+          <div class="grid gap-2 sm:grid-cols-3 text-xs">
+            <div class="migration-check-item rounded-lg px-3 py-2">
+              <div class="flex items-center gap-1.5 font-medium">
+                <v-icon size="15" color="success">check_circle</v-icon>
+                <span>{{ t('dedicatedServer.migrationModsLabel') }}</span>
+              </div>
+              <div class="mt-0.5 opacity-80">
+                <template v-if="localMigration?.selectedModCount !== undefined">
+                  {{ t('dedicatedServer.migrationModsSelected', { count: localMigration.selectedModCount }) }}
+                </template>
+                <template v-else>
+                  {{ t('dedicatedServer.migrationModsAuto', { count: localEnabledModCount }) }}
+                </template>
+              </div>
+            </div>
+
+            <div class="migration-check-item rounded-lg px-3 py-2">
+              <div class="flex items-center gap-1.5 font-medium">
+                <v-icon size="15" color="success">check_circle</v-icon>
+                <span>{{ t('dedicatedServer.migrationConfigsLabel') }}</span>
+              </div>
+              <div class="mt-0.5 opacity-80">
+                {{
+                  t('dedicatedServer.migrationConfigsSummary', {
+                    count: localMigration?.configFileCount ?? 0,
+                  })
+                }}
+              </div>
+            </div>
+
+            <div class="migration-check-item rounded-lg px-3 py-2">
+              <div class="flex items-center gap-1.5 font-medium">
+                <v-icon size="15" color="success">check_circle</v-icon>
+                <span>{{ t('dedicatedServer.migrationEulaLabel') }}</span>
+              </div>
+              <div class="mt-0.5 opacity-80">
+                {{
+                  localMigration?.eulaAccepted
+                    ? t('dedicatedServer.migrationEulaAccepted')
+                    : t('dedicatedServer.migrationEulaAuto')
+                }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Local World Upload Selection -->
+          <div
+            v-if="uploadableWorldChoices.length > 0"
+            class="flex flex-wrap items-center gap-3 pt-1"
+            data-testid="together-migration-world-picker"
+          >
+            <v-checkbox
+              v-model="migrateWorldEnabled"
+              density="compact"
+              hide-details
+              color="success"
+              :label="t('dedicatedServer.migrationIncludeWorldLabel')"
+              data-testid="together-migration-world-checkbox"
+            />
+            <v-select
+              v-if="migrateWorldEnabled"
+              v-model="selectedMigrationWorldPath"
+              :items="uploadableWorldChoices"
+              item-title="title"
+              item-value="path"
+              density="compact"
+              variant="outlined"
+              hide-details
+              class="max-w-sm flex-1"
+              data-testid="together-migration-world-select"
+            />
+          </div>
+        </div>
+      </v-card>
+
       <v-card
         v-if="unassignedServices.length"
         variant="tonal"
@@ -855,7 +1084,11 @@
             data-testid="together-server-link-confirm-btn"
             @click="bindExistingService"
           >
-            {{ t('dedicatedServer.linkExistingServerAction') }}
+            {{
+              showMigrationPreview
+                ? t('dedicatedServer.linkExistingAndMigrateAction')
+                : t('dedicatedServer.linkExistingServerAction')
+            }}
           </v-btn>
         </div>
       </v-card>
@@ -864,6 +1097,7 @@
         v-if="offers.length"
         :offers="offers"
         :recommended-region-code="recommendedRegionCode"
+        :ai-escalations-per-period="aiEscalationsPerPeriod"
         compact
         @select="openCreateDialog"
       />
@@ -884,6 +1118,7 @@
       :default-subdomain="defaultSubdomain"
       :default-name="defaultServerName"
       :available-balance-minor="availableBalanceMinor"
+      :migration-notice="createDialogMigrationNotice"
       :creating="creating"
       :error="createDialogError"
       @confirm="confirmCreate"
@@ -945,6 +1180,7 @@ import { useIntervalFn } from '@vueuse/core'
 import {
   DedicatedRentalServiceKey,
   XmclAccountServiceKey,
+  type DedicatedRentalLocalMigrationSummary,
   type DedicatedRentalOffer,
   type DedicatedRentalServiceRecord,
   type DedicatedRentalUpdateInput,
@@ -954,6 +1190,10 @@ import DedicatedServerSettingsFields, { type DedicatedServerSettingsFormState } 
 import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
 import MultiplayerDedicatedFundingShareDialog from './MultiplayerDedicatedFundingShareDialog.vue'
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
+
+const emit = defineEmits<{
+  (e: 'edit-local-mods'): void
+}>()
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -968,6 +1208,7 @@ const { gameProfile, userProfile } = injection(kUserContext)
 const dedicatedService = useService(DedicatedRentalServiceKey)
 const accountService = useService(XmclAccountServiceKey)
 const availableBalanceMinor = ref<number | undefined>()
+const aiEscalationsPerPeriod = ref<number | undefined>()
 const fundingShareDialogOpen = ref(false)
 const { bindings, bind, unbind } = useDedicatedServerBindings()
 const agent = injection(kAgent)
@@ -1025,12 +1266,102 @@ const dnsBaseDomain = ref('play.xmcl.app')
 const busy = ref(false)
 const deploying = ref(false)
 const downloading = ref(false)
+const uploadingWorld = ref(false)
+const uploadWorldDialogOpen = ref(false)
+const selectedUploadWorldPath = ref<string>()
+const uploadWorldError = ref<string>()
+const migrationStep = ref('')
+const migrationCompleteNotice = ref('')
+const localMigration = ref<DedicatedRentalLocalMigrationSummary>()
+const migrateWorldEnabled = ref(true)
+const selectedMigrationWorldPath = ref<string>()
 const addingToServerList = ref(false)
 const resettingWorld = ref(false)
 const resetWorldDialogOpen = ref(false)
 const showBackupIp = ref(false)
 const deploySummary = ref('')
 const skippedClientModsNotice = ref('')
+
+const uploadableWorldChoices = computed(() => {
+  const m = localMigration.value
+  if (!m) return []
+  const items: Array<{ path: string; title: string; sizeBytes: number }> = []
+  if (m.localServerWorld) {
+    items.push({
+      path: m.localServerWorld.path,
+      title: t('dedicatedServer.localServerWorldChoice', {
+        size: formatBytes(m.localServerWorld.sizeBytes),
+      }),
+      sizeBytes: m.localServerWorld.sizeBytes,
+    })
+  }
+  for (const save of m.saves) {
+    items.push({
+      path: save.path,
+      title: t('dedicatedServer.localSaveWorldChoice', {
+        name: save.name,
+        size: formatBytes(save.sizeBytes),
+      }),
+      sizeBytes: save.sizeBytes,
+    })
+  }
+  return items
+})
+
+const showMigrationPreview = computed(() => {
+  const m = localMigration.value
+  if (!m) return false
+  return m.hasServerConfig || m.configFileCount > 0 || uploadableWorldChoices.value.length > 0
+})
+
+const createDialogMigrationNotice = computed(() => {
+  if (!showMigrationPreview.value) return undefined
+  const parts: string[] = []
+  const modCount = localMigration.value?.selectedModCount ?? localEnabledModCount.value
+  if (modCount > 0) {
+    parts.push(t('dedicatedServer.migrationModsShort', { count: modCount }))
+  }
+  if ((localMigration.value?.configFileCount ?? 0) > 0) {
+    parts.push(t('dedicatedServer.migrationConfigsShort', { count: localMigration.value!.configFileCount }))
+  }
+  if (migrateWorldEnabled.value && selectedMigrationWorldPath.value) {
+    const picked = uploadableWorldChoices.value.find((w) => w.path === selectedMigrationWorldPath.value)
+    if (picked) {
+      parts.push(picked.title)
+    }
+  }
+  if (parts.length === 0) return undefined
+  return t('dedicatedServer.createDialogMigrationNotice', { summary: parts.join(' · ') })
+})
+
+async function refreshLocalMigration() {
+  if (!path.value) {
+    localMigration.value = undefined
+    return
+  }
+  try {
+    const summary = await dedicatedService.inspectLocalServerMigration(path.value)
+    localMigration.value = summary
+    const choices = uploadableWorldChoices.value
+    if (choices.length > 0) {
+      if (!selectedMigrationWorldPath.value || !choices.some((c) => c.path === selectedMigrationWorldPath.value)) {
+        selectedMigrationWorldPath.value = choices[0].path
+      }
+      if (!selectedUploadWorldPath.value || !choices.some((c) => c.path === selectedUploadWorldPath.value)) {
+        selectedUploadWorldPath.value = choices[0].path
+      }
+    } else {
+      selectedMigrationWorldPath.value = undefined
+      selectedUploadWorldPath.value = undefined
+    }
+  } catch {
+    localMigration.value = undefined
+  }
+}
+
+watch(path, () => {
+  void refreshLocalMigration()
+}, { immediate: true })
 
 const createDialogOpen = ref(false)
 const selectedOffer = ref<DedicatedRentalOffer>()
@@ -1562,26 +1893,65 @@ watch(
   { immediate: true },
 )
 
+async function runMigrationPipeline(serviceId: string, includeSelectedWorld: boolean) {
+  deploying.value = true
+  errorMessage.value = undefined
+  deploySummary.value = ''
+  skippedClientModsNotice.value = ''
+  migrationCompleteNotice.value = ''
+  const worldToUpload = includeSelectedWorld && migrateWorldEnabled.value
+    ? selectedMigrationWorldPath.value
+    : undefined
+  const totalSteps = worldToUpload ? 2 : 1
+  try {
+    migrationStep.value = t('dedicatedServer.migrationStepModpack', { step: 1, total: totalSteps })
+    const res = await dedicatedService.deployInstanceToDedicatedRental({
+      serviceId,
+      instancePath: path.value,
+    })
+    deploySummary.value = t('dedicatedServer.syncDone', {
+      remote: res.remoteModCount,
+      bundled: res.bundledModCount + res.bundledConfigCount,
+      size: formatBytes(res.bundleSizeBytes),
+    })
+    if (res.skippedClientOnlyMods?.length) {
+      const preview = res.skippedClientOnlyMods.slice(0, 5).join(', ')
+      const suffix = res.skippedClientOnlyMods.length > 5 ? '…' : ''
+      skippedClientModsNotice.value = t('dedicatedServer.skippedClientMods', {
+        count: res.skippedClientOnlyMods.length,
+        mods: `${preview}${suffix}`,
+      })
+    }
+
+    if (worldToUpload) {
+      migrationStep.value = t('dedicatedServer.migrationStepWorld', { step: 2, total: totalSteps })
+      uploadingWorld.value = true
+      try {
+        await dedicatedService.uploadDedicatedRentalWorld({
+          serviceId,
+          sourcePath: worldToUpload,
+        })
+      } finally {
+        uploadingWorld.value = false
+      }
+    }
+
+    migrationCompleteNotice.value = worldToUpload
+      ? t('dedicatedServer.migrationCompleteWithWorld')
+      : t('dedicatedServer.migrationComplete')
+  } catch (deployErr) {
+    errorMessage.value = formatDedicatedError(deployErr, 'dedicatedServer.syncError')
+  } finally {
+    migrationStep.value = ''
+    deploying.value = false
+  }
+}
+
 async function onStarterPackFulfilled(payload: { serviceId?: string }) {
   await refresh()
   if (payload.serviceId) {
     bind(payload.serviceId, path.value)
-    deploying.value = true
-    try {
-      const res = await dedicatedService.deployInstanceToDedicatedRental({
-        serviceId: payload.serviceId,
-        instancePath: path.value,
-      })
-      deploySummary.value = t('dedicatedServer.syncDone', {
-        remote: res.remoteModCount,
-        bundled: res.bundledModCount + res.bundledConfigCount,
-        size: formatBytes(res.bundleSizeBytes),
-      })
-    } catch (deployErr) {
-      errorMessage.value = getErrorMessage(deployErr) || t('dedicatedServer.syncError')
-    } finally {
-      deploying.value = false
-    }
+    await runMigrationPipeline(payload.serviceId, true)
     await refresh()
   }
 }
@@ -1599,6 +1969,7 @@ async function refresh() {
     services.value = nextServices
     if (overview) {
       availableBalanceMinor.value = overview.balance.available.amountMinor
+      aiEscalationsPerPeriod.value = overview.allowances?.aiEscalations?.perServicePerPeriod
     }
     if (catalog) {
       offers.value = catalog.offers
@@ -1607,6 +1978,7 @@ async function refresh() {
         dnsBaseDomain.value = catalog.dnsBaseDomain
       }
     }
+    void refreshLocalMigration()
   } catch (err) {
     const msg = getErrorMessage(err)
     if (msg.includes('xmcl_account_session_missing') || msg.includes('Sign in')) {
@@ -1671,31 +2043,7 @@ async function confirmCreate(payload: {
     createDialogOpen.value = false
     creating.value = false
 
-    deploying.value = true
-    try {
-      const res = await dedicatedService.deployInstanceToDedicatedRental({
-        serviceId: created.serviceId,
-        instancePath: path.value,
-      })
-      deploySummary.value = t('dedicatedServer.syncDone', {
-        remote: res.remoteModCount,
-        bundled: res.bundledModCount + res.bundledConfigCount,
-        size: formatBytes(res.bundleSizeBytes),
-      })
-      if (res.skippedClientOnlyMods?.length) {
-        const preview = res.skippedClientOnlyMods.slice(0, 5).join(', ')
-        const suffix = res.skippedClientOnlyMods.length > 5 ? '…' : ''
-        skippedClientModsNotice.value = t('dedicatedServer.skippedClientMods', {
-          count: res.skippedClientOnlyMods.length,
-          mods: `${preview}${suffix}`,
-        })
-      }
-    } catch (deployErr) {
-      errorMessage.value = getErrorMessage(deployErr) || t('dedicatedServer.syncError')
-    } finally {
-      deploying.value = false
-    }
-
+    await runMigrationPipeline(created.serviceId, true)
     await refresh()
   } catch (err) {
     createDialogError.value = formatSubdomainError(err, 'dedicatedServer.createError')
@@ -1704,12 +2052,53 @@ async function confirmCreate(payload: {
   }
 }
 
-function bindExistingService() {
-  if (!pendingLinkServiceId.value) return
-  bind(pendingLinkServiceId.value, path.value)
+async function bindExistingService() {
+  const targetId = pendingLinkServiceId.value
+  if (!targetId) return
+  bind(targetId, path.value)
   pendingLinkServiceId.value = undefined
   deploySummary.value = ''
   skippedClientModsNotice.value = ''
+  const targetSvc = services.value.find((s) => s.serviceId === targetId)
+  if (showMigrationPreview.value && targetSvc && canStart(targetSvc)) {
+    await runMigrationPipeline(targetId, true)
+    await refresh()
+  }
+}
+
+function openUploadWorldDialog() {
+  uploadWorldError.value = undefined
+  if (!selectedUploadWorldPath.value && uploadableWorldChoices.value.length > 0) {
+    selectedUploadWorldPath.value = uploadableWorldChoices.value[0].path
+  }
+  uploadWorldDialogOpen.value = true
+}
+
+async function confirmUploadWorld() {
+  const service = activeService.value
+  const sourcePath = selectedUploadWorldPath.value
+  if (!service || !sourcePath || uploadingWorld.value) return
+  uploadingWorld.value = true
+  uploadWorldError.value = undefined
+  errorMessage.value = undefined
+  try {
+    const res = await dedicatedService.uploadDedicatedRentalWorld({
+      serviceId: service.serviceId,
+      sourcePath,
+    })
+    const idx = services.value.findIndex((s) => s.serviceId === res.service.serviceId)
+    if (idx >= 0) {
+      services.value[idx] = { ...services.value[idx], ...res.service }
+    }
+    uploadWorldDialogOpen.value = false
+    migrationCompleteNotice.value = t('dedicatedServer.uploadWorldSuccess', {
+      size: formatBytes(res.sizeBytes),
+    })
+  } catch (err) {
+    uploadWorldError.value = formatDedicatedError(err, 'dedicatedServer.uploadWorldError')
+  } finally {
+    uploadingWorld.value = false
+  }
 }
 
 function unbindActiveServer() {
@@ -1968,9 +2357,15 @@ function formatDateTime(iso: string) {
 .address-panel,
 .progress-stepper,
 .metric-tile,
-.sub-panel {
+.sub-panel,
+.migration-check-item {
   background: rgba(var(--v-theme-on-surface), 0.04);
   border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+
+.migration-preview-card {
+  border-radius: var(--card-radius, 16px);
+  border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
 .progress-step {

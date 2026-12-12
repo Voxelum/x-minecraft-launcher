@@ -149,6 +149,33 @@ export interface DedicatedRentalModpackConfig {
   updatedAt: string
 }
 
+export interface DedicatedRentalLocalMigrationSummary {
+  hasServerConfig: boolean
+  eulaAccepted: boolean
+  selectedModCount?: number
+  motd?: string
+  maxPlayers?: number
+  onlineMode?: boolean
+  configFileCount: number
+  localServerWorld?: {
+    path: string
+    name: string
+    sizeBytes: number
+  }
+  saves: Array<{
+    path: string
+    name: string
+    sizeBytes: number
+  }>
+}
+
+export interface DedicatedRentalWorldUploadResult {
+  service: DedicatedRentalServiceRecord
+  sizeBytes: number
+  sha256: string
+  revisionId?: string
+}
+
 export interface DedicatedRentalDeployInstanceResult {
   service: DedicatedRentalServiceRecord
   minecraftVersion: string
@@ -159,6 +186,7 @@ export interface DedicatedRentalDeployInstanceResult {
   bundledConfigCount: number
   bundleSizeBytes: number
   skippedClientOnlyMods: string[]
+  usedLocalModSelection?: boolean
 }
 
 export interface DedicatedRentalUpdateInput {
@@ -323,6 +351,20 @@ export interface DedicatedRentalService {
   ): Promise<DedicatedRentalFundingLinkResult>
   disableDedicatedRentalFundingLink(serviceId: string): Promise<DedicatedRentalFundingLinkResult>
   /**
+   * Inspects local server configuration (`instance.serverConfig`, `server/world`,
+   * `saves/*`, `config/*`, `server/eula.txt`) to preview what will migrate when
+   * switching an instance from localhost to XMCL Together.
+   */
+  inspectLocalServerMigration(instancePath: string): Promise<DedicatedRentalLocalMigrationSummary>
+  /**
+   * Archives a local world directory (`server/world` or `saves/<name>`) as `.tar.gz`
+   * containing `world/...` and uploads it to the stopped Together dedicated server.
+   */
+  uploadDedicatedRentalWorld(input: {
+    serviceId: string
+    sourcePath: string
+  }): Promise<DedicatedRentalWorldUploadResult>
+  /**
    * Builds a lean `.xmcl-server-bundle` ZIP from a local launcher instance:
    * - Known Modrinth / CurseForge mods with public download URLs are omitted from
    *   the ZIP and sent as trusted `(provider, projectId, fileId, path)` references
@@ -330,12 +372,16 @@ export interface DedicatedRentalService {
    * - Local/custom mods, CurseForge opt-out mods, and server configs (`config/`,
    *   `defaultconfigs/`, `kubejs/`, `scripts/`, `datapacks/`, etc.) are packed into
    *   the lean ZIP and uploaded to Azure Blob SAS.
+   * - When `selectedModPaths` is provided (e.g. from `instance.serverConfig.mods`),
+   *   only those verified server mods are deployed instead of scanning every mod.
    */
   deployInstanceToDedicatedRental(input: {
     serviceId: string
     instancePath: string
     onlineMode?: boolean
     motd?: string
+    maxPlayers?: number
+    selectedModPaths?: string[]
   }): Promise<DedicatedRentalDeployInstanceResult>
 }
 

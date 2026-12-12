@@ -105,6 +105,13 @@ export interface LeanBundlePlanOptions {
    * detected client-only flag (e.g. from fabric.mod.json / quilt.mod.json).
    */
   clientOnlyModPaths?: ReadonlySet<string>
+  /**
+   * Optional explicit allowlist of server mod paths selected by the user during
+   * local server configuration (`instance.serverConfig.mods`). Accepts either
+   * full paths, relative `mods/...` paths, or basenames. When non-empty, only
+   * matching mod JARs are included.
+   */
+  selectedModPaths?: readonly string[]
 }
 
 export function resolveInstanceLoaderSpec(runtime: Partial<RuntimeVersions>): {
@@ -345,20 +352,35 @@ export function planLeanServerBundle(
   const bundledConfigs: InstanceFile[] = []
   const skippedClientOnlyMods: string[] = []
 
+  const explicitModNames = options?.selectedModPaths?.length
+    ? new Set(
+      options.selectedModPaths.map((p) =>
+        basename(p.replaceAll('\\', '/')).toLowerCase(),
+      ),
+    )
+    : undefined
+
   for (const file of files) {
     const rel = file.path.replaceAll('\\', '/').replace(/^\.\//, '')
     if (!isAllowedServerPath(rel)) continue
 
     if (rel.startsWith('mods/') && rel.toLowerCase().endsWith('.jar')) {
-      const isClientOnly =
-        options?.clientOnlyModPaths?.has(rel) ||
-        (file.modrinth?.projectId &&
-          options?.clientOnlyModrinthProjectIds?.has(file.modrinth.projectId)) ||
-        matchesKnownClientOnlyFilename(rel)
+      if (explicitModNames) {
+        const modFileName = basename(rel).toLowerCase()
+        if (!explicitModNames.has(modFileName)) {
+          continue
+        }
+      } else {
+        const isClientOnly =
+          options?.clientOnlyModPaths?.has(rel) ||
+          (file.modrinth?.projectId &&
+            options?.clientOnlyModrinthProjectIds?.has(file.modrinth.projectId)) ||
+          matchesKnownClientOnlyFilename(rel)
 
-      if (isClientOnly) {
-        skippedClientOnlyMods.push(basename(rel))
-        continue
+        if (isClientOnly) {
+          skippedClientOnlyMods.push(basename(rel))
+          continue
+        }
       }
 
       const canDownloadRemotely = hasDirectOfficialDownload(file)
