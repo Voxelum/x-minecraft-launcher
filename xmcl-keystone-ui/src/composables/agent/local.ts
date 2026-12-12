@@ -46,6 +46,10 @@ export interface LocalAgentOptions {
   getInstancePath?(): string | undefined
   getLocale(): string
   getUserId?(): string | undefined
+  getProfileName?(): string | undefined
+  getProfileId?(): string | undefined
+  getDedicatedServiceId?(): string | undefined
+  getServerTarget?(): 'local' | 'together' | 'remote' | undefined
   getPage?(): string | undefined
   onBubble?(bubble: AgentBubblePayload): void
 }
@@ -257,6 +261,10 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         instancePath: options.getInstancePath?.(),
         page: options.getPage?.(),
         userId: options.getUserId?.(),
+        profileName: options.getProfileName?.(),
+        profileId: options.getProfileId?.(),
+        dedicatedServiceId: options.getDedicatedServiceId?.(),
+        serverTarget: options.getServerTarget?.(),
         upstreamProvider: settings.mode.value === 'builtin' ? providerOverride.value : undefined,
         ...(escalationId ? { escalationId } : {}),
       })

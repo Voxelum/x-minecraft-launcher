@@ -463,6 +463,14 @@ export interface AgentStartRunRequest {
   instancePath?: string
   page?: string
   userId?: string
+  /** Currently selected Minecraft player profile name (e.g. "Steve", distinct from Microsoft email username). */
+  profileName?: string
+  /** Currently selected Minecraft player profile UUID. */
+  profileId?: string
+  /** Bound XMCL Together dedicated server serviceId for the currently selected instance, if any. */
+  dedicatedServiceId?: string
+  /** Active server management target tab (`local`, `together`, or `remote`) when known. */
+  serverTarget?: 'local' | 'together' | 'remote'
   upstreamProvider?: BuiltinAgentUpstreamProvider
   /** Optional troubleshooting escalation ID shared across all turns, tool calls, subagents, and compactions in one issue. */
   escalationId?: string

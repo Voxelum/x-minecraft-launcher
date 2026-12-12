@@ -210,10 +210,34 @@ export class AgentRunManager {
       let sessionContext: AgentPromptSessionContext
       let activeInstancePath: string | undefined
       let activeInstanceName: string | undefined
+      let resolvedProfileName = request.profileName?.trim() || undefined
+      let resolvedProfileId = request.profileId?.trim() || undefined
+      const boundDedicatedServiceId = request.dedicatedServiceId?.trim() || undefined
+      const activeServerTarget = request.serverTarget
       if (key.agentId === 'css') {
         sessionContext = { scope: 'global' }
       } else {
-        const instances = await controlDeps.port.listInstances().catch(() => [])
+        const [instances, accounts] = await Promise.all([
+          controlDeps.port.listInstances().catch(() => []),
+          (!resolvedProfileName || !resolvedProfileId)
+            ? (controlDeps.port.listAccounts?.().catch(() => []) ?? Promise.resolve([]))
+            : Promise.resolve([]),
+        ])
+        if ((!resolvedProfileName || !resolvedProfileId) && accounts.length > 0) {
+          const matchedAccount = (
+            request.userId
+              ? accounts.find(a => a.id === request.userId)
+              : undefined
+          ) ?? accounts.find(a => a.launchWillUse) ?? accounts[0]
+          if (matchedAccount) {
+            if (!resolvedProfileName && matchedAccount.profileName) {
+              resolvedProfileName = matchedAccount.profileName
+            }
+            if (!resolvedProfileId && matchedAccount.profileId) {
+              resolvedProfileId = matchedAccount.profileId
+            }
+          }
+        }
         const requestedPath = request.instancePath
           || (key.scope !== PERSONAL_AGENT_SCOPE ? key.scope : undefined)
         const current = (requestedPath
@@ -234,6 +258,10 @@ export class AgentRunManager {
               }
             : {},
           userId: request.userId,
+          ...(resolvedProfileName ? { profileName: resolvedProfileName } : {}),
+          ...(resolvedProfileId ? { profileId: resolvedProfileId } : {}),
+          ...(boundDedicatedServiceId ? { dedicatedServiceId: boundDedicatedServiceId } : {}),
+          ...(activeServerTarget ? { serverTarget: activeServerTarget } : {}),
           page: request.page ?? '/',
         }
       }
@@ -263,6 +291,12 @@ export class AgentRunManager {
         const childInst = childInstancePath
           ? instances.find(i => i.id === asInstanceId(childInstancePath))
           : instances[0]
+        const childDedicatedServiceId = childInstancePath === activeInstancePath
+          ? boundDedicatedServiceId
+          : undefined
+        const childServerTarget = childInstancePath === activeInstancePath
+          ? activeServerTarget
+          : undefined
         const childSessionContext: AgentPromptSessionContext = {
           instancePath: childInst ? String(childInst.id) : (childInstancePath ?? ''),
           instanceName: childInst?.name ?? (childInstancePath || '(none)'),
@@ -276,12 +310,21 @@ export class AgentRunManager {
               }
             : {},
           userId: request.userId,
+          ...(resolvedProfileName ? { profileName: resolvedProfileName } : {}),
+          ...(resolvedProfileId ? { profileId: resolvedProfileId } : {}),
+          ...(childDedicatedServiceId ? { dedicatedServiceId: childDedicatedServiceId } : {}),
+          ...(childServerTarget ? { serverTarget: childServerTarget } : {}),
           page: request.page ?? '/',
         }
 
         const childTools = createMainAgentTools({
           key,
           instancePath: childInst ? String(childInst.id) : childInstancePath,
+          selectedUserId: request.userId,
+          selectedProfileName: resolvedProfileName,
+          selectedProfileId: resolvedProfileId,
+          dedicatedServiceId: childDedicatedServiceId,
+          serverTarget: childServerTarget,
           controlDeps,
           skills: this.deps.skills,
           artifacts: this.deps.artifacts,
@@ -381,6 +424,11 @@ export class AgentRunManager {
       const tools = createMainAgentTools({
         key,
         instancePath: activeInstancePath,
+        selectedUserId: request.userId,
+        selectedProfileName: resolvedProfileName,
+        selectedProfileId: resolvedProfileId,
+        dedicatedServiceId: boundDedicatedServiceId,
+        serverTarget: activeServerTarget,
         controlDeps,
         skills: this.deps.skills,
         artifacts: this.deps.artifacts,

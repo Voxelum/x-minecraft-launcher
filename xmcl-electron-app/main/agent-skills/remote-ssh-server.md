@@ -31,7 +31,8 @@ Always use the dedicated `remote_*` dynamic tools for remote SSH servers. Never 
 
 1. Inspect recent server output via `invoke_tool({ name: "remote_logs_read", args: { lines: 100 } })` (`lines` is optional).
 
-## 6. Send live console commands
+## 6. Send live console commands (including OP / whitelist)
 
 1. Send live Minecraft console commands to a running remote server via `invoke_tool({ name: "remote_console_command", args: { command: "..." } })` (mutating; requires user confirmation).
-2. If `remote_console_command` reports that the stdin FIFO pipe is missing (common on legacy systemd units installed before socket support), explain this to the user and offer to run `remote_service({ action: "install" })` followed by `remote_service({ action: "restart" })` to enable live console input.
+2. When the user asks to OP themselves, use `selected.profileName` from `read({ path: "v:accounts" })` (or `Selected Minecraft player` in the session context) — never pass an email address (`username`). If the remote server is stopped, read and update `ops.json` via `remote_file_read` / `remote_file_write`.
+3. If `remote_console_command` reports that the stdin FIFO pipe is missing (common on legacy systemd units installed before socket support), explain this to the user and offer to run `remote_service({ action: "install" })` followed by `remote_service({ action: "restart" })` to enable live console input.

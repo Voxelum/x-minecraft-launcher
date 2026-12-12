@@ -34,11 +34,14 @@ Managed Together servers are cloud-hosted by XMCL. There is no raw root SSH acce
 1. Start the server via `invoke_tool({ name: "dedicated_server_start", args: { serviceId } })` (billing mutation: 1-hour minimum usage charge plus automatic rolling lease renewal while running).
 2. While the server is in a transitional state (`creating`, `bootstrapping`, `saved`, `releasing`), poll `dedicated_server_get({ serviceId })` or advance a step with `invoke_tool({ name: "dedicated_server_advance", args: { serviceId, action: "reconcile" | "bootstrap" | "release" } })`.
 
-## 6. Live console, online players, and commands
+## 6. Live console, online players, and commands (including OP / whitelist)
 
-1. Inspect recent logs, `onlinePlayers`, `onlinePlayerNames`, and `lastError` via `invoke_tool({ name: "dedicated_server_console_read", args: { serviceId } })`.
-2. Send live Minecraft console commands (for example `op <player>`, `whitelist add <player>`, `say ...`) via `invoke_tool({ name: "dedicated_server_console_command", args: { serviceId, command: "..." } })`.
-3. Remember: managed servers do not expose raw root SSH; use `dedicated_server_console_read`, `dedicated_server_console_command`, `dedicated_server_update`, and world tools instead.
+1. Identify the bound server first: check `Bound Together dedicated server` in the session context or `read({ path: "v:server" })` (`dedicatedServiceId` / `dedicatedServer`). Fall back to `dedicated_server_list` if no binding is present.
+2. Inspect recent logs, `onlinePlayers`, `onlinePlayerNames`, and `lastError` via `invoke_tool({ name: "dedicated_server_console_read", args: { serviceId } })`.
+3. Send live Minecraft console commands (for example `op <profileName>`, `whitelist add <profileName>`, `say ...`) via `invoke_tool({ name: "dedicated_server_console_command", args: { serviceId, command: "..." } })`.
+   - When the user asks to OP themselves, use `selected.profileName` from `read({ path: "v:accounts" })` (or `Selected Minecraft player` in the session context) — never pass an email address (`username`).
+   - If the Together server is currently **stopped / paused** (no `ready` allocation), `dedicated_server_console_command` cannot run yet because there is no offline `ops.json` editor on Together servers. Clearly tell the user the server must be started first, and ask before calling `dedicated_server_start` (billing mutation).
+4. Remember: managed servers do not expose raw root SSH; use `dedicated_server_console_read`, `dedicated_server_console_command`, `dedicated_server_update`, and world tools instead.
 
 ## 7. Stop, world backup/reset, and cancel
 
