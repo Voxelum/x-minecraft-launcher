@@ -18,6 +18,7 @@ import {
   grepVirtualFiles,
   listVirtualDirectory,
   readVirtualFile,
+  readVirtualFileTail,
   writeVirtualFile,
 } from '../agentControl/vfs'
 import type { AgentArtifactStore } from './artifacts'
@@ -660,6 +661,29 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
           return dirResult.data
         }
         if (dirResult.error.code === 'denied' && dirResult.error.message === 'Not a directory') {
+          if (args.tailLines !== undefined && args.offset === undefined && args.limit === undefined) {
+            const tailResult = await readVirtualFileTail(
+              {
+                instanceRoot,
+                instanceId,
+                virtualPath: parsedPath.data,
+                changesRoot: controlDeps.changesRoot,
+                forbiddenRoots,
+                signal,
+              },
+              args.tailLines,
+            )
+            if (tailResult.ok) {
+              return {
+                path: tailResult.data.path,
+                revision: tailResult.data.hash,
+                bytes: tailResult.data.bytes,
+                content: tailResult.data.content,
+                truncated: tailResult.data.truncated,
+              }
+            }
+            return { ok: false, error: tailResult.error }
+          }
           const fileResult = await readVirtualFile({
             instanceRoot,
             instanceId,
@@ -768,6 +792,9 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
             ...(typeof parsed.name === 'string' ? { name: parsed.name } : {}),
             ...(typeof parsed.minMemory === 'number' ? { minMemory: parsed.minMemory } : {}),
             ...(typeof parsed.maxMemory === 'number' ? { maxMemory: parsed.maxMemory } : {}),
+            ...(Array.isArray(parsed.vmOptions) && parsed.vmOptions.every((x) => typeof x === 'string')
+              ? { vmOptions: parsed.vmOptions as string[] }
+              : {}),
           })
           return { ok: true, path: 'instance.json', instance: updated }
         }
@@ -1018,6 +1045,19 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
           const descriptor = getDynamicToolDescriptor(toolName)
           if (schemaAcceptsInstanceId(descriptor?.inputSchema)) {
             invokeArgs = { ...invokeArgs, instanceId }
+          }
+        }
+        // Auto-inject active serverTarget / dedicatedServiceId for unified server diagnosis/wait tools
+        if (
+          toolName === 'server_diagnose' ||
+          toolName === 'server_logs_search' ||
+          toolName === 'server_wait_ready'
+        ) {
+          if (invokeArgs.target === undefined && deps.serverTarget) {
+            invokeArgs = { ...invokeArgs, target: deps.serverTarget }
+          }
+          if (invokeArgs.serviceId === undefined && deps.dedicatedServiceId) {
+            invokeArgs = { ...invokeArgs, serviceId: deps.dedicatedServiceId }
           }
         }
 

@@ -45,6 +45,14 @@ describe('agentControl dedicated_server_* commands', () => {
         onlinePlayers: 1,
         onlinePlayerNames: ['Steve'],
       }),
+      getDedicatedRentalDiagnostics: vi.fn().mockResolvedValue({
+        allocationId: 'alloc_1',
+        stage: 'failed',
+        exitCode: 137,
+        oomKilled: true,
+        consoleTail: ['Killed'],
+        crashReports: [],
+      }),
       getDedicatedRentalWorldDownload: vi.fn().mockResolvedValue({
         url: 'https://blob.example/world.tar.zst',
         revisionId: 'rev_1',
@@ -79,6 +87,7 @@ describe('agentControl dedicated_server_* commands', () => {
       ['dedicated_server_list', {}],
       ['dedicated_server_get', { serviceId: 'dsvc_1' }],
       ['dedicated_server_console_read', { serviceId: 'dsvc_1' }],
+      ['dedicated_server_diagnostics_read', { serviceId: 'dsvc_1' }],
       ['dedicated_server_world_download', { serviceId: 'dsvc_1' }],
       ['dedicated_server_create', { offerId: 'camp-tpe', offerVersion: 1, name: 'My SMP' }],
       ['dedicated_server_update', { serviceId: 'dsvc_1', difficulty: 'hard', idleAutoStopMinutes: 20 }],

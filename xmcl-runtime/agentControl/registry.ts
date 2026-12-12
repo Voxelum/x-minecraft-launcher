@@ -25,6 +25,7 @@ import {
   dedicatedServerConsoleReadSchema,
   dedicatedServerCreateSchema,
   dedicatedServerDeployInstanceSchema,
+  dedicatedServerDiagnosticsReadSchema,
   dedicatedServerGetSchema,
   dedicatedServerListSchema,
   dedicatedServerStartSchema,
@@ -71,9 +72,14 @@ import {
   resourceToggleSchema,
   runtimeInstallSchema,
   serverConsoleCommandSchema,
+  serverDiagnoseSchema,
+  serverLogsSearchSchema,
+  serverModInspectSchema,
   serverModsDeploySchema,
   serverStartSchema,
   serverStopSchema,
+  serverWaitReadySchema,
+  serverWorldBackupSchema,
   taskIdSchema,
   versionDeleteSchema,
   versionMetadataSchema,
@@ -1373,7 +1379,7 @@ export const agentCommands: readonly AgentCommand[] = [
   },
   {
     name: 'server_mods_deploy',
-    description: 'Deploy mods from an instance to its local server (defaults to all enabled server-compatible mods).',
+    description: 'Deploy mods from an instance to its local server (defaults to all enabled server-compatible mods, automatically filtering client-only mods and any excludeMods).',
     inputSchema: serverModsDeploySchema,
     async run(raw, deps) {
       const input = parseInput('server_mods_deploy', serverModsDeploySchema, raw)
@@ -1387,7 +1393,146 @@ export const agentCommands: readonly AgentCommand[] = [
           await deps.port.deployServerMods({
             instanceId,
             files: input.data.files ?? input.data.paths,
+            excludeMods: input.data.excludeMods,
             compatible: input.data.compatible,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_diagnose',
+    description:
+      'Run deterministic server crash & health diagnosis across Local, Remote SSH, or Together Dedicated servers: inspects crash reports, hs_err, latest/debug logs, systemd journal/OOM exit codes, server runtime, port conflicts, and deployed server/mods for client-only or duplicate mods.',
+    inputSchema: serverDiagnoseSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_diagnose', serverDiagnoseSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.diagnoseServer) {
+        return failure(agentError('unavailable', 'Server diagnosis is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.diagnoseServer({
+            instanceId,
+            target: input.data.target,
+            serviceId: input.data.serviceId,
+            lines: input.data.lines,
+            crashReportName: input.data.crashReportName,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_logs_search',
+    description:
+      'Search or tail arbitrarily large server logs (including >2 MiB debug.log, rotated .log.gz, crash-reports, hs_err, SSH systemd journal, and Together cloud crash diagnostics) with optional regex and context lines.',
+    inputSchema: serverLogsSearchSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_logs_search', serverLogsSearchSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.searchServerLogs) {
+        return failure(agentError('unavailable', 'Server log search is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.searchServerLogs({
+            instanceId,
+            target: input.data.target,
+            serviceId: input.data.serviceId,
+            source: input.data.source,
+            fileName: input.data.fileName,
+            query: input.data.query,
+            ignoreCase: input.data.ignoreCase,
+            contextLines: input.data.contextLines,
+            tailLines: input.data.tailLines,
+            limit: input.data.limit,
+            offset: input.data.offset,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_mod_inspect',
+    description:
+      'Inspect mod JARs in server/mods (or client mods) to reverse-lookup which JAR owns a crashing class, package prefix, mixin config, or modId, and flag client-only mod suspects.',
+    inputSchema: serverModInspectSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_mod_inspect', serverModInspectSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.inspectServerMods) {
+        return failure(agentError('unavailable', 'Server mod inspection is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.inspectServerMods({
+            instanceId,
+            scope: input.data.scope,
+            query: input.data.query,
+            clientOnlyOnly: input.data.clientOnlyOnly,
+            limit: input.data.limit,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_wait_ready',
+    description:
+      'Wait for a starting Minecraft server (Local, Remote SSH, or Together) to finish booting (Done! For help, type "help") or crash, returning structured crash analysis if it fails.',
+    inputSchema: serverWaitReadySchema,
+    async run(raw, deps) {
+      const input = parseInput('server_wait_ready', serverWaitReadySchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.waitForServerReady) {
+        return failure(agentError('unavailable', 'Waiting for server readiness is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.waitForServerReady({
+            instanceId,
+            target: input.data.target,
+            serviceId: input.data.serviceId,
+            timeoutMs: input.data.timeoutMs,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'server_world_backup',
+    description:
+      'Create a compressed .tar.gz backup of the local server world under server/backups/ before performing world-level crash repairs (e.g. ticking entity/block recovery).',
+    inputSchema: serverWorldBackupSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_world_backup', serverWorldBackupSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.backupServerWorld) {
+        return failure(agentError('unavailable', 'Server world backup is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.backupServerWorld({
+            instanceId,
+            label: input.data.label,
           }),
         )
       } catch (error) {
@@ -1521,7 +1666,7 @@ export const agentCommands: readonly AgentCommand[] = [
   },
   {
     name: 'remote_logs_read',
-    description: 'Read the tail of logs/latest.log from the configured remote SSH server.',
+    description: 'Read logs from the configured remote SSH server: latest.log (default), debug.log, systemd journal, crash-reports/*.txt, or hs_err_pid*.log.',
     inputSchema: remoteLogsReadSchema,
     async run(raw, deps) {
       const input = parseInput('remote_logs_read', remoteLogsReadSchema, raw)
@@ -1531,7 +1676,14 @@ export const agentCommands: readonly AgentCommand[] = [
       }
       const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
       try {
-        return success(await deps.port.readRemoteServerLogs({ instanceId, lines: input.data.lines ?? 100 }))
+        return success(
+          await deps.port.readRemoteServerLogs({
+            instanceId,
+            lines: input.data.lines ?? 100,
+            source: input.data.source,
+            fileName: input.data.fileName,
+          }),
+        )
       } catch (error) {
         return failure(caught(error))
       }
@@ -1881,6 +2033,18 @@ export const agentCommands: readonly AgentCommand[] = [
     },
   },
   {
+    name: 'dedicated_server_diagnostics_read',
+    description:
+      'Read persisted crash reports, hs_err log, latest/debug log tails, exit code, OOM status, and deployed mod list for a rented Together Dedicated Server (persists even after a failed allocation releases).',
+    inputSchema: dedicatedServerDiagnosticsReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_diagnostics_read', dedicatedServerDiagnosticsReadSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getDedicatedRentalDiagnostics
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
+    },
+  },
+  {
     name: 'dedicated_server_world_download',
     description:
       'Get a short-lived signed download URL and SHA-256 digest for the latest saved world snapshot of a rented Together Dedicated Server.',
@@ -1939,6 +2103,9 @@ export const agentCommands: readonly AgentCommand[] = [
                 instanceId,
                 onlineMode: input.data.onlineMode,
                 motd: input.data.motd,
+                maxPlayers: input.data.maxPlayers,
+                selectedModPaths: input.data.selectedModPaths,
+                excludeMods: input.data.excludeMods,
               })
           : undefined,
       )

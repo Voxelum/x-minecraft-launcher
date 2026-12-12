@@ -32,6 +32,7 @@ import {
 
 const MAX_BYTES = 512 * 1024
 const MAX_READ_BYTES = 2 * 1024 * 1024
+const MAX_GREP_BYTES = 8 * 1024 * 1024
 const SNIPPET = 240
 
 export interface VfsContext {
@@ -255,6 +256,89 @@ async function readChecked(target: string): Promise<{ error: AgentControlError }
   return { content, nlink: stat.nlink, hash: hashText(content) }
 }
 
+export async function readVirtualFileTail(
+  ctx: VfsContext,
+  tailLines = 200,
+  maxTailBytes = MAX_BYTES,
+): Promise<
+  CommandResult<{
+    path: VirtualPath
+    hash: ContentHash
+    content: string
+    truncated: boolean
+    bytes: number
+    totalLines?: number
+  }>
+> {
+  const walked = await inspectPath(ctx.instanceRoot, ctx.virtualPath, 'read')
+  if ('error' in walked && walked.error) return failure(walked.error)
+  if (!('exists' in walked) || !walked.exists)
+    return failure(
+      agentError('not_found', `File not found: ${ctx.virtualPath}`, { retryable: false }),
+    )
+  const guard = await guardParent(ctx.instanceRoot, walked.parent, ctx.forbiddenRoots ?? [])
+  if (guard) return failure(guard)
+  const stat = await lstat(walked.target)
+  if (stat.isSymbolicLink() || !stat.isFile())
+    return failure(denied('Refusing to read through a symlink or non-file'))
+  const clampedLines = Math.max(1, Math.min(2000, Math.floor(tailLines)))
+  const readSize = Math.min(stat.size, Math.max(4096, Math.min(MAX_READ_BYTES, Math.floor(maxTailBytes))))
+  const startPos = Math.max(0, stat.size - readSize)
+  const handle = await open(walked.target, 'r')
+  try {
+    const buf = Buffer.alloc(readSize)
+    const { bytesRead } = await handle.read(buf, 0, readSize, startPos)
+    let text = buf.subarray(0, bytesRead).toString('utf8')
+    const truncatedByBytes = startPos > 0
+    if (truncatedByBytes) {
+      const nl = text.indexOf('\n')
+      if (nl >= 0) text = text.slice(nl + 1)
+    }
+    const lines = text.split('\n')
+    const sliced = lines.slice(-clampedLines)
+    const content = sliced.join('\n')
+    return success({
+      path: ctx.virtualPath,
+      hash: hashText(content),
+      content,
+      truncated: truncatedByBytes || lines.length > clampedLines,
+      bytes: stat.size,
+    })
+  } finally {
+    await handle.close()
+  }
+}
+
+export async function deleteBinaryOrLargeVirtualFile(
+  ctx: VfsContext,
+): Promise<CommandResult<{ path: VirtualPath }>> {
+  return withPathLock(`${ctx.instanceRoot}\0${ctx.virtualPath}`, async () => {
+    if (ctx.signal?.aborted) return failure(denied('The operation was aborted'))
+    const walked = await inspectPath(ctx.instanceRoot, ctx.virtualPath, 'read')
+    if ('error' in walked && walked.error) return failure(walked.error)
+    if (!('target' in walked))
+      return failure(
+        agentError('not_found', `File not found: ${ctx.virtualPath}`, { retryable: false }),
+      )
+    const guard = await guardParent(ctx.instanceRoot, walked.parent, ctx.forbiddenRoots ?? [])
+    if (guard) return failure(guard)
+    const stat = await lstat(walked.target).catch(() => undefined)
+    if (!stat || stat.isSymbolicLink() || !stat.isFile()) {
+      return failure(denied('Refusing to delete through a symlink or non-file'))
+    }
+    try {
+      await unlink(walked.target)
+    } catch (error) {
+      return failure(
+        agentError('unavailable', error instanceof Error ? error.message : String(error), {
+          retryable: true,
+        }),
+      )
+    }
+    return success({ path: ctx.virtualPath })
+  })
+}
+
 export async function readVirtualFile(
   ctx: VfsContext,
   offset = 0,
@@ -381,13 +465,17 @@ export async function grepVirtualFiles(input: {
   let seen = 0
   const roots = scope ? [scope] : ['']
   const budget = { left: MAX_SCAN_FILES, truncated: false }
+  const binaryExtensions = /\.(?:jar|zip|png|jpe?g|gif|webp|ogg|wav|mp3|mca|dat|nbt|gz|tar|class|so|dll|dylib|exe|bin|pdf|ico|ttf|otf|woff2?)$/i
   for (const root of roots) {
     const files = await collectFiles(input.instanceRoot, root, budget)
     for (const file of files) {
-      const loaded = await readChecked(join(input.instanceRoot, file)).catch(() => undefined)
-      if (!isLoadedFile(loaded)) continue
-      if (Buffer.byteLength(loaded.content, 'utf8') > MAX_BYTES) continue
-      for (const [index, line] of loaded.content.split('\n').entries()) {
+      if (binaryExtensions.test(file)) continue
+      const fullPath = join(input.instanceRoot, file)
+      const st = await lstat(fullPath).catch(() => undefined)
+      if (!st || st.isSymbolicLink() || !st.isFile() || st.size > MAX_GREP_BYTES) continue
+      const content = await readFile(fullPath, 'utf8').catch(() => undefined)
+      if (content === undefined || content.includes('\0')) continue
+      for (const [index, line] of content.split('\n').entries()) {
         expression.lastIndex = 0
         const match = expression.exec(line)
         if (!match) continue

@@ -167,6 +167,7 @@ export function buildAgentSystemPrompt(profile: AgentPromptProfile) {
     '- Treat tool errors and unavailable capabilities as real constraints.',
     '- Destructive actions and mutating tools automatically trigger a native confirmation dialog in the launcher UI. When the user explicitly asks for an action (such as running a server command like `op`, installing, or restarting), call the tool directly so the confirmation card appears instead of pausing to ask for text confirmation first. Merely staging resource changes does not require confirmation.',
     '- On a running Minecraft server, live admin actions (`op`, `deop`, `whitelist`, `gamerule`, `say`) MUST be sent via the matching `*_console_command` tool (`server_console_command`, `remote_console_command`, or `dedicated_server_console_command`) — never edit `ops.json` on disk while the server is running, because Minecraft does not reload it and overwrites it.',
+    '- For server crashes or startup failures, start with `server_diagnose` (and read `v:skills/server-crash-diagnosis`), inspect real crash evidence (`server_logs_search`, `server_mod_inspect`) before modifying mods or configs, prefer server-only mod exclusion (`excludeMods` / `selectedModPaths`) over deleting client mods, back up worlds with `server_world_backup` before world-level recovery, and verify fixes with `server_wait_ready`.',
     '- For failures, gather evidence before proposing a fix.',
   ]
   if (profile.role === 'launcher-main') {

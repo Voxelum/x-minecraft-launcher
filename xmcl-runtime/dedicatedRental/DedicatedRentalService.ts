@@ -7,6 +7,7 @@ import {
   type DedicatedRentalConsoleCommandResult,
   type DedicatedRentalConsoleSnapshot,
   type DedicatedRentalDeployInstanceResult,
+  type DedicatedRentalDiagnosticsSnapshot,
   type DedicatedRentalFundingLinkResult,
   type DedicatedRentalLocalMigrationSummary,
   type DedicatedRentalOffer,
@@ -246,6 +247,17 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
       `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/console`,
       { method: 'GET' },
     )
+  }
+
+  async getDedicatedRentalDiagnostics(serviceId: string): Promise<DedicatedRentalDiagnosticsSnapshot> {
+    const res = await this.request<{ diagnostics?: DedicatedRentalDiagnosticsSnapshot } | DedicatedRentalDiagnosticsSnapshot>(
+      `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/diagnostics`,
+      { method: 'GET' },
+    )
+    if (res && typeof res === 'object' && 'diagnostics' in res && res.diagnostics) {
+      return res.diagnostics
+    }
+    return res as DedicatedRentalDiagnosticsSnapshot
   }
 
   async sendDedicatedRentalConsoleCommand(
