@@ -6,7 +6,8 @@ import { kInstance } from './instance'
 import { kInstanceFiles } from './instanceFiles'
 import { UnresolvedFilesDialogKey } from './instanceUpdate'
 import { LaunchMenuItem } from './launchButton'
-import { kInstanceVersionInstall } from './instanceVersionInstall'
+import { kInstanceVersionInstall, type InstallStepResult } from './instanceVersionInstall'
+import { classifyRendererErrorReason } from '@/funnelTelemetry'
 import type { RendererActionScope } from '@/rendererAction'
 
 export const enum LaunchMenuItemIssue {
@@ -105,19 +106,39 @@ export function useInstanceLaunchMenuItems() {
     return flags
   })
 
-  const fixInstanceFileIssue = async (instancePath = path.value, action?: RendererActionScope) => {
+  const fixInstanceFileIssue = async (
+    instancePath = path.value,
+    action?: RendererActionScope,
+  ): Promise<InstallStepResult> => {
     const status = getCurrentInstanceState(instanceInstallStatus.value, instancePath)
     if (status && status.pendingFileCount > 0) {
-      await resumeInstall(status.instance, undefined, action).catch((e) => {
-        if (e.name === '') {
+      let failedError: unknown
+      let hadFailure = false
+      const resumeOutcome = await resumeInstall(status.instance, undefined, action).catch((e) => {
+        hadFailure = true
+        failedError = e
+        if (e?.name === '') {
           throw e
         }
+        return undefined
       })
-      return
+      if (hadFailure) {
+        const reason = classifyRendererErrorReason(failedError)
+        return { outcome: reason === 'cancelled' ? 'cancelled' : 'failed', reason }
+      }
+      if (!resumeOutcome) {
+        return { outcome: 'skipped', reason: 'not-ready' }
+      }
+      if (resumeOutcome.outcome !== 'succeeded') {
+        return resumeOutcome
+      }
+      return { outcome: 'succeeded' }
     }
     if ((status?.unresolvedFiles.length ?? 0) > 0 && path.value === instancePath) {
       showUnresolvedFilesDialog()
+      return { outcome: 'needs-user-input', reason: 'unresolved-files' }
     }
+    return { outcome: 'skipped' }
   }
 
   const loadingInstanceFiles = computed(

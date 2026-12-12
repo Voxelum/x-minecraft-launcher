@@ -1,5 +1,5 @@
 import type { RendererTelemetryChannel } from '@xmcl/runtime-api'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { startRendererServiceTrace, withRendererAction } from './rendererAction'
 import { setRendererTelemetryEnabled, trackRendererException } from './telemetry'
 
@@ -12,8 +12,12 @@ vi.mock('./i18n', () => ({
 }))
 
 describe('renderer telemetry bridge', () => {
-  afterEach(() => {
+  beforeEach(() => {
     setRendererTelemetryEnabled(true)
+  })
+
+  afterEach(() => {
+    setRendererTelemetryEnabled(false)
     vi.unstubAllGlobals()
   })
 

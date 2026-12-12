@@ -8,6 +8,7 @@ import { AnyError } from '@xmcl/utils'
 import {
   getNormalizeException,
   getSerializedError,
+  getServiceExceptionType,
   getServiceFailureCategory,
 } from '~/infra/errors'
 import {
@@ -131,24 +132,48 @@ export const pluginServicesHandler =
       }
 
       const start = Date.now()
+      let result: any
+      let succeeded = false
+      let caughtError: unknown
       try {
-        const r = await (serv as any)[serviceMethod](...payload)
-        app.emit('service-call-end', serviceName, serviceMethod, Date.now() - start, true)
-        if (isStateObject(r)) {
-          return { result: serviceStateManager.serializeAndTrack(client, r) }
-        }
-        return { result: r }
+        result = await (serv as any)[serviceMethod](...payload)
+        succeeded = true
       } catch (e) {
-        app.emit(
-          'service-call-end',
-          serviceName,
-          serviceMethod,
-          Date.now() - start,
-          false,
-          getServiceFailureCategory(e),
-        )
-        return handleServiceFailure(e, serviceName, serviceMethod, 'service-call', span)
+        caughtError = e
       }
+
+      const duration = Date.now() - start
+      try {
+        if (succeeded) {
+          app.emit('service-call-end', serviceName, serviceMethod, duration, true, undefined, {
+            payload,
+            result,
+          })
+        } else {
+          app.emit(
+            'service-call-end',
+            serviceName,
+            serviceMethod,
+            duration,
+            false,
+            getServiceFailureCategory(caughtError),
+            {
+              payload,
+              exceptionType: getServiceExceptionType(caughtError),
+            },
+          )
+        }
+      } catch (emitError) {
+        logger.warn(`Telemetry listener failed for ${serviceName}.${serviceMethod}:`, emitError)
+      }
+
+      if (succeeded) {
+        if (isStateObject(result)) {
+          return { result: serviceStateManager.serializeAndTrack(client, result) }
+        }
+        return { result }
+      }
+      return handleServiceFailure(caughtError, serviceName, serviceMethod, 'service-call', span)
     }
 
     const handleTracedServiceCall = (

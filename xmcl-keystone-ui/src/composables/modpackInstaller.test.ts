@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { ref } from 'vue'
 import { useModpackFinishInstall } from './modpackInstaller'
+import { setFunnelTelemetryEnabled } from '@/funnelTelemetry'
+import { setRendererActionEnabled } from '@/rendererAction'
 
 const mocks = vi.hoisted(() => ({
   importModpack: vi.fn(),
@@ -25,6 +27,8 @@ const currentRoute = ref({ path: '/store' })
 describe('useModpackFinishInstall', () => {
   beforeEach(() => {
     vi.resetAllMocks()
+    setFunnelTelemetryEnabled(true)
+    setRendererActionEnabled(true)
     selectedInstance.value = 'C:\\instances\\previous'
     currentRoute.value = { path: '/store' }
     vi.stubGlobal('useI18n', () => ({ t: (key: string) => key }))
@@ -151,5 +155,55 @@ describe('useModpackFinishInstall', () => {
     } finally {
       consoleError.mockRestore()
     }
+  })
+
+  test('reports install_version as failed when handleInstallInstruction returns a caught failure result instead of throwing', async () => {
+    const trackEvent = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('rendererTelemetry', {
+      startAction: vi.fn().mockResolvedValue({ id: 'import', traceparent: 'trace' }),
+      endAction: mocks.endAction,
+      trackEvent,
+    })
+    const runtime = { minecraft: '1.20.1' }
+    mocks.importModpack.mockResolvedValue({
+      instancePath: 'C:\\instances\\pack', runtime, version: undefined,
+    })
+    mocks.handleInstallInstruction.mockResolvedValue({ outcome: 'failed', reason: 'disk-full' })
+
+    const ctx = { funnel: 'local_modpack' as const, flowId: '0123456789abcdef0123456789abcdef', source: 'drop' }
+    await useModpackFinishInstall()(
+      'pack.zip',
+      undefined,
+      { type: 'modrinth-modpack', projectId: 'p1', versionId: 'v1' },
+      'C:\\instances\\pack',
+      undefined,
+      ctx,
+    )
+
+    // Must preserve the explicit local_modpack funnel context even when the archive has cached upstream metadata,
+    // and must record install_version as failed (not succeeded) when handleInstallInstruction returned failed.
+    const funnelCalls = trackEvent.mock.calls
+      .map((c) => c[0])
+      .filter((e) => e.name === 'funnel-step')
+    expect(funnelCalls).toContainEqual(
+      expect.objectContaining({
+        properties: expect.objectContaining({
+          funnel: 'local_modpack',
+          flowId: '0123456789abcdef0123456789abcdef',
+          source: 'drop',
+          step: 'install_version',
+          outcome: 'failed',
+          reason: 'disk-full',
+        }),
+      }),
+    )
+    expect(funnelCalls).not.toContainEqual(
+      expect.objectContaining({
+        properties: expect.objectContaining({
+          step: 'install_version',
+          outcome: 'succeeded',
+        }),
+      }),
+    )
   })
 })

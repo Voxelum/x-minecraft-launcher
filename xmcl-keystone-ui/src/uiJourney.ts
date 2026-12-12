@@ -4,9 +4,11 @@ const MAX_JOURNEY_STEPS = 40
 const MAX_PATH_LENGTH = 512
 const MAX_ACTIONS_LENGTH = 512
 
-export function normalizeJourneyRoute(path: string): string {
+export function normalizeJourneyRoute(path: string, isSetup = false): string {
+  if (isSetup) return 'setup'
   const clean = (path || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/'
   if (clean === '/') return 'home'
+  if (clean === '/setup') return 'setup'
   if (clean === '/save') return 'save'
   if (clean === '/mods') return 'mods'
   if (clean === '/resourcepacks') return 'resourcepacks'
@@ -40,6 +42,7 @@ export interface UiJourneyTracker {
 export function createUiJourneyTracker(
   sendEvent: (event: RendererEventTelemetry) => Promise<void> | void,
   now: () => number = () => Date.now(),
+  isEnabled: () => boolean = () => true,
 ): UiJourneyTracker {
   let steps: string[] = []
   let actions = new Map<string, number>()
@@ -59,7 +62,7 @@ export function createUiJourneyTracker(
   }
 
   const flush = async (reason: 'beforeunload' | 'batch' | 'manual' = 'manual') => {
-    if (!hasData()) return false
+    if (!isEnabled() || !hasData()) return false
     seq += 1
     const durationMs = Math.max(0, now() - startedAt)
     const event: RendererEventTelemetry = {
@@ -87,6 +90,7 @@ export function createUiJourneyTracker(
 
   return {
     recordRoute(path: string) {
+      if (!isEnabled()) return
       const normalized = normalizeJourneyRoute(path)
       if (normalized === lastRoute && steps.length > 0) {
         return
@@ -99,6 +103,7 @@ export function createUiJourneyTracker(
       }
     },
     recordAction(actionName: string) {
+      if (!isEnabled()) return
       const normalized = normalizeJourneyAction(actionName)
       if (!normalized) return
       actions.set(normalized, (actions.get(normalized) ?? 0) + 1)
@@ -115,18 +120,26 @@ export function createUiJourneyTracker(
   }
 }
 
-let journeyEnabled = true
+// Fail closed until settings initialize and confirm telemetry is enabled.
+let journeyEnabled = false
 
-export const uiJourney = createUiJourneyTracker(async (event) => {
-  if (!journeyEnabled) return
-  if (typeof rendererTelemetry === 'undefined' || !rendererTelemetry.trackEvent) return
-  try {
-    await rendererTelemetry.trackEvent(event)
-  } catch (error) {
-    console.warn('Failed to send ui-journey telemetry', error)
-  }
-})
+export const uiJourney = createUiJourneyTracker(
+  async (event) => {
+    if (!journeyEnabled) return
+    if (typeof rendererTelemetry === 'undefined' || !rendererTelemetry.trackEvent) return
+    try {
+      await rendererTelemetry.trackEvent(event)
+    } catch (error) {
+      console.warn('Failed to send ui-journey telemetry', error)
+    }
+  },
+  () => Date.now(),
+  () => journeyEnabled,
+)
 
 export function setUiJourneyEnabled(value: boolean) {
   journeyEnabled = value
+  if (!value) {
+    uiJourney.reset()
+  }
 }

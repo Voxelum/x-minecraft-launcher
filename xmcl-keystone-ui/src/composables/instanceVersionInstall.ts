@@ -1,4 +1,5 @@
 import { runRendererAction, withRendererAction, type RendererActionScope } from '@/rendererAction'
+import { classifyRendererErrorReason } from '@/funnelTelemetry'
 import { isRuntimeServiceError, trackRendererException } from '@/telemetry'
 import { AnyError, getErrorMessage, isDownloadError } from '@/util/error'
 import type { JavaVersion, ResolvedVersion } from '@xmcl/core'
@@ -11,6 +12,13 @@ import { useNotifier } from './notifier'
 import { useService } from './service'
 import { Instance, PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
 import { useInstanceLoading } from './instanceLoading'
+
+export type InstallStepOutcome = 'succeeded' | 'failed' | 'cancelled' | 'skipped' | 'needs-user-input'
+
+export interface InstallStepResult {
+  outcome: InstallStepOutcome
+  reason?: string
+}
 
 export interface InstanceInstallInstruction extends InstallIssue {
   instance: string
@@ -289,11 +297,11 @@ export function useInstanceVersionInstallInstruction(
   async function handleInstallInstruction(
     instruction: InstanceInstallInstruction,
     parentAction?: RendererActionScope,
-  ) {
+  ): Promise<InstallStepResult> {
     return runRendererAction(
       parentAction,
       'user_action.instance.install',
-      async (action) => {
+      async (action): Promise<InstallStepResult> => {
         const commit = (version: string) => {
           // due to the async, we need to check if the instance is still proper to edit
           const old = instruction.runtime
@@ -331,8 +339,14 @@ export function useInstanceVersionInstallInstruction(
           if (instruction.assetsIndex) {
             refreshResolvedVersion()
           }
+          return { outcome: 'succeeded' }
         } catch (e) {
-          action.fail(e)
+          const reason = classifyRendererErrorReason(e)
+          if (reason === 'cancelled') {
+            action.cancel('user-abort')
+          } else {
+            action.fail(e)
+          }
           const err = e as Error
           const code =
             typeof e === 'object' && e && 'code' in e && typeof e.code === 'string'
@@ -399,6 +413,10 @@ export function useInstanceVersionInstallInstruction(
               level: 'error',
             })
           }
+          return {
+            outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+            reason,
+          }
         }
       },
       {
@@ -413,10 +431,13 @@ export function useInstanceVersionInstallInstruction(
     return fixingInstance.value[path] === true
   }
 
-  async function fix(instancePath = path.value, parentAction?: RendererActionScope) {
+  async function fix(
+    instancePath = path.value,
+    parentAction?: RendererActionScope,
+  ): Promise<InstallStepResult> {
     const inst = instruction.value
     if (!inst || inst.instance !== instancePath) {
-      return
+      return { outcome: 'skipped', reason: 'not-ready' }
     }
     // await refreshResolvedVersion()
     const last = resolvedVersion.value
@@ -426,18 +447,31 @@ export function useInstanceVersionInstallInstruction(
       [inst.instance]: true,
     }
     try {
-      await runRendererAction(
+      return await runRendererAction(
         parentAction,
         'user_action.instance.repair',
-        async (action) => {
+        async (action): Promise<InstallStepResult> => {
+          let result: InstallStepResult = { outcome: 'succeeded' }
           await lock
-            .runExclusive(() => handleInstallInstruction(inst, action))
+            .runExclusive(async () => {
+              result = await handleInstallInstruction(inst, action)
+            })
             .catch((error) => {
-              action.fail(error)
+              const reason = classifyRendererErrorReason(error)
+              if (reason === 'cancelled') {
+                action.cancel('user-abort')
+              } else {
+                action.fail(error)
+              }
+              result = {
+                outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+                reason,
+              }
             })
           if (last === resolvedVersion.value) {
             await update(last, javas.value, action)
           }
+          return result
         },
         {
           'loader.type': getLoaderType(inst.runtime),

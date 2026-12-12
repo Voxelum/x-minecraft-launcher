@@ -1,18 +1,38 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as vue from 'vue'
 
-const h = vi.hoisted(() => ({
-  refreshUser: vi.fn(), launch: vi.fn(), kill: vi.fn(), getGameProcess: vi.fn(), getGameProcesses: vi.fn(),
-  auth: vi.fn(), permission: vi.fn(), generate: vi.fn(), getJavaState: vi.fn(),
-  refreshLocalJava: vi.fn(), installJava: vi.fn(), getJavaRuntimes: vi.fn(),
-  removeJava: vi.fn(), migrateJavaReferences: vi.fn(),
-  setJavaSettings: vi.fn(), flushJavaUpdate: vi.fn(), completeJavaReplacement: vi.fn(),
-  getGameDataDirectory: vi.fn(),
-  findJavaRuntimeUpdate: vi.fn(), promptJavaUpdate: vi.fn(),
-}))
+const h = vi.hoisted(() => {
+  const launchListeners = new Map<string, Set<(...args: any[]) => void>>()
+  return {
+    launchListeners,
+    refreshUser: vi.fn(), launch: vi.fn(), kill: vi.fn(), getGameProcess: vi.fn(), getGameProcesses: vi.fn(),
+    auth: vi.fn(), permission: vi.fn(), generate: vi.fn(), getJavaState: vi.fn(),
+    refreshLocalJava: vi.fn(), installJava: vi.fn(), getJavaRuntimes: vi.fn(),
+    removeJava: vi.fn(), migrateJavaReferences: vi.fn(),
+    setJavaSettings: vi.fn(), flushJavaUpdate: vi.fn(), completeJavaReplacement: vi.fn(),
+    getGameDataDirectory: vi.fn(),
+    findJavaRuntimeUpdate: vi.fn(), promptJavaUpdate: vi.fn(),
+    emit: (event: string, payload: any) => {
+      for (const fn of Array.from(launchListeners.get(event) ?? [])) fn(payload)
+    },
+  }
+})
 vi.mock('@/composables', () => ({ useService: (key: string) => ({
   user: { refreshUser: h.refreshUser },
-  launch: { launch: h.launch, kill: h.kill, on: vi.fn(), removeListener: vi.fn(), getGameProcess: h.getGameProcess, getGameProcesses: h.getGameProcesses },
+  launch: {
+    launch: h.launch,
+    kill: h.kill,
+    on: vi.fn((event: string, fn: (...args: any[]) => void) => {
+      const set = h.launchListeners.get(event) ?? new Set()
+      set.add(fn)
+      h.launchListeners.set(event, set)
+    }),
+    removeListener: vi.fn((event: string, fn: (...args: any[]) => void) => {
+      h.launchListeners.get(event)?.delete(fn)
+    }),
+    getGameProcess: h.getGameProcess,
+    getGameProcesses: h.getGameProcesses,
+  },
   bedrock: { launch: vi.fn() }, auth: { getOrInstallAuthlibInjector: h.auth },
   java: { getJavaState: h.getJavaState, refreshLocalJava: h.refreshLocalJava, removeJava: h.removeJava, migrateJavaReferences: h.migrateJavaReferences, setJavaSettings: h.setJavaSettings, flushJavaUpdate: h.flushJavaUpdate, completeJavaReplacement: h.completeJavaReplacement },
   install: { getJavaRuntimes: h.getJavaRuntimes, install: h.installJava },
@@ -37,6 +57,8 @@ vi.mock('./javaUpdate', () => ({
 }))
 vi.mock('swrv', () => ({ default: () => ({ data: vue.ref([]), mutate: vi.fn() }) }))
 import { useInstanceLaunch } from './instanceLaunch'
+import { setFunnelTelemetryEnabled } from '@/funnelTelemetry'
+import { setRendererActionEnabled } from '@/rendererAction'
 
 function deferred<T>() {
   let resolve!: (value: T) => void
@@ -53,6 +75,9 @@ function setup(mods: any[] = [], selectedJava?: string) {
 describe('real instance launch lifecycle', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    h.launchListeners.clear()
+    setFunnelTelemetryEnabled(true)
+    setRendererActionEnabled(true)
     vi.stubGlobal('rendererTelemetry', { startAction: vi.fn().mockResolvedValue(undefined) })
     for (const name of ['ref', 'computed', 'shallowRef', 'markRaw', 'watch'] as const) vi.stubGlobal(name, vue[name])
     vi.stubGlobal('windowController', { queryAudioPermission: h.permission })
@@ -198,7 +223,11 @@ describe('real instance launch lifecycle', () => {
     refresh.reject(new Error('late refresh failure')); await flush()
     expect(api.error.value).toBeUndefined()
     expect(console.error).not.toHaveBeenCalled()
-    expect(telemetry.endAction).toHaveBeenCalledWith({ id: 'action', outcome: 'success' })
+    expect(telemetry.endAction).toHaveBeenCalledWith({
+      id: 'action',
+      outcome: 'cancelled',
+      attributes: { reason: 'user-abort' },
+    })
   })
   it('still rejects genuine launch failures and records the error', async () => {
     const failure = new Error('launch failed')
@@ -708,5 +737,109 @@ describe('real instance launch lifecycle', () => {
     expect(api.error.value).toBeUndefined()
     expect(api.launchingStatus.value).toBe('refreshing-user')
     refresh.resolve({ id: 'user' }); await second
+  })
+  it('captures fast minecraft-window-ready before launch() resolves and ignores later exit as early failure', async () => {
+    const trackEvent = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('rendererTelemetry', {
+      startAction: vi.fn().mockResolvedValue({ id: 'act', traceparent: '00-0123456789abcdef0123456789abcdef-0123456789abcdef-01' }),
+      endAction: vi.fn().mockResolvedValue(true),
+      trackEvent,
+    })
+    h.generate.mockImplementationOnce(async (_inst: any, _user: any, _ver: any, ctx: any) => ({
+      java: 'java',
+      skipAssetsCheck: true,
+      operationId: ctx.operationId,
+    }))
+    const pidDeferred = deferred<number>()
+    h.launch.mockImplementationOnce(async (opts: any) => {
+      // Emit start and window-ready BEFORE launch() even resolves!
+      h.emit('minecraft-start', { pid: 77, launchId: 'launch-fast', operationId: opts.operationId })
+      h.emit('minecraft-window-ready', { pid: 77, launchId: 'launch-fast' })
+      return pidDeferred.promise
+    })
+    const api = setup()
+    const flowCtx = {
+      funnel: 'market_modpack' as const,
+      flowId: 'fedcba9876543210fedcba9876543210',
+      source: 'modrinth',
+    }
+    const pending = api.launch('client', undefined, undefined, flowCtx)
+    await flush()
+    pidDeferred.resolve(77)
+    await pending
+    // Later normal exit after window was already ready must NOT emit window_ready failed
+    h.emit('minecraft-exit', { pid: 77, launchId: 'launch-fast', code: 0 })
+
+    const windowReadyEvents = trackEvent.mock.calls
+      .map((c) => c[0])
+      .filter((e) => e.name === 'funnel-step' && e.properties?.step === 'window_ready')
+    expect(windowReadyEvents).toHaveLength(1)
+    expect(windowReadyEvents[0].properties).toMatchObject({
+      funnel: 'market_modpack',
+      flowId: 'fedcba9876543210fedcba9876543210',
+      outcome: 'succeeded',
+    })
+  })
+  it('rejects conflicting launchId/operationId on PID reuse and invalidates pending correlations on telemetry disable', async () => {
+    const trackEvent = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('rendererTelemetry', {
+      startAction: vi.fn().mockResolvedValue({ id: 'act', traceparent: '00-0123456789abcdef0123456789abcdef-0123456789abcdef-01' }),
+      endAction: vi.fn().mockResolvedValue(true),
+      trackEvent,
+    })
+    h.generate.mockImplementation(async (_inst: any, _user: any, _ver: any, ctx: any) => ({
+      java: 'java',
+      skipAssetsCheck: true,
+      operationId: ctx.operationId,
+    }))
+    h.launch.mockImplementationOnce(async (opts: any) => {
+      h.emit('minecraft-start', { pid: 88, launchId: 'launch-new', operationId: opts.operationId })
+      return 88
+    })
+    const api = setup()
+    const newFlow = {
+      funnel: 'direct_play' as const,
+      flowId: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+      source: 'direct',
+    }
+    await api.launch('client', undefined, undefined, newFlow)
+
+    // Stale exit reusing pid 88 with a DIFFERENT launchId/operationId must NOT settle the new flow!
+    h.emit('minecraft-exit', {
+      pid: 88,
+      launchId: 'launch-old-reused-pid',
+      operationId: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+      code: 1,
+    })
+    // Now real window-ready for launch-new arrives and succeeds
+    h.emit('minecraft-window-ready', { pid: 88, launchId: 'launch-new' })
+
+    const windowReadyEvents = trackEvent.mock.calls
+      .map((c) => c[0])
+      .filter((e) => e.name === 'funnel-step' && e.properties?.step === 'window_ready')
+    expect(windowReadyEvents).toHaveLength(1)
+    expect(windowReadyEvents[0].properties).toMatchObject({
+      flowId: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+      outcome: 'succeeded',
+    })
+
+    // Disabling and re-enabling telemetry must NOT revive a pre-disable launch correlation
+    trackEvent.mockClear()
+    h.launch.mockImplementationOnce(async (opts: any) => {
+      h.emit('minecraft-start', { pid: 99, launchId: 'launch-before-disable', operationId: opts.operationId })
+      return 99
+    })
+    await api.launch('client', undefined, undefined, {
+      funnel: 'local_modpack',
+      flowId: 'cccccccccccccccccccccccccccccccc',
+      source: 'drop',
+    })
+    setFunnelTelemetryEnabled(false)
+    setFunnelTelemetryEnabled(true)
+    h.emit('minecraft-window-ready', { pid: 99, launchId: 'launch-before-disable' })
+    const revived = trackEvent.mock.calls
+      .map((c) => c[0])
+      .filter((e) => e.name === 'funnel-step' && e.properties?.step === 'window_ready')
+    expect(revived).toHaveLength(0)
   })
 })

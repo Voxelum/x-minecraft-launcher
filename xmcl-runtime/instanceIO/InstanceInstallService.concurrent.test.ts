@@ -75,6 +75,7 @@ describe('InstanceInstallService concurrent diff installs', () => {
     const app = {
       appDataPath: root,
       minecraftDataPath: root,
+      emit: vi.fn(),
       controller: { broadcast: vi.fn() },
       getLogger: () => logger,
       platform: { os: 'windows' },

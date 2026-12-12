@@ -9,20 +9,32 @@ export function useTelemetryTrack(settings: Ref<SharedState<Settings> | undefine
   watch(
     settings,
     (s, _, onCleanup) => {
-      if (!s) return
-      setRendererTelemetryEnabled(!s.disableTelemetry)
-      const onDisableTelemetrySet = (v: boolean) => {
-        setRendererTelemetryEnabled(!v)
+      if (!s) {
+        setRendererTelemetryEnabled(false)
+        return
       }
-      s.subscribe('disableTelemetrySet', onDisableTelemetrySet)
-      onCleanup(() => s.unsubscribe('disableTelemetrySet', onDisableTelemetrySet))
+      const syncEnabled = () => {
+        setRendererTelemetryEnabled(!s.disableTelemetry)
+      }
+      syncEnabled()
+      s.subscribe('disableTelemetrySet', syncEnabled)
+      s.subscribe('config', syncEnabled)
+      onCleanup(() => {
+        s.unsubscribe('disableTelemetrySet', syncEnabled)
+        s.unsubscribe('config', syncEnabled)
+      })
     },
     { immediate: true },
   )
 
-  uiJourney.recordRoute(router.currentRoute.value.path)
+  const isSetupBootstrap = () =>
+    typeof location !== 'undefined' && location.search.includes('bootstrap')
+  const recordCurrentRoute = (path: string) => {
+    uiJourney.recordRoute(isSetupBootstrap() && path === '/' ? '/setup' : path)
+  }
+  recordCurrentRoute(router.currentRoute.value.path)
   const removeAfterEach = router.afterEach((to) => {
-    uiJourney.recordRoute(to.path)
+    recordCurrentRoute(to.path)
   })
   const onBeforeUnload = () => {
     void uiJourney.flush('beforeunload')

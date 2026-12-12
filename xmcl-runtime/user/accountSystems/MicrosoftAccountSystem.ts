@@ -248,7 +248,7 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       }
       this.logger.error(Object.assign(error, { scenario: 'loginMicrosoft' }))
     }
-    const { result, extra } = await this.oauthClient.authenticate(microsoftEmailAddress, MICROSOFT_XBOX_LAUNCHER_SCOPES, {
+    const { result, extra, attemptId } = await this.oauthClient.authenticate(microsoftEmailAddress, MICROSOFT_XBOX_LAUNCHER_SCOPES, {
       code: oauthCode,
       // XMCL identity binding verifies the stable subject through Microsoft
       // Graph. Keep its consent/token in the same MSAL cache as the launcher
@@ -283,6 +283,14 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
           : (reason === 'CHILD_ACCOUNT' || reason === 'ADULT_VERIFICATION_REQUIRED' || reason === 'BANNED')
               ? 'BAD_AGE'
               : undefined
+      this.app.emit('microsoft-auth-telemetry', {
+        name: 'microsoft-auth-xbox-failed',
+        properties: {
+          ...(attemptId ? { authAttemptId: attemptId } : {}),
+          reason: reason ?? legacyReason ?? 'unknown',
+          xErrKnown: Boolean(reason),
+        },
+      })
       throw new UserException({
         type: 'userExchangeXboxTokenFailed',
         reason: reason ?? legacyReason,
@@ -294,6 +302,13 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
 
     const aquireAccessToken = async (xstsResponse: XBoxResponse) => {
       if (isBadXstsResponse(xstsResponse)) {
+        this.app.emit('microsoft-auth-telemetry', {
+          name: 'microsoft-auth-xbox-failed',
+          properties: {
+            ...(attemptId ? { authAttemptId: attemptId } : {}),
+            reason: 'BAD_XSTS',
+          },
+        })
         throw new UserException({ type: 'userExchangeXboxTokenFailed', reason: 'BAD_XSTS' }, 'Invalid XSTS response ' + JSON.stringify(xstsResponse))
       }
 
@@ -302,6 +317,16 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
       const mcResponse = await this.authenticator.loginMinecraftWithXBox(xstsResponse.DisplayClaims.xui[0].uhs, xstsResponse.Token, signal).catch((e) => {
         logError(e)
         if (e instanceof MicrosoftMinecraftXboxLoginError) {
+          const suspended = isAccountSuspendedError(e)
+          this.app.emit('microsoft-auth-telemetry', {
+            name: 'microsoft-auth-mc-token-failed',
+            properties: {
+              ...(attemptId ? { authAttemptId: attemptId } : {}),
+              status: e.status,
+              retryable: Boolean(e.retryable),
+              reason: suspended ? 'ACCOUNT_SUSPENDED' : 'http_error',
+            },
+          })
           // Truncate the raw body so it stays useful in UI tooltips but
           // doesn't blow up the exception payload.
           const truncatedBody = typeof e.body === 'string' ? e.body.slice(0, 512) : undefined
@@ -311,9 +336,16 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
             statusBody: truncatedBody,
             retryable: e.retryable,
             retryAfter: e.retryAfter,
-            reason: isAccountSuspendedError(e) ? 'ACCOUNT_SUSPENDED' : undefined,
+            reason: suspended ? 'ACCOUNT_SUSPENDED' : undefined,
           }, `Failed to login Minecraft with Xbox (HTTP ${e.status})`, { cause: e })
         }
+        this.app.emit('microsoft-auth-telemetry', {
+          name: 'microsoft-auth-mc-token-failed',
+          properties: {
+            ...(attemptId ? { authAttemptId: attemptId } : {}),
+            reason: 'unknown',
+          },
+        })
         throw new UserException({ type: 'userLoginMinecraftByXboxFailed' }, 'Failed to login Minecraft with Xbox', { cause: e })
       })
       this.logger.log('Successfully login Minecraft with Xbox')
@@ -335,6 +367,7 @@ export class MicrosoftAccountSystem implements UserAccountSystem {
         this.app.emit('microsoft-auth-telemetry', {
           name: 'microsoft-auth-profile-failed',
           properties: {
+            ...(attemptId ? { authAttemptId: attemptId } : {}),
             ownGame,
             errorType: e instanceof MojangError ? (e.name || 'MojangError') : 'Unknown',
             errorCode: e instanceof MojangError ? String((e as any).error || 'unknown') : 'unknown',

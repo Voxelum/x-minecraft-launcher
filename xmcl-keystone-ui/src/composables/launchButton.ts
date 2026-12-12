@@ -18,6 +18,39 @@ import { TaskState, BedrockServiceKey } from '@xmcl/runtime-api'
 import { useService } from './service'
 import { useTask } from './task'
 import { withRendererAction, type RendererActionScope } from '@/rendererAction'
+import { LaunchMenuItemIssue } from './instanceLaunchMenuItems'
+import {
+  classifyRendererErrorReason,
+  createFunnelContext,
+  getInstanceFunnelFlow,
+  trackFunnelStep,
+  trackRendererTelemetryEvent,
+  type FunnelContext,
+} from '@/funnelTelemetry'
+
+export interface LaunchPreflightContext {
+  instancePath: string
+  isPlayAction: boolean
+  funnelContext?: FunnelContext
+}
+
+function serializeLaunchIssues(flags: number): string {
+  const names: string[] = []
+  if (flags & LaunchMenuItemIssue.MissingVersion) names.push('missing-version')
+  if (flags & LaunchMenuItemIssue.MissingJava) names.push('missing-java')
+  if (flags & LaunchMenuItemIssue.BadProfile) names.push('bad-profile')
+  if (flags & LaunchMenuItemIssue.CorruptedJar) names.push('corrupted-jar')
+  if (flags & LaunchMenuItemIssue.CorruptedLibraries) names.push('corrupted-libraries')
+  if (flags & LaunchMenuItemIssue.MissingLibraries) names.push('missing-libraries')
+  if (flags & LaunchMenuItemIssue.CorruptedAssets) names.push('corrupted-assets')
+  if (flags & LaunchMenuItemIssue.CorruptedAssetsIndex) names.push('corrupted-assets-index')
+  if (flags & LaunchMenuItemIssue.BadForge) names.push('bad-forge')
+  if (flags & LaunchMenuItemIssue.BadOptifine) names.push('bad-optifine')
+  if (flags & LaunchMenuItemIssue.UnzipFileNotFound) names.push('unzip-file-not-found')
+  if (flags & LaunchMenuItemIssue.PendingFiles) names.push('pending-files')
+  if (flags & LaunchMenuItemIssue.UnresolvedFiles) names.push('unresolved-files')
+  return names.join(',') || 'none'
+}
 
 export interface LaunchMenuItem {
   title: string
@@ -169,6 +202,56 @@ export function useLaunchButton() {
     )
   })
 
+  async function performClientLaunch(
+    instancePath: string,
+    action?: RendererActionScope,
+    funnelContext?: FunnelContext,
+  ) {
+    const fileFix = await fixInstanceFileIssue(instancePath, action)
+    if (path.value !== instancePath) {
+      action?.cancel('instance-switched')
+      return
+    }
+    const flow = funnelContext ?? getInstanceFunnelFlow(instancePath)
+    if (fileFix.outcome === 'failed' || fileFix.outcome === 'cancelled') {
+      if (fileFix.outcome === 'cancelled') action?.cancel('user-abort')
+      else action?.fail(new Error(fileFix.reason ?? 'install-failed'))
+      void trackFunnelStep({
+        funnel: flow?.funnel ?? 'direct_play',
+        step: 'launch_preflight',
+        outcome: fileFix.outcome,
+        flowId: flow?.flowId,
+        source: flow?.source,
+        reason: fileFix.reason ?? 'install-failed',
+      })
+      return
+    }
+    if (javaIssue.value) {
+      action?.cancel(`java-${javaIssue.value}`)
+      void trackRendererTelemetryEvent('launch-blocked', {
+        reason: `java-${javaIssue.value}`,
+        choice: 'shown',
+        ...(flow ? { funnel: flow.funnel, flowId: flow.flowId } : {}),
+      })
+      void trackFunnelStep({
+        funnel: flow?.funnel ?? 'direct_play',
+        step: 'launch_preflight',
+        outcome: 'blocked',
+        flowId: flow?.flowId,
+        source: flow?.source,
+        reason: `java-${javaIssue.value}`,
+      })
+      showLaunchStatusDialog({
+        javaIssue: javaIssue.value,
+        funnelContext: flow,
+        instancePath,
+      })
+    } else {
+      await launch('client', undefined, action, flow)
+      showLaunchStatusDialog()
+    }
+  }
+
   const launchButtonFacade = shallowRef<{
     text: string
     color: string
@@ -177,22 +260,17 @@ export function useLaunchButton() {
     right?: boolean
     menu?: LaunchMenuItem[]
     actionName?: string
-    onClick: (instancePath: string, action?: RendererActionScope) => void | Promise<void>
+    onClick: (
+      instancePath: string,
+      action?: RendererActionScope,
+      funnelContext?: FunnelContext,
+    ) => void | Promise<void>
   }>({
     text: t('launch.launch'),
     color: 'primary',
     leftIcon: 'play_arrow',
     actionName: 'user_action.minecraft.launch',
-    onClick: async (instancePath, action) => {
-      await fixInstanceFileIssue(instancePath, action)
-      if (path.value !== instancePath) return
-      if (javaIssue.value) {
-        showLaunchStatusDialog({ javaIssue: javaIssue.value })
-      } else {
-        await launch('client', undefined, action)
-        showLaunchStatusDialog()
-      }
-    },
+    onClick: performClientLaunch,
   })
 
   watch(
@@ -277,8 +355,8 @@ export function useLaunchButton() {
             color: 'primary',
             leftIcon: 'play_arrow',
             actionName: 'user_action.minecraft.launch',
-            onClick: async (_, action) => {
-              await launch('client', undefined, action)
+            onClick: async (_, action, funnelContext) => {
+              await launch('client', undefined, action, funnelContext)
             },
           }
         }
@@ -309,16 +387,7 @@ export function useLaunchButton() {
             color: !javaIssue.value ? 'primary' : 'primary darken-1',
             leftIcon: 'play_arrow',
             actionName: 'user_action.minecraft.launch',
-            onClick: async (instancePath, action) => {
-              await fixInstanceFileIssue(instancePath, action)
-              if (path.value !== instancePath) return
-              if (javaIssue.value) {
-                showLaunchStatusDialog({ javaIssue: javaIssue.value })
-              } else {
-                await launch('client', undefined, action)
-                showLaunchStatusDialog()
-              }
-            },
+            onClick: performClientLaunch,
           }
         } else {
           launchButtonFacade.value = {
@@ -333,6 +402,7 @@ export function useLaunchButton() {
           }
         }
       } else if (issues) {
+        const currentIssues = issues
         launchButtonFacade.value = {
           icon: 'get_app',
           text: t('shared.install'),
@@ -340,10 +410,65 @@ export function useLaunchButton() {
           menu: launchMenuItems.value.filter((i) => !i.noDisplay),
           actionName: 'user_action.instance.repair',
           onClick: async (instancePath, action) => {
-            await Promise.allSettled([
+            const existingFlow = getInstanceFunnelFlow(instancePath)
+            const issueList = serializeLaunchIssues(currentIssues)
+            const startedAt = Date.now()
+            void trackRendererTelemetryEvent('launch-blocked', {
+              reason: 'install-issues',
+              issues: issueList,
+              ...(existingFlow ? { funnel: existingFlow.funnel, flowId: existingFlow.flowId } : {}),
+            })
+            void trackFunnelStep({
+              funnel: existingFlow?.funnel ?? 'direct_play',
+              step: 'install_version',
+              outcome: 'started',
+              flowId: existingFlow?.flowId,
+              source: existingFlow?.source ?? 'home-button',
+              minecraft: instance.value.runtime.minecraft,
+              extra: { issues: issueList },
+            })
+            const results = await Promise.allSettled([
               fixVersionIssues(instancePath, action),
               fixInstanceFileIssue(instancePath, action),
             ])
+            const rejected = results.find((r) => r.status === 'rejected') as PromiseRejectedResult | undefined
+            const resolvedOutcomes = results
+              .filter((r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof fixVersionIssues>>> => r.status === 'fulfilled')
+              .map((r) => r.value)
+            const failedOutcome = resolvedOutcomes.find((o) => o.outcome === 'failed')
+            const cancelledOutcome = resolvedOutcomes.find((o) => o.outcome === 'cancelled')
+            const needsInputOutcome = resolvedOutcomes.find((o) => o.outcome === 'needs-user-input')
+            const allSkipped = resolvedOutcomes.length > 0 && resolvedOutcomes.every((o) => o.outcome === 'skipped')
+
+            let outcome: 'succeeded' | 'failed' | 'cancelled' | 'blocked' | 'skipped' = 'succeeded'
+            let reason: string | undefined
+            if (rejected) {
+              reason = classifyRendererErrorReason(rejected.reason)
+              outcome = reason === 'cancelled' ? 'cancelled' : 'failed'
+            } else if (failedOutcome) {
+              outcome = 'failed'
+              reason = failedOutcome.reason ?? 'install-failed'
+            } else if (cancelledOutcome) {
+              outcome = 'cancelled'
+              reason = cancelledOutcome.reason ?? 'cancelled'
+            } else if (needsInputOutcome) {
+              outcome = 'blocked'
+              reason = needsInputOutcome.reason ?? 'needs-user-input'
+            } else if (allSkipped) {
+              outcome = 'skipped'
+              reason = 'not-ready'
+            }
+            void trackFunnelStep({
+              funnel: existingFlow?.funnel ?? 'direct_play',
+              step: 'install_version',
+              outcome,
+              flowId: existingFlow?.flowId,
+              source: existingFlow?.source ?? 'home-button',
+              minecraft: instance.value.runtime.minecraft,
+              durationMs: Date.now() - startedAt,
+              reason,
+              extra: { issues: issueList },
+            })
           },
         }
       } else {
@@ -352,16 +477,7 @@ export function useLaunchButton() {
           color: !javaIssue.value ? 'primary' : 'primary darken-1',
           leftIcon: 'play_arrow',
           actionName: 'user_action.minecraft.launch',
-          onClick: async (instancePath, action) => {
-            await fixInstanceFileIssue(instancePath, action)
-            if (path.value !== instancePath) return
-            if (javaIssue.value) {
-              showLaunchStatusDialog({ javaIssue: javaIssue.value })
-            } else {
-              await launch('client', undefined, action)
-              showLaunchStatusDialog()
-            }
-          },
+          onClick: performClientLaunch,
         }
       }
     },
@@ -393,8 +509,8 @@ export function useLaunchButton() {
     transition.value ? [] : launchButtonFacade.value.menu || [],
   )
 
-  const listeners = new Set<() => void | Promise<void>>()
-  function usePreclickListener(listener: () => void) {
+  const listeners = new Set<(context?: LaunchPreflightContext) => void | Promise<void>>()
+  function usePreclickListener(listener: (context?: LaunchPreflightContext) => void | Promise<void>) {
     listeners.add(listener)
     onBeforeUnmount(() => {
       listeners.delete(listener)
@@ -416,17 +532,32 @@ export function useLaunchButton() {
     if ((loading.value || transition.value) && !launching.value) return
     const instancePath = path.value
     if (!instancePath) return
-    if (!await runLaunchButtonPreflight(launching.value && !hasTaskRunning.value, abort, listeners)) return
-    if (path.value !== instancePath) return
     const facade = launchButtonFacade.value
-    if (facade.actionName) {
+    // Allocate a correlated direct_play flow BEFORE preflight only for an actual play action
+    // so unauthenticated / Java warnings share the exact same flowId as launch_start.
+    const isPlayAction =
+      facade.actionName === 'user_action.minecraft.launch' &&
+      !(launching.value && !hasTaskRunning.value)
+    const preflightFunnel = isPlayAction
+      ? (getInstanceFunnelFlow(instancePath) ??
+          createFunnelContext('direct_play', instance.value.upstream?.type ?? 'direct'))
+      : undefined
+    const preflightContext: LaunchPreflightContext = {
+      instancePath,
+      isPlayAction,
+      funnelContext: preflightFunnel,
+    }
+    if (!await runLaunchButtonPreflight(launching.value && !hasTaskRunning.value, abort, listeners, preflightContext)) return
+    if (path.value !== instancePath) return
+    const activeFacade = launchButtonFacade.value
+    if (activeFacade.actionName) {
       await withRendererAction(
-        facade.actionName,
-        (action) => Promise.resolve(facade.onClick(instancePath, action)),
+        activeFacade.actionName,
+        (action) => Promise.resolve(activeFacade.onClick(instancePath, action, preflightFunnel)),
         { 'instance.edition': instance.value.edition },
       )
     } else {
-      await facade.onClick(instancePath)
+      await activeFacade.onClick(instancePath, undefined, preflightFunnel)
     }
   }
 

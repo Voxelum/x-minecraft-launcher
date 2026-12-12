@@ -67,16 +67,21 @@ export function useInstanceFiles(instancePath: Ref<string>) {
   }
 
   const resumingInstall = shallowRef({} as Record<string, boolean>)
+  const inFlightResume = new Map<
+    string,
+    Promise<{ outcome: 'succeeded' } | { outcome: 'failed'; reason: string }>
+  >()
 
   async function resumeInstall(
     instancePath: string,
     bypass?: InstanceFile[],
     parentAction?: RendererActionScope,
-  ) {
-    if (resumingInstall.value[instancePath]) {
-      return
+  ): Promise<{ outcome: 'succeeded' } | { outcome: 'failed'; reason: string }> {
+    const existing = inFlightResume.get(instancePath)
+    if (existing) {
+      return existing
     }
-    return runRendererAction(parentAction, 'user_action.instance.repair', async (action) => {
+    const promise = runRendererAction(parentAction, 'user_action.instance.repair', async (action) => {
       resumingInstall.value = { ...resumingInstall.value, [instancePath]: true }
       const errors = await action
         .run(() => resumeInstanceInstall(instancePath, bypass))
@@ -101,9 +106,18 @@ export function useInstanceFiles(instancePath: Ref<string>) {
         }
         if (errors.length > 0) {
           action.fail(new Error(`Instance repair completed with ${errors.length} file errors`))
+          const reason = checksumErrors.length > 0 ? 'checksum' : 'modpack-invalid'
+          return { outcome: 'failed' as const, reason }
         }
       }
+      return { outcome: 'succeeded' as const }
+    }).finally(() => {
+      if (inFlightResume.get(instancePath) === promise) {
+        inFlightResume.delete(instancePath)
+      }
     })
+    inFlightResume.set(instancePath, promise)
+    return promise
   }
 
   function resetChecksumError() {

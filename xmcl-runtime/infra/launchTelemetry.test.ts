@@ -28,6 +28,17 @@ describe('launch telemetry', () => {
       hasServerTarget: true,
       hasPreExecuteCommand: true,
     })
+
+    // Non-standard side or upstreamType values cannot pass raw paths through
+    const hostile = getMinecraftStartTelemetry({
+      side: 'C:\\Users\\alice\\secret' as any,
+      upstreamType: 'https://private.example.com/?token=secret',
+      minecraft: '1.21.4',
+    })
+    expect(hostile.side).toBe('client')
+    expect(hostile.upstreamType).toBe('other')
+    expect(JSON.stringify(hostile)).not.toContain('alice')
+    expect(JSON.stringify(hostile)).not.toContain('secret')
   })
 
   it('infers mod loader from resolved version id when explicit loader fields are absent', () => {
@@ -52,6 +63,8 @@ describe('launch telemetry', () => {
   })
 
   it('classifies launch auth type without leaking account identifiers or custom URLs', () => {
+    expect(classifyLaunchAuthType({ authority: 'x://microsoft' })).toBe('microsoft')
+    expect(classifyLaunchAuthType({ authority: 'x://microsoft', isDemo: true })).toBe('microsoft-demo')
     expect(classifyLaunchAuthType({ authority: 'https://api.minecraftservices.com' })).toBe('microsoft')
     expect(classifyLaunchAuthType({ authority: 'https://api.minecraftservices.com', isDemo: true })).toBe('microsoft-demo')
     expect(classifyLaunchAuthType({ authority: 'offline' })).toBe('offline')

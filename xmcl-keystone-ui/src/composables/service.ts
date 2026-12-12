@@ -41,11 +41,13 @@ export function getDefaultRendererActionName(service: string, method: string, pa
   }
   if (service === 'InstanceInstallService') {
     if (method === 'resumeInstanceInstall') return 'user_action.instance.repair'
-    if (method === 'installInstanceFiles') return 'user_action.instance.install'
+    if (method === 'installInstanceFiles' || method === 'applyInstanceInstallManifest') {
+      return 'user_action.instance.install'
+    }
   }
   if (
     service === 'ModpackService' &&
-    (method === 'installModapckFromMarket' || method === 'importModpack')
+    (method === 'installModapckFromMarket' || method === 'importModpack' || method === 'openModpack')
   ) {
     return 'user_action.modpack.install'
   }
@@ -102,6 +104,9 @@ export function getDefaultRendererActionName(service: string, method: string, pa
     if (method === 'uninstall') return 'user_action.resource.remove'
     if (method === 'enable') return 'user_action.resource.enable'
     if (method === 'disable') return 'user_action.resource.disable'
+  }
+  if (service === 'InstanceSavesService' && method === 'installFromMarket') {
+    return 'user_action.resource.install'
   }
   if (service === 'ModpackService') {
     if (method === 'exportModpack') return 'user_action.modpack.export'

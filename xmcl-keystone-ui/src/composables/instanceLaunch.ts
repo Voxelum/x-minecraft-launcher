@@ -34,6 +34,18 @@ import {
   runRendererAction,
   type RendererActionScope,
 } from '@/rendererAction'
+import {
+  classifyRendererErrorReason,
+  clearInstanceFunnelFlow,
+  createFunnelFlowId,
+  getInstanceFunnelFlow,
+  isFunnelTelemetryEnabled,
+  onFunnelTelemetryDisabled,
+  trackFunnelStep,
+  trackRendererTelemetryEvent,
+  type CriticalFunnelName,
+  type FunnelContext,
+} from '@/funnelTelemetry'
 
 class LaunchStageCancelled extends Error {
   constructor() {
@@ -154,15 +166,140 @@ export function useInstanceLaunch(
     return data.value?.every((p) => p.ready)
   })
 
-  on('minecraft-window-ready', ({ pid }) => {
+  interface ActiveLaunchFunnel {
+    operationId: string
+    launchId?: string
+    pid?: number
+    funnel: CriticalFunnelName
+    flowId: string
+    source: string
+    instancePath: string
+    startedAt: number
+    settled: boolean
+  }
+  const activeLaunchFunnelsByOp = new Map<string, ActiveLaunchFunnel>()
+  const activeLaunchFunnelsByLaunchId = new Map<string, ActiveLaunchFunnel>()
+  const activeLaunchFunnelsByPid = new Map<number, ActiveLaunchFunnel>()
+  const MAX_ACTIVE_LAUNCH_FUNNELS = 32
+
+  const cleanupLaunchFunnel = (entry: ActiveLaunchFunnel) => {
+    activeLaunchFunnelsByOp.delete(entry.operationId)
+    if (entry.launchId && activeLaunchFunnelsByLaunchId.get(entry.launchId) === entry) {
+      activeLaunchFunnelsByLaunchId.delete(entry.launchId)
+    }
+    if (entry.pid !== undefined && activeLaunchFunnelsByPid.get(entry.pid) === entry) {
+      activeLaunchFunnelsByPid.delete(entry.pid)
+    }
+  }
+
+  const invalidateLaunchFunnel = (entry: ActiveLaunchFunnel) => {
+    entry.settled = true
+    cleanupLaunchFunnel(entry)
+  }
+
+  const clearAllLaunchFunnels = () => {
+    for (const entry of Array.from(activeLaunchFunnelsByOp.values())) {
+      entry.settled = true
+    }
+    for (const entry of Array.from(activeLaunchFunnelsByLaunchId.values())) {
+      entry.settled = true
+    }
+    for (const entry of Array.from(activeLaunchFunnelsByPid.values())) {
+      entry.settled = true
+    }
+    activeLaunchFunnelsByOp.clear()
+    activeLaunchFunnelsByLaunchId.clear()
+    activeLaunchFunnelsByPid.clear()
+  }
+
+  const unsubscribeTelemetryDisable = onFunnelTelemetryDisabled(clearAllLaunchFunnels)
+  if (typeof onUnmounted === 'function' && typeof getCurrentInstance === 'function' && getCurrentInstance()) {
+    onUnmounted(() => {
+      unsubscribeTelemetryDisable()
+      clearAllLaunchFunnels()
+    })
+  }
+
+  const pruneActiveLaunchFunnels = () => {
+    while (activeLaunchFunnelsByOp.size > MAX_ACTIVE_LAUNCH_FUNNELS) {
+      const oldest = activeLaunchFunnelsByOp.values().next().value
+      if (!oldest) break
+      invalidateLaunchFunnel(oldest)
+    }
+  }
+
+  const lookupLaunchFunnel = (ids: { launchId?: string; operationId?: string; pid?: number }) => {
+    if (ids.launchId) {
+      const byLaunch = activeLaunchFunnelsByLaunchId.get(ids.launchId)
+      if (byLaunch) {
+        if (ids.operationId && byLaunch.operationId !== ids.operationId) {
+          return undefined
+        }
+        return byLaunch
+      }
+    }
+    if (ids.operationId) {
+      const byOp = activeLaunchFunnelsByOp.get(ids.operationId)
+      if (byOp) {
+        if (ids.launchId && byOp.launchId && byOp.launchId !== ids.launchId) {
+          return undefined
+        }
+        return byOp
+      }
+    }
+    if (ids.pid !== undefined) {
+      const byPid = activeLaunchFunnelsByPid.get(ids.pid)
+      if (!byPid) return undefined
+      // Never settle an entry via PID reuse if explicit launchId or operationId conflicts.
+      if (ids.launchId && byPid.launchId && byPid.launchId !== ids.launchId) {
+        return undefined
+      }
+      if (ids.operationId && byPid.operationId !== ids.operationId) {
+        return undefined
+      }
+      return byPid
+    }
+    return undefined
+  }
+
+  const settleLaunchFunnel = (
+    entry: ActiveLaunchFunnel | undefined,
+    outcome: 'succeeded' | 'failed',
+    reason?: string,
+  ) => {
+    if (!entry || entry.settled) return
+    entry.settled = true
+    cleanupLaunchFunnel(entry)
+    clearInstanceFunnelFlow(entry.instancePath, entry.flowId)
+    void trackFunnelStep({
+      funnel: entry.funnel,
+      step: 'window_ready',
+      outcome,
+      flowId: entry.flowId,
+      source: entry.source,
+      reason,
+      durationMs: Date.now() - entry.startedAt,
+    })
+  }
+
+  on('minecraft-window-ready', ({ pid, launchId }) => {
     const game = data.value?.find((p) => p.pid === pid)
     if (game) {
       game.ready = true
     }
+    settleLaunchFunnel(lookupLaunchFunnel({ launchId, pid }), 'succeeded')
   })
 
-  on('minecraft-exit', ({ pid }) => {
+  on('minecraft-exit', ({ pid, launchId, operationId, code, crashReport }) => {
     data.value = data.value?.filter((p) => p.pid !== pid)
+    const entry = lookupLaunchFunnel({ launchId, operationId, pid })
+    if (entry) {
+      settleLaunchFunnel(
+        entry,
+        'failed',
+        crashReport ? 'early-crash' : `early-exit-${code ?? -1}`,
+      )
+    }
   })
 
   /** Track a cancellable launch stage, allowing Java replacement to finish safely. */
@@ -298,11 +435,35 @@ export function useInstanceLaunch(
     state: LaunchStatusState,
     side: 'client' | 'server',
     overrides?: Partial<LaunchOptions>,
+    explicitFunnelContext?: FunnelContext,
   ) {
     const token = getLaunchToken(user, instancePath)
     const promptGroups = new Map<string, () => void>()
     const joinPromptGroup = (runtime: string) => {
       if (!promptGroups.has(runtime)) promptGroups.set(runtime, joinJavaPromptGroup(runtime))
+    }
+    const existingFlow = explicitFunnelContext ?? getInstanceFunnelFlow(instancePath)
+    const activeFunnel = existingFlow?.funnel ?? 'direct_play'
+    const activeFlowId = existingFlow?.flowId ?? createFunnelFlowId()
+    const activeSource = existingFlow?.source ?? (instance.value.upstream?.type ?? 'direct')
+    const launchStartedAt = Date.now()
+    if (side === 'client') {
+      void trackRendererTelemetryEvent('launch-attempt', {
+        side,
+        edition: instance.value.edition,
+        funnel: activeFunnel,
+        flowId: activeFlowId,
+        operationId,
+      })
+      void trackFunnelStep({
+        funnel: activeFunnel,
+        step: 'launch_start',
+        outcome: 'started',
+        flowId: activeFlowId,
+        source: activeSource,
+        minecraft: instance.value.runtime.minecraft,
+        edition: instance.value.edition,
+      })
     }
     // Bedrock instances are launched through the Microsoft Store UWP package
     // (Windows only). They have no JVM, version or asset pipeline, so bypass
@@ -312,8 +473,57 @@ export function useInstanceLaunch(
         error.value = undefined
         assignStatus(token, 'spawning-process', undefined, state)
         await action.run(() => launchBedrock())
+        if (side === 'client') {
+          clearInstanceFunnelFlow(instancePath, activeFlowId)
+          void trackFunnelStep({
+            funnel: activeFunnel,
+            step: 'launch_start',
+            outcome: 'succeeded',
+            flowId: activeFlowId,
+            source: activeSource,
+            edition: 'bedrock',
+            durationMs: Date.now() - launchStartedAt,
+          })
+        }
       } catch (e) {
-        if (state.aborted) return
+        if (state.aborted) {
+          action.cancel('user-abort')
+          if (side === 'client') {
+            void trackRendererTelemetryEvent('launch-cancelled', {
+              stage: state.status || 'spawning-process',
+              edition: 'bedrock',
+              funnel: activeFunnel,
+              flowId: activeFlowId,
+              operationId,
+            }, {
+              durationMs: Date.now() - launchStartedAt,
+            })
+            void trackFunnelStep({
+              funnel: activeFunnel,
+              step: 'launch_start',
+              outcome: 'cancelled',
+              flowId: activeFlowId,
+              source: activeSource,
+              edition: 'bedrock',
+              reason: state.status || 'spawning-process',
+              durationMs: Date.now() - launchStartedAt,
+            })
+          }
+          return
+        }
+        if (side === 'client') {
+          const reason = classifyRendererErrorReason(e)
+          void trackFunnelStep({
+            funnel: activeFunnel,
+            step: 'launch_start',
+            outcome: 'failed',
+            flowId: activeFlowId,
+            source: activeSource,
+            edition: 'bedrock',
+            reason,
+            durationMs: Date.now() - launchStartedAt,
+          })
+        }
         if (!(e instanceof LaunchStageCancelled) && !state.aborted && !isRuntimeServiceError(e))
           console.error(e)
         if (allLaunchingStatus.value[token] === state) error.value = e as any
@@ -471,7 +681,33 @@ export function useInstanceLaunch(
           }
         }
       }
-      if (state.aborted) return
+      const emitLaunchCancelled = (stage: string) => {
+        action.cancel('user-abort')
+        if (side === 'client') {
+          void trackRendererTelemetryEvent('launch-cancelled', {
+            stage,
+            edition: instance.value.edition,
+            funnel: activeFunnel,
+            flowId: activeFlowId,
+            operationId,
+          }, {
+            durationMs: Date.now() - launchStartedAt,
+          })
+          void trackFunnelStep({
+            funnel: activeFunnel,
+            step: 'launch_start',
+            outcome: 'cancelled',
+            flowId: activeFlowId,
+            source: activeSource,
+            reason: stage,
+            durationMs: Date.now() - launchStartedAt,
+          })
+        }
+      }
+      if (state.aborted) {
+        emitLaunchCancelled(state.status || 'checking-java-update')
+        return
+      }
 
       // Always refresh the access token before launching so the game uses
       // a fresh one. The Singleton lock on refreshUser dedupes with the
@@ -493,8 +729,18 @@ export function useInstanceLaunch(
             state,
           )
         } catch (e) {
-          if (!(e instanceof LaunchStageCancelled) && !state.aborted && !isRuntimeServiceError(e))
-            console.error(e)
+          if (!(e instanceof LaunchStageCancelled) && !state.aborted) {
+            void trackRendererTelemetryEvent('launch-stage-failed', {
+              stage: 'refreshing-user',
+              reason: classifyRendererErrorReason(e),
+              nonFatal: true,
+              edition: instance.value.edition,
+              funnel: activeFunnel,
+              flowId: activeFlowId,
+              operationId,
+            })
+            if (!isRuntimeServiceError(e)) console.error(e)
+          }
         }
       }
 
@@ -508,8 +754,18 @@ export function useInstanceLaunch(
             state,
           )
         } catch (e) {
-          if (!(e instanceof LaunchStageCancelled) && !state.aborted && !isRuntimeServiceError(e))
-            console.error(e)
+          if (!(e instanceof LaunchStageCancelled) && !state.aborted) {
+            void trackRendererTelemetryEvent('launch-stage-failed', {
+              stage: 'checking-permission',
+              reason: classifyRendererErrorReason(e),
+              nonFatal: true,
+              edition: instance.value.edition,
+              funnel: activeFunnel,
+              flowId: activeFlowId,
+              operationId,
+            })
+            if (!isRuntimeServiceError(e)) console.error(e)
+          }
         }
       }
 
@@ -517,37 +773,165 @@ export function useInstanceLaunch(
       console.log('spawning process')
 
       if (state?.aborted) {
+        emitLaunchCancelled('spawning-process')
         return
       }
+      // Register the active launch funnel BEFORE spawning so fast minecraft-window-ready
+      // or minecraft-exit events arriving before launch() / getGameProcess() resolves are captured.
+      let registeredLaunchFunnel: ActiveLaunchFunnel | undefined
+      if (side === 'client' && isFunnelTelemetryEnabled()) {
+        pruneActiveLaunchFunnels()
+        registeredLaunchFunnel = {
+          operationId,
+          funnel: activeFunnel,
+          flowId: activeFlowId,
+          source: activeSource,
+          instancePath,
+          startedAt: Date.now(),
+          settled: false,
+        }
+        activeLaunchFunnelsByOp.set(operationId, registeredLaunchFunnel)
+      }
+
       let launchId: string | undefined
-      const captureLaunch = (event: { launchId: string; operationId?: string }) => {
-        if (event.operationId === operationId) launchId = event.launchId
+      const captureLaunch = (event: { launchId: string; pid?: number; operationId?: string }) => {
+        if (event.operationId === operationId) {
+          launchId = event.launchId
+          if (
+            registeredLaunchFunnel &&
+            !registeredLaunchFunnel.settled &&
+            isFunnelTelemetryEnabled()
+          ) {
+            registeredLaunchFunnel.launchId = event.launchId
+            activeLaunchFunnelsByLaunchId.set(event.launchId, registeredLaunchFunnel)
+            if (typeof event.pid === 'number') {
+              registeredLaunchFunnel.pid = event.pid
+              activeLaunchFunnelsByPid.set(event.pid, registeredLaunchFunnel)
+            }
+          }
+        }
       }
       on('minecraft-start', captureLaunch)
-      const pid = await (async () => {
-        while (!state.aborted) {
-          const key = runtimeKey(options.java)
-          const result = await withJavaUpdateLock(key, async () => {
-            if (state.aborted) return { pid: undefined, retry: false }
-            options.java = resolveJavaReplacement(options.java, javaGeneration)
-            if (runtimeKey(options.java) !== key) return { pid: undefined, retry: true }
-            return { pid: await action.run(() => launch(options)), retry: false }
-          })
-          if (!result.retry) return result.pid
+      let pid: number | undefined
+      try {
+        pid = await (async () => {
+          while (!state.aborted) {
+            const key = runtimeKey(options.java)
+            const result = await withJavaUpdateLock(key, async () => {
+              if (state.aborted) return { pid: undefined, retry: false }
+              options.java = resolveJavaReplacement(options.java, javaGeneration)
+              if (runtimeKey(options.java) !== key) return { pid: undefined, retry: true }
+              return { pid: await action.run(() => launch(options)), retry: false }
+            })
+            if (!result.retry) return result.pid
+          }
+        })()
+      } catch (spawnErr) {
+        if (registeredLaunchFunnel && !registeredLaunchFunnel.settled) {
+          invalidateLaunchFunnel(registeredLaunchFunnel)
         }
-      })().finally(() => removeListener('minecraft-start', captureLaunch))
+        throw spawnErr
+      } finally {
+        removeListener('minecraft-start', captureLaunch)
+      }
       if (pid) {
+        if (
+          registeredLaunchFunnel &&
+          !registeredLaunchFunnel.settled &&
+          isFunnelTelemetryEnabled() &&
+          registeredLaunchFunnel.pid === undefined
+        ) {
+          registeredLaunchFunnel.pid = pid
+          activeLaunchFunnelsByPid.set(pid, registeredLaunchFunnel)
+        }
         if (state.aborted) {
+          if (registeredLaunchFunnel && !registeredLaunchFunnel.settled) {
+            registeredLaunchFunnel.settled = true
+            cleanupLaunchFunnel(registeredLaunchFunnel)
+          }
+          action.cancel('user-abort')
           await action.run(() => kill(pid))
+          if (side === 'client') {
+            void trackRendererTelemetryEvent('launch-cancelled', {
+              stage: 'spawning-process',
+              edition: instance.value.edition,
+              funnel: activeFunnel,
+              flowId: activeFlowId,
+              operationId,
+            }, {
+              durationMs: Date.now() - launchStartedAt,
+            })
+            void trackFunnelStep({
+              funnel: activeFunnel,
+              step: 'launch_start',
+              outcome: 'cancelled',
+              flowId: activeFlowId,
+              source: activeSource,
+              reason: 'spawning-process',
+              durationMs: Date.now() - launchStartedAt,
+            })
+          }
           return { operationId }
         }
         launchId = await resolveLaunchId(pid, launchId, (pid) =>
           action.run(() => getGameProcess(pid)),
         )
+        if (
+          launchId &&
+          registeredLaunchFunnel &&
+          !registeredLaunchFunnel.settled &&
+          isFunnelTelemetryEnabled() &&
+          !registeredLaunchFunnel.launchId
+        ) {
+          registeredLaunchFunnel.launchId = launchId
+          activeLaunchFunnelsByLaunchId.set(launchId, registeredLaunchFunnel)
+        }
         if (state.aborted) {
+          if (registeredLaunchFunnel && !registeredLaunchFunnel.settled) {
+            registeredLaunchFunnel.settled = true
+            cleanupLaunchFunnel(registeredLaunchFunnel)
+          }
+          action.cancel('user-abort')
           await action.run(() => kill(pid))
+          if (side === 'client') {
+            void trackRendererTelemetryEvent('launch-cancelled', {
+              stage: 'spawning-process',
+              edition: instance.value.edition,
+              funnel: activeFunnel,
+              flowId: activeFlowId,
+              operationId,
+            }, {
+              durationMs: Date.now() - launchStartedAt,
+            })
+            void trackFunnelStep({
+              funnel: activeFunnel,
+              step: 'launch_start',
+              outcome: 'cancelled',
+              flowId: activeFlowId,
+              source: activeSource,
+              reason: 'spawning-process',
+              durationMs: Date.now() - launchStartedAt,
+            })
+          }
         } else {
-          if (!launchId) throw new Error('Launch started but no launch ID was reported')
+          if (!launchId) {
+            if (registeredLaunchFunnel && !registeredLaunchFunnel.settled) {
+              invalidateLaunchFunnel(registeredLaunchFunnel)
+            }
+            throw new Error('Launch started but no launch ID was reported')
+          }
+          if (side === 'client') {
+            void trackFunnelStep({
+              funnel: activeFunnel,
+              step: 'launch_start',
+              outcome: 'succeeded',
+              flowId: activeFlowId,
+              source: activeSource,
+              minecraft: instance.value.runtime.minecraft,
+              edition: instance.value.edition,
+              durationMs: Date.now() - launchStartedAt,
+            })
+          }
           mutate()
           data.value?.push({
             pid,
@@ -559,9 +943,83 @@ export function useInstanceLaunch(
         }
         return { operationId, pid, launchId }
       }
+      if (registeredLaunchFunnel && !registeredLaunchFunnel.settled) {
+        cleanupLaunchFunnel(registeredLaunchFunnel)
+      }
+      if (state.aborted) {
+        action.cancel('user-abort')
+        if (side === 'client') {
+          void trackRendererTelemetryEvent('launch-cancelled', {
+            stage: state.status || 'launching',
+            edition: instance.value.edition,
+            funnel: activeFunnel,
+            flowId: activeFlowId,
+            operationId,
+          }, {
+            durationMs: Date.now() - launchStartedAt,
+          })
+          void trackFunnelStep({
+            funnel: activeFunnel,
+            step: 'launch_start',
+            outcome: 'cancelled',
+            flowId: activeFlowId,
+            source: activeSource,
+            reason: state.status || 'launching',
+            durationMs: Date.now() - launchStartedAt,
+          })
+        }
+      }
       return { operationId }
     } catch (e) {
-      if (state.aborted) return
+      const failedStage = state.status || 'launching'
+      if (state.aborted) {
+        action.cancel('user-abort')
+        if (side === 'client') {
+          void trackRendererTelemetryEvent('launch-cancelled', {
+            stage: failedStage,
+            edition: instance.value.edition,
+            funnel: activeFunnel,
+            flowId: activeFlowId,
+            operationId,
+          }, {
+            durationMs: Date.now() - launchStartedAt,
+          })
+          void trackFunnelStep({
+            funnel: activeFunnel,
+            step: 'launch_start',
+            outcome: 'cancelled',
+            flowId: activeFlowId,
+            source: activeSource,
+            reason: failedStage,
+            durationMs: Date.now() - launchStartedAt,
+          })
+        }
+        return
+      }
+      if (side === 'client') {
+        const reason = classifyRendererErrorReason(e)
+        void trackRendererTelemetryEvent('launch-stage-failed', {
+          stage: failedStage,
+          reason,
+          edition: instance.value.edition,
+          funnel: activeFunnel,
+          flowId: activeFlowId,
+          operationId,
+        }, {
+          durationMs: Date.now() - launchStartedAt,
+        })
+        void trackFunnelStep({
+          funnel: activeFunnel,
+          step: 'launch_start',
+          outcome: 'failed',
+          flowId: activeFlowId,
+          source: activeSource,
+          minecraft: instance.value.runtime.minecraft,
+          edition: instance.value.edition,
+          reason: `${failedStage}:${reason}`,
+          durationMs: Date.now() - launchStartedAt,
+        })
+      }
       if (!(e instanceof LaunchStageCancelled) && !state.aborted && !isRuntimeServiceError(e))
         console.error(e)
       if (allLaunchingStatus.value[token] === state) error.value = e as any
@@ -576,6 +1034,7 @@ export function useInstanceLaunch(
     side = 'client' as 'client' | 'server',
     overrides?: Partial<LaunchOptions>,
     parentAction?: RendererActionScope,
+    funnelContext?: FunnelContext,
   ) {
     return runRendererAction(
       parentAction,
@@ -592,14 +1051,17 @@ export function useInstanceLaunch(
           return await track(
             action,
             token,
-            () => _launch(action, instancePath, user, operationId, state, side, overrides),
+            () => _launch(action, instancePath, user, operationId, state, side, overrides, funnelContext),
             'launching',
             state,
           )
         } catch (e) {
           // Consume intentional cancellation inside the renderer action. Some
           // UI callers fire-and-forget; rejection would become a global error.
-          if (state.aborted) return
+          if (state.aborted) {
+            action.cancel('user-abort')
+            return
+          }
           throw e
         }
       },
@@ -615,6 +1077,7 @@ export function useInstanceLaunch(
     side = 'client' as 'client' | 'server',
     overrides?: Partial<LaunchOptions>,
     parentAction?: RendererActionScope,
+    funnelContext?: FunnelContext,
   ) {
     return runRendererAction(
       parentAction,
@@ -630,14 +1093,17 @@ export function useInstanceLaunch(
           return await track(
             action,
             token,
-            () => _launch(action, instancePath, user, operationId, state, side, overrides),
+            () => _launch(action, instancePath, user, operationId, state, side, overrides, funnelContext),
             'launching',
             state,
           )
         } catch (e) {
           // Consume intentional cancellation inside the renderer action. Some
           // UI callers fire-and-forget; rejection would become a global error.
-          if (state.aborted) return
+          if (state.aborted) {
+            action.cancel('user-abort')
+            return
+          }
           throw e
         }
       },

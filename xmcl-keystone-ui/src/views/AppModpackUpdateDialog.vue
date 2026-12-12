@@ -74,34 +74,59 @@ import {
   ModpackUpdateDialogPayload,
   useModpackFinishInstall,
 } from '@/composables/modpackInstaller'
+import { trackFunnelStep } from '@/funnelTelemetry'
 
 const { t } = useI18n()
 const finishModpackInstall = useModpackFinishInstall()
 
 const payload = ref(undefined as ModpackUpdateDialogPayload | undefined)
 const installing = ref(false)
+let decisionRecorded = false
 
 const { isShown } = useDialog(
   ModpackUpdateDialogKey,
   (param) => {
     payload.value = param
     installing.value = false
+    decisionRecorded = false
   },
   () => {
+    if (payload.value && !decisionRecorded) {
+      const ctx = payload.value.funnelContext
+      void trackFunnelStep({
+        funnel: ctx?.funnel ?? 'market_modpack',
+        step: 'existing_instance_prompt',
+        outcome: 'cancelled',
+        flowId: ctx?.flowId,
+        source: ctx?.source ?? payload.value.upstream?.type ?? 'unknown',
+        reason: 'user-cancel',
+      })
+    }
     payload.value = undefined
     installing.value = false
+    decisionRecorded = false
   },
 )
 
 const instanceName = computed(() => payload.value?.instanceName ?? '')
 
-async function run(instancePath?: string) {
+async function run(choice: 'update' | 'create-new', instancePath?: string) {
   const p = payload.value
   if (!p) return
+  decisionRecorded = true
+  const ctx = p.funnelContext
+  void trackFunnelStep({
+    funnel: ctx?.funnel ?? 'market_modpack',
+    step: 'existing_instance_prompt',
+    outcome: 'succeeded',
+    flowId: ctx?.flowId,
+    source: ctx?.source ?? p.upstream?.type ?? 'unknown',
+    extra: { choice },
+  })
   installing.value = true
   try {
     const rawUpstream = p.upstream ? JSON.parse(JSON.stringify(toRaw(p.upstream))) : undefined
-    await finishModpackInstall(p.modpackFile, p.icon, rawUpstream, instancePath)
+    await finishModpackInstall(p.modpackFile, p.icon, rawUpstream, instancePath, undefined, ctx)
   } catch {
     // The installer reports the failure and selects any retained pending instance.
   } finally {
@@ -110,6 +135,6 @@ async function run(instancePath?: string) {
   }
 }
 
-const onUpdate = () => run(payload.value?.instancePath)
-const onCreateNew = () => run(undefined)
+const onUpdate = () => run('update', payload.value?.instancePath)
+const onCreateNew = () => run('create-new', undefined)
 </script>

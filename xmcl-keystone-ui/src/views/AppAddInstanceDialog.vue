@@ -249,6 +249,13 @@ import { AddInstanceDialogKey } from '../composables/instanceTemplates'
 import { ImportUrlDialogKey } from '@/composables/modpackPaste'
 import { useModpackFinishInstall } from '@/composables/modpackInstaller'
 import { useHasMinecraftLicense } from '@/composables/minecraftLicense'
+import {
+  bindInstanceFunnelFlow,
+  classifyRendererErrorReason,
+  createFunnelContext,
+  trackFunnelStep,
+  type FunnelContext,
+} from '@/funnelTelemetry'
 // TODO: collection integration for Add Instance is disabled pending a redesign.
 // import { kLocalCollections } from '@/composables/localCollections'
 // import { runBulkInstall, candidateToMarketOption } from '@/composables/collectionInstall'
@@ -290,9 +297,34 @@ const { all: javas } = injection(kJavaContext)
 // existing instance that already corresponds to it. Used to offer updating the
 // existing instance instead of always creating a new one.
 const modpackFilePath = ref('')
+const activeModpackFunnel = ref<FunnelContext | undefined>(undefined)
+let dialogResetRevision = 0
 const existingInstance = ref(undefined as { path: string; name: string } | undefined)
-const onSelectModpack = async (modpack: string) => {
+const onSelectModpack = async (
+  modpack: string,
+  entryOrContext: 'drop' | 'file-picker' | 'local' | FunnelContext = 'local',
+) => {
   creation.prepareImport()
+  dialogResetRevision += 1
+  const ctx: FunnelContext =
+    typeof entryOrContext === 'string'
+      ? createFunnelContext('local_modpack', entryOrContext)
+      : entryOrContext
+  activeModpackFunnel.value = ctx
+  const ext = modpack.toLowerCase().endsWith('.mrpack')
+    ? 'mrpack'
+    : modpack.toLowerCase().endsWith('.zip')
+      ? 'zip'
+      : 'other'
+  const startedAt = Date.now()
+  void trackFunnelStep({
+    funnel: ctx.funnel,
+    step: 'open_archive',
+    outcome: 'started',
+    flowId: ctx.flowId,
+    source: ctx.source,
+    extra: { extension: ext },
+  })
   try {
     loading.value = true
     existingInstance.value = undefined
@@ -300,17 +332,58 @@ const onSelectModpack = async (modpack: string) => {
     const openedModpack = await openModpack(modpack)
     if (openedModpack.error) {
       error.value = openedModpack.error
-    }
-    if (openedModpack.config) {
+      void trackFunnelStep({
+        funnel: ctx.funnel,
+        step: 'open_archive',
+        outcome: 'failed',
+        flowId: ctx.flowId,
+        source: ctx.source,
+        reason: classifyRendererErrorReason(openedModpack.error),
+        durationMs: Date.now() - startedAt,
+        extra: { extension: ext },
+      })
+    } else if (openedModpack.config) {
       await update(openedModpack.config, waitModpackFiles(openedModpack))
       const matched = findInstanceForModpack(instances.value, {
         upstream: openedModpack.config.upstream,
         name: openedModpack.config.name,
       })
       existingInstance.value = matched ? { path: matched.path, name: matched.name } : undefined
+      void trackFunnelStep({
+        funnel: ctx.funnel,
+        step: 'open_archive',
+        outcome: 'succeeded',
+        flowId: ctx.flowId,
+        source: ctx.source,
+        minecraft: openedModpack.config.runtime?.minecraft,
+        durationMs: Date.now() - startedAt,
+        extra: { extension: ext, hasExistingInstance: Boolean(matched) },
+      })
+    } else {
+      void trackFunnelStep({
+        funnel: ctx.funnel,
+        step: 'open_archive',
+        outcome: 'failed',
+        flowId: ctx.flowId,
+        source: ctx.source,
+        reason: 'modpack-invalid',
+        durationMs: Date.now() - startedAt,
+        extra: { extension: ext },
+      })
     }
   } catch (e) {
     error.value = e
+    const reason = classifyRendererErrorReason(e)
+    void trackFunnelStep({
+      funnel: ctx.funnel,
+      step: 'open_archive',
+      outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+      flowId: ctx.flowId,
+      source: ctx.source,
+      reason,
+      durationMs: Date.now() - startedAt,
+      extra: { extension: ext },
+    })
   } finally {
     loading.value = false
   }
@@ -393,11 +466,13 @@ const { isShown, show, hide } = useDialog(
       return
     }
 
+    dialogResetRevision += 1
     step.value = 1
     type.value = 'template'
     valid.value = true
     existingInstance.value = undefined
     modpackFilePath.value = ''
+    activeModpackFunnel.value = undefined
 
     windowController.focus()
 
@@ -411,7 +486,7 @@ const { isShown, show, hide } = useDialog(
         })
       }
       if (param.format === 'modpack') {
-        onSelectModpack(param.path).then(after)
+        onSelectModpack(param.path, param.funnelContext ?? 'drop').then(after)
       } else if (param.format === 'ftb') {
         onSelectFTB(param.manifest).then(after)
       } else if (param.format === 'manifest') {
@@ -440,12 +515,15 @@ const { isShown, show, hide } = useDialog(
     if (loading.value) {
       return
     }
+    const closingRevision = dialogResetRevision
     setTimeout(() => {
+      if (dialogResetRevision !== closingRevision) return
       step.value = 1
       valid.value = true
       type.value = 'template'
       existingInstance.value = undefined
       modpackFilePath.value = ''
+      activeModpackFunnel.value = undefined
       // selectedCollectionId.value = undefined
       reset()
     }, 500)
@@ -576,12 +654,60 @@ const onCreate = async () => {
       return
     }
   }
+  const activeFunnelCtx = modpackFilePath.value ? activeModpackFunnel.value : undefined
+  const createStartedAt = Date.now()
+  if (activeFunnelCtx) {
+    void trackFunnelStep({
+      funnel: activeFunnelCtx.funnel,
+      step: 'import_modpack',
+      outcome: 'started',
+      flowId: activeFunnelCtx.flowId,
+      source: activeFunnelCtx.source,
+      minecraft: creation.data.runtime.minecraft,
+    })
+  }
+  let createError: unknown
   const newPath = await create((newPath) => {
+    if (activeFunnelCtx) {
+      bindInstanceFunnelFlow(
+        newPath,
+        activeFunnelCtx.funnel,
+        activeFunnelCtx.flowId,
+        activeFunnelCtx.source,
+      )
+    }
     path.value = newPath
     if (router.currentRoute.value.path !== '/') router.push('/')
     hide()
-  }).catch(() => undefined)
-  if (!newPath) return
+  }).catch((e) => {
+    createError = e
+    return undefined
+  })
+  if (!newPath) {
+    if (activeFunnelCtx) {
+      const reason = classifyRendererErrorReason(createError)
+      void trackFunnelStep({
+        funnel: activeFunnelCtx.funnel,
+        step: 'import_modpack',
+        outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+        flowId: activeFunnelCtx.flowId,
+        source: activeFunnelCtx.source,
+        reason,
+        durationMs: Date.now() - createStartedAt,
+      })
+    }
+    return
+  }
+  if (activeFunnelCtx) {
+    void trackFunnelStep({
+      funnel: activeFunnelCtx.funnel,
+      step: 'import_modpack',
+      outcome: 'succeeded',
+      flowId: activeFunnelCtx.flowId,
+      source: activeFunnelCtx.source,
+      durationMs: Date.now() - createStartedAt,
+    })
+  }
   if (isBedrock) {
     try {
       const instStatus = await getInstallation()
@@ -594,7 +720,51 @@ const onCreate = async () => {
       console.error(e)
     }
   } else if (newPath === path.value) {
-    await fix().catch(() => {})
+    const versionStartedAt = Date.now()
+    if (activeFunnelCtx) {
+      void trackFunnelStep({
+        funnel: activeFunnelCtx.funnel,
+        step: 'install_version',
+        outcome: 'started',
+        flowId: activeFunnelCtx.flowId,
+        source: activeFunnelCtx.source,
+      })
+    }
+    try {
+      const fixResult = await fix(newPath)
+      if (activeFunnelCtx) {
+        const outcome =
+          fixResult.outcome === 'cancelled'
+            ? 'cancelled'
+            : fixResult.outcome === 'failed'
+              ? 'failed'
+              : fixResult.outcome === 'skipped'
+                ? 'skipped'
+                : 'succeeded'
+        void trackFunnelStep({
+          funnel: activeFunnelCtx.funnel,
+          step: 'install_version',
+          outcome,
+          flowId: activeFunnelCtx.flowId,
+          source: activeFunnelCtx.source,
+          reason: fixResult.reason,
+          durationMs: Date.now() - versionStartedAt,
+        })
+      }
+    } catch (e) {
+      if (activeFunnelCtx) {
+        const reason = classifyRendererErrorReason(e)
+        void trackFunnelStep({
+          funnel: activeFunnelCtx.funnel,
+          step: 'install_version',
+          outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+          flowId: activeFunnelCtx.flowId,
+          source: activeFunnelCtx.source,
+          reason,
+          durationMs: Date.now() - versionStartedAt,
+        })
+      }
+    }
   }
   // TODO: re-enable installing a selected collection into the new instance
   // once the Add Instance collection UX is redesigned.
@@ -614,6 +784,8 @@ const onUpdateExisting = async () => {
       creation.data.icon || undefined,
       creation.data.upstream,
       existing.path,
+      undefined,
+      activeModpackFunnel.value,
     )
   } catch (e) {
     error.value = e
@@ -683,7 +855,7 @@ const onImportModpack = () => {
       const file = res.filePaths[0]
       try {
         loading.value = true
-        await onSelectModpack(file)
+        await onSelectModpack(file, 'file-picker')
         type.value = 'template'
         nextTick(() => {
           step.value = 1
