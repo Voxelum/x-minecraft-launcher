@@ -1,6 +1,7 @@
 import { injection } from '@/util/inject'
 import useSWRV from 'swrv'
 import { computed } from 'vue'
+import { kEnvironment } from './environment'
 import { kSettingsState } from './setting'
 import { useSWRVConfig } from './swrvConfig'
 
@@ -21,235 +22,80 @@ export interface LauncherNews {
   title: string
   description: string
   link: string
+  author?: string
 }
 
-const XMCL_BLOG_BASE_URL = 'https://xmcl.app'
+const XMCL_NEWS_API_URL = 'https://api.xmcl.app/news'
 
-const HTML_ENTITY_MAP: Record<string, string> = {
-  '&amp;': '&',
-  '&lt;': '<',
-  '&gt;': '>',
-  '&quot;': '"',
-  '&#39;': "'",
-  '&#x27;': "'",
-  '&apos;': "'",
-  '&nbsp;': ' ',
-  '&middot;': '·',
-  '&mdash;': '—',
-  '&ndash;': '–',
-  '&hellip;': '…',
-  '&laquo;': '«',
-  '&raquo;': '»',
-}
-
-function decodeHtmlEntities(input: string): string {
-  return input
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&[a-zA-Z0-9#]+;/g, (entity) => HTML_ENTITY_MAP[entity] ?? entity)
-}
-
-function stripHtml(input: string): string {
-  return decodeHtmlEntities(input.replace(/<[^>]*>/g, ' '))
-    .replace(/\s+/g, ' ')
-    .replace(/\s+([.,!?;:)])/g, '$1')
-    .replace(/\(\s+/g, '(')
-    .trim()
-}
-
-function extractAttr(tag: string, attrName: string): string {
-  const match = tag.match(new RegExp(`\\b${attrName}="([^"]*)"`, 'i'))
-  return match ? decodeHtmlEntities(match[1]) : ''
-}
-
-function extractFirstMatch(input: string, pattern: RegExp): string {
-  const match = input.match(pattern)
-  return match?.[1] ? stripHtml(match[1]) : ''
-}
-
-function extractExcerpt(cardHtml: string): string {
-  const excerptStart = cardHtml.search(/<p\b[^>]*class="[^"]*\bblog-card-excerpt\b[^"]*"[^>]*>/i)
-  if (excerptStart === -1) return ''
-  const afterOpen = cardHtml.slice(excerptStart).replace(/^<p\b[^>]*>/i, '')
-  const footerIdx = afterOpen.search(/<div\b[^>]*class="[^"]*\bblog-card-footer\b[^"]*"/i)
-  const excerptBody = footerIdx === -1 ? afterOpen : afterOpen.slice(0, footerIdx)
-  const firstParagraph = excerptBody.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)
-  const raw = firstParagraph ? stripHtml(firstParagraph[1]) : stripHtml(excerptBody)
-  if (raw.length <= 260) return raw
-  return `${raw.slice(0, 257).trimEnd()}…`
-}
-
-export function resolveXmclBlogLocale(locale?: string): 'uk' | 'en' {
-  if (!locale) return 'en'
-  const normalized = locale.trim().toLowerCase()
-  if (normalized === 'uk' || normalized.startsWith('uk-') || normalized.startsWith('uk_')) {
-    return 'uk'
+export function buildLauncherNewsUrl(
+  locale?: string,
+  env?: {
+    version: string
+    osRelease: string
+    os: string
+    arch: string
+    env: string
+    build: number
+  },
+): string {
+  const url = new URL(XMCL_NEWS_API_URL)
+  if (env) {
+    url.searchParams.set('version', env.version)
+    url.searchParams.set('osRelease', env.osRelease)
+    url.searchParams.set('os', env.os)
+    url.searchParams.set('arch', env.arch)
+    url.searchParams.set('env', env.env)
+    url.searchParams.set('build', env.build.toString())
   }
-  return 'en'
+  if (locale) {
+    url.searchParams.set('locale', locale)
+  }
+  return url.toString()
 }
 
-const IGNORED_IMAGE_PATTERNS = [
-  /\/logo(?:\.[a-z0-9]+)?$/i,
-  /favicon/i,
-  /avatars\.githubusercontent\.com/i,
-  /^https?:\/\/github\.com\/[^/]+\.png(?:\?.*)?$/i,
-  /img\.shields\.io/i,
-  /^data:image\/svg\+xml/i,
-]
-
-export function parseXmclBlogPostImages(
-  html: string,
-  baseUrl = XMCL_BLOG_BASE_URL,
-  limit = 4,
-): string[] {
-  const docStart = html.search(/<div\b[^>]*class="[^"]*\bvp-doc\b[^"]*"[^>]*>/i)
-  const mainStart = docStart !== -1 ? docStart : html.search(/<main\b[^>]*>/i)
-  const contentHtml = mainStart !== -1 ? html.slice(mainStart) : html
-  const mainEnd = contentHtml.search(/<\/main>/i)
-  const scopedHtml = mainEnd !== -1 ? contentHtml.slice(0, mainEnd) : contentHtml
-
-  const imgRegex = /<img\b[^>]*>/gi
-  const seen = new Set<string>()
-  const images: string[] = []
-  let match: RegExpExecArray | null
-
-  while ((match = imgRegex.exec(scopedHtml)) !== null && images.length < limit) {
-    const tag = match[0]
-    const cls = extractAttr(tag, 'class')
-    if (/\b(author-pic|avatar|logo)\b/i.test(cls)) continue
-
-    const rawSrc = extractAttr(tag, 'src')
-    if (!rawSrc) continue
-
-    let resolved: string
-    try {
-      resolved = new URL(rawSrc, baseUrl).toString()
-    } catch {
-      continue
-    }
-
-    if (IGNORED_IMAGE_PATTERNS.some((pattern) => pattern.test(resolved))) continue
-    if (seen.has(resolved)) continue
-
-    seen.add(resolved)
-    images.push(resolved)
+export function normalizeLauncherNewsItem(raw: Partial<LauncherNews>): LauncherNews | null {
+  if (!raw || typeof raw.title !== 'string' || typeof raw.link !== 'string') {
+    return null
   }
+  const images = Array.isArray(raw.images)
+    ? raw.images.filter((img): img is string => typeof img === 'string' && img.length > 0)
+    : []
+  const primaryImageUrl = raw.image?.url || images[0] || ''
 
-  return images
-}
-
-export function parseXmclBlogHtml(html: string, baseUrl = XMCL_BLOG_BASE_URL): LauncherNews[] {
-  const cardOpenRegex = /<a\b[^>]*class="[^"]*\bblog-card\b[^"]*"[^>]*>/gi
-  const matches: Array<{ index: number; openTag: string }> = []
-  let match: RegExpExecArray | null
-  while ((match = cardOpenRegex.exec(html)) !== null) {
-    matches.push({ index: match.index, openTag: match[0] })
+  return {
+    title: raw.title,
+    category: raw.category || 'Blog',
+    categoryIcon: raw.categoryIcon,
+    description: raw.description || '',
+    date: raw.date || '',
+    dateLabel: raw.dateLabel,
+    source: raw.source || 'xmcl',
+    image: {
+      url: primaryImageUrl,
+      width: raw.image?.width ?? 0,
+      height: raw.image?.height ?? 0,
+    },
+    images: images.length > 0 ? images : primaryImageUrl ? [primaryImageUrl] : [],
+    link: raw.link,
+    author: raw.author,
   }
-
-  const items: LauncherNews[] = []
-  for (let i = 0; i < matches.length; i++) {
-    const start = matches[i].index
-    const end = i + 1 < matches.length ? matches[i + 1].index : html.length
-    const cardHtml = html.slice(start, end)
-    const href = extractAttr(matches[i].openTag, 'href')
-    const title = extractFirstMatch(
-      cardHtml,
-      /<h2\b[^>]*class="[^"]*\bblog-card-title\b[^"]*"[^>]*>([\s\S]*?)<\/h2>/i,
-    )
-    if (!href || !title) continue
-
-    const link = new URL(href, baseUrl).toString()
-    const category =
-      extractFirstMatch(
-        cardHtml,
-        /<span\b[^>]*class="[^"]*\bcategory-text\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i,
-      ) || 'Blog'
-    const categoryIcon =
-      extractFirstMatch(
-        cardHtml,
-        /<span\b[^>]*class="[^"]*\bcategory-icon\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i,
-      ) || undefined
-    const dateLabel =
-      extractFirstMatch(
-        cardHtml,
-        /<span\b[^>]*class="[^"]*\bmeta-date\b[^"]*"[^>]*>([\s\S]*?)<\/span>/i,
-      ) || ''
-    const description = extractExcerpt(cardHtml)
-
-    items.push({
-      title,
-      category,
-      categoryIcon,
-      description,
-      date: dateLabel,
-      dateLabel,
-      source: 'xmcl',
-      image: {
-        url: '',
-        width: 0,
-        height: 0,
-      },
-      images: [],
-      link,
-    })
-  }
-
-  return items
-}
-
-async function hydratePostImages(items: LauncherNews[], maxPosts = 8): Promise<LauncherNews[]> {
-  const targets = items.slice(0, maxPosts)
-  const rest = items.slice(maxPosts)
-  const hydrated = await Promise.all(
-    targets.map(async (item) => {
-      try {
-        const resp = await fetch(item.link)
-        if (!resp.ok) return item
-        const postHtml = await resp.text()
-        const images = parseXmclBlogPostImages(postHtml, XMCL_BLOG_BASE_URL, 4)
-        return {
-          ...item,
-          images,
-          image: images[0]
-            ? { url: images[0], width: 0, height: 0 }
-            : item.image,
-        }
-      } catch {
-        return item
-      }
-    }),
-  )
-  return [...hydrated, ...rest]
-}
-
-async function fetchXmclBlog(locale: 'uk' | 'en'): Promise<LauncherNews[]> {
-  const targetUrl = `${XMCL_BLOG_BASE_URL}/${locale}/blog/`
-  const resp = await fetch(targetUrl)
-  if (resp.ok) {
-    const html = await resp.text()
-    const parsed = parseXmclBlogHtml(html, XMCL_BLOG_BASE_URL)
-    if (parsed.length > 0 || locale === 'en') {
-      return hydratePostImages(parsed)
-    }
-  }
-  if (locale !== 'en') {
-    const fallbackResp = await fetch(`${XMCL_BLOG_BASE_URL}/en/blog/`)
-    if (fallbackResp.ok) {
-      const html = await fallbackResp.text()
-      return hydratePostImages(parseXmclBlogHtml(html, XMCL_BLOG_BASE_URL))
-    }
-  }
-  return []
 }
 
 export function useLauncherNews() {
+  const env = injection(kEnvironment)
   const { state } = injection(kSettingsState)
-  const blogLocale = computed(() => resolveXmclBlogLocale(state.value?.locale))
+  const locale = computed(() => state.value?.locale || '')
   const { data, error, isValidating, mutate } = useSWRV(
-    computed(() => `/launcher-news/${blogLocale.value}`),
+    computed(() => `/launcher-news/${locale.value || 'default'}`),
     async () => {
       try {
-        return await fetchXmclBlog(blogLocale.value)
+        const resp = await fetch(buildLauncherNewsUrl(locale.value || undefined, env.value))
+        if (!resp.ok) return []
+        const items: unknown = await resp.json()
+        if (!Array.isArray(items)) return []
+        return items
+          .map((item) => normalizeLauncherNewsItem(item as Partial<LauncherNews>))
+          .filter((item): item is LauncherNews => item !== null)
       } catch {
         return []
       }
