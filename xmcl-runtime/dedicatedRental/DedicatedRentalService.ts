@@ -7,6 +7,7 @@ import {
   type DedicatedRentalConsoleCommandResult,
   type DedicatedRentalConsoleSnapshot,
   type DedicatedRentalDeployInstanceResult,
+  type DedicatedRentalFundingLinkResult,
   type DedicatedRentalOffer,
   type DedicatedRentalReconcileResult,
   type DedicatedRentalReleaseResult,
@@ -74,7 +75,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
 
   private async request<T>(
     path: string,
-    init: { method: 'GET' | 'POST' | 'PUT' | 'PATCH'; body?: unknown; idempotencyKey?: string },
+    init: { method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown; idempotencyKey?: string },
   ): Promise<T> {
     const baseUrl = await this.resolveBaseUrl()
     const url = new URL(path.replace(/^\/+/, ''), `${baseUrl.replace(/\/+$/, '')}/`).toString()
@@ -316,6 +317,54 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
         ...(forceEmergency ? { body: { forceEmergency: true } } : {}),
       },
     )
+  }
+
+  private async resolveShareOrigin(): Promise<string> {
+    const baseUrl = await this.resolveBaseUrl()
+    return baseUrl.includes('staging') ? 'https://staging.xmcl.app' : 'https://www.xmcl.app'
+  }
+
+  async getDedicatedRentalFundingLink(serviceId: string): Promise<DedicatedRentalFundingLinkResult> {
+    const [result, shareOrigin] = await Promise.all([
+      this.request<DedicatedRentalFundingLinkResult>(
+        `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/funding-link`,
+        { method: 'GET' },
+      ),
+      this.resolveShareOrigin(),
+    ])
+    return { ...result, shareOrigin: result.shareOrigin || shareOrigin }
+  }
+
+  async enableDedicatedRentalFundingLink(
+    serviceId: string,
+    options?: { rotate?: boolean },
+  ): Promise<DedicatedRentalFundingLinkResult> {
+    const [result, shareOrigin] = await Promise.all([
+      this.request<DedicatedRentalFundingLinkResult>(
+        `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/funding-link`,
+        {
+          method: 'POST',
+          idempotencyKey: randomUUID(),
+          body: options?.rotate ? { rotate: true } : {},
+        },
+      ),
+      this.resolveShareOrigin(),
+    ])
+    return { ...result, shareOrigin: result.shareOrigin || shareOrigin }
+  }
+
+  async disableDedicatedRentalFundingLink(serviceId: string): Promise<DedicatedRentalFundingLinkResult> {
+    const [result, shareOrigin] = await Promise.all([
+      this.request<DedicatedRentalFundingLinkResult>(
+        `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/funding-link`,
+        {
+          method: 'DELETE',
+          idempotencyKey: randomUUID(),
+        },
+      ),
+      this.resolveShareOrigin(),
+    ])
+    return { ...result, shareOrigin: result.shareOrigin || shareOrigin }
   }
 
   async deployInstanceToDedicatedRental(input: {

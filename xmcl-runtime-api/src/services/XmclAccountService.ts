@@ -13,6 +13,16 @@ export interface XmclTogetherBalance {
   reserved: XmclTogetherMoney
 }
 
+export interface XmclTogetherPassOption {
+  months: 1 | 3 | 12
+  amountMinor: number
+}
+
+export interface XmclTogetherCheckoutMode {
+  enabled: boolean
+  paymentMethods: string[]
+}
+
 export interface XmclTogetherOffer {
   offerId: 'xmcl-plus'
   displayName: string
@@ -20,6 +30,11 @@ export interface XmclTogetherOffer {
   aiUnitsPerPeriod: number
   turnEgressBytesPerPeriod: number
   aiEscalationsPerPeriod?: number
+  passOptions?: XmclTogetherPassOption[]
+  checkoutModes?: {
+    subscription: XmclTogetherCheckoutMode
+    directPass: XmclTogetherCheckoutMode
+  }
 }
 
 export interface XmclTogetherTrial {
@@ -39,6 +54,10 @@ export interface XmclTogetherSubscription {
   createdAt: string
   updatedAt: string
   cancelAtPeriodEnd?: true
+  billingSource?: 'wallet' | 'waffo_subscription'
+  providerOrderId?: string
+  paymentMethod?: string
+  paymentLast4?: string
 }
 
 export interface XmclTogetherAllowanceSource {
@@ -68,13 +87,39 @@ export interface XmclTogetherAllowances {
   }
 }
 
+export interface XmclTogetherOrderFulfillment {
+  status: 'fulfilled' | 'failed'
+  fulfilledAt: string
+  serviceId?: string
+  errorCode?: string
+}
+
 export interface XmclTogetherOrder {
   orderId: string
   cashAmount: XmclTogetherMoney
   approvalUrl?: string
   status: 'pending' | 'completed' | 'failed'
+  intent?: Record<string, unknown>
+  fulfillment?: XmclTogetherOrderFulfillment
   createdAt: string
   updatedAt: string
+}
+
+export interface XmclTogetherHomeCheckoutOptions {
+  mode: 'subscription' | 'pass'
+  months?: 1 | 3 | 12
+  language?: string
+  successUrl?: string
+}
+
+export interface XmclDedicatedStarterPackOrderOptions {
+  offerId: string
+  offerVersion: string | number
+  name?: string
+  subdomain?: string
+  runtimeTopUpMinor?: number
+  language?: string
+  successUrl?: string
 }
 
 export interface XmclTogetherOverview {
@@ -98,9 +143,12 @@ export interface XmclAccountService {
   getTogetherOverview(): Promise<XmclTogetherOverview>
   claimTogetherTrial(): Promise<XmclTogetherTrial>
   createTogetherOrder(amountMinor: number): Promise<XmclTogetherOrder>
+  createTogetherHomeCheckout(options: XmclTogetherHomeCheckoutOptions): Promise<XmclTogetherOrder>
+  createDedicatedStarterPackOrder(options: XmclDedicatedStarterPackOrderOptions): Promise<XmclTogetherOrder>
   getTogetherOrder(orderId: string): Promise<XmclTogetherOrder>
   subscribeTogether(): Promise<XmclTogetherSubscription>
   cancelTogether(): Promise<XmclTogetherSubscription>
+  reactivateTogether(): Promise<XmclTogetherSubscription>
 }
 
 export const XmclAccountServiceKey: ServiceKey<XmclAccountService> = 'XmclAccountService'

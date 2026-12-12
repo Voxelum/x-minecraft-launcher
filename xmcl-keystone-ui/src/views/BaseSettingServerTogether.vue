@@ -184,6 +184,97 @@
           </div>
         </div>
 
+        <!-- Low-Balance Grace Period Alert -->
+        <v-alert
+          v-if="activeGraceCountdown"
+          type="warning"
+          variant="tonal"
+          density="compact"
+          data-testid="together-server-grace-alert"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium">
+              {{ t('dedicatedServer.gracePeriodBanner', { countdown: activeGraceCountdown }) }}
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <v-btn
+                size="x-small"
+                color="warning"
+                variant="flat"
+                prepend-icon="payments"
+                @click="goToTogetherBilling"
+              >
+                {{ t('multiplayer.addFunds') }}
+              </v-btn>
+              <v-btn
+                size="x-small"
+                variant="tonal"
+                prepend-icon="share"
+                @click="fundingShareDialogOpen = true"
+              >
+                {{ t('dedicatedServer.copyChipInLink') }}
+              </v-btn>
+            </div>
+          </div>
+        </v-alert>
+
+        <!-- Past Due Recovery Alert -->
+        <v-alert
+          v-if="activeService.status === 'past_due'"
+          type="error"
+          variant="tonal"
+          density="compact"
+          data-testid="together-server-past-due-alert"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium">
+              {{ t('dedicatedServer.pastDueBanner') }}
+            </span>
+            <v-btn
+              size="x-small"
+              color="error"
+              variant="flat"
+              prepend-icon="payments"
+              @click="goToTogetherBilling"
+            >
+              {{ t('multiplayer.addFunds') }}
+            </v-btn>
+          </div>
+        </v-alert>
+
+        <!-- Friend Pool Summary & Chip-In Share -->
+        <div
+          v-if="activeService.funding"
+          class="flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5 address-panel"
+          data-testid="together-server-friend-pool"
+        >
+          <div class="text-xs">
+            <span class="opacity-70">{{ t('dedicatedServer.friendPoolLabel') }}:</span>
+            <span class="ml-1.5 font-semibold text-success">
+              {{
+                formatDedicatedMoney(
+                  activeService.funding.currency || activeService.offer.currency,
+                  activeService.funding.poolAvailableMinor,
+                  locale,
+                )
+              }}
+            </span>
+            <span class="ml-1 opacity-70">
+              (~{{ formatEstimatedHours(activeService.funding.estimatedHoursFromPool) }} {{ t('dedicatedServer.hoursShort') }})
+            </span>
+          </div>
+          <v-btn
+            size="x-small"
+            variant="tonal"
+            color="primary"
+            prepend-icon="share"
+            data-testid="together-server-chip-in-btn"
+            @click="fundingShareDialogOpen = true"
+          >
+            {{ t('dedicatedServer.shareChipInLink') }}
+          </v-btn>
+        </div>
+
         <!-- Connection Address & Direct Join Bar -->
         <div class="address-panel rounded-xl px-4 py-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -792,9 +883,18 @@
       :dns-base-domain="dnsBaseDomain"
       :default-subdomain="defaultSubdomain"
       :default-name="defaultServerName"
+      :available-balance-minor="availableBalanceMinor"
       :creating="creating"
       :error="createDialogError"
       @confirm="confirmCreate"
+      @starter-pack-fulfilled="onStarterPackFulfilled"
+    />
+
+    <MultiplayerDedicatedFundingShareDialog
+      v-model="fundingShareDialogOpen"
+      :service="activeService"
+      :dns-base-domain="dnsBaseDomain"
+      @updated="refresh"
     />
   </SettingCard>
 </template>
@@ -822,6 +922,8 @@ import {
   formatDedicatedMoney,
   formatDedicatedRentalError,
   formatDedicatedServerAddress,
+  formatEstimatedHours,
+  formatGraceCountdown,
   getDedicatedStagePresentation,
   isDedicatedOfferHourly,
   isDedicatedServerTransitional,
@@ -842,6 +944,7 @@ import { injection } from '@/util/inject'
 import { useIntervalFn } from '@vueuse/core'
 import {
   DedicatedRentalServiceKey,
+  XmclAccountServiceKey,
   type DedicatedRentalOffer,
   type DedicatedRentalServiceRecord,
   type DedicatedRentalUpdateInput,
@@ -849,6 +952,7 @@ import {
 import BaseSettingServerTogetherConsole from './BaseSettingServerTogetherConsole.vue'
 import DedicatedServerSettingsFields, { type DedicatedServerSettingsFormState } from './DedicatedServerSettingsFields.vue'
 import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
+import MultiplayerDedicatedFundingShareDialog from './MultiplayerDedicatedFundingShareDialog.vue'
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
 
 const { t, locale } = useI18n()
@@ -862,6 +966,9 @@ const { servers: datServers, addServer } = injection(kInstanceServerInfo)
 const { enabledMods } = injection(kInstanceModsContext)
 const { gameProfile, userProfile } = injection(kUserContext)
 const dedicatedService = useService(DedicatedRentalServiceKey)
+const accountService = useService(XmclAccountServiceKey)
+const availableBalanceMinor = ref<number | undefined>()
+const fundingShareDialogOpen = ref(false)
 const { bindings, bind, unbind } = useDedicatedServerBindings()
 const agent = injection(kAgent)
 const agentSettings = useAgentSettings()
@@ -1427,16 +1534,72 @@ function goToTogetherServers() {
   router.push({ path: '/multiplayer', hash: '#dedicated-servers' })
 }
 
+function goToTogetherBilling() {
+  router.push({ path: '/multiplayer', hash: '#billing' })
+}
+
+const graceNowMs = ref(Date.now())
+const activeGraceCountdown = computed(() =>
+  formatGraceCountdown(activeService.value?.activeAllocation?.graceExpiresAt, graceNowMs.value),
+)
+const { pause: pauseGraceClock, resume: resumeGraceClock } = useIntervalFn(
+  () => {
+    graceNowMs.value = Date.now()
+  },
+  1000,
+  { immediate: false },
+)
+watch(
+  () => !!activeService.value?.activeAllocation?.graceExpiresAt,
+  (active) => {
+    if (active) {
+      graceNowMs.value = Date.now()
+      resumeGraceClock()
+    } else {
+      pauseGraceClock()
+    }
+  },
+  { immediate: true },
+)
+
+async function onStarterPackFulfilled(payload: { serviceId?: string }) {
+  await refresh()
+  if (payload.serviceId) {
+    bind(payload.serviceId, path.value)
+    deploying.value = true
+    try {
+      const res = await dedicatedService.deployInstanceToDedicatedRental({
+        serviceId: payload.serviceId,
+        instancePath: path.value,
+      })
+      deploySummary.value = t('dedicatedServer.syncDone', {
+        remote: res.remoteModCount,
+        bundled: res.bundledModCount + res.bundledConfigCount,
+        size: formatBytes(res.bundleSizeBytes),
+      })
+    } catch (deployErr) {
+      errorMessage.value = getErrorMessage(deployErr) || t('dedicatedServer.syncError')
+    } finally {
+      deploying.value = false
+    }
+    await refresh()
+  }
+}
+
 async function refresh() {
   loading.value = true
   errorMessage.value = undefined
   requiresSignIn.value = false
   try {
-    const [nextServices, catalog] = await Promise.all([
+    const [nextServices, catalog, overview] = await Promise.all([
       dedicatedService.listDedicatedRentalServices(),
       dedicatedService.getDedicatedRentalCatalog().catch(() => undefined),
+      accountService.getTogetherOverview().catch(() => undefined),
     ])
     services.value = nextServices
+    if (overview) {
+      availableBalanceMinor.value = overview.balance.available.amountMinor
+    }
     if (catalog) {
       offers.value = catalog.offers
       recommendedRegionCode.value = catalog.recommendedRegionCode

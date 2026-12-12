@@ -92,6 +92,8 @@ export interface DedicatedRentalAllocation {
   stopReason?: string
   consoleTail?: string[]
   leaseExpiresAt: string
+  graceStartedAt?: string
+  graceExpiresAt?: string
   usage: DedicatedRentalUsage
   createdAt: string
   readyAt?: string
@@ -196,6 +198,29 @@ export interface DedicatedRentalWorldDownloadResult {
   expiresAt: string
 }
 
+export interface DedicatedRentalFundingSummary {
+  poolAvailableMinor: number
+  poolReservedMinor: number
+  currency: string
+  estimatedHoursFromPool: number
+  shareCode?: string
+  shareEnabled: boolean
+  totalContributedMinor: number
+  contributionCount: number
+}
+
+export interface DedicatedRentalFundingLinkResult {
+  shareEnabled: boolean
+  shareCode?: string
+  shareOrigin?: string
+  poolAvailableMinor?: number
+  poolReservedMinor?: number
+  currency?: string
+  estimatedHoursFromPool?: number
+  totalContributedMinor?: number
+  contributionCount?: number
+}
+
 export interface DedicatedRentalServiceRecord {
   serviceId: string
   accountId: string
@@ -203,12 +228,13 @@ export interface DedicatedRentalServiceRecord {
   subdomain?: string
   hostname?: string
   offer: DedicatedRentalOffer
-  status: 'active' | 'cancelled'
+  status: 'active' | 'cancelled' | 'past_due'
   generation: number
   idleAutoStopMinutes?: number
   activeAllocationId?: string | null
   canonical?: DedicatedRentalCanonicalSnapshot
   modpack?: DedicatedRentalModpackConfig
+  funding?: DedicatedRentalFundingSummary
   currentPeriodStartedAt: string
   currentPeriodEndsAt: string
   createdAt: string
@@ -290,6 +316,12 @@ export interface DedicatedRentalService {
     serviceId: string,
     forceEmergency?: boolean,
   ): Promise<DedicatedRentalReleaseResult>
+  getDedicatedRentalFundingLink(serviceId: string): Promise<DedicatedRentalFundingLinkResult>
+  enableDedicatedRentalFundingLink(
+    serviceId: string,
+    options?: { rotate?: boolean },
+  ): Promise<DedicatedRentalFundingLinkResult>
+  disableDedicatedRentalFundingLink(serviceId: string): Promise<DedicatedRentalFundingLinkResult>
   /**
    * Builds a lean `.xmcl-server-bundle` ZIP from a local launcher instance:
    * - Known Modrinth / CurseForge mods with public download URLs are omitted from

@@ -626,8 +626,10 @@
         >
           <MultiplayerDedicatedServers
             :ai-escalations-per-period="togetherOverview?.allowances?.aiEscalations?.perServicePerPeriod"
+            :available-balance-minor="togetherOverview?.balance.available.amountMinor"
             @balance-changed="refreshTogether"
             @services-updated="dedicatedServices = $event"
+            @open-billing="navigateSection('billing')"
           />
         </section>
 
@@ -658,8 +660,10 @@
             @refresh="refreshTogether"
             @claim-trial="claimTogetherTrial"
             @top-up="createTogetherTopUp"
+            @checkout-together="checkoutTogetherHome"
             @subscribe="subscribeTogether"
             @cancel="cancelTogether"
+            @reactivate="reactivateTogether"
             @navigate="navigateSection($event)"
           />
         </section>
@@ -828,7 +832,8 @@ import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordina
 import { kInstances } from '@/composables/instances'
 import { kPeerState } from '@/composables/peers'
 import { useSettings } from '@/composables/setting'
-import { formatDedicatedMoney } from '@/util/dedicatedRental'
+import { formatDedicatedMoney, mapLocaleToWaffoLanguage } from '@/util/dedicatedRental'
+import { openValidatedWaffoCheckout, useWaffoOrderPolling } from '@/composables/waffoOrderPolling'
 import { getErrorMessage } from '@/util/error'
 import { kAgent } from '@/composables/agent'
 import { useAgentChatOpen } from '@/composables/agentChat'
@@ -846,7 +851,6 @@ import {
   getVisibleRoomPeerMembers,
   hasLongConnectionProblem,
   isProblematicNatType,
-  isWaffoCheckoutUrl,
   mergeRoomPeerConnections,
   shouldRecommendTogether,
   updateConnectionProblemSince,
@@ -1408,9 +1412,27 @@ onScopeDispose(() => {
 })
 
 const togetherOverview = shallowRef<XmclTogetherOverview>()
-const togetherOrder = shallowRef<XmclTogetherOrder>()
 const togetherLoading = ref(false)
 const togetherError = shallowRef<unknown>()
+const {
+  order: togetherOrder,
+  trackOrder: trackTogetherOrder,
+  checkNow: checkTogetherOrderNow,
+} = useWaffoOrderPolling({
+  onSettled: async (settled, pending) => {
+    if (settled.status === 'completed') {
+      await refreshTogether()
+      if (pending.kind === 'together_home') {
+        await refreshIceServers()
+        void agentSettings.refreshStatus().catch(() => {})
+      }
+      if (pending.kind === 'dedicated_starter_pack') {
+        await refreshDedicatedServices()
+      }
+    }
+  },
+})
+
 async function runTogether(action: () => Promise<void>) {
   if (togetherLoading.value) return
   togetherLoading.value = true
@@ -1425,8 +1447,7 @@ async function runTogether(action: () => Promise<void>) {
 }
 function refreshTogether() {
   return runTogether(async () => {
-    if (togetherOrder.value?.status === 'pending')
-      togetherOrder.value = await togetherService.getTogetherOrder(togetherOrder.value.orderId)
+    await checkTogetherOrderNow()
     togetherOverview.value = await togetherService.getTogetherOverview()
   })
 }
@@ -1442,12 +1463,20 @@ function claimTogetherTrial() {
 }
 function createTogetherTopUp(amountMinor: number) {
   return runTogether(async () => {
-    togetherOrder.value = await togetherService.createTogetherOrder(amountMinor)
-    const approvalUrl = togetherOrder.value.approvalUrl
-    if (!approvalUrl || !isWaffoCheckoutUrl(approvalUrl)) {
-      throw new Error('invalid_waffo_checkout_url')
-    }
-    open(approvalUrl, '_blank')
+    const created = await togetherService.createTogetherOrder(amountMinor)
+    openValidatedWaffoCheckout(created.approvalUrl)
+    trackTogetherOrder(created, 'top_up')
+  })
+}
+function checkoutTogetherHome(payload: { mode: 'subscription' | 'pass'; months?: 1 | 3 | 12 }) {
+  return runTogether(async () => {
+    const created = await togetherService.createTogetherHomeCheckout({
+      mode: payload.mode,
+      months: payload.months,
+      language: mapLocaleToWaffoLanguage(locale.value),
+    })
+    openValidatedWaffoCheckout(created.approvalUrl)
+    trackTogetherOrder(created, 'together_home')
   })
 }
 function subscribeTogether() {
@@ -1462,6 +1491,14 @@ function cancelTogether() {
   return runTogether(async () => {
     await togetherService.cancelTogether()
     togetherOverview.value = await togetherService.getTogetherOverview()
+    void agentSettings.refreshStatus().catch(() => {})
+  })
+}
+function reactivateTogether() {
+  return runTogether(async () => {
+    await togetherService.reactivateTogether()
+    togetherOverview.value = await togetherService.getTogetherOverview()
+    await refreshIceServers()
     void agentSettings.refreshStatus().catch(() => {})
   })
 }
@@ -1493,9 +1530,6 @@ watch(section, (next) => {
   if (next === 'billing' || next === 'dedicated-servers') {
     void refreshDedicatedServices()
   }
-})
-useEventListener(window, 'focus', () => {
-  if (togetherOrder.value?.status === 'pending') void refreshTogether()
 })
 
 const relayAllowance = computed(() =>

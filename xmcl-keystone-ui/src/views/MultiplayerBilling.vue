@@ -84,57 +84,171 @@
         :elevation="tokens.cardSubsectionElevation.value"
       >
         <!-- Together Home row -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pa-5">
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <v-icon size="20" color="primary">hub</v-icon>
-              <span class="text-base font-semibold">Together Home</span>
-              <v-chip
-                v-if="hasActiveSubscription"
-                :color="overview?.subscription?.status === 'active' ? 'success' : 'warning'"
-                size="x-small"
-                variant="tonal"
-              >
-                {{ t(`multiplayer.subscription.${overview?.subscription?.status}`) }}
-              </v-chip>
-              <v-chip v-else size="x-small" variant="tonal">
-                {{ t('multiplayer.notSubscribed') }}
-              </v-chip>
+        <div class="flex flex-col gap-4 pa-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <v-icon size="20" color="primary">hub</v-icon>
+                <span class="text-base font-semibold">Together Home</span>
+                <v-chip
+                  v-if="hasActiveSubscription"
+                  :color="overview?.subscription?.status === 'active' ? 'success' : 'warning'"
+                  size="x-small"
+                  variant="tonal"
+                >
+                  {{ t(`multiplayer.subscription.${overview?.subscription?.status}`) }}
+                </v-chip>
+                <v-chip v-else size="x-small" variant="tonal">
+                  {{ t('multiplayer.notSubscribed') }}
+                </v-chip>
+                <v-chip
+                  v-if="hasActiveSubscription && billingSourceLabel"
+                  size="x-small"
+                  variant="outlined"
+                  color="primary"
+                  data-testid="billing-source-chip"
+                >
+                  {{ billingSourceLabel }}
+                </v-chip>
+                <v-chip
+                  v-if="hasActiveSubscription && overview?.subscription?.paymentLast4"
+                  size="x-small"
+                  variant="tonal"
+                >
+                  •••• {{ overview.subscription.paymentLast4 }}
+                </v-chip>
+              </div>
+              <div class="mt-1 text-sm opacity-75">
+                {{ overview ? formatMoney(overview.offer.monthlyPrice) : '$2.99' }}
+                / {{ t('multiplayer.month') }}
+                <span v-if="overview?.subscription?.cancelAtPeriodEnd" class="ml-2 text-warning">
+                  · {{ t('multiplayer.cancelsAtPeriodEnd') }}
+                </span>
+              </div>
             </div>
-            <div class="mt-1 text-sm opacity-75">
-              {{ overview ? formatMoney(overview.offer.monthlyPrice) : '$2.99' }}
-              / {{ t('multiplayer.month') }}
+
+            <div class="flex flex-wrap items-center gap-2">
+              <v-btn
+                v-if="showNavigation"
+                size="small"
+                variant="tonal"
+                prepend-icon="group"
+                @click="$emit('navigate', 'connections')"
+              >
+                {{ t('multiplayer.openP2p') }}
+              </v-btn>
+              <template v-if="hasActiveSubscription">
+                <v-btn
+                  v-if="overview?.subscription?.cancelAtPeriodEnd"
+                  size="small"
+                  color="primary"
+                  variant="flat"
+                  :loading="loading"
+                  data-testid="billing-reactivate-btn"
+                  @click="$emit('reactivate')"
+                >
+                  {{ t('multiplayer.reactivateTogether') }}
+                </v-btn>
+                <v-btn
+                  v-else
+                  size="small"
+                  variant="text"
+                  :loading="loading"
+                  @click="$emit('cancel')"
+                >
+                  {{ t('multiplayer.cancelTogether') }}
+                </v-btn>
+              </template>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <v-btn
-              v-if="showNavigation"
-              size="small"
-              variant="tonal"
-              prepend-icon="group"
-              @click="$emit('navigate', 'connections')"
-            >
-              {{ t('multiplayer.openP2p') }}
-            </v-btn>
-            <v-btn
-              v-if="!hasActiveSubscription"
-              size="small"
-              color="primary"
-              :loading="loading"
-              @click="$emit('subscribe')"
-            >
-              {{ t('multiplayer.buyTogether') }}
-            </v-btn>
-            <v-btn
-              v-else-if="!overview?.subscription?.cancelAtPeriodEnd"
-              size="small"
-              variant="text"
-              :loading="loading"
-              @click="$emit('cancel')"
-            >
-              {{ t('multiplayer.cancelTogether') }}
-            </v-btn>
+          <!-- Dual-track Checkout when not subscribed -->
+          <div
+            v-if="!hasActiveSubscription"
+            class="flex flex-col gap-3 rounded-xl pa-4 together-checkout-box"
+            data-testid="billing-together-dual-track"
+          >
+            <div class="flex flex-wrap items-center gap-2">
+              <v-btn
+                v-if="subscriptionCheckoutEnabled"
+                color="primary"
+                variant="flat"
+                prepend-icon="autorenew"
+                :loading="loading"
+                data-testid="billing-subscribe-auto-btn"
+                @click="$emit('checkout-together', { mode: 'subscription' })"
+              >
+                {{
+                  t('multiplayer.subscribeAutoRenew', {
+                    price: overview ? formatMoney(overview.offer.monthlyPrice) : '$2.99',
+                  })
+                }}
+              </v-btn>
+              <v-btn
+                v-else
+                color="primary"
+                variant="flat"
+                prepend-icon="open_in_new"
+                :loading="loading"
+                data-testid="billing-pass-primary-btn"
+                @click="$emit('checkout-together', { mode: 'pass', months: selectedPassMonths })"
+              >
+                {{
+                  t('multiplayer.buyOneTimePassCta', {
+                    price: formatPassPrice(selectedPassMonths),
+                  })
+                }}
+              </v-btn>
+
+              <v-btn
+                v-if="canPayFromWallet"
+                size="small"
+                variant="tonal"
+                prepend-icon="account_balance_wallet"
+                :loading="loading"
+                data-testid="billing-pay-wallet-btn"
+                @click="$emit('subscribe')"
+              >
+                {{
+                  t('multiplayer.payFromWallet', {
+                    price: overview ? formatMoney(overview.offer.monthlyPrice) : '$2.99',
+                  })
+                }}
+              </v-btn>
+            </div>
+
+            <div v-if="subscriptionCheckoutEnabled" class="text-xs opacity-70">
+              {{ t('multiplayer.autoRenewMethodsHint') }}
+            </div>
+
+            <div v-if="directPassEnabled" class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs font-medium opacity-75">
+                {{ t('multiplayer.oneTimePassLabel') }}:
+              </span>
+              <v-btn
+                v-for="opt in passOptions"
+                :key="opt.months"
+                size="x-small"
+                :variant="selectedPassMonths === opt.months ? 'tonal' : 'outlined'"
+                :color="selectedPassMonths === opt.months ? 'primary' : undefined"
+                :loading="loading"
+                :data-testid="`billing-pass-${opt.months}m-btn`"
+                @click="onSelectPass(opt.months)"
+              >
+                {{
+                  t('multiplayer.passOptionLabel', {
+                    months: opt.months,
+                    price: formatMoney({
+                      currency: overview?.offer.monthlyPrice.currency || 'USD',
+                      amountMinor: opt.amountMinor,
+                    }),
+                  })
+                }}
+              </v-btn>
+            </div>
+            <div v-if="directPassEnabled" class="text-xs opacity-65">
+              {{ t('multiplayer.oneTimePassMethodsHint') }}
+            </div>
           </div>
         </div>
 
@@ -247,12 +361,14 @@ import type {
 
 const tokens = injection(kSurfaceTokens)
 
-defineEmits<{
+const emit = defineEmits<{
   refresh: []
   'claim-trial': []
   'top-up': [amountMinor: number]
+  'checkout-together': [payload: { mode: 'subscription' | 'pass'; months?: 1 | 3 | 12 }]
   subscribe: []
   cancel: []
+  reactivate: []
   navigate: [section: 'connections' | 'dedicated-servers']
 }>()
 
@@ -285,6 +401,52 @@ const validTopUpAmount = computed(
 const hasActiveSubscription = computed(
   () => !!props.overview?.subscription && props.overview.subscription.status !== 'cancelled',
 )
+
+const subscriptionCheckoutEnabled = computed(
+  () => props.overview?.offer.checkoutModes?.subscription.enabled !== false,
+)
+
+const directPassEnabled = computed(
+  () => props.overview?.offer.checkoutModes?.directPass.enabled !== false,
+)
+
+const passOptions = computed(() => {
+  const fromOffer = props.overview?.offer.passOptions
+  if (fromOffer && fromOffer.length > 0) return fromOffer
+  return [
+    { months: 1 as const, amountMinor: 299 },
+    { months: 3 as const, amountMinor: 897 },
+    { months: 12 as const, amountMinor: 2990 },
+  ]
+})
+
+const selectedPassMonths = ref<1 | 3 | 12>(1)
+
+const canPayFromWallet = computed(() => {
+  const available = props.overview?.balance.available.amountMinor ?? 0
+  const price = props.overview?.offer.monthlyPrice.amountMinor ?? 299
+  return available >= price
+})
+
+const billingSourceLabel = computed(() => {
+  const source = props.overview?.subscription?.billingSource
+  if (source === 'waffo_subscription') return t('multiplayer.billingSourceWaffo')
+  if (source === 'wallet') return t('multiplayer.billingSourceWallet')
+  return ''
+})
+
+function formatPassPrice(months: 1 | 3 | 12) {
+  const opt = passOptions.value.find((p) => p.months === months) ?? passOptions.value[0]
+  return formatMoney({
+    currency: props.overview?.offer.monthlyPrice.currency || 'USD',
+    amountMinor: opt?.amountMinor ?? 299,
+  })
+}
+
+function onSelectPass(months: 1 | 3 | 12) {
+  selectedPassMonths.value = months
+  emit('checkout-together', { mode: 'pass', months })
+}
 
 const aiEscalationsAllowance = computed(() => props.overview?.allowances?.aiEscalations)
 
@@ -320,5 +482,10 @@ function formatMoney(money: XmclTogetherMoney) {
     rgba(var(--v-theme-primary), 0.1),
     var(--surface-bg) 70%
   );
+}
+
+.together-checkout-box {
+  background: rgba(var(--v-theme-on-surface), 0.035);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
 }
 </style>

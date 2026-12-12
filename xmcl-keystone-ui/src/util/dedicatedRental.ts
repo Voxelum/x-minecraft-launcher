@@ -693,10 +693,98 @@ export function formatDedicatedRentalError(
   if (combined.includes('subdomain_reserved') || combined.includes('reserved_subdomain')) {
     return t('dedicatedServer.subdomainReserved')
   }
+  if (combined.includes('insufficient_balance')) {
+    return t('dedicatedServer.insufficientBalanceError')
+  }
   if (combined.includes('invalid_subdomain') || combined.includes('subdomain_invalid')) {
     return t('dedicatedServer.subdomainInvalid')
   }
   return msg || (fallbackKey ? t(fallbackKey) : '')
+}
+
+export function isInsufficientBalanceError(error: unknown): boolean {
+  const msg = getErrorMessage(error)
+  const code = extractDedicatedErrorCode(error) ?? ''
+  return `${code} ${msg}`.toLowerCase().includes('insufficient_balance')
+}
+
+export const DEDICATED_STARTER_PACK_PRESETS_MINOR = [500, 1000, 2000] as const
+
+export function calculateStarterPackTotalMinor(
+  offer: Pick<DedicatedRentalOffer, 'monthlyBaseMinor'>,
+  runtimeTopUpMinor: number,
+): number {
+  const topUp = Math.max(0, Math.round(runtimeTopUpMinor))
+  return offer.monthlyBaseMinor + topUp
+}
+
+export function estimateDedicatedHoursFromMinor(
+  amountMinor: number,
+  hourlyMinor: number,
+): number {
+  if (!Number.isFinite(amountMinor) || amountMinor <= 0 || !Number.isFinite(hourlyMinor) || hourlyMinor <= 0) {
+    return 0
+  }
+  return Math.round((amountMinor / hourlyMinor) * 10) / 10
+}
+
+export function formatEstimatedHours(hours: number): string {
+  if (!Number.isFinite(hours) || hours <= 0) return '0'
+  return Number.isInteger(hours) ? String(hours) : hours.toFixed(1)
+}
+
+export function mapLocaleToWebLocale(locale?: string): string {
+  const raw = (locale || 'en').trim().toLowerCase()
+  if (raw.startsWith('zh-tw') || raw.startsWith('zh-hk') || raw.startsWith('zh-hant')) {
+    return 'zh-TW'
+  }
+  if (raw.startsWith('zh')) {
+    return 'zh-CN'
+  }
+  if (raw.startsWith('ja')) return 'ja'
+  if (raw.startsWith('ko')) return 'ko'
+  if (raw.startsWith('ru')) return 'ru'
+  if (raw.startsWith('es')) return 'es'
+  if (raw.startsWith('fr')) return 'fr'
+  if (raw.startsWith('de')) return 'de'
+  if (raw.startsWith('pt')) return 'pt'
+  return 'en'
+}
+
+export function mapLocaleToWaffoLanguage(locale?: string): string {
+  const raw = (locale || 'en').trim().toLowerCase()
+  if (raw.startsWith('zh-tw') || raw.startsWith('zh-hk') || raw.startsWith('zh-hant')) {
+    return 'zh-TW'
+  }
+  if (raw.startsWith('zh')) return 'zh-CN'
+  if (raw.startsWith('ja')) return 'ja'
+  if (raw.startsWith('ko')) return 'ko'
+  if (raw.startsWith('es')) return 'es'
+  if (raw.startsWith('fr')) return 'fr'
+  if (raw.startsWith('de')) return 'de'
+  if (raw.startsWith('pt')) return 'pt'
+  if (raw.startsWith('ru')) return 'ru'
+  return 'en'
+}
+
+export function buildDedicatedFundingShareUrl(
+  shareCode: string,
+  options?: { locale?: string; shareOrigin?: string; dnsBaseDomain?: string },
+): string {
+  const webLocale = mapLocaleToWebLocale(options?.locale)
+  const origin = options?.shareOrigin
+    || (options?.dnsBaseDomain?.includes('staging') ? 'https://staging.xmcl.app' : 'https://www.xmcl.app')
+  return `${origin.replace(/\/+$/, '')}/${webLocale}/together/fund?code=${encodeURIComponent(shareCode)}`
+}
+
+export function formatGraceCountdown(graceExpiresAt: string | undefined, nowMs: number): string | undefined {
+  if (!graceExpiresAt) return undefined
+  const expiresMs = Date.parse(graceExpiresAt)
+  if (!Number.isFinite(expiresMs)) return undefined
+  const remainingSec = Math.max(0, Math.ceil((expiresMs - nowMs) / 1000))
+  const mins = Math.floor(remainingSec / 60)
+  const secs = remainingSec % 60
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }
 
 export interface DedicatedTierPresentation {

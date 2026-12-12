@@ -2,15 +2,21 @@ import { describe, expect, it, vi } from 'vitest'
 import type { DedicatedRentalOffer, DedicatedRentalServiceRecord } from '@xmcl/runtime-api'
 import {
   advanceDedicatedServerStep,
+  buildDedicatedFundingShareUrl,
+  calculateStarterPackTotalMinor,
   createDedicatedIdempotencyKey,
   DEDICATED_REGION_COORDINATES,
+  DEDICATED_STARTER_PACK_PRESETS_MINOR,
   DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+  estimateDedicatedHoursFromMinor,
   estimateDedicatedMonthlySavingsForWeeklyHours,
   estimateDedicatedMonthlyTotalForWeeklyHours,
   extractDedicatedErrorCode,
   formatDedicatedMoney,
   formatDedicatedRentalError,
   formatDedicatedServerAddress,
+  formatEstimatedHours,
+  formatGraceCountdown,
   getDedicatedRegionMapCoord,
   getDedicatedStagePresentation,
   getDedicatedTierPresentation,
@@ -18,11 +24,15 @@ import {
   inferNearestDedicatedRegion,
   isDedicatedOfferHourly,
   isDedicatedServerTransitional,
+  isInsufficientBalanceError,
   isValidDedicatedSubdomain,
+  mapLocaleToWaffoLanguage,
+  mapLocaleToWebLocale,
   resolveDedicatedOfferTierMeta,
   resolveDedicatedTierLimits,
   suggestDefaultSubdomain,
 } from './dedicatedRental'
+import { isWaffoCheckoutUrl } from './multiplayerTogether'
 
 const offer = {
   offerId: 'dedicated-tpe-4g',
@@ -502,5 +512,50 @@ describe('dedicatedRental UI helpers', () => {
     expect(isDedicatedOfferHourly({ billingMode: 'hourly', hourlyMinor: 25 })).toBe(true)
     expect(isDedicatedOfferHourly({ billingMode: 'monthly_flat', hourlyMinor: 25 })).toBe(false)
     expect(isDedicatedOfferHourly({ hourlyMinor: 0 })).toBe(false)
+  })
+
+  it('calculates starter pack totals, hour estimates, share URLs, Waffo language, grace countdown, and checkout allowlist', () => {
+    expect(DEDICATED_STARTER_PACK_PRESETS_MINOR).toEqual([500, 1000, 2000])
+    expect(calculateStarterPackTotalMinor({ monthlyBaseMinor: 399 }, 500)).toBe(899)
+    expect(calculateStarterPackTotalMinor({ monthlyBaseMinor: 399 }, 1000)).toBe(1399)
+    expect(calculateStarterPackTotalMinor({ monthlyBaseMinor: 399 }, 2000)).toBe(2399)
+
+    expect(estimateDedicatedHoursFromMinor(500, 25)).toBe(20)
+    expect(estimateDedicatedHoursFromMinor(500, 22)).toBe(22.7)
+    expect(estimateDedicatedHoursFromMinor(0, 25)).toBe(0)
+    expect(formatEstimatedHours(20)).toBe('20')
+    expect(formatEstimatedHours(22.7)).toBe('22.7')
+    expect(formatEstimatedHours(0)).toBe('0')
+
+    expect(mapLocaleToWebLocale('zh-CN')).toBe('zh-CN')
+    expect(mapLocaleToWebLocale('zh-HK')).toBe('zh-TW')
+    expect(mapLocaleToWebLocale('en-US')).toBe('en')
+    expect(mapLocaleToWaffoLanguage('zh-CN')).toBe('zh-CN')
+    expect(mapLocaleToWaffoLanguage('zh-TW')).toBe('zh-TW')
+    expect(mapLocaleToWaffoLanguage('ja-JP')).toBe('ja')
+    expect(mapLocaleToWaffoLanguage('unknown')).toBe('en')
+
+    expect(
+      buildDedicatedFundingShareUrl('abc123', { locale: 'zh-CN', dnsBaseDomain: 'play.xmcl.app' }),
+    ).toBe('https://www.xmcl.app/zh-CN/together/fund?code=abc123')
+    expect(
+      buildDedicatedFundingShareUrl('abc123', { locale: 'en-US', dnsBaseDomain: 'play-staging.xmcl.app' }),
+    ).toBe('https://staging.xmcl.app/en/together/fund?code=abc123')
+    expect(
+      buildDedicatedFundingShareUrl('abc123', { locale: 'zh-TW', shareOrigin: 'https://staging.xmcl.app' }),
+    ).toBe('https://staging.xmcl.app/zh-TW/together/fund?code=abc123')
+
+    const now = Date.parse('2026-12-10T01:00:00Z')
+    expect(formatGraceCountdown('2026-12-10T01:04:30Z', now)).toBe('04:30')
+    expect(formatGraceCountdown('2026-12-10T00:59:00Z', now)).toBe('00:00')
+    expect(formatGraceCountdown(undefined, now)).toBeUndefined()
+
+    expect(isInsufficientBalanceError({ code: 'insufficient_balance' })).toBe(true)
+    expect(isInsufficientBalanceError({ code: 'other_error' })).toBe(false)
+
+    expect(isWaffoCheckoutUrl('https://checkout.waffo.ai/pay/123')).toBe(true)
+    expect(isWaffoCheckoutUrl('https://pancake.waffo.ai/checkout/123')).toBe(true)
+    expect(isWaffoCheckoutUrl('https://evil.example.com/pay/123')).toBe(false)
+    expect(isWaffoCheckoutUrl('http://checkout.waffo.ai/pay/123')).toBe(false)
   })
 })

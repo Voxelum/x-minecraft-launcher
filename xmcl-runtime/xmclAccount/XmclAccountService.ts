@@ -2,7 +2,9 @@ import {
   XmclAccountServiceKey,
   XmclAccountState,
   type XmclAccountSnapshot,
+  type XmclDedicatedStarterPackOrderOptions,
   type XmclOAuthProvider,
+  type XmclTogetherHomeCheckoutOptions,
   type XmclAccountService as IXmclAccountService,
   type SharedState,
 } from '@xmcl/runtime-api'
@@ -394,6 +396,18 @@ export class XmclAccountService
     return this.api.createTogetherOrder(await this.requireValidCredential(), amountMinor)
   }
 
+  @Singleton()
+  async createTogetherHomeCheckout(options: XmclTogetherHomeCheckoutOptions) {
+    await this.initialize()
+    return this.api.createTogetherHomeCheckout(await this.requireValidCredential(), options)
+  }
+
+  @Singleton()
+  async createDedicatedStarterPackOrder(options: XmclDedicatedStarterPackOrderOptions) {
+    await this.initialize()
+    return this.api.createDedicatedStarterPackOrder(await this.requireValidCredential(), options)
+  }
+
   @Singleton((orderId) => orderId)
   async getTogetherOrder(orderId: string) {
     await this.initialize()
@@ -410,6 +424,12 @@ export class XmclAccountService
   async cancelTogether() {
     await this.initialize()
     return this.api.cancelTogether(await this.requireValidCredential())
+  }
+
+  @Singleton()
+  async reactivateTogether() {
+    await this.initialize()
+    return this.api.reactivateTogether(await this.requireValidCredential())
   }
 
   private async bootstrapCredential(

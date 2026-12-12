@@ -27,9 +27,22 @@
       :type="requiresSignIn ? 'info' : 'error'"
       variant="tonal"
       closable
-      @click:close="errorMessage = undefined"
+      @click:close="clearError"
     >
-      {{ errorMessage }}
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span>{{ errorMessage }}</span>
+        <v-btn
+          v-if="lastErrorInsufficientBalance"
+          size="x-small"
+          color="primary"
+          variant="flat"
+          prepend-icon="payments"
+          data-testid="dedicated-error-top-up-btn"
+          @click="$emit('open-billing')"
+        >
+          {{ t('dedicatedServer.topUpNow') }}
+        </v-btn>
+      </div>
     </v-alert>
 
     <!-- Allocated / Existing Servers -->
@@ -89,6 +102,14 @@
                 <span class="opacity-40">·</span>
                 <span class="font-medium text-primary">
                   MC {{ service.modpack.minecraftVersion }} {{ service.modpack.loader.kind }}
+                </span>
+              </template>
+              <template v-if="service.funding">
+                <span class="opacity-40">·</span>
+                <span class="font-medium text-success" data-testid="dedicated-server-friend-pool">
+                  {{ t('dedicatedServer.friendPoolShort') }}:
+                  {{ formatMoney(service.funding.currency || service.offer.currency, service.funding.poolAvailableMinor) }}
+                  (~{{ formatEstimatedHours(service.funding.estimatedHoursFromPool) }} {{ t('dedicatedServer.hoursShort') }})
                 </span>
               </template>
             </div>
@@ -254,6 +275,16 @@
               </span>
               <v-btn
                 size="x-small"
+                variant="tonal"
+                color="primary"
+                prepend-icon="share"
+                data-testid="dedicated-server-chip-in-btn"
+                @click="openFundingShare(service)"
+              >
+                {{ t('dedicatedServer.shareChipInLink') }}
+              </v-btn>
+              <v-btn
+                size="x-small"
                 variant="text"
                 prepend-icon="edit"
                 data-testid="dedicated-server-edit-subdomain-btn"
@@ -299,6 +330,66 @@
             </div>
           </div>
         </div>
+
+        <!-- Low-Balance Grace Period Alert -->
+        <v-alert
+          v-if="graceCountdown(service)"
+          type="warning"
+          variant="tonal"
+          density="compact"
+          class="mt-3"
+          data-testid="dedicated-server-grace-alert"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium">
+              {{ t('dedicatedServer.gracePeriodBanner', { countdown: graceCountdown(service) }) }}
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <v-btn
+                size="x-small"
+                color="warning"
+                variant="flat"
+                prepend-icon="payments"
+                @click="$emit('open-billing')"
+              >
+                {{ t('multiplayer.addFunds') }}
+              </v-btn>
+              <v-btn
+                size="x-small"
+                variant="tonal"
+                prepend-icon="share"
+                @click="openFundingShare(service)"
+              >
+                {{ t('dedicatedServer.copyChipInLink') }}
+              </v-btn>
+            </div>
+          </div>
+        </v-alert>
+
+        <!-- Past Due Recovery Alert -->
+        <v-alert
+          v-if="service.status === 'past_due'"
+          type="error"
+          variant="tonal"
+          density="compact"
+          class="mt-3"
+          data-testid="dedicated-server-past-due-alert"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium">
+              {{ t('dedicatedServer.pastDueBanner') }}
+            </span>
+            <v-btn
+              size="x-small"
+              color="error"
+              variant="flat"
+              prepend-icon="payments"
+              @click="$emit('open-billing')"
+            >
+              {{ t('multiplayer.addFunds') }}
+            </v-btn>
+          </div>
+        </v-alert>
 
         <v-alert
           v-if="service.activeAllocation?.lastError"
@@ -361,9 +452,19 @@
       :offer="selectedOffer"
       :dns-base-domain="dnsBaseDomain"
       :default-subdomain="defaultSubdomain"
+      :available-balance-minor="availableBalanceMinor"
       :creating="creating"
       :error="createDialogError"
       @confirm="confirmCreate"
+      @starter-pack-fulfilled="onStarterPackFulfilled"
+    />
+
+    <!-- Friend Chip-In Share Link Dialog -->
+    <MultiplayerDedicatedFundingShareDialog
+      v-model="fundingShareDialogOpen"
+      :service="activeFundingShareService"
+      :dns-base-domain="dnsBaseDomain"
+      @updated="refresh"
     />
 
     <!-- Live Console Dialog -->
@@ -432,10 +533,13 @@ import {
   formatDedicatedMoney,
   formatDedicatedRentalError,
   formatDedicatedServerAddress,
+  formatEstimatedHours,
+  formatGraceCountdown,
   getDedicatedStagePresentation,
   getDedicatedTierPresentation,
   isDedicatedOfferHourly,
   isDedicatedServerTransitional,
+  isInsufficientBalanceError,
   resolveDedicatedOfferTierMeta,
   suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
@@ -456,16 +560,19 @@ import {
 } from '@xmcl/runtime-api'
 import MultiplayerDedicatedConsoleDialog from './MultiplayerDedicatedConsoleDialog.vue'
 import MultiplayerDedicatedCreateDialog from './MultiplayerDedicatedCreateDialog.vue'
+import MultiplayerDedicatedFundingShareDialog from './MultiplayerDedicatedFundingShareDialog.vue'
 import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog.vue'
 import MultiplayerDedicatedSettingsDialog from './MultiplayerDedicatedSettingsDialog.vue'
 
 const props = defineProps<{
   aiEscalationsPerPeriod?: number
+  availableBalanceMinor?: number
 }>()
 
 const emit = defineEmits<{
   (e: 'balance-changed'): void
   (e: 'services-updated', services: DedicatedRentalServiceRecord[]): void
+  (e: 'open-billing'): void
 }>()
 
 const { t, locale } = useI18n()
@@ -512,7 +619,53 @@ async function diagnoseServiceError(service: DedicatedRentalServiceRecord) {
 
 const loading = ref(false)
 const errorMessage = ref<string>()
+const lastErrorInsufficientBalance = ref(false)
 const requiresSignIn = ref(false)
+
+function clearError() {
+  errorMessage.value = undefined
+  lastErrorInsufficientBalance.value = false
+}
+
+const nowMs = ref(Date.now())
+const hasGracePeriod = computed(() =>
+  services.value.some((s) => !!s.activeAllocation?.graceExpiresAt),
+)
+const { pause: pauseGraceTick, resume: resumeGraceTick } = useIntervalFn(
+  () => {
+    nowMs.value = Date.now()
+  },
+  1000,
+  { immediate: false },
+)
+watch(hasGracePeriod, (active) => {
+  if (active) {
+    nowMs.value = Date.now()
+    resumeGraceTick()
+  } else {
+    pauseGraceTick()
+  }
+}, { immediate: true })
+
+function graceCountdown(service: DedicatedRentalServiceRecord) {
+  return formatGraceCountdown(service.activeAllocation?.graceExpiresAt, nowMs.value)
+}
+
+const fundingShareDialogOpen = ref(false)
+const fundingShareServiceId = ref<string>()
+const activeFundingShareService = computed(() =>
+  services.value.find((s) => s.serviceId === fundingShareServiceId.value),
+)
+
+function openFundingShare(service: DedicatedRentalServiceRecord) {
+  fundingShareServiceId.value = service.serviceId
+  fundingShareDialogOpen.value = true
+}
+
+async function onStarterPackFulfilled() {
+  await refresh()
+  emit('balance-changed')
+}
 const offers = ref<DedicatedRentalOffer[]>([])
 const recommendedRegionCode = ref<string>()
 const dnsBaseDomain = ref('play.xmcl.app')
@@ -734,7 +887,7 @@ async function saveSubdomain(service: DedicatedRentalServiceRecord) {
 
 async function start(service: DedicatedRentalServiceRecord) {
   busyServiceId.value = service.serviceId
-  errorMessage.value = undefined
+  clearError()
   try {
     await dedicatedService.startDedicatedRentalService(
       service.serviceId,
@@ -743,6 +896,7 @@ async function start(service: DedicatedRentalServiceRecord) {
     await refresh()
     emit('balance-changed')
   } catch (err) {
+    lastErrorInsufficientBalance.value = isInsufficientBalanceError(err)
     errorMessage.value = formatDedicatedRentalError(err, t, 'dedicatedServer.startError')
   } finally {
     busyServiceId.value = undefined
