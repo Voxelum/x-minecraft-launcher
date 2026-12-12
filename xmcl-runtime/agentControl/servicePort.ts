@@ -1,5 +1,6 @@
+import { randomUUID } from 'node:crypto'
 import os from 'node:os'
-import { access, stat } from 'node:fs/promises'
+import { access, readdir, stat } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import {
   type CompatibleDetail,
@@ -29,6 +30,8 @@ import {
   JavaCompatibleState,
   type AgentMarketProjectListPresentation,
   type AgentMarketProjectType,
+  type DedicatedRentalService as IDedicatedRentalService,
+  type DedicatedRentalUpdateInput,
   type Java,
   type JavaRecord,
   type VersionHeader,
@@ -51,8 +54,8 @@ export interface XmclControlServices {
   instances: {
     getSharedInstancesState(): Promise<{
       path?: string
-      instances: Array<{ path: string; name: string; runtime?: object; version?: string; java?: string; remoteServer?: unknown }>
-      all: Record<string, { name?: string; runtime?: object; version?: string; java?: string; remoteServer?: unknown }>
+      instances: Array<{ path: string; name: string; runtime?: object; version?: string; java?: string; remoteServer?: unknown; serverConfig?: unknown }>
+      all: Record<string, { name?: string; runtime?: object; version?: string; java?: string; remoteServer?: unknown; serverConfig?: unknown }>
     }>
     createInstance(options: { name: string; runtime?: Record<string, string> }): Promise<string>
     duplicateInstance?(path: string): Promise<string>
@@ -290,6 +293,7 @@ export interface XmclControlServices {
   }
   processes: {
     kill(pid: number, force?: boolean): Promise<void>
+    sendServerCommand?(pid: number, command: string): Promise<boolean>
     getGameProcesses(): Promise<
       Array<{ pid: number; launchId?: string; side: string; ready: boolean; options: { gameDirectory: string } }>
     >
@@ -518,6 +522,32 @@ export interface XmclControlServices {
     startService(instancePath: string): Promise<unknown>
     stopService(instancePath: string): Promise<unknown>
     restartService(instancePath: string): Promise<unknown>
+    getStatus?(instancePath: string): Promise<unknown>
+    tailLog?(instancePath: string, lines?: number): Promise<string>
+    sendCommand?(instancePath: string, command: string): Promise<{ ok: boolean; message?: string }>
+    readRemoteFile?(instancePath: string, file: string): Promise<string>
+    writeRemoteFile?(instancePath: string, file: string, content: string): Promise<void>
+    previewServerDeployment?(instancePath: string, plan: unknown): Promise<unknown>
+    uploadServer?(instancePath: string, options: unknown, plan: unknown): Promise<void>
+  }
+  dedicatedRental?: IDedicatedRentalService
+  multiplayer?: {
+    getPeerState(): Promise<Record<string, unknown>>
+    refreshNatType?(): Promise<void>
+    getNetworkSettings?(): {
+      httpProxy?: string
+      httpProxyEnabled?: boolean
+      multiplayerTransport?: string
+      apiSets?: unknown
+    }
+    getTogetherOverview?(): Promise<{
+      subscription?: { status?: string } | null
+      allowances?: {
+        turnEgressBytes?: unknown
+        aiEscalations?: unknown
+      }
+    } | undefined>
+    getLogsDir?(): Promise<string>
   }
   system?: {
     getSystemInfo(): Promise<SystemInfoSummary>
@@ -2834,6 +2864,60 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       return { ok: true as const }
     },
 
+    async sendServerConsoleCommand(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      command: string
+      pid?: number
+    }) {
+      const command = input.command.trim()
+      if (!command) {
+        throw Object.assign(new Error('Console command cannot be empty.'), { code: 'validation', retryable: false })
+      }
+      if (/[\r\n]/.test(command)) {
+        throw Object.assign(new Error('Console command must be a single line.'), { code: 'validation', retryable: false })
+      }
+      if (command.length > 500) {
+        throw Object.assign(new Error('Console command exceeds the 500-character limit.'), { code: 'validation', retryable: false })
+      }
+      if (!services.processes.sendServerCommand) {
+        throw Object.assign(new Error('Sending local server console commands is not supported on this host.'), {
+          code: 'unavailable',
+          retryable: false,
+        })
+      }
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const serverProcesses = (await services.processes.getGameProcesses()).filter(
+        (p) => p.options.gameDirectory === instancePath && p.side === 'server',
+      )
+      if (serverProcesses.length === 0) {
+        throw Object.assign(
+          new Error(`No running local server process found for instance: ${instancePath}. Start the server with server_start first.`),
+          { code: 'conflict', retryable: false },
+        )
+      }
+      const target = input.pid !== undefined
+        ? serverProcesses.find((p) => p.pid === input.pid)
+        : serverProcesses[0]
+      if (!target) {
+        throw Object.assign(
+          new Error(`PID ${input.pid} is not a running local server process for instance: ${instancePath}.`),
+          { code: 'conflict', retryable: false },
+        )
+      }
+      const ok = await services.processes.sendServerCommand(target.pid, command)
+      if (!ok) {
+        throw Object.assign(
+          new Error(`Failed to write command to local server stdin (PID ${target.pid}). The server may be shutting down or stdin is closed.`),
+          { code: 'unavailable', retryable: true },
+        )
+      }
+      return { ok: true as const, pid: target.pid, command }
+    },
+
     ...(services.remoteServer
       ? {
           async testRemoteServer(input: { instanceId?: ReturnType<typeof asInstanceId> }) {
@@ -2879,6 +2963,480 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               case 'restart':
                 return services.remoteServer!.restartService(instancePath)
             }
+          },
+          async getRemoteServerStatus(input: { instanceId?: ReturnType<typeof asInstanceId> }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              return {
+                error:
+                  'No remote server is configured for this instance. Ask the user to fill in the connection details in Base Setting > Remote Server Admin first.',
+              }
+            }
+            if (!services.remoteServer!.getStatus) {
+              throw Object.assign(new Error('Remote server status is not supported on this host.'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            return services.remoteServer!.getStatus(instancePath)
+          },
+          async readRemoteServerLogs(input: { instanceId?: ReturnType<typeof asInstanceId>; lines?: number }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              throw Object.assign(
+                new Error('No remote server is configured for this instance. Configure it in Base Setting > Remote Server Admin first.'),
+                { code: 'conflict', retryable: false },
+              )
+            }
+            if (!services.remoteServer!.tailLog) {
+              throw Object.assign(new Error('Reading remote server logs is not supported on this host.'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            const lines = Math.max(1, Math.min(500, Math.floor(input.lines ?? 100)))
+            const content = await services.remoteServer!.tailLog(instancePath, lines)
+            return { lines, content }
+          },
+          async sendRemoteServerConsoleCommand(input: { instanceId?: ReturnType<typeof asInstanceId>; command: string }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              throw Object.assign(
+                new Error('No remote server is configured for this instance. Configure it in Base Setting > Remote Server Admin first.'),
+                { code: 'conflict', retryable: false },
+              )
+            }
+            if (!services.remoteServer!.sendCommand) {
+              throw Object.assign(new Error('Sending remote server console commands is not supported on this host.'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            const res = await services.remoteServer!.sendCommand(instancePath, input.command)
+            return { ...res, command: input.command.trim() }
+          },
+          async readRemoteServerFile(input: { instanceId?: ReturnType<typeof asInstanceId>; file: string }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              throw Object.assign(
+                new Error('No remote server is configured for this instance. Configure it in Base Setting > Remote Server Admin first.'),
+                { code: 'conflict', retryable: false },
+              )
+            }
+            if (!services.remoteServer!.readRemoteFile) {
+              throw Object.assign(new Error('Reading remote server files is not supported on this host.'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            const content = await services.remoteServer!.readRemoteFile(instancePath, input.file)
+            return { file: input.file, content }
+          },
+          async writeRemoteServerFile(input: {
+            instanceId?: ReturnType<typeof asInstanceId>
+            file: string
+            content: string
+          }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              throw Object.assign(
+                new Error('No remote server is configured for this instance. Configure it in Base Setting > Remote Server Admin first.'),
+                { code: 'conflict', retryable: false },
+              )
+            }
+            if (!services.remoteServer!.writeRemoteFile) {
+              throw Object.assign(new Error('Writing remote server files is not supported on this host.'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+            await services.remoteServer!.writeRemoteFile(instancePath, input.file, input.content)
+            return { ok: true as const, file: input.file }
+          },
+          async deployRemoteServer(input: {
+            instanceId?: ReturnType<typeof asInstanceId>
+            previewOnly?: boolean
+            policies?: Partial<Record<'config' | 'mods' | 'world' | 'extra', 'mirror' | 'overlay' | 'initialize' | 'preserve'>>
+            signal?: AbortSignal
+          }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            const instance = state.all[instancePath]
+            if (!instance?.remoteServer) {
+              throw Object.assign(
+                new Error('No remote server is configured for this instance. Configure it in Base Setting > Remote Server Admin first.'),
+                { code: 'conflict', retryable: false },
+              )
+            }
+            if (!services.remoteServer!.previewServerDeployment || !services.remoteServer!.uploadServer) {
+              throw Object.assign(new Error('Remote server deployment is not supported on this host.'), {
+                code: 'unavailable',
+                retryable: false,
+              })
+            }
+
+            const serverConfig = (instance.serverConfig ?? {}) as {
+              deployment?: {
+                config?: { policy?: 'mirror' | 'overlay' | 'initialize' | 'preserve'; files?: string[] }
+                mods?: { policy?: 'mirror' | 'overlay' | 'initialize' | 'preserve' }
+                world?: { policy?: 'mirror' | 'overlay' | 'initialize' | 'preserve' }
+                extra?: { policy?: 'mirror' | 'overlay' | 'initialize' | 'preserve'; files?: string[] }
+              }
+            }
+            const policies = {
+              config: input.policies?.config ?? serverConfig.deployment?.config?.policy ?? 'mirror',
+              mods: input.policies?.mods ?? serverConfig.deployment?.mods?.policy ?? 'mirror',
+              world: input.policies?.world ?? serverConfig.deployment?.world?.policy ?? 'initialize',
+              extra: input.policies?.extra ?? serverConfig.deployment?.extra?.policy ?? 'preserve',
+            }
+
+            // Collect files from `<instancePath>/server` matching BaseSettingServerRemote.vue categorization
+            const serverRoot = join(instancePath, 'server')
+            const configFilter = serverConfig.deployment?.config?.files
+              ? new Set(serverConfig.deployment.config.files)
+              : undefined
+            const extraFilter = serverConfig.deployment?.extra?.files
+              ? new Set(serverConfig.deployment.extra.files)
+              : undefined
+            const files: Array<{ path: string; size: number; hashes: Record<string, string>; category: 'config' | 'mods' | 'world' | 'extra' }> = []
+            const walk = async (dir: string, relPrefix: string) => {
+              let entries
+              try {
+                entries = await readdir(dir, { withFileTypes: true })
+              } catch {
+                return
+              }
+              for (const entry of entries) {
+                const rel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name
+                const full = join(dir, entry.name)
+                if (entry.isDirectory()) {
+                  if (rel === 'logs' || rel === 'crash-reports' || rel === 'libraries' || rel === 'versions') continue
+                  await walk(full, rel)
+                } else if (entry.isFile()) {
+                  let category: 'config' | 'mods' | 'world' | 'extra' = 'extra'
+                  if (rel.startsWith('mods/')) category = 'mods'
+                  else if (rel.startsWith('world/')) category = 'world'
+                  else if (
+                    rel.startsWith('config/') ||
+                    rel === 'server.properties' ||
+                    rel === 'eula.txt' ||
+                    rel === 'ops.json' ||
+                    rel === 'whitelist.json' ||
+                    rel === 'banned-ips.json' ||
+                    rel === 'banned-players.json'
+                  ) {
+                    category = 'config'
+                  }
+                  if (category === 'config' && configFilter && configFilter.size > 0 && !configFilter.has(rel)) continue
+                  if (category === 'extra' && extraFilter && extraFilter.size > 0 && !extraFilter.has(rel)) continue
+                  const info = await stat(full).catch(() => undefined)
+                  files.push({ path: rel, size: info?.size ?? 0, hashes: {}, category })
+                }
+              }
+            }
+            await walk(serverRoot, '')
+
+            const plan = { policies, files }
+            const preview = await services.remoteServer!.previewServerDeployment(instancePath, plan)
+            if (input.previewOnly) {
+              return { ok: true as const, previewOnly: true, preview, fileCount: files.length, policies }
+            }
+
+            let version = instance.version
+            if (!version) {
+              version = await services.versions.install({
+                type: 'server',
+                runtime: instance.runtime ?? {},
+                path: instancePath,
+              })
+            }
+            const launchOptions = {
+              version,
+              gameDirectory: instancePath,
+              side: 'server',
+              java: instance.java || '',
+            }
+            await services.remoteServer!.uploadServer(instancePath, launchOptions, plan)
+            return { ok: true as const, previewOnly: false, version, preview, fileCount: files.length, policies }
+          },
+        }
+      : {}),
+
+    ...(services.dedicatedRental
+      ? {
+          async getDedicatedRentalCatalog() {
+            return services.dedicatedRental!.getDedicatedRentalCatalog()
+          },
+          async listDedicatedRentalServices() {
+            return services.dedicatedRental!.listDedicatedRentalServices()
+          },
+          async getDedicatedRentalService(serviceId: string) {
+            return services.dedicatedRental!.getDedicatedRentalService(serviceId)
+          },
+          async createDedicatedRentalService(input: {
+            offerId: string
+            offerVersion: number
+            name?: string
+            subdomain?: string
+            idempotencyKey?: string
+          }) {
+            return services.dedicatedRental!.createDedicatedRentalService({
+              offerId: input.offerId,
+              offerVersion: input.offerVersion,
+              name: input.name,
+              subdomain: input.subdomain,
+              idempotencyKey: input.idempotencyKey || randomUUID(),
+            })
+          },
+          async updateDedicatedRentalService(serviceId: string, input: DedicatedRentalUpdateInput) {
+            return services.dedicatedRental!.updateDedicatedRentalService(serviceId, input)
+          },
+          async deployInstanceToDedicatedRental(input: {
+            serviceId: string
+            instanceId?: ReturnType<typeof asInstanceId>
+            onlineMode?: boolean
+            motd?: string
+          }) {
+            const state = await services.instances.getSharedInstancesState()
+            const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+            if (!instancePath) {
+              throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+            }
+            return services.dedicatedRental!.deployInstanceToDedicatedRental({
+              serviceId: input.serviceId,
+              instancePath,
+              onlineMode: input.onlineMode,
+              motd: input.motd,
+            })
+          },
+          async startDedicatedRentalService(input: { serviceId: string; idempotencyKey?: string }) {
+            return services.dedicatedRental!.startDedicatedRentalService(
+              input.serviceId,
+              input.idempotencyKey || randomUUID(),
+            )
+          },
+          async advanceDedicatedRentalService(input: {
+            serviceId: string
+            action: 'reconcile' | 'bootstrap' | 'release'
+            forceEmergency?: boolean
+          }) {
+            switch (input.action) {
+              case 'reconcile':
+                return services.dedicatedRental!.reconcileDedicatedRentalService(input.serviceId)
+              case 'bootstrap':
+                return services.dedicatedRental!.bootstrapDedicatedRentalService(input.serviceId)
+              case 'release':
+                return services.dedicatedRental!.releaseDedicatedRentalService(
+                  input.serviceId,
+                  input.forceEmergency,
+                )
+            }
+          },
+          async stopDedicatedRentalService(input: { serviceId: string; idempotencyKey?: string }) {
+            return services.dedicatedRental!.stopDedicatedRentalService(
+              input.serviceId,
+              input.idempotencyKey || randomUUID(),
+            )
+          },
+          async getDedicatedRentalConsole(serviceId: string) {
+            return services.dedicatedRental!.getDedicatedRentalConsole(serviceId)
+          },
+          async sendDedicatedRentalConsoleCommand(input: { serviceId: string; command: string }) {
+            return services.dedicatedRental!.sendDedicatedRentalConsoleCommand(
+              input.serviceId,
+              input.command,
+            )
+          },
+          async getDedicatedRentalWorldDownload(serviceId: string) {
+            return services.dedicatedRental!.getDedicatedRentalWorldDownload(serviceId)
+          },
+          async resetDedicatedRentalWorld(serviceId: string) {
+            return services.dedicatedRental!.resetDedicatedRentalWorld(serviceId)
+          },
+          async cancelDedicatedRentalService(serviceId: string) {
+            return services.dedicatedRental!.cancelDedicatedRentalService(serviceId)
+          },
+        }
+      : {}),
+
+    ...(services.multiplayer
+      ? {
+          async getMultiplayerStatus() {
+            const raw = (await services.multiplayer!.getPeerState()) as Record<string, any>
+            const sanitizeIceServer = (s: any) => {
+              if (!s || typeof s !== 'object') return undefined
+              return { urls: s.urls }
+            }
+            const rawConns = Array.isArray(raw.connections) ? raw.connections : []
+            const connections = rawConns.map((c: any) => ({
+              id: c?.id,
+              remoteId: c?.remoteId,
+              userName: c?.userInfo?.name,
+              initiator: Boolean(c?.initiator),
+              connectionState: c?.connectionState,
+              iceGatheringState: c?.iceGatheringState,
+              signalingState: c?.signalingState,
+              ping: c?.ping,
+              selectedCandidate: c?.selectedCandidate
+                ? {
+                    local: c.selectedCandidate.local
+                      ? {
+                          type: c.selectedCandidate.local.type,
+                          transport: c.selectedCandidate.local.transport,
+                        }
+                      : undefined,
+                    remote: c.selectedCandidate.remote
+                      ? {
+                          type: c.selectedCandidate.remote.type,
+                          transport: c.selectedCandidate.remote.transport,
+                        }
+                      : undefined,
+                  }
+                : undefined,
+              iceServer: sanitizeIceServer(c?.iceServer),
+              triedIceServers: Array.isArray(c?.triedIceServers)
+                ? c.triedIceServers.map((s: any) => (typeof s === 'string' ? s : s?.urls)).filter(Boolean)
+                : [],
+            }))
+            const turnservers = Array.isArray(raw.turnservers)
+              ? raw.turnservers.map((t: any) => ({
+                  name: t?.name,
+                  urls: t?.urls,
+                  region: t?.region,
+                }))
+              : []
+            return {
+              group: raw.group,
+              groupRole: raw.groupRole,
+              groupStatus: raw.groupStatus,
+              groupState: raw.groupState,
+              groupError: raw.groupError,
+              groupMembers: Array.isArray(raw.groupMembers)
+                ? raw.groupMembers.map((m: any) => ({ id: m?.id, name: m?.name }))
+                : [],
+              groupMaxPeers: raw.groupMaxPeers,
+              natType: raw.natType,
+              natDeviceInfo: raw.natDeviceInfo
+                ? {
+                    friendlyName: raw.natDeviceInfo.friendlyName,
+                    manufacturer: raw.natDeviceInfo.manufacturer,
+                    modelName: raw.natDeviceInfo.modelName,
+                  }
+                : undefined,
+              ips: Array.isArray(raw.ips) ? raw.ips : [],
+              exposedPorts: Array.isArray(raw.exposedPorts) ? raw.exposedPorts : [],
+              validIceServers: Array.isArray(raw.validIceServers) ? raw.validIceServers : [],
+              icsServersPings: raw.icsServersPings ?? {},
+              turnservers,
+              connections,
+            }
+          },
+          async getMultiplayerNetworkDiagnostics(input?: { refreshNat?: boolean }) {
+            if (input?.refreshNat && services.multiplayer!.refreshNatType) {
+              await services.multiplayer!.refreshNatType().catch(() => undefined)
+            }
+            const osMod = await import('node:os')
+            const ifaces = osMod.networkInterfaces()
+            const interfaces: Array<{ name: string; family: string; address: string; internal: boolean }> = []
+            for (const [name, list] of Object.entries(ifaces)) {
+              for (const item of list ?? []) {
+                interfaces.push({
+                  name,
+                  family: String(item.family),
+                  address: item.address,
+                  internal: item.internal,
+                })
+              }
+            }
+            const redactProxyUrl = (rawUrl?: string) => {
+              if (!rawUrl) return undefined
+              try {
+                const u = new URL(rawUrl)
+                return `${u.protocol}//${u.host}`
+              } catch {
+                return '(configured)'
+              }
+            }
+            const envProxy = {
+              HTTP_PROXY: redactProxyUrl(process.env.HTTP_PROXY || process.env.http_proxy),
+              HTTPS_PROXY: redactProxyUrl(process.env.HTTPS_PROXY || process.env.https_proxy),
+              ALL_PROXY: redactProxyUrl(process.env.ALL_PROXY || process.env.all_proxy),
+            }
+            const launcherSettings = services.multiplayer!.getNetworkSettings?.()
+            const sanitizedSettings = launcherSettings
+              ? {
+                  httpProxyEnabled: Boolean(launcherSettings.httpProxyEnabled),
+                  httpProxy: redactProxyUrl(launcherSettings.httpProxy),
+                  multiplayerTransport: launcherSettings.multiplayerTransport,
+                }
+              : undefined
+            const together = services.multiplayer!.getTogetherOverview
+              ? await services.multiplayer!.getTogetherOverview().catch(() => undefined)
+              : undefined
+            return {
+              platform: process.platform,
+              arch: process.arch,
+              interfaces,
+              envProxy,
+              launcherSettings: sanitizedSettings,
+              togetherHomeActive: together?.subscription?.status === 'active',
+              turnRelayAllowance: together?.allowances?.turnEgressBytes,
+              aiEscalationsAllowance: together?.allowances?.aiEscalations,
+            }
+          },
+          async readMultiplayerLogs(input?: { tailLines?: number; filter?: string }) {
+            const tailLines = Math.max(1, Math.min(300, Math.round(input?.tailLines ?? 100)))
+            const logsDir = services.multiplayer!.getLogsDir
+              ? await services.multiplayer!.getLogsDir()
+              : undefined
+            if (!logsDir) {
+              return { path: '', lines: [], totalLines: 0, truncated: false }
+            }
+            const logPath = join(logsDir, 'multiplayer.log')
+            let rawText = ''
+            try {
+              const fsMod = await import('node:fs/promises')
+              rawText = await fsMod.readFile(logPath, 'utf-8')
+            } catch {
+              return { path: logPath, lines: [], totalLines: 0, truncated: false }
+            }
+            let allLines = rawText.split(/\r?\n/).filter((l) => l.length > 0)
+            if (input?.filter) {
+              const needle = input.filter.toLowerCase()
+              allLines = allLines.filter((l) => l.toLowerCase().includes(needle))
+            }
+            const totalLines = allLines.length
+            const truncated = totalLines > tailLines
+            const lines = truncated ? allLines.slice(-tailLines) : allLines
+            return { path: logPath, lines, totalLines, truncated }
           },
         }
       : {}),

@@ -1,0 +1,125 @@
+import { useLocalStorage } from '@vueuse/core'
+import { XMCL_API_ENVIRONMENT_FLIGHT, resolveXmclApiEnvironment } from '@xmcl/runtime-api'
+import { computed, inject } from 'vue'
+import { kFlights } from './flights'
+
+export type DedicatedServerBindingMap = Record<string, string>
+
+export const DEDICATED_SERVER_BINDINGS_STORAGE_KEY = 'dedicatedServerInstanceBindings'
+
+export function setDedicatedServerBinding(
+  bindings: DedicatedServerBindingMap,
+  serviceId: string,
+  instancePath: string,
+): DedicatedServerBindingMap {
+  const next: DedicatedServerBindingMap = {}
+  for (const [sid, path] of Object.entries(bindings)) {
+    if (sid !== serviceId && path !== instancePath) {
+      next[sid] = path
+    }
+  }
+  next[serviceId] = instancePath
+  return next
+}
+
+export function removeDedicatedServerBinding(
+  bindings: DedicatedServerBindingMap,
+  serviceId: string,
+): DedicatedServerBindingMap {
+  if (!(serviceId in bindings)) return bindings
+  const next = { ...bindings }
+  delete next[serviceId]
+  return next
+}
+
+export function findServiceIdForInstance(
+  bindings: DedicatedServerBindingMap,
+  instancePath: string,
+): string | undefined {
+  for (const [serviceId, path] of Object.entries(bindings)) {
+    if (path === instancePath) return serviceId
+  }
+  return undefined
+}
+
+export function resolveBoundInstance<T extends { path: string }>(
+  bindings: DedicatedServerBindingMap,
+  serviceId: string,
+  instances: readonly T[],
+): T | undefined {
+  const instancePath = bindings[serviceId]
+  if (!instancePath) return undefined
+  return instances.find((instance) => instance.path === instancePath)
+}
+
+export function resolveInstanceBoundService<T extends { serviceId: string; status: string }>(
+  services: readonly T[],
+  bindings: DedicatedServerBindingMap,
+  instancePath: string,
+): T | undefined {
+  if (!instancePath) return undefined
+  const serviceId = findServiceIdForInstance(bindings, instancePath)
+  if (!serviceId) return undefined
+  return services.find((service) => service.serviceId === serviceId && service.status === 'active')
+}
+
+export function getUnassignedDedicatedServices<T extends { serviceId: string; status: string }>(
+  services: readonly T[],
+  bindings: DedicatedServerBindingMap,
+  instances: readonly { path: string }[],
+): T[] {
+  const existingPaths = new Set(instances.map((instance) => instance.path))
+  return services.filter((service) => {
+    if (service.status !== 'active') return false
+    const boundPath = bindings[service.serviceId]
+    return !boundPath || !existingPaths.has(boundPath)
+  })
+}
+
+export function useDedicatedServerBindings() {
+  const bindings = useLocalStorage<DedicatedServerBindingMap>(
+    DEDICATED_SERVER_BINDINGS_STORAGE_KEY,
+    {},
+  )
+
+  function bind(serviceId: string, instancePath: string) {
+    bindings.value = setDedicatedServerBinding(bindings.value, serviceId, instancePath)
+  }
+
+  function unbind(serviceId: string) {
+    bindings.value = removeDedicatedServerBinding(bindings.value, serviceId)
+  }
+
+  function getBoundInstancePath(serviceId: string) {
+    return bindings.value[serviceId]
+  }
+
+  function getBoundServiceId(instancePath: string) {
+    return findServiceIdForInstance(bindings.value, instancePath)
+  }
+
+  function getBoundInstance<T extends { path: string }>(
+    serviceId: string,
+    instances: readonly T[],
+  ) {
+    return resolveBoundInstance(bindings.value, serviceId, instances)
+  }
+
+  return {
+    bindings,
+    bind,
+    unbind,
+    getBoundInstancePath,
+    getBoundServiceId,
+    getBoundInstance,
+  }
+}
+
+export function useDedicatedServersFeatureEnabled() {
+  const flights = inject(kFlights, {})
+  return computed(
+    () =>
+      resolveXmclApiEnvironment(flights[XMCL_API_ENVIRONMENT_FLIGHT]) === 'staging' ||
+      flights.dedicatedRentalV1 === true,
+  )
+}

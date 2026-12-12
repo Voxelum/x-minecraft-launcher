@@ -16,7 +16,9 @@
 
               <div>
                 <div class="text-subtitle-1 font-weight-bold">Together</div>
-                <div class="text-caption text-medium-emphasis">P2P Workspace</div>
+                <div class="text-caption text-medium-emphasis">
+                  {{ t('multiplayer.togetherTagline') }}
+                </div>
               </div>
             </div>
 
@@ -28,31 +30,35 @@
               :active="section === 'connections'"
               prepend-icon="group"
               :title="t('multiplayer.connections')"
-              @click="section = 'connections'"
+              @click="navigateSection('connections')"
+            />
+            <v-list-item
+              v-if="showDedicatedServersTab"
+              data-testid="multiplayer-nav-dedicated-servers"
+              :active="section === 'dedicated-servers'"
+              prepend-icon="dns"
+              :title="t('dedicatedServer.tabTitle')"
+              @click="navigateSection('dedicated-servers')"
             />
             <v-list-item
               data-testid="multiplayer-nav-shared-profiles"
               :active="section === 'shared-profiles'"
               prepend-icon="folder_shared"
               :title="t('shareProfile.togetherTabTitle')"
-              @click="section = 'shared-profiles'"
-            />
-            <v-list-item
-              :active="section === 'settings'"
-              prepend-icon="tune"
-              :title="t('setting.name', 2)"
-              @click="section = 'settings'"
+              @click="navigateSection('shared-profiles')"
             />
             <v-list-item
               :active="section === 'billing'"
               prepend-icon="payments"
               :title="t('multiplayer.billing')"
-              @click="section = 'billing'"
+              @click="navigateSection('billing')"
             />
           </v-list>
         </div>
 
-        <div class="rail-network">
+        <!-- Contextual Left Rail Footer -->
+        <Transition name="together-rail-fade" mode="out-in">
+        <div v-if="section === 'connections'" key="rail-connections" class="rail-network">
           <div class="text-overline text-medium-emphasis">
             {{ t('multiplayer.currentNatTitle') }}
           </div>
@@ -103,6 +109,47 @@
               {{ formatBytes(relayAllowance.included) }}
             </div>
           </div>
+          <div
+            v-else-if="togetherOverview?.trial.status === 'available'"
+            class="rail-trial mt-3"
+          >
+            <div class="text-caption font-weight-medium">
+              {{ t('multiplayer.trialTitle') }}
+            </div>
+            <div class="mt-0.5 text-caption text-medium-emphasis">
+              {{ t('multiplayer.trialDescription') }}
+            </div>
+            <v-btn
+              class="mt-2"
+              block
+              color="primary"
+              density="compact"
+              variant="tonal"
+              :loading="togetherLoading"
+              @click="claimTogetherTrial"
+            >
+              {{ t('multiplayer.tryTogether') }}
+            </v-btn>
+          </div>
+          <div
+            v-else-if="togetherOverview && !hasTogetherHome"
+            class="rail-trial mt-3"
+          >
+            <div class="text-caption font-weight-medium">Together Home</div>
+            <div class="mt-0.5 text-caption text-medium-emphasis">
+              {{ t('multiplayer.planDescription') }}
+            </div>
+            <v-btn
+              class="mt-2"
+              block
+              color="primary"
+              density="compact"
+              variant="tonal"
+              @click="navigateSection('billing')"
+            >
+              {{ t('multiplayer.buyTogether') }}
+            </v-btn>
+          </div>
           <div v-if="hasTogetherHome" class="rail-support mt-3">
             <div class="text-caption text-medium-emphasis">
               {{ t('multiplayer.togetherSupportHint') }}
@@ -119,11 +166,118 @@
             </v-btn>
           </div>
         </div>
+
+        <div v-else-if="section === 'dedicated-servers'" key="rail-dedicated-servers" class="rail-context">
+          <div class="text-overline text-medium-emphasis">
+            {{ t('dedicatedServer.railSummaryTitle') }}
+          </div>
+          <div class="rail-stat-list mt-2">
+            <div class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('dedicatedServer.railActiveCount')
+              }}</span>
+              <span class="text-body-2 font-weight-medium">
+                {{
+                  t('dedicatedServer.railRunningRatio', {
+                    running: runningDedicatedServersCount,
+                    total: activeDedicatedServers.length,
+                  })
+                }}
+              </span>
+            </div>
+            <div v-if="activeDedicatedServers.length" class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('dedicatedServer.railMonthlyBase')
+              }}</span>
+              <span class="text-body-2 font-weight-medium">
+                {{ formattedDedicatedMonthlyBase }}
+              </span>
+            </div>
+            <div v-if="runningDedicatedHourlyCost" class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('dedicatedServer.railRunningHourly')
+              }}</span>
+              <span class="text-body-2 font-weight-medium text-warning">
+                {{ runningDedicatedHourlyCost }}{{ t('dedicatedServer.perHourShort') }}
+              </span>
+            </div>
+            <div class="rail-stat-row">
+              <span class="text-caption text-medium-emphasis">{{
+                t('multiplayer.availableBalance')
+              }}</span>
+              <span class="text-body-2 font-weight-medium">
+                {{
+                  togetherOverview
+                    ? formatTogetherMoney(togetherOverview.balance.available)
+                    : '—'
+                }}
+              </span>
+            </div>
+          </div>
+          <v-btn
+            class="mt-3"
+            block
+            density="compact"
+            prepend-icon="payments"
+            variant="tonal"
+            @click="navigateSection('billing')"
+          >
+            {{ t('dedicatedServer.railTopUpOrBilling') }}
+          </v-btn>
+        </div>
+
+        <div v-else-if="section === 'shared-profiles'" key="rail-shared-profiles" class="rail-context">
+          <div class="text-caption text-medium-emphasis">
+            {{ t('shareProfile.togetherTabDescription') }}
+          </div>
+          <v-btn
+            class="mt-3"
+            block
+            density="compact"
+            href="https://discord.gg/W5XVwYY7GQ"
+            prepend-icon="xmcl:discord"
+            target="browser"
+            variant="tonal"
+          >
+            {{ t('multiplayer.joinDiscord') }}
+          </v-btn>
+        </div>
+
+        <div v-else-if="section === 'billing'" key="rail-billing" class="rail-context">
+          <div class="text-overline text-medium-emphasis">
+            {{ t('multiplayer.availableBalance') }}
+          </div>
+          <div class="mt-1 text-h6 font-weight-bold">
+            {{
+              togetherOverview
+                ? formatTogetherMoney(togetherOverview.balance.available)
+                : '—'
+            }}
+          </div>
+          <v-btn
+            class="mt-3"
+            block
+            density="compact"
+            href="https://pancake.waffo.ai/consumer/portal/login"
+            prepend-icon="open_in_new"
+            target="browser"
+            variant="tonal"
+          >
+            {{ t('multiplayer.openConsumerPortal') }}
+          </v-btn>
+        </div>
+        </Transition>
       </aside>
     </div>
 
     <div class="desktop-main">
-      <section id="multiplayer-join" class="join-panel">
+      <Transition :name="sectionTransitionName" mode="out-in">
+        <div
+          v-if="section === 'connections'"
+          key="section-connections"
+          class="desktop-section desktop-section--connections"
+        >
+          <section id="multiplayer-join" class="join-panel">
         <div class="join-heading">
           <div>
             <div class="flex flex-wrap items-center gap-2">
@@ -185,6 +339,14 @@
                 />
               </v-list>
             </v-menu>
+            <v-btn
+              variant="tonal"
+              prepend-icon="tune"
+              data-testid="multiplayer-p2p-settings-btn"
+              @click="p2pSettingsOpen = true"
+            >
+              {{ t('setting.name', 2) }}
+            </v-btn>
           </div>
         </div>
 
@@ -225,6 +387,53 @@
         <v-alert v-if="groupError" class="mt-3" density="compact" type="error" closable>
           {{ t('multiplayer.connectionError') }}: {{ groupError }}
         </v-alert>
+
+        <!-- Quick AI Diagnostics Strip for Together Home P2P -->
+        <div
+          class="mt-3 flex flex-wrap items-center gap-1.5"
+          data-testid="p2p-quick-diagnostics"
+        >
+          <span class="flex items-center gap-1 text-xs font-medium opacity-70 mr-1">
+            <v-icon size="14" color="secondary">auto_awesome</v-icon>
+            {{ t('multiplayer.p2pQuickDiagLabel') }}
+          </span>
+          <v-btn
+            size="x-small"
+            :variant="groupError ? 'flat' : 'tonal'"
+            :color="groupError ? 'error' : 'secondary'"
+            prepend-icon="link_off"
+            :loading="diagnosingP2pKind === 'cant_connect'"
+            :disabled="!!diagnosingP2pKind"
+            data-testid="p2p-quick-diag-cant-connect"
+            @click="runP2pQuickDiagnostic('cant_connect')"
+          >
+            {{ t('multiplayer.p2pDiagCantConnect') }}
+          </v-btn>
+          <v-btn
+            size="x-small"
+            variant="tonal"
+            color="secondary"
+            prepend-icon="person_off"
+            :loading="diagnosingP2pKind === 'friend_cant_join'"
+            :disabled="!!diagnosingP2pKind"
+            data-testid="p2p-quick-diag-friend-cant-join"
+            @click="runP2pQuickDiagnostic('friend_cant_join')"
+          >
+            {{ t('multiplayer.p2pDiagFriendCantJoin') }}
+          </v-btn>
+          <v-btn
+            size="x-small"
+            variant="tonal"
+            color="secondary"
+            prepend-icon="network_check"
+            :loading="diagnosingP2pKind === 'high_ping_relay'"
+            :disabled="!!diagnosingP2pKind"
+            data-testid="p2p-quick-diag-high-ping"
+            @click="runP2pQuickDiagnostic('high_ping_relay')"
+          >
+            {{ t('multiplayer.p2pDiagHighPingRelay') }}
+          </v-btn>
+        </div>
         <v-alert
           v-if="showTogetherRecommendation"
           class="mt-3"
@@ -260,11 +469,9 @@
 
       <section
         id="multiplayer-content"
-        class="content-panel"
-        :class="{ 'content-panel--connections': section === 'connections' }"
+        class="content-panel content-panel--connections"
       >
-        <template v-if="section === 'connections'">
-          <div class="panel-heading">
+        <div class="panel-heading">
             <div>
               <h2 class="text-h6 font-weight-bold my-0">{{ t('multiplayer.connections') }}</h2>
               <div class="text-body-2 text-medium-emphasis">{{ t('multiplayer.placeholder') }}</div>
@@ -408,17 +615,80 @@
             :size="64"
             :text="t('multiplayer.placeholder')"
           />
-        </template>
+          </section>
+        </div>
 
-        <template v-else-if="section === 'settings'">
-          <div class="panel-heading">
+        <section
+          v-else-if="section === 'dedicated-servers' && showDedicatedServersTab"
+          id="multiplayer-content"
+          key="section-dedicated-servers"
+          class="content-panel content-panel--canvas"
+        >
+          <MultiplayerDedicatedServers
+            :ai-escalations-per-period="togetherOverview?.allowances?.aiEscalations?.perServicePerPeriod"
+            @balance-changed="refreshTogether"
+            @services-updated="dedicatedServices = $event"
+          />
+        </section>
+
+        <section
+          v-else-if="section === 'shared-profiles'"
+          id="multiplayer-content"
+          key="section-shared-profiles"
+          class="content-panel content-panel--canvas"
+        >
+          <MultiplayerSharedProfiles />
+        </section>
+
+        <section
+          v-else
+          id="multiplayer-content"
+          key="section-billing"
+          class="content-panel content-panel--canvas"
+        >
+          <MultiplayerBilling
+            class="multiplayer-billing !p-0"
+            :overview="togetherOverview"
+            :order="togetherOrder"
+            :loading="togetherLoading"
+            :error="togetherError"
+            :dedicated-services="dedicatedServices"
+            :show-dedicated-servers="showDedicatedServersTab"
+            show-navigation
+            @refresh="refreshTogether"
+            @claim-trial="claimTogetherTrial"
+            @top-up="createTogetherTopUp"
+            @subscribe="subscribeTogether"
+            @cancel="cancelTogether"
+            @navigate="navigateSection($event)"
+          />
+        </section>
+      </Transition>
+    </div>
+
+    <MultiplayerDialogInitiate embedded />
+    <MultiplayerDialogReceive embedded />
+    <v-dialog v-model="p2pSettingsOpen" max-width="640" scrollable>
+      <v-card data-testid="multiplayer-p2p-settings-dialog">
+        <v-card-item>
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <h2 class="text-h6 font-weight-bold my-0">{{ t('setting.name', 2) }}</h2>
+              <div class="text-h6 font-weight-bold">{{ t('setting.name', 2) }}</div>
               <div class="text-body-2 text-medium-emphasis">
-                WebRTC transport and local port forwarding
+                {{ t('multiplayer.p2pSettingsSubtitle') }}
               </div>
             </div>
+            <v-btn
+              icon="close"
+              variant="text"
+              size="small"
+              :aria-label="t('shared.close')"
+              @click="p2pSettingsOpen = false"
+            />
           </div>
+        </v-card-item>
+        <v-divider />
+        <v-card-text class="pa-4">
           <div class="settings-list">
             <SettingItemSelect
               v-model="multiplayerTransport"
@@ -509,28 +779,9 @@
               />
             </div>
           </div>
-        </template>
-
-        <MultiplayerSharedProfiles v-else-if="section === 'shared-profiles'" />
-
-        <MultiplayerBilling
-          v-else
-          class="multiplayer-billing !p-0"
-          :overview="togetherOverview"
-          :order="togetherOrder"
-          :loading="togetherLoading"
-          :error="togetherError"
-          @refresh="refreshTogether"
-          @claim-trial="claimTogetherTrial"
-          @top-up="createTogetherTopUp"
-          @subscribe="subscribeTogether"
-          @cancel="cancelTogether"
-        />
-      </section>
-    </div>
-
-    <MultiplayerDialogInitiate embedded />
-    <MultiplayerDialogReceive embedded />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
     <SimpleDialog
       v-model="deleteModel"
       :title="t('multiplayer.disconnected')"
@@ -572,11 +823,20 @@ import SimpleDialog from '@/components/SimpleDialog.vue'
 import { useService } from '@/composables'
 import { useAgentSettings } from '@/composables/agent/settings'
 import { useRendererCommandHost } from '@/composables/commandHost'
+import { useDedicatedServersFeatureEnabled } from '@/composables/dedicatedServerBindings'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstances } from '@/composables/instances'
 import { kPeerState } from '@/composables/peers'
 import { useSettings } from '@/composables/setting'
+import { formatDedicatedMoney } from '@/util/dedicatedRental'
 import { getErrorMessage } from '@/util/error'
+import { kAgent } from '@/composables/agent'
+import { useAgentChatOpen } from '@/composables/agentChat'
+import { createAiEscalationId } from '@/util/dedicatedDiagnostics'
+import {
+  formatP2pDiagnosticPrompt,
+  type P2pQuickDiagnosticKind,
+} from '@/util/multiplayerDiagnostics'
 import { injection } from '@/util/inject'
 import { generateBaseName, generateDistinctName } from '@/util/instanceName'
 import {
@@ -594,44 +854,229 @@ import {
 import { useEventListener, useIntervalFn, useLocalStorage } from '@vueuse/core'
 import {
   BaseServiceKey,
+  DedicatedRentalServiceKey,
   InstanceInstallServiceKey,
   InstanceManifestServiceKey,
   InstanceServiceKey,
+  PeerServiceKey,
   XmclAccountServiceKey,
+  type DedicatedRentalServiceRecord,
   type Peer,
+  type XmclTogetherMoney,
   type XmclTogetherOrder,
   type XmclTogetherOverview,
 } from '@xmcl/runtime-api'
 import { useDialog, useSimpleDialog } from '../composables/dialog'
 import MultiplayerBilling from './MultiplayerBilling.vue'
+import MultiplayerDedicatedServers from './MultiplayerDedicatedServers.vue'
 import MultiplayerDialogInitiate from './MultiplayerDialogInitiate.vue'
 import MultiplayerDialogReceive from './MultiplayerDialogReceive.vue'
 import MultiplayerSharedProfiles from './MultiplayerSharedProfiles.vue'
 
-type MultiplayerSection = 'connections' | 'shared-profiles' | 'settings' | 'billing'
+type MultiplayerSection =
+  | 'connections'
+  | 'dedicated-servers'
+  | 'shared-profiles'
+  | 'billing'
+
+const SECTION_ORDER: readonly MultiplayerSection[] = [
+  'connections',
+  'dedicated-servers',
+  'shared-profiles',
+  'billing',
+]
+
+const p2pSettingsOpen = ref(false)
+const showDedicatedServersTab = useDedicatedServersFeatureEnabled()
 const route = useRoute()
-function resolveSectionFromQuery(value: unknown): MultiplayerSection | undefined {
-  if (
-    value === 'connections' ||
-    value === 'shared-profiles' ||
-    value === 'settings' ||
-    value === 'billing'
-  ) {
-    return value
+const router = useRouter()
+
+function normalizeSectionToken(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  return raw.trim().replace(/^#+/, '').toLowerCase()
+}
+
+function resolveSectionFromToken(value: unknown): MultiplayerSection | undefined {
+  const token = normalizeSectionToken(value)
+  if (!token) return undefined
+  if (token === 'connections' || token === 'p2p') {
+    return 'connections'
+  }
+  if ((token === 'dedicated-servers' || token === 'servers') && showDedicatedServersTab.value) {
+    return 'dedicated-servers'
+  }
+  if (token === 'shared-profiles' || token === 'shared') {
+    return 'shared-profiles'
+  }
+  if (token === 'billing') {
+    return 'billing'
+  }
+  if (token === 'settings') {
+    return 'connections'
   }
   return undefined
 }
-const section = ref<MultiplayerSection>(resolveSectionFromQuery(route.query.tab) ?? 'connections')
+
+function resolveSectionFromRoute(): MultiplayerSection {
+  return (
+    resolveSectionFromToken(route.hash) ??
+    resolveSectionFromToken(route.query.section ?? route.query.tab ?? route.query.target) ??
+    'connections'
+  )
+}
+
+const section = ref<MultiplayerSection>(resolveSectionFromRoute())
+const sectionDirection = ref<'forward' | 'backward'>('forward')
+const sectionTransitionName = computed(() =>
+  sectionDirection.value === 'forward' ? 'together-section-up' : 'together-section-down',
+)
+
+function updateSectionDirection(prev: MultiplayerSection, next: MultiplayerSection) {
+  const prevIdx = SECTION_ORDER.indexOf(prev)
+  const nextIdx = SECTION_ORDER.indexOf(next)
+  sectionDirection.value = nextIdx >= prevIdx ? 'forward' : 'backward'
+}
+
+function navigateSection(next: MultiplayerSection) {
+  if (next === 'dedicated-servers' && !showDedicatedServersTab.value) {
+    return
+  }
+  if (section.value !== next) {
+    updateSectionDirection(section.value, next)
+    section.value = next
+  }
+  const targetHash = `#${next}`
+  if (
+    route.hash !== targetHash ||
+    route.query.section !== undefined ||
+    route.query.tab !== undefined ||
+    route.query.target !== undefined
+  ) {
+    const nextQuery = { ...route.query }
+    delete nextQuery.section
+    delete nextQuery.tab
+    delete nextQuery.target
+    void router.push({
+      path: route.path,
+      query: nextQuery,
+      hash: targetHash,
+    })
+  }
+}
+
+if (
+  normalizeSectionToken(route.hash) === 'settings' ||
+  normalizeSectionToken(route.query.section ?? route.query.tab ?? route.query.target) === 'settings'
+) {
+  p2pSettingsOpen.value = true
+}
+
+// Keep URL hash in sync when landing on /multiplayer without a hash (replace so back button stays clean)
+onMounted(() => {
+  const expectedHash = `#${section.value}`
+  if (route.hash !== expectedHash) {
+    const nextQuery = { ...route.query }
+    delete nextQuery.section
+    delete nextQuery.tab
+    delete nextQuery.target
+    void router.replace({
+      path: route.path,
+      query: nextQuery,
+      hash: expectedHash,
+    })
+  }
+})
+
 watch(
-  () => route.query.tab,
-  (tab) => {
-    const next = resolveSectionFromQuery(tab)
-    if (next) section.value = next
+  () => [route.hash, route.query.section, route.query.tab, route.query.target] as const,
+  ([hash, querySection, queryTab, queryTarget]) => {
+    const next = resolveSectionFromRoute()
+    if (next !== section.value) {
+      updateSectionDirection(section.value, next)
+      section.value = next
+    }
+    if (
+      normalizeSectionToken(hash) === 'settings' ||
+      normalizeSectionToken(querySection ?? queryTab ?? queryTarget) === 'settings'
+    ) {
+      p2pSettingsOpen.value = true
+    }
   },
 )
 const { t, locale } = useI18n()
 const { handleUrl } = useService(BaseServiceKey)
 const togetherService = useService(XmclAccountServiceKey)
+const peerService = useService(PeerServiceKey)
+const agent = injection(kAgent)
+const p2pAgentSettings = useAgentSettings()
+const { open: openAgentChat } = useAgentChatOpen()
+const diagnosingP2pKind = ref<P2pQuickDiagnosticKind | undefined>()
+
+async function runP2pQuickDiagnostic(kind: P2pQuickDiagnosticKind) {
+  if (diagnosingP2pKind.value) return
+  diagnosingP2pKind.value = kind
+  try {
+    const livePeerState = await peerService.getPeerState().catch(() => undefined)
+    const prompt = formatP2pDiagnosticPrompt({
+      kind,
+      peerState: livePeerState,
+      turnAllowance: togetherOverview.value?.allowances?.turnEgressBytes,
+      hasActiveTogetherHome: hasTogetherHome.value,
+    })
+    const escalationId = createAiEscalationId()
+    await p2pAgentSettings.ready
+    if (!agent.available.value) {
+      await p2pAgentSettings.refreshStatus().catch(() => undefined)
+    }
+    if (!agent.available.value) {
+      openAgentChat({ prompt, kind: 'common' })
+      return
+    }
+    openAgentChat({ kind: 'common' })
+    if (!agent.running.value) {
+      void agent.send(prompt, { escalationId }).catch(() => undefined)
+    }
+  } finally {
+    diagnosingP2pKind.value = undefined
+  }
+}
+const dedicatedRentalService = useService(DedicatedRentalServiceKey)
+const dedicatedServices = shallowRef<DedicatedRentalServiceRecord[]>([])
+async function refreshDedicatedServices() {
+  if (!showDedicatedServersTab.value) return
+  try {
+    dedicatedServices.value = await dedicatedRentalService.listDedicatedRentalServices()
+  } catch {
+    // Non-fatal: dedicated servers tab itself surfaces auth/load errors.
+  }
+}
+const activeDedicatedServers = computed(() =>
+  dedicatedServices.value.filter((s) => s.status === 'active'),
+)
+const runningDedicatedServers = computed(() =>
+  activeDedicatedServers.value.filter((s) => {
+    const stage = s.activeAllocation?.stage
+    return stage === 'ready' || stage === 'enrolled' || stage === 'creating' || stage === 'bootstrapping'
+  }),
+)
+const runningDedicatedServersCount = computed(() => runningDedicatedServers.value.length)
+const formattedDedicatedMonthlyBase = computed(() => {
+  const list = activeDedicatedServers.value
+  if (!list.length) return ''
+  const currency = list[0].offer.currency || 'USD'
+  const totalMinor = list.reduce((sum, s) => sum + (s.offer.monthlyBaseMinor || 0), 0)
+  return formatDedicatedMoney(currency, totalMinor, locale.value)
+})
+const runningDedicatedHourlyCost = computed(() => {
+  const list = runningDedicatedServers.value
+  if (!list.length) return ''
+  const currency = list[0].offer.currency || 'USD'
+  const totalMinor = list.reduce((sum, s) => sum + (s.offer.hourlyMinor || 0), 0)
+  return formatDedicatedMoney(currency, totalMinor, locale.value)
+})
+function formatTogetherMoney(money: XmclTogetherMoney) {
+  return formatDedicatedMoney(money.currency, money.amountMinor, locale.value)
+}
 const { show: showInitiate } = useDialog('peer-initiate')
 const { show: showReceive } = useDialog('peer-receive')
 const { show: showShareInstance } = useDialog('share-instance')
@@ -1036,12 +1481,18 @@ function onTogetherAction() {
   if (togetherRecommendationAction.value === 'try') {
     void claimTogetherTrial()
   } else {
-    section.value = 'billing'
+    navigateSection('billing')
   }
 }
 onMounted(() => {
   void refreshTogether()
   void refreshNatType()
+  void refreshDedicatedServices()
+})
+watch(section, (next) => {
+  if (next === 'billing' || next === 'dedicated-servers') {
+    void refreshDedicatedServices()
+  }
 })
 useEventListener(window, 'focus', () => {
   if (togetherOrder.value?.status === 'pending') void refreshTogether()
@@ -1100,7 +1551,7 @@ useTutorial(
 
 .multiplayer-rail-container {
   min-height: 0;
-  padding: 4px;
+  padding: 12px;
 }
 
 .desktop-rail {
@@ -1109,8 +1560,8 @@ useTutorial(
   flex-direction: column;
   justify-content: space-between;
   padding: 18px 12px 14px;
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
-  border-radius: var(--surface-menu-item-radius);
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  border-radius: var(--card-subsection-radius, 12px);
 }
 
 .rail-brand {
@@ -1124,9 +1575,30 @@ useTutorial(
   padding: 0;
 }
 
-.rail-network {
+.rail-network,
+.rail-context {
   padding: 14px 10px 4px;
-  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-top: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+}
+
+.rail-stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rail-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rail-trial {
+  padding: 10px;
+  border: 1px solid rgba(var(--v-theme-primary), 0.25);
+  border-radius: 6px;
+  background: rgba(var(--v-theme-primary), 0.06);
 }
 
 .rail-network-row {
@@ -1207,18 +1679,94 @@ useTutorial(
   display: grid;
   min-width: 0;
   min-height: 0;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 4px;
-  padding: 4px 4px 4px 0;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 12px 12px 12px 0;
   overflow: hidden;
+}
+
+.desktop-section {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  gap: 12px;
+}
+
+.desktop-section--connections {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+/* Smooth directional transitions when switching Together sidebar tabs */
+.together-section-up-enter-active,
+.together-section-up-leave-active,
+.together-section-down-enter-active,
+.together-section-down-leave-active {
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.together-section-up-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.together-section-up-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.together-section-down-enter-from {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.together-section-down-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.together-rail-fade-enter-active,
+.together-rail-fade-leave-active {
+  transition: opacity 0.16s ease, transform 0.18s ease;
+}
+
+.together-rail-fade-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.together-rail-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .together-section-up-enter-active,
+  .together-section-up-leave-active,
+  .together-section-down-enter-active,
+  .together-section-down-leave-active,
+  .together-rail-fade-enter-active,
+  .together-rail-fade-leave-active {
+    transition: opacity 0.1s ease;
+  }
+
+  .together-section-up-enter-from,
+  .together-section-up-leave-to,
+  .together-section-down-enter-from,
+  .together-section-down-leave-to,
+  .together-rail-fade-enter-from,
+  .together-rail-fade-leave-to {
+    transform: none;
+  }
 }
 
 .join-panel,
 .content-panel {
   min-width: 0;
   padding: 18px 20px;
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  border-radius: 8px;
+  border: var(--card-subsection-border, 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08)));
+  border-radius: var(--card-subsection-radius, 12px);
   background: var(--color-card-bg, var(--surface-bg));
   -webkit-backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
   backdrop-filter: blur(var(--blur-card, var(--surface-blur)));
@@ -1256,8 +1804,13 @@ useTutorial(
 
 .content-panel {
   min-height: 0;
+  height: 100%;
   padding: 20px;
   overflow: auto;
+}
+
+.content-panel--canvas {
+  padding: 24px 28px;
 }
 
 .multiplayer-billing :deep(h2) {
@@ -1281,8 +1834,9 @@ useTutorial(
   align-items: center;
   gap: 12px;
   padding: 11px 12px;
-  border: 1px solid rgba(var(--v-border-color), calc(var(--v-border-opacity) * 0.75));
-  border-radius: 6px;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.08));
+  border-radius: var(--card-item-radius, 10px);
+  background: rgba(var(--v-theme-on-surface), 0.025);
 }
 
 .connection-empty {
@@ -1321,7 +1875,7 @@ useTutorial(
 }
 
 @media (max-height: 520px) {
-  .desktop-main {
+  .desktop-main--connections {
     grid-template-rows: minmax(0, auto) minmax(0, 1fr);
   }
 

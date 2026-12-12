@@ -14,6 +14,11 @@ import { useService } from '../service'
 import { registerAgentRunning } from '../agentChat'
 import { useAgentSettings } from './settings'
 
+export interface AgentSendOptions {
+  signal?: AbortSignal
+  escalationId?: string
+}
+
 export interface LocalAgentSession {
   readonly available: Readonly<Ref<boolean>>
   readonly running: Ref<boolean>
@@ -24,7 +29,7 @@ export interface LocalAgentSession {
   readonly providerOverride: Ref<BuiltinAgentUpstreamProvider | undefined>
   load(scope?: string): Promise<void>
   replaceMessages(messages: AgentMessage[]): Promise<void>
-  send(userInput: string, signal?: AbortSignal): Promise<void>
+  send(userInput: string, options?: AbortSignal | AgentSendOptions): Promise<void>
   reset(): Promise<void>
   abort(): void
 }
@@ -218,7 +223,9 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
     activeRunId = runState.runId
   }
 
-  async function send(input: string, signal?: AbortSignal) {
+  async function send(input: string, signalOrOptions?: AbortSignal | AgentSendOptions) {
+    const signal = signalOrOptions instanceof AbortSignal ? signalOrOptions : signalOrOptions?.signal
+    const escalationId = signalOrOptions instanceof AbortSignal ? undefined : signalOrOptions?.escalationId
     signal?.throwIfAborted()
     await settings.ready
     await settings.flush()
@@ -251,6 +258,7 @@ export function useLocalAgent(options: LocalAgentOptions): LocalAgentSession {
         page: options.getPage?.(),
         userId: options.getUserId?.(),
         upstreamProvider: settings.mode.value === 'builtin' ? providerOverride.value : undefined,
+        ...(escalationId ? { escalationId } : {}),
       })
       activeRunId = runId
       await completion

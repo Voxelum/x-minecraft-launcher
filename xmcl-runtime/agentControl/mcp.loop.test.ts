@@ -347,7 +347,20 @@ describe('MCP agent control loop', () => {
       const schema = tool.inputSchema as { type?: string; properties?: object; additionalProperties?: unknown }
       expect(schema.type).toBe('object')
       expect(schema.additionalProperties).not.toEqual({})
-      if (!['capabilities', 'instances_list', 'accounts_list', 'java_list', 'custom_css_get', 'system_info', 'versions_list'].includes(tool.name)) {
+      if (
+        ![
+          'capabilities',
+          'instances_list',
+          'accounts_list',
+          'java_list',
+          'custom_css_get',
+          'system_info',
+          'versions_list',
+          'dedicated_server_catalog',
+          'dedicated_server_list',
+          'multiplayer_status',
+        ].includes(tool.name)
+      ) {
         expect(Object.keys(schema.properties ?? {}).length).toBeGreaterThan(0)
       }
     }

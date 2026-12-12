@@ -604,6 +604,12 @@ export const serverStopSchema = toolObject('server_stop', {
     force: z.boolean().optional().describe('When true, force-kill the server process. Defaults to false.'),
 })
 
+export const serverConsoleCommandSchema = toolObject('server_console_command', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    command: z.string().trim().min(1).max(500).describe('Single-line Minecraft server console command (e.g. "list", "say Hello", "op Steve").'),
+    pid: z.number().int().positive().optional().describe('Optional local server process PID when multiple servers are running.'),
+})
+
 export const remoteTestSchema = toolObject('remote_test', {
     instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
 })
@@ -613,6 +619,182 @@ export const remoteServiceSchema = toolObject('remote_service', {
     action: z
       .enum(['install', 'uninstall', 'start', 'stop', 'restart'])
       .describe('Remote server systemd service action to execute.'),
+})
+
+const remoteServerFileSchema = z
+  .enum([
+    'server.properties',
+    'eula.txt',
+    'ops.json',
+    'whitelist.json',
+    'banned-ips.json',
+    'banned-players.json',
+    'usercache.json',
+  ])
+  .describe('Allowlisted top-level file under the remote server directory.')
+
+const remoteDeploymentPolicySchema = z.enum(['mirror', 'overlay', 'initialize', 'preserve'])
+
+export const remoteStatusSchema = toolObject('remote_status', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+})
+
+export const remoteLogsReadSchema = toolObject('remote_logs_read', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    lines: z.number().int().min(1).max(500).optional().describe('Number of tail lines to read from logs/latest.log (default 100, max 500).'),
+})
+
+export const remoteConsoleCommandSchema = toolObject('remote_console_command', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    command: z.string().trim().min(1).max(500).describe('Single-line Minecraft server console command to send via the remote systemd stdin socket.'),
+})
+
+export const remoteFileReadSchema = toolObject('remote_file_read', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    file: remoteServerFileSchema,
+})
+
+export const remoteFileWriteSchema = toolObject('remote_file_write', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    file: remoteServerFileSchema,
+    content: z.string().describe('Full replacement UTF-8 text content for the remote server file.'),
+})
+
+export const remoteDeploySchema = toolObject('remote_deploy', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    previewOnly: z.boolean().optional().describe('When true, only compute and return the deployment diff preview without uploading files.'),
+    policies: z
+      .object({
+        config: remoteDeploymentPolicySchema.optional(),
+        mods: remoteDeploymentPolicySchema.optional(),
+        world: remoteDeploymentPolicySchema.optional(),
+        extra: remoteDeploymentPolicySchema.optional(),
+      })
+      .optional()
+      .describe('Optional per-category deployment policy overrides (mirror, overlay, initialize, preserve).'),
+})
+
+const dedicatedServerIdSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .describe('Dedicated rental server serviceId (e.g. dsvc_...).')
+
+export const dedicatedServerCatalogSchema = toolObject('dedicated_server_catalog', {})
+
+export const dedicatedServerListSchema = toolObject('dedicated_server_list', {})
+
+export const dedicatedServerGetSchema = toolObject('dedicated_server_get', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerConsoleReadSchema = toolObject('dedicated_server_console_read', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerWorldDownloadSchema = toolObject('dedicated_server_world_download', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerCreateSchema = toolObject('dedicated_server_create', {
+  offerId: z.string().trim().min(1).describe('Offer ID from dedicated_server_catalog.'),
+  offerVersion: z.number().int().positive().describe('Offer version from dedicated_server_catalog.'),
+  name: z.string().trim().min(1).max(64).optional().describe('Optional friendly display name for the server.'),
+  subdomain: z
+    .string()
+    .trim()
+    .min(1)
+    .max(63)
+    .optional()
+    .describe('Optional custom subdomain prefix (e.g. "my-smp" for my-smp.play.xmcl.app).'),
+  idempotencyKey: z.string().trim().min(1).optional().describe('Optional idempotency key.'),
+})
+
+export const dedicatedServerUpdateSchema = toolObject('dedicated_server_update', {
+  serviceId: dedicatedServerIdSchema,
+  name: z.string().trim().min(1).max(64).optional().describe('Server display name.'),
+  subdomain: z.string().trim().min(1).max(63).optional().describe('Custom subdomain prefix.'),
+  idleAutoStopMinutes: z
+    .number()
+    .int()
+    .min(0)
+    .max(1440)
+    .optional()
+    .describe('Auto-stop server after N minutes with 0 players (0 disables auto-stop).'),
+  onlineMode: z.boolean().optional().describe('Require Mojang/Microsoft online-mode authentication.'),
+  motd: z.string().max(256).optional().describe('Server MOTD shown in the multiplayer list.'),
+  maxPlayers: z
+    .number()
+    .int()
+    .min(1)
+    .max(40)
+    .optional()
+    .describe('Maximum concurrent players (tier ceilings: Camp 10, Lodge 20, Village 40).'),
+  viewDistance: z
+    .number()
+    .int()
+    .min(2)
+    .max(16)
+    .optional()
+    .describe('Server chunk view distance (tier ceilings: Camp 10, Lodge 12, Village 16).'),
+  difficulty: z
+    .enum(['peaceful', 'easy', 'normal', 'hard'])
+    .optional()
+    .describe('World difficulty.'),
+  gamemode: z
+    .enum(['survival', 'creative', 'adventure', 'spectator'])
+    .optional()
+    .describe('Default player gamemode.'),
+  pvp: z.boolean().optional().describe('Enable player-vs-player combat.'),
+  whitelistEnabled: z.boolean().optional().describe('Enable server whitelist.'),
+})
+
+export const dedicatedServerDeployInstanceSchema = toolObject('dedicated_server_deploy_instance', {
+  serviceId: dedicatedServerIdSchema,
+  instanceId: instanceIdSchema
+    .optional()
+    .describe('Local launcher instance id to deploy. Omit to use the active instance.'),
+  onlineMode: z.boolean().optional().describe('Optional online-mode override for server.properties.'),
+  motd: z.string().max(256).optional().describe('Optional MOTD override for server.properties.'),
+})
+
+export const dedicatedServerStartSchema = toolObject('dedicated_server_start', {
+  serviceId: dedicatedServerIdSchema,
+  idempotencyKey: z.string().trim().min(1).optional().describe('Optional idempotency key.'),
+})
+
+export const dedicatedServerAdvanceSchema = toolObject('dedicated_server_advance', {
+  serviceId: dedicatedServerIdSchema,
+  action: z
+    .enum(['reconcile', 'bootstrap', 'release'])
+    .describe('Lifecycle step to advance: reconcile (check VM status), bootstrap (install & start MC), or release (free stopped VM).'),
+  forceEmergency: z
+    .boolean()
+    .optional()
+    .describe('Only for action="release": force emergency release if stuck.'),
+})
+
+export const dedicatedServerStopSchema = toolObject('dedicated_server_stop', {
+  serviceId: dedicatedServerIdSchema,
+  idempotencyKey: z.string().trim().min(1).optional().describe('Optional idempotency key.'),
+})
+
+export const dedicatedServerConsoleCommandSchema = toolObject('dedicated_server_console_command', {
+  serviceId: dedicatedServerIdSchema,
+  command: z
+    .string()
+    .trim()
+    .min(1)
+    .max(512)
+    .describe('Minecraft server console command (e.g. "op Steve", "whitelist add Alex", "gamerule keepInventory true").'),
+})
+
+export const dedicatedServerWorldResetSchema = toolObject('dedicated_server_world_reset', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerCancelSchema = toolObject('dedicated_server_cancel', {
+  serviceId: dedicatedServerIdSchema,
 })
 
 export const javaDiagnoseSchema = toolObject('java_diagnose', {
@@ -1332,6 +1514,31 @@ export function formatInputError(tool: string, schema: z.ZodType, error: z.ZodEr
   })
   return `${tool} input does not match its schema. ${issues.join(' ')} Expected: ${expectedShape(schema)}`
 }
+
+export const multiplayerStatusSchema = toolObject('multiplayer_status', {})
+
+export const multiplayerNetworkDiagnosticsSchema = toolObject('multiplayer_network_diagnostics', {
+  refreshNat: z
+    .boolean()
+    .optional()
+    .describe('If true, triggers a fresh NAT type probe before returning diagnostics.'),
+})
+
+export const multiplayerLogsReadSchema = toolObject('multiplayer_logs_read', {
+  tailLines: z
+    .number()
+    .int()
+    .min(1)
+    .max(300)
+    .optional()
+    .describe('Number of trailing lines to read from multiplayer.log (default 100, max 300).'),
+  filter: z
+    .string()
+    .min(1)
+    .max(120)
+    .optional()
+    .describe('Optional case-insensitive substring filter applied before taking the tail.'),
+})
 
 export function parseInput<T>(
   tool: string,

@@ -48,8 +48,8 @@
         v-for="item in profiles"
         :key="item.id"
         :data-testid="`shared-profile-item-${item.id}`"
-        variant="outlined"
-        class="pa-4 rounded-xl"
+        class="surface-card-subsection theme-card pa-4"
+        :elevation="tokens.cardSubsectionElevation.value"
       >
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
@@ -154,10 +154,12 @@
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
+import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { injection } from '@/util/inject'
 import { SharedProfileServiceKey, type SharedProfileSummary } from '@xmcl/runtime-api'
 
 const { t, locale } = useI18n()
+const tokens = injection(kSurfaceTokens)
 const { path: currentInstancePath, instance: currentInstance } = injection(kInstance)
 const { instances } = injection(kInstances)
 const { listSharedProfiles, publishSharedProfile, deleteSharedProfileById } =

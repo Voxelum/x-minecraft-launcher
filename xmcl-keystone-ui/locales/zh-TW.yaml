@@ -1361,6 +1361,7 @@ multiplayer:
   billing: 帳務
   billingDescription: 管理轉送連線存取權、Together Home 方案與付款。
   billingError: 無法載入 Together 帳務資訊。請稍後再試。
+  topUpBelowMinimum: "最低儲值金額為 $5.00。"
   buyTogether: 購買 Together
   cancelTogether: 取消方案
   checkout: 開啟 Waffo 付款頁面
@@ -1388,7 +1389,9 @@ multiplayer:
   loginRequiredTitle: 登入以使用 P2P 多人遊戲
   complete: 完成
   confirm: 確定
-  connections: 使用者連線管理
+  connections: 透過 P2P 連線
+  togetherTagline: 和朋友一起玩 Minecraft
+  p2pSettingsSubtitle: P2P 傳輸協定、中繼與本機連接埠轉發設定
   copied: 已複製！
   copy: 複製
   copyGroupToFriendHint: 讓您的聯機夥伴使用此 ID 加入聯機群組
@@ -1448,6 +1451,20 @@ multiplayer:
   relayAllowanceSummary: 本週期剩餘 {remaining}，共 {total}
   relayServiceAvailable: XMCL Together 中繼服务可用
   waitingForMaster: 正在等待房間主控重新連接
+  subscriptionsTitle: 我的訂閱
+  notSubscribed: 未訂閱
+  openP2p: 前往 P2P 連線
+  openServers: 前往伺服器
+  billingServersCount: 已開啟 {count} 台
+  billingServersMonthlySpend: 每月基礎費用 {amount} + 按執行小時計費
+  billingServersNone: 尚未開啟雲端伺服器。
+  billingAiTroubleshootingTitle: "AI 智慧排障"
+  billingAiTroubleshootingRemaining: "剩餘 {remaining} / {included} 次免費排障"
+  billingAiTroubleshootingHint: "每次排障不限對話輪次，超出免費次數後從帳戶餘額按量計費。"
+  p2pQuickDiagLabel: "一鍵 AI 排障："
+  p2pDiagCantConnect: "P2P 連不上"
+  p2pDiagFriendCantJoin: "好友進不去房間"
+  p2pDiagHighPingRelay: "延遲高 / 中繼異常"
 myStuff: 個人中心
 natType:
   blocked: 無法存取網際網路
@@ -1961,6 +1978,8 @@ server:
   targetLocalHint: 在此电脑上安裝并執行伺服端。
   targetRemote: SSH 目标
   targetRemoteHint: 通过 SSH 連線、安裝、啟動并监控伺服端。
+  targetTogether: XMCL Together
+  targetTogetherHint: 使用 XMCL Together 託管雲端伺服器，一鍵部署目前實例整合包，按遊玩時長計費。
   unbindUpstream: 解绑
   unknown: 未知伺服器
   unknownDescription: 未知伺服器，请刷新。
@@ -2076,6 +2095,7 @@ agent:
     resourcepack: 資源包
     shader: 光影包包
   marketResultCount: 共 {count} 個結果
+  aiBalanceInsufficient: "你的 XMCL Together 餘額不足，無法進行額外 AI 排障。請前往「多人連線 → 帳單」儲值。"
 setting:
   aboutLauncherNotice: 非官方 MINECRAFT 產品。未經 MOJANG 或 MICROSOFT 核准，亦無關聯。
   agentControl: 代理控制
@@ -3390,3 +3410,221 @@ shareProfile:
   linkedInstanceLabel: '關聯實例：{name}'
   overwriteWithCurrent: '以「{name}」覆寫更新'
   listFailed: '載入我的分享清單失敗。'
+dedicatedServer:
+  remoteModsCount: "{count} 個官方來源 Mod"
+  bundleSize: "精簡包 {size}"
+  syncModpack: "部署整合包"
+  syncDone: "已同步：{remote} 個 Mod 將由雲端主機直接下載 · {bundled} 個本機設定／備援檔案已上傳（{size}）。"
+  syncError: "部署整合包到伺服器失敗。"
+  tabTitle: "透過伺服器連線"
+  title: "伺服器"
+  previewBadge: "預覽"
+  description: "遊玩時按需啟動雲端伺服器，停服後自動校驗並歸檔存檔、釋放主機並停止小時計費。"
+  availableOffers: "可用方案"
+  regionLabel: "伺服器區域"
+  nearestBadge: "離你最近"
+  autoSelectedNearest: "已自動匹配最近區域"
+  switchToNearest: "切回最近區域 ({region})"
+  regionMapHint: "選擇靠近你與好友的機房，獲得更低延遲。"
+  comingSoon: "即將開放"
+  regionUnavailableHint: "此區域正在部署中，即將開放。"
+  myServers: "我的伺服器"
+  railSummaryTitle: "伺服器概覽"
+  railActiveCount: "執行中"
+  railRunningRatio: "{running} / {total} 台"
+  railMonthlyBase: "每月基礎費用"
+  railRunningHourly: "目前執行費率"
+  railTopUpOrBilling: "儲值 / 帳單"
+  perMonth: "/ 月"
+  perHourShort: "/小時"
+  hourlyRate: "+ {hourly} / 執行小時 · 每次開機最低計費 {hours} 小時"
+  weeklyValuePitch: "每週玩 {hours} 小時，每月僅需約 {price}"
+  valuePropEyebrow: "按遊玩時間付費"
+  valuePropTitle: "只為你真正遊玩的時間付費"
+  valuePropDescription: "不同於一般按月計費的伺服器供應商（不管玩不玩都按 24/7 全天收費），低廉月費僅用於安全保存世界存檔，開機連線才按小時計費——每週玩幾小時，每月算下來划算得多。"
+  valuePropStart: "隨時開機連線"
+  valuePropPause: "無人自動暫停停錶"
+  valuePropWorld: "世界存檔安全保留"
+  weeklySavings: "比一般傳統包月服約省 {savings}/月"
+  tierPitchCamp: "適合原版及輕中度整合包，三五好友週末開黑首選"
+  tierPitchLodge: "適合常規中型整合包，效能與性價比最均衡"
+  tierPitchVillage: "適合大型重度整合包或多人常駐群服，從容不卡頓"
+  tierRecommendedBadge: "主流推薦"
+  cpuLabel: "CPU"
+  memoryLabel: "記憶體"
+  storageQuota: "{size} GiB 存檔空間"
+  selectPlan: "選擇此方案"
+  createDialogTitle: "設定新伺服器"
+  nameLabel: "伺服器名稱"
+  namePlaceholder: "伺服器名稱（選填）"
+  subdomainLabel: "伺服器固定網域"
+  subdomainPlaceholder: "your-server"
+  subdomainDialogHint: "開服後即可使用此位址直連，無需每次更換 IP。"
+  subdomainEdit: "修改網域"
+  subdomainSet: "設定網域"
+  subdomainSave: "儲存"
+  subdomainCancel: "取消"
+  subdomainTaken: "此子網域已被佔用（先到先得），請更換其他名稱後重試。"
+  subdomainReserved: "此子網域為系統保留名稱，請更換其他名稱。"
+  subdomainInvalid: "子網域須為 3–32 位小寫字母、數字或連字號，且不可由連字號開頭或結尾。"
+  subdomainUpdateError: "更新伺服器網域失敗。"
+  connectionAddressLabel: "伺服器連線位址 / IP"
+  addressPendingHint: "尚未設定固定網域——啟動後將顯示公網 IP，亦可現在設定固定網域。"
+  directIpShort: "直連 IP："
+  create: "建立伺服器"
+  start: "啟動伺服器"
+  stop: "停服並存檔"
+  generation: "第 {count} 代"
+  address: "伺服器位址"
+  lastSaved: "最新存檔：{size} · {time}"
+  noSnapshotYet: "首次啟動將自動建立新世界。"
+  signInTitle: "登入 XMCL Together"
+  signInRequired: "請登入 XMCL 帳號以管理雲端伺服器。"
+  goToTogether: "前往 Together"
+  deployInstanceTitle: "將此執行個體部署至 XMCL Together"
+  deployInstanceDescription: "選擇方案以建立專屬雲端伺服器，並直接部署目前執行個體的模組包。"
+  linkExistingServer: "或連結現有的未指派伺服器："
+  linkExistingServerAction: "連結伺服器"
+  unbindInstance: "取消執行個體連結"
+  selectServer: "選擇伺服器"
+  manageInTogether: "在 Together 中管理"
+  configureInInstance: "前往目前實例綁定並部署"
+  unavailable: "目前 API 環境未啟用伺服器功能。"
+  loadError: "載入伺服器列表失敗。"
+  createError: "建立伺服器失敗。"
+  startError: "啟動伺服器失敗。"
+  startRateLimited: "啟動伺服器過於頻繁，請等待幾分鐘後再試。"
+  stopError: "停止伺服器失敗。"
+  stage:
+    idle: "已暫停"
+    creating: "正在分配雲端主機"
+    bootstrapping: "正在初始化執行環境"
+    enrolled: "正在啟動 Minecraft"
+    ready: "執行中"
+    stopping: "正在停服並存檔"
+    saved: "正在釋放雲端主機"
+    releasing: "正在結算費用"
+    released: "已暫停"
+    failed: "需要處理"
+  stageHint:
+    idle: "世界存檔已安全儲存在雲端，目前不產生執行小時費用。"
+    creating: "正在所選區域建立新的雲端主機…"
+    bootstrapping: "正在安裝非 root 隔離執行環境並校驗代理程式…"
+    enrolled: "正在載入伺服器端並還原最新世界存檔…"
+    ready: "伺服器已就緒，複製下方位址即可在 Minecraft 中加入。"
+    stopping: "正在優雅關閉 Minecraft 並上傳校驗世界存檔…"
+    saved: "世界存檔已校驗並提交，正在釋放雲端主機…"
+    releasing: "正在確認雲端主機已釋放並自動結算執行費用…"
+    released: "世界存檔已安全儲存在雲端，目前不產生執行小時費用。"
+    failed: "本次啟動未能完成，未就緒的預扣額度會自動全額退回。"
+  console: "主控台"
+  consoleTitle: "即時主控台"
+  onlineCount: "{count} 人線上"
+  onlinePlayersLabel: "線上玩家："
+  consoleLoading: "正在載入伺服器日誌…"
+  consoleEmpty: "尚無主控台輸出。"
+  consoleQuickCommands: "快捷指令："
+  consoleCommandPlaceholder: "輸入指令（如 /op <玩家>、/whitelist add <玩家>、/say …）"
+  consoleSend: "傳送"
+  consoleLoadError: "載入主控台日誌失敗。"
+  consoleCommandSent: "已傳送指令：{command}"
+  consoleCommandError: "傳送指令失敗。"
+  inspectLogs: "檢視日誌"
+  settings: "設定"
+  settingsTitle: "伺服器設定"
+  settingsNextStartHint: "伺服器目前正在執行，遊戲屬性變更將於下次啟動時套用。"
+  settingsSave: "儲存設定"
+  settingsSaveError: "儲存伺服器設定失敗。"
+  idleAutoStopLabel: "閒置自動停服（分鐘）"
+  idleAutoStopHint: "無人線上達到指定時間後自動停服並存檔，設為 0 停用。"
+  idleAutoStopOff: "關閉"
+  idleAutoStopPreset: "{minutes} 分鐘"
+  motdLabel: "伺服器標語 (MOTD)"
+  motdPlaceholder: "一個 Minecraft 伺服器"
+  maxPlayersLabel: "最大玩家數"
+  viewDistanceLabel: "視距"
+  difficultyLabel: "難度"
+  gamemodeLabel: "遊戲模式"
+  onlineModeLabel: "正版驗證"
+  pvpLabel: "允許 PvP"
+  whitelistLabel: "白名單"
+  difficulty:
+    peaceful: "和平"
+    easy: "簡單"
+    normal: "普通"
+    hard: "困難"
+  gamemode:
+    survival: "生存"
+    creative: "創造"
+    adventure: "冒險"
+    spectator: "旁觀"
+  downloadWorld: "下載存檔"
+  downloadWorldError: "取得存檔下載連結失敗。"
+  downloadWorldRateLimited: "下載世界過於頻繁，請等待幾分鐘後再試。"
+  resetWorld: "重設世界"
+  resetWorldConfirmTitle: "確認重設伺服器世界？"
+  resetWorldConfirmBody: "此操作將清除「{name}」已封存的世界存檔，下次啟動時將產生全新世界。"
+  resetWorldConfirmAction: "確認重設"
+  resetWorldError: "重設伺服器世界失敗。"
+  cancelServer: "取消伺服器"
+  cancelServerConfirmTitle: "確認取消此伺服器？"
+  cancelServerConfirmBody: "此操作將永久取消「{name}」並停止後續月度基礎計費。"
+  cancelServerConfirmAction: "確認取消"
+  cancelServerError: "取消伺服器失敗。"
+  skippedClientMods: "已自動排除 {count} 個僅用戶端模組：{mods}"
+  moreActions: "更多操作"
+  progressStartingTitle: "正在啟動雲端伺服器"
+  progressStoppingTitle: "正在停止並封存世界"
+  elapsedLabel: "已耗時 {time}"
+  stepProvisionHost: "配置雲端主機"
+  stepProvisionHostSub: "建立容器與公網 IP"
+  stepSyncFiles: "同步模組與存檔"
+  stepSyncFilesSub: "拉取整合包與世界封存"
+  stepBootMinecraft: "啟動 Minecraft"
+  stepBootMinecraftSub: "載入模組與區塊"
+  stepBindDomain: "綁定網域"
+  stepBindDomainSub: "更新 DNS 記錄並開放連線"
+  stepSaveWorld: "儲存世界"
+  stepSaveWorldSub: "寫入區塊並上傳快照"
+  stepVerifyArchive: "驗證封存檔"
+  stepVerifyArchiveSub: "檢查 SHA-256 完整性"
+  stepReleaseHost: "釋放主機"
+  stepReleaseHostSub: "刪除雲端容器"
+  stepSettleBilling: "結算帳單"
+  stepSettleBillingSub: "暫停小時計費"
+  showDirectIp: "備用 IP"
+  hideDirectIp: "隱藏 IP"
+  addToServersList: "加入伺服器清單"
+  inServersList: "已在伺服器清單中"
+  playAndJoin: "啟動並連線"
+  metricPlan: "方案規格"
+  metricPlayers: "線上玩家"
+  noPlayersOnline: "目前無玩家在線"
+  metricOffline: "伺服器已暫停"
+  metricSession: "本次執行時間"
+  metricPausedBilling: "暫停期間不收取小時費用"
+  metricEstimatedCost: "預估 {amount}（含最低 1 小時）"
+  metricAutoStop: "閒置自動停機"
+  idleCountdown: "{time} 後自動停止"
+  idleDisabledSub: "僅手動停止"
+  idleActivePlayersSub: "有玩家在線，暫停倒數"
+  idleEmptySub: "無玩家時自動封存釋放"
+  idleStandbySub: "空閒時自動存檔省費"
+  consoleLiveBadge: "即時"
+  consoleAutoScroll: "切換自動捲動"
+  modpackCardTitle: "整合包與世界封存"
+  cloudRuntimeLabel: "伺服器已部署"
+  localInstanceLabel: "本機執行個體"
+  notDeployedYet: "尚未部署"
+  localModsCount: "{count} 個已啟用模組"
+  deployBeforeStartHint: "建議先部署此執行個體的整合包，以確保雲端模組與用戶端一致。"
+  runtimeMismatchHint: "雲端執行環境（{cloud}）與本機執行個體（{local}）不同，請重新部署以同步。"
+  syncStopFirstHint: "請先停止伺服器，再重新部署整合包變更。"
+  worldArchiveTitle: "雲端世界封存"
+  settingsSaved: "伺服器設定已儲存。"
+  valuePropAiTroubleshooting: "每月 {count} 次免費 AI 排障 · 每次問題不限對話輪次 · 超出依餘額計費"
+  quickDiagLabel: "一鍵 AI 排障："
+  quickDiagStartFailed: "無法啟動"
+  quickDiagCrash: "伺服器崩潰"
+  quickDiagLagConnection: "延遲 / 連線問題"
+  quickDiagDiagnoseError: "AI 診斷錯誤"

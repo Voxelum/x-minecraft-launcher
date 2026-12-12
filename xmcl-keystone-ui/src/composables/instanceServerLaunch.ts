@@ -4,6 +4,20 @@ import type { RendererActionScope } from '@/rendererAction'
 export const kInstanceServerLaunch: InjectionKey<ReturnType<typeof useInstanceServerLaunch>> =
   Symbol('InstanceServerLaunch')
 
+export interface ServerLaunchSecondaryAction {
+  label: string
+  icon?: string
+  disabled?: boolean
+  loading?: boolean
+}
+
+export interface ServerLaunchTogetherMeta {
+  region?: string
+  address?: string
+  statusText?: string
+  statusColor?: string
+}
+
 /**
  * Shared state + action bridge for launching the dedicated local server.
  *
@@ -22,16 +36,33 @@ export function useInstanceServerLaunch() {
   const port = ref(25565)
   const maxPlayers = ref(20)
   /** Current management target shown by the server tab. */
-  const target = ref<'local' | 'remote'>('local')
+  const target = ref<'local' | 'remote' | 'together'>('local')
+  /** Optional custom label for the header primary button (e.g. "Stop & save" in Together mode). */
+  const primaryLabel = ref<string>()
+  /** Optional secondary pill CTA in the header (e.g. "Play & join" when Together server is online). */
+  const secondaryAction = ref<ServerLaunchSecondaryAction>()
+  /** Optional metadata pills shown in the header when target === 'together'. */
+  const togetherMeta = ref<ServerLaunchTogetherMeta>()
 
   let onLaunch: (() => Promise<void> | void) | undefined
   let onKill: (() => void) | undefined
+  let onSecondary: (() => Promise<void> | void) | undefined
   let onPrepare: ((action?: RendererActionScope) => Promise<string>) | undefined
   let onApplyConfiguration: ((action?: RendererActionScope) => Promise<void>) | undefined
 
-  function setHandlers(handlers: { launch?: () => Promise<void> | void; kill?: () => void }) {
+  function setHandlers(handlers: {
+    launch?: () => Promise<void> | void
+    kill?: () => void
+    secondary?: () => Promise<void> | void
+  }) {
     onLaunch = handlers.launch
     onKill = handlers.kill
+    onSecondary = handlers.secondary
+  }
+
+  async function runSecondaryAction() {
+    if (!onSecondary) return
+    await onSecondary()
   }
 
   function setPreparationHandlers(handlers: {
@@ -74,11 +105,15 @@ export function useInstanceServerLaunch() {
     port,
     maxPlayers,
     target,
+    primaryLabel,
+    secondaryAction,
+    togetherMeta,
     setHandlers,
     setPreparationHandlers,
     prepareServer,
     applyServerConfiguration,
     launchServer,
     killServer,
+    runSecondaryAction,
   }
 }

@@ -76,14 +76,63 @@ describe('main-process Agent documents', () => {
     expect(document.body).toContain('install_apply')
   })
 
-  test('indexes server-management and mod-diagnosis-and-updates skills', async () => {
+  test('indexes server-management, remote-ssh-server, together-dedicated-server, and mod-diagnosis-and-updates skills', async () => {
     const listed = await store.list()
     expect(listed.map((doc) => doc.id)).toEqual(
-      expect.arrayContaining(['server-management', 'mod-diagnosis-and-updates']),
+      expect.arrayContaining([
+        'server-management',
+        'remote-ssh-server',
+        'together-dedicated-server',
+        'mod-diagnosis-and-updates',
+      ]),
     )
+
     const serverDoc = await store.read('server-management')
     expect(serverDoc.body).toContain('v:server')
     expect(serverDoc.body).toContain('runtime_install')
+    expect(serverDoc.body).toContain('server_mods_deploy')
+    expect(serverDoc.body).toContain('world_link_server')
+    expect(serverDoc.body).toContain('server_start')
+    expect(serverDoc.body).toContain('server_stop')
+    expect(serverDoc.body).toContain('server_console_command')
+    expect(serverDoc.body).toContain('v:skills/remote-ssh-server')
+    expect(serverDoc.body).toContain('v:skills/together-dedicated-server')
+    expect(serverDoc.body).not.toContain('remote/server/')
+
+    const remoteSearch = await store.search('remote ssh systemd sftp')
+    expect(remoteSearch[0]).toEqual(expect.objectContaining({ id: 'remote-ssh-server' }))
+    const remoteDoc = await store.read('remote-ssh-server')
+    expect(remoteDoc.body).toContain('remote_test')
+    expect(remoteDoc.body).toContain('remote_status')
+    expect(remoteDoc.body).toContain('remote_file_read')
+    expect(remoteDoc.body).toContain('remote_file_write')
+    expect(remoteDoc.body).toContain('remote_deploy')
+    expect(remoteDoc.body).toContain('remote_service')
+    expect(remoteDoc.body).toContain('remote_logs_read')
+    expect(remoteDoc.body).toContain('remote_console_command')
+
+    const togetherSearch = await store.search('together cloud dedicated rental')
+    expect(togetherSearch[0]).toEqual(expect.objectContaining({ id: 'together-dedicated-server' }))
+    const togetherDoc = await store.read('together-dedicated-server')
+    for (const toolName of [
+      'dedicated_server_catalog',
+      'dedicated_server_list',
+      'dedicated_server_get',
+      'dedicated_server_create',
+      'dedicated_server_deploy_instance',
+      'dedicated_server_update',
+      'dedicated_server_start',
+      'dedicated_server_advance',
+      'dedicated_server_console_read',
+      'dedicated_server_console_command',
+      'dedicated_server_stop',
+      'dedicated_server_world_download',
+      'dedicated_server_world_reset',
+      'dedicated_server_cancel',
+    ]) {
+      expect(togetherDoc.body).toContain(toolName)
+    }
+
     const modDoc = await store.read('mod-diagnosis-and-updates')
     expect(modDoc.body).toContain('mod_dependencies_check')
     expect(modDoc.body).toContain('v:manifest')

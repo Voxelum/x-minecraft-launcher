@@ -18,6 +18,20 @@ import {
   curseforgeFilesSchema,
   curseforgeSearchSchema,
   customCssSetSchema,
+  dedicatedServerAdvanceSchema,
+  dedicatedServerCancelSchema,
+  dedicatedServerCatalogSchema,
+  dedicatedServerConsoleCommandSchema,
+  dedicatedServerConsoleReadSchema,
+  dedicatedServerCreateSchema,
+  dedicatedServerDeployInstanceSchema,
+  dedicatedServerGetSchema,
+  dedicatedServerListSchema,
+  dedicatedServerStartSchema,
+  dedicatedServerStopSchema,
+  dedicatedServerUpdateSchema,
+  dedicatedServerWorldDownloadSchema,
+  dedicatedServerWorldResetSchema,
   fetchSchema,
   gameWaitSchema,
   importModpackSchema,
@@ -46,10 +60,17 @@ import {
   noInputSchema,
   parseInput,
   processStopSchema,
+  remoteConsoleCommandSchema,
+  remoteDeploySchema,
+  remoteFileReadSchema,
+  remoteFileWriteSchema,
+  remoteLogsReadSchema,
   remoteServiceSchema,
+  remoteStatusSchema,
   remoteTestSchema,
   resourceToggleSchema,
   runtimeInstallSchema,
+  serverConsoleCommandSchema,
   serverModsDeploySchema,
   serverStartSchema,
   serverStopSchema,
@@ -69,6 +90,9 @@ import {
   worldsCloneSchema,
   worldsExportSchema,
   worldsImportSchema,
+  multiplayerLogsReadSchema,
+  multiplayerNetworkDiagnosticsSchema,
+  multiplayerStatusSchema,
 } from './schemas'
 import { studioCommands, type RenderModelPreviewFn } from './studioCommands'
 import { TaskBook } from './tasks'
@@ -1415,6 +1439,33 @@ export const agentCommands: readonly AgentCommand[] = [
     },
   },
   {
+    name: 'server_console_command',
+    description: 'Send a single-line Minecraft console command to a running local server for an instance.',
+    inputSchema: serverConsoleCommandSchema,
+    async run(raw, deps) {
+      const input = parseInput('server_console_command', serverConsoleCommandSchema, raw)
+      if (!input.ok) return input.result
+      if (/[\r\n]/.test(input.data.command)) {
+        return failure(agentError('validation', 'Console command must be a single line.', { retryable: false }))
+      }
+      if (!deps.port.sendServerConsoleCommand) {
+        return failure(agentError('unavailable', 'Sending local server console commands is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.sendServerConsoleCommand({
+            instanceId,
+            command: input.data.command,
+            pid: input.data.pid,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
     name: 'remote_test',
     description: 'Test the SSH connection to the configured remote server for an instance.',
     inputSchema: remoteTestSchema,
@@ -1445,6 +1496,135 @@ export const agentCommands: readonly AgentCommand[] = [
       const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
       try {
         return success(await deps.port.runRemoteService({ instanceId, action: input.data.action }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_status',
+    description: 'Probe live status of the configured remote SSH server (connectivity, systemd service state, PID, load, memory, disk).',
+    inputSchema: remoteStatusSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_status', remoteStatusSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.getRemoteServerStatus) {
+        return failure(agentError('unavailable', 'Remote server status is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.getRemoteServerStatus({ instanceId }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_logs_read',
+    description: 'Read the tail of logs/latest.log from the configured remote SSH server.',
+    inputSchema: remoteLogsReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_logs_read', remoteLogsReadSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.readRemoteServerLogs) {
+        return failure(agentError('unavailable', 'Reading remote server logs is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.readRemoteServerLogs({ instanceId, lines: input.data.lines ?? 100 }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_console_command',
+    description: 'Send a single-line Minecraft console command to the running remote SSH server via its systemd stdin socket.',
+    inputSchema: remoteConsoleCommandSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_console_command', remoteConsoleCommandSchema, raw)
+      if (!input.ok) return input.result
+      if (/[\r\n]/.test(input.data.command)) {
+        return failure(agentError('validation', 'Console command must be a single line.', { retryable: false }))
+      }
+      if (!deps.port.sendRemoteServerConsoleCommand) {
+        return failure(agentError('unavailable', 'Sending remote server console commands is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.sendRemoteServerConsoleCommand({
+            instanceId,
+            command: input.data.command,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_file_read',
+    description: 'Read an allowlisted server configuration file (e.g. server.properties, ops.json, whitelist.json) from the remote SSH server.',
+    inputSchema: remoteFileReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_file_read', remoteFileReadSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.readRemoteServerFile) {
+        return failure(agentError('unavailable', 'Reading remote server files is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(await deps.port.readRemoteServerFile({ instanceId, file: input.data.file }))
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_file_write',
+    description: 'Overwrite an allowlisted server configuration file on the remote SSH server.',
+    inputSchema: remoteFileWriteSchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_file_write', remoteFileWriteSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.writeRemoteServerFile) {
+        return failure(agentError('unavailable', 'Writing remote server files is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.writeRemoteServerFile({
+            instanceId,
+            file: input.data.file,
+            content: input.data.content,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'remote_deploy',
+    description: 'Preview or deploy the instance server runtime, mods, configs, and world to the configured remote SSH server.',
+    inputSchema: remoteDeploySchema,
+    async run(raw, deps) {
+      const input = parseInput('remote_deploy', remoteDeploySchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.deployRemoteServer) {
+        return failure(agentError('unavailable', 'Remote server deployment is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.deployRemoteServer({
+            instanceId,
+            previewOnly: input.data.previewOnly,
+            policies: input.data.policies,
+            signal: deps.signal,
+          }),
+        )
       } catch (error) {
         return failure(caught(error))
       }
@@ -1652,8 +1832,274 @@ export const agentCommands: readonly AgentCommand[] = [
       return success(view)
     },
   },
+  {
+    name: 'dedicated_server_catalog',
+    description:
+      'List available Together Dedicated Server rental regions, recommended region, DNS base domain, and tier offers/pricing.',
+    inputSchema: dedicatedServerCatalogSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_catalog', dedicatedServerCatalogSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getDedicatedRentalCatalog
+      return runDedicatedPortCall(fn ? () => fn() : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_list',
+    description:
+      'List all rented Together Dedicated Servers for the signed-in account, including current allocation status, hostname, and IP.',
+    inputSchema: dedicatedServerListSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_list', dedicatedServerListSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.listDedicatedRentalServices
+      return runDedicatedPortCall(fn ? async () => ({ services: await fn() }) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_get',
+    description:
+      'Get full details and active allocation state for a specific rented Together Dedicated Server.',
+    inputSchema: dedicatedServerGetSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_get', dedicatedServerGetSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_console_read',
+    description:
+      'Read recent Minecraft server console log lines, online player count/names, and last error for a rented Together Dedicated Server.',
+    inputSchema: dedicatedServerConsoleReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_console_read', dedicatedServerConsoleReadSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getDedicatedRentalConsole
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_world_download',
+    description:
+      'Get a short-lived signed download URL and SHA-256 digest for the latest saved world snapshot of a rented Together Dedicated Server.',
+    inputSchema: dedicatedServerWorldDownloadSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_world_download', dedicatedServerWorldDownloadSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getDedicatedRentalWorldDownload
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_create',
+    description:
+      'Subscribe to and create a new rented Together Dedicated Server from a catalog offer (billing mutation).',
+    inputSchema: dedicatedServerCreateSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_create', dedicatedServerCreateSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.createDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_update',
+    description:
+      'Update settings for a rented Together Dedicated Server (name, subdomain, idleAutoStopMinutes, or server.properties options).',
+    inputSchema: dedicatedServerUpdateSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_update', dedicatedServerUpdateSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.updateDedicatedRentalService
+      const { serviceId, ...patch } = input.data
+      return runDedicatedPortCall(fn ? () => fn(serviceId, patch) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_deploy_instance',
+    description:
+      'Deploy a local launcher instance (loader, server-compatible mods via official CDN refs, and lean config bundle; automatically skips client-only mods) onto a rented Together Dedicated Server.',
+    inputSchema: dedicatedServerDeployInstanceSchema,
+    async run(raw, deps) {
+      const input = parseInput(
+        'dedicated_server_deploy_instance',
+        dedicatedServerDeployInstanceSchema,
+        raw,
+      )
+      if (!input.ok) return input.result
+      const fn = deps.port.deployInstanceToDedicatedRental
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      return runDedicatedPortCall(
+        fn
+          ? () =>
+              fn({
+                serviceId: input.data.serviceId,
+                instanceId,
+                onlineMode: input.data.onlineMode,
+                motd: input.data.motd,
+              })
+          : undefined,
+      )
+    },
+  },
+  {
+    name: 'dedicated_server_start',
+    description:
+      'Start a rented Together Dedicated Server (provisions dedicated server instance and begins usage billing).',
+    inputSchema: dedicatedServerStartSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_start', dedicatedServerStartSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.startDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_advance',
+    description:
+      'Advance a starting or stopping Together Dedicated Server one lifecycle step (reconcile, bootstrap, or release).',
+    inputSchema: dedicatedServerAdvanceSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_advance', dedicatedServerAdvanceSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.advanceDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_stop',
+    description:
+      'Gracefully save the world snapshot and stop a running Together Dedicated Server.',
+    inputSchema: dedicatedServerStopSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_stop', dedicatedServerStopSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.stopDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_console_command',
+    description:
+      'Execute a Minecraft server console command (e.g. op, whitelist add, gamerule, say) on a running Together Dedicated Server.',
+    inputSchema: dedicatedServerConsoleCommandSchema,
+    async run(raw, deps) {
+      const input = parseInput(
+        'dedicated_server_console_command',
+        dedicatedServerConsoleCommandSchema,
+        raw,
+      )
+      if (!input.ok) return input.result
+      const fn = deps.port.sendDedicatedRentalConsoleCommand
+      return runDedicatedPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_world_reset',
+    description:
+      'Wipe and reset the saved world snapshot on a stopped Together Dedicated Server (irreversible).',
+    inputSchema: dedicatedServerWorldResetSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_world_reset', dedicatedServerWorldResetSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.resetDedicatedRentalWorld
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
+    },
+  },
+  {
+    name: 'dedicated_server_cancel',
+    description:
+      'Cancel a stopped Together Dedicated Server subscription.',
+    inputSchema: dedicatedServerCancelSchema,
+    async run(raw, deps) {
+      const input = parseInput('dedicated_server_cancel', dedicatedServerCancelSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.cancelDedicatedRentalService
+      return runDedicatedPortCall(fn ? () => fn(input.data.serviceId) : undefined)
+    },
+  },
+  {
+    name: 'multiplayer_status',
+    description:
+      'Read live Together Home P2P / WebRTC multiplayer status (group/room state, members, NAT type, UPnP router, local IPs, exposed LAN ports, ICE/TURN server metadata, and sanitized peer connections without SDP or credentials).',
+    inputSchema: multiplayerStatusSchema,
+    async run(raw, deps) {
+      const input = parseInput('multiplayer_status', multiplayerStatusSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getMultiplayerStatus
+      return runMultiplayerPortCall(fn ? () => fn() : undefined)
+    },
+  },
+  {
+    name: 'multiplayer_network_diagnostics',
+    description:
+      'Inspect local launcher network environment for P2P troubleshooting (OS platform, network interfaces, launcher proxy/transport settings, redacted env proxy presence, and Together Home TURN relay allowance).',
+    inputSchema: multiplayerNetworkDiagnosticsSchema,
+    async run(raw, deps) {
+      const input = parseInput('multiplayer_network_diagnostics', multiplayerNetworkDiagnosticsSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.getMultiplayerNetworkDiagnostics
+      return runMultiplayerPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
+  {
+    name: 'multiplayer_logs_read',
+    description:
+      'Read recent lines from the launcher multiplayer/WebRTC log file (multiplayer.log) for P2P, ICE, signaling, and TURN relay troubleshooting.',
+    inputSchema: multiplayerLogsReadSchema,
+    async run(raw, deps) {
+      const input = parseInput('multiplayer_logs_read', multiplayerLogsReadSchema, raw)
+      if (!input.ok) return input.result
+      const fn = deps.port.readMultiplayerLogs
+      return runMultiplayerPortCall(fn ? () => fn(input.data) : undefined)
+    },
+  },
   ...studioCommands,
 ]
+
+function multiplayerDiagnosticsUnavailable() {
+  return failure(
+    agentError(
+      'unavailable',
+      'Multiplayer P2P diagnostics are not available on this launcher host.',
+      { retryable: false },
+    ),
+  )
+}
+
+async function runMultiplayerPortCall<T>(
+  fn: (() => Promise<T>) | undefined,
+): Promise<CommandResult<unknown>> {
+  if (!fn) return multiplayerDiagnosticsUnavailable()
+  try {
+    return success(await fn())
+  } catch (error) {
+    return failure(caught(error))
+  }
+}
+
+function dedicatedServerUnavailable() {
+  return failure(
+    agentError(
+      'unavailable',
+      'Dedicated server rental is not available on this launcher host. Sign in to your XMCL account to manage Together Dedicated Servers.',
+      { retryable: false },
+    ),
+  )
+}
+
+async function runDedicatedPortCall<T>(
+  fn: (() => Promise<T>) | undefined,
+): Promise<CommandResult<unknown>> {
+  if (!fn) return dedicatedServerUnavailable()
+  try {
+    return success(await fn())
+  } catch (error) {
+    return failure(caught(error))
+  }
+}
 
 export function commandByName(name: string) {
   return agentCommands.find((command) => command.name === name)

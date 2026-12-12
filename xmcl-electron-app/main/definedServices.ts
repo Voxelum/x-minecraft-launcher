@@ -4,6 +4,7 @@ import { AgentService } from '@xmcl/runtime/agent'
 import { AuthlibInjectorService } from '@xmcl/runtime/authlibInjector'
 import { BedrockService } from '@xmcl/runtime/bedrock'
 import { CollectionService } from '@xmcl/runtime/collection'
+import { DedicatedRentalService } from '@xmcl/runtime/dedicatedRental'
 import { XmclAccountService } from '@xmcl/runtime/xmclAccount'
 import { ExternalCredentialService } from '@xmcl/runtime/credential/ExternalCredentialService'
 import { ElyByService } from '@xmcl/runtime/elyby'
@@ -54,6 +55,7 @@ export const definedServices = [
   BaseService,
   AuthlibInjectorService,
   CollectionService,
+  DedicatedRentalService,
   XmclAccountService,
   BedrockService,
   VersionInstallService,

@@ -1,4 +1,19 @@
-import type { AgentMarketProjectListPresentation, InstanceId } from '@xmcl/runtime-api'
+import type {
+  AgentMarketProjectListPresentation,
+  DedicatedRentalAllocation,
+  DedicatedRentalBootstrapResult,
+  DedicatedRentalCatalog,
+  DedicatedRentalConsoleCommandResult,
+  DedicatedRentalConsoleSnapshot,
+  DedicatedRentalDeployInstanceResult,
+  DedicatedRentalReconcileResult,
+  DedicatedRentalReleaseResult,
+  DedicatedRentalServiceDetail,
+  DedicatedRentalServiceRecord,
+  DedicatedRentalUpdateInput,
+  DedicatedRentalWorldDownloadResult,
+  InstanceId,
+} from '@xmcl/runtime-api'
 import type { DependencyPlan } from './dependencies'
 import type { HttpFetchInput, HttpFetchResult } from './httpFetch'
 
@@ -492,10 +507,33 @@ export interface LauncherPort {
     instanceId?: InstanceId
     force?: boolean
   }): Promise<{ ok: true }>
+  sendServerConsoleCommand?(input: {
+    instanceId?: InstanceId
+    command: string
+    pid?: number
+  }): Promise<{ ok: true; pid: number; command: string }>
   testRemoteServer?(input: { instanceId?: InstanceId }): Promise<unknown>
   runRemoteService?(input: {
     instanceId?: InstanceId
     action: 'install' | 'uninstall' | 'start' | 'stop' | 'restart'
+  }): Promise<unknown>
+  getRemoteServerStatus?(input: { instanceId?: InstanceId }): Promise<unknown>
+  readRemoteServerLogs?(input: { instanceId?: InstanceId; lines?: number }): Promise<{ lines: number; content: string }>
+  sendRemoteServerConsoleCommand?(input: {
+    instanceId?: InstanceId
+    command: string
+  }): Promise<{ ok: boolean; message?: string; command?: string }>
+  readRemoteServerFile?(input: { instanceId?: InstanceId; file: string }): Promise<{ file: string; content: string }>
+  writeRemoteServerFile?(input: {
+    instanceId?: InstanceId
+    file: string
+    content: string
+  }): Promise<{ ok: true; file: string }>
+  deployRemoteServer?(input: {
+    instanceId?: InstanceId
+    previewOnly?: boolean
+    policies?: Partial<Record<'config' | 'mods' | 'world' | 'extra', 'mirror' | 'overlay' | 'initialize' | 'preserve'>>
+    signal?: AbortSignal
   }): Promise<unknown>
 
   // Java & Instance diagnostics/repair
@@ -555,4 +593,57 @@ export interface LauncherPort {
     skinUrl: string
     slim: boolean
   }): Promise<{ ok: true; userId: string; profileId: string; profileName: string; authority: string; slim: boolean }>
+
+  // Dedicated Rental Servers (Together Cloud Dedicated Servers)
+  getDedicatedRentalCatalog?(): Promise<DedicatedRentalCatalog>
+  listDedicatedRentalServices?(): Promise<DedicatedRentalServiceRecord[]>
+  getDedicatedRentalService?(serviceId: string): Promise<DedicatedRentalServiceDetail>
+  createDedicatedRentalService?(input: {
+    offerId: string
+    offerVersion: number
+    name?: string
+    subdomain?: string
+    idempotencyKey?: string
+  }): Promise<DedicatedRentalServiceRecord>
+  updateDedicatedRentalService?(
+    serviceId: string,
+    input: DedicatedRentalUpdateInput,
+  ): Promise<DedicatedRentalServiceRecord>
+  deployInstanceToDedicatedRental?(input: {
+    serviceId: string
+    instanceId?: InstanceId
+    onlineMode?: boolean
+    motd?: string
+  }): Promise<DedicatedRentalDeployInstanceResult>
+  startDedicatedRentalService?(input: {
+    serviceId: string
+    idempotencyKey?: string
+  }): Promise<DedicatedRentalAllocation>
+  advanceDedicatedRentalService?(input: {
+    serviceId: string
+    action: 'reconcile' | 'bootstrap' | 'release'
+    forceEmergency?: boolean
+  }): Promise<DedicatedRentalReconcileResult | DedicatedRentalBootstrapResult | DedicatedRentalReleaseResult>
+  stopDedicatedRentalService?(input: {
+    serviceId: string
+    idempotencyKey?: string
+  }): Promise<DedicatedRentalAllocation>
+  getDedicatedRentalConsole?(serviceId: string): Promise<DedicatedRentalConsoleSnapshot>
+  sendDedicatedRentalConsoleCommand?(input: {
+    serviceId: string
+    command: string
+  }): Promise<DedicatedRentalConsoleCommandResult>
+  getDedicatedRentalWorldDownload?(serviceId: string): Promise<DedicatedRentalWorldDownloadResult>
+  resetDedicatedRentalWorld?(serviceId: string): Promise<DedicatedRentalServiceRecord>
+  cancelDedicatedRentalService?(serviceId: string): Promise<DedicatedRentalServiceRecord>
+
+  // Together Home P2P / Multiplayer Diagnostics (read-only)
+  getMultiplayerStatus?(): Promise<Record<string, unknown>>
+  getMultiplayerNetworkDiagnostics?(input?: { refreshNat?: boolean }): Promise<Record<string, unknown>>
+  readMultiplayerLogs?(input?: { tailLines?: number; filter?: string }): Promise<{
+    path: string
+    lines: string[]
+    totalLines: number
+    truncated: boolean
+  }>
 }

@@ -59,14 +59,28 @@
         class="flex items-center justify-end gap-2 overflow-hidden"
       >
         <v-btn
+          v-if="serverLaunch.target.value === 'together' && serverLaunch.secondaryAction.value"
+          color="success"
+          rounded="pill"
+          variant="flat"
+          size="large"
+          :prepend-icon="serverLaunch.secondaryAction.value.icon"
+          data-testid="server-tab-join"
+          :loading="serverLaunch.secondaryAction.value.loading"
+          :disabled="serverLaunch.secondaryAction.value.disabled"
+          @click="serverLaunch.runSecondaryAction()"
+        >
+          {{ serverLaunch.secondaryAction.value.label }}
+        </v-btn>
+        <v-btn
           :color="serverLaunch.running.value ? 'error' : 'primary'"
           rounded="pill"
-          :variant="serverLaunch.running.value ? 'tonal' : 'flat'"
+          variant="flat"
           size="large"
           :prepend-icon="isGamepadActive ? undefined : (serverLaunch.running.value ? 'stop' : 'play_arrow')"
           data-testid="server-tab-launch"
           :loading="serverLaunch.loading.value"
-          :disabled="serverLaunch.target.value === 'remote' && !serverLaunch.canLaunch.value"
+          :disabled="(serverLaunch.target.value === 'remote' || serverLaunch.target.value === 'together') && !serverLaunch.canLaunch.value"
           @click="serverLaunch.running.value ? serverLaunch.killServer() : serverLaunch.launchServer()"
         >
           <span
@@ -74,7 +88,7 @@
             class="gp-btn__key gp-btn__key--primary mr-2"
             style="transform: scale(0.85); vertical-align: middle;"
           >{{ buttonX }}</span>
-          {{ serverLaunch.running.value ? t('server.stop') : t('server.launch') }}
+          {{ serverLaunch.primaryLabel.value || (serverLaunch.running.value ? t('server.stop') : t('server.launch')) }}
         </v-btn>
       </div>
       <div
@@ -207,6 +221,29 @@ const contextItems = computed<AvatarItemProps[]>(() => {
     }]
   }
   if (activeTab.value === 'server') {
+    if (serverLaunch.target.value === 'together') {
+      const items: AvatarItemProps[] = [{
+        icon: 'hub',
+        title: t('server.target'),
+        text: serverLaunch.togetherMeta.value?.region || t('server.targetTogether'),
+      }]
+      if (serverLaunch.togetherMeta.value?.address) {
+        items.push({
+          icon: 'public',
+          title: t('baseSetting.info.address'),
+          text: serverLaunch.togetherMeta.value.address,
+        })
+      }
+      items.push({
+        icon: serverLaunch.running.value ? 'play_circle' : 'stop_circle',
+        title: t('baseSetting.info.status'),
+        text: serverLaunch.togetherMeta.value?.statusText
+          || (serverLaunch.running.value ? t('baseSetting.info.running') : t('baseSetting.info.stopped')),
+        color: serverLaunch.togetherMeta.value?.statusColor
+          ?? (serverLaunch.running.value ? 'success' : undefined),
+      })
+      return items
+    }
     if (serverLaunch.target.value === 'remote') {
       const profile = instance.value.remoteServer
       return [{

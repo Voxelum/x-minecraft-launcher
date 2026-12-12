@@ -133,6 +133,7 @@ agent:
   passiveModDiagnosisSummary: 已检查 {checked} 个模组 · {incompatibilities} 个不兼容 · {duplicates} 个重复
   passiveModDuplicate: 重复的 {mod}：{files}
   passiveModInstalled: 已安装 {version}
+  aiBalanceInsufficient: "你的 XMCL Together 余额不足，无法继续额外 AI 排障。请前往「多人联机 → 账单」充值。"
 ago:
   day: '{duration} 天前'
   hour: '{duration} 小时前'
@@ -1475,6 +1476,7 @@ multiplayer:
   billing: 账单
   billingDescription: 管理中继服务、Together Home 套餐和付款。
   billingError: 暂时无法加载 Together 账单，请稍后重试。
+  topUpBelowMinimum: "最低充值金额为 $5.00。"
   billingSignInRequired: 请登录 XMCL 账户以管理 Together 账单。
   buyTogether: 购买 Together
   cancelTogether: 取消套餐
@@ -1534,6 +1536,8 @@ multiplayer:
   manualConnect: 手动连接
   name: 跨局域网联机
   togetherName: Minecraft Together
+  togetherTagline: 和朋友一起玩 Minecraft
+  p2pSettingsSubtitle: P2P 传输协议、中继与本地端口转发设置
   togetherSupportHint: 如果联机无法正常工作，请加入 Discord 联系开发团队，我们会帮助您解决问题。
   trial:
     active: 试用中
@@ -1574,6 +1578,20 @@ multiplayer:
   updateSharedInstanceDescription: 房主分享的模组与 {instance} 不一致。是否先将该实例更新为与房主一致再启动？被替换的文件会自动备份。
   updateSharedInstanceTitle: 更新共享实例？
   waitingForMaster: 正在等待房间主控重新连接
+  subscriptionsTitle: 我的订阅
+  notSubscribed: 未订阅
+  openP2p: 前往 P2P 联机
+  openServers: 前往服务器
+  billingServersCount: 已开启 {count} 台
+  billingServersMonthlySpend: 每月基础费用 {amount} + 按运行小时计费
+  billingServersNone: 暂未开启云端服务器。
+  billingAiTroubleshootingTitle: "AI 智能排障"
+  billingAiTroubleshootingRemaining: "剩余 {remaining} / {included} 次免费排障"
+  billingAiTroubleshootingHint: "每次排障不限对话轮次，超出免费次数后从账户余额按量计费。"
+  p2pQuickDiagLabel: "一键 AI 排障："
+  p2pDiagCantConnect: "P2P 连不上"
+  p2pDiagFriendCantJoin: "好友进不去房间"
+  p2pDiagHighPingRelay: "延迟高 / 中继异常"
 myStuff: 个人中心
 migrateMinecraft:
   name: 迁移 Minecraft 文件
@@ -2093,6 +2111,8 @@ server:
   targetLocalHint: 在此电脑上安装并运行服务端。
   targetRemote: SSH 目标
   targetRemoteHint: 通过 SSH 连接、安装、启动并监控服务端。
+  targetTogether: XMCL Together
+  targetTogetherHint: 使用 XMCL Together 托管云端服务器，一键部署当前实例整合包，按游玩时长计费。
   unbindUpstream: 解绑
   unknown: 未知服务器
   unknownDescription: 未知服务器，请刷新。
@@ -3425,3 +3445,221 @@ shareProfile:
   linkedInstanceLabel: '关联实例：{name}'
   overwriteWithCurrent: '用“{name}”覆盖更新'
   listFailed: '加载我的分享列表失败。'
+dedicatedServer:
+  remoteModsCount: "{count} 个官方源 Mod"
+  bundleSize: "瘦身包 {size}"
+  syncModpack: "部署整合包"
+  syncDone: "已同步：{remote} 个 Mod 将由云主机直拉 · {bundled} 个本地配置/兜底文件已上传（{size}）。"
+  syncError: "部署整合包到服务器失败。"
+  tabTitle: "通过服务器联机"
+  title: "服务器"
+  previewBadge: "预览"
+  description: "游玩时按需启动云端服务器，停服后自动校验并归档存档、释放主机并停止小时计费。"
+  availableOffers: "可用方案"
+  regionLabel: "服务器区域"
+  nearestBadge: "离你最近"
+  autoSelectedNearest: "已自动匹配最近区域"
+  switchToNearest: "切回最近区域 ({region})"
+  regionMapHint: "选择靠近你与好友的机房，获得更低延迟。"
+  comingSoon: "即将开放"
+  regionUnavailableHint: "该区域正在部署中，即将开放。"
+  myServers: "我的服务器"
+  railSummaryTitle: "服务器概览"
+  railActiveCount: "运行中"
+  railRunningRatio: "{running} / {total} 台"
+  railMonthlyBase: "每月基础费用"
+  railRunningHourly: "当前运行费率"
+  railTopUpOrBilling: "充值 / 账单"
+  perMonth: "/ 月"
+  perHourShort: "/小时"
+  hourlyRate: "+ {hourly} / 运行小时 · 每次开机最低计费 {hours} 小时"
+  weeklyValuePitch: "每周玩 {hours} 小时，每月仅需约 {price}"
+  valuePropEyebrow: "按游玩时间付费"
+  valuePropTitle: "只为你真正游玩的时间付费"
+  valuePropDescription: "不同于一般按月计费的服务器供应商（不管玩不玩都按 24/7 全天收费），低廉月费仅用于安全保存世界存档，开机联机才按小时计费——每周玩几小时，每月算下来划算得多。"
+  valuePropStart: "随时开机联机"
+  valuePropPause: "无人自动暂停停表"
+  valuePropWorld: "世界存档安全保留"
+  weeklySavings: "比一般传统包月服约省 {savings}/月"
+  tierPitchCamp: "适合原版及轻中度整合包，三五好友周末开黑首选"
+  tierPitchLodge: "适合常规中型整合包，性能与性价比最均衡"
+  tierPitchVillage: "适合大型重度整合包或多人常驻群服，从容不卡顿"
+  tierRecommendedBadge: "主流推荐"
+  cpuLabel: "CPU"
+  memoryLabel: "内存"
+  storageQuota: "{size} GiB 存档存储"
+  selectPlan: "选择此方案"
+  createDialogTitle: "配置新服务器"
+  nameLabel: "服务器名称"
+  namePlaceholder: "服务器名称（可选）"
+  subdomainLabel: "服务器固定域名"
+  subdomainPlaceholder: "your-server"
+  subdomainDialogHint: "开服后即可使用该地址直连，无需每次更换 IP。"
+  subdomainEdit: "修改域名"
+  subdomainSet: "设置域名"
+  subdomainSave: "保存"
+  subdomainCancel: "取消"
+  subdomainTaken: "该子域名已被占用（先到先得），请更换其他名称后重试。"
+  subdomainReserved: "该子域名为系统保留名称，请更换其他名称。"
+  subdomainInvalid: "子域名需为 3–32 位小写字母、数字或连字符，且不能以连字符开头或结尾。"
+  subdomainUpdateError: "更新服务器域名失败。"
+  connectionAddressLabel: "服务器连接地址 / IP"
+  addressPendingHint: "尚未设置固定域名——启动后将显示公网 IP，也可现在设置固定域名。"
+  directIpShort: "直连 IP："
+  create: "创建服务器"
+  start: "启动服务器"
+  stop: "停服并存档"
+  generation: "第 {count} 代"
+  address: "服务器地址"
+  lastSaved: "最新存档：{size} · {time}"
+  noSnapshotYet: "首次启动将自动创建新世界。"
+  signInTitle: "登录 XMCL Together"
+  signInRequired: "请登录 XMCL 账号以管理云端服务器。"
+  goToTogether: "前往 Together"
+  deployInstanceTitle: "将此实例部署到 XMCL Together"
+  deployInstanceDescription: "选择一个套餐即可创建专属云服务器，并直接部署当前实例的整合包与模组。"
+  linkExistingServer: "或关联已有的未绑定服务器："
+  linkExistingServerAction: "关联服务器"
+  unbindInstance: "解除实例关联"
+  selectServer: "选择服务器"
+  manageInTogether: "在 Together 中管理"
+  configureInInstance: "前往当前实例绑定并部署"
+  unavailable: "当前 API 环境未启用服务器功能。"
+  loadError: "加载服务器列表失败。"
+  createError: "创建服务器失败。"
+  startError: "启动服务器失败。"
+  startRateLimited: "启动服务器过于频繁，请等待几分钟后再试。"
+  stopError: "停止服务器失败。"
+  stage:
+    idle: "已暂停"
+    creating: "正在分配云主机"
+    bootstrapping: "正在初始化运行环境"
+    enrolled: "正在启动 Minecraft"
+    ready: "运行中"
+    stopping: "正在停服并存档"
+    saved: "正在释放云主机"
+    releasing: "正在结算费用"
+    released: "已暂停"
+    failed: "需要处理"
+  stageHint:
+    idle: "世界存档已安全保存在云端，当前不产生运行小时费用。"
+    creating: "正在所选区域创建新的云主机…"
+    bootstrapping: "正在安装非 root 隔离运行环境并校验代理程序…"
+    enrolled: "正在加载服务端并恢复最新世界存档…"
+    ready: "服务器已就绪，复制下方地址即可在 Minecraft 中加入。"
+    stopping: "正在优雅关闭 Minecraft 并上传校验世界存档…"
+    saved: "世界存档已校验并提交，正在释放云主机…"
+    releasing: "正在确认云主机已释放并自动结算运行费用…"
+    released: "世界存档已安全保存在云端，当前不产生运行小时费用。"
+    failed: "本次启动未能完成，未就绪的预扣额度会自动全额退回。"
+  console: "控制台"
+  consoleTitle: "实时控制台"
+  onlineCount: "{count} 人在线"
+  onlinePlayersLabel: "在线玩家："
+  consoleLoading: "正在加载服务器日志…"
+  consoleEmpty: "暂无控制台输出。"
+  consoleQuickCommands: "快捷指令："
+  consoleCommandPlaceholder: "输入指令（如 /op <玩家>、/whitelist add <玩家>、/say …）"
+  consoleSend: "发送"
+  consoleLoadError: "加载控制台日志失败。"
+  consoleCommandSent: "已发送指令：{command}"
+  consoleCommandError: "发送指令失败。"
+  inspectLogs: "查看日志"
+  settings: "设置"
+  settingsTitle: "服务器设置"
+  settingsNextStartHint: "服务器当前正在运行，游戏属性修改将在下次启动时生效。"
+  settingsSave: "保存设置"
+  settingsSaveError: "保存服务器设置失败。"
+  idleAutoStopLabel: "无人自动停服（分钟）"
+  idleAutoStopHint: "服务器无人在线达到设定时长后自动停服并存档，设为 0 关闭。"
+  idleAutoStopOff: "关闭"
+  idleAutoStopPreset: "{minutes} 分钟"
+  motdLabel: "服务器标语 (MOTD)"
+  motdPlaceholder: "一个 Minecraft 服务器"
+  maxPlayersLabel: "最大玩家数"
+  viewDistanceLabel: "视距"
+  difficultyLabel: "难度"
+  gamemodeLabel: "游戏模式"
+  onlineModeLabel: "正版验证"
+  pvpLabel: "允许 PvP"
+  whitelistLabel: "白名单"
+  difficulty:
+    peaceful: "和平"
+    easy: "简单"
+    normal: "普通"
+    hard: "困难"
+  gamemode:
+    survival: "生存"
+    creative: "创造"
+    adventure: "冒险"
+    spectator: "旁观"
+  downloadWorld: "下载存档"
+  downloadWorldError: "获取存档下载链接失败。"
+  downloadWorldRateLimited: "下载世界过于频繁，请等待几分钟后再试。"
+  resetWorld: "重置世界"
+  resetWorldConfirmTitle: "确认重置服务器世界？"
+  resetWorldConfirmBody: "此操作将清除“{name}”已归档的世界存档，下次启动时将生成全新世界。"
+  resetWorldConfirmAction: "确认重置"
+  resetWorldError: "重置服务器世界失败。"
+  cancelServer: "退订服务器"
+  cancelServerConfirmTitle: "确认退订此服务器？"
+  cancelServerConfirmBody: "此操作将永久取消“{name}”并停止后续月度基础计费。"
+  cancelServerConfirmAction: "确认退订"
+  cancelServerError: "退订服务器失败。"
+  skippedClientMods: "已自动排除 {count} 个仅客户端 Mod：{mods}"
+  moreActions: "更多操作"
+  progressStartingTitle: "正在启动云服务器"
+  progressStoppingTitle: "正在停服并归档世界"
+  elapsedLabel: "已耗时 {time}"
+  stepProvisionHost: "分配云主机"
+  stepProvisionHostSub: "创建容器与公网 IP"
+  stepSyncFiles: "同步模组与存档"
+  stepSyncFilesSub: "拉取整合包与世界"
+  stepBootMinecraft: "启动 Minecraft"
+  stepBootMinecraftSub: "加载模组与区块"
+  stepBindDomain: "绑定域名就绪"
+  stepBindDomainSub: "写入解析并开放连接"
+  stepSaveWorld: "保存世界"
+  stepSaveWorldSub: "刷盘并上传快照"
+  stepVerifyArchive: "校验存档"
+  stepVerifyArchiveSub: "核对 SHA-256 完整性"
+  stepReleaseHost: "释放主机"
+  stepReleaseHostSub: "销毁云端容器"
+  stepSettleBilling: "结算账单"
+  stepSettleBillingSub: "停止小时计费"
+  showDirectIp: "备用 IP"
+  hideDirectIp: "隐藏 IP"
+  addToServersList: "加入服务器列表"
+  inServersList: "已在服务器列表"
+  playAndJoin: "启动并直连"
+  metricPlan: "规格与费率"
+  metricPlayers: "在线玩家"
+  noPlayersOnline: "暂无玩家在线"
+  metricOffline: "服务器未运行"
+  metricSession: "本次运行"
+  metricPausedBilling: "暂停中，不产生小时费"
+  metricEstimatedCost: "预计 {amount}（含首小时保底）"
+  metricAutoStop: "闲置自动停服"
+  idleCountdown: "{time} 后自动停服"
+  idleDisabledSub: "仅手动停服"
+  idleActivePlayersSub: "有玩家在线，暂停倒计时"
+  idleEmptySub: "无人在线将自动存档释放"
+  idleStandbySub: "无人时自动存档省费"
+  consoleLiveBadge: "实时同步"
+  consoleAutoScroll: "切换自动滚动"
+  modpackCardTitle: "整合包与世界存档"
+  cloudRuntimeLabel: "云端已部署"
+  localInstanceLabel: "当前本地实例"
+  notDeployedYet: "尚未部署整合包"
+  localModsCount: "{count} 个已启用 Mod"
+  deployBeforeStartHint: "建议先部署当前实例整合包，确保云端模组与本地一致。"
+  runtimeMismatchHint: "云端运行环境（{cloud}）与本地实例（{local}）不一致，建议重新部署同步。"
+  syncStopFirstHint: "请先停服存档，再重新部署整合包变更。"
+  worldArchiveTitle: "云端世界存档"
+  settingsSaved: "服务器设置已保存。"
+  valuePropAiTroubleshooting: "每月 {count} 次免费 AI 排障 · 每次问题不限对话轮次 · 超出按余额计费"
+  quickDiagLabel: "一键 AI 排障："
+  quickDiagStartFailed: "启动失败"
+  quickDiagCrash: "服务器崩溃"
+  quickDiagLagConnection: "卡顿 / 连不上"
+  quickDiagDiagnoseError: "AI 诊断错误"

@@ -405,7 +405,16 @@ describe('XmclAccountApi', () => {
       if (path === '/v1/xmcl-plus/status') return Response.json(null)
       if (path === '/v1/xmcl-plus/allowances') {
         return Response.json({
-          sources: [],
+          sources: [
+            {
+              source: 'dedicated_rental',
+              referenceId: 'dsvc_123',
+              aiUnits: 500,
+              turnEgressBytes: 5_000_000_000,
+              periodStartedAt: '2026-04-01T00:00:00.000Z',
+              periodEndsAt: '2026-05-01T00:00:00.000Z',
+            },
+          ],
           aiUnits: {
             included: 0,
             consumed: 0,
@@ -439,6 +448,12 @@ describe('XmclAccountApi', () => {
       },
       subscription: null,
       allowances: {
+        sources: [
+          expect.objectContaining({
+            source: 'dedicated_rental',
+            referenceId: 'dsvc_123',
+          }),
+        ],
         turnEgressBytes: {
           included: 20_000_000_000,
           consumed: 2_500_000_000,
@@ -446,6 +461,85 @@ describe('XmclAccountApi', () => {
         },
       },
       balance: { available: { amountMinor: 0 } },
+    })
+  })
+
+  it('parses optional aiEscalations on Together offer, sources, and allowances', async () => {
+    const fetch = vi.fn(async (input: string | URL) => {
+      const path = new URL(input).pathname
+      if (path === '/v1/xmcl-plus/offer') {
+        return Response.json({
+          offerId: 'xmcl-plus',
+          displayName: 'XMCL Together Home',
+          monthlyPrice: { currency: 'USD', amountMinor: 299 },
+          aiUnitsPerPeriod: 2_000_000,
+          turnEgressBytesPerPeriod: 20_000_000_000,
+          aiEscalationsPerPeriod: 10,
+        })
+      }
+      if (path === '/v1/xmcl-plus/trial') {
+        return Response.json({
+          status: 'available',
+          durationSeconds: 604800,
+          turnEgressBytes: 1_000_000_000,
+        })
+      }
+      if (path === '/v1/xmcl-plus/status') return Response.json(null)
+      if (path === '/v1/xmcl-plus/allowances') {
+        return Response.json({
+          sources: [
+            {
+              source: 'plus',
+              referenceId: 'sub_1',
+              aiUnits: 2_000_000,
+              turnEgressBytes: 20_000_000_000,
+              aiEscalations: 10,
+              periodStartedAt: '2026-04-01T00:00:00.000Z',
+              periodEndsAt: '2026-05-01T00:00:00.000Z',
+            },
+            {
+              source: 'dedicated_rental',
+              referenceId: 'dsvc_123',
+              aiUnits: 0,
+              turnEgressBytes: 5_000_000_000,
+              aiEscalations: 10,
+              periodStartedAt: '2026-04-01T00:00:00.000Z',
+              periodEndsAt: '2026-05-01T00:00:00.000Z',
+            },
+          ],
+          aiUnits: { included: 2_000_000, consumed: 0, remaining: 2_000_000, meteringStatus: 'active' },
+          turnEgressBytes: { included: 25_000_000_000, consumed: 0, remaining: 25_000_000_000, meteringStatus: 'active' },
+          aiEscalations: {
+            included: 20,
+            consumed: 3,
+            remaining: 17,
+            meteringStatus: 'active',
+            perServicePerPeriod: 10,
+            perPlusPerPeriod: 10,
+          },
+        })
+      }
+      if (path === '/v1/billing/balance') {
+        return Response.json({
+          accountId: 'account-1',
+          available: { currency: 'USD', amountMinor: 500 },
+          reserved: { currency: 'USD', amountMinor: 0 },
+        })
+      }
+      return new Response('Unexpected request', { status: 500 })
+    })
+    const api = new XmclAccountApi(fetch, 'https://edge.example.test/')
+    const overview = await api.getTogetherOverview(M1_LOCAL_AUTH_FIXTURE.session)
+    expect(overview.offer.aiEscalationsPerPeriod).toBe(10)
+    expect(overview.allowances.sources[0]?.aiEscalations).toBe(10)
+    expect(overview.allowances.sources[1]?.aiEscalations).toBe(10)
+    expect(overview.allowances.aiEscalations).toEqual({
+      included: 20,
+      consumed: 3,
+      remaining: 17,
+      meteringStatus: 'active',
+      perServicePerPeriod: 10,
+      perPlusPerPeriod: 10,
     })
   })
 })

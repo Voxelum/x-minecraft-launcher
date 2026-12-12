@@ -33,7 +33,11 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'server_mods_deploy',
   'server_start',
   'server_stop',
+  'server_console_command',
   'remote_service',
+  'remote_console_command',
+  'remote_file_write',
+  'remote_deploy',
   'java_install',
   'instance_repair',
   'mod_dependencies_install',
@@ -42,6 +46,15 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'blueprint_export',
   'datapack_export',
   'skin_save',
+  'dedicated_server_create',
+  'dedicated_server_update',
+  'dedicated_server_deploy_instance',
+  'dedicated_server_start',
+  'dedicated_server_advance',
+  'dedicated_server_stop',
+  'dedicated_server_console_command',
+  'dedicated_server_world_reset',
+  'dedicated_server_cancel',
 ])
 
 const HIGH_RISK_TOOLS = new Set<string>([
@@ -51,6 +64,10 @@ const HIGH_RISK_TOOLS = new Set<string>([
   'process_stop',
   'version_delete',
   'server_stop',
+  'dedicated_server_create',
+  'dedicated_server_cancel',
+  'dedicated_server_world_reset',
+  'dedicated_server_stop',
 ])
 
 const HIGH_RISK_REMOTE_SERVICE_ACTIONS = new Set<string>(['uninstall', 'stop', 'restart'])
@@ -76,6 +93,9 @@ export function requiresDynamicToolConfirmation(
       return false
     }
     return true
+  }
+  if (name === 'remote_deploy' && args.previewOnly === true) {
+    return false
   }
   return MUTATING_DYNAMIC_TOOLS.has(name)
 }
@@ -469,6 +489,55 @@ export function describeDynamicToolConfirmation(
         actionId: name,
       }
     }
+    case 'server_console_command': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Command', args.command)
+      pushDetail(details, 'PID', args.pid)
+      return {
+        title: 'Run local server console command',
+        description,
+        details,
+        confirmLabel: 'Run command',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'remote_console_command': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Command', args.command)
+      return {
+        title: 'Run remote server console command',
+        description,
+        details,
+        confirmLabel: 'Run command',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'remote_file_write': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'File', args.file)
+      return {
+        title: 'Write remote server file',
+        description,
+        details,
+        confirmLabel: 'Write file',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'remote_deploy': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Preview only', args.previewOnly)
+      return {
+        title: 'Deploy instance to remote server',
+        description,
+        details,
+        confirmLabel: 'Deploy',
+        risk,
+        actionId: name,
+      }
+    }
     case 'java_install': {
       pushDetail(details, 'Instance', args.instanceId)
       pushDetail(details, 'Major version', args.majorVersion)
@@ -538,6 +607,125 @@ export function describeDynamicToolConfirmation(
         description,
         details,
         confirmLabel: 'Stage',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_create': {
+      pushDetail(details, 'Offer', args.offerId)
+      pushDetail(details, 'Offer version', args.offerVersion)
+      pushDetail(details, 'Name', args.name)
+      pushDetail(details, 'Subdomain', args.subdomain)
+      return {
+        title: 'Create dedicated server (billing)',
+        description,
+        details,
+        confirmLabel: 'Subscribe & Create',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_update': {
+      pushDetail(details, 'Server', args.serviceId)
+      pushDetail(details, 'Name', args.name)
+      pushDetail(details, 'Subdomain', args.subdomain)
+      pushDetail(details, 'Idle auto-stop (min)', args.idleAutoStopMinutes)
+      pushDetail(details, 'Online mode', args.onlineMode)
+      pushDetail(details, 'MOTD', args.motd)
+      pushDetail(details, 'Max players', args.maxPlayers)
+      pushDetail(details, 'View distance', args.viewDistance)
+      pushDetail(details, 'Difficulty', args.difficulty)
+      pushDetail(details, 'Gamemode', args.gamemode)
+      pushDetail(details, 'PvP', args.pvp)
+      pushDetail(details, 'Whitelist', args.whitelistEnabled)
+      return {
+        title: 'Update dedicated server settings',
+        description,
+        details,
+        confirmLabel: 'Save',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_deploy_instance': {
+      pushDetail(details, 'Server', args.serviceId)
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Online mode', args.onlineMode)
+      pushDetail(details, 'MOTD', args.motd)
+      return {
+        title: 'Deploy instance to dedicated server',
+        description,
+        details,
+        confirmLabel: 'Deploy',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_start': {
+      pushDetail(details, 'Server', args.serviceId)
+      return {
+        title: 'Start dedicated server (billing)',
+        description,
+        details,
+        confirmLabel: 'Start Server',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_advance': {
+      pushDetail(details, 'Server', args.serviceId)
+      pushDetail(details, 'Action', args.action)
+      pushDetail(details, 'Force emergency', args.forceEmergency)
+      return {
+        title: 'Advance dedicated server lifecycle',
+        description,
+        details,
+        confirmLabel: 'Advance',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_stop': {
+      pushDetail(details, 'Server', args.serviceId)
+      return {
+        title: 'Stop dedicated server',
+        description,
+        details,
+        confirmLabel: 'Save & Stop',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_console_command': {
+      pushDetail(details, 'Server', args.serviceId)
+      pushDetail(details, 'Command', args.command)
+      return {
+        title: 'Run dedicated server command',
+        description,
+        details,
+        confirmLabel: 'Run Command',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_world_reset': {
+      pushDetail(details, 'Server', args.serviceId)
+      return {
+        title: 'Reset dedicated server world',
+        description,
+        details,
+        confirmLabel: 'Reset World',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'dedicated_server_cancel': {
+      pushDetail(details, 'Server', args.serviceId)
+      return {
+        title: 'Cancel dedicated server subscription',
+        description,
+        details,
+        confirmLabel: 'Cancel Subscription',
         risk,
         actionId: name,
       }

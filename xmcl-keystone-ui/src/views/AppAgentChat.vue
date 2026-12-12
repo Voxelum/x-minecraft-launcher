@@ -390,7 +390,14 @@ const liveStatus = computed(() => {
   }
   return t('agent.thinking')
 })
-const displayError = computed(() => lastError.value || runError.value)
+const displayError = computed(() => {
+  const raw = lastError.value || runError.value
+  if (!raw) return ''
+  if (raw.toLowerCase().includes('ai_balance_insufficient')) {
+    return t('agent.aiBalanceInsufficient')
+  }
+  return raw
+})
 function dismissError() {
   lastError.value = ''
   activeAgent.value.runError.value = ''

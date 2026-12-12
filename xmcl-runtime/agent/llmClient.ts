@@ -113,6 +113,12 @@ export async function resolveLlmClientConfig(
     if (deps.providerOverride) {
       headers['x-xmcl-ai-provider'] = deps.providerOverride
     }
+    const escalationId = typeof builtInContext?.escalationId === 'string' && builtInContext.escalationId.trim()
+      ? builtInContext.escalationId.trim()
+      : undefined
+    if (escalationId) {
+      headers['x-xmcl-ai-escalation-id'] = escalationId
+    }
 
     const model: LlmModelConfig = {
       id: BUILTIN_AGENT_MODEL,

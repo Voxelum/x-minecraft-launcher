@@ -1,0 +1,506 @@
+import { describe, expect, it, vi } from 'vitest'
+import type { DedicatedRentalOffer, DedicatedRentalServiceRecord } from '@xmcl/runtime-api'
+import {
+  advanceDedicatedServerStep,
+  createDedicatedIdempotencyKey,
+  DEDICATED_REGION_COORDINATES,
+  DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+  estimateDedicatedMonthlySavingsForWeeklyHours,
+  estimateDedicatedMonthlyTotalForWeeklyHours,
+  extractDedicatedErrorCode,
+  formatDedicatedMoney,
+  formatDedicatedRentalError,
+  formatDedicatedServerAddress,
+  getDedicatedRegionMapCoord,
+  getDedicatedStagePresentation,
+  getDedicatedTierPresentation,
+  groupDedicatedOffersByRegion,
+  inferNearestDedicatedRegion,
+  isDedicatedOfferHourly,
+  isDedicatedServerTransitional,
+  isValidDedicatedSubdomain,
+  resolveDedicatedOfferTierMeta,
+  resolveDedicatedTierLimits,
+  suggestDefaultSubdomain,
+} from './dedicatedRental'
+
+const offer = {
+  offerId: 'dedicated-tpe-4g',
+  version: 1,
+  displayName: 'Dedicated 2 vCPU / 4 GiB (Taipei II)',
+  provider: 'lightnode' as const,
+  regionCode: 'cn-taiwan-2',
+  zoneCode: 'cn-taiwan-2-a',
+  packageCode: 'intel-c2m4-bgp-t2000-s50-d100',
+  vcpu: 2,
+  memoryGiB: 4,
+  maxStorageGiB: 10,
+  currency: 'USD',
+  monthlyBaseMinor: 499,
+  hourlyMinor: 25,
+  minimumSeconds: 3600,
+}
+
+function makeRecord(
+  stage: NonNullable<DedicatedRentalServiceRecord['activeAllocation']>['stage'],
+  ip?: string,
+): DedicatedRentalServiceRecord {
+  return {
+    serviceId: 'dsvc_1',
+    accountId: 'acct_1',
+    name: 'Taipei SMP',
+    offer,
+    status: 'active',
+    generation: 1,
+    currentPeriodStartedAt: '2026-12-10T00:00:00Z',
+    currentPeriodEndsAt: '2027-01-10T00:00:00Z',
+    createdAt: '2026-12-10T00:00:00Z',
+    updatedAt: '2026-12-10T00:00:00Z',
+    activeAllocation: {
+      allocationId: 'dalloc_1',
+      serviceId: 'dsvc_1',
+      accountId: 'acct_1',
+      generation: 1,
+      offer,
+      stage,
+      desiredState: stage === 'stopping' || stage === 'saved' || stage === 'releasing' ? 'stop' : 'running',
+      authorizationId: 'auth_1',
+      reservedMinor: 50,
+      instanceName: 'xmcl-d1-g1-dalloc1',
+      ip,
+      mcPort: 25565,
+      sshPort: 22,
+      leaseExpiresAt: '2026-12-10T02:00:00Z',
+      usage: {
+        reachedReadiness: false,
+        actualSeconds: 0,
+        minimumAdjustmentSeconds: 0,
+        exactNumerator: '0',
+        denominator: 3600,
+        chargedMinor: 0,
+        finalized: false,
+      },
+      createdAt: '2026-12-10T00:00:00Z',
+      updatedAt: '2026-12-10T00:00:00Z',
+    },
+  }
+}
+
+function makeOffer(input: Partial<DedicatedRentalOffer> & Pick<DedicatedRentalOffer, 'offerId' | 'displayName' | 'regionCode'>): DedicatedRentalOffer {
+  return {
+    offerId: input.offerId,
+    version: input.version ?? 1,
+    displayName: input.displayName,
+    tier: input.tier,
+    description: input.description,
+    recommendedPlayers: input.recommendedPlayers,
+    provider: 'lightnode',
+    regionCode: input.regionCode,
+    regionName: input.regionName,
+    regionGroup: input.regionGroup,
+    continent: input.continent,
+    availabilityStatus: input.availabilityStatus,
+    zoneCode: input.zoneCode ?? `${input.regionCode}-a`,
+    packageCode: input.packageCode ?? `${input.offerId}-pkg`,
+    vcpu: input.vcpu ?? 2,
+    memoryGiB: input.memoryGiB ?? 4,
+    maxStorageGiB: input.maxStorageGiB ?? 10,
+    currency: input.currency ?? 'USD',
+    monthlyBaseMinor: input.monthlyBaseMinor ?? 499,
+    hourlyMinor: input.hourlyMinor ?? 25,
+    minimumSeconds: input.minimumSeconds ?? 3600,
+  }
+}
+
+describe('dedicatedRental UI helpers', () => {
+  it('formats server address and ISO currency minor units', () => {
+    expect(formatDedicatedServerAddress({ ip: '130.94.36.106', mcPort: 25565 })).toBe('130.94.36.106')
+    expect(formatDedicatedServerAddress({ ip: '130.94.36.106', mcPort: 25566 })).toBe('130.94.36.106:25566')
+    expect(
+      formatDedicatedServerAddress(
+        { ip: '130.94.36.106', mcPort: 25565 },
+        { hostname: 'ci010.play-staging.xmcl.app' },
+      ),
+    ).toBe('ci010.play-staging.xmcl.app')
+    expect(
+      formatDedicatedServerAddress(
+        { ip: '130.94.36.106', mcPort: 25566 },
+        { hostname: 'ci010.play-staging.xmcl.app' },
+      ),
+    ).toBe('ci010.play-staging.xmcl.app:25566')
+    expect(formatDedicatedServerAddress(undefined)).toBe('')
+    expect(formatDedicatedMoney('USD', 499, 'en-US')).toBe('$4.99')
+    expect(isDedicatedServerTransitional('bootstrapping')).toBe(true)
+    expect(isDedicatedServerTransitional('ready')).toBe(false)
+  })
+
+  it('suggests valid default subdomains from game account names with safe fallbacks', () => {
+    expect(suggestDefaultSubdomain('Ci010', 'uuid-123456')).toBe('ci010')
+    expect(suggestDefaultSubdomain('Steve_The_Builder 99', 'uuid-123456')).toBe('steve-the-builder-99')
+    const cjk = suggestDefaultSubdomain('我的世界玩家', 'acct-abcdef1234')
+    expect(cjk).toBe('player-acctab')
+    expect(isValidDedicatedSubdomain(cjk)).toBe(true)
+    const shortName = suggestDefaultSubdomain('ab', 'seed-999999')
+    expect(shortName).toBe('player-seed99')
+    expect(isValidDedicatedSubdomain(shortName)).toBe(true)
+    const reserved = suggestDefaultSubdomain('admin', 'user-xyz789')
+    expect(reserved).toBe('player-userxy')
+    expect(isValidDedicatedSubdomain(reserved)).toBe(true)
+    const empty = suggestDefaultSubdomain('', '')
+    expect(empty).toMatch(/^player-[a-z0-9]{6}$/)
+    expect(isValidDedicatedSubdomain(empty)).toBe(true)
+  })
+
+  it('advances creating -> bootstrapping (once) -> saved -> releasing', async () => {
+    const reconcileDedicatedRentalService = vi.fn().mockResolvedValue({})
+    const bootstrapDedicatedRentalService = vi.fn().mockResolvedValue({})
+    const releaseDedicatedRentalService = vi.fn().mockResolvedValue({})
+    const api = {
+      reconcileDedicatedRentalService,
+      bootstrapDedicatedRentalService,
+      releaseDedicatedRentalService,
+    }
+    const bootstrapped = new Set<string>()
+
+    await advanceDedicatedServerStep(api, makeRecord('creating'), bootstrapped)
+    await advanceDedicatedServerStep(api, makeRecord('bootstrapping', '1.2.3.4'), bootstrapped)
+    await advanceDedicatedServerStep(api, makeRecord('bootstrapping', '1.2.3.4'), bootstrapped)
+    await advanceDedicatedServerStep(api, makeRecord('saved', '1.2.3.4'), bootstrapped)
+    await advanceDedicatedServerStep(api, makeRecord('releasing', '1.2.3.4'), bootstrapped)
+
+    expect(reconcileDedicatedRentalService).toHaveBeenCalledTimes(2)
+    expect(bootstrapDedicatedRentalService).toHaveBeenCalledTimes(1)
+    expect(releaseDedicatedRentalService).toHaveBeenCalledTimes(1)
+  })
+
+  it('resolves short Camp / Lodge / Village tier titles without Together prefix', () => {
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'together-camp-tpe',
+        tier: 'camp',
+        displayName: 'Together Camp (Taipei II)',
+        regionCode: 'cn-taiwan-2',
+      }),
+    ).toEqual({ tier: 'camp', shortTitle: 'Camp', regionLabel: 'Taipei II' })
+
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'together-lodge-tpe',
+        displayName: 'Together Lodge (Taipei II)',
+        regionCode: 'cn-taiwan-2',
+      }),
+    ).toEqual({ tier: 'lodge', shortTitle: 'Lodge', regionLabel: 'Taipei II' })
+
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'together-village-tpe',
+        tier: 'village',
+        displayName: 'Together Village (Taipei II)',
+        regionCode: 'cn-taiwan-2',
+      }),
+    ).toEqual({ tier: 'village', shortTitle: 'Village', regionLabel: 'Taipei II' })
+
+    expect(
+      resolveDedicatedOfferTierMeta({
+        offerId: 'dedicated-frankfurt-4g',
+        displayName: 'Together Camp (Frankfurt Legacy Label)',
+        regionCode: 'de-fra-1',
+        regionName: 'Frankfurt',
+      }),
+    ).toEqual({ tier: 'camp', shortTitle: 'Camp', regionLabel: 'Frankfurt' })
+  })
+
+  it('keeps single-region backward compatibility when grouping legacy offers', () => {
+    const legacyOffers: DedicatedRentalOffer[] = [
+      makeOffer({ offerId: 'camp-tpe', displayName: 'Together Camp (Taipei II)', regionCode: 'cn-taiwan-2', hourlyMinor: 20 }),
+      makeOffer({ offerId: 'lodge-tpe', displayName: 'Together Lodge (Taipei II)', regionCode: 'cn-taiwan-2', hourlyMinor: 30 }),
+      makeOffer({ offerId: 'village-tpe', displayName: 'Together Village (Taipei II)', regionCode: 'cn-taiwan-2', hourlyMinor: 40 }),
+    ]
+
+    const groups = groupDedicatedOffersByRegion(legacyOffers)
+    expect(groups).toHaveLength(1)
+    expect(groups[0]).toMatchObject({
+      regionCode: 'cn-taiwan-2',
+      regionName: 'Taipei II',
+      available: true,
+      minHourlyMinor: 20,
+      currency: 'USD',
+    })
+    expect(groups[0].offers.map((o) => o.offerId)).toEqual(['camp-tpe', 'lodge-tpe', 'village-tpe'])
+  })
+
+  it('groups multi-region offers preserving region order and canonical tier sorting', () => {
+    const regions = [
+      { code: 'cn-taiwan-2', name: 'Taipei II', group: 'East Asia', continent: 'asia', base: 20, available: true },
+      { code: 'de-fra-1', name: 'Frankfurt', group: 'Europe', continent: 'europe', base: 22, available: false },
+      { code: 'us-dc-1', name: 'Washington, D.C.', group: 'North America', continent: 'north-america', base: 24, available: true },
+      { code: 'sg-sin-1', name: 'Singapore', group: 'Southeast Asia & India', continent: 'asia', base: 23, available: true },
+      { code: 'br-sao-1', name: 'São Paulo', group: 'South America', continent: 'south-america', base: 26, available: false },
+    ] as const
+
+    const shuffledTiers = ['village', 'camp', 'lodge'] as const
+    const offers: DedicatedRentalOffer[] = []
+    for (const region of regions) {
+      for (const tier of shuffledTiers) {
+        offers.push(
+          makeOffer({
+            offerId: `${tier}-${region.code}`,
+            displayName: `Together ${tier[0].toUpperCase()}${tier.slice(1)} (${region.name})`,
+            tier,
+            regionCode: region.code,
+            regionName: region.name,
+            regionGroup: region.group,
+            continent: region.continent,
+            hourlyMinor: region.base + (tier === 'camp' ? 0 : tier === 'lodge' ? 10 : 20),
+            monthlyBaseMinor: 500 + region.base,
+            availabilityStatus: region.available ? 'available' : 'coming_soon',
+          }),
+        )
+      }
+    }
+
+    const groups = groupDedicatedOffersByRegion(offers)
+    expect(groups).toHaveLength(5)
+    expect(groups.map((g) => g.regionCode)).toEqual(regions.map((r) => r.code))
+
+    expect(groups[0]).toMatchObject({
+      regionName: 'Taipei II',
+      regionGroup: 'East Asia',
+      continent: 'asia',
+      available: true,
+      minHourlyMinor: 20,
+    })
+    expect(groups[1]).toMatchObject({
+      regionName: 'Frankfurt',
+      available: false,
+      minHourlyMinor: 22,
+    })
+    expect(groups[4]).toMatchObject({
+      regionName: 'São Paulo',
+      available: false,
+      minHourlyMinor: 26,
+    })
+
+    for (const group of groups) {
+      expect(group.offers.map((o) => o.tier)).toEqual(['camp', 'lodge', 'village'])
+    }
+  })
+
+  it('infers nearest dedicated region with server recommendation > timezone > locale > fallback precedence', () => {
+    const allFive = [
+      'cn-taiwan-2',
+      'sgp-singapore-1',
+      'ger-frankfurt-1',
+      'us-siliconvalley-2',
+      'br-saopaulo-1',
+    ]
+
+    // Priority 1: Backend geo recommendation wins over timezone/locale
+    expect(
+      inferNearestDedicatedRegion({
+        recommendedRegionCode: 'ger-frankfurt-1',
+        timeZone: 'Asia/Shanghai',
+        locale: 'zh-CN',
+        availableRegionCodes: allFive,
+      }),
+    ).toBe('ger-frankfurt-1')
+
+    // Unavailable server recommendation falls through to timezone
+    expect(
+      inferNearestDedicatedRegion({
+        recommendedRegionCode: 'jp-tokyo-1',
+        timeZone: 'Asia/Tokyo',
+        availableRegionCodes: allFive,
+      }),
+    ).toBe('cn-taiwan-2')
+
+    // Priority 2: Timezone hotspot mapping across all 5 global regions
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Shanghai', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Taipei', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Tokyo', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Kolkata', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Singapore', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Australia/Sydney', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Europe/Berlin', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Europe/Moscow', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'Asia/Dubai', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/New_York', availableRegionCodes: allFive })).toBe('us-siliconvalley-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/Los_Angeles', availableRegionCodes: allFive })).toBe('us-siliconvalley-2')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/Sao_Paulo', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
+    expect(inferNearestDedicatedRegion({ timeZone: 'America/Argentina/Buenos_Aires', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
+
+    // Priority 3: Locale / languages fallback when timezone is missing or unknown
+    expect(inferNearestDedicatedRegion({ locale: 'zh-CN', availableRegionCodes: allFive })).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({ locale: 'pt-BR', availableRegionCodes: allFive })).toBe('br-saopaulo-1')
+    expect(inferNearestDedicatedRegion({ locale: 'en-IN', availableRegionCodes: allFive })).toBe('sgp-singapore-1')
+    expect(inferNearestDedicatedRegion({ locale: 'de-DE', availableRegionCodes: allFive })).toBe('ger-frankfurt-1')
+    expect(inferNearestDedicatedRegion({ languages: ['en-US'], availableRegionCodes: allFive })).toBe('us-siliconvalley-2')
+
+    // Priority 4: Fallback when matched region is unavailable
+    expect(
+      inferNearestDedicatedRegion({
+        timeZone: 'America/Sao_Paulo',
+        availableRegionCodes: ['cn-taiwan-2', 'us-siliconvalley-2'],
+      }),
+    ).toBe('cn-taiwan-2')
+    expect(inferNearestDedicatedRegion({})).toBe('cn-taiwan-2')
+  })
+
+  it('provides accurate equirectangular SVG map coordinates for all 5 regions and continent fallbacks', () => {
+    for (const code of Object.keys(DEDICATED_REGION_COORDINATES)) {
+      const coord = getDedicatedRegionMapCoord(code)
+      expect(coord.x).toBeGreaterThan(0)
+      expect(coord.x).toBeLessThan(1000)
+      expect(coord.y).toBeGreaterThan(0)
+      expect(coord.y).toBeLessThan(480)
+    }
+    // Geographic west-to-east ordering: Silicon Valley < Sao Paulo < Frankfurt < Singapore < Taipei
+    expect(getDedicatedRegionMapCoord('us-siliconvalley-2').x).toBeLessThan(getDedicatedRegionMapCoord('br-saopaulo-1').x)
+    expect(getDedicatedRegionMapCoord('br-saopaulo-1').x).toBeLessThan(getDedicatedRegionMapCoord('ger-frankfurt-1').x)
+    expect(getDedicatedRegionMapCoord('ger-frankfurt-1').x).toBeLessThan(getDedicatedRegionMapCoord('sgp-singapore-1').x)
+    expect(getDedicatedRegionMapCoord('sgp-singapore-1').x).toBeLessThan(getDedicatedRegionMapCoord('cn-taiwan-2').x)
+
+    // Unknown region falls back by continent
+    const euFallback = getDedicatedRegionMapCoord('eu-custom-1', 'europe')
+    expect(euFallback.x).toBeGreaterThan(450)
+    expect(euFallback.x).toBeLessThan(650)
+  })
+
+  it('estimates monthly total for example weekly play hours (4 weeks/month)', () => {
+    expect(DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS).toBe(8)
+    // Camp Silicon Valley: $3.99 + 32 × $0.21 = $10.71
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 21 })).toBe(1071)
+    // Camp Taipei II: $3.99 + 32 × $0.26 = $12.31
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 26 })).toBe(1231)
+    // Lodge Silicon Valley: $3.99 + 32 × $0.34 = $14.87
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 34 })).toBe(1487)
+    // Village Silicon Valley: $3.99 + 32 × $0.51 = $20.31
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 51 })).toBe(2031)
+    // Custom weekly hours override
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 399, hourlyMinor: 25 }, 6)).toBe(999)
+  })
+
+  it('estimates monthly savings vs. typical fixed-monthly server hosts for hourly offers', () => {
+    // Camp Silicon Valley: $17.90 - $10.71 = $7.19
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-camp-us-sv',
+        tier: 'camp',
+        displayName: 'Together Camp (Silicon Valley)',
+        monthlyBaseMinor: 399,
+        hourlyMinor: 21,
+      }),
+    ).toBe(719)
+    // Camp Taipei II: $17.90 - $12.31 = $5.59
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-camp-tpe',
+        tier: 'camp',
+        displayName: 'Together Camp (Taipei II)',
+        monthlyBaseMinor: 399,
+        hourlyMinor: 26,
+      }),
+    ).toBe(559)
+    // Lodge Silicon Valley: $23.80 - $14.87 = $8.93
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-lodge-us-sv',
+        tier: 'lodge',
+        displayName: 'Together Lodge (Silicon Valley)',
+        monthlyBaseMinor: 399,
+        hourlyMinor: 34,
+      }),
+    ).toBe(893)
+    // Village Silicon Valley: $35.00 - $20.31 = $14.69
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-village-us-sv',
+        tier: 'village',
+        displayName: 'Together Village (Silicon Valley)',
+        monthlyBaseMinor: 399,
+        hourlyMinor: 51,
+      }),
+    ).toBe(1469)
+    // Monthly flat offers return 0 savings
+    expect(
+      estimateDedicatedMonthlySavingsForWeeklyHours({
+        offerId: 'together-camp-flat',
+        tier: 'camp',
+        displayName: 'Together Camp',
+        monthlyBaseMinor: 1790,
+        hourlyMinor: 0,
+        billingMode: 'monthly_flat',
+      }),
+    ).toBe(0)
+  })
+
+  it('resolves tier limits for camp, lodge, village, memory fallback, and undefined', () => {
+    expect(resolveDedicatedTierLimits(undefined)).toEqual({ maxPlayers: 10, maxViewDistance: 10 })
+    expect(resolveDedicatedTierLimits({ offerId: 'together-camp-tpe', tier: 'camp', displayName: 'Together Camp', memoryGiB: 4 })).toEqual({ maxPlayers: 10, maxViewDistance: 10 })
+    expect(resolveDedicatedTierLimits({ offerId: 'together-lodge-tpe', tier: 'lodge', displayName: 'Together Lodge', memoryGiB: 8 })).toEqual({ maxPlayers: 20, maxViewDistance: 12 })
+    expect(resolveDedicatedTierLimits({ offerId: 'together-village-tpe', tier: 'village', displayName: 'Together Village', memoryGiB: 16 })).toEqual({ maxPlayers: 40, maxViewDistance: 16 })
+    expect(resolveDedicatedTierLimits({ offerId: 'custom-16g', displayName: 'Custom', memoryGiB: 16 })).toEqual({ maxPlayers: 40, maxViewDistance: 16 })
+    expect(resolveDedicatedTierLimits({ offerId: 'custom-8g', displayName: 'Custom', memoryGiB: 8 })).toEqual({ maxPlayers: 20, maxViewDistance: 12 })
+    expect(resolveDedicatedTierLimits({ offerId: 'custom-2g', displayName: 'Custom', memoryGiB: 2 })).toEqual({ maxPlayers: 10, maxViewDistance: 10 })
+  })
+
+  it('extracts error codes and formats dedicated rental errors consistently', () => {
+    const t = (key: string) => `i18n:${key}`
+    expect(extractDedicatedErrorCode({ exception: { code: 'dedicated_start_rate_limited' } })).toBe('dedicated_start_rate_limited')
+    expect(extractDedicatedErrorCode({ code: 'subdomain_taken' })).toBe('subdomain_taken')
+    expect(extractDedicatedErrorCode(new Error('plain'))).toBeUndefined()
+
+    expect(formatDedicatedRentalError({ exception: { code: 'dedicated_start_rate_limited' } }, t)).toBe('i18n:dedicatedServer.startRateLimited')
+    expect(formatDedicatedRentalError({ code: 'world_download_rate_limited' }, t)).toBe('i18n:dedicatedServer.downloadWorldRateLimited')
+    expect(formatDedicatedRentalError({ code: 'top_up_below_minimum' }, t)).toBe('i18n:multiplayer.topUpBelowMinimum')
+    expect(formatDedicatedRentalError({ code: 'subdomain_taken' }, t)).toBe('i18n:dedicatedServer.subdomainTaken')
+    expect(formatDedicatedRentalError({ code: 'reserved_subdomain' }, t)).toBe('i18n:dedicatedServer.subdomainReserved')
+    expect(formatDedicatedRentalError({ code: 'subdomain_reserved' }, t)).toBe('i18n:dedicatedServer.subdomainReserved')
+    expect(formatDedicatedRentalError({ code: 'invalid_subdomain' }, t)).toBe('i18n:dedicatedServer.subdomainInvalid')
+    expect(formatDedicatedRentalError({ code: 'subdomain_invalid' }, t)).toBe('i18n:dedicatedServer.subdomainInvalid')
+    expect(formatDedicatedRentalError(new Error('boom'), t, 'dedicatedServer.startError')).toBe('boom')
+    expect(formatDedicatedRentalError('', t, 'dedicatedServer.startError')).toBe('i18n:dedicatedServer.startError')
+  })
+
+  it('returns consistent tier & stage presentations, idempotency keys, and billing mode check', () => {
+    const t = (key: string) => key
+    expect(getDedicatedTierPresentation({ offerId: 'together-camp-tpe', tier: 'camp', displayName: 'Camp' })).toEqual({
+      color: 'success',
+      titleClass: 'text-emerald-400',
+    })
+    expect(getDedicatedTierPresentation({ offerId: 'together-lodge-tpe', tier: 'lodge', displayName: 'Lodge' })).toEqual({
+      color: 'info',
+      titleClass: 'text-sky-400',
+    })
+    expect(getDedicatedTierPresentation({ offerId: 'together-village-tpe', tier: 'village', displayName: 'Village' })).toEqual({
+      color: 'warning',
+      titleClass: 'text-amber-400',
+    })
+    expect(getDedicatedTierPresentation({ offerId: 'custom', displayName: 'Custom' })).toEqual({
+      color: 'primary',
+      titleClass: 'text-primary',
+    })
+
+    expect(getDedicatedStagePresentation(makeRecord('ready', '1.2.3.4'), t)).toEqual({
+      color: 'success',
+      icon: 'check_circle',
+      label: 'dedicatedServer.stage.ready',
+      hint: 'dedicatedServer.stageHint.ready',
+      canStart: false,
+      canStop: true,
+    })
+    expect(getDedicatedStagePresentation({ activeAllocation: undefined }, t)).toEqual({
+      color: 'default',
+      icon: 'pause_circle',
+      label: 'dedicatedServer.stage.idle',
+      hint: 'dedicatedServer.stageHint.idle',
+      canStart: true,
+      canStop: false,
+    })
+
+    expect(createDedicatedIdempotencyKey('start')).toMatch(/^xmcl-start-/)
+    expect(isDedicatedOfferHourly({ billingMode: 'hourly', hourlyMinor: 25 })).toBe(true)
+    expect(isDedicatedOfferHourly({ billingMode: 'monthly_flat', hourlyMinor: 25 })).toBe(false)
+    expect(isDedicatedOfferHourly({ hourlyMinor: 0 })).toBe(false)
+  })
+})
