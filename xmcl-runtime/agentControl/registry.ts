@@ -70,6 +70,7 @@ import {
   worldsExportSchema,
   worldsImportSchema,
 } from './schemas'
+import { studioCommands, type RenderModelPreviewFn } from './studioCommands'
 import { TaskBook } from './tasks'
 import {
   grepVirtualFiles,
@@ -85,6 +86,7 @@ export interface ControlDeps {
   changesRoot: string
   tasks: TaskBook
   signal: AbortSignal
+  renderModelPreview?: RenderModelPreviewFn
 }
 
 export interface AgentCommand {
@@ -1650,6 +1652,7 @@ export const agentCommands: readonly AgentCommand[] = [
       return success(view)
     },
   },
+  ...studioCommands,
 ]
 
 export function commandByName(name: string) {

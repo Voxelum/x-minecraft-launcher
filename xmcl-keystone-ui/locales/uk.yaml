@@ -32,6 +32,45 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: Вибрати кореневий каталог
 agent:
+  bubbleQuickReply: "Відповісти"
+  bubbleQuickReplyPlaceholder: "Швидка відповідь… (Enter — надіслати, Esc — закрити)"
+  bubbleQuickReplySend: "Надіслати відповідь"
+  bubbleReply: "Відкрити чат"
+  createSkinTitle: "Створити скін із ШІ"
+  createSkinDesc: "Опишіть бажаний стиль або змініть поточний скін — підтримка Classic (4px) і Slim (3px) із 3D-шарами."
+  createSkinCta: "Створити з ШІ"
+  createSkinPrompt: "Допоможи створити власний скін Minecraft. Запитай про тему, модель рук (Classic або Slim), кольори та деталі одягу."
+  createSkinChipNew: "Новий скін"
+  createSkinChipRemix: "Змінити мій скін"
+  createSkinRemixPrompt: "Завантаж мій поточний скін Minecraft, щоб ми разом додали одяг або аксесуари на окремому шарі."
+  createBlueprintTitle: "Побудувати креслення з ШІ"
+  createBlueprintDesc: "Опишіть будинок, вежу або сцену — ШІ створить 3D-воксельне креслення для перегляду й експорту."
+  createBlueprintCta: "Створити з ШІ"
+  createBlueprintPrompt: "Допоможи побудувати воксельне креслення для Minecraft. Запитай, яку споруду, стиль і розмір я хочу."
+  createBlueprintChipHouse: "Затишна хатина"
+  createBlueprintHousePrompt: "Побудуй креслення затишної середньовічної хатини з дерева й каменю з похилим дахом, ганком із ліхтарями та меблями."
+  createBlueprintChipTower: "Сторожова вежа"
+  createBlueprintTowerPrompt: "Побудуй креслення середньовічної кам’яної сторожової вежі зі спіральними сходами, зубцями та ліхтарями."
+  createResourcePackTitle: "Створюйте моделі й текстури з ШІ"
+  createResourcePackDesc: "Проєктуйте 3D-блоки, предмети чи нові текстури й експортуйте одразу як увімкнений пакет ресурсів."
+  createResourcePackCta: "Створити з ШІ"
+  createResourcePackPrompt: "Допоможи створити пакет ресурсів Minecraft із 3D-моделями або піксельними текстурами. Запитай, що я хочу створити."
+  createResourcePackChipModel: "Власний 3D-предмет"
+  createResourcePackModelPrompt: "Допоможи створити власну 3D-модель предмета чи блока Minecraft і експортувати її як пакет ресурсів."
+  createResourcePackChipRetexture: "Перемалювати ваніль"
+  createResourcePackRetexturePrompt: "Допоможи переглянути й перемалювати текстуру ванільного блока чи предмета в новий пакет ресурсів."
+  createDatapackTitle: "Створюйте датапаки й структури з ШІ"
+  createDatapackDesc: "Генеруйте власні предмети, інтерактивні блоки чи природні структури та активуйте їх у своєму світі."
+  createDatapackCta: "Створити з ШІ"
+  createDatapackPrompt: "Допоможи створити датапак або структуру світу для мого збереження Minecraft. Запитай, що я хочу додати."
+  createDatapackChipItem: "Предмет і рецепт"
+  createDatapackItemPrompt: "Допоможи створити датапак із предметом із 3D-моделлю та рецептом крафту для мого світу."
+  createDatapackChipStructure: "Природна структура"
+  createDatapackStructurePrompt: "Допоможи побудувати креслення споруди й запакувати його як структуру природної генерації в датапаку."
+  preview3dBlock: "Блок"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3-тя ос."
+  preview3dFirstPerson: "1-ша ос."
   accessRequiredHint: Отримайте підписку XMCL або налаштуйте власного постачальника ШІ в налаштуваннях.
   subscribeXmcl: Підписатися на XMCL
   title: XMCL Асистент
@@ -1479,6 +1518,9 @@ neoForgedVersion:
 news:
   name: Новини
   readMore: Читати далі
+  sourceAll: Усі
+  sourceMinecraft: Minecraft
+  sourceXmcl: Блог XMCL
 optifineVersion:
   disable: Вимкнути Optifine
   empty: Optifine не підтримує Minecraft {version}

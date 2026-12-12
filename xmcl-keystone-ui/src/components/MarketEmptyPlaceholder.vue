@@ -4,16 +4,17 @@
     :text="currentView === 'local' ? t('search.emptyInstalled') : t('search.noResults')"
     class="h-full"
   >
-    <v-btn
-      v-if="currentView === 'local'"
-      color="primary"
-      variant="flat"
-      prepend-icon="storefront"
-      class="mt-2"
-      @click="browseMarket"
-    >
-      {{ t('search.browseMarket') }}
-    </v-btn>
+    <div v-if="currentView === 'local'" class="mt-2 flex flex-wrap items-center justify-center gap-2">
+      <v-btn
+        color="primary"
+        variant="flat"
+        prepend-icon="storefront"
+        @click="browseMarket"
+      >
+        {{ t('search.browseMarket') }}
+      </v-btn>
+      <slot name="local-action" />
+    </div>
   </Hint>
 </template>
 

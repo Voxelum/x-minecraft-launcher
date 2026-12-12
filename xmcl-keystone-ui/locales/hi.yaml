@@ -32,6 +32,41 @@ HomeLaunchMultiInstanceDialog:
 SettingMigrationDialog:
   selectRootDirectory: रूट निर्देशिका चुनें
 agent:
+  bubbleQuickReply: "जवाब दें"
+  bubbleQuickReplyPlaceholder: "त्वरित जवाब… (भेजने के लिए Enter, बंद करने के लिए Esc)"
+  bubbleQuickReplySend: "जवाब भेजें"
+  bubbleReply: "चैट खोलें"
+  createSkinTitle: "AI के साथ स्किन डिज़ाइन करें"
+  createSkinDesc: "अपनी पसंद की शैली बताएं या मौजूदा स्किन बदलें — 3D लेयर के साथ Classic (4px) और Slim (3px) समर्थित।"
+  createSkinCta: "AI से डिज़ाइन करें"
+  createSkinPrompt: "मुझे एक कस्टम Minecraft प्लेयर स्किन डिज़ाइन करने में मदद करें। मुझसे थीम, आर्म मॉडल (Classic या Slim), रंग और पहनावे के बारे में पूछें।"
+  createSkinChipNew: "नई स्किन"
+  createSkinChipRemix: "मेरी स्किन रीमिक्स करें"
+  createSkinRemixPrompt: "मेरी मौजूदा Minecraft स्किन लोड करें ताकि हम अलग लेयर पर नए कपड़े या एक्सेसरी जोड़ सकें।"
+  createBlueprintTitle: "AI से ब्लूप्रिंट बनाएं"
+  createBlueprintDesc: "घर, टॉवर या दृश्य बताएं और AI प्रीव्यू व एक्सपोर्ट करने योग्य 3D वॉक्सल ब्लूप्रिंट तैयार करेगा।"
+  createBlueprintCta: "AI से बनाएं"
+  createBlueprintPrompt: "मुझे एक कस्टम Minecraft वॉक्सल ब्लूप्रिंट बनाने में मदद करें। मुझसे संरचना का प्रकार, शैली और आकार पूछें।"
+  createBlueprintChipHouse: "आरामदायक कॉटेज"
+  createBlueprintHousePrompt: "ढलान वाली छत, लालटेन बरामदे और फर्नीचर के साथ एक मध्ययुगीन लकड़ी-पत्थर के कॉटेज का ब्लूप्रिंट बनाएं।"
+  createBlueprintChipTower: "वॉचटॉवर"
+  createBlueprintTowerPrompt: "घुमावदार सीढ़ी, प्राचीर और चमकती लालटेनों के साथ मध्ययुगीन पत्थर के वॉचटॉवर का ब्लूप्रिंट बनाएं।"
+  createResourcePackTitle: "AI से मॉडल और टेक्सचर बनाएं"
+  createResourcePackDesc: "कस्टम 3D ब्लॉक, आइटम या नए टेक्सचर डिज़ाइन करें और सीधे सक्रिय रिसोर्स पैक के रूप में एक्सपोर्ट करें।"
+  createResourcePackCta: "AI से बनाएं"
+  createResourcePackPrompt: "3D मॉडल या पिक्सेल टेक्सचर वाला कस्टम Minecraft रिसोर्स पैक बनाने में मदद करें। पूछें कि मैं क्या डिज़ाइन करना चाहता हूँ।"
+  createResourcePackChipModel: "कस्टम 3D आइटम"
+  createResourcePackModelPrompt: "कस्टम 3D Minecraft आइटम या ब्लॉक मॉडल डिज़ाइन करके इस इंस्टेंस के लिए रिसोर्स पैक के रूप में एक्सपोर्ट करें।"
+  createResourcePackChipRetexture: "वैनिला रीटेक्सचर"
+  createResourcePackRetexturePrompt: "किसी मौजूदा वैनिला Minecraft ब्लॉक या आइटम का टेक्सचर देखकर नया रिसोर्स पैक बनाने में मदद करें।"
+  createDatapackTitle: "AI से डेटा पैक और संरचनाएं बनाएं"
+  createDatapackDesc: "कस्टम आइटम, इंटरैक्टिव ब्लॉक या प्राकृतिक रूप से बनने वाली संरचनाएं बनाएं और अपनी दुनिया में सक्रिय करें।"
+  createDatapackCta: "AI से बनाएं"
+  createDatapackPrompt: "मेरी Minecraft दुनिया के लिए कस्टम डेटा पैक या संरचना बनाने में मदद करें। पूछें कि मुझे क्या फीचर या इमारत चाहिए।"
+  createDatapackChipItem: "आइटम और रेसिपी"
+  createDatapackItemPrompt: "मेरी दुनिया के लिए कस्टम 3D मॉडल आइटम और क्राफ्टिंग रेसिपी वाला डेटा पैक बनाएं।"
+  createDatapackChipStructure: "वर्ल्डजेन संरचना"
+  createDatapackStructurePrompt: "एक संरचना ब्लूप्रिंट बनाएं और उसे मेरी दुनिया में प्राकृतिक रूप से जनरेट होने वाले डेटा पैक में पैकेज करें।"
   accessRequiredHint: बिल्ट-इन एजेंट का उपयोग करने के लिए XMCL की सदस्यता लें, या सेटिंग्स में अपना AI प्रदाता कॉन्फ़िगर करें।
   subscribeXmcl: XMCL की सदस्यता लें
   callingTool: '{name} को कॉल किया जा रहा है...'
@@ -89,6 +124,10 @@ agent:
     resourcepack: रिसोर्स पैक
     shader: शेडर पैक
   marketResultCount: '{count} परिणाम'
+  preview3dBlock: "ब्लॉक"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "तृतीय"
+  preview3dFirstPerson: "प्रथम"
 ago:
   day: '{duration} दिन पहले | {duration} दिन पहले'
   hour: '{duration} घंटे पहले | {duration} घंटे पहले'
@@ -1514,6 +1553,9 @@ neoForgedVersion:
 news:
   name: समाचार
   readMore: और पढ़ें
+  sourceAll: सभी
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL ब्लॉग
 optifineVersion:
   disable: Optifine अक्षम करें
   empty: Optifine Minecraft {version} को समर्थन नहीं करता

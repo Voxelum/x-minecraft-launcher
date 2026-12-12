@@ -1464,6 +1464,9 @@ neoForgedVersion:
 news:
   name: 最新消息
   readMore: 閱讀更多
+  sourceAll: 全部
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL 部落格
 optifineVersion:
   disable: 不使用 Optifine
   empty: Minecraft {version} 不支援 Optifine
@@ -1977,6 +1980,45 @@ serverStatus:
   refuse: 伺服器中斷了連線！
   timeout: 伺服器響應超時！
 agent:
+  bubbleQuickReply: "快速回覆"
+  bubbleQuickReplyPlaceholder: "快速回覆…（Enter 傳送，Esc 關閉）"
+  bubbleQuickReplySend: "傳送回覆"
+  bubbleReply: "開啟對話"
+  createSkinTitle: "讓 AI 為你繪製外觀"
+  createSkinDesc: "描述你想要的風格，或載入現有外觀二次創作；支援 Classic (4px) 與 Slim (3px) 及 3D 外層。"
+  createSkinCta: "用 AI 設計外觀"
+  createSkinPrompt: "幫我設計一款自訂 Minecraft 玩家外觀，先問我想要的風格、手臂模型（Classic 或 Slim）、配色和服裝細節。"
+  createSkinChipNew: "全新客製外觀"
+  createSkinChipRemix: "修改現有外觀"
+  createSkinRemixPrompt: "先載入我目前的 Minecraft 外觀，我們在新圖層上一起為它加上服裝或飾品。"
+  createBlueprintTitle: "用 AI 建立體素藍圖"
+  createBlueprintDesc: "描述想要的房屋、高塔或場景，AI 會產生可 3D 預覽與匯出的建築藍圖。"
+  createBlueprintCta: "用 AI 建立藍圖"
+  createBlueprintPrompt: "幫我建立一個自訂 Minecraft 建築藍圖，先問我想要的建築類型、風格和大致尺寸。"
+  createBlueprintChipHouse: "溫馨木石小屋"
+  createBlueprintHousePrompt: "幫我建一座溫馨的中世紀木石小屋藍圖，附斜坡屋頂、燈籠門廊和室內家具。"
+  createBlueprintChipTower: "石造瞭望塔"
+  createBlueprintTowerPrompt: "幫我建一座中世紀石造瞭望塔藍圖，附旋轉樓梯、城垛與發光燈籠。"
+  createResourcePackTitle: "用 AI 製作模型與資源包"
+  createResourcePackDesc: "設計自訂 3D 方塊、物品或重繪原版材質，並直接匯出啟用為資源包。"
+  createResourcePackCta: "用 AI 製作資源包"
+  createResourcePackPrompt: "幫我製作一個包含自訂 3D 模型或像素材質的 Minecraft 資源包，先問我想設計什麼物品或方塊。"
+  createResourcePackChipModel: "自訂 3D 物品"
+  createResourcePackModelPrompt: "幫我設計一個自訂 3D Minecraft 物品或方塊模型，並匯出到目前執行個體的資源包中。"
+  createResourcePackChipRetexture: "重繪原版材質"
+  createResourcePackRetexturePrompt: "幫我檢視並重繪一個原版 Minecraft 方塊或物品的材質，打包成新的資源包。"
+  createDatapackTitle: "用 AI 製作資料包與世界結構"
+  createDatapackDesc: "產生自訂物品、可互動展示方塊或自然生成的遺跡結構，並直接啟用到存檔。"
+  createDatapackCta: "用 AI 製作資料包"
+  createDatapackPrompt: "幫我為存檔製作一個自訂 Minecraft 資料包或世界結構，先問我想要什麼玩法或建築。"
+  createDatapackChipItem: "自訂物品與配方"
+  createDatapackItemPrompt: "幫我製作一個包含自訂模型物品與合成配方的資料包，並匯出到我的世界。"
+  createDatapackChipStructure: "自然生成結構"
+  createDatapackStructurePrompt: "幫我建一個建築藍圖，並打包成能在世界裡自然生成的資料包結構。"
+  preview3dBlock: "方塊"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "第三人稱"
+  preview3dFirstPerson: "第一人稱"
   accessRequiredHint: 訂閱 XMCL 即可使用內建 AI 助手，或前往設定自行配置 AI 供應商。
   subscribeXmcl: 訂閱 XMCL
   notConfiguredHint: 請在設定 → 基本設定 → AI 助手中設定 API 金鑰、模型和 OpenAI 相容端點，例如 OpenAI 或相容 Claude 的閘道。

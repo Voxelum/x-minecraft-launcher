@@ -21,13 +21,13 @@
           />
         </div>
 
-        <!-- Skin Library Button -->
+        <!-- Skin Library & AI Skin Studio Buttons -->
         <div
-          v-if="canUploadSkin"
-          class="skin-row border-t px-3 py-2"
+          class="skin-row border-t px-3 py-2 flex flex-col gap-1.5"
           style="border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.06))"
         >
           <v-btn
+            v-if="canUploadSkin"
             variant="tonal"
             size="small"
             block
@@ -37,6 +37,18 @@
           >
             <v-icon start size="16">accessibility</v-icon>
             {{ t('userSkin.libraryTitle') }}
+          </v-btn>
+          <v-btn
+            variant="text"
+            size="small"
+            block
+            color="primary"
+            class="rounded-lg font-medium text-xs tracking-normal"
+            data-testid="me-ai-create-skin-btn"
+            @click="openAiSkinStudio"
+          >
+            <v-icon start size="15">auto_awesome</v-icon>
+            {{ t('agent.createSkinCta') }}
           </v-btn>
         </div>
 
@@ -319,6 +331,7 @@ import UserAccountSwitcher from '@/components/UserAccountSwitcher.vue'
 import UserSkin from '@/components/UserSkin.vue'
 import UserSkinLibraryDialog from '@/components/UserSkinLibraryDialog.vue'
 import { useService } from '@/composables'
+import { useAgentBubblePrompt } from '@/composables/agent'
 import { useDialog } from '@/composables/dialog'
 import { kMinecraftFriends } from '@/composables/minecraftFriends'
 import { kUserContext } from '@/composables/user'
@@ -353,6 +366,11 @@ provide(UserSkinModel, skinModel)
 const { canUploadSkin } = skinModel
 
 const isSkinLibraryOpen = ref(false)
+const { send: sendAgentBubblePrompt } = useAgentBubblePrompt()
+
+function openAiSkinStudio() {
+  void sendAgentBubblePrompt(t('agent.createSkinPrompt'))
+}
 
 const capes = computed(() => gameProfile.value?.capes ?? [])
 const capeScroller = ref<HTMLElement | null>(null)

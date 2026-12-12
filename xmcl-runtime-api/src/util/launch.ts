@@ -141,10 +141,12 @@ export async function generateLaunchOptionsWithGlobal(
   }
   maxMemory = assignMemory === true && maxMemory > 0 ? maxMemory : undefined
 
-  const prependCommand = inst.prependCommand ?? globalJavaPrependCommand ?? globalPrependCommand ?? ''
+  // An empty per-Java setting is a cleared one, so it falls back to the global setting.
+  const javaVmOptions = globalJavaVmOptions?.filter((v) => !!v)
+  const prependCommand = inst.prependCommand ?? (globalJavaPrependCommand || undefined) ?? globalPrependCommand ?? ''
   const vmOptions =
     inst.vmOptions ??
-    globalJavaVmOptions?.filter((v) => !!v) ??
+    (javaVmOptions?.length ? javaVmOptions : undefined) ??
     globalVmOptions?.filter((v) => !!v) ??
     []
 

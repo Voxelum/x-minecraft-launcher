@@ -38,6 +38,10 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'instance_repair',
   'mod_dependencies_install',
   'mod_update_stage',
+  'model_export',
+  'blueprint_export',
+  'datapack_export',
+  'skin_save',
 ])
 
 const HIGH_RISK_TOOLS = new Set<string>([
@@ -370,6 +374,76 @@ export function describeDynamicToolConfirmation(
         description,
         details,
         confirmLabel: 'Stop',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'model_export': {
+      pushDetail(details, 'Project', args.id)
+      pushDetail(details, 'Resource pack', args.packName ?? (args.id ? `xmcl-${String(args.id)}` : undefined))
+      pushDetail(details, 'Instance', args.instanceId)
+      if (args.enablePack === true) details.push('Enable pack: yes')
+      return {
+        title: 'Export model resource pack',
+        description,
+        details,
+        confirmLabel: 'Export',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'blueprint_export': {
+      pushDetail(details, 'Project', args.id)
+      pushDetail(details, 'Format', args.format ?? 'litematic')
+      pushDetail(details, 'File', args.fileName ?? args.id)
+      pushDetail(details, 'Save', args.saveName)
+      pushDetail(details, 'Instance', args.instanceId)
+      return {
+        title: 'Export voxel blueprint',
+        description,
+        details,
+        confirmLabel: 'Export',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'datapack_export': {
+      pushDetail(details, 'Project', args.id)
+      pushDetail(details, 'Data pack', args.packName ?? (args.id ? `xmcl-${String(args.id)}` : undefined))
+      pushDetail(details, 'World save', args.saveName ?? '(global datapacks)')
+      if (Array.isArray(args.linkedModelProjectIds) && args.linkedModelProjectIds.length > 0) {
+        details.push(`Paired 3D models: ${args.linkedModelProjectIds.join(', ')}`)
+      }
+      pushDetail(details, 'Instance', args.instanceId)
+      return {
+        title: 'Export data pack',
+        description,
+        details,
+        confirmLabel: 'Export',
+        risk,
+        actionId: name,
+      }
+    }
+    case 'skin_save': {
+      const target = nonEmptyString(args.target) ?? 'closet'
+      const titleMap: Record<string, { title: string; confirmLabel: string }> = {
+        closet: { title: 'Save skin to Local Closet', confirmLabel: 'Save' },
+        file: { title: 'Export skin PNG file', confirmLabel: 'Export' },
+        upload: { title: 'Upload skin to Minecraft account', confirmLabel: 'Upload' },
+        closet_and_upload: { title: 'Save skin & upload to Minecraft account', confirmLabel: 'Save & Upload' },
+      }
+      const meta = titleMap[target] ?? { title: 'Save player skin', confirmLabel: 'Save' }
+      pushDetail(details, 'Skin project', args.id)
+      pushDetail(details, 'Name', args.name)
+      pushDetail(details, 'Target', target)
+      pushDetail(details, 'Account', args.userId)
+      pushDetail(details, 'Output file', args.outputPath)
+      pushDetail(details, 'Replace closet entry', args.replaceClosetSkinId)
+      return {
+        title: meta.title,
+        description,
+        details,
+        confirmLabel: meta.confirmLabel,
         risk,
         actionId: name,
       }

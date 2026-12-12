@@ -6,6 +6,7 @@ import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js'
 import { agentError, failure } from '@xmcl/runtime-api'
 import { agentCommands } from './registry'
 import type { AgentControlHost } from './session'
+import type { StudioToolImageAttachment, StudioVisualToolData } from './studioCommands'
 
 export interface AgentControlEndpoint {
   url: string
@@ -33,6 +34,25 @@ export function createAgentMcpServer(host: AgentControlHost) {
       },
       async (args) => {
         const result = await host.call(command.name, args)
+        if (result.ok && result.data && typeof result.data === 'object' && Array.isArray((result.data as StudioVisualToolData).__images)) {
+          const rawData = result.data as StudioVisualToolData
+          const attachments = rawData.__images as StudioToolImageAttachment[]
+          const sanitizedData: Record<string, unknown> = { ...rawData }
+          delete sanitizedData.__images
+          const sanitizedResult = { ...result, data: sanitizedData }
+          return {
+            content: [
+              { type: 'text' as const, text: JSON.stringify(sanitizedResult) },
+              ...attachments.map(img => ({
+                type: 'image' as const,
+                data: img.data,
+                mimeType: img.mimeType,
+              })),
+            ],
+            structuredContent: sanitizedResult,
+            isError: false,
+          }
+        }
         return {
           content: [{ type: 'text' as const, text: JSON.stringify(result) }],
           structuredContent: result,

@@ -19,6 +19,8 @@ import {
 import {
   asInstanceId,
   asVirtualPath,
+  AUTHORITY_DEV,
+  AUTHORITY_MICROSOFT,
   findMatchedVersion,
   getAutoOrManuallJava,
   getAutoSelectedJava,
@@ -74,11 +76,35 @@ export interface XmclControlServices {
           id: string
           username: string
           authority: string
+          invalidated?: boolean
           selectedProfile?: string
-          profiles?: Record<string, { name?: string }>
+          profiles?: Record<string, {
+            id?: string
+            name?: string
+            uploadable?: string[]
+            textures?: {
+              SKIN?: { url?: string; metadata?: { model?: string } }
+            }
+          }>
         }
       >
     }>
+    uploadSkin?(options: {
+      userId: string
+      gameProfileId?: string
+      skin?: { url: string; slim: boolean } | null
+    }): Promise<void>
+  }
+  localSkins?: {
+    getState(): Promise<{
+      skins: Array<{ id: string; name: string; url: string; slim: boolean; dateAdded: number }>
+      equippedSkinIds: Record<string, string>
+    }>
+    resolveSkin?(authority: string, username: string): Promise<{ url: string; slim: boolean }>
+    addSkin(options: { name: string; source: string; slim: boolean }): Promise<{ id: string; name: string; url: string; slim: boolean; dateAdded: number }>
+    updateSkin(id: string, options: { name?: string; slim?: boolean }): Promise<{ id: string; name: string; url: string; slim: boolean; dateAdded: number }>
+    removeSkin(id: string): Promise<void>
+    setEquippedSkin(account: string, id: string): Promise<void>
   }
   catalog?: {
     searchProjects(
@@ -359,6 +385,7 @@ export interface XmclControlServices {
   environment?: {
     modrinthServerSide(projectId: string, signal?: AbortSignal): Promise<string>
   }
+  getGameDataPath?: () => string
   java?: {
     getJavaState(): Promise<{
       all: Array<{
@@ -3824,6 +3851,180 @@ function createWave2BTools(services: XmclControlServices): Partial<LauncherPort>
         mods: plans.map((plan) => getModDisplayName(plan.mod)),
         manifest,
         guidance: STAGED_INSTALL_GUIDANCE,
+      }
+    },
+
+    gameDataPath: services.getGameDataPath,
+
+    async listLocalSkins() {
+      if (!services.localSkins) return { skins: [], equippedSkinIds: {} }
+      const st = await services.localSkins.getState()
+      return {
+        skins: st.skins.map(s => ({
+          id: s.id,
+          name: s.name,
+          url: s.url,
+          slim: s.slim,
+          dateAdded: s.dateAdded,
+        })),
+        equippedSkinIds: { ...st.equippedSkinIds },
+      }
+    },
+
+    async resolvePlayerSkin(input) {
+      if (!services.localSkins?.resolveSkin) {
+        throw new Error('Player skin lookup service is not available.')
+      }
+      const rawAuth = input.authority?.trim()
+      const lower = rawAuth?.toLowerCase()
+      let authority = AUTHORITY_MICROSOFT
+      if (!rawAuth || lower === 'mojang' || lower === 'microsoft' || lower === 'official' || rawAuth === AUTHORITY_MICROSOFT) {
+        authority = AUTHORITY_MICROSOFT
+      } else if (lower === 'littleskin' || lower === 'little-skin') {
+        authority = 'https://littleskin.cn/api/yggdrasil'
+      } else if (lower === 'ely' || lower === 'elyby' || lower === 'ely.by') {
+        authority = 'https://authserver.ely.by/api/authlib-injector'
+      } else {
+        authority = rawAuth
+      }
+      const resolved = await services.localSkins.resolveSkin(authority, input.username)
+      return {
+        url: resolved.url,
+        slim: resolved.slim,
+        authority,
+      }
+    },
+
+    async saveLocalSkin(input) {
+      if (!services.localSkins) throw new Error('Local skin closet service is not available.')
+      const saved = await services.localSkins.addSkin(input)
+      return {
+        id: saved.id,
+        name: saved.name,
+        url: saved.url,
+        slim: saved.slim,
+        dateAdded: saved.dateAdded,
+      }
+    },
+
+    async updateLocalSkin(input) {
+      if (!services.localSkins) throw new Error('Local skin closet service is not available.')
+      const updated = await services.localSkins.updateSkin(input.id, { name: input.name, slim: input.slim })
+      return {
+        id: updated.id,
+        name: updated.name,
+        url: updated.url,
+        slim: updated.slim,
+        dateAdded: updated.dateAdded,
+      }
+    },
+
+    async removeLocalSkin(input) {
+      if (!services.localSkins) throw new Error('Local skin closet service is not available.')
+      await services.localSkins.removeSkin(input.id)
+      return { ok: true as const }
+    },
+
+    async setEquippedLocalSkin(input) {
+      if (!services.localSkins) throw new Error('Local skin closet service is not available.')
+      await services.localSkins.setEquippedSkin(input.account, input.id)
+      return { ok: true as const }
+    },
+
+    async getAccountSkinDetails(input) {
+      if (!services.users) return []
+      const state = await services.users.getUserState()
+      const out: Array<{
+        userId: string
+        username: string
+        authority: string
+        profileId: string
+        profileName: string
+        skinUrl?: string
+        slim: boolean
+        uploadable: boolean
+        invalidated?: boolean
+      }> = []
+      for (const user of Object.values(state.users)) {
+        if (input?.userId && user.id !== input.userId && user.username.toLowerCase() !== input.userId.toLowerCase()) {
+          continue
+        }
+        const profileId = user.selectedProfile || Object.keys(user.profiles ?? {})[0] || ''
+        const profile = profileId ? user.profiles?.[profileId] : undefined
+        const uploadableList = profile?.uploadable ?? (
+          user.authority === AUTHORITY_MICROSOFT || user.authority === AUTHORITY_DEV
+            ? ['skin', 'cape']
+            : []
+        )
+        const uploadable = uploadableList.includes('skin')
+        out.push({
+          userId: user.id,
+          username: user.username,
+          authority: user.authority,
+          profileId,
+          profileName: profile?.name ?? user.username,
+          skinUrl: profile?.textures?.SKIN?.url,
+          slim: profile?.textures?.SKIN?.metadata?.model === 'slim',
+          uploadable,
+          invalidated: user.invalidated,
+        })
+      }
+      return out
+    },
+
+    async uploadAccountSkin(input) {
+      if (!services.users?.uploadSkin) {
+        throw new Error('Account skin upload is not supported in this runtime.')
+      }
+      const state = await services.users.getUserState()
+      const allUsers = Object.values(state.users)
+      if (allUsers.length === 0) {
+        throw new Error('No Minecraft user account is signed in. Sign in to an account (Microsoft, Yggdrasil/LittleSkin, or Offline) first before uploading a skin.')
+      }
+      let target = allUsers[0]!
+      if (input.userId) {
+        const needle = input.userId.toLowerCase()
+        const found = allUsers.find(
+          u => u.id.toLowerCase() === needle
+            || u.username.toLowerCase() === needle
+            || Object.values(u.profiles ?? {}).some(p => p.name?.toLowerCase() === needle),
+        )
+        if (!found) {
+          throw new Error(`Minecraft account not found: "${input.userId}". Available accounts: ${allUsers.map(u => `${u.username} (${u.id})`).join(', ')}`)
+        }
+        target = found
+      }
+      const profileId = input.gameProfileId || target.selectedProfile || Object.keys(target.profiles ?? {})[0]
+      const profile = profileId ? target.profiles?.[profileId] : undefined
+      if (!profileId || !profile) {
+        throw new Error(`Account "${target.username}" has no active game profile.`)
+      }
+      const isOffline = target.authority === AUTHORITY_DEV || target.authority === 'offline'
+      const uploadableList = profile.uploadable ?? (
+        target.authority === AUTHORITY_MICROSOFT || isOffline ? ['skin', 'cape'] : []
+      )
+      const uploadable = uploadableList.includes('skin')
+      if (!uploadable) {
+        throw new Error(`Account "${target.username}" (${target.authority}) does not support skin upload.`)
+      }
+      if (target.invalidated && !isOffline) {
+        throw new Error(`Account "${target.username}" session has expired. Please refresh/re-login this account in XMCL before uploading a skin.`)
+      }
+      await services.users.uploadSkin({
+        userId: target.id,
+        gameProfileId: profileId,
+        skin: {
+          url: input.skinUrl,
+          slim: input.slim,
+        },
+      })
+      return {
+        ok: true as const,
+        userId: target.id,
+        profileId,
+        profileName: profile.name ?? target.username,
+        authority: target.authority,
+        slim: input.slim,
       }
     },
   }

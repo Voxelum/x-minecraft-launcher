@@ -1416,6 +1416,9 @@ neoForgedVersion:
 news:
   name: Жаңалықтар
   readMore: Толығырақ оқу
+  sourceAll: Барлығы
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL блогы
 optifineVersion:
   disable: Optifine-ты өшіру
   empty: Optifine Minecraft {version} нұсқасын қолдамайды
@@ -1842,6 +1845,41 @@ serverStatus:
   refuse: Сервер бас тартты!
   timeout: Серверге қосылу уақыты аяқталды!
 agent:
+  bubbleQuickReply: "Жауап беру"
+  bubbleQuickReplyPlaceholder: "Жылдам жауап… (Жіберу: Enter, Жабу: Esc)"
+  bubbleQuickReplySend: "Жауап жіберу"
+  bubbleReply: "Чатты ашу"
+  createSkinTitle: "ЖИ көмегімен скин жасау"
+  createSkinDesc: "Қалаған стильді сипаттаңыз немесе ағымдағы скинді өзгертіңіз — Classic (4px), Slim (3px) және 3D қабаттар қолдауымен."
+  createSkinCta: "ЖИ-мен жасау"
+  createSkinPrompt: "Маған арнайы Minecraft ойыншы скинін жасауға көмектес. Тақырыбы, қол үлгісі (Classic немесе Slim), түстері мен киімі туралы сұра."
+  createSkinChipNew: "Жаңа скин"
+  createSkinChipRemix: "Скинімді өзгерту"
+  createSkinRemixPrompt: "Ағымдағы Minecraft скинімді жүктеп, бөлек қабатқа жаңа киім немесе аксессуарлар қосайық."
+  createBlueprintTitle: "ЖИ-мен сызба салу"
+  createBlueprintDesc: "Үй, мұнара немесе көріністі сипаттаңыз — ЖИ 3D воксель сызбасын жасап береді."
+  createBlueprintCta: "ЖИ-мен жасау"
+  createBlueprintPrompt: "Маған Minecraft воксель құрылыс сызбасын жасауға көмектес. Қандай ғимарат, стиль және өлшем керек екенін сұра."
+  createBlueprintChipHouse: "Жайлы үйшік"
+  createBlueprintHousePrompt: "Еңіс шатырлы, шамды кіреберісі және жиһазы бар ортағасырлық ағаш-тас үйшік сызбасын жаса."
+  createBlueprintChipTower: "Күзет мұнарасы"
+  createBlueprintTowerPrompt: "Бұрандалы баспалдағы, қорған тістері және шамдары бар ортағасырлық тас күзет мұнарасының сызбасын жаса."
+  createResourcePackTitle: "ЖИ-мен модель мен текстура жасау"
+  createResourcePackDesc: "Арнайы 3D блоктар, заттар немесе текстуралар жасап, бірден қосылған ресурстар бумасы ретінде экспорттаңыз."
+  createResourcePackCta: "ЖИ-мен жасау"
+  createResourcePackPrompt: "3D модельдері немесе пиксель текстуралары бар Minecraft ресурстар бумасын жасауға көмектес. Не жасағым келетінін сұра."
+  createResourcePackChipModel: "Арнайы 3D зат"
+  createResourcePackModelPrompt: "Арнайы 3D Minecraft заты немесе блок моделін жасап, осы жинаққа ресурстар бумасы ретінде экспортта."
+  createResourcePackChipRetexture: "Ваниланы қайта салу"
+  createResourcePackRetexturePrompt: "Қолданыстағы ванила Minecraft блогы немесе затының текстурасын жаңа ресурстар бумасында қайта салуға көмектес."
+  createDatapackTitle: "ЖИ-мен деректер бумасы мен құрылымдар"
+  createDatapackDesc: "Арнайы заттар, интерактивті блоктар немесе әлемде табиғи пайда болатын құрылымдар жасап, сақтауыңызда қосыңыз."
+  createDatapackCta: "ЖИ-мен жасау"
+  createDatapackPrompt: "Менің Minecraft әлеміме арнайы деректер бумасы немесе құрылым жасауға көмектес. Қандай мүмкіндік керек екенін сұра."
+  createDatapackChipItem: "Зат пен рецепт"
+  createDatapackItemPrompt: "Әлеміме 3D модельді заты және жасау рецепті бар деректер бумасын жаса."
+  createDatapackChipStructure: "Табиғи құрылым"
+  createDatapackStructurePrompt: "Құрылым сызбасын жасап, әлемімде табиғи түрде генерацияланатын деректер бумасына ора."
   accessRequiredHint: Кірістірілген агентті пайдалану үшін XMCL қызметіне жазылыңыз немесе баптауларда өз ЖИ провайдеріңізді реттеңіз.
   subscribeXmcl: XMCL қызметіне жазылу
   notConfiguredHint: Баптаулар → Жалпы → ЖИ агенті бөлімінде API кілтін, модельді және OpenAI-мен үйлесімді соңғы нүктені орнатыңыз. Мысалы, OpenAI немесе Claude-пен үйлесімді шлюзді қолданыңыз.
@@ -1899,6 +1937,10 @@ agent:
     resourcepack: ресурстар жинағы
     shader: шейдерлер жинағы
   marketResultCount: '{count} нәтиже'
+  preview3dBlock: "Блок"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3-жақ"
+  preview3dFirstPerson: "1-жақ"
 setting:
   aboutLauncherNotice: РЕСМИ MINECRAFT ӨНІМІ ЕМЕС. MOJANG НЕМЕСЕ MICROSOFT МАҚҰЛДАМАҒАН ЖӘНЕ ОЛАРМЕН БАЙЛАНЫСЫ ЖОҚ.
   aiAgentApiKeyDescription: OpenAI-мен үйлесімді провайдерді баптаңыз, мысалы OpenAI немесе Claude үшін шлюз. Кілт осы құрылғыда жергілікті сақталады.

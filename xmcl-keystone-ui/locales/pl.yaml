@@ -1512,6 +1512,9 @@ neoForgedVersion:
 news:
   name: Aktualności
   readMore: Czytaj więcej
+  sourceAll: Wszystkie
+  sourceMinecraft: Minecraft
+  sourceXmcl: Blog XMCL
 optifineVersion:
   disable: Wyłączanie Optifine
   empty: Optifine nie obsługuje Minecrafta {version}
@@ -1971,6 +1974,41 @@ serverStatus:
   refuse: Serwer nie odpowiada!
   timeout: Limit czasu połączenia z serwerem!
 agent:
+  bubbleQuickReply: "Odpowiedz"
+  bubbleQuickReplyPlaceholder: "Szybka odpowiedź… (Enter wysyła, Esc zamyka)"
+  bubbleQuickReplySend: "Wyślij odpowiedź"
+  bubbleReply: "Otwórz czat"
+  createSkinTitle: "Zaprojektuj skórkę z AI"
+  createSkinDesc: "Opisz styl lub przerób obecną skórkę — obsługa Classic (4px) i Slim (3px) z warstwami 3D."
+  createSkinCta: "Zaprojektuj z AI"
+  createSkinPrompt: "Pomóż mi zaprojektować własną skórkę Minecraft. Zapytaj o motyw, model rąk (Classic lub Slim), kolory i strój."
+  createSkinChipNew: "Nowa skórka"
+  createSkinChipRemix: "Przerób moją skórkę"
+  createSkinRemixPrompt: "Wczytaj moją obecną skórkę Minecraft, abyśmy dodali ubrania lub akcesoria na osobnej warstwie."
+  createBlueprintTitle: "Zbuduj schemat z AI"
+  createBlueprintDesc: "Opisz dom, wieżę lub scenę, a AI wygeneruje schemat wokselowy 3D do podglądu i eksportu."
+  createBlueprintCta: "Utwórz z AI"
+  createBlueprintPrompt: "Pomóż mi zbudować własny schemat wokselowy Minecraft. Zapytaj o rodzaj budowli, styl i rozmiar."
+  createBlueprintChipHouse: "Przytulna chatka"
+  createBlueprintHousePrompt: "Zbuduj schemat przytulnej średniowiecznej chatki z drewna i kamienia ze spadzistym dachem, werandą z latarniami i meblami."
+  createBlueprintChipTower: "Wieża strażnicza"
+  createBlueprintTowerPrompt: "Zbuduj schemat średniowiecznej kamiennej wieży strażniczej ze spiralnymi schodami, blankami i latarniami."
+  createResourcePackTitle: "Twórz modele i tekstury z AI"
+  createResourcePackDesc: "Projektuj własne bloki i przedmioty 3D lub tekstury i eksportuj bezpośrednio jako aktywną paczkę zasobów."
+  createResourcePackCta: "Utwórz z AI"
+  createResourcePackPrompt: "Pomóż mi stworzyć paczkę zasobów Minecraft z modelami 3D lub teksturami pikselowymi. Zapytaj, co chcę zaprojektować."
+  createResourcePackChipModel: "Własny przedmiot 3D"
+  createResourcePackModelPrompt: "Pomóż mi zaprojektować własny model 3D przedmiotu lub bloku Minecraft i wyeksportować go jako paczkę zasobów."
+  createResourcePackChipRetexture: "Przerób teksturę"
+  createResourcePackRetexturePrompt: "Pomóż mi obejrzeć i przerobić teksturę istniejącego bloku lub przedmiotu vanilla na nową paczkę zasobów."
+  createDatapackTitle: "Twórz paczki danych i struktury z AI"
+  createDatapackDesc: "Generuj własne przedmioty, interaktywne bloki lub naturalne struktury i aktywuj je w swoim świecie."
+  createDatapackCta: "Utwórz z AI"
+  createDatapackPrompt: "Pomóż mi stworzyć paczkę danych lub strukturę świata Minecraft dla mojego zapisu. Zapytaj, czego potrzebuję."
+  createDatapackChipItem: "Przedmiot i receptura"
+  createDatapackItemPrompt: "Pomóż mi stworzyć paczkę danych z przedmiotem 3D i recepturą wytwarzania dla mojego świata."
+  createDatapackChipStructure: "Struktura świata"
+  createDatapackStructurePrompt: "Pomóż mi zbudować schemat budowli i zapakować go jako naturalnie generowaną strukturę w paczce danych."
   accessRequiredHint: Zdobądź subskrypcję XMCL lub skonfiguruj własnego dostawcę AI w ustawieniach.
   subscribeXmcl: Subskrybuj XMCL
   notConfiguredHint: Ustaw klucz API, model i endpoint zgodny z OpenAI w Ustawienia → Ogólne → Agent AI. Na przykład użyj OpenAI albo bramki zgodnej z Claude.
@@ -2010,6 +2048,10 @@ agent:
     resourcepack: paczka zasobów
     shader: shaderpack
   marketResultCount: '{count} wyników'
+  preview3dBlock: "Blok"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. os."
+  preview3dFirstPerson: "1. os."
   passiveGameStarted: Gra została uruchomiona
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Raport zgodności modów

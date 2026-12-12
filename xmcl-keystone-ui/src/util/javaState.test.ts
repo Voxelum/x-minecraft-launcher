@@ -95,6 +95,14 @@ describe('mergeJavaUpdate', () => {
     expect(after[0]).toMatchObject({ isInternal: true, installVendor: 'net.adoptium.java' })
   })
 
+  test('cleared per-Java settings replace the previous values', () => {
+    const before = [rec({ path: '/jdk21', prependCommand: 'prime-run', vmOptions: ['-Xmx4G'] })]
+    const after = mergeJavaUpdate(before, rec({ path: '/jdk21', prependCommand: '', vmOptions: [] }))
+    expect(after).not.toBe(before)
+    expect(after[0].prependCommand).toBe('')
+    expect(after[0].vmOptions).toEqual([])
+  })
+
   test('empty update yields the same reference', () => {
     const before = [rec({ path: '/jdk21' })]
     const after = mergeJavaUpdate(before, [])

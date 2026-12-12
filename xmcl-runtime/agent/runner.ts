@@ -1,7 +1,9 @@
 import {
   AGENT_MODEL_CONTEXT_WINDOW,
   asInstanceId,
+  PERSONAL_AGENT_SCOPE,
   streamLlmCompletion,
+  type AgentBubblePayload,
   type AgentConversationKey,
   type AgentMessage,
   type AgentRunState,
@@ -9,6 +11,7 @@ import {
   type AgentRunStreamEvent,
   type AgentRunTrace,
   type AgentStartRunRequest,
+  type AgentToolPresentation,
   type AgentUiConfirmDecision,
   type AgentUiConfirmPayload,
   type LlmAssistantMessage,
@@ -28,7 +31,7 @@ import {
   toCompactionInput,
   toLlmMessage,
 } from './compaction'
-import { createMainAgentTools } from './coreTools'
+import { createMainAgentTools, type SubagentRunInput, type SubagentRunOutput } from './coreTools'
 import type { AgentDocumentStore } from './documents'
 import type { AgentHistoryStore } from './history'
 import { resolveLlmClientConfig, type ExecuteOneShotToolCallDeps } from './llmClient'
@@ -194,26 +197,24 @@ export class AgentRunManager {
         return decision
       }
 
-      const tools = createMainAgentTools({
-        key,
-        controlDeps,
-        documents: this.deps.documents,
-        artifacts: this.deps.artifacts,
-        rendererBridge: this.deps.rendererBridge,
-        confirm,
-        readonly: request.readonly,
-      })
-
       // Build session context
       let sessionContext: AgentPromptSessionContext
+      let activeInstancePath: string | undefined
+      let activeInstanceName: string | undefined
       if (key.agentId === 'css') {
         sessionContext = { scope: 'global' }
       } else {
         const instances = await controlDeps.port.listInstances().catch(() => [])
-        const current = instances.find(i => i.id === asInstanceId(key.scope))
+        const requestedPath = request.instancePath
+          || (key.scope !== PERSONAL_AGENT_SCOPE ? key.scope : undefined)
+        const current = (requestedPath
+          ? instances.find(i => i.id === asInstanceId(requestedPath))
+          : undefined) ?? instances[0]
+        activeInstancePath = current ? String(current.id) : (requestedPath ?? '')
+        activeInstanceName = current?.name ?? (activeInstancePath || '(none)')
         sessionContext = {
-          instancePath: key.scope,
-          instanceName: current?.name ?? key.scope,
+          instancePath: activeInstancePath,
+          instanceName: activeInstanceName,
           runtime: current
             ? {
                 minecraft: current.minecraft,
@@ -227,6 +228,158 @@ export class AgentRunManager {
           page: request.page ?? '/',
         }
       }
+
+      const llmDeps: ExecuteOneShotToolCallDeps = {
+        resolveProvider: this.deps.resolveProvider,
+        resolveXmclAuth: this.deps.resolveXmclAuth,
+        builtinOrigin,
+        providerOverride: request.upstreamProvider,
+        fetch: this.deps.fetch,
+        signal: controller.signal,
+      }
+
+      const baseStreamFn = this.deps.streamFn ?? streamLlmCompletion
+      let emittedBubbleInRun = false
+      const emitBubble = (bubble: AgentBubblePayload) => {
+        emittedBubbleInRun = true
+        emit({ type: 'bubble', bubble })
+      }
+
+      const runSubagent = async (
+        subInput: SubagentRunInput,
+        subSignal?: AbortSignal,
+      ): Promise<SubagentRunOutput> => {
+        const childInstancePath = subInput.instancePath || activeInstancePath
+        const instances = await controlDeps.port.listInstances().catch(() => [])
+        const childInst = childInstancePath
+          ? instances.find(i => i.id === asInstanceId(childInstancePath))
+          : instances[0]
+        const childSessionContext: AgentPromptSessionContext = {
+          instancePath: childInst ? String(childInst.id) : (childInstancePath ?? ''),
+          instanceName: childInst?.name ?? (childInstancePath || '(none)'),
+          runtime: childInst
+            ? {
+                minecraft: childInst.minecraft,
+                fabricLoader: childInst.fabricLoader,
+                forge: childInst.forge,
+                quiltLoader: childInst.quiltLoader,
+                neoForged: childInst.neoForged,
+              }
+            : {},
+          userId: request.userId,
+          page: request.page ?? '/',
+        }
+
+        const childTools = createMainAgentTools({
+          key,
+          instancePath: childInst ? String(childInst.id) : childInstancePath,
+          controlDeps,
+          documents: this.deps.documents,
+          artifacts: this.deps.artifacts,
+          rendererBridge: this.deps.rendererBridge,
+          confirm,
+          readonly: request.readonly,
+          isSubagent: true,
+        })
+
+        const roleFocus: Record<NonNullable<SubagentRunInput['role']>, string> = {
+          creative: 'You are an isolated XMCL Creative Studio subagent (3D models, voxel blueprints, data packs, player skins). Finish the creative task cleanly, render a 3D inspection sheet if appropriate, and return a concise factual summary.',
+          modpack: 'You are an isolated XMCL Modpack & Instance subagent. Research, plan, stage, or configure mods/versions cleanly and return a concise factual summary.',
+          troubleshoot: 'You are an isolated XMCL Troubleshooting subagent. Read logs, crash reports, and configs thoroughly and return root cause + concrete fixes.',
+          general: 'You are an isolated XMCL task subagent. Complete the assigned task cleanly and return a concise factual summary for the main personal assistant.',
+        }
+        const childSystemPrompt = [
+          buildAgentSystemPrompt({
+            role: 'launcher-main',
+            locale: request.locale,
+            tools: childTools.map(t => ({ name: t.name, readonly: t.executionMode === 'parallel' })),
+            readonly: request.readonly === true,
+            documents,
+            sessionContext: childSessionContext,
+          }),
+          `## Subagent Assignment\n${roleFocus[subInput.role ?? 'general']}\nDo not ask the user follow-up questions unless blocked; return a concise summary of exact IDs, file paths, renders, and outcomes.`,
+        ].join('\n\n')
+
+        const childBuiltInContext: XmclBuiltInAgentContext = {
+          promptVersion: 1,
+          agentType: 'launcher',
+          locale: request.locale,
+          ...(request.upstreamProvider ? { provider: request.upstreamProvider } : {}),
+          ...(documents.length > 0 ? { documents } : {}),
+          sessionContext: childSessionContext,
+        }
+        const childConfig = await resolveLlmClientConfig(llmDeps, childBuiltInContext as unknown as Record<string, unknown>)
+        const childStreamFn: typeof streamLlmCompletion = async (model, context, options) => {
+          if (model.provider === 'xmcl' && llmDeps.resolveXmclAuth) {
+            const fresh = await resolveLlmClientConfig(llmDeps, childBuiltInContext as unknown as Record<string, unknown>)
+            return baseStreamFn(fresh.model, context, {
+              ...options,
+              apiKey: fresh.apiKey,
+              onPayload: fresh.onPayload ?? options?.onPayload,
+            })
+          }
+          return baseStreamFn(model, context, options)
+        }
+
+        const childGuard = createAgentToolFailureGuard(childTools)
+        let childTurns = 0
+        let childToolCalls = 0
+        let latestPresentation: AgentToolPresentation | undefined
+
+        const childResult = await runAgentLoop({
+          model: childConfig.model,
+          systemPrompt: childSystemPrompt,
+          messages: [],
+          prompt: subInput.task,
+          tools: childTools,
+          maxTurns: Math.max(2, Math.min(24, Math.round(subInput.maxTurns ?? 14))),
+          signal: subSignal ?? controller.signal,
+          streamFn: childStreamFn,
+          streamOptions: {
+            apiKey: childConfig.apiKey,
+            fetch: this.deps.fetch,
+            onPayload: childConfig.onPayload,
+          },
+          beforeToolCall: childGuard.beforeToolCall,
+          afterToolCall: childGuard.afterToolCall,
+          onEvent: async (childEvent) => {
+            if (childEvent.type === 'message_start' && childEvent.message.role === 'assistant') {
+              childGuard.beginToolBatch()
+              childTurns += 1
+            } else if (childEvent.type === 'tool_execution_start') {
+              childToolCalls += 1
+            } else if (childEvent.type === 'message_end' && childEvent.message.role === 'toolResult') {
+              if (childEvent.message.presentation) {
+                latestPresentation = childEvent.message.presentation as AgentToolPresentation
+              }
+            }
+          },
+        })
+
+        const summary = childResult.lastAssistantMessage
+          ? contentText(childResult.lastAssistantMessage.content).trim()
+          : ''
+        return {
+          summary: summary || 'Subagent finished without a text summary.',
+          presentation: latestPresentation,
+          turns: childTurns,
+          toolCalls: childToolCalls,
+          truncated: childResult.lastAssistantMessage?.stopReason === 'length',
+        }
+      }
+
+      const tools = createMainAgentTools({
+        key,
+        instancePath: activeInstancePath,
+        controlDeps,
+        documents: this.deps.documents,
+        artifacts: this.deps.artifacts,
+        rendererBridge: this.deps.rendererBridge,
+        confirm,
+        readonly: request.readonly,
+        emitBubble: key.agentId === 'launcher' ? emitBubble : undefined,
+        runSubagent: key.agentId === 'launcher' ? runSubagent : undefined,
+      })
 
       const systemPrompt = buildAgentSystemPrompt({
         role: agentIdToPromptRole(key.agentId),
@@ -246,15 +399,6 @@ export class AgentRunManager {
         sessionContext,
       }
 
-      const llmDeps: ExecuteOneShotToolCallDeps = {
-        resolveProvider: this.deps.resolveProvider,
-        resolveXmclAuth: this.deps.resolveXmclAuth,
-        builtinOrigin,
-        providerOverride: request.upstreamProvider,
-        fetch: this.deps.fetch,
-        signal: controller.signal,
-      }
-
       const clientConfig = await resolveLlmClientConfig(llmDeps, builtInContext as unknown as Record<string, unknown>)
       providerId = clientConfig.model.provider
       modelId = clientConfig.model.id
@@ -265,6 +409,8 @@ export class AgentRunManager {
         ? (storedContext.passiveContext as AgentPassiveContext)
         : undefined
       const currentPassive: AgentPassiveContext = {
+        instancePath: activeInstancePath,
+        instanceName: activeInstanceName,
         userId: request.userId,
         page: request.page,
       }
@@ -331,7 +477,6 @@ export class AgentRunManager {
       const persistedNewMessages: AgentMessage[] = []
       let streamedTextSoFar = ''
 
-      const baseStreamFn = this.deps.streamFn ?? streamLlmCompletion
       // Refresh per-request DPoP / XMCL session authorization headers on every LLM turn
       // so single-use DPoP proofs are never replayed across multi-turn tool-calling runs.
       const streamFn: typeof streamLlmCompletion = async (model, context, options) => {
@@ -435,6 +580,38 @@ export class AgentRunManager {
         emit({ type: 'error', error: errMsg, state: 'failed' })
         emit({ type: 'state', state: 'failed' })
       } else {
+        // Always emit a concise final reply bubble for the personal launcher agent when it finishes
+        // (UI suppresses bubbles automatically when the full chat dialog is open).
+        if (key.agentId === 'launcher' && !emittedBubbleInRun && loopResult.lastAssistantMessage) {
+          const finalRaw = contentText(loopResult.lastAssistantMessage.content)
+            .replace(/```[\s\S]*?```/g, '')
+            .replace(/[#*_`>[\]]+/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+          if (finalRaw) {
+            const snippet = finalRaw.length > 160 ? `${finalRaw.slice(0, 157).trimEnd()}…` : finalRaw
+            // Attach latest rendered preview thumbnail if one was produced in this run
+            let imageSrc: string | undefined
+            for (let i = persistedNewMessages.length - 1; i >= 0; i--) {
+              const pres = persistedNewMessages[i]?.presentation
+              if (pres?.type === 'image-preview' && pres.images[0]?.src) {
+                imageSrc = pres.images[0].src
+                break
+              }
+            }
+            emit({
+              type: 'bubble',
+              bubble: {
+                id: randomUUID(),
+                text: snippet,
+                tone: 'chat',
+                ...(imageSrc ? { imageSrc } : {}),
+                durationMs: 9000,
+                timestamp: Date.now(),
+              },
+            })
+          }
+        }
         outcome = 'completed'
         emit({ type: 'state', state: 'completed' })
         emit({ type: 'complete', state: 'completed' })

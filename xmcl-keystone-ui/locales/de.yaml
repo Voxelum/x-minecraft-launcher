@@ -1490,6 +1490,9 @@ neoForgedVersion:
 news:
   name: Nachrichten
   readMore: Weitere Informationen
+  sourceAll: Alle
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL-Blog
 optifineVersion:
   disable: Ausschalten Optifine
   empty: Optifine unterstützt Minecraft nicht {version}
@@ -1920,6 +1923,41 @@ serverStatus:
   refuse: Der Server wurde abgelehnt!
   timeout: Es ist Zeit, sich mit dem Server zu verbinden!
 agent:
+  bubbleQuickReply: "Antworten"
+  bubbleQuickReplyPlaceholder: "Schnellantwort… (Enter zum Senden, Esc zum Schließen)"
+  bubbleQuickReplySend: "Antwort senden"
+  bubbleReply: "Chat öffnen"
+  createSkinTitle: "Skin mit KI gestalten"
+  createSkinDesc: "Beschreibe deinen Stil oder bearbeite deinen aktuellen Skin – unterstützt Classic (4px) & Slim (3px) mit 3D-Ebenen."
+  createSkinCta: "Mit KI gestalten"
+  createSkinPrompt: "Hilf mir, einen eigenen Minecraft-Skin zu gestalten. Frag mich nach Thema, Armmodell (Classic oder Slim), Farben und Outfit-Details."
+  createSkinChipNew: "Neuer Skin"
+  createSkinChipRemix: "Aktuellen Skin anpassen"
+  createSkinRemixPrompt: "Lade meinen aktuellen Minecraft-Skin, damit wir auf einer neuen Ebene Kleidung oder Accessoires hinzufügen können."
+  createBlueprintTitle: "Blaupause mit KI bauen"
+  createBlueprintDesc: "Beschreibe ein Haus, einen Turm oder eine Szene – die KI erstellt eine 3D-Voxel-Blaupause zum Exportieren."
+  createBlueprintCta: "Mit KI erstellen"
+  createBlueprintPrompt: "Hilf mir, eine Minecraft-Voxel-Blaupause zu bauen. Frag mich nach Gebäudetyp, Stil und Größe."
+  createBlueprintChipHouse: "Gemütliches Haus"
+  createBlueprintHousePrompt: "Baue eine gemütliche mittelalterliche Fachwerk-und-Stein-Hütte als Blaupause mit Satteldach, Laternen-Veranda und Einrichtung."
+  createBlueprintChipTower: "Wachturm"
+  createBlueprintTowerPrompt: "Baue einen mittelalterlichen Stein-Wachturm als Blaupause mit Wendeltreppe, Zinnen und leuchtenden Laternen."
+  createResourcePackTitle: "Modelle & Texturen mit KI erstellen"
+  createResourcePackDesc: "Gestalte eigene 3D-Blöcke, Items oder Texturen und exportiere sie direkt als aktiviertes Ressourcenpaket."
+  createResourcePackCta: "Mit KI erstellen"
+  createResourcePackPrompt: "Hilf mir, ein Minecraft-Ressourcenpaket mit 3D-Modellen oder Pixel-Texturen zu erstellen. Frag mich, was ich gestalten möchte."
+  createResourcePackChipModel: "Eigenes 3D-Item"
+  createResourcePackModelPrompt: "Hilf mir, ein eigenes 3D-Minecraft-Item oder Blockmodell zu gestalten und als Ressourcenpaket zu exportieren."
+  createResourcePackChipRetexture: "Vanilla umtexturieren"
+  createResourcePackRetexturePrompt: "Hilf mir, einen bestehenden Vanilla-Block oder ein Item anzusehen und für ein neues Ressourcenpaket umzutexturieren."
+  createDatapackTitle: "Datenpakete & Strukturen mit KI erstellen"
+  createDatapackDesc: "Erstelle eigene Items, interaktive Blöcke oder Weltstrukturen und aktiviere sie direkt in deiner Welt."
+  createDatapackCta: "Mit KI erstellen"
+  createDatapackPrompt: "Hilf mir, ein Minecraft-Datenpaket oder eine Weltstruktur für meinen Spielstand zu erstellen. Frag mich nach meinen Wünschen."
+  createDatapackChipItem: "Eigenes Item & Rezept"
+  createDatapackItemPrompt: "Hilf mir, ein Datenpaket mit einem eigenen 3D-Item und Crafting-Rezept für meine Welt zu erstellen."
+  createDatapackChipStructure: "Weltstruktur"
+  createDatapackStructurePrompt: "Hilf mir, eine Bauwerk-Blaupause zu erstellen und sie als natürlich generierende Struktur in ein Datenpaket zu verpacken."
   accessRequiredHint: Hol dir ein XMCL-Abonnement oder richte deinen eigenen KI-Anbieter in den Einstellungen ein.
   subscribeXmcl: XMCL abonnieren
   notConfiguredHint: Legen Sie einen API-Schlüssel, ein Modell und einen OpenAI-kompatiblen Endpunkt unter Einstellungen → Allgemein → KI-Agent fest. Verwenden Sie zum Beispiel OpenAI oder ein Claude-kompatibles Gateway.
@@ -1959,6 +1997,10 @@ agent:
     resourcepack: Ressourcenpaket
     shader: Shader-Paket
   marketResultCount: '{count} Ergebnisse'
+  preview3dBlock: "Block"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. Pers."
+  preview3dFirstPerson: "1. Pers."
   passiveGameStarted: Spiel gestartet
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Mod-Kompatibilitätsbericht

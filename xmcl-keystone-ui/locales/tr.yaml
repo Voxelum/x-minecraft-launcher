@@ -1418,6 +1418,9 @@ neoForgedVersion:
 news:
   name: Haberler
   readMore: Devamını Oku
+  sourceAll: Tümü
+  sourceMinecraft: Minecraft
+  sourceXmcl: XMCL Blogu
 optifineVersion:
   disable: Optifine'ı Devre Dışı Bırak
   empty: Optifine Minecraft {version} sürümünü desteklemiyor
@@ -2736,6 +2739,45 @@ migrateMinecraft:
 reinstall:
   name: '{version} yeniden kur'
 agent:
+  bubbleQuickReply: "Yanıtla"
+  bubbleQuickReplyPlaceholder: "Hızlı yanıt… (Gönder: Enter, Kapat: Esc)"
+  bubbleQuickReplySend: "Yanıtı gönder"
+  bubbleReply: "Sohbeti aç"
+  createSkinTitle: "Yapay Zeka ile dış görünüm tasarla"
+  createSkinDesc: "İstediğin tarzı anlat veya mevcut görünümünü düzenle — 3B katmanlı Classic (4px) ve Slim (3px) destekli."
+  createSkinCta: "YZ ile tasarla"
+  createSkinPrompt: "Bana özel bir Minecraft oyuncu dış görünümü tasarla. Önce tema, kol modeli (Classic veya Slim), renkler ve kıyafet detaylarını sor."
+  createSkinChipNew: "Yeni görünüm"
+  createSkinChipRemix: "Görünümümü düzenle"
+  createSkinRemixPrompt: "Mevcut Minecraft dış görünümümü yükle, ayrı bir katmanda birlikte yeni kıyafet veya aksesuarlar ekleyelim."
+  createBlueprintTitle: "Yapay Zeka ile şema oluştur"
+  createBlueprintDesc: "Bir ev, kule veya sahne tarif et; YZ önizlenebilir ve dışa aktarılabilir 3B voksel şeması oluştursun."
+  createBlueprintCta: "YZ ile oluştur"
+  createBlueprintPrompt: "Bana özel bir Minecraft voksel yapı şeması oluştur. Önce nasıl bir yapı, tarz ve boyut istediğimi sor."
+  createBlueprintChipHouse: "Sıcak kulübe"
+  createBlueprintHousePrompt: "Eğimli çatılı, fenerli verandalı ve iç mobilyalı sıcak bir ortaçağ ahşap-taş kulübe şeması oluştur."
+  createBlueprintChipTower: "Gözetleme kulesi"
+  createBlueprintTowerPrompt: "Sarmal merdivenli, mazgallı ve parlayan fenerli bir ortaçağ taş gözetleme kulesi şeması oluştur."
+  createResourcePackTitle: "YZ ile model ve doku oluştur"
+  createResourcePackDesc: "Özel 3B bloklar, eşyalar veya yeni dokular tasarla ve etkin kaynak paketi olarak doğrudan dışa aktar."
+  createResourcePackCta: "YZ ile oluştur"
+  createResourcePackPrompt: "3B modeller veya piksel dokular içeren özel bir Minecraft kaynak paketi oluşturmama yardım et. Ne tasarlamak istediğimi sor."
+  createResourcePackChipModel: "Özel 3B eşya"
+  createResourcePackModelPrompt: "Özel bir 3B Minecraft eşya veya blok modeli tasarlayıp bu örnek için kaynak paketi olarak dışa aktar."
+  createResourcePackChipRetexture: "Vanilla yeniden doku"
+  createResourcePackRetexturePrompt: "Mevcut bir vanilla Minecraft bloğunu veya eşyasını inceleyip yeni bir kaynak paketinde yeniden dokulamama yardım et."
+  createDatapackTitle: "YZ ile veri paketi ve yapılar oluştur"
+  createDatapackDesc: "Özel eşyalar, etkileşimli bloklar veya dünyada doğal oluşan yapılar üretip kayıtlı dünyanda etkinleştir."
+  createDatapackCta: "YZ ile oluştur"
+  createDatapackPrompt: "Dünyam için özel bir Minecraft veri paketi veya yapı oluşturmama yardım et. Hangi özelliği veya yapıyı istediğimi sor."
+  createDatapackChipItem: "Özel eşya ve tarif"
+  createDatapackItemPrompt: "Dünyam için özel 3B modelli bir eşya ve üretim tarifi içeren veri paketi oluştur."
+  createDatapackChipStructure: "Doğal yapı"
+  createDatapackStructurePrompt: "Bir yapı şeması oluştur ve dünyamda doğal olarak oluşan bir veri paketi yapısı haline getir."
+  preview3dBlock: "Blok"
+  preview3dGui: "GUI"
+  preview3dThirdPerson: "3. Şahıs"
+  preview3dFirstPerson: "1. Şahıs"
   accessRequiredHint: Yerleşik temsilciyi kullanmak için XMCL’ye abone olun veya ayarlarda kendi yapay zeka sağlayıcınızı yapılandırın.
   subscribeXmcl: XMCL’ye abone ol
   callingTool: '{name} çağrılıyor…'

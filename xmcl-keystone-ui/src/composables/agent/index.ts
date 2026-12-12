@@ -1,20 +1,23 @@
 import {
   AgentServiceKey,
+  PERSONAL_AGENT_SCOPE,
   type AgentMessage,
   type AgentRunEvent,
   type BuiltinAgentUpstreamProvider,
 } from '@xmcl/runtime-api'
 import type { InjectionKey, Ref } from 'vue'
-import { watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { kInstances } from '../instances'
 import { useService } from '../service'
 import { kUserContext } from '../user'
 import { injection } from '@/util/inject'
+import { pushAgentBubble, clearAgentBubbles } from './bubbles'
 import { useLocalAgent, type AgentContextUsage } from './local'
-import { useAgentChatStatus } from '../agentChat'
+import { useAgentSettings } from './settings'
+import { useAgentChatOpen, useAgentChatStatus } from '../agentChat'
 import { migrateLegacyLauncherConversations } from './migration'
 
+export * from './bubbles'
 export * from './local'
 export * from './ui'
 export * from './cssAgent'
@@ -40,15 +43,26 @@ export function useAgent(): AgentSession {
   const { selectedInstance } = injection(kInstances)
   const { userProfile } = injection(kUserContext)
   const service = useService(AgentServiceKey)
+  const chatStatus = useAgentChatStatus()
+
+  // Unified Personal Agent scope: shares one continuous conversation across all
+  // instances and launcher pages while still passing the active instancePath.
   const local = useLocalAgent({
     agentId: 'launcher',
-    getScope: () => selectedInstance.value,
+    getScope: () => PERSONAL_AGENT_SCOPE,
+    getInstancePath: () => selectedInstance.value || undefined,
     getLocale: () => locale.value,
     getUserId: () => userProfile.value?.id || undefined,
     getPage: () => router.currentRoute.value.fullPath,
+    onBubble: (bubble) => {
+      // Only pop bottom-right game speech bubbles when the full chat overlay is closed
+      if (!chatStatus.shown.value) {
+        pushAgentBubble(bubble)
+      }
+    },
   })
 
-  // Defer legacy conversation migration and instance-switch history loading
+  // Defer legacy conversation migration and initial personal history loading
   // until the agent is first activated (chat opened or send/load called).
   let activated = false
   let migrationReady: Promise<void> | undefined
@@ -62,15 +76,11 @@ export function useAgent(): AgentSession {
     return migrationReady
   }
 
-  watch(selectedInstance, (scope) => {
-    if (activated && scope) void ensureActivated().then(() => local.load(scope))
-  })
-
   return {
     ...local,
     loadConversationForCurrentInstance: async () => {
       await ensureActivated()
-      await local.load(selectedInstance.value)
+      await local.load(PERSONAL_AGENT_SCOPE)
     },
     send: async (userInput: string) => {
       await ensureActivated()
@@ -85,6 +95,47 @@ export function useAgent(): AgentSession {
       await local.reset()
     },
   }
+}
+
+export function useAgentBubblePrompt() {
+  const agent = injection(kAgent)
+  const settings = useAgentSettings()
+  const { open: openAgentChat } = useAgentChatOpen()
+
+  async function send(promptText: string) {
+    const text = promptText.trim()
+    if (!text) return
+    await settings.ready
+    if (!agent.available.value) {
+      await settings.refreshStatus().catch(() => undefined)
+    }
+    if (!agent.available.value) {
+      openAgentChat({ prompt: text, kind: 'common' })
+      return
+    }
+    if (agent.running.value) {
+      // Stop the previous in-flight run? Better: open chat only if user wants to see running turn,
+      // or show a brief notice bubble without leaving an unsent prompt in the input box.
+      openAgentChat({ kind: 'common' })
+      return
+    }
+    pushAgentBubble({
+      text,
+      tone: 'user',
+      durationMs: 6500,
+    })
+    try {
+      await agent.send(text)
+    } catch (err) {
+      pushAgentBubble({
+        text: err instanceof Error ? err.message : String(err),
+        tone: 'warning',
+        durationMs: 8000,
+      })
+    }
+  }
+
+  return { send }
 }
 
 export const kAgent: InjectionKey<AgentSession> = Symbol('Agent')
@@ -104,6 +155,8 @@ export function installAgentDevLauncher(session: AgentSession, enabled: Ref<bool
     get provider() { return session.providerOverride.value },
     setProvider: (provider?: BuiltinAgentUpstreamProvider) => { session.providerOverride.value = provider },
     setMessages: (messages: AgentMessage[]) => session.replaceMessages(messages),
+    pushBubble: pushAgentBubble,
+    clearBubbles: clearAgentBubbles,
   }
   // Only expose the debug surface while developer mode is on; the whole agent
   // feature is developer-mode gated, so it is never present on a default install.

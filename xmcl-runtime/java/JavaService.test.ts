@@ -783,3 +783,20 @@ describe('JavaService discovery', () => {
     expect(() => state.instanceEdit({ java: old })).not.toThrow()
   })
 })
+
+describe('JavaService.setJavaSettings', () => {
+  it('clears the prepend command and JVM options of a Java profile', async () => {
+    const state = new JavaState()
+    state.all = [{
+      path: '/java/bin/java', version: '17.0.2', majorVersion: 17, valid: true,
+      prependCommand: 'prime-run', vmOptions: ['-Xmx4G'],
+    }]
+    const app = { appDataPath: '/settings', registry: { get: vi.fn().mockResolvedValue(undefined) }, registryDisposer: vi.fn() }
+    const service = new JavaService(app as never, { registerStatic: () => state } as never, (() => '/jre') as never)
+
+    await service.setJavaSettings('/java/bin/java', undefined, undefined)
+
+    expect(state.all[0].prependCommand).toBe('')
+    expect(state.all[0].vmOptions).toEqual([])
+  })
+})

@@ -7,6 +7,7 @@ import {
 } from '@xmcl/runtime-api'
 import type { LauncherPort } from './port'
 import { agentCommands, commandByName, type ControlDeps } from './registry'
+import type { RenderModelPreviewFn } from './studioCommands'
 import { TaskBook } from './tasks'
 
 /**
@@ -20,6 +21,7 @@ export class AgentControlHost {
   constructor(
     readonly port: LauncherPort,
     readonly changesRoot: string,
+    readonly renderModelPreview?: RenderModelPreviewFn,
   ) {}
 
   /** Abort in-flight tasks. Later calls use a fresh signal. */
@@ -52,6 +54,7 @@ export class AgentControlHost {
       changesRoot: this.changesRoot,
       tasks: this.tasks,
       signal: this.abort.signal,
+      renderModelPreview: this.renderModelPreview,
     }
   }
 }

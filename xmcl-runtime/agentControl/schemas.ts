@@ -667,6 +667,556 @@ export const modUpdateCheckSchema = toolObject('mod_update_check', {
       .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
 })
 
+const vec3Schema = z.tuple([z.number(), z.number(), z.number()])
+const faceDirSchema = z.enum(['down', 'up', 'north', 'south', 'east', 'west'])
+const modelFaceSchema = z.object({
+  uv: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+  texture: z.string().min(1),
+  cullface: faceDirSchema.optional(),
+  rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).optional(),
+  tintindex: z.number().int().optional(),
+})
+const modelRotationSchema = z.object({
+  origin: vec3Schema,
+  axis: z.enum(['x', 'y', 'z']),
+  angle: z.number().min(-45).max(45),
+  rescale: z.boolean().optional(),
+})
+const displaySlotSchema = z.enum([
+  'thirdperson_righthand',
+  'thirdperson_lefthand',
+  'firstperson_righthand',
+  'firstperson_lefthand',
+  'gui',
+  'head',
+  'ground',
+  'fixed',
+])
+const displayTransformSchema = z.object({
+  rotation: vec3Schema.optional(),
+  translation: vec3Schema.optional(),
+  scale: vec3Schema.optional(),
+})
+
+export const mcAssetsSearchSchema = toolObject('mc_assets_search', {
+  instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+  query: z.string().optional().describe('Substring filter matching resource id or asset path (e.g. "diamond_sword", "oak", "lantern").'),
+  namespace: z.string().optional().describe('Filter by namespace (e.g. "minecraft" or a mod id like "create").'),
+  category: z.enum(['all', 'texture', 'model', 'blockstate', 'item', 'lang', 'data']).optional().describe('Asset category filter. Defaults to "all".'),
+  limit: z.number().int().min(1).max(200).optional().describe('Maximum entries to return (default 50, max 200).'),
+})
+
+export const mcAssetsReadSchema = toolObject('mc_assets_read', {
+  instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+  assetPath: z.string().optional().describe('Archive-relative path starting with "assets/" or "data/", e.g. "assets/minecraft/models/block/lantern.json".'),
+  id: z.string().optional().describe('Namespaced resource id, e.g. "minecraft:block/lantern" or "minecraft:item/diamond_sword".'),
+  category: z.enum(['texture', 'model', 'blockstate', 'item', 'lang', 'data']).optional().describe('Category when using `id`. Defaults to "model".'),
+  includePixelGrid: z.boolean().optional().describe('When reading a PNG texture, also return an ASCII symbol grid + color palette for exact pixel inspection.'),
+})
+
+export const modelProjectSchema = toolObject('model_project', {
+  action: z.enum(['create', 'list', 'inspect', 'import_asset', 'delete', 'undo', 'redo']).describe('Project lifecycle action.'),
+  id: z.string().min(1).optional().describe('Project identifier (required for all actions except list).'),
+  instanceId: instanceIdSchema.optional().describe('Instance id (used by import_asset to locate vanilla/mod/resourcepack models and textures).'),
+  namespace: z.string().optional().describe('Minecraft asset namespace, e.g. "custom". Defaults to "custom".'),
+  modelPath: z.string().optional().describe('Resource path under models/, e.g. "item/cyber_sword" or "block/lantern".'),
+  description: z.string().optional().describe('Short description of the model.'),
+  displayPreset: z.enum(['block', 'item_generated', 'item_handheld', 'item_sword', 'head_hat']).optional().describe('Optional standard Minecraft display transform preset.'),
+  textureSize: z.number().int().min(0).max(512).optional().describe('Initial blank texture resolution (default 16; pass 0 for no blank texture).'),
+  assetId: z.string().optional().describe('For import_asset: namespaced model id (e.g. "minecraft:block/lantern") or explicit assetPath.'),
+  overwrite: z.boolean().optional().describe('Allow overwriting an existing project with the same id.'),
+})
+
+const modelEditOpSchema = z.discriminatedUnion('op', [
+  z.object({
+    op: z.literal('add_elements'),
+    elements: z.array(z.object({
+      name: z.string().optional(),
+      group: z.string().optional(),
+      from: vec3Schema,
+      to: vec3Schema,
+      rotation: modelRotationSchema.optional(),
+      shade: z.boolean().optional(),
+      light_emission: z.number().int().min(0).max(15).optional(),
+      texture: z.string().optional(),
+      faces: z.record(faceDirSchema, modelFaceSchema).optional(),
+    })).min(1),
+  }),
+  z.object({
+    op: z.literal('update_element'),
+    target: z.union([z.string(), z.number().int().nonnegative()]),
+    patch: z.object({
+      name: z.string().optional(),
+      group: z.string().optional(),
+      from: vec3Schema.optional(),
+      to: vec3Schema.optional(),
+      rotation: modelRotationSchema.nullable().optional(),
+      shade: z.boolean().optional(),
+      light_emission: z.number().int().min(0).max(15).optional(),
+      faces: z.record(faceDirSchema, modelFaceSchema.nullable()).optional(),
+    }),
+  }),
+  z.object({
+    op: z.literal('remove_elements'),
+    targets: z.array(z.union([z.string(), z.number().int().nonnegative()])).min(1),
+  }),
+  z.object({
+    op: z.literal('translate'),
+    target: z.string().optional(),
+    delta: vec3Schema,
+  }),
+  z.object({
+    op: z.literal('scale'),
+    target: z.string().optional(),
+    factor: z.union([z.number(), vec3Schema]),
+    origin: vec3Schema.optional(),
+  }),
+  z.object({
+    op: z.literal('mirror'),
+    target: z.string().optional(),
+    axis: z.enum(['x', 'y', 'z']),
+    plane: z.number().optional(),
+    duplicate: z.boolean().optional(),
+    newGroup: z.string().optional(),
+    nameSuffix: z.string().optional(),
+  }),
+  z.object({
+    op: z.literal('set_textures'),
+    textures: z.record(z.string(), z.string().nullable()),
+  }),
+  z.object({
+    op: z.literal('set_display'),
+    preset: z.enum(['block', 'item_generated', 'item_handheld', 'item_sword', 'head_hat']).optional(),
+    slots: z.record(displaySlotSchema, displayTransformSchema.nullable()).optional(),
+  }),
+  z.object({
+    op: z.literal('set_meta'),
+    parent: z.string().nullable().optional(),
+    ambientocclusion: z.boolean().optional(),
+    gui_light: z.enum(['front', 'side']).nullable().optional(),
+  }),
+])
+
+export const modelEditSchema = toolObject('model_edit', {
+  id: z.string().min(1).describe('Model project id.'),
+  ops: z.array(modelEditOpSchema).min(1).describe('Ordered list of atomic edit operations on the native Minecraft Java model.'),
+  autoPackUv: z.object({
+    textureKey: z.string().optional(),
+    pixelsPerBlock: z.number().int().min(4).max(64).optional(),
+    padding: z.number().int().min(0).max(4).optional(),
+    resizeTexture: z.boolean().optional(),
+    fillBackground: z.string().optional(),
+  }).optional().describe('Optionally auto-pack all faces into a clean pixel-aligned UV atlas after applying ops.'),
+})
+
+const pixelOpSchema = z.discriminatedUnion('op', [
+  z.object({ op: z.literal('fill'), color: z.string(), x: z.number().int().optional(), y: z.number().int().optional(), width: z.number().int().optional(), height: z.number().int().optional(), blend: z.boolean().optional() }),
+  z.object({ op: z.literal('rect_outline'), color: z.string(), x: z.number().int(), y: z.number().int(), width: z.number().int().positive(), height: z.number().int().positive(), thickness: z.number().int().positive().optional(), blend: z.boolean().optional() }),
+  z.object({ op: z.literal('line'), color: z.string(), x0: z.number(), y0: z.number(), x1: z.number(), y1: z.number(), blend: z.boolean().optional() }),
+  z.object({ op: z.literal('gradient'), from: z.string(), to: z.string(), direction: z.enum(['horizontal', 'vertical', 'diagonal']), x: z.number().int().optional(), y: z.number().int().optional(), width: z.number().int().optional(), height: z.number().int().optional(), blend: z.boolean().optional() }),
+  z.object({ op: z.literal('noise'), amount: z.number(), seed: z.number().int().optional(), x: z.number().int().optional(), y: z.number().int().optional(), width: z.number().int().optional(), height: z.number().int().optional(), monochrome: z.boolean().optional() }),
+  z.object({ op: z.literal('hsv_shift'), hue: z.number().optional(), saturation: z.number().optional(), value: z.number().optional(), x: z.number().int().optional(), y: z.number().int().optional(), width: z.number().int().optional(), height: z.number().int().optional() }),
+  z.object({ op: z.literal('replace_color'), from: z.string(), to: z.string(), tolerance: z.number().optional(), x: z.number().int().optional(), y: z.number().int().optional(), width: z.number().int().optional(), height: z.number().int().optional() }),
+  z.object({ op: z.literal('mirror'), axis: z.enum(['x', 'y']), x: z.number().int().optional(), y: z.number().int().optional(), width: z.number().int().optional(), height: z.number().int().optional() }),
+  z.object({
+    op: z.literal('grid'),
+    palette: z.record(z.string(), z.string()),
+    rows: z.array(z.string()),
+    x: z.number().int().optional(),
+    y: z.number().int().optional(),
+    blend: z.boolean().optional(),
+    fitToClip: z.boolean().optional(),
+  }),
+])
+
+export const modelTextureSchema = toolObject('model_texture', {
+  id: z.string().min(1).describe('Model project id.'),
+  instanceId: instanceIdSchema.optional().describe('Instance id (only needed when importing a base texture via importAsset).'),
+  texture: z.string().optional().describe('Target texture variable (e.g. "#0") or resource id (e.g. "custom:item/sword"). Defaults to "#0".'),
+  create: z.object({
+    width: z.number().int().min(1).max(512),
+    height: z.number().int().min(1).max(512),
+    fill: z.string().optional(),
+  }).optional().describe('Initialize or replace the texture with a blank/filled canvas.'),
+  importAsset: z.string().optional().describe('Import a vanilla/mod/resourcepack texture as the starting canvas (e.g. "minecraft:item/diamond_sword").'),
+  faceTarget: z.object({
+    element: z.union([z.string(), z.number().int().nonnegative()]),
+    face: faceDirSchema,
+  }).optional().describe('Bind drawing coordinates directly to a single element face UV pixel rect.'),
+  paintFaces: z.array(z.object({
+    target: z.union([z.string().min(1), z.number().int().nonnegative()]).describe('Element name, 0-based index, "group:<name>" (paints every element in that group), or "*" for all elements.'),
+    faces: z.array(z.union([faceDirSchema, z.literal('sides'), z.literal('all')])).min(1).optional().describe('Face directions to paint (default all 6 faces; "sides" = north/south/east/west).'),
+    grid: z.object({
+      palette: z.record(z.string(), z.string()),
+      rows: z.array(z.string()).min(1),
+      x: z.number().int().optional(),
+      y: z.number().int().optional(),
+      blend: z.boolean().optional(),
+      fitToClip: z.boolean().optional(),
+    }).optional(),
+    ops: z.array(pixelOpSchema).optional(),
+  })).min(1).optional().describe('RECOMMENDED: Batch-paint multiple elements, groups (e.g. "group:frame"), or faces in ONE call! Automatically resolves each face UV pixel rect so you never have to calculate atlas offsets manually.'),
+  grid: z.object({
+    palette: z.record(z.string(), z.string()).describe('Symbol-to-color map, e.g. {".": "transparent", " ": "keep", "#": "#2b2d42", "c": "#00e5ff"}.'),
+    rows: z.array(z.string()).min(1).describe('Rows of ASCII/ANSI pixel symbols.'),
+    x: z.number().int().optional(),
+    y: z.number().int().optional(),
+    blend: z.boolean().optional(),
+    fitToClip: z.boolean().optional(),
+  }).optional().describe('Paint pixel art using an LLM-friendly symbol grid + color palette.'),
+  ops: z.array(pixelOpSchema).optional().describe('Procedural pixel operations (fill, line, rect_outline, gradient, noise, hsv_shift, replace_color, mirror, grid).'),
+  inspectGrid: z.boolean().optional().describe('Return the resulting pixel art as a symbol grid + color palette.'),
+})
+
+export const modelRenderSchema = toolObject('model_render', {
+  id: z.string().min(1).describe('Model project id.'),
+  mode: z.enum(['sheet', 'display', 'uv_map', 'single']).optional().describe('Render mode: "sheet" (2x2 multi-angle 3D inspection, default), "display" (GUI/handheld/ground), "uv_map" (upscaled texture + UV overlay), or "single".'),
+  view: z.enum(['iso_ne', 'iso_sw', 'iso_nw', 'iso_se', 'front', 'back', 'left', 'right', 'top', 'bottom', 'gui']).optional().describe('Camera preset when mode is "single".'),
+  size: z.number().int().min(128).max(1024).optional().describe('Output image width/height in pixels (default 512).'),
+  showGrid: z.boolean().optional().describe('Draw Minecraft 16x16 block reference grid and axes (default true).'),
+})
+
+export const modelExportSchema = toolObject('model_export', {
+  id: z.string().min(1).describe('Model project id.'),
+  instanceId: instanceIdSchema.optional().describe('Target Minecraft instance id. Omit to use the active instance.'),
+  packName: z.string().optional().describe('Folder name inside <instance>/resourcepacks/. Defaults to "xmcl-<id>".'),
+  packDescription: z.string().optional().describe('pack.mcmeta description.'),
+  itemDefinitionId: z.string().optional().describe('Optional MC 1.21.4+ item model definition target (e.g. "custom:cyber_sword" or "minecraft:diamond_sword").'),
+  enablePack: z.boolean().optional().describe('When true, also enable the exported resource pack in the instance options.txt.'),
+  keepElementNames: z.boolean().optional().describe('Preserve element name fields in exported JSON.'),
+})
+
+const blockChoiceSchema = z.union([
+  z.string().min(1),
+  z.array(z.object({ block: z.string().min(1), weight: z.number().positive() })).min(1),
+])
+
+const regionBoxSchema = z.object({
+  x1: z.number().int(),
+  y1: z.number().int(),
+  z1: z.number().int(),
+  x2: z.number().int(),
+  y2: z.number().int(),
+  z2: z.number().int(),
+})
+
+export const blueprintProjectSchema = toolObject('blueprint_project', {
+  action: z.enum(['create', 'list', 'inspect', 'slice', 'import_file', 'delete', 'undo', 'redo']).describe('Blueprint project action.'),
+  id: z.string().min(1).optional().describe('Blueprint project id (required for all actions except list).'),
+  instanceId: instanceIdSchema.optional().describe('Instance id (used by import_file to resolve files under schematics/).'),
+  size: z.object({
+    x: z.number().int().min(1).max(256),
+    y: z.number().int().min(1).max(256),
+    z: z.number().int().min(1).max(256),
+  }).optional().describe('For create: bounding box dimensions in blocks (voxels).'),
+  name: z.string().optional().describe('Display name inside blueprint metadata.'),
+  description: z.string().optional().describe('Short description.'),
+  fileName: z.string().optional().describe('For import_file: filename inside <instance>/schematics/ or relative path inside the instance (e.g. "castle.litematic" or "saves/MyWorld/generated/minecraft/structures/house.nbt").'),
+  y: z.number().int().nonnegative().optional().describe('For slice: horizontal Y layer index to inspect as ASCII grid.'),
+  region: z.object({
+    x1: z.number().int().optional(),
+    z1: z.number().int().optional(),
+    x2: z.number().int().optional(),
+    z2: z.number().int().optional(),
+  }).optional().describe('Optional XZ crop bounds for slice inspection.'),
+  overwrite: z.boolean().optional().describe('Allow overwriting an existing project with the same id.'),
+})
+
+const blueprintEditOpSchema = z.discriminatedUnion('op', [
+  z.object({ op: z.literal('set'), x: z.number().int(), y: z.number().int(), z: z.number().int(), block: blockChoiceSchema }),
+  z.object({
+    op: z.literal('fill'),
+    x1: z.number().int(), y1: z.number().int(), z1: z.number().int(),
+    x2: z.number().int(), y2: z.number().int(), z2: z.number().int(),
+    block: blockChoiceSchema,
+    mode: z.enum(['solid', 'hollow', 'walls', 'outline', 'keep', 'replace']).optional(),
+    replaceFilter: z.string().optional(),
+  }),
+  z.object({
+    op: z.literal('line'),
+    x1: z.number(), y1: z.number(), z1: z.number(),
+    x2: z.number(), y2: z.number(), z2: z.number(),
+    block: blockChoiceSchema,
+    thickness: z.number().int().min(1).max(9).optional(),
+  }),
+  z.object({
+    op: z.literal('cylinder'),
+    cx: z.number(), y0: z.number().int(), cz: z.number(),
+    radius: z.number().positive(),
+    height: z.number().int().positive(),
+    block: blockChoiceSchema,
+    hollow: z.boolean().optional(),
+  }),
+  z.object({
+    op: z.literal('sphere'),
+    cx: z.number(), cy: z.number(), cz: z.number(),
+    radius: z.number().positive(),
+    block: blockChoiceSchema,
+    hollow: z.boolean().optional(),
+    dome: z.boolean().optional(),
+  }),
+  z.object({
+    op: z.literal('gable_roof'),
+    x1: z.number().int(), baseY: z.number().int(), z1: z.number().int(),
+    x2: z.number().int(), z2: z.number().int(),
+    stairs: z.string().min(1),
+    ridgeBlock: blockChoiceSchema.optional(),
+    gableWall: blockChoiceSchema.optional(),
+    ridgeAxis: z.enum(['x', 'z']).optional(),
+  }),
+  z.object({
+    op: z.literal('layer_grid'),
+    y: z.number().int(),
+    palette: z.record(z.string(), z.union([blockChoiceSchema, z.literal('keep')])),
+    rows: z.array(z.string()).min(1),
+    originX: z.number().int().optional(),
+    originZ: z.number().int().optional(),
+  }),
+  z.object({
+    op: z.literal('replace'),
+    from: z.string().min(1),
+    to: blockChoiceSchema,
+    region: regionBoxSchema.optional(),
+  }),
+  z.object({
+    op: z.literal('copy_region'),
+    src: regionBoxSchema,
+    dst: z.object({ x: z.number().int(), y: z.number().int(), z: z.number().int() }),
+    rotateY: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]).optional(),
+    mirror: z.enum(['x', 'z']).optional(),
+    skipAir: z.boolean().optional(),
+  }),
+  z.object({
+    op: z.literal('mirror_region'),
+    src: regionBoxSchema,
+    axis: z.enum(['x', 'z']),
+    plane: z.number().optional(),
+    skipAir: z.boolean().optional(),
+  }),
+  z.object({
+    op: z.literal('place_model'),
+    x: z.number(),
+    y: z.number(),
+    z: z.number(),
+    modelId: z.string().min(1).describe('Model Studio project id or Resource Pack item_model id (e.g. "cyber-lantern" or "custom:cyber_lantern").'),
+    rotationY: z.number().optional().describe('Clockwise Y rotation in degrees (e.g. 0, 90, 180, 270).'),
+    scale: z.union([z.number().positive(), z.tuple([z.number().positive(), z.number().positive(), z.number().positive()])]).optional().describe('Optional uniform or [x, y, z] scale multiplier (default 1 = 1 block).'),
+    baseItem: z.string().optional().describe('Carrier vanilla item id for item_display (default "minecraft:paper").'),
+    solid: z.boolean().optional().describe('When true, also places minecraft:barrier at this voxel for collision.'),
+    lightLevel: z.number().int().min(1).max(15).optional().describe('When set (and solid is not true), places minecraft:light[level=N].'),
+  }),
+])
+
+export const blueprintEditSchema = toolObject('blueprint_edit', {
+  id: z.string().min(1).describe('Blueprint project id.'),
+  ops: z.array(blueprintEditOpSchema).min(1).describe('Batch of declarative voxel building operations.'),
+  seed: z.number().int().optional().describe('Deterministic RNG seed for weighted block mixes.'),
+})
+
+export const blueprintRunScriptSchema = toolObject('blueprint_run_script', {
+  id: z.string().min(1).describe('Blueprint project id.'),
+  script: z.string().min(1).describe(
+    'JavaScript body executed inside an isolated Node vm sandbox (no fs/network/require). Pre-bound globals: `b` / `builder` (set, get, isAirAt, fill, line, cylinder, sphere, gableRoof, pagodaRoof, arch, layerGrid, replace, copyRegion, mirrorRegion, setBlockEntity, addEntity, placeModel, random, width, height, depth, size), `size`, `params`, `log`.',
+  ),
+  seed: z.number().int().optional().describe('Deterministic RNG seed (default 1337).'),
+  timeoutMs: z.number().int().min(100).max(10000).optional().describe('Max execution time in ms (default 3000, max 10000).'),
+  params: z.record(z.string(), z.unknown()).optional().describe('Optional read-only parameters exposed as `params` inside the script.'),
+})
+
+export const blueprintRenderSchema = toolObject('blueprint_render', {
+  id: z.string().min(1).describe('Blueprint project id.'),
+  instanceId: instanceIdSchema.optional().describe('Instance id used to resolve vanilla & mod block textures.'),
+  mode: z.enum(['sheet', 'single']).optional().describe('"sheet" renders a 2x2 multi-angle overview (ISO SE, ISO NW, Front, Top); "single" renders one camera preset.'),
+  view: z.enum(['iso_se', 'iso_nw', 'iso_ne', 'iso_sw', 'front', 'back', 'left', 'right', 'top']).optional().describe('Camera preset when mode is "single".'),
+  minY: z.number().int().nonnegative().optional().describe('Optional lower Y bound for cutaway/floor inspection.'),
+  maxY: z.number().int().nonnegative().optional().describe('Optional upper Y bound for cutaway/floor inspection (great for inspecting building interiors).'),
+  size: z.number().int().min(128).max(1024).optional().describe('Output image width/height in pixels (default 512).'),
+  customModels: z.record(z.string(), z.string()).optional().describe('Optional explicit map of block/model id -> Model Studio project id to override or bind custom 3D models in the render (referenced Model Studio projects placed via place_model / b.placeModel() or custom block names are also auto-resolved).'),
+})
+
+export const blueprintExportSchema = toolObject('blueprint_export', {
+  id: z.string().min(1).describe('Blueprint project id.'),
+  instanceId: instanceIdSchema.optional().describe('Target instance id. Omit to use the active instance.'),
+  format: z.enum(['litematic', 'schem', 'structure', 'buildinggadget']).optional().describe('Export format: litematic (.litematic, default), schem (.schem WorldEdit), structure (.nbt vanilla structure), or buildinggadget (.json).'),
+  fileName: z.string().optional().describe('Output base filename (without extension). Defaults to project id.'),
+  saveName: z.string().optional().describe('When format="structure", optionally write directly into saves/<saveName>/generated/<namespace>/structures/<name>.nbt so it can be placed immediately with /place template.'),
+  namespace: z.string().optional().describe('Namespace for structure export (default "custom").'),
+})
+
+const customItemRecipeSchema = z.object({
+  type: z.enum(['shaped', 'shapeless']),
+  pattern: z.array(z.string().min(1).max(3)).min(1).max(3).optional(),
+  key: z.record(z.string().length(1), z.string().min(1)).optional(),
+  ingredients: z.array(z.string().min(1)).min(1).max(9).optional(),
+  count: z.number().int().min(1).max(64).optional(),
+})
+
+export const datapackProjectSchema = toolObject('datapack_project', {
+  action: z.enum(['create', 'list', 'inspect', 'validate', 'delete']).describe('Data pack project lifecycle action.'),
+  id: z.string().min(1).optional().describe('Data pack project id (required for all actions except list).'),
+  instanceId: instanceIdSchema.optional().describe('Instance id (used on create to auto-detect Minecraft version & pack_format).'),
+  namespace: z.string().optional().describe('Minecraft data pack namespace (default "custom").'),
+  minecraftVersion: z.string().optional().describe('Target Minecraft version (e.g. "1.21.4"). Auto-detected from instance when omitted.'),
+  description: z.string().optional().describe('Data pack description for pack.mcmeta.'),
+  overwrite: z.boolean().optional().describe('Overwrite an existing datapack project with the same id.'),
+})
+
+export const datapackFileSchema = toolObject('datapack_file', {
+  action: z.enum(['read', 'write']).describe('Read a single file or batch-write/delete files in a datapack project.'),
+  id: z.string().min(1).describe('Data pack project id.'),
+  path: z.string().min(1).optional().describe('For read: pack-relative file path (e.g. "data/custom/function/tick.mcfunction").'),
+  files: z.record(z.string(), z.string().nullable()).optional().describe('For write: map of pack-relative file path -> UTF-8 content (or null to delete).'),
+})
+
+export const datapackScaffoldSchema = toolObject('datapack_scaffold', {
+  id: z.string().min(1).describe('Data pack project id (must already exist; create with datapack_project first).'),
+  kind: z.enum(['custom_item', 'custom_block', 'worldgen_structure']).describe('Scaffold kind.'),
+  // custom_item & custom_block fields
+  itemId: z.string().min(1).optional().describe('For custom_item: item identifier (e.g. "cyber_sword").'),
+  blockId: z.string().min(1).optional().describe('For custom_block: block identifier (e.g. "neon_lamp").'),
+  displayName: z.string().min(1).optional().describe('In-game display name for the custom item or block.'),
+  nameColor: z.string().optional().describe('Optional Minecraft text color (e.g. "aqua", "gold", "#00e5ff").'),
+  lore: z.array(z.string()).optional().describe('Optional tooltip lore lines.'),
+  baseItem: z.string().optional().describe('For custom_item: carrier vanilla item (default "minecraft:stick", e.g. "minecraft:diamond_sword").'),
+  modelProjectId: z.string().optional().describe('Optional Model Studio project id to link as the 3D item_model automatically.'),
+  itemModel: z.string().optional().describe('Explicit Resource Pack item_model id (e.g. "cyber:cyber_sword"). Auto-inferred if modelProjectId is provided.'),
+  toggleModelProjectId: z.string().optional().describe('For custom_block: optional second Model Studio project id for right-click ON/OFF toggle state.'),
+  toggleItemModel: z.string().optional().describe('For custom_block: explicit alternate item_model id when right-click toggled.'),
+  customModelData: z.number().int().optional().describe('Optional legacy custom_model_data integer (for MC < 1.21.2).'),
+  components: z.record(z.string(), z.unknown()).optional().describe('Optional extra MC 1.20.5+ item components JSON.'),
+  solid: z.boolean().optional().describe('For custom_block: place barrier for full solid collision (default true).'),
+  lightLevel: z.number().int().min(0).max(15).optional().describe('For custom_block when solid=false: emit light via minecraft:light[level=N].'),
+  recipe: customItemRecipeSchema.optional().describe('Optional crafting recipe (shaped or shapeless).'),
+  // worldgen_structure fields
+  blueprintId: z.string().min(1).optional().describe('For worldgen_structure: Blueprint Studio project id to package into the data pack.'),
+  structureName: z.string().min(1).optional().describe('For worldgen_structure: structure resource name (defaults to blueprintId).'),
+  biomes: z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]).optional().describe('Biome tag or biome id list (default "#minecraft:is_overworld").'),
+  spacing: z.number().int().min(2).max(200).optional().describe('Chunk spacing between structures (default 24).'),
+  separation: z.number().int().min(1).max(199).optional().describe('Minimum chunk separation (< spacing, default 8).'),
+  terrainAdaptation: z.enum(['none', 'beard_thin', 'beard_box', 'bury', 'encapsulate']).optional().describe('Jigsaw terrain adaptation mode (default "beard_thin").'),
+})
+
+export const datapackExportSchema = toolObject('datapack_export', {
+  id: z.string().min(1).describe('Data pack project id.'),
+  instanceId: instanceIdSchema.optional().describe('Target Minecraft instance id. Omit to use the active instance.'),
+  packName: z.string().optional().describe('Output folder name inside datapacks/. Defaults to "xmcl-<id>".'),
+  saveName: z.string().optional().describe('World save folder name under <instance>/saves/. If provided, exports to saves/<saveName>/datapacks/<packName> and enables it in level.dat; if omitted, exports to global <instance>/datapacks/<packName>.'),
+  enableInSave: z.boolean().optional().describe('When saveName is set, update level.dat DataPacks.Enabled so it activates immediately (default true).'),
+  linkedModelProjectIds: z.array(z.string().min(1)).optional().describe('Optional Model Studio project ids to export together as a paired Resource Pack in the same step.'),
+  resourcePackName: z.string().optional().describe('Resource pack folder name when exporting paired model projects.'),
+  enableResourcePack: z.boolean().optional().describe('When exporting paired model projects, also enable the Resource Pack in options.txt (default true).'),
+})
+
+const skinBodyPartSchema = z.enum(['head', 'body', 'right_arm', 'left_arm', 'right_leg', 'left_leg'])
+const skinPartLayerSchema = z.enum(['base', 'overlay'])
+const skinFaceSchema = z.enum(['front', 'back', 'left', 'right', 'top', 'bottom'])
+
+export const skinProjectSchema = toolObject('skin_project', {
+  action: z.enum([
+    'create',
+    'list',
+    'inspect',
+    'inspect_part',
+    'set_meta',
+    'import_closet',
+    'import_account',
+    'import_player',
+    'import_file',
+    'list_closet',
+    'undo',
+    'redo',
+    'delete',
+  ]).describe('Player skin project lifecycle action.'),
+  id: z.string().min(1).optional().describe('Skin project id (required for all actions except list and list_closet).'),
+  name: z.string().optional().describe('Human-readable skin display name.'),
+  variant: z.enum(['classic', 'slim']).optional().describe('Minecraft skin arm model: "classic" (Steve 4px arms, default) or "slim" (Alex 3px arms).'),
+  description: z.string().optional().describe('Short description of the skin.'),
+  layers: z.array(z.object({ id: z.string().min(1), name: z.string().optional() })).min(1).optional().describe('For create: optional initial bottom-to-top composite layer stack (defaults to ["base", "clothing", "accessories"]).'),
+  closetSkinId: z.string().min(1).optional().describe('For import_closet: Local Closet skin id from action="list_closet".'),
+  userId: z.string().optional().describe('For import_account: Minecraft account id or username to import current skin from (omit to use first/active account).'),
+  playerName: z.string().min(1).optional().describe('For import_player: Minecraft player username to fetch skin from online (Mojang/Microsoft official, LittleSkin, Ely.by, or a configured Yggdrasil authority).'),
+  authority: z.string().min(1).optional().describe('For import_player: skin lookup authority — "microsoft"/"mojang" (default), "littleskin", "ely.by", or an exact configured Yggdrasil server URL.'),
+  filePath: z.string().optional().describe('For import_file: PNG path relative to the active instance (e.g. "skins/my.png") or absolute PNG path if provided by user.'),
+  instanceId: instanceIdSchema.optional().describe('Instance id for resolving relative filePath in import_file.'),
+  part: skinBodyPartSchema.optional().describe('For inspect_part: body part to inspect as ASCII pixel grid.'),
+  partLayer: skinPartLayerSchema.optional().describe('For inspect_part: "base" (inner skin) or "overlay" (hat/jacket/sleeves/pants 2nd layer).'),
+  face: skinFaceSchema.optional().describe('For inspect_part: face direction on the body part.'),
+  layerId: z.string().optional().describe('For inspect_part: inspect a specific canvas layer (omit to inspect flattened composite).'),
+  overwrite: z.boolean().optional().describe('Allow overwriting an existing skin project with the same id.'),
+})
+
+export const skinLayerSchema = toolObject('skin_layer', {
+  id: z.string().min(1).describe('Skin project id.'),
+  action: z.enum(['add', 'remove', 'update', 'reorder', 'duplicate', 'merge_down', 'flatten']).describe('Composite layer management operation.'),
+  layerId: z.string().optional().describe('Target layer id (required for add/remove/update/duplicate/merge_down).'),
+  newLayerId: z.string().optional().describe('For duplicate: new layer id.'),
+  name: z.string().optional().describe('Layer display name (for add/update/duplicate/flatten).'),
+  visible: z.boolean().optional().describe('For update: toggle layer visibility in composite output.'),
+  opacity: z.number().min(0).max(1).optional().describe('For add/update: layer opacity from 0.0 to 1.0.'),
+  index: z.number().int().nonnegative().optional().describe('For add: optional 0-based insertion stack index (0 = bottom).'),
+  order: z.array(z.string().min(1)).min(1).optional().describe('For reorder: bottom-to-top ordered array of layer ids.'),
+})
+
+export const skinEditSchema = toolObject('skin_edit', {
+  id: z.string().min(1).describe('Skin project id.'),
+  layerId: z.string().optional().describe('Target composite canvas layer id (e.g. "base", "clothing", "accessories"). Defaults to the first visible layer.'),
+  paintParts: z.array(z.object({
+    part: skinBodyPartSchema.describe('Body part: head, body, right_arm, left_arm, right_leg, left_leg.'),
+    partLayer: skinPartLayerSchema.optional().describe('"base" (inner skin, default) or "overlay" (2nd 3D outer layer: hat/jacket/sleeves/pants).'),
+    faces: z.array(z.union([skinFaceSchema, z.literal('sides'), z.literal('all')])).min(1).optional().describe('Faces to paint (default ["all"]; "sides" = front/back/left/right).'),
+    grid: z.object({
+      palette: z.record(z.string(), z.string()),
+      rows: z.array(z.string()).min(1),
+      x: z.number().int().optional(),
+      y: z.number().int().optional(),
+      blend: z.boolean().optional(),
+      fitToClip: z.boolean().optional(),
+    }).optional(),
+    ops: z.array(pixelOpSchema).optional(),
+  })).min(1).optional().describe('RECOMMENDED: Paint body parts and faces directly by name (automatically resolves exact 64x64 UV rects for Classic 4px or Slim 3px arms, on both base and overlay 2nd layer!).'),
+  mirrorLimbs: z.array(z.object({
+    limb: z.enum(['arm', 'leg']),
+    from: z.enum(['right', 'left']).optional().describe('Source side to mirror from (default "right" -> "left").'),
+    partLayers: z.array(skinPartLayerSchema).min(1).optional().describe('Which skin layers to mirror (default both ["base", "overlay"]).'),
+  })).min(1).optional().describe('Mirror an arm or leg onto the opposite side with automatic horizontal flipping and outer-face swapping.'),
+  clear: z.array(z.object({
+    part: skinBodyPartSchema.optional(),
+    partLayer: skinPartLayerSchema.optional(),
+    faces: z.array(z.union([skinFaceSchema, z.literal('sides'), z.literal('all')])).min(1).optional(),
+    rect: z.object({ x: z.number().int(), y: z.number().int(), width: z.number().int().positive(), height: z.number().int().positive() }).optional(),
+  })).min(1).optional().describe('Clear regions or body-part faces to transparent on the target layer.'),
+  grid: z.object({
+    palette: z.record(z.string(), z.string()),
+    rows: z.array(z.string()).min(1),
+    x: z.number().int().optional(),
+    y: z.number().int().optional(),
+    blend: z.boolean().optional(),
+  }).optional().describe('Optional raw 64x64 canvas ASCII pixel grid.'),
+  ops: z.array(pixelOpSchema).optional().describe('Optional raw 64x64 procedural pixel operations.'),
+})
+
+export const skinRenderSchema = toolObject('skin_render', {
+  id: z.string().min(1).describe('Skin project id.'),
+  mode: z.enum(['sheet', 'single', 'uv_map']).optional().describe('"sheet" renders a 2x2 3D character sheet (ISO Front-Right, ISO Back-Left, Front, Back, default); "single" renders one 3D angle; "uv_map" renders the upscaled 64x64 flat texture with UV guides.'),
+  view: z.enum(['iso_front', 'iso_back', 'front', 'back', 'left', 'right']).optional().describe('Camera preset when mode="single".'),
+  size: z.number().int().min(128).max(1024).optional().describe('Output image width/height in pixels (default 512).'),
+  showOverlay: z.boolean().optional().describe('Whether to render the outer 2nd-layer skin overlays (hat/jacket/sleeves/pants). Default true.'),
+})
+
+export const skinSaveSchema = toolObject('skin_save', {
+  id: z.string().min(1).describe('Skin project id.'),
+  target: z.enum(['closet', 'file', 'upload', 'closet_and_upload']).describe(
+    '"closet": save flattened 64x64 PNG into XMCL Local Closet (can also update/equip); "file": write PNG to a local path; "upload": upload directly to a signed-in Minecraft user account (Microsoft / Yggdrasil / Offline); "closet_and_upload": save to Local Closet AND upload to the account.',
+  ),
+  name: z.string().optional().describe('Display name in Local Closet (defaults to project name).'),
+  replaceClosetSkinId: z.string().optional().describe('For closet/closet_and_upload: optionally replace an existing Local Closet skin entry.'),
+  outputPath: z.string().optional().describe('For target="file": destination .png path (relative to active instance or absolute).'),
+  instanceId: instanceIdSchema.optional().describe('Instance id for resolving relative outputPath.'),
+  userId: z.string().optional().describe('For target="upload" / "closet_and_upload" (or equipping in closet): target Minecraft user account id, username, or profile name. Omit to use the active/first account.'),
+  gameProfileId: z.string().optional().describe('Optional specific game profile id under the user account.'),
+  equipInCloset: z.boolean().optional().describe('When saving to closet with a userId/account, mark it as equipped in Local Closet (default true when userId is known).'),
+})
+
 export const modUpdateStageSchema = toolObject('mod_update_stage', {
     instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
     policy: modUpdatePolicySchema,

@@ -40,7 +40,7 @@ function artifactName(path: string) {
   const normalized = path.replace(/^\.\//, '')
   if (!normalized.startsWith('artifacts/')) throw new Error(`Not an Agent artifact path: ${path}`)
   const name = normalized.slice('artifacts/'.length)
-  if (basename(name) !== name || !/^[a-z0-9._-]+\.(?:json|txt)$/i.test(name)) {
+  if (basename(name) !== name || !/^[a-z0-9._-]+\.(?:json|txt|png)$/i.test(name)) {
     throw new Error(`Invalid Agent artifact path: ${path}`)
   }
   return name
@@ -80,24 +80,45 @@ export class AgentArtifactStore {
     return { path: `artifacts/${name}`, length: content.length, createdAt: Date.now() }
   }
 
+  async writeBinary(key: AgentConversationKey, data: Buffer | Uint8Array, toolName: string, extension: 'png' = 'png'): Promise<AgentArtifactInfo> {
+    const slug = toolName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'tool-image'
+    const name = `${slug}-${Date.now()}-${randomUUID()}.${extension}`
+    const directory = this.directory(key)
+    await ensureDir(directory)
+    await writeFile(join(directory, name), data)
+    return { path: `artifacts/${name}`, length: data.byteLength, createdAt: Date.now() }
+  }
+
+  async readBinary(key: AgentConversationKey, path: string): Promise<Buffer> {
+    return readFile(this.file(key, path))
+  }
+
   async list(key: AgentConversationKey): Promise<AgentArtifactInfo[]> {
     const directory = this.directory(key)
     const names = await readdir(directory).catch(() => [])
-    const entries = await Promise.all(names.filter(name => /^[a-z0-9._-]+\.(?:json|txt)$/i.test(name)).map(async (name) => {
+    const entries = await Promise.all(names.filter(name => /^[a-z0-9._-]+\.(?:json|txt|png)$/i.test(name)).map(async (name) => {
       const file = join(directory, name)
-      const [content, metadata] = await Promise.all([readFile(file, 'utf8'), stat(file)])
+      const metadata = await stat(file)
+      if (/\.png$/i.test(name)) {
+        return { path: `artifacts/${name}`, length: metadata.size, createdAt: metadata.mtimeMs }
+      }
+      const content = await readFile(file, 'utf8')
       return { path: `artifacts/${name}`, length: content.length, createdAt: metadata.mtimeMs }
     }))
     return entries.sort((left, right) => right.createdAt - left.createdAt)
   }
 
   async read(key: AgentConversationKey, path: string, offset?: number, limit?: number): Promise<AgentArtifactRead> {
+    const name = artifactName(path)
+    if (/\.png$/i.test(name)) {
+      throw new Error(`Binary PNG artifact cannot be read as text: artifacts/${name}`)
+    }
     const start = pageValue(offset, 0, 0, Number.MAX_SAFE_INTEGER, 'offset')
     const count = pageValue(limit, AGENT_ARTIFACT_READ_DEFAULT_LIMIT, 1, AGENT_ARTIFACT_READ_MAX_LIMIT, 'limit')
     const file = this.file(key, path)
     const [content, metadata] = await Promise.all([readFile(file, 'utf8'), stat(file)])
     return {
-      path: `artifacts/${artifactName(path)}`,
+      path: `artifacts/${name}`,
       length: content.length,
       createdAt: metadata.mtimeMs,
       offset: start,
@@ -108,6 +129,10 @@ export class AgentArtifactStore {
   }
 
   async grep(key: AgentConversationKey, path: string, pattern: string, ignoreCase: boolean, offset = 0, limit = 50) {
+    const name = artifactName(path)
+    if (/\.png$/i.test(name)) {
+      throw new Error(`Binary PNG artifact cannot be searched as text: artifacts/${name}`)
+    }
     const start = pageValue(offset, 0, 0, Number.MAX_SAFE_INTEGER, 'offset')
     const count = pageValue(limit, 50, 1, 200, 'limit')
     const expression = new RegExp(pattern, ignoreCase ? 'i' : '')
@@ -122,7 +147,7 @@ export class AgentArtifactStore {
       totalMatches++
     }
     return {
-      path: `artifacts/${artifactName(path)}`,
+      path: `artifacts/${name}`,
       offset: start,
       limit: count,
       totalMatches,
