@@ -25,6 +25,10 @@ export type AgentPromptSessionContext =
       instanceName: string
       runtime: Record<string, unknown>
       userId?: string
+      profileName?: string
+      profileId?: string
+      dedicatedServiceId?: string
+      serverTarget?: 'local' | 'together' | 'remote'
       page: string
     }
   | { scope: 'global' }
@@ -71,14 +75,26 @@ export function renderAgentSessionContext(profile: Pick<AgentPromptProfile, 'rol
   }
   if (!('instancePath' in profile.sessionContext)) return ''
   const context = profile.sessionContext
-  return [
+  const lines = [
     `Instance path: ${context.instancePath}`,
     `Instance name: ${context.instanceName}`,
     `Instance VFS cwd: . (virtual root for ${context.instancePath}; use relative virtual paths only)`,
     formatAgentRuntime(context.runtime),
     `Selected user id: ${context.userId ?? '(none)'}`,
-    `Current launcher page: ${context.page}`,
-  ].join('\n')
+  ]
+  if (context.profileName || context.profileId) {
+    lines.push(
+      `Selected Minecraft player: ${context.profileName ?? '(unknown)'}${context.profileId ? ` (UUID: ${context.profileId})` : ''}`,
+    )
+  }
+  if (context.dedicatedServiceId) {
+    lines.push(`Bound Together dedicated server: ${context.dedicatedServiceId}`)
+  }
+  if (context.serverTarget) {
+    lines.push(`Active server tab: ${context.serverTarget}`)
+  }
+  lines.push(`Current launcher page: ${context.page}`)
+  return lines.join('\n')
 }
 
 function capabilitySection(profile: AgentPromptProfile) {
@@ -111,11 +127,11 @@ function capabilitySection(profile: AgentPromptProfile) {
     lines.push('- `v:tools/` — list all dynamic launcher tools; `v:tools/<name>` reads the exact JSON Schema & metadata.')
     lines.push('- `v:system` — host CPU, GPU, memory, disk, and platform info.')
     lines.push('- `v:instances` — all launcher instances and the selected instance.')
-    lines.push('- `v:accounts` — Minecraft accounts and the selected profile.')
+    lines.push('- `v:accounts` — Minecraft accounts and the selected player profile (`selected: true`, `profileName`, `profileId`).')
     lines.push('- `v:java` — detected local Java runtimes.')
     lines.push('- `v:versions` — locally installed Minecraft versions; `v:versions/<id>` reads one version.')
     lines.push('- `v:manifest` — pending staged install/removal manifest for the selected instance.')
-    lines.push('- `v:server` — local dedicated server status.')
+    lines.push('- `v:server` — local dedicated server status and any bound Together dedicated server (`dedicatedServiceId`, `serverTarget`).')
     lines.push('- `v:remote` — configured remote server status.')
     lines.push('- `v:processes` — running game processes for the selected instance.')
 
@@ -149,7 +165,8 @@ export function buildAgentSystemPrompt(profile: AgentPromptProfile) {
     '## Operating rules',
     '- Be factual about actions actually completed.',
     '- Treat tool errors and unavailable capabilities as real constraints.',
-    '- Destructive actions and operations that immediately install or apply changes require explicit user confirmation. Merely staging resource changes does not.',
+    '- Destructive actions and mutating tools automatically trigger a native confirmation dialog in the launcher UI. When the user explicitly asks for an action (such as running a server command like `op`, installing, or restarting), call the tool directly so the confirmation card appears instead of pausing to ask for text confirmation first. Merely staging resource changes does not require confirmation.',
+    '- On a running Minecraft server, live admin actions (`op`, `deop`, `whitelist`, `gamerule`, `say`) MUST be sent via the matching `*_console_command` tool (`server_console_command`, `remote_console_command`, or `dedicated_server_console_command`) — never edit `ops.json` on disk while the server is running, because Minecraft does not reload it and overwrites it.',
     '- For failures, gather evidence before proposing a fix.',
   ]
   if (profile.role === 'launcher-main') {

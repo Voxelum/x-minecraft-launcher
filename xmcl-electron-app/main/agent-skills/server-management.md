@@ -37,3 +37,14 @@ XMCL supports three server deployment targets. Follow the matching skill for the
 1. Start or stop the local server with `invoke_tool({ name: "server_start", args: {} })` / `invoke_tool({ name: "server_stop", args: {} })`.
 2. While running (or after a run), inspect live logs via `read({ path: "server/logs/latest.log" })`.
 3. Send live Minecraft console commands (for example `op <player>`, `whitelist add <player>`, `gamerule keepInventory true`, `say ...`, `list`) via `invoke_tool({ name: "server_console_command", args: { command: "..." } })` (mutating; requires user confirmation).
+
+### 5. Granting OP to the current launcher user ("make me OP")
+
+1. **Resolve the exact Minecraft player name**: use `Selected Minecraft player` in the session context or `read({ path: "v:accounts" })` (`selected.profileName` and `selected.profileId`). Always use `profileName` — never pass an account email (`username`) to `op`.
+2. **Identify the target server**: check `Bound Together dedicated server` / `Active server tab` in the session context or `read({ path: "v:server" })`:
+   - If the active target is a **Managed Together server** (or `dedicatedServiceId` is bound and running), follow `v:skills/together-dedicated-server` and call `dedicated_server_console_command({ serviceId, command: "op <profileName>" })`.
+   - If the active target is a **Remote SSH server**, follow `v:skills/remote-ssh-server` and call `remote_console_command({ command: "op <profileName>" })` (or edit `ops.json` via `remote_file_read` / `remote_file_write` when stopped).
+   - If the active target is a **Local server**:
+     - When `v:server` shows `running: true`: ALWAYS run `invoke_tool({ name: "server_console_command", args: { command: "op <profileName>" } })` directly (the launcher shows a native confirmation dialog automatically). **Never edit `server/ops.json` while the server is running** — Minecraft ignores disk edits while running and overwrites `ops.json`.
+     - When stopped (`running: false`): read `server/ops.json` (or create it if missing) and add `{ "uuid": "<hyphenated-profileId>", "name": "<profileName>", "level": 4, "bypassesPlayerLimit": false }` via `write`.
+

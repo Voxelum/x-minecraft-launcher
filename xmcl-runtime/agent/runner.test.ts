@@ -316,4 +316,105 @@ describe('AgentRunManager', () => {
     expect(seenDpop[1]).toBeTruthy()
     expect(seenDpop[0]).not.toBe(seenDpop[1])
   })
+
+  test('injects selected player profile and bound Together server into prompt & lets agent OP current user', async () => {
+    const history = new AgentHistoryStore(join(rootDir, 'history-op'), () => {})
+    const artifacts = new AgentArtifactStore(join(rootDir, 'artifacts-op'))
+    const skills = new AgentSkillStore(join(rootDir, 'docs-op'), () => {})
+    const rendererBridge = new AgentRendererBridge(() => {})
+    const passiveEvents = new AgentPassiveEventBuffer()
+    const confirmSpy = vi.spyOn(rendererBridge, 'confirm').mockResolvedValue('accept')
+
+    const sendDedicatedRentalConsoleCommand = vi.fn(async (input: { serviceId: string; command: string }) => ({
+      commandId: 'cmd_1',
+      command: input.command,
+      queued: true,
+    }))
+
+    const port = {
+      listInstances: vi.fn(async () => [{
+        id: instanceDir,
+        name: 'Craftoria',
+        minecraft: '1.21.1',
+        fabricLoader: '',
+        forge: '',
+        quiltLoader: '',
+        neoForged: '21.1.72',
+        version: '',
+      }]),
+      instanceRoot: vi.fn(() => instanceDir),
+      listAccounts: vi.fn(async () => [
+        { id: 'acc-1', username: 'alt@example.com', authority: 'https://api.minecraftservices.com', profileId: 'uuid-1', profileName: 'AltPlayer', launchWillUse: true },
+        { id: 'acc-2', username: 'owner@example.com', authority: 'https://api.minecraftservices.com', profileId: 'uuid-2', profileName: 'CI010', launchWillUse: false },
+      ]),
+      listProcesses: vi.fn(async () => []),
+      listLocalVersions: vi.fn(async () => []),
+      getDedicatedRentalService: vi.fn(async (serviceId: string) => ({
+        service: { serviceId, name: 'Craftoria Cloud', status: 'active', hostname: 'craftoria.play.xmcl.app' },
+        activeAllocation: { allocationId: 'alloc_9', stage: 'ready', ip: '20.36.29.18' },
+      })),
+      sendDedicatedRentalConsoleCommand,
+    } as unknown as LauncherPort
+
+    const seenSystemPrompts: string[] = []
+    let turn = 0
+    const manager = new AgentRunManager({
+      history,
+      artifacts,
+      skills,
+      rendererBridge,
+      passiveEvents,
+      resolveProvider: async () => ({
+        mode: 'custom',
+        endpoint: 'https://example.invalid/v1',
+        model: 'test-model',
+        api: 'openai-completions',
+        apiKey: 'secret',
+      }),
+      getControlDeps: async () => ({
+        port,
+        tasks: new TaskBook(),
+        changesRoot: join(rootDir, 'changes-op'),
+        signal: new AbortController().signal,
+      }),
+      emitEvent: () => {},
+      streamFn: async (model, context) => {
+        seenSystemPrompts.push(context.systemPrompt ?? '')
+        turn += 1
+        if (turn === 1) {
+          return makeAssistantMessage(model, [{
+            type: 'toolCall',
+            id: 'tc-op',
+            name: 'invoke_tool',
+            arguments: {
+              name: 'dedicated_server_console_command',
+              args: { serviceId: 'd1svc_craftoria', command: 'op CI010' },
+            },
+          }], 'toolUse')
+        }
+        return makeAssistantMessage(model, [{ type: 'text', text: 'Granted OP to CI010 on d1svc_craftoria.' }])
+      },
+    })
+
+    await manager.startRun({
+      key,
+      input: '帮我把当前用户自己加成这个服务器的 OP',
+      locale: 'zh-CN',
+      instancePath: instanceDir,
+      page: '/base-setting?target=server',
+      userId: 'acc-2',
+      dedicatedServiceId: 'd1svc_craftoria',
+      serverTarget: 'together',
+    })
+    await waitForComplete(manager, key)
+
+    expect(seenSystemPrompts[0]).toContain('Selected Minecraft player: CI010 (UUID: uuid-2)')
+    expect(seenSystemPrompts[0]).toContain('Bound Together dedicated server: d1svc_craftoria')
+    expect(seenSystemPrompts[0]).toContain('Active server tab: together')
+    expect(confirmSpy).toHaveBeenCalledTimes(1)
+    expect(sendDedicatedRentalConsoleCommand).toHaveBeenCalledWith({
+      serviceId: 'd1svc_craftoria',
+      command: 'op CI010',
+    })
+  })
 })

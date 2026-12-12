@@ -386,4 +386,61 @@ describe('coreTools', () => {
     })
     expect(childTools.some(t => t.name === 'spawn_subagent')).toBe(false)
   })
+
+  test('v:accounts marks selected user/player profile and v:server exposes bound Together server', async () => {
+    const getDedicatedRentalService = vi.fn(async (serviceId: string) => ({
+      service: { serviceId, name: 'My Together SMP', status: 'active', hostname: 'my-smp.play.xmcl.app' },
+      activeAllocation: { allocationId: 'alloc_1', stage: 'ready', ip: '1.2.3.4' },
+    }))
+    const port = {
+      listInstances: vi.fn(async () => []),
+      instanceRoot: vi.fn(() => instanceDir),
+      listAccounts: vi.fn(async () => [
+        { id: 'acc-1', username: 'first@example.com', authority: 'https://api.minecraftservices.com', profileId: 'uuid-1', profileName: 'FirstPlayer', launchWillUse: true },
+        { id: 'acc-2', username: 'second@example.com', authority: 'https://api.minecraftservices.com', profileId: 'uuid-2', profileName: 'SecondPlayer', launchWillUse: false },
+      ]),
+      listProcesses: vi.fn(async () => []),
+      listLocalVersions: vi.fn(async () => []),
+      getDedicatedRentalService,
+    } as unknown as LauncherPort
+
+    const tools = createMainAgentTools({
+      key,
+      instancePath: instanceDir,
+      selectedUserId: 'acc-2',
+      selectedProfileName: 'SecondPlayer',
+      selectedProfileId: 'uuid-2',
+      dedicatedServiceId: 'd1svc_bound',
+      serverTarget: 'together',
+      controlDeps: {
+        port,
+        tasks: new TaskBook(),
+        changesRoot: changesDir,
+        signal: new AbortController().signal,
+      },
+      skills: new AgentSkillStore(docsDir),
+      artifacts: new AgentArtifactStore(artifactsDir),
+      rendererBridge: new AgentRendererBridge(() => {}),
+      confirm: async () => 'accept',
+    })
+
+    const read = tools.find(t => t.name === 'read')!
+    const accountsRes = JSON.parse(firstText(await read.execute('1', { path: 'v:accounts' })))
+    expect(accountsRes.selected).toMatchObject({
+      id: 'acc-2',
+      profileName: 'SecondPlayer',
+      profileId: 'uuid-2',
+    })
+    expect(accountsRes.accounts.find((a: any) => a.id === 'acc-1').selected).toBe(false)
+    expect(accountsRes.accounts.find((a: any) => a.id === 'acc-2').selected).toBe(true)
+
+    const serverRes = JSON.parse(firstText(await read.execute('2', { path: 'v:server' })))
+    expect(serverRes.serverTarget).toBe('together')
+    expect(serverRes.dedicatedServiceId).toBe('d1svc_bound')
+    expect(serverRes.dedicatedServer).toMatchObject({
+      service: { serviceId: 'd1svc_bound', hostname: 'my-smp.play.xmcl.app' },
+      activeAllocation: { stage: 'ready' },
+    })
+    expect(getDedicatedRentalService).toHaveBeenCalledWith('d1svc_bound')
+  })
 })

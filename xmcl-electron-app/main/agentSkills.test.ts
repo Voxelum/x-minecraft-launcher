@@ -97,6 +97,8 @@ describe('main-process Agent skills', () => {
     expect(serverDoc.body).toContain('server_console_command')
     expect(serverDoc.body).toContain('v:skills/remote-ssh-server')
     expect(serverDoc.body).toContain('v:skills/together-dedicated-server')
+    expect(serverDoc.body).toContain('selected.profileName')
+    expect(serverDoc.body).toContain('Bound Together dedicated server')
     expect(serverDoc.body).not.toContain('remote/server/')
 
     const remoteSearch = await store.search('remote ssh systemd sftp')
@@ -133,6 +135,8 @@ describe('main-process Agent skills', () => {
       expect(togetherDoc.body).toContain(toolName)
     }
 
+    expect(togetherDoc.body).toContain('Bound Together dedicated server')
+    expect(togetherDoc.body).toContain('selected.profileName')
     const modDoc = await store.read('mod-diagnosis-and-updates')
     expect(modDoc.body).toContain('mod_dependencies_check')
     expect(modDoc.body).toContain('v:manifest')

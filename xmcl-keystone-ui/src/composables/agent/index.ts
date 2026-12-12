@@ -6,8 +6,11 @@ import {
   type BuiltinAgentUpstreamProvider,
 } from '@xmcl/runtime-api'
 import type { InjectionKey, Ref } from 'vue'
+import { inject } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useDedicatedServerBindings } from '../dedicatedServerBindings'
 import { kInstances } from '../instances'
+import { kInstanceServerLaunch } from '../instanceServerLaunch'
 import { useService } from '../service'
 import { kUserContext } from '../user'
 import { injection } from '@/util/inject'
@@ -41,7 +44,9 @@ export function useAgent(): AgentSession {
   const { locale } = useI18n()
   const router = useRouter()
   const { selectedInstance } = injection(kInstances)
-  const { userProfile } = injection(kUserContext)
+  const { userProfile, gameProfile } = injection(kUserContext)
+  const serverLaunch = inject(kInstanceServerLaunch, undefined)
+  const { getBoundServiceId } = useDedicatedServerBindings()
   const service = useService(AgentServiceKey)
   const chatStatus = useAgentChatStatus()
 
@@ -53,6 +58,13 @@ export function useAgent(): AgentSession {
     getInstancePath: () => selectedInstance.value || undefined,
     getLocale: () => locale.value,
     getUserId: () => userProfile.value?.id || undefined,
+    getProfileName: () => gameProfile.value?.name || undefined,
+    getProfileId: () => gameProfile.value?.id || undefined,
+    getDedicatedServiceId: () => {
+      const instancePath = selectedInstance.value
+      return instancePath ? getBoundServiceId(instancePath) : undefined
+    },
+    getServerTarget: () => (serverLaunch?.active.value ? serverLaunch.target.value : undefined),
     getPage: () => router.currentRoute.value.fullPath,
     onBubble: (bubble) => {
       // Only pop bottom-right game speech bubbles when the full chat overlay is closed

@@ -120,6 +120,16 @@ export interface CreateMainAgentToolsDeps {
   key: AgentConversationKey
   /** Active Minecraft instance path for VFS/instance-scoped tools (decoupled from unified personal scope). */
   instancePath?: string
+  /** Currently selected launcher account id (from renderer user context). */
+  selectedUserId?: string
+  /** Currently selected Minecraft player profile name (from renderer user context). */
+  selectedProfileName?: string
+  /** Currently selected Minecraft player profile UUID (from renderer user context). */
+  selectedProfileId?: string
+  /** Bound XMCL Together dedicated server serviceId for the active instance, if any. */
+  dedicatedServiceId?: string
+  /** Active server management target tab (`local`, `together`, or `remote`) when known. */
+  serverTarget?: 'local' | 'together' | 'remote'
   controlDeps: ControlDeps
   skills: AgentSkillStore
   artifacts: AgentArtifactStore
@@ -466,7 +476,32 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
             return { selected: effectiveInstancePath, instances }
           }
           if (vPath === 'accounts') {
-            return { accounts: await controlDeps.port.listAccounts() }
+            const rawAccounts = await controlDeps.port.listAccounts()
+            const selectedAccount = (
+              deps.selectedUserId
+                ? rawAccounts.find(a => a.id === deps.selectedUserId)
+                : undefined
+            ) ?? rawAccounts.find(a => a.launchWillUse) ?? rawAccounts[0]
+            const accounts = rawAccounts.map(account => ({
+              ...account,
+              selected: selectedAccount ? account.id === selectedAccount.id : false,
+            }))
+            const selected = selectedAccount
+              ? {
+                  id: selectedAccount.id,
+                  username: selectedAccount.username,
+                  authority: selectedAccount.authority,
+                  profileId: deps.selectedProfileId || selectedAccount.profileId,
+                  profileName: deps.selectedProfileName || selectedAccount.profileName,
+                }
+              : deps.selectedProfileName || deps.selectedProfileId
+                ? {
+                    id: deps.selectedUserId ?? '',
+                    profileId: deps.selectedProfileId ?? '',
+                    profileName: deps.selectedProfileName ?? '',
+                  }
+                : null
+            return { selected, accounts }
           }
           if (vPath === 'java') {
             if (!controlDeps.port.listJava) return { ok: false, error: 'Java list is unavailable.' }
@@ -492,10 +527,18 @@ function createLauncherToolDefinitions(deps: CreateMainAgentToolsDeps): AgentToo
               controlDeps.port.listLocalVersions?.().catch(() => []) ?? Promise.resolve([]),
             ])
             const serverProcesses = processes.filter(p => p.side === 'server')
+            let dedicatedServer: unknown = undefined
+            if (deps.dedicatedServiceId && controlDeps.port.getDedicatedRentalService) {
+              dedicatedServer = await controlDeps.port.getDedicatedRentalService(deps.dedicatedServiceId).catch(() => undefined)
+            }
             return {
               running: serverProcesses.length > 0,
               processes: serverProcesses,
               installedVersionsCount: versions.length,
+              ...(serverProcesses.length > 0 ? { consoleCommandTool: 'server_console_command' } : {}),
+              ...(deps.serverTarget ? { serverTarget: deps.serverTarget } : {}),
+              ...(deps.dedicatedServiceId ? { dedicatedServiceId: deps.dedicatedServiceId } : {}),
+              ...(dedicatedServer !== undefined ? { dedicatedServer } : {}),
             }
           }
           if (vPath === 'remote') {
