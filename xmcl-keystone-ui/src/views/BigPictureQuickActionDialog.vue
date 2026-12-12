@@ -20,10 +20,7 @@
               {{ t('bigPicture.quickMenu') }}
             </h2>
             <div class="text-xs text-white/60">
-              {{
-                t('bigPicture.quickMenuDesc') ||
-                'Швидкий доступ до ігор, налаштувань та системних дій'
-              }}
+              {{ t('bigPicture.quickMenuDesc') }}
             </div>
           </div>
         </div>
@@ -35,7 +32,7 @@
           data-gamepad-focusable
           @click="$emit('update:modelValue', false)"
         >
-          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <span v-if="gamepadActive" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
           <v-icon v-else size="20">close</v-icon>
         </button>
       </div>
@@ -45,8 +42,8 @@
         <v-text-field
           v-model="search"
           prepend-inner-icon="search"
-          :append-inner-icon="gamepadConnected ? 'keyboard' : undefined"
-          :placeholder="t('commandPalette.placeholder') || 'Пошук дій або екземплярів...'"
+          :append-inner-icon="gamepadActive ? 'keyboard' : undefined"
+          :placeholder="t('bigPicture.quickMenuSearchPlaceholder')"
           variant="outlined"
           density="compact"
           rounded="xl"
@@ -55,6 +52,7 @@
           class="bg-white/5"
           data-gamepad-focusable
           @click:append-inner="openVirtualKeyboard()"
+          @click:clear="search = ''"
         />
       </div>
 
@@ -64,7 +62,7 @@
         <div v-if="filteredInstances.length > 0" class="flex flex-col gap-2">
           <div class="flex items-center justify-between px-1">
             <div class="text-xs font-bold text-white/50 uppercase tracking-wider">
-              {{ t('bigPicture.recentInstances') }} ({{ filteredInstances.length }})
+              {{ t('bigPicture.recentInstances') }} ({{ displayedInstances.length }}<template v-if="filteredInstances.length > displayedInstances.length"> / {{ filteredInstances.length }}</template>)
             </div>
             <div class="text-xs text-primary font-semibold">
               {{ currentInstance?.name }}
@@ -72,31 +70,30 @@
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <div
-              v-for="inst in filteredInstances.slice(0, 6)"
+            <button
+              v-for="inst in displayedInstances"
               :key="inst.path"
-              class="p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center gap-3 select-none"
+              type="button"
+              class="p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex items-center gap-3 select-none text-left"
               :class="
                 inst.path === currentInstancePath
                   ? 'bg-primary/20 border-primary/60 shadow-[0_0_15px_rgba(var(--v-theme-primary),0.25)]'
                   : 'bg-white/[0.03] hover:bg-white/[0.08] border-[var(--color-border)] text-white/80'
               "
-              tabindex="0"
               data-gamepad-focusable
               @click="onSelectInstance(inst.path)"
-              @keydown.enter="onSelectInstance(inst.path)"
             >
               <img
                 :src="inst.icon || BuiltinImages.minecraft"
                 class="w-9 h-9 rounded-xl object-contain bg-black/30 p-1 shrink-0"
-                alt="icon"
+                alt=""
               />
               <div class="min-w-0 flex-1">
                 <div class="text-xs font-bold text-white truncate">
                   {{ inst.name }}
                 </div>
-                <div class="text-[11px] text-white/50 truncate">
-                  {{ inst.runtime?.minecraft || 'Minecraft' }}
+                <div v-if="inst.runtime?.minecraft || inst.edition === 'bedrock'" class="text-[11px] text-white/50 truncate">
+                  {{ inst.edition === 'bedrock' ? t('instances.editionBedrock') : inst.runtime?.minecraft }}
                 </div>
               </div>
               <v-icon
@@ -107,26 +104,25 @@
               >
                 check_circle
               </v-icon>
-            </div>
+            </button>
           </div>
         </div>
 
         <!-- Quick Actions Grid -->
-        <div class="flex flex-col gap-2">
+        <div v-if="filteredActions.length > 0" class="flex flex-col gap-2">
           <div class="text-xs font-bold text-white/50 uppercase tracking-wider px-1">
-            {{ t('bigPicture.quickActions') || 'Швидкі дії' }}
+            {{ t('bigPicture.quickActions') }}
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div
+            <button
               v-for="action in filteredActions"
               :key="action.id"
-              class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-[var(--color-border)] transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 select-none"
+              type="button"
+              class="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-[var(--color-border)] transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 select-none text-left"
               :class="action.highlight ? 'ring-1 ring-primary/40 bg-primary/10' : ''"
-              tabindex="0"
               data-gamepad-focusable
               @click="runAction(action)"
-              @keydown.enter="runAction(action)"
             >
               <div class="flex items-center gap-3 min-w-0">
                 <div
@@ -146,14 +142,23 @@
               </div>
 
               <v-icon size="18" class="text-white/30 shrink-0">chevron_right</v-icon>
-            </div>
+            </button>
           </div>
+        </div>
+
+        <!-- Empty search result -->
+        <div
+          v-if="filteredInstances.length === 0 && filteredActions.length === 0"
+          class="flex flex-col items-center justify-center py-10 text-center text-white/50"
+        >
+          <v-icon size="40" class="mb-2">search_off</v-icon>
+          <div class="text-sm font-semibold">{{ t('bigPicture.marketEmpty') }}</div>
         </div>
       </div>
 
       <!-- Footer Legend -->
       <div
-        v-if="gamepadConnected"
+        v-if="gamepadActive"
         class="mt-2 pt-2 border-t border-[var(--color-border)] flex items-center text-xs text-white/60"
       >
         <div class="flex items-center gap-4">
@@ -172,7 +177,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { injection } from '@/util/inject'
 import { kInstances } from '@/composables/instances'
@@ -180,6 +185,20 @@ import { kInstance } from '@/composables/instance'
 import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
 import { BuiltinImages } from '@/constant'
+
+export type BigPictureQuickActionId =
+  | 'launch'
+  | 'add-instance'
+  | 'tasks'
+  | 'mods'
+  | 'instance-settings'
+  | 'folder'
+  | 'background'
+  | 'account'
+  | 'discover'
+  | 'help'
+  | 'feedback'
+  | 'exit-big-picture'
 
 const props = withDefaults(
   defineProps<{
@@ -192,7 +211,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'update:modelValue', val: boolean): void
-  (e: 'action', id: string): void
+  (e: 'action', id: BigPictureQuickActionId): void
 }>()
 
 const { t } = useI18n()
@@ -201,24 +220,31 @@ const { path: currentInstancePath, instance: currentInstance, select } = injecti
 const { openVirtualKeyboard } = useBigPicture()
 
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 
-const search = ref('')
+const search = ref<string | null>('')
+
+watch(
+  () => props.modelValue,
+  (open) => {
+    if (open) search.value = ''
+  },
+)
 
 function onSelectInstance(path: string) {
   select(path)
   emit('update:modelValue', false)
 }
 
-function runAction(action: any) {
+function runAction(action: QuickActionItem) {
   emit('update:modelValue', false)
   emit('action', action.id)
 }
 
 const filteredInstances = computed(() => {
-  const q = search.value.trim().toLowerCase()
+  const q = (search.value ?? '').trim().toLowerCase()
   if (!q) return instances.value
   return instances.value.filter(
     (i) =>
@@ -227,8 +253,10 @@ const filteredInstances = computed(() => {
   )
 })
 
+const displayedInstances = computed(() => filteredInstances.value.slice(0, 6))
+
 interface QuickActionItem {
-  id: string
+  id: BigPictureQuickActionId
   title: string
   subtitle: string
   icon: string
@@ -237,110 +265,132 @@ interface QuickActionItem {
   highlight?: boolean
 }
 
-const allActions = computed<QuickActionItem[]>(() => [
-  {
-    id: 'launch',
-    title: t('bigPicture.play'),
-    subtitle: currentInstance.value?.name
-      ? t('bigPicture.qaLaunchInstance', { name: currentInstance.value.name })
-      : t('bigPicture.qaLaunchDesc'),
-    icon: 'play_arrow',
-    iconColor: 'primary',
-    badgeClass: 'bg-primary/20 text-primary ring-1 ring-primary/40',
-    highlight: true,
-  },
-  {
-    id: 'add-instance',
-    title: t('bigPicture.addInstance'),
-    subtitle: t('bigPicture.qaAddInstanceDesc'),
-    icon: 'add_circle',
-    iconColor: 'primary',
-    badgeClass: 'bg-primary/20 text-primary',
-  },
-  {
-    id: 'tasks',
-    title: t('task.manager'),
-    subtitle: t('bigPicture.qaTasksDesc'),
-    icon: 'downloading',
-    iconColor: 'cyan',
-    badgeClass: 'bg-cyan-500/20 text-cyan-400',
-  },
-  {
-    id: 'mods',
-    title: t('bigPicture.mods'),
-    subtitle: t('bigPicture.qaModsDesc'),
-    icon: 'extension',
-    iconColor: 'amber',
-    badgeClass: 'bg-amber-500/20 text-amber-400',
-  },
-  {
-    id: 'instance-settings',
-    title: t('bigPicture.instanceSettings'),
-    subtitle: t('bigPicture.qaInstanceSettingsDesc'),
-    icon: 'tune',
-    iconColor: 'violet',
-    badgeClass: 'bg-violet-500/20 text-violet-400',
-  },
-  {
-    id: 'folder',
-    title: t('bigPicture.openFolder'),
-    subtitle: t('bigPicture.qaFolderDesc'),
-    icon: 'folder_open',
-    iconColor: 'amber',
-    badgeClass: 'bg-amber-500/20 text-amber-400',
-  },
-  {
-    id: 'background',
-    title: t('bigPicture.changeBackground'),
-    subtitle: t('bigPicture.qaBackgroundDesc'),
-    icon: 'wallpaper',
-    iconColor: 'pink',
-    badgeClass: 'bg-pink-500/20 text-pink-400',
-  },
-  {
-    id: 'account',
-    title: t('bigPicture.accountSwitcherTitle'),
-    subtitle: t('bigPicture.qaAccountDesc'),
-    icon: 'account_circle',
-    iconColor: 'emerald',
-    badgeClass: 'bg-emerald-500/20 text-emerald-400',
-  },
-  {
-    id: 'discover',
-    title: t('bigPicture.discover'),
-    subtitle: t('bigPicture.qaDiscoverDesc'),
-    icon: 'explore',
-    iconColor: 'blue',
-    badgeClass: 'bg-blue-500/20 text-blue-400',
-  },
-  {
-    id: 'help',
-    title: t('gamepad.guideTitle'),
-    subtitle: t('bigPicture.qaHelpDesc'),
-    icon: 'help_outline',
-    iconColor: 'indigo',
-    badgeClass: 'bg-indigo-500/20 text-indigo-400',
-  },
-  {
-    id: 'feedback',
-    title: t('feedback.name'),
-    subtitle: t('bigPicture.qaFeedbackDesc'),
-    icon: 'bug_report',
-    iconColor: 'rose',
-    badgeClass: 'bg-rose-500/20 text-rose-400',
-  },
-  {
-    id: 'exit-big-picture',
-    title: t('bigPicture.exit'),
-    subtitle: t('bigPicture.qaExitDesc'),
-    icon: 'power_settings_new',
-    iconColor: 'red',
-    badgeClass: 'bg-red-500/20 text-red-400',
-  },
-])
+const allActions = computed<QuickActionItem[]>(() => {
+  const hasInstance = !!currentInstance.value?.path
+  const isBedrock = currentInstance.value?.edition === 'bedrock'
+  const items: QuickActionItem[] = []
+
+  if (hasInstance) {
+    items.push({
+      id: 'launch',
+      title: t('bigPicture.play'),
+      subtitle: currentInstance.value?.name
+        ? t('bigPicture.qaLaunchInstance', { name: currentInstance.value.name })
+        : t('bigPicture.qaLaunchDesc'),
+      icon: 'play_arrow',
+      iconColor: 'primary',
+      badgeClass: 'bg-primary/20 text-primary ring-1 ring-primary/40',
+      highlight: true,
+    })
+  }
+
+  items.push(
+    {
+      id: 'add-instance',
+      title: t('bigPicture.addInstance'),
+      subtitle: t('bigPicture.qaAddInstanceDesc'),
+      icon: 'add_circle',
+      iconColor: 'primary',
+      badgeClass: 'bg-primary/20 text-primary',
+    },
+    {
+      id: 'tasks',
+      title: t('task.manager'),
+      subtitle: t('bigPicture.qaTasksDesc'),
+      icon: 'downloading',
+      iconColor: 'cyan',
+      badgeClass: 'bg-cyan-500/20 text-cyan-400',
+    },
+  )
+
+  if (hasInstance && !isBedrock) {
+    items.push({
+      id: 'mods',
+      title: t('bigPicture.mods'),
+      subtitle: t('bigPicture.qaModsDesc'),
+      icon: 'extension',
+      iconColor: 'amber',
+      badgeClass: 'bg-amber-500/20 text-amber-400',
+    })
+  }
+
+  if (hasInstance) {
+    items.push(
+      {
+        id: 'instance-settings',
+        title: t('bigPicture.instanceSettings'),
+        subtitle: t('bigPicture.qaInstanceSettingsDesc'),
+        icon: 'tune',
+        iconColor: 'violet',
+        badgeClass: 'bg-violet-500/20 text-violet-400',
+      },
+      {
+        id: 'folder',
+        title: t('bigPicture.openFolder'),
+        subtitle: t('bigPicture.qaFolderDesc'),
+        icon: 'folder_open',
+        iconColor: 'amber',
+        badgeClass: 'bg-amber-500/20 text-amber-400',
+      },
+      {
+        id: 'background',
+        title: t('bigPicture.changeBackground'),
+        subtitle: t('bigPicture.qaBackgroundDesc'),
+        icon: 'wallpaper',
+        iconColor: 'pink',
+        badgeClass: 'bg-pink-500/20 text-pink-400',
+      },
+    )
+  }
+
+  items.push(
+    {
+      id: 'account',
+      title: t('bigPicture.accountSwitcherTitle'),
+      subtitle: t('bigPicture.qaAccountDesc'),
+      icon: 'account_circle',
+      iconColor: 'emerald',
+      badgeClass: 'bg-emerald-500/20 text-emerald-400',
+    },
+    {
+      id: 'discover',
+      title: t('bigPicture.discover'),
+      subtitle: t('bigPicture.qaDiscoverDesc'),
+      icon: 'explore',
+      iconColor: 'blue',
+      badgeClass: 'bg-blue-500/20 text-blue-400',
+    },
+    {
+      id: 'help',
+      title: t('gamepad.guideTitle'),
+      subtitle: t('bigPicture.qaHelpDesc'),
+      icon: 'help_outline',
+      iconColor: 'indigo',
+      badgeClass: 'bg-indigo-500/20 text-indigo-400',
+    },
+    {
+      id: 'feedback',
+      title: t('feedback.name'),
+      subtitle: t('bigPicture.qaFeedbackDesc'),
+      icon: 'bug_report',
+      iconColor: 'rose',
+      badgeClass: 'bg-rose-500/20 text-rose-400',
+    },
+    {
+      id: 'exit-big-picture',
+      title: t('bigPicture.exit'),
+      subtitle: t('bigPicture.qaExitDesc'),
+      icon: 'power_settings_new',
+      iconColor: 'red',
+      badgeClass: 'bg-red-500/20 text-red-400',
+    },
+  )
+
+  return items
+})
 
 const filteredActions = computed(() => {
-  const q = search.value.trim().toLowerCase()
+  const q = (search.value ?? '').trim().toLowerCase()
   if (!q) return allActions.value
   return allActions.value.filter(
     (a) => a.title.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q),

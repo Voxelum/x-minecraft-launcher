@@ -3,7 +3,7 @@
     :model-value="modelValue"
     max-width="1100"
     content-class="elevation-0"
-    @update:model-value="$emit('update:modelValue', $event)"
+    @update:model-value="onDialogModelUpdate"
   >
     <div class="bp-subpage-card !m-0 !p-0 h-[85vh] flex flex-col overflow-hidden relative">
       <!-- Header -->
@@ -14,7 +14,7 @@
           </div>
           <div>
             <h2 class="text-xl font-bold">{{ t('baseSetting.title') }}</h2>
-            <div class="text-xs text-white/60">{{ instanceName }}</div>
+            <div class="text-xs text-white/60">{{ resolvedInstanceName }}</div>
           </div>
         </div>
 
@@ -22,8 +22,9 @@
           icon="close"
           variant="text"
           size="small"
+          :aria-label="t('shared.close')"
           data-gamepad-focusable
-          @click="$emit('update:modelValue', false)"
+          @click="requestClose"
         />
       </div>
 
@@ -32,9 +33,9 @@
         <div class="flex items-center gap-3">
           <div
             class="w-8 h-8 rounded-lg flex items-center justify-center"
-            :style="{ backgroundColor: currentGroup?.color ? currentGroup.color + '33' : 'rgba(255,255,255,0.08)' }"
+            :style="{ backgroundColor: currentGroupBaseColor ? `color-mix(in srgb, ${currentGroupBaseColor} 20%, transparent)` : 'rgba(255,255,255,0.08)' }"
           >
-            <v-icon size="18" :style="{ color: currentGroup?.color || 'rgba(255,255,255,0.7)' }">
+            <v-icon size="18" :style="{ color: currentGroupBaseColor || 'rgba(255,255,255,0.7)' }">
               {{ currentGroup ? 'folder' : 'folder_off' }}
             </v-icon>
           </div>
@@ -88,7 +89,7 @@
                 :title="t('bigPicture.createFolder')"
                 prepend-icon="create_new_folder"
                 data-gamepad-focusable
-                @click="createFolderDialog = true"
+                @click="openCreateFolderDialog"
               />
             </v-list>
           </v-menu>
@@ -121,9 +122,9 @@
         </div>
       </div>
 
-      <!-- Settings Content -->
+      <!-- Settings Content (embedded mode keeps tabs local and exposes unsaved-change guard) -->
       <div class="bp-settings-content flex-1 min-h-0 overflow-hidden relative">
-        <BaseSetting />
+        <BaseSetting ref="baseSettingRef" embedded />
       </div>
     </div>
 
@@ -155,16 +156,19 @@
 
         <div class="flex flex-col gap-2">
           <span class="text-xs font-semibold text-white/70">{{ t('bigPicture.folderColor') }}</span>
-          <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap" role="radiogroup" :aria-label="t('bigPicture.folderColor')">
             <button
               v-for="color in folderColorPresets"
               :key="color"
               type="button"
+              role="radio"
+              :aria-checked="editFolderColor === color"
+              :aria-label="`${t('bigPicture.folderColor')} ${color}`"
               class="w-8 h-8 rounded-full border-2 transition-transform cursor-pointer"
               :class="editFolderColor === color ? 'border-white scale-110 shadow-lg' : 'border-transparent hover:scale-105'"
               :style="{ backgroundColor: color }"
               data-gamepad-focusable
-              @click="editFolderColor = color"
+              @click="selectEditFolderColor(color)"
             />
           </div>
         </div>
@@ -219,11 +223,14 @@
 
         <div class="flex flex-col gap-2">
           <span class="text-xs font-semibold text-white/70">{{ t('bigPicture.folderColor') }}</span>
-          <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap" role="radiogroup" :aria-label="t('bigPicture.folderColor')">
             <button
               v-for="color in folderColorPresets"
               :key="color"
               type="button"
+              role="radio"
+              :aria-checked="newFolderColor === color"
+              :aria-label="`${t('bigPicture.folderColor')} ${color}`"
               class="w-8 h-8 rounded-full border-2 transition-transform cursor-pointer"
               :class="newFolderColor === color ? 'border-white scale-110 shadow-lg' : 'border-transparent hover:scale-105'"
               :style="{ backgroundColor: color }"
@@ -267,19 +274,47 @@ import { useNotifier } from '@/composables/notifier'
 import { injection } from '@/util/inject'
 import type { InstanceGroupData } from '@xmcl/runtime-api'
 
-defineProps<{
+const props = defineProps<{
   modelValue: boolean
   instanceName?: string
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'update:modelValue', val: boolean): void
 }>()
 
 const { t } = useI18n()
 const { notify } = useNotifier()
-const { path: currentPath } = injection(kInstance)
-const { groups, groupsSet, edit, createGroup, group } = useInstanceGroupOps()
+const { path: currentPath, instance: currentInstance } = injection(kInstance)
+const { groups, edit, createGroup, group, removeFromGroup } = useInstanceGroupOps()
+
+const baseSettingRef = ref<InstanceType<typeof BaseSetting> | null>(null)
+
+const resolvedInstanceName = computed(() => {
+  if (props.instanceName) return props.instanceName
+  if (!currentInstance.value) return ''
+  return (
+    currentInstance.value.name ||
+    (currentInstance.value.runtime.minecraft
+      ? `Minecraft ${currentInstance.value.runtime.minecraft}`
+      : '')
+  )
+})
+
+function requestClose() {
+  if (baseSettingRef.value && !baseSettingRef.value.confirmCanLeave()) {
+    return
+  }
+  emit('update:modelValue', false)
+}
+
+function onDialogModelUpdate(val: boolean) {
+  if (!val) {
+    requestClose()
+  } else {
+    emit('update:modelValue', true)
+  }
+}
 
 const folderColorPresets = ['#2196F3', '#4CAF50', '#9C27B0', '#FF9800', '#E91E63', '#00BCD4', '#FF5722', '#607D8B']
 
@@ -292,11 +327,13 @@ const currentGroup = computed<InstanceGroupData | undefined>(() => {
   return existingGroups.value.find((g) => g.instances.includes(currentPath.value))
 })
 
+const currentGroupBaseColor = computed(() => getBaseColor(currentGroup.value?.color))
+
 const currentGroupDisplayName = computed(() => {
   if (!currentGroup.value) return t('bigPicture.folderNone')
   if (currentGroup.value.name?.trim()) return currentGroup.value.name
   const idx = existingGroups.value.indexOf(currentGroup.value)
-  return `${t('bigPicture.folder')} ${idx + 1}`
+  return t('bigPicture.folderNumbered', { number: idx + 1 })
 })
 
 function onAssignFolder(targetGroup: InstanceGroupData) {
@@ -307,29 +344,16 @@ function onAssignFolder(targetGroup: InstanceGroupData) {
 
 function onRemoveFromFolder() {
   if (!currentGroup.value || !currentPath.value) return
-  const data = groups.value
-  const newOrders = []
-  for (const item of data) {
-    if (typeof item === 'string') {
-      newOrders.push(item)
-    } else if (item.id === currentGroup.value.id) {
-      const remaining = item.instances.filter((p: string) => p !== currentPath.value)
-      if (remaining.length > 0) {
-        newOrders.push({ ...item, instances: remaining })
-      }
-      newOrders.push(currentPath.value)
-    } else {
-      newOrders.push(item)
-    }
-  }
-  groupsSet(newOrders)
+  removeFromGroup(currentPath.value, currentGroup.value.id)
   notify({ level: 'info', title: t('bigPicture.removeFromFolder') })
 }
 
-// Edit Folder Dialog
+// Edit Folder Dialog (snapshot target ID and preserve existing gradient unless user picks a new color)
 const editFolderDialog = ref(false)
+const editFolderTargetId = ref('')
 const editFolderName = ref('')
 const editFolderColor = ref('#2196F3')
+const editFolderColorChanged = ref(false)
 
 function getBaseColor(val?: string): string | undefined {
   if (!val) return undefined
@@ -340,25 +364,40 @@ function getBaseColor(val?: string): string | undefined {
 
 function openEditFolderDialog() {
   if (!currentGroup.value) return
+  editFolderTargetId.value = currentGroup.value.id
   editFolderName.value = currentGroup.value.name || ''
   editFolderColor.value = getBaseColor(currentGroup.value.color) || '#2196F3'
+  editFolderColorChanged.value = false
   editFolderDialog.value = true
 }
 
+function selectEditFolderColor(color: string) {
+  editFolderColor.value = color
+  editFolderColorChanged.value = true
+}
+
 function onSaveEditFolder() {
-  if (!currentGroup.value || !editFolderName.value.trim()) return
-  edit(currentGroup.value.id, {
-    name: editFolderName.value.trim(),
-    color: editFolderColor.value,
+  const targetId = editFolderTargetId.value
+  const name = editFolderName.value.trim()
+  if (!targetId || !name) return
+  edit(targetId, {
+    name,
+    ...(editFolderColorChanged.value ? { color: editFolderColor.value } : {}),
   })
   editFolderDialog.value = false
   notify({ level: 'success', title: t('bigPicture.editFolder') })
 }
 
-// Create Folder Dialog
+// Create Folder Dialog (always reset draft on open)
 const createFolderDialog = ref(false)
 const newFolderName = ref('')
 const newFolderColor = ref('#2196F3')
+
+function openCreateFolderDialog() {
+  newFolderName.value = ''
+  newFolderColor.value = '#2196F3'
+  createFolderDialog.value = true
+}
 
 function onConfirmCreateFolder() {
   const name = newFolderName.value.trim()
@@ -366,7 +405,7 @@ function onConfirmCreateFolder() {
   createGroup(currentPath.value, name, newFolderColor.value)
   createFolderDialog.value = false
   newFolderName.value = ''
-  notify({ level: 'success', title: `${t('bigPicture.createFolder')}: ${name}` })
+  notify({ level: 'success', title: t('bigPicture.folderCreated', { name }) })
 }
 </script>
 

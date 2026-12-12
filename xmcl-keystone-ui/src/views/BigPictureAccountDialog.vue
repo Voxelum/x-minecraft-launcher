@@ -31,32 +31,31 @@
           data-gamepad-focusable
           @click="model = false"
         >
-          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <span v-if="gamepadActive" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
           <v-icon v-else size="20">close</v-icon>
         </button>
       </div>
 
       <v-divider class="my-0" />
 
-      <!-- Account List -->
+      <!-- Account List (sibling buttons so Remove never nests inside Select) -->
       <div class="flex flex-col gap-3">
         <div
           v-for="entry in accountEntries"
           :key="entry.key"
-          class="flex items-center justify-between p-4 rounded-2xl border-2 transition-all cursor-pointer"
+          class="flex items-center justify-between gap-2 p-2 rounded-2xl border-2 transition-all"
           :class="
             entry.isCurrent
               ? 'bg-primary/20 border-primary shadow-lg shadow-primary/10'
               : 'bg-white/5 border-transparent hover:bg-white/10 hover:border-white/20'
           "
-          role="button"
-          tabindex="0"
-          data-gamepad-focusable
-          @click="onSwitchAccount(entry)"
-          @keydown.enter.prevent="onSwitchAccount(entry)"
-          @keydown.space.prevent="onSwitchAccount(entry)"
         >
-          <div class="flex items-center gap-4 min-w-0">
+          <button
+            type="button"
+            class="flex items-center gap-4 min-w-0 flex-1 text-left bg-transparent border-0 p-2 cursor-pointer outline-none"
+            data-gamepad-focusable
+            @click="onSwitchAccount(entry)"
+          >
             <PlayerAvatar
               class="overflow-hidden rounded-full ring-2 flex-shrink-0"
               :class="entry.isCurrent ? 'ring-primary' : 'ring-white/20'"
@@ -85,16 +84,17 @@
                 </span>
               </div>
             </div>
-          </div>
+          </button>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 pr-2 shrink-0">
             <button
-              v-if="!entry.isCurrent"
+              v-if="entry.canRemoveAccount"
               type="button"
-              class="w-9 h-9 rounded-xl bg-red-500/10 hover:bg-red-500/25 text-red-400 flex items-center justify-center transition-colors"
-              title="Remove Account"
+              class="w-9 h-9 rounded-xl bg-red-500/10 hover:bg-red-500/25 text-red-400 flex items-center justify-center transition-colors border-0 cursor-pointer"
+              :title="t('bigPicture.removeAccount')"
+              :aria-label="t('bigPicture.removeAccount')"
               data-gamepad-focusable
-              @click.stop="onRemoveAccount(entry)"
+              @click="requestRemoveAccount(entry)"
             >
               <v-icon size="18">delete</v-icon>
             </button>
@@ -115,16 +115,57 @@
         data-gamepad-focusable
         @click="onAddAccount"
       >
-        <span v-if="gamepadConnected" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
+        <span v-if="gamepadActive" class="bp-glyph bp-glyph--a">{{ buttonALabel }}</span>
         <v-icon size="22">person_add</v-icon>
         <span>{{ t('bigPicture.addAccount') }}</span>
       </button>
     </div>
+
+    <!-- Confirm Account Removal Dialog -->
+    <v-dialog v-model="confirmRemoveDialog" max-width="440">
+      <div class="bp-subpage-card !m-0 !p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
+            <v-icon color="error" size="24">person_remove</v-icon>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">{{ t('bigPicture.removeAccount') }}</h3>
+            <div class="text-xs text-white/50">
+              {{ pendingRemoveUser?.username }}
+            </div>
+          </div>
+        </div>
+        <p class="text-sm text-white/70">
+          {{ t('bigPicture.removeAccountConfirm', { name: pendingRemoveUser?.username || '' }) }}
+        </p>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            class="bp-sec-btn !px-5 !py-2.5 text-sm"
+            :disabled="removingAccount"
+            data-gamepad-focusable
+            @click="confirmRemoveDialog = false"
+          >
+            <span>{{ t('shared.cancel') }}</span>
+          </button>
+          <button
+            type="button"
+            class="bp-play-btn !bg-red-600 hover:!bg-red-500 !px-6 !py-2.5 text-sm font-bold"
+            :disabled="removingAccount"
+            data-gamepad-focusable
+            @click="confirmRemoveAccount"
+          >
+            <v-icon size="18">delete</v-icon>
+            <span>{{ t('delete.yes') }}</span>
+          </button>
+        </div>
+      </div>
+    </v-dialog>
   </v-dialog>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
 import { useGamepad } from '@/composables/gamepad'
@@ -156,7 +197,7 @@ const model = computed({
 
 const { t } = useI18n()
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 
@@ -169,29 +210,35 @@ interface AccountEntry {
   user: UserProfile
   profile: GameProfileAndTexture | undefined
   isCurrent: boolean
+  canRemoveAccount: boolean
 }
 
 const accountEntries = computed<AccountEntry[]>(() => {
   const entries: AccountEntry[] = []
+  const canDeleteOtherUsers = users.value.length > 1
   for (const u of users.value) {
+    const isActiveUser = u.id === userProfile.value.id
     const profileIds = Object.keys(u.profiles)
     if (profileIds.length === 0) {
       entries.push({
         key: u.id,
         user: u,
         profile: undefined,
-        isCurrent: u.id === userProfile.value.id,
+        isCurrent: isActiveUser,
+        canRemoveAccount: !isActiveUser && canDeleteOtherUsers,
       })
       continue
     }
-    for (const pid of profileIds) {
+    profileIds.forEach((pid, index) => {
       entries.push({
         key: `${u.id}:${pid}`,
         user: u,
         profile: u.profiles[pid],
-        isCurrent: u.id === userProfile.value.id && pid === u.selectedProfile,
+        isCurrent: isActiveUser && pid === u.selectedProfile,
+        // Never allow removing the active user via a sibling profile, and show remove only once per user.
+        canRemoveAccount: !isActiveUser && canDeleteOtherUsers && index === 0,
       })
-    }
+    })
   }
   return entries
 })
@@ -220,8 +267,31 @@ async function onSwitchAccount(entry: AccountEntry) {
   model.value = false
 }
 
-async function onRemoveAccount(entry: AccountEntry) {
-  await removeUser(entry.user)
+const confirmRemoveDialog = ref(false)
+const removingAccount = ref(false)
+const pendingRemoveUser = ref<UserProfile | null>(null)
+
+function requestRemoveAccount(entry: AccountEntry) {
+  if (!entry.canRemoveAccount) return
+  pendingRemoveUser.value = entry.user
+  confirmRemoveDialog.value = true
+}
+
+async function confirmRemoveAccount() {
+  const target = pendingRemoveUser.value
+  if (!target || removingAccount.value) return
+  if (target.id === userProfile.value.id) {
+    confirmRemoveDialog.value = false
+    return
+  }
+  removingAccount.value = true
+  try {
+    await removeUser(target)
+    confirmRemoveDialog.value = false
+  } finally {
+    removingAccount.value = false
+    pendingRemoveUser.value = null
+  }
 }
 
 function onAddAccount() {

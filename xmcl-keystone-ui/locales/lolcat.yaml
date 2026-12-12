@@ -2848,6 +2848,7 @@ blueprint:
   cmsBrowseOnly: BROWSE ONLY
   loadMore: LOAD MORE
 gamepad:
+  detectedTitle: GAMEPAD DETECTED
   connected: CONTROLLER CONNECTED
   guideTitle: CONTROLLER CONTROLS
   enableSwitchLabel: GAMEPAD CONTROLS
@@ -2855,7 +2856,6 @@ gamepad:
   disabledState: DISABLED
   toggle: TOGGLE
   disabledNotify: GAMEPAD CONTROLS DISABLED.
-  disconnected: CONTROLLER DISCONNECTED
   enabledNotify: GAMEPAD CONTROLS ENABLED! USE D-PAD/LEFT STICK TO NAVIGATE, {btnA} TO SELECT, {btnB} TO GO BACK.
   guide:
     confirm: SELECT
@@ -2872,6 +2872,8 @@ gamepad:
   modInstalled: CONTROLLER MOD INSTALLED SUCCESSFULLY! IT WILL BE ACTIVE NEXT TIME YOU LAUNCH MINECRAFT.
   modInstalledNotify: '{name} HAS BEEN INSTALLED FOR IN-GAME CONTROLLER SUPPORT.'
   modNotFound: NO COMPATIBLE VERSION FOUND FOR {loader} ON MINECRAFT {version}.
+  modMidnightControlsDesc: FULL CONTROLLER SUPPORT WIF ON-SCREEN HINTZ 4 FABRIC AN QUILT.
+  modControllableDesc: XBOX AN PLAYSTATION CONTROLLER SUPPORT 4 FORGE AN NEOFORGE.
   autoEnableLabel: AUTO ENABLE CONTROLS
   autoEnableHint: AUTOMATICALLY ENABLE GAMEPAD NAVIGATION WHEN A CONTROLLER IS DETECTED.
   autoOpenKeyboardLabel: AUTO OPEN STEAM KEYBOARD
@@ -2887,7 +2889,7 @@ gamepad:
   steamDeckDesc: WE DETECTED THAT YOU ARE RUNNING ON STEAM DECK. WOULD YOU LIKE TO ADD XMCL TO YOUR STEAM LIBRARY AS A NON-STEAM GAME FOR FULL STEAM OVERLAY AND CONTROLLER INTEGRATION IN GAMING MODE?
   steamDeckAddBtn: ADD TO STEAM ({btn})
   steamDeckCancelBtn: CANCEL ({btn})
-  detectedTitle: GAMEPAD DETECTED
+  disconnected: CONTROLLER DISCONNECTED
 bigPicture:
   title: BIG PICTURE MODE
   description: FULL-SCREEN COUCH AND GAMEPAD EXPERIENCE INSPIRED BY STEAM BIG PICTURE.
@@ -3001,6 +3003,74 @@ bigPicture:
   qaHelpDesc: CONTROLLER CONTROLS AND GUIDE
   qaFeedbackDesc: REPORT AN ISSUE OR GIVE FEEDBACK
   qaExitDesc: RETURN TO DESKTOP MODE
+  helpTitle: HALP & CONTROLLER CONTROLZ
+  helpSubtitle: CONSOLE-STYLE NAVIGASHUN AN CONTROLLER SHORTCUTZ
+  helpConfirmDesc: LAUNCH GAME OR ACTIVATE TEH FOCUSED ITEM
+  helpBackDesc: CLOSE TEH CURRENT MODAL OR GO BAK TO PREVIOUZ VIEW
+  helpSwitchTabDesc: SWITCH BETWEEN LIBRARY, DISCOVER, MULTIPLAYER, AN SETTINGZ
+  helpNavigateDesc: MOVE FOCUZ ACROSS CONTROLZ
+  helpEscDesc: CLOSE MODAL OR GO BAK TO LIBRARY
+  helpF11Desc: TOGGLE FULLSCREEN
+  keyboardShortcuts: KEYBOARD SHORTCUTZ
+  dpad: D-PAD
+  dpadAndStick: D-PAD / L-STICK
+  launchingGame: 'LAUNCHIN: {name}'
+  stopGameFailed: FAILED 2 STOP GAME
+  defaultVersion: DEFAULT
+  deleteInstanceSuccess: '{name} DELETED'
+  deleteInstanceFailed: FAILED 2 DELETE INSTANCE
+  playtimeHoursMinutes: '{hours}H {minutes}M'
+  playtimeMinutes: '{minutes}M'
+  folderCreated: 'FOLDER CREATED: {name}'
+  folderNumbered: FOLDER {number}
+  unnamedInstance: INSTANCE
+  screenshotsCount: '{count} SCREENSHOTZ'
+  screenshotNumber: SCREENSHOT {number}
+  imageFileFilter: IMAGE
+  createInstanceFailed: FAILED 2 CREATE INSTANCE
+  instanceCreatedSuccess: '{title} CREATED SUCCESSFULLY!'
+  removeAccount: REMOVE ACCOUNT
+  removeAccountConfirm: REMOVE ACCOUNT "{name}" FROM DIS LAUNCHER? U CAN SIGN IN AGAIN LATER.
+  quickMenuSearchPlaceholder: SEARCH ACTIONZ OR INSTANCEZ...
+  modsEnabledSummary: '{enabled} / {total} ENABLED'
+  modToggleFailed: FAILED 2 TOGGLE MOD
+  worldsCount: '{count} WORLDZ IN DIS INSTANCE'
+  noWorldsHint: NO WORLDZ FOUND IN DIS INSTANCE YET.
+  launchWorldFailed: FAILED 2 LAUNCH WORLD
+  shaderEngineActive: '{name} ACTIVE'
+  shaderEngineRecommended: IRIS OR OPTIFINE RECOMMENDED
+  shaderEngineRequiredHint: INSTALL IRIS, OCULUS, OR OPTIFINE IN DIS INSTANCE 2 ACTIVATE SHADER PACKZ.
+  installedCount: '{count} INSTALLED'
+  shaderOffDesc: DISABLE EXTERNAL SHADERZ
+  blueprintsCount: '{count} BLUEPRINTZ AN SCHEMATICZ IN DIS INSTANCE'
+  blocksCount: '{count} BLOCKZ'
+  byAuthor: BY {author}
+  downloadsCount: '{count} DOWNLOADZ'
+  marketEmpty: NO MATCHIN RESULTZ FOUND
+  targetInstance: TARGET INSTANCE
+  noJavaInstanceSelected: NO JAVA EDITION INSTANCE AVAILABLE
+  targetWorld: TARGET WORLD
+  noWorldsForDatapack: CREATE OR OPEN A WORLD IN DIS INSTANCE B4 INSTALLIN A DATAPACK.
+  loadingVersions: LOADIN VERSIONZ…
+  loadVersionsFailed: FAILED 2 LOAD PROJECT VERSIONZ
+  datapacks: DATAPACKZ
+  sortDownloads: MOST DOWNLOADZ
+  sortPopularity: POPULARITY
+  sortNewest: NEWEST
+  sortUpdated: UPDATED
+  searchFailed: FAILED 2 SEARCH PROJECTZ
+  installFailed: INSTALLASHUN FAILED
+  togetherP2P: TOGETHER P2P
+  noServersTitle: NO SERVERZ YET
+  serverLaunchFailed: FAILED 2 LAUNCH SERVER
+  invalidServerAddress: INVALID SERVER ADDRESS
+  serverAdded: SERVER ADDED
+  serverAddFailed: FAILED 2 ADD SERVER
+  joinRoomFailed: FAILED 2 UPDATE P2P ROOM
+  copyFailed: FAILED 2 COPY 2 CLIPBOARD
+  joinLanFailed: FAILED 2 CONNECT 2 LAN GAME
+  testRumbleHint: SEND A SHORT VIBRASHUN PULSE 2 UR ACTIVE CONTROLLER
+  testRumbleUnavailable: NO CONTROLLER WIF VIBRASHUN SUPPORT DETECTED
 xmclAccount:
   accountSummary: AKKOUNT
   confirmMerge: CONFIRM AKKOUNT MERGE

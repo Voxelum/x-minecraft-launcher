@@ -1535,7 +1535,7 @@ save:
   openFolder: Сақтау қалтасын ашу
   searchHint: CurseForge-те әлемдерді іздеу
   searchSaves: Сақтауларды іздеу
-  empty: No worlds found
+  empty: Әлемдер табылмады
   duplicate: Сақтау көшірмесін жасау
   chunkSelectMode: Чанктарды таңдау
   panMode: Жылжыту
@@ -2404,7 +2404,7 @@ shaderPack:
   market: Шейдер маркеті
   noPacks: Шейдер пакеттері орнатылмаған
   search: Шейдер пакеттерін іздеу...
-  'off': 'Off'
+  'off': Өшірулі
   noLocalPacksFound: Іздеуге сәйкес жергілікті шейдерлер жинағы табылмады.
   noPacksInstalled: Сізде ешқандай шейдерлер жинағы орнатылмаған.
   translate:
@@ -2845,159 +2845,229 @@ blueprint:
   loadMore: Көбірек жүктеу
   cmsBrowseOnly: Бұл дереккөз тек шолу үшін; жүктеп алу үшін веб-сайтты ашыңыз.
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
-  guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
   detectedTitle: Геймпад анықталды
+  connected: Контроллер қосылды
+  guideTitle: Контроллермен басқару
+  enableSwitchLabel: Геймпадпен басқару
+  enabledState: Қосулы
+  disabledState: Өшірулі
+  toggle: Ауыстыру
+  disabledNotify: Геймпадпен басқару өшірілді.
+  enabledNotify: Геймпадпен басқару қосылды! Шарлау үшін крестовинаны/сол стикті, таңдау үшін {btnA}, артқа қайту үшін {btnB} батырмасын пайдаланыңыз.
+  guide:
+    confirm: Таңдау
+    navigate: Шарлау
+    tabs: Қойындыларды ауыстыру
+    sections: Бөлімдерді ауыстыру
+    launch: Ойынды іске қосу
+    instanceSettings: Дана баптаулары
+  modSuggestTitle: Контроллер моды
+  modSuggestBody: Minecraft ішінде геймпадты пайдалану үшін контроллер модын орнату ұсынылады. Мод жүктегішіңізге сәйкес модты орнатқыңыз келе ме?
+  modInstall: Модты орнату
+  modSkip: Өткізіп жіберу
+  modDone: Дайын
+  modInstalled: Контроллер моды сәтті орнатылды! Ол Minecraft ойынын келесі рет іске қосқанда белсенді болады.
+  modInstalledNotify: 'Ойын ішінде контроллерді қолдау үшін {name} орнатылды.'
+  modNotFound: Minecraft {version} нұсқасындағы {loader} үшін үйлесімді нұсқа табылмады.
+  modMidnightControlsDesc: Fabric және Quilt үшін экрандық нұсқаулары бар толық контроллер қолдауы.
+  modControllableDesc: Forge және NeoForge үшін Xbox және PlayStation контроллерлерін қолдау.
+  autoEnableLabel: Басқаруды автоқосу
+  autoEnableHint: Контроллер анықталғанда геймпадпен шарлауды автоматты түрде қосу.
+  autoOpenKeyboardLabel: Steam пернетақтасын автоашу
+  autoOpenKeyboardHint: Мәтін енгізу өрістеріне фокус түскенде Steam экрандық пернетақтасын ашу.
+  focusTooltipsLabel: Фокуста кеңестерді көрсету
+  focusTooltipsHint: Геймпад фокусымен элементтерді шарлағанда қалқымалы кеңестерді көрсету.
+  disableModPromptLabel: Контроллер моды ұсыныстарын өшіру
+  disableModPromptHint: Геймпадпен іске қосқанда контроллер модтарын орнатуды ұсынбау.
+  settingSteamTitle: Іске қосқышты Steam-ге қосу
+  steamAddedNotify: Іске қосқыш Steam кітапханасына сәтті қосылды! Оны көру үшін Steam-ді қайта іске қосыңыз.
+  steamAlreadyAddedNotify: Іске қосқыш Steam кітапханаңызда бұрыннан бар.
+  steamDeckTitle: Steam Deck анықталды
+  steamDeckDesc: Сіз Steam Deck құрылғысында жұмыс істеп жатқаныңызды анықтадық. Ойын режимінде толық Steam қабаттасуы мен контроллер интеграциясы үшін XMCL-ді Steam кітапханасына бөгде ойын ретінде қосқыңыз келе ме?
+  steamDeckAddBtn: Steam-ге қосу ({btn})
+  steamDeckCancelBtn: Бас тарту ({btn})
+  disconnected: Контроллер ажыратылды
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture режимі
+  description: Steam Big Picture шабытымен жасалған, диван мен геймпадқа арналған толық экранды интерфейс.
   enter: Big Picture режиміне кіру
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  exit: Big Picture режимінен шығу
+  launchByDefault: Әдепкі бойынша Big Picture режимінде іске қосу
+  launchByDefaultHint: Іске қосқышты ашқанда автоматты түрде Big Picture режимінде ашу.
+  autoOnGamepad: Контроллер қосылғанда автокіру
+  autoOnGamepadHint: Геймпад анықталғанда Big Picture режиміне ауысу.
+  library: Кітапхана
+  discover: Шолу
+  multiplayer: Желілік ойын
+  settings: Баптаулар
+  play: Ойнау
+  launching: Іске қосылуда...
+  running: Жұмыс істеуде
+  stop: Тоқтату
+  manage: Басқару
+  instanceSettings: Параметрлер
+  openFolder: Қалтаны ашу
+  addInstance: Дана қосу
+  noInstances: Даналар табылмады
+  createFirstInstance: Бастау үшін дана жасаңыз немесе импорттаңыз
+  recentInstances: Даналар
+  controllerConnected: Контроллер қосылды
+  noController: Пернетақта және тінтуір
+  virtualKeyboard: Виртуалды пернетақта
+  switchTab: Қойындыларды ауыстыру
+  quickMenu: Жылдам мәзір
+  quickMenuDesc: Ойындарға, баптауларға және іске қосқыш әрекеттеріне жылдам қол жеткізу
+  quickActions: Жылдам әрекеттер
+  mods: Модтар және плагиндер
+  noRunningTasksHint: Барлық жүктеулер, орнатулар және фондық тапсырмалар аяқталды.
+  tasks: Тапсырмалар
+  battery: Батарея
+  charging: Зарядталуда
+  desktopMode: Жұмыс үстелі режимі
+  testRumble: Дірілді тексеру
+  testRumbleSuccess: Контроллерге діріл сигналы жіберілді!
+  filterCompatibleOnly: '{version} нұсқасымен үйлесімді'
+  showAllVersions: Барлық нұсқалар
+  installedSuccess: '{title} сәтті орнатылды!'
+  noVersionsFound: Бұл элемент үшін үйлесімді нұсқалар табылмады.
+  joinRoom: Бөлмеге қосылу
+  shareGame: Ойынды құру және бөлісу
+  changeBackground: Фонды өзгерту
+  backgroundDialogTitle: Ойын фонының баптаулары
+  bgModeAuto: Әдепкі (Авто)
+  bgModeTheme: Дана тақырыбының фоны
+  bgModeThemeSubtitle: Дана тақырыбында бапталған тұсқағазды пайдалану
+  bgModeScreenshots: Ойын скриншоттары
+  bgModeScreenshotsSubtitle: Слайд-шоу немесе ойыннан нақты скриншот
+  bgModeIcon: Дана белгішесі
+  bgModeIconSubtitle: Ойын белгішесін жеңіл фон ретінде пайдалану
+  bgModeCustom: Өз суретіңіз
+  bgModeCustomSubtitle: Компьютеріңізден сурет таңдау
+  selectImageFile: Файлды таңдау...
+  slideshowAll: Барлық скриншоттардың слайд-шоуы
+  noScreenshotsAvailable: Бұл данада скриншоттар табылмады
+  noThemeBgAvailable: Бұл дана үшін тақырып фоны бапталмаған
+  resetDefaultBg: Әдепкіге қайтару
+  newInstanceTitle: Ойын данасын жасау
+  newInstanceDesc: Жаңа ойыныңыз үшін мод жүктегіші мен нұсқасын таңдаңыз
+  editionToggle: Ойын басылымы
+  loaderTitle: Мод жүктегіші
+  mcVersion: Minecraft нұсқасы
+  createGame: Ойын жасау
+  creatingGame: Жасалуда…
+  accountSwitcherTitle: Тіркелгілер
+  accountSwitcherHint: Белсенді тіркелгіні таңдаңыз немесе жаңасын қосыңыз
+  currentAccount: Ағымдағы
+  tokenExpired: Сеанс мерзімі бітті
+  addAccount: Жаңа тіркелгі қосу
+  connectedRoom: P2P бөлмесі
+  roomMembers: Бөлме мүшелері
+  copyRoomCode: Бөлме кодын көшіру
+  roomCodeCopied: Бөлме коды алмасу буферіне көшірілді!
+  tagMap: КАРТА
+  tagDatapack: ДЕРЕКТЕР ЖИНАҒЫ
+  tagModpack: МОД-ПАК
+  tagResourcepack: РЕСУРСТАР ЖИНАҒЫ
+  tagShader: ШЕЙДЕР
+  tagMod: МОД
+  allInstances: Барлық даналар
+  folder: Қалта
+  ungrouped: Топталмаған
+  stopGame: Ойынды тоқтату
+  forceKill: Мәжбүрлеп жабу
+  forceKillHint: Ойын процесін дереу мәжбүрлеп аяқтау (Апаттық тоқтату)
+  gameStopped: Ойын тоқтатылды
+  gameKilled: Ойын аяқталды
+  gameKilledBody: Ойын процесі мәжбүрлі түрде жабылды.
+  clickToViewGame: 'Іске қосулы: {name} (Көру үшін басыңыз)'
+  createFolder: Қалта жасау
+  folderName: Қалта атауы
+  folderColor: Қалта түсі
+  folderNone: Топталмаған
+  removeFromFolder: Қалтадан алып тастау
+  editFolder: Қалта стилін өңдеу
+  folderSettingTitle: Дана қалтасы
+  qaLaunchDesc: Ойынды іске қосу
+  qaLaunchInstance: '{name} іске қосу'
+  qaAddInstanceDesc: Жаңа Minecraft данасын жасау
+  qaTasksDesc: Жүктеулер мен қосылымдарды көру
+  qaModsDesc: Орнатылған модтарды басқару
+  qaInstanceSettingsDesc: Жад, ажыратымдылық, нұсқалар
+  qaFolderDesc: Қалтаны файл шолғышында ашу
+  qaBackgroundDesc: Фондық тұсқағазды баптау
+  qaAccountDesc: Пайдаланушы профилін ауыстыру немесе қосу
+  qaDiscoverDesc: Модтарды, ресурстар жинақтарын және карталарды шолу
+  qaHelpDesc: Контроллермен басқару және нұсқаулық
+  qaFeedbackDesc: Мәселе туралы хабарлау немесе пікір қалдыру
+  qaExitDesc: Жұмыс үстелі режиміне оралу
+  helpTitle: Анықтама және контроллермен басқару
+  helpSubtitle: Консоль стиліндегі шарлау және контроллер перне тіркесімдері
+  helpConfirmDesc: Ойынды іске қосу немесе фокустағы элементті белсендіру
+  helpBackDesc: Ағымдағы терезені жабу немесе алдыңғы көрініске оралу
+  helpSwitchTabDesc: Кітапхана, Шолу, Желілік ойын және Баптаулар арасында ауысу
+  helpNavigateDesc: Фокусты басқару элементтері бойынша жылжыту
+  helpEscDesc: Терезені жабу немесе Кітапханаға оралу
+  helpF11Desc: Толық экран режимін ауыстыру
+  keyboardShortcuts: Пернетақта тіркесімдері
+  dpad: Крестовина
+  dpadAndStick: Крестовина / Сол стик
+  launchingGame: 'Іске қосылуда: {name}'
+  stopGameFailed: Ойынды тоқтату сәтсіз аяқталды
+  defaultVersion: Әдепкі
+  deleteInstanceSuccess: '{name} жойылды'
+  deleteInstanceFailed: Дананы жою сәтсіз аяқталды
+  playtimeHoursMinutes: '{hours} сағ {minutes} мин'
+  playtimeMinutes: '{minutes} мин'
+  folderCreated: 'Қалта жасалды: {name}'
+  folderNumbered: 'Қалта {number}'
+  unnamedInstance: Дана
+  screenshotsCount: '{count} скриншот'
+  screenshotNumber: 'Скриншот {number}'
+  imageFileFilter: Сурет
+  createInstanceFailed: Дана жасау сәтсіз аяқталды
+  instanceCreatedSuccess: '{title} сәтті жасалды!'
+  removeAccount: Тіркелгіні жою
+  removeAccountConfirm: '«{name}» тіркелгісін осы іске қосқыштан жою керек пе? Кейінірек қайта кіре аласыз.'
+  quickMenuSearchPlaceholder: Әрекеттерді немесе даналарды іздеу...
+  modsEnabledSummary: '{enabled} / {total} қосулы'
+  modToggleFailed: Модты ауыстыру сәтсіз аяқталды
+  worldsCount: 'Бұл данада {count} әлем бар'
+  noWorldsHint: Бұл данада әзірге әлемдер табылмады.
+  launchWorldFailed: Әлемді іске қосу сәтсіз аяқталды
+  shaderEngineActive: '{name} белсенді'
+  shaderEngineRecommended: Iris немесе OptiFine ұсынылады
+  shaderEngineRequiredHint: Шейдерлер жинағын қосу үшін осы данаға Iris, Oculus немесе OptiFine орнатыңыз.
+  installedCount: '{count} орнатылды'
+  shaderOffDesc: Сыртқы шейдерлерді өшіру
+  blueprintsCount: 'Бұл данада {count} сызба мен схема бар'
+  blocksCount: '{count} блок'
+  byAuthor: 'авторы: {author}'
+  downloadsCount: '{count} жүктеу'
+  marketEmpty: Сәйкес нәтижелер табылмады
+  targetInstance: Мақсатты дана
+  noJavaInstanceSelected: Қолжетімді Java Edition данасы жоқ
+  targetWorld: Мақсатты әлем
+  noWorldsForDatapack: Деректер жинағын орнатпас бұрын осы данада әлем жасаңыз немесе ашыңыз.
+  loadingVersions: Нұсқалар жүктелуде…
+  loadVersionsFailed: Жоба нұсқаларын жүктеу сәтсіз аяқталды
+  datapacks: Деректер жинақтары
+  sortDownloads: Ең көп жүктелген
+  sortPopularity: Танымалдылық
+  sortNewest: Ең жаңа
+  sortUpdated: Жаңартылған
+  searchFailed: Жобаларды іздеу сәтсіз аяқталды
+  installFailed: Орнату сәтсіз аяқталды
+  togetherP2P: Бірге P2P
+  noServersTitle: Әзірге серверлер жоқ
+  serverLaunchFailed: Серверді іске қосу сәтсіз аяқталды
+  invalidServerAddress: Жарамсыз сервер мекенжайы
+  serverAdded: Сервер қосылды
+  serverAddFailed: Серверді қосу сәтсіз аяқталды
+  joinRoomFailed: P2P бөлмесін жаңарту сәтсіз аяқталды
+  copyFailed: Алмасу буферіне көшіру сәтсіз аяқталды
+  joinLanFailed: Жергілікті желі ойынына қосылу сәтсіз аяқталды
+  testRumbleHint: Белсенді контроллерге қысқа діріл импульсін жіберу
+  testRumbleUnavailable: Дірілді қолдайтын контроллер анықталмады
 title: XMCL
 minecraftFriends:
   accept: Қабылдау

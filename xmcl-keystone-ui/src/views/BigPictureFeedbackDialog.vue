@@ -27,7 +27,7 @@
           data-gamepad-focusable
           @click="$emit('update:modelValue', false)"
         >
-          <span v-if="gamepadConnected" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
+          <span v-if="gamepadActive" class="bp-glyph bp-glyph--b !mr-0">{{ buttonBLabel }}</span>
           <v-icon v-else size="20">close</v-icon>
         </button>
       </div>
@@ -36,16 +36,14 @@
 
       <!-- Content -->
       <div class="flex-1 overflow-y-auto pt-3 custom-scrollbar flex flex-col gap-4">
-        <!-- Community Channels -->
+        <!-- Community Channels (proper external browser links matching AppFeedbackDialog) -->
         <div class="flex flex-col gap-2">
           <!-- GitHub -->
-          <div
-            class="bp-setting-row !p-4 cursor-pointer"
-            tabindex="0"
-            role="button"
+          <a
+            href="https://github.com/Voxelum/x-minecraft-launcher/issues/new"
+            target="browser"
+            class="bp-setting-row !p-4 cursor-pointer no-underline text-inherit"
             data-gamepad-focusable
-            @click="openUrl('https://github.com/Voxelum/x-minecraft-launcher/issues')"
-            @keydown.enter="openUrl('https://github.com/Voxelum/x-minecraft-launcher/issues')"
           >
             <div class="flex items-center gap-3">
               <div
@@ -65,16 +63,14 @@
               </div>
             </div>
             <v-icon size="20" class="text-white/40">open_in_new</v-icon>
-          </div>
+          </a>
 
           <!-- Discord -->
-          <div
-            class="bp-setting-row !p-4 cursor-pointer"
-            tabindex="0"
-            role="button"
+          <a
+            href="https://discord.gg/W5XVwYY7GQ"
+            target="browser"
+            class="bp-setting-row !p-4 cursor-pointer no-underline text-inherit"
             data-gamepad-focusable
-            @click="openUrl('https://discord.gg/WUm4HAqmBn')"
-            @keydown.enter="openUrl('https://discord.gg/WUm4HAqmBn')"
           >
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-lg bg-[#5865F2]/20 flex items-center justify-center">
@@ -86,16 +82,14 @@
               </div>
             </div>
             <v-icon size="20" class="text-white/40">open_in_new</v-icon>
-          </div>
+          </a>
 
           <!-- Reddit -->
-          <div
-            class="bp-setting-row !p-4 cursor-pointer"
-            tabindex="0"
-            role="button"
+          <a
+            href="https://www.reddit.com/r/XMCL/"
+            target="browser"
+            class="bp-setting-row !p-4 cursor-pointer no-underline text-inherit"
             data-gamepad-focusable
-            @click="openUrl('https://www.reddit.com/r/XMCL/')"
-            @keydown.enter="openUrl('https://www.reddit.com/r/XMCL/')"
           >
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-lg bg-[#FF4500]/20 flex items-center justify-center">
@@ -107,28 +101,34 @@
               </div>
             </div>
             <v-icon size="20" class="text-white/40">open_in_new</v-icon>
-          </div>
+          </a>
 
-          <!-- Export Diagnostic Logs -->
-          <div
-            class="bp-setting-row !p-4 cursor-pointer"
-            tabindex="0"
-            role="button"
+          <!-- Export Diagnostic Report (same workflow as FeedbackCard.vue) -->
+          <button
+            type="button"
+            class="bp-setting-row !p-4 cursor-pointer w-full text-left"
+            :disabled="generatingReport"
             data-gamepad-focusable
-            @click="exportLogs"
-            @keydown.enter="exportLogs"
+            @click="exportDiagnosticReport"
           >
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-lg bg-warning/20 flex items-center justify-center">
-                <v-icon size="24" color="warning">folder_zip</v-icon>
+                <v-progress-circular
+                  v-if="generatingReport"
+                  indeterminate
+                  size="20"
+                  width="2"
+                  color="warning"
+                />
+                <v-icon v-else size="24" color="warning">folder_zip</v-icon>
               </div>
               <div class="flex flex-col">
                 <div class="font-bold text-sm text-white">{{ t('feedback.generateReport') }}</div>
-                <div class="text-xs text-white/50">{{ t('feedback.description') }}</div>
+                <div class="text-xs text-white/50">{{ t('feedback.hint') }}</div>
               </div>
             </div>
-            <v-icon size="20" class="text-white/40">folder</v-icon>
-          </div>
+            <v-icon size="20" class="text-white/40">download</v-icon>
+          </button>
         </div>
       </div>
     </div>
@@ -136,13 +136,14 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useDialog } from '@/composables/dialog'
 import { useService } from '@/composables/service'
+import { useNotifier } from '@/composables/notifier'
 import { BaseServiceKey } from '@xmcl/runtime-api'
 import { useGamepad } from '@/composables/gamepad'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     modelValue?: boolean
   }>(),
@@ -151,24 +152,43 @@ const props = withDefaults(
   },
 )
 
-const emit = defineEmits<{
+defineEmits<{
   (e: 'update:modelValue', val: boolean): void
 }>()
 
 const { t } = useI18n()
-const { handleUrl } = useService(BaseServiceKey)
-const { show: showLogDialog } = useDialog('log')
+const { notify } = useNotifier()
+const { reportItNow } = useService(BaseServiceKey)
 
 const gamepad = useGamepad()
-const gamepadConnected = gamepad.connected
+const gamepadActive = gamepad.isActive
 const buttonBLabel = gamepad.buttonB
 
-function openUrl(url: string) {
-  handleUrl(url)
-}
-
-function exportLogs() {
-  emit('update:modelValue', false)
-  showLogDialog()
+const generatingReport = ref(false)
+async function exportDiagnosticReport() {
+  if (generatingReport.value) return
+  generatingReport.value = true
+  try {
+    const { filePath } = await windowController.showSaveDialog({
+      title: t('feedback.generateSaveAs'),
+      defaultPath: 'report.zip',
+    })
+    if (filePath) {
+      await reportItNow({ destination: filePath })
+      notify({
+        level: 'success',
+        title: t('feedback.generateReport'),
+        body: filePath,
+      })
+    }
+  } catch (err: any) {
+    notify({
+      level: 'error',
+      title: t('feedback.generateReport'),
+      body: err?.message || String(err),
+    })
+  } finally {
+    generatingReport.value = false
+  }
 }
 </script>

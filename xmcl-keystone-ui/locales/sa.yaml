@@ -1726,7 +1726,7 @@ save:
   useMouseRotate: घूर्णनाय मूषकं प्रयुङ्क्त
   useScrollZoom: आकारपरिवर्तनाय स्क्रॉल-चक्रं प्रयुङ्क्त
   world: संसारः
-  empty: No worlds found
+  empty: कोऽपि लोकः न लब्धः
 screenshots:
   empty: भवतः समीपे किमपि छायाचित्रं नास्ति
   gallery: छायाचित्रदीर्घिका
@@ -2509,7 +2509,7 @@ shaderPack:
   selectSearchHint: छायाकारसञ्चयं अन्विष्य चिनोतु
   showDirectory: छायाकारनिर्देशिकां दर्शयतु
   showFile: कोशे एतं छायाकारसञ्चयं दर्शयतु
-  'off': 'Off'
+  'off': 'निष्क्रियम्'
   translate:
     badge: "अनूदितम्"
     dirInstance: "अस्मिन् उदाहरणे"
@@ -2911,6 +2911,16 @@ gamepad:
   modInstalled: नियन्त्रकमोडः सफलीभूतं संस्थापितः!
   modInstalledNotify: क्रीडायां नियन्त्रकसमर्थनाय {name} संस्थापितम्।
   modNotFound: माइनक्राफ्ट् {version} इत्यत्र {loader} कृते कोऽपि सुसङ्गतः मोडः न लब्धः।
+  modMidnightControlsDesc: Fabric तथा Quilt इत्येतयोः कृते पटलसङ्केतैः सह पूर्णनियन्त्रकसमर्थनम्।
+  modControllableDesc: Forge तथा NeoForge इत्येतयोः कृते Xbox तथा PlayStation नियन्त्रकसमर्थनम्।
+  autoEnableLabel: नियन्त्रणानि स्वतः सक्रियाणि कुरु
+  autoEnableHint: नियन्त्रके लब्धे सति क्रीडाफलकसञ्चालनं स्वतः सक्रियं कुरु।
+  autoOpenKeyboardLabel: Steam कुञ्जीपटलं स्वतः उद्घाटय
+  autoOpenKeyboardHint: पाठप्रविष्टिक्षेत्रे केन्द्रिते सति Steam पटलकुञ्जीपटलम् उद्घाटय।
+  focusTooltipsLabel: केन्द्रीकरणे उपकरणादेशान् दर्शय
+  focusTooltipsHint: क्रीडाफलककेन्द्रीकरणेन तत्त्वेषु सञ्चरन् उपकरणादेशान् प्रदर्शय।
+  disableModPromptLabel: नियन्त्रक-मोड-परामर्शान् निष्क्रियान् कुरु
+  disableModPromptHint: क्रीडाफलकेन सह क्रीडारम्भे नियन्त्रक-मोड-स्थापनाय मा पृच्छ।
   settingSteamTitle: प्रवर्तकक्रीडां स्टीम (Steam) मध्ये योजयतु
   steamAddedNotify: प्रवर्तकः स्टीम ग्रन्थालये योज्यते।
   steamAlreadyAddedNotify: प्रवर्तकः पूर्वमेव स्टीम ग्रन्थालये अस्ति।
@@ -2918,128 +2928,188 @@ gamepad:
   steamDeckDesc: भवान् Steam Deck चालयति इति ज्ञातम्।
   steamDeckAddBtn: Steam मध्ये योजयतु ({btn})
   steamDeckCancelBtn: निरस्यतु ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: नियन्त्रकः विच्छिन्नः
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Big Picture मोडं प्रविशन्तु
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  title: बृहच्चित्रप्रकारः
+  description: Steam Big Picture इत्यनेन प्रेरितः पूर्णपटलः क्रीडाफलकानुभवः।
+  enter: बृहच्चित्रप्रकारे प्रविश
+  exit: बृहच्चित्रप्रकारात् निर्गच्छ
+  launchByDefault: पूर्वनिर्धारितरूपेण बृहच्चित्रप्रकारे आरभस्व
+  launchByDefaultHint: आरम्भे प्रक्षेपकं स्वतः बृहच्चित्रप्रकारे उद्घाटय।
+  autoOnGamepad: नियन्त्रकसंयोजने स्वतः प्रविश
+  autoOnGamepadHint: क्रीडाफलके लब्धे सति बृहच्चित्रप्रकारं प्रति परिवर्तय।
+  library: सङ्ग्रहालयः
+  discover: अन्विष्यताम्
+  multiplayer: बहुक्रीडकः
+  settings: विन्यासाः
+  play: क्रीड
+  launching: आरभ्यते...
+  running: प्रचलति
+  stop: विरम
+  manage: प्रबन्धय
+  instanceSettings: विकल्पाः
+  openFolder: पुटकम् उद्घाटय
+  addInstance: उदाहरणं योजय
+  noInstances: किमपि उदाहरणं न लब्धम्
+  createFirstInstance: आरम्भाय एकम् उदाहरणं रचय अथवा आयातय
+  recentInstances: उदाहरणानि
+  controllerConnected: नियन्त्रकः सन्धितः
+  noController: कुञ्जीपटलं मूषकश्च
+  virtualKeyboard: आभासीकुञ्जीपटलम्
+  switchTab: पटलानि परिवर्तय
+  quickMenu: त्वरितसूची
+  quickMenuDesc: क्रीडाः, विन्यासाः, प्रक्षेपकक्रियाश्च प्रति त्वरितप्रवेशः
+  quickActions: त्वरितक्रियाः
+  mods: मोडाः प्लगइनानि च
+  noRunningTasksHint: सर्वाणि अवतरणानि, स्थापनानि, पृष्ठभूमिकार्याणि च समाप्तानि।
+  tasks: कार्याणि
+  battery: विद्युत्कोशः
+  charging: आवेश्यते
+  desktopMode: सङ्गणकपटलप्रकारः
+  testRumble: कम्पनं परीक्षस्व
+  testRumbleSuccess: नियन्त्रकाय कम्पनं प्रेषितम्!
+  filterCompatibleOnly: '{version} इत्यनेन सह सङ्गतम्'
+  showAllVersions: सर्वाणि संस्करणानि
+  installedSuccess: '{title} सफलतापूर्वकं स्थापितम्!'
+  noVersionsFound: एतस्मै वस्तुने किमपि सङ्गतं संस्करणं न लब्धम्।
+  joinRoom: कक्षे सम्मिल
+  shareGame: क्रीडाम् आतिथ्येन सहभाजय
+  changeBackground: पृष्ठभूमिं परिवर्तय
+  backgroundDialogTitle: क्रीडापृष्ठभूमिविन्यासाः
+  bgModeAuto: पूर्वनिर्धारितम् (स्वतः)
+  bgModeTheme: उदाहरणविषयपृष्ठभूमिः
+  bgModeThemeSubtitle: उदाहरणविषये विन्यस्तं भित्तिचित्रं प्रयुङ्क्ष्व
+  bgModeScreenshots: अन्तःक्रीडापटलचित्राणि
+  bgModeScreenshotsSubtitle: क्रीडायाः चित्रमाला अथवा विशिष्टं पटलचित्रम्
+  bgModeIcon: उदाहरणप्रतीकम्
+  bgModeIconSubtitle: क्रीडाप्रतीकं सूक्ष्मपृष्ठभूमिरूपेण प्रयुङ्क्ष्व
+  bgModeCustom: ऐच्छिकं चित्रम्
+  bgModeCustomSubtitle: स्वसङ्गणकात् ऐच्छिकं चित्रं चिनु
+  selectImageFile: सञ्चिकां चिनु...
+  slideshowAll: सर्वेषां पटलचित्राणां चित्रमाला
+  noScreenshotsAvailable: अस्मिन् उदाहरणे कानिचित् पटलचित्राणि न लब्धानि
+  noThemeBgAvailable: अस्मै उदाहरणाय कापि विषयपृष्ठभूमिः न विन्यस्ता
+  resetDefaultBg: पूर्वनिर्धारिते पुनः स्थापय
+  newInstanceTitle: क्रीडोदाहरणं रचय
+  newInstanceDesc: स्वनूतनक्रीडायै मोडभारकं संस्करणं च चिनु
+  editionToggle: क्रीडासंस्करणम्
+  loaderTitle: मोडभारकः
+  mcVersion: Minecraft संस्करणम्
+  createGame: क्रीडां रचय
+  creatingGame: रच्यते…
+  accountSwitcherTitle: खातानि
+  accountSwitcherHint: सक्रियं खातं चिनु अथवा नूतनं योजय
+  currentAccount: वर्तमानम्
+  tokenExpired: सत्रं समाप्तम्
+  addAccount: नूतनं खातं योजय
+  connectedRoom: P2P कक्षः
+  roomMembers: कक्षसदस्याः
+  copyRoomCode: कक्षसङ्केतम् अनुलिख
+  roomCodeCopied: कक्षसङ्केतः क्लिप्पटले अनुलिखितः!
+  tagMap: मानचित्रम्
+  tagDatapack: दत्तांशसञ्चयः
+  tagModpack: मोडसञ्चयः
+  tagResourcepack: संसाधनसञ्चयः
+  tagShader: छायाकारः
+  tagMod: मोडः
+  allInstances: सर्वाणि उदाहरणानि
+  folder: पुटकम्
+  ungrouped: अवर्गीकृतम्
+  stopGame: क्रीडां स्थगय
+  forceKill: बलात् पिधत्स्व
+  forceKillHint: क्रीडाप्रक्रियां तत्क्षणं समापय (आपत्कालीनस्थगनम्)
+  gameStopped: क्रीडा स्थगिता
+  gameKilled: क्रीडा समापिता
+  gameKilledBody: क्रीडाप्रक्रिया बलात् पिहिता।
+  clickToViewGame: 'प्रचलति: {name} (द्रष्टुं नुद)'
+  createFolder: पुटकं रचय
+  folderName: पुटकनाम
+  folderColor: पुटकवर्णः
+  folderNone: अवर्गीकृतम्
+  removeFromFolder: पुटकात् अपसारय
+  editFolder: पुटकशैलीं सम्पादय
+  folderSettingTitle: उदाहरणपुटकम्
+  qaLaunchDesc: क्रीडाम् आरभस्व
+  qaLaunchInstance: '{name} आरभस्व'
+  qaAddInstanceDesc: नूतनं Minecraft उदाहरणं रचय
+  qaTasksDesc: अवतरणानि संयोजनानि च पश्य
+  qaModsDesc: स्थापितान् मोडान् प्रबन्धय
+  qaInstanceSettingsDesc: स्मृतिः, विभेदनम्, संस्करणानि
+  qaFolderDesc: सञ्चिकादर्शके पुटकम् उद्घाटय
+  qaBackgroundDesc: पृष्ठभूमिभित्तिचित्रम् अनुकूलय
+  qaAccountDesc: उपयोक्तृप्रोफाइलं परिवर्तय अथवा योजय
+  qaDiscoverDesc: मोडान्, संसाधनसञ्चयान्, मानचित्राणि च विचर
+  qaHelpDesc: नियन्त्रकनियन्त्रणानि मार्गदर्शिका च
+  qaFeedbackDesc: समस्यां सूचय अथवा प्रतिपुष्टिं देहि
+  qaExitDesc: सङ्गणकपटलप्रकारं प्रति प्रत्यागच्छ
+  helpTitle: सहायता तथा नियन्त्रकनियन्त्रणानि
+  helpSubtitle: कन्सोलशैलीसञ्चालनं नियन्त्रकलघुपथाश्च
+  helpConfirmDesc: क्रीडाम् आरभस्व अथवा केन्द्रितं वस्तु सक्रियं कुरु
+  helpBackDesc: वर्तमानगवाक्षं पिधत्स्व अथवा पूर्वदृश्यं प्रति प्रत्यागच्छ
+  helpSwitchTabDesc: सङ्ग्रहालयः, अन्विष्यताम्, बहुक्रीडकः, विन्यासाश्च इत्येतेषां मध्ये परिवर्तय
+  helpNavigateDesc: नियन्त्रणेषु केन्द्रं चालय
+  helpEscDesc: गवाक्षं पिधत्स्व अथवा सङ्ग्रहालयम् प्रति प्रत्यागच्छ
+  helpF11Desc: पूर्णपटलं परिवर्तय
+  keyboardShortcuts: कुञ्जीपटललघुपथाः
+  dpad: D-फलकम्
+  dpadAndStick: D-फलकम् / वामदण्डः
+  launchingGame: 'आरभ्यते: {name}'
+  stopGameFailed: क्रीडास्थगने विफलम्
+  defaultVersion: पूर्वनिर्धारितम्
+  deleteInstanceSuccess: '{name} अपाकृतम्'
+  deleteInstanceFailed: उदाहरणापाकरणे विफलम्
+  playtimeHoursMinutes: '{hours}हो {minutes}नि'
+  playtimeMinutes: '{minutes}नि'
+  folderCreated: 'पुटकं रचितम्: {name}'
+  folderNumbered: पुटकम् {number}
+  unnamedInstance: उदाहरणम्
+  screenshotsCount: '{count} पटलचित्राणि'
+  screenshotNumber: पटलचित्रम् {number}
+  imageFileFilter: चित्रम्
+  createInstanceFailed: उदाहरणरचनायां विफलम्
+  instanceCreatedSuccess: '{title} सफलतापूर्वकं रचितम्!'
+  removeAccount: खातम् अपसारय
+  removeAccountConfirm: किम् अस्मात् प्रक्षेपकात् "{name}" खातम् अपसारयितुम् इच्छसि? पश्चात् पुनः प्रवेशं कर्तुं शक्नोषि।
+  quickMenuSearchPlaceholder: क्रियाः उदाहरणानि वा अन्विष्यताम्...
+  modsEnabledSummary: '{enabled} / {total} सक्रियम्'
+  modToggleFailed: मोडपरिवर्तने विफलम्
+  worldsCount: अस्मिन् उदाहरणे {count} लोकाः
+  noWorldsHint: अस्मिन् उदाहरणे अद्यापि कोऽपि लोकः न लब्धः।
+  launchWorldFailed: लोकारम्भे विफलम्
+  shaderEngineActive: '{name} सक्रियम्'
+  shaderEngineRecommended: Iris अथवा OptiFine अनुशंसितम्
+  shaderEngineRequiredHint: छायाकारसञ्चयान् सक्रियं कर्तुम् अस्मिन् उदाहरणे Iris, Oculus, अथवा OptiFine स्थापय।
+  installedCount: '{count} स्थापितम्'
+  shaderOffDesc: बाह्यछायाकारान् निष्क्रियान् कुरु
+  blueprintsCount: अस्मिन् उदाहरणे {count} रूपरेखाः योजनाश्च
+  blocksCount: '{count} खण्डाः'
+  byAuthor: '{author} द्वारा'
+  downloadsCount: '{count} अवतरणानि'
+  marketEmpty: किमपि समानं फलं न लब्धम्
+  targetInstance: लक्ष्योदाहरणम्
+  noJavaInstanceSelected: किमपि Java Edition उदाहरणं न उपलब्धम्
+  targetWorld: लक्ष्यलोकः
+  noWorldsForDatapack: दत्तांशसञ्चयस्थापनात् पूर्वम् अस्मिन् उदाहरणे एकं लोकं रचय अथवा उद्घाटय।
+  loadingVersions: संस्करणानि भार्यन्ते…
+  loadVersionsFailed: परियोजनासंस्करणभारणे विफलम्
+  datapacks: दत्तांशसञ्चयाः
+  sortDownloads: अधिकतमावतरणानि
+  sortPopularity: लोकप्रियता
+  sortNewest: नवीनतमम्
+  sortUpdated: अद्यतनीकृतम्
+  searchFailed: परियोजनान्वेषणे विफलम्
+  installFailed: स्थापनं विफलम्
+  togetherP2P: सहैव P2P
+  noServersTitle: अद्यापि कोऽपि वितरकः नास्ति
+  serverLaunchFailed: वितरकारम्भे विफलम्
+  invalidServerAddress: अमान्यः वितरकपत्ता
+  serverAdded: वितरकः योजितः
+  serverAddFailed: वितरकयोजने विफलम्
+  joinRoomFailed: P2P कक्षाद्यतनीकरणे विफलम्
+  copyFailed: क्लिप्पटले अनुलेखने विफलम्
+  joinLanFailed: LAN क्रीडायां संयोजने विफलम्
+  testRumbleHint: स्वसक्रियनियन्त्रकाय लघु कम्पनस्पन्दं प्रेषय
+  testRumbleUnavailable: कम्पनसमर्थनयुक्तः कोऽपि नियन्त्रकः न लब्धः
 xmclAccount:
   accountSummary: लेखा
   confirmMerge: लेखासंयोजनं संदृढयतु

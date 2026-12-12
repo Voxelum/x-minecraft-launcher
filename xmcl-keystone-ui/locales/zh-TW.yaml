@@ -1648,7 +1648,7 @@ save:
   openFolder: 開啟存檔資料夾
   searchHint: 在 CurseForge 上搜尋世界
   searchSaves: 搜尋存檔
-  empty: No worlds found
+  empty: 找不到任何世界存檔
   allowCheats: 允許作弊
   difficulty: 難度
   datapack:
@@ -2552,7 +2552,7 @@ shaderPack:
   market: 光影包市場
   noPacks: 未安裝光影包
   search: 搜尋光影包...
-  'off': 'Off'
+  'off': 關閉
   noLocalPacksFound: 未找到匹配搜尋的本機光影包包。
   noPacksInstalled: 您尚未安装任何光影包包。
   translate:
@@ -3000,159 +3000,229 @@ relative:
   hoursAgo: '{count} 小時前'
   daysAgo: '{count} 天前'
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
+  detectedTitle: 偵測到控制器
+  connected: 控制器已連線
+  guideTitle: 控制器操作
+  enableSwitchLabel: 控制器操控
+  enabledState: 已啟用
+  disabledState: 已停用
+  toggle: 切換
+  disabledNotify: 已停用控制器操控。
+  enabledNotify: 已啟用控制器操控！使用方向鍵/左類比搖桿導覽，按 {btnA} 選擇，按 {btnB} 返回。
   guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
-  detectedTitle: 偵測到控製器
+    confirm: 選擇
+    navigate: 導覽
+    tabs: 切換分頁
+    sections: 切換區塊
+    launch: 啟動遊戲
+    instanceSettings: 實例設定
+  modSuggestTitle: 控制器模組
+  modSuggestBody: 若要在 Minecraft 遊戲內使用控制器，建議安裝控制器支援模組。是否要為目前的模組載入器安裝合適的模組？
+  modInstall: 安裝模組
+  modSkip: 略過
+  modDone: 完成
+  modInstalled: 控制器模組安裝成功！將於下次啟動 Minecraft 時生效。
+  modInstalledNotify: 已安裝 {name} 以提供遊戲內控制器支援。
+  modNotFound: 找不到適用於 Minecraft {version}（{loader}）的相容版本。
+  modMidnightControlsDesc: 適用於 Fabric 與 Quilt 的完整控制器支援及畫面按鍵提示。
+  modControllableDesc: 適用於 Forge 與 NeoForge 的 Xbox 與 PlayStation 控制器支援。
+  autoEnableLabel: 自動啟用控制器操控
+  autoEnableHint: 偵測到控制器連線時自動啟用控制器導覽。
+  autoOpenKeyboardLabel: 自動開啟 Steam 螢幕鍵盤
+  autoOpenKeyboardHint: 聚焦文字輸入欄位時自動開啟 Steam 螢幕鍵盤。
+  focusTooltipsLabel: 聚焦時顯示工具提示
+  focusTooltipsHint: 使用控制器焦點導覽元素時顯示懸停提示。
+  disableModPromptLabel: 停用控制器模組建議
+  disableModPromptHint: 使用控制器啟動遊戲時不再提示安裝控制器支援模組。
+  settingSteamTitle: 將啟動器新增至 Steam
+  steamAddedNotify: 已成功將啟動器新增至 Steam 收藏庫！請重新啟動 Steam 以查看。
+  steamAlreadyAddedNotify: 啟動器已在您的 Steam 收藏庫中。
+  steamDeckTitle: 偵測到 Steam Deck
+  steamDeckDesc: 偵測到您正在 Steam Deck 上執行。是否要將 XMCL 作為非 Steam 遊戲新增至 Steam 收藏庫，以便在遊戲模式中享有完整的 Steam 內嵌介面與控制器整合？
+  steamDeckAddBtn: 新增至 Steam ({btn})
+  steamDeckCancelBtn: 取消 ({btn})
+  disconnected: 控制器已中斷連線
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture 大螢幕模式
+  description: 靈感源自 Steam Big Picture 的全螢幕客廳與控制器體驗。
   enter: 進入 Big Picture 模式
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  exit: 退出 Big Picture 模式
+  launchByDefault: 預設以 Big Picture 模式啟動
+  launchByDefaultHint: 啟動器開啟時自動進入 Big Picture 模式。
+  autoOnGamepad: 連線控制器時自動進入
+  autoOnGamepadHint: 偵測到控制器連線時自動切換至 Big Picture 模式。
+  library: 遊戲庫
+  discover: 探索
+  multiplayer: 多人連線
+  settings: 設定
+  play: 開始遊戲
+  launching: 正在啟動...
+  running: 執行中
+  stop: 停止
+  manage: 管理
+  instanceSettings: 選項
+  openFolder: 開啟資料夾
+  addInstance: 新增實例
+  noInstances: 找不到遊戲實例
+  createFirstInstance: 建立或匯入一個實例以開始使用
+  recentInstances: 遊戲實例
+  controllerConnected: 控制器已連線
+  noController: 鍵盤與滑鼠
+  virtualKeyboard: 虛擬鍵盤
+  switchTab: 切換分頁
+  quickMenu: 快捷選單
+  quickMenuDesc: 快速存取遊戲、設定與啟動器操作
+  quickActions: 快捷操作
+  mods: 模組與外掛
+  noRunningTasksHint: 所有下載、安裝與背景工作皆已完成。
+  tasks: 工作
+  battery: 電量
+  charging: 充電中
+  desktopMode: 桌面模式
+  testRumble: 測試震動
+  testRumbleSuccess: 已發送控制器震動訊號！
+  filterCompatibleOnly: 僅相容 {version}
+  showAllVersions: 全部版本
+  installedSuccess: '{title} 安裝成功！'
+  noVersionsFound: 找不到此項目的相容版本。
+  joinRoom: 加入房間
+  shareGame: 建立並分享遊戲
+  changeBackground: 變更背景
+  backgroundDialogTitle: 遊戲背景設定
+  bgModeAuto: 預設（自動）
+  bgModeTheme: 實例主題背景
+  bgModeThemeSubtitle: 使用實例主題中設定的桌布
+  bgModeScreenshots: 遊戲內截圖
+  bgModeScreenshotsSubtitle: 幻燈片輪播或指定遊戲截圖
+  bgModeIcon: 實例圖示
+  bgModeIconSubtitle: 將遊戲圖示作為柔和背景
+  bgModeCustom: 自訂圖片
+  bgModeCustomSubtitle: 從電腦選擇自訂圖片
+  selectImageFile: 選擇檔案...
+  slideshowAll: 輪播所有截圖
+  noScreenshotsAvailable: 此實例中找不到截圖
+  noThemeBgAvailable: 此實例未設定主題背景
+  resetDefaultBg: 重設為預設值
+  newInstanceTitle: 建立遊戲實例
+  newInstanceDesc: 為新遊戲選擇模組載入器與版本
+  editionToggle: 遊戲版本
+  loaderTitle: 模組載入器
+  mcVersion: Minecraft 版本
+  createGame: 建立遊戲
+  creatingGame: 正在建立…
+  accountSwitcherTitle: 帳號
+  accountSwitcherHint: 選擇目前使用的帳號或新增帳號
+  currentAccount: 目前使用
+  tokenExpired: 工作階段已過期
+  addAccount: 新增帳號
+  connectedRoom: P2P 房間
+  roomMembers: 房間成員
+  copyRoomCode: 複製房間代碼
+  roomCodeCopied: 房間代碼已複製到剪貼簿！
+  tagMap: 地圖
+  tagDatapack: 資料包
+  tagModpack: 模組包
+  tagResourcepack: 資源包
+  tagShader: 光影
+  tagMod: 模組
+  allInstances: 全部實例
+  folder: 資料夾
+  ungrouped: 未分類
+  stopGame: 停止遊戲
+  forceKill: 強制關閉
+  forceKillHint: 立即強制終止遊戲處理程序（緊急停止）
+  gameStopped: 遊戲已停止
+  gameKilled: 遊戲已終止
+  gameKilledBody: 遊戲處理程序已被強制關閉。
+  clickToViewGame: 執行中：{name}（點擊檢視）
+  createFolder: 建立資料夾
+  folderName: 資料夾名稱
+  folderColor: 資料夾顏色
+  folderNone: 未分類
+  removeFromFolder: 從資料夾移除
+  editFolder: 編輯資料夾樣式
+  folderSettingTitle: 實例資料夾
+  qaLaunchDesc: 啟動遊戲
+  qaLaunchInstance: 啟動 {name}
+  qaAddInstanceDesc: 建立新的 Minecraft 實例
+  qaTasksDesc: 檢視下載與連線狀態
+  qaModsDesc: 管理已安裝的模組
+  qaInstanceSettingsDesc: 記憶體、解析度與版本
+  qaFolderDesc: 在檔案總管中開啟資料夾
+  qaBackgroundDesc: 自訂背景桌布
+  qaAccountDesc: 切換或新增使用者帳號
+  qaDiscoverDesc: 瀏覽模組、資源包與地圖
+  qaHelpDesc: 控制器操作與說明指南
+  qaFeedbackDesc: 回報問題或提供意見回饋
+  qaExitDesc: 返回桌面模式
+  helpTitle: 說明與控制器操作
+  helpSubtitle: 主機風格導覽與控制器快速鍵
+  helpConfirmDesc: 啟動遊戲或啟用目前聚焦的項目
+  helpBackDesc: 關閉目前的彈出視窗或返回上一個畫面
+  helpSwitchTabDesc: 在遊戲庫、探索、多人連線與設定之間切換
+  helpNavigateDesc: 在控制項之間移動焦點
+  helpEscDesc: 關閉彈出視窗或返回遊戲庫
+  helpF11Desc: 切換全螢幕
+  keyboardShortcuts: 鍵盤快速鍵
+  dpad: 方向鍵
+  dpadAndStick: 方向鍵 / 左搖桿
+  launchingGame: 正在啟動：{name}
+  stopGameFailed: 停止遊戲失敗
+  defaultVersion: 預設
+  deleteInstanceSuccess: 已刪除 {name}
+  deleteInstanceFailed: 刪除實例失敗
+  playtimeHoursMinutes: '{hours}小時 {minutes}分鐘'
+  playtimeMinutes: '{minutes}分鐘'
+  folderCreated: 已建立資料夾：{name}
+  folderNumbered: 資料夾 {number}
+  unnamedInstance: 實例
+  screenshotsCount: '{count} 張截圖'
+  screenshotNumber: 截圖 {number}
+  imageFileFilter: 圖片
+  createInstanceFailed: 建立實例失敗
+  instanceCreatedSuccess: '{title} 建立成功！'
+  removeAccount: 移除帳號
+  removeAccountConfirm: 確定要從此啟動器移除帳號「{name}」嗎？您稍後可以重新登入。
+  quickMenuSearchPlaceholder: 搜尋操作或實例...
+  modsEnabledSummary: 已啟用 {enabled} / {total}
+  modToggleFailed: 切換模組狀態失敗
+  worldsCount: 此實例中有 {count} 個世界
+  noWorldsHint: 此實例中尚未找到世界存檔。
+  launchWorldFailed: 啟動世界失敗
+  shaderEngineActive: 已啟用 {name}
+  shaderEngineRecommended: 建議使用 Iris 或 OptiFine
+  shaderEngineRequiredHint: 請在此實例中安裝 Iris、Oculus 或 OptiFine 以啟用光影包。
+  installedCount: 已安裝 {count} 項
+  shaderOffDesc: 停用外部光影
+  blueprintsCount: 此實例中有 {count} 個藍圖與結構圖
+  blocksCount: '{count} 個方塊'
+  byAuthor: 作者：{author}
+  downloadsCount: '{count} 次下載'
+  marketEmpty: 找不到符合的結果
+  targetInstance: 目標實例
+  noJavaInstanceSelected: 沒有可用的 Java 版實例
+  targetWorld: 目標世界
+  noWorldsForDatapack: 安裝資料包前，請先在此實例中建立或開啟一個世界。
+  loadingVersions: 正在載入版本…
+  loadVersionsFailed: 載入專案版本失敗
+  datapacks: 資料包
+  sortDownloads: 最多下載
+  sortPopularity: 熱門程度
+  sortNewest: 最新發布
+  sortUpdated: 最近更新
+  searchFailed: 搜尋專案失敗
+  installFailed: 安裝失敗
+  togetherP2P: Together P2P 連線
+  noServersTitle: 尚無伺服器
+  serverLaunchFailed: 啟動伺服器失敗
+  invalidServerAddress: 無效的伺服器位址
+  serverAdded: 已新增伺服器
+  serverAddFailed: 新增伺服器失敗
+  joinRoomFailed: 更新 P2P 房間失敗
+  copyFailed: 複製到剪貼簿失敗
+  joinLanFailed: 連線至區域網路遊戲失敗
+  testRumbleHint: 向目前使用中的控制器傳送短暫震動脈衝
+  testRumbleUnavailable: 未偵測到支援震動的控制器
 difficulty:
   easy: 简單
   hard: 困難

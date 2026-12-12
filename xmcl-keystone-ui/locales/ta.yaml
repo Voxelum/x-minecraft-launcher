@@ -1728,7 +1728,7 @@ save:
   useMouseRotate: பார்வையைச் சுழற்ற மவுஸைப் பயன்படுத்தவும்
   useScrollZoom: பெரிதாக்க/சிறிதாக்க சுருள் சக்கரத்தைப் பயன்படுத்தவும்
   world: உலகம்
-  empty: No worlds found
+  empty: உலகங்கள் எதுவும் கிடைக்கவில்லை
 screenshots:
   empty: உங்களிடம் ஸ்கிரீன்ஷாட்கள் எதுவும் இல்லை
   gallery: ScreenShot Gallery
@@ -2511,7 +2511,7 @@ shaderPack:
   selectSearchHint: ஷேடர் பேக்கைத் தேடித் தேர்ந்தெடுக்கவும்
   showDirectory: ஷேடர் பேக் கோப்பகத்தைக் காட்டு
   showFile: இந்தக் கோப்புறையில் இந்த ஷேடர் பேக்கைக் காட்டு
-  'off': 'Off'
+  'off': 'முடக்கம்'
   translate:
     badge: "மொழிபெயர்க்கப்பட்டது"
     dirInstance: "இந்த நிகழ்வு"
@@ -2913,6 +2913,16 @@ gamepad:
   modInstalled: கட்டுப்படுத்தி மோட் வெற்றிகரமாக நிறுவப்பட்டது! அடுத்த முறை நீங்கள் Minecraft ஐத் தொடங்கும்போது இது செயல்படும்.
   modInstalledNotify: விளையாட்டுக்குள் கட்டுப்படுத்தி ஆதரவிற்காக {name} நிறுவப்பட்டுள்ளது.
   modNotFound: Minecraft {version}-ல் {loader}-க்கான இணக்கமான பதிப்பு எதுவும் கிடைக்கவில்லை.
+  modMidnightControlsDesc: Fabric மற்றும் Quilt-க்கான திரை குறிப்புகளுடன் கூடிய முழு கட்டுப்படுத்தி ஆதரவு.
+  modControllableDesc: Forge மற்றும் NeoForge-க்கான Xbox மற்றும் PlayStation கட்டுப்படுத்தி ஆதரவு.
+  autoEnableLabel: கட்டுப்பாடுகளைத் தானாக இயக்கு
+  autoEnableHint: கட்டுப்படுத்தி கண்டறியப்படும்போது கேம்பேட் வழிசெலுத்தலைத் தானாக இயக்கு.
+  autoOpenKeyboardLabel: Steam விசைப்பலகையைத் தானாகத் திற
+  autoOpenKeyboardHint: உரை உள்ளீட்டுப் புலங்களில் கவனம் செலுத்தும்போது Steam திரை விசைப்பலகையைத் திற.
+  focusTooltipsLabel: கவனத்தில் குறிப்புகளைக் காட்டு
+  focusTooltipsHint: கேம்பேட் கவனத்தைப் பயன்படுத்தி உருப்படிகளை வழிசெலுத்தும்போது உதவிக்குறிப்புகளைக் காட்டு.
+  disableModPromptLabel: கட்டுப்படுத்தி மோட் பரிந்துரைகளை முடக்கு
+  disableModPromptHint: கேம்பேட் மூலம் விளையாட்டைத் தொடங்கும்போது கட்டுப்படுத்தி மோட்களை நிறுவக் கேட்க வேண்டாம்.
   settingSteamTitle: லாஞ்சரை Steam-இல் சேர்க்கவும்
   steamAddedNotify: லாஞ்சர் Steam நூலகத்தில் வெற்றிகரமாக சேர்க்கப்பட்டது! அதைக் காண தயவுசெய்து Steam ஐ மறுதொடக்கம் செய்யவும்.
   steamAlreadyAddedNotify: லாஞ்சர் ஏற்கனவே உங்கள் Steam நூலகத்தில் உள்ளது.
@@ -2920,128 +2930,188 @@ gamepad:
   steamDeckDesc: நீங்கள் Steam Deck-ஐப் பயன்படுத்துவதைக் கண்டறிந்துள்ளோம். கேமிங் பயன்முறையில் முழுமையான Steam மேலடுக்கு மற்றும் கட்டுப்படுத்தி ஒருங்கிணைப்பிற்காக, XMCL-ஐ Steam சாரா விளையாட்டாக உங்கள் Steam நூலகத்தில் சேர்க்க விரும்புகிறீர்களா?
   steamDeckAddBtn: Steam-இல் சேர்க்கவும் ({btn})
   steamDeckCancelBtn: ரத்துசெய்யவும் ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: கட்டுப்படுத்தி துண்டிக்கப்பட்டது
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Big Picture பயன்முறையில் நுழை
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
-  tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
-  tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  title: பிக் பிக்சர் பயன்முறை
+  description: Steam Big Picture-இல் இருந்து ஈர்க்கப்பட்ட முழுத்திரை சோஃபா மற்றும் கேம்பேட் அனுபவம்.
+  enter: பிக் பிக்சர் பயன்முறையில் நுழைக
+  exit: பிக் பிக்சரிலிருந்து வெளியேறு
+  launchByDefault: இயல்பாக பிக் பிக்சரில் தொடங்கு
+  launchByDefaultHint: தொடக்கத்தில் லாஞ்சரைத் தானாக பிக் பிக்சர் பயன்முறையில் திற.
+  autoOnGamepad: கட்டுப்படுத்தி இணைக்கப்படும்போது தானாக நுழை
+  autoOnGamepadHint: கேம்பேட் கண்டறியப்படும்போது பிக் பிக்சர் பயன்முறைக்கு மாறு.
+  library: நூலகம்
+  discover: கண்டறி
+  multiplayer: பல்விளையாட்டாளர்
+  settings: அமைப்புகள்
+  play: விளையாடு
+  launching: தொடங்குகிறது...
+  running: இயங்குகிறது
+  stop: நிறுத்து
+  manage: நிர்வகி
+  instanceSettings: விருப்பங்கள்
+  openFolder: கோப்புறையைத் திற
+  addInstance: நிகழ்வைச் சேர்
+  noInstances: நிகழ்வுகள் எதுவும் கிடைக்கவில்லை
+  createFirstInstance: தொடங்க ஒரு நிகழ்வை உருவாக்கவும் அல்லது இறக்குமதி செய்யவும்
+  recentInstances: நிகழ்வுகள்
+  controllerConnected: கட்டுப்படுத்தி இணைக்கப்பட்டது
+  noController: விசைப்பலகை மற்றும் சுட்டி
+  virtualKeyboard: மெய்நிகர் விசைப்பலகை
+  switchTab: தாவல்களை மாற்று
+  quickMenu: விரைவு பட்டியல்
+  quickMenuDesc: விளையாட்டுகள், அமைப்புகள் மற்றும் லாஞ்சர் செயல்களுக்கான விரைவு அணுகல்
+  quickActions: விரைவு செயல்கள்
+  mods: மோட்கள் மற்றும் செருகுநிரல்கள்
+  noRunningTasksHint: அனைத்து பதிவிறக்கங்கள், நிறுவல்கள் மற்றும் பின்னணிப் பணிகள் முடிந்துவிட்டன.
+  tasks: பணிகள்
+  battery: மின்கலம்
+  charging: மின்னூட்டம் ஆகிறது
+  desktopMode: டெஸ்க்டாப் பயன்முறை
+  testRumble: அதிர்வைச் சோதி
+  testRumbleSuccess: கட்டுப்படுத்திக்கு அதிர்வு அனுப்பப்பட்டது!
+  filterCompatibleOnly: '{version} உடன் இணக்கமானது'
+  showAllVersions: அனைத்து பதிப்புகள்
+  installedSuccess: '{title} வெற்றிகரமாக நிறுவப்பட்டது!'
+  noVersionsFound: இந்த உருப்படிக்கு இணக்கமான பதிப்புகள் எதுவும் கிடைக்கவில்லை.
+  joinRoom: அறையில் சேர்
+  shareGame: விளையாட்டை வழங்கு & பகிர்
+  changeBackground: பின்னணியை மாற்று
+  backgroundDialogTitle: விளையாட்டு பின்னணி அமைப்புகள்
+  bgModeAuto: இயல்புநிலை (தானியங்கி)
+  bgModeTheme: நிகழ்வு தீம் பின்னணி
+  bgModeThemeSubtitle: நிகழ்வு தீமில் அமைக்கப்பட்ட வால்பேப்பரைப் பயன்படுத்து
+  bgModeScreenshots: விளையாட்டுத் திரைப்பிடிப்புகள்
+  bgModeScreenshotsSubtitle: விளையாட்டிலிருந்து ஸ்லைடுஷோ அல்லது குறிப்பிட்ட திரைப்பிடிப்பு
+  bgModeIcon: நிகழ்வு சின்னம்
+  bgModeIconSubtitle: விளையாட்டுச் சின்னத்தை மென்மையான பின்னணியாகப் பயன்படுத்து
+  bgModeCustom: தனிப்பயன் படம்
+  bgModeCustomSubtitle: உங்கள் கணினியிலிருந்து தனிப்பயன் படத்தைத் தேர்ந்தெடு
+  selectImageFile: கோப்பைத் தேர்ந்தெடு...
+  slideshowAll: அனைத்து திரைப்பிடிப்புகளின் ஸ்லைடுஷோ
+  noScreenshotsAvailable: இந்த நிகழ்வில் திரைப்பிடிப்புகள் எதுவும் இல்லை
+  noThemeBgAvailable: இந்த நிகழ்வுக்கு தீம் பின்னணி எதுவும் அமைக்கப்படவில்லை
+  resetDefaultBg: இயல்புநிலைக்கு மீட்டமை
+  newInstanceTitle: விளையாட்டு நிகழ்வை உருவாக்கு
+  newInstanceDesc: உங்கள் புதிய விளையாட்டுக்கு மோட்லோடர் மற்றும் பதிப்பைத் தேர்ந்தெடு
+  editionToggle: விளையாட்டு பதிப்பு
+  loaderTitle: மோட் லோடர்
+  mcVersion: Minecraft பதிப்பு
+  createGame: விளையாட்டை உருவாக்கு
+  creatingGame: உருவாக்குகிறது…
+  accountSwitcherTitle: கணக்குகள்
+  accountSwitcherHint: செயலில் உள்ள கணக்கைத் தேர்ந்தெடு அல்லது புதியதைச் சேர்
+  currentAccount: தற்போதையது
+  tokenExpired: அமர்வு காலாவதியானது
+  addAccount: புதிய கணக்கைச் சேர்
+  connectedRoom: P2P அறை
+  roomMembers: அறை உறுப்பினர்கள்
+  copyRoomCode: அறைக் குறியீட்டை நகலெடு
+  roomCodeCopied: அறைக் குறியீடு கிளிப்போர்டில் நகலெடுக்கப்பட்டது!
+  tagMap: வரைபடம்
+  tagDatapack: டேட்டாபேக்
+  tagModpack: மோட்பேக்
+  tagResourcepack: வளப் பொதி
+  tagShader: ஷேடர்
+  tagMod: மோட்
+  allInstances: அனைத்து நிகழ்வுகள்
+  folder: கோப்புறை
+  ungrouped: குழுவாக்கப்படாதது
+  stopGame: விளையாட்டை நிறுத்து
+  forceKill: வலுக்கட்டாயமாக மூடு
+  forceKillHint: விளையாட்டு செயல்முறையை உடனடியாக நிறுத்து (அவசர நிறுத்தம்)
+  gameStopped: விளையாட்டு நிறுத்தப்பட்டது
+  gameKilled: விளையாட்டு முடிக்கப்பட்டது
+  gameKilledBody: விளையாட்டு செயல்முறை வலுக்கட்டாயமாக மூடப்பட்டது.
+  clickToViewGame: 'இயங்குகிறது: {name} (பார்க்க கிளிக் செய்)'
+  createFolder: கோப்புறையை உருவாக்கு
+  folderName: கோப்புறை பெயர்
+  folderColor: கோப்புறை நிறம்
+  folderNone: குழுவாக்கப்படாதது
+  removeFromFolder: கோப்புறையிலிருந்து அகற்று
+  editFolder: கோப்புறை பாணியைத் திருத்து
+  folderSettingTitle: நிகழ்வு கோப்புறை
+  qaLaunchDesc: விளையாட்டைத் தொடங்கு
+  qaLaunchInstance: '{name} தொடங்கு'
+  qaAddInstanceDesc: புதிய Minecraft நிகழ்வை உருவாக்கு
+  qaTasksDesc: பதிவிறக்கங்கள் மற்றும் இணைப்புகளைப் பார்
+  qaModsDesc: நிறுவப்பட்ட மோட்களை நிர்வகி
+  qaInstanceSettingsDesc: நினைவகம், தெளிவுத்திறன், பதிப்புகள்
+  qaFolderDesc: கோப்பு உலாவியில் கோப்புறையைத் திற
+  qaBackgroundDesc: பின்னணி வால்பேப்பரைத் தனிப்பயனாக்கு
+  qaAccountDesc: பயனர் சுயவிவரத்தை மாற்று அல்லது சேர்
+  qaDiscoverDesc: மோட்கள், வளப் பொதிகள் மற்றும் வரைபடங்களை உலாவு
+  qaHelpDesc: கட்டுப்படுத்தி கட்டுப்பாடுகள் மற்றும் வழிகாட்டி
+  qaFeedbackDesc: சிக்கலைப் புகாரளி அல்லது கருத்துத் தெரிவி
+  qaExitDesc: டெஸ்க்டாப் பயன்முறைக்குத் திரும்பு
+  helpTitle: உதவி & கட்டுப்படுத்தி கட்டுப்பாடுகள்
+  helpSubtitle: கன்சோல் பாணி வழிசெலுத்தல் மற்றும் கட்டுப்படுத்தி குறுக்குவழிகள்
+  helpConfirmDesc: விளையாட்டைத் தொடங்கு அல்லது தேர்ந்தெடுக்கப்பட்ட உருப்படியை இயக்கு
+  helpBackDesc: தற்போதைய சாளரத்தை மூடு அல்லது முந்தைய பார்வைக்குத் திரும்பு
+  helpSwitchTabDesc: நூலகம், கண்டறி, பல்விளையாட்டாளர் மற்றும் அமைப்புகளுக்கு இடையே மாறு
+  helpNavigateDesc: கட்டுப்பாடுகள் முழுவதும் கவனத்தை நகர்த்து
+  helpEscDesc: சாளரத்தை மூடு அல்லது நூலகத்திற்குத் திரும்பு
+  helpF11Desc: முழுத்திரையை நிலைமாற்று
+  keyboardShortcuts: விசைப்பலகை குறுக்குவழிகள்
+  dpad: D-பேட்
+  dpadAndStick: D-பேட் / இடது ஸ்டிக்
+  launchingGame: 'தொடங்குகிறது: {name}'
+  stopGameFailed: விளையாட்டை நிறுத்த முடியவில்லை
+  defaultVersion: இயல்புநிலை
+  deleteInstanceSuccess: '{name} நீக்கப்பட்டது'
+  deleteInstanceFailed: நிகழ்வை நீக்க முடியவில்லை
+  playtimeHoursMinutes: '{hours}ம {minutes}நி'
+  playtimeMinutes: '{minutes}நி'
+  folderCreated: 'கோப்புறை உருவாக்கப்பட்டது: {name}'
+  folderNumbered: கோப்புறை {number}
+  unnamedInstance: நிகழ்வு
+  screenshotsCount: '{count} திரைப்பிடிப்புகள்'
+  screenshotNumber: திரைப்பிடிப்பு {number}
+  imageFileFilter: படம்
+  createInstanceFailed: நிகழ்வை உருவாக்க முடியவில்லை
+  instanceCreatedSuccess: '{title} வெற்றிகரமாக உருவாக்கப்பட்டது!'
+  removeAccount: கணக்கை அகற்று
+  removeAccountConfirm: இந்த லாஞ்சரிலிருந்து "{name}" கணக்கை அகற்றவா? நீங்கள் பின்னர் மீண்டும் உள்நுழையலாம்.
+  quickMenuSearchPlaceholder: செயல்கள் அல்லது நிகழ்வுகளைத் தேடு...
+  modsEnabledSummary: '{enabled} / {total} இயக்கப்பட்டது'
+  modToggleFailed: மோட்டை நிலைமாற்ற முடியவில்லை
+  worldsCount: இந்த நிகழ்வில் {count} உலகங்கள்
+  noWorldsHint: இந்த நிகழ்வில் இன்னும் உலகங்கள் எதுவும் இல்லை.
+  launchWorldFailed: உலகைத் தொடங்க முடியவில்லை
+  shaderEngineActive: '{name} செயலில் உள்ளது'
+  shaderEngineRecommended: Iris அல்லது OptiFine பரிந்துரைக்கப்படுகிறது
+  shaderEngineRequiredHint: ஷேடர் பொதிகளை இயக்க இந்த நிகழ்வில் Iris, Oculus அல்லது OptiFine-ஐ நிறுவவும்.
+  installedCount: '{count} நிறுவப்பட்டது'
+  shaderOffDesc: வெளிப்புற ஷேடர்களை முடக்கு
+  blueprintsCount: இந்த நிகழ்வில் {count} வரைபடங்கள் மற்றும் திட்டங்கள்
+  blocksCount: '{count} தொகுதிகள்'
+  byAuthor: '{author} வழங்கியது'
+  downloadsCount: '{count} பதிவிறக்கங்கள்'
+  marketEmpty: பொருந்தும் முடிவுகள் எதுவும் கிடைக்கவில்லை
+  targetInstance: இலக்கு நிகழ்வு
+  noJavaInstanceSelected: Java Edition நிகழ்வு எதுவும் கிடைக்கவில்லை
+  targetWorld: இலக்கு உலகம்
+  noWorldsForDatapack: டேட்டாபேக்கை நிறுவுவதற்கு முன் இந்த நிகழ்வில் ஒரு உலகத்தை உருவாக்கவும் அல்லது திறக்கவும்.
+  loadingVersions: பதிப்புகள் ஏற்றப்படுகின்றன…
+  loadVersionsFailed: திட்டப் பதிப்புகளை ஏற்ற முடியவில்லை
+  datapacks: டேட்டாபேக்குகள்
+  sortDownloads: அதிக பதிவிறக்கங்கள்
+  sortPopularity: பிரபலம்
+  sortNewest: புதியது
+  sortUpdated: புதுப்பிக்கப்பட்டது
+  searchFailed: திட்டங்களைத் தேட முடியவில்லை
+  installFailed: நிறுவல் தோல்வியடைந்தது
+  togetherP2P: ஒன்றாக P2P
+  noServersTitle: இன்னும் சேவையகங்கள் இல்லை
+  serverLaunchFailed: சேவையகத்தைத் தொடங்க முடியவில்லை
+  invalidServerAddress: தவறான சேவையக முகவரி
+  serverAdded: சேவையகம் சேர்க்கப்பட்டது
+  serverAddFailed: சேவையகத்தைச் சேர்க்க முடியவில்லை
+  joinRoomFailed: P2P அறையைப் புதுப்பிக்க முடியவில்லை
+  copyFailed: கிளிப்போர்டில் நகலெடுக்க முடியவில்லை
+  joinLanFailed: LAN விளையாட்டுடன் இணைக்க முடியவில்லை
+  testRumbleHint: செயலில் உள்ள கட்டுப்படுத்திக்கு ஒரு சிறிய அதிர்வுத் துடிப்பை அனுப்பு
+  testRumbleUnavailable: அதிர்வு ஆதரவு கொண்ட கட்டுப்படுத்தி எதுவும் கண்டறியப்படவில்லை
 xmclAccount:
   accountSummary: கணக்கு
   confirmMerge: கணக்கு இணைப்பை உறுதிப்படுத்துக

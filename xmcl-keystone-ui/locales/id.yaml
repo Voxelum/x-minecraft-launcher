@@ -1728,7 +1728,7 @@ save:
   useMouseRotate: Gunakan mouse untuk memutar tampilan
   useScrollZoom: Gunakan roda gulir untuk memperbesar
   world: Dunia
-  empty: No worlds found
+  empty: Tidak ada dunia yang ditemukan
 screenshots:
   empty: Anda tidak memiliki tangkapan layar
   gallery: Galeri Tangkapan Layar
@@ -2511,7 +2511,7 @@ shaderPack:
   selectSearchHint: Cari dan pilih Paket Shader
   showDirectory: Tampilkan direktori paket shader
   showFile: Tampilkan paket shader ini di folder
-  'off': 'Off'
+  'off': Nonaktif
   translate:
     badge: "Terjemahan"
     dirInstance: "instans ini"
@@ -2913,6 +2913,16 @@ gamepad:
   modInstalled: Mod pengontrol berhasil dipasang! Ini akan aktif saat berikutnya Anda meluncurkan Minecraft.
   modInstalledNotify: '{name} telah dipasang untuk dukungan pengontrol dalam game.'
   modNotFound: Tidak menemukan versi kompatibel untuk {loader} di Minecraft {version}.
+  modMidnightControlsDesc: Dukungan pengontrol penuh dengan petunjuk di layar untuk Fabric dan Quilt.
+  modControllableDesc: Dukungan pengontrol Xbox dan PlayStation untuk Forge dan NeoForge.
+  autoEnableLabel: Aktifkan Kontrol Otomatis
+  autoEnableHint: Aktifkan navigasi gamepad secara otomatis saat pengontrol terdeteksi.
+  autoOpenKeyboardLabel: Buka Keyboard Steam Otomatis
+  autoOpenKeyboardHint: Buka Keyboard Layar Steam saat memfokuskan kolom input teks.
+  focusTooltipsLabel: Tampilkan Tooltip saat Fokus
+  focusTooltipsHint: Tampilkan tooltip saat menavigasi elemen menggunakan fokus gamepad.
+  disableModPromptLabel: Nonaktifkan Saran Mod Pengontrol
+  disableModPromptHint: Jangan tampilkan saran pemasangan mod pengontrol saat meluncurkan dengan gamepad.
   settingSteamTitle: Tambahkan Peluncur ke Steam
   steamAddedNotify: Peluncur berhasil ditambahkan ke Perpustakaan Steam! Silakan mulai ulang Steam untuk melihatnya.
   steamAlreadyAddedNotify: Peluncur sudah ada di Perpustakaan Steam Anda.
@@ -2920,128 +2930,188 @@ gamepad:
   steamDeckDesc: Kami mendeteksi bahwa Anda berjalan di Steam Deck. Apakah Anda ingin menambahkan XMCL ke Perpustakaan Steam Anda sebagai game non-Steam untuk integrasi overlay Steam dan pengontrol penuh dalam Mode Game?
   steamDeckAddBtn: Tambahkan ke Steam ({btn})
   steamDeckCancelBtn: Batal ({btn})
-  disconnected: Controller Disconnected
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
+  disconnected: Pengontrol Terputus
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Mode Big Picture
+  description: Pengalaman layar penuh dan gamepad yang terinspirasi oleh Steam Big Picture.
   enter: Masuk ke mode Big Picture
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
+  exit: Keluar dari Big Picture
+  launchByDefault: Luncurkan dalam mode Big Picture secara bawaan
+  launchByDefaultHint: Buka peluncur secara otomatis dalam Mode Big Picture saat dimulai.
+  autoOnGamepad: Masuk otomatis saat Pengontrol Terhubung
+  autoOnGamepadHint: Beralih ke Mode Big Picture saat gamepad terdeteksi.
+  library: Pustaka
+  discover: Jelajahi
+  multiplayer: Multipemain
+  settings: Pengaturan
+  play: Mainkan
+  launching: Meluncurkan...
+  running: Berjalan
+  stop: Hentikan
+  manage: Kelola
+  instanceSettings: Opsi
+  openFolder: Buka Folder
+  addInstance: Tambah Instansi
+  noInstances: Tidak ada instansi yang ditemukan
+  createFirstInstance: Buat atau impor instansi untuk memulai
+  recentInstances: Instansi
+  controllerConnected: Pengontrol Terhubung
   noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
+  virtualKeyboard: Keyboard Virtual
+  switchTab: Beralih Tab
+  quickMenu: Menu Cepat
+  quickMenuDesc: Akses cepat ke game, pengaturan, dan tindakan peluncur
+  quickActions: Tindakan Cepat
+  mods: Mod & Plugin
+  noRunningTasksHint: Semua unduhan, pemasangan, dan tugas latar belakang telah selesai.
+  tasks: Tugas
+  battery: Baterai
+  charging: Mengisi daya
+  desktopMode: Mode Desktop
+  testRumble: Uji Getaran
+  testRumbleSuccess: Getaran pengontrol dikirim!
+  filterCompatibleOnly: Kompatibel dengan {version}
+  showAllVersions: Semua versi
+  installedSuccess: '{title} berhasil dipasang!'
+  noVersionsFound: Tidak ada versi kompatibel untuk item ini.
+  joinRoom: Gabung Ruangan
+  shareGame: Host & Bagikan Game
+  changeBackground: Ubah Latar Belakang
+  backgroundDialogTitle: Pengaturan Latar Belakang Game
+  bgModeAuto: Bawaan (Otomatis)
+  bgModeTheme: Latar Tema Instansi
+  bgModeThemeSubtitle: Gunakan wallpaper yang diatur dalam tema instansi
+  bgModeScreenshots: Tangkapan Layar Dalam Game
+  bgModeScreenshotsSubtitle: Tayangan slide atau tangkapan layar tertentu dari game
+  bgModeIcon: Ikon Instansi
+  bgModeIconSubtitle: Gunakan ikon game sebagai latar belakang halus
+  bgModeCustom: Gambar Kustom
+  bgModeCustomSubtitle: Pilih gambar kustom dari komputer Anda
+  selectImageFile: Pilih Berkas...
+  slideshowAll: Tayangan slide semua tangkapan layar
+  noScreenshotsAvailable: Tidak ada tangkapan layar di instansi ini
+  noThemeBgAvailable: Tidak ada latar tema yang dikonfigurasi untuk instansi ini
+  resetDefaultBg: Kembalikan ke Bawaan
+  newInstanceTitle: Buat Instansi Game
+  newInstanceDesc: Pilih modloader dan versi untuk game baru Anda
+  editionToggle: Edisi Game
   loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
+  mcVersion: Versi Minecraft
+  createGame: Buat Game
+  creatingGame: Membuat…
+  accountSwitcherTitle: Akun
+  accountSwitcherHint: Pilih akun aktif atau tambahkan akun baru
+  currentAccount: Saat Ini
+  tokenExpired: Sesi Kedaluwarsa
+  addAccount: Tambah Akun Baru
+  connectedRoom: Ruangan P2P
+  roomMembers: Anggota Ruangan
+  copyRoomCode: Salin Kode Ruangan
+  roomCodeCopied: Kode ruangan disalin ke papan klip!
+  tagMap: PETA
   tagDatapack: DATAPACK
   tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
+  tagResourcepack: PAKET SUMBER DAYA
   tagShader: SHADER
   tagMod: MOD
-  allInstances: All Instances
+  allInstances: Semua Instansi
   folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  ungrouped: Tanpa Grup
+  stopGame: Hentikan Game
+  forceKill: Tutup Paksa
+  forceKillHint: Hentikan paksa proses game segera (Penghentian Darurat)
+  gameStopped: Game Dihentikan
+  gameKilled: Game Dimatikan
+  gameKilledBody: Proses game telah ditutup paksa.
+  clickToViewGame: 'Berjalan: {name} (Klik untuk melihat)'
+  createFolder: Buat Folder
+  folderName: Nama Folder
+  folderColor: Warna Folder
+  folderNone: Tanpa Grup
+  removeFromFolder: Hapus dari Folder
+  editFolder: Edit Gaya Folder
+  folderSettingTitle: Folder Instansi
+  qaLaunchDesc: Luncurkan game
+  qaLaunchInstance: Luncurkan {name}
+  qaAddInstanceDesc: Buat instansi Minecraft baru
+  qaTasksDesc: Lihat unduhan dan koneksi
+  qaModsDesc: Kelola mod terpasang
+  qaInstanceSettingsDesc: Memori, resolusi, versi
+  qaFolderDesc: Buka folder di penjelajah berkas
+  qaBackgroundDesc: Sesuaikan wallpaper latar belakang
+  qaAccountDesc: Ganti atau tambah profil pengguna
+  qaDiscoverDesc: Jelajahi mod, paket sumber daya, dan peta
+  qaHelpDesc: Kontrol pengontrol dan panduan
+  qaFeedbackDesc: Laporkan masalah atau beri masukan
+  qaExitDesc: Kembali ke mode desktop
+  helpTitle: Bantuan & Kontrol Pengontrol
+  helpSubtitle: Navigasi bergaya konsol dan pintasan pengontrol
+  helpConfirmDesc: Luncurkan game atau aktifkan item yang difokuskan
+  helpBackDesc: Tutup dialog saat ini atau kembali ke tampilan sebelumnya
+  helpSwitchTabDesc: Beralih antara Pustaka, Jelajahi, Multipemain, dan Pengaturan
+  helpNavigateDesc: Pindahkan fokus antar kontrol
+  helpEscDesc: Tutup dialog atau kembali ke Pustaka
+  helpF11Desc: Alihkan layar penuh
+  keyboardShortcuts: Pintasan Keyboard
+  dpad: D-Pad
+  dpadAndStick: D-Pad / Stik Kiri
+  launchingGame: 'Meluncurkan: {name}'
+  stopGameFailed: Gagal menghentikan game
+  defaultVersion: Bawaan
+  deleteInstanceSuccess: '{name} dihapus'
+  deleteInstanceFailed: Gagal menghapus instansi
+  playtimeHoursMinutes: '{hours}j {minutes}m'
+  playtimeMinutes: '{minutes}m'
+  folderCreated: 'Folder dibuat: {name}'
+  folderNumbered: Folder {number}
+  unnamedInstance: Instansi
+  screenshotsCount: '{count} tangkapan layar'
+  screenshotNumber: Tangkapan Layar {number}
+  imageFileFilter: Gambar
+  createInstanceFailed: Gagal membuat instansi
+  instanceCreatedSuccess: '{title} berhasil dibuat!'
+  removeAccount: Hapus Akun
+  removeAccountConfirm: Hapus akun "{name}" dari peluncur ini? Anda dapat masuk lagi nanti.
+  quickMenuSearchPlaceholder: Cari tindakan atau instansi...
+  modsEnabledSummary: '{enabled} / {total} aktif'
+  modToggleFailed: Gagal mengubah status mod
+  worldsCount: '{count} dunia di instansi ini'
+  noWorldsHint: Belum ada dunia di instansi ini.
+  launchWorldFailed: Gagal meluncurkan dunia
+  shaderEngineActive: '{name} aktif'
+  shaderEngineRecommended: Disarankan Iris atau OptiFine
+  shaderEngineRequiredHint: Pasang Iris, Oculus, atau OptiFine di instansi ini untuk mengaktifkan paket shader.
+  installedCount: '{count} terpasang'
+  shaderOffDesc: Nonaktifkan shader eksternal
+  blueprintsCount: '{count} cetak biru dan skematik di instansi ini'
+  blocksCount: '{count} blok'
+  byAuthor: oleh {author}
+  downloadsCount: '{count} unduhan'
+  marketEmpty: Tidak ada hasil yang cocok
+  targetInstance: Instansi Target
+  noJavaInstanceSelected: Tidak ada instansi Java Edition yang tersedia
+  targetWorld: Dunia Target
+  noWorldsForDatapack: Buat atau buka dunia di instansi ini sebelum memasang datapack.
+  loadingVersions: Memuat versi…
+  loadVersionsFailed: Gagal memuat versi proyek
+  datapacks: Datapack
+  sortDownloads: Unduhan Terbanyak
+  sortPopularity: Popularitas
+  sortNewest: Terbaru
+  sortUpdated: Baru Diperbarui
+  searchFailed: Gagal mencari proyek
+  installFailed: Pemasangan gagal
+  togetherP2P: Together P2P
+  noServersTitle: Belum ada server
+  serverLaunchFailed: Gagal meluncurkan server
+  invalidServerAddress: Alamat server tidak valid
+  serverAdded: Server ditambahkan
+  serverAddFailed: Gagal menambahkan server
+  joinRoomFailed: Gagal memperbarui ruangan P2P
+  copyFailed: Gagal menyalin ke papan klip
+  joinLanFailed: Gagal terhubung ke game LAN
+  testRumbleHint: Kirim pulsa getaran singkat ke pengontrol aktif Anda
+  testRumbleUnavailable: Tidak ada pengontrol yang mendukung getaran terdeteksi
 xmclAccount:
   accountSummary: Akun
   confirmMerge: Konfirmasi penggabungan akun

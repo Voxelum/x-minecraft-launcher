@@ -164,10 +164,10 @@ export function useModpackInstaller() {
   const { show: showUpdateDialog } = useDialog(ModpackUpdateDialogKey)
   const finishModpackInstall = useModpackFinishInstall()
 
-  const installModpack = async (f: InstallModpackOptions) => {
+  const installModpack = async (f: InstallModpackOptions): Promise<'installed' | 'prompted'> => {
     return withRendererAction(
       'user_action.modpack.install',
-      async (action) => {
+      async (action): Promise<'installed' | 'prompted'> => {
         const [modpackFile] = await action.run(() =>
           installModapckFromMarket(
             f.market === MarketType.CurseForge
@@ -195,10 +195,11 @@ export function useModpackInstaller() {
             instancePath: existing.path,
             instanceName: existing.name,
           })
-          return
+          return 'prompted'
         }
 
         await finishModpackInstall(modpackFile, icon, upstream, undefined, action)
+        return 'installed'
       },
       {
         'modpack.market': f.market,

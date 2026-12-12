@@ -13,6 +13,7 @@
           tabindex="0"
           role="checkbox"
           :aria-checked="defaultLaunch"
+          data-gamepad-focusable
           @click="defaultLaunch = !defaultLaunch"
           @keydown.enter.prevent="defaultLaunch = !defaultLaunch"
           @keydown.space.prevent="defaultLaunch = !defaultLaunch"
@@ -27,6 +28,8 @@
             hide-details
             density="comfortable"
             inset
+            data-gamepad-skip
+            tabindex="-1"
             @click.stop
           />
         </div>
@@ -37,6 +40,7 @@
           tabindex="0"
           role="checkbox"
           :aria-checked="autoOnGamepad"
+          data-gamepad-focusable
           @click="autoOnGamepad = !autoOnGamepad"
           @keydown.enter.prevent="autoOnGamepad = !autoOnGamepad"
           @keydown.space.prevent="autoOnGamepad = !autoOnGamepad"
@@ -51,6 +55,8 @@
             hide-details
             density="comfortable"
             inset
+            data-gamepad-skip
+            tabindex="-1"
             @click.stop
           />
         </div>
@@ -60,6 +66,7 @@
           class="bp-setting-row"
           tabindex="0"
           role="button"
+          data-gamepad-focusable
           @click="exitBigPicture"
           @keydown.enter.prevent="exitBigPicture"
           @keydown.space.prevent="exitBigPicture"
@@ -76,6 +83,8 @@
             variant="tonal"
             size="small"
             class="rounded-lg"
+            data-gamepad-skip
+            tabindex="-1"
             @click.stop="exitBigPicture"
           >
             {{ t('bigPicture.exit') }}
@@ -97,6 +106,7 @@
           tabindex="0"
           role="checkbox"
           :aria-checked="gamepadEnabled"
+          data-gamepad-focusable
           @click="gamepadEnabled = !gamepadEnabled"
           @keydown.enter.prevent="gamepadEnabled = !gamepadEnabled"
           @keydown.space.prevent="gamepadEnabled = !gamepadEnabled"
@@ -117,6 +127,8 @@
             hide-details
             density="comfortable"
             inset
+            data-gamepad-skip
+            tabindex="-1"
             @click.stop
           />
         </div>
@@ -127,6 +139,7 @@
           tabindex="0"
           role="checkbox"
           :aria-checked="autoOpenKeyboard"
+          data-gamepad-focusable
           @click="autoOpenKeyboard = !autoOpenKeyboard"
           @keydown.enter.prevent="autoOpenKeyboard = !autoOpenKeyboard"
           @keydown.space.prevent="autoOpenKeyboard = !autoOpenKeyboard"
@@ -141,6 +154,8 @@
             hide-details
             density="comfortable"
             inset
+            data-gamepad-skip
+            tabindex="-1"
             @click.stop
           />
         </div>
@@ -150,6 +165,7 @@
           class="bp-setting-row"
           tabindex="0"
           role="button"
+          data-gamepad-focusable
           @click="onTestVibration"
           @keydown.enter.prevent="onTestVibration"
           @keydown.space.prevent="onTestVibration"
@@ -159,13 +175,23 @@
               <v-icon size="small" color="primary">vibration</v-icon>
               {{ t('bigPicture.testRumble') }}
             </div>
-            <div class="bp-setting-desc">{{ t('bigPicture.testRumbleSuccess') }}</div>
+            <div class="bp-setting-desc">
+              {{
+                rumbleStatus === 'sent'
+                  ? t('bigPicture.testRumbleSuccess')
+                  : rumbleStatus === 'unavailable'
+                    ? t('bigPicture.testRumbleUnavailable')
+                    : t('bigPicture.testRumbleHint')
+              }}
+            </div>
           </div>
           <v-btn
             color="primary"
             variant="tonal"
             size="small"
             class="rounded-lg"
+            data-gamepad-skip
+            tabindex="-1"
             @click.stop="onTestVibration"
           >
             <v-icon start size="small">vibration</v-icon>
@@ -178,6 +204,7 @@
 </template>
 
 <script setup lang="ts">
+import { onUnmounted, ref } from 'vue'
 import { useBigPicture } from '@/composables/bigPicture'
 import { useGamepad, vibrateGamepad } from '@/composables/gamepad'
 
@@ -190,7 +217,24 @@ const gamepadConnected = gamepad.connected
 const gamepadName = gamepad.name
 const autoOpenKeyboard = gamepad.autoOpenKeyboard
 
-function onTestVibration() {
-  vibrateGamepad({ duration: 300, strongMagnitude: 0.8, weakMagnitude: 0.6 })
+const rumbleStatus = ref<'idle' | 'sent' | 'unavailable'>('idle')
+let rumbleTimer: ReturnType<typeof setTimeout> | null = null
+
+async function onTestVibration() {
+  const ok = await vibrateGamepad({
+    duration: 300,
+    strongMagnitude: 0.8,
+    weakMagnitude: 0.6,
+    gamepadIndex: gamepad.activeIndex.value,
+  })
+  rumbleStatus.value = ok ? 'sent' : 'unavailable'
+  if (rumbleTimer) clearTimeout(rumbleTimer)
+  rumbleTimer = setTimeout(() => {
+    rumbleStatus.value = 'idle'
+  }, 3000)
 }
+
+onUnmounted(() => {
+  if (rumbleTimer) clearTimeout(rumbleTimer)
+})
 </script>

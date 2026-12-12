@@ -42,6 +42,9 @@ export interface Environment extends Platform {
 
   steamDeck: boolean
 
+  /** Whether the launcher was started with an explicit Big Picture CLI flag (`--big-picture` / `--gamepad`). */
+  bigPictureRequested?: boolean
+
   /** Active boot-time XMCL backend API environment (`production` or `staging`). */
   apiEnvironment?: XmclApiEnvironment
 

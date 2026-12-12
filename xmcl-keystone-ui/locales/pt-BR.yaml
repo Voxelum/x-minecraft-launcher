@@ -1540,7 +1540,7 @@ save:
   openFolder: Abrir pasta de saves
   searchHint: Buscar mundos no CurseForge
   searchSaves: Buscar saves
-  empty: No worlds found
+  empty: Nenhum mundo encontrado
   allowCheats: Permitir trapaças
   difficulty: Dificuldade
   datapack:
@@ -2426,7 +2426,7 @@ shaderPack:
   market: Mercado de shaders
   noPacks: Nenhum pacote de shader instalado
   search: Buscar pacotes de shader...
-  'off': 'Off'
+  'off': Desativado
   noLocalPacksFound: Nenhum pacote de shaders local encontrado para a sua pesquisa.
   noPacksInstalled: Você não tem nenhum pacote de shaders instalado.
   translate:
@@ -2872,159 +2872,229 @@ blueprint:
   loadMore: Carregar mais
   cmsBrowseOnly: Esta fonte é apenas para navegação; abra o site para baixar.
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
-  guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
   detectedTitle: Gamepad detectado
+  connected: Controle conectado
+  guideTitle: Controles do gamepad
+  enableSwitchLabel: Controles de gamepad
+  enabledState: Ativado
+  disabledState: Desativado
+  toggle: Alternar
+  disabledNotify: Controles de gamepad desativados.
+  enabledNotify: Controles de gamepad ativados! Use o direcional/analógico esquerdo para navegar, {btnA} para selecionar, {btnB} para voltar.
+  guide:
+    confirm: Selecionar
+    navigate: Navegar
+    tabs: Alternar abas
+    sections: Alternar seções
+    launch: Iniciar jogo
+    instanceSettings: Configurações da instância
+  modSuggestTitle: Mod de controle
+  modSuggestBody: Para usar seu gamepad dentro do Minecraft, recomenda-se um mod de controle. Gostaria de instalar o mod adequado para o seu modloader?
+  modInstall: Instalar mod
+  modSkip: Pular
+  modDone: Concluído
+  modInstalled: Mod de controle instalado com sucesso! Ele ficará ativo na próxima vez que você iniciar o Minecraft.
+  modInstalledNotify: '{name} foi instalado para suporte a controle no jogo.'
+  modNotFound: Nenhuma versão compatível encontrada para {loader} no Minecraft {version}.
+  modMidnightControlsDesc: Suporte completo a controle com dicas na tela para Fabric e Quilt.
+  modControllableDesc: Suporte a controles de Xbox e PlayStation para Forge e NeoForge.
+  autoEnableLabel: Ativar controles automaticamente
+  autoEnableHint: Ativar automaticamente a navegação por gamepad quando um controle for detectado.
+  autoOpenKeyboardLabel: Abrir teclado do Steam automaticamente
+  autoOpenKeyboardHint: Abrir o teclado na tela do Steam ao focar em campos de entrada de texto.
+  focusTooltipsLabel: Mostrar dicas ao focar
+  focusTooltipsHint: Exibir dicas flutuantes ao navegar pelos elementos usando o foco do gamepad.
+  disableModPromptLabel: Desativar sugestões de mod de controle
+  disableModPromptHint: Não solicitar a instalação de mods de controle ao iniciar com um gamepad.
+  settingSteamTitle: Adicionar launcher ao Steam
+  steamAddedNotify: Launcher adicionado à biblioteca do Steam com sucesso! Reinicie o Steam para vê-lo.
+  steamAlreadyAddedNotify: O launcher já está na sua biblioteca do Steam.
+  steamDeckTitle: Steam Deck detectado
+  steamDeckDesc: Detectamos que você está usando um Steam Deck. Gostaria de adicionar o XMCL à sua biblioteca do Steam como um jogo não-Steam para ter sobreposição completa e integração de controle no Modo Jogo?
+  steamDeckAddBtn: Adicionar ao Steam ({btn})
+  steamDeckCancelBtn: Cancelar ({btn})
+  disconnected: Controle desconectado
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
-  enter: Entrar no modo Big Picture
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
+  title: Modo Big Picture
+  description: Experiência em tela cheia para sofá e controle, inspirada no Steam Big Picture.
+  enter: Entrar no Modo Big Picture
+  exit: Sair do Big Picture
+  launchByDefault: Iniciar em Big Picture por padrão
+  launchByDefaultHint: Abrir automaticamente o launcher no Modo Big Picture ao iniciar.
+  autoOnGamepad: Entrar automaticamente ao conectar controle
+  autoOnGamepadHint: Mudar para o Modo Big Picture quando um gamepad for detectado.
+  library: Biblioteca
+  discover: Descobrir
+  multiplayer: Multijogador
+  settings: Configurações
+  play: Jogar
+  launching: Iniciando...
+  running: Em execução
+  stop: Parar
+  manage: Gerenciar
+  instanceSettings: Opções
+  openFolder: Abrir pasta
+  addInstance: Adicionar instância
+  noInstances: Nenhuma instância encontrada
+  createFirstInstance: Crie ou importe uma instância para começar
+  recentInstances: Instâncias
+  controllerConnected: Controle conectado
+  noController: Teclado e mouse
+  virtualKeyboard: Teclado virtual
+  switchTab: Alternar abas
+  quickMenu: Menu rápido
+  quickMenuDesc: Acesso rápido a jogos, configurações e ações do launcher
+  quickActions: Ações rápidas
+  mods: Mods e plugins
+  noRunningTasksHint: Todos os downloads, instalações e tarefas em segundo plano foram concluídos.
+  tasks: Tarefas
+  battery: Bateria
+  charging: Carregando
+  desktopMode: Modo área de trabalho
+  testRumble: Testar vibração
+  testRumbleSuccess: Vibração enviada ao controle!
+  filterCompatibleOnly: Compatível com {version}
+  showAllVersions: Todas as versões
+  installedSuccess: '{title} instalado com sucesso!'
+  noVersionsFound: Nenhuma versão compatível encontrada para este item.
+  joinRoom: Entrar na sala
+  shareGame: Hospedar e compartilhar jogo
+  changeBackground: Alterar plano de fundo
+  backgroundDialogTitle: Configurações de plano de fundo do jogo
+  bgModeAuto: Padrão (Auto)
+  bgModeTheme: Plano de fundo do tema da instância
+  bgModeThemeSubtitle: Usar papel de parede configurado no tema da instância
+  bgModeScreenshots: Capturas de tela do jogo
+  bgModeScreenshotsSubtitle: Apresentação de slides ou captura específica do jogo
+  bgModeIcon: Ícone da instância
+  bgModeIconSubtitle: Usar o ícone do jogo como plano de fundo sutil
+  bgModeCustom: Imagem personalizada
+  bgModeCustomSubtitle: Escolher uma imagem personalizada do seu computador
+  selectImageFile: Escolher arquivo...
+  slideshowAll: Apresentação de todas as capturas
+  noScreenshotsAvailable: Nenhuma captura de tela encontrada nesta instância
+  noThemeBgAvailable: Nenhum plano de fundo de tema configurado para esta instância
+  resetDefaultBg: Restaurar padrão
+  newInstanceTitle: Criar instância de jogo
+  newInstanceDesc: Escolha um modloader e uma versão para o seu novo jogo
+  editionToggle: Edição do jogo
+  loaderTitle: Carregador de mods
+  mcVersion: Versão do Minecraft
+  createGame: Criar jogo
+  creatingGame: Criando…
+  accountSwitcherTitle: Contas
+  accountSwitcherHint: Selecione uma conta ativa ou adicione uma nova
+  currentAccount: Atual
+  tokenExpired: Sessão expirada
+  addAccount: Adicionar nova conta
+  connectedRoom: Sala P2P
+  roomMembers: Membros da sala
+  copyRoomCode: Copiar código da sala
+  roomCodeCopied: Código da sala copiado para a área de transferência!
+  tagMap: MAPA
   tagDatapack: DATAPACK
   tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
+  tagResourcepack: PACOTE DE RECURSOS
   tagShader: SHADER
   tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  allInstances: Todas as instâncias
+  folder: Pasta
+  ungrouped: Sem grupo
+  stopGame: Parar jogo
+  forceKill: Forçar fechamento
+  forceKillHint: Encerrar imediatamente o processo do jogo (parada de emergência)
+  gameStopped: Jogo parado
+  gameKilled: Jogo encerrado
+  gameKilledBody: O processo do jogo foi fechado à força.
+  clickToViewGame: 'Em execução: {name} (Clique para ver)'
+  createFolder: Criar pasta
+  folderName: Nome da pasta
+  folderColor: Cor da pasta
+  folderNone: Sem grupo
+  removeFromFolder: Remover da pasta
+  editFolder: Editar estilo da pasta
+  folderSettingTitle: Pasta da instância
+  qaLaunchDesc: Iniciar jogo
+  qaLaunchInstance: Iniciar {name}
+  qaAddInstanceDesc: Criar nova instância do Minecraft
+  qaTasksDesc: Ver downloads e conexões
+  qaModsDesc: Gerenciar mods instalados
+  qaInstanceSettingsDesc: Memória, resolução, versões
+  qaFolderDesc: Abrir pasta no explorador de arquivos
+  qaBackgroundDesc: Personalizar papel de parede
+  qaAccountDesc: Alternar ou adicionar perfil de usuário
+  qaDiscoverDesc: Explorar mods, pacotes de recursos e mapas
+  qaHelpDesc: Controles do gamepad e guia
+  qaFeedbackDesc: Relatar um problema ou enviar feedback
+  qaExitDesc: Voltar ao modo área de trabalho
+  helpTitle: Ajuda e controles do gamepad
+  helpSubtitle: Navegação estilo console e atalhos do controle
+  helpConfirmDesc: Iniciar jogo ou ativar o item em foco
+  helpBackDesc: Fechar a janela atual ou voltar à tela anterior
+  helpSwitchTabDesc: Alternar entre Biblioteca, Descobrir, Multijogador e Configurações
+  helpNavigateDesc: Mover o foco entre os controles
+  helpEscDesc: Fechar janela ou voltar à Biblioteca
+  helpF11Desc: Alternar tela cheia
+  keyboardShortcuts: Atalhos de teclado
+  dpad: Direcional
+  dpadAndStick: Direcional / Analógico esq.
+  launchingGame: 'Iniciando: {name}'
+  stopGameFailed: Falha ao parar o jogo
+  defaultVersion: Padrão
+  deleteInstanceSuccess: '{name} excluída'
+  deleteInstanceFailed: Falha ao excluir instância
+  playtimeHoursMinutes: '{hours}h {minutes}min'
+  playtimeMinutes: '{minutes}min'
+  folderCreated: 'Pasta criada: {name}'
+  folderNumbered: Pasta {number}
+  unnamedInstance: Instância
+  screenshotsCount: '{count} capturas de tela'
+  screenshotNumber: Captura {number}
+  imageFileFilter: Imagem
+  createInstanceFailed: Falha ao criar instância
+  instanceCreatedSuccess: '{title} criada com sucesso!'
+  removeAccount: Remover conta
+  removeAccountConfirm: 'Remover a conta "{name}" deste launcher? Você poderá entrar novamente depois.'
+  quickMenuSearchPlaceholder: Pesquisar ações ou instâncias...
+  modsEnabledSummary: '{enabled} / {total} ativados'
+  modToggleFailed: Falha ao alternar mod
+  worldsCount: '{count} mundos nesta instância'
+  noWorldsHint: Nenhum mundo encontrado nesta instância ainda.
+  launchWorldFailed: Falha ao iniciar mundo
+  shaderEngineActive: '{name} ativo'
+  shaderEngineRecommended: Iris ou OptiFine recomendado
+  shaderEngineRequiredHint: Instale Iris, Oculus ou OptiFine nesta instância para ativar pacotes de shaders.
+  installedCount: '{count} instalados'
+  shaderOffDesc: Desativar shaders externos
+  blueprintsCount: '{count} projetos e esquemas nesta instância'
+  blocksCount: '{count} blocos'
+  byAuthor: por {author}
+  downloadsCount: '{count} downloads'
+  marketEmpty: Nenhum resultado correspondente encontrado
+  targetInstance: Instância de destino
+  noJavaInstanceSelected: Nenhuma instância Java Edition disponível
+  targetWorld: Mundo de destino
+  noWorldsForDatapack: Crie ou abra um mundo nesta instância antes de instalar um datapack.
+  loadingVersions: Carregando versões…
+  loadVersionsFailed: Falha ao carregar versões do projeto
+  datapacks: Datapacks
+  sortDownloads: Mais baixados
+  sortPopularity: Popularidade
+  sortNewest: Mais recentes
+  sortUpdated: Atualizados
+  searchFailed: Falha ao pesquisar projetos
+  installFailed: Falha na instalação
+  togetherP2P: Together P2P
+  noServersTitle: Nenhum servidor ainda
+  serverLaunchFailed: Falha ao iniciar servidor
+  invalidServerAddress: Endereço de servidor inválido
+  serverAdded: Servidor adicionado
+  serverAddFailed: Falha ao adicionar servidor
+  joinRoomFailed: Falha ao atualizar sala P2P
+  copyFailed: Falha ao copiar para a área de transferência
+  joinLanFailed: Falha ao conectar ao jogo LAN
+  testRumbleHint: Enviar um breve pulso de vibração ao seu controle ativo
+  testRumbleUnavailable: Nenhum controle com suporte a vibração detectado
 modCategory:
   optimization: Otimização e desempenho
   libraries: Bibliotecas e APIs

@@ -1631,7 +1631,7 @@ save:
   openFolder: セーブフォルダを開く
   searchHint: CurseForgeでワールドを検索
   searchSaves: セーブを検索
-  empty: No worlds found
+  empty: ワールドが見つかりません
   allowCheats: チートの許可
   difficulty: 難易度
   loadMap: マップを読み込む
@@ -2496,7 +2496,7 @@ shaderPack:
   market: シェーダーマーケット
   noPacks: シェーダーパックがインストールされていません
   search: シェーダーパックを検索...
-  'off': 'Off'
+  'off': オフ
   noLocalPacksFound: 検索に一致するローカルシェーダーパックが見つかりませんでした。
   noPacksInstalled: シェーダーパックがインストールされていません。
   translate:
@@ -2888,159 +2888,229 @@ migrateMinecraft:
 reinstall:
   name: '{version} を再インストール'
 gamepad:
-  connected: Controller Connected
-  guideTitle: Controller Controls
-  enableSwitchLabel: Gamepad Controls
-  enabledState: Enabled
-  disabledState: Disabled
-  toggle: Toggle
-  disabledNotify: Gamepad controls disabled.
-  disconnected: Controller Disconnected
-  enabledNotify: Gamepad controls enabled! Use D-pad/Left stick to navigate, {btnA} to select, {btnB} to go back.
-  guide:
-    confirm: Select
-    navigate: Navigate
-    tabs: Switch tabs
-    sections: Switch sections
-    launch: Launch game
-    instanceSettings: Instance settings
-  modSuggestTitle: Controller Mod
-  modSuggestBody: To use your gamepad inside Minecraft, a controller mod is recommended. Would you like to install the appropriate mod for your modloader?
-  modInstall: Install Mod
-  modSkip: Skip
-  modDone: Done
-  modInstalled: Controller mod installed successfully! It will be active next time you launch Minecraft.
-  modInstalledNotify: '{name} has been installed for in-game controller support.'
-  modNotFound: No compatible version found for {loader} on Minecraft {version}.
-  autoEnableLabel: Auto Enable Controls
-  autoEnableHint: Automatically enable gamepad navigation when a controller is detected.
-  autoOpenKeyboardLabel: Auto Open Steam Keyboard
-  autoOpenKeyboardHint: Open Steam On-Screen Keyboard when focusing text input fields.
-  focusTooltipsLabel: Show Tooltips on Focus
-  focusTooltipsHint: Display hover tooltips when navigating elements using gamepad focus.
-  disableModPromptLabel: Disable Controller Mod Suggestions
-  disableModPromptHint: Do not prompt to install controller mods when launching with a gamepad.
-  settingSteamTitle: Add Launcher to Steam
-  steamAddedNotify: Launcher added to Steam Library successfully! Please restart Steam to see it.
-  steamAlreadyAddedNotify: Launcher is already in your Steam Library.
-  steamDeckTitle: Steam Deck Detected
-  steamDeckDesc: We detected that you are running on Steam Deck. Would you like to add XMCL to your Steam Library as a non-Steam game for full Steam overlay and controller integration in Gaming Mode?
-  steamDeckAddBtn: Add to Steam ({btn})
-  steamDeckCancelBtn: Cancel ({btn})
   detectedTitle: ゲームパッドを検出しました
+  connected: コントローラーを接続しました
+  guideTitle: コントローラー操作
+  enableSwitchLabel: ゲームパッド操作
+  enabledState: 有効
+  disabledState: 無効
+  toggle: 切り替え
+  disabledNotify: ゲームパッド操作を無効にしました。
+  enabledNotify: ゲームパッド操作を有効にしました！十字キー／左スティックで移動、{btnA} で決定、{btnB} で戻ります。
+  guide:
+    confirm: 決定
+    navigate: 移動
+    tabs: タブを切り替え
+    sections: セクションを切り替え
+    launch: ゲームを起動
+    instanceSettings: インスタンス設定
+  modSuggestTitle: コントローラー Mod
+  modSuggestBody: Minecraft 内でゲームパッドを使用するには、コントローラー対応 Mod の導入が推奨されます。お使いの Mod ローダーに適した Mod をインストールしますか？
+  modInstall: Mod をインストール
+  modSkip: スキップ
+  modDone: 完了
+  modInstalled: コントローラー Mod をインストールしました！次回 Minecraft を起動すると有効になります。
+  modInstalledNotify: ゲーム内コントローラー対応のため {name} をインストールしました。
+  modNotFound: Minecraft {version} の {loader} に対応するバージョンが見つかりませんでした。
+  modMidnightControlsDesc: Fabric および Quilt 向けの画面ヒント付きフルコントローラー対応。
+  modControllableDesc: Forge および NeoForge 向けの Xbox・PlayStation コントローラー対応。
+  autoEnableLabel: 操作を自動で有効化
+  autoEnableHint: コントローラーを検出した際にゲームパッドナビゲーションを自動で有効にします。
+  autoOpenKeyboardLabel: Steam キーボードを自動で開く
+  autoOpenKeyboardHint: テキスト入力欄にフォーカスした際に Steam スクリーンキーボードを開きます。
+  focusTooltipsLabel: フォーカス時にツールチップを表示
+  focusTooltipsHint: ゲームパッドで要素を操作しているときにホバーツールチップを表示します。
+  disableModPromptLabel: コントローラー Mod の提案を無効化
+  disableModPromptHint: ゲームパッドで起動するときにコントローラー Mod のインストール確認を表示しません。
+  settingSteamTitle: ランチャーを Steam に追加
+  steamAddedNotify: ランチャーを Steam ライブラリに追加しました！表示するには Steam を再起動してください。
+  steamAlreadyAddedNotify: ランチャーはすでに Steam ライブラリに追加されています。
+  steamDeckTitle: Steam Deck を検出しました
+  steamDeckDesc: Steam Deck での実行を検出しました。ゲーミングモードで Steam オーバーレイとコントローラー統合を完全に利用するため、XMCL を非 Steam ゲームとして Steam ライブラリに追加しますか？
+  steamDeckAddBtn: Steam に追加 ({btn})
+  steamDeckCancelBtn: キャンセル ({btn})
+  disconnected: コントローラーの接続が切れました
 bigPicture:
-  title: Big Picture Mode
-  description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
+  title: Big Picture モード
+  description: Steam Big Picture に着想を得た、フルスクリーンのリビング＆ゲームパッド体験。
   enter: Big Picture モードを開く
-  exit: Exit Big Picture
-  launchByDefault: Launch in Big Picture by default
-  launchByDefaultHint: Automatically open the launcher in Big Picture Mode on startup.
-  autoOnGamepad: Auto-enter on Controller Connected
-  autoOnGamepadHint: Switch to Big Picture Mode when a gamepad is detected.
-  library: Library
-  discover: Discover
-  multiplayer: Multiplayer
-  settings: Settings
-  play: Play
-  launching: Launching...
-  running: Running
-  stop: Stop
-  manage: Manage
-  instanceSettings: Options
-  openFolder: Open Folder
-  addInstance: Add Instance
-  noInstances: No instances found
-  createFirstInstance: Create or import an instance to get started
-  recentInstances: Instances
-  controllerConnected: Controller Connected
-  noController: Keyboard & Mouse
-  virtualKeyboard: Virtual Keyboard
-  switchTab: Switch Tabs
-  quickMenu: Quick Menu
-  quickMenuDesc: Quick access to games, settings and launcher actions
-  quickActions: Quick Actions
-  mods: Mods & Plugins
-  noRunningTasksHint: All downloads, installations, and background tasks have finished.
-  tasks: Tasks
-  battery: Battery
-  charging: Charging
-  desktopMode: Desktop Mode
-  testRumble: Test Vibration
-  testRumbleSuccess: Controller vibration sent!
-  filterCompatibleOnly: Compatible with {version}
-  showAllVersions: All versions
-  installedSuccess: '{title} installed successfully!'
-  noVersionsFound: No compatible versions found for this item.
-  joinRoom: Join Room
-  shareGame: Host & Share Game
-  changeBackground: Change Background
-  backgroundDialogTitle: Game Background Settings
-  bgModeAuto: Default (Auto)
-  bgModeTheme: Instance Theme Background
-  bgModeThemeSubtitle: Use wallpaper configured in instance theme
-  bgModeScreenshots: In-Game Screenshots
-  bgModeScreenshotsSubtitle: Slideshow or specific screenshot from game
-  bgModeIcon: Instance Icon
-  bgModeIconSubtitle: Use game icon as a subtle backdrop
-  bgModeCustom: Custom Image
-  bgModeCustomSubtitle: Choose custom image from your computer
-  selectImageFile: Choose File...
-  slideshowAll: Slideshow of all screenshots
-  noScreenshotsAvailable: No screenshots found in this instance
-  noThemeBgAvailable: No theme background configured for this instance
-  resetDefaultBg: Reset to Default
-  newInstanceTitle: Create Game Instance
-  newInstanceDesc: Choose a modloader and version for your new game
-  editionToggle: Game Edition
-  loaderTitle: Mod Loader
-  mcVersion: Minecraft Version
-  createGame: Create Game
-  creatingGame: Creating…
-  accountSwitcherTitle: Accounts
-  accountSwitcherHint: Select an active account or add a new one
-  currentAccount: Current
-  tokenExpired: Session Expired
-  addAccount: Add New Account
-  connectedRoom: P2P Room
-  roomMembers: Room Members
-  copyRoomCode: Copy Room Code
-  roomCodeCopied: Room code copied to clipboard!
-  tagMap: MAP
-  tagDatapack: DATAPACK
+  exit: Big Picture を終了
+  launchByDefault: 起動時に Big Picture モードで開く
+  launchByDefaultHint: ランチャー起動時に自動で Big Picture モードを開きます。
+  autoOnGamepad: コントローラー接続時に自動で切り替え
+  autoOnGamepadHint: ゲームパッドを検出した際に Big Picture モードへ切り替えます。
+  library: ライブラリ
+  discover: 探す
+  multiplayer: マルチプレイ
+  settings: 設定
+  play: プレイ
+  launching: 起動中...
+  running: 実行中
+  stop: 停止
+  manage: 管理
+  instanceSettings: オプション
+  openFolder: フォルダーを開く
+  addInstance: インスタンスを追加
+  noInstances: インスタンスが見つかりません
+  createFirstInstance: インスタンスを作成またはインポートして始めましょう
+  recentInstances: インスタンス
+  controllerConnected: コントローラー接続済み
+  noController: キーボード＆マウス
+  virtualKeyboard: 仮想キーボード
+  switchTab: タブを切り替え
+  quickMenu: クイックメニュー
+  quickMenuDesc: ゲーム、設定、ランチャー操作へのクイックアクセス
+  quickActions: クイックアクション
+  mods: Mod・プラグイン
+  noRunningTasksHint: すべてのダウンロード、インストール、バックグラウンドタスクが完了しています。
+  tasks: タスク
+  battery: バッテリー
+  charging: 充電中
+  desktopMode: デスクトップモード
+  testRumble: 振動をテスト
+  testRumbleSuccess: コントローラーに振動を送信しました！
+  filterCompatibleOnly: '{version} に対応'
+  showAllVersions: すべてのバージョン
+  installedSuccess: '{title} をインストールしました！'
+  noVersionsFound: このアイテムに対応するバージョンが見つかりませんでした。
+  joinRoom: ルームに参加
+  shareGame: ゲームをホスト＆共有
+  changeBackground: 背景を変更
+  backgroundDialogTitle: ゲーム背景設定
+  bgModeAuto: デフォルト（自動）
+  bgModeTheme: インスタンスのテーマ背景
+  bgModeThemeSubtitle: インスタンスのテーマで設定された壁紙を使用
+  bgModeScreenshots: ゲーム内スクリーンショット
+  bgModeScreenshotsSubtitle: スライドショーまたは特定のスクリーンショットを使用
+  bgModeIcon: インスタンスアイコン
+  bgModeIconSubtitle: ゲームアイコンを控えめな背景として使用
+  bgModeCustom: カスタム画像
+  bgModeCustomSubtitle: PC から任意の画像を選択
+  selectImageFile: ファイルを選択...
+  slideshowAll: すべてのスクリーンショットをスライドショー表示
+  noScreenshotsAvailable: このインスタンスにスクリーンショットが見つかりません
+  noThemeBgAvailable: このインスタンスにテーマ背景が設定されていません
+  resetDefaultBg: デフォルトにリセット
+  newInstanceTitle: ゲームインスタンスを作成
+  newInstanceDesc: 新しいゲームの Mod ローダーとバージョンを選択してください
+  editionToggle: ゲームエディション
+  loaderTitle: Mod ローダー
+  mcVersion: Minecraft バージョン
+  createGame: ゲームを作成
+  creatingGame: 作成中…
+  accountSwitcherTitle: アカウント
+  accountSwitcherHint: 使用するアカウントを選択するか、新しく追加します
+  currentAccount: 使用中
+  tokenExpired: セッション期限切れ
+  addAccount: 新しいアカウントを追加
+  connectedRoom: P2P ルーム
+  roomMembers: ルームメンバー
+  copyRoomCode: ルームコードをコピー
+  roomCodeCopied: ルームコードをクリップボードにコピーしました！
+  tagMap: マップ
+  tagDatapack: データパック
   tagModpack: MODPACK
-  tagResourcepack: RESOURCE PACK
-  tagShader: SHADER
+  tagResourcepack: リソースパック
+  tagShader: シェーダー
   tagMod: MOD
-  allInstances: All Instances
-  folder: Folder
-  ungrouped: Ungrouped
-  stopGame: Stop Game
-  forceKill: Force Close
-  forceKillHint: Force terminate the game process immediately (Emergency Stop)
-  gameStopped: Game Stopped
-  gameKilled: Game Terminated
-  gameKilledBody: The game process was forcibly closed.
-  clickToViewGame: 'Running: {name} (Click to view)'
-  createFolder: Create Folder
-  folderName: Folder Name
-  folderColor: Folder Color
-  folderNone: Ungrouped
-  removeFromFolder: Remove from Folder
-  editFolder: Edit Folder Style
-  folderSettingTitle: Instance Folder
-  qaLaunchDesc: Launch game
-  qaLaunchInstance: Launch {name}
-  qaAddInstanceDesc: Create new Minecraft instance
-  qaTasksDesc: View downloads and connections
-  qaModsDesc: Manage installed mods
-  qaInstanceSettingsDesc: Memory, resolution, versions
-  qaFolderDesc: Open folder in file explorer
-  qaBackgroundDesc: Customize background wallpaper
-  qaAccountDesc: Switch or add user profile
-  qaDiscoverDesc: Browse mods, resource packs and maps
-  qaHelpDesc: Controller controls and guide
-  qaFeedbackDesc: Report an issue or give feedback
-  qaExitDesc: Return to desktop mode
+  allInstances: すべてのインスタンス
+  folder: フォルダー
+  ungrouped: 未分類
+  stopGame: ゲームを停止
+  forceKill: 強制終了
+  forceKillHint: ゲームプロセスを直ちに強制終了します（緊急停止）
+  gameStopped: ゲームを停止しました
+  gameKilled: ゲームを強制終了しました
+  gameKilledBody: ゲームプロセスを強制終了しました。
+  clickToViewGame: '実行中: {name}（クリックして表示）'
+  createFolder: フォルダーを作成
+  folderName: フォルダー名
+  folderColor: フォルダーの色
+  folderNone: 未分類
+  removeFromFolder: フォルダーから外す
+  editFolder: フォルダーのスタイルを編集
+  folderSettingTitle: インスタンスフォルダー
+  qaLaunchDesc: ゲームを起動
+  qaLaunchInstance: '{name} を起動'
+  qaAddInstanceDesc: 新しい Minecraft インスタンスを作成
+  qaTasksDesc: ダウンロードと接続状況を表示
+  qaModsDesc: インストール済みの Mod を管理
+  qaInstanceSettingsDesc: メモリ、解像度、バージョン
+  qaFolderDesc: エクスプローラーでフォルダーを開く
+  qaBackgroundDesc: 背景の壁紙をカスタマイズ
+  qaAccountDesc: ユーザープロファイルを切り替え・追加
+  qaDiscoverDesc: Mod、リソースパック、マップを探す
+  qaHelpDesc: コントローラー操作とガイド
+  qaFeedbackDesc: 問題を報告またはフィードバックを送信
+  qaExitDesc: デスクトップモードに戻る
+  helpTitle: ヘルプ＆コントローラー操作
+  helpSubtitle: コンソール風のナビゲーションとコントローラーショートカット
+  helpConfirmDesc: ゲームを起動またはフォーカス中の項目を実行
+  helpBackDesc: 現在のモーダルを閉じるか前の画面に戻る
+  helpSwitchTabDesc: ライブラリ、探す、マルチプレイ、設定を切り替え
+  helpNavigateDesc: コントロール間でフォーカスを移動
+  helpEscDesc: モーダルを閉じるかライブラリに戻る
+  helpF11Desc: フルスクリーンを切り替え
+  keyboardShortcuts: キーボードショートカット
+  dpad: 十字キー
+  dpadAndStick: 十字キー / 左スティック
+  launchingGame: '起動中: {name}'
+  stopGameFailed: ゲームの停止に失敗しました
+  defaultVersion: デフォルト
+  deleteInstanceSuccess: '{name} を削除しました'
+  deleteInstanceFailed: インスタンスの削除に失敗しました
+  playtimeHoursMinutes: '{hours}時間 {minutes}分'
+  playtimeMinutes: '{minutes}分'
+  folderCreated: 'フォルダーを作成しました: {name}'
+  folderNumbered: フォルダー {number}
+  unnamedInstance: インスタンス
+  screenshotsCount: '{count} 枚のスクリーンショット'
+  screenshotNumber: スクリーンショット {number}
+  imageFileFilter: 画像
+  createInstanceFailed: インスタンスの作成に失敗しました
+  instanceCreatedSuccess: '{title} を作成しました！'
+  removeAccount: アカウントを削除
+  removeAccountConfirm: このランチャーからアカウント「{name}」を削除しますか？後から再度サインインできます。
+  quickMenuSearchPlaceholder: アクションまたはインスタンスを検索...
+  modsEnabledSummary: '{enabled} / {total} 有効'
+  modToggleFailed: Mod の切り替えに失敗しました
+  worldsCount: このインスタンスに {count} 個のワールド
+  noWorldsHint: このインスタンスにはまだワールドがありません。
+  launchWorldFailed: ワールドの起動に失敗しました
+  shaderEngineActive: '{name} 有効'
+  shaderEngineRecommended: Iris または OptiFine を推奨
+  shaderEngineRequiredHint: シェーダーパックを有効にするには、このインスタンスに Iris、Oculus、または OptiFine をインストールしてください。
+  installedCount: '{count} 件インストール済み'
+  shaderOffDesc: 外部シェーダーを無効化
+  blueprintsCount: このインスタンスに {count} 件のブループリント・設計図
+  blocksCount: '{count} ブロック'
+  byAuthor: '作者: {author}'
+  downloadsCount: '{count} ダウンロード'
+  marketEmpty: 一致する結果が見つかりません
+  targetInstance: 対象インスタンス
+  noJavaInstanceSelected: 利用可能な Java Edition インスタンスがありません
+  targetWorld: 対象ワールド
+  noWorldsForDatapack: データパックをインストールする前に、このインスタンスでワールドを作成または開いてください。
+  loadingVersions: バージョンを読み込み中…
+  loadVersionsFailed: プロジェクトバージョンの読み込みに失敗しました
+  datapacks: データパック
+  sortDownloads: ダウンロード数順
+  sortPopularity: 人気順
+  sortNewest: 新着順
+  sortUpdated: 更新順
+  searchFailed: プロジェクトの検索に失敗しました
+  installFailed: インストールに失敗しました
+  togetherP2P: Together P2P
+  noServersTitle: サーバーがまだありません
+  serverLaunchFailed: サーバーの起動に失敗しました
+  invalidServerAddress: 無効なサーバーアドレスです
+  serverAdded: サーバーを追加しました
+  serverAddFailed: サーバーの追加に失敗しました
+  joinRoomFailed: P2P ルームの更新に失敗しました
+  copyFailed: クリップボードへのコピーに失敗しました
+  joinLanFailed: LAN ゲームへの接続に失敗しました
+  testRumbleHint: アクティブなコントローラーに短い振動パルスを送信します
+  testRumbleUnavailable: 振動対応コントローラーが検出されませんでした
 difficulty:
   easy: イージー
   hard: ハード

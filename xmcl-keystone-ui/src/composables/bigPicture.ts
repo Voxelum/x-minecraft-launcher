@@ -9,16 +9,32 @@ export const useBigPicture = createGlobalState(() => {
   const defaultLaunch = useLocalStorage('big_picture_default_launch', false)
   const autoOnGamepad = useLocalStorage('big_picture_auto_gamepad', false)
   const userExitedInSession = ref(false)
+  const pendingBigPicture = ref(false)
+  let ownedFullscreen = false
+  let fullscreenTransitionId = 0
 
   const gamepad = useGamepad()
   const isConsoleOrDeck = ref(false)
 
-  // Detect Steam Deck, Gamescope, or handheld console environment
+  function isBootstrapSetup() {
+    return typeof location !== 'undefined' && location.search.includes('bootstrap')
+  }
+
+  // Reconcile our owned-fullscreen flag when the browser/OS leaves fullscreen externally
+  if (typeof document !== 'undefined') {
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        ownedFullscreen = false
+      }
+    })
+  }
+
+  // Detect Steam Deck, Gamescope, handheld console, or explicit --big-picture CLI flag
   const { getEnvironment } = useService(BaseServiceKey)
   getEnvironment()
     .then((env) => {
-      if (env?.steamDeck) {
-        isConsoleOrDeck.value = true
+      if (env?.steamDeck || env?.bigPictureRequested) {
+        isConsoleOrDeck.value = Boolean(env?.steamDeck)
         if (!userExitedInSession.value && !isBigPicture.value) {
           enterBigPicture()
         }
@@ -52,27 +68,52 @@ export const useBigPicture = createGlobalState(() => {
   )
 
   function enterBigPicture() {
+    if (isBootstrapSetup()) {
+      pendingBigPicture.value = true
+      return
+    }
+    pendingBigPicture.value = false
     userExitedInSession.value = false
     isBigPicture.value = true
+    const reqId = ++fullscreenTransitionId
     try {
       if (
         typeof document !== 'undefined' &&
         document.documentElement &&
         !document.fullscreenElement
       ) {
-        document.documentElement.requestFullscreen().catch(() => {})
+        document.documentElement
+          .requestFullscreen()
+          .then(() => {
+            if (reqId === fullscreenTransitionId && isBigPicture.value) {
+              ownedFullscreen = true
+            } else if (document.fullscreenElement) {
+              // User exited Big Picture while requestFullscreen was still in flight.
+              document.exitFullscreen().catch(() => {})
+            }
+          })
+          .catch(() => {})
       }
     } catch {}
   }
 
   function exitBigPicture() {
+    pendingBigPicture.value = false
     userExitedInSession.value = true
     isBigPicture.value = false
+    fullscreenTransitionId++
     try {
-      if (typeof document !== 'undefined' && document.fullscreenElement) {
+      if (ownedFullscreen && typeof document !== 'undefined' && document.fullscreenElement) {
+        ownedFullscreen = false
         document.exitFullscreen().catch(() => {})
       }
     } catch {}
+  }
+
+  function flushPendingBigPicture() {
+    if (pendingBigPicture.value && !isBootstrapSetup() && !userExitedInSession.value) {
+      enterBigPicture()
+    }
   }
 
   function toggleBigPicture() {
@@ -83,10 +124,32 @@ export const useBigPicture = createGlobalState(() => {
     }
   }
 
+  function toggleFullscreen() {
+    try {
+      if (typeof document === 'undefined' || !document.documentElement) return
+      if (document.fullscreenElement) {
+        ownedFullscreen = false
+        document.exitFullscreen().catch(() => {})
+      } else {
+        document.documentElement
+          .requestFullscreen()
+          .then(() => {
+            ownedFullscreen = true
+          })
+          .catch(() => {})
+      }
+    } catch {}
+  }
+
   const virtualKeyboardHandler = ref<((preferSteam?: boolean) => Promise<boolean>) | null>(null)
 
   function registerVirtualKeyboardHandler(handler: (preferSteam?: boolean) => Promise<boolean>) {
     virtualKeyboardHandler.value = handler
+    return () => {
+      if (virtualKeyboardHandler.value === handler) {
+        virtualKeyboardHandler.value = null
+      }
+    }
   }
 
   async function openVirtualKeyboard(preferSteam?: boolean) {
@@ -102,7 +165,9 @@ export const useBigPicture = createGlobalState(() => {
     autoOnGamepad,
     enterBigPicture,
     exitBigPicture,
+    flushPendingBigPicture,
     toggleBigPicture,
+    toggleFullscreen,
     registerVirtualKeyboardHandler,
     openVirtualKeyboard,
   }
