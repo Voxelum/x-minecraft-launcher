@@ -549,7 +549,7 @@ export function isDedicatedServerTransitional(stage?: DedicatedRentalAllocationS
   )
 }
 
-export const DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS = 4
+export const DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS = 8
 
 export function estimateDedicatedMonthlyTotalForWeeklyHours(
   offer: Pick<DedicatedRentalOffer, 'monthlyBaseMinor' | 'hourlyMinor'>,
