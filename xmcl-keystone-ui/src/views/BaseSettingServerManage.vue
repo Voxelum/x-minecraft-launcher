@@ -98,27 +98,25 @@
       class="base-setting-card--wide"
       data-testid="server-service-advanced-card"
     >
-      <div class="flex items-center justify-between gap-2 px-1">
-        <button
-          type="button"
-          class="flex flex-1 items-center gap-2 text-left py-1"
-          data-testid="server-service-advanced-toggle"
-          @click="serviceExpanded = !serviceExpanded"
-        >
-          <v-icon size="18" class="opacity-75">settings_system_daydream</v-icon>
-          <span class="text-sm font-medium">{{ t('server.serviceManager') }}</span>
-          <v-chip size="x-small" variant="tonal" class="opacity-75">
-            {{ t('dedicatedServer.advancedBadge') }}
-          </v-chip>
-          <v-spacer />
-          <v-icon size="18" class="opacity-70">
-            {{ serviceExpanded ? 'expand_less' : 'expand_more' }}
-          </v-icon>
-        </button>
-      </div>
+      <button
+        type="button"
+        class="advanced-service-toggle flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left"
+        data-testid="server-service-advanced-toggle"
+        @click="serviceExpanded = !serviceExpanded"
+      >
+        <v-icon size="18" class="opacity-75">settings_system_daydream</v-icon>
+        <span class="text-sm font-medium">{{ t('server.serviceManager') }}</span>
+        <v-chip size="x-small" variant="tonal" class="opacity-75">
+          {{ t('dedicatedServer.advancedBadge') }}
+        </v-chip>
+        <v-spacer />
+        <v-icon size="18" class="opacity-70">
+          {{ serviceExpanded ? 'expand_less' : 'expand_more' }}
+        </v-icon>
+      </button>
       <v-expand-transition>
         <div v-if="serviceExpanded" class="mt-3">
-          <BaseSettingServerService :target="target" />
+          <BaseSettingServerService :target="target" embedded />
         </div>
       </v-expand-transition>
     </SettingCard>
@@ -247,5 +245,18 @@ watch(target, (value) => { serverLaunch.target.value = value }, { immediate: tru
 .local-together-nudge {
   border-radius: var(--card-radius, 16px);
   border: 1px solid rgba(var(--v-theme-primary), 0.28);
+}
+
+.advanced-service-toggle {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.advanced-service-toggle:hover {
+  background: rgba(var(--v-theme-on-surface), 0.06);
 }
 </style>

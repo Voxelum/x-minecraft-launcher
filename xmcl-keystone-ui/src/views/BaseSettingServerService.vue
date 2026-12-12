@@ -1,10 +1,10 @@
 <template>
-  <SettingCard
-    :title="t('server.serviceManager')"
-    icon="settings_system_daydream"
+  <component
+    :is="embedded ? 'div' : SettingCard"
+    v-bind="embedded ? {} : { title: t('server.serviceManager'), icon: 'settings_system_daydream' }"
     data-testid="server-service-manager"
   >
-    <div class="flex flex-col gap-3 px-4 py-3">
+    <div class="flex flex-col gap-3" :class="embedded ? 'px-2 pt-2 pb-1' : 'px-4 py-3'">
       <div class="flex items-center gap-3">
         <v-switch
           v-model="enabled"
@@ -72,7 +72,7 @@
         {{ actionMessage.message || t('server.remoteActionSuccess') }}
       </v-alert>
     </div>
-  </SettingCard>
+  </component>
 </template>
 
 <script setup lang="ts">
@@ -87,7 +87,7 @@ import { injection } from '@/util/inject'
 import type { InstanceServerConfig } from '@xmcl/instance'
 import { InstanceServiceKey, ServerServiceKey, type ServerServiceActionResult, type ServerServiceStatus } from '@xmcl/runtime-api'
 
-const { target } = defineProps<{ target: 'local' | 'remote' }>()
+const { target, embedded = false } = defineProps<{ target: 'local' | 'remote'; embedded?: boolean }>()
 const { t } = useI18n()
 const { path, instance } = injection(kInstance)
 const { generateLaunchOptions } = injection(kInstanceLaunch)
