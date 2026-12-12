@@ -527,17 +527,32 @@ describe('dedicatedRental UI helpers', () => {
     expect(formatEstimatedHours(22.7)).toBe('22.7')
     expect(formatEstimatedHours(0)).toBe('0')
 
-    expect(mapLocaleToWebLocale('zh-CN')).toBe('zh-CN')
+    expect(mapLocaleToWebLocale('zh-CN')).toBe('zh')
     expect(mapLocaleToWebLocale('zh-HK')).toBe('zh-TW')
+    expect(mapLocaleToWebLocale('zh-TW')).toBe('zh-TW')
+    expect(mapLocaleToWebLocale('ja-JP')).toBe('jp')
     expect(mapLocaleToWebLocale('en-US')).toBe('en')
-    expect(mapLocaleToWaffoLanguage('zh-CN')).toBe('zh-CN')
-    expect(mapLocaleToWaffoLanguage('zh-TW')).toBe('zh-TW')
-    expect(mapLocaleToWaffoLanguage('ja-JP')).toBe('ja')
+    expect(mapLocaleToWaffoLanguage('zh-CN')).toBe('zh-Hans')
+    expect(mapLocaleToWaffoLanguage('zh-TW')).toBe('zh-Hant-TW')
+    expect(mapLocaleToWaffoLanguage('zh-HK')).toBe('zh-Hant-HK')
+    expect(mapLocaleToWaffoLanguage('ja-JP')).toBe('ja-JP')
+    expect(mapLocaleToWaffoLanguage('ko')).toBe('ko-KR')
+    expect(mapLocaleToWaffoLanguage('ru')).toBe('ru-RU')
+    expect(mapLocaleToWaffoLanguage('pt-BR')).toBe('pt-BR')
+    expect(mapLocaleToWaffoLanguage('es-ES')).toBe('es-MX')
+    expect(mapLocaleToWaffoLanguage('vi')).toBe('vi-VN')
+    expect(mapLocaleToWaffoLanguage('id')).toBe('id-ID')
+    expect(mapLocaleToWaffoLanguage('pl')).toBe('pl-PL')
+    expect(mapLocaleToWaffoLanguage('tr')).toBe('tr-TR')
+    expect(mapLocaleToWaffoLanguage('th')).toBe('th-TH')
     expect(mapLocaleToWaffoLanguage('unknown')).toBe('en')
 
     expect(
       buildDedicatedFundingShareUrl('abc123', { locale: 'zh-CN', dnsBaseDomain: 'play.xmcl.app' }),
-    ).toBe('https://www.xmcl.app/zh-CN/together/fund?code=abc123')
+    ).toBe('https://www.xmcl.app/zh/together/fund?code=abc123')
+    expect(
+      buildDedicatedFundingShareUrl('abc123', { locale: 'ja-JP', dnsBaseDomain: 'play.xmcl.app' }),
+    ).toBe('https://www.xmcl.app/jp/together/fund?code=abc123')
     expect(
       buildDedicatedFundingShareUrl('abc123', { locale: 'en-US', dnsBaseDomain: 'play-staging.xmcl.app' }),
     ).toBe('https://staging.xmcl.app/en/together/fund?code=abc123')

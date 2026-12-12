@@ -739,9 +739,9 @@ export function mapLocaleToWebLocale(locale?: string): string {
     return 'zh-TW'
   }
   if (raw.startsWith('zh')) {
-    return 'zh-CN'
+    return 'zh'
   }
-  if (raw.startsWith('ja')) return 'ja'
+  if (raw.startsWith('ja') || raw.startsWith('jp')) return 'jp'
   if (raw.startsWith('ko')) return 'ko'
   if (raw.startsWith('ru')) return 'ru'
   if (raw.startsWith('es')) return 'es'
@@ -753,17 +753,23 @@ export function mapLocaleToWebLocale(locale?: string): string {
 
 export function mapLocaleToWaffoLanguage(locale?: string): string {
   const raw = (locale || 'en').trim().toLowerCase()
-  if (raw.startsWith('zh-tw') || raw.startsWith('zh-hk') || raw.startsWith('zh-hant')) {
-    return 'zh-TW'
+  if (raw.startsWith('zh-hk') || raw.startsWith('zh-hant-hk')) {
+    return 'zh-Hant-HK'
   }
-  if (raw.startsWith('zh')) return 'zh-CN'
-  if (raw.startsWith('ja')) return 'ja'
-  if (raw.startsWith('ko')) return 'ko'
-  if (raw.startsWith('es')) return 'es'
-  if (raw.startsWith('fr')) return 'fr'
-  if (raw.startsWith('de')) return 'de'
-  if (raw.startsWith('pt')) return 'pt'
-  if (raw.startsWith('ru')) return 'ru'
+  if (raw.startsWith('zh-tw') || raw.startsWith('zh-hant')) {
+    return 'zh-Hant-TW'
+  }
+  if (raw.startsWith('zh')) return 'zh-Hans'
+  if (raw.startsWith('ja')) return 'ja-JP'
+  if (raw.startsWith('ko')) return 'ko-KR'
+  if (raw.startsWith('ru')) return 'ru-RU'
+  if (raw.startsWith('pt')) return 'pt-BR'
+  if (raw.startsWith('es')) return 'es-MX'
+  if (raw.startsWith('vi')) return 'vi-VN'
+  if (raw.startsWith('id')) return 'id-ID'
+  if (raw.startsWith('pl')) return 'pl-PL'
+  if (raw.startsWith('tr')) return 'tr-TR'
+  if (raw.startsWith('th')) return 'th-TH'
   return 'en'
 }
 
