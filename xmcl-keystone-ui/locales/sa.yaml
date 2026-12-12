@@ -3267,6 +3267,7 @@ dedicatedServer:
   perMonth: "/ मासः"
   perHourShort: "/होरा"
   hourlyRate: "+ {hourly} / कार्यहोरा · प्रतिप्रारम्भं न्यूनतमा {hours} होरा"
+  weeklyValuePitch: "सप्ताहे {hours} होराः क्रीडतु — मासि केवलं ~{price}"
   namePlaceholder: "सर्वरनाम (ऐच्छिकम्)"
   create: "सर्वरं निर्माय"
   start: "सर्वरं प्रारभस्व"

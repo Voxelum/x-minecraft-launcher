@@ -3313,6 +3313,7 @@ dedicatedServer:
   perMonth: "/ mies."
   perHourShort: "/godz."
   hourlyRate: "+ {hourly} / godz. pracy · minimum {hours} godz. na uruchomienie"
+  weeklyValuePitch: "Graj {hours} godz./tydz. — tylko ~{price}/mies."
   namePlaceholder: "Nazwa serwera (opcjonalnie)"
   create: "Utwórz serwer"
   start: "Uruchom serwer"

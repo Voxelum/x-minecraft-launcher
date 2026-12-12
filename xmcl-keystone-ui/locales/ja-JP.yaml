@@ -3317,6 +3317,7 @@ dedicatedServer:
   perMonth: "/ 月"
   perHourShort: "/時間"
   hourlyRate: "+ {hourly} / 稼働時間 · 初回起動最小 {hours} 時間"
+  weeklyValuePitch: "週{hours}時間プレイしても月約{price}"
   namePlaceholder: "サーバー名（任意）"
   create: "サーバーを作成"
   start: "サーバーを起動"

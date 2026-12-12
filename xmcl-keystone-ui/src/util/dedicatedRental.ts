@@ -548,6 +548,15 @@ export function isDedicatedServerTransitional(stage?: DedicatedRentalAllocationS
   )
 }
 
+export const DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS = 4
+
+export function estimateDedicatedMonthlyTotalForWeeklyHours(
+  offer: Pick<DedicatedRentalOffer, 'monthlyBaseMinor' | 'hourlyMinor'>,
+  weeklyHours = DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+): number {
+  return offer.monthlyBaseMinor + Math.round(weeklyHours * 4 * offer.hourlyMinor)
+}
+
 export function formatDedicatedMoney(currency: string, amountMinor: number, locale: string): string {
   const fractionDigits =
     new Intl.NumberFormat(locale, { style: 'currency', currency }).resolvedOptions()

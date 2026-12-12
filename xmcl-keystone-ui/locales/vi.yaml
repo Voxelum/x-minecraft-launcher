@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ tháng"
   perHourShort: "/giờ"
   hourlyRate: "+ {hourly} / giờ chạy · tối thiểu {hours} giờ mỗi lần bật"
+  weeklyValuePitch: "Chơi {hours} giờ/tuần — chỉ ~{price}/tháng"
   namePlaceholder: "Tên máy chủ (tùy chọn)"
   create: "Tạo máy chủ"
   start: "Khởi động máy chủ"

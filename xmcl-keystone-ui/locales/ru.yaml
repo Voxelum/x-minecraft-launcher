@@ -2381,6 +2381,7 @@ dedicatedServer:
   perMonth: "/ мес."
   perHourShort: "/ч"
   hourlyRate: "+ {hourly} / час работы · минимум {hours} ч за запуск"
+  weeklyValuePitch: "Играйте {hours} ч/нед — всего ~{price}/мес"
   namePlaceholder: "Название сервера (необязательно)"
   create: "Создать сервер"
   start: "Запустить сервер"

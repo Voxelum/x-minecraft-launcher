@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ মাস"
   perHourShort: "/ঘণ্টা"
   hourlyRate: "+ {hourly} / চলমান ঘণ্টা · প্রতি স্টার্টে ন্যূনতম {hours} ঘণ্টা"
+  weeklyValuePitch: "সপ্তাহে {hours} ঘণ্টা খেলুন — মাত্র ~{price}/মাস"
   namePlaceholder: "সার্ভারের নাম (ঐচ্ছিক)"
   create: "সার্ভার তৈরি করুন"
   start: "সার্ভার চালু করুন"

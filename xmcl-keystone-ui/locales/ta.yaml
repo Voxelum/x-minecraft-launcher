@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ மாதம்"
   perHourShort: "/மணி"
   hourlyRate: "+ {hourly} / இயங்கும் மணி · தொடக்கத்திற்கு குறைந்தது {hours} மணி"
+  weeklyValuePitch: "வாரம் {hours} மணி விளையாடுங்கள் — மாதம் ~{price} மட்டுமே"
   namePlaceholder: "சேவையகப் பெயர் (விருப்பத்திற்குரியது)"
   create: "சேவையகத்தை உருவாக்கு"
   start: "சேவையகத்தைத் தொடங்கு"

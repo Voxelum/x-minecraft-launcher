@@ -3298,6 +3298,7 @@ dedicatedServer:
   perMonth: "/ mês"
   perHourShort: "/h"
   hourlyRate: "+ {hourly} / hora ativa · mínimo de {hours} h por inicialização"
+  weeklyValuePitch: "Jogue {hours} h/semana — só ~{price}/mês"
   namePlaceholder: "Nome do servidor (opcional)"
   create: "Criar servidor"
   start: "Iniciar servidor"

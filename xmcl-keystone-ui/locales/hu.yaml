@@ -3327,6 +3327,7 @@ dedicatedServer:
   perMonth: "/ hó"
   perHourShort: "/óra"
   hourlyRate: "+ {hourly} / futási óra · indításonként min. {hours} óra"
+  weeklyValuePitch: "Játssz heti {hours} órát — csak ~{price}/hó"
   namePlaceholder: "Szerver neve (opcionális)"
   create: "Szerver létrehozása"
   start: "Szerver indítása"

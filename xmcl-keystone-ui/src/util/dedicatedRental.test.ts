@@ -3,6 +3,8 @@ import type { DedicatedRentalOffer, DedicatedRentalServiceRecord } from '@xmcl/r
 import {
   advanceDedicatedServerStep,
   DEDICATED_REGION_COORDINATES,
+  DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+  estimateDedicatedMonthlyTotalForWeeklyHours,
   formatDedicatedMoney,
   formatDedicatedServerAddress,
   getDedicatedRegionMapCoord,
@@ -354,5 +356,19 @@ describe('dedicatedRental UI helpers', () => {
     const euFallback = getDedicatedRegionMapCoord('eu-custom-1', 'europe')
     expect(euFallback.x).toBeGreaterThan(450)
     expect(euFallback.x).toBeLessThan(650)
+  })
+
+  it('estimates monthly total for example weekly play hours (4 weeks/month)', () => {
+    expect(DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS).toBe(4)
+    // Camp Silicon Valley: $4.99 + 16 × $0.21 = $8.35
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 21 })).toBe(835)
+    // Camp Taipei II: $4.99 + 16 × $0.26 = $9.15
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 26 })).toBe(915)
+    // Lodge Silicon Valley: $6.99 + 16 × $0.34 = $12.43
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 699, hourlyMinor: 34 })).toBe(1243)
+    // Village Silicon Valley: $8.99 + 16 × $0.51 = $17.15
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 899, hourlyMinor: 51 })).toBe(1715)
+    // Custom weekly hours override
+    expect(estimateDedicatedMonthlyTotalForWeeklyHours({ monthlyBaseMinor: 499, hourlyMinor: 25 }, 6)).toBe(1099)
   })
 })

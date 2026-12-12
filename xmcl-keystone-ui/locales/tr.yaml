@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ ay"
   perHourShort: "/sa"
   hourlyRate: "+ {hourly} / çalışma saati · başlatma başına en az {hours} sa"
+  weeklyValuePitch: "Haftada {hours} sa oyna — ayda sadece ~{price}"
   namePlaceholder: "Sunucu adı (isteğe bağlı)"
   create: "Sunucu oluştur"
   start: "Sunucuyu başlat"

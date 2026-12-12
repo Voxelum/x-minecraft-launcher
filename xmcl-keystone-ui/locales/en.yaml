@@ -3307,6 +3307,7 @@ dedicatedServer:
   perMonth: "/ month"
   perHourShort: "/hr"
   hourlyRate: "+ {hourly} / running hour · {hours}h cold-start minimum"
+  weeklyValuePitch: "Play {hours} hrs/week — only ~{price}/mo"
   cpuLabel: "CPU"
   memoryLabel: "RAM"
   storageQuota: "{size} GiB world storage"

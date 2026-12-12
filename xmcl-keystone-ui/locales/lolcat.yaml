@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ munth"
   perHourShort: "/hr"
   hourlyRate: "+ {hourly} / runnin hr · {hours}h min per start"
+  weeklyValuePitch: "Play {hours} hrs/wk — only ~{price}/mo"
   namePlaceholder: "Survur naym (opshunal)"
   create: "Maek survur"
   start: "Start survur"

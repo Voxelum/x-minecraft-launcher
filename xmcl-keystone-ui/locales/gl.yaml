@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ mes"
   perHourShort: "/h"
   hourlyRate: "+ {hourly} / hora activa · mínimo {hours} h por inicio"
+  weeklyValuePitch: "Xoga {hours} h/semana — só ~{price}/mes"
   namePlaceholder: "Nome do servidor (opcional)"
   create: "Crear servidor"
   start: "Iniciar servidor"

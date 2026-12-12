@@ -3277,6 +3277,7 @@ dedicatedServer:
   perMonth: "/ міс."
   perHourShort: "/год"
   hourlyRate: "+ {hourly} / год роботи · мінімум {hours} год за запуск"
+  weeklyValuePitch: "Грайте {hours} год/тиж — лише ~{price}/міс"
   namePlaceholder: "Назва сервера (необовʼязково)"
   create: "Створити сервер"
   start: "Запустити сервер"

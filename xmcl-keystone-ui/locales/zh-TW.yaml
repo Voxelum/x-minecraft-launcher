@@ -3359,6 +3359,7 @@ dedicatedServer:
   perMonth: "/ 月"
   perHourShort: "/小時"
   hourlyRate: "+ {hourly} / 執行小時 · 每次開機最低計費 {hours} 小時"
+  weeklyValuePitch: "每週玩 {hours} 小時，每月僅需約 {price}"
   cpuLabel: "CPU"
   memoryLabel: "記憶體"
   storageQuota: "{size} GiB 存檔空間"

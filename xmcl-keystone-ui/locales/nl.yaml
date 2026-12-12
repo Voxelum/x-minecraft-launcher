@@ -3267,6 +3267,7 @@ dedicatedServer:
   perMonth: "/ maand"
   perHourShort: "/uur"
   hourlyRate: "+ {hourly} / actief uur · minimaal {hours} uur per start"
+  weeklyValuePitch: "Speel {hours} uur/week — slechts ~{price}/mnd"
   namePlaceholder: "Servernaam (optioneel)"
   create: "Server maken"
   start: "Server starten"

@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ bulan"
   perHourShort: "/jam"
   hourlyRate: "+ {hourly} / jam aktif · minimal {hours} jam per mulai"
+  weeklyValuePitch: "Main {hours} jam/minggu — cuma ~{price}/bln"
   namePlaceholder: "Nama server (opsional)"
   create: "Buat server"
   start: "Mulai server"

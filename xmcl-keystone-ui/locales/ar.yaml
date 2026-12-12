@@ -3269,6 +3269,7 @@ dedicatedServer:
   perMonth: "/ شهر"
   perHourShort: "/ساعة"
   hourlyRate: "+ {hourly} / ساعة تشغيل · حد أدنى {hours} ساعة لكل تشغيل"
+  weeklyValuePitch: "العب {hours} ساعات/أسبوع — فقط ~{price}/شهر"
   namePlaceholder: "اسم الخادم (اختياري)"
   create: "إنشاء خادم"
   start: "تشغيل الخادم"

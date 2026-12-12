@@ -98,6 +98,20 @@
                 })
               }}
             </div>
+            <div
+              class="weekly-pitch mt-2.5 text-xs font-medium"
+              :class="`weekly-pitch--${offerMeta(offer).tier}`"
+            >
+              <v-icon size="14" :color="tierColor(offer)">savings</v-icon>
+              <span>
+                {{
+                  t('dedicatedServer.weeklyValuePitch', {
+                    hours: DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+                    price: formatMoney(offer.currency, estimateDedicatedMonthlyTotalForWeeklyHours(offer)),
+                  })
+                }}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -121,6 +135,8 @@
 
 <script lang="ts" setup>
 import {
+  DEFAULT_DEDICATED_EXAMPLE_WEEKLY_HOURS,
+  estimateDedicatedMonthlyTotalForWeeklyHours,
   formatDedicatedMoney,
   groupDedicatedOffersByRegion,
   inferNearestDedicatedRegion,
@@ -310,5 +326,31 @@ function formatMoney(currency: string, amountMinor: number) {
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+.weekly-pitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  line-height: 1.3;
+  background: rgba(var(--v-theme-on-surface), 0.05);
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+}
+
+.weekly-pitch--camp {
+  background: rgba(var(--v-theme-success), 0.09);
+  border-color: rgba(var(--v-theme-success), 0.2);
+}
+
+.weekly-pitch--lodge {
+  background: rgba(var(--v-theme-info), 0.09);
+  border-color: rgba(var(--v-theme-info), 0.2);
+}
+
+.weekly-pitch--village {
+  background: rgba(var(--v-theme-warning), 0.09);
+  border-color: rgba(var(--v-theme-warning), 0.2);
 }
 </style>

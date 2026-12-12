@@ -3267,6 +3267,7 @@ dedicatedServer:
   perMonth: "/ ай"
   perHourShort: "/сағ"
   hourlyRate: "+ {hourly} / жұмыс сағаты · іске қосуға кемі {hours} сағ"
+  weeklyValuePitch: "Аптасына {hours} сағ ойнаңыз — айына небәрі ~{price}"
   namePlaceholder: "Сервер атауы (міндетті емес)"
   create: "Сервер жасау"
   start: "Серверді қосу"

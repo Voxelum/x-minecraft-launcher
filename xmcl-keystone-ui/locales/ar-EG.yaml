@@ -3267,6 +3267,7 @@ dedicatedServer:
   perMonth: "/ شهر"
   perHourShort: "/ساعة"
   hourlyRate: "+ {hourly} / ساعة تشغيل · بحد أدنى {hours} ساعة لكل تشغيل"
+  weeklyValuePitch: "العب {hours} ساعات في الأسبوع — بحوالي {price}/شهر بس"
   namePlaceholder: "اسم السيرفر (اختياري)"
   create: "إنشاء سيرفر"
   start: "تشغيل السيرفر"

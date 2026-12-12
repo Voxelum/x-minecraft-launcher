@@ -3273,6 +3273,7 @@ dedicatedServer:
   perMonth: "/ 월"
   perHourShort: "/시간"
   hourlyRate: "+ {hourly} / 실행 시간 · 최소 {hours}시간 과금"
+  weeklyValuePitch: "주 {hours}시간 플레이 시 월 약 {price}"
   namePlaceholder: "서버 이름 (선택 사항)"
   create: "서버 만들기"
   start: "서버 시작"
