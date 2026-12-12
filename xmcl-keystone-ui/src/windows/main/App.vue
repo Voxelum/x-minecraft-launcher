@@ -332,8 +332,7 @@ img {
   object-fit: contain;
 }
 
-.workspace-side-panel-aligned :deep(.me-profile-panel-container),
-.workspace-side-panel-aligned :deep(.multiplayer-rail-container) {
+.workspace-side-panel-aligned :deep(.me-profile-panel-container) {
   padding-left: 0;
 }
 
