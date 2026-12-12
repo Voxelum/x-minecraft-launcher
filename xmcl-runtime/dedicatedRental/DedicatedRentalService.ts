@@ -324,15 +324,26 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     return baseUrl.includes('staging') ? 'https://staging.xmcl.app' : 'https://www.xmcl.app'
   }
 
+  private normalizeFundingLinkResult(
+    raw: Partial<DedicatedRentalFundingLinkResult> & { enabled?: boolean },
+    shareOrigin: string,
+  ): DedicatedRentalFundingLinkResult {
+    return {
+      ...raw,
+      shareEnabled: Boolean(raw.shareEnabled ?? raw.enabled),
+      shareOrigin: raw.shareOrigin || shareOrigin,
+    }
+  }
+
   async getDedicatedRentalFundingLink(serviceId: string): Promise<DedicatedRentalFundingLinkResult> {
     const [result, shareOrigin] = await Promise.all([
-      this.request<DedicatedRentalFundingLinkResult>(
+      this.request<Partial<DedicatedRentalFundingLinkResult> & { enabled?: boolean }>(
         `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/funding-link`,
         { method: 'GET' },
       ),
       this.resolveShareOrigin(),
     ])
-    return { ...result, shareOrigin: result.shareOrigin || shareOrigin }
+    return this.normalizeFundingLinkResult(result, shareOrigin)
   }
 
   async enableDedicatedRentalFundingLink(
@@ -340,7 +351,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
     options?: { rotate?: boolean },
   ): Promise<DedicatedRentalFundingLinkResult> {
     const [result, shareOrigin] = await Promise.all([
-      this.request<DedicatedRentalFundingLinkResult>(
+      this.request<Partial<DedicatedRentalFundingLinkResult> & { enabled?: boolean }>(
         `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/funding-link`,
         {
           method: 'POST',
@@ -350,12 +361,12 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
       ),
       this.resolveShareOrigin(),
     ])
-    return { ...result, shareOrigin: result.shareOrigin || shareOrigin }
+    return this.normalizeFundingLinkResult(result, shareOrigin)
   }
 
   async disableDedicatedRentalFundingLink(serviceId: string): Promise<DedicatedRentalFundingLinkResult> {
     const [result, shareOrigin] = await Promise.all([
-      this.request<DedicatedRentalFundingLinkResult>(
+      this.request<Partial<DedicatedRentalFundingLinkResult> & { enabled?: boolean }>(
         `/v1/dedicated-rental/services/${encodeURIComponent(serviceId)}/funding-link`,
         {
           method: 'DELETE',
@@ -364,7 +375,7 @@ export class DedicatedRentalService extends AbstractService implements IDedicate
       ),
       this.resolveShareOrigin(),
     ])
-    return { ...result, shareOrigin: result.shareOrigin || shareOrigin }
+    return this.normalizeFundingLinkResult(result, shareOrigin)
   }
 
   async deployInstanceToDedicatedRental(input: {
