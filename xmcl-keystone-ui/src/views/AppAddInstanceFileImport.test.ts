@@ -23,6 +23,7 @@ function setup() {
   const context = {
     ...mocks, nextTick, t: (key: string) => key,
     loading: ref(false), error: ref<unknown>(), existingInstance: ref(),
+    selectedTargetInstancePath: ref(''), sharedProfileUpdateData: ref(undefined),
     modpackFilePath: ref(''), type: ref(), step: ref(0), instances: ref([]),
     activeModpackFunnel: ref(undefined),
     dialogResetRevision: 0,
