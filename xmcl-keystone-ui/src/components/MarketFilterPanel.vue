@@ -351,7 +351,7 @@
             :aria-label="t('modrinth.sort.title')"
             density="compact"
             rounded="lg"
-            :model-value="sortByItems.findIndex((i) => i.value === localSort)"
+            :model-value="sortByLocalItems.findIndex((i) => i.value === localSort)"
             variant="outlined"
             class="w-full"
             @update:model-value="updateLocalSort"
@@ -461,7 +461,7 @@ const emit = defineEmits<{
   'update:enableModrinth': [value: boolean]
   'update:sort': [value: number | string]
   'update:modloader': [value: string]
-  'update:localSort': [value: 'alpha_asc' | 'alpha_desc' | 'time_asc' | 'time_desc']
+  'update:localSort': [value: 'alpha_asc' | 'alpha_desc' | 'time_asc' | 'time_desc' | '']
   'update:gameVersion': [value: string]
   'update:mode': [value: 'local' | 'remote' | 'favorite']
   'update:collection': [value: string]
@@ -605,11 +605,9 @@ watch(remoteSearchKey, (v) => {
 
 const sortByItems = useSortByItems()
 
-function updateLocalSort(i: number) {
-  const item = sortByLocalItems.value[i]
-  if (item) {
-    emit('update:localSort', item.value as 'alpha_asc' | 'alpha_desc' | 'time_asc' | 'time_desc')
-  }
+function updateLocalSort(i: number | undefined) {
+  const item = typeof i === 'number' ? sortByLocalItems.value[i] : undefined
+  emit('update:localSort', (item?.value ?? '') as 'alpha_asc' | 'alpha_desc' | 'time_asc' | 'time_desc' | '')
 }
 
 const sortByLocalItems = computed(() => {

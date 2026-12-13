@@ -1011,6 +1011,13 @@ modFilter:
   hasUpdateOnly: 僅顯示可更新的模組
   incompatibleOnly: 僅顯示不相容或缺失相依項的模組
   unusedOnly: 僅顯示未使用的函式庫模組
+  vendor: "來源"
+  vendorCurseforge: "僅顯示來自 CurseForge 的模組"
+  vendorCurseforgeOnly: "僅顯示只來自 CurseForge 的模組（不含 Modrinth）"
+  vendorCurseforgeOnlyLabel: "僅 CurseForge"
+  vendorLocal: "僅顯示本地或未知來源的模組"
+  vendorLocalLabel: "本地"
+  vendorModrinth: "僅顯示來自 Modrinth 的模組"
 modInstall:
   archived: |-
     {name} 已存檔。

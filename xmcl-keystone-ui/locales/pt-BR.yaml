@@ -978,6 +978,13 @@ modFilter:
   hasUpdateOnly: Somente show tem mods de atualização
   incompatibleOnly: Apenas mostre mods incompatíveis
   unusedOnly: Mostrar apenas mods de bibliotecas não utilizadas
+  vendor: "Origem"
+  vendorCurseforge: "Mostrar apenas mods do CurseForge"
+  vendorCurseforgeOnly: "Mostrar apenas mods exclusivos do CurseForge (não no Modrinth)"
+  vendorCurseforgeOnlyLabel: "Apenas CurseForge"
+  vendorLocal: "Mostrar apenas mods locais ou de origem desconhecida"
+  vendorLocalLabel: "Local"
+  vendorModrinth: "Mostrar apenas mods do Modrinth"
 modInstall:
   archived: '{name} foi arquivado. {name} não receberá mais atualizações, a menos que o autor decida desarquivar o projeto.'
   autoUpgrade:

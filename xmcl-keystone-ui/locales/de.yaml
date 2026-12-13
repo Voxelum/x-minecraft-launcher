@@ -1013,6 +1013,13 @@ modFilter:
   hasUpdateOnly: Zeigen Sie nur, dass das Mods Update hat
   incompatibleOnly: Zeigen Sie nur inkompatible oder fehlende Abhängigkeiten fehlende Mods an
   unusedOnly: Zeigen Sie nur unbenutzte Bibliotheken Mods
+  vendor: "Quelle"
+  vendorCurseforge: "Nur Mods von CurseForge anzeigen"
+  vendorCurseforgeOnly: "Nur Mods anzeigen, die ausschließlich von CurseForge stammen (nicht auf Modrinth)"
+  vendorCurseforgeOnlyLabel: "Nur CurseForge"
+  vendorLocal: "Nur lokale Mods oder Mods aus unbekannter Quelle anzeigen"
+  vendorLocalLabel: "Lokal"
+  vendorModrinth: "Nur Mods von Modrinth anzeigen"
 modInstall:
   archived: |-
     {name} wurde archiviert.

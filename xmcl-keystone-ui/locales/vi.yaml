@@ -1105,6 +1105,13 @@ modFilter:
   hasUpdateOnly: Chỉ hiển thị các mod có bản cập nhật
   incompatibleOnly: Chỉ hiển thị các mod không tương thích hoặc bị thiếu phụ thuộc
   unusedOnly: Chỉ hiển thị các mod thư viện không sử dụng
+  vendor: "Nguồn"
+  vendorCurseforge: "Chỉ hiển thị mod từ CurseForge"
+  vendorCurseforgeOnly: "Chỉ hiển thị mod chỉ có trên CurseForge (không có trên Modrinth)"
+  vendorCurseforgeOnlyLabel: "Chỉ CurseForge"
+  vendorLocal: "Chỉ hiển thị mod cục bộ hoặc không rõ nguồn"
+  vendorLocalLabel: "Cục bộ"
+  vendorModrinth: "Chỉ hiển thị mod từ Modrinth"
 modInstall:
   archived: '{name} đã bị lưu trữ. {name} sẽ không nhận được bất kỳ bản cập nhật nào nữa trừ khi tác giả quyết định hủy lưu trữ dự án.'
   autoUpgrade:
