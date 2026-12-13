@@ -982,6 +982,10 @@ minecraftVersion:
   showAlpha: Afficher les Snapshots
   snapshot: Snapshot
 mod:
+  lockVersion: "Verrouiller la version"
+  unlockVersion: "Déverrouiller la version"
+  versionLockedTooltip: "La version est verrouillée et sera ignorée lors des mises à jour groupées"
+  lockedSkippedHint: "{count} mod(s) verrouillé(s) ignoré(s)"
   collapseAllGroups: Replier tous les groupes
   acceptVersion: Accepter {version}
   applyGroupRules: Appliquer les règles de regroupement enregistrés
@@ -1060,6 +1064,8 @@ modFilter:
   incompatibleOnly: Afficher uniquement les dépendances incompatibles ou manquantes
   unusedOnly: Afficher uniquement les mods de bibliothèques inutilisées
 modInstall:
+  updateModLoader: "Mettre aussi à jour le Mod Loader"
+  updateModLoaderCustomVersion: "Ignoré car cette instance utilise une version personnalisée"
   archived: |-
     {name} a été archivé.
     {name} ne recevra plus de mises à jour à moins que l'auteur ne décide de désarchiver le projet.
@@ -3812,3 +3818,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Arrêtez le serveur avant d'envoyer un monde local."
   uploadWorldExceedsQuota: "L'archive du monde dépasse le quota de stockage du serveur."
   uploadWorldRateLimited: "Trop de tentatives d'envoi. Veuillez patienter avant de réessayer."
+versionCompatibility:
+  button: "Mettre à niveau la version de Minecraft"
+  title: "Vérifier la compatibilité de la version MC cible"
+  targetVersion: "Version Minecraft cible"
+  check: "Vérifier"
+  checking: "Vérification de la compatibilité..."
+  includeDisabled: "Inclure les éléments désactivés"
+  loaderAvailable: "{loader} {version} prend en charge {minecraft}"
+  loaderUnavailable: "{loader} n'est pas encore disponible pour {minecraft}"
+  packCaveat: "La compatibilité repose sur les versions déclarées sur Modrinth / CurseForge. Certains packs de ressources ou shaders sans balise de version mineure peuvent tout de même fonctionner."
+  empty: "Aucun élément ne correspond à ce filtre."
+  hint: "Sélectionnez une version Minecraft cible et cliquez sur Vérifier pour prévisualiser la compatibilité."
+  applyVersion: "Appliquer aux paramètres de version"
+  status:
+    all: "Tous"
+    compatible: "Compatible"
+    upgradable: "Mise à jour disponible"
+    incompatible: "Incompatible"
+    unknown: "Source inconnue"

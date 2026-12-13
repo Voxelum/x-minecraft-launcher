@@ -1035,6 +1035,10 @@ minecraftVersion:
   showAlpha: عرض التجريبية (Snapshot)
   snapshot: نسخة تجريبية (Snapshot)
 mod:
+  lockVersion: "تثبيت الإصدار"
+  unlockVersion: "إلغاء تثبيت الإصدار"
+  versionLockedTooltip: "الإصدار مثبّت وسيتم تخطيه أثناء التحديث الجماعي"
+  lockedSkippedHint: "تم تخطي {count} مود مثبّت الإصدار"
   collapseAllGroups: طي كل المجموعات
   acceptVersion: قبول {version}
   applyGroupRules: تطبيق قواعد التجميع المحفوظة
@@ -1106,6 +1110,8 @@ modFilter:
   incompatibleOnly: عرض المودات غير المتوافقة أو اللي ناقصها متطلبات بس
   unusedOnly: عرض مكتبات المودات غير المستخدمة بس
 modInstall:
+  updateModLoader: "تحديث Mod Loader أيضاً"
+  updateModLoaderCustomVersion: "تم التخطي لأن هذه النسخة تستخدم إصداراً مخصصاً"
   archived: تم أرشفة المود {name}. مش هيستلم أي تحديثات تانية إلا لو صاحب المشروع قرر يرجعه تاني.
   autoUpgrade:
     description: أنت غيرت نسخة ماينكرافت. تحب نحدث المودات المتوافقة تلقائياً لإصدارات تناسب ماينكرافت {version}؟
@@ -3650,3 +3656,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "ترقية إصدار Minecraft"
+  title: "فحص توافق إصدار MC المستهدف"
+  targetVersion: "إصدار Minecraft المستهدف"
+  check: "فحص"
+  checking: "جارٍ فحص التوافق..."
+  includeDisabled: "تضمين العناصر المعطّلة"
+  loaderAvailable: "{loader} {version} يدعم {minecraft}"
+  loaderUnavailable: "{loader} غير متوفر بعد لإصدار {minecraft}"
+  packCaveat: "يعتمد التوافق على إصدارات اللعبة المعلنة على Modrinth / CurseForge. قد تعمل بعض حزم الموارد أو الشيدرز التي لا تحمل وسم الإصدار الفرعي."
+  empty: "لا توجد عناصر تطابق هذا الفلتر."
+  hint: "اختر إصدار Minecraft المستهدف واضغط على فحص لمعاينة التوافق."
+  applyVersion: "تطبيق على إعدادات الإصدار"
+  status:
+    all: "الكل"
+    compatible: "متوافق"
+    upgradable: "يتوفر تحديث"
+    incompatible: "غير متوافق"
+    unknown: "مصدر غير معروف"

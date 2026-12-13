@@ -899,6 +899,10 @@ minecraftVersion:
   showAlpha: Snapshot-ты көрсету
   snapshot: Snapshot
 mod:
+  lockVersion: "Нұсқаны бекіту"
+  unlockVersion: "Бекітуді алып тастау"
+  versionLockedTooltip: "Нұсқа бекітілген және жаппай жаңарту кезінде өткізіп жіберіледі"
+  lockedSkippedHint: "Бекітілген {count} мод өткізіп жіберілді"
   collapseAllGroups: Барлық топтарды жию
   acceptVersion: '{version} нұсқасын қабылдау'
   applyGroupRules: Сақталған топтастыру ережелерін қолдану
@@ -970,6 +974,8 @@ modFilter:
   incompatibleOnly: Тек үйлесімсіз немесе жетіспейтін тәуелділіктері бар модтарды көрсету
   unusedOnly: Тек қолданылмаған кітапхана модтарын көрсету
 modInstall:
+  updateModLoader: "Mod Loader-ді де жаңарту"
+  updateModLoaderCustomVersion: "Пайдаланушы нұсқасы қолданылғандықтан өткізіп жіберілді"
   archived: '{name} мұрағатталған. Автор жобаны мұрағаттан шығармайынша, {name} енді келешектегі жаңартуларды алмайды.'
   autoUpgrade:
     description: Сіз Minecraft нұсқасын өзгерттіңіз. Minecraft {version} нұсқасына сәйкес келетін нұсқаларға үйлесімді модтарды автоматты түрде жаңартқыңыз келе ме?
@@ -3650,3 +3656,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Minecraft нұсқасын жаңарту"
+  title: "Мақсатты MC нұсқасымен үйлесімділікті тексеру"
+  targetVersion: "Мақсатты Minecraft нұсқасы"
+  check: "Тексеру"
+  checking: "Үйлесімділік тексерілуде..."
+  includeDisabled: "Өшірілген элементтерді қосу"
+  loaderAvailable: "{loader} {version} {minecraft} нұсқасын қолдайды"
+  loaderUnavailable: "{loader} әлі {minecraft} үшін қолжетімді емес"
+  packCaveat: "Үйлесімділік Modrinth / CurseForge жүйесіндегі ойын нұсқаларына негізделген. Кіші нұсқасы көрсетілмеген кейбір ресурстар немесе шейдерлер әлі де жұмыс істеуі мүмкін."
+  empty: "Бұл сүзгіге сәйкес элементтер жоқ."
+  hint: "Мақсатты Minecraft нұсқасын таңдап, үйлесімділікті көру үшін «Тексеру» батырмасын басыңыз."
+  applyVersion: "Нұсқа баптауларына қолдану"
+  status:
+    all: "Барлығы"
+    compatible: "Үйлесімді"
+    upgradable: "Жаңарту бар"
+    incompatible: "Үйлесімсіз"
+    unknown: "Белгісіз дереккөз"

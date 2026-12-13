@@ -926,6 +926,10 @@ minecraftVersion:
   showAlpha: 顯示快照版
   snapshot: 快照版
 mod:
+  lockVersion: "鎖定版本"
+  unlockVersion: "取消鎖定版本"
+  versionLockedTooltip: "版本已鎖定，批次更新時將略過"
+  lockedSkippedHint: "已略過 {count} 個鎖定版本的模組"
   collapseAllGroups: 摺疊所有分組
   acceptVersion: 推薦 {version}
   applyGroupRules: 套用已儲存的分組規則
@@ -1012,6 +1016,8 @@ modFilter:
   incompatibleOnly: 僅顯示不相容或缺失相依項的模組
   unusedOnly: 僅顯示未使用的函式庫模組
 modInstall:
+  updateModLoader: "同時更新 Mod Loader"
+  updateModLoaderCustomVersion: "目前執行個體使用自訂版本，已略過自動更新"
   archived: |-
     {name} 已存檔。
     除非作者決定取消存檔該項目，否則 {name} 將不會收到任何進一步的更新。
@@ -3727,3 +3733,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "請先停止雲服，再上傳本機世界存檔。"
   uploadWorldExceedsQuota: "打包後的世界大小超出目前雲服儲存配額。"
   uploadWorldRateLimited: "存檔上傳過於頻繁，請稍後再試。"
+versionCompatibility:
+  button: "升級 Minecraft 版本"
+  title: "檢查目標 MC 版本相容性"
+  targetVersion: "目標 Minecraft 版本"
+  check: "檢查"
+  checking: "正在檢查相容性..."
+  includeDisabled: "包含已停用項目"
+  loaderAvailable: "{loader} {version} 已支援 {minecraft}"
+  loaderUnavailable: "{loader} 尚未發佈 {minecraft} 版本"
+  packCaveat: "相容性依據 Modrinth / CurseForge 標註的遊戲版本，部分未標註小版本的資源包/光影實際可能仍可使用。"
+  empty: "沒有符合篩選條件的項目。"
+  hint: "選擇目標 Minecraft 版本並點擊「檢查」以預覽相容性。"
+  applyVersion: "套用到版本設定"
+  status:
+    all: "全部"
+    compatible: "已相容"
+    upgradable: "有相容更新"
+    incompatible: "暫無相容"
+    unknown: "未知來源"

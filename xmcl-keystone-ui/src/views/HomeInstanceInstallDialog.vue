@@ -188,6 +188,20 @@
                 <img :src="BuiltinImages.quilt" width="28" />
               </template>
             </v-text-field>
+            <v-text-field
+              v-if="runtime.optifine"
+              :model-value="getVersionString(oldRuntime.optifine, runtime.optifine)"
+              persistent-hint
+              variant="outlined"
+              readonly
+              label="OptiFine"
+              density="compact"
+              hide-details
+            >
+              <template #prepend-inner>
+                <img :src="BuiltinImages.optifine" width="28" />
+              </template>
+            </v-text-field>
           </div>
 
           <InstanceVersionShiftAlert :old-runtime="oldRuntime" :runtime="runtime" />
@@ -241,6 +255,7 @@
         />
 
         <div
+          v-if="fileNodes.length > 0"
           class="shrink-0 rounded-xl border border-[var(--color-border)] bg-surface-variant/15 p-2 overflow-hidden"
         >
           <InstanceManifestFileTree
@@ -322,6 +337,7 @@ import { useRefreshable, useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
 import { InstanceFileNode, provideFileNodes } from '@/composables/instanceFileNodeData'
 import { InstanceInstallDialog, InstanceInstallOptions } from '@/composables/instanceUpdate'
+import { mergeRuntimePatch } from '@/composables/modLoaderUpgrade'
 import { kInstanceVersionInstall } from '@/composables/instanceVersionInstall'
 import { kInstances } from '@/composables/instances'
 import { kJavaContext } from '@/composables/java'
@@ -637,6 +653,7 @@ async function getUpgradeValueFromParam(
     files: param.files,
   })
   return markRaw({
+    edit: param.runtime ? { runtime: mergeRuntimePatch(oldRuntime.value, param.runtime) } : undefined,
     installation: {
       path: instancePath.value,
       oldFiles: manifest.oldFiles,

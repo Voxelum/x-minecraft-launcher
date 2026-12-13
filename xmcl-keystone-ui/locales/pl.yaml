@@ -972,6 +972,10 @@ minecraftVersion:
   showAlpha: Pokaż snapshot
   snapshot: Migawka
 mod:
+  lockVersion: "Zablokuj wersję"
+  unlockVersion: "Odblokuj wersję"
+  versionLockedTooltip: "Wersja jest zablokowana i zostanie pominięta przy zbiorczej aktualizacji"
+  lockedSkippedHint: "Pominięto {count} zablokowanych modów"
   collapseAllGroups: Zwiń wszystkie grupy
   acceptVersion: Akceptuj {version}
   applyGroupRules: Zastosuj zapisane zasady grupowania
@@ -1050,6 +1054,8 @@ modFilter:
   incompatibleOnly: Pokaż tylko niezgodne mody
   unusedOnly: Pokaż tylko niewykorzystane mody bibliotek
 modInstall:
+  updateModLoader: "Aktualizuj też Mod Loader"
+  updateModLoaderCustomVersion: "Pominięto, ponieważ instancja używa niestandardowej wersji"
   archived: |-
     {name} zostało zarchiwizowane.
     {name} nie otrzyma żadnych dalszych aktualizacji, chyba że autor zdecyduje się na rozpakowanie projektu.
@@ -3696,3 +3702,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Zaktualizuj wersję Minecraft"
+  title: "Sprawdź zgodność z docelową wersją MC"
+  targetVersion: "Docelowa wersja Minecraft"
+  check: "Sprawdź"
+  checking: "Sprawdzanie zgodności..."
+  includeDisabled: "Uwzględnij wyłączone elementy"
+  loaderAvailable: "{loader} {version} obsługuje {minecraft}"
+  loaderUnavailable: "{loader} nie jest jeszcze dostępny dla {minecraft}"
+  packCaveat: "Zgodność opiera się na wersjach gry podanych na Modrinth / CurseForge. Niektóre paczki zasobów lub shadery bez oznaczenia wersji pobocznej mogą nadal działać."
+  empty: "Brak elementów pasujących do tego filtra."
+  hint: "Wybierz docelową wersję Minecraft i kliknij Sprawdź, aby podejrzeć zgodność."
+  applyVersion: "Zastosuj do ustawień wersji"
+  status:
+    all: "Wszystkie"
+    compatible: "Zgodny"
+    upgradable: "Dostępna aktualizacja"
+    incompatible: "Niezgodny"
+    unknown: "Nieznane źródło"
