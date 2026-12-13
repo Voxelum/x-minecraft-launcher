@@ -82,11 +82,19 @@ describe('main-process Agent skills', () => {
       expect.arrayContaining([
         'server-management',
         'server-crash-diagnosis',
+        'client-crash-diagnosis',
         'remote-ssh-server',
         'together-dedicated-server',
         'mod-diagnosis-and-updates',
       ]),
     )
+
+    const clientCrashDoc = await store.read('client-crash-diagnosis')
+    expect(clientCrashDoc.body).toContain('client_diagnose')
+    expect(clientCrashDoc.body).toContain('client_logs_search')
+    expect(clientCrashDoc.body).toContain('mod_inspect')
+    expect(clientCrashDoc.body).toContain('resource_toggle')
+    expect(clientCrashDoc.body).toContain('waitFor: "ready"')
 
     const crashDoc = await store.read('server-crash-diagnosis')
     expect(crashDoc.body).toContain('server_diagnose')

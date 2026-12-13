@@ -26,6 +26,7 @@ export function createAgentModDiagnosis(
       required: dependency.requirements,
       compatible: dependency.compatible,
       optional: dependency.optional || undefined,
+      ...(dependency.conflict ? { conflict: true } : {}),
     })))
   const duplicates = Object.entries(conflicted).map(([mod, files]) => ({
     mod,

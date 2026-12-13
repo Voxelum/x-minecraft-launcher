@@ -456,11 +456,18 @@ export const resourceToggleSchema = toolObject('resource_toggle', {
     name: z
       .string()
       .min(1)
-      .describe('File name, resource name, or path of the mod, resource pack, or shader pack.'),
+      .optional()
+      .describe('Single file name, resource name, or path of the mod, resource pack, or shader pack.'),
+    names: z
+      .array(z.string().min(1))
+      .min(1)
+      .max(250)
+      .optional()
+      .describe('Batch list of mod/resource names or file names to enable, disable, or stage-remove in one confirmation (ideal for binary-search mod bisecting).'),
     action: z
       .enum(['enable', 'disable', 'remove'])
       .describe(
-        'enable or disable toggles the resource; remove stages removal into the install manifest (apply with install_apply). For shaderpack, disable deselects the active shader pack.',
+        'enable or disable toggles the resource(s); remove stages removal into the install manifest (apply with install_apply). For shaderpack, disable deselects the active shader pack.',
       ),
 })
 
@@ -584,8 +591,80 @@ export const gameWaitSchema = toolObject('game_wait', {
     instanceId: instanceIdSchema.optional().describe('Optional instance id used to verify process ownership.'),
     pid: z.number().int().positive().optional().describe('Game process pid to wait for.'),
     gameProcess: z.number().int().positive().optional().describe('Alias for pid.'),
+    waitFor: z
+      .enum(['exit', 'ready'])
+      .optional()
+      .describe('Wait mode: "ready" resolves as soon as the Minecraft window reaches ready state OR exits/crashes (with crash analysis); "exit" (default for legacy callers) waits until process exit or timeout.'),
     timeoutMs: z.number().nonnegative().optional().describe('Maximum wait time in milliseconds.'),
     timeoutSeconds: z.number().nonnegative().optional().describe('Alias for timeoutMs in seconds.'),
+})
+
+export const clientDiagnoseSchema = toolObject('client_diagnose', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    lines: z
+      .number()
+      .int()
+      .min(20)
+      .max(500)
+      .optional()
+      .describe('Number of recent log lines to analyze (default 150, max 500).'),
+    crashReportName: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Optional specific crash report filename under crash-reports/ to inspect.'),
+    launchId: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Optional launchId from launches/ to prioritize when reading crash evidence.'),
+})
+
+export const clientLogsSearchSchema = toolObject('client_logs_search', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    source: z
+      .enum(['all', 'latest', 'debug', 'crash_reports', 'hs_err', 'rotated'])
+      .optional()
+      .describe('Which client log source(s) to inspect (default "all"). "rotated" includes logs/*.log.gz archives.'),
+    fileName: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Optional exact filename (e.g. a crash report or rotated .log.gz file) to read/search.'),
+    query: z
+      .string()
+      .min(1)
+      .max(200)
+      .optional()
+      .describe('Optional regex or text query to stream-search arbitrarily large client logs (including >8 MiB debug.log and .log.gz). Omit to read tail lines.'),
+    ignoreCase: z.boolean().optional().describe('Case-insensitive matching (default true).'),
+    contextLines: z.number().int().min(0).max(10).optional().describe('Lines of context before/after each match (default 2).'),
+    tailLines: z.number().int().min(1).max(500).optional().describe('Tail lines to return when query is omitted (default 120).'),
+    limit: z.number().int().min(1).max(100).optional().describe('Maximum search matches to return (default 30).'),
+    offset: z.number().int().min(0).optional().describe('Match pagination offset (default 0).'),
+})
+
+export const modInspectSchema = toolObject('mod_inspect', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    scope: z
+      .enum(['client', 'server', 'both'])
+      .optional()
+      .describe('Which mods folder to scan: "client" (mods/, default), "server" (server/mods/), or "both".'),
+    query: z
+      .string()
+      .trim()
+      .min(1)
+      .max(200)
+      .optional()
+      .describe('Class name, package prefix, mixin config name, modId, or filename fragment to locate the owning JAR and view its depends/breaks/conflicts metadata.'),
+    clientOnlyOnly: z
+      .boolean()
+      .optional()
+      .describe('When true, return only mods suspected of being client-only.'),
+    limit: z.number().int().min(1).max(200).optional().describe('Maximum mods to return (default 50).'),
 })
 
 export const serverModsDeploySchema = toolObject('server_mods_deploy', {
@@ -993,6 +1072,23 @@ export const modUpdateCheckSchema = toolObject('mod_update_check', {
       .boolean()
       .optional()
       .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
+})
+
+export const modUpdateStageSchema = toolObject('mod_update_stage', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    policy: modUpdatePolicySchema,
+    skipVersion: z
+      .boolean()
+      .optional()
+      .describe('When true, skip mods whose current file already targets a different Minecraft version.'),
+    releaseOnly: z
+      .boolean()
+      .optional()
+      .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
+    mods: z
+      .array(z.string().min(1))
+      .optional()
+      .describe('Optional subset of mod names, file names, or mod IDs to stage updates for instead of staging all available updates.'),
 })
 
 const vec3Schema = z.tuple([z.number(), z.number(), z.number()])
@@ -1543,19 +1639,6 @@ export const skinSaveSchema = toolObject('skin_save', {
   userId: z.string().optional().describe('For target="upload" / "closet_and_upload" (or equipping in closet): target Minecraft user account id, username, or profile name. Omit to use the active/first account.'),
   gameProfileId: z.string().optional().describe('Optional specific game profile id under the user account.'),
   equipInCloset: z.boolean().optional().describe('When saving to closet with a userId/account, mark it as equipped in Local Closet (default true when userId is known).'),
-})
-
-export const modUpdateStageSchema = toolObject('mod_update_stage', {
-    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
-    policy: modUpdatePolicySchema,
-    skipVersion: z
-      .boolean()
-      .optional()
-      .describe('When true, skip mods whose current file already targets a different Minecraft version.'),
-    releaseOnly: z
-      .boolean()
-      .optional()
-      .describe('When true (default), prefer stable release builds over beta/alpha builds.'),
 })
 
 const aliases: Record<string, Record<string, string>> = {

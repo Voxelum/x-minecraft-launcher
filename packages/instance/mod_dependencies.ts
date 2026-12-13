@@ -38,11 +38,16 @@ export type ModDependency = {
   versionRange: string
   optional?: boolean
   semanticVersion?: string | string[]
+  /** When true, matching the version range/semver means the two mods are incompatible (`breaks` / `conflicts` / NeoForge `type="incompatible"`). */
+  incompatible?: boolean
+  kind?: 'depends' | 'breaks' | 'conflicts' | 'incompatible'
 } | {
   modId: string
   versionRange?: string
   optional?: boolean
   semanticVersion: string | string[]
+  incompatible?: boolean
+  kind?: 'depends' | 'breaks' | 'conflicts' | 'incompatible'
 }
 
 function parseForgeDependenciesString(dep: string) {
@@ -86,13 +91,61 @@ export function getLegacyForgeDependencies(mod: ForgeModMetadata) {
 }
 
 export function getFabricModDependencies(resource: FabricModResourceLike): ModDependencies {
-  const deps = resource.metadata.fabric instanceof Array
-    ? resource.metadata.fabric[0].depends
-    : resource.metadata.fabric.depends
+  const entries = resource.metadata.fabric instanceof Array
+    ? resource.metadata.fabric
+    : [resource.metadata.fabric]
   const result: ModDependencies = []
-  if (deps) {
-    for (const [k, v] of Object.entries(deps)) {
-      result.push({ modId: k, semanticVersion: v })
+  for (const mod of entries) {
+    if (!mod) continue
+    if (mod.depends) {
+      for (const [k, v] of Object.entries(mod.depends)) {
+        result.push({ modId: k, semanticVersion: v, kind: 'depends' })
+      }
+    }
+    const breaks = (mod as { breaks?: Record<string, string | string[]> }).breaks
+    if (breaks) {
+      for (const [k, v] of Object.entries(breaks)) {
+        result.push({ modId: k, semanticVersion: v, incompatible: true, kind: 'breaks' })
+      }
+    }
+    const conflicts = (mod as { conflicts?: Record<string, string | string[]> }).conflicts
+    if (conflicts) {
+      for (const [k, v] of Object.entries(conflicts)) {
+        result.push({ modId: k, semanticVersion: v, incompatible: true, kind: 'conflicts' })
+      }
+    }
+  }
+  return result
+}
+
+export function getQuiltModDependencies(metadata: QuiltModMetadata): ModDependencies {
+  const result: ModDependencies = []
+  const loader = metadata?.quilt_loader as {
+    depends?: Array<string | { id?: string; versions?: string | string[]; optional?: boolean }>
+    breaks?: Array<string | { id?: string; versions?: string | string[] }>
+  } | undefined
+  for (const dep of loader?.depends ?? []) {
+    if (typeof dep === 'string') {
+      result.push({ modId: dep, semanticVersion: '*', kind: 'depends' })
+    } else if (dep && typeof dep.id === 'string') {
+      result.push({
+        modId: dep.id,
+        semanticVersion: dep.versions ?? '*',
+        optional: Boolean(dep.optional),
+        kind: 'depends',
+      })
+    }
+  }
+  for (const brk of loader?.breaks ?? []) {
+    if (typeof brk === 'string') {
+      result.push({ modId: brk, semanticVersion: '*', incompatible: true, kind: 'breaks' })
+    } else if (brk && typeof brk.id === 'string') {
+      result.push({
+        modId: brk.id,
+        semanticVersion: brk.versions ?? '*',
+        incompatible: true,
+        kind: 'breaks',
+      })
     }
   }
   return result
@@ -106,10 +159,26 @@ export function getNeoforgeModDependencies(metadata: NeoforgeModMetadataLike): M
   for (const mod of arr) {
     const deps: ModDependencies = []
     for (const dep of mod.dependencies || []) {
+      const depType = (dep as { type?: string }).type?.toLowerCase()
+      if (depType === 'incompatible') {
+        const range = dep.versionRange && dep.versionRange !== '[*]' && dep.versionRange !== '*'
+          ? dep.versionRange
+          : undefined
+        deps.push(
+          range
+            ? { modId: dep.modId, versionRange: range, incompatible: true, kind: 'incompatible' }
+            : { modId: dep.modId, semanticVersion: '*', incompatible: true, kind: 'incompatible' },
+        )
+        continue
+      }
+      if (depType === 'discouraged') {
+        continue
+      }
       deps.push({
         modId: dep.modId,
         versionRange: dep.versionRange,
-        optional: !dep.mandatory,
+        optional: depType ? depType !== 'required' : !dep.mandatory,
+        kind: 'depends',
       })
     }
     if (deps.every(d => d.modId !== 'neoforge')) {
@@ -157,6 +226,9 @@ export function getModDependencies(resource: ModResourceLike): Record<string, Mo
   const result: Record<string, ModDependencies> = {}
   if (resource.metadata.fabric) {
     result.fabric = getFabricModDependencies({ metadata: { fabric: resource.metadata.fabric } })
+  }
+  if (resource.metadata.quilt) {
+    result.quilt = getQuiltModDependencies(resource.metadata.quilt)
   }
   if (resource.metadata.forge) {
     result.forge = getForgeModDependencies({ metadata: { forge: resource.metadata.forge } })
