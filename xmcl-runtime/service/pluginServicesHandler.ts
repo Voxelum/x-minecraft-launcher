@@ -3,6 +3,7 @@ import { SpanStatusCode, type Span } from '@opentelemetry/api'
 import { Client, LauncherAppPlugin } from '../app'
 import { AbstractService, ServiceConstructor, getServiceKey } from './Service'
 import { ServiceStateManager } from './ServiceStateManager'
+import { kServiceCaller } from './ServiceCaller'
 import { isStateObject } from './stateUtils'
 import { AnyError } from '@xmcl/utils'
 import {
@@ -49,6 +50,22 @@ export const pluginServicesHandler =
       }
       return instances[skey as string] as T
     }
+
+    app.registry.register(kServiceCaller, {
+      call: async (service: string, method: string, ...payload: any[]) => {
+        const serv = await get(service as ServiceKey<any>, method)
+        const fn = (serv as any)[method]
+        if (typeof fn !== 'function') {
+          throw new AnyError(
+            'ServiceMethodNotFoundError',
+            `Cannot call ${method} from service ${service}. The service doesn't have such method!`,
+            undefined,
+            { method },
+          )
+        }
+        return fn.apply(serv, payload)
+      },
+    })
 
     const handleServiceFailure = async (
       error: unknown,

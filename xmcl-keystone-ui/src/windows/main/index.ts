@@ -5,6 +5,7 @@ import { kDialogModel, useDialogModel } from '@/composables/dialog'
 import { kSWRVConfig, useSWRVConfig } from '@/composables/swrvConfig'
 import { kTaskManager, useTaskManager } from '@/composables/taskManager'
 import { i18n } from '@/i18n'
+import { initUserPluginRuntime } from '@/plugins'
 import { vuetify } from '@/vuetify'
 import 'virtual:uno.css'
 import { createApp, defineComponent, h, provide } from 'vue'
@@ -177,3 +178,14 @@ app.config.errorHandler = (err: any, vm, info) => {
 }
 
 app.mount('#app')
+
+// User plugins are plain JavaScript loaded from `<appData>/plugins`. This is
+// intentionally fire-and-forget: a broken plugin must never prevent the
+// launcher from booting.
+void initUserPluginRuntime({
+  router,
+  t: (key: string, ...args: any[]) =>
+    (i18n.global.t as (key: string, ...args: any[]) => string)(key, ...args),
+}).catch((error) => {
+  console.error('[user-plugin] Failed to start the user plugin runtime', error)
+})

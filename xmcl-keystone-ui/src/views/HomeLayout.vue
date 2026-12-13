@@ -9,12 +9,17 @@
     <HomeModrinthHeader v-if="modrinthLayout" class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
     <HomeHeader v-else class="sticky top-0 z-20" :scrolled="!arrivedState.top" />
 
+    <!-- User plugin injection points around the instance content. -->
+    <UserPluginSlot name="home.page.before" />
+
     <!-- This is to fix strange hover color issue... -->
     <router-view v-slot="{ Component }">
       <transition name="fade-transition" mode="out-in" @after-enter="end" @leave="start">
         <component :is="Component" />
       </transition>
     </router-view>
+
+    <UserPluginSlot name="home.page.after" />
 
     <HomeDropModpackDialog />
     <HomeLaunchMultiInstanceDialog />
@@ -43,6 +48,7 @@ import HomeLaunchStatusDialog from './HomeLaunchStatusDialog.vue'
 import AppCollectionDialog from './AppCollectionDialog.vue'
 import HomeDropModpackDialog from './HomeDropModpackDialog.vue'
 import { useGamepadInnerNav } from '@/composables/gamepad'
+import { UserPluginSlot } from '@/plugins'
 
 const router = useRouter()
 const modrinthLayout = useModrinthInstanceLayout()

@@ -87,6 +87,7 @@ flatpak install flathub app.xmcl.voxelum
 - 🔒 **Support multiple account systems**. Built-in Microsoft login and Mojang Yggdrasil API. It also has builtin support of [ely.by](https://ely.by/) and [littleskin.cn](https://littleskin.cn). You can also add third-party authentication servers!
 - 🔗 **Peer to peer connection between users**. You can play multiplayer over LAN even you are not in same physical LAN!
 - 🔑 **Code sign & modern packaging**. Under Windows, you can use `appx` and `appinstaller` to install the app. You won't receive blocking messages from your browser or see SmartScreen errors anymore! 😎
+- 🧩 **User plugins**. Extend the launcher with plain JavaScript: add pages, sidebar entries, home cards, CSS and main-process behavior without a build step. See the [plugin development guide](examples/user-plugins/README.md).
 
 ## Core Libraries
 

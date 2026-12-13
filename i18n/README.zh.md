@@ -52,6 +52,7 @@ winget install CI010.XMinecraftLauncher
 - 🔒 **支持多种账号系统**。内置支持 Microsoft 和 Mojang Yggdrasil API。内置支持 [LittleSkin](https://littleskin.cn)，您也可以自行添加新的第三方验证服务！
 - 🔗 **用户之间的 P2P 联机**。两人不用担心不在一个局域网下没法 LAN 联机的问题了！
 - 🔑 **代码签名与现代的安装模式**。在 Windows 中下载 XMCL 的 `appx` 与 `appinstaller`，您不会再看到浏览器的危险软件提示，因为 XMCL 已经获得签名证书！😎
+- 🧩 **用户插件**。使用纯 JavaScript 扩展启动器：无需编译即可添加页面、侧边栏入口、首页卡片、CSS 和主进程行为。详见[插件开发指南](../examples/user-plugins/README.zh-CN.md)。
 
 ## 参与开发
 

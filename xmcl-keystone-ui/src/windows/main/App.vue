@@ -64,6 +64,7 @@
     <AppSideBarGroupSettingDialog :default-color="defaultColor" />
     <AppSideBarAutoGroupDialog />
     <AppGamepadPrompt />
+    <UserPluginSlot name="app.overlay" />
     <transition name="bp-mode">
       <AppBigPictureView v-if="isBigPicture" />
     </transition>
@@ -141,6 +142,7 @@ import { useInstanceGroupDefaultColor } from '@/composables/instanceGroup'
 import { kMultiplayerEntry, useMultiplayerEntry } from '@/composables/multiplayerEntry'
 import { useModpackUrlPaste } from '@/composables/modpackPaste'
 import { useFocusClipboardHandlers } from '@/composables/focusClipboard'
+import { UserPluginSlot } from '@/plugins'
 
 const lazyDialogComponents = {
   task: defineAsyncComponent(() => import('@/views/AppTaskDialog.vue')),

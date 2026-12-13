@@ -86,6 +86,7 @@ export * from './src/services/VersionMetadataService'
 export * from './src/services/VersionService'
 export * from './src/services/XUpdateService'
 
+export * from './src/plugins'
 export * from './src/apps'
 export * from './migration'
 export * from './src/telemetry'

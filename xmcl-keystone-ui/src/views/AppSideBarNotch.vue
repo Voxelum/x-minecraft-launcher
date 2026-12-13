@@ -202,6 +202,12 @@
             />
           </AppSideBarNotchItem>
         </div>
+
+        <UserPluginSidebarItems
+          variant="notch"
+          :tooltip-direction="tooltipDirection"
+        />
+        <UserPluginSlot name="app.sidebar.bottom" />
       </div>
     </div>
 
@@ -232,6 +238,7 @@ import { kUserContext } from '@/composables/user'
 import { vContextMenu } from '@/directives/contextMenu'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
+import { UserPluginSidebarItems, UserPluginSlot } from '@/plugins'
 import { useEventListener, useWindowSize } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import AppSideBarAccountMenu from './AppSideBarAccountMenu.vue'
