@@ -419,7 +419,8 @@ export interface LauncherPort {
   toggleResource?(input: {
     instanceId: InstanceId
     kind: ToggleResourceKind
-    name: string
+    name?: string
+    names?: string[]
     action: ToggleResourceAction
   }): Promise<{
     ok: boolean
@@ -428,6 +429,9 @@ export interface LauncherPort {
     fileName?: string
     path?: string
     stagedRemoval?: boolean
+    toggled?: Array<{ fileName: string; path: string }>
+    notFound?: string[]
+    count?: number
   }>
   getSystemInfo?(): Promise<SystemInfoSummary>
   getVersionMetadata?(input: {
@@ -489,8 +493,26 @@ export interface LauncherPort {
   waitForGame?(input: {
     instanceId?: InstanceId
     pid?: number
+    waitFor?: 'exit' | 'ready'
     timeoutMs?: number
     signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
+  diagnoseClient?(input: {
+    instanceId?: InstanceId
+    lines?: number
+    crashReportName?: string
+    launchId?: string
+  }): Promise<Record<string, unknown>>
+  searchClientLogs?(input: {
+    instanceId?: InstanceId
+    source?: 'all' | 'latest' | 'debug' | 'crash_reports' | 'hs_err' | 'rotated'
+    fileName?: string
+    query?: string
+    ignoreCase?: boolean
+    contextLines?: number
+    tailLines?: number
+    limit?: number
+    offset?: number
   }): Promise<Record<string, unknown>>
 
   // Local server & remote server
@@ -619,6 +641,7 @@ export interface LauncherPort {
     policy?: 'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'
     skipVersion?: boolean
     releaseOnly?: boolean
+    mods?: string[]
     signal?: AbortSignal
   }): Promise<Record<string, unknown>>
 

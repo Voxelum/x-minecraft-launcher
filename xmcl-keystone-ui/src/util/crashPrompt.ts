@@ -81,12 +81,12 @@ export function getCrashAgentPrompt(
   launchId?: string,
 ) {
   if (launchId) {
-    return `Diagnose and fix this Minecraft launch failure for the selected instance.
+    return `Diagnose and fix this Minecraft launch failure (launch ${launchId}) for the selected instance.
 
-Read the evidence for launch ${launchId} through the instance VFS:
+Run \`client_diagnose({ launchId: "${launchId}" })\` and read \`v:skills/client-crash-diagnosis\` (or \`server_diagnose\` if this was a server crash). Raw evidence:
 - Launch evidence: launches/${launchId}
 
-Inspect installed mods and the resolved loader / Java setup as needed. Apply a supported fix when the cause is clear, then report what changed. If the cause is uncertain or outside XMCL, say so plainly.
+Apply a clear fix (switch/disable/bisect conflicting mods, upgrade loader, or fix Java) and verify with \`launch\` + \`game_wait({ pid, waitFor: "ready" })\`.
 `
   }
 
@@ -98,10 +98,10 @@ Inspect installed mods and the resolved loader / Java setup as needed. Apply a s
   if (evidence.length) {
     return `Diagnose and fix this Minecraft launch failure for the selected instance.
 
-Read the available evidence through the instance VFS:
+Run \`client_diagnose\` and read \`v:skills/client-crash-diagnosis\`. Available evidence:
 ${evidence.join('\n')}
 
-Inspect installed mods and the resolved loader / Java setup as needed. Apply a supported fix when the cause is clear, then report what changed. If the cause is uncertain or outside XMCL, say so plainly.
+Apply a clear fix and verify with \`launch\` + \`game_wait({ pid, waitFor: "ready" })\`.
 `
   }
 
@@ -115,7 +115,7 @@ Inspect installed mods and the resolved loader / Java setup as needed. Apply a s
 
   return `My Minecraft game crashed or failed to launch. Find the root cause and fix it for me within XMCL.
 
-Investigate before concluding: read the latest log and crash report from the instance virtual filesystem, inspect the installed mods and the resolved version / Java setup, and cross-reference them with the failure details below. When the cause is actionable, apply the fix yourself (disable or uninstall the offending mod, install a missing dependency, switch Java, etc.) and tell me what you changed. If it is a Java or vanilla-library problem, or you cannot pin down the cause, say so plainly.
+Run \`client_diagnose\` and read \`v:skills/client-crash-diagnosis\`, inspect mods/loader/Java, apply an actionable fix, and verify with \`launch\` + \`game_wait({ pid, waitFor: "ready" })\`.
 
 ${crashSection}
 

@@ -276,6 +276,10 @@ export function describeDynamicToolConfirmation(
       const kind = nonEmptyString(args.kind) ?? 'resource'
       const action = nonEmptyString(args.action) ?? 'update'
       const resourceName = nonEmptyString(args.name) ?? ''
+      const batchNames = Array.isArray(args.names)
+        ? args.names.filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+        : []
+      const allNames = Array.from(new Set([...batchNames, ...(resourceName ? [resourceName] : [])]))
       const titlePrefix = action === 'enable'
         ? 'Enable'
         : action === 'disable'
@@ -283,10 +287,16 @@ export function describeDynamicToolConfirmation(
           : action === 'remove'
             ? 'Stage removal of'
             : 'Update'
-      if (resourceName) details.push(`${kind}: ${resourceName}`)
+      if (allNames.length === 1) {
+        details.push(`${kind}: ${allNames[0]}`)
+      } else if (allNames.length > 1) {
+        const preview = allNames.slice(0, 8).join(', ')
+        details.push(`${kind}s (${allNames.length}): ${preview}${allNames.length > 8 ? `, … (+${allNames.length - 8} more)` : ''}`)
+      }
       pushDetail(details, 'Instance', args.instanceId)
+      const countSuffix = allNames.length > 1 ? ` ${allNames.length} ${kind}s` : ` ${kind}`
       return {
-        title: `${titlePrefix} ${kind}`,
+        title: `${titlePrefix}${countSuffix}`,
         description,
         details,
         confirmLabel: action === 'enable' ? 'Enable' : action === 'disable' ? 'Disable' : action === 'remove' ? 'Stage removal' : 'Confirm',

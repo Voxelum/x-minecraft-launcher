@@ -15,6 +15,8 @@ import type { ZodType } from 'zod'
 import { HttpFetchError } from './httpFetch'
 import type { LauncherPort } from './port'
 import {
+  clientDiagnoseSchema,
+  clientLogsSearchSchema,
   curseforgeFilesSchema,
   curseforgeSearchSchema,
   customCssSetSchema,
@@ -52,6 +54,7 @@ import {
   logsReadSchema,
   modDependenciesCheckSchema,
   modDependenciesInstallSchema,
+  modInspectSchema,
   modsDiagnoseSchema,
   modUnusedScanSchema,
   modUpdateCheckSchema,
@@ -1024,11 +1027,14 @@ export const agentCommands: readonly AgentCommand[] = [
   {
     name: 'resource_toggle',
     description:
-      'Enable, disable, or stage-remove a mod, resource pack, or shader pack in an instance. Removals are staged into the install manifest (apply with install_apply).',
+      'Enable, disable, or stage-remove one or a batch (`names`) of mods, resource packs, or shader packs in an instance. Supports batch mod bisecting in a single confirmation. Removals are staged into the install manifest (apply with install_apply).',
     inputSchema: resourceToggleSchema,
     async run(raw, deps) {
       const input = parseInput('resource_toggle', resourceToggleSchema, raw)
       if (!input.ok) return input.result
+      if (!input.data.name && (!input.data.names || input.data.names.length === 0)) {
+        return failure(agentError('validation', 'resource_toggle requires `name` or non-empty `names`', { retryable: true }))
+      }
       const id = asInstanceId(input.data.instanceId)
       const scope = scoped(deps, id)
       if ('code' in scope) return failure(scope)
@@ -1045,6 +1051,7 @@ export const agentCommands: readonly AgentCommand[] = [
             instanceId: id,
             kind: input.data.kind,
             name: input.data.name,
+            names: input.data.names,
             action: input.data.action,
           }),
         )
@@ -1358,7 +1365,8 @@ export const agentCommands: readonly AgentCommand[] = [
   },
   {
     name: 'game_wait',
-    description: 'Wait for a running game process to exit, or sleep for a bounded timeout.',
+    description:
+      'Wait for a running Minecraft process to reach window-ready (`waitFor: "ready"`) or exit/crash (returning structured crash analysis if it fails), or sleep for a bounded timeout.',
     inputSchema: gameWaitSchema,
     async run(raw, deps) {
       const input = parseInput('game_wait', gameWaitSchema, raw)
@@ -1371,7 +1379,99 @@ export const agentCommands: readonly AgentCommand[] = [
         input.data.timeoutMs ?? (input.data.timeoutSeconds !== undefined ? input.data.timeoutSeconds * 1000 : undefined)
       const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
       try {
-        return success(await deps.port.waitForGame({ instanceId, pid, timeoutMs, signal: deps.signal }))
+        return success(
+          await deps.port.waitForGame({
+            instanceId,
+            pid,
+            waitFor: input.data.waitFor,
+            timeoutMs,
+            signal: deps.signal,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'client_diagnose',
+    description:
+      'Run deterministic Minecraft client crash & compatibility diagnosis: inspects crash-reports/*.txt, hs_err_pid*.log, logs/latest.log, logs/debug.log, launches/latest, and mods_diagnose (including breaks/conflicts/loader/Java mismatches) to classify GPU/OpenGL, shader/Sodium/Iris, mod-vs-mod conflict, loader mismatch, Mixin, OOM, or corrupt config crashes.',
+    inputSchema: clientDiagnoseSchema,
+    async run(raw, deps) {
+      const input = parseInput('client_diagnose', clientDiagnoseSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.diagnoseClient) {
+        return failure(agentError('unavailable', 'Client crash diagnosis is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.diagnoseClient({
+            instanceId,
+            lines: input.data.lines,
+            crashReportName: input.data.crashReportName,
+            launchId: input.data.launchId,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'client_logs_search',
+    description:
+      'Stream-search or tail arbitrarily large client logs (including >8 MiB logs/debug.log, rotated logs/*.log.gz, crash-reports/*.txt, and hs_err_pid*.log) with optional regex and context lines.',
+    inputSchema: clientLogsSearchSchema,
+    async run(raw, deps) {
+      const input = parseInput('client_logs_search', clientLogsSearchSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.searchClientLogs) {
+        return failure(agentError('unavailable', 'Client log search is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.searchClientLogs({
+            instanceId,
+            source: input.data.source,
+            fileName: input.data.fileName,
+            query: input.data.query,
+            ignoreCase: input.data.ignoreCase,
+            contextLines: input.data.contextLines,
+            tailLines: input.data.tailLines,
+            limit: input.data.limit,
+            offset: input.data.offset,
+          }),
+        )
+      } catch (error) {
+        return failure(caught(error))
+      }
+    },
+  },
+  {
+    name: 'mod_inspect',
+    description:
+      'Inspect mod JARs in client mods/ (default), server/mods/, or both to reverse-lookup which JAR owns a crashing class, package prefix, mixin config, or modId, and inspect declared depends/breaks/conflicts version ranges.',
+    inputSchema: modInspectSchema,
+    async run(raw, deps) {
+      const input = parseInput('mod_inspect', modInspectSchema, raw)
+      if (!input.ok) return input.result
+      if (!deps.port.inspectServerMods) {
+        return failure(agentError('unavailable', 'Mod inspection is not available on this launcher host', { retryable: false }))
+      }
+      const instanceId = input.data.instanceId ? asInstanceId(input.data.instanceId) : undefined
+      try {
+        return success(
+          await deps.port.inspectServerMods({
+            instanceId,
+            scope: input.data.scope ?? 'client',
+            query: input.data.query,
+            clientOnlyOnly: input.data.clientOnlyOnly,
+            limit: input.data.limit,
+          }),
+        )
       } catch (error) {
         return failure(caught(error))
       }
@@ -1952,6 +2052,7 @@ export const agentCommands: readonly AgentCommand[] = [
             policy: input.data.policy,
             skipVersion: input.data.skipVersion,
             releaseOnly: input.data.releaseOnly,
+            mods: input.data.mods,
             signal: deps.signal,
           }),
         )

@@ -49,6 +49,7 @@ import { resolveLoaderSentinels, type LoaderCatalog } from './loaderResolve'
 import { executeAllowedHttpFetch, type HttpFetchInput, type HttpFetchOptions } from './httpFetch'
 import { deleteBinaryOrLargeVirtualFile, deleteVirtualFile, readVirtualFile } from './vfs'
 import {
+  analyzeClientCrashEvidence,
   analyzeServerCrashEvidence,
   checkLocalPortInUse,
   inspectModJar,
@@ -321,10 +322,29 @@ export interface XmclControlServices {
       | { pid: number; launchId?: string; side: string; ready: boolean; options: { gameDirectory: string } }
       | undefined
     >
-    on?(event: 'minecraft-exit', listener: (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => void): unknown
+    on?(
+      event: 'minecraft-exit' | 'minecraft-window-ready',
+      listener: (payload: {
+        pid: number
+        launchId?: string
+        code?: number
+        signal?: string
+        crashReport?: string
+        crashReportLocation?: string
+        errorLog?: string
+      }) => void,
+    ): unknown
     removeListener?(
-      event: 'minecraft-exit',
-      listener: (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => void,
+      event: 'minecraft-exit' | 'minecraft-window-ready',
+      listener: (payload: {
+        pid: number
+        launchId?: string
+        code?: number
+        signal?: string
+        crashReport?: string
+        crashReportLocation?: string
+        errorLog?: string
+      }) => void,
     ): unknown
   }
   logs: {
@@ -672,6 +692,12 @@ function getModSide(
   return 'BOTH'
 }
 
+function normalizeModFilenameStem(filePath: string): string {
+  const base = basename(filePath).replace(/\.disabled$/i, '').replace(/\.(?:jar|zip|litemod)$/i, '').toLowerCase()
+  const match = base.match(/^([a-z][a-z0-9_-]{1,40}?)(?:[-_+](?:mc|fabric|forge|neoforge|quilt|v?\d))/)
+  return (match?.[1] ?? base).replace(/[^a-z0-9]/g, '')
+}
+
 function getReplacedModFiles(
   incomingFiles: Array<{
     path: string
@@ -685,26 +711,64 @@ function getReplacedModFiles(
     metadata: {
       modrinth?: { projectId: string; versionId?: string }
       curseforge?: { projectId: number; fileId?: number }
+      fabric?: unknown
+      forge?: unknown
+      neoforge?: unknown
+      quilt?: unknown
+      liteloader?: unknown
     }
   }>,
+  extraIncomingModIds?: ReadonlySet<string>,
 ): Array<{ path: string; hashes: Record<string, string>; size: number }> {
   const modrinthProjects = new Set<string>()
   const curseforgeProjects = new Set<number>()
+  const incomingStems = new Set<string>()
+  const incomingBaseNames = new Set<string>()
   for (const file of incomingFiles) {
     if (file.modrinth?.projectId) modrinthProjects.add(file.modrinth.projectId)
     if (typeof file.curseforge?.projectId === 'number') curseforgeProjects.add(file.curseforge.projectId)
+    const stem = normalizeModFilenameStem(file.path)
+    if (stem.length >= 4) incomingStems.add(stem)
+    incomingBaseNames.add(basename(file.path).toLowerCase())
   }
-  if (modrinthProjects.size === 0 && curseforgeProjects.size === 0) return []
+  const modIds = new Set<string>()
+  for (const id of extraIncomingModIds ?? []) {
+    if (id) modIds.add(id.toLowerCase())
+  }
+  if (modrinthProjects.size === 0 && curseforgeProjects.size === 0 && modIds.size === 0 && incomingStems.size === 0) {
+    return []
+  }
   const seen = new Set<string>()
   const replaced: Array<{ path: string; hashes: Record<string, string>; size: number }> = []
   for (const mod of installedMods) {
     if (seen.has(mod.fileName)) continue
+    if (incomingBaseNames.has(mod.fileName.toLowerCase())) continue
     const matchesModrinth = Boolean(mod.metadata.modrinth?.projectId && modrinthProjects.has(mod.metadata.modrinth.projectId))
     const matchesCurseforge = Boolean(
       typeof mod.metadata.curseforge?.projectId === 'number' &&
         curseforgeProjects.has(mod.metadata.curseforge.projectId),
     )
-    if (!matchesModrinth && !matchesCurseforge) continue
+    let matchesModId = false
+    if (!matchesModrinth && !matchesCurseforge) {
+      const provides = Object.keys(getModProvides({ metadata: mod.metadata } as ModResourceLike)).map((k) => k.toLowerCase())
+      if (modIds.size > 0 && provides.some((id) => modIds.has(id))) {
+        matchesModId = true
+      } else if (!mod.metadata.modrinth?.projectId && !mod.metadata.curseforge?.projectId) {
+        // Fallback when local JAR lacks market metadata (manual drop / offline / CF 401):
+        // match by normalized modId or filename stem to avoid duplicate JARs on downgrade/upgrade.
+        const modStem = normalizeModFilenameStem(mod.fileName)
+        if (
+          (modStem.length >= 4 && incomingStems.has(modStem)) ||
+          provides.some((id) => {
+            const normId = id.replace(/[^a-z0-9]/g, '')
+            return normId.length >= 4 && incomingStems.has(normId)
+          })
+        ) {
+          matchesModId = true
+        }
+      }
+    }
+    if (!matchesModrinth && !matchesCurseforge && !matchesModId) continue
     seen.add(mod.fileName)
     replaced.push({
       path: `mods/${mod.fileName}`,
@@ -1748,6 +1812,17 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               provideRuntime.quilt_loader = runtime.quiltLoader
               provideRuntime.quiltLoader = runtime.quiltLoader
             }
+            // Include resolved Java major version so mods declaring `"depends": { "java": ">=21" }` are validated accurately
+            if (services.java) {
+              const instJavaPath = state.all[instanceId]?.java
+              const javaState = await services.java.getJavaState().catch(() => ({ all: [] as JavaRecord[] }))
+              const matchedJava = instJavaPath
+                ? javaState.all.find((j) => j.path === instJavaPath && j.valid !== false)
+                : javaState.all.find((j) => j.valid !== false)
+              if (matchedJava?.majorVersion) {
+                provideRuntime.java = String(matchedJava.majorVersion)
+              }
+            }
 
             const targets: Array<ModLoaderCheckTarget & { resource: ModResourceLike }> = []
             const byModId: Record<string, Array<{ fileName: string }>> = {}
@@ -1936,7 +2011,22 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         }
       : {}),
     async toggleResource(input) {
-      const { instanceId, kind, name, action } = input
+      const { instanceId, kind, action } = input
+      const requestedNames = Array.from(
+        new Set(
+          [...(input.names ?? []), ...(input.name ? [input.name] : [])]
+            .map((s) => s.trim())
+            .filter(Boolean),
+        ),
+      )
+      if (requestedNames.length === 0) {
+        throw Object.assign(new Error('resource_toggle requires `name` or non-empty `names`'), {
+          code: 'validation',
+          retryable: true,
+        })
+      }
+      const isBatch = Boolean(input.names && input.names.length > 0) || requestedNames.length > 1
+
       if (kind === 'mod') {
         if (!services.mods?.watch) {
           throw Object.assign(new Error('Mod management is not available in this process'), {
@@ -1945,9 +2035,22 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           })
         }
         const state = await services.mods.watch(instanceId)
-        const target = matchResourceEntry(state.files ?? [], name)
-        if (!target) {
-          throw Object.assign(new Error(`Mod not found: ${name}`), {
+        const matched: Array<{ fileName: string; path: string; hash?: string; size?: number }> = []
+        const seenPaths = new Set<string>()
+        const notFound: string[] = []
+        for (const req of requestedNames) {
+          const target = matchResourceEntry(state.files ?? [], req)
+          if (!target) {
+            notFound.push(req)
+            continue
+          }
+          if (!seenPaths.has(target.path)) {
+            seenPaths.add(target.path)
+            matched.push(target)
+          }
+        }
+        if (matched.length === 0) {
+          throw Object.assign(new Error(`Mod not found: ${requestedNames.join(', ')}`), {
             code: 'not_found',
             retryable: false,
           })
@@ -1959,8 +2062,18 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               retryable: false,
             })
           }
-          await services.mods.enable({ path: instanceId, files: [target.path] })
-          return { ok: true, kind, action, fileName: target.fileName, path: target.path }
+          await services.mods.enable({ path: instanceId, files: matched.map((m) => m.path) })
+          if (!isBatch) {
+            return { ok: true, kind, action, fileName: matched[0]!.fileName, path: matched[0]!.path }
+          }
+          return {
+            ok: true,
+            kind,
+            action,
+            count: matched.length,
+            toggled: matched.map((m) => ({ fileName: m.fileName, path: m.path })),
+            ...(notFound.length > 0 ? { notFound } : {}),
+          }
         }
         if (action === 'disable') {
           if (!services.mods.disable) {
@@ -1969,23 +2082,51 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
               retryable: false,
             })
           }
-          await services.mods.disable({ path: instanceId, files: [target.path] })
-          return { ok: true, kind, action, fileName: target.fileName, path: target.path }
+          await services.mods.disable({ path: instanceId, files: matched.map((m) => m.path) })
+          if (!isBatch) {
+            return { ok: true, kind, action, fileName: matched[0]!.fileName, path: matched[0]!.path }
+          }
+          return {
+            ok: true,
+            kind,
+            action,
+            count: matched.length,
+            toggled: matched.map((m) => ({ fileName: m.fileName, path: m.path })),
+            ...(notFound.length > 0 ? { notFound } : {}),
+          }
         }
-        const relPath = `mods/${target.fileName}`
+        const oldFiles = matched.map((target) => ({
+          path: `mods/${target.fileName}`,
+          hashes: target.hash ? { sha1: target.hash } : {},
+          size: target.size ?? 0,
+        }))
         await services.install.stageInstanceFiles({
           path: instanceId,
-          oldFiles: [
-            {
-              path: relPath,
-              hashes: target.hash ? { sha1: target.hash } : {},
-              size: target.size ?? 0,
-            },
-          ],
+          oldFiles,
           files: [],
         })
-        return { ok: true, kind, action, fileName: target.fileName, path: relPath, stagedRemoval: true }
+        if (!isBatch) {
+          return {
+            ok: true,
+            kind,
+            action,
+            fileName: matched[0]!.fileName,
+            path: oldFiles[0]!.path,
+            stagedRemoval: true,
+          }
+        }
+        return {
+          ok: true,
+          kind,
+          action,
+          count: matched.length,
+          stagedRemoval: true,
+          toggled: matched.map((m) => ({ fileName: m.fileName, path: `mods/${m.fileName}` })),
+          ...(notFound.length > 0 ? { notFound } : {}),
+        }
       }
+
+      const name = requestedNames[0]!
 
       if (kind === 'resourcepack') {
         if (!services.resourcePacks) {
@@ -2677,10 +2818,12 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
     async waitForGame(input: {
       instanceId?: ReturnType<typeof asInstanceId>
       pid?: number
+      waitFor?: 'exit' | 'ready'
       timeoutMs?: number
       signal?: AbortSignal
     }) {
       const started = Date.now()
+      const waitFor = input.waitFor ?? 'exit'
       if (input.pid === undefined) {
         if (input.timeoutMs === undefined) {
           throw Object.assign(new Error('A timeout is required when no game process is provided'), {
@@ -2707,16 +2850,50 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       }
 
       const pid = input.pid
-      let resolveExit!: (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => void
-      const exitPromise = new Promise<{ pid: number; launchId?: string; code?: number; signal?: string }>(
-        (resolve) => {
-          resolveExit = resolve
-        },
-      )
-      const onExit = (payload: { pid: number; launchId?: string; code?: number; signal?: string }) => {
+      let resolveExit!: (payload: {
+        pid: number
+        launchId?: string
+        code?: number
+        signal?: string
+        crashReport?: string
+        crashReportLocation?: string
+        errorLog?: string
+      }) => void
+      const exitPromise = new Promise<{
+        pid: number
+        launchId?: string
+        code?: number
+        signal?: string
+        crashReport?: string
+        crashReportLocation?: string
+        errorLog?: string
+      }>((resolve) => {
+        resolveExit = resolve
+      })
+      const onExit = (payload: {
+        pid: number
+        launchId?: string
+        code?: number
+        signal?: string
+        crashReport?: string
+        crashReportLocation?: string
+        errorLog?: string
+      }) => {
         if (payload.pid === pid) resolveExit(payload)
       }
+
+      let resolveReady!: (payload: { pid: number; launchId?: string }) => void
+      const readyPromise = new Promise<{ pid: number; launchId?: string }>((resolve) => {
+        resolveReady = resolve
+      })
+      const onReady = (payload: { pid: number; launchId?: string }) => {
+        if (payload.pid === pid) resolveReady(payload)
+      }
+
       services.processes.on?.('minecraft-exit', onExit)
+      if (waitFor === 'ready') {
+        services.processes.on?.('minecraft-window-ready', onReady)
+      }
       let timer: ReturnType<typeof setTimeout> | undefined
       let onAbort: (() => void) | undefined
       try {
@@ -2733,29 +2910,97 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
             elapsedMs: Date.now() - started,
           }
         }
-        const racers: Array<Promise<Record<string, unknown>>> = [
-          exitPromise.then((ev) => ({
+        if (waitFor === 'ready' && proc.ready) {
+          return {
             ok: true,
+            status: 'ready',
+            ready: true,
             gameProcess: pid,
             pid,
-            launchId: ev.launchId ?? proc.launchId,
-            exited: true,
-            code: ev.code,
-            signal: ev.signal,
+            launchId: proc.launchId,
+            exited: false,
             elapsedMs: Date.now() - started,
-          })),
+          }
+        }
+        const gameDir = proc.options.gameDirectory
+        const racers: Array<Promise<Record<string, unknown>>> = [
+          exitPromise.then(async (ev) => {
+            const crashed = (typeof ev.code === 'number' && ev.code !== 0) || Boolean(ev.crashReport)
+            let analysis: Record<string, unknown> | undefined
+            if (crashed && gameDir) {
+              const latestLog = await readTailLinesFromFile(join(gameDir, 'logs', 'latest.log'), 120, 64 * 1024).catch(
+                () => undefined,
+              )
+              const crashFiles = await listLocalServerCrashFiles(gameDir).catch(() => ({
+                crashReports: [],
+                hsErrLogs: [],
+              }))
+              const crashText =
+                ev.crashReport ||
+                (crashFiles.crashReports[0]
+                  ? (await readTailLinesFromFile(crashFiles.crashReports[0].path, 250, 24 * 1024).catch(() => undefined))?.lines.join('\n')
+                  : undefined)
+              const hsErrText = crashFiles.hsErrLogs[0]
+                ? (await readTailLinesFromFile(crashFiles.hsErrLogs[0].path, 150, 16 * 1024).catch(() => undefined))?.lines.join('\n')
+                : undefined
+              analysis = analyzeClientCrashEvidence({
+                crashReportText: crashText,
+                crashReportName: crashFiles.crashReports[0]?.name,
+                hsErrText,
+                latestLogText: latestLog?.lines.join('\n'),
+                launcherOutputText: ev.errorLog,
+                exitCode: ev.code,
+                signal: ev.signal,
+              }) as unknown as Record<string, unknown>
+            }
+            return {
+              ok: true,
+              status: crashed ? 'crashed' : 'exited',
+              ready: false,
+              gameProcess: pid,
+              pid,
+              launchId: ev.launchId ?? proc.launchId,
+              exited: true,
+              code: ev.code,
+              signal: ev.signal,
+              ...(ev.crashReportLocation ? { crashReportLocation: ev.crashReportLocation } : {}),
+              ...(ev.crashReport ? { crashReport: ev.crashReport.slice(0, 16 * 1024) } : {}),
+              ...(analysis ? { analysis } : {}),
+              elapsedMs: Date.now() - started,
+            }
+          }),
         ]
+        if (waitFor === 'ready') {
+          racers.push(
+            readyPromise.then((ev) => ({
+              ok: true,
+              status: 'ready',
+              ready: true,
+              gameProcess: pid,
+              pid,
+              launchId: ev.launchId ?? proc.launchId,
+              exited: false,
+              elapsedMs: Date.now() - started,
+            })),
+          )
+        }
         if (input.timeoutMs !== undefined) {
           racers.push(
             new Promise<Record<string, unknown>>((resolve) => {
-              timer = setTimeout(() => {
+              timer = setTimeout(async () => {
+                const latestProc = services.processes.getGameProcess
+                  ? await services.processes.getGameProcess(pid).catch(() => undefined)
+                  : (await services.processes.getGameProcesses().catch(() => [])).find((p) => p.pid === pid)
+                const isReadyDone = waitFor === 'ready' && Boolean(latestProc?.ready)
                 resolve({
                   ok: true,
+                  status: isReadyDone ? 'ready' : 'timeout',
+                  ready: Boolean(latestProc?.ready),
                   gameProcess: pid,
                   pid,
                   launchId: proc.launchId,
-                  exited: false,
-                  timedOut: true,
+                  exited: !latestProc,
+                  timedOut: !isReadyDone,
                   elapsedMs: Date.now() - started,
                 })
               }, input.timeoutMs)
@@ -2779,6 +3024,277 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         if (timer !== undefined) clearTimeout(timer)
         if (onAbort && input.signal) input.signal.removeEventListener('abort', onAbort)
         services.processes.removeListener?.('minecraft-exit', onExit)
+        if (waitFor === 'ready') {
+          services.processes.removeListener?.('minecraft-window-ready', onReady)
+        }
+      }
+    },
+
+    async diagnoseClient(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      lines?: number
+      crashReportName?: string
+      launchId?: string
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const instance = state.all[instancePath]
+      const lines = Math.max(20, Math.min(500, Math.floor(input.lines ?? 150)))
+
+      // 1. Installed mods inspection (enabled + disabled count)
+      const modsDir = join(instancePath, 'mods')
+      const modEntries = await readdir(modsDir).catch(() => [] as string[])
+      const enabledJars = modEntries.filter((f) => /\.jar$/i.test(f))
+      const disabledJars = modEntries.filter((f) => /\.jar\.disabled$/i.test(f))
+      const inspectedMods: InspectedServerMod[] = []
+      for (const fileName of enabledJars.slice(0, 250)) {
+        const inspected = await inspectModJar(join(modsDir, fileName)).catch(() => ({
+          fileName,
+          path: join(modsDir, fileName),
+          clientOnlySuspect: false,
+          clientOnlyReasons: [] as string[],
+          mixins: [] as string[],
+        }))
+        inspectedMods.push(inspected)
+      }
+
+      // 2. Run mods_diagnose (includes breaks/conflicts/Quilt/NeoForge incompatible/Java)
+      const modDiagnosis = this.diagnoseMods
+        ? await this.diagnoseMods(asInstanceId(instancePath)).catch(() => undefined)
+        : undefined
+
+      // 3. Collect crash reports, hs_err, latest.log, debug.log, and recent client launch evidence
+      const crashFiles = await listLocalServerCrashFiles(instancePath)
+      const chosenCrash = input.crashReportName
+        ? crashFiles.crashReports.find((r) => r.name === input.crashReportName) ?? crashFiles.crashReports[0]
+        : crashFiles.crashReports[0]
+      let crashReportText = chosenCrash
+        ? (await readTailLinesFromFile(chosenCrash.path, 400, 32 * 1024).catch(() => undefined))?.lines.join('\n')
+        : undefined
+      const newestHsErr = crashFiles.hsErrLogs[0]
+      const hsErrText = newestHsErr
+        ? (await readTailLinesFromFile(newestHsErr.path, 200, 16 * 1024).catch(() => undefined))?.lines.join('\n')
+        : undefined
+      const latestLogRead = await readTailLinesFromFile(join(instancePath, 'logs', 'latest.log'), lines, 64 * 1024).catch(
+        () => undefined,
+      )
+      const debugLogRead = await readTailLinesFromFile(join(instancePath, 'logs', 'debug.log'), lines, 64 * 1024).catch(
+        () => undefined,
+      )
+
+      const recentLaunches = services.logs.listLaunches
+        ? (await services.logs.listLaunches(instancePath).catch(() => [])).filter((l) => l.side !== 'server')
+        : []
+      const targetLaunch = input.launchId
+        ? recentLaunches.find((l) => l.launchId === input.launchId) ?? recentLaunches[0]
+        : recentLaunches[0]
+
+      let launcherOutputText: string | undefined
+      if (targetLaunch && services.logs.getLaunchEvidence) {
+        if (!crashReportText) {
+          crashReportText = await services.logs
+            .getLaunchEvidence(instancePath, targetLaunch.launchId, 'crash-report.txt')
+            .catch(() => undefined)
+        }
+        launcherOutputText = await services.logs
+          .getLaunchEvidence(instancePath, targetLaunch.launchId, 'launcher-output.log')
+          .catch(() => undefined)
+      }
+
+      const runningProcs = (await services.processes.getGameProcesses()).filter(
+        (p) => p.options.gameDirectory === instancePath && p.side !== 'server',
+      )
+
+      const analysis = analyzeClientCrashEvidence({
+        crashReportText,
+        crashReportName: chosenCrash?.name ?? (targetLaunch ? `launches/${targetLaunch.launchId}/crash-report.txt` : undefined),
+        hsErrText,
+        latestLogText: latestLogRead?.lines.join('\n'),
+        debugLogText: debugLogRead?.lines.join('\n'),
+        launcherOutputText,
+        exitCode: targetLaunch?.exitCode,
+        installedMods: inspectedMods,
+      })
+
+      return {
+        target: 'client',
+        instancePath,
+        runtime: instance?.runtime ?? {},
+        running: runningProcs.length > 0,
+        processes: runningProcs.map((p) => ({ pid: p.pid, launchId: p.launchId, ready: p.ready })),
+        lastClientLaunch: targetLaunch
+          ? {
+              launchId: targetLaunch.launchId,
+              state: targetLaunch.state,
+              exitCode: targetLaunch.exitCode,
+              startedAt: targetLaunch.startedAt,
+              endedAt: targetLaunch.endedAt,
+            }
+          : undefined,
+        modsSummary: {
+          enabledCount: enabledJars.length,
+          disabledCount: disabledJars.length,
+          diagnosisStatus: modDiagnosis?.status,
+          incompatibilities: modDiagnosis?.incompatibilities?.slice(0, 25) ?? [],
+          loaderIncompatibilities: modDiagnosis?.loaderIncompatibilities?.slice(0, 25) ?? [],
+          duplicates: modDiagnosis?.duplicates?.slice(0, 25) ?? [],
+        },
+        crashReports: crashFiles.crashReports.slice(0, 10).map((r) => ({
+          name: r.name,
+          sizeBytes: r.sizeBytes,
+          updatedAt: new Date(r.mtimeMs).toISOString(),
+        })),
+        latestCrashReport: chosenCrash
+          ? { name: chosenCrash.name, sizeBytes: chosenCrash.sizeBytes, content: crashReportText }
+          : crashReportText
+            ? { name: 'crash-report.txt', content: crashReportText }
+            : undefined,
+        hsErrLog: newestHsErr ? { name: newestHsErr.name, sizeBytes: newestHsErr.sizeBytes, content: hsErrText } : undefined,
+        latestLogTail: latestLogRead?.lines ?? [],
+        debugLogTail: debugLogRead?.lines?.slice(-60),
+        launcherOutputTail: launcherOutputText ? launcherOutputText.split(/\r?\n/).slice(-40) : undefined,
+        analysis,
+      }
+    },
+
+    async searchClientLogs(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      source?: 'all' | 'latest' | 'debug' | 'crash_reports' | 'hs_err' | 'rotated'
+      fileName?: string
+      query?: string
+      ignoreCase?: boolean
+      contextLines?: number
+      tailLines?: number
+      limit?: number
+      offset?: number
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const source = input.source ?? 'all'
+      const tailLines = Math.max(1, Math.min(500, Math.floor(input.tailLines ?? 120)))
+      const contextLines = Math.max(0, Math.min(10, Math.floor(input.contextLines ?? 2)))
+      const limit = Math.max(1, Math.min(100, Math.floor(input.limit ?? 30)))
+      const offset = Math.max(0, Math.floor(input.offset ?? 0))
+
+      let expression: RegExp | undefined
+      if (input.query) {
+        try {
+          expression = new RegExp(input.query, input.ignoreCase === false ? '' : 'i')
+        } catch (err) {
+          throw Object.assign(
+            new Error(`Invalid regex query: ${err instanceof Error ? err.message : String(err)}`),
+            { code: 'validation', retryable: true },
+          )
+        }
+      }
+
+      const safeFileName = input.fileName ? basename(input.fileName) : undefined
+      if (input.fileName && safeFileName !== input.fileName) {
+        throw Object.assign(new Error(`Invalid fileName: ${input.fileName}`), {
+          code: 'validation',
+          retryable: true,
+        })
+      }
+
+      const candidateFiles: Array<{ filePath: string; displayPath: string }> = []
+      if (source === 'all' || source === 'crash_reports') {
+        const crashFiles = await listLocalServerCrashFiles(instancePath)
+        for (const cr of crashFiles.crashReports.slice(0, 5)) {
+          if (safeFileName && cr.name !== safeFileName) continue
+          candidateFiles.push({ filePath: cr.path, displayPath: `crash-reports/${cr.name}` })
+        }
+      }
+      if (source === 'all' || source === 'hs_err') {
+        const crashFiles = await listLocalServerCrashFiles(instancePath)
+        for (const hs of crashFiles.hsErrLogs.slice(0, 3)) {
+          if (safeFileName && hs.name !== safeFileName) continue
+          candidateFiles.push({ filePath: hs.path, displayPath: hs.name })
+        }
+      }
+      if (source === 'all' || source === 'latest') {
+        const p = join(instancePath, 'logs', 'latest.log')
+        if ((!safeFileName || safeFileName === 'latest.log') && (await lstat(p).catch(() => undefined))?.isFile()) {
+          candidateFiles.push({ filePath: p, displayPath: 'logs/latest.log' })
+        }
+      }
+      if (source === 'all' || source === 'debug') {
+        const p = join(instancePath, 'logs', 'debug.log')
+        if ((!safeFileName || safeFileName === 'debug.log') && (await lstat(p).catch(() => undefined))?.isFile()) {
+          candidateFiles.push({ filePath: p, displayPath: 'logs/debug.log' })
+        }
+      }
+      if (source === 'rotated') {
+        const logsDir = join(instancePath, 'logs')
+        const entries = (await readdir(logsDir).catch(() => [] as string[])).filter((f) => /\.log\.gz$/i.test(f))
+        const withStats = await Promise.all(
+          entries.map(async (name) => {
+            const full = join(logsDir, name)
+            const st = await lstat(full).catch(() => undefined)
+            return st?.isFile() ? { name, full, mtimeMs: st.mtimeMs } : undefined
+          }),
+        )
+        const sorted = withStats
+          .filter((x): x is NonNullable<typeof x> => Boolean(x))
+          .sort((a, b) => b.mtimeMs - a.mtimeMs)
+        for (const item of sorted.slice(0, 5)) {
+          if (safeFileName && item.name !== safeFileName) continue
+          candidateFiles.push({ filePath: item.full, displayPath: `logs/${item.name}` })
+        }
+      }
+
+      if (!expression) {
+        const files = await Promise.all(
+          candidateFiles.slice(0, 5).map(async (f) => {
+            const tailed = await readTailLinesFromFile(f.filePath, tailLines).catch(() => undefined)
+            return {
+              file: f.displayPath,
+              sizeBytes: tailed?.sizeBytes ?? 0,
+              truncated: tailed?.truncated ?? false,
+              lines: tailed?.lines ?? [],
+            }
+          }),
+        )
+        return { target: 'client', files }
+      }
+
+      const matches: ServerLogSearchMatch[] = []
+      let totalMatched = 0
+      let hasMore = false
+      let truncatedScan = false
+      for (const f of candidateFiles) {
+        const remaining = limit - matches.length
+        const res = await searchLinesInFile({
+          filePath: f.filePath,
+          displayPath: f.displayPath,
+          expression,
+          contextLines,
+          limit: Math.max(1, remaining),
+          offset: Math.max(0, offset - totalMatched),
+        }).catch(() => undefined)
+        if (!res) continue
+        totalMatched += res.totalMatched
+        if (res.truncatedScan) truncatedScan = true
+        for (const m of res.matches) {
+          if (matches.length < limit) matches.push(m)
+          else hasMore = true
+        }
+        if (res.hasMore) hasMore = true
+        if (matches.length >= limit && hasMore) break
+      }
+      return {
+        target: 'client',
+        query: input.query,
+        scannedFiles: candidateFiles.map((f) => f.displayPath),
+        matches,
+        totalMatched,
+        hasMore,
+        truncatedScan,
       }
     },
 
@@ -5294,9 +5810,14 @@ function createWave2BTools(services: XmclControlServices): Partial<LauncherPort>
           ...(error ? { error } : {}),
         }
       }
+      const installedMods = services.mods?.getInstalledMods
+        ? await services.mods.getInstalledMods(ctx.instancePath).catch(() => [])
+        : []
+      const incomingPaths = new Set(files.map((f) => f.path))
+      const oldFiles = getReplacedModFiles(files, installedMods).filter((f) => !incomingPaths.has(f.path))
       const manifest = await services.install.stageInstanceFiles({
         path: ctx.instancePath,
-        oldFiles: [],
+        oldFiles,
         files,
       })
       return {
@@ -5465,6 +5986,23 @@ function createWave2BTools(services: XmclControlServices): Partial<LauncherPort>
 
       if (plans.length === 0) {
         return { upgraded: 0, note: 'No updates available.' }
+      }
+
+      if (input.mods && input.mods.length > 0) {
+        const wanted = new Set(
+          input.mods.map((m) => m.trim().toLowerCase().replace(/^mods\//, '').replace(/\.disabled$/i, '')),
+        )
+        plans = plans.filter((plan) => {
+          const fn = plan.filePath.toLowerCase()
+          const display = getModDisplayName(plan.mod).toLowerCase()
+          const provides = Object.keys(
+            getModProvides({ metadata: plan.mod.metadata } as ModResourceLike),
+          ).map((id) => id.toLowerCase())
+          return wanted.has(fn) || wanted.has(display) || provides.some((id) => wanted.has(id))
+        })
+        if (plans.length === 0) {
+          return { upgraded: 0, note: `No available updates matched filter: ${input.mods.join(', ')}` }
+        }
       }
 
       const oldFiles: InstanceFile[] = []

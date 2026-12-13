@@ -8,6 +8,9 @@ export type CompatibleDetail = {
 
   optional?: boolean
 
+  /** Present when this entry represents an explicit conflict (`breaks` / `conflicts` / `incompatible`). */
+  conflict?: boolean
+
   compatible: Compatible
   /**
    * Can be either semantic version or version range
@@ -121,6 +124,22 @@ export function getModsCompatiblity(dependencies: ModDependencies, runtime: Reco
   for (const v of dependencies) {
     const id = v.modId
     const version = runtime[id]
+    if (v.incompatible) {
+      // For breaks/conflicts/incompatible declarations, absence is compatible;
+      // presence matching the incompatible version range is a conflict (compatible: false).
+      if (!version) continue
+      const matchesBrokenRange = getModCompatiblity(v, version)
+      if (matchesBrokenRange === true) {
+        result.push({
+          modId: id,
+          conflict: true,
+          compatible: false,
+          requirements: v.versionRange || v.semanticVersion || '*',
+          version,
+        })
+      }
+      continue
+    }
     if (!version) {
       // No such version
       result.push({
