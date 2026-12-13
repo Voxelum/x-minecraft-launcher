@@ -9,6 +9,11 @@ export type InstanceInstallOptions = {
   modpack: string
   upstream: InstanceUpstream
 } | {
+  type: 'local-modpack'
+  instancePath?: string
+  modpack: string
+  upstream?: InstanceUpstream
+} | {
   type: 'xmcl-profile'
   instancePath: string
   files: InstanceFile[]

@@ -679,6 +679,7 @@ instanceTemplate:
   ftb: Dieses FTB-Modpack
   preview: Modpack-Vorschau
 instanceUpdate:
+  preserveClientData: "Persönliche Client-Einstellungen & Kartendaten behalten ({count})"
   basic: Aktualisieren Sie Ihre Einstellungen
   files: Dateien aktualisieren
   loaderChanged: |-
@@ -1183,6 +1184,8 @@ modpackImportConfirm:
     Versuchen Sie, ein Modpack zu importieren?
   title: Versuchen Sie, ein Modpack zu importieren?
 modpackUpdateOrCreate:
+  pickTarget: "Oder eine bestehende Instanz direkt mit diesem Modpack aktualisieren:"
+  selectInstance: "Instanz zum Aktualisieren auswählen"
   createNew: Neue erstellen
   description: Eine Instanz "{name}" für dieses Modpack existiert bereits. Möchtest du sie aktualisieren oder eine neue erstellen?
   title: Instanz existiert bereits

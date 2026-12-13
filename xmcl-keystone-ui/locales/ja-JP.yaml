@@ -663,6 +663,7 @@ instanceTemplate:
   ftb: FTB のModpackです
   preview: Modpackのプレビュー
 instanceUpdate:
+  preserveClientData: "個人のクライアント設定とマップデータを保持 ({count})"
   basic: 設定の更新
   files: ファイルのアップデート
   loaderChanged: この起動構成のModloaderが変更されました。以前のModloaderは {modloader}, 現在のModloacerは {newModloader}です。
@@ -1156,6 +1157,8 @@ modpackImportConfirm:
     modpackをインポートしようとしていますか？
   title: modpackをインポートしようとしていますか？
 modpackUpdateOrCreate:
+  pickTarget: "またはこのMODパックで既存のインスタンスを直接更新："
+  selectInstance: "更新するインスタンスを選択"
   createNew: 新規作成
   description: このModパックのインスタンス「{name}」は既に存在します。更新しますか、それとも新規作成しますか？
   title: インスタンスは既に存在します

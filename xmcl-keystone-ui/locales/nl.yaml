@@ -661,6 +661,7 @@ instanceTemplate:
   ftb: Dit is een FTB modpack
   preview: Modpack Voorbeeld
 instanceUpdate:
+  preserveClientData: "Persoonlijke clientinstellingen en kaartgegevens behouden ({count})"
   basic: Instellingen Update
   files: Bestand Updates
   loaderChanged: De modloader van deze instance is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
@@ -1135,6 +1136,8 @@ modpackImportConfirm:
   description: U heeft een bestand in de launcher gesleept. Probeert u een modpack te importeren?
   title: Probeert u een modpack te importeren?
 modpackUpdateOrCreate:
+  pickTarget: "Of werk een bestaande instantie direct bij met dit modpack:"
+  selectInstance: "Selecteer instantie om bij te werken"
   createNew: Nieuwe maken
   description: Er bestaat al een instantie "{name}" voor dit modpack. Wil je deze bijwerken of een nieuwe maken?
   title: Instantie bestaat al

@@ -34,6 +34,17 @@
             +{{ counts.add }}
           </v-chip>
           <v-chip
+            v-if="counts.backup > 0"
+            size="small"
+            variant="tonal"
+            color="warning"
+            class="font-semibold"
+            data-testid="install-backup-count"
+          >
+            <v-icon start size="14">restore_page</v-icon>
+            ~{{ counts.backup }}
+          </v-chip>
+          <v-chip
             v-if="counts.remove > 0"
             size="small"
             variant="tonal"
@@ -193,6 +204,10 @@
               <v-icon start size="x-small">add</v-icon>
               {{ counts.add }}
             </v-chip>
+            <v-chip v-if="counts.backup > 0" size="x-small" variant="tonal" color="warning" label>
+              <v-icon start size="x-small">restore_page</v-icon>
+              {{ counts.backup }}
+            </v-chip>
             <v-chip v-if="counts.remove > 0" size="x-small" variant="tonal" color="error" label>
               <v-icon start size="x-small">delete</v-icon>
               {{ counts.remove }}
@@ -213,6 +228,17 @@
             @click="filterKeep = !filterKeep"
           />
         </div>
+
+        <v-checkbox
+          v-if="clientDataPaths.length > 0"
+          v-model="preserveClientData"
+          density="compact"
+          hide-details
+          color="primary"
+          class="my-0"
+          data-testid="install-preserve-client-data"
+          :label="t('instanceUpdate.preserveClientData', { count: clientDataPaths.length })"
+        />
 
         <div
           class="shrink-0 rounded-xl border border-[var(--color-border)] bg-surface-variant/15 p-2 overflow-hidden"
@@ -302,7 +328,7 @@ import { useVuetifyColor } from '@/composables/vuetify'
 import { basename } from '@/util/basename'
 import { getFTBTemplateAndFile } from '@/util/ftb'
 import { injection } from '@/util/inject'
-import { mergeInstanceInstallManifest, type EditInstanceOptions } from '@xmcl/instance'
+import { isClientDataPath, mergeInstanceInstallManifest, type EditInstanceOptions, type InstanceUpstream } from '@xmcl/instance'
 import {
   InstallInstanceOptions,
   InstanceFileUpdate,
@@ -315,6 +341,7 @@ import { useDialog } from '../composables/dialog'
 import { BuiltinImages } from '../constant'
 
 const selected = ref([] as string[])
+const preserveClientData = ref(true)
 const search = ref('')
 // Use shallowRef so the underlying installation payload (which is sent over
 // Electron IPC and must be structured-cloneable) is not wrapped in a deep
@@ -325,11 +352,39 @@ const upgrade = shallowRef(undefined as undefined | UpgradeValueType)
 // ref for virtual scrolling
 const scrollRef = ref<HTMLElement | null>(null)
 
+const clientDataPaths = computed(() => {
+  const delta = upgrade.value?.delta
+  if (!delta) return []
+  return delta
+    .filter(
+      (f) =>
+        isClientDataPath(f.file.path) &&
+        (f.operation === 'backup-add' ||
+          f.operation === 'backup-remove' ||
+          f.operation === 'add' ||
+          f.operation === 'remove'),
+    )
+    .map((f) => f.file.path)
+})
+
+watch(preserveClientData, (preserve) => {
+  const protectedPaths = new Set(clientDataPaths.value)
+  if (protectedPaths.size === 0) return
+  if (preserve) {
+    selected.value = selected.value.filter((p) => !protectedPaths.has(p))
+  } else {
+    const current = new Set(selected.value)
+    for (const p of protectedPaths) current.add(p)
+    selected.value = [...current]
+  }
+})
+
 const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(async (param) => {
   if (!param) {
     return
   }
 
+  preserveClientData.value = true
   const upgradeValue = await getUpgradeValueFromParam(param)
   const updateDelta = await previewInstanceFiles(upgradeValue.installation)
   upgrade.value = {
@@ -341,7 +396,13 @@ const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(as
     if ('oldFiles' in upgradeValue.installation) {
       selectedResult.push(...upgradeValue.installation.oldFiles.map((f) => f.path))
     }
-    selected.value = selectedResult
+    const protectedSet = preserveClientData.value
+      ? new Set(clientDataPaths.value)
+      : new Set<string>()
+    selected.value =
+      protectedSet.size > 0
+        ? selectedResult.filter((p) => !protectedSet.has(p))
+        : selectedResult
   }
 })
 
@@ -365,7 +426,7 @@ const {
 } = useService(InstanceInstallServiceKey)
 const { getInstanceModpackMetadata, setInstanceModpackMetadata } = useService(InstanceServiceKey)
 
-const { edit } = injection(kInstances)
+const { edit, instances } = injection(kInstances)
 const { t } = useI18n()
 
 type UpgradeValueType = {
@@ -432,7 +493,7 @@ function getFileNode(f: InstanceFileUpdate): FileOperationNode {
 const filterKeep = ref(false)
 
 const fileNodes = shallowRef([] as FileOperationNode[])
-const counts = shallowRef({ add: 0, remove: 0, keep: 0, hidden: 0 })
+const counts = shallowRef({ add: 0, remove: 0, keep: 0, backup: 0, hidden: 0 })
 watch(
   [upgrade, filterKeep],
   ([newVal, keep]) => {
@@ -446,18 +507,15 @@ watch(
 
     counts.value = nodes.reduce(
       (acc, n) => {
-        const op =
-          n.data?.operation === 'backup-add'
-            ? 'add'
-            : n.data?.operation === 'backup-remove'
-              ? 'remove'
-              : n.data?.operation
-        if (op) {
+        const op = n.data?.operation
+        if (op === 'backup-add' || op === 'backup-remove') {
+          acc.backup++
+        } else if (op) {
           acc[op]++
         }
         return acc
       },
-      { add: 0, remove: 0, keep: 0, hidden: nodes.length - filtered.length },
+      { add: 0, remove: 0, keep: 0, backup: 0, hidden: nodes.length - filtered.length },
     )
 
     fileNodes.value = filtered
@@ -466,7 +524,12 @@ watch(
 )
 provideFileNodes(fileNodes)
 
-const { runtime: oldRuntime, path: instancePath } = injection(kInstance)
+const { runtime: currentRuntime, path: instancePath } = injection(kInstance)
+const targetInstancePath = computed(() => upgrade.value?.installation.path || instancePath.value)
+const oldRuntime = computed(() => {
+  const target = instances.value.find((i) => i.path === targetInstancePath.value)
+  return target?.runtime ?? currentRuntime.value
+})
 
 const { all: javas } = injection(kJavaContext)
 
@@ -508,6 +571,40 @@ async function getUpgradeValueFromParam(
         path: instancePath,
         files: files,
         upstream: param.upstream,
+      },
+    })
+  }
+
+  if (param.type === 'local-modpack') {
+    const targetPath = param.instancePath || instancePath.value
+    const state = await openModpack(param.modpack)
+    const files = await waitModpackFiles(state)
+    const config = state.config
+    const existingTarget = instances.value.find((i) => i.path === targetPath)
+    const resolvedUpstream: InstanceUpstream =
+      param.upstream ??
+      config?.upstream ??
+      (existingTarget?.upstream?.type === 'local-modpack'
+        ? {
+            ...existingTarget.upstream,
+            name: config?.name || existingTarget.upstream.name,
+          }
+        : {
+            type: 'local-modpack',
+            id: crypto.randomUUID(),
+            name: config?.name || existingTarget?.name,
+          })
+
+    return markRaw({
+      edit: {
+        ...config,
+        upstream: resolvedUpstream,
+      },
+      installation: {
+        path: targetPath,
+        files,
+        upstream: resolvedUpstream,
+        allowUpstreamSwitch: true,
       },
     })
   }
@@ -559,7 +656,7 @@ const confirm = async () => {
   const { edit: instance, installation } = up
   isShown.value = false
   const selectedPath = selected.value
-  const path = instancePath.value
+  const path = installation.path || instancePath.value
   try {
     if (selectable.value) {
       if ('oldFiles' in installation) {

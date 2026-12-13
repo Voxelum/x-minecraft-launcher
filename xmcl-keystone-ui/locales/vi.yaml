@@ -769,6 +769,7 @@ instanceTemplate:
   ftb: Đây là một modpack FTB
   preview: Xem trước Modpack
 instanceUpdate:
+  preserveClientData: "Giữ lại cài đặt máy khách cá nhân và dữ liệu bản đồ ({count})"
   basic: Cập nhật cài đặt
   files: Cập nhật tệp
   loaderChanged: Modloader của phiên bản này đã bị thay đổi. Modloader cũ là {modloader}, và modloader mới là {newModloader}.
@@ -1271,6 +1272,8 @@ modpackImportConfirm:
   description: Phát hiện bạn thả một tệp vào trình khởi chạy. Bạn có đang cố gắng nhập một modpack không?
   title: Bạn có đang cố gắng nhập một modpack không?
 modpackUpdateOrCreate:
+  pickTarget: "Hoặc cập nhật trực tiếp một phiên bản hiện có bằng gói mod này:"
+  selectInstance: "Chọn phiên bản để cập nhật"
   createNew: Tạo mới
   description: Một phiên bản "{name}" cho modpack này đã tồn tại. Bạn muốn cập nhật nó hay tạo một phiên bản mới?
   title: Phiên bản đã tồn tại

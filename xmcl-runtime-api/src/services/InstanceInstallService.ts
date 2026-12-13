@@ -48,7 +48,14 @@ export type InstallInstanceOptions = {
    * The files to update
    */
   files: Array<InstanceFile>
-  /**s
+  /**
+   * Allow replacing an existing instance-lock.json whose upstream differs from
+   * `upstream` (e.g. explicit user-confirmed in-place update from a local zip).
+   * When true, the existing lock's file list is still used as the diff baseline
+   * so removed/replaced mods are properly cleaned up.
+   */
+  allowUpstreamSwitch?: boolean
+  /**
    * Passed into task to identify the task
    */
   id?: string

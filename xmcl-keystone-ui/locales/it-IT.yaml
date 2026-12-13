@@ -672,6 +672,7 @@ instanceTemplate:
   ftb: Questo è un modpack FTB
   preview: Anteprima modpack
 instanceUpdate:
+  preserveClientData: "Mantieni impostazioni personali del client e dati delle mappe ({count})"
   basic: Aggiornamento impostazioni
   files: Aggiornamento file
   loaderChanged: Il modloader di questa istanza è stato modificato. Il vecchio modloader è {modloader}, e il nuovo modloader è {newModloader}.
@@ -1170,6 +1171,8 @@ modpackImportConfirm:
     Stai cercando di importare un modpack?
   title: Stai cercando di importare un modpack?
 modpackUpdateOrCreate:
+  pickTarget: "Oppure aggiorna un'istanza esistente direttamente con questo modpack:"
+  selectInstance: "Seleziona istanza da aggiornare"
   createNew: Crea nuova
   description: Esiste già un'istanza "{name}" per questo modpack. Vuoi aggiornarla o crearne una nuova?
   title: L'istanza esiste già

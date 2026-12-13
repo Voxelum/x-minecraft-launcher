@@ -769,6 +769,7 @@ instanceTemplate:
   ftb: دي حزمة مودات FTB
   preview: معاينة حزمة المودات
 instanceUpdate:
+  preserveClientData: "الاحتفاظ بإعدادات العميل الشخصية وبيانات الخرايط ({count})"
   basic: تحديث الإعدادات
   files: تحديثات الملفات
   loaderChanged: لودر المودات (modloader) للنسخة دي اتغير. اللودر القديم كان {modloader}، واللودر الجديد هو {newModloader}.
@@ -1271,6 +1272,8 @@ modpackImportConfirm:
   description: اكتشفنا إنك سحبت ملف للانشر. هل بتحاول تستورد حزمة مودات (Modpack)؟
   title: هل بتحاول تستورد حزمة مودات؟
 modpackUpdateOrCreate:
+  pickTarget: "أو حدّث مثيل موجود مباشرةً بحزمة المودات دي:"
+  selectInstance: "اختار المثيل اللي عايز تحدّثه"
   createNew: إنشاء نسخة جديدة
   description: النسخة "{name}" الخاصة بحزمة المودات دي موجودة بالفعل. عاوز تحدثها ولا تعمل واحدة جديدة؟
   title: النسخة موجودة بالفعل

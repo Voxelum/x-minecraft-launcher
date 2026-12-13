@@ -785,6 +785,7 @@ instanceTemplate:
   ftb: 这是一个 FTB 的整合包配置
   preview: 预览
 instanceUpdate:
+  preserveClientData: "保留个人客户端设置与地图数据 ({count})"
   basic: 设置更新
   files: 文件更新
   loaderChanged: |-
@@ -1303,6 +1304,8 @@ modpackImportConfirm:
     这个文件是不是一个整合包(ModPack)？
   title: 您是否要导入ModPack？
 modpackUpdateOrCreate:
+  pickTarget: "或使用此整合包原地更新现有实例："
+  selectInstance: "选择要更新的实例"
   createNew: 创建新的
   description: 此整合包的实例“{name}”已存在。你想更新它还是创建一个新的？
   title: 实例已存在

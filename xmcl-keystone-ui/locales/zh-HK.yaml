@@ -788,6 +788,7 @@ instanceTemplate:
   ftb: 呢個係一個 FTB 嘅模組包設定
   preview: 預覽
 instanceUpdate:
+  preserveClientData: "保留個人用戶端設定同地圖資料 ({count})"
   basic: 設定更新
   files: 檔案更新
   loaderChanged: |-
@@ -1324,6 +1325,8 @@ modpackImportConfirm:
   description: 偵測到你將檔案拖曳到啟動器。你是要匯入模組包嗎？
   title: 你是否要匯入模組包？
 modpackUpdateOrCreate:
+  pickTarget: "或者用呢個模組包原地更新現有實例："
+  selectInstance: "揀選要更新嘅實例"
   createNew: 建立新嘅
   description: 此整合包嘅執行個體「{name}」已存在。你想要更新佢還是建立一個新嘅？
   title: 執行個體已存在

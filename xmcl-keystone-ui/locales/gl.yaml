@@ -661,6 +661,7 @@ instanceTemplate:
   ftb: Dit is een FTB modpack
   preview: Modpack voorbeeld
 instanceUpdate:
+  preserveClientData: "Conservar os axustes persoais do cliente e os datos de mapas ({count})"
   basic: Instelling update
   files: Bestand updates
   loaderChanged: De modloader van deze instantie is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
@@ -1135,6 +1136,8 @@ modpackImportConfirm:
   description: Gedetecteerd dat je een bestand in de launcher sleept. Probeer je een modpack te importeren?
   title: Probeer je een modpack te importeren?
 modpackUpdateOrCreate:
+  pickTarget: "Ou actualiza unha instancia existente directamente con este modpack:"
+  selectInstance: "Seleccionar instancia para actualizar"
   createNew: Crear nova
   description: Xa existe unha instancia "{name}" para este modpack. Queres actualizala ou crear unha nova?
   title: A instancia xa existe

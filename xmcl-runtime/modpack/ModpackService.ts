@@ -18,7 +18,7 @@ import {
   type PackwizFileMeta,
 } from '@xmcl/instance'
 import { stringify as stringifyToml } from 'smol-toml'
-import { createHash } from 'crypto'
+import { createHash, randomUUID } from 'crypto'
 import { ModerinthApiError, ModrinthV2Client, type ModrinthUploadFile } from '@xmcl/modrinth'
 import {
   isValidCurseforgeRef,
@@ -290,6 +290,14 @@ export class ModpackService extends AbstractService implements IModpackService {
       this.log('Found matched version', matchedVersion, instance.runtime)
     }
 
+    let xmclCache: SelectedXMCLFields | undefined
+    if (zip.entries['xmcl.json']) {
+      try {
+        const b = await readEntry(zip.file, zip.entries['xmcl.json'])
+        xmclCache = JSON.parse(b.toString()) as SelectedXMCLFields
+      } catch {}
+    }
+
     const hasShaderpacks = files.some((f) => f.path.startsWith('shaderpacks/'))
     const hasResourcepacks = files.some((f) => f.path.startsWith('resourcepacks/'))
     const options: CreateInstanceOption = {
@@ -301,9 +309,12 @@ export class ModpackService extends AbstractService implements IModpackService {
       icon: iconUrl,
     }
 
-    if (upstream) {
-      options.upstream = upstream
-      ;(options.upstream as any).sha1 = cached.sha1
+    const resolvedUpstream = upstream ?? xmclCache?.upstream
+    if (resolvedUpstream) {
+      options.upstream = {
+        ...resolvedUpstream,
+        ...(cached.sha1 ? { sha1: cached.sha1 } : {}),
+      } as typeof resolvedUpstream
     }
 
     // If an existing instance is targeted, update it in place instead of
@@ -314,6 +325,26 @@ export class ModpackService extends AbstractService implements IModpackService {
       (this.instanceService.state.all[instancePath] ||
         this.instanceService.state.instances.find((i) => i.path === instancePath))
 
+    // For local/private modpacks without a market or xmcl.json upstream, bind a
+    // stable local-modpack upstream so instance-lock.json is written and future
+    // v1 -> v2 updates can properly diff and remove replaced/deleted mods.
+    const existingUpstream = existing && typeof existing === 'object' ? existing.upstream : undefined
+    const effectiveUpstream =
+      options.upstream ??
+      (existingUpstream?.type === 'local-modpack'
+        ? {
+            ...existingUpstream,
+            name: name || existingUpstream.name,
+            ...(cached.sha1 ? { sha1: cached.sha1 } : {}),
+          }
+        : {
+            type: 'local-modpack' as const,
+            id: randomUUID(),
+            name,
+            ...(cached.sha1 ? { sha1: cached.sha1 } : {}),
+          })
+    options.upstream = effectiveUpstream
+
     const legacyBaseline = existing ? await instanceInstallService.getLegacyLock(existing.path) ?? null : null
     let path: string
     if (existing) {
@@ -323,7 +354,7 @@ export class ModpackService extends AbstractService implements IModpackService {
           instancePath: path,
           runtime: options.runtime,
           version: options.version,
-          ...(options.upstream ? { upstream: options.upstream } : {}),
+          upstream: effectiveUpstream,
         })
         .catch((e) => {
           this.error(e)
@@ -334,17 +365,12 @@ export class ModpackService extends AbstractService implements IModpackService {
 
     try {
       await instanceInstallService.installInstanceFiles(
-        upstream
-          ? {
-              path,
-              files,
-              upstream,
-            }
-          : {
-              path,
-              files,
-              oldFiles: [],
-            },
+        {
+          path,
+          files,
+          upstream: effectiveUpstream,
+          allowUpstreamSwitch: !!existing && effectiveUpstream.type === 'local-modpack',
+        },
         undefined,
         legacyBaseline,
       )
@@ -612,10 +638,36 @@ export class ModpackService extends AbstractService implements IModpackService {
     let modrinthManifest: ModrinthModpackManifest | undefined
     let packwizManifest: PackwizModpackManifest | undefined
     const packwizIndexFiles: PackwizIndexManifest['files'] = []
+    // Ensure private/custom packs without a market upstream embed a stable
+    // `local-modpack` upstream in `xmcl.json` so friends can update their
+    // existing instance in-place with full instance-lock.json diffing.
+    let exportUpstream = instance.upstream
+    if (!exportUpstream || exportUpstream.type === 'local-modpack') {
+      const metadata = await this.instanceService.getInstanceModpackMetadata(instancePath)
+      const packId =
+        (exportUpstream?.type === 'local-modpack' ? exportUpstream.id : undefined) ||
+        metadata?.packId ||
+        randomUUID()
+      if (metadata?.packId !== packId) {
+        await this.instanceService
+          .setInstanceModpackMetadata(instancePath, {
+            ...(metadata ?? { version: 0 }),
+            packId,
+          } as any)
+          .catch(() => undefined)
+      }
+      exportUpstream = {
+        type: 'local-modpack',
+        id: packId,
+        version: version || undefined,
+        name: name || instance.name || undefined,
+      }
+    }
+
     let xmclManifestExtension: SelectedXMCLFields = {
       disableElybyAuthlib: instance.disableElybyAuthlib,
       disableAuthlibInjector: instance.disableAuthlibInjector,
-      upstream: instance.upstream,
+      upstream: exportUpstream,
       server: instance.server,
       resolution: instance.resolution,
       showLog: instance.showLog,
@@ -1645,7 +1697,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         ...instance,
         name: instanceName,
         ...xmclCache,
-        upstream: cached.upstream,
+        upstream: cached.upstream ?? xmclCache?.upstream,
         ...(mmcVersionId ? { version: mmcVersionId } : {}),
       }
 

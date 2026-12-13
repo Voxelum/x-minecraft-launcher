@@ -661,6 +661,7 @@ instanceTemplate:
   ftb: Бұл FTB мод-пагы
   preview: Мод-пак алдын-ала қарауы
 instanceUpdate:
+  preserveClientData: "Жеке клиент баптауларын және карта деректерін сақтау ({count})"
   basic: Баптаулар жаңартуы
   files: Файл жаңартулары
   loaderChanged: Бұл жеке жағдайдың мод жүктегіші өзгерді. Ескі мод жүктегіші {modloader}, ал жаңасы {newModloader}.
@@ -1135,6 +1136,8 @@ modpackImportConfirm:
   description: Сіз launcher-ға файл апарғаныңыз анықталды. Сіз мод-пак импорттағыңыз келе ме?
   title: Сіз мод-пак импорттағыңыз келе ме?
 modpackUpdateOrCreate:
+  pickTarget: "Немесе осы модпакпен бар дананы тікелей жаңартыңыз:"
+  selectInstance: "Жаңартылатын дананы таңдаңыз"
   createNew: Жаңасын жасау
   description: Осы модпакқа арналған "{name}" данасы бұрыннан бар. Оны жаңартқыңыз келе ме, әлде жаңасын жасайсыз ба?
   title: Дана әлдеқашан бар

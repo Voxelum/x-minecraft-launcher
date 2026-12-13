@@ -698,6 +698,7 @@ instanceTemplate:
   ftb: Ceci est un modpack FTB
   preview: Aperçu du Modpack
 instanceUpdate:
+  preserveClientData: "Conserver les paramètres client personnels et les données de carte ({count})"
   basic: Mise à jour des Paramètres
   files: Mise à jour des Fichiers
   loaderChanged: |-
@@ -1231,6 +1232,8 @@ modpackImportConfirm:
     Essayez-vous d'importer un modpack?
   title: Essayez-vous d'importer un modpack?
 modpackUpdateOrCreate:
+  pickTarget: "Ou mettre à jour une instance existante sur place avec ce modpack :"
+  selectInstance: "Sélectionner l'instance à mettre à jour"
   createNew: Créer une nouvelle
   description: Une instance "{name}" pour ce modpack existe déjà. Voulez-vous la mettre à jour ou en créer une nouvelle ?
   title: L'instance existe déjà
