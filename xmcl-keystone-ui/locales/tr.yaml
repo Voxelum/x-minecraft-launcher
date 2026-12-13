@@ -661,6 +661,7 @@ instanceTemplate:
   ftb: Bu bir FTB mod paketidir
   preview: Mod Paketi Önizlemesi
 instanceUpdate:
+  preserveClientData: "Kişisel istemci ayarlarını ve harita verilerini koru ({count})"
   basic: Ayar Güncellemesi
   files: Dosya Güncellemeleri
   loaderChanged: Bu instance'ın mod yükleyicisi değiştirildi. Eski mod yükleyici {modloader} ve yeni mod yükleyici {newModloader}.
@@ -1136,6 +1137,8 @@ modpackImportConfirm:
   description: Başlatıcıya bir dosya bıraktığınız algılandı. Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
   title: Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
 modpackUpdateOrCreate:
+  pickTarget: "Veya mevcut bir örneği bu mod paketiyle yerinde güncelleyin:"
+  selectInstance: "Güncellenecek örneği seçin"
   createNew: Yeni oluştur
   description: Bu modpaket için "{name}" adlı bir örnek zaten mevcut. Güncellemek mi yoksa yeni bir tane oluşturmak mı istersiniz?
   title: Örnek zaten mevcut

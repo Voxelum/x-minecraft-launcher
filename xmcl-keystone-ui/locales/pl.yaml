@@ -661,6 +661,7 @@ instanceTemplate:
   ftb: To jest paczka modów FTB
   preview: Podgląd paczki modów
 instanceUpdate:
+  preserveClientData: "Zachowaj osobiste ustawienia klienta i dane map ({count})"
   basic: Aktualizacja ustawień
   files: Aktualizacje plików
   loaderChanged: |-
@@ -1220,6 +1221,8 @@ modpackImportConfirm:
     Czy próbujesz zaimportować paczkę modów?
   title: Czy próbujesz zaimportować paczkę modów?
 modpackUpdateOrCreate:
+  pickTarget: "Lub zaktualizuj istniejącą instancję bezpośrednio tym modpackiem:"
+  selectInstance: "Wybierz instancję do aktualizacji"
   createNew: Utwórz nową
   description: Instancja "{name}" dla tej paczki modów już istnieje. Czy chcesz ją zaktualizować, czy utworzyć nową?
   title: Instancja już istnieje

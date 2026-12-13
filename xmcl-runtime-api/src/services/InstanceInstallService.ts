@@ -48,7 +48,21 @@ export type InstallInstanceOptions = {
    * The files to update
    */
   files: Array<InstanceFile>
-  /**s
+  /**
+   * Allow replacing an existing instance-lock.json whose upstream differs from
+   * `upstream` (e.g. explicit user-confirmed in-place update from a local zip).
+   * When true, the existing lock's file list is still used as the diff baseline
+   * so removed/replaced mods are properly cleaned up.
+   */
+  allowUpstreamSwitch?: boolean
+  /**
+   * Instance-relative file paths that the user explicitly deselected/skipped
+   * (e.g. personal client settings like `options.txt`). These paths are omitted
+   * from both the removal baseline and the target file list during delta
+   * computation so they are neither overwritten nor deleted on disk.
+   */
+  excludePaths?: string[]
+  /**
    * Passed into task to identify the task
    */
   id?: string

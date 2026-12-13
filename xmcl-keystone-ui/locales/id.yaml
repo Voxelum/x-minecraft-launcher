@@ -769,6 +769,7 @@ instanceTemplate:
   ftb: Ini adalah modpack FTB
   preview: Pratinjau Modpack
 instanceUpdate:
+  preserveClientData: "Pertahankan pengaturan klien pribadi & data peta ({count})"
   basic: Pembaruan Pengaturan
   files: Pembaruan Berkas
   loaderChanged: Modloader instansi ini telah diubah. Modloader lama adalah {modloader}, dan modloader baru adalah {newModloader}.
@@ -1272,6 +1273,8 @@ modpackImportConfirm:
   description: Mendeteksi Anda meletakkan berkas ke dalam peluncur. Apakah Anda mencoba mengimpor modpack?
   title: Apakah Anda mencoba mengimpor modpack?
 modpackUpdateOrCreate:
+  pickTarget: "Atau perbarui instans yang ada secara langsung dengan modpack ini:"
+  selectInstance: "Pilih instans untuk diperbarui"
   createNew: Buat baru
   description: Instansi "{name}" untuk modpack ini sudah ada. Apakah Anda ingin memperbaruinya atau membuat yang baru?
   title: Instansi sudah ada

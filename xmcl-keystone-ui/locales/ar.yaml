@@ -671,6 +671,7 @@ instanceTemplate:
   ftb: هذه حزمة تعديل FTB
   preview: معاينة مودباك
 instanceUpdate:
+  preserveClientData: "الحفاظ على إعدادات العميل الشخصية وبيانات الخرائط ({count})"
   basic: تحديث الإعداد
   files: تحديثات الملف
   loaderChanged: تم تغيير أداة تحميل التعديل لهذا المثيل. أداة تحميل التعديل القديمة هي {modloader}، وأداة تحميل التعديل الجديدة هي {newModloader}.
@@ -1148,6 +1149,8 @@ modpackImportConfirm:
   description: اكتشف أنك قمت بإسقاط ملف في المشغل. هل تحاول استيراد modpack؟
   title: هل تحاول استيراد modpack؟
 modpackUpdateOrCreate:
+  pickTarget: "أو حدّث مثيلاً موجوداً مباشرةً باستخدام حزمة التعديلات هذه:"
+  selectInstance: "اختر المثيل المراد تحديثه"
   createNew: إنشاء جديد
   description: يوجد بالفعل مثيل "{name}" لحزمة الوحدات هذه. هل تريد تحديثه أم إنشاء مثيل جديد؟
   title: المثيل موجود بالفعل

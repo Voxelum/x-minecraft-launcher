@@ -661,6 +661,7 @@ instanceTemplate:
   ftb: THIS IS A FTB MODPACK
   preview: MODPACK PREVUE
 instanceUpdate:
+  preserveClientData: "Keep ur client settingz & map dataz ({count})"
   basic: SETTING UPDAT
   files: FILE UPDATS
   loaderChanged: TEH MODLOADER OF THIS INSTANCE HAZ BEEN CHANGED. TEH OLD MODLOADER IS {modloader}, AN DA NEW MODLOADER IS {newModloader}.
@@ -1136,6 +1137,8 @@ modpackImportConfirm:
   description: DETECT U DROP A FILE INTO DA LAWNCHER. ARE U TRYING TO IMPORT A MODPACK?
   title: ARE U TRYING TO IMPORT A MODPACK?
 modpackUpdateOrCreate:
+  pickTarget: "Or update an existin instance in-place wif dis modpack:"
+  selectInstance: "Pick instance to update"
   createNew: MAEK NOO WAN
   description: AN INSTANCE "{name}" FUR DIS MODPAK ALREADY HAZ. U WANTS UPDAT IT OR MAEK NOO WAN?
   title: INSTANCE ALREADY HAZ

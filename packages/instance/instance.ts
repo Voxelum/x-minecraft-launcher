@@ -131,6 +131,23 @@ export const SharedProfileBindingSchema = z.object({
 export type SharedProfileBinding = z.infer<typeof SharedProfileBindingSchema>
 
 /**
+ * Local/private modpack upstream configuration (e.g. .zip or .mrpack shared directly)
+ */
+export const LocalModpackUpstreamSchema = z.object({
+  type: z.literal('local-modpack'),
+  /** Stable pack identifier (UUID embedded in xmcl.json or derived for third-party packs) */
+  id: z.string(),
+  /** Optional pack version string */
+  version: z.string().optional(),
+  /** Optional pack display name */
+  name: z.string().optional(),
+  /** Optional archive SHA-1 hash */
+  sha1: z.string().optional(),
+})
+
+export type LocalModpackUpstream = z.infer<typeof LocalModpackUpstreamSchema>
+
+/**
  * Union type for all possible upstream configurations
  */
 export const InstanceUpstreamSchema = z.discriminatedUnion('type', [
@@ -140,6 +157,7 @@ export const InstanceUpstreamSchema = z.discriminatedUnion('type', [
   PeerUpstreamSchema,
   ServerUpstreamSchema,
   XmclProfileUpstreamSchema,
+  LocalModpackUpstreamSchema,
 ])
 
 export type InstanceUpstream = z.infer<typeof InstanceUpstreamSchema>
@@ -399,6 +417,10 @@ export function isUpstreamSameOrigin(a: InstanceUpstream, b: InstanceUpstream): 
   if (a.type === 'xmcl-profile') {
     const bp = b as XmclProfileUpstream
     return a.id === bp.id
+  }
+  if (a.type === 'local-modpack') {
+    const bl = b as LocalModpackUpstream
+    return a.id === bl.id
   }
   return false
 }

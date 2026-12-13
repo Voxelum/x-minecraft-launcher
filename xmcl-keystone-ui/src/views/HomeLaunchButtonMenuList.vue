@@ -122,10 +122,11 @@
       </v-list>
     </v-menu>
     <v-list-item
-      v-if="instance && !instance.upstream && !isBedrock"
+      v-if="instance && !isBedrock"
       role="menuitem"
       :title="t('instance.installModpack')"
       :disabled="installing"
+      data-testid="launch-menu-update-from-modpack"
       @click="onClickInstallFromModpack()"
     >
       <template #prepend>
@@ -511,14 +512,10 @@ function onClickInstallFromModpack() {
       if (!file) {
         return
       }
-      const modpack = await openModpack(file)
-      const files = await waitModpackFiles(modpack)
-
       showInstanceInstallDialog({
-        type: 'updates',
-        oldFiles: [],
-        files,
-        id: '',
+        type: 'local-modpack',
+        instancePath: path.value,
+        modpack: file,
       })
     })
     .finally(() => {

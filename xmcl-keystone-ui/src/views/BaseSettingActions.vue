@@ -33,11 +33,12 @@
       <v-icon> folder </v-icon>
     </v-btn>
     <v-btn
-      v-if="instance && !instance.upstream && !isBedrock"
+      v-if="instance && !isBedrock"
       v-shared-tooltip.left="() => t('instance.installModpack')"
       variant="text"
       icon
       :loading="isValidating || loading"
+      data-testid="instance-update-from-modpack-btn"
       @click="onClickInstallFromModpack()"
     >
       <v-icon> drive_folder_upload </v-icon>
@@ -118,14 +119,10 @@ function onClickInstallFromModpack() {
       if (!file) {
         return;
       }
-      const modpack = await openModpack(file);
-      const files = await waitModpackFiles(modpack);
-
       showInstanceInstallDialog({
-        type: "updates",
-        oldFiles: [],
-        files: files,
-        id: "",
+        type: "local-modpack",
+        instancePath: path.value,
+        modpack: file,
       });
     }).finally(() => {
       loading.value = false

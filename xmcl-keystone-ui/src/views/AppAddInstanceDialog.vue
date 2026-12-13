@@ -100,17 +100,36 @@
       </div>
 
       <v-alert
-        v-if="existingInstance"
+        v-if="canUpdateExisting"
         type="info"
         variant="tonal"
         density="compact"
         rounded="lg"
         class="mx-4 mt-4"
+        data-testid="add-instance-update-existing-alert"
       >
         <div class="flex items-center gap-3 flex-wrap">
           <span class="flex-grow">
-            {{ t('modpackUpdateOrCreate.description', { name: existingInstance.name }) }}
+            {{
+              existingInstance
+                ? t('modpackUpdateOrCreate.description', { name: existingInstance.name })
+                : t('modpackUpdateOrCreate.pickTarget')
+            }}
           </span>
+
+          <v-select
+            v-if="javaInstances.length > 0 && modpackFilePath"
+            v-model="selectedTargetInstancePath"
+            :items="javaInstances"
+            item-title="name"
+            item-value="path"
+            :placeholder="t('modpackUpdateOrCreate.selectInstance')"
+            density="compact"
+            variant="outlined"
+            hide-details
+            class="min-w-44 max-w-60"
+            data-testid="add-instance-update-target-select"
+          />
 
           <v-btn
             color="primary"
@@ -118,6 +137,8 @@
             rounded="pill"
             size="small"
             :loading="loading"
+            :disabled="!selectedTargetInstancePath"
+            data-testid="add-instance-update-existing-btn"
             @click="onUpdateExisting"
           >
             <v-icon start size="16">update</v-icon>
@@ -232,7 +253,7 @@ import { useNotifier } from '@/composables/notifier'
 import { kUserContext } from '@/composables/user'
 import { getFTBTemplateAndFile } from '@/util/ftb'
 import { injection } from '@/util/inject'
-import { findInstanceForModpack, InstanceEdition, type XmclProfileUpstream } from '@xmcl/instance'
+import { findInstanceForModpack, InstanceEdition, isBedrockInstance, type InstanceFile, type PartialRuntimeVersions, type XmclProfileUpstream } from '@xmcl/instance'
 import {
   CachedFTBModpackVersionManifest,
   InstanceManifest,
@@ -246,6 +267,7 @@ import {
 import { useDialog } from '../composables/dialog'
 import { kInstanceCreation, useInstanceCreation } from '../composables/instanceCreation'
 import { AddInstanceDialogKey } from '../composables/instanceTemplates'
+import { InstanceInstallDialog } from '@/composables/instanceUpdate'
 import { ImportUrlDialogKey } from '@/composables/modpackPaste'
 import { useModpackFinishInstall } from '@/composables/modpackInstaller'
 import { useHasMinecraftLicense } from '@/composables/minecraftLicense'
@@ -300,6 +322,19 @@ const modpackFilePath = ref('')
 const activeModpackFunnel = ref<FunnelContext | undefined>(undefined)
 let dialogResetRevision = 0
 const existingInstance = ref(undefined as { path: string; name: string } | undefined)
+const selectedTargetInstancePath = ref('')
+const sharedProfileUpdateData = shallowRef(
+  undefined as
+    | { files: InstanceFile[]; runtime: PartialRuntimeVersions; upstream: XmclProfileUpstream }
+    | undefined,
+)
+const javaInstances = computed(() => instances.value.filter((i) => !isBedrockInstance(i)))
+const canUpdateExisting = computed(
+  () =>
+    !!existingInstance.value ||
+    (!!modpackFilePath.value && javaInstances.value.length > 0),
+)
+const { show: showInstanceInstallDialog } = useDialog(InstanceInstallDialog)
 const onSelectModpack = async (
   modpack: string,
   entryOrContext: 'drop' | 'file-picker' | 'local' | FunnelContext = 'local',
@@ -328,6 +363,8 @@ const onSelectModpack = async (
   try {
     loading.value = true
     existingInstance.value = undefined
+    selectedTargetInstancePath.value = ''
+    sharedProfileUpdateData.value = undefined
     modpackFilePath.value = modpack
     const openedModpack = await openModpack(modpack)
     if (openedModpack.error) {
@@ -349,6 +386,7 @@ const onSelectModpack = async (
         name: openedModpack.config.name,
       })
       existingInstance.value = matched ? { path: matched.path, name: matched.name } : undefined
+      selectedTargetInstancePath.value = matched?.path ?? ''
       void trackFunnelStep({
         funnel: ctx.funnel,
         step: 'open_archive',
@@ -393,6 +431,8 @@ const onSelectFTB = async (ftb: CachedFTBModpackVersionManifest) => {
   try {
     loading.value = true
     existingInstance.value = undefined
+    selectedTargetInstancePath.value = ''
+    sharedProfileUpdateData.value = undefined
     modpackFilePath.value = ''
     const [config, files] = getFTBTemplateAndFile(ftb, javas.value)
     if (!config) return
@@ -407,6 +447,8 @@ const onSelectManifest = async (man: InstanceManifest) => {
   try {
     loading.value = true
     existingInstance.value = undefined
+    selectedTargetInstancePath.value = ''
+    sharedProfileUpdateData.value = undefined
     modpackFilePath.value = ''
     await update(
       {
@@ -432,6 +474,8 @@ const onSelectSharedProfile = async (url: string) => {
   try {
     loading.value = true
     existingInstance.value = undefined
+    selectedTargetInstancePath.value = ''
+    sharedProfileUpdateData.value = undefined
     modpackFilePath.value = ''
     const resolved = await resolveSharedProfile(url)
     const { profile, files } = resolved
@@ -449,8 +493,10 @@ const onSelectSharedProfile = async (url: string) => {
       },
       Promise.resolve(files),
     )
+    sharedProfileUpdateData.value = { files, runtime: profile.runtime, upstream }
     const matched = findInstanceForModpack(instances.value, { upstream })
     existingInstance.value = matched ? { path: matched.path, name: matched.name } : undefined
+    selectedTargetInstancePath.value = matched?.path ?? ''
   } catch (e) {
     error.value = e
   } finally {
@@ -471,6 +517,8 @@ const { isShown, show, hide } = useDialog(
     type.value = 'template'
     valid.value = true
     existingInstance.value = undefined
+    selectedTargetInstancePath.value = ''
+    sharedProfileUpdateData.value = undefined
     modpackFilePath.value = ''
     activeModpackFunnel.value = undefined
 
@@ -773,26 +821,33 @@ const onCreate = async () => {
   // }
 }
 
-const finishModpackInstall = useModpackFinishInstall()
 const onUpdateExisting = async () => {
-  const existing = existingInstance.value
-  if (!existing || !modpackFilePath.value) return
-  try {
-    loading.value = true
-    await finishModpackInstall(
-      modpackFilePath.value,
-      creation.data.icon || undefined,
-      creation.data.upstream,
-      existing.path,
-      undefined,
-      activeModpackFunnel.value,
-    )
-  } catch (e) {
-    error.value = e
-  } finally {
-    loading.value = false
+  const targetPath = selectedTargetInstancePath.value || existingInstance.value?.path
+  if (!targetPath) return
+
+  if (sharedProfileUpdateData.value) {
+    const { files, runtime, upstream } = sharedProfileUpdateData.value
     hide()
+    showInstanceInstallDialog({
+      type: 'xmcl-profile',
+      instancePath: targetPath,
+      files,
+      runtime,
+      upstream,
+    })
+    return
   }
+
+  if (!modpackFilePath.value) return
+  const modpack = modpackFilePath.value
+  const upstream = creation.data.upstream
+  hide()
+  showInstanceInstallDialog({
+    type: 'local-modpack',
+    instancePath: targetPath,
+    modpack,
+    upstream,
+  })
 }
 
 // Stepper model

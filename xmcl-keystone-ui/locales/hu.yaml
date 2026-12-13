@@ -674,6 +674,7 @@ instanceTemplate:
   ftb: Ez egy FTB modcsomag
   preview: Modcsomag előznézet
 instanceUpdate:
+  preserveClientData: "Személyes kliensbeállítások és térképadatok megőrzése ({count})"
   basic: Beállítás frissítése
   files: Fájl frissítések
   loaderChanged: |-
@@ -1175,6 +1176,8 @@ modpackImportConfirm:
     Modpackot próbál importálni?
   title: Modpackot próbál importálni?
 modpackUpdateOrCreate:
+  pickTarget: "Vagy frissíts egy meglévő példányt közvetlenül ezzel a modpackkel:"
+  selectInstance: "Válaszd ki a frissítendő példányt"
   createNew: Új létrehozása
   description: Már létezik egy "{name}" nevű példány ehhez a modpackhez. Szeretnéd frissíteni, vagy újat létrehozni?
   title: A példány már létezik

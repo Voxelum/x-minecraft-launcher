@@ -161,13 +161,14 @@ export class InstanceInstallService extends AbstractService implements IInstance
     lockState: InstanceLockSchema | undefined,
     newUpstream: InstanceUpstream,
     newFiles: InstanceFile[],
+    allowUpstreamSwitch = false,
   ) {
     let fileDelta: InstanceFileUpdate[] = []
     const fs = { getFile: this.getInstallFile, getSha1: this.getSha1, getCrc32: this.getCrc32, getChecksum: this.getChecksum, join }
 
     if (lockState) {
       // check if upstream are the same
-      if (isUpstreamIsSameOrigin(newUpstream, lockState.upstream)) {
+      if (allowUpstreamSwitch || isUpstreamIsSameOrigin(newUpstream, lockState.upstream)) {
         fileDelta = await computeFileUpdates(
           instancePath,
           lockState.files,
@@ -182,7 +183,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
       const legacy = await this.getLegacyLock(instancePath)
       if (legacy) {
         const { upstream, files } = legacy
-        if (isUpstreamIsSameOrigin(newUpstream, upstream)) {
+        if (allowUpstreamSwitch || isUpstreamIsSameOrigin(newUpstream, upstream)) {
           fileDelta = await computeFileUpdates(instancePath, files, newFiles, undefined, fs)
         } else {
           throw new AnyError('InstanceUpstreamError', 'The instance is locked by another upstream')
@@ -203,6 +204,8 @@ export class InstanceInstallService extends AbstractService implements IInstance
     profilePath = join(instancePath, '.install-profile'),
     resuming = false,
     legacyBaseline?: { upstream: InstanceUpstream; files: InstanceFile[] } | null,
+    allowUpstreamSwitch = false,
+    excludePaths?: string[],
   ) {
     const previousRegistration = this.installRegistrations.get(instancePath)
     const registered = Promise.withResolvers<void>()
@@ -233,7 +236,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
         })
       }
       return this.#runInstall(
-        instancePath, lockState, targetState, id, noLock, profilePath, resuming, releaseRegistration, legacyBaseline,
+        instancePath, lockState, targetState, id, noLock, profilePath, resuming, releaseRegistration, legacyBaseline, allowUpstreamSwitch, excludePaths,
       )
     }).finally(releaseRegistration)
   }
@@ -248,6 +251,8 @@ export class InstanceInstallService extends AbstractService implements IInstance
     resuming: boolean,
     releaseRegistration: () => void,
     legacyBaseline?: { upstream: InstanceUpstream; files: InstanceFile[] } | null,
+    allowUpstreamSwitch = false,
+    excludePaths?: string[],
   ) {
     const lockFilePath = join(instancePath, 'instance-lock.json')
     const currentStatePath = profilePath
@@ -509,9 +514,14 @@ export class InstanceInstallService extends AbstractService implements IInstance
         throw new DOMException('Installation superseded by a newer plan', 'AbortError')
       }
     }
+    const excludedSet = excludePaths && excludePaths.length > 0 ? new Set(excludePaths) : undefined
     const delta = (ready?: Set<string>) => {
-      const files = deduplicateInstanceFiles(activeInstallFiles(targetState))
-      const baseline = deduplicateInstanceFiles(activeInstallFiles(targetState, true))
+      const files = deduplicateInstanceFiles(activeInstallFiles(targetState)).filter(
+        file => !excludedSet?.has(file.path),
+      )
+      const baseline = deduplicateInstanceFiles(activeInstallFiles(targetState, true)).filter(
+        file => !excludedSet?.has(file.path),
+      )
       return computeFileUpdates(
         instancePath,
         ready ? baseline.filter(file => ready.has(file.path)) : baseline,
@@ -527,14 +537,14 @@ export class InstanceInstallService extends AbstractService implements IInstance
       const profiles = await readPendingInstalls(instancePath)
       const saved = profiles.find(profile => profile.path === profilePath)?.state
       if (saved) targetState = { ...targetState, ...saved, files: targetState.files }
-      if (!noLock && lockState && !isUpstreamIsSameOrigin(lockState.upstream, targetState.upstream)) {
+      if (!noLock && !allowUpstreamSwitch && lockState && !isUpstreamIsSameOrigin(lockState.upstream, targetState.upstream)) {
         throw new AnyError('InstanceUpstreamError', 'The instance is locked by another upstream')
       }
       if (!targetState.baseline) {
         const legacy = !noLock && !lockState
           ? (legacyBaseline !== undefined ? legacyBaseline : await this.getLegacyLock(instancePath))
           : undefined
-        if (legacy && !isUpstreamIsSameOrigin(legacy.upstream, targetState.upstream)) {
+        if (legacy && !allowUpstreamSwitch && !isUpstreamIsSameOrigin(legacy.upstream, targetState.upstream)) {
           throw new AnyError('InstanceUpstreamError', 'The instance is locked by another upstream')
         }
         targetState.baseline = {
@@ -627,9 +637,12 @@ export class InstanceInstallService extends AbstractService implements IInstance
             if (handler.committed.has(file.path)) actual.set(file.path, file)
           }
           for (const path of handler.removed) actual.delete(path)
+          const finalFiles = excludedSet
+            ? targetState.files.filter(file => !excludedSet.has(file.path))
+            : targetState.files
           await writeInstallState(lockFilePath, InstanceLockSchema.parse({
             version: 1,
-            files: final && !errors.length && !targetState.supersededPaths?.length ? targetState.files : [...actual.values()],
+            files: final && !errors.length && !targetState.supersededPaths?.length ? finalFiles : [...actual.values()],
             upstream: targetState.supersededPaths?.length ? latestLock?.upstream ?? targetState.upstream : targetState.upstream,
             mtime: final && !errors.length && !targetState.supersededPaths?.length ? Date.now() : (targetState.baseline?.mtime ?? 0),
           }))
@@ -825,7 +838,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
       .catch(() => undefined)
 
     if ('upstream' in options) {
-      const delta = await this.#getDelta(instancePath, lockState, options.upstream, options.files)
+      const delta = await this.#getDelta(instancePath, lockState, options.upstream, options.files, options.allowUpstreamSwitch)
       return delta
     }
 
@@ -1117,7 +1130,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
       this.log('Install instance files with upstream')
       await this.#install(
         instancePath, undefined, currentState, id, false, join(instancePath, '.install', `${operationId}.json`),
-        false, legacyBaseline,
+        false, legacyBaseline, options.allowUpstreamSwitch, options.excludePaths,
       )
     } else {
       const oldFiles = options.oldFiles

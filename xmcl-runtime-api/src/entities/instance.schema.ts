@@ -43,6 +43,8 @@ export type InstancesSchema = z.infer<typeof InstancesSchema>
 export const InstanceModpackMetadataSchema = z.object({
   /** The metadata file format (currently 0) */
   version: z.literal(0),
+  /** Stable local modpack UUID embedded into xmcl.json for private in-place updates. */
+  packId: z.string().optional(),
   /** The export directory for modpack files. Absolute path required. If absent, exports to user desktop. */
   exportDirectory: z.string().default(''),
   /** The current modpack version. Start from 0.0.1 */

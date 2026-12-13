@@ -555,6 +555,7 @@ instanceTemplate:
   ftb: Это сборка модов FTB
   preview: Предварительный просмотр сборки модов
 instanceUpdate:
+  preserveClientData: "Сохранить личные настройки клиента и данные карт ({count})"
   basic: Обновление настроек
   files: Обновление файлов
   loaderChanged: |-
@@ -955,6 +956,8 @@ modpackImportConfirm:
     Вы пытаетесь импортировать Modpack?
   title: Вы пытаетесь импортировать Modpack?
 modpackUpdateOrCreate:
+  pickTarget: "Или обновить существующий экземпляр этим модпаком:"
+  selectInstance: "Выберите экземпляр для обновления"
   createNew: 'Создать новый'
   description: >-
     Экземпляр "{name}" для этого модпака уже существует. Хотите обновить его или создать новый?

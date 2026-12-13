@@ -773,6 +773,7 @@ instanceTemplate:
   ftb: Este es un modpack de FTB
   preview: Vista Previa del Modpack
 instanceUpdate:
+  preserveClientData: "Conservar ajustes personales del cliente y datos de mapas ({count})"
   basic: Actualización de Ajustes
   files: Actualización de Archivos
   noFiles: Sin cambios de archivos
@@ -1272,6 +1273,8 @@ modpackImportConfirm:
     ¿Estás tratando de importar un Modpack?
   title: ¿Estás tratando de importar un Modpack?
 modpackUpdateOrCreate:
+  pickTarget: "O actualiza una instancia existente directamente con este modpack:"
+  selectInstance: "Seleccionar instancia para actualizar"
   createNew: Crear nueva
   description: Ya existe una instancia "{name}" para este modpack. ¿Quieres actualizarla o crear una nueva?
   title: La instancia ya existe
