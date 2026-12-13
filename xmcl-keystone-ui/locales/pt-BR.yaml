@@ -908,6 +908,10 @@ minecraftVersion:
   showAlpha: Mostrar Snapshot
   snapshot: Snapshot
 mod:
+  lockVersion: "Fixar versão"
+  unlockVersion: "Desafixar versão"
+  versionLockedTooltip: "A versão está fixada e será ignorada nas atualizações em massa"
+  lockedSkippedHint: "{count} mod(s) com versão fixada ignorado(s)"
   collapseAllGroups: Recolher todos os grupos
   acceptVersion: Aceitar {version}
   applyGroupRules: Aplicar regras de agrupamento salvo
@@ -986,6 +990,8 @@ modFilter:
   vendorLocalLabel: "Local"
   vendorModrinth: "Mostrar apenas mods do Modrinth"
 modInstall:
+  updateModLoader: "Atualizar também o Mod Loader"
+  updateModLoaderCustomVersion: "Ignorado porque esta instância usa uma versão personalizada"
   archived: '{name} foi arquivado. {name} não receberá mais atualizações, a menos que o autor decida desarquivar o projeto.'
   autoUpgrade:
     description: Você alterou a versão do Minecraft. Gostaria de atualizar automaticamente os mods compatíveis para versões que correspondam ao Minecraft {version}?
@@ -3688,3 +3694,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Pare o servidor antes de enviar um mundo local."
   uploadWorldExceedsQuota: "O mundo compactado excede a cota de armazenamento deste servidor."
   uploadWorldRateLimited: "Muitas tentativas de envio. Aguarde um pouco antes de tentar novamente."
+versionCompatibility:
+  button: "Atualizar versão do Minecraft"
+  title: "Verificar compatibilidade com a versão MC alvo"
+  targetVersion: "Versão alvo do Minecraft"
+  check: "Verificar"
+  checking: "Verificando compatibilidade..."
+  includeDisabled: "Incluir itens desativados"
+  loaderAvailable: "{loader} {version} suporta {minecraft}"
+  loaderUnavailable: "{loader} ainda não está disponível para {minecraft}"
+  packCaveat: "A compatibilidade baseia-se nas versões declaradas no Modrinth / CurseForge. Alguns pacotes de recursos ou shaders sem marcação de versão menor ainda podem funcionar."
+  empty: "Nenhum item corresponde a este filtro."
+  hint: "Selecione uma versão alvo do Minecraft e clique em Verificar para visualizar a compatibilidade."
+  applyVersion: "Aplicar às configurações de versão"
+  status:
+    all: "Todos"
+    compatible: "Compatível"
+    upgradable: "Atualização disponível"
+    incompatible: "Incompatível"
+    unknown: "Fonte desconhecida"

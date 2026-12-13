@@ -1035,6 +1035,10 @@ minecraftVersion:
   showAlpha: पूर्वावलोकनं दर्शयतु
   snapshot: पूर्वावलोकनम् (Snapshot)
 mod:
+  lockVersion: "संस्करणं बध्नातु"
+  unlockVersion: "संस्करणबन्धनं मोचयतु"
+  versionLockedTooltip: "संस्करणं बद्धम् अस्ति, समूहाद्यतने त्यक्ष्यते"
+  lockedSkippedHint: "{count} बद्धसंस्करणानि त्यक्तानि"
   collapseAllGroups: सर्वान् समूहान् सङ्कोचयतु
   acceptVersion: '{version} स्वीकरोतु'
   applyGroupRules: रक्षितान् समूहनिर्देशान् प्रयुङ्क्त
@@ -1113,6 +1117,8 @@ modFilter:
   vendorLocalLabel: "स्थानीयम्"
   vendorModrinth: "केवलं Modrinth मोड्-सञ्चिकाः दर्शयतु"
 modInstall:
+  updateModLoader: "Mod Loader अपि अद्यतनं करोतु"
+  updateModLoaderCustomVersion: "स्वकीयसंस्करणस्य उपयोगकारणात् त्यक्तम्"
   archived: '{name} आरक्षितं (archived) कृतम् अस्ति।'
   autoUpgrade:
     description: भवान् माइनक्राफ्ट् संस्करणं परिवर्तितवान्। किं भवान् सुसङ्गतान् मोड्स माइनक्राफ्ट् {version} सदृशं कर्तुं स्वयं नवीकर्तुम् इच्छति?
@@ -3657,3 +3663,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Minecraft संस्करणं उन्नयतु"
+  title: "लक्ष्य-MC-संस्करणसङ्गतिपरीक्षा"
+  targetVersion: "लक्ष्य Minecraft संस्करणम्"
+  check: "परीक्षताम्"
+  checking: "सङ्गतिः परीक्ष्यते..."
+  includeDisabled: "निष्क्रियवस्तूनि समाविशतु"
+  loaderAvailable: "{loader} {version} {minecraft} समर्थयति"
+  loaderUnavailable: "{loader} अद्यापि {minecraft} कृते न उपलब्धम्"
+  packCaveat: "सङ्गतिः Modrinth / CurseForge इत्यत्र घोषितक्रीडासंस्करणेषु आधारिता अस्ति।"
+  empty: "एतस्मिन् छानके किमपि नास्ति।"
+  hint: "लक्ष्य Minecraft संस्करणं चित्वा सङ्गतिं द्रष्टुं परीक्षताम् नुदतु।"
+  applyVersion: "संस्करणविन्यासे प्रयुज्यताम्"
+  status:
+    all: "सर्वम्"
+    compatible: "सङ्गतम्"
+    upgradable: "अद्यतनम् उपलब्धम्"
+    incompatible: "असङ्गतम्"
+    unknown: "अज्ञातस्रोतम्"

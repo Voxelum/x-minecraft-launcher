@@ -936,6 +936,10 @@ minecraftVersion:
   showAlpha: Schnappschuss snapshot
   snapshot: Snapshot
 mod:
+  lockVersion: "Version sperren"
+  unlockVersion: "Versionssperre aufheben"
+  versionLockedTooltip: "Version ist gesperrt und wird bei Massenupdates übersprungen"
+  lockedSkippedHint: "{count} gesperrte Mod(s) übersprungen"
   collapseAllGroups: Alle Gruppen einklappen
   acceptVersion: Akzeptieren {version}
   applyGroupRules: Anwenden von gespeicherten Gruppierungsregeln anwenden
@@ -1021,6 +1025,8 @@ modFilter:
   vendorLocalLabel: "Lokal"
   vendorModrinth: "Nur Mods von Modrinth anzeigen"
 modInstall:
+  updateModLoader: "Mod-Loader ebenfalls aktualisieren"
+  updateModLoaderCustomVersion: "Übersprungen, da diese Instanz eine benutzerdefinierte Version verwendet"
   archived: |-
     {name} wurde archiviert.
     {name} erhält keine weiteren Updates, es sei denn, der Autor beschließt, das Projekt aus der Archivierung zu entfernen.
@@ -3794,3 +3800,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stoppe den Server, bevor du eine lokale Welt hochlädst."
   uploadWorldExceedsQuota: "Das Weltarchiv überschreitet das Speicherlimit dieses Servers."
   uploadWorldRateLimited: "Zu viele Upload-Versuche. Bitte warte kurz und versuche es erneut."
+versionCompatibility:
+  button: "Minecraft-Version aktualisieren"
+  title: "Kompatibilität mit Ziel-MC-Version prüfen"
+  targetVersion: "Ziel-Minecraft-Version"
+  check: "Prüfen"
+  checking: "Kompatibilität wird geprüft..."
+  includeDisabled: "Deaktivierte Elemente einschließen"
+  loaderAvailable: "{loader} {version} unterstützt {minecraft}"
+  loaderUnavailable: "{loader} ist für {minecraft} noch nicht verfügbar"
+  packCaveat: "Die Kompatibilität basiert auf den bei Modrinth / CurseForge angegebenen Spielversionen. Einige Ressourcenpakete oder Shader ohne Nebenversion-Tag funktionieren möglicherweise trotzdem."
+  empty: "Keine Elemente entsprechen diesem Filter."
+  hint: "Wähle eine Ziel-Minecraft-Version und klicke auf „Prüfen“, um die Kompatibilität anzuzeigen."
+  applyVersion: "Auf Versionseinstellungen anwenden"
+  status:
+    all: "Alle"
+    compatible: "Kompatibel"
+    upgradable: "Update verfügbar"
+    incompatible: "Inkompatibel"
+    unknown: "Unbekannte Quelle"

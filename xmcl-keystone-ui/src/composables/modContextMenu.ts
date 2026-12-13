@@ -6,7 +6,16 @@ import { useService } from './service'
 import { useSearchInMcWiki } from './useMarketRoute'
 import { ProjectEntry } from '@/util/search'
 
-export function useModItemContextMenuItems(entry: Ref<ProjectEntry<ModFile>>, onDelete: () => void, onCreateTag: (group?: boolean) => void, onDisable: () => void) {
+export function useModItemContextMenuItems(
+  entry: Ref<ProjectEntry<ModFile>>,
+  onDelete: () => void,
+  onCreateTag: (group?: boolean) => void,
+  onDisable: () => void,
+  lockOptions?: {
+    isLocked: () => boolean
+    onToggleLock: () => void
+  },
+) {
   const { t, te } = useI18n()
   const { showItemInDirectory } = useService(BaseServiceKey)
   const { searchInMcWiki } = useSearchInMcWiki()
@@ -51,6 +60,14 @@ export function useModItemContextMenuItems(entry: Ref<ProjectEntry<ModFile>>, on
           text: file.enabled ? t('shared.disable') + ' ' + file.fileName : t('shared.enable') + ' ' + file.fileName,
           color: 'grey',
           icon: file.enabled ? 'flash_off' : 'flash_on',
+        })
+      }
+      if (lockOptions) {
+        const locked = lockOptions.isLocked()
+        items.push({
+          onClick: lockOptions.onToggleLock,
+          text: locked ? t('mod.unlockVersion') : t('mod.lockVersion'),
+          icon: locked ? 'lock_open' : 'lock',
         })
       }
       if (file.url) {

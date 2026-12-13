@@ -64,6 +64,18 @@
           warning
         </v-icon>
 
+        <!-- Version locked indicator -->
+        <v-icon
+          v-if="isInstalled && isLocked && !selectionMode"
+          data-testid="mod-item-locked"
+          v-shared-tooltip="t('mod.versionLockedTooltip')"
+          size="16"
+          color="warning"
+          class="mr-0.5 opacity-85"
+        >
+          lock
+        </v-icon>
+
         <!-- Toggle Switch for installed mod (when not in multi-selection mode) -->
         <div
           v-if="isInstalled && !selectionMode"
@@ -120,6 +132,7 @@ import MarketItem from '@/components/MarketItem.vue'
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'
+import { kModUpgrade } from '@/composables/modUpgrade'
 import { useModItemContextMenuItems } from '@/composables/modContextMenu'
 import { injection } from '@/util/inject'
 import { ModFile } from '@/util/mod'
@@ -158,6 +171,11 @@ const compatibility = computed(() => props.item.installed[0] ? compatibilities.v
 const { uninstall } = useService(InstanceModsServiceKey)
 const { disable, enable } = injection(kInstanceModsContext)
 const { path } = injection(kInstance)
+const modUpgrade = inject(kModUpgrade, undefined)
+const isLocked = computed(() => {
+  if (!modUpgrade || !props.item.installed?.length) return false
+  return props.item.installed.some(f => modUpgrade.isModLocked(f))
+})
 
 function onDrop(data: any) {
   const sourceFileName = typeof data === 'object' ? data.fileName : undefined
@@ -214,7 +232,16 @@ const _getContextMenuItems = useModItemContextMenuItems(computed(() => props.ite
       enable({ path: path.value, files: props.item.installed.map(i => i.path) })
     }
   }
-})
+}, modUpgrade
+  ? {
+      isLocked: () => isLocked.value,
+      onToggleLock: () => {
+        if (props.item.installed?.length) {
+          modUpgrade.toggleModLock(props.item.installed)
+        }
+      },
+    }
+  : undefined)
 
 const selections = inject('selections', {} as Ref<Record<string, boolean>>)
 const getContextMenuItems = () => {

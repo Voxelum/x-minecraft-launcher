@@ -911,6 +911,10 @@ minecraftVersion:
   showAlpha: عرض لقطة
   snapshot: لقطة
 mod:
+  lockVersion: "تثبيت الإصدار"
+  unlockVersion: "إلغاء تثبيت الإصدار"
+  versionLockedTooltip: "الإصدار مثبّت وسيتم تخطيه أثناء التحديث الجماعي"
+  lockedSkippedHint: "تم تخطي {count} مود مثبّت الإصدار"
   collapseAllGroups: طي جميع المجموعات
   acceptVersion: قبول {version}
   applyGroupRules: تطبيق قواعد التجميع المحفوظة
@@ -989,6 +993,8 @@ modFilter:
   vendorLocalLabel: "محلي"
   vendorModrinth: "إظهار المودات من Modrinth فقط"
 modInstall:
+  updateModLoader: "تحديث Mod Loader أيضاً"
+  updateModLoaderCustomVersion: "تم التخطي لأن هذه النسخة تستخدم إصداراً مخصصاً"
   archived: تمت أرشفة {name}. {name} لن يتلقى أي تحديثات أخرى ما لم يقرر المؤلف إلغاء أرشفة المشروع.
   autoUpgrade:
     description: لقد قمت بتغيير إصدار Minecraft. هل ترغب في تحديث التعديلات المتوافقة تلقائيًا إلى الإصدارات التي تطابق لعبة Minecraft {version}؟
@@ -3659,3 +3665,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "ترقية إصدار Minecraft"
+  title: "فحص توافق إصدار MC المستهدف"
+  targetVersion: "إصدار Minecraft المستهدف"
+  check: "فحص"
+  checking: "جارٍ فحص التوافق..."
+  includeDisabled: "تضمين العناصر المعطّلة"
+  loaderAvailable: "{loader} {version} يدعم {minecraft}"
+  loaderUnavailable: "{loader} غير متوفر بعد لإصدار {minecraft}"
+  packCaveat: "يعتمد التوافق على إصدارات اللعبة المعلنة على Modrinth / CurseForge. قد تعمل بعض حزم الموارد أو الشيدرز التي لا تحمل وسم الإصدار الفرعي."
+  empty: "لا توجد عناصر تطابق هذا الفلتر."
+  hint: "اختر إصدار Minecraft المستهدف واضغط على فحص لمعاينة التوافق."
+  applyVersion: "تطبيق على إعدادات الإصدار"
+  status:
+    all: "الكل"
+    compatible: "متوافق"
+    upgradable: "يتوفر تحديث"
+    incompatible: "غير متوافق"
+    unknown: "مصدر غير معروف"

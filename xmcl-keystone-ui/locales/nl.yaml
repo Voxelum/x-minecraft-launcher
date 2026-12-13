@@ -899,6 +899,10 @@ minecraftVersion:
   showAlpha: Toon Snapshots
   snapshot: Snapshot
 mod:
+  lockVersion: "Versie vergrendelen"
+  unlockVersion: "Versie ontgrendelen"
+  versionLockedTooltip: "Versie is vergrendeld en wordt overgeslagen bij bulkupdates"
+  lockedSkippedHint: "{count} vergrendelde mod(s) overgeslagen"
   collapseAllGroups: Alle groepen inklappen
   acceptVersion: Accepteer {version}
   applyGroupRules: Opgeslagen groeperingsregels toepassen
@@ -977,6 +981,8 @@ modFilter:
   vendorLocalLabel: "Lokaal"
   vendorModrinth: "Alleen mods van Modrinth tonen"
 modInstall:
+  updateModLoader: "Mod Loader ook bijwerken"
+  updateModLoaderCustomVersion: "Overgeslagen omdat deze instantie een aangepaste versie gebruikt"
   archived: '{name} is gearchiveerd. {name} zal geen verdere updates ontvangen, tenzij de auteur besluit het project te dearchiveren.'
   autoUpgrade:
     description: U heeft de Minecraft-versie gewijzigd. Wilt u automatisch compatibele mods upgraden naar versies die overeenkomen met Minecraft {version}?
@@ -3657,3 +3663,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Minecraft-versie bijwerken"
+  title: "Compatibiliteit met doel-MC-versie controleren"
+  targetVersion: "Doel-Minecraft-versie"
+  check: "Controleren"
+  checking: "Compatibiliteit controleren..."
+  includeDisabled: "Uitgeschakelde items opnemen"
+  loaderAvailable: "{loader} {version} ondersteunt {minecraft}"
+  loaderUnavailable: "{loader} is nog niet beschikbaar voor {minecraft}"
+  packCaveat: "Compatibiliteit is gebaseerd op spelversies op Modrinth / CurseForge. Sommige bronpakketten of shaders zonder subversietag werken mogelijk toch."
+  empty: "Geen items komen overeen met dit filter."
+  hint: "Selecteer een doel-Minecraft-versie en klik op Controleren om de compatibiliteit te bekijken."
+  applyVersion: "Toepassen op versie-instellingen"
+  status:
+    all: "Alle"
+    compatible: "Compatibel"
+    upgradable: "Update beschikbaar"
+    incompatible: "Incompatibel"
+    unknown: "Onbekende bron"

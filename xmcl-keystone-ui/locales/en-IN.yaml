@@ -1035,6 +1035,10 @@ minecraftVersion:
   showAlpha: Show Snapshot
   snapshot: Snapshot
 mod:
+  lockVersion: "Lock version"
+  unlockVersion: "Unlock version"
+  versionLockedTooltip: "Version is locked and will be skipped during bulk updates"
+  lockedSkippedHint: "Skipped {count} version-locked mod(s)"
   collapseAllGroups: Collapse all groups
   acceptVersion: Accept {version}
   applyGroupRules: Apply saved grouping rules
@@ -1113,6 +1117,8 @@ modFilter:
   vendorLocalLabel: "Local"
   vendorModrinth: "Only show mods from Modrinth"
 modInstall:
+  updateModLoader: "Also update Mod Loader"
+  updateModLoaderCustomVersion: "Skipped because this instance uses a custom version"
   archived: '{name} has been archived. {name} will not receive any further updates unless the author decides to unarchive the project.'
   autoUpgrade:
     description: You have changed the Minecraft version. Would you like to automatically update compatible mods to versions that match Minecraft {version}?
@@ -3659,3 +3665,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Upgrade Minecraft Version"
+  title: "Check Target MC Version Compatibility"
+  targetVersion: "Target Minecraft Version"
+  check: "Check"
+  checking: "Checking compatibility..."
+  includeDisabled: "Include disabled items"
+  loaderAvailable: "{loader} {version} supports {minecraft}"
+  loaderUnavailable: "{loader} is not yet available for {minecraft}"
+  packCaveat: "Compatibility is based on game versions declared on Modrinth / CurseForge. Some resource packs or shaders without minor version tags may still work."
+  empty: "No items match this filter."
+  hint: "Select a target Minecraft version and click Check to preview compatibility."
+  applyVersion: "Apply to Version Settings"
+  status:
+    all: "All"
+    compatible: "Compatible"
+    upgradable: "Update Available"
+    incompatible: "Incompatible"
+    unknown: "Unknown Source"

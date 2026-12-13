@@ -1035,6 +1035,10 @@ minecraftVersion:
   showAlpha: स्नैपशॉट दिखाएं
   snapshot: स्नैपशॉट
 mod:
+  lockVersion: "संस्करण लॉक करें"
+  unlockVersion: "संस्करण अनलॉक करें"
+  versionLockedTooltip: "संस्करण लॉक है और बल्क अपडेट के दौरान छोड़ा जाएगा"
+  lockedSkippedHint: "{count} लॉक किए गए मॉड छोड़े गए"
   collapseAllGroups: सभी समूहों को संकुचित करें
   acceptVersion: '{version} स्वीकार करें'
   applyGroupRules: सहेजे गए समूहीकरण नियम लागू करें
@@ -1113,6 +1117,8 @@ modFilter:
   vendorLocalLabel: "स्थानीय"
   vendorModrinth: "केवल Modrinth से मॉड दिखाएँ"
 modInstall:
+  updateModLoader: "Mod Loader भी अपडेट करें"
+  updateModLoaderCustomVersion: "छोड़ा गया क्योंकि यह इंस्टेंस कस्टम संस्करण उपयोग करता है"
   archived: '{name} को संग्रहीत (archive) कर दिया गया है। {name} को आगे कोई अपडेट प्राप्त नहीं होगा जब तक कि लेखक परियोजना को संग्रहीत न करने का निर्णय नहीं लेता।'
   autoUpgrade:
     description: आपने माइनक्राफ्ट संस्करण बदल दिया है। क्या आप संगत मॉड को स्वचालित रूप से उन संस्करणों में अपडेट करना चाहेंगे जो माइनक्राफ्ट {version} से मेल खाते हैं?
@@ -3659,3 +3665,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Minecraft संस्करण अपग्रेड करें"
+  title: "लक्ष्य MC संस्करण संगतता जांचें"
+  targetVersion: "लक्ष्य Minecraft संस्करण"
+  check: "जांचें"
+  checking: "संगतता जांची जा रही है..."
+  includeDisabled: "अक्षम आइटम शामिल करें"
+  loaderAvailable: "{loader} {version}, {minecraft} का समर्थन करता है"
+  loaderUnavailable: "{loader} अभी {minecraft} के लिए उपलब्ध नहीं है"
+  packCaveat: "संगतता Modrinth / CurseForge पर घोषित गेम संस्करणों पर आधारित है। माइनर संस्करण टैग के बिना कुछ रिसोर्स पैक या शेडर फिर भी काम कर सकते हैं।"
+  empty: "इस फ़िल्टर से कोई आइटम मेल नहीं खाता।"
+  hint: "लक्ष्य Minecraft संस्करण चुनें और संगतता देखने के लिए जांचें पर क्लिक करें।"
+  applyVersion: "संस्करण सेटिंग्स में लागू करें"
+  status:
+    all: "सभी"
+    compatible: "संगत"
+    upgradable: "अपडेट उपलब्ध"
+    incompatible: "असंगत"
+    unknown: "अज्ञात स्रोत"

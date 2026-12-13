@@ -1134,7 +1134,7 @@ const isOptifineProject = (v: ProjectEntry<ProjectFile> | undefined): v is Proje
   v?.id === 'OptiFine'
 
 // Upgrade
-const { plans, error: upgradeError, upgradeOne, upgrading } = injection(kModUpgrade)
+const { plans, error: upgradeError, upgradeOne, upgrading, isModLocked, setModsLocked } = injection(kModUpgrade)
 
 const getModrinthUpgradeVersion = (projectId: string) => {
   const plan = plans.value[projectId]
@@ -1372,6 +1372,14 @@ const getContextMenuItems = (proj: ProjectEntry<ModFile>) => {
     },
   })
   if (isLocalView.value) {
+    const allLocked = files.length > 0 && files.every((v) => isModLocked(v))
+    result.push({
+      text: allLocked ? t('mod.unlockVersion') : t('mod.lockVersion'),
+      icon: allLocked ? 'lock_open' : 'lock',
+      onClick: () => {
+        setModsLocked(files, !allLocked)
+      },
+    })
     result.push({
       text: t('mod.group'),
       icon: 'label',

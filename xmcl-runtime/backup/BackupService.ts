@@ -613,7 +613,7 @@ export class BackupService extends AbstractService implements IBackupService {
                 continue
               }
 
-              // Other root config or meta files (e.g. servers.dat, modpack-metadata.json, mod-groups.json)
+              // Other root config or meta files (e.g. servers.dat, modpack-metadata.json, mod-groups.json, mod-locks.json)
               if (instOpt.includeConfigs && (relToInst.endsWith('.json') || relToInst.endsWith('.txt'))) {
                 zipFile.addFile(fullPath, `${zipPrefix}/${relToInst}`)
                 totalUncompressedBytes += s.size

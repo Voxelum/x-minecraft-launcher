@@ -59,6 +59,7 @@
       </template>
     </SettingItem>
     <slot name="extra" />
+    <slot name="summary" />
     <div class="flex items-center gap-2 mt-4 pt-3 border-t border-[var(--color-border)]">
       <v-btn
         :loading="refreshing"
@@ -74,7 +75,7 @@
         color="primary"
         variant="flat"
         :loading="upgrading"
-        :disabled="Object.keys(plans).length === 0"
+        :disabled="Object.keys(plans).length === 0 && !hasExtraUpgrade"
         @click="emit('upgrade')"
       >
         <v-icon start> upgrade </v-icon>
@@ -97,6 +98,7 @@ defineProps<{
   upgradePolicy: 'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'
   refreshing?: boolean
   upgrading?: boolean
+  hasExtraUpgrade?: boolean
 }>()
 
 const emit = defineEmits<{

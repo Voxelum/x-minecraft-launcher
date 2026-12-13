@@ -30,6 +30,10 @@ export type InstanceInstallOptions = {
   files: InstanceFile[]
   id: string
   /**
+   * Optional runtime patch (e.g. mod loader upgrade) to apply alongside file updates.
+   */
+  runtime?: PartialRuntimeVersions
+  /**
    * Projects that could not be resolved to a compatible version for the current
    * instance (e.g. from a collection bulk install). Shown as an alert in the
    * install dialog so the user knows what was left out.

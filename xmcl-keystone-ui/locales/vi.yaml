@@ -1035,6 +1035,10 @@ minecraftVersion:
   showAlpha: Hiển thị Snapshot
   snapshot: Bản thử nghiệm
 mod:
+  lockVersion: "Khóa phiên bản"
+  unlockVersion: "Mở khóa phiên bản"
+  versionLockedTooltip: "Phiên bản đã được khóa và sẽ bỏ qua khi cập nhật hàng loạt"
+  lockedSkippedHint: "Đã bỏ qua {count} mod bị khóa phiên bản"
   collapseAllGroups: Thu gọn tất cả các nhóm
   acceptVersion: Chấp nhận {version}
   applyGroupRules: Áp dụng các quy tắc nhóm đã lưu
@@ -1113,6 +1117,8 @@ modFilter:
   vendorLocalLabel: "Cục bộ"
   vendorModrinth: "Chỉ hiển thị mod từ Modrinth"
 modInstall:
+  updateModLoader: "Đồng thời cập nhật Mod Loader"
+  updateModLoaderCustomVersion: "Đã bỏ qua vì phiên bản này dùng bản tùy chỉnh"
   archived: '{name} đã bị lưu trữ. {name} sẽ không nhận được bất kỳ bản cập nhật nào nữa trừ khi tác giả quyết định hủy lưu trữ dự án.'
   autoUpgrade:
     description: Bạn đã thay đổi phiên bản Minecraft. Bạn có muốn tự động cập nhật các mod tương thích sang các phiên bản khớp với Minecraft {version} không?
@@ -3659,3 +3665,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Nâng cấp phiên bản Minecraft"
+  title: "Kiểm tra tương thích phiên bản MC đích"
+  targetVersion: "Phiên bản Minecraft đích"
+  check: "Kiểm tra"
+  checking: "Đang kiểm tra tương thích..."
+  includeDisabled: "Bao gồm mục đã tắt"
+  loaderAvailable: "{loader} {version} hỗ trợ {minecraft}"
+  loaderUnavailable: "{loader} chưa có bản cho {minecraft}"
+  packCaveat: "Độ tương thích dựa trên phiên bản game khai báo trên Modrinth / CurseForge. Một số gói tài nguyên hoặc shader không gắn nhãn bản phụ vẫn có thể hoạt động."
+  empty: "Không có mục nào khớp bộ lọc."
+  hint: "Chọn phiên bản Minecraft đích và nhấn Kiểm tra để xem trước độ tương thích."
+  applyVersion: "Áp dụng vào cài đặt phiên bản"
+  status:
+    all: "Tất cả"
+    compatible: "Tương thích"
+    upgradable: "Có bản cập nhật"
+    incompatible: "Không tương thích"
+    unknown: "Nguồn không rõ"

@@ -927,6 +927,10 @@ minecraftVersion:
   showAlpha: Snapshot mutatása
   snapshot: Snapshot
 mod:
+  lockVersion: "Verzió zárolása"
+  unlockVersion: "Verziózár feloldása"
+  versionLockedTooltip: "A verzió zárolva van, tömeges frissítéskor kimarad"
+  lockedSkippedHint: "{count} zárolt verziójú mod kihagyva"
   collapseAllGroups: Összes csoport összecsukása
   acceptVersion: Elfogadás {version}
   applyGroupRules: Alkalmazza a mentett csoportosítási szabályokat
@@ -1012,6 +1016,8 @@ modFilter:
   vendorLocalLabel: "Helyi"
   vendorModrinth: "Csak a Modrinth modok megjelenítése"
 modInstall:
+  updateModLoader: "Mod Loader frissítése is"
+  updateModLoaderCustomVersion: "Kihagyva, mert ez a példány egyéni verziót használ"
   archived: |-
     {name} archiválva.
     {name} nem kap további frissítéseket, kivéve, ha a szerző úgy dönt, hogy visszavonja a projekt archiválását.
@@ -3717,3 +3723,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Minecraft verzió frissítése"
+  title: "Cél MC verzió kompatibilitásának ellenőrzése"
+  targetVersion: "Cél Minecraft verzió"
+  check: "Ellenőrzés"
+  checking: "Kompatibilitás ellenőrzése..."
+  includeDisabled: "Letiltott elemek bevonása"
+  loaderAvailable: "{loader} {version} támogatja a(z) {minecraft} verziót"
+  loaderUnavailable: "{loader} még nem érhető el a(z) {minecraft} verzióhoz"
+  packCaveat: "A kompatibilitás a Modrinth / CurseForge oldalakon megadott játékverziókon alapul. Egyes alverzió-címke nélküli erőforráscsomagok vagy shaderek ettől még működhetnek."
+  empty: "Nincs a szűrőnek megfelelő elem."
+  hint: "Válassz cél Minecraft verziót, majd kattints az Ellenőrzés gombra."
+  applyVersion: "Alkalmazás a verzióbeállításokra"
+  status:
+    all: "Összes"
+    compatible: "Kompatibilis"
+    upgradable: "Frissítés elérhető"
+    incompatible: "Nem kompatibilis"
+    unknown: "Ismeretlen forrás"

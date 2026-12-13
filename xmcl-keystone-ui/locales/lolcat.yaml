@@ -899,6 +899,10 @@ minecraftVersion:
   showAlpha: SHOW SNAPSHOT
   snapshot: SNAPSHOT
 mod:
+  lockVersion: "Lock vershun"
+  unlockVersion: "Unlock vershun"
+  versionLockedTooltip: "Vershun iz lockd n will be skippd in big updatez"
+  lockedSkippedHint: "Skippd {count} lockd mod(z)"
   collapseAllGroups: COLLAPSE ALL GROUPZ
   acceptVersion: ACCEPT {version}
   applyGroupRules: APPLY SAVED GROUPING RULEZ
@@ -977,6 +981,8 @@ modFilter:
   vendorLocalLabel: "Lokal"
   vendorModrinth: "ONLY SHOW MODZ FRUM MODRINTH"
 modInstall:
+  updateModLoader: "Also update Mod Loadr"
+  updateModLoaderCustomVersion: "Skippd cuz dis instance uses custom vershun"
   archived: '{name} HAZ BEEN ARCHIVED. {name} WILL NOT RECEIV ANY FURTHER UPDATS UNLESS DA AUTHOR DECIDES TO UNARCHIVE DA PROJECT.'
   autoUpgrade:
     description: U HAZ CHANGED DA MINECWAFT VERSHUN. WOULD U LIKE TO AUTOMATICALLY UPDAT COMPATIBLE MODZ TO VERSHUNS THAT MATCH MINECWAFT {version}?
@@ -3659,3 +3665,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Upgrade Minecraft Vershun"
+  title: "Check Target MC Vershun Compatibilitiez"
+  targetVersion: "Target Minecraft Vershun"
+  check: "Check"
+  checking: "Checkin compatibilitiez..."
+  includeDisabled: "Include snoozd stuffz"
+  loaderAvailable: "{loader} {version} haz support fur {minecraft}"
+  loaderUnavailable: "{loader} not reddy fur {minecraft} yet"
+  packCaveat: "Compatibilitiez based on Modrinth / CurseForge tags. Sum packs/shaderz mite still werk."
+  empty: "Nothin matchz dis filter."
+  hint: "Pick a target Minecraft vershun n click Check to see wat werkz."
+  applyVersion: "Apply to Vershun Settingz"
+  status:
+    all: "All"
+    compatible: "Werkz"
+    upgradable: "Update Redy"
+    incompatible: "No Werk"
+    unknown: "Mystery Sauce"

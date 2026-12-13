@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 512 (in 361 Vue files)
+**Total anchors:** 513 (in 362 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -238,8 +238,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `home-world-card` | [`xmcl-keystone-ui/src/views/HomeWorldCard.vue#L3`](../xmcl-keystone-ui/src/views/HomeWorldCard.vue#L3) |
 | `install-backup-count` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L42`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L42) |
 | `install-incompatible-alert` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L99`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L99) |
-| `install-instance-confirm` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L298`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L298) |
-| `install-preserve-client-data` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L239`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L239) |
+| `install-instance-confirm` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L313`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L313) |
+| `install-preserve-client-data` | [`xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L253`](../xmcl-keystone-ui/src/views/HomeInstanceInstallDialog.vue#L253) |
 | `install-version-confirm` | [`xmcl-keystone-ui/src/components/StoreProjectInstallVersionDialog.vue#L100`](../xmcl-keystone-ui/src/components/StoreProjectInstallVersionDialog.vue#L100) |
 | `install-version-dialog` | [`xmcl-keystone-ui/src/components/StoreProjectInstallVersionDialog.vue#L4`](../xmcl-keystone-ui/src/components/StoreProjectInstallVersionDialog.vue#L4) |
 | `install-version-item` | [`xmcl-keystone-ui/src/components/StoreProjectInstallVersionDialog.vue#L224`](../xmcl-keystone-ui/src/components/StoreProjectInstallVersionDialog.vue#L224) |
@@ -312,7 +312,8 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `minecraft-friends-menu` | [`xmcl-keystone-ui/src/views/MeProfilePanel.vue#L222`](../xmcl-keystone-ui/src/views/MeProfilePanel.vue#L222) |
 | `minecraft-friends-menu-activator` | [`xmcl-keystone-ui/src/views/MeProfilePanel.vue#L187`](../xmcl-keystone-ui/src/views/MeProfilePanel.vue#L187) |
 | `minecraft-friends-outgoing-list` | [`xmcl-keystone-ui/src/views/AppMinecraftFriendsDialog.vue#L235`](../xmcl-keystone-ui/src/views/AppMinecraftFriendsDialog.vue#L235) |
-| `mod-item-change-version` | [`xmcl-keystone-ui/src/views/ModItem.vue#L88`](../xmcl-keystone-ui/src/views/ModItem.vue#L88) |
+| `mod-item-change-version` | [`xmcl-keystone-ui/src/views/ModItem.vue#L100`](../xmcl-keystone-ui/src/views/ModItem.vue#L100) |
+| `mod-item-locked` | [`xmcl-keystone-ui/src/views/ModItem.vue#L70`](../xmcl-keystone-ui/src/views/ModItem.vue#L70) |
 | `mod-item-update` | [`xmcl-keystone-ui/src/views/ModItem.vue#L40`](../xmcl-keystone-ui/src/views/ModItem.vue#L40) |
 | `mod-vendor-filter-all` | [`xmcl-keystone-ui/src/views/Mod.vue#L389`](../xmcl-keystone-ui/src/views/Mod.vue#L389) |
 | `mod-vendor-filter-group` | [`xmcl-keystone-ui/src/views/Mod.vue#L383`](../xmcl-keystone-ui/src/views/Mod.vue#L383) |

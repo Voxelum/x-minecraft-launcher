@@ -899,6 +899,10 @@ minecraftVersion:
   showAlpha: Toon Snapshot
   snapshot: Snapshot
 mod:
+  lockVersion: "Bloquear versión"
+  unlockVersion: "Desbloquear versión"
+  versionLockedTooltip: "A versión está bloqueada e omitirase nas actualizacións masivas"
+  lockedSkippedHint: "Omitíronse {count} mod(s) coa versión bloqueada"
   collapseAllGroups: Contraer todos os grupos
   acceptVersion: Accepteer {version}
   applyGroupRules: Pas opgeslagen groepsregels toe
@@ -977,6 +981,8 @@ modFilter:
   vendorLocalLabel: "Local"
   vendorModrinth: "Mostrar só mods de Modrinth"
 modInstall:
+  updateModLoader: "Actualizar tamén o Mod Loader"
+  updateModLoaderCustomVersion: "Omitido porque esta instancia usa unha versión personalizada"
   archived: '{name} is gearchiveerd. {name} ontvangt geen verdere updates tenzij de auteur besluit het project uit het archief te halen.'
   autoUpgrade:
     description: Je hebt de Minecraft-versie gewijzigd. Wil je compatibele mods automatisch updaten naar versies die overeenkomen met Minecraft {version}?
@@ -3659,3 +3665,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Actualizar versión de Minecraft"
+  title: "Comprobar compatibilidade coa versión MC obxectivo"
+  targetVersion: "Versión obxectivo de Minecraft"
+  check: "Comprobar"
+  checking: "Comprobando compatibilidade..."
+  includeDisabled: "Incluír elementos desactivados"
+  loaderAvailable: "{loader} {version} é compatible con {minecraft}"
+  loaderUnavailable: "{loader} aínda non está dispoñible para {minecraft}"
+  packCaveat: "A compatibilidade baséase nas versións declaradas en Modrinth / CurseForge. Algúns paquetes de recursos ou shaders sen etiqueta de versión menor poden seguir funcionando."
+  empty: "Ningún elemento coincide con este filtro."
+  hint: "Selecciona unha versión obxectivo de Minecraft e preme Comprobar para ver a compatibilidade."
+  applyVersion: "Aplicar á configuración de versión"
+  status:
+    all: "Todos"
+    compatible: "Compatible"
+    upgradable: "Actualización dispoñible"
+    incompatible: "Incompatible"
+    unknown: "Orixe descoñecida"

@@ -1035,6 +1035,10 @@ minecraftVersion:
   showAlpha: স্ন্যাপশট দেখান
   snapshot: স্ন্যাপশট (Snapshot)
 mod:
+  lockVersion: "সংস্করণ লক করুন"
+  unlockVersion: "সংস্করণ আনলক করুন"
+  versionLockedTooltip: "সংস্করণ লক করা আছে এবং একসাথে আপডেটের সময় বাদ দেওয়া হবে"
+  lockedSkippedHint: "{count}টি লক করা মড বাদ দেওয়া হয়েছে"
   collapseAllGroups: সব গ্রুপ গুটিয়ে নিন
   acceptVersion: '{version} গ্রহণ করুন'
   applyGroupRules: সংরক্ষিত গ্রুপিং নিয়ম প্রয়োগ করুন
@@ -1113,6 +1117,8 @@ modFilter:
   vendorLocalLabel: "স্থানীয়"
   vendorModrinth: "শুধুমাত্র Modrinth থেকে মড দেখান"
 modInstall:
+  updateModLoader: "Mod Loader-ও আপডেট করুন"
+  updateModLoaderCustomVersion: "এই ইনস্ট্যান্সটি কাস্টম সংস্করণ ব্যবহার করায় বাদ দেওয়া হয়েছে"
   archived: '{name} আর্কাইভ করা হয়েছে। লেখক প্রজেক্টটি পুনরায় আর্কাইভ মুক্ত না করা পর্যন্ত {name} আর কোনো আপডেট পাবে না।'
   autoUpgrade:
     description: আপনি Minecraft সংস্করণ পরিবর্তন করেছেন। আপনি কি সামঞ্জস্যপূর্ণ মডগুলো স্বয়ংক্রিয়ভাবে Minecraft {version} সংস্করণের সাথে মিলিয়ে আপডেট করতে চান?
@@ -3659,3 +3665,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Minecraft সংস্করণ আপগ্রেড"
+  title: "লক্ষ্য MC সংস্করণের সামঞ্জস্যতা যাচাই"
+  targetVersion: "লক্ষ্য Minecraft সংস্করণ"
+  check: "যাচাই করুন"
+  checking: "সামঞ্জস্যতা যাচাই হচ্ছে..."
+  includeDisabled: "নিষ্ক্রিয় আইটেম অন্তর্ভুক্ত করুন"
+  loaderAvailable: "{loader} {version} {minecraft} সমর্থন করে"
+  loaderUnavailable: "{loader} এখনো {minecraft}-এর জন্য উপলব্ধ নয়"
+  packCaveat: "সামঞ্জস্যতা Modrinth / CurseForge-এ উল্লিখিত গেম সংস্করণের উপর ভিত্তি করে। মাইনর সংস্করণ ট্যাগ ছাড়া কিছু রিসোর্স প্যাক বা শেডার তবুও কাজ করতে পারে।"
+  empty: "এই ফিল্টারে কোনো আইটেম মেলেনি।"
+  hint: "একটি লক্ষ্য Minecraft সংস্করণ নির্বাচন করুন এবং সামঞ্জস্যতা দেখতে যাচাই করুন-এ ক্লিক করুন।"
+  applyVersion: "সংস্করণ সেটিংসে প্রয়োগ করুন"
+  status:
+    all: "সব"
+    compatible: "সামঞ্জস্যপূর্ণ"
+    upgradable: "আপডেট উপলব্ধ"
+    incompatible: "অসামঞ্জস্যপূর্ণ"
+    unknown: "অজানা উৎস"
