@@ -13,18 +13,28 @@
       dot
       location="top end"
     >
-      <v-icon :class="iconClass" color="warning" :size="resolvedIconSize">priority_high</v-icon>
+      <AgentAvatar
+        :class="[iconClass, 'text-warning']"
+        variant="mono"
+        state="confirm"
+        :size="resolvedIconSize"
+      />
     </v-badge>
-    <v-progress-circular
+    <AgentAvatar
       v-else-if="agentRunningInBackground"
       data-testid="nav-agent-running"
-      :class="iconClass"
-      color="primary"
-      indeterminate
+      :class="[iconClass, 'text-primary']"
+      variant="mono"
+      state="working"
       :size="resolvedIconSize"
-      :width="2"
     />
-    <v-icon v-else :class="iconClass" :size="resolvedIconSize">smart_toy</v-icon>
+    <AgentAvatar
+      v-else
+      :class="iconClass"
+      variant="mono"
+      state="static"
+      :size="resolvedIconSize"
+    />
   </template>
   <v-badge
     v-else-if="item.id === 'settings'"
@@ -70,6 +80,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentAvatar from '@/components/AgentAvatar.vue'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
 import { type SidebarItemMeta } from '@/composables/sidebarItems'
 import { computed } from 'vue'

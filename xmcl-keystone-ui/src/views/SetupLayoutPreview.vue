@@ -86,7 +86,7 @@
                 <v-icon size="13">storefront</v-icon>
               </div>
               <div class="mini-nav-icon flex h-6 w-6 items-center justify-center rounded-lg">
-                <v-icon size="13">smart_toy</v-icon>
+                <AgentAvatar variant="mono" state="static" :size="13" />
               </div>
               <div class="my-0.5 h-px w-5 bg-white/10" />
 
@@ -217,6 +217,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentAvatar from '@/components/AgentAvatar.vue'
 import {
   LAYOUT_PRESETS,
   LAYOUT_PRESET_LIST,
