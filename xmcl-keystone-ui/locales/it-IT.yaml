@@ -1780,6 +1780,7 @@ server:
   exportSSHPrivateKeyPath: Percorso chiave privata SSH
   exportSSHRemotePath: Percorso del server remoto
   exportToFolder: Esportazione in cartella
+  exportToZip: "Esporta ZIP server"
   syncMods: "Sincronizza mod"
   filterVersion: Filtra la versione di Minecraft rispondente del server
   host: Host

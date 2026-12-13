@@ -1741,6 +1741,7 @@ server:
   exportSSHPrivateKeyPath: Pad naar SSH-privésleutel
   exportSSHRemotePath: Remote Server Pad
   exportToFolder: Exporteren Naar Map
+  exportToZip: "Server-ZIP exporteren"
   syncMods: "Mods synchroniseren"
   filterVersion: Filter server reageerde Minecraft versie
   host: Host

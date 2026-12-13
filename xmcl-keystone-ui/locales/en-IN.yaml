@@ -1944,6 +1944,7 @@ server:
   exportSSHPrivateKeyPath: SSH Private Key Path
   exportSSHRemotePath: Remote Server Path
   exportToFolder: Export To Folder
+  exportToZip: "Export Server Zip"
   syncMods: "Sync Mods"
   filterVersion: Filter server responded Minecraft version
   host: Host

@@ -1870,6 +1870,7 @@ server:
   exportSSHPrivateKeyPath: Ścieżka klucza prywatnego SSH
   exportSSHRemotePath: Ścieżka zdalnego serwera
   exportToFolder: Eksportuj do folderu
+  exportToZip: "Eksportuj ZIP serwera"
   syncMods: "Synchronizuj mody"
   filterVersion: Serwer filtrujący odpowiedział na wersję Minecraft
   host: Host

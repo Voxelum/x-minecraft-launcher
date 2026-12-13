@@ -1944,6 +1944,7 @@ server:
   exportSSHPrivateKeyPath: Đường dẫn khóa riêng SSH
   exportSSHRemotePath: Đường dẫn máy chủ từ xa
   exportToFolder: Xuất vào thư mục
+  exportToZip: "Xuất ZIP máy chủ"
   syncMods: "Đồng bộ mod"
   filterVersion: Lọc phiên bản Minecraft máy chủ phản hồi
   host: Địa chỉ host

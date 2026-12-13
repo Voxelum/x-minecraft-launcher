@@ -1944,6 +1944,7 @@ server:
   exportSSHPrivateKeyPath: SSH தனியார் விசை பாதை
   exportSSHRemotePath: தொலைதூர சேவையக பாதை
   exportToFolder: கோப்புறைக்கு ஏற்றுமதி செய்
+  exportToZip: "சேவையக ZIP ஏற்றுமதி"
   syncMods: "மோட்களை ஒத்திசை"
   filterVersion: பதிலளித்த Minecraft பதிப்பை வடிகட்டவும்
   host: ஹோஸ்ட்

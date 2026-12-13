@@ -1942,6 +1942,7 @@ server:
   exportSSHPrivateKeyPath: مسار مفتاح SSH الخاص
   exportSSHRemotePath: مسار السيرفر البعيد
   exportToFolder: تصدير إلى مجلد
+  exportToZip: "تصدير ملف ZIP للسيرفر"
   syncMods: "مزامنة المودات"
   filterVersion: تصفية حسب إصدار ماينكرافت المستجاب من السيرفر
   host: المضيف (Host)

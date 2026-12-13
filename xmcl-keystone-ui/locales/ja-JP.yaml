@@ -1826,6 +1826,7 @@ server:
   exportSSHPrivateKeyPath: SSH秘密鍵のパス
   exportSSHRemotePath: リモートサーバーパス
   exportToFolder: フォルダーにエクスポートします
+  exportToZip: "サーバーZIPをエクスポート"
   syncMods: "MODを同期"
   filterVersion: 対応したMinecraftバージョンのサーバーをフィルターします
   host: ホスト

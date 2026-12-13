@@ -940,6 +940,7 @@ modpack:
   emitModrinthStrictDescription: Разрешены только URL-адреса из 4 доменов, перечисленных в документе Modrinth
   export: Экспортировать как сборку модов
   exportDirectory: Экспортный каталог
+  autoSelectServerCompatible: "Автовыбор файлов, совместимых с сервером"
   exportDirectoryDescription: Modpack будет экспортирован в папку загрузки по умолчанию
   includeAssets: Включить ресурсы
   includes: Файлы для включения
@@ -1411,6 +1412,7 @@ server:
   exportSSHPrivateKeyPath: SSH Private Key Path
   exportSSHRemotePath: Удаленный путь сервера
   exportToFolder: Экспорт в папку
+  exportToZip: "Экспорт ZIP сервера"
   syncMods: "Синхронизировать моды"
   filterVersion: Фильтр сервер ответил Minecraft версия
   host: Хост

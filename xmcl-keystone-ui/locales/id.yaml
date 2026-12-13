@@ -1944,6 +1944,7 @@ server:
   exportSSHPrivateKeyPath: Jalur Kunci Privat SSH
   exportSSHRemotePath: Jalur Server Jarak Jauh
   exportToFolder: Ekspor Ke Folder
+  exportToZip: "Ekspor ZIP Server"
   syncMods: "Sinkronkan Mod"
   filterVersion: Filter versi Minecraft yang direspons server
   host: Host

@@ -245,6 +245,16 @@
       <v-btn
         color="primary"
         variant="tonal"
+        prepend-icon="folder_zip"
+        :disabled="!standaloneServerFiles.length"
+        :loading="exportingServerZip"
+        @click="exportServerToZip"
+      >
+        {{ t('server.exportToZip') }}
+      </v-btn>
+      <v-btn
+        color="primary"
+        variant="tonal"
         prepend-icon="folder"
         :disabled="!standaloneServerFiles.length"
         :loading="exportingServerFolder"
@@ -499,6 +509,13 @@ function getDefaultClientFiles(files: InstanceFile[]) {
 function autoSelectServerCompatible() {
   const defaultFiles = getDefaultClientFiles(cache.files)
   cache.selected = defaultFiles.filter((filePath) => {
+    if (
+      filePath.startsWith('resourcepacks/') ||
+      filePath.startsWith('shaderpacks/') ||
+      filePath.startsWith('theme')
+    ) {
+      return false
+    }
     const env = environments.value[filePath]
     if (env?.server === 'unsupported') return false
     return true
@@ -689,6 +706,43 @@ const standaloneServerFiles = computed(() =>
     environments.value,
   ),
 )
+
+const { refresh: exportServerToZip, refreshing: exportingServerZip } = useRefreshable(async () => {
+  await flushSave()
+  try {
+    const result = await exportModpack({
+      instancePath: instance.value.path,
+      gameVersion: instance.value.runtime.minecraft || versionId.value || '',
+      name: instance.value.name,
+      files: getExportFiles(),
+      author: instance.value.author,
+      version: modpackMetadata.modpackVersion,
+      destinationDirectory: modpackMetadata.exportDirectory,
+      emitOffline: false,
+      emitCurseforge: false,
+      emitServerPack: true,
+      emitModrinth: false,
+      emitPackwiz: false,
+      strictModeInModrinth: false,
+    })
+    const destination = result?.curseforgeServer || ''
+    if (destination) {
+      exportedDestinationPath.value = destination
+      showItemInDirectory(destination)
+    }
+    notify({
+      level: 'success',
+      title: t('modpack.exportSuccess'),
+    })
+  } catch (e: any) {
+    console.error(e)
+    notify({
+      level: 'error',
+      title: t('modpack.exportFailed'),
+      body: e?.message || String(e),
+    })
+  }
+})
 
 const { refresh: exportServerToFolder, refreshing: exportingServerFolder } = useRefreshable(async () => {
   await flushSave()

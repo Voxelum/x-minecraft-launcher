@@ -1743,6 +1743,7 @@ server:
   exportSSHPrivateKeyPath: SSH PRIVAT KEY PATH
   exportSSHRemotePath: REMOTE SERVR PATH
   exportToFolder: EXPORT TO FOLDR
+  exportToZip: "Export Servr Zip"
   syncMods: "Sync Modz"
   filterVersion: FILTR SERVR RESPONDED MINECWAFT VERSHUN
   host: HOST

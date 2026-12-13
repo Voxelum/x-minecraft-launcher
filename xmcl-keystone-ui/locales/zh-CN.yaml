@@ -2010,6 +2010,7 @@ server:
   exportSSHPrivateKeyPath: SSH私钥路径
   exportSSHRemotePath: 远程服务器路径
   exportToFolder: 导出到文件夹
+  exportToZip: "导出服务端压缩包"
   syncMods: "同步模组"
   filterVersion: 筛选服务器相应的 Minecraft 版本
   host: 服务器地址

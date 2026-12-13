@@ -591,6 +591,7 @@ export class ModpackService extends AbstractService implements IModpackService {
       gameVersion,
       author,
       emitCurseforge,
+      emitServerPack,
       emitModrinth,
       emitOffline,
       emitPackwiz,
@@ -602,7 +603,7 @@ export class ModpackService extends AbstractService implements IModpackService {
       return {}
     }
 
-    if (!emitCurseforge && !emitModrinth && !emitOffline && !emitPackwiz) {
+    if (!emitCurseforge && !emitServerPack && !emitModrinth && !emitOffline && !emitPackwiz) {
       return {}
     }
 
@@ -651,7 +652,8 @@ export class ModpackService extends AbstractService implements IModpackService {
     const curseforgeZipPath = emitCurseforge
       ? join(parentDir, `${sanitizedName}-${sanitizedVersion}.zip`)
       : ''
-    const hasCurseforgeServerPack = !!emitCurseforge && files.some(isServerOnlyExportFile)
+    const hasCurseforgeServerPack =
+      !!emitServerPack || (!!emitCurseforge && files.some(isServerOnlyExportFile))
     const curseforgeServerZip = hasCurseforgeServerPack ? new ZipFile() : undefined
     const curseforgeServerZipPath = hasCurseforgeServerPack
       ? join(parentDir, `${sanitizedName}-server-${sanitizedVersion}.zip`)

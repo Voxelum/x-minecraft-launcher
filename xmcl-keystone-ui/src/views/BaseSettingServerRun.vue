@@ -669,7 +669,7 @@ const initialized = ref(false)
 async function init() {
   const currentPath = path.value
   if (lastPath === currentPath) {
-    serverModsLocked.value = serverModsDetected.value
+    serverModsLocked.value = !instance.value.serverConfig?.mods && serverModsDetected.value
     return
   }
   initialized.value = false

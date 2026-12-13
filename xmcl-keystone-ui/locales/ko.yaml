@@ -1734,6 +1734,7 @@ server:
   exportSSHPrivateKeyPath: SSH 개인 키 경로
   exportSSHRemotePath: 원격 서버 경로
   exportToFolder: 폴더로 내보내기
+  exportToZip: "서버 ZIP 내보내기"
   syncMods: "모드 동기화"
   filterVersion: 서버가 응답한 마인크래프트 버전 필터
   host: 호스트

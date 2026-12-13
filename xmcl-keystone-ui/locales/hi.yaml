@@ -1944,6 +1944,7 @@ server:
   exportSSHPrivateKeyPath: SSH निजी कुंजी पथ
   exportSSHRemotePath: रिमोट सर्वर पाथ
   exportToFolder: फ़ोल्डर में निर्यात करें
+  exportToZip: "सर्वर ZIP एक्सपोर्ट करें"
   syncMods: "मॉड्स सिंक करें"
   filterVersion: सर्वर द्वारा रिपोर्ट किए गए Minecraft संस्करण को फ़िल्टर करें
   host: होस्ट

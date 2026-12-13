@@ -1741,6 +1741,7 @@ server:
   exportSSHPrivateKeyPath: SSH жеке кілт жолы
   exportSSHRemotePath: Қашықтағы сервер жолы
   exportToFolder: Қалтаға экспорттау
+  exportToZip: "Сервер ZIP экспорттау"
   syncMods: "Модтарды синхрондау"
   filterVersion: Серверден жауап берген Minecraft нұсқасын сүзгілеу
   host: Хост

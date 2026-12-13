@@ -1743,6 +1743,7 @@ server:
   exportSSHPrivateKeyPath: SSH Özel Anahtar Yolu
   exportSSHRemotePath: Uzak Sunucu Yolu
   exportToFolder: Klasöre Dışa Aktar
+  exportToZip: "Sunucu ZIP Dışa Aktar"
   syncMods: "Modları Eşitle"
   filterVersion: Sunucunun yanıt verdiği Minecraft sürümünü filtrele
   host: Ana Bilgisayar

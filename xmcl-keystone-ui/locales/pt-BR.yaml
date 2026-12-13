@@ -1756,6 +1756,7 @@ server:
   exportSSHPrivateKeyPath: Caminho da Chave Privada SSH
   exportSSHRemotePath: Caminho do servidor remoto
   exportToFolder: Exportar para a pasta
+  exportToZip: "Exportar ZIP do servidor"
   syncMods: "Sincronizar mods"
   filterVersion: Filtrar versão do Minecraft respondida pelo servidor
   host: Host

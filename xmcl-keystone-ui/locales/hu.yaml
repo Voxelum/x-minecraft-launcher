@@ -1786,6 +1786,7 @@ server:
   exportSSHPrivateKeyPath: SSH privát kulcs elérési útja
   exportSSHRemotePath: Távoli kiszolgáló elérési útja
   exportToFolder: Exportálás a mappába
+  exportToZip: "Szerver ZIP exportálása"
   syncMods: "Modok szinkronizálása"
   filterVersion: Szűrő szerver válaszolt Minecraft verzió
   host: Kiszolgáló

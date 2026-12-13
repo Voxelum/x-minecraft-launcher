@@ -1944,6 +1944,7 @@ server:
   exportSSHPrivateKeyPath: SSH প্রাইভেট কী পাথ
   exportSSHRemotePath: রিমোট সার্ভার পাথ
   exportToFolder: ফোল্ডারে এক্সপোর্ট করুন
+  exportToZip: "সার্ভার ZIP এক্সপোর্ট করুন"
   syncMods: "মড সিঙ্ক করুন"
   filterVersion: সার্ভারের প্রতিক্রিয়া জানানো মাইনক্রাফট সংস্করণ ফিল্টার করুন
   host: হোস্ট

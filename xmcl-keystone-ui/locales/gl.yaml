@@ -1743,6 +1743,7 @@ server:
   exportSSHPrivateKeyPath: Ruta da chave privada SSH
   exportSSHRemotePath: Remote Server Pad
   exportToFolder: Exporteer Naar Map
+  exportToZip: "Exportar ZIP do servidor"
   syncMods: "Sincronizar mods"
   filterVersion: Filter server reageerde Minecraft-versie
   host: Host

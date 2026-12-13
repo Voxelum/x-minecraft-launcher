@@ -1876,6 +1876,7 @@ server:
   exportSSHPrivateKeyPath: SSH私鑰路径
   exportSSHRemotePath: 遠端伺服器路径
   exportToFolder: 匯出到檔案夹
+  exportToZip: "匯出伺服器壓縮檔"
   syncMods: "同步模組"
   filterVersion: 筛选伺服器相应的 Minecraft 版本
   host: 伺服器地址

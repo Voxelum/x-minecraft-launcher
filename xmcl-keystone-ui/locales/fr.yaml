@@ -1839,6 +1839,7 @@ server:
   exportSSHPrivateKeyPath: Chemin de la clé privée SSH
   exportSSHRemotePath: Chemin de serveur distant
   exportToFolder: Exporter vers le dossier
+  exportToZip: "Exporter le ZIP serveur"
   syncMods: "Synchroniser les mods"
   filterVersion: Le serveur de filtrage a répondu à la version de Minecraft
   host: Héberger

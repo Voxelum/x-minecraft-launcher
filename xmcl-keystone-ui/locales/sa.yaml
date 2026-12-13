@@ -1942,6 +1942,7 @@ server:
   exportSSHPrivateKeyPath: SSH निजकुञ्चिकायाः मार्गः
   exportSSHRemotePath: दूरस्थसेवाप्रदातापथः
   exportToFolder: कोशे निर्यातयतु
+  exportToZip: "सर्वर-ZIP निर्यातयतु"
   syncMods: "मोड्-समन्वयः"
   filterVersion: सेवाप्रदातासंस्करणाणि शोधयतु
   host: यजमानः (Host)

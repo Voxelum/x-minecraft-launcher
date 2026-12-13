@@ -1819,6 +1819,7 @@ server:
   exportSSHPrivateKeyPath: Pfad zum privaten SSH-Schlüssel
   exportSSHRemotePath: Remote -Serverpfad
   exportToFolder: In Ordner exportieren
+  exportToZip: "Server-ZIP exportieren"
   syncMods: "Mods synchronisieren"
   filterVersion: Filter-Server reagiert auf Minecraft-Version
   host: Gastgeber

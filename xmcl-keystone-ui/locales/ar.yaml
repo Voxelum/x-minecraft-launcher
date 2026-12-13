@@ -1760,6 +1760,7 @@ server:
   exportSSHPrivateKeyPath: مسار مفتاح SSH الخاص
   exportSSHRemotePath: مسار الخادم البعيد
   exportToFolder: تصدير إلى مجلد
+  exportToZip: "تصدير ملف ZIP للخادم"
   syncMods: "مزامنة المودات"
   filterVersion: استجاب خادم التصفية لإصدار Minecraft
   host: يستضيف
