@@ -193,6 +193,7 @@ const props = defineProps<{
   droppable?: boolean
   indent?: boolean
   indentColor?: string
+  tooltipSuffix?: string
   install?: (p: ProjectEntry) => Promise<void>
   getContextMenuItems?: () => ContextMenuItem[]
 }>()
@@ -325,13 +326,14 @@ watch(
 )
 const { t } = useI18n()
 
-const tooltip = computed(() =>
-  props.hasUpdate
+const tooltip = computed(() => {
+  const base = props.hasUpdate
     ? t('mod.hasUpdate')
     : (typeof descriptionTextOrObject.value === 'string'
         ? descriptionTextOrObject.value.trim()
-        : descriptionTextOrObject.value?.text) || props.item.title.trim(),
-)
+        : descriptionTextOrObject.value?.text) || props.item.title.trim()
+  return props.tooltipSuffix ? `${base} (${props.tooltipSuffix})` : base
+})
 const onSettingClick = (event: MouseEvent) => {
   const button = event.target as any // Get the button element
   const rect = button.getBoundingClientRect() // Get the position of the button

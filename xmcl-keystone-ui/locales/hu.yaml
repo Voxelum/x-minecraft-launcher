@@ -1008,6 +1008,13 @@ modFilter:
   hasUpdateOnly: Csak a Show -nak van frissítése
   incompatibleOnly: Csak az összeegyeztethetetlen vagy hiányzó függőségek hiányzó modokat mutatnak
   unusedOnly: Csak a fel nem használt könyvtárak modokat mutatják be
+  vendor: "Forrás"
+  vendorCurseforge: "Csak a CurseForge modok megjelenítése"
+  vendorCurseforgeOnly: "Csak a kizárólag CurseForge-ról származó modok megjelenítése (nincs a Modrinthen)"
+  vendorCurseforgeOnlyLabel: "Csak CurseForge"
+  vendorLocal: "Csak helyi vagy ismeretlen forrású modok megjelenítése"
+  vendorLocalLabel: "Helyi"
+  vendorModrinth: "Csak a Modrinth modok megjelenítése"
 modInstall:
   updateModLoader: "Mod Loader frissítése is"
   updateModLoaderCustomVersion: "Kihagyva, mert ez a példány egyéni verziót használ"

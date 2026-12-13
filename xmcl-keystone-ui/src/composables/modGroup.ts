@@ -265,16 +265,25 @@ export function useModGroups<T extends GroupableProjectFile = ModFile>(
       (item) => !("projects" in item)
     ) as ProjectEntry<T>[];
 
-    // Pinned groups sort first, then alphabetically by name (with numeric sorting)
-    groups.sort((a, b) => {
-      if (!!a.pinned !== !!b.pinned) {
-        return a.pinned ? -1 : 1;
+    // Pinned groups always stay at the top; within pinned/unpinned, follow user sort
+    const pinnedGroups = groups.filter((g) => g.pinned);
+    const unpinnedGroups = groups.filter((g) => !g.pinned);
+    const sortGroupList = (list: ProjectGroup<T>[]) => {
+      if (sortBy.value.startsWith("time") || sortBy.value.startsWith("alpha")) {
+        sortFunc(sortBy.value as any, list);
+      } else {
+        list.sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, {
+            numeric: true,
+            sensitivity: "base",
+          })
+        );
       }
-      return a.name.localeCompare(b.name, undefined, {
-        numeric: true,
-        sensitivity: "base",
-      });
-    });
+    };
+    sortGroupList(pinnedGroups);
+    sortGroupList(unpinnedGroups);
+    groups.length = 0;
+    groups.push(...pinnedGroups, ...unpinnedGroups);
 
     // Apply user-selected sorting to individual items
     sortFunc(sortBy.value as any, individuals);

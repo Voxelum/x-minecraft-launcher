@@ -1004,6 +1004,13 @@ modFilter:
   hasUpdateOnly: Solo lo spettacolo ha mod di aggiornamento
   incompatibleOnly: Mostra solo mod incompatibili
   unusedOnly: Mostra solo mod biblioteche inutilizzate
+  vendor: "Origine"
+  vendorCurseforge: "Mostra solo mod da CurseForge"
+  vendorCurseforgeOnly: "Mostra solo mod esclusivamente da CurseForge (non su Modrinth)"
+  vendorCurseforgeOnlyLabel: "Solo CurseForge"
+  vendorLocal: "Mostra solo mod locali o di origine sconosciuta"
+  vendorLocalLabel: "Locale"
+  vendorModrinth: "Mostra solo mod da Modrinth"
 modInstall:
   updateModLoader: "Aggiorna anche il Mod Loader"
   updateModLoaderCustomVersion: "Saltato perché questa istanza usa una versione personalizzata"

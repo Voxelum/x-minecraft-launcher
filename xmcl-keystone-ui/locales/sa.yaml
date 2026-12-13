@@ -1109,6 +1109,13 @@ modFilter:
   hasUpdateOnly: केवलम् नवीकरणयुक्तान् मोड्स दर्शयतु
   incompatibleOnly: केवलम् असुसङ्गतान् मोड्स दर्शयतु
   unusedOnly: केवलम् अप्रयुक्तान् ग्रन्थालयान् दर्शयतु
+  vendor: "स्रोत"
+  vendorCurseforge: "केवलं CurseForge मोड्-सञ्चिकाः दर्शयतु"
+  vendorCurseforgeOnly: "केवलं CurseForge मोड्-सञ्चिकाः दर्शयतु (Modrinth मध्ये नास्ति)"
+  vendorCurseforgeOnlyLabel: "केवलं CurseForge"
+  vendorLocal: "केवलं स्थानीयम् अज्ञातस्रोतं वा मोड् दर्शयतु"
+  vendorLocalLabel: "स्थानीयम्"
+  vendorModrinth: "केवलं Modrinth मोड्-सञ्चिकाः दर्शयतु"
 modInstall:
   updateModLoader: "Mod Loader अपि अद्यतनं करोतु"
   updateModLoaderCustomVersion: "स्वकीयसंस्करणस्य उपयोगकारणात् त्यक्तम्"

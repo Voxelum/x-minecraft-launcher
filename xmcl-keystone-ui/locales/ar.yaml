@@ -985,6 +985,13 @@ modFilter:
   hasUpdateOnly: عرض التعديلات مع التحديثات فقط
   incompatibleOnly: إظهار فقط التبعيات غير المتوافقة أو المفقودة التي تفتقد التعديلات
   unusedOnly: إظهار تعديلات المكتبات غير المستخدمة فقط
+  vendor: "المصدر"
+  vendorCurseforge: "إظهار المودات من CurseForge فقط"
+  vendorCurseforgeOnly: "إظهار المودات من CurseForge فقط (غير موجودة على Modrinth)"
+  vendorCurseforgeOnlyLabel: "CurseForge فقط"
+  vendorLocal: "إظهار المودات المحلية أو مجهولة المصدر فقط"
+  vendorLocalLabel: "محلي"
+  vendorModrinth: "إظهار المودات من Modrinth فقط"
 modInstall:
   updateModLoader: "تحديث Mod Loader أيضاً"
   updateModLoaderCustomVersion: "تم التخطي لأن هذه النسخة تستخدم إصداراً مخصصاً"

@@ -9,6 +9,7 @@
     :checked="checked"
     :height="itemHeight"
     :draggable="draggable"
+    :tooltip-suffix="formattedDateFull || undefined"
     no-duplicate
     :get-context-menu-items="getContextMenuItems"
     :install="install"
@@ -140,6 +141,7 @@ import { InstanceModsServiceKey } from '@xmcl/runtime-api'
 import ModLabels from './ModLabels.vue'
 import { ContextMenuItem, useContextMenu } from '@/composables/contextMenu'
 import { basename } from '@/util/basename'
+import { getLocalDateString } from '@/util/date'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 
 const props = defineProps<{
@@ -152,6 +154,7 @@ const props = defineProps<{
   upgrading?: boolean
   canChangeVersion?: boolean
   dense?: boolean
+  showDate?: boolean
   indent?: boolean
   indentColor?: string
   draggable?: boolean
@@ -192,6 +195,14 @@ function onDrop(data: any) {
 const isInstalled = computed(() => (props.item.installed?.length ?? 0) > 0)
 const hasDuplicate = computed(() => (props.item.installed?.length ?? 0) > 1)
 const isEnabled = computed(() => props.item.installed?.[0]?.enabled ?? false)
+const installedMtime = computed(() => {
+  const mtime = props.item.installed?.[0]?.mtime
+  return typeof mtime === 'number' && Number.isFinite(mtime) && mtime > 0 ? mtime : undefined
+})
+const formattedDateFull = computed(() => {
+  if (!props.showDate || !installedMtime.value) return ''
+  return getLocalDateString(installedMtime.value, { dateStyle: 'medium', timeStyle: 'short' })
+})
 
 const isToggling = ref(false)
 const onToggle = async (val: any) => {

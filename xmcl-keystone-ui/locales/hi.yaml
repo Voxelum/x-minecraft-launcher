@@ -1109,6 +1109,13 @@ modFilter:
   hasUpdateOnly: केवल अपडेट वाले मॉड दिखाएं
   incompatibleOnly: केवल असंगत या गायब निर्भरता वाले मॉड दिखाएं
   unusedOnly: केवल अप्रयुक्त लाइब्रेरी मॉड दिखाएं
+  vendor: "स्रोत"
+  vendorCurseforge: "केवल CurseForge से मॉड दिखाएँ"
+  vendorCurseforgeOnly: "केवल CurseForge से आने वाले मॉड दिखाएँ (Modrinth पर नहीं)"
+  vendorCurseforgeOnlyLabel: "केवल CurseForge"
+  vendorLocal: "केवल स्थानीय या अज्ञात स्रोत वाले मॉड दिखाएँ"
+  vendorLocalLabel: "स्थानीय"
+  vendorModrinth: "केवल Modrinth से मॉड दिखाएँ"
 modInstall:
   updateModLoader: "Mod Loader भी अपडेट करें"
   updateModLoaderCustomVersion: "छोड़ा गया क्योंकि यह इंस्टेंस कस्टम संस्करण उपयोग करता है"

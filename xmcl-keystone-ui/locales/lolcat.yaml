@@ -973,6 +973,13 @@ modFilter:
   hasUpdateOnly: ONLY SHOW MODZ WITH UPDATS
   incompatibleOnly: ONLY SHOW INCOMPATIBLE OR MISSING DEPENDENCIEZ MISSING MODZ
   unusedOnly: ONLY SHOW UNUSED LIBRAWRIES MODZ
+  vendor: "Sorce"
+  vendorCurseforge: "ONLY SHOW MODZ FRUM CURSEFORGE"
+  vendorCurseforgeOnly: "ONLY SHOW CURSEFORGE-ONLY MODZ (NOT ON MODRINTH)"
+  vendorCurseforgeOnlyLabel: "CurseForge Only"
+  vendorLocal: "ONLY SHOW LOKAL OR MYSTRY MODZ"
+  vendorLocalLabel: "Lokal"
+  vendorModrinth: "ONLY SHOW MODZ FRUM MODRINTH"
 modInstall:
   updateModLoader: "Also update Mod Loadr"
   updateModLoaderCustomVersion: "Skippd cuz dis instance uses custom vershun"

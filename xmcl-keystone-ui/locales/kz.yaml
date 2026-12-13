@@ -973,6 +973,13 @@ modFilter:
   hasUpdateOnly: Тек жаңартуы бар модтарды көрсету
   incompatibleOnly: Тек үйлесімсіз немесе жетіспейтін тәуелділіктері бар модтарды көрсету
   unusedOnly: Тек қолданылмаған кітапхана модтарын көрсету
+  vendor: "Дереккөз"
+  vendorCurseforge: "Тек CurseForge модтарын көрсету"
+  vendorCurseforgeOnly: "Тек CurseForge-та ғана бар модтарды көрсету (Modrinth-те жоқ)"
+  vendorCurseforgeOnlyLabel: "Тек CurseForge"
+  vendorLocal: "Тек жергілікті немесе белгісіз дереккөзді модтарды көрсету"
+  vendorLocalLabel: "Жергілікті"
+  vendorModrinth: "Тек Modrinth модтарын көрсету"
 modInstall:
   updateModLoader: "Mod Loader-ді де жаңарту"
   updateModLoaderCustomVersion: "Пайдаланушы нұсқасы қолданылғандықтан өткізіп жіберілді"

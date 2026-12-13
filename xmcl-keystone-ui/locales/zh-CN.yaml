@@ -1137,6 +1137,13 @@ modFilter:
   hasUpdateOnly: 只有Show具有更新的mods
   incompatibleOnly: 仅显示不兼容或缺少依赖的 Mods
   unusedOnly: 仅显示未使用的库mods
+  vendor: "来源"
+  vendorCurseforge: "仅显示来自 CurseForge 的模组"
+  vendorCurseforgeOnly: "仅显示只来自 CurseForge 的模组（不含 Modrinth）"
+  vendorCurseforgeOnlyLabel: "仅 CurseForge"
+  vendorLocal: "仅显示本地或未知来源的模组"
+  vendorLocalLabel: "本地"
+  vendorModrinth: "仅显示来自 Modrinth 的模组"
 modInstall:
   updateModLoader: "同时更新 Mod Loader"
   updateModLoaderCustomVersion: "当前实例使用自定义版本，已跳过自动更新"

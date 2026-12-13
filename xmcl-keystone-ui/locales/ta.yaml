@@ -1109,6 +1109,13 @@ modFilter:
   hasUpdateOnly: புதுப்பிப்புகளைக் கொண்ட மாட்களை மட்டும் காட்டு
   incompatibleOnly: இணக்கமற்ற அல்லது சார்புகள் விடுபட்ட மாட்களை மட்டும் காட்டு
   unusedOnly: பயன்படுத்தப்படாத லைப்ரரி மாட்களை மட்டும் காட்டு
+  vendor: "மூலம்"
+  vendorCurseforge: "CurseForge மோட்களை மட்டும் காட்டு"
+  vendorCurseforgeOnly: "CurseForge-இல் மட்டுமே உள்ள மோட்களை காட்டு (Modrinth-இல் இல்லை)"
+  vendorCurseforgeOnlyLabel: "CurseForge மட்டும்"
+  vendorLocal: "உள்ளூர் அல்லது அறியப்படாத மூல மோட்களை மட்டும் காட்டு"
+  vendorLocalLabel: "உள்ளூர்"
+  vendorModrinth: "Modrinth மோட்களை மட்டும் காட்டு"
 modInstall:
   updateModLoader: "Mod Loader-ஐயும் புதுப்பி"
   updateModLoaderCustomVersion: "தனிப்பயன் பதிப்பைப் பயன்படுத்துவதால் தவிர்க்கப்பட்டது"

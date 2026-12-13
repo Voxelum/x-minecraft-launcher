@@ -973,6 +973,13 @@ modFilter:
   hasUpdateOnly: Sadece güncellemesi olan modları göster
   incompatibleOnly: Sadece uyumsuz veya eksik bağımlılıkları olan modları göster
   unusedOnly: Sadece kullanılmayan kütüphane modlarını göster
+  vendor: "Kaynak"
+  vendorCurseforge: "Yalnızca CurseForge modlarını göster"
+  vendorCurseforgeOnly: "Yalnızca CurseForge kaynaklı modları göster (Modrinth üzerinde yok)"
+  vendorCurseforgeOnlyLabel: "Yalnızca CurseForge"
+  vendorLocal: "Yalnızca yerel veya kaynağı bilinmeyen modları göster"
+  vendorLocalLabel: "Yerel"
+  vendorModrinth: "Yalnızca Modrinth modlarını göster"
 modInstall:
   updateModLoader: "Mod Loader'ı da güncelle"
   updateModLoaderCustomVersion: "Bu örnek özel bir sürüm kullandığı için atlandı"

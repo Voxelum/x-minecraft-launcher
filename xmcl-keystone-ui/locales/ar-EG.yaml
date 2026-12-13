@@ -1109,6 +1109,13 @@ modFilter:
   hasUpdateOnly: عرض المودات اللي ليها تحديثات بس
   incompatibleOnly: عرض المودات غير المتوافقة أو اللي ناقصها متطلبات بس
   unusedOnly: عرض مكتبات المودات غير المستخدمة بس
+  vendor: "المصدر"
+  vendorCurseforge: "اعرض المودات اللي من CurseForge بس"
+  vendorCurseforgeOnly: "اعرض المودات اللي من CurseForge بس (مش موجودة على Modrinth)"
+  vendorCurseforgeOnlyLabel: "CurseForge بس"
+  vendorLocal: "اعرض المودات المحلية أو اللي مصدرها مش معروف بس"
+  vendorLocalLabel: "محلي"
+  vendorModrinth: "اعرض المودات اللي من Modrinth بس"
 modInstall:
   updateModLoader: "تحديث Mod Loader أيضاً"
   updateModLoaderCustomVersion: "تم التخطي لأن هذه النسخة تستخدم إصداراً مخصصاً"

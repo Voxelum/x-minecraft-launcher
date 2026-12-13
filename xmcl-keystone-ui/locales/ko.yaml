@@ -964,6 +964,13 @@ modFilter:
   hasUpdateOnly: 업데이트가 있는 모드만 표시
   incompatibleOnly: 호환 불가/의존성 누락 모드만 표시
   unusedOnly: 사용되지 않는 라이브러리 모드만 표시
+  vendor: "출처"
+  vendorCurseforge: "CurseForge 모드만 표시"
+  vendorCurseforgeOnly: "CurseForge에만 있는 모드만 표시 (Modrinth 제외)"
+  vendorCurseforgeOnlyLabel: "CurseForge 전용"
+  vendorLocal: "로컬 또는 출처 불명 모드만 표시"
+  vendorLocalLabel: "로컬"
+  vendorModrinth: "Modrinth 모드만 표시"
 modInstall:
   updateModLoader: "모드 로더도 함께 업데이트"
   updateModLoaderCustomVersion: "사용자 지정 버전을 사용 중이므로 건너뜁니다"

@@ -1145,6 +1145,13 @@ modFilter:
   hasUpdateOnly: Only show mods with updates
   incompatibleOnly: Only show incompatible or missing dependencies missing mods
   unusedOnly: Only show unused libraries mods
+  vendor: "Source"
+  vendorCurseforge: "Only show mods from CurseForge"
+  vendorCurseforgeOnly: "Only show mods exclusively from CurseForge (not on Modrinth)"
+  vendorCurseforgeOnlyLabel: "CurseForge Only"
+  vendorLocal: "Only show local or unknown-source mods"
+  vendorLocalLabel: "Local"
+  vendorModrinth: "Only show mods from Modrinth"
 modInstall:
   updateModLoader: "Also update Mod Loader"
   updateModLoaderCustomVersion: "Skipped because this instance uses a custom version"

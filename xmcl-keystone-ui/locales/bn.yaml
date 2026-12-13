@@ -1109,6 +1109,13 @@ modFilter:
   hasUpdateOnly: শুধুমাত্র আপডেট থাকা মডগুলো দেখান
   incompatibleOnly: শুধুমাত্র অসঙ্গতিপূর্ণ বা বাদ পড়া ডিপেন্ডেন্সি মডগুলো দেখান
   unusedOnly: শুধুমাত্র অব্যবহৃত লাইব্রেরি মডগুলো দেখান
+  vendor: "উৎস"
+  vendorCurseforge: "শুধুমাত্র CurseForge থেকে মড দেখান"
+  vendorCurseforgeOnly: "শুধুমাত্র CurseForge থেকে মড দেখান (Modrinth-এ নেই)"
+  vendorCurseforgeOnlyLabel: "শুধু CurseForge"
+  vendorLocal: "শুধুমাত্র স্থানীয় বা অজানা উৎসের মড দেখান"
+  vendorLocalLabel: "স্থানীয়"
+  vendorModrinth: "শুধুমাত্র Modrinth থেকে মড দেখান"
 modInstall:
   updateModLoader: "Mod Loader-ও আপডেট করুন"
   updateModLoaderCustomVersion: "এই ইনস্ট্যান্সটি কাস্টম সংস্করণ ব্যবহার করায় বাদ দেওয়া হয়েছে"

@@ -1109,6 +1109,13 @@ modFilter:
   hasUpdateOnly: Hanya tunjukkan mod dengan pembaruan
   incompatibleOnly: Hanya tunjukkan mod yang tidak kompatibel atau kehilangan dependensi
   unusedOnly: Hanya tunjukkan mod pustaka yang tidak digunakan
+  vendor: "Sumber"
+  vendorCurseforge: "Hanya tampilkan mod dari CurseForge"
+  vendorCurseforgeOnly: "Hanya tampilkan mod yang hanya dari CurseForge (tidak ada di Modrinth)"
+  vendorCurseforgeOnlyLabel: "Hanya CurseForge"
+  vendorLocal: "Hanya tampilkan mod lokal atau sumber tidak dikenal"
+  vendorLocalLabel: "Lokal"
+  vendorModrinth: "Hanya tampilkan mod dari Modrinth"
 modInstall:
   updateModLoader: "Perbarui juga Mod Loader"
   updateModLoaderCustomVersion: "Dilewati karena instans ini menggunakan versi kustom"
