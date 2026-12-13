@@ -1183,6 +1183,7 @@ modpack:
   modpackVersionHint: صيغة الإصدار الدلالي (مثل 1.0.0). استخدم + لزيادة الترقيع أو الإصدار الفرعي
   modrinthProject: مشروع Modrinth
   selectDefaultFiles: تحديد الملفات الافتراضية
+  autoSelectServerCompatible: "تحديد الملفات المتوافقة مع السيرفر تلقائيًا"
   selectAllFiles: تحديد كل الملفات
   deselectAllFiles: إلغاء تحديد كل الملفات
   bindProject: ربط المشروع
@@ -1937,12 +1938,15 @@ server:
   expectedVersions: الإصدارات المدعومة
   export: تصدير السيرفر
   exportNoFilesHint: ملقناش ملفات سيرفر. تقدر تشغل السيرفر محلياً مرة واحدة عشان تولد الملفات دي.
+  exportStandaloneHint: "مفيش ملفات سيرفر مخصصة لسه — التصدير هيجمع {count} ملف متوافق مع السيرفر من النسخة دي."
   exportOption: خيارات تصدير السيرفر
   exportSSHAuthenticationFailed: كل طرق المصادقة فشلت. يرجى مراجعة اسم المستخدم/الباسورد أو المفتاح الخاص.
   exportSSHOptions: خيارات SSH
   exportSSHPrivateKeyPath: مسار مفتاح SSH الخاص
   exportSSHRemotePath: مسار السيرفر البعيد
   exportToFolder: تصدير إلى مجلد
+  exportToZip: "تصدير ملف ZIP للسيرفر"
+  syncMods: "مزامنة المودات"
   filterVersion: تصفية حسب إصدار ماينكرافت المستجاب من السيرفر
   host: المضيف (Host)
   hostHint: مضيف السيرفر (مع المنفذ)

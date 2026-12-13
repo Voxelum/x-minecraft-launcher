@@ -1183,6 +1183,7 @@ modpack:
   modpackVersionHint: String versi semantik (misalnya 1.0.0). Gunakan + untuk menaikkan patch/minor
   modrinthProject: Proyek Modrinth
   selectDefaultFiles: Pilih file default
+  autoSelectServerCompatible: "Pilih otomatis file yang kompatibel dengan server"
   selectAllFiles: Pilih semua file
   deselectAllFiles: Batalkan pilihan semua file
   bindProject: Tautkan proyek
@@ -1939,12 +1940,15 @@ server:
   expectedVersions: Versi yang Didukung
   export: Ekspor Server
   exportNoFilesHint: Tidak menemukan berkas server. Anda dapat menjalankan server secara lokal sekali untuk menghasilkan beberapa berkas.
+  exportStandaloneHint: "Belum ada file server kustom — ekspor akan menyertakan {count} file yang kompatibel dengan server dari instans ini."
   exportOption: Opsi Ekspor Server
   exportSSHAuthenticationFailed: Semua metode autentikasi gagal. Silakan periksa nama pengguna/kata sandi atau kunci privat.
   exportSSHOptions: Opsi SSH
   exportSSHPrivateKeyPath: Jalur Kunci Privat SSH
   exportSSHRemotePath: Jalur Server Jarak Jauh
   exportToFolder: Ekspor Ke Folder
+  exportToZip: "Ekspor ZIP Server"
+  syncMods: "Sinkronkan Mod"
   filterVersion: Filter versi Minecraft yang direspons server
   host: Host
   hostHint: Host (dengan port) dari server

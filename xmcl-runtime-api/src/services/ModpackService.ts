@@ -77,6 +77,10 @@ export interface ExportModpackOptions {
    */
   emitCurseforge?: boolean
   /**
+   * Emit a standalone server pack zip even when no server-only override files exist.
+   */
+  emitServerPack?: boolean
+  /**
    * Emit the mcbbs format modpack
    */
   emitMcbbs?: boolean

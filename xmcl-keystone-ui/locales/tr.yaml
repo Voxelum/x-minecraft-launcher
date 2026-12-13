@@ -1047,6 +1047,7 @@ modpack:
   modpackVersionHint: Anlamsal sürüm dizesi (örn. 1.0.0). Yama/küçük sürümü artırmak için + kullanın
   modrinthProject: Modrinth projesi
   selectDefaultFiles: Varsayılan dosyaları seç
+  autoSelectServerCompatible: "Sunucu uyumlu dosyaları otomatik seç"
   selectAllFiles: Tüm dosyaları seç
   deselectAllFiles: Tüm dosyaların seçimini kaldır
   bindProject: Projeyi bağla
@@ -1738,12 +1739,15 @@ server:
   expectedVersions: Desteklenen Sürümler
   export: Sunucuyu Dışa Aktar
   exportNoFilesHint: Sunucu dosyası bulunamadı. Bazı dosyalar oluşturmak için sunucuyu yerel olarak bir kez çalıştırabilirsiniz.
+  exportStandaloneHint: "Henüz özel sunucu dosyası yok — dışa aktarma bu örnekteki {count} sunucu uyumlu dosyayı paketleyecek."
   exportOption: Sunucu Dışa Aktarma Seçenekleri
   exportSSHAuthenticationFailed: Tüm kimlik doğrulama yöntemleri başarısız oldu. Lütfen kullanıcı adı/şifre veya özel anahtarı kontrol edin.
   exportSSHOptions: SSH Seçenekleri
   exportSSHPrivateKeyPath: SSH Özel Anahtar Yolu
   exportSSHRemotePath: Uzak Sunucu Yolu
   exportToFolder: Klasöre Dışa Aktar
+  exportToZip: "Sunucu ZIP Dışa Aktar"
+  syncMods: "Modları Eşitle"
   filterVersion: Sunucunun yanıt verdiği Minecraft sürümünü filtrele
   host: Ana Bilgisayar
   hostHint: Sunucunun ana bilgisayarı (port ile)

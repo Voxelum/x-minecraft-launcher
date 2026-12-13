@@ -4,7 +4,7 @@
     v-context-menu="getContextMenu"
     draggable
     :style="cardStyle"
-    class="non-moveable mod-group-card flex-1 flex-grow-0 transition-all mx-2 my-1.5 rounded-xl border"
+    class="non-moveable mod-group-card flex-1 flex-grow-0 mx-1 rounded-xl border"
     :class="{ expanded, 'mod-group--dragged-over': isDraggedOver }"
     :title="displayName"
     :subtitle="!dense ? countLabel(items.length) : undefined"
@@ -308,7 +308,9 @@ function getContextMenu() {
 
 <style lang="css" scoped>
 .mod-group-card {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-block: 1px;
+  box-sizing: border-box;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .mod-group-card:hover {
   background: rgba(var(--v-theme-on-surface), 0.05) !important;

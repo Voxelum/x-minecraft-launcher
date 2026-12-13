@@ -1156,6 +1156,7 @@ modpack:
   collapseAll: Minden mappa összecsukása
   modpackVersionHint: Szemantikus verziószám (pl. 1.0.0). Használd a + jelet a növeléshez
   selectDefaultFiles: Alapértelmezett fájlok kiválasztása
+  autoSelectServerCompatible: "Szerverkompatibilis fájlok automatikus kijelölése"
   selectAllFiles: Minden fájl kiválasztása
   deselectAllFiles: Összes kijelölés törlése
   publishCategories: Kategóriák (vesszővel elválasztva)
@@ -1781,12 +1782,15 @@ server:
   expectedVersions: Támogatott verziók
   export: Exportáló szerver
   exportNoFilesHint: Nincs kiszolgáló fájl. Egyszerre futtathatja a kiszolgálót a Local -on, hogy néhány fájlt generáljon.
+  exportStandaloneHint: "Még nincsenek egyéni szerverfájlok — az exportálás {count} szerverkompatibilis fájlt csomagol ebből a példányból."
   exportOption: Szerver exportálási beállítások
   exportSSHAuthenticationFailed: Az összes hitelesítési módszer sikertelen. Kérjük, ellenőrizze a felhasználónevet/jelszót vagy a privát kulcsot.
   exportSSHOptions: SSH opciók
   exportSSHPrivateKeyPath: SSH privát kulcs elérési útja
   exportSSHRemotePath: Távoli kiszolgáló elérési útja
   exportToFolder: Exportálás a mappába
+  exportToZip: "Szerver ZIP exportálása"
+  syncMods: "Modok szinkronizálása"
   filterVersion: Szűrő szerver válaszolt Minecraft verzió
   host: Kiszolgáló
   hostHint: A kiszolgáló állomáshelye (porttal együtt)

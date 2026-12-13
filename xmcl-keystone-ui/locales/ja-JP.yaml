@@ -1066,6 +1066,7 @@ modpack:
   modpackVersionHint: 'セマンティックバージョニング形式 (例: 1.0.0)。+でパッチ/マイナーを繰り上げ'
   modrinthProject: Modrinthプロジェクト
   selectDefaultFiles: 既定のファイルを選択
+  autoSelectServerCompatible: "サーバー互換ファイルを自動選択"
   selectAllFiles: すべてのファイルを選択
   deselectAllFiles: すべてのファイルの選択を解除
   bindProject: プロジェクトを連携
@@ -1821,12 +1822,15 @@ server:
   expectedVersions: サポートされたバージョン
   export: エクスポートサーバー
   exportNoFilesHint: サーバーファイルは見つかりません。 ローカルでサーバーを1回実行して、いくつかのファイルを生成できます。
+  exportStandaloneHint: "カスタムサーバー上書きファイルはまだありません — エクスポート時にこのインスタンスから {count} 個のサーバー互換ファイルをまとめます。"
   exportOption: サーバーエクスポートオプション
   exportSSHAuthenticationFailed: すべての認証方法が失敗しました。 ユーザー名/パスワードまたは秘密鍵を確認してください。
   exportSSHOptions: SSHオプション
   exportSSHPrivateKeyPath: SSH秘密鍵のパス
   exportSSHRemotePath: リモートサーバーパス
   exportToFolder: フォルダーにエクスポートします
+  exportToZip: "サーバーZIPをエクスポート"
+  syncMods: "MODを同期"
   filterVersion: 対応したMinecraftバージョンのサーバーをフィルターします
   host: ホスト
   hostHint: サーバーのホスト(とポート)

@@ -1183,6 +1183,7 @@ modpack:
   modpackVersionHint: सिमेंटिक संस्करण स्ट्रिंग (उदा. 1.0.0)। पैच/माइनर बढ़ाने के लिए + का उपयोग करें
   modrinthProject: Modrinth प्रोजेक्ट
   selectDefaultFiles: डिफ़ॉल्ट फ़ाइलें चुनें
+  autoSelectServerCompatible: "सर्वर-संगत फ़ाइलें स्वतः चुनें"
   selectAllFiles: सभी फ़ाइलें चुनें
   deselectAllFiles: सभी फ़ाइलें अचयनित करें
   bindProject: प्रोजेक्ट बाँधें (Bind)
@@ -1939,12 +1940,15 @@ server:
   expectedVersions: समर्थित संस्करण
   export: सर्वर निर्यात करें
   exportNoFilesHint: कोई सर्वर फ़ाइल नहीं मिली। कुछ फ़ाइलें जनरेट करने के लिए एक बार स्थानीय सर्वर चलाएँ।
+  exportStandaloneHint: "अभी कोई कस्टम सर्वर फ़ाइल नहीं है — एक्सपोर्ट करने पर इस इंस्टेंस की {count} सर्वर-संगत फ़ाइलें शामिल की जाएँगी।"
   exportOption: सर्वर निर्यात विकल्प
   exportSSHAuthenticationFailed: सभी प्रमाणीकरण विधियाँ विफल रहीं। कृपया यूज़रनेम/पासवर्ड या निजी कुंजी की जाँच करें।
   exportSSHOptions: SSH विकल्प
   exportSSHPrivateKeyPath: SSH निजी कुंजी पथ
   exportSSHRemotePath: रिमोट सर्वर पाथ
   exportToFolder: फ़ोल्डर में निर्यात करें
+  exportToZip: "सर्वर ZIP एक्सपोर्ट करें"
+  syncMods: "मॉड्स सिंक करें"
   filterVersion: सर्वर द्वारा रिपोर्ट किए गए Minecraft संस्करण को फ़िल्टर करें
   host: होस्ट
   hostHint: सर्वर का होस्ट (पोर्ट सहित)

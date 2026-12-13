@@ -2,6 +2,7 @@
   <MarketBase
     :items="items"
     :item-height="itemHeight"
+    :virtual-item-height="itemHeight"
     :plans="plans"
     :selection-mode="currentView === 'local' && selectionMode"
     :class="{
@@ -103,6 +104,7 @@
     <template #item="{ item, hasUpdate, checked, selectionMode, selected, on, index }">
       <v-list-subheader
         v-if="typeof item === 'string'"
+        :style="{ height: `${itemHeight}px`, minHeight: `${itemHeight}px` }"
         class="flex px-3"
       >
         {{
@@ -132,9 +134,9 @@
       />
       <ModGroupEntryItem
         v-else-if="typeof item === 'object'"
-        :key="`folder-${item.name}-${item.projects.length}`"
+        :key="`folder-${item.name}`"
         :items="item.projects"
-        :height="itemHeight"
+        :height="itemHeight - 2"
         :name="item.name"
         :color="item.color"
         :icon="item.icon"

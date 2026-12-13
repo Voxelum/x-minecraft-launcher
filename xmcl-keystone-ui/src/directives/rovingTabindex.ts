@@ -27,6 +27,13 @@ export interface RovingTabindexOptions {
   orientation?: RovingOrientation
   /** Wrap focus at the ends. Default true. */
   wrap?: boolean
+  /**
+   * Observe DOM mutations inside the container to keep tabindex="0" synced
+   * when children are added/removed. Set to `false` for virtualized lists
+   * where scroll-time DOM churn would otherwise trigger layout thrashing;
+   * keyboard navigation and focusin still work on demand. Default true.
+   */
+  observe?: boolean
 }
 
 type Binding = RovingOrientation | RovingTabindexOptions | undefined
@@ -48,11 +55,12 @@ interface Instance {
 const instances = new WeakMap<HTMLElement, Instance>()
 
 function normalize(binding: Binding): Required<RovingTabindexOptions> {
-  if (!binding) return { orientation: 'both', wrap: true }
-  if (typeof binding === 'string') return { orientation: binding, wrap: true }
+  if (!binding) return { orientation: 'both', wrap: true, observe: true }
+  if (typeof binding === 'string') return { orientation: binding, wrap: true, observe: true }
   return {
     orientation: binding.orientation ?? 'both',
     wrap: binding.wrap ?? true,
+    observe: binding.observe ?? true,
   }
 }
 
@@ -167,15 +175,19 @@ export const vRovingTabindex: ObjectDirective<HTMLElement, Binding> = {
         refresh(el, focused)
       })
     }
-    const observer = new MutationObserver(() => {
-      scheduleRefresh()
-    })
-    observer.observe(el, { childList: true, subtree: true })
+    const observer = options.observe
+      ? new MutationObserver(() => {
+          scheduleRefresh()
+        })
+      : null
+    observer?.observe(el, { childList: true, subtree: true })
 
     instances.set(el, { options, onKeydown, onFocusin, observer, refreshFrame })
 
     // Seed initial tabindex state after the DOM settles.
-    queueMicrotask(scheduleRefresh)
+    if (options.observe) {
+      queueMicrotask(scheduleRefresh)
+    }
   },
 
   updated(el, binding) {
