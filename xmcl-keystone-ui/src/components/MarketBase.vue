@@ -38,13 +38,13 @@
           <slot v-if="$slots.options" name="options" />
           <v-virtual-scroll
             v-else-if="items.length > 0"
-            v-roving-tabindex
+            v-roving-tabindex="{ orientation: 'vertical', observe: false }"
             :key="`market-left-${virtualItemHeight ?? 'auto'}`"
             id="left-pane"
             role="listbox"
             :aria-multiselectable="!!selectionMode"
-            :bench="16"
             :item-height="virtualItemHeight"
+            :item-key="getMarketItemKey"
             class="visible-scroll h-full max-h-full w-full overflow-auto pl-1 pt-2"
             :items="items"
             @scroll="onScroll"
@@ -114,6 +114,7 @@ import { useQuery } from '@/composables/query'
 import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
+import { getMarketItemKey } from '@/util/marketItemKey'
 import { hasMarketSelectionContent, isMarketMultiSelectionClick, updateMarketSelection } from '@/util/marketSelection'
 import { ProjectEntry } from '@/util/search'
 import { useLocalStorage } from '@vueuse/core'
@@ -428,6 +429,10 @@ onUnmounted(() => {
 
 .market-base :deep(.v-sheet.v-alert) {
   margin: 4px;
+}
+
+.market-base :deep(#left-pane) {
+  overflow-anchor: none;
 }
 
 .market-base :deep(.v-virtual-scroll__item) {

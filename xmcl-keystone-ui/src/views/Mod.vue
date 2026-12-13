@@ -6,7 +6,7 @@
     :selection-mode="isLocalView && selectionMode"
     :auto-selection-mode="isLocalView"
     :item-height="itemHeight"
-    :virtual-item-height="isLocalView ? itemHeight + 2 : undefined"
+    :virtual-item-height="itemHeight + 2"
     :loading="loading"
     :error="error"
     :class="{
@@ -394,7 +394,7 @@
       />
       <ModGroupEntryItem
         v-else-if="typeof item === 'object'"
-        :key="`folder-${item.name}-${item.projects.length}-${item.color}-${item.icon}-${item.pinned}`"
+        :key="`folder-${item.name}`"
         :items="item.projects as ProjectEntry<ModFile>[]"
         :height="itemHeight"
         :name="item.name"
@@ -413,12 +413,22 @@
         @save-group-rules="syncGroupRules()"
         @drop-mod="handleModDropOnFolder"
       />
-      <v-list-subheader v-else-if="item === 'search'" key="search" class="px-3">
+      <v-list-subheader
+        v-else-if="item === 'search'"
+        key="search"
+        class="px-3"
+        :style="{ height: `${itemHeight + 2}px`, minHeight: `${itemHeight + 2}px` }"
+      >
         <v-divider class="mr-4" />
         {{ localizedTexts.mod.search }}
         <v-divider class="ml-4" />
       </v-list-subheader>
-      <v-list-subheader v-else-if="item === 'unsupported'" class="px-3" key="unsupported">
+      <v-list-subheader
+        v-else-if="item === 'unsupported'"
+        class="px-3"
+        key="unsupported"
+        :style="{ height: `${itemHeight + 2}px`, minHeight: `${itemHeight + 2}px` }"
+      >
         <v-divider class="mr-4" />
         {{ localizedTexts.mod.unsupported }}
         <v-divider class="ml-4" />

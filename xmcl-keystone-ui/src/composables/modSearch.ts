@@ -263,16 +263,30 @@ export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runt
     const curseforgesToLookup = filtered.map(i => i.curseforgeProjectId || i.curseforge?.id).filter(notNullish)
 
     lookupBatch(modrinthsToLookup, curseforgesToLookup).then((result) => {
+      const prev = mapping.value
       const newDict: Record<string, ProjectMapping> = {}
+      let changed = false
       for (const r of result) {
+        const raw = markRaw(r)
         if (r.modrinthId) {
-          newDict[r.modrinthId] = markRaw(r)
+          newDict[r.modrinthId] = raw
+          if (prev[r.modrinthId]?.name !== r.name || prev[r.modrinthId]?.description !== r.description) {
+            changed = true
+          }
         }
         if (r.curseforgeId) {
-          newDict[r.curseforgeId] = markRaw(r)
+          newDict[r.curseforgeId] = raw
+          if (prev[r.curseforgeId]?.name !== r.name || prev[r.curseforgeId]?.description !== r.description) {
+            changed = true
+          }
         }
       }
-      mapping.value = markRaw(newDict)
+      if (!changed && Object.keys(newDict).length !== Object.keys(prev).length) {
+        changed = true
+      }
+      if (changed) {
+        mapping.value = markRaw(newDict)
+      }
     })
   })
 

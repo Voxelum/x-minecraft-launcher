@@ -3,6 +3,7 @@
     :plans="{}"
     :items="groupedItems"
     :item-height="itemHeight"
+    :virtual-item-height="itemHeight"
     :loading="loading"
     :error="error || searchError"
     :class="{
@@ -76,6 +77,7 @@
     <template #item="{ item, hasUpdate, checked, selectionMode, selected, on, index }">
       <v-list-subheader
         v-if="typeof item === 'string'"
+        :style="{ height: `${itemHeight}px`, minHeight: `${itemHeight}px` }"
         class="px-3 flex"
       >
         {{
