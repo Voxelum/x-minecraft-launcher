@@ -1,9 +1,15 @@
 import { describe, expect, test } from 'vitest'
 import {
   getInstanceGroupFileName,
+  getInstanceLockFileName,
+  getModLockKeys,
   getModUpgradeFilenameMappings,
+  getPrimaryModLockKey,
   InstanceGroupStateKey,
+  InstanceLockStateKey,
+  isModFileLocked,
   migrateModGroupFilenames,
+  updateModLockKeys,
 } from './InstanceModsGroupService'
 
 describe('instance content group storage', () => {
@@ -49,5 +55,39 @@ describe('mod group filename migration', () => {
   test('returns the original groups when no filename changes apply', () => {
     const groups = { utility: { color: '', files: ['jei.jar'] } }
     expect(migrateModGroupFilenames(groups, {})).toBe(groups)
+  })
+})
+
+describe('mod version lock keys', () => {
+  test('resolves storage file names and state keys by content type', () => {
+    expect(getInstanceLockFileName()).toBe('mod-locks.json')
+    expect(getInstanceLockFileName('resourcepacks')).toBe('resourcepacks-locks.json')
+    expect(getInstanceLockFileName('shaderpacks')).toBe('shaderpacks-locks.json')
+    expect(InstanceLockStateKey('inst')).toBe('instance-mods-lock-state://inst')
+  })
+
+  test('prioritizes modrinth > curseforge > normalized file name and strips .disabled', () => {
+    const dual = {
+      path: 'mods/sodium-0.5.jar.disabled',
+      modrinth: { projectId: 'AANobbMI' },
+      curseforge: { projectId: 394468 },
+    }
+    expect(getPrimaryModLockKey(dual)).toBe('modrinth:AANobbMI')
+    expect(getModLockKeys(dual)).toEqual(['modrinth:AANobbMI', 'curseforge:394468', 'file:sodium-0.5.jar'])
+
+    // Matches even if stored under curseforge or file key
+    expect(isModFileLocked(dual, new Set(['curseforge:394468']))).toBe(true)
+    expect(isModFileLocked(dual, new Set(['file:sodium-0.5.jar']))).toBe(true)
+
+    // Unlocking removes all matching keys for the file
+    const unlocked = updateModLockKeys(['modrinth:AANobbMI', 'curseforge:394468', 'file:other.jar'], [dual], false)
+    expect(unlocked).toEqual(['file:other.jar'])
+
+    // Fallback to normalized file name for local-only mods
+    const local = { path: 'mods/custom-mod.jar.disabled' }
+    expect(getPrimaryModLockKey(local)).toBe('file:custom-mod.jar')
+    const locked = updateModLockKeys([], [local], true)
+    expect(locked).toEqual(['file:custom-mod.jar'])
+    expect(isModFileLocked({ path: 'mods/custom-mod.jar' }, locked)).toBe(true)
   })
 })

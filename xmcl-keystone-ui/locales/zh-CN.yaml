@@ -1046,6 +1046,10 @@ minecraftVersion:
   showAlpha: 显示快照版
   snapshot: 快照版
 mod:
+  lockVersion: "锁定版本"
+  unlockVersion: "取消锁定版本"
+  versionLockedTooltip: "版本已锁定，批量更新时将跳过"
+  lockedSkippedHint: "已跳过 {count} 个锁定版本的 Mod"
   collapseAllGroups: 折叠所有分组
   acceptVersion: 推荐 {version}
   applyGroupRules: 应用已保存的分组规则
@@ -1133,7 +1137,16 @@ modFilter:
   hasUpdateOnly: 只有Show具有更新的mods
   incompatibleOnly: 仅显示不兼容或缺少依赖的 Mods
   unusedOnly: 仅显示未使用的库mods
+  vendor: "来源"
+  vendorCurseforge: "仅显示来自 CurseForge 的模组"
+  vendorCurseforgeOnly: "仅显示只来自 CurseForge 的模组（不含 Modrinth）"
+  vendorCurseforgeOnlyLabel: "仅 CurseForge"
+  vendorLocal: "仅显示本地或未知来源的模组"
+  vendorLocalLabel: "本地"
+  vendorModrinth: "仅显示来自 Modrinth 的模组"
 modInstall:
+  updateModLoader: "同时更新 Mod Loader"
+  updateModLoaderCustomVersion: "当前实例使用自定义版本，已跳过自动更新"
   archived: |-
     {name} 已存档。
     除非作者决定取消存档该项目，否则 {name} 将不会收到任何进一步的更新。
@@ -3768,3 +3781,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "请先停止云服，再上传本地世界存档。"
   uploadWorldExceedsQuota: "打包后的世界体积超出当前云服存储配额。"
   uploadWorldRateLimited: "存档上传过于频繁，请稍后再试。"
+versionCompatibility:
+  button: "升级 Minecraft 版本"
+  title: "检查目标 MC 版本兼容性"
+  targetVersion: "目标 Minecraft 版本"
+  check: "检查"
+  checking: "正在检查兼容性..."
+  includeDisabled: "包含已禁用项"
+  loaderAvailable: "{loader} {version} 已支持 {minecraft}"
+  loaderUnavailable: "{loader} 暂未发布 {minecraft} 版本"
+  packCaveat: "兼容性基于 Modrinth / CurseForge 标注的游戏版本，部分未标注小版本的资源包/光影实际可能仍可用。"
+  empty: "没有符合筛选条件的项目。"
+  hint: "选择目标 Minecraft 版本并点击“检查”以预览兼容性。"
+  applyVersion: "应用到版本设置"
+  status:
+    all: "全部"
+    compatible: "已兼容"
+    upgradable: "有兼容更新"
+    incompatible: "暂无兼容"
+    unknown: "未知来源"

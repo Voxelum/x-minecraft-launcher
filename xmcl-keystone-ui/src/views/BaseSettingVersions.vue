@@ -1,15 +1,25 @@
 <template>
   <SettingCard id="version-card" :title="t('version.name', 2)" icon="layers">
     <template #header-action>
-      <v-btn
-        :disabled="!versionHeader || isModified"
-        size="small"
-        variant="text"
-        @click="onFix"
-      >
-        <v-icon start>build</v-icon>
-        {{ t('version.checkIntegrity') }}
-      </v-btn>
+      <div class="flex items-center gap-1">
+        <v-btn
+          size="small"
+          variant="text"
+          @click="versionCheckDialogModel = true"
+        >
+          <v-icon start>upgrade</v-icon>
+          {{ t('versionCompatibility.button') }}
+        </v-btn>
+        <v-btn
+          :disabled="!versionHeader || isModified"
+          size="small"
+          variant="text"
+          @click="onFix"
+        >
+          <v-icon start>build</v-icon>
+          {{ t('version.checkIntegrity') }}
+        </v-btn>
+      </div>
     </template>
 
     <ModloaderSelector
@@ -30,6 +40,7 @@
     >
       {{ t('localVersion.reinstallDescription') }}
     </SimpleDialog>
+    <BaseSettingVersionCheckDialog v-model="versionCheckDialogModel" />
   </SettingCard>
 </template>
 
@@ -37,6 +48,7 @@
 import ModloaderSelector from '@/components/ModloaderSelector.vue'
 import SettingCard from '@/components/SettingCard.vue'
 import SimpleDialog from '@/components/SimpleDialog.vue'
+import BaseSettingVersionCheckDialog from './BaseSettingVersionCheckDialog.vue'
 import { useService } from '@/composables'
 import { useSimpleDialog } from '@/composables/dialog'
 import { kInstanceVersion } from '@/composables/instanceVersion'
@@ -65,6 +77,7 @@ const reinstallDialog = useSimpleDialog<string>((v) => {
   })
 })
 const reinstallDialogModel = reinstallDialog.model
+const versionCheckDialogModel = ref(false)
 
 const { t } = useI18n()
 </script>

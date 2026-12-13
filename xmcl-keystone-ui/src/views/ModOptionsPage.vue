@@ -165,6 +165,7 @@
     v-model:upgrade-policy="upgradePolicy"
     :refreshing="checkingUpgrade"
     :upgrading="upgrading"
+    :has-extra-upgrade="!!(updateModLoader && loaderUpgradePlan && loaderUpgradePlan.items.length > 0)"
     @check-upgrade="onCheckUpgrade"
     @upgrade="upgrade"
   >
@@ -172,6 +173,36 @@
       <div class="space-y-1 mt-2">
         <SettingItemCheckbox v-model="skipVersion" :title="t('modInstall.skipVersion')" />
         <SettingItemCheckbox v-model="releaseOnly" :title="t('modInstall.releaseOnly')" />
+        <SettingItemCheckbox
+          v-if="canUpdateModLoader"
+          v-model="updateModLoader"
+          :disabled="hasCustomVersion"
+          :title="t('modInstall.updateModLoader')"
+          :description="hasCustomVersion ? t('modInstall.updateModLoaderCustomVersion') : undefined"
+        />
+      </div>
+    </template>
+    <template #summary>
+      <div
+        v-if="updateModLoader && loaderUpgradePlan && loaderUpgradePlan.items.length > 0"
+        class="mt-3 rounded-lg bg-primary/10 px-3 py-2 text-xs flex flex-col gap-1"
+      >
+        <div
+          v-for="item in loaderUpgradePlan.items"
+          :key="item.key"
+          class="flex items-center gap-1.5"
+        >
+          <v-icon size="14" color="primary">layers</v-icon>
+          <span class="font-medium">{{ item.name }}:</span>
+          <span class="opacity-80">{{ item.from }} → {{ item.to }}</span>
+        </div>
+      </div>
+      <div
+        v-if="lockedCount > 0"
+        class="mt-2 flex items-center gap-1.5 text-xs text-medium-emphasis"
+      >
+        <v-icon size="14" color="warning">lock</v-icon>
+        <span>{{ t('mod.lockedSkippedHint', { count: lockedCount }) }}</span>
       </div>
     </template>
   </MarketUpgradePanel>
@@ -210,6 +241,11 @@ const {
   skipVersion,
   releaseOnly,
   upgradePolicy,
+  updateModLoader,
+  canUpdateModLoader,
+  hasCustomVersion,
+  loaderUpgradePlan,
+  lockedCount,
   refresh: checkUpgrade,
   refreshing: checkingUpgrade,
   checked: checkedUpgrade,

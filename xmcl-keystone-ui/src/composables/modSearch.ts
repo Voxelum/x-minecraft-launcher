@@ -2,6 +2,7 @@ import { BuiltinImages } from '@/constant'
 import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
 import { ModFile, getModFileFromResource } from '@/util/mod'
+import { ModVendorFilter } from '@/util/modVendorFilter'
 import { ProjectEntry } from '@/util/search'
 import { getDiceCoefficient, mergeSorted } from '@/util/sort'
 import { notNullish, useLocalStorage } from '@vueuse/core'
@@ -340,6 +341,7 @@ export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runt
     onI18nEffect()
     onCollectionsEffect()
     localFilter.value = ''
+    vendorFilter.value = ''
   }
 
   function loadMore() {
@@ -348,6 +350,7 @@ export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runt
   }
 
   const localFilter = ref('' as '' | 'disabledOnly' | 'incompatibleOnly' | 'hasUpdateOnly' | 'unusedOnly' | 'dependenciesInstallOnly' | 'forgeOnly' | 'fabricOnly' | 'quiltOnly' | 'neoforgeOnly')
+  const vendorFilter = ref<ModVendorFilter>('')
   const sortBy = useLocalStorage<'' | 'alpha_asc' | 'alpha_desc' | 'time_asc' | 'time_desc'>('modSort', '', { writeDefaults: false })
   const denseView = useLocalStorage('mod-dense-view', false, { writeDefaults: false })
   const groupInstalled = useLocalStorage<'off' | 'group' | 'hide'>('mod-installed-filter', 'group', { writeDefaults: false })
@@ -365,6 +368,7 @@ export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runt
 
   return {
     localFilter,
+    vendorFilter,
     sortBy,
     denseView,
     groupInstalled,

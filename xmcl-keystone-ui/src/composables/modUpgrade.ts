@@ -7,16 +7,28 @@ import { getModrinthModLoaders, getModrinthVersionKey } from '@/util/modrinth'
 import { swrvGet } from '@/util/swrvGet'
 import { notNullish, useLocalStorage } from '@vueuse/core'
 import { File, FileModLoaderType } from '@xmcl/curseforge'
-import { InstanceFile, RuntimeVersions } from '@xmcl/instance'
+import { PartialRuntimeVersions, RuntimeVersions } from '@xmcl/instance'
 import { ProjectVersion } from '@xmcl/modrinth'
-import { computed, markRaw, ref, shallowRef, watch, type InjectionKey, type Ref } from 'vue'
+import {
+  InstanceModsGroupServiceKey,
+  InstanceModsLockState,
+  isModFileLocked,
+  ModLockIdentitySource,
+  updateModLockKeys,
+  VersionMetadataServiceKey,
+} from '@xmcl/runtime-api'
+import { computed, inject, markRaw, ref, shallowRef, watch, type InjectionKey, type Ref } from 'vue'
 import { useDialog } from './dialog'
 import { useErrorHandler } from './exception'
-import { InstanceInstallDialog } from './instanceUpdate'
-import { useRefreshable } from './refreshable'
-import { kSWRVConfig } from './swrvConfig'
-import { buildModUpgradeManifest } from './modUpgradeManifest'
 import { useInstanceInstallOperation } from './instanceInstallOperation'
+import { InstanceInstallDialog } from './instanceUpdate'
+import { checkLoaderUpgrade, hasModLoader, LoaderUpgradePlan } from './modLoaderUpgrade'
+import { selectModsWithoutUpgrade } from './modUpgradeCompatibility'
+import { buildModUpgradeManifest } from './modUpgradeManifest'
+import { useRefreshable } from './refreshable'
+import { kServiceFactory } from './service'
+import { kSWRVConfig } from './swrvConfig'
+import { useState } from './syncableState'
 
 export type UpgradePlan = {
   /**
@@ -46,6 +58,8 @@ export type UpgradePlan = {
   filePath: string
 }
 
+export { selectModsWithoutUpgrade }
+
 export const kModUpgrade: InjectionKey<ReturnType<typeof useModUpgrade>> = Symbol('kModUpgrade')
 
 export function useModUpgrade(
@@ -54,16 +68,60 @@ export function useModUpgrade(
   instanceMods: Ref<any[]>,
   updateMetadata: () => Promise<void>,
   destinationPrefix: 'mods' | 'resourcepacks' | 'shaderpacks' = 'mods',
+  customVersion?: Ref<string | undefined>,
 ) {
   const { cache, dedupingInterval } = injection(kSWRVConfig)
+  const serviceFactory = inject(kServiceFactory, undefined)
+  const modsGroupService = serviceFactory?.getService(InstanceModsGroupServiceKey)
+  const versionMetadataService = serviceFactory?.getService(VersionMetadataServiceKey)
+  const lockState = modsGroupService
+    ? useState(
+        () => (path.value ? modsGroupService.getLockState(path.value, destinationPrefix) : undefined),
+        InstanceModsLockState,
+      ).state
+    : shallowRef<InstanceModsLockState | undefined>(undefined)
+
+  const lockedKeys = computed(() => new Set(lockState.value?.locked ?? []))
+  const isModLocked = (file: ModLockIdentitySource) => isModFileLocked(file, lockedKeys.value)
+  const lockedCount = computed(() => {
+    const keys = lockedKeys.value
+    if (keys.size === 0) return 0
+    return instanceMods.value.filter(m => !m.path.endsWith('.disabled') && isModFileLocked(m, keys)).length
+  })
+
+  async function setModsLocked(files: readonly ModLockIdentitySource[], locked: boolean) {
+    if (!path.value || files.length === 0 || !modsGroupService) return
+    const next = updateModLockKeys(lockState.value?.locked ?? [], files, locked)
+    await modsGroupService.updateModsLocks(path.value, next, destinationPrefix)
+    if (locked) {
+      const nextSet = new Set(next)
+      const remaining = Object.fromEntries(
+        Object.entries(plans.value).filter(([, plan]) => !isModFileLocked(plan.mod, nextSet)),
+      )
+      plans.value = remaining
+    }
+  }
+
+  async function toggleModLock(files: readonly ModLockIdentitySource[]) {
+    if (files.length === 0) return
+    const allLocked = files.every(f => isModLocked(f))
+    await setModsLocked(files, !allLocked)
+  }
+
   const plans = shallowRef({} as Record<string, UpgradePlan>)
+  const loaderUpgradePlan = shallowRef<LoaderUpgradePlan | undefined>(undefined)
   const checked = ref(false)
   const { show } = useDialog(InstanceInstallDialog)
   let submittedPlans: Record<string, UpgradePlan> = {}
+  let submittedRuntimePatch = false
   const operation = useInstanceInstallOperation(path, () => {
     plans.value = Object.fromEntries(Object.entries(plans.value)
       .filter(([id, plan]) => submittedPlans[id] !== plan))
     submittedPlans = {}
+    if (submittedRuntimePatch) {
+      loaderUpgradePlan.value = undefined
+      submittedRuntimePatch = false
+    }
   })
 
   const skipVersion = useLocalStorage(computed(() => `${destinationPrefix}UpgradeSkipVersion:${path.value}`), false, { writeDefaults: false })
@@ -71,6 +129,9 @@ export function useModUpgrade(
   // keeping clients in sync with launchers that only ship stable updates.
   const releaseOnly = useLocalStorage(computed(() => `${destinationPrefix}UpgradeIgnoreAlphaBeta:${path.value}`), true, { writeDefaults: false })
   const upgradePolicy = useLocalStorage<'modrinth' | 'curseforge' | 'curseforgeOnly' | 'modrinthOnly'>(computed(() => `${destinationPrefix}UpgradePolicy:${path.value}`), 'modrinth', { writeDefaults: false })
+  const updateModLoader = useLocalStorage(computed(() => `${destinationPrefix}UpgradeModLoader:${path.value}`), true, { writeDefaults: false })
+  const canUpdateModLoader = computed(() => destinationPrefix === 'mods' && hasModLoader(runtime.value))
+  const hasCustomVersion = computed(() => !!customVersion?.value)
 
   useErrorHandler((e) => {
     if (e instanceof Error && 'instanceInstallErrorId' in e && e.instanceInstallErrorId === operation.id.value) {
@@ -83,8 +144,10 @@ export function useModUpgrade(
   watch([path, runtime], () => {
     checked.value = false
     plans.value = {}
+    loaderUpgradePlan.value = undefined
     operation.reset()
     submittedPlans = {}
+    submittedRuntimePatch = false
     error.value = null
   })
 
@@ -217,11 +280,16 @@ export function useModUpgrade(
     const onlyRelease = releaseOnlyOpt ?? releaseOnly.value
     const result: Record<string, UpgradePlan> = {}
 
-    // Skip manually disabled mods (.disabled), but include incompatible mods (.incompatible)
-    // so they can be re-enabled if an update becomes available
-    const mods = new Set(instanceMods.value.filter(m => !m.path.endsWith('.disabled')))
+    // Skip manually disabled mods (.disabled) and version-locked mods, but include
+    // incompatible mods (.incompatible) so they can be re-enabled if an update becomes available
+    const currentLockedKeys = lockedKeys.value
+    const mods = new Set(instanceMods.value.filter(m => !m.path.endsWith('.disabled') && !isModFileLocked(m, currentLockedKeys)))
     const runtimes = runtime.value
     const _path = path.value
+
+    const loaderPromise = (destinationPrefix === 'mods' && updateModLoader.value && versionMetadataService)
+      ? checkLoaderUpgrade(runtimes, customVersion?.value, onlyRelease, versionMetadataService)
+      : Promise.resolve(undefined)
 
     async function doCheckModrinthUpgrade() {
       const modrinthTargets = select(mods, m => !!m.modrinth?.projectId)
@@ -245,6 +313,7 @@ export function useModUpgrade(
       await doCheckModrinthUpgrade()
     }
 
+    loaderUpgradePlan.value = await loaderPromise
     plans.value = result
     checked.value = true
     operation.begin(_path)
@@ -264,20 +333,25 @@ export function useModUpgrade(
     return buildModUpgradeManifest(Object.values(plans.value), destinationPrefix)
   }
 
-  function showUpgrade(selectedPlans: Record<string, UpgradePlan>) {
-    if (operation.task.value || !Object.keys(selectedPlans).length) return
+  function showUpgrade(selectedPlans: Record<string, UpgradePlan>, runtimePatch?: PartialRuntimeVersions) {
+    if (operation.task.value || (!Object.keys(selectedPlans).length && !runtimePatch)) return
     const { oldFiles, files } = buildModUpgradeManifest(Object.values(selectedPlans), destinationPrefix)
     submittedPlans = selectedPlans
+    submittedRuntimePatch = !!runtimePatch
     show({
       type: 'updates',
       oldFiles,
       files,
       id: operation.id.value,
+      runtime: runtimePatch,
     })
   }
 
   function upgrade() {
-    showUpgrade(plans.value)
+    const runtimePatch = (destinationPrefix === 'mods' && updateModLoader.value)
+      ? loaderUpgradePlan.value?.runtime
+      : undefined
+    showUpgrade(plans.value, runtimePatch)
   }
 
   function upgradeOne(projectId: string) {
@@ -288,14 +362,13 @@ export function useModUpgrade(
   /**
    * Get the list of enabled mod file paths that don't have an available upgrade plan.
    * Used to disable mods without updates when switching MC versions.
+   * Version-locked mods are always excluded so they are never auto-disabled.
    */
   function getModsWithoutUpgrade(): string[] {
     const plansModPaths = new Set(
       Object.values(plans.value).map(p => p.mod.path),
     )
-    return instanceMods.value
-      .filter(m => m.enabled && !plansModPaths.has(m.path))
-      .map(m => m.path)
+    return selectModsWithoutUpgrade(instanceMods.value, plansModPaths, lockedKeys.value)
   }
 
   return {
@@ -304,6 +377,15 @@ export function useModUpgrade(
     skipVersion,
     releaseOnly,
     upgradePolicy,
+    updateModLoader,
+    canUpdateModLoader,
+    hasCustomVersion,
+    loaderUpgradePlan,
+    lockedKeys,
+    lockedCount,
+    isModLocked,
+    toggleModLock,
+    setModsLocked,
     error,
     plans,
     checked,

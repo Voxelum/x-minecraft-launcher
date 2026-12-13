@@ -911,6 +911,10 @@ minecraftVersion:
   showAlpha: スナップショットを表示
   snapshot: スナップショット
 mod:
+  lockVersion: "バージョンを固定"
+  unlockVersion: "バージョン固定を解除"
+  versionLockedTooltip: "バージョンが固定されているため、一括更新時にスキップされます"
+  lockedSkippedHint: "バージョン固定された Mod を {count} 件スキップしました"
   collapseAllGroups: すべてのグループを折りたたむ
   acceptVersion: '{version} を受け入れる'
   applyGroupRules: 保存されたグループ化ルールを適用します
@@ -988,7 +992,16 @@ modFilter:
   hasUpdateOnly: ショーのみに更新modがあります
   incompatibleOnly: 互換性のないmodのみを表示します
   unusedOnly: 未使用のライブラリMODのみを表示します
+  vendor: "配信元"
+  vendorCurseforge: "CurseForge の MOD のみ表示"
+  vendorCurseforgeOnly: "CurseForge のみの MOD を表示（Modrinth に未掲載）"
+  vendorCurseforgeOnlyLabel: "CurseForge のみ"
+  vendorLocal: "ローカルまたは配信元不明の MOD のみ表示"
+  vendorLocalLabel: "ローカル"
+  vendorModrinth: "Modrinth の MOD のみ表示"
 modInstall:
+  updateModLoader: "Mod ローダーも同時に更新"
+  updateModLoaderCustomVersion: "カスタムバージョンを使用しているためスキップされます"
   archived: '{name} はアーカイブされました。 作者がアーカイブを解除しない限り {name} はアップデートを受け取りません。'
   autoUpgrade:
     description: Minecraftのバージョンを変更しました。互換性のあるModを自動的に Minecraft {version} に対応するバージョンに更新しますか？
@@ -3706,3 +3719,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "ワールドをアップロードする前にサーバーを停止してください。"
   uploadWorldExceedsQuota: "圧縮後のワールドサイズがストレージ上限を超えています。"
   uploadWorldRateLimited: "アップロード回数が多すぎます。しばらくしてから再試行してください。"
+versionCompatibility:
+  button: "Minecraft バージョンをアップグレード"
+  title: "対象 MC バージョンの互換性チェック"
+  targetVersion: "対象 Minecraft バージョン"
+  check: "確認"
+  checking: "互換性を確認中..."
+  includeDisabled: "無効な項目を含める"
+  loaderAvailable: "{loader} {version} は {minecraft} に対応しています"
+  loaderUnavailable: "{loader} はまだ {minecraft} に対応していません"
+  packCaveat: "互換性は Modrinth / CurseForge に記載されたゲームバージョンに基づきます。マイナーバージョン表記のないリソースパックやシェーダーも実際には動作する場合があります。"
+  empty: "条件に一致する項目はありません。"
+  hint: "対象の Minecraft バージョンを選択し、「確認」をクリックして互換性をプレビューします。"
+  applyVersion: "バージョン設定に適用"
+  status:
+    all: "すべて"
+    compatible: "互換あり"
+    upgradable: "更新あり"
+    incompatible: "非対応"
+    unknown: "不明なソース"

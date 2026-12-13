@@ -4,7 +4,7 @@ import { Settings } from './entities/setting'
 import { LocalVersions } from './entities/version'
 import { LocalCollectionState } from './services/CollectionService'
 import { InstanceInstallStatus } from './services/InstanceInstallService'
-import { InstanceModsGroupState } from './services/InstanceModsGroupService'
+import { InstanceModsGroupState, InstanceModsLockState } from './services/InstanceModsGroupService'
 import { GameOptionsState } from './services/InstanceOptionsService'
 import { ServerInfoState } from './services/InstanceServerInfoService'
 import { InstanceState } from './services/InstanceService'
@@ -30,6 +30,7 @@ export const AllStates = [
   PeerState,
   InstanceInstallStatus,
   InstanceModsGroupState,
+  InstanceModsLockState,
   ServerInfoState,
   LocalCollectionState,
 ]

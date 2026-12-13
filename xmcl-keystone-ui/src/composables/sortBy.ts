@@ -32,24 +32,44 @@ export function useSortByItems() {
 
 export type LocalSort = 'alpha_asc' | 'alpha_desc' | 'time_asc' | 'time_desc' | ''
 
-export function sort(sort: LocalSort, result: (ProjectEntry | { mtime: number; name: string })[]) {
+type SortableItem = ProjectEntry | { mtime: number; name: string }
+
+function getItemName(item: SortableItem): string {
+  return 'title' in item ? item.title : item.name
+}
+
+function getValidMtime(item: SortableItem): number | undefined {
+  const mtime = 'mtime' in item ? item.mtime : item.installed[0]?.mtime
+  return typeof mtime === 'number' && Number.isFinite(mtime) && mtime > 0 ? mtime : undefined
+}
+
+function compareAlpha(a: string, b: string): number {
+  // Use numeric sorting to handle cases like "1-name", "2-fileName", "10-name", "20-folderName"
+  // This will sort 10 after 2, not between 1 and 2
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+}
+
+export function sort(sort: LocalSort, result: SortableItem[]) {
   if (sort.startsWith('time')) {
+    const asc = sort.endsWith('asc')
     result.sort((a, b) => {
-      const aMtime = 'mtime' in a ? a.mtime : a.installed[0]?.mtime
-      const bMtime = 'mtime' in b ? b.mtime : b.installed[0]?.mtime
-      if (!aMtime || !bMtime) return 0
-      if (sort.endsWith('asc')) return aMtime - bMtime
-      return bMtime - aMtime
+      const aMtime = getValidMtime(a)
+      const bMtime = getValidMtime(b)
+      if (aMtime === undefined && bMtime === undefined) {
+        return compareAlpha(getItemName(a), getItemName(b))
+      }
+      if (aMtime === undefined) return 1
+      if (bMtime === undefined) return -1
+      const diff = asc ? aMtime - bMtime : bMtime - aMtime
+      if (diff !== 0) return diff
+      return compareAlpha(getItemName(a), getItemName(b))
     })
   } else if (sort.startsWith('alpha')) {
+    const asc = sort.endsWith('asc')
     result.sort((a, b) => {
-      const aText = 'title' in a ? (a.title) : a.name
-      const bText = 'title' in b ? (b.title) : b.name
-
-      // Use numeric sorting to handle cases like "1-name", "2-fileName", "10-name", "20-folderName"
-      // This will sort 10 after 2, not between 1 and 2
-      if (sort.endsWith('asc')) return aText.localeCompare(bText, undefined, { numeric: true, sensitivity: 'base' })
-      return bText.localeCompare(aText, undefined, { numeric: true, sensitivity: 'base' })
+      const aText = getItemName(a)
+      const bText = getItemName(b)
+      return asc ? compareAlpha(aText, bText) : compareAlpha(bText, aText)
     })
   }
   return result

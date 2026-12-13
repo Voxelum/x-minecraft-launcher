@@ -9,6 +9,7 @@
     :checked="checked"
     :height="itemHeight"
     :draggable="draggable"
+    :tooltip-suffix="formattedDateFull || undefined"
     no-duplicate
     :get-context-menu-items="getContextMenuItems"
     :install="install"
@@ -61,6 +62,18 @@
           class="mr-1"
         >
           warning
+        </v-icon>
+
+        <!-- Version locked indicator -->
+        <v-icon
+          v-if="isInstalled && isLocked && !selectionMode"
+          data-testid="mod-item-locked"
+          v-shared-tooltip="t('mod.versionLockedTooltip')"
+          size="16"
+          color="warning"
+          class="mr-0.5 opacity-85"
+        >
+          lock
         </v-icon>
 
         <!-- Toggle Switch for installed mod (when not in multi-selection mode) -->
@@ -119,6 +132,7 @@ import MarketItem from '@/components/MarketItem.vue'
 import { useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'
+import { kModUpgrade } from '@/composables/modUpgrade'
 import { useModItemContextMenuItems } from '@/composables/modContextMenu'
 import { injection } from '@/util/inject'
 import { ModFile } from '@/util/mod'
@@ -127,6 +141,7 @@ import { InstanceModsServiceKey } from '@xmcl/runtime-api'
 import ModLabels from './ModLabels.vue'
 import { ContextMenuItem, useContextMenu } from '@/composables/contextMenu'
 import { basename } from '@/util/basename'
+import { getLocalDateString } from '@/util/date'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 
 const props = defineProps<{
@@ -139,6 +154,7 @@ const props = defineProps<{
   upgrading?: boolean
   canChangeVersion?: boolean
   dense?: boolean
+  showDate?: boolean
   indent?: boolean
   indentColor?: string
   draggable?: boolean
@@ -155,6 +171,11 @@ const compatibility = computed(() => props.item.installed[0] ? compatibilities.v
 const { uninstall } = useService(InstanceModsServiceKey)
 const { disable, enable } = injection(kInstanceModsContext)
 const { path } = injection(kInstance)
+const modUpgrade = inject(kModUpgrade, undefined)
+const isLocked = computed(() => {
+  if (!modUpgrade || !props.item.installed?.length) return false
+  return props.item.installed.some(f => modUpgrade.isModLocked(f))
+})
 
 function onDrop(data: any) {
   const sourceFileName = typeof data === 'object' ? data.fileName : undefined
@@ -174,6 +195,14 @@ function onDrop(data: any) {
 const isInstalled = computed(() => (props.item.installed?.length ?? 0) > 0)
 const hasDuplicate = computed(() => (props.item.installed?.length ?? 0) > 1)
 const isEnabled = computed(() => props.item.installed?.[0]?.enabled ?? false)
+const installedMtime = computed(() => {
+  const mtime = props.item.installed?.[0]?.mtime
+  return typeof mtime === 'number' && Number.isFinite(mtime) && mtime > 0 ? mtime : undefined
+})
+const formattedDateFull = computed(() => {
+  if (!props.showDate || !installedMtime.value) return ''
+  return getLocalDateString(installedMtime.value, { dateStyle: 'medium', timeStyle: 'short' })
+})
 
 const isToggling = ref(false)
 const onToggle = async (val: any) => {
@@ -203,7 +232,16 @@ const _getContextMenuItems = useModItemContextMenuItems(computed(() => props.ite
       enable({ path: path.value, files: props.item.installed.map(i => i.path) })
     }
   }
-})
+}, modUpgrade
+  ? {
+      isLocked: () => isLocked.value,
+      onToggleLock: () => {
+        if (props.item.installed?.length) {
+          modUpgrade.toggleModLock(props.item.installed)
+        }
+      },
+    }
+  : undefined)
 
 const selections = inject('selections', {} as Ref<Record<string, boolean>>)
 const getContextMenuItems = () => {

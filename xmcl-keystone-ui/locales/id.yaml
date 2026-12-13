@@ -1035,6 +1035,10 @@ minecraftVersion:
   showAlpha: Tampilkan Snapshot
   snapshot: Snapshot
 mod:
+  lockVersion: "Kunci versi"
+  unlockVersion: "Buka kunci versi"
+  versionLockedTooltip: "Versi dikunci dan akan dilewati saat pembaruan massal"
+  lockedSkippedHint: "Melewati {count} mod dengan versi terkunci"
   collapseAllGroups: Ciutkan semua grup
   acceptVersion: Terima {version}
   applyGroupRules: Terapkan aturan pengelompokan tersimpan
@@ -1105,7 +1109,16 @@ modFilter:
   hasUpdateOnly: Hanya tunjukkan mod dengan pembaruan
   incompatibleOnly: Hanya tunjukkan mod yang tidak kompatibel atau kehilangan dependensi
   unusedOnly: Hanya tunjukkan mod pustaka yang tidak digunakan
+  vendor: "Sumber"
+  vendorCurseforge: "Hanya tampilkan mod dari CurseForge"
+  vendorCurseforgeOnly: "Hanya tampilkan mod yang hanya dari CurseForge (tidak ada di Modrinth)"
+  vendorCurseforgeOnlyLabel: "Hanya CurseForge"
+  vendorLocal: "Hanya tampilkan mod lokal atau sumber tidak dikenal"
+  vendorLocalLabel: "Lokal"
+  vendorModrinth: "Hanya tampilkan mod dari Modrinth"
 modInstall:
+  updateModLoader: "Perbarui juga Mod Loader"
+  updateModLoaderCustomVersion: "Dilewati karena instans ini menggunakan versi kustom"
   archived: '{name} telah diarsipkan. {name} tidak akan menerima pembaruan lebih lanjut kecuali pembuatnya memutuskan untuk membatalkan pengarsipan proyek tersebut.'
   autoUpgrade:
     description: Anda telah mengubah versi Minecraft. Apakah Anda ingin memperbarui secara otomatis mod yang kompatibel ke versi yang cocok dengan Minecraft {version}?
@@ -3658,3 +3671,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Tingkatkan Versi Minecraft"
+  title: "Periksa Kompatibilitas Versi MC Target"
+  targetVersion: "Versi Minecraft Target"
+  check: "Periksa"
+  checking: "Memeriksa kompatibilitas..."
+  includeDisabled: "Sertakan item yang dinonaktifkan"
+  loaderAvailable: "{loader} {version} mendukung {minecraft}"
+  loaderUnavailable: "{loader} belum tersedia untuk {minecraft}"
+  packCaveat: "Kompatibilitas didasarkan pada versi game yang tercantum di Modrinth / CurseForge. Beberapa paket sumber daya atau shader tanpa tag versi minor mungkin tetap berfungsi."
+  empty: "Tidak ada item yang cocok dengan filter ini."
+  hint: "Pilih versi Minecraft target lalu klik Periksa untuk melihat pratinjau kompatibilitas."
+  applyVersion: "Terapkan ke Pengaturan Versi"
+  status:
+    all: "Semua"
+    compatible: "Kompatibel"
+    upgradable: "Pembaruan Tersedia"
+    incompatible: "Tidak Kompatibel"
+    unknown: "Sumber Tidak Dikenal"

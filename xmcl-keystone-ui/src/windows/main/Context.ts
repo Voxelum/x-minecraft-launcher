@@ -189,6 +189,8 @@ export default defineComponent({
       instance.runtime,
       instanceMods.mods,
       instanceMods.updateMetadataAndWait,
+      'mods',
+      computed(() => instance.instance.value.version),
     )
 
     const install = useInstanceVersionInstallInstruction(

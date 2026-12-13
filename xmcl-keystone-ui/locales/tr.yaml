@@ -899,6 +899,10 @@ minecraftVersion:
   showAlpha: Snapshot Göster
   snapshot: Snapshot
 mod:
+  lockVersion: "Sürümü kilitle"
+  unlockVersion: "Sürüm kilidini kaldır"
+  versionLockedTooltip: "Sürüm kilitli ve toplu güncellemelerde atlanacak"
+  lockedSkippedHint: "Sürümü kilitli {count} mod atlandı"
   collapseAllGroups: Tüm grupları daralt
   acceptVersion: Kabul Et {version}
   applyGroupRules: Kaydedilen gruplama kurallarını uygula
@@ -969,7 +973,16 @@ modFilter:
   hasUpdateOnly: Sadece güncellemesi olan modları göster
   incompatibleOnly: Sadece uyumsuz veya eksik bağımlılıkları olan modları göster
   unusedOnly: Sadece kullanılmayan kütüphane modlarını göster
+  vendor: "Kaynak"
+  vendorCurseforge: "Yalnızca CurseForge modlarını göster"
+  vendorCurseforgeOnly: "Yalnızca CurseForge kaynaklı modları göster (Modrinth üzerinde yok)"
+  vendorCurseforgeOnlyLabel: "Yalnızca CurseForge"
+  vendorLocal: "Yalnızca yerel veya kaynağı bilinmeyen modları göster"
+  vendorLocalLabel: "Yerel"
+  vendorModrinth: "Yalnızca Modrinth modlarını göster"
 modInstall:
+  updateModLoader: "Mod Loader'ı da güncelle"
+  updateModLoaderCustomVersion: "Bu örnek özel bir sürüm kullandığı için atlandı"
   archived: '{name} arşivlendi. {name}, yazar projeyi arşivden çıkarmaya karar vermedikçe daha fazla güncelleme almayacaktır.'
   autoUpgrade:
     description: Minecraft sürümünü değiştirdiniz. Uyumlu modları Minecraft {version} ile eşleşen sürümlere otomatik olarak güncellemek ister misiniz?
@@ -3658,3 +3671,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Minecraft Sürümünü Yükselt"
+  title: "Hedef MC Sürümü Uyumluluğunu Kontrol Et"
+  targetVersion: "Hedef Minecraft Sürümü"
+  check: "Kontrol Et"
+  checking: "Uyumluluk kontrol ediliyor..."
+  includeDisabled: "Devre dışı öğeleri dahil et"
+  loaderAvailable: "{loader} {version}, {minecraft} sürümünü destekliyor"
+  loaderUnavailable: "{loader} henüz {minecraft} için mevcut değil"
+  packCaveat: "Uyumluluk Modrinth / CurseForge üzerinde belirtilen oyun sürümlerine dayanır. Küçük sürüm etiketi olmayan bazı kaynak paketleri veya gölgelendiriciler yine de çalışabilir."
+  empty: "Bu filtreyle eşleşen öğe yok."
+  hint: "Bir hedef Minecraft sürümü seçin ve uyumluluğu görmek için Kontrol Et'e tıklayın."
+  applyVersion: "Sürüm Ayarlarına Uygula"
+  status:
+    all: "Tümü"
+    compatible: "Uyumlu"
+    upgradable: "Güncelleme Mevcut"
+    incompatible: "Uyumsuz"
+    unknown: "Bilinmeyen Kaynak"

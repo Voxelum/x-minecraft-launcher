@@ -13,7 +13,7 @@ describe('instance update dialog scroll layout', () => {
   })
 
   it('does not shrink and clip the virtualized file tree wrapper', () => {
-    expect(template).toMatch(/<div\s+class="[^"]*shrink-0[^"]*overflow-hidden"\s*>\s*<InstanceManifestFileTree/)
+    expect(template).toMatch(/<div\s+(?:v-if="[^"]*"\s+)?class="[^"]*shrink-0[^"]*overflow-hidden"\s*>\s*<InstanceManifestFileTree/)
   })
 
   it('keeps the header and action bar from shrinking with a long list', () => {

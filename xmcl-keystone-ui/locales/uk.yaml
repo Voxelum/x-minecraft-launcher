@@ -992,6 +992,10 @@ minecraftVersion:
   showAlpha: Показати знімки стану (Snapshot)
   snapshot: Знімок стану (Snapshot)
 mod:
+  lockVersion: "Закріпити версію"
+  unlockVersion: "Відкріпити версію"
+  versionLockedTooltip: "Версію закріплено, її буде пропущено під час масового оновлення"
+  lockedSkippedHint: "Пропущено закріплених модів: {count}"
   collapseAllGroups: Згорнути всі групи
   acceptVersion: Прийняти {version}
   applyGroupRules: Застосувати збережені правила групування
@@ -1070,7 +1074,16 @@ modFilter:
   hasUpdateOnly: Показувати лише моди з оновленнями
   incompatibleOnly: Показувати лише несумісні або з відсутніми залежностями моди
   unusedOnly: Показувати лише невикористані бібліотеки модів
+  vendor: "Джерело"
+  vendorCurseforge: "Показувати лише моди з CurseForge"
+  vendorCurseforgeOnly: "Показувати лише моди виключно з CurseForge (відсутні на Modrinth)"
+  vendorCurseforgeOnlyLabel: "Лише CurseForge"
+  vendorLocal: "Показувати лише локальні моди або з невідомим джерелом"
+  vendorLocalLabel: "Локальні"
+  vendorModrinth: "Показувати лише моди з Modrinth"
 modInstall:
+  updateModLoader: "Також оновлювати завантажувач модів"
+  updateModLoaderCustomVersion: "Пропущено, оскільки використовується власна версія"
   archived: '{name} було заархівовано. {name} більше не отримуватиме оновлень, доки автор не вирішить розархівувати проєкт.'
   autoUpgrade:
     description: Ви змінили версію Minecraft. Чи бажаєте автоматично оновити сумісні моди до версій, що відповідають Minecraft {version}?
@@ -3666,3 +3679,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Stop the server before uploading a local world archive."
   uploadWorldExceedsQuota: "The archived world exceeds this server's storage quota."
   uploadWorldRateLimited: "Too many world upload attempts. Please wait a bit before trying again."
+versionCompatibility:
+  button: "Оновити версію Minecraft"
+  title: "Перевірка сумісності з цільовою версією MC"
+  targetVersion: "Цільова версія Minecraft"
+  check: "Перевірити"
+  checking: "Перевірка сумісності..."
+  includeDisabled: "Включити вимкнені елементи"
+  loaderAvailable: "{loader} {version} підтримує {minecraft}"
+  loaderUnavailable: "{loader} ще недоступний для {minecraft}"
+  packCaveat: "Сумісність базується на версіях гри, зазначених на Modrinth / CurseForge. Деякі ресурспаки або шейдери без позначки мінорної версії все одно можуть працювати."
+  empty: "Немає елементів за цим фільтром."
+  hint: "Виберіть цільову версію Minecraft і натисніть «Перевірити», щоб переглянути сумісність."
+  applyVersion: "Застосувати до налаштувань версії"
+  status:
+    all: "Усі"
+    compatible: "Сумісний"
+    upgradable: "Є оновлення"
+    incompatible: "Несумісний"
+    unknown: "Невідоме джерело"

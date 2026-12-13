@@ -802,6 +802,10 @@ minecraftVersion:
   showAlpha: Показать snapshot
   snapshot: Снапшот
 mod:
+  lockVersion: "Закрепить версию"
+  unlockVersion: "Открепить версию"
+  versionLockedTooltip: "Версия закреплена и будет пропущена при массовом обновлении"
+  lockedSkippedHint: "Пропущено закреплённых модов: {count}"
   collapseAllGroups: Свернуть все группы
   acceptVersion: Принимает {version}
   applyGroupRules: Применить сохраненные правила группировки
@@ -888,7 +892,16 @@ modFilter:
   incompatibleOnly: >-
     Показывать только несовместимые или отсутствующие зависимости отсутствующие моды
   unusedOnly: Показать только неиспользованные библиотечные моды
+  vendor: "Источник"
+  vendorCurseforge: "Показать только моды с CurseForge"
+  vendorCurseforgeOnly: "Показать только моды исключительно с CurseForge (нет на Modrinth)"
+  vendorCurseforgeOnlyLabel: "Только CurseForge"
+  vendorLocal: "Показать только локальные моды или с неизвестным источником"
+  vendorLocalLabel: "Локальные"
+  vendorModrinth: "Показать только моды с Modrinth"
 modInstall:
+  updateModLoader: "Также обновлять загрузчик модов"
+  updateModLoaderCustomVersion: "Пропущено, так как используется пользовательская версия"
   archived: >-
     {name} заархивировано.
 
@@ -2921,3 +2934,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Остановите сервер перед загрузкой локального мира."
   uploadWorldExceedsQuota: "Архив мира превышает квоту хранилища этого сервера."
   uploadWorldRateLimited: "Слишком много попыток загрузки. Подождите немного и повторите."
+versionCompatibility:
+  button: "Обновить версию Minecraft"
+  title: "Проверка совместимости с целевой версией MC"
+  targetVersion: "Целевая версия Minecraft"
+  check: "Проверить"
+  checking: "Проверка совместимости..."
+  includeDisabled: "Включить отключённые элементы"
+  loaderAvailable: "{loader} {version} поддерживает {minecraft}"
+  loaderUnavailable: "{loader} пока недоступен для {minecraft}"
+  packCaveat: "Совместимость основана на версиях игры, указанных на Modrinth / CurseForge. Некоторые ресурспаки или шейдеры без указания минорной версии могут всё равно работать."
+  empty: "Нет элементов, соответствующих фильтру."
+  hint: "Выберите целевую версию Minecraft и нажмите «Проверить» для предварительной оценки совместимости."
+  applyVersion: "Применить к настройкам версии"
+  status:
+    all: "Все"
+    compatible: "Совместим"
+    upgradable: "Есть обновление"
+    incompatible: "Несовместим"
+    unknown: "Неизвестный источник"

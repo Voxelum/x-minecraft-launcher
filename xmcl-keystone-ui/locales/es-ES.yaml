@@ -1022,6 +1022,10 @@ minecraftVersion:
   showAlpha: Mostrar Versiones Snapshot
   snapshot: Versión Snapshot
 mod:
+  lockVersion: "Bloquear versión"
+  unlockVersion: "Desbloquear versión"
+  versionLockedTooltip: "La versión está bloqueada y se omitirá en las actualizaciones masivas"
+  lockedSkippedHint: "Se omitieron {count} mod(s) con versión bloqueada"
   collapseAllGroups: Contraer todos los grupos
   acceptVersion: Aceptar {version}
   applyGroupRules: Aplicar reglas de agrupación guardadas
@@ -1099,7 +1103,16 @@ modFilter:
   hasUpdateOnly: Solo mostrar mods con actualizaciones
   incompatibleOnly: Solo mostrar mods incompatibles o con dependencias faltantes
   unusedOnly: Solo mostrar mods de librerías no utilizadas
+  vendor: "Origen"
+  vendorCurseforge: "Mostrar solo mods de CurseForge"
+  vendorCurseforgeOnly: "Mostrar solo mods exclusivos de CurseForge (no en Modrinth)"
+  vendorCurseforgeOnlyLabel: "Solo CurseForge"
+  vendorLocal: "Mostrar solo mods locales o de origen desconocido"
+  vendorLocalLabel: "Local"
+  vendorModrinth: "Mostrar solo mods de Modrinth"
 modInstall:
+  updateModLoader: "Actualizar también el Mod Loader"
+  updateModLoaderCustomVersion: "Omitido porque esta instancia usa una versión personalizada"
   archived: |-
     {name} ha sido archivado.
     {name} no recibirá más actualizaciones a menos que el autor decida desarchivar el proyecto.
@@ -3715,3 +3728,22 @@ dedicatedServer:
   uploadWorldRequiresStopped: "Detén el servidor antes de subir un mundo local."
   uploadWorldExceedsQuota: "El mundo comprimido supera la cuota de almacenamiento del servidor."
   uploadWorldRateLimited: "Demasiados intentos de subida. Espera un momento e inténtalo de nuevo."
+versionCompatibility:
+  button: "Actualizar versión de Minecraft"
+  title: "Comprobar compatibilidad con la versión MC objetivo"
+  targetVersion: "Versión objetivo de Minecraft"
+  check: "Comprobar"
+  checking: "Comprobando compatibilidad..."
+  includeDisabled: "Incluir elementos desactivados"
+  loaderAvailable: "{loader} {version} es compatible con {minecraft}"
+  loaderUnavailable: "{loader} aún no está disponible para {minecraft}"
+  packCaveat: "La compatibilidad se basa en las versiones declaradas en Modrinth / CurseForge. Algunos paquetes de recursos o shaders sin etiqueta de versión menor podrían seguir funcionando."
+  empty: "Ningún elemento coincide con este filtro."
+  hint: "Selecciona una versión objetivo de Minecraft y pulsa Comprobar para previsualizar la compatibilidad."
+  applyVersion: "Aplicar a ajustes de versión"
+  status:
+    all: "Todos"
+    compatible: "Compatible"
+    upgradable: "Actualización disponible"
+    incompatible: "Incompatible"
+    unknown: "Origen desconocido"
