@@ -113,8 +113,8 @@ export class TogetherPeer {
   applyRemoteDescription(
     description: RTCSessionDescriptionInit,
     candidates: Array<{ candidate: string; mid: string }>,
-  ) {
-    const operation = async () => {
+  ): Promise<'applied' | 'ignored'> {
+    const operation = async (): Promise<'applied' | 'ignored'> => {
       if (this.closed) throw new Error('multiplayer_peer_closed')
       const descriptionChanged =
         this.remoteDescription?.sdp !== description.sdp ||
@@ -160,7 +160,7 @@ export class TogetherPeer {
               signalingState: this.connection.signalingState,
             },
           })
-          return
+          return 'ignored'
         }
         await this.connection.setRemoteDescription(description)
         this.remoteDescription = { ...description }
@@ -200,9 +200,13 @@ export class TogetherPeer {
         this.publishDescription(false)
         this.scheduleIceFallback()
       }
+      return 'applied'
     }
     const result = this.remoteQueue.then(operation, operation)
-    this.remoteQueue = result.catch(() => {})
+    this.remoteQueue = result.then(
+      () => {},
+      () => {},
+    )
     return result
   }
 

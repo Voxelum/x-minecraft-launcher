@@ -446,6 +446,9 @@ export function createTogetherMultiplayer(options: TogetherMultiplayerOptions): 
           remoteId: remoteId || description.id,
         },
       })
+      if (!roomContext) {
+        throw new Error('multiplayer_answer_session_not_found')
+      }
       return description.session
     }
     const peer =
@@ -463,9 +466,12 @@ export function createTogetherMultiplayer(options: TogetherMultiplayerOptions): 
     if (remoteId && !peer.remoteId) peer.remoteId = remoteId
     if (remoteId) roomPeers.set(remoteId, peer)
     const attempt = attempts.get(peer.id)
+    let outcome: 'applied' | 'ignored'
     try {
-      await peer.applyRemoteDescription({ type, sdp: description.sdp }, description.candidates)
-      attempt?.emit('remote_description', 'succeeded')
+      outcome = await peer.applyRemoteDescription(
+        { type, sdp: description.sdp },
+        description.candidates,
+      )
     } catch (error) {
       attempt?.emit('remote_description', 'failed', {
         failureCode: 'remote_description_invalid',
@@ -473,6 +479,13 @@ export function createTogetherMultiplayer(options: TogetherMultiplayerOptions): 
       attempt?.complete('failed', 'remote_description_invalid')
       throw error
     }
+    if (outcome === 'ignored') {
+      if (!roomContext) {
+        throw new Error('multiplayer_answer_state_invalid')
+      }
+      return peer.id
+    }
+    attempt?.emit('remote_description', 'succeeded')
     return peer.id
   }
 

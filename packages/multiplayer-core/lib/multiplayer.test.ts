@@ -418,6 +418,43 @@ describe('Together multiplayer LAN discovery', () => {
       description: expect.stringMatching(/^m1\./),
     })
     expect(FakePeerConnection.instance.iceGatheringState).not.toBe('complete')
+
+    const { encodeDescription } = await import('./codec')
+    const orphanAnswer = await encodeDescription({
+      id: 'remote',
+      session: 'nonexistent-session',
+      sdp: 'answer-sdp',
+      candidates: [],
+    })
+    await expect(
+      multiplayer.setRemoteDescription({ description: orphanAnswer, type: 'answer' }),
+    ).rejects.toThrow('multiplayer_answer_session_not_found')
+    expect(connections).toHaveLength(1)
+
+    const activeSession = connectionLocalDescription.mock.calls[0][0].id
+    FakePeerConnection.instance.setRemoteDescription = vi.fn(async () => {
+      FakePeerConnection.instance.signalingState = 'stable'
+    })
+    const validAnswer = await encodeDescription({
+      id: 'remote',
+      session: activeSession,
+      sdp: 'answer-sdp',
+      candidates: [],
+    })
+    await expect(
+      multiplayer.setRemoteDescription({ description: validAnswer, type: 'answer' }),
+    ).resolves.toBe(activeSession)
+    expect(FakePeerConnection.instance.setRemoteDescription).toHaveBeenCalledOnce()
+
+    const staleDifferentAnswer = await encodeDescription({
+      id: 'remote',
+      session: activeSession,
+      sdp: 'different-stale-answer-sdp',
+      candidates: [],
+    })
+    await expect(
+      multiplayer.setRemoteDescription({ description: staleDifferentAnswer, type: 'answer' }),
+    ).rejects.toThrow('multiplayer_answer_state_invalid')
   })
 
   it('does not clear connections when the same state object is rebound', () => {

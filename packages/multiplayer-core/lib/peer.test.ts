@@ -484,9 +484,14 @@ describe('Together peer negotiation', () => {
     const connection = FakePeerConnection.instance
     connection.signalingState = 'stable'
 
-    await peer.applyRemoteDescription({ type: 'answer', sdp: 'stale-answer-sdp' }, [])
+    const outcome = await peer.applyRemoteDescription(
+      { type: 'answer', sdp: 'stale-answer-sdp' },
+      [{ candidate: 'candidate:stale', mid: '0' }],
+    )
 
+    expect(outcome).toBe('ignored')
     expect(connection.setRemoteDescription).not.toHaveBeenCalled()
+    expect(connection.addIceCandidate).not.toHaveBeenCalled()
     expect(events).toContainEqual({
       level: 'info',
       event: 'together.description.remote_ignored',
