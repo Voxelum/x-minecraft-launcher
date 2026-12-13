@@ -888,6 +888,13 @@ modFilter:
   incompatibleOnly: >-
     Показывать только несовместимые или отсутствующие зависимости отсутствующие моды
   unusedOnly: Показать только неиспользованные библиотечные моды
+  vendor: "Источник"
+  vendorCurseforge: "Показать только моды с CurseForge"
+  vendorCurseforgeOnly: "Показать только моды исключительно с CurseForge (нет на Modrinth)"
+  vendorCurseforgeOnlyLabel: "Только CurseForge"
+  vendorLocal: "Показать только локальные моды или с неизвестным источником"
+  vendorLocalLabel: "Локальные"
+  vendorModrinth: "Показать только моды с Modrinth"
 modInstall:
   archived: >-
     {name} заархивировано.

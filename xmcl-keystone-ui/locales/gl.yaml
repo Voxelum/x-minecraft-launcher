@@ -969,6 +969,13 @@ modFilter:
   hasUpdateOnly: Toon alleen mods met updates
   incompatibleOnly: Toon alleen incompatibele of mods met ontbrekende afhankelijkheden
   unusedOnly: Toon alleen mods met ongebruikte bibliotheken
+  vendor: "Orixe"
+  vendorCurseforge: "Mostrar só mods de CurseForge"
+  vendorCurseforgeOnly: "Mostrar só mods exclusivos de CurseForge (non en Modrinth)"
+  vendorCurseforgeOnlyLabel: "Só CurseForge"
+  vendorLocal: "Mostrar só mods locais ou de orixe descoñecida"
+  vendorLocalLabel: "Local"
+  vendorModrinth: "Mostrar só mods de Modrinth"
 modInstall:
   archived: '{name} is gearchiveerd. {name} ontvangt geen verdere updates tenzij de auteur besluit het project uit het archief te halen.'
   autoUpgrade:

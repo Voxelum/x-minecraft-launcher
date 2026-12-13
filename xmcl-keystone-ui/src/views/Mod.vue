@@ -84,6 +84,20 @@
           <template v-if="!narrow">
             <v-btn
               v-if="isLocalView"
+              v-shared-tooltip="() => dateSortTooltip"
+              :class="{ 'v-btn--active': isSortingByDate }"
+              :color="isSortingByDate ? 'primary' : undefined"
+              icon
+              variant="text"
+              density="comfortable"
+              data-testid="market-sort-by-date-toggle"
+              :aria-label="dateSortTooltip"
+              @click="toggleDateSort"
+            >
+              <v-icon>{{ sortBy === 'time_asc' ? 'event_note' : 'schedule' }}</v-icon>
+            </v-btn>
+            <v-btn
+              v-if="isLocalView"
               :class="{ 'v-btn--active': selectionMode }"
               icon
               variant="text"
@@ -148,6 +162,13 @@
               </v-btn>
             </template>
             <v-list density="compact" rounded="xl" elevation="8" class="p-1">
+              <v-list-item
+                :prepend-icon="sortBy === 'time_asc' ? 'event_note' : 'schedule'"
+                :active="isSortingByDate"
+                :title="dateSortTooltip"
+                data-testid="market-sort-by-date-menu-item"
+                @click="toggleDateSort"
+              />
               <v-list-item
                 prepend-icon="checklist"
                 :active="selectionMode"
@@ -351,6 +372,51 @@
                 {{ tag.label || tag.text }}
               </v-chip>
             </div>
+
+            <!-- Mod Vendor Filter Section -->
+            <div
+              class="text-xs font-semibold uppercase tracking-wider text-medium-emphasis flex items-center gap-1.5 mb-2.5 mt-4"
+            >
+              <v-icon size="16" color="primary">storefront</v-icon>
+              <span>{{ t('modFilter.vendor') }}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5" data-testid="mod-vendor-filter-group">
+              <v-chip
+                size="small"
+                variant="tonal"
+                :color="!vendorFilter ? 'primary' : undefined"
+                class="font-medium cursor-pointer"
+                data-testid="mod-vendor-filter-all"
+                @click="onUpdateVendorFilter('')"
+              >
+                {{ t('modrinth.environments.all') }}
+              </v-chip>
+              <v-chip
+                v-for="tag in vendorFilterItems"
+                :key="tag.value"
+                size="small"
+                variant="tonal"
+                :color="vendorFilter === tag.value ? 'primary' : undefined"
+                class="font-medium cursor-pointer"
+                :data-testid="`mod-vendor-filter-${tag.value}`"
+                v-shared-tooltip="tag.tooltip"
+                @click="onUpdateVendorFilter(vendorFilter === tag.value ? '' : tag.value)"
+              >
+                <template #prepend>
+                  <ModrinthIcon
+                    v-if="tag.brand === 'modrinth'"
+                    class="h-3.5 w-3.5 mr-1"
+                  />
+                  <CurseforgeIcon
+                    v-else-if="tag.brand === 'curseforge'"
+                    class="h-3.5 w-3.5 mr-1"
+                    style="color: #f16436"
+                  />
+                  <v-icon v-else size="14" class="mr-1">{{ tag.icon }}</v-icon>
+                </template>
+                {{ tag.label }}
+              </v-chip>
+            </div>
           </v-card>
 
           <ModOptionsPage
@@ -384,6 +450,7 @@
         :selected="selected"
         :install="onInstallProject"
         :dense="denseView"
+        :show-date="isLocalView && isSortingByDate"
         :draggable="isLocalView"
         :get-context-menu-items="getContextMenuItems"
         @click="on.click"
@@ -549,7 +616,9 @@
 </template>
 
 <script lang="ts" setup>
+import CurseforgeIcon from '@/components/CurseforgeIcon.vue'
 import Hint from '@/components/Hint.vue'
+import ModrinthIcon from '@/components/ModrinthIcon.vue'
 import type { ProjectDependent } from '@/components/MarketProjectDetail.vue'
 import MarketBase from '@/components/MarketBase.vue'
 import MarketFilterPanel from '@/components/MarketFilterPanel.vue'
@@ -587,6 +656,7 @@ import { injection } from '@/util/inject'
 import { clientModrinthV2 } from '@/util/clients'
 import { ModFile, getModDependents, isModFile } from '@/util/mod'
 import { flattenVisibleModGroups, isProjectInModGroup } from '@/util/modGroupFilter'
+import { ModVendorFilter, matchesModVendorFilter } from '@/util/modVendorFilter'
 import { ProjectEntry, ProjectFile } from '@/util/search'
 import { InstanceModsServiceKey, normalizeModFileName } from '@xmcl/runtime-api'
 import { useDebounceFn } from '@vueuse/core'
@@ -688,6 +758,7 @@ const {
   sortBy,
   groupInstalled,
   localFilter,
+  vendorFilter,
   loadMore,
   totalAvailable,
 } = useModsSearch(path, runtime, mods, isValidating, settingsState, modrinthAPI, searchModel)
@@ -779,6 +850,59 @@ function getModLoaderFilterValue() {
 
 function onUpdateLocalFilter(filter: string | undefined) {
   localFilter.value = (filter ?? '') as any
+}
+
+const vendorFilterItems = computed(() => [
+  {
+    value: 'modrinth' as ModVendorFilter,
+    label: 'Modrinth',
+    tooltip: t('modFilter.vendorModrinth'),
+    brand: 'modrinth' as const,
+    icon: '',
+  },
+  {
+    value: 'curseforge' as ModVendorFilter,
+    label: 'CurseForge',
+    tooltip: t('modFilter.vendorCurseforge'),
+    brand: 'curseforge' as const,
+    icon: '',
+  },
+  {
+    value: 'curseforgeOnly' as ModVendorFilter,
+    label: t('modFilter.vendorCurseforgeOnlyLabel'),
+    tooltip: t('modFilter.vendorCurseforgeOnly'),
+    brand: 'curseforge' as const,
+    icon: '',
+  },
+  {
+    value: 'local' as ModVendorFilter,
+    label: t('modFilter.vendorLocalLabel'),
+    tooltip: t('modFilter.vendorLocal'),
+    brand: undefined,
+    icon: 'folder',
+  },
+])
+
+function onUpdateVendorFilter(filter: ModVendorFilter) {
+  vendorFilter.value = filter
+}
+
+const isSortingByDate = computed(() => sortBy.value === 'time_asc' || sortBy.value === 'time_desc')
+
+const dateSortTooltip = computed(() => {
+  if (sortBy.value === 'time_desc') return t('sortBy.timeDesc')
+  if (sortBy.value === 'time_asc') return t('sortBy.timeAsc')
+  return t('sortBy.timeDesc')
+})
+
+function toggleDateSort() {
+  if (sortBy.value === 'time_desc') {
+    sortBy.value = 'time_asc'
+  } else if (sortBy.value === 'time_asc') {
+    sortBy.value = ''
+  } else {
+    sortBy.value = 'time_desc'
+  }
 }
 
 const isLocalView = computed(() => {
@@ -950,6 +1074,7 @@ const groupedItems = computed(() => {
       !matchesModLoaderFilter(item, localFilter.value)
     )
       return false
+    if (vendorFilter.value && !matchesModVendorFilter(item, vendorFilter.value)) return false
     return true
   }
 
@@ -1369,6 +1494,7 @@ const keywordBuffer = ref(route.query.keyword as string)
 function openModDependent(dependent: ProjectDependent) {
   keywordBuffer.value = ''
   localFilter.value = ''
+  vendorFilter.value = ''
   replace({ query: { ...route.query, keyword: '', id: dependent.id } })
 }
 

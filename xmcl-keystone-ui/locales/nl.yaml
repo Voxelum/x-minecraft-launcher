@@ -969,6 +969,13 @@ modFilter:
   hasUpdateOnly: Toon alleen mods met updates
   incompatibleOnly: Toon alleen incompatibele of mods met missende afhankelijkheden
   unusedOnly: Toon alleen ongebruikte bibliotheek mods
+  vendor: "Bron"
+  vendorCurseforge: "Alleen mods van CurseForge tonen"
+  vendorCurseforgeOnly: "Alleen mods tonen die uitsluitend van CurseForge komen (niet op Modrinth)"
+  vendorCurseforgeOnlyLabel: "Alleen CurseForge"
+  vendorLocal: "Alleen lokale mods of mods van onbekende bron tonen"
+  vendorLocalLabel: "Lokaal"
+  vendorModrinth: "Alleen mods van Modrinth tonen"
 modInstall:
   archived: '{name} is gearchiveerd. {name} zal geen verdere updates ontvangen, tenzij de auteur besluit het project te dearchiveren.'
   autoUpgrade:

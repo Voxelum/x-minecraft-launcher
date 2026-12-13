@@ -1070,6 +1070,13 @@ modFilter:
   hasUpdateOnly: Показувати лише моди з оновленнями
   incompatibleOnly: Показувати лише несумісні або з відсутніми залежностями моди
   unusedOnly: Показувати лише невикористані бібліотеки модів
+  vendor: "Джерело"
+  vendorCurseforge: "Показувати лише моди з CurseForge"
+  vendorCurseforgeOnly: "Показувати лише моди виключно з CurseForge (відсутні на Modrinth)"
+  vendorCurseforgeOnlyLabel: "Лише CurseForge"
+  vendorLocal: "Показувати лише локальні моди або з невідомим джерелом"
+  vendorLocalLabel: "Локальні"
+  vendorModrinth: "Показувати лише моди з Modrinth"
 modInstall:
   archived: '{name} було заархівовано. {name} більше не отримуватиме оновлень, доки автор не вирішить розархівувати проєкт.'
   autoUpgrade:

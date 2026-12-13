@@ -969,6 +969,13 @@ modFilter:
   hasUpdateOnly: Тек жаңартуы бар модтарды көрсету
   incompatibleOnly: Тек үйлесімсіз немесе жетіспейтін тәуелділіктері бар модтарды көрсету
   unusedOnly: Тек қолданылмаған кітапхана модтарын көрсету
+  vendor: "Дереккөз"
+  vendorCurseforge: "Тек CurseForge модтарын көрсету"
+  vendorCurseforgeOnly: "Тек CurseForge-та ғана бар модтарды көрсету (Modrinth-те жоқ)"
+  vendorCurseforgeOnlyLabel: "Тек CurseForge"
+  vendorLocal: "Тек жергілікті немесе белгісіз дереккөзді модтарды көрсету"
+  vendorLocalLabel: "Жергілікті"
+  vendorModrinth: "Тек Modrinth модтарын көрсету"
 modInstall:
   archived: '{name} мұрағатталған. Автор жобаны мұрағаттан шығармайынша, {name} енді келешектегі жаңартуларды алмайды.'
   autoUpgrade:

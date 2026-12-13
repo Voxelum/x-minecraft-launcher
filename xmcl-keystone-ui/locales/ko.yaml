@@ -960,6 +960,13 @@ modFilter:
   hasUpdateOnly: 업데이트가 있는 모드만 표시
   incompatibleOnly: 호환 불가/의존성 누락 모드만 표시
   unusedOnly: 사용되지 않는 라이브러리 모드만 표시
+  vendor: "출처"
+  vendorCurseforge: "CurseForge 모드만 표시"
+  vendorCurseforgeOnly: "CurseForge에만 있는 모드만 표시 (Modrinth 제외)"
+  vendorCurseforgeOnlyLabel: "CurseForge 전용"
+  vendorLocal: "로컬 또는 출처 불명 모드만 표시"
+  vendorLocalLabel: "로컬"
+  vendorModrinth: "Modrinth 모드만 표시"
 modInstall:
   archived: '{name}이(가) 보관되었습니다. 제작자가 프로젝트를 보관 해제하기로 결정하지 않는 한 {name}은(는) 더 이상 업데이트를 받지 않습니다.'
   autoUpgrade:

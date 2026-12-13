@@ -1105,6 +1105,13 @@ modFilter:
   hasUpdateOnly: শুধুমাত্র আপডেট থাকা মডগুলো দেখান
   incompatibleOnly: শুধুমাত্র অসঙ্গতিপূর্ণ বা বাদ পড়া ডিপেন্ডেন্সি মডগুলো দেখান
   unusedOnly: শুধুমাত্র অব্যবহৃত লাইব্রেরি মডগুলো দেখান
+  vendor: "উৎস"
+  vendorCurseforge: "শুধুমাত্র CurseForge থেকে মড দেখান"
+  vendorCurseforgeOnly: "শুধুমাত্র CurseForge থেকে মড দেখান (Modrinth-এ নেই)"
+  vendorCurseforgeOnlyLabel: "শুধু CurseForge"
+  vendorLocal: "শুধুমাত্র স্থানীয় বা অজানা উৎসের মড দেখান"
+  vendorLocalLabel: "স্থানীয়"
+  vendorModrinth: "শুধুমাত্র Modrinth থেকে মড দেখান"
 modInstall:
   archived: '{name} আর্কাইভ করা হয়েছে। লেখক প্রজেক্টটি পুনরায় আর্কাইভ মুক্ত না করা পর্যন্ত {name} আর কোনো আপডেট পাবে না।'
   autoUpgrade:

@@ -969,6 +969,13 @@ modFilter:
   hasUpdateOnly: ONLY SHOW MODZ WITH UPDATS
   incompatibleOnly: ONLY SHOW INCOMPATIBLE OR MISSING DEPENDENCIEZ MISSING MODZ
   unusedOnly: ONLY SHOW UNUSED LIBRAWRIES MODZ
+  vendor: "Sorce"
+  vendorCurseforge: "ONLY SHOW MODZ FRUM CURSEFORGE"
+  vendorCurseforgeOnly: "ONLY SHOW CURSEFORGE-ONLY MODZ (NOT ON MODRINTH)"
+  vendorCurseforgeOnlyLabel: "CurseForge Only"
+  vendorLocal: "ONLY SHOW LOKAL OR MYSTRY MODZ"
+  vendorLocalLabel: "Lokal"
+  vendorModrinth: "ONLY SHOW MODZ FRUM MODRINTH"
 modInstall:
   archived: '{name} HAZ BEEN ARCHIVED. {name} WILL NOT RECEIV ANY FURTHER UPDATS UNLESS DA AUTHOR DECIDES TO UNARCHIVE DA PROJECT.'
   autoUpgrade:
