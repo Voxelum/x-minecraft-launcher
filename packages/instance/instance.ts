@@ -340,6 +340,16 @@ export const InstanceDataSchema = z.object({
     .nullable()
     .optional()
     .catch(undefined),
+  /**
+   * The default single-player world to enter when launching this instance.
+   * When set, launching the instance goes straight into that world instead of
+   * opening the client title screen. The value is the save folder name (the
+   * directory name under the instance's `saves/`), not the world's display
+   * name. Only Minecraft 1.20+ understands the underlying
+   * `--quickPlaySingleplayer` client argument, so the launcher ignores this
+   * pin on older versions.
+   */
+  world: z.string().nullable().optional().catch(undefined),
   /** Various boolean flags */
   showLog: z.boolean().optional().catch(undefined),
   hideLauncher: z.boolean().optional().catch(undefined),

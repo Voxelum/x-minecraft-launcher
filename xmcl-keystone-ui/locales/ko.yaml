@@ -1539,6 +1539,12 @@ save:
   exportTitle: 저장된 월드 내보내기
   gameMode: 게임 모드
   independent: 인스턴스가 독립적인 저장된 월드 폴더를 사용함
+  launchOnStartupUnsupported: Minecraft 1.20+가 필요합니다. 이 인스턴스는 {version}입니다.
+  pinnedHeader: '고정됨: {name}'
+  launchTargetHint: "시작 시 이 월드로 바로 들어갑니다"
+  launchClient: '고정 해제'
+  pinWorld: 시작 시 이 월드로 바로 들어가기
+  unpinWorld: 시작 시 이 월드로 들어가지 않기
   levelName: 레벨 이름
   name: 저장된 월드
   search: 저장된 월드 검색

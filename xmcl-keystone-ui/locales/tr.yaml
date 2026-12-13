@@ -1550,6 +1550,12 @@ save:
   exportTitle: Kaydı Dışa Aktar
   gameMode: oyun modu
   independent: Instance bağımsız kayıtlar klasörü kullanır
+  launchOnStartupUnsupported: Minecraft 1.20+ gerektirir. Bu örnek {version} kullanıyor.
+  pinnedHeader: 'sabitlendi: {name}'
+  launchTargetHint: "Doğrudan bu dünyada başlar"
+  launchClient: 'Sabitlemeyi kaldır'
+  pinWorld: Başlangıçta bu dünyaya gir
+  unpinWorld: Başlangıçta bu dünyaya girme
   levelName: Seviye Adı
   loadMap: Haritayı Yükle
   mapError: Harita Hatası

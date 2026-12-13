@@ -1626,6 +1626,12 @@ save:
   exportTitle: Ausfuhr von Konservierungsmitteln
   gameMode: Spielmodus
   independent: Instanz verwendet unabhängigen Speicherordner
+  launchOnStartupUnsupported: Erfordert Minecraft 1.20+. Diese Instanz verwendet {version}.
+  pinnedHeader: 'fixiert: {name}'
+  launchTargetHint: "Startet direkt in dieser Welt"
+  launchClient: 'Fixierung aufheben'
+  pinWorld: Beim Start in diese Welt springen
+  unpinWorld: Nicht mehr beim Start in diese Welt springen
   levelName: Ebenenname
   name: Speichern | Speichern
   search: Suche nach Speichern

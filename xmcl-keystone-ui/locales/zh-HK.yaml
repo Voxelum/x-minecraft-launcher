@@ -1812,6 +1812,12 @@ save:
   independent: 實例使用獨立嘅存檔資料夾
   linkShared: 喺實例間共用存檔
   linkSharedHint: 將此實例嘅 saves 資料夾連結到全域共用資料夾，讓所有實例共用相同嘅世界存檔。現有嘅存檔會被合併到共用資料夾中。
+  launchOnStartupUnsupported: 需要 Minecraft 1.20+。目前實例版本為 {version}。
+  pinnedHeader: '已固定：{name}'
+  launchTargetHint: "啟動時直接進入此世界"
+  launchClient: '取消固定'
+  pinWorld: 啟動時進入此世界
+  unpinWorld: 取消預設啟動世界
   levelName: 關卡名稱
   loadMap: 載入地圖
   mapError: 地圖錯誤

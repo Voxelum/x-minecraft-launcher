@@ -20,6 +20,7 @@ import { type UserTokenStorage, kUserTokenStorage } from '~/user'
 import { kYggdrasilSeriveRegistry } from '~/user/YggdrasilSeriveRegistry'
 import { IS_DEV } from '~/constant'
 import { normalizeCommandLine } from './utils/cmd'
+import { supportsQuickPlay } from './quickPlay'
 import { isSystemError } from '@xmcl/utils'
 import { VersionService } from './VersionService'
 import { LauncherApp } from '../app/LauncherApp'
@@ -271,10 +272,25 @@ export class LaunchService extends AbstractService implements ILaunchService {
         port: options.server?.port,
       }
       launchOptions.quickPlayMultiplayer = `${options.server.host}${options.server.port ? `:${options.server.port}` : ''}`
-    }
-
-    if (options.world) {
-      launchOptions.quickPlaySingleplayer = options.world
+    } else if (options.world) {
+      // `--quickPlaySingleplayer` exists since Minecraft 1.20 and takes the
+      // save folder name. Older clients treat the argument as unknown and
+      // fail to start, so the pinned world is ignored there. A world that was
+      // renamed or deleted since the pin was created is also skipped instead
+      // of launching with a dangling target.
+      const quickPlaySupported = supportsQuickPlay(version.minecraftVersion)
+      if (!quickPlaySupported) {
+        this.warn(`Ignore quick play target world "${options.world}" since Minecraft ${version.minecraftVersion} does not support --quickPlaySingleplayer`)
+      } else if (options.world !== basename(options.world)) {
+        this.warn(`Ignore quick play target world "${options.world}" since it is not a plain save folder name`)
+      } else {
+        const worldPath = minecraftFolder.getPath('saves', options.world)
+        if (await stat(worldPath).then(() => true).catch(() => false)) {
+          launchOptions.quickPlaySingleplayer = options.world
+        } else {
+          this.warn(`Ignore quick play target world "${options.world}" since the save no longer exists at ${worldPath}`)
+        }
+      }
     }
 
     return launchOptions

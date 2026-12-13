@@ -1812,6 +1812,12 @@ save:
   exportTitle: 导出存档
   gameMode: 游戏模式
   independent: 实例使用独立的存档文件夹
+  launchOnStartupUnsupported: 需要 Minecraft 1.20+。当前实例版本为 {version}。
+  pinnedHeader: '已固定：{name}'
+  launchTargetHint: "启动时直接进入此世界"
+  launchClient: '取消固定'
+  pinWorld: 启动时进入此世界
+  unpinWorld: 取消默认启动世界
   levelName: 关卡名称
   loadMap: 加载地图
   mapError: 地图错误

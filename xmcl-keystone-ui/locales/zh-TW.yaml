@@ -1671,6 +1671,12 @@ save:
   exportTitle: 匯出存檔
   gameMode: 遊戲模式
   independent: 實例使用獨立的存檔資料夾
+  launchOnStartupUnsupported: 需要 Minecraft 1.20+。目前實例版本為 {version}。
+  pinnedHeader: '已固定：{name}'
+  launchTargetHint: "啟動時直接進入此世界"
+  launchClient: '取消固定'
+  pinWorld: 啟動時進入此世界
+  unpinWorld: 取消預設啟動世界
   levelName: 關卡名稱
   name: 地圖存檔 | 地圖存檔
   search: 搜尋地圖

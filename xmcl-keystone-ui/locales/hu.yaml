@@ -1595,6 +1595,12 @@ save:
   exportTitle: Mentés exportálása
   gameMode: játék mód
   independent: Példány használjon független mentési mappát
+  launchOnStartupUnsupported: Minecraft 1.20+ szükséges. Ez a példány {version} verziót használ.
+  pinnedHeader: 'rögzítve: {name}'
+  launchTargetHint: "Egyenesen ebbe a világba indul"
+  launchClient: 'Rögzítés feloldása'
+  pinWorld: Indítás közben lépj be ebbe a világba
+  unpinWorld: Ne lépj be ebbe a világba indításkor
   levelName: Szint neve
   loadMap: Térkép betöltése
   mapError: Térkép hiba

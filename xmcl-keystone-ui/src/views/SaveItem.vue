@@ -39,6 +39,27 @@
         :text="installedOne.gameVersion"
       />
     </template>
+    <template
+      v-if="installedOne && !selectionMode"
+      #title-actions
+    >
+      <span
+        v-shared-tooltip="() => pinTooltip"
+        class="d-inline-flex"
+      >
+        <v-btn
+          :icon="isPinned ? 'push_pin' : 'push_pin_outline'"
+          variant="text"
+          size="x-small"
+          density="comfortable"
+          :color="isPinned ? 'primary' : undefined"
+          :disabled="!supportsQuickPlay"
+          :aria-label="pinTooltip"
+          :data-testid="`save-pin-${saveName}`"
+          @click.stop="togglePin"
+        />
+      </span>
+    </template>
   </MarketItem>
 </template>
 
@@ -50,9 +71,10 @@ import { kInstance } from '@/composables/instance'
 import { InstanceSaveFile, kInstanceSave } from '@/composables/instanceSave'
 import { useService } from '@/composables/service'
 import { BuiltinImages } from '@/constant'
+import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { ProjectEntry } from '@/util/search'
-import { BaseServiceKey, InstanceSavesServiceKey } from '@xmcl/runtime-api'
+import { BaseServiceKey, InstanceSavesServiceKey, InstanceServiceKey } from '@xmcl/runtime-api'
 
 const props = defineProps<{
   item: ProjectEntry<InstanceSaveFile>
@@ -79,9 +101,39 @@ const onDropFiles = (paths: string[]) => {
 const { t } = useI18n()
 const { showItemInDirectory } = useService(BaseServiceKey)
 const { exportSave } = useService(InstanceSavesServiceKey)
+const { editInstance } = useService(InstanceServiceKey)
 const { duplicateSave } = injection(kInstanceSave)
 const { showSaveDialog } = windowController
-const { path } = injection(kInstance)
+const { path, instance } = injection(kInstance)
+
+/**
+ * The pinned default quick-play world of this instance (`--quickPlaySingleplayer`
+ * takes the save folder name, not the display name).
+ */
+const saveName = computed(() => installedOne.value?.name ?? '')
+const isPinned = computed(() => !!saveName.value && instance.value?.world === saveName.value)
+/**
+ * `--quickPlaySingleplayer` only exists since Minecraft 1.20. Pinning a world
+ * on an older client would silently do nothing, so disable it there.
+ */
+const supportsQuickPlay = computed(() => {
+  const match = /^(\d+)\.(\d+)/.exec(instance.value?.runtime.minecraft ?? '')
+  if (!match) return false
+  return Number(match[1]) > 1 || Number(match[2]) >= 20
+})
+const pinTooltip = computed(() => {
+  if (!supportsQuickPlay.value) {
+    return t('save.launchOnStartupUnsupported', { version: instance.value?.runtime.minecraft || '?' })
+  }
+  return isPinned.value ? t('save.unpinWorld') : t('save.pinWorld')
+})
+async function togglePin() {
+  if (!supportsQuickPlay.value || !saveName.value) return
+  await editInstance({
+    instancePath: path.value,
+    world: isPinned.value ? null : saveName.value,
+  })
+}
 async function doExport(name: string) {
   const { filePath } = await showSaveDialog({
     title: t('save.exportTitle'),

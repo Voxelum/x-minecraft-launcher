@@ -1638,6 +1638,12 @@ save:
   exportTitle: Експортувати збереження
   gameMode: Режим гри
   independent: Екземпляр використовує незалежну папку збережень
+  launchOnStartupUnsupported: Потрібен Minecraft 1.20+. Цей екземпляр використовує {version}.
+  pinnedHeader: 'закріплено: {name}'
+  launchTargetHint: "Запускається одразу в цьому світі"
+  launchClient: 'Зняти закріплення'
+  pinWorld: Запускати цей світ під час старту
+  unpinWorld: Не запускати цей світ під час старту
   levelName: Назва світу
   map:
     tabTitle: Карта світу

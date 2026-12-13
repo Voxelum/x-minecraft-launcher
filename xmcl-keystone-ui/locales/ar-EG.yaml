@@ -1755,6 +1755,12 @@ save:
   independent: النسخة بتستخدم مجلد عوالم مستقل
   linkShared: مشاركة العوالم بين النسخ
   linkSharedHint: اربط مجلد عوالم النسخة دي بالمجلد العالمي المشترك عشان كل النسخ تشارك نفس العوالم. العوالم الحالية هتتدمج في المجلد المشترك.
+  launchOnStartupUnsupported: بيحتاج Minecraft 1.20+. النسخة دي شغالة على {version}.
+  pinnedHeader: 'مثبت: {name}'
+  launchTargetHint: "بتبدأ على طول في العالم ده"
+  launchClient: 'إلغاء التثبيت'
+  pinWorld: البدء مباشرة في العالم ده عند التشغيل
+  unpinWorld: إيقاف البدء في العالم ده عند التشغيل
   levelName: اسم العالم
   loadMap: تحميل الخريطة
   mapError: خطأ في الخريطة

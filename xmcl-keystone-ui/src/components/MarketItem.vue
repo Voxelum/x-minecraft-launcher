@@ -88,6 +88,7 @@
           {{ (isEnabled ? item.localizedTitle : '') || title || item.title }}
         </span>
         <slot name="title-chip" />
+        <slot name="title-actions" />
         <v-badge v-if="hasUpdate" color="red" dot inline />
         <template v-if="!slots.append && item.installed.length > 0 && getContextMenuItems">
           <v-icon

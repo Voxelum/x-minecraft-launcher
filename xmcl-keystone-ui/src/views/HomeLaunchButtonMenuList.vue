@@ -279,6 +279,11 @@
                 map
               </v-icon>
             </template>
+            <template v-if="world.isDefault" #append>
+              <v-icon size="16" color="primary" :title="t('save.pinWorld')">
+                push_pin
+              </v-icon>
+            </template>
           </v-list-item>
         </template>
       </v-list>
@@ -376,7 +381,7 @@ function onLaunchToServer(server: { host: string; port?: number }) {
 }
 
 // Local worlds the user can jump straight into via quick play, most recently
-// played first.
+// played first. The pinned default world (if any) is marked.
 const worldList = computed(() => {
   return [...saves.value]
     .sort((a, b) => (b.lastPlayed ?? 0) - (a.lastPlayed ?? 0))
@@ -386,6 +391,7 @@ const worldList = computed(() => {
       title: s.levelName || s.name,
       subtitle: s.gameVersion || '',
       icon: s.icon?.replace(/\\/g, '\\\\') || '',
+      isDefault: !!instance.value?.world && s.name === instance.value.world,
     }))
 })
 

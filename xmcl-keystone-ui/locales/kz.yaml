@@ -1550,6 +1550,12 @@ save:
   exportTitle: Сақталған ойынды экспорттау
   gameMode: ойын режимі
   independent: Жеке жағдай тәуелді сақталған ойындар қалтасын қолданады
+  launchOnStartupUnsupported: Minecraft 1.20+ қажет. Бұл дана {version} нұсқасын қолданады.
+  pinnedHeader: 'бекітілген: {name}'
+  launchTargetHint: "Осы әлемге тікелей кіреді"
+  launchClient: 'Бекітуді алып тастау'
+  pinWorld: Іске қосылғанда осы әлемге кір
+  unpinWorld: Іске қосылғанда осы әлемге кірмеу
   levelName: Деңгей атауы
   loadMap: Картаны жүктеу
   mapError: Картаның қатесі

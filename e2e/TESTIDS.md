@@ -294,7 +294,7 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `market-detail-install` | [`xmcl-keystone-ui/src/components/MarketProjectDetail.vue#L177`](../xmcl-keystone-ui/src/components/MarketProjectDetail.vue#L177) |
 | `market-filter-favorite-tab` | [`xmcl-keystone-ui/src/components/MarketFilterPanel.vue#L42`](../xmcl-keystone-ui/src/components/MarketFilterPanel.vue#L42) |
 | `market-item-install` | [`xmcl-keystone-ui/src/components/MarketItem.vue#L61`](../xmcl-keystone-ui/src/components/MarketItem.vue#L61) |
-| `market-multi-select-toggle` | [`xmcl-keystone-ui/src/views/Mod.vue#L91`](../xmcl-keystone-ui/src/views/Mod.vue#L91)<br>[`xmcl-keystone-ui/src/views/ResourcePack.vue#L26`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L26)<br>[`xmcl-keystone-ui/src/views/ShaderPack.vue#L26`](../xmcl-keystone-ui/src/views/ShaderPack.vue#L26) |
+| `market-multi-select-toggle` | [`xmcl-keystone-ui/src/views/Mod.vue#L91`](../xmcl-keystone-ui/src/views/Mod.vue#L91)<br>[`xmcl-keystone-ui/src/views/ResourcePack.vue#L27`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L27)<br>[`xmcl-keystone-ui/src/views/ShaderPack.vue#L27`](../xmcl-keystone-ui/src/views/ShaderPack.vue#L27) |
 | `market-page-size` | [`xmcl-keystone-ui/src/components/MarketFilterPanel.vue#L101`](../xmcl-keystone-ui/src/components/MarketFilterPanel.vue#L101) |
 | `market-toggle-collapse-all` | [`xmcl-keystone-ui/src/views/Mod.vue#L103`](../xmcl-keystone-ui/src/views/Mod.vue#L103) |
 | `me-ai-create-skin-btn` | [`xmcl-keystone-ui/src/views/MeProfilePanel.vue#L47`](../xmcl-keystone-ui/src/views/MeProfilePanel.vue#L47) |
@@ -376,11 +376,11 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `remote-server-test` | [`xmcl-keystone-ui/src/views/BaseSettingServerRemote.vue#L126`](../xmcl-keystone-ui/src/views/BaseSettingServerRemote.vue#L126) |
 | `resource-pack-drag-handle` | [`xmcl-keystone-ui/src/views/ResourcePackItem.vue#L24`](../xmcl-keystone-ui/src/views/ResourcePackItem.vue#L24) |
 | `resource-pack-item` | [`xmcl-keystone-ui/src/views/ResourcePackItem.vue#L3`](../xmcl-keystone-ui/src/views/ResourcePackItem.vue#L3) |
-| `resourcepack-ai-create-card` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L97`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L97) |
-| `resourcepack-empty-ai-btn` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L46`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L46) |
+| `resourcepack-ai-create-card` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L98`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L98) |
+| `resourcepack-empty-ai-btn` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L47`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L47) |
 | `restore-backup-btn` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L43`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L43) |
-| `save-ai-create-card` | [`xmcl-keystone-ui/src/views/Save.vue#L70`](../xmcl-keystone-ui/src/views/Save.vue#L70) |
-| `save-empty-ai-btn` | [`xmcl-keystone-ui/src/views/Save.vue#L26`](../xmcl-keystone-ui/src/views/Save.vue#L26) |
+| `save-ai-create-card` | [`xmcl-keystone-ui/src/views/Save.vue#L71`](../xmcl-keystone-ui/src/views/Save.vue#L71) |
+| `save-empty-ai-btn` | [`xmcl-keystone-ui/src/views/Save.vue#L27`](../xmcl-keystone-ui/src/views/Save.vue#L27) |
 | `save-world-map-canvas` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L10`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L10) |
 | `save-world-map-copy` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L103`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L103) |
 | `save-world-map-delete` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L128`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L128) |
@@ -389,9 +389,9 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `save-world-map-legend` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L70`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L70) |
 | `save-world-map-paste` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L116`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L116) |
 | `save-world-map-place-bar` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L155`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L155) |
-| `server-console-error` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L331`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L331) |
-| `server-console-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L310`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L310) |
-| `server-console-send` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L319`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L319) |
+| `server-console-error` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L344`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L344) |
+| `server-console-input` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L323`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L323) |
+| `server-console-send` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L332`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L332) |
 | `server-eula` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L23`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L23) |
 | `server-eula-checkbox` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L29`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L29) |
 | `server-launch-error` | [`xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L6`](../xmcl-keystone-ui/src/views/BaseSettingServerRun.vue#L6) |

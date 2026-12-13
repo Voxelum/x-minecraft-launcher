@@ -1646,6 +1646,12 @@ save:
   exportTitle: Exporter la sauvegarde
   gameMode: mode de jeu
   independent: L'instance utilise un dossier de sauvegarde indépendant
+  launchOnStartupUnsupported: Nécessite Minecraft 1.20+. Cette instance utilise {version}.
+  pinnedHeader: 'épinglé : {name}'
+  launchTargetHint: "Démarre directement dans ce monde"
+  launchClient: "Retirer l'épingle"
+  pinWorld: Lancer directement dans ce monde au démarrage
+  unpinWorld: Ne plus lancer dans ce monde au démarrage
   levelName: Nom du niveau
   name: Sauvegarde | Sauvegardes
   search: Rechercher des enregistrements

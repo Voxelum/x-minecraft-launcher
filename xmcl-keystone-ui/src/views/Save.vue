@@ -15,7 +15,36 @@
       <MarketListHeader
         v-model:dense="denseView"
         :label="`${items.length} ${t('save.name', items.length)}`"
-      />
+      >
+        <template #badges>
+          <span
+            v-if="pinnedWorld"
+            class="text-xs text-gray-500 whitespace-nowrap overflow-hidden overflow-ellipsis"
+          >
+            · {{ t('save.pinnedHeader', { name: pinnedWorld.title }) }}
+          </span>
+        </template>
+      </MarketListHeader>
+    </template>
+    <template #list-footer>
+      <div
+        v-if="pinnedWorld"
+        class="flex items-center justify-between gap-2 border-t border-[var(--color-border)] px-3 py-2"
+      >
+        <span class="min-w-0 truncate text-xs text-gray-500">
+          {{ t('save.launchTargetHint') }}
+        </span>
+        <v-btn
+          size="x-small"
+          variant="text"
+          color="grey"
+          prepend-icon="rocket_launch"
+          data-testid="save-unpin-world"
+          @click="unpinWorld"
+        >
+          {{ t('save.launchClient') }}
+        </v-btn>
+      </div>
     </template>
     <template #placeholder>
       <MarketEmptyPlaceholder>
@@ -267,7 +296,7 @@ import { BuiltinImages } from '@/constant'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { ProjectEntry } from '@/util/search'
-import { BaseServiceKey, InstanceSavesServiceKey, MarketType } from '@xmcl/runtime-api'
+import { BaseServiceKey, InstanceSavesServiceKey, InstanceServiceKey, MarketType } from '@xmcl/runtime-api'
 import SimpleDialog from '../components/SimpleDialog.vue'
 import { useSimpleDialog } from '../composables/dialog'
 import { kInstance } from '../composables/instance'
@@ -277,8 +306,24 @@ import SaveTargetSelect from './SaveTargetSelect.vue'
 import { kSearchModel } from '@/composables/search'
 import { sort } from '@/composables/sortBy'
 
-const { path } = injection(kInstance)
+const { path, instance } = injection(kInstance)
 const { error, deleteSave, saves, sharedSaves, revalidate } = injection(kInstanceSave)
+
+// The instance's pinned default quick-play world, resolved from the loaded
+// save list so the header shows the world's display name instead of the
+// folder name. A pinned world that no longer exists still shows up so the
+// user can clear the pin.
+const pinnedWorld = computed(() => {
+  const name = instance.value?.world
+  if (!name) return undefined
+  const save = saves.value.find((s) => s.name === name)
+  return { name, title: save?.levelName || save?.name || name }
+})
+const { editInstance } = useService(InstanceServiceKey)
+async function unpinWorld() {
+  if (!instance.value?.world) return
+  await editInstance({ instancePath: path.value, world: null })
+}
 
 // Installed datapacks across all saves, grouped by save path. Rendered as
 // indented child rows under their save in the local (installed) view.
