@@ -1576,6 +1576,12 @@ save:
   exportTitle: Exportar o Save
   gameMode: modo de jogo
   independent: Instância usa pasta de saves independente
+  launchOnStartupUnsupported: Requer Minecraft 1.20+. Esta instância usa {version}.
+  pinnedHeader: 'fixado: {name}'
+  launchTargetHint: "Inicia direto neste mundo"
+  launchClient: 'Desafixar'
+  pinWorld: Iniciar diretamente neste mundo
+  unpinWorld: Parar de iniciar neste mundo
   levelName: Nome do Nível
   name: Save | Saves
   search: Buscar Saves

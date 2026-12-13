@@ -173,6 +173,10 @@ export async function generateLaunchOptionsWithGlobal(
     side,
     resolution: inst.resolution ?? globalResolution,
     server: inst.server ?? undefined,
+    // The pinned default world (see `InstanceData.world`). `LaunchService`
+    // drops it when a server is targeted as well, or when the client version
+    // predates quick play.
+    world: inst.world ?? undefined,
     ...overrides,
   }
   return options

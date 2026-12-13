@@ -1770,6 +1770,12 @@ save:
   independent: Instansi menggunakan folder simpanan terpisah
   linkShared: Bagikan simpanan di seluruh instansi
   linkSharedHint: Hubungkan folder simpanan instansi ini ke folder bersama global sehingga semua instansi berbagi dunia yang sama. Simpanan yang ada akan digabungkan ke folder bersama.
+  launchOnStartupUnsupported: Memerlukan Minecraft 1.20+. Instance ini memakai {version}.
+  pinnedHeader: 'disematkan: {name}'
+  launchTargetHint: "Langsung masuk ke dunia ini"
+  launchClient: 'Lepas sematan'
+  pinWorld: Langsung masuk ke dunia ini saat mulai
+  unpinWorld: Berhenti masuk ke dunia ini saat mulai
   levelName: Nama Tingkat
   loadMap: Muat Peta
   mapError: Kesalahan Peta

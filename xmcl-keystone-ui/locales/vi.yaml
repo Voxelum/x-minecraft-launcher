@@ -1770,6 +1770,12 @@ save:
   independent: Phiên bản sử dụng thư mục lưu trữ độc lập
   linkShared: Chia sẻ thế giới giữa các phiên bản
   linkSharedHint: Liên kết thư mục saves của phiên bản này với thư mục chia sẻ chung để tất cả các phiên bản dùng chung thế giới. Các thế giới hiện có sẽ được gộp vào thư mục chia sẻ.
+  launchOnStartupUnsupported: Yêu cầu Minecraft 1.20+. Instance này dùng {version}.
+  pinnedHeader: 'đã ghim: {name}'
+  launchTargetHint: "Khởi động thẳng vào thế giới này"
+  launchClient: 'Bỏ ghim'
+  pinWorld: Khởi động thẳng vào thế giới này
+  unpinWorld: Không khởi động vào thế giới này nữa
   levelName: Tên thế giới (Level Name)
   loadMap: Tải bản đồ
   mapError: Lỗi bản đồ

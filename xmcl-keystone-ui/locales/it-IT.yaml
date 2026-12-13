@@ -1600,6 +1600,12 @@ save:
   exportTitle: Esporta il salvataggio
   gameMode: modalità di gioco
   independent: L'istanza utilizza una cartella di salvataggio indipendente
+  launchOnStartupUnsupported: Richiede Minecraft 1.20+. Questa istanza usa {version}.
+  pinnedHeader: 'fissato: {name}'
+  launchTargetHint: "Avvia direttamente in questo mondo"
+  launchClient: 'Rimuovi'
+  pinWorld: Avvia direttamente in questo mondo
+  unpinWorld: Non avviare più in questo mondo
   levelName: Nome del livello
   name: Salva | Salva
   search: Cerca salvataggi

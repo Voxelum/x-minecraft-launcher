@@ -95,3 +95,39 @@ describe('generateLaunchOptionsWithGlobal Java options', () => {
     expect(options.vmOptions).toEqual([])
   })
 })
+
+describe('generateLaunchOptionsWithGlobal quick play targets', () => {
+  test('passes the pinned instance world to the launch options', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance({ world: 'My World' }),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      { ...baseOptions },
+    )
+
+    expect(options.world).toBe('My World')
+    expect(options.server).toBeUndefined()
+  })
+
+  test('has no world when the instance does not pin one', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance(),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      { ...baseOptions },
+    )
+
+    expect(options.world).toBeUndefined()
+  })
+
+  test('a one-off world override wins over the pinned world', async () => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance({ world: 'pinned-world' }),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      { ...baseOptions, overrides: { world: 'one-off-world' } },
+    )
+
+    expect(options.world).toBe('one-off-world')
+  })
+})

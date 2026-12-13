@@ -1565,6 +1565,12 @@ save:
   exportTitle: EXPORT DA SAVE
   gameMode: GAME MODE
   independent: INSTANCE USE INDEPENDENT SAVES FOLDR
+  launchOnStartupUnsupported: Needz Minecraft 1.20+. Dis instance runz {version}.
+  pinnedHeader: 'pinned: {name}'
+  launchTargetHint: "Goez strate into dis world"
+  launchClient: 'Unpin'
+  pinWorld: Go strate into dis world on startup
+  unpinWorld: Stop goin strate into dis world
   levelName: LEVEL NAME
   loadMap: LOAD MAP
   mapError: MAP ERROR

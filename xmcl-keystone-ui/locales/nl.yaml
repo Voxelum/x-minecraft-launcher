@@ -1563,6 +1563,12 @@ save:
   exportTitle: Exporteer de Save
   gameMode: spelmodus
   independent: Instance gebruikt onafhankelijke saves map
+  launchOnStartupUnsupported: Vereist Minecraft 1.20+. Deze instantie gebruikt {version}.
+  pinnedHeader: 'vastgezet: {name}'
+  launchTargetHint: "Start direct in deze wereld"
+  launchClient: 'Losmaken'
+  pinWorld: Start direct in deze wereld
+  unpinWorld: Niet meer direct in deze wereld starten
   levelName: Wereldnaam
   loadMap: Kaart laden
   mapError: Kan kaart niet laden

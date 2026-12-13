@@ -1582,6 +1582,12 @@ save:
   exportTitle: تصدير الحفظ
   gameMode: وضع اللعبة
   independent: مثيل يستخدم مجلد الحفظ المستقل
+  launchOnStartupUnsupported: يتطلب Minecraft 1.20+. هذه النسخة تستخدم {version}.
+  pinnedHeader: 'مثبّت: {name}'
+  launchTargetHint: "يبدأ مباشرة في هذا العالم"
+  launchClient: 'إلغاء التثبيت'
+  pinWorld: البدء مباشرة في هذا العالم
+  unpinWorld: إيقاف البدء في هذا العالم
   levelName: اسم المستوى
   loadMap: تحميل الخريطة
   mapError: خطأ في الخريطة

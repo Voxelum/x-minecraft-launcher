@@ -70,6 +70,7 @@
               name="placeholder"
             />
           </div>
+          <slot name="list-footer" />
         </div>
       </template>
       <template #right>

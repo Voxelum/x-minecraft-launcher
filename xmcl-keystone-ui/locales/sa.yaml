@@ -1768,6 +1768,12 @@ save:
   independent: क्षणः स्वतन्त्र-रक्षितकोशं प्रयुङ्क्ते
   linkShared: क्षणेषु रक्षितक्रीडाः साझयतु
   linkSharedHint: क्षणस्य रक्षितकोशं वैश्विक-साझितकोशेन सह शृङ्खलयतु।
+  launchOnStartupUnsupported: Minecraft 1.20+ आवश्यकम्। अयं प्रतिरूपः {version} उपयुङ्क्ते।
+  pinnedHeader: 'स्थिरीकृतम्: {name}'
+  launchTargetHint: "सीधमेव एतस्मिन् लोके प्रारभते"
+  launchClient: 'स्थिरीकरणं अपनय'
+  pinWorld: प्रारम्भे सीधमेव एतस्मिन् लोके प्रविश
+  unpinWorld: प्रारम्भे एतस्मिन् लोके मा प्रविश
   levelName: स्तरनाम
   loadMap: मानचित्रं भारयतु
   mapError: मानचित्रदोषः

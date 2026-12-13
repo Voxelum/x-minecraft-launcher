@@ -1666,6 +1666,12 @@ save:
   exportTitle: Eksportuj świat
   gameMode: Tryb gry
   independent: Instancja korzysta z niezależnego folderu zapisu
+  launchOnStartupUnsupported: Wymaga Minecraft 1.20+. Ta instancja używa {version}.
+  pinnedHeader: 'przypięto: {name}'
+  launchTargetHint: "Uruchamia się bezpośrednio w tym świecie"
+  launchClient: 'Odepnij'
+  pinWorld: Uruchamiaj bezpośrednio w tym świecie
+  unpinWorld: Nie uruchamiaj bezpośrednio w tym świecie
   levelName: Nazwa świata
   name: Świat | Światy
   properties: Właściwości świata

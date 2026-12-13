@@ -1565,6 +1565,12 @@ save:
   exportTitle: Exporteer de Save
   gameMode: spelmodus
   independent: Instantie gebruikt onafhankelijke saves-map
+  launchOnStartupUnsupported: Require Minecraft 1.20+. Esta instancia usa {version}.
+  pinnedHeader: 'fixado: {name}'
+  launchTargetHint: "Inicia directamente neste mundo"
+  launchClient: 'Desfixar'
+  pinWorld: Iniciar directamente neste mundo
+  unpinWorld: Deixar de iniciar neste mundo
   levelName: Levelnaam
   loadMap: Cargar mapa
   mapError: Erro do mapa

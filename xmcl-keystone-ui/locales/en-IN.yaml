@@ -1770,6 +1770,12 @@ save:
   independent: Instance use independent saves folder
   linkShared: Share saves across instances
   linkSharedHint: Link this instance's saves folder to the global shared folder so all instances share the same worlds. Existing saves are merged into the shared folder.
+  launchOnStartupUnsupported: Requires Minecraft 1.20+. This instance runs {version}.
+  pinnedHeader: 'pinned: {name}'
+  launchTargetHint: "Launches straight into this world"
+  launchClient: 'Unpin'
+  pinWorld: Launch into this world on startup
+  unpinWorld: Stop launching into this world
   levelName: Level Name
   loadMap: Load Map
   mapError: Map Error

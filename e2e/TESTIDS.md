@@ -6,7 +6,7 @@ This file is the contract between the launcher UI in `xmcl-keystone-ui/` and the
 
 If the anchor you need is not here, add a `data-testid="…"` attribute to the corresponding Vue component, then re-run `pnpm gen:testids`.
 
-**Total anchors:** 513 (in 362 Vue files)
+**Total anchors:** 514 (in 362 Vue files)
 
 | Test ID | Defined in |
 |---|---|
@@ -384,8 +384,9 @@ If the anchor you need is not here, add a `data-testid="…"` attribute to the c
 | `resourcepack-ai-create-card` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L98`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L98) |
 | `resourcepack-empty-ai-btn` | [`xmcl-keystone-ui/src/views/ResourcePack.vue#L47`](../xmcl-keystone-ui/src/views/ResourcePack.vue#L47) |
 | `restore-backup-btn` | [`xmcl-keystone-ui/src/views/SettingBackup.vue#L43`](../xmcl-keystone-ui/src/views/SettingBackup.vue#L43) |
-| `save-ai-create-card` | [`xmcl-keystone-ui/src/views/Save.vue#L71`](../xmcl-keystone-ui/src/views/Save.vue#L71) |
-| `save-empty-ai-btn` | [`xmcl-keystone-ui/src/views/Save.vue#L27`](../xmcl-keystone-ui/src/views/Save.vue#L27) |
+| `save-ai-create-card` | [`xmcl-keystone-ui/src/views/Save.vue#L100`](../xmcl-keystone-ui/src/views/Save.vue#L100) |
+| `save-empty-ai-btn` | [`xmcl-keystone-ui/src/views/Save.vue#L56`](../xmcl-keystone-ui/src/views/Save.vue#L56) |
+| `save-unpin-world` | [`xmcl-keystone-ui/src/views/Save.vue#L42`](../xmcl-keystone-ui/src/views/Save.vue#L42) |
 | `save-world-map-canvas` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L10`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L10) |
 | `save-world-map-copy` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L103`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L103) |
 | `save-world-map-delete` | [`xmcl-keystone-ui/src/components/SaveWorldMap.vue#L128`](../xmcl-keystone-ui/src/components/SaveWorldMap.vue#L128) |

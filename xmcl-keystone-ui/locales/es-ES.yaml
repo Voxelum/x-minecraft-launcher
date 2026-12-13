@@ -1716,6 +1716,12 @@ save:
   duplicate: Duplicar Partida
   gameMode: modo de juego
   independent: La instancia utiliza una carpeta de guardado independiente
+  launchOnStartupUnsupported: Requiere Minecraft 1.20+. Esta instancia usa {version}.
+  pinnedHeader: 'fijado: {name}'
+  launchTargetHint: "Inicia directamente en este mundo"
+  launchClient: 'Desfijar'
+  pinWorld: Iniciar directamente en este mundo
+  unpinWorld: Dejar de iniciar en este mundo
   levelName: Nombre del nivel
   name: Partida Guardada | Partidas Guardadas
   search: Buscar guardados
