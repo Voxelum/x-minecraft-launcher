@@ -931,18 +931,36 @@ const instanceItems = computed(() => {
   flex-shrink: 1;
   overflow: hidden;
   background: transparent !important;
+  /* Reserve room for hover scale/lift shadows (blur 14px + y offset 5px), glow
+     indicator (blur 16px), and pin badges so the scroll viewport never
+     hard-clips them into a rectangular box. */
+  padding: 16px 14px;
+  margin: -16px -14px;
+}
+
+.sidebar-notch__container > .sidebar-notch__section,
+.sidebar-notch__container > .sidebar-notch-item,
+.sidebar-notch__container > .sidebar-notch__divider {
+  position: relative;
+  z-index: 1;
 }
 
 .sidebar-notch--vertical .sidebar-notch__instances {
   flex-direction: column;
-  max-height: 320px;
+  max-height: 348px;
   overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 16px;
+  margin: -14px -16px;
 }
 
 .sidebar-notch--horizontal .sidebar-notch__instances {
   flex-direction: row;
-  max-width: 420px;
+  max-width: 448px;
   overflow-x: auto;
+  overflow-y: hidden;
+  padding: 16px 14px;
+  margin: -16px -14px;
 }
 
 .sidebar-notch__instances::-webkit-scrollbar {
