@@ -1,9 +1,11 @@
+import { access } from 'fs/promises'
 import {
   ServerFSExporter,
   ServerSSHExporter,
   parseInstanceFiles,
   parseLauncherData,
   type InstanceFile,
+  type ServerExportFile,
 } from '@xmcl/instance'
 import {
   InstanceIOServiceKey,
@@ -36,16 +38,39 @@ export class InstanceIOService extends AbstractService implements IInstanceIOSer
     super(app)
   }
 
+  private async resolveServerExportFiles(
+    gameDirectory: string,
+    files: InstanceFile[],
+  ): Promise<ServerExportFile[]> {
+    const serverDir = join(gameDirectory, 'server')
+    return Promise.all(
+      files.map(async (f) => {
+        const serverSource = join(serverDir, f.path)
+        const hasServerFile = await access(serverSource)
+          .then(() => true)
+          .catch(() => false)
+        return {
+          path: f.path,
+          source: hasServerFile ? serverSource : join(gameDirectory, f.path),
+        }
+      }),
+    )
+  }
+
   async exportInstanceAsServer(options: ExportInstanceAsServerOptions): Promise<void> {
     const launchService = await this.app.registry.get(LaunchService)
     const versionService = await this.app.registry.get(VersionService)
     const serverVersion = await versionService.resolveServerVersion(options.options.version)
     const ops = await launchService.generateServerOptions(options.options, serverVersion)
+    const resolvedFiles = await this.resolveServerExportFiles(
+      options.options.gameDirectory,
+      options.files,
+    )
     if (options.output.type === 'folder') {
       await new ServerFSExporter(this.getPath(), options.output.path).exportInstance(
         options.options.gameDirectory,
         ops,
-        options.files.map((f) => f.path),
+        resolvedFiles,
       )
     } else if (options.output.type === 'ssh') {
       const manager = await this.app.registry.getOrCreate(SSHManager)
@@ -65,7 +90,7 @@ export class InstanceIOService extends AbstractService implements IInstanceIOSer
         exporter,
         options.options.gameDirectory,
         ops,
-        options.files.map((f) => f.path),
+        resolvedFiles,
       )
 
       sftp.end()

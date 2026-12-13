@@ -1191,6 +1191,7 @@ modpack:
   name: 整合包
   overrides: 整合包打包覆盖 (overrides)
   selectDefaultFiles: 选择默认文件
+  autoSelectServerCompatible: "自动选择服务端兼容文件"
   bindProject: 绑定项目
   bindProjectHint: 选择当前 Modrinth 账号有权管理的整合包项目。
   bindProjectTypeImmutableHint: Modrinth 会在项目的第一个版本上传后确定项目类型，之后无法修改。还没有任何版本的草稿项目仍可在此绑定，但已发布为 mod/资源包等类型的项目无法转换为整合包，请使用“创建新项目”来发布。
@@ -2002,12 +2003,15 @@ server:
   expectedVersions: 已支持的版本
   export: 导出服务器
   exportNoFilesHint: 找不到服务器文件。 请先安装一次服务端以生成所需文件。
+  exportStandaloneHint: "尚无自定义服务端覆盖文件 — 导出将自动打包此实例中 {count} 个服务端兼容文件。"
   exportOption: 服务器导出选项
   exportSSHAuthenticationFailed: 所有身份验证方法都失败了。 请检查用户名/密码或私钥。
   exportSSHOptions: SSH选项
   exportSSHPrivateKeyPath: SSH私钥路径
   exportSSHRemotePath: 远程服务器路径
   exportToFolder: 导出到文件夹
+  exportToZip: "导出服务端压缩包"
+  syncMods: "同步模组"
   filterVersion: 筛选服务器相应的 Minecraft 版本
   host: 服务器地址
   hostHint: 服务器的 IP 地址（和端口号）

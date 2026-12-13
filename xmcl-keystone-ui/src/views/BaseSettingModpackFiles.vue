@@ -119,7 +119,7 @@
       <div class="flex items-center gap-2 min-w-0">
         <v-tabs v-model="fileSide" density="compact" color="primary" class="modpack-file-tabs">
           <v-tab value="client" size="small"><v-icon start size="small">desktop_windows</v-icon>{{ t('shared.client') }}</v-tab>
-          <v-tab value="server" size="small" :disabled="!hasServerFiles"><v-icon start size="small">dns</v-icon>{{ t('shared.server') }}</v-tab>
+          <v-tab value="server" size="small"><v-icon start size="small">dns</v-icon>{{ t('shared.server') }}</v-tab>
         </v-tabs>
         <v-text-field
           v-model="filterText"
@@ -150,6 +150,15 @@
           @click="toggleSelectAll"
         />
         <v-btn
+          v-if="fileSide === 'client'"
+          v-shared-tooltip="() => t('modpack.autoSelectServerCompatible')"
+          variant="text"
+          icon="dns"
+          size="small"
+          :disabled="refreshing || !cache.files.length"
+          @click="autoSelectServerCompatible"
+        />
+        <v-btn
           v-shared-tooltip="() => t('modpack.selectDefaultFiles')"
           variant="text"
           icon="restore"
@@ -175,7 +184,15 @@
         :scroll-element="scrollElement"
       >
         <template #default="{ item }">
-          <div v-if="fileSide === 'client' && (item.curseforge || item.modrinth)" class="inline-flex gap-2" @click.stop>
+          <div v-if="fileSide === 'client' && isEnvToggleable(item)" class="inline-flex items-center gap-2" @click.stop>
+            <v-chip
+              size="x-small"
+              label
+              variant="tonal"
+              :color="getEnvBadgeColor(item)"
+            >
+              {{ getEnvBadgeText(item) }}
+            </v-chip>
             <div class="v-btn-toggle v-btn-toggle--density-compact">
               <v-btn
                 v-shared-tooltip="() => getEnvText(item, 'client')"
@@ -221,13 +238,25 @@
       </InstanceManifestFileTree>
     </div>
     <div v-if="fileSide === 'server'" class="flex items-center gap-3 px-2 pb-2">
-      <span v-if="!hasServerFiles" class="text-sm text-medium-emphasis">{{ t('server.exportNoFilesHint') }}</span>
+      <span v-if="!hasServerFiles" class="text-sm text-medium-emphasis">
+        {{ t('server.exportStandaloneHint', { count: standaloneServerFiles.length }) }}
+      </span>
       <v-spacer />
       <v-btn
         color="primary"
         variant="tonal"
+        prepend-icon="folder_zip"
+        :disabled="!standaloneServerFiles.length"
+        :loading="exportingServerZip"
+        @click="exportServerToZip"
+      >
+        {{ t('server.exportToZip') }}
+      </v-btn>
+      <v-btn
+        color="primary"
+        variant="tonal"
         prepend-icon="folder"
-        :disabled="!serverCache.selected.length"
+        :disabled="!standaloneServerFiles.length"
         :loading="exportingServerFolder"
         @click="exportServerToFolder"
       >
@@ -365,6 +394,13 @@ import { kUserContext } from '@/composables/user'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
 import { getModrinthModLoaders } from '@/util/modrinth'
+import { kInstanceModsContext } from '@/composables/instanceMods'
+import { getModSide } from '@/util/mod'
+import {
+  buildModpackExportFiles,
+  buildStandaloneServerFolderFiles,
+  getDefaultClientExportFiles,
+} from '@/util/modpackExportFiles'
 import { getModSides } from '@/util/modSides'
 import { getExpectedSize } from '@/util/size'
 import { syncRef } from '@vueuse/core'
@@ -419,7 +455,7 @@ function onOpenExportFolder() {
   }
 }
 
-const { modpackMetadata } = inject('modpackMetadata', useInstanceModpackMetadata())
+const { modpackMetadata, waitUntilReady, flushSave } = inject('modpackMetadata', () => useInstanceModpackMetadata(), true)
 const cache = shallowReactive({
   selected: [] as string[],
   files: [] as InstanceFile[],
@@ -448,7 +484,10 @@ const { leaves } = provideFileNodes(
   ),
 )
 
-const { instance } = injection(kInstance)
+const { instance, runtime } = injection(kInstance)
+const { mods: instanceMods } = injection(kInstanceModsContext)
+const modLoader = computed(() => runtime.value.forge ? 'forge' : runtime.value.fabricLoader ? 'fabric'
+  : runtime.value.quiltLoader ? 'quilt' : runtime.value.neoForged ? 'neoforge' : '')
 const { versionId } = injection(kInstanceVersion)
 const scrollElement = ref<HTMLElement | null>(null)
 const boundProjectId = computed(() => typeof modpackMetadata.modrinth.projectId === 'string' ? modpackMetadata.modrinth.projectId : (modpackMetadata.modrinth.projectId as Project | undefined)?.id || '')
@@ -464,21 +503,23 @@ const bindingBus = useModrinthProjectBindingBus()
 const hasServerFiles = computed(() => serverCache.files.length > 0)
 
 function getDefaultClientFiles(files: InstanceFile[]) {
-  return files
-    .filter(
-      (file) =>
-        file.path.startsWith('resourcepacks') ||
-        file.path.startsWith('mods') ||
-        file.path.startsWith('config') ||
-        file.path.startsWith('scripts') ||
-        file.path.startsWith('shaderpacks') ||
-        file.path.startsWith('options.txt') ||
-        file.path.startsWith('optionsof.txt') ||
-        file.path.startsWith('theme.json') ||
-        file.path.startsWith('theme'),
-    )
-    .filter((file) => !file.path.endsWith('.disabled'))
-    .map((file) => file.path)
+  return getDefaultClientExportFiles(files)
+}
+
+function autoSelectServerCompatible() {
+  const defaultFiles = getDefaultClientFiles(cache.files)
+  cache.selected = defaultFiles.filter((filePath) => {
+    if (
+      filePath.startsWith('resourcepacks/') ||
+      filePath.startsWith('shaderpacks/') ||
+      filePath.startsWith('theme')
+    ) {
+      return false
+    }
+    const env = environments.value[filePath]
+    if (env?.server === 'unsupported') return false
+    return true
+  })
 }
 
 function getDefaultServerFiles(files: InstanceFile[]) {
@@ -523,6 +564,7 @@ const { refreshMetadata: refreshMods } = useService(InstanceModsServiceKey)
 const { refreshMetadata: refreshResourcePacks } = useService(InstanceResourcePacksServiceKey)
 const { refreshMetadata: refreshShaderPacks } = useService(InstanceShaderPacksServiceKey)
 const { refresh, refreshing } = useRefreshable(async () => {
+  await waitUntilReady()
   const path = instance.value.path
   await refreshMods(path)
   await refreshResourcePacks(path)
@@ -574,6 +616,7 @@ const { refresh, refreshing } = useRefreshable(async () => {
 })
 
 const { refresh: refreshServer, refreshing: serverRefreshing } = useRefreshable(async () => {
+  await waitUntilReady()
   const files = await getInstanceServerManifest({ path: instance.value.path })
   const selected = modpackMetadata.emittedServerFiles.length
     ? files.filter(file => modpackMetadata.emittedServerFiles.includes(file.path)).map(file => file.path)
@@ -602,6 +645,23 @@ async function updateEnvironments(
       const found = hashToSide[file.hashes.sha1]
       if (found) {
         envs[file.path] = found
+        continue
+      }
+    }
+    // Fallback to local JAR metadata via getModSide when Modrinth API has no match
+    if (file.path.startsWith('mods/') && modLoader.value) {
+      const localMod = instanceMods.value.find(
+        (m) => (file.hashes.sha1 && m.hash === file.hashes.sha1) || `mods/${m.fileName}` === file.path,
+      )
+      if (localMod) {
+        const side = getModSide(localMod, modLoader.value)
+        if (side === 'CLIENT') {
+          envs[file.path] = { client: 'required', server: 'unsupported' }
+        } else if (side === 'SERVER') {
+          envs[file.path] = { client: 'unsupported', server: 'required' }
+        } else if (side === 'BOTH') {
+          envs[file.path] = { client: 'required', server: 'required' }
+        }
       }
     }
   }
@@ -610,6 +670,10 @@ async function updateEnvironments(
 onMounted(() => {
   refresh()
   refreshServer()
+})
+
+onBeforeUnmount(() => {
+  void flushSave()
 })
 
 watch(() => serverCache.selected, (selected) => {
@@ -633,7 +697,55 @@ const { showItemInDirectory } = useService(BaseServiceKey)
 const { generateLaunchOptions } = injection(kInstanceLaunch)
 const { userProfile } = injection(kUserContext)
 const { install: installServer } = useInstanceVersionServerInstall()
+const standaloneServerFiles = computed(() =>
+  buildStandaloneServerFolderFiles(
+    cache.files,
+    cache.selected,
+    serverCache.files,
+    serverCache.selected,
+    environments.value,
+  ),
+)
+
+const { refresh: exportServerToZip, refreshing: exportingServerZip } = useRefreshable(async () => {
+  await flushSave()
+  try {
+    const result = await exportModpack({
+      instancePath: instance.value.path,
+      gameVersion: instance.value.runtime.minecraft || versionId.value || '',
+      name: instance.value.name,
+      files: getExportFiles(),
+      author: instance.value.author,
+      version: modpackMetadata.modpackVersion,
+      destinationDirectory: modpackMetadata.exportDirectory,
+      emitOffline: false,
+      emitCurseforge: false,
+      emitServerPack: true,
+      emitModrinth: false,
+      emitPackwiz: false,
+      strictModeInModrinth: false,
+    })
+    const destination = result?.curseforgeServer || ''
+    if (destination) {
+      exportedDestinationPath.value = destination
+      showItemInDirectory(destination)
+    }
+    notify({
+      level: 'success',
+      title: t('modpack.exportSuccess'),
+    })
+  } catch (e: any) {
+    console.error(e)
+    notify({
+      level: 'error',
+      title: t('modpack.exportFailed'),
+      body: e?.message || String(e),
+    })
+  }
+})
+
 const { refresh: exportServerToFolder, refreshing: exportingServerFolder } = useRefreshable(async () => {
+  await flushSave()
   const { filePaths, canceled } = await windowController.showOpenDialog({
     title: t('server.export'),
     defaultPath: `${instance.value.name}-server`,
@@ -644,27 +756,56 @@ const { refresh: exportServerToFolder, refreshing: exportingServerFolder } = use
   await exportInstanceAsServer({
     output: { type: 'folder', path: filePaths[0] },
     options: await generateLaunchOptions(instance.value.path, userProfile.value, '', 'server', { version }, true),
-    files: serverCache.files.filter(file => serverCache.selected.includes(file.path)),
+    files: standaloneServerFiles.value,
   })
   showItemInDirectory(filePaths[0])
 })
 
+function isEnvToggleable(item: InstanceFileNode<any>) {
+  if (item.children) return false
+  return Boolean(
+    item.curseforge ||
+    item.modrinth ||
+    item.path.startsWith('mods/') ||
+    item.path.startsWith('resourcepacks/') ||
+    item.path.startsWith('shaderpacks/'),
+  )
+}
+
+function getEnvBadgeText(item: InstanceFileNode<any>) {
+  const client = getEnvValue(item, 'client')
+  const server = getEnvValue(item, 'server')
+  if (client === 'unsupported' && server !== 'unsupported') return t('shared.server')
+  if (server === 'unsupported' && client !== 'unsupported') return t('shared.client')
+  if (client !== 'unsupported' && server !== 'unsupported') return `${t('shared.client')}/${t('shared.server')}`
+  return '?'
+}
+
+function getEnvBadgeColor(item: InstanceFileNode<any>) {
+  const client = getEnvValue(item, 'client')
+  const server = getEnvValue(item, 'server')
+  if (server === 'unsupported' && client !== 'unsupported') return 'orange'
+  if (client === 'unsupported' || server !== 'unsupported') return 'primary'
+  return undefined
+}
+
 function toggle(item: InstanceFileNode<any>, side: 'client' | 'server' = 'client') {
-  const copy = { ...environments.value }
+  const prev = environments.value[item.path] || { client: 'required', server: 'required' }
+  const currentVal = prev[side] || 'required'
+  const nextVal =
+    currentVal === 'required'
+      ? 'unsupported'
+      : currentVal === 'unsupported'
+        ? 'optional'
+        : 'required'
 
-  const env = copy[item.path] || { client: '', server: '' }
-  if (env[side] === 'required') {
-    env[side] = 'unsupported'
-  } else if (env[side] === 'unsupported') {
-    env[side] = 'optional'
-  } else if (env[side] === 'optional') {
-    env[side] = 'required'
-  } else {
-    env[side] = 'unsupported'
+  environments.value = {
+    ...environments.value,
+    [item.path]: {
+      ...prev,
+      [side]: nextVal,
+    },
   }
-  copy[item.path] = env
-
-  environments.value = copy
 }
 
 function getEnvValue(item: InstanceFileNode<any>, side: 'client' | 'server' = 'client') {
@@ -699,23 +840,13 @@ function onSelectExportDirectory() {
 }
 
 function getExportFiles() {
-  const selected = selectedPaths.value
-  const clientFiles = cache.files
-    .filter((file) => selected.has(file.path))
-    .map((file) => ({
-      path: file.path,
-      env: environments.value[file.path] || undefined,
-    }) as ExportFileDirective)
-  const selectedServerFiles = new Set(serverCache.selected)
-  const serverFiles = serverCache.files
-    .filter(file => selectedServerFiles.has(file.path))
-    .map(file => ({
-      path: file.path,
-      source: `server/${file.path}`,
-      override: true,
-      env: { client: 'unsupported' as const, server: 'required' as const },
-    }))
-  return [...clientFiles, ...serverFiles]
+  return buildModpackExportFiles(
+    cache.files,
+    cache.selected,
+    serverCache.files,
+    serverCache.selected,
+    environments.value,
+  )
 }
 
 function getPublishOptions() {
@@ -769,6 +900,7 @@ function openPublishDialog(project: Project) {
 
 const { refresh: confirm } = useRefreshable(async () => {
   try {
+    await flushSave()
     const path = instance.value.path
     const result = await exportModpack({
       instancePath: path,

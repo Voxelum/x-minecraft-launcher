@@ -1118,6 +1118,7 @@ modpack:
   collapseAll: Alle mappen inklappen
   modpackVersionHint: Semantisch versienummer (bijv. 1.0.0). Gebruik + om patch/minor te verhogen
   selectDefaultFiles: Standaardbestanden selecteren
+  autoSelectServerCompatible: "Server-compatibele bestanden automatisch selecteren"
   selectAllFiles: Alle bestanden selecteren
   deselectAllFiles: Alle bestanden deselecteren
   publishCategories: Categorieën (door komma's gescheiden)
@@ -1733,12 +1734,15 @@ server:
   expectedVersions: Ondersteunde Versies
   export: Server Exporteren
   exportNoFilesHint: Geen serverbestanden gevonden. U kunt de server een keer lokaal uitvoeren om enkele bestanden te genereren.
+  exportStandaloneHint: "Nog geen aangepaste serverbestanden — bij het exporteren worden {count} server-compatibele bestanden van deze instantie gebundeld."
   exportOption: Server Export Opties
   exportSSHAuthenticationFailed: Alle authenticatiemethoden mislukt. Controleer gebruikersnaam/wachtwoord of private key.
   exportSSHOptions: SSH Opties
   exportSSHPrivateKeyPath: Pad naar SSH-privésleutel
   exportSSHRemotePath: Remote Server Pad
   exportToFolder: Exporteren Naar Map
+  exportToZip: "Server-ZIP exporteren"
+  syncMods: "Mods synchroniseren"
   filterVersion: Filter server reageerde Minecraft versie
   host: Host
   hostHint: De host (met poort) van de server

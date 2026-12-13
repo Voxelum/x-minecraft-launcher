@@ -1182,6 +1182,7 @@ modpack:
   modpackVersionHint: 'Chuỗi phiên bản ngữ nghĩa (ví dụ: 1.0.0). Dùng dấu + để tăng bản vá/bản nhỏ'
   modrinthProject: Dự án Modrinth
   selectDefaultFiles: Chọn các tệp mặc định
+  autoSelectServerCompatible: "Tự động chọn tệp tương thích máy chủ"
   selectAllFiles: Chọn tất cả tệp
   deselectAllFiles: Bỏ chọn tất cả tệp
   bindProject: Liên kết dự án
@@ -1936,12 +1937,15 @@ server:
   expectedVersions: Phiên bản được hỗ trợ
   export: Xuất máy chủ
   exportNoFilesHint: Không tìm thấy tệp máy chủ nào. Bạn có thể chạy máy chủ cục bộ một lần để tạo một số tệp.
+  exportStandaloneHint: "Chưa có tệp ghi đè máy chủ tùy chỉnh — quá trình xuất sẽ gộp {count} tệp tương thích máy chủ từ phiên bản này."
   exportOption: Tùy chọn xuất máy chủ
   exportSSHAuthenticationFailed: Tất cả các phương thức xác thực đều thất bại. Vui lòng kiểm tra tên đăng nhập/mật khẩu hoặc khóa riêng tư.
   exportSSHOptions: Tùy chọn SSH
   exportSSHPrivateKeyPath: Đường dẫn khóa riêng SSH
   exportSSHRemotePath: Đường dẫn máy chủ từ xa
   exportToFolder: Xuất vào thư mục
+  exportToZip: "Xuất ZIP máy chủ"
+  syncMods: "Đồng bộ mod"
   filterVersion: Lọc phiên bản Minecraft máy chủ phản hồi
   host: Địa chỉ host
   hostHint: Địa chỉ host (kèm cổng) của máy chủ

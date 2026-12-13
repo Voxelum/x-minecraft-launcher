@@ -31,25 +31,58 @@ export function useInstanceModpackMetadata() {
     },
   })
 
+  const ready = ref(false)
+  let readyPromise: Promise<void> = Promise.resolve()
   let loadVersion = 0
-  watch(path, async (instancePath) => {
+  let dirty = false
+
+  const persistNow = async () => {
+    const instancePath = path.value
+    if (!instancePath || !ready.value) return
+    dirty = false
+    await setInstanceModpackMetadata(instancePath, JSON.parse(JSON.stringify(modpackMetadata)))
+  }
+
+  watch(path, (instancePath) => {
     const version = ++loadVersion
-    if (!instancePath) return
-    const metadata = await getInstanceModpackMetadata(instancePath)
-    if (version === loadVersion && metadata) {
-      Object.assign(modpackMetadata, metadata)
+    ready.value = false
+    dirty = false
+    if (!instancePath) {
+      readyPromise = Promise.resolve()
+      return
     }
+    readyPromise = (async () => {
+      const metadata = await getInstanceModpackMetadata(instancePath)
+      if (version === loadVersion) {
+        if (metadata) {
+          Object.assign(modpackMetadata, metadata)
+        }
+        ready.value = true
+      }
+    })()
   }, { immediate: true })
 
   const saveMetadata = useDebounceFn(() => {
-    setInstanceModpackMetadata(path.value, JSON.parse(JSON.stringify(modpackMetadata)))
+    void persistNow()
   }, 1000)
 
   watch(modpackMetadata, () => {
+    if (!ready.value) return
+    dirty = true
     saveMetadata()
   }, { deep: true })
 
+  const flushSave = async () => {
+    if (!dirty) return
+    await persistNow()
+  }
+
+  const waitUntilReady = () => readyPromise
+
   return {
     modpackMetadata,
+    ready,
+    waitUntilReady,
+    flushSave,
   }
 }

@@ -1140,6 +1140,7 @@ modpack:
   modpackVersionHint: Version sémantique (ex. 1.0.0). Utilisez + pour incrémenter le correctif/mineur
   modrinthProject: Projet Modrinth
   selectDefaultFiles: Sélectionner les fichiers par défaut
+  autoSelectServerCompatible: "Sélectionner automatiquement les fichiers compatibles serveur"
   selectAllFiles: Sélectionner tous les fichiers
   deselectAllFiles: Désélectionner tous les fichiers
   bindProject: Associer un projet
@@ -1831,12 +1832,15 @@ server:
   expectedVersions: Versions prises en charge
   export: Serveur d'exportation
   exportNoFilesHint: Aucun fichier de serveur trouvé. Vous pouvez exécuter un serveur sur local une fois pour générer des fichiers.
+  exportStandaloneHint: "Aucun fichier serveur personnalisé pour le moment — l’exportation inclura {count} fichiers compatibles serveur de cette instance."
   exportOption: Options d'exportation de serveur
   exportSSHAuthenticationFailed: Toutes les méthodes d'authentification ont échoué. Veuillez vérifier le nom d'utilisateur / mot de passe ou la clé privée.
   exportSSHOptions: Options SSH
   exportSSHPrivateKeyPath: Chemin de la clé privée SSH
   exportSSHRemotePath: Chemin de serveur distant
   exportToFolder: Exporter vers le dossier
+  exportToZip: "Exporter le ZIP serveur"
+  syncMods: "Synchroniser les mods"
   filterVersion: Le serveur de filtrage a répondu à la version de Minecraft
   host: Héberger
   hostHint: L'hôte (avec le port) du serveur

@@ -591,6 +591,7 @@ export class ModpackService extends AbstractService implements IModpackService {
       gameVersion,
       author,
       emitCurseforge,
+      emitServerPack,
       emitModrinth,
       emitOffline,
       emitPackwiz,
@@ -602,11 +603,13 @@ export class ModpackService extends AbstractService implements IModpackService {
       return {}
     }
 
-    if (!emitCurseforge && !emitModrinth && !emitOffline && !emitPackwiz) {
+    if (!emitCurseforge && !emitServerPack && !emitModrinth && !emitOffline && !emitPackwiz) {
       return {}
     }
 
-    if (emitPackwiz) validatePackwizPaths(files)
+    if (emitPackwiz) {
+      validatePackwizPaths(files.filter((file) => !isServerOnlyExportFile(file)))
+    }
 
     let curseforgeConfig: CurseforgeModpackManifest | undefined
     let modrinthManifest: ModrinthModpackManifest | undefined
@@ -649,11 +652,15 @@ export class ModpackService extends AbstractService implements IModpackService {
     const curseforgeZipPath = emitCurseforge
       ? join(parentDir, `${sanitizedName}-${sanitizedVersion}.zip`)
       : ''
-    const hasCurseforgeServerPack = !!emitCurseforge && files.some(isServerOnlyExportFile)
+    const hasCurseforgeServerPack =
+      !!emitServerPack || (!!emitCurseforge && files.some(isServerOnlyExportFile))
     const curseforgeServerZip = hasCurseforgeServerPack ? new ZipFile() : undefined
     const curseforgeServerZipPath = hasCurseforgeServerPack
       ? join(parentDir, `${sanitizedName}-server-${sanitizedVersion}.zip`)
       : ''
+    const serverOnlyPaths = new Set(
+      files.filter(isServerOnlyExportFile).map((file) => file.path),
+    )
     const modrinthZip = emitModrinth ? new ZipFile() : undefined
     const modrinthZipPath = emitModrinth
       ? join(parentDir, `${sanitizedName}-${sanitizedVersion}.mrpack`)
@@ -697,6 +704,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         { curseforge: curseforgeZip, curseforgeServer: curseforgeServerZip, modrinth: modrinthZip },
         src,
         { path, env },
+        serverOnlyPaths,
       )
     }
 
@@ -755,6 +763,13 @@ export class ModpackService extends AbstractService implements IModpackService {
             // No curseforge metadata, add to backfill list to try fingerprint lookup
             const sha1 = fileLike.hashes?.sha1 || (await this.worker.checksum(filePath, 'sha1'))
             backfillCurseforge.push({ filePath, relativePath: file.path, sha1 })
+          }
+          if (
+            curseforgeServerZip &&
+            file.env?.server !== 'unsupported' &&
+            !serverOnlyPaths.has(file.path)
+          ) {
+            curseforgeServerZip.addFile(filePath, file.path)
           }
           if (fileLike.modrinth) {
             // modrinth not allowed to include curseforge source by regulation
@@ -922,6 +937,13 @@ export class ModpackService extends AbstractService implements IModpackService {
     if (packwizManifest && packwizZip) {
       for (const item of files) {
         if (unreadablePaths.has(item.path)) continue
+        if (isServerOnlyExportFile(item)) {
+          skippedFiles.push({
+            path: item.path,
+            reason: 'Packwiz cannot preserve side restrictions for raw server-only files',
+          })
+          continue
+        }
         const filePath = join(instancePath, item.source || item.path)
         try {
           if (

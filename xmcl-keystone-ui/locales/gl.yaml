@@ -1046,6 +1046,7 @@ modpack:
   modpackVersionHint: Versión semántica (ex. 1.0.0). Usa + para incrementar parche/menor
   modrinthProject: Proxecto de Modrinth
   selectDefaultFiles: Seleccionar ficheiros predeterminados
+  autoSelectServerCompatible: "Seleccionar automaticamente ficheiros compatibles co servidor"
   selectAllFiles: Seleccionar todos os ficheiros
   deselectAllFiles: Deseleccionar todos os ficheiros
   bindProject: Vincular proxecto
@@ -1735,12 +1736,15 @@ server:
   expectedVersions: Ondersteunde Versies
   export: Exporteer Server
   exportNoFilesHint: Geen serverbestanden gevonden. Je kunt server lokaal eens draaien om enkele bestanden te genereren.
+  exportStandaloneHint: "Aínda non hai ficheiros personalizados do servidor — a exportación incluirá {count} ficheiros compatibles co servidor desta instancia."
   exportOption: Server Exportopties
   exportSSHAuthenticationFailed: Alle authenticatiemethoden mislukt. Controleer gebruikersnaam/wachtwoord of privésleutel.
   exportSSHOptions: SSH Opties
   exportSSHPrivateKeyPath: Ruta da chave privada SSH
   exportSSHRemotePath: Remote Server Pad
   exportToFolder: Exporteer Naar Map
+  exportToZip: "Exportar ZIP do servidor"
+  syncMods: "Sincronizar mods"
   filterVersion: Filter server reageerde Minecraft-versie
   host: Host
   hostHint: De host (met poort) van de server

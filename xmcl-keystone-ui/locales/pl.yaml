@@ -1200,6 +1200,7 @@ modpack:
   collapseAll: Zwiń wszystkie foldery
   modpackVersionHint: Wersjonowanie semantyczne (np. 1.0.0). Użyj +, aby zwiększyć wersję
   selectDefaultFiles: Wybierz pliki domyślne
+  autoSelectServerCompatible: "Automatycznie wybierz pliki zgodne z serwerem"
   selectAllFiles: Wybierz wszystkie pliki
   deselectAllFiles: Odznacz wszystkie pliki
   publishCategories: Kategorie (oddzielone przecinkami)
@@ -1862,12 +1863,15 @@ server:
   expectedVersions: Obsługiwane wersje
   export: Eksportuj serwer
   exportNoFilesHint: Nie znaleziono plików serwerów. Możesz uruchomić serwer na lokalnym raz, aby wygenerować niektóre pliki.
+  exportStandaloneHint: "Brak własnych plików serwera — eksport dołączy {count} plików zgodnych z serwerem z tej instancji."
   exportOption: Opcje eksportu serwera
   exportSSHAuthenticationFailed: Wszystkie metody uwierzytelniania nie powiodły się. Sprawdź nazwę użytkownika/hasło lub klucz prywatny.
   exportSSHOptions: Opcje SSH
   exportSSHPrivateKeyPath: Ścieżka klucza prywatnego SSH
   exportSSHRemotePath: Ścieżka zdalnego serwera
   exportToFolder: Eksportuj do folderu
+  exportToZip: "Eksportuj ZIP serwera"
+  syncMods: "Synchronizuj mody"
   filterVersion: Serwer filtrujący odpowiedział na wersję Minecraft
   host: Host
   hostHint: Host (z portem) serwera

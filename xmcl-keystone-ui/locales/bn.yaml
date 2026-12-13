@@ -1182,6 +1182,7 @@ modpack:
   modpackVersionHint: 'শব্দার্থিক সংস্করণ স্ট্রিং (যেমন: 1.0.0)। প্যাচ/মাইনর বাড়াতে + ব্যবহার করুন'
   modrinthProject: Modrinth প্রকল্প
   selectDefaultFiles: ডিফল্ট ফাইল নির্বাচন করুন
+  autoSelectServerCompatible: "সার্ভার-সামঞ্জস্যপূর্ণ ফাইল স্বয়ংক্রিয়ভাবে নির্বাচন করুন"
   selectAllFiles: সব ফাইল নির্বাচন করুন
   deselectAllFiles: সব ফাইলের নির্বাচন বাতিল করুন
   bindProject: প্রকল্প যুক্ত করুন (Bind)
@@ -1936,12 +1937,15 @@ server:
   expectedVersions: সমর্থিত সংস্করণসমূহ
   export: সার্ভার এক্সপোর্ট করুন
   exportNoFilesHint: কোনো সার্ভার ফাইল পাওয়া যায়নি। কিছু ফাইল তৈরি করতে আপনি লোকালভাবে সার্ভারটি একবার চালাতে পারেন।
+  exportStandaloneHint: "এখনও কোনো কাস্টম সার্ভার ফাইল নেই — এক্সপোর্ট করলে এই ইনস্ট্যান্স থেকে {count}টি সার্ভার-সামঞ্জস্যপূর্ণ ফাইল যুক্ত হবে।"
   exportOption: সার্ভার এক্সপোর্ট অপশন
   exportSSHAuthenticationFailed: সমস্ত প্রমাণীকরণ পদ্ধতি ব্যর্থ হয়েছে। অনুগ্রহ করে ব্যবহারকারীর নাম/পাসওয়ার্ড বা প্রাইভেট কী পরীক্ষা করুন।
   exportSSHOptions: SSH অপশনসমূহ
   exportSSHPrivateKeyPath: SSH প্রাইভেট কী পাথ
   exportSSHRemotePath: রিমোট সার্ভার পাথ
   exportToFolder: ফোল্ডারে এক্সপোর্ট করুন
+  exportToZip: "সার্ভার ZIP এক্সপোর্ট করুন"
+  syncMods: "মড সিঙ্ক করুন"
   filterVersion: সার্ভারের প্রতিক্রিয়া জানানো মাইনক্রাফট সংস্করণ ফিল্টার করুন
   host: হোস্ট
   hostHint: সার্ভারের হোস্ট (পোর্ট সহ)

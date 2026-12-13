@@ -1144,6 +1144,7 @@ modpack:
   name: Назва
   overrides: Перевизначення
   selectDefaultFiles: Обрати файли за замовчуванням
+  autoSelectServerCompatible: "Автовибір файлів, сумісних із сервером"
   selectAllFiles: Вибрати всі файли
   deselectAllFiles: Зняти вибір з усіх файлів
   url: URL
@@ -1836,12 +1837,15 @@ server:
   expectedVersions: Підтримувані версії
   export: Експортувати сервер
   exportNoFilesHint: Файлів сервера не знайдено. Встановіть сервер один раз, щоб згенерувати потрібні файли.
+  exportStandaloneHint: "Власних файлів сервера ще немає — під час експорту буде додано {count} сумісних із сервером файлів цього екземпляра."
   exportOption: Опції експорту сервера
   exportSSHAuthenticationFailed: Усі методи автентифікації не вдалися. Перевірте ім'я користувача/пароль або приватний ключ.
   exportSSHOptions: Опції SSH
   exportSSHPrivateKeyPath: Шлях до приватного ключа SSH
   exportSSHRemotePath: Віддалений шлях сервера
   exportToFolder: Експортувати в папку
+  exportToZip: "Експорт ZIP сервера"
+  syncMods: "Синхронізувати моди"
   filterVersion: Фільтрувати версію Minecraft, на яку відповів сервер
   host: Хост
   hostHint: Хост (з портом) сервера
