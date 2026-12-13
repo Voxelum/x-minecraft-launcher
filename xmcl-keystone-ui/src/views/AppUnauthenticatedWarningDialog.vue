@@ -100,46 +100,97 @@ export interface UnauthenticatedWarningParameter {
 
 <script lang="ts" setup>
 import { useDialog } from '@/composables/dialog'
-import { kLaunchButton } from '@/composables/launchButton'
+import { kInstance } from '@/composables/instance'
+import { kLaunchButton, type LaunchPreflightContext } from '@/composables/launchButton'
 import { kUserContext } from '@/composables/user'
 import { useUserMenuControl } from '@/composables/userMenu'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
+import { getInstanceFunnelFlow, trackFunnelStep, trackRendererTelemetryEvent, type FunnelContext } from '@/funnelTelemetry'
 import { injection } from '@/util/inject'
 
 const { t } = useI18n()
-const { isShown, hide, show, parameter } = useDialog<UnauthenticatedWarningParameter>(
+let pendingFlow: FunnelContext | undefined
+let pendingOnPlay: (() => void) | undefined
+let pendingOnCancel: (() => void) | undefined
+let settled = false
+
+const settlePending = (decision: 'play-anyway' | 'login' | 'cancel') => {
+  if (settled) return
+  settled = true
+  const onPlay = pendingOnPlay
+  const onCancel = pendingOnCancel
+  pendingOnPlay = undefined
+  pendingOnCancel = undefined
+  emitUnauthenticatedChoice(decision)
+  if (decision === 'play-anyway') {
+    onPlay?.()
+  } else {
+    onCancel?.()
+  }
+}
+
+const { isShown, hide, show } = useDialog<UnauthenticatedWarningParameter>(
   AppUnauthenticatedWarningDialogKey,
+  undefined,
+  () => {
+    if (!settled) {
+      settlePending('cancel')
+    }
+    pendingFlow = undefined
+  },
 )
 const userMenu = useUserMenuControl()
 const { users } = injection(kUserContext)
+const { path: instancePath } = injection(kInstance)
 const { usePreclickListener } = injection(kLaunchButton)
 
-// Intercept the launch flow when no account is signed in. Rejecting from the
-// preclick listener cancels the launch chain (the launch button swallows the
-// rejection); resolving lets it continue (used when the user picks "Play
-// Anyway").
-usePreclickListener(() => {
+const emitUnauthenticatedChoice = (choice: 'play-anyway' | 'login' | 'cancel') => {
+  const flow = pendingFlow ?? getInstanceFunnelFlow(instancePath.value)
+  void trackRendererTelemetryEvent('launch-blocked', {
+    reason: 'unauthenticated',
+    choice,
+    ...(flow ? { funnel: flow.funnel, flowId: flow.flowId } : {}),
+  })
+  void trackFunnelStep({
+    funnel: flow?.funnel ?? 'direct_play',
+    step: 'launch_preflight',
+    outcome: choice === 'play-anyway' ? 'succeeded' : 'blocked',
+    flowId: flow?.flowId,
+    source: flow?.source,
+    reason: `unauthenticated-${choice}`,
+  })
+}
+
+// Intercept only actual play actions when no account is signed in. Rejecting from
+// the preclick listener cancels the launch chain (the launch button swallows the
+// rejection); resolving lets it continue (used when the user picks "Play Anyway").
+usePreclickListener((ctx?: LaunchPreflightContext) => {
+  if (ctx && !ctx.isPlayAction) return
   if (users.value.length > 0) return
+  pendingFlow = ctx?.funnelContext ?? getInstanceFunnelFlow(ctx?.instancePath ?? instancePath.value)
+  settled = false
   return new Promise<void>((resolve, reject) => {
+    pendingOnPlay = resolve
+    pendingOnCancel = () => reject(new Error('UnauthenticatedLaunchCancelled'))
     show({
-      onPlay: resolve,
-      onCancel: () => reject(new Error('UnauthenticatedLaunchCancelled')),
+      onPlay: () => settlePending('play-anyway'),
+      onCancel: () => settlePending('cancel'),
     })
   })
 })
 
 const onPlay = () => {
-  parameter.value?.onPlay?.()
+  settlePending('play-anyway')
   hide()
 }
 
 const onCancel = () => {
-  parameter.value?.onCancel?.()
+  settlePending('cancel')
   hide()
 }
 
 const onLogin = () => {
-  parameter.value?.onCancel?.()
+  settlePending('login')
   hide()
   userMenu.show('login')
 }

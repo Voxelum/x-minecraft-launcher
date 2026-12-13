@@ -20,6 +20,7 @@ import type { MigrationProgress } from '@xmcl/runtime-api'
 
 type MigrationLogger = Pick<Logger, 'log' | 'warn'>
 type MigrationApp = Pick<LauncherApp, 'appDataPath'> & {
+  emit?: LauncherApp['emit']
   controller: Pick<
     LauncherApp['controller'],
     'startMigrate' | 'handle' | 'broadcast' | 'endMigrate'
@@ -312,6 +313,11 @@ export async function handleMigrateRoot(
       copiedBytes: state.copiedBytes,
       copiedFiles: state.copiedFiles,
     }
+    try {
+      app.emit?.('root-migrated', destination)
+    } catch {
+      // telemetry listeners must never disrupt root migration
+    }
     await app.controller.endMigrate({
       from: source,
       to: destination,
@@ -330,6 +336,11 @@ export async function handleMigrateRoot(
         message: e instanceof Error ? e.message : String(e),
         stack: e instanceof Error ? e.stack : undefined,
       },
+    }
+    try {
+      app.emit?.('root-migrated', source)
+    } catch {
+      // telemetry listeners must never disrupt migration rollback
     }
     // rollback
     logger.warn(`Fail to migrate, rollback`, e)

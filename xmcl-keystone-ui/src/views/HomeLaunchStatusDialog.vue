@@ -141,6 +141,7 @@ import { LaunchStatusDialogKey } from '../composables/launch'
 import { kInstanceJavaDiagnose, type InstanceJavaIssue } from '@/composables/instanceJavaDiagnose'
 import { kUserContext } from '@/composables/user'
 import { kSettingsState } from '@/composables/setting'
+import { getInstanceFunnelFlow, trackFunnelStep, trackRendererTelemetryEvent, type FunnelContext } from '@/funnelTelemetry'
 
 const { t } = useI18n()
 const { launching, windowReady, kill, launchingStatus, launch, skipRefresh, skipAuthLib } =
@@ -153,6 +154,9 @@ const { instance } = injection(kInstance)
 const exiting = ref(false)
 const selected = ref(false)
 const javaIssue = ref<InstanceJavaIssue | undefined>()
+const dialogFunnelContext = ref<FunnelContext | undefined>()
+const dialogInstancePath = ref<string | undefined>()
+let javaChoiceRecorded = false
 
 const isElyBy = computed(() => userProfile.value.authority.indexOf('authserver.ely.by') !== -1)
 const disableElyByAuthlib = computed(
@@ -167,26 +171,55 @@ const { isShown, show, hide } = useDialog(
   (param) => {
     exiting.value = !!param?.isKill
     javaIssue.value = param?.javaIssue
+    dialogFunnelContext.value = param?.funnelContext
+    dialogInstancePath.value = param?.instancePath
+    javaChoiceRecorded = false
   },
   () => {
+    if (javaIssue.value && !javaChoiceRecorded) {
+      emitJavaIssueChoice('cancel')
+    }
     exiting.value = false
     selected.value = false
     refreshUserTimeout.value = false
     authLibTimeout.value = false
     javaIssue.value = undefined
+    dialogFunnelContext.value = undefined
+    dialogInstancePath.value = undefined
+    javaChoiceRecorded = false
   },
 )
 
 const { path } = injection(kInstance)
 const { editInstance } = useService(InstanceServiceKey)
+const emitJavaIssueChoice = (choice: 'select-local-java' | 'launch-anyway' | 'cancel') => {
+  if (!javaIssue.value || javaChoiceRecorded) return
+  javaChoiceRecorded = true
+  const flow = dialogFunnelContext.value ?? getInstanceFunnelFlow(dialogInstancePath.value ?? path.value)
+  void trackRendererTelemetryEvent('launch-blocked', {
+    reason: `java-${javaIssue.value}`,
+    choice,
+    ...(flow ? { funnel: flow.funnel, flowId: flow.flowId } : {}),
+  })
+  void trackFunnelStep({
+    funnel: flow?.funnel ?? 'direct_play',
+    step: 'launch_preflight',
+    outcome: choice === 'cancel' ? 'cancelled' : 'succeeded',
+    flowId: flow?.flowId,
+    source: flow?.source,
+    reason: `java-${javaIssue.value}-${choice}`,
+  })
+}
 async function selectLocalJava() {
+  const flow = dialogFunnelContext.value
+  emitJavaIssueChoice('select-local-java')
   selected.value = true
   if (status.value?.preferredJava) {
     const javaPath = status.value.preferredJava.path
-    await editInstance({ instancePath: path.value, java: javaPath })
+    await editInstance({ instancePath: dialogInstancePath.value ?? path.value, java: javaPath })
     await launch('client', {
       java: javaPath,
-    })
+    }, undefined, flow)
   }
 }
 
@@ -278,7 +311,10 @@ const onForceKill = () => {
   kill('client', true)
   hide()
 }
-const onCancel = () => hide()
+const onCancel = () => {
+  emitJavaIssueChoice('cancel')
+  hide()
+}
 
 watch(windowReady, (ready) => {
   if (ready && isShown.value) {
@@ -287,8 +323,10 @@ watch(windowReady, (ready) => {
 })
 
 function onLaunchAnyway() {
+  const flow = dialogFunnelContext.value
+  emitJavaIssueChoice('launch-anyway')
   selected.value = true
-  launch()
+  launch('client', undefined, undefined, flow)
   bypass()
 }
 </script>

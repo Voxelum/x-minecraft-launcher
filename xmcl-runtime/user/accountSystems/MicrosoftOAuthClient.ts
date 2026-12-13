@@ -392,7 +392,10 @@ export class MicrosoftOAuthClient {
         telemetry.routeUsed = nativeBrokerPlugin && account?.nativeAccountId ? 'wam' : 'silent'
         if (silent.authentication) {
           complete('success')
-          return silent.authentication
+          return {
+            ...silent.authentication,
+            attemptId: telemetry.attemptId,
+          }
         }
       }
 
@@ -426,6 +429,7 @@ export class MicrosoftOAuthClient {
       return {
         result: authentication.result,
         extra: authentication.extra,
+        attemptId: telemetry.attemptId,
       }
     } catch (e) {
       complete(

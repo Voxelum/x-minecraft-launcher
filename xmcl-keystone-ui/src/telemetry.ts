@@ -1,10 +1,12 @@
 import { i18n } from './i18n'
+import { setFunnelTelemetryEnabled } from './funnelTelemetry'
 import { isRuntimeServiceError, setRendererActionEnabled } from './rendererAction'
 import { setUiJourneyEnabled, uiJourney } from './uiJourney'
 
 export { isRuntimeServiceError } from './rendererAction'
 
-let enabled = true
+// Fail closed until settings initialize and confirm telemetry is enabled.
+let enabled = false
 
 const vuetifyDetachedOverlayMessage =
   "Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'."
@@ -67,6 +69,7 @@ export function setRendererTelemetryEnabled(value: boolean) {
   enabled = value
   setRendererActionEnabled(value)
   setUiJourneyEnabled(value)
+  setFunnelTelemetryEnabled(value)
 }
 
 export async function trackRendererEvent(

@@ -6,7 +6,8 @@ import type {
   ServiceCallTraceContext,
 } from '@xmcl/runtime-api'
 
-let enabled = true
+// Fail closed until settings initialize and confirm telemetry is enabled.
+let enabled = false
 let serviceTraceParent: ServiceCallTraceContext | undefined
 
 function randomHex(byteLength: number) {
@@ -38,6 +39,7 @@ export interface RendererActionScope {
   readonly context: RendererActionContext | undefined
   run<T>(operation: () => T): T
   fail(error: unknown): void
+  cancel(reason?: string): void
 }
 
 export function isRuntimeServiceError(error: unknown) {
@@ -79,6 +81,8 @@ export async function withRendererAction<T>(
 
   let hasReportedError = false
   let reportedError: unknown
+  let hasCancelled = false
+  let cancelReason: string | undefined
   const action: RendererActionScope = {
     context: actionContext,
     run(operation) {
@@ -98,6 +102,10 @@ export async function withRendererAction<T>(
       hasReportedError = true
       reportedError = error
     },
+    cancel(reason) {
+      hasCancelled = true
+      cancelReason = reason
+    },
   }
 
   try {
@@ -111,7 +119,13 @@ export async function withRendererAction<T>(
                 outcome: 'error',
                 error: serializeRendererError(reportedError),
               }
-            : { id: actionContext.id, outcome: 'success' },
+            : hasCancelled
+              ? {
+                  id: actionContext.id,
+                  outcome: 'cancelled',
+                  ...(cancelReason ? { attributes: { reason: cancelReason } } : {}),
+                }
+              : { id: actionContext.id, outcome: 'success' },
         )
       } catch (endError) {
         console.warn(`Failed to end renderer action ${name}`, endError)

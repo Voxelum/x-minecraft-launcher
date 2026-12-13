@@ -14,6 +14,7 @@ import { getSWRV } from '@/util/swrvGet'
 import { ProjectMappingServiceKey } from '@xmcl/runtime-api'
 import { Ref, computed, ref, watch } from 'vue'
 import { kSWRVConfig } from './swrvConfig'
+import { classifyRendererErrorReason, trackRendererTelemetryEvent } from '@/funnelTelemetry'
 
 interface UseSearchedItemsOptions {
   query: Ref<string>
@@ -51,7 +52,7 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
   const config = injection(kSWRVConfig)
 
   // FTB
-  const { refreshing: ftbLoading, data: ftbData } = useFeedTheBeast(reactive({ keyword: query }))
+  const { refreshing: ftbLoading, data: ftbData, error: ftbError } = useFeedTheBeast(reactive({ keyword: query }))
 
   // FTB
   type StoreProject = ExploreProjectModern & { sortMetrics: StoreSortMetrics }
@@ -129,6 +130,7 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
     projects: curseforgeProjects,
     pages: curseforgePageCount,
     isValidating: isCurseforgeSearching,
+    error: curseforgeError,
   } = useCurseforge(
     CurseforgeBuiltinClassId.modpack,
     query,
@@ -139,6 +141,34 @@ export function useSearchedItems(options: UseSearchedItemsOptions) {
     gameVersion,
     pageSize,
   )
+
+  watch(searchError, (err) => {
+    if (!err) return
+    void trackRendererTelemetryEvent('market-search-failed', {
+      market: 'modrinth',
+      domain: 'modpack',
+      hasQuery: Boolean(query.value),
+      reason: classifyRendererErrorReason(err),
+    })
+  })
+  watch(curseforgeError, (err) => {
+    if (!err) return
+    void trackRendererTelemetryEvent('market-search-failed', {
+      market: 'curseforge',
+      domain: 'modpack',
+      hasQuery: Boolean(query.value),
+      reason: classifyRendererErrorReason(err),
+    })
+  })
+  watch(ftbError, (err) => {
+    if (!err) return
+    void trackRendererTelemetryEvent('market-search-failed', {
+      market: 'ftb',
+      domain: 'modpack',
+      hasQuery: Boolean(query.value),
+      reason: classifyRendererErrorReason(err),
+    })
+  })
 
   // Mappings for search results
   const mappings = ref<Record<string, { name: string; description: string }>>({})

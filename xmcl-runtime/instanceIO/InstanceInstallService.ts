@@ -1,4 +1,6 @@
 import { getRestoreGate } from '~/infra/restoreGate'
+import { getServiceFailureCategory } from '~/infra/errors'
+import { classifyUpstreamType } from '~/infra/launchTelemetry'
 import { CurseforgeV1Client } from '@xmcl/curseforge'
 import {
   InstanceFileOperationHandler as InstanceFileOperationHandlerV2,
@@ -440,6 +442,8 @@ export class InstanceInstallService extends AbstractService implements IInstance
       }
     }
 
+    const installStartedAt = Date.now()
+    let unresolvedCount = 0
     const reconcileUnresolved = async (unresolvable: InstanceFile[]) => {
       const unresolvedFilesPath = join(instancePath, 'unresolved-files.json')
       const targetPaths = new Set(activeInstallFiles(targetState).map(file => installPathKey(file.path)))
@@ -451,9 +455,11 @@ export class InstanceInstallService extends AbstractService implements IInstance
         if (isSystemError(error) && error.code === 'ENOENT') return []
         throw error
       })
+      const activeUnresolvable = unresolvable.filter(file => targetPaths.has(installPathKey(file.path)))
+      unresolvedCount = activeUnresolvable.length
       const mergedUnresolved = existingUnresolved
         .filter((file) => !attemptedPaths.has(installPathKey(file.path)))
-        .concat(unresolvable.filter(file => targetPaths.has(installPathKey(file.path))))
+        .concat(activeUnresolvable)
       if (mergedUnresolved.length > 0) {
         await writeInstallState(unresolvedFilesPath, mergedUnresolved)
       } else {
@@ -699,6 +705,33 @@ export class InstanceInstallService extends AbstractService implements IInstance
       }
     }
 
+    const emitInstallTelemetry = (
+      outcome: 'succeeded' | 'partial-unresolved' | 'cancelled' | 'superseded' | 'failed',
+      failureCategory: ReturnType<typeof getServiceFailureCategory> | 'none',
+    ) => {
+      try {
+        const activeFiles = activeInstallFiles(targetState)
+        this.app.emit?.('instance-files-install', {
+          operationId: targetState.operationId,
+          instancePath,
+          upstreamType: noLock ? 'none' : classifyUpstreamType(targetState.upstream),
+          fileCount: activeFiles.length,
+          unresolvedCount,
+          resuming,
+          outcome,
+          success: outcome === 'succeeded',
+          failureCategory,
+          durationMs: Date.now() - installStartedAt,
+        })
+      } catch (emitError) {
+        this.warn('Failed to emit instance-files-install telemetry', emitError)
+      }
+    }
+
+    let installTelemetry:
+      | { outcome: 'succeeded' | 'partial-unresolved' | 'cancelled' | 'superseded' | 'failed'; failureCategory: ReturnType<typeof getServiceFailureCategory> | 'none' }
+      | undefined
+
     try {
       const updates = await lock.runExclusive(initialize)
       releaseRegistration()
@@ -717,6 +750,10 @@ export class InstanceInstallService extends AbstractService implements IInstance
         await commit(await delta(), true)
       })
       task.complete()
+      installTelemetry =
+        unresolvedCount > 0
+          ? { outcome: 'partial-unresolved', failureCategory: 'unresolved-files' }
+          : { outcome: 'succeeded', failureCategory: 'none' }
       return true
     } catch (e) {
       writersSettled.resolve()
@@ -725,10 +762,25 @@ export class InstanceInstallService extends AbstractService implements IInstance
           await checkInstance()
           await cleanup()
         })
+        installTelemetry = { outcome: 'superseded', failureCategory: 'cancelled' }
         if (resuming) {
           task.complete()
           return false
         }
+      }
+      const isQueuedLockCancel = (e as any)?.message === 'request for lock canceled'
+      const normalizedError = isQueuedLockCancel
+        ? Object.assign(new Error('Install canceled by instance removal'), { name: 'AbortError' })
+        : e
+      const failureCategory = getServiceFailureCategory(normalizedError)
+      if (!superseded) {
+        const outcome =
+          failureCategory === 'cancelled'
+            ? 'cancelled'
+            : failureCategory === 'unresolved-files'
+              ? 'partial-unresolved'
+              : 'failed'
+        installTelemetry = { outcome, failureCategory }
       }
       const attachInstance = (error: unknown) => {
         if (error instanceof Error) Object.assign(error, { installInstance: { instancePath } })
@@ -742,18 +794,8 @@ export class InstanceInstallService extends AbstractService implements IInstance
       // the user cancelled the task. ErrorDiagnose:118 already drops
       // this from telemetry — DON'T rewrite the name, or it will
       // resurface as InstallInstanceFilesError.
-      if ((e as any)?.name === 'AbortError') {
-        throw e
-      }
-      // async-mutex E_CANCELED: instanceLock.cancel() rejected us
-      // while we were queued behind a now-deleted instance. Same
-      // semantic as abort — surface as AbortError so the existing
-      // suppression catches it instead of a noisy
-      // InstallInstanceFilesError telemetry event.
-      if ((e as any)?.message === 'request for lock canceled') {
-        const cancelled = new Error('Install canceled by instance removal')
-        ;(cancelled as any).name = 'AbortError'
-        throw cancelled
+      if ((normalizedError as any)?.name === 'AbortError') {
+        throw normalizedError
       }
       throw Object.assign(e as any, {
         name: (e as any).name === 'Error' ? 'InstallInstanceFilesError' : (e as any).name,
@@ -769,6 +811,9 @@ export class InstanceInstallService extends AbstractService implements IInstance
       unwatchFile(instancePath, onDirectoryChange)
       unregisterRemoveHandler()
       this.activeInstallTasks.delete(profilePath)
+      if (installTelemetry) {
+        emitInstallTelemetry(installTelemetry.outcome, installTelemetry.failureCategory)
+      }
     }
   }
 

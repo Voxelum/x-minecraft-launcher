@@ -114,6 +114,7 @@ describe('InstanceInstallService progressive installation', () => {
     const app = {
       appDataPath: root,
       minecraftDataPath: root,
+      emit: vi.fn(),
       controller: { broadcast: vi.fn() },
       getLogger: () => logger,
       platform: { os: 'windows' },

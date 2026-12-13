@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { computed, effectScope, ref, shallowRef, watch } from 'vue'
 import type { GameProfile } from '@xmcl/user'
+import { setRendererActionEnabled } from '@/rendererAction'
 import {
   applyInstanceLinkPreferences,
   useInstanceCreation,
@@ -132,6 +133,7 @@ describe('useInstanceCreation', () => {
 
   beforeEach(() => {
     vi.resetAllMocks()
+    setRendererActionEnabled(true)
     for (const [name, value] of Object.entries({ ref, shallowRef, computed, watch })) {
       vi.stubGlobal(name, value)
     }
@@ -147,6 +149,7 @@ describe('useInstanceCreation', () => {
   })
 
   afterEach(() => {
+    setRendererActionEnabled(false)
     scope.stop()
     vi.unstubAllGlobals()
   })

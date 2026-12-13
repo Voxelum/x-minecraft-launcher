@@ -12,6 +12,13 @@ import { kInstances } from './instances'
 import { kJavaContext } from './java'
 import { useService } from './service'
 import { kSWRVConfig } from './swrvConfig'
+import { withRendererAction } from '@/rendererAction'
+import {
+  bindInstanceFunnelFlow,
+  classifyRendererErrorReason,
+  createFunnelFlowId,
+  trackFunnelStep,
+} from '@/funnelTelemetry'
 
 interface FeedTheBeastProps {
   keyword?: string
@@ -27,13 +34,14 @@ export function useFeedTheBeast(props: FeedTheBeastProps) {
     },
   })
 
-  const { data, isValidating: refreshing } = useSWRV(computed(() => `/ftb?keyword=${currentKeyword.value}`), async () => {
+  const { data, isValidating: refreshing, error } = useSWRV(computed(() => `/ftb?keyword=${currentKeyword.value}`), async () => {
     return !currentKeyword.value ? await clientFTB.getFeaturedModpacks() : await clientFTB.searchModpacks({ keyword: currentKeyword.value })
   }, inject(kSWRVConfig))
 
   return {
     data,
     refreshing,
+    error,
     currentKeyword,
   }
 }
@@ -105,51 +113,161 @@ export function useFeedTheBeastModpackInstall() {
   const { installInstanceFiles } = useService(InstanceInstallServiceKey)
 
   async function installModpack(versionManifest: FTBModpackVersionManifest, man: FTBModpackManifest) {
-    const cached = {
-      ...versionManifest,
-      iconUrl: man.art.find(a => a.type === 'square')?.url ?? '',
-      projectName: man.name,
-      authors: man.authors,
-    }
-    cache.value.push(cached)
+    const flowId = createFunnelFlowId()
+    return withRendererAction(
+      'user_action.modpack.install',
+      async (action) => {
+        const importStartedAt = Date.now()
+        void trackFunnelStep({
+          funnel: 'market_modpack',
+          step: 'import_modpack',
+          outcome: 'started',
+          flowId,
+          source: 'ftb',
+        })
+        let config: ReturnType<typeof getFTBTemplateAndFile>[0]
+        let files: ReturnType<typeof getFTBTemplateAndFile>[1]
+        let existed: ReturnType<typeof getVersionHeader>
+        let options: CreateInstanceOption
+        let path: string
+        try {
+          const cached = {
+            ...versionManifest,
+            iconUrl: man.art.find(a => a.type === 'square')?.url ?? '',
+            projectName: man.name,
+            authors: man.authors,
+          }
+          cache.value.push(cached)
 
-    const [config, files] = getFTBTemplateAndFile(cached, all.value)
+          ;[config, files] = getFTBTemplateAndFile(cached, all.value)
 
-    const name = generateDistinctName(config.name, instances.value.map(i => i.name))
+          const name = generateDistinctName(config.name, instances.value.map(i => i.name))
 
-    const existed = getVersionHeader(config.runtime, '')
-    const options: CreateInstanceOption = {
-      ...config,
-      name,
-    }
-    if (existed) {
-      options.version = existed.id
-    }
+          existed = getVersionHeader(config.runtime, '')
+          options = {
+            ...config,
+            name,
+          }
+          if (existed) {
+            options.version = existed.id
+          }
 
-    const path = await createInstance(options)
-    selectedInstance.value = path
-    if (currentRoute.value.path !== '/') {
-      push('/')
-    }
+          path = await action.run(() => createInstance(options))
+        } catch (error) {
+          const reason = classifyRendererErrorReason(error)
+          void trackFunnelStep({
+            funnel: 'market_modpack',
+            step: 'import_modpack',
+            outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+            flowId,
+            source: 'ftb',
+            reason,
+            durationMs: Date.now() - importStartedAt,
+          })
+          throw error
+        }
+        bindInstanceFunnelFlow(path, 'market_modpack', flowId, 'ftb')
+        selectedInstance.value = path
+        if (currentRoute.value.path !== '/') {
+          push('/')
+        }
 
-    const filesInstall = installInstanceFiles({
-      path: path,
-      upstream: {
-        type: 'ftb-modpack',
-        id: man.id,
-        versionId: versionManifest.id,
+        const filesInstall = action.run(() =>
+          installInstanceFiles({
+            path: path,
+            upstream: {
+              type: 'ftb-modpack',
+              id: man.id,
+              versionId: versionManifest.id,
+            },
+            files: files,
+          }),
+        ).then(
+          () => {
+            void trackFunnelStep({
+              funnel: 'market_modpack',
+              step: 'import_modpack',
+              outcome: 'succeeded',
+              flowId,
+              source: 'ftb',
+              minecraft: config.runtime.minecraft,
+              durationMs: Date.now() - importStartedAt,
+            })
+          },
+          (error) => {
+            const reason = classifyRendererErrorReason(error)
+            void trackFunnelStep({
+              funnel: 'market_modpack',
+              step: 'import_modpack',
+              outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+              flowId,
+              source: 'ftb',
+              minecraft: config.runtime.minecraft,
+              reason,
+              durationMs: Date.now() - importStartedAt,
+            })
+            throw error
+          },
+        )
+
+        const versionStartedAt = Date.now()
+        void trackFunnelStep({
+          funnel: 'market_modpack',
+          step: 'install_version',
+          outcome: 'started',
+          flowId,
+          source: 'ftb',
+          minecraft: config.runtime.minecraft,
+        })
+        const lock = getInstanceLock(path)
+        const runtimeInstall = lock.runExclusive(async () => {
+          const resolved = existed ? await getResolvedVersion(existed) : undefined
+          const instruction = await getInstallInstruction(path, config.runtime, options.version || '', resolved, all.value, undefined, action)
+          return await handleInstallInstruction(instruction, action)
+        }).then(
+          (result) => {
+            const stepOutcome =
+              result?.outcome === 'cancelled'
+                ? 'cancelled'
+                : result?.outcome === 'failed'
+                  ? 'failed'
+                  : result?.outcome === 'skipped'
+                    ? 'skipped'
+                    : 'succeeded'
+            void trackFunnelStep({
+              funnel: 'market_modpack',
+              step: 'install_version',
+              outcome: stepOutcome,
+              flowId,
+              source: 'ftb',
+              minecraft: config.runtime.minecraft,
+              reason: result?.reason,
+              durationMs: Date.now() - versionStartedAt,
+            })
+          },
+          (error) => {
+            const reason = classifyRendererErrorReason(error)
+            void trackFunnelStep({
+              funnel: 'market_modpack',
+              step: 'install_version',
+              outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+              flowId,
+              source: 'ftb',
+              minecraft: config.runtime.minecraft,
+              reason,
+              durationMs: Date.now() - versionStartedAt,
+            })
+            throw error
+          },
+        )
+        // Keep progress and errors attached to the initiating install action.
+        await Promise.all([filesInstall, runtimeInstall])
       },
-      files: files,
-    })
-
-    const lock = getInstanceLock(path)
-    const runtimeInstall = lock.runExclusive(async () => {
-      const resolved = existed ? await getResolvedVersion(existed) : undefined
-      const instruction = await getInstallInstruction(path, config.runtime, options.version || '', resolved, all.value)
-      await handleInstallInstruction(instruction)
-    })
-    // Keep progress and errors attached to the initiating install action.
-    await Promise.all([filesInstall, runtimeInstall])
+      {
+        'modpack.market': 'ftb',
+        'modpack.operation': 'install',
+      },
+    )
   }
   return {
     installModpack,

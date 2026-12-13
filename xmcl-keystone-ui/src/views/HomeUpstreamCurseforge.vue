@@ -3,6 +3,7 @@ import { useService } from '@/composables'
 import { getCurseforgeProjectFilesModel, getCurseforgeProjectModel, useCurseforgeUpstreamHeader } from '@/composables/curseforge'
 import { getCurseforgeChangelogModel } from '@/composables/curseforgeChangelog'
 import { useDateString } from '@/composables/date'
+import { classifyRendererErrorReason, createFunnelContext, trackFunnelStep } from '@/funnelTelemetry'
 import { useDialog } from '@/composables/dialog'
 import { kInstance } from '@/composables/instance'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
@@ -123,12 +124,45 @@ const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)
 const duplicating = ref(false)
 const onDuplicate = async (v: ProjectVersionProps) => {
   duplicating.value = true
+  const funnelContext = createFunnelContext('market_modpack', 'curseforge')
+  const startedAt = Date.now()
+  void trackFunnelStep({
+    funnel: funnelContext.funnel,
+    step: 'download_archive',
+    outcome: 'started',
+    flowId: funnelContext.flowId,
+    source: funnelContext.source,
+  })
   try {
     const [modpack] = await installModapckFromMarket({
       market: 1,
       file: { fileId: Number(v.id), icon: project.value?.logo.url || '' },
     })
-    showAddInstanceDialog({ format: 'modpack', path: modpack })
+    void trackFunnelStep({
+      funnel: funnelContext.funnel,
+      step: 'download_archive',
+      outcome: 'succeeded',
+      flowId: funnelContext.flowId,
+      source: funnelContext.source,
+      durationMs: Date.now() - startedAt,
+    })
+    showAddInstanceDialog({
+      format: 'modpack',
+      path: modpack,
+      funnelContext,
+    })
+  } catch (e) {
+    const reason = classifyRendererErrorReason(e)
+    void trackFunnelStep({
+      funnel: funnelContext.funnel,
+      step: 'download_archive',
+      outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+      flowId: funnelContext.flowId,
+      source: funnelContext.source,
+      reason,
+      durationMs: Date.now() - startedAt,
+    })
+    throw e
   } finally {
     duplicating.value = false
   }

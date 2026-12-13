@@ -1,3 +1,4 @@
+import type { FunnelContext } from '@/funnelTelemetry'
 import { renderMinecraftPlayerTextHead } from '@/util/avatarRenderer'
 import { getFTBTemplateAndFile } from '@/util/ftb'
 import type { InstanceFile, ModpackInstallProfile } from '@xmcl/instance'
@@ -16,6 +17,7 @@ export type AddInstanceDialogParameter = {
 } | {
   format: 'modpack'
   path: string
+  funnelContext?: FunnelContext
 } | {
   format: 'xmcl-profile'
   url: string

@@ -30,8 +30,36 @@ import { kSettings } from '~/settings'
 
 export const LauncherAppKey: InjectionKey<LauncherApp> = Symbol('LauncherAppKey')
 
+import type { ServiceFailureCategory } from '~/infra/errors/error_category'
+
+export interface ServiceCallEndPayload {
+  payload?: unknown[]
+  result?: unknown
+  exceptionType?: string
+}
+
+export interface InstanceFilesTelemetryEvent {
+  operationId?: string
+  instancePath: string
+  upstreamType: string
+  fileCount: number
+  unresolvedCount: number
+  resuming: boolean
+  outcome: 'succeeded' | 'partial-unresolved' | 'cancelled' | 'superseded' | 'failed'
+  success: boolean
+  failureCategory: ServiceFailureCategory | 'none'
+  durationMs: number
+}
+
 export interface MicrosoftAuthTelemetryEvent {
-  name: 'microsoft-auth-start' | 'microsoft-auth-broker-result' | 'microsoft-auth-webview-result' | 'microsoft-auth-complete' | 'microsoft-auth-profile-failed'
+  name:
+    | 'microsoft-auth-start'
+    | 'microsoft-auth-broker-result'
+    | 'microsoft-auth-webview-result'
+    | 'microsoft-auth-complete'
+    | 'microsoft-auth-profile-failed'
+    | 'microsoft-auth-xbox-failed'
+    | 'microsoft-auth-mc-token-failed'
   properties: Record<string, string | number | boolean>
   measurements?: Record<string, number>
 }
@@ -41,24 +69,18 @@ export interface DownloadPerformanceTelemetryEvent {
   measurements: Record<string, number>
 }
 
-export type ServiceFailureCategory =
-  | 'cancelled'
-  | 'download'
-  | 'disk-full'
-  | 'permission'
-  | 'postprocess'
-  | 'version-parse'
-  | 'unknown'
+export type { ServiceFailureCategory }
 
 export interface LauncherApp {
   on(channel: 'app-booted', listener: (manifest: InstalledAppManifest) => void): this
   on(channel: 'window-all-closed', listener: () => void): this
   on(channel: 'root-migrated', listener: (newRoot: string) => void): this
-  on(channel: 'service-call-end', listener: (serviceName: string, serviceMethod: string, duration: number, success: boolean, failureCategory?: ServiceFailureCategory) => void): this
+  on(channel: 'service-call-end', listener: (serviceName: string, serviceMethod: string, duration: number, success: boolean, failureCategory?: ServiceFailureCategory, details?: ServiceCallEndPayload) => void): this
   on(channel: 'service-state-init', listener: (stateKey: string) => void): this
   on(channel: 'download-cdn', listener: (reason: string, file: string) => void): this
   on(channel: 'download-performance', listener: (payload: DownloadPerformanceTelemetryEvent) => void): this
   on(channel: 'install-manifest', listener: (event: InstallEvent) => void): this
+  on(channel: 'instance-files-install', listener: (payload: InstanceFilesTelemetryEvent) => void): this
   on(channel: 'agent-run-trace', listener: (payload: AgentRunTrace) => void): this
   on(channel: 'microsoft-auth-telemetry', listener: (payload: MicrosoftAuthTelemetryEvent) => void): this
   on(channel: 'second-instance', listener: (argv: string[]) => void): this
@@ -67,24 +89,26 @@ export interface LauncherApp {
   once(channel: 'app-booted', listener: (manifest: InstalledAppManifest) => void): this
   once(channel: 'window-all-closed', listener: () => void): this
   once(channel: 'root-migrated', listener: (newRoot: string) => void): this
-  once(channel: 'service-call-end', listener: (serviceName: string, serviceMethod: string, duration: number, success: boolean, failureCategory?: ServiceFailureCategory) => void): this
+  once(channel: 'service-call-end', listener: (serviceName: string, serviceMethod: string, duration: number, success: boolean, failureCategory?: ServiceFailureCategory, details?: ServiceCallEndPayload) => void): this
   once(channel: 'service-state-init', listener: (stateKey: string) => void): this
   once(channel: 'download-cdn', listener: (reason: string, file: string) => void): this
   once(channel: 'download-performance', listener: (payload: DownloadPerformanceTelemetryEvent) => void): this
   once(channel: 'install-manifest', listener: (event: InstallEvent) => void): this
+  once(channel: 'instance-files-install', listener: (payload: InstanceFilesTelemetryEvent) => void): this
   once(channel: 'agent-run-trace', listener: (payload: AgentRunTrace) => void): this
   once(channel: 'microsoft-auth-telemetry', listener: (payload: MicrosoftAuthTelemetryEvent) => void): this
   once(channel: 'second-instance', listener: (argv: string[]) => void): this
   once(channel: 'direct-launch', listener: (data: any) => void): this
 
   emit(channel: 'app-booted', manifest: InstalledAppManifest): this
-  emit(channel: 'service-call-end', serviceName: string, serviceMethod: string, duration: number, success: boolean, failureCategory?: ServiceFailureCategory): this
+  emit(channel: 'service-call-end', serviceName: string, serviceMethod: string, duration: number, success: boolean, failureCategory?: ServiceFailureCategory, details?: ServiceCallEndPayload): this
   emit(channel: 'window-all-closed'): boolean
   emit(channel: 'root-migrated', root: string): this
   emit(channel: 'service-state-init', stateKey: string): this
   emit(channel: 'download-cdn', reason: string, file: string): this
   emit(channel: 'download-performance', payload: DownloadPerformanceTelemetryEvent): this
   emit(channel: 'install-manifest', event: InstallEvent): this
+  emit(channel: 'instance-files-install', payload: InstanceFilesTelemetryEvent): this
   emit(channel: 'agent-run-trace', payload: AgentRunTrace): this
   emit(channel: 'microsoft-auth-telemetry', payload: MicrosoftAuthTelemetryEvent): this
   emit(channel: 'second-instance', argv: string[]): this

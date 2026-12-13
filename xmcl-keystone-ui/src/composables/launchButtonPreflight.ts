@@ -1,8 +1,9 @@
 /** Cancellation is not a launch: never block it behind login or settings flush. */
-export async function runLaunchButtonPreflight(
+export async function runLaunchButtonPreflight<T = void>(
   cancelLaunch: boolean,
   abort: () => void,
-  listeners: Iterable<() => void | Promise<void>>,
+  listeners: Iterable<(context?: T) => void | Promise<void>>,
+  context?: T,
 ) {
   if (cancelLaunch) {
     abort()
@@ -10,7 +11,7 @@ export async function runLaunchButtonPreflight(
   }
   for (const listener of listeners) {
     try {
-      await listener()
+      await listener(context)
     } catch {
       return false
     }

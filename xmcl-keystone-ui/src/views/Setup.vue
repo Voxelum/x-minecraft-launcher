@@ -113,6 +113,8 @@ import { BackgroundType, kTheme } from '@/composables/theme'
 import { useInstanceLayoutPreferences, useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { kUserContext } from '@/composables/user'
 import { trackRendererEvent } from '@/telemetry'
+import { classifyRendererErrorReason } from '@/funnelTelemetry'
+import { uiJourney } from '@/uiJourney'
 import { injection } from '@/util/inject'
 import { BaseServiceKey, Drive, InstanceIOServiceKey, InvalidDirectoryErrorCode, type InstanceType } from '@xmcl/runtime-api'
 import SetupAccount from './SetupAccount.vue'
@@ -141,6 +143,27 @@ const STEP_NAMES: Record<number, string> = {
 const transitionName = ref('setup-step-forward')
 const wizardStartTime = Date.now()
 let stepEnterTime = Date.now()
+let setupCompleted = false
+
+const onSetupBeforeUnload = () => {
+  if (setupCompleted) return
+  void trackRendererEvent(
+    'setup-wizard-abandon',
+    {
+      step: STEP_NAMES[Number(data.step)] ?? String(data.step),
+      sourceLauncher: data.sourceLauncher,
+      hasAccount: users.value.length > 0,
+    },
+    {
+      totalDurationMs: Math.max(0, Date.now() - wizardStartTime),
+      stepDurationMs: Math.max(0, Date.now() - stepEnterTime),
+    },
+  )
+}
+window.addEventListener('beforeunload', onSetupBeforeUnload)
+onUnmounted(() => {
+  window.removeEventListener('beforeunload', onSetupBeforeUnload)
+})
 
 const { locale, t } = useI18n()
 const { state } = injection(kSettingsState)
@@ -259,11 +282,33 @@ function mapSourceToParserType(source: UserSourceLauncher): InstanceType | undef
 
 async function importSelectedSourceFolder(folder: string, source: UserSourceLauncher) {
   if (!folder) return
+  const startedAt = Date.now()
   try {
     const manifest = await parseLauncherData(folder, mapSourceToParserType(source))
     await importLauncherData(manifest)
+    void trackRendererEvent(
+      'setup-wizard-import-result',
+      {
+        sourceLauncher: source,
+        outcome: 'success',
+      },
+      {
+        durationMs: Math.max(0, Date.now() - startedAt),
+      },
+    )
   } catch (err) {
     console.warn('Failed to import selected launcher folder after setup', err)
+    void trackRendererEvent(
+      'setup-wizard-import-result',
+      {
+        sourceLauncher: source,
+        outcome: 'failed',
+        reason: classifyRendererErrorReason(err),
+      },
+      {
+        durationMs: Math.max(0, Date.now() - startedAt),
+      },
+    )
   }
 }
 
@@ -341,8 +386,10 @@ async function setup() {
     data.loading = false
     throw err
   }
+  setupCompleted = true
   saveUserOnboardingProfile(data.sourceLauncher, data.intents)
   applySetupLayout(data.layoutId, sidebarSettings, defaultExpanded, modrinthLayout)
+  uiJourney.recordRoute('/')
   void trackRendererEvent(
     'setup-wizard-complete',
     {

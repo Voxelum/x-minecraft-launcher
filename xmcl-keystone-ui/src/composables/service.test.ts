@@ -1,8 +1,12 @@
 import { RemoteServerServiceKey } from '@xmcl/runtime-api'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { setRendererActionEnabled } from '@/rendererAction'
 import { getDefaultRendererActionName, ServiceFactoryImpl } from './service'
 
 describe('getDefaultRendererActionName', () => {
+  beforeEach(() => {
+    setRendererActionEnabled(true)
+  })
   it.each([
     ['LaunchService', 'launch', [], 'user_action.minecraft.launch'],
     ['BedrockService', 'install', [], 'user_action.instance.install'],
@@ -69,5 +73,6 @@ describe('getDefaultRendererActionName', () => {
 })
 
 afterEach(() => {
+  setRendererActionEnabled(false)
   vi.unstubAllGlobals()
 })

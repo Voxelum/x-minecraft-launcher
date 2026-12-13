@@ -24,6 +24,11 @@ function setup() {
     ...mocks, nextTick, t: (key: string) => key,
     loading: ref(false), error: ref<unknown>(), existingInstance: ref(),
     modpackFilePath: ref(''), type: ref(), step: ref(0), instances: ref([]),
+    activeModpackFunnel: ref(undefined),
+    dialogResetRevision: 0,
+    createFunnelContext: (funnel: string, source: string) => ({ funnel, source, flowId: '0123456789abcdef0123456789abcdef' }),
+    classifyRendererErrorReason: () => 'unknown',
+    trackFunnelStep: vi.fn(),
   }
   const functions = new Function(...Object.keys(context), `${code};return {onImportModpack,onSelectModpack}`)(...Object.values(context))
   return { ...context, ...functions }

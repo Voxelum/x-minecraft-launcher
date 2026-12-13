@@ -2,6 +2,7 @@
 import { useService } from '@/composables'
 import { useLocalStorage } from '@vueuse/core'
 import { useDateString } from '@/composables/date'
+import { classifyRendererErrorReason, createFunnelContext, trackFunnelStep } from '@/funnelTelemetry'
 import { useDialog } from '@/composables/dialog'
 import { kInstance } from '@/composables/instance'
 import { AddInstanceDialogKey } from '@/composables/instanceTemplates'
@@ -119,13 +120,45 @@ const { show: showAddInstanceDialog } = useDialog(AddInstanceDialogKey)
 const duplicating = ref(false)
 async function onDuplicate(v: ProjectVersionProps) {
   duplicating.value = true
-
+  const funnelContext = createFunnelContext('market_modpack', 'modrinth')
+  const startedAt = Date.now()
+  void trackFunnelStep({
+    funnel: funnelContext.funnel,
+    step: 'download_archive',
+    outcome: 'started',
+    flowId: funnelContext.flowId,
+    source: funnelContext.source,
+  })
   try {
     const [result] = await installModapckFromMarket({
       market: 0,
       version: { versionId: v.id, icon: project.value?.icon_url },
     })
-    showAddInstanceDialog({ format: 'modpack', path: result })
+    void trackFunnelStep({
+      funnel: funnelContext.funnel,
+      step: 'download_archive',
+      outcome: 'succeeded',
+      flowId: funnelContext.flowId,
+      source: funnelContext.source,
+      durationMs: Date.now() - startedAt,
+    })
+    showAddInstanceDialog({
+      format: 'modpack',
+      path: result,
+      funnelContext,
+    })
+  } catch (e) {
+    const reason = classifyRendererErrorReason(e)
+    void trackFunnelStep({
+      funnel: funnelContext.funnel,
+      step: 'download_archive',
+      outcome: reason === 'cancelled' ? 'cancelled' : 'failed',
+      flowId: funnelContext.flowId,
+      source: funnelContext.source,
+      reason,
+      durationMs: Date.now() - startedAt,
+    })
+    throw e
   } finally {
     duplicating.value = false
   }
