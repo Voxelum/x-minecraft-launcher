@@ -1164,6 +1164,7 @@ modpack:
   collapseAll: Alle Ordner einklappen
   modpackVersionHint: Semantische Versionsnummer (z. B. 1.0.0). Nutze +, um Patch/Minor zu erhöhen
   selectDefaultFiles: Standarddateien auswählen
+  autoSelectServerCompatible: "Server-kompatible Dateien automatisch auswählen"
   selectAllFiles: Alle Dateien auswählen
   deselectAllFiles: Alle Dateien abwählen
   publishCategories: Kategorien (durch Kommas getrennt)
@@ -1811,12 +1812,14 @@ server:
   expectedVersions: Unterstützte Versionen
   export: Server exportieren
   exportNoFilesHint: Keine Serverdateien gefunden. Sie können den Server einmal auf lokalem Ausführen ausführen, um einige Dateien zu generieren.
+  exportStandaloneHint: "Noch keine eigenen Server-Überschreibungen — beim Export werden {count} serverkompatible Dateien dieser Instanz gebündelt."
   exportOption: Serverexportoptionen
   exportSSHAuthenticationFailed: Alle Authentifizierungsmethoden sind fehlgeschlagen. Bitte überprüfen Sie den Benutzernamen/Passwort oder einen privaten Schlüssel.
   exportSSHOptions: SSH -Optionen
   exportSSHPrivateKeyPath: Pfad zum privaten SSH-Schlüssel
   exportSSHRemotePath: Remote -Serverpfad
   exportToFolder: In Ordner exportieren
+  syncMods: "Mods synchronisieren"
   filterVersion: Filter-Server reagiert auf Minecraft-Version
   host: Gastgeber
   hostHint: Server-Host (mit Port)

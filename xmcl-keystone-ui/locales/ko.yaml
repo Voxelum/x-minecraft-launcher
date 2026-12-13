@@ -1037,6 +1037,7 @@ modpack:
   modpackVersionHint: '시맨틱 버전 문자열 (예: 1.0.0). +를 사용하여 패치/마이너 증가'
   modrinthProject: Modrinth 프로젝트
   selectDefaultFiles: 기본 파일 선택
+  autoSelectServerCompatible: "서버 호환 파일 자동 선택"
   selectAllFiles: 모든 파일 선택
   deselectAllFiles: 모든 파일 선택 해제
   bindProject: 프로젝트 연결
@@ -1726,12 +1727,14 @@ server:
   expectedVersions: 지원되는 버전
   export: 서버 내보내기
   exportNoFilesHint: 서버 파일을 찾을 수 없습니다. 일부 파일을 생성하려면 로컬에서 서버를 한 번 실행해 보세요.
+  exportStandaloneHint: "아직 사용자 지정 서버 덮어쓰기 파일이 없습니다 — 내보내기 시 이 인스턴스의 서버 호환 파일 {count}개가 포함됩니다."
   exportOption: 서버 내보내기 옵션
   exportSSHAuthenticationFailed: 모든 인증 방법이 실패했습니다. 사용자 이름/비밀번호 또는 개인 키를 확인하세요.
   exportSSHOptions: SSH 옵션
   exportSSHPrivateKeyPath: SSH 개인 키 경로
   exportSSHRemotePath: 원격 서버 경로
   exportToFolder: 폴더로 내보내기
+  syncMods: "모드 동기화"
   filterVersion: 서버가 응답한 마인크래프트 버전 필터
   host: 호스트
   hostHint: 서버의 호스트(포트 포함)

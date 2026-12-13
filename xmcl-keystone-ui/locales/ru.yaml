@@ -1402,6 +1402,7 @@ server:
     Файлы сервера не найдены.
 
     Вы можете запустить сервер на локале один раз, чтобы генерировать некоторые файлы.
+  exportStandaloneHint: "Пользовательских файлов сервера пока нет — при экспорте будут включены {count} совместимых с сервером файлов этого экземпляра."
   exportOption: Параметры экспорта сервера
   exportSSHAuthenticationFailed: |-
     Все методы аутентификации не удались.
@@ -1410,6 +1411,7 @@ server:
   exportSSHPrivateKeyPath: SSH Private Key Path
   exportSSHRemotePath: Удаленный путь сервера
   exportToFolder: Экспорт в папку
+  syncMods: "Синхронизировать моды"
   filterVersion: Фильтр сервер ответил Minecraft версия
   host: Хост
   hostHint: Хост (с портом) сервера

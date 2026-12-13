@@ -1046,6 +1046,7 @@ modpack:
   modpackVersionHint: Семантикалық нұсқа жолы (мысалы, 1.0.0). Патчты/кіші нұсқаны арттыру үшін + пайдаланыңыз
   modrinthProject: Modrinth жобасы
   selectDefaultFiles: Әдепкі файлдарды таңдау
+  autoSelectServerCompatible: "Серверге үйлесімді файлдарды автоматты таңдау"
   selectAllFiles: Барлық файлдарды таңдау
   deselectAllFiles: Барлық файлдарды таңдаудан алып тастау
   bindProject: Жобаны байланыстыру
@@ -1733,12 +1734,14 @@ server:
   expectedVersions: Қолдау көрсетілетін нұсқалар
   export: Серверді экспорттау
   exportNoFilesHint: Сервер файлдары табылмады. Кейбір файлдарды генерациялау үшін серверді жергіліктіде бір рет іске қосыңыз.
+  exportStandaloneHint: "Әзірге арнайы сервер файлдары жоқ — экспорт осы данадан серверге үйлесімді {count} файлды біріктіреді."
   exportOption: Сервер экспорттау опциялары
   exportSSHAuthenticationFailed: Барлық аутентификация әдістері сәтсіз аяқталды. Пайдаланушы аты/құпиясөзді немесе жеке кілтті тексеріңіз.
   exportSSHOptions: SSH опциялары
   exportSSHPrivateKeyPath: SSH жеке кілт жолы
   exportSSHRemotePath: Қашықтағы сервер жолы
   exportToFolder: Қалтаға экспорттау
+  syncMods: "Модтарды синхрондау"
   filterVersion: Серверден жауап берген Minecraft нұсқасын сүзгілеу
   host: Хост
   hostHint: Сервердің хосты (портымен бірге)

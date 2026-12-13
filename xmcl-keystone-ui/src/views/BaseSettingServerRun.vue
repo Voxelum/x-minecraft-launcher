@@ -199,6 +199,19 @@
             <v-icon start>edit</v-icon>
             {{ t('shared.edit') }}
           </v-btn>
+          <v-btn
+            v-else
+            color="primary"
+            size="small"
+            variant="tonal"
+            class="ml-2"
+            :loading="syncingServerMods"
+            :disabled="loadingSelectedMods"
+            @click="syncServerMods()"
+          >
+            <v-icon start>sync</v-icon>
+            {{ t('server.syncMods') }}
+          </v-btn>
 
           <v-spacer />
 
@@ -363,6 +376,7 @@ import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { clientModrinthV2 } from '@/util/clients'
 import { injection } from '@/util/inject'
 import { ModFile, getModSide } from '@/util/mod'
+import { matchServerMods, resolveInitialServerMods } from '@/util/serverMods'
 import { Project } from '@xmcl/modrinth'
 import type { InstanceServerConfig } from '@xmcl/instance'
 import { InstanceLogServiceKey, InstanceModsServiceKey, InstanceOptionsServiceKey, InstanceSavesServiceKey, InstanceServiceKey, LaunchServiceKey, ServerServiceKey, type ServerServiceStatus } from '@xmcl/runtime-api'
@@ -672,22 +686,15 @@ async function init() {
   }
   loadingSelectedMods.value = true
   selectNone()
-  // Existing server mods are authoritative until the user explicitly unlocks the list.
+  // Prefer saved serverConfig.mods when present so user edits survive tab switches.
   await getServerInstanceMods(currentPath).then((mods) => {
     if (path.value !== currentPath) return
     const all = enabled.value
     serverModsDetected.value = mods.length > 0
     const desiredMods = instance.value.serverConfig?.mods
-    if (mods.length > 0) {
-      serverModsLocked.value = true
-      selectedMods.value = all.filter(m => mods.some(a => a.ino === m.ino))
-    } else if (desiredMods) {
-      selectedMods.value = all.filter(mod => desiredMods.includes(mod.path))
-      serverModsLocked.value = false
-    } else {
-      serverModsLocked.value = false
-      selectedMods.value = getFitsMods()
-    }
+    const resolved = resolveInitialServerMods(all, mods, desiredMods, getFitsMods)
+    selectedMods.value = resolved.selected
+    serverModsLocked.value = resolved.locked
     lastPath = currentPath
   }).finally(() => {
     loadingSelectedMods.value = false
@@ -808,7 +815,7 @@ function unlockServerMods() {
   getServerInstanceMods(path.value).then((mods) => {
     const all = enabled.value
     if (mods.length > 0) {
-      selectedMods.value = all.filter(m => mods.some(a => a.ino === m.ino))
+      selectedMods.value = matchServerMods(all, mods)
     } else {
       selectedMods.value = getFitsMods()
     }
@@ -817,6 +824,15 @@ function unlockServerMods() {
     loadingSelectedMods.value = false
   })
 }
+
+const { refresh: syncServerMods, refreshing: syncingServerMods } = useRefreshable(async () => {
+  await persistDesiredConfiguration()
+  await installToServerInstance({
+    path: path.value,
+    files: selectedMods.value.map(v => v.path),
+  })
+  serverModsDetected.value = selectedMods.value.length > 0
+})
 
 const { installToServerInstance, getServerInstanceMods } = useService(InstanceModsServiceKey)
 
@@ -888,14 +904,20 @@ function getDesiredConfiguration(): InstanceServerConfig {
   }
 }
 
+let desiredConfigDirty = false
 async function persistDesiredConfiguration(action?: RendererActionScope) {
+  desiredConfigDirty = false
   await runInRendererAction(action, () => editInstance({
     instancePath: path.value,
     serverConfig: getDesiredConfiguration(),
   }))
 }
 
-const persistDesiredConfigurationDebounced = useDebounceFn(persistDesiredConfiguration, 300)
+const persistDesiredConfigurationDebounced = useDebounceFn(() => {
+  if (desiredConfigDirty) {
+    void persistDesiredConfiguration()
+  }
+}, 300)
 watch([
   isAcceptEula,
   motd,
@@ -907,8 +929,17 @@ watch([
   linkedWorld,
   selectedMods,
 ], () => {
-  if (initialized.value) persistDesiredConfigurationDebounced()
+  if (initialized.value) {
+    desiredConfigDirty = true
+    persistDesiredConfigurationDebounced()
+  }
 }, { deep: true })
+
+onBeforeUnmount(() => {
+  if (initialized.value && desiredConfigDirty) {
+    void persistDesiredConfiguration()
+  }
+})
 
 async function applyLocalConfiguration(action?: RendererActionScope) {
   const instPath = path.value

@@ -1213,6 +1213,7 @@ modpack:
   name: 模組包
   overrides: 模組包打包覆蓋 (overrides)
   selectDefaultFiles: 選擇預設檔案
+  autoSelectServerCompatible: "自動選擇伺服器相容檔案"
   url: URL
   urlHint: 模組包嘅主頁 URL 位址
   emitCurseforgeDescription: 适用于 CurseForge 的標准 zip 模組包歸檔
@@ -1991,12 +1992,14 @@ server:
   expectedVersions: 已支持的版本
   export: 匯出伺服器
   exportNoFilesHint: 找不到伺服器檔案。 请先安裝一次伺服端以生成所需檔案。
+  exportStandaloneHint: "尚無自訂伺服器覆寫檔案 — 匯出將自動打包此實例中 {count} 個伺服器相容檔案。"
   exportOption: 伺服器匯出选项
   exportSSHAuthenticationFailed: 所有身份驗證方法都失败了。 请检查用户名/密碼或私鑰。
   exportSSHOptions: SSH选项
   exportSSHPrivateKeyPath: SSH私鑰路径
   exportSSHRemotePath: 遠端伺服器路径
   exportToFolder: 匯出到檔案夹
+  syncMods: "同步模組"
   filterVersion: 筛选伺服器相应的 Minecraft 版本
   host: 伺服器地址
   hostHint: 伺服器的 IP 地址（和連接埠号）

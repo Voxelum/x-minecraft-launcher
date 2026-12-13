@@ -58,6 +58,7 @@ import { injection } from '@/util/inject'
 import { useVirtualizer, VirtualItem, VirtualizerOptions } from '@tanstack/vue-virtual'
 import InstanceManifestFileItem from './InstanceManifestFileItem.vue'
 import { flatTree, treeItemKey, TreeItem } from '@/util/tree'
+import { toggleFolderSelection } from '@/util/fileTreeSelection'
 import { useVModel } from '@vueuse/core'
 
 enum CheckedState {
@@ -128,31 +129,12 @@ const toggleOpen = (item: TreeItem<InstanceFileNode<any>>) => {
 const toggleValue = (item: TreeItem<InstanceFileNode<any>>) => {
   const current = props.modelValue ?? []
   if (item.data.children) {
-    if (checkedStates.value[item.data.path] === CheckedState.Checked) {
-      model.value = current.filter(v => !v.startsWith(item.data.path + '/'))
-    } else {
-      const targets: string[] = []
-
-      const prefix = item.data.path + '/'
-
-      const recurse = (files: InstanceFileNode<any>[]) => {
-        for (const file of files) {
-          if (file.children) {
-            recurse(file.children)
-            continue
-          }
-
-          if (!file.path.startsWith(prefix)) continue
-          if (current.includes(file.path)) continue
-
-          targets.push(file.path)
-        }
-      }
-
-      recurse(files.value)
-
-      model.value = [...current, ...targets]
-    }
+    model.value = toggleFolderSelection(
+      current,
+      files.value,
+      item.data.path,
+      checkedStates.value[item.data.path] === CheckedState.Checked,
+    )
   } else {
     const idx = current.indexOf(item.data.path)
     if (idx >= 0) model.value = current.filter((_, i) => i !== idx)
@@ -244,8 +226,23 @@ function getDescription(item: InstanceFileNode<any>) {
   }
   return ''
 }
-watch(files, () => {
-  opened.value = []
+watch(files, (newFiles) => {
+  if (!opened.value.length) return
+  const validKeys = new Set<string>()
+  const collectKeys = (list: InstanceFileNode<any>[], parentKey = '') => {
+    for (const node of list) {
+      const key = parentKey ? `${parentKey}/${node.path}` : node.path
+      if (node.children) {
+        validKeys.add(key)
+        collectKeys(node.children, key)
+      }
+    }
+  }
+  collectKeys(newFiles)
+  const pruned = opened.value.filter((k) => validKeys.has(k))
+  if (pruned.length !== opened.value.length) {
+    opened.value = pruned
+  }
 })
 </script>
 

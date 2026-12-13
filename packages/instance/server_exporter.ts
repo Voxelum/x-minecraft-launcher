@@ -1,6 +1,15 @@
 import { ServerOptions, generateArgumentsServer } from '@xmcl/core'
 import { copy, writeFile } from 'fs-extra'
-import { delimiter, join, relative } from 'path'
+import { delimiter, isAbsolute, join, relative } from 'path'
+
+export interface ServerExportFile {
+  path: string
+  /**
+   * Optional absolute or serverDir-relative source path.
+   * When omitted, defaults to `join(serverDir, path)`.
+   */
+  source?: string
+}
 
 /**
  * The abstract layer to export instance as a runnable server.
@@ -25,7 +34,11 @@ export abstract class ServerExporter {
    */
   constructor(protected minecraftPath: string) {}
 
-  async exportInstance(serverDir: string, options: ServerOptions, files: string[]): Promise<void> {
+  async exportInstance(
+    serverDir: string,
+    options: ServerOptions,
+    files: Array<string | ServerExportFile>,
+  ): Promise<void> {
     const ops = { ...options }
     ops.javaPath = 'java' // force use system java
 
@@ -53,7 +66,16 @@ export abstract class ServerExporter {
 
     // copy all files to the output folder
     for (const file of files) {
-      this.copyFile(join(serverDir, file), file)
+      if (typeof file === 'string') {
+        this.copyFile(join(serverDir, file), file)
+      } else {
+        const from = file.source
+          ? isAbsolute(file.source)
+            ? file.source
+            : join(serverDir, file.source)
+          : join(serverDir, file.path)
+        this.copyFile(from, file.path)
+      }
     }
 
     if (ops.serverExectuableJarPath) {

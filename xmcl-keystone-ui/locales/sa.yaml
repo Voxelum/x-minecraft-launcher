@@ -1182,6 +1182,7 @@ modpack:
   modpackVersionHint: आर्थिकी आवृत्तिः (उदा. 1.0.0)। वर्धयितुं + प्रयुङ्क्ताम्
   modrinthProject: Modrinth परियोजना
   selectDefaultFiles: पूर्वनिर्धारिताः सञ्चिकाः चिनोतु
+  autoSelectServerCompatible: "सर्वर-सङ्गत-सञ्चिकाः स्वतः चिनुत"
   selectAllFiles: सर्वाः सञ्चिकाः चिनोतु
   deselectAllFiles: सर्वाः सञ्चिकाः अचयनितं करोतु
   bindProject: परियोजनां बध्नातु (Bind)
@@ -1934,12 +1935,14 @@ server:
   expectedVersions: समर्थितसंस्करणाणि
   export: सेवाप्रदातां निर्यातयतु
   exportNoFilesHint: कोऽपि सेवाप्रदातासञ्चिका न लब्धा।
+  exportStandaloneHint: "अद्यापि विशिष्ट-सर्वर-सञ्चिकाः न सन्ति — निर्याते अस्य दृष्टान्तस्य {count} सर्वर-सङ्गत-सञ्चिकाः समाविष्टाः भविष्यन्ति।"
   exportOption: सेवाप्रदातानिर्यातनविकल्पाः
   exportSSHAuthenticationFailed: सर्वप्रमाणीकरणपद्धतयः विफलाः।
   exportSSHOptions: SSH विकल्पाः
   exportSSHPrivateKeyPath: SSH निजकुञ्चिकायाः मार्गः
   exportSSHRemotePath: दूरस्थसेवाप्रदातापथः
   exportToFolder: कोशे निर्यातयतु
+  syncMods: "मोड्-समन्वयः"
   filterVersion: सेवाप्रदातासंस्करणाणि शोधयतु
   host: यजमानः (Host)
   hostHint: सेवाप्रदातुः यजमानः (पोर्ट युक्तः)

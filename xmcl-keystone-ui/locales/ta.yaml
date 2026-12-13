@@ -1182,6 +1182,7 @@ modpack:
   modpackVersionHint: பதிப்பு எண் (எ.கா. 1.0.0). பேட்ச்/மைனரை அதிகரிக்க + ஐப் பயன்படுத்தவும்
   modrinthProject: Modrinth திட்டம்
   selectDefaultFiles: இயல்புநிலை கோப்புகளைத் தேர்ந்தெடு
+  autoSelectServerCompatible: "சேவையகத்திற்கு ஏற்புடைய கோப்புகளைத் தானாகத் தேர்ந்தெடு"
   selectAllFiles: அனைத்துக் கோப்புகளையும் தேர்ந்தெடு
   deselectAllFiles: அனைத்துக் கோப்புகளையும் தேர்வு நீக்கு
   bindProject: திட்டத்தை இணை (Bind)
@@ -1936,12 +1937,14 @@ server:
   expectedVersions: ஆதரிக்கப்படும் பதிப்புகள்
   export: சேவையகத்தை ஏற்றுமதி செய்
   exportNoFilesHint: சேவையக கோப்புகள் எதுவும் கிடைக்கவில்லை. சில கோப்புகளை உருவாக்க உள்ளூரில் ஒரு முறை சேவையகத்தை இயக்கலாம்.
+  exportStandaloneHint: "தனிப்பயன் சேவையகக் கோப்புகள் இன்னும் இல்லை — ஏற்றுமதி இந்த நிகழ்விலிருந்து {count} சேவையக-ஏற்புடைய கோப்புகளை இணைக்கும்."
   exportOption: சேவையக ஏற்றுமதி விருப்பங்கள்
   exportSSHAuthenticationFailed: அனைத்து அங்கீகார முறைகளும் தோல்வியடைந்தன. பயனர்பெயர்/கடவுச்சொல் அல்லது தனிப்பட்ட விசையைச் சரிபார்க்கவும்.
   exportSSHOptions: SSH விருப்பங்கள்
   exportSSHPrivateKeyPath: SSH தனியார் விசை பாதை
   exportSSHRemotePath: தொலைதூர சேவையக பாதை
   exportToFolder: கோப்புறைக்கு ஏற்றுமதி செய்
+  syncMods: "மோட்களை ஒத்திசை"
   filterVersion: பதிலளித்த Minecraft பதிப்பை வடிகட்டவும்
   host: ஹோஸ்ட்
   hostHint: சேவையகத்தின் ஹோஸ்ட் (போர்ட்டுடன்)

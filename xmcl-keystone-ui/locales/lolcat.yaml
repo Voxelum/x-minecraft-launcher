@@ -1118,6 +1118,7 @@ modpack:
   collapseAll: COLLAPSE ALL FOLDERZ
   modpackVersionHint: SEMANTIC VERSIUN (E.G. 1.0.0). USE + 2 BUMP
   selectDefaultFiles: SELECT DEFAULT FILEZ
+  autoSelectServerCompatible: "Auto-pik servr-frendly filez"
   selectAllFiles: SELECT ALL FILEZ
   deselectAllFiles: DESELECT ALL FILEZ
   publishCategories: CATEGORIES (COMMA SEPARATED)
@@ -1735,12 +1736,14 @@ server:
   expectedVersions: SUPPORTED VERSHUNS
   export: EXPORT SERVR
   exportNoFilesHint: NO SERVR FILEZ FOUND. U CAN RUN SERVR ON LOCAL ONCE TO GENERATE SOME FILEZ.
+  exportStandaloneHint: "No custom servr filez yet — exportin will pack {count} servr-frendly filez from dis instance."
   exportOption: SERVER EXPORT OPSHUNS
   exportSSHAuthenticationFailed: ALL AUTHENTICASHUN METHODS FAILED. PLZ CHECK USERNAME/PASSWORD OR PRIVATE KEY.
   exportSSHOptions: SSH OPSHUNS
   exportSSHPrivateKeyPath: SSH PRIVAT KEY PATH
   exportSSHRemotePath: REMOTE SERVR PATH
   exportToFolder: EXPORT TO FOLDR
+  syncMods: "Sync Modz"
   filterVersion: FILTR SERVR RESPONDED MINECWAFT VERSHUN
   host: HOST
   hostHint: TEH HOST (WITH PORT) OF DA SERVR

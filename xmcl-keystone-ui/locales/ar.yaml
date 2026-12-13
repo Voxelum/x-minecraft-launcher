@@ -1058,6 +1058,7 @@ modpack:
   modpackVersionHint: سلسلة إصدار دلالية (مثل 1.0.0). استخدم + لزيادة الترقيع أو الإصدار الفرعي
   modrinthProject: مشروع Modrinth
   selectDefaultFiles: تحديد الملفات الافتراضية
+  autoSelectServerCompatible: "تحديد الملفات المتوافقة مع الخادم تلقائيًا"
   selectAllFiles: تحديد كافة الملفات
   deselectAllFiles: إلغاء تحديد كافة الملفات
   bindProject: ربط المشروع
@@ -1752,12 +1753,14 @@ server:
   expectedVersions: الإصدارات المدعومة
   export: خادم التصدير
   exportNoFilesHint: لم يتم العثور على ملفات الخادم. يمكنك تشغيل الخادم على المستوى المحلي مرة واحدة لإنشاء بعض الملفات.
+  exportStandaloneHint: "لا توجد ملفات خادم مخصصة بعد — سيقوم التصدير بتضمين {count} ملفًا متوافقًا مع الخادم من هذه النسخة."
   exportOption: خيارات تصدير الخادم
   exportSSHAuthenticationFailed: فشلت كافة طرق المصادقة. يرجى التحقق من اسم المستخدم/كلمة المرور أو المفتاح الخاص.
   exportSSHOptions: خيارات SSH
   exportSSHPrivateKeyPath: مسار مفتاح SSH الخاص
   exportSSHRemotePath: مسار الخادم البعيد
   exportToFolder: تصدير إلى مجلد
+  syncMods: "مزامنة المودات"
   filterVersion: استجاب خادم التصفية لإصدار Minecraft
   host: يستضيف
   hostHint: المضيف (مع المنفذ) للخادم
