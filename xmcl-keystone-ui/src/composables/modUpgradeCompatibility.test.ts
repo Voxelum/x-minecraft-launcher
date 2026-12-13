@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { selectModsWithoutUpgrade } from './modUpgrade'
-import { checkCompatibilityForRuntime } from './modUpgradeCompatibility'
+import { checkCompatibilityForRuntime, selectModsWithoutUpgrade } from './modUpgradeCompatibility'
 
 describe('checkCompatibilityForRuntime', () => {
   it('classifies compatible, upgradable, incompatible, and unknown items accurately', async () => {

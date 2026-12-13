@@ -23,6 +23,7 @@ import { useErrorHandler } from './exception'
 import { useInstanceInstallOperation } from './instanceInstallOperation'
 import { InstanceInstallDialog } from './instanceUpdate'
 import { checkLoaderUpgrade, hasModLoader, LoaderUpgradePlan } from './modLoaderUpgrade'
+import { selectModsWithoutUpgrade } from './modUpgradeCompatibility'
 import { buildModUpgradeManifest } from './modUpgradeManifest'
 import { useRefreshable } from './refreshable'
 import { kServiceFactory } from './service'
@@ -57,19 +58,7 @@ export type UpgradePlan = {
   filePath: string
 }
 
-/**
- * Pure helper to compute enabled mod file paths that have no upgrade plan
- * and are NOT version-locked (used when switching MC versions).
- */
-export function selectModsWithoutUpgrade(
-  mods: ReadonlyArray<ModLockIdentitySource & { enabled: boolean }>,
-  plannedPaths: ReadonlySet<string>,
-  lockedKeys: ReadonlySet<string>,
-): string[] {
-  return mods
-    .filter(m => m.enabled && !plannedPaths.has(m.path) && !isModFileLocked(m, lockedKeys))
-    .map(m => m.path)
-}
+export { selectModsWithoutUpgrade }
 
 export const kModUpgrade: InjectionKey<ReturnType<typeof useModUpgrade>> = Symbol('kModUpgrade')
 

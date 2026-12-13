@@ -5,6 +5,7 @@ import { getModrinthModLoaders } from '@/util/modrinth'
 import { FileModLoaderType } from '@xmcl/curseforge'
 import type { RuntimeVersions } from '@xmcl/instance'
 import type { ProjectVersion } from '@xmcl/modrinth'
+import { isModFileLocked, type ModLockIdentitySource } from '@xmcl/runtime-api'
 
 export type CompatibilityStatus = 'compatible' | 'upgradable' | 'incompatible' | 'unknown'
 export type CompatibilityContentType = 'mods' | 'resourcepacks' | 'shaderpacks'
@@ -65,6 +66,20 @@ function throwIfAborted(signal?: AbortSignal) {
   if (signal?.aborted) {
     throw new DOMException('Aborted', 'AbortError')
   }
+}
+
+/**
+ * Pure helper to compute enabled mod file paths that have no upgrade plan
+ * and are NOT version-locked (used when switching MC versions).
+ */
+export function selectModsWithoutUpgrade(
+  mods: ReadonlyArray<ModLockIdentitySource & { enabled: boolean }>,
+  plannedPaths: ReadonlySet<string>,
+  lockedKeys: ReadonlySet<string>,
+): string[] {
+  return mods
+    .filter(m => m.enabled && !plannedPaths.has(m.path) && !isModFileLocked(m, lockedKeys))
+    .map(m => m.path)
 }
 
 export async function checkCompatibilityForRuntime(
