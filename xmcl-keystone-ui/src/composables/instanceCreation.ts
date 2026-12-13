@@ -321,10 +321,17 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
             const pendingFiles = JSON.parse(JSON.stringify(files.value)) as InstanceFile[]
             const pendingUpstream = data.upstream
               ? JSON.parse(JSON.stringify(data.upstream))
-              : undefined
+              : pendingFiles.length > 0
+                ? {
+                    type: 'local-modpack' as const,
+                    id: crypto.randomUUID(),
+                    name,
+                  }
+                : undefined
             const payload = JSON.parse(
               JSON.stringify({
                 ...data,
+                ...(pendingUpstream && !data.upstream ? { upstream: pendingUpstream } : {}),
                 resourcepacks: pendingFiles.some((f) => f.path.startsWith('resourcepacks')),
                 shaderpacks: pendingFiles.some((f) => f.path.startsWith('shaderpacks')),
               }),

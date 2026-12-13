@@ -322,6 +322,7 @@ import { useRefreshable, useService } from '@/composables'
 import { kInstance } from '@/composables/instance'
 import { InstanceFileNode, provideFileNodes } from '@/composables/instanceFileNodeData'
 import { InstanceInstallDialog, InstanceInstallOptions } from '@/composables/instanceUpdate'
+import { kInstanceVersionInstall } from '@/composables/instanceVersionInstall'
 import { kInstances } from '@/composables/instances'
 import { kJavaContext } from '@/composables/java'
 import { useVuetifyColor } from '@/composables/vuetify'
@@ -392,17 +393,22 @@ const { refresh, refreshing, error } = useRefreshable<InstanceInstallOptions>(as
     delta: updateDelta,
   }
   if (selectable.value) {
-    const selectedResult = upgradeValue.installation.files.map((f) => f.path)
+    const selectedSet = new Set(upgradeValue.installation.files.map((f) => f.path))
     if ('oldFiles' in upgradeValue.installation) {
-      selectedResult.push(...upgradeValue.installation.oldFiles.map((f) => f.path))
+      for (const f of upgradeValue.installation.oldFiles) selectedSet.add(f.path)
+    }
+    for (const u of updateDelta) {
+      if (u.operation === 'remove' || u.operation === 'backup-remove') {
+        selectedSet.add(u.file.path)
+      }
     }
     const protectedSet = preserveClientData.value
       ? new Set(clientDataPaths.value)
       : new Set<string>()
     selected.value =
       protectedSet.size > 0
-        ? selectedResult.filter((p) => !protectedSet.has(p))
-        : selectedResult
+        ? [...selectedSet].filter((p) => !protectedSet.has(p))
+        : [...selectedSet]
   }
 })
 
@@ -427,6 +433,8 @@ const {
 const { getInstanceModpackMetadata, setInstanceModpackMetadata } = useService(InstanceServiceKey)
 
 const { edit, instances } = injection(kInstances)
+const { getInstanceLock, getInstallInstruction, handleInstallInstruction } =
+  injection(kInstanceVersionInstall)
 const { t } = useI18n()
 
 type UpgradeValueType = {
@@ -659,10 +667,18 @@ const confirm = async () => {
   const path = installation.path || instancePath.value
   try {
     if (selectable.value) {
+      const selectedSet = new Set(selectedPath)
       if ('oldFiles' in installation) {
-        installation.oldFiles = installation.oldFiles.filter((f) => selectedPath.includes(f.path))
+        installation.oldFiles = installation.oldFiles.filter((f) => selectedSet.has(f.path))
+        installation.files = installation.files.filter((f) => selectedSet.has(f.path))
+      } else {
+        const excludePaths = up.delta
+          .filter((u) => u.operation !== 'keep' && !selectedSet.has(u.file.path))
+          .map((u) => u.file.path)
+        if (excludePaths.length > 0) {
+          installation.excludePaths = excludePaths
+        }
       }
-      installation.files = installation.files.filter((f) => selectedPath.includes(f.path))
     }
     if ('oldFiles' in installation) {
       await setInstanceInstallManifest(installation)
@@ -702,9 +718,10 @@ const confirm = async () => {
     // Non-critical — don't block the upgrade
   }
   if (instance) {
+    const prevRuntime = { ...oldRuntime.value }
     const runtimeUpdate = instance.runtime
       ? {
-          minecraft: instance.runtime.minecraft || oldRuntime.value.minecraft,
+          minecraft: instance.runtime.minecraft || prevRuntime.minecraft,
           forge: instance.runtime.forge ?? '',
           fabricLoader: instance.runtime.fabricLoader ?? '',
           quiltLoader: instance.runtime.quiltLoader ?? '',
@@ -718,6 +735,30 @@ const confirm = async () => {
       runtime: runtimeUpdate,
       upstream: instance.upstream,
     })
+    if (
+      runtimeUpdate &&
+      (runtimeUpdate.minecraft !== prevRuntime.minecraft ||
+        runtimeUpdate.forge !== prevRuntime.forge ||
+        runtimeUpdate.fabricLoader !== prevRuntime.fabricLoader ||
+        runtimeUpdate.quiltLoader !== prevRuntime.quiltLoader ||
+        runtimeUpdate.neoForged !== prevRuntime.neoForged ||
+        runtimeUpdate.optifine !== prevRuntime.optifine ||
+        runtimeUpdate.labyMod !== prevRuntime.labyMod)
+    ) {
+      const versionLock = getInstanceLock(path)
+      void versionLock
+        .runExclusive(async () => {
+          const instruction = await getInstallInstruction(
+            path,
+            runtimeUpdate,
+            '',
+            undefined,
+            javas.value,
+          )
+          await handleInstallInstruction(instruction)
+        })
+        .catch(() => undefined)
+    }
   }
 }
 

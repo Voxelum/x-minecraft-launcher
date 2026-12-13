@@ -15,5 +15,8 @@ export function isUpstreamIsSameOrigin(a: InstanceUpstream, b: InstanceUpstream)
   if (a.type === 'xmcl-profile') {
     return a.id === (b as { id: string }).id
   }
+  if (a.type === 'local-modpack') {
+    return a.id === (b as { id: string }).id
+  }
   return false
 }

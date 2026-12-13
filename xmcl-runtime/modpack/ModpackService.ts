@@ -1,4 +1,5 @@
 import { addPackwizMetadata, addPackwizOverride, getPackwizSide, validatePackwizPaths } from './packwizExport'
+import { resolveExportLocalUpstream, resolveOpenedModpackUpstream } from './utils/localModpackUpstream'
 import { CurseforgeV1Client } from '@xmcl/curseforge'
 import {
   InstanceLockSchema,
@@ -641,27 +642,24 @@ export class ModpackService extends AbstractService implements IModpackService {
     // Ensure private/custom packs without a market upstream embed a stable
     // `local-modpack` upstream in `xmcl.json` so friends can update their
     // existing instance in-place with full instance-lock.json diffing.
-    let exportUpstream = instance.upstream
-    if (!exportUpstream || exportUpstream.type === 'local-modpack') {
-      const metadata = await this.instanceService.getInstanceModpackMetadata(instancePath)
-      const packId =
-        (exportUpstream?.type === 'local-modpack' ? exportUpstream.id : undefined) ||
-        metadata?.packId ||
-        randomUUID()
-      if (metadata?.packId !== packId) {
-        await this.instanceService
-          .setInstanceModpackMetadata(instancePath, {
-            ...(metadata ?? { version: 0 }),
-            packId,
-          } as any)
-          .catch(() => undefined)
-      }
-      exportUpstream = {
-        type: 'local-modpack',
-        id: packId,
-        version: version || undefined,
-        name: name || instance.name || undefined,
-      }
+    const existingMetadata =
+      !instance.upstream || instance.upstream.type === 'local-modpack'
+        ? await this.instanceService.getInstanceModpackMetadata(instancePath)
+        : undefined
+    const { upstream: exportUpstream, packIdToPersist } = resolveExportLocalUpstream({
+      instanceUpstream: instance.upstream,
+      metadataPackId: existingMetadata?.packId,
+      version,
+      name,
+      instanceName: instance.name,
+    })
+    if (packIdToPersist) {
+      await this.instanceService
+        .setInstanceModpackMetadata(instancePath, {
+          ...(existingMetadata ?? { version: 0 }),
+          packId: packIdToPersist,
+        } as any)
+        .catch(() => undefined)
     }
 
     let xmclManifestExtension: SelectedXMCLFields = {
@@ -1697,7 +1695,7 @@ export class ModpackService extends AbstractService implements IModpackService {
         ...instance,
         name: instanceName,
         ...xmclCache,
-        upstream: cached.upstream ?? xmclCache?.upstream,
+        upstream: resolveOpenedModpackUpstream(cached.upstream, xmclCache?.upstream),
         ...(mmcVersionId ? { version: mmcVersionId } : {}),
       }
 

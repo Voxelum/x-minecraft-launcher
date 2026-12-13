@@ -205,6 +205,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
     resuming = false,
     legacyBaseline?: { upstream: InstanceUpstream; files: InstanceFile[] } | null,
     allowUpstreamSwitch = false,
+    excludePaths?: string[],
   ) {
     const previousRegistration = this.installRegistrations.get(instancePath)
     const registered = Promise.withResolvers<void>()
@@ -235,7 +236,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
         })
       }
       return this.#runInstall(
-        instancePath, lockState, targetState, id, noLock, profilePath, resuming, releaseRegistration, legacyBaseline, allowUpstreamSwitch,
+        instancePath, lockState, targetState, id, noLock, profilePath, resuming, releaseRegistration, legacyBaseline, allowUpstreamSwitch, excludePaths,
       )
     }).finally(releaseRegistration)
   }
@@ -251,6 +252,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
     releaseRegistration: () => void,
     legacyBaseline?: { upstream: InstanceUpstream; files: InstanceFile[] } | null,
     allowUpstreamSwitch = false,
+    excludePaths?: string[],
   ) {
     const lockFilePath = join(instancePath, 'instance-lock.json')
     const currentStatePath = profilePath
@@ -512,9 +514,14 @@ export class InstanceInstallService extends AbstractService implements IInstance
         throw new DOMException('Installation superseded by a newer plan', 'AbortError')
       }
     }
+    const excludedSet = excludePaths && excludePaths.length > 0 ? new Set(excludePaths) : undefined
     const delta = (ready?: Set<string>) => {
-      const files = deduplicateInstanceFiles(activeInstallFiles(targetState))
-      const baseline = deduplicateInstanceFiles(activeInstallFiles(targetState, true))
+      const files = deduplicateInstanceFiles(activeInstallFiles(targetState)).filter(
+        file => !excludedSet?.has(file.path),
+      )
+      const baseline = deduplicateInstanceFiles(activeInstallFiles(targetState, true)).filter(
+        file => !excludedSet?.has(file.path),
+      )
       return computeFileUpdates(
         instancePath,
         ready ? baseline.filter(file => ready.has(file.path)) : baseline,
@@ -630,9 +637,12 @@ export class InstanceInstallService extends AbstractService implements IInstance
             if (handler.committed.has(file.path)) actual.set(file.path, file)
           }
           for (const path of handler.removed) actual.delete(path)
+          const finalFiles = excludedSet
+            ? targetState.files.filter(file => !excludedSet.has(file.path))
+            : targetState.files
           await writeInstallState(lockFilePath, InstanceLockSchema.parse({
             version: 1,
-            files: final && !errors.length && !targetState.supersededPaths?.length ? targetState.files : [...actual.values()],
+            files: final && !errors.length && !targetState.supersededPaths?.length ? finalFiles : [...actual.values()],
             upstream: targetState.supersededPaths?.length ? latestLock?.upstream ?? targetState.upstream : targetState.upstream,
             mtime: final && !errors.length && !targetState.supersededPaths?.length ? Date.now() : (targetState.baseline?.mtime ?? 0),
           }))
@@ -1120,7 +1130,7 @@ export class InstanceInstallService extends AbstractService implements IInstance
       this.log('Install instance files with upstream')
       await this.#install(
         instancePath, undefined, currentState, id, false, join(instancePath, '.install', `${operationId}.json`),
-        false, legacyBaseline, options.allowUpstreamSwitch,
+        false, legacyBaseline, options.allowUpstreamSwitch, options.excludePaths,
       )
     } else {
       const oldFiles = options.oldFiles
