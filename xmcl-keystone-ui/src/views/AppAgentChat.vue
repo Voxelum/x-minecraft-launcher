@@ -5,9 +5,17 @@
         v-if="!available"
         class="agent-disabled-card"
       >
-        <v-avatar size="72" color="warning" variant="tonal">
-          <v-icon size="40">vpn_key_off</v-icon>
-        </v-avatar>
+        <div class="agent-disabled-avatar">
+          <AgentAvatar
+            variant="badge"
+            state="idle"
+            :size="72"
+            enter-on-mount
+          />
+          <span class="agent-disabled-badge" aria-hidden="true">
+            <v-icon size="16">vpn_key_off</v-icon>
+          </span>
+        </div>
         <div class="text-lg font-medium">
           {{ t('agent.notConfiguredTitle') }}
         </div>
@@ -37,7 +45,13 @@
           class="agent-empty-wrap"
         >
           <div class="agent-empty-card">
-            <v-icon size="48" class="mb-3 opacity-50">forum</v-icon>
+            <AgentAvatar
+              class="agent-empty-avatar mb-3"
+              variant="badge"
+              state="idle"
+              :size="64"
+              enter-on-mount
+            />
             <div class="text-sm">
               {{ emptyHint }}
             </div>
@@ -66,8 +80,14 @@
           <!-- Assistant text -->
           <div
             v-else-if="item.kind === 'message' && item.message.role === 'assistant' && messageText(item.message.content)"
-            class="flex justify-start"
+            class="agent-assistant-row"
           >
+            <AgentAvatar
+              class="agent-assistant-avatar"
+              variant="badge"
+              :state="item.key === latestAssistantKey ? liveAvatarState : 'static'"
+              :size="28"
+            />
             <div
               class="bubble bubble-assistant md-content"
               v-html="renderAssistant(item.message.content)"
@@ -126,7 +146,11 @@
         <!-- Live progress -->
         <div v-if="running" class="flex justify-start">
           <div data-testid="agent-live-status" class="agent-live-card">
-            <v-progress-circular indeterminate size="14" width="2" />
+            <AgentAvatar
+              variant="badge"
+              :state="liveRunningAvatarState"
+              :size="22"
+            />
             <span>{{ liveStatus }}</span>
           </div>
         </div>
@@ -139,7 +163,11 @@
                 class="agent-confirm__icon"
                 :class="{ 'agent-confirm__icon--destructive': confirmationRequest?.destructive }"
               >
-                <v-icon size="18">{{ confirmationRequest?.destructive ? 'delete_outline' : 'priority_high' }}</v-icon>
+                <AgentAvatar
+                  variant="badge"
+                  :state="confirmationRequest?.destructive ? 'error' : 'confirm'"
+                  :size="32"
+                />
               </div>
               <div class="min-w-0">
                 <div class="agent-confirm__title">
@@ -195,7 +223,12 @@
              and are easy to miss tucked into the footer. -->
         <div v-if="displayError && !running" data-testid="agent-error" class="flex justify-start">
           <div class="agent-error">
-            <v-icon size="small" color="error" class="agent-error__icon">error_outline</v-icon>
+            <AgentAvatar
+              variant="badge"
+              state="error"
+              :size="24"
+              class="agent-error__icon"
+            />
             <div class="min-w-0 flex-1">
               <div class="agent-error__title">
                 {{ t('agent.errorTitle') }}
@@ -239,21 +272,32 @@
                 class="agent-selector"
                 size="small"
                 variant="text"
-                :prepend-icon="selectedAgent === 'css' ? 'code' : 'smart_toy'"
+                :prepend-icon="selectedAgent === 'css' ? 'code' : undefined"
                 append-icon="arrow_drop_down"
                 :aria-label="selectedAgent === 'css' ? t('setting.customCss.assistantTitle') : t('agent.title')"
               >
+                <template v-if="selectedAgent !== 'css'" #prepend>
+                  <AgentAvatar
+                    variant="mono"
+                    :state="running ? liveRunningAvatarState : 'static'"
+                    :size="16"
+                  />
+                </template>
                 {{ selectedAgent === 'css' ? t('setting.customCss.assistantTitle') : t('agent.title') }}
               </v-btn>
             </template>
             <v-list density="compact" nav min-width="180">
               <v-list-item
                 data-testid="agent-switch-common"
-                prepend-icon="smart_toy"
                 :active="selectedAgent === 'common'"
                 :aria-label="t('agent.title')"
                 @click="selectedAgent = 'common'"
               >
+                <template #prepend>
+                  <v-icon>
+                    <AgentAvatar variant="mono" state="static" :size="20" />
+                  </v-icon>
+                </template>
                 <v-list-item-title>{{ t('agent.title') }}</v-list-item-title>
               </v-list-item>
               <v-list-item
@@ -273,6 +317,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentAvatar, { type AgentAvatarState } from '@/components/AgentAvatar.vue'
 import AgentImagePreview from '@/components/AgentImagePreview.vue'
 import AgentMarketList from '@/components/AgentMarketList.vue'
 import AgentPassiveEventCard from '@/components/AgentPassiveEventCard.vue'
@@ -357,6 +402,11 @@ watch(isShown, async (visible, wasVisible) => {
 
 const transcriptItems = computed(() => projectAgentTranscript(messages.value))
 const latestReasoningKey = computed(() => transcriptItems.value.findLast(item => item.kind === 'reasoning')?.key)
+const latestAssistantKey = computed(() =>
+  transcriptItems.value.findLast(
+    item => item.kind === 'message' && item.message.role === 'assistant' && Boolean(messageText(item.message.content)),
+  )?.key,
+)
 const {
   request: confirmationRequest,
   shown: confirmationShown,
@@ -379,6 +429,24 @@ function reasoningPreview(content: string): string {
   const firstLine = content.trim().split('\n')[0]?.trim() ?? ''
   return firstLine.length > 90 ? `${firstLine.slice(0, 90)}...` : firstLine
 }
+
+const isCallingTool = computed(() => {
+  for (let i = events.value.length - 1; i >= 0; i--) {
+    const e = events.value[i]
+    if (e.type === 'tool_start' && e.toolCall) return true
+    if (e.type === 'tool_end' || e.type === 'message_delta') return false
+  }
+  return false
+})
+
+const liveRunningAvatarState = computed<AgentAvatarState>(() => (isCallingTool.value ? 'working' : 'thinking'))
+
+const liveAvatarState = computed<AgentAvatarState>(() => {
+  if (running.value) return liveRunningAvatarState.value
+  if (confirmationShown.value) return confirmationRequest.value?.destructive ? 'error' : 'confirm'
+  if (displayError.value) return 'error'
+  return 'idle'
+})
 
 const liveStatus = computed(() => {
   for (let i = events.value.length - 1; i >= 0; i--) {
@@ -526,11 +594,27 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   border-bottom-right-radius: 4px;
   max-width: 85%;
 }
+.agent-assistant-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.agent-assistant-avatar {
+  margin-top: 3px;
+  box-shadow: 0 0 0 1px rgba(var(--v-theme-on-surface), 0.14);
+}
+.agent-empty-avatar {
+  box-shadow:
+    0 0 0 1px rgba(var(--v-theme-on-surface), 0.14),
+    0 8px 24px rgba(var(--v-theme-primary), 0.18);
+}
 .bubble-assistant {
   background: rgb(var(--v-theme-surface));
   border-color: var(--color-border, rgba(var(--v-theme-on-surface), 0.18));
   border-bottom-left-radius: 4px;
-  max-width: 95%;
+  max-width: calc(95% - 36px);
 }
 .agent-reasoning {
   width: 100%;
@@ -809,6 +893,30 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   padding: 32px;
   text-align: center;
 }
+.agent-disabled-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(var(--v-theme-on-surface), 0.14),
+    0 10px 28px rgba(var(--v-theme-primary), 0.16);
+}
+.agent-disabled-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgb(var(--v-theme-warning));
+  color: rgb(var(--v-theme-on-warning, 18, 23, 26));
+  box-shadow: 0 0 0 3px rgb(var(--v-theme-surface));
+}
 .agent-live-card {
   display: flex;
   align-items: center;
@@ -874,13 +982,11 @@ watch([transcriptItems, events, confirmationShown, displayError], async () => {
   height: 32px;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  color: rgb(var(--v-theme-warning));
-  background: rgba(var(--v-theme-warning), 0.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(var(--v-theme-warning), 0.45);
 }
 .agent-confirm__icon--destructive {
-  color: rgb(var(--v-theme-error));
-  background: rgba(var(--v-theme-error), 0.13);
+  box-shadow: 0 0 0 1px rgba(var(--v-theme-error), 0.55);
 }
 .agent-confirm__title {
   font-size: 13px;

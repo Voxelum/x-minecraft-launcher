@@ -27,7 +27,12 @@
         @keydown.enter.prevent="onBubbleClick(item)"
       >
         <div v-if="item.tone !== 'user'" class="agent-bubble__avatar">
-          <v-icon size="16" :color="toneColor(item.tone)">{{ toneIcon(item.tone) }}</v-icon>
+          <AgentAvatar
+            variant="badge"
+            :state="bubbleAvatarState(item.tone)"
+            :size="28"
+            enter-on-mount
+          />
         </div>
 
         <div class="agent-bubble__body">
@@ -125,6 +130,7 @@
 
 <script lang="ts" setup>
 import type { AgentBubblePayload, AgentBubbleTone } from '@xmcl/runtime-api'
+import AgentAvatar, { type AgentAvatarState } from '@/components/AgentAvatar.vue'
 import { kAgent } from '@/composables/agent'
 import { useAgentBubbles, type ActiveAgentBubble } from '@/composables/agent/bubbles'
 import { useAgentChatOpen, useAgentChatStatus } from '@/composables/agentChat'
@@ -184,21 +190,11 @@ function onStackLeave() {
   stackHovered.value = false
 }
 
-function toneColor(tone?: AgentBubbleTone) {
+function bubbleAvatarState(tone?: AgentBubbleTone): AgentAvatarState {
   switch (tone) {
-    case 'success': return 'success'
-    case 'warning': return 'warning'
-    case 'info': return 'info'
-    default: return 'primary'
-  }
-}
-
-function toneIcon(tone?: AgentBubbleTone) {
-  switch (tone) {
-    case 'success': return 'check_circle'
-    case 'warning': return 'warning_amber'
-    case 'info': return 'auto_awesome'
-    default: return 'smart_toy'
+    case 'success': return 'confirm'
+    case 'warning': return 'error'
+    default: return 'idle'
   }
 }
 
@@ -357,14 +353,14 @@ async function onBubbleClick(item: AgentBubblePayload) {
 
 .agent-bubble__avatar {
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(var(--v-theme-primary), 0.16);
   margin-top: 1px;
+  box-shadow: 0 0 0 1px rgba(var(--v-theme-on-surface), 0.14);
 }
 
 .agent-bubble__body {

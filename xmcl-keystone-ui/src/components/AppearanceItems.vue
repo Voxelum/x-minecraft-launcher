@@ -361,10 +361,12 @@
         variant="outlined"
         size="small"
         class="mr-2"
-        prepend-icon="smart_toy"
         :title="t('setting.customCss.openInDialog')"
         @click="openAssistant"
       >
+        <template #prepend>
+          <AgentAvatar variant="mono" state="static" :size="16" />
+        </template>
         {{ t('setting.customCss.assistantTitle') }}
       </v-btn>
       <v-switch
@@ -505,6 +507,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentAvatar from '@/components/AgentAvatar.vue'
 import CustomCssEditor from '@/components/CustomCssEditor.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'

@@ -284,7 +284,7 @@
       >
         <template #prepend>
           <div class="palette-cmd-icon palette-ai-icon">
-            <v-icon size="18">smart_toy</v-icon>
+            <AgentAvatar variant="mono" state="static" :size="18" />
           </div>
         </template>
         <v-list-item-title>{{ t('agent.title') }}</v-list-item-title>
@@ -413,6 +413,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentAvatar from '@/components/AgentAvatar.vue'
 import { useNotifier } from '@/composables/notifier'
 import { useLocaleError } from '@/composables/error'
 import { useAgentChatOpen } from '@/composables/agentChat'

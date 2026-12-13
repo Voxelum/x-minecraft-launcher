@@ -1,9 +1,12 @@
 <template>
   <div class="crash-ai-hint flex flex-col gap-4 select-none">
     <div class="flex items-start gap-3">
-      <v-avatar size="44" color="primary" variant="tonal">
-        <v-icon size="28">smart_toy</v-icon>
-      </v-avatar>
+      <AgentAvatar
+        variant="badge"
+        :state="agentRunning ? 'working' : 'idle'"
+        :size="44"
+        enter-on-mount
+      />
       <div class="flex-1 min-w-0">
         <div class="text-base font-medium leading-snug">
           {{ t('askAICrash.description') }}
@@ -17,12 +20,14 @@
         color="primary"
         size="large"
         variant="flat"
-        prepend-icon="smart_toy"
         :loading="agentRunning"
         :disabled="agentRunning"
         block
         @click="onAskAgent"
       >
+        <template #prepend>
+          <AgentAvatar variant="mono" state="static" :size="18" />
+        </template>
         {{ agentAvailable ? t('askAICrash.askAgent') : t('askAICrash.setupAgent') }}
       </v-btn>
       <div
@@ -83,6 +88,7 @@
   </div>
 </template>
 <script lang="ts" setup>
+import AgentAvatar from '@/components/AgentAvatar.vue'
 import { kAgent } from '@/composables/agent'
 import { useAgentChatOpen } from '@/composables/agentChat'
 import { injection } from '@/util/inject'
