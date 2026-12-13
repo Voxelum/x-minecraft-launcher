@@ -40,7 +40,7 @@
       />
     </template>
     <template
-      v-if="installedOne && !selectionMode"
+      v-if="installedOne && installedOne.enabled && !selectionMode"
       #title-actions
     >
       <span
@@ -48,7 +48,7 @@
         class="d-inline-flex"
       >
         <v-btn
-          :icon="isPinned ? 'push_pin' : 'push_pin_outline'"
+          icon
           variant="text"
           size="x-small"
           density="comfortable"
@@ -57,7 +57,11 @@
           :aria-label="pinTooltip"
           :data-testid="`save-pin-${saveName}`"
           @click.stop="togglePin"
-        />
+        >
+          <v-icon :class="isPinned ? '' : 'material-icons-outlined'">
+            push_pin
+          </v-icon>
+        </v-btn>
       </span>
     </template>
   </MarketItem>
@@ -113,13 +117,22 @@ const { path, instance } = injection(kInstance)
 const saveName = computed(() => installedOne.value?.name ?? '')
 const isPinned = computed(() => !!saveName.value && instance.value?.world === saveName.value)
 /**
- * `--quickPlaySingleplayer` only exists since Minecraft 1.20. Pinning a world
- * on an older client would silently do nothing, so disable it there.
+ * `--quickPlaySingleplayer` only exists since Minecraft 1.20 (snapshot 23w14a).
+ * Pinning a world on an older client would silently do nothing, so disable it there.
  */
 const supportsQuickPlay = computed(() => {
-  const match = /^(\d+)\.(\d+)/.exec(instance.value?.runtime.minecraft ?? '')
-  if (!match) return false
-  return Number(match[1]) > 1 || Number(match[2]) >= 20
+  const mc = instance.value?.runtime.minecraft ?? ''
+  const match = /^(\d+)\.(\d+)/.exec(mc)
+  if (match) {
+    return Number(match[1]) > 1 || Number(match[2]) >= 20
+  }
+  const snap = /^(\d{2})w(\d{2})[a-z]/i.exec(mc)
+  if (snap) {
+    const year = Number(snap[1])
+    const week = Number(snap[2])
+    return year > 23 || (year === 23 && week >= 14)
+  }
+  return false
 })
 const pinTooltip = computed(() => {
   if (!supportsQuickPlay.value) {

@@ -281,11 +281,18 @@ export class LaunchService extends AbstractService implements ILaunchService {
       const quickPlaySupported = supportsQuickPlay(version.minecraftVersion)
       if (!quickPlaySupported) {
         this.warn(`Ignore quick play target world "${options.world}" since Minecraft ${version.minecraftVersion} does not support --quickPlaySingleplayer`)
-      } else if (options.world !== basename(options.world)) {
+      } else if (
+        options.world === '.' ||
+        options.world === '..' ||
+        options.world !== basename(options.world) ||
+        options.world.includes('/') ||
+        options.world.includes('\\')
+      ) {
         this.warn(`Ignore quick play target world "${options.world}" since it is not a plain save folder name`)
       } else {
         const worldPath = minecraftFolder.getPath('saves', options.world)
-        if (await stat(worldPath).then(() => true).catch(() => false)) {
+        const worldStat = await stat(worldPath).catch(() => undefined)
+        if (worldStat?.isDirectory()) {
           launchOptions.quickPlaySingleplayer = options.world
         } else {
           this.warn(`Ignore quick play target world "${options.world}" since the save no longer exists at ${worldPath}`)

@@ -22,10 +22,21 @@ describe('quick play version gate', () => {
     expect(supportsQuickPlay('1.20')).toBe(true)
     expect(supportsQuickPlay('1.20.1')).toBe(true)
     expect(supportsQuickPlay('1.21.1')).toBe(true)
+    expect(supportsQuickPlay('1.20-pre1')).toBe(true)
+    expect(supportsQuickPlay('1.20-rc1')).toBe(true)
+  })
+
+  it('supports Mojang snapshots from 23w14a onward', () => {
+    expect(supportsQuickPlay('23w13a')).toBe(false)
+    expect(supportsQuickPlay('22w46a')).toBe(false)
+    expect(supportsQuickPlay('23w14a')).toBe(true)
+    expect(supportsQuickPlay('23w31a')).toBe(true)
+    expect(supportsQuickPlay('25w02a')).toBe(true)
   })
 
   it('treats a major version above 1 as newer than any 1.x release', () => {
     expect(getQuickPlayMinorVersion('2.0')).toBe(Number.MAX_SAFE_INTEGER)
     expect(supportsQuickPlay('2.0')).toBe(true)
+    expect(supportsQuickPlay('26.1')).toBe(true)
   })
 })

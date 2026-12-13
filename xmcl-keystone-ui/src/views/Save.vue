@@ -531,7 +531,13 @@ const {
   confirm: doDelete,
   model,
   show,
-} = useSimpleDialog<InstanceSaveFile>((save) => (save ? deleteSave(save) : undefined))
+} = useSimpleDialog<InstanceSaveFile>(async (save) => {
+  if (!save) return
+  if (save.enabled && instance.value?.world === save.name) {
+    await editInstance({ instancePath: path.value, world: null })
+  }
+  await deleteSave(save)
+})
 const onDelete = (save: InstanceSaveFile) => {
   show(save)
 }

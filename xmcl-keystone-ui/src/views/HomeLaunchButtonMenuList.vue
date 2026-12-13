@@ -280,7 +280,7 @@
               </v-icon>
             </template>
             <template v-if="world.isDefault" #append>
-              <v-icon size="16" color="primary" :title="t('save.pinWorld')">
+              <v-icon size="16" color="primary" :title="t('save.launchTargetHint')">
                 push_pin
               </v-icon>
             </template>
