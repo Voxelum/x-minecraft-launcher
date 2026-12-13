@@ -38,6 +38,8 @@ Managed Together servers are cloud-hosted by XMCL. There is no raw root SSH acce
 
 1. Identify the bound server first: check `Bound Together dedicated server` in the session context or `read({ path: "v:server" })` (`dedicatedServiceId` / `dedicatedServer`). Fall back to `dedicated_server_list` if no binding is present.
 2. Inspect recent logs, `onlinePlayers`, `onlinePlayerNames`, and `lastError` via `invoke_tool({ name: "dedicated_server_console_read", args: { serviceId } })`.
+   - For crashes, OOM kills, or failed startups (including after an allocation already released), read `v:skills/server-crash-diagnosis` and run `invoke_tool({ name: "server_diagnose", args: { target: "together", serviceId } })` or `invoke_tool({ name: "dedicated_server_diagnostics_read", args: { serviceId } })`.
+   - To exclude a crashing mod from Together deployment without touching the user's client mods, call `dedicated_server_deploy_instance({ serviceId, excludeMods: ["<modId-or-fileName>"] })`.
 3. Send live Minecraft console commands (for example `op <profileName>`, `whitelist add <profileName>`, `say ...`) via `invoke_tool({ name: "dedicated_server_console_command", args: { serviceId, command: "..." } })`.
    - When the user asks to OP themselves, use `selected.profileName` from `read({ path: "v:accounts" })` (or `Selected Minecraft player` in the session context) — never pass an email address (`username`).
    - If the Together server is currently **stopped / paused** (no `ready` allocation), `dedicated_server_console_command` cannot run yet because there is no offline `ops.json` editor on Together servers. Clearly tell the user the server must be started first, and ask before calling `dedicated_server_start` (billing mutation).

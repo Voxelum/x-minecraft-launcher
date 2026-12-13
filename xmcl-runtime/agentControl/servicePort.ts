@@ -1,7 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import os from 'node:os'
-import { access, readdir, stat } from 'node:fs/promises'
-import { basename, join } from 'node:path'
+import { createReadStream, createWriteStream } from 'node:fs'
+import { access, lstat, mkdir, readdir, readFile, stat } from 'node:fs/promises'
+import { basename, join, relative } from 'node:path'
+import { pipeline } from 'node:stream/promises'
+import { createGzip } from 'node:zlib'
+import { pack } from 'tar-stream'
 import {
   type CompatibleDetail,
   type InstanceFile,
@@ -30,10 +34,12 @@ import {
   JavaCompatibleState,
   type AgentMarketProjectListPresentation,
   type AgentMarketProjectType,
+  type DedicatedRentalDiagnosticsSnapshot,
   type DedicatedRentalService as IDedicatedRentalService,
   type DedicatedRentalUpdateInput,
   type Java,
   type JavaRecord,
+  type RemoteServerDiagnosticsSnapshot,
   type VersionHeader,
 } from '@xmcl/runtime-api'
 import type { File as CurseforgeFile } from '@xmcl/curseforge'
@@ -41,7 +47,19 @@ import type { ProjectVersion, SearchResult } from '@xmcl/modrinth'
 import { curseforgeUnavailablePlan, type DependencyPlan } from './dependencies'
 import { resolveLoaderSentinels, type LoaderCatalog } from './loaderResolve'
 import { executeAllowedHttpFetch, type HttpFetchInput, type HttpFetchOptions } from './httpFetch'
-import { deleteVirtualFile, readVirtualFile } from './vfs'
+import { deleteBinaryOrLargeVirtualFile, deleteVirtualFile, readVirtualFile } from './vfs'
+import {
+  analyzeServerCrashEvidence,
+  checkLocalPortInUse,
+  inspectModJar,
+  listLocalServerCrashFiles,
+  parseServerPropertiesPort,
+  readTailLinesFromFile,
+  searchLinesInFile,
+  type InspectedServerMod,
+  type ServerLogSearchMatch,
+} from './serverCrashDiagnosis'
+import { detectClientOnlyModPaths } from '../dedicatedRental/leanBundle'
 import type {
   CurseforgeFileSummary,
   InstanceSummary,
@@ -68,6 +86,8 @@ export interface XmclControlServices {
       java?: string
       minMemory?: number
       maxMemory?: number
+      vmOptions?: string[]
+      serverConfig?: Record<string, unknown>
     }): Promise<void>
   }
   loaders?: LoaderCatalog
@@ -524,6 +544,11 @@ export interface XmclControlServices {
     restartService(instancePath: string): Promise<unknown>
     getStatus?(instancePath: string): Promise<unknown>
     tailLog?(instancePath: string, lines?: number): Promise<string>
+    getDiagnostics?(instancePath: string, options?: { lines?: number; crashReportName?: string }): Promise<RemoteServerDiagnosticsSnapshot>
+    readDiagnosticLog?(
+      instancePath: string,
+      options: { source: 'latest' | 'debug' | 'journal' | 'crash_report' | 'hs_err'; fileName?: string; lines?: number },
+    ): Promise<{ source: string; fileName?: string; content: string; truncated: boolean }>
     sendCommand?(instancePath: string, command: string): Promise<{ ok: boolean; message?: string }>
     readRemoteFile?(instancePath: string, file: string): Promise<string>
     writeRemoteFile?(instancePath: string, file: string, content: string): Promise<void>
@@ -1063,6 +1088,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       if (input.java !== undefined) patch.java = input.java
       if (input.minMemory !== undefined) patch.minMemory = input.minMemory
       if (input.maxMemory !== undefined) patch.maxMemory = input.maxMemory
+      if (input.vmOptions !== undefined) patch.vmOptions = input.vmOptions
       await services.instances.editInstance(patch)
       const updatedState = await services.instances.getSharedInstancesState()
       const updated = updatedState.all[input.instanceId] ?? updatedState.instances.find((item) => item.path === input.instanceId)
@@ -2503,6 +2529,27 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
       }
 
       const vpath = asVirtualPath(`${root}/${targetName}`)
+      const isBinaryAsset = /\.(?:jar|zip|png|jpe?g|gif|webp|ogg|wav|mp3|mca|dat|nbt|gz|tar|class|so|dll|dylib|exe|bin)$/i.test(targetName)
+      if (isBinaryAsset) {
+        const deletedBin = await deleteBinaryOrLargeVirtualFile({
+          instanceRoot: instanceId,
+          instanceId,
+          virtualPath: vpath,
+          changesRoot: input.changesRoot,
+          forbiddenRoots: input.forbiddenRoots,
+          signal: input.signal,
+        })
+        if (!deletedBin.ok) {
+          throw Object.assign(new Error(deletedBin.error.message), {
+            code: deletedBin.error.code,
+            retryable: deletedBin.error.retryable,
+          })
+        }
+        return {
+          deleted: true,
+          path: deletedBin.data.path,
+        }
+      }
       const current = await readVirtualFile({
         instanceRoot: instanceId,
         instanceId,
@@ -2512,6 +2559,26 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
         signal: input.signal,
       })
       if (!current.ok) {
+        if (current.error.code === 'too_large') {
+          const deletedLarge = await deleteBinaryOrLargeVirtualFile({
+            instanceRoot: instanceId,
+            instanceId,
+            virtualPath: vpath,
+            changesRoot: input.changesRoot,
+            forbiddenRoots: input.forbiddenRoots,
+            signal: input.signal,
+          })
+          if (!deletedLarge.ok) {
+            throw Object.assign(new Error(deletedLarge.error.message), {
+              code: deletedLarge.error.code,
+              retryable: deletedLarge.error.retryable,
+            })
+          }
+          return {
+            deleted: true,
+            path: deletedLarge.data.path,
+          }
+        }
         throw Object.assign(new Error(current.error.message), {
           code: current.error.code,
           retryable: current.error.retryable,
@@ -2721,6 +2788,7 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           async deployServerMods(input: {
             instanceId?: ReturnType<typeof asInstanceId>
             files?: string[]
+            excludeMods?: string[]
             compatible?: boolean
           }) {
             const state = await services.instances.getSharedInstancesState()
@@ -2748,29 +2816,973 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
             const installed = services.mods!.getInstalledMods
               ? await services.mods!.getInstalledMods(instancePath)
               : []
+            const excludeTokens = new Set(
+              (input.excludeMods ?? []).map((x) =>
+                x.trim().toLowerCase().replace(/^\.\//, '').replace(/^(?:server\/)?mods\//, ''),
+              ),
+            )
+            const isExcluded = (mod: (typeof installed)[number]) => {
+              if (excludeTokens.size === 0) return false
+              const fn = mod.fileName.toLowerCase()
+              const modPath = (mod.path ?? '').toLowerCase()
+              if (excludeTokens.has(fn) || excludeTokens.has(modPath)) return true
+              const meta = mod.metadata as {
+                fabric?: Array<{ id?: string }> | { id?: string }
+                forge?: Array<{ modid?: string }>
+                neoforge?: Array<{ modId?: string }>
+                quilt?: { quilt_loader?: { id?: string } }
+              } | undefined
+              const ids: string[] = []
+              if (Array.isArray(meta?.fabric)) ids.push(...meta.fabric.map((m) => m.id ?? ''))
+              else if (meta?.fabric?.id) ids.push(meta.fabric.id)
+              if (Array.isArray(meta?.forge)) ids.push(...meta.forge.map((m) => m.modid ?? ''))
+              if (Array.isArray(meta?.neoforge)) ids.push(...meta.neoforge.map((m) => m.modId ?? ''))
+              if (meta?.quilt?.quilt_loader?.id) ids.push(meta.quilt.quilt_loader.id)
+              return ids.some((id) => id && excludeTokens.has(id.toLowerCase()))
+            }
+
             const useCompatible = input.compatible ?? (!input.files || input.files.length === 0)
             let resolvedFiles: string[]
+            const excludedList: string[] = []
             if (useCompatible || !input.files?.length) {
+              const clientOnlyPaths = await detectClientOnlyModPaths(
+                instancePath,
+                installed.map((mod) => ({ path: `mods/${mod.fileName}`, hashes: {} })),
+              ).catch(() => new Set<string>())
               resolvedFiles = installed
-                .filter((mod) => mod.enabled && getModSide(mod.metadata, loader) !== 'CLIENT')
+                .filter((mod) => {
+                  if (!mod.enabled) return false
+                  if (getModSide(mod.metadata, loader) === 'CLIENT') {
+                    excludedList.push(mod.fileName)
+                    return false
+                  }
+                  if (clientOnlyPaths.has(`mods/${mod.fileName}`)) {
+                    excludedList.push(mod.fileName)
+                    return false
+                  }
+                  if (isExcluded(mod)) {
+                    excludedList.push(mod.fileName)
+                    return false
+                  }
+                  return true
+                })
                 .map((mod) => mod.path ?? join(instancePath, 'mods', mod.fileName))
             } else {
-              resolvedFiles = input.files.map((rawPath) => {
-                const normalized = rawPath.replace(/^\.\//, '').replace(/^mods\//, '')
-                const match = installed.find(
-                  (mod) => mod.path === rawPath || mod.fileName === normalized || mod.fileName === rawPath,
-                )
-                return match ? (match.path ?? join(instancePath, 'mods', match.fileName)) : rawPath
-              })
+              resolvedFiles = input.files
+                .map((rawPath) => {
+                  const normalized = rawPath.replace(/^\.\//, '').replace(/^mods\//, '')
+                  const match = installed.find(
+                    (mod) => mod.path === rawPath || mod.fileName === normalized || mod.fileName === rawPath,
+                  )
+                  if (match && isExcluded(match)) {
+                    excludedList.push(match.fileName)
+                    return undefined
+                  }
+                  return match ? (match.path ?? join(instancePath, 'mods', match.fileName)) : rawPath
+                })
+                .filter((p): p is string => Boolean(p))
             }
             if (resolvedFiles.length === 0) {
-              return { deployed: 0, note: 'No server-compatible enabled mods to deploy.' }
+              return { deployed: 0, excluded: excludedList, note: 'No server-compatible enabled mods to deploy.' }
             }
             await services.mods!.installToServer(instancePath, resolvedFiles)
-            return { ok: true as const, deployed: resolvedFiles.length, files: resolvedFiles }
+            if (services.instances.editInstance && input.excludeMods && input.excludeMods.length > 0) {
+              const existingServerConfig =
+                instance?.serverConfig && typeof instance.serverConfig === 'object'
+                  ? (instance.serverConfig as Record<string, unknown>)
+                  : {}
+              await services.instances
+                .editInstance({
+                  instancePath,
+                  serverConfig: {
+                    ...existingServerConfig,
+                    mods: resolvedFiles.map((f) => `mods/${basename(f)}`),
+                  },
+                })
+                .catch(() => undefined)
+            }
+            return { ok: true as const, deployed: resolvedFiles.length, excluded: excludedList, files: resolvedFiles }
           },
         }
       : {}),
+
+    async diagnoseServer(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      target?: 'auto' | 'local' | 'remote' | 'together'
+      serviceId?: string
+      lines?: number
+      crashReportName?: string
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const instance = state.all[instancePath]
+      const lines = Math.max(20, Math.min(500, Math.floor(input.lines ?? 150)))
+
+      // Resolve target: explicit > serviceId > auto (remote if configured & no local server running, else local)
+      let target: 'local' | 'remote' | 'together'
+      if (input.target && input.target !== 'auto') {
+        target = input.target
+      } else if (input.serviceId) {
+        target = 'together'
+      } else {
+        target = 'local'
+      }
+
+      if (target === 'together') {
+        if (!services.dedicatedRental) {
+          throw Object.assign(new Error('Together dedicated server service is not available.'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        let serviceId = input.serviceId
+        if (!serviceId) {
+          const list = await services.dedicatedRental.listDedicatedRentalServices().catch(() => [])
+          if (list.length === 1) serviceId = list[0]!.serviceId
+        }
+        if (!serviceId) {
+          throw Object.assign(
+            new Error('serviceId is required for target="together" when multiple or no Together servers exist. Check v:server or dedicated_server_list.'),
+            { code: 'validation', retryable: true },
+          )
+        }
+        const [detail, diagnostics] = await Promise.all([
+          services.dedicatedRental.getDedicatedRentalService(serviceId).catch(() => undefined),
+          services.dedicatedRental.getDedicatedRentalDiagnostics(serviceId).catch(async (): Promise<DedicatedRentalDiagnosticsSnapshot> => {
+            const consoleSnap = await services.dedicatedRental!.getDedicatedRentalConsole(serviceId)
+            return {
+              allocationId: consoleSnap.allocationId,
+              stage: consoleSnap.stage,
+              lastError: consoleSnap.lastError,
+              consoleTail: consoleSnap.lines ?? [],
+              crashReports: [],
+            }
+          }),
+        ])
+        const crashReport = input.crashReportName
+          ? diagnostics.crashReports.find((r) => r.name === input.crashReportName) ?? diagnostics.crashReports[0]
+          : diagnostics.crashReports[0]
+        const analysis = analyzeServerCrashEvidence({
+          crashReportText: crashReport?.content,
+          crashReportName: crashReport?.name,
+          hsErrText: diagnostics.hsErrLog?.content,
+          latestLogText: diagnostics.latestLogTail?.join('\n'),
+          debugLogText: diagnostics.debugLogTail?.join('\n'),
+          consoleText: diagnostics.consoleTail?.join('\n'),
+          exitCode: typeof diagnostics.exitCode === 'number' ? diagnostics.exitCode : undefined,
+          signal: diagnostics.signal ?? undefined,
+          oomKilled: diagnostics.oomKilled,
+        })
+        return {
+          target: 'together',
+          serviceId,
+          service: detail?.service
+            ? {
+                name: detail.service.name,
+                status: detail.service.status,
+                hostname: detail.service.hostname,
+                offer: detail.service.offer,
+                stage: detail.activeAllocation?.stage ?? diagnostics.stage,
+              }
+            : undefined,
+          diagnostics: {
+            allocationId: diagnostics.allocationId,
+            capturedAt: diagnostics.capturedAt,
+            stage: diagnostics.stage,
+            reason: diagnostics.reason,
+            lastError: diagnostics.lastError,
+            stopReason: diagnostics.stopReason,
+            exitCode: diagnostics.exitCode,
+            signal: diagnostics.signal,
+            oomKilled: diagnostics.oomKilled,
+            crashReportNames: diagnostics.crashReports.map((r) => r.name),
+            latestCrashReport: crashReport,
+            hsErrLog: diagnostics.hsErrLog ?? undefined,
+            latestLogTail: (diagnostics.latestLogTail ?? diagnostics.consoleTail ?? []).slice(-lines),
+            debugLogTail: diagnostics.debugLogTail?.slice(-lines),
+            modsCount: diagnostics.mods?.length ?? 0,
+            mods: diagnostics.mods?.slice(0, 100),
+          },
+          analysis,
+        }
+      }
+
+      if (target === 'remote') {
+        if (!instance?.remoteServer) {
+          throw Object.assign(
+            new Error('No remote SSH server is configured for this instance.'),
+            { code: 'conflict', retryable: false },
+          )
+        }
+        if (!services.remoteServer?.getDiagnostics) {
+          throw Object.assign(new Error('Remote server diagnostics are not available on this host.'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        const snap = await services.remoteServer.getDiagnostics(instancePath, {
+          lines,
+          crashReportName: input.crashReportName,
+        })
+        const crashReport = snap.crashReports.find((r) => r.content) ?? snap.crashReports[0]
+        const analysis = analyzeServerCrashEvidence({
+          crashReportText: crashReport?.content,
+          crashReportName: crashReport?.name,
+          hsErrText: snap.hsErrLog?.content,
+          latestLogText: snap.latestLogTail.join('\n'),
+          debugLogText: snap.debugLogTail?.join('\n'),
+          consoleText: snap.journalTail?.join('\n'),
+        })
+        return {
+          target: 'remote',
+          connected: snap.connected,
+          error: snap.error,
+          status: snap.status,
+          crashReportNames: snap.crashReports.map((r) => r.name),
+          latestCrashReport: crashReport,
+          hsErrLog: snap.hsErrLog,
+          latestLogTail: snap.latestLogTail.slice(-lines),
+          debugLogTail: snap.debugLogTail?.slice(-lines),
+          journalTail: snap.journalTail?.slice(-lines),
+          modsCount: snap.mods.length,
+          mods: snap.mods.slice(0, 100),
+          analysis,
+        }
+      }
+
+      // Local server diagnosis
+      const serverDir = join(instancePath, 'server')
+      const runningProcs = (await services.processes.getGameProcesses()).filter(
+        (p) => p.options.gameDirectory === instancePath && p.side === 'server',
+      )
+      const eulaAccepted = services.options?.getEULA
+        ? await services.options.getEULA(instancePath).catch(() => false)
+        : false
+
+      // Server runtime diagnosis (side: 'server')
+      let runtimeDiagnosis: Record<string, unknown> | undefined
+      if (services.localVersions?.getLocalVersions) {
+        const localVersions = await services.localVersions.getLocalVersions() as {
+          local: unknown[]
+          server?: unknown[]
+          servers?: unknown[]
+        }
+        const serverVersions = (localVersions.servers ?? localVersions.server ?? []) as Array<{
+          id: string
+          minecraft?: string
+          fabric?: string
+          forge?: string
+          neoForged?: string
+          quilt?: string
+        }>
+        const rt = (instance?.runtime ?? {}) as Record<string, string>
+        const matchedServer = serverVersions.find(
+          (v) =>
+            (v.minecraft ? v.minecraft === rt.minecraft : v.id.includes(rt.minecraft ?? '')) &&
+            (!rt.fabricLoader || !v.fabric || v.fabric === rt.fabricLoader) &&
+            (!rt.forge || !v.forge || v.forge === rt.forge) &&
+            (!rt.neoForged || !v.neoForged || v.neoForged === rt.neoForged) &&
+            (!rt.quiltLoader || !v.quilt || v.quilt === rt.quiltLoader),
+        ) ?? serverVersions[0]
+        if (matchedServer && services.versions.diagnose) {
+          const diag = await services.versions
+            .diagnose({ version: matchedServer.id, side: 'server' })
+            .catch(() => undefined)
+          const missingItems: string[] = []
+          if (diag?.jar) missingItems.push(`jar:${diag.jar}`)
+          if (diag?.forge) missingItems.push(`forge:${diag.forge.version}`)
+          if (diag?.profile) missingItems.push('profile')
+          if (diag?.libraries?.length) missingItems.push(`libraries:${diag.libraries.length}`)
+          runtimeDiagnosis = {
+            installedServerVersion: matchedServer.id,
+            issuesCount: missingItems.length,
+            missingItems,
+          }
+        } else {
+          runtimeDiagnosis = {
+            installedServerVersion: null,
+            note: 'No matching local server version installed yet. Run runtime_install({ side: "server" }) if needed.',
+          }
+        }
+      }
+
+      // Check server.properties port & port conflict (only flag if server is NOT already running)
+      const propsContent = await readFile(join(serverDir, 'server.properties'), 'utf8').catch(() => '')
+      const configuredPort = parseServerPropertiesPort(propsContent)
+      const portInUse = runningProcs.length === 0 ? await checkLocalPortInUse(configuredPort) : false
+
+      // Inspect server/mods/*.jar for client-only suspects and metadata
+      const serverModsDir = join(serverDir, 'mods')
+      const serverModEntries = (await readdir(serverModsDir).catch(() => [] as string[])).filter((f) =>
+        /\.jar$/i.test(f),
+      )
+      const inspectedMods: InspectedServerMod[] = []
+      for (const fileName of serverModEntries.slice(0, 250)) {
+        const inspected = await inspectModJar(join(serverModsDir, fileName)).catch(() => ({
+          fileName,
+          path: join(serverModsDir, fileName),
+          clientOnlySuspect: false,
+          clientOnlyReasons: [] as string[],
+          mixins: [] as string[],
+        }))
+        inspectedMods.push(inspected)
+      }
+      const clientOnlySuspects = inspectedMods.filter((m) => m.clientOnlySuspect)
+
+      // Check duplicate modIds inside server/mods
+      const modIdCounts = new Map<string, string[]>()
+      for (const mod of inspectedMods) {
+        if (!mod.modId) continue
+        const key = mod.modId.toLowerCase()
+        const arr = modIdCounts.get(key) ?? []
+        arr.push(mod.fileName)
+        modIdCounts.set(key, arr)
+      }
+      const duplicateServerMods = [...modIdCounts.entries()]
+        .filter(([, files]) => files.length > 1)
+        .map(([modId, files]) => ({ modId, files }))
+
+      // Collect crash reports, hs_err, latest.log, debug.log, and recent server launch exitCode
+      const crashFiles = await listLocalServerCrashFiles(serverDir)
+      const chosenCrash = input.crashReportName
+        ? crashFiles.crashReports.find((r) => r.name === input.crashReportName) ?? crashFiles.crashReports[0]
+        : crashFiles.crashReports[0]
+      const crashReportText = chosenCrash
+        ? (await readTailLinesFromFile(chosenCrash.path, 400, 32 * 1024).catch(() => undefined))?.lines.join('\n')
+        : undefined
+      const newestHsErr = crashFiles.hsErrLogs[0]
+      const hsErrText = newestHsErr
+        ? (await readTailLinesFromFile(newestHsErr.path, 200, 16 * 1024).catch(() => undefined))?.lines.join('\n')
+        : undefined
+      const latestLogRead = await readTailLinesFromFile(join(serverDir, 'logs', 'latest.log'), lines, 64 * 1024).catch(
+        () => undefined,
+      )
+      const debugLogRead = await readTailLinesFromFile(join(serverDir, 'logs', 'debug.log'), lines, 64 * 1024).catch(
+        () => undefined,
+      )
+
+      const recentLaunches = services.logs.listLaunches
+        ? (await services.logs.listLaunches(instancePath).catch(() => [])).filter((l) => l.side === 'server')
+        : []
+      const lastServerLaunch = recentLaunches[0]
+
+      const analysis = analyzeServerCrashEvidence({
+        crashReportText,
+        crashReportName: chosenCrash?.name,
+        hsErrText,
+        latestLogText: latestLogRead?.lines.join('\n'),
+        debugLogText: debugLogRead?.lines.join('\n'),
+        exitCode: lastServerLaunch?.exitCode,
+        deployedMods: inspectedMods,
+      })
+
+      return {
+        target: 'local',
+        running: runningProcs.length > 0,
+        processes: runningProcs.map((p) => ({ pid: p.pid, launchId: p.launchId, ready: p.ready })),
+        eulaAccepted,
+        configuredPort,
+        portInUse,
+        runtimeDiagnosis,
+        lastServerLaunch: lastServerLaunch
+          ? {
+              launchId: lastServerLaunch.launchId,
+              state: lastServerLaunch.state,
+              exitCode: lastServerLaunch.exitCode,
+              startedAt: lastServerLaunch.startedAt,
+              endedAt: lastServerLaunch.endedAt,
+            }
+          : undefined,
+        serverModsSummary: {
+          deployedCount: serverModEntries.length,
+          clientOnlySuspects: clientOnlySuspects.map((m) => ({
+            fileName: m.fileName,
+            modId: m.modId,
+            reasons: m.clientOnlyReasons,
+          })),
+          duplicateServerMods,
+        },
+        crashReports: crashFiles.crashReports.slice(0, 10).map((r) => ({
+          name: r.name,
+          sizeBytes: r.sizeBytes,
+          updatedAt: new Date(r.mtimeMs).toISOString(),
+        })),
+        latestCrashReport: chosenCrash
+          ? { name: chosenCrash.name, sizeBytes: chosenCrash.sizeBytes, content: crashReportText }
+          : undefined,
+        hsErrLog: newestHsErr ? { name: newestHsErr.name, sizeBytes: newestHsErr.sizeBytes, content: hsErrText } : undefined,
+        latestLogTail: latestLogRead?.lines ?? [],
+        debugLogTail: debugLogRead?.lines?.slice(-60),
+        analysis,
+      }
+    },
+
+    async searchServerLogs(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      target?: 'auto' | 'local' | 'remote' | 'together'
+      serviceId?: string
+      source?: 'all' | 'latest' | 'debug' | 'crash_reports' | 'hs_err' | 'journal' | 'rotated'
+      fileName?: string
+      query?: string
+      ignoreCase?: boolean
+      contextLines?: number
+      tailLines?: number
+      limit?: number
+      offset?: number
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const target: 'local' | 'remote' | 'together' =
+        input.target && input.target !== 'auto' ? input.target : input.serviceId ? 'together' : 'local'
+      const source = input.source ?? 'all'
+      const tailLines = Math.max(1, Math.min(500, Math.floor(input.tailLines ?? 120)))
+      const contextLines = Math.max(0, Math.min(10, Math.floor(input.contextLines ?? 2)))
+      const limit = Math.max(1, Math.min(100, Math.floor(input.limit ?? 30)))
+      const offset = Math.max(0, Math.floor(input.offset ?? 0))
+
+      let expression: RegExp | undefined
+      if (input.query) {
+        try {
+          expression = new RegExp(input.query, input.ignoreCase === false ? '' : 'i')
+        } catch (err) {
+          throw Object.assign(
+            new Error(`Invalid regex query: ${err instanceof Error ? err.message : String(err)}`),
+            { code: 'validation', retryable: true },
+          )
+        }
+      }
+
+      const filterTextLines = (displayPath: string, lines: string[]): ServerLogSearchMatch[] => {
+        if (!expression) return []
+        const hits: ServerLogSearchMatch[] = []
+        for (let i = 0; i < lines.length; i += 1) {
+          expression.lastIndex = 0
+          if (!expression.test(lines[i]!)) continue
+          hits.push({
+            file: displayPath,
+            line: i + 1,
+            text: lines[i]!.slice(0, 400),
+            ...(contextLines > 0
+              ? {
+                  contextBefore: lines.slice(Math.max(0, i - contextLines), i).map((l) => l.slice(0, 400)),
+                  contextAfter: lines.slice(i + 1, i + 1 + contextLines).map((l) => l.slice(0, 400)),
+                }
+              : {}),
+          })
+        }
+        return hits
+      }
+
+      if (target === 'together') {
+        if (!services.dedicatedRental) {
+          throw Object.assign(new Error('Together dedicated server service is not available.'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        let serviceId = input.serviceId
+        if (!serviceId) {
+          const list = await services.dedicatedRental.listDedicatedRentalServices().catch(() => [])
+          if (list.length === 1) serviceId = list[0]!.serviceId
+        }
+        if (!serviceId) {
+          throw Object.assign(new Error('serviceId is required for Together log search.'), {
+            code: 'validation',
+            retryable: true,
+          })
+        }
+        const diag = await services.dedicatedRental.getDedicatedRentalDiagnostics(serviceId)
+        const buckets: Array<{ name: string; lines: string[] }> = []
+        if (source === 'all' || source === 'crash_reports') {
+          for (const report of diag.crashReports) {
+            if (input.fileName && report.name !== input.fileName) continue
+            buckets.push({ name: `crash-reports/${report.name}`, lines: report.content.split(/\r?\n/) })
+          }
+        }
+        if ((source === 'all' || source === 'hs_err') && diag.hsErrLog) {
+          buckets.push({ name: diag.hsErrLog.name, lines: diag.hsErrLog.content.split(/\r?\n/) })
+        }
+        if (source === 'all' || source === 'latest') {
+          const latest = diag.latestLogTail?.length ? diag.latestLogTail : diag.consoleTail
+          if (latest.length) buckets.push({ name: 'logs/latest.log', lines: latest })
+        }
+        if ((source === 'all' || source === 'debug') && diag.debugLogTail?.length) {
+          buckets.push({ name: 'logs/debug.log', lines: diag.debugLogTail })
+        }
+        if (!expression) {
+          return {
+            target: 'together',
+            serviceId,
+            files: buckets.map((b) => ({ file: b.name, lines: b.lines.slice(-tailLines), totalLines: b.lines.length })),
+          }
+        }
+        const allMatches = buckets.flatMap((b) => filterTextLines(b.name, b.lines))
+        return {
+          target: 'together',
+          serviceId,
+          query: input.query,
+          matches: allMatches.slice(offset, offset + limit),
+          totalMatched: allMatches.length,
+          hasMore: offset + limit < allMatches.length,
+        }
+      }
+
+      if (target === 'remote') {
+        if (!services.remoteServer?.getDiagnostics) {
+          throw Object.assign(new Error('Remote server diagnostics are not available.'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        const snap = await services.remoteServer.getDiagnostics(instancePath, {
+          lines: tailLines,
+          crashReportName: input.fileName,
+        })
+        const buckets: Array<{ name: string; lines: string[] }> = []
+        if (source === 'all' || source === 'crash_reports') {
+          for (const report of snap.crashReports) {
+            if (!report.content) continue
+            if (input.fileName && report.name !== input.fileName) continue
+            buckets.push({ name: `crash-reports/${report.name}`, lines: report.content.split(/\r?\n/) })
+          }
+        }
+        if ((source === 'all' || source === 'hs_err') && snap.hsErrLog?.content) {
+          buckets.push({ name: snap.hsErrLog.name, lines: snap.hsErrLog.content.split(/\r?\n/) })
+        }
+        if ((source === 'all' || source === 'latest') && snap.latestLogTail.length) {
+          buckets.push({ name: 'logs/latest.log', lines: snap.latestLogTail })
+        }
+        if ((source === 'all' || source === 'debug') && snap.debugLogTail?.length) {
+          buckets.push({ name: 'logs/debug.log', lines: snap.debugLogTail })
+        }
+        if ((source === 'all' || source === 'journal') && snap.journalTail?.length) {
+          buckets.push({ name: 'systemd/journal', lines: snap.journalTail })
+        }
+        if (!expression) {
+          return {
+            target: 'remote',
+            connected: snap.connected,
+            files: buckets.map((b) => ({ file: b.name, lines: b.lines.slice(-tailLines), totalLines: b.lines.length })),
+          }
+        }
+        const allMatches = buckets.flatMap((b) => filterTextLines(b.name, b.lines))
+        return {
+          target: 'remote',
+          query: input.query,
+          matches: allMatches.slice(offset, offset + limit),
+          totalMatched: allMatches.length,
+          hasMore: offset + limit < allMatches.length,
+        }
+      }
+
+      // Local server streaming search / tail (supports >2 MiB files & .log.gz!)
+      const serverDir = join(instancePath, 'server')
+      const candidateFiles: Array<{ filePath: string; displayPath: string }> = []
+      const safeFileName = input.fileName ? basename(input.fileName) : undefined
+      if (input.fileName && safeFileName !== input.fileName) {
+        throw Object.assign(new Error(`Invalid fileName: ${input.fileName}`), {
+          code: 'validation',
+          retryable: true,
+        })
+      }
+
+      if (source === 'all' || source === 'crash_reports') {
+        const crashFiles = await listLocalServerCrashFiles(serverDir)
+        for (const cr of crashFiles.crashReports.slice(0, 5)) {
+          if (safeFileName && cr.name !== safeFileName) continue
+          candidateFiles.push({ filePath: cr.path, displayPath: `server/crash-reports/${cr.name}` })
+        }
+      }
+      if (source === 'all' || source === 'hs_err') {
+        const crashFiles = await listLocalServerCrashFiles(serverDir)
+        for (const hs of crashFiles.hsErrLogs.slice(0, 3)) {
+          if (safeFileName && hs.name !== safeFileName) continue
+          candidateFiles.push({ filePath: hs.path, displayPath: `server/${hs.name}` })
+        }
+      }
+      if (source === 'all' || source === 'latest') {
+        const p = join(serverDir, 'logs', 'latest.log')
+        if ((!safeFileName || safeFileName === 'latest.log') && (await lstat(p).catch(() => undefined))?.isFile()) {
+          candidateFiles.push({ filePath: p, displayPath: 'server/logs/latest.log' })
+        }
+      }
+      if (source === 'all' || source === 'debug') {
+        const p = join(serverDir, 'logs', 'debug.log')
+        if ((!safeFileName || safeFileName === 'debug.log') && (await lstat(p).catch(() => undefined))?.isFile()) {
+          candidateFiles.push({ filePath: p, displayPath: 'server/logs/debug.log' })
+        }
+      }
+      if (source === 'rotated') {
+        const logsDir = join(serverDir, 'logs')
+        const entries = (await readdir(logsDir).catch(() => [] as string[])).filter((f) => /\.log\.gz$/i.test(f))
+        const withStats = await Promise.all(
+          entries.map(async (name) => {
+            const full = join(logsDir, name)
+            const st = await lstat(full).catch(() => undefined)
+            return st?.isFile() ? { name, full, mtimeMs: st.mtimeMs } : undefined
+          }),
+        )
+        const sorted = withStats.filter((x): x is NonNullable<typeof x> => Boolean(x)).sort((a, b) => b.mtimeMs - a.mtimeMs)
+        for (const item of sorted.slice(0, 5)) {
+          if (safeFileName && item.name !== safeFileName) continue
+          candidateFiles.push({ filePath: item.full, displayPath: `server/logs/${item.name}` })
+        }
+      }
+
+      if (!expression) {
+        const files = await Promise.all(
+          candidateFiles.slice(0, 5).map(async (f) => {
+            const tailed = await readTailLinesFromFile(f.filePath, tailLines).catch(() => undefined)
+            return {
+              file: f.displayPath,
+              sizeBytes: tailed?.sizeBytes ?? 0,
+              truncated: tailed?.truncated ?? false,
+              lines: tailed?.lines ?? [],
+            }
+          }),
+        )
+        return { target: 'local', files }
+      }
+
+      const matches: ServerLogSearchMatch[] = []
+      let totalMatched = 0
+      let hasMore = false
+      let truncatedScan = false
+      for (const f of candidateFiles) {
+        const remaining = limit - matches.length
+        const res = await searchLinesInFile({
+          filePath: f.filePath,
+          displayPath: f.displayPath,
+          expression,
+          contextLines,
+          limit: Math.max(1, remaining),
+          offset: Math.max(0, offset - totalMatched),
+        }).catch(() => undefined)
+        if (!res) continue
+        totalMatched += res.totalMatched
+        if (res.truncatedScan) truncatedScan = true
+        for (const m of res.matches) {
+          if (matches.length < limit) matches.push(m)
+          else hasMore = true
+        }
+        if (res.hasMore) hasMore = true
+        if (matches.length >= limit && hasMore) break
+      }
+      return {
+        target: 'local',
+        query: input.query,
+        scannedFiles: candidateFiles.map((f) => f.displayPath),
+        matches,
+        totalMatched,
+        hasMore,
+        truncatedScan,
+      }
+    },
+
+    async inspectServerMods(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      scope?: 'server' | 'client' | 'both'
+      query?: string
+      clientOnlyOnly?: boolean
+      limit?: number
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const scope = input.scope ?? 'server'
+      const limit = Math.max(1, Math.min(200, Math.floor(input.limit ?? 50)))
+      const dirs: Array<{ label: 'server' | 'client'; dir: string }> = []
+      if (scope === 'server' || scope === 'both') {
+        dirs.push({ label: 'server', dir: join(instancePath, 'server', 'mods') })
+      }
+      if (scope === 'client' || scope === 'both') {
+        dirs.push({ label: 'client', dir: join(instancePath, 'mods') })
+      }
+
+      const results: Array<InspectedServerMod & { folder: 'server' | 'client' }> = []
+      for (const { label, dir } of dirs) {
+        const files = (await readdir(dir).catch(() => [] as string[])).filter((f) => /\.jar$/i.test(f))
+        for (const fileName of files) {
+          const inspected = await inspectModJar(join(dir, fileName), input.query).catch(() => undefined)
+          if (!inspected) continue
+          if (input.clientOnlyOnly && !inspected.clientOnlySuspect) continue
+          if (input.query && (!inspected.matchedEntries || inspected.matchedEntries.length === 0)) continue
+          results.push({ ...inspected, folder: label })
+        }
+      }
+
+      return {
+        scope,
+        query: input.query,
+        totalMatched: results.length,
+        mods: results.slice(0, limit),
+      }
+    },
+
+    async waitForServerReady(input: {
+      instanceId?: ReturnType<typeof asInstanceId>
+      target?: 'auto' | 'local' | 'remote' | 'together'
+      serviceId?: string
+      timeoutMs?: number
+      signal?: AbortSignal
+    }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const target: 'local' | 'remote' | 'together' =
+        input.target && input.target !== 'auto' ? input.target : input.serviceId ? 'together' : 'local'
+      const timeoutMs = Math.max(2000, Math.min(300_000, Math.floor(input.timeoutMs ?? 90_000)))
+      const startedAt = Date.now()
+      const deadline = startedAt + timeoutMs
+      const readyRegex = /Done \([^)]+\)! For help, type "help"/i
+
+      if (target === 'together') {
+        if (!services.dedicatedRental) {
+          throw Object.assign(new Error('Together dedicated server service is not available.'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        let serviceId = input.serviceId
+        if (!serviceId) {
+          const list = await services.dedicatedRental.listDedicatedRentalServices().catch(() => [])
+          if (list.length === 1) serviceId = list[0]!.serviceId
+        }
+        if (!serviceId) {
+          throw Object.assign(new Error('serviceId is required for Together wait.'), {
+            code: 'validation',
+            retryable: true,
+          })
+        }
+        while (Date.now() < deadline) {
+          if (input.signal?.aborted) {
+            throw Object.assign(new Error('Cancelled'), { code: 'cancelled', retryable: false })
+          }
+          const detail = await services.dedicatedRental.getDedicatedRentalService(serviceId)
+          const stage = detail.activeAllocation?.stage
+          if (stage === 'ready') {
+            return {
+              target: 'together',
+              status: 'ready',
+              stage,
+              hostname: detail.service.hostname,
+              elapsedMs: Date.now() - startedAt,
+            }
+          }
+          if (stage === 'failed' || (!detail.activeAllocation && (detail.service.activeAllocationId === null || detail.service.activeAllocationId === undefined))) {
+            const diag = await services.dedicatedRental.getDedicatedRentalDiagnostics(serviceId).catch(() => undefined)
+            const analysis = diag
+              ? analyzeServerCrashEvidence({
+                  crashReportText: diag.crashReports[0]?.content,
+                  crashReportName: diag.crashReports[0]?.name,
+                  hsErrText: diag.hsErrLog?.content,
+                  latestLogText: diag.latestLogTail?.join('\n'),
+                  consoleText: diag.consoleTail?.join('\n'),
+                  exitCode: typeof diag.exitCode === 'number' ? diag.exitCode : undefined,
+                  signal: diag.signal ?? undefined,
+                  oomKilled: diag.oomKilled,
+                })
+              : undefined
+            return {
+              target: 'together',
+              status: 'crashed',
+              stage: stage ?? 'released',
+              lastError: diag?.lastError ?? detail.activeAllocation?.lastError,
+              elapsedMs: Date.now() - startedAt,
+              analysis,
+            }
+          }
+          await new Promise((r) => setTimeout(r, 3000))
+        }
+        return { target: 'together', status: 'timeout', elapsedMs: Date.now() - startedAt }
+      }
+
+      if (target === 'remote') {
+        if (!services.remoteServer?.getStatus || !services.remoteServer?.tailLog) {
+          throw Object.assign(new Error('Remote server status/log polling is not available.'), {
+            code: 'unavailable',
+            retryable: false,
+          })
+        }
+        while (Date.now() < deadline) {
+          if (input.signal?.aborted) {
+            throw Object.assign(new Error('Cancelled'), { code: 'cancelled', retryable: false })
+          }
+          const st = (await services.remoteServer.getStatus(instancePath)) as { connected?: boolean; serviceActive?: boolean }
+          const tail = await services.remoteServer.tailLog(instancePath, 80).catch(() => '')
+          if (st.serviceActive && readyRegex.test(tail)) {
+            return { target: 'remote', status: 'ready', elapsedMs: Date.now() - startedAt }
+          }
+          if (st.connected && st.serviceActive === false) {
+            const snap = services.remoteServer.getDiagnostics
+              ? await services.remoteServer.getDiagnostics(instancePath, { lines: 120 }).catch(() => undefined)
+              : undefined
+            const analysis = analyzeServerCrashEvidence({
+              crashReportText: snap?.crashReports.find((r) => r.content)?.content,
+              latestLogText: snap?.latestLogTail.join('\n') ?? tail,
+              consoleText: snap?.journalTail?.join('\n'),
+            })
+            return {
+              target: 'remote',
+              status: 'crashed',
+              elapsedMs: Date.now() - startedAt,
+              errorTail: tail.split(/\r?\n/).slice(-30),
+              analysis,
+            }
+          }
+          await new Promise((r) => setTimeout(r, 2500))
+        }
+        return { target: 'remote', status: 'timeout', elapsedMs: Date.now() - startedAt }
+      }
+
+      // Local server wait
+      const serverDir = join(instancePath, 'server')
+      const latestLogPath = join(serverDir, 'logs', 'latest.log')
+      const crashBaseline = (await listLocalServerCrashFiles(serverDir)).crashReports[0]?.mtimeMs ?? 0
+
+      let exitedPayload: { code?: number; signal?: string } | undefined
+      const onExit = (payload: { pid: number; code?: number; signal?: string }) => {
+        exitedPayload = { code: payload.code, signal: payload.signal }
+      }
+      services.processes.on?.('minecraft-exit', onExit)
+      try {
+        while (Date.now() < deadline) {
+          if (input.signal?.aborted) {
+            throw Object.assign(new Error('Cancelled'), { code: 'cancelled', retryable: false })
+          }
+          const procs = (await services.processes.getGameProcesses()).filter(
+            (p) => p.options.gameDirectory === instancePath && p.side === 'server',
+          )
+          const logRead = await readTailLinesFromFile(latestLogPath, 120, 64 * 1024).catch(() => undefined)
+          const logText = logRead?.lines.join('\n') ?? ''
+
+          if (procs.length > 0 && readyRegex.test(logText)) {
+            return {
+              target: 'local',
+              status: 'ready',
+              pid: procs[0]!.pid,
+              elapsedMs: Date.now() - startedAt,
+              tail: logRead?.lines.slice(-15) ?? [],
+            }
+          }
+
+          if (procs.length === 0 || exitedPayload) {
+            const afterCrash = await listLocalServerCrashFiles(serverDir)
+            const newestCrash = afterCrash.crashReports[0]
+            const crashReportText =
+              newestCrash && newestCrash.mtimeMs >= crashBaseline - 5000
+                ? (await readTailLinesFromFile(newestCrash.path, 300, 24 * 1024).catch(() => undefined))?.lines.join('\n')
+                : undefined
+            const analysis = analyzeServerCrashEvidence({
+              crashReportText,
+              crashReportName: newestCrash?.name,
+              latestLogText: logText,
+              exitCode: exitedPayload?.code,
+              signal: exitedPayload?.signal,
+            })
+            return {
+              target: 'local',
+              status: 'crashed',
+              elapsedMs: Date.now() - startedAt,
+              exitCode: exitedPayload?.code,
+              signal: exitedPayload?.signal,
+              latestCrashReport: newestCrash ? { name: newestCrash.name, content: crashReportText } : undefined,
+              errorTail: (logRead?.lines ?? []).slice(-35),
+              analysis,
+            }
+          }
+          await new Promise((r) => setTimeout(r, 1500))
+        }
+        const finalLog = await readTailLinesFromFile(latestLogPath, 40, 32 * 1024).catch(() => undefined)
+        return {
+          target: 'local',
+          status: 'timeout',
+          elapsedMs: Date.now() - startedAt,
+          tail: finalLog?.lines ?? [],
+        }
+      } finally {
+        services.processes.removeListener?.('minecraft-exit', onExit)
+      }
+    },
+
+    async backupServerWorld(input: { instanceId?: ReturnType<typeof asInstanceId>; label?: string }) {
+      const state = await services.instances.getSharedInstancesState()
+      const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
+      if (!instancePath) {
+        throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
+      }
+      const serverDir = join(instancePath, 'server')
+      const propsContent = await readFile(join(serverDir, 'server.properties'), 'utf8').catch(() => '')
+      const levelNameMatch = propsContent.match(/^\s*level-name\s*=\s*(.+)$/m)
+      const levelName = levelNameMatch?.[1]?.trim() || 'world'
+      const worldPath = join(serverDir, levelName)
+      const worldStat = await lstat(worldPath).catch(() => undefined)
+      if (!worldStat || !worldStat.isDirectory()) {
+        throw Object.assign(new Error(`Server world directory not found: server/${levelName}`), {
+          code: 'not_found',
+          retryable: false,
+        })
+      }
+
+      const backupDir = join(serverDir, 'backups')
+      await mkdir(backupDir, { recursive: true })
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+      const safeLabel = (input.label ?? 'manual').replace(/[^a-zA-Z0-9._-]+/g, '-').slice(0, 40)
+      const backupFileName = `${levelName}-${stamp}-${safeLabel}.tar.gz`
+      const backupPath = join(backupDir, backupFileName)
+
+      const tarPack = pack()
+      const gzip = createGzip({ level: 6 })
+      const out = createWriteStream(backupPath)
+      const pipePromise = pipeline(tarPack, gzip, out)
+
+      const addDir = async (dir: string) => {
+        const entries = await readdir(dir, { withFileTypes: true })
+        for (const entry of entries) {
+          if (entry.name === 'session.lock') continue
+          const full = join(dir, entry.name)
+          const rel = `${levelName}/${relative(worldPath, full).replace(/\\/g, '/')}`
+          if (entry.isDirectory()) {
+            await addDir(full)
+          } else if (entry.isFile()) {
+            const st = await stat(full)
+            await new Promise<void>((resolve, reject) => {
+              const entryStream = tarPack.entry({ name: rel, size: st.size, mtime: st.mtime }, (err) => {
+                if (err) reject(err)
+                else resolve()
+              })
+              createReadStream(full).on('error', reject).pipe(entryStream)
+            })
+          }
+        }
+      }
+
+      try {
+        await addDir(worldPath)
+        tarPack.finalize()
+        await pipePromise
+      } catch (err) {
+        tarPack.destroy()
+        throw err
+      }
+      const backupStat = await stat(backupPath)
+      return {
+        ok: true as const,
+        backupPath: `server/backups/${backupFileName}`,
+        sizeBytes: backupStat.size,
+        worldPath: `server/${levelName}`,
+      }
+    },
 
     async startServer(input: {
       instanceId?: ReturnType<typeof asInstanceId>
@@ -2985,7 +3997,12 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
             }
             return services.remoteServer!.getStatus(instancePath)
           },
-          async readRemoteServerLogs(input: { instanceId?: ReturnType<typeof asInstanceId>; lines?: number }) {
+          async readRemoteServerLogs(input: {
+            instanceId?: ReturnType<typeof asInstanceId>
+            lines?: number
+            source?: 'latest' | 'debug' | 'journal' | 'crash_report' | 'hs_err'
+            fileName?: string
+          }) {
             const state = await services.instances.getSharedInstancesState()
             const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
             if (!instancePath) {
@@ -2998,15 +4015,29 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
                 { code: 'conflict', retryable: false },
               )
             }
+            const lines = Math.max(1, Math.min(500, Math.floor(input.lines ?? 100)))
+            if (input.source && input.source !== 'latest') {
+              if (!services.remoteServer!.readDiagnosticLog) {
+                throw Object.assign(new Error(`Reading remote ${input.source} is not supported on this host.`), {
+                  code: 'unavailable',
+                  retryable: false,
+                })
+              }
+              const res = await services.remoteServer!.readDiagnosticLog(instancePath, {
+                source: input.source,
+                fileName: input.fileName,
+                lines,
+              })
+              return { lines, source: res.source, fileName: res.fileName, truncated: res.truncated, content: res.content }
+            }
             if (!services.remoteServer!.tailLog) {
               throw Object.assign(new Error('Reading remote server logs is not supported on this host.'), {
                 code: 'unavailable',
                 retryable: false,
               })
             }
-            const lines = Math.max(1, Math.min(500, Math.floor(input.lines ?? 100)))
             const content = await services.remoteServer!.tailLog(instancePath, lines)
-            return { lines, content }
+            return { lines, source: 'latest', fileName: 'logs/latest.log', content }
           },
           async sendRemoteServerConsoleCommand(input: { instanceId?: ReturnType<typeof asInstanceId>; command: string }) {
             const state = await services.instances.getSharedInstancesState()
@@ -3224,17 +4255,68 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
             instanceId?: ReturnType<typeof asInstanceId>
             onlineMode?: boolean
             motd?: string
+            maxPlayers?: number
+            selectedModPaths?: string[]
+            excludeMods?: string[]
           }) {
             const state = await services.instances.getSharedInstancesState()
             const instancePath = input.instanceId ?? state.path ?? state.instances[0]?.path
             if (!instancePath) {
               throw Object.assign(new Error('No active instance found'), { code: 'not_found', retryable: false })
             }
+            let selectedModPaths = input.selectedModPaths
+            if (!selectedModPaths && input.excludeMods && input.excludeMods.length > 0 && services.mods?.getInstalledMods) {
+              const installed = await services.mods.getInstalledMods(instancePath)
+              const excludeTokens = new Set(
+                input.excludeMods.map((x) =>
+                  x.trim().toLowerCase().replace(/^\.\//, '').replace(/^(?:server\/)?mods\//, ''),
+                ),
+              )
+              const filtered = installed
+                .filter((mod) => {
+                  if (!mod.enabled) return false
+                  const fn = mod.fileName.toLowerCase()
+                  if (excludeTokens.has(fn) || excludeTokens.has(`mods/${fn}`)) return false
+                  const meta = mod.metadata as {
+                    fabric?: Array<{ id?: string }> | { id?: string }
+                    forge?: Array<{ modid?: string }>
+                    neoforge?: Array<{ modId?: string }>
+                    quilt?: { quilt_loader?: { id?: string } }
+                  } | undefined
+                  const ids: string[] = []
+                  if (Array.isArray(meta?.fabric)) ids.push(...meta.fabric.map((m) => m.id ?? ''))
+                  else if (meta?.fabric?.id) ids.push(meta.fabric.id)
+                  if (Array.isArray(meta?.forge)) ids.push(...meta.forge.map((m) => m.modid ?? ''))
+                  if (Array.isArray(meta?.neoforge)) ids.push(...meta.neoforge.map((m) => m.modId ?? ''))
+                  if (meta?.quilt?.quilt_loader?.id) ids.push(meta.quilt.quilt_loader.id)
+                  return !ids.some((id) => id && excludeTokens.has(id.toLowerCase()))
+                })
+                .map((mod) => `mods/${mod.fileName}`)
+              selectedModPaths = filtered
+              if (services.instances.editInstance) {
+                const instance = state.all[instancePath]
+                const existingServerConfig =
+                  instance?.serverConfig && typeof instance.serverConfig === 'object'
+                    ? (instance.serverConfig as Record<string, unknown>)
+                    : {}
+                await services.instances
+                  .editInstance({
+                    instancePath,
+                    serverConfig: {
+                      ...existingServerConfig,
+                      mods: filtered,
+                    },
+                  })
+                  .catch(() => undefined)
+              }
+            }
             return services.dedicatedRental!.deployInstanceToDedicatedRental({
               serviceId: input.serviceId,
               instancePath,
               onlineMode: input.onlineMode,
               motd: input.motd,
+              maxPlayers: input.maxPlayers,
+              selectedModPaths,
             })
           },
           async startDedicatedRentalService(input: { serviceId: string; idempotencyKey?: string }) {
@@ -3268,6 +4350,9 @@ export function createServiceLauncherPort(services: XmclControlServices): Launch
           },
           async getDedicatedRentalConsole(serviceId: string) {
             return services.dedicatedRental!.getDedicatedRentalConsole(serviceId)
+          },
+          async getDedicatedRentalDiagnostics(serviceId: string) {
+            return services.dedicatedRental!.getDedicatedRentalDiagnostics(serviceId)
           },
           async sendDedicatedRentalConsoleCommand(input: { serviceId: string; command: string }) {
             return services.dedicatedRental!.sendDedicatedRentalConsoleCommand(

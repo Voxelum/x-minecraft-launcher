@@ -53,6 +53,10 @@ export interface RemoteServerStatus {
   /** Whether the target is a supported Linux host. */
   platform?: string
   javaAvailable?: boolean
+  /** First line of `java -version` on the remote host when Java is installed. */
+  javaVersion?: string
+  /** Parsed Java major version (e.g. 17, 21) when detectable. */
+  javaMajorVersion?: number
   systemdAvailable?: boolean
   remotePathWritable?: boolean
   /** Whether a target world already exists and must be preserved by default. */
@@ -70,6 +74,27 @@ export interface RemoteServerStatus {
   /** Disk usage of the filesystem backing `remotePath`. */
   diskTotalMB?: number
   diskUsedMB?: number
+}
+
+export interface RemoteServerDiagnosticFile {
+  name: string
+  sizeBytes?: number
+  updatedAt?: string
+  content?: string
+  truncated?: boolean
+}
+
+export interface RemoteServerDiagnosticsSnapshot {
+  connected: boolean
+  checkedAt: number
+  error?: string
+  status?: RemoteServerStatus
+  crashReports: RemoteServerDiagnosticFile[]
+  hsErrLog?: RemoteServerDiagnosticFile
+  latestLogTail: string[]
+  debugLogTail?: string[]
+  journalTail?: string[]
+  mods: string[]
 }
 
 export function getRemoteServerKey(instancePath: string) {
@@ -199,6 +224,20 @@ export interface RemoteServerService {
    * that just want a snapshot without subscribing to a live stream.
    */
   tailLog(instancePath: string, lines?: number): Promise<string>
+  /**
+   * Collects crash-diagnosis evidence from the remote SSH host:
+   * Java version/status, latest `crash-reports/*.txt`, `hs_err_pid*.log`,
+   * `logs/latest.log`, `logs/debug.log`, `journalctl --user`, and `mods/*.jar` listing.
+   */
+  getDiagnostics(instancePath: string, options?: { lines?: number; crashReportName?: string }): Promise<RemoteServerDiagnosticsSnapshot>
+  /**
+   * Read a specific remote diagnostic log source (`latest.log`, `debug.log`,
+   * `journal`, `hs_err`, or `crash-reports/<name>`).
+   */
+  readDiagnosticLog(
+    instancePath: string,
+    options: { source: 'latest' | 'debug' | 'journal' | 'crash_report' | 'hs_err'; fileName?: string; lines?: number },
+  ): Promise<{ source: string; fileName?: string; content: string; truncated: boolean }>
 }
 
 export const RemoteServerServiceKey: ServiceKey<RemoteServerService> = 'RemoteServerService'

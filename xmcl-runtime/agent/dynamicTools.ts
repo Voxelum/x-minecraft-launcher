@@ -31,6 +31,7 @@ export const MUTATING_DYNAMIC_TOOLS = new Set<string>([
   'version_delete',
   'world_link_server',
   'server_mods_deploy',
+  'server_world_backup',
   'server_start',
   'server_stop',
   'server_console_command',
@@ -647,11 +648,27 @@ export function describeDynamicToolConfirmation(
         actionId: name,
       }
     }
+    case 'server_world_backup': {
+      pushDetail(details, 'Instance', args.instanceId)
+      pushDetail(details, 'Label', args.label)
+      return {
+        title: 'Backup local server world',
+        description,
+        details,
+        confirmLabel: 'Backup World',
+        risk,
+        actionId: name,
+      }
+    }
     case 'dedicated_server_deploy_instance': {
       pushDetail(details, 'Server', args.serviceId)
       pushDetail(details, 'Instance', args.instanceId)
       pushDetail(details, 'Online mode', args.onlineMode)
       pushDetail(details, 'MOTD', args.motd)
+      pushDetail(details, 'Max players', args.maxPlayers)
+      if (Array.isArray(args.excludeMods) && args.excludeMods.length > 0) {
+        details.push(`Exclude mods: ${args.excludeMods.join(', ')}`)
+      }
       return {
         title: 'Deploy instance to dedicated server',
         description,

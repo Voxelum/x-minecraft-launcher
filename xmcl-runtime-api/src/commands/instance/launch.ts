@@ -36,6 +36,10 @@ export const LaunchInstanceInputSchema = z.object({
   user: z.string().optional(),
   /** Optional override for the side. Defaults to `'client'`. */
   side: z.enum(['client', 'server']).default('client'),
+  /** Optional explicit version ID (used e.g. for server launches when already installed). */
+  version: z.string().min(1).optional(),
+  /** Run dedicated server without GUI (server side only). */
+  nogui: z.boolean().optional(),
   /** Address of a server to auto-join after launch (client only). */
   server: z
     .object({
@@ -92,7 +96,33 @@ export const launchInstanceCommand = defineCommand({
     const user = await ctx.resolveUser(input.user)
 
     let versionId: string
-    if (input.dry) {
+    let resolvedVersion: any
+    if (input.side === 'server') {
+      if (input.version) {
+        versionId = input.version
+      } else if (input.dry) {
+        const localVersions = await ctx.call(VersionServiceKey, 'getLocalVersions')
+        const serverHeader =
+          localVersions.servers.find((v) => v.id === instance.version) ??
+          localVersions.servers.find((v) => v.id.includes(instance.runtime.minecraft)) ??
+          localVersions.servers[0]
+        if (!serverHeader) {
+          throw new Error(`No local server version matches instance '${instance.path}'`)
+        }
+        versionId = serverHeader.id
+      } else {
+        const installedServer = await ctx.call(VersionInstallServiceKey, 'install', {
+          type: 'server',
+          runtime: { ...instance.runtime },
+          path: instance.path,
+        } as any)
+        versionId = typeof installedServer === 'string' ? installedServer : (installedServer as any)?.version ?? ''
+        if (!versionId) {
+          throw new Error(`Failed to resolve server version for instance '${instance.path}'`)
+        }
+      }
+      resolvedVersion = await ctx.call(VersionServiceKey, 'resolveServerVersion', versionId).catch(() => undefined)
+    } else if (input.dry) {
       const localVersions = await ctx.call(VersionServiceKey, 'getLocalVersions')
       const versionHeader = findMatchedVersion(localVersions.local, instance.version, {
         ...instance.runtime,
@@ -101,6 +131,7 @@ export const launchInstanceCommand = defineCommand({
         throw new Error(`No local version matches instance '${instance.path}'`)
       }
       versionId = versionHeader.id
+      resolvedVersion = await ctx.call(VersionServiceKey, 'resolveLocalVersion', versionId)
     } else {
       const requestedVersion = instance.version
       const requestedRuntime = { ...instance.runtime }
@@ -126,9 +157,11 @@ export const launchInstanceCommand = defineCommand({
         })
       }
       instance = { ...latest, version: versionId }
+      resolvedVersion = await ctx.call(VersionServiceKey, 'resolveLocalVersion', versionId)
     }
-    const resolvedVersion = await ctx.call(VersionServiceKey, 'resolveLocalVersion', versionId)
-    const refreshedUser = await ctx.call(UserServiceKey, 'refreshUser', user.id)
+    const refreshedUser = input.side === 'server'
+      ? user
+      : await ctx.call(UserServiceKey, 'refreshUser', user.id)
 
     // Pull global settings (resolved once, read-only).
     const settings = await ctx.call(BaseServiceKey, 'getSettings')
@@ -200,7 +233,10 @@ export const launchInstanceCommand = defineCommand({
       return undefined
     }
 
-    const pid = await ctx.call(LaunchServiceKey, 'launch', launchOptions)
+    const pid = await ctx.call(LaunchServiceKey, 'launch', {
+      ...launchOptions,
+      ...(input.side === 'server' && input.nogui !== undefined ? { nogui: input.nogui } : {}),
+    })
     ctx.out.json({ ok: true, command: 'instance.launch', data: { pid } })
     return pid
   },

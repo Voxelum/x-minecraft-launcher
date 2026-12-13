@@ -6,6 +6,7 @@ import type {
   DedicatedRentalConsoleCommandResult,
   DedicatedRentalConsoleSnapshot,
   DedicatedRentalDeployInstanceResult,
+  DedicatedRentalDiagnosticsSnapshot,
   DedicatedRentalReconcileResult,
   DedicatedRentalReleaseResult,
   DedicatedRentalServiceDetail,
@@ -231,6 +232,7 @@ export interface LauncherPort {
     java?: string
     minMemory?: number
     maxMemory?: number
+    vmOptions?: string[]
   }): Promise<InstanceSummary & { resolved?: Array<{ field: string; from: string; version: string }> }>
   duplicateInstance?(id: InstanceId): Promise<{ instanceId: InstanceId; from: InstanceId }>
   deleteInstance(id: InstanceId, deleteFiles: boolean): Promise<void>
@@ -495,8 +497,47 @@ export interface LauncherPort {
   deployServerMods?(input: {
     instanceId?: InstanceId
     files?: string[]
+    excludeMods?: string[]
     compatible?: boolean
-  }): Promise<{ ok?: true; deployed: number; files?: string[]; note?: string }>
+  }): Promise<{ ok?: true; deployed: number; excluded?: string[]; files?: string[]; note?: string }>
+  diagnoseServer?(input: {
+    instanceId?: InstanceId
+    target?: 'auto' | 'local' | 'remote' | 'together'
+    serviceId?: string
+    lines?: number
+    crashReportName?: string
+  }): Promise<Record<string, unknown>>
+  searchServerLogs?(input: {
+    instanceId?: InstanceId
+    target?: 'auto' | 'local' | 'remote' | 'together'
+    serviceId?: string
+    source?: 'all' | 'latest' | 'debug' | 'crash_reports' | 'hs_err' | 'journal' | 'rotated'
+    fileName?: string
+    query?: string
+    ignoreCase?: boolean
+    contextLines?: number
+    tailLines?: number
+    limit?: number
+    offset?: number
+  }): Promise<Record<string, unknown>>
+  inspectServerMods?(input: {
+    instanceId?: InstanceId
+    scope?: 'server' | 'client' | 'both'
+    query?: string
+    clientOnlyOnly?: boolean
+    limit?: number
+  }): Promise<Record<string, unknown>>
+  waitForServerReady?(input: {
+    instanceId?: InstanceId
+    target?: 'auto' | 'local' | 'remote' | 'together'
+    serviceId?: string
+    timeoutMs?: number
+    signal?: AbortSignal
+  }): Promise<Record<string, unknown>>
+  backupServerWorld?(input: {
+    instanceId?: InstanceId
+    label?: string
+  }): Promise<{ ok: true; backupPath: string; sizeBytes: number; worldPath: string }>
   startServer?(input: {
     instanceId?: InstanceId
     nogui?: boolean
@@ -518,7 +559,12 @@ export interface LauncherPort {
     action: 'install' | 'uninstall' | 'start' | 'stop' | 'restart'
   }): Promise<unknown>
   getRemoteServerStatus?(input: { instanceId?: InstanceId }): Promise<unknown>
-  readRemoteServerLogs?(input: { instanceId?: InstanceId; lines?: number }): Promise<{ lines: number; content: string }>
+  readRemoteServerLogs?(input: {
+    instanceId?: InstanceId
+    lines?: number
+    source?: 'latest' | 'debug' | 'journal' | 'crash_report' | 'hs_err'
+    fileName?: string
+  }): Promise<{ lines: number; source?: string; fileName?: string; truncated?: boolean; content: string }>
   sendRemoteServerConsoleCommand?(input: {
     instanceId?: InstanceId
     command: string
@@ -614,6 +660,9 @@ export interface LauncherPort {
     instanceId?: InstanceId
     onlineMode?: boolean
     motd?: string
+    maxPlayers?: number
+    selectedModPaths?: string[]
+    excludeMods?: string[]
   }): Promise<DedicatedRentalDeployInstanceResult>
   startDedicatedRentalService?(input: {
     serviceId: string
@@ -629,6 +678,7 @@ export interface LauncherPort {
     idempotencyKey?: string
   }): Promise<DedicatedRentalAllocation>
   getDedicatedRentalConsole?(serviceId: string): Promise<DedicatedRentalConsoleSnapshot>
+  getDedicatedRentalDiagnostics?(serviceId: string): Promise<DedicatedRentalDiagnosticsSnapshot>
   sendDedicatedRentalConsoleCommand?(input: {
     serviceId: string
     command: string

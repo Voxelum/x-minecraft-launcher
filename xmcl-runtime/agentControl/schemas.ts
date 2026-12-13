@@ -85,6 +85,11 @@ export const instancesEditSchema = toolObject('instances_edit', {
       .describe('Absolute path to a Java executable. Pass empty string "" to reset to auto.'),
     minMemory: z.number().int().nonnegative().optional().describe('Minimum JVM memory in MiB.'),
     maxMemory: z.number().int().nonnegative().optional().describe('Maximum JVM memory in MiB.'),
+    vmOptions: z
+      .array(z.string().min(1))
+      .max(64)
+      .optional()
+      .describe('Optional JVM flags (e.g. ["-XX:+UseG1GC", "-Dfml.readTimeout=120"]).'),
 })
 
 export const modsDiagnoseSchema = toolObject('mods_diagnose', {
@@ -587,10 +592,128 @@ export const serverModsDeploySchema = toolObject('server_mods_deploy', {
     instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
     files: z.array(z.string().min(1)).optional().describe('Specific mod paths, file names, or mod ids to deploy to the local server.'),
     paths: z.array(z.string().min(1)).optional().describe('Alias for files.'),
+    excludeMods: z
+      .array(z.string().min(1))
+      .optional()
+      .describe('Mod file names, paths, or mod IDs to exclude from the server without deleting or disabling them on the client.'),
     compatible: z
       .boolean()
       .optional()
-      .describe('When true (default when files is omitted), deploy all enabled server-compatible mods.'),
+      .describe('When true (default when files is omitted), deploy all enabled server-compatible mods (excluding client-only mods and excludeMods).'),
+})
+
+export const serverDiagnoseSchema = toolObject('server_diagnose', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    target: z
+      .enum(['auto', 'local', 'remote', 'together'])
+      .optional()
+      .describe('Server target to diagnose. Defaults to "auto" (uses active context/bound Together or remote server, falling back to local).'),
+    serviceId: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Together dedicated server ID when target is "together" (optional if bound to the active instance).'),
+    lines: z
+      .number()
+      .int()
+      .min(20)
+      .max(500)
+      .optional()
+      .describe('Number of recent log lines to analyze (default 150, max 500).'),
+    crashReportName: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Optional specific crash report filename under crash-reports/ to inspect.'),
+})
+
+export const serverLogsSearchSchema = toolObject('server_logs_search', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    target: z
+      .enum(['auto', 'local', 'remote', 'together'])
+      .optional()
+      .describe('Server target to search logs on (default "auto").'),
+    serviceId: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Together dedicated server ID when target is "together".'),
+    source: z
+      .enum(['all', 'latest', 'debug', 'crash_reports', 'hs_err', 'journal', 'rotated'])
+      .optional()
+      .describe('Which log source(s) to inspect (default "all"). "rotated" includes .log.gz archives on local servers; "journal" reads systemd journal on remote SSH servers.'),
+    fileName: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Optional exact filename (e.g. a crash report name or rotated .log.gz name) to read/search.'),
+    query: z
+      .string()
+      .min(1)
+      .max(200)
+      .optional()
+      .describe('Optional regex or text query to search across large logs without size limits. Omit to read the tail of the selected source.'),
+    ignoreCase: z.boolean().optional().describe('Case-insensitive matching (default true).'),
+    contextLines: z.number().int().min(0).max(10).optional().describe('Lines of context before/after each match (default 2).'),
+    tailLines: z.number().int().min(1).max(500).optional().describe('Tail lines to return when query is omitted (default 120).'),
+    limit: z.number().int().min(1).max(100).optional().describe('Maximum search matches to return (default 30).'),
+    offset: z.number().int().min(0).optional().describe('Match pagination offset (default 0).'),
+})
+
+export const serverModInspectSchema = toolObject('server_mod_inspect', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    scope: z
+      .enum(['server', 'client', 'both'])
+      .optional()
+      .describe('Which mods folder to scan: "server" (server/mods, default), "client" (mods), or "both".'),
+    query: z
+      .string()
+      .trim()
+      .min(1)
+      .max(200)
+      .optional()
+      .describe('Class name, package prefix, mixin config name, modId, or filename fragment to locate the owning JAR (e.g. "net.irisshaders.iris" or "create.mixins.json").'),
+    clientOnlyOnly: z
+      .boolean()
+      .optional()
+      .describe('When true, return only mods suspected of being client-only.'),
+    limit: z.number().int().min(1).max(200).optional().describe('Maximum mods to return (default 50).'),
+})
+
+export const serverWaitReadySchema = toolObject('server_wait_ready', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    target: z
+      .enum(['auto', 'local', 'remote', 'together'])
+      .optional()
+      .describe('Server target to wait on (default "auto").'),
+    serviceId: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Together dedicated server ID when target is "together".'),
+    timeoutMs: z
+      .number()
+      .int()
+      .min(2000)
+      .max(300000)
+      .optional()
+      .describe('Maximum wait time in ms (default 90000, max 300000).'),
+})
+
+export const serverWorldBackupSchema = toolObject('server_world_backup', {
+    instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
+    label: z
+      .string()
+      .trim()
+      .min(1)
+      .max(64)
+      .optional()
+      .describe('Optional short backup label (e.g. "before-ticking-entity-fix").'),
 })
 
 export const serverStartSchema = toolObject('server_start', {
@@ -641,7 +764,17 @@ export const remoteStatusSchema = toolObject('remote_status', {
 
 export const remoteLogsReadSchema = toolObject('remote_logs_read', {
     instanceId: instanceIdSchema.optional().describe('Instance id. Omit to use the active instance.'),
-    lines: z.number().int().min(1).max(500).optional().describe('Number of tail lines to read from logs/latest.log (default 100, max 500).'),
+    lines: z.number().int().min(1).max(500).optional().describe('Number of tail lines to read (default 100, max 500).'),
+    source: z
+      .enum(['latest', 'debug', 'journal', 'crash_report', 'hs_err'])
+      .optional()
+      .describe('Remote log source: "latest" (default logs/latest.log), "debug" (logs/debug.log), "journal" (systemd journalctl), "crash_report" (crash-reports/*.txt), or "hs_err" (hs_err_pid*.log).'),
+    fileName: z
+      .string()
+      .trim()
+      .min(1)
+      .optional()
+      .describe('Optional specific crash report or hs_err filename when source is "crash_report" or "hs_err".'),
 })
 
 export const remoteConsoleCommandSchema = toolObject('remote_console_command', {
@@ -689,6 +822,10 @@ export const dedicatedServerGetSchema = toolObject('dedicated_server_get', {
 })
 
 export const dedicatedServerConsoleReadSchema = toolObject('dedicated_server_console_read', {
+  serviceId: dedicatedServerIdSchema,
+})
+
+export const dedicatedServerDiagnosticsReadSchema = toolObject('dedicated_server_diagnostics_read', {
   serviceId: dedicatedServerIdSchema,
 })
 
@@ -756,6 +893,15 @@ export const dedicatedServerDeployInstanceSchema = toolObject('dedicated_server_
     .describe('Local launcher instance id to deploy. Omit to use the active instance.'),
   onlineMode: z.boolean().optional().describe('Optional online-mode override for server.properties.'),
   motd: z.string().max(256).optional().describe('Optional MOTD override for server.properties.'),
+  maxPlayers: z.number().int().min(1).max(40).optional().describe('Optional max-players override.'),
+  selectedModPaths: z
+    .array(z.string().min(1))
+    .optional()
+    .describe('Explicit list of mod paths/filenames to deploy (overrides auto mod selection).'),
+  excludeMods: z
+    .array(z.string().min(1))
+    .optional()
+    .describe('Mod filenames, paths, or mod IDs to exclude from Together cloud deployment without modifying the client instance.'),
 })
 
 export const dedicatedServerStartSchema = toolObject('dedicated_server_start', {

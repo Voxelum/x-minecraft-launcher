@@ -212,6 +212,32 @@ export interface DedicatedRentalConsoleSnapshot {
   lastError?: string | null
 }
 
+export interface DedicatedRentalDiagnosticFile {
+  name: string
+  sizeBytes?: number
+  updatedAt?: string
+  content: string
+  truncated?: boolean
+}
+
+export interface DedicatedRentalDiagnosticsSnapshot {
+  allocationId?: string
+  capturedAt?: string
+  stage?: string
+  reason?: string
+  lastError?: string | null
+  stopReason?: string | null
+  exitCode?: number | null
+  signal?: string | null
+  oomKilled?: boolean
+  consoleTail: string[]
+  latestLogTail?: string[]
+  debugLogTail?: string[]
+  crashReports: DedicatedRentalDiagnosticFile[]
+  hsErrLog?: DedicatedRentalDiagnosticFile | null
+  mods?: string[]
+}
+
 export interface DedicatedRentalConsoleCommandResult {
   ok: true
   commandId: string
@@ -324,6 +350,7 @@ export interface DedicatedRentalService {
   ): Promise<DedicatedRentalServiceRecord>
   cancelDedicatedRentalService(serviceId: string): Promise<DedicatedRentalServiceRecord>
   getDedicatedRentalConsole(serviceId: string): Promise<DedicatedRentalConsoleSnapshot>
+  getDedicatedRentalDiagnostics(serviceId: string): Promise<DedicatedRentalDiagnosticsSnapshot>
   sendDedicatedRentalConsoleCommand(
     serviceId: string,
     command: string,

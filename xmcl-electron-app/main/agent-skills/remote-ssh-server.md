@@ -27,9 +27,10 @@ Always use the dedicated `remote_*` dynamic tools for remote SSH servers. Never 
 1. Control the remote service via `invoke_tool({ name: "remote_service", args: { action: "install" | "uninstall" | "start" | "stop" | "restart" } })`.
 2. Note that `action: "install"` provisions both `<service>.service` and `<service>.socket` (a FIFO stdin pipe used for live console commands).
 
-## 5. Read remote logs
+## 5. Read remote logs & diagnose crashes
 
-1. Inspect recent server output via `invoke_tool({ name: "remote_logs_read", args: { lines: 100 } })` (`lines` is optional).
+1. Inspect recent server output via `invoke_tool({ name: "remote_logs_read", args: { lines: 100 } })` — supports `source: "latest" | "debug" | "journal" | "crash_report" | "hs_err"`.
+2. For startup failures or server crashes, read `v:skills/server-crash-diagnosis` and run `invoke_tool({ name: "server_diagnose", args: { target: "remote" } })` (gathers Java version, crash reports, `hs_err`, `latest.log`, `debug.log`, `systemd` journal, and remote `mods/` list).
 
 ## 6. Send live console commands (including OP / whitelist)
 

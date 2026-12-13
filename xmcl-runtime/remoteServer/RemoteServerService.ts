@@ -7,6 +7,8 @@ import {
   getRemoteServerLogKey,
   type RemoteServerActionResult,
   type RemoteServerCredentialsInput,
+  type RemoteServerDiagnosticFile,
+  type RemoteServerDiagnosticsSnapshot,
   type ServerDeploymentPlan,
   type ServerDeploymentPreview,
   type RemoteServerService as IRemoteServerService,
@@ -436,11 +438,13 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
       "free -m 2>/dev/null | awk '/^Mem:/ {print $2, $3}'",
       `echo ${SEP}`,
       `df -m ${shQuote(profile.remotePath)} 2>/dev/null | awk 'NR==2 {print $2, $3}'`,
+      `echo ${SEP}`,
+      '(java -version 2>&1 | head -n 1 || true)',
     ].join('\n')
 
     const result = await manager.exec(client, script)
     if (result.code !== 0) throw new Error(result.stderr.trim() || `Remote status probe failed with exit code ${result.code}.`)
-    const [activeRaw, pidRaw, installedRaw, serverInstalledRaw, platformRaw, javaRaw, systemdRaw, writableRaw, worldRaw, revisionRaw, loadRaw, memRaw, diskRaw] = result.stdout
+    const [activeRaw, pidRaw, installedRaw, serverInstalledRaw, platformRaw, javaRaw, systemdRaw, writableRaw, worldRaw, revisionRaw, loadRaw, memRaw, diskRaw, javaVersionRaw] = result.stdout
       .split(SEP)
       .map((s) => s.trim())
 
@@ -448,6 +452,15 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
     const mem = (memRaw ?? '').split(/\s+/).map(Number)
     const disk = (diskRaw ?? '').split(/\s+/).map(Number)
     const pid = Number(pidRaw)
+    const javaVersion = javaVersionRaw || undefined
+    let javaMajorVersion: number | undefined
+    if (javaVersion) {
+      const verMatch = javaVersion.match(/"(?:1\.)?(\d+)(?:\.\d+|_|\+|")/)
+      if (verMatch) {
+        const parsedMajor = Number(verMatch[1])
+        if (Number.isInteger(parsedMajor) && parsedMajor > 0) javaMajorVersion = parsedMajor
+      }
+    }
 
     return {
       connected: true,
@@ -456,6 +469,8 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
       serverInstalled: serverInstalledRaw === 'yes',
       platform: platformRaw || undefined,
       javaAvailable: javaRaw === 'yes',
+      javaVersion,
+      javaMajorVersion,
       systemdAvailable: systemdRaw === 'yes',
       remotePathWritable: writableRaw === 'yes',
       worldPresent: worldRaw === 'yes',
@@ -678,6 +693,174 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
     const logPath = `${profile.remotePath}/logs/latest.log`
     const result = await manager.exec(client, `tail -n ${Math.max(1, Math.min(2000, Math.floor(lines)))} ${shQuote(logPath)}`)
     return result.stdout
+  }
+
+  async readDiagnosticLog(
+    instancePath: string,
+    options: { source: 'latest' | 'debug' | 'journal' | 'crash_report' | 'hs_err'; fileName?: string; lines?: number },
+  ): Promise<{ source: string; fileName?: string; content: string; truncated: boolean }> {
+    const { client, profile } = await this.#connect(instancePath)
+    const manager = await this.app.registry.getOrCreate(SSHManager)
+    const lines = Math.max(1, Math.min(1000, Math.floor(options.lines ?? 200)))
+    const maxBytes = 64 * 1024
+
+    let cmd: string
+    let resolvedFileName = options.fileName
+    if (options.source === 'latest') {
+      cmd = `tail -n ${lines} ${shQuote(`${profile.remotePath}/logs/latest.log`)} 2>/dev/null | tail -c ${maxBytes}`
+      resolvedFileName = 'logs/latest.log'
+    } else if (options.source === 'debug') {
+      cmd = `tail -n ${lines} ${shQuote(`${profile.remotePath}/logs/debug.log`)} 2>/dev/null | tail -c ${maxBytes}`
+      resolvedFileName = 'logs/debug.log'
+    } else if (options.source === 'journal') {
+      const service = this.#getServiceConfig(instancePath, profile)
+      if (!service.name) {
+        return { source: 'journal', content: '', truncated: false }
+      }
+      cmd = `journalctl --user -u ${shQuote(`${service.name}.service`)} -n ${lines} --no-pager 2>/dev/null | tail -c ${maxBytes}`
+      resolvedFileName = `${service.name}.service`
+    } else if (options.source === 'crash_report') {
+      if (options.fileName) {
+        if (basename(options.fileName) !== options.fileName || !/^[A-Za-z0-9._-]+\.txt$/.test(options.fileName)) {
+          throw new AnyError('RemoteServerError', `Invalid remote crash report filename: ${options.fileName}`)
+        }
+        const target = `${profile.remotePath}/crash-reports/${options.fileName}`
+        cmd = `head -c ${maxBytes} ${shQuote(target)} 2>/dev/null`
+      } else {
+        const dir = shQuote(`${profile.remotePath}/crash-reports`)
+        cmd = `f=$(ls -1t ${dir}/*.txt 2>/dev/null | head -n 1); if [ -n "$f" ]; then head -c ${maxBytes} "$f" 2>/dev/null; fi`
+      }
+    } else {
+      if (options.fileName) {
+        if (basename(options.fileName) !== options.fileName || !/^hs_err_pid\d+\.log$/.test(options.fileName)) {
+          throw new AnyError('RemoteServerError', `Invalid remote hs_err filename: ${options.fileName}`)
+        }
+        cmd = `head -c ${maxBytes} ${shQuote(`${profile.remotePath}/${options.fileName}`)} 2>/dev/null`
+      } else {
+        const dir = shQuote(profile.remotePath)
+        cmd = `f=$(ls -1t ${dir}/hs_err_pid*.log 2>/dev/null | head -n 1); if [ -n "$f" ]; then head -c ${maxBytes} "$f" 2>/dev/null; fi`
+      }
+    }
+
+    const result = await manager.exec(client, cmd)
+    const content = result.stdout ?? ''
+    return {
+      source: options.source,
+      fileName: resolvedFileName,
+      content,
+      truncated: Buffer.byteLength(content, 'utf8') >= maxBytes,
+    }
+  }
+
+  async getDiagnostics(
+    instancePath: string,
+    options?: { lines?: number; crashReportName?: string },
+  ): Promise<RemoteServerDiagnosticsSnapshot> {
+    try {
+      const { client, profile } = await this.#connect(instancePath)
+      const status = await this.#probe(client, profile, instancePath)
+      const manager = await this.app.registry.getOrCreate(SSHManager)
+      const lines = Math.max(1, Math.min(500, Math.floor(options?.lines ?? 150)))
+      const service = this.#getServiceConfig(instancePath, profile)
+      const SEP = '__XMCL_DIAG_SEP__'
+      const crashDir = shQuote(`${profile.remotePath}/crash-reports`)
+      const modsDir = shQuote(`${profile.remotePath}/mods`)
+      const rootDir = shQuote(profile.remotePath)
+
+      let targetCrashCmd = `f=$(ls -1t ${crashDir}/*.txt 2>/dev/null | head -n 1); if [ -n "$f" ]; then basename "$f"; echo "__XMCL_CRASH_BODY__"; head -c 24576 "$f" 2>/dev/null; fi`
+      if (options?.crashReportName) {
+        if (basename(options.crashReportName) !== options.crashReportName || !/^[A-Za-z0-9._-]+\.txt$/.test(options.crashReportName)) {
+          throw new AnyError('RemoteServerError', `Invalid remote crash report filename: ${options.crashReportName}`)
+        }
+        const safePath = shQuote(`${profile.remotePath}/crash-reports/${options.crashReportName}`)
+        targetCrashCmd = `if [ -f ${safePath} ]; then echo ${shQuote(options.crashReportName)}; echo "__XMCL_CRASH_BODY__"; head -c 24576 ${safePath} 2>/dev/null; fi`
+      }
+
+      const script = [
+        `ls -1t ${crashDir}/*.txt 2>/dev/null | head -n 5 | xargs -r -n1 basename 2>/dev/null || true`,
+        `echo ${SEP}`,
+        targetCrashCmd,
+        `echo ${SEP}`,
+        `f=$(ls -1t ${rootDir}/hs_err_pid*.log 2>/dev/null | head -n 1); if [ -n "$f" ]; then basename "$f"; echo "__XMCL_HSERR_BODY__"; head -c 16384 "$f" 2>/dev/null; fi`,
+        `echo ${SEP}`,
+        `tail -n ${lines} ${shQuote(`${profile.remotePath}/logs/latest.log`)} 2>/dev/null | tail -c 24576 || true`,
+        `echo ${SEP}`,
+        `tail -n ${lines} ${shQuote(`${profile.remotePath}/logs/debug.log`)} 2>/dev/null | tail -c 24576 || true`,
+        `echo ${SEP}`,
+        service.name
+          ? `journalctl --user -u ${shQuote(`${service.name}.service`)} -n ${lines} --no-pager 2>/dev/null | tail -c 16384 || true`
+          : 'true',
+        `echo ${SEP}`,
+        `ls -1 ${modsDir} 2>/dev/null | grep -i '\\.jar$' | head -n 300 || true`,
+      ].join('\n')
+
+      const result = await manager.exec(client, script)
+      const [crashListRaw, latestCrashRaw, hsErrRaw, latestLogRaw, debugLogRaw, journalRaw, modsRaw] = (result.stdout ?? '')
+        .split(SEP)
+        .map((s) => s.trim())
+
+      const crashNames = (crashListRaw ?? '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+      let latestCrashName: string | undefined
+      let latestCrashContent: string | undefined
+      if (latestCrashRaw && latestCrashRaw.includes('__XMCL_CRASH_BODY__')) {
+        const idx = latestCrashRaw.indexOf('__XMCL_CRASH_BODY__')
+        latestCrashName = latestCrashRaw.slice(0, idx).trim()
+        latestCrashContent = latestCrashRaw.slice(idx + '__XMCL_CRASH_BODY__'.length).replace(/^\r?\n/, '')
+      }
+
+      const crashReports: RemoteServerDiagnosticFile[] = crashNames.map((name) =>
+        name === latestCrashName && latestCrashContent !== undefined
+          ? { name, content: latestCrashContent, truncated: Buffer.byteLength(latestCrashContent, 'utf8') >= 24576 }
+          : { name },
+      )
+      if (latestCrashName && latestCrashContent !== undefined && !crashReports.some((r) => r.name === latestCrashName)) {
+        crashReports.unshift({
+          name: latestCrashName,
+          content: latestCrashContent,
+          truncated: Buffer.byteLength(latestCrashContent, 'utf8') >= 24576,
+        })
+      }
+
+      let hsErrLog: RemoteServerDiagnosticFile | undefined
+      if (hsErrRaw && hsErrRaw.includes('__XMCL_HSERR_BODY__')) {
+        const idx = hsErrRaw.indexOf('__XMCL_HSERR_BODY__')
+        const hsName = hsErrRaw.slice(0, idx).trim()
+        const hsBody = hsErrRaw.slice(idx + '__XMCL_HSERR_BODY__'.length).replace(/^\r?\n/, '')
+        if (hsName) {
+          hsErrLog = {
+            name: hsName,
+            content: hsBody,
+            truncated: Buffer.byteLength(hsBody, 'utf8') >= 16384,
+          }
+        }
+      }
+
+      const latestLogTail = latestLogRaw ? latestLogRaw.split(/\r?\n/) : []
+      const debugLogTail = debugLogRaw ? debugLogRaw.split(/\r?\n/) : undefined
+      const journalTail = journalRaw ? journalRaw.split(/\r?\n/) : undefined
+      const mods = (modsRaw ?? '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+
+      return {
+        connected: true,
+        checkedAt: Date.now(),
+        status,
+        crashReports,
+        ...(hsErrLog ? { hsErrLog } : {}),
+        latestLogTail,
+        ...(debugLogTail && debugLogTail.length > 0 ? { debugLogTail } : {}),
+        ...(journalTail && journalTail.length > 0 ? { journalTail } : {}),
+        mods,
+      }
+    } catch (e) {
+      return {
+        connected: false,
+        checkedAt: Date.now(),
+        error: (e as Error).message,
+        crashReports: [],
+        latestLogTail: [],
+        mods: [],
+      }
+    }
   }
 
   async watchLog(instancePath: string) {

@@ -12,6 +12,7 @@ XMCL supports three server deployment targets. Follow the matching skill for the
 - **Local server** (runs on this computer): continue with this skill (`server-management`).
 - **Remote SSH server** (runs on the user's own Linux host over SSH/SFTP): read `v:skills/remote-ssh-server`.
 - **Managed Together server** (XMCL cloud-hosted dedicated server): read `v:skills/together-dedicated-server`.
+- **Server crashes / startup failures / mod conflicts / OOM**: read `v:skills/server-crash-diagnosis` and run `server_diagnose`.
 
 ---
 

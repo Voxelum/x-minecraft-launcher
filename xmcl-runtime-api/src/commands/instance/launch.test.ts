@@ -303,4 +303,44 @@ describe('launchInstanceCommand', () => {
     expect(result).toBeUndefined()
     expect(launchSpy).not.toHaveBeenCalled()
   })
+
+  test('server side skips client installInstance/refreshUser and passes nogui', async () => {
+    const launchSpy = vi.fn(async (opts: any) => {
+      expect(opts.side).toBe('server')
+      expect(opts.nogui).toBe(true)
+      expect(opts.version).toBe('1.20.1-fabric0.16.10')
+      return 7777
+    })
+    const ctx = makeCtx((key, method, arg) => {
+      if (key === VersionInstallServiceKey && method === 'installInstance') {
+        throw new Error('server launch must not call client installInstance')
+      }
+      if (key === UserServiceKey && method === 'refreshUser') {
+        throw new Error('server launch must not call refreshUser')
+      }
+      if (key === VersionServiceKey && method === 'resolveServerVersion')
+        return { id: '1.20.1-fabric0.16.10', minecraftVersion: '1.20.1', libraries: [], pathChain: ['/v'] }
+      if (key === JavaServiceKey && method === 'getJavaState')
+        return {
+          all: [{ path: '/java17', valid: true, version: '17.0.8', majorVersion: 17, arch: 'x64' }],
+        }
+      if (key === JavaServiceKey && method === 'resolveJava')
+        return { path: '/java17', valid: true, version: '17.0.8', majorVersion: 17, arch: 'x64' }
+      if (key === BaseServiceKey && method === 'getSettings') return makeSettings()
+      if (key === LaunchServiceKey && method === 'launch') return launchSpy(arg)
+      throw new Error(`Unexpected ctx.call(${key}, ${method})`)
+    })
+
+    const pid = await launchInstanceCommand.handler(
+      LaunchInstanceInputSchema.parse({
+        instance: '/inst/foo',
+        side: 'server',
+        version: '1.20.1-fabric0.16.10',
+        nogui: true,
+      }),
+      ctx,
+    )
+    expect(pid).toBe(7777)
+    expect(launchSpy).toHaveBeenCalledOnce()
+  })
 })

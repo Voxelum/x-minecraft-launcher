@@ -161,7 +161,7 @@ export function resolveInstanceLoaderSpec(runtime: Partial<RuntimeVersions>): {
  * Extracts a specific small text entry (e.g. `fabric.mod.json` or `quilt.mod.json`)
  * from a ZIP/JAR buffer without external dependencies.
  */
-function readZipTextEntry(zipBuf: Buffer, targetName: string): string | undefined {
+export function readZipTextEntry(zipBuf: Buffer, targetName: string): string | undefined {
   // Locate End of Central Directory (EOCD) signature 0x06054b50 from the end
   let eocdOffset = -1
   const minOffset = Math.max(0, zipBuf.length - 65557)
@@ -211,6 +211,36 @@ function readZipTextEntry(zipBuf: Buffer, targetName: string): string | undefine
     cdOffset += 46 + nameLen + extraLen + commentLen
   }
   return undefined
+}
+
+/**
+ * Lists entry filenames in a ZIP/JAR central directory without decompressing entries.
+ */
+export function listZipEntryNames(zipBuf: Buffer, maxEntries = 20_000): string[] {
+  let eocdOffset = -1
+  const minOffset = Math.max(0, zipBuf.length - 65557)
+  for (let i = zipBuf.length - 22; i >= minOffset; i -= 1) {
+    if (zipBuf.readUInt32LE(i) === 0x06054b50) {
+      eocdOffset = i
+      break
+    }
+  }
+  if (eocdOffset < 0) return []
+
+  const totalEntries = zipBuf.readUInt16LE(eocdOffset + 10)
+  let cdOffset = zipBuf.readUInt32LE(eocdOffset + 16)
+  const names: string[] = []
+
+  for (let i = 0; i < totalEntries && names.length < maxEntries && cdOffset + 46 <= zipBuf.length; i += 1) {
+    if (zipBuf.readUInt32LE(cdOffset) !== 0x02014b50) break
+    const nameLen = zipBuf.readUInt16LE(cdOffset + 28)
+    const extraLen = zipBuf.readUInt16LE(cdOffset + 30)
+    const commentLen = zipBuf.readUInt16LE(cdOffset + 32)
+    if (cdOffset + 46 + nameLen > zipBuf.length) break
+    names.push(zipBuf.subarray(cdOffset + 46, cdOffset + 46 + nameLen).toString('utf8'))
+    cdOffset += 46 + nameLen + extraLen + commentLen
+  }
+  return names
 }
 
 /**
