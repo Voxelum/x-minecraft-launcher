@@ -146,6 +146,22 @@ export class TogetherPeer {
         await this.connection.setLocalDescription({ type: 'rollback' })
       }
       if (descriptionChanged) {
+        if (
+          description.type === 'answer' &&
+          this.connection.signalingState !== 'have-local-offer'
+        ) {
+          this.options.logger.emit({
+            level: 'info',
+            event: 'together.description.remote_ignored',
+            data: {
+              session: this.id,
+              remoteId: this.remoteId,
+              type: description.type,
+              signalingState: this.connection.signalingState,
+            },
+          })
+          return
+        }
         await this.connection.setRemoteDescription(description)
         this.remoteDescription = { ...description }
       }

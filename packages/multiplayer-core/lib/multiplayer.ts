@@ -436,8 +436,20 @@ export function createTogetherMultiplayer(options: TogetherMultiplayerOptions): 
       retry?: number
     },
   ) => {
+    const existing = peers.get(description.session)
+    if (!existing && type === 'answer') {
+      logger.emit({
+        level: 'info',
+        event: 'together.description.orphan_answer_ignored',
+        data: {
+          session: description.session,
+          remoteId: remoteId || description.id,
+        },
+      })
+      return description.session
+    }
     const peer =
-      peers.get(description.session) ??
+      existing ??
       createPeer({
         session: description.session,
         remoteId: remoteId || description.id,
