@@ -8,6 +8,13 @@
     class="flex flex-grow-0 items-center"
   >
     
+    <v-snackbar :model-value="!!aotNotice" :timeout="aotNotice === 'invalid' ? -1 : 8000" @update:model-value="dismissAot">
+      {{ aotNotice && t('aot.' + aotNotice) }}
+      <template #actions>
+        <v-btn v-if="aotNotice === 'invalid'" :disabled="!!aotReason" @click="requestAotTraining">{{ t('aot.retry') }}</v-btn>
+        <v-btn icon="close" @click="dismissAot" />
+      </template>
+    </v-snackbar>
     <div
       class="relative inline-flex launch-pill"
       :class="{ short: !top }"
@@ -116,6 +123,7 @@
   </div>
 </template>
 <script lang="ts" setup>
+import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { kLaunchButton } from '@/composables/launchButton'
 import { injection } from '@/util/inject'
 import HomeLaunchButtonMenuList from './HomeLaunchButtonMenuList.vue'
@@ -131,6 +139,7 @@ defineProps<{ compact?: boolean; top?: boolean }>()
 const emit = defineEmits(['mouseenter', 'mouseleave'])
 const { isValidating } = injection(kInstances)
 
+const { aotNotice, aotReason, dismissAot, requestAotTraining } = injection(kInstanceLaunch)
 const { onClick, color, icon, text, loading, leftIcon, count } = injection(kLaunchButton)
 const { isActive: isGamepadActive, buttonX } = useGamepad()
 const { t } = useI18n()

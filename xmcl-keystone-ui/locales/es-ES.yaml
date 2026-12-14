@@ -3747,3 +3747,8 @@ versionCompatibility:
     upgradable: "Actualización disponible"
     incompatible: "Incompatible"
     unknown: "Origen desconocido"
+aotControls:
+  clear: "Borrar caché AOT"
+  confirm: "¿Eliminar esta caché? Otras instancias también podrían usarla."
+  train: "¿Iniciar Minecraft ahora para entrenar la caché AOT?"
+  cancel: "¿Cancelar el entrenamiento y descartar los resultados de esta sesión?"

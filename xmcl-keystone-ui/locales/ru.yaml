@@ -2953,3 +2953,8 @@ versionCompatibility:
     upgradable: "Есть обновление"
     incompatible: "Несовместим"
     unknown: "Неизвестный источник"
+aotControls:
+  clear: "Очистить кэш AOT"
+  confirm: "Удалить этот кэш? Его могут использовать и другие сборки."
+  train: "Запустить Minecraft сейчас для обучения кэша AOT?"
+  cancel: "Отменить обучение и удалить результаты этого сеанса?"

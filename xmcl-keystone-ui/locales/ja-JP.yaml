@@ -3738,3 +3738,8 @@ versionCompatibility:
     upgradable: "更新あり"
     incompatible: "非対応"
     unknown: "不明なソース"
+aotControls:
+  clear: "AOT キャッシュを削除"
+  confirm: "このキャッシュを削除しますか？ 他のインスタンスも使用している可能性があります。"
+  train: "今すぐゲームを起動して AOT キャッシュをトレーニングしますか？"
+  cancel: "トレーニングを中止し、今回の結果を破棄しますか？"

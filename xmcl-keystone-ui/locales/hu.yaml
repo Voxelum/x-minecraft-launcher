@@ -3748,3 +3748,8 @@ versionCompatibility:
     upgradable: "Frissítés elérhető"
     incompatible: "Nem kompatibilis"
     unknown: "Ismeretlen forrás"
+aotControls:
+  clear: "AOT-gyorsítótár törlése"
+  confirm: "Törlöd ezt a gyorsítótárat? Más példányok is használhatják."
+  train: "Elindítod most a Minecraftot az AOT-gyorsítótár betanításához?"
+  cancel: "Megszakítod a betanítást és elveted a mostani eredményeket?"

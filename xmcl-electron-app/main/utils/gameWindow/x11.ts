@@ -15,7 +15,7 @@ const clientMessage = koffi.struct('XMCLXClientMessageEvent', {
   data: koffi.array('long', 5),
 })
 
-export async function moveX11Window(pid: number, bounds: MonitorBounds) {
+export async function moveX11Window(pid: number, bounds: MonitorBounds | null) {
   const x11 = koffi.load('libX11.so.6')
   const openDisplay = x11.func('XMCLDisplay *XOpenDisplay(const char *name)')
   const closeDisplay = x11.func('int XCloseDisplay(XMCLDisplay *display)')
@@ -73,6 +73,16 @@ export async function moveX11Window(pid: number, bounds: MonitorBounds) {
       const windows = readProperty(root, clientList)
       return windows.find(candidate => readProperty(candidate, pidAtom)[0] === pid)
     })
+    if (!bounds) {
+      const sent = sendEvent(display, window, false, 0, {
+        type: 33, serial: 0, sendEvent: 1, display, window,
+        messageType: internAtom(display, 'WM_PROTOCOLS', false),
+        format: 32, data: [internAtom(display, 'WM_DELETE_WINDOW', false), 0, 0, 0, 0],
+      })
+      flush(display)
+      if (!sent) throw new Error('Could not send WM_DELETE_WINDOW')
+      return
+    }
     setFullscreen(window, false)
     await new Promise(resolve => setTimeout(resolve, 200))
     moveResizeWindow(display, window, bounds.x, bounds.y, bounds.width, bounds.height)

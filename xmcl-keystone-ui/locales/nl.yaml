@@ -3688,3 +3688,8 @@ versionCompatibility:
     upgradable: "Update beschikbaar"
     incompatible: "Incompatibel"
     unknown: "Onbekende bron"
+aotControls:
+  clear: "AOT-cache wissen"
+  confirm: "Deze cache verwijderen? Andere instanties gebruiken deze mogelijk ook."
+  train: "Minecraft nu starten om de AOT-cache te trainen?"
+  cancel: "Training annuleren en de resultaten van deze sessie weggooien?"

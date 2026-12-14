@@ -1,7 +1,64 @@
 <template>
   <SettingCard id="java-card" title="Java" icon="coffee">
+    <div class="flex items-center gap-2">
+      <v-switch
+        class="flex-1 min-w-0"
+        :model-value="pendingAot ?? !!activeInstance.vanillaAot"
+        :label="t('aot.enable')"
+        :disabled="cacheBusy || !!aotPhase || (!!aotReason && !activeInstance.vanillaAot)"
+        hide-details
+        color="primary"
+        @update:model-value="toggleAot(!!$event)"
+      />
+      <span v-if="cacheInfo" v-shared-tooltip="cacheHint">
+        <v-btn
+          icon
+          variant="text"
+          size="small"
+          :aria-label="t('aotControls.clear')"
+          :disabled="cacheBusy || !!aotPhase || aotReason === 'busy' || !cacheInfo.paths.length"
+          @click="cacheInfo.paths.length === 1 && (cacheToRemove = cacheInfo.paths[0])"
+        >
+          <v-icon>delete_outline</v-icon>
+          <v-menu v-if="cacheInfo.paths.length > 1" activator="parent" location="bottom end">
+            <v-list density="compact">
+              <v-list-item
+                v-for="path in cacheInfo.paths"
+                :key="path"
+                v-shared-tooltip="path"
+                :title="path.slice(-64)"
+                @click="cacheToRemove = path"
+              />
+            </v-list>
+          </v-menu>
+        </v-btn>
+      </span>
+    </div>
+    <SimpleDialog
+      :model-value="!!cacheToRemove"
+      :title="t('aotControls.clear')"
+      :width="480"
+      @update:model-value="cacheToRemove = undefined"
+      @confirm="removeCache"
+    >
+      <div class="text-sm mb-3">{{ t('aotControls.confirm') }}</div>
+      <div class="rounded-xl bg-[rgba(var(--v-theme-on-surface),0.05)] p-3">
+        <div class="text-xs text-medium-emphasis break-all select-all font-mono">
+          {{ cacheToRemove }}
+        </div>
+      </div>
+    </SimpleDialog>
+    <div class="text-caption text-medium-emphasis">
+      {{ t('aot.' + (aotPhase || aotReason || 'hint')) }}
+    </div>
+    <div v-if="cacheError" role="alert" class="text-caption text-error">{{ t('shared.failed') }}</div>
+    <v-btn v-if="activeInstance.vanillaAot && !aotReason && !aotPhase" variant="text" :disabled="cacheBusy" @click="requestAotTraining">
+      {{ t('aot.retry') }}
+    </v-btn>
+    <v-btn v-if="aotPhase" variant="text" @click="requestAotStop">{{ t('aot.cancel') }}</v-btn>
+    <div v-if="aotNotice" role="status">{{ t('aot.' + aotNotice) }}</div>
     <!-- Hero Java row -->
-    <div class="java-hero flex flex-wrap items-center gap-3 px-2">
+    <div class="java-hero flex flex-wrap items-center gap-3 px-2 mt-4">
       <v-avatar size="48" rounded="lg" :color="heroAvatar.color" :variant="heroAvatar.variant">
         <span
           v-if="displayJava.path && displayJava.valid && displayJava.majorVersion"
@@ -93,19 +150,17 @@
         </v-card>
       </v-menu>
     </div>
+  </SettingCard>
 
-    <!-- Memory subsection -->
-    <div class="java-subheader flex items-center gap-2 px-2 mt-8 mb-5">
-      <v-icon start color="primary" size="small">memory</v-icon>
-      <span class="text-subtitle-1 font-weight-medium select-none flex items-center">
-        {{ t('java.memory') }}
-      </span>
+  <SettingCard :title="t('java.memory')" icon="memory">
+    <template #header-action>
       <BaseSettingGlobalLabel
         :global="isGlobalAssignMemory"
         @click="gotoSetting"
         @clear="resetAssignMemory"
       />
-      <v-spacer />
+    </template>
+    <div class="px-2 mb-5">
       <SettingJavaMemoryAssign :value="assignMemory" @input="assignMemory = $event" />
     </div>
     <div class="px-2">
@@ -187,12 +242,15 @@
 import EnvVarAddItem from '@/components/EnvVarAddItem.vue'
 import EnvVarTableItem from '@/components/EnvVarTableItem.vue'
 import SettingCard from '@/components/SettingCard.vue'
+import SimpleDialog from '@/components/SimpleDialog.vue'
 import JavaActions from '@/components/JavaActions.vue'
 import { useService } from '@/composables'
+import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import { kInstance } from '@/composables/instance'
 import { kInstanceJava } from '@/composables/instanceJava'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
-import { BaseServiceKey, JavaRecord } from '@xmcl/runtime-api'
+import { BaseServiceKey, JavaRecord, LaunchServiceKey } from '@xmcl/runtime-api'
 import { resolvePinChoice, shouldClearPinOnRemove } from '@/util/javaPin'
 import { InstanceEditInjectionKey } from '../composables/instanceEdit'
 import { kJavaContext } from '../composables/java'
@@ -202,9 +260,75 @@ import SettingJavaMemory from './SettingJavaMemory.vue'
 import SettingJavaMemoryAssign from './SettingJavaMemoryAssign.vue'
 
 const { t } = useI18n()
+const { instance: activeInstance } = injection(kInstance)
+const { aotReason, aotPhase, aotNotice, setAot, requestAotTraining, requestAotStop } = injection(kInstanceLaunch)
 const { all: javas, remove: removeJava } = injection(kJavaContext)
 const { java: selectedJava, status: javaStatus } = injection(kInstanceJava)
 const { showItemInDirectory } = useService(BaseServiceKey)
+
+const { listAotCaches, clearAotCache } = useService(LaunchServiceKey)
+const cacheInfo = ref<Awaited<ReturnType<typeof listAotCaches>>>()
+const pendingAot = ref<boolean>()
+const cacheToRemove = ref<string>()
+const clearingCache = ref(false)
+const cacheBusy = computed(() => clearingCache.value || pendingAot.value !== undefined)
+const cacheError = ref(false)
+const cacheHint = computed(() => {
+  const info = cacheInfo.value
+  if (!info) return ''
+  return t('aotControls.clear') + ' · ' + (info.paths.length === 1 ? info.paths[0] : info.directory)
+})
+
+async function refreshCaches() {
+  const version = activeInstance.value.runtime.minecraft
+  if (!version) return
+  const result = await listAotCaches(version)
+  if (version === activeInstance.value.runtime.minecraft) cacheInfo.value = result
+  return result
+}
+
+watch([() => activeInstance.value.path, () => activeInstance.value.runtime.minecraft, aotPhase], async () => {
+  cacheToRemove.value = undefined
+  cacheInfo.value = undefined
+  cacheError.value = false
+  if (!aotPhase.value) await refreshCaches().catch(() => { cacheError.value = true })
+}, { immediate: true })
+
+async function toggleAot(enabled: boolean) {
+  if (cacheBusy.value) return
+  const instance = activeInstance.value
+  pendingAot.value = enabled
+  cacheError.value = false
+  try {
+    if (!enabled) return await setAot('off')
+    const info = await refreshCaches()
+    if (!info || instance.path !== activeInstance.value.path) return
+    // The launch middleware checks the exact fingerprint before use. Never
+    // replace an existing cache just because the switch was toggled.
+    if (info.paths.length) await setAot('use')
+    else requestAotTraining()
+  } catch {
+    cacheError.value = true
+  } finally {
+    pendingAot.value = undefined
+  }
+}
+
+async function removeCache() {
+  const path = cacheToRemove.value
+  cacheToRemove.value = undefined
+  if (!path || !cacheInfo.value?.paths.includes(path) || cacheBusy.value || aotPhase.value || aotReason.value === 'busy') return
+  clearingCache.value = true
+  cacheError.value = false
+  try {
+    await clearAotCache({ version: activeInstance.value.runtime.minecraft, path })
+    await refreshCaches()
+  } catch {
+    cacheError.value = true
+  } finally {
+    clearingCache.value = false
+  }
+}
 
 const pickerOpen = ref(false)
 

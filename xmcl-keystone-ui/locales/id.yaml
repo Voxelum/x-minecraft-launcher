@@ -3690,3 +3690,8 @@ versionCompatibility:
     upgradable: "Pembaruan Tersedia"
     incompatible: "Tidak Kompatibel"
     unknown: "Sumber Tidak Dikenal"
+aotControls:
+  clear: "Hapus cache AOT"
+  confirm: "Hapus cache ini? Instans lain mungkin juga menggunakannya."
+  train: "Jalankan Minecraft sekarang untuk melatih cache AOT?"
+  cancel: "Batalkan pelatihan dan buang hasil sesi ini?"

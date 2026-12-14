@@ -47,6 +47,19 @@
     <AppOmniDialog :agent-enabled="true" />
     <AppAddInstanceDialog />
     <AppGameExitDialog />
+    <SimpleDialog
+      v-if="aotDialog"
+      :model-value="true"
+      :width="480"
+      :title="aotDialog.title"
+      :confirm="aotDialog.confirm"
+      :confirm-icon="aotDialog.icon"
+      :color="aotDialog.color"
+      @update:model-value="aotPrompt = undefined"
+      @confirm="confirmAot"
+    >
+      {{ aotDialog.message }}
+    </SimpleDialog>
     <AppUnauthenticatedWarningDialog />
     <AppMultiplayerLoginDialog />
     <AppImageDialog />
@@ -99,6 +112,8 @@ import { useCommandPaletteHotkey } from '@/composables/commandPalette'
 import { kDialogModel, useRetainedDialogs } from '@/composables/dialog'
 import { useDefaultErrorHandler } from '@/composables/errorHandler'
 import { kInstance } from '@/composables/instance'
+import { kInstanceLaunch } from '@/composables/instanceLaunch'
+import SimpleDialog from '@/components/SimpleDialog.vue'
 import {
   kInstanceLaunchCoordinator,
   useInstanceLaunchCoordinator,
@@ -233,6 +248,27 @@ useFocusClipboardHandlers({
 const defaultColor = useInstanceGroupDefaultColor()
 
 const { path } = injection(kInstance)
+const { t } = useI18n()
+const { aotPrompt, confirmAot } = injection(kInstanceLaunch)
+const aotDialog = computed(() => {
+  switch (aotPrompt.value) {
+    case 'train':
+      return {
+        title: t('aot.enable'), message: t('aotControls.train'),
+        confirm: t('launch.launch'), icon: 'play_arrow', color: 'primary',
+      }
+    case 'cancel':
+      return {
+        title: t('aot.cancel'), message: t('aotControls.cancel'),
+        confirm: t('aot.cancel'), icon: 'stop', color: 'warning',
+      }
+    case 'force':
+      return {
+        title: t('launch.forceKill'), message: t('aot.force'),
+        confirm: t('launch.forceKill'), icon: 'stop_circle', color: 'error',
+      }
+  }
+})
 const isLessThan490px = useMediaQuery('(max-height: 570px)')
 provide(kInFocusMode, useInstanceFocusMode(path, isLessThan490px))
 

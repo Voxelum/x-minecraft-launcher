@@ -5,6 +5,7 @@ import {
   AuthlibInjectorServiceKey,
   BaseServiceKey,
   BedrockServiceKey,
+  InstanceServiceKey,
   JavaRecord,
   JavaServiceKey,
   LaunchOptions,
@@ -15,7 +16,7 @@ import {
   generateLaunchOptionsWithGlobal,
 } from '@xmcl/runtime-api'
 import useSWRV from 'swrv'
-import { InjectionKey, Ref } from 'vue'
+import { InjectionKey, Ref, reactive } from 'vue'
 import { useGlobalSettings, useSettingsState } from './setting'
 import { javaVendors } from './java'
 import { useDialog } from './dialog'
@@ -72,14 +73,16 @@ export function useInstanceLaunch(
   userProfile: Ref<UserProfile>,
   globalState: ReturnType<typeof useSettingsState>,
   mods: Ref<ModFile[]>,
+  allInstances?: Ref<readonly Instance[]>,
 ) {
   const { refreshUser } = useService(UserServiceKey)
+  const javaService = useService(JavaServiceKey)
   const {
     getJavaState, refreshLocalJava, removeJava, flushJavaUpdate,
     completeJavaReplacement, migrateJavaReferences,
-  } = useService(JavaServiceKey)
+  } = javaService
   const { getJavaRuntimes, install: installJava } = useService(VersionInstallServiceKey)
-  const { launch, kill, on, removeListener, getGameProcess, getGameProcesses } =
+  const { launch, warmAot, cancelAot, kill, on, removeListener, getGameProcess, getGameProcesses } =
     useService(LaunchServiceKey)
   const { launch: launchBedrock } = useService(BedrockServiceKey)
   const {
@@ -124,6 +127,137 @@ export function useInstanceLaunch(
   const launching = computed(() =>
     Object.values(allLaunchingStatus.value).some((v) => v.status.length > 0),
   )
+
+  const phases = reactive<Record<string, string>>({})
+  const notices = reactive<Record<string, string>>({})
+  const aotGeneration = ref(0)
+  if (allInstances) {
+    watch(() => {
+      const enabled = allInstances.value.filter(i => i.vanillaAot && !isBedrockInstance(i))
+      const current = enabled.find(i => i.path === instance.value.path)
+      const versions = [...new Set([...(current ? [current.runtime.minecraft] : []), ...enabled.map(i => i.runtime.minecraft)])]
+      return { versions, generation: aotGeneration.value }
+    }, ({ versions }, _, cleanup) => {
+      if (!versions.length) return
+      let stopped = false
+      const run = async () => {
+        await warmAot(versions).catch(() => {})
+        if (!stopped) timer = window.setTimeout(run, 60000)
+      }
+      let timer = window.setTimeout(run, 750)
+      cleanup(() => {
+        stopped = true
+        window.clearTimeout(timer)
+      })
+    }, { immediate: true, flush: 'post' })
+  }
+
+  const aotPhase = computed(() => phases[instance.value.path] || '')
+  const aotNotice = computed(() => notices[instance.value.path] || '')
+  const aotReason = computed(() => {
+    const inst = instance.value
+    if (isBedrockInstance(inst) || !inst.runtime.minecraft ||
+        Object.entries(inst.runtime).some(([key, value]) => key !== 'minecraft' && value)) return 'vanilla'
+    if (!/^(?:1\.21\.1$|2[6-9]\.)/.test(inst.runtime.minecraft)) return 'menuUnsupported'
+    if (userProfile.value.authority.includes('authserver.ely.by') &&
+        !(inst.disableElybyAuthlib ?? globalDisableElyByAuthlib.value)) return 'agent'
+    if (mods.value.some(m => m.enabled)) return 'mods'
+    if (/^(https?:|x:\/\/dev)/i.test(userProfile.value.authority) &&
+        !(inst.disableAuthlibInjector ?? globalDisableAuthlibInjector.value)) return 'agent'
+    const args = inst.vmOptions ?? (java.value?.vmOptions?.length ? java.value.vmOptions : globalVmOptions.value)
+    if (args.some(a => /-javaagent|-agentlib:|-agentpath:/i.test(a))) return 'agent'
+    const env = { ...globalEnv.value, ...inst.env }
+    if (env.JAVA_TOOL_OPTIONS || env.JDK_JAVA_OPTIONS || env._JAVA_OPTIONS || env.JDK_AOT_VM_OPTIONS) return 'conflict'
+    if (args.some(a => /-XX:[+-]?(AOT|Shared|Archive|UseShared)|-Xshare|^@/i.test(a)) ||
+        inst.prependCommand || globalPrependCommand.value) return 'conflict'
+    if (count.value || launching.value) return 'busy'
+    return ''
+  })
+  on('aot-status', ({ path, phase }) => {
+    if (phase === 'complete') aotGeneration.value++
+    if (phase === 'invalid') notices[path] = phase
+    else if (['checking', 'launching', 'loading', 'waiting', 'generating', 'hashing', 'cancelling', 'manual', 'stuck'].includes(phase)) {
+      phases[path] = phase
+    } else {
+      delete phases[path]
+      notices[path] = phase
+    }
+  })
+
+  async function java28(download: boolean) {
+    const record = (await getJavaState()).all.find(j => j.valid && j.majorVersion === 28 && !j.replacesJava)
+    if (record) {
+      const current = await javaService.resolveJava(record.path).catch(() => undefined)
+      if (current?.majorVersion === 28) return record
+    }
+    if (!download) return
+    for (const { uid: vendor } of [{ uid: 'org.openjdk.ea' }, ...javaVendors]) {
+      const builds = await getJavaRuntimes(vendor, 'java28').catch(() => [])
+      if (builds.length) return installJava({
+        type: 'java', vendor, version: 'java28', majorVersion: 28, runtimeUrl: builds[0].runtimeUrl,
+      })
+    }
+  }
+
+  const instanceService = useService(InstanceServiceKey)
+  const aotPrompt = ref<'train' | 'cancel' | 'force'>()
+  function requestAotTraining() {
+    if (!aotPhase.value && !aotReason.value) aotPrompt.value = 'train'
+  }
+
+  function requestAotStop() {
+    if (aotPhase.value) aotPrompt.value = aotPhase.value === 'stuck' ? 'force' : 'cancel'
+  }
+
+  // Never apply an old confirmation to a different instance or escalate a
+  // pending graceful cancellation to a forced exit.
+  watch([() => instance.value.path, () => instance.value.runtime.minecraft, aotPhase], () => {
+    aotPrompt.value = undefined
+  }, { flush: 'sync' })
+
+  async function confirmAot() {
+    const action = aotPrompt.value
+    aotPrompt.value = undefined
+    if (action === 'train') return setAot('train')
+    if (!action || !aotPhase.value || (action === 'force') !== (aotPhase.value === 'stuck')) return
+    await stopAot(action === 'force')
+  }
+
+  async function setAot(mode: 'off' | 'use' | 'train') {
+    const enabled = mode !== 'off'
+    const path = instance.value.path
+    if (phases[path] || (enabled && aotReason.value)) return
+    delete notices[path]
+    if (mode === 'train') phases[path] = 'checking'
+    try {
+      if (!!instance.value.vanillaAot !== enabled) {
+        await instanceService.editInstance({ instancePath: path, vanillaAot: enabled })
+      }
+      if (mode !== 'train' || instance.value.path !== path) return
+      if (phases[path] !== 'checking') return
+      const runtime = await java28(true)
+      if (!runtime) {
+        notices[path] = 'java'
+        return
+      }
+      if (instance.value.path !== path || phases[path] !== 'checking' || aotReason.value) return
+      await launchWithTracking('client', { vanillaAot: 'train', java: runtime.path, hideLauncher: false })
+    } catch {
+      notices[path] ||= 'failed'
+    } finally {
+      if (phases[path] === 'checking') delete phases[path]
+    }
+  }
+
+  async function stopAot(force = false) {
+    const path = instance.value.path
+    if (phases[path] === 'checking') {
+      abort()
+      delete phases[path]
+      notices[path] = 'cancelled'
+    }
+    await cancelAot({ path, force })
+  }
 
   function assignStatus(
     token: string,
@@ -342,6 +476,15 @@ export function useInstanceLaunch(
     action?: RendererActionScope,
     state?: LaunchStatusState,
   ) {
+    let selected: Pick<JavaRecord, 'path' | 'vmOptions' | 'prependCommand'> | undefined = java.value
+    if (!dry && side === 'client' && (instance.value.vanillaAot || overrides?.vanillaAot) &&
+        (!aotReason.value || aotReason.value === 'busy')) {
+      const runtime = await java28(false).catch(() => undefined)
+      if (runtime) {
+        selected = runtime
+        overrides = { ...overrides, java: runtime.path, vanillaAot: overrides?.vanillaAot ?? 'use' }
+      } else if (!overrides?.vanillaAot) notices[instancePath] = 'invalid'
+    }
     const ver = overrides?.version ?? (side === 'client' ? version.value : serverVersion.value)
     const token = getLaunchToken(userProfile, instancePath)
 
@@ -355,11 +498,11 @@ export function useInstanceLaunch(
         side,
         overrides,
         dry,
-        javaPath: java.value?.path,
+        javaPath: selected?.path,
         globalPrependCommand: globalPrependCommand.value,
         globalVmOptions: globalVmOptions.value,
-        globalJavaVmOptions: java.value?.vmOptions,
-        globalJavaPrependCommand: java.value?.prependCommand,
+        globalJavaVmOptions: selected?.vmOptions,
+        globalJavaPrependCommand: selected?.prependCommand,
         globalEnv: globalEnv.value,
         globalMcOptions: globalMcOptions.value,
         globalAssignMemory: globalAssignMemory.value,
@@ -1036,6 +1179,7 @@ export function useInstanceLaunch(
     parentAction?: RendererActionScope,
     funnelContext?: FunnelContext,
   ) {
+    const trainingPath = overrides?.vanillaAot === 'train' ? instance.value.path : undefined
     return runRendererAction(
       parentAction,
       'user_action.minecraft.launch',
@@ -1044,6 +1188,7 @@ export function useInstanceLaunch(
           action.context?.traceparent.split('-')[1] ??
           crypto.getRandomValues(new Uint32Array(1))[0].toString(16)
         const instancePath = instance.value.path
+        if (trainingPath && (instancePath !== trainingPath || phases[trainingPath] !== 'checking')) return
         const user = userProfile.value
         const token = getLaunchToken(user, instancePath)
         const state = beginLaunch(token)
@@ -1134,6 +1279,8 @@ export function useInstanceLaunch(
   }
 
   return {
+    aotReason, aotNotice, aotPhase, setAot, aotPrompt, requestAotTraining, requestAotStop, confirmAot,
+    dismissAot: () => { delete notices[instance.value.path] },
     launch: launchWithTracking,
     launchAs,
     kill: killGame,

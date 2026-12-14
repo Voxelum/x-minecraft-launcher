@@ -3734,3 +3734,8 @@ versionCompatibility:
     upgradable: "Dostępna aktualizacja"
     incompatible: "Niezgodny"
     unknown: "Nieznane źródło"
+aotControls:
+  clear: "Wyczyść pamięć podręczną AOT"
+  confirm: "Usunąć tę pamięć podręczną? Inne instancje mogą też jej używać."
+  train: "Uruchomić teraz grę, aby wytrenować pamięć podręczną AOT?"
+  cancel: "Anulować trening i odrzucić wyniki tej sesji?"

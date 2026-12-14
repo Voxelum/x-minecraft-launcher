@@ -176,6 +176,7 @@ export default defineComponent({
       user.userProfile,
       settings,
       instanceMods.mods,
+      instances.allInstances,
     )
 
     const modrinthAPI = useModrinthAuthenticatedAPI()

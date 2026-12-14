@@ -3690,3 +3690,8 @@ versionCompatibility:
     upgradable: "Có bản cập nhật"
     incompatible: "Không tương thích"
     unknown: "Nguồn không rõ"
+aotControls:
+  clear: "Xóa bộ nhớ đệm AOT"
+  confirm: "Xóa bộ nhớ đệm này? Các phiên bản khác cũng có thể đang dùng nó."
+  train: "Khởi chạy Minecraft ngay để huấn luyện bộ nhớ đệm AOT?"
+  cancel: "Hủy huấn luyện và bỏ kết quả của lần này?"

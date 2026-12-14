@@ -5,6 +5,7 @@ import { AUTHORITY_DEV } from '../util/authority'
 import { ServiceKey } from './Service'
 
 interface LaunchServiceEventMap {
+  'aot-status': { path: string; phase: string }
   'minecraft-window-ready': { pid: number; launchId: string }
   'minecraft-start': {
     pid: number
@@ -33,6 +34,7 @@ interface LaunchServiceEventMap {
 }
 
 export interface LaunchOptions {
+  vanillaAot?: 'train' | 'use'
   /**
    * The operation id for telemery
    */
@@ -172,6 +174,10 @@ export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap
    * Launch the current selected instance. This will return a boolean promise indicate whether launch is success.
    * @returns The process id. If the launch is failed, this will return undefined.
    */
+  listAotCaches(version: string): Promise<{ directory: string; paths: string[] }>
+  clearAotCache(options: { version: string; path: string }): Promise<void>
+  warmAot(versions: string[]): Promise<void>
+  cancelAot(options: { path: string; force?: boolean }): Promise<void>
   launch(options: LaunchOptions): Promise<number | undefined>
   /**
    * Kill the Minecraft process

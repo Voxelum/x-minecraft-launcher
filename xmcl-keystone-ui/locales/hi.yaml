@@ -3690,3 +3690,8 @@ versionCompatibility:
     upgradable: "अपडेट उपलब्ध"
     incompatible: "असंगत"
     unknown: "अज्ञात स्रोत"
+aotControls:
+  clear: "AOT कैश हटाएँ"
+  confirm: "यह कैश हटाएँ? अन्य इंस्टेंस भी इसका उपयोग कर सकते हैं।"
+  train: "AOT कैश प्रशिक्षण के लिए अभी गेम शुरू करें?"
+  cancel: "प्रशिक्षण रद्द करें और इस सत्र के नतीजे हटा दें?"

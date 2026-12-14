@@ -70,9 +70,32 @@ interface JavaRuntimeOption {
 
 const vendorNames: Record<string, string> = {
   'net.minecraft.java': 'mojang',
+  'org.openjdk.ea': 'openjdk',
   'com.azul.java': 'azul',
   'net.adoptium.java': 'eclipse',
   'com.ibm.java': 'ibm',
+}
+
+// Pinned OpenJDK 28 EA build 28, published SHA-256 values from jdk.java.net/28.
+// Reuse the normal verified, staged Java installation pipeline.
+function openJdk28() {
+  const checksums: Record<string, string> = {
+    'linux-arm64': 'ac20666c381e279e96f533339329624d7b342dd8ff78c3c8222a3572bb6982bc',
+    'linux-x64': 'f5a9ad11616217b0a5da48437b330a613c7cae7b263365fc48ae068feedd7133',
+    'mac-os-arm64': 'fe9ff7929aba8bfd5df7d90ef8c15fb685dd2f119de25d5c991182cfc81b9b1e',
+    'windows-x64': '7d7bac0f72727ded09039184d3947c6300d7f8a3cc2b03341d53cd91e9ca6700',
+  }
+  const runtimes: JavaRuntime[] = Object.entries(checksums).map(([runtimeOS, hash]) => {
+    const platform = runtimeOS.replace('mac-os', 'macos').replace('arm64', 'aarch64')
+    const ext = platform.startsWith('windows') ? 'zip' : 'tar.gz'
+    return {
+      name: 'openjdk-28-ea+28-' + platform, runtimeOS, vendor: 'openjdk',
+      packageType: 'jdk', downloadType: 'archive', version: { major: 28, minor: 0, security: 0, build: 28 },
+      url: 'https://download.java.net/java/early_access/jdk28/28/GPL/openjdk-28-ea+28_' + platform + '_bin.' + ext,
+      checksum: { type: 'sha256', hash },
+    }
+  })
+  return { metadata: { runtimes }, buffer: Buffer.from(JSON.stringify({ runtimes })) }
 }
 
 const prismMetatUrl = 'https://meta.prismlauncher.org/v1'
@@ -270,7 +293,9 @@ export async function listJavaRuntimeOptions(
   if (!expectedVendor) throw new Error(`Unsupported Java vendor: ${vendor}`)
 
   const manifestUrl = `${prismMetatUrl}/${vendor}/${encodeURIComponent(version)}.json`
-  const data = await fetchPrismMetadata(app, getPath, manifestUrl, force)
+  const data = vendor === 'org.openjdk.ea' && version === 'java28'
+    ? openJdk28()
+    : await fetchPrismMetadata(app, getPath, manifestUrl, force)
 
   if (metadataSha256) {
     if (!/^[a-f0-9]{64}$/i.test(metadataSha256)) throw new Error('Invalid Prism metadata checksum')
@@ -451,7 +476,9 @@ export async function installJavaRuntime(
   if (!expectedVendor) throw new Error(`Unsupported Java vendor: ${vendor}`)
 
   const manifestUrl = `${prismMetatUrl}/${vendor}/${encodeURIComponent(version)}.json`
-  const data = await fetchPrismMetadata(app, getPath, manifestUrl)
+  const data = vendor === 'org.openjdk.ea' && version === 'java28'
+    ? openJdk28()
+    : await fetchPrismMetadata(app, getPath, manifestUrl)
 
   if (metadataSha256) {
     if (!/^[a-f0-9]{64}$/i.test(metadataSha256)) throw new Error('Invalid Prism metadata checksum')

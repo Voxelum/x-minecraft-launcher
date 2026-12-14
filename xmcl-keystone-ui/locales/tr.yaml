@@ -3690,3 +3690,8 @@ versionCompatibility:
     upgradable: "Güncelleme Mevcut"
     incompatible: "Uyumsuz"
     unknown: "Bilinmeyen Kaynak"
+aotControls:
+  clear: "AOT önbelleğini temizle"
+  confirm: "Bu önbellek silinsin mi? Başka örnekler de kullanıyor olabilir."
+  train: "AOT önbelleğini eğitmek için Minecraft şimdi başlatılsın mı?"
+  cancel: "Eğitim iptal edilip bu oturumun sonuçları silinsin mi?"

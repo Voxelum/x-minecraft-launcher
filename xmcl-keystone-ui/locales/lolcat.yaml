@@ -3690,3 +3690,8 @@ versionCompatibility:
     upgradable: "Update Redy"
     incompatible: "No Werk"
     unknown: "Mystery Sauce"
+aotControls:
+  clear: "Clear AOT cache"
+  confirm: "Delete dis cache? Other kittehs may use it too."
+  train: "Start Minecraft nao to train da AOT cache?"
+  cancel: "Cancel trainin an toss dis run’s results?"

@@ -183,7 +183,13 @@ export const launchInstanceCommand = defineCommand({
     // Prefer the user-pinned Java only when it actually resolves. Otherwise
     // fall back to the auto-detected one — otherwise a stale pin (deleted /
     // moved JDK) would crash spawn with ENOENT instead of launching cleanly.
-    const java = (javaResult.java?.valid ? javaResult.java : undefined) || javaResult.auto.java
+    const aotJava = instance.vanillaAot && !input.dry && input.side !== 'server' && !input.modCount &&
+      /^(?:1\.21\.1$|2[6-9]\.)/.test(instance.runtime.minecraft) &&
+      !Object.entries(instance.runtime).some(([key, value]) => key !== 'minecraft' && value) &&
+      !/^(https?:|x:\/\/dev)/i.test(refreshedUser.authority)
+      ? javaState.all.find(j => j.valid && j.majorVersion === 28 && !j.replacesJava)
+      : undefined
+    const java = aotJava || (javaResult.java?.valid ? javaResult.java : undefined) || javaResult.auto.java
 
     // Build the side-specific overrides.
     const overrides = input.server
@@ -235,6 +241,7 @@ export const launchInstanceCommand = defineCommand({
 
     const pid = await ctx.call(LaunchServiceKey, 'launch', {
       ...launchOptions,
+      ...(aotJava ? { vanillaAot: 'use' as const } : {}),
       ...(input.side === 'server' && input.nogui !== undefined ? { nogui: input.nogui } : {}),
     })
     ctx.out.json({ ok: true, command: 'instance.launch', data: { pid } })

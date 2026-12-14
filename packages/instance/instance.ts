@@ -289,6 +289,7 @@ export const InstanceDataSchema = z.object({
     neoForged: '',
     labyMod: '',
   }),
+  vanillaAot: z.boolean().optional().catch(undefined),
   /** The java path on the disk */
   java: z
     .string()

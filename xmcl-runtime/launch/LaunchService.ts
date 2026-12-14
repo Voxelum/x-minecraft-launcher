@@ -1,3 +1,5 @@
+import { clearAotCache, listAotCaches, prepareCache, warmCache } from './AotCache'
+import { AotTraining } from './AotTraining'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
 import { MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
@@ -379,7 +381,88 @@ export class LaunchService extends AbstractService implements ILaunchService {
    * Launch the current selected instance. This will return a boolean promise indeicate whether launch is success.
    * @returns Does this launch request success?
    */
+  closeTrainingWindow?: (pid: number) => Promise<void>
+  private trainings = new Map<string, AotTraining>()
+  private starting = new Map<string, number>()
+
+  private clearingAot = false
+
+  async listAotCaches(version: string) {
+    return listAotCaches(this.getPath(), version)
+  }
+
+  async clearAotCache({ version, path }: { version: string; path: string }) {
+    if (this.clearingAot || this.starting.size || this.trainings.size ||
+        Object.values(this.processes).some(p => p.options.version === version)) throw Error('busy')
+    this.clearingAot = true
+    try {
+      await clearAotCache(this.getPath(), version, path)
+    } finally {
+      this.clearingAot = false
+    }
+  }
+
+  private warming?: Promise<void>
+  private pendingVersions = new Set<string>()
+
+  async warmAot(versions: string[]) {
+    this.pendingVersions = new Set(versions.filter(v => /^(?:1\.21\.1|2[6-9]\.[\w.-]+)$/.test(v)))
+    this.warming ??= this.warmVersions().finally(() => { this.warming = undefined })
+    return this.warming
+  }
+
+  private async warmVersions() {
+    while (this.pendingVersions.size) {
+      const id = this.pendingVersions.values().next().value!
+      this.pendingVersions.delete(id)
+      try {
+        const version = await this.versionService.resolveLocalVersion(id)
+        await warmCache(this.getPath(), version)
+      } catch {
+        // Missing versions and caches are handled by the normal launch path.
+      }
+    }
+  }
+
+  async cancelAot({ path, force }: { path: string; force?: boolean }) {
+    await this.trainings.get(path)?.cancel(force)
+  }
+
   async launch(options: LaunchOptions) {
+    if (options.side === 'server') return this.#startGame(options)
+    const path = options.gameDirectory
+    const notify = (phase: string) => this.emit('aot-status', { path, phase })
+    const train = options.vanillaAot === 'train'
+    if (this.trainings.has(path) || (train && (this.starting.has(path) ||
+        Object.values(this.processes).some(p => p.options.gameDirectory === path)))) {
+      throw Error('AOT instance busy')
+    }
+    this.starting.set(path, (this.starting.get(path) ?? 0) + 1)
+    const task = train ? new AotTraining(notify, () => this.trainings.delete(path), (child, force) => this.killClient(child, force), this.closeTrainingWindow) : undefined
+    if (task) {
+      this.trainings.set(path, task)
+      options = { ...options, server: undefined, world: undefined, hideLauncher: false }
+      notify('checking')
+    }
+    try {
+      const pid = await this.#startGame(options, task)
+      if (task && !task.child) await task.finish('failed')
+      return pid
+    } catch (e) {
+      if (task && !task.child) {
+        const message = e instanceof Error ? e.message : ''
+        const phase = ['cancelled', 'busy', 'agent', 'menuUnsupported', 'java'].includes(message) ? message : 'failed'
+        await task.finish((e as NodeJS.ErrnoException).code === 'ENOSPC' ? 'space' : phase)
+      }
+      throw e
+    } finally {
+      const n = (this.starting.get(path) ?? 1) - 1
+      if (n) this.starting.set(path, n)
+      else this.starting.delete(path)
+    }
+  }
+
+  async #startGame(options: LaunchOptions, task?: AotTraining) {
     await recoverRestore(this.app)
     // E2E hook: when XMCL_E2E_NO_LAUNCH is set, never spawn a real Java
     // process. Emit synthetic minecraft-start / window-ready events so the
@@ -488,6 +571,62 @@ export class LaunchService extends AbstractService implements ILaunchService {
           this.log('Launching a server')
         }
 
+        if (options.vanillaAot && context.elyByAuthlibReplaced) {
+          if (task) throw Error('agent')
+          options.vanillaAot = undefined
+        }
+        if (options.vanillaAot) {
+          // javaw does not reliably expose the diagnostic output needed for title
+          // screen detection and strict verification. Hide the console instead.
+          if (process.platform === 'win32' && op.extraExecOption) {
+            const consoleJava = join(dirname(op.javaPath), 'java.exe')
+            if (await this.#isValidAndExeucatable(consoleJava)) {
+              op.javaPath = consoleJava
+              op.extraExecOption.windowsHide = true
+            }
+          }
+          if (process.platform === 'linux' && !/utf-?8/i.test(process.env.LC_ALL || process.env.LANG || '')) {
+            const env = op.extraExecOption?.env
+            if (env) env.LC_ALL = 'en_US.UTF-8'
+          }
+          try {
+            if (this.clearingAot) throw Error('busy')
+            const cache = await prepareCache(this.getPath(), op, version, !!task)
+            if (task) {
+              const spawnClient = op.spawn
+              op.spawn = (command, args, options) => {
+                // Core performs asynchronous checks before creating the JVM.
+                task.check()
+                return spawnClient ? spawnClient(command, args, options) : spawn(command, args ?? [], options ?? {})
+              }
+              task.cache = cache
+              task.check()
+              this.emit('aot-status', { path: options.gameDirectory, phase: 'launching' })
+            }
+            // Mojang 1.21.1 mappings: TitleScreen.render(GuiGraphics,int,int,float).
+            const menuCommands = version.id === '1.21.1' ? [
+              '-XX:CompileCommand=PrintCompilation,fof::a(Lfhz;IIF)V',
+              '-XX:CompileCommand=CompileThresholdScaling,fof::a(Lfhz;IIF)V,0.01',
+            ] : [
+              '-XX:CompileCommand=PrintCompilation,net.minecraft.client.gui.screens.TitleScreen::extractRenderState',
+              '-XX:CompileCommand=CompileThresholdScaling,net.minecraft.client.gui.screens.TitleScreen::extractRenderState,0.01',
+              '-XX:CompileCommand=PrintCompilation,net.minecraft.client.gui.screens.TitleScreen::render',
+            ]
+            const trainingArgs = task ? ['-XX:AOTMode=record', ...menuCommands] : []
+            op.clientJar = cache.clientJar
+            // NVIDIA's threaded GL driver can stall 1.21.1 on synchronous glGenTextures.
+            // Limit the workaround to verified AOT playback and respect explicit overrides.
+            const env = op.extraExecOption?.env
+            if (!task && version.id === '1.21.1' && process.platform === 'linux' &&
+                env && env.__GL_THREADED_OPTIMIZATIONS === undefined && existsSync('/proc/driver/nvidia/version')) {
+              env.__GL_THREADED_OPTIMIZATIONS = '0'
+            }
+            op.extraJVMArgs = [...(op.extraJVMArgs ?? []), ...trainingArgs, cache.argument]
+          } catch (e) {
+            if (task) throw e
+            this.emit('aot-status', { path: options.gameDirectory, phase: 'invalid' })
+          }
+        }
         this.log('Launching client with these option...')
         this.log(JSON.stringify(op, (k, v) => (k === 'accessToken' ? '***' : v), 2))
         spawnProcess = async () => {
@@ -527,7 +666,9 @@ export class LaunchService extends AbstractService implements ILaunchService {
 
       const javaLockKey = javaRuntimeLockKey(this.app, launchOptions.javaPath, this.getPath('jre'))
       return await withJavaRuntimeLock(this.app, javaLockKey, async () => {
+        task?.check()
         const process = await spawnProcess()
+        task?.watch(process)
         if (typeof process.pid !== 'number') {
           const err = await Promise.race([
             setTimeout(1000),
@@ -742,15 +883,19 @@ export class LaunchService extends AbstractService implements ILaunchService {
     }
   }
 
+  private killClient(child: ChildProcess, force = false) {
+    if (force) this.#forceKill(child)
+    else child.kill()
+  }
+
   async kill(pid: number, force?: boolean) {
     const process = this.processes[pid]
+    if (process?.options.vanillaAot === 'train') {
+      return this.cancelAot({ path: process.options.gameDirectory, force })
+    }
     if (process) {
       if (process.side === 'client') {
-        if (force) {
-          this.#forceKill(process.process)
-        } else {
-          process.process.kill()
-        }
+        this.killClient(process.process, force)
       } else {
         if (process.ready && !force) {
           process.process.stdin?.write('/stop\n')
