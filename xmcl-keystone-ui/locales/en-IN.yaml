@@ -1106,6 +1106,8 @@ modFilter:
   clear: Clear Filter
   dependenciesInstallOnly: Only show missed dependencies mods
   disabledOnly: Only show disabled mods
+  lockedLabel: Locked
+  lockedOnly: Only show mods with a locked version
   hasUpdateOnly: Only show mods with updates
   incompatibleOnly: Only show incompatible or missing dependencies missing mods
   unusedOnly: Only show unused libraries mods

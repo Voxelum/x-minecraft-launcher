@@ -989,6 +989,8 @@ modFilter:
   clear: クリアフィルター
   dependenciesInstallOnly: 見逃された依存関係のMODのみを表示します
   disabledOnly: 障害のあるMODのみを表示します
+  lockedLabel: 固定済み
+  lockedOnly: バージョンを固定したMODのみを表示
   hasUpdateOnly: ショーのみに更新modがあります
   incompatibleOnly: 互換性のないmodのみを表示します
   unusedOnly: 未使用のライブラリMODのみを表示します

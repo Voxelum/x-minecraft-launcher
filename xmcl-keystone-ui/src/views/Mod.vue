@@ -19,6 +19,7 @@
       <MarketListHeader
         v-model:dense="denseView"
         :label="t('mod.mods', { count: items.length })"
+        :compact-badges-width="isLocalView && showLockedBadge ? 560 : undefined"
         :total="!isLocalView ? totalAvailable : undefined"
       >
         <template v-if="isLocalView" #badges="{ compact }">
@@ -42,6 +43,16 @@
               "
             >
               {{ disabledCount }} {{ t('shared.disable') }}
+            </v-chip>
+            <v-chip
+              v-if="showLockedBadge"
+              size="x-small"
+              :color="localFilter === 'lockedOnly' ? 'primary' : 'surface-variant'"
+              variant="tonal"
+              class="font-medium cursor-pointer"
+              @click="onUpdateLocalFilter(localFilter === 'lockedOnly' ? undefined : 'lockedOnly')"
+            >
+              {{ lockedModCount }} {{ t('modFilter.lockedLabel') }}
             </v-chip>
             <v-chip
               v-if="updateCount > 0"
@@ -76,6 +87,7 @@
             <div class="flex flex-col gap-0.5 text-xs">
               <div>{{ t('mod.enabled', { count: enabledCount }) }}</div>
               <div v-if="disabledCount > 0">{{ disabledCount }} {{ t('shared.disable') }}</div>
+              <div v-if="showLockedBadge">{{ lockedModCount }} {{ t('modFilter.lockedLabel') }}</div>
               <div v-if="updateCount > 0">{{ updateCount }} {{ t('shared.checkUpgrade') }}</div>
             </div>
           </v-tooltip>
@@ -194,7 +206,7 @@
                 :title="t('mod.ungroupAll')"
                 @click="ungroupAll"
               />
-              <template v-if="disabledCount > 0 || updateCount > 0">
+              <template v-if="disabledCount > 0 || showLockedBadge || updateCount > 0">
                 <v-divider class="my-1" />
                 <v-list-item
                   v-if="disabledCount > 0"
@@ -202,6 +214,13 @@
                   :active="localFilter === 'disabledOnly'"
                   :title="`${disabledCount} ${t('shared.disable')}`"
                   @click="onUpdateLocalFilter(localFilter === 'disabledOnly' ? undefined : 'disabledOnly')"
+                />
+                <v-list-item
+                  v-if="showLockedBadge"
+                  prepend-icon="lock"
+                  :active="localFilter === 'lockedOnly'"
+                  :title="`${lockedModCount} ${t('modFilter.lockedLabel')}`"
+                  @click="onUpdateLocalFilter(localFilter === 'lockedOnly' ? undefined : 'lockedOnly')"
                 />
                 <v-list-item
                   v-if="updateCount > 0"
@@ -656,6 +675,7 @@ import { injection } from '@/util/inject'
 import { clientModrinthV2 } from '@/util/clients'
 import { ModFile, getModDependents, isModFile } from '@/util/mod'
 import { flattenVisibleModGroups, isProjectInModGroup } from '@/util/modGroupFilter'
+import { isModProjectLocked } from '@/util/modLockFilter'
 import { ModVendorFilter, matchesModVendorFilter } from '@/util/modVendorFilter'
 import { ProjectEntry, ProjectFile } from '@/util/search'
 import { InstanceModsServiceKey, normalizeModFileName } from '@xmcl/runtime-api'
@@ -781,6 +801,12 @@ const filterItems = computed(() => {
       label: t('shared.disable'),
       disabled: false,
       value: 'disabledOnly',
+    },
+    {
+      icon: 'lock',
+      text: t('modFilter.lockedOnly'),
+      label: t('modFilter.lockedLabel'),
+      value: 'lockedOnly',
     },
     {
       icon: 'info',
@@ -1058,6 +1084,7 @@ const groupedItems = computed(() => {
 
   const matchesLocalFilter = (item: ProjectEntry<ModFile>) => {
     if (localFilter.value === 'disabledOnly' && !item.disabled) return false
+    if (localFilter.value === 'lockedOnly' && !isModProjectLocked(item, isModLocked)) return false
     if (localFilter.value === 'incompatibleOnly' && !isIncompatible(item)) return false
     if (localFilter.value === 'hasUpdateOnly' && !plans.value[item.id]) return false
     const installed = item.installed[0]
@@ -1148,6 +1175,9 @@ const updateErrorMessage = computed(() => {
 
 const enabledCount = computed(() => mods.value.filter((m) => m.enabled).length)
 const disabledCount = computed(() => mods.value.filter((m) => !m.enabled).length)
+// Unlike the bulk-update skipped count, this includes disabled mods.
+const lockedModCount = computed(() => mods.value.filter(isModLocked).length)
+const showLockedBadge = computed(() => lockedModCount.value > 0 || localFilter.value === 'lockedOnly')
 const updateCount = computed(() => Object.keys(plans.value).length)
 
 const defaultSource = injection(kInstanceDefaultSource)

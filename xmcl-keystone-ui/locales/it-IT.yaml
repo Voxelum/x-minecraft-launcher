@@ -1001,6 +1001,8 @@ modFilter:
   clear: Filtro chiaro
   dependenciesInstallOnly: Mostra solo mod di dipendenze mancate
   disabledOnly: Mostra solo le mod disabilitate
+  lockedLabel: Bloccate
+  lockedOnly: Mostra solo le mod con la versione bloccata
   hasUpdateOnly: Solo lo spettacolo ha mod di aggiornamento
   incompatibleOnly: Mostra solo mod incompatibili
   unusedOnly: Mostra solo mod biblioteche inutilizzate

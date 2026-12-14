@@ -1106,6 +1106,8 @@ modFilter:
   clear: Bersihkan Filter
   dependenciesInstallOnly: Hanya tunjukkan mod yang kehilangan dependensi
   disabledOnly: Hanya tunjukkan mod yang dinonaktifkan
+  lockedLabel: Terkunci
+  lockedOnly: Hanya tampilkan mod yang versinya dikunci
   hasUpdateOnly: Hanya tunjukkan mod dengan pembaruan
   incompatibleOnly: Hanya tunjukkan mod yang tidak kompatibel atau kehilangan dependensi
   unusedOnly: Hanya tunjukkan mod pustaka yang tidak digunakan

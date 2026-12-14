@@ -1050,6 +1050,8 @@ modFilter:
   clear: Przezroczysty filtr
   dependenciesInstallOnly: Pokaż tylko pominięte mody
   disabledOnly: Pokaż tylko niepełnosprawne mody
+  lockedLabel: Zablokowane
+  lockedOnly: Pokaż tylko mody z zablokowaną wersją
   hasUpdateOnly: Tylko show ma mody aktualizacji
   incompatibleOnly: Pokaż tylko niezgodne mody
   unusedOnly: Pokaż tylko niewykorzystane mody bibliotek
