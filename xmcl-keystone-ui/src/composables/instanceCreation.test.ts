@@ -264,4 +264,34 @@ describe('useInstanceCreation', () => {
     expect(services.installInstanceFiles).not.toHaveBeenCalled()
     expect(services.createInstance).toHaveBeenCalledWith(expect.objectContaining({ name: '1.20.1' }))
   })
+
+  test('creates a local-modpack upstream UUID even when crypto.randomUUID is unavailable', async () => {
+    const realGetRandomValues = globalThis.crypto.getRandomValues.bind(globalThis.crypto)
+    vi.stubGlobal('crypto', { getRandomValues: realGetRandomValues })
+
+    const form = createForm()
+    await form.update({ name: 'Local Pack' }, Promise.resolve(files))
+    await expect(form.create()).resolves.toBe('C:\\instances\\pack')
+
+    expect(services.createInstance).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: 'Local Pack',
+        upstream: expect.objectContaining({
+          type: 'local-modpack',
+          name: 'Local Pack',
+          id: expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/),
+        }),
+      }),
+    )
+    expect(services.installInstanceFiles).toHaveBeenCalledWith(
+      expect.objectContaining({
+        path: 'C:\\instances\\pack',
+        files,
+        upstream: expect.objectContaining({
+          type: 'local-modpack',
+          name: 'Local Pack',
+        }),
+      }),
+    )
+  })
 })
