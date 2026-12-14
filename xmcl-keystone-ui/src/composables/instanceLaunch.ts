@@ -65,6 +65,15 @@ export async function resolveLaunchId(
   return eventLaunchId || (await getGameProcess(pid))?.launchId
 }
 
+// A saved preference can outlive a switch from vanilla to a mod loader.
+// Ineligible packs must not warm the vanilla cache in the background either.
+function aotRuntimeReason(inst: Instance) {
+  if (isBedrockInstance(inst) || !inst.runtime.minecraft ||
+      Object.entries(inst.runtime).some(([key, value]) => key !== 'minecraft' && value)) return 'vanilla'
+  if (!/^(?:1\.21\.1$|2[6-9]\.)/.test(inst.runtime.minecraft)) return 'menuUnsupported'
+  return ''
+}
+
 export function useInstanceLaunch(
   instance: Ref<Instance>,
   version: Ref<string | undefined>,
@@ -133,7 +142,8 @@ export function useInstanceLaunch(
   const aotGeneration = ref(0)
   if (allInstances) {
     watch(() => {
-      const enabled = allInstances.value.filter(i => i.vanillaAot && !isBedrockInstance(i))
+      const enabled = allInstances.value.filter(i => i.vanillaAot && !aotRuntimeReason(i) &&
+        (i.path !== instance.value.path || !mods.value.some(m => m.enabled)))
       const current = enabled.find(i => i.path === instance.value.path)
       const versions = [...new Set([...(current ? [current.runtime.minecraft] : []), ...enabled.map(i => i.runtime.minecraft)])]
       return { versions, generation: aotGeneration.value }
@@ -156,9 +166,8 @@ export function useInstanceLaunch(
   const aotNotice = computed(() => notices[instance.value.path] || '')
   const aotReason = computed(() => {
     const inst = instance.value
-    if (isBedrockInstance(inst) || !inst.runtime.minecraft ||
-        Object.entries(inst.runtime).some(([key, value]) => key !== 'minecraft' && value)) return 'vanilla'
-    if (!/^(?:1\.21\.1$|2[6-9]\.)/.test(inst.runtime.minecraft)) return 'menuUnsupported'
+    const reason = aotRuntimeReason(inst)
+    if (reason) return reason
     if (userProfile.value.authority.includes('authserver.ely.by') &&
         !(inst.disableElybyAuthlib ?? globalDisableElyByAuthlib.value)) return 'agent'
     if (mods.value.some(m => m.enabled)) return 'mods'
