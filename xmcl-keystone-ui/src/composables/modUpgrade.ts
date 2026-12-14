@@ -1,6 +1,6 @@
 import { basename } from '@/util/basename'
 import { clientCurseforgeV1, clientModrinthV2 } from '@/util/clients'
-import { getCurseforgeModLoaderTypeFromRuntime } from '@/util/curseforge'
+import { getCurseforgeModLoaderTypeFromRuntime, getModLoaderTypesForFile } from '@/util/curseforge'
 import { injection } from '@/util/inject'
 import { ModFile } from '@/util/mod'
 import { getModrinthModLoaders, getModrinthVersionKey } from '@/util/modrinth'
@@ -59,6 +59,23 @@ export type UpgradePlan = {
 }
 
 export { selectModsWithoutUpgrade }
+
+// Provider IDs identify builds, not their order. Only a compatibility replacement
+// (e.g. moving to another Minecraft version) may go backwards in publication time.
+function newestUpgrade<T extends { id: string | number }>(
+  candidates: T[], current: T, needsReplacement: boolean, published: (item: T) => string,
+) {
+  let newest: T | undefined
+  let newestTime = needsReplacement ? -Infinity : Date.parse(published(current))
+  for (const candidate of candidates) {
+    const time = Date.parse(published(candidate))
+    if (candidate.id !== current.id && time > newestTime) {
+      newest = candidate
+      newestTime = time
+    }
+  }
+  return newest
+}
 
 export const kModUpgrade: InjectionKey<ReturnType<typeof useModUpgrade>> = Symbol('kModUpgrade')
 
@@ -153,111 +170,103 @@ export function useModUpgrade(
 
   async function checkCurseforgeUpgrade(mods: ModFile[], runtime: RuntimeVersions, skipVersion: boolean, releaseOnly: boolean, result: Record<string, UpgradePlan>) {
     const fileIds = mods.map(m => m.curseforge?.fileId).filter(notNullish)
-    if (skipVersion) {
-      const minecraft = runtime.minecraft
-      const files = await clientCurseforgeV1.getFiles(fileIds)
-      const shouldIgnored = new Set<number>()
-      for (const f of files) {
-        if (!f.gameVersions.includes(minecraft)) {
-          shouldIgnored.add(f.id)
-        }
-      }
-      mods = mods.filter(m => !shouldIgnored.has(m.curseforge!.projectId))
+    if (!fileIds.length) return
+    const installed = await clientCurseforgeV1.getFiles(fileIds).catch(() => [] as File[])
+    const byFileId = new Map(installed.map(file => [file.id, file]))
+    const gameVersion = runtime.minecraft
+    const modLoaderType = destinationPrefix === 'mods' ? getCurseforgeModLoaderTypeFromRuntime(runtime) : FileModLoaderType.Any
+
+    function matchesLoader(file: File) {
+      const loaders = getModLoaderTypesForFile(file)
+      return modLoaderType === FileModLoaderType.Any || !loaders.size || loaders.has(modLoaderType)
     }
 
     // batch 8 curseforge requests each time
     const batch = 8
     for (let i = 0; i < mods.length; i += batch) {
       await Promise.allSettled(mods.slice(i, i + batch).map(async (mod) => {
-        const gameVersion = runtime.minecraft
-        const modLoaderType = destinationPrefix === 'mods' ? getCurseforgeModLoaderTypeFromRuntime(runtime) : FileModLoaderType.Any
-        // this is a curseforge project and installed
-        const files = await swrvGet(`/curseforge/${mod.curseforge!.projectId}/files?gameVersion=${gameVersion}&modLoaderType=${modLoaderType}&index=0`, () => clientCurseforgeV1.getModFiles({
-          modId: mod.curseforge!.projectId!,
+        const { projectId, fileId } = mod.curseforge!
+        const installedFile = byFileId.get(fileId)
+        if (skipVersion && installedFile && !installedFile.gameVersions.includes(gameVersion)) return
+        const files = await swrvGet(`/curseforge/${projectId}/files?gameVersion=${gameVersion}&modLoaderType=${modLoaderType}&index=0`, () => clientCurseforgeV1.getModFiles({
+          modId: projectId,
           gameVersion,
           modLoaderType,
         }), cache, dedupingInterval)
-        // releaseType: 1 = release, 2 = beta, 3 = alpha
-        const candidates = releaseOnly ? files.data.filter(f => f.releaseType === 1) : files.data
-        if (candidates.length > 0) {
-          const file = markRaw(candidates[0])
-          const current = mod
-          if (file.id !== current.curseforge?.fileId) {
-            // Key by modrinthId when available so it matches the item.id used by
-            // modSearch (which also prefers modrinthId over curseforgeId).
-            const planKey = mod.modrinth?.projectId ?? mod.curseforge!.projectId.toString()
-            if (!result[planKey]) {
-              result[planKey] = {
-                file,
-                mod,
-                updating: false,
-                filePath: basename(current.path),
-              }
-            }
-          }
+        // The installed build may be a beta or outside the first page.
+        const current = installedFile ?? files.data.find(f => f.id === fileId && f.gameVersions.includes(gameVersion))
+        if (!current || current.modId !== projectId) return
+        const needsReplacement = !current.gameVersions.includes(gameVersion) || !matchesLoader(current)
+        const candidates = files.data.filter(f => f.modId === projectId && f.gameVersions.includes(gameVersion)
+          && matchesLoader(f) && (!releaseOnly || f.releaseType === 1))
+        const file = newestUpgrade(candidates, current, needsReplacement, f => f.fileDate)
+        if (!file) return
+        // Match modSearch's preferred identity for dual-provider files.
+        const planKey = mod.modrinth?.projectId ?? projectId.toString()
+        result[planKey] ??= {
+          file: markRaw(file),
+          mod,
+          updating: false,
+          filePath: basename(mod.path),
         }
       }))
     }
   }
 
   async function checkModrinthUpgrade(modrinthTarget: ModFile[], runtimes: RuntimeVersions, skipVersion: boolean, releaseOnly: boolean, result: Record<string, UpgradePlan>) {
-    if (modrinthTarget.length === 0) {
-      return modrinthTarget
-    }
-
-    let hashes = modrinthTarget.map(m => m.hash)
-    if (skipVersion) {
-      const minecraft = runtimes.minecraft
-      const vers = await clientModrinthV2.getProjectVersionsByHash(hashes)
-      const shouldIgnored = new Set<string>()
-      for (const v of Object.values(vers)) {
-        if (!v.game_versions.includes(minecraft)) {
-          shouldIgnored.add(v.project_id)
-        }
-      }
-      modrinthTarget = modrinthTarget.filter(m => !shouldIgnored.has(m.modrinth!.projectId))
-      hashes = modrinthTarget.map(m => m.hash)
-    }
-
-    if (hashes.length === 0) {
-      return modrinthTarget
-    }
-
+    if (!modrinthTarget.length) return
+    const hashes = modrinthTarget.map(m => m.hash).filter(Boolean)
     const loaders = destinationPrefix === 'mods' ? getModrinthModLoaders(runtimes) : undefined
     const gameVersions = [runtimes.minecraft]
-    const modrinthByProjectId = new Map(modrinthTarget.map(m => [m.modrinth!.projectId, m]))
-    const updates = await clientModrinthV2.getLatestVersionsFromHashes(hashes, {
-      algorithm: 'sha1',
-      gameVersions,
-      loaders,
+    const updates: Record<string, ProjectVersion> = hashes.length
+      ? await clientModrinthV2.getLatestVersionsFromHashes(hashes, { algorithm: 'sha1', gameVersions, loaders })
+      : {}
+    const targets = modrinthTarget.filter(m => {
+      const latest = updates[m.hash]
+      return !latest || latest.id !== m.modrinth!.versionId || (releaseOnly && latest.version_type !== 'release')
     })
-    // Modrinth's update endpoint returns the single latest version regardless of
-    // its release channel. When releaseOnly is set, fall back to the project's
-    // version list to pick the latest stable (version_type === 'release') version.
-    const resolveReleaseVersion = async (mod: ModFile, candidate: ProjectVersion): Promise<ProjectVersion | undefined> => {
-      if (!releaseOnly || candidate.version_type === 'release') {
-        return candidate
-      }
-      const versions = await swrvGet(getModrinthVersionKey(mod.modrinth!.projectId, undefined, loaders, gameVersions),
-        () => clientModrinthV2.getProjectVersions(mod.modrinth!.projectId, { loaders, gameVersions }), cache, dedupingInterval)
-      return versions.find(v => v.version_type === 'release')
+    const pendingHashes = targets.map(m => m.hash).filter(Boolean)
+    const installed: Record<string, ProjectVersion> = pendingHashes.length
+      ? await clientModrinthV2.getProjectVersionsByHash(pendingHashes).catch(() => ({}))
+      : {}
+
+    function matchesRuntime(version: ProjectVersion) {
+      return version.game_versions.includes(runtimes.minecraft)
+        && (!loaders?.length || !version.loaders.length || version.loaders.some(loader => loaders.includes(loader)))
     }
-    await Promise.allSettled(Object.values(updates).map(async (version) => {
-      const mod = modrinthByProjectId.get(version.project_id)
-      if (!mod) return
-      const resolved = await resolveReleaseVersion(mod, version)
-      if (resolved && resolved.id !== mod.modrinth?.versionId) {
-        // this is the new version
-        result[mod.modrinth!.projectId] = {
-          version: markRaw(resolved),
+
+    // The bulk response is keyed by installed hash and can omit entries. Bound
+    // project lookups for those gaps and for the stable-only fallback.
+    const batch = 8
+    for (let i = 0; i < targets.length; i += batch) {
+      await Promise.allSettled(targets.slice(i, i + batch).map(async (mod) => {
+        const { projectId, versionId } = mod.modrinth!
+        const latest = updates[mod.hash]
+        let current: ProjectVersion | undefined = installed[mod.hash]
+        if (current && (current.project_id !== projectId || current.id !== versionId)) return
+        if (skipVersion && current && !current.game_versions.includes(runtimes.minecraft)) return
+        const eligible = (v: ProjectVersion) => v.project_id === projectId && matchesRuntime(v)
+          && (!releaseOnly || v.version_type === 'release')
+        let candidates: ProjectVersion[]
+        if (current && latest && eligible(latest)) {
+          candidates = [latest]
+        } else {
+          const versions = await swrvGet(getModrinthVersionKey(projectId, undefined, loaders, gameVersions),
+            () => clientModrinthV2.getProjectVersions(projectId, { loaders, gameVersions }), cache, dedupingInterval)
+          current ??= versions.find(v => v.id === versionId && v.project_id === projectId && matchesRuntime(v))
+          if (!current) return
+          candidates = versions.filter(eligible)
+        }
+        const version = newestUpgrade(candidates, current, !matchesRuntime(current), v => v.date_published)
+        if (!version) return
+        result[projectId] = {
+          version: markRaw(version),
           mod,
           updating: false,
           filePath: basename(mod.path),
         }
-      }
-    }))
-
-    return modrinthTarget
+      }))
+    }
   }
 
   function select(mods: Set<ModFile>, isValid: (mod: ModFile) => boolean) {
