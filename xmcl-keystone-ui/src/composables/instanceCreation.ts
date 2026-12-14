@@ -23,6 +23,7 @@ import { useNotifier } from './notifier'
 import { CreateInstanceOptions, Instance, InstanceData, InstanceFile } from '@xmcl/instance'
 import { withRendererAction } from '@/rendererAction'
 import { getErrorMessage } from '@/util/error'
+import { generateUUID } from '@/util/uuid'
 
 export type InstanceCreation = ReturnType<typeof useInstanceCreation>
 
@@ -324,7 +325,7 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
               : pendingFiles.length > 0
                 ? {
                     type: 'local-modpack' as const,
-                    id: crypto.randomUUID(),
+                    id: generateUUID(),
                     name,
                   }
                 : undefined
