@@ -173,26 +173,44 @@ export function useInstanceLaunch(
     if (count.value || launching.value) return 'busy'
     return ''
   })
-  on('aot-status', ({ path, phase }) => {
-    if (phase === 'complete') aotGeneration.value++
+  // The same path can be retried before a cancelled Java probe has settled.
+  // Use object identity, not the displayed phase, to distinguish attempts.
+  const attempts = new Map<string, { minecraft: string; enableOnSuccess: boolean; started: boolean }>()
+  on('aot-status', async ({ path, phase }) => {
+    if (phase === 'complete') {
+      aotGeneration.value++
+      const attempt = attempts.get(path)
+      const target = instance.value.path === path ? instance.value : allInstances?.value.find(i => i.path === path)
+      if (attempt?.enableOnSuccess && target?.runtime.minecraft === attempt.minecraft) {
+        try {
+          await instanceService.editInstance({ instancePath: path, vanillaAot: true })
+        } catch {
+          phase = 'failed'
+        }
+      }
+    }
     if (phase === 'invalid') notices[path] = phase
     else if (['checking', 'launching', 'loading', 'waiting', 'generating', 'hashing', 'cancelling', 'manual', 'stuck'].includes(phase)) {
+      const attempt = attempts.get(path)
+      if (attempt) attempt.started = true
       phases[path] = phase
     } else {
+      attempts.delete(path)
       delete phases[path]
       notices[path] = phase
     }
   })
 
-  async function java28(download: boolean) {
-    const record = (await getJavaState()).all.find(j => j.valid && j.majorVersion === 28 && !j.replacesJava)
-    if (record) {
+  async function java28(canDownload?: () => boolean) {
+    for (const record of (await getJavaState()).all) {
+      if (!record.valid || record.majorVersion !== 28 || record.replacesJava) continue
       const current = await javaService.resolveJava(record.path).catch(() => undefined)
       if (current?.majorVersion === 28) return record
     }
-    if (!download) return
+    if (!canDownload?.()) return
     for (const { uid: vendor } of [{ uid: 'org.openjdk.ea' }, ...javaVendors]) {
       const builds = await getJavaRuntimes(vendor, 'java28').catch(() => [])
+      if (!canDownload()) return
       if (builds.length) return installJava({
         type: 'java', vendor, version: 'java28', majorVersion: 28, runtimeUrl: builds[0].runtimeUrl,
       })
@@ -205,13 +223,14 @@ export function useInstanceLaunch(
     if (!aotPhase.value && !aotReason.value) aotPrompt.value = 'train'
   }
 
+  const stopAction = computed(() => !aotPhase.value ? undefined : aotPhase.value === 'stuck' ? 'force' : 'cancel')
   function requestAotStop() {
-    if (aotPhase.value) aotPrompt.value = aotPhase.value === 'stuck' ? 'force' : 'cancel'
+    if (stopAction.value) aotPrompt.value = stopAction.value
   }
 
-  // Never apply an old confirmation to a different instance or escalate a
-  // pending graceful cancellation to a forced exit.
-  watch([() => instance.value.path, () => instance.value.runtime.minecraft, aotPhase], () => {
+  // Keep the confirmation open across ordinary progress updates, but never
+  // apply it to a different instance or escalate a cancellation to a forced exit.
+  watch([() => instance.value.path, () => instance.value.runtime.minecraft, stopAction], () => {
     aotPrompt.value = undefined
   }, { flush: 'sync' })
 
@@ -228,33 +247,43 @@ export function useInstanceLaunch(
     const path = instance.value.path
     if (phases[path] || (enabled && aotReason.value)) return
     delete notices[path]
-    if (mode === 'train') phases[path] = 'checking'
-    try {
+    if (mode !== 'train') {
       if (!!instance.value.vanillaAot !== enabled) {
         await instanceService.editInstance({ instancePath: path, vanillaAot: enabled })
       }
-      if (mode !== 'train' || instance.value.path !== path) return
-      if (phases[path] !== 'checking') return
-      const runtime = await java28(true)
+      return
+    }
+    const attempt = { minecraft: instance.value.runtime.minecraft, enableOnSuccess: !instance.value.vanillaAot, started: false }
+    attempts.set(path, attempt)
+    phases[path] = 'checking'
+    try {
+      const isCurrent = () => attempts.get(path) === attempt && instance.value.path === path &&
+        instance.value.runtime.minecraft === attempt.minecraft && !aotReason.value
+      const runtime = await java28(isCurrent)
+      if (!isCurrent()) return
       if (!runtime) {
         notices[path] = 'java'
         return
       }
-      if (instance.value.path !== path || phases[path] !== 'checking' || aotReason.value) return
       await launchWithTracking('client', { vanillaAot: 'train', java: runtime.path, hideLauncher: false })
     } catch {
-      notices[path] ||= 'failed'
+      if (attempts.get(path) === attempt) notices[path] ||= 'failed'
     } finally {
-      if (phases[path] === 'checking') delete phases[path]
+      if (attempts.get(path) === attempt && !attempt.started) {
+        attempts.delete(path)
+        delete phases[path]
+      }
     }
   }
 
   async function stopAot(force = false) {
     const path = instance.value.path
-    if (phases[path] === 'checking') {
+    if (phases[path] === 'checking' && !attempts.get(path)?.started) {
+      attempts.delete(path)
       abort()
       delete phases[path]
       notices[path] = 'cancelled'
+      return
     }
     await cancelAot({ path, force })
   }
@@ -477,13 +506,21 @@ export function useInstanceLaunch(
     state?: LaunchStatusState,
   ) {
     let selected: Pick<JavaRecord, 'path' | 'vmOptions' | 'prependCommand'> | undefined = java.value
+    let aotJava: typeof selected
     if (!dry && side === 'client' && (instance.value.vanillaAot || overrides?.vanillaAot) &&
         (!aotReason.value || aotReason.value === 'busy')) {
-      const runtime = await java28(false).catch(() => undefined)
-      if (runtime) {
+      const minecraft = instance.value.runtime.minecraft
+      const localVersion = version.value
+      const runtime = await java28().catch(() => undefined)
+      if (instance.value.path !== instancePath || instance.value.runtime.minecraft !== minecraft || version.value !== localVersion) {
+        if (state) state.aborted = true
+        throw new LaunchStageCancelled()
+      }
+      if (overrides?.vanillaAot === 'train') {
+        if (!runtime || runtime.path !== overrides.java) throw Error('java')
         selected = runtime
-        overrides = { ...overrides, java: runtime.path, vanillaAot: overrides?.vanillaAot ?? 'use' }
-      } else if (!overrides?.vanillaAot) notices[instancePath] = 'invalid'
+      } else if (runtime) aotJava = runtime
+      else notices[instancePath] = 'invalid'
     }
     const ver = overrides?.version ?? (side === 'client' ? version.value : serverVersion.value)
     const token = getLaunchToken(userProfile, instancePath)
@@ -499,6 +536,7 @@ export function useInstanceLaunch(
         overrides,
         dry,
         javaPath: selected?.path,
+        aotJava,
         globalPrependCommand: globalPrependCommand.value,
         globalVmOptions: globalVmOptions.value,
         globalJavaVmOptions: selected?.vmOptions,

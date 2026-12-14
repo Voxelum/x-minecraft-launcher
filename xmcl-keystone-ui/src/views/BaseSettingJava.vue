@@ -3,7 +3,7 @@
     <div class="flex items-center gap-2">
       <v-switch
         class="flex-1 min-w-0"
-        :model-value="pendingAot ?? !!activeInstance.vanillaAot"
+        :model-value="pendingAot ?? (!!aotPhase || !!activeInstance.vanillaAot)"
         :label="t('aot.enable')"
         :disabled="cacheBusy || !!aotPhase || (!!aotReason && !activeInstance.vanillaAot)"
         hide-details
@@ -321,8 +321,12 @@ async function removeCache() {
   clearingCache.value = true
   cacheError.value = false
   try {
-    await clearAotCache({ version: activeInstance.value.runtime.minecraft, path })
-    await refreshCaches()
+    const instancePath = activeInstance.value.path
+    const version = activeInstance.value.runtime.minecraft
+    await clearAotCache({ version, path })
+    const remaining = await refreshCaches()
+    if (remaining?.paths.length === 0 && activeInstance.value.path === instancePath &&
+        activeInstance.value.runtime.minecraft === version) await setAot('off')
   } catch {
     cacheError.value = true
   } finally {

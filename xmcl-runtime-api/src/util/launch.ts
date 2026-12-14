@@ -18,6 +18,7 @@ export interface GenerateLaunchOptions {
   overrides?: Partial<LaunchOptions>
   dry?: boolean
   javaPath?: string
+  aotJava?: { path: string; vmOptions?: string[]; prependCommand?: string }
   globalPrependCommand?: string
   globalVmOptions?: string[]
   globalJavaPrependCommand?: string
@@ -56,6 +57,7 @@ export async function generateLaunchOptionsWithGlobal(
     overrides,
     dry,
     javaPath: _javaPath,
+    aotJava,
     globalPrependCommand,
     globalVmOptions,
     globalJavaPrependCommand,
@@ -94,14 +96,9 @@ export async function generateLaunchOptionsWithGlobal(
   const authority = tryParseUrl(userProfile.authority)
 
   const disableAuthlibInjector = inst.disableAuthlibInjector ?? globalDisableAuthlibInjector
-  if (
-    !disableAuthlibInjector &&
-    authority &&
-    (authority.protocol === 'http:' ||
-      authority?.protocol === 'https:' ||
-      userProfile.authority === AUTHORITY_DEV) &&
-    !dry
-  ) {
+  const usesInjector = !disableAuthlibInjector && authority &&
+    (authority.protocol === 'http:' || authority.protocol === 'https:' || userProfile.authority === AUTHORITY_DEV)
+  if (usesInjector && !dry) {
     try {
       yggdrasilAgent = {
         jar: await track(token, getOrInstallAuthlibInjector, 'preparing-authlib', operationId),
@@ -178,6 +175,20 @@ export async function generateLaunchOptionsWithGlobal(
     // predates quick play.
     world: inst.world ?? undefined,
     ...overrides,
+  }
+  // UI and CLI must agree on playback eligibility, including offline accounts
+  // with the injector explicitly disabled. Java 28 is only a candidate here.
+  if (aotJava && inst.vanillaAot && !dry && side === 'client' && !options.vanillaAot &&
+      !usesInjector && !options.yggdrasilAgent && (!userProfile.authority.includes('authserver.ely.by') || disableElyByAuthlib) &&
+      !options.prependCommand && !(inst.prependCommand ?? aotJava.prependCommand) &&
+      /^(?:1\.21\.1$|2[6-9]\.)/.test(inst.runtime.minecraft) &&
+      !Object.entries(inst.runtime).some(([key, value]) => key !== 'minecraft' && value)) {
+    const profileArgs = aotJava.vmOptions?.filter(Boolean)
+    options.vanillaAot = 'use'
+    options.aotJava = {
+      path: aotJava.path,
+      vmOptions: inst.vmOptions ?? (profileArgs?.length ? profileArgs : globalVmOptions?.filter(Boolean) ?? []),
+    }
   }
   return options
 }

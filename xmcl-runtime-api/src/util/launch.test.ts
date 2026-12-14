@@ -24,6 +24,27 @@ const baseOptions = {
   track: async <T>(_token: string, operation: () => Promise<T>) => operation(),
 }
 
+describe('AOT playback selection', () => {
+  const profile = { path: '/java28', vmOptions: ['-Dprofile=aot'] }
+  const options = { ...baseOptions, globalJavaVmOptions: ['-Dprofile=default'], aotJava: profile }
+  const user = { authority: 'x://dev' } as UserProfile
+  const vanilla = createInstance({ vanillaAot: true, disableAuthlibInjector: true, runtime: { minecraft: '1.21.1' } as Instance['runtime'] })
+
+  test('keeps the fallback profile intact and permits offline playback without an agent', async () => {
+    const result = await generateLaunchOptionsWithGlobal(vanilla, user, '1.21.1', options)
+    expect(result).toMatchObject({ java: baseOptions.javaPath, vmOptions: ['-Dprofile=default'], vanillaAot: 'use', aotJava: profile })
+  })
+
+  test('does not select playback for an injector, dry run, mod loader or server', async () => {
+    for (const result of await Promise.all([
+      generateLaunchOptionsWithGlobal({ ...vanilla, disableAuthlibInjector: false }, user, '1.21.1', options),
+      generateLaunchOptionsWithGlobal(vanilla, user, '1.21.1', { ...options, dry: true }),
+      generateLaunchOptionsWithGlobal({ ...vanilla, runtime: { ...vanilla.runtime, forge: '52' } }, user, '1.21.1', options),
+      generateLaunchOptionsWithGlobal(vanilla, user, '1.21.1', { ...options, side: 'server' }),
+    ])) expect(result.vanillaAot).toBeUndefined()
+  })
+})
+
 describe('generateLaunchOptionsWithGlobal Java options', () => {
   test('falls back to global options when neither instance nor Java profile specifies them', async () => {
     const options = await generateLaunchOptionsWithGlobal(

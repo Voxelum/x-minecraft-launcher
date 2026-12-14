@@ -6,6 +6,8 @@ import { LaunchService } from './LaunchService'
 
 const h = vi.hoisted(() => ({
   launchServer: vi.fn(),
+  launch: vi.fn(),
+  prepareCache: vi.fn(),
   historyBegin: vi.fn(),
   historyComplete: vi.fn(),
   historyMarkReady: vi.fn(),
@@ -13,9 +15,11 @@ const h = vi.hoisted(() => ({
 }))
 vi.mock('@xmcl/core', async (importOriginal) => ({
   ...await importOriginal<typeof import('@xmcl/core')>(),
+  launch: h.launch,
   launchServer: h.launchServer,
   createMinecraftProcessWatcher: () => (h.watcher = new EventEmitter()),
 }))
+vi.mock('./AotCache', () => ({ prepareCache: h.prepareCache }))
 vi.mock('create-desktop-shortcuts/src/windows.vbs', () => ({ default: '' }))
 vi.mock('~/app', () => ({
   Inject: () => () => {},
@@ -96,14 +100,32 @@ describe('Java lock during launch', () => {
   function setup(encoder: unknown = {}) {
     const app = { mutex: undefined as unknown, platform: { os: 'linux' } }
     app.mutex = new MutexManager(app as never)
-    const versionService = { resolveServerVersion: vi.fn() }
-    const service = new LaunchService(app as never, (() => '/data') as never, {} as never, encoder as never, versionService as never)
+    const versionService = { resolveServerVersion: vi.fn(), resolveLocalVersion: vi.fn() }
+    const service = new LaunchService(app as never, (() => '/data') as never, { get: vi.fn().mockResolvedValue(undefined) } as never, encoder as never, versionService as never)
     vi.spyOn(service, 'generateServerOptions').mockResolvedValue({ javaPath: '/jre/actual/bin/java' } as never)
     return { app, service, versionService }
   }
   function child(pid: number) {
     return Object.assign(new EventEmitter(), { pid, unref: vi.fn() })
   }
+
+  it.each([true, false])('only substitutes the AOT Java profile on a cache hit (hit: %s)', async (hit) => {
+    const { service, versionService } = setup()
+    versionService.resolveLocalVersion.mockResolvedValue({ id: '1.21.1', minecraftVersion: '1.21.1', inheritances: ['1.21.1'] })
+    h.launch.mockResolvedValue(child(41))
+    if (hit) h.prepareCache.mockResolvedValueOnce({ clientJar: '/cache/client.jar', argument: '-XX:AOTCache=/cache/app.aot' })
+    else h.prepareCache.mockRejectedValueOnce(Error('invalid'))
+    await service.launch({
+      side: 'client', gameDirectory: '/game', version: '1.21.1', java: '/jdk21/bin/java', vmOptions: ['-Dprofile=normal'],
+      vanillaAot: 'use', aotJava: { path: '/jdk28/bin/java', vmOptions: ['-Dprofile=aot'] },
+      user: { authority: 'x://dev', profiles: {}, selectedProfile: '' },
+    } as never)
+    expect(h.prepareCache.mock.calls[0][1].javaPath).toBe('/jdk28/bin/java')
+    const launched = h.launch.mock.calls[0][0]
+    expect(launched.javaPath).toBe(hit ? '/jdk28/bin/java' : '/jdk21/bin/java')
+    expect(launched.extraJVMArgs).toEqual(hit ? ['-Dprofile=aot', '-XX:AOTCache=/cache/app.aot'] : ['-Dprofile=normal'])
+    expect(launched.clientJar).toBe(hit ? '/cache/client.jar' : undefined)
+  })
 
   it('lets unrelated launches finish while version preparation is slow', async () => {
     const { service, versionService } = setup()

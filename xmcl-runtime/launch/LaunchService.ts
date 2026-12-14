@@ -576,22 +576,36 @@ export class LaunchService extends AbstractService implements ILaunchService {
           options.vanillaAot = undefined
         }
         if (options.vanillaAot) {
+          // Probe a separate candidate. A missing or obsolete cache must not
+          // silently change the JVM, arguments or environment of a normal launch.
+          const candidate = {
+            ...op,
+            extraExecOption: { ...op.extraExecOption, env: { ...op.extraExecOption?.env } },
+          }
+          if (!task && options.aotJava) {
+            candidate.javaPath = options.aotJava.path
+            candidate.extraJVMArgs = options.aotJava.vmOptions.filter(Boolean)
+          }
           // javaw does not reliably expose the diagnostic output needed for title
           // screen detection and strict verification. Hide the console instead.
-          if (process.platform === 'win32' && op.extraExecOption) {
-            const consoleJava = join(dirname(op.javaPath), 'java.exe')
+          if (process.platform === 'win32') {
+            const consoleJava = join(dirname(candidate.javaPath), 'java.exe')
             if (await this.#isValidAndExeucatable(consoleJava)) {
-              op.javaPath = consoleJava
-              op.extraExecOption.windowsHide = true
+              candidate.javaPath = consoleJava
+              candidate.extraExecOption.windowsHide = true
             }
           }
           if (process.platform === 'linux' && !/utf-?8/i.test(process.env.LC_ALL || process.env.LANG || '')) {
-            const env = op.extraExecOption?.env
-            if (env) env.LC_ALL = 'en_US.UTF-8'
+            candidate.extraExecOption.env.LC_ALL = 'en_US.UTF-8'
           }
           try {
             if (this.clearingAot) throw Error('busy')
-            const cache = await prepareCache(this.getPath(), op, version, !!task)
+            if (JSON.stringify(op.extraJVMArgs ?? []) !== JSON.stringify(options.vmOptions?.filter(Boolean) ?? [])) {
+              throw Error('unsupported') // Never discard arguments added by launch middleware.
+            }
+            const cache = await prepareCache(this.getPath(), candidate, version, !!task)
+            Object.assign(op, candidate)
+            if (!task) options = { ...options, java: op.javaPath, vmOptions: op.extraJVMArgs }
             if (task) {
               const spawnClient = op.spawn
               op.spawn = (command, args, options) => {
@@ -624,6 +638,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
             op.extraJVMArgs = [...(op.extraJVMArgs ?? []), ...trainingArgs, cache.argument]
           } catch (e) {
             if (task) throw e
+            options = { ...options, vanillaAot: undefined, aotJava: undefined }
             this.emit('aot-status', { path: options.gameDirectory, phase: 'invalid' })
           }
         }

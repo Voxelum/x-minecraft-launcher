@@ -35,6 +35,8 @@ interface LaunchServiceEventMap {
 
 export interface LaunchOptions {
   vanillaAot?: 'train' | 'use'
+  /** Optional playback profile. Keep the normal Java settings intact until the cache matches. */
+  aotJava?: { path: string; vmOptions: string[] }
   /**
    * The operation id for telemery
    */
