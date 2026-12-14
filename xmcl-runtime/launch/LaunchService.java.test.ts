@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { EventEmitter } from 'events'
 import MutexManager from '../app/MutexManager'
-import { withJavaRuntimeLock } from '../java/javaRuntimeLock'
+import { javaRuntimeLockKey, withJavaRuntimeLock } from '../java/javaRuntimeLock'
 import { LaunchService } from './LaunchService'
 
 const h = vi.hoisted(() => ({
@@ -102,8 +102,11 @@ describe('Java lock during launch', () => {
     app.mutex = new MutexManager(app as never)
     const versionService = { resolveServerVersion: vi.fn(), resolveLocalVersion: vi.fn() }
     const service = new LaunchService(app as never, (() => '/data') as never, { get: vi.fn().mockResolvedValue(undefined) } as never, encoder as never, versionService as never)
-    vi.spyOn(service, 'generateServerOptions').mockResolvedValue({ javaPath: '/jre/actual/bin/java' } as never)
-    return { app, service, versionService }
+    const javaPath = '/jre/actual/bin/java'
+    vi.spyOn(service, 'generateServerOptions').mockResolvedValue({ javaPath } as never)
+    // Match LaunchService's resolved key, including drive and separators on Windows.
+    const actualLockKey = javaRuntimeLockKey(app as never, javaPath, '/data')
+    return { app, service, versionService, actualLockKey }
   }
   function child(pid: number) {
     return Object.assign(new EventEmitter(), { pid, unref: vi.fn() })
@@ -143,14 +146,14 @@ describe('Java lock during launch', () => {
   })
 
   it('registers the actual middleware-selected Java before releasing the spawn lock', async () => {
-    const { app, service, versionService } = setup()
+    const { app, service, versionService, actualLockKey } = setup()
     versionService.resolveServerVersion.mockResolvedValue({ id: 'v', minecraftVersion: '1' })
     let release!: (process: ReturnType<typeof child>) => void
     h.launchServer.mockReturnValue(new Promise(resolve => { release = resolve }))
     const launch = service.launch({ java: '/jre/old/bin/java', side: 'server', version: 'v', gameDirectory: '/game' } as never)
     await vi.waitFor(() => expect(h.launchServer).toHaveBeenCalled())
     let tracked = false
-    const removal = withJavaRuntimeLock(app as never, '/jre/actual/bin/java', async () => {
+    const removal = withJavaRuntimeLock(app as never, actualLockKey, async () => {
       tracked = (await service.getGameProcesses()).some(game => game.options.java === '/jre/actual/bin/java')
     })
     await Promise.resolve()
@@ -161,14 +164,14 @@ describe('Java lock during launch', () => {
   })
 
   it('does not hold the spawn lock while launch history is being written', async () => {
-    const { app, service, versionService } = setup()
+    const { app, service, versionService, actualLockKey } = setup()
     versionService.resolveServerVersion.mockResolvedValue({ id: 'v', minecraftVersion: '1' })
     h.launchServer.mockResolvedValue(child(44))
     let finish!: () => void
     h.historyBegin.mockReturnValue(new Promise<void>(resolve => { finish = resolve }))
     const options = { java: '/jre/old/bin/java', side: 'server', version: 'v', gameDirectory: '/game' } as never
     await expect(service.launch(options)).resolves.toBe(44)
-    await expect(withJavaRuntimeLock(app as never, '/jre/actual/bin/java', async () => 'available')).resolves.toBe('available')
+    await expect(withJavaRuntimeLock(app as never, actualLockKey, async () => 'available')).resolves.toBe('available')
     finish()
   })
 
