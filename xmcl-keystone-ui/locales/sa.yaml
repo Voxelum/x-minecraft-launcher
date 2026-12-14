@@ -1106,6 +1106,8 @@ modFilter:
   clear: शोधकम् मार्जयतु
   dependenciesInstallOnly: केवलम् अनुपस्थिताधीनतायुक्तान् मोड्स दर्शयतु
   disabledOnly: केवलम् निष्क्रिय मोड्स दर्शयतु
+  lockedLabel: बद्धाः
+  lockedOnly: केवलं बद्धसंस्करणयुक्तान् मोड्स् दर्शयतु
   hasUpdateOnly: केवलम् नवीकरणयुक्तान् मोड्स दर्शयतु
   incompatibleOnly: केवलम् असुसङ्गतान् मोड्स दर्शयतु
   unusedOnly: केवलम् अप्रयुक्तान् ग्रन्थालयान् दर्शयतु

@@ -349,7 +349,7 @@ export function useModsSearch(path: Ref<string>, runtime: Ref<InstanceData['runt
     loadMoreCurseforge()
   }
 
-  const localFilter = ref('' as '' | 'disabledOnly' | 'incompatibleOnly' | 'hasUpdateOnly' | 'unusedOnly' | 'dependenciesInstallOnly' | 'forgeOnly' | 'fabricOnly' | 'quiltOnly' | 'neoforgeOnly')
+  const localFilter = ref('' as '' | 'disabledOnly' | 'lockedOnly' | 'incompatibleOnly' | 'hasUpdateOnly' | 'unusedOnly' | 'dependenciesInstallOnly' | 'forgeOnly' | 'fabricOnly' | 'quiltOnly' | 'neoforgeOnly')
   const vendorFilter = ref<ModVendorFilter>('')
   const sortBy = useLocalStorage<'' | 'alpha_asc' | 'alpha_desc' | 'time_asc' | 'time_desc'>('modSort', '', { writeDefaults: false })
   const denseView = useLocalStorage('mod-dense-view', false, { writeDefaults: false })

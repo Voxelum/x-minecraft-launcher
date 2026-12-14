@@ -1106,6 +1106,8 @@ modFilter:
   clear: फ़िल्टर साफ़ करें
   dependenciesInstallOnly: केवल छूटे हुए निर्भरता वाले मॉड दिखाएं
   disabledOnly: केवल अक्षम मॉड दिखाएं
+  lockedLabel: लॉक किए गए
+  lockedOnly: सिर्फ़ वे मॉड दिखाएँ जिनका संस्करण लॉक है
   hasUpdateOnly: केवल अपडेट वाले मॉड दिखाएं
   incompatibleOnly: केवल असंगत या गायब निर्भरता वाले मॉड दिखाएं
   unusedOnly: केवल अप्रयुक्त लाइब्रेरी मॉड दिखाएं
