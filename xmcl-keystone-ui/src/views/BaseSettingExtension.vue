@@ -19,11 +19,99 @@
       </Transition>
     </div>
     <div class="flex-grow mr-2" />
-    <transition name="fade-transition" mode="out-in">
+    <Teleport
+      v-if="hasContextualAction"
+      defer
+      to="#modrinth-header-primary-action-slot"
+      :disabled="!modrinthLayout"
+    >
+      <transition name="fade-transition" mode="out-in">
+        <div
+          v-if="targetQuery === 'modpack'"
+          key="modpack-export-action"
+          class="flex items-center justify-end overflow-hidden"
+        >
+          <v-btn
+            id="modpack-export-button"
+            rounded="pill"
+            color="primary"
+            :loading="exporting || loading"
+            @click="exportModpack"
+            size="large"
+          >
+            <span
+              v-if="isGamepadActive"
+              class="gp-btn__key gp-btn__key--primary mr-2"
+              style="transform: scale(0.85); vertical-align: middle;"
+            >{{ buttonX }}</span>
+            <v-icon v-else start> build </v-icon>
+            {{ t('modpack.export') }}
+          </v-btn>
+        </div>
+        <div
+          v-else-if="targetQuery === 'server' && !isBedrock"
+          key="server-launch-action"
+          class="flex items-center justify-end gap-2 overflow-hidden"
+        >
+          <v-btn
+            v-if="serverLaunch.target.value === 'together' && serverLaunch.secondaryAction.value"
+            color="success"
+            rounded="pill"
+            variant="flat"
+            size="large"
+            :prepend-icon="serverLaunch.secondaryAction.value.icon"
+            data-testid="server-tab-join"
+            :loading="serverLaunch.secondaryAction.value.loading"
+            :disabled="serverLaunch.secondaryAction.value.disabled"
+            @click="serverLaunch.runSecondaryAction()"
+          >
+            {{ serverLaunch.secondaryAction.value.label }}
+          </v-btn>
+          <v-btn
+            :color="serverLaunch.running.value ? 'error' : 'primary'"
+            rounded="pill"
+            variant="flat"
+            size="large"
+            :prepend-icon="isGamepadActive ? undefined : (serverLaunch.running.value ? 'stop' : 'play_arrow')"
+            data-testid="server-tab-launch"
+            :loading="serverLaunch.loading.value"
+            :disabled="(serverLaunch.target.value === 'remote' || serverLaunch.target.value === 'together') && !serverLaunch.canLaunch.value"
+            @click="serverLaunch.running.value ? serverLaunch.killServer() : serverLaunch.launchServer()"
+          >
+            <span
+              v-if="isGamepadActive"
+              class="gp-btn__key gp-btn__key--primary mr-2"
+              style="transform: scale(0.85); vertical-align: middle;"
+            >{{ buttonX }}</span>
+            {{ serverLaunch.primaryLabel.value || (serverLaunch.running.value ? t('server.stop') : t('server.launch')) }}
+          </v-btn>
+        </div>
+        <div
+          v-else-if="targetQuery === 'modrinth-project'"
+          key="modrinth-project-save-action"
+          class="flex items-center justify-end overflow-hidden"
+        >
+          <v-btn
+            color="primary"
+            rounded="pill"
+            variant="flat"
+            size="large"
+            prepend-icon="save"
+            data-testid="modrinth-project-page-save"
+            :disabled="!projectEditorAction.state.available || !projectEditorAction.state.dirty"
+            :loading="projectEditorAction.state.saving"
+            @click="projectEditorAction.requestSave"
+          >
+            {{ t('modified.save') }}
+          </v-btn>
+        </div>
+      </transition>
+    </Teleport>
+    <transition v-else name="fade-transition" mode="out-in">
       <div
+        v-if="!targetQuery && !modrinthLayout"
         key="launch-button-group"
         class="flex items-center justify-end overflow-visible"
-        v-if="!targetQuery"
       >
         <HomeLaunchButtonStatus v-if="!isNarrow" :active="active" />
         <HomeLaunchButton
@@ -32,82 +120,6 @@
           @mouseenter="active = true"
           @mouseleave="active = false"
         />
-      </div>
-      <div
-        v-else-if="targetQuery === 'modpack'"
-        class="flex items-center justify-end overflow-hidden"
-      >
-        <v-btn
-          id="modpack-export-button"
-          rounded="pill"
-          color="primary"
-          :loading="exporting || loading"
-          @click="exportModpack"
-          size="large"
-        >
-          <span
-            v-if="isGamepadActive"
-            class="gp-btn__key gp-btn__key--primary mr-2"
-            style="transform: scale(0.85); vertical-align: middle;"
-          >{{ buttonX }}</span>
-          <v-icon v-else start> build </v-icon>
-          {{ t('modpack.export') }}
-        </v-btn>
-      </div>
-      <div
-        v-else-if="targetQuery === 'server' && !isBedrock"
-        class="flex items-center justify-end gap-2 overflow-hidden"
-      >
-        <v-btn
-          v-if="serverLaunch.target.value === 'together' && serverLaunch.secondaryAction.value"
-          color="success"
-          rounded="pill"
-          variant="flat"
-          size="large"
-          :prepend-icon="serverLaunch.secondaryAction.value.icon"
-          data-testid="server-tab-join"
-          :loading="serverLaunch.secondaryAction.value.loading"
-          :disabled="serverLaunch.secondaryAction.value.disabled"
-          @click="serverLaunch.runSecondaryAction()"
-        >
-          {{ serverLaunch.secondaryAction.value.label }}
-        </v-btn>
-        <v-btn
-          :color="serverLaunch.running.value ? 'error' : 'primary'"
-          rounded="pill"
-          variant="flat"
-          size="large"
-          :prepend-icon="isGamepadActive ? undefined : (serverLaunch.running.value ? 'stop' : 'play_arrow')"
-          data-testid="server-tab-launch"
-          :loading="serverLaunch.loading.value"
-          :disabled="(serverLaunch.target.value === 'remote' || serverLaunch.target.value === 'together') && !serverLaunch.canLaunch.value"
-          @click="serverLaunch.running.value ? serverLaunch.killServer() : serverLaunch.launchServer()"
-        >
-          <span
-            v-if="isGamepadActive"
-            class="gp-btn__key gp-btn__key--primary mr-2"
-            style="transform: scale(0.85); vertical-align: middle;"
-          >{{ buttonX }}</span>
-          {{ serverLaunch.primaryLabel.value || (serverLaunch.running.value ? t('server.stop') : t('server.launch')) }}
-        </v-btn>
-      </div>
-      <div
-        v-else-if="targetQuery === 'modrinth-project'"
-        class="flex items-center justify-end overflow-hidden"
-      >
-        <v-btn
-          color="primary"
-          rounded="pill"
-          variant="flat"
-          size="large"
-          prepend-icon="save"
-          data-testid="modrinth-project-page-save"
-          :disabled="!projectEditorAction.state.available || !projectEditorAction.state.dirty"
-          :loading="projectEditorAction.state.saving"
-          @click="projectEditorAction.requestSave"
-        >
-          {{ t('modified.save') }}
-        </v-btn>
       </div>
     </transition>
   </div>
@@ -133,6 +145,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { useInstanceModpackMetadata } from '@/composables/instanceModpackMetadata'
 import { useModrinthProjectEditorAction } from '@/composables/modrinthProjectEditor'
 import { useLatestBoundModrinthProject } from '@/composables/modrinthProjectBinding'
+import { useModrinthInstanceLayout } from '@/composables/uiLayout'
 import { basename } from '@/util/basename'
 
 import { isBedrockInstance } from '@xmcl/instance'
@@ -140,6 +153,7 @@ import { isBedrockInstance } from '@xmcl/instance'
 const { instance, runtime: version } = injection(kInstance)
 const { versionHeader } = injection(kInstanceVersion)
 const isBedrock = computed(() => isBedrockInstance(instance.value))
+const modrinthLayout = useModrinthInstanceLayout()
 
 const active = ref(false)
 const { t } = useI18n()
@@ -158,6 +172,11 @@ const activeTab = computed<BaseSettingTab>(() => {
   const target = targetQuery.value
   return target === 'general' ? '' : (target || '') as BaseSettingTab
 })
+const hasContextualAction = computed(() =>
+  targetQuery.value === 'modpack' ||
+  (targetQuery.value === 'server' && !isBedrock.value) ||
+  targetQuery.value === 'modrinth-project',
+)
 const collapseExtension = computed(() => isNarrow.value && targetQuery.value === 'appearance')
 
 const { exportModpack, exporting, loading } = injection(kModpackExport)

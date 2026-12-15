@@ -30,12 +30,19 @@
         </div>
       </div>
       <div class="flex shrink-0 items-center gap-3">
-        <HomeLaunchButtonStatus :active="active" />
-        <HomeLaunchButton
-          compact
-          @mouseenter="active = true"
-          @mouseleave="active = false"
+        <div
+          v-show="hasContextualPrimaryAction"
+          id="modrinth-header-primary-action-slot"
+          class="flex items-center justify-end"
         />
+        <template v-if="!hasContextualPrimaryAction">
+          <HomeLaunchButtonStatus :active="active" />
+          <HomeLaunchButton
+            compact
+            @mouseenter="active = true"
+            @mouseleave="active = false"
+          />
+        </template>
       </div>
     </div>
 
@@ -81,7 +88,7 @@
       </div>
     </nav>
     <router-view
-      v-if="showRouteSlots"
+      v-if="showRouteExtensions"
       v-slot="{ Component }"
       name="extensions"
     >
@@ -96,6 +103,7 @@ import { useExtensionItemsGamePlay, useExtensionItemsVersion } from '@/composabl
 import { kInstance } from '@/composables/instance'
 import { kInstanceVersion } from '@/composables/instanceVersion'
 import { injection } from '@/util/inject'
+import { isBedrockInstance } from '@xmcl/instance'
 import HomeLaunchButton from './HomeLaunchButton.vue'
 import HomeLaunchButtonStatus from './HomeLaunchButtonStatus.vue'
 
@@ -103,6 +111,7 @@ defineProps<{ scrolled?: boolean }>()
 
 const { instance, name, runtime: version } = injection(kInstance)
 const { versionHeader } = injection(kInstanceVersion)
+const isBedrock = computed(() => isBedrockInstance(instance.value))
 const { t } = useI18n()
 const route = useRoute()
 
@@ -127,6 +136,13 @@ function isActive(to: string) {
 
 // Overview and settings pages already show version/launch info in the banner.
 const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWith('/base-setting'))
+const isBaseSettingRoute = computed(() => route.path.startsWith('/base-setting'))
+const showRouteExtensions = computed(() => showRouteSlots.value || isBaseSettingRoute.value)
+const hasContextualPrimaryAction = computed(() => {
+  if (!isBaseSettingRoute.value) return false
+  const target = route.query.target
+  return target === 'modpack' || (target === 'server' && !isBedrock.value) || target === 'modrinth-project'
+})
 </script>
 
 <style scoped>

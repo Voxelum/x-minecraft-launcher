@@ -1134,6 +1134,8 @@ modFilter:
   clear: 清除过滤器
   dependenciesInstallOnly: 仅显示遗漏的依赖项mods
   disabledOnly: 仅显示禁用的mod
+  lockedLabel: 已锁定
+  lockedOnly: 仅显示已锁定版本的模组
   hasUpdateOnly: 只有Show具有更新的mods
   incompatibleOnly: 仅显示不兼容或缺少依赖的 Mods
   unusedOnly: 仅显示未使用的库mods

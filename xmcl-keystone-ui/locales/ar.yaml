@@ -982,6 +982,8 @@ modFilter:
   clear: مسح التصفية
   dependenciesInstallOnly: إظهار تعديلات التبعيات المفقودة فقط
   disabledOnly: إظهار التعديلات المعطلة فقط
+  lockedLabel: إصدار مثبّت
+  lockedOnly: إظهار التعديلات ذات الإصدار المثبّت فقط
   hasUpdateOnly: عرض التعديلات مع التحديثات فقط
   incompatibleOnly: إظهار فقط التبعيات غير المتوافقة أو المفقودة التي تفتقد التعديلات
   unusedOnly: إظهار تعديلات المكتبات غير المستخدمة فقط

@@ -136,6 +136,7 @@ import { kModUpgrade } from '@/composables/modUpgrade'
 import { useModItemContextMenuItems } from '@/composables/modContextMenu'
 import { injection } from '@/util/inject'
 import { ModFile } from '@/util/mod'
+import { isModProjectLocked } from '@/util/modLockFilter'
 import { ProjectEntry } from '@/util/search'
 import { InstanceModsServiceKey } from '@xmcl/runtime-api'
 import ModLabels from './ModLabels.vue'
@@ -172,10 +173,7 @@ const { uninstall } = useService(InstanceModsServiceKey)
 const { disable, enable } = injection(kInstanceModsContext)
 const { path } = injection(kInstance)
 const modUpgrade = inject(kModUpgrade, undefined)
-const isLocked = computed(() => {
-  if (!modUpgrade || !props.item.installed?.length) return false
-  return props.item.installed.some(f => modUpgrade.isModLocked(f))
-})
+const isLocked = computed(() => !!modUpgrade && isModProjectLocked(props.item, modUpgrade.isModLocked))
 
 function onDrop(data: any) {
   const sourceFileName = typeof data === 'object' ? data.fileName : undefined

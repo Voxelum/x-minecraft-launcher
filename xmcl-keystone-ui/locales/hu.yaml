@@ -1005,6 +1005,8 @@ modFilter:
   clear: Átlátszó szűrő
   dependenciesInstallOnly: Csak az elmulasztott függőségi modokat mutatja be
   disabledOnly: Csak a fogyatékossággal élő modokat jelenítse meg
+  lockedLabel: Zárolt
+  lockedOnly: Csak a zárolt verziójú modok megjelenítése
   hasUpdateOnly: Csak a Show -nak van frissítése
   incompatibleOnly: Csak az összeegyeztethetetlen vagy hiányzó függőségek hiányzó modokat mutatnak
   unusedOnly: Csak a fel nem használt könyvtárak modokat mutatják be

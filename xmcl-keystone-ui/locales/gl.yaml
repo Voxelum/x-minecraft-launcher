@@ -970,6 +970,8 @@ modFilter:
   clear: Wis Filter
   dependenciesInstallOnly: Toon alleen mods met gemiste afhankelijkheden
   disabledOnly: Toon alleen uitgeschakelde mods
+  lockedLabel: Bloqueados
+  lockedOnly: Amosar só os mods coa versión bloqueada
   hasUpdateOnly: Toon alleen mods met updates
   incompatibleOnly: Toon alleen incompatibele of mods met ontbrekende afhankelijkheden
   unusedOnly: Toon alleen mods met ongebruikte bibliotheken

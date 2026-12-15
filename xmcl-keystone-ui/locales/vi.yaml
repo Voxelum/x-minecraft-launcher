@@ -1106,6 +1106,8 @@ modFilter:
   clear: Xóa bộ lọc
   dependenciesInstallOnly: Chỉ hiển thị các mod bị thiếu phụ thuộc
   disabledOnly: Chỉ hiển thị các mod bị tắt
+  lockedLabel: Đã khóa
+  lockedOnly: Chỉ hiển thị các mod đã khóa phiên bản
   hasUpdateOnly: Chỉ hiển thị các mod có bản cập nhật
   incompatibleOnly: Chỉ hiển thị các mod không tương thích hoặc bị thiếu phụ thuộc
   unusedOnly: Chỉ hiển thị các mod thư viện không sử dụng

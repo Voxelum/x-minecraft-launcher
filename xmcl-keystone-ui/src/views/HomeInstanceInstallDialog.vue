@@ -345,6 +345,7 @@ import { useVuetifyColor } from '@/composables/vuetify'
 import { basename } from '@/util/basename'
 import { getFTBTemplateAndFile } from '@/util/ftb'
 import { injection } from '@/util/inject'
+import { generateUUID } from '@/util/uuid'
 import { isClientDataPath, mergeInstanceInstallManifest, type EditInstanceOptions, type InstanceUpstream } from '@xmcl/instance'
 import {
   InstallInstanceOptions,
@@ -615,7 +616,7 @@ async function getUpgradeValueFromParam(
           }
         : {
             type: 'local-modpack',
-            id: crypto.randomUUID(),
+            id: generateUUID(),
             name: config?.name || existingTarget?.name,
           })
 

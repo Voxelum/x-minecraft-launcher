@@ -1106,6 +1106,8 @@ modFilter:
   clear: مسح الفلاتر
   dependenciesInstallOnly: عرض المودات اللي ناقصها متطلبات بس
   disabledOnly: عرض المودات المعطلة بس
+  lockedLabel: إصدار مثبّت
+  lockedOnly: عرض المودات اللي إصدارها مثبّت بس
   hasUpdateOnly: عرض المودات اللي ليها تحديثات بس
   incompatibleOnly: عرض المودات غير المتوافقة أو اللي ناقصها متطلبات بس
   unusedOnly: عرض مكتبات المودات غير المستخدمة بس

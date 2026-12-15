@@ -1157,6 +1157,8 @@ modFilter:
   clear: 清除篩選
   dependenciesInstallOnly: 僅顯示缺少相依項嘅模組
   disabledOnly: 僅顯示停用嘅模組
+  lockedLabel: 已鎖定
+  lockedOnly: 只顯示已鎖定版本嘅模組
   hasUpdateOnly: 僅顯示可更新嘅模組
   incompatibleOnly: 僅顯示唔相容或缺失相依項嘅模組
   unusedOnly: 僅顯示未使用嘅函式庫模組

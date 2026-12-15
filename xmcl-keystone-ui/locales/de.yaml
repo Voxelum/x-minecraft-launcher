@@ -1014,6 +1014,8 @@ modFilter:
   clear: Klaren Filter
   dependenciesInstallOnly: Zeigen Sie nur verpasste Abhängigkeiten Mods
   disabledOnly: Zeigen Sie nur deaktivierte Mods an
+  lockedLabel: Gesperrt
+  lockedOnly: Nur Mods mit gesperrter Version anzeigen
   hasUpdateOnly: Zeigen Sie nur, dass das Mods Update hat
   incompatibleOnly: Zeigen Sie nur inkompatible oder fehlende Abhängigkeiten fehlende Mods an
   unusedOnly: Zeigen Sie nur unbenutzte Bibliotheken Mods

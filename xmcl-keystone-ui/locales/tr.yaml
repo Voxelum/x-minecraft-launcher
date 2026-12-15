@@ -970,6 +970,8 @@ modFilter:
   clear: Filtreyi Temizle
   dependenciesInstallOnly: Sadece eksik bağımlılık modlarını göster
   disabledOnly: Sadece devre dışı bırakılan modları göster
+  lockedLabel: Kilitli
+  lockedOnly: Yalnızca sürümü kilitli modları göster
   hasUpdateOnly: Sadece güncellemesi olan modları göster
   incompatibleOnly: Sadece uyumsuz veya eksik bağımlılıkları olan modları göster
   unusedOnly: Sadece kullanılmayan kütüphane modlarını göster

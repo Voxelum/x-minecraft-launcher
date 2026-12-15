@@ -970,6 +970,8 @@ modFilter:
   clear: Filter Wissen
   dependenciesInstallOnly: Toon alleen gemiste afhankelijkheden mods
   disabledOnly: Toon alleen uitgeschakelde mods
+  lockedLabel: Vergrendeld
+  lockedOnly: Toon alleen mods met een vergrendelde versie
   hasUpdateOnly: Toon alleen mods met updates
   incompatibleOnly: Toon alleen incompatibele of mods met missende afhankelijkheden
   unusedOnly: Toon alleen ongebruikte bibliotheek mods

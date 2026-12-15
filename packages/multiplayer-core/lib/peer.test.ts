@@ -455,6 +455,54 @@ describe('Together peer negotiation', () => {
     })
   })
 
+  it('ignores a remote answer when signalingState is not have-local-offer', async () => {
+    vi.stubGlobal('RTCPeerConnection', FakePeerConnection)
+    const events: Array<{ level: string; event: string; data?: Record<string, unknown> }> = []
+    const peer = new TogetherPeer({
+      id: 'session',
+      localId: 'local',
+      remoteId: 'remote',
+      initiator: true,
+      iceServers: [],
+      localNetwork: {
+        listen: vi.fn(),
+        connect: vi.fn(),
+        discoverLan: vi.fn(),
+        broadcastLan: vi.fn(),
+      },
+      getUserInfo: () => profile,
+      getSharedManifest: () => undefined,
+      onDescription: vi.fn(),
+      onIdentity: vi.fn(),
+      onShare: vi.fn(),
+      onLan: vi.fn(),
+      onState: vi.fn(),
+      onPing: vi.fn(),
+      onClosed: vi.fn(),
+      logger: { emit: (event) => events.push(event) },
+    })
+    const connection = FakePeerConnection.instance
+    connection.signalingState = 'stable'
+
+    const outcome = await peer.applyRemoteDescription(
+      { type: 'answer', sdp: 'stale-answer-sdp' },
+      [{ candidate: 'candidate:stale', mid: '0' }],
+    )
+
+    expect(outcome).toBe('ignored')
+    expect(connection.setRemoteDescription).not.toHaveBeenCalled()
+    expect(connection.addIceCandidate).not.toHaveBeenCalled()
+    expect(events).toContainEqual({
+      level: 'info',
+      event: 'together.description.remote_ignored',
+      data: expect.objectContaining({
+        session: 'session',
+        type: 'answer',
+        signalingState: 'stable',
+      }),
+    })
+  })
+
   it('uses the candidate pair selected by the WebRTC transport', async () => {
     vi.stubGlobal('RTCPeerConnection', FakePeerConnection)
     const peer = new TogetherPeer({

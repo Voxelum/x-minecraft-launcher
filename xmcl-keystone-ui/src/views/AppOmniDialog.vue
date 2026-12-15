@@ -60,7 +60,12 @@
               {{ t('commandPalette.commands') }}
             </v-btn>
             <v-btn v-if="agentEnabled" value="agent" size="x-small">
-              <v-icon size="small" start>smart_toy</v-icon>
+              <AgentAvatar
+                variant="mono"
+                :state="agentRunning ? 'working' : 'static'"
+                :size="15"
+                class="mr-1"
+              />
               {{ t('agent.title') }}
             </v-btn>
           </v-btn-toggle>
@@ -79,6 +84,7 @@
 </template>
 
 <script lang="ts" setup>
+import AgentAvatar from '@/components/AgentAvatar.vue'
 import { useOmniDialog } from '@/composables/omniDialog'
 import { shouldSubmitAgentInput } from '@/composables/agent/input'
 import AppAgentChat from '@/views/AppAgentChat.vue'
