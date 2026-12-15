@@ -487,6 +487,12 @@ instance:
   useSharedServersListDesc: Это свяжет файл server.dat с общим файлом в экземпляре.
   vmOptions: Опции JVM
   vmOptionsHint: Дополнительные аргументы, передаваемые JVM
+  vmOptionsMergeMode: Объединить параметры JVM
+  vmOptionsMergeModeFollowJavaProfile: Следовать настройке профиля Java
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Объединять глобальные параметры JVM и параметры профиля Java с локальными параметрами JVM
+  vmOptionsMergeModeMergeGlobalAndLocal: Объединять глобальные параметры JVM с локальными параметрами JVM
+  vmOptionsMergeModeMergeJavaProfile: Объединять параметры JVM профиля Java с локальными параметрами JVM
+  vmOptionsMergeModeOnlyLocal: Использовать только локальные параметры JVM
   vmVar: Переменные среды
   vmVarHint: Нажмите кнопку, чтобы добавить переменные среды.
   width: Ширина
@@ -1611,6 +1617,9 @@ setting:
     preferredVendorDescription: Этот поставщик имеет приоритет при автоматической установке Java.
     showAllVersions: Все версии
   javaProfiles: Профили Java
+  javaVmOptionsMergeMode: Объединить параметры JVM
+  javaVmOptionsMergeModeMerge: Объединять глобальные параметры JVM и параметры профиля Java
+  javaVmOptionsMergeModeOnly: Использовать только параметры JVM профиля Java
   language: Язык
   languageDescription: Отображаемый язык интерфейса.
   latestVersion: Последняя версия

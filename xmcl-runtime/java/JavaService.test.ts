@@ -799,4 +799,22 @@ describe('JavaService.setJavaSettings', () => {
     expect(state.all[0].prependCommand).toBe('')
     expect(state.all[0].vmOptions).toEqual([])
   })
+
+  it('persists the JVM options merge mode of a Java profile', async () => {
+    const state = new JavaState()
+    state.all = [{
+      path: '/java/bin/java', version: '17.0.2', majorVersion: 17, valid: true,
+      vmOptions: ['-Xmx4G'],
+    }]
+    const app = { appDataPath: '/settings', registry: { get: vi.fn().mockResolvedValue(undefined) }, registryDisposer: vi.fn() }
+    const service = new JavaService(app as never, { registerStatic: () => state } as never, (() => '/jre') as never)
+
+    await service.setJavaSettings('/java/bin/java', undefined, undefined, 'merge')
+
+    expect(state.all[0].vmOptionsMergeMode).toBe('merge')
+
+    await service.setJavaSettings('/java/bin/java', undefined, undefined, 'only')
+
+    expect(state.all[0].vmOptionsMergeMode).toBe('only')
+  })
 })

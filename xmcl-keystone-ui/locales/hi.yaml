@@ -707,6 +707,12 @@ instance:
   useSharedServersListDesc: यह servers.dat को सभी इंस्टेंस में एक साझा फ़ाइल से लिंक करेगा
   vmOptions: JVM विकल्प
   vmOptionsHint: JVM को पास करने के लिए अतिरिक्त तर्क (arguments)
+  vmOptionsMergeMode: JVM विकल्प मर्ज करें
+  vmOptionsMergeModeFollowJavaProfile: जावा प्रोफ़ाइल सेटिंग का अनुसरण करें
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: ग्लोबल और जावा प्रोफ़ाइल JVM विकल्पों को स्थानीय JVM विकल्पों के साथ मर्ज करें
+  vmOptionsMergeModeMergeGlobalAndLocal: ग्लोबल JVM विकल्पों को स्थानीय JVM विकल्पों के साथ मर्ज करें
+  vmOptionsMergeModeMergeJavaProfile: जावा प्रोफ़ाइल JVM विकल्पों को स्थानीय JVM विकल्पों के साथ मर्ज करें
+  vmOptionsMergeModeOnlyLocal: केवल स्थानीय JVM विकल्पों का उपयोग करें
   vmVar: पर्यावरण चर (Environment Variables)
   vmVarHint: पर्यावरण चर जोड़ने के लिए + बटन पर क्लिक करें
   width: चौड़ाई
@@ -2236,6 +2242,9 @@ setting:
     preferredVendorDescription: जावा को अपने आप इंस्टॉल करते समय इस प्रदाता को प्राथमिकता दी जाती है।
     showAllVersions: सभी संस्करण
   javaProfiles: जावा प्रोफ़ाइल
+  javaVmOptionsMergeMode: JVM विकल्प मर्ज करें
+  javaVmOptionsMergeModeMerge: ग्लोबल और जावा प्रोफ़ाइल JVM विकल्प मर्ज करें
+  javaVmOptionsMergeModeOnly: केवल जावा प्रोफ़ाइल JVM विकल्पों का उपयोग करें
   language: भाषा
   languageDescription: प्रदर्शन भाषा
   latestVersion: नवीनतम संस्करण

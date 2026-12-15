@@ -59,6 +59,7 @@ export function useInstances() {
       if ('minMemory' in settings) next.minMemory = settings.minMemory
       if ('assignMemory' in settings) next.assignMemory = settings.assignMemory
       if ('vmOptions' in settings) next.vmOptions = settings.vmOptions
+      if ('vmOptionsMergeMode' in settings) next.vmOptionsMergeMode = settings.vmOptionsMergeMode
       if ('mcOptions' in settings) next.mcOptions = settings.mcOptions
       if ('preExecuteCommand' in settings) next.preExecuteCommand = settings.preExecuteCommand
 

@@ -22,6 +22,11 @@ export interface GenerateLaunchOptions {
   globalVmOptions?: string[]
   globalJavaPrependCommand?: string
   globalJavaVmOptions?: string[]
+  /**
+   * The Java profile's JVM options merge mode. `undefined` defaults to
+   * merging the global options with the per-Java options.
+   */
+  globalJavaVmOptionsMergeMode?: 'merge' | 'only'
   globalEnv: Record<string, string>
   globalMcOptions: string[]
   globalAssignMemory: boolean | 'auto'
@@ -60,6 +65,7 @@ export async function generateLaunchOptionsWithGlobal(
     globalVmOptions,
     globalJavaPrependCommand,
     globalJavaVmOptions,
+    globalJavaVmOptionsMergeMode,
     globalEnv,
     globalMcOptions,
     globalAssignMemory,
@@ -143,12 +149,40 @@ export async function generateLaunchOptionsWithGlobal(
 
   // An empty per-Java setting is a cleared one, so it falls back to the global setting.
   const javaVmOptions = globalJavaVmOptions?.filter((v) => !!v)
+  const globalVmOptionsFiltered = globalVmOptions?.filter((v) => !!v)
   const prependCommand = inst.prependCommand ?? (globalJavaPrependCommand || undefined) ?? globalPrependCommand ?? ''
-  const vmOptions =
-    inst.vmOptions ??
-    (javaVmOptions?.length ? javaVmOptions : undefined) ??
-    globalVmOptions?.filter((v) => !!v) ??
-    []
+
+  // Resolve the JVM options according to the merge modes. Profiles and
+  // instances without a stored mode follow the new defaults: Java profiles
+  // merge the global options with the per-Java options, and instances defer
+  // to the Java profile's setting.
+  const javaMergeMode = globalJavaVmOptionsMergeMode ?? 'merge'
+  const instanceMergeMode = inst.vmOptionsMergeMode ?? 'followJavaProfile'
+  const localVmOptions = inst.vmOptions?.filter((v) => !!v)
+  const hasLocalVmOptions = inst.vmOptions !== undefined
+
+  let vmOptions: string[]
+  if (!hasLocalVmOptions) {
+    // No instance override: the Java profile decides how the global options
+    // are combined with the per-Java options.
+    vmOptions =
+      javaMergeMode === 'merge'
+        ? [...(globalVmOptionsFiltered ?? []), ...(javaVmOptions ?? [])]
+        : (javaVmOptions?.length ? javaVmOptions : undefined) ?? globalVmOptionsFiltered ?? []
+  } else if (instanceMergeMode === 'followJavaProfile') {
+    vmOptions =
+      javaMergeMode === 'merge'
+        ? [...(globalVmOptionsFiltered ?? []), ...(javaVmOptions ?? []), ...(localVmOptions ?? [])]
+        : [...(javaVmOptions ?? []), ...(localVmOptions ?? [])]
+  } else if (instanceMergeMode === 'mergeGlobalAndJavaProfile') {
+    vmOptions = [...(globalVmOptionsFiltered ?? []), ...(javaVmOptions ?? []), ...(localVmOptions ?? [])]
+  } else if (instanceMergeMode === 'mergeGlobalAndLocal') {
+    vmOptions = [...(globalVmOptionsFiltered ?? []), ...(localVmOptions ?? [])]
+  } else if (instanceMergeMode === 'mergeJavaProfileAndLocal') {
+    vmOptions = [...(javaVmOptions ?? []), ...(localVmOptions ?? [])]
+  } else {
+    vmOptions = localVmOptions ?? []
+  }
 
   const mcOptions = inst.mcOptions ?? globalMcOptions.filter((v) => !!v)
 

@@ -590,6 +590,12 @@ instance:
   useSharedServersListDesc: これにより、server.datファイルがインスタンスの共有ファイルにリンクされる。
   vmOptions: JVM実行引数
   vmOptionsHint: JVMに渡される追加の引数
+  vmOptionsMergeMode: JVM オプションをマージ
+  vmOptionsMergeModeFollowJavaProfile: Java プロファイルの設定に従う
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: グローバルおよび Java プロファイルの JVM オプションをローカルの JVM オプションとマージ
+  vmOptionsMergeModeMergeGlobalAndLocal: グローバルな JVM オプションをローカルの JVM オプションとマージ
+  vmOptionsMergeModeMergeJavaProfile: Java プロファイルの JVM オプションをローカルの JVM オプションとマージ
+  vmOptionsMergeModeOnlyLocal: ローカルの JVM オプションのみを使用
   vmVar: 環境変数
   vmVarHint: ボタンをクリックして環境変数を追加します
   width: 幅
@@ -2214,6 +2220,9 @@ setting:
     preferredVendorDescription: Java の自動インストール時にこのベンダーを優先します。
     showAllVersions: すべてのバージョン
   javaProfiles: Java プロファイル
+  javaVmOptionsMergeMode: JVM オプションをマージ
+  javaVmOptionsMergeModeMerge: グローバルおよび Java プロファイルの JVM オプションをマージ
+  javaVmOptionsMergeModeOnly: Java プロファイルの JVM オプションのみを使用
   language: 言語
   languageDescription: 表示する言語
   latestVersion: 最新版

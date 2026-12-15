@@ -138,7 +138,12 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
     )
   }
 
-  setJavaSettings(javaPath: string, prependCommand?: string, vmOptions?: string[]): Promise<void> {
+  setJavaSettings(
+    javaPath: string,
+    prependCommand?: string,
+    vmOptions?: string[],
+    vmOptionsMergeMode?: 'merge' | 'only',
+  ): Promise<void> {
     const found = this.state.all.find((j) => j.path === javaPath)
 
     if (!found) {
@@ -147,7 +152,12 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
 
     // javaUpdate keeps the current value for undefined fields, so a cleared
     // setting is stored as empty instead.
-    this.state.javaUpdate({ ...found, prependCommand: prependCommand ?? '', vmOptions: vmOptions ?? [] })
+    this.state.javaUpdate({
+      ...found,
+      prependCommand: prependCommand ?? '',
+      vmOptions: vmOptions ?? [],
+      vmOptionsMergeMode,
+    })
     return Promise.resolve()
   }
 
@@ -239,7 +249,12 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
             }
             const old = this.state.all.find(java => java.path === replacement.replacesJava)
             if (old) {
-              this.state.javaUpdate({ ...replacement, prependCommand: old.prependCommand, vmOptions: old.vmOptions })
+              this.state.javaUpdate({
+                ...replacement,
+                prependCommand: old.prependCommand,
+                vmOptions: old.vmOptions,
+                vmOptionsMergeMode: old.vmOptionsMergeMode,
+              })
             }
             gate.publish(() => {
               for (const instance of instances.instances) {
@@ -520,6 +535,7 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
             version: managedVersion ?? result.version,
             prependCommand: existing.prependCommand,
             vmOptions: existing.vmOptions,
+            vmOptionsMergeMode: existing.vmOptionsMergeMode,
             valid: true,
             arch: existing.arch ?? (await getJavaArch(this, result.path)),
             isInternal: !!managed && !!existing.installVendor && existing.isInternal !== false,
@@ -555,6 +571,7 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
             replacementIdentity: current.replacementIdentity,
             prependCommand: current.prependCommand,
             vmOptions: current.vmOptions,
+            vmOptionsMergeMode: current.vmOptionsMergeMode,
           } : java
         }),
       )
@@ -589,6 +606,7 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
           ...j,
           prependCommand: existing?.prependCommand,
           vmOptions: existing?.vmOptions,
+          vmOptionsMergeMode: existing?.vmOptionsMergeMode,
           valid: true,
           arch: existing?.arch ?? (await getJavaArch(this, j.path)),
         }

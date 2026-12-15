@@ -359,6 +359,7 @@ export function useInstanceLaunch(
         globalPrependCommand: globalPrependCommand.value,
         globalVmOptions: globalVmOptions.value,
         globalJavaVmOptions: java.value?.vmOptions,
+        globalJavaVmOptionsMergeMode: java.value?.vmOptionsMergeMode,
         globalJavaPrependCommand: java.value?.prependCommand,
         globalEnv: globalEnv.value,
         globalMcOptions: globalMcOptions.value,

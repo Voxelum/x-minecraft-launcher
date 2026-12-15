@@ -220,6 +220,7 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
     data.showLog = template.showLog
     data.hideLauncher = template.hideLauncher
     data.vmOptions = [...(template.vmOptions ?? [])]
+    data.vmOptionsMergeMode = template.vmOptionsMergeMode
     data.mcOptions = [...(template.mcOptions ?? [])]
     data.maxMemory = template.maxMemory ?? 0
     data.minMemory = template.minMemory ?? 0
@@ -252,6 +253,7 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
     data.showLog = false
     data.hideLauncher = true
     data.vmOptions = []
+    data.vmOptionsMergeMode = undefined
     data.mcOptions = []
     data.maxMemory = 0
     data.minMemory = 0

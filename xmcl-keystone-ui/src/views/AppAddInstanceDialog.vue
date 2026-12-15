@@ -457,6 +457,7 @@ const onSelectManifest = async (man: InstanceManifest) => {
         minMemory: man.minMemory,
         maxMemory: man.maxMemory,
         vmOptions: man.vmOptions,
+        vmOptionsMergeMode: man.vmOptionsMergeMode,
         mcOptions: man.mcOptions,
         runtime: man.runtime,
       },

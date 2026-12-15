@@ -707,6 +707,12 @@ instance:
   useSharedServersListDesc: एतेन servers.dat सञ्चिका क्षणेषु साझितसञ्चिकया शृङ्खलिष्यते
   vmOptions: JVM विकल्पाः
   vmOptionsHint: JVM कृते अतिरिक्ताः युक्तयः
+  vmOptionsMergeMode: JVM-विकल्पान् संयुञ्जत
+  vmOptionsMergeModeFollowJavaProfile: जावाप्रोफाइल-व्यवस्थायाः अनुसरणं कुर्वन्तु
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: जागतिक-जावाप्रोफाइल JVM-विकल्पान् स्थानीय JVM-विकल्पैः सह संयुञ्जत
+  vmOptionsMergeModeMergeGlobalAndLocal: जागतिक JVM-विकल्पान् स्थानीय JVM-विकल्पैः सह संयुञ्जत
+  vmOptionsMergeModeMergeJavaProfile: जावाप्रोफाइल JVM-विकल्पान् स्थानीय JVM-विकल्पैः सह संयुञ्जत
+  vmOptionsMergeModeOnlyLocal: केवलं स्थानीय JVM-विकल्पान् उपयुज्यताम्
   vmVar: पर्यावरणचराः
   vmVarHint: पर्यावरणचरानां योजनाय + नुदतु
   width: विस्तारः
@@ -2234,6 +2240,9 @@ setting:
     preferredVendorDescription: जावायाः स्वचालितसंस्थापने अस्मै प्रदात्रे प्राधान्यं दीयते।
     showAllVersions: सर्वाणि संस्करणानि
   javaProfiles: जावायाः प्रोफाइलानि
+  javaVmOptionsMergeMode: JVM-विकल्पान् संयुञ्जत
+  javaVmOptionsMergeModeMerge: जागतिक-जावाप्रोफाइल JVM-विकल्पान् संयुञ्जत
+  javaVmOptionsMergeModeOnly: केवलं जावाप्रोफाइल JVM-विकल्पान् उपयुज्यताम्
   language: भाषा
   languageDescription: प्रदर्शनी भाषा
   latestVersion: अद्यतनसंस्करणम्

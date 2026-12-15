@@ -707,6 +707,12 @@ instance:
   useSharedServersListDesc: இது servers.dat ஐ நிகழ்வுகளுக்கு இடையே பகிரப்பட்ட கோப்புடன் இணைக்கும்
   vmOptions: JVM விருப்பங்கள்
   vmOptionsHint: JVMக்கு அனுப்ப வேண்டிய கூடுதல் வாதங்கள்
+  vmOptionsMergeMode: JVM விருப்பங்களை இணை
+  vmOptionsMergeModeFollowJavaProfile: ஜாவா சுயவிவர அமைப்பைப் பின்பற்று
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: உலகளாவிய மற்றும் ஜாவா சுயவிவர JVM விருப்பங்களை உள்ளூர் JVM விருப்பங்களுடன் இணை
+  vmOptionsMergeModeMergeGlobalAndLocal: உலகளாவிய JVM விருப்பங்களை உள்ளூர் JVM விருப்பங்களுடன் இணை
+  vmOptionsMergeModeMergeJavaProfile: ஜாவா சுயவிவர JVM விருப்பங்களை உள்ளூர் JVM விருப்பங்களுடன் இணை
+  vmOptionsMergeModeOnlyLocal: உள்ளூர் JVM விருப்பங்களை மட்டும் பயன்படுத்து
   vmVar: சுற்றுச்சூழல் மாறிகள்
   vmVarHint: சுற்றுச்சூழல் மாறிகளைச் சேர்க்க + பொத்தானைக் கிளிக் செய்யவும்
   width: அகலம்
@@ -2236,6 +2242,9 @@ setting:
     preferredVendorDescription: ஜாவாவைத் தானாக நிறுவும்போது இந்த வழங்குநருக்கு முன்னுரிமை அளிக்கப்படும்.
     showAllVersions: அனைத்துப் பதிப்புகள்
   javaProfiles: ஜாவா சுயவிவரங்கள்
+  javaVmOptionsMergeMode: JVM விருப்பங்களை இணை
+  javaVmOptionsMergeModeMerge: உலகளாவிய மற்றும் ஜாவா சுயவிவர JVM விருப்பங்களை இணை
+  javaVmOptionsMergeModeOnly: ஜாவா சுயவிவர JVM விருப்பங்களை மட்டும் பயன்படுத்து
   language: மொழி
   languageDescription: காட்சி மொழி
   latestVersion: சமீபத்திய பதிப்பு

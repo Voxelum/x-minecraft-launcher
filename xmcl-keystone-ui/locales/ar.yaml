@@ -604,6 +604,12 @@ instance:
   useSharedServersListDesc: سيؤدي هذا إلى ربط servers.dat بملف مشترك عبر المثيل
   vmOptions: خيارات JVM
   vmOptionsHint: وسائط إضافية لتمريرها إلى JVM
+  vmOptionsMergeMode: دمج خيارات JVM
+  vmOptionsMergeModeFollowJavaProfile: اتباع إعداد ملف تعريف جافا
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: دمج خيارات JVM العامة وخيارات ملف تعريف جافا مع خيارات JVM المحلية
+  vmOptionsMergeModeMergeGlobalAndLocal: دمج خيارات JVM العامة مع خيارات JVM المحلية
+  vmOptionsMergeModeMergeJavaProfile: دمج خيارات ملف تعريف جافا مع خيارات JVM المحلية
+  vmOptionsMergeModeOnlyLocal: استخدام خيارات JVM المحلية فقط
   vmVar: متغيرات البيئة
   vmVarHint: انقر فوق الزر + لإضافة متغيرات البيئة
   envVarKey: مفتاح
@@ -2150,6 +2156,9 @@ setting:
     preferredVendorDescription: المزود المفضّل عند تثبيت جافا تلقائيًا.
     showAllVersions: جميع الإصدارات
   javaProfiles: ملفات تعريف جافا
+  javaVmOptionsMergeMode: دمج خيارات JVM
+  javaVmOptionsMergeModeMerge: دمج خيارات JVM العامة وخيارات ملف تعريف جافا
+  javaVmOptionsMergeModeOnly: استخدام خيارات JVM الخاصة بملف تعريف جافا فقط
   language: لغة
   languageDescription: لغة العرض
   latestVersion: أحدث نسخة

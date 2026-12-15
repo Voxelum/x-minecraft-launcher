@@ -73,6 +73,7 @@ export function useInstanceEdit(
     fileServerApi: '',
 
     vmOptions: instance.value?.vmOptions?.join(' '),
+    vmOptionsMergeMode: instance.value?.vmOptionsMergeMode,
     mcOptions: instance.value?.mcOptions?.join(' '),
     prependCommand: instance.value?.prependCommand,
     preExecuteCommand: instance.value?.preExecuteCommand,
@@ -135,8 +136,20 @@ export function useInstanceEdit(
   }
   const resetVmOptions = () => {
     data['vmOptions'] = undefined
+    // "Only use local JVM options" is meaningless without a local override,
+    // so fall back to the default combine mode when clearing the options.
+    if (data.vmOptionsMergeMode === 'onlyLocal') {
+      data['vmOptionsMergeMode'] = undefined
+    }
     saveJIT()
   }
+  const vmOptionsMergeMode = computed({
+    get: () => data.vmOptionsMergeMode ?? 'followJavaProfile',
+    set: (v) => {
+      data['vmOptionsMergeMode'] = v
+      saveJIT()
+    },
+  })
   const resetPrependCommand = () => {
     data['prependCommand'] = undefined
     saveJIT()
@@ -216,16 +229,48 @@ export function useInstanceEdit(
   })
 
   const prependCommand = computed({
-    get: () => data.prependCommand ?? (selectedJava.value?.prependCommand || undefined) ?? globalPrependCommand.value,
+    get: () =>
+      data.prependCommand ??
+      (selectedJava.value?.prependCommand || undefined) ??
+      globalPrependCommand.value,
     set: (v) => {
       data['prependCommand'] = v
       saveJIT()
     },
   })
   const vmOptions = computed({
-    get: () => data.vmOptions ?? (selectedJava.value?.vmOptions?.join(' ') || undefined) ?? globalVmOptions.value.join(' '),
+    get: () => {
+      if (data.vmOptions !== undefined) return data.vmOptions
+      // Preview the effective options the launcher would use when the
+      // instance has no override of its own. An unset merge mode defaults to
+      // following the Java profile, mirroring the launch-time resolution.
+      const javaVmOptions = selectedJava.value?.vmOptions?.join(' ') || undefined
+      const globalVmOptionsJoined = globalVmOptions.value.join(' ')
+      const mergeMode = data.vmOptionsMergeMode ?? 'followJavaProfile'
+      if (mergeMode === 'followJavaProfile') {
+        // An unset Java profile mode defaults to merging.
+        return selectedJava.value?.vmOptionsMergeMode !== 'only'
+          ? [globalVmOptionsJoined, javaVmOptions].filter((v) => !!v).join(' ')
+          : javaVmOptions || globalVmOptionsJoined
+      }
+      if (mergeMode === 'mergeGlobalAndJavaProfile') {
+        return [globalVmOptionsJoined, javaVmOptions].filter((v) => !!v).join(' ')
+      }
+      if (mergeMode === 'mergeGlobalAndLocal') {
+        return globalVmOptionsJoined
+      }
+      if (mergeMode === 'mergeJavaProfileAndLocal') {
+        return javaVmOptions || globalVmOptionsJoined
+      }
+      return javaVmOptions ?? globalVmOptionsJoined
+    },
     set: (v) => {
       data['vmOptions'] = v
+      // "Only use local JVM options" is meaningless without a local override,
+      // so fall back to the default combine mode when clearing the options.
+      if (!v && data.vmOptionsMergeMode === 'onlyLocal') {
+        data['vmOptionsMergeMode'] = undefined
+      }
       saveJIT()
     },
   })
@@ -371,6 +416,7 @@ export function useInstanceEdit(
       minMemory: data.minMemory,
       maxMemory: data.maxMemory,
       vmOptions: data.vmOptions?.split(' ').filter((v) => v.length !== 0),
+      vmOptionsMergeMode: data.vmOptionsMergeMode,
       mcOptions: data.mcOptions?.split(' ').filter((v) => v.length !== 0),
       assignMemory: data.assignMemory,
       fastLaunch: data.fastLaunch,
@@ -469,6 +515,7 @@ export function useInstanceEdit(
       data.maxMemory = current.maxMemory
       data.minMemory = current.minMemory
       data.vmOptions = current.vmOptions?.join(' ')
+      data.vmOptionsMergeMode = current.vmOptionsMergeMode
       data.mcOptions = current.mcOptions?.join(' ')
       data.javaPath = current.java
       data.assignMemory = current.assignMemory
@@ -520,6 +567,7 @@ export function useInstanceEdit(
     maxMemory,
     mcOptions,
     vmOptions,
+    vmOptionsMergeMode,
     resolution,
     isGlobalResolution,
     data,

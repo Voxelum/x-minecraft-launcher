@@ -711,6 +711,12 @@ instance:
   useSharedServersListDesc: This will link the servers.dat to a shared file across instance
   vmOptions: JVM Options
   vmOptionsHint: Extra arguments to pass to the JVM
+  vmOptionsMergeMode: Combine JVM Options
+  vmOptionsMergeModeFollowJavaProfile: Follow Java profile setting
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Merge global and Java profile JVM options with local JVM options
+  vmOptionsMergeModeMergeGlobalAndLocal: Merge global JVM options with local JVM options
+  vmOptionsMergeModeMergeJavaProfile: Merge Java profile JVM options with local JVM options
+  vmOptionsMergeModeOnlyLocal: Only use local JVM options
   vmVar: Environment Variables
   vmVarHint: Click + button to add environment variables
   width: Width
@@ -2334,6 +2340,9 @@ setting:
     showAllVersions: All versions
   javaProfiles: Java Profiles
   javaPerVersionOverride: Configure Per-Java Version Options
+  javaVmOptionsMergeMode: Combine JVM Options
+  javaVmOptionsMergeModeMerge: Merge global and Java profile JVM options
+  javaVmOptionsMergeModeOnly: Only use Java profile JVM options
   language: Language
   languageDescription: The display language
   latestVersion: Latest Version

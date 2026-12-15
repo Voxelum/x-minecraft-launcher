@@ -136,6 +136,7 @@ export async function generateInstanceManifest(
     description: instance.description,
     mcOptions: instance.mcOptions,
     vmOptions: instance.vmOptions,
+    vmOptionsMergeMode: instance.vmOptionsMergeMode,
     runtime: instance.runtime,
     maxMemory: instance.maxMemory,
     minMemory: instance.minMemory,

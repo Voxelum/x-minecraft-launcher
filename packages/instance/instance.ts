@@ -3,22 +3,21 @@ import { z } from 'zod'
 /**
  * Runtime versions for a Minecraft instance
  */
-export const RuntimeVersionsSchema = z
-  .object({
-    /** Minecraft version of this version. e.g. 1.7.10 */
-    minecraft: z.string().catch('').default(''),
-    /** Forge version of this version. e.g. 14.23.5.2838 */
-    forge: z.string().catch('').default(''),
-    /** NeoForged version of this version. e.g. 14.23.5.2838 */
-    neoForged: z.string().catch('').default(''),
-    /** Fabric loader version, e.g. 0.7.2+build.175 */
-    fabricLoader: z.string().catch('').default(''),
-    quiltLoader: z.string().catch('').default(''),
-    /** Optifine version e.g. HD_U_F1_pre6 or HD_U_E6 */
-    optifine: z.string().catch('').default(''),
-    /** The labyMod version */
-    labyMod: z.string().catch('').default(''),
-  })
+export const RuntimeVersionsSchema = z.object({
+  /** Minecraft version of this version. e.g. 1.7.10 */
+  minecraft: z.string().catch('').default(''),
+  /** Forge version of this version. e.g. 14.23.5.2838 */
+  forge: z.string().catch('').default(''),
+  /** NeoForged version of this version. e.g. 14.23.5.2838 */
+  neoForged: z.string().catch('').default(''),
+  /** Fabric loader version, e.g. 0.7.2+build.175 */
+  fabricLoader: z.string().catch('').default(''),
+  quiltLoader: z.string().catch('').default(''),
+  /** Optifine version e.g. HD_U_F1_pre6 or HD_U_E6 */
+  optifine: z.string().catch('').default(''),
+  /** The labyMod version */
+  labyMod: z.string().catch('').default(''),
+})
 
 export type RuntimeVersions = z.infer<typeof RuntimeVersionsSchema>
 export type PartialRuntimeVersions = Partial<RuntimeVersions> & { minecraft: string }
@@ -250,6 +249,28 @@ export const RemoteServerConnectionSchema = z.object({
 export type RemoteServerConnection = z.infer<typeof RemoteServerConnectionSchema>
 
 /**
+ * How the instance JVM options interact with the Java profile and global JVM
+ * options at launch time.
+ *
+ * - `followJavaProfile`: defer to the Java profile's own merge setting.
+ * - `mergeGlobalAndJavaProfile`: merge the global and Java profile options
+ *   with the instance options.
+ * - `mergeGlobalAndLocal`: merge the global options with the instance options.
+ * - `mergeJavaProfileAndLocal`: merge the Java profile options with the instance
+ *   options.
+ * - `onlyLocal`: use only the instance options (the legacy behavior).
+ */
+export const InstanceVmOptionsMergeModeSchema = z.enum([
+  'followJavaProfile',
+  'mergeGlobalAndJavaProfile',
+  'mergeGlobalAndLocal',
+  'mergeJavaProfileAndLocal',
+  'onlyLocal',
+])
+
+export type InstanceVmOptionsMergeMode = z.infer<typeof InstanceVmOptionsMergeModeSchema>
+
+/**
  * Core instance data structure
  */
 export const InstanceDataSchema = z.object({
@@ -290,9 +311,7 @@ export const InstanceDataSchema = z.object({
     labyMod: '',
   }),
   /** The java path on the disk */
-  java: z
-    .string()
-    .optional(),
+  java: z.string().optional(),
   /** The resolution of the game */
   resolution: z
     .object({
@@ -314,6 +333,12 @@ export const InstanceDataSchema = z.object({
     .catch(undefined),
   /** JVM options */
   vmOptions: z.array(z.coerce.string()).optional().catch(undefined),
+  /**
+   * How the instance JVM options interact with the Java profile and global
+   * JVM options. `undefined` defaults to following the Java profile's
+   * setting.
+   */
+  vmOptionsMergeMode: InstanceVmOptionsMergeModeSchema.optional().catch(undefined),
   /** Minecraft options */
   mcOptions: z.array(z.coerce.string()).optional().catch(undefined),
   /** The launch environment variables */
