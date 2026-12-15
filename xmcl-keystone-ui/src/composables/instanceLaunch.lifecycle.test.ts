@@ -5,7 +5,6 @@ const h = vi.hoisted(() => {
   const launchListeners = new Map<string, Set<(...args: any[]) => void>>()
   return {
     launchListeners,
-    editInstance: vi.fn(), cancelAot: vi.fn(), warmAot: vi.fn(), resolveJava: vi.fn(),
     refreshUser: vi.fn(), launch: vi.fn(), kill: vi.fn(), getGameProcess: vi.fn(), getGameProcesses: vi.fn(),
     auth: vi.fn(), permission: vi.fn(), generate: vi.fn(), getJavaState: vi.fn(),
     refreshLocalJava: vi.fn(), installJava: vi.fn(), getJavaRuntimes: vi.fn(),
@@ -20,10 +19,7 @@ const h = vi.hoisted(() => {
 })
 vi.mock('@/composables', () => ({ useService: (key: string) => ({
   user: { refreshUser: h.refreshUser },
-  instance: { editInstance: h.editInstance },
   launch: {
-    cancelAot: h.cancelAot,
-    warmAot: h.warmAot,
     launch: h.launch,
     kill: h.kill,
     on: vi.fn((event: string, fn: (...args: any[]) => void) => {
@@ -38,7 +34,7 @@ vi.mock('@/composables', () => ({ useService: (key: string) => ({
     getGameProcesses: h.getGameProcesses,
   },
   bedrock: { launch: vi.fn() }, auth: { getOrInstallAuthlibInjector: h.auth },
-  java: { resolveJava: h.resolveJava, getJavaState: h.getJavaState, refreshLocalJava: h.refreshLocalJava, removeJava: h.removeJava, migrateJavaReferences: h.migrateJavaReferences, setJavaSettings: h.setJavaSettings, flushJavaUpdate: h.flushJavaUpdate, completeJavaReplacement: h.completeJavaReplacement },
+  java: { getJavaState: h.getJavaState, refreshLocalJava: h.refreshLocalJava, removeJava: h.removeJava, migrateJavaReferences: h.migrateJavaReferences, setJavaSettings: h.setJavaSettings, flushJavaUpdate: h.flushJavaUpdate, completeJavaReplacement: h.completeJavaReplacement },
   install: { getJavaRuntimes: h.getJavaRuntimes, install: h.installJava },
   base: { getGameDataDirectory: h.getGameDataDirectory },
 })[key] }))
@@ -108,100 +104,6 @@ describe('real instance launch lifecycle', () => {
     h.kill.mockResolvedValue(undefined)
   })
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
-  function setupAot(enabled = false) {
-    const instance = vue.ref({ path: '/vanilla', runtime: { minecraft: '1.21.1' }, vanillaAot: enabled, vmOptions: [] })
-    const runtime = { valid: true, path: 'java28', majorVersion: 28 }
-    h.getJavaState.mockResolvedValue({ all: [runtime] })
-    h.resolveJava.mockResolvedValue(runtime)
-    h.editInstance.mockResolvedValue(undefined)
-    const api = useInstanceLaunch(instance as any, vue.ref('1.21.1'), vue.ref(''), vue.ref({ path: 'java' }) as any,
-      vue.ref({ id: 'user', authority: 'x://microsoft' }) as any, {} as any, vue.ref([]))
-    return { api, instance, runtime }
-  }
-  it.each([
-    { loader: { neoForged: '21.1.77' }, mods: [], reason: 'vanilla' },
-    { loader: { fabricLoader: '0.16.10' }, mods: [], reason: 'vanilla' },
-    { loader: {}, mods: [{ enabled: true }], reason: 'mods' },
-  ])('ignores stale AOT preferences for $loader with $mods', async ({ loader, mods, reason }) => {
-    const pack = { path: '/pack', runtime: { minecraft: '1.21.1', ...loader }, vanillaAot: true }
-    const vanilla = { path: '/vanilla', runtime: { minecraft: '26.4' }, vanillaAot: true }
-    const scope = vue.effectScope()
-    vi.useFakeTimers()
-    vi.stubGlobal('window', { setTimeout, clearTimeout })
-    h.warmAot.mockResolvedValue(undefined)
-    try {
-      const api = scope.run(() => useInstanceLaunch(vue.ref(pack) as any, vue.ref('1.21.1'), vue.ref(''),
-        vue.ref({ path: 'java21' }) as any, vue.ref({ id: 'user', authority: 'x://microsoft' }) as any,
-        {} as any, vue.ref(mods) as any, vue.ref([pack, vanilla]) as any))!
-      expect(api.aotReason.value).toBe(reason)
-      api.requestAotTraining()
-      expect(api.aotPrompt.value).toBeUndefined()
-      await vi.advanceTimersByTimeAsync(800)
-      expect(h.warmAot).toHaveBeenCalledWith(['26.4'])
-      await api.launch()
-      expect(h.resolveJava).not.toHaveBeenCalled()
-      expect(h.generate.mock.calls[0][3]).toMatchObject({ javaPath: 'java21', aotJava: undefined })
-      expect(h.launch).toHaveBeenCalledOnce()
-    } finally {
-      scope.stop()
-      vi.useRealTimers()
-    }
-  })
-  it('does not let a cancelled AOT probe launch or clear its retry', async () => {
-    const { api, runtime } = setupAot()
-    const first = deferred<any>()
-    const retry = deferred<any>()
-    h.getJavaState.mockReturnValueOnce(first.promise).mockReturnValueOnce(retry.promise)
-    const pending = api.setAot('train')
-    await flush()
-    api.requestAotStop()
-    await api.confirmAot()
-    const second = api.setAot('train')
-    first.resolve({ all: [runtime] })
-    await pending
-    expect(h.launch).not.toHaveBeenCalled()
-    expect(api.aotPhase.value).toBe('checking')
-    retry.resolve({ all: [] })
-    await second
-    expect(api.aotPhase.value).toBe('')
-    expect(h.editInstance).not.toHaveBeenCalled()
-  })
-  it('keeps cancellation open through progress but never escalates it to force quit', async () => {
-    const { api } = setupAot()
-    const progress = (phase: string) => h.emit('aot-status', { path: '/vanilla', phase })
-    progress('loading')
-    api.requestAotStop()
-    progress('waiting')
-    expect(api.aotPrompt.value).toBe('cancel')
-    progress('stuck')
-    expect(api.aotPrompt.value).toBeUndefined()
-    await api.confirmAot()
-    expect(h.cancelAot).not.toHaveBeenCalled()
-  })
-  it('only enables AOT after the initial cache is verified', async () => {
-    const { api } = setupAot()
-    h.launch.mockImplementationOnce(async () => {
-      h.emit('aot-status', { path: '/vanilla', phase: 'loading' })
-      return 42
-    })
-    await api.setAot('train')
-    expect(h.editInstance).not.toHaveBeenCalled()
-    h.emit('aot-status', { path: '/vanilla', phase: 'complete' })
-    await flush()
-    expect(h.editInstance).toHaveBeenCalledWith({ instancePath: '/vanilla', vanillaAot: true })
-  })
-  it('does not mix launch settings if the instance changes during AOT Java selection', async () => {
-    const { api, instance, runtime } = setupAot(true)
-    const probe = deferred<any>()
-    h.resolveJava.mockReturnValueOnce(probe.promise)
-    const pending = api.launch()
-    await flush()
-    instance.value.path = '/other'
-    probe.resolve(runtime)
-    await pending
-    expect(h.generate).not.toHaveBeenCalled()
-    expect(h.launch).not.toHaveBeenCalled()
-  })
   it('abort and skips without state are safe', () => {
     const api = setup()
     expect(() => { api.abort(); api.skipAuthLib(); api.skipRefresh(); api.skipPermission() }).not.toThrow()

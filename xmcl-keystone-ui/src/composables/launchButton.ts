@@ -176,7 +176,7 @@ export function useLaunchButton() {
   } = injection(kInstanceVersionInstall)
   const { issue: javaIssue } = injection(kInstanceJavaDiagnose)
   const { isValidating: isRefreshingVersion } = injection(kInstanceVersion)
-  const { aotPhase, requestAotStop, launch, launching, gameProcesses, count, abort } = injection(kInstanceLaunch)
+  const { launch, launching, gameProcesses, count, abort } = injection(kInstanceLaunch)
   const { status, cancel } = injection(kLaunchTask)
   const { instanceInstallStatus } = injection(kInstanceFiles)
 
@@ -491,10 +491,9 @@ export function useLaunchButton() {
    */
   const color = computed(() => launchButtonFacade.value.color)
   const icon = computed(() => launchButtonFacade.value.icon)
-  const text = computed(() => aotPhase.value ? t('aot.' + aotPhase.value) : launchButtonFacade.value.text)
+  const text = computed(() => launchButtonFacade.value.text)
   const loading = computed(
     () =>
-      !!aotPhase.value ||
       launching.value ||
       loadingVersionIssues.value ||
       refreshingFiles.value ||
@@ -530,7 +529,6 @@ export function useLaunchButton() {
    * Such rejections are intentional and not propagated.
    */
   async function onClick() {
-    if (aotPhase.value) return requestAotStop()
     if ((loading.value || transition.value) && !launching.value) return
     const instancePath = path.value
     if (!instancePath) return

@@ -313,7 +313,6 @@ export const InstanceDataSchema = z.object({
     labyMod: '',
   }),
   forgeZipIndex: z.boolean().optional().catch(undefined),
-  vanillaAot: z.boolean().optional().catch(undefined),
   /** The java path on the disk */
   java: z
     .string()

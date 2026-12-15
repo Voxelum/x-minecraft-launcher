@@ -8,36 +8,6 @@
     class="flex flex-grow-0 items-center"
   >
     
-    <v-snackbar
-      :model-value="showAotSnackbar"
-      :timeout="aotNotice === 'invalid' ? -1 : 8000"
-      location="bottom"
-      @update:model-value="dismissAot"
-    >
-      <div class="flex items-center gap-2">
-        <v-icon size="small" :color="aotNoticeTone">{{ aotNoticeIcon }}</v-icon>
-        <span>{{ aotNotice && t('aot.' + aotNotice) }}</span>
-      </div>
-      <template #actions>
-        <v-btn
-          v-if="aotNotice === 'invalid'"
-          variant="tonal"
-          size="small"
-          color="primary"
-          :disabled="!!aotReason"
-          @click="requestAotTraining"
-        >
-          {{ t('aot.retry') }}
-        </v-btn>
-        <v-btn
-          icon="close"
-          size="small"
-          variant="text"
-          :aria-label="t('shared.close')"
-          @click="dismissAot"
-        />
-      </template>
-    </v-snackbar>
     <div
       class="relative inline-flex launch-pill"
       :class="{ short: !top }"
@@ -60,8 +30,7 @@
           class="gp-btn__key gp-btn__key--primary mr-2"
           style="transform: scale(0.85); vertical-align: middle;"
         >{{ buttonX }}</span>
-        <span v-if="aotPhase" class="aot-launch-label" :title="text">{{ text }}</span>
-        <template v-else>{{ text }}</template>
+        {{ text }}
         <v-badge
           :model-value="count !== 0"
           inline
@@ -147,7 +116,6 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { kLaunchButton } from '@/composables/launchButton'
 import { injection } from '@/util/inject'
 import HomeLaunchButtonMenuList from './HomeLaunchButtonMenuList.vue'
@@ -156,7 +124,6 @@ import { vRovingTabindex } from '@/directives/rovingTabindex'
 import { kInstance } from '@/composables/instance'
 import { useHasMinecraftLicense } from '@/composables/minecraftLicense'
 import { useGamepad } from '@/composables/gamepad'
-import { getAotNoticeIcon, getAotNoticeTone } from '@/util/aotUi'
 import { isBedrockInstance } from '@xmcl/instance'
 
 defineProps<{ compact?: boolean; top?: boolean }>()
@@ -164,15 +131,6 @@ defineProps<{ compact?: boolean; top?: boolean }>()
 const emit = defineEmits(['mouseenter', 'mouseleave'])
 const { isValidating } = injection(kInstances)
 
-const route = useRoute()
-const { aotNotice, aotPhase, aotReason, dismissAot, requestAotTraining } = injection(kInstanceLaunch)
-const showAotSnackbar = computed(() => !!aotNotice.value && route.path !== '/base-setting')
-
-const aotNoticeTone = computed(() => {
-  const tone = getAotNoticeTone(aotNotice.value)
-  return tone === 'info' ? 'primary' : tone
-})
-const aotNoticeIcon = computed(() => getAotNoticeIcon(getAotNoticeTone(aotNotice.value)))
 const { onClick, color, icon, text, loading, leftIcon, count } = injection(kLaunchButton)
 const { isActive: isGamepadActive, buttonX } = useGamepad()
 const { t } = useI18n()
@@ -277,19 +235,7 @@ function onPlayClick() {
   font-size: 22px;
 }
 
-/* Leave room for both inset controls even for long translated training steps. */
-.aot-launch-label {
-  max-width: 240px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 @media (max-width: 850px) {
-  .aot-launch-label {
-    max-width: 142px;
-    font-size: 14px;
-  }
   .btn-launch {
     max-width: 300px;
   }

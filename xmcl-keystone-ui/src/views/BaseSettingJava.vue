@@ -95,7 +95,6 @@
     </div>
 
     <BaseSettingJavaForgeZip v-if="(runtime.forge || runtime.neoForged) && !runtime.fabricLoader && !runtime.quiltLoader" :key="instance.path" />
-    <BaseSettingJavaAot v-else />
   </SettingCard>
 
   <SettingCard :title="t('java.memory')" icon="memory">
@@ -200,7 +199,6 @@ import { kJavaContext } from '../composables/java'
 import BaseSettingGlobalLabel from '@/components/BaseSettingGlobalLabel.vue'
 import { kInstance } from '@/composables/instance'
 import BaseSettingJavaForgeZip from './BaseSettingJavaForgeZip.vue'
-import BaseSettingJavaAot from './BaseSettingJavaAot.vue'
 import JavaList from './BaseSettingJavaList.vue'
 import SettingJavaMemory from './SettingJavaMemory.vue'
 import SettingJavaMemoryAssign from './SettingJavaMemoryAssign.vue'

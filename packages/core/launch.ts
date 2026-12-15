@@ -180,8 +180,6 @@ export interface LaunchOption {
    * Add extra classpaths
    */
   extraClassPaths?: string[]
-  /** Verified local client copy used for AOT recording and replay. */
-  clientJar?: string
   /**
    * The platform of this launch will run. By default, it will fetch the current machine info if this is absent.
    */
@@ -866,7 +864,7 @@ export async function generateArguments(options: LaunchOption) {
       ...version.libraries
         .filter((lib) => !lib.isNative)
         .map((lib) => mc.getLibraryByPath(lib.download.path)),
-      options.clientJar ?? mc.getVersionJar(version.minecraftVersion),
+      mc.getVersionJar(version.minecraftVersion),
       ...(options.extraClassPaths || []),
     ]
       .map((c) => c.replaceAll('\\', '/'))

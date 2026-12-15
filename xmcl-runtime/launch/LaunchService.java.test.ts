@@ -1,13 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { EventEmitter } from 'events'
 import MutexManager from '../app/MutexManager'
-import { javaRuntimeLockKey, withJavaRuntimeLock } from '../java/javaRuntimeLock'
+import { withJavaRuntimeLock } from '../java/javaRuntimeLock'
 import { LaunchService } from './LaunchService'
 
 const h = vi.hoisted(() => ({
   launchServer: vi.fn(),
-  launch: vi.fn(),
-  prepareCache: vi.fn(),
   historyBegin: vi.fn(),
   historyComplete: vi.fn(),
   historyMarkReady: vi.fn(),
@@ -15,11 +13,9 @@ const h = vi.hoisted(() => ({
 }))
 vi.mock('@xmcl/core', async (importOriginal) => ({
   ...await importOriginal<typeof import('@xmcl/core')>(),
-  launch: h.launch,
   launchServer: h.launchServer,
   createMinecraftProcessWatcher: () => (h.watcher = new EventEmitter()),
 }))
-vi.mock('./AotCache', () => ({ prepareCache: h.prepareCache }))
 vi.mock('create-desktop-shortcuts/src/windows.vbs', () => ({ default: '' }))
 vi.mock('~/app', () => ({
   Inject: () => () => {},
@@ -100,35 +96,14 @@ describe('Java lock during launch', () => {
   function setup(encoder: unknown = {}) {
     const app = { mutex: undefined as unknown, platform: { os: 'linux' } }
     app.mutex = new MutexManager(app as never)
-    const versionService = { resolveServerVersion: vi.fn(), resolveLocalVersion: vi.fn() }
-    const service = new LaunchService(app as never, (() => '/data') as never, { get: vi.fn().mockResolvedValue(undefined) } as never, encoder as never, versionService as never)
-    const javaPath = '/jre/actual/bin/java'
-    vi.spyOn(service, 'generateServerOptions').mockResolvedValue({ javaPath } as never)
-    // Match LaunchService's resolved key, including drive and separators on Windows.
-    const actualLockKey = javaRuntimeLockKey(app as never, javaPath, '/data')
-    return { app, service, versionService, actualLockKey }
+    const versionService = { resolveServerVersion: vi.fn() }
+    const service = new LaunchService(app as never, (() => '/data') as never, {} as never, encoder as never, versionService as never)
+    vi.spyOn(service, 'generateServerOptions').mockResolvedValue({ javaPath: '/jre/actual/bin/java' } as never)
+    return { app, service, versionService }
   }
   function child(pid: number) {
     return Object.assign(new EventEmitter(), { pid, unref: vi.fn() })
   }
-
-  it.each([true, false])('only substitutes the AOT Java profile on a cache hit (hit: %s)', async (hit) => {
-    const { service, versionService } = setup()
-    versionService.resolveLocalVersion.mockResolvedValue({ id: '1.21.1', minecraftVersion: '1.21.1', inheritances: ['1.21.1'] })
-    h.launch.mockResolvedValue(child(41))
-    if (hit) h.prepareCache.mockResolvedValueOnce({ clientJar: '/cache/client.jar', argument: '-XX:AOTCache=/cache/app.aot' })
-    else h.prepareCache.mockRejectedValueOnce(Error('invalid'))
-    await service.launch({
-      side: 'client', gameDirectory: '/game', version: '1.21.1', java: '/jdk21/bin/java', vmOptions: ['-Dprofile=normal'],
-      vanillaAot: 'use', aotJava: { path: '/jdk28/bin/java', vmOptions: ['-Dprofile=aot'] },
-      user: { authority: 'x://dev', profiles: {}, selectedProfile: '' },
-    } as never)
-    expect(h.prepareCache.mock.calls[0][1].javaPath).toBe('/jdk28/bin/java')
-    const launched = h.launch.mock.calls[0][0]
-    expect(launched.javaPath).toBe(hit ? '/jdk28/bin/java' : '/jdk21/bin/java')
-    expect(launched.extraJVMArgs).toEqual(hit ? ['-Dprofile=aot', '-XX:AOTCache=/cache/app.aot'] : ['-Dprofile=normal'])
-    expect(launched.clientJar).toBe(hit ? '/cache/client.jar' : undefined)
-  })
 
   it('lets unrelated launches finish while version preparation is slow', async () => {
     const { service, versionService } = setup()
@@ -146,14 +121,14 @@ describe('Java lock during launch', () => {
   })
 
   it('registers the actual middleware-selected Java before releasing the spawn lock', async () => {
-    const { app, service, versionService, actualLockKey } = setup()
+    const { app, service, versionService } = setup()
     versionService.resolveServerVersion.mockResolvedValue({ id: 'v', minecraftVersion: '1' })
     let release!: (process: ReturnType<typeof child>) => void
     h.launchServer.mockReturnValue(new Promise(resolve => { release = resolve }))
     const launch = service.launch({ java: '/jre/old/bin/java', side: 'server', version: 'v', gameDirectory: '/game' } as never)
     await vi.waitFor(() => expect(h.launchServer).toHaveBeenCalled())
     let tracked = false
-    const removal = withJavaRuntimeLock(app as never, actualLockKey, async () => {
+    const removal = withJavaRuntimeLock(app as never, '/jre/actual/bin/java', async () => {
       tracked = (await service.getGameProcesses()).some(game => game.options.java === '/jre/actual/bin/java')
     })
     await Promise.resolve()
@@ -164,14 +139,14 @@ describe('Java lock during launch', () => {
   })
 
   it('does not hold the spawn lock while launch history is being written', async () => {
-    const { app, service, versionService, actualLockKey } = setup()
+    const { app, service, versionService } = setup()
     versionService.resolveServerVersion.mockResolvedValue({ id: 'v', minecraftVersion: '1' })
     h.launchServer.mockResolvedValue(child(44))
     let finish!: () => void
     h.historyBegin.mockReturnValue(new Promise<void>(resolve => { finish = resolve }))
     const options = { java: '/jre/old/bin/java', side: 'server', version: 'v', gameDirectory: '/game' } as never
     await expect(service.launch(options)).resolves.toBe(44)
-    await expect(withJavaRuntimeLock(app as never, actualLockKey, async () => 'available')).resolves.toBe('available')
+    await expect(withJavaRuntimeLock(app as never, '/jre/actual/bin/java', async () => 'available')).resolves.toBe('available')
     finish()
   })
 

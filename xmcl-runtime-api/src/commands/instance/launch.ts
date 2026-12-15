@@ -201,9 +201,6 @@ export const launchInstanceCommand = defineCommand({
         overrides,
         dry: input.dry,
         javaPath: java?.path,
-        aotJava: instance.vanillaAot && !input.modCount
-          ? javaState.all.find(j => j.valid && j.majorVersion === 28 && !j.replacesJava)
-          : undefined,
         globalEnv: settings.globalEnv,
         globalPrependCommand: settings.globalPrependCommand,
         globalVmOptions: settings.globalVmOptions,

@@ -57,9 +57,6 @@ export function getJavaRuntimeDestination(root: string, name: string) {
 }
 
 export function getJavaRuntimeVersionFromName(name: string) {
-  // OpenJDK EA directories omit minor and security numbers, e.g. openjdk-28-ea+28-linux-x64.
-  const ea = /^openjdk-(\d+)-ea\+(\d+)(?:-|$)/.exec(name)
-  if (ea) return `${ea[1]}.0.0.${ea[2]}`
   const match = /(?:^|[^\d])(\d+\.\d+\.\d+)(?:[.+](\d+))?(?=$|[^\d])/.exec(name)
   if (!match) return undefined
   const build = match[2]

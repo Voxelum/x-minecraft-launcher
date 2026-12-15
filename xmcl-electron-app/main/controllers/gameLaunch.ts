@@ -10,12 +10,6 @@ import { ControllerPlugin } from './plugin'
 export const gameLaunch: ControllerPlugin = function (this: ElectronController) {
   this.app.waitEngineReady().then(() => {
     this.app.registry.get(LaunchService).then((service) => {
-      if (process.platform === 'linux') {
-        service.closeTrainingWindow = async (pid) => {
-          const { moveX11Window } = await import('@/utils/gameWindow/x11')
-          await moveX11Window(pid, null)
-        }
-      }
       service.on('minecraft-window-ready', ({ hideLauncher, pid, resolution }) => {
         if (isMonitorSelectionSupported() && resolution?.fullscreen && resolution.monitor) {
           const monitor = screen.getAllDisplays().find(display => String(display.id) === resolution.monitor)
