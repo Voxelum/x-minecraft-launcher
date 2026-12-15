@@ -1,12 +1,12 @@
 <template>
-  <div class="aot-panel mt-4">
-    <div class="aot-panel__header">
+  <div class="java-panel mt-4">
+    <div class="java-panel__header">
       <v-avatar
         size="36"
         rounded="lg"
         :color="statusAvatar.color"
         variant="tonal"
-        class="aot-panel__avatar"
+        class="java-panel__avatar"
       >
         <v-icon size="20">{{ statusAvatar.icon }}</v-icon>
       </v-avatar>
@@ -21,7 +21,7 @@
       </div>
 
       <v-switch
-        class="aot-panel__switch flex-shrink-0"
+        class="java-panel__switch flex-shrink-0"
         :model-value="switchValue"
         :aria-label="t('aot.enable')"
         :disabled="switchDisabled"
@@ -318,24 +318,7 @@ async function removeCache() {
 </script>
 
 <style scoped>
-.aot-panel {
-  border-radius: 8px;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  background-color: rgba(var(--v-theme-on-surface), 0.025);
-  padding: 12px 14px;
-}
-.aot-panel__header {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.aot-panel__avatar {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.aot-panel__switch {
-  margin-top: -2px;
-}
+@import "./javaSettingPanel.css";
 .aot-panel__notice {
   display: flex;
   align-items: flex-start;

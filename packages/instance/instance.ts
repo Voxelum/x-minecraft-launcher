@@ -20,6 +20,29 @@ export const RuntimeVersionsSchema = z
     labyMod: z.string().catch('').default(''),
   })
 
+// Keep the settings panel and both launch paths on the same tested versions.
+export const forgeZipVersions = new Map([
+  ['1.18.2', 40],
+  ['1.19.2', 43],
+  ['1.19.4', 45],
+  ['1.20.1', 47],
+  ['1.20.4', 49],
+  ['1.21.1', 52],
+])
+
+export const neoForgeZipVersions = new Map([['1.21.1', '21.1.']])
+
+export function supportsForgeZipIndex(runtime: PartialRuntimeVersions) {
+  const { minecraft, forge, neoForged, fabricLoader, quiltLoader } = runtime
+  if (fabricLoader || quiltLoader || !!forge === !!neoForged) return false
+  if (neoForged) {
+    const prefix = neoForgeZipVersions.get(minecraft)
+    return !!prefix && neoForged.startsWith(prefix)
+  }
+  const major = forgeZipVersions.get(minecraft)
+  return !!major && !!forge && (forge.startsWith(major + '.') || forge.startsWith(minecraft + '-' + major + '.'))
+}
+
 export type RuntimeVersions = z.infer<typeof RuntimeVersionsSchema>
 export type PartialRuntimeVersions = Partial<RuntimeVersions> & { minecraft: string }
 
@@ -289,6 +312,7 @@ export const InstanceDataSchema = z.object({
     neoForged: '',
     labyMod: '',
   }),
+  forgeZipIndex: z.boolean().optional().catch(undefined),
   vanillaAot: z.boolean().optional().catch(undefined),
   /** The java path on the disk */
   java: z

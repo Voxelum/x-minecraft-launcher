@@ -3752,3 +3752,7 @@ aotControls:
   confirm: "Delete this AOT cache? Other instances may also use it."
   train: "Launch Minecraft with Java 28 to train the AOT cache? About 20 seconds after detecting the main menu, XMCL will ask Minecraft to close so it can build the cache."
   cancel: "Cancel training? XMCL will stop the training process, including Minecraft if it is still running, and discard this run. Your existing cache will be kept."
+forgeZip:
+  enable: "Index ZIP resource packs"
+  description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
+  unsupported: "Requires {loader} for Minecraft {versions}"

@@ -3728,3 +3728,7 @@ aotControls:
   confirm: "Bu AOT önbelleği silinsin mi? Diğer örnekler de bunu kullanıyor olabilir."
   train: "AOT önbelleğini eğitmek için Minecraft Java 28 ile başlatılsın mı? Ana menü algılandıktan yaklaşık 20 saniye sonra XMCL, önbelleği oluşturabilmek için Minecraft'tan kapanmasını isteyecektir."
   cancel: "Eğitim iptal edilsin mi? XMCL eğitim işlemini (hala çalışıyorsa Minecraft dahil) durduracak ve bu çalıştırmayı atacaktır. Mevcut önbelleğiniz korunacaktır."
+forgeZip:
+  enable: "ZIP kaynak paketlerini dizine ekle"
+  description: "Sonraki başlatmada Java aracısı bellekte dizin oluşturarak kaynak aramayı hızlandırır."
+  unsupported: "Gerekli sürüm: {loader} ve Minecraft {versions}"

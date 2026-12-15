@@ -3804,3 +3804,7 @@ aotControls:
   confirm: "確定刪除此快取？其他實例也可能使用它。"
   train: "現在啟動遊戲並訓練 AOT 快取？進入主選單約 20 秒後將請求關閉遊戲。"
   cancel: "取消訓練並捨棄本次訓練結果？現有快取會保留。"
+forgeZip:
+  enable: "啟用 ZIP 資源包索引"
+  description: "下次啟動時透過 Java 代理程式在記憶體中建立索引，加快資源掃描。"
+  unsupported: "僅支援 {loader} {versions}"

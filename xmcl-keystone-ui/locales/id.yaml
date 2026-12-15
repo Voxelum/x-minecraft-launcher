@@ -3728,3 +3728,7 @@ aotControls:
   confirm: "Hapus cache AOT ini? Instans lain mungkin juga menggunakannya."
   train: "Luncurkan Minecraft dengan Java 28 untuk melatih cache AOT? Sekitar 20 detik setelah mendeteksi menu utama, XMCL akan meminta Minecraft untuk menutup agar dapat membangun cache."
   cancel: "Batalkan pelatihan? XMCL akan menghentikan proses pelatihan, termasuk Minecraft jika masih berjalan, dan membuang sesi ini. Cache Anda yang ada akan tetap disimpan."
+forgeZip:
+  enable: "Indeks paket sumber daya ZIP"
+  description: "Saat mulai berikutnya, agen Java membuat indeks di memori untuk mempercepat pencarian sumber daya."
+  unsupported: "Memerlukan {loader} untuk Minecraft {versions}"

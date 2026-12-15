@@ -1,8 +1,9 @@
+import { supportsForgeZipIndex } from '@xmcl/instance'
 import { clearAotCache, listAotCaches, prepareCache, warmCache } from './AotCache'
 import { AotTraining } from './AotTraining'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
-import { MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
+import { getResolvedVersionHeader, MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
 import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, isDemoUserProfile } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
 import { ChildProcess, spawn } from 'child_process'
@@ -640,6 +641,18 @@ export class LaunchService extends AbstractService implements ILaunchService {
             if (task) throw e
             options = { ...options, vanillaAot: undefined, aotJava: undefined }
             this.emit('aot-status', { path: options.gameDirectory, phase: 'invalid' })
+          }
+        }
+        if (options.forgeZipIndex && !options.vanillaAot) {
+          try {
+            const { minecraft, forge, neoforge, fabric, quilt } = getResolvedVersionHeader(version)
+            if (supportsForgeZipIndex({ minecraft, forge, neoForged: neoforge, fabricLoader: fabric, quiltLoader: quilt })) {
+              const { prepareForgeZipIndex } = await import('./forgeZip')
+              const agent = await prepareForgeZipIndex(this.app.appDataPath)
+              op.extraJVMArgs = [...(op.extraJVMArgs ?? []), agent]
+            }
+          } catch (e) {
+            this.warn('Cannot prepare Forge ZIP index, launching without it', e)
           }
         }
         this.log('Launching client with these option...')

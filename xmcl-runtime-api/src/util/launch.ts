@@ -1,4 +1,4 @@
-import type { Instance } from '@xmcl/instance'
+import { supportsForgeZipIndex, type Instance } from '@xmcl/instance'
 import { UserProfile } from '../entities/user.schema'
 import { LaunchException, LaunchOptions } from '../services/LaunchService'
 import { AUTHORITY_DEV } from './authority'
@@ -175,6 +175,9 @@ export async function generateLaunchOptionsWithGlobal(
     // predates quick play.
     world: inst.world ?? undefined,
     ...overrides,
+  }
+  if (inst.forgeZipIndex && !dry && options.side === 'client' && supportsForgeZipIndex(inst.runtime)) {
+    options.forgeZipIndex = true
   }
   // UI and CLI must agree on playback eligibility, including offline accounts
   // with the injector explicitly disabled. Java 28 is only a candidate here.

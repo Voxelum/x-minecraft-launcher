@@ -3786,3 +3786,7 @@ aotControls:
   confirm: "Törlöd ezt az AOT-gyorsítótárat? Más példányok is használhatják."
   train: "Elindítod a Minecraftot Java 28-cal az AOT-gyorsítótár tanításához? A főmenü észlelése után kb. 20 másodperccel az XMCL megkéri a Minecraftot a bezárásra, hogy felépíthesse a gyorsítótárat."
   cancel: "Megszakítod a tanítást? Az XMCL leállítja a tanítási folyamatot, beleértve a Minecraftot is, ha még fut, és eldobja ezt a futtatást. A meglévő gyorsítótárad megmarad."
+forgeZip:
+  enable: "ZIP erőforráscsomagok indexelése"
+  description: "A következő indításkor egy Java-ügynök memóriabeli indexszel gyorsítja az erőforrások keresését."
+  unsupported: "Szükséges a {loader} és a Minecraft {versions}"

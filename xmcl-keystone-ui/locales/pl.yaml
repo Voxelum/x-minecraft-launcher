@@ -3772,3 +3772,7 @@ aotControls:
   confirm: "Usunąć tę pamięć podręczną AOT? Inne instancje również mogą z niej korzystać."
   train: "Uruchomić Minecrafta z Java 28, aby wytrenować pamięć podręczną AOT? Około 20 sekund po wykryciu menu głównego XMCL poprosi Minecrafta o zamknięcie, aby zbudować pamięć podręczną."
   cancel: "Anulować trenowanie? XMCL zatrzyma proces trenowania, w tym Minecrafta, jeśli nadal działa, i odrzuci to uruchomienie. Istniejąca pamięć podręczna zostanie zachowana."
+forgeZip:
+  enable: "Indeksuj paczki zasobów ZIP"
+  description: "Przy kolejnym uruchomieniu agent Java utworzy indeks w pamięci, aby przyspieszyć wyszukiwanie zasobów."
+  unsupported: "Wymaga {loader} dla Minecraft {versions}"

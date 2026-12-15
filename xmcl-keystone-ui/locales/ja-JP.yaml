@@ -3776,3 +3776,7 @@ aotControls:
   confirm: "この AOT キャッシュを削除しますか？他のインスタンスでも使用されている場合があります。"
   train: "Java 28 で Minecraft を起動して AOT キャッシュをトレーニングしますか？メインメニューを検出してから約 20 秒後、キャッシュを生成するために XMCL が Minecraft の終了を要求します。"
   cancel: "トレーニングをキャンセルしますか？XMCL はトレーニングプロセス（実行中の場合は Minecraft を含む）を停止し、今回の実行を破棄します。既存のキャッシュは保持されます。"
+forgeZip:
+  enable: "ZIP リソースパックのインデックスを作成"
+  description: "次回起動時に Java エージェントがメモリ上にインデックスを作成し、リソース検索を高速化します。"
+  unsupported: "必要な環境は {loader} と Minecraft {versions}"

@@ -3785,3 +3785,7 @@ aotControls:
   confirm: "¿Eliminar esta caché AOT? Es posible que otras instancias también la utilicen."
   train: "¿Iniciar Minecraft con Java 28 para entrenar la caché AOT? Unos 20 segundos después de detectar el menú principal, XMCL pedirá a Minecraft que se cierre para poder generar la caché."
   cancel: "¿Cancelar el entrenamiento? XMCL detendrá el proceso de entrenamiento, incluido Minecraft si sigue ejecutándose, y descartará esta ejecución. Se conservará tu caché actual."
+forgeZip:
+  enable: "Indexar paquetes de recursos ZIP"
+  description: "En el próximo inicio, un agente de Java creará un índice en memoria para agilizar la búsqueda de recursos."
+  unsupported: "Requiere {loader} para Minecraft {versions}"

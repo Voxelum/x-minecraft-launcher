@@ -3728,3 +3728,7 @@ aotControls:
   confirm: "Xóa bộ nhớ đệm AOT này? Các phiên bản khác cũng có thể đang sử dụng nó."
   train: "Khởi chạy Minecraft với Java 28 để huấn luyện bộ nhớ đệm AOT? Khoảng 20 giây sau khi phát hiện menu chính, XMCL sẽ yêu cầu Minecraft đóng lại để có thể tạo bộ nhớ đệm."
   cancel: "Hủy huấn luyện? XMCL sẽ dừng quá trình huấn luyện, bao gồm cả Minecraft nếu vẫn đang chạy, và hủy bỏ lần chạy này. Bộ nhớ đệm hiện có của bạn sẽ được giữ lại."
+forgeZip:
+  enable: "Lập chỉ mục gói tài nguyên ZIP"
+  description: "Ở lần khởi động tiếp theo, tác nhân Java sẽ lập chỉ mục trong bộ nhớ để tìm tài nguyên nhanh hơn."
+  unsupported: "Yêu cầu {loader} cho Minecraft {versions}"

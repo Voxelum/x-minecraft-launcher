@@ -3732,3 +3732,7 @@ aotControls:
   confirm: "이 AOT 캐시를 삭제할까요? 다른 인스턴스에서도 사용할 수 있습니다."
   train: "Java 28로 Minecraft를 실행해 AOT 캐시를 훈련할까요? 메인 메뉴를 감지한 지 약 20초 후, XMCL이 캐시를 생성할 수 있도록 Minecraft에 종료를 요청합니다."
   cancel: "훈련을 취소할까요? XMCL이 훈련 프로세스(실행 중인 경우 Minecraft 포함)를 중지하고 이번 실행을 폐기합니다. 기존 캐시는 유지됩니다."
+forgeZip:
+  enable: "ZIP 리소스 팩 색인 생성"
+  description: "다음 실행 시 Java 에이전트가 메모리에 색인을 만들어 리소스 검색 속도를 높입니다."
+  unsupported: "필요한 환경은 {loader} 및 Minecraft {versions}"

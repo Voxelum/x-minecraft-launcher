@@ -3839,3 +3839,7 @@ aotControls:
   confirm: "确定删除此缓存？其他实例也可能使用它。"
   train: "现在启动游戏并训练 AOT 缓存？进入主菜单约 20 秒后将请求关闭游戏。"
   cancel: "取消训练并丢弃本次训练结果？已有缓存会保留。"
+forgeZip:
+  enable: "启用 ZIP 资源包索引"
+  description: "下次启动时通过 Java 代理在内存中建立索引，加快资源扫描。"
+  unsupported: "仅支持 {loader} {versions}"
