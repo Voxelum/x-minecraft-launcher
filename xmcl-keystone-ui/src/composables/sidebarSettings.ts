@@ -20,6 +20,7 @@ export interface SidebarFreePosition {
 export type SidebarItemId =
   | 'myStuff'
   | 'store'
+  | 'serverCatalog'
   | 'agent'
   | 'autoGroup'
   | 'multiplayer'
@@ -39,7 +40,7 @@ export type SidebarItemId =
   | 'openFolder'
   | 'friends'
 
-export const DEFAULT_TOP_ITEMS: SidebarItemId[] = ['myStuff', 'store', 'agent']
+export const DEFAULT_TOP_ITEMS: SidebarItemId[] = ['myStuff', 'store', 'serverCatalog', 'agent']
 export const DEFAULT_BOTTOM_ITEMS: SidebarItemId[] = ['autoGroup', 'multiplayer', 'settings']
 
 export const LOCKED_SIDEBAR_ITEMS: ReadonlySet<SidebarItemId> = new Set(['settings'])
@@ -228,6 +229,18 @@ export function useSidebarSettings(): SidebarSettings {
   }
   sanitizeStoredItems()
   ensureLockedItemsPresent()
+  if (
+    !topItems.value.includes('serverCatalog') &&
+    !middleItems.value.includes('serverCatalog') &&
+    !bottomItems.value.includes('serverCatalog') &&
+    !hiddenItems.value.includes('serverCatalog')
+  ) {
+    const storeIdx = topItems.value.indexOf('store')
+    const nextTop = [...topItems.value]
+    if (storeIdx >= 0) nextTop.splice(storeIdx + 1, 0, 'serverCatalog')
+    else nextTop.push('serverCatalog')
+    topItems.value = nextTop
+  }
 
   const isInstancePinned = (path: string) => pinnedInstancesSet.value.has(path)
 

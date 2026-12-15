@@ -3700,3 +3700,58 @@ versionCompatibility:
     upgradable: "Є оновлення"
     incompatible: "Несумісний"
     unknown: "Невідоме джерело"
+
+serverCatalog:
+  title: Каталог серверів
+  subtitle: Обирай сервер із MeowLab API та грай в один клік
+  modeLicensed: Ліцензія · Ліцензійні сервери
+  modeOffline: Без ліцензії · Піратські сервери
+  refresh: Оновити
+  searchPlaceholder: Пошук сервера за назвою, IP або тегом...
+  allTags: Усі
+  loading: Завантаження каталогу серверів...
+  loadError: 'Не вдалося завантажити список серверів:'
+  retry: Повторити
+  empty: Серверів за цими фільтрами не знайдено
+  emptyLicensedHint: Спробуйте змінити пошуковий запит або скинути тег.
+  emptyOfflineHint: Для офлайн-акаунту показуються лише сервери без ліцензії. Скиньте пошук або увійдіть у Microsoft-акаунт для ліцензійних серверів.
+  copyIp: Скопіювати IP
+  offline: Офлайн
+  instanceReady: Екземпляр готовий
+  playBtn: Грати
+  noInstance: Немає екземпляра
+  createBtn: Створити
+  createDialogTitle: Створити екземпляр для сервера
+  createDialogHint: У тебе ще немає екземпляра для цього сервера. XMCL створить новий екземпляр, одразу прив’яже його до адреси сервера та відкриє його для запуску.
+  instanceNameLabel: Назва екземпляра
+  mcVersionLabel: Версія Minecraft
+  supportedLabel: 'Підтримувані версії сервера:'
+  cancel: Скасувати
+  confirmCreate: Створити і відкрити
+  sortOnline: Онлайн
+  sortPing: Пінг
+  sortRating: Рейтинг
+  sortName: Назва
+  infoBtn: Інформація
+  infoTitle: Джерело серверів і стан MeowLab API
+  infoStatusSection: Стан API
+  infoCheckNow: Перевірити API
+  infoEndpoint: Ендпоінт
+  infoLatency: Відповідь / HTTP
+  infoFromCache: З локального кешу
+  infoCatalogCount: Серверів у базі
+  infoLicShort: ліц.
+  infoOffShort: пір.
+  infoLastCheck: Остання перевірка
+  infoSourceSection: Звідки йдуть сервери
+  infoSourceDesc: Список серверів завантажується з відкритого публічного каталогу MeowLab (meowlab.fun) — некомерційного open-source проєкту спільноти на GitHub. Кожен сервер перевіряється на доступність, має реальну іконку, теги, підтримувані версії та режим доступу (ліцензія або без ліцензії).
+  infoHowSection: Як працює каталог і API
+  infoStep1: XMCL отримує компактний JSON-список через відкритий REST API (без ключів і авторизації) та кешує його локально на 10 хвилин для миттєвого відкриття.
+  infoStep2: Фільтр автоматично підлаштовується під активний акаунт — для Microsoft-ліцензії показуються лише ліцензійні сервери, для офлайн-акаунту — лише сервери без ліцензії.
+  infoStep3: Онлайн гравців і пінг перевіряються напряму з твого ПК через вбудований протокол XMCL (до 5 паралельних пінгів, кеш 3 хв). Клік по статусу оновлює конкретний сервер.
+  infoStep4: Якщо у тебе вже є екземпляр під вибраний сервер — натисни «Грати». Якщо немає — XMCL запропонує створити готовий екземпляр із потрібною версією в один клік.
+  infoClose: Зрозуміло
+  statusOnline: API Онлайн
+  statusCached: Кеш
+  statusError: Помилка API
+  statusIdle: Очікування

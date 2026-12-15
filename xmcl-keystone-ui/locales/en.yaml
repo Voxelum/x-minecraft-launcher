@@ -3715,3 +3715,58 @@ versionCompatibility:
     upgradable: "Update Available"
     incompatible: "Incompatible"
     unknown: "Unknown Source"
+
+serverCatalog:
+  title: Server Catalog
+  subtitle: Browse verified Minecraft servers from MeowLab API and jump right in
+  modeLicensed: Licensed Account · Official Servers
+  modeOffline: Offline Account · Cracked Servers
+  refresh: Refresh
+  searchPlaceholder: Search servers by name, IP, or tag...
+  allTags: All
+  loading: Loading server catalog...
+  loadError: 'Failed to load server list:'
+  retry: Retry
+  empty: No matching servers found
+  emptyLicensedHint: Try clearing your search query or selected tag.
+  emptyOfflineHint: Offline accounts only display non-licensed servers. Clear search or sign in with Microsoft for licensed servers.
+  copyIp: Copy IP
+  offline: Offline
+  instanceReady: Instance ready
+  playBtn: Play
+  noInstance: No instance yet
+  createBtn: Create Instance
+  createDialogTitle: Create Instance for Server
+  createDialogHint: You do not have an instance for this server yet. XMCL will create a new instance pre-configured for this server address and open it so you can play immediately.
+  instanceNameLabel: Instance Name
+  mcVersionLabel: Minecraft Version
+  supportedLabel: 'Server supported versions:'
+  cancel: Cancel
+  confirmCreate: Create & Open
+  sortOnline: Online
+  sortPing: Ping
+  sortRating: Rating
+  sortName: Name
+  infoBtn: Info
+  infoTitle: Server Source & MeowLab API Status
+  infoStatusSection: API Status
+  infoCheckNow: Check API
+  infoEndpoint: Endpoint
+  infoLatency: Latency / HTTP
+  infoFromCache: From local cache
+  infoCatalogCount: Catalog servers
+  infoLicShort: lic.
+  infoOffShort: off.
+  infoLastCheck: Last checked
+  infoSourceSection: Where servers come from
+  infoSourceDesc: Servers are fetched from the open public MeowLab catalog (meowlab.fun) — a non-commercial open-source community project on GitHub. Every listed server is checked for availability and includes verified icons, tags, supported versions, and access mode (licensed or offline).
+  infoHowSection: How the catalog & API work
+  infoStep1: XMCL fetches a compact JSON list from the public REST API (no API keys or auth) and caches it locally for 10 minutes for instant loading.
+  infoStep2: The list automatically adapts to your active account — Microsoft accounts see licensed servers only, while offline accounts see non-licensed servers only.
+  infoStep3: Live player counts and ping are queried directly from your PC via XMCL's built-in status protocol (up to 5 concurrent pings, 3-min cache). Click any status pill to re-ping.
+  infoStep4: If you already have an instance for a server, click Play. Otherwise, XMCL offers to create a pre-configured instance with a compatible version in one click.
+  infoClose: Got it
+  statusOnline: API Online
+  statusCached: Cached
+  statusError: API Error
+  statusIdle: Idle

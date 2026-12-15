@@ -94,6 +94,7 @@ export interface SidebarItemMeta {
 export const SIDEBAR_ITEM_ICONS: Record<SidebarItemId, string> = {
   myStuff: 'person',
   store: 'store',
+  serverCatalog: 'dns',
   agent: 'smart_toy',
   autoGroup: 'sort',
   multiplayer: 'hub',
@@ -115,7 +116,7 @@ export const SIDEBAR_ITEM_ICONS: Record<SidebarItemId, string> = {
 }
 
 export function useSidebarItemCatalog() {
-  const { t } = useI18n()
+  const { t, te } = useI18n()
   const route = useRoute()
   const { state } = injection(kSettingsState)
   const { path: instancePath } = injection(kInstance)
@@ -162,6 +163,16 @@ export function useSidebarItemCatalog() {
       category: 'navigation',
       to: '/store',
       testId: 'nav-store',
+      isCore: true,
+      defaultSection: 'top',
+    },
+    serverCatalog: {
+      id: 'serverCatalog',
+      icon: SIDEBAR_ITEM_ICONS.serverCatalog,
+      label: () => te('serverCatalog.title') ? t('serverCatalog.title') : 'Servers',
+      category: 'navigation',
+      to: '/servers',
+      testId: 'nav-servers',
       isCore: true,
       defaultSection: 'top',
     },
