@@ -1503,9 +1503,34 @@ const useGamepadCore = createGlobalState(() => {
 
   const activeIndex = computed(() => activeGamepad.value?.index ?? null)
 
+  const connectedGamepads = computed(() =>
+    gamepads.value
+      .filter((g) => g && g.connected && !isNonGamepadDevice(g.id))
+      .map((g) => ({
+        index: g.index,
+        id: g.id,
+        name: cleanGamepadName(g.id),
+        type: detectGamepadType(g.id),
+        active: g.index === activeGamepad.value?.index,
+      })),
+  )
+
+  function selectGamepad(index: number) {
+    const pad = gamepads.value.find((g) => g && g.connected && g.index === index)
+    if (!pad) return
+    preferredIndex.value = index
+    if (isVirtualGamepad(pad.id)) {
+      optedInVirtualIndex.value = index
+    }
+    hasEverConnectedGamepad.value = true
+    prevButtons = []
+  }
+
   return {
     isActive,
     activeIndex,
+    connectedGamepads,
+    selectGamepad,
     enabled,
     autoEnable,
     autoOpenKeyboard,

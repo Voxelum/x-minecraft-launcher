@@ -40,6 +40,47 @@
         tabindex="0"
         data-gamepad-focusable
       >
+        <div
+          v-if="!gamepadConnected"
+          class="surface-panel p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-start gap-3"
+        >
+          <v-icon size="22" color="warning" class="shrink-0 mt-0.5">sports_esports</v-icon>
+          <div class="flex flex-col gap-1 text-xs">
+            <div class="text-sm font-bold text-white">{{ t('bigPicture.pcNoticeTitle') }}</div>
+            <div class="text-white/75 leading-relaxed">{{ t('bigPicture.pcNoticeBody') }}</div>
+          </div>
+        </div>
+
+        <div v-if="!gamepadConnected" class="surface-panel p-4 rounded-xl bg-white/5">
+          <div class="text-sm font-bold text-white/90 mb-3 flex items-center gap-2">
+            <v-icon size="18" color="primary">keyboard</v-icon>
+            <span>{{ t('bigPicture.keyboardShortcuts') }}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/70">
+            <div class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Esc</kbd>
+              <span>{{ t('bigPicture.helpEscDesc') }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Enter</kbd>
+              <span>{{ t('gamepad.guide.confirm') }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">F11</kbd>
+              <span>{{ t('bigPicture.helpF11Desc') }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">{{ quickActionShortcutDisplay }}</kbd>
+              <span>{{ t('bigPicture.quickMenu') }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Ctrl+Shift+A</kbd>
+              <span>{{ t('bigPicture.aiAssistant') }}</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Controller Layout Mapping -->
         <div class="surface-panel p-4 rounded-xl bg-white/5">
           <div class="text-sm font-bold text-white/90 mb-3 flex items-center gap-2">
@@ -108,7 +149,7 @@
         </div>
 
         <!-- Keyboard Shortcuts -->
-        <div class="surface-panel p-4 rounded-xl bg-white/5">
+        <div v-if="gamepadConnected" class="surface-panel p-4 rounded-xl bg-white/5">
           <div class="text-sm font-bold text-white/90 mb-3 flex items-center gap-2">
             <v-icon size="18" color="primary">keyboard</v-icon>
             <span>{{ t('bigPicture.keyboardShortcuts') }}</span>
@@ -130,6 +171,10 @@
             <div class="flex items-center gap-2">
               <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">{{ quickActionShortcutDisplay }}</kbd>
               <span>{{ t('bigPicture.quickMenu') }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 rounded bg-white/10 text-white">Ctrl+Shift+A</kbd>
+              <span>{{ t('bigPicture.aiAssistant') }}</span>
             </div>
           </div>
         </div>
@@ -161,6 +206,7 @@ defineEmits<{
 
 const { t } = useI18n()
 const gamepad = useGamepad()
+const gamepadConnected = gamepad.connected
 const gamepadActive = gamepad.isActive
 const buttonBLabel = gamepad.buttonB
 

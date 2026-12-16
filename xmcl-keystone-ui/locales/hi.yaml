@@ -3034,6 +3034,61 @@ gamepad:
   disconnected: कंट्रोलर डिस्कनेक्ट हो गया
 bigPicture:
   title: बिग पिक्चर मोड
+  favorite: पसंदीदा
+  favorited: पसंदीदा में जोड़ा गया
+  unfavorite: पसंदीदा से हटाएँ
+  favorites: पसंदीदा
+  sortInstances: इंस्टेंस क्रमबद्ध करें
+  sortRecent: हाल के
+  sortFavorites: पसंदीदा
+  sortPlaytime: खेलने का समय
+  sortName: नाम
+  screenshotsEmpty: अभी कोई स्क्रीनशॉट नहीं है
+  screenshotsEmptyHint: गेम के दौरान स्क्रीनशॉट (F2) लें ताकि आप उन्हें यहाँ देख सकें या किसी को अपने बिग पिक्चर बैकग्राउंड के रूप में सेट कर सकें।
+  setAsBackground: बैकग्राउंड के रूप में सेट करें
+  backgroundUpdated: बिग पिक्चर बैकग्राउंड अपडेट हो गया
+  networkOnline: ऑनलाइन
+  networkOffline: ऑफ़लाइन
+  toggleFullscreen: फ़ुलस्क्रीन टॉगल करें
+  toggleFullscreenHint: फ़ुलस्क्रीन और विंडो मोड के बीच स्विच करें (F11)।
+  displayAndPerformance: डिस्प्ले और प्रदर्शन
+  performanceMode: प्रदर्शन मोड
+  performanceModeHint: बेहतर FPS और बैटरी लाइफ़ के लिए ब्लर, ग्लो प्रभाव और बैकग्राउंड एनिमेशन कम करें।
+  performanceModeOn: सक्षम (कम प्रभाव)
+  performanceModeOff: अक्षम (पूर्ण दृश्य प्रभाव)
+  uiScale: इंटरफ़ेस स्केल
+  uiScaleHint: हैंडहेल्ड, मॉनिटर या लिविंग-रूम टीवी के लिए बिग पिक्चर का आकार समायोजित करें।
+  scaleCompact: कॉम्पैक्ट
+  scaleNormal: सामान्य
+  scaleLarge: बड़ा
+  clockFormat: घड़ी का प्रारूप
+  clockFormatHint: चुनें कि शीर्ष बार में समय कैसे दिखाया जाए।
+  clockAuto: स्वतः
+  soundEffects: UI ध्वनि प्रभाव
+  soundEffectsHint: बिग पिक्चर में नेविगेट करते समय हल्की कंसोल ध्वनि प्रतिक्रिया चलाएँ।
+  soundEffectsOn: सक्षम
+  soundEffectsOff: म्यूट
+  soundVolume: ध्वनि स्तर
+  resourcePacksSummary: '{enabled} सक्षम · कुल {total}'
+  resourcePacksEmpty: अभी कोई रिसोर्स पैक इंस्टॉल नहीं है
+  enabledPacks: सक्षम पैक
+  availablePacks: उपलब्ध पैक
+  newsSubtitle: नवीनतम Minecraft अपडेट और XMCL ब्लॉग लेख
+  newsEmpty: इस समय कोई समाचार उपलब्ध नहीं है
+  randomInstance: मुझे चौंकाएँ
+  randomInstanceHint: अपनी लाइब्रेरी से किसी यादृच्छिक इंस्टेंस पर जाएँ
+  totalPlaytime: कुल खेलने का समय
+  aiAssistant: AI सहायक
+  aiAssistantDesc: मॉड्स इंस्टॉल करने, क्रैश ठीक करने या इंस्टेंस प्रबंधित करने के लिए AI से पूछें
+  aiAssistantWorking: AI सहायक काम कर रहा है...
+  selectControllerTitle: कंट्रोलर चुनें
+  selectControllerHint: '{count} कंट्रोलर जुड़े हैं — चुनें कि कौन सा बिग पिक्चर को नियंत्रित करेगा।'
+  switchController: कंट्रोलर बदलें
+  switchControllerHint: सक्रिय कंट्रोलर बदलें
+  controllerSlot: 'कंट्रोलर #{index}'
+  pcNoticeTitle: गेमपैड और टीवी के लिए डिज़ाइन किया गया
+  pcNoticeBody: कोई कंट्रोलर नहीं मिला। बिग पिक्चर मोड गेमपैड के साथ सबसे अच्छा काम करता है, हालाँकि आप कीबोर्ड और माउस से भी नेविगेट कर सकते हैं या कभी भी डेस्कटॉप मोड पर लौट सकते हैं।
+  pcNoticeDismiss: समझ गया
   description: Steam Big Picture से प्रेरित फ़ुल-स्क्रीन काउच और गेमपैड अनुभव।
   enter: बिग पिक्चर मोड में प्रवेश करें
   exit: बिग पिक्चर से बाहर निकलें

@@ -3032,6 +3032,61 @@ gamepad:
   disconnected: नियन्त्रकः विच्छिन्नः
 bigPicture:
   title: बृहच्चित्रप्रकारः
+  favorite: प्रियम्
+  favorited: प्रियसूच्यां योजितम्
+  unfavorite: प्रियसूचितः अपनय
+  favorites: प्रियाणि
+  sortInstances: उदाहरणानि क्रमय
+  sortRecent: नूतनम्
+  sortFavorites: प्रियाणि
+  sortPlaytime: क्रीडासमयः
+  sortName: नाम
+  screenshotsEmpty: अधुना कोऽपि पटलचित्रः नास्ति
+  screenshotsEmptyHint: अत्र द्रष्टुं अथवा बृहच्चित्रपृष्ठभूमिरूपेण स्थापयितुं क्रीडामध्ये पटलचित्राणि (F2) गृहाण।
+  setAsBackground: पृष्ठभूमिरूपेण स्थापय
+  backgroundUpdated: बृहच्चित्रपृष्ठभूमिः अद्यतनीकृता
+  networkOnline: सञ्जालयुक्तम्
+  networkOffline: सञ्जालरहितम्
+  toggleFullscreen: पूर्णपटलं परिवर्तय
+  toggleFullscreenHint: पूर्णपटलस्य गवाक्षप्रकारस्य च मध्ये परिवर्तय (F11)।
+  displayAndPerformance: प्रदर्शनं कार्यक्षमता च
+  performanceMode: कार्यक्षमताप्रकारः
+  performanceModeHint: अधिक FPS तथा उत्तमविद्युत्कोषायुषः कृते अस्पष्टता, दीप्तिप्रभावाः, पृष्ठभूमिचलनानि च न्यूनीकुरु।
+  performanceModeOn: सक्रियम् (न्यूनप्रभावाः)
+  performanceModeOff: निष्क्रियम् (पूर्णदृश्यप्रभावाः)
+  uiScale: अन्तरफलकपरिमाणम्
+  uiScaleHint: हस्तयन्त्रेभ्यः, दर्शकेभ्यः, दूरदर्शनेभ्यः वा बृहच्चित्रस्य आकारं समायोजय।
+  scaleCompact: संक्षिप्तम्
+  scaleNormal: सामान्यम्
+  scaleLarge: बृहत्
+  clockFormat: घटिकाप्रारूपम्
+  clockFormatHint: शीर्षपट्टिकायां समयः कथं प्रदर्शनीयः इति चिनु।
+  clockAuto: स्वतः
+  soundEffects: UI ध्वनिप्रभावाः
+  soundEffectsHint: बृहच्चित्रे सञ्चरणसमये सूक्ष्मक्रीडायन्त्रध्वनिं वादय।
+  soundEffectsOn: सक्रियम्
+  soundEffectsOff: मौनम्
+  soundVolume: ध्वनिप्रमाणम्
+  resourcePacksSummary: '{enabled} सक्रियाणि · आहत्य {total}'
+  resourcePacksEmpty: अधुना कोऽपि संसाधनसङ्ग्रहः न स्थापितः
+  enabledPacks: सक्रियसङ्ग्रहाः
+  availablePacks: उपलब्धसङ्ग्रहाः
+  newsSubtitle: नूतनानि Minecraft अद्यतनानि XMCL ब्लोग्-वार्ताश्च
+  newsEmpty: साम्प्रतं कापि वार्ता न उपलभ्यते
+  randomInstance: मां विस्मापय
+  randomInstanceHint: स्वसङ्ग्रहालयात् यादृच्छिकम् उदाहरणं प्रति गच्छ
+  totalPlaytime: कुलक्रीडासमयः
+  aiAssistant: AI सहायकः
+  aiAssistantDesc: मोड्-स्थापनाय, दोषनिवारणाय, उदाहरणप्रबन्धनाय वा AI पृच्छ
+  aiAssistantWorking: AI सहायकः कार्यं करोति...
+  selectControllerTitle: नियन्त्रकं चिनु
+  selectControllerHint: '{count} नियन्त्रकाः सन्धिताः — कः बृहच्चित्रं नियन्त्रयति इति चिनु।'
+  switchController: नियन्त्रकं परिवर्तय
+  switchControllerHint: सक्रियं नियन्त्रकं परिवर्तय
+  controllerSlot: 'नियन्त्रकः #{index}'
+  pcNoticeTitle: क्रीडाफलकेभ्यः दूरदर्शनेभ्यश्च निर्मितम्
+  pcNoticeBody: कोऽपि नियन्त्रकः न लब्धः। बृहच्चित्रप्रकारः क्रीडाफलकेन सह उत्तमरूपेण कार्यं करोति, तथापि भवान् कुञ्जीपटलेन मूषकेण च सञ्चरितुं शक्नोति अथवा कदापि सङ्गणकप्रकारं प्रति प्रत्यागन्तुं शक्नोति।
+  pcNoticeDismiss: अवगतम्
   description: Steam Big Picture इत्यनेन प्रेरितः पूर्णपटलः क्रीडाफलकानुभवः।
   enter: बृहच्चित्रप्रकारे प्रविश
   exit: बृहच्चित्रप्रकारात् निर्गच्छ

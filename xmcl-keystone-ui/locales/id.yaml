@@ -3034,6 +3034,61 @@ gamepad:
   disconnected: Pengontrol Terputus
 bigPicture:
   title: Mode Big Picture
+  favorite: Favorit
+  favorited: Difavoritkan
+  unfavorite: Hapus dari Favorit
+  favorites: Favorit
+  sortInstances: Urutkan instansi
+  sortRecent: Terbaru
+  sortFavorites: Favorit
+  sortPlaytime: Waktu Bermain
+  sortName: Nama
+  screenshotsEmpty: Belum ada tangkapan layar
+  screenshotsEmptyHint: Ambil tangkapan layar di dalam game (F2) untuk melihatnya di sini atau menjadikannya latar belakang Big Picture.
+  setAsBackground: Jadikan Latar Belakang
+  backgroundUpdated: Latar belakang Big Picture diperbarui
+  networkOnline: Daring
+  networkOffline: Luring
+  toggleFullscreen: Alihkan Layar Penuh
+  toggleFullscreenHint: Beralih antara mode layar penuh dan jendela (F11).
+  displayAndPerformance: Tampilan & Performa
+  performanceMode: Mode Performa
+  performanceModeHint: Kurangi efek buram, cahaya, dan animasi latar belakang untuk FPS lebih tinggi dan daya tahan baterai lebih baik.
+  performanceModeOn: Aktif (efek dikurangi)
+  performanceModeOff: Nonaktif (efek visual penuh)
+  uiScale: Skala Antarmuka
+  uiScaleHint: Sesuaikan ukuran Big Picture untuk perangkat genggam, monitor, atau TV ruang keluarga.
+  scaleCompact: Ringkas
+  scaleNormal: Normal
+  scaleLarge: Besar
+  clockFormat: Format Jam
+  clockFormatHint: Pilih cara waktu ditampilkan di bilah atas.
+  clockAuto: Otomatis
+  soundEffects: Efek Suara UI
+  soundEffectsHint: Putar umpan balik audio konsol yang halus saat menavigasi Big Picture.
+  soundEffectsOn: Aktif
+  soundEffectsOff: Dibisukan
+  soundVolume: Volume Suara
+  resourcePacksSummary: '{enabled} aktif · {total} total'
+  resourcePacksEmpty: Belum ada paket sumber daya yang terpasang
+  enabledPacks: Paket Aktif
+  availablePacks: Paket Tersedia
+  newsSubtitle: Pembaruan Minecraft terbaru dan artikel Blog XMCL
+  newsEmpty: Tidak ada berita yang tersedia saat ini
+  randomInstance: Pilih Acak
+  randomInstanceHint: Lompat ke instansi acak dari pustaka Anda
+  totalPlaytime: Total Waktu Bermain
+  aiAssistant: Asisten AI
+  aiAssistantDesc: Minta AI memasang mod, memperbaiki crash, atau mengelola instansi
+  aiAssistantWorking: Asisten AI sedang bekerja...
+  selectControllerTitle: Pilih Pengontrol
+  selectControllerHint: '{count} pengontrol terhubung — pilih mana yang mengendalikan Big Picture.'
+  switchController: Ganti Pengontrol
+  switchControllerHint: Ganti pengontrol aktif
+  controllerSlot: 'Pengontrol #{index}'
+  pcNoticeTitle: Dirancang untuk gamepad & TV
+  pcNoticeBody: Pengontrol tidak terdeteksi. Mode Big Picture paling nyaman digunakan dengan gamepad, namun Anda tetap dapat bernavigasi dengan keyboard dan mouse atau kembali ke Mode Desktop kapan saja.
+  pcNoticeDismiss: Mengerti
   description: Pengalaman layar penuh dan gamepad yang terinspirasi oleh Steam Big Picture.
   enter: Masuk ke mode Big Picture
   exit: Keluar dari Big Picture

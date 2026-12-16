@@ -3034,6 +3034,61 @@ gamepad:
   disconnected: تم فصل يد التحكم
 bigPicture:
   title: وضع Big Picture
+  favorite: مفضلة
+  favorited: في المفضلة
+  unfavorite: إزالة من المفضلة
+  favorites: المفضلة
+  sortInstances: فرز المثيلات
+  sortRecent: الأحدث
+  sortFavorites: المفضلة
+  sortPlaytime: وقت اللعب
+  sortName: الاسم
+  screenshotsEmpty: لا توجد لقطات شاشة بعد
+  screenshotsEmptyHint: التقط لقطات شاشة داخل اللعبة (F2) لتصفحها هنا أو تعيين إحداها كخلفية لوضع Big Picture.
+  setAsBackground: تعيين كخلفية
+  backgroundUpdated: تم تحديث خلفية وضع Big Picture
+  networkOnline: متصل
+  networkOffline: غير متصل
+  toggleFullscreen: تبديل وضع ملء الشاشة
+  toggleFullscreenHint: التبديل بين وضع ملء الشاشة والنافذة (F11).
+  displayAndPerformance: العرض والأداء
+  performanceMode: وضع الأداء
+  performanceModeHint: تقليل التمويه وتأثيرات التوهج وحركات الخلفية لزيادة معدل الإطارات وإطالة عمر البطارية.
+  performanceModeOn: مفعّل (تأثيرات مخففة)
+  performanceModeOff: معطّل (تأثيرات بصرية كاملة)
+  uiScale: حجم الواجهة
+  uiScaleHint: اضبط حجم وضع Big Picture للأجهزة المحمولة أو الشاشات أو أجهزة التلفاز.
+  scaleCompact: مدمج
+  scaleNormal: عادي
+  scaleLarge: كبير
+  clockFormat: تنسيق الساعة
+  clockFormatHint: اختر طريقة عرض الوقت في الشريط العلوي.
+  clockAuto: تلقائي
+  soundEffects: المؤثرات الصوتية للواجهة
+  soundEffectsHint: تشغيل أصوات تنقل خفيفة أثناء التصفح في وضع Big Picture.
+  soundEffectsOn: مفعّلة
+  soundEffectsOff: مكتومة
+  soundVolume: مستوى الصوت
+  resourcePacksSummary: '{enabled} مفعّلة · {total} إجمالي'
+  resourcePacksEmpty: لم يتم تثبيت أي حزم موارد بعد
+  enabledPacks: الحزم المفعّلة
+  availablePacks: الحزم المتاحة
+  newsSubtitle: أحدث تحديثات Minecraft ومقالات مدونة XMCL
+  newsEmpty: لا توجد أخبار متاحة حاليًا
+  randomInstance: فاجئني
+  randomInstanceHint: الانتقال إلى مثيل عشوائي من مكتبتك
+  totalPlaytime: إجمالي وقت اللعب
+  aiAssistant: مساعد الذكاء الاصطناعي
+  aiAssistantDesc: اطلب من الذكاء الاصطناعي تثبيت المودات أو إصلاح الأعطال أو إدارة المثيلات
+  aiAssistantWorking: مساعد الذكاء الاصطناعي يعمل...
+  selectControllerTitle: اختيار يد التحكم
+  selectControllerHint: 'تم توصيل {count} أيدي تحكم — اختر اليد التي تتحكم في وضع Big Picture.'
+  switchController: تبديل يد التحكم
+  switchControllerHint: تبديل يد التحكم النشطة
+  controllerSlot: 'يد التحكم #{index}'
+  pcNoticeTitle: مصمم لأيدي التحكم وأجهزة التلفاز
+  pcNoticeBody: لم يتم اكتشاف يد تحكم. يعمل وضع Big Picture بشكل أفضل مع يد تحكم، لكن لا يزال بإمكانك التنقل باستخدام لوحة المفاتيح والفأرة أو العودة إلى وضع سطح المكتب في أي وقت.
+  pcNoticeDismiss: حسنًا
   description: تجربة ملء الشاشة للأريكة ويد التحكم مستوحاة من Steam Big Picture.
   enter: الدخول إلى وضع Big Picture
   exit: الخروج من Big Picture

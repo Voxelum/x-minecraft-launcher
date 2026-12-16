@@ -1,11 +1,10 @@
 <template>
   <div class="bp-library-root flex-1 flex flex-col justify-between overflow-hidden relative">
-    <!-- Dynamic Ambient Backdrop (Instance Background, Screenshots, or Icon) -->
     <div v-if="backdropUrl" class="bp-backdrop">
-      <transition name="fade-transition">
+      <transition :name="performanceMode ? undefined : 'fade-transition'">
         <div :key="backdropUrl" class="bp-backdrop-inner">
           <video
-            v-if="isVideoBackdrop"
+            v-if="isVideoBackdrop && !performanceMode"
             :src="backdropUrl"
             class="bp-backdrop-ambient"
             autoplay
@@ -217,7 +216,21 @@
                 <span>{{ t('bigPicture.openFolder') }}</span>
               </button>
 
-              <!-- Change Background Button -->
+              <button
+                type="button"
+                class="bp-sec-btn"
+                :class="isCurrentFavorite ? '!border-amber-400/60 !bg-amber-500/15 !text-amber-300' : ''"
+                tabindex="0"
+                data-gamepad-focusable
+                :title="isCurrentFavorite ? t('bigPicture.unfavorite') : t('bigPicture.favorite')"
+                @click="onToggleCurrentFavorite"
+              >
+                <v-icon size="20" :color="isCurrentFavorite ? 'amber' : undefined">
+                  {{ isCurrentFavorite ? 'star' : 'star_border' }}
+                </v-icon>
+                <span>{{ isCurrentFavorite ? t('bigPicture.favorited') : t('bigPicture.favorite') }}</span>
+              </button>
+
               <button
                 type="button"
                 class="bp-sec-btn"
@@ -245,7 +258,6 @@
 
             <!-- Row 2: Console Game Content Strip (Mods, Shaders, Saves, Blueprints) -->
             <div v-if="!isBedrockInstance" class="bp-content-strip">
-              <!-- Manage Mods Button -->
               <button
                 type="button"
                 class="bp-content-btn"
@@ -255,6 +267,17 @@
               >
                 <v-icon size="18">extension</v-icon>
                 <span>{{ t('mod.name', 2) }}</span>
+              </button>
+
+              <button
+                type="button"
+                class="bp-content-btn"
+                tabindex="0"
+                data-gamepad-focusable
+                @click="resourcePacksDrawer = true"
+              >
+                <v-icon size="18">palette</v-icon>
+                <span>{{ t('resourcepack.name', 2) }}</span>
               </button>
 
               <!-- Manage Shaders Button -->
@@ -281,7 +304,6 @@
                 <span>{{ t('save.name', 2) }}</span>
               </button>
 
-              <!-- Manage Blueprints Button -->
               <button
                 type="button"
                 class="bp-content-btn"
@@ -291,6 +313,20 @@
               >
                 <v-icon size="18">view_in_ar</v-icon>
                 <span>{{ t('blueprint.name', 2) }}</span>
+              </button>
+
+              <button
+                type="button"
+                class="bp-content-btn"
+                tabindex="0"
+                data-gamepad-focusable
+                @click="screenshotsDrawer = true"
+              >
+                <v-icon size="18">photo_library</v-icon>
+                <span>{{ t('screenshots.gallery') }}</span>
+                <span v-if="screenshotUrls.length > 0" class="bp-content-count">
+                  {{ screenshotUrls.length }}
+                </span>
               </button>
             </div>
           </div>
@@ -347,44 +383,103 @@
     <!-- Horizontal Shelf / Carousel of Instances -->
     <div class="bp-shelf relative z-10 mx-8 mb-1 mt-1">
       <div class="bp-shelf-header">
-        <div class="flex items-center gap-3 min-w-0 w-full">
-          <span class="bp-shelf-title shrink-0">
-            {{ t('bigPicture.recentInstances') }} ({{ displayInstances.length }})
-          </span>
+        <div class="flex items-center justify-between gap-3 min-w-0 w-full flex-wrap">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <span class="bp-shelf-title shrink-0">
+              {{ t('bigPicture.recentInstances') }} ({{ displayInstances.length }})
+            </span>
 
-          <!-- Folder filter tabs + Create Folder (always available when an instance exists) -->
-          <div v-if="folderTabs.length > 0 || currentInstance" class="bp-folder-tabs">
+            <div v-if="folderTabs.length > 0 || currentInstance" class="bp-folder-tabs">
+              <button
+                v-for="folder in folderTabs"
+                :key="folder.id"
+                type="button"
+                class="bp-folder-tab"
+                :class="{ 'active': selectedFolderId === folder.id }"
+                tabindex="0"
+                data-gamepad-focusable
+                @click="selectFolder(folder.id)"
+                @keydown.enter.prevent="selectFolder(folder.id)"
+              >
+                <v-icon size="14" :style="folder.color ? { color: folder.color } : {}">
+                  {{ folder.icon }}
+                </v-icon>
+                <span>{{ folder.name }}</span>
+                <span class="bp-folder-tab-count">({{ folder.count }})</span>
+              </button>
+
+              <button
+                v-if="currentInstance"
+                type="button"
+                class="bp-folder-tab bp-folder-tab--add"
+                tabindex="0"
+                data-gamepad-focusable
+                :title="t('bigPicture.createFolder')"
+                @click="openCreateFolderDialog"
+                @keydown.enter.prevent="openCreateFolderDialog"
+              >
+                <v-icon size="14">add</v-icon>
+                <span>{{ t('bigPicture.createFolder') }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bp-shelf-tools shrink-0">
+            <div v-if="showShelfSearch" class="bp-shelf-search">
+              <v-icon size="15" class="text-white/50">search</v-icon>
+              <input
+                ref="shelfSearchInputRef"
+                v-model="shelfSearch"
+                type="text"
+                class="bp-shelf-search-input"
+                :placeholder="t('shared.filter')"
+                data-gamepad-focusable
+                @keydown.escape.stop="closeShelfSearch"
+              />
+              <button
+                v-if="shelfSearch"
+                type="button"
+                class="bp-shelf-search-clear"
+                @click="shelfSearch = ''"
+              >
+                <v-icon size="14">close</v-icon>
+              </button>
+            </div>
+
             <button
-              v-for="folder in folderTabs"
-              :key="folder.id"
               type="button"
               class="bp-folder-tab"
-              :class="{ 'active': selectedFolderId === folder.id }"
+              :class="{ active: showShelfSearch || !!shelfSearch }"
               tabindex="0"
               data-gamepad-focusable
-              @click="selectFolder(folder.id)"
-              @keydown.enter.prevent="selectFolder(folder.id)"
+              :title="t('shared.filter')"
+              @click="toggleShelfSearch"
             >
-              <v-icon size="14" :style="folder.color ? { color: folder.color } : {}">
-                {{ folder.icon }}
-              </v-icon>
-              <span>{{ folder.name }}</span>
-              <span class="bp-folder-tab-count">({{ folder.count }})</span>
+              <v-icon size="14">search</v-icon>
             </button>
 
-            <!-- Create Folder Button -->
             <button
-              v-if="currentInstance"
+              v-if="displayInstances.length > 1"
               type="button"
-              class="bp-folder-tab bp-folder-tab--add"
+              class="bp-folder-tab"
               tabindex="0"
               data-gamepad-focusable
-              :title="t('bigPicture.createFolder')"
-              @click="openCreateFolderDialog"
-              @keydown.enter.prevent="openCreateFolderDialog"
+              :title="t('bigPicture.randomInstance')"
+              @click="pickRandomInstance"
             >
-              <v-icon size="14">add</v-icon>
-              <span>{{ t('bigPicture.createFolder') }}</span>
+              <v-icon size="14">casino</v-icon>
+            </button>
+
+            <button
+              type="button"
+              class="bp-folder-tab"
+              tabindex="0"
+              data-gamepad-focusable
+              :title="t('bigPicture.sortInstances')"
+              @click="cycleLibrarySort"
+            >
+              <v-icon size="14">sort</v-icon>
+              <span>{{ activeSortLabel }}</span>
             </button>
           </div>
         </div>
@@ -418,11 +513,14 @@
         >
           <div class="bp-card-image-wrap">
             <img
-              :src="getCardIcon(inst)"
+              :src="instanceIconMap.get(inst.path) || ''"
               class="bp-card-image"
               alt=""
               loading="lazy"
             >
+            <div v-if="favoriteSet.has(inst.path)" class="bp-card-fav-badge">
+              <v-icon size="13" color="amber">star</v-icon>
+            </div>
             <div v-if="isRunning(inst.path)" class="bp-card-status-badge bp-card-status-badge--running">
               <span class="bp-status-pulse-dot" />
               <span>{{ t('bigPicture.running') }}</span>
@@ -442,13 +540,13 @@
               </span>
               <span v-else>{{ inst.runtime.minecraft ? `MC ${inst.runtime.minecraft}` : t('bigPicture.defaultVersion') }}</span>
               <span
-                v-if="getInstanceFolder(inst.path)"
+                v-if="instanceFolderMap.get(inst.path)"
                 class="bp-card-folder-badge"
-                :style="getInstanceFolder(inst.path)?.color ? { color: getInstanceFolder(inst.path)?.color } : {}"
-                :title="getInstanceFolder(inst.path)?.name"
+                :style="instanceFolderMap.get(inst.path)?.color ? { color: instanceFolderMap.get(inst.path)?.color } : {}"
+                :title="instanceFolderMap.get(inst.path)?.name"
               >
                 <v-icon size="11">folder</v-icon>
-                <span>{{ getInstanceFolder(inst.path)?.name }}</span>
+                <span>{{ instanceFolderMap.get(inst.path)?.name }}</span>
               </span>
             </div>
           </div>
@@ -475,17 +573,32 @@
       </div>
     </div>
 
-    <!-- Library-only Drawers -->
+    <BigPictureResourcePacksDrawer
+      v-if="resourcePacksDrawer"
+      v-model="resourcePacksDrawer"
+      @browse-market="emit('browse-market', 'resourcepack')"
+    />
     <BigPictureShadersDrawer
+      v-if="shadersDrawer"
       v-model="shadersDrawer"
       @browse-market="emit('browse-market', 'shader')"
     />
     <BigPictureSavesDrawer
+      v-if="savesDrawer"
       v-model="savesDrawer"
       @browse-market="emit('browse-market', 'datapack')"
     />
     <BigPictureBlueprintsDrawer
+      v-if="blueprintsDrawer"
       v-model="blueprintsDrawer"
+    />
+    <BigPictureScreenshotsDrawer
+      v-if="screenshotsDrawer"
+      v-model="screenshotsDrawer"
+      :urls="screenshotUrls"
+      :instance-path="selectedPath"
+      :instance-name="heroName"
+      @set-background="onScreenshotSetBackground"
     />
 
     <!-- Create Folder Dialog -->
@@ -605,12 +718,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import BigPictureShadersDrawer from './BigPictureShadersDrawer.vue'
-import BigPictureSavesDrawer from './BigPictureSavesDrawer.vue'
-import BigPictureBlueprintsDrawer from './BigPictureBlueprintsDrawer.vue'
+import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { BigPictureBgConfig } from './BigPictureBackgroundDialog.vue'
 import type { BigPictureMarketCategory } from './BigPictureMarket.vue'
+import { useBigPicture, type BigPictureLibrarySort } from '@/composables/bigPicture'
+
+const BigPictureResourcePacksDrawer = defineAsyncComponent(() => import('./BigPictureResourcePacksDrawer.vue'))
+const BigPictureShadersDrawer = defineAsyncComponent(() => import('./BigPictureShadersDrawer.vue'))
+const BigPictureSavesDrawer = defineAsyncComponent(() => import('./BigPictureSavesDrawer.vue'))
+const BigPictureBlueprintsDrawer = defineAsyncComponent(() => import('./BigPictureBlueprintsDrawer.vue'))
+const BigPictureScreenshotsDrawer = defineAsyncComponent(() => import('./BigPictureScreenshotsDrawer.vue'))
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
 import { kInstanceTheme } from '@/composables/instanceTheme'
@@ -629,7 +746,6 @@ import { scrollHorizontallyOnWheel } from '@/util/scrollHorizontallyOnWheel'
 import { injection } from '@/util/inject'
 import { BuiltinImages } from '@/constant'
 import { BaseServiceKey, LaunchServiceKey, BedrockServiceKey, InstanceServiceKey, type BedrockInstallation } from '@xmcl/runtime-api'
-import type { Instance } from '@xmcl/instance'
 
 const props = withDefaults(
   defineProps<{
@@ -648,9 +764,90 @@ const emit = defineEmits<{
   (e: 'open-background'): void
 }>()
 
+const resourcePacksDrawer = ref(false)
 const shadersDrawer = ref(false)
 const savesDrawer = ref(false)
 const blueprintsDrawer = ref(false)
+const screenshotsDrawer = ref(false)
+
+const {
+  performanceMode,
+  favoriteInstances,
+  librarySort,
+  toggleFavorite,
+  playSound,
+  openVirtualKeyboard,
+} = useBigPicture()
+
+const favoriteSet = computed(() => new Set(favoriteInstances.value))
+const isCurrentFavorite = computed(() =>
+  selectedPath.value ? favoriteSet.value.has(selectedPath.value) : false,
+)
+
+function onToggleCurrentFavorite() {
+  if (!selectedPath.value) return
+  toggleFavorite(selectedPath.value)
+  playSound('favorite')
+}
+
+function onScreenshotSetBackground() {
+  bgConfig.value = getBgConfig(selectedPath.value)
+  backdropLoadFailed.value = false
+}
+
+const showShelfSearch = ref(false)
+const shelfSearch = ref('')
+const shelfSearchInputRef = ref<HTMLInputElement | null>(null)
+
+function toggleShelfSearch() {
+  showShelfSearch.value = !showShelfSearch.value
+  playSound('navigate')
+  if (showShelfSearch.value) {
+    nextTick(() => {
+      shelfSearchInputRef.value?.focus()
+      if (gamepadActive.value) {
+        void openVirtualKeyboard()
+      }
+    })
+  } else {
+    shelfSearch.value = ''
+  }
+}
+
+function closeShelfSearch() {
+  showShelfSearch.value = false
+  shelfSearch.value = ''
+}
+
+const SORT_ORDER: BigPictureLibrarySort[] = ['recent', 'favorites', 'playtime', 'name']
+
+const activeSortLabel = computed(() => {
+  switch (librarySort.value) {
+    case 'favorites':
+      return t('bigPicture.sortFavorites')
+    case 'playtime':
+      return t('bigPicture.sortPlaytime')
+    case 'name':
+      return t('bigPicture.sortName')
+    default:
+      return t('bigPicture.sortRecent')
+  }
+})
+
+function cycleLibrarySort() {
+  const idx = SORT_ORDER.indexOf(librarySort.value)
+  librarySort.value = SORT_ORDER[(idx + 1) % SORT_ORDER.length]
+  playSound('tab')
+}
+
+function pickRandomInstance() {
+  const candidates = displayInstances.value.filter((i) => i.path !== selectedPath.value)
+  const pool = candidates.length > 0 ? candidates : displayInstances.value
+  if (pool.length === 0) return
+  const picked = pool[Math.floor(Math.random() * pool.length)]
+  select(picked.path)
+  playSound('favorite')
+}
 
 const { t } = useI18n()
 const { notify } = useNotifier()
@@ -768,6 +965,8 @@ let slideshowTimer: ReturnType<typeof setInterval> | null = null
 
 function startSlideshow() {
   stopSlideshow()
+  if (performanceMode.value) return
+  if (typeof document !== 'undefined' && document.hidden) return
   if (screenshotUrls.value.length > 1) {
     slideshowTimer = setInterval(() => {
       currentScreenshotIndex.value = (currentScreenshotIndex.value + 1) % screenshotUrls.value.length
@@ -782,8 +981,16 @@ function stopSlideshow() {
   }
 }
 
+function onVisibilityChange() {
+  if (document.hidden) {
+    stopSlideshow()
+  } else {
+    startSlideshow()
+  }
+}
+
 watch(
-  screenshotUrls,
+  [screenshotUrls, performanceMode],
   () => {
     currentScreenshotIndex.value = 0
     startSlideshow()
@@ -791,8 +998,17 @@ watch(
   { immediate: true },
 )
 
+onMounted(() => {
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisibilityChange)
+  }
+})
+
 onUnmounted(() => {
   stopSlideshow()
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', onVisibilityChange)
+  }
 })
 
 const activeScreenshotUrl = computed(() => {
@@ -863,10 +1079,6 @@ watch(
     backdropLoadFailed.value = false
   },
 )
-
-function getCardIcon(inst: Instance) {
-  return getInstanceIcon(inst, undefined)
-}
 
 const modLoaderBadge = computed(() => {
   const rt = currentInstance.value?.runtime
@@ -956,10 +1168,12 @@ function formatPlaytime(ms: number) {
 function selectInstance(path: string) {
   if (selectedPath.value !== path) {
     select(path)
+    playSound('navigate')
   }
 }
 
 function onPlayClick() {
+  playSound('launch')
   onLaunchClick()
 }
 
@@ -1089,8 +1303,38 @@ interface FolderTab {
   instancePaths?: string[]
 }
 
+const instanceIconMap = computed(() => {
+  const map = new Map<string, string>()
+  for (const inst of instances.value) {
+    map.set(inst.path, getInstanceIcon(inst, undefined))
+  }
+  return map
+})
+
+const instanceFolderMap = computed(() => {
+  const map = new Map<string, { name: string; color?: string }>()
+  const groupsList = groups.value || []
+  let folderIdx = 1
+  for (const g of groupsList) {
+    if (typeof g !== 'string') {
+      const folderName = g.name?.trim()
+        ? g.name
+        : t('bigPicture.folderNumbered', { number: folderIdx++ })
+      const color = getBaseColor(g.color)
+      for (const p of g.instances) {
+        if (!map.has(p)) {
+          map.set(p, { name: folderName, color })
+        }
+      }
+    }
+  }
+  return map
+})
+
 const folderTabs = computed<FolderTab[]>(() => {
   const allList = instances.value.filter((i) => (i.edition === 'bedrock' ? hasMinecraftLicense.value : true))
+  const allPathSet = new Set(allList.map((i) => i.path))
+  const favPaths = allList.filter((i) => favoriteSet.value.has(i.path)).map((i) => i.path)
   const groupsList = groups.value || []
 
   const namedFolders: FolderTab[] = []
@@ -1099,7 +1343,7 @@ const folderTabs = computed<FolderTab[]>(() => {
   let folderIdx = 1
   for (const g of groupsList) {
     if (typeof g !== 'string') {
-      const paths = g.instances.filter((p) => allList.some((inst) => inst.path === p))
+      const paths = g.instances.filter((p) => allPathSet.has(p))
       for (const p of paths) groupedPaths.add(p)
       const folderName = g.name?.trim()
         ? g.name
@@ -1115,7 +1359,7 @@ const folderTabs = computed<FolderTab[]>(() => {
     }
   }
 
-  if (namedFolders.length === 0) {
+  if (namedFolders.length === 0 && favPaths.length === 0) {
     return []
   }
 
@@ -1126,11 +1370,23 @@ const folderTabs = computed<FolderTab[]>(() => {
       icon: 'apps',
       count: allList.length,
     },
-    ...namedFolders,
   ]
 
+  if (favPaths.length > 0) {
+    tabs.push({
+      id: 'favorites',
+      name: t('bigPicture.favorites'),
+      icon: 'star',
+      color: '#FFC107',
+      count: favPaths.length,
+      instancePaths: favPaths,
+    })
+  }
+
+  tabs.push(...namedFolders)
+
   const ungrouped = allList.filter((i) => !groupedPaths.has(i.path))
-  if (ungrouped.length > 0) {
+  if (namedFolders.length > 0 && ungrouped.length > 0) {
     tabs.push({
       id: 'ungrouped',
       name: t('bigPicture.ungrouped'),
@@ -1147,6 +1403,7 @@ const selectedFolderId = ref('all')
 
 function selectFolder(id: string) {
   selectedFolderId.value = id
+  playSound('tab')
   nextTick(() => {
     const filtered = displayInstances.value
     if (filtered.length > 0 && !filtered.some((i) => i.path === selectedPath.value)) {
@@ -1156,24 +1413,52 @@ function selectFolder(id: string) {
 }
 
 const displayInstances = computed(() => {
-  const base = instances.value.filter((i) => {
+  let list = instances.value.filter((i) => {
     if (i.edition === 'bedrock') {
       return hasMinecraftLicense.value
     }
     return true
   })
 
-  if (selectedFolderId.value === 'all') {
-    return base
+  if (selectedFolderId.value !== 'all') {
+    const activeTab = folderTabs.value.find((f) => f.id === selectedFolderId.value)
+    if (activeTab?.instancePaths) {
+      const allowed = new Set(activeTab.instancePaths)
+      list = list.filter((i) => allowed.has(i.path))
+    }
   }
 
-  const activeTab = folderTabs.value.find((f) => f.id === selectedFolderId.value)
-  if (!activeTab || !activeTab.instancePaths) {
-    return base
+  const q = shelfSearch.value.trim().toLowerCase()
+  if (q) {
+    list = list.filter(
+      (i) =>
+        (i.name || '').toLowerCase().includes(q) ||
+        (i.runtime?.minecraft || '').toLowerCase().includes(q),
+    )
   }
 
-  const allowed = new Set(activeTab.instancePaths)
-  return base.filter((i) => allowed.has(i.path))
+  const sorted = [...list]
+  switch (librarySort.value) {
+    case 'name':
+      sorted.sort((a, b) => (a.name || '').localeCompare(b.name || ''))
+      break
+    case 'playtime':
+      sorted.sort((a, b) => (b.playtime || 0) - (a.playtime || 0))
+      break
+    case 'favorites':
+      sorted.sort((a, b) => {
+        const fa = favoriteSet.value.has(a.path) ? 1 : 0
+        const fb = favoriteSet.value.has(b.path) ? 1 : 0
+        if (fa !== fb) return fb - fa
+        return (b.lastAccessDate || 0) - (a.lastAccessDate || 0)
+      })
+      break
+    default:
+      sorted.sort((a, b) => (b.lastAccessDate || 0) - (a.lastAccessDate || 0))
+      break
+  }
+
+  return sorted
 })
 
 function getBaseColor(val?: string): string | undefined {
@@ -1183,28 +1468,9 @@ function getBaseColor(val?: string): string | undefined {
   return match ? match[0] : undefined
 }
 
-function getInstanceFolder(path: string) {
-  const groupsList = groups.value || []
-  let folderIdx = 1
-  for (const g of groupsList) {
-    if (typeof g !== 'string') {
-      const folderName = g.name?.trim()
-        ? g.name
-        : t('bigPicture.folderNumbered', { number: folderIdx++ })
-      if (g.instances.includes(path)) {
-        return {
-          name: folderName,
-          color: getBaseColor(g.color),
-        }
-      }
-    }
-  }
-  return null
-}
-
 const currentInstanceFolder = computed(() => {
   if (!selectedPath.value) return null
-  return getInstanceFolder(selectedPath.value)
+  return instanceFolderMap.value.get(selectedPath.value) ?? null
 })
 
 function onOpenSettings() {
