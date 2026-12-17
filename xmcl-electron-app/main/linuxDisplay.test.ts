@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest'
-import { getLocalX11Socket, parseSystemdUserEnvironment, resolveLinuxDisplayEnvironment, shouldBlockLinuxDisplayLaunch } from './linuxDisplay'
+import {
+  getLocalX11Socket,
+  parseSystemdUserEnvironment,
+  resolveLinuxDisplayEnvironment,
+  sanitizeLinuxGameEnvironment,
+  shouldBlockLinuxDisplayLaunch,
+} from './linuxDisplay'
 
 describe('linux display environment', () => {
   test('parses systemd user environment values containing equals signs', () => {
@@ -68,7 +74,7 @@ describe('linux display environment', () => {
     )
 
     expect(result).toEqual({ type: 'unavailable', reason: 'sandbox-denied' })
-    expect(shouldBlockLinuxDisplayLaunch(result)).toBe(false)
+    expect(shouldBlockLinuxDisplayLaunch(result)).toBe(true)
   })
 
   test('blocks diagnosed display failures outside a sandbox', () => {
@@ -76,5 +82,42 @@ describe('linux display environment', () => {
       type: 'unavailable',
       reason: 'xwayland-missing',
     })).toBe(true)
+  })
+
+  test('strips Wayland and Flatpak Electron library env vars when launching on X11', () => {
+    const env = {
+      DISPLAY: ':0',
+      WAYLAND_DISPLAY: 'wayland-0',
+      EGL_PLATFORM: 'wayland',
+      FLATPAK_ID: 'app.xmcl.voxelum',
+      LD_LIBRARY_PATH: '/app/opt/xmcl:/custom/lib',
+    }
+    expect(sanitizeLinuxGameEnvironment(env)).toEqual({
+      DISPLAY: ':0',
+      FLATPAK_ID: 'app.xmcl.voxelum',
+      LD_LIBRARY_PATH: '/custom/lib',
+    })
+  })
+
+  test('deletes LD_LIBRARY_PATH completely when only Flatpak Electron path was present', () => {
+    const env = {
+      DISPLAY: ':0',
+      FLATPAK_ID: 'app.xmcl.voxelum',
+      LD_LIBRARY_PATH: '/app/opt/xmcl:',
+    }
+    expect(sanitizeLinuxGameEnvironment(env)).toEqual({
+      DISPLAY: ':0',
+      FLATPAK_ID: 'app.xmcl.voxelum',
+    })
+  })
+
+  test('preserves Wayland env when GLFW_PLATFORM=wayland is explicitly requested', () => {
+    const env = {
+      DISPLAY: ':0',
+      WAYLAND_DISPLAY: 'wayland-0',
+      EGL_PLATFORM: 'wayland',
+      GLFW_PLATFORM: 'wayland',
+    }
+    expect(sanitizeLinuxGameEnvironment(env)).toBe(env)
   })
 })

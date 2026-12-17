@@ -4,7 +4,12 @@ import { existsSync, readdirSync } from 'fs'
 import { delimiter, join } from 'path'
 import { LauncherAppPlugin } from '~/app'
 import { LaunchService } from '~/launch'
-import { parseSystemdUserEnvironment, resolveLinuxDisplayEnvironment, shouldBlockLinuxDisplayLaunch } from './linuxDisplay'
+import {
+  parseSystemdUserEnvironment,
+  resolveLinuxDisplayEnvironment,
+  sanitizeLinuxGameEnvironment,
+  shouldBlockLinuxDisplayLaunch,
+} from './linuxDisplay'
 
 function readSystemdUserEnvironment() {
   return new Promise<NodeJS.ProcessEnv>((resolve) => {
@@ -43,7 +48,16 @@ export const pluginLinuxDisplay: LauncherAppPlugin = async (app) => {
         if (payload.side !== 'client') return
 
         const env = payload.options.extraExecOption?.env ?? process.env
-        if (env.DISPLAY) return
+        if (env.DISPLAY) {
+          const sanitized = sanitizeLinuxGameEnvironment(env)
+          if (sanitized !== env) {
+            payload.options.extraExecOption = {
+              ...payload.options.extraExecOption,
+              env: sanitized,
+            }
+          }
+          return
+        }
 
         const sessionEnvironment = await readSystemdUserEnvironment()
         const result = resolveLinuxDisplayEnvironment(env, sessionEnvironment, {
@@ -51,11 +65,14 @@ export const pluginLinuxDisplay: LauncherAppPlugin = async (app) => {
           x11SocketAvailable: hasX11Socket(),
         })
         if (result.type === 'ready') {
-          if (result.recovered) {
-            logger.log(`Recovered DISPLAY=${result.env.DISPLAY} from the systemd user environment`)
+          const sanitized = sanitizeLinuxGameEnvironment(result.env)
+          if (result.recovered || sanitized !== env) {
+            if (result.recovered) {
+              logger.log(`Recovered DISPLAY=${result.env.DISPLAY} from the systemd user environment`)
+            }
             payload.options.extraExecOption = {
               ...payload.options.extraExecOption,
-              env: result.env,
+              env: sanitized,
             }
           }
           return
