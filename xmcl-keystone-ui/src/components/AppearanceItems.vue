@@ -387,6 +387,9 @@
       <v-btn variant="outlined" class="mr-2" @click="onExportTheme">
         {{ t('setting.themeExport') }}
       </v-btn>
+      <v-btn variant="outlined" class="mr-2" @click="onExportThemeZip">
+        {{ t('setting.themeExportZip') }}
+      </v-btn>
       <v-btn variant="outlined" @click="onImportTheme">
         {{ t('setting.themeImport') }}
       </v-btn>
@@ -837,10 +840,31 @@ function onExportTheme() {
         name: 'xtheme',
         extensions: ['xtheme'],
       },
+      {
+        name: 'zip',
+        extensions: ['zip'],
+      },
     ],
   }).then((v) => {
     if (v.filePath) {
       exportTheme(v.filePath)
+    }
+  })
+}
+
+function onExportThemeZip() {
+  showSaveDialog({
+    title: t('setting.themeExportZip'),
+    filters: [
+      {
+        name: 'zip',
+        extensions: ['zip'],
+      },
+    ],
+  }).then((v) => {
+    if (v.filePath) {
+      const target = v.filePath.toLowerCase().endsWith('.zip') ? v.filePath : `${v.filePath}.zip`
+      exportTheme(target)
     }
   })
 }
@@ -852,7 +876,7 @@ function onImportTheme() {
     filters: [
       {
         name: 'xtheme',
-        extensions: ['xtheme'],
+        extensions: ['xtheme', 'zip'],
       },
     ],
   }).then((v) => {

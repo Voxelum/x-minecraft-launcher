@@ -1,7 +1,8 @@
 import { getRestoreGate } from '~/infra/restoreGate'
 import { recoverRestore } from '~/infra/recoverRestore'
-import { ThemeService as IThemeService, MediaData, StoredTheme, ThemeData, ThemeServiceKey } from '@xmcl/runtime-api'
+import { CommunityTheme, ThemeService as IThemeService, MediaData, StoredTheme, ThemeData, ThemeServiceKey } from '@xmcl/runtime-api'
 import { open, openEntryReadStream, readAllEntries } from '@xmcl/unzip'
+import { createHash } from 'crypto'
 import { fileTypeFromFile as fromFile } from 'file-type'
 import { createWriteStream } from 'fs'
 import { copyFile, emptyDir, ensureDir, existsSync, move, readdir, readFile, readJSON, unlink, writeFile, writeJson } from 'fs-extra'
@@ -15,6 +16,13 @@ import { ZipFile } from 'yazl'
 import { getDesktopWallpaper } from './getDesktopWallpaper'
 
 const MAX_CSS_SIZE = 1024 * 1024 // 1 MB
+const MAX_COMMUNITY_THEME_SIZE = 50 * 1024 * 1024
+const COMMUNITY_THEME_REGISTRY_URL = 'https://raw.githubusercontent.com/Voxelum/theme-xmcl/main/themes.json'
+const COMMUNITY_THEME_ALLOWED_PREFIX = 'https://raw.githubusercontent.com/Voxelum/theme-xmcl/'
+const COMMUNITY_THEME_DOWNLOADS_API = 'https://xmcl.app/api/theme-downloads'
+const COMMUNITY_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const COMMUNITY_VERSION_RE = /^(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}$/
+const COMMUNITY_SHA256_RE = /^[a-f0-9]{64}$/i
 /**
  * The single custom CSS file for the current theme. It lives next to theme.json
  * and is bundled into / replaced by the theme zip. The enable/disable state is
@@ -29,7 +37,7 @@ export class ThemeService extends AbstractService implements IThemeService {
       await recoverRestore(app)
       await this.migrateThemeFolder()
     })
-    getRestoreGate(app).guardMethods(this, ['addMedia', 'removeMedia', 'setCurrentTheme', 'saveThemeToStore', 'loadThemeFromStore', 'deleteStoredTheme', 'importTheme', 'setCustomCss'])
+    getRestoreGate(app).guardMethods(this, ['addMedia', 'removeMedia', 'setCurrentTheme', 'saveThemeToStore', 'loadThemeFromStore', 'deleteStoredTheme', 'importTheme', 'setCustomCss', 'installCommunityTheme'])
   }
 
   /**
@@ -297,7 +305,7 @@ export class ThemeService extends AbstractService implements IThemeService {
       throw new Error('No current theme to export')
     }
 
-    if (!destinationFile.endsWith('.xtheme')) {
+    if (!destinationFile.endsWith('.xtheme') && !destinationFile.endsWith('.zip')) {
       destinationFile += '.xtheme'
     }
 
@@ -363,11 +371,13 @@ export class ThemeService extends AbstractService implements IThemeService {
     await this.setCurrentTheme(data)
 
     // Automatically save the imported theme to store
-    const themeName = basename(zipFilePath, '.xtheme')
+    const themeName = basename(zipFilePath).replace(/\.(xtheme|zip)$/i, '')
     const themesPath = this.getAppDataPath('themes')
     await ensureDir(themesPath)
     const destinationFile = join(themesPath, `${themeName}.xtheme`)
-    await copyFile(zipFilePath, destinationFile)
+    if (zipFilePath !== destinationFile) {
+      await copyFile(zipFilePath, destinationFile)
+    }
 
     // Custom CSS lifecycle is bound to the theme: replace the current css file
     // with whatever the imported theme ships (empty if it ships none).
@@ -392,5 +402,80 @@ export class ThemeService extends AbstractService implements IThemeService {
     }
     await writeFile(this.getCustomCssPath(), css, 'utf-8')
     this.emit('custom-css-changed', css)
+  }
+
+  async getCommunityThemes(): Promise<CommunityTheme[]> {
+    const response = await this.app.fetch(COMMUNITY_THEME_REGISTRY_URL, {
+      headers: { 'cache-control': 'no-cache' },
+    })
+    if (!response.ok) {
+      throw new Error(`Failed to fetch community themes: ${response.status}`)
+    }
+    const registry = await response.json() as { schemaVersion?: number; themes?: CommunityTheme[] }
+    if (registry.schemaVersion !== 1 || !Array.isArray(registry.themes)) {
+      throw new Error('Invalid community theme registry format')
+    }
+    return registry.themes.filter((item) => (
+      typeof item?.id === 'string'
+      && COMMUNITY_SLUG_RE.test(item.id)
+      && typeof item?.version === 'string'
+      && COMMUNITY_VERSION_RE.test(item.version)
+      && typeof item?.packageUrl === 'string'
+      && item.packageUrl.startsWith(COMMUNITY_THEME_ALLOWED_PREFIX)
+      && typeof item?.sha256 === 'string'
+      && COMMUNITY_SHA256_RE.test(item.sha256)
+    ))
+  }
+
+  async getCommunityThemeDownloads(ids: string[]): Promise<Record<string, number>> {
+    if (!ids.length) return {}
+    try {
+      const response = await this.app.fetch(
+        `${COMMUNITY_THEME_DOWNLOADS_API}?ids=${encodeURIComponent(ids.join(','))}`,
+        { headers: { 'cache-control': 'no-cache' } },
+      )
+      if (!response.ok) return {}
+      const payload = await response.json() as { counts?: Record<string, number> }
+      return payload && payload.counts && typeof payload.counts === 'object' ? payload.counts : {}
+    } catch {
+      return {}
+    }
+  }
+
+  async installCommunityTheme(theme: CommunityTheme): Promise<ThemeData> {
+    await recoverRestore(this.app)
+    if (!COMMUNITY_SLUG_RE.test(theme.id) || !COMMUNITY_VERSION_RE.test(theme.version)) {
+      throw new Error('Invalid community theme identifier')
+    }
+    if (!theme.packageUrl.startsWith(COMMUNITY_THEME_ALLOWED_PREFIX)) {
+      throw new Error('Untrusted community theme package URL')
+    }
+    if (!COMMUNITY_SHA256_RE.test(theme.sha256)) {
+      throw new Error('Invalid community theme checksum')
+    }
+    const response = await this.app.fetch(theme.packageUrl)
+    if (!response.ok) {
+      throw new Error(`Failed to download theme package: ${response.status}`)
+    }
+    const arrayBuffer = await response.arrayBuffer()
+    if (arrayBuffer.byteLength === 0 || arrayBuffer.byteLength > MAX_COMMUNITY_THEME_SIZE) {
+      throw new Error('Theme package size out of allowed bounds')
+    }
+    const buffer = Buffer.from(arrayBuffer)
+    const digest = createHash('sha256').update(buffer).digest('hex')
+    if (digest !== theme.sha256.toLowerCase()) {
+      throw new Error('Theme package SHA-256 verification failed')
+    }
+    const themesPath = this.getAppDataPath('themes')
+    await ensureDir(themesPath)
+    const destinationFile = join(themesPath, `${theme.id}-${theme.version}.xtheme`)
+    await writeFile(destinationFile, buffer)
+    const data = await this.importTheme(destinationFile)
+    this.app.fetch(COMMUNITY_THEME_DOWNLOADS_API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id: `${theme.id}@${theme.version}` }),
+    }).catch(() => {})
+    return data
   }
 }

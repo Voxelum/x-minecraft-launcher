@@ -68,6 +68,20 @@
       <!-- Theme Store Management (always shown) -->
       <v-divider class="my-4" />
       <SettingItem
+        :title="t('setting.communityThemes.title')"
+        :description="t('setting.communityThemes.description')"
+      >
+        <template #action>
+          <v-btn color="primary" variant="tonal" @click="showCommunityDialog = true">
+            <v-icon start size="small">palette</v-icon>
+            {{ t('setting.communityThemes.browse') }}
+          </v-btn>
+        </template>
+      </SettingItem>
+      <CommunityThemesDialog v-model="showCommunityDialog" />
+
+      <v-divider class="my-4" />
+      <SettingItem
         :title="t('setting.themeStore.name')"
         :description="t('setting.themeStore.description')"
       >
@@ -214,6 +228,7 @@
 <script setup lang="ts">
 import AppearanceItems from '@/components/AppearanceItems.vue'
 import SettingCard from '@/components/SettingCard.vue'
+import CommunityThemesDialog from '@/components/CommunityThemesDialog.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 import SettingItemSwitcher from '@/components/SettingItemSwitcher.vue'
@@ -266,6 +281,7 @@ async function confirmResetTheme() {
 
 // --- Theme Store Management ---
 const showSaveDialog = ref(false)
+const showCommunityDialog = ref(false)
 const showLoadConfirmDialog = ref(false)
 const newThemeName = ref('')
 const pendingLoadThemeName = ref('')

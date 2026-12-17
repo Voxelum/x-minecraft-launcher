@@ -3,13 +3,19 @@ AppAddInstanceDialog:
   createTitle: গেম তৈরি করুন
   serverTitle: আপনার সার্ভার ঠিকানা লিখুন
 AppShareInstanceDialog:
-  editScopeDescription: ল্যানে চলমান এই গেমটি শনাক্ত করার পর পিয়াররা যেসব ফাইল আনতে পারবে সেগুলো নির্বাচন করুন।
+  editScopeDescription: ল্যানে চলমান এই গেমটি শনাক্ত করার পর পিয়াররা যেসব ফাইল
+    আনতে পারবে সেগুলো নির্বাচন করুন।
   editScopeTitle: শেয়ারের পরিধি সম্পাদনা করুন
   instanceToShare: চলমান গেম
-  alterDownloadDescription: আপনি যদি বর্তমান ইনস্ট্যান্সটি এলোমেলো করতে না চান, তবে আপনি অন্য পিয়ারের কনফিগারেশন থেকে একটি নতুন ইনস্ট্যান্স তৈরি করতে পারেন। ইনস্ট্যান্স তৈরি করতে নিচের বোতামে ক্লিক করুন।
+  alterDownloadDescription: আপনি যদি বর্তমান ইনস্ট্যান্সটি এলোমেলো করতে না চান,
+    তবে আপনি অন্য পিয়ারের কনফিগারেশন থেকে একটি নতুন ইনস্ট্যান্স তৈরি করতে
+    পারেন। ইনস্ট্যান্স তৈরি করতে নিচের বোতামে ক্লিক করুন।
   baseInfo: প্রাথমিক সেটিংস
-  description: আপনি প্রোফাইলটি শেয়ার করার পর, অন্য স্থান থেকে আপনার পিসির মাধ্যমে এই ফাইলগুলো ডাউনলোড করা যাবে।
-  downloadDescription: অনুগ্রহ করে আপনার পিয়ারের প্রদান করা ফাইলগুলো যাচাই করুন। আপনি যে ফাইলটি ডাউনলোড করতে চান তা নির্বাচন করুন। এটি বর্তমান ইনস্ট্যান্স {name}-এ রাখা হবে।
+  description: আপনি প্রোফাইলটি শেয়ার করার পর, অন্য স্থান থেকে আপনার পিসির মাধ্যমে
+    এই ফাইলগুলো ডাউনলোড করা যাবে।
+  downloadDescription: অনুগ্রহ করে আপনার পিয়ারের প্রদান করা ফাইলগুলো যাচাই করুন।
+    আপনি যে ফাইলটি ডাউনলোড করতে চান তা নির্বাচন করুন। এটি বর্তমান ইনস্ট্যান্স
+    {name}-এ রাখা হবে।
   downloadNotifyTitle: '{user}-এর থেকে ইনস্ট্যান্স ডাউনলোড করুন'
   downloadTitle: অন্যান্য পিয়ারদের থেকে ফাইল ডাউনলোড করুন
   filesToDownload: ডাউনলোড করার জন্য ফাইল বেছে নিন
@@ -37,43 +43,62 @@ agent:
   bubbleQuickReplySend: "উত্তর পাঠান"
   bubbleReply: "চ্যাট খুলুন"
   createSkinTitle: "AI দিয়ে স্কিন ডিজাইন করুন"
-  createSkinDesc: "পছন্দের স্টাইল বলুন বা বর্তমান স্কিন বদলান — 3D লেয়ারসহ Classic (4px) ও Slim (3px) সমর্থিত।"
+  createSkinDesc: "পছন্দের স্টাইল বলুন বা বর্তমান স্কিন বদলান — 3D লেয়ারসহ Classic
+    (4px) ও Slim (3px) সমর্থিত।"
   createSkinCta: "AI দিয়ে ডিজাইন"
-  createSkinPrompt: "আমাকে একটি কাস্টম Minecraft প্লেয়ার স্কিন বানাতে সাহায্য করুন। থিম, হাতের মডেল (Classic বা Slim), রঙ ও পোশাক সম্পর্কে জিজ্ঞাসা করুন।"
+  createSkinPrompt: "আমাকে একটি কাস্টম Minecraft প্লেয়ার স্কিন বানাতে সাহায্য
+    করুন। থিম, হাতের মডেল (Classic বা Slim), রঙ ও পোশাক সম্পর্কে জিজ্ঞাসা করুন।"
   createSkinChipNew: "নতুন স্কিন"
   createSkinChipRemix: "আমার স্কিন রিমিক্স"
-  createSkinRemixPrompt: "আমার বর্তমান Minecraft স্কিনটি লোড করুন যাতে আলাদা লেয়ারে নতুন পোশাক বা অ্যাক্সেসরি যোগ করতে পারি।"
+  createSkinRemixPrompt: "আমার বর্তমান Minecraft স্কিনটি লোড করুন যাতে আলাদা
+    লেয়ারে নতুন পোশাক বা অ্যাক্সেসরি যোগ করতে পারি।"
   createBlueprintTitle: "AI দিয়ে ব্লুপ্রিন্ট তৈরি করুন"
-  createBlueprintDesc: "বাড়ি, টাওয়ার বা দৃশ্য বর্ণনা করুন—AI প্রিভিউ ও এক্সপোর্টযোগ্য 3D ভক্সেল ব্লুপ্রিন্ট তৈরি করবে।"
+  createBlueprintDesc: "বাড়ি, টাওয়ার বা দৃশ্য বর্ণনা করুন—AI প্রিভিউ ও
+    এক্সপোর্টযোগ্য 3D ভক্সেল ব্লুপ্রিন্ট তৈরি করবে।"
   createBlueprintCta: "AI দিয়ে তৈরি"
-  createBlueprintPrompt: "আমাকে একটি কাস্টম Minecraft ভক্সেল ব্লুপ্রিন্ট বানাতে সাহায্য করুন। কী ধরনের স্থাপনা, স্টাইল ও আকার চাই জিজ্ঞাসা করুন।"
+  createBlueprintPrompt: "আমাকে একটি কাস্টম Minecraft ভক্সেল ব্লুপ্রিন্ট বানাতে
+    সাহায্য করুন। কী ধরনের স্থাপনা, স্টাইল ও আকার চাই জিজ্ঞাসা করুন।"
   createBlueprintChipHouse: "আরামদায়ক কটেজ"
-  createBlueprintHousePrompt: "ঢালু ছাদ, লণ্ঠন বারান্দা ও আসবাবপত্রসহ একটি মধ্যযুগীয় কাঠ-পাথরের কটেজের ব্লুপ্রিন্ট তৈরি করুন।"
+  createBlueprintHousePrompt: "ঢালু ছাদ, লণ্ঠন বারান্দা ও আসবাবপত্রসহ একটি
+    মধ্যযুগীয় কাঠ-পাথরের কটেজের ব্লুপ্রিন্ট তৈরি করুন।"
   createBlueprintChipTower: "ওয়াচটাওয়ার"
-  createBlueprintTowerPrompt: "প্যাঁচানো সিঁড়ি, প্রাকার ও উজ্জ্বল লণ্ঠনসহ একটি মধ্যযুগীয় পাথরের ওয়াচটাওয়ার ব্লুপ্রিন্ট তৈরি করুন।"
+  createBlueprintTowerPrompt: "প্যাঁচানো সিঁড়ি, প্রাকার ও উজ্জ্বল লণ্ঠনসহ একটি
+    মধ্যযুগীয় পাথরের ওয়াচটাওয়ার ব্লুপ্রিন্ট তৈরি করুন।"
   createResourcePackTitle: "AI দিয়ে মডেল ও টেক্সচার বানান"
-  createResourcePackDesc: "কাস্টম 3D ব্লক, আইটেম বা টেক্সচার ডিজাইন করে সরাসরি সক্রিয় রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
+  createResourcePackDesc: "কাস্টম 3D ব্লক, আইটেম বা টেক্সচার ডিজাইন করে সরাসরি
+    সক্রিয় রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
   createResourcePackCta: "AI দিয়ে তৈরি"
-  createResourcePackPrompt: "3D মডেল বা পিক্সেল টেক্সচারসহ কাস্টম Minecraft রিসোর্স প্যাক বানাতে সাহায্য করুন। কী ডিজাইন করতে চাই জিজ্ঞাসা করুন।"
+  createResourcePackPrompt: "3D মডেল বা পিক্সেল টেক্সচারসহ কাস্টম Minecraft
+    রিসোর্স প্যাক বানাতে সাহায্য করুন। কী ডিজাইন করতে চাই জিজ্ঞাসা করুন।"
   createResourcePackChipModel: "কাস্টম 3D আইটেম"
-  createResourcePackModelPrompt: "একটি কাস্টম 3D Minecraft আইটেম বা ব্লক মডেল ডিজাইন করে এই ইনস্ট্যান্সের রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
+  createResourcePackModelPrompt: "একটি কাস্টম 3D Minecraft আইটেম বা ব্লক মডেল
+    ডিজাইন করে এই ইনস্ট্যান্সের রিসোর্স প্যাক হিসেবে এক্সপোর্ট করুন।"
   createResourcePackChipRetexture: "ভ্যানিলা রিটেক্সচার"
-  createResourcePackRetexturePrompt: "বিদ্যমান একটি ভ্যানিলা Minecraft ব্লক বা আইটেমের টেক্সচার নতুন করে এঁকে রিসোর্স প্যাক বানাতে সাহায্য করুন।"
+  createResourcePackRetexturePrompt: "বিদ্যমান একটি ভ্যানিলা Minecraft ব্লক বা
+    আইটেমের টেক্সচার নতুন করে এঁকে রিসোর্স প্যাক বানাতে সাহায্য করুন।"
   createDatapackTitle: "AI দিয়ে ডেটাপ্যাক ও স্থাপনা বানান"
-  createDatapackDesc: "কাস্টম আইটেম, ইন্টারঅ্যাক্টিভ ব্লক বা প্রাকৃতিকভাবে তৈরি হওয়া স্থাপনা বানিয়ে ওয়ার্ল্ডে চালু করুন।"
+  createDatapackDesc: "কাস্টম আইটেম, ইন্টারঅ্যাক্টিভ ব্লক বা প্রাকৃতিকভাবে তৈরি
+    হওয়া স্থাপনা বানিয়ে ওয়ার্ল্ডে চালু করুন।"
   createDatapackCta: "AI দিয়ে তৈরি"
-  createDatapackPrompt: "আমার Minecraft ওয়ার্ল্ডের জন্য কাস্টম ডেটাপ্যাক বা স্থাপনা বানাতে সাহায্য করুন। কী ফিচার বা স্থাপনা চাই জিজ্ঞাসা করুন।"
+  createDatapackPrompt: "আমার Minecraft ওয়ার্ল্ডের জন্য কাস্টম ডেটাপ্যাক বা
+    স্থাপনা বানাতে সাহায্য করুন। কী ফিচার বা স্থাপনা চাই জিজ্ঞাসা করুন।"
   createDatapackChipItem: "আইটেম ও রেসিপি"
-  createDatapackItemPrompt: "আমার ওয়ার্ল্ডের জন্য কাস্টম 3D মডেলের আইটেম ও ক্রাফটিং রেসিপিসহ একটি ডেটাপ্যাক তৈরি করুন।"
+  createDatapackItemPrompt: "আমার ওয়ার্ল্ডের জন্য কাস্টম 3D মডেলের আইটেম ও
+    ক্রাফটিং রেসিপিসহ একটি ডেটাপ্যাক তৈরি করুন।"
   createDatapackChipStructure: "ওয়ার্ল্ডজেন স্থাপনা"
-  createDatapackStructurePrompt: "একটি স্থাপনার ব্লুপ্রিন্ট তৈরি করে আমার ওয়ার্ল্ডে প্রাকৃতিকভাবে জেনারেট হওয়া ডেটাপ্যাক হিসেবে প্যাকেজ করুন।"
-  accessRequiredHint: বিল্ট-ইন এজেন্ট ব্যবহার করতে XMCL-এ সাবস্ক্রাইব করুন, অথবা সেটিংসে নিজের AI প্রদানকারী কনফিগার করুন।
+  createDatapackStructurePrompt: "একটি স্থাপনার ব্লুপ্রিন্ট তৈরি করে আমার
+    ওয়ার্ল্ডে প্রাকৃতিকভাবে জেনারেট হওয়া ডেটাপ্যাক হিসেবে প্যাকেজ করুন।"
+  accessRequiredHint: বিল্ট-ইন এজেন্ট ব্যবহার করতে XMCL-এ সাবস্ক্রাইব করুন, অথবা
+    সেটিংসে নিজের AI প্রদানকারী কনফিগার করুন।
   subscribeXmcl: XMCL-এ সাবস্ক্রাইব করুন
   callingTool: '{name}-কে কল করা হচ্ছে…'
   disabledPlaceholder: এজেন্ট নিষ্ক্রিয়
-  emptyHint: এজেন্টকে আপনার ইনস্ট্যান্স পরীক্ষা করতে, মড চালু/বন্ধ করতে, লগ পড়তে অথবা ক্র্যাশ নির্ণয় করতে বলুন।
+  emptyHint: এজেন্টকে আপনার ইনস্ট্যান্স পরীক্ষা করতে, মড চালু/বন্ধ করতে, লগ পড়তে
+    অথবা ক্র্যাশ নির্ণয় করতে বলুন।
   inputPlaceholder: এজেন্টকে জিজ্ঞাসা করুন… (পাঠাতে Enter, নতুন লাইনের জন্য Shift+Enter চাপুন)
-  notConfiguredHint: সেটিংস → সাধারণ → এআই এজেন্ট-এ একটি API কী, মডেল এবং OpenAI-সামঞ্জস্যপূর্ণ এন্ডপয়েন্ট সেট করুন। উদাহরণস্বরূপ, OpenAI বা Claude-সামঞ্জস্যপূর্ণ গেটওয়ে ব্যবহার করুন।
+  notConfiguredHint: সেটিংস → সাধারণ → এআই এজেন্ট-এ একটি API কী, মডেল এবং
+    OpenAI-সামঞ্জস্যপূর্ণ এন্ডপয়েন্ট সেট করুন। উদাহরণস্বরূপ, OpenAI বা
+    Claude-সামঞ্জস্যপূর্ণ গেটওয়ে ব্যবহার করুন।
   notConfiguredTitle: এজেন্ট কনফিগার করা হয়নি
   openSettings: সেটিংস খুলুন
   reset: কথোপকথন রিসেট করুন
@@ -81,9 +106,12 @@ agent:
   statusDisabled: নিষ্ক্রিয় — API কী অনুপস্থিত
   statusReady: প্রস্তুত
   statusWorking: কাজ করছে…
-  suggestion1: এই ইনস্ট্যান্সটিকে একটি নতুন মাইনক্রাফট সংস্করণে আপগ্রেড করুন এবং তার সাথে সামঞ্জস্য রাখতে মডগুলো আপডেট করুন
-  suggestion2: আমার মডগুলো ক্র্যাশ করছে — কারণটি খুঁজুন এবং কীভাবে এটি ঠিক করা যায় তা আমাকে বলুন
-  suggestion3: 'একটি মডপ্যাক তৈরি করুন: আমার পছন্দের ফিচারের জন্য মড খুঁজুন এবং সেগুলো এই ইনস্ট্যান্সে ইনস্টল করুন'
+  suggestion1: এই ইনস্ট্যান্সটিকে একটি নতুন মাইনক্রাফট সংস্করণে আপগ্রেড করুন এবং
+    তার সাথে সামঞ্জস্য রাখতে মডগুলো আপডেট করুন
+  suggestion2: আমার মডগুলো ক্র্যাশ করছে — কারণটি খুঁজুন এবং কীভাবে এটি ঠিক করা
+    যায় তা আমাকে বলুন
+  suggestion3: 'একটি মডপ্যাক তৈরি করুন: আমার পছন্দের ফিচারের জন্য মড খুঁজুন এবং
+    সেগুলো এই ইনস্ট্যান্সে ইনস্টল করুন'
   thinking: ভাবছে…
   title: XMCL এজেন্ট
   toggleHint: টগল করার জন্য
@@ -105,7 +133,8 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: মড সামঞ্জস্যতা রিপোর্ট
   passiveModDiagnosisError: সামঞ্জস্যতা নির্ণয় ব্যর্থ হয়েছে
-  passiveModDiagnosisSummary: '{checked}টি মড পরীক্ষা করা হয়েছে · {incompatibilities}টি অসামঞ্জস্য · {duplicates}টি প্রতিলিপি'
+  passiveModDiagnosisSummary: '{checked}টি মড পরীক্ষা করা হয়েছে ·
+    {incompatibilities}টি অসামঞ্জস্য · {duplicates}টি প্রতিলিপি'
   passiveModDuplicate: 'প্রতিলিপি {mod}: {files}'
   passiveModInstalled: '{version} ইনস্টল করা হয়েছে'
   toolArguments: প্যারামিটার (Arguments)
@@ -128,33 +157,41 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "৩য় ব্যক্তি"
   preview3dFirstPerson: "১ম ব্যক্তি"
-  aiBalanceInsufficient: "অতিরিক্ত AI সমস্যা সমাধানের জন্য আপনার XMCL Together ব্যালেন্স পর্যাপ্ত নয়। মাল্টিপ্লেয়ার → বিলিং থেকে ব্যালেন্স যোগ করুন।"
+  aiBalanceInsufficient: "অতিরিক্ত AI সমস্যা সমাধানের জন্য আপনার XMCL Together
+    ব্যালেন্স পর্যাপ্ত নয়। মাল্টিপ্লেয়ার → বিলিং থেকে ব্যালেন্স যোগ করুন।"
 ago:
   day: '{duration} দিন আগে | {duration} দিন আগে'
   hour: '{duration} ঘণ্টা আগে | {duration} ঘণ্টা আগে'
   minute: '{duration} মিনিট আগে | {duration} মিনিট আগে'
   second: '{duration} সেকেন্ড আগে | {duration} সেকেন্ড আগে'
 askAICrash:
-  agentNotConfigured: লঞ্চারের বিল্ট-ইন এজেন্টকে এটি নির্ণয় এবং সমাধান করতে দেওয়ার জন্য সেটিংসে একজন এআই প্রোভাইডার এবং এপিআই কী যুক্ত করুন।
+  agentNotConfigured: লঞ্চারের বিল্ট-ইন এজেন্টকে এটি নির্ণয় এবং সমাধান করতে
+    দেওয়ার জন্য সেটিংসে একজন এআই প্রোভাইডার এবং এপিআই কী যুক্ত করুন।
   askAgent: বিল্ট-ইন এআই এজেন্টের সাহায্যে ক্র্যাশ নির্ণয় করুন
   copyPrompt: এআই-কে জিজ্ঞাসা করার প্রম্পটটি কপি করুন
-  description: গেম ক্র্যাশ বুঝতে এআই-এর সাহায্য নিন! এই গেম ক্র্যাশ সম্পর্কে এআই-কে জিজ্ঞাসা করতে নিচের নির্দেশাবলী অনুসরণ করুন!
+  description: গেম ক্র্যাশ বুঝতে এআই-এর সাহায্য নিন! এই গেম ক্র্যাশ সম্পর্কে
+    এআই-কে জিজ্ঞাসা করতে নিচের নির্দেশাবলী অনুসরণ করুন!
   orExternal: অথবা একটি এক্সটার্নাল এআই ব্যবহার করুন
   selectPlatform: একটি এআই প্ল্যাটফর্ম খুলুন এবং এইমাত্র কপি করা প্রম্পটটি পেস্ট করুন।
   setupAgent: এআই এজেন্ট সেট আপ করুন
 authProfileAddedNotification: অথ প্রোফাইল {name} যোগ করা হয়েছে
 bedrock:
-  description: মাইনক্রাফট বেডরক এডিশন মাইক্রোসফট স্টোরের মাধ্যমে ইনস্টল ও চালু করা হয়। আপনার মাইক্রোসফট অ্যাকাউন্টে একটি বেডরক লাইসেন্স থাকতে হবে।
+  description: মাইনক্রাফট বেডরক এডিশন মাইক্রোসফট স্টোরের মাধ্যমে ইনস্টল ও চালু করা
+    হয়। আপনার মাইক্রোসফট অ্যাকাউন্টে একটি বেডরক লাইসেন্স থাকতে হবে।
   install: মাইক্রোসফট স্টোর থেকে পান
   installFailed: মাইক্রোসফট স্টোর খুলতে ব্যর্থ হয়েছে
   installed: 'ইনস্টল করা হয়েছে: {version}'
   launchHint: বেডরক এডিশন শুরু করতে লঞ্চ বোতামটি ব্যবহার করুন।
   installBedrockVersion: বেডরক {version} ডাউনলোড করা হচ্ছে
-  licenseRequired: বেডরক এডিশন ইনস্টল করতে এবং খেলতে মাইনক্রাফটের মালিকানাধীন একটি মাইক্রোসফট অ্যাকাউন্ট দিয়ে সাইন ইন করুন।
+  licenseRequired: বেডরক এডিশন ইনস্টল করতে এবং খেলতে মাইনক্রাফটের মালিকানাধীন একটি
+    মাইক্রোসফট অ্যাকাউন্ট দিয়ে সাইন ইন করুন।
   refresh: রিফ্রেশ করুন
   versionsTitle: সংস্করণ ম্যানেজার
-  versionsHint: মাইক্রোসফটের সার্ভার থেকে একাধিক বেডরক সংস্করণ ডাউনলোড করুন এবং সেগুলির মধ্যে পরিবর্তন করুন। উইন্ডোজে একবারে কেবল একটি সংস্করণই নিবন্ধিত করা যেতে পারে, তাই কোনো সংস্করণ খেললে সেটি পুনরায় নিবন্ধিত হয়।
-  versionsError: সংস্করণ তালিকা লোড করতে ব্যর্থ হয়েছে। আপনার নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।
+  versionsHint: মাইক্রোসফটের সার্ভার থেকে একাধিক বেডরক সংস্করণ ডাউনলোড করুন এবং
+    সেগুলির মধ্যে পরিবর্তন করুন। উইন্ডোজে একবারে কেবল একটি সংস্করণই নিবন্ধিত করা
+    যেতে পারে, তাই কোনো সংস্করণ খেললে সেটি পুনরায় নিবন্ধিত হয়।
+  versionsError: সংস্করণ তালিকা লোড করতে ব্যর্থ হয়েছে। আপনার নেটওয়ার্ক পরীক্ষা
+    করে আবার চেষ্টা করুন।
   channel: চ্যানেল
   channelRelease: রিলিজ
   channelBeta: বেটা
@@ -163,7 +200,8 @@ bedrock:
   play: খেলুন
   download: ডাউনলোড করুন
   installedTag: ইনস্টল করা
-  developerModeRequired: ডাউনলোড করা সংস্করণ নিবন্ধনের জন্য উইন্ডোজ ডেভেলপার মোড প্রয়োজন। এটি সক্রিয় করতে প্রশাসকের (administrator) অনুমতির অনুরোধ করা হবে।
+  developerModeRequired: ডাউনলোড করা সংস্করণ নিবন্ধনের জন্য উইন্ডোজ ডেভেলপার মোড
+    প্রয়োজন। এটি সক্রিয় করতে প্রশাসকের (administrator) অনুমতির অনুরোধ করা হবে।
   enableDeveloperMode: ডেভেলপার মোড সক্রিয় করুন
   enableDeveloperModeFailed: ডেভেলপার মোড সক্রিয় করতে ব্যর্থ হয়েছে
   downloadFailed: বেডরক {version} ডাউনলোড করতে ব্যর্থ হয়েছে
@@ -192,7 +230,9 @@ backup:
   modsListOnly: Mod list only (lightweight)
   modsNone: Exclude mods
   noInstancesFound: No instances found in launcher.
-  excludeLibrariesNotice: Core library files, Minecraft assets, and temporary caches are excluded automatically to keep the archive compact. They will be downloaded automatically when launched.
+  excludeLibrariesNotice: Core library files, Minecraft assets, and temporary
+    caches are excluded automatically to keep the archive compact. They will be
+    downloaded automatically when launched.
   create: ব্যাকআপ তৈরি করুন
   createTitle: Create XMCL Backup Archive
   saveDialogTitle: Save XMCL Backup Archive
@@ -235,7 +275,8 @@ backup:
   stageLabel: 'Stage: {stage}'
   searchInstancesPlaceholder: Search instances by name or version...
   selectBackupFilePrompt: Select a backup archive to restore
-  selectBackupFileDescription: Choose a .xmclbackup or .zip file containing your saved XMCL data and instances.
+  selectBackupFileDescription: Choose a .xmclbackup or .zip file containing your
+    saved XMCL data and instances.
   selectFile: Choose File
   selectBackupFileTitle: Open XMCL Backup Archive
   createdOn: Created on {date}
@@ -254,18 +295,24 @@ backup:
   conflictSkip: Skip instances that already exist on disk
   restoreError: Failed to restore backup
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check
+    the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Create Backup
-  createBackupDescription: Save your launcher settings, collections, custom themes, and instances to a single portable archive file.
+  createBackupDescription: Save your launcher settings, collections, custom
+    themes, and instances to a single portable archive file.
   restoreBackupTitle: Restore Backup
-  restoreBackupDescription: Restore settings, themes, collections, or game instances from a previously saved backup archive.
+  restoreBackupDescription: Restore settings, themes, collections, or game
+    instances from a previously saved backup archive.
   portableArchiveNoticeTitle: Portable Single-File Backups
-  portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
+  portableArchiveNoticeDescription: Backups are saved as single .xmclbackup
+    archives. You can easily keep them safe, copy them to a USB drive, or sync
+    them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: ব্যাকগ্রাউন্ড অটো-ব্যাকআপ
-  autoBackupDescription: নির্ধারিত সময় অনুযায়ী ব্যাকগ্রাউন্ডে এক বা একাধিক নির্বাচিত ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে ব্যাকআপ করুন
+  autoBackupDescription: নির্ধারিত সময় অনুযায়ী ব্যাকগ্রাউন্ডে এক বা একাধিক
+    নির্বাচিত ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে ব্যাকআপ করুন
   autoBackupStatusRunning: ব্যাকআপ হচ্ছে...
   autoBackupStatusEnabled: সক্রিয়
   autoBackupStatusDisabled: নিষ্ক্রিয়
@@ -388,10 +435,12 @@ curseforgeCategory:
 dataMigration:
   apply: মাইগ্রেশন শুরু করুন
   placeholder: ডিরেক্টরি নির্বাচন করতে অনুগ্রহ করে এখানে ক্লিক করুন
-  setRootCause: মাইগ্রেশনের সময় লঞ্চার বন্ধ করলে আপনার ডেটা (মানচিত্র, রিসোর্স প্যাক, মড) হারিয়ে যাবে!
+  setRootCause: মাইগ্রেশনের সময় লঞ্চার বন্ধ করলে আপনার ডেটা (মানচিত্র, রিসোর্স
+    প্যাক, মড) হারিয়ে যাবে!
   setRootDescription: এটি লঞ্চারের স্টোরেজের অবস্থান পরিবর্তন করবে।
   setRootTitle: স্টোরেজের অবস্থান পরিবর্তন করুন
-  unknownError: অজানা ত্রুটি! অনুগ্রহ করে পুনরায় চেষ্টা করুন অথবা ডেভেলপারের সাথে যোগাযোগ করুন!
+  unknownError: অজানা ত্রুটি! অনুগ্রহ করে পুনরায় চেষ্টা করুন অথবা ডেভেলপারের সাথে
+    যোগাযোগ করুন!
   waitReload: ডেটা স্থানান্তর চলছে... লঞ্চার বন্ধ করবেন না, নইলে আপনার ডেটা হারাবেন।
 delete:
   name: '{name} মুছুন'
@@ -410,13 +459,15 @@ diagnosis:
     name: '{version} এ ত্রুটিপূর্ণ ইনস্টলেশন'
   corruptedAssets:
     message: লঞ্চার আপনার জন্য অ্যাসেটগুলি ইনস্টল করবে
-    name: 'ক্ষতিগ্রস্ত অ্যাসেট: {name} | ক্ষতিগ্রস্ত অ্যাসেট {name} | {count} টি অ্যাসেট ক্ষতিগ্রস্ত'
+    name: 'ক্ষতিগ্রস্ত অ্যাসেট: {name} | ক্ষতিগ্রস্ত অ্যাসেট {name} | {count} টি
+      অ্যাসেট ক্ষতিগ্রস্ত'
   corruptedAssetsIndex:
     message: লঞ্চার আপনার জন্য অ্যাসেটের ইনডেক্স ডাউনলোড করবে
     name: '{version} এর ক্ষতিগ্রস্ত অ্যাসেট ইনডেক্স ফাইল।'
   corruptedLibraries:
     message: লঞ্চার আপনার জন্য লাইব্রেরিগুলি ইনস্টল করবে
-    name: 'ক্ষতিগ্রস্ত লাইব্রেরি: {name} | ক্ষতিগ্রস্ত লাইব্রেরি: {name} | {count} টি লাইব্রেরি ক্ষতিগ্রস্ত'
+    name: 'ক্ষতিগ্রস্ত লাইব্রেরি: {name} | ক্ষতিগ্রস্ত লাইব্রেরি: {name} | {count}
+      টি লাইব্রেরি ক্ষতিগ্রস্ত'
   corruptedVersionJar:
     message: এই সংস্করণটি ইনস্টল করতে ক্লিক করুন
     name: Minecraft %{version} এর জন্য ক্ষতিগ্রস্ত সংস্করণ জার (jar)।
@@ -432,12 +483,14 @@ diagnosis:
     name: Minecraft চালু করার জন্য জাভা খুঁজে পাওয়া যাচ্ছে না!
   missingLibraries:
     message: লঞ্চার আপনার জন্য লাইব্রেরিগুলি ইনস্টল করবে
-    name: অনুপস্থিত {name} লাইব্রেরি | অনুপস্থিত {name} লাইব্রেরি | {count} টি লাইব্রেরি অনুপস্থিত | {count} টি লাইব্রেরি অনুপস্থিত
+    name: অনুপস্থিত {name} লাইব্রেরি | অনুপস্থিত {name} লাইব্রেরি | {count} টি
+      লাইব্রেরি অনুপস্থিত | {count} টি লাইব্রেরি অনুপস্থিত
   missingVersion:
     message: এই সংস্করণটি ইনস্টল করতে ক্লিক করুন
     name: সংস্করণ {version} ইনস্টল করা নেই!
   unresolvedFiles:
-    description: ইনস্টলেশনের সময় {count} টি ফাইল সমাধান করা যায়নি | ইনস্টলেশনের সময় {count} টি ফাইল সমাধান করা যায়নি
+    description: ইনস্টলেশনের সময় {count} টি ফাইল সমাধান করা যায়নি | ইনস্টলেশনের
+      সময় {count} টি ফাইল সমাধান করা যায়নি
     title: অমীমাংসিত ফাইলসমূহ
   unzipFileNotFound:
     description: '{file} খুঁজে পাওয়া যাচ্ছে না'
@@ -472,40 +525,58 @@ errors:
   bedrockNotInstalled: Minecraft Bedrock Edition ইনস্টল করা নেই।
   bedrockLaunchFailed: Minecraft Bedrock Edition চালু করতে ব্যর্থ।
   bedrockInstallFailed: Minecraft Bedrock Edition ইনস্টল করতে ব্যর্থ।
-  bedrockDownloadUrlUnavailable: এই Bedrock সংস্করণটি বর্তমান Microsoft অ্যাকাউন্টের জন্য উপলব্ধ নয়। বিটা এবং প্রিভিউ সংস্করণগুলোর জন্য Minecraft বিটা প্রোগ্রামে নিবন্ধিত একটি অ্যাকাউন্ট প্রয়োজন।
+  bedrockDownloadUrlUnavailable: এই Bedrock সংস্করণটি বর্তমান Microsoft
+    অ্যাকাউন্টের জন্য উপলব্ধ নয়। বিটা এবং প্রিভিউ সংস্করণগুলোর জন্য Minecraft
+    বিটা প্রোগ্রামে নিবন্ধিত একটি অ্যাকাউন্ট প্রয়োজন।
   bedrockDeveloperModeRequired: এই Bedrock সংস্করণটি নিবন্ধন করতে Windows ডেভলপার মোড প্রয়োজন।
   bedrockRegisterFailed: Windows এ এই Bedrock সংস্করণটি নিবন্ধন করতে ব্যর্থ।
   bedrockVersionNotFound: এই Bedrock সংস্করণটি লোকালি ইনস্টল করা নেই।
-  BadForgeInstallerJarError: Forge ইনস্টলার জার (jar) ফাইল পার্স করা যাচ্ছে না। সম্ভবত Forge এর নতুন ইনস্টলার ফাইল ফরম্যাট রয়েছে? সমস্যাটি অব্যাহত থাকলে ডেভেলপারদের সাথে যোগাযোগ করুন।
+  BadForgeInstallerJarError: Forge ইনস্টলার জার (jar) ফাইল পার্স করা যাচ্ছে না।
+    সম্ভবত Forge এর নতুন ইনস্টলার ফাইল ফরম্যাট রয়েছে? সমস্যাটি অব্যাহত থাকলে
+    ডেভেলপারদের সাথে যোগাযোগ করুন।
   BadInstanceType: 'একটি বৈধ ইনস্ট্যান্স নয়: {type}'
   BodyTimeoutError: HTTP বডি সময়সীমা অতিবাহিত (timeout)
   ChecksumNotMatchError: চেকসাম মেলেনি! প্রত্যাশিত {expect}। বাস্তব {actual}।
   ConnectTimeoutError: সার্ভারের সাথে সংযোগ স্থাপনের সময়সীমা অতিবাহিত হয়েছে।
-  CorruptedResourceMetadata: '{count} টি রিসোর্সে ক্ষতিগ্রস্ত মেটাডেটা সনাক্ত এবং পরিষ্কার করা হয়েছে। ফাইলগুলো এখনও কাজ করছে, তবে তাদের Modrinth/CurseForge অ্যাট্রিবিউশন হারিয়ে গেছে এবং স্বয়ংক্রিয়ভাবে পুনরায় সনাক্ত করা হবে।'
+  CorruptedResourceMetadata: '{count} টি রিসোর্সে ক্ষতিগ্রস্ত মেটাডেটা সনাক্ত এবং
+    পরিষ্কার করা হয়েছে। ফাইলগুলো এখনও কাজ করছে, তবে তাদের Modrinth/CurseForge
+    অ্যাট্রিবিউশন হারিয়ে গেছে এবং স্বয়ংক্রিয়ভাবে পুনরায় সনাক্ত করা হবে।'
   DNSNotFoundError: DNS অনুসন্ধান ত্রুটি
-  DatabaseNotOpened: ডাটাবেস খোলা হয়নি! লঞ্চার ঠিকমতো কাজ করবে না! অনুগ্রহ করে এমন একটি ডেটা ডিরেক্টরি নির্বাচন করুন যা লঞ্চার অ্যাক্সেস করতে পারে। আপনি সেটিংস পৃষ্ঠায় ডেটা রুট রিসেট করার চেষ্টা করতে পারেন।
-  DiskIsFull: আপনার ডিস্ক পূর্ণ! ডিস্কে কিছুই লেখা যাচ্ছে না! সমস্ত ফিচার কাজ নাও করতে পারে!
+  DatabaseNotOpened: ডাটাবেস খোলা হয়নি! লঞ্চার ঠিকমতো কাজ করবে না! অনুগ্রহ করে এমন
+    একটি ডেটা ডিরেক্টরি নির্বাচন করুন যা লঞ্চার অ্যাক্সেস করতে পারে। আপনি সেটিংস
+    পৃষ্ঠায় ডেটা রুট রিসেট করার চেষ্টা করতে পারেন।
+  DiskIsFull: আপনার ডিস্ক পূর্ণ! ডিস্কে কিছুই লেখা যাচ্ছে না! সমস্ত ফিচার কাজ নাও
+    করতে পারে!
   DownloadAggregateError: ফাইল ডাউনলোড করতে ব্যর্থ।
-  DownloadFileSystemError: ডাউনলোড ফাইল পাথে অ্যাক্সেস করার সময় ত্রুটি। অনুগ্রহ করে নিশ্চিত করুন লঞ্চারের এটিতে লেখার অনুমতি রয়েছে।
+  DownloadFileSystemError: ডাউনলোড ফাইল পাথে অ্যাক্সেস করার সময় ত্রুটি। অনুগ্রহ
+    করে নিশ্চিত করুন লঞ্চারের এটিতে লেখার অনুমতি রয়েছে।
   HeadersTimeoutError: HTTP হেডার সময়সীমা অতিবাহিত (timeout)
   InstallBackendUnresponsive:
-    body: লঞ্চারের ব্যাকগ্রাউন্ড প্রসেসটি সাড়া দেওয়া বন্ধ করে দিয়েছে, তাই ইনস্টলেশন সম্পন্ন হতে পারেনি। অনুগ্রহ করে লঞ্চারটি সম্পূর্ণভাবে বন্ধ করে পুনরায় চালু করুন এবং আবার চেষ্টা করুন।
+    body: লঞ্চারের ব্যাকগ্রাউন্ড প্রসেসটি সাড়া দেওয়া বন্ধ করে দিয়েছে, তাই ইনস্টলেশন
+      সম্পন্ন হতে পারেনি। অনুগ্রহ করে লঞ্চারটি সম্পূর্ণভাবে বন্ধ করে পুনরায় চালু
+      করুন এবং আবার চেষ্টা করুন।
     title: লঞ্চার সাড়া দিচ্ছে না
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Minecraft ফাইল ইনস্টল করতে ব্যর্থ
   InstallNetworkError:
-    body: একটি নেটওয়ার্ক সমস্যার কারণে ইনস্টলেশন ব্যাহত হয়েছে। আপনার ইন্টারনেট সংযোগ বা প্রক্সি পরীক্ষা করুন এবং আবার চেষ্টা করুন।
+    body: একটি নেটওয়ার্ক সমস্যার কারণে ইনস্টলেশন ব্যাহত হয়েছে। আপনার ইন্টারনেট
+      সংযোগ বা প্রক্সি পরীক্ষা করুন এবং আবার চেষ্টা করুন।
     title: Minecraft ফাইল ডাউনলোড করা যাচ্ছে না
   InstallPermissionDenied:
-    body: একটি অ্যান্টি-ভাইরাস টুল বা ফোল্ডারের সীমিত অনুমতি ইনস্টলেশনকে ব্লক করেছে। লঞ্চারটিকে আপনার অ্যান্টি-ভাইরাস এক্সক্লুশন তালিকায় যুক্ত করুন, অথবা লঞ্চার সেটিংসে একটি ভিন্ন ডেটা রুট বেছে নিন।
+    body: একটি অ্যান্টি-ভাইরাস টুল বা ফোল্ডারের সীমিত অনুমতি ইনস্টলেশনকে ব্লক করেছে।
+      লঞ্চারটিকে আপনার অ্যান্টি-ভাইরাস এক্সক্লুশন তালিকায় যুক্ত করুন, অথবা
+      লঞ্চার সেটিংসে একটি ভিন্ন ডেটা রুট বেছে নিন।
     title: লঞ্চার ফোল্ডারে লেখা যাচ্ছে না
   NotFoundError: ৪০৪ নট ফাউন্ড (খুঁজে পাওয়া যায়নি)
   SocketError: সার্ভার সকেট ত্রুটি
 eula:
-  body: চেকবক্স বোতামটি টিক দেওয়ার মাধ্যমে, আপনি Minecraft এর {eula} এর প্রতি সম্মতি জ্ঞাপন করছেন।
+  body: চেকবক্স বোতামটি টিক দেওয়ার মাধ্যমে, আপনি Minecraft এর {eula} এর প্রতি
+    সম্মতি জ্ঞাপন করছেন।
 exception:
-  http: '{url} এ HTTP অনুরোধ ব্যর্থ হয়েছে। স্ট্যাটাস কোড {statusCode}। {code}। অনুগ্রহ করে আবার চেষ্টা করুন অথবা আপনার নেটওয়ার্ক পরীক্ষা করুন। এই ত্রুটিটি অব্যাহত থাকলে অনুগ্রহ করে ডেভেলপার টিমকে একটি রিপোর্ট পাঠান।'
+  http: '{url} এ HTTP অনুরোধ ব্যর্থ হয়েছে। স্ট্যাটাস কোড {statusCode}। {code}।
+    অনুগ্রহ করে আবার চেষ্টা করুন অথবা আপনার নেটওয়ার্ক পরীক্ষা করুন। এই ত্রুটিটি
+    অব্যাহত থাকলে অনুগ্রহ করে ডেভেলপার টিমকে একটি রিপোর্ট পাঠান।'
 exportModpack:
   name: মডপ্যাক এক্সপোর্ট করুন
 extensions:
@@ -563,12 +634,15 @@ feedback:
   github: Github ইস্যু
   githubDescription: আপনার মতামত জানাতে একটি Github ইস্যু খুলুন
   githubOpenIssue: Github
-  hint: রিপোর্ট তৈরি করতে এবং ডেভেলপার টিমের সাথে যোগাযোগ করতে বোতামটিতে ক্লিক করুন। রিপোর্টে আপনার অপারেটিং সিস্টেমের ধরন, সংস্করণ, ব্যবহারকারীর নাম (আপনার ওএস-এ) ইত্যাদি সহ আপনার ডিভাইসের তথ্য থাকবে।
+  hint: রিপোর্ট তৈরি করতে এবং ডেভেলপার টিমের সাথে যোগাযোগ করতে বোতামটিতে ক্লিক
+    করুন। রিপোর্টে আপনার অপারেটিং সিস্টেমের ধরন, সংস্করণ, ব্যবহারকারীর নাম
+    (আপনার ওএস-এ) ইত্যাদি সহ আপনার ডিভাইসের তথ্য থাকবে।
   kook: Kook
   kookDescription: চীনা মেইনল্যান্ড ব্যবহারকারীদের জন্য Kook হলো ডিসকর্ডের একটি বিকল্প অ্যাপ
   name: প্রতিক্রিয়া
   qq: QQ গ্রুপ
-  qqDescription: 'মতামত জানাতে QQ গ্রুপে প্রবেশ করুন এবং লেখকদের সাথে সরাসরি কথা বলুন। গ্রুপ নম্বর: {number}'
+  qqDescription: 'মতামত জানাতে QQ গ্রুপে প্রবেশ করুন এবং লেখকদের সাথে সরাসরি কথা
+    বলুন। গ্রুপ নম্বর: {number}'
   qqEnterGroup: যোগ দিন
   reddit: Reddit
   redditDescription: r/XMCL সাবরেডিট কমিউনিটিতে যোগ দিন
@@ -598,9 +672,12 @@ importModpack:
   invalidUrl: একটি বৈধ URL লিখুন (http:// বা https://)
   selectVersion: মডপ্যাকের সংস্করণ বেছে নিন
   selectVersionDescription: 'ইনস্টল করার জন্য {name}-এর সংস্করণ বেছে নিন:'
-  pmcProtected: Planet Minecraft সাইটটি Cloudflare দ্বারা সুরক্ষিত। পৃষ্ঠা থেকে সরাসরি ডাউনলোড লিঙ্ক বা মিরর লিঙ্ক কপি করুন।
+  pmcProtected: Planet Minecraft সাইটটি Cloudflare দ্বারা সুরক্ষিত। পৃষ্ঠা থেকে
+    সরাসরি ডাউনলোড লিঙ্ক বা মিরর লিঙ্ক কপি করুন।
   netdiskTitle: ক্লাউড ড্রাইভ থেকে ডাউনলোড
-  netdiskDescription: মডপ্যাকের এই সংস্করণটি একটি বাহ্যিক ক্লাউড ড্রাইভে রাখা আছে। ব্রাউজারে ডাউনলোড পৃষ্ঠা খুলতে নিচে ক্লিক করুন, তারপর ডাউনলোড করা .zip বা .mrpack ফাইলটি টেনে XMCL-এ ছেড়ে দিন।
+  netdiskDescription: মডপ্যাকের এই সংস্করণটি একটি বাহ্যিক ক্লাউড ড্রাইভে রাখা আছে।
+    ব্রাউজারে ডাউনলোড পৃষ্ঠা খুলতে নিচে ক্লিক করুন, তারপর ডাউনলোড করা .zip বা
+    .mrpack ফাইলটি টেনে XMCL-এ ছেড়ে দিন।
   openNetdisk: ক্লাউড ড্রাইভ খুলুন
   netdiskOpened: ক্লাউড ড্রাইভের লিঙ্ক ব্রাউজারে খোলা হয়েছে এবং ক্লিপবোর্ডে কপি করা হয়েছে।
   noReleasesFound: এই রিপোজিটরিতে .mrpack বা .zip মডপ্যাক রিলিজ পাওয়া যায়নি।
@@ -654,7 +731,8 @@ instance:
   deleteFailedPermission: অন্য একটি প্রোগ্রাম ফাইলটি ব্যবহার করছে
   deleteFile: ইনস্ট্যান্সের ফাইলগুলি মুছে ফেলুন
   deleteHint: ইনস্ট্যান্স ডেটা ডিস্ক থেকে চিরতরে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
-  deleteHintBedrock: Minecraft Bedrock Edition এবং এর সমস্ত ডেটা আপনার কম্পিউটার থেকে সম্পূর্ণরূপে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
+  deleteHintBedrock: Minecraft Bedrock Edition এবং এর সমস্ত ডেটা আপনার কম্পিউটার
+    থেকে সম্পূর্ণরূপে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
   duplicate: গেমের অনুলিপি তৈরি করুন
   duplicatedName: অনুলিপিকৃত নাম
   envVarKey: কী
@@ -663,7 +741,8 @@ instance:
   envVarValuePlaceholder: মান
   fileApi: ফাইল সিঙ্ক্রোনাইজ সার্ভারের API URL
   fileApiHint: একটি দূরবর্তী কনফিগ সার্ভার থেকে ইনস্ট্যান্স ফাইল সিঙ্ক করার URL।
-  fileApiPlaceholder: আপনি যদি রিসোর্স সিঙ্ক চালু রাখতে চান তবে দয়া করে এখানে রিমোট সিঙ্ক URL-টি লিখুন
+  fileApiPlaceholder: আপনি যদি রিসোর্স সিঙ্ক চালু রাখতে চান তবে দয়া করে এখানে
+    রিমোট সিঙ্ক URL-টি লিখুন
   fullscreen: ফুলস্ক্রিন
   height: উচ্চতা
   hideCard: এই কার্ডটি লুকান
@@ -675,7 +754,8 @@ instance:
   lastPlayed: সর্বশেষ খেলা হয়েছে
   launchArguments: লঞ্চ আর্গুমেন্টগুলির প্রিভিউ
   launchServer: লোকালহোস্ট (localhost) সার্ভার লঞ্চ করুন
-  linkFileDesc: এটি ইনস্ট্যান্সের লোকাল {file}-কে গ্লোবাল {file} দিয়ে ওভাররাইট করবে। আপনি কি এটি লিঙ্ক করতে নিশ্চিত?
+  linkFileDesc: এটি ইনস্ট্যান্সের লোকাল {file}-কে গ্লোবাল {file} দিয়ে ওভাররাইট
+    করবে। আপনি কি এটি লিঙ্ক করতে নিশ্চিত?
   linkFileTitle: আপনি কি {file} লিঙ্ক করতে নিশ্চিত?
   mcOptions: Minecraft বিকল্পসমূহ
   mcOptionsHint: অতিরিক্ত Minecraft লঞ্চ আর্গুমেন্ট
@@ -720,16 +800,20 @@ instanceAge:
   today: আজ
 instanceAutoGroup:
   title: 'ফোল্ডারে স্বয়ংক্রিয়ভাবে সাজান'
-  subtitle: 'সাইডবার এবং «আমার সামগ্রী»-তে আপনার ইনস্ট্যান্স কীভাবে সাজাতে চান তা চয়ন করুন'
+  subtitle: 'সাইডবার এবং «আমার সামগ্রী»-তে আপনার ইনস্ট্যান্স কীভাবে সাজাতে চান তা
+    চয়ন করুন'
   autoRouteTitle: 'তৈরি / ডাউনলোডের সময় নতুন ইনস্ট্যান্স স্বয়ংক্রিয়ভাবে সাজান'
-  autoRouteDescription: 'নতুন আমদানি করা বা ডাউনলোড করা মডপ্যাক স্বয়ংক্রিয়ভাবে ম্যাচিং ফোল্ডারে যাবে।'
+  autoRouteDescription: 'নতুন আমদানি করা বা ডাউনলোড করা মডপ্যাক স্বয়ংক্রিয়ভাবে
+    ম্যাচিং ফোল্ডারে যাবে।'
   strategySection: 'গ্রুপিং কৌশল'
   byModloader: 'মডলোডার অনুযায়ী'
-  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla এবং Bedrock অনুসারে ইনস্ট্যান্স গ্রুপ করুন।'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla এবং Bedrock
+    অনুসারে ইনস্ট্যান্স গ্রুপ করুন।'
   byVersion: 'Minecraft সংস্করণ অনুযায়ী'
   byVersionDescription: 'নতুন রিলিজ প্রজন্ম অনুসারে ইনস্ট্যান্স গ্রুপ করুন।'
   bySource: 'প্ল্যাটফর্ম এবং উৎস অনুযায়ী'
-  bySourceDescription: 'Modrinth, CurseForge, FTB, সার্ভার বা কাস্টম অনুসারে ইনস্ট্যান্স গ্রুপ করুন।'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, সার্ভার বা কাস্টম অনুসারে
+    ইনস্ট্যান্স গ্রুপ করুন।'
   active: 'সক্রিয়'
   ungroupAll: 'সমস্ত আনগ্রুপ করুন'
   sortAllNow: 'এখনই সব সাজান'
@@ -747,16 +831,21 @@ instanceInstallSkip:
   ignore: উপেক্ষা করুন
   skip: এড়িয়ে যান
   title: সম্ভাব্য দূষিত ফাইল উৎস
-  warning: কিছু ফাইল চেকসাম অমিল সহ একাধিকবার ডাউনলোড করা হয়েছে। এটি আসল চেকসামটি ভুল হওয়ার কারণে হতে পারে। দয়া করে চেক করুন। আপনি যদি নিশ্চিত করেন যে বর্তমান ফাইলগুলি বৈধ, আপনি বৈধতা পরীক্ষা এড়িয়ে যেতে পারেন।
+  warning: কিছু ফাইল চেকসাম অমিল সহ একাধিকবার ডাউনলোড করা হয়েছে। এটি আসল চেকসামটি
+    ভুল হওয়ার কারণে হতে পারে। দয়া করে চেক করুন। আপনি যদি নিশ্চিত করেন যে
+    বর্তমান ফাইলগুলি বৈধ, আপনি বৈধতা পরীক্ষা এড়িয়ে যেতে পারেন।
 instanceLauncher:
   search: ইন্সট্যান্স অনুসন্ধান করুন...
   showAll: সব ইন্সট্যান্স দেখান
   title: সব ইন্সট্যান্স
 instanceSetting:
   disableAuthlibInjector: authlib ইনজেক্টর নিষ্ক্রিয় করুন
-  disableAuthlibInjectorDescription: আপনি যদি কোনো তৃতীয় পক্ষের স্কিন সিস্টেম ব্যবহার করেন, তবে authlib ইনজেক্টর আপনাকে গেমে স্কিন প্রদর্শন করতে সাহায্য করতে পারে।
+  disableAuthlibInjectorDescription: আপনি যদি কোনো তৃতীয় পক্ষের স্কিন সিস্টেম
+    ব্যবহার করেন, তবে authlib ইনজেক্টর আপনাকে গেমে স্কিন প্রদর্শন করতে সাহায্য
+    করতে পারে।
   disableElyByAuthlib: ely.by-এর authlib প্রতিস্থাপন নিষ্ক্রিয় করুন
-  disableElyByAuthlibDescription: যেকোনো সার্ভারে সার্বজনীনভাবে স্কিন প্রদর্শন করার জন্য Ely.by-এর একটি অনন্য authlib প্রতিস্থাপন রয়েছে।
+  disableElyByAuthlibDescription: যেকোনো সার্ভারে সার্বজনীনভাবে স্কিন প্রদর্শন
+    করার জন্য Ely.by-এর একটি অনন্য authlib প্রতিস্থাপন রয়েছে।
   fastLaunch: টার্বো লঞ্চ
   fastLaunchHint: ব্যবহারকারীর স্ট্যাটাস এবং বিদ্যমান অমীমাংসিত সমস্যাগুলি উপেক্ষা করুন
   hideLauncher: লঞ্চ করার পর লঞ্চারটি লুকান
@@ -764,7 +853,8 @@ instanceSetting:
   showLog: Minecraft লগ দেখান
   showLogHint: গেম শুরু হওয়ার পর এটি Minecraft লগ স্ট্রিম করার জন্য একটি উইন্ডো পপআপ করবে
   syncGameLanguage: গেমের ভাষা সিঙ্ক করুন
-  syncGameLanguageDescription: লঞ্চ করার সময় স্বয়ংক্রিয়ভাবে মাইনক্রাফ্টের ভাষা লঞ্চারের ভাষার সাথে সিঙ্ক করুন
+  syncGameLanguageDescription: লঞ্চ করার সময় স্বয়ংক্রিয়ভাবে মাইনক্রাফ্টের ভাষা
+    লঞ্চারের ভাষার সাথে সিঙ্ক করুন
 instanceTemplate:
   ftb: এটি একটি FTB মডপ্যাক
   preview: মডপ্যাক প্রিভিউ
@@ -772,24 +862,31 @@ instanceUpdate:
   preserveClientData: "ব্যক্তিগত ক্লায়েন্ট সেটিংস ও ম্যাপ ডেটা সংরক্ষণ করুন ({count})"
   basic: সেটিং আপডেট
   files: ফাইল আপডেট
-  loaderChanged: এই ইন্সট্যান্সের মডলোডার পরিবর্তন করা হয়েছে। পুরনো মডলোডারটি হলো {modloader}, এবং নতুন মডলোডারটি হলো {newModloader}।
+  loaderChanged: এই ইন্সট্যান্সের মডলোডার পরিবর্তন করা হয়েছে। পুরনো মডলোডারটি হলো
+    {modloader}, এবং নতুন মডলোডারটি হলো {newModloader}।
   noFiles: কোনো ফাইল পরিবর্তন হয়নি
   summary: '{add}টি ফাইল যোগ করুন। {remove}টি ফাইল সরান। {keep}টি ফাইল রাখুন।'
   title: ইন্সট্যান্স আপডেট করুন
   update: আপডেট শুরু করুন
 instances:
   add: গেম তৈরি করুন
-  addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে
+  addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে
+    curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে
   addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন
-  addMMCDescription: বিদ্যমান MultiMC ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে MultiMC থেকে ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
-  addModrinthDescription: বিদ্যমান Modrinth ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে Modrinth রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
+  addMMCDescription: বিদ্যমান MultiMC ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে MultiMC
+    থেকে ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
+  addModrinthDescription: বিদ্যমান Modrinth ইন্সট্যান্স ইম্পোর্ট করুন। আপনাকে
+    Modrinth রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে।
   addPrismDescription: বিদ্যমান PrismLauncher ইন্সট্যান্স ইম্পোর্ট করুন।
   addVanilla: ভ্যানিলা-সদৃশ Minecraft থেকে তৈরি করুন
-  addVanillaDescription: সাধারণ .minecraft ফোল্ডার থেকে ইম্পোর্ট করুন। এটি আসল গেম প্রোফাইলটিকে XMCL-এ অনুলিপি (duplicate) করবে।
+  addVanillaDescription: সাধারণ .minecraft ফোল্ডার থেকে ইম্পোর্ট করুন। এটি আসল গেম
+    প্রোফাইলটিকে XMCL-এ অনুলিপি (duplicate) করবে।
   edition: সংস্করণ
   editionJava: জাভা সংস্করণ
   editionBedrock: বেডরক সংস্করণ
-  editionBedrockHint: বেডরক সংস্করণটি মাইক্রোসফ্ট স্টোর অ্যাপের মাধ্যমে চালু করা হয়। আপনার একটি বেডরক লাইসেন্স থাকতে হবে। মড, রিসোর্স প্যাক এবং অন্যান্য শুধুমাত্র-জাভা ফিচারগুলো উপলব্ধ নয়।
+  editionBedrockHint: বেডরক সংস্করণটি মাইক্রোসফ্ট স্টোর অ্যাপের মাধ্যমে চালু করা
+    হয়। আপনার একটি বেডরক লাইসেন্স থাকতে হবে। মড, রিসোর্স প্যাক এবং অন্যান্য
+    শুধুমাত্র-জাভা ফিচারগুলো উপলব্ধ নয়।
   editionBedrockWindowsOnly: বেডরক সংস্করণটি শুধুমাত্র উইন্ডোজ বিল্ডে সমর্থিত।
   fix: মেরামত করুন
   folder: ফোল্ডার
@@ -798,7 +895,11 @@ instances:
   loadingFiles: মডপ্যাক ফাইল লোড হচ্ছে
   instanceCount: '{count}টি ইনস্ট্যান্স'
   linkSharedFolders: ইনস্ট্যান্সগুলোর মধ্যে ফোল্ডার শেয়ার করুন
-  linkSharedFoldersHint: এই ফোল্ডারগুলোকে লঞ্চারের শেয়ার করা ফোল্ডারের লিংক হিসেবে তৈরি করুন যাতে এই ইনস্ট্যান্স অন্যান্য সমস্ত সংযুক্ত ইনস্ট্যান্সের সাথে কন্টেন্ট শেয়ার করতে পারে। এটি কোনো কপি নয় — একটি ইনস্ট্যান্সে হওয়া পরিবর্তন সবগুলোতে দৃশ্যমান হবে। টিক না দেওয়া ফোল্ডারগুলো এই ইনস্ট্যান্সের নিজস্ব থাকবে।
+  linkSharedFoldersHint: এই ফোল্ডারগুলোকে লঞ্চারের শেয়ার করা ফোল্ডারের লিংক হিসেবে
+    তৈরি করুন যাতে এই ইনস্ট্যান্স অন্যান্য সমস্ত সংযুক্ত ইনস্ট্যান্সের সাথে
+    কন্টেন্ট শেয়ার করতে পারে। এটি কোনো কপি নয় — একটি ইনস্ট্যান্সে হওয়া পরিবর্তন
+    সবগুলোতে দৃশ্যমান হবে। টিক না দেওয়া ফোল্ডারগুলো এই ইনস্ট্যান্সের নিজস্ব
+    থাকবে।
   linkFailed: '{folder} ফোল্ডারটি শেয়ার করা ফোল্ডারের সাথে লিংক করতে ব্যর্থ হয়েছে'
 items:
   count: '{count}টি আইটেম'
@@ -807,7 +908,8 @@ java:
   allocatedLong: সিস্টেমের ডিফল্ট জাভা ব্যবহার করুন
   allocatedShort: স্বয়ংক্রিয়ভাবে বরাদ্দকৃত
   allocation: বরাদ্দকৃত
-  autoHint: ইন্সটল করা মডের সংখ্যার সাথে সাথে সর্বনিম্ন বরাদ্দ বৃদ্ধি পায়; সর্বোচ্চ বরাদ্দ সিস্টেমের উপলব্ধ মেমরি ব্যবহার করে।
+  autoHint: ইন্সটল করা মডের সংখ্যার সাথে সাথে সর্বনিম্ন বরাদ্দ বৃদ্ধি পায়;
+    সর্বোচ্চ বরাদ্দ সিস্টেমের উপলব্ধ মেমরি ব্যবহার করে।
   change: পরিবর্তন করুন
   importedJava: বাহ্যিক জাভা
   importedJavaHint: ফাইল থেকে ম্যানুয়ালি ইম্পোর্ট করা হয়েছে
@@ -851,52 +953,77 @@ launch:
   launchTo: এতে চালু করুন
 launchBlocked:
   launchBadVersion:
-    description: সংস্করণ {version} এর json-টি ত্রুটিযুক্ত। সংস্করণটি সম্ভবত পুনরায় ইনস্টল করা প্রয়োজন?
+    description: সংস্করণ {version} এর json-টি ত্রুটিযুক্ত। সংস্করণটি সম্ভবত পুনরায়
+      ইনস্টল করা প্রয়োজন?
     title: ত্রুটিপূর্ণ সংস্করণ JSON
   launchGeneralException:
     description: কিছু ত্রুটির কারণে চালু করা ব্যর্থ হয়েছে।
     title: চালু করতে ব্যর্থ
   launchInvalidJavaPath:
-    description: নির্বাচিত জাভা (Java) অনুপস্থিত বা অবৈধ। অনুগ্রহ করে একটি নতুন নির্বাচন করুন। <span class="highlight"> {javaPath} </span>
+    description: নির্বাচিত জাভা (Java) অনুপস্থিত বা অবৈধ। অনুগ্রহ করে একটি নতুন
+      নির্বাচন করুন। <span class="highlight"> {javaPath} </span>
     title: অবৈধ জাভা পাথ (Java Path)
   launchJavaNoPermission:
-    description: লঞ্চারের কাছে জাভা <span class="highlight"> {javaPath} </span> চালানোর অনুমতি নেই। জাভা ফাইলের অনুমতি পরিবর্তন করুন অথবা লঞ্চারের অনুমতি বৃদ্ধি করুন।
+    description: লঞ্চারের কাছে জাভা <span class="highlight"> {javaPath} </span>
+      চালানোর অনুমতি নেই। জাভা ফাইলের অনুমতি পরিবর্তন করুন অথবা লঞ্চারের অনুমতি
+      বৃদ্ধি করুন।
     title: চালু করার অনুমতি নেই
   launchNoProperJava:
-    description: গেমটি চালু করার জন্য সঠিক জাভা নির্বাচন করা যাচ্ছে না। ({javaPath} কি অবৈধ?)
+    description: গেমটি চালু করার জন্য সঠিক জাভা নির্বাচন করা যাচ্ছে না। ({javaPath}
+      কি অবৈধ?)
     title: কোনো সঠিক জাভা পাওয়া যায়নি
   launchNoVersionInstalled:
-    description: চালু করার জন্য <span class="highlight">{version}</span> সংস্করণটি সমাধান বা খুঁজে পাওয়া যাচ্ছে না।
+    description: চালু করার জন্য <span class="highlight">{version}</span> সংস্করণটি
+      সমাধান বা খুঁজে পাওয়া যাচ্ছে না।
     title: কোনো সংস্করণ নির্বাচন করা হয়নি
   launchSpawnProcessFailed:
-    description: অনুগ্রহ করে আপনার জাভা চেক করুন, অথবা লঞ্চারকে আরও অনুমতি দিয়ে পুনরায় চেষ্টা করুন। যদি এটি তবুও কাজ না করে, তবে অনুগ্রহ করে ডেভলপারদের সাথে যোগাযোগ করুন।
+    description: অনুগ্রহ করে আপনার জাভা চেক করুন, অথবা লঞ্চারকে আরও অনুমতি দিয়ে
+      পুনরায় চেষ্টা করুন। যদি এটি তবুও কাজ না করে, তবে অনুগ্রহ করে ডেভলপারদের
+      সাথে যোগাযোগ করুন।
     title: গেম প্রসেস শুরু করতে ব্যর্থ
-  unexpectedText: এটি অপ্রত্যাশিত। সমস্যাটি প্রশমিত করতে আপনি লঞ্চারটি পুনরায় চালু করতে পারেন। যদি এই সমস্যাটি আবার ঘটে তবে অনুগ্রহ করে লেখকের সাথে যোগাযোগ করুন।
+  unexpectedText: এটি অপ্রত্যাশিত। সমস্যাটি প্রশমিত করতে আপনি লঞ্চারটি পুনরায়
+    চালু করতে পারেন। যদি এই সমস্যাটি আবার ঘটে তবে অনুগ্রহ করে লেখকের সাথে
+    যোগাযোগ করুন।
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL আপনার ডেস্কটপ সেশন থেকে X11 ডিসপ্লে তথ্য পুনরুদ্ধার করতে পারেনি। বর্তমান ডেস্কটপ সেশনের একটি টার্মিনাল থেকে XMCL পুনরায় চালু করুন, অথবা সাইন আউট করে আবার সাইন ইন করুন।
-    noGraphicalSession: XMCL কোনো গ্রাফিকাল ডেস্কটপ সেশনে চলছে না। Minecraft চালু করার আগে আপনার ডেস্কটপ সেশন থেকে XMCL চালু করুন।
-    sandboxDenied: অ্যাপ্লিকেশন স্যান্ডবক্স X11 অ্যাক্সেস করতে পারছে না। আপনার Flatpak অনুমতিতে XMCL-কে X11 সকেটের অ্যাক্সেস দিন, তারপর XMCL পুনরায় চালু করুন।
+    environmentMissing: XMCL আপনার ডেস্কটপ সেশন থেকে X11 ডিসপ্লে তথ্য পুনরুদ্ধার
+      করতে পারেনি। বর্তমান ডেস্কটপ সেশনের একটি টার্মিনাল থেকে XMCL পুনরায় চালু
+      করুন, অথবা সাইন আউট করে আবার সাইন ইন করুন।
+    noGraphicalSession: XMCL কোনো গ্রাফিকাল ডেস্কটপ সেশনে চলছে না। Minecraft চালু
+      করার আগে আপনার ডেস্কটপ সেশন থেকে XMCL চালু করুন।
+    sandboxDenied: অ্যাপ্লিকেশন স্যান্ডবক্স X11 অ্যাক্সেস করতে পারছে না। আপনার
+      Flatpak অনুমতিতে XMCL-কে X11 সকেটের অ্যাক্সেস দিন, তারপর XMCL পুনরায় চালু
+      করুন।
     title: X11 ডিসপ্লে অনুপলব্ধ
-    xwaylandMissing: এই Wayland সেশনে Minecraft-এর জন্য XWayland প্রয়োজন। আপনার Linux ডিস্ট্রিবিউশন দ্বারা প্রদত্ত XWayland প্যাকেজটি ইনস্টল করুন, তারপর সাইন আউট করে আবার সাইন ইন করুন।
-    xwaylandNotRunning: XWayland ইনস্টল করা আছে কিন্তু কোনো X11 ডিসপ্লে চলছে না। আপনার কম্পোজিটর কনফিগারেশনে XWayland সক্ষম করুন, তারপর সাইন আউট করে আবার সাইন ইন করুন।
+    xwaylandMissing: এই Wayland সেশনে Minecraft-এর জন্য XWayland প্রয়োজন। আপনার
+      Linux ডিস্ট্রিবিউশন দ্বারা প্রদত্ত XWayland প্যাকেজটি ইনস্টল করুন, তারপর
+      সাইন আউট করে আবার সাইন ইন করুন।
+    xwaylandNotRunning: XWayland ইনস্টল করা আছে কিন্তু কোনো X11 ডিসপ্লে চলছে না।
+      আপনার কম্পোজিটর কনফিগারেশনে XWayland সক্ষম করুন, তারপর সাইন আউট করে আবার
+      সাইন ইন করুন।
 launchFailed:
   crash: গেম ক্র্যাশ করেছে!!
   description: কোনো ক্র্যাশ রিপোর্ট নেই। এটি হচ্ছে ত্রুটি লগ এবং সর্বশেষ লগ।
   elyByAuthlib:
-    description: মাইনক্রাফ্ট সংস্করণ {version}-এর জন্য Ely.by-এর authlib প্রতিস্থাপন ব্যবহার করা হয়েছিল, কিন্তু এই সংস্করণটি সম্পূর্ণ সামঞ্জস্যপূর্ণ নাও হতে পারে।
-    suggestion: এই সমস্যাটি এড়াতে আপনি ইনস্ট্যান্স সেটিংসে Ely.by-এর authlib প্রতিস্থাপন নিষ্ক্রিয় করতে পারেন।
+    description: মাইনক্রাফ্ট সংস্করণ {version}-এর জন্য Ely.by-এর authlib প্রতিস্থাপন
+      ব্যবহার করা হয়েছিল, কিন্তু এই সংস্করণটি সম্পূর্ণ সামঞ্জস্যপূর্ণ নাও হতে
+      পারে।
+    suggestion: এই সমস্যাটি এড়াতে আপনি ইনস্ট্যান্স সেটিংসে Ely.by-এর authlib
+      প্রতিস্থাপন নিষ্ক্রিয় করতে পারেন।
     title: Ely.by Authlib সামঞ্জস্যতা সমস্যা
   failedToLaunch: চালু করতে ব্যর্থ হয়েছে
   latestLog: সর্বশেষ লগ
   title: গেমটি অস্বাভাবিক কোড সহ বন্ধ হয়ে গেছে
 launchPreExecuteCommandFailed:
-  description: 'প্রাক-কার্যকরী (pre-execute) কমান্ডটি এই ত্রুটির সাথে ব্যর্থ হয়েছে: {error}। অনুগ্রহ করে কমান্ডটি পরীক্ষা করে আবার চেষ্টা করুন।'
+  description: 'প্রাক-কার্যকরী (pre-execute) কমান্ডটি এই ত্রুটির সাথে ব্যর্থ
+    হয়েছে: {error}। অনুগ্রহ করে কমান্ডটি পরীক্ষা করে আবার চেষ্টা করুন।'
   title: প্রাক-কার্যকরী কমান্ড ব্যর্থ হয়েছে
 launchStatus:
   assigningMemory: মেমরি বরাদ্দ করা হচ্ছে
   checkingJavaUpdate: জাভার আপডেট খোঁজা হচ্ছে
   confirmingJavaUpdate: জাভা আপডেটের অনুমোদনের অপেক্ষায়
-  elyByWarning: Ely.by authlib প্রতিস্থাপন সক্ষম করা আছে। কিছু মাইনক্রাফ্ট সংস্করণ সামঞ্জস্যপূর্ণ নাও হতে পারে এবং ক্র্যাশ করতে পারে। কোনো সমস্যা হলে আপনি ইনস্ট্যান্স সেটিংসে এটি নিষ্ক্রিয় করতে পারেন।
+  elyByWarning: Ely.by authlib প্রতিস্থাপন সক্ষম করা আছে। কিছু মাইনক্রাফ্ট সংস্করণ
+    সামঞ্জস্যপূর্ণ নাও হতে পারে এবং ক্র্যাশ করতে পারে। কোনো সমস্যা হলে আপনি
+    ইনস্ট্যান্স সেটিংসে এটি নিষ্ক্রিয় করতে পারেন।
   exit: গেম থেকে প্রস্থান করবেন?
   injectingAuthLib: তৃতীয় পক্ষের AuthLib সেট আপ করা হচ্ছে
   launching: চালু হচ্ছে...
@@ -912,13 +1039,16 @@ launcherUpdate:
   automaticUnavailable: স্বয়ংক্রিয় আপডেট অনুপলব্ধ
   automaticNotImplemented: এই লঞ্চার হোস্টের জন্য স্বয়ংক্রিয় আপডেট সমর্থিত নয়।
   automaticNotConfigured: এই লঞ্চার হোস্টের জন্য স্বয়ংক্রিয় আপডেট কনফিগার করা নেই।
-  manualCheckHint: কোনো রিলিজ পরীক্ষা করা হয়নি। উপযুক্ত প্যাকেজের জন্য GitHub Releases দেখুন এবং এটি ম্যানুয়ালি ইনস্টল করুন।
-  manualCheckRequired: এই হোস্ট স্বয়ংক্রিয়ভাবে আপডেট পরীক্ষা বা ইনস্টল করতে পারে না। ম্যানুয়ালি পরীক্ষা করতে GitHub Releases বোতামটি ব্যবহার করুন।
+  manualCheckHint: কোনো রিলিজ পরীক্ষা করা হয়নি। উপযুক্ত প্যাকেজের জন্য GitHub
+    Releases দেখুন এবং এটি ম্যানুয়ালি ইনস্টল করুন।
+  manualCheckRequired: এই হোস্ট স্বয়ংক্রিয়ভাবে আপডেট পরীক্ষা বা ইনস্টল করতে পারে
+    না। ম্যানুয়ালি পরীক্ষা করতে GitHub Releases বোতামটি ব্যবহার করুন।
 localVersion:
   auto: স্বয়ংক্রিয়ভাবে গণনা করা হয়েছে
   empty: কোনো সংস্করণ ইনস্টল করা নেই
   hint: সরাসরি একটি নির্দিষ্ট লোকাল সংস্করণ চালু করুন
-  reinstallDescription: যদি আপনি মনে করেন এই সংস্করণটির ইনস্টলেশনে কোনো সমস্যা আছে, তবে আপনি এটি পুনরায় ইনস্টল করার চেষ্টা করতে পারেন।
+  reinstallDescription: যদি আপনি মনে করেন এই সংস্করণটির ইনস্টলেশনে কোনো সমস্যা
+    আছে, তবে আপনি এটি পুনরায় ইনস্টল করার চেষ্টা করতে পারেন।
   reinstallTitle: '{version} পুনরায় ইনস্টল করুন'
   title: লোকাল সংস্করণ | লোকাল সংস্করণসমূহ
 logLevel:
@@ -937,37 +1067,72 @@ login:
   signupDescription: আমাদের এখানে নতুন?
   userRelogin: ইউজার অ্যাক্সেস টোকেনটির মেয়াদ শেষ হয়ে গেছে। অনুগ্রহ করে আবার লগইন করুন!
 loginError:
-  acquireMicrosoftTokenFailed: মাইক্রোসফট টোকেন পেতে ব্যর্থ হয়েছে। এটি একটি নেটওয়ার্ক সমস্যা হতে পারে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।
-  badNetworkOrServer: অনুগ্রহ করে আপনার নেটওয়ার্ক সংযোগ পরীক্ষা করুন! অথবা হতে পারে প্রমাণীকরণ (authentication) সার্ভারটি বন্ধ আছে!
+  acquireMicrosoftTokenFailed: মাইক্রোসফট টোকেন পেতে ব্যর্থ হয়েছে। এটি একটি
+    নেটওয়ার্ক সমস্যা হতে পারে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।
+  badNetworkOrServer: অনুগ্রহ করে আপনার নেটওয়ার্ক সংযোগ পরীক্ষা করুন! অথবা হতে
+    পারে প্রমাণীকরণ (authentication) সার্ভারটি বন্ধ আছে!
   checkOwnershipFailed: গেমের মালিকানা পরীক্ষা করতে ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।
   connectionReset: সার্ভার দ্বারা সংযোগ রিসেট হওয়ার কারণে লগইন করতে ব্যর্থ হয়েছে
   cyrillicNotAllowed: সিরিলিক (Cyrillic) অক্ষরসমূহ অনুমোদিত নয়
   fetchMinecraftProfileFailed: 'মাইনক্রাফ্ট প্রোফাইল আনতে ব্যর্থ: {reason}'
   illegalEmail: ই-মেইলটি অবশ্যই বৈধ হতে হবে
-  illegalOfflineUsername: ব্যবহারকারীর নাম অবশ্যই ৩-১৬ অক্ষরের দীর্ঘ হতে হবে এবং এতে কেবল ইংরেজি অক্ষর, সংখ্যা এবং আন্ডারস্কোর (_) থাকতে পারে
+  illegalOfflineUsername: ব্যবহারকারীর নাম অবশ্যই ৩-১৬ অক্ষরের দীর্ঘ হতে হবে এবং
+    এতে কেবল ইংরেজি অক্ষর, সংখ্যা এবং আন্ডারস্কোর (_) থাকতে পারে
   invalidCredentials: অবৈধ শংসাপত্র। অবৈধ ব্যবহারকারীর নাম বা পাসওয়ার্ড।
-  loginMinecraftByXboxFailed: এক্সবক্স (Xbox) টোকেন দ্বারা মাইনক্রাফ্ট টোকেন বিনিময় করতে ব্যর্থ। অনুগ্রহ করে নিশ্চিত করুন যে আপনার এক্সবক্সে মাইনক্রাফ্ট রয়েছে, অথবা পুনরায় চেষ্টা করুন।
-  loginMinecraftByXboxRateLimited: মাইক্রোসফটের মাইনক্রাফ্ট প্রমাণীকরণ পরিষেবা বর্তমানে অনুরোধ সীমিত (rate-limiting) করছে (HTTP 429)। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন এবং আবার চেষ্টা করুন।
-  loginMinecraftByXboxRateLimitedWithRetry: মাইক্রোসফটের মাইনক্রাফ্ট প্রমাণীকরণ পরিষেবা বর্তমানে অনুরোধ সীমিত করছে (HTTP 429)। অনুগ্রহ করে প্রায় {seconds} সেকেন্ড অপেক্ষা করুন এবং আবার চেষ্টা করুন।
-  loginMinecraftByXboxServerError: মাইক্রোসফটের মাইনক্রাফ্ট প্রমাণীকরণ পরিষেবা একটি সার্ভার ত্রুটি (HTTP {status}) রিটার্ন করেছে। এটি তাদের প্রান্তের সমস্যা। অনুগ্রহ করে কয়েক মিনিট পর আবার চেষ্টা করুন।
-  loginMinecraftByXboxStatus: এক্সবক্স টোকেন দ্বারা মাইনক্রাফ্ট টোকেন বিনিময় করতে ব্যর্থ (HTTP {status})। অনুগ্রহ করে নিশ্চিত করুন যে আপনার এক্সবক্সে মাইনক্রাফ্ট রয়েছে, অথবা পুনরায় চেষ্টা করুন।
-  loginXboxAdultVerification: এক্সবক্সে সাইন ইন করার আগে আপনার মাইক্রোসф্ট অ্যাকাউন্টের প্রাপ্তবয়স্ক যাচাইকরণ (সাধারণত কিছু অঞ্চলে প্রয়োজনীয়) প্রয়োজন। যাচাইকরণ সম্পন্ন করতে আপনার ব্রাউজারে {url} খুলুন, তারপর আবার চেষ্টা করুন।
-  loginXboxAgeRestricted: বয়সজনিত সমস্যার কারণে এক্সবক্সে লগইন করতে ব্যর্থ। অনুগ্রহ করে নিশ্চিত করুন যে আপনার মাইক্রোসф্ট অ্যাকাউন্টের বয়স নির্ধারণ করা আছে এবং বয়স ১৮ বছরের উপরে।
-  loginXboxBadXsts: মাইক্রোসф্ট প্রত্যাশিত ব্যবহারকারী ক্লেম ছাড়াই একটি XSTS প্রতিক্রিয়া রিটার্ন করেছে। এটি সাধারণত সাময়িক -- অনুগ্রহ করে কয়েক মিনিট পর আবার চেষ্টা করুন।
-  loginXboxBanned: এই মাইক্রোসф্ট / এক্সবক্স অ্যাকাউন্টটি মাইক্রোসф্ট দ্বারা সাময়িকভাবে স্থগিত বা নিষিদ্ধ করা হয়েছে এবং এটি মাইনক্রাফ্টে সাইন ইন করতে পারছে না। অনুগ্রহ করে মাইক্রোসф্ট / এক্সবক্স সহায়তার সাথে যোগাযোগ করুন।
-  loginXboxChildAccount: আপনার মাইক্রোসф্ট অ্যাকাউন্টটি একটি শিশু অ্যাকাউন্ট এবং এক্সবক্স / মাইনক্রাফ্টে সাইন ইন করার আগে এটিকে একটি মাইক্রোসф্ট ফ্যামিলিতে যুক্ত করতে হবে। এটি ঠিক করতে আপনার ব্রাউজারে {url} খুলুন, তারপর আবার চেষ্টা করুন।
-  loginXboxFailed: মাইক্রোসফট টোকেন দ্বারা এক্সবক্সে লগইন করতে ব্যর্থ। অনুগ্রহ করে নিশ্চিত করুন যে আপনার মাইক্রোসফট অ্যাকাউন্টের সাথে একটি স্বতন্ত্র এক্সবক্স অ্যাকাউন্ট রয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।
-  loginXboxFailedWithCode: মাইক্রোসফট টোকেন দ্বারা এক্সবক্সে লগইন করতে ব্যর্থ (XErr {code})। সাহায্যের জন্য কোডটি সার্চ করুন, অথবা পরে আবার চেষ্টা করুন।
-  loginXboxNoXboxProfile: এই মাইক্রোসф্ট অ্যাকাউন্টে এখনও কোনো এক্সবক্স প্রোফাইল নেই। একটি তৈরি করতে আপনার ব্রাউজারে {url} খুলুন, তারপর আবার চেষ্টা করুন।
-  loginXboxRegionLocked: আপনার অ্যাকাউন্টের অঞ্চলে এক্সবক্স লাইভ (Xbox Live) উপলব্ধ নেই। অনুগ্রহ করে আপনার মাইক্রোসফ্ট অ্যাকাউন্টের সেটিংস থেকে দেশ/অঞ্চল পরিবর্তন করুন এবং আবার চেষ্টা করুন।
-  noProfileForNewUser: কোনো গেম প্রোফাইল পাওয়া যায়নি! আপনি যদি একজন নতুন মাইনক্রাফ্ট ব্যবহারকারী হন, তবে অনুগ্রহ করে মাইনক্রাফ্টের অফিসিয়াল লঞ্চারে অন্তত একবার লগইন করুন।
+  loginMinecraftByXboxFailed: এক্সবক্স (Xbox) টোকেন দ্বারা মাইনক্রাফ্ট টোকেন
+    বিনিময় করতে ব্যর্থ। অনুগ্রহ করে নিশ্চিত করুন যে আপনার এক্সবক্সে মাইনক্রাফ্ট
+    রয়েছে, অথবা পুনরায় চেষ্টা করুন।
+  loginMinecraftByXboxRateLimited: মাইক্রোসফটের মাইনক্রাফ্ট প্রমাণীকরণ পরিষেবা
+    বর্তমানে অনুরোধ সীমিত (rate-limiting) করছে (HTTP 429)। অনুগ্রহ করে কিছুক্ষণ
+    অপেক্ষা করুন এবং আবার চেষ্টা করুন।
+  loginMinecraftByXboxRateLimitedWithRetry: মাইক্রোসফটের মাইনক্রাফ্ট প্রমাণীকরণ
+    পরিষেবা বর্তমানে অনুরোধ সীমিত করছে (HTTP 429)। অনুগ্রহ করে প্রায় {seconds}
+    সেকেন্ড অপেক্ষা করুন এবং আবার চেষ্টা করুন।
+  loginMinecraftByXboxServerError: মাইক্রোসফটের মাইনক্রাফ্ট প্রমাণীকরণ পরিষেবা
+    একটি সার্ভার ত্রুটি (HTTP {status}) রিটার্ন করেছে। এটি তাদের প্রান্তের
+    সমস্যা। অনুগ্রহ করে কয়েক মিনিট পর আবার চেষ্টা করুন।
+  loginMinecraftByXboxStatus: এক্সবক্স টোকেন দ্বারা মাইনক্রাফ্ট টোকেন বিনিময় করতে
+    ব্যর্থ (HTTP {status})। অনুগ্রহ করে নিশ্চিত করুন যে আপনার এক্সবক্সে
+    মাইনক্রাফ্ট রয়েছে, অথবা পুনরায় চেষ্টা করুন।
+  loginXboxAdultVerification: এক্সবক্সে সাইন ইন করার আগে আপনার মাইক্রোসф্ট
+    অ্যাকাউন্টের প্রাপ্তবয়স্ক যাচাইকরণ (সাধারণত কিছু অঞ্চলে প্রয়োজনীয়)
+    প্রয়োজন। যাচাইকরণ সম্পন্ন করতে আপনার ব্রাউজারে {url} খুলুন, তারপর আবার
+    চেষ্টা করুন।
+  loginXboxAgeRestricted: বয়সজনিত সমস্যার কারণে এক্সবক্সে লগইন করতে ব্যর্থ।
+    অনুগ্রহ করে নিশ্চিত করুন যে আপনার মাইক্রোসф্ট অ্যাকাউন্টের বয়স নির্ধারণ করা
+    আছে এবং বয়স ১৮ বছরের উপরে।
+  loginXboxBadXsts: মাইক্রোসф্ট প্রত্যাশিত ব্যবহারকারী ক্লেম ছাড়াই একটি XSTS
+    প্রতিক্রিয়া রিটার্ন করেছে। এটি সাধারণত সাময়িক -- অনুগ্রহ করে কয়েক মিনিট
+    পর আবার চেষ্টা করুন।
+  loginXboxBanned: এই মাইক্রোসф্ট / এক্সবক্স অ্যাকাউন্টটি মাইক্রোসф্ট দ্বারা
+    সাময়িকভাবে স্থগিত বা নিষিদ্ধ করা হয়েছে এবং এটি মাইনক্রাফ্টে সাইন ইন করতে
+    পারছে না। অনুগ্রহ করে মাইক্রোসф্ট / এক্সবক্স সহায়তার সাথে যোগাযোগ করুন।
+  loginXboxChildAccount: আপনার মাইক্রোসф্ট অ্যাকাউন্টটি একটি শিশু অ্যাকাউন্ট এবং
+    এক্সবক্স / মাইনক্রাফ্টে সাইন ইন করার আগে এটিকে একটি মাইক্রোসф্ট ফ্যামিলিতে
+    যুক্ত করতে হবে। এটি ঠিক করতে আপনার ব্রাউজারে {url} খুলুন, তারপর আবার চেষ্টা
+    করুন।
+  loginXboxFailed: মাইক্রোসফট টোকেন দ্বারা এক্সবক্সে লগইন করতে ব্যর্থ। অনুগ্রহ করে
+    নিশ্চিত করুন যে আপনার মাইক্রোসফট অ্যাকাউন্টের সাথে একটি স্বতন্ত্র এক্সবক্স
+    অ্যাকাউন্ট রয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।
+  loginXboxFailedWithCode: মাইক্রোসফট টোকেন দ্বারা এক্সবক্সে লগইন করতে ব্যর্থ
+    (XErr {code})। সাহায্যের জন্য কোডটি সার্চ করুন, অথবা পরে আবার চেষ্টা করুন।
+  loginXboxNoXboxProfile: এই মাইক্রোসф্ট অ্যাকাউন্টে এখনও কোনো এক্সবক্স প্রোফাইল
+    নেই। একটি তৈরি করতে আপনার ব্রাউজারে {url} খুলুন, তারপর আবার চেষ্টা করুন।
+  loginXboxRegionLocked: আপনার অ্যাকাউন্টের অঞ্চলে এক্সবক্স লাইভ (Xbox Live)
+    উপলব্ধ নেই। অনুগ্রহ করে আপনার মাইক্রোসফ্ট অ্যাকাউন্টের সেটিংস থেকে দেশ/অঞ্চল
+    পরিবর্তন করুন এবং আবার চেষ্টা করুন।
+  noProfileForNewUser: কোনো গেম প্রোফাইল পাওয়া যায়নি! আপনি যদি একজন নতুন
+    মাইনক্রাফ্ট ব্যবহারকারী হন, তবে অনুগ্রহ করে মাইনক্রাফ্টের অফিসিয়াল লঞ্চারে
+    অন্তত একবার লগইন করুন।
   requestFailed: লগইন ব্যর্থ হয়েছে, আমরা সঠিক কারণটি জানি না। অনুগ্রহ করে আবার চেষ্টা করুন।
   requireEmail: ই-মেইল প্রয়োজন
   requirePassword: পাসওয়ার্ড প্রয়োজন
   requireUsername: ইউজারনেম প্রয়োজন
-  timeout: লগইনের সময়সীমা পার হয়ে গেছে। অনুগ্রহ করে আবার চেষ্টা করুন বা আপনার নেটওয়ার্ক পরীক্ষা করুন।
+  timeout: লগইনের সময়সীমা পার হয়ে গেছে। অনুগ্রহ করে আবার চেষ্টা করুন বা আপনার
+    নেটওয়ার্ক পরীক্ষা করুন।
   loginCanceled: Microsoft সাইন-ইন বাতিল করা হয়েছে।
-  xboxErrorGuideHint: সাইন ইন করতে সমস্যা হচ্ছে? Microsoft এবং Xbox লগইন সমস্যা সমাধানের উপায় জানুন।
+  xboxErrorGuideHint: সাইন ইন করতে সমস্যা হচ্ছে? Microsoft এবং Xbox লগইন সমস্যা
+    সমাধানের উপায় জানুন।
   openLoginGuide: কীভাবে এই সমস্যার সমাধান করবেন
   openDiscordSupport: এখনও সাহায্য প্রয়োজন? আমাদের Discord-এ যোগ দিন
 logsCrashes:
@@ -999,7 +1164,9 @@ minecraftFriends:
     inviteRejected: সেই খেলোয়াড়ের বন্ধু তালিকা সক্রিয় নেই অথবা তিনি আমন্ত্রণ গ্রহণ করছেন না।
     tokenExpired: আপনার মাইক্রোসফ্ট সেশনের মেয়াদ শেষ হয়ে গেছে। অনুগ্রহ করে আবার লগইন করুন।
     unknownProfile: আমরা ওই নামের কোনো খেলোয়াড় খুঁজে পাইনি।
-    friendsDisabled: আপনার Minecraft অ্যাকাউন্টে বন্ধু সুবিধা নিষ্ক্রিয় রয়েছে বা এটি ব্যবহার করা যাবে না। Minecraft অ্যাকাউন্ট সেটিংসে বন্ধু সুবিধা সক্ষম করুন, তারপর আবার চেষ্টা করুন।
+    friendsDisabled: আপনার Minecraft অ্যাকাউন্টে বন্ধু সুবিধা নিষ্ক্রিয় রয়েছে বা
+      এটি ব্যবহার করা যাবে না। Minecraft অ্যাকাউন্ট সেটিংসে বন্ধু সুবিধা সক্ষম
+      করুন, তারপর আবার চেষ্টা করুন।
     invalidName: Minecraft ব্যবহারকারীর নাম অবশ্যই ৩ থেকে ১৬ অক্ষরের মধ্যে হতে হবে।
   expiresRelative: মেয়াদ শেষ হবে {time}
   friends: বন্ধুরা
@@ -1026,7 +1193,8 @@ migrationWindow:
   migrating: আপনার ডেটা সরানো হচ্ছে
   done: স্থানান্তর সম্পন্ন হয়েছে
   files: ফাইল
-  warning: এটি শেষ না হওয়া পর্যন্ত লঞ্চারটি খোলা রাখুন, অন্যথায় আপনার ডেটা হারিয়ে যেতে পারে।
+  warning: এটি শেষ না হওয়া পর্যন্ত লঞ্চারটি খোলা রাখুন, অন্যথায় আপনার ডেটা
+    হারিয়ে যেতে পারে।
   error: স্থানান্তর ব্যর্থ হয়েছে
 minecraftVersion:
   name: মাইনক্রাফ্ট সংস্করণ
@@ -1050,7 +1218,9 @@ mod:
   disableAll: সব নিষ্ক্রিয় করুন
   dropHint: ইম্পোর্ট করতে মডের .jar/.litemod এখানে ড্রপ করুন।
   duplicatedDetected: '{count}টি ডুপ্লিকেট মড'
-  duplicatedDetectedDescription: একই মড আইডি বিশিষ্ট কিন্তু ভিন্ন ভিন্ন ফাইল পাওয়া গেছে। এর ফলে মাইনক্রাফ্ট ক্র্যাশ হতে পারে। অনুগ্রহ করে আপনি যে ফাইলটি রাখতে চান সেটি নির্বাচন করুন।
+  duplicatedDetectedDescription: একই মড আইডি বিশিষ্ট কিন্তু ভিন্ন ভিন্ন ফাইল
+    পাওয়া গেছে। এর ফলে মাইনক্রাফ্ট ক্র্যাশ হতে পারে। অনুগ্রহ করে আপনি যে ফাইলটি
+    রাখতে চান সেটি নির্বাচন করুন।
   enableAll: সব সক্রিয় করুন
   enabled: '{count}টি মড সক্রিয় করা হয়েছে'
   filter: মড ফিল্টার করুন
@@ -1063,9 +1233,11 @@ mod:
   hasUpdate: মডের একটি নতুন সংস্করণ উপলব্ধ!
   incompatible: অসামঞ্জস্যপূর্ণ মড।
   incompatibleHint: অসামঞ্জস্যপূর্ণ দেখান
-  incompatibleHintDescription: কিছু মডের ডিপেন্ডেন্সি অনুপস্থিত থাকতে পারে। অথবা কিছু ডিপেন্ডেন্সির সংস্করণ মেলেনি।
+  incompatibleHintDescription: কিছু মডের ডিপেন্ডেন্সি অনুপস্থিত থাকতে পারে। অথবা
+    কিছু ডিপেন্ডেন্সির সংস্করণ মেলেনি।
   maybeCompatible: সামঞ্জস্যপূর্ণ হতে পারে।
-  modloaderSelectHint: এই মডটি নিম্নলিখিত মড লোডারগুলো সমর্থন করে। অনুগ্রহ করে ইনস্টল করার জন্য একটি নির্বাচন করুন।
+  modloaderSelectHint: এই মডটি নিম্নলিখিত মড লোডারগুলো সমর্থন করে। অনুগ্রহ করে
+    ইনস্টল করার জন্য একটি নির্বাচন করুন।
   modloaderSelectNotSupported: Minecraft {minecraft}-এর জন্য {modloader} পাওয়া যায়নি
   mods: '{count}টি মড'
   name: মড | মডসমূহ
@@ -1086,7 +1258,8 @@ mod:
   toUpdate: '{count}টি আপডেট'
   ungroup: গ্রুপ মুক্ত করুন
   autoCategorize: স্বয়ংক্রিয়ভাবে ফোল্ডারে সাজান
-  autoCategorizeHint: মডগুলোকে স্বয়ংক্রিয়ভাবে ক্যাটাগরি ফোল্ডারে সাজান (অপ্টিমাইজেশন, লাইব্রেরি, বিশ্ব, গেমপ্লে, ইত্যাদি)
+  autoCategorizeHint: মডগুলোকে স্বয়ংক্রিয়ভাবে ক্যাটাগরি ফোল্ডারে সাজান
+    (অপ্টিমাইজেশন, লাইব্রেরি, বিশ্ব, গেমপ্লে, ইত্যাদি)
   autoCategorizeSuccess: মডগুলো স্বয়ংক্রিয়ভাবে {count}টি ফোল্ডারে সাজানো হয়েছে
   collapseAll: সব ফোল্ডার সংকুচিত করুন
   expandAll: সব ফোল্ডার প্রসারিত করুন
@@ -1121,9 +1294,12 @@ modFilter:
 modInstall:
   updateModLoader: "Mod Loader-ও আপডেট করুন"
   updateModLoaderCustomVersion: "এই ইনস্ট্যান্সটি কাস্টম সংস্করণ ব্যবহার করায় বাদ দেওয়া হয়েছে"
-  archived: '{name} আর্কাইভ করা হয়েছে। লেখক প্রজেক্টটি পুনরায় আর্কাইভ মুক্ত না করা পর্যন্ত {name} আর কোনো আপডেট পাবে না।'
+  archived: '{name} আর্কাইভ করা হয়েছে। লেখক প্রজেক্টটি পুনরায় আর্কাইভ মুক্ত না করা
+    পর্যন্ত {name} আর কোনো আপডেট পাবে না।'
   autoUpgrade:
-    description: আপনি Minecraft সংস্করণ পরিবর্তন করেছেন। আপনি কি সামঞ্জস্যপূর্ণ মডগুলো স্বয়ংক্রিয়ভাবে Minecraft {version} সংস্করণের সাথে মিলিয়ে আপডেট করতে চান?
+    description: আপনি Minecraft সংস্করণ পরিবর্তন করেছেন। আপনি কি সামঞ্জস্যপূর্ণ
+      মডগুলো স্বয়ংক্রিয়ভাবে Minecraft {version} সংস্করণের সাথে মিলিয়ে আপডেট করতে
+      চান?
     'no': এড়িয়ে যান
     title: মডগুলো আপডেট করবেন?
     'yes': মডগুলো আপডেট করুন
@@ -1161,7 +1337,8 @@ modpack:
   author: লেখকের নাম
   authorHint: এটি এক্সপোর্ট করা মডপ্যাক (CurseForge) সাইন করতে ব্যবহৃত হতে পারে
   description: বিবরণ
-  descriptionHint: আপনার মডপ্যাকের সাধারণ বিবরণ। এটি CurseForge মডপ্যাক হিসেবে এক্সপোর্ট করার জন্য ব্যবহৃত হতে পারে।
+  descriptionHint: আপনার মডপ্যাকের সাধারণ বিবরণ। এটি CurseForge মডপ্যাক হিসেবে
+    এক্সপোর্ট করার জন্য ব্যবহৃত হতে পারে।
   dropHint: ইম্পোর্ট করতে এখানে মডপ্যাক জিপ (zip) ফাইলটি ড্রপ করুন
   emitCurseforge: CurseForge মডপ্যাক এক্সপোর্ট করুন
   emitModrinth: Modrinth মডপ্যাক এক্সপোর্ট করুন
@@ -1190,24 +1367,34 @@ modpack:
   skippedReasonEperm: অনুমতি অস্বীকৃত (ওএস বা অন্য প্রক্রিয়া দ্বারা লক করা)
   skippedReasonEbusy: ফাইলটি অন্য একটি প্রোগ্রাম দ্বারা ব্যবহৃত হচ্ছে
   skippedReasonEnoent: ফাইল পাওয়া যায়নি বা ক্ষতিগ্রস্ত
-  skippedFilesNotice: আপনার বাকি ফাইলগুলো সফলভাবে মডপ্যাকে যুক্ত করা হয়েছে। উইন্ডোজ সিস্টেমের সীমাবদ্ধতা বা অ্যাক্সেস অনুমতির অভাবে উপরের ফাইলগুলো বাদ পড়েছে।
+  skippedFilesNotice: আপনার বাকি ফাইলগুলো সফলভাবে মডপ্যাকে যুক্ত করা হয়েছে।
+    উইন্ডোজ সিস্টেমের সীমাবদ্ধতা বা অ্যাক্সেস অনুমতির অভাবে উপরের ফাইলগুলো বাদ
+    পড়েছে।
   openExportFolder: মডপ্যাক ফোল্ডার খুলুন
   closeDialog: বুঝেছি
   expandAll: সব ফোল্ডার প্রসারিত করুন
   collapseAll: সব ফোল্ডার সংকুচিত করুন
-  modpackVersionHint: 'শব্দার্থিক সংস্করণ স্ট্রিং (যেমন: 1.0.0)। প্যাচ/মাইনর বাড়াতে + ব্যবহার করুন'
+  modpackVersionHint: 'শব্দার্থিক সংস্করণ স্ট্রিং (যেমন: 1.0.0)। প্যাচ/মাইনর
+    বাড়াতে + ব্যবহার করুন'
   modrinthProject: Modrinth প্রকল্প
   selectDefaultFiles: ডিফল্ট ফাইল নির্বাচন করুন
   autoSelectServerCompatible: "সার্ভার-সামঞ্জস্যপূর্ণ ফাইল স্বয়ংক্রিয়ভাবে নির্বাচন করুন"
   selectAllFiles: সব ফাইল নির্বাচন করুন
   deselectAllFiles: সব ফাইলের নির্বাচন বাতিল করুন
   bindProject: প্রকল্প যুক্ত করুন (Bind)
-  bindProjectHint: বর্তমান অ্যাকাউন্ট দ্বারা পরিচালিত একটি Modrinth মডপ্যাক প্রকল্প নির্বাচন করুন।
-  bindProjectTypeImmutableHint: Modrinth একটি প্রকল্পের ধরন নির্ধারণ করে যখন এর প্রথম সংস্করণ আপলোড করা হয়, এবং পরবর্তীতে এটি পরিবর্তন করা যায় না। সংস্করণহীন ড্রাফট প্রকল্প এখানে যুক্ত করা যেতে পারে, তবে মড/রিসোর্স প্যাক হিসেবে প্রকাশিত প্রকল্পকে মডপ্যাকে রূপান্তর করা যাবে না — এর পরিবর্তে "নতুন প্রকল্প তৈরি করুন" ব্যবহার করুন।
+  bindProjectHint: বর্তমান অ্যাকাউন্ট দ্বারা পরিচালিত একটি Modrinth মডপ্যাক
+    প্রকল্প নির্বাচন করুন।
+  bindProjectTypeImmutableHint: Modrinth একটি প্রকল্পের ধরন নির্ধারণ করে যখন এর
+    প্রথম সংস্করণ আপলোড করা হয়, এবং পরবর্তীতে এটি পরিবর্তন করা যায় না।
+    সংস্করণহীন ড্রাফট প্রকল্প এখানে যুক্ত করা যেতে পারে, তবে মড/রিসোর্স প্যাক
+    হিসেবে প্রকাশিত প্রকল্পকে মডপ্যাকে রূপান্তর করা যাবে না — এর পরিবর্তে "নতুন
+    প্রকল্প তৈরি করুন" ব্যবহার করুন।
   bindProjectNoProjects: আপনার অ্যাকাউন্টের জন্য কোনো Modrinth প্রকল্প পাওয়া যায়নি।
   unbindProject: প্রকল্প বিযুক্ত করুন
   unbindProjectConfirmTitle: Modrinth প্রকল্প বিযুক্ত করবেন?
-  unbindProjectConfirmMessage: এটি কেবল এই ইনস্ট্যান্স এবং Modrinth প্রকল্পের মধ্যকার স্থানীয় সংযোগ মুছে ফেলে। Modrinth-এ থাকা প্রকল্পটি এবং এর সংস্করণগুলি প্রভাবিত হবে না।
+  unbindProjectConfirmMessage: এটি কেবল এই ইনস্ট্যান্স এবং Modrinth প্রকল্পের
+    মধ্যকার স্থানীয় সংযোগ মুছে ফেলে। Modrinth-এ থাকা প্রকল্পটি এবং এর
+    সংস্করণগুলি প্রভাবিত হবে না।
   editProject: প্রকল্প সম্পাদনা করুন
   projectDiscovery: আবিষ্কার ও সামঞ্জস্যতা
   projectGallery: গ্যালারি
@@ -1215,7 +1402,8 @@ modpack:
   projectGalleryEmpty: এখনও কোনো গ্যালারি ছবি নেই।
   projectGalleryFeatured: বৈশিষ্ট্যযুক্ত
   projectGalleryFromScreenshots: স্ক্রিনশট বেছে নিন
-  projectGalleryHint: সর্বোচ্চ ৫ মেগাবাইট পর্যন্ত ছবি যোগ করুন এবং বৈশিষ্ট্যযুক্ত প্রকল্পের ছবি বেছে নিন।
+  projectGalleryHint: সর্বোচ্চ ৫ মেগাবাইট পর্যন্ত ছবি যোগ করুন এবং বৈশিষ্ট্যযুক্ত
+    প্রকল্পের ছবি বেছে নিন।
   projectGallerySelectScreenshot: একটি ইনস্ট্যান্স স্ক্রিনশট নির্বাচন করুন
   projectIdentity: পরিচয় এবং বিবরণ
   projectLinks: প্রকল্পের লিঙ্কসমূহ
@@ -1248,8 +1436,11 @@ modpack:
   publishLicense: লাইসেন্স আইডি
   publishLogin: Modrinth-এ সাইন ইন করুন
   publishFiles: নির্বাচিত ফাইলসমূহ
-  publishLinkageSummary: '{total}টি মড/রিসোর্স প্যাক/শেডার প্যাকের মধ্যে {linked}টি আপলোড করার বদলে সরাসরি Modrinth ডাউনলোড লিংকের সাথে যুক্ত করা হবে।'
-  publishLinkageEmbeddedSummary: '{count}টি ফাইল লিঙ্ক করা যাচ্ছে না এবং এই সংস্করণের সাথে আপলোড (এমবেড) করা হবে।'
+  publishLinkageSummary: '{total}টি মড/রিসোর্স প্যাক/শেডার প্যাকের মধ্যে
+    {linked}টি আপলোড করার বদলে সরাসরি Modrinth ডাউনলোড লিংকের সাথে যুক্ত করা
+    হবে।'
+  publishLinkageEmbeddedSummary: '{count}টি ফাইল লিঙ্ক করা যাচ্ছে না এবং এই
+    সংস্করণের সাথে আপলোড (এমবেড) করা হবে।'
   publishLinkageShowFiles: যেসব ফাইল আপলোড করতে হবে তা দেখান
   publishLinkageReason:
     missing-file: ডিস্কে ফাইলটি পাওয়া যায়নি
@@ -1285,13 +1476,15 @@ modpack:
   visibilityPublic: সর্বজনীন (Public)
   visibilityUnlisted: তালিকাভুক্ত নয় (Unlisted)
 modpackImportConfirm:
-  description: লঞ্চারে একটি ফাইল ড্রপ করার বিষয়টি সনাক্ত করা গেছে। আপনি কি একটি মডপ্যাক ইম্পোর্ট করার চেষ্টা করছেন?
+  description: লঞ্চারে একটি ফাইল ড্রপ করার বিষয়টি সনাক্ত করা গেছে। আপনি কি একটি
+    মডপ্যাক ইম্পোর্ট করার চেষ্টা করছেন?
   title: আপনি কি একটি মডপ্যাক ইম্পোর্ট করার চেষ্টা করছেন?
 modpackUpdateOrCreate:
   pickTarget: "অথবা এই মডপ্যাক দিয়ে একটি বিদ্যমান ইনস্ট্যান্স সরাসরি আপডেট করুন:"
   selectInstance: "আপডেট করার জন্য ইনস্ট্যান্স নির্বাচন করুন"
   createNew: নতুন তৈরি করুন
-  description: এই মডপ্যাকের জন্য "{name}" নামের একটি ইনস্ট্যান্স ইতিমধ্যে বিদ্যমান। আপনি কি এটি আপডেট করতে চান নাকি একটি নতুন তৈরি করতে চান?
+  description: এই মডপ্যাকের জন্য "{name}" নামের একটি ইনস্ট্যান্স ইতিমধ্যে
+    বিদ্যমান। আপনি কি এটি আপডেট করতে চান নাকি একটি নতুন তৈরি করতে চান?
   title: ইনস্ট্যান্স ইতিমধ্যে বিদ্যমান
   update: বিদ্যমানটি আপডেট করুন
 modrinth:
@@ -1421,7 +1614,8 @@ modrinth:
   license: লাইসেন্স
   licenses:
     name: লাইসেন্সসমূহ
-  loginHint: এই অপারেশনটি সম্পাদন করার জন্য Modrinth প্রয়োজন। লঞ্চারটি Modrinth-এ লগইন করার জন্য একটি ব্রাউজার উইন্ডো খুলবে।
+  loginHint: এই অপারেশনটি সম্পাদন করার জন্য Modrinth প্রয়োজন। লঞ্চারটি Modrinth-এ
+    লগইন করার জন্য একটি ব্রাউজার উইন্ডো খুলবে।
   loginTitle: Modrinth-এ লগইন করুন
   modLoaders:
     name: মড লোডারসমূহ
@@ -1456,15 +1650,20 @@ modrinthCard:
 multiplayer:
   joinDiscord: Discord-এ যোগ দিন
   openConsumerPortal: কনজিউমার পোর্টাল খুলুন
-  refundHint: রিফান্ড প্রয়োজন? আপনার অর্ডার ও সাবস্ক্রিপশন পরিচালনা করতে Waffo কনজিউমার পোর্টালে যান।
-  togetherSupportHint: মাল্টিপ্লেয়ার কাজ না করলে Discord-এ যোগ দিয়ে ডেভেলপমেন্ট টিমের সঙ্গে যোগাযোগ করুন। আমরা সমস্যা সমাধানে সাহায্য করব।
-  autoShareAmbiguous: একাধিক গেম চলছে। XMCL যাতে শেয়ার করতে পারে, ল্যান ওয়ার্ল্ড হোস্ট করা ইনস্ট্যান্সটি নির্বাচন করুন।
+  refundHint: রিফান্ড প্রয়োজন? আপনার অর্ডার ও সাবস্ক্রিপশন পরিচালনা করতে Waffo
+    কনজিউমার পোর্টালে যান।
+  togetherSupportHint: মাল্টিপ্লেয়ার কাজ না করলে Discord-এ যোগ দিয়ে ডেভেলপমেন্ট
+    টিমের সঙ্গে যোগাযোগ করুন। আমরা সমস্যা সমাধানে সাহায্য করব।
+  autoShareAmbiguous: একাধিক গেম চলছে। XMCL যাতে শেয়ার করতে পারে, ল্যান ওয়ার্ল্ড
+    হোস্ট করা ইনস্ট্যান্সটি নির্বাচন করুন।
   editSharingScope: শেয়ারের পরিধি সম্পাদনা করুন
   gameAvailable: ল্যান গেম উপলভ্য
   joinGame: গেমে যোগ দিন
   noRunningInstanceToShare: শেয়ারের পরিধি সম্পাদনার আগে একটি গেম চালু করুন
   updateSharedInstanceConfirm: আপডেট করে চালু করুন
-  updateSharedInstanceDescription: শেয়ার করা মডগুলো {instance}-এর মডগুলোর থেকে আলাদা। চালুর আগে হোস্টের সঙ্গে মিলিয়ে এই ইনস্ট্যান্সটি আপডেট করবেন? বর্তমানে পরিবর্তিত ফাইলগুলোর ব্যাকআপ নেওয়া হবে।
+  updateSharedInstanceDescription: শেয়ার করা মডগুলো {instance}-এর মডগুলোর থেকে
+    আলাদা। চালুর আগে হোস্টের সঙ্গে মিলিয়ে এই ইনস্ট্যান্সটি আপডেট করবেন?
+    বর্তমানে পরিবর্তিত ফাইলগুলোর ব্যাকআপ নেওয়া হবে।
   updateSharedInstanceTitle: শেয়ার করা ইনস্ট্যান্স আপডেট করবেন?
   addFunds: অর্থ যোগ করুন
   availableBalance: উপলভ্য ব্যালেন্স
@@ -1476,17 +1675,23 @@ multiplayer:
   buyTogether: Together কিনুন
   cancelTogether: প্ল্যান বাতিল করুন
   checkout: Waffo চেকআউট খুলুন
-  connectionTogetherWarning: একজন রুম সদস্য কিছুক্ষণ ধরে আপনার সঙ্গে সংযোগ করতে পারছেন না। রুমের সবার সংযোগ উন্নত করতে XMCL Together ব্যবহার করে দেখুন। শুধু রুম মাস্টারের Together প্রয়োজন।
+  connectionTogetherWarning: একজন রুম সদস্য কিছুক্ষণ ধরে আপনার সঙ্গে সংযোগ করতে
+    পারছেন না। রুমের সবার সংযোগ উন্নত করতে XMCL Together ব্যবহার করে দেখুন। শুধু
+    রুম মাস্টারের Together প্রয়োজন।
   masterPurchaseHint: রুমের সবার সংযোগ উন্নত করতে শুধু রুম মাস্টারের Together Home প্রয়োজন।
-  natTogetherWarning: আপনার রাউটারের রুম মাস্টারের সঙ্গে সংযোগ করতে সমস্যা হতে পারে। সংযোগ ব্যর্থ হলে, আপনার বন্ধুদের সঙ্গে সংযোগ উন্নত করতে XMCL Together ব্যবহার করে দেখুন। রুমের জন্য শুধু রুম মাস্টারকেই Together কিনতে হবে।
+  natTogetherWarning: আপনার রাউটারের রুম মাস্টারের সঙ্গে সংযোগ করতে সমস্যা হতে
+    পারে। সংযোগ ব্যর্থ হলে, আপনার বন্ধুদের সঙ্গে সংযোগ উন্নত করতে XMCL Together
+    ব্যবহার করে দেখুন। রুমের জন্য শুধু রুম মাস্টারকেই Together কিনতে হবে।
   togetherName: Minecraft Together
   trialDescription: 1 GB রিলে ট্র্যাফিকসহ 7 দিনের একটি ট্রায়াল।
   trialTitle: সংযোগ ট্রায়াল
   tryTogether: Together ব্যবহার করে দেখুন
   month: মাস
   orderStatus: 'Waffo অর্ডার: {status}'
-  planDescription: প্রতি মাসে 20 GB পরিচালিত রিলে ট্র্যাফিক, সঙ্গে আপনার মডপ্যাকের সমস্যা সমাধানে AI সহায়তা।
-  waffoHint: Waffo Pancake-এ পেমেন্ট নিরাপদে সম্পন্ন হয়। XMCL কখনও আপনার কার্ড নম্বর পায় না।
+  planDescription: প্রতি মাসে 20 GB পরিচালিত রিলে ট্র্যাফিক, সঙ্গে আপনার মডপ্যাকের
+    সমস্যা সমাধানে AI সহায়তা।
+  waffoHint: Waffo Pancake-এ পেমেন্ট নিরাপদে সম্পন্ন হয়। XMCL কখনও আপনার কার্ড
+    নম্বর পায় না।
   subscription:
     active: সক্রিয়
     cancelled: বাতিল করা হয়েছে
@@ -1496,12 +1701,14 @@ multiplayer:
     available: বিনামূল্যের ট্রায়াল উপলভ্য
     expired: ট্রায়াল ব্যবহার করা হয়েছে
     unavailable: ট্রায়াল উপলভ্য নয়
-  loginRequiredDescription: P2P মাল্টিপ্লেয়ার XMCL অনলাইন পরিষেবা ব্যবহার করে। চালিয়ে যেতে একটি XMCL অ্যাকাউন্টে সাইন ইন করুন।
+  loginRequiredDescription: P2P মাল্টিপ্লেয়ার XMCL অনলাইন পরিষেবা ব্যবহার করে।
+    চালিয়ে যেতে একটি XMCL অ্যাকাউন্টে সাইন ইন করুন।
   loginRequiredTitle: P2P মাল্টিপ্লেয়ারের জন্য সাইন ইন করুন
   complete: সম্পন্ন
   confirm: নিশ্চিত করুন
   connectionError: সংযোগ ত্রুটি
-  connectionFailedHint: সংযোগ স্থাপন করা সম্ভব হয়নি। উভয় পিয়ারের সামঞ্জস্যপূর্ণ NAT প্রকার রয়েছে কিনা তা পরীক্ষা করুন।
+  connectionFailedHint: সংযোগ স্থাপন করা সম্ভব হয়নি। উভয় পিয়ারের সামঞ্জস্যপূর্ণ
+    NAT প্রকার রয়েছে কিনা তা পরীক্ষা করুন।
   connections: সংযোগসমূহ
   copied: কপি করা হয়েছে!
   copy: কপি করুন
@@ -1513,10 +1720,13 @@ multiplayer:
   currentNatTitle: 'বর্তমান নেটওয়ার্ক (NAT):'
   difficultyLevelHint: একটি সংযোগ তৈরি করার জটিলতার মাত্রা
   disconnect: সংযোগ বিচ্ছিন্ন করুন
-  disconnectDescription: আপনি কি নিশ্চিত যে আপনি ব্যবহারকারী {user}({id}) এর সাথে সংযোগ বিচ্ছিন্ন করতে চান?
+  disconnectDescription: আপনি কি নিশ্চিত যে আপনি ব্যবহারকারী {user}({id}) এর সাথে
+    সংযোগ বিচ্ছিন্ন করতে চান?
   disconnected: সংযোগ বিচ্ছিন্ন
   enterRemoteToken: রিমোট টোকেন লিখুন
-  enterRemoteTokenHint: আপনার পিয়ার (peer) আপনার টোকেনটি প্রবেশ করানোর পর, আপনাকে নিচের পাঠ্য ক্ষেত্রে তার টোকেনটি লিখতে হবে। সংযোগ স্থাপন করতে নিশ্চিত করুন ক্লিক করুন।
+  enterRemoteTokenHint: আপনার পিয়ার (peer) আপনার টোকেনটি প্রবেশ করানোর পর, আপনাকে
+    নিচের পাঠ্য ক্ষেত্রে তার টোকেনটি লিখতে হবে। সংযোগ স্থাপন করতে নিশ্চিত করুন
+    ক্লিক করুন।
   exposedPortDescription: অন্যান্য পিয়ারদের জন্য আপনার উন্মুক্ত করা পোর্ট
   exposedPorts: ফরওয়ার্ড করা পোর্টসমূহ
   gatheringIce: |
@@ -1524,12 +1734,15 @@ multiplayer:
   groupId: গ্রুপ আইডি
   illegalTokenDescription: অবৈধ টোকেন, অনুগ্রহ করে নিশ্চিত করুন যে আপনার পিয়ারের দেওয়া টোকেনটি সঠিক
   initiateConnection: সংযোগ শুরু করুন
-  joinConnection: আপনার পিয়ার যদি ইতিমধ্যেই একটি সংযোগ শুরু করে থাকে, তবে আপনাকে সংযোগে যোগ দিতে (Join Connection) হবে।
+  joinConnection: আপনার পিয়ার যদি ইতিমধ্যেই একটি সংযোগ শুরু করে থাকে, তবে আপনাকে
+    সংযোগে যোগ দিতে (Join Connection) হবে।
   joinManual: যোগ দিন
   joinOrCreateGroup: গ্রুপে যোগ দিন / তৈরি করুন
   joinOrCreateGroupHint: আপনার বন্ধুদের থেকে গ্রুপ আইডি নিন অথবা একটি গ্রুপ তৈরি করুন
   kernel: P2P কার্নেল
-  kernelDescription: নেটিভ WebRTC অথবা node-datachannel ব্যবহার করুন। এটি কেবল তখনই পরিবর্তন করুন যখন আপনার p2p সংযোগের কারণে কখনও কখনও লঞ্চার উইন্ডোটি ক্র্যাশ করে।
+  kernelDescription: নেটিভ WebRTC অথবা node-datachannel ব্যবহার করুন। এটি কেবল
+    তখনই পরিবর্তন করুন যখন আপনার p2p সংযোগের কারণে কখনও কখনও লঞ্চার উইন্ডোটি
+    ক্র্যাশ করে।
   leaveGroup: গ্রুপ ত্যাগ করুন
   localToken: লোকাল টোকেন
   manualConnect: ম্যানুয়ালি সংযোগ করুন
@@ -1539,7 +1752,8 @@ multiplayer:
   otherExposedPortDescription: '{user} দ্বারা ফরওয়ার্ড করা পোর্ট'
   placeholder: ল্যান (LAN) এ মাইনক্রাফট খেলতে অন্যান্য ব্যবহারকারীদের সাথে সংযোগ করুন!
   previous: পূর্ববর্তী
-  receiveHint: অন্য পক্ষ আপনার টোকেনটি প্রবেশ করানোর পর, আপনার সংযোগটি স্বয়ংক্রিয়ভাবে তৈরি হয়ে যাবে। এখন আপনি ডায়ালগটি বন্ধ করতে পারেন।
+  receiveHint: অন্য পক্ষ আপনার টোকেনটি প্রবেশ করানোর পর, আপনার সংযোগটি
+    স্বয়ংক্রিয়ভাবে তৈরি হয়ে যাবে। এখন আপনি ডায়ালগটি বন্ধ করতে পারেন।
   receiveRemoteTokenHint: অনুগ্রহ করে আপনার পিয়ারের থেকে প্রাপ্ত টোকেনটি এখানে প্রবেশ করান।
   remoteToken: রিমোট টোকেন
   routerInfo: রাউটার তথ্য
@@ -1551,7 +1765,8 @@ multiplayer:
   connectedToMaster: রুম মাস্টারের সাথে সংযুক্ত
   directConnection: সরাসরি
   master: মাস্টার
-  masterHostsGameHint: রুম মাস্টার হলো সংযোগের কেন্দ্র এবং তাকে অবশ্যই Minecraft LAN বিশ্ব হোস্ট করতে হবে। হোস্ট পরিবর্তন করার আগে মাস্টার ট্রান্সফার করুন।
+  masterHostsGameHint: রুম মাস্টার হলো সংযোগের কেন্দ্র এবং তাকে অবশ্যই Minecraft
+    LAN বিশ্ব হোস্ট করতে হবে। হোস্ট পরিবর্তন করার আগে মাস্টার ট্রান্সফার করুন।
   member: সদস্য
   joinCreatesMissingRoomHint: যদি এই রুমটির অস্তিত্ব না থাকে, আপনি এটি তৈরি করবেন এবং এর মাস্টার হবেন।
   relayConnection: রিলে
@@ -1654,7 +1869,8 @@ relative:
   minutesAgo: '{count} মিনিট আগে | {count} মিনিট আগে'
   secondsAgo: '{count} সেকেন্ড আগে | {count} সেকেন্ড আগে'
 resourceError:
-  body: '"{path}" পার্স করা যায়নি ({code})। ফাইলটি ক্ষতিগ্রস্ত, লক করা বা অসম্পূর্ণ হতে পারে। এটি আবার ডাউনলোড করার বা মুছে ফেলার চেষ্টা করুন।'
+  body: '"{path}" পার্স করা যায়নি ({code})। ফাইলটি ক্ষতিগ্রস্ত, লক করা বা
+    অসম্পূর্ণ হতে পারে। এটি আবার ডাউনলোড করার বা মুছে ফেলার চেষ্টা করুন।'
   title: '{file} পড়া যাচ্ছে না'
 blueprint:
   name: ব্লুপ্রিন্ট | ব্লুপ্রিন্টসমূহ
@@ -1667,7 +1883,8 @@ blueprint:
   import: আমদানি করুন
   openFolder: ফোল্ডার খুলুন
   refresh: রিফ্রেশ করুন
-  empty: কোনো ব্লুপ্রিন্ট পাওয়া যায়নি। একটি .litematic / .schem / .nbt ফাইল আমদানি করুন অথবা মার্কেট ব্রাউজ করুন।
+  empty: কোনো ব্লুপ্রিন্ট পাওয়া যায়নি। একটি .litematic / .schem / .nbt ফাইল আমদানি
+    করুন অথবা মার্কেট ব্রাউজ করুন।
   dropHint: আমদানি করতে এখানে ব্লুপ্রিন্ট ফাইল (.litematic / .schem / .nbt) ড্রপ করুন।
   selectHint: পূর্বরূপ দেখতে একটি ব্লুপ্রিন্ট নির্বাচন করুন।
   blocks: '{count}টি ব্লক'
@@ -1685,7 +1902,8 @@ blueprint:
   noDescription: কোনো বিবরণ প্রদান করা হয়নি।
   loadMore: আরো লোড করুন
   cmsBrowseOnly: এই উৎসটি শুধুমাত্র ব্রাউজ করার জন্য; ডাউনলোড করতে ওয়েবসাইটটি খুলুন।
-  mixedSources: ফলাফলগুলো সব উৎস থেকে মিশ্রিত। কিছু শুধুমাত্র ব্রাউজ করার জন্য — ডাউনলোড করতে তাদের ওয়েবসাইট খুলুন।
+  mixedSources: ফলাফলগুলো সব উৎস থেকে মিশ্রিত। কিছু শুধুমাত্র ব্রাউজ করার জন্য —
+    ডাউনলোড করতে তাদের ওয়েবসাইট খুলুন।
   formats:
     structure: ভ্যানিলা স্ট্রাকচার
   preview:
@@ -1693,18 +1911,22 @@ blueprint:
     loading: পূর্বরূপ লোড হচ্ছে...
     empty: প্রদর্শনের জন্য এই ব্লুপ্রিন্টে কোনো ব্লক নেই।
     hint: '{count}টি ব্লক · {x}×{y}×{z}'
-    controls: টেনে দেখুন · WASD দিয়ে নড়াচড়া করুন · Space/Shift দিয়ে উপরে/নিচে যান · স্ক্রল করে জুম করুন
+    controls: টেনে দেখুন · WASD দিয়ে নড়াচড়া করুন · Space/Shift দিয়ে উপরে/নিচে যান ·
+      স্ক্রল করে জুম করুন
   convert:
     title: বিন্যাস পরিবর্তন করুন
-    hint: এই ব্লুপ্রিন্টটিকে অন্য একটি বিন্যাসে পরিবর্তন করুন। একটি নতুন ফাইল তৈরি করা হবে।
+    hint: এই ব্লুপ্রিন্টটিকে অন্য একটি বিন্যাসে পরিবর্তন করুন। একটি নতুন ফাইল তৈরি
+      করা হবে।
     target: লক্ষ্য বিন্যাস
     action: রূপান্তর করুন
   replace:
     title: ব্লক প্রতিস্থাপন করুন
     simple: সহজ
     precise: সুনির্দিষ্ট
-    simpleHint: বিদ্যমান ব্লকের অবস্থার বৈশিষ্ট্যগুলো বজায় রেখে শুধুমাত্র ব্লক আইডি দিয়ে মেলান।
-    preciseHint: সম্পূর্ণ ব্লকের অবস্থা (আইডি + বৈশিষ্ট্য) মিলিয়ে তা সম্পূর্ণভাবে প্রতিস্থাপন করুন।
+    simpleHint: বিদ্যমান ব্লকের অবস্থার বৈশিষ্ট্যগুলো বজায় রেখে শুধুমাত্র ব্লক আইডি
+      দিয়ে মেলান।
+    preciseHint: সম্পূর্ণ ব্লকের অবস্থা (আইডি + বৈশিষ্ট্য) মিলিয়ে তা সম্পূর্ণভাবে
+      প্রতিস্থাপন করুন।
     from: থেকে
     to: এতে
     addRule: নিয়ম যোগ করুন
@@ -1714,14 +1936,18 @@ resourcepack:
   compatible: '{version}-এর সাথে সামঞ্জস্যপূর্ণ বিন্যাস {format}'
   defaultDescription: মাইনক্রাফ্ট-এর ডিফল্ট রূপ ও অনুভূতি
   delete:
-    content: এটি ডিস্ক থেকে রিসোর্স প্যাক ফাইলটি মুছে ফেলবে এবং আমরা এটি পূর্বাবস্থায় ফিরিয়ে আনতে পারব না। আপনি কি নিশ্চিত যে এটি করতে চান?
+    content: এটি ডিস্ক থেকে রিসোর্স প্যাক ফাইলটি মুছে ফেলবে এবং আমরা এটি
+      পূর্বাবস্থায় ফিরিয়ে আনতে পারব না। আপনি কি নিশ্চিত যে এটি করতে চান?
     title: রিসোর্স প্যাকটি মুছে ফেলুন
   dropHint: আমদানি করতে রিসোর্স প্যাকের ফোল্ডার/জিপ ফাইল এখানে ড্রপ করুন।
   enable: '{count}টি রিসোর্স প্যাক সক্রিয় করা হয়েছে'
-  incompatible: অসামঞ্জস্যপূর্ণ রিসোর্স প্যাক বিন্যাস ({format})। গ্রহণযোগ্য {accept}। বর্তমান {actual}।
+  incompatible: অসামঞ্জস্যপূর্ণ রিসোর্স প্যাক বিন্যাস ({format})। গ্রহণযোগ্য
+    {accept}। বর্তমান {actual}।
   name: রিসোর্স প্যাক | রিসোর্স প্যাকসমূহ
   linkShared: বিভিন্ন ইনস্ট্যান্সের মধ্যে রিসোর্স প্যাক শেয়ার করুন
-  linkSharedHint: এই ইনস্ট্যান্সের রিসোর্স প্যাক ফোল্ডারটিকে বৈশ্বিক শেয়ার করা ফোল্ডারের সাথে লিঙ্ক করুন যাতে সমস্ত ইনস্ট্যান্স একই রিসোর্স প্যাক দেখতে পায়। বিদ্যমান প্যাকগুলো শেয়ার করা ফোল্ডারে একত্রিত করা হবে।
+  linkSharedHint: এই ইনস্ট্যান্সের রিসোর্স প্যাক ফোল্ডারটিকে বৈশ্বিক শেয়ার করা
+    ফোল্ডারের সাথে লিঙ্ক করুন যাতে সমস্ত ইনস্ট্যান্স একই রিসোর্স প্যাক দেখতে
+    পায়। বিদ্যমান প্যাকগুলো শেয়ার করা ফোল্ডারে একত্রিত করা হবে।
   noLocalPacksFound: আপনার অনুসন্ধানের সাথে মেলে এমন কোনো স্থানীয় রিসোর্স প্যাক পাওয়া যায়নি।
   noPacks: কোনো রিসোর্স প্যাক পাওয়া যায়নি
   noPacksInstalled: আপনার কোনো রিসোর্স প্যাক ইনস্টল করা নেই।
@@ -1755,7 +1981,8 @@ save:
     name: সেভ কপি করুন
   createNew: নতুন জগৎ তৈরি করুন
   createdWorlds: আপনার {count}টি জগৎ আছে
-  deleteHint: এই কাজটি আর ফিরিয়ে আনা যাবে না। আপনি এই সেভ ডাটা চিরতরে হারাবেন। আপনি কি নিশ্চিত যে আপনি এই সেভটি মুছে ফেলতে চান?
+  deleteHint: এই কাজটি আর ফিরিয়ে আনা যাবে না। আপনি এই সেভ ডাটা চিরতরে হারাবেন।
+    আপনি কি নিশ্চিত যে আপনি এই সেভটি মুছে ফেলতে চান?
   deleteTitle: সেভটি মুছে ফেলুন
   difficulty: কঠিনতা
   dropHint: ইম্পোর্ট করতে এখানে সেভ জিপ (zip) টেনে আনুন
@@ -1771,7 +1998,9 @@ save:
   gameMode: গেম মোড
   independent: ইনস্ট্যান্সটি স্বাধীন সেভ ফোল্ডার ব্যবহার করে
   linkShared: বিভিন্ন ইনস্ট্যান্সের মধ্যে সেভ শেয়ার করুন
-  linkSharedHint: এই ইনস্ট্যান্সের সেভ ফোল্ডারটিকে গলোবাল শেয়ার্ড ফোল্ডারের সাথে লিঙ্ক করুন যাতে সমস্ত ইনস্ট্যান্স একই জগৎ শেয়ার করে। বিদ্যমান সেভগুলো শেয়ার্ড ফোল্ডারে মার্জ করা হবে।
+  linkSharedHint: এই ইনস্ট্যান্সের সেভ ফোল্ডারটিকে গলোবাল শেয়ার্ড ফোল্ডারের সাথে
+    লিঙ্ক করুন যাতে সমস্ত ইনস্ট্যান্স একই জগৎ শেয়ার করে। বিদ্যমান সেভগুলো
+    শেয়ার্ড ফোল্ডারে মার্জ করা হবে।
   launchOnStartupUnsupported: Minecraft 1.20+ প্রয়োজন। এই ইনস্ট্যান্স {version} চালায়।
   pinnedHeader: 'পিন করা হয়েছে: {name}'
   launchTargetHint: "সরাসরি এই বিশ্বে চালু হয়"
@@ -1796,11 +2025,15 @@ save:
   clearSelection: নির্বাচন পরিষ্কার করুন
   copyChunks: চাঙ্ক কপি করুন
   pasteChunks: '{count}টি চাঙ্ক পেস্ট করুন'
-  pasteChunksPlaceHint: '{count}টি চাঙ্ক স্থাপন করতে মাউস সরান, তারপর পেস্ট করতে ক্লিক করুন। লক্ষ্যস্থলের বিদ্যমান চাঙ্কগুলো ওভাররাইট হয়ে যাবে। বাতিল করতে Esc টিপুন।'
+  pasteChunksPlaceHint: '{count}টি চাঙ্ক স্থাপন করতে মাউস সরান, তারপর পেস্ট করতে
+    ক্লিক করুন। লক্ষ্যস্থলের বিদ্যমান চাঙ্কগুলো ওভাররাইট হয়ে যাবে। বাতিল করতে
+    Esc টিপুন।'
   pasteChunksCancel: বাতিল করুন
   deleteChunks: চাঙ্ক মুছে ফেলুন
   deleteChunksTitle: নির্বাচিত চাঙ্কগুলো মুছে ফেলুন
-  deleteChunksHint: '{count}টি নির্বাচিত চাঙ্ক কি মুছে ফেলতে চান? এটি আর পূর্বাবস্থায় ফেরানো যাবে না। গেমটিতে পরবর্তী সময়ে এই অঞ্চলটি লোড করা হলে চাঙ্কগুলো পুনরায় তৈরি হবে।'
+  deleteChunksHint: '{count}টি নির্বাচিত চাঙ্ক কি মুছে ফেলতে চান? এটি আর
+    পূর্বাবস্থায় ফেরানো যাবে না। গেমটিতে পরবর্তী সময়ে এই অঞ্চলটি লোড করা হলে
+    চাঙ্কগুলো পুনরায় তৈরি হবে।'
   mapLoading: ম্যাপ লোড হচ্ছে…
   noRegions: প্রাকদর্শনের জন্য এই জগতের কোনো জেনারেট হওয়া অঞ্চল নেই।
   dimOverworld: ওভারওয়ার্ল্ড
@@ -1853,7 +2086,8 @@ screenshots:
   exportSelectedTitle: রপ্তানি ফোল্ডার নির্বাচন করুন
   exportSelectedSuccess: সফলভাবে {count}টি স্ক্রিনশট রপ্তানি করা হয়েছে
   deleteConfirmTitle: স্ক্রিনশটগুলো মুছে ফেলবেন?
-  deleteConfirmMessage: আপনি কি নিশ্চিত যে আপনি {count}টি স্ক্রিনশট মুছে ফেলতে চান? এটি পূর্বাবস্থায় ফেরানো যাবে না।
+  deleteConfirmMessage: আপনি কি নিশ্চিত যে আপনি {count}টি স্ক্রিনশট মুছে ফেলতে
+    চান? এটি পূর্বাবস্থায় ফেরানো যাবে না।
   deleteSuccess: স্ক্রিনশট সফলভাবে মুছে ফেলা হয়েছে
   selectedCount: 'নির্বাচিত: {count}'
   selectAll: সব নির্বাচন করুন
@@ -1877,7 +2111,8 @@ screenshots:
   editorTitle: স্ক্রিনশট সম্পাদনা করুন
   layer: স্তর (Layer)
   dragToMove: স্থানান্তর করতে টেনে আনুন
-  transformHint: সরানোর জন্য টানুন • আকার পরিবর্তন করতে হ্যান্ডেল টানুন • প্রয়োগ করতে Enter চাপুন
+  transformHint: সরানোর জন্য টানুন • আকার পরিবর্তন করতে হ্যান্ডেল টানুন • প্রয়োগ
+    করতে Enter চাপুন
   customColor: কাস্টম রঙ
   fill: ভরাট (Fill)
   brushPreview: ব্রাশের আকার প্রিভিউ
@@ -1960,10 +2195,13 @@ server:
   entryCount: '{count}টি সার্ভার'
   expectedVersions: সমর্থিত সংস্করণসমূহ
   export: সার্ভার এক্সপোর্ট করুন
-  exportNoFilesHint: কোনো সার্ভার ফাইল পাওয়া যায়নি। কিছু ফাইল তৈরি করতে আপনি লোকালভাবে সার্ভারটি একবার চালাতে পারেন।
-  exportStandaloneHint: "এখনও কোনো কাস্টম সার্ভার ফাইল নেই — এক্সপোর্ট করলে এই ইনস্ট্যান্স থেকে {count}টি সার্ভার-সামঞ্জস্যপূর্ণ ফাইল যুক্ত হবে।"
+  exportNoFilesHint: কোনো সার্ভার ফাইল পাওয়া যায়নি। কিছু ফাইল তৈরি করতে আপনি
+    লোকালভাবে সার্ভারটি একবার চালাতে পারেন।
+  exportStandaloneHint: "এখনও কোনো কাস্টম সার্ভার ফাইল নেই — এক্সপোর্ট করলে এই
+    ইনস্ট্যান্স থেকে {count}টি সার্ভার-সামঞ্জস্যপূর্ণ ফাইল যুক্ত হবে।"
   exportOption: সার্ভার এক্সপোর্ট অপশন
-  exportSSHAuthenticationFailed: সমস্ত প্রমাণীকরণ পদ্ধতি ব্যর্থ হয়েছে। অনুগ্রহ করে ব্যবহারকারীর নাম/পাসওয়ার্ড বা প্রাইভেট কী পরীক্ষা করুন।
+  exportSSHAuthenticationFailed: সমস্ত প্রমাণীকরণ পদ্ধতি ব্যর্থ হয়েছে। অনুগ্রহ
+    করে ব্যবহারকারীর নাম/পাসওয়ার্ড বা প্রাইভেট কী পরীক্ষা করুন।
   exportSSHOptions: SSH অপশনসমূহ
   exportSSHPrivateKeyPath: SSH প্রাইভেট কী পাথ
   exportSSHRemotePath: রিমোট সার্ভার পাথ
@@ -2099,26 +2337,34 @@ server:
   versionHint: পিং করার জন্য মাইনক্রাফট সংস্করণ
   worldPreserve: টার্গেট বিশ্ব সংরক্ষণ করুন
   targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together-এর মাধ্যমে পরিচালিত ক্লাউড সার্ভার — এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন এবং শুধুমাত্র চালু থাকাকালীন অর্থ প্রদান করুন।"
+  targetTogetherHint: "XMCL Together-এর মাধ্যমে পরিচালিত ক্লাউড সার্ভার — এই
+    ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন এবং শুধুমাত্র চালু থাকাকালীন অর্থ প্রদান
+    করুন।"
 serverStatus:
   nohost: হোস্ট খুঁজে পাওয়া যাচ্ছে না!
   ping: পিং করা হচ্ছে...
   refuse: সার্ভার প্রত্যাখ্যান করেছে!
   timeout: সার্ভারে সংযোগের সময়সীমা পার হয়ে গেছে!
 setting:
-  aboutLauncherNotice: এটি কোনো অফিসিয়াল MINECRAFT পণ্য নয়। MOJANG বা MICROSOFT দ্বারা অনুমোদিত বা তাদের সাথে সম্পর্কিত নয়।
+  aboutLauncherNotice: এটি কোনো অফিসিয়াল MINECRAFT পণ্য নয়। MOJANG বা MICROSOFT
+    দ্বারা অনুমোদিত বা তাদের সাথে সম্পর্কিত নয়।
   about: সম্পর্কে
-  aboutBmclDescription: BMCL API চীনের মূল ভূখণ্ডের ব্যবহারকারীদের জন্য সুবিধাজনক ডাউনলোডের সুবিধা প্রদান করে
+  aboutBmclDescription: BMCL API চীনের মূল ভূখণ্ডের ব্যবহারকারীদের জন্য সুবিধাজনক
+    ডাউনলোডের সুবিধা প্রদান করে
   aboutContributors: 🧑‍💻 অবদানকারীগণ 🧑‍💻
-  aboutDenoDescription: সার্ভারহীন জাভাস্ক্রিপ্ট অ্যাপ্লিকেশনের জন্য XMCL ডেনো ডিপ্লয় (Deno Deploy)-এর ঝামেলামুক্ত প্ল্যাটফর্ম ব্যবহার করে
+  aboutDenoDescription: সার্ভারহীন জাভাস্ক্রিপ্ট অ্যাপ্লিকেশনের জন্য XMCL ডেনো
+    ডিপ্লয় (Deno Deploy)-এর ঝামেলামুক্ত প্ল্যাটফর্ম ব্যবহার করে
   aboutLicense: MIT লাইসেন্স
-  aboutLicenseInfo: SignPath.io দ্বারা উইন্ডোজে বিনামূল্যে কোড সাইনিং এবং SignPath ফাউন্ডেশন দ্বারা সার্টিফিকেট প্রদান করা হয়েছে
+  aboutLicenseInfo: SignPath.io দ্বারা উইন্ডোজে বিনামূল্যে কোড সাইনিং এবং SignPath
+    ফাউন্ডেশন দ্বারা সার্টিফিকেট প্রদান করা হয়েছে
   aboutSponsors: 😇 পৃষ্ঠপোষকগণ 😇
   advancedJavaOptions: উন্নত জাভা অপশনসমূহ
   advancedSettings: উন্নত সেটিংস
   advancedSettingsHint: বিপদ অঞ্চল - লঞ্চারের ডেটা রিসেট বা পরিচালনা করুন
   aiAgentApiKey: এআই এজেন্ট এপিআই কী (AI Agent API Key)
-  aiAgentApiKeyDescription: OpenAI-সামঞ্জস্যপূর্ণ প্রোভাইডার কনফিগার করুন, যেমন OpenAI অথবা Claude-এর জন্য একটি গেটওয়ে। কীটি এই ডিভাইসে স্থানীয়ভাবে সংরক্ষিত থাকে।
+  aiAgentApiKeyDescription: OpenAI-সামঞ্জস্যপূর্ণ প্রোভাইডার কনফিগার করুন, যেমন
+    OpenAI অথবা Claude-এর জন্য একটি গেটওয়ে। কীটি এই ডিভাইসে স্থানীয়ভাবে
+    সংরক্ষিত থাকে।
   aiAgentApiKeyPlaceholder: OpenAI বা Claude প্রোভাইডারের API কী
   aiAgentEndpoint: এআই এজেন্ট এন্ডপয়েন্ট (AI Agent Endpoint)
   aiAgentEndpointDescription: চ্যাট সমাপ্তির এন্ডপয়েন্ট ইউআরএল (Endpoint URL)।
@@ -2131,7 +2377,8 @@ setting:
     official: অফিসিয়াল (Mojang)
   appearance: বাহ্যিক রূপ
   appearanceDescription: লঞ্চারের বাহ্যিক রূপ কাস্টমাইজ করুন
-  appxUpdateHint: লঞ্চারটি ইনস্টলার ডাউনলোড এবং এক্সিকিউট করবে। পপআপ ইনস্টলার ব্যর্থ হলে, অনুগ্রহ করে এটি ম্যানুয়ালি চালান।
+  appxUpdateHint: লঞ্চারটি ইনস্টলার ডাউনলোড এবং এক্সিকিউট করবে। পপআপ ইনস্টলার
+    ব্যর্থ হলে, অনুগ্রহ করে এটি ম্যানুয়ালি চালান।
   authenticationSettings: প্রমাণীকরণ
   backdropBlur: ব্যাকড্রপ ব্লার
   backgroundColorAbove: ব্যাকগ্রাউন্ড কালার ওভারলে হিসেবে দেখান
@@ -2189,19 +2436,24 @@ setting:
     globalToggle: কাস্টম সিএসএস টগল করুন
     openInDialog: এজেন্ট ডায়ালগে খুলুন
     title: কাস্টম সিএসএস
-    warning: কাস্টম সিএসএস আপনাকে লঞ্চারের যেকোনো অংশ কাস্টমাইজ করতে দেয়। বিশ্বস্ত নয় এমন উৎস থেকে সিএসএস পেস্ট করার সময় সতর্ক থাকুন, কারণ এটি ইউআই (UI) লেআউট পরিবর্তন করতে পারে।
+    warning: কাস্টম সিএসএস আপনাকে লঞ্চারের যেকোনো অংশ কাস্টমাইজ করতে দেয়। বিশ্বস্ত
+      নয় এমন উৎস থেকে সিএসএস পেস্ট করার সময় সতর্ক থাকুন, কারণ এটি ইউআই (UI)
+      লেআউট পরিবর্তন করতে পারে।
   darkTheme: থিম
   darkThemeDescription: ডার্ক বা লাইট থিমের মধ্যে নির্বাচন করুন
   devModeLabel: DEV
   developerMode: ডেভেলপার মোড
   developerModeDescription: ডেভেলপার মোড আপনার নিজস্ব মড পরীক্ষার জন্য
   apiEnvironment: API পরিবেশ
-  apiEnvironmentDescription: কোন XMCL ব্যাকএন্ড পরিবেশের সাথে সংযুক্ত হবে তা নির্বাচন করুন। Staging বিচ্ছিন্ন টেস্ট সার্ভার এবং আলাদা অ্যাকাউন্ট সেশন ব্যবহার করে; কার্যকর করতে রিস্টার্ট প্রয়োজন।
+  apiEnvironmentDescription: কোন XMCL ব্যাকএন্ড পরিবেশের সাথে সংযুক্ত হবে তা
+    নির্বাচন করুন। Staging বিচ্ছিন্ন টেস্ট সার্ভার এবং আলাদা অ্যাকাউন্ট সেশন
+    ব্যবহার করে; কার্যকর করতে রিস্টার্ট প্রয়োজন।
   apiEnvironmentOverriddenDescription: এই সেশনের জন্য XMCL_API_ENV এনভায়রনমেন্ট ভ্যারিয়েবল দ্বারা নিয়ন্ত্রিত।
   apiEnvironmentProduction: প্রোডাকশন (xmcl.app)
   apiEnvironmentStaging: 'স্টেজিং (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: XMCL Staging API-এর সাথে সংযুক্ত (api/ai/signaling-staging.xmcl.app)। সেটিংস খুলতে ক্লিক করুন।
+  apiEnvironmentStagingTooltip: XMCL Staging API-এর সাথে সংযুক্ত
+    (api/ai/signaling-staging.xmcl.app)। সেটিংস খুলতে ক্লিক করুন।
   apiEnvironmentRestartHint: নতুন API পরিবেশ কার্যকর করতে XMCL রিস্টার্ট করুন।
   apiEnvironmentRestartNow: এখনই রিস্টার্ট করুন
   disableTelemetry: টেলিমেট্রি নিষ্ক্রিয় করুন
@@ -2211,29 +2463,35 @@ setting:
   enableDiscord: ডিসকর্ড প্রেসেন্স সক্ষম করুন
   enableDiscordDescription: এটি লঞ্চারে ডিসকর্ড স্ট্যাটাস আপডেট করবে
   enableSandbox: প্রসেস স্যান্ডবক্স সক্ষম করুন
-  enableSandboxDescription: সংবেদনশীল ফাইল সুরক্ষিত রাখতে OS স্যান্ডবক্সিং (AppContainer / Seatbelt / Bubblewrap) ব্যবহার করে Minecraft প্রসেস বিচ্ছিন্ন করুন।
+  enableSandboxDescription: সংবেদনশীল ফাইল সুরক্ষিত রাখতে OS স্যান্ডবক্সিং
+    (AppContainer / Seatbelt / Bubblewrap) ব্যবহার করে Minecraft প্রসেস
+    বিচ্ছিন্ন করুন।
   enterUrl: ইউআরএল প্রবেশ করান
   exportSettings: সেটিংস এক্সপোর্ট করুন
   exportSettingsHint: আপনার বর্তমান সেটিংস একটি ফাইলে সংরক্ষণ করুন
   general: সাধারণ
   githubRelease: গিটহাব রিলিজ
   globalJava: পছন্দের Java
-  globalJavaHint: স্বয়ংক্রিয় মোডে প্রথমে এই Java চেষ্টা করা হয়, এবং গেম সংস্করণের সাথে অসামঞ্জস্যপূর্ণ হলেই কেবল স্বয়ংক্রিয় শনাক্তকরণে ফিরে যায়।
+  globalJavaHint: স্বয়ংক্রিয় মোডে প্রথমে এই Java চেষ্টা করা হয়, এবং গেম
+    সংস্করণের সাথে অসামঞ্জস্যপূর্ণ হলেই কেবল স্বয়ংক্রিয় শনাক্তকরণে ফিরে যায়।
   globalSetting: গ্লোবাল ইনস্ট্যান্স সেটিংস
   globalSettingHint: ইনস্ট্যান্স ডিফল্টরূপে এই সেটিংস ব্যবহার করবে।
   importSettings: সেটিংস ইম্পোর্ট করুন
   importSettingsHint: পূর্বে এক্সপোর্ট করা ফাইল থেকে সেটিংস লোড করুন
   installJava: জাভা ইনস্টল করুন
   instanceTheme:
-    activeDescription: এই ইনস্ট্যান্সটি একটি কাস্টম থিম ব্যবহার করছে। গ্লোবাল থিম ব্যবহার করতে আপনি এটি মুছে ফেলতে পারেন।
-    description: এই ইনস্ট্যান্সের জন্য একটি কাস্টম থিম সক্ষম করুন। এটি বর্তমান গ্লোবাল থিমের একটি অনুলিপি তৈরি করবে।
+    activeDescription: এই ইনস্ট্যান্সটি একটি কাস্টম থিম ব্যবহার করছে। গ্লোবাল থিম
+      ব্যবহার করতে আপনি এটি মুছে ফেলতে পারেন।
+    description: এই ইনস্ট্যান্সের জন্য একটি কাস্টম থিম সক্ষম করুন। এটি বর্তমান
+      গ্লোবাল থিমের একটি অনুলিপি তৈরি করবে।
     name: ইনস্ট্যান্স থিম
   java: জাভা সেটিংস
   javaInstaller:
     noCompatibleBuilds: জাভার কোনো সামঞ্জস্যপূর্ণ বিল্ড পাওয়া যায়নি।
     retry: আবার চেষ্টা করুন
     preferredVendor: জাভার পছন্দের সরবরাহকারী
-    preferredVendorDescription: জাভা স্বয়ংক্রিয়ভাবে ইনস্টল করার সময় এই সরবরাহকারীকে অগ্রাধিকার দেওয়া হয়।
+    preferredVendorDescription: জাভা স্বয়ংক্রিয়ভাবে ইনস্টল করার সময় এই
+      সরবরাহকারীকে অগ্রাধিকার দেওয়া হয়।
     showAllVersions: সব সংস্করণ
   javaProfiles: জাভা প্রোফাইল
   language: ভাষা
@@ -2245,18 +2503,23 @@ setting:
   layoutDescription: আপনার পছন্দের ইন্টারফেস শৈলী নির্বাচন করুন
   layoutTitle: ইন্টারফেস লেআউট
   expandNewInstances: 'নতুন ইনস্ট্যান্স বিস্তৃত ভিউতে খুলুন'
-  expandNewInstancesDescription: 'নতুন ইনস্ট্যান্স বিস্তৃত ড্যাশবোর্ডে খুলবে। বিদ্যমান ইনস্ট্যান্সের লেআউট অপরিবর্তিত থাকবে।'
+  expandNewInstancesDescription: 'নতুন ইনস্ট্যান্স বিস্তৃত ড্যাশবোর্ডে খুলবে।
+    বিদ্যমান ইনস্ট্যান্সের লেআউট অপরিবর্তিত থাকবে।'
   modrinthLayout: 'Modrinth-স্টাইলের ইনস্ট্যান্স ভিউ'
-  modrinthLayoutDescription: 'ডিফল্ট ড্যাশবোর্ড লেআউটের বদলে Modrinth অ্যাপের মতো ব্যানার হেডার ও ট্যাব বার দিয়ে ইনস্ট্যান্স দেখান।'
+  modrinthLayoutDescription: 'ডিফল্ট ড্যাশবোর্ড লেআউটের বদলে Modrinth অ্যাপের মতো
+    ব্যানার হেডার ও ট্যাব বার দিয়ে ইনস্ট্যান্স দেখান।'
   modrinthLayoutOverview: 'ওভারভিউ'
   linuxEnableDedicatedGPUOptimization: একটি ডেডিকেটেড গ্রাফিক্স প্রসেসর বরাদ্দ করা
-  linuxEnableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট (Minecraft) প্রক্রিয়ার জন্য একটি ডেডিকেটেড জিপিইউ (GPU) বরাদ্দ করে।
+  linuxEnableDedicatedGPUOptimizationDescription: এই বিকল্পটি মাইনক্রাফ্ট
+    (Minecraft) প্রক্রিয়ার জন্য একটি ডেডিকেটেড জিপিইউ (GPU) বরাদ্দ করে।
   linuxTitlebar: নেティブ টাইটেল বার
   linuxTitlebarDescription: লঞ্চারের জন্য নেティブ লিনাক্স টাইটেল বার ব্যবহার করুন
   livePreview: লাইভ প্রিভিউ
   location: স্টোরেজের অবস্থান
   linkedDirectoriesPrimary: প্রাথমিক
-  linkedDirectoriesDescription: আপনার প্রাথমিক গেম ফোল্ডার পরিচালনা করুন এবং কপি না করেই সরাসরি তাদের ইনস্ট্যান্স, মড এবং সেভ লোড করতে অতিরিক্ত মাইনক্রাফ্ট ফোল্ডার লিঙ্ক করুন
+  linkedDirectoriesDescription: আপনার প্রাথমিক গেম ফোল্ডার পরিচালনা করুন এবং কপি
+    না করেই সরাসরি তাদের ইনস্ট্যান্স, মড এবং সেভ লোড করতে অতিরিক্ত মাইনক্রাফ্ট
+    ফোল্ডার লিঙ্ক করুন
   linkedDirectoriesAdd: ফোল্ডার যোগ করুন
   linkedDirectoriesScanAll: সব পুনরায় স্ক্যান করুন
   linkedDirectoriesScan: ফোল্ডার পুনরায় স্ক্যান করুন
@@ -2269,13 +2532,18 @@ setting:
   linkedDirectoriesManagedError: এই ফোল্ডারটি ইতিমধ্যেই আপনার প্রাথমিক গেম ডিরেক্টরি হিসেবে নির্ধারিত রয়েছে
   linkedDirectoriesAddError: নির্বাচিত ফোল্ডারটি লিঙ্ক করতে ব্যর্থ হয়েছে
   linkedDirectoriesConflictTitle: একাধিক অনুলিপি ইনস্ট্যান্স পাওয়া গেছে
-  linkedDirectoriesConflictDescription: একই ইনস্ট্যান্স একাধিক ফোল্ডারে পাওয়া গেছে। কোন ফোল্ডারের সংস্করণ দেখানো হবে তা নির্বাচন করুন (ডিস্কে থাকা ফাইল মুছে ফেলা হবে না)।
+  linkedDirectoriesConflictDescription: একই ইনস্ট্যান্স একাধিক ফোল্ডারে পাওয়া
+    গেছে। কোন ফোল্ডারের সংস্করণ দেখানো হবে তা নির্বাচন করুন (ডিস্কে থাকা ফাইল
+    মুছে ফেলা হবে না)।
   linkedDirectoriesConflictKeepBoth: উভয় ইনস্ট্যান্স দেখান
   linkedDirectoriesConflictApply: নির্বাচন প্রয়োগ করুন
-  manualUpdateHint: এই সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে অফিসিয়াল ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
-  maunalUpdateHint: সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
+  manualUpdateHint: এই সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে
+    অফিসিয়াল ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
+  maunalUpdateHint: সংস্করণটি স্বয়ংক্রিয়ভাবে আপডেট করা যাবে না। অনুগ্রহ করে
+    ওয়েবসাইট থেকে লঞ্চারটি আবার ডাউনলোড করুন!
   maxSockets: প্রতি হোস্ট
-  maxSocketsDescription: প্রতি হোস্ট বা সামগ্রিকভাবে সমস্ত হোস্টের জন্য অনুমোদিত সর্বোচ্চ সকেটের সংখ্যা সীমাবদ্ধ করুন। ০ মানে কোনো সীমাবদ্ধতা নেই।
+  maxSocketsDescription: প্রতি হোস্ট বা সামগ্রিকভাবে সমস্ত হোস্টের জন্য অনুমোদিত
+    সর্বোচ্চ সকেটের সংখ্যা সীমাবদ্ধ করুন। ০ মানে কোনো সীমাবদ্ধতা নেই।
   maxSocketsTitle: সর্বোচ্চ এইচটিটিপি (HTTP) সকেট
   memoryAssignment: মেমরি বরাদ্দ
   migrateFromOther: অন্য লঞ্চার থেকে ইম্পোর্ট করুন
@@ -2298,14 +2566,17 @@ setting:
     all: সব
     legacy: শুধুমাত্র লেগাসি সংস্করণ
   resetAllSettings: সব সেটিংস রিসেট করুন
-  resetAllSettingsConfirmMessage: এটি স্থায়ীভাবে সমস্ত সেটিংস, অ্যাকাউন্ট, ইনস্ট্যান্স, গ্রুপ এবং ক্যাশে করা ডেটা মুছে ফেলবে। এই কাজটি আর পূর্বাবস্থায় ফিরিয়ে আনা যাবে না। আপনি কি নিশ্চিত?
+  resetAllSettingsConfirmMessage: এটি স্থায়ীভাবে সমস্ত সেটিংস, অ্যাকাউন্ট,
+    ইনস্ট্যান্স, গ্রুপ এবং ক্যাশে করা ডেটা মুছে ফেলবে। এই কাজটি আর পূর্বাবস্থায়
+    ফিরিয়ে আনা যাবে না। আপনি কি নিশ্চিত?
   resetAllSettingsConfirmTitle: সব সেটিংস রিসেট করবেন?
   resetAllSettingsHint: লঞ্চারটিকে ফ্যাক্টরি ডিফল্ট এ রিসেট করুন (সবকিছু মুছে ফেলে)
   resetAllSettingsSuccess: সব সেটিংস রিসেট করা হয়েছে। লঞ্চারটি পুনরায় চালু হবে।
   resetSettingsError: 'সেটিংস রিসেট করতে ত্রুটি: {error}'
   resetToDefault: ডিফল্ট এ রিসেট করুন
   resetTheme: থিম রিসেট করুন
-  resetThemeConfirm: থিমের রং ও ব্লার সেটিংস ডিফল্টে ফিরিয়ে আনবেন? অন্যান্য থিম সেটিংস পরিবর্তন হবে না।
+  resetThemeConfirm: থিমের রং ও ব্লার সেটিংস ডিফল্টে ফিরিয়ে আনবেন? অন্যান্য থিম
+    সেটিংস পরিবর্তন হবে না।
   select: নির্বাচন করুন
   setAsBackground:
     failed: ব্যাকগ্রাউন্ড ইমেজ সেট করতে ব্যর্থ হয়েছে
@@ -2357,7 +2628,8 @@ setting:
   sidebarNotchHideDelay: অটো-হাইড বিলম্ব
   sidebarNotchMaxInstances: দৃশ্যমান ইনস্ট্যান্স
   sidebarAlwaysVisible: সর্বদা দৃশ্যমান
-  sidebarDragHint: আইটেমগুলো পুনরায় সাজাতে বা অংশগুলোর মধ্যে সরাতে এখানে অথবা সরাসরি সাইডবারে টেনে আনুন। সেটিংস সর্বদা দৃশ্যমান থাকে।
+  sidebarDragHint: আইটেমগুলো পুনরায় সাজাতে বা অংশগুলোর মধ্যে সরাতে এখানে অথবা
+    সরাসরি সাইডবারে টেনে আনুন। সেটিংস সর্বদা দৃশ্যমান থাকে।
   sidebarDragNotchHint: স্বাধীনভাবে সরাতে টেনে আনুন অথবা ডক করতে প্রান্তের কাছে ছেড়ে দিন
   sidebarSectionTop: উপরের অংশ
   sidebarSectionBottom: নিচের অংশ
@@ -2405,7 +2677,8 @@ setting:
     system: সিস্টেম থিম ব্যবহার করুন
   themeExport: থিম এক্সপোর্ট করুন
   themeBorderRadius: গোলাকার কোণ
-  themeBorderRadiusDescription: কার্ড, ডায়ালগ, মেনু এবং প্যানেলের জন্য গোলাকার কোণ সক্রিয় বা নিষ্ক্রিয় করুন।
+  themeBorderRadiusDescription: কার্ড, ডায়ালগ, মেনু এবং প্যানেলের জন্য গোলাকার
+    কোণ সক্রিয় বা নিষ্ক্রিয় করুন।
   themeFont: ফন্ট
   themeFontDescription: লঞ্চারের ফন্ট পরিবর্তন করুন।
   themeFontUrl: ফন্ট ইউআরএল (URL)
@@ -2418,7 +2691,8 @@ setting:
   themeShareDescription: আপনি আপনার বন্ধুর সাথে থিমটি শেয়ার করতে পারেন।
   themeStore:
     description: গ্লোবাল থিম সংরক্ষণ ও পরিচালনা করুন
-    loadConfirmMessage: একটি সংরক্ষিত থিম লোড করলে তা আপনার বর্তমান থিমটিকে প্রতিস্থাপন করবে। প্রয়োজন হলে ব্যাকআপ নিন।
+    loadConfirmMessage: একটি সংরক্ষিত থিম লোড করলে তা আপনার বর্তমান থিমটিকে
+      প্রতিস্থাপন করবে। প্রয়োজন হলে ব্যাকআপ নিন।
     loadConfirmTitle: বর্তমান থিম প্রতিস্থাপন করবেন?
     loadTheme: থিম লোড করুন
     name: থিম স্টোর
@@ -2430,12 +2704,15 @@ setting:
     themeNameHint: এই থিমটি সংরক্ষণ করার জন্য ব্যবহৃত নাম
   update: আপডেট
   useBmclAPI: BMCL API ব্যবহার করুন
-  useBmclAPIDescription: আপনি যখন চীনের মূল ভূখণ্ডে থাকবেন তখন মাইনক্রাফ্ট ডাউনলোড করতে BMCLAPI ব্যবহার করুন। (আপনি চীনের মূল ভূখণ্ডে না থাকলে এটি আপনাকে প্রভাবিত করবে না)
+  useBmclAPIDescription: আপনি যখন চীনের মূল ভূখণ্ডে থাকবেন তখন মাইনক্রাফ্ট ডাউনলোড
+    করতে BMCLAPI ব্যবহার করুন। (আপনি চীনের মূল ভূখণ্ডে না থাকলে এটি আপনাকে
+    প্রভাবিত করবে না)
   useProxy: HTTP প্রক্সি
   useProxyDescription: http অনুরোধের জন্য প্রক্সি সার্ভার ঠিকানা
   viewBackgroundMusic: মিউজিক দেখুন
   multiplayerTransport: Together ট্রান্সপোর্ট
-  multiplayerTransportDescription: Together দ্বারা ব্যবহৃত WebRTC বাস্তবায়ন বেছে নিন। ট্রান্সপোর্ট পরিবর্তন করলে সক্রিয় সংযোগগুলো বিচ্ছিন্ন হবে।
+  multiplayerTransportDescription: Together দ্বারা ব্যবহৃত WebRTC বাস্তবায়ন বেছে
+    নিন। ট্রান্সপোর্ট পরিবর্তন করলে সক্রিয় সংযোগগুলো বিচ্ছিন্ন হবে।
   aiAgentApiKeyClear: কী মুছুন
   aiAgentApiKeyEmpty: আপনার API কী পেস্ট করুন
   aiAgentApiKeyNotNeeded: প্রয়োজন নেই
@@ -2445,7 +2722,9 @@ setting:
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
   agentControl: এজেন্ট নিয়ন্ত্রণ
-  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
+  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না
+    এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স
+    ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
   agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
   agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
@@ -2459,8 +2738,37 @@ setting:
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)
   appImageAutoDownload: স্বয়ংক্রিয়ভাবে আপডেট ডাউনলোড করুন
   appImageAutoInstall: প্রস্থান করার সময় ডাউনলোড করা আপডেট ইনস্টল করুন
-  appImageExternalUpdateHint: অ্যাপ ম্যানেজারের মাধ্যমে ইনস্টল করা হলে সেখানেই আপডেট করুন এবং বাহ্যিক মোড বজায় রাখুন। অন্যথায় বর্তমান পাথে AppImage নিজেই প্রতিস্থাপন করুন। বাহ্যিক মোডে XMCL আপডেট ডাউনলোড বা ইনস্টল করে না এবং অ্যাপ ম্যানেজারের রেকর্ড বা ডেস্কটপ এন্ট্রি পরিবর্তন করে না।
-  appImageSelfUpdateHint: শুধু নিজের পরিচালিত AppImage-এর জন্য স্ব-পরিচালিত মোড বেছে নিন, অ্যাপ ম্যানেজারের পরিচালিত ফাইলের জন্য নয়। অন্তর্নির্মিত আপডেটের জন্য AppImage-এর পরম পাথ প্রয়োজন এবং ফাইলের নামে সংস্করণ নম্বর থাকা চলবে না (যেমন xmcl.AppImage)। নামে 0.73.0-এর মতো সংস্করণ থাকলে XMCL বন্ধ করুন, নিজে ফাইলের নাম বদলান, আপনার ডেস্কটপ এন্ট্রিতে ওই স্থায়ী পাথ দিন এবং আবার অ্যাপ চালু করুন। ততক্ষণ আপডেট নিজে করতে হবে। XMCL আপনার হয়ে ফাইলের নাম বদলাবে না। মোড বদলানোর পর আবার আপডেট পরীক্ষা করুন।
+  appImageExternalUpdateHint: অ্যাপ ম্যানেজারের মাধ্যমে ইনস্টল করা হলে সেখানেই
+    আপডেট করুন এবং বাহ্যিক মোড বজায় রাখুন। অন্যথায় বর্তমান পাথে AppImage নিজেই
+    প্রতিস্থাপন করুন। বাহ্যিক মোডে XMCL আপডেট ডাউনলোড বা ইনস্টল করে না এবং অ্যাপ
+    ম্যানেজারের রেকর্ড বা ডেস্কটপ এন্ট্রি পরিবর্তন করে না।
+  appImageSelfUpdateHint: শুধু নিজের পরিচালিত AppImage-এর জন্য স্ব-পরিচালিত মোড
+    বেছে নিন, অ্যাপ ম্যানেজারের পরিচালিত ফাইলের জন্য নয়। অন্তর্নির্মিত আপডেটের
+    জন্য AppImage-এর পরম পাথ প্রয়োজন এবং ফাইলের নামে সংস্করণ নম্বর থাকা চলবে না
+    (যেমন xmcl.AppImage)। নামে 0.73.0-এর মতো সংস্করণ থাকলে XMCL বন্ধ করুন, নিজে
+    ফাইলের নাম বদলান, আপনার ডেস্কটপ এন্ট্রিতে ওই স্থায়ী পাথ দিন এবং আবার অ্যাপ
+    চালু করুন। ততক্ষণ আপডেট নিজে করতে হবে। XMCL আপনার হয়ে ফাইলের নাম বদলাবে না।
+    মোড বদলানোর পর আবার আপডেট পরীক্ষা করুন।
+  themeExportZip: Export .zip
+  communityThemes:
+    title: Community Themes
+    description: Browse, download, and apply themes created by the XMCL community.
+    browse: Browse Themes
+    submit: Submit Theme
+    exportZip: Export .zip
+    searchPlaceholder: Search themes by name, author, or tag…
+    allTags: All
+    loading: Loading community themes…
+    empty: No community themes available yet.
+    noMatch: No themes match your filter.
+    downloads: "{count} downloads"
+    install: Install & Apply
+    reapply: Re-apply Theme
+    loadFailed: Failed to load community themes.
+    installFailed: Failed to install theme.
+    sortNewest: Newest
+    sortOldest: Oldest
+    sortDownloads: Most Downloaded
 settingLabel:
   global: গ্লোবাল
   globalHint: এই সেটিংটি গ্লোবাল সেটিং অনুসরণ করবে
@@ -2468,15 +2776,18 @@ settingLabel:
   localHint: এই সেটিংটি বর্তমান ইনস্ট্যান্স দ্বারা পরিবর্তিত হয়েছে
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout
+      we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
+          access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
+          heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2490,14 +2801,17 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and
+      suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest
+      a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
+      and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2524,7 +2838,8 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any
+      sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2532,7 +2847,8 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate your instances.
+    description: Tell us which launcher you used before so we can help you migrate
+      your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2558,12 +2874,14 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous
+      launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
     storyTitle: Who is joining the adventure?
-    description: আপনার গেম অ্যাকাউন্টে লগইন করুন। আপনার যদি কোনো অ্যাকাউন্ট না থাকে তবে আপনি আপাতত এটি এড়িয়ে যেতে পারেন।
+    description: আপনার গেম অ্যাকাউন্টে লগইন করুন। আপনার যদি কোনো অ্যাকাউন্ট না থাকে
+      তবে আপনি আপাতত এটি এড়িয়ে যেতে পারেন।
     name: গেম অ্যাকাউন্ট যোগ করুন
     skip: আপাতত এড়িয়ে যান
   appearance:
@@ -2571,22 +2889,33 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: ডাটা রুট কোনো সাধারণ .minecraft ডিরেক্টরি নয়। যেহেতু XMCL ডাটা ডিরেক্টরি গঠন ভ্যানিলা থেকে আলাদা, তাই আমরা ডাটা রুট হিসেবে সাধারণ .minecraft ডিরেক্টরি ব্যবহার করার পরামর্শ দিই না।
+    description: ডাটা রুট কোনো সাধারণ .minecraft ডিরেক্টরি নয়। যেহেতু XMCL ডাটা
+      ডিরেক্টরি গঠন ভ্যানিলা থেকে আলাদা, তাই আমরা ডাটা রুট হিসেবে সাধারণ
+      .minecraft ডিরেক্টরি ব্যবহার করার পরামর্শ দিই না।
     drives: সুপারিশকৃত অবস্থানসমূহ
     name: ডাটা ডিরেক্টরি সেট করুন
-  defaultLayoutDescription: ডিফল্ট লেআউটটি গেমের "ইনস্ট্যান্স" ধারণাকে উন্নত করার চেষ্টা করে। এটি ডিসকর্ড এর মতো অ্যাপের মতো দেখায়। এটি স্টিম ইত্যাদি অন্যান্য গেম লঞ্চার অ্যাপ দ্বারাও অনুপ্রাণিত।
+  defaultLayoutDescription: ডিফল্ট লেআউটটি গেমের "ইনস্ট্যান্স" ধারণাকে উন্নত করার
+    চেষ্টা করে। এটি ডিসকর্ড এর মতো অ্যাপের মতো দেখায়। এটি স্টিম ইত্যাদি
+    অন্যান্য গেম লঞ্চার অ্যাপ দ্বারাও অনুপ্রাণিত।
   defaultPath: ডিফল্ট পাথ
   error:
     badDataRoot: লঞ্চার ডাটার জন্য অবৈধ ডিরেক্টরি! অনুগ্রহ করে অন্য ডিরেক্টরি চেষ্টা করুন!
-    exists: নির্বাচিত ডিরেক্টরি খালি নয়। এটি ঠিক আছে তবে অনুগ্রহ করে আপনার ডাটার ব্যাকআপ নিশ্চিত করুন।
-    invalidChar: পাথ-এ অবৈধ অক্ষর রয়েছে! এর কারণে মাইনক্রাফ্ট শুরু হতে ব্যর্থ হতে পারে! অনুগ্রহ করে শুধুমাত্র ইংরেজি অক্ষর এবং প্রতীক ব্যবহার করুন!
-    noPermission: নির্বাচিত ডিরেক্টরি অ্যাক্সেস করার জন্য লঞ্চারের অনুমতি নেই! অনুগ্রহ করে অন্য একটি চেষ্টা করুন।
+    exists: নির্বাচিত ডিরেক্টরি খালি নয়। এটি ঠিক আছে তবে অনুগ্রহ করে আপনার ডাটার
+      ব্যাকআপ নিশ্চিত করুন।
+    invalidChar: পাথ-এ অবৈধ অক্ষর রয়েছে! এর কারণে মাইনক্রাফ্ট শুরু হতে ব্যর্থ হতে
+      পারে! অনুগ্রহ করে শুধুমাত্র ইংরেজি অক্ষর এবং প্রতীক ব্যবহার করুন!
+    noPermission: নির্বাচিত ডিরেক্টরি অ্যাক্সেস করার জন্য লঞ্চারের অনুমতি নেই!
+      অনুগ্রহ করে অন্য একটি চেষ্টা করুন।
     nonDictionary: নির্বাচিত পাথটি একটি ফাইল! অনুগ্রহ করে একটি ডিরেক্টরি নির্বাচন করুন!
-  focusLayoutDescription: ফোকাস লেআউটটি হলো মাইনক্রাফ্ট লঞ্চারের পূর্ববর্তী লেআউট। এটি একক ইনস্ট্যান্স বা কয়েকটি ইনস্ট্যান্সের সাথে ব্যবহার করার জন্য ডিজাইন করা হয়েছে।
+  focusLayoutDescription: ফোকাস লেআউটটি হলো মাইনক্রাফ্ট লঞ্চারের পূর্ববর্তী লেআউট।
+    এটি একক ইনস্ট্যান্স বা কয়েকটি ইনস্ট্যান্সের সাথে ব্যবহার করার জন্য ডিজাইন
+    করা হয়েছে।
   game:
     name: বিদ্যমান গেম ইম্পোর্ট করুন
   locale:
-    description: আমাদের কাছে থাকলে আপনার পছন্দের ভাষা নির্বাচন করুন! আপনি যদি আপনার মাতৃভাষা দেখতে না পান এবং সাহায্য করতে চান, তাহলে অনুবাদ করার জন্য পুল রিকোয়েস্ট পাঠাতে আমাদের গিটহাব ভিজিট করতে পারেন!
+    description: আমাদের কাছে থাকলে আপনার পছন্দের ভাষা নির্বাচন করুন! আপনি যদি আপনার
+      মাতৃভাষা দেখতে না পান এবং সাহায্য করতে চান, তাহলে অনুবাদ করার জন্য পুল
+      রিকোয়েস্ট পাঠাতে আমাদের গিটহাব ভিজিট করতে পারেন!
     language: ভাষা
     name: ভাষা সেট করুন
   path: বর্তমান পাথ
@@ -2600,7 +2929,9 @@ shaderPack:
   market: শেডার মার্কেট
   name: শেডার প্যাক
   linkShared: ইনস্ট্যান্স জুড়ে শেডার প্যাক শেয়ার করুন
-  linkSharedHint: এই ইনস্ট্যান্সের শেডারপ্যাক ফোল্ডারটিকে গ্লোবাল শেয়ার্ড ফোল্ডারের সাথে লিঙ্ক করুন যাতে সব ইনস্ট্যান্স একই শেডার প্যাক দেখতে পায়। বিদ্যমান প্যাকগুলো শেয়ার্ড ফোল্ডারে মার্জ করা হবে।
+  linkSharedHint: এই ইনস্ট্যান্সের শেডারপ্যাক ফোল্ডারটিকে গ্লোবাল শেয়ার্ড
+    ফোল্ডারের সাথে লিঙ্ক করুন যাতে সব ইনস্ট্যান্স একই শেডার প্যাক দেখতে পায়।
+    বিদ্যমান প্যাকগুলো শেয়ার্ড ফোল্ডারে মার্জ করা হবে।
   noLocalPacksFound: আপনার অনুসন্ধানের সাথে মেলে এমন কোনো স্থানীয় শেডার প্যাক পাওয়া যায়নি।
   noPacks: কোনো শেডার প্যাক ইনস্টল করা নেই
   noPacksInstalled: আপনার কোনো শেডার প্যাক ইনস্টল করা নেই।
@@ -2617,12 +2948,18 @@ shaderPack:
     badge: "অনূদিত"
     dirInstance: "এই ইনস্ট্যান্স"
     dirShared: "এই ইনস্ট্যান্স ও শেয়ার করা ফোল্ডার"
-    shareLinkedHint: "এই ইনস্ট্যান্সটি ইতিমধ্যেই এর shaderpacks ফোল্ডার শেয়ার করে; কপিটি সরাসরি সেখানেই লেখা হবে।"
-    shareLocalHint: "আনচেক থাকলে — কপিটি শুধুমাত্র এই ইনস্ট্যান্সের shaderpacks ফোল্ডারে সংরক্ষিত হবে।"
-    shareNotLinkedHint: "চেক থাকলে — অন্যান্য ইনস্ট্যান্সের জন্য শেয়ার করা ফোল্ডারে একটি অতিরিক্ত কপি তৈরি হবে; এই ইনস্ট্যান্সেও এটি দেখাবে।"
+    shareLinkedHint: "এই ইনস্ট্যান্সটি ইতিমধ্যেই এর shaderpacks ফোল্ডার শেয়ার করে;
+      কপিটি সরাসরি সেখানেই লেখা হবে।"
+    shareLocalHint: "আনচেক থাকলে — কপিটি শুধুমাত্র এই ইনস্ট্যান্সের shaderpacks
+      ফোল্ডারে সংরক্ষিত হবে।"
+    shareNotLinkedHint: "চেক থাকলে — অন্যান্য ইনস্ট্যান্সের জন্য শেয়ার করা ফোল্ডারে
+      একটি অতিরিক্ত কপি তৈরি হবে; এই ইনস্ট্যান্সেও এটি দেখাবে।"
     shareTitle: "অনূদিত শেডার প্যাক ফোল্ডারটি শেয়ার করুন"
     writtenTo: "{dir}-এ {count}টি নতুন অনুবাদসহ {file} তৈরি হয়েছে"
-    disclosure: "শুরু করলে শেডার প্যাকের অনুপস্থিত ভাষার এন্ট্রিগুলো আপনার কনফিগার করা AI প্রদানকারীর কাছে পাঠানো হবে। মূল ফাইল অপরিবর্তিত থাকবে। ব্যবহার করতে গেমের ভেতরে অনূদিত ZIP নির্বাচন করুন। পুনরায় অনুবাদ করলে একই নামের কপিটি ওভাররাইট হবে।"
+    disclosure: "শুরু করলে শেডার প্যাকের অনুপস্থিত ভাষার এন্ট্রিগুলো আপনার কনফিগার
+      করা AI প্রদানকারীর কাছে পাঠানো হবে। মূল ফাইল অপরিবর্তিত থাকবে। ব্যবহার
+      করতে গেমের ভেতরে অনূদিত ZIP নির্বাচন করুন। পুনরায় অনুবাদ করলে একই নামের
+      কপিটি ওভাররাইট হবে।"
 shared:
   collapse: সংকুচিত করুন
   expand: প্রসারিত করুন
@@ -2743,10 +3080,13 @@ turnRegion:
   liaoning: লিয়াওনিং, চীন
   po: পোল্যান্ড
 tutorial:
-  feedbackDescription: আপনি যদি কোনো সমস্যার সম্মুখীন হন, অনুগ্রহ করে প্রতিক্রিয়া পাঠাতে এই বোতামটিতে ক্লিক করুন!
-  hideNewsHeaderDescription: আপনি বাম দিকে খবরের প্রদর্শনী দেখতে পাচ্ছেন। এই বোতামে ক্লিক করে এই প্রদর্শনীটি লুকানো যাবে।
+  feedbackDescription: আপনি যদি কোনো সমস্যার সম্মুখীন হন, অনুগ্রহ করে প্রতিক্রিয়া
+    পাঠাতে এই বোতামটিতে ক্লিক করুন!
+  hideNewsHeaderDescription: আপনি বাম দিকে খবরের প্রদর্শনী দেখতে পাচ্ছেন। এই
+    বোতামে ক্লিক করে এই প্রদর্শনীটি লুকানো যাবে।
   instance:
-    appearanceThemeDescription: এই নির্দিষ্ট ইনস্ট্যান্সের জন্য ব্যাকগ্রাউন্ড, রঙ এবং ভিজ্যুয়াল স্টাইল কাস্টমাইজ করুন।
+    appearanceThemeDescription: এই নির্দিষ্ট ইনস্ট্যান্সের জন্য ব্যাকগ্রাউন্ড, রঙ
+      এবং ভিজ্যুয়াল স্টাইল কাস্টমাইজ করুন।
     appearanceThemeTitle: ইনস্ট্যান্সের রূপরেখা
     iconDescription: আইকন পরিবর্তন করতে ক্লিক করুন।
     iconTitle: ইনস্ট্যান্স আইকন
@@ -2756,7 +3096,8 @@ tutorial:
     javaTitle: Java তালিকা
     modpackExportDescription: কনফিগার করা ইনস্ট্যান্সটি শেয়ারযোগ্য মডপ্যাকে প্যাকেজ করুন।
     modpackExportTitle: মডপ্যাক রপ্তানি করুন
-    modpackFilesDescription: ক্লায়েন্ট এবং সার্ভারের জন্য কনফিগারেশন ফাইল, মড এবং রিসোর্স নির্বাচন করুন।
+    modpackFilesDescription: ক্লায়েন্ট এবং সার্ভারের জন্য কনফিগারেশন ফাইল, মড এবং
+      রিসোর্স নির্বাচন করুন।
     modpackFilesTitle: অন্তর্ভুক্ত ফাইলসমূহ
     modpackMetaDescription: মডপ্যাকের সংস্করণ, লেখক, বিবরণ এবং ওয়েবসাইটের লিঙ্ক উল্লেখ করুন।
     modpackMetaTitle: মডপ্যাকের বিবরণ
@@ -2766,30 +3107,46 @@ tutorial:
     serverLaunchTitle: সার্ভার চালু / বন্ধ
     serverPropertiesDescription: পোর্ট, অসুবিধা, MOTD, প্লেয়ার সীমা এবং গেমের নিয়মাবলী কনফিগার করুন।
     serverPropertiesTitle: সার্ভার কনফিগারেশন
-    serverServiceDescription: সার্ভারকে ব্যাকগ্রাউন্ড ওএস সার্ভিস হিসেবে পরিচালনা করুন নিরবচ্ছিন্নভাবে চলার জন্য।
+    serverServiceDescription: সার্ভারকে ব্যাকগ্রাউন্ড ওএস সার্ভিস হিসেবে পরিচালনা
+      করুন নিরবচ্ছিন্নভাবে চলার জন্য।
     serverServiceTitle: সিস্টেম সার্ভিস
-    serverTargetDescription: লোকাল পিসিতে চালানো বা SSH এর মাধ্যমে রিমোট লিনাক্স সার্ভার পরিচালনার মধ্যে বেছে নিন।
+    serverTargetDescription: লোকাল পিসিতে চালানো বা SSH এর মাধ্যমে রিমোট লিনাক্স
+      সার্ভার পরিচালনার মধ্যে বেছে নিন।
     serverTargetTitle: সার্ভার টার্গেট
     versionDescription: Minecraft সংস্করণ এবং Forge, Fabric, Quilt বা NeoForge লোডার নির্বাচন করুন।
     versionTitle: Minecraft এবং লোডার সংস্করণ
-  instanceAddDescription: বিদ্যমান মাইনক্রাফ্ট ইন্সট্যান্স ইমপোর্ট করতে বা স্ক্র্যাচ অথবা মডপ্যাক থেকে নতুন একটি তৈরি করতে এই বোতামটিতে ক্লিক করুন।
+  instanceAddDescription: বিদ্যমান মাইনক্রাফ্ট ইন্সট্যান্স ইমপোর্ট করতে বা
+    স্ক্র্যাচ অথবা মডপ্যাক থেকে নতুন একটি তৈরি করতে এই বোতামটিতে ক্লিক করুন।
   instanceSelectDescription: এই বোতামটিতে ক্লিক করলে গেম নির্বাচন এবং খবর পড়ার পৃষ্ঠায় নিয়ে যাওয়া হবে।
   launchDescription: গেমটি ইনস্টল বা চালু করতে এই বোতামটিতে ক্লিক করুন।
   mod:
-    defaultSourceDescription: আপনি এখানে মডের বিস্তারিত তথ্যের উৎস চয়ন করতে পারেন। এখানে Modrinth এবং CurseForge উভয় জায়গায় প্রকাশিত মডগুলো রয়েছে। আপনি যদি এই দুটি কন্টেন্ট প্রোভাইডারের মধ্যে পরিবর্তন করতে চান, তবে আপনি এখানকার মানটি পরিবর্তন করতে পারেন।
+    defaultSourceDescription: আপনি এখানে মডের বিস্তারিত তথ্যের উৎস চয়ন করতে পারেন।
+      এখানে Modrinth এবং CurseForge উভয় জায়গায় প্রকাশিত মডগুলো রয়েছে। আপনি যদি
+      এই দুটি কন্টেন্ট প্রোভাইডারের মধ্যে পরিবর্তন করতে চান, তবে আপনি এখানকার
+      মানটি পরিবর্তন করতে পারেন।
     defaultSourceTitle: মড কন্টেন্টের উৎস নির্বাচন করুন
-    detailDescription: যখন আপনি বাম দিকে কোনো আইটেম নির্বাচন করবেন, তখন আপনি মডের বিবরণ দেখতে পাবেন। কন্টেন্টটি Modrinth, CurseForge অথবা পার্স করা মডের বিষয়বস্তু থেকে আসতে পারে।
+    detailDescription: যখন আপনি বাম দিকে কোনো আইটেম নির্বাচন করবেন, তখন আপনি মডের
+      বিবরণ দেখতে পাবেন। কন্টেন্টটি Modrinth, CurseForge অথবা পার্স করা মডের
+      বিষয়বস্তু থেকে আসতে পারে।
     detailTitle: মডের বিবরণ
-    listDescription: আপনার কোনো ইনপুট না থাকলে আমরা ইনস্টল করা মডগুলো প্রদর্শন করব। আপনার ইনপুটে কোনো কিওয়ার্ড বা বিভাগ নির্বাচিত হলে আপনি অনুসন্ধান করা মডগুলো দেখতে পাবেন।
+    listDescription: আপনার কোনো ইনপুট না থাকলে আমরা ইনস্টল করা মডগুলো প্রদর্শন করব।
+      আপনার ইনপুটে কোনো কিওয়ার্ড বা বিভাগ নির্বাচিত হলে আপনি অনুসন্ধান করা
+      মডগুলো দেখতে পাবেন।
     listTitle: ইনস্টলকৃত বা অনুসন্ধান করা মড
-    searchDescription: আপনি এই অনুসন্ধান বক্সটির সাহায্যে Modrinth, CurseForge বা আপনার স্থানীয় ক্যাশ থেকে মড অনুসন্ধান করতে পারেন।
+    searchDescription: আপনি এই অনুসন্ধান বক্সটির সাহায্যে Modrinth, CurseForge বা
+      আপনার স্থানীয় ক্যাশ থেকে মড অনুসন্ধান করতে পারেন।
     searchTitle: মড অনুসন্ধান করুন
-  recentPlayDescription: তৈরি করা গেমগুলি এখানে তালিকাভুক্ত করা হবে। ইনস্টল করা সংস্করণ এবং ডাউনলোড করা মডপ্যাকগুলি দেখতে আপনি এখানে ভিউ পরিবর্তন করতে পারেন।
-  storePoupularModpackDescription: আপনি এই বিভাগে CurseForge এবং Modrinth-এর সবচেয়ে জনপ্রিয় মডপ্যাকগুলি দেখতে পাবেন।
+  recentPlayDescription: তৈরি করা গেমগুলি এখানে তালিকাভুক্ত করা হবে। ইনস্টল করা
+    সংস্করণ এবং ডাউনলোড করা মডপ্যাকগুলি দেখতে আপনি এখানে ভিউ পরিবর্তন করতে
+    পারেন।
+  storePoupularModpackDescription: আপনি এই বিভাগে CurseForge এবং Modrinth-এর
+    সবচেয়ে জনপ্রিয় মডপ্যাকগুলি দেখতে পাবেন।
   storeSearchCategoryDescription: আপনি এখানে বিভাগ বা ফিল্টারগুলিও পরিবর্তন করতে পারেন।
-  storeSearchDescription: আপনি এই টেক্সট বক্সে লিখে মডপ্যাকগুলি অনুসন্ধান করতে পারেন। অনুসন্ধান করতে এন্টার চাপুন।
+  storeSearchDescription: আপনি এই টেক্সট বক্সে লিখে মডপ্যাকগুলি অনুসন্ধান করতে
+    পারেন। অনুসন্ধান করতে এন্টার চাপুন।
   storeSearchResultDescription: আপনি এখানে সমস্ত অনুসন্ধান ফলাফল তালিকাভুক্ত দেখতে পাবেন।
-  userAccountDescription: আপনার মাইনক্রাফ্ট অ্যাকাউন্ট যোগ করতে বা পরিচালনা করতে এই আইকনটিতে ক্লিক করুন।
+  userAccountDescription: আপনার মাইনক্রাফ্ট অ্যাকাউন্ট যোগ করতে বা পরিচালনা করতে
+    এই আইকনটিতে ক্লিক করুন।
   tooltip: সহায়তা ও নির্দেশিকা
   done: বুঝেছি!
   helpDescription: লঞ্চার এবং বর্তমান পৃষ্ঠার জন্য নির্দেশিকা।
@@ -2799,10 +3156,12 @@ tutorial:
     listTitle: ব্লুপ্রিন্ট তালিকা
     listDescription: সংরক্ষিত সব ইনস্ট্যান্স ব্লুপ্রিন্ট এবং টেমপ্লেট দেখুন ও পরিচালনা করুন।
     detailTitle: ব্লুপ্রিন্ট বিবরণ
-    detailDescription: ব্লুপ্রিন্টের বিষয়বস্তু, মডসমূহ পরীক্ষা করুন এবং নতুন ইনস্ট্যান্স তৈরি করুন।
+    detailDescription: ব্লুপ্রিন্টের বিষয়বস্তু, মডসমূহ পরীক্ষা করুন এবং নতুন
+      ইনস্ট্যান্স তৈরি করুন।
   me:
     instancesTitle: ইনস্ট্যান্স পরিচালনা
-    instancesDescription: ইনস্টল করা ইনস্ট্যান্সগুলি দেখুন, ফোল্ডার বা তারিখ অনুযায়ী সাজান এবং চালু করুন।
+    instancesDescription: ইনস্টল করা ইনস্ট্যান্সগুলি দেখুন, ফোল্ডার বা তারিখ
+      অনুযায়ী সাজান এবং চালু করুন।
     profileTitle: অ্যাকাউন্ট ও প্রোফাইল
     profileDescription: অ্যাকাউন্টের মধ্যে স্যুইচ করুন এবং লগইন তথ্য পরিচালনা করুন।
     skinTitle: স্কিন ও কেপ পরিবর্তন
@@ -2820,7 +3179,8 @@ tutorial:
     searchTitle: রিসোর্স প্যাক খুঁজুন
     searchDescription: Modrinth, CurseForge বা স্থানীয় ফাইল থেকে রিসোর্স প্যাক অনুসন্ধান করুন।
     listTitle: রিসোর্স প্যাক তালিকা
-    listDescription: ইনস্টল করা প্যাকগুলি ব্রাউজ করুন, সক্রিয়/নিষ্ক্রিয় করুন এবং অগ্রাধিকার পরিবর্তন করুন।
+    listDescription: ইনস্টল করা প্যাকগুলি ব্রাউজ করুন, সক্রিয়/নিষ্ক্রিয় করুন এবং
+      অগ্রাধিকার পরিবর্তন করুন।
     detailTitle: রিসোর্স প্যাকের বিবরণ
     detailDescription: স্ক্রিনশট, বিবরণ, সামঞ্জস্যপূর্ণ সংস্করণ এবং ফাইলের বিবরণ দেখুন।
   save:
@@ -2831,9 +3191,12 @@ tutorial:
     detailTitle: বিশ্বের বিবরণ ও পদক্ষেপ
     detailDescription: ব্যাকআপ নিন, রপ্তানি করুন, level.dat পরীক্ষা করুন বা সেটিংস পরিচালনা করুন।
   settings:
-    javaDescription: ডিফল্ট Java রানটাইম, পছন্দের Java ভেন্ডর, মেমরি বরাদ্দ এবং JVM লঞ্চ আর্গুমেন্ট সেট করুন। এখানে আপনি বিভিন্ন ভেন্ডর থেকে Java ইনস্টলও করতে পারেন।
+    javaDescription: ডিফল্ট Java রানটাইম, পছন্দের Java ভেন্ডর, মেমরি বরাদ্দ এবং JVM
+      লঞ্চ আর্গুমেন্ট সেট করুন। এখানে আপনি বিভিন্ন ভেন্ডর থেকে Java ইনস্টলও করতে
+      পারেন।
     navDescription: সাধারণ, রূপরেখা, গ্লোবাল গেম সেটিংস এবং নেটওয়ার্কের মধ্যে স্যুইচ করুন।
-    generalDescription: লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, আপডেট চ্যানেল এবং স্টার্টআপ বিকল্প কনফিগার করুন।
+    generalDescription: লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, আপডেট চ্যানেল এবং স্টার্টআপ
+      বিকল্প কনফিগার করুন।
     appearanceDescription: থিম, পটভূমির ওয়ালপেপার, অ্যাকসেন্ট রঙ এবং ইন্টারফেস শৈলী কাস্টমাইজ করুন।
     globalDescription: ডিফল্ট Java রানটাইম, মেমরি বরাদ্দ এবং JVM আর্গুমেন্ট সেট করুন।
     networkDescription: ডাউনলোড মিরর, প্রক্সি সেটিংস এবং একযোগে কাজের সীমা কনফিগার করুন।
@@ -2846,14 +3209,17 @@ tutorial:
     detailDescription: শেডারের লেখক, রেজোলিউশনের প্রয়োজনীয়তা, প্রিসেট এবং বিকল্পগুলি দেখুন।
 unauthenticatedWarning:
   cancel: বাতিল
-  description: আপনি কোনো অ্যাকাউন্টে লগ ইন করেননি। গেমটি ডেমো মোডে চালু হবে। সম্পূর্ণ বৈশিষ্ট্য অ্যাক্সেস করতে, দয়া করে সাইন ইন করুন।
+  description: আপনি কোনো অ্যাকাউন্টে লগ ইন করেননি। গেমটি ডেমো মোডে চালু হবে।
+    সম্পূর্ণ বৈশিষ্ট্য অ্যাক্সেস করতে, দয়া করে সাইন ইন করুন।
   login: সাইন ইন
   playAnyway: যেকোনো উপায়ে খেলুন
   title: লগ ইন করা নেই
 universalDrop:
   unknownResource: অজানা
 unresolvedFiles:
-  description: ইনস্টলেশনের সময় এই ফাইলগুলি ডাউনলোড করা যায়নি। একটি ম্যাচিং উৎস অনুসন্ধান করুন, ম্যাচগুলি ইনস্টল করুন, অথবা যেকোনো উপায়ে চালু করতে ফাইলগুলি উপেক্ষা করুন।
+  description: ইনস্টলেশনের সময় এই ফাইলগুলি ডাউনলোড করা যায়নি। একটি ম্যাচিং উৎস
+    অনুসন্ধান করুন, ম্যাচগুলি ইনস্টল করুন, অথবা যেকোনো উপায়ে চালু করতে ফাইলগুলি
+    উপেক্ষা করুন।
   empty: সব ফাইল সমাধান করা হয়েছে।
   ignoreSelected: '{count} উপেক্ষা করুন'
   install: ম্যাচ করা {count}টি ইনস্টল করুন
@@ -2873,9 +3239,11 @@ upstream:
   update: আপডেট
 user:
   demo: "ডেমো"
-  demoHint: "এই Microsoft অ্যাকাউন্ট দিয়ে সম্পূর্ণ সংস্করণ খেলতে Minecraft কিনুন। ততক্ষণ পর্যন্ত গেমটি ডেমো মোডে চালু হবে।"
+  demoHint: "এই Microsoft অ্যাকাউন্ট দিয়ে সম্পূর্ণ সংস্করণ খেলতে Minecraft কিনুন।
+    ততক্ষণ পর্যন্ত গেমটি ডেমো মোডে চালু হবে।"
   demoSubtitle: "অনুগ্রহ করে Minecraft কিনুন"
-  demoLoginBody: "এই Microsoft অ্যাকাউন্টে Minecraft কেনা নেই। গেমটি ডেমো মোডে চালু হবে। কেনার পর সম্পূর্ণ সংস্করণ পেতে অ্যাকাউন্ট রিফ্রেশ করুন।"
+  demoLoginBody: "এই Microsoft অ্যাকাউন্টে Minecraft কেনা নেই। গেমটি ডেমো মোডে
+    চালু হবে। কেনার পর সম্পূর্ণ সংস্করণ পেতে অ্যাকাউন্ট রিফ্রেশ করুন।"
   demoLoginTitle: "ডেমো অ্যাকাউন্টে সাইন ইন করা হয়েছে"
   accessToken: অ্যাক্সেস টোকেন
   authMode: প্রমাণীকরণ পরিষেবা
@@ -2893,7 +3261,9 @@ userAccount:
   removeTitle: অ্যাকাউন্ট সরান
 userCape:
   changeTitle: আপনার কেপ পরিবর্তন করুন
-  description: 'কেপ হল বিশেষ পুরস্কার যা খেলোয়াড়রা বিভিন্ন ইভেন্ট, ক্যাম্পেইন এবং অন্যান্য আনন্দদায়ক ঘটনার মাধ্যমে আনলক করতে পারে। এখানে আপনি বর্তমানে আপনার মালিকানাধীন কেপগুলির মধ্যে বেছে নিতে পারেন:'
+  description: 'কেপ হল বিশেষ পুরস্কার যা খেলোয়াড়রা বিভিন্ন ইভেন্ট, ক্যাম্পেইন
+    এবং অন্যান্য আনন্দদায়ক ঘটনার মাধ্যমে আনলক করতে পারে। এখানে আপনি বর্তমানে
+    আপনার মালিকানাধীন কেপগুলির মধ্যে বেছে নিতে পারেন:'
   noCape: কোনো কেপ নেই
 userService:
   add: আরও পরিষেবা যোগ করুন
@@ -2979,7 +3349,8 @@ userSkin:
   fetch: লোড করুন
   invalidImage: একটি বৈধ Minecraft স্কিন ছবি বেছে নিন।
   invalidImageTitle: অবৈধ স্কিন ছবি
-  uploadRejected: Minecraft এই স্কিন আপলোড প্রত্যাখ্যান করেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।
+  uploadRejected: Minecraft এই স্কিন আপলোড প্রত্যাখ্যান করেছে। অনুগ্রহ করে পরে
+    আবার চেষ্টা করুন।
 version:
   checkIntegrity: অখণ্ডতা যাচাই করুন
   name: সংস্করণ | সংস্করণসমূহ
@@ -2998,7 +3369,8 @@ gamepad:
   disabledState: নিষ্ক্রিয়
   toggle: টগল করুন
   disabledNotify: গেমপ্যাড নিয়ন্ত্রণসমূহ নিষ্ক্রিয় করা হয়েছে।
-  enabledNotify: গেমপ্যাড নিয়ন্ত্রণসমূহ সক্রিয় করা হয়েছে! নেভিগেট করতে D-pad/Left stick, নির্বাচন করতে {btnA}, এবং ফিরে যেতে {btnB} ব্যবহার করুন।
+  enabledNotify: গেমপ্যাড নিয়ন্ত্রণসমূহ সক্রিয় করা হয়েছে! নেভিগেট করতে D-pad/Left
+    stick, নির্বাচন করতে {btnA}, এবং ফিরে যেতে {btnB} ব্যবহার করুন।
   guide:
     confirm: নির্বাচন করুন
     navigate: নেভিগেট করুন
@@ -3007,13 +3379,17 @@ gamepad:
     launch: গেম চালু করুন
     instanceSettings: ইন্সট্যান্স সেটিংস
   modSuggestTitle: কন্ট্রোলার মড
-  modSuggestBody: মাইক্রাফটের ভেতরে আপনার গেমপ্যাড ব্যবহার করতে, একটি কন্ট্রোলার মড সাজেস্ট করা হচ্ছে। আপনি কি আপনার মডলোডারের জন্য উপযুক্ত মডটি ইনস্টল করতে চান?
+  modSuggestBody: মাইক্রাফটের ভেতরে আপনার গেমপ্যাড ব্যবহার করতে, একটি কন্ট্রোলার
+    মড সাজেস্ট করা হচ্ছে। আপনি কি আপনার মডলোডারের জন্য উপযুক্ত মডটি ইনস্টল করতে
+    চান?
   modInstall: মড ইনস্টল করুন
   modSkip: এড়িয়ে যান
   modDone: সম্পন্ন
-  modInstalled: কন্ট্রোলার মড সফলভাবে ইনস্টল করা হয়েছে! পরের বার মাইক্রাফট চালু করার সময় এটি সক্রিয় হবে।
+  modInstalled: কন্ট্রোলার মড সফলভাবে ইনস্টল করা হয়েছে! পরের বার মাইক্রাফট চালু
+    করার সময় এটি সক্রিয় হবে।
   modInstalledNotify: ইন-গেম কন্ট্রোলার সমর্থনের জন্য {name} ইনস্টল করা হয়েছে।
-  modNotFound: মাইক্রাফট {version}-এ {loader}-এর জন্য কোনো সামঞ্জস্যপূর্ণ সংস্করণ পাওয়া যায়নি।
+  modNotFound: মাইক্রাফট {version}-এ {loader}-এর জন্য কোনো সামঞ্জস্যপূর্ণ সংস্করণ
+    পাওয়া যায়নি।
   modMidnightControlsDesc: Fabric ও Quilt-এর জন্য অন-স্ক্রিন ইঙ্গিতসহ সম্পূর্ণ কন্ট্রোলার সমর্থন।
   modControllableDesc: Forge ও NeoForge-এর জন্য Xbox ও PlayStation কন্ট্রোলার সমর্থন।
   autoEnableLabel: স্বয়ংক্রিয়ভাবে নিয়ন্ত্রণ চালু করুন
@@ -3025,10 +3401,14 @@ gamepad:
   disableModPromptLabel: কন্ট্রোলার মড পরামর্শ বন্ধ করুন
   disableModPromptHint: গেমপ্যাড দিয়ে লঞ্চ করার সময় কন্ট্রোলার মড ইনস্টল করার অনুরোধ দেখাবেন না।
   settingSteamTitle: স্টিমে লঞ্চার যোগ করুন
-  steamAddedNotify: লঞ্চার সফলভাবে স্টিম লাইব্রেরিতে যোগ করা হয়েছে! এটি দেখতে দয়া করে স্টিম পুনরায় চালু করুন।
+  steamAddedNotify: লঞ্চার সফলভাবে স্টিম লাইব্রেরিতে যোগ করা হয়েছে! এটি দেখতে দয়া
+    করে স্টিম পুনরায় চালু করুন।
   steamAlreadyAddedNotify: লঞ্চারটি ইতিমধ্যেই আপনার স্টিম লাইব্রেরিতে রয়েছে।
   steamDeckTitle: স্টিম ডেক শনাক্ত হয়েছে
-  steamDeckDesc: আমরা শনাক্ত করেছি যে আপনি স্টিম ডেকে চালাচ্ছেন। গেমিং মোডে সম্পূর্ণ স্টিম ওভারলে এবং কন্ট্রোলার ইন্টিগ্রেশনের জন্য আপনি কি এক্স মাইক্রাফট লঞ্চারকে একটি নন-স্টিম গেম হিসেবে আপনার স্টিম লাইব্রেরিতে যোগ করতে চান?
+  steamDeckDesc: আমরা শনাক্ত করেছি যে আপনি স্টিম ডেকে চালাচ্ছেন। গেমিং মোডে
+    সম্পূর্ণ স্টিম ওভারলে এবং কন্ট্রোলার ইন্টিগ্রেশনের জন্য আপনি কি এক্স
+    মাইক্রাফট লঞ্চারকে একটি নন-স্টিম গেম হিসেবে আপনার স্টিম লাইব্রেরিতে যোগ করতে
+    চান?
   steamDeckAddBtn: স্টিমে যোগ করুন ({btn})
   steamDeckCancelBtn: বাতিল করুন ({btn})
   disconnected: কন্ট্রোলার বিচ্ছিন্ন হয়েছে
@@ -3172,7 +3552,8 @@ bigPicture:
   createInstanceFailed: ইনস্ট্যান্স তৈরি করতে ব্যর্থ হয়েছে
   instanceCreatedSuccess: '{title} সফলভাবে তৈরি হয়েছে!'
   removeAccount: অ্যাকাউন্ট সরান
-  removeAccountConfirm: এই লঞ্চার থেকে "{name}" অ্যাকাউন্টটি সরাতে চান? আপনি পরে আবার সাইন ইন করতে পারবেন।
+  removeAccountConfirm: এই লঞ্চার থেকে "{name}" অ্যাকাউন্টটি সরাতে চান? আপনি পরে
+    আবার সাইন ইন করতে পারবেন।
   quickMenuSearchPlaceholder: অ্যাকশন বা ইনস্ট্যান্স খুঁজুন...
   modsEnabledSummary: '{enabled} / {total} চালু'
   modToggleFailed: মড টগল করতে ব্যর্থ হয়েছে
@@ -3181,7 +3562,8 @@ bigPicture:
   launchWorldFailed: ওয়ার্ল্ড চালু করতে ব্যর্থ হয়েছে
   shaderEngineActive: '{name} সক্রিয়'
   shaderEngineRecommended: Iris বা OptiFine সুপারিশকৃত
-  shaderEngineRequiredHint: শেডার প্যাক সক্রিয় করতে এই ইনস্ট্যান্সে Iris, Oculus, অথবা OptiFine ইনস্টল করুন।
+  shaderEngineRequiredHint: শেডার প্যাক সক্রিয় করতে এই ইনস্ট্যান্সে Iris, Oculus,
+    অথবা OptiFine ইনস্টল করুন।
   installedCount: '{count}টি ইনস্টল করা'
   shaderOffDesc: বাহ্যিক শেডার নিষ্ক্রিয় করুন
   blueprintsCount: এই ইনস্ট্যান্সে {count}টি ব্লুপ্রিন্ট ও স্কিম্যাটিক
@@ -3221,12 +3603,15 @@ xmclAccount:
   expiresAt: 'মেয়াদ উত্তীর্ণের তারিখ: {date}'
   gameAccountsSeparate: একটি গেম অ্যাকাউন্ট সরিয়ে দিলে XMCL লগইন মাধ্যম বিচ্ছিন্ন হয় না।
   guest: অতিথি
-  identityConflict: এই {provider} লগইনটি অন্য একটি XMCL অ্যাকাউন্টের সাথে যুক্ত। অ্যাকাউন্টগুলি কখনোই স্বয়ংক্রিয়ভাবে একত্রিত হয় না।
+  identityConflict: এই {provider} লগইনটি অন্য একটি XMCL অ্যাকাউন্টের সাথে যুক্ত।
+    অ্যাকাউন্টগুলি কখনোই স্বয়ংক্রিয়ভাবে একত্রিত হয় না।
   linkAccountWith: এর সাথে অ্যাকাউন্ট লিংক করুন
   mergePreview: নিশ্চিত করার আগে স্থানান্তরিত হতে যাওয়া সম্পদগুলো পর্যালোচনা করুন।
-  mergeNeedsSession: একত্রীকরণ পর্যালোচনা করার আগে আপনি যে XMCL অ্যাকাউন্টটি রাখতে চান তাতে সাইন ইন করুন।
+  mergeNeedsSession: একত্রীকরণ পর্যালোচনা করার আগে আপনি যে XMCL অ্যাকাউন্টটি রাখতে
+    চান তাতে সাইন ইন করুন।
   mergeQueued: অ্যাকাউন্ট একত্রীকরণ প্রক্রিয়াধীন রয়েছে।
-  requestFailed: XMCL অ্যাকাউন্ট পরিষেবা এই অনুরোধটি সম্পূর্ণ করতে পারেনি। আপনার গেম অ্যাকাউন্ট অপরিবর্তিত রয়েছে।
+  requestFailed: XMCL অ্যাকাউন্ট পরিষেবা এই অনুরোধটি সম্পূর্ণ করতে পারেনি। আপনার
+    গেম অ্যাকাউন্ট অপরিবর্তিত রয়েছে।
   reviewMerge: একত্রীকরণ পর্যালোচনা করুন
   session: সেশন
   sessionActive: সক্রিয়
@@ -3253,10 +3638,13 @@ localCollection:
   namePlaceholder: সংগ্রহের নাম
   addToCollection: সংগ্রহে যোগ করুন
   empty: এখনও কোনো লঞ্চার সংগ্রহ নেই
-  corrupted: আপনার সংরক্ষিত সংগ্রহগুলো পড়া যায়নি এবং রিসেট করা হয়েছে। ডেটা ফাইলের পাশে একটি ব্যাকআপ রাখা হয়েছে।
+  corrupted: আপনার সংরক্ষিত সংগ্রহগুলো পড়া যায়নি এবং রিসেট করা হয়েছে। ডেটা
+    ফাইলের পাশে একটি ব্যাকআপ রাখা হয়েছে।
   modrinthSection: Modrinth অ্যাকাউন্ট
   installAll: সব ইনস্টল করুন
-  incompatibleAlert: '১টি প্রকল্প বর্তমান ইনস্ট্যান্সের সাথে সামঞ্জস্যপূর্ণ নয় এবং এড়িয়ে যাওয়া হয়েছে: | {count}টি প্রকল্প বর্তমান ইনস্ট্যান্সের সাথে সামঞ্জস্যপূর্ণ নয় এবং এড়িয়ে যাওয়া হয়েছে:'
+  incompatibleAlert: '১টি প্রকল্প বর্তমান ইনস্ট্যান্সের সাথে সামঞ্জস্যপূর্ণ নয়
+    এবং এড়িয়ে যাওয়া হয়েছে: | {count}টি প্রকল্প বর্তমান ইনস্ট্যান্সের সাথে
+    সামঞ্জস্যপূর্ণ নয় এবং এড়িয়ে যাওয়া হয়েছে:'
   projects: কোনো প্রকল্প নেই | {count}টি প্রকল্প | {count}টি প্রকল্প
   saveCurrentMods: ইনস্টল করা মড সংগ্রহ হিসেবে সংরক্ষণ করুন
   saveCurrentModsSuccess: '"{name}" সংগ্রহে {count}টি মড সংরক্ষিত হয়েছে'
@@ -3269,8 +3657,10 @@ localCollection:
   removeEntryConfirm: সংগ্রহ থেকে সরান
   addMods: মড যোগ করুন
   addModsTo: '"{name}"-এ মড যোগ করুন'
-  addModsHint: আপনার ইনস্ট্যান্স থেকে ইনস্টল করা মড যোগ করুন বা মড যোগ করতে মার্কেটের বুকমার্ক বোতামে ক্লিক করুন।
-  addModsDialogDesc: এই সংগ্রহে অন্তর্ভুক্ত করার জন্য এই ইনস্ট্যান্স থেকে ইনস্টল করা মডগুলো নির্বাচন করুন।
+  addModsHint: আপনার ইনস্ট্যান্স থেকে ইনস্টল করা মড যোগ করুন বা মড যোগ করতে
+    মার্কেটের বুকমার্ক বোতামে ক্লিক করুন।
+  addModsDialogDesc: এই সংগ্রহে অন্তর্ভুক্ত করার জন্য এই ইনস্ট্যান্স থেকে ইনস্টল
+    করা মডগুলো নির্বাচন করুন।
   addAllCurrent: বর্তমান সব মড যোগ করুন
   addedModsSuccess: সংগ্রহে {count}টি মড যোগ করা হয়েছে
   searchMods: মড খুঁজুন...
@@ -3281,8 +3671,10 @@ localCollection:
   noMatchingMods: আপনার অনুসন্ধানের সাথে কোনো মড মেলেনি
   addSelectedMods: '{count}টি মড যোগ করুন'
 instanceRepair:
-  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
-  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
+  disabledDependency: 'Possible dependency is installed but disabled: {file}.
+    Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the
+    memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...
@@ -3331,7 +3723,8 @@ instanceRepair:
   logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
   repairNow: 'Repair Selected ({count})'
   forceRepair: Force Repair Build
-  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build
+    is ready to launch!'
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
@@ -3340,20 +3733,27 @@ shareProfile:
   actionTooltip: 'মডপ্যাক লিঙ্ক শেয়ার করুন'
   title: 'মডপ্যাক প্রোফাইল শেয়ার করুন'
   loginRequiredTitle: 'মডপ্যাক শেয়ার করতে সাইন ইন করুন'
-  loginRequiredDescription: 'বন্ধুদের সাথে শেয়ার করার মতো মডপ্যাক লিঙ্ক তৈরি ও আপডেট করতে আপনার XMCL অ্যাকাউন্ট দিয়ে সাইন ইন করুন।'
+  loginRequiredDescription: 'বন্ধুদের সাথে শেয়ার করার মতো মডপ্যাক লিঙ্ক তৈরি ও
+    আপডেট করতে আপনার XMCL অ্যাকাউন্ট দিয়ে সাইন ইন করুন।'
   scanningMods: 'এই প্রোফাইলের মডগুলো স্ক্যান করা হচ্ছে...'
   whatWillBeUploadedTitle: 'কী আপলোড করা হবে'
-  uploadDestinationNotice: 'একটি হালকা প্লেইন-টেক্সট JSON প্রোফাইল XMCL ক্লাউডে ({host}) সংরক্ষণ করা হবে।'
-  uploadIncludes: 'অন্তর্ভুক্ত: প্রোফাইলের নাম, Minecraft {mc} / মড লোডার সংস্করণ এবং Modrinth / CurseForge থেকে ডাউনলোডযোগ্য {count}টি মড রেফারেন্স।'
-  uploadExcludes: 'বাদ দেওয়া হয়েছে: সেভ করা ওয়ার্ল্ড, কনফিগ ফাইল, রিসোর্স প্যাক এবং শুধুমাত্র স্থানীয় মড।'
+  uploadDestinationNotice: 'একটি হালকা প্লেইন-টেক্সট JSON প্রোফাইল XMCL ক্লাউডে
+    ({host}) সংরক্ষণ করা হবে।'
+  uploadIncludes: 'অন্তর্ভুক্ত: প্রোফাইলের নাম, Minecraft {mc} / মড লোডার সংস্করণ
+    এবং Modrinth / CurseForge থেকে ডাউনলোডযোগ্য {count}টি মড রেফারেন্স।'
+  uploadExcludes: 'বাদ দেওয়া হয়েছে: সেভ করা ওয়ার্ল্ড, কনফিগ ফাইল, রিসোর্স প্যাক
+    এবং শুধুমাত্র স্থানীয় মড।'
   publicReadNotice: 'লিঙ্ক থাকা যে কেউ সাইন ইন না করেই ইমপোর্ট ও আপডেট সিঙ্ক করতে পারবে।'
   includedModsCount: '{count}টি ডাউনলোডযোগ্য মড'
-  skippedModsNotice: '{count}টি স্থানীয় মড Modrinth/CurseForge থেকে ডাউনলোড করা যাবে না এবং বাদ দেওয়া হবে'
+  skippedModsNotice: '{count}টি স্থানীয় মড Modrinth/CurseForge থেকে ডাউনলোড করা
+    যাবে না এবং বাদ দেওয়া হবে'
   linkReadyTitle: 'শেয়ারযোগ্য লিঙ্ক প্রস্তুত'
   revisionLabel: 'সংস্করণ #{revision}'
   copyLink: 'লিঙ্ক কপি করুন'
   copied: 'কপি হয়েছে'
-  friendPasteHint: 'এই লিঙ্কটি আপনার বন্ধুকে পাঠান — এটি কপি করে XMCL-এ ফিরে এলে (বা XMCL-এ পেস্ট করলে) স্বয়ংক্রিয়ভাবে ইমপোর্ট ডায়ালগ খুলবে এবং সিঙ্ক থাকবে।'
+  friendPasteHint: 'এই লিঙ্কটি আপনার বন্ধুকে পাঠান — এটি কপি করে XMCL-এ ফিরে এলে
+    (বা XMCL-এ পেস্ট করলে) স্বয়ংক্রিয়ভাবে ইমপোর্ট ডায়ালগ খুলবে এবং সিঙ্ক
+    থাকবে।'
   createLink: 'শেয়ার লিঙ্ক তৈরি করুন'
   updateLink: 'শেয়ার লিঙ্ক আপডেট করুন'
   stopSharing: 'শেয়ার করা বন্ধ করুন'
@@ -3369,7 +3769,8 @@ shareProfile:
   togetherTabTitle: 'শেয়ার করা প্রোফাইল'
   togetherTabDescription: 'বন্ধুদের সাথে শেয়ার করা মডপ্যাক প্রোফাইল লিঙ্কগুলো পরিচালনা করুন।'
   noSharedLinksTitle: 'এখনো কোনো শেয়ার করা প্রোফাইল নেই'
-  noSharedLinksHint: 'শেয়ারযোগ্য লিঙ্ক তৈরি করতে যেকোনো প্রোফাইলের উপরের-ডান কোণার শেয়ার বোতাম ব্যবহার করুন।'
+  noSharedLinksHint: 'শেয়ারযোগ্য লিঙ্ক তৈরি করতে যেকোনো প্রোফাইলের উপরের-ডান
+    কোণার শেয়ার বোতাম ব্যবহার করুন।'
   updatedAtLabel: 'আপডেট হয়েছে {time}'
   linkedInstanceLabel: 'যুক্ত করা হয়েছে: {name}'
   overwriteWithCurrent: '"{name}" থেকে আপডেট করুন'
@@ -3378,12 +3779,14 @@ dedicatedServer:
   remoteModsCount: "{count}টি CDN মড"
   bundleSize: "হালকা বান্ডেল {size}"
   syncModpack: "মডপ্যাক ডিপ্লয় করুন"
-  syncDone: "সিঙ্ক হয়েছে: {remote}টি CDN মড (সার্ভার ডাউনলোড করবে) · {bundled}টি বান্ডেল ফাইল ({size})।"
+  syncDone: "সিঙ্ক হয়েছে: {remote}টি CDN মড (সার্ভার ডাউনলোড করবে) · {bundled}টি
+    বান্ডেল ফাইল ({size})।"
   syncError: "ডেডিকেটেড সার্ভারে মডপ্যাক ডিপ্লয় করা যায়নি।"
   tabTitle: "ডেডিকেটেড সার্ভার"
   title: "ডেডিকেটেড সার্ভার"
   previewBadge: "প্রিভিউ"
-  description: "খেলার সময় ডেডিকেটেড ক্লাউড VM চালু করুন, আর বন্ধ করলে ওয়ার্ল্ড স্ন্যাপশট সংরক্ষণ হয়ে ঘণ্টাভিত্তিক বিলিং স্থগিত হবে।"
+  description: "খেলার সময় ডেডিকেটেড ক্লাউড VM চালু করুন, আর বন্ধ করলে ওয়ার্ল্ড
+    স্ন্যাপশট সংরক্ষণ হয়ে ঘণ্টাভিত্তিক বিলিং স্থগিত হবে।"
   availableOffers: "উপলব্ধ ডেডিকেটেড প্ল্যান"
   perMonth: "/ মাস"
   perHourShort: "/ঘণ্টা"
@@ -3391,7 +3794,10 @@ dedicatedServer:
   weeklyValuePitch: "সপ্তাহে {hours} ঘণ্টা খেলুন — মাত্র ~{price}/মাস"
   valuePropEyebrow: "যতক্ষণ খেলবেন, ততটুকুই খরচ"
   valuePropTitle: "শুধু যে ঘণ্টাগুলো সত্যিই খেলেন তার জন্যই পে করুন"
-  valuePropDescription: "প্রচলিত মাসিক সার্ভার হোস্টের মতো কেউ অনলাইন না থাকলেও ২৪/৭ চার্জ করার বদলে, স্বল্প মাসিক ফি আপনার ওয়ার্ল্ড নিরাপদে সংরক্ষণ করে এবং ঘণ্টাভিত্তিক বিল শুধু খেলার সময়ই চলে — সপ্তাহে কয়েক ঘণ্টার জন্য অনেক সাশ্রয়ী।"
+  valuePropDescription: "প্রচলিত মাসিক সার্ভার হোস্টের মতো কেউ অনলাইন না থাকলেও
+    ২৪/৭ চার্জ করার বদলে, স্বল্প মাসিক ফি আপনার ওয়ার্ল্ড নিরাপদে সংরক্ষণ করে
+    এবং ঘণ্টাভিত্তিক বিল শুধু খেলার সময়ই চলে — সপ্তাহে কয়েক ঘণ্টার জন্য অনেক
+    সাশ্রয়ী।"
   valuePropStart: "প্রয়োজনেই চালু করুন"
   valuePropPause: "অটো-পজ ও বিলিং বন্ধ"
   valuePropWorld: "ওয়ার্ল্ড নিরাপদে সংরক্ষিত"
@@ -3401,7 +3807,8 @@ dedicatedServer:
   tierPitchVillage: "ভারী মডপ্যাক ও বড় দলের জন্য পর্যাপ্ত ক্ষমতা"
   tierRecommendedBadge: "সবচেয়ে জনপ্রিয়"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
+    one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3424,7 +3831,8 @@ dedicatedServer:
   loadError: "ডেডিকেটেড সার্ভার লোড করা যায়নি।"
   createError: "ডেডিকেটেড সার্ভার তৈরি করা যায়নি।"
   startError: "ডেডিকেটেড সার্ভার চালু করা যায়নি।"
-  startRateLimited: "খুব বেশি সার্ভার শুরুর চেষ্টা করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
+  startRateLimited: "খুব বেশি সার্ভার শুরুর চেষ্টা করা হয়েছে। অনুগ্রহ করে কয়েক
+    মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
   stopError: "ডেডিকেটেড সার্ভার বন্ধ করা যায়নি।"
   stage:
     idle: "বিরতিতে"
@@ -3438,16 +3846,20 @@ dedicatedServer:
     released: "বিরতিতে"
     failed: "মনোযোগ প্রয়োজন"
   stageHint:
-    idle: "ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং বিরতিতে রয়েছে।"
+    idle: "ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং
+      বিরতিতে রয়েছে।"
     creating: "নির্বাচিত অঞ্চলে ডেডিকেটেড ক্লাউড VM বরাদ্দ করা হচ্ছে…"
     bootstrapping: "সুরক্ষিত রানটাইম ইনস্টল ও সার্ভার এজেন্ট যাচাই করা হচ্ছে…"
     enrolled: "সার্ভার ফাইল লোড হচ্ছে এবং সর্বশেষ ওয়ার্ল্ড স্ন্যাপশট পুনরুদ্ধার হচ্ছে…"
-    ready: "আপনার ডেডিকেটেড সার্ভার অনলাইন। Minecraft-এ যোগ দিতে নিচের ঠিকানা কপি করুন।"
+    ready: "আপনার ডেডিকেটেড সার্ভার অনলাইন। Minecraft-এ যোগ দিতে নিচের ঠিকানা কপি
+      করুন।"
     stopping: "Minecraft নিরাপদে বন্ধ করে যাচাইকৃত ওয়ার্ল্ড স্ন্যাপশট আপলোড করা হচ্ছে…"
     saved: "ওয়ার্ল্ড স্ন্যাপশট যাচাই হয়েছে। ক্লাউড VM মুক্ত করা হচ্ছে…"
     releasing: "VM মুক্তি নিশ্চিত করে চলমান সময়ের বিল নিষ্পত্তি হচ্ছে…"
-    released: "ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং বিরতিতে রয়েছে।"
-    failed: "স্টার্টআপ সম্পূর্ণ হয়নি। পূর্বে সংরক্ষিত অর্থ স্বয়ংক্রিয়ভাবে ফেরত দেওয়া হয়।"
+    released: "ওয়ার্ল্ড ক্লাউড স্টোরেজে নিরাপদে সংরক্ষিত আছে। ঘণ্টাভিত্তিক বিলিং
+      বিরতিতে রয়েছে।"
+    failed: "স্টার্টআপ সম্পূর্ণ হয়নি। পূর্বে সংরক্ষিত অর্থ স্বয়ংক্রিয়ভাবে ফেরত
+      দেওয়া হয়।"
   regionLabel: "সার্ভার অঞ্চল"
   nearestBadge: "নিকটতম"
   autoSelectedNearest: "স্বয়ংক্রিয়ভাবে নিকটতম অঞ্চল নির্বাচিত হয়েছে"
@@ -3480,12 +3892,14 @@ dedicatedServer:
   subdomainInvalid: "সাবডোমেইন ৩–৩২ অক্ষরের হতে হবে (ছোট হাতের অক্ষর, সংখ্যা বা হাইফেন)।"
   subdomainUpdateError: "সার্ভার ডোমেইন আপডেট করতে ব্যর্থ হয়েছে।"
   connectionAddressLabel: "সার্ভার ঠিকানা / IP"
-  addressPendingHint: "এখনও কোনো কাস্টম ডোমেইন সেট করা হয়নি — শুরু হলে একটি IP দেখা যাবে, অথবা এখনই একটি স্থায়ী ডোমেইন সেট করুন।"
+  addressPendingHint: "এখনও কোনো কাস্টম ডোমেইন সেট করা হয়নি — শুরু হলে একটি IP
+    দেখা যাবে, অথবা এখনই একটি স্থায়ী ডোমেইন সেট করুন।"
   directIpShort: "সরাসরি IP:"
   signInTitle: "XMCL Together-এ সাইন ইন করুন"
   goToTogether: "Together-এ যান"
   deployInstanceTitle: "এই ইনস্ট্যান্সটি XMCL Together-এ ডিপ্লয় করুন"
-  deployInstanceDescription: "একটি ডেডিকেটেড ক্লাউড সার্ভার তৈরি করতে এবং এই ইনস্ট্যান্সের মডপ্যাক সরাসরি ডিপ্লয় করতে একটি প্ল্যান বেছে নিন।"
+  deployInstanceDescription: "একটি ডেডিকেটেড ক্লাউড সার্ভার তৈরি করতে এবং এই
+    ইনস্ট্যান্সের মডপ্যাক সরাসরি ডিপ্লয় করতে একটি প্ল্যান বেছে নিন।"
   linkExistingServer: "অথবা একটি বিদ্যমান অনির্ধারিত সার্ভার লিঙ্ক করুন:"
   linkExistingServerAction: "সার্ভার লিঙ্ক করুন"
   unbindInstance: "ইনস্ট্যান্স থেকে আনলিঙ্ক করুন"
@@ -3511,7 +3925,8 @@ dedicatedServer:
   settingsSave: "সেটিংস সংরক্ষণ করুন"
   settingsSaveError: "সার্ভার সেটিংস সংরক্ষণ করতে ব্যর্থ হয়েছে।"
   idleAutoStopLabel: "নিষ্ক্রিয় স্বয়ংক্রিয়-বন্ধ (মিনিট)"
-  idleAutoStopHint: "খেলোয়াড় না থাকলে স্বয়ংক্রিয়ভাবে সার্ভার বন্ধ ও ওয়ার্ল্ড সংরক্ষণ করুন। বন্ধ করতে 0 দিন।"
+  idleAutoStopHint: "খেলোয়াড় না থাকলে স্বয়ংক্রিয়ভাবে সার্ভার বন্ধ ও ওয়ার্ল্ড
+    সংরক্ষণ করুন। বন্ধ করতে 0 দিন।"
   idleAutoStopOff: "বন্ধ"
   idleAutoStopPreset: "{minutes} মি."
   motdLabel: "MOTD"
@@ -3535,10 +3950,12 @@ dedicatedServer:
     spectator: "দর্শক"
   downloadWorld: "ওয়ার্ল্ড ডাউনলোড করুন"
   downloadWorldError: "ওয়ার্ল্ড ডাউনলোড লিঙ্ক তৈরি করতে ব্যর্থ হয়েছে।"
-  downloadWorldRateLimited: "খুব বেশি ওয়ার্ল্ড ডাউনলোড অনুরোধ করা হয়েছে। অনুগ্রহ করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
+  downloadWorldRateLimited: "খুব বেশি ওয়ার্ল্ড ডাউনলোড অনুরোধ করা হয়েছে। অনুগ্রহ
+    করে কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"
   resetWorld: "ওয়ার্ল্ড রিসেট করুন"
   resetWorldConfirmTitle: "সার্ভার ওয়ার্ল্ড রিসেট করবেন?"
-  resetWorldConfirmBody: "এটি \"{name}\"-এর সংরক্ষিত ওয়ার্ল্ড স্ন্যাপশট মুছে ফেলবে। পরবর্তীবার চালু হলে একটি নতুন ওয়ার্ল্ড তৈরি হবে।"
+  resetWorldConfirmBody: "এটি \"{name}\"-এর সংরক্ষিত ওয়ার্ল্ড স্ন্যাপশট মুছে
+    ফেলবে। পরবর্তীবার চালু হলে একটি নতুন ওয়ার্ল্ড তৈরি হবে।"
   resetWorldConfirmAction: "ওয়ার্ল্ড রিসেট করুন"
   resetWorldError: "সার্ভার ওয়ার্ল্ড রিসেট করতে ব্যর্থ হয়েছে।"
   cancelServer: "সার্ভার বাতিল করুন"
@@ -3546,7 +3963,8 @@ dedicatedServer:
   cancelServerConfirmBody: "এটি স্থায়ীভাবে \"{name}\" বাতিল করবে এবং নিয়মিত বেস বিলিং বন্ধ করবে।"
   cancelServerConfirmAction: "সার্ভার বাতিল করুন"
   cancelServerError: "সার্ভার বাতিল করতে ব্যর্থ হয়েছে।"
-  skippedClientMods: "স্বয়ংক্রিয়ভাবে {count}টি শুধুমাত্র-ক্লায়েন্ট মড বাদ দেওয়া হয়েছে: {mods}"
+  skippedClientMods: "স্বয়ংক্রিয়ভাবে {count}টি শুধুমাত্র-ক্লায়েন্ট মড বাদ
+    দেওয়া হয়েছে: {mods}"
   moreActions: "আরও কাজ"
   progressStartingTitle: "ক্লাউড সার্ভার চালু হচ্ছে"
   progressStoppingTitle: "বন্ধ করে ওয়ার্ল্ড আর্কাইভ করা হচ্ছে"
@@ -3592,12 +4010,15 @@ dedicatedServer:
   localInstanceLabel: "লোকাল ইনস্ট্যান্স"
   notDeployedYet: "এখনো ডিপ্লয় করা হয়নি"
   localModsCount: "{count}টি সক্রিয় মড"
-  deployBeforeStartHint: "ক্লাউডের মড আপনার ক্লায়েন্টের সাথে মিলতে শুরু করার আগে এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন।"
-  runtimeMismatchHint: "ক্লাউড রানটাইম ({cloud}) লোকাল ইনস্ট্যান্স ({local}) থেকে ভিন্ন। সিঙ্ক করতে পুনরায় ডিপ্লয় করুন।"
+  deployBeforeStartHint: "ক্লাউডের মড আপনার ক্লায়েন্টের সাথে মিলতে শুরু করার আগে
+    এই ইনস্ট্যান্সের মডপ্যাক ডিপ্লয় করুন।"
+  runtimeMismatchHint: "ক্লাউড রানটাইম ({cloud}) লোকাল ইনস্ট্যান্স ({local}) থেকে
+    ভিন্ন। সিঙ্ক করতে পুনরায় ডিপ্লয় করুন।"
   syncStopFirstHint: "মডপ্যাকের পরিবর্তন পুনরায় ডিপ্লয় করার আগে সার্ভার বন্ধ করুন।"
   worldArchiveTitle: "ক্লাউড ওয়ার্ল্ড আর্কাইভ"
   settingsSaved: "সার্ভার সেটিংস সংরক্ষিত হয়েছে।"
-  valuePropAiTroubleshooting: "মাসে {count}টি ফ্রি AI সমস্যা সমাধান · প্রতি সমস্যায় সীমাহীন বার্তা · অতিরিক্ত ব্যালেন্স থেকে কাটা হবে"
+  valuePropAiTroubleshooting: "মাসে {count}টি ফ্রি AI সমস্যা সমাধান · প্রতি
+    সমস্যায় সীমাহীন বার্তা · অতিরিক্ত ব্যালেন্স থেকে কাটা হবে"
   quickDiagLabel: "দ্রুত AI ডায়াগনস্টিকস:"
   quickDiagStartFailed: "চালু হচ্ছে না"
   quickDiagCrash: "সার্ভার ক্র্যাশ"
@@ -3606,7 +4027,8 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
+    created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -3614,7 +4036,8 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit
+    so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -3628,14 +4051,19 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in
+    runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
+    generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in
+    {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world
+    straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
+    setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -3664,7 +4092,8 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to
+    archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -3682,9 +4111,12 @@ versionCompatibility:
   includeDisabled: "নিষ্ক্রিয় আইটেম অন্তর্ভুক্ত করুন"
   loaderAvailable: "{loader} {version} {minecraft} সমর্থন করে"
   loaderUnavailable: "{loader} এখনো {minecraft}-এর জন্য উপলব্ধ নয়"
-  packCaveat: "সামঞ্জস্যতা Modrinth / CurseForge-এ উল্লিখিত গেম সংস্করণের উপর ভিত্তি করে। মাইনর সংস্করণ ট্যাগ ছাড়া কিছু রিসোর্স প্যাক বা শেডার তবুও কাজ করতে পারে।"
+  packCaveat: "সামঞ্জস্যতা Modrinth / CurseForge-এ উল্লিখিত গেম সংস্করণের উপর
+    ভিত্তি করে। মাইনর সংস্করণ ট্যাগ ছাড়া কিছু রিসোর্স প্যাক বা শেডার তবুও কাজ
+    করতে পারে।"
   empty: "এই ফিল্টারে কোনো আইটেম মেলেনি।"
-  hint: "একটি লক্ষ্য Minecraft সংস্করণ নির্বাচন করুন এবং সামঞ্জস্যতা দেখতে যাচাই করুন-এ ক্লিক করুন।"
+  hint: "একটি লক্ষ্য Minecraft সংস্করণ নির্বাচন করুন এবং সামঞ্জস্যতা দেখতে যাচাই
+    করুন-এ ক্লিক করুন।"
   applyVersion: "সংস্করণ সেটিংসে প্রয়োগ করুন"
   status:
     all: "সব"

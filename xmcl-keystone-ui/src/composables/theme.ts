@@ -2,7 +2,7 @@ import { clearLegacyThemeStorage, loadV1Theme } from '@/util/theme.v0'
 import { areColorsEqual, parseColorString, rgbToHex } from '@/util/colors'
 import { deserialize, deserialize as deserializeV0, serialize } from '@/util/theme.v1'
 import { usePreferredDark, useStyleTag } from '@vueuse/core'
-import { InstanceThemeServiceKey, MediaData, StoredTheme, ThemeService, ThemeServiceKey } from '@xmcl/runtime-api'
+import { CommunityTheme, InstanceThemeServiceKey, MediaData, StoredTheme, ThemeService, ThemeServiceKey } from '@xmcl/runtime-api'
 import { useDebounceFn } from '@vueuse/core'
 import { InjectionKey, Ref, computed } from 'vue'
 import { useTheme as useVuetifyTheme } from 'vuetify'
@@ -922,7 +922,10 @@ export function useTheme(
     loadThemeFromStore,
     getStoredThemes,
     deleteStoredTheme,
-  }: Pick<ThemeService, 'getCurrentTheme' | 'setCurrentTheme' | 'saveThemeToStore' | 'loadThemeFromStore' | 'getStoredThemes' | 'deleteStoredTheme'> = useService(ThemeServiceKey),
+    getCommunityThemes,
+    getCommunityThemeDownloads,
+    installCommunityTheme,
+  }: Pick<ThemeService, 'getCurrentTheme' | 'setCurrentTheme' | 'saveThemeToStore' | 'loadThemeFromStore' | 'getStoredThemes' | 'deleteStoredTheme'> & Partial<Pick<ThemeService, 'getCommunityThemes' | 'getCommunityThemeDownloads' | 'installCommunityTheme'>> = useService(ThemeServiceKey),
 ) {
   const framework = useVuetifyTheme()
   const currentTheme = ref<UIThemeDataV1>(getDefaultTheme())
@@ -1009,6 +1012,19 @@ export function useTheme(
 
   async function deleteFromStore(name: string) {
     await deleteStoredTheme(name)
+    await refreshStoredThemes()
+  }
+
+  async function installFromCommunity(theme: CommunityTheme) {
+    if (!installCommunityTheme) return
+    const themeData = await installCommunityTheme(theme)
+    if (themeData) {
+      const parsed = deserializeV0(themeData)
+      if (parsed) {
+        normalizeThemeColors(parsed)
+        currentTheme.value = parsed
+      }
+    }
     await refreshStoredThemes()
   }
 
@@ -1281,6 +1297,9 @@ export function useTheme(
     loadFromStore,
     deleteFromStore,
     refreshStoredThemes,
+    getCommunityThemes: () => getCommunityThemes ? getCommunityThemes() : Promise.resolve([]),
+    getCommunityThemeDownloads: (ids: string[]) => getCommunityThemeDownloads ? getCommunityThemeDownloads(ids) : Promise.resolve({}),
+    installFromCommunity,
     serialize,
   }
 }

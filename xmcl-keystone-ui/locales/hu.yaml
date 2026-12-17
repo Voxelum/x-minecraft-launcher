@@ -3,7 +3,8 @@ AppAddInstanceDialog:
   createTitle: Játék létrehozása
   serverTitle: Add meg a kiszolgáló címét
 AppShareInstanceDialog:
-  editScopeDescription: Válaszd ki azokat a fájlokat, amelyeket a társak letölthetnek, miután felfedezték ezt a LAN-on futó játékot.
+  editScopeDescription: Válaszd ki azokat a fájlokat, amelyeket a társak
+    letölthetnek, miután felfedezték ezt a LAN-on futó játékot.
   editScopeTitle: Megosztási kör szerkesztése
   instanceToShare: Futó játék
   alterDownloadDescription: |-
@@ -11,7 +12,8 @@ AppShareInstanceDialog:
     Létrehozhat egy új példányt a partner konfigurációjából is.
     Példány létrehozásához kattintson az alábbi gombra.
   baseInfo: Alapvető beállítások
-  description: Miután megosztottad a profilt, más helyről is letöltheted ezeket a fájlokat az alábbi módon a számítógépeden keresztül.
+  description: Miután megosztottad a profilt, más helyről is letöltheted ezeket a
+    fájlokat az alábbi módon a számítógépeden keresztül.
   downloadDescription: |-
     Kérjük, ellenőrizze a társától kapott fájlokat.
     Válassza ki a letölteni kívánt fájlt.
@@ -48,7 +50,9 @@ askAICrash:
     Hagyja, hogy az AI segítsen megérteni a játék összeomlását!
     Kövesse az alábbi utasításokat, hogy megkérdezze az AI -t a játék összeomlásáról!
   selectPlatform: Nyisson meg egy AI platformot, és illessze be az éppen lemásolt promptot.
-  agentNotConfigured: Adj hozzá egy MI-szolgáltatót és API-kulcsot a Beállításokban, hogy a beépített asszisztens elemezhesse és megoldhassa a problémát.
+  agentNotConfigured: Adj hozzá egy MI-szolgáltatót és API-kulcsot a
+    Beállításokban, hogy a beépített asszisztens elemezhesse és megoldhassa a
+    problémát.
   askAgent: Diagnosztizálás a beépített MI-asszisztenssel
   orExternal: vagy használj külső MI-t
   setupAgent: MI-asszisztens beállítása
@@ -56,7 +60,8 @@ authProfileAddedNotification: Belépési profil {name} hozzáadva
 bedrock:
   installBedrockVersion: Downloading Bedrock {version}
   versionsTitle: Version manager
-  versionsHint: Download multiple Bedrock versions from Microsoft's servers and switch between them. Windows can register only one version at a time.
+  versionsHint: Download multiple Bedrock versions from Microsoft's servers and
+    switch between them. Windows can register only one version at a time.
   versionsError: Failed to load the version list. Check your network and try again.
   channel: Channel
   channelRelease: Release
@@ -72,16 +77,20 @@ bedrock:
   downloadFailed: Failed to download Bedrock {version}
   launchFailed: Failed to launch this Bedrock version
   removeFailed: Failed to remove Bedrock {version}
-  description: A Minecraft Bedrock Edition a Microsoft Store-on keresztül telepíthető és indítható. Microsoft-fiókoddal rendelkezned kell Bedrock licenccel.
+  description: A Minecraft Bedrock Edition a Microsoft Store-on keresztül
+    telepíthető és indítható. Microsoft-fiókoddal rendelkezned kell Bedrock
+    licenccel.
   install: Beszerzés a Microsoft Store-ból
   installFailed: Nem sikerült megnyitni a Microsoft Store-t
   installed: 'Telepítve: {version}'
   launchHint: Használd az Indítás gombot a Bedrock Edition megnyitásához.
-  licenseRequired: Jelentkezz be egy Minecrafttal rendelkező Microsoft-fiókkal a Bedrock telepítéséhez és futtatásához.
+  licenseRequired: Jelentkezz be egy Minecrafttal rendelkező Microsoft-fiókkal a
+    Bedrock telepítéséhez és futtatásához.
   refresh: Frissítés
 backup:
   title: Biztonsági mentés és visszaállítás
-  description: Beállítások, gyűjtemények, témák és játékpéldányok biztonsági mentése és visszaállítása
+  description: Beállítások, gyűjtemények, témák és játékpéldányok biztonsági
+    mentése és visszaállítása
   launcherData: Indító adatai
   includeSettingsTitle: Indító beállításai
   includeSettingsHint: Általános beállítások, nyelv, fejlesztői mód és megjelenés
@@ -102,7 +111,8 @@ backup:
   modsListOnly: Csak modlista (könnyített)
   modsNone: Modok kihagyása
   noInstancesFound: Nem található példány az indítóban.
-  excludeLibrariesNotice: Az alapvető könyvtárak, Minecraft-elemek és ideiglenes gyorsítótárak automatikusan kimaradnak a tömörség érdekében.
+  excludeLibrariesNotice: Az alapvető könyvtárak, Minecraft-elemek és ideiglenes
+    gyorsítótárak automatikusan kimaradnak a tömörség érdekében.
   create: Mentés létrehozása
   createTitle: XMCL biztonsági mentés létrehozása
   saveDialogTitle: XMCL biztonsági mentés mentése
@@ -164,18 +174,23 @@ backup:
   conflictSkip: Már létező példányok kihagyása
   restoreError: Nem sikerült visszaállítani a biztonsági mentést
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check
+    the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Biztonsági mentés létrehozása
-  createBackupDescription: Mentse el az indító beállításait, gyűjteményeit, témáit és példányait egyetlen hordozható fájlba.
+  createBackupDescription: Mentse el az indító beállításait, gyűjteményeit, témáit
+    és példányait egyetlen hordozható fájlba.
   restoreBackupTitle: Biztonsági mentés visszaállítása
-  restoreBackupDescription: Állítsa vissza a beállításokat, témákat, gyűjteményeket vagy példányokat egy korábbi mentésből.
+  restoreBackupDescription: Állítsa vissza a beállításokat, témákat,
+    gyűjteményeket vagy példányokat egy korábbi mentésből.
   portableArchiveNoticeTitle: Hordozható egyfájlos mentések
-  portableArchiveNoticeDescription: A mentések egyetlen .xmclbackup fájlként kerülnek mentésre, így könnyen másolhatók USB-re vagy felhőbe.
+  portableArchiveNoticeDescription: A mentések egyetlen .xmclbackup fájlként
+    kerülnek mentésre, így könnyen másolhatók USB-re vagy felhőbe.
   autoBackupTitle: Háttérbeli automatikus mentés
-  autoBackupDescription: Egy vagy több kiválasztott példány automatikus biztonsági mentése a háttérben ütemezés szerint
+  autoBackupDescription: Egy vagy több kiválasztott példány automatikus biztonsági
+    mentése a háttérben ütemezés szerint
   autoBackupStatusRunning: Mentés folyamatban...
   autoBackupStatusEnabled: Aktív
   autoBackupStatusDisabled: Kikapcsolva
@@ -298,11 +313,13 @@ curseforgeCategory:
 dataMigration:
   apply: Migrálás indítása
   placeholder: Kérlek kattints ide a könyvtár kiválasztásához
-  setRootCause: Elveszíted az adataidat (világok, erőforráscsomagok, modok), ha bezárod a launchert a migrálás során!
+  setRootCause: Elveszíted az adataidat (világok, erőforráscsomagok, modok), ha
+    bezárod a launchert a migrálás során!
   setRootDescription: Ez megváltoztatja a launcher tárolási helyét.
   setRootTitle: Tárolási hely módosítása
   unknownError: Ismeretlen hiba! Kérlek próbáld újra, vagy lépj kapcsolatba a fejlesztővel!
-  waitReload: Adatok migrálása... Kérlek, ne zárd be a launchert, különben elveszíted az adataidat.
+  waitReload: Adatok migrálása... Kérlek, ne zárd be a launchert, különben
+    elveszíted az adataidat.
 delete:
   name: Törlöd {name}
   'no': Nem
@@ -342,12 +359,14 @@ diagnosis:
     name: Nem található a Java a Minecraft indításához!
   missingLibraries:
     message: A Launcher telepíti neked a könyvtárakat
-    name: Hiányzó {name} könyvtár | Hiányzó {name} könyvtár | Hiányzó {count} könyvtár | Hiányzó {count} Könyvtár
+    name: Hiányzó {name} könyvtár | Hiányzó {name} könyvtár | Hiányzó {count}
+      könyvtár | Hiányzó {count} Könyvtár
   missingVersion:
     message: Kattints erre a verzióra a telepítéshez
     name: A {version} verzió nincs telepítve!
   unresolvedFiles:
-    description: '{count} fájlt nem sikerült feloldani a telepítés során | {count} fájlt nem sikerült feloldani a telepítés során'
+    description: '{count} fájlt nem sikerült feloldani a telepítés során | {count}
+      fájlt nem sikerült feloldani a telepítés során'
     title: Feloldatlan fájlok
   unzipFileNotFound:
     description: Nem található {file}
@@ -374,19 +393,25 @@ env:
     fit: Válassza az Illesztés lehetőséget
     none: Válassza a Nincs lehetőséget
 errors:
-  BadForgeInstallerJarError: Nem tudja elemezni a forge telepítő jar fájlt. Lehet, hogy a forge új kiterjesztéssel rendelkezik? Lépj kapcsolatba a fejlesztőkkel, ha ez a probléma továbbra is fennáll.
+  BadForgeInstallerJarError: Nem tudja elemezni a forge telepítő jar fájlt. Lehet,
+    hogy a forge új kiterjesztéssel rendelkezik? Lépj kapcsolatba a
+    fejlesztőkkel, ha ez a probléma továbbra is fennáll.
   BadInstanceType: 'Nem érvényes példány: {type}'
   BodyTimeoutError: HTTP test időtúllépés
   ChecksumNotMatchError: Az ellenőrző összeg nem egyezik! Várható {expect}. Tényleges {actual}.
   ConnectTimeoutError: A szerverhez való kapcsolódás időtúllépése.
   DNSNotFoundError: DNS keresési hiba
-  DatabaseNotOpened: Az adatbázis nincs megnyitva! Az Launcher nem működik megfelelően! Kérlek, válassz egy olyan adatkönyvtárat, amelyhez az Launcher hozzáférhet. Megpróbálhatod visszaállítani az adatgyökeret a beállítások oldalon.
+  DatabaseNotOpened: Az adatbázis nincs megnyitva! Az Launcher nem működik
+    megfelelően! Kérlek, válassz egy olyan adatkönyvtárat, amelyhez az Launcher
+    hozzáférhet. Megpróbálhatod visszaállítani az adatgyökeret a beállítások
+    oldalon.
   DiskIsFull: |-
     A lemezed tele van!
     Nem írhat semmit a lemezre!
     Lehet, hogy minden funkció nem funkcionális!
   DownloadAggregateError: A fájl letöltése sikertelen.
-  DownloadFileSystemError: Hiba a letöltési fájl elérési útvonalának megadásakor. Kérlek, győződj meg róla, hogy az Launchernej van írási jogosultsága.
+  DownloadFileSystemError: Hiba a letöltési fájl elérési útvonalának megadásakor.
+    Kérlek, győződj meg róla, hogy az Launchernej van írási jogosultsága.
   HeadersTimeoutError: HTTP Fejléc időtúllépés
   NotFoundError: 404 Nem található
   SocketError: Kiszolgálói foglalathiba
@@ -394,27 +419,37 @@ errors:
   bedrockNotInstalled: A Minecraft Bedrock Edition nincs telepítve.
   bedrockLaunchFailed: Nem sikerült elindítani a Minecraft Bedrock Editiont.
   bedrockInstallFailed: Nem sikerült elindítani a Minecraft Bedrock Edition telepítését.
-  CorruptedResourceMetadata: Sérült metaadatokat észleltünk és töröltünk {count} erőforrásnál. A fájlok továbbra is működnek, de a Modrinth/CurseForge hozzárendelés elveszett, és automatikusan újra fel lesz ismerve.
+  CorruptedResourceMetadata: Sérült metaadatokat észleltünk és töröltünk {count}
+    erőforrásnál. A fájlok továbbra is működnek, de a Modrinth/CurseForge
+    hozzárendelés elveszett, és automatikusan újra fel lesz ismerve.
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Nem sikerült telepíteni a Minecraft fájlokat
   InstallNetworkError:
-    body: Hálózati hiba szakította meg a telepítést. Ellenőrizd az internetkapcsolatot vagy a proxyt, majd próbáld újra.
+    body: Hálózati hiba szakította meg a telepítést. Ellenőrizd az
+      internetkapcsolatot vagy a proxyt, majd próbáld újra.
     title: Nem sikerült letölteni a Minecraft fájlokat
   InstallPermissionDenied:
-    body: A víruskereső vagy a mappa jogosultságai blokkolták a telepítést. Add hozzá az indítót a víruskereső kivételeihez, vagy válassz másik mappát a beállításokban.
+    body: A víruskereső vagy a mappa jogosultságai blokkolták a telepítést. Add
+      hozzá az indítót a víruskereső kivételeihez, vagy válassz másik mappát a
+      beállításokban.
     title: Nincs írási jogosultság az indító könyvtárához
-  bedrockDownloadUrlUnavailable: Ez a Bedrock verzió nem érhető el a jelenlegi Microsoft-fiókkal. A béta és preview verziókhoz be kell lépni a Minecraft béta programba.
+  bedrockDownloadUrlUnavailable: Ez a Bedrock verzió nem érhető el a jelenlegi
+    Microsoft-fiókkal. A béta és preview verziókhoz be kell lépni a Minecraft
+    béta programba.
   bedrockDeveloperModeRequired: Windows Fejlesztői mód szükséges a Bedrock verzió regisztrálásához.
   bedrockRegisterFailed: Nem sikerült regisztrálni ezt a Bedrock verziót a Windowsban.
   bedrockVersionNotFound: Ez a Bedrock verzió nincs helyileg telepítve.
   InstallBackendUnresponsive:
-    body: Az indító háttérfolyamata nem válaszol, ezért a telepítés megszakadt. Kérjük, zárd be teljesen és indítsd újra az alkalmazást.
+    body: Az indító háttérfolyamata nem válaszol, ezért a telepítés megszakadt.
+      Kérjük, zárd be teljesen és indítsd újra az alkalmazást.
     title: Az indító nem válaszol
 eula:
   body: A jelölőnégyzet bejelölésével jelzi, hogy beleegyezik a Minecraft {eula}-be.
 exception:
-  http: A {url} HTTP-kérés sikertelen. Állapotkód {statusCode}. {code}. Kérlek, próbáld meg újra, vagy ellenőrizd a hálózatodat. Ha ez a hiba továbbra is fennáll, kérlek küldj jelentést a fejlesztői csapatnak.
+  http: A {url} HTTP-kérés sikertelen. Állapotkód {statusCode}. {code}. Kérlek,
+    próbáld meg újra, vagy ellenőrizd a hálózatodat. Ha ez a hiba továbbra is
+    fennáll, kérlek küldj jelentést a fejlesztői csapatnak.
 extensions:
   mrpack: Modrinth modcsomag
   zip: Zip Fájl
@@ -470,12 +505,15 @@ feedback:
   github: Github problémák
   githubDescription: Nyiss egy Github problémát, hogy elmondd a gondolatodat
   githubOpenIssue: Github
-  hint: Kattints a gombra a jelentés létrehozásához és a fejlesztői csapat eléréséhez. A jelentés tartalmazza az eszközadatokat, beleértve az operációs rendszer típusát, verzióját, felhasználónevedet stb.
+  hint: Kattints a gombra a jelentés létrehozásához és a fejlesztői csapat
+    eléréséhez. A jelentés tartalmazza az eszközadatokat, beleértve az operációs
+    rendszer típusát, verzióját, felhasználónevedet stb.
   kook: Kook
   kookDescription: Kook egy alternatív app a Discordra Kínai felhasználóknak
   name: Visszajelzés
   qq: QQ Csoport
-  qqDescription: 'Lépj be a visszajelző QQ-csoportba, és beszélgess közvetlenül a készítőkkel. Csoport száma: {number}'
+  qqDescription: 'Lépj be a visszajelző QQ-csoportba, és beszélgess közvetlenül a
+    készítőkkel. Csoport száma: {number}'
   qqEnterGroup: Csatlakozás
   reddit: Reddit
   redditDescription: Csatlakozz az r/XMCL Reddit közösséghez
@@ -505,11 +543,15 @@ importModpack:
   invalidUrl: Adj meg egy érvényes URL-t (http:// vagy https://)
   selectVersion: Modcsomagverzió kiválasztása
   selectVersionDescription: 'Válaszd ki a(z) {name} telepítendő verzióját:'
-  pmcProtected: A Planet Minecraftot a Cloudflare védi. Másold ki az oldalról a közvetlen letöltési vagy tükörhivatkozást.
+  pmcProtected: A Planet Minecraftot a Cloudflare védi. Másold ki az oldalról a
+    közvetlen letöltési vagy tükörhivatkozást.
   netdiskTitle: Letöltés felhőtárhelyről
-  netdiskDescription: Ez a modcsomagverzió külső felhőtárhelyen található. Kattints alább a letöltési oldal böngészőben való megnyitásához, majd húzd a letöltött .zip vagy .mrpack fájlt az XMCL-be.
+  netdiskDescription: Ez a modcsomagverzió külső felhőtárhelyen található.
+    Kattints alább a letöltési oldal böngészőben való megnyitásához, majd húzd a
+    letöltött .zip vagy .mrpack fájlt az XMCL-be.
   openNetdisk: Felhőtárhely megnyitása
-  netdiskOpened: A felhőtárhely hivatkozása megnyílt a böngészőben, és a vágólapra lett másolva.
+  netdiskOpened: A felhőtárhely hivatkozása megnyílt a böngészőben, és a vágólapra
+    lett másolva.
   noReleasesFound: Nem található .mrpack vagy .zip modcsomagkiadás ebben a tárolóban.
   name: Modpack importálása
 installAssets:
@@ -556,11 +598,13 @@ instance:
   deleteFailed: Nem sikerült törölni a példányt
   deleteFailedPermission: Más program foglalta el a fájlt
   deleteFile: Példányfájlok törlése
-  deleteHint: A példányadatok örökre lekerülnek a lemezről. Biztos vagy benne, hogy ezt akarod csinálni?
+  deleteHint: A példányadatok örökre lekerülnek a lemezről. Biztos vagy benne,
+    hogy ezt akarod csinálni?
   duplicate: Duplikált játék
   duplicatedName: Duplikált név
   fileApi: A szinkronizáló fájlkiszolgáló API url címe
-  fileApiHint: Az url a példányfájlok szinkronizálásához egy távoli konfigurációs kiszolgálóról.
+  fileApiHint: Az url a példányfájlok szinkronizálásához egy távoli konfigurációs
+    kiszolgálóról.
   fullscreen: Teljes képernyő
   height: Magasság
   hideCard: Kártya elrejtése
@@ -596,9 +640,11 @@ instance:
   showInstance: Játék mappa megjelenítése
   updates: Frissítések
   useSharedOptions: Használja a megosztott játékbeállításokat
-  useSharedOptionsDesc: Ezzel összekapcsolja az options.txt fájlt egy több példányban megosztott fájllal
+  useSharedOptionsDesc: Ezzel összekapcsolja az options.txt fájlt egy több
+    példányban megosztott fájllal
   useSharedServersList: Használja a megosztott szerverek listáját
-  useSharedServersListDesc: Ez összekapcsolja a servers.da fájlt egy megosztott fájllal a példányok között
+  useSharedServersListDesc: Ez összekapcsolja a servers.da fájlt egy megosztott
+    fájllal a példányok között
   vmOptions: JVM Beállítások
   vmOptionsHint: Extra argumentumok átadása a JVM-nek
   vmVar: Környezeti változók
@@ -608,8 +654,10 @@ instance:
   envVarValue: Érték
   envVarKeyPlaceholder: MY_VAR
   envVarValuePlaceholder: érték
-  fileApiPlaceholder: Add meg itt a távoli szinkronizáció URL-jét, ha meg szeretnéd tartani az erőforrás-szinkronizálást
-  deleteHintBedrock: A Minecraft Bedrock Edition és annak minden adata véglegesen törlődik a számítógépről. Biztos vagy benne?
+  fileApiPlaceholder: Add meg itt a távoli szinkronizáció URL-jét, ha meg
+    szeretnéd tartani az erőforrás-szinkronizálást
+  deleteHintBedrock: A Minecraft Bedrock Edition és annak minden adata véglegesen
+    törlődik a számítógépről. Biztos vagy benne?
   monitor: Teljes képernyős monitor
   monitorDefault: Alapértelmezett (fő monitor)
   monitorNumber: '{number}. monitor'
@@ -627,14 +675,17 @@ instanceAutoGroup:
   title: 'Automatikus mappákba rendezés'
   subtitle: 'Válassza ki a példányok elrendezését az oldalsávon és az «Enyém» nézetben'
   autoRouteTitle: 'Új példányok automatikus rendezése létrehozáskor / letöltéskor'
-  autoRouteDescription: 'Az újonnan importált vagy letöltött modcsomagok automatikusan a megfelelő mappába kerülnek.'
+  autoRouteDescription: 'Az újonnan importált vagy letöltött modcsomagok
+    automatikusan a megfelelő mappába kerülnek.'
   strategySection: 'Csoportosítási stratégia'
   byModloader: 'Modbetöltő szerint'
-  byModloaderDescription: 'Példányok csoportosítása Forge, Fabric, NeoForge, Quilt, Vanilla és Bedrock szerint.'
+  byModloaderDescription: 'Példányok csoportosítása Forge, Fabric, NeoForge,
+    Quilt, Vanilla és Bedrock szerint.'
   byVersion: 'Minecraft verzió szerint'
   byVersionDescription: 'Példányok csoportosítása kiadási generáció szerint, a legújabbakkal elöl.'
   bySource: 'Platform és forrás szerint'
-  bySourceDescription: 'Példányok csoportosítása Modrinth, CurseForge, FTB, Szerverek vagy Egyéni szerint.'
+  bySourceDescription: 'Példányok csoportosítása Modrinth, CurseForge, FTB,
+    Szerverek vagy Egyéni szerint.'
   active: 'Aktív'
   ungroupAll: 'Összes szétbontása'
   sortAllNow: 'Összes rendezése most'
@@ -659,17 +710,22 @@ instanceInstallSkip:
     Ha megerősíti, hogy az aktuális fájlok érvényesek, kihagyhatja az érvényesítési ellenőrzést.
 instanceSetting:
   disableAuthlibInjector: Az authlib injektor kikapcsolása
-  disableAuthlibInjectorDescription: Ha harmadik féltől származó kinézet rendszert használsz. Az authlib injector segíthet a skin megjelenítésében a játékban.
+  disableAuthlibInjectorDescription: Ha harmadik féltől származó kinézet rendszert
+    használsz. Az authlib injector segíthet a skin megjelenítésében a játékban.
   disableElyByAuthlib: Az ely.by authlib cseréjének kikapcsolása
-  disableElyByAuthlibDescription: Az Ely.by rendelkezik egy egyedi authlib cserével a kinézet univerzális megjelenítéséhez bármilyen szerveren.
+  disableElyByAuthlibDescription: Az Ely.by rendelkezik egy egyedi authlib
+    cserével a kinézet univerzális megjelenítéséhez bármilyen szerveren.
   fastLaunch: Gyors indítás
-  fastLaunchHint: Figyelmen kívül hagyja a felhasználói státuszt és a létező, nem javított problémákat
+  fastLaunchHint: Figyelmen kívül hagyja a felhasználói státuszt és a létező, nem
+    javított problémákat
   hideLauncher: A Launcher elrejtése indítás után
   icon: Kép kiválasztása
   showLog: Minecraft napló megnézése
-  showLogHint: Felugrik egy ablak a Minecraft naplójának streamelésére a játék elindulása után.
+  showLogHint: Felugrik egy ablak a Minecraft naplójának streamelésére a játék
+    elindulása után.
   syncGameLanguage: Játék nyelvének szinkronizálása
-  syncGameLanguageDescription: Indításkor automatikusan szinkronizálja a Minecraft nyelvét az indító nyelvével
+  syncGameLanguageDescription: Indításkor automatikusan szinkronizálja a Minecraft
+    nyelvét az indító nyelvével
 instanceTemplate:
   ftb: Ez egy FTB modcsomag
   preview: Modcsomag előznézet
@@ -700,7 +756,8 @@ instances:
     Importálja a meglévő Modrinth példányt.
     Ki kell választania a Modrinth gyökér adatmappát.
   addVanilla: Létrehozás vanilla-szerű Minecraftból
-  addVanillaDescription: Importálás a közös .minecraft mappából. Ez duplikálja az eredeti játékprofilt az XMCL-be.
+  addVanillaDescription: Importálás a közös .minecraft mappából. Ez duplikálja az
+    eredeti játékprofilt az XMCL-be.
   fix: Javítás
   folder: Mappa
   folderSetting: Mappa beállításai
@@ -709,10 +766,16 @@ instances:
   edition: Kiadás
   editionJava: Java kiadás
   editionBedrock: Bedrock kiadás
-  editionBedrockHint: A Bedrock kiadás a Microsoft Store alkalmazáson keresztül indul. Rendelkezned kell Bedrock licenccel. A modok, erőforráscsomagok és egyéb, csak Java alatt elérhető funkciók nem használhatók.
+  editionBedrockHint: A Bedrock kiadás a Microsoft Store alkalmazáson keresztül
+    indul. Rendelkezned kell Bedrock licenccel. A modok, erőforráscsomagok és
+    egyéb, csak Java alatt elérhető funkciók nem használhatók.
   editionBedrockWindowsOnly: A Bedrock kiadás csak a Windows-változatban támogatott.
   linkSharedFolders: Mappák megosztása példányok között
-  linkSharedFoldersHint: Hozza létre ezeket a mappákat az indító megosztott mappáira mutató hivatkozásként, hogy ez a példány megossza a tartalmukat az összes többi összekapcsolt példánnyal. Ez nem másolás — az egyik példányban végzett módosítások az összesben megjelennek. A be nem jelölt mappák a példány számára priváttak maradnak.
+  linkSharedFoldersHint: Hozza létre ezeket a mappákat az indító megosztott
+    mappáira mutató hivatkozásként, hogy ez a példány megossza a tartalmukat az
+    összes többi összekapcsolt példánnyal. Ez nem másolás — az egyik példányban
+    végzett módosítások az összesben megjelennek. A be nem jelölt mappák a
+    példány számára priváttak maradnak.
   linkFailed: Nem sikerült a(z) {folder} mappát a megosztott mappához kapcsolni
   addPrismDescription: Meglévő PrismLauncher-példány importálása.
   instanceCount: '{count} példány'
@@ -740,7 +803,8 @@ java:
   refresh: Helyi Java frissítése
   systemMemory: 'Rendszermentes memória: {free} / {total}'
   allocation: Lefoglalva
-  autoHint: A minimum a telepített modok számával nő; a maximum a rendelkezésre álló rendszermemóriát használja.
+  autoHint: A minimum a telepített modok számával nő; a maximum a rendelkezésre
+    álló rendszermemóriát használja.
   change: Módosítás
   locationHint: Nincs Java kiválasztva — a rendszer alapértelmezettjét használja
   openFolder: Java mappa megnyitása
@@ -757,7 +821,8 @@ labyMod:
   empty: A LabyMod nem támogatja a jelenlegi Minecraftot
 unauthenticatedWarning:
   title: Nincs bejelentkezve
-  description: Egyik fiókba sem vagy bejelentkezve. A játék demó módban indul. A teljes funkcionalitáshoz jelentkezz be.
+  description: Egyik fiókba sem vagy bejelentkezve. A játék demó módban indul. A
+    teljes funkcionalitáshoz jelentkezz be.
   cancel: Mégse
   login: Bejelentkezés
   playAnyway: Indítás mindenképp
@@ -779,46 +844,68 @@ launchBlocked:
     description: Néhány hiba miatt az indítás sikertelen volt.
     title: Sikertelen indítás
   launchInvalidJavaPath:
-    description: A kiválasztott java hiányzik vagy érvénytelen. Kérlek, válassz egy újat. <span class="highlight"> {javaPath} </span>
+    description: A kiválasztott java hiányzik vagy érvénytelen. Kérlek, válassz egy
+      újat. <span class="highlight"> {javaPath} </span>
     title: Érvénytelen Java elérési útvonal
   launchJavaNoPermission:
-    description: A Launchernek nincs jogosultsága a java indításához<span class="highlight"> {javaPath} </span>. vagy módosítsd az engedélyt a java fájl vagy növeld a Launcher engedélyeit.
+    description: A Launchernek nincs jogosultsága a java indításához<span
+      class="highlight"> {javaPath} </span>. vagy módosítsd az engedélyt a java
+      fájl vagy növeld a Launcher engedélyeit.
     title: Nincs engedély az indításhoz
   launchNoProperJava:
-    description: A játék indításához nem lehet megfelelő java-t kiválasztani. ({javaPath} ez érvénytelen?)
+    description: A játék indításához nem lehet megfelelő java-t kiválasztani.
+      ({javaPath} ez érvénytelen?)
     title: Nem található megfelelő java
   launchNoVersionInstalled:
-    description: Nem lehet feloldani a verziót <span class="highlight">{version}</span> az indításhoz.
+    description: Nem lehet feloldani a verziót <span
+      class="highlight">{version}</span> az indításhoz.
     title: Nincs kiválasztott verzió
   launchSpawnProcessFailed:
-    description: Kérlek ellenőrizd a java-t, vagy adj több engedélyt az Launchernek, és próbáld újra. Ha ez még mindig nem működik, kérlek, vedd fel a kapcsolatot a fejlesztőkkel.
+    description: Kérlek ellenőrizd a java-t, vagy adj több engedélyt az Launchernek,
+      és próbáld újra. Ha ez még mindig nem működik, kérlek, vedd fel a
+      kapcsolatot a fejlesztőkkel.
     title: A játékfolyamat nem indul el
-  unexpectedText: Ez váratlanul ért. A probléma enyhítése érdekében újraindíthatod a Launchert. Kérlek, vedd fel a kapcsolatot a készítővel, ha ez a probléma ismét előfordul.
+  unexpectedText: Ez váratlanul ért. A probléma enyhítése érdekében újraindíthatod
+    a Launchert. Kérlek, vedd fel a kapcsolatot a készítővel, ha ez a probléma
+    ismét előfordul.
   launchLinuxDisplayUnavailable:
-    environmentMissing: Az XMCL nem tudta lekérni az X11 képernyőinformációkat az asztali munkamenetedből. Indítsd újra az XMCL-t terminálból, vagy jelentkezz ki és újra be.
-    noGraphicalSession: Az XMCL nem grafikus asztali munkamenetben fut. Indítsd el a grafikus felületből a játék megnyitása előtt.
-    sandboxDenied: Az alkalmazás homokozója nem éri el az X11-et. Engedélyezd az X11 socket elérését a Flatpak beállításokban, majd indítsd újra az XMCL-t.
+    environmentMissing: Az XMCL nem tudta lekérni az X11 képernyőinformációkat az
+      asztali munkamenetedből. Indítsd újra az XMCL-t terminálból, vagy
+      jelentkezz ki és újra be.
+    noGraphicalSession: Az XMCL nem grafikus asztali munkamenetben fut. Indítsd el a
+      grafikus felületből a játék megnyitása előtt.
+    sandboxDenied: Az alkalmazás homokozója nem éri el az X11-et. Engedélyezd az X11
+      socket elérését a Flatpak beállításokban, majd indítsd újra az XMCL-t.
     title: X11 képernyő nem érhető el
-    xwaylandMissing: A Minecraftnak szüksége van az XWaylandre ebben a Wayland munkamenetben. Telepítsd a disztribúciód XWayland csomagját, majd jelentkezz be újra.
-    xwaylandNotRunning: Az XWayland telepítve van, de az X11 képernyőkiszolgáló nem fut. Engedélyezd az XWaylandet a kompozitor beállításaiban, majd jelentkezz be újra.
+    xwaylandMissing: A Minecraftnak szüksége van az XWaylandre ebben a Wayland
+      munkamenetben. Telepítsd a disztribúciód XWayland csomagját, majd
+      jelentkezz be újra.
+    xwaylandNotRunning: Az XWayland telepítve van, de az X11 képernyőkiszolgáló nem
+      fut. Engedélyezd az XWaylandet a kompozitor beállításaiban, majd
+      jelentkezz be újra.
 launchFailed:
   crash: A játék összeomlott!!
   description: Nincs jelentést az összeomlásról. Ez a hibanapló és a legutóbbi napló.
   elyByAuthlib:
-    description: Az Ely.by Authlib pótlást a Minecraft {version} verzióhoz használtuk, de ez a verzió esetleg nem teljesen kompatibilis.
-    suggestion: Az Ely.by Authlib pótlást letilthatod az instance beállításaiban, hogy elkerüld ezt a problémát.
+    description: Az Ely.by Authlib pótlást a Minecraft {version} verzióhoz
+      használtuk, de ez a verzió esetleg nem teljesen kompatibilis.
+    suggestion: Az Ely.by Authlib pótlást letilthatod az instance beállításaiban,
+      hogy elkerüld ezt a problémát.
     title: Ely.by Authlib kompatibilitási probléma
   failedToLaunch: Az indítás sikertelen volt
   latestLog: Legújabb napló
   title: A játék abnormális kóddal lépett ki
 launchPreExecuteCommandFailed:
-  description: 'A végrehajtás előtti parancs hiba miatt sikertelen volt: {error}. Kérjük, ellenőrizze a parancsot, és próbálja meg újra.'
+  description: 'A végrehajtás előtti parancs hiba miatt sikertelen volt: {error}.
+    Kérjük, ellenőrizze a parancsot, és próbálja meg újra.'
   title: A végrehajtás előtti parancs sikertelen
 launchStatus:
   assigningMemory: Memória kiosztása
   checkingJavaUpdate: Java-frissítések keresése
   confirmingJavaUpdate: Várakozás a Java-frissítés jóváhagyására
-  elyByWarning: Az Ely.by Authlib pótlás engedélyezve van. Néhány Minecraft verzió inkompatibilis lehet és összeomolhat. Ha problémák merülnek fel, tiltsd le az instance beállításaiban.
+  elyByWarning: Az Ely.by Authlib pótlás engedélyezve van. Néhány Minecraft verzió
+    inkompatibilis lehet és összeomolhat. Ha problémák merülnek fel, tiltsd le
+    az instance beállításaiban.
   exit: Kilépés?
   injectingAuthLib: Harmadik fél AuthLib beállítása
   launching: Indítás...
@@ -834,13 +921,16 @@ launcherUpdate:
   automaticUnavailable: Automatikus frissítés nem érhető el
   automaticNotImplemented: Az automatikus frissítés nincs megvalósítva ezen a platformon.
   automaticNotConfigured: Az automatikus frissítés nincs konfigurálva ehhez az indítóhoz.
-  manualCheckHint: A frissítések ellenőrzése elmaradt. Ellenőrizd a GitHub kiadásokat kompatibilis csomagért, és telepítsd kézzel.
-  manualCheckRequired: Ez a platform nem támogatja az automatikus frissítéskeresést vagy telepítést. Kérjük, látogass el a kiadások oldalára.
+  manualCheckHint: A frissítések ellenőrzése elmaradt. Ellenőrizd a GitHub
+    kiadásokat kompatibilis csomagért, és telepítsd kézzel.
+  manualCheckRequired: Ez a platform nem támogatja az automatikus
+    frissítéskeresést vagy telepítést. Kérjük, látogass el a kiadások oldalára.
 localVersion:
   auto: Automatikusan számolt
   empty: Nincs telepített verzió
   hint: Egy adott helyi verzió közvetlen indítása
-  reinstallDescription: Ha úgy gondolod, hogy ennek a verziónak a telepítése problémás, megpróbálhatod újratelepíteni.
+  reinstallDescription: Ha úgy gondolod, hogy ennek a verziónak a telepítése
+    problémás, megpróbálhatod újratelepíteni.
   reinstallTitle: Újratelepítés {version}
   title: Helyi verzió | Helyi verziók
 logLevel:
@@ -859,41 +949,70 @@ login:
   signupDescription: Új köztünk?
   userRelogin: A felhasználói hozzáférési token lejárt. Kérlek, jelentkezz be újra!
 loginError:
-  acquireMicrosoftTokenFailed: Nem sikerült megszerezni a Microsoft tokent. Ez hálózati probléma lehet. Kérlek, próbáld meg újra.
-  badNetworkOrServer: Kérlek, ellenőrizd a hálózati kapcsolatodat! Vagy lehet, hogy a hitelesítési szerver nem működik!
+  acquireMicrosoftTokenFailed: Nem sikerült megszerezni a Microsoft tokent. Ez
+    hálózati probléma lehet. Kérlek, próbáld meg újra.
+  badNetworkOrServer: Kérlek, ellenőrizd a hálózati kapcsolatodat! Vagy lehet,
+    hogy a hitelesítési szerver nem működik!
   checkOwnershipFailed: Nem tudtuk leellenőrizni a játék tulajdonjogát. Kérlek próbáld újra.
   connectionReset: Nem sikerül a bejelentkezés, mivel a szerver visszaállítja a kapcsolatot
   fetchMinecraftProfileFailed: 'Nem sikerült lekérni a Minecraft-profilt: {reason}'
   illegalEmail: Az e-mailnek érvényesnek kell lennie
   invalidCredentials: Érvénytelen hitelesítő adatok. Érvénytelen felhasználónév vagy jelszó.
-  loginMinecraftByXboxFailed: Nem sikerült a Minecraft tokent lekérni az Xboxtól. Kérlek ellenőrizd, hogy megvan-e a játék Xboxon és próbáld újra.
+  loginMinecraftByXboxFailed: Nem sikerült a Minecraft tokent lekérni az Xboxtól.
+    Kérlek ellenőrizd, hogy megvan-e a játék Xboxon és próbáld újra.
   loginXboxAgeRestricted: |-
     Nem jelentkezik be az Xbox -ba az életkorkibocsátás miatt.
     Kérjük, ellenőrizze, hogy a Microsoft -fiókhoz be van -e állítva, és az életkor 18 felett van.
-  loginXboxFailed: Nem sikerül bejelentkezni az Xboxra Microsoft tokennel. Kérlek, győződj meg róla, hogy az xbox-fiókodat összekapcsoltad a Microsoft-fiókoddal. Kérlek, próbáld meg újra.
+  loginXboxFailed: Nem sikerül bejelentkezni az Xboxra Microsoft tokennel. Kérlek,
+    győződj meg róla, hogy az xbox-fiókodat összekapcsoltad a
+    Microsoft-fiókoddal. Kérlek, próbáld meg újra.
   noProfileForNewUser: |-
     Nincs játékprofil!
     Ha Ön új Minecraft felhasználó, kérjük, jelentkezzen be legalább egyszer a Minecraft hivatalos indítójába.
-  requestFailed: A bejelentkezés sikertelen volt, a pontos okot nem tudjuk. Kérlek, próbáld meg újra.
+  requestFailed: A bejelentkezés sikertelen volt, a pontos okot nem tudjuk.
+    Kérlek, próbáld meg újra.
   requireEmail: E-mail szükséges
   requirePassword: Jelszó szükséges
   requireUsername: Felhasználónév szükséges
-  timeout: Bejelentkezési időtúllépés. Próbáld újra vagy ellenőrizd a hálózati kapcsolatot.
+  timeout: Bejelentkezési időtúllépés. Próbáld újra vagy ellenőrizd a hálózati
+    kapcsolatot.
   loginCanceled: A Microsoft bejelentkezés meg lett szakítva.
   cyrillicNotAllowed: Cirill betűk nem használhatók
-  illegalOfflineUsername: A felhasználónév 3-16 karakter hosszú lehet, és csak angol betűket, számokat és aláhúzásjeleket tartalmazhat
-  loginMinecraftByXboxRateLimited: A Microsoft Minecraft hitelesítési szolgáltatása átmenetileg korlátozza a kéréseket (HTTP 429). Kérjük, várj egy kicsit, majd próbáld újra.
-  loginMinecraftByXboxRateLimitedWithRetry: A Microsoft Minecraft hitelesítési szolgáltatása korlátozza a kéréseket (HTTP 429). Kérjük, várj kb. {seconds} másodpercet és próbáld újra.
-  loginMinecraftByXboxServerError: A Microsoft Minecraft hitelesítési szolgáltatása szerverhibát jelzett (HTTP {status}). Ez az ő oldalukon lévő probléma. Kérjük, próbáld újra pár perc múlva.
-  loginMinecraftByXboxStatus: Nem sikerült az Xbox tokent Minecraft tokenre váltani (HTTP {status}). Győződj meg róla, hogy ez az Xbox profil rendelkezik a Minecrafttal.
-  loginXboxAdultVerification: A Microsoft-fiókod nagykorúsági ellenőrzést igényel az Xbox bejelentkezés előtt. Nyisd meg a(z) {url} oldalt a böngésződben az ellenőrzéshez, majd próbáld újra.
-  loginXboxBadXsts: A Microsoft olyan XSTS választ adott, amely nem tartalmazza a várt felhasználói adatokat. Ez általában átmeneti — próbáld újra néhány perc múlva.
-  loginXboxBanned: Ezt a Microsoft / Xbox fiókot a Microsoft felfüggesztette vagy kitiltotta. Nem tudsz bejelentkezni a Minecraftba. Lépj kapcsolatba az ügyfélszolgálattal.
-  loginXboxChildAccount: A fiókod gyermekfiók, és hozzá kell adni egy Microsoft Családhoz az Xbox/Minecraft bejelentkezés előtt. Nyisd meg a(z) {url} címet a javításhoz.
-  loginXboxFailedWithCode: Nem sikerült bejelentkezni az Xboxba a Microsoft tokennel (XErr {code}). Keress rá erre a kódra segítségért vagy próbáld újra később.
-  loginXboxNoXboxProfile: Ehhez a Microsoft-fiókhoz még nem tartozik Xbox profil. Nyisd meg a(z) {url} oldalt egy profil létrehozásához, majd próbáld újra.
-  loginXboxRegionLocked: Az Xbox Live nem érhető el a Microsoft-fiókod régiójában. Módosítsd az országot/régiót a fiókbeállításokban, majd próbáld újra.
-  xboxErrorGuideHint: Gondod akadt a bejelentkezéssel? Nézd meg, hogyan javíthatók a Microsoft és Xbox bejelentkezési problémák.
+  illegalOfflineUsername: A felhasználónév 3-16 karakter hosszú lehet, és csak
+    angol betűket, számokat és aláhúzásjeleket tartalmazhat
+  loginMinecraftByXboxRateLimited: A Microsoft Minecraft hitelesítési
+    szolgáltatása átmenetileg korlátozza a kéréseket (HTTP 429). Kérjük, várj
+    egy kicsit, majd próbáld újra.
+  loginMinecraftByXboxRateLimitedWithRetry: A Microsoft Minecraft hitelesítési
+    szolgáltatása korlátozza a kéréseket (HTTP 429). Kérjük, várj kb. {seconds}
+    másodpercet és próbáld újra.
+  loginMinecraftByXboxServerError: A Microsoft Minecraft hitelesítési
+    szolgáltatása szerverhibát jelzett (HTTP {status}). Ez az ő oldalukon lévő
+    probléma. Kérjük, próbáld újra pár perc múlva.
+  loginMinecraftByXboxStatus: Nem sikerült az Xbox tokent Minecraft tokenre
+    váltani (HTTP {status}). Győződj meg róla, hogy ez az Xbox profil
+    rendelkezik a Minecrafttal.
+  loginXboxAdultVerification: A Microsoft-fiókod nagykorúsági ellenőrzést igényel
+    az Xbox bejelentkezés előtt. Nyisd meg a(z) {url} oldalt a böngésződben az
+    ellenőrzéshez, majd próbáld újra.
+  loginXboxBadXsts: A Microsoft olyan XSTS választ adott, amely nem tartalmazza a
+    várt felhasználói adatokat. Ez általában átmeneti — próbáld újra néhány perc
+    múlva.
+  loginXboxBanned: Ezt a Microsoft / Xbox fiókot a Microsoft felfüggesztette vagy
+    kitiltotta. Nem tudsz bejelentkezni a Minecraftba. Lépj kapcsolatba az
+    ügyfélszolgálattal.
+  loginXboxChildAccount: A fiókod gyermekfiók, és hozzá kell adni egy Microsoft
+    Családhoz az Xbox/Minecraft bejelentkezés előtt. Nyisd meg a(z) {url} címet
+    a javításhoz.
+  loginXboxFailedWithCode: Nem sikerült bejelentkezni az Xboxba a Microsoft
+    tokennel (XErr {code}). Keress rá erre a kódra segítségért vagy próbáld újra
+    később.
+  loginXboxNoXboxProfile: Ehhez a Microsoft-fiókhoz még nem tartozik Xbox profil.
+    Nyisd meg a(z) {url} oldalt egy profil létrehozásához, majd próbáld újra.
+  loginXboxRegionLocked: Az Xbox Live nem érhető el a Microsoft-fiókod régiójában.
+    Módosítsd az országot/régiót a fiókbeállításokban, majd próbáld újra.
+  xboxErrorGuideHint: Gondod akadt a bejelentkezéssel? Nézd meg, hogyan javíthatók
+    a Microsoft és Xbox bejelentkezési problémák.
   openLoginGuide: A probléma megoldása
   openDiscordSupport: Még mindig segítségre van szükséged? Csatlakozz a Discordunkhoz
 logsCrashes:
@@ -918,7 +1037,8 @@ migrationWindow:
   migrating: Adatok áthelyezése
   done: Az áttelepítés befejeződött
   files: fájl
-  warning: Tartsd nyitva az indítót, amíg ez be nem fejeződik, különben elveszhetnek az adataid.
+  warning: Tartsd nyitva az indítót, amíg ez be nem fejeződik, különben
+    elveszhetnek az adataid.
   error: Az áttelepítés sikertelen
 minecraftVersion:
   name: Minecraft Verzió
@@ -985,7 +1105,8 @@ mod:
   ungroup: Csoportosítás
   description: Leírás
   autoCategorize: Automatikus rendezés mappákba
-  autoCategorizeHint: Automatikusan mappákba csoportosítja a modokat (Optimalizáció, Könyvtárak, Világ, Játékmenet stb.)
+  autoCategorizeHint: Automatikusan mappákba csoportosítja a modokat
+    (Optimalizáció, Könyvtárak, Világ, Játékmenet stb.)
   autoCategorizeSuccess: A modok sikeresen rendezve {count} mappába
   collapseAll: Minden mappa összecsukása
   expandAll: Minden mappa kibontása
@@ -1008,11 +1129,13 @@ modFilter:
   lockedLabel: Zárolt
   lockedOnly: Csak a zárolt verziójú modok megjelenítése
   hasUpdateOnly: Csak a Show -nak van frissítése
-  incompatibleOnly: Csak az összeegyeztethetetlen vagy hiányzó függőségek hiányzó modokat mutatnak
+  incompatibleOnly: Csak az összeegyeztethetetlen vagy hiányzó függőségek hiányzó
+    modokat mutatnak
   unusedOnly: Csak a fel nem használt könyvtárak modokat mutatják be
   vendor: "Forrás"
   vendorCurseforge: "Csak a CurseForge modok megjelenítése"
-  vendorCurseforgeOnly: "Csak a kizárólag CurseForge-ról származó modok megjelenítése (nincs a Modrinthen)"
+  vendorCurseforgeOnly: "Csak a kizárólag CurseForge-ról származó modok
+    megjelenítése (nincs a Modrinthen)"
   vendorCurseforgeOnlyLabel: "Csak CurseForge"
   vendorLocal: "Csak helyi vagy ismeretlen forrású modok megjelenítése"
   vendorLocalLabel: "Helyi"
@@ -1024,7 +1147,9 @@ modInstall:
     {name} archiválva.
     {name} nem kap további frissítéseket, kivéve, ha a szerző úgy dönt, hogy visszavonja a projekt archiválását.
   autoUpgrade:
-    description: Megváltoztattad a Minecraft verziót. Szeretnéd automatikusan frissíteni a kompatibilis modokat a Minecraft {version}-nak megfelelő verziókra?
+    description: Megváltoztattad a Minecraft verziót. Szeretnéd automatikusan
+      frissíteni a kompatibilis modokat a Minecraft {version}-nak megfelelő
+      verziókra?
     'no': Kihagyás
     title: Modok frissítése?
     'yes': Modok frissítése
@@ -1062,7 +1187,8 @@ modpack:
   author: Készítő neve
   authorHint: Ezt lehet használni, hogy aláírd az exportált modcsomagot (CurseForge)
   description: Leírás
-  descriptionHint: A modcsomag általános leírása. Használható a curseforge modcsomag exportálásához.
+  descriptionHint: A modcsomag általános leírása. Használható a curseforge
+    modcsomag exportálásához.
   dropHint: Húzd ide a modcsomag zip fájlát az importáláshoz
   emitCurseforge: Emit CurseForge modcsomag
   emitModrinth: Emit Modrinth modcsomag
@@ -1089,11 +1215,17 @@ modpack:
   modrinthProject: Modrinth projekt
   bindProject: Projekt összekapcsolása
   bindProjectHint: Válassz egy Modrinth modcsomag projektet, amelyet a jelenlegi fiók kezel.
-  bindProjectTypeImmutableHint: A Modrinth zárolja a projekt típusát az első verzió feltöltése után, és ezt később nem lehet módosítani. Verzió nélküli vázlatprojektek összekapcsolhatók itt, de a már modként vagy erőforráscsomagként közzétett projekt nem alakítható modcsomaggá — ehelyett használd az "Új projekt létrehozása" lehetőséget.
+  bindProjectTypeImmutableHint: A Modrinth zárolja a projekt típusát az első
+    verzió feltöltése után, és ezt később nem lehet módosítani. Verzió nélküli
+    vázlatprojektek összekapcsolhatók itt, de a már modként vagy
+    erőforráscsomagként közzétett projekt nem alakítható modcsomaggá — ehelyett
+    használd az "Új projekt létrehozása" lehetőséget.
   bindProjectNoProjects: Nem található Modrinth projekt a fiókodhoz.
   unbindProject: Projekt leválasztása
   unbindProjectConfirmTitle: Lekapcsolod a Modrinth projektet?
-  unbindProjectConfirmMessage: Ez csak a helyi kapcsolatot távolítja el a példány és a Modrinth projekt között. A projekt és verziói a Modrinthen változatlanok maradnak.
+  unbindProjectConfirmMessage: Ez csak a helyi kapcsolatot távolítja el a példány
+    és a Modrinth projekt között. A projekt és verziói a Modrinthen
+    változatlanok maradnak.
   editProject: Projekt szerkesztése
   projectDiscovery: Felfedezés és kompatibilitás
   projectGallery: Galéria
@@ -1131,8 +1263,11 @@ modpack:
   publishIconUseInstance: Példány ikonjának használata
   publishIssuesUrl: Hibakövető URL
   publishFiles: kiválasztott fájl
-  publishLinkageSummary: '{linked} / {total} mod/erőforráscsomag/shader közvetlenül a Modrinth letöltéséhez lesz kapcsolva az újrafeltöltés helyett.'
-  publishLinkageEmbeddedSummary: '{count} fájl nem kapcsolható, és ezzel a verzióval együtt kerül feltöltésre (beágyazva).'
+  publishLinkageSummary: '{linked} / {total} mod/erőforráscsomag/shader
+    közvetlenül a Modrinth letöltéséhez lesz kapcsolva az újrafeltöltés
+    helyett.'
+  publishLinkageEmbeddedSummary: '{count} fájl nem kapcsolható, és ezzel a
+    verzióval együtt kerül feltöltésre (beágyazva).'
   publishLinkageShowFiles: Feltöltést igénylő fájlok megjelenítése
   publishLinkageReason:
     missing-file: A fájl nem található a lemezen
@@ -1164,7 +1299,9 @@ modpack:
   skippedReasonEperm: Hozzáférés megtagadva (a rendszer vagy más folyamat zárolta)
   skippedReasonEbusy: A fájlt egy másik program használja
   skippedReasonEnoent: A fájl nem található vagy sérült
-  skippedFilesNotice: A többi fájl sikeresen bekerült a modcsomagba. A fenti fájlok kihagyásra kerültek rendszerkorlátozások vagy jogosultsági hibák miatt.
+  skippedFilesNotice: A többi fájl sikeresen bekerült a modcsomagba. A fenti
+    fájlok kihagyásra kerültek rendszerkorlátozások vagy jogosultsági hibák
+    miatt.
   openExportFolder: Modcsomag mappa megnyitása
   closeDialog: Értem
   expandAll: Minden mappa kibontása
@@ -1194,7 +1331,8 @@ modpackUpdateOrCreate:
   pickTarget: "Vagy frissíts egy meglévő példányt közvetlenül ezzel a modpackkel:"
   selectInstance: "Válaszd ki a frissítendő példányt"
   createNew: Új létrehozása
-  description: Már létezik egy "{name}" nevű példány ehhez a modpackhez. Szeretnéd frissíteni, vagy újat létrehozni?
+  description: Már létezik egy "{name}" nevű példány ehhez a modpackhez. Szeretnéd
+    frissíteni, vagy újat létrehozni?
   title: A példány már létezik
   update: Meglévő frissítése
 modrinth:
@@ -1361,15 +1499,21 @@ modrinthCard:
 multiplayer:
   joinDiscord: Csatlakozás a Discordhoz
   openConsumerPortal: Ügyfélportál megnyitása
-  refundHint: Visszatérítést szeretnél? Rendeléseid és előfizetéseid kezeléséhez keresd fel a Waffo ügyfélportálját.
-  togetherSupportHint: Ha a többjátékos mód nem működik, csatlakozz a Discordunkhoz, és lépj kapcsolatba a fejlesztőcsapattal. Segítünk megoldani a problémát.
-  autoShareAmbiguous: Több játék is fut. Válaszd ki a LAN-világot futtató példányt, hogy az XMCL megoszthassa.
+  refundHint: Visszatérítést szeretnél? Rendeléseid és előfizetéseid kezeléséhez
+    keresd fel a Waffo ügyfélportálját.
+  togetherSupportHint: Ha a többjátékos mód nem működik, csatlakozz a
+    Discordunkhoz, és lépj kapcsolatba a fejlesztőcsapattal. Segítünk megoldani
+    a problémát.
+  autoShareAmbiguous: Több játék is fut. Válaszd ki a LAN-világot futtató
+    példányt, hogy az XMCL megoszthassa.
   editSharingScope: Megosztási kör szerkesztése
   gameAvailable: LAN-játék érhető el
   joinGame: Csatlakozás a játékhoz
   noRunningInstanceToShare: A megosztási kör szerkesztése előtt indíts el egy játékot
   updateSharedInstanceConfirm: Frissítés és indítás
-  updateSharedInstanceDescription: A megosztott modok eltérnek a(z) {instance} modjaitól. Frissíted ezt a példányt, hogy indítás előtt megegyezzen a gazdagépével? A meglévő módosított fájlokról biztonsági másolat készül.
+  updateSharedInstanceDescription: A megosztott modok eltérnek a(z) {instance}
+    modjaitól. Frissíted ezt a példányt, hogy indítás előtt megegyezzen a
+    gazdagépével? A meglévő módosított fájlokról biztonsági másolat készül.
   updateSharedInstanceTitle: Megosztott példány frissítése?
   addFunds: Egyenleg feltöltése
   availableBalance: Elérhető egyenleg
@@ -1381,17 +1525,25 @@ multiplayer:
   buyTogether: Together megvásárlása
   cancelTogether: Csomag lemondása
   checkout: Waffo fizetés megnyitása
-  connectionTogetherWarning: Egy szobatag egy ideje nem tud kapcsolódni hozzád. Próbáld ki az XMCL Together szolgáltatást, hogy mindenki számára javuljon a kapcsolat a szobában. Csak a szobamesternek van szüksége Togetherre.
-  masterPurchaseHint: Csak a szobamesternek van szüksége Together Home-ra, hogy mindenki számára javuljon a kapcsolat a szobában.
-  natTogetherWarning: Lehet, hogy az útválasztód nehezen tud kapcsolódni a szobamesterhez. Ha a kapcsolatok sikertelenek, próbáld ki az XMCL Togethert, hogy javuljon a kapcsolat közted és a barátaid között. A szobához csak a szobamesternek kell megvásárolnia a Togethert.
+  connectionTogetherWarning: Egy szobatag egy ideje nem tud kapcsolódni hozzád.
+    Próbáld ki az XMCL Together szolgáltatást, hogy mindenki számára javuljon a
+    kapcsolat a szobában. Csak a szobamesternek van szüksége Togetherre.
+  masterPurchaseHint: Csak a szobamesternek van szüksége Together Home-ra, hogy
+    mindenki számára javuljon a kapcsolat a szobában.
+  natTogetherWarning: Lehet, hogy az útválasztód nehezen tud kapcsolódni a
+    szobamesterhez. Ha a kapcsolatok sikertelenek, próbáld ki az XMCL Togethert,
+    hogy javuljon a kapcsolat közted és a barátaid között. A szobához csak a
+    szobamesternek kell megvásárolnia a Togethert.
   togetherName: Minecraft Together
   trialDescription: Egy 7 napos próbaidőszak 1 GB relay-forgalommal.
   trialTitle: Kapcsolati próbaidőszak
   tryTogether: Together kipróbálása
   month: hónap
   orderStatus: 'Waffo-rendelés: {status}'
-  planDescription: Havonta 20 GB kezelt relay-forgalom, valamint AI-alapú hibaelhárítás a modcsomagodhoz.
-  waffoHint: A fizetések biztonságosan a Waffo Pancake-en keresztül zajlanak. Az XMCL soha nem kapja meg a kártyaszámodat.
+  planDescription: Havonta 20 GB kezelt relay-forgalom, valamint AI-alapú
+    hibaelhárítás a modcsomagodhoz.
+  waffoHint: A fizetések biztonságosan a Waffo Pancake-en keresztül zajlanak. Az
+    XMCL soha nem kapja meg a kártyaszámodat.
   subscription:
     active: Aktív
     cancelled: Lemondva
@@ -1401,14 +1553,16 @@ multiplayer:
     available: Ingyenes próbaidőszak érhető el
     expired: A próbaidőszak felhasználva
     unavailable: A próbaidőszak nem érhető el
-  loginRequiredDescription: A P2P többjátékos mód az XMCL online szolgáltatásait használja. A folytatáshoz jelentkezzen be egy XMCL-fiókba.
+  loginRequiredDescription: A P2P többjátékos mód az XMCL online szolgáltatásait
+    használja. A folytatáshoz jelentkezzen be egy XMCL-fiókba.
   loginRequiredTitle: Bejelentkezés a P2P többjátékos módhoz
   complete: Kész
   confirm: Megerősítés
   connections: Kapcsolatok
   copied: Másolva!
   copy: Másolás
-  copyGroupToFriendHint: Engedd meg barátaidnak, hogy csatlakozzanak a csoporthoz ezzel az azonosítóval
+  copyGroupToFriendHint: Engedd meg barátaidnak, hogy csatlakozzanak a csoporthoz
+    ezzel az azonosítóval
   copyLocalHint: |
     "Kérjük, másolja a helyi SDP szövegét, és küldje el az objektumának, hogy az objektum ezt a szöveget adja meg a csatlakozási kapcsolatba <span>Egy token csak <span style="color: red; font-weight: bold;">egy partner</span> számára használható!   Ugyanazt a tokent nem küldheti el több peer-nek!</span> <br> <span class="hint-text" style="font-style: italic;">Ha több peerhez kell csatlakoznia, akkor a létrehozni <span style="font-weight: bold; color: rgba(245, 158, 11)"> több</span> kapcsolatot.</span>"
   createLocalToken: Helyi token létrehozása
@@ -1419,15 +1573,19 @@ multiplayer:
   disconnectDescription: Biztos, hogy a {user}({id}) felhasználóval akarod megszakítani a kapcsolatot?
   disconnected: lecsatlakozva
   enterRemoteToken: Távoli token megadása
-  enterRemoteTokenHint: Miután a társad beírta a jelszavadat, neked is be kell írnod a jelszavát az alábbi szöveges területre. Kattints a megerősítésre a csatlakozáshoz.
+  enterRemoteTokenHint: Miután a társad beírta a jelszavadat, neked is be kell
+    írnod a jelszavát az alábbi szöveges területre. Kattints a megerősítésre a
+    csatlakozáshoz.
   exposedPortDescription: A port, amelyet a többi társnak tettél közzé
   exposedPorts: Továbbított portok
   gatheringIce: |
     "Kérjük, várjon, amíg az ICE-kiszolgáló elegendő információt gyűjt az Ön a hálózatáról. Ha türelmetlen, és van elég információ, akkor adjon az aktuális SDP-t a másik félnek előre, és kattintson a Next Please send the <span class="v-chip v-chip--label v-size--small" style="text-font: bold"> Local Token</span> a partnerének, a partner megadja a tokenjét a <span class="v-chip v-chip--label v-size--small" style="text-font: bold"> Join Kapcsolat </span> szakaszban. <br> Az ICE-kiszolgálónak időre lehet szüksége ahhoz, hogy összegyűjti az adatait, hogy létrehozza a <span class="v-chip v-chip--label v-size--small" style="text-font: bold">Lokális token</span>. <br> Nem kell várnia. amíg az ICE státusz befejeződik. Ha az alábbi token változatlanul marad, akkor a másolja le és küldje el a partnerének."
   groupId: Csoport Id
-  illegalTokenDescription: Hibás token, kérlek győződj meg róla, hogy a partneredtől kapott token helyes-e
+  illegalTokenDescription: Hibás token, kérlek győződj meg róla, hogy a
+    partneredtől kapott token helyes-e
   initiateConnection: Kapcsolat kezdeményezése
-  joinConnection: Ha a társad már kezdeményezett kapcsolatot, akkor a Csatlakozáshoz csatlakozni kell.
+  joinConnection: Ha a társad már kezdeményezett kapcsolatot, akkor a
+    Csatlakozáshoz csatlakozni kell.
   joinManual: Csatlakozás
   joinOrCreateGroup: Csatlakozás / Csoport létrehozása
   joinOrCreateGroupHint: Csoport azonosító kérése barátaidtól vagy csoport létrehozása
@@ -1444,7 +1602,8 @@ multiplayer:
   otherExposedPortDescription: 'A port előszava: {user}'
   placeholder: Csatlakozz más felhasználókhoz, hogy Minecraftot játszhass LAN-on!
   previous: Előző
-  receiveHint: Miután a másik fél megadja a jelszavát, a kapcsolat automatikusan létrejön. Most már bezárhatod a párbeszédpanelt.
+  receiveHint: Miután a másik fél megadja a jelszavát, a kapcsolat automatikusan
+    létrejön. Most már bezárhatod a párbeszédpanelt.
   receiveRemoteTokenHint: Kérlek, add meg itt a partneredtől kapott tokent.
   remoteToken: Távoli token
   routerInfo: Router információ
@@ -1454,11 +1613,13 @@ multiplayer:
   start: Indítás
   startNewP2PConnection: Kattints az Indítás gombra egy új kapcsolat létrehozásához.
   connectionError: Kapcsolódási hiba
-  connectionFailedHint: Nem sikerült kapcsolatot létesíteni. Ellenőrizze, hogy mindkét fél kompatibilis NAT-típussal rendelkezik-e.
+  connectionFailedHint: Nem sikerült kapcsolatot létesíteni. Ellenőrizze, hogy
+    mindkét fél kompatibilis NAT-típussal rendelkezik-e.
   connectedToMaster: Csatlakozva a szobagazdához
   directConnection: Közvetlen
   master: Gazda
-  masterHostsGameHint: A szobagazda a kapcsolati csomópont, neki kell megosztania a Minecraft LAN világot. Add át a gazda szerepet, mielőtt gazdát váltasz.
+  masterHostsGameHint: A szobagazda a kapcsolati csomópont, neki kell megosztania
+    a Minecraft LAN világot. Add át a gazda szerepet, mielőtt gazdát váltasz.
   member: Tag
   joinCreatesMissingRoomHint: Ha a szoba nem létezik, te hozod létre és te leszel a gazdája.
   relayConnection: Relé
@@ -1476,7 +1637,8 @@ multiplayer:
   billingServersNone: "Még nincs aktív felhőszerver."
   billingAiTroubleshootingTitle: "AI hibaelhárítás"
   billingAiTroubleshootingRemaining: "{remaining} / {included} ingyenes maradt"
-  billingAiTroubleshootingHint: "Korlátlan üzenet egy problémához. A további esetek az egyenlegből kerülnek levonásra."
+  billingAiTroubleshootingHint: "Korlátlan üzenet egy problémához. A további
+    esetek az egyenlegből kerülnek levonásra."
   p2pQuickDiagLabel: "Gyors AI diagnosztika:"
   p2pDiagCantConnect: "A P2P nem csatlakozik"
   p2pDiagFriendCantJoin: "Barát nem tud csatlakozni"
@@ -1554,15 +1716,20 @@ quiltVersion:
   empty: Quilt nem támogatja a {version} verziót
 resourcepack:
   linkShared: Erőforráscsomagok megosztása példányok között
-  linkSharedHint: Kösse össze ennek a példánynak a resourcepacks mappáját a globális megosztott mappával, hogy minden példány ugyanazokat az erőforráscsomagokat használja. A meglévő csomagok a megosztott mappába kerülnek.
+  linkSharedHint: Kösse össze ennek a példánynak a resourcepacks mappáját a
+    globális megosztott mappával, hogy minden példány ugyanazokat az
+    erőforráscsomagokat használja. A meglévő csomagok a megosztott mappába
+    kerülnek.
   compatible: Kompatibilis formátum {format} a {version}-vel
   defaultDescription: A Minecraft alapértelmezett megjelenése
   delete:
-    content: Ez eltávolítja az forráscsomag-fájlt a meghajtóról, és nem tudod visszacsinálni. Biztos vagy benne, hogy ezt akarod csinálni?
+    content: Ez eltávolítja az forráscsomag-fájlt a meghajtóról, és nem tudod
+      visszacsinálni. Biztos vagy benne, hogy ezt akarod csinálni?
     title: Forráscsomag törlése
   dropHint: Húzd ide a forráscsomag zip-jét/mappá-ját az importáláshoz
   enable: '{count} forráscsomag engedélyezve'
-  incompatible: Nem kompatibilis forráscsomag formátum({format}). Elfogadott {accept}. Jelenlegi {actual}.
+  incompatible: Nem kompatibilis forráscsomag formátum({format}). Elfogadott
+    {accept}. Jelenlegi {actual}.
   name: Forráscsomag | Forráscsomagok
   searchHint: Keresés az erőforráscsomagokban
   selected: Kiválasztott forráscsomagok
@@ -1583,7 +1750,8 @@ save:
     zoomOut: Kicsinyítés
     loading: Előrehaladás betöltése…
     noData: Nincs előrehaladás
-    noDataHint: Játssz ebben a világban az előrelépések, statisztikák és küldetések állapotának rögzítéséhez.
+    noDataHint: Játssz ebben a világban az előrelépések, statisztikák és küldetések
+      állapotának rögzítéséhez.
     quests: Küldetések
     advancements: Előrelépések
     done: Kész
@@ -1595,13 +1763,16 @@ save:
     exitFullscreen: Kilépés a teljes képernyőből
     locked: Zárolva
   linkShared: Mentések megosztása példányok között
-  linkSharedHint: Kösse össze ennek a példánynak a saves mappáját a globális megosztott mappával, hogy minden példány ugyanazokat a világokat használja. A meglévő mentések a megosztott mappába kerülnek.
+  linkSharedHint: Kösse össze ennek a példánynak a saves mappáját a globális
+    megosztott mappával, hogy minden példány ugyanazokat a világokat használja.
+    A meglévő mentések a megosztott mappába kerülnek.
   allowCheats: Csalások engedélyezése
   copy:
     name: Másolás
   createNew: Új világ létrehozása
   createdWorlds: '{count} db világod van'
-  deleteHint: Ezt a műveletet nem lehet visszaállítani. A mentett adatokat örökre elveszted. Biztos, hogy törölni szeretnéd ezt a mentést?
+  deleteHint: Ezt a műveletet nem lehet visszaállítani. A mentett adatokat örökre
+    elveszted. Biztos, hogy törölni szeretnéd ezt a mentést?
   deleteTitle: Mentés törlése
   difficulty: Nehézség
   dropHint: Húzz ide egy zipet az importáláshoz
@@ -1647,9 +1818,13 @@ save:
   clearSelection: Kijelölés törlése
   copyChunks: Chunkok másolása
   pasteChunks: '{count} chunk beillesztése'
-  pasteChunksPlaceHint: Mozgasd az egeret a(z) {count} chunk pozicionálásához, majd kattints a beillesztéshez. A meglévő chunkok felülíródnak. Nyomd meg az Esc gombot a megszakításhoz.
+  pasteChunksPlaceHint: Mozgasd az egeret a(z) {count} chunk pozicionálásához,
+    majd kattints a beillesztéshez. A meglévő chunkok felülíródnak. Nyomd meg az
+    Esc gombot a megszakításhoz.
   deleteChunks: Chunkok törlése
-  deleteChunksHint: Törlöd a(z) {count} kiválasztott chunkot? Ez a művelet nem vonható vissza. A chunkok újragenerálódnak, amikor a területet betöltik a játékban.
+  deleteChunksHint: Törlöd a(z) {count} kiválasztott chunkot? Ez a művelet nem
+    vonható vissza. A chunkok újragenerálódnak, amikor a területet betöltik a
+    játékban.
   noLocalSavesFound: Nem található a keresésnek megfelelő helyi mentés.
   noSavesFound: Nincsenek mentéseid.
   panMode: Mozgatási mód
@@ -1678,13 +1853,15 @@ screenshots:
   title: Képernyőképek és fotók
   manage: Képernyőkép-kezelő
   emptyTitle: Még nincsenek képernyőképek
-  emptyDescription: Nyomd meg az F2 billentyűt a játékban a képernyőkép készítéséhez. Automatikusan meg fognak jelenni itt.
+  emptyDescription: Nyomd meg az F2 billentyűt a játékban a képernyőkép
+    készítéséhez. Automatikusan meg fognak jelenni itt.
   importSuccess: '{count} fotó sikeresen importálva'
   exportSuccess: A képernyőkép sikeresen exportálva
   exportSelectedSuccess: '{count} képernyőkép sikeresen exportálva'
   deleteSuccess: A képernyőkép sikeresen törölve
   deleteConfirmTitle: Törlöd a képernyőképeket?
-  deleteConfirmMessage: Biztosan törölni szeretnél {count} képernyőképet? Ez a művelet nem vonható vissza.
+  deleteConfirmMessage: Biztosan törölni szeretnél {count} képernyőképet? Ez a
+    művelet nem vonható vissza.
   selectedCount: 'Kiválasztva: {count}'
   countLabel: '{count} képernyőkép'
   selectAll: Összes kijelölése
@@ -1740,7 +1917,8 @@ screenshots:
   editorTitle: Képernyőkép szerkesztése
   layer: Réteg
   dragToMove: Húzd a mozgatáshoz
-  transformHint: Húzd a kijelölést a mozgatáshoz • Húzd a fogantyúkat az átméretezéshez • Enter a véglegesítéshez
+  transformHint: Húzd a kijelölést a mozgatáshoz • Húzd a fogantyúkat az
+    átméretezéshez • Enter a véglegesítéshez
   customColor: Egyéni szín
   fill: Kitöltés
   brushPreview: Ecsetméret előnézete
@@ -1798,14 +1976,18 @@ server:
   boundUpstreamHint: Ez a példány a csatlakoztatott szerver Minecraft verzióját követi.
   creationHint: Kérlek, töltsd ki a szerver címét és pingeld a szervert
   editServer: Szerver szerkesztése
-  emptyHint: Még nincsenek szerverek a példány servers.dat fájljában. Adj hozzá egyet a kezdéshez.
+  emptyHint: Még nincsenek szerverek a példány servers.dat fájljában. Adj hozzá
+    egyet a kezdéshez.
   entryCount: '{count} szerver'
   expectedVersions: Támogatott verziók
   export: Exportáló szerver
-  exportNoFilesHint: Nincs kiszolgáló fájl. Egyszerre futtathatja a kiszolgálót a Local -on, hogy néhány fájlt generáljon.
-  exportStandaloneHint: "Még nincsenek egyéni szerverfájlok — az exportálás {count} szerverkompatibilis fájlt csomagol ebből a példányból."
+  exportNoFilesHint: Nincs kiszolgáló fájl. Egyszerre futtathatja a kiszolgálót a
+    Local -on, hogy néhány fájlt generáljon.
+  exportStandaloneHint: "Még nincsenek egyéni szerverfájlok — az exportálás
+    {count} szerverkompatibilis fájlt csomagol ebből a példányból."
   exportOption: Szerver exportálási beállítások
-  exportSSHAuthenticationFailed: Az összes hitelesítési módszer sikertelen. Kérjük, ellenőrizze a felhasználónevet/jelszót vagy a privát kulcsot.
+  exportSSHAuthenticationFailed: Az összes hitelesítési módszer sikertelen.
+    Kérjük, ellenőrizze a felhasználónevet/jelszót vagy a privát kulcsot.
   exportSSHOptions: SSH opciók
   exportSSHPrivateKeyPath: SSH privát kulcs elérési útja
   exportSSHRemotePath: Távoli kiszolgáló elérési útja
@@ -1819,7 +2001,8 @@ server:
   ipAddress: IP cím
   launchClient: Kliens indítása helyette
   launchPinned: Rögzítve
-  launchTargetHint: Ez a példány közvetlenül a rögzített szerverhez csatlakozik. Visszaváltasz a kliensre?
+  launchTargetHint: Ez a példány közvetlenül a rögzített szerverhez csatlakozik.
+    Visszaváltasz a kliensre?
   maxPlayers: Maximális játékosokg
   motd: Szerver MOTD
   nameHint: A többjátékos listában megjelenő név
@@ -1857,7 +2040,8 @@ server:
   remoteNoWorldSelected: Nincs kiválasztva példányvilág
   remoteJavaRequired: A Java nem érhető el a távoli Linux gépen.
   remoteLinuxRequired: Csak Linux SSH célpontok támogatottak.
-  remoteNotConfiguredHint: Töltsd ki a fenti kapcsolat adatait az állapot, vezérlés és naplózás engedélyezéséhez.
+  remoteNotConfiguredHint: Töltsd ki a fenti kapcsolat adatait az állapot,
+    vezérlés és naplózás engedélyezéséhez.
   remotePathNotWritable: A távoli szerverkönyvtár nem írható.
   remotePathWritable: A könyvtár írható
   remotePolicyInitialize: Egyszeri inicializálás
@@ -1880,7 +2064,8 @@ server:
   remoteRememberCredentials: Adatok megjegyzése (OS kulcstartó)
   remoteReconcileReady: A célpont megegyezik a példánnyal, a konzol csatlakoztatva.
   remoteRestartService: Újraindítás
-  remoteSavedCredentialsHint: Mentett adatok érvényben — hagyd üresen a megtartáshoz, vagy írd át a módosításhoz.
+  remoteSavedCredentialsHint: Mentett adatok érvényben — hagyd üresen a
+    megtartáshoz, vagy írd át a módosításhoz.
   remoteService: systemd szolgáltatás
   remoteServiceActive: Fut
   remoteServerInstalled: Szerverfájlok telepítve
@@ -1898,13 +2083,15 @@ server:
   remoteStopWatchLog: Követés leállítása
   remoteTestConnection: Kapcsolat tesztelése
   remoteTestConnectionSuccess: Sikeres kapcsolat.
-  remoteUninstallConfirmMessage: Ez letiltja és eltávolítja a systemd egységet a távoli gépen. A szerverfájlok megmaradnak.
+  remoteUninstallConfirmMessage: Ez letiltja és eltávolítja a systemd egységet a
+    távoli gépen. A szerverfájlok megmaradnak.
   remoteUninstallService: Szolgáltatás eltávolítása
   remoteRunInstall: Telepítés vagy javítás
   remoteWatchLog: Élő napló megtekintése
   remoteWorldAlways: Csere minden szinkronizáláskor
   remoteWorldDeployment: Példányvilág telepítése
-  remoteWorldDeploymentHint: A rutinszerű szinkronizálás soha nem tölt fel világot, hac穎k ez a szabály megengedi.
+  remoteWorldDeploymentHint: A rutinszerű szinkronizálás soha nem tölt fel
+    világot, hac穎k ez a szabály megengedi.
   remoteWorldFirstInstall: Csak akkor inicializáljon, ha a célon nincs még világ
   remoteWorldNever: Soha ne töltsön fel világot
   remoteWorldPresent: Célállomás világa
@@ -1941,7 +2128,8 @@ server:
   versionHint: A Minecraft verzió a Pinghez
   worldPreserve: Célvilág megőrzése
   targetTogether: "XMCL Together"
-  targetTogetherHint: "Kezelt felhőszerver az XMCL Together segítségével — telepítsd ennek a példánynak a modpackját, és csak futás közben fizess."
+  targetTogetherHint: "Kezelt felhőszerver az XMCL Together segítségével —
+    telepítsd ennek a példánynak a modpackját, és csak futás közben fizess."
 serverStatus:
   nohost: Nem található a kiszolgáló!
   ping: Pingelés...
@@ -1953,39 +2141,57 @@ agent:
   bubbleQuickReplySend: "Válasz küldése"
   bubbleReply: "Csevegés megnyitása"
   createSkinTitle: "Kinézet tervezése AI-val"
-  createSkinDesc: "Írd le a kívánt stílust, vagy alakítsd át a jelenlegi kinézetedet — Classic (4px) és Slim (3px) 3D rétegekkel."
+  createSkinDesc: "Írd le a kívánt stílust, vagy alakítsd át a jelenlegi
+    kinézetedet — Classic (4px) és Slim (3px) 3D rétegekkel."
   createSkinCta: "Tervezés AI-val"
-  createSkinPrompt: "Segíts egyedi Minecraft kinézetet tervezni. Kérdezd meg a témát, karmodellt (Classic vagy Slim), színeket és ruházatot."
+  createSkinPrompt: "Segíts egyedi Minecraft kinézetet tervezni. Kérdezd meg a
+    témát, karmodellt (Classic vagy Slim), színeket és ruházatot."
   createSkinChipNew: "Új kinézet"
   createSkinChipRemix: "Saját kinézet átalakítása"
-  createSkinRemixPrompt: "Töltsd be a jelenlegi Minecraft kinézetemet, hogy külön rétegen ruhákat vagy kiegészítőket adhassunk hozzá."
+  createSkinRemixPrompt: "Töltsd be a jelenlegi Minecraft kinézetemet, hogy külön
+    rétegen ruhákat vagy kiegészítőket adhassunk hozzá."
   createBlueprintTitle: "Tervrajz építése AI-val"
-  createBlueprintDesc: "Írj le egy házat, tornyot vagy jelenetet, és az AI 3D voxel tervrajzot készít hozzá."
+  createBlueprintDesc: "Írj le egy házat, tornyot vagy jelenetet, és az AI 3D
+    voxel tervrajzot készít hozzá."
   createBlueprintCta: "Létrehozás AI-val"
-  createBlueprintPrompt: "Segíts egyedi Minecraft voxel tervrajzot építeni. Kérdezd meg, milyen épületet, stílust és méretet szeretnék."
+  createBlueprintPrompt: "Segíts egyedi Minecraft voxel tervrajzot építeni.
+    Kérdezd meg, milyen épületet, stílust és méretet szeretnék."
   createBlueprintChipHouse: "Hangulatos kunyhó"
-  createBlueprintHousePrompt: "Készíts egy hangulatos középkori fa-kő kunyhó tervrajzot nyeregtetővel, lámpásos tornáccal és bútorokkal."
+  createBlueprintHousePrompt: "Készíts egy hangulatos középkori fa-kő kunyhó
+    tervrajzot nyeregtetővel, lámpásos tornáccal és bútorokkal."
   createBlueprintChipTower: "Őrtorony"
-  createBlueprintTowerPrompt: "Készíts egy középkori kő őrtorony tervrajzot csigalépcsővel, bástyával és világító lámpásokkal."
+  createBlueprintTowerPrompt: "Készíts egy középkori kő őrtorony tervrajzot
+    csigalépcsővel, bástyával és világító lámpásokkal."
   createResourcePackTitle: "Modellek és textúrák AI-val"
-  createResourcePackDesc: "Tervezz egyedi 3D blokkokat, tárgyakat vagy textúrákat, és exportáld azonnal engedélyezett erőforráscsomagként."
+  createResourcePackDesc: "Tervezz egyedi 3D blokkokat, tárgyakat vagy textúrákat,
+    és exportáld azonnal engedélyezett erőforráscsomagként."
   createResourcePackCta: "Létrehozás AI-val"
-  createResourcePackPrompt: "Segíts 3D modelleket vagy pixeltextúrákat tartalmazó Minecraft erőforráscsomagot készíteni. Kérdezd meg, mit szeretnék tervezni."
+  createResourcePackPrompt: "Segíts 3D modelleket vagy pixeltextúrákat tartalmazó
+    Minecraft erőforráscsomagot készíteni. Kérdezd meg, mit szeretnék tervezni."
   createResourcePackChipModel: "Egyedi 3D tárgy"
-  createResourcePackModelPrompt: "Segíts egyedi 3D Minecraft tárgy- vagy blokkmodellt tervezni és erőforráscsomagként exportálni."
+  createResourcePackModelPrompt: "Segíts egyedi 3D Minecraft tárgy- vagy
+    blokkmodellt tervezni és erőforráscsomagként exportálni."
   createResourcePackChipRetexture: "Alap textúra átrajzolása"
-  createResourcePackRetexturePrompt: "Segíts megvizsgálni és átrajzolni egy alap Minecraft blokk vagy tárgy textúráját egy új erőforráscsomagba."
+  createResourcePackRetexturePrompt: "Segíts megvizsgálni és átrajzolni egy alap
+    Minecraft blokk vagy tárgy textúráját egy új erőforráscsomagba."
   createDatapackTitle: "Adatcsomagok és építmények AI-val"
-  createDatapackDesc: "Készíts egyedi tárgyakat, interaktív blokkokat vagy természetesen generálódó építményeket a világodhoz."
+  createDatapackDesc: "Készíts egyedi tárgyakat, interaktív blokkokat vagy
+    természetesen generálódó építményeket a világodhoz."
   createDatapackCta: "Létrehozás AI-val"
-  createDatapackPrompt: "Segíts egyedi Minecraft adatcsomagot vagy világépítményt készíteni a mentésemhez. Kérdezd meg, mit szeretnék."
+  createDatapackPrompt: "Segíts egyedi Minecraft adatcsomagot vagy világépítményt
+    készíteni a mentésemhez. Kérdezd meg, mit szeretnék."
   createDatapackChipItem: "Tárgy és recept"
-  createDatapackItemPrompt: "Segíts készíteni egy adatcsomagot egyedi 3D tárggyal és barkácsrecepttel a világomhoz."
+  createDatapackItemPrompt: "Segíts készíteni egy adatcsomagot egyedi 3D tárggyal
+    és barkácsrecepttel a világomhoz."
   createDatapackChipStructure: "Világépítmény"
-  createDatapackStructurePrompt: "Segíts építmény-tervrajzot készíteni és természetesen generálódó adatcsomaggá csomagolni a világomhoz."
-  accessRequiredHint: Vásárolj XMCL előfizetést, vagy konfigurálj saját MI-szolgáltatót a beállításokban.
+  createDatapackStructurePrompt: "Segíts építmény-tervrajzot készíteni és
+    természetesen generálódó adatcsomaggá csomagolni a világomhoz."
+  accessRequiredHint: Vásárolj XMCL előfizetést, vagy konfigurálj saját
+    MI-szolgáltatót a beállításokban.
   subscribeXmcl: XMCL előfizetés
-  notConfiguredHint: Állítson be egy API-kulcsot, modellt és OpenAI-kompatibilis végpontot a Beállítások → Általános → AI ügynök alatt. Használhat például OpenAI-t vagy Claude-kompatibilis átjárót.
+  notConfiguredHint: Állítson be egy API-kulcsot, modellt és OpenAI-kompatibilis
+    végpontot a Beállítások → Általános → AI ügynök alatt. Használhat például
+    OpenAI-t vagy Claude-kompatibilis átjárót.
   abort: Generálás leállítása
   callingTool: '{name} meghívása…'
   confirmAccept: Folytatás
@@ -2030,7 +2236,8 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Modkompatibilitási jelentés
   passiveModDiagnosisError: Kompatibilitás-ellenőrzési hiba
-  passiveModDiagnosisSummary: '{checked} mod ellenőrizve · {incompatibilities} inkompatibilitás · {duplicates} duplikáció'
+  passiveModDiagnosisSummary: '{checked} mod ellenőrizve · {incompatibilities}
+    inkompatibilitás · {duplicates} duplikáció'
   passiveModDuplicate: 'Duplikált {mod}: {files}'
   passiveModInstalled: '{version} telepítve'
   title: XMCL Asszisztens
@@ -2042,12 +2249,18 @@ agent:
   statusWorking: Folyamatban…
   suggestion1: Frissítsd ezt a példányt újabb Minecraft verzióra és igazítsd hozzá a modokat
   suggestion2: A modjaim összeomlanak — keresd meg az okát és mondd el, hogyan javítsam meg
-  suggestion3: 'Modcsomag készítése: keress modokat egy adott funkcióhoz és telepítsd őket ide'
+  suggestion3: 'Modcsomag készítése: keress modokat egy adott funkcióhoz és
+    telepítsd őket ide'
   toggleHint: a váltáshoz
-  aiBalanceInsufficient: "Nincs elegendő XMCL Together egyenleged további AI hibaelhárításhoz. Töltsd fel az egyenleged a Többjátékos → Számlázás menüben."
+  aiBalanceInsufficient: "Nincs elegendő XMCL Together egyenleged további AI
+    hibaelhárításhoz. Töltsd fel az egyenleged a Többjátékos → Számlázás
+    menüben."
 setting:
-  aboutLauncherNotice: NEM HIVATALOS MINECRAFT TERMÉK. NEM HAGYTA JÓVÁ A MOJANG VAGY A MICROSOFT, ÉS NEM KAPCSOLÓDIK HOZZÁJUK.
-  aiAgentApiKeyDescription: Állítson be OpenAI-kompatibilis szolgáltatót, például OpenAI-t vagy Claude-hoz használható átjárót. A kulcs helyileg, ezen az eszközön lesz tárolva.
+  aboutLauncherNotice: NEM HIVATALOS MINECRAFT TERMÉK. NEM HAGYTA JÓVÁ A MOJANG
+    VAGY A MICROSOFT, ÉS NEM KAPCSOLÓDIK HOZZÁJUK.
+  aiAgentApiKeyDescription: Állítson be OpenAI-kompatibilis szolgáltatót, például
+    OpenAI-t vagy Claude-hoz használható átjárót. A kulcs helyileg, ezen az
+    eszközön lesz tárolva.
   aiAgentApiKeyPlaceholder: Illeszd be az API-kulcsot…
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 vagy claude-sonnet-4-5
@@ -2061,14 +2274,18 @@ setting:
     themeName: Téma neve
     themeNameHint: A téma mentéséhez használt név
     loadConfirmTitle: Lecseréled az aktuális témát?
-    loadConfirmMessage: A mentett téma betöltése lecseréli az aktuális témát. Készíts biztonsági mentést.
+    loadConfirmMessage: A mentett téma betöltése lecseréli az aktuális témát.
+      Készíts biztonsági mentést.
     loadTheme: Téma betöltése
   about: Körülbelül
-  aboutBmclDescription: A BMCL API kényelmes letöltéseket biztosít a Kínai Kontinensen lévő felhasználók számára
+  aboutBmclDescription: A BMCL API kényelmes letöltéseket biztosít a Kínai
+    Kontinensen lévő felhasználók számára
   aboutContributors: 🧑‍💻 Közreműködők 🧑‍💻
-  aboutDenoDescription: Az XMCL a Deno Deploy egyszerű platformját használja kiszolgáló nélküli JavaScript alkalmazásokhoz
+  aboutDenoDescription: Az XMCL a Deno Deploy egyszerű platformját használja
+    kiszolgáló nélküli JavaScript alkalmazásokhoz
   aboutLicense: MIT LICENSE
-  aboutLicenseInfo: Ingyenes kódaláírás Windows alatt a SignPath.io által biztosított, SignPath Foundation által tanúsított
+  aboutLicenseInfo: Ingyenes kódaláírás Windows alatt a SignPath.io által
+    biztosított, SignPath Foundation által tanúsított
   aboutSponsors: 😇 Szponzorok 😇
   advancedJavaOptions: Haladó Java beállítások
   advancedSettings: Speciális beállítások
@@ -2078,7 +2295,8 @@ setting:
     official: Eredeti (Mojang)
   appearance: Megjelenés
   appearanceDescription: Az indító megjelenésének testreszabása
-  appxUpdateHint: A Launcher letölti és futtatja a telepítőt. Ha a felugró telepítő nem sikerült, kérlek futtasd manuálisan.
+  appxUpdateHint: A Launcher letölti és futtatja a telepítőt. Ha a felugró
+    telepítő nem sikerült, kérlek futtasd manuálisan.
   authenticationSettings: Hitelesítés
   backdropBlur: Háttérkép elmosódás
   backgroundColorAbove: Háttérszín megjelenítése fedvényként
@@ -2096,7 +2314,8 @@ setting:
   backgroundMusicUrl: Zenei URL
   backgroundMusicUrlPlaceholder: Írja be a zenéhez tartozó HTTP/HTTPS URL-t
   backgroundType: Háttérkép típusa
-  backgroundTypeDescription: Speciális hatás megjelenítése a háttérben (Ez befolyásolhatja a teljesítményt)
+  backgroundTypeDescription: Speciális hatás megjelenítése a háttérben (Ez
+    befolyásolhatja a teljesítményt)
   backgroundTypes:
     halo: Halo
     image: Kép
@@ -2129,29 +2348,37 @@ setting:
   developerMode: Fejlesztői mód
   developerModeDescription: Fejlesztői mód a saját írt mod tesztelésére irányul
   apiEnvironment: API-környezet
-  apiEnvironmentDescription: 'Válaszd ki, melyik XMCL háttérkörnyezethez csatlakozzon az indító. A Staging elkülönített tesztszervereket és külön fiók-munkameneteket használ; az alkalmazáshoz újraindítás szükséges.'
+  apiEnvironmentDescription: 'Válaszd ki, melyik XMCL háttérkörnyezethez
+    csatlakozzon az indító. A Staging elkülönített tesztszervereket és külön
+    fiók-munkameneteket használ; az alkalmazáshoz újraindítás szükséges.'
   apiEnvironmentOverriddenDescription: Ebben a munkamenetben az XMCL_API_ENV környezeti változó vezérli.
   apiEnvironmentProduction: Éles (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: Csatlakozva az XMCL Staging API-khoz (api/ai/signaling-staging.xmcl.app). Kattints a Beállítások megnyitásához.
+  apiEnvironmentStagingTooltip: Csatlakozva az XMCL Staging API-khoz
+    (api/ai/signaling-staging.xmcl.app). Kattints a Beállítások megnyitásához.
   apiEnvironmentRestartHint: Indítsd újra az XMCL-t az új API-környezet alkalmazásához.
   apiEnvironmentRestartNow: Újraindítás most
   disableTelemetry: Telemetria kikapcsolása
-  disableTelemetryDescription: Az XMCL összegyűjti a játékindítási és a felhasználói bejelentkezési eseményeket.
+  disableTelemetryDescription: Az XMCL összegyűjti a játékindítási és a
+    felhasználói bejelentkezési eseményeket.
   enableDedicatedGPUOptimization: Dedikált GPU hozzárendelése
   enableDedicatedGPUOptimizationDescription: Ez az opció dedikált GPU-t rendel a Minecraft folyamathoz.
   enableDiscord: Discord státusz engedélyezése
   enableDiscordDescription: Ez folyamatosan frissíti az launcher állapotát a discordra.
   enableSandbox: Folyamat-homokozó engedélyezése
-  enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az érzékeny fájlok védelme érdekében.
+  enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs
+    rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az
+    érzékeny fájlok védelme érdekében.
   enterUrl: Írja be az URL-t
   exportSettings: Beállítások exportálása
   exportSettingsHint: Jelenlegi beállítások mentése fájlba
   general: Általános
   githubRelease: Github kiadás
   globalJava: Előnyben részesített Java
-  globalJavaHint: Automatikus módban először ezt a Java-t próbálja meg, és csak akkor tér vissza az automatikus felismeréshez, ha az nem kompatibilis a játékverzióval.
+  globalJavaHint: Automatikus módban először ezt a Java-t próbálja meg, és csak
+    akkor tér vissza az automatikus felismeréshez, ha az nem kompatibilis a
+    játékverzióval.
   globalSetting: Globális példány beállítás
   globalSettingHint: Az példány alapértelmezés szerint ezeket a beállításokat fogja használni.
   importSettings: Beállítások importálása
@@ -2170,7 +2397,8 @@ setting:
     noCompatibleBuilds: Nem található kompatibilis Java-build.
     retry: Újrapróbálkozás
     preferredVendor: Előnyben részesített Java-szolgáltató
-    preferredVendorDescription: Automatikus Java-telepítéskor ezt a szolgáltatót részesíti előnyben a program.
+    preferredVendorDescription: Automatikus Java-telepítéskor ezt a szolgáltatót
+      részesíti előnyben a program.
     showAllVersions: Összes verzió
   javaProfiles: Java-profilok
   language: Nyelv
@@ -2182,17 +2410,22 @@ setting:
   layoutDescription: Válaszd ki az indító felületének elrendezését.
   layoutTitle: Elrendezési stílus
   expandNewInstances: 'Új példányok megnyitása kibontott nézetben'
-  expandNewInstancesDescription: 'Az új példányok kibontott irányítópulttal nyílnak meg. A meglévő példányok elrendezése nem változik.'
+  expandNewInstancesDescription: 'Az új példányok kibontott irányítópulttal
+    nyílnak meg. A meglévő példányok elrendezése nem változik.'
   modrinthLayout: 'Modrinth-stílusú példánynézet'
-  modrinthLayoutDescription: 'A példányok megjelenítése a Modrinth alkalmazás stílusú fejléccel és fülsávval az alapértelmezett irányítópult helyett.'
+  modrinthLayoutDescription: 'A példányok megjelenítése a Modrinth alkalmazás
+    stílusú fejléccel és fülsávval az alapértelmezett irányítópult helyett.'
   modrinthLayoutOverview: 'Áttekintés'
   linuxEnableDedicatedGPUOptimization: Dedikált GPU engedélyezése Linuxon
-  linuxEnableDedicatedGPUOptimizationDescription: A játékot dedikált videokártyás környezeti változókkal indítja (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
+  linuxEnableDedicatedGPUOptimizationDescription: A játékot dedikált videokártyás
+    környezeti változókkal indítja (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Saját címsáv
   linuxTitlebarDescription: A natív linuxos címsor használata az launcherhez
   location: Tárolási hely
   linkedDirectoriesPrimary: Elsődleges
-  linkedDirectoriesDescription: Kezeld az elsődleges játékmappádat, és csatolj további Minecraft mappákat, hogy azok példányait, modjait és mentéseit másolás nélkül, közvetlenül tölthesd be
+  linkedDirectoriesDescription: Kezeld az elsődleges játékmappádat, és csatolj
+    további Minecraft mappákat, hogy azok példányait, modjait és mentéseit
+    másolás nélkül, közvetlenül tölthesd be
   linkedDirectoriesAdd: Mappa hozzáadása
   linkedDirectoriesScanAll: Összes újravizsgálata
   linkedDirectoriesScan: Mappa újravizsgálata
@@ -2205,13 +2438,18 @@ setting:
   linkedDirectoriesManagedError: Ez a mappa már be van állítva elsődleges játékkönyvtárként
   linkedDirectoriesAddError: Nem sikerült csatolni a kiválasztott mappát
   linkedDirectoriesConflictTitle: Duplikált példányok találhatók
-  linkedDirectoriesConflictDescription: Ugyanaz a példány több mappában is megtalálható. Válaszd ki, melyik mappa verzióját jelenítsük meg (a lemezen lévő fájlok nem törlődnek).
+  linkedDirectoriesConflictDescription: Ugyanaz a példány több mappában is
+    megtalálható. Válaszd ki, melyik mappa verzióját jelenítsük meg (a lemezen
+    lévő fájlok nem törlődnek).
   linkedDirectoriesConflictKeepBoth: Mindkét példány megjelenítése
   linkedDirectoriesConflictApply: Kijelölés alkalmazása
   manualUpdateHint: Kattints ide a frissítések kézi kereséséhez.
-  maunalUpdateHint: A verzió nem frissíthető automatikusan. Kérlek, töltsd le újra az launchert a weboldalról!
+  maunalUpdateHint: A verzió nem frissíthető automatikusan. Kérlek, töltsd le újra
+    az launchert a weboldalról!
   maxSockets: Kiszolgálónként
-  maxSocketsDescription: Korlátozza a maximálisan engedélyezhető foglalatok számát állomásonként vagy az összes állomáson összesen. A 0 azt jelenti, hogy nincs korlátozás.
+  maxSocketsDescription: Korlátozza a maximálisan engedélyezhető foglalatok számát
+    állomásonként vagy az összes állomáson összesen. A 0 azt jelenti, hogy nincs
+    korlátozás.
   maxSocketsTitle: Max HTTP foglalatok
   memoryAssignment: Memória hozzárendelés
   migrateFromOther: Importálás másik indítóból
@@ -2234,14 +2472,17 @@ setting:
     all: Összes
     legacy: Csak a Legacy verzió
   resetAllSettings: Minden beállítás visszaállítása
-  resetAllSettingsConfirmMessage: Ez véglegesen törli az összes beállítást, fiókot, példányt, csoportot és gyorsítótárazott adatot. Ez a művelet nem vonható vissza. Biztos vagy benne?
+  resetAllSettingsConfirmMessage: Ez véglegesen törli az összes beállítást,
+    fiókot, példányt, csoportot és gyorsítótárazott adatot. Ez a művelet nem
+    vonható vissza. Biztos vagy benne?
   resetAllSettingsConfirmTitle: Visszaállítja az összes beállítást?
   resetAllSettingsHint: Az indító visszaállítása gyári alapértelmezésre (mindent töröl)
   resetAllSettingsSuccess: Minden beállítás sikeresen visszaállt az alapértelmezettre.
   resetSettingsError: 'Hiba a beállítások visszaállításakor: {error}'
   resetToDefault: Visszaállítás alapértelmezettre
   resetTheme: Téma visszaállítása
-  resetThemeConfirm: Visszaállítod a téma színeit és elmosási beállításait az alapértelmezett értékekre? A többi témabeállítás nem változik.
+  resetThemeConfirm: Visszaállítod a téma színeit és elmosási beállításait az
+    alapértelmezett értékekre? A többi témabeállítás nem változik.
   select: kiválasztás
   settingsExported: A beállítások sikeresen exportálva.
   settingsImportError: Hiba a beállítások importálásakor.
@@ -2287,7 +2528,9 @@ setting:
   sidebarNotchHideDelay: Automatikus elrejtés késleltetése
   sidebarNotchMaxInstances: Látható példányok
   sidebarAlwaysVisible: Mindig látható
-  sidebarDragHint: Húzza ide vagy közvetlenül az oldalsávra az elemeket az átrendezéshez vagy szakaszok közötti áthelyezéshez. A Beállítások mindig látható marad.
+  sidebarDragHint: Húzza ide vagy közvetlenül az oldalsávra az elemeket az
+    átrendezéshez vagy szakaszok közötti áthelyezéshez. A Beállítások mindig
+    látható marad.
   sidebarDragNotchHint: Húzza a szabad mozgatáshoz, vagy engedje el egy szél közelében a dokkoláshoz
   sidebarSectionTop: Felső szakasz
   sidebarSectionBottom: Alsó szakasz
@@ -2335,7 +2578,8 @@ setting:
     system: Rendszer téma használata
   themeExport: Téma exportálása
   themeBorderRadius: Lekerekített sarkok
-  themeBorderRadiusDescription: A kártyák, párbeszédablakok, menük és panelek lekerekített sarkainak be- vagy kikapcsolása.
+  themeBorderRadiusDescription: A kártyák, párbeszédablakok, menük és panelek
+    lekerekített sarkainak be- vagy kikapcsolása.
   themeFont: Betűtípus
   themeFontDescription: Módosítsa az indító betűtípusát.
   themeFontUrl: Betűtípus URL-je
@@ -2348,7 +2592,9 @@ setting:
   themeShareDescription: Megoszthatja a témát a barátjával.
   update: Frissítés
   useBmclAPI: BMCL API használata
-  useBmclAPIDescription: Használd a BMCLAPI-t a Minecraft letöltéséhez, ha a kínai kontinensen tartózkodsz. (Ez nem befolyásolja, ha nem a kínai kontinensen tartózkodik.)
+  useBmclAPIDescription: Használd a BMCLAPI-t a Minecraft letöltéséhez, ha a kínai
+    kontinensen tartózkodsz. (Ez nem befolyásolja, ha nem a kínai kontinensen
+    tartózkodik.)
   useProxy: HTTP Proxy
   useProxyDescription: A http-kérés proxy-kiszolgálójának címe
   viewBackgroundMusic: Zenék megtekintése
@@ -2359,15 +2605,19 @@ setting:
     successInstance: Példány háttérképe frissítve.
     failed: Nem sikerült beállítani a háttérképet
   multiplayerTransport: Together adatátvitel
-  multiplayerTransportDescription: Válaszd ki a Together által használt WebRTC implementációt. A módosítás lekapcsolja az aktív résztvevőket.
+  multiplayerTransportDescription: Válaszd ki a Together által használt WebRTC
+    implementációt. A módosítás lekapcsolja az aktív résztvevőket.
   aiAgentApiKey: MI-asszisztens API-kulcs
   aiAgentApiKeyNotNeeded: Nincs szükség API-kulcsra
   aiAgentApiKeyNotNeededHint: Ehhez a modellhez vagy végponthoz nincs szükség API-kulcsra.
   aiAgentCustom: Egyéni szolgáltató
   agentControl: Ügynökvezérlés
-  agentControlDescription: Loopback MCP-kiszolgáló ezen a számítógépen. Nem jelentkezik be, és nem olvassa a fióktokeneket. Egy helyi kliens használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat.
+  agentControlDescription: Loopback MCP-kiszolgáló ezen a számítógépen. Nem
+    jelentkezik be, és nem olvassa a fióktokeneket. Egy helyi kliens
+    használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat.
   agentControlEnabled: Ügynökvezérlés engedélyezése
-  agentControlEnabledDescription: A 127.0.0.1 címen figyel, amíg az indító fut. Kikapcsolása leállítja a kiszolgálót.
+  agentControlEnabledDescription: A 127.0.0.1 címen figyel, amíg az indító fut.
+    Kikapcsolása leállítja a kiszolgálót.
   agentControlEnabledEnv: Az XMCL_AGENT_CONTROL_ENABLED felülírja ezt a kapcsolót.
   agentControlPort: Port
   agentControlPortDescription: A 0 szabad portot kér az operációs rendszertől. A kötött URL lent látható.
@@ -2387,7 +2637,8 @@ setting:
     editorPlaceholder: /* Ide írd a saját CSS kódodat */
     openInDialog: Megnyitás az asszisztens ablakban
     title: Egyéni CSS
-    warning: Az egyéni CSS lehetővé teszi az indító bármely részének testreszabását. Légy óvatos az ismeretlen forrásból származó CSS beillesztésekor.
+    warning: Az egyéni CSS lehetővé teszi az indító bármely részének testreszabását.
+      Légy óvatos az ismeretlen forrásból származó CSS beillesztésekor.
   aiAgentApiKeyClear: Kulcs törlése
   aiAgentApiKeyEmpty: Illeszd be az API-kulcsodat
   aiAgentApiKeySaved: Mentve
@@ -2403,8 +2654,40 @@ setting:
   appImageSelfMode: XMCL által kezelt (én kezelem ezt az AppImage-et)
   appImageAutoDownload: Frissítések automatikus letöltése
   appImageAutoInstall: Letöltött frissítések telepítése kilépéskor
-  appImageExternalUpdateHint: Ha alkalmazáskezelővel telepítette, ott frissítse, és tartsa meg a külső módot. Ellenkező esetben maga cserélje le az AppImage fájlt a meglévő elérési útján. Külső módban az XMCL nem tölt le és nem telepít frissítéseket, és nem módosítja az alkalmazáskezelő bejegyzéseit vagy az asztali indítókat.
-  appImageSelfUpdateHint: Csak olyan AppImage esetén válassza az önálló kezelést, amelyet maga kezel, nem pedig egy alkalmazáskezelő. A beépített frissítésekhez az AppImage abszolút elérési útja szükséges, amelynek fájlneve nem tartalmaz verziószámot (például xmcl.AppImage). Ha a név verziószámot tartalmaz, például 0.73.0, zárja be az XMCL-t, nevezze át maga a fájlt, módosítsa az asztali indítóját erre az állandó elérési útra, majd indítsa újra az alkalmazást. Addig a frissítéseket kézzel kell elvégezni. Az XMCL nem nevezi át ön helyett a fájlokat. A mód megváltoztatása után keressen újra frissítéseket.
+  appImageExternalUpdateHint: Ha alkalmazáskezelővel telepítette, ott frissítse,
+    és tartsa meg a külső módot. Ellenkező esetben maga cserélje le az AppImage
+    fájlt a meglévő elérési útján. Külső módban az XMCL nem tölt le és nem
+    telepít frissítéseket, és nem módosítja az alkalmazáskezelő bejegyzéseit
+    vagy az asztali indítókat.
+  appImageSelfUpdateHint: Csak olyan AppImage esetén válassza az önálló kezelést,
+    amelyet maga kezel, nem pedig egy alkalmazáskezelő. A beépített
+    frissítésekhez az AppImage abszolút elérési útja szükséges, amelynek
+    fájlneve nem tartalmaz verziószámot (például xmcl.AppImage). Ha a név
+    verziószámot tartalmaz, például 0.73.0, zárja be az XMCL-t, nevezze át maga
+    a fájlt, módosítsa az asztali indítóját erre az állandó elérési útra, majd
+    indítsa újra az alkalmazást. Addig a frissítéseket kézzel kell elvégezni. Az
+    XMCL nem nevezi át ön helyett a fájlokat. A mód megváltoztatása után
+    keressen újra frissítéseket.
+  themeExportZip: Export .zip
+  communityThemes:
+    title: Community Themes
+    description: Browse, download, and apply themes created by the XMCL community.
+    browse: Browse Themes
+    submit: Submit Theme
+    exportZip: Export .zip
+    searchPlaceholder: Search themes by name, author, or tag…
+    allTags: All
+    loading: Loading community themes…
+    empty: No community themes available yet.
+    noMatch: No themes match your filter.
+    downloads: "{count} downloads"
+    install: Install & Apply
+    reapply: Re-apply Theme
+    loadFailed: Failed to load community themes.
+    installFailed: Failed to install theme.
+    sortNewest: Newest
+    sortOldest: Oldest
+    sortDownloads: Most Downloaded
 settingLabel:
   global: Globális
   globalHint: Ez a beállítás követi a globális beállítást
@@ -2412,15 +2695,18 @@ settingLabel:
   localHint: Ezt a beállítást az aktuális példány módosítja
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout
+      we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
+          access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
+          heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2434,14 +2720,17 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and
+      suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest
+      a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
+      and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2468,7 +2757,8 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any
+      sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2476,7 +2766,8 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate your instances.
+    description: Tell us which launcher you used before so we can help you migrate
+      your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2502,7 +2793,8 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous
+      launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
@@ -2515,31 +2807,45 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: Az adatgyökér nem egy közös .minecraft könyvtár. Mivel az XMCL adatok könyvtárszerkezet különbözik a vanilla könyvtárszerkezettől, nem javasoljuk, hogy a a közös .minecraft könyvtárat adatgyökérként használni.
+    description: Az adatgyökér nem egy közös .minecraft könyvtár. Mivel az XMCL
+      adatok könyvtárszerkezet különbözik a vanilla könyvtárszerkezettől, nem
+      javasoljuk, hogy a a közös .minecraft könyvtárat adatgyökérként használni.
     drives: Ajánlott helyek
     name: Adatmappa beállítása
-  defaultLayoutDescription: Az alapértelmezett elrendezés a játék "példány" koncepcióját próbálja erősíteni. Úgy néz ki, mint az olyan alkalmazások, mint a Discord. Más játékindító alkalmazások, mint a Steam stb. is inspirálták.
+  defaultLayoutDescription: Az alapértelmezett elrendezés a játék "példány"
+    koncepcióját próbálja erősíteni. Úgy néz ki, mint az olyan alkalmazások,
+    mint a Discord. Más játékindító alkalmazások, mint a Steam stb. is
+    inspirálták.
   defaultPath: Alapértelmezett útvonal
   error:
-    badDataRoot: Érvénytelen könyvtár az indítóadatokhoz! Kérjük, próbálkozzon más könyvtárral!
-    exists: A kiválasztott könyvtár nem üres. Ez rendben van, de kérjük, készítsen biztonsági mentést az adatokról.
+    badDataRoot: Érvénytelen könyvtár az indítóadatokhoz! Kérjük, próbálkozzon más
+      könyvtárral!
+    exists: A kiválasztott könyvtár nem üres. Ez rendben van, de kérjük, készítsen
+      biztonsági mentést az adatokról.
     invalidChar: |-
       Az elérési út érvénytelen karaktereket tartalmaz!
       Ez okozhatja, hogy a Minecraft nem kezdődik!
       A plakán csak angol karaktereket és szimbólumot használ!
-    noPermission: Az launchernek nincs jogosultsága a kiválasztott könyvtárhoz! Kérlek, próbálj meg egy másikat.
+    noPermission: Az launchernek nincs jogosultsága a kiválasztott könyvtárhoz!
+      Kérlek, próbálj meg egy másikat.
     nonDictionary: A kiválasztott útvonal egy fájl! Kérlek válasszon ki egy könyvtárat!
-  focusLayoutDescription: A fókusz elrendezés a Minecraft Launcher régi elrendezése. Ezt úgy tervezték egyetlen példány vagy néhány példány használatára tervezték.
+  focusLayoutDescription: A fókusz elrendezés a Minecraft Launcher régi
+    elrendezése. Ezt úgy tervezték egyetlen példány vagy néhány példány
+    használatára tervezték.
   game:
     name: Létező játék beimportálása
   locale:
-    description: Válaszd ki a kívánt nyelvet, ha van! Ha nem látod az anyanyelvedet, és segíteni szeretnél, akkor látogass el a Githubra, hogy pull requesteket küldj a fordításhoz!
+    description: Válaszd ki a kívánt nyelvet, ha van! Ha nem látod az anyanyelvedet,
+      és segíteni szeretnél, akkor látogass el a Githubra, hogy pull requesteket
+      küldj a fordításhoz!
     language: Nyelv
     name: Nyelv beállítása
   path: Jelenlegi útvonal
 shaderPack:
   linkShared: Árnyékolócsomagok megosztása példányok között
-  linkSharedHint: Kösse össze ennek a példánynak a shaderpacks mappáját a globális megosztott mappával, hogy minden példány ugyanazokat az árnyékolócsomagokat használja. A meglévő csomagok a megosztott mappába kerülnek.
+  linkSharedHint: Kösse össze ennek a példánynak a shaderpacks mappáját a globális
+    megosztott mappával, hogy minden példány ugyanazokat az árnyékolócsomagokat
+    használja. A meglévő csomagok a megosztott mappába kerülnek.
   disabled: Shader pack kikapcsolása
   dropHint: Shader pack importálása
   empty: Nincs kijelölt shader csomag
@@ -2564,12 +2870,18 @@ shaderPack:
     badge: "Fordított"
     dirInstance: "ebben a példányban"
     dirShared: "ebben a példányban és a megosztott mappában"
-    shareLinkedHint: "Ez a példány már megosztja a shaderpacks mappáját; a másolat közvetlenül oda kerül."
-    shareLocalHint: "Nincs bejelölve — a másolat csak ennek a példánynak a shaderpacks mappájába kerül mentésre."
-    shareNotLinkedHint: "Bejelölve — egy további másolat is készül a megosztott mappába a többi példány számára; ez a példány továbbra is listázza."
+    shareLinkedHint: "Ez a példány már megosztja a shaderpacks mappáját; a másolat
+      közvetlenül oda kerül."
+    shareLocalHint: "Nincs bejelölve — a másolat csak ennek a példánynak a
+      shaderpacks mappájába kerül mentésre."
+    shareNotLinkedHint: "Bejelölve — egy további másolat is készül a megosztott
+      mappába a többi példány számára; ez a példány továbbra is listázza."
     shareTitle: "Fordított shader csomag megosztása"
     writtenTo: "{file} létrehozva ({dir}), {count} új fordítással"
-    disclosure: "Az indítás elküldi a shader csomag hiányzó nyelvi bejegyzéseit a beállított AI szolgáltatódnak. Az eredeti fájl változatlan marad. Használathoz válaszd ki a lefordított ZIP fájlt a játékban. Újrafordításkor az azonos nevű másolat felülíródik."
+    disclosure: "Az indítás elküldi a shader csomag hiányzó nyelvi bejegyzéseit a
+      beállított AI szolgáltatódnak. Az eredeti fájl változatlan marad.
+      Használathoz válaszd ki a lefordított ZIP fájlt a játékban.
+      Újrafordításkor az azonos nevű másolat felülíródik."
 shared:
   collapse: Összecsukás
   expand: Kibontás
@@ -2690,7 +3002,8 @@ turnRegion:
   liaoning: Liaoning, Kína
   po: Lengyelország
 tutorial:
-  feedbackDescription: Ha bármilyen probléma merül fel, kérlek, kattints erre a gombra, hogy visszajelzést küldj!
+  feedbackDescription: Ha bármilyen probléma merül fel, kérlek, kattints erre a
+    gombra, hogy visszajelzést küldj!
   hideNewsHeaderDescription: Kattints ide a hírszalag elrejtéséhez.
   instance:
     appearanceThemeDescription: Egyéni háttérkép, színek és vizuális stílus beállítása ehhez a példányhoz.
@@ -2703,33 +3016,47 @@ tutorial:
     javaTitle: Java lista
     modpackExportDescription: Építsd fel és csomagold be a konfigurált példányt megosztható modpackké.
     modpackExportTitle: Modpack exportálása
-    modpackFilesDescription: Válaszd ki a klienshez és szerverhez csomagolandó konfigurációkat, modokat és erőforrásokat.
+    modpackFilesDescription: Válaszd ki a klienshez és szerverhez csomagolandó
+      konfigurációkat, modokat és erőforrásokat.
     modpackFilesTitle: Mellékelt fájlok
     modpackMetaDescription: Add meg a modpack verzióját, készítőjét, leírását és weboldalát.
     modpackMetaTitle: Modpack részletei
-    modpackOptionsDescription: Válaszd ki a célmappát és a formátumot (pl. Modrinth vagy CurseForge modpack).
+    modpackOptionsDescription: Válaszd ki a célmappát és a formátumot (pl. Modrinth
+      vagy CurseForge modpack).
     modpackOptionsTitle: Exportálási beállítások
-    serverLaunchDescription: Indítsd el vagy állítsd le a példány dedikált szerverét közvetlenül a fejlécre kattintva.
+    serverLaunchDescription: Indítsd el vagy állítsd le a példány dedikált szerverét
+      közvetlenül a fejlécre kattintva.
     serverLaunchTitle: Szerver indítása / leállítása
-    serverPropertiesDescription: Állítsd be a portot, nehézséget, MOTD-t, játékoskorlátot és játékszabályokat.
+    serverPropertiesDescription: Állítsd be a portot, nehézséget, MOTD-t,
+      játékoskorlátot és játékszabályokat.
     serverPropertiesTitle: Szerver konfigurációja
-    serverServiceDescription: Kezeld a szervert háttérben futó rendszerszolgáltatásként (systemd vagy Windows szolgáltatás).
+    serverServiceDescription: Kezeld a szervert háttérben futó
+      rendszerszolgáltatásként (systemd vagy Windows szolgáltatás).
     serverServiceTitle: Rendszerszolgáltatás
-    serverTargetDescription: Válassz a helyi futtatás vagy a távoli Linux szerver SSH-n keresztüli kezelése között.
+    serverTargetDescription: Válassz a helyi futtatás vagy a távoli Linux szerver
+      SSH-n keresztüli kezelése között.
     serverTargetTitle: Szerver célpontja
     versionDescription: Válassz Minecraft verziót és Forge, Fabric, Quilt vagy NeoForge betöltőt.
     versionTitle: Minecraft és Betöltő verzió
-  instanceAddDescription: Erre a gombra kattintva importálhatsz létező Minecraftot vagy hozhatsz létre egy újat a vagy modcsomagot.
+  instanceAddDescription: Erre a gombra kattintva importálhatsz létező Minecraftot
+    vagy hozhatsz létre egy újat a vagy modcsomagot.
   instanceSelectDescription: Válassz ki egy példányt a kezeléshez vagy indításhoz.
   launchDescription: Kattints erre a gombra a játék telepítéséhez vagy elindításához.
   mod:
-    defaultSourceDescription: Itt kiválaszthatja a modok forrását. Vannak a Modrinth és a CurseForge által közzétett modok. Ha váltani akarsz e két tartalomszolgáltató között. Itt módosíthatod az értéket.
+    defaultSourceDescription: Itt kiválaszthatja a modok forrását. Vannak a Modrinth
+      és a CurseForge által közzétett modok. Ha váltani akarsz e két
+      tartalomszolgáltató között. Itt módosíthatod az értéket.
     defaultSourceTitle: Mod tartalom forrásának kiválasztása
-    detailDescription: Amikor kiválaszt egy elemet a bal oldalon. Látni fogja a mod részleteit. A tartalom származhat Modrinth, CurseForge vagy elemzett mod tartalmából.
+    detailDescription: Amikor kiválaszt egy elemet a bal oldalon. Látni fogja a mod
+      részleteit. A tartalom származhat Modrinth, CurseForge vagy elemzett mod
+      tartalmából.
     detailTitle: Mod részletek
-    listDescription: Megjelenítjük a telepített modokat, ha nincs inputja. A keresett modokat akkor fogja látni, ha a kulcsszó vagy a kategória kiválasztása megtörtént.
+    listDescription: Megjelenítjük a telepített modokat, ha nincs inputja. A
+      keresett modokat akkor fogja látni, ha a kulcsszó vagy a kategória
+      kiválasztása megtörtént.
     listTitle: Installed or Searched Mod
-    searchDescription: A Modrinth, CurseForge vagy a helyi gyorsítótár modjait keresheted ezzel a keresőmezővel.
+    searchDescription: A Modrinth, CurseForge vagy a helyi gyorsítótár modjait
+      keresheted ezzel a keresőmezővel.
     searchTitle: Modok keresése
   recentPlayDescription: |-
     A létrehozott játékok itt lesznek felsorolva.
@@ -2753,38 +3080,49 @@ tutorial:
     detailDescription: Ellenőrizd a tervrajz tartalmát, a modokat, és hozz létre új példányokat.
   me:
     instancesTitle: Példányok kezelése
-    instancesDescription: Tekintsd meg az összes telepített példányt, rendezd mappa vagy dátum szerint, és indítsd el.
+    instancesDescription: Tekintsd meg az összes telepített példányt, rendezd mappa
+      vagy dátum szerint, és indítsd el.
     profileTitle: Fiók és Profil
     profileDescription: Válts fiókjaid között és kezeld a bejelentkezési adatokat.
     skinTitle: Kinézet és Köpeny testreszabása
     skinDescription: Tekintsd meg karaktered 3D-ben, válts kinézetet és ölts köpenyt.
   multiplayer:
     railTitle: Hálózat és Navigáció
-    railDescription: Ellenőrizd a NAT típust, hálózati állapotot, és válts kapcsolatok és beállítások között.
+    railDescription: Ellenőrizd a NAT típust, hálózati állapotot, és válts
+      kapcsolatok és beállítások között.
     groupTitle: Csatlakozás vagy Szoba létrehozása
-    groupDescription: Adj meg egy szobakódot a csatlakozáshoz, vagy hagyd üresen saját szoba nyitásához.
+    groupDescription: Adj meg egy szobakódot a csatlakozáshoz, vagy hagyd üresen
+      saját szoba nyitásához.
     joinDescription: Kattints meglévő szobához csatlakozáshoz vagy új készítéséhez.
     contentTitle: Csatlakozott tagok és Tartalom
     contentDescription: Kezeld a tagokat, figyeld a késleltetést és oszd meg a futó játékot.
     manualDescription: Közvetlen kézi P2P kapcsolat ismerősökkel SDP adatcsere révén.
   resourcepack:
     searchTitle: Erőforráscsomagok keresése
-    searchDescription: Keress erőforráscsomagokat a Modrinth-en, CurseForge-on vagy helyi fájlokban.
+    searchDescription: Keress erőforráscsomagokat a Modrinth-en, CurseForge-on vagy
+      helyi fájlokban.
     listTitle: Erőforráscsomagok listája
-    listDescription: Böngészd a telepített csomagokat, kapcsold be/ki őket és állítsd be a prioritást.
+    listDescription: Böngészd a telepített csomagokat, kapcsold be/ki őket és
+      állítsd be a prioritást.
     detailTitle: Csomag részletei
-    detailDescription: Képernyőképek, leírások, kompatibilis Minecraft verziók és fájlok megtekintése.
+    detailDescription: Képernyőképek, leírások, kompatibilis Minecraft verziók és
+      fájlok megtekintése.
   save:
     searchTitle: Világok keresése
     searchDescription: Szűrd és keresd a jelenlegi példány világait név szerint.
     listTitle: Világok listája
     listDescription: Minden mentett világ játékmóddal, utolsó játékidővel és fájlmérettel.
     detailTitle: Világ részletei és Műveletek
-    detailDescription: Készíts biztonsági mentést, exportáld, vizsgáld a level.dat-ot vagy módosítsd a beállításokat.
+    detailDescription: Készíts biztonsági mentést, exportáld, vizsgáld a
+      level.dat-ot vagy módosítsd a beállításokat.
   settings:
-    javaDescription: Állítsd be az alapértelmezett Java futtatókörnyezetet, a preferált Java-szolgáltatót, a memóriakiosztást és a JVM indítási argumentumait. Itt különböző szolgáltatóktól is telepíthetsz Java-t.
-    navDescription: Váltás az Általános, Megjelenés, Globális játékbeállítások és Hálózat között.
-    generalDescription: Nyelv, adatmappa, frissítési csatornák és indítási beállítások konfigurálása.
+    javaDescription: Állítsd be az alapértelmezett Java futtatókörnyezetet, a
+      preferált Java-szolgáltatót, a memóriakiosztást és a JVM indítási
+      argumentumait. Itt különböző szolgáltatóktól is telepíthetsz Java-t.
+    navDescription: Váltás az Általános, Megjelenés, Globális játékbeállítások és
+      Hálózat között.
+    generalDescription: Nyelv, adatmappa, frissítési csatornák és indítási
+      beállítások konfigurálása.
     appearanceDescription: Téma, háttérképek, kiemelő színek és felületi elrendezés testreszabása.
     globalDescription: Alapértelmezett Java verzió, memóriakiosztás és JVM argumentumok megadása.
     networkDescription: Letöltési tükrök, proxy beállítások és párhuzamos feladatok határértékei.
@@ -2794,11 +3132,14 @@ tutorial:
     listTitle: Shader csomagok listája
     listDescription: Böngészd a telepített shadereket és válts közöttük gyorsan.
     detailTitle: Shader részletei
-    detailDescription: Tekintsd meg a készítőt, felbontási követelményeket, profilokat és opciókat.
+    detailDescription: Tekintsd meg a készítőt, felbontási követelményeket,
+      profilokat és opciókat.
 universalDrop:
   unknownResource: Ismeretlen
 unresolvedFiles:
-  description: Ezeket a fájlokat nem sikerült letölteni a telepítés során. Keress megfelelő forrást, telepítsd a találatokat, vagy hagyj figyelmen kívül fájlokat az indításhoz.
+  description: Ezeket a fájlokat nem sikerült letölteni a telepítés során. Keress
+    megfelelő forrást, telepítsd a találatokat, vagy hagyj figyelmen kívül
+    fájlokat az indításhoz.
   empty: Minden fájl feloldva.
   ignoreSelected: '{count} mellőzése'
   install: '{count} találat telepítése'
@@ -2818,9 +3159,12 @@ upstream:
   update: Frissítés
 user:
   demo: "Demó"
-  demoHint: "Vásárold meg a Minecraftot, hogy ezzel a Microsoft-fiókkal a teljes verziót játszhasd. Addig a játék Demó módban indul el."
+  demoHint: "Vásárold meg a Minecraftot, hogy ezzel a Microsoft-fiókkal a teljes
+    verziót játszhasd. Addig a játék Demó módban indul el."
   demoSubtitle: "Kérjük, vásárold meg a Minecraftot"
-  demoLoginBody: "Ez a Microsoft-fiók nem rendelkezik Minecrafttal. A játék Demó módban indul el. Vásárlás után frissítsd a fiókodat a teljes verzió feloldásához."
+  demoLoginBody: "Ez a Microsoft-fiók nem rendelkezik Minecrafttal. A játék Demó
+    módban indul el. Vásárlás után frissítsd a fiókodat a teljes verzió
+    feloldásához."
   demoLoginTitle: "Bejelentkezve Demó fiókkal"
   accessToken: Hozzáférési token
   authMode: Auth szolgáltatás
@@ -2838,7 +3182,9 @@ userAccount:
   removeTitle: Fiók eltávolítása
 userCape:
   changeTitle: Köpeny változtatása
-  description: 'A köpenyek különleges jutalmak, amelyeket a játékosok különböző eseményeken keresztül oldhatnak fel, kampányok és más vidám események során. Itt választhatsz a köpenyek közül amelyek jelenleg a tulajdonodban vannak:'
+  description: 'A köpenyek különleges jutalmak, amelyeket a játékosok különböző
+    eseményeken keresztül oldhatnak fel, kampányok és más vidám események során.
+    Itt választhatsz a köpenyek közül amelyek jelenleg a tulajdonodban vannak:'
   noCape: Nincs köpeny
 userService:
   add: További szolgáltatás hozzáadása
@@ -2901,7 +3247,8 @@ userSkin:
   localFile: Helyi fájl
   urlOrPlayer: URL / Játékosnév
   urlOrPlayerPlaceholder: Add meg a kép URL-jét vagy a Minecraft-felhasználónevet
-  urlOrPlayerHint: Adj meg egy közvetlen PNG-kép URL-t vagy játékosnevet a kinézet Mojangtól való lekéréséhez
+  urlOrPlayerHint: Adj meg egy közvetlen PNG-kép URL-t vagy játékosnevet a kinézet
+    Mojangtól való lekéréséhez
   dropFileHere: Húzd ide a kinézet PNG-fájlját, vagy kattints a tallózáshoz
   supportedFormats: 'Támogatott formátum: 64x64 vagy 64x32 méretű PNG-kép'
   preview: Kinézet előnézete
@@ -2962,7 +3309,8 @@ blueprint:
   import: Importálás
   openFolder: Mappa megnyitása
   refresh: Frissítés
-  empty: Nem találhatók tervrajzok. Importálj .litematic / .schem / .nbt fájlt, vagy böngéssz a piacon.
+  empty: Nem találhatók tervrajzok. Importálj .litematic / .schem / .nbt fájlt,
+    vagy böngéssz a piacon.
   dropHint: Húzd ide a tervrajzfájlokat (.litematic / .schem / .nbt) az importáláshoz.
   selectHint: Válassz ki egy tervrajzot az előnézethez.
   blocks: '{count} blokk'
@@ -2975,7 +3323,8 @@ blueprint:
   goTo: Webhely
   byAuthor: 'szerző: {author}'
   noDescription: Nincs leírás.
-  mixedSources: Az eredmények minden forrásból származnak. Néhány csak böngészhető — letöltéshez nyisd meg a webhelyét.
+  mixedSources: Az eredmények minden forrásból származnak. Néhány csak böngészhető
+    — letöltéshez nyisd meg a webhelyét.
   preview:
     loading: Előnézet betöltése...
     empty: Ez a tervrajz nem tartalmaz megjeleníthető blokkokat.
@@ -3015,7 +3364,9 @@ gamepad:
   disabledState: Letiltva
   toggle: Átkapcsolás
   disabledNotify: Vezérlő irányítás letiltva.
-  enabledNotify: Vezérlő irányítás engedélyezve! Használd az iránygombokat vagy a bal kart a navigáláshoz, a(z) {btnA} gombot a kiválasztáshoz, a(z) {btnB} gombot a visszalépéshez.
+  enabledNotify: Vezérlő irányítás engedélyezve! Használd az iránygombokat vagy a
+    bal kart a navigáláshoz, a(z) {btnA} gombot a kiválasztáshoz, a(z) {btnB}
+    gombot a visszalépéshez.
   guide:
     confirm: Kiválasztás
     navigate: Navigálás
@@ -3024,34 +3375,42 @@ gamepad:
     launch: Játék indítása
     instanceSettings: Példány beállításai
   modSuggestTitle: Vezérlő mod
-  modSuggestBody: A vezérlő Minecrafton belüli használatához vezérlő mod ajánlott. Szeretnéd telepíteni a modbetöltődhöz megfelelő modot?
+  modSuggestBody: A vezérlő Minecrafton belüli használatához vezérlő mod ajánlott.
+    Szeretnéd telepíteni a modbetöltődhöz megfelelő modot?
   modInstall: Mod telepítése
   modSkip: Kihagyás
   modDone: Kész
-  modInstalled: A vezérlő mod sikeresen telepítve! A Minecraft következő indításakor aktív lesz.
+  modInstalled: A vezérlő mod sikeresen telepítve! A Minecraft következő
+    indításakor aktív lesz.
   modInstalledNotify: '{name} telepítve a játékbeli vezérlőtámogatáshoz.'
-  modNotFound: Nem található kompatibilis verzió a(z) {loader} betöltőhöz Minecraft {version} verzióra.
+  modNotFound: Nem található kompatibilis verzió a(z) {loader} betöltőhöz
+    Minecraft {version} verzióra.
   modMidnightControlsDesc: Teljes vezérlőtámogatás képernyőn megjelenő tippekkel Fabric és Quilt esetén.
   modControllableDesc: Xbox és PlayStation vezérlőtámogatás Forge és NeoForge esetén.
   autoEnableLabel: Irányítás automatikus engedélyezése
   autoEnableHint: Automatikusan engedélyezi a vezérlővel való navigálást, ha vezérlőt észlel.
   autoOpenKeyboardLabel: Steam billentyűzet automatikus megnyitása
-  autoOpenKeyboardHint: Megnyitja a Steam képernyő-billentyűzetet szövegbeviteli mezők fókuszálásakor.
+  autoOpenKeyboardHint: Megnyitja a Steam képernyő-billentyűzetet szövegbeviteli
+    mezők fókuszálásakor.
   focusTooltipsLabel: Eszköztippek megjelenítése fókuszkor
   focusTooltipsHint: Megjeleníti az eszköztippeket, amikor vezérlővel navigálsz az elemek között.
   disableModPromptLabel: Vezérlő mod javaslatok letiltása
   disableModPromptHint: Ne ajánlja fel vezérlő modok telepítését vezérlővel való indításkor.
   settingSteamTitle: Indító hozzáadása a Steamhez
-  steamAddedNotify: Az indító sikeresen hozzáadva a Steam könyvtárhoz! A megjelenítéshez indítsd újra a Steamet.
+  steamAddedNotify: Az indító sikeresen hozzáadva a Steam könyvtárhoz! A
+    megjelenítéshez indítsd újra a Steamet.
   steamAlreadyAddedNotify: Az indító már szerepel a Steam könyvtáradban.
   steamDeckTitle: Steam Deck észlelve
-  steamDeckDesc: Észleltük, hogy Steam Decken futtatod az alkalmazást. Szeretnéd hozzáadni az XMCL-t nem Steam játékként a Steam könyvtáradhoz a teljes Steam átfedés és vezérlőintegráció érdekében Játék módban?
+  steamDeckDesc: Észleltük, hogy Steam Decken futtatod az alkalmazást. Szeretnéd
+    hozzáadni az XMCL-t nem Steam játékként a Steam könyvtáradhoz a teljes Steam
+    átfedés és vezérlőintegráció érdekében Játék módban?
   steamDeckAddBtn: Hozzáadás a Steamhez ({btn})
   steamDeckCancelBtn: Mégse ({btn})
   disconnected: Vezérlő leválasztva
 bigPicture:
   title: Big Picture mód
-  description: Teljes képernyős, kanapéra és vezérlőre tervezett felület a Steam Big Picture ihletésével.
+  description: Teljes képernyős, kanapéra és vezérlőre tervezett felület a Steam
+    Big Picture ihletésével.
   enter: Belépés Big Picture módba
   exit: Kilépés a Big Picture módból
   launchByDefault: Indítás alapértelmezetten Big Picture módban
@@ -3189,7 +3548,8 @@ bigPicture:
   createInstanceFailed: Nem sikerült létrehozni a példányt
   instanceCreatedSuccess: '{title} sikeresen létrehozva!'
   removeAccount: Fiók eltávolítása
-  removeAccountConfirm: 'Eltávolítod a(z) „{name}” fiókot ebből az indítóból? Később újra bejelentkezhetsz.'
+  removeAccountConfirm: 'Eltávolítod a(z) „{name}” fiókot ebből az indítóból?
+    Később újra bejelentkezhetsz.'
   quickMenuSearchPlaceholder: Műveletek vagy példányok keresése...
   modsEnabledSummary: '{enabled} / {total} engedélyezve'
   modToggleFailed: Nem sikerült átkapcsolni a modot
@@ -3198,7 +3558,8 @@ bigPicture:
   launchWorldFailed: Nem sikerült elindítani a világot
   shaderEngineActive: '{name} aktív'
   shaderEngineRecommended: Iris vagy OptiFine ajánlott
-  shaderEngineRequiredHint: Telepítsd az Iris, Oculus vagy OptiFine modot ebbe a példányba a shader csomagok aktiválásához.
+  shaderEngineRequiredHint: Telepítsd az Iris, Oculus vagy OptiFine modot ebbe a
+    példányba a shader csomagok aktiválásához.
   installedCount: '{count} telepítve'
   shaderOffDesc: Külső shaderek letiltása
   blueprintsCount: '{count} tervrajz és séma ebben a példányban'
@@ -3209,7 +3570,8 @@ bigPicture:
   targetInstance: Célpéldány
   noJavaInstanceSelected: Nincs elérhető Java Edition példány
   targetWorld: Célvilág
-  noWorldsForDatapack: Hozz létre vagy nyiss meg egy világot ebben a példányban adatcsomag telepítése előtt.
+  noWorldsForDatapack: Hozz létre vagy nyiss meg egy világot ebben a példányban
+    adatcsomag telepítése előtt.
   loadingVersions: Verziók betöltése…
   loadVersionsFailed: Nem sikerült betölteni a projekt verzióit
   datapacks: Adatcsomagok
@@ -3234,15 +3596,19 @@ xmclAccount:
   accountSummary: Fiók
   confirmMerge: Fiókok egyesítésének megerősítése
   createdAt: 'Létrehozva: {date}'
-  description: A jelszavas vagy jelszó nélküli XMCL fiókod, amely független a Minecraft játékfiókoktól.
+  description: A jelszavas vagy jelszó nélküli XMCL fiókod, amely független a
+    Minecraft játékfiókoktól.
   gameAccountsSeparate: A játékfiók törlése nem választja le az XMCL bejelentkezési módot.
   guest: Vendég
-  identityConflict: Ez a(z) {provider} bejelentkezési mód már egy másik XMCL fiókhoz tartozik. A fiókok soha nem egyesülnek automatikusan.
+  identityConflict: Ez a(z) {provider} bejelentkezési mód már egy másik XMCL
+    fiókhoz tartozik. A fiókok soha nem egyesülnek automatikusan.
   linkAccountWith: 'Fiók összekapcsolása:'
   mergePreview: A megerősítés előtt tekintsd át az átvitelre kerülő elemeket.
-  mergeNeedsSession: Jelentkezz be abba az XMCL fiókba, amelyet meg szeretnél tartani az egyesítés előtt.
+  mergeNeedsSession: Jelentkezz be abba az XMCL fiókba, amelyet meg szeretnél
+    tartani az egyesítés előtt.
   mergeQueued: A fiókok egyesítése folyamatban van.
-  requestFailed: Az XMCL fiókszolgáltatás nem tudta teljesíteni a kérést. A játékfiókod változatlan maradt.
+  requestFailed: Az XMCL fiókszolgáltatás nem tudta teljesíteni a kérést. A
+    játékfiókod változatlan maradt.
   reviewMerge: Egyesítés áttekintése
   session: Munkamenet
   sessionActive: Aktív
@@ -3265,7 +3631,8 @@ minecraftFriends:
   errors:
     cannotAddSelf: Nem küldhetsz barátfelkérést magadnak.
     duplicate: Ez a játékos már a listádon van.
-    friendsDisabled: A Minecraft-fiókodban a barátok funkció le van tiltva. Engedélyezd a fiókbeállításokban, majd próbáld újra.
+    friendsDisabled: A Minecraft-fiókodban a barátok funkció le van tiltva.
+      Engedélyezd a fiókbeállításokban, majd próbáld újra.
     generic: Valami hiba történt. Kérjük, próbáld újra.
     invalidName: A Minecraft felhasználónévnek 3 és 16 karakter között kell lennie.
     inviteRejected: A játékos letiltotta a barátokat, vagy nem fogad meghívásokat.
@@ -3273,7 +3640,8 @@ minecraftFriends:
     unknownProfile: Nem találtunk ilyen nevű játékost.
   expiresRelative: 'Lejárat: {time}'
   friends: Barátok
-  heroEmptyHint: Adj hozzá egy Minecraft játékost a felhasználónevével felül barátfelkérés küldéséhez.
+  heroEmptyHint: Adj hozzá egy Minecraft játékost a felhasználónevével felül
+    barátfelkérés küldéséhez.
   heroEmptyTitle: A barátlistád üres
   incoming: Beérkező felkérések
   incomingHint: 1 beérkező felkérés | {count} beérkező felkérés
@@ -3303,7 +3671,8 @@ relative:
   minutesAgo: '{count} perce | {count} perce'
   secondsAgo: '{count} másodperce | {count} másodperce'
 resourceError:
-  body: A(z) "{path}" fájl feldolgozása sikertelen ({code}). A fájl sérült, zárolt vagy hiányos lehet. Próbáld meg újra letölteni vagy eltávolítani.
+  body: A(z) "{path}" fájl feldolgozása sikertelen ({code}). A fájl sérült, zárolt
+    vagy hiányos lehet. Próbáld meg újra letölteni vagy eltávolítani.
   title: A(z) {file} fájl nem olvasható
 localCollection:
   title: Indító gyűjtemények
@@ -3318,7 +3687,9 @@ localCollection:
   addModsTo: Modok hozzáadása a(z) "{name}" gyűjteményhez
   addedModsSuccess: '{count} mod hozzáadva a gyűjteményhez'
   addSelectedMods: '{count} mod hozzáadása'
-  incompatibleAlert: '1 projekt nem kompatibilis a jelenlegi példánnyal, ezért kihagyva: | {count} projekt nem kompatibilis a jelenlegi példánnyal, ezért kihagyva:'
+  incompatibleAlert: '1 projekt nem kompatibilis a jelenlegi példánnyal, ezért
+    kihagyva: | {count} projekt nem kompatibilis a jelenlegi példánnyal, ezért
+    kihagyva:'
   projects: Nincsenek projektek | {count} projekt | {count} projekt
   modrinthSection: Modrinth fiók
   viewMods: Modok megtekintése
@@ -3327,8 +3698,10 @@ localCollection:
   noModsInCollection: Még nincsenek modok ebben a gyűjteményben
   removeEntryConfirm: Eltávolítás a gyűjteményből
   addMods: Modok hozzáadása
-  addModsHint: Adj hozzá telepített modokat a példányodból, vagy kattints a könyvjelző gombra az Áruházban.
-  addModsDialogDesc: Válaszd ki a példányból azokat a modokat, amelyeket a gyűjteménybe szeretnél foglalni.
+  addModsHint: Adj hozzá telepített modokat a példányodból, vagy kattints a
+    könyvjelző gombra az Áruházban.
+  addModsDialogDesc: Válaszd ki a példányból azokat a modokat, amelyeket a
+    gyűjteménybe szeretnél foglalni.
   addAllCurrent: Összes jelenlegi mod hozzáadása
   searchMods: Modok keresése…
   selectAll: Összes kijelölése
@@ -3337,10 +3710,13 @@ localCollection:
   alreadyInCollection: Már hozzáadva
   noMatchingMods: Nem található a keresésnek megfelelő mod
   addToCollection: Hozzáadás a gyűjteményhez
-  corrupted: A mentett gyűjtemények nem voltak olvashatók és visszaállításra kerültek. Egy biztonsági mentés készült az adatfájl mellé.
+  corrupted: A mentett gyűjtemények nem voltak olvashatók és visszaállításra
+    kerültek. Egy biztonsági mentés készült az adatfájl mellé.
 instanceRepair:
-  disabledDependency: 'Egy lehetséges függőség telepítve van, de le van tiltva: {file}. Ellenőrizd a verzióját, mielőtt engedélyezed a Modoknál.'
-  heapOomAdvice: 'Ez a jelentés Java heap memóriahiányra (OOM) utal. Ha megismétlődik, növelés előtt ellenőrizd a memóriabeállításokat.'
+  disabledDependency: 'Egy lehetséges függőség telepítve van, de le van tiltva:
+    {file}. Ellenőrizd a verzióját, mielőtt engedélyezed a Modoknál.'
+  heapOomAdvice: 'Ez a jelentés Java heap memóriahiányra (OOM) utal. Ha
+    megismétlődik, növelés előtt ellenőrizd a memóriabeállításokat.'
   title: 'Automatikus build-javítás'
   statusScanning: 'Vizsgálat...'
   statusRepairing: 'Javítás...'
@@ -3377,7 +3753,8 @@ instanceRepair:
   crashHealthy: 'Nem észlelhető friss összeomlás'
   crashIssuesFound: '{count} összeomlási ok azonosítva a legutóbbi jelentésben'
   deepReinstallTitle: 'Alap és Modloader teljes újratelepítése'
-  deepReinstallDesc: 'Verzióprofil és modloader kényszerített újratelepítése, valamint minden alapfájl ellenőrzése'
+  deepReinstallDesc: 'Verzióprofil és modloader kényszerített újratelepítése,
+    valamint minden alapfájl ellenőrzése'
   rescan: 'Újravizsgálat'
   fixSingle: 'Javítás'
   copyReport: 'Jelentés másolása'
@@ -3389,7 +3766,8 @@ instanceRepair:
   logMemoryBoosted: 'Példány RAM-korlátja növelve: {memory} MB'
   repairNow: 'Kijelöltek javítása ({count})'
   forceRepair: 'Build javításának kényszerítése'
-  bannerSuccess: 'Az automatikus javítás befejeződött ({count} elem visszaállítva). A build indításra kész!'
+  bannerSuccess: 'Az automatikus javítás befejeződött ({count} elem
+    visszaállítva). A build indításra kész!'
   bannerPartial: 'A javítás befejeződött, de {remaining} hiba még figyelmet igényel.'
   repairSuccessNotify: 'A(z) "{name}" build sikeresen javítva és ellenőrizve.'
   repairPartialNotify: 'A javítás befejeződött, {remaining} fennmaradó hibával.'
@@ -3398,20 +3776,28 @@ shareProfile:
   actionTooltip: 'Modpack-hivatkozás megosztása'
   title: 'Modpack-profil megosztása'
   loginRequiredTitle: 'Jelentkezz be a modpack megosztásához'
-  loginRequiredDescription: 'Jelentkezz be az XMCL-fiókoddal, hogy megosztható modpack-hivatkozást hozhass létre és frissíthess a barátaidnak.'
+  loginRequiredDescription: 'Jelentkezz be az XMCL-fiókoddal, hogy megosztható
+    modpack-hivatkozást hozhass létre és frissíthess a barátaidnak.'
   scanningMods: 'Modok vizsgálata ebben a profilban...'
   whatWillBeUploadedTitle: 'Mi kerül feltöltésre'
-  uploadDestinationNotice: 'Egy könnyű, egyszerű szöveges JSON-profil kerül tárolásra az XMCL felhőben ({host}).'
-  uploadIncludes: 'Tartalmazza: profil neve, Minecraft {mc} / modbetöltő verziók és {count} letölthető Modrinth / CurseForge modhivatkozás.'
-  uploadExcludes: 'Nem tartalmazza: mentések, konfigurációs fájlok, erőforráscsomagok és csak helyi modok.'
-  publicReadNotice: 'Bárki, aki rendelkezik a hivatkozással, bejelentkezés nélkül importálhatja és szinkronizálhatja a frissítéseket.'
+  uploadDestinationNotice: 'Egy könnyű, egyszerű szöveges JSON-profil kerül
+    tárolásra az XMCL felhőben ({host}).'
+  uploadIncludes: 'Tartalmazza: profil neve, Minecraft {mc} / modbetöltő verziók
+    és {count} letölthető Modrinth / CurseForge modhivatkozás.'
+  uploadExcludes: 'Nem tartalmazza: mentések, konfigurációs fájlok,
+    erőforráscsomagok és csak helyi modok.'
+  publicReadNotice: 'Bárki, aki rendelkezik a hivatkozással, bejelentkezés nélkül
+    importálhatja és szinkronizálhatja a frissítéseket.'
   includedModsCount: '{count} letölthető mod'
-  skippedModsNotice: '{count} csak helyi mod nem tölthető le a Modrinth/CurseForge oldalról, ezért ki lesz hagyva'
+  skippedModsNotice: '{count} csak helyi mod nem tölthető le a Modrinth/CurseForge
+    oldalról, ezért ki lesz hagyva'
   linkReadyTitle: 'A megosztható hivatkozás elkészült'
   revisionLabel: 'Verzió #{revision}'
   copyLink: 'Hivatkozás másolása'
   copied: 'Másolva'
-  friendPasteHint: 'Küldd el ezt a hivatkozást a barátodnak — ha kimásolja és átvált az XMCL-re (vagy beilleszti az XMCL-be), automatikusan megnyílik az importálás, és szinkronban marad.'
+  friendPasteHint: 'Küldd el ezt a hivatkozást a barátodnak — ha kimásolja és
+    átvált az XMCL-re (vagy beilleszti az XMCL-be), automatikusan megnyílik az
+    importálás, és szinkronban marad.'
   createLink: 'Megosztási hivatkozás létrehozása'
   updateLink: 'Hivatkozás frissítése'
   stopSharing: 'Megosztás leállítása'
@@ -3427,7 +3813,8 @@ shareProfile:
   togetherTabTitle: 'Megosztott profilok'
   togetherTabDescription: 'Kezeld a barátaiddal megosztott modpack-profilok hivatkozásait.'
   noSharedLinksTitle: 'Még nincs megosztott profil'
-  noSharedLinksHint: 'Használd bármely profil jobb felső sarkában a Megosztás gombot egy hivatkozás létrehozásához.'
+  noSharedLinksHint: 'Használd bármely profil jobb felső sarkában a Megosztás
+    gombot egy hivatkozás létrehozásához.'
   updatedAtLabel: 'Frissítve: {time}'
   linkedInstanceLabel: 'Kapcsolva ehhez: {name}'
   overwriteWithCurrent: 'Frissítés innen: „{name}”'
@@ -3436,12 +3823,14 @@ dedicatedServer:
   remoteModsCount: "{count} CDN mod"
   bundleSize: "Könnyű csomag {size}"
   syncModpack: "Modcsomag telepítése"
-  syncDone: "Szinkronizálva: {remote} CDN mod (szerver tölti le) · {bundled} csomagolt fájl ({size})."
+  syncDone: "Szinkronizálva: {remote} CDN mod (szerver tölti le) · {bundled}
+    csomagolt fájl ({size})."
   syncError: "Nem sikerült telepíteni a modcsomagot a dedikált szerverre."
   tabTitle: "Dedikált szerverek"
   title: "Dedikált szerverek"
   previewBadge: "Előnézet"
-  description: "Indíts dedikált felhős VM-et játékhoz, majd állítsd le a világ mentéséhez és az óradíj szüneteltetéséhez."
+  description: "Indíts dedikált felhős VM-et játékhoz, majd állítsd le a világ
+    mentéséhez és az óradíj szüneteltetéséhez."
   availableOffers: "Elérhető dedikált csomagok"
   perMonth: "/ hó"
   perHourShort: "/óra"
@@ -3449,7 +3838,10 @@ dedicatedServer:
   weeklyValuePitch: "Játssz heti {hours} órát — csak ~{price}/hó"
   valuePropEyebrow: "Fizess a játékidőért"
   valuePropTitle: "Csak azokért az órákért fizess, amikor tényleg játszotok"
-  valuePropDescription: "A hagyományos havi szerverszolgáltatókkal ellentétben, amelyek 0–24-ben számláznak akkor is, ha senki nincs fent, az alacsony havi díj biztonságban tartja a világot, az óradíj pedig csak játék közben ketyeg — heti pár óránál sokkal kedvezőbb."
+  valuePropDescription: "A hagyományos havi szerverszolgáltatókkal ellentétben,
+    amelyek 0–24-ben számláznak akkor is, ha senki nincs fent, az alacsony havi
+    díj biztonságban tartja a világot, az óradíj pedig csak játék közben ketyeg
+    — heti pár óránál sokkal kedvezőbb."
   valuePropStart: "Indítás igény szerint"
   valuePropPause: "Automatikus szünet és számlázás leállítása"
   valuePropWorld: "Világ biztonságban mentve"
@@ -3459,7 +3851,8 @@ dedicatedServer:
   tierPitchVillage: "Nehéz modpackek és nagyobb csoportok bőséges tartalékkal"
   tierRecommendedBadge: "Legnépszerűbb"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
+    one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3482,7 +3875,8 @@ dedicatedServer:
   loadError: "Nem sikerült betölteni a dedikált szervereket."
   createError: "Nem sikerült létrehozni a dedikált szervert."
   startError: "Nem sikerült elindítani a dedikált szervert."
-  startRateLimited: "Túl sok szerverindítási kísérlet. Kérjük, várj néhány percet, mielőtt újra próbálkozol."
+  startRateLimited: "Túl sok szerverindítási kísérlet. Kérjük, várj néhány percet,
+    mielőtt újra próbálkozol."
   stopError: "Nem sikerült leállítani a dedikált szervert."
   stage:
     idle: "Szüneteltetve"
@@ -3505,12 +3899,14 @@ dedicatedServer:
     saved: "Világmentés ellenőrizve. Felhős VM felszabadítása…"
     releasing: "VM felszabadításának megerősítése és futási díj elszámolása…"
     released: "A világ biztonságban archiválva van a felhőben. Az óradíj szünetel."
-    failed: "Az indítás nem fejeződött be. A zárolt összeg automatikusan visszatérítésre kerül."
+    failed: "Az indítás nem fejeződött be. A zárolt összeg automatikusan
+      visszatérítésre kerül."
   regionLabel: "Szerver régió"
   nearestBadge: "Legközelebbi"
   autoSelectedNearest: "A legközelebbi régió automatikusan kiválasztva"
   switchToNearest: "Váltás a legközelebbire ({region})"
-  regionMapHint: "Válassz a játékosaidhoz közeli régiót a legalacsonyabb késleltetés érdekében."
+  regionMapHint: "Válassz a játékosaidhoz közeli régiót a legalacsonyabb
+    késleltetés érdekében."
   comingSoon: "Hamarosan"
   regionUnavailableHint: "Ez a régió jelenleg előkészítés alatt áll, és hamarosan megnyílik."
   myServers: "Szervereim"
@@ -3535,15 +3931,18 @@ dedicatedServer:
   subdomainCancel: "Mégse"
   subdomainTaken: "Ez az aldomain már foglalt (érkezési sorrendben). Kérjük, válassz másikat."
   subdomainReserved: "Ez az aldomain fenntartott. Kérjük, válassz másikat."
-  subdomainInvalid: "Az aldomain 3–32 karakter hosszú lehet, kisbetűket, számokat vagy kötőjeleket tartalmazhat."
+  subdomainInvalid: "Az aldomain 3–32 karakter hosszú lehet, kisbetűket, számokat
+    vagy kötőjeleket tartalmazhat."
   subdomainUpdateError: "Nem sikerült frissíteni a szerver domainjét."
   connectionAddressLabel: "Szervercím / IP"
-  addressPendingHint: "Még nincs egyéni domain beállítva — indítás után megjelenik egy IP, vagy állíts be most fix domaint."
+  addressPendingHint: "Még nincs egyéni domain beállítva — indítás után megjelenik
+    egy IP, vagy állíts be most fix domaint."
   directIpShort: "Közvetlen IP:"
   signInTitle: "Bejelentkezés az XMCL Togetherbe"
   goToTogether: "Ugrás a Togetherhez"
   deployInstanceTitle: "Példány telepítése az XMCL Together szolgáltatásba"
-  deployInstanceDescription: "Válassz csomagot dedikált felhőszerver létrehozásához és a példány modcsomagjának közvetlen telepítéséhez."
+  deployInstanceDescription: "Válassz csomagot dedikált felhőszerver
+    létrehozásához és a példány modcsomagjának közvetlen telepítéséhez."
   linkExistingServer: "Vagy csatolj egy meglévő, hozzá nem rendelt szervert:"
   linkExistingServerAction: "Szerver csatolása"
   unbindInstance: "Leválasztás a példányról"
@@ -3565,11 +3964,13 @@ dedicatedServer:
   inspectLogs: "Naplók megtekintése"
   settings: "Beállítások"
   settingsTitle: "Szerverbeállítások"
-  settingsNextStartHint: "A játékmenet-beállítások módosításai a szerver következő indításakor lépnek életbe."
+  settingsNextStartHint: "A játékmenet-beállítások módosításai a szerver következő
+    indításakor lépnek életbe."
   settingsSave: "Beállítások mentése"
   settingsSaveError: "Nem sikerült menteni a szerverbeállításokat."
   idleAutoStopLabel: "Automatikus leállítás tétlenségkor (perc)"
-  idleAutoStopHint: "A szerver automatikus leállítása és a világ mentése, ha üres. 0 a kikapcsoláshoz."
+  idleAutoStopHint: "A szerver automatikus leállítása és a világ mentése, ha üres.
+    0 a kikapcsoláshoz."
   idleAutoStopOff: "Ki"
   idleAutoStopPreset: "{minutes} p"
   motdLabel: "MOTD"
@@ -3593,15 +3994,18 @@ dedicatedServer:
     spectator: "Szemlélő"
   downloadWorld: "Világ letöltése"
   downloadWorldError: "Nem sikerült létrehozni a világ letöltési linkjét."
-  downloadWorldRateLimited: "Túl sok világletöltési kérés. Kérjük, várj néhány percet, mielőtt újra próbálkozol."
+  downloadWorldRateLimited: "Túl sok világletöltési kérés. Kérjük, várj néhány
+    percet, mielőtt újra próbálkozol."
   resetWorld: "Világ visszaállítása"
   resetWorldConfirmTitle: "Visszaállítod a szerver világát?"
-  resetWorldConfirmBody: "Ez törli a(z) „{name}” archivált világpillanatképét. A következő indításkor egy teljesen új világ jön létre."
+  resetWorldConfirmBody: "Ez törli a(z) „{name}” archivált világpillanatképét. A
+    következő indításkor egy teljesen új világ jön létre."
   resetWorldConfirmAction: "Világ visszaállítása"
   resetWorldError: "Nem sikerült visszaállítani a szerver világát."
   cancelServer: "Szerver lemondása"
   cancelServerConfirmTitle: "Lemondod ezt a szervert?"
-  cancelServerConfirmBody: "Ez véglegesen lemondja a(z) „{name}” szervert, és leállítja az ismétlődő alapdíjas számlázást."
+  cancelServerConfirmBody: "Ez véglegesen lemondja a(z) „{name}” szervert, és
+    leállítja az ismétlődő alapdíjas számlázást."
   cancelServerConfirmAction: "Szerver lemondása"
   cancelServerError: "Nem sikerült lemondani a szervert."
   skippedClientMods: "{count} csak kliensoldali mod automatikusan kizárva: {mods}"
@@ -3650,12 +4054,15 @@ dedicatedServer:
   localInstanceLabel: "Helyi példány"
   notDeployedYet: "Még nincs telepítve"
   localModsCount: "{count} engedélyezett mod"
-  deployBeforeStartHint: "Indítás előtt telepítsd ennek a példánynak a modcsomagját, hogy a felhőben lévő modok egyezzenek a klienseddel."
-  runtimeMismatchHint: "A felhős futtatókörnyezet ({cloud}) eltér a helyi példányétól ({local}). A szinkronizáláshoz telepítsd újra."
+  deployBeforeStartHint: "Indítás előtt telepítsd ennek a példánynak a
+    modcsomagját, hogy a felhőben lévő modok egyezzenek a klienseddel."
+  runtimeMismatchHint: "A felhős futtatókörnyezet ({cloud}) eltér a helyi
+    példányétól ({local}). A szinkronizáláshoz telepítsd újra."
   syncStopFirstHint: "A modcsomag módosításainak újratelepítése előtt állítsd le a szervert."
   worldArchiveTitle: "Felhős világarchívum"
   settingsSaved: "Szerverbeállítások elmentve."
-  valuePropAiTroubleshooting: "Havi {count} ingyenes AI hibaelhárítás · korlátlan üzenet esetenként · további az egyenlegből"
+  valuePropAiTroubleshooting: "Havi {count} ingyenes AI hibaelhárítás · korlátlan
+    üzenet esetenként · további az egyenlegből"
   quickDiagLabel: "Gyors AI diagnosztika:"
   quickDiagStartFailed: "Nem indul"
   quickDiagCrash: "Szerver összeomlott"
@@ -3664,7 +4071,8 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
+    created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -3672,7 +4080,8 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit
+    so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -3686,14 +4095,19 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in
+    runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
+    generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in
+    {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world
+    straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
+    setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -3722,7 +4136,8 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to
+    archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -3740,7 +4155,9 @@ versionCompatibility:
   includeDisabled: "Letiltott elemek bevonása"
   loaderAvailable: "{loader} {version} támogatja a(z) {minecraft} verziót"
   loaderUnavailable: "{loader} még nem érhető el a(z) {minecraft} verzióhoz"
-  packCaveat: "A kompatibilitás a Modrinth / CurseForge oldalakon megadott játékverziókon alapul. Egyes alverzió-címke nélküli erőforráscsomagok vagy shaderek ettől még működhetnek."
+  packCaveat: "A kompatibilitás a Modrinth / CurseForge oldalakon megadott
+    játékverziókon alapul. Egyes alverzió-címke nélküli erőforráscsomagok vagy
+    shaderek ettől még működhetnek."
   empty: "Nincs a szűrőnek megfelelő elem."
   hint: "Válassz cél Minecraft verziót, majd kattints az Ellenőrzés gombra."
   applyVersion: "Alkalmazás a verzióbeállításokra"

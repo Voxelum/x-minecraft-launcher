@@ -3,12 +3,17 @@ AppAddInstanceDialog:
   createTitle: Stwórz grę
   serverTitle: Wprowadź adres serwera
 AppShareInstanceDialog:
-  alterDownloadDescription: Jeśli nie chcesz zepsuć bieżącej instancji. Możesz także utworzyć nową instancję na podstawie konfiguracji innego użytkownika. Kliknij przycisk poniżej, aby utworzyć instancję.
+  alterDownloadDescription: Jeśli nie chcesz zepsuć bieżącej instancji. Możesz
+    także utworzyć nową instancję na podstawie konfiguracji innego użytkownika.
+    Kliknij przycisk poniżej, aby utworzyć instancję.
   baseInfo: Ustawienia podstawowe
-  description: Po udostępnieniu profilu, inni będą mogli pobrać te pliki przez twój komputer.
-  editScopeDescription: Wybierz pliki, które inni gracze będą mogli pobrać po wykryciu tej uruchomionej gry w sieci LAN.
+  description: Po udostępnieniu profilu, inni będą mogli pobrać te pliki przez
+    twój komputer.
+  editScopeDescription: Wybierz pliki, które inni gracze będą mogli pobrać po
+    wykryciu tej uruchomionej gry w sieci LAN.
   editScopeTitle: Edytuj zakres udostępniania
-  downloadDescription: Sprawdź pliki, które dostarczył Ci inny użytkownik. Wybierz plik, który chcesz pobrać. Zostanie umieszczony w bieżącej instancji {name}.
+  downloadDescription: Sprawdź pliki, które dostarczył Ci inny użytkownik. Wybierz
+    plik, który chcesz pobrać. Zostanie umieszczony w bieżącej instancji {name}.
   downloadNotifyTitle: Pobierz instancję z {user}
   downloadTitle: Pobierz pliki od innych użytkowników
   filesToDownload: Wybierz pliki do pobrania
@@ -38,9 +43,11 @@ ago:
   second: '{duration} sekundę temu | {duration} sekund temu'
 askAICrash:
   copyPrompt: Skopiuj monit o zapytanie AI
-  description: Niech AI pomoże ci zrozumieć awarię gry! Postępuj zgodnie z poniższymi instrukcjami, aby zapytać AI o tę awarię gry!
+  description: Niech AI pomoże ci zrozumieć awarię gry! Postępuj zgodnie z
+    poniższymi instrukcjami, aby zapytać AI o tę awarię gry!
   selectPlatform: Otwórz platformę AI i wklej monit, który właśnie skopiowałeś.
-  agentNotConfigured: Dodaj dostawcę AI i klucz API w Ustawieniach, aby wbudowany asystent mógł zdiagnozować i naprawić ten problem.
+  agentNotConfigured: Dodaj dostawcę AI i klucz API w Ustawieniach, aby wbudowany
+    asystent mógł zdiagnozować i naprawić ten problem.
   askAgent: Zdiagnozuj za pomocą wbudowanego asystenta AI
   orExternal: lub użyj zewnętrznego AI
   setupAgent: Skonfiguruj asystenta AI
@@ -48,7 +55,8 @@ authProfileAddedNotification: Dodano profil autoryzacji {name}
 bedrock:
   installBedrockVersion: Downloading Bedrock {version}
   versionsTitle: Version manager
-  versionsHint: Download multiple Bedrock versions from Microsoft's servers and switch between them. Windows can register only one version at a time.
+  versionsHint: Download multiple Bedrock versions from Microsoft's servers and
+    switch between them. Windows can register only one version at a time.
   versionsError: Failed to load the version list. Check your network and try again.
   channel: Channel
   channelRelease: Release
@@ -64,16 +72,19 @@ bedrock:
   downloadFailed: Failed to download Bedrock {version}
   launchFailed: Failed to launch this Bedrock version
   removeFailed: Failed to remove Bedrock {version}
-  description: Minecraft Bedrock Edition jest instalowany i uruchamiany przez Microsoft Store. Musisz posiadać licencję Bedrock na swoim koncie Microsoft.
+  description: Minecraft Bedrock Edition jest instalowany i uruchamiany przez
+    Microsoft Store. Musisz posiadać licencję Bedrock na swoim koncie Microsoft.
   install: Pobierz z Microsoft Store
   installFailed: Nie udało się otworzyć Microsoft Store
   installed: 'Zainstalowano: {version}'
   launchHint: Użyj przycisku Uruchom, aby włączyć Bedrock Edition.
-  licenseRequired: Zaloguj się na konto Microsoft posiadające grę Minecraft, aby zainstalować i grać w Bedrock Edition.
+  licenseRequired: Zaloguj się na konto Microsoft posiadające grę Minecraft, aby
+    zainstalować i grać w Bedrock Edition.
   refresh: Odśwież
 backup:
   title: Kopia zapasowa i przywracanie
-  description: Twórz kopie zapasowe i przywracaj ustawienia, kolekcje, motywy oraz instancje gry
+  description: Twórz kopie zapasowe i przywracaj ustawienia, kolekcje, motywy oraz
+    instancje gry
   launcherData: Dane launchera
   includeSettingsTitle: Ustawienia launchera
   includeSettingsHint: Ogólne preferencje, język, tryb deweloperski i wygląd
@@ -94,7 +105,9 @@ backup:
   modsListOnly: Tylko lista modów (lekka)
   modsNone: Pomiń mody
   noInstancesFound: Nie znaleziono instancji w launcherze.
-  excludeLibrariesNotice: Główne biblioteki, zasoby Minecrafta i tymczasowa pamięć podręczna są automatycznie pomijane, aby zmniejszyć rozmiar archiwum. Zostaną pobrane przy uruchomieniu gry.
+  excludeLibrariesNotice: Główne biblioteki, zasoby Minecrafta i tymczasowa pamięć
+    podręczna są automatycznie pomijane, aby zmniejszyć rozmiar archiwum.
+    Zostaną pobrane przy uruchomieniu gry.
   create: Utwórz kopię
   createTitle: Utwórz archiwum kopii zapasowej XMCL
   saveDialogTitle: Zapisz archiwum kopii zapasowej XMCL
@@ -156,18 +169,24 @@ backup:
   conflictSkip: Pomiń instancje, które już istnieją na dysku
   restoreError: Nie udało się przywrócić kopii zapasowej
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check
+    the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Utwórz kopię zapasową
-  createBackupDescription: Zapisz ustawienia launchera, kolekcje, własne motywy i instancje w jednym przenośnym pliku archiwum.
+  createBackupDescription: Zapisz ustawienia launchera, kolekcje, własne motywy i
+    instancje w jednym przenośnym pliku archiwum.
   restoreBackupTitle: Przywróć kopię zapasową
-  restoreBackupDescription: Przywróć ustawienia, motywy, kolekcje lub instancje z wcześniej zapisanego archiwum.
+  restoreBackupDescription: Przywróć ustawienia, motywy, kolekcje lub instancje z
+    wcześniej zapisanego archiwum.
   portableArchiveNoticeTitle: Przenośne kopie w jednym pliku
-  portableArchiveNoticeDescription: Kopie zapasowe są zapisywane jako pojedyncze archiwa .xmclbackup. Możesz je skopiować na pendrive lub zsynchronizować z chmurą.
+  portableArchiveNoticeDescription: Kopie zapasowe są zapisywane jako pojedyncze
+    archiwa .xmclbackup. Możesz je skopiować na pendrive lub zsynchronizować z
+    chmurą.
   autoBackupTitle: Automatyczna kopia zapasowa w tle
-  autoBackupDescription: Automatycznie twórz kopie zapasowe jednej lub wielu wybranych instancji w tle według harmonogramu
+  autoBackupDescription: Automatycznie twórz kopie zapasowe jednej lub wielu
+    wybranych instancji w tle według harmonogramu
   autoBackupStatusRunning: Tworzenie kopii...
   autoBackupStatusEnabled: Włączona
   autoBackupStatusDisabled: Wyłączona
@@ -290,11 +309,13 @@ curseforgeCategory:
 dataMigration:
   apply: Rozpocznij migrację
   placeholder: Kliknij tutaj, aby wybrać katalog
-  setRootCause: Utracisz swoje dane (Mapy, Pakiety zasobów, Mody), jeśli zamkniesz launcher podczas trwającej migracji!
+  setRootCause: Utracisz swoje dane (Mapy, Pakiety zasobów, Mody), jeśli zamkniesz
+    launcher podczas trwającej migracji!
   setRootDescription: Spowoduje to zmianę lokalizacji katalogu głównego launchera.
   setRootTitle: Zmień lokalizację katalogu głównego
   unknownError: Nieznany błąd! Spróbuj ponownie lub skontaktuj się z deweloperem!
-  waitReload: Trwa migracja danych... Nie zamykaj launchera żeby nie spowodować utraty danych.
+  waitReload: Trwa migracja danych... Nie zamykaj launchera żeby nie spowodować
+    utraty danych.
 delete:
   name: Usuń {name}
   'no': Nie
@@ -312,13 +333,15 @@ diagnosis:
     name: Zła instalacja na {version}
   corruptedAssets:
     message: Launcher zainstaluje zasoby za ciebie
-    name: 'Uszkodzony zasób: {name} | Uszkodzony zasób {name} | {count} zasobów uszkodzony'
+    name: 'Uszkodzony zasób: {name} | Uszkodzony zasób {name} | {count} zasobów
+      uszkodzony'
   corruptedAssetsIndex:
     message: Launcher pobierze dla ciebie indeks zasobów
     name: Uszkodzony plik indeksu zasobów {version}.
   corruptedLibraries:
     message: Launcher zainstaluje biblioteki za ciebie
-    name: 'Uszkodzona biblioteka: {name} | Uszkodzona biblioteka: {name} | {count} biblioteki uszkodzony'
+    name: 'Uszkodzona biblioteka: {name} | Uszkodzona biblioteka: {name} | {count}
+      biblioteki uszkodzony'
   corruptedVersionJar:
     message: Kliknij, aby zainstalować tę wersję
     name: Uszkodzona wersja słoika dla gry Minecraft %{version}.
@@ -334,12 +357,14 @@ diagnosis:
     name: Nie mogę znaleźć Javy do uruchomienia Minecrafta!
   missingLibraries:
     message: Launcher zainstaluje biblioteki za ciebie
-    name: Brakująca {name} Brakująca | Biblioteka {name} Brakująca | Biblioteka {count} Brakująca | Biblioteka {count} Biblioteka
+    name: Brakująca {name} Brakująca | Biblioteka {name} Brakująca | Biblioteka
+      {count} Brakująca | Biblioteka {count} Biblioteka
   missingVersion:
     message: Kliknij, aby zainstalować tę wersję
     name: Wersja {version} nie jest zainstalowany!
   unresolvedFiles:
-    description: Nie udało się rozwiązać {count} pliku podczas instalacji | Nie udało się rozwiązać {count} plików podczas instalacji
+    description: Nie udało się rozwiązać {count} pliku podczas instalacji | Nie
+      udało się rozwiązać {count} plików podczas instalacji
     title: Nierozwiązane pliki
   unzipFileNotFound:
     description: Nie można znaleźć {file}
@@ -361,19 +386,24 @@ env:
     fit: Wybierz Dopasuj
     none: Wybierz opcję Brak
 errors:
-  BadForgeInstallerJarError: Nie można przeanalizować pliku jar instalatora forge. Może forge ma nowy format pliku instalatora format pliku? Skontaktuj się z programistami, jeśli ten problem nadal występuje.
+  BadForgeInstallerJarError: Nie można przeanalizować pliku jar instalatora forge.
+    Może forge ma nowy format pliku instalatora format pliku? Skontaktuj się z
+    programistami, jeśli ten problem nadal występuje.
   BadInstanceType: 'Nieprawidłowa instancja: {type}'
   BodyTimeoutError: Limit czasu HTTP Body
   ChecksumNotMatchError: Suma kontrolna nie pasuje! Oczekiwanie {expect}. Rzeczywisty {actual}.
   ConnectTimeoutError: Limit czasu połączenia z serwerem.
   DNSNotFoundError: Błąd wyszukiwania DNS
-  DatabaseNotOpened: Baza danych nie jest otwarta! Launcher nie będzie działał prawidłowo! Wybierz katalog do którego launcher ma dostęp. Możesz spróbować zresetować katalog główny danych na stronie ustawień.
+  DatabaseNotOpened: Baza danych nie jest otwarta! Launcher nie będzie działał
+    prawidłowo! Wybierz katalog do którego launcher ma dostęp. Możesz spróbować
+    zresetować katalog główny danych na stronie ustawień.
   DiskIsFull: |-
     Twój dysk jest pełny!
     Nie mogę nic napisać na dysku!
     Wszystkie funkcje mogą nie być funkcjonalne!
   DownloadAggregateError: Nie można pobrać pliku.
-  DownloadFileSystemError: Błąd podczas uzyskiwania dostępu do ścieżki pobierania pliku. Upewnij się, że launcher ma uprawnienia do zapisu.
+  DownloadFileSystemError: Błąd podczas uzyskiwania dostępu do ścieżki pobierania
+    pliku. Upewnij się, że launcher ma uprawnienia do zapisu.
   HeadersTimeoutError: Limit czasu nagłówka HTTP
   NotFoundError: 404 Nie znaleziono
   SocketError: Błąd gniazda serwera
@@ -381,27 +411,36 @@ errors:
   bedrockNotInstalled: Minecraft Bedrock Edition nie jest zainstalowany.
   bedrockLaunchFailed: Nie udało się uruchomić Minecraft Bedrock Edition.
   bedrockInstallFailed: Nie udało się zainicjować instalacji Minecraft Bedrock Edition.
-  CorruptedResourceMetadata: Wykryto i wyczyszczono uszkodzone metadane dla {count} zasobów. Pliki nadal działają, ale powiązanie z Modrinth/CurseForge zostało utracone i zostanie automatycznie odtworzone.
+  CorruptedResourceMetadata: Wykryto i wyczyszczono uszkodzone metadane dla
+    {count} zasobów. Pliki nadal działają, ale powiązanie z Modrinth/CurseForge
+    zostało utracone i zostanie automatycznie odtworzone.
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Nie udało się zainstalować plików Minecraft
   InstallNetworkError:
-    body: Problem z siecią przerwał instalację. Sprawdź połączenie z Internetem lub proxy i spróbuj ponownie.
+    body: Problem z siecią przerwał instalację. Sprawdź połączenie z Internetem lub
+      proxy i spróbuj ponownie.
     title: Nie udało się pobrać plików Minecraft
   InstallPermissionDenied:
-    body: Program antywirusowy lub brak uprawnień zablokował instalację. Dodaj launcher do wyjątków antywirusa lub wybierz inny folder w ustawieniach.
+    body: Program antywirusowy lub brak uprawnień zablokował instalację. Dodaj
+      launcher do wyjątków antywirusa lub wybierz inny folder w ustawieniach.
     title: Brak uprawnień do zapisu w folderze launchera
-  bedrockDownloadUrlUnavailable: Ta wersja Bedrock nie jest dostępna dla bieżącego konta Microsoft. Wersje Beta i Preview wymagają konta zapisanego do programu beta Minecraft.
+  bedrockDownloadUrlUnavailable: Ta wersja Bedrock nie jest dostępna dla bieżącego
+    konta Microsoft. Wersje Beta i Preview wymagają konta zapisanego do programu
+    beta Minecraft.
   bedrockDeveloperModeRequired: Tryb dewelopera Windows jest wymagany do zarejestrowania tej wersji Bedrock.
   bedrockRegisterFailed: Nie udało się zarejestrować tej wersji Bedrock w systemie Windows.
   bedrockVersionNotFound: Ta wersja Bedrock nie jest zainstalowana lokalnie.
   InstallBackendUnresponsive:
-    body: Proces w tle launchera przestał odpowiadać, dlatego instalacja nie mogła zostać ukończona. Zamknij całkowicie launcher i uruchom go ponownie.
+    body: Proces w tle launchera przestał odpowiadać, dlatego instalacja nie mogła
+      zostać ukończona. Zamknij całkowicie launcher i uruchom go ponownie.
     title: Launcher nie odpowiada
 eula:
   body: Zaznaczając przycisk pola wyboru, wyrażasz zgodę na {eula} gry Minecraft.
 exception:
-  http: Żądanie HTTP do {url} nie powiodło się. Kod statusu {statusCode}. {code}. Spróbuj ponownie lub sprawdź sieć. Jeśli ten błąd będzie się powtarzał, wyślij raport do zespół deweloperów.
+  http: Żądanie HTTP do {url} nie powiodło się. Kod statusu {statusCode}. {code}.
+    Spróbuj ponownie lub sprawdź sieć. Jeśli ten błąd będzie się powtarzał,
+    wyślij raport do zespół deweloperów.
 extensions:
   mrpack: Paczka modów Modrinth
   zip: Plik zip
@@ -459,13 +498,15 @@ feedback:
   kookDescription: Kook to alternatywna aplikacja dla Discorda w Chinach
   name: Informacje zwrotne
   qq: Grupa QQ
-  qqDescription: 'Wejdź do grupy opinii QQ i rozmawiaj bezpośrednio z autorami. Numer grupy: {number}'
+  qqDescription: 'Wejdź do grupy opinii QQ i rozmawiaj bezpośrednio z autorami.
+    Numer grupy: {number}'
   qqEnterGroup: Dołącz
   reddit: Reddit
   redditDescription: Dołącz do społeczności r/XMCL na Reddit
   generateReport: Wygeneruj raport
   generateSaveAs: Zapisz raport jako…
-  hint: Możesz przekazać nam opinię na GitHubie lub dołączyć do naszego serwera na Discordzie.
+  hint: Możesz przekazać nam opinię na GitHubie lub dołączyć do naszego serwera na
+    Discordzie.
 fileDetail:
   fileSize: Rozmiar pliku
   filesize: Rozmiar pliku
@@ -492,11 +533,15 @@ importModpack:
   invalidUrl: Wpisz poprawny adres URL (http:// lub https://)
   selectVersion: Wybierz wersję paczki modów
   selectVersionDescription: 'Wybierz wersję {name} do zainstalowania:'
-  pmcProtected: Planet Minecraft jest chroniony przez Cloudflare. Skopiuj ze strony bezpośredni lub alternatywny link do pobrania.
+  pmcProtected: Planet Minecraft jest chroniony przez Cloudflare. Skopiuj ze
+    strony bezpośredni lub alternatywny link do pobrania.
   netdiskTitle: Pobieranie z dysku w chmurze
-  netdiskDescription: Ta wersja paczki modów znajduje się na zewnętrznym dysku w chmurze. Kliknij poniżej, aby otworzyć stronę pobierania w przeglądarce, a następnie przeciągnij pobrany plik .zip lub .mrpack do XMCL.
+  netdiskDescription: Ta wersja paczki modów znajduje się na zewnętrznym dysku w
+    chmurze. Kliknij poniżej, aby otworzyć stronę pobierania w przeglądarce, a
+    następnie przeciągnij pobrany plik .zip lub .mrpack do XMCL.
   openNetdisk: Otwórz dysk w chmurze
-  netdiskOpened: Link do dysku w chmurze został otwarty w przeglądarce i skopiowany do schowka.
+  netdiskOpened: Link do dysku w chmurze został otwarty w przeglądarce i
+    skopiowany do schowka.
   noReleasesFound: Nie znaleziono wydań paczek modów .mrpack lub .zip w tym repozytorium.
   name: Importuj pakiet modów
 installAssets:
@@ -547,7 +592,8 @@ instance:
   duplicate: Duplikuj
   duplicatedName: Zduplikowana nazwa
   fileApi: Adres URL interfejsu API serwera synchronizacji plików
-  fileApiHint: Adres URL do synchronizacji plików instancji ze zdalnego serwera konfiguracji.
+  fileApiHint: Adres URL do synchronizacji plików instancji ze zdalnego serwera
+    konfiguracji.
   fullscreen: Pełny ekran
   height: Wysokość
   hideCard: Ukryj tę kartę
@@ -583,9 +629,11 @@ instance:
   showInstance: Pokaż folder
   updates: Aktualizacje
   useSharedOptions: Użyj udostępnionych ustawień gry
-  useSharedOptionsDesc: Spowoduje to połączenie pliku Options.txt z plikiem udostępnionym w całej instancji
+  useSharedOptionsDesc: Spowoduje to połączenie pliku Options.txt z plikiem
+    udostępnionym w całej instancji
   useSharedServersList: Użyj listy serwerów współdzielonych
-  useSharedServersListDesc: Spowoduje to połączenie pliku files.dat z plikiem udostępnionym w całej instancji
+  useSharedServersListDesc: Spowoduje to połączenie pliku files.dat z plikiem
+    udostępnionym w całej instancji
   vmOptions: Opcje JVM
   vmOptionsHint: Dodatkowe argumenty przekazywane do JVM
   vmVar: Zmienne środowiskowe
@@ -595,8 +643,10 @@ instance:
   envVarValue: Wartość
   envVarKeyPlaceholder: MY_VAR
   envVarValuePlaceholder: wartość
-  fileApiPlaceholder: Wprowadź tutaj zdalny adres synchronizacji, jeśli chcesz zachować synchronizację zasobów
-  deleteHintBedrock: Minecraft Bedrock Edition i wszystkie jej dane zostaną całkowicie usunięte z twojego komputera. Czy na pewno chcesz to zrobić?
+  fileApiPlaceholder: Wprowadź tutaj zdalny adres synchronizacji, jeśli chcesz
+    zachować synchronizację zasobów
+  deleteHintBedrock: Minecraft Bedrock Edition i wszystkie jej dane zostaną
+    całkowicie usunięte z twojego komputera. Czy na pewno chcesz to zrobić?
   monitor: Monitor pełnoekranowy
   monitorDefault: Domyślny (główny monitor)
   monitorNumber: Monitor {number}
@@ -612,9 +662,11 @@ instanceAge:
   today: Dzisiaj
 instanceAutoGroup:
   title: 'Automatycznie sortuj do folderów'
-  subtitle: 'Wybierz sposób organizacji instancji na pasku bocznym i w sekcji «Moje zasoby»'
+  subtitle: 'Wybierz sposób organizacji instancji na pasku bocznym i w sekcji
+    «Moje zasoby»'
   autoRouteTitle: 'Automatycznie sortuj nowe instancje przy tworzeniu / pobieraniu'
-  autoRouteDescription: 'Nowo zaimportowane lub pobrane paczki modów automatycznie trafią do odpowiedniego folderu.'
+  autoRouteDescription: 'Nowo zaimportowane lub pobrane paczki modów automatycznie
+    trafią do odpowiedniego folderu.'
   strategySection: 'Strategia grupowania'
   byModloader: 'Według modloadera'
   byModloaderDescription: 'Grupuj instancje według Forge, Fabric, NeoForge, Quilt, Vanilla i Bedrock.'
@@ -646,17 +698,21 @@ instanceInstallSkip:
     Jeśli potwierdzisz, że bieżące pliki są prawidłowe, możesz pominąć sprawdzanie poprawności.
 instanceSetting:
   disableAuthlibInjector: Wyłącz authlib injector
-  disableAuthlibInjectorDescription: Jeśli korzystasz z systemu skinów innej firmy. Authlib injector może pomóc w wyświetlaniu skina w grze.
+  disableAuthlibInjectorDescription: Jeśli korzystasz z systemu skinów innej
+    firmy. Authlib injector może pomóc w wyświetlaniu skina w grze.
   disableElyByAuthlib: Wyłącz zastępowanie authlib przez ely.by
-  disableElyByAuthlibDescription: Ely.by ma unikalny zamiennik authlib do wyświetlania skina uniwersalnie na każdym serwerze.
+  disableElyByAuthlibDescription: Ely.by ma unikalny zamiennik authlib do
+    wyświetlania skina uniwersalnie na każdym serwerze.
   fastLaunch: Turbo Launch
   fastLaunchHint: Ignorowanie statusu użytkownika i istniejących nierozwiązanych problemów
   hideLauncher: Ukryj launcher po uruchomieniu
   icon: Wybierz obraz
   showLog: Pokaż dziennik Minecraft
-  showLogHint: Spowoduje to wyświetlenie okna do strumieniowego przesyłania dziennika Minecraft po uruchomieniu gry
+  showLogHint: Spowoduje to wyświetlenie okna do strumieniowego przesyłania
+    dziennika Minecraft po uruchomieniu gry
   syncGameLanguage: Synchronizuj język gry
-  syncGameLanguageDescription: Automatycznie synchronizuj język Minecrafta z językiem launchera podczas uruchamiania
+  syncGameLanguageDescription: Automatycznie synchronizuj język Minecrafta z
+    językiem launchera podczas uruchamiania
 instanceTemplate:
   ftb: To jest paczka modów FTB
   preview: Podgląd paczki modów
@@ -687,7 +743,8 @@ instances:
     Zaimportuj istniejącą instancję Modrinth.
     Musisz wybrać główny folder danych Modrinth.
   addVanilla: Tworzenie z Minecrafta w stylu vanilla
-  addVanillaDescription: Import ze wspólnego folderu .minecraft. Spowoduje to zduplikowanie oryginalnego profilu gry do XMCL.
+  addVanillaDescription: Import ze wspólnego folderu .minecraft. Spowoduje to
+    zduplikowanie oryginalnego profilu gry do XMCL.
   fix: Napraw
   folderSetting: Ustawienia folderów
   importFolderDescription: Importowanie Minecrafta do launchera
@@ -695,10 +752,16 @@ instances:
   edition: Edycja
   editionJava: Edycja Java
   editionBedrock: Edycja Bedrock
-  editionBedrockHint: Edycja Bedrock jest uruchamiana przez aplikację Microsoft Store. Musisz posiadać licencję Bedrock. Mody, pakiety zasobów i inne funkcje dostępne tylko w Javie nie są dostępne.
+  editionBedrockHint: Edycja Bedrock jest uruchamiana przez aplikację Microsoft
+    Store. Musisz posiadać licencję Bedrock. Mody, pakiety zasobów i inne
+    funkcje dostępne tylko w Javie nie są dostępne.
   editionBedrockWindowsOnly: Edycja Bedrock jest obsługiwana tylko w wersji dla Windows.
   linkSharedFolders: Udostępniaj foldery między instancjami
-  linkSharedFoldersHint: Utwórz te foldery jako łącza do folderów współdzielonych launchera, aby ta instancja współdzieliła ich zawartość ze wszystkimi innymi połączonymi instancjami. To nie jest kopia — zmiany wprowadzone w jednej instancji pojawiają się we wszystkich. Niezaznaczone foldery pozostają prywatne dla tej instancji.
+  linkSharedFoldersHint: Utwórz te foldery jako łącza do folderów współdzielonych
+    launchera, aby ta instancja współdzieliła ich zawartość ze wszystkimi innymi
+    połączonymi instancjami. To nie jest kopia — zmiany wprowadzone w jednej
+    instancji pojawiają się we wszystkich. Niezaznaczone foldery pozostają
+    prywatne dla tej instancji.
   linkFailed: Nie udało się połączyć folderu {folder} z folderem współdzielonym
   addPrismDescription: Importuj istniejącą instancję PrismLauncher.
   instanceCount: '{count} instancji'
@@ -727,7 +790,8 @@ java:
   refresh: Odśwież lokalną Javę
   systemMemory: 'Wolna pamięć systemowa: {free} / {total}'
   allocation: Przydzielone
-  autoHint: Minimum rośnie wraz z liczbą zainstalowanych modów; maksimum używa dostępnej pamięci systemu.
+  autoHint: Minimum rośnie wraz z liczbą zainstalowanych modów; maksimum używa
+    dostępnej pamięci systemu.
   change: Zmień
   locationHint: Nie wybrano Javy — używana jest domyślna systemowa
   openFolder: Otwórz folder Javy
@@ -744,7 +808,8 @@ labyMod:
   empty: LabyMod nie obsługuje aktualnej wersji Minecrafta
 unauthenticatedWarning:
   title: Nie zalogowano
-  description: Nie jesteś zalogowany na żadne konto. Gra uruchomi się w trybie demo. Zaloguj się, aby uzyskać dostęp do wszystkich funkcji.
+  description: Nie jesteś zalogowany na żadne konto. Gra uruchomi się w trybie
+    demo. Zaloguj się, aby uzyskać dostęp do wszystkich funkcji.
   cancel: Anuluj
   login: Zaloguj się
   playAnyway: Mimo to uruchom
@@ -766,44 +831,64 @@ launchBlocked:
     description: Niektóre błędy powodują, że uruchomienie nie powiodło się.
     title: Uruchomienie nie powiodło się
   launchInvalidJavaPath:
-    description: Brakuje wybranej Java lub jest ona nieprawidłowa. Proszę wybrać nowy. <span class="highlight"> {javaPath} </span>
+    description: Brakuje wybranej Java lub jest ona nieprawidłowa. Proszę wybrać
+      nowy. <span class="highlight"> {javaPath} </span>
     title: Nieprawidłowa ścieżka Java
   launchJavaNoPermission:
-    description: Launcher nie ma uprawnień do wykonania java <span class="highlight"> {javaPath} </span>. Albo zmień uprawnienia pliku java lub podnieść uprawnienia launchera.
+    description: Launcher nie ma uprawnień do wykonania java <span
+      class="highlight"> {javaPath} </span>. Albo zmień uprawnienia pliku java
+      lub podnieść uprawnienia launchera.
     title: Brak pozwolenia na uruchomienie
   launchNoProperJava:
-    description: Nie można wybrać odpowiedniej Javy do uruchomienia gry. ({javaPath} jest nieważny?)
+    description: Nie można wybrać odpowiedniej Javy do uruchomienia gry. ({javaPath}
+      jest nieważny?)
     title: Nie znaleziono odpowiedniej Javy
   launchNoVersionInstalled:
-    description: Nie można rozpoznać wersji <span class="highlight">{version}</span> do uruchomienia.
+    description: Nie można rozpoznać wersji <span class="highlight">{version}</span>
+      do uruchomienia.
     title: Nie wybrano wersji
   launchSpawnProcessFailed:
-    description: Sprawdź java lub nadaj więcej uprawnień launcherowi i spróbuj ponownie. Jeśli to nadal nie działa, skontaktuj się z twórcami gry.
+    description: Sprawdź java lub nadaj więcej uprawnień launcherowi i spróbuj
+      ponownie. Jeśli to nadal nie działa, skontaktuj się z twórcami gry.
     title: Nie można uruchomić procesu gry
-  unexpectedText: Jest to nieoczekiwane. Możesz ponownie uruchomić launcher, aby złagodzić ten problem. Prosimy o kontakt z autorem, jeśli problem się powtórzy.
+  unexpectedText: Jest to nieoczekiwane. Możesz ponownie uruchomić launcher, aby
+    złagodzić ten problem. Prosimy o kontakt z autorem, jeśli problem się
+    powtórzy.
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL nie mógł odzyskać informacji o ekranie X11 z twojej sesji pulpitu. Uruchom ponownie XMCL z terminala w bieżącej sesji lub wyloguj się i zaloguj ponownie.
-    noGraphicalSession: XMCL nie działa w graficznej sesji pulpitu. Uruchom XMCL ze środowiska graficznego przed uruchomieniem gry.
-    sandboxDenied: Piaskownica aplikacji nie ma dostępu do X11. Przyznaj XMCL dostęp do gniazda X11 w uprawnieniach Flatpak i uruchom ponownie launcher.
+    environmentMissing: XMCL nie mógł odzyskać informacji o ekranie X11 z twojej
+      sesji pulpitu. Uruchom ponownie XMCL z terminala w bieżącej sesji lub
+      wyloguj się i zaloguj ponownie.
+    noGraphicalSession: XMCL nie działa w graficznej sesji pulpitu. Uruchom XMCL ze
+      środowiska graficznego przed uruchomieniem gry.
+    sandboxDenied: Piaskownica aplikacji nie ma dostępu do X11. Przyznaj XMCL dostęp
+      do gniazda X11 w uprawnieniach Flatpak i uruchom ponownie launcher.
     title: Ekran X11 niedostępny
-    xwaylandMissing: Minecraft wymaga XWayland w tej sesji Wayland. Zainstaluj pakiet XWayland dla swojej dystrybucji Linuksa, a następnie zaloguj się ponownie.
-    xwaylandNotRunning: XWayland jest zainstalowany, ale serwer X11 nie działa. Włącz XWayland w ustawieniach kompozytora i zaloguj się ponownie.
+    xwaylandMissing: Minecraft wymaga XWayland w tej sesji Wayland. Zainstaluj
+      pakiet XWayland dla swojej dystrybucji Linuksa, a następnie zaloguj się
+      ponownie.
+    xwaylandNotRunning: XWayland jest zainstalowany, ale serwer X11 nie działa.
+      Włącz XWayland w ustawieniach kompozytora i zaloguj się ponownie.
 launchFailed:
   crash: Gra się zawiesiła!!!
   description: Nie ma raportu o awarii. To jest dziennik błędów i najnowszy dziennik.
   elyByAuthlib:
-    description: Zastąpienie Authlib przez Ely.by zostało użyte dla wersji Minecraft {version}, ale ta wersja może nie być w pełni kompatybilna.
-    suggestion: Możesz wyłączyć zastąpienie Authlib Ely.by w ustawieniach instancji, aby uniknąć tego problemu.
+    description: Zastąpienie Authlib przez Ely.by zostało użyte dla wersji Minecraft
+      {version}, ale ta wersja może nie być w pełni kompatybilna.
+    suggestion: Możesz wyłączyć zastąpienie Authlib Ely.by w ustawieniach instancji,
+      aby uniknąć tego problemu.
     title: Problem zgodności Ely.by Authlib
   failedToLaunch: Uruchomienie nie powiodło się
   latestLog: Najnowszy dziennik
   title: Gra zakończyła się z nieprawidłowym kodem
 launchPreExecuteCommandFailed:
-  description: 'Polecenie wstępnego wykonania nie powiodło się z błędem: {error}. Sprawdź polecenie i spróbuj ponownie.'
+  description: 'Polecenie wstępnego wykonania nie powiodło się z błędem: {error}.
+    Sprawdź polecenie i spróbuj ponownie.'
   title: Nie powiodło się polecenie przed wykonaniem
 launchStatus:
   assigningMemory: Przypisywanie pamięci
-  elyByWarning: Zastąpienie Authlib przez Ely.by jest włączone. Niektóre wersje Minecraft mogą być niekompatybilne i powodować awarie. Możesz je wyłączyć w ustawieniach instancji, jeśli wystąpią problemy.
+  elyByWarning: Zastąpienie Authlib przez Ely.by jest włączone. Niektóre wersje
+    Minecraft mogą być niekompatybilne i powodować awarie. Możesz je wyłączyć w
+    ustawieniach instancji, jeśli wystąpią problemy.
   exit: Wyjście z gry?
   injectingAuthLib: Konfiguracja Thirdparty AuthLib
   launching: Uruchomienie...
@@ -821,13 +906,16 @@ launcherUpdate:
   automaticUnavailable: Automatyczne aktualizacje niedostępne
   automaticNotImplemented: Automatyczne aktualizacje nie są zaimplementowane dla tej platformy.
   automaticNotConfigured: Automatyczne aktualizacje nie są skonfigurowane dla tej platformy.
-  manualCheckHint: Nie sprawdzono dostępności aktualizacji. Sprawdź wydania na GitHubie pod kątem zgodnego pakietu i zainstaluj go ręcznie.
-  manualCheckRequired: Ta platforma nie obsługuje automatycznego sprawdzania ani instalowania aktualizacji. Odwiedź oficjalną stronę wydań.
+  manualCheckHint: Nie sprawdzono dostępności aktualizacji. Sprawdź wydania na
+    GitHubie pod kątem zgodnego pakietu i zainstaluj go ręcznie.
+  manualCheckRequired: Ta platforma nie obsługuje automatycznego sprawdzania ani
+    instalowania aktualizacji. Odwiedź oficjalną stronę wydań.
 localVersion:
   auto: Automatyczne obliczanie
   empty: Nie zainstalowano żadnej wersji
   hint: Bezpośrednie uruchomienie określonej wersji lokalnej
-  reinstallDescription: Jeśli uważasz, że instalacja tej wersji ma jakieś problemy, możesz spróbować zainstalować ją ponownie.
+  reinstallDescription: Jeśli uważasz, że instalacja tej wersji ma jakieś
+    problemy, możesz spróbować zainstalować ją ponownie.
   reinstallTitle: Ponowna instalacja {version}
   title: Wersja lokalna | Wersje lokalne
 logLevel:
@@ -846,41 +934,69 @@ login:
   signupDescription: Jesteś dla nas nowy?
   userRelogin: Token dostępu użytkownika wygasł. Prosimy o ponowne zalogowanie!
 loginError:
-  acquireMicrosoftTokenFailed: Nie można uzyskać tokena Microsoft. Może to być problem z siecią. Proszę ponów próbę.
+  acquireMicrosoftTokenFailed: Nie można uzyskać tokena Microsoft. Może to być
+    problem z siecią. Proszę ponów próbę.
   badNetworkOrServer: Sprawdź połączenie sieciowe! A może serwer uwierzytelniania nie działa!
   checkOwnershipFailed: Nie udało się sprawdzić własności gry. Spróbuj ponownie.
   connectionReset: Nie można się zalogować, ponieważ połączenie zostało zresetowane przez serwer
   fetchMinecraftProfileFailed: 'Nie można pobrać profilu Minecraft: {reason}'
   illegalEmail: E-mail musi być prawidłowy
   invalidCredentials: Nieprawidłowe poświadczenia. Nieprawidłowa nazwa użytkownika lub hasło.
-  loginMinecraftByXboxFailed: Nie udało się wymienić tokena Minecraft na token XBox. Upewnij się, że masz Minecraft w Xbox lub spróbuj ponownie.
+  loginMinecraftByXboxFailed: Nie udało się wymienić tokena Minecraft na token
+    XBox. Upewnij się, że masz Minecraft w Xbox lub spróbuj ponownie.
   loginXboxAgeRestricted: |-
     Nie zalogować się Xbox z powodu problemu wieku.
     Upewnij się, że wiek jest ustawiony na konto Microsoft, a wiek powyżej 18 lat.
-  loginXboxFailed: Nie można zalogować się do Xbox za pomocą tokena Microsoft. Upewnij się, że masz niezależne konto Xbox od konta Microsoft. Spróbuj ponownie.
+  loginXboxFailed: Nie można zalogować się do Xbox za pomocą tokena Microsoft.
+    Upewnij się, że masz niezależne konto Xbox od konta Microsoft. Spróbuj
+    ponownie.
   noProfileForNewUser: |-
     Nie znaleziono profilu gry!
     Jeśli jesteś nowym użytkownikiem Minecraft, zaloguj się przynajmniej raz w oficjalnym wyrzutni Minecraft.
-  requestFailed: Logowanie nie powiodło się, nie znamy dokładnej przyczyny. Prosimy o ponowienie próby.
+  requestFailed: Logowanie nie powiodło się, nie znamy dokładnej przyczyny.
+    Prosimy o ponowienie próby.
   requireEmail: Wymagany jest adres e-mail
   requirePassword: Wymagane jest hasło
   requireUsername: Nazwa użytkownika jest wymagana
   timeout: Limit czasu logowania. Spróbuj ponownie lub sprawdź sieć.
   loginCanceled: Logowanie Microsoft zostało anulowane.
   cyrillicNotAllowed: Znaki cyrylicy są niedozwolone
-  illegalOfflineUsername: Nazwa użytkownika musi mieć od 3 do 16 znaków i zawierać tylko litery alfabetu łacińskiego, cyfry i podkreślenia
-  loginMinecraftByXboxRateLimited: Usługa uwierzytelniania Minecraft firmy Microsoft tymczasowo ogranicza liczbę żądań (HTTP 429). Poczekaj chwilę i spróbuj ponownie.
-  loginMinecraftByXboxRateLimitedWithRetry: Usługa uwierzytelniania Minecraft firmy Microsoft ogranicza liczbę żądań (HTTP 429). Poczekaj około {seconds}s i spróbuj ponownie.
-  loginMinecraftByXboxServerError: Usługa uwierzytelniania Minecraft firmy Microsoft zwróciła błąd serwera (HTTP {status}). To problem po ich stronie. Spróbuj ponownie za kilka minut.
-  loginMinecraftByXboxStatus: Nie udało się wymienić tokenu Xbox na token Minecraft (HTTP {status}). Upewnij się, że ten profil Xbox posiada grę Minecraft, lub spróbuj ponownie.
-  loginXboxAdultVerification: Twoje konto Microsoft wymaga weryfikacji pełnoletności (wymaganej w niektórych regionach) przed zalogowaniem do Xbox. Otwórz {url} w przeglądarce, aby ją ukończyć, a następnie spróbuj ponownie.
-  loginXboxBadXsts: Firma Microsoft zwróciła odpowiedź XSTS bez oczekiwanych danych użytkownika. Zazwyczaj jest to tymczasowe – spróbuj ponownie za kilka minut.
-  loginXboxBanned: To konto Microsoft / Xbox zostało zablokowane lub zawieszone przez firmę Microsoft. Nie możesz zalogować się do Minecraft. Skontaktuj się z pomocą techniczną Microsoft / Xbox.
-  loginXboxChildAccount: Twoje konto Microsoft jest kontem dziecka i musi zostać dodane do Microsoft Family przed zalogowaniem do Xbox / Minecraft. Otwórz {url} w przeglądarce, aby to naprawić, a następnie spróbuj ponownie.
-  loginXboxFailedWithCode: Logowanie do Xbox za pomocą tokenu Microsoft nie powiodło się (XErr {code}). Wyszukaj ten kod w sieci lub spróbuj ponownie później.
-  loginXboxNoXboxProfile: To konto Microsoft nie ma jeszcze profilu Xbox. Otwórz {url} w przeglądarce, aby go utworzyć, a następnie spróbuj ponownie.
-  loginXboxRegionLocked: Usługa Xbox Live jest niedostępna w regionie twojego konta Microsoft. Zmień kraj/region w ustawieniach konta Microsoft i spróbuj ponownie.
-  xboxErrorGuideHint: Problemy z logowaniem? Dowiedz się, jak naprawić problemy z logowaniem do Microsoft i Xbox.
+  illegalOfflineUsername: Nazwa użytkownika musi mieć od 3 do 16 znaków i zawierać
+    tylko litery alfabetu łacińskiego, cyfry i podkreślenia
+  loginMinecraftByXboxRateLimited: Usługa uwierzytelniania Minecraft firmy
+    Microsoft tymczasowo ogranicza liczbę żądań (HTTP 429). Poczekaj chwilę i
+    spróbuj ponownie.
+  loginMinecraftByXboxRateLimitedWithRetry: Usługa uwierzytelniania Minecraft
+    firmy Microsoft ogranicza liczbę żądań (HTTP 429). Poczekaj około {seconds}s
+    i spróbuj ponownie.
+  loginMinecraftByXboxServerError: Usługa uwierzytelniania Minecraft firmy
+    Microsoft zwróciła błąd serwera (HTTP {status}). To problem po ich stronie.
+    Spróbuj ponownie za kilka minut.
+  loginMinecraftByXboxStatus: Nie udało się wymienić tokenu Xbox na token
+    Minecraft (HTTP {status}). Upewnij się, że ten profil Xbox posiada grę
+    Minecraft, lub spróbuj ponownie.
+  loginXboxAdultVerification: Twoje konto Microsoft wymaga weryfikacji
+    pełnoletności (wymaganej w niektórych regionach) przed zalogowaniem do Xbox.
+    Otwórz {url} w przeglądarce, aby ją ukończyć, a następnie spróbuj ponownie.
+  loginXboxBadXsts: Firma Microsoft zwróciła odpowiedź XSTS bez oczekiwanych
+    danych użytkownika. Zazwyczaj jest to tymczasowe – spróbuj ponownie za kilka
+    minut.
+  loginXboxBanned: To konto Microsoft / Xbox zostało zablokowane lub zawieszone
+    przez firmę Microsoft. Nie możesz zalogować się do Minecraft. Skontaktuj się
+    z pomocą techniczną Microsoft / Xbox.
+  loginXboxChildAccount: Twoje konto Microsoft jest kontem dziecka i musi zostać
+    dodane do Microsoft Family przed zalogowaniem do Xbox / Minecraft. Otwórz
+    {url} w przeglądarce, aby to naprawić, a następnie spróbuj ponownie.
+  loginXboxFailedWithCode: Logowanie do Xbox za pomocą tokenu Microsoft nie
+    powiodło się (XErr {code}). Wyszukaj ten kod w sieci lub spróbuj ponownie
+    później.
+  loginXboxNoXboxProfile: To konto Microsoft nie ma jeszcze profilu Xbox. Otwórz
+    {url} w przeglądarce, aby go utworzyć, a następnie spróbuj ponownie.
+  loginXboxRegionLocked: Usługa Xbox Live jest niedostępna w regionie twojego
+    konta Microsoft. Zmień kraj/region w ustawieniach konta Microsoft i spróbuj
+    ponownie.
+  xboxErrorGuideHint: Problemy z logowaniem? Dowiedz się, jak naprawić problemy z
+    logowaniem do Microsoft i Xbox.
   openLoginGuide: Jak naprawić ten problem
   openDiscordSupport: Nadal potrzebujesz pomocy? Dołącz do naszego Discorda
 logsCrashes:
@@ -906,12 +1022,14 @@ xmclAccount:
   expiresAt: Wygasa {date}
   gameAccountsSeparate: Usunięcie konta gry nie powoduje odłączenia metody logowania XMCL.
   guest: Gość
-  identityConflict: Ten login {provider} należy do innego konta XMCL. Konta nigdy nie są scalane automatycznie.
+  identityConflict: Ten login {provider} należy do innego konta XMCL. Konta nigdy
+    nie są scalane automatycznie.
   linkAccountWith: Połącz konto z
   mergePreview: Przed potwierdzeniem sprawdź zasoby, które zostaną przeniesione.
   mergeNeedsSession: Zaloguj się na konto XMCL, które chcesz zachować przed sprawdzeniem scalania.
   mergeQueued: Trwa scalanie kont.
-  requestFailed: Usługa konta XMCL nie mogła zrealizować tego żądania. Twoje konto gry pozostaje niezmienione.
+  requestFailed: Usługa konta XMCL nie mogła zrealizować tego żądania. Twoje konto
+    gry pozostaje niezmienione.
   reviewMerge: Sprawdź scalanie
   session: Sesja
   sessionActive: Aktywna
@@ -932,7 +1050,9 @@ minecraftFriends:
   errors:
     cannotAddSelf: Nie możesz wysłać sobie prośby o dodanie do znajomych.
     duplicate: Ten gracz jest już na twojej liście.
-    friendsDisabled: Twoje konto Minecraft ma wyłączonych znajomych lub nie może korzystać ze znajomych. Włącz znajomych w ustawieniach konta Minecraft, a następnie spróbuj ponownie.
+    friendsDisabled: Twoje konto Minecraft ma wyłączonych znajomych lub nie może
+      korzystać ze znajomych. Włącz znajomych w ustawieniach konta Minecraft, a
+      następnie spróbuj ponownie.
     generic: Coś poszło nie tak. Proszę spróbować jeszcze raz.
     invalidName: Nazwy użytkowników Minecrafta muszą mieć od 3 do 16 znaków.
     inviteRejected: Ten gracz nie ma włączonych znajomych lub nie akceptuje zaproszeń.
@@ -940,7 +1060,8 @@ minecraftFriends:
     unknownProfile: Nie mogliśmy znaleźć gracza o takim nazwisku.
   expiresRelative: Wygasa {time}
   friends: Znajomi
-  heroEmptyHint: Dodaj gracza Minecraft według nazwy użytkownika powyżej, aby wysłać prośbę o dodanie do znajomych.
+  heroEmptyHint: Dodaj gracza Minecraft według nazwy użytkownika powyżej, aby
+    wysłać prośbę o dodanie do znajomych.
   heroEmptyTitle: Twoja lista znajomych jest pusta
   incoming: Przychodzące prośby
   incomingHint: 1 przychodzące prośba | {count} przychodzące prośby
@@ -948,7 +1069,8 @@ minecraftFriends:
   outgoing: Wychodzące prośby
   privacy:
     acceptInvites: Przyjmij zaproszenia od znajomych
-    acceptInvitesHint: Gdy wyłączone, inni gracze nie mogą wysyłać Ci próśb o dodanie do znajomych.
+    acceptInvitesHint: Gdy wyłączone, inni gracze nie mogą wysyłać Ci próśb o
+      dodanie do znajomych.
     friendsEnabled: Lista znajomych włączona
   reconnectAction: Połącz ponownie
   requiresMicrosoft: Zaloguj się za pomocą konta Microsoft, aby korzystać ze znajomych.
@@ -1029,7 +1151,8 @@ mod:
   ungroup: Ungrouping
   description: Opis
   autoCategorize: Automatycznie sortuj do folderów
-  autoCategorizeHint: Automatycznie grupuje mody w foldery kategorii (Optymalizacja, Biblioteki, Świat, Rozgrywka itp.)
+  autoCategorizeHint: Automatycznie grupuje mody w foldery kategorii
+    (Optymalizacja, Biblioteki, Świat, Rozgrywka itp.)
   autoCategorizeSuccess: Mody zostały automatycznie posortowane do {count} folderów
   searchOnMcWiki: Szukaj {name} na MC-Wiki
   collapseAll: Zwiń wszystkie foldery
@@ -1069,7 +1192,8 @@ modInstall:
     {name} zostało zarchiwizowane.
     {name} nie otrzyma żadnych dalszych aktualizacji, chyba że autor zdecyduje się na rozpakowanie projektu.
   autoUpgrade:
-    description: Zmieniłeś wersję Minecraft. Czy chcesz automatycznie zaktualizować kompatybilne mody do wersji odpowiadających Minecraft {version}?
+    description: Zmieniłeś wersję Minecraft. Czy chcesz automatycznie zaktualizować
+      kompatybilne mody do wersji odpowiadających Minecraft {version}?
     'no': Pomiń
     title: Zaktualizować mody?
     'yes': Zaktualizuj mody
@@ -1105,9 +1229,11 @@ modified:
   unsaved: Twoja modyfikacja nie została zapisana!
 modpack:
   author: Nazwa autora
-  authorHint: Może to być używane do podpisywania wyeksportowanych paczek modów (CurseForge)
+  authorHint: Może to być używane do podpisywania wyeksportowanych paczek modów
+    (CurseForge)
   description: Opis
-  descriptionHint: Ogólny opis paczki modów. Może być używany do eksportowania jako paczka CurseForge.
+  descriptionHint: Ogólny opis paczki modów. Może być używany do eksportowania
+    jako paczka CurseForge.
   dropHint: Upuść plik zip paczki modów tutaj, aby zaimportować
   emitCurseforge: Emit CurseForge Modpack
   emitModrinth: Emit Modrinth Modpack
@@ -1134,11 +1260,17 @@ modpack:
   modrinthProject: Projekt Modrinth
   bindProject: Połącz projekt
   bindProjectHint: Wybierz projekt paczki modów Modrinth zarządzany przez bieżące konto.
-  bindProjectTypeImmutableHint: Modrinth blokuje typ projektu po przesłaniu jego pierwszej wersji i nie można go później zmienić. Wersje robocze projektów bez wersji można połączyć tutaj, ale projektu opublikowanego już jako mod lub paczka zasobów nie można przekształcić w paczkę modów — zamiast tego użyj opcji "Utwórz nowy projekt".
+  bindProjectTypeImmutableHint: Modrinth blokuje typ projektu po przesłaniu jego
+    pierwszej wersji i nie można go później zmienić. Wersje robocze projektów
+    bez wersji można połączyć tutaj, ale projektu opublikowanego już jako mod
+    lub paczka zasobów nie można przekształcić w paczkę modów — zamiast tego
+    użyj opcji "Utwórz nowy projekt".
   bindProjectNoProjects: Nie znaleziono projektów Modrinth dla twojego konta.
   unbindProject: Odłącz projekt
   unbindProjectConfirmTitle: Odłączyć projekt Modrinth?
-  unbindProjectConfirmMessage: Spowoduje to jedynie usunięcie lokalnego powiązania między tą instancją a projektem Modrinth. Projekt i jego wersje na Modrinth pozostaną bez zmian.
+  unbindProjectConfirmMessage: Spowoduje to jedynie usunięcie lokalnego powiązania
+    między tą instancją a projektem Modrinth. Projekt i jego wersje na Modrinth
+    pozostaną bez zmian.
   editProject: Edytuj projekt
   projectDiscovery: Odkrywanie i zgodność
   projectGallery: Galeria
@@ -1176,8 +1308,11 @@ modpack:
   publishIconUseInstance: Użyj ikony instancji
   publishIssuesUrl: URL śledzenia błędów
   publishFiles: wybranych plików
-  publishLinkageSummary: '{linked} z {total} modów/paczek zasobów/shaderów zostanie bezpośrednio połączonych z ich pobieraniem z Modrinth zamiast ponownego przesyłania.'
-  publishLinkageEmbeddedSummary: '{count} plików nie można połączyć i zostaną przesłane (wbudowane) w tej wersji.'
+  publishLinkageSummary: '{linked} z {total} modów/paczek zasobów/shaderów
+    zostanie bezpośrednio połączonych z ich pobieraniem z Modrinth zamiast
+    ponownego przesyłania.'
+  publishLinkageEmbeddedSummary: '{count} plików nie można połączyć i zostaną
+    przesłane (wbudowane) w tej wersji.'
   publishLinkageShowFiles: Pokaż pliki, które wymagają przesłania
   publishLinkageReason:
     missing-file: Plik nie został znaleziony na dysku
@@ -1209,7 +1344,9 @@ modpack:
   skippedReasonEperm: Odmowa dostępu (zablokowane przez system lub proces)
   skippedReasonEbusy: Plik jest używany przez inny program
   skippedReasonEnoent: Plik nie został znaleziony lub jest uszkodzony
-  skippedFilesNotice: Pozostałe pliki zostały pomyślnie spakowane do paczki modów. Powyższe pliki pominięto z powodu ograniczeń systemowych lub braku uprawnień.
+  skippedFilesNotice: Pozostałe pliki zostały pomyślnie spakowane do paczki modów.
+    Powyższe pliki pominięto z powodu ograniczeń systemowych lub braku
+    uprawnień.
   openExportFolder: Otwórz folder paczki modów
   closeDialog: Rozumiem
   expandAll: Rozwiń wszystkie foldery
@@ -1239,7 +1376,8 @@ modpackUpdateOrCreate:
   pickTarget: "Lub zaktualizuj istniejącą instancję bezpośrednio tym modpackiem:"
   selectInstance: "Wybierz instancję do aktualizacji"
   createNew: Utwórz nową
-  description: Instancja "{name}" dla tej paczki modów już istnieje. Czy chcesz ją zaktualizować, czy utworzyć nową?
+  description: Instancja "{name}" dla tej paczki modów już istnieje. Czy chcesz ją
+    zaktualizować, czy utworzyć nową?
   title: Instancja już istnieje
   update: Zaktualizuj istniejącą
 modrinth:
@@ -1406,15 +1544,21 @@ modrinthCard:
 multiplayer:
   joinDiscord: Dołącz do Discorda
   openConsumerPortal: Otwórz portal klienta
-  refundHint: Potrzebujesz zwrotu środków? Odwiedź portal klienta Waffo, aby zarządzać zamówieniami i subskrypcjami.
-  togetherSupportHint: Jeśli tryb wieloosobowy nie działa, dołącz do naszego Discorda i skontaktuj się z zespołem programistów. Pomożemy Ci rozwiązać problem.
-  autoShareAmbiguous: Uruchomionych jest wiele gier. Wybierz instancję hostującą świat LAN, aby XMCL mógł ją udostępnić.
+  refundHint: Potrzebujesz zwrotu środków? Odwiedź portal klienta Waffo, aby
+    zarządzać zamówieniami i subskrypcjami.
+  togetherSupportHint: Jeśli tryb wieloosobowy nie działa, dołącz do naszego
+    Discorda i skontaktuj się z zespołem programistów. Pomożemy Ci rozwiązać
+    problem.
+  autoShareAmbiguous: Uruchomionych jest wiele gier. Wybierz instancję hostującą
+    świat LAN, aby XMCL mógł ją udostępnić.
   editSharingScope: Edytuj zakres udostępniania
   gameAvailable: Gra LAN jest dostępna
   joinGame: Dołącz do gry
   noRunningInstanceToShare: Uruchom grę przed edycją zakresu udostępniania
   updateSharedInstanceConfirm: Zaktualizuj i uruchom
-  updateSharedInstanceDescription: Udostępnione mody różnią się od modów w {instance}. Zaktualizować tę instancję przed uruchomieniem, aby odpowiadała hostowi? Istniejące zmienione pliki zostaną zarchiwizowane.
+  updateSharedInstanceDescription: Udostępnione mody różnią się od modów w
+    {instance}. Zaktualizować tę instancję przed uruchomieniem, aby odpowiadała
+    hostowi? Istniejące zmienione pliki zostaną zarchiwizowane.
   updateSharedInstanceTitle: Zaktualizować udostępnioną instancję?
   addFunds: Dodaj środki
   availableBalance: Dostępne saldo
@@ -1426,17 +1570,25 @@ multiplayer:
   buyTogether: Kup Together
   cancelTogether: Anuluj plan
   checkout: Otwórz płatność Waffo
-  connectionTogetherWarning: Jeden z członków pokoju od pewnego czasu nie może się z Tobą połączyć. Wypróbuj XMCL Together, aby poprawić łączność wszystkich osób w pokoju. Tylko właściciel pokoju potrzebuje Together.
-  masterPurchaseHint: Tylko właściciel pokoju potrzebuje Together Home, aby poprawić łączność wszystkich osób w pokoju.
-  natTogetherWarning: Twój router może mieć problemy z połączeniem z właścicielem pokoju. Jeśli połączenia się nie powiodą, wypróbuj XMCL Together, aby poprawić łączność między Tobą a znajomymi. Tylko właściciel pokoju musi kupić Together dla pokoju.
+  connectionTogetherWarning: Jeden z członków pokoju od pewnego czasu nie może się
+    z Tobą połączyć. Wypróbuj XMCL Together, aby poprawić łączność wszystkich
+    osób w pokoju. Tylko właściciel pokoju potrzebuje Together.
+  masterPurchaseHint: Tylko właściciel pokoju potrzebuje Together Home, aby
+    poprawić łączność wszystkich osób w pokoju.
+  natTogetherWarning: Twój router może mieć problemy z połączeniem z właścicielem
+    pokoju. Jeśli połączenia się nie powiodą, wypróbuj XMCL Together, aby
+    poprawić łączność między Tobą a znajomymi. Tylko właściciel pokoju musi
+    kupić Together dla pokoju.
   togetherName: Minecraft Together
   trialDescription: Jeden 7-dniowy okres próbny z 1 GB ruchu przez przekaźnik.
   trialTitle: Okres próbny łączności
   tryTogether: Wypróbuj Together
   month: miesiąc
   orderStatus: 'Zamówienie Waffo: {status}'
-  planDescription: 20 GB zarządzanego ruchu przez przekaźnik miesięcznie oraz rozwiązywanie problemów z paczką modów przez AI.
-  waffoHint: Płatności są bezpiecznie realizowane w Waffo Pancake. XMCL nigdy nie otrzymuje numeru Twojej karty.
+  planDescription: 20 GB zarządzanego ruchu przez przekaźnik miesięcznie oraz
+    rozwiązywanie problemów z paczką modów przez AI.
+  waffoHint: Płatności są bezpiecznie realizowane w Waffo Pancake. XMCL nigdy nie
+    otrzymuje numeru Twojej karty.
   subscription:
     active: Aktywna
     cancelled: Anulowana
@@ -1446,7 +1598,8 @@ multiplayer:
     available: Dostępny bezpłatny okres próbny
     expired: Okres próbny wykorzystany
     unavailable: Okres próbny niedostępny
-  loginRequiredDescription: Tryb wieloosobowy P2P korzysta z usług online XMCL. Zaloguj się na konto XMCL, aby kontynuować.
+  loginRequiredDescription: Tryb wieloosobowy P2P korzysta z usług online XMCL.
+    Zaloguj się na konto XMCL, aby kontynuować.
   loginRequiredTitle: Zaloguj się do trybu wieloosobowego P2P
   complete: Kompletny
   confirm: Potwierdzenie
@@ -1470,7 +1623,9 @@ multiplayer:
   disconnectDescription: Czy na pewno chcesz rozłączyć się z użytkownikiem? {user}({id})?
   disconnected: odłączony
   enterRemoteToken: Wprowadź zdalny token
-  enterRemoteTokenHint: Gdy użytkownik wprowadzi swój token, należy wprowadzić jego token w polu tekstowym poniżej. poniżej. Kliknij przycisk Potwierdź, aby się połączyć.
+  enterRemoteTokenHint: Gdy użytkownik wprowadzi swój token, należy wprowadzić
+    jego token w polu tekstowym poniżej. poniżej. Kliknij przycisk Potwierdź,
+    aby się połączyć.
   exposedPortDescription: Port, który udostępniłeś innym peerom
   exposedPorts: Przekierowane porty
   gatheringIce: |
@@ -1495,7 +1650,8 @@ multiplayer:
   otherExposedPortDescription: Słowo portu autorstwa {user}
   placeholder: Połącz się z innymi użytkownikami, aby grać w Minecraft w sieci LAN!
   previous: Poprzedni
-  receiveHint: Po wprowadzeniu tokena przez drugą stronę połączenie zostanie utworzone automatycznie. Teraz możesz zamknąć okno dialogowe.
+  receiveHint: Po wprowadzeniu tokena przez drugą stronę połączenie zostanie
+    utworzone automatycznie. Teraz możesz zamknąć okno dialogowe.
   receiveRemoteTokenHint: Wprowadź tutaj token od swojego partnera.
   remoteToken: Zdalny token
   routerInfo: Informacje o routerze
@@ -1509,7 +1665,8 @@ multiplayer:
   connectedToMaster: Połączono z gospodarzem pokoju
   directConnection: Bezpośrednie
   master: Gospodarz
-  masterHostsGameHint: Gospodarz pokoju jest węzłem połączenia i powinien hostować świat Minecraft LAN. Przekaż rolę gospodarza przed zmianą hosta.
+  masterHostsGameHint: Gospodarz pokoju jest węzłem połączenia i powinien hostować
+    świat Minecraft LAN. Przekaż rolę gospodarza przed zmianą hosta.
   member: Członek
   joinCreatesMissingRoomHint: Jeśli ten pokój nie istnieje, utworzysz go i zostaniesz jego gospodarzem.
   relayConnection: Przekaźnik
@@ -1527,7 +1684,8 @@ multiplayer:
   billingServersNone: "Brak aktywnych serwerów w chmurze."
   billingAiTroubleshootingTitle: "Diagnostyka AI"
   billingAiTroubleshootingRemaining: "Pozostało {remaining} / {included} darmowych"
-  billingAiTroubleshootingHint: "Nielimitowana liczba wiadomości w jednym zgłoszeniu. Dodatkowe są rozliczane z salda."
+  billingAiTroubleshootingHint: "Nielimitowana liczba wiadomości w jednym
+    zgłoszeniu. Dodatkowe są rozliczane z salda."
   p2pQuickDiagLabel: "Szybka diagnostyka AI:"
   p2pDiagCantConnect: "P2P nie łączy"
   p2pDiagFriendCantJoin: "Znajomy nie może dołączyć"
@@ -1605,15 +1763,20 @@ quiltVersion:
   empty: Quilt nie obsługuje gry Minecraft {version}
 resourcepack:
   linkShared: Współdziel paczki zasobów między instancjami
-  linkSharedHint: Połącz folder resourcepacks tej instancji z globalnym folderem współdzielonym, aby wszystkie instancje używały tych samych paczek zasobów. Istniejące paczki zostaną scalone do folderu współdzielonego.
+  linkSharedHint: Połącz folder resourcepacks tej instancji z globalnym folderem
+    współdzielonym, aby wszystkie instancje używały tych samych paczek zasobów.
+    Istniejące paczki zostaną scalone do folderu współdzielonego.
   compatible: Zgodność formatu {format} z {version}
   defaultDescription: Domyślny wygląd i sposób działania Minecrafta
   delete:
-    content: Spowoduje to usunięcie pliku pakietu zasobów z dysku i nie będzie można go ponownie utworzyć. Czy na pewno chcesz to zrobić?
+    content: Spowoduje to usunięcie pliku pakietu zasobów z dysku i nie będzie można
+      go ponownie utworzyć. Czy na pewno chcesz to zrobić?
     title: Usuń pakiet zasobów
-  dropHint: Usuń pakiet zasobówUpuść folder/zip pakietu zasobów tutaj, aby go zaimportować.
+  dropHint: Usuń pakiet zasobówUpuść folder/zip pakietu zasobów tutaj, aby go
+    zaimportować.
   enable: '{count} pakietów zasobów jest włączonych'
-  incompatible: Niezgodny format pakietu zasobów ({format}). Fitin {accept}. Aktualny {actual}.
+  incompatible: Niezgodny format pakietu zasobów ({format}). Fitin {accept}.
+    Aktualny {actual}.
   name: Pakiet zasobów | Pakiety zasobów
   searchHint: Przeszukaj pakiety zasobów
   selected: Wybrane pakiety zasobów
@@ -1648,18 +1811,24 @@ save:
     exitFullscreen: Wyjdź z pełnego ekranu
     locked: Zablokowane
   linkShared: Współdziel zapisy między instancjami
-  linkSharedHint: Połącz folder saves tej instancji z globalnym folderem współdzielonym, aby wszystkie instancje współdzieliły te same światy. Istniejące zapisy zostaną scalone do folderu współdzielonego.
+  linkSharedHint: Połącz folder saves tej instancji z globalnym folderem
+    współdzielonym, aby wszystkie instancje współdzieliły te same światy.
+    Istniejące zapisy zostaną scalone do folderu współdzielonego.
   copy:
     name: Kopiuj świat
   createNew: Stwórz nowy świat
   createdWorlds: Masz {count} światów
   pasteChunks: Wklej {count} chunków
-  pasteChunksPlaceHint: Przesuń mysz do pozycji {count} chunka(ów), a następnie kliknij, aby wkleić. Istniejące fragmenty w miejscu docelowym są nadpisywane. Naciśnij Esc, aby anulować.
+  pasteChunksPlaceHint: Przesuń mysz do pozycji {count} chunka(ów), a następnie
+    kliknij, aby wkleić. Istniejące fragmenty w miejscu docelowym są
+    nadpisywane. Naciśnij Esc, aby anulować.
   pasteChunksCancel: Anuluj
   deleteChunks: Usuń chunki
   deleteChunksTitle: Usuń wybrane chunki
-  deleteChunksHint: Usuń {count} wybrane chunk(i)? Tego nie da się cofnąć. Fragmenty zostaną zregenerowane przy następnym załadowaniu obszaru do gry.
-  deleteHint: Tej operacji nie można przywrócić. Zapisane dane zostaną utracone na zawsze. Czy na pewno usunąć ten zapis?
+  deleteChunksHint: Usuń {count} wybrane chunk(i)? Tego nie da się cofnąć.
+    Fragmenty zostaną zregenerowane przy następnym załadowaniu obszaru do gry.
+  deleteHint: Tej operacji nie można przywrócić. Zapisane dane zostaną utracone na
+    zawsze. Czy na pewno usunąć ten zapis?
   deleteTitle: Usuń świat
   dropHint: Przeciągnij plik zip świata tutaj, aby zaimportować
   duplicate: Duplikuj świat
@@ -1724,7 +1893,8 @@ screenshots:
   manage: Menedżer zrzutów ekranu
   empty: Nie masz zrzutów ekranu
   emptyTitle: Jeszcze nie ma zrzutów ekranu
-  emptyDescription: Naciśnij klawisz F2 w grze, aby wykonać zrzuty ekranu lub zaimportuj zdjęcia ręcznie.
+  emptyDescription: Naciśnij klawisz F2 w grze, aby wykonać zrzuty ekranu lub
+    zaimportuj zdjęcia ręcznie.
   hint: Naciśnij F2 w grze, aby zrobić zrzut ekranu
   dropHint: Drop photos or screenshots here to add to gallery
   openFolder: Otwórz folder zrzutów ekranu
@@ -1749,7 +1919,8 @@ screenshots:
   exportSelectedSuccess: Pomyślnie wyeksportowano {count} zrzutów ekranu
   deleteSuccess: Zrzut ekranu został pomyślnie usunięty
   deleteConfirmTitle: Usunąć zrzuty ekranu?
-  deleteConfirmMessage: Czy na pewno chcesz usunąć {count} zrzutów ekranu? Tej operacji nie można cofnąć.
+  deleteConfirmMessage: Czy na pewno chcesz usunąć {count} zrzutów ekranu? Tej
+    operacji nie można cofnąć.
   selectedCount: 'Wybrano: {count}'
   selectAll: Zaznacz wszystko
   edit: Edytuj
@@ -1791,7 +1962,8 @@ screenshots:
   editorTitle: Edytuj zrzut ekranu
   layer: Warstwa
   dragToMove: Przeciągnij, aby przenieść
-  transformHint: Przeciągnij zaznaczenie, aby przenieść • Przeciągnij uchwyty, aby zmienić rozmiar • Enter, aby zatwierdzić
+  transformHint: Przeciągnij zaznaczenie, aby przenieść • Przeciągnij uchwyty, aby
+    zmienić rozmiar • Enter, aby zatwierdzić
   customColor: Własny kolor
   fill: Wypełnienie
   brushPreview: Podgląd rozmiaru pędzla
@@ -1843,10 +2015,13 @@ localCollection:
   namePlaceholder: Nazwa kolekcji
   addToCollection: Dodaj do kolekcji
   empty: Nie ma tu jeszcze żadnych kolekcji
-  corrupted: Zapisane kolekcje nie mogły zostać odczytane i zostały zresetowane. Obok pliku danych przechowywano kopię zapasową.
+  corrupted: Zapisane kolekcje nie mogły zostać odczytane i zostały zresetowane.
+    Obok pliku danych przechowywano kopię zapasową.
   modrinthSection: Konto Modrinth
   installAll: Zainstaluj wszystkie
-  incompatibleAlert: '1 projekt nie jest zgodny z bieżącą instancją i został pominięty: | {count} projekty nie są zgodne z bieżącą instancją i zostały pominięte:'
+  incompatibleAlert: '1 projekt nie jest zgodny z bieżącą instancją i został
+    pominięty: | {count} projekty nie są zgodne z bieżącą instancją i zostały
+    pominięte:'
   projects: Brak projektów | {count} projekt | {count} projektów
   saveCurrentMods: Zapisz zainstalowane mody jako kolekcję
   saveCurrentModsSuccess: Zapisano {count} modów do kolekcji "{name}"
@@ -1859,8 +2034,10 @@ localCollection:
   removeEntryConfirm: Usuń z kolekcji
   addMods: Dodaj mody
   addModsTo: Dodaj mody do "{name}"
-  addModsHint: Dodaj zainstalowane mody ze swojej instancji lub kliknij przycisk zakładki na Rynku, aby dodać mody.
-  addModsDialogDesc: Wybierz, które zainstalowane mody z tej instancji chcesz uwzględnić w tej kolekcji.
+  addModsHint: Dodaj zainstalowane mody ze swojej instancji lub kliknij przycisk
+    zakładki na Rynku, aby dodać mody.
+  addModsDialogDesc: Wybierz, które zainstalowane mody z tej instancji chcesz
+    uwzględnić w tej kolekcji.
   addAllCurrent: Dodaj wszystkie obecne mody
   addedModsSuccess: Dodano {count} modów do kolekcji
   searchMods: Szukaj modów...
@@ -1886,10 +2063,13 @@ server:
   entryCount: '{count} serwer | {count} serwery | {count} serwerów'
   expectedVersions: Obsługiwane wersje
   export: Eksportuj serwer
-  exportNoFilesHint: Nie znaleziono plików serwerów. Możesz uruchomić serwer na lokalnym raz, aby wygenerować niektóre pliki.
-  exportStandaloneHint: "Brak własnych plików serwera — eksport dołączy {count} plików zgodnych z serwerem z tej instancji."
+  exportNoFilesHint: Nie znaleziono plików serwerów. Możesz uruchomić serwer na
+    lokalnym raz, aby wygenerować niektóre pliki.
+  exportStandaloneHint: "Brak własnych plików serwera — eksport dołączy {count}
+    plików zgodnych z serwerem z tej instancji."
   exportOption: Opcje eksportu serwera
-  exportSSHAuthenticationFailed: Wszystkie metody uwierzytelniania nie powiodły się. Sprawdź nazwę użytkownika/hasło lub klucz prywatny.
+  exportSSHAuthenticationFailed: Wszystkie metody uwierzytelniania nie powiodły
+    się. Sprawdź nazwę użytkownika/hasło lub klucz prywatny.
   exportSSHOptions: Opcje SSH
   exportSSHPrivateKeyPath: Ścieżka klucza prywatnego SSH
   exportSSHRemotePath: Ścieżka zdalnego serwera
@@ -1903,7 +2083,8 @@ server:
   ipAddress: Adres IP
   launchClient: Uruchom klienta zamiast tego
   launchPinned: Przypięty
-  launchTargetHint: Ta instancja łączy się bezpośrednio z przypiętym serwerem. Przełączyć na klienta?
+  launchTargetHint: Ta instancja łączy się bezpośrednio z przypiętym serwerem.
+    Przełączyć na klienta?
   maxPlayers: Maksimum graczy
   motd: MOTD serwera
   nameHint: Nazwa wyświetlana na liście serwerów
@@ -1941,7 +2122,8 @@ server:
   remoteNoWorldSelected: Nie wybrano świata instancji
   remoteJavaRequired: Środowisko Java jest niedostępne na zdalnym serwerze Linux.
   remoteLinuxRequired: Obsługiwane są wyłącznie zdalne serwery Linux przez SSH.
-  remoteNotConfiguredHint: Uzupełnij dane połączenia powyżej, aby aktywować stan, usługę i podgląd konsoli.
+  remoteNotConfiguredHint: Uzupełnij dane połączenia powyżej, aby aktywować stan,
+    usługę i podgląd konsoli.
   remotePathNotWritable: Katalog serwera zdalnego nie posiada uprawnień do zapisu.
   remotePathWritable: Katalog z prawem do zapisu
   remotePolicyInitialize: Zainicjuj jednorazowo
@@ -1964,7 +2146,8 @@ server:
   remoteRememberCredentials: Zapamiętaj poświadczenia (pęk kluczy systemowych)
   remoteReconcileReady: Serwer docelowy odpowiada tej instancji, a konsola jest połączona.
   remoteRestartService: Uruchom ponownie
-  remoteSavedCredentialsHint: Aktywne zapisane dane logowania — pozostaw puste, aby zachować, lub wpisz nowe.
+  remoteSavedCredentialsHint: Aktywne zapisane dane logowania — pozostaw puste,
+    aby zachować, lub wpisz nowe.
   remoteService: Usługa systemd
   remoteServiceActive: Działa
   remoteServerInstalled: Pliki serwera zainstalowane
@@ -1982,13 +2165,15 @@ server:
   remoteStopWatchLog: Zatrzymaj podgląd
   remoteTestConnection: Testuj połączenie
   remoteTestConnectionSuccess: Połączenie powiodło się.
-  remoteUninstallConfirmMessage: Wyłącza i usuwa jednostkę systemd na zdalnym hoście. Pliki serwera nie zostaną naruszone.
+  remoteUninstallConfirmMessage: Wyłącza i usuwa jednostkę systemd na zdalnym
+    hoście. Pliki serwera nie zostaną naruszone.
   remoteUninstallService: Odinstaluj usługę
   remoteRunInstall: Zainstaluj lub napraw
   remoteWatchLog: Śledź dziennik na żywo
   remoteWorldAlways: Zastępuj przy każdej synchronizacji
   remoteWorldDeployment: Wdrażanie świata instancji
-  remoteWorldDeploymentHint: Rutynowa synchronizacja nie przesyła świata gry, chyba że zasada na to zezwala.
+  remoteWorldDeploymentHint: Rutynowa synchronizacja nie przesyła świata gry,
+    chyba że zasada na to zezwala.
   remoteWorldFirstInstall: Zainicjuj tylko wtedy, gdy serwer nie posiada jeszcze świata
   remoteWorldNever: Nigdy nie przesyłaj świata
   remoteWorldPresent: Świat docelowy
@@ -2018,14 +2203,16 @@ server:
   upload: Przesyłaj serwer
   upstreamUpToDate: Wersja instancji zgadza się z wersją serwera ({version}).
   upstreamUpToDateHint: Aktualizacja nie jest wymagana. Kliknij, aby ponownie sprawdzić serwer.
-  upstreamUpdateAvailable: Serwer działa na wersji Minecraft {version}. Kliknij, aby zaktualizować instancję.
+  upstreamUpdateAvailable: Serwer działa na wersji Minecraft {version}. Kliknij,
+    aby zaktualizować instancję.
   upstreamUpdateHint: Zmienia wersję Minecrafta w tej instancji na wersję serwera.
   useAsUpstreamHint: Instancja automatycznie dostosuje wersję gry do wykrytej wersji serwera.
   version: Serwer wymaga wersji
   versionHint: Wersja Minecraft do pingowania
   worldPreserve: Zachowaj istniejący świat serwera
   targetTogether: "XMCL Together"
-  targetTogetherHint: "Zarządzany serwer w chmurze przez XMCL Together — wdróż paczkę modów tej instancji i płać tylko za czas działania."
+  targetTogetherHint: "Zarządzany serwer w chmurze przez XMCL Together — wdróż
+    paczkę modów tej instancji i płać tylko za czas działania."
 serverStatus:
   nohost: Nie mogę znaleźć hosta!
   ping: Ping...
@@ -2037,39 +2224,56 @@ agent:
   bubbleQuickReplySend: "Wyślij odpowiedź"
   bubbleReply: "Otwórz czat"
   createSkinTitle: "Zaprojektuj skórkę z AI"
-  createSkinDesc: "Opisz styl lub przerób obecną skórkę — obsługa Classic (4px) i Slim (3px) z warstwami 3D."
+  createSkinDesc: "Opisz styl lub przerób obecną skórkę — obsługa Classic (4px) i
+    Slim (3px) z warstwami 3D."
   createSkinCta: "Zaprojektuj z AI"
-  createSkinPrompt: "Pomóż mi zaprojektować własną skórkę Minecraft. Zapytaj o motyw, model rąk (Classic lub Slim), kolory i strój."
+  createSkinPrompt: "Pomóż mi zaprojektować własną skórkę Minecraft. Zapytaj o
+    motyw, model rąk (Classic lub Slim), kolory i strój."
   createSkinChipNew: "Nowa skórka"
   createSkinChipRemix: "Przerób moją skórkę"
-  createSkinRemixPrompt: "Wczytaj moją obecną skórkę Minecraft, abyśmy dodali ubrania lub akcesoria na osobnej warstwie."
+  createSkinRemixPrompt: "Wczytaj moją obecną skórkę Minecraft, abyśmy dodali
+    ubrania lub akcesoria na osobnej warstwie."
   createBlueprintTitle: "Zbuduj schemat z AI"
-  createBlueprintDesc: "Opisz dom, wieżę lub scenę, a AI wygeneruje schemat wokselowy 3D do podglądu i eksportu."
+  createBlueprintDesc: "Opisz dom, wieżę lub scenę, a AI wygeneruje schemat
+    wokselowy 3D do podglądu i eksportu."
   createBlueprintCta: "Utwórz z AI"
-  createBlueprintPrompt: "Pomóż mi zbudować własny schemat wokselowy Minecraft. Zapytaj o rodzaj budowli, styl i rozmiar."
+  createBlueprintPrompt: "Pomóż mi zbudować własny schemat wokselowy Minecraft.
+    Zapytaj o rodzaj budowli, styl i rozmiar."
   createBlueprintChipHouse: "Przytulna chatka"
-  createBlueprintHousePrompt: "Zbuduj schemat przytulnej średniowiecznej chatki z drewna i kamienia ze spadzistym dachem, werandą z latarniami i meblami."
+  createBlueprintHousePrompt: "Zbuduj schemat przytulnej średniowiecznej chatki z
+    drewna i kamienia ze spadzistym dachem, werandą z latarniami i meblami."
   createBlueprintChipTower: "Wieża strażnicza"
-  createBlueprintTowerPrompt: "Zbuduj schemat średniowiecznej kamiennej wieży strażniczej ze spiralnymi schodami, blankami i latarniami."
+  createBlueprintTowerPrompt: "Zbuduj schemat średniowiecznej kamiennej wieży
+    strażniczej ze spiralnymi schodami, blankami i latarniami."
   createResourcePackTitle: "Twórz modele i tekstury z AI"
-  createResourcePackDesc: "Projektuj własne bloki i przedmioty 3D lub tekstury i eksportuj bezpośrednio jako aktywną paczkę zasobów."
+  createResourcePackDesc: "Projektuj własne bloki i przedmioty 3D lub tekstury i
+    eksportuj bezpośrednio jako aktywną paczkę zasobów."
   createResourcePackCta: "Utwórz z AI"
-  createResourcePackPrompt: "Pomóż mi stworzyć paczkę zasobów Minecraft z modelami 3D lub teksturami pikselowymi. Zapytaj, co chcę zaprojektować."
+  createResourcePackPrompt: "Pomóż mi stworzyć paczkę zasobów Minecraft z modelami
+    3D lub teksturami pikselowymi. Zapytaj, co chcę zaprojektować."
   createResourcePackChipModel: "Własny przedmiot 3D"
-  createResourcePackModelPrompt: "Pomóż mi zaprojektować własny model 3D przedmiotu lub bloku Minecraft i wyeksportować go jako paczkę zasobów."
+  createResourcePackModelPrompt: "Pomóż mi zaprojektować własny model 3D
+    przedmiotu lub bloku Minecraft i wyeksportować go jako paczkę zasobów."
   createResourcePackChipRetexture: "Przerób teksturę"
-  createResourcePackRetexturePrompt: "Pomóż mi obejrzeć i przerobić teksturę istniejącego bloku lub przedmiotu vanilla na nową paczkę zasobów."
+  createResourcePackRetexturePrompt: "Pomóż mi obejrzeć i przerobić teksturę
+    istniejącego bloku lub przedmiotu vanilla na nową paczkę zasobów."
   createDatapackTitle: "Twórz paczki danych i struktury z AI"
-  createDatapackDesc: "Generuj własne przedmioty, interaktywne bloki lub naturalne struktury i aktywuj je w swoim świecie."
+  createDatapackDesc: "Generuj własne przedmioty, interaktywne bloki lub naturalne
+    struktury i aktywuj je w swoim świecie."
   createDatapackCta: "Utwórz z AI"
-  createDatapackPrompt: "Pomóż mi stworzyć paczkę danych lub strukturę świata Minecraft dla mojego zapisu. Zapytaj, czego potrzebuję."
+  createDatapackPrompt: "Pomóż mi stworzyć paczkę danych lub strukturę świata
+    Minecraft dla mojego zapisu. Zapytaj, czego potrzebuję."
   createDatapackChipItem: "Przedmiot i receptura"
-  createDatapackItemPrompt: "Pomóż mi stworzyć paczkę danych z przedmiotem 3D i recepturą wytwarzania dla mojego świata."
+  createDatapackItemPrompt: "Pomóż mi stworzyć paczkę danych z przedmiotem 3D i
+    recepturą wytwarzania dla mojego świata."
   createDatapackChipStructure: "Struktura świata"
-  createDatapackStructurePrompt: "Pomóż mi zbudować schemat budowli i zapakować go jako naturalnie generowaną strukturę w paczce danych."
+  createDatapackStructurePrompt: "Pomóż mi zbudować schemat budowli i zapakować go
+    jako naturalnie generowaną strukturę w paczce danych."
   accessRequiredHint: Zdobądź subskrypcję XMCL lub skonfiguruj własnego dostawcę AI w ustawieniach.
   subscribeXmcl: Subskrybuj XMCL
-  notConfiguredHint: Ustaw klucz API, model i endpoint zgodny z OpenAI w Ustawienia → Ogólne → Agent AI. Na przykład użyj OpenAI albo bramki zgodnej z Claude.
+  notConfiguredHint: Ustaw klucz API, model i endpoint zgodny z OpenAI w
+    Ustawienia → Ogólne → Agent AI. Na przykład użyj OpenAI albo bramki zgodnej
+    z Claude.
   abort: Zatrzymaj generowanie
   callingTool: wywoływanie {name}…
   confirmAccept: Kontynuuj
@@ -2114,7 +2318,8 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Raport zgodności modów
   passiveModDiagnosisError: Błąd diagnozy zgodności
-  passiveModDiagnosisSummary: Sprawdzono {checked} modów · {incompatibilities} niezgodności · {duplicates} duplikatów
+  passiveModDiagnosisSummary: Sprawdzono {checked} modów · {incompatibilities}
+    niezgodności · {duplicates} duplikatów
   passiveModDuplicate: 'Duplikat {mod}: {files}'
   passiveModInstalled: zainstalowano {version}
   title: Asystent XMCL
@@ -2126,11 +2331,15 @@ agent:
   statusWorking: Pracuje…
   suggestion1: Zaktualizuj tę instancję do nowszej wersji Minecrafta i dopasuj mody
   suggestion2: Moje mody ulegają awarii — znajdź przyczynę i powiedz mi, jak to naprawić
-  suggestion3: 'Zbuduj paczkę modów: znajdź mody dla wybranej funkcji i zainstaluj je w tej instancji'
+  suggestion3: 'Zbuduj paczkę modów: znajdź mody dla wybranej funkcji i zainstaluj
+    je w tej instancji'
   toggleHint: aby przełączyć
-  aiBalanceInsufficient: "Twoje saldo XMCL Together jest niewystarczające na dodatkową diagnostykę AI. Doładuj konto w Tryb wieloosobowy → Rozliczenia."
+  aiBalanceInsufficient: "Twoje saldo XMCL Together jest niewystarczające na
+    dodatkową diagnostykę AI. Doładuj konto w Tryb wieloosobowy → Rozliczenia."
 setting:
-  aiAgentApiKeyDescription: Skonfiguruj dostawcę zgodnego z OpenAI, takiego jak OpenAI lub bramka dla Claude. Klucz jest przechowywany lokalnie na tym urządzeniu.
+  aiAgentApiKeyDescription: Skonfiguruj dostawcę zgodnego z OpenAI, takiego jak
+    OpenAI lub bramka dla Claude. Klucz jest przechowywany lokalnie na tym
+    urządzeniu.
   aiAgentApiKeyPlaceholder: Wklej klucz API…
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 lub claude-sonnet-4-5
@@ -2144,15 +2353,19 @@ setting:
     themeName: Nazwa motywu
     themeNameHint: Nazwa używana do zapisania tego motywu
     loadConfirmTitle: Zastąpić bieżący motyw?
-    loadConfirmMessage: Wczytanie zapisanego motywu zastąpi bieżący. W razie potrzeby zrób kopię zapasową.
+    loadConfirmMessage: Wczytanie zapisanego motywu zastąpi bieżący. W razie
+      potrzeby zrób kopię zapasową.
     loadTheme: Wczytaj motyw
   about: O launcherze
   aboutBmclDescription: BMCL API zapewnia wygodne pobieranie dla chińskich użytkowników
   aboutContributors: 🧑‍💻 Współpracownicy 🧑‍💻
-  aboutDenoDescription: XMCL wykorzystuje bezproblemową platformę Deno Deploy dla bezserwerowych aplikacji JavaScript
-  aboutLauncherNotice: NIE JEST TO OFICJALNY PRODUKT MINECRAFT. NIE ZATWIERDZONY ANI NIE POWIĄZANY Z MOJANG LUB MICROSOFT.
+  aboutDenoDescription: XMCL wykorzystuje bezproblemową platformę Deno Deploy dla
+    bezserwerowych aplikacji JavaScript
+  aboutLauncherNotice: NIE JEST TO OFICJALNY PRODUKT MINECRAFT. NIE ZATWIERDZONY
+    ANI NIE POWIĄZANY Z MOJANG LUB MICROSOFT.
   aboutLicense: LICENCJA MIT
-  aboutLicenseInfo: Bezpłatne podpisywanie kodu w systemie Windows dostarczone przez SignPath.io, certyfikat SignPath Foundation
+  aboutLicenseInfo: Bezpłatne podpisywanie kodu w systemie Windows dostarczone
+    przez SignPath.io, certyfikat SignPath Foundation
   aboutSponsors: 😇 Sponsorzy 😇
   advancedJavaOptions: Zaawansowane opcje Javy
   advancedSettings: Ustawienia zaawansowane
@@ -2162,7 +2375,8 @@ setting:
     official: Oficjalny (Mojang)
   appearance: Wygląd
   appearanceDescription: Dostosuj wygląd launchera
-  appxUpdateHint: Launcher pobierze i uruchomi instalator. Jeśli instalator nie uruchomił się automatycznie, uruchom go ręcznie.
+  appxUpdateHint: Launcher pobierze i uruchomi instalator. Jeśli instalator nie
+    uruchomił się automatycznie, uruchom go ręcznie.
   authenticationSettings: Uwierzytelnianie
   backdropBlur: Tło rozmyte
   backgroundColorAbove: Pokaż kolor tła jako nakładkę
@@ -2220,18 +2434,23 @@ setting:
     globalToggle: Przełącz niestandardowy CSS
     openInDialog: Otwórz w oknie dialogowym agenta
     title: Niestandardowy CSS
-    warning: Niestandardowy kod CSS umożliwia dostosowanie dowolnego aspektu launchera. Zachowaj ostrożność podczas wklejania kodu CSS z niezaufanych źródeł, ponieważ może to zmienić układ interfejsu użytkownika.
+    warning: Niestandardowy kod CSS umożliwia dostosowanie dowolnego aspektu
+      launchera. Zachowaj ostrożność podczas wklejania kodu CSS z niezaufanych
+      źródeł, ponieważ może to zmienić układ interfejsu użytkownika.
   darkTheme: Motyw
   darkThemeDescription: Wybierz ciemny lub jasny motyw
   developerMode: Tryb dewelopera
   developerModeDescription: Tryb deweloperski jest przeznaczony do testowania własnych modów
   apiEnvironment: Środowisko API
-  apiEnvironmentDescription: 'Wybierz środowisko backendu XMCL, z którym chcesz się połączyć. Staging używa odizolowanych serwerów testowych i osobnych sesji konta; zastosowanie wymaga ponownego uruchomienia.'
+  apiEnvironmentDescription: 'Wybierz środowisko backendu XMCL, z którym chcesz
+    się połączyć. Staging używa odizolowanych serwerów testowych i osobnych
+    sesji konta; zastosowanie wymaga ponownego uruchomienia.'
   apiEnvironmentOverriddenDescription: Kontrolowane przez zmienną środowiskową XMCL_API_ENV dla tej sesji.
   apiEnvironmentProduction: Produkcja (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: 'Połączono z API XMCL Staging (api/ai/signaling-staging.xmcl.app). Kliknij, aby otworzyć Ustawienia.'
+  apiEnvironmentStagingTooltip: 'Połączono z API XMCL Staging
+    (api/ai/signaling-staging.xmcl.app). Kliknij, aby otworzyć Ustawienia.'
   apiEnvironmentRestartHint: 'Uruchom ponownie XMCL, aby zastosować nowe środowisko API.'
   apiEnvironmentRestartNow: Uruchom ponownie teraz
   disableTelemetry: Wyłącz telemetrię
@@ -2241,22 +2460,28 @@ setting:
   enableDiscord: Włącz status na Discordzie
   enableDiscordDescription: Spowoduje to aktualizację statusu launchera na Discordzie
   enableSandbox: Włącz piaskownicę procesów
-  enableSandboxDescription: Izoluj procesy Minecrafta za pomocą piaskownicy systemu operacyjnego (AppContainer / Seatbelt / Bubblewrap), aby chronić wrażliwe pliki.
+  enableSandboxDescription: Izoluj procesy Minecrafta za pomocą piaskownicy
+    systemu operacyjnego (AppContainer / Seatbelt / Bubblewrap), aby chronić
+    wrażliwe pliki.
   enterUrl: Wpisz adres URL
   exportSettings: Eksportuj ustawienia
   exportSettingsHint: Zapisz bieżące ustawienia do pliku
   general: Ogólne
   githubRelease: Github Release
   globalJava: Preferowana Java
-  globalJavaHint: W trybie automatycznym ta Java jest wypróbowywana jako pierwsza i wraca do automatycznego wykrywania tylko wtedy, gdy nie jest kompatybilna z wersją gry.
+  globalJavaHint: W trybie automatycznym ta Java jest wypróbowywana jako pierwsza
+    i wraca do automatycznego wykrywania tylko wtedy, gdy nie jest kompatybilna
+    z wersją gry.
   globalSetting: Globalne ustawienia instancji
   globalSettingHint: Instancja będzie używać tych ustawień domyślnie.
   importSettings: Importuj ustawienia
   importSettingsHint: Wczytaj ustawienia z wcześniej wyeksportowanego pliku
   installJava: Zainstaluj Javę
   instanceTheme:
-    activeDescription: Ta instancja używa motywu niestandardowego. Możesz go usunąć, aby użyć motywu globalnego.
-    description: Włącz niestandardowy motyw dla tej instancji. Spowoduje to utworzenie kopii bieżącego motywu globalnego.
+    activeDescription: Ta instancja używa motywu niestandardowego. Możesz go usunąć,
+      aby użyć motywu globalnego.
+    description: Włącz niestandardowy motyw dla tej instancji. Spowoduje to
+      utworzenie kopii bieżącego motywu globalnego.
     name: Motyw instancji
   java: Ustawienia Javy
   javaInstaller:
@@ -2275,9 +2500,11 @@ setting:
   layoutDescription: Układ launchera reprezentujący inną logikę interfejsu użytkownika
   layoutTitle: Układ
   expandNewInstances: 'Otwieraj nowe instancje w widoku rozwiniętym'
-  expandNewInstancesDescription: 'Nowe instancje otwierają się z rozwiniętym panelem. Układ istniejących instancji pozostaje bez zmian.'
+  expandNewInstancesDescription: 'Nowe instancje otwierają się z rozwiniętym
+    panelem. Układ istniejących instancji pozostaje bez zmian.'
   modrinthLayout: 'Widok instancji w stylu Modrinth'
-  modrinthLayoutDescription: 'Pokazuj instancje z nagłówkiem i paskiem kart w stylu aplikacji Modrinth zamiast domyślnego panelu.'
+  modrinthLayoutDescription: 'Pokazuj instancje z nagłówkiem i paskiem kart w
+    stylu aplikacji Modrinth zamiast domyślnego panelu.'
   modrinthLayoutOverview: 'Przegląd'
   linuxEnableDedicatedGPUOptimization: Przypisanie dedykowanego procesora graficznego
   linuxEnableDedicatedGPUOptimizationDescription: Ta opcja przypisuje dedykowany procesor graficzny do procesu Minecraft.
@@ -2285,7 +2512,9 @@ setting:
   linuxTitlebarDescription: Użyj natywnego linuksowego paska tytułu dla launchera
   location: Katalog główny
   linkedDirectoriesPrimary: Główny
-  linkedDirectoriesDescription: Zarządzaj głównym folderem gry i podłączaj dodatkowe foldery Minecraft, aby wczytywać ich instancje, mody i zapisy bezpośrednio bez kopiowania
+  linkedDirectoriesDescription: Zarządzaj głównym folderem gry i podłączaj
+    dodatkowe foldery Minecraft, aby wczytywać ich instancje, mody i zapisy
+    bezpośrednio bez kopiowania
   linkedDirectoriesAdd: Dodaj folder
   linkedDirectoriesScanAll: Skanuj wszystko ponownie
   linkedDirectoriesScan: Skanuj folder ponownie
@@ -2298,12 +2527,16 @@ setting:
   linkedDirectoriesManagedError: Ten folder jest już ustawiony jako główny katalog gry
   linkedDirectoriesAddError: Nie udało się podłączyć wybranego folderu
   linkedDirectoriesConflictTitle: Znaleziono zduplikowane instancje
-  linkedDirectoriesConflictDescription: Tę samą instancję znaleziono w wielu folderach. Wybierz, którą wersję folderu wyświetlać (pliki na dysku nie zostaną usunięte).
+  linkedDirectoriesConflictDescription: Tę samą instancję znaleziono w wielu
+    folderach. Wybierz, którą wersję folderu wyświetlać (pliki na dysku nie
+    zostaną usunięte).
   linkedDirectoriesConflictKeepBoth: Pokaż obie instancje
   linkedDirectoriesConflictApply: Zastosuj wybór
-  manualUpdateHint: Wersja nie może zostać zaktualizowana automatycznie. Prosimy o ponowne pobranie launchera z oficjalnej strony!
+  manualUpdateHint: Wersja nie może zostać zaktualizowana automatycznie. Prosimy o
+    ponowne pobranie launchera z oficjalnej strony!
   maxSockets: Na hosta
-  maxSocketsDescription: Ograniczenie maksymalnej liczby gniazd na host lub dla wszystkich hostów łącznie. łącznie. 0 oznacza brak limitu.
+  maxSocketsDescription: Ograniczenie maksymalnej liczby gniazd na host lub dla
+    wszystkich hostów łącznie. łącznie. 0 oznacza brak limitu.
   maxSocketsTitle: Max HTTP sockets
   memoryAssignment: Przydzielanie pamięci
   migrateFromOther: Importuj z innego launchera
@@ -2326,14 +2559,17 @@ setting:
     all: All
     legacy: Tylko starsza wersja
   resetAllSettings: Resetuj wszystkie ustawienia
-  resetAllSettingsConfirmMessage: Spowoduje to trwałe usunięcie wszystkich ustawień, kont, instancji, grup i danych z pamięci podręcznej. Tej czynności nie można cofnąć. Czy na pewno?
+  resetAllSettingsConfirmMessage: Spowoduje to trwałe usunięcie wszystkich
+    ustawień, kont, instancji, grup i danych z pamięci podręcznej. Tej czynności
+    nie można cofnąć. Czy na pewno?
   resetAllSettingsConfirmTitle: Zresetować wszystkie ustawienia?
   resetAllSettingsHint: Przywróć launcher do ustawień fabrycznych (usuwa wszystko)
   resetAllSettingsSuccess: Wszystkie ustawienia zostały przywrócone do wartości domyślnych.
   resetSettingsError: 'Błąd podczas resetowania ustawień: {error}'
   resetToDefault: Przywróć ustawienia domyślne
   resetTheme: Resetuj motyw
-  resetThemeConfirm: Przywrócić domyślne kolory i ustawienia rozmycia motywu? Pozostałe ustawienia motywu nie zostaną zmienione.
+  resetThemeConfirm: Przywrócić domyślne kolory i ustawienia rozmycia motywu?
+    Pozostałe ustawienia motywu nie zostaną zmienione.
   select: Wybierz
   settingsExported: Ustawienia wyeksportowane pomyślnie
   settingsImportError: Nie udało się zaimportować ustawień. Sprawdź format pliku.
@@ -2375,11 +2611,14 @@ setting:
   sidebarNotchFloating: Pływający
   sidebarNotchAttached: Przy krawędzi
   sidebarNotchShowTrigger: Pokaż wskaźnik krawędzi
-  sidebarNotchShowTriggerHint: Pokazuj subtelny pasek przy krawędzi, gdy pasek boczny z wycięciem jest ukryty
+  sidebarNotchShowTriggerHint: Pokazuj subtelny pasek przy krawędzi, gdy pasek
+    boczny z wycięciem jest ukryty
   sidebarNotchHideDelay: Opóźnienie autoukrywania
   sidebarNotchMaxInstances: Widoczne instancje
   sidebarAlwaysVisible: Zawsze widoczny
-  sidebarDragHint: Przeciągnij elementy tutaj lub bezpośrednio na pasek boczny, aby zmienić ich kolejność lub przenieść między sekcjami. Ustawienia są zawsze widoczne.
+  sidebarDragHint: Przeciągnij elementy tutaj lub bezpośrednio na pasek boczny,
+    aby zmienić ich kolejność lub przenieść między sekcjami. Ustawienia są
+    zawsze widoczne.
   sidebarDragNotchHint: Przeciągnij, aby swobodnie przesuwać, lub upuść przy krawędzi, aby zadokować
   sidebarSectionTop: Górna sekcja
   sidebarSectionBottom: Dolna sekcja
@@ -2420,7 +2659,8 @@ setting:
   sidebarCategoryInstance: Instancja
   sidebarCategoryUtility: Narzędzia
   streamerMode: Tryb streamera
-  streamerModeDescription: Spowoduje to ukrycie prywatnych informacji, takich jak adres e-mail w launcherze.
+  streamerModeDescription: Spowoduje to ukrycie prywatnych informacji, takich jak
+    adres e-mail w launcherze.
   theme:
     dark: Ciemny motyw
     light: Jasny motyw
@@ -2440,7 +2680,8 @@ setting:
   themeShareDescription: Możesz udostępnić motyw znajomemu.
   update: Aktualizacja
   useBmclAPI: Korzystanie z interfejsu API BMCL
-  useBmclAPIDescription: Użyj BMCLAPI, aby pobrać Minecrafta, gdy jesteś w Chinach. (To nie będzie miało wpływu na ciebie, jeśli nie jesteś w Chinach)
+  useBmclAPIDescription: Użyj BMCLAPI, aby pobrać Minecrafta, gdy jesteś w
+    Chinach. (To nie będzie miało wpływu na ciebie, jeśli nie jesteś w Chinach)
   useProxy: HTTP Proxy
   useProxyDescription: Adres serwera proxy dla żądania http
   viewBackgroundMusic: Wyświetl muzykę
@@ -2451,13 +2692,16 @@ setting:
     successInstance: Tło instancji zaktualizowane.
     failed: Nie udało się ustawić tła
   multiplayerTransport: Transport Together
-  multiplayerTransportDescription: Wybierz implementację WebRTC używaną przez Together. Zmiana rozłącza połączonych uczestników.
+  multiplayerTransportDescription: Wybierz implementację WebRTC używaną przez
+    Together. Zmiana rozłącza połączonych uczestników.
   aiAgentApiKey: Klucz API asystenta AI
   aiAgentApiKeyNotNeeded: Klucz API nie jest wymagany
   aiAgentApiKeyNotNeededHint: Ten model lub endpoint nie wymaga klucza API.
   aiAgentCustom: Własny dostawca
   agentControl: Sterowanie agentem
-  agentControlDescription: Serwer MCP na interfejsie loopback na tym komputerze. Nie loguje się i nie odczytuje tokenów konta. Lokalny klient może używać instancji launchera i edytować pliki w nich.
+  agentControlDescription: Serwer MCP na interfejsie loopback na tym komputerze.
+    Nie loguje się i nie odczytuje tokenów konta. Lokalny klient może używać
+    instancji launchera i edytować pliki w nich.
   agentControlEnabled: Włącz sterowanie agentem
   agentControlEnabledDescription: Nasłuchuje na 127.0.0.1, gdy launcher działa. Wyłączenie zatrzymuje serwer.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED zastępuje ten przełącznik.
@@ -2482,8 +2726,41 @@ setting:
   appImageSelfMode: Zarządzane przez XMCL (zarządzam tym AppImage)
   appImageAutoDownload: Automatycznie pobieraj aktualizacje
   appImageAutoInstall: Zainstaluj pobrane aktualizacje przy zamykaniu
-  appImageExternalUpdateHint: Jeśli instalacja odbyła się przez menedżer aplikacji, aktualizuj za jego pomocą i zachowaj tryb zewnętrzny. W przeciwnym razie samodzielnie zastąp plik AppImage w jego obecnej lokalizacji. W trybie zewnętrznym XMCL nie pobiera ani nie instaluje aktualizacji oraz nie zmienia wpisów menedżera aplikacji ani skrótów na pulpicie.
-  appImageSelfUpdateHint: Wybierz tryb samodzielnego zarządzania tylko dla pliku AppImage, którym zarządzasz samodzielnie, a nie za pomocą menedżera aplikacji. Wbudowane aktualizacje wymagają bezwzględnej ścieżki do AppImage bez numeru wersji w nazwie pliku (na przykład xmcl.AppImage). Jeśli nazwa zawiera wersję, taką jak 0.73.0, zamknij XMCL, samodzielnie zmień nazwę pliku, zaktualizuj swój skrót na pulpicie, aby wskazywał tę stałą ścieżkę, i ponownie uruchom aplikację. Do tego czasu aktualizacje pozostaną ręczne. XMCL nie zmieni nazw plików za Ciebie. Po zmianie trybu ponownie sprawdź dostępność aktualizacji.
+  appImageExternalUpdateHint: Jeśli instalacja odbyła się przez menedżer
+    aplikacji, aktualizuj za jego pomocą i zachowaj tryb zewnętrzny. W
+    przeciwnym razie samodzielnie zastąp plik AppImage w jego obecnej
+    lokalizacji. W trybie zewnętrznym XMCL nie pobiera ani nie instaluje
+    aktualizacji oraz nie zmienia wpisów menedżera aplikacji ani skrótów na
+    pulpicie.
+  appImageSelfUpdateHint: Wybierz tryb samodzielnego zarządzania tylko dla pliku
+    AppImage, którym zarządzasz samodzielnie, a nie za pomocą menedżera
+    aplikacji. Wbudowane aktualizacje wymagają bezwzględnej ścieżki do AppImage
+    bez numeru wersji w nazwie pliku (na przykład xmcl.AppImage). Jeśli nazwa
+    zawiera wersję, taką jak 0.73.0, zamknij XMCL, samodzielnie zmień nazwę
+    pliku, zaktualizuj swój skrót na pulpicie, aby wskazywał tę stałą ścieżkę, i
+    ponownie uruchom aplikację. Do tego czasu aktualizacje pozostaną ręczne.
+    XMCL nie zmieni nazw plików za Ciebie. Po zmianie trybu ponownie sprawdź
+    dostępność aktualizacji.
+  themeExportZip: Eksportuj .zip
+  communityThemes:
+    title: Motywy społeczności
+    description: Przeglądaj, pobieraj i stosuj motywy stworzone przez społeczność XMCL.
+    browse: Przeglądaj motywy
+    submit: Dodaj motyw
+    exportZip: Eksportuj .zip
+    searchPlaceholder: Szukaj po nazwie, autorze lub tagu…
+    allTags: Wszystkie
+    loading: Ładowanie motywów…
+    empty: Brak dostępnych motywów społeczności.
+    noMatch: Żaden motyw nie pasuje do filtra.
+    downloads: "Pobrań: {count}"
+    install: Zainstaluj i zastosuj
+    reapply: Zastosuj ponownie
+    loadFailed: Nie udało się załadować motywów.
+    installFailed: Nie udało się zainstalować motywu.
+    sortNewest: Najnowsze
+    sortOldest: Najstarsze
+    sortDownloads: Najpopularniejsze
 settingLabel:
   global: Globalne
   globalHint: To ustawienie będzie zgodne z ustawieniem globalnym
@@ -2491,15 +2768,18 @@ settingLabel:
   localHint: To ustawienie jest modyfikowane przez bieżącą instancję
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout
+      we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
+          access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
+          heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2513,14 +2793,17 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and
+      suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest
+      a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
+      and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2547,7 +2830,8 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any
+      sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2555,7 +2839,8 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate your instances.
+    description: Tell us which launcher you used before so we can help you migrate
+      your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2581,13 +2866,16 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous
+      launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
-  focusLayoutDescription: Układ skupienia to klasyczny układ Minecraft Launchera. Został zaprojektowany z myślą o jednej lub kilku instancjach.
+  focusLayoutDescription: Układ skupienia to klasyczny układ Minecraft Launchera.
+    Został zaprojektowany z myślą o jednej lub kilku instancjach.
   account:
     storyTitle: Who is joining the adventure?
-    description: Zaloguj się na swoje konto w grze. Jeśli go nie posiadasz, możesz je na razie pominąć.
+    description: Zaloguj się na swoje konto w grze. Jeśli go nie posiadasz, możesz
+      je na razie pominąć.
     name: Dodaj konto gry
     skip: Na razie pomiń
   appearance:
@@ -2595,27 +2883,39 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: Główny katalog danych nie jest zwykłym katalogiem .minecraft. Ponieważ struktura katalogów danych XMCL różni się od struktury katalogu vanilla, nie zalecamy używania wspólnego katalogu .minecraft jako katalogu głównego danych.
+    description: Główny katalog danych nie jest zwykłym katalogiem .minecraft.
+      Ponieważ struktura katalogów danych XMCL różni się od struktury katalogu
+      vanilla, nie zalecamy używania wspólnego katalogu .minecraft jako katalogu
+      głównego danych.
     drives: Polecane lokalizacje
     name: Ustaw katalog danych
-  defaultLayoutDescription: Domyślny układ stara się wzmocnić koncepcję "instancji" gry. To przypomina aplikacje takie jak Discord. Jest również inspirowany innymi aplikacjami do uruchamiania gier jak Steam itp.
+  defaultLayoutDescription: Domyślny układ stara się wzmocnić koncepcję
+    "instancji" gry. To przypomina aplikacje takie jak Discord. Jest również
+    inspirowany innymi aplikacjami do uruchamiania gier jak Steam itp.
   defaultPath: Ścieżka domyślna
   error:
     badDataRoot: Nieprawidłowy katalog dla danych launchera! Spróbuj użyć innego katalogu!
-    exists: Wybrany katalog nie jest pusty. Upewnij się, że wykonałeś kopię zapasową danych w tym katalogu.
-    invalidChar: Ścieżka zawiera nieprawidłowe znaki! Może to spowodować, że Minecraft nie uruchomi się! Proszę używaj tylko angielskich znaków i symboli!
+    exists: Wybrany katalog nie jest pusty. Upewnij się, że wykonałeś kopię zapasową
+      danych w tym katalogu.
+    invalidChar: Ścieżka zawiera nieprawidłowe znaki! Może to spowodować, że
+      Minecraft nie uruchomi się! Proszę używaj tylko angielskich znaków i
+      symboli!
     noPermission: Launcher nie ma uprawnień dostępu do wybranego katalogu! Spróbuj inny.
     nonDictionary: Wybrana ścieżka jest plikiem! Proszę wybrać katalog!
   game:
     name: Importuj istniejącą grę
   locale:
-    description: Wybierz preferowany język, jeśli go mamy! Jeśli nie widzisz swojego języka i chcesz pomóc, możesz odwiedzić nasz Github, aby przesłać prośby o tłumaczenie!
+    description: Wybierz preferowany język, jeśli go mamy! Jeśli nie widzisz swojego
+      języka i chcesz pomóc, możesz odwiedzić nasz Github, aby przesłać prośby o
+      tłumaczenie!
     language: Język
     name: Ustaw język
   path: Bieżąca ścieżka
 shaderPack:
   linkShared: Współdziel paczki shaderów między instancjami
-  linkSharedHint: Połącz folder shaderpacks tej instancji z globalnym folderem współdzielonym, aby wszystkie instancje używały tych samych shaderów. Istniejące paczki zostaną scalone do folderu współdzielonego.
+  linkSharedHint: Połącz folder shaderpacks tej instancji z globalnym folderem
+    współdzielonym, aby wszystkie instancje używały tych samych shaderów.
+    Istniejące paczki zostaną scalone do folderu współdzielonego.
   disabled: Wyłączone paczki shaderów
   dropHint: Importuj paczkę shaderów
   empty: Nie wybrano paczki shaderów
@@ -2640,12 +2940,18 @@ shaderPack:
     badge: "Przetłumaczono"
     dirInstance: "tej instancji"
     dirShared: "tej instancji i folderze współdzielonym"
-    shareLinkedHint: "Ta instancja już współdzieli folder shaderpacks; kopia zostanie zapisana bezpośrednio w nim."
-    shareLocalHint: "Odznaczone — kopia zostanie zapisana tylko w folderze shaderpacks tej instancji."
-    shareNotLinkedHint: "Zaznaczone — dodatkowa kopia zostanie utworzona w folderze współdzielonym dla innych instancji; ta instancja nadal ją wyświetla."
+    shareLinkedHint: "Ta instancja już współdzieli folder shaderpacks; kopia
+      zostanie zapisana bezpośrednio w nim."
+    shareLocalHint: "Odznaczone — kopia zostanie zapisana tylko w folderze
+      shaderpacks tej instancji."
+    shareNotLinkedHint: "Zaznaczone — dodatkowa kopia zostanie utworzona w folderze
+      współdzielonym dla innych instancji; ta instancja nadal ją wyświetla."
     shareTitle: "Udostępnij przetłumaczony pakiet shaderów"
     writtenTo: "Utworzono {file} w {dir} z {count} nowymi tłumaczeniami"
-    disclosure: "Rozpoczęcie wyśle brakujące wpisy językowe pakietu shaderów do skonfigurowanego dostawcy AI. Oryginał pozostaje bez zmian. Wybierz przetłumaczony plik ZIP w grze, aby go użyć. Ponowne tłumaczenie nadpisuje kopię o tej samej nazwie."
+    disclosure: "Rozpoczęcie wyśle brakujące wpisy językowe pakietu shaderów do
+      skonfigurowanego dostawcy AI. Oryginał pozostaje bez zmian. Wybierz
+      przetłumaczony plik ZIP w grze, aby go użyć. Ponowne tłumaczenie nadpisuje
+      kopię o tej samej nazwie."
 shared:
   collapse: Zwiń
   expand: Rozwiń
@@ -2767,7 +3073,8 @@ turnRegion:
   liaoning: Liaoning, Chiny
 tutorial:
   feedbackDescription: Jeśli napotkasz jakikolwiek problem, kliknij ten przycisk, aby wysłać opinię!
-  hideNewsHeaderDescription: Po lewej stronie wyświetlane są wiadomości. Kliknięcie tego przycisku może ukryć tę gablotę.
+  hideNewsHeaderDescription: Po lewej stronie wyświetlane są wiadomości.
+    Kliknięcie tego przycisku może ukryć tę gablotę.
   instance:
     appearanceThemeDescription: Dostosuj tło, kolory i styl wizualny dla tej konkretnej instancji.
     appearanceThemeTitle: Wygląd instancji
@@ -2777,40 +3084,59 @@ tutorial:
     javaImportDescription: Zaimportuj środowisko Java z dysku lokalnego.
     javaImportTitle: Importuj Javę
     javaTitle: Lista Javy
-    modpackExportDescription: Zbuduj i spakuj skonfigurowaną instancję w gotową do udostępnienia paczkę modów.
+    modpackExportDescription: Zbuduj i spakuj skonfigurowaną instancję w gotową do
+      udostępnienia paczkę modów.
     modpackExportTitle: Eksportuj paczkę modów
-    modpackFilesDescription: Wybierz pliki konfiguracyjne, mody i zasoby do spakowania dla klienta i serwera.
+    modpackFilesDescription: Wybierz pliki konfiguracyjne, mody i zasoby do
+      spakowania dla klienta i serwera.
     modpackFilesTitle: Dołączone pliki
     modpackMetaDescription: Podaj wersję paczki modów, autora, opis oraz stronę projektu.
     modpackMetaTitle: Szczegóły paczki modów
-    modpackOptionsDescription: Wybierz folder docelowy i format (np. paczka modów z Modrinth lub CurseForge).
+    modpackOptionsDescription: Wybierz folder docelowy i format (np. paczka modów z
+      Modrinth lub CurseForge).
     modpackOptionsTitle: Opcje eksportu
     serverLaunchDescription: Włącz lub wyłącz dedykowany serwer tej instancji bezpośrednio z nagłówka.
     serverLaunchTitle: Uruchom / Zatrzymaj serwer
     serverPropertiesDescription: Ustaw port, poziom trudności, MOTD, limit graczy i zasady rozgrywki.
     serverPropertiesTitle: Konfiguracja serwera
-    serverServiceDescription: Zarządzaj serwerem jako usługą systemową (systemd lub usługa Windows) w tle.
+    serverServiceDescription: Zarządzaj serwerem jako usługą systemową (systemd lub
+      usługa Windows) w tle.
     serverServiceTitle: Usługa systemowa
-    serverTargetDescription: Wybierz uruchamianie lokalne na swoim komputerze lub zdalny serwer Linux przez SSH.
+    serverTargetDescription: Wybierz uruchamianie lokalne na swoim komputerze lub
+      zdalny serwer Linux przez SSH.
     serverTargetTitle: Cel serwera
     versionDescription: 'Wybierz wersję gry oraz loader: Forge, Fabric, Quilt lub NeoForge.'
     versionTitle: Wersja Minecrafta i Modloader
-  instanceAddDescription: Kliknij ten przycisk, aby zaimportować istniejącą grę Minecraft lub utworzyć nową lub paczkę modów.
-  instanceSelectDescription: Kliknięcie tego przycisku spowoduje przejście do strony, na której można wybrać grę i przeczytać wiadomości.
+  instanceAddDescription: Kliknij ten przycisk, aby zaimportować istniejącą grę
+    Minecraft lub utworzyć nową lub paczkę modów.
+  instanceSelectDescription: Kliknięcie tego przycisku spowoduje przejście do
+    strony, na której można wybrać grę i przeczytać wiadomości.
   launchDescription: Kliknij ten przycisk, aby zainstalować lub uruchomić grę.
   mod:
-    defaultSourceDescription: Możesz wybrać źródło szczegółów modów tutaj. Dostępne są mody opublikowane zarówno na Modrinth, jak i CurseForge. Jeśli chcesz przełączać się między tymi dwoma dostawcami treści. Możesz zmienić wartość tutaj.
+    defaultSourceDescription: Możesz wybrać źródło szczegółów modów tutaj. Dostępne
+      są mody opublikowane zarówno na Modrinth, jak i CurseForge. Jeśli chcesz
+      przełączać się między tymi dwoma dostawcami treści. Możesz zmienić wartość
+      tutaj.
     defaultSourceTitle: Wybierz źródło zawartości modu
-    detailDescription: Po wybraniu elementu po lewej stronie. Zobaczysz szczegóły moda. Zawartość może pochodzić z Modrinth, CurseForge lub sparsowanej zawartości moda.
+    detailDescription: Po wybraniu elementu po lewej stronie. Zobaczysz szczegóły
+      moda. Zawartość może pochodzić z Modrinth, CurseForge lub sparsowanej
+      zawartości moda.
     detailTitle: Mod Detail
-    listDescription: Wyświetlimy zainstalowane mody, gdy nie masz żadnych danych wejściowych. Zobaczysz wyszukiwane mody po wprowadzeniu słowa kluczowego lub wybranej kategorii.
+    listDescription: Wyświetlimy zainstalowane mody, gdy nie masz żadnych danych
+      wejściowych. Zobaczysz wyszukiwane mody po wprowadzeniu słowa kluczowego
+      lub wybranej kategorii.
     listTitle: Zainstalowany lub wyszukiwany mod
-    searchDescription: Możesz wyszukiwać mody z Modrinth, CurseForge lub lokalnej pamięci podręcznej za pomocą to pole wyszukiwania.
+    searchDescription: Możesz wyszukiwać mody z Modrinth, CurseForge lub lokalnej
+      pamięci podręcznej za pomocą to pole wyszukiwania.
     searchTitle: Wyszukiwanie modów
-  recentPlayDescription: Utworzone gry zostaną wyświetlone tutaj. Możesz przełączać widoki tutaj, aby zobaczyć zainstalowane wersje i pobrane paczki modów.
-  storePoupularModpackDescription: W tej sekcji zobaczysz najpopularniejsze paczki modów w CurseForge i Modrinth. sekcji.
+  recentPlayDescription: Utworzone gry zostaną wyświetlone tutaj. Możesz
+    przełączać widoki tutaj, aby zobaczyć zainstalowane wersje i pobrane paczki
+    modów.
+  storePoupularModpackDescription: W tej sekcji zobaczysz najpopularniejsze paczki
+    modów w CurseForge i Modrinth. sekcji.
   storeSearchCategoryDescription: Można tu również przełączać kategorie lub filtry.
-  storeSearchDescription: Możesz wyszukać paczkę modów, wprowadzając dane w tym polu tekstowym. Naciśnij Enter, aby wyszukać.
+  storeSearchDescription: Możesz wyszukać paczkę modów, wprowadzając dane w tym
+    polu tekstowym. Naciśnij Enter, aby wyszukać.
   storeSearchResultDescription: Tutaj wyświetlone zostaną wszystkie wyniki wyszukiwania.
   userAccountDescription: Kliknij tę ikonę, aby dodać konto Minecraft lub zarządzać nim.
   tooltip: Pomoc i Przewodnik
@@ -2822,17 +3148,20 @@ tutorial:
     listTitle: Lista schematów
     listDescription: Przeglądaj i zarządzaj zapisanymi schematami oraz szablonami instancji.
     detailTitle: Szczegóły schematu
-    detailDescription: Sprawdź zawartość schematu, zawarte mody i twórz na ich podstawie nowe instancje.
+    detailDescription: Sprawdź zawartość schematu, zawarte mody i twórz na ich
+      podstawie nowe instancje.
   me:
     instancesTitle: Zarządzanie instancjami
-    instancesDescription: Przeglądaj zainstalowane instancje, grupuj je wg folderu lub daty i uruchamiaj.
+    instancesDescription: Przeglądaj zainstalowane instancje, grupuj je wg folderu
+      lub daty i uruchamiaj.
     profileTitle: Konto i Profil
     profileDescription: Przełączaj się między kontami i zarządzaj danymi logowania.
     skinTitle: Personalizacja skina i peleryny
     skinDescription: Podglądaj postać w 3D, zmieniaj skiny i zakładaj peleryny.
   multiplayer:
     railTitle: Sieć i Nawigacja
-    railDescription: Sprawdzaj typ NAT, stan sieci i przełączaj między połączeniami a ustawieniami.
+    railDescription: Sprawdzaj typ NAT, stan sieci i przełączaj między połączeniami
+      a ustawieniami.
     groupTitle: Dołącz lub Utwórz pokój
     groupDescription: Wpisz kod pokoju, aby dołączyć do znajomych, lub stwórz własny pokój.
     joinDescription: Kliknij, aby dołączyć do pokoju lub utworzyć nowy.
@@ -2843,23 +3172,31 @@ tutorial:
     searchTitle: Szukaj paczek zasobów
     searchDescription: Szukaj paczek zasobów na Modrinth, CurseForge lub w plikach lokalnych.
     listTitle: Lista paczek zasobów
-    listDescription: Przeglądaj zainstalowane paczki, włączaj je, wyłączaj i zmieniaj kolejność priorytetu.
+    listDescription: Przeglądaj zainstalowane paczki, włączaj je, wyłączaj i
+      zmieniaj kolejność priorytetu.
     detailTitle: Szczegóły paczki zasobów
     detailDescription: Zobacz zrzuty ekranu, opis, zgodne wersje Minecrafta oraz pliki.
   save:
     searchTitle: Szukaj światów
     searchDescription: Filtruj i przeszukuj światy bieżącej instancji według nazwy.
     listTitle: Lista światów
-    listDescription: Przeglądaj zapisane światy z trybem gry, datą ostatniej rozgrywki i rozmiarem.
+    listDescription: Przeglądaj zapisane światy z trybem gry, datą ostatniej
+      rozgrywki i rozmiarem.
     detailTitle: Szczegóły świata i Akcje
-    detailDescription: Twórz kopie zapasowe, eksportuj, sprawdzaj level.dat lub zmieniaj opcje świata.
+    detailDescription: Twórz kopie zapasowe, eksportuj, sprawdzaj level.dat lub
+      zmieniaj opcje świata.
   settings:
     appearanceDescription: Dostosuj motyw, obraz tła, kolory akcentów i układ interfejsu.
-    generalDescription: Konfiguruj język launchera, katalog główny, kanały aktualizacji i opcje startu.
-    globalDescription: Ustaw domyślną rozdzielczość gry, zmienne środowiskowe i argumenty uruchamiania.
-    javaDescription: Ustaw domyślne środowisko Javy, preferowanego dostawcę Javy, alokację pamięci i argumenty uruchamiania JVM. Tutaj możesz również zainstalować Javę od różnych dostawców.
+    generalDescription: Konfiguruj język launchera, katalog główny, kanały
+      aktualizacji i opcje startu.
+    globalDescription: Ustaw domyślną rozdzielczość gry, zmienne środowiskowe i
+      argumenty uruchamiania.
+    javaDescription: Ustaw domyślne środowisko Javy, preferowanego dostawcę Javy,
+      alokację pamięci i argumenty uruchamiania JVM. Tutaj możesz również
+      zainstalować Javę od różnych dostawców.
     navDescription: Przełączaj między różnymi zakładkami.
-    networkDescription: Konfiguruj serwery lustrzane pobierania, proxy i limity jednoczesnych zadań.
+    networkDescription: Konfiguruj serwery lustrzane pobierania, proxy i limity
+      jednoczesnych zadań.
   shaderpack:
     searchTitle: Szukaj shaderów
     searchDescription: Szukaj shaderów na Modrinth, CurseForge lub w lokalnej pamięci podręcznej.
@@ -2870,7 +3207,9 @@ tutorial:
 universalDrop:
   unknownResource: Nieznany
 unresolvedFiles:
-  description: Tych plików nie udało się pobrać podczas instalacji. Wyszukaj pasujące źródło, zainstaluj dopasowania lub zignoruj pliki, aby mimo to uruchomić.
+  description: Tych plików nie udało się pobrać podczas instalacji. Wyszukaj
+    pasujące źródło, zainstaluj dopasowania lub zignoruj pliki, aby mimo to
+    uruchomić.
   empty: Wszystkie pliki są rozwiązane.
   ignoreSelected: Zignoruj {count}
   install: Zainstaluj {count} dopasowań
@@ -2890,9 +3229,11 @@ upstream:
   update: Aktualizacja
 user:
   demo: "Demo"
-  demoHint: "Kup Minecrafta, aby grać w pełną wersję na tym koncie Microsoft. Do tego czasu gra będzie uruchamiana w trybie Demo."
+  demoHint: "Kup Minecrafta, aby grać w pełną wersję na tym koncie Microsoft. Do
+    tego czasu gra będzie uruchamiana w trybie Demo."
   demoSubtitle: "Kup Minecrafta"
-  demoLoginBody: "To konto Microsoft nie posiada gry Minecraft. Gra uruchomi się w trybie Demo. Odśwież konto po zakupie, aby odblokować pełną wersję."
+  demoLoginBody: "To konto Microsoft nie posiada gry Minecraft. Gra uruchomi się w
+    trybie Demo. Odśwież konto po zakupie, aby odblokować pełną wersję."
   demoLoginTitle: "Zalogowano na konto Demo"
   accessToken: Token dostępu
   authMode: Usługa uwierzytelniania
@@ -2910,7 +3251,9 @@ userAccount:
   removeTitle: Usuń konto
 userCape:
   changeTitle: Zmień pelerynę
-  description: 'Peleryny to specjalne nagrody, które gracze mogą odblokować poprzez różne wydarzenia, kampanie i inne szczęśliwe wydarzenia. Tutaj możesz wybrać między peleryną które aktualnie posiadasz:'
+  description: 'Peleryny to specjalne nagrody, które gracze mogą odblokować
+    poprzez różne wydarzenia, kampanie i inne szczęśliwe wydarzenia. Tutaj
+    możesz wybrać między peleryną które aktualnie posiadasz:'
   noCape: Bez przylądka
 userService:
   add: Dodaj więcej usług
@@ -3029,8 +3372,10 @@ blueprint:
   import: Importuj
   openFolder: Otwórz folder
   refresh: Odśwież
-  empty: Nie znaleziono schematów. Zaimportuj plik .litematic / .schem / .nbt lub przeglądaj rynek.
-  dropHint: Upuść tutaj pliki schematów (.litematic / .schem / .nbt), aby je zaimportować.
+  empty: Nie znaleziono schematów. Zaimportuj plik .litematic / .schem / .nbt lub
+    przeglądaj rynek.
+  dropHint: Upuść tutaj pliki schematów (.litematic / .schem / .nbt), aby je
+    zaimportować.
   selectHint: Wybierz schemat do podglądu.
   blocks: '{count} bloków'
   materials: Materiały
@@ -3042,12 +3387,14 @@ blueprint:
   goTo: Strona internetowa
   byAuthor: 'autor: {author}'
   noDescription: Brak opisu.
-  mixedSources: Wyniki pochodzą ze wszystkich źródeł. Niektóre służą tylko do przeglądania — otwórz ich stronę, aby pobrać.
+  mixedSources: Wyniki pochodzą ze wszystkich źródeł. Niektóre służą tylko do
+    przeglądania — otwórz ich stronę, aby pobrać.
   preview:
     loading: Ładowanie podglądu...
     empty: Ten schemat nie zawiera bloków do wyświetlenia.
     hint: '{count} bloków · {x}×{y}×{z}'
-    controls: 'WASD: ruch · Spacja/Shift: góra/dół · Przeciąganie: rozglądanie · Przewijanie: zoom'
+    controls: 'WASD: ruch · Spacja/Shift: góra/dół · Przeciąganie: rozglądanie ·
+      Przewijanie: zoom'
     title: Podgląd
   convert:
     title: Konwertuj format
@@ -3082,7 +3429,8 @@ gamepad:
   disabledState: Wyłączone
   toggle: Przełącz
   disabledNotify: Sterowanie kontrolerem wyłączone.
-  enabledNotify: Sterowanie kontrolerem włączone! Użyj krzyżaka lub lewego drążka do nawigacji, {btnA} aby wybrać, {btnB} aby wrócić.
+  enabledNotify: Sterowanie kontrolerem włączone! Użyj krzyżaka lub lewego drążka
+    do nawigacji, {btnA} aby wybrać, {btnB} aby wrócić.
   guide:
     confirm: Wybierz
     navigate: Nawigacja
@@ -3091,11 +3439,14 @@ gamepad:
     launch: Uruchom grę
     instanceSettings: Ustawienia instancji
   modSuggestTitle: Mod kontrolera
-  modSuggestBody: Aby używać kontrolera w Minecraft, zalecane jest zainstalowanie moda obsługującego kontroler. Czy chcesz zainstalować odpowiedni mod dla swojego modloadera?
+  modSuggestBody: Aby używać kontrolera w Minecraft, zalecane jest zainstalowanie
+    moda obsługującego kontroler. Czy chcesz zainstalować odpowiedni mod dla
+    swojego modloadera?
   modInstall: Zainstaluj mod
   modSkip: Pomiń
   modDone: Gotowe
-  modInstalled: Mod kontrolera został pomyślnie zainstalowany! Będzie aktywny przy następnym uruchomieniu Minecraft.
+  modInstalled: Mod kontrolera został pomyślnie zainstalowany! Będzie aktywny przy
+    następnym uruchomieniu Minecraft.
   modInstalledNotify: 'Zainstalowano {name} do obsługi kontrolera w grze.'
   modNotFound: Nie znaleziono zgodnej wersji dla {loader} na Minecraft {version}.
   modMidnightControlsDesc: Pełna obsługa kontrolera z podpowiedziami ekranowymi dla Fabric i Quilt.
@@ -3105,20 +3456,26 @@ gamepad:
   autoOpenKeyboardLabel: Automatyczne otwieranie klawiatury Steam
   autoOpenKeyboardHint: Otwieraj klawiaturę ekranową Steam po ustawieniu fokusu na polach tekstowych.
   focusTooltipsLabel: Pokazuj podpowiedzi przy fokusie
-  focusTooltipsHint: Wyświetlaj podpowiedzi podczas nawigowania po elementach za pomocą kontrolera.
+  focusTooltipsHint: Wyświetlaj podpowiedzi podczas nawigowania po elementach za
+    pomocą kontrolera.
   disableModPromptLabel: Wyłącz sugestie modów kontrolera
-  disableModPromptHint: Nie pytaj o instalację modów kontrolera przy uruchamianiu gry z podłączonym kontrolerem.
+  disableModPromptHint: Nie pytaj o instalację modów kontrolera przy uruchamianiu
+    gry z podłączonym kontrolerem.
   settingSteamTitle: Dodaj launcher do Steam
-  steamAddedNotify: Launcher został pomyślnie dodany do biblioteki Steam! Uruchom ponownie Steam, aby go zobaczyć.
+  steamAddedNotify: Launcher został pomyślnie dodany do biblioteki Steam! Uruchom
+    ponownie Steam, aby go zobaczyć.
   steamAlreadyAddedNotify: Launcher jest już w Twojej bibliotece Steam.
   steamDeckTitle: Wykryto Steam Deck
-  steamDeckDesc: Wykryliśmy, że korzystasz ze Steam Deck. Czy chcesz dodać XMCL do biblioteki Steam jako grę spoza Steam, aby uzyskać pełną integrację nakładki Steam i kontrolera w trybie gry?
+  steamDeckDesc: Wykryliśmy, że korzystasz ze Steam Deck. Czy chcesz dodać XMCL do
+    biblioteki Steam jako grę spoza Steam, aby uzyskać pełną integrację nakładki
+    Steam i kontrolera w trybie gry?
   steamDeckAddBtn: Dodaj do Steam ({btn})
   steamDeckCancelBtn: Anuluj ({btn})
   disconnected: Kontroler odłączony
 bigPicture:
   title: Tryb Big Picture
-  description: Pełnoekranowy tryb do gry na kanapie i z kontrolerem, inspirowany Steam Big Picture.
+  description: Pełnoekranowy tryb do gry na kanapie i z kontrolerem, inspirowany
+    Steam Big Picture.
   enter: Uruchom tryb Big Picture
   exit: Wyjdź z Big Picture
   launchByDefault: Uruchamiaj domyślnie w trybie Big Picture
@@ -3256,7 +3613,8 @@ bigPicture:
   createInstanceFailed: Nie udało się utworzyć instancji
   instanceCreatedSuccess: '{title} utworzono pomyślnie!'
   removeAccount: Usuń konto
-  removeAccountConfirm: 'Usunąć konto „{name}” z tego launchera? Możesz zalogować się ponownie później.'
+  removeAccountConfirm: 'Usunąć konto „{name}” z tego launchera? Możesz zalogować
+    się ponownie później.'
   quickMenuSearchPlaceholder: Szukaj akcji lub instancji...
   modsEnabledSummary: 'Włączono: {enabled} / {total}'
   modToggleFailed: Nie udało się przełączyć moda
@@ -3265,7 +3623,8 @@ bigPicture:
   launchWorldFailed: Nie udało się uruchomić świata
   shaderEngineActive: '{name} aktywny'
   shaderEngineRecommended: Zalecany Iris lub OptiFine
-  shaderEngineRequiredHint: Zainstaluj Iris, Oculus lub OptiFine w tej instancji, aby włączyć paczki shaderów.
+  shaderEngineRequiredHint: Zainstaluj Iris, Oculus lub OptiFine w tej instancji,
+    aby włączyć paczki shaderów.
   installedCount: 'Zainstalowano: {count}'
   shaderOffDesc: Wyłącz zewnętrzne shadery
   blueprintsCount: 'Schematy w tej instancji: {count}'
@@ -3317,7 +3676,8 @@ relative:
   minutesAgo: '{count} minutę temu | {count} minut temu'
   secondsAgo: '{count} sekundę temu | {count} sekund temu'
 resourceError:
-  body: Nie można przetworzyć pliku "{path}" ({code}). Plik może być uszkodzony, zablokowany lub niekompletny. Spróbuj pobrać go ponownie lub usunąć.
+  body: Nie można przetworzyć pliku "{path}" ({code}). Plik może być uszkodzony,
+    zablokowany lub niekompletny. Spróbuj pobrać go ponownie lub usunąć.
   title: Nie można odczytać pliku {file}
 versionType:
   alpha: Alfa
@@ -3325,8 +3685,10 @@ versionType:
   name: Status
   release: Wydanie
 instanceRepair:
-  disabledDependency: 'Możliwa zależność jest zainstalowana, ale wyłączona: {file}. Sprawdź jej wersję przed włączeniem w sekcji Mody.'
-  heapOomAdvice: 'Ten raport wskazuje na brak pamięci sterty Java (OOM). Jeśli problem się powtarza, sprawdź ustawienia pamięci przed jej zwiększeniem.'
+  disabledDependency: 'Możliwa zależność jest zainstalowana, ale wyłączona:
+    {file}. Sprawdź jej wersję przed włączeniem w sekcji Mody.'
+  heapOomAdvice: 'Ten raport wskazuje na brak pamięci sterty Java (OOM). Jeśli
+    problem się powtarza, sprawdź ustawienia pamięci przed jej zwiększeniem.'
   title: 'Automatyczna naprawa paczki'
   statusScanning: 'Skanowanie...'
   statusRepairing: 'Naprawianie...'
@@ -3363,7 +3725,8 @@ instanceRepair:
   crashHealthy: 'Nie wykryto ostatnich awarii'
   crashIssuesFound: 'W najnowszym raporcie wykryto przyczyny awarii: {count}'
   deepReinstallTitle: 'Głęboka reinstalacja rdzenia i modloadera'
-  deepReinstallDesc: 'Wymuś ponowną instalację profilu wersji, modloadera i zweryfikuj wszystkie główne pliki gry'
+  deepReinstallDesc: 'Wymuś ponowną instalację profilu wersji, modloadera i
+    zweryfikuj wszystkie główne pliki gry'
   rescan: 'Skanuj ponownie'
   fixSingle: 'Napraw'
   copyReport: 'Kopiuj raport'
@@ -3375,7 +3738,8 @@ instanceRepair:
   logMemoryBoosted: 'Zwiększono limit RAM instancji do {memory} MB'
   repairNow: 'Napraw zaznaczone ({count})'
   forceRepair: 'Wymuś naprawę paczki'
-  bannerSuccess: 'Automatyczna naprawa zakończona (przywrócono elementów: {count}). Paczka jest gotowa do uruchomienia!'
+  bannerSuccess: 'Automatyczna naprawa zakończona (przywrócono elementów:
+    {count}). Paczka jest gotowa do uruchomienia!'
   bannerPartial: 'Naprawa zakończona, ale {remaining} problem(ów) nadal wymaga uwagi.'
   repairSuccessNotify: 'Paczka "{name}" została pomyślnie naprawiona i zweryfikowana.'
   repairPartialNotify: 'Naprawa zakończona. Pozostałe problemy: {remaining}.'
@@ -3384,20 +3748,28 @@ shareProfile:
   actionTooltip: 'Udostępnij link do paczki modów'
   title: 'Udostępnij profil paczki modów'
   loginRequiredTitle: 'Zaloguj się, aby udostępnić paczkę modów'
-  loginRequiredDescription: 'Zaloguj się na konto XMCL, aby tworzyć i aktualizować link do paczki modów dla znajomych.'
+  loginRequiredDescription: 'Zaloguj się na konto XMCL, aby tworzyć i aktualizować
+    link do paczki modów dla znajomych.'
   scanningMods: 'Skanowanie modów w tym profilu...'
   whatWillBeUploadedTitle: 'Co zostanie przesłane'
-  uploadDestinationNotice: 'Lekki plik tekstowy JSON z profilem zostanie zapisany w chmurze XMCL ({host}).'
-  uploadIncludes: 'Zawiera: nazwę profilu, wersje Minecrafta {mc} / loadera modów oraz {count} odnośników do modów z Modrinth / CurseForge.'
-  uploadExcludes: 'Nie zawiera: zapisów światów, plików konfiguracyjnych, paczek zasobów ani modów tylko lokalnych.'
-  publicReadNotice: 'Każdy z linkiem może zaimportować i synchronizować aktualizacje bez logowania.'
+  uploadDestinationNotice: 'Lekki plik tekstowy JSON z profilem zostanie zapisany
+    w chmurze XMCL ({host}).'
+  uploadIncludes: 'Zawiera: nazwę profilu, wersje Minecrafta {mc} / loadera modów
+    oraz {count} odnośników do modów z Modrinth / CurseForge.'
+  uploadExcludes: 'Nie zawiera: zapisów światów, plików konfiguracyjnych, paczek
+    zasobów ani modów tylko lokalnych.'
+  publicReadNotice: 'Każdy z linkiem może zaimportować i synchronizować
+    aktualizacje bez logowania.'
   includedModsCount: '{count} modów do pobrania'
-  skippedModsNotice: '{count} lokalnych modów nie można pobrać z Modrinth/CurseForge i zostaną pominięte'
+  skippedModsNotice: '{count} lokalnych modów nie można pobrać z
+    Modrinth/CurseForge i zostaną pominięte'
   linkReadyTitle: 'Link do udostępnienia gotowy'
   revisionLabel: 'Wersja #{revision}'
   copyLink: 'Kopiuj link'
   copied: 'Skopiowano'
-  friendPasteHint: 'Wyślij ten link znajomemu — skopiowanie go i przełączenie na XMCL (lub wklejenie w XMCL) automatycznie otworzy okno importu i utrzyma synchronizację.'
+  friendPasteHint: 'Wyślij ten link znajomemu — skopiowanie go i przełączenie na
+    XMCL (lub wklejenie w XMCL) automatycznie otworzy okno importu i utrzyma
+    synchronizację.'
   createLink: 'Utwórz link udostępniania'
   updateLink: 'Zaktualizuj link'
   stopSharing: 'Zatrzymaj udostępnianie'
@@ -3413,7 +3785,8 @@ shareProfile:
   togetherTabTitle: 'Udostępnione profile'
   togetherTabDescription: 'Zarządzaj linkami do profili paczek modów udostępnionych znajomym.'
   noSharedLinksTitle: 'Brak udostępnionych profili'
-  noSharedLinksHint: 'Użyj przycisku Udostępnij w prawym górnym rogu dowolnego profilu, aby utworzyć link.'
+  noSharedLinksHint: 'Użyj przycisku Udostępnij w prawym górnym rogu dowolnego
+    profilu, aby utworzyć link.'
   updatedAtLabel: 'Zaktualizowano {time}'
   linkedInstanceLabel: 'Powiązano z: {name}'
   overwriteWithCurrent: 'Zaktualizuj z „{name}”'
@@ -3422,12 +3795,14 @@ dedicatedServer:
   remoteModsCount: "{count} modów CDN"
   bundleSize: "Lekka paczka {size}"
   syncModpack: "Wdróż paczkę modów"
-  syncDone: "Zsynchronizowano: {remote} modów CDN (pobierze serwer) · {bundled} plików w paczce ({size})."
+  syncDone: "Zsynchronizowano: {remote} modów CDN (pobierze serwer) · {bundled}
+    plików w paczce ({size})."
   syncError: "Nie udało się wdrożyć paczki modów na serwer dedykowany."
   tabTitle: "Serwery dedykowane"
   title: "Serwery dedykowane"
   previewBadge: "Podgląd"
-  description: "Uruchamiaj dedykowaną maszynę w chmurze na czas gry, a po zatrzymaniu zapisuj świat i wstrzymuj rozliczanie godzinowe."
+  description: "Uruchamiaj dedykowaną maszynę w chmurze na czas gry, a po
+    zatrzymaniu zapisuj świat i wstrzymuj rozliczanie godzinowe."
   availableOffers: "Dostępne plany dedykowane"
   perMonth: "/ mies."
   perHourShort: "/godz."
@@ -3435,7 +3810,10 @@ dedicatedServer:
   weeklyValuePitch: "Graj {hours} godz./tydz. — tylko ~{price}/mies."
   valuePropEyebrow: "Płać za czas gry"
   valuePropTitle: "Płać tylko za godziny, w których naprawdę grasz"
-  valuePropDescription: "W przeciwieństwie do tradycyjnych miesięcznych hostingów, które naliczają opłaty 24/7 nawet przy pustym serwerze, niska opłata miesięczna bezpiecznie przechowuje Twój świat, a stawka godzinowa biegnie tylko podczas gry — znacznie taniej przy kilku godzinach tygodniowo."
+  valuePropDescription: "W przeciwieństwie do tradycyjnych miesięcznych hostingów,
+    które naliczają opłaty 24/7 nawet przy pustym serwerze, niska opłata
+    miesięczna bezpiecznie przechowuje Twój świat, a stawka godzinowa biegnie
+    tylko podczas gry — znacznie taniej przy kilku godzinach tygodniowo."
   valuePropStart: "Uruchamiaj na żądanie"
   valuePropPause: "Auto-pauza i zatrzymanie opłat"
   valuePropWorld: "Świat bezpiecznie zapisany"
@@ -3445,7 +3823,8 @@ dedicatedServer:
   tierPitchVillage: "Ciężkie paczki modów i większe grupy z zapasem mocy"
   tierRecommendedBadge: "Najpopularniejszy"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
+    one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3468,7 +3847,8 @@ dedicatedServer:
   loadError: "Nie udało się wczytać serwerów dedykowanych."
   createError: "Nie udało się utworzyć serwera dedykowanego."
   startError: "Nie udało się uruchomić serwera dedykowanego."
-  startRateLimited: "Zbyt wiele prób uruchomienia serwera. Poczekaj kilka minut przed ponowną próbą."
+  startRateLimited: "Zbyt wiele prób uruchomienia serwera. Poczekaj kilka minut
+    przed ponowną próbą."
   stopError: "Nie udało się zatrzymać serwera dedykowanego."
   stage:
     idle: "Wstrzymany"
@@ -3482,16 +3862,20 @@ dedicatedServer:
     released: "Wstrzymany"
     failed: "Wymaga uwagi"
   stageHint:
-    idle: "Świat jest bezpiecznie zarchiwizowany w chmurze. Opłaty godzinowe są wstrzymane."
+    idle: "Świat jest bezpiecznie zarchiwizowany w chmurze. Opłaty godzinowe są
+      wstrzymane."
     creating: "Przydzielanie dedykowanej VM w wybranym regionie…"
     bootstrapping: "Instalowanie bezpiecznego środowiska i weryfikacja agenta…"
     enrolled: "Pobieranie plików serwera i przywracanie ostatniej kopii świata…"
-    ready: "Serwer dedykowany jest online. Skopiuj adres poniżej, aby dołączyć w Minecrafcie."
+    ready: "Serwer dedykowany jest online. Skopiuj adres poniżej, aby dołączyć w
+      Minecrafcie."
     stopping: "Bezpieczne zatrzymywanie Minecrafta i przesyłanie zweryfikowanej kopii…"
     saved: "Kopia świata zweryfikowana. Zwalnianie maszyny VM…"
     releasing: "Potwierdzanie usunięcia VM i rozliczanie czasu pracy…"
-    released: "Świat jest bezpiecznie zarchiwizowany w chmurze. Opłaty godzinowe są wstrzymane."
-    failed: "Uruchomienie nie powiodło się. Zarezerwowane środki są zwracane automatycznie."
+    released: "Świat jest bezpiecznie zarchiwizowany w chmurze. Opłaty godzinowe są
+      wstrzymane."
+    failed: "Uruchomienie nie powiodło się. Zarezerwowane środki są zwracane
+      automatycznie."
   regionLabel: "Region serwera"
   nearestBadge: "Najbliższy"
   autoSelectedNearest: "Automatycznie wybrano najbliższy region"
@@ -3524,12 +3908,14 @@ dedicatedServer:
   subdomainInvalid: "Subdomena musi mieć 3–32 znaki: małe litery, cyfry lub myślniki."
   subdomainUpdateError: "Nie udało się zaktualizować domeny serwera."
   connectionAddressLabel: "Adres serwera / IP"
-  addressPendingHint: "Nie ustawiono własnej domeny — adres IP pojawi się po uruchomieniu lub ustaw stałą domenę teraz."
+  addressPendingHint: "Nie ustawiono własnej domeny — adres IP pojawi się po
+    uruchomieniu lub ustaw stałą domenę teraz."
   directIpShort: "Bezpośrednie IP:"
   signInTitle: "Zaloguj się do XMCL Together"
   goToTogether: "Przejdź do Together"
   deployInstanceTitle: "Wdróż tę instancję w XMCL Together"
-  deployInstanceDescription: "Wybierz plan, aby utworzyć dedykowany serwer w chmurze i bezpośrednio wdrożyć paczkę modów tej instancji."
+  deployInstanceDescription: "Wybierz plan, aby utworzyć dedykowany serwer w
+    chmurze i bezpośrednio wdrożyć paczkę modów tej instancji."
   linkExistingServer: "Lub połącz istniejący nieprzypisany serwer:"
   linkExistingServerAction: "Połącz serwer"
   unbindInstance: "Odłącz od instancji"
@@ -3551,11 +3937,13 @@ dedicatedServer:
   inspectLogs: "Sprawdź logi"
   settings: "Ustawienia"
   settingsTitle: "Ustawienia serwera"
-  settingsNextStartHint: "Zmiany właściwości rozgrywki zostaną zastosowane przy następnym uruchomieniu serwera."
+  settingsNextStartHint: "Zmiany właściwości rozgrywki zostaną zastosowane przy
+    następnym uruchomieniu serwera."
   settingsSave: "Zapisz ustawienia"
   settingsSaveError: "Nie udało się zapisać ustawień serwera."
   idleAutoStopLabel: "Auto-zatrzymanie przy bezczynności (minuty)"
-  idleAutoStopHint: "Automatycznie zatrzymaj serwer i zapisz świat, gdy nikogo nie ma. Ustaw 0, aby wyłączyć."
+  idleAutoStopHint: "Automatycznie zatrzymaj serwer i zapisz świat, gdy nikogo nie
+    ma. Ustaw 0, aby wyłączyć."
   idleAutoStopOff: "Wył."
   idleAutoStopPreset: "{minutes} min"
   motdLabel: "MOTD"
@@ -3582,12 +3970,14 @@ dedicatedServer:
   downloadWorldRateLimited: "Zbyt wiele żądań pobrania świata. Poczekaj kilka minut przed ponowną próbą."
   resetWorld: "Zresetuj świat"
   resetWorldConfirmTitle: "Zresetować świat serwera?"
-  resetWorldConfirmBody: "Spowoduje to usunięcie zarchiwizowanej kopii świata dla „{name}”. Przy następnym uruchomieniu powstanie nowy świat."
+  resetWorldConfirmBody: "Spowoduje to usunięcie zarchiwizowanej kopii świata dla
+    „{name}”. Przy następnym uruchomieniu powstanie nowy świat."
   resetWorldConfirmAction: "Zresetuj świat"
   resetWorldError: "Nie udało się zresetować świata serwera."
   cancelServer: "Anuluj serwer"
   cancelServerConfirmTitle: "Anulować ten serwer?"
-  cancelServerConfirmBody: "Spowoduje to trwałe anulowanie „{name}” i zatrzymanie cyklicznych opłat podstawowych."
+  cancelServerConfirmBody: "Spowoduje to trwałe anulowanie „{name}” i zatrzymanie
+    cyklicznych opłat podstawowych."
   cancelServerConfirmAction: "Anuluj serwer"
   cancelServerError: "Nie udało się anulować serwera."
   skippedClientMods: "Automatycznie wykluczono {count} modów tylko po stronie klienta: {mods}"
@@ -3636,12 +4026,15 @@ dedicatedServer:
   localInstanceLabel: "Lokalna instancja"
   notDeployedYet: "Jeszcze nie wdrożono"
   localModsCount: "{count} włączonych modów"
-  deployBeforeStartHint: "Wdróż paczkę modów tej instancji przed uruchomieniem, aby mody w chmurze zgadzały się z klientem."
-  runtimeMismatchHint: "Środowisko w chmurze ({cloud}) różni się od lokalnej instancji ({local}). Wdróż ponownie, aby zsynchronizować."
+  deployBeforeStartHint: "Wdróż paczkę modów tej instancji przed uruchomieniem,
+    aby mody w chmurze zgadzały się z klientem."
+  runtimeMismatchHint: "Środowisko w chmurze ({cloud}) różni się od lokalnej
+    instancji ({local}). Wdróż ponownie, aby zsynchronizować."
   syncStopFirstHint: "Zatrzymaj serwer przed ponownym wdrożeniem zmian paczki modów."
   worldArchiveTitle: "Archiwum świata w chmurze"
   settingsSaved: "Ustawienia serwera zostały zapisane."
-  valuePropAiTroubleshooting: "{count} darmowych diagnostyk AI / mies. · nielimitowane tury na zgłoszenie · dodatkowe z salda"
+  valuePropAiTroubleshooting: "{count} darmowych diagnostyk AI / mies. ·
+    nielimitowane tury na zgłoszenie · dodatkowe z salda"
   quickDiagLabel: "Szybka diagnostyka AI:"
   quickDiagStartFailed: "Nie uruchamia się"
   quickDiagCrash: "Awaria serwera"
@@ -3650,7 +4043,8 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
+    created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -3658,7 +4052,8 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit
+    so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -3672,14 +4067,19 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in
+    runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
+    generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in
+    {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world
+    straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
+    setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -3708,7 +4108,8 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to
+    archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -3726,9 +4127,12 @@ versionCompatibility:
   includeDisabled: "Uwzględnij wyłączone elementy"
   loaderAvailable: "{loader} {version} obsługuje {minecraft}"
   loaderUnavailable: "{loader} nie jest jeszcze dostępny dla {minecraft}"
-  packCaveat: "Zgodność opiera się na wersjach gry podanych na Modrinth / CurseForge. Niektóre paczki zasobów lub shadery bez oznaczenia wersji pobocznej mogą nadal działać."
+  packCaveat: "Zgodność opiera się na wersjach gry podanych na Modrinth /
+    CurseForge. Niektóre paczki zasobów lub shadery bez oznaczenia wersji
+    pobocznej mogą nadal działać."
   empty: "Brak elementów pasujących do tego filtra."
-  hint: "Wybierz docelową wersję Minecraft i kliknij Sprawdź, aby podejrzeć zgodność."
+  hint: "Wybierz docelową wersję Minecraft i kliknij Sprawdź, aby podejrzeć
+    zgodność."
   applyVersion: "Zastosuj do ustawień wersji"
   status:
     all: "Wszystkie"

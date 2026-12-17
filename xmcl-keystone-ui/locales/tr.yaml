@@ -1,15 +1,22 @@
 AppAddInstanceDialog:
-  choiceTitle: Birden fazla başlatma profili algılandı. Lütfen içe aktarmak için birini seçin.
+  choiceTitle: Birden fazla başlatma profili algılandı. Lütfen içe aktarmak için
+    birini seçin.
   createTitle: Oyun Oluştur
   serverTitle: Sunucu adresini girin
 AppShareInstanceDialog:
-  editScopeDescription: Eşlerin LAN'da çalışan bu oyunu keşfettikten sonra alabileceği dosyaları seçin.
+  editScopeDescription: Eşlerin LAN'da çalışan bu oyunu keşfettikten sonra
+    alabileceği dosyaları seçin.
   editScopeTitle: Paylaşım kapsamını düzenle
   instanceToShare: Çalışan oyun
-  alterDownloadDescription: Mevcut instance'ı bozmak istemiyorsanız, arkadaşınızın yapılandırmasından yeni bir instance oluşturabilirsiniz. Instance oluşturmak için aşağıdaki düğmeye tıklayın.
+  alterDownloadDescription: Mevcut instance'ı bozmak istemiyorsanız, arkadaşınızın
+    yapılandırmasından yeni bir instance oluşturabilirsiniz. Instance oluşturmak
+    için aşağıdaki düğmeye tıklayın.
   baseInfo: Temel Ayarlar
-  description: Profili paylaştıktan sonra, diğer yerler bu dosyaları bilgisayarınız üzerinden indirebilir.
-  downloadDescription: Lütfen arkadaşınızın sağladığı dosyaları doğrulayın. İndirmek istediğiniz dosyayı seçin. Mevcut instance {name} içine yerleştirilecektir.
+  description: Profili paylaştıktan sonra, diğer yerler bu dosyaları
+    bilgisayarınız üzerinden indirebilir.
+  downloadDescription: Lütfen arkadaşınızın sağladığı dosyaları doğrulayın.
+    İndirmek istediğiniz dosyayı seçin. Mevcut instance {name} içine
+    yerleştirilecektir.
   downloadNotifyTitle: '{user} kullanıcısından Instance İndir'
   downloadTitle: Diğer eşlerden dosya indir
   filesToDownload: İndirilecek dosyaları seçin
@@ -22,7 +29,8 @@ HomeJavaIssueDialog:
   incompatibleJava: Uyumsuz Java
   incompatibleJavaHint: Mevcut Java, seçilen Minecraft ile uyumsuz olabilir!
   missingJava: Java Eksik
-  missingJavaHint: 'Başlatıcı bilgisayarınızda herhangi bir Java algılayamadı. Şunları yapabilirsiniz:'
+  missingJavaHint: 'Başlatıcı bilgisayarınızda herhangi bir Java algılayamadı.
+    Şunları yapabilirsiniz:'
   optionSwitch:
     name: '{version} sürümüne geç'
 HomeLaunchMultiInstanceDialog:
@@ -38,9 +46,13 @@ ago:
   second: '{duration} saniye önce'
 askAICrash:
   copyPrompt: İstemi kopyala ve yapay zekaya sor
-  description: Yapay zekanın oyun çökmesini anlamanıza yardım etmesine izin verin! Bu oyun çökmesi hakkında yapay zekaya sormak için aşağıdaki talimatları izleyin!
+  description: Yapay zekanın oyun çökmesini anlamanıza yardım etmesine izin verin!
+    Bu oyun çökmesi hakkında yapay zekaya sormak için aşağıdaki talimatları
+    izleyin!
   selectPlatform: Bir yapay zeka platformu açın ve az önce kopyaladığınız istemi yapıştırın.
-  agentNotConfigured: Başlatıcının yerleşik temsilcisinin bunu sizin için teşhis edip düzeltmesine izin vermek için Ayarlar'a bir yapay zeka sağlayıcısı ve API anahtarı ekleyin.
+  agentNotConfigured: Başlatıcının yerleşik temsilcisinin bunu sizin için teşhis
+    edip düzeltmesine izin vermek için Ayarlar'a bir yapay zeka sağlayıcısı ve
+    API anahtarı ekleyin.
   askAgent: Yerleşik yapay zeka temsilcisiyle teşhis edin
   orExternal: veya harici bir yapay zeka kullanın
   setupAgent: Yapay zeka temsilcisini kurun
@@ -48,7 +60,8 @@ authProfileAddedNotification: Kimlik Doğrulama Profili {name} Eklendi
 bedrock:
   installBedrockVersion: Downloading Bedrock {version}
   versionsTitle: Version manager
-  versionsHint: Download multiple Bedrock versions from Microsoft's servers and switch between them. Windows can register only one version at a time.
+  versionsHint: Download multiple Bedrock versions from Microsoft's servers and
+    switch between them. Windows can register only one version at a time.
   versionsError: Failed to load the version list. Check your network and try again.
   channel: Channel
   channelRelease: Release
@@ -64,16 +77,20 @@ bedrock:
   downloadFailed: Failed to download Bedrock {version}
   launchFailed: Failed to launch this Bedrock version
   removeFailed: Failed to remove Bedrock {version}
-  description: Minecraft Bedrock Sürümü, Microsoft Store üzerinden yüklenir ve başlatılır. Microsoft hesabınızda bir Bedrock lisansına sahip olmanız gerekir.
+  description: Minecraft Bedrock Sürümü, Microsoft Store üzerinden yüklenir ve
+    başlatılır. Microsoft hesabınızda bir Bedrock lisansına sahip olmanız
+    gerekir.
   install: Microsoft Store'dan edinin
   installFailed: Microsoft Store açılamadı
   installed: 'Yüklendi: {version}'
   launchHint: Bedrock Sürümünü başlatmak için Başlat düğmesini kullanın.
-  licenseRequired: Bedrock Sürümünü yüklemek ve oynamak için Minecraft sahibi olan bir Microsoft hesabıyla oturum açın.
+  licenseRequired: Bedrock Sürümünü yüklemek ve oynamak için Minecraft sahibi olan
+    bir Microsoft hesabıyla oturum açın.
   refresh: Yenile
 backup:
   title: Yedekleme ve Geri Yükleme
-  description: Ayarlarınızı, koleksiyonlarınızı, temalarınızı ve oyun örneklerinizi yedekleyin ve geri yükleyin
+  description: Ayarlarınızı, koleksiyonlarınızı, temalarınızı ve oyun
+    örneklerinizi yedekleyin ve geri yükleyin
   launcherData: Başlatıcı Verileri
   includeSettingsTitle: Başlatıcı Ayarları
   includeSettingsHint: Genel tercihler, dil, geliştirici modu ve görünüm ayarları
@@ -94,7 +111,9 @@ backup:
   modsListOnly: Yalnızca mod listesi (hafif)
   modsNone: Modları hariç tut
   noInstancesFound: Başlatıcıda örnek bulunamadı.
-  excludeLibrariesNotice: Temel kütüphaneler, Minecraft varlıkları ve geçici önbellekler arşivi küçük tutmak için otomatik olarak hariç tutulur. Oyun başlatıldığında otomatik indirilirler.
+  excludeLibrariesNotice: Temel kütüphaneler, Minecraft varlıkları ve geçici
+    önbellekler arşivi küçük tutmak için otomatik olarak hariç tutulur. Oyun
+    başlatıldığında otomatik indirilirler.
   create: Yedek Oluştur
   createTitle: XMCL Yedek Arşivi Oluştur
   saveDialogTitle: XMCL Yedek Arşivini Kaydet
@@ -156,18 +175,24 @@ backup:
   conflictSkip: Diskte zaten var olan örnekleri atla
   restoreError: Yedek geri yüklenemedi
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check
+    the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Yedek Oluştur
-  createBackupDescription: Başlatıcı ayarlarını, koleksiyonları, özel temaları ve örnekleri tek bir taşınabilir arşiv dosyasına kaydedin.
+  createBackupDescription: Başlatıcı ayarlarını, koleksiyonları, özel temaları ve
+    örnekleri tek bir taşınabilir arşiv dosyasına kaydedin.
   restoreBackupTitle: Yedeği Geri Yükle
-  restoreBackupDescription: Önceden kaydedilmiş bir yedek arşivinden ayarları, temaları, koleksiyonları veya örnekleri geri yükleyin.
+  restoreBackupDescription: Önceden kaydedilmiş bir yedek arşivinden ayarları,
+    temaları, koleksiyonları veya örnekleri geri yükleyin.
   portableArchiveNoticeTitle: Taşınabilir Tek Dosyalı Yedekler
-  portableArchiveNoticeDescription: Yedekler tek bir .xmclbackup arşivi olarak kaydedilir. USB belleğe kopyalayabilir veya bulut hizmetleriyle eşitleyebilirsiniz.
+  portableArchiveNoticeDescription: Yedekler tek bir .xmclbackup arşivi olarak
+    kaydedilir. USB belleğe kopyalayabilir veya bulut hizmetleriyle
+    eşitleyebilirsiniz.
   autoBackupTitle: Arka Planda Otomatik Yedekleme
-  autoBackupDescription: Seçilen bir veya daha fazla örneği zamanlamaya göre arka planda otomatik olarak yedekleyin
+  autoBackupDescription: Seçilen bir veya daha fazla örneği zamanlamaya göre arka
+    planda otomatik olarak yedekleyin
   autoBackupStatusRunning: Yedekleniyor...
   autoBackupStatusEnabled: Aktif
   autoBackupStatusDisabled: Devre Dışı
@@ -290,11 +315,13 @@ curseforgeCategory:
 dataMigration:
   apply: Taşımayı başlat
   placeholder: Dizin seçmek için lütfen buraya tıklayın
-  setRootCause: Taşıma sırasında başlatıcıyı kapatırsanız verilerinizi (haritalar, kaynak paketleri, modlar) kaybedersiniz!
+  setRootCause: Taşıma sırasında başlatıcıyı kapatırsanız verilerinizi (haritalar,
+    kaynak paketleri, modlar) kaybedersiniz!
   setRootDescription: Bu işlem başlatıcının depolama konumunu değiştirir.
   setRootTitle: Depolama konumunu değiştir
   unknownError: Bilinmeyen Hata! Lütfen tekrar deneyin veya geliştiriciyle iletişime geçin!
-  waitReload: Veriler taşınıyor... Başlatıcıyı kapatmayın, aksi takdirde verilerinizi kaybedersiniz.
+  waitReload: Veriler taşınıyor... Başlatıcıyı kapatmayın, aksi takdirde
+    verilerinizi kaybedersiniz.
 delete:
   name: Sil {name}
   'no': Hayır
@@ -318,7 +345,8 @@ diagnosis:
     name: '{version} sürümünün bozuk varlık dizin dosyası.'
   corruptedLibraries:
     message: Başlatıcı kütüphaneleri sizin için yükleyecek
-    name: 'Bozuk kütüphane: {name} | Bozuk kütüphane: {name} | {count} kütüphane bozuk'
+    name: 'Bozuk kütüphane: {name} | Bozuk kütüphane: {name} | {count} kütüphane
+      bozuk'
   corruptedVersionJar:
     message: Bu sürümü yüklemek için tıklayın
     name: Minecraft %{version} için bozuk sürüm jar dosyası.
@@ -334,12 +362,14 @@ diagnosis:
     name: Minecraft'ı başlatmak için Java bulunamadı!
   missingLibraries:
     message: Başlatıcı kütüphaneleri sizin için yükleyecek
-    name: Eksik {name} Kütüphanesi | Eksik {name} Kütüphanesi | Eksik {count} Kütüphane | Eksik {count} Kütüphane
+    name: Eksik {name} Kütüphanesi | Eksik {name} Kütüphanesi | Eksik {count}
+      Kütüphane | Eksik {count} Kütüphane
   missingVersion:
     message: Bu sürümü yüklemek için tıklayın
     name: '{version} sürümü yüklü değil!'
   unresolvedFiles:
-    description: Kurulum sırasında {count} dosya çözümlenemedi | Kurulum sırasında {count} dosya çözümlenemedi
+    description: Kurulum sırasında {count} dosya çözümlenemedi | Kurulum sırasında
+      {count} dosya çözümlenemedi
     title: Çözümlenmemiş dosyalar
   unzipFileNotFound:
     description: '{file} bulunamadı'
@@ -366,16 +396,21 @@ env:
     fit: Uygun Olanı Seç
     none: Hiçbirini Seçme
 errors:
-  BadForgeInstallerJarError: Forge yükleyici jar dosyası ayrıştırılamadı. Belki forge yeni yükleyici dosya formatına sahiptir? Bu sorun devam ederse geliştiricilerle iletişime geçin.
+  BadForgeInstallerJarError: Forge yükleyici jar dosyası ayrıştırılamadı. Belki
+    forge yeni yükleyici dosya formatına sahiptir? Bu sorun devam ederse
+    geliştiricilerle iletişime geçin.
   BadInstanceType: 'Geçerli bir instance değil: {type}'
   BodyTimeoutError: HTTP Gövde zaman aşımı
   ChecksumNotMatchError: Sağlama toplamı eşleşmedi! Beklenen {expect}. Gerçekleşen {actual}.
   ConnectTimeoutError: Sunucuya bağlantı zaman aşımı.
   DNSNotFoundError: DNS arama hatası
-  DatabaseNotOpened: Veritabanı açılmadı! Başlatıcı düzgün çalışmayacak! Lütfen başlatıcının erişebileceği bir veri dizini seçin. Ayarlar sayfasında veri kökünü sıfırlamayı deneyebilirsiniz.
+  DatabaseNotOpened: Veritabanı açılmadı! Başlatıcı düzgün çalışmayacak! Lütfen
+    başlatıcının erişebileceği bir veri dizini seçin. Ayarlar sayfasında veri
+    kökünü sıfırlamayı deneyebilirsiniz.
   DiskIsFull: Diskiniz dolu! Diske hiçbir şey yazılamıyor! Tüm özellikler çalışmayabilir!
   DownloadAggregateError: Dosya indirilemedi.
-  DownloadFileSystemError: İndirme dosyası yoluna erişim sırasında hata. Lütfen başlatıcının üzerine yazma iznine sahip olduğundan emin olun.
+  DownloadFileSystemError: İndirme dosyası yoluna erişim sırasında hata. Lütfen
+    başlatıcının üzerine yazma iznine sahip olduğundan emin olun.
   HeadersTimeoutError: HTTP Başlık zaman aşımı
   NotFoundError: 404 Bulunamadı
   SocketError: Sunucu soket hatası
@@ -383,27 +418,39 @@ errors:
   bedrockNotInstalled: Minecraft Bedrock Sürümü yüklü değil.
   bedrockLaunchFailed: Minecraft Bedrock Sürümü başlatılamadı.
   bedrockInstallFailed: Minecraft Bedrock Sürümü yüklenemedi.
-  bedrockDownloadUrlUnavailable: Bu Bedrock sürümü mevcut Microsoft hesabı için kullanılamaz. Beta ve Önizleme sürümleri, Minecraft beta programına kayıtlı bir hesap gerektirir.
+  bedrockDownloadUrlUnavailable: Bu Bedrock sürümü mevcut Microsoft hesabı için
+    kullanılamaz. Beta ve Önizleme sürümleri, Minecraft beta programına kayıtlı
+    bir hesap gerektirir.
   bedrockDeveloperModeRequired: Windows Geliştirici Modu gereklidir to register this Bedrock version.
   bedrockRegisterFailed: Bu Bedrock sürümü Windows'a kaydedilemedi.
   bedrockVersionNotFound: Bu Bedrock sürümü yerel olarak yüklü değil.
-  CorruptedResourceMetadata: '{count} kaynakta bozuk meta veriler tespit edildi ve temizlendi. Dosyalar hala çalışıyor, ancak Modrinth/CurseForge ilişkilendirmeleri kayboldu ve otomatik olarak yeniden algılanacak.'
+  CorruptedResourceMetadata: '{count} kaynakta bozuk meta veriler tespit edildi ve
+    temizlendi. Dosyalar hala çalışıyor, ancak Modrinth/CurseForge
+    ilişkilendirmeleri kayboldu ve otomatik olarak yeniden algılanacak.'
   InstallBackendUnresponsive:
-    body: Başlatıcının arka plan işlemi yanıt vermeyi durdurdu, bu nedenle yükleme tamamlanamadı. Lütfen başlatıcıyı tamamen kapatıp yeniden açın, ardından tekrar deneyin.
+    body: Başlatıcının arka plan işlemi yanıt vermeyi durdurdu, bu nedenle yükleme
+      tamamlanamadı. Lütfen başlatıcıyı tamamen kapatıp yeniden açın, ardından
+      tekrar deneyin.
     title: Başlatıcı yanıt vermiyor
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Minecraft dosyaları yüklenemedi
   InstallNetworkError:
-    body: Bir ağ sorunu yüklemeyi yarıda kesti. İnternet bağlantınızı veya vekil sunucunuzu (proxy) kontrol edip tekrar deneyin.
+    body: Bir ağ sorunu yüklemeyi yarıda kesti. İnternet bağlantınızı veya vekil
+      sunucunuzu (proxy) kontrol edip tekrar deneyin.
     title: Minecraft dosyaları indirilemiyor
   InstallPermissionDenied:
-    body: Bir anti-virüs programı veya kısıtlı klasör izinleri yüklemeyi engelledi. Başlatıcıyı anti-virüs dışlama listenize ekleyin veya başlatıcı ayarlarından farklı bir veri kök dizini seçin.
+    body: Bir anti-virüs programı veya kısıtlı klasör izinleri yüklemeyi engelledi.
+      Başlatıcıyı anti-virüs dışlama listenize ekleyin veya başlatıcı
+      ayarlarından farklı bir veri kök dizini seçin.
     title: Başlatıcı klasörüne yazılamıyor
 eula:
-  body: Onay kutusu düğmesini işaretleyerek, Minecraft'ın {eula} sözleşmesini kabul ettiğinizi belirtiyorsunuz.
+  body: Onay kutusu düğmesini işaretleyerek, Minecraft'ın {eula} sözleşmesini
+    kabul ettiğinizi belirtiyorsunuz.
 exception:
-  http: '{url} adresine HTTP isteği başarısız oldu. Durum kodu {statusCode}. {code}. Lütfen tekrar deneyin veya ağınızı kontrol edin. Bu hata devam ederse, lütfen geliştirici ekibine bir rapor gönderin.'
+  http: '{url} adresine HTTP isteği başarısız oldu. Durum kodu {statusCode}.
+    {code}. Lütfen tekrar deneyin veya ağınızı kontrol edin. Bu hata devam
+    ederse, lütfen geliştirici ekibine bir rapor gönderin.'
 extensions:
   mrpack: Modrinth Mod Paketi
   zip: Zip Dosyası
@@ -459,12 +506,15 @@ feedback:
   github: Github Sorunu (Issue)
   githubDescription: Düşüncenizi anlatmak için bir Github Sorunu açın
   githubOpenIssue: Github
-  hint: Raporu oluşturmak ve geliştirici ekibiyle iletişime geçmek için düğmeye tıklayın. Rapor, işletim sistemi türü, sürümü, kullanıcı adı (işletim sisteminizdeki) vb. cihaz bilgilerinizi içerecektir.
+  hint: Raporu oluşturmak ve geliştirici ekibiyle iletişime geçmek için düğmeye
+    tıklayın. Rapor, işletim sistemi türü, sürümü, kullanıcı adı (işletim
+    sisteminizdeki) vb. cihaz bilgilerinizi içerecektir.
   kook: Kook
   kookDescription: Kook, Çin Anakarası kullanıcıları için discord'a alternatif bir uygulamadır
   name: Geri Bildirim
   qq: QQ Grubu
-  qqDescription: 'Geri bildirim QQ grubuna girin ve yazarlarla doğrudan konuşun. Grup Numarası: {number}'
+  qqDescription: 'Geri bildirim QQ grubuna girin ve yazarlarla doğrudan konuşun.
+    Grup Numarası: {number}'
   qqEnterGroup: Katıl
   reddit: Reddit
   redditDescription: r/XMCL subreddit topluluğuna katılın
@@ -494,9 +544,12 @@ importModpack:
   invalidUrl: Geçerli bir URL girin (http:// veya https://)
   selectVersion: Mod paketi sürümünü seçin
   selectVersionDescription: '{name} için yüklenecek sürümü seçin:'
-  pmcProtected: Planet Minecraft, Cloudflare tarafından korunuyor. Sayfadan doğrudan indirme veya yansı bağlantısını kopyalayın.
+  pmcProtected: Planet Minecraft, Cloudflare tarafından korunuyor. Sayfadan
+    doğrudan indirme veya yansı bağlantısını kopyalayın.
   netdiskTitle: Bulut depolamadan indirme
-  netdiskDescription: Bu mod paketi sürümü harici bir bulut depolama hizmetinde barındırılıyor. İndirme sayfasını tarayıcınızda açmak için aşağıya tıklayın, ardından indirilen .zip veya .mrpack dosyasını XMCL’ye sürükleyip bırakın.
+  netdiskDescription: Bu mod paketi sürümü harici bir bulut depolama hizmetinde
+    barındırılıyor. İndirme sayfasını tarayıcınızda açmak için aşağıya tıklayın,
+    ardından indirilen .zip veya .mrpack dosyasını XMCL’ye sürükleyip bırakın.
   openNetdisk: Bulut depolamayı aç
   netdiskOpened: Bulut depolama bağlantısı tarayıcınızda açıldı ve panoya kopyalandı.
   noReleasesFound: Bu depoda .mrpack veya .zip mod paketi sürümü bulunamadı.
@@ -559,7 +612,8 @@ instance:
   lastPlayed: Son Oynanan
   launchArguments: Başlatma Argümanları Önizlemesi
   launchServer: Localhost sunucusunu başlat
-  linkFileDesc: Bu, yerel {file} dosyasının üzerine global {file} dosyasını yazacaktır. Bağlamak istediğinize emin misiniz?
+  linkFileDesc: Bu, yerel {file} dosyasının üzerine global {file} dosyasını
+    yazacaktır. Bağlamak istediğinize emin misiniz?
   linkFileTitle: '{file} dosyasını bağlamak istediğinize emin misiniz?'
   mcOptions: Minecraft Seçenekleri
   mcOptionsHint: Ek Minecraft başlatma argümanları
@@ -580,9 +634,11 @@ instance:
   showInstance: Oyun klasörünü göster
   updates: Güncellemeler
   useSharedOptions: Paylaşılan oyun ayarlarını kullan
-  useSharedOptionsDesc: Bu, options.txt dosyasını instance'lar arasında paylaşılan bir dosyaya bağlayacaktır
+  useSharedOptionsDesc: Bu, options.txt dosyasını instance'lar arasında paylaşılan
+    bir dosyaya bağlayacaktır
   useSharedServersList: Paylaşılan sunucu listesini kullan
-  useSharedServersListDesc: Bu, servers.dat dosyasını instance'lar arasında paylaşılan bir dosyaya bağlayacaktır
+  useSharedServersListDesc: Bu, servers.dat dosyasını instance'lar arasında
+    paylaşılan bir dosyaya bağlayacaktır
   vmOptions: JVM Seçenekleri
   vmOptionsHint: JVM'e iletilecek ek argümanlar
   vmVar: Ortam Değişkenleri
@@ -592,8 +648,10 @@ instance:
   envVarValue: Değer
   envVarKeyPlaceholder: MY_VAR
   envVarValuePlaceholder: değer
-  fileApiPlaceholder: Kaynak senkronizasyonunu sürdürmek istiyorsanız uzak senkronizasyon URL'sini buraya girin
-  deleteHintBedrock: Minecraft Bedrock Sürümü ve tüm verileri bilgisayarınızdan tamamen silinecektir. Emin misiniz?
+  fileApiPlaceholder: Kaynak senkronizasyonunu sürdürmek istiyorsanız uzak
+    senkronizasyon URL'sini buraya girin
+  deleteHintBedrock: Minecraft Bedrock Sürümü ve tüm verileri bilgisayarınızdan
+    tamamen silinecektir. Emin misiniz?
   hideCard: Bu kartı gizle
   moveToTop: En üste taşı
   nameInvalidChars: 'Ad şu karakterleri içeremez: < > : " / \\ | ? *'
@@ -612,16 +670,20 @@ instanceAge:
   today: Bugün
 instanceAutoGroup:
   title: 'Klasörlere otomatik sırala'
-  subtitle: 'Örneklerinizin kenar çubuğunda ve «Benimkiler» bölümünde nasıl düzenleneceğini seçin'
+  subtitle: 'Örneklerinizin kenar çubuğunda ve «Benimkiler» bölümünde nasıl
+    düzenleneceğini seçin'
   autoRouteTitle: 'Oluşturma / indirmede yeni örnekleri otomatik sırala'
-  autoRouteDescription: 'Yeni içe aktarılan veya indirilen mod paketleri otomatik olarak eşleşen klasöre yerleştirilir.'
+  autoRouteDescription: 'Yeni içe aktarılan veya indirilen mod paketleri otomatik
+    olarak eşleşen klasöre yerleştirilir.'
   strategySection: 'Gruplandırma Stratejisi'
   byModloader: 'Mod Yükleyicisine Göre'
-  byModloaderDescription: "Örnekleri Forge, Fabric, NeoForge, Quilt, Vanilla ve Bedrock'a göre gruplandırın."
+  byModloaderDescription: "Örnekleri Forge, Fabric, NeoForge, Quilt, Vanilla ve
+    Bedrock'a göre gruplandırın."
   byVersion: 'Minecraft Sürümüne Göre'
   byVersionDescription: 'Örnekleri en yeniden başlayarak sürüm nesline göre gruplandırın.'
   bySource: 'Platform ve Kaynağa Göre'
-  bySourceDescription: "Örnekleri Modrinth, CurseForge, FTB, Sunucular veya Özel'e göre gruplandırın."
+  bySourceDescription: "Örnekleri Modrinth, CurseForge, FTB, Sunucular veya Özel'e
+    göre gruplandırın."
   active: 'Etkin'
   ungroupAll: 'Tüm Grupları Çöz'
   sortAllNow: 'Şimdi Tümünü Sırala'
@@ -639,24 +701,32 @@ instanceInstallSkip:
   ignore: Yoksay
   skip: Atla
   title: Potansiyel bozuk dosya kaynağı
-  warning: Bazı dosyalar sağlama toplamı eşleşmeden birden çok kez indirildi. Bu, orijinal sağlama toplamının yanlış olmasından kaynaklanabilir. Lütfen kontrol edin. Mevcut dosyaların geçerli olduğunu onaylıyorsanız, doğrulama kontrolünü atlayabilirsiniz.
+  warning: Bazı dosyalar sağlama toplamı eşleşmeden birden çok kez indirildi. Bu,
+    orijinal sağlama toplamının yanlış olmasından kaynaklanabilir. Lütfen
+    kontrol edin. Mevcut dosyaların geçerli olduğunu onaylıyorsanız, doğrulama
+    kontrolünü atlayabilirsiniz.
 instanceLauncher:
   search: Örnekleri ara...
   showAll: Tüm örnekleri göster
   title: Tüm örnekler
 instanceSetting:
   disableAuthlibInjector: Authlib injector'ı devre dışı bırak
-  disableAuthlibInjectorDescription: Üçüncü taraf bir cilt (skin) sistemi kullanıyorsanız. Authlib injector, cildin oyunda görüntülenmesine yardımcı olabilir.
+  disableAuthlibInjectorDescription: Üçüncü taraf bir cilt (skin) sistemi
+    kullanıyorsanız. Authlib injector, cildin oyunda görüntülenmesine yardımcı
+    olabilir.
   disableElyByAuthlib: Ely.by'ın authlib değişimini devre dışı bırak
-  disableElyByAuthlibDescription: Ely.by, cildi herhangi bir sunucuda evrensel olarak görüntülemek için benzersiz bir authlib değişimine sahiptir.
+  disableElyByAuthlibDescription: Ely.by, cildi herhangi bir sunucuda evrensel
+    olarak görüntülemek için benzersiz bir authlib değişimine sahiptir.
   fastLaunch: Hızlı Başlat
   fastLaunchHint: Kullanıcı durumunu ve mevcut düzeltilmemiş sorunları yoksay
   hideLauncher: Başlattıktan sonra başlatıcıyı gizle
   icon: Bir resim seçin
   showLog: Minecraft Günlüğünü Göster
-  showLogHint: Bu, oyun başladıktan sonra Minecraft günlüğünü yayınlamak için bir pencere açacaktır
+  showLogHint: Bu, oyun başladıktan sonra Minecraft günlüğünü yayınlamak için bir
+    pencere açacaktır
   syncGameLanguage: Oyun Dilini Senkronize Et
-  syncGameLanguageDescription: Başlatma sırasında Minecraft dilini başlatıcı diliyle otomatik olarak senkronize et
+  syncGameLanguageDescription: Başlatma sırasında Minecraft dilini başlatıcı
+    diliyle otomatik olarak senkronize et
 instanceTemplate:
   ftb: Bu bir FTB mod paketidir
   preview: Mod Paketi Önizlemesi
@@ -664,19 +734,24 @@ instanceUpdate:
   preserveClientData: "Kişisel istemci ayarlarını ve harita verilerini koru ({count})"
   basic: Ayar Güncellemesi
   files: Dosya Güncellemeleri
-  loaderChanged: Bu instance'ın mod yükleyicisi değiştirildi. Eski mod yükleyici {modloader} ve yeni mod yükleyici {newModloader}.
+  loaderChanged: Bu instance'ın mod yükleyicisi değiştirildi. Eski mod yükleyici
+    {modloader} ve yeni mod yükleyici {newModloader}.
   summary: '{add} dosya ekle. {remove} dosya kaldır. {keep} dosyayı tut.'
   title: Instance'ı Güncelle
   update: Güncellemeyi Başlat
   noFiles: Dosya değişikliği yok
 instances:
   add: Oyun Oluştur
-  addCurseForgeDescription: CurseForge veri klasöründen içe aktar. CurseForge'un kök veri klasörünü seçmeniz gerekir
+  addCurseForgeDescription: CurseForge veri klasöründen içe aktar. CurseForge'un
+    kök veri klasörünü seçmeniz gerekir
   addDescription: Sıfırdan yeni bir instance oluştur
-  addMMCDescription: Mevcut MultiMC instance'ını içe aktar. MultiMC'den veri klasörünü seçmeniz gerekir.
-  addModrinthDescription: Mevcut Modrinth instance'ını içe aktar. Modrinth kök veri klasörünü seçmeniz gerekir.
+  addMMCDescription: Mevcut MultiMC instance'ını içe aktar. MultiMC'den veri
+    klasörünü seçmeniz gerekir.
+  addModrinthDescription: Mevcut Modrinth instance'ını içe aktar. Modrinth kök
+    veri klasörünü seçmeniz gerekir.
   addVanilla: Vanilla benzeri Minecraft'tan oluştur
-  addVanillaDescription: Yaygın .minecraft klasöründen içe aktar. Bu, orijinal oyun profilini XMCL'ye kopyalayacaktır.
+  addVanillaDescription: Yaygın .minecraft klasöründen içe aktar. Bu, orijinal
+    oyun profilini XMCL'ye kopyalayacaktır.
   fix: Onar
   folder: Klasör
   folderSetting: Klasör Ayarları
@@ -685,10 +760,16 @@ instances:
   edition: Sürüm
   editionJava: Java Sürümü
   editionBedrock: Bedrock Sürümü
-  editionBedrockHint: Bedrock Sürümü, Microsoft Store uygulaması üzerinden başlatılır. Bir Bedrock lisansına sahip olmanız gerekir. Modlar, kaynak paketleri ve diğer Java'ya özgü özellikler kullanılamaz.
+  editionBedrockHint: Bedrock Sürümü, Microsoft Store uygulaması üzerinden
+    başlatılır. Bir Bedrock lisansına sahip olmanız gerekir. Modlar, kaynak
+    paketleri ve diğer Java'ya özgü özellikler kullanılamaz.
   editionBedrockWindowsOnly: Bedrock Sürümü yalnızca Windows yapımında desteklenir.
   linkSharedFolders: Klasörleri örnekler arasında paylaş
-  linkSharedFoldersHint: Bu klasörleri başlatıcının paylaşılan klasörlerine bağlantı olarak oluşturun, böylece bu örnek içeriklerini bağlı diğer tüm örneklerle paylaşır. Bu bir kopya değildir — bir örnekte yapılan değişiklikler tümünde görünür. İşaretlenmemiş klasörler bu örneğe özel kalır.
+  linkSharedFoldersHint: Bu klasörleri başlatıcının paylaşılan klasörlerine
+    bağlantı olarak oluşturun, böylece bu örnek içeriklerini bağlı diğer tüm
+    örneklerle paylaşır. Bu bir kopya değildir — bir örnekte yapılan
+    değişiklikler tümünde görünür. İşaretlenmemiş klasörler bu örneğe özel
+    kalır.
   linkFailed: '{folder} klasörü paylaşılan klasöre bağlanamadı'
   addPrismDescription: Mevcut PrismLauncher örneğini içe aktar.
   instanceCount: '{count} örnek'
@@ -716,14 +797,16 @@ java:
   refresh: Yerel Java'yı Yenile
   systemMemory: 'Sistem Boş Belleği: {free} / {total}'
   allocation: Atanan
-  autoHint: Minimum, kurulu mod sayısıyla artar; maksimum, kullanılabilir sistem belleğini kullanır.
+  autoHint: Minimum, kurulu mod sayısıyla artar; maksimum, kullanılabilir sistem
+    belleğini kullanır.
   change: Değiştir
   locationHint: Java seçilmedi — sistem varsayılanı kullanılıyor
   openFolder: Java klasörünü aç
   presets: Hazır ayarlar
 javaUpdate:
   title: Java güncellemesi mevcut
-  description: Java’nın daha yeni bir sürümü mevcut. Oyunu başlatmadan önce güncellemek ister misiniz?
+  description: Java’nın daha yeni bir sürümü mevcut. Oyunu başlatmadan önce
+    güncellemek ister misiniz?
   currentVersion: Geçerli sürüm
   newVersion: Mevcut sürüm
   ok: Güncelle
@@ -733,7 +816,8 @@ labyMod:
   empty: LabyMod mevcut Minecraft'ı desteklemiyor
 unauthenticatedWarning:
   title: Giriş yapılmadı
-  description: Herhangi bir hesaba giriş yapmadınız. Oyun demo modunda başlatılacak. Tüm özelliklere erişmek için giriş yapın.
+  description: Herhangi bir hesaba giriş yapmadınız. Oyun demo modunda
+    başlatılacak. Tüm özelliklere erişmek için giriş yapın.
   cancel: İptal
   login: Giriş yap
   playAnyway: Yine de oyna
@@ -755,46 +839,67 @@ launchBlocked:
     description: Bazı hatalar başlatmanın başarısız olmasına neden oldu.
     title: Başlatma Başarısız
   launchInvalidJavaPath:
-    description: Seçilen java eksik veya geçersiz. Lütfen yeni bir tane seçin. <span class="highlight"> {javaPath} </span>
+    description: Seçilen java eksik veya geçersiz. Lütfen yeni bir tane seçin. <span
+      class="highlight"> {javaPath} </span>
     title: Geçersiz Java Yolu
   launchJavaNoPermission:
-    description: Başlatıcının java <span class="highlight"> {javaPath} </span> dosyasını yürütme izni yok. Ya java dosyasının iznini değiştirin ya da başlatıcının iznini yükseltin.
+    description: Başlatıcının java <span class="highlight"> {javaPath} </span>
+      dosyasını yürütme izni yok. Ya java dosyasının iznini değiştirin ya da
+      başlatıcının iznini yükseltin.
     title: Başlatma izni yok
   launchNoProperJava:
     description: Oyunu başlatmak için uygun bir java seçilemedi. ({javaPath} geçersiz mi?)
     title: Uygun java bulunamadı
   launchNoVersionInstalled:
-    description: Başlatmak için <span class="highlight">{version}</span> sürümü çözümlenemiyor.
+    description: Başlatmak için <span class="highlight">{version}</span> sürümü
+      çözümlenemiyor.
     title: Sürüm seçilmedi
   launchSpawnProcessFailed:
-    description: Lütfen java'nızı kontrol edin veya başlatıcıya daha fazla izin verin ve tekrar deneyin. Bu hala işe yaramazsa, lütfen geliştiricilerle iletişime geçin.
+    description: Lütfen java'nızı kontrol edin veya başlatıcıya daha fazla izin
+      verin ve tekrar deneyin. Bu hala işe yaramazsa, lütfen geliştiricilerle
+      iletişime geçin.
     title: Oyun işlemi başlatılamadı
-  unexpectedText: Bu beklenmedik bir durum. Sorunu hafifletmek için başlatıcıyı yeniden başlatabilirsiniz. Bu sorun tekrar olursa lütfen yazarla iletişime geçin.
+  unexpectedText: Bu beklenmedik bir durum. Sorunu hafifletmek için başlatıcıyı
+    yeniden başlatabilirsiniz. Bu sorun tekrar olursa lütfen yazarla iletişime
+    geçin.
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL masaüstü oturumunuzdan X11 ekran bilgilerini kurtaramadı. XMCL'yi geçerli masaüstü oturumundaki bir terminalden yeniden başlatın veya oturumu kapatıp tekrar açın.
-    noGraphicalSession: XMCL grafik bir masaüstü oturumunda çalışmıyor. Minecraft'ı başlatmadan önce XMCL'yi masaüstü oturumunuzdan başlatın.
-    sandboxDenied: Uygulama korumalı alanı X11'e erişemiyor. Flatpak izinlerinizde XMCL'ye X11 soketine erişim izni verin, ardından XMCL'yi yeniden başlatın.
+    environmentMissing: XMCL masaüstü oturumunuzdan X11 ekran bilgilerini
+      kurtaramadı. XMCL'yi geçerli masaüstü oturumundaki bir terminalden yeniden
+      başlatın veya oturumu kapatıp tekrar açın.
+    noGraphicalSession: XMCL grafik bir masaüstü oturumunda çalışmıyor. Minecraft'ı
+      başlatmadan önce XMCL'yi masaüstü oturumunuzdan başlatın.
+    sandboxDenied: Uygulama korumalı alanı X11'e erişemiyor. Flatpak izinlerinizde
+      XMCL'ye X11 soketine erişim izni verin, ardından XMCL'yi yeniden başlatın.
     title: X11 ekranı kullanılamıyor
-    xwaylandMissing: Bu Wayland oturumunda Minecraft için XWayland gereklidir. Linux dağıtımınız tarafından sağlanan XWayland paketini kurun, ardından oturumu kapatıp tekrar açın.
-    xwaylandNotRunning: XWayland kurulu ancak çalışan bir X11 ekranı yok. Birleştirici yapılandırmanızda XWayland'i etkinleştirin, ardından oturumu kapatıp tekrar açın.
+    xwaylandMissing: Bu Wayland oturumunda Minecraft için XWayland gereklidir. Linux
+      dağıtımınız tarafından sağlanan XWayland paketini kurun, ardından oturumu
+      kapatıp tekrar açın.
+    xwaylandNotRunning: XWayland kurulu ancak çalışan bir X11 ekranı yok.
+      Birleştirici yapılandırmanızda XWayland'i etkinleştirin, ardından oturumu
+      kapatıp tekrar açın.
 launchFailed:
   crash: Oyun Çöktü!!
   description: Çökme raporu yok. Bu hata günlüğü ve en son günlük.
   elyByAuthlib:
-    description: Ely.by authlib değişimi Minecraft sürümü {version} için kullanıldı, ancak bu sürüm tam olarak uyumlu olmayabilir.
-    suggestion: Bu sorunu önlemek için instance ayarlarında Ely.by'ın authlib değişimini devre dışı bırakabilirsiniz.
+    description: Ely.by authlib değişimi Minecraft sürümü {version} için kullanıldı,
+      ancak bu sürüm tam olarak uyumlu olmayabilir.
+    suggestion: Bu sorunu önlemek için instance ayarlarında Ely.by'ın authlib
+      değişimini devre dışı bırakabilirsiniz.
     title: Ely.by Authlib Uyumluluk Sorunu
   failedToLaunch: Başlatma başarısız oldu
   latestLog: En Son Günlük
   title: Oyun Anormal Kod ile Çıktı
 launchPreExecuteCommandFailed:
-  description: 'Ön yürütme komutu bir hatayla başarısız oldu: {error}. Lütfen komutu kontrol edin ve tekrar deneyin.'
+  description: 'Ön yürütme komutu bir hatayla başarısız oldu: {error}. Lütfen
+    komutu kontrol edin ve tekrar deneyin.'
   title: Ön Yürütme Komutu Başarısız
 launchStatus:
   assigningMemory: Bellek atanıyor
   checkingJavaUpdate: Java güncellemeleri denetleniyor
   confirmingJavaUpdate: Java güncellemesi için onay bekleniyor
-  elyByWarning: Ely.by authlib değişimi etkin. Bazı Minecraft sürümleri uyumlu olmayabilir ve çökebilir. Sorun oluşursa instance ayarlarından devre dışı bırakabilirsiniz.
+  elyByWarning: Ely.by authlib değişimi etkin. Bazı Minecraft sürümleri uyumlu
+    olmayabilir ve çökebilir. Sorun oluşursa instance ayarlarından devre dışı
+    bırakabilirsiniz.
   exit: Oyundan Çık?
   injectingAuthLib: Üçüncü Taraf AuthLib Kuruluyor
   launching: Başlatılıyor...
@@ -810,13 +915,17 @@ launcherUpdate:
   automaticUnavailable: Otomatik güncellemeler kullanılamıyor
   automaticNotImplemented: Bu başlatıcı ana bilgisayarı için otomatik güncelleme uygulanmadı.
   automaticNotConfigured: Bu başlatıcı ana bilgisayarı için otomatik güncelleme yapılandırılmadı.
-  manualCheckHint: Sürüm denetimi yapılmadı. Uyumlu bir paket için GitHub Releases'i kontrol edin ve el ile kurun.
-  manualCheckRequired: Bu ana bilgisayar güncellemeleri otomatik olarak denetleyemez veya kuramaz. El ile denetlemek için GitHub Releases düğmesini kullanın.
+  manualCheckHint: Sürüm denetimi yapılmadı. Uyumlu bir paket için GitHub
+    Releases'i kontrol edin ve el ile kurun.
+  manualCheckRequired: Bu ana bilgisayar güncellemeleri otomatik olarak
+    denetleyemez veya kuramaz. El ile denetlemek için GitHub Releases düğmesini
+    kullanın.
 localVersion:
   auto: Otomatik Hesaplanmış
   empty: Yüklü Sürüm Yok
   hint: Belirli bir yerel sürümü doğrudan başlat
-  reinstallDescription: Bu sürüm kurulumunda bazı sorunlar olduğunu düşünüyorsanız, yeniden yüklemeyi deneyebilirsiniz.
+  reinstallDescription: Bu sürüm kurulumunda bazı sorunlar olduğunu
+    düşünüyorsanız, yeniden yüklemeyi deneyebilirsiniz.
   reinstallTitle: '{version} Yeniden Yükle'
   title: Yerel Sürüm | Yerel Sürümler
 logLevel:
@@ -835,37 +944,72 @@ login:
   signupDescription: Yeni misiniz?
   userRelogin: Kullanıcı erişim belirtecinin süresi doldu. Lütfen tekrar giriş yapın!
 loginError:
-  acquireMicrosoftTokenFailed: Microsoft belirteci alınamadı. Bu bir ağ sorunu olabilir. Lütfen tekrar deneyin.
-  badNetworkOrServer: Lütfen ağ bağlantınızı kontrol edin! Veya kimlik doğrulama sunucusu kapalı olabilir!
+  acquireMicrosoftTokenFailed: Microsoft belirteci alınamadı. Bu bir ağ sorunu
+    olabilir. Lütfen tekrar deneyin.
+  badNetworkOrServer: Lütfen ağ bağlantınızı kontrol edin! Veya kimlik doğrulama
+    sunucusu kapalı olabilir!
   checkOwnershipFailed: Oyun sahipliği kontrol edilemedi. Lütfen tekrar deneyin.
   connectionReset: Bağlantı sunucu tarafından sıfırlandığı için giriş yapılamadı
   fetchMinecraftProfileFailed: 'Minecraft profili alınamadı: {reason}'
   illegalEmail: E-posta geçerli olmalıdır
   invalidCredentials: Geçersiz kimlik bilgileri. Geçersiz kullanıcı adı veya şifre.
-  loginMinecraftByXboxFailed: Xbox belirteci ile Minecraft belirteci takas edilemedi. Lütfen Xbox'ta Minecraft'a sahip olduğunuzdan emin olun veya tekrar deneyin.
-  loginXboxAgeRestricted: Yaş sorunu nedeniyle Xbox'a giriş yapılamadı. Lütfen Microsoft hesabınızda yaşın ayarlandığından ve 18 yaşın üzerinde olduğundan emin olun.
-  loginXboxFailed: Microsoft belirteci ile Xbox'a giriş yapılamadı. Lütfen Microsoft hesabınıza bağımsız bir Xbox hesabınız olduğundan emin olun. Lütfen tekrar deneyin.
-  noProfileForNewUser: Oyun profili bulunamadı! Yeni bir Minecraft kullanıcısıysanız, lütfen Minecraft resmi başlatıcısında en az bir kez giriş yapın.
+  loginMinecraftByXboxFailed: Xbox belirteci ile Minecraft belirteci takas
+    edilemedi. Lütfen Xbox'ta Minecraft'a sahip olduğunuzdan emin olun veya
+    tekrar deneyin.
+  loginXboxAgeRestricted: Yaş sorunu nedeniyle Xbox'a giriş yapılamadı. Lütfen
+    Microsoft hesabınızda yaşın ayarlandığından ve 18 yaşın üzerinde olduğundan
+    emin olun.
+  loginXboxFailed: Microsoft belirteci ile Xbox'a giriş yapılamadı. Lütfen
+    Microsoft hesabınıza bağımsız bir Xbox hesabınız olduğundan emin olun.
+    Lütfen tekrar deneyin.
+  noProfileForNewUser: Oyun profili bulunamadı! Yeni bir Minecraft
+    kullanıcısıysanız, lütfen Minecraft resmi başlatıcısında en az bir kez giriş
+    yapın.
   requestFailed: Giriş başarısız, kesin nedenini bilmiyoruz. Lütfen tekrar deneyin.
   requireEmail: E-posta gereklidir
   requirePassword: Şifre gereklidir
   requireUsername: Kullanıcı adı gereklidir
   timeout: Giriş zaman aşımı. Lütfen tekrar deneyin veya ağınızı kontrol edin.
   cyrillicNotAllowed: Kiril karakterlerine izin verilmiyor
-  illegalOfflineUsername: Kullanıcı adı 3-16 karakter uzunluğunda olmalı ve yalnızca İngilizce harfler, sayılar ve alt çizgiler içermelidir
-  loginMinecraftByXboxRateLimited: Microsoft'un Minecraft kimlik doğrulama hizmeti şu anda istekleri sınırlandırıyor (HTTP 429). Lütfen bir süre bekleyip tekrar deneyin.
-  loginMinecraftByXboxRateLimitedWithRetry: Microsoft'un Minecraft kimlik doğrulama hizmeti şu anda istekleri sınırlandırıyor (HTTP 429). Lütfen yaklaşık {seconds} saniye bekleyip tekrar deneyin.
-  loginMinecraftByXboxServerError: Microsoft's Minecraft kimlik doğrulama hizmeti bir sunucu hatası döndürdü (HTTP {status}). Bu durum onlardan kaynaklanmaktadır. Lütfen birkaç dakika sonra tekrar deneyin.
-  loginMinecraftByXboxStatus: Xbox belirteci Minecraft belirteci ile değiştirilemedi (HTTP {status}). Lütfen Xbox'ta Minecraft'a sahip olduğunuzdan emin olun veya tekrar deneyin.
-  loginXboxAdultVerification: Microsoft hesabınızın Xbox'ta oturum açabilmesi için önce yetişkin doğrulaması (bazı bölgelerde yaygın olarak istenir) gereklidir. Doğrulamayı tamamlamak için tarayıcınızda {url} adresini açın, ardından tekrar deneyin.
-  loginXboxBadXsts: Microsoft, beklenen kullanıcı talepleri olmadan bir XSTS yanıtı döndürdü. Bu genellikle geçicidir -- lütfen birkaç dakika sonra tekrar deneyin.
-  loginXboxBanned: Bu Microsoft / Xbox hesabı Microsoft tarafından askıya alındı veya yasaklandı ve Minecraft'ta oturum açamaz. Lütfen Microsoft / Xbox desteği ile iletişime geçin.
-  loginXboxChildAccount: Microsoft hesabınız bir çocuk hesabıdır ve Xbox / Minecraft'ta oturum açabilmesi için önce bir Microsoft Ailesi'ne eklenmesi gerekir. Düzeltmek için tarayıcınızda {url} adresini açın, ardından tekrar deneyin.
-  loginXboxFailedWithCode: Microsoft belirteciyle Xbox oturumu açılamadı (XErr {code}). Lütfen yardım için kodu arayın veya daha sonra tekrar deneyin.
-  loginXboxNoXboxProfile: Bu Microsoft hesabının henüz bir Xbox profili yok. Bir tane oluşturmak için tarayıcınızda {url} adresini açın, ardından tekrar deneyin.
-  loginXboxRegionLocked: Xbox Live, hesabınızın bölgesinde kullanılamıyor. Lütfen Microsoft hesap ayarlarından Microsoft hesabınızın ülkesini/bölgesini değiştirin ve tekrar deneyin.
+  illegalOfflineUsername: Kullanıcı adı 3-16 karakter uzunluğunda olmalı ve
+    yalnızca İngilizce harfler, sayılar ve alt çizgiler içermelidir
+  loginMinecraftByXboxRateLimited: Microsoft'un Minecraft kimlik doğrulama hizmeti
+    şu anda istekleri sınırlandırıyor (HTTP 429). Lütfen bir süre bekleyip
+    tekrar deneyin.
+  loginMinecraftByXboxRateLimitedWithRetry: Microsoft'un Minecraft kimlik
+    doğrulama hizmeti şu anda istekleri sınırlandırıyor (HTTP 429). Lütfen
+    yaklaşık {seconds} saniye bekleyip tekrar deneyin.
+  loginMinecraftByXboxServerError: Microsoft's Minecraft kimlik doğrulama hizmeti
+    bir sunucu hatası döndürdü (HTTP {status}). Bu durum onlardan
+    kaynaklanmaktadır. Lütfen birkaç dakika sonra tekrar deneyin.
+  loginMinecraftByXboxStatus: Xbox belirteci Minecraft belirteci ile
+    değiştirilemedi (HTTP {status}). Lütfen Xbox'ta Minecraft'a sahip
+    olduğunuzdan emin olun veya tekrar deneyin.
+  loginXboxAdultVerification: Microsoft hesabınızın Xbox'ta oturum açabilmesi için
+    önce yetişkin doğrulaması (bazı bölgelerde yaygın olarak istenir)
+    gereklidir. Doğrulamayı tamamlamak için tarayıcınızda {url} adresini açın,
+    ardından tekrar deneyin.
+  loginXboxBadXsts: Microsoft, beklenen kullanıcı talepleri olmadan bir XSTS
+    yanıtı döndürdü. Bu genellikle geçicidir -- lütfen birkaç dakika sonra
+    tekrar deneyin.
+  loginXboxBanned: Bu Microsoft / Xbox hesabı Microsoft tarafından askıya alındı
+    veya yasaklandı ve Minecraft'ta oturum açamaz. Lütfen Microsoft / Xbox
+    desteği ile iletişime geçin.
+  loginXboxChildAccount: Microsoft hesabınız bir çocuk hesabıdır ve Xbox /
+    Minecraft'ta oturum açabilmesi için önce bir Microsoft Ailesi'ne eklenmesi
+    gerekir. Düzeltmek için tarayıcınızda {url} adresini açın, ardından tekrar
+    deneyin.
+  loginXboxFailedWithCode: Microsoft belirteciyle Xbox oturumu açılamadı (XErr
+    {code}). Lütfen yardım için kodu arayın veya daha sonra tekrar deneyin.
+  loginXboxNoXboxProfile: Bu Microsoft hesabının henüz bir Xbox profili yok. Bir
+    tane oluşturmak için tarayıcınızda {url} adresini açın, ardından tekrar
+    deneyin.
+  loginXboxRegionLocked: Xbox Live, hesabınızın bölgesinde kullanılamıyor. Lütfen
+    Microsoft hesap ayarlarından Microsoft hesabınızın ülkesini/bölgesini
+    değiştirin ve tekrar deneyin.
   loginCanceled: Microsoft girişi iptal edildi.
-  xboxErrorGuideHint: Giriş yapmakta sorun mu yaşıyorsunuz? Microsoft ve Xbox giriş sorunlarını nasıl çözeceğinizi öğrenin.
+  xboxErrorGuideHint: Giriş yapmakta sorun mu yaşıyorsunuz? Microsoft ve Xbox
+    giriş sorunlarını nasıl çözeceğinizi öğrenin.
   openLoginGuide: Bu sorun nasıl çözülür
   openDiscordSupport: Hâlâ yardıma mı ihtiyacınız var? Discord'umuza katılın
 logsCrashes:
@@ -914,7 +1058,9 @@ mod:
   disableAll: Tümünü Devre Dışı Bırak
   dropHint: İçe aktarmak için modun .jar/.litemod dosyasını buraya bırakın.
   duplicatedDetected: '{count} yinelenen mod'
-  duplicatedDetectedDescription: Aynı mod kimliğine sahip ancak farklı dosyalar bulundu. Bu Minecraft'ın çökmesine neden olabilir. Lütfen tutmak istediğiniz dosyayı seçin.
+  duplicatedDetectedDescription: Aynı mod kimliğine sahip ancak farklı dosyalar
+    bulundu. Bu Minecraft'ın çökmesine neden olabilir. Lütfen tutmak istediğiniz
+    dosyayı seçin.
   enableAll: Tümünü Etkinleştir
   enabled: '{count} Mod etkin'
   filter: Modları Filtrele
@@ -927,7 +1073,8 @@ mod:
   hasUpdate: Modun yeni bir sürümü var!
   incompatible: Uyumsuz Mod.
   incompatibleHint: Uyumsuzu Göster
-  incompatibleHintDescription: Bazı mod bağımlılıkları eksik olabilir. Veya bazı bağımlılık sürümleri eşleşmiyor.
+  incompatibleHintDescription: Bazı mod bağımlılıkları eksik olabilir. Veya bazı
+    bağımlılık sürümleri eşleşmiyor.
   maybeCompatible: Belki Uyumlu.
   modloaderSelectHint: Mod aşağıdaki mod yükleyicileri destekler. Lütfen yüklemek için birini seçin.
   modloaderSelectNotSupported: Minecraft {minecraft} için {modloader} bulunamadı
@@ -950,7 +1097,8 @@ mod:
   toUpdate: '{count} güncelleme'
   ungroup: Grubu Çöz
   autoCategorize: Klasörlere otomatik düzenle
-  autoCategorizeHint: Modları kategori klasörlerine (Optimizasyon, Kütüphaneler, Dünya, Oynanış vb.) göre otomatik gruplandırın
+  autoCategorizeHint: Modları kategori klasörlerine (Optimizasyon, Kütüphaneler,
+    Dünya, Oynanış vb.) göre otomatik gruplandırın
   autoCategorizeSuccess: Modlar otomatik olarak {count} klasöre ayrıldı
   collapseAll: Tüm Klasörleri Daralt
   expandAll: Tüm Klasörleri Genişlet
@@ -985,9 +1133,11 @@ modFilter:
 modInstall:
   updateModLoader: "Mod Loader'ı da güncelle"
   updateModLoaderCustomVersion: "Bu örnek özel bir sürüm kullandığı için atlandı"
-  archived: '{name} arşivlendi. {name}, yazar projeyi arşivden çıkarmaya karar vermedikçe daha fazla güncelleme almayacaktır.'
+  archived: '{name} arşivlendi. {name}, yazar projeyi arşivden çıkarmaya karar
+    vermedikçe daha fazla güncelleme almayacaktır.'
   autoUpgrade:
-    description: Minecraft sürümünü değiştirdiniz. Uyumlu modları Minecraft {version} ile eşleşen sürümlere otomatik olarak güncellemek ister misiniz?
+    description: Minecraft sürümünü değiştirdiniz. Uyumlu modları Minecraft
+      {version} ile eşleşen sürümlere otomatik olarak güncellemek ister misiniz?
     'no': Atla
     title: Modlar Güncellensin mi?
     'yes': Modları Güncelle
@@ -1023,9 +1173,11 @@ modified:
   unsaved: Değişikliğiniz kaydedilmedi!
 modpack:
   author: Yazar Adı
-  authorHint: Bu, dışa aktarılan bir mod paketini imzalamak için kullanılabilir (CurseForge)
+  authorHint: Bu, dışa aktarılan bir mod paketini imzalamak için kullanılabilir
+    (CurseForge)
   description: Açıklama
-  descriptionHint: Mod paketiniz için genel açıklama. CurseForge mod paketi olarak dışa aktarmak için kullanılabilir.
+  descriptionHint: Mod paketiniz için genel açıklama. CurseForge mod paketi olarak
+    dışa aktarmak için kullanılabilir.
   dropHint: İçe aktarmak için mod paketi zip dosyasını buraya bırakın
   emitCurseforge: CurseForge Mod Paketini Dışa Aktar
   emitModrinth: Modrinth Mod Paketini Dışa Aktar
@@ -1051,15 +1203,19 @@ modpack:
   exportFailed: Mod paketi dışa aktarılamadı
   skippedFilesDialogTitle: Bazı dosyalar dışa aktarılamadı
   skippedFilesDialogDescription: Mod paketi oluşturuldu, ancak {count} dosya atlandı
-  skippedReasonEperm: Erişim reddedildi (işletim sistemi veya başka bir işlem tarafından kilitlendi)
+  skippedReasonEperm: Erişim reddedildi (işletim sistemi veya başka bir işlem
+    tarafından kilitlendi)
   skippedReasonEbusy: Dosya başka bir program tarafından kullanılıyor
   skippedReasonEnoent: Dosya bulunamadı veya bozuk
-  skippedFilesNotice: Dosyalarınızın geri kalanı mod paketinde başarıyla paketlendi. Yukarıdaki dosyalar Windows sistem kısıtlamaları veya eksik erişim izinleri nedeniyle atlandı.
+  skippedFilesNotice: Dosyalarınızın geri kalanı mod paketinde başarıyla
+    paketlendi. Yukarıdaki dosyalar Windows sistem kısıtlamaları veya eksik
+    erişim izinleri nedeniyle atlandı.
   openExportFolder: Mod paketi klasörünü aç
   closeDialog: Anladım
   expandAll: Tüm klasörleri genişlet
   collapseAll: Tüm klasörleri daralt
-  modpackVersionHint: Anlamsal sürüm dizesi (örn. 1.0.0). Yama/küçük sürümü artırmak için + kullanın
+  modpackVersionHint: Anlamsal sürüm dizesi (örn. 1.0.0). Yama/küçük sürümü
+    artırmak için + kullanın
   modrinthProject: Modrinth projesi
   selectDefaultFiles: Varsayılan dosyaları seç
   autoSelectServerCompatible: "Sunucu uyumlu dosyaları otomatik seç"
@@ -1067,11 +1223,17 @@ modpack:
   deselectAllFiles: Tüm dosyaların seçimini kaldır
   bindProject: Projeyi bağla
   bindProjectHint: Mevcut hesap tarafından yönetilen bir Modrinth mod paketi projesi seçin.
-  bindProjectTypeImmutableHint: Modrinth, ilk sürümü yüklendiğinde bir projenin türünü sabitler ve sonradan değiştirilemez. Henüz herhangi bir sürümü olmayan taslak projeler buraya bağlanabilir, ancak zaten bir mod/kaynak paketi vb. olarak yayınlanmış bir proje mod paketine dönüştürülemez — bunun yerine "Yeni proje oluştur"u kullanın.
+  bindProjectTypeImmutableHint: Modrinth, ilk sürümü yüklendiğinde bir projenin
+    türünü sabitler ve sonradan değiştirilemez. Henüz herhangi bir sürümü
+    olmayan taslak projeler buraya bağlanabilir, ancak zaten bir mod/kaynak
+    paketi vb. olarak yayınlanmış bir proje mod paketine dönüştürülemez — bunun
+    yerine "Yeni proje oluştur"u kullanın.
   bindProjectNoProjects: Hesabınız için Modrinth projesi bulunamadı.
   unbindProject: Projenin bağını kaldır
   unbindProjectConfirmTitle: Modrinth projesinin bağı kaldırılsın mı?
-  unbindProjectConfirmMessage: Bu işlem yalnızca bu örnek ile Modrinth projesi arasındaki yerel ilişkilendirmeyi kaldırır. Modrinth'teki proje ve sürümleri etkilenmez.
+  unbindProjectConfirmMessage: Bu işlem yalnızca bu örnek ile Modrinth projesi
+    arasındaki yerel ilişkilendirmeyi kaldırır. Modrinth'teki proje ve sürümleri
+    etkilenmez.
   editProject: Projeyi düzenle
   projectDiscovery: Keşif ve uyumluluk
   projectGallery: Galeri
@@ -1112,7 +1274,9 @@ modpack:
   publishLicense: Lisans Kimliği
   publishLogin: Modrinth'te oturum açın
   publishFiles: seçilen dosyalar
-  publishLinkageSummary: '{total} mod/kaynak paketi/gölgelendirici paketinden {linked} tanesi yüklenmek yerine doğrudan Modrinth indirme bağlantısına bağlanacaktır.'
+  publishLinkageSummary: '{total} mod/kaynak paketi/gölgelendirici paketinden
+    {linked} tanesi yüklenmek yerine doğrudan Modrinth indirme bağlantısına
+    bağlanacaktır.'
   publishLinkageEmbeddedSummary: '{count} dosya bağlanamıyor ve bu sürümle birlikte yüklenecek (gömülecek).'
   publishLinkageShowFiles: Yüklenmesi gereken dosyaları göster
   publishLinkageReason:
@@ -1149,13 +1313,15 @@ modpack:
   visibilityPublic: Herkese Açık
   visibilityUnlisted: Listelenmemiş
 modpackImportConfirm:
-  description: Başlatıcıya bir dosya bıraktığınız algılandı. Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
+  description: Başlatıcıya bir dosya bıraktığınız algılandı. Bir mod paketini içe
+    aktarmaya mı çalışıyorsunuz?
   title: Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
 modpackUpdateOrCreate:
   pickTarget: "Veya mevcut bir örneği bu mod paketiyle yerinde güncelleyin:"
   selectInstance: "Güncellenecek örneği seçin"
   createNew: Yeni oluştur
-  description: Bu modpaket için "{name}" adlı bir örnek zaten mevcut. Güncellemek mi yoksa yeni bir tane oluşturmak mı istersiniz?
+  description: Bu modpaket için "{name}" adlı bir örnek zaten mevcut. Güncellemek
+    mi yoksa yeni bir tane oluşturmak mı istersiniz?
   title: Örnek zaten mevcut
   update: Mevcut olanı güncelle
 modrinth:
@@ -1286,7 +1452,8 @@ modrinth:
   license: Lisans
   licenses:
     name: Lisanslar
-  loginHint: İşlem modrinth gerektiriyor. Başlatıcı modrinth girişi yapmak için bir tarayıcı penceresi açacak.
+  loginHint: İşlem modrinth gerektiriyor. Başlatıcı modrinth girişi yapmak için
+    bir tarayıcı penceresi açacak.
   loginTitle: Modrinth'e Giriş Yap
   modLoaders:
     name: Mod Yükleyiciler
@@ -1320,15 +1487,20 @@ modrinthCard:
 multiplayer:
   joinDiscord: Discord'a Katıl
   openConsumerPortal: Tüketici Portalını Aç
-  refundHint: Para iadesine mi ihtiyacınız var? Siparişlerinizi ve aboneliklerinizi yönetmek için Waffo Tüketici Portalı'nı ziyaret edin.
-  togetherSupportHint: Çok oyunculu mod çalışmıyorsa Discord'umuza katılın ve geliştirme ekibiyle iletişime geçin. Sorunu çözmenize yardımcı olacağız.
-  autoShareAmbiguous: Birden fazla oyun çalışıyor. XMCL'nin paylaşabilmesi için LAN dünyasını barındıran örneği seçin.
+  refundHint: Para iadesine mi ihtiyacınız var? Siparişlerinizi ve
+    aboneliklerinizi yönetmek için Waffo Tüketici Portalı'nı ziyaret edin.
+  togetherSupportHint: Çok oyunculu mod çalışmıyorsa Discord'umuza katılın ve
+    geliştirme ekibiyle iletişime geçin. Sorunu çözmenize yardımcı olacağız.
+  autoShareAmbiguous: Birden fazla oyun çalışıyor. XMCL'nin paylaşabilmesi için
+    LAN dünyasını barındıran örneği seçin.
   editSharingScope: Paylaşım kapsamını düzenle
   gameAvailable: LAN oyunu mevcut
   joinGame: Oyuna katıl
   noRunningInstanceToShare: Paylaşım kapsamını düzenlemeden önce bir oyun başlatın
   updateSharedInstanceConfirm: Güncelle ve başlat
-  updateSharedInstanceDescription: Paylaşılan modlar {instance} ile farklı. Başlatmadan önce bu örnek ana bilgisayarla eşleşecek şekilde güncellensin mi? Değiştirilmiş mevcut dosyalar yedeklenecektir.
+  updateSharedInstanceDescription: Paylaşılan modlar {instance} ile farklı.
+    Başlatmadan önce bu örnek ana bilgisayarla eşleşecek şekilde güncellensin
+    mi? Değiştirilmiş mevcut dosyalar yedeklenecektir.
   updateSharedInstanceTitle: Paylaşılan örnek güncellensin mi?
   addFunds: Bakiye ekle
   availableBalance: Kullanılabilir bakiye
@@ -1340,17 +1512,25 @@ multiplayer:
   buyTogether: Together satın al
   cancelTogether: Planı iptal et
   checkout: Waffo ödeme sayfasını aç
-  connectionTogetherWarning: Bir oda üyesi bir süredir sana bağlanamıyor. Odadaki herkesin bağlantısını iyileştirmek için XMCL Together'ı dene. Together'a yalnızca oda sahibi ihtiyaç duyar.
-  masterPurchaseHint: Odadaki herkesin bağlantısını iyileştirmek için Together Home'a yalnızca oda sahibinin ihtiyacı vardır.
-  natTogetherWarning: Yönlendiricin oda sahibine bağlanmakta zorlanıyor olabilir. Bağlantılar başarısız olursa, seninle arkadaşların arasındaki bağlantıyı iyileştirmek için XMCL Together'ı dene. Oda için Together'ı yalnızca oda sahibinin satın alması gerekir.
+  connectionTogetherWarning: Bir oda üyesi bir süredir sana bağlanamıyor. Odadaki
+    herkesin bağlantısını iyileştirmek için XMCL Together'ı dene. Together'a
+    yalnızca oda sahibi ihtiyaç duyar.
+  masterPurchaseHint: Odadaki herkesin bağlantısını iyileştirmek için Together
+    Home'a yalnızca oda sahibinin ihtiyacı vardır.
+  natTogetherWarning: Yönlendiricin oda sahibine bağlanmakta zorlanıyor olabilir.
+    Bağlantılar başarısız olursa, seninle arkadaşların arasındaki bağlantıyı
+    iyileştirmek için XMCL Together'ı dene. Oda için Together'ı yalnızca oda
+    sahibinin satın alması gerekir.
   togetherName: Minecraft Together
   trialDescription: 1 GB aktarma trafiği içeren 7 günlük bir deneme.
   trialTitle: Bağlantı denemesi
   tryTogether: Together'ı dene
   month: ay
   orderStatus: 'Waffo siparişi: {status}'
-  planDescription: Aylık 20 GB yönetilen aktarma trafiği ve modpack'in için yapay zekâ destekli sorun giderme.
-  waffoHint: Ödemeler Waffo Pancake üzerinden güvenli bir şekilde tamamlanır. XMCL kart numaranı asla almaz.
+  planDescription: Aylık 20 GB yönetilen aktarma trafiği ve modpack'in için yapay
+    zekâ destekli sorun giderme.
+  waffoHint: Ödemeler Waffo Pancake üzerinden güvenli bir şekilde tamamlanır. XMCL
+    kart numaranı asla almaz.
   subscription:
     active: Aktif
     cancelled: İptal edildi
@@ -1360,7 +1540,8 @@ multiplayer:
     available: Ücretsiz deneme kullanılabilir
     expired: Deneme kullanıldı
     unavailable: Deneme kullanılamıyor
-  loginRequiredDescription: P2P çok oyunculu oyun XMCL çevrimiçi hizmetlerini kullanır. Devam etmek için bir XMCL Hesabında oturum açın.
+  loginRequiredDescription: P2P çok oyunculu oyun XMCL çevrimiçi hizmetlerini
+    kullanır. Devam etmek için bir XMCL Hesabında oturum açın.
   loginRequiredTitle: P2P çok oyunculu oyun için giriş yapın
   complete: Tamamla
   confirm: Onayla
@@ -1378,20 +1559,23 @@ multiplayer:
   disconnectDescription: '{user}({id}) kullanıcısı ile bağlantıyı kesmek istediğinize emin misiniz?'
   disconnected: bağlantı kesildi
   enterRemoteToken: Uzak Belirteci Girin
-  enterRemoteTokenHint: Eşiniz belirtecinizi girdikten sonra, onun belirtecini aşağıdaki metin alanına girmelisiniz. Bağlanmak için onayla'ya tıklayın.
+  enterRemoteTokenHint: Eşiniz belirtecinizi girdikten sonra, onun belirtecini
+    aşağıdaki metin alanına girmelisiniz. Bağlanmak için onayla'ya tıklayın.
   exposedPortDescription: Diğer eşlere açtığınız port
   exposedPorts: Yönlendirilen Portlar
   gatheringIce: |
     "Lütfen ICE sunucusunun ağınız hakkında yeterli bilgi toplamasını bekleyin. Sabırsızsanız ve yeterli bilgi varsa, mevcut SDP'yi karşı tarafa önceden verebilir ve İleri'ye tıklayabilirsiniz. Lütfen <span class="v-chip v-chip--label v-size--small" style="text-font: bold" >Yerel Belirteci</span> eşinize gönderin, eşiniz belirtecinizi <span class="v-chip v-chip--label v-size--small" style="text-font: bold"> Bağlantıya Katıl </span> bölümüne girer. <br> ICE sunucusu <span class="v-chip v-chip--label v-size--small" style="text-font: bold">Yerel belirteç</span> oluşturmak için bilgilerinizi toplamak üzere biraz zamana ihtiyaç duyabilir.<br> ICE durumu tamamlanana kadar beklemenize gerek yoktur. Aşağıdaki belirteç değişmeden kalırsa, kopyalayıp eşinize gönderebilirsiniz."
   groupId: Grup Kimliği
-  illegalTokenDescription: Geçersiz belirteç, lütfen eşinizden gelen belirtecin doğru olduğundan emin olun
+  illegalTokenDescription: Geçersiz belirteç, lütfen eşinizden gelen belirtecin
+    doğru olduğundan emin olun
   initiateConnection: Bağlantıyı Başlat
   joinConnection: Eşiniz zaten bir bağlantı başlattıysa, Bağlantıya Katılmanız gerekir.
   joinManual: Katıl
   joinOrCreateGroup: Gruba Katıl / Oluştur
   joinOrCreateGroupHint: Arkadaşlarınızdan grup kimliğini alın veya bir grup oluşturun
   kernel: P2P Çekirdeği
-  kernelDescription: Yerel WebRTC veya node-datachannel kullanın. Bunu yalnızca p2p bağlantınız bazen başlatıcı penceresini çökerttiğinde değiştirin.
+  kernelDescription: Yerel WebRTC veya node-datachannel kullanın. Bunu yalnızca
+    p2p bağlantınız bazen başlatıcı penceresini çökerttiğinde değiştirin.
   leaveGroup: Gruptan ayrıl
   localToken: Yerel Belirteç
   manualConnect: Manuel Bağlan
@@ -1401,7 +1585,8 @@ multiplayer:
   otherExposedPortDescription: '{user} tarafından yönlendirilen port'
   placeholder: LAN üzerinde Minecraft oynamak için diğer kullanıcılarla bağlanın!
   previous: Önceki
-  receiveHint: Diğer taraf belirtecinizi girdikten sonra, bağlantınız otomatik olarak oluşturulacaktır. Şimdi iletişim kutusunu kapatabilirsiniz.
+  receiveHint: Diğer taraf belirtecinizi girdikten sonra, bağlantınız otomatik
+    olarak oluşturulacaktır. Şimdi iletişim kutusunu kapatabilirsiniz.
   receiveRemoteTokenHint: Lütfen eşinizden gelen belirteci buraya girin.
   remoteToken: Uzak Belirteç
   routerInfo: Yönlendirici Bilgisi
@@ -1411,11 +1596,14 @@ multiplayer:
   start: Başlat
   startNewP2PConnection: Yeni bir eş bağlantısı oluşturmak için Başlat düğmesine tıklayın
   connectionError: Bağlantı hatası
-  connectionFailedHint: Bağlantı kurulamıyor. Her iki tarafın da uyumlu NAT türlerine sahip olduğunu kontrol edin.
+  connectionFailedHint: Bağlantı kurulamıyor. Her iki tarafın da uyumlu NAT
+    türlerine sahip olduğunu kontrol edin.
   connectedToMaster: Oda yöneticisine bağlandı
   directConnection: Doğrudan
   master: Oda Yöneticisi
-  masterHostsGameHint: Oda yöneticisi bağlantı merkezidir ve Minecraft LAN dünyasını barındırmalıdır. Barındırıcıyı değiştirmeden önce yöneticiliği devredin.
+  masterHostsGameHint: Oda yöneticisi bağlantı merkezidir ve Minecraft LAN
+    dünyasını barındırmalıdır. Barındırıcıyı değiştirmeden önce yöneticiliği
+    devredin.
   member: Üye
   joinCreatesMissingRoomHint: Bu oda mevcut değilse, onu oluşturacak ve yöneticisi olacaksınız.
   relayConnection: Röle
@@ -1511,11 +1699,14 @@ quiltVersion:
   empty: Quilt Minecraft {version} sürümünü desteklemiyor
 resourcepack:
   linkShared: Kaynak paketlerini örnekler arasında paylaş
-  linkSharedHint: Bu örneğin resourcepacks klasörünü genel paylaşılan klasöre bağlayarak tüm örneklerin aynı kaynak paketlerini kullanmasını sağlayın. Mevcut paketler paylaşılan klasörde birleştirilir.
+  linkSharedHint: Bu örneğin resourcepacks klasörünü genel paylaşılan klasöre
+    bağlayarak tüm örneklerin aynı kaynak paketlerini kullanmasını sağlayın.
+    Mevcut paketler paylaşılan klasörde birleştirilir.
   compatible: '{format} formatı {version} ile uyumlu'
   defaultDescription: Minecraft'ın varsayılan görünümü ve hissi
   delete:
-    content: Bu işlem kaynak paketi dosyasını diskten kaldıracak ve geri alamayız. Bunu yapmak istediğinize emin misiniz?
+    content: Bu işlem kaynak paketi dosyasını diskten kaldıracak ve geri alamayız.
+      Bunu yapmak istediğinize emin misiniz?
     title: Kaynak paketini sil
   dropHint: İçe aktarmak için Kaynak Paketi klasörünü/zip dosyasını buraya bırakın.
   enable: '{count} kaynak paketi etkin'
@@ -1538,7 +1729,8 @@ save:
     zoomOut: Uzaklaştır
     loading: İlerleme yükleniyor…
     noData: İlerleme Bulunamadı
-    noDataHint: Gelişimleri, istatistikleri ve görev ilerlemesini kaydetmek için bu dünyada oynayın.
+    noDataHint: Gelişimleri, istatistikleri ve görev ilerlemesini kaydetmek için bu
+      dünyada oynayın.
     quests: Görevler
     advancements: Gelişimler
     done: Tamamlandı
@@ -1550,13 +1742,16 @@ save:
     exitFullscreen: Tam Ekrandan Çık
     locked: Kilitli
   linkShared: Kayıtları örnekler arasında paylaş
-  linkSharedHint: Bu örneğin saves klasörünü genel paylaşılan klasöre bağlayarak tüm örneklerin aynı dünyaları paylaşmasını sağlayın. Mevcut kayıtlar paylaşılan klasörde birleştirilir.
+  linkSharedHint: Bu örneğin saves klasörünü genel paylaşılan klasöre bağlayarak
+    tüm örneklerin aynı dünyaları paylaşmasını sağlayın. Mevcut kayıtlar
+    paylaşılan klasörde birleştirilir.
   allowCheats: Hilelere İzin Ver
   copy:
     name: Kaydı Kopyala
   createNew: Yeni Dünya Oluştur
   createdWorlds: '{count} dünyanız var'
-  deleteHint: Bu işlem geri alınamaz. Kayıt verilerini sonsuza kadar kaybedeceksiniz. Bu kaydı silmek istediğinize emin misiniz?
+  deleteHint: Bu işlem geri alınamaz. Kayıt verilerini sonsuza kadar
+    kaybedeceksiniz. Bu kaydı silmek istediğinize emin misiniz?
   deleteTitle: Kaydı Sil
   difficulty: Zorluk
   dropHint: İçe Aktarmak için kayıt zip dosyasını buraya sürükleyin
@@ -1609,11 +1804,14 @@ save:
   clearSelection: Seçimi Temizle
   copyChunks: Yığınları Kopyala
   pasteChunks: '{count} Yığını Yapıştır'
-  pasteChunksPlaceHint: Farenizi {count} yığını konumlandırmak için hareket ettirin, ardından yapıştırmak için tıklayın. Hedefteki mevcut yığınların üzerine yazılacaktır. İptal etmek için Esc tuşuna basın.
+  pasteChunksPlaceHint: Farenizi {count} yığını konumlandırmak için hareket
+    ettirin, ardından yapıştırmak için tıklayın. Hedefteki mevcut yığınların
+    üzerine yazılacaktır. İptal etmek için Esc tuşuna basın.
   pasteChunksCancel: İptal Et
   deleteChunks: Yığınları Sil
   deleteChunksTitle: Seçilen Yığınları Sil
-  deleteChunksHint: '{count} seçilen yığın silinsin mi? Bu işlem geri alınamaz. Yığınlar, alan oyunda bir sonraki yüklenişinde yeniden oluşturulacaktır.'
+  deleteChunksHint: '{count} seçilen yığın silinsin mi? Bu işlem geri alınamaz.
+    Yığınlar, alan oyunda bir sonraki yüklenişinde yeniden oluşturulacaktır.'
   mapLoading: Harita yükleniyor…
   noRegions: Bu dünyada önizlenecek oluşturulmuş bölge yok.
   dimOverworld: Yeryüzü
@@ -1635,7 +1833,8 @@ screenshots:
   title: Ekran Görüntüleri ve Fotoğraflar
   manage: Ekran Görüntüsü Yöneticisi
   emptyTitle: Henüz ekran görüntüsü yok
-  emptyDescription: Ekran görüntüsü yakalamak için oyunda F2 tuşuna basın veya fotoğraflarınızı el ile içe aktarın.
+  emptyDescription: Ekran görüntüsü yakalamak için oyunda F2 tuşuna basın veya
+    fotoğraflarınızı el ile içe aktarın.
   dropHint: Galeriye eklemek için fotoğrafları veya ekran görüntülerini buraya bırakın
   backToHome: Ana Sayfaya Dön
   import: Fotoğraf Ekle
@@ -1653,7 +1852,8 @@ screenshots:
   exportSelectedTitle: Dışa Aktarma Klasörünü Seçin
   exportSelectedSuccess: '{count} ekran görüntüsü başarıyla dışa aktarıldı'
   deleteConfirmTitle: Ekran görüntüleri silinsin mi?
-  deleteConfirmMessage: '{count} ekran görüntüsünü silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.'
+  deleteConfirmMessage: '{count} ekran görüntüsünü silmek istediğinizden emin
+    misiniz? Bu işlem geri alınamaz.'
   deleteSuccess: Ekran görüntüleri başarıyla silindi
   selectedCount: 'Seçilen: {count}'
   selectAll: Tümünü seç
@@ -1676,7 +1876,8 @@ screenshots:
   editorTitle: Ekran Görüntüsünü Düzenle
   layer: Katman
   dragToMove: Taşımak için sürükleyin
-  transformHint: Taşımak için seçimi sürükleyin • Yeniden boyutlandırmak için tutamaçları sürükleyin • Onaylamak için Enter tuşuna basın
+  transformHint: Taşımak için seçimi sürükleyin • Yeniden boyutlandırmak için
+    tutamaçları sürükleyin • Onaylamak için Enter tuşuna basın
   customColor: Özel renk
   fill: Doldur
   brushPreview: Fırça Boyutu Önizlemesi
@@ -1759,10 +1960,13 @@ server:
   entryCount: '{count} sunucu'
   expectedVersions: Desteklenen Sürümler
   export: Sunucuyu Dışa Aktar
-  exportNoFilesHint: Sunucu dosyası bulunamadı. Bazı dosyalar oluşturmak için sunucuyu yerel olarak bir kez çalıştırabilirsiniz.
-  exportStandaloneHint: "Henüz özel sunucu dosyası yok — dışa aktarma bu örnekteki {count} sunucu uyumlu dosyayı paketleyecek."
+  exportNoFilesHint: Sunucu dosyası bulunamadı. Bazı dosyalar oluşturmak için
+    sunucuyu yerel olarak bir kez çalıştırabilirsiniz.
+  exportStandaloneHint: "Henüz özel sunucu dosyası yok — dışa aktarma bu örnekteki
+    {count} sunucu uyumlu dosyayı paketleyecek."
   exportOption: Sunucu Dışa Aktarma Seçenekleri
-  exportSSHAuthenticationFailed: Tüm kimlik doğrulama yöntemleri başarısız oldu. Lütfen kullanıcı adı/şifre veya özel anahtarı kontrol edin.
+  exportSSHAuthenticationFailed: Tüm kimlik doğrulama yöntemleri başarısız oldu.
+    Lütfen kullanıcı adı/şifre veya özel anahtarı kontrol edin.
   exportSSHOptions: SSH Seçenekleri
   exportSSHPrivateKeyPath: SSH Özel Anahtar Yolu
   exportSSHRemotePath: Uzak Sunucu Yolu
@@ -1776,7 +1980,8 @@ server:
   ipAddress: IP Adresi
   launchClient: Bunun yerine istemciyi başlat
   launchPinned: Sabitlendi
-  launchTargetHint: Bu örnek doğrudan sabitlenen sunucuya bağlanır. İstemciye dönmek ister misiniz?
+  launchTargetHint: Bu örnek doğrudan sabitlenen sunucuya bağlanır. İstemciye
+    dönmek ister misiniz?
   maxPlayers: Maks Oyuncu
   motd: Sunucu MOTD
   nameHint: Çok oyunculu listesinde görünen ad
@@ -1814,7 +2019,8 @@ server:
   remoteNoWorldSelected: Hiçbir örnek dünyası seçilmedi
   remoteJavaRequired: Uzak Linux sunucusunda Java bulunamadı.
   remoteLinuxRequired: Yalnızca SSH üzerinden Linux hedefleri desteklenir.
-  remoteNotConfiguredHint: Durum, hizmet kontrolü ve günlükleri etkinleştirmek için yukarıdaki bağlantı bilgilerini doldurun.
+  remoteNotConfiguredHint: Durum, hizmet kontrolü ve günlükleri etkinleştirmek
+    için yukarıdaki bağlantı bilgilerini doldurun.
   remotePathNotWritable: Uzak sunucu dizinine yazma izni yok.
   remotePathWritable: Dizin yazılabilir
   remotePolicyInitialize: Bir kez başlat
@@ -1837,7 +2043,8 @@ server:
   remoteRememberCredentials: Kimlik bilgilerini hatırla (İşletim sistemi anahtarlığı)
   remoteReconcileReady: Hedef bu örnekle eşleşiyor ve konsol bağlı.
   remoteRestartService: Yeniden Başlat
-  remoteSavedCredentialsHint: Kayıtlı kimlik bilgileri etkin — korumak için boş bırakın veya değiştirmek için yazın.
+  remoteSavedCredentialsHint: Kayıtlı kimlik bilgileri etkin — korumak için boş
+    bırakın veya değiştirmek için yazın.
   remoteService: systemd Hizmeti
   remoteServiceActive: Çalışıyor
   remoteServerInstalled: Sunucu dosyaları yüklendi
@@ -1855,7 +2062,8 @@ server:
   remoteStopWatchLog: İzlemeyi durdur
   remoteTestConnection: Bağlantıyı test et
   remoteTestConnectionSuccess: Bağlantı başarılı.
-  remoteUninstallConfirmMessage: Bu işlem uzak ana bilgisayardaki systemd birimini kaldırır. Dosyalar silinmez.
+  remoteUninstallConfirmMessage: Bu işlem uzak ana bilgisayardaki systemd birimini
+    kaldırır. Dosyalar silinmez.
   remoteUninstallService: Hizmeti kaldır
   remoteRunInstall: Yükle veya onar
   remoteWatchLog: Canlı günlüğü izle
@@ -1898,14 +2106,16 @@ server:
   versionHint: Ping Atılacak Minecraft Sürümü
   worldPreserve: Hedef dünyayı koru
   targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together üzerinden yönetilen bulut sunucusu — bu örneğin mod paketini dağıt ve yalnızca çalışırken öde."
+  targetTogetherHint: "XMCL Together üzerinden yönetilen bulut sunucusu — bu
+    örneğin mod paketini dağıt ve yalnızca çalışırken öde."
 serverStatus:
   nohost: Ana bilgisayar bulunamıyor!
   ping: Ping...
   refuse: Sunucu reddetti!
   timeout: Sunucu bağlantısı zaman aşımı!
 setting:
-  aboutLauncherNotice: RESMİ BİR MINECRAFT ÜRÜNÜ DEĞİLDİR. MOJANG VEYA MICROSOFT TARAFINDAN ONAYLANMAMIŞTIR VEYA ONLARLA İLİŞKİLİ DEĞİLDİR.
+  aboutLauncherNotice: RESMİ BİR MINECRAFT ÜRÜNÜ DEĞİLDİR. MOJANG VEYA MICROSOFT
+    TARAFINDAN ONAYLANMAMIŞTIR VEYA ONLARLA İLİŞKİLİ DEĞİLDİR.
   themeStore:
     name: Tema Deposu
     description: Genel temaları kaydedin ve yönetin
@@ -1916,7 +2126,8 @@ setting:
     themeName: Tema adı
     themeNameHint: Bu temayı kaydetmek için kullanılacak ad
     loadConfirmTitle: Mevcut tema değiştirilsin mi?
-    loadConfirmMessage: Kaydedilmiş bir temayı yüklemek mevcut temayı değiştirir. Gerekirse yedekleyin.
+    loadConfirmMessage: Kaydedilmiş bir temayı yüklemek mevcut temayı değiştirir.
+      Gerekirse yedekleyin.
     loadTheme: Tema yükle
   about: Hakkında
   advancedJavaOptions: Gelişmiş Java Seçenekleri
@@ -1927,11 +2138,13 @@ setting:
     official: Resmi (Mojang)
   appearance: Görünüm
   appearanceDescription: Başlatıcı görünümünü özelleştirin
-  appxUpdateHint: Başlatıcı yükleyiciyi indirip çalıştıracak. Açılır yükleyici başarısız olursa, lütfen manuel olarak çalıştırın.
+  appxUpdateHint: Başlatıcı yükleyiciyi indirip çalıştıracak. Açılır yükleyici
+    başarısız olursa, lütfen manuel olarak çalıştırın.
   authenticationSettings: Kimlik Doğrulama
   backdropBlur: Arka Plan Bulanıklığı
   backgroundColorAbove: Arka plan rengini kaplama olarak göster
-  backgroundColorAboveDescription: Bu, arka plan renginin arka plan resmi veya videosunun üzerinde görüntülenmesini sağlar.
+  backgroundColorAboveDescription: Bu, arka plan renginin arka plan resmi veya
+    videosunun üzerinde görüntülenmesini sağlar.
   backgroundImage: Arka plan resmi
   backgroundImageClear: temizle
   backgroundImageDescription: Arka plan olarak bir resim seçin veya temizleyin
@@ -1978,12 +2191,15 @@ setting:
   developerMode: Geliştirici Modu
   developerModeDescription: Geliştirici Modu kendi modlarınızı test etmek içindir
   apiEnvironment: API Ortamı
-  apiEnvironmentDescription: Bağlanılacak XMCL arka uç ortamını seçin. Staging izole test sunucuları ve ayrı hesap oturumları kullanır; uygulanması için yeniden başlatma gerekir.
+  apiEnvironmentDescription: Bağlanılacak XMCL arka uç ortamını seçin. Staging
+    izole test sunucuları ve ayrı hesap oturumları kullanır; uygulanması için
+    yeniden başlatma gerekir.
   apiEnvironmentOverriddenDescription: Bu oturum için XMCL_API_ENV ortam değişkeni tarafından kontrol ediliyor.
   apiEnvironmentProduction: Üretim (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: "XMCL Staging API'lerine bağlı (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın."
+  apiEnvironmentStagingTooltip: "XMCL Staging API'lerine bağlı
+    (api/ai/signaling-staging.xmcl.app). Ayarları açmak için tıklayın."
   apiEnvironmentRestartHint: "Yeni API ortamını uygulamak için XMCL'yi yeniden başlatın."
   apiEnvironmentRestartNow: Şimdi Yeniden Başlat
   disableTelemetry: Telemetriyi Devre Dışı Bırak
@@ -1993,22 +2209,27 @@ setting:
   enableDiscord: Discord Durumunu Etkinleştir
   enableDiscordDescription: Bu, Discord durumunu başlatıcıya güncelleyecektir
   enableSandbox: İşlem Korumalı Alanını (Sandbox) Etkinleştir
-  enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap) kullanarak izole eder.
+  enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini
+    işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap)
+    kullanarak izole eder.
   enterUrl: URL Girin
   exportSettings: Ayarları Dışa Aktar
   exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin
   general: Genel
   githubRelease: Github Yayını
   globalJava: Tercih edilen Java
-  globalJavaHint: Otomatik modda önce bu Java denenir ve yalnızca oyun sürümüyle uyumlu olmadığında otomatik algılamaya geri dönülür.
+  globalJavaHint: Otomatik modda önce bu Java denenir ve yalnızca oyun sürümüyle
+    uyumlu olmadığında otomatik algılamaya geri dönülür.
   globalSetting: Global Instance Ayarı
   globalSettingHint: Instance varsayılan olarak bu ayarları kullanacaktır.
   importSettings: Ayarları İçe Aktar
   importSettingsHint: Daha önce dışa aktarılan bir dosyadan ayarları yükleyin
   installJava: Java’yı kur
   instanceTheme:
-    activeDescription: Bu instance özel bir tema kullanıyor. Global temayı kullanmak için bunu silebilirsiniz.
-    description: Bu instance için özel bir tema etkinleştirin. Bu, mevcut global temanın bir kopyasını oluşturacaktır.
+    activeDescription: Bu instance özel bir tema kullanıyor. Global temayı kullanmak
+      için bunu silebilirsiniz.
+    description: Bu instance için özel bir tema etkinleştirin. Bu, mevcut global
+      temanın bir kopyasını oluşturacaktır.
     name: Instance Teması
   java: Java ayarları
   javaInstaller:
@@ -2027,9 +2248,11 @@ setting:
   layoutDescription: Tercih ettiğiniz arayüz stilini seçin
   layoutTitle: Arayüz Düzeni
   expandNewInstances: 'Yeni örnekleri genişletilmiş görünümde aç'
-  expandNewInstancesDescription: 'Yeni örnekler genişletilmiş panelle açılır. Mevcut örneklerin düzeni değişmez.'
+  expandNewInstancesDescription: 'Yeni örnekler genişletilmiş panelle açılır.
+    Mevcut örneklerin düzeni değişmez.'
   modrinthLayout: 'Modrinth tarzı örnek görünümü'
-  modrinthLayoutDescription: 'Örnekleri varsayılan panel yerine Modrinth uygulaması tarzında bir başlık ve sekme çubuğuyla göster.'
+  modrinthLayoutDescription: 'Örnekleri varsayılan panel yerine Modrinth
+    uygulaması tarzında bir başlık ve sekme çubuğuyla göster.'
   modrinthLayoutOverview: 'Genel bakış'
   linuxEnableDedicatedGPUOptimization: Özel grafik işlemcisi atama
   linuxEnableDedicatedGPUOptimizationDescription: Bu seçenek Minecraft işlemine özel bir GPU atar.
@@ -2037,7 +2260,9 @@ setting:
   linuxTitlebarDescription: Başlatıcı için yerel linux başlık çubuğunu kullan
   location: Depolama konumu
   linkedDirectoriesPrimary: Birincil
-  linkedDirectoriesDescription: Birincil oyun klasörünüzü yönetin ve kopyalamadan doğrudan örneklerini, modlarını ve kayıtlarını yüklemek için ek Minecraft klasörleri bağlayın
+  linkedDirectoriesDescription: Birincil oyun klasörünüzü yönetin ve kopyalamadan
+    doğrudan örneklerini, modlarını ve kayıtlarını yüklemek için ek Minecraft
+    klasörleri bağlayın
   linkedDirectoriesAdd: Klasör Ekle
   linkedDirectoriesScanAll: Tümünü Yeniden Tara
   linkedDirectoriesScan: Klasörü yeniden tara
@@ -2050,13 +2275,18 @@ setting:
   linkedDirectoriesManagedError: Bu klasör zaten birincil oyun dizininiz olarak ayarlı
   linkedDirectoriesAddError: Seçilen klasör bağlanamadı
   linkedDirectoriesConflictTitle: Yinelenen Örnekler Bulundu
-  linkedDirectoriesConflictDescription: Aynı örnek birden fazla klasörde bulundu. Hangi klasör sürümünün görüntüleneceğini seçin (diskteki dosyalar silinmez).
+  linkedDirectoriesConflictDescription: Aynı örnek birden fazla klasörde bulundu.
+    Hangi klasör sürümünün görüntüleneceğini seçin (diskteki dosyalar silinmez).
   linkedDirectoriesConflictKeepBoth: Her iki örneği de göster
   linkedDirectoriesConflictApply: Seçimi Uygula
-  manualUpdateHint: Sürüm otomatik olarak güncellenemez. Lütfen başlatıcıyı resmi web sitesinden tekrar indirin!
-  maunalUpdateHint: Sürüm otomatik güncellenemez. Lütfen başlatıcıyı web sitesinden yeniden indirin!
+  manualUpdateHint: Sürüm otomatik olarak güncellenemez. Lütfen başlatıcıyı resmi
+    web sitesinden tekrar indirin!
+  maunalUpdateHint: Sürüm otomatik güncellenemez. Lütfen başlatıcıyı web
+    sitesinden yeniden indirin!
   maxSockets: Ana Bilgisayar Başına
-  maxSocketsDescription: Ana bilgisayar başına veya toplamda tüm ana bilgisayarlar için izin verilen maksimum soket sayısını sınırlayın. 0 sınır olmadığı anlamına gelir.
+  maxSocketsDescription: Ana bilgisayar başına veya toplamda tüm ana bilgisayarlar
+    için izin verilen maksimum soket sayısını sınırlayın. 0 sınır olmadığı
+    anlamına gelir.
   maxSocketsTitle: Maks HTTP soketi
   memoryAssignment: Bellek Atama
   migrateFromOther: Diğer başlatıcıdan içe aktar
@@ -2079,14 +2309,17 @@ setting:
     all: Tümü
     legacy: Sadece Eski Sürüm
   resetAllSettings: Tüm Ayarları Sıfırla
-  resetAllSettingsConfirmMessage: Bu işlem tüm ayarları, hesapları, instance'ları, grupları ve önbelleğe alınmış verileri kalıcı olarak silecektir. Bu işlem geri alınamaz. Emin misiniz?
+  resetAllSettingsConfirmMessage: Bu işlem tüm ayarları, hesapları, instance'ları,
+    grupları ve önbelleğe alınmış verileri kalıcı olarak silecektir. Bu işlem
+    geri alınamaz. Emin misiniz?
   resetAllSettingsConfirmTitle: Tüm Ayarlar Sıfırlansın mı?
   resetAllSettingsHint: Başlatıcıyı fabrika ayarlarına sıfırla (her şeyi siler)
   resetAllSettingsSuccess: Tüm ayarlar sıfırlandı. Başlatıcı yeniden başlatılacak.
   resetSettingsError: 'Ayarlar sıfırlanırken hata oluştu: {error}'
   resetToDefault: Varsayılana Sıfırla
   resetTheme: Temayı Sıfırla
-  resetThemeConfirm: Temanın renkleri ve bulanıklık ayarları varsayılan değerlere sıfırlansın mı? Diğer tema ayarları değiştirilmeyecek.
+  resetThemeConfirm: Temanın renkleri ve bulanıklık ayarları varsayılan değerlere
+    sıfırlansın mı? Diğer tema ayarları değiştirilmeyecek.
   select: Seç
   settingsExported: Ayarlar başarıyla dışa aktarıldı
   settingsImportError: Ayarlar içe aktarılamadı. Lütfen dosya formatını kontrol edin.
@@ -2130,8 +2363,10 @@ setting:
   sidebarNotchHideDelay: Otomatik Gizleme Gecikmesi
   sidebarNotchMaxInstances: Görünür Örnekler
   sidebarAlwaysVisible: Her zaman görünür
-  sidebarDragHint: Sıralamak veya bölümler arasında taşımak için öğeleri buraya ya da doğrudan kenar çubuğuna sürükleyin. Ayarlar her zaman görünür kalır.
-  sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir kenara yakın bırakın
+  sidebarDragHint: Sıralamak veya bölümler arasında taşımak için öğeleri buraya ya
+    da doğrudan kenar çubuğuna sürükleyin. Ayarlar her zaman görünür kalır.
+  sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir
+    kenara yakın bırakın
   sidebarSectionTop: Üst Bölüm
   sidebarSectionBottom: Alt Bölüm
   sidebarMoveUp: Yukarı Taşı
@@ -2178,7 +2413,8 @@ setting:
     system: Sistem Temasını Kullan
   themeExport: Temayı Dışa Aktar
   themeBorderRadius: Yuvarlatılmış köşeler
-  themeBorderRadiusDescription: Kartlar, diyaloglar, menüler ve paneller için yuvarlatılmış köşeleri açın veya kapatın.
+  themeBorderRadiusDescription: Kartlar, diyaloglar, menüler ve paneller için
+    yuvarlatılmış köşeleri açın veya kapatın.
   themeFont: Yazı Tipi
   themeFontDescription: Başlatıcının yazı tipini değiştirin.
   themeFontUrl: Yazı Tipi URL'si
@@ -2191,7 +2427,8 @@ setting:
   themeShareDescription: Temayı arkadaşınızla paylaşabilirsiniz.
   update: Güncelle
   useBmclAPI: BMCL API Kullan
-  useBmclAPIDescription: Çin Anakarasındayken Minecraft indirmek için BMCLAPI kullanın. (Çin Anakarasında değilseniz bu sizi etkilemez)
+  useBmclAPIDescription: Çin Anakarasındayken Minecraft indirmek için BMCLAPI
+    kullanın. (Çin Anakarasında değilseniz bu sizi etkilemez)
   useProxy: HTTP Proxy
   useProxyDescription: Http isteği için proxy sunucu adresi
   viewBackgroundMusic: Müzikleri Görüntüle
@@ -2203,12 +2440,15 @@ setting:
     failed: Arka plan resmi ayarlanamadı
   aboutBmclDescription: BMCL API, Çin Anakarası'ndaki kullanıcılar için kolay indirmeler sağlar
   aboutContributors: 🧑‍💻 Katkıda Bulunanlar 🧑‍💻
-  aboutDenoDescription: XMCL, sunucusuz JavaScript uygulamaları için Deno Deploy'un sorunsuz platformundan yararlanır
+  aboutDenoDescription: XMCL, sunucusuz JavaScript uygulamaları için Deno
+    Deploy'un sorunsuz platformundan yararlanır
   aboutLicense: MIT LİSANSI
-  aboutLicenseInfo: Windows'ta ücretsiz kod imzalama SignPath.io tarafından, sertifika ise SignPath Foundation tarafından sağlanmaktadır
+  aboutLicenseInfo: Windows'ta ücretsiz kod imzalama SignPath.io tarafından,
+    sertifika ise SignPath Foundation tarafından sağlanmaktadır
   aboutSponsors: 😇 Sponsorlar 😇
   aiAgentApiKey: Yapay Zeka Temsilcisi API Anahtarı
-  aiAgentApiKeyDescription: OpenAI veya Claude için bir ağ geçidi gibi OpenAI uyumlu bir sağlayıcı yapılandırın. Anahtar bu cihazda yerel olarak saklanır.
+  aiAgentApiKeyDescription: OpenAI veya Claude için bir ağ geçidi gibi OpenAI
+    uyumlu bir sağlayıcı yapılandırın. Anahtar bu cihazda yerel olarak saklanır.
   aiAgentApiKeyPlaceholder: OpenAI veya Claude sağlayıcısı API anahtarı
   aiAgentEndpoint: Yapay Zeka Temsilcisi Uç Noktası
   aiAgentEndpointDescription: Sohbet tamamlama uç noktası URL'si.
@@ -2228,13 +2468,17 @@ setting:
     globalToggle: Özel CSS'yi Aç/Kapat
     openInDialog: Temsilci iletişim kutusunda aç
     title: Özel CSS
-    warning: Özel CSS, başlatıcının herhangi bir yönünü özelleştirmenize olanak tanır. Güvenilmeyen kaynaklardan CSS yapıştırırken dikkatli olun, çünkü bu durum kullanıcı arayüzü düzenini değiştirebilir.
+    warning: Özel CSS, başlatıcının herhangi bir yönünü özelleştirmenize olanak
+      tanır. Güvenilmeyen kaynaklardan CSS yapıştırırken dikkatli olun, çünkü bu
+      durum kullanıcı arayüzü düzenini değiştirebilir.
   devModeLabel: GELİŞTİRİCİ
   livePreview: Canlı Önizleme
   sidebarShowOnlyPinned: Yalnızca Sabitlenmiş Örnekleri Göster
   sidebarShowOnlyPinnedHint: Kenar çubuğunda yalnızca sabitlenmiş örnekleri göster
   multiplayerTransport: Together aktarımı
-  multiplayerTransportDescription: Together tarafından kullanılan WebRTC uygulamasını seçin. Aktarımın değiştirilmesi etkin eşlerin bağlantısını keser.
+  multiplayerTransportDescription: Together tarafından kullanılan WebRTC
+    uygulamasını seçin. Aktarımın değiştirilmesi etkin eşlerin bağlantısını
+    keser.
   aiAgentApiKeyClear: Anahtarı temizle
   aiAgentApiKeyEmpty: API anahtarınızı yapıştırın
   aiAgentApiKeyNotNeeded: Gerekli değil
@@ -2244,7 +2488,9 @@ setting:
   aiAgentBuiltin: Yerleşik
   aiAgentCustom: Özel
   agentControl: Ajan denetimi
-  agentControlDescription: Bu bilgisayardaki geri döngü MCP sunucusu. Oturum açmaz ve hesap belirteçlerini okumaz. Yerel bir istemci başlatıcının Instance öğelerini kullanabilir ve içlerindeki dosyaları düzenleyebilir.
+  agentControlDescription: Bu bilgisayardaki geri döngü MCP sunucusu. Oturum açmaz
+    ve hesap belirteçlerini okumaz. Yerel bir istemci başlatıcının Instance
+    öğelerini kullanabilir ve içlerindeki dosyaları düzenleyebilir.
   agentControlEnabled: Ajan denetimini aç
   agentControlEnabledDescription: Başlatıcı çalışırken 127.0.0.1 üzerinde dinler. Kapatmak sunucuyu durdurur.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED bu anahtarı geçersiz kılar.
@@ -2258,8 +2504,39 @@ setting:
   appImageSelfMode: XMCL tarafından yönetilen (bu AppImage bana ait)
   appImageAutoDownload: Güncellemeleri otomatik olarak indir
   appImageAutoInstall: Çıkışta indirilen güncellemeleri yükle
-  appImageExternalUpdateHint: Bir uygulama yöneticisiyle yüklendiyse güncellemeyi oradan yapın ve harici modu koruyun. Aksi halde AppImage dosyasını mevcut yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya yüklemez; uygulama yöneticisi kayıtlarını ya da masaüstü girişlerini de değiştirmez.
-  appImageSelfUpdateHint: Kendi kendine yönetimi yalnızca uygulama yöneticisinin değil, sizin yönettiğiniz bir AppImage için seçin. Yerleşik güncellemeler, dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir (örneğin xmcl.AppImage). Ad 0.73.0 gibi bir sürüm içeriyorsa XMCL'yi kapatın, dosyayı kendiniz yeniden adlandırın, masaüstü girişinizi bu sabit yolu kullanacak şekilde güncelleyin ve uygulamayı yeniden başlatın. O zamana kadar güncellemeler elle yapılmalıdır. XMCL dosyaları sizin için yeniden adlandırmaz. Modu değiştirdikten sonra güncellemeleri tekrar kontrol edin.
+  appImageExternalUpdateHint: Bir uygulama yöneticisiyle yüklendiyse güncellemeyi
+    oradan yapın ve harici modu koruyun. Aksi halde AppImage dosyasını mevcut
+    yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya
+    yüklemez; uygulama yöneticisi kayıtlarını ya da masaüstü girişlerini de
+    değiştirmez.
+  appImageSelfUpdateHint: Kendi kendine yönetimi yalnızca uygulama yöneticisinin
+    değil, sizin yönettiğiniz bir AppImage için seçin. Yerleşik güncellemeler,
+    dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir
+    (örneğin xmcl.AppImage). Ad 0.73.0 gibi bir sürüm içeriyorsa XMCL'yi
+    kapatın, dosyayı kendiniz yeniden adlandırın, masaüstü girişinizi bu sabit
+    yolu kullanacak şekilde güncelleyin ve uygulamayı yeniden başlatın. O zamana
+    kadar güncellemeler elle yapılmalıdır. XMCL dosyaları sizin için yeniden
+    adlandırmaz. Modu değiştirdikten sonra güncellemeleri tekrar kontrol edin.
+  themeExportZip: .zip Dışa Aktar
+  communityThemes:
+    title: Topluluk Temaları
+    description: XMCL topluluğu tarafından yapılan temaları inceleyin, indirin ve uygulayın.
+    browse: Temalara Göz At
+    submit: Tema Gönder
+    exportZip: .zip Dışa Aktar
+    searchPlaceholder: Ad, yazar veya etikete göre ara…
+    allTags: Tümü
+    loading: Temalar yükleniyor…
+    empty: Henüz topluluk teması yok.
+    noMatch: Filtreyle eşleşen tema yok.
+    downloads: "{count} indirme"
+    install: Yükle ve Uygula
+    reapply: Yeniden Uygula
+    loadFailed: Temalar yüklenemedi.
+    installFailed: Tema yüklenemedi.
+    sortNewest: En yeni
+    sortOldest: En eski
+    sortDownloads: En çok indirilen
 settingLabel:
   global: Global
   globalHint: Bu ayar global ayarı takip edecektir
@@ -2267,15 +2544,18 @@ settingLabel:
   localHint: Bu ayar mevcut instance tarafından değiştirildi
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout
+      we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
+          access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
+          heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2289,14 +2569,17 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and
+      suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest
+      a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
+      and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2323,7 +2606,8 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any
+      sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2331,7 +2615,8 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate your instances.
+    description: Tell us which launcher you used before so we can help you migrate
+      your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2357,7 +2642,8 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous
+      launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
@@ -2370,28 +2656,39 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: Veri kökü yaygın bir .minecraft dizini değildir. XMCL veri dizini yapısı vanilla'dan farklı olduğundan, veri kökü olarak yaygın .minecraft dizinini kullanmanızı önermiyoruz.
+    description: Veri kökü yaygın bir .minecraft dizini değildir. XMCL veri dizini
+      yapısı vanilla'dan farklı olduğundan, veri kökü olarak yaygın .minecraft
+      dizinini kullanmanızı önermiyoruz.
     drives: Önerilen Konumlar
     name: Veri Dizinini Ayarla
-  defaultLayoutDescription: Varsayılan düzen oyun "instance" kavramını geliştirmeye çalışıyor. Discord gibi uygulamalara benziyor. Ayrıca Steam vb. diğer oyun başlatıcı uygulamalarından da esinlenmiştir.
+  defaultLayoutDescription: Varsayılan düzen oyun "instance" kavramını
+    geliştirmeye çalışıyor. Discord gibi uygulamalara benziyor. Ayrıca Steam vb.
+    diğer oyun başlatıcı uygulamalarından da esinlenmiştir.
   defaultPath: Varsayılan Yol
   error:
     badDataRoot: Başlatıcı verileri için geçersiz dizin! Lütfen başka bir dizin deneyin!
-    exists: Seçilen dizin boş değil. Sorun değil ancak lütfen verilerinizi yedeklediğinizden emin olun.
-    invalidChar: Yol geçersiz karakterler içeriyor! Minecraft'ın başlamamasına neden olabilir! Lütfen sadece İngilizce karakterler ve semboller kullanın!
+    exists: Seçilen dizin boş değil. Sorun değil ancak lütfen verilerinizi
+      yedeklediğinizden emin olun.
+    invalidChar: Yol geçersiz karakterler içeriyor! Minecraft'ın başlamamasına neden
+      olabilir! Lütfen sadece İngilizce karakterler ve semboller kullanın!
     noPermission: Başlatıcının seçilen dizine erişim izni yok! Lütfen başka bir tane deneyin.
     nonDictionary: Seçilen yol bir dosya! Lütfen bir dizin seçin!
-  focusLayoutDescription: Odak düzeni, Minecraft Başlatıcısının eski düzenidir. Tek bir instance veya birkaç instance ile kullanılmak üzere tasarlanmıştır.
+  focusLayoutDescription: Odak düzeni, Minecraft Başlatıcısının eski düzenidir.
+    Tek bir instance veya birkaç instance ile kullanılmak üzere tasarlanmıştır.
   game:
     name: Mevcut Oyunu İçe Aktar
   locale:
-    description: Varsa tercih ettiğiniz dili seçin! Ana dilinizi görmüyorsanız ve yardım etmek istiyorsanız, çeviri için çekme istekleri (pull requests) göndermek üzere Github'ımızı ziyaret edebilirsiniz!
+    description: Varsa tercih ettiğiniz dili seçin! Ana dilinizi görmüyorsanız ve
+      yardım etmek istiyorsanız, çeviri için çekme istekleri (pull requests)
+      göndermek üzere Github'ımızı ziyaret edebilirsiniz!
     language: Dil
     name: Dili Ayarla
   path: Mevcut Yol
 shaderPack:
   linkShared: Shader paketlerini örnekler arasında paylaş
-  linkSharedHint: Bu örneğin shaderpacks klasörünü genel paylaşılan klasöre bağlayarak tüm örneklerin aynı shader paketlerini kullanmasını sağlayın. Mevcut paketler paylaşılan klasörde birleştirilir.
+  linkSharedHint: Bu örneğin shaderpacks klasörünü genel paylaşılan klasöre
+    bağlayarak tüm örneklerin aynı shader paketlerini kullanmasını sağlayın.
+    Mevcut paketler paylaşılan klasörde birleştirilir.
   disabled: Devre Dışı Bırakılan Gölgelendirici Paketleri
   dropHint: Gölgelendirici Paketi İçe Aktar
   empty: Gölgelendirici paketi atanmadı
@@ -2401,7 +2698,8 @@ shaderPack:
   name: Gölgelendirici Paketi
   noShaderMod: Gölgelendirici Modu Yüklü Değil
   noShaderModHint: Gölgelendirici modu olmadan gölgelendirici kullanamazsınız
-  noShaderModInstallHint: Gölgelendirici paketini yüklemek için aşağıdaki modlardan birini yüklemeniz gerekir.
+  noShaderModInstallHint: Gölgelendirici paketini yüklemek için aşağıdaki
+    modlardan birini yüklemeniz gerekir.
   searchHint: Gölgelendirici Paketi Ara
   selectSearchHint: Gölgelendirici Paketi ara ve seç
   showDirectory: Gölgelendirici paketi dizinini göster
@@ -2416,12 +2714,18 @@ shaderPack:
     badge: "Çevrildi"
     dirInstance: "bu örnekte"
     dirShared: "bu örnekte ve paylaşılan klasörde"
-    shareLinkedHint: "Bu örnek shaderpacks klasörünü zaten paylaşıyor; kopya doğrudan oraya yazılır."
-    shareLocalHint: "İşaretli değil — kopya yalnızca bu örneğin shaderpacks klasörüne kaydedilir."
-    shareNotLinkedHint: "İşaretli — diğer örnekler için paylaşılan klasörde ek bir kopya oluşturulur; bu örnek de onu listelemeye devam eder."
+    shareLinkedHint: "Bu örnek shaderpacks klasörünü zaten paylaşıyor; kopya
+      doğrudan oraya yazılır."
+    shareLocalHint: "İşaretli değil — kopya yalnızca bu örneğin shaderpacks
+      klasörüne kaydedilir."
+    shareNotLinkedHint: "İşaretli — diğer örnekler için paylaşılan klasörde ek bir
+      kopya oluşturulur; bu örnek de onu listelemeye devam eder."
     shareTitle: "Çevrilmiş shader paketini paylaş"
     writtenTo: "{dir} konumunda {count} yeni çeviriyle {file} oluşturuldu"
-    disclosure: "Başlatıldığında shader paketindeki eksik dil girdileri yapılandırdığınız yapay zeka sağlayıcısına gönderilir. Orijinal dosya değişmeden kalır. Kullanmak için oyunda çevrilmiş ZIP dosyasını seçin. Tekrar çevirmek aynı adlı kopyanın üzerine yazar."
+    disclosure: "Başlatıldığında shader paketindeki eksik dil girdileri
+      yapılandırdığınız yapay zeka sağlayıcısına gönderilir. Orijinal dosya
+      değişmeden kalır. Kullanmak için oyunda çevrilmiş ZIP dosyasını seçin.
+      Tekrar çevirmek aynı adlı kopyanın üzerine yazar."
 shared:
   collapse: Daralt
   expand: Genişlet
@@ -2542,8 +2846,10 @@ turnRegion:
   liaoning: Liaoning, Çin
   po: Polonya
 tutorial:
-  feedbackDescription: Herhangi bir sorunla karşılaşırsanız, geri bildirim göndermek için lütfen bu düğmeye tıklayın!
-  hideNewsHeaderDescription: Solda Haber vitrinini görebilirsiniz. Bu düğmeye tıklamak bu vitrini gizleyebilir.
+  feedbackDescription: Herhangi bir sorunla karşılaşırsanız, geri bildirim
+    göndermek için lütfen bu düğmeye tıklayın!
+  hideNewsHeaderDescription: Solda Haber vitrinini görebilirsiniz. Bu düğmeye
+    tıklamak bu vitrini gizleyebilir.
   instance:
     appearanceThemeDescription: Bu örneğe özel arka planı, renkleri ve görsel stili özelleştirin.
     appearanceThemeTitle: Örnek Görünümü
@@ -2555,7 +2861,8 @@ tutorial:
     javaTitle: Java Listesi
     modpackExportDescription: Yapılandırılmış örneğinizi paylaşıma hazır bir mod paketine dönüştürün.
     modpackExportTitle: Mod Paketini Dışa Aktar
-    modpackFilesDescription: İstemci ve sunucu için paketlenecek yapılandırma dosyalarını ve modları seçin.
+    modpackFilesDescription: İstemci ve sunucu için paketlenecek yapılandırma
+      dosyalarını ve modları seçin.
     modpackFilesTitle: Dahil Edilen Dosyalar
     modpackMetaDescription: Mod paketi sürümünü, yazarını, açıklamasını ve bağlantılarını belirtin.
     modpackMetaTitle: Mod Paketi Bilgisi
@@ -2567,26 +2874,40 @@ tutorial:
     serverPropertiesTitle: Sunucu Yapılandırması
     serverServiceDescription: Sunucuyu sürekli çalışma için bir sistem arka plan hizmeti olarak yönetin.
     serverServiceTitle: Sistem Hizmeti
-    serverTargetDescription: Bilgisayarınızda yerel çalıştırma veya SSH ile uzak Linux sunucu yönetimi arasında seçim yapın.
+    serverTargetDescription: Bilgisayarınızda yerel çalıştırma veya SSH ile uzak
+      Linux sunucu yönetimi arasında seçim yapın.
     serverTargetTitle: Sunucu Hedefi
-    versionDescription: Minecraft sürümünü ve Forge, Fabric, Quilt veya NeoForge yükleyicilerini seçin.
+    versionDescription: Minecraft sürümünü ve Forge, Fabric, Quilt veya NeoForge
+      yükleyicilerini seçin.
     versionTitle: Minecraft ve Yükleyici Sürümü
-  instanceAddDescription: Mevcut Minecraft instance'ını içe aktarmak veya sıfırdan ya da mod paketinden yeni bir tane oluşturmak için bu düğmeye tıklayın.
+  instanceAddDescription: Mevcut Minecraft instance'ını içe aktarmak veya sıfırdan
+    ya da mod paketinden yeni bir tane oluşturmak için bu düğmeye tıklayın.
   instanceSelectDescription: Bu düğmeye tıklamak oyun seçme ve haber okuma sayfasına gidecektir.
   launchDescription: Oyunu yüklemek veya başlatmak için bu düğmeye tıklayın.
   mod:
-    defaultSourceDescription: Mod detaylarının kaynağını buradan seçebilirsiniz. Hem Modrinth hem de CurseForge'da yayınlanan modlar vardır. Bu iki içerik sağlayıcı arasında geçiş yapmak isterseniz, değeri buradan değiştirebilirsiniz.
+    defaultSourceDescription: Mod detaylarının kaynağını buradan seçebilirsiniz. Hem
+      Modrinth hem de CurseForge'da yayınlanan modlar vardır. Bu iki içerik
+      sağlayıcı arasında geçiş yapmak isterseniz, değeri buradan
+      değiştirebilirsiniz.
     defaultSourceTitle: Mod İçerik Kaynağını Seç
-    detailDescription: Soldan bir öğe seçtiğinizde. Modun detaylarını göreceksiniz. İçerik Modrinth, CurseForge veya ayrıştırılmış mod içeriğinden gelebilir.
+    detailDescription: Soldan bir öğe seçtiğinizde. Modun detaylarını göreceksiniz.
+      İçerik Modrinth, CurseForge veya ayrıştırılmış mod içeriğinden gelebilir.
     detailTitle: Mod Detayı
-    listDescription: Herhangi bir girdiniz olmadığında yüklü modları göstereceğiz. Girdinizde bir anahtar kelime veya kategori seçildiğinde aranan modları göreceksiniz.
+    listDescription: Herhangi bir girdiniz olmadığında yüklü modları göstereceğiz.
+      Girdinizde bir anahtar kelime veya kategori seçildiğinde aranan modları
+      göreceksiniz.
     listTitle: Yüklü veya Aranan Mod
-    searchDescription: Bu arama kutusuyla Modrinth, CurseForge veya yerel önbelleğinizden mod arayabilirsiniz.
+    searchDescription: Bu arama kutusuyla Modrinth, CurseForge veya yerel
+      önbelleğinizden mod arayabilirsiniz.
     searchTitle: Mod Ara
-  recentPlayDescription: Oluşturulan oyunlar burada listelenecektir. Yüklü sürümleri ve indirilen mod paketlerini de görmek için görünümleri buradan değiştirebilirsiniz.
-  storePoupularModpackDescription: Bu bölümde CurseForge ve Modrinth'teki en popüler mod paketlerini göreceksiniz.
+  recentPlayDescription: Oluşturulan oyunlar burada listelenecektir. Yüklü
+    sürümleri ve indirilen mod paketlerini de görmek için görünümleri buradan
+    değiştirebilirsiniz.
+  storePoupularModpackDescription: Bu bölümde CurseForge ve Modrinth'teki en
+    popüler mod paketlerini göreceksiniz.
   storeSearchCategoryDescription: Kategorileri veya filtreleri buradan da değiştirebilirsiniz.
-  storeSearchDescription: Bu metin kutusuna giriş yaparak Mod Paketlerini arayabilirsiniz. Aramak için Enter tuşuna basın.
+  storeSearchDescription: Bu metin kutusuna giriş yaparak Mod Paketlerini
+    arayabilirsiniz. Aramak için Enter tuşuna basın.
   storeSearchResultDescription: Tüm arama sonuçlarını burada listelenmiş olarak göreceksiniz.
   userAccountDescription: Minecraft hesabınızı eklemek veya yönetmek için bu simgeye tıklayın.
   tooltip: Yardım ve Rehber
@@ -2605,15 +2926,18 @@ tutorial:
     profileTitle: Hesap ve Profil
     profileDescription: Hesaplarınız arasında geçiş yapın ve giriş bilgilerinizi yönetin.
     skinTitle: Görünüm ve Pelerin Özelleştirme
-    skinDescription: Karakterinizi 3D olarak görüntüleyin, dış görünüşü değiştirin ve pelerin takın.
+    skinDescription: Karakterinizi 3D olarak görüntüleyin, dış görünüşü değiştirin
+      ve pelerin takın.
   multiplayer:
     railTitle: Ağ ve Gezinme
-    railDescription: NAT türünü, ağ durumunu kontrol edin ve bağlantılar ile ayarlar arasında geçiş yapın.
+    railDescription: NAT türünü, ağ durumunu kontrol edin ve bağlantılar ile ayarlar
+      arasında geçiş yapın.
     groupTitle: Odaya Katıl veya Kur
     groupDescription: Arkadaşlarınıza katılmak için oda kodu girin veya kendi odanızı açın.
     joinDescription: Mevcut bir odaya katılmak veya yeni bir oda kurmak için tıklayın.
     contentTitle: Bağlı Üyeler ve İçerik
-    contentDescription: Üyeleri yönetin, gecikmeyi kontrol edin ve açık Minecraft oyunlarını paylaşın.
+    contentDescription: Üyeleri yönetin, gecikmeyi kontrol edin ve açık Minecraft
+      oyunlarını paylaşın.
     manualDescription: SDP değişimi kullanarak arkadaşlarınızla doğrudan manuel P2P bağlantısı.
   resourcepack:
     searchTitle: Kaynak Paketlerini Ara
@@ -2628,25 +2952,34 @@ tutorial:
     listTitle: Dünya Listesi
     listDescription: Oyun modu, son oynanma tarihi ve dosya boyutuyla kayıtlı dünyaları görün.
     detailTitle: Dünya Detayları ve İşlemler
-    detailDescription: Yedek alın, dışa aktarın, level.dat inceleyin veya dünya ayarlarını yönetin.
+    detailDescription: Yedek alın, dışa aktarın, level.dat inceleyin veya dünya
+      ayarlarını yönetin.
   settings:
-    javaDescription: Varsayılan Java çalışma zamanını, tercih edilen Java sağlayıcısını, bellek ayırmayı ve JVM başlatma argümanlarını ayarlayın. Buradan farklı sağlayıcılardan Java da yükleyebilirsiniz.
+    javaDescription: Varsayılan Java çalışma zamanını, tercih edilen Java
+      sağlayıcısını, bellek ayırmayı ve JVM başlatma argümanlarını ayarlayın.
+      Buradan farklı sağlayıcılardan Java da yükleyebilirsiniz.
     navDescription: Genel, Görünüm, Genel Oyun Ayarları ve Ağ arasında geçiş yapın.
-    generalDescription: Başlatıcı dilini, veri klasörünü, güncelleme kanallarını ve açılış ayarlarını yapılandırın.
-    appearanceDescription: Temayı, arka plan görsellerini, vurgu renklerini ve arayüz stilini özelleştirin.
+    generalDescription: Başlatıcı dilini, veri klasörünü, güncelleme kanallarını ve
+      açılış ayarlarını yapılandırın.
+    appearanceDescription: Temayı, arka plan görsellerini, vurgu renklerini ve
+      arayüz stilini özelleştirin.
     globalDescription: Varsayılan Java sürümünü, bellek tahsisini ve JVM argümanlarını belirleyin.
-    networkDescription: İndirme yansılarını, proxy ayarlarını ve eşzamanlı görev limitlerini ayarlayın.
+    networkDescription: İndirme yansılarını, proxy ayarlarını ve eşzamanlı görev
+      limitlerini ayarlayın.
   shaderpack:
     searchTitle: Gölgelendirici Paketlerini Ara
     searchDescription: Modrinth, CurseForge veya yerel önbellekten gölgelendirici arayın.
     listTitle: Gölgelendirici Listesi
     listDescription: Yüklü gölgelendiricileri listeleyin ve aralarında hızla geçiş yapın.
     detailTitle: Gölgelendirici Detayları
-    detailDescription: Geliştiriciyi, çözünürlük gereksinimlerini, önayarları ve seçenekleri inceleyin.
+    detailDescription: Geliştiriciyi, çözünürlük gereksinimlerini, önayarları ve
+      seçenekleri inceleyin.
 universalDrop:
   unknownResource: Bilinmeyen
 unresolvedFiles:
-  description: Bu dosyalar kurulum sırasında indirilemedi. Eşleşen bir kaynak arayın, eşleşmeleri yükleyin veya yine de başlatmak için dosyaları yok sayın.
+  description: Bu dosyalar kurulum sırasında indirilemedi. Eşleşen bir kaynak
+    arayın, eşleşmeleri yükleyin veya yine de başlatmak için dosyaları yok
+    sayın.
   empty: Tüm dosyalar çözümlendi.
   ignoreSelected: '{count} dosyayı yok say'
   install: '{count} eşleşmeyi yükle'
@@ -2666,9 +2999,12 @@ upstream:
   update: Güncelle
 user:
   demo: "Demo"
-  demoHint: "Bu Microsoft hesabıyla tam sürümü oynamak için Minecraft satın alın. O zamana kadar oyun Demo modunda başlatılacak."
+  demoHint: "Bu Microsoft hesabıyla tam sürümü oynamak için Minecraft satın alın.
+    O zamana kadar oyun Demo modunda başlatılacak."
   demoSubtitle: "Lütfen Minecraft satın alın"
-  demoLoginBody: "Bu Microsoft hesabı Minecraft'a sahip değil. Oyun Demo modunda başlatılacak. Satın aldıktan sonra hesabınızı yenileyerek tam sürümü açabilirsiniz."
+  demoLoginBody: "Bu Microsoft hesabı Minecraft'a sahip değil. Oyun Demo modunda
+    başlatılacak. Satın aldıktan sonra hesabınızı yenileyerek tam sürümü
+    açabilirsiniz."
   demoLoginTitle: "Demo Hesapla Giriş Yapıldı"
   accessToken: Erişim Belirteci
   authMode: Yetkilendirme Servisi
@@ -2686,7 +3022,9 @@ userAccount:
   removeTitle: Hesabı Kaldır
 userCape:
   changeTitle: Pelerininizi değiştirin
-  description: 'Pelerinler, oyuncuların farklı etkinlikler, kampanyalar ve diğer mutlu olaylar aracılığıyla açabileceği özel ödüllerdir. Burada şu anda sahip olduğunuz pelerinler arasından seçim yapabilirsiniz:'
+  description: 'Pelerinler, oyuncuların farklı etkinlikler, kampanyalar ve diğer
+    mutlu olaylar aracılığıyla açabileceği özel ödüllerdir. Burada şu anda sahip
+    olduğunuz pelerinler arasından seçim yapabilirsiniz:'
   noCape: Pelerin Yok
 userService:
   add: Daha Fazla Servis Ekle
@@ -2802,47 +3140,67 @@ agent:
   bubbleQuickReplySend: "Yanıtı gönder"
   bubbleReply: "Sohbeti aç"
   createSkinTitle: "Yapay Zeka ile dış görünüm tasarla"
-  createSkinDesc: "İstediğin tarzı anlat veya mevcut görünümünü düzenle — 3B katmanlı Classic (4px) ve Slim (3px) destekli."
+  createSkinDesc: "İstediğin tarzı anlat veya mevcut görünümünü düzenle — 3B
+    katmanlı Classic (4px) ve Slim (3px) destekli."
   createSkinCta: "YZ ile tasarla"
-  createSkinPrompt: "Bana özel bir Minecraft oyuncu dış görünümü tasarla. Önce tema, kol modeli (Classic veya Slim), renkler ve kıyafet detaylarını sor."
+  createSkinPrompt: "Bana özel bir Minecraft oyuncu dış görünümü tasarla. Önce
+    tema, kol modeli (Classic veya Slim), renkler ve kıyafet detaylarını sor."
   createSkinChipNew: "Yeni görünüm"
   createSkinChipRemix: "Görünümümü düzenle"
-  createSkinRemixPrompt: "Mevcut Minecraft dış görünümümü yükle, ayrı bir katmanda birlikte yeni kıyafet veya aksesuarlar ekleyelim."
+  createSkinRemixPrompt: "Mevcut Minecraft dış görünümümü yükle, ayrı bir katmanda
+    birlikte yeni kıyafet veya aksesuarlar ekleyelim."
   createBlueprintTitle: "Yapay Zeka ile şema oluştur"
-  createBlueprintDesc: "Bir ev, kule veya sahne tarif et; YZ önizlenebilir ve dışa aktarılabilir 3B voksel şeması oluştursun."
+  createBlueprintDesc: "Bir ev, kule veya sahne tarif et; YZ önizlenebilir ve dışa
+    aktarılabilir 3B voksel şeması oluştursun."
   createBlueprintCta: "YZ ile oluştur"
-  createBlueprintPrompt: "Bana özel bir Minecraft voksel yapı şeması oluştur. Önce nasıl bir yapı, tarz ve boyut istediğimi sor."
+  createBlueprintPrompt: "Bana özel bir Minecraft voksel yapı şeması oluştur. Önce
+    nasıl bir yapı, tarz ve boyut istediğimi sor."
   createBlueprintChipHouse: "Sıcak kulübe"
-  createBlueprintHousePrompt: "Eğimli çatılı, fenerli verandalı ve iç mobilyalı sıcak bir ortaçağ ahşap-taş kulübe şeması oluştur."
+  createBlueprintHousePrompt: "Eğimli çatılı, fenerli verandalı ve iç mobilyalı
+    sıcak bir ortaçağ ahşap-taş kulübe şeması oluştur."
   createBlueprintChipTower: "Gözetleme kulesi"
-  createBlueprintTowerPrompt: "Sarmal merdivenli, mazgallı ve parlayan fenerli bir ortaçağ taş gözetleme kulesi şeması oluştur."
+  createBlueprintTowerPrompt: "Sarmal merdivenli, mazgallı ve parlayan fenerli bir
+    ortaçağ taş gözetleme kulesi şeması oluştur."
   createResourcePackTitle: "YZ ile model ve doku oluştur"
-  createResourcePackDesc: "Özel 3B bloklar, eşyalar veya yeni dokular tasarla ve etkin kaynak paketi olarak doğrudan dışa aktar."
+  createResourcePackDesc: "Özel 3B bloklar, eşyalar veya yeni dokular tasarla ve
+    etkin kaynak paketi olarak doğrudan dışa aktar."
   createResourcePackCta: "YZ ile oluştur"
-  createResourcePackPrompt: "3B modeller veya piksel dokular içeren özel bir Minecraft kaynak paketi oluşturmama yardım et. Ne tasarlamak istediğimi sor."
+  createResourcePackPrompt: "3B modeller veya piksel dokular içeren özel bir
+    Minecraft kaynak paketi oluşturmama yardım et. Ne tasarlamak istediğimi
+    sor."
   createResourcePackChipModel: "Özel 3B eşya"
-  createResourcePackModelPrompt: "Özel bir 3B Minecraft eşya veya blok modeli tasarlayıp bu örnek için kaynak paketi olarak dışa aktar."
+  createResourcePackModelPrompt: "Özel bir 3B Minecraft eşya veya blok modeli
+    tasarlayıp bu örnek için kaynak paketi olarak dışa aktar."
   createResourcePackChipRetexture: "Vanilla yeniden doku"
-  createResourcePackRetexturePrompt: "Mevcut bir vanilla Minecraft bloğunu veya eşyasını inceleyip yeni bir kaynak paketinde yeniden dokulamama yardım et."
+  createResourcePackRetexturePrompt: "Mevcut bir vanilla Minecraft bloğunu veya
+    eşyasını inceleyip yeni bir kaynak paketinde yeniden dokulamama yardım et."
   createDatapackTitle: "YZ ile veri paketi ve yapılar oluştur"
-  createDatapackDesc: "Özel eşyalar, etkileşimli bloklar veya dünyada doğal oluşan yapılar üretip kayıtlı dünyanda etkinleştir."
+  createDatapackDesc: "Özel eşyalar, etkileşimli bloklar veya dünyada doğal oluşan
+    yapılar üretip kayıtlı dünyanda etkinleştir."
   createDatapackCta: "YZ ile oluştur"
-  createDatapackPrompt: "Dünyam için özel bir Minecraft veri paketi veya yapı oluşturmama yardım et. Hangi özelliği veya yapıyı istediğimi sor."
+  createDatapackPrompt: "Dünyam için özel bir Minecraft veri paketi veya yapı
+    oluşturmama yardım et. Hangi özelliği veya yapıyı istediğimi sor."
   createDatapackChipItem: "Özel eşya ve tarif"
-  createDatapackItemPrompt: "Dünyam için özel 3B modelli bir eşya ve üretim tarifi içeren veri paketi oluştur."
+  createDatapackItemPrompt: "Dünyam için özel 3B modelli bir eşya ve üretim tarifi
+    içeren veri paketi oluştur."
   createDatapackChipStructure: "Doğal yapı"
-  createDatapackStructurePrompt: "Bir yapı şeması oluştur ve dünyamda doğal olarak oluşan bir veri paketi yapısı haline getir."
+  createDatapackStructurePrompt: "Bir yapı şeması oluştur ve dünyamda doğal olarak
+    oluşan bir veri paketi yapısı haline getir."
   preview3dBlock: "Blok"
   preview3dGui: "GUI"
   preview3dThirdPerson: "3. Şahıs"
   preview3dFirstPerson: "1. Şahıs"
-  accessRequiredHint: Yerleşik temsilciyi kullanmak için XMCL’ye abone olun veya ayarlarda kendi yapay zeka sağlayıcınızı yapılandırın.
+  accessRequiredHint: Yerleşik temsilciyi kullanmak için XMCL’ye abone olun veya
+    ayarlarda kendi yapay zeka sağlayıcınızı yapılandırın.
   subscribeXmcl: XMCL’ye abone ol
   callingTool: '{name} çağrılıyor…'
   disabledPlaceholder: Temsilci devre dışı
-  emptyHint: Temsilciden örneğinizi incelemesini, modları değiştirmesini, günlükleri okumasını veya çökmeyi teşhis etmesini isteyin.
+  emptyHint: Temsilciden örneğinizi incelemesini, modları değiştirmesini,
+    günlükleri okumasını veya çökmeyi teşhis etmesini isteyin.
   inputPlaceholder: Temsilciye sorun… (Göndermek için Enter, yeni satır için Shift+Enter)
-  notConfiguredHint: Ayarlar → Genel → Yapay Zeka Temsilcisi bölümünde API anahtarı, model ve OpenAI uyumlu uç nokta ayarlayın. Örneğin OpenAI veya Claude uyumlu bir ağ geçidi kullanın.
+  notConfiguredHint: Ayarlar → Genel → Yapay Zeka Temsilcisi bölümünde API
+    anahtarı, model ve OpenAI uyumlu uç nokta ayarlayın. Örneğin OpenAI veya
+    Claude uyumlu bir ağ geçidi kullanın.
   notConfiguredTitle: Temsilci yapılandırılmadı
   openSettings: Ayarları aç
   reset: Sohbeti sıfırla
@@ -2850,9 +3208,11 @@ agent:
   statusDisabled: Devre Dışı — API anahtarı eksik
   statusReady: Hazır
   statusWorking: Çalışıyor…
-  suggestion1: Bu örneği daha yeni bir Minecraft sürümüne yükseltin ve modları buna göre güncelleyin
+  suggestion1: Bu örneği daha yeni bir Minecraft sürümüne yükseltin ve modları
+    buna göre güncelleyin
   suggestion2: Modlarım çöküyor — nedenini bulun ve nasıl düzelteceğimi söyleyin
-  suggestion3: 'Mod paketi oluşturun: İstediğim bir özellik için modları bulun ve bu örneğe yükleyin'
+  suggestion3: 'Mod paketi oluşturun: İstediğim bir özellik için modları bulun ve
+    bu örneğe yükleyin'
   thinking: düşünüyor…
   title: XMCL Temsilcisi
   toggleHint: geçiş yapmak için
@@ -2874,7 +3234,8 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Mod uyumluluk raporu
   passiveModDiagnosisError: Uyumluluk teşhisi başarısız oldu
-  passiveModDiagnosisSummary: '{checked} mod kontrol edildi · {incompatibilities} uyumsuzluk · {duplicates} kopya'
+  passiveModDiagnosisSummary: '{checked} mod kontrol edildi · {incompatibilities}
+    uyumsuzluk · {duplicates} kopya'
   passiveModDuplicate: 'Yinelenen {mod}: {files}'
   passiveModInstalled: '{version} kuruldu'
   toolArguments: Bağımsız Değişkenler
@@ -2893,7 +3254,8 @@ agent:
     resourcepack: kaynak paketi
     shader: gölgelendirici paketi
   marketResultCount: '{count} sonuç'
-  aiBalanceInsufficient: "Ek yapay zeka sorun giderme için XMCL Together bakiyeniz yetersiz. Çok Oyunculu → Faturalandırma bölümünden bakiye yükleyin."
+  aiBalanceInsufficient: "Ek yapay zeka sorun giderme için XMCL Together bakiyeniz
+    yetersiz. Çok Oyunculu → Faturalandırma bölümünden bakiye yükleyin."
 minecraftFriends:
   accept: Kabul Et
   add: Arkadaş ekle
@@ -2906,11 +3268,14 @@ minecraftFriends:
     inviteRejected: Bu oyuncunun arkadaş özelliği etkin değil veya davetleri kabul etmiyor.
     tokenExpired: Microsoft oturumunuzun süresi doldu. Lütfen tekrar oturum açın.
     unknownProfile: Bu isimde bir oyuncu bulamadık.
-    friendsDisabled: Minecraft hesabınızda arkadaşlar devre dışı bırakılmış veya arkadaşlar kullanılamıyor. Minecraft hesap ayarlarında arkadaşları etkinleştirin ve tekrar deneyin.
+    friendsDisabled: Minecraft hesabınızda arkadaşlar devre dışı bırakılmış veya
+      arkadaşlar kullanılamıyor. Minecraft hesap ayarlarında arkadaşları
+      etkinleştirin ve tekrar deneyin.
     invalidName: Minecraft kullanıcı adları 3 ila 16 karakter arasında olmalıdır.
   expiresRelative: 'Süre dolum tarihi: {time}'
   friends: Arkadaşlar
-  heroEmptyHint: Arkadaşlık isteği göndermek için yukarıya kullanıcı adına göre bir Minecraft oyuncusu ekleyin.
+  heroEmptyHint: Arkadaşlık isteği göndermek için yukarıya kullanıcı adına göre
+    bir Minecraft oyuncusu ekleyin.
   heroEmptyTitle: Arkadaş listeniz boş
   incoming: Gelen istekler
   incomingHint: 1 gelen istek | {count} gelen istek
@@ -2933,7 +3298,8 @@ relative:
   minutesAgo: '{count} dakika önce | {count} dakika önce'
   secondsAgo: '{count} saniye önce | {count} saniye önce'
 resourceError:
-  body: '"{path}" ayrıştırılamadı ({code}). Dosya bozuk, kilitli veya eksik olabilir. Yeniden indirmeyi veya kaldırmayı deneyin.'
+  body: '"{path}" ayrıştırılamadı ({code}). Dosya bozuk, kilitli veya eksik
+    olabilir. Yeniden indirmeyi veya kaldırmayı deneyin.'
   title: '{file} okunamıyor'
 blueprint:
   name: Şema | Şemalar
@@ -2946,8 +3312,10 @@ blueprint:
   import: İçe Aktar
   openFolder: Klasörü aç
   refresh: Yenile
-  empty: Hiç şema bulunamadı. Bir .litematic / .schem / .nbt dosyası içe aktarın veya pazara göz atın.
-  dropHint: İçe aktarmak için şema dosyalarını (.litematic / .schem / .nbt) buraya sürükleyip bırakın.
+  empty: Hiç şema bulunamadı. Bir .litematic / .schem / .nbt dosyası içe aktarın
+    veya pazara göz atın.
+  dropHint: İçe aktarmak için şema dosyalarını (.litematic / .schem / .nbt) buraya
+    sürükleyip bırakın.
   selectHint: Önizlemek için bir şema seçin.
   blocks: '{count} blok'
   materials: Malzemeler
@@ -2964,7 +3332,8 @@ blueprint:
   noDescription: Açıklama belirtilmedi.
   loadMore: Daha fazla yükle
   cmsBrowseOnly: Bu kaynak yalnızca göz atmaya yöneliktir; indirmek için web sitesini açın.
-  mixedSources: Sonuçlar tüm kaynaklardan karışıktır. Bazıları yalnızca göz atmaya yöneliktir — indirmek için web sitelerini açın.
+  mixedSources: Sonuçlar tüm kaynaklardan karışıktır. Bazıları yalnızca göz atmaya
+    yöneliktir — indirmek için web sitelerini açın.
   formats:
     structure: Vanilla Yapısı
   preview:
@@ -2972,7 +3341,8 @@ blueprint:
     loading: Önizleme yükleniyor...
     empty: Bu şemada gösterilecek blok yok.
     hint: '{count} blok · {x}×{y}×{z}'
-    controls: 'WASD: Hareket · Boşluk/Shift: Yukarı/Aşağı · Sürükleme: Bakış · Kaydırma: Yakınlaştırma'
+    controls: 'WASD: Hareket · Boşluk/Shift: Yukarı/Aşağı · Sürükleme: Bakış ·
+      Kaydırma: Yakınlaştırma'
   convert:
     title: Biçimi dönüştür
     hint: Bu şemayı başka bir biçime dönüştürün. Yeni bir dosya oluşturulacak.
@@ -2982,7 +3352,8 @@ blueprint:
     title: Blokları değiştir
     simple: Basit
     precise: Hassas
-    simpleHint: Yalnızca blok kimliğine göre eşleştirin, mevcut blok durumu özelliklerini koruyun.
+    simpleHint: Yalnızca blok kimliğine göre eşleştirin, mevcut blok durumu
+      özelliklerini koruyun.
     preciseHint: Tam blok durumunu (kimlik + özellikler) eşleştirin ve tamamen değiştirin.
     from: Kaynak
     to: Hedef
@@ -2998,7 +3369,9 @@ gamepad:
   disabledState: Devre Dışı
   toggle: Geçiş Yap
   disabledNotify: Oyun kumandası kontrolleri devre dışı bırakıldı.
-  enabledNotify: Oyun kumandası kontrolleri etkinleştirildi! Gezinmek için D-pad/Sol analoğu, seçmek için {btnA}, geri gitmek için {btnB} düğmesini kullanın.
+  enabledNotify: Oyun kumandası kontrolleri etkinleştirildi! Gezinmek için
+    D-pad/Sol analoğu, seçmek için {btnA}, geri gitmek için {btnB} düğmesini
+    kullanın.
   guide:
     confirm: Seç
     navigate: Gezin
@@ -3007,25 +3380,31 @@ gamepad:
     launch: Oyunu başlat
     instanceSettings: Örnek ayarları
   modSuggestTitle: Kontrolcü Modu
-  modSuggestBody: Oyun kumandanızı Minecraft içinde kullanmak için bir kontrolcü modu önerilir. Mod yükleyiciniz için uygun modu yüklemek ister misiniz?
+  modSuggestBody: Oyun kumandanızı Minecraft içinde kullanmak için bir kontrolcü
+    modu önerilir. Mod yükleyiciniz için uygun modu yüklemek ister misiniz?
   modInstall: Modu Yükle
   modSkip: Atla
   modDone: Bitti
-  modInstalled: Kontrolcü modu başarıyla yüklendi! Minecraft'ı bir sonraki başlatışınızda etkin olacaktır.
+  modInstalled: Kontrolcü modu başarıyla yüklendi! Minecraft'ı bir sonraki
+    başlatışınızda etkin olacaktır.
   modInstalledNotify: Oyun içi kontrolcü desteği için {name} yüklendi.
   modNotFound: Minecraft {version} üzerindeki {loader} için uyumlu sürüm bulunamadı.
   modMidnightControlsDesc: Fabric ve Quilt için ekran üstü ipuçlarıyla tam kontrolcü desteği.
   modControllableDesc: Forge ve NeoForge için Xbox ve PlayStation kontrolcü desteği.
   settingSteamTitle: Başlatıcıyı Steam'e Ekle
-  steamAddedNotify: Başlatıcı Steam Kütüphanesine başarıyla eklendi! Görmek için lütfen Steam'i yeniden başlatın.
+  steamAddedNotify: Başlatıcı Steam Kütüphanesine başarıyla eklendi! Görmek için
+    lütfen Steam'i yeniden başlatın.
   steamAlreadyAddedNotify: Başlatıcı zaten Steam Kütüphanenizde var.
   steamDeckTitle: Steam Deck Algılandı
-  steamDeckDesc: Steam Deck üzerinde çalıştığınızı algıladık. Oyun Modunda tam Steam arayüzü ve kontrolcü entegrasyonu için X Minecraft Başlatıcısını Steam Kütüphanenize Steam dışı bir oyun olarak eklemek ister misiniz?
+  steamDeckDesc: Steam Deck üzerinde çalıştığınızı algıladık. Oyun Modunda tam
+    Steam arayüzü ve kontrolcü entegrasyonu için X Minecraft Başlatıcısını Steam
+    Kütüphanenize Steam dışı bir oyun olarak eklemek ister misiniz?
   steamDeckAddBtn: Steam'e Ekle ({btn})
   steamDeckCancelBtn: İptal Et ({btn})
   disconnected: Kontrolcü Bağlantısı Kesildi
   autoEnableLabel: Kontrolleri Otomatik Etkinleştir
-  autoEnableHint: Bir kontrolcü algılandığında oyun kumandası gezintisini otomatik olarak etkinleştir.
+  autoEnableHint: Bir kontrolcü algılandığında oyun kumandası gezintisini otomatik
+    olarak etkinleştir.
   autoOpenKeyboardLabel: Steam Klavyesini Otomatik Aç
   autoOpenKeyboardHint: Metin giriş alanlarına odaklanıldığında Steam Ekran Klavyesini aç.
   focusTooltipsLabel: Odaklanınca İpuçlarını Göster
@@ -3034,7 +3413,8 @@ gamepad:
   disableModPromptHint: Oyun kumandasıyla başlatırken kontrolcü modu yükleme önerisi gösterme.
 bigPicture:
   title: Big Picture Modu
-  description: Steam Big Picture'dan ilham alan, tam ekran koltuk ve oyun kumandası deneyimi.
+  description: Steam Big Picture'dan ilham alan, tam ekran koltuk ve oyun
+    kumandası deneyimi.
   enter: Big Picture modunu aç
   exit: Big Picture'dan Çık
   launchByDefault: Varsayılan olarak Big Picture modunda başlat
@@ -3172,7 +3552,8 @@ bigPicture:
   createInstanceFailed: Örnek oluşturulamadı
   instanceCreatedSuccess: '{title} başarıyla oluşturuldu!'
   removeAccount: Hesabı Kaldır
-  removeAccountConfirm: '"{name}" hesabı bu başlatıcıdan kaldırılsın mı? Daha sonra tekrar giriş yapabilirsiniz.'
+  removeAccountConfirm: '"{name}" hesabı bu başlatıcıdan kaldırılsın mı? Daha
+    sonra tekrar giriş yapabilirsiniz.'
   quickMenuSearchPlaceholder: Eylem veya örnek ara...
   modsEnabledSummary: '{enabled} / {total} etkin'
   modToggleFailed: Mod durumu değiştirilemedi
@@ -3181,7 +3562,8 @@ bigPicture:
   launchWorldFailed: Dünya başlatılamadı
   shaderEngineActive: '{name} etkin'
   shaderEngineRecommended: Iris veya OptiFine önerilir
-  shaderEngineRequiredHint: Gölgelendirici paketlerini etkinleştirmek için bu örneğe Iris, Oculus veya OptiFine yükleyin.
+  shaderEngineRequiredHint: Gölgelendirici paketlerini etkinleştirmek için bu
+    örneğe Iris, Oculus veya OptiFine yükleyin.
   installedCount: '{count} yüklü'
   shaderOffDesc: Harici gölgelendiricileri devre dışı bırak
   blueprintsCount: 'Bu örnekte {count} şema ve plan'
@@ -3221,10 +3603,12 @@ xmclAccount:
   expiresAt: '{date} tarihinde sona eriyor'
   gameAccountsSeparate: Bir oyun hesabını kaldırmak, XMCL giriş yönteminin bağlantısını kesmez.
   guest: Konuk
-  identityConflict: Bu {provider} girişi başka bir XMCL Hesabına ait. Hesaplar asla otomatik olarak birleştirilmez.
+  identityConflict: Bu {provider} girişi başka bir XMCL Hesabına ait. Hesaplar
+    asla otomatik olarak birleştirilmez.
   linkAccountWith: 'Hesabı şununla bağla:'
   mergePreview: Onaylamadan önce taşınacak kaynakları gözden geçirin.
-  mergeNeedsSession: Birleştirmeyi incelemeden önce saklamak istediğiniz XMCL Hesabında oturum açın.
+  mergeNeedsSession: Birleştirmeyi incelemeden önce saklamak istediğiniz XMCL
+    Hesabında oturum açın.
   mergeQueued: Hesap birleştirme işlemi devam ediyor.
   requestFailed: XMCL Hesap hizmeti bu isteği tamamlayamadı. Oyun hesabınız değişmedi.
   reviewMerge: Birleştirmeyi incele
@@ -3253,10 +3637,12 @@ localCollection:
   namePlaceholder: Koleksiyon adı
   addToCollection: Koleksiyona ekle
   empty: Henüz başlatıcı koleksiyonu yok
-  corrupted: Kaydedilen koleksiyonlarınız okunamadı ve sıfırlandı. Veri dosyasının yanında bir yedek tutuldu.
+  corrupted: Kaydedilen koleksiyonlarınız okunamadı ve sıfırlandı. Veri dosyasının
+    yanında bir yedek tutuldu.
   modrinthSection: Modrinth hesabı
   installAll: Tümünü kur
-  incompatibleAlert: '1 proje geçerli örnekle uyumlu değil ve atlandı: | {count} proje geçerli örnekle uyumlu değil ve atlandı:'
+  incompatibleAlert: '1 proje geçerli örnekle uyumlu değil ve atlandı: | {count}
+    proje geçerli örnekle uyumlu değil ve atlandı:'
   projects: Proje yok | {count} proje | {count} proje
   saveCurrentMods: Yüklü modları koleksiyon olarak kaydet
   saveCurrentModsSuccess: '{count} mod "{name}" koleksiyonuna kaydedildi'
@@ -3269,8 +3655,10 @@ localCollection:
   removeEntryConfirm: Koleksiyondan kaldır
   addMods: Mod ekle
   addModsTo: '"{name}" koleksiyonuna mod ekle'
-  addModsHint: Örneğinizden kurulu modları ekleyin veya mod eklemek için Mağaza'daki yer işareti düğmesine tıklayın.
-  addModsDialogDesc: Bu koleksiyona dahil etmek için bu örnekten hangi yüklü modların seçileceğini belirleyin.
+  addModsHint: Örneğinizden kurulu modları ekleyin veya mod eklemek için
+    Mağaza'daki yer işareti düğmesine tıklayın.
+  addModsDialogDesc: Bu koleksiyona dahil etmek için bu örnekten hangi yüklü
+    modların seçileceğini belirleyin.
   addAllCurrent: Mevcut tüm modları ekle
   addedModsSuccess: Koleksiyona {count} mod eklendi
   searchMods: Mod ara...
@@ -3281,8 +3669,10 @@ localCollection:
   noMatchingMods: Aramanızla eşleşen mod yok
   addSelectedMods: '{count} mod ekle'
 instanceRepair:
-  disabledDependency: 'Olası bir bağımlılık yüklü ancak devre dışı: {file}. Modlar bölümünde etkinleştirmeden önce sürümünü kontrol edin.'
-  heapOomAdvice: 'Bu rapor Java yığın belleği yetersizliğini (OOM) gösteriyor. Tekrarlarsa yığını artırmadan önce bellek ayarlarını gözden geçirin.'
+  disabledDependency: 'Olası bir bağımlılık yüklü ancak devre dışı: {file}. Modlar
+    bölümünde etkinleştirmeden önce sürümünü kontrol edin.'
+  heapOomAdvice: 'Bu rapor Java yığın belleği yetersizliğini (OOM) gösteriyor.
+    Tekrarlarsa yığını artırmadan önce bellek ayarlarını gözden geçirin.'
   title: 'Otomatik Paket Onarımı'
   statusScanning: 'Taranıyor...'
   statusRepairing: 'Onarılıyor...'
@@ -3319,7 +3709,8 @@ instanceRepair:
   crashHealthy: 'Son zamanlarda çökme sorunu algılanmadı'
   crashIssuesFound: 'Son raporda {count} çökme nedeni belirlendi'
   deepReinstallTitle: 'Çekirdek ve Mod Yükleyiciyi Yeniden Kur'
-  deepReinstallDesc: 'Sürüm profilini, mod yükleyiciyi zorla yeniden kur ve tüm çekirdek oyun dosyalarını doğrula'
+  deepReinstallDesc: 'Sürüm profilini, mod yükleyiciyi zorla yeniden kur ve tüm
+    çekirdek oyun dosyalarını doğrula'
   rescan: 'Yeniden tara'
   fixSingle: 'Onar'
   copyReport: 'Raporu Kopyala'
@@ -3331,7 +3722,8 @@ instanceRepair:
   logMemoryBoosted: 'Örnek RAM sınırı {memory} MB olarak artırıldı'
   repairNow: 'Seçilenleri Onar ({count})'
   forceRepair: 'Paketi Zorla Onar'
-  bannerSuccess: 'Otomatik onarım tamamlandı ({count} öğe geri yüklendi). Paketiniz başlatılmaya hazır!'
+  bannerSuccess: 'Otomatik onarım tamamlandı ({count} öğe geri yüklendi).
+    Paketiniz başlatılmaya hazır!'
   bannerPartial: 'Onarım tamamlandı ancak {remaining} sorun hâlâ dikkat gerektiriyor.'
   repairSuccessNotify: '"{name}" paketi başarıyla onarıldı ve doğrulandı.'
   repairPartialNotify: 'Onarım {remaining} kalan sorunla tamamlandı.'
@@ -3340,20 +3732,27 @@ shareProfile:
   actionTooltip: 'Mod Paketi Bağlantısını Paylaş'
   title: 'Mod Paketi Profilini Paylaş'
   loginRequiredTitle: 'Mod paketinizi paylaşmak için giriş yapın'
-  loginRequiredDescription: 'Arkadaşlarınız için paylaşılabilir bir mod paketi bağlantısı oluşturmak ve güncellemek üzere XMCL hesabınızla giriş yapın.'
+  loginRequiredDescription: 'Arkadaşlarınız için paylaşılabilir bir mod paketi
+    bağlantısı oluşturmak ve güncellemek üzere XMCL hesabınızla giriş yapın.'
   scanningMods: 'Bu profildeki modlar taranıyor...'
   whatWillBeUploadedTitle: 'Neler yüklenir'
   uploadDestinationNotice: 'Hafif bir düz metin JSON profili XMCL bulutunda ({host}) saklanacaktır.'
-  uploadIncludes: 'İçerir: profil adı, Minecraft {mc} / mod yükleyici sürümleri ve {count} indirilebilir Modrinth / CurseForge mod referansı.'
-  uploadExcludes: 'Hariçtir: kayıtlı dünyalar, yapılandırma dosyaları, kaynak paketleri ve yalnızca yerel modlar.'
-  publicReadNotice: 'Bağlantıya sahip olan herkes giriş yapmadan içe aktarabilir ve güncellemeleri eşitleyebilir.'
+  uploadIncludes: 'İçerir: profil adı, Minecraft {mc} / mod yükleyici sürümleri ve
+    {count} indirilebilir Modrinth / CurseForge mod referansı.'
+  uploadExcludes: 'Hariçtir: kayıtlı dünyalar, yapılandırma dosyaları, kaynak
+    paketleri ve yalnızca yerel modlar.'
+  publicReadNotice: 'Bağlantıya sahip olan herkes giriş yapmadan içe aktarabilir
+    ve güncellemeleri eşitleyebilir.'
   includedModsCount: '{count} indirilebilir mod'
-  skippedModsNotice: '{count} yalnızca yerel mod Modrinth/CurseForge üzerinden indirilemiyor ve atlanacak'
+  skippedModsNotice: '{count} yalnızca yerel mod Modrinth/CurseForge üzerinden
+    indirilemiyor ve atlanacak'
   linkReadyTitle: 'Paylaşılabilir bağlantı hazır'
   revisionLabel: 'Sürüm #{revision}'
   copyLink: 'Bağlantıyı Kopyala'
   copied: 'Kopyalandı'
-  friendPasteHint: 'Bu bağlantıyı arkadaşınıza gönderin — kopyalayıp XMCL penceresine geçtiğinde (veya XMCL içine yapıştırdığında) içe aktarma penceresi otomatik açılır ve güncel kalır.'
+  friendPasteHint: 'Bu bağlantıyı arkadaşınıza gönderin — kopyalayıp XMCL
+    penceresine geçtiğinde (veya XMCL içine yapıştırdığında) içe aktarma
+    penceresi otomatik açılır ve güncel kalır.'
   createLink: 'Paylaşım Bağlantısı Oluştur'
   updateLink: 'Bağlantıyı Güncelle'
   stopSharing: 'Paylaşımı Durdur'
@@ -3364,12 +3763,14 @@ shareProfile:
   upstreamUpdateAvailable: 'Paylaşılan profil güncellemesi mevcut (Sürüm #{revision})'
   upstreamUpdateHint: 'Mod değişikliklerini incelemek ve bu profili eşitlemek için tıklayın.'
   upstreamUpToDate: 'Paylaşılan profille güncel (Sürüm #{revision})'
-  upstreamUpToDateHint: 'Güncellemeleri denetlemek veya paylaşılan bağlantıdan yeniden eşitlemek için tıklayın.'
+  upstreamUpToDateHint: 'Güncellemeleri denetlemek veya paylaşılan bağlantıdan
+    yeniden eşitlemek için tıklayın.'
   manageMyShares: 'Paylaştığım Profiller'
   togetherTabTitle: 'Paylaşılan Profiller'
   togetherTabDescription: 'Arkadaşlarınızla paylaştığınız mod paketi profil bağlantılarını yönetin.'
   noSharedLinksTitle: 'Henüz paylaşılan profil yok'
-  noSharedLinksHint: 'Paylaşılabilir bir bağlantı oluşturmak için herhangi bir profilin sağ üst köşesindeki Paylaş düğmesini kullanın.'
+  noSharedLinksHint: 'Paylaşılabilir bir bağlantı oluşturmak için herhangi bir
+    profilin sağ üst köşesindeki Paylaş düğmesini kullanın.'
   updatedAtLabel: 'Güncellendi: {time}'
   linkedInstanceLabel: 'Bağlı örnek: {name}'
   overwriteWithCurrent: '"{name}" ile güncelle'
@@ -3378,12 +3779,14 @@ dedicatedServer:
   remoteModsCount: "{count} CDN modu"
   bundleSize: "Hafif paket {size}"
   syncModpack: "Mod paketini dağıt"
-  syncDone: "Eşitlendi: {remote} CDN modu (sunucu indirir) · {bundled} paketli dosya ({size})."
+  syncDone: "Eşitlendi: {remote} CDN modu (sunucu indirir) · {bundled} paketli
+    dosya ({size})."
   syncError: "Mod paketi özel sunucuya dağıtılamadı."
   tabTitle: "Özel Sunucular"
   title: "Özel Sunucular"
   previewBadge: "Önizleme"
-  description: "Grubun oynarken özel bir bulut VM başlat, durdurduğunda dünyayı yedekle ve saatlik ücretlendirmeyi duraklat."
+  description: "Grubun oynarken özel bir bulut VM başlat, durdurduğunda dünyayı
+    yedekle ve saatlik ücretlendirmeyi duraklat."
   availableOffers: "Mevcut özel planlar"
   perMonth: "/ ay"
   perHourShort: "/sa"
@@ -3391,7 +3794,10 @@ dedicatedServer:
   weeklyValuePitch: "Haftada {hours} sa oyna — ayda sadece ~{price}"
   valuePropEyebrow: "Oynadığın Kadar Öde"
   valuePropTitle: "Yalnızca gerçekten oynadığın saatler için öde"
-  valuePropDescription: "Kimse çevrimiçi değilken bile 7/24 ücret alan geleneksel aylık sunucu sağlayıcılarının aksine, düşük aylık taban ücret dünyanı güvenle saklar ve saatlik ücret yalnızca oynarken işler — haftada birkaç saat için çok daha ekonomik."
+  valuePropDescription: "Kimse çevrimiçi değilken bile 7/24 ücret alan geleneksel
+    aylık sunucu sağlayıcılarının aksine, düşük aylık taban ücret dünyanı
+    güvenle saklar ve saatlik ücret yalnızca oynarken işler — haftada birkaç
+    saat için çok daha ekonomik."
   valuePropStart: "İstediğinde başlat"
   valuePropPause: "Otomatik duraklat ve ücreti durdur"
   valuePropWorld: "Dünya güvenle saklanır"
@@ -3401,7 +3807,8 @@ dedicatedServer:
   tierPitchVillage: "Ağır mod paketleri ve kalabalık gruplar için geniş kapasite"
   tierRecommendedBadge: "En popüler"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
+    one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3424,7 +3831,8 @@ dedicatedServer:
   loadError: "Özel sunucular yüklenemedi."
   createError: "Özel sunucu oluşturulamadı."
   startError: "Özel sunucu başlatılamadı."
-  startRateLimited: "Çok fazla sunucu başlatma denemesi. Lütfen birkaç dakika bekleyip tekrar deneyin."
+  startRateLimited: "Çok fazla sunucu başlatma denemesi. Lütfen birkaç dakika
+    bekleyip tekrar deneyin."
   stopError: "Özel sunucu durdurulamadı."
   stage:
     idle: "Duraklatıldı"
@@ -3442,12 +3850,14 @@ dedicatedServer:
     creating: "Seçilen bölgede özel bir bulut VM tahsis ediliyor…"
     bootstrapping: "Güvenli çalışma ortamı ve sunucu aracısı kurulup doğrulanıyor…"
     enrolled: "Sunucu dosyaları yükleniyor ve son dünya yedeği geri yükleniyor…"
-    ready: "Özel sunucun çevrimiçi. Minecraft’ta katılmak için aşağıdaki adresi kopyala."
+    ready: "Özel sunucun çevrimiçi. Minecraft’ta katılmak için aşağıdaki adresi
+      kopyala."
     stopping: "Minecraft güvenli biçimde kapatılıyor ve doğrulanmış yedek yükleniyor…"
     saved: "Dünya yedeği doğrulandı. Bulut VM serbest bırakılıyor…"
     releasing: "VM serbest bırakma onaylanıyor ve çalışma süresi hesaplanıyor…"
     released: "Dünya bulutta güvenle saklanıyor. Saatlik ücretlendirme duraklatıldı."
-    failed: "Başlatma tamamlanamadı. Hazır olmadan önce ayrılan tutar otomatik iade edilir."
+    failed: "Başlatma tamamlanamadı. Hazır olmadan önce ayrılan tutar otomatik iade
+      edilir."
   regionLabel: "Sunucu bölgesi"
   nearestBadge: "En yakın"
   autoSelectedNearest: "En yakın bölge otomatik seçildi"
@@ -3480,12 +3890,14 @@ dedicatedServer:
   subdomainInvalid: "Alt alan adı küçük harf, rakam veya tire içeren 3–32 karakter olmalıdır."
   subdomainUpdateError: "Sunucu alan adı güncellenemedi."
   connectionAddressLabel: "Sunucu adresi / IP"
-  addressPendingHint: "Henüz özel alan adı ayarlanmadı — başlatıldığında bir IP görünür veya şimdi sabit bir alan adı belirle."
+  addressPendingHint: "Henüz özel alan adı ayarlanmadı — başlatıldığında bir IP
+    görünür veya şimdi sabit bir alan adı belirle."
   directIpShort: "Doğrudan IP:"
   signInTitle: "XMCL Together’a giriş yap"
   goToTogether: "Together’a git"
   deployInstanceTitle: "Bu örneği XMCL Together üzerinde dağıt"
-  deployInstanceDescription: "Özel bir bulut sunucusu oluşturmak ve bu örneğin mod paketini doğrudan dağıtmak için bir plan seçin."
+  deployInstanceDescription: "Özel bir bulut sunucusu oluşturmak ve bu örneğin mod
+    paketini doğrudan dağıtmak için bir plan seçin."
   linkExistingServer: "Veya atanmamış mevcut bir sunucuyu bağlayın:"
   linkExistingServerAction: "Sunucuyu bağla"
   unbindInstance: "Örnekten bağlantıyı kaldır"
@@ -3507,11 +3919,13 @@ dedicatedServer:
   inspectLogs: "Günlükleri incele"
   settings: "Ayarlar"
   settingsTitle: "Sunucu ayarları"
-  settingsNextStartHint: "Oynanış özelliklerindeki değişiklikler sunucu bir sonraki başlatıldığında uygulanır."
+  settingsNextStartHint: "Oynanış özelliklerindeki değişiklikler sunucu bir
+    sonraki başlatıldığında uygulanır."
   settingsSave: "Ayarları kaydet"
   settingsSaveError: "Sunucu ayarları kaydedilemedi."
   idleAutoStopLabel: "Boşta otomatik durdurma (dakika)"
-  idleAutoStopHint: "Kimse yokken sunucuyu otomatik durdurur ve dünyayı kaydeder. Kapatmak için 0 girin."
+  idleAutoStopHint: "Kimse yokken sunucuyu otomatik durdurur ve dünyayı kaydeder.
+    Kapatmak için 0 girin."
   idleAutoStopOff: "Kapalı"
   idleAutoStopPreset: "{minutes} dk"
   motdLabel: "MOTD"
@@ -3535,15 +3949,18 @@ dedicatedServer:
     spectator: "İzleyici"
   downloadWorld: "Dünyayı indir"
   downloadWorldError: "Dünya indirme bağlantısı oluşturulamadı."
-  downloadWorldRateLimited: "Çok fazla dünya indirme isteği. Lütfen birkaç dakika bekleyip tekrar deneyin."
+  downloadWorldRateLimited: "Çok fazla dünya indirme isteği. Lütfen birkaç dakika
+    bekleyip tekrar deneyin."
   resetWorld: "Dünyayı sıfırla"
   resetWorldConfirmTitle: "Sunucu dünyası sıfırlansın mı?"
-  resetWorldConfirmBody: "Bu işlem \"{name}\" için arşivlenmiş dünya yedeğini siler. Bir sonraki başlatmada yeni bir dünya oluşturulur."
+  resetWorldConfirmBody: "Bu işlem \"{name}\" için arşivlenmiş dünya yedeğini
+    siler. Bir sonraki başlatmada yeni bir dünya oluşturulur."
   resetWorldConfirmAction: "Dünyayı sıfırla"
   resetWorldError: "Sunucu dünyası sıfırlanamadı."
   cancelServer: "Sunucuyu iptal et"
   cancelServerConfirmTitle: "Bu sunucu iptal edilsin mi?"
-  cancelServerConfirmBody: "Bu işlem \"{name}\" sunucusunu kalıcı olarak iptal eder ve yinelenen temel ücretlendirmeyi durdurur."
+  cancelServerConfirmBody: "Bu işlem \"{name}\" sunucusunu kalıcı olarak iptal
+    eder ve yinelenen temel ücretlendirmeyi durdurur."
   cancelServerConfirmAction: "Sunucuyu iptal et"
   cancelServerError: "Sunucu iptal edilemedi."
   skippedClientMods: "Yalnızca istemci tarafı {count} mod otomatik olarak hariç tutuldu: {mods}"
@@ -3592,12 +4009,15 @@ dedicatedServer:
   localInstanceLabel: "Yerel örnek"
   notDeployedYet: "Henüz dağıtılmadı"
   localModsCount: "{count} etkin mod"
-  deployBeforeStartHint: "Bulut modlarının istemcinizle eşleşmesi için başlatmadan önce bu örneğin mod paketini dağıtın."
-  runtimeMismatchHint: "Bulut çalışma ortamı ({cloud}) yerel örnekten ({local}) farklı. Eşitlemek için yeniden dağıtın."
+  deployBeforeStartHint: "Bulut modlarının istemcinizle eşleşmesi için başlatmadan
+    önce bu örneğin mod paketini dağıtın."
+  runtimeMismatchHint: "Bulut çalışma ortamı ({cloud}) yerel örnekten ({local})
+    farklı. Eşitlemek için yeniden dağıtın."
   syncStopFirstHint: "Mod paketi değişikliklerini yeniden dağıtmadan önce sunucuyu durdurun."
   worldArchiveTitle: "Bulut Dünya Arşivi"
   settingsSaved: "Sunucu ayarları kaydedildi."
-  valuePropAiTroubleshooting: "Ayda {count} ücretsiz YZ sorun giderme · sorun başına sınırsız tur · fazlası bakiyeden düşülür"
+  valuePropAiTroubleshooting: "Ayda {count} ücretsiz YZ sorun giderme · sorun
+    başına sınırsız tur · fazlası bakiyeden düşülür"
   quickDiagLabel: "Hızlı YZ Tanılama:"
   quickDiagStartFailed: "Başlamıyor"
   quickDiagCrash: "Sunucu Çöktü"
@@ -3606,7 +4026,8 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
+    created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -3614,7 +4035,8 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit
+    so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -3628,14 +4050,19 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in
+    runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
+    generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in
+    {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world
+    straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
+    setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -3664,7 +4091,8 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to
+    archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -3682,9 +4110,12 @@ versionCompatibility:
   includeDisabled: "Devre dışı öğeleri dahil et"
   loaderAvailable: "{loader} {version}, {minecraft} sürümünü destekliyor"
   loaderUnavailable: "{loader} henüz {minecraft} için mevcut değil"
-  packCaveat: "Uyumluluk Modrinth / CurseForge üzerinde belirtilen oyun sürümlerine dayanır. Küçük sürüm etiketi olmayan bazı kaynak paketleri veya gölgelendiriciler yine de çalışabilir."
+  packCaveat: "Uyumluluk Modrinth / CurseForge üzerinde belirtilen oyun
+    sürümlerine dayanır. Küçük sürüm etiketi olmayan bazı kaynak paketleri veya
+    gölgelendiriciler yine de çalışabilir."
   empty: "Bu filtreyle eşleşen öğe yok."
-  hint: "Bir hedef Minecraft sürümü seçin ve uyumluluğu görmek için Kontrol Et'e tıklayın."
+  hint: "Bir hedef Minecraft sürümü seçin ve uyumluluğu görmek için Kontrol Et'e
+    tıklayın."
   applyVersion: "Sürüm Ayarlarına Uygula"
   status:
     all: "Tümü"

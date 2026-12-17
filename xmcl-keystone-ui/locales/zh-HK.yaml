@@ -149,7 +149,8 @@ askAICrash:
   setupAgent: 設定 AI 助手
 authProfileAddedNotification: 已新增第三方驗證 {name}
 bedrock:
-  description: Minecraft 基岩版（Bedrock Edition）係經由 Microsoft Store 安裝同啟動。你嘅 Microsoft 帳戶需要擁有基岩版授權。
+  description: Minecraft 基岩版（Bedrock Edition）係經由 Microsoft Store 安裝同啟動。你嘅
+    Microsoft 帳戶需要擁有基岩版授權。
   install: 從 Microsoft Store 取得
   installFailed: 無法開啟 Microsoft Store
   installed: 已安裝：{version}
@@ -421,7 +422,8 @@ diagnosis:
     name: '{version} 遊戲資源目錄損壞。'
   corruptedLibraries:
     message: 啟動器將重新下載函式庫
-    name: 'Libraries 檔案唔完整: {name} | Libraries 檔案唔完整: {name} | {count} 個 Libraries 檔案唔完整 | {count} 個 Libraries 檔案唔完整'
+    name: 'Libraries 檔案唔完整: {name} | Libraries 檔案唔完整: {name} | {count} 個 Libraries
+      檔案唔完整 | {count} 個 Libraries 檔案唔完整'
   corruptedVersionJar:
     message: 按一下以下載此版本
     name: Minecraft {version} 遊戲 Jar 檔案唔完整。
@@ -437,7 +439,8 @@ diagnosis:
     name: 冇找到合適嘅 Java
   missingLibraries:
     message: 啟動器將自動下載並安裝 Libraries 檔案
-    name: 缺少 {name} Library | 缺少 {name} Library | 缺少 {count} 個 Libraries 檔案 | 缺少 {count} 個 Libraries 檔案
+    name: 缺少 {name} Library | 缺少 {name} Library | 缺少 {count} 個 Libraries 檔案 | 缺少
+      {count} 個 Libraries 檔案
   missingVersion:
     message: 按一下以下載此版本
     name: 未安裝 {version}
@@ -889,10 +892,12 @@ launchBlocked:
     description: 一些未知錯誤導致啟動失敗。
     title: 無法啟動
   launchInvalidJavaPath:
-    description: 目前 Java 路徑可能無效，請檢查 Java 可執行檔案是否存在 <span class="highlight"> {javaPath} </span>
+    description: 目前 Java 路徑可能無效，請檢查 Java 可執行檔案是否存在 <span class="highlight">
+      {javaPath} </span>
     title: Java 路徑無效
   launchJavaNoPermission:
-    description: 冇許可權執行 <span class="highlight"> {javaPath} </span>，請嘗試給啟動器更高許可權，給 Java 檔案增加可執行許可權，或者更換 Java。
+    description: 冇許可權執行 <span class="highlight"> {javaPath} </span>，請嘗試給啟動器更高許可權，給
+      Java 檔案增加可執行許可權，或者更換 Java。
     title: 無許可權使用 Java
   launchNoProperJava:
     description: 找唔到合適嘅 Java 來啟動遊戲。({javaPath} 可能無效？)
@@ -911,7 +916,8 @@ launchBlocked:
     noGraphicalSession: XMCL 当前不在圖形桌面会話中运行。请从桌面会話啟動 XMCL 后再啟動 Minecraft。
     sandboxDenied: 應用沙箱無法存取 X11。请在 Flatpak 權限中允許 XMCL 存取 X11 socket，然后重啟 XMCL。
     title: X11 顯示不可用
-    xwaylandMissing: 当前 Wayland 会話中的 Minecraft 需要 XWayland。请安装 Linux 發行版提供的 XWayland 軟件包，然后登出併重新登入。
+    xwaylandMissing: 当前 Wayland 会話中的 Minecraft 需要 XWayland。请安装 Linux 發行版提供的 XWayland
+      軟件包，然后登出併重新登入。
     xwaylandNotRunning: 已安装 XWayland，但当前沒有运行 X11 顯示服务。请在合成器設定中啟用 XWayland，然后登出併重新登入。
 launchFailed:
   crash: 遊戲崩潰咗！
@@ -989,7 +995,8 @@ loginError:
   loginXboxAgeRestricted: 由於年齡問題，無法登錄Xbox。請確保為你嘅Microsoft帳戶設定年齡，並且年齡高於18歲。
   loginXboxBadXsts: Microsoft 傳回咗一個唔包含預期使用者宣告嘅 XSTS 回應。這通常是暫時性的 —— 請在幾分鐘後重試。
   loginXboxBanned: 此 Microsoft / Xbox 帳戶已被微軟停用或封鎖，無法登入 Minecraft。請聯絡 Microsoft / Xbox 支援。
-  loginXboxChildAccount: 你嘅 Microsoft 帳戶係兒童帳戶，必須先加入 Microsoft 家庭群組先可以登入 Xbox / Minecraft。請喺瀏覽器中開啟 {url} 嚟解決此問題，然後重試。
+  loginXboxChildAccount: 你嘅 Microsoft 帳戶係兒童帳戶，必須先加入 Microsoft 家庭群組先可以登入 Xbox /
+    Minecraft。請喺瀏覽器中開啟 {url} 嚟解決此問題，然後重試。
   loginXboxFailed: 請求 Xbox Token失敗，請確保你嘅微軟帳戶已經綁定咗一個 Xbox 帳戶！
   loginXboxFailedWithCode: 無法透過 Microsoft 憑證登入 Xbox（XErr {code}）。請搜尋該代碼以尋求協助，或者稍後重試。
   loginXboxNoXboxProfile: 此 Microsoft 帳戶尚未建立 Xbox 個人檔案。請喺瀏覽器中開啟 {url} 嚟建立一個，然後重試。
@@ -1256,7 +1263,9 @@ modpack:
   deselectAllFiles: 取消全選檔案
   bindProject: 绑定專案
   bindProjectHint: 選擇当前 Modrinth 帳號有權管理的整合包專案。
-  bindProjectTypeImmutableHint: Modrinth 会在專案的第一個版本上傳后確定專案类型，之后無法修改。還沒有任何版本的草稿專案仍可在此绑定，但已發布为 mod/資源包等类型的專案無法轉換为整合包，请使用“建立新專案”来發布。
+  bindProjectTypeImmutableHint: Modrinth
+    会在專案的第一個版本上傳后確定專案类型，之后無法修改。還沒有任何版本的草稿專案仍可在此绑定，但已發布为
+    mod/資源包等类型的專案無法轉換为整合包，请使用“建立新專案”来發布。
   bindProjectNoProjects: 未找到你的 Modrinth 帳號下的任何專案。
   unbindProject: 解除绑定
   unbindProjectConfirmTitle: 解除绑定 Modrinth 專案？
@@ -2518,8 +2527,32 @@ setting:
   appImageSelfMode: XMCL 自行管理（我擁有此 AppImage）
   appImageAutoDownload: 自動下載更新
   appImageAutoInstall: 結束時安裝已下載的更新
-  appImageExternalUpdateHint: 如果是透過應用程式管理員安裝，請在那裡更新並保持外部模式。否則請在現有路徑自行替換 AppImage。XMCL 在外部模式下不會下載或安裝更新，亦不會更改應用程式管理員記錄或桌面捷徑。
-  appImageSelfUpdateHint: 只在您自行管理 AppImage，而非由應用程式管理員管理時，選擇自行管理。內建更新需要絕對 AppImage 路徑，且檔案名稱不能包含版本號（例如 xmcl.AppImage）。如果名稱包含如 0.73.0 的版本號，請退出 XMCL，自行重新命名檔案，將自己的桌面捷徑更新為該固定路徑，然後再次啟動。在此之前仍須手動更新。XMCL 不會為您重新命名檔案。變更模式後，請再次檢查更新。
+  appImageExternalUpdateHint: 如果是透過應用程式管理員安裝，請在那裡更新並保持外部模式。否則請在現有路徑自行替換
+    AppImage。XMCL 在外部模式下不會下載或安裝更新，亦不會更改應用程式管理員記錄或桌面捷徑。
+  appImageSelfUpdateHint: 只在您自行管理 AppImage，而非由應用程式管理員管理時，選擇自行管理。內建更新需要絕對 AppImage
+    路徑，且檔案名稱不能包含版本號（例如 xmcl.AppImage）。如果名稱包含如 0.73.0 的版本號，請退出
+    XMCL，自行重新命名檔案，將自己的桌面捷徑更新為該固定路徑，然後再次啟動。在此之前仍須手動更新。XMCL
+    不會為您重新命名檔案。變更模式後，請再次檢查更新。
+  themeExportZip: 匯出 .zip
+  communityThemes:
+    title: 社群主題
+    description: 瀏覽、下載並套用由 XMCL 社群製作的主題。
+    browse: 瀏覽主題
+    submit: 提交主題
+    exportZip: 匯出 .zip
+    searchPlaceholder: 依名稱、作者或標籤搜尋主題…
+    allTags: 全部
+    loading: 正在載入社群主題…
+    empty: 目前沒有可用的社群主題。
+    noMatch: 沒有符合篩選條件的主題。
+    downloads: "{count} 次下載"
+    install: 安裝並套用
+    reapply: 重新套用
+    loadFailed: 載入社群主題失敗。
+    installFailed: 安裝主題失敗。
+    sortNewest: 最新
+    sortOldest: 最舊
+    sortDownloads: 下載最多
 settingLabel:
   global: 全域設定
   globalHint: 此設定已使用全域設定
@@ -3111,7 +3144,8 @@ gamepad:
   steamAddedNotify: 啟動器已成功新增至 Steam 收藏庫！請重新啟動 Steam 嚟套用變更。
   steamAlreadyAddedNotify: 啟動器已經喺你嘅 Steam 收藏庫中。
   steamDeckTitle: 偵測到 Steam Deck
-  steamDeckDesc: 偵測到你正在使用 Steam Deck。你想將 XMCL 新增至 Steam 收藏庫作為非 Steam 遊戲，以便在遊戲模式中使用完整的 Steam 介面同手掣整合功能嗎？
+  steamDeckDesc: 偵測到你正在使用 Steam Deck。你想將 XMCL 新增至 Steam 收藏庫作為非 Steam
+    遊戲，以便在遊戲模式中使用完整的 Steam 介面同手掣整合功能嗎？
   steamDeckAddBtn: 新增至 Steam ({btn})
   steamDeckCancelBtn: 取消 ({btn})
   disconnected: 手掣已中斷連線
@@ -3419,7 +3453,8 @@ shareProfile:
   scanningMods: '正在掃描目前實例的模組...'
   whatWillBeUploadedTitle: '上載內容說明'
   uploadDestinationNotice: '系統會將一份輕量純文字 JSON 設定上載至 XMCL 雲端（{host}）。'
-  uploadIncludes: '包含：實例名稱、Minecraft {mc} / 模組載入器版本，以及 {count} 個可從 Modrinth / CurseForge 下載的模組參照。'
+  uploadIncludes: '包含：實例名稱、Minecraft {mc} / 模組載入器版本，以及 {count} 個可從 Modrinth /
+    CurseForge 下載的模組參照。'
   uploadExcludes: '不包含：存檔、設定檔（config）、資源包及僅存於本機的模組檔案。'
   publicReadNotice: '任何擁有此連結的人均可直接匯入並同步更新（無須登入）。'
   includedModsCount: '{count} 個可下載模組'
@@ -3480,7 +3515,8 @@ dedicatedServer:
   weeklyValuePitch: "每週玩 {hours} 小時，每月僅需約 {price}"
   valuePropEyebrow: "按遊玩時間付費"
   valuePropTitle: "只為你真正遊玩的時間付費"
-  valuePropDescription: "不同於一般按月計費的伺服器供應商（無論玩唔玩都按 24/7 全天候收費），低廉月費只用於安全保存世界存檔，開機聯機先按小時計費——每星期玩幾個鐘，每月計落抵好多。"
+  valuePropDescription: "不同於一般按月計費的伺服器供應商（無論玩唔玩都按 24/7
+    全天候收費），低廉月費只用於安全保存世界存檔，開機聯機先按小時計費——每星期玩幾個鐘，每月計落抵好多。"
   valuePropStart: "隨時開機聯機"
   valuePropPause: "無人自動暫停停錶"
   valuePropWorld: "世界存檔安全保留"
