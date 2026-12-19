@@ -129,6 +129,41 @@ describe('Together room', () => {
     expect(callbacks.initiate).toHaveBeenCalledWith('other')
   })
 
+  it.each(['flapping', 'quit'] as const)('bounds automatic admissions during %s', async (scenario) => {
+    vi.useFakeTimers()
+    vi.stubGlobal('WebSocket', FakeWebSocket)
+    const joinRoom = vi.fn(async () => admission)
+    const callbacks = createCallbacks()
+    const room = new TogetherRoom(admission, profile, {
+      createRoom: vi.fn(),
+      joinRoom,
+      closeRoom: vi.fn(),
+      getIceServerCredential: vi.fn(),
+    }, callbacks, { emit: vi.fn() })
+    const connected = room.connect()
+    FakeWebSocket.instances[0].open()
+    await connected
+    if (scenario === 'quit') {
+      joinRoom.mockRejectedValue(new Error('unavailable'))
+      FakeWebSocket.instances[0].close(1006)
+      await vi.advanceTimersByTimeAsync(0)
+      await room.quit()
+      await vi.advanceTimersByTimeAsync(1000)
+      expect(joinRoom).toHaveBeenCalledOnce()
+      return
+    }
+    for (let index = 0; index < 6; index++) {
+      FakeWebSocket.instances[index].close(1006)
+      await vi.advanceTimersByTimeAsync(0)
+      FakeWebSocket.instances[index + 1].open()
+      await vi.advanceTimersByTimeAsync(0)
+    }
+    FakeWebSocket.instances[6].close(1006)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(joinRoom).toHaveBeenCalledTimes(6)
+    expect(callbacks.onReset).toHaveBeenCalledOnce()
+  })
+
   it('preserves peers when the signaling socket is restored', async () => {
     vi.stubGlobal('WebSocket', FakeWebSocket)
     const masterAdmission = { ...admission, role: 'master' as const }
