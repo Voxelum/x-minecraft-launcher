@@ -393,6 +393,16 @@ describe('JavaService discovery', () => {
     )
   })
 
+  it('returns profile JVM settings when revalidating an instance-pinned Java', async () => {
+    const java = { path: '/jdk/bin/java', version: '21', majorVersion: 21 }
+    const profile = { vmOptions: ['-Dprofile=1'], vmOptionsMergeMode: 'merge' as const }
+    service.state.javaUpdate({ ...java, valid: true, ...profile })
+    vi.mocked(validateJavaPath).mockResolvedValue(JavaValidation.Okay)
+    vi.mocked(resolveJava).mockResolvedValueOnce(java)
+
+    await expect(service.resolveJava(java.path)).resolves.toMatchObject({ ...java, ...profile })
+  })
+
   it('uses the installed runtime build for the displayed managed Java version', async () => {
     const javaPath = 'C:\\xmcl\\jre\\eclipse_temurin_jre17.0.21+2\\jdk-17.0.21+2-jre\\bin\\java.exe'
     vi.mocked(validateJavaPath).mockResolvedValue(JavaValidation.Okay)
@@ -798,5 +808,23 @@ describe('JavaService.setJavaSettings', () => {
 
     expect(state.all[0].prependCommand).toBe('')
     expect(state.all[0].vmOptions).toEqual([])
+  })
+
+  it('persists the JVM options merge mode of a Java profile', async () => {
+    const state = new JavaState()
+    state.all = [{
+      path: '/java/bin/java', version: '17.0.2', majorVersion: 17, valid: true,
+      vmOptions: ['-Xmx4G'],
+    }]
+    const app = { appDataPath: '/settings', registry: { get: vi.fn().mockResolvedValue(undefined) }, registryDisposer: vi.fn() }
+    const service = new JavaService(app as never, { registerStatic: () => state } as never, (() => '/jre') as never)
+
+    await service.setJavaSettings('/java/bin/java', undefined, undefined, 'merge')
+
+    expect(state.all[0].vmOptionsMergeMode).toBe('merge')
+
+    await service.setJavaSettings('/java/bin/java', undefined, undefined, 'only')
+
+    expect(state.all[0].vmOptionsMergeMode).toBe('only')
   })
 })

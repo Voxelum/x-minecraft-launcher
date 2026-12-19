@@ -177,6 +177,14 @@ describe('settings instance subscription lifetime (#1834)', () => {
         await settle()
         showSettings.value = false
         await settle()
+        main.instanceEdit({ path: '/instance', vmOptions: ['-Dexample=hello world'] })
+        await settle()
+        expect(editor.vmOptionsMergeMode.value).toBe('onlyLocal')
+        editor.vmOptionsMergeMode.value = 'mergeGlobalAndLocal'
+        await vi.advanceTimersByTimeAsync(2000)
+        await settle()
+        expect(main.instances[0].vmOptions).toEqual(['-Dexample=hello world'])
+        expect(rootInstances.instances.value[0].vmOptionsMergeMode).toBe('mergeGlobalAndLocal')
         editor.javaPath.value = '/java/new'
         await vi.advanceTimersByTimeAsync(2000)
         await settle()

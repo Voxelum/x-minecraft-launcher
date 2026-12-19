@@ -82,7 +82,7 @@
       <v-divider class="my-4" />
 
       <!-- Global Default JVM Options & Prepend Command -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
         <div>
           <div class="font-weight-medium mb-2">
             <v-icon start size="small">settings_applications</v-icon>
@@ -227,8 +227,25 @@
                     variant="outlined"
                     density="compact"
                     hide-details
-                    :placeholder="vmOptions || t('instance.vmOptionsHint')"
+                    :placeholder="getJavaVmOptionsMergeMode(item) === 'merge' && vmOptions ? vmOptions : t('instance.vmOptionsHint')"
                     @update:model-value="(value) => onVmOptionsChange(item, value)"
+                  />
+                </div>
+                <div>
+                  <div class="font-weight-medium mb-2">
+                    <v-icon start size="small">merge_type</v-icon>
+                    {{ t('setting.javaVmOptionsMergeMode') }}
+                  </div>
+                  <v-select
+                    :model-value="getJavaVmOptionsMergeMode(item)"
+                    :items="vmOptionsMergeModeItems"
+                    item-title="text"
+                    item-value="value"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    :aria-label="t('setting.javaVmOptionsMergeMode')"
+                    @update:model-value="(value) => onVmOptionsMergeModeChange(item, value)"
                   />
                 </div>
                 <div>
@@ -255,7 +272,7 @@
 </template>
 
 <script setup lang="ts">
-import { BaseServiceKey, JavaRecord } from '@xmcl/runtime-api'
+import { BaseServiceKey, getJavaVmOptionsMergeMode, JavaRecord } from '@xmcl/runtime-api'
 import { useService } from '@/composables'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
@@ -326,7 +343,16 @@ function onPrependCommandChange(item: JavaRecord, value: string) {
 function onVmOptionsChange(item: JavaRecord, value: string) {
   const vmOptions = value.trim() ? value.trim().split(/\s+/) : undefined
 
-  updateJava(item, item.prependCommand, vmOptions)
+  updateJava(item, item.prependCommand, vmOptions, getJavaVmOptionsMergeMode(item))
+}
+
+const vmOptionsMergeModeItems = computed(() => [
+  { text: t('setting.javaVmOptionsMergeModeMerge'), value: 'merge' },
+  { text: t('setting.javaVmOptionsMergeModeOnly'), value: 'only' },
+])
+
+function onVmOptionsMergeModeChange(item: JavaRecord, value: string) {
+  updateJava(item, item.prependCommand, item.vmOptions, value as 'merge' | 'only')
 }
 
 async function onRemoveJava(value: JavaRecord) {

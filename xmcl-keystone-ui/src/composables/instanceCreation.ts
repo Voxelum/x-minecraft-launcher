@@ -157,7 +157,7 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
     java: '',
     showLog: undefined,
     hideLauncher: undefined,
-    vmOptions: [] as string[],
+    vmOptions: undefined,
     mcOptions: [] as string[],
     maxMemory: undefined,
     minMemory: undefined,
@@ -219,7 +219,8 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
     data.java = template.java ?? ''
     data.showLog = template.showLog
     data.hideLauncher = template.hideLauncher
-    data.vmOptions = [...(template.vmOptions ?? [])]
+    data.vmOptions = template.vmOptions?.slice()
+    data.vmOptionsMergeMode = template.vmOptionsMergeMode
     data.mcOptions = [...(template.mcOptions ?? [])]
     data.maxMemory = template.maxMemory ?? 0
     data.minMemory = template.minMemory ?? 0
@@ -251,7 +252,8 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
     data.java = ''
     data.showLog = false
     data.hideLauncher = true
-    data.vmOptions = []
+    data.vmOptions = undefined
+    data.vmOptionsMergeMode = undefined
     data.mcOptions = []
     data.maxMemory = 0
     data.minMemory = 0
@@ -339,7 +341,6 @@ export function useInstanceCreation(gameProfile: Ref<GameProfile>, instances: Re
             ) as CreateInstanceOptions
             if (!payload.minMemory) payload.minMemory = undefined
             if (!payload.maxMemory) payload.maxMemory = undefined
-            if (payload.vmOptions?.length === 0) payload.vmOptions = undefined
             if (payload.mcOptions?.length === 0) payload.mcOptions = undefined
             delete payload.hideLauncher
             delete payload.showLog

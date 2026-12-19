@@ -22,6 +22,7 @@ export class JavaState {
           existed.replacementIdentity = j.replacementIdentity ?? existed.replacementIdentity
           existed.prependCommand = j.prependCommand ?? existed.prependCommand
           existed.vmOptions = j.vmOptions ?? existed.vmOptions
+          existed.vmOptionsMergeMode = j.vmOptionsMergeMode ?? existed.vmOptionsMergeMode
         } else {
           this.all.push(j)
         }
@@ -40,6 +41,7 @@ export class JavaState {
         existed.replacementIdentity = java.replacementIdentity ?? existed.replacementIdentity
         existed.prependCommand = java.prependCommand ?? existed.prependCommand
         existed.vmOptions = java.vmOptions ?? existed.vmOptions
+        existed.vmOptionsMergeMode = java.vmOptionsMergeMode ?? existed.vmOptionsMergeMode
       } else {
         this.all.push(java)
       }
@@ -62,7 +64,12 @@ export interface JavaService {
    */
   refreshLocalJava(force?: boolean): Promise<void>
 
-  setJavaSettings(javaPath: string, prependCommand?: string, vmOptions?: string[]): Promise<void>
+  setJavaSettings(
+    javaPath: string,
+    prependCommand?: string,
+    vmOptions?: string[],
+    vmOptionsMergeMode?: 'merge' | 'only',
+  ): Promise<void>
 
   /** Persist pending launcher references before removing a replaced runtime. */
   flushJavaUpdate(): Promise<void>

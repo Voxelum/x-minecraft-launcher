@@ -30,6 +30,7 @@ export function mergeJavaUpdate(
 
       const prependCommand = j.prependCommand ?? existed.prependCommand
       const vmOptions = j.vmOptions ?? existed.vmOptions
+      const vmOptionsMergeMode = j.vmOptionsMergeMode ?? existed.vmOptionsMergeMode
 
       const vmOptionsChanged =
         existed.vmOptions?.length !== vmOptions?.length ||
@@ -46,6 +47,7 @@ export function mergeJavaUpdate(
         (j.replacesJava !== undefined && existed.replacesJava !== j.replacesJava) ||
         (j.replacementRuntime !== undefined && existed.replacementRuntime !== j.replacementRuntime) ||
         existed.prependCommand !== prependCommand ||
+        existed.vmOptionsMergeMode !== vmOptionsMergeMode ||
         vmOptionsChanged
       ) {
         next[idx] = {
@@ -60,6 +62,7 @@ export function mergeJavaUpdate(
           replacementRuntime: j.replacementRuntime ?? existed.replacementRuntime,
           prependCommand,
           vmOptions,
+          vmOptionsMergeMode,
         }
         changed = true
       }

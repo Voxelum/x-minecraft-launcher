@@ -206,6 +206,7 @@ export const launchInstanceCommand = defineCommand({
         globalVmOptions: settings.globalVmOptions,
         globalJavaPrependCommand: java?.prependCommand,
         globalJavaVmOptions: java?.vmOptions,
+        globalJavaVmOptionsMergeMode: java?.vmOptionsMergeMode,
         globalMcOptions: settings.globalMcOptions,
         globalAssignMemory: settings.globalAssignMemory,
         globalMinMemory: settings.globalMinMemory,

@@ -588,6 +588,12 @@ instance:
   useSharedServersListDesc: Dit zal het servers.dat bestand linken naar een gedeeld bestand over instances
   vmOptions: JVM Opties
   vmOptionsHint: Extra argumenten om door te geven aan de JVM
+  vmOptionsMergeMode: JVM-opties samenvoegen
+  vmOptionsMergeModeFollowJavaProfile: Java-profielinstelling volgen
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Globale en Java-profiel JVM-opties samenvoegen met lokale JVM-opties
+  vmOptionsMergeModeMergeGlobalAndLocal: Globale JVM-opties samenvoegen met lokale JVM-opties
+  vmOptionsMergeModeMergeJavaProfile: Java-profiel JVM-opties samenvoegen met lokale JVM-opties
+  vmOptionsMergeModeOnlyLocal: Alleen lokale JVM-opties gebruiken
   vmVar: Omgevingsvariabelen
   vmVarHint: Klik op de + knop om omgevingsvariabelen toe te voegen
   width: Breedte
@@ -2124,6 +2130,9 @@ setting:
     preferredVendorDescription: Deze leverancier heeft voorrang bij automatische Java-installaties.
     showAllVersions: Alle versies
   javaProfiles: Java-profielen
+  javaVmOptionsMergeMode: JVM-opties samenvoegen
+  javaVmOptionsMergeModeMerge: Globale en Java-profiel JVM-opties samenvoegen
+  javaVmOptionsMergeModeOnly: Alleen Java-profiel JVM-opties gebruiken
   language: Taal
   languageDescription: De weergavetaal
   latestVersion: Laatste Versie
