@@ -3070,6 +3070,61 @@ gamepad:
   disconnected: Vezérlő leválasztva
 bigPicture:
   title: Big Picture mód
+  favorite: Kedvenc
+  favorited: Kedvencek között
+  unfavorite: Eltávolítás a kedvencekből
+  favorites: Kedvencek
+  sortInstances: Példányok rendezése
+  sortRecent: Legutóbbi
+  sortFavorites: Kedvencek
+  sortPlaytime: Játékidő
+  sortName: Név
+  screenshotsEmpty: Még nincsenek képernyőképek
+  screenshotsEmptyHint: Készíts képernyőképeket a játékban (F2), hogy itt böngészhesd őket, vagy beállíthass egyet a Big Picture hátterének.
+  setAsBackground: Beállítás háttérként
+  backgroundUpdated: Big Picture háttér frissítve
+  networkOnline: Online
+  networkOffline: Offline
+  toggleFullscreen: Teljes képernyő váltása
+  toggleFullscreenHint: Váltás teljes képernyős és ablakos mód között (F11).
+  displayAndPerformance: Megjelenítés és teljesítmény
+  performanceMode: Teljesítmény mód
+  performanceModeHint: Csökkenti az elmosást, a fénylő effekteket és a háttéranimációkat a magasabb FPS és a jobb akkumulátor-üzemidő érdekében.
+  performanceModeOn: Engedélyezve (csökkentett effektek)
+  performanceModeOff: Letiltva (teljes vizuális effektek)
+  uiScale: Felület méretezése
+  uiScaleHint: Állítsd be a Big Picture méretét kézikonzolokhoz, monitorokhoz vagy nappali tévékhez.
+  scaleCompact: Kompakt
+  scaleNormal: Normál
+  scaleLarge: Nagy
+  clockFormat: Óra formátuma
+  clockFormatHint: Válaszd ki, hogyan jelenjen meg az idő a felső sávban.
+  clockAuto: Automatikus
+  soundEffects: Felület hangeffektusai
+  soundEffectsHint: Finom konzolos hangvisszajelzés lejátszása a Big Picture felületén való navigáláskor.
+  soundEffectsOn: Engedélyezve
+  soundEffectsOff: Némítva
+  soundVolume: Hangerő
+  resourcePacksSummary: '{enabled} engedélyezve · {total} összesen'
+  resourcePacksEmpty: Még nincs telepített erőforráscsomag
+  enabledPacks: Engedélyezett csomagok
+  availablePacks: Elérhető csomagok
+  newsSubtitle: Legfrissebb Minecraft-frissítések és az XMCL Blog cikkei
+  newsEmpty: Jelenleg nincsenek elérhető hírek
+  randomInstance: Lepj meg
+  randomInstanceHint: Ugrás egy véletlenszerű példányra a könyvtáradból
+  totalPlaytime: Összes játékidő
+  aiAssistant: AI Asszisztens
+  aiAssistantDesc: Kérd meg az AI-t modok telepítésére, összeomlások javítására vagy példányok kezelésére
+  aiAssistantWorking: Az AI Asszisztens dolgozik...
+  selectControllerTitle: Vezérlő kiválasztása
+  selectControllerHint: '{count} vezérlő csatlakoztatva — válaszd ki, melyik irányítsa a Big Picture módot.'
+  switchController: Vezérlő váltása
+  switchControllerHint: Aktív vezérlő váltása
+  controllerSlot: 'Vezérlő #{index}'
+  pcNoticeTitle: Vezérlőkhöz és tévékhez tervezve
+  pcNoticeBody: Nem észlelhető vezérlő. A Big Picture mód játékvezérlővel működik a legjobban, de billentyűzettel és egérrel is navigálhatsz, vagy bármikor visszatérhetsz az Asztali módba.
+  pcNoticeDismiss: Értettem
   description: Teljes képernyős, kanapéra és vezérlőre tervezett felület a Steam Big Picture ihletésével.
   enter: Belépés Big Picture módba
   exit: Kilépés a Big Picture módból

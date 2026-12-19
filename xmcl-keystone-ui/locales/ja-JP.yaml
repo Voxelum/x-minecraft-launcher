@@ -3052,6 +3052,61 @@ gamepad:
   disconnected: コントローラーの接続が切れました
 bigPicture:
   title: Big Picture モード
+  favorite: お気に入り
+  favorited: お気に入り済み
+  unfavorite: お気に入りから削除
+  favorites: お気に入り
+  sortInstances: インスタンスを並び替え
+  sortRecent: 最近プレイした順
+  sortFavorites: お気に入り順
+  sortPlaytime: プレイ時間順
+  sortName: 名前順
+  screenshotsEmpty: スクリーンショットはまだありません
+  screenshotsEmptyHint: ゲーム内でスクリーンショット（F2）を撮ると、ここで閲覧したり Big Picture の背景に設定したりできます。
+  setAsBackground: 背景に設定
+  backgroundUpdated: Big Picture の背景を更新しました
+  networkOnline: オンライン
+  networkOffline: オフライン
+  toggleFullscreen: フルスクリーン切り替え
+  toggleFullscreenHint: フルスクリーンとウィンドウモードを切り替えます（F11）。
+  displayAndPerformance: 表示とパフォーマンス
+  performanceMode: パフォーマンスモード
+  performanceModeHint: ぼかし、発光エフェクト、背景アニメーションを抑えてフレームレートとバッテリー持ちを向上させます。
+  performanceModeOn: 有効（エフェクト軽減）
+  performanceModeOff: 無効（フルビジュアル）
+  uiScale: インターフェースサイズ
+  uiScaleHint: 携帯ゲーム機、モニター、リビングのテレビに合わせて Big Picture の表示サイズを調整します。
+  scaleCompact: コンパクト
+  scaleNormal: 標準
+  scaleLarge: 大
+  clockFormat: 時計の形式
+  clockFormatHint: トップバーに表示する時刻の形式を選択します。
+  clockAuto: 自動
+  soundEffects: UI サウンドエフェクト
+  soundEffectsHint: Big Picture の操作時に控えめなコンソール風の操作音を鳴らします。
+  soundEffectsOn: 有効
+  soundEffectsOff: ミュート
+  soundVolume: サウンド音量
+  resourcePacksSummary: '{enabled} 個有効 · 合計 {total} 個'
+  resourcePacksEmpty: リソースパックはまだインストールされていません
+  enabledPacks: 有効なパック
+  availablePacks: 利用可能なパック
+  newsSubtitle: 最新の Minecraft アップデートと XMCL ブログ記事
+  newsEmpty: 現在表示できるニュースはありません
+  randomInstance: おまかせ選択
+  randomInstanceHint: ライブラリからランダムなインスタンスへ移動します
+  totalPlaytime: 総プレイ時間
+  aiAssistant: AI アシスタント
+  aiAssistantDesc: AI に Mod の導入、クラッシュ修正、インスタンス管理を依頼できます
+  aiAssistantWorking: AI アシスタントが処理中...
+  selectControllerTitle: コントローラーを選択
+  selectControllerHint: '{count} 台のコントローラーが接続されています — Big Picture を操作するコントローラーを選んでください。'
+  switchController: コントローラーを切り替え
+  switchControllerHint: 使用するコントローラーを切り替え
+  controllerSlot: 'コントローラー #{index}'
+  pcNoticeTitle: ゲームパッド＆テレビ向け設計
+  pcNoticeBody: コントローラーが検出されませんでした。Big Picture モードはゲームパッドでの操作に最適ですが、キーボードやマウスでも操作でき、いつでもデスクトップモードに戻れます。
+  pcNoticeDismiss: 了解
   description: Steam Big Picture に着想を得た、フルスクリーンのリビング＆ゲームパッド体験。
   enter: Big Picture モードを開く
   exit: Big Picture を終了

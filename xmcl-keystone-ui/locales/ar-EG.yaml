@@ -3051,6 +3051,61 @@ gamepad:
   disconnected: الدراع اتفصل
 bigPicture:
   title: وضع الشاشة الكبيرة
+  favorite: مفضلة
+  favorited: في المفضلة
+  unfavorite: شيل من المفضلة
+  favorites: المفضلة
+  sortInstances: ترتيب النسخ
+  sortRecent: الأحدث
+  sortFavorites: المفضلة
+  sortPlaytime: وقت اللعب
+  sortName: الاسم
+  screenshotsEmpty: مفيش سكرين شوتس لسه
+  screenshotsEmptyHint: خد سكرين شوتس جوا اللعبة (F2) عشان تتصفحها هنا أو تحط واحدة خلفية لوضع الشاشة الكبيرة.
+  setAsBackground: حط كخلفية
+  backgroundUpdated: خلفية الشاشة الكبيرة اتحدثت
+  networkOnline: متصل
+  networkOffline: غير متصل
+  toggleFullscreen: تبديل ملء الشاشة
+  toggleFullscreenHint: بدّل بين ملء الشاشة والنافذة العادية (F11).
+  displayAndPerformance: العرض والأداء
+  performanceMode: وضع الأداء
+  performanceModeHint: قلّل التغبيش وتأثيرات الإضاءة وحركات الخلفية عشان فريمات أعلى وبطارية أطول.
+  performanceModeOn: شغال (تأثيرات أقل)
+  performanceModeOff: مطفي (كل التأثيرات البصرية)
+  uiScale: حجم الواجهة
+  uiScaleHint: اظبط حجم الشاشة الكبيرة للأجهزة المحمولة أو الشاشات أو التلفزيون.
+  scaleCompact: مدمج
+  scaleNormal: عادي
+  scaleLarge: كبير
+  clockFormat: شكل الساعة
+  clockFormatHint: اختار إزاي الوقت يظهر في الشريط اللي فوق.
+  clockAuto: تلقائي
+  soundEffects: أصوات الواجهة
+  soundEffectsHint: شغّل أصوات خفيفة زي الكونسول وإنت بتتنقل في الشاشة الكبيرة.
+  soundEffectsOn: شغالة
+  soundEffectsOff: مكتومة
+  soundVolume: مستوى الصوت
+  resourcePacksSummary: '{enabled} شغال · {total} إجمالي'
+  resourcePacksEmpty: مفيش حزم موارد متثبتة لسه
+  enabledPacks: الحزم الشغالة
+  availablePacks: الحزم المتاحة
+  newsSubtitle: آخر تحديثات Minecraft ومقالات مدونة XMCL
+  newsEmpty: مفيش أخبار متاحة دلوقتي
+  randomInstance: فاجئني
+  randomInstanceHint: روح لنسخة عشوائية من مكتبتك
+  totalPlaytime: إجمالي وقت اللعب
+  aiAssistant: مساعد الذكاء الاصطناعي
+  aiAssistantDesc: اطلب من الذكاء الاصطناعي يثبت مودات أو يصلّح كراشات أو يدير النسخ
+  aiAssistantWorking: مساعد الذكاء الاصطناعي شغال...
+  selectControllerTitle: اختار الدراع
+  selectControllerHint: 'في {count} درعات متوصلة — اختار الدراع اللي هيتحكم في الشاشة الكبيرة.'
+  switchController: بدّل الدراع
+  switchControllerHint: بدّل الدراع الشغال
+  controllerSlot: 'الدراع #{index}'
+  pcNoticeTitle: متصمم للدرعات والتلفزيونات
+  pcNoticeBody: مفيش دراع متوصل. وضع الشاشة الكبيرة بيشتغل أحسن مع دراع تحكم، بس لسه تقدر تتنقل بالكيبورد والماوس أو ترجع لوضع الكمبيوتر في أي وقت.
+  pcNoticeDismiss: تمام
   description: تجربة ملء الشاشة للعب من الكنبة وبالدراع مستوحاة من Steam Big Picture.
   enter: الدخول لوضع الشاشة الكبيرة
   exit: الخروج من الشاشة الكبيرة

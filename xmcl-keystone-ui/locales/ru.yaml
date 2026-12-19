@@ -2383,6 +2383,61 @@ gamepad:
   disconnected: Геймпад отключён
 bigPicture:
   title: Режим Big Picture
+  favorite: В избранное
+  favorited: В избранном
+  unfavorite: Убрать из избранного
+  favorites: Избранное
+  sortInstances: Сортировка экземпляров
+  sortRecent: Недавние игры
+  sortFavorites: Сначала избранное
+  sortPlaytime: Время в игре
+  sortName: Название
+  screenshotsEmpty: Скриншотов пока нет
+  screenshotsEmptyHint: Нажмите F2 в игре, чтобы сделать скриншот. Здесь его можно посмотреть или установить в качестве фона Big Picture.
+  setAsBackground: Сделать фоном
+  backgroundUpdated: Фон Big Picture обновлён
+  networkOnline: В сети
+  networkOffline: Не в сети
+  toggleFullscreen: Переключить полноэкранный режим
+  toggleFullscreenHint: Переключение между окном и полным экраном (F11).
+  displayAndPerformance: Экран и производительность
+  performanceMode: Режим производительности
+  performanceModeHint: Меньше размытия, свечения и фоновых анимаций для повышения частоты кадров и экономии заряда.
+  performanceModeOn: Включён (упрощённые эффекты)
+  performanceModeOff: Выключен (все эффекты)
+  uiScale: Масштаб интерфейса
+  uiScaleHint: Подберите размер интерфейса для портативной консоли, монитора или телевизора.
+  scaleCompact: Компактный
+  scaleNormal: Обычный
+  scaleLarge: Крупный
+  clockFormat: Формат времени
+  clockFormatHint: Выберите формат времени на верхней панели.
+  clockAuto: Авто
+  soundEffects: Звуки интерфейса
+  soundEffectsHint: Негромкие звуковые сигналы при навигации в режиме Big Picture.
+  soundEffectsOn: Включены
+  soundEffectsOff: Выключены
+  soundVolume: Громкость звуков
+  resourcePacksSummary: 'Включено: {enabled} · Всего: {total}'
+  resourcePacksEmpty: Наборы ресурсов пока не установлены
+  enabledPacks: Включённые наборы ресурсов
+  availablePacks: Доступные наборы ресурсов
+  newsSubtitle: Последние обновления Minecraft и записи в блоге XMCL
+  newsEmpty: Пока нет новостей
+  randomInstance: Удиви меня
+  randomInstanceHint: Перейти к случайному экземпляру в библиотеке
+  totalPlaytime: Общее время в игре
+  aiAssistant: ИИ-помощник
+  aiAssistantDesc: Попросите ИИ установить моды, устранить сбои или настроить экземпляры
+  aiAssistantWorking: ИИ-помощник работает…
+  selectControllerTitle: Выбор геймпада
+  selectControllerHint: 'Подключено геймпадов: {count}. Выберите, каким из них управлять в режиме Big Picture.'
+  switchController: Сменить геймпад
+  switchControllerHint: Выбрать другой геймпад для управления
+  controllerSlot: 'Геймпад №{index}'
+  pcNoticeTitle: Для геймпада и телевизора
+  pcNoticeBody: Геймпад не обнаружен. В режиме Big Picture удобнее играть с геймпадом, но вы можете пользоваться клавиатурой и мышью или в любой момент вернуться в обычный режим.
+  pcNoticeDismiss: Понятно
   description: Полноэкранный режим для дивана и геймпада в стиле Steam Big Picture.
   enter: Войти в режим Big Picture
   exit: Выйти из Big Picture

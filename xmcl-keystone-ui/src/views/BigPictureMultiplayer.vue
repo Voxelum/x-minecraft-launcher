@@ -1,34 +1,23 @@
 <template>
-  <div class="flex-1 flex flex-col overflow-hidden px-2 pt-2">
-    <!-- Subtabs: Dedicated Servers & Together P2P -->
+  <div class="min-w-0 flex-1 flex flex-col overflow-hidden px-2 pt-2">
     <div class="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-[var(--color-border)] mb-4">
       <div class="bp-nav bp-multiplayer-nav" role="tablist">
+        <span v-if="gamepadActive" class="bp-glyph bp-nav-bumper">{{ leftTriggerLabel }}</span>
         <button
+          v-for="tab in subtabs"
+          :key="tab.id"
           type="button"
-          class="bp-nav-item !px-5 !py-2"
-          :class="{ active: activeSubtab === 'servers' }"
+          class="bp-nav-item !px-4 !py-2"
+          :class="{ active: activeSubtab === tab.id }"
           role="tab"
-          :aria-selected="activeSubtab === 'servers'"
+          :aria-selected="activeSubtab === tab.id"
           data-gamepad-focusable
-          @click="activeSubtab = 'servers'"
+          @click="selectSubtab(tab.id)"
         >
-          <v-icon size="18">dns</v-icon>
-          <span>{{ t('server.serversListTitle') }}</span>
-        </button>
-        <button
-          v-if="peerSupported"
-          type="button"
-          class="bp-nav-item !px-5 !py-2"
-          :class="{ active: activeSubtab === 'together' }"
-          role="tab"
-          :aria-selected="activeSubtab === 'together'"
-          data-gamepad-focusable
-          @click="activeSubtab = 'together'"
-        >
-          <v-icon size="18">hub</v-icon>
-          <span>{{ t('bigPicture.togetherP2P') }}</span>
+          <v-icon size="18">{{ tab.icon }}</v-icon>
+          <span>{{ tab.label }}</span>
           <v-chip
-            v-if="groupState === 'connected'"
+            v-if="tab.id === 'together' && groupState === 'connected'"
             size="x-small"
             color="success"
             label
@@ -36,7 +25,17 @@
           >
             {{ t('peerGroupState.connected') }}
           </v-chip>
+          <v-chip
+            v-else-if="tab.id === 'dedicated-servers' && dedicatedServices.length > 0"
+            size="x-small"
+            color="primary"
+            label
+            class="ml-1 font-bold"
+          >
+            {{ dedicatedServices.length }}
+          </v-chip>
         </button>
+        <span v-if="gamepadActive" class="bp-glyph bp-nav-bumper">{{ rightTriggerLabel }}</span>
       </div>
 
       <div class="flex items-center gap-3 flex-wrap">
@@ -52,7 +51,7 @@
           {{ t('server.addServer') }}
         </v-btn>
 
-        <template v-else-if="peerSupported">
+        <template v-else-if="activeSubtab === 'together' && peerSupported">
           <v-btn
             :color="runningClientInstances.length === 0 ? undefined : 'primary'"
             variant="flat"
@@ -159,8 +158,10 @@
       </div>
     </div>
 
-    <!-- Together P2P Section -->
-    <div v-else-if="peerSupported" class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-6 p-4 pt-2 pb-6">
+    <div
+      v-else-if="activeSubtab === 'together' && peerSupported"
+      class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-6 p-4 pt-2 pb-6"
+    >
       <!-- Room Control Card -->
       <div
         class="bp-subpage-card !m-0 !p-6 flex flex-col md:flex-row items-center justify-between gap-6"
@@ -371,13 +372,63 @@
         </p>
       </div>
 
-      <!-- Not Connected State -->
       <div v-else class="flex flex-col items-center justify-center py-16 text-center text-white/50">
         <v-icon size="64" class="mb-4 text-primary/40">hub</v-icon>
         <h3 class="text-xl font-bold mb-2 text-white">{{ t('bigPicture.togetherP2P') }}</h3>
         <p class="text-sm text-white/60 max-w-md mb-6">
           {{ t('multiplayer.joinOrCreateGroupHint') }}
         </p>
+      </div>
+    </div>
+
+    <div
+      v-else-if="showDedicatedServersTab && activeSubtab === 'dedicated-servers'"
+      class="flex-1 overflow-y-auto custom-scrollbar p-4 pt-2 pb-6"
+    >
+      <div class="bp-subpage-card !m-0 !p-5">
+        <MultiplayerDedicatedServers
+          big-picture-panel
+          :ai-escalations-per-period="togetherOverview?.allowances?.aiEscalations?.perServicePerPeriod"
+          :available-balance-minor="togetherOverview?.balance.available.amountMinor"
+          @balance-changed="refreshTogether"
+          @services-updated="dedicatedServices = $event"
+          @open-billing="selectSubtab('billing')"
+        />
+      </div>
+    </div>
+
+    <div
+      v-else-if="activeSubtab === 'shared-profiles'"
+      class="flex-1 overflow-y-auto custom-scrollbar p-4 pt-2 pb-6"
+    >
+      <div class="bp-subpage-card !m-0 !p-5">
+        <MultiplayerSharedProfiles />
+      </div>
+    </div>
+
+    <div
+      v-else-if="activeSubtab === 'billing'"
+      class="flex-1 overflow-y-auto custom-scrollbar p-4 pt-2 pb-6"
+    >
+      <div class="bp-subpage-card !m-0 !p-5">
+        <MultiplayerBilling
+          class="!p-0"
+          :overview="togetherOverview"
+          :order="togetherOrder"
+          :loading="togetherLoading"
+          :error="togetherError"
+          :dedicated-services="showDedicatedServersTab ? dedicatedServices : []"
+          :show-dedicated-servers="showDedicatedServersTab"
+          show-navigation
+          @refresh="refreshTogetherAll"
+          @claim-trial="claimTogetherTrial"
+          @top-up="createTogetherTopUp"
+          @checkout-together="checkoutTogetherHome"
+          @subscribe="subscribeTogether"
+          @cancel="cancelTogether"
+          @reactivate="reactivateTogether"
+          @navigate="onBillingNavigate($event)"
+        />
       </div>
     </div>
 
@@ -445,7 +496,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, inject, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
@@ -456,11 +507,16 @@ import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordina
 import { kInstanceServerInfo } from '@/composables/instanceServerInfo'
 import { useRendererCommandHost } from '@/composables/commandHost'
 import { kPeerState } from '@/composables/peers'
+import { useBigPicture } from '@/composables/bigPicture'
+import { useDedicatedServersFeatureEnabled } from '@/composables/dedicatedServerBindings'
 import { useGamepad } from '@/composables/gamepad'
+import { useAgentSettings } from '@/composables/agent/settings'
+import { openValidatedWaffoCheckout, useWaffoOrderPolling } from '@/composables/waffoOrderPolling'
 import { useNotifier } from '@/composables/notifier'
 import { useDialog } from '@/composables/dialog'
 import { useService } from '@/composables/service'
 import { injection } from '@/util/inject'
+import { mapLocaleToWaffoLanguage } from '@/util/dedicatedRental'
 import { generateBaseName, generateDistinctName } from '@/util/instanceName'
 import {
   findInstanceManifestMatch,
@@ -468,21 +524,36 @@ import {
   mergeRoomPeerConnections,
 } from '@/util/multiplayerTogether'
 import {
+  DedicatedRentalServiceKey,
   InstanceInstallServiceKey,
   InstanceManifestServiceKey,
   InstanceServiceKey,
+  XmclAccountServiceKey,
   parseServerAddress,
+  type DedicatedRentalServiceRecord,
+  type XmclTogetherOverview,
 } from '@xmcl/runtime-api'
 import BigPictureServerCard from './BigPictureServerCard.vue'
 import MultiplayerDialogInitiate from './MultiplayerDialogInitiate.vue'
 import MultiplayerDialogReceive from './MultiplayerDialogReceive.vue'
 
-const { t } = useI18n()
+const MultiplayerDedicatedServers = defineAsyncComponent(
+  () => import('./MultiplayerDedicatedServers.vue'),
+)
+const MultiplayerSharedProfiles = defineAsyncComponent(
+  () => import('./MultiplayerSharedProfiles.vue'),
+)
+const MultiplayerBilling = defineAsyncComponent(() => import('./MultiplayerBilling.vue'))
+
+const { t, locale } = useI18n()
 const route = useRoute()
 const { notify } = useNotifier()
+const { playSound } = useBigPicture()
 const gamepad = useGamepad()
 const gamepadActive = gamepad.isActive
 const buttonALabel = gamepad.buttonA
+const leftTriggerLabel = computed(() => gamepad.labels.value.triggers.split('/')[0] || 'LT')
+const rightTriggerLabel = computed(() => gamepad.labels.value.triggers.split('/')[1] || 'RT')
 
 const { path: currentInstancePath } = injection(kInstance)
 const { instances } = injection(kInstances)
@@ -493,12 +564,196 @@ const commandHost = useRendererCommandHost()
 const { getInstanceManifest } = useService(InstanceManifestServiceKey)
 const { createInstance, editInstance } = useService(InstanceServiceKey)
 const { installInstanceFiles } = useService(InstanceInstallServiceKey)
+const togetherService = useService(XmclAccountServiceKey)
+const dedicatedRentalService = useService(DedicatedRentalServiceKey)
+const agentSettings = useAgentSettings()
 
 const peerState = inject(kPeerState, undefined)
+const refreshIceServers = () => peerState?.refreshIceServers() ?? Promise.resolve()
 const peerSupported = computed(() => !!peerState)
 const isDesktopMultiplayerMounted = computed(() => route.path.startsWith('/multiplayer'))
 
-const activeSubtab = ref<'servers' | 'together'>('servers')
+type BigPictureMultiplayerTab =
+  | 'servers'
+  | 'together'
+  | 'dedicated-servers'
+  | 'shared-profiles'
+  | 'billing'
+
+const showDedicatedServersTab = useDedicatedServersFeatureEnabled()
+const subtabs = computed<Array<{ id: BigPictureMultiplayerTab; label: string; icon: string }>>(
+  () => {
+    const items: Array<{ id: BigPictureMultiplayerTab; label: string; icon: string }> = [
+      { id: 'servers', label: t('server.serversListTitle'), icon: 'dns' },
+    ]
+    if (peerSupported.value) {
+      items.push({ id: 'together', label: t('multiplayer.connections'), icon: 'hub' })
+    }
+    if (showDedicatedServersTab.value) {
+      items.push({ id: 'dedicated-servers', label: t('dedicatedServer.tabTitle'), icon: 'cloud' })
+    }
+    items.push(
+      { id: 'shared-profiles', label: t('shareProfile.togetherTabTitle'), icon: 'folder_shared' },
+      { id: 'billing', label: t('multiplayer.billing'), icon: 'payments' },
+    )
+    return items
+  },
+)
+
+const activeSubtab = ref<BigPictureMultiplayerTab>('servers')
+
+function selectSubtab(tab: BigPictureMultiplayerTab) {
+  if (activeSubtab.value !== tab && subtabs.value.some((item) => item.id === tab)) {
+    activeSubtab.value = tab
+    playSound('tab')
+  }
+}
+
+function onInnerTab(direction: 'prev' | 'next'): void {
+  const list = subtabs.value
+  const idx = list.findIndex((item) => item.id === activeSubtab.value)
+  if (idx === -1) return
+  const delta = direction === 'next' ? 1 : -1
+  selectSubtab(list[(idx + delta + list.length) % list.length].id)
+}
+
+defineExpose({ onInnerTab })
+
+watch(subtabs, (tabs) => {
+  if (!tabs.some((item) => item.id === activeSubtab.value)) activeSubtab.value = 'servers'
+})
+
+const togetherOverview = shallowRef<XmclTogetherOverview>()
+const dedicatedServices = shallowRef<DedicatedRentalServiceRecord[]>([])
+const togetherLoading = ref(false)
+const togetherError = shallowRef<unknown>()
+
+const {
+  order: togetherOrder,
+  trackOrder: trackTogetherOrder,
+  checkNow: checkTogetherOrderNow,
+} = useWaffoOrderPolling({
+  onSettled: async (settled, pending) => {
+    if (settled.status === 'completed') {
+      await refreshTogether()
+      if (pending.kind === 'together_home') {
+        await refreshIceServers().catch(() => {})
+        void agentSettings.refreshStatus().catch(() => {})
+      }
+      if (pending.kind === 'dedicated_starter_pack') {
+        await refreshDedicatedServices()
+      }
+    }
+  },
+})
+
+async function runTogether(action: () => Promise<void>) {
+  if (togetherLoading.value) return
+  togetherLoading.value = true
+  togetherError.value = undefined
+  try {
+    await action()
+  } catch (error) {
+    togetherError.value = error
+  } finally {
+    togetherLoading.value = false
+  }
+}
+
+function refreshTogether() {
+  return runTogether(async () => {
+    await checkTogetherOrderNow()
+    togetherOverview.value = await togetherService.getTogetherOverview()
+  })
+}
+
+async function refreshDedicatedServices() {
+  if (!showDedicatedServersTab.value) return
+  try {
+    dedicatedServices.value = await dedicatedRentalService.listDedicatedRentalServices()
+  } catch {}
+}
+
+function refreshTogetherAll() {
+  void refreshTogether()
+  void refreshDedicatedServices()
+}
+
+function claimTogetherTrial() {
+  return runTogether(async () => {
+    await togetherService.claimTogetherTrial()
+    togetherOverview.value = await togetherService.getTogetherOverview()
+    await refreshIceServers().catch(() => {})
+    void agentSettings.refreshStatus().catch(() => {})
+  })
+}
+
+function createTogetherTopUp(amountMinor: number) {
+  return runTogether(async () => {
+    const created = await togetherService.createTogetherOrder(amountMinor)
+    openValidatedWaffoCheckout(created.approvalUrl)
+    trackTogetherOrder(created, 'top_up')
+  })
+}
+
+function checkoutTogetherHome(payload: { mode: 'subscription' | 'pass'; months?: 1 | 3 | 12 }) {
+  return runTogether(async () => {
+    const created = await togetherService.createTogetherHomeCheckout({
+      mode: payload.mode,
+      months: payload.months,
+      language: mapLocaleToWaffoLanguage(locale.value),
+    })
+    openValidatedWaffoCheckout(created.approvalUrl)
+    trackTogetherOrder(created, 'together_home')
+  })
+}
+
+function subscribeTogether() {
+  return runTogether(async () => {
+    await togetherService.subscribeTogether()
+    togetherOverview.value = await togetherService.getTogetherOverview()
+    await refreshIceServers().catch(() => {})
+    void agentSettings.refreshStatus().catch(() => {})
+  })
+}
+
+function cancelTogether() {
+  return runTogether(async () => {
+    await togetherService.cancelTogether()
+    togetherOverview.value = await togetherService.getTogetherOverview()
+    void agentSettings.refreshStatus().catch(() => {})
+  })
+}
+
+function reactivateTogether() {
+  return runTogether(async () => {
+    await togetherService.reactivateTogether()
+    togetherOverview.value = await togetherService.getTogetherOverview()
+    await refreshIceServers().catch(() => {})
+    void agentSettings.refreshStatus().catch(() => {})
+  })
+}
+
+function onBillingNavigate(target: string) {
+  if (target === 'connections' && peerSupported.value) {
+    selectSubtab('together')
+  } else if (target === 'dedicated-servers') {
+    selectSubtab('dedicated-servers')
+  } else if (target === 'shared-profiles') {
+    selectSubtab('shared-profiles')
+  }
+}
+
+watch(activeSubtab, (tab) => {
+  if (tab === 'dedicated-servers' || tab === 'billing') {
+    if (!togetherOverview.value) {
+      void refreshTogether()
+    }
+    if (tab === 'billing' && dedicatedServices.value.length === 0) {
+      void refreshDedicatedServices()
+    }
+  }
+})
 
 // Server List
 const serverList = computed(() => {
@@ -775,6 +1030,9 @@ async function joinPeerGame(peer: (typeof peerItems.value)[number]) {
 
 <style scoped>
 .bp-multiplayer-nav {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
   background: transparent;
   border-color: transparent;
   -webkit-backdrop-filter: none;

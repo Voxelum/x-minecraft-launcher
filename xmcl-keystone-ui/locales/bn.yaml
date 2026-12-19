@@ -3053,6 +3053,61 @@ gamepad:
   disconnected: কন্ট্রোলার বিচ্ছিন্ন হয়েছে
 bigPicture:
   title: বিগ পিকচার মোড
+  favorite: প্রিয়
+  favorited: প্রিয় তালিকায় আছে
+  unfavorite: প্রিয় তালিকা থেকে সরান
+  favorites: প্রিয় তালিকা
+  sortInstances: ইনস্ট্যান্স সাজান
+  sortRecent: সাম্প্রতিক
+  sortFavorites: প্রিয়
+  sortPlaytime: খেলার সময়
+  sortName: নাম
+  screenshotsEmpty: এখনও কোনো স্ক্রিনশট নেই
+  screenshotsEmptyHint: গেমের মধ্যে স্ক্রিনশট নিন (F2) যাতে সেগুলো এখানে ব্রাউজ করতে পারেন অথবা কোনো একটিকে আপনার বিগ পিকচার ব্যাকগ্রাউন্ড হিসেবে সেট করতে পারেন।
+  setAsBackground: ব্যাকগ্রাউন্ড হিসেবে সেট করুন
+  backgroundUpdated: বিগ পিকচার ব্যাকগ্রাউন্ড আপডেট হয়েছে
+  networkOnline: অনলাইন
+  networkOffline: অফলাইন
+  toggleFullscreen: ফুলস্ক্রিন টগল করুন
+  toggleFullscreenHint: ফুলস্ক্রিন এবং উইন্ডোড মোডের মধ্যে সুইচ করুন (F11)।
+  displayAndPerformance: ডিসপ্লে ও পারফরম্যান্স
+  performanceMode: পারফরম্যান্স মোড
+  performanceModeHint: উচ্চতর FPS এবং দীর্ঘতর ব্যাটারি লাইফের জন্য ব্লার, গ্লো ইফেক্ট এবং ব্যাকগ্রাউন্ড অ্যানিমেশন কমান।
+  performanceModeOn: সক্রিয় (সীমিত ইফেক্ট)
+  performanceModeOff: নিষ্ক্রিয় (সম্পূর্ণ ভিজ্যুয়াল ইফেক্ট)
+  uiScale: ইন্টারফেস স্কেল
+  uiScaleHint: হ্যান্ডহেল্ড, মনিটর বা লিভিং-রুম টিভির জন্য বিগ পিকচারের আকার সামঞ্জস্য করুন।
+  scaleCompact: কমপ্যাক্ট
+  scaleNormal: স্বাভাবিক
+  scaleLarge: বড়
+  clockFormat: ঘড়ির ফরম্যাট
+  clockFormatHint: উপরের বারে সময় কীভাবে দেখানো হবে তা বেছে নিন।
+  clockAuto: স্বয়ংক্রিয়
+  soundEffects: UI সাউন্ড ইফেক্ট
+  soundEffectsHint: বিগ পিকচারে নেভিগেট করার সময় হালকা কনসোল অডিও ফিডব্যাক চালান।
+  soundEffectsOn: সক্রিয়
+  soundEffectsOff: নিঃশব্দ
+  soundVolume: শব্দের মাত্রা
+  resourcePacksSummary: '{enabled}টি সক্রিয় · মোট {total}টি'
+  resourcePacksEmpty: এখনও কোনো রিসোর্স প্যাক ইনস্টল করা হয়নি
+  enabledPacks: সক্রিয় প্যাকসমূহ
+  availablePacks: উপলব্ধ প্যাকসমূহ
+  newsSubtitle: সর্বশেষ Minecraft আপডেট এবং XMCL ব্লগের খবর
+  newsEmpty: এই মুহূর্তে কোনো খবর উপলব্ধ নেই
+  randomInstance: চমকে দিন
+  randomInstanceHint: আপনার লাইব্রেরি থেকে এলোমেলো একটি ইনস্ট্যান্সে যান
+  totalPlaytime: মোট খেলার সময়
+  aiAssistant: AI সহকারী
+  aiAssistantDesc: মড ইনস্টল করা, ক্র্যাশ ঠিক করা বা ইনস্ট্যান্স পরিচালনার জন্য AI-কে বলুন
+  aiAssistantWorking: AI সহকারী কাজ করছে...
+  selectControllerTitle: কন্ট্রোলার নির্বাচন করুন
+  selectControllerHint: '{count}টি কন্ট্রোলার সংযুক্ত আছে — কোনটি বিগ পিকচার নিয়ন্ত্রণ করবে তা বেছে নিন।'
+  switchController: কন্ট্রোলার বদলান
+  switchControllerHint: সক্রিয় কন্ট্রোলার বদলান
+  controllerSlot: 'কন্ট্রোলার #{index}'
+  pcNoticeTitle: গেমপ্যাড ও টিভির জন্য ডিজাইন করা
+  pcNoticeBody: কোনো কন্ট্রোলার শনাক্ত হয়নি। বিগ পিকচার মোড গেমপ্যাডের সাথে সবচেয়ে ভালো কাজ করে, তবে আপনি এখনও কীবোর্ড ও মাউস দিয়ে নেভিগেট করতে পারেন অথবা যেকোনো সময় ডেস্কটপ মোডে ফিরে যেতে পারেন।
+  pcNoticeDismiss: বুঝেছি
   description: Steam Big Picture থেকে অনুপ্রাণিত ফুল-স্ক্রিন কাউচ এবং গেমপ্যাড অভিজ্ঞতা।
   enter: বিগ পিকচার মোডে প্রবেশ করুন
   exit: বিগ পিকচার থেকে বের হন

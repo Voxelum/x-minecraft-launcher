@@ -3142,6 +3142,61 @@ gamepad:
   disconnected: Controller getrennt
 bigPicture:
   title: Big-Picture-Modus
+  favorite: Favorit
+  favorited: Als Favorit markiert
+  unfavorite: Aus Favoriten entfernen
+  favorites: Favoriten
+  sortInstances: Instanzen sortieren
+  sortRecent: Zuletzt gespielt
+  sortFavorites: Favoriten
+  sortPlaytime: Spielzeit
+  sortName: Name
+  screenshotsEmpty: Noch keine Screenshots
+  screenshotsEmptyHint: Mache Screenshots im Spiel (F2), um sie hier anzusehen oder als Big-Picture-Hintergrund festzulegen.
+  setAsBackground: Als Hintergrund festlegen
+  backgroundUpdated: Big-Picture-Hintergrund aktualisiert
+  networkOnline: Online
+  networkOffline: Offline
+  toggleFullscreen: Vollbild umschalten
+  toggleFullscreenHint: Zwischen Vollbild- und Fenstermodus wechseln (F11).
+  displayAndPerformance: Anzeige & Leistung
+  performanceMode: Leistungsmodus
+  performanceModeHint: Reduziert Weichzeichner, Leuchteffekte und Hintergrundanimationen für höhere FPS und längere Akkulaufzeit.
+  performanceModeOn: Aktiviert (reduzierte Effekte)
+  performanceModeOff: Deaktiviert (volle visuelle Effekte)
+  uiScale: Oberflächenskalierung
+  uiScaleHint: Passe die Größe von Big Picture für Handhelds, Monitore oder Wohnzimmer-Fernseher an.
+  scaleCompact: Kompakt
+  scaleNormal: Normal
+  scaleLarge: Groß
+  clockFormat: Uhrzeitformat
+  clockFormatHint: Wähle aus, wie die Uhrzeit in der oberen Leiste angezeigt wird.
+  clockAuto: Automatisch
+  soundEffects: UI-Soundeffekte
+  soundEffectsHint: Spielt dezentes Konsolen-Audiofeedback beim Navigieren in Big Picture ab.
+  soundEffectsOn: Aktiviert
+  soundEffectsOff: Stummgeschaltet
+  soundVolume: Lautstärke
+  resourcePacksSummary: '{enabled} aktiviert · {total} gesamt'
+  resourcePacksEmpty: Noch keine Ressourcenpakete installiert
+  enabledPacks: Aktivierte Pakete
+  availablePacks: Verfügbare Pakete
+  newsSubtitle: Aktuelle Minecraft-Updates und XMCL-Blogbeiträge
+  newsEmpty: Derzeit keine Neuigkeiten verfügbar
+  randomInstance: Überrasch mich
+  randomInstanceHint: Zu einer zufälligen Instanz aus deiner Bibliothek springen
+  totalPlaytime: Gesamte Spielzeit
+  aiAssistant: KI-Assistent
+  aiAssistantDesc: Bitte die KI, Mods zu installieren, Abstürze zu beheben oder Instanzen zu verwalten
+  aiAssistantWorking: KI-Assistent arbeitet...
+  selectControllerTitle: Controller auswählen
+  selectControllerHint: '{count} Controller verbunden — wähle aus, welcher Big Picture steuert.'
+  switchController: Controller wechseln
+  switchControllerHint: Aktiven Controller wechseln
+  controllerSlot: 'Controller #{index}'
+  pcNoticeTitle: Entwickelt für Gamepads & Fernseher
+  pcNoticeBody: Kein Controller erkannt. Der Big-Picture-Modus funktioniert am besten mit einem Gamepad, du kannst aber trotzdem mit Tastatur und Maus navigieren oder jederzeit zum Desktop-Modus zurückkehren.
+  pcNoticeDismiss: Verstanden
   description: Vollbild-Couch- und Gamepad-Erlebnis, inspiriert von Steam Big Picture.
   enter: Big-Picture-Modus starten
   exit: Big Picture beenden

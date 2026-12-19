@@ -3012,6 +3012,61 @@ gamepad:
   disconnected: CONTROLLER DISCONNECTED
 bigPicture:
   title: BIG PICTURE MODE
+  favorite: FAVRIT
+  favorited: FAVRITED
+  unfavorite: REMOVE FROM FAVRITZ
+  favorites: FAVRITZ
+  sortInstances: SORT INSTANCEZ
+  sortRecent: RECENT
+  sortFavorites: FAVRITZ
+  sortPlaytime: PLAYTIEM
+  sortName: NAEM
+  screenshotsEmpty: NO SCREENSHOTZ YET
+  screenshotsEmptyHint: TAKE SCREENSHOTZ IN-GAEM (F2) TO LOOK AT DEM HERE OR SET ONE AS UR BIG PICTURE BACKDROP.
+  setAsBackground: SET AS BACKGROUND
+  backgroundUpdated: BIG PICTURE BACKGROUND UPDATED
+  networkOnline: ONLINE
+  networkOffline: OFFLINE
+  toggleFullscreen: TOGGLE FULLSCREEN
+  toggleFullscreenHint: SWITCH BETWEEN FULLSCREEN N WINDOWED MODE (F11).
+  displayAndPerformance: DISPLAY & PERFORMANZ
+  performanceMode: PERFORMANZ MODE
+  performanceModeHint: LESS BLUR, GLOW EFFECTZ, N BACKDROP ANIMASHUNZ FOR MOAR FPS N BETTR BATTERY LIEF.
+  performanceModeOn: ON (LESS EFFECTZ)
+  performanceModeOff: OFF (ALL TEH SHINY EFFECTZ)
+  uiScale: INTERFACE SCALE
+  uiScaleHint: ADJUST BIG PICTURE SIZE FOR HANDHELDZ, MONITORZ, OR COUCH TVZ.
+  scaleCompact: SMOL
+  scaleNormal: NORMAL
+  scaleLarge: BEEG
+  clockFormat: CLOCK FORMAT
+  clockFormatHint: CHOOZ HOW TIEM SHOWZ IN TEH TOP BAR.
+  clockAuto: AUTO
+  soundEffects: UI SOUND EFFECTZ
+  soundEffectsHint: PLAY CUTE CONSOLE BEEPZ WHILE MOVIN AROUND BIG PICTURE.
+  soundEffectsOn: ON
+  soundEffectsOff: SHHH (MUTED)
+  soundVolume: SOUND VOLUME
+  resourcePacksSummary: '{enabled} ON · {total} TOTAL'
+  resourcePacksEmpty: NO RESOURCE PACKZ INSTALLED YET
+  enabledPacks: ON PACKZ
+  availablePacks: AVAILABLE PACKZ
+  newsSubtitle: LATEST MINECWAFT UPDATEZ N XMCL BLOG STORIEZ
+  newsEmpty: NO NEWZ RITE NOW
+  randomInstance: SURPRIZE ME
+  randomInstanceHint: JUMP TO A RANDOM INSTANCE FROM UR LIBRARY
+  totalPlaytime: TOTAL PLAYTIEM
+  aiAssistant: AI HALPR
+  aiAssistantDesc: ASK AI TO INSTALL MODZ, FIX CRASHEZ, OR MANAGE INSTANCEZ
+  aiAssistantWorking: AI HALPR IZ WORKIN...
+  selectControllerTitle: PICK CONTROLLR
+  selectControllerHint: '{count} CONTROLLRZ PLUGGED IN — PICK WHICH ONE CONTROLZ BIG PICTURE.'
+  switchController: SWITCH CONTROLLR
+  switchControllerHint: SWITCH ACTIVE CONTROLLR
+  controllerSlot: 'CONTROLLR #{index}'
+  pcNoticeTitle: MAED FOR GAMEPADZ & TVZ
+  pcNoticeBody: NO CONTROLLR FOUND. BIG PICTURE MODE WORKZ BEST WIT A GAMEPAD, BUT U CAN STILL USE KEYBOARD N MOUS OR GO BACK TO DESKTOP MODE ANYTIEM.
+  pcNoticeDismiss: GOT IT
   description: FULL-SCREEN COUCH AND GAMEPAD EXPERIENCE INSPIRED BY STEAM BIG PICTURE.
   enter: ENTER BIG PICTURE MODE
   exit: EXIT BIG PICTURE

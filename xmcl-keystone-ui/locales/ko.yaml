@@ -3057,6 +3057,61 @@ gamepad:
   disconnected: 컨트롤러 연결 끊김
 bigPicture:
   title: Big Picture 모드
+  favorite: 즐겨찾기
+  favorited: 즐겨찾기됨
+  unfavorite: 즐겨찾기에서 제거
+  favorites: 즐겨찾기
+  sortInstances: 인스턴스 정렬
+  sortRecent: 최근 실행순
+  sortFavorites: 즐겨찾기순
+  sortPlaytime: 플레이 시간순
+  sortName: 이름순
+  screenshotsEmpty: 아직 스크린샷이 없습니다
+  screenshotsEmptyHint: 게임 내에서 스크린샷(F2)을 찍으면 여기에서 보거나 Big Picture 배경으로 설정할 수 있습니다.
+  setAsBackground: 배경으로 설정
+  backgroundUpdated: Big Picture 배경이 업데이트되었습니다
+  networkOnline: 온라인
+  networkOffline: 오프라인
+  toggleFullscreen: 전체 화면 전환
+  toggleFullscreenHint: 전체 화면과 창 모드 사이를 전환합니다 (F11).
+  displayAndPerformance: 디스플레이 및 성능
+  performanceMode: 성능 모드
+  performanceModeHint: 블러, 발광 효과 및 배경 애니메이션을 줄여 FPS와 배터리 수명을 향상합니다.
+  performanceModeOn: 사용 (효과 축소)
+  performanceModeOff: 사용 안 함 (전체 시각 효과)
+  uiScale: 인터페이스 크기
+  uiScaleHint: 휴대용 기기, 모니터 또는 거실 TV에 맞게 Big Picture 크기를 조절합니다.
+  scaleCompact: 작게
+  scaleNormal: 보통
+  scaleLarge: 크게
+  clockFormat: 시계 형식
+  clockFormatHint: 상단 표시줄에 시간이 표시되는 방식을 선택합니다.
+  clockAuto: 자동
+  soundEffects: UI 효과음
+  soundEffectsHint: Big Picture를 탐색할 때 은은한 콘솔 효과음을 재생합니다.
+  soundEffectsOn: 사용
+  soundEffectsOff: 음소거
+  soundVolume: 효과음 음량
+  resourcePacksSummary: '{enabled}개 활성화 · 총 {total}개'
+  resourcePacksEmpty: 설치된 리소스 팩이 아직 없습니다
+  enabledPacks: 활성화된 팩
+  availablePacks: 사용 가능한 팩
+  newsSubtitle: 최신 Minecraft 업데이트 및 XMCL 블로그 소식
+  newsEmpty: 현재 표시할 뉴스가 없습니다
+  randomInstance: 아무거나 추천
+  randomInstanceHint: 라이브러리의 무작위 인스턴스로 이동합니다
+  totalPlaytime: 총 플레이 시간
+  aiAssistant: AI 어시스턴트
+  aiAssistantDesc: AI에게 모드 설치, 충돌 해결 또는 인스턴스 관리를 요청하세요
+  aiAssistantWorking: AI 어시스턴트가 작업 중입니다...
+  selectControllerTitle: 컨트롤러 선택
+  selectControllerHint: '{count}개의 컨트롤러가 연결되었습니다 — Big Picture를 제어할 컨트롤러를 선택하세요.'
+  switchController: 컨트롤러 전환
+  switchControllerHint: 활성 컨트롤러 전환
+  controllerSlot: '컨트롤러 #{index}'
+  pcNoticeTitle: 게임패드 및 TV에 최적화됨
+  pcNoticeBody: 컨트롤러가 감지되지 않았습니다. Big Picture 모드는 게임패드와 함께 사용할 때 가장 좋지만, 키보드와 마우스로도 탐색하거나 언제든지 데스크톱 모드로 돌아갈 수 있습니다.
+  pcNoticeDismiss: 확인
   description: Steam Big Picture에서 영감을 받은 전체 화면 거실 및 게임패드 경험.
   enter: Big Picture 모드 열기
   exit: Big Picture 종료
