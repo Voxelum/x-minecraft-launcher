@@ -1,4 +1,5 @@
 import { AUTHORITY_DEV } from '@xmcl/runtime-api'
+import { posix } from 'path'
 import { Readable } from 'stream'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -13,11 +14,11 @@ vi.mock('~/user', () => ({ UserService: services.UserService }))
 import { pluginYggdrasilHandler } from './pluginYggdrasilHandler'
 
 describe('pluginYggdrasilHandler', () => {
-  it('returns resolved unsigned profile UUIDs from Yggdrasil endpoints', async () => {
+  function setup(textures = {}) {
     const profile = {
       id: '12345678-1234-1234-1234-123456789abc',
       name: 'reter',
-      textures: {},
+      textures,
     }
     const app = {
       getLogger: vi.fn(() => ({ log: vi.fn() })),
@@ -38,6 +39,41 @@ describe('pluginYggdrasilHandler', () => {
     }
     pluginYggdrasilHandler(app as any, {} as any)
     const handler = app.protocol.registerHandler.mock.calls[0]![1]
+    return { handler, profile }
+  }
+
+  it('changes the Authlib cache key when an offline skin changes and still serves the selected texture', async () => {
+    const first = `http://launcher/image/${'a'.repeat(40)}`
+    const second = `http://launcher/image/${'b'.repeat(40)}`
+    const skin = { url: first, metadata: { model: 'slim' } }
+    const { handler, profile } = setup({ SKIN: skin })
+    const url = new URL(`xmcl://launcher/yggdrasil/sessionserver/session/minecraft/profile/${profile.id.replaceAll('-', '')}?unsigned=false`)
+
+    async function getSkin() {
+      const response: Record<string, any> = { headers: {} }
+      await handler({ request: { method: 'GET', url, headers: {} }, response, handle: vi.fn() })
+      const { properties } = JSON.parse(response.body)
+      const property = properties.find((p: { name: string }) => p.name === 'textures')
+      const { textures } = JSON.parse(Buffer.from(property.value, 'base64').toString())
+      expect(textures.SKIN.metadata).toEqual(skin.metadata)
+      return new URL(textures.SKIN.url)
+    }
+
+    const a = await getSkin()
+    skin.url = second
+    const b = await getSkin()
+    // MinecraftProfileTexture.getHash() uses the path basename, ignoring the query.
+    expect(posix.parse(b.pathname).name).not.toBe(posix.parse(a.pathname).name)
+    skin.url = first
+    expect((await getSkin()).pathname).toBe(a.pathname)
+
+    const handle = vi.fn()
+    await handler({ request: { method: 'GET', url: b, headers: {} }, response: { headers: {} }, handle })
+    expect(handle.mock.calls[0][0].request.url.href).toBe(second)
+  })
+
+  it('returns resolved unsigned profile UUIDs from Yggdrasil endpoints', async () => {
+    const { handler, profile } = setup()
     const response: Record<string, any> = { headers: {} }
 
     await handler({
