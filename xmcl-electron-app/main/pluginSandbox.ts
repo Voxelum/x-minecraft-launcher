@@ -55,6 +55,7 @@ export const pluginSandbox: LauncherAppPlugin = async (app) => {
             javaPath: ops.javaPath,
             readOnlyPaths: [javaDir],
             extraEnvironment: input.env,
+            useLinuxGameEnvironment: app.platform.os === 'linux',
           })
           logger.log(`Enabled modrinth-sandbox for client launch (gamePath=${ops.gamePath})`)
         } catch (err) {

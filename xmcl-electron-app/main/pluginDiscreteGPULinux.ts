@@ -25,15 +25,14 @@ export const pluginDiscreteGPULinux: LauncherAppPlugin = async (app) => {
             linuxProperties,
           )
           if (Object.keys(gpuEnv).length > 0) {
-            const env = { ...process.env, ...gpuEnv }
+            // LaunchService already merged the host env. Do not restore variables
+            // removed by earlier middleware (notably linux-display).
+            const env = { ...gpuEnv, ...(ops.extraExecOption?.env ?? process.env) }
             if (gpuEnv.DRI_PRIME) {
               logger.log(`Setting DRI_PRIME=${env.DRI_PRIME} for discrete GPU offloading`)
             }
             if (gpuEnv.__NV_PRIME_RENDER_OFFLOAD) {
               logger.log('Setting NVIDIA offloading environment variables')
-            }
-            if (ops.extraExecOption?.env) {
-              Object.assign(env, ops.extraExecOption?.env)
             }
             ops.extraExecOption = { ...ops.extraExecOption, env }
           }
