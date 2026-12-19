@@ -415,6 +415,8 @@ export class TogetherPeer {
               session: this.id,
               remoteId: this.remoteId,
               port: payload.port,
+              stage: this.proxies.has(port) ? 'register' : 'listen',
+              code: error instanceof Error && 'code' in error && typeof error.code === 'string' ? error.code : undefined,
               ...summarizeError(error),
             },
           })
