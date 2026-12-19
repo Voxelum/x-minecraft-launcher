@@ -2993,6 +2993,61 @@ gamepad:
   disconnected: Mando desconectado
 bigPicture:
   title: Modo Big Picture
+  favorite: Favorito
+  favorited: En favoritos
+  unfavorite: Quitar de favoritos
+  favorites: Favoritos
+  sortInstances: Ordenar instancias
+  sortRecent: Recentes
+  sortFavorites: Favoritos
+  sortPlaytime: Tempo de xogo
+  sortName: Nome
+  screenshotsEmpty: Aínda non hai capturas de pantalla
+  screenshotsEmptyHint: Fai capturas no xogo (F2) para velas aquí ou poñer unha como fondo de Big Picture.
+  setAsBackground: Establecer como fondo
+  backgroundUpdated: Fondo de Big Picture actualizado
+  networkOnline: En liña
+  networkOffline: Sen conexión
+  toggleFullscreen: Alternar pantalla completa
+  toggleFullscreenHint: Cambia entre pantalla completa e modo xanela (F11).
+  displayAndPerformance: Pantalla e rendemento
+  performanceMode: Modo rendemento
+  performanceModeHint: Reduce o desenfoque, os efectos de brillo e as animacións de fondo para mellorar os FPS e a batería.
+  performanceModeOn: Activado (efectos reducidos)
+  performanceModeOff: Desactivado (efectos visuais completos)
+  uiScale: Escala da interface
+  uiScaleHint: Axusta o tamaño de Big Picture para consolas portátiles, monitores ou televisores.
+  scaleCompact: Compacta
+  scaleNormal: Normal
+  scaleLarge: Grande
+  clockFormat: Formato do reloxo
+  clockFormatHint: Escolle como se mostra a hora na barra superior.
+  clockAuto: Automático
+  soundEffects: Efectos de son da interface
+  soundEffectsHint: Reproduce sons sutís de consola ao navegar por Big Picture.
+  soundEffectsOn: Activados
+  soundEffectsOff: Silenciados
+  soundVolume: Volume do son
+  resourcePacksSummary: '{enabled} activados · {total} en total'
+  resourcePacksEmpty: Aínda non hai paquetes de recursos instalados
+  enabledPacks: Paquetes activados
+  availablePacks: Paquetes dispoñibles
+  newsSubtitle: Últimas novidades de Minecraft e artigos do blog de XMCL
+  newsEmpty: Non hai novas dispoñibles neste momento
+  randomInstance: Sorpréndeme
+  randomInstanceHint: Ir a unha instancia aleatoria da túa biblioteca
+  totalPlaytime: Tempo total xogado
+  aiAssistant: Asistente de IA
+  aiAssistantDesc: Pídelle á IA que instale mods, arranxe fallos ou xestione instancias
+  aiAssistantWorking: O asistente de IA está traballando...
+  selectControllerTitle: Seleccionar mando
+  selectControllerHint: '{count} mandos conectados — escolle cal controla Big Picture.'
+  switchController: Cambiar mando
+  switchControllerHint: Cambiar o mando activo
+  controllerSlot: 'Mando #{index}'
+  pcNoticeTitle: Deseñado para mandos e televisores
+  pcNoticeBody: Non se detectou ningún mando. O Modo Big Picture funciona mellor cun mando, aínda que podes navegar con teclado e rato ou volver ao modo escritorio en calquera momento.
+  pcNoticeDismiss: Entendido
   description: Experiencia a pantalla completa para sofá e mando inspirada en Steam Big Picture.
   enter: Entrar no Modo Big Picture
   exit: Saír de Big Picture

@@ -165,6 +165,23 @@ describe('dedicatedRental UI helpers', () => {
     expect(isValidDedicatedSubdomain(empty)).toBe(true)
   })
 
+  it('shares concurrent rental steps across panels and retries failed bootstrap', async () => {
+    const api = {
+      reconcileDedicatedRentalService: vi.fn().mockResolvedValue({}),
+      bootstrapDedicatedRentalService: vi.fn().mockRejectedValueOnce(new Error('retry')).mockResolvedValue({}),
+      releaseDedicatedRentalService: vi.fn().mockResolvedValue({}),
+    }
+    const bootstrap = () => advanceDedicatedServerStep(api, makeRecord('bootstrapping', '1.2.3.4'))
+    await expect(Promise.all([bootstrap(), bootstrap()])).rejects.toThrow('retry')
+    expect(api.bootstrapDedicatedRentalService).toHaveBeenCalledTimes(1)
+    await bootstrap()
+    await bootstrap()
+    expect(api.bootstrapDedicatedRentalService).toHaveBeenCalledTimes(2)
+    const release = () => advanceDedicatedServerStep(api, makeRecord('saved', '1.2.3.4'))
+    await Promise.all([release(), release()])
+    expect(api.releaseDedicatedRentalService).toHaveBeenCalledTimes(1)
+  })
+
   it('advances creating -> bootstrapping (once) -> saved -> releasing', async () => {
     const reconcileDedicatedRentalService = vi.fn().mockResolvedValue({})
     const bootstrapDedicatedRentalService = vi.fn().mockResolvedValue({})
@@ -174,13 +191,12 @@ describe('dedicatedRental UI helpers', () => {
       bootstrapDedicatedRentalService,
       releaseDedicatedRentalService,
     }
-    const bootstrapped = new Set<string>()
 
-    await advanceDedicatedServerStep(api, makeRecord('creating'), bootstrapped)
-    await advanceDedicatedServerStep(api, makeRecord('bootstrapping', '1.2.3.4'), bootstrapped)
-    await advanceDedicatedServerStep(api, makeRecord('bootstrapping', '1.2.3.4'), bootstrapped)
-    await advanceDedicatedServerStep(api, makeRecord('saved', '1.2.3.4'), bootstrapped)
-    await advanceDedicatedServerStep(api, makeRecord('releasing', '1.2.3.4'), bootstrapped)
+    await advanceDedicatedServerStep(api, makeRecord('creating'))
+    await advanceDedicatedServerStep(api, makeRecord('bootstrapping', '1.2.3.4'))
+    await advanceDedicatedServerStep(api, makeRecord('bootstrapping', '1.2.3.4'))
+    await advanceDedicatedServerStep(api, makeRecord('saved', '1.2.3.4'))
+    await advanceDedicatedServerStep(api, makeRecord('releasing', '1.2.3.4'))
 
     expect(reconcileDedicatedRentalService).toHaveBeenCalledTimes(2)
     expect(bootstrapDedicatedRentalService).toHaveBeenCalledTimes(1)

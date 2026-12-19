@@ -3,11 +3,24 @@ import { type InjectionKey, ref, watch } from 'vue'
 import { useGamepad } from './gamepad'
 import { BaseServiceKey } from '@xmcl/runtime-api'
 import { useService } from './service'
+import { type BigPictureSoundType, playBigPictureTone } from './bigPictureSound'
+
+export type BigPictureUiScale = 'compact' | 'normal' | 'large'
+export type BigPictureClockFormat = 'auto' | '12h' | '24h'
+export type BigPictureLibrarySort = 'recent' | 'name' | 'playtime' | 'favorites'
 
 export const useBigPicture = createGlobalState(() => {
   const isBigPicture = ref(false)
   const defaultLaunch = useLocalStorage('big_picture_default_launch', false)
   const autoOnGamepad = useLocalStorage('big_picture_auto_gamepad', false)
+  const performanceMode = useLocalStorage('big_picture_performance_mode', false)
+  const soundEffects = useLocalStorage('big_picture_sound_effects', true)
+  const soundVolume = useLocalStorage('big_picture_sound_volume', 0.25)
+  const pcNoticeDismissed = useLocalStorage('big_picture_pc_notice_dismissed', false)
+  const uiScale = useLocalStorage<BigPictureUiScale>('big_picture_ui_scale', 'normal')
+  const clockFormat = useLocalStorage<BigPictureClockFormat>('big_picture_clock_format', 'auto')
+  const librarySort = useLocalStorage<BigPictureLibrarySort>('big_picture_library_sort', 'recent')
+  const favoriteInstances = useLocalStorage<string[]>('big_picture_favorites', [])
   const userExitedInSession = ref(false)
   const pendingBigPicture = ref(false)
   let ownedFullscreen = false
@@ -159,10 +172,40 @@ export const useBigPicture = createGlobalState(() => {
     return false
   }
 
+  function isFavorite(path: string): boolean {
+    return favoriteInstances.value.includes(path)
+  }
+
+  function toggleFavorite(path: string): boolean {
+    if (!path) return false
+    const idx = favoriteInstances.value.indexOf(path)
+    if (idx >= 0) {
+      favoriteInstances.value = favoriteInstances.value.filter((p) => p !== path)
+      return false
+    }
+    favoriteInstances.value = [...favoriteInstances.value, path]
+    return true
+  }
+
+  function playSound(type: BigPictureSoundType) {
+    playBigPictureTone(type, soundEffects.value, soundVolume.value)
+  }
+
   return {
     isBigPicture,
     defaultLaunch,
     autoOnGamepad,
+    performanceMode,
+    soundEffects,
+    soundVolume,
+    pcNoticeDismissed,
+    uiScale,
+    clockFormat,
+    librarySort,
+    favoriteInstances,
+    isFavorite,
+    toggleFavorite,
+    playSound,
     enterBigPicture,
     exitBigPicture,
     flushPendingBigPicture,
