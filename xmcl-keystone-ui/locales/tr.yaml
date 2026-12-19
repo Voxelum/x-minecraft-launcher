@@ -2269,6 +2269,25 @@ setting:
   appImageAutoInstall: Çıkışta indirilen güncellemeleri yükle
   appImageExternalUpdateHint: Bir uygulama yöneticisiyle yüklendiyse güncellemeyi oradan yapın ve harici modu koruyun. Aksi halde AppImage dosyasını mevcut yolunda kendiniz değiştirin. XMCL harici modda güncelleme indirmez veya yüklemez; uygulama yöneticisi kayıtlarını ya da masaüstü girişlerini de değiştirmez.
   appImageSelfUpdateHint: Kendi kendine yönetimi yalnızca uygulama yöneticisinin değil, sizin yönettiğiniz bir AppImage için seçin. Yerleşik güncellemeler, dosya adında sürüm numarası bulunmayan mutlak bir AppImage yolu gerektirir (örneğin xmcl.AppImage). Ad 0.73.0 gibi bir sürüm içeriyorsa XMCL'yi kapatın, dosyayı kendiniz yeniden adlandırın, masaüstü girişinizi bu sabit yolu kullanacak şekilde güncelleyin ve uygulamayı yeniden başlatın. O zamana kadar güncellemeler elle yapılmalıdır. XMCL dosyaları sizin için yeniden adlandırmaz. Modu değiştirdikten sonra güncellemeleri tekrar kontrol edin.
+  themeExportZip: ".zip Dışa Aktar"
+  communityThemes:
+    title: "Topluluk Temaları"
+    description: "XMCL topluluğu tarafından yapılan temaları inceleyin, indirin ve uygulayın."
+    browse: "Temalara Göz At"
+    submit: "Tema Gönder"
+    searchPlaceholder: "Ad, yazar veya etikete göre ara…"
+    allTags: "Tümü"
+    loading: "Temalar yükleniyor…"
+    empty: "Henüz topluluk teması yok."
+    noMatch: "Filtreyle eşleşen tema yok."
+    downloads: "{count} indirme"
+    install: "Yükle ve Uygula"
+    reapply: "Yeniden Uygula"
+    loadFailed: "Temalar yüklenemedi."
+    installFailed: "Tema yüklenemedi."
+    sortDownloads: "En çok indirilen"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Global
   globalHint: Bu ayar global ayarı takip edecektir

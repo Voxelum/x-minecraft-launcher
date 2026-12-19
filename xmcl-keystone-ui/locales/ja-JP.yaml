@@ -2454,6 +2454,25 @@ setting:
   appImageAutoInstall: 終了時にダウンロード済み更新をインストール
   appImageExternalUpdateHint: アプリ管理ツールからインストールした場合は、外部モードのままそのツールで更新してください。それ以外の場合は、現在のパスにある AppImage をご自身で置き換えてください。外部モードでは XMCL は更新をダウンロード・インストールせず、アプリ管理ツールの記録やデスクトップエントリも変更しません。
   appImageSelfUpdateHint: アプリ管理ツールではなく、ご自身で管理する AppImage に限り自己管理を選択してください。組み込み更新には、ファイル名にバージョン番号を含まない AppImage の絶対パス（例として xmcl.AppImage）が必要です。名前に 0.73.0 などのバージョンが含まれている場合は、XMCL を終了し、ご自身でファイル名を変更して、デスクトップエントリをその固定パスに更新した後、再起動してください。それまでは手動で更新する必要があります。XMCL がファイル名を変更することはありません。モード変更後は、再度更新を確認してください。
+  themeExportZip: ".zip をエクスポート"
+  communityThemes:
+    title: "コミュニティテーマ"
+    description: "XMCL コミュニティが作成したテーマを閲覧・ダウンロードして適用します。"
+    browse: "テーマを探す"
+    submit: "テーマを投稿"
+    searchPlaceholder: "名前・作者・タグで検索…"
+    allTags: "すべて"
+    loading: "テーマを読み込み中…"
+    empty: "利用可能なテーマはまだありません。"
+    noMatch: "条件に一致するテーマがありません。"
+    downloads: "{count} ダウンロード"
+    install: "インストールして適用"
+    reapply: "再適用"
+    loadFailed: "テーマの読み込みに失敗しました。"
+    installFailed: "テーマのインストールに失敗しました。"
+    sortDownloads: "ダウンロード順"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: グローバル
   globalHint: グローバル設定に従います

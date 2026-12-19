@@ -2470,6 +2470,25 @@ setting:
   appImageAutoInstall: Pasang pembaruan yang diunduh saat keluar
   appImageExternalUpdateHint: Jika dipasang melalui pengelola aplikasi, perbarui di sana dan pertahankan mode eksternal. Jika tidak, ganti sendiri AppImage pada jalurnya saat ini. Dalam mode eksternal, XMCL tidak mengunduh atau memasang pembaruan dan tidak mengubah catatan pengelola aplikasi atau entri desktop.
   appImageSelfUpdateHint: Pilih kelola mandiri hanya untuk AppImage yang Anda kelola sendiri, bukan yang dikelola oleh pengelola aplikasi. Pembaruan bawaan memerlukan jalur absolut AppImage tanpa nomor versi dalam nama berkas (misalnya xmcl.AppImage). Jika namanya mengandung versi seperti 0.73.0, tutup XMCL, ubah sendiri nama berkas, perbarui entri desktop Anda agar menggunakan jalur tetap tersebut, lalu jalankan kembali aplikasi. Sampai saat itu pembaruan tetap dilakukan secara manual. XMCL tidak akan mengubah nama berkas untuk Anda. Setelah mengubah mode, periksa pembaruan lagi.
+  themeExportZip: "Ekspor sebagai .zip"
+  communityThemes:
+    title: "Tema komunitas"
+    description: "Jelajahi, unduh, dan terapkan tema buatan komunitas XMCL."
+    browse: "Jelajahi tema"
+    submit: "Kirim tema"
+    searchPlaceholder: "Cari berdasarkan nama, pembuat, atau tag…"
+    allTags: "Semua"
+    loading: "Memuat tema…"
+    empty: "Belum ada tema komunitas."
+    noMatch: "Tidak ada tema yang sesuai dengan filter."
+    downloads: "{count} unduhan"
+    install: "Pasang dan terapkan"
+    reapply: "Terapkan kembali tema"
+    loadFailed: "Gagal memuat tema."
+    installFailed: "Gagal memasang tema."
+    sortDownloads: "Paling banyak diunduh"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Global
   globalHint: Pengaturan ini akan mengikuti pengaturan global

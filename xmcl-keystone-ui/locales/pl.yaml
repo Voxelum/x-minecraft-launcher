@@ -2493,6 +2493,25 @@ setting:
   appImageAutoInstall: Zainstaluj pobrane aktualizacje przy zamykaniu
   appImageExternalUpdateHint: Jeśli instalacja odbyła się przez menedżer aplikacji, aktualizuj za jego pomocą i zachowaj tryb zewnętrzny. W przeciwnym razie samodzielnie zastąp plik AppImage w jego obecnej lokalizacji. W trybie zewnętrznym XMCL nie pobiera ani nie instaluje aktualizacji oraz nie zmienia wpisów menedżera aplikacji ani skrótów na pulpicie.
   appImageSelfUpdateHint: Wybierz tryb samodzielnego zarządzania tylko dla pliku AppImage, którym zarządzasz samodzielnie, a nie za pomocą menedżera aplikacji. Wbudowane aktualizacje wymagają bezwzględnej ścieżki do AppImage bez numeru wersji w nazwie pliku (na przykład xmcl.AppImage). Jeśli nazwa zawiera wersję, taką jak 0.73.0, zamknij XMCL, samodzielnie zmień nazwę pliku, zaktualizuj swój skrót na pulpicie, aby wskazywał tę stałą ścieżkę, i ponownie uruchom aplikację. Do tego czasu aktualizacje pozostaną ręczne. XMCL nie zmieni nazw plików za Ciebie. Po zmianie trybu ponownie sprawdź dostępność aktualizacji.
+  themeExportZip: "Eksportuj .zip"
+  communityThemes:
+    title: "Motywy społeczności"
+    description: "Przeglądaj, pobieraj i stosuj motywy stworzone przez społeczność XMCL."
+    browse: "Przeglądaj motywy"
+    submit: "Dodaj motyw"
+    searchPlaceholder: "Szukaj po nazwie, autorze lub tagu…"
+    allTags: "Wszystkie"
+    loading: "Ładowanie motywów…"
+    empty: "Brak dostępnych motywów społeczności."
+    noMatch: "Żaden motyw nie pasuje do filtra."
+    downloads: "Pobrań: {count}"
+    install: "Zainstaluj i zastosuj"
+    reapply: "Zastosuj ponownie"
+    loadFailed: "Nie udało się załadować motywów."
+    installFailed: "Nie udało się zainstalować motywu."
+    sortDownloads: "Najpopularniejsze"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Globalne
   globalHint: To ustawienie będzie zgodne z ustawieniem globalnym

@@ -1,12 +1,12 @@
 import { getRestoreGate } from '~/infra/restoreGate'
 import { recoverRestore } from '~/infra/recoverRestore'
-import { ThemeService as IThemeService, MediaData, StoredTheme, ThemeData, ThemeServiceKey } from '@xmcl/runtime-api'
-import { open, openEntryReadStream, readAllEntries } from '@xmcl/unzip'
+import { CommunityTheme, ThemeService as IThemeService, MediaData, StoredTheme, ThemeData, ThemeServiceKey } from '@xmcl/runtime-api'
+import { downloadPackage, fetchCatalog, fetchCounts, recordDownload } from './communityThemes'
+import { importThemeArchive, MAX_CSS_SIZE } from './importTheme'
 import { fileTypeFromFile as fromFile } from 'file-type'
-import { createWriteStream } from 'fs'
-import { copyFile, emptyDir, ensureDir, existsSync, move, readdir, readFile, readJSON, unlink, writeFile, writeJson } from 'fs-extra'
-import { basename, dirname, join } from 'path'
-import { pipeline } from 'stream/promises'
+import { copyFile, ensureDir, existsSync, move, readdir, readFile, readJSON, stat, unlink, writeFile, writeJson } from 'fs-extra'
+import { Mutex } from 'async-mutex'
+import { basename, join } from 'path'
 import { Inject, LauncherAppKey } from '~/app'
 import { AbstractService, ExposeServiceKey } from '~/service'
 import { writeZipFile } from '~/util/zip'
@@ -14,7 +14,6 @@ import { LauncherApp } from '../app/LauncherApp'
 import { ZipFile } from 'yazl'
 import { getDesktopWallpaper } from './getDesktopWallpaper'
 
-const MAX_CSS_SIZE = 1024 * 1024 // 1 MB
 /**
  * The single custom CSS file for the current theme. It lives next to theme.json
  * and is bundled into / replaced by the theme zip. The enable/disable state is
@@ -29,7 +28,7 @@ export class ThemeService extends AbstractService implements IThemeService {
       await recoverRestore(app)
       await this.migrateThemeFolder()
     })
-    getRestoreGate(app).guardMethods(this, ['addMedia', 'removeMedia', 'setCurrentTheme', 'saveThemeToStore', 'loadThemeFromStore', 'deleteStoredTheme', 'importTheme', 'setCustomCss'])
+    getRestoreGate(app).guardMethods(this, ['addMedia', 'removeMedia', 'setCurrentTheme', 'saveThemeToStore', 'loadThemeFromStore', 'deleteStoredTheme', 'importTheme', 'setCustomCss', 'installCommunityTheme'])
   }
 
   /**
@@ -148,24 +147,20 @@ export class ThemeService extends AbstractService implements IThemeService {
 
   private async createXTheme(data: ThemeData, mediaSourceFolder: string, destinationFile: string) {
     const zipFile = new ZipFile()
-    for (const asset of Object.values(data.assets ?? {})) {
-      if (Array.isArray(asset)) {
-        for (const media of asset) {
-          const url = media.url
-          const fileName = url.substring(url.lastIndexOf('/') + 1)
-          const realPath = join(mediaSourceFolder, fileName)
-          if (existsSync(realPath)) {
-            zipFile.addFile(realPath, `assets/${fileName}`)
-          }
-        }
-      } else if (asset?.url) {
-        const url = asset.url
-        const fileName = url.substring(url.lastIndexOf('/') + 1)
-        const realPath = join(mediaSourceFolder, fileName)
-        if (existsSync(realPath)) {
-          zipFile.addFile(realPath, `assets/${fileName}`)
-        }
+    const files = new Set<string>()
+    for (const media of Object.values(data.assets ?? {}).flat()) {
+      if (!media?.url?.startsWith('http://launcher/theme-media/')) continue
+      const fileName = basename(media.url)
+      if (files.has(fileName)) continue
+      let realPath = join(mediaSourceFolder, fileName)
+      if (!existsSync(realPath)) {
+        // Legacy migration may already have moved a shared asset to theme-media.
+        if (mediaSourceFolder === this.getAppDataPath('theme-media')) throw new Error('Missing theme asset')
+        realPath = this.getAppDataPath('theme-media', fileName)
+        if (!existsSync(realPath)) continue
       }
+      files.add(fileName)
+      zipFile.addFile(realPath, `assets/${fileName}`)
     }
     zipFile.addBuffer(Buffer.from(JSON.stringify(data, null, 2)), 'theme.json')
     // Bundle the single custom CSS file so it travels with the theme. The
@@ -228,7 +223,7 @@ export class ThemeService extends AbstractService implements IThemeService {
   async setCurrentTheme(data: ThemeData): Promise<void> {
     await recoverRestore(this.app)
     const themeFile = this.getAppDataPath('theme.json')
-    await writeJson(themeFile, data, { spaces: 2 })
+    await this.writeCurrent(() => writeJson(themeFile, data, { spaces: 2 }))
   }
 
   async getStoredThemes(): Promise<StoredTheme[]> {
@@ -297,7 +292,7 @@ export class ThemeService extends AbstractService implements IThemeService {
       throw new Error('No current theme to export')
     }
 
-    if (!destinationFile.endsWith('.xtheme')) {
+    if (!/\.(xtheme|zip)$/i.test(destinationFile)) {
       destinationFile += '.xtheme'
     }
 
@@ -309,71 +304,28 @@ export class ThemeService extends AbstractService implements IThemeService {
 
   async importTheme(zipFilePath: string): Promise<ThemeData> {
     await recoverRestore(this.app)
-    const zipFile = await open(zipFilePath)
-    const entries = await readAllEntries(zipFile)
-    const themeEntry = entries.find(e => e.fileName === 'theme.json')
-    if (!themeEntry) {
-      throw new Error('Invalid theme file: missing theme.json')
-    }
+    const name = basename(zipFilePath).replace(/\.(xtheme|zip)$/i, '')
+    return this.applyArchive(zipFilePath, name)
+  }
 
-    // Read theme.json from zip
-    const readable = await openEntryReadStream(zipFile, themeEntry)
-    const themeJsonContent = await new Promise<Buffer>((resolve, reject) => {
-      const buffers: Buffer[] = []
-      readable.on('data', (chunk) => { buffers.push(chunk) })
-      readable.on('end', () => resolve(Buffer.concat(buffers)))
-      readable.on('error', reject)
+  private readonly themeWrites = new Mutex()
+  private themeRevision = 0
+
+  private writeCurrent(write: () => Promise<void>) {
+    // A draft queued during extraction is still valid if the import fails.
+    const revision = this.themeRevision
+    return this.themeWrites.runExclusive(async () => {
+      if (revision === this.themeRevision) await write()
     })
-    const data = JSON.parse(themeJsonContent.toString()) as ThemeData
+  }
 
-    // Clear and recreate theme-media folder
-    const mediaFolder = this.getAppDataPath('theme-media')
-    await emptyDir(mediaFolder)
-
-    // Extract assets to the media folder and capture the single custom CSS file.
-    let importedCss = ''
-    const promises: Promise<void>[] = []
-    for (const e of entries) {
-      if (e.fileName === 'theme.json') {
-        continue
-      }
-      if (e.fileName === CUSTOM_CSS_FILE) {
-        const entryReadable = await openEntryReadStream(zipFile, e)
-        const buffers: Buffer[] = []
-        for await (const chunk of entryReadable) {
-          buffers.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
-        }
-        importedCss = Buffer.concat(buffers).toString('utf-8')
-        continue
-      }
-      if (e.fileName.startsWith('assets/')) {
-        const fileName = e.fileName.substring('assets/'.length)
-        if (!fileName) continue
-        const filePath = join(mediaFolder, fileName)
-        await ensureDir(dirname(filePath))
-        const entryReadable = await openEntryReadStream(zipFile, e)
-        const writable = createWriteStream(filePath)
-        promises.push(pipeline(entryReadable, writable))
-      }
-    }
-
-    await Promise.all(promises)
-
-    // Write theme.json
-    await this.setCurrentTheme(data)
-
-    // Automatically save the imported theme to store
-    const themeName = basename(zipFilePath, '.xtheme')
-    const themesPath = this.getAppDataPath('themes')
-    await ensureDir(themesPath)
-    const destinationFile = join(themesPath, `${themeName}.xtheme`)
-    await copyFile(zipFilePath, destinationFile)
-
-    // Custom CSS lifecycle is bound to the theme: replace the current css file
-    // with whatever the imported theme ships (empty if it ships none).
-    await this.setCustomCss(importedCss)
-
-    return data
+  private applyArchive(source: string | Buffer, name: string, reapply = false) {
+    return this.themeWrites.runExclusive(async () => {
+      const { css, data } = await importThemeArchive(this.getAppDataPath(), source, name, reapply)
+      this.themeRevision++
+      this.emit('custom-css-changed', css)
+      return data
+    })
   }
 
   private getCustomCssPath() {
@@ -387,10 +339,38 @@ export class ThemeService extends AbstractService implements IThemeService {
 
   async setCustomCss(css: string): Promise<void> {
     await recoverRestore(this.app)
-    if (css.length > MAX_CSS_SIZE) {
+    if (Buffer.byteLength(css) > MAX_CSS_SIZE) {
       throw new Error('CSS content exceeds maximum size of 1 MB')
     }
-    await writeFile(this.getCustomCssPath(), css, 'utf-8')
-    this.emit('custom-css-changed', css)
+    await this.writeCurrent(async () => {
+      await writeFile(this.getCustomCssPath(), css, 'utf-8')
+      this.emit('custom-css-changed', css)
+    })
+  }
+
+  private catalog = new Map<string, CommunityTheme>()
+
+  async getCommunityThemes(): Promise<CommunityTheme[]> {
+    this.catalog = await fetchCatalog(this.app.fetch)
+    return Array.from(this.catalog.values())
+  }
+
+  async getCommunityThemeDownloads() {
+    return fetchCounts(this.app.fetch, Array.from(this.catalog.keys()))
+  }
+
+  async installCommunityTheme(key: string) {
+    await recoverRestore(this.app)
+    // Only the main process resolves the URL, size and checksum. IPC passes a plain key.
+    const theme = this.catalog.get(key)
+    if (!theme) throw new Error('Unknown community theme')
+    const name = `${theme.id}-${theme.version}`
+    const path = this.getAppDataPath('themes', `${name}.xtheme`)
+    const stored = existsSync(path)
+    if (stored && (await stat(path)).size !== theme.bytes) throw new Error('Theme name already in use')
+    const buffer = await downloadPackage(this.app.fetch, theme, stored ? await readFile(path) : undefined)
+    const data = await this.applyArchive(buffer, name, stored)
+    if (!stored) void recordDownload(this.app.fetch, key).catch(() => {})
+    return { data, downloaded: !stored }
   }
 }

@@ -2367,6 +2367,25 @@ setting:
   appImageAutoInstall: PUT IN DOWNLODED UPDATES WEN BAI BAI
   appImageExternalUpdateHint: IF APP MANAGR PUT IT IN, UPDATE THR N KEEP OUTSYD MODE. ELSE SWAP APPIMAGE URSELF AT SAME PATH. IN OUTSYD MODE XMCL NO LEECH OR INSTALL UPDATES, N NO CHANGE APP MANAGR RECORDS OR DESKTOP ENTRIES.
   appImageSelfUpdateHint: ONLY PIK SELF-BOSS FOR APPIMAGE U MANAGE URSELF, NOT APP MANAGR. IN-HOUS UPDATES WUNTS ABSOLOOT APPIMAGE PATH WID NO VERSHUN NUMBR IN FILE NAEM (LIEK XMCL.APPIMAGE). IF NAEM HAS VERSHUN LIEK 0.73.0, QUIT XMCL, RENAEM FILE URSELF, UPDATE UR DESKTOP ENTRY TO DAT STAY-PUT PATH, DEN START AGIN. TIL DEN, UPDATE BY PAW. XMCL WONT RENAEM FILES FOR U. AFTUR CHANGIN MODES, CHECK FOR UPDATES AGIN.
+  themeExportZip: "Save az .zip"
+  communityThemes:
+    title: "Kitteh Themez"
+    description: "Look at, grab an use themez made by XMCL kittehs."
+    browse: "See themez"
+    submit: "Send mah theme"
+    searchPlaceholder: "Find by name, kitteh or tag…"
+    allTags: "All teh thingz"
+    loading: "Gettin themez…"
+    empty: "No themez yet. Sad kitteh."
+    noMatch: "No themez match dat."
+    downloads: "{count} downloadz"
+    install: "Install an use"
+    reapply: "Use dis theme again"
+    loadFailed: "Cant get themez."
+    installFailed: "Cant install dis theme."
+    sortDownloads: "Most downloadz"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: GLOBAL
   globalHint: THIS SETTING WILL FOLLOW DA GLOBAL SETTING

@@ -2367,6 +2367,25 @@ setting:
   appImageAutoInstall: Instalar actualizacións descargadas ao saír
   appImageExternalUpdateHint: Se se instalou mediante un xestor de aplicacións, actualice desde el e manteña o modo externo. En caso contrario, substitúa vostede mesmo a AppImage na súa ruta actual. No modo externo, XMCL non descarga nin instala actualizacións e non modifica os rexistros do xestor de aplicacións nin as entradas do escritorio.
   appImageSelfUpdateHint: Escolla a autoxestión só para unha AppImage que xestione vostede mesmo, non un xestor de aplicacións. As actualizacións integradas requiren unha ruta absoluta á AppImage sen número de versión no nome do ficheiro (por exemplo xmcl.AppImage). Se o nome contén unha versión como 0.73.0, peche XMCL, renomee vostede mesmo o ficheiro, actualice a súa entrada do escritorio para usar esa ruta estable e inicie de novo a aplicación. Ata entón as actualizacións serán manuais. XMCL non renomeará os ficheiros por vostede. Despois de cambiar de modo, comprobe de novo se hai actualizacións.
+  themeExportZip: "Exportar como .zip"
+  communityThemes:
+    title: "Temas da comunidade"
+    description: "Explora, descarga e aplica temas da comunidade de XMCL."
+    browse: "Explorar temas"
+    submit: "Enviar tema"
+    searchPlaceholder: "Buscar por nome, autor ou etiqueta…"
+    allTags: "Todos"
+    loading: "Cargando temas…"
+    empty: "Aínda non hai temas."
+    noMatch: "Ningún tema coincide co filtro."
+    downloads: "{count} descargas"
+    install: "Instalar e aplicar"
+    reapply: "Volver aplicar o tema"
+    loadFailed: "Non se puideron cargar os temas."
+    installFailed: "Non se puido instalar o tema."
+    sortDownloads: "Máis descargados"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling

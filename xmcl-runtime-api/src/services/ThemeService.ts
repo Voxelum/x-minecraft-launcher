@@ -48,6 +48,26 @@ export interface StoredTheme {
   name: string
 }
 
+export interface CommunityTheme {
+  id: string
+  version: string
+  name: string
+  author: string
+  description: string
+  license?: string
+  tags: string[]
+  ui: string
+  formatVersion: number
+  bytes: number
+  sha256: string
+  mediaTypes?: string[]
+  hasCustomCss?: boolean
+  assetCount?: number
+  packageUrl: string
+  previewUrl: string
+  previewUrls?: string[]
+}
+
 export interface ThemeService extends GenericEventEmitter<ThemeServiceEventMap> {
   /**
    * Add a new media (music, picture) to the global theme.
@@ -145,6 +165,9 @@ export interface ThemeService extends GenericEventEmitter<ThemeServiceEventMap> 
    * @param css The CSS content
    */
   setCustomCss(css: string): Promise<void>
+  getCommunityThemes(): Promise<CommunityTheme[]>
+  getCommunityThemeDownloads(): Promise<Record<string, number>>
+  installCommunityTheme(key: string): Promise<{ data: ThemeData; downloaded: boolean }>
 }
 
 export const ThemeServiceKey: ServiceKey<ThemeService> = 'ThemeService'

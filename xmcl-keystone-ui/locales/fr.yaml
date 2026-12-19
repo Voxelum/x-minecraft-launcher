@@ -2469,6 +2469,25 @@ setting:
   appImageAutoInstall: Installer les mises à jour téléchargées en quittant
   appImageExternalUpdateHint: Si l'application a été installée avec un gestionnaire d'applications, mettez-la à jour depuis celui-ci et conservez le mode externe. Sinon, remplacez vous-même l'AppImage à son emplacement actuel. En mode externe, XMCL ne télécharge ni n'installe de mises à jour et ne modifie ni les données du gestionnaire d'applications ni les entrées de bureau.
   appImageSelfUpdateHint: Choisissez le mode autogéré uniquement pour une AppImage que vous gérez vous-même, et non pour une AppImage gérée par un gestionnaire d'applications. Les mises à jour intégrées nécessitent un chemin absolu vers l'AppImage dont le nom de fichier ne contient aucun numéro de version (par exemple xmcl.AppImage). Si le nom contient une version comme 0.73.0, quittez XMCL, renommez le fichier vous-même, modifiez votre entrée de bureau pour utiliser ce chemin stable, puis relancez l'application. D'ici là, les mises à jour restent manuelles. XMCL ne renomme pas les fichiers à votre place. Après avoir changé de mode, recherchez à nouveau les mises à jour.
+  themeExportZip: "Exporter en .zip"
+  communityThemes:
+    title: "Thèmes de la communauté"
+    description: "Parcourez, téléchargez et appliquez des thèmes créés par la communauté XMCL."
+    browse: "Parcourir les thèmes"
+    submit: "Soumettre un thème"
+    searchPlaceholder: "Rechercher par nom, auteur ou étiquette…"
+    allTags: "Tous"
+    loading: "Chargement des thèmes…"
+    empty: "Aucun thème communautaire disponible."
+    noMatch: "Aucun thème ne correspond au filtre."
+    downloads: "{count} téléchargements"
+    install: "Installer et appliquer"
+    reapply: "Réappliquer"
+    loadFailed: "Impossible de charger les thèmes."
+    installFailed: "Échec de l'installation du thème."
+    sortDownloads: "Plus téléchargés"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Global
   globalHint: Ce réglage sera global

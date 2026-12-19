@@ -2544,6 +2544,25 @@ setting:
   useProxyDescription: 使用代理服务器可以某些服务的访问
   viewBackgroundMusic: 查看背景音乐
   useDesktopBackground: 使用当前桌面壁纸
+  themeExportZip: "导出 .zip"
+  communityThemes:
+    title: "社区主题"
+    description: "浏览、下载并应用由 XMCL 社区制作的主题。"
+    browse: "浏览主题"
+    submit: "提交主题"
+    searchPlaceholder: "按名称、作者或标签搜索主题…"
+    allTags: "全部"
+    loading: "正在加载社区主题…"
+    empty: "暂无可用的社区主题。"
+    noMatch: "没有符合筛选条件的主题。"
+    downloads: "{count} 次下载"
+    install: "安装并应用"
+    reapply: "重新应用"
+    loadFailed: "加载社区主题失败。"
+    installFailed: "安装主题失败。"
+    sortDownloads: "下载最多"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: 全局配置
   globalHint: 此配置已使用全局配置
