@@ -380,7 +380,7 @@
       />
     </template>
   </SettingItem>
-  <CustomCssEditor v-if="cssEnabled" :css="cssContent" @update:css="saveCss" />
+  <CustomCssEditor v-if="cssEnabled" :key="cssEditorKey" :css="cssContent" @update:css="saveCss" />
   <v-divider v-if="!props.dense && !isInstance" class="my-3" />
   <v-snackbar v-model="shareFailed" color="error">{{ t('shared.failed') }}</v-snackbar>
   <SettingItem v-if="!isInstance" :title="t('setting.themeShare')" :description="t('setting.themeShareDescription')">
@@ -642,6 +642,9 @@ const { open: openAgentChat } = useAgentChatOpen()
 
 const isInstance = computed(() => !!props.instancePath)
 const cssEnabled = computed(() => props.theme.customCssEnabled ?? false)
+// Drop pending drafts even if the next theme happens to contain identical CSS.
+const cssEditorKey = ref(0)
+watch(() => props.theme, () => { cssEditorKey.value++ })
 const cssContent = computed(() =>
   isInstance.value ? instanceThemeCtx.customCss.value : globalCustomCss.css.value,
 )
