@@ -94,18 +94,23 @@
       </v-menu>
     </div>
 
-    <BaseSettingJavaForgeZip v-if="(runtime.forge || runtime.neoForged) && !runtime.fabricLoader && !runtime.quiltLoader" :key="instance.path" />
-  </SettingCard>
+    <BaseSettingJavaForgeZip
+      v-if="(runtime.forge || runtime.neoForged) && !runtime.fabricLoader && !runtime.quiltLoader"
+      :key="instance.path"
+    />
 
-  <SettingCard :title="t('java.memory')" icon="memory">
-    <template #header-action>
+    <!-- Memory subsection -->
+    <div class="java-subheader flex items-center gap-2 px-2 mt-8 mb-5">
+      <v-icon start color="primary" size="small">memory</v-icon>
+      <span class="text-subtitle-1 font-weight-medium select-none flex items-center">
+        {{ t('java.memory') }}
+      </span>
       <BaseSettingGlobalLabel
         :global="isGlobalAssignMemory"
         @click="gotoSetting"
         @clear="resetAssignMemory"
       />
-    </template>
-    <div class="px-2 mb-5">
+      <v-spacer />
       <SettingJavaMemoryAssign :value="assignMemory" @input="assignMemory = $event" />
     </div>
     <div class="px-2">

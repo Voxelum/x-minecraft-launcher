@@ -96,6 +96,43 @@ describe('generateLaunchOptionsWithGlobal Java options', () => {
   })
 })
 
+describe('Forge ZIP index opt-in', () => {
+  const forge = { minecraft: '1.20.1', forge: '47.3.0' }
+  const neo = { minecraft: '1.21.1', neoForged: '21.1.80' }
+
+  async function enabled(runtime: Partial<Instance['runtime']>, optIn: boolean | undefined, options: Partial<Parameters<typeof generateLaunchOptionsWithGlobal>[3]> = {}) {
+    const result = await generateLaunchOptionsWithGlobal(
+      createInstance({ runtime: runtime as Instance['runtime'], forgeZipIndex: optIn }),
+      { authority: '' } as UserProfile,
+      'custom-version',
+      { ...baseOptions, ...options },
+    )
+    return !!result.forgeZipIndex
+  }
+
+  test('requires the instance opt-in and respects a one-off opt-out', async () => {
+    expect(await enabled(forge, undefined)).toBe(false)
+    expect(await enabled(forge, false, { overrides: { forgeZipIndex: true } })).toBe(false)
+    expect(await enabled(neo, true, { overrides: { forgeZipIndex: false } })).toBe(false)
+    expect(await enabled(forge, true)).toBe(true)
+    expect(await enabled({ ...forge, forge: '1.20.1-47.3.0' }, true)).toBe(true)
+    expect(await enabled(neo, true)).toBe(true)
+  })
+
+  test('cannot be forced on for dry runs, servers or unsupported loaders', async () => {
+    const overrides = { forgeZipIndex: true }
+    expect(await enabled(neo, true, { overrides, dry: true })).toBe(false)
+    expect(await enabled(forge, true, { overrides, side: 'server' })).toBe(false)
+    expect(await enabled(neo, true, { overrides: { ...overrides, side: 'server' } })).toBe(false)
+    for (const runtime of [
+      { minecraft: '1.20.1' }, { ...forge, minecraft: '1.20.2' }, { ...neo, neoForged: '21.10.1' },
+      { ...forge, fabricLoader: '0.16.0' }, { ...neo, quiltLoader: '0.28.0' }, { ...neo, forge: '52.0.0' },
+    ]) {
+      expect(await enabled(runtime, true, { overrides })).toBe(false)
+    }
+  })
+})
+
 describe('generateLaunchOptionsWithGlobal quick play targets', () => {
   test('passes the pinned instance world to the launch options', async () => {
     const options = await generateLaunchOptionsWithGlobal(

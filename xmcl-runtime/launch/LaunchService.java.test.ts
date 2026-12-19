@@ -5,6 +5,8 @@ import { withJavaRuntimeLock } from '../java/javaRuntimeLock'
 import { LaunchService } from './LaunchService'
 
 const h = vi.hoisted(() => ({
+  launch: vi.fn(),
+  prepareForgeZipIndex: vi.fn(),
   launchServer: vi.fn(),
   historyBegin: vi.fn(),
   historyComplete: vi.fn(),
@@ -13,9 +15,11 @@ const h = vi.hoisted(() => ({
 }))
 vi.mock('@xmcl/core', async (importOriginal) => ({
   ...await importOriginal<typeof import('@xmcl/core')>(),
+  launch: h.launch,
   launchServer: h.launchServer,
   createMinecraftProcessWatcher: () => (h.watcher = new EventEmitter()),
 }))
+vi.mock('./forgeZip', () => ({ prepareForgeZipIndex: h.prepareForgeZipIndex }))
 vi.mock('create-desktop-shortcuts/src/windows.vbs', () => ({ default: '' }))
 vi.mock('~/app', () => ({
   Inject: () => () => {},
@@ -82,6 +86,51 @@ describe('Java process tracking during termination', () => {
 
     await expect(service.kill(42)).rejects.toThrow('kill failed')
     expect(await service.getGameProcess(42)).toBeDefined()
+  })
+})
+
+describe('Forge ZIP agent at client launch', () => {
+  const agent = '-javaagent:/app data/forge-zip.jar'
+  const forge = [{ groupId: 'net.minecraftforge', artifactId: 'forge', version: '1.20.1-47.3.0' }]
+
+  async function start(libraries = forge, vmOptions?: string[], maxMemory?: number) {
+    const app = { mutex: undefined as unknown, platform: { os: 'linux' }, appDataPath: '/app data' }
+    app.mutex = new MutexManager(app as never)
+    const version = {
+      id: 'custom', minecraftVersion: '1.20.1', pathChain: ['/game'], inheritances: ['1.20.1'],
+      libraries, arguments: { game: [], jvm: [] },
+    }
+    const service = new LaunchService(app as never, () => '/data', { get: async () => '' } as never,
+      {} as never, { resolveLocalVersion: async () => version } as never)
+    h.launch.mockResolvedValue(Object.assign(new EventEmitter(), { pid: 43, unref: vi.fn() }))
+    h.historyBegin.mockResolvedValue(undefined)
+    await service.launch({
+      java: '/jre/bin/java', side: 'client', version: 'custom', gameDirectory: '/game',
+      user: { profiles: {}, selectedProfile: '' }, forgeZipIndex: true, vmOptions, maxMemory,
+    } as never)
+    return h.launch.mock.lastCall![0].extraJVMArgs
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    h.prepareForgeZipIndex.mockResolvedValue(agent)
+  })
+
+  it('preserves implicit JVM defaults, explicit memory and user flags', async () => {
+    expect(await start()).toEqual(expect.arrayContaining(['-Xmx2G', '-XX:+UseG1GC', agent]))
+    const customMemory = await start(forge, undefined, 4096)
+    expect(customMemory).toContain('-XX:+UseG1GC')
+    expect(customMemory).not.toContain('-Xmx2G')
+    expect(await start(forge, ['-Dfoo=bar'])).toEqual(['-Dfoo=bar', agent])
+    expect(await start(forge, [])).toEqual([agent])
+  })
+
+  it('skips resolved vanilla and falls back unchanged on preparation failure', async () => {
+    expect(await start([], [])).toEqual([])
+    expect(h.prepareForgeZipIndex).not.toHaveBeenCalled()
+    h.prepareForgeZipIndex.mockRejectedValueOnce(new Error('write failed'))
+    expect(await start(forge, ['-Dfoo=bar'])).toEqual(['-Dfoo=bar'])
+    expect(h.prepareForgeZipIndex).toHaveBeenCalledWith('/app data')
   })
 })
 

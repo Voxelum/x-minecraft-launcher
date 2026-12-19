@@ -179,8 +179,11 @@ export async function generateLaunchOptionsWithGlobal(
     world: inst.world ?? undefined,
     ...overrides,
   }
-  if (inst.forgeZipIndex && !dry && options.side === 'client' && supportsForgeZipIndex(inst.runtime)) {
+  // A one-off override may opt out, but must not bypass the instance or launch gates.
+  if (inst.forgeZipIndex && options.forgeZipIndex !== false && !dry && options.side === 'client' && supportsForgeZipIndex(inst.runtime)) {
     options.forgeZipIndex = true
+  } else {
+    delete options.forgeZipIndex
   }
   return options
 }
