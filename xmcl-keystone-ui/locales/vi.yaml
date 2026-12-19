@@ -707,6 +707,12 @@ instance:
   useSharedServersListDesc: Liên kết servers.dat với một tệp chia sẻ giữa các phiên bản
   vmOptions: Đối số JVM (JVM Options)
   vmOptionsHint: Các đối số bổ sung để truyền vào JVM
+  vmOptionsMergeMode: Gộp tùy chọn JVM
+  vmOptionsMergeModeFollowJavaProfile: Làm theo cài đặt hồ sơ Java
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Gộp tùy chọn JVM toàn cầu và hồ sơ Java với tùy chọn JVM cục bộ
+  vmOptionsMergeModeMergeGlobalAndLocal: Gộp tùy chọn JVM toàn cầu với tùy chọn JVM cục bộ
+  vmOptionsMergeModeMergeJavaProfile: Gộp tùy chọn JVM hồ sơ Java với tùy chọn JVM cục bộ
+  vmOptionsMergeModeOnlyLocal: Chỉ sử dụng tùy chọn JVM cục bộ
   vmVar: Biến môi trường
   vmVarHint: Nhấp nút + để thêm biến môi trường
   width: Chiều rộng
@@ -2236,6 +2242,9 @@ setting:
     preferredVendorDescription: Ưu tiên nhà cung cấp này khi tự động cài đặt Java.
     showAllVersions: Tất cả phiên bản
   javaProfiles: Hồ sơ Java
+  javaVmOptionsMergeMode: Gộp tùy chọn JVM
+  javaVmOptionsMergeModeMerge: Gộp tùy chọn JVM toàn cầu và hồ sơ Java
+  javaVmOptionsMergeModeOnly: Chỉ sử dụng tùy chọn JVM hồ sơ Java
   language: Ngôn ngữ
   languageDescription: Ngôn ngữ hiển thị
   latestVersion: Phiên bản mới nhất

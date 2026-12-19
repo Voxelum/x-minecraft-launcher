@@ -707,6 +707,12 @@ instance:
   useSharedServersListDesc: এটি servers.dat-কে ইনস্ট্যান্স জুড়ে একটি শেয়ার্ড ফাইলের সাথে লিঙ্ক করবে
   vmOptions: JVM বিকল্পসমূহ
   vmOptionsHint: JVM-এ পাঠানোর জন্য অতিরিক্ত আর্গুমেন্টসমূহ
+  vmOptionsMergeMode: JVM বিকল্প মার্জ করুন
+  vmOptionsMergeModeFollowJavaProfile: জাভা প্রোফাইল সেটিং অনুসরণ করুন
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: গ্লোবাল ও জাভা প্রোফাইলের JVM বিকল্পগুলোকে লোকাল JVM বিকল্পের সাথে মার্জ করুন
+  vmOptionsMergeModeMergeGlobalAndLocal: গ্লোবাল JVM বিকল্পগুলোকে লোকাল JVM বিকল্পের সাথে মার্জ করুন
+  vmOptionsMergeModeMergeJavaProfile: জাভা প্রোফাইলের JVM বিকল্পগুলোকে লোকাল JVM বিকল্পের সাথে মার্জ করুন
+  vmOptionsMergeModeOnlyLocal: শুধুমাত্র লোকাল JVM বিকল্প ব্যবহার করুন
   vmVar: এনভায়রনমেন্ট ভেরিয়েবলসমূহ
   vmVarHint: এনভায়রনমেন্ট ভেরিয়েবল যোগ করতে + বোতামে ক্লিক করুন
   width: প্রস্থ
@@ -2236,6 +2242,9 @@ setting:
     preferredVendorDescription: জাভা স্বয়ংক্রিয়ভাবে ইনস্টল করার সময় এই সরবরাহকারীকে অগ্রাধিকার দেওয়া হয়।
     showAllVersions: সব সংস্করণ
   javaProfiles: জাভা প্রোফাইল
+  javaVmOptionsMergeMode: JVM বিকল্প মার্জ করুন
+  javaVmOptionsMergeModeMerge: গ্লোবাল ও জাভা প্রোফাইলের JVM বিকল্প মার্জ করুন
+  javaVmOptionsMergeModeOnly: শুধুমাত্র জাভা প্রোফাইলের JVM বিকল্প ব্যবহার করুন
   language: ভাষা
   languageDescription: প্রদর্শনের ভাষা
   latestVersion: সর্বশেষ সংস্করণ

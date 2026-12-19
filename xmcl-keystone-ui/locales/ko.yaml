@@ -580,6 +580,12 @@ instance:
   useSharedServersListDesc: 인스턴스 간에 공유되는 파일에 servers.dat를 링크합니다
   vmOptions: JVM 옵션
   vmOptionsHint: JVM에 전달할 추가 인수
+  vmOptionsMergeMode: JVM 옵션 병합
+  vmOptionsMergeModeFollowJavaProfile: Java 프로필 설정 따르기
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: 전역 및 Java 프로필 JVM 옵션을 로컬 JVM 옵션과 병합
+  vmOptionsMergeModeMergeGlobalAndLocal: 전역 JVM 옵션을 로컬 JVM 옵션과 병합
+  vmOptionsMergeModeMergeJavaProfile: Java 프로필 JVM 옵션을 로컬 JVM 옵션과 병합
+  vmOptionsMergeModeOnlyLocal: 로컬 JVM 옵션만 사용
   vmVar: 환경 변수
   vmVarHint: + 버튼을 눌러 환경 변수를 추가하세요
   width: 너비
@@ -2020,6 +2026,9 @@ setting:
     preferredVendorDescription: Java를 자동으로 설치할 때 이 공급업체를 우선합니다.
     showAllVersions: 모든 버전
   javaProfiles: Java 프로필
+  javaVmOptionsMergeMode: JVM 옵션 병합
+  javaVmOptionsMergeModeMerge: 전역 및 Java 프로필 JVM 옵션 병합
+  javaVmOptionsMergeModeOnly: Java 프로필 JVM 옵션만 사용
   language: 언어
   languageDescription: 표시 언어
   latestVersion: 최신 버전

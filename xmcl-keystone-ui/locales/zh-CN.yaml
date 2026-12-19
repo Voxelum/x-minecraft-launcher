@@ -720,6 +720,12 @@ instance:
   useSharedServersListDesc: 这会将servers.dat链接到跨实例的共享文件
   vmOptions: JVM 启动选项
   vmOptionsHint: 额外的 JVM 的启动参数
+  vmOptionsMergeMode: 合并 JVM 参数
+  vmOptionsMergeModeFollowJavaProfile: 跟随 Java 配置设置
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: 将全局和 Java 配置的 JVM 参数与本地 JVM 参数合并
+  vmOptionsMergeModeMergeGlobalAndLocal: 将全局 JVM 参数与本地 JVM 参数合并
+  vmOptionsMergeModeMergeJavaProfile: 将 Java 配置的 JVM 参数与本地 JVM 参数合并
+  vmOptionsMergeModeOnlyLocal: 仅使用本地 JVM 参数
   vmVar: 环境变量
   vmVarHint: 点击按钮添加环境变量
   envVarKey: 变量名
@@ -2350,6 +2356,9 @@ setting:
     preferredVendorDescription: 自动安装 Java 时优先选择此发行商。
     showAllVersions: 所有版本
   javaProfiles: Java 配置
+  javaVmOptionsMergeMode: 合并 JVM 参数
+  javaVmOptionsMergeModeMerge: 合并全局和 Java 配置的 JVM 参数
+  javaVmOptionsMergeModeOnly: 仅使用 Java 配置的 JVM 参数
   javaPerVersionOverride: 为每个 Java 版本单独配置参数
   language: 语言
   languageDescription: 当前显示的语言

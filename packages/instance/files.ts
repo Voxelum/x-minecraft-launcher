@@ -1,10 +1,5 @@
 import { z } from 'zod'
-import {
-  InstanceData,
-  RuntimeVersions,
-  RuntimeVersionsSchema,
-  InstanceDataSchema,
-} from './instance'
+import { RuntimeVersionsSchema, InstanceDataSchema } from './instance'
 
 /**
  * Represent an instance file
@@ -38,9 +33,15 @@ export type InstanceFile = z.infer<typeof InstanceFile>
 
 export function isInstanceInstallPath(path: string) {
   const root = path.replace(/\\/g, '/').split('/')[0].toLowerCase()
-  return root === '.install' || root === '.install-profile' || root === '.install-profile.tmp' ||
-    root === '.install-manifest' || root === 'instance-lock.json' || root === 'instance-lock.json.tmp' ||
+  return (
+    root === '.install' ||
+    root === '.install-profile' ||
+    root === '.install-profile.tmp' ||
+    root === '.install-manifest' ||
+    root === 'instance-lock.json' ||
+    root === 'instance-lock.json.tmp' ||
     root === 'unresolved-files.json'
+  )
 }
 
 /**
@@ -142,11 +143,11 @@ export function mergeInstanceInstallManifest(
   change: { oldFiles: InstanceFile[]; files: InstanceFile[] },
   now = Date.now(),
 ): InstanceInstallManifest {
-  const oldFiles = new Map((current?.oldFiles ?? []).map(file => [file.path, file]))
+  const oldFiles = new Map((current?.oldFiles ?? []).map((file) => [file.path, file]))
   const files = [...(current?.files ?? [])]
 
   for (const oldFile of change.oldFiles) {
-    const stagedIndex = files.findIndex(file => isSameInstanceFileArtifact(file, oldFile))
+    const stagedIndex = files.findIndex((file) => isSameInstanceFileArtifact(file, oldFile))
     if (stagedIndex !== -1) files.splice(stagedIndex, 1)
 
     // A pending manifest can also list files already published by a partial
@@ -169,14 +170,10 @@ const InstanceDataFieldsSchema = InstanceDataSchema.pick({
   minMemory: true,
   maxMemory: true,
   vmOptions: true,
+  vmOptionsMergeMode: true,
   mcOptions: true,
   name: true,
 })
-
-type InstanceDataFields = Pick<
-  InstanceData,
-  'description' | 'minMemory' | 'maxMemory' | 'vmOptions' | 'mcOptions' | 'name'
->
 
 /**
  * Instance manifest for sharing/syncing instances

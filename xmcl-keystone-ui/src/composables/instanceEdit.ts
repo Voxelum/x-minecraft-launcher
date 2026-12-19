@@ -1,4 +1,4 @@
-import { VersionHeader } from '@xmcl/runtime-api'
+import { getInstanceVmOptionsMergeMode, resolveVmOptions, VersionHeader } from '@xmcl/runtime-api'
 import { InjectionKey, Ref } from 'vue'
 import type { EditInstanceOptions, Instance, InstanceData, RuntimeVersions } from '@xmcl/instance'
 import { useGlobalSettings } from './setting'
@@ -73,6 +73,7 @@ export function useInstanceEdit(
     fileServerApi: '',
 
     vmOptions: instance.value?.vmOptions?.join(' '),
+    vmOptionsMergeMode: instance.value?.vmOptionsMergeMode,
     mcOptions: instance.value?.mcOptions?.join(' '),
     prependCommand: instance.value?.prependCommand,
     preExecuteCommand: instance.value?.preExecuteCommand,
@@ -135,8 +136,19 @@ export function useInstanceEdit(
   }
   const resetVmOptions = () => {
     data['vmOptions'] = undefined
+    if (data.vmOptionsMergeMode === 'onlyLocal') {
+      data['vmOptionsMergeMode'] = undefined
+    }
     saveJIT()
   }
+  const vmOptionsMergeMode = computed({
+    get: () => getInstanceVmOptionsMergeMode(data.vmOptionsMergeMode, data.vmOptions !== undefined),
+    set: (v) => {
+      data.vmOptionsMergeMode = v
+      if (v === 'onlyLocal') data.vmOptions ??= ''
+      saveJIT()
+    },
+  })
   const resetPrependCommand = () => {
     data['prependCommand'] = undefined
     saveJIT()
@@ -216,16 +228,29 @@ export function useInstanceEdit(
   })
 
   const prependCommand = computed({
-    get: () => data.prependCommand ?? (selectedJava.value?.prependCommand || undefined) ?? globalPrependCommand.value,
+    get: () =>
+      data.prependCommand ??
+      (selectedJava.value?.prependCommand || undefined) ??
+      globalPrependCommand.value,
     set: (v) => {
       data['prependCommand'] = v
       saveJIT()
     },
   })
   const vmOptions = computed({
-    get: () => data.vmOptions ?? (selectedJava.value?.vmOptions?.join(' ') || undefined) ?? globalVmOptions.value.join(' '),
+    get: () => {
+      if (data.vmOptions !== undefined) return data.vmOptions
+      return resolveVmOptions(
+        { vmOptionsMergeMode: data.vmOptionsMergeMode },
+        globalVmOptions.value,
+        selectedJava.value,
+      ).join(' ')
+    },
     set: (v) => {
-      data['vmOptions'] = v
+      // Keep the displayed mode when typing the first local argument. An
+      // empty string is still an override; only the reset control removes it.
+      data.vmOptionsMergeMode = vmOptionsMergeMode.value
+      data.vmOptions = v
       saveJIT()
     },
   })
@@ -363,6 +388,12 @@ export function useInstanceEdit(
     queue()
   }
 
+  // A mode change must not split imported arguments containing spaces. Only
+  // tokenize a text field when its displayed value actually changed.
+  function editedOptions(text: string | undefined, original: string[] | undefined) {
+    return text === original?.join(' ') ? original?.slice() : text?.split(' ').filter(Boolean)
+  }
+
   async function saveJIT() {
     const instancePath = instance.value.path
     const payload = {
@@ -370,8 +401,9 @@ export function useInstanceEdit(
       fileApi: data.fileServerApi,
       minMemory: data.minMemory,
       maxMemory: data.maxMemory,
-      vmOptions: data.vmOptions?.split(' ').filter((v) => v.length !== 0),
-      mcOptions: data.mcOptions?.split(' ').filter((v) => v.length !== 0),
+      vmOptions: editedOptions(data.vmOptions, instance.value.vmOptions),
+      vmOptionsMergeMode: data.vmOptionsMergeMode,
+      mcOptions: editedOptions(data.mcOptions, instance.value.mcOptions),
       assignMemory: data.assignMemory,
       fastLaunch: data.fastLaunch,
       showLog: data.showLog,
@@ -469,6 +501,7 @@ export function useInstanceEdit(
       data.maxMemory = current.maxMemory
       data.minMemory = current.minMemory
       data.vmOptions = current.vmOptions?.join(' ')
+      data.vmOptionsMergeMode = current.vmOptionsMergeMode
       data.mcOptions = current.mcOptions?.join(' ')
       data.javaPath = current.java
       data.assignMemory = current.assignMemory
@@ -520,6 +553,7 @@ export function useInstanceEdit(
     maxMemory,
     mcOptions,
     vmOptions,
+    vmOptionsMergeMode,
     resolution,
     isGlobalResolution,
     data,
