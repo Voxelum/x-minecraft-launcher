@@ -200,6 +200,7 @@ export class TogetherRoom {
       }
     | undefined
   private socketAttempt = 0
+  private restoreAdmissions: number[] = []
   private openingSocket:
     | { socket: MultiplayerRoomSocket; cancel: () => void }
     | undefined
@@ -585,6 +586,19 @@ export class TogetherRoom {
       for (const delay of [0, 500, 1_000, 2_000, 4_000, 5_000]) {
         if (this.closed) return
         if (delay) await new Promise((resolve) => setTimeout(resolve, delay + Math.random() * 250))
+        if (this.closed) return
+        // A short-lived socket open starts a new restore loop, not a new budget.
+        const now = performance.now()
+        this.restoreAdmissions = this.restoreAdmissions.filter(time => now - time < 60_000)
+        if (this.restoreAdmissions.length >= 6) {
+          this.logger.emit({
+            level: 'warn',
+            event: 'together.room.restore_exhausted',
+            data: { admissions: this.restoreAdmissions.length, windowMs: 60_000 },
+          })
+          break
+        }
+        this.restoreAdmissions.push(now)
         try {
           const admission = await this.api.joinRoom(this.roomId, this.profile.name, false)
           if (this.closed) return

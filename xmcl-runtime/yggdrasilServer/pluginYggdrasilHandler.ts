@@ -1,6 +1,6 @@
 import { AUTHORITY_DEV } from '@xmcl/runtime-api'
 import { YggdrasilTexture, YggdrasilTexturesInfo } from '@xmcl/user'
-import { sign } from 'crypto'
+import { createHash, sign } from 'crypto'
 import { Readable } from 'stream'
 import { finished } from 'stream/promises'
 import { LauncherAppPlugin } from '~/app'
@@ -35,7 +35,9 @@ export const pluginYggdrasilHandler: LauncherAppPlugin = (app) => {
     const addr = `http://localhost:${await app.serverPort}/yggdrasil`
     const transformTexture = (text?: YggdrasilTexture) => {
       if (!text) return text
-      return { ...text, url: `${addr}/textures?href=${encodeURIComponent(text.url)}` }
+      // Authlib keys its texture cache by the path basename, ignoring the href query.
+      const key = createHash('sha256').update(text.url).digest('hex')
+      return { ...text, url: `${addr}/textures/${key}?href=${encodeURIComponent(text.url)}` }
     }
     if (profile) {
       const unsignedProfileId = profile.id.replaceAll('-', '')
