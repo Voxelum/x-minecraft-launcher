@@ -25,6 +25,7 @@ import EventEmitter from 'events'
 import { rename } from 'fs-extra'
 import { Kysely, ParseJSONResultsPlugin } from 'kysely'
 import { DatabaseSync } from 'node:sqlite'
+import { setTimeout as delay } from 'node:timers/promises'
 import { join } from 'path'
 import { LauncherApp, LauncherAppPlugin, kGameDataPath } from '~/app'
 import { ImageStorage, ZipManager } from '~/infra'
@@ -34,6 +35,13 @@ import { kResourceContext, kResourceDatabaseTelemetry, kResourceManager } from '
 // eslint-disable-next-line import/default
 import createResourceWorker from './resource.worker?worker'
 import { ResourceWorker, kResourceWorker } from './worker'
+
+function isDatabaseLocked(error: unknown) {
+  const { errcode, message } = error as { errcode?: number; message?: string }
+  // Extended SQLite result codes keep SQLITE_BUSY (5) / SQLITE_LOCKED (6) in the low byte.
+  const code = typeof errcode === 'number' ? errcode & 0xff : undefined
+  return code === 5 || code === 6 || message === 'database is locked' || message === 'database table is locked'
+}
 
 function loadDatabaseConfig(app: LauncherApp, dbPath: string): NodeSqliteDialectConfig {
   const onError: NodeSqliteDialectConfig['onError'] = (e) => {
@@ -57,10 +65,16 @@ function loadDatabaseConfig(app: LauncherApp, dbPath: string): NodeSqliteDialect
     databasePath: dbPath,
     database: () => {
       const db = new DatabaseSync(dbPath)
-      db.exec('PRAGMA locking_mode = EXCLUSIVE')
-      db.exec('PRAGMA journal_mode = WAL')
-      db.exec('PRAGMA synchronous = NORMAL')
-      return db
+      try {
+        db.exec('PRAGMA locking_mode = EXCLUSIVE')
+        db.exec('PRAGMA journal_mode = WAL')
+        db.exec('PRAGMA synchronous = NORMAL')
+        return db
+      } catch (e) {
+        // The driver doesn't own this handle until the factory returns.
+        db.close()
+        throw e
+      }
     },
     onError,
   }
@@ -98,12 +112,20 @@ export const pluginResourceWorker: LauncherAppPlugin = async (app) => {
   let databaseReady = false
   let migrationFailures = 0
   let attempts = 0
+  let locked = false
   for (let i = 0; i < 3; i++) {
     attempts = i + 1
     if (db) {
-      db.destroy()
-      const bkPath = dbPath + '.' + Date.now() + '.bk'
-      await rename(dbPath, bkPath).catch(() => {})
+      await db.destroy()
+      if (locked) {
+        // A live owner may still be writing to the WAL. Retry the same file
+        // without blocking Electron's main thread or moving the DB out from under it.
+        await delay(100 * i)
+        if (app.disposed) return
+      } else {
+        const bkPath = dbPath + '.' + Date.now() + '.bk'
+        await rename(dbPath, bkPath).catch(() => {})
+      }
     }
     const config = loadDatabaseConfig(app, dbPath)
     const dialect = new NodeSqliteDialect(config)
@@ -138,6 +160,7 @@ export const pluginResourceWorker: LauncherAppPlugin = async (app) => {
       }
       success = true
     } catch (e) {
+      locked ||= isDatabaseLocked(e)
       migrationFailures++
       logger.error(
         Object.assign(e as any, {

@@ -296,11 +296,12 @@ function validateSharedPath(value: string) {
 }
 
 async function listen(server: Server, requestedPort: number, localOnly: boolean) {
-  for (let port = requestedPort; port <= 65_535; port++) {
+  // Let the OS allocate a free port instead of scanning to the end of the range.
+  for (const port of [requestedPort, 0]) {
     const listening = await new Promise<boolean>((resolveListen, reject) => {
       const onError = (error: NodeJS.ErrnoException) => {
         server.off('listening', onListening)
-        if (error.code === 'EADDRINUSE' || error.code === 'EACCES') resolveListen(false)
+        if (port !== 0 && (error.code === 'EADDRINUSE' || error.code === 'EACCES')) resolveListen(false)
         else reject(error)
       }
       const onListening = () => {
@@ -311,7 +312,12 @@ async function listen(server: Server, requestedPort: number, localOnly: boolean)
       server.once('listening', onListening)
       server.listen({ host: localOnly ? '127.0.0.1' : '0.0.0.0', port, exclusive: true })
     })
-    if (listening) return port
+    if (listening) {
+      const address = server.address()
+      if (address && typeof address !== 'string') return address.port
+      server.close()
+      break
+    }
   }
   throw new Error('multiplayer_local_network_no_available_port')
 }

@@ -59,6 +59,17 @@ afterEach(async () => {
 })
 
 describe('native multiplayer adapters', () => {
+  it('uses an allocated port when the last TCP port is occupied', async () => {
+    const network = createMainLocalNetwork()
+    cleanups.push(() => network.dispose())
+    const first = await network.listen(65_535, true)
+    const second = await network.listen(65_535, true)
+    expect(second.port).toBeGreaterThan(0)
+    expect(second.port).not.toBe(first.port)
+    second.close()
+    first.close()
+  })
+
   it('bridges loopback sockets through the shared LocalNetwork contract', async () => {
     const network = createMainLocalNetwork()
     cleanups.push(() => network.dispose())
