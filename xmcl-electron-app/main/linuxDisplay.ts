@@ -16,8 +16,43 @@ export type LinuxDisplaySetupResult = {
   reason: LinuxDisplaySetupFailureReason
 }
 
-export function shouldBlockLinuxDisplayLaunch(result: LinuxDisplaySetupResult) {
-  return result.type === 'unavailable' && result.reason !== 'sandbox-denied'
+function wantsNativeWayland(env: NodeJS.ProcessEnv) {
+  return env.GLFW_PLATFORM?.toLowerCase() === 'wayland'
+}
+
+export function hasLinuxGameDisplay(env: NodeJS.ProcessEnv) {
+  return Boolean(env.DISPLAY || (env.WAYLAND_DISPLAY && wantsNativeWayland(env)))
+}
+
+export function sanitizeLinuxGameEnvironment(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  let changed = false
+  const next: NodeJS.ProcessEnv = { ...env }
+
+  if (next.DISPLAY && !wantsNativeWayland(next)) {
+    if ('WAYLAND_DISPLAY' in next) {
+      delete next.WAYLAND_DISPLAY
+      changed = true
+    }
+    if ('EGL_PLATFORM' in next) {
+      delete next.EGL_PLATFORM
+      changed = true
+    }
+  }
+
+  if (next.FLATPAK_ID && next.LD_LIBRARY_PATH) {
+    const parts = next.LD_LIBRARY_PATH.split(':').filter(Boolean)
+    const filtered = parts.filter((entry) => entry !== '/app/opt/xmcl' && !entry.startsWith('/app/opt/xmcl/'))
+    if (filtered.length !== parts.length) {
+      if (filtered.length > 0) {
+        next.LD_LIBRARY_PATH = filtered.join(':')
+      } else {
+        delete next.LD_LIBRARY_PATH
+      }
+      changed = true
+    }
+  }
+
+  return changed ? next : env
 }
 
 export interface LinuxDisplayDiagnostics {
@@ -48,7 +83,7 @@ export function resolveLinuxDisplayEnvironment(
   diagnostics: LinuxDisplayDiagnostics,
   exists: (path: string) => boolean = existsSync,
 ): LinuxDisplaySetupResult {
-  if (env.DISPLAY) {
+  if (hasLinuxGameDisplay(env)) {
     return { type: 'ready', env, recovered: false }
   }
 
