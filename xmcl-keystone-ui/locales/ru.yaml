@@ -1795,6 +1795,25 @@ setting:
     successGlobal: Фоновое изображение обновлено.
     successInstance: Фоновое изображение экземпляра обновлено.
     failed: Не удалось установить фоновое изображение
+  themeExportZip: "Экспорт в .zip"
+  communityThemes:
+    title: "Темы сообщества"
+    description: "Просматривайте, скачивайте и применяйте темы от сообщества XMCL."
+    browse: "Обзор тем"
+    submit: "Предложить тему"
+    searchPlaceholder: "Поиск по названию, автору или тегу…"
+    allTags: "Все"
+    loading: "Загрузка тем…"
+    empty: "Пока нет тем сообщества."
+    noMatch: "Нет тем, соответствующих фильтру."
+    downloads: "Скачиваний: {count}"
+    install: "Установить и применить"
+    reapply: "Применить тему повторно"
+    loadFailed: "Не удалось загрузить темы сообщества."
+    installFailed: "Не удалось установить тему."
+    sortDownloads: "Самые скачиваемые"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Глобальный
   globalHint: Это настройка будет следовать глобальной настройке.

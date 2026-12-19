@@ -1,8 +1,8 @@
 import { clearLegacyThemeStorage, loadV1Theme } from '@/util/theme.v0'
 import { areColorsEqual, parseColorString, rgbToHex } from '@/util/colors'
-import { deserialize, deserialize as deserializeV0, serialize } from '@/util/theme.v1'
+import { deserialize, serialize } from '@/util/theme.v1'
 import { usePreferredDark, useStyleTag } from '@vueuse/core'
-import { InstanceThemeServiceKey, MediaData, StoredTheme, ThemeService, ThemeServiceKey } from '@xmcl/runtime-api'
+import { InstanceThemeServiceKey, MediaData, StoredTheme, ThemeData, ThemeService, ThemeServiceKey } from '@xmcl/runtime-api'
 import { useDebounceFn } from '@vueuse/core'
 import { InjectionKey, Ref, computed } from 'vue'
 import { useTheme as useVuetifyTheme } from 'vuetify'
@@ -368,7 +368,7 @@ export function useThemeWritter(
   save: () => void,
   options: ThemeWritterOptions = {},
 ) {
-  const { addMedia, removeMedia, exportTheme, importTheme, getDesktopWallpaper } =
+  const { addMedia, removeMedia, getDesktopWallpaper } =
     useService(ThemeServiceKey)
   const instanceThemeService = useService(InstanceThemeServiceKey)
   const { instancePath } = options
@@ -381,9 +381,10 @@ export function useThemeWritter(
   const _removeMedia = (url: string) =>
     instancePath ? instanceThemeService.removeMedia(instancePath, url) : removeMedia(url)
 
-  const writeTheme = useDebounceFn(() => {
-    save()
+  const saveLater = useDebounceFn((source: UIThemeDataV1) => {
+    if (currentTheme.value === source) save()
   }, 800)
+  const writeTheme = () => saveLater(currentTheme.value)
 
   const isDark = useIsDark(currentTheme)
   const dark = computed({
@@ -822,24 +823,6 @@ export function useThemeWritter(
     writeTheme()
   }
 
-  function _exportTheme(filePath: string) {
-    return exportTheme(filePath)
-  }
-
-  async function _importTheme(filePath: string) {
-    const data = await importTheme(filePath)
-    if (data.ui !== 'keystone') {
-      throw new Error('Invalid theme file')
-    }
-    if (data.version === 0) {
-      const themeV1 = deserializeV0(data)
-      Object.assign(currentTheme.value, themeV1)
-    } else if (data.version === 1) {
-      const themeV1 = deserialize(data)
-      Object.assign(currentTheme.value, themeV1)
-    }
-  }
-
   return {
     dark,
     isDark,
@@ -884,8 +867,6 @@ export function useThemeWritter(
     setFont,
     setFontUrl,
     resetFont,
-    exportTheme: _exportTheme,
-    importTheme: _importTheme,
   }
 }
 
@@ -942,7 +923,7 @@ export function useTheme(
       // Load from backend
       const themeData = await getCurrentTheme()
       if (themeData) {
-        theme = deserializeV0(themeData)
+        theme = deserialize(themeData)
       }
     } else {
       // Legacy localStorage theme is a one-shot migration source; otherwise it
@@ -994,17 +975,14 @@ export function useTheme(
   }
 
   async function loadFromStore(name: string) {
-    const themeData = await loadThemeFromStore(name)
-    if (themeData) {
-      const theme = deserializeV0(themeData)
-      if (theme) {
-        // Full replace (not Object.assign) so assets absent from the loaded
-        // theme - e.g. background image/font - are cleared instead of lingering
-        // from the previous theme and pointing at now-deleted media files.
-        normalizeThemeColors(theme)
-        currentTheme.value = theme
-      }
-    }
+    applyTheme(await loadThemeFromStore(name))
+  }
+
+  function applyTheme(themeData: ThemeData) {
+    // Full replacement clears image/font references to the previous media folder.
+    const theme = deserialize(themeData)
+    normalizeThemeColors(theme)
+    currentTheme.value = theme
   }
 
   async function deleteFromStore(name: string) {
@@ -1281,6 +1259,7 @@ export function useTheme(
     loadFromStore,
     deleteFromStore,
     refreshStoredThemes,
+    applyTheme,
     serialize,
   }
 }

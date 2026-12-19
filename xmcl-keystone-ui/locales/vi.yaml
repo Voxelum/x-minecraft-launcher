@@ -2470,6 +2470,25 @@ setting:
   appImageAutoInstall: Cài đặt bản cập nhật đã tải xuống khi thoát
   appImageExternalUpdateHint: Nếu cài đặt qua trình quản lý ứng dụng, hãy cập nhật ở đó và giữ chế độ bên ngoài. Nếu không, hãy tự thay thế AppImage tại đường dẫn hiện tại. Trong chế độ bên ngoài, XMCL không tải xuống hoặc cài đặt bản cập nhật và không thay đổi bản ghi của trình quản lý ứng dụng hay mục trên màn hình nền.
   appImageSelfUpdateHint: Chỉ chọn tự quản lý cho AppImage do bạn tự quản lý, không phải do trình quản lý ứng dụng quản lý. Bản cập nhật tích hợp yêu cầu đường dẫn tuyệt đối đến AppImage và tên tệp không chứa số phiên bản (ví dụ xmcl.AppImage). Nếu tên chứa phiên bản như 0.73.0, hãy thoát XMCL, tự đổi tên tệp, cập nhật mục trên màn hình nền để trỏ đến đường dẫn cố định đó, rồi khởi chạy lại ứng dụng. Trước khi thực hiện, bạn vẫn phải cập nhật thủ công. XMCL sẽ không đổi tên tệp giúp bạn. Sau khi đổi chế độ, hãy kiểm tra bản cập nhật lại.
+  themeExportZip: "Xuất .zip"
+  communityThemes:
+    title: "Giao diện cộng đồng"
+    description: "Khám phá, tải xuống và áp dụng giao diện do cộng đồng XMCL tạo."
+    browse: "Duyệt giao diện"
+    submit: "Gửi giao diện"
+    searchPlaceholder: "Tìm theo tên, tác giả hoặc thẻ…"
+    allTags: "Tất cả"
+    loading: "Đang tải giao diện…"
+    empty: "Chưa có giao diện cộng đồng nào."
+    noMatch: "Không có giao diện khớp bộ lọc."
+    downloads: "{count} lượt tải"
+    install: "Cài đặt & Áp dụng"
+    reapply: "Áp dụng lại"
+    loadFailed: "Không thể tải danh mục giao diện."
+    installFailed: "Không thể cài đặt giao diện."
+    sortDownloads: "Tải nhiều nhất"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Toàn cục
   globalHint: Cài đặt này sẽ áp dụng theo cài đặt toàn cục

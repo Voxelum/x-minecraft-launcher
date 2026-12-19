@@ -2365,6 +2365,25 @@ setting:
   appImageAutoInstall: Gedownloade updates installeren bij afsluiten
   appImageExternalUpdateHint: Als de toepassing via een appbeheerder is geïnstalleerd, werk deze dan daar bij en behoud de externe modus. Vervang anders zelf de AppImage op het bestaande pad. In de externe modus downloadt of installeert XMCL geen updates en wijzigt het geen gegevens van de appbeheerder of bureaubladvermeldingen.
   appImageSelfUpdateHint: Kies alleen voor zelfbeheer bij een AppImage die u zelf beheert en niet door een appbeheerder laat beheren. Ingebouwde updates vereisen een absoluut AppImage-pad zonder versienummer in de bestandsnaam (bijvoorbeeld xmcl.AppImage). Als de naam een versie zoals 0.73.0 bevat, sluit XMCL dan af, hernoem het bestand zelf, pas uw bureaubladvermelding aan naar dat vaste pad en start de toepassing opnieuw. Tot die tijd blijven updates handmatig. XMCL hernoemt geen bestanden voor u. Controleer na het wijzigen van de modus opnieuw op updates.
+  themeExportZip: "Exporteren als .zip"
+  communityThemes:
+    title: "Communitythema’s"
+    description: "Bekijk, download en gebruik thema’s van de XMCL-community."
+    browse: "Thema’s bekijken"
+    submit: "Thema indienen"
+    searchPlaceholder: "Zoeken op naam, maker of tag…"
+    allTags: "Alle"
+    loading: "Thema’s laden…"
+    empty: "Er zijn nog geen communitythema’s."
+    noMatch: "Geen thema’s voldoen aan het filter."
+    downloads: "{count} downloads"
+    install: "Installeren en toepassen"
+    reapply: "Thema opnieuw toepassen"
+    loadFailed: "Kan de thema’s niet laden."
+    installFailed: "Kan het thema niet installeren."
+    sortDownloads: "Meest gedownload"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling

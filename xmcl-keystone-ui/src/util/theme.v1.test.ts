@@ -212,6 +212,21 @@ describe('theme.v1 round-trip', () => {
     }
   })
 
+  test('drops a delayed save from the previous theme after an import', async () => {
+    vi.useFakeTimers()
+    try {
+      const theme = ref(getDefaultTheme())
+      const save = vi.fn()
+      const writer = useThemeWritter(theme, save)
+      writer.resetToDefault()
+      theme.value = getDefaultTheme()
+      await vi.runAllTimersAsync()
+      expect(save).not.toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   test('resetting dark colors applies the new background without changing light colors', async () => {
     vi.useFakeTimers()
     try {

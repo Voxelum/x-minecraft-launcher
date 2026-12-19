@@ -2414,6 +2414,25 @@ setting:
   appImageAutoInstall: Letöltött frissítések telepítése kilépéskor
   appImageExternalUpdateHint: Ha alkalmazáskezelővel telepítette, ott frissítse, és tartsa meg a külső módot. Ellenkező esetben maga cserélje le az AppImage fájlt a meglévő elérési útján. Külső módban az XMCL nem tölt le és nem telepít frissítéseket, és nem módosítja az alkalmazáskezelő bejegyzéseit vagy az asztali indítókat.
   appImageSelfUpdateHint: Csak olyan AppImage esetén válassza az önálló kezelést, amelyet maga kezel, nem pedig egy alkalmazáskezelő. A beépített frissítésekhez az AppImage abszolút elérési útja szükséges, amelynek fájlneve nem tartalmaz verziószámot (például xmcl.AppImage). Ha a név verziószámot tartalmaz, például 0.73.0, zárja be az XMCL-t, nevezze át maga a fájlt, módosítsa az asztali indítóját erre az állandó elérési útra, majd indítsa újra az alkalmazást. Addig a frissítéseket kézzel kell elvégezni. Az XMCL nem nevezi át ön helyett a fájlokat. A mód megváltoztatása után keressen újra frissítéseket.
+  themeExportZip: "Exportálás .zip fájlba"
+  communityThemes:
+    title: "Közösségi témák"
+    description: "Böngészd, töltsd le és alkalmazd az XMCL közösségének témáit."
+    browse: "Témák böngészése"
+    submit: "Téma beküldése"
+    searchPlaceholder: "Keresés név, szerző vagy címke alapján…"
+    allTags: "Összes"
+    loading: "Témák betöltése…"
+    empty: "Még nincsenek közösségi témák."
+    noMatch: "Nincs a szűrőnek megfelelő téma."
+    downloads: "{count} letöltés"
+    install: "Telepítés és alkalmazás"
+    reapply: "Téma újbóli alkalmazása"
+    loadFailed: "A témák betöltése sikertelen."
+    installFailed: "A téma telepítése sikertelen."
+    sortDownloads: "Legtöbbször letöltött"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Globális
   globalHint: Ez a beállítás követi a globális beállítást

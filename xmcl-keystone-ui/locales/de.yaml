@@ -2455,6 +2455,25 @@ setting:
   appImageAutoInstall: Heruntergeladene Updates beim Beenden installieren
   appImageExternalUpdateHint: Wenn die Installation über einen App-Manager erfolgte, aktualisieren Sie dort und behalten Sie den externen Modus bei. Andernfalls ersetzen Sie das AppImage selbst am bestehenden Pfad. XMCL lädt im externen Modus keine Updates herunter, installiert keine Updates und ändert weder Einträge des App-Managers noch Desktop-Einträge.
   appImageSelfUpdateHint: Wählen Sie die Selbstverwaltung nur für ein AppImage, das Sie selbst und nicht über einen App-Manager verwalten. Integrierte Updates erfordern einen absoluten AppImage-Pfad ohne Versionsnummer im Dateinamen (zum Beispiel xmcl.AppImage). Wenn der Name eine Version wie 0.73.0 enthält, beenden Sie XMCL, benennen Sie die Datei selbst um, passen Sie Ihren Desktop-Eintrag an diesen unveränderlichen Pfad an und starten Sie das Programm erneut. Bis dahin müssen Updates manuell durchgeführt werden. XMCL benennt keine Dateien für Sie um. Suchen Sie nach einem Moduswechsel erneut nach Updates.
+  themeExportZip: "Als .zip exportieren"
+  communityThemes:
+    title: "Community-Themes"
+    description: "Durchsuche, lade herunter und wende Themes der XMCL-Community an."
+    browse: "Themes durchsuchen"
+    submit: "Theme einreichen"
+    searchPlaceholder: "Themes nach Name, Autor oder Tag suchen…"
+    allTags: "Alle"
+    loading: "Community-Themes werden geladen…"
+    empty: "Noch keine Community-Themes verfügbar."
+    noMatch: "Keine Themes entsprechen dem Filter."
+    downloads: "{count} Downloads"
+    install: "Installieren & anwenden"
+    reapply: "Erneut anwenden"
+    loadFailed: "Community-Themes konnten nicht geladen werden."
+    installFailed: "Theme konnte nicht installiert werden."
+    sortDownloads: "Meistgeladen"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Global
   globalHint: Diese Einstellung entspricht der globalen Einstellung

@@ -2541,6 +2541,25 @@ setting:
   useProxy: HTTP Proxy
   useProxyDescription: The proxy server address for the http request
   viewBackgroundMusic: View Musics
+  themeExportZip: "Export .zip"
+  communityThemes:
+    title: "Community Themes"
+    description: "Browse, download, and apply themes created by the XMCL community."
+    browse: "Browse Themes"
+    submit: "Submit Theme"
+    searchPlaceholder: "Search themes by name, author, or tag…"
+    allTags: "All"
+    loading: "Loading community themes…"
+    empty: "No community themes available yet."
+    noMatch: "No themes match your filter."
+    downloads: "{count} downloads"
+    install: "Install & Apply"
+    reapply: "Re-apply Theme"
+    loadFailed: "Failed to load community themes."
+    installFailed: "Failed to install theme."
+    sortDownloads: "Most Downloaded"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Global
   globalHint: This setting will follow the global setting

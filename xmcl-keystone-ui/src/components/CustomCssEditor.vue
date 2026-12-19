@@ -34,7 +34,6 @@
 </template>
 
 <script setup lang="ts">
-import { useDebounceFn } from '@vueuse/core'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -80,14 +79,11 @@ watch(() => props.css, (v) => {
   }
 })
 
-const saveDraft = useDebounceFn((content: string) => {
-  emit('update:css', content)
-}, 600)
-
-watch(draft, (v) => {
-  if (v !== props.css) {
-    saveDraft(v)
-  }
+// Cancel a pending edit when the theme is replaced or the editor is unmounted.
+watch([draft, () => props.css], ([content, css], _, onCleanup) => {
+  if (content === css) return
+  const timer = setTimeout(() => emit('update:css', content), 600)
+  onCleanup(() => clearTimeout(timer))
 })
 </script>
 
