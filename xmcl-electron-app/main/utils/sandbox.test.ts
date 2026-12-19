@@ -165,6 +165,22 @@ describe('sandbox utils', () => {
     expect(capturedCmd!.extraEnvironment).not.toHaveProperty('AWS_SECRET_ACCESS_KEY')
   })
 
+  it('uses the prepared Linux display instead of re-inheriting host or instance values', async () => {
+    const { child } = createMockNativeChild()
+    const spawn = vi.fn(async (_cmd: SandboxCommandOptions) => child)
+    const run = createSandboxSpawn({ spawn }, {
+      gamePath: '/game', resourcePath: '/res', javaPath: '/java', useLinuxGameEnvironment: true,
+      extraEnvironment: { WAYLAND_DISPLAY: 'wayland-0', EGL_PLATFORM: 'wayland', LD_LIBRARY_PATH: '/app/opt/xmcl:' },
+    })
+    await run('/java', [], { env: { DISPLAY: ':1', XAUTHORITY: '/run/user/1000/xauth', SECRET: 'private' } })
+    const [cmd] = spawn.mock.calls[0]
+    expect(cmd.passthroughEnvironment).not.toContain('WAYLAND_DISPLAY')
+    expect(cmd.passthroughEnvironment).not.toContain('DISPLAY')
+    expect(cmd.extraEnvironment).toEqual({
+      INSIDE_MODRINTH_SANDBOX: '1', DISPLAY: ':1', XAUTHORITY: '/run/user/1000/xauth',
+    })
+  })
+
   it('returns undefined for unsupported architecture in resolveSandboxBinary', async () => {
     await expect(resolveSandboxBinary('win32', 'ia32')).resolves.toBeUndefined()
   })

@@ -239,6 +239,7 @@ export interface SandboxSpawnContext {
    * wholesale so host secrets/tokens stay isolated outside the sandbox.
    */
   extraEnvironment?: Record<string, string>
+  useLinuxGameEnvironment?: boolean
 }
 
 const DEFAULT_PASSTHROUGH_ENV = [
@@ -264,6 +265,11 @@ const DEFAULT_PASSTHROUGH_ENV = [
   'TEMP',
   'TMP',
 ]
+
+const LINUX_GAME_ENV_KEYS = new Set([
+  'DISPLAY', 'XAUTHORITY', 'WAYLAND_DISPLAY', 'XDG_RUNTIME_DIR',
+  'GLFW_PLATFORM', 'EGL_PLATFORM', 'LD_LIBRARY_PATH',
+])
 
 const ALLOWED_EXTRA_ENV_KEYS = new Set([
   'DRI_PRIME',
@@ -300,6 +306,18 @@ export function createSandboxSpawn(
         if (typeof v === 'string') {
           extraEnv[k] = v
         }
+      }
+    }
+
+    // linux-display already applied instance overrides, recovered X11 and removed
+    // conflicting values. Neither native passthrough nor raw input may undo that.
+    let passthroughEnvironment = DEFAULT_PASSTHROUGH_ENV
+    if (ctx.useLinuxGameEnvironment && options?.env) {
+      passthroughEnvironment = DEFAULT_PASSTHROUGH_ENV.filter(key => !LINUX_GAME_ENV_KEYS.has(key))
+      for (const key of LINUX_GAME_ENV_KEYS) {
+        const value = options.env[key]
+        if (typeof value === 'string') extraEnv[key] = value
+        else delete extraEnv[key]
       }
     }
 
@@ -350,7 +368,7 @@ export function createSandboxSpawn(
       stdin: 'Pipe',
       stdout: 'Pipe',
       stderr: 'Pipe',
-      passthroughEnvironment: DEFAULT_PASSTHROUGH_ENV,
+      passthroughEnvironment,
       extraEnvironment: extraEnv,
       appContainerName: 'xmcl.minecraft.sandbox',
       appContainerDescription: 'X Minecraft Launcher Sandbox',
