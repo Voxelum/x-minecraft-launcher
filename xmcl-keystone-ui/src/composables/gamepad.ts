@@ -202,7 +202,7 @@ interface GamepadRumbleOptions {
   strongMagnitude?: number
   /** High-frequency (light) motor intensity, 0..1. */
   weakMagnitude?: number
-  /** Optional hardware index to prefer over the first available pad. */
+  /** When supplied, only this hardware index may rumble. */
   gamepadIndex?: number | null
 }
 
@@ -219,10 +219,8 @@ export async function vibrateGamepad(options?: GamepadRumbleOptions): Promise<bo
     gamepadIndex = null,
   } = options ?? {}
   const pads = Array.from(navigator.getGamepads()).filter((p): p is Gamepad => !!p && p.connected)
-  if (gamepadIndex !== null) {
-    pads.sort((a, b) => (a.index === gamepadIndex ? -1 : b.index === gamepadIndex ? 1 : 0))
-  }
   for (const pad of pads) {
+    if (gamepadIndex !== null && pad.index !== gamepadIndex) continue
     const actuator = (
       pad as Gamepad & {
         vibrationActuator?: { playEffect?: (type: string, params: object) => Promise<unknown> }
@@ -936,6 +934,8 @@ export interface GamepadContext {
   onFeedback?: () => void
   /** R3 pressed while this context is active (e.g. to trigger virtual keyboard). */
   onKeyboard?: () => void
+  /** LT/RT switch inner tabs. */
+  onInnerTab?: (direction: 'prev' | 'next') => void
   /** L1/R1 pressed while this context is active (e.g. switch tabs). */
   onTab?: (direction: 'prev' | 'next') => void
   /** Overrides the default focus navigation (moveFocus) when provided. */
@@ -979,7 +979,8 @@ const useGamepadCore = createGlobalState(() => {
     enabled.value = value
   }
 
-  // The pad currently driving input: the one most recently interacted with,
+  let manual: { index: number; id: string } | undefined
+  // Manual selection wins until disconnect, then use the most recent input,
   // else the first physical controller. Everything user-visible is derived live.
   const preferredIndex = ref<number | null>(null)
   const optedInVirtualIndex = ref<number | null>(null)
@@ -1124,9 +1125,15 @@ const useGamepadCore = createGlobalState(() => {
 
   /** Remember the most-recently-interacted pad so it wins as the active one. */
   function updatePreferred() {
+    if (manual) {
+      const selected = manual
+      if (gamepads.value.some((g) => g.index === selected.index && g.id === selected.id && selectable(g))) return
+      manual = undefined
+      preferredIndex.value = null
+      optedInVirtualIndex.value = null
+    }
     for (const gp of gamepads.value) {
-      if (!gp || !gp.connected) continue
-      if (isNonGamepadDevice(gp.id)) continue
+      if (!selectable(gp)) continue
       const anyButton = gp.buttons.some((b) => b.pressed)
       const anyAxis = gp.axes.some((a) => Math.abs(a) > 0.35)
       if (anyButton || anyAxis) {
@@ -1355,6 +1362,14 @@ const useGamepadCore = createGlobalState(() => {
       ctx.onTab('next')
       return
     }
+    if (ctx.onInnerTab && justPressed(buttons, GamepadButtonIndex.L2)) {
+      ctx.onInnerTab('prev')
+      return
+    }
+    if (ctx.onInnerTab && justPressed(buttons, GamepadButtonIndex.R2)) {
+      ctx.onInnerTab('next')
+      return
+    }
     // Directional input: a context may override navigation, else focus moves.
     const stickX = axes[0] ?? 0
     const stickY = axes[1] ?? 0
@@ -1429,7 +1444,7 @@ const useGamepadCore = createGlobalState(() => {
           onEnablePrompt()
         }
       }
-      syncPreviousButtons(buttons)
+      if (active === activeGamepad.value) syncPreviousButtons(buttons)
       return
     }
 
@@ -1447,7 +1462,7 @@ const useGamepadCore = createGlobalState(() => {
           input?.blur?.()
         }
       }
-      syncPreviousButtons(buttons)
+      if (active === activeGamepad.value) syncPreviousButtons(buttons)
       return
     }
 
@@ -1467,7 +1482,7 @@ const useGamepadCore = createGlobalState(() => {
         gamepadIndex: active.index,
       })
       // Consume the chord so it never falls through into normal B / L3 / R3 handling.
-      syncPreviousButtons(buttons)
+      if (active === activeGamepad.value) syncPreviousButtons(buttons)
       return
     }
 
@@ -1477,17 +1492,17 @@ const useGamepadCore = createGlobalState(() => {
       handleMainView(buttons, axes, now)
     }
 
-    syncPreviousButtons(buttons)
+    if (active === activeGamepad.value) syncPreviousButtons(buttons)
   }
 
-  // Fires once per frame on the snapshot's identity change.
-  watch(() => activeGamepad.value, processFrame, { flush: 'sync' })
+  // A context may select another controller during dispatch. Only polls start frames.
+  watch(gamepads, processFrame, { flush: 'sync' })
 
   onConnected((index) => {
     // A fresh controller re-opens the enable prompt for this session.
     promptDismissed.value = false
     const pad = gamepads.value.find((g) => g.index === index)
-    if (pad && isRealGamepad(pad)) {
+    if (!manual && pad && isRealGamepad(pad)) {
       preferredIndex.value = index
       hasEverConnectedGamepad.value = true
     }
@@ -1495,7 +1510,6 @@ const useGamepadCore = createGlobalState(() => {
   onDisconnected((index) => {
     if (preferredIndex.value === index) preferredIndex.value = null
     if (optedInVirtualIndex.value === index) optedInVirtualIndex.value = null
-    prevButtons = []
     // vueuse leaves its loop running after a disconnect; pause it ourselves
     // when nothing is left to poll so idle users pay no per-frame cost.
     if (gamepads.value.length === 0) pause()
@@ -1503,9 +1517,45 @@ const useGamepadCore = createGlobalState(() => {
 
   const activeIndex = computed(() => activeGamepad.value?.index ?? null)
 
+  function selectable(g: Gamepad) {
+    return isRealGamepad(g) || (g.connected && isVirtualGamepad(g.id) && !isNonGamepadDevice(g.id) && g.buttons.length > 0)
+  }
+
+  type Controller = { index: number; id: string; name: string; type: GamepadType; active: boolean }
+  const connectedGamepads = computed<Controller[]>((previous) => {
+    const pads = gamepads.value.filter(selectable)
+    const current = activeIndex.value
+    if (previous && previous.length === pads.length && pads.every((g, i) => {
+      const old = previous[i]
+      return old.index === g.index && old.id === g.id && old.active === (g.index === current)
+    })) return previous
+    return pads.map((g) => ({
+      index: g.index,
+      id: g.id,
+      name: cleanGamepadName(g.id),
+      type: detectGamepadType(g.id),
+      active: g.index === current,
+    }))
+  })
+
+  function selectGamepad(index: number) {
+    const pad = gamepads.value.find((g) => g.index === index && selectable(g))
+    if (!pad) return false
+    manual = { index, id: pad.id }
+    preferredIndex.value = index
+    if (isVirtualGamepad(pad.id)) {
+      optedInVirtualIndex.value = index
+    }
+    hasEverConnectedGamepad.value = true
+    syncPreviousButtons(pad.buttons)
+    return true
+  }
+
   return {
     isActive,
     activeIndex,
+    connectedGamepads,
+    selectGamepad,
     enabled,
     autoEnable,
     autoOpenKeyboard,

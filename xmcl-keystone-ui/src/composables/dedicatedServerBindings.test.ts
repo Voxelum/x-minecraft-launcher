@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { effectScope, nextTick, ref } from 'vue'
 import {
+  useDedicatedPollingSuspended,
   findServiceIdForInstance,
   getUnassignedDedicatedServices,
   removeDedicatedServerBinding,
@@ -9,6 +11,20 @@ import {
 } from './dedicatedServerBindings'
 
 describe('dedicatedServerBindings', () => {
+  it('keeps desktop reconciliation running until a Big Picture panel takes over', async () => {
+    const desktop = useDedicatedPollingSuspended(false, ref(true))
+    const panel = effectScope()
+    const transitions = ref(false)
+    const foreground = panel.run(() => useDedicatedPollingSuspended(true, transitions))!
+    expect(desktop.value).toBe(false)
+    transitions.value = true
+    await nextTick()
+    expect(foreground.value).toBe(false)
+    expect(desktop.value).toBe(true)
+    panel.stop()
+    expect(desktop.value).toBe(false)
+  })
+
   it('binds serviceId to instancePath with 1:1 uniqueness', () => {
     let map = setDedicatedServerBinding({}, 'dsvc_1', '/instances/alpha')
     expect(map).toEqual({ dsvc_1: '/instances/alpha' })

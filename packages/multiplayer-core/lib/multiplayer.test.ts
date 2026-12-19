@@ -660,6 +660,12 @@ describe('Together multiplayer LAN discovery', () => {
 
     expect(failed.close).toHaveBeenCalledOnce()
     await vi.waitFor(() => expect(FakePeerConnection.instances).toHaveLength(2))
+    for (let index = 1; index <= 6; index++) {
+      const retry = FakePeerConnection.instances[index]
+      retry.connectionState = 'failed'
+      retry.emit('connectionstatechange')
+    }
+    expect(FakePeerConnection.instances).toHaveLength(7)
   })
 
   it('keeps incrementing room retries until metadata opens', async () => {

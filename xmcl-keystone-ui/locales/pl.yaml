@@ -3118,6 +3118,61 @@ gamepad:
   disconnected: Kontroler odłączony
 bigPicture:
   title: Tryb Big Picture
+  favorite: Ulubiona
+  favorited: W ulubionych
+  unfavorite: Usuń z ulubionych
+  favorites: Ulubione
+  sortInstances: Sortuj instancje
+  sortRecent: Ostatnie
+  sortFavorites: Ulubione
+  sortPlaytime: Czas gry
+  sortName: Nazwa
+  screenshotsEmpty: Brak zrzutów ekranu
+  screenshotsEmptyHint: Zrób zrzuty ekranu w grze (F2), aby przeglądać je tutaj lub ustawić jeden z nich jako tło trybu Big Picture.
+  setAsBackground: Ustaw jako tło
+  backgroundUpdated: Zaktualizowano tło trybu Big Picture
+  networkOnline: Online
+  networkOffline: Offline
+  toggleFullscreen: Przełącz pełny ekran
+  toggleFullscreenHint: Przełącz między trybem pełnoekranowym a okienkowym (F11).
+  displayAndPerformance: Wyświetlanie i wydajność
+  performanceMode: Tryb wydajności
+  performanceModeHint: Zmniejsz rozmycie, efekty poświaty i animacje tła, aby uzyskać wyższy FPS i dłuższy czas pracy na baterii.
+  performanceModeOn: Włączony (ograniczone efekty)
+  performanceModeOff: Wyłączony (pełne efekty wizualne)
+  uiScale: Skala interfejsu
+  uiScaleHint: Dostosuj rozmiar trybu Big Picture do konsol przenośnych, monitorów lub telewizorów w salonie.
+  scaleCompact: Kompaktowa
+  scaleNormal: Normalna
+  scaleLarge: Duża
+  clockFormat: Format zegara
+  clockFormatHint: Wybierz sposób wyświetlania czasu na górnym pasku.
+  clockAuto: Automatyczny
+  soundEffects: Efekty dźwiękowe interfejsu
+  soundEffectsHint: Odtwarzaj subtelne konsolowe dźwięki podczas nawigacji w trybie Big Picture.
+  soundEffectsOn: Włączone
+  soundEffectsOff: Wyciszone
+  soundVolume: Głośność dźwięku
+  resourcePacksSummary: '{enabled} włączonych · {total} łącznie'
+  resourcePacksEmpty: Nie zainstalowano jeszcze żadnych paczek zasobów
+  enabledPacks: Włączone paczki
+  availablePacks: Dostępne paczki
+  newsSubtitle: Najnowsze aktualizacje Minecrafta i wpisy na blogu XMCL
+  newsEmpty: Brak dostępnych aktualności
+  randomInstance: Zaskocz mnie
+  randomInstanceHint: Przejdź do losowej instancji z Twojej biblioteki
+  totalPlaytime: Łączny czas gry
+  aiAssistant: Asystent AI
+  aiAssistantDesc: Poproś AI o instalację modów, naprawę awarii lub zarządzanie instancjami
+  aiAssistantWorking: Asystent AI pracuje...
+  selectControllerTitle: Wybierz kontroler
+  selectControllerHint: '{count} podłączonych kontrolerów — wybierz, który steruje trybem Big Picture.'
+  switchController: Przełącz kontroler
+  switchControllerHint: Zmień aktywny kontroler
+  controllerSlot: 'Kontroler #{index}'
+  pcNoticeTitle: Zaprojektowany dla kontrolerów i telewizorów
+  pcNoticeBody: Nie wykryto kontrolera. Tryb Big Picture działa najlepiej z padem, ale nadal możesz nawigować za pomocą klawiatury i myszy lub w każdej chwili wrócić do trybu pulpitu.
+  pcNoticeDismiss: Rozumiem
   description: Pełnoekranowy tryb do gry na kanapie i z kontrolerem, inspirowany Steam Big Picture.
   enter: Uruchom tryb Big Picture
   exit: Wyjdź z Big Picture

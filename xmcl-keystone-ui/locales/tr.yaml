@@ -3034,6 +3034,61 @@ gamepad:
   disableModPromptHint: Oyun kumandasıyla başlatırken kontrolcü modu yükleme önerisi gösterme.
 bigPicture:
   title: Big Picture Modu
+  favorite: Favori
+  favorited: Favorilere Eklendi
+  unfavorite: Favorilerden Kaldır
+  favorites: Favoriler
+  sortInstances: Örnekleri sırala
+  sortRecent: Son Oynananlar
+  sortFavorites: Favoriler
+  sortPlaytime: Oynama Süresi
+  sortName: Ad
+  screenshotsEmpty: Henüz ekran görüntüsü yok
+  screenshotsEmptyHint: Oyun içinde ekran görüntüsü alarak (F2) burada görüntüleyebilir veya birini Big Picture arka planınız olarak ayarlayabilirsiniz.
+  setAsBackground: Arka Plan Olarak Ayarla
+  backgroundUpdated: Big Picture arka planı güncellendi
+  networkOnline: Çevrimiçi
+  networkOffline: Çevrimdışı
+  toggleFullscreen: Tam Ekranı Aç/Kapat
+  toggleFullscreenHint: Tam ekran ve pencere modu arasında geçiş yapın (F11).
+  displayAndPerformance: Görüntü ve Performans
+  performanceMode: Performans Modu
+  performanceModeHint: Daha yüksek FPS ve daha iyi pil ömrü için bulanıklık, parlama efektleri ve arka plan animasyonlarını azaltın.
+  performanceModeOn: Etkin (azaltılmış efektler)
+  performanceModeOff: Devre Dışı (tam görsel efektler)
+  uiScale: Arayüz Ölçeği
+  uiScaleHint: Big Picture boyutunu el konsolları, monitörler veya oturma odası TV'leri için ayarlayın.
+  scaleCompact: Kompakt
+  scaleNormal: Normal
+  scaleLarge: Büyük
+  clockFormat: Saat Biçimi
+  clockFormatHint: Üst çubukta saatin nasıl görüntüleneceğini seçin.
+  clockAuto: Otomatik
+  soundEffects: Arayüz Ses Efektleri
+  soundEffectsHint: Big Picture'da gezinirken hafif konsol ses geri bildirimi çalın.
+  soundEffectsOn: Etkin
+  soundEffectsOff: Sessiz
+  soundVolume: Ses Düzeyi
+  resourcePacksSummary: '{enabled} etkin · {total} toplam'
+  resourcePacksEmpty: Henüz kaynak paketi yüklenmedi
+  enabledPacks: Etkin Paketler
+  availablePacks: Mevcut Paketler
+  newsSubtitle: En son Minecraft güncellemeleri ve XMCL Blog yazıları
+  newsEmpty: Şu anda haber bulunmuyor
+  randomInstance: Beni Şaşırt
+  randomInstanceHint: Kütüphanenizden rastgele bir örneğe geçin
+  totalPlaytime: Toplam Oynama Süresi
+  aiAssistant: Yapay Zeka Asistanı
+  aiAssistantDesc: Mod yüklemek, çökmeleri düzeltmek veya örnekleri yönetmek için yapay zekadan yardım isteyin
+  aiAssistantWorking: Yapay Zeka Asistanı çalışıyor...
+  selectControllerTitle: Kontrolcü Seç
+  selectControllerHint: "{count} kontrolcü bağlı — Big Picture'ı hangisinin kontrol edeceğini seçin."
+  switchController: Kontrolcüyü Değiştir
+  switchControllerHint: Etkin kontrolcüyü değiştir
+  controllerSlot: 'Kontrolcü #{index}'
+  pcNoticeTitle: Oyun kumandaları ve TV'ler için tasarlandı
+  pcNoticeBody: Kontrolcü algılanmadı. Big Picture Modu en iyi oyun kumandasıyla çalışır, ancak yine de klavye ve fare ile gezinebilir veya istediğiniz zaman Masaüstü Moduna dönebilirsiniz.
+  pcNoticeDismiss: Anladım
   description: Steam Big Picture'dan ilham alan, tam ekran koltuk ve oyun kumandası deneyimi.
   enter: Big Picture modunu aç
   exit: Big Picture'dan Çık
