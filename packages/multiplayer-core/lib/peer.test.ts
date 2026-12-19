@@ -79,6 +79,67 @@ afterEach(() => {
 })
 
 describe('Together peer negotiation', () => {
+  it.each([
+    ['listen', 'EACCES', 'permission_denied'],
+    ['listen', 'private-code', 'unknown'],
+    ['register', 'private-code', 'unknown'],
+  ])('redacts proxy failures at %s (%s)', async (stage, code, reason) => {
+    const emit = vi.fn()
+    const error = Object.assign(new Error('private address:25565'), { code })
+    vi.stubGlobal('RTCPeerConnection', FakePeerConnection)
+    const server: LocalServer = {
+      id: 'server',
+      port: 25_566,
+      close: vi.fn(),
+      onConnection: () => { throw error },
+    }
+    const onMinecraftBridge = vi.fn()
+    const listening = Promise.withResolvers<LocalServer>()
+    const listen = vi.fn(() => listening.promise)
+    const peer = new TogetherPeer({
+      id: 'session',
+      localId: 'local',
+      remoteId: 'remote',
+      initiator: true,
+      iceServers: [],
+      localNetwork: {
+        listen,
+        connect: vi.fn(),
+        discoverLan: vi.fn(),
+        broadcastLan: vi.fn(),
+      },
+      getUserInfo: () => profile,
+      getSharedManifest: () => undefined,
+      onDescription: vi.fn(),
+      onIdentity: vi.fn(),
+      onShare: vi.fn(),
+      onLan: vi.fn(),
+      onState: vi.fn(),
+      onPing: vi.fn(),
+      onClosed: vi.fn(),
+      onMinecraftBridge,
+      logger: { emit },
+    })
+    const metadata = FakePeerConnection.instance.channels.get('metadata')!
+    const message = {
+      data: JSON.stringify({
+        type: 'lan',
+        payload: { port: 25_565, motd: 'Server' },
+      }),
+    } as MessageEvent
+
+    metadata.onmessage?.(message)
+    if (stage === 'listen') listening.reject(error)
+    else listening.resolve(server)
+    await vi.waitFor(() => expect(emit).toHaveBeenCalledWith({
+      level: 'error',
+      event: 'together.lan.proxy_failed',
+      data: { stage, reason },
+    }))
+    expect(onMinecraftBridge).toHaveBeenCalledWith(expect.any(String), 'failed', 'bridge_bind_failed')
+    peer.close()
+  })
+
   it('does not emit another bridge attempt for a repeated LAN advertisement', async () => {
     vi.stubGlobal('RTCPeerConnection', FakePeerConnection)
     const server: LocalServer = {

@@ -404,21 +404,15 @@ export class TogetherPeer {
       this.pendingProxies.add(port)
       const attemptId = crypto.randomUUID()
       this.reportMinecraftBridge(attemptId, 'started')
-      void this.ensureProxy(port, payload.motd)
+      let stage = 'listen'
+      void this.ensureProxy(port, payload.motd, () => { stage = 'register' })
         .then(() => this.reportMinecraftBridge(attemptId, 'succeeded'))
         .catch((error) => {
           this.reportMinecraftBridge(attemptId, 'failed', 'bridge_bind_failed')
           this.options.logger.emit({
             level: 'error',
             event: 'together.lan.proxy_failed',
-            data: {
-              session: this.id,
-              remoteId: this.remoteId,
-              port: payload.port,
-              stage: this.proxies.has(port) ? 'register' : 'listen',
-              code: error instanceof Error && 'code' in error && typeof error.code === 'string' ? error.code : undefined,
-              ...summarizeError(error),
-            },
+            data: { stage, reason: classifyProxyError(error) },
           })
         })
         .finally(() => this.pendingProxies.delete(port))
@@ -542,13 +536,14 @@ export class TogetherPeer {
     this.options.onShare(this, manifest)
   }
 
-  private async ensureProxy(originalPort: number, motd: string) {
+  private async ensureProxy(originalPort: number, motd: string, onBound?: () => void) {
     const existing = this.proxies.get(originalPort)
     if (existing) {
       this.options.onLan(this, { port: existing.port, motd })
       return
     }
     const server = await this.options.localNetwork.listen(originalPort)
+    onBound?.()
     if (this.closed) {
       server.close()
       return
@@ -737,6 +732,19 @@ export class TogetherPeer {
     }
     if (complete) publish()
     else this.descriptionTimer = setTimeout(publish, 100)
+  }
+}
+
+function classifyProxyError(error: unknown) {
+  if (!(error instanceof Error) || !('code' in error)) return 'unknown'
+  switch (error.code) {
+    case 'EADDRINUSE': return 'address_in_use'
+    case 'EADDRNOTAVAIL': return 'address_unavailable'
+    case 'EACCES':
+    case 'EPERM': return 'permission_denied'
+    case 'EMFILE':
+    case 'ENFILE': return 'resource_limit'
+    default: return 'unknown'
   }
 }
 
