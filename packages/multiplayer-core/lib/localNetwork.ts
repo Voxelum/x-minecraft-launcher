@@ -1,3 +1,25 @@
+// Only these categories are safe for local logs. Socket messages and arbitrary
+// codes may include the target address, port, or other user data.
+export function classifySocketError(error: unknown) {
+  if (!error || typeof error !== 'object' || !('code' in error)) return 'unknown'
+  switch (error.code) {
+    case 'ECONNREFUSED': return 'refused'
+    case 'ETIMEDOUT': return 'timeout'
+    case 'ECONNRESET': return 'reset'
+    case 'EPIPE': return 'broken_pipe'
+    case 'EACCES':
+    case 'EPERM': return 'permission_denied'
+    case 'EADDRINUSE': return 'address_in_use'
+    case 'EADDRNOTAVAIL': return 'address_unavailable'
+    case 'ENETUNREACH':
+    case 'EHOSTUNREACH': return 'unreachable'
+    case 'EMFILE':
+    case 'ENFILE':
+    case 'ENOBUFS': return 'resource_limit'
+    default: return 'unknown'
+  }
+}
+
 export interface LocalSocket {
   readonly id: string
   write(data: ArrayBuffer): boolean
