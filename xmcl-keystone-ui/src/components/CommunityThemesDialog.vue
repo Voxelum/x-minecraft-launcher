@@ -52,6 +52,18 @@
 
       <v-divider />
 
+      <v-alert
+        v-if="errorMessage"
+        type="error"
+        variant="tonal"
+        density="compact"
+        class="mx-4 mt-3 flex-shrink-0"
+        closable
+        @click:close="errorMessage = ''"
+      >
+        {{ errorMessage }}
+      </v-alert>
+
       <v-card-text class="pa-4">
         <div class="flex flex-col gap-3 mb-4">
           <div class="flex flex-wrap items-center gap-3">
@@ -105,18 +117,6 @@
             </v-chip>
           </div>
         </div>
-
-        <v-alert
-          v-if="errorMessage"
-          type="error"
-          variant="tonal"
-          density="compact"
-          class="mb-4"
-          closable
-          @click:close="errorMessage = ''"
-        >
-          {{ errorMessage }}
-        </v-alert>
 
         <div v-if="loading && themes.length === 0" class="flex flex-col items-center justify-center py-12 gap-3">
           <v-progress-circular indeterminate color="primary" />
@@ -253,7 +253,9 @@
       <v-card-actions>
         <v-spacer />
         <v-btn @click="pending = null">{{ t('shared.cancel') }}</v-btn>
-        <v-btn color="primary" @click="onInstall(pending)">{{ t('setting.communityThemes.install') }}</v-btn>
+        <v-btn color="primary" @click="onInstall(pending)">
+          {{ isInstalled(pending) ? t('setting.communityThemes.reapply') : t('setting.communityThemes.install') }}
+        </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
