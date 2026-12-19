@@ -279,10 +279,7 @@ const vmOptionsMergeModeItems = computed(() => [
     value: 'mergeGlobalAndLocal',
   },
   { text: t('instance.vmOptionsMergeModeMergeJavaProfile'), value: 'mergeJavaProfileAndLocal' },
-  // "Only use local JVM options" is meaningless without a local override.
-  ...(isGlobalVmOptions.value
-    ? []
-    : [{ text: t('instance.vmOptionsMergeModeOnlyLocal'), value: 'onlyLocal' }]),
+  { text: t('instance.vmOptionsMergeModeOnlyLocal'), value: 'onlyLocal' },
 ])
 
 const allEnv = computed(() => ({

@@ -1,4 +1,4 @@
-import { VersionHeader } from '@xmcl/runtime-api'
+import { getInstanceVmOptionsMergeMode, resolveVmOptions, VersionHeader } from '@xmcl/runtime-api'
 import { InjectionKey, Ref } from 'vue'
 import type { EditInstanceOptions, Instance, InstanceData, RuntimeVersions } from '@xmcl/instance'
 import { useGlobalSettings } from './setting'
@@ -136,17 +136,16 @@ export function useInstanceEdit(
   }
   const resetVmOptions = () => {
     data['vmOptions'] = undefined
-    // "Only use local JVM options" is meaningless without a local override,
-    // so fall back to the default combine mode when clearing the options.
     if (data.vmOptionsMergeMode === 'onlyLocal') {
       data['vmOptionsMergeMode'] = undefined
     }
     saveJIT()
   }
   const vmOptionsMergeMode = computed({
-    get: () => data.vmOptionsMergeMode ?? 'followJavaProfile',
+    get: () => getInstanceVmOptionsMergeMode(data.vmOptionsMergeMode, data.vmOptions !== undefined),
     set: (v) => {
-      data['vmOptionsMergeMode'] = v
+      data.vmOptionsMergeMode = v
+      if (v === 'onlyLocal') data.vmOptions ??= ''
       saveJIT()
     },
   })
@@ -241,36 +240,17 @@ export function useInstanceEdit(
   const vmOptions = computed({
     get: () => {
       if (data.vmOptions !== undefined) return data.vmOptions
-      // Preview the effective options the launcher would use when the
-      // instance has no override of its own. An unset merge mode defaults to
-      // following the Java profile, mirroring the launch-time resolution.
-      const javaVmOptions = selectedJava.value?.vmOptions?.join(' ') || undefined
-      const globalVmOptionsJoined = globalVmOptions.value.join(' ')
-      const mergeMode = data.vmOptionsMergeMode ?? 'followJavaProfile'
-      if (mergeMode === 'followJavaProfile') {
-        // An unset Java profile mode defaults to merging.
-        return selectedJava.value?.vmOptionsMergeMode !== 'only'
-          ? [globalVmOptionsJoined, javaVmOptions].filter((v) => !!v).join(' ')
-          : javaVmOptions || globalVmOptionsJoined
-      }
-      if (mergeMode === 'mergeGlobalAndJavaProfile') {
-        return [globalVmOptionsJoined, javaVmOptions].filter((v) => !!v).join(' ')
-      }
-      if (mergeMode === 'mergeGlobalAndLocal') {
-        return globalVmOptionsJoined
-      }
-      if (mergeMode === 'mergeJavaProfileAndLocal') {
-        return javaVmOptions || globalVmOptionsJoined
-      }
-      return javaVmOptions ?? globalVmOptionsJoined
+      return resolveVmOptions(
+        { vmOptionsMergeMode: data.vmOptionsMergeMode },
+        globalVmOptions.value,
+        selectedJava.value,
+      ).join(' ')
     },
     set: (v) => {
-      data['vmOptions'] = v
-      // "Only use local JVM options" is meaningless without a local override,
-      // so fall back to the default combine mode when clearing the options.
-      if (!v && data.vmOptionsMergeMode === 'onlyLocal') {
-        data['vmOptionsMergeMode'] = undefined
-      }
+      // Keep the displayed mode when typing the first local argument. An
+      // empty string is still an override; only the reset control removes it.
+      data.vmOptionsMergeMode = vmOptionsMergeMode.value
+      data.vmOptions = v
       saveJIT()
     },
   })
@@ -408,6 +388,12 @@ export function useInstanceEdit(
     queue()
   }
 
+  // A mode change must not split imported arguments containing spaces. Only
+  // tokenize a text field when its displayed value actually changed.
+  function editedOptions(text: string | undefined, original: string[] | undefined) {
+    return text === original?.join(' ') ? original?.slice() : text?.split(' ').filter(Boolean)
+  }
+
   async function saveJIT() {
     const instancePath = instance.value.path
     const payload = {
@@ -415,9 +401,9 @@ export function useInstanceEdit(
       fileApi: data.fileServerApi,
       minMemory: data.minMemory,
       maxMemory: data.maxMemory,
-      vmOptions: data.vmOptions?.split(' ').filter((v) => v.length !== 0),
+      vmOptions: editedOptions(data.vmOptions, instance.value.vmOptions),
       vmOptionsMergeMode: data.vmOptionsMergeMode,
-      mcOptions: data.mcOptions?.split(' ').filter((v) => v.length !== 0),
+      mcOptions: editedOptions(data.mcOptions, instance.value.mcOptions),
       assignMemory: data.assignMemory,
       fastLaunch: data.fastLaunch,
       showLog: data.showLog,

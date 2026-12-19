@@ -227,7 +227,7 @@
                     variant="outlined"
                     density="compact"
                     hide-details
-                    :placeholder="vmOptions || t('instance.vmOptionsHint')"
+                    :placeholder="getJavaVmOptionsMergeMode(item) === 'merge' && vmOptions ? vmOptions : t('instance.vmOptionsHint')"
                     @update:model-value="(value) => onVmOptionsChange(item, value)"
                   />
                 </div>
@@ -237,7 +237,7 @@
                     {{ t('setting.javaVmOptionsMergeMode') }}
                   </div>
                   <v-select
-                    :model-value="item.vmOptionsMergeMode ?? 'merge'"
+                    :model-value="getJavaVmOptionsMergeMode(item)"
                     :items="vmOptionsMergeModeItems"
                     item-title="text"
                     item-value="value"
@@ -272,7 +272,7 @@
 </template>
 
 <script setup lang="ts">
-import { BaseServiceKey, JavaRecord } from '@xmcl/runtime-api'
+import { BaseServiceKey, getJavaVmOptionsMergeMode, JavaRecord } from '@xmcl/runtime-api'
 import { useService } from '@/composables'
 import { vSharedTooltip } from '@/directives/sharedTooltip'
 import { injection } from '@/util/inject'
@@ -343,7 +343,7 @@ function onPrependCommandChange(item: JavaRecord, value: string) {
 function onVmOptionsChange(item: JavaRecord, value: string) {
   const vmOptions = value.trim() ? value.trim().split(/\s+/) : undefined
 
-  updateJava(item, item.prependCommand, vmOptions)
+  updateJava(item, item.prependCommand, vmOptions, getJavaVmOptionsMergeMode(item))
 }
 
 const vmOptionsMergeModeItems = computed(() => [

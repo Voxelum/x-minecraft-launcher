@@ -115,15 +115,44 @@ describe('generateLaunchOptionsWithGlobal JVM options merge modes', () => {
     expect(options.vmOptions).toEqual(['-XX:+UseG1GC', '-Xmx4G'])
   })
 
-  test('defaults to merging when the Java profile merge mode is unset', async () => {
+  test.each([
+    { vmOptions: undefined, expected: ['-Xmx4G'] },
+    { vmOptions: [], expected: [] },
+    { vmOptions: ['-XX:+UseZGC'], expected: ['-XX:+UseZGC'] },
+  ])('preserves legacy precedence for local options $vmOptions', async ({ vmOptions, expected }) => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance({ vmOptions }),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      globalOptions,
+    )
+    expect(options.vmOptions).toEqual(expected)
+  })
+
+  test.each([
+    ['mergeGlobalAndJavaProfile', ['-XX:+UseG1GC', '-Xmx4G']],
+    ['mergeGlobalAndLocal', ['-XX:+UseG1GC']],
+    ['mergeJavaProfileAndLocal', ['-Xmx4G']],
+    ['onlyLocal', []],
+    ['followJavaProfile', ['-Xmx4G']],
+  ] as const)('honors %s even without local options', async (vmOptionsMergeMode, expected) => {
+    const options = await generateLaunchOptionsWithGlobal(
+      createInstance({ vmOptionsMergeMode }),
+      { authority: '' } as UserProfile,
+      '1.20.1',
+      { ...globalOptions, globalJavaVmOptionsMergeMode: 'only' },
+    )
+    expect(options.vmOptions).toEqual(expected)
+  })
+
+  test('an explicitly empty Java-only profile excludes global options', async () => {
     const options = await generateLaunchOptionsWithGlobal(
       createInstance(),
       { authority: '' } as UserProfile,
       '1.20.1',
-      { ...globalOptions },
+      { ...globalOptions, globalJavaVmOptions: [], globalJavaVmOptionsMergeMode: 'only' },
     )
-
-    expect(options.vmOptions).toEqual(['-XX:+UseG1GC', '-Xmx4G'])
+    expect(options.vmOptions).toEqual([])
   })
 
   test('follows the Java profile merge mode when the instance has local options', async () => {
@@ -190,7 +219,7 @@ describe('generateLaunchOptionsWithGlobal JVM options merge modes', () => {
     expect(options.vmOptions).toEqual(['-Dfoo=bar'])
   })
 
-  test('follows the Java profile merge mode when the instance merge mode is unset', async () => {
+  test('keeps a legacy local override independent of Java profile changes', async () => {
     const options = await generateLaunchOptionsWithGlobal(
       createInstance({ vmOptions: ['-Dfoo=bar'] }),
       { authority: '' } as UserProfile,
@@ -198,7 +227,7 @@ describe('generateLaunchOptionsWithGlobal JVM options merge modes', () => {
       { ...globalOptions, globalJavaVmOptionsMergeMode: 'merge' },
     )
 
-    expect(options.vmOptions).toEqual(['-XX:+UseG1GC', '-Xmx4G', '-Dfoo=bar'])
+    expect(options.vmOptions).toEqual(['-Dfoo=bar'])
   })
 })
 

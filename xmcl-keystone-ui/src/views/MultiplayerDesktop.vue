@@ -1305,6 +1305,7 @@ async function joinPeerGame(connection: Peer, server: { port: number }, accountI
         description: manifest.description,
         runtime: { ...manifest.runtime },
         vmOptions: manifest.vmOptions ? [...manifest.vmOptions] : undefined,
+        vmOptionsMergeMode: manifest.vmOptionsMergeMode,
         mcOptions: manifest.mcOptions ? [...manifest.mcOptions] : undefined,
         minMemory: manifest.minMemory,
         maxMemory: manifest.maxMemory,

@@ -393,6 +393,16 @@ describe('JavaService discovery', () => {
     )
   })
 
+  it('returns profile JVM settings when revalidating an instance-pinned Java', async () => {
+    const java = { path: '/jdk/bin/java', version: '21', majorVersion: 21 }
+    const profile = { vmOptions: ['-Dprofile=1'], vmOptionsMergeMode: 'merge' as const }
+    service.state.javaUpdate({ ...java, valid: true, ...profile })
+    vi.mocked(validateJavaPath).mockResolvedValue(JavaValidation.Okay)
+    vi.mocked(resolveJava).mockResolvedValueOnce(java)
+
+    await expect(service.resolveJava(java.path)).resolves.toMatchObject({ ...java, ...profile })
+  })
+
   it('uses the installed runtime build for the displayed managed Java version', async () => {
     const javaPath = 'C:\\xmcl\\jre\\eclipse_temurin_jre17.0.21+2\\jdk-17.0.21+2-jre\\bin\\java.exe'
     vi.mocked(validateJavaPath).mockResolvedValue(JavaValidation.Okay)

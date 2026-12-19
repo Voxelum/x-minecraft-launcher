@@ -335,8 +335,8 @@ export const InstanceDataSchema = z.object({
   vmOptions: z.array(z.coerce.string()).optional().catch(undefined),
   /**
    * How the instance JVM options interact with the Java profile and global
-   * JVM options. `undefined` defaults to following the Java profile's
-   * setting.
+   * JVM options. Unset preserves local overrides (even an empty array)
+   * and otherwise follows the Java profile.
    */
   vmOptionsMergeMode: InstanceVmOptionsMergeModeSchema.optional().catch(undefined),
   /** Minecraft options */

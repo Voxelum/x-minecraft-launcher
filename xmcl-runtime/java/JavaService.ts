@@ -452,7 +452,13 @@ export class JavaService extends StatefulService<JavaState> implements IJavaServ
         isInternal: !!managed && !!current?.installVendor && current.isInternal !== false,
         arch,
       })
-      return resolved
+      // Pinned launches use the probe result directly instead of the cached
+      // record used by auto-selection. A version probe has no profile settings.
+      return {
+        ...resolved,
+        vmOptions: current?.vmOptions,
+        vmOptionsMergeMode: current?.vmOptionsMergeMode,
+      }
     } else {
       // `resolveJava` returned nothing even though the binary exists and is
       // executable. On Linux the most common non-obvious cause is a libc

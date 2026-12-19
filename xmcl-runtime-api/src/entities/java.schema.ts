@@ -4,7 +4,7 @@ import { z } from 'zod'
  * How the per-Java JVM options interact with the global JVM options.
  *
  * - `merge`: the global JVM options are merged with the per-Java options
- *   (the default, including for profiles created before this setting existed).
+ *   (the default for profiles without JVM options).
  * - `only`: only the per-Java options are used (the legacy behavior).
  */
 export const JavaVmOptionsMergeModeSchema = z.enum(['merge', 'only'])
@@ -28,9 +28,9 @@ export const JavaSchema = z.object({
   vmOptions: z.optional(z.array(z.string())),
   /**
    * Whether the global JVM options are merged with the per-Java options.
-   * `undefined` defaults to merging.
+   * Unset preserves legacy precedence: nonempty profile options replace globals.
    */
-  vmOptionsMergeMode: z.optional(JavaVmOptionsMergeModeSchema),
+  vmOptionsMergeMode: JavaVmOptionsMergeModeSchema.optional().catch(undefined),
 })
 
 export type Java = z.infer<typeof JavaSchema>
