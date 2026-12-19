@@ -1,20 +1,31 @@
 <template>
-  <div class="bp-container" data-testid="big-picture-container">
-    <!-- Ambient intro cinematic burst -->
-    <div class="bp-intro-flash" />
+  <div
+    class="bp-container"
+    :class="{
+      'bp-perf-mode': performanceMode,
+      'bp-scale--compact': uiScale === 'compact',
+      'bp-scale--large': uiScale === 'large',
+    }"
+    data-testid="big-picture-container"
+  >
+    <div v-if="!performanceMode" class="bp-intro-flash" />
 
     <!-- Top Header -->
     <header class="bp-header">
       <div class="bp-brand">
         <div class="bp-logo-icon">
-          <v-icon size="22" color="primary">videogame_asset</v-icon>
+          <img :src="xmclLogo" alt="XMCL" class="bp-logo-img" />
         </div>
         <span class="bp-title">XMCL</span>
-        <span class="bp-tag">{{ t('bigPicture.title') }}</span>
+        <span class="bp-brand-divider" aria-hidden="true" />
+        <span class="bp-tag">
+          <span class="bp-tag-dot" aria-hidden="true" />
+          <span>{{ t('bigPicture.title') }}</span>
+        </span>
       </div>
 
-      <!-- Navigation Tabs -->
       <nav class="bp-nav" role="tablist">
+        <span v-if="gamepadActive" class="bp-glyph bp-nav-bumper">{{ leftBumperLabel }}</span>
         <button
           v-for="tab in tabs"
           :key="tab.id"
@@ -26,12 +37,13 @@
           :aria-label="t(tab.label)"
           tabindex="0"
           data-gamepad-focusable
-          @click="currentTab = tab.id"
-          @keydown.enter.prevent="currentTab = tab.id"
+          @click="selectTab(tab.id)"
+          @keydown.enter.prevent="selectTab(tab.id)"
         >
           <v-icon size="18">{{ tab.icon }}</v-icon>
           <span>{{ t(tab.label) }}</span>
         </button>
+        <span v-if="gamepadActive" class="bp-glyph bp-nav-bumper">{{ rightBumperLabel }}</span>
       </nav>
 
       <!-- Right Status Bar -->
@@ -53,6 +65,9 @@
             <span class="bp-status-pulse" />
             <v-icon size="16" color="success">sports_esports</v-icon>
             <span class="bp-game-status-name">{{ primaryRunningInstance.name }}</span>
+            <span v-if="runningSessionLabel" class="text-[11px] font-mono text-white/70">
+              {{ runningSessionLabel }}
+            </span>
           </button>
           <button
             type="button"
@@ -83,21 +98,22 @@
           </span>
         </button>
 
-        <!-- Quick Action (Menu) -->
         <button
           type="button"
           class="bp-header-btn"
+          :class="agentRunning ? '!bg-primary/20 !border-primary/50' : ''"
           tabindex="0"
           data-gamepad-focusable
           :title="`${t('bigPicture.quickMenu')} (${menuLabel})`"
           :aria-label="t('bigPicture.quickMenu')"
           @click="quickActionDialog = true"
         >
-          <v-icon size="18" color="warning">bolt</v-icon>
+          <span v-if="gamepadActive" class="bp-glyph !mr-0">{{ menuLabel }}</span>
+          <v-icon v-else size="18" color="warning">bolt</v-icon>
           <span class="text-xs font-semibold">{{ t('bigPicture.quickMenu') }}</span>
+          <span v-if="agentRunning" class="bp-status-pulse" />
         </button>
 
-        <!-- Tasks Manager -->
         <button
           type="button"
           class="bp-header-btn transition-all duration-300 relative overflow-hidden"
@@ -119,17 +135,11 @@
 
           <span v-if="runningTaskCount > 0" class="bp-badge">{{ runningTaskCount }}</span>
 
-          <span class="text-xs font-semibold">
-            <template v-if="runningTaskCount > 0">
-              <span class="hidden md:inline">{{ activeTaskSummary }}</span>
-              <span class="md:hidden">{{ activeTaskPercentage }}%</span>
-            </template>
-            <template v-else>
-              <span>{{ t('task.name', 2) }}</span>
-            </template>
+          <span v-if="runningTaskCount > 0" class="text-xs font-semibold">
+            <span class="hidden md:inline">{{ activeTaskSummary }}</span>
+            <span class="md:hidden">{{ activeTaskPercentage }}%</span>
           </span>
 
-          <!-- Animated bottom progress line -->
           <div
             v-if="runningTaskCount > 0"
             class="absolute bottom-0 left-0 h-[2px] bg-primary transition-all duration-300 shadow-[0_0_8px_rgba(var(--v-theme-primary),0.8)]"
@@ -137,61 +147,31 @@
           />
         </button>
 
-        <!-- Help & Gamepad Guide -->
-        <button
-          type="button"
-          class="bp-header-btn"
-          tabindex="0"
-          data-gamepad-focusable
-          :title="`${t('help')} (L3)`"
-          :aria-label="t('help')"
-          @click="helpDialog = true"
-        >
-          <v-icon size="18">quiz</v-icon>
-        </button>
+        <div class="bp-system-cluster">
+          <div
+            class="bp-indicator"
+            :class="!isOnline ? 'text-red-400' : ''"
+            :title="isOnline ? t('bigPicture.networkOnline') : t('bigPicture.networkOffline')"
+          >
+            <v-icon size="16" :color="isOnline ? 'white' : 'error'">
+              {{ isOnline ? 'wifi' : 'wifi_off' }}
+            </v-icon>
+          </div>
 
-        <!-- Feedback & Bugs -->
-        <button
-          type="button"
-          class="bp-header-btn"
-          tabindex="0"
-          data-gamepad-focusable
-          :title="t('feedback.name')"
-          :aria-label="t('feedback.name')"
-          @click="feedbackDialog = true"
-        >
-          <v-icon size="18">bug_report</v-icon>
-        </button>
+          <div
+            v-if="batterySupported"
+            class="bp-indicator"
+            :title="`${t('bigPicture.battery')}: ${batteryLevel}%${batteryCharging ? ` (${t('bigPicture.charging')})` : ''}`"
+          >
+            <v-icon size="16" :color="batteryCharging ? 'warning' : 'white'">
+              {{ batteryCharging ? 'battery_charging_full' : 'battery_full' }}
+            </v-icon>
+            <span class="text-xs font-semibold">{{ batteryLevel }}%</span>
+          </div>
 
-        <!-- On-Screen Virtual Keyboard -->
-        <button
-          v-if="gamepadConnected || isSteamDeck"
-          type="button"
-          class="bp-header-btn"
-          tabindex="0"
-          data-gamepad-focusable
-          :title="`${t('bigPicture.virtualKeyboard')} (R3)`"
-          :aria-label="t('bigPicture.virtualKeyboard')"
-          @click="() => triggerVirtualKeyboard()"
-        >
-          <v-icon size="18">keyboard</v-icon>
-        </button>
-
-        <!-- Battery (if supported) -->
-        <div
-          v-if="batterySupported"
-          class="bp-indicator"
-          :title="`${t('bigPicture.battery')}: ${batteryLevel}%${batteryCharging ? ` (${t('bigPicture.charging')})` : ''}`"
-        >
-          <v-icon size="18" :color="batteryCharging ? 'warning' : 'white'">
-            {{ batteryCharging ? 'battery_charging_full' : 'battery_full' }}
-          </v-icon>
-          <span class="text-xs font-semibold">{{ batteryLevel }}%</span>
-        </div>
-
-        <!-- Clock -->
-        <div class="bp-clock">
-          {{ currentTime }}
+          <div class="bp-clock">
+            {{ currentTime }}
+          </div>
         </div>
 
         <!-- User Profile Avatar -->
@@ -227,6 +207,40 @@
       </div>
     </header>
 
+    <div
+      v-if="showPcGamepadNotice"
+      class="relative z-20 mx-8 mt-3 px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-between gap-4 flex-wrap"
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <v-icon size="20" color="warning" class="shrink-0">sports_esports</v-icon>
+        <div class="text-xs text-white/80 leading-snug">
+          <strong class="text-white">{{ t('bigPicture.pcNoticeTitle') }}</strong>
+          — {{ t('bigPicture.pcNoticeBody') }}
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          class="bp-folder-tab"
+          tabindex="0"
+          data-gamepad-focusable
+          @click="exitBigPicture"
+        >
+          <v-icon size="14">desktop_windows</v-icon>
+          <span>{{ t('bigPicture.desktopMode') }}</span>
+        </button>
+        <button
+          type="button"
+          class="bp-folder-tab active"
+          tabindex="0"
+          data-gamepad-focusable
+          @click="dismissPcNotice"
+        >
+          <span>{{ t('bigPicture.pcNoticeDismiss') }}</span>
+        </button>
+      </div>
+    </div>
+
     <!-- Main Content Area -->
     <main class="bp-content">
       <transition name="bp-tab" mode="out-in">
@@ -243,24 +257,30 @@
           v-else-if="currentTab === 'discover'"
           :initial-category="marketCategory"
         />
-        <BigPictureMultiplayer v-else-if="currentTab === 'multiplayer'" />
+        <BigPictureMultiplayer v-else-if="currentTab === 'multiplayer'" ref="multiplayerView" />
         <BigPictureSettings v-else-if="currentTab === 'settings'" />
       </transition>
     </main>
 
-    <!-- Single-hosted Shell Dialogs & Drawers -->
-    <BigPictureAccountDialog v-model="accountDialog" />
-    <BigPictureHelpDialog v-model="helpDialog" />
-    <BigPictureFeedbackDialog v-model="feedbackDialog" />
-    <BigPictureTaskDialog v-model="taskDialog" />
-    <BigPictureQuickActionDialog v-model="quickActionDialog" @action="onQuickAction" />
-    <BigPictureAddInstanceDialog v-model="addInstanceDialog" />
+    <BigPictureControllerPickerDialog
+      v-if="controllerPickerDialog"
+      v-model="controllerPickerDialog"
+    />
+    <BigPictureNewsDrawer v-if="newsDrawer" v-model="newsDrawer" />
+    <BigPictureAccountDialog v-if="accountDialog" v-model="accountDialog" />
+    <BigPictureHelpDialog v-if="helpDialog" v-model="helpDialog" />
+    <BigPictureFeedbackDialog v-if="feedbackDialog" v-model="feedbackDialog" />
+    <BigPictureTaskDialog v-if="taskDialog" v-model="taskDialog" />
+    <BigPictureQuickActionDialog v-if="quickActionDialog" v-model="quickActionDialog" :instances="selectableInstances" @action="onQuickAction" />
+    <BigPictureAddInstanceDialog v-if="addInstanceDialog" v-model="addInstanceDialog" />
     <BigPictureInstanceSettingsDialog
+      v-if="instanceSettingsDialog"
       v-model="instanceSettingsDialog"
       :instance-name="currentInstanceDisplayName"
     />
-    <BigPictureModsDrawer v-model="modsDrawer" @browse-market="onBrowseMarket('mod')" />
+    <BigPictureModsDrawer v-if="modsDrawer" v-model="modsDrawer" @browse-market="onBrowseMarket('mod')" />
     <BigPictureBackgroundDialog
+      v-if="backgroundDialog"
       v-model="backgroundDialog"
       :instance-path="currentInstance?.path || ''"
       :instance-name="currentInstanceDisplayName"
@@ -270,15 +290,31 @@
     <!-- Bottom Action Legend Bar (shown only when gamepad is active: connected & enabled) -->
     <footer v-if="gamepadActive" class="bp-footer">
       <div class="bp-footer-left flex items-center gap-4 min-w-0">
-        <!-- Controller Status Badge at Bottom Left -->
-        <div class="bp-controller-badge shrink-0" :title="gamepadName || t('gamepad.connected')">
+        <button
+          type="button"
+          class="bp-controller-badge shrink-0 cursor-pointer border-0"
+          :title="
+            connectedGamepads.length > 1
+              ? t('bigPicture.switchControllerHint')
+              : gamepadName || t('gamepad.connected')
+          "
+          tabindex="0"
+          data-gamepad-focusable
+          @click="controllerPickerDialog = true"
+        >
           <div class="bp-controller-badge-icon">
             <v-icon size="16" color="primary">sports_esports</v-icon>
           </div>
           <span class="bp-controller-badge-name">
             {{ gamepadName || t('gamepad.connected') }}
           </span>
-        </div>
+          <span
+            v-if="connectedGamepads.length > 1"
+            class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-primary/25 text-primary"
+          >
+            {{ connectedGamepads.length }}
+          </span>
+        </button>
 
         <div class="bp-legend-group">
           <div class="bp-legend-item">
@@ -331,7 +367,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useOnline } from '@vueuse/core'
 import { BaseServiceKey, LaunchServiceKey, BedrockServiceKey, TaskState } from '@xmcl/runtime-api'
 import { useService } from '@/composables/service'
 import { useBigPicture } from '@/composables/bigPicture'
@@ -339,6 +376,7 @@ import { useGamepad } from '@/composables/gamepad'
 import { kUserContext } from '@/composables/user'
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
+import { useHasMinecraftLicense } from '@/composables/minecraftLicense'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { useNotifier } from '@/composables/notifier'
@@ -352,27 +390,55 @@ import { getLocalDateString } from '@/util/date'
 import { matchShortcut, parseShortcut } from '@/util/shortcut'
 import { injection } from '@/util/inject'
 import PlayerAvatar from '@/components/PlayerAvatar.vue'
+import xmclLogo from '@/assets/logo.webp'
+import { useAgentChatEntry, useAgentChatStatus } from '@/composables/agentChat'
 import BigPictureLibrary from './BigPictureLibrary.vue'
-import BigPictureMarket, { type BigPictureMarketCategory } from './BigPictureMarket.vue'
-import BigPictureMultiplayer from './BigPictureMultiplayer.vue'
-import BigPictureSettings from './BigPictureSettings.vue'
-import BigPictureHelpDialog from './BigPictureHelpDialog.vue'
-import BigPictureFeedbackDialog from './BigPictureFeedbackDialog.vue'
-import BigPictureAccountDialog from './BigPictureAccountDialog.vue'
-import BigPictureTaskDialog from './BigPictureTaskDialog.vue'
-import BigPictureQuickActionDialog, { type BigPictureQuickActionId } from './BigPictureQuickActionDialog.vue'
-import BigPictureAddInstanceDialog from './BigPictureAddInstanceDialog.vue'
-import BigPictureInstanceSettingsDialog from './BigPictureInstanceSettingsDialog.vue'
-import BigPictureModsDrawer from './BigPictureModsDrawer.vue'
-import BigPictureBackgroundDialog from './BigPictureBackgroundDialog.vue'
+import type { BigPictureMarketCategory } from './BigPictureMarket.vue'
+import type { BigPictureQuickActionId } from './BigPictureQuickActionDialog.vue'
 import './bigPicture.css'
 
+const BigPictureMarket = defineAsyncComponent(() => import('./BigPictureMarket.vue'))
+const BigPictureMultiplayer = defineAsyncComponent(() => import('./BigPictureMultiplayer.vue'))
+const BigPictureSettings = defineAsyncComponent(() => import('./BigPictureSettings.vue'))
+const BigPictureControllerPickerDialog = defineAsyncComponent(
+  () => import('./BigPictureControllerPickerDialog.vue'),
+)
+const BigPictureNewsDrawer = defineAsyncComponent(() => import('./BigPictureNewsDrawer.vue'))
+const BigPictureHelpDialog = defineAsyncComponent(() => import('./BigPictureHelpDialog.vue'))
+const BigPictureFeedbackDialog = defineAsyncComponent(() => import('./BigPictureFeedbackDialog.vue'))
+const BigPictureAccountDialog = defineAsyncComponent(() => import('./BigPictureAccountDialog.vue'))
+const BigPictureTaskDialog = defineAsyncComponent(() => import('./BigPictureTaskDialog.vue'))
+const BigPictureQuickActionDialog = defineAsyncComponent(() => import('./BigPictureQuickActionDialog.vue'))
+const BigPictureAddInstanceDialog = defineAsyncComponent(() => import('./BigPictureAddInstanceDialog.vue'))
+const BigPictureInstanceSettingsDialog = defineAsyncComponent(() => import('./BigPictureInstanceSettingsDialog.vue'))
+const BigPictureModsDrawer = defineAsyncComponent(() => import('./BigPictureModsDrawer.vue'))
+const BigPictureBackgroundDialog = defineAsyncComponent(() => import('./BigPictureBackgroundDialog.vue'))
+
 const { t } = useI18n()
-const { exitBigPicture, toggleFullscreen, registerVirtualKeyboardHandler } = useBigPicture()
+const isOnline = useOnline()
+const {
+  exitBigPicture,
+  toggleFullscreen,
+  registerVirtualKeyboardHandler,
+  performanceMode,
+  soundEffects,
+  pcNoticeDismissed,
+  uiScale,
+  clockFormat,
+  playSound,
+} = useBigPicture()
 const gamepad = useGamepad()
 const { state: settingsState } = injection(kSettingsState)
 
 const { showVirtualKeyboard, getEnvironment, openDirectory } = useService(BaseServiceKey)
+
+const { open: openAgentChat } = useAgentChatEntry()
+const { running: agentRunning } = useAgentChatStatus()
+
+function onOpenAgentChat() {
+  playSound('confirm')
+  openAgentChat()
+}
 
 const isSteamDeck = ref(false)
 let unmounted = false
@@ -388,7 +454,16 @@ onMounted(async () => {
 const gamepadConnected = gamepad.connected
 const gamepadActive = gamepad.isActive
 const gamepadName = gamepad.name
+const connectedGamepads = gamepad.connectedGamepads
 const autoOpenKeyboard = gamepad.autoOpenKeyboard
+
+const showPcGamepadNotice = computed(
+  () => !gamepadConnected.value && !isSteamDeck.value && !pcNoticeDismissed.value,
+)
+
+function dismissPcNotice() {
+  pcNoticeDismissed.value = true
+}
 const isSteamController = computed(() => {
   const name = (gamepadName.value || '').toLowerCase()
   return (
@@ -442,6 +517,8 @@ const buttonBLabel = gamepad.buttonB
 const buttonXLabel = gamepad.buttonX
 const buttonYLabel = gamepad.buttonY
 const bumpersLabel = computed(() => gamepad.labels.value.bumpers)
+const leftBumperLabel = computed(() => bumpersLabel.value.split('/')[0] || 'LB')
+const rightBumperLabel = computed(() => bumpersLabel.value.split('/')[1] || 'RB')
 const menuLabel = computed(() => gamepad.labels.value.menu)
 const backLabel = computed(() => gamepad.labels.value.back)
 const forceKillComboLabel = computed(() => {
@@ -455,6 +532,10 @@ const forceKillComboLabel = computed(() => {
 const { userProfile, gameProfile } = injection(kUserContext)
 const { instance: currentInstance, select } = injection(kInstance)
 const { instances } = injection(kInstances)
+const { hasMinecraftLicense } = useHasMinecraftLicense()
+const selectableInstances = computed(() =>
+  instances.value.filter((instance) => instance.edition !== 'bedrock' || hasMinecraftLicense.value),
+)
 const { isRunning, isLaunching } = injection(kInstanceLaunchCoordinator)
 const { abort: abortJavaLaunch } = injection(kInstanceLaunch)
 const { getGameProcesses, kill: killProcess } = useService(LaunchServiceKey)
@@ -473,6 +554,30 @@ const currentInstanceDisplayName = computed(() => {
 
 const primaryRunningInstance = computed(() => {
   return instances.value.find((i) => isRunning(i.path))
+})
+
+const sessionNow = ref(Date.now())
+watch(
+  () => primaryRunningInstance.value?.path,
+  (path, _, onCleanup) => {
+    if (!path) return
+    sessionNow.value = Date.now()
+    const timer = setInterval(() => { sessionNow.value = Date.now() }, 1000)
+    onCleanup(() => clearInterval(timer))
+  },
+  { immediate: true },
+)
+
+const runningSessionLabel = computed(() => {
+  const start = primaryRunningInstance.value?.lastPlayedDate
+  if (!start || start < 0) return ''
+  const total = Math.max(0, Math.floor((sessionNow.value - start) / 1000))
+  const hrs = Math.floor(total / 3600)
+  const mins = Math.floor((total % 3600) / 60)
+  const secs = total % 60
+  const mm = String(mins).padStart(2, '0')
+  const ss = String(secs).padStart(2, '0')
+  return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`
 })
 
 const primaryLaunchingInstance = computed(() => {
@@ -587,6 +692,7 @@ const tabs = computed(() => {
 })
 
 const currentTab = ref<BigPictureTab>('library')
+const multiplayerView = ref<{ onInnerTab(direction: 'prev' | 'next'): void } | null>(null)
 
 watch(isBedrock, (bedrock) => {
   if (bedrock && currentTab.value === 'multiplayer') {
@@ -601,15 +707,22 @@ function hasActiveOverlay(): boolean {
   )
 }
 
+function selectTab(id: BigPictureTab) {
+  if (currentTab.value !== id) {
+    currentTab.value = id
+    playSound('tab')
+  }
+}
+
 function nextTab() {
   if (hasActiveOverlay()) return
   const list = tabs.value
   const idx = list.findIndex((t) => t.id === currentTab.value)
   if (idx === -1) {
-    currentTab.value = list[0].id
+    selectTab(list[0].id)
     return
   }
-  currentTab.value = list[(idx + 1) % list.length].id
+  selectTab(list[(idx + 1) % list.length].id)
 }
 
 function prevTab() {
@@ -617,17 +730,23 @@ function prevTab() {
   const list = tabs.value
   const idx = list.findIndex((t) => t.id === currentTab.value)
   if (idx === -1) {
-    currentTab.value = list[0].id
+    selectTab(list[0].id)
     return
   }
-  currentTab.value = list[(idx - 1 + list.length) % list.length].id
+  selectTab(list[(idx - 1 + list.length) % list.length].id)
 }
 
-// Clock
 const currentTime = ref('')
 function updateTime() {
-  currentTime.value = getLocalDateString(Date.now(), { timeStyle: 'short' })
+  const options: Intl.DateTimeFormatOptions = { timeStyle: 'short' }
+  if (clockFormat.value === '12h') options.hour12 = true
+  else if (clockFormat.value === '24h') options.hour12 = false
+  const next = getLocalDateString(Date.now(), options)
+  if (next !== currentTime.value) {
+    currentTime.value = next
+  }
 }
+watch(clockFormat, updateTime)
 let timeInterval: ReturnType<typeof setInterval> | null = null
 
 // Battery status via Web Battery API (with proper listener cleanup on unmount)
@@ -687,6 +806,24 @@ const activeTaskSummary = computed(() => {
 })
 
 // Single-hosted Dialogs & Drawers
+const controllerPickerDialog = ref(false)
+const lastMultiControllerKey = ref('')
+watch(
+  () => connectedGamepads.value.map((g) => g.index).join(','),
+  (key) => {
+    if (connectedGamepads.value.length >= 2) {
+      if (key && key !== lastMultiControllerKey.value) {
+        lastMultiControllerKey.value = key
+        controllerPickerDialog.value = true
+      }
+    } else {
+      lastMultiControllerKey.value = ''
+    }
+  },
+  { immediate: true },
+)
+
+const newsDrawer = ref(false)
 const taskDialog = ref(false)
 const quickActionDialog = ref(false)
 const addInstanceDialog = ref(false)
@@ -743,6 +880,41 @@ function onQuickAction(id: BigPictureQuickActionId) {
     case 'feedback':
       feedbackDialog.value = true
       break
+    case 'ai-assistant':
+      onOpenAgentChat()
+      break
+    case 'news':
+      newsDrawer.value = true
+      playSound('confirm')
+      break
+    case 'random-instance': {
+      const list = selectableInstances.value.filter((i) => i.path !== currentInstance.value?.path)
+      if (list.length > 0) {
+        const picked = list[Math.floor(Math.random() * list.length)]
+        switchToInstance(picked.path)
+        playSound('favorite')
+      }
+      break
+    }
+    case 'switch-controller':
+      controllerPickerDialog.value = true
+      playSound('confirm')
+      break
+    case 'virtual-keyboard':
+      void triggerVirtualKeyboard()
+      break
+    case 'toggle-fullscreen':
+      toggleFullscreen()
+      playSound('confirm')
+      break
+    case 'toggle-performance':
+      performanceMode.value = !performanceMode.value
+      playSound('confirm')
+      break
+    case 'toggle-sound':
+      soundEffects.value = !soundEffects.value
+      if (soundEffects.value) playSound('confirm')
+      break
     case 'exit-big-picture':
       exitBigPicture()
       break
@@ -757,7 +929,7 @@ function onBrowseMarket(cat?: BigPictureMarketCategory) {
 // Gamepad Context: register Big Picture input overrides
 onMounted(() => {
   updateTime()
-  timeInterval = setInterval(updateTime, 1000)
+  timeInterval = setInterval(updateTime, 10000)
   void setupBattery()
 
   gamepad.registerContext('big-picture', {
@@ -813,6 +985,11 @@ onMounted(() => {
     },
     onKeyboard: () => {
       void triggerVirtualKeyboard()
+    },
+    onInnerTab: (direction) => {
+      if (currentTab.value === 'multiplayer' && !hasActiveOverlay()) {
+        multiplayerView.value?.onInnerTab(direction)
+      }
     },
     onTab: (direction) => {
       if (direction === 'next') nextTab()

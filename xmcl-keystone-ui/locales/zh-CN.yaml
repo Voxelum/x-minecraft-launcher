@@ -3220,6 +3220,61 @@ gamepad:
   disconnected: 手柄已断开连接
 bigPicture:
   title: Big Picture 大屏模式
+  favorite: 收藏
+  favorited: 已收藏
+  unfavorite: 取消收藏
+  favorites: 收藏夹
+  sortInstances: 排序实例
+  sortRecent: 最近游玩
+  sortFavorites: 收藏优先
+  sortPlaytime: 游玩时长
+  sortName: 名称
+  screenshotsEmpty: 暂无截图
+  screenshotsEmptyHint: 在游戏中按 F2 截图即可在此浏览，或将其设为大屏模式背景。
+  setAsBackground: 设为背景
+  backgroundUpdated: 大屏模式背景已更新
+  networkOnline: 在线
+  networkOffline: 离线
+  toggleFullscreen: 切换全屏
+  toggleFullscreenHint: 在全屏与窗口模式之间切换 (F11)。
+  displayAndPerformance: 显示与性能
+  performanceMode: 性能模式
+  performanceModeHint: 降低模糊、发光效果与背景动画，以获得更高帧率和更长续航。
+  performanceModeOn: 已启用（精简特效）
+  performanceModeOff: 已禁用（完整视觉特效）
+  uiScale: 界面缩放
+  uiScaleHint: 针对掌机、显示器或客厅电视调整大屏模式界面尺寸。
+  scaleCompact: 紧凑
+  scaleNormal: 标准
+  scaleLarge: 大号
+  clockFormat: 时钟格式
+  clockFormatHint: 选择顶部栏中时间的显示方式。
+  clockAuto: 自动
+  soundEffects: 界面音效
+  soundEffectsHint: 导航大屏模式时播放细腻的主机风格提示音。
+  soundEffectsOn: 已启用
+  soundEffectsOff: 已静音
+  soundVolume: 音效音量
+  resourcePacksSummary: '已启用 {enabled} 个 · 共 {total} 个'
+  resourcePacksEmpty: 尚未安装任何资源包
+  enabledPacks: 已启用资源包
+  availablePacks: 可用资源包
+  newsSubtitle: 最新 Minecraft 更新与 XMCL 博客动态
+  newsEmpty: 暂无可用资讯
+  randomInstance: 手气不错
+  randomInstanceHint: 随机跳转至游戏库中的一个实例
+  totalPlaytime: 总游玩时长
+  aiAssistant: AI 助手
+  aiAssistantDesc: 让 AI 帮你安装模组、修复崩溃或管理实例
+  aiAssistantWorking: AI 助手正在处理...
+  selectControllerTitle: 选择手柄
+  selectControllerHint: '已连接 {count} 个手柄 — 请选择用于控制大屏模式的手柄。'
+  switchController: 切换手柄
+  switchControllerHint: 切换当前使用的手柄
+  controllerSlot: '手柄 #{index}'
+  pcNoticeTitle: 专为手柄与电视打造
+  pcNoticeBody: 未检测到手柄。大屏模式配合手柄体验最佳，但你仍可使用键盘和鼠标操作，或随时返回桌面模式。
+  pcNoticeDismiss: 知道了
   description: 灵感源自 Steam 大屏模式的全屏客厅与手柄体验。
   enter: 进入 Big Picture 模式
   exit: 退出大屏模式

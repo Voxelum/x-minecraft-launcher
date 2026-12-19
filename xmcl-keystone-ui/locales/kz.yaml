@@ -2999,6 +2999,61 @@ gamepad:
   disconnected: Контроллер ажыратылды
 bigPicture:
   title: Big Picture режимі
+  favorite: Таңдаулы
+  favorited: Таңдаулыларда
+  unfavorite: Таңдаулылардан алып тастау
+  favorites: Таңдаулылар
+  sortInstances: Даналарды сұрыптау
+  sortRecent: Соңғылары
+  sortFavorites: Таңдаулылар
+  sortPlaytime: Ойын уақыты
+  sortName: Атауы
+  screenshotsEmpty: Әзірге скриншоттар жоқ
+  screenshotsEmptyHint: Ойында скриншоттар түсіріп (F2), оларды осында қараңыз немесе біреуін Big Picture фоны ретінде орнатыңыз.
+  setAsBackground: Фон ретінде орнату
+  backgroundUpdated: Big Picture фоны жаңартылды
+  networkOnline: Желіде
+  networkOffline: Офлайн
+  toggleFullscreen: Толық экранды ауыстыру
+  toggleFullscreenHint: Толық экран және терезе режимі арасында ауысу (F11).
+  displayAndPerformance: Экран және өнімділік
+  performanceMode: Өнімділік режимі
+  performanceModeHint: Жоғары FPS және батарея қуатын үнемдеу үшін бұлдыратуды, жарқырау эффектілерін және фон анимацияларын азайтыңыз.
+  performanceModeOn: Қосулы (азайтылған эффектілер)
+  performanceModeOff: Өшірулі (толық визуалды эффектілер)
+  uiScale: Интерфейс масштабы
+  uiScaleHint: Big Picture өлшемін портативті консольдерге, мониторларға немесе теледидарларға сай реттеңіз.
+  scaleCompact: Ықшам
+  scaleNormal: Қалыпты
+  scaleLarge: Үлкен
+  clockFormat: Сағат пішімі
+  clockFormatHint: Жоғарғы жолақта уақыттың қалай көрсетілетінін таңдаңыз.
+  clockAuto: Авто
+  soundEffects: Интерфейс дыбыс эффектілері
+  soundEffectsHint: Big Picture ішінде шарлау кезінде консольдің жеңіл дыбыстық кері байланысын ойнату.
+  soundEffectsOn: Қосулы
+  soundEffectsOff: Дыбыссыз
+  soundVolume: Дыбыс деңгейі
+  resourcePacksSummary: '{enabled} қосулы · барлығы {total}'
+  resourcePacksEmpty: Әзірге ресурс бумалары орнатылмаған
+  enabledPacks: Қосулы бумалар
+  availablePacks: Қолжетімді бумалар
+  newsSubtitle: Соңғы Minecraft жаңартулары мен XMCL блогының жазбалары
+  newsEmpty: Қазіргі уақытта жаңалықтар жоқ
+  randomInstance: Кездейсоқ таңдау
+  randomInstanceHint: Кітапханаңыздан кездейсоқ данаға өту
+  totalPlaytime: Жалпы ойын уақыты
+  aiAssistant: AI көмекші
+  aiAssistantDesc: AI-дан модтарды орнатуды, ақауларды түзетуді немесе даналарды басқаруды сұраңыз
+  aiAssistantWorking: AI көмекші жұмыс істеуде...
+  selectControllerTitle: Контроллерді таңдау
+  selectControllerHint: '{count} контроллер қосылған — Big Picture режимін қайсысы басқаратынын таңдаңыз.'
+  switchController: Контроллерді ауыстыру
+  switchControllerHint: Белсенді контроллерді ауыстыру
+  controllerSlot: 'Контроллер #{index}'
+  pcNoticeTitle: Геймпадтар мен теледидарларға арналған
+  pcNoticeBody: Контроллер анықталмады. Big Picture режимі геймпадпен жақсырақ жұмыс істейді, бірақ пернетақта мен тінтуірді пайдаланып шарлай бере аласыз немесе кез келген уақытта Жұмыс үстелі режиміне орала аласыз.
+  pcNoticeDismiss: Түсінікті
   description: Steam Big Picture шабытымен жасалған, диван мен геймпадқа арналған толық экранды интерфейс.
   enter: Big Picture режиміне кіру
   exit: Big Picture режимінен шығу

@@ -2999,6 +2999,61 @@ gamepad:
   disconnected: Controller losgekoppeld
 bigPicture:
   title: Big Picture-modus
+  favorite: Favoriet
+  favorited: Toegevoegd aan favorieten
+  unfavorite: Verwijderen uit favorieten
+  favorites: Favorieten
+  sortInstances: Instanties sorteren
+  sortRecent: Recent
+  sortFavorites: Favorieten
+  sortPlaytime: Speeltijd
+  sortName: Naam
+  screenshotsEmpty: Nog geen schermafbeeldingen
+  screenshotsEmptyHint: Maak schermafbeeldingen in de game (F2) om ze hier te bekijken of als achtergrond voor Big Picture in te stellen.
+  setAsBackground: Instellen als achtergrond
+  backgroundUpdated: Big Picture-achtergrond bijgewerkt
+  networkOnline: Online
+  networkOffline: Offline
+  toggleFullscreen: Volledig scherm wisselen
+  toggleFullscreenHint: Schakel tussen volledig scherm en venstermodus (F11).
+  displayAndPerformance: Weergave en prestaties
+  performanceMode: Prestatiemodus
+  performanceModeHint: Verminder vervaging, gloedeffecten en achtergrondanimaties voor hogere FPS en een langere batterijduur.
+  performanceModeOn: Ingeschakeld (beperkte effecten)
+  performanceModeOff: Uitgeschakeld (volledige visuele effecten)
+  uiScale: Interfaceschaal
+  uiScaleHint: Pas de grootte van Big Picture aan voor handhelds, monitoren of tv's in de woonkamer.
+  scaleCompact: Compact
+  scaleNormal: Normaal
+  scaleLarge: Groot
+  clockFormat: Klokindeling
+  clockFormatHint: Kies hoe de tijd in de bovenste balk wordt weergegeven.
+  clockAuto: Automatisch
+  soundEffects: UI-geluidseffecten
+  soundEffectsHint: Speel subtiele console-audiofeedback af tijdens het navigeren in Big Picture.
+  soundEffectsOn: Ingeschakeld
+  soundEffectsOff: Gedempt
+  soundVolume: Geluidsvolume
+  resourcePacksSummary: '{enabled} ingeschakeld · {total} totaal'
+  resourcePacksEmpty: Nog geen resourcepacks geïnstalleerd
+  enabledPacks: Ingeschakelde pakketten
+  availablePacks: Beschikbare pakketten
+  newsSubtitle: Nieuwste Minecraft-updates en artikelen van de XMCL-blog
+  newsEmpty: Momenteel geen nieuws beschikbaar
+  randomInstance: Verras me
+  randomInstanceHint: Ga naar een willekeurige instantie uit je bibliotheek
+  totalPlaytime: Totale speeltijd
+  aiAssistant: AI-assistent
+  aiAssistantDesc: Vraag de AI om mods te installeren, crashes op te lossen of instanties te beheren
+  aiAssistantWorking: AI-assistent is bezig...
+  selectControllerTitle: Controller selecteren
+  selectControllerHint: '{count} controllers verbonden — kies welke Big Picture bestuurt.'
+  switchController: Controller wisselen
+  switchControllerHint: Actieve controller wisselen
+  controllerSlot: 'Controller #{index}'
+  pcNoticeTitle: Ontworpen voor gamepads en tv's
+  pcNoticeBody: Geen controller gedetecteerd. Big Picture-modus werkt het best met een gamepad, maar je kunt nog steeds navigeren met toetsenbord en muis of op elk moment terugkeren naar de bureaubladmodus.
+  pcNoticeDismiss: Begrepen
   description: Volledig scherm voor op de bank met gamepad, geïnspireerd op Steam Big Picture.
   enter: Big Picture-modus openen
   exit: Big Picture verlaten

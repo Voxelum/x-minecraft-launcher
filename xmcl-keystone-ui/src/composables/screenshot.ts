@@ -40,7 +40,11 @@ export function useInstanceScreenshots(path: Ref<string>) {
     items.value = result || []
   })
 
-  watch(path, () => { refresh() }, { immediate: true })
+  watch(path, () => {
+    // Do not expose the previous instance's screenshots while this load is pending or fails.
+    items.value = []
+    void refresh()
+  }, { immediate: true })
   const onExit = () => { refresh() }
   on('minecraft-exit', onExit)
   onUnmounted(() => {

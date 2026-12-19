@@ -37,6 +37,30 @@
         </button>
       </div>
 
+      <div class="grid grid-cols-3 gap-2 pt-2 pb-1">
+        <div class="px-3 py-2 rounded-xl bg-white/[0.04] border border-[var(--color-border)] flex items-center gap-2.5">
+          <v-icon size="18" color="primary">sports_esports</v-icon>
+          <div class="min-w-0">
+            <div class="text-sm font-black text-white leading-tight">{{ instances.length }}</div>
+            <div class="text-[10px] text-white/50 truncate">{{ t('bigPicture.library') }}</div>
+          </div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-white/[0.04] border border-[var(--color-border)] flex items-center gap-2.5">
+          <v-icon size="18" color="amber">star</v-icon>
+          <div class="min-w-0">
+            <div class="text-sm font-black text-white leading-tight">{{ favoriteCount }}</div>
+            <div class="text-[10px] text-white/50 truncate">{{ t('bigPicture.favorites') }}</div>
+          </div>
+        </div>
+        <div class="px-3 py-2 rounded-xl bg-white/[0.04] border border-[var(--color-border)] flex items-center gap-2.5">
+          <v-icon size="18" color="cyan">schedule</v-icon>
+          <div class="min-w-0">
+            <div class="text-sm font-black text-white leading-tight">{{ totalPlaytimeLabel }}</div>
+            <div class="text-[10px] text-white/50 truncate">{{ t('bigPicture.totalPlaytime') }}</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Search Bar -->
       <div class="pt-2 pb-2">
         <v-text-field
@@ -180,14 +204,16 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { injection } from '@/util/inject'
-import { kInstances } from '@/composables/instances'
+import type { Instance } from '@xmcl/instance'
 import { kInstance } from '@/composables/instance'
 import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
+import { useAgentChatStatus } from '@/composables/agentChat'
 import { BuiltinImages } from '@/constant'
 
 export type BigPictureQuickActionId =
   | 'launch'
+  | 'ai-assistant'
   | 'add-instance'
   | 'tasks'
   | 'mods'
@@ -196,6 +222,13 @@ export type BigPictureQuickActionId =
   | 'background'
   | 'account'
   | 'discover'
+  | 'news'
+  | 'random-instance'
+  | 'switch-controller'
+  | 'virtual-keyboard'
+  | 'toggle-fullscreen'
+  | 'toggle-performance'
+  | 'toggle-sound'
   | 'help'
   | 'feedback'
   | 'exit-big-picture'
@@ -203,6 +236,7 @@ export type BigPictureQuickActionId =
 const props = withDefaults(
   defineProps<{
     modelValue?: boolean
+    instances: Instance[]
   }>(),
   {
     modelValue: false,
@@ -215,12 +249,27 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { instances } = injection(kInstances)
+const instances = computed(() => props.instances)
 const { path: currentInstancePath, instance: currentInstance, select } = injection(kInstance)
-const { openVirtualKeyboard } = useBigPicture()
+const { openVirtualKeyboard, performanceMode, soundEffects, favoriteInstances } = useBigPicture()
+const { running: agentRunning } = useAgentChatStatus()
+
+const favoriteCount = computed(() => {
+  const set = new Set(favoriteInstances.value)
+  return instances.value.filter((i) => set.has(i.path)).length
+})
+
+const totalPlaytimeLabel = computed(() => {
+  const totalMs = instances.value.reduce((acc, i) => acc + (i.playtime || 0), 0)
+  const totalHours = Math.floor(totalMs / (3600 * 1000))
+  const totalMins = Math.floor((totalMs % (3600 * 1000)) / (60 * 1000))
+  if (totalHours > 0) return t('bigPicture.playtimeHoursMinutes', { hours: totalHours, minutes: totalMins })
+  return t('bigPicture.playtimeMinutes', { minutes: totalMins })
+})
 
 const gamepad = useGamepad()
 const gamepadActive = gamepad.isActive
+const connectedGamepads = gamepad.connectedGamepads
 const buttonALabel = gamepad.buttonA
 const buttonBLabel = gamepad.buttonB
 
@@ -285,6 +334,16 @@ const allActions = computed<QuickActionItem[]>(() => {
   }
 
   items.push(
+    {
+      id: 'ai-assistant',
+      title: t('bigPicture.aiAssistant'),
+      subtitle: agentRunning.value
+        ? t('bigPicture.aiAssistantWorking')
+        : t('bigPicture.aiAssistantDesc'),
+      icon: 'auto_awesome',
+      iconColor: 'primary',
+      badgeClass: 'bg-primary/20 text-primary ring-1 ring-primary/30',
+    },
     {
       id: 'add-instance',
       title: t('bigPicture.addInstance'),
@@ -359,6 +418,76 @@ const allActions = computed<QuickActionItem[]>(() => {
       icon: 'explore',
       iconColor: 'blue',
       badgeClass: 'bg-blue-500/20 text-blue-400',
+    },
+    {
+      id: 'news',
+      title: t('news.name'),
+      subtitle: t('bigPicture.newsSubtitle'),
+      icon: 'article',
+      iconColor: 'primary',
+      badgeClass: 'bg-primary/20 text-primary',
+    },
+    ...(instances.value.length > 1
+      ? [
+          {
+            id: 'random-instance' as BigPictureQuickActionId,
+            title: t('bigPicture.randomInstance'),
+            subtitle: t('bigPicture.randomInstanceHint'),
+            icon: 'casino',
+            iconColor: 'purple',
+            badgeClass: 'bg-purple-500/20 text-purple-400',
+          },
+        ]
+      : []),
+    ...(connectedGamepads.value.length > 0
+      ? [
+          {
+            id: 'switch-controller' as BigPictureQuickActionId,
+            title: t('bigPicture.switchController'),
+            subtitle: t('bigPicture.selectControllerHint', {
+              count: connectedGamepads.value.length,
+            }),
+            icon: 'sports_esports',
+            iconColor: 'primary',
+            badgeClass: 'bg-primary/20 text-primary',
+          },
+          {
+            id: 'virtual-keyboard' as BigPictureQuickActionId,
+            title: t('bigPicture.virtualKeyboard'),
+            subtitle: 'R3',
+            icon: 'keyboard',
+            iconColor: 'white',
+            badgeClass: 'bg-white/10 text-white',
+          },
+        ]
+      : []),
+    {
+      id: 'toggle-fullscreen',
+      title: t('bigPicture.toggleFullscreen'),
+      subtitle: t('bigPicture.toggleFullscreenHint'),
+      icon: 'fullscreen',
+      iconColor: 'teal',
+      badgeClass: 'bg-teal-500/20 text-teal-400',
+    },
+    {
+      id: 'toggle-performance',
+      title: t('bigPicture.performanceMode'),
+      subtitle: performanceMode.value
+        ? t('bigPicture.performanceModeOn')
+        : t('bigPicture.performanceModeOff'),
+      icon: 'speed',
+      iconColor: performanceMode.value ? 'primary' : 'white',
+      badgeClass: performanceMode.value ? 'bg-primary/20 text-primary' : 'bg-white/10 text-white',
+    },
+    {
+      id: 'toggle-sound',
+      title: t('bigPicture.soundEffects'),
+      subtitle: soundEffects.value
+        ? t('bigPicture.soundEffectsOn')
+        : t('bigPicture.soundEffectsOff'),
+      icon: soundEffects.value ? 'volume_up' : 'volume_off',
+      iconColor: soundEffects.value ? 'primary' : 'white',
+      badgeClass: soundEffects.value ? 'bg-primary/20 text-primary' : 'bg-white/10 text-white',
     },
     {
       id: 'help',

@@ -1,7 +1,22 @@
 import { useLocalStorage } from '@vueuse/core'
 import { XMCL_API_ENVIRONMENT_FLIGHT, resolveXmclApiEnvironment } from '@xmcl/runtime-api'
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch, type Ref } from 'vue'
 import { kFlights } from './flights'
+
+// Reconciliation is active work (bootstrap/release), not just a UI refresh. Keep
+// desktop polling alive until a Big Picture panel actually has work to take over.
+const bigPicturePollers = ref(0)
+
+export function useDedicatedPollingSuspended(bigPicturePanel: boolean, hasTransitions: Ref<boolean>) {
+  if (bigPicturePanel) {
+    watch(hasTransitions, (active, _, onCleanup) => {
+      if (!active) return
+      bigPicturePollers.value++
+      onCleanup(() => { bigPicturePollers.value-- })
+    }, { immediate: true })
+  }
+  return computed(() => !bigPicturePanel && bigPicturePollers.value > 0)
+}
 
 export type DedicatedServerBindingMap = Record<string, string>
 

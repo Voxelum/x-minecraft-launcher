@@ -1142,6 +1142,7 @@ import {
   getUnassignedDedicatedServices,
   resolveInstanceBoundService,
   useDedicatedServerBindings,
+  useDedicatedPollingSuspended,
 } from '@/composables/dedicatedServerBindings'
 import { kInstance } from '@/composables/instance'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
@@ -1372,7 +1373,7 @@ const pendingLinkServiceId = ref<string>()
 const editingSubdomain = ref(false)
 const editingSubdomainValue = ref('')
 const savingSubdomain = ref(false)
-const bootstrappedAllocations = new Set<string>()
+let disposed = false
 let polling = false
 
 // Clock tick every second while active/transitional for live uptime & idle countdown
@@ -1801,8 +1802,12 @@ const { pause, resume } = useIntervalFn(
   { immediate: false },
 )
 
-watch(hasTransitional, (active) => {
-  if (active) resume()
+const suspended = useDedicatedPollingSuspended(false, hasTransitional)
+watch(suspended, (hidden) => {
+  if (!hidden) void refresh()
+})
+watch([hasTransitional, suspended], ([active, hidden]) => {
+  if (active && !hidden) resume()
   else pause()
 })
 
@@ -1848,6 +1853,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  disposed = true
   pause()
   pauseClock()
   serverLaunch.active.value = false
@@ -1995,19 +2001,21 @@ async function refresh() {
 }
 
 async function pollTick() {
-  if (polling) return
+  if (disposed || suspended.value || polling) return
   polling = true
   try {
     const transitional = services.value.filter((s) =>
       isDedicatedServerTransitional(s.activeAllocation?.stage),
     )
     for (const service of transitional) {
+      if (disposed || suspended.value) return
       try {
-        await advanceDedicatedServerStep(dedicatedService, service, bootstrappedAllocations)
+        await advanceDedicatedServerStep(dedicatedService, service)
       } catch {
         // Retry on next poll tick.
       }
     }
+    if (disposed || suspended.value) return
     services.value = await dedicatedService.listDedicatedRentalServices()
   } finally {
     polling = false

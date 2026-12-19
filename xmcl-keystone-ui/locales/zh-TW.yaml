@@ -3154,6 +3154,61 @@ gamepad:
   disconnected: 控制器已中斷連線
 bigPicture:
   title: Big Picture 大螢幕模式
+  favorite: 收藏
+  favorited: 已收藏
+  unfavorite: 從收藏移除
+  favorites: 收藏項目
+  sortInstances: 排序實例
+  sortRecent: 最近遊玩
+  sortFavorites: 收藏優先
+  sortPlaytime: 遊玩時間
+  sortName: 名稱
+  screenshotsEmpty: 尚無截圖
+  screenshotsEmptyHint: 在遊戲中按 F2 擷取畫面，即可在此瀏覽或設為 Big Picture 背景。
+  setAsBackground: 設為背景
+  backgroundUpdated: Big Picture 背景已更新
+  networkOnline: 線上
+  networkOffline: 離線
+  toggleFullscreen: 切換全螢幕
+  toggleFullscreenHint: 在全螢幕與視窗模式之間切換 (F11)。
+  displayAndPerformance: 顯示與效能
+  performanceMode: 效能模式
+  performanceModeHint: 減少模糊、發光效果與背景動畫，以獲得更高幀率與更佳續航力。
+  performanceModeOn: 已啟用（簡化特效）
+  performanceModeOff: 已停用（完整視覺特效）
+  uiScale: 介面縮放
+  uiScaleHint: 依據掌機、螢幕或客廳電視調整 Big Picture 介面大小。
+  scaleCompact: 緊湊
+  scaleNormal: 標準
+  scaleLarge: 較大
+  clockFormat: 時鐘格式
+  clockFormatHint: 選擇頂部列顯示時間的方式。
+  clockAuto: 自動
+  soundEffects: 介面音效
+  soundEffectsHint: 在瀏覽 Big Picture 時播放細緻的主機音效回饋。
+  soundEffectsOn: 已啟用
+  soundEffectsOff: 已靜音
+  soundVolume: 音效音量
+  resourcePacksSummary: '已啟用 {enabled} 個 · 共 {total} 個'
+  resourcePacksEmpty: 尚未安裝任何資源包
+  enabledPacks: 已啟用資源包
+  availablePacks: 可用資源包
+  newsSubtitle: 最新 Minecraft 更新與 XMCL 部落格文章
+  newsEmpty: 目前沒有可用消息
+  randomInstance: 隨機驚喜
+  randomInstanceHint: 隨機跳轉至遊戲庫中的一個實例
+  totalPlaytime: 總遊玩時間
+  aiAssistant: AI 助理
+  aiAssistantDesc: 請 AI 協助安裝模組、修復當機或管理實例
+  aiAssistantWorking: AI 助理處理中...
+  selectControllerTitle: 選擇控制器
+  selectControllerHint: '已連線 {count} 個控制器 — 請選擇用來操作 Big Picture 的控制器。'
+  switchController: 切換控制器
+  switchControllerHint: 切換使用中的控制器
+  controllerSlot: '控制器 #{index}'
+  pcNoticeTitle: 專為控制器與電視設計
+  pcNoticeBody: 未偵測到控制器。Big Picture 模式搭配控制器使用體驗最佳，但您仍可使用鍵盤與滑鼠操作，或隨時返回桌面模式。
+  pcNoticeDismiss: 知道了
   description: 靈感源自 Steam Big Picture 的全螢幕客廳與控制器體驗。
   enter: 進入 Big Picture 模式
   exit: 退出 Big Picture 模式

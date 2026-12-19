@@ -521,9 +521,10 @@
 </template>
 
 <script lang="ts" setup>
+import { useBigPicture } from '@/composables/bigPicture'
 import AppCopyChip from '@/components/AppCopyChip.vue'
 import { useService } from '@/composables'
-import { useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
+import { useDedicatedPollingSuspended, useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
 import { kInstances } from '@/composables/instances'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
@@ -565,6 +566,7 @@ import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog
 import MultiplayerDedicatedSettingsDialog from './MultiplayerDedicatedSettingsDialog.vue'
 
 const props = defineProps<{
+  bigPicturePanel?: boolean
   aiEscalationsPerPeriod?: number
   availableBalanceMinor?: number
 }>()
@@ -577,6 +579,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n()
 const router = useRouter()
+const { isBigPicture, exitBigPicture } = useBigPicture()
 const tokens = injection(kSurfaceTokens)
 const dedicatedService = useService(DedicatedRentalServiceKey)
 const { instances, selectedInstance } = injection(kInstances)
@@ -699,8 +702,8 @@ const confirmDialogOpen = ref(false)
 const confirmingAction = ref(false)
 const confirmAction = ref<{ type: 'reset-world' | 'cancel-service'; service: DedicatedRentalServiceRecord }>()
 
-const bootstrappedAllocations = new Set<string>()
 let polling = false
+let disposed = false
 
 const defaultSubdomain = computed(() =>
   suggestDefaultSubdomain(
@@ -736,6 +739,7 @@ function openInstanceServerSettings(instancePath?: string) {
   if (instancePath) {
     selectedInstance.value = instancePath
   }
+  if (isBigPicture.value) exitBigPicture()
   router.push({ path: '/base-setting', query: { target: 'server' } })
 }
 
@@ -751,16 +755,21 @@ const { pause, resume } = useIntervalFn(
   { immediate: false },
 )
 
-watch(hasTransitional, (active) => {
-  if (active) resume()
+const suspended = useDedicatedPollingSuspended(!!props.bigPicturePanel, hasTransitional)
+watch(suspended, (hidden) => {
+  if (!hidden) void refresh()
+})
+watch([hasTransitional, suspended], ([active, hidden]) => {
+  if (active && !hidden) resume()
   else pause()
 })
 
 onMounted(() => {
-  void refresh()
+  if (!suspended.value) void refresh()
 })
 
 onBeforeUnmount(() => {
+  disposed = true
   pause()
 })
 
@@ -802,19 +811,21 @@ async function refresh() {
 }
 
 async function pollTick() {
-  if (polling) return
+  if (disposed || suspended.value || polling) return
   polling = true
   try {
     const transitional = services.value.filter((s) =>
       isDedicatedServerTransitional(s.activeAllocation?.stage),
     )
     for (const service of transitional) {
+      if (disposed || suspended.value) return
       try {
-        await advanceDedicatedServerStep(dedicatedService, service, bootstrappedAllocations)
+        await advanceDedicatedServerStep(dedicatedService, service)
       } catch {
         // Fresh VMs may still be warming up sshd; retry on next poll tick.
       }
     }
+    if (disposed || suspended.value) return
     const prevStages = services.value.map((s) => s.activeAllocation?.stage).join(',')
     const nextServices = await dedicatedService.listDedicatedRentalServices()
     services.value = nextServices

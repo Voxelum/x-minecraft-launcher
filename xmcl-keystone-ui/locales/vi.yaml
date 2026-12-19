@@ -3043,6 +3043,61 @@ gamepad:
   disconnected: Đã ngắt kết nối bộ điều khiển
 bigPicture:
   title: Chế độ Big Picture
+  favorite: Yêu thích
+  favorited: Đã yêu thích
+  unfavorite: Bỏ yêu thích
+  favorites: Yêu thích
+  sortInstances: Sắp xếp phiên bản
+  sortRecent: Gần đây
+  sortFavorites: Yêu thích
+  sortPlaytime: Thời gian chơi
+  sortName: Tên
+  screenshotsEmpty: Chưa có ảnh chụp màn hình nào
+  screenshotsEmptyHint: Chụp ảnh màn hình trong trò chơi (F2) để xem tại đây hoặc đặt làm hình nền Big Picture.
+  setAsBackground: Đặt làm hình nền
+  backgroundUpdated: Đã cập nhật hình nền Big Picture
+  networkOnline: Trực tuyến
+  networkOffline: Ngoại tuyến
+  toggleFullscreen: Bật/tắt toàn màn hình
+  toggleFullscreenHint: Chuyển đổi giữa chế độ toàn màn hình và cửa sổ (F11).
+  displayAndPerformance: Hiển thị & Hiệu năng
+  performanceMode: Chế độ hiệu năng
+  performanceModeHint: Giảm hiệu ứng làm mờ, phát sáng và hoạt ảnh nền để tăng FPS và tiết kiệm pin hơn.
+  performanceModeOn: Đã bật (giảm hiệu ứng)
+  performanceModeOff: Đã tắt (đầy đủ hiệu ứng hình ảnh)
+  uiScale: Tỷ lệ giao diện
+  uiScaleHint: Điều chỉnh kích thước Big Picture cho máy chơi game cầm tay, màn hình hoặc TV phòng khách.
+  scaleCompact: Nhỏ gọn
+  scaleNormal: Bình thường
+  scaleLarge: Lớn
+  clockFormat: Định dạng đồng hồ
+  clockFormatHint: Chọn cách hiển thị thời gian trên thanh trên cùng.
+  clockAuto: Tự động
+  soundEffects: Hiệu ứng âm thanh giao diện
+  soundEffectsHint: Phát âm thanh phản hồi nhẹ nhàng kiểu máy chơi game khi điều hướng Big Picture.
+  soundEffectsOn: Đã bật
+  soundEffectsOff: Đã tắt tiếng
+  soundVolume: Âm lượng hiệu ứng
+  resourcePacksSummary: '{enabled} đã bật · tổng cộng {total}'
+  resourcePacksEmpty: Chưa cài đặt gói tài nguyên nào
+  enabledPacks: Gói đã bật
+  availablePacks: Gói khả dụng
+  newsSubtitle: Cập nhật Minecraft mới nhất và bài viết trên Blog XMCL
+  newsEmpty: Hiện không có tin tức nào
+  randomInstance: Chọn ngẫu nhiên
+  randomInstanceHint: Chuyển đến một phiên bản ngẫu nhiên trong thư viện của bạn
+  totalPlaytime: Tổng thời gian chơi
+  aiAssistant: Trợ lý AI
+  aiAssistantDesc: Nhờ AI cài đặt mod, sửa lỗi sập game hoặc quản lý phiên bản
+  aiAssistantWorking: Trợ lý AI đang xử lý...
+  selectControllerTitle: Chọn bộ điều khiển
+  selectControllerHint: 'Đã kết nối {count} bộ điều khiển — chọn bộ điều khiển dùng cho Big Picture.'
+  switchController: Chuyển bộ điều khiển
+  switchControllerHint: Chuyển bộ điều khiển đang hoạt động
+  controllerSlot: 'Bộ điều khiển #{index}'
+  pcNoticeTitle: Thiết kế cho tay cầm & TV
+  pcNoticeBody: Không phát hiện bộ điều khiển nào. Chế độ Big Picture hoạt động tốt nhất với tay cầm, nhưng bạn vẫn có thể điều hướng bằng bàn phím và chuột hoặc quay lại Chế độ máy tính để bàn bất cứ lúc nào.
+  pcNoticeDismiss: Đã hiểu
   description: Trải nghiệm toàn màn hình và tay cầm lấy cảm hứng từ Steam Big Picture.
   enter: Vào chế độ Big Picture
   exit: Thoát Big Picture

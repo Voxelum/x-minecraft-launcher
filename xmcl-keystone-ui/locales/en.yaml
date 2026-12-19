@@ -3133,6 +3133,61 @@ gamepad:
   disconnected: Controller Disconnected
 bigPicture:
   title: Big Picture Mode
+  favorite: Favorite
+  favorited: Favorited
+  unfavorite: Remove from Favorites
+  favorites: Favorites
+  sortInstances: Sort instances
+  sortRecent: Recent
+  sortFavorites: Favorites
+  sortPlaytime: Playtime
+  sortName: Name
+  screenshotsEmpty: No screenshots yet
+  screenshotsEmptyHint: Take screenshots in-game (F2) to browse them here or set one as your Big Picture backdrop.
+  setAsBackground: Set as Background
+  backgroundUpdated: Big Picture background updated
+  networkOnline: Online
+  networkOffline: Offline
+  toggleFullscreen: Toggle Fullscreen
+  toggleFullscreenHint: Switch between fullscreen and windowed mode (F11).
+  displayAndPerformance: Display & Performance
+  performanceMode: Performance Mode
+  performanceModeHint: Reduce blur, glow effects, and backdrop animations for higher FPS and better battery life.
+  performanceModeOn: Enabled (reduced effects)
+  performanceModeOff: Disabled (full visual effects)
+  uiScale: Interface Scale
+  uiScaleHint: Adjust Big Picture size for handhelds, monitors, or living-room TVs.
+  scaleCompact: Compact
+  scaleNormal: Normal
+  scaleLarge: Large
+  clockFormat: Clock Format
+  clockFormatHint: Choose how time is displayed in the top bar.
+  clockAuto: Auto
+  soundEffects: UI Sound Effects
+  soundEffectsHint: Play subtle console audio feedback while navigating Big Picture.
+  soundEffectsOn: Enabled
+  soundEffectsOff: Muted
+  soundVolume: Sound Volume
+  resourcePacksSummary: '{enabled} enabled · {total} total'
+  resourcePacksEmpty: No resource packs installed yet
+  enabledPacks: Enabled Packs
+  availablePacks: Available Packs
+  newsSubtitle: Latest Minecraft updates and XMCL Blog stories
+  newsEmpty: No news available right now
+  randomInstance: Surprise Me
+  randomInstanceHint: Jump to a random instance from your library
+  totalPlaytime: Total Playtime
+  aiAssistant: AI Assistant
+  aiAssistantDesc: Ask AI to install mods, fix crashes, or manage instances
+  aiAssistantWorking: AI Assistant is working...
+  selectControllerTitle: Select Controller
+  selectControllerHint: '{count} controllers connected — choose which one controls Big Picture.'
+  switchController: Switch Controller
+  switchControllerHint: Switch active controller
+  controllerSlot: 'Controller #{index}'
+  pcNoticeTitle: Designed for gamepads & TVs
+  pcNoticeBody: No controller detected. Big Picture Mode works best with a gamepad, though you can still navigate using keyboard and mouse or return to Desktop Mode anytime.
+  pcNoticeDismiss: Got it
   description: Full-screen couch and gamepad experience inspired by Steam Big Picture.
   enter: Enter Big Picture Mode
   exit: Exit Big Picture

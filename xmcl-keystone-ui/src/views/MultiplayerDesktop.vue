@@ -654,7 +654,7 @@
             :order="togetherOrder"
             :loading="togetherLoading"
             :error="togetherError"
-            :dedicated-services="dedicatedServices"
+            :dedicated-services="showDedicatedServersTab ? dedicatedServices : []"
             :show-dedicated-servers="showDedicatedServersTab"
             show-navigation
             @refresh="refreshTogether"
