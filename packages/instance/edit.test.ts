@@ -148,6 +148,20 @@ describe('Instance Assignment Utils', () => {
         expect(instance.runtime.minecraft).toBe('1.19.2')
       })
 
+      it('should preserve the JVM options merge mode and leave it unset by default', () => {
+        const withMode = createInstance(
+          { name: 'Merge Mode', vmOptionsMergeMode: 'followJavaProfile' },
+          getCandidatePath,
+          mockVersionProvider,
+        )
+        expect(withMode.vmOptionsMergeMode).toBe('followJavaProfile')
+
+        // Instances created before the merge mode existed keep it unset, which
+        // resolves to following the Java profile's setting at launch time.
+        const legacy = createInstance({ name: 'Legacy Instance' }, getCandidatePath, mockVersionProvider)
+        expect(legacy.vmOptionsMergeMode).toBeUndefined()
+      })
+
       it('should handle resolution in creation options', () => {
         const payload: CreateInstanceOptions = {
           name: 'New Instance',

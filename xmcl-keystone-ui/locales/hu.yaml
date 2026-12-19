@@ -601,6 +601,12 @@ instance:
   useSharedServersListDesc: Ez összekapcsolja a servers.da fájlt egy megosztott fájllal a példányok között
   vmOptions: JVM Beállítások
   vmOptionsHint: Extra argumentumok átadása a JVM-nek
+  vmOptionsMergeMode: JVM opciók összevonása
+  vmOptionsMergeModeFollowJavaProfile: A Java-profil beállításának követése
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: A globális és Java-profil JVM opciók összevonása a helyi JVM opciókkal
+  vmOptionsMergeModeMergeGlobalAndLocal: A globális JVM opciók összevonása a helyi JVM opciókkal
+  vmOptionsMergeModeMergeJavaProfile: A Java-profil JVM opciók összevonása a helyi JVM opciókkal
+  vmOptionsMergeModeOnlyLocal: Csak a helyi JVM opciók használata
   vmVar: Környezeti változók
   vmVarHint: Kattintson a gombra környezeti változók hozzáadásához
   width: Szélesség
@@ -2173,6 +2179,9 @@ setting:
     preferredVendorDescription: Automatikus Java-telepítéskor ezt a szolgáltatót részesíti előnyben a program.
     showAllVersions: Összes verzió
   javaProfiles: Java-profilok
+  javaVmOptionsMergeMode: JVM opciók összevonása
+  javaVmOptionsMergeModeMerge: A globális és Java-profil JVM opciók összevonása
+  javaVmOptionsMergeModeOnly: Csak a Java-profil JVM opciók használata
   language: Nyelv
   languageDescription: A megjelenített nyelv
   latestVersion: Legújabb verzió

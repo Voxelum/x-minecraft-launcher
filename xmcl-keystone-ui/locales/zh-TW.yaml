@@ -596,6 +596,12 @@ instance:
   useSharedServersListDesc: 這會將 servers.dat 連結到跨實例的共用檔案
   vmOptions: JVM 啟動選項
   vmOptionsHint: 額外的 JVM 的啟動引數
+  vmOptionsMergeMode: 合併 JVM 參數
+  vmOptionsMergeModeFollowJavaProfile: 跟隨 Java 設定檔設定
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: 將全域和 Java 設定檔的 JVM 參數與本地 JVM 參數合併
+  vmOptionsMergeModeMergeGlobalAndLocal: 將全域 JVM 參數與本地 JVM 参数合併
+  vmOptionsMergeModeMergeJavaProfile: 將 Java 設定檔的 JVM 參數與本地 JVM 參數合併
+  vmOptionsMergeModeOnlyLocal: 僅使用本地 JVM 參數
   vmVar: 環境變數
   vmVarHint: 按一下按鈕新增環境變數
   width: 寬度
@@ -2282,6 +2288,9 @@ setting:
     preferredVendorDescription: 自動安裝 Java 時優先選用此供應商。
     showAllVersions: 所有版本
   javaProfiles: Java 設定檔
+  javaVmOptionsMergeMode: 合併 JVM 參數
+  javaVmOptionsMergeModeMerge: 合併全域和 Java 設定檔的 JVM 參數
+  javaVmOptionsMergeModeOnly: 僅使用 Java 設定檔的 JVM 參數
   javaPerVersionOverride: 為每個 Java 版本單獨設定參數
   language: 語言
   languageDescription: 目前顯示的語言

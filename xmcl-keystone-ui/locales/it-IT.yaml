@@ -595,6 +595,12 @@ instance:
   useSharedServersListDesc: Ciò collegherà server.dat a un file condiviso tra le istanze
   vmOptions: Opzioni JVM
   vmOptionsHint: Argomenti aggiuntivi passati a JVM
+  vmOptionsMergeMode: Combina opzioni JVM
+  vmOptionsMergeModeFollowJavaProfile: Segui l'impostazione del profilo Java
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Unisci le opzioni JVM globali e del profilo Java con quelle JVM locali
+  vmOptionsMergeModeMergeGlobalAndLocal: Unisci le opzioni JVM globali con quelle JVM locali
+  vmOptionsMergeModeMergeJavaProfile: Unisci le opzioni JVM del profilo Java con quelle JVM locali
+  vmOptionsMergeModeOnlyLocal: Usa solo le opzioni JVM locali
   vmVar: Variabili d'ambiente
   vmVarHint: Fare clic sul pulsante per aggiungere variabili ambientali
   width: Larghezza
@@ -2167,6 +2173,9 @@ setting:
     preferredVendorDescription: Questo fornitore ha la priorità nelle installazioni automatiche di Java.
     showAllVersions: Tutte le versioni
   javaProfiles: Profili Java
+  javaVmOptionsMergeMode: Combina opzioni JVM
+  javaVmOptionsMergeModeMerge: Unisci le opzioni JVM globali e del profilo Java
+  javaVmOptionsMergeModeOnly: Usa solo le opzioni JVM del profilo Java
   language: Lingua
   languageDescription: La lingua visualizzata
   latestVersion: Ultima versione

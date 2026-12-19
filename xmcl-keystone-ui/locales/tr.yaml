@@ -585,6 +585,12 @@ instance:
   useSharedServersListDesc: Bu, servers.dat dosyasını instance'lar arasında paylaşılan bir dosyaya bağlayacaktır
   vmOptions: JVM Seçenekleri
   vmOptionsHint: JVM'e iletilecek ek argümanlar
+  vmOptionsMergeMode: JVM Seçeneklerini Birleştir
+  vmOptionsMergeModeFollowJavaProfile: Java profili ayarını takip et
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Genel ve Java profili JVM seçeneklerini yerel JVM seçenekleriyle birleştir
+  vmOptionsMergeModeMergeGlobalAndLocal: Genel JVM seçeneklerini yerel JVM seçenekleriyle birleştir
+  vmOptionsMergeModeMergeJavaProfile: Java profili JVM seçeneklerini yerel JVM seçenekleriyle birleştir
+  vmOptionsMergeModeOnlyLocal: Yalnızca yerel JVM seçeneklerini kullan
   vmVar: Ortam Değişkenleri
   vmVarHint: Ortam değişkenleri eklemek için + düğmesine tıklayın
   width: Genişlik
@@ -2018,6 +2024,9 @@ setting:
     preferredVendorDescription: Otomatik Java kurulumlarında bu sağlayıcıya öncelik verilir.
     showAllVersions: Tüm sürümler
   javaProfiles: Java profilleri
+  javaVmOptionsMergeMode: JVM Seçeneklerini Birleştir
+  javaVmOptionsMergeModeMerge: Genel ve Java profili JVM seçeneklerini birleştir
+  javaVmOptionsMergeModeOnly: Yalnızca Java profili JVM seçeneklerini kullan
   language: Dil
   languageDescription: Görüntüleme dili
   latestVersion: En Son Sürüm

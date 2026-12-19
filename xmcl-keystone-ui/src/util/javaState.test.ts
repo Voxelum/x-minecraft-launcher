@@ -40,6 +40,17 @@ describe('mergeJavaUpdate', () => {
     expect(after).toBe(before)
   })
 
+  test('merge mode update produces a new array and preserves the mode on idempotent refreshes', () => {
+    const before = [rec({ path: '/jdk21', vmOptionsMergeMode: 'merge' as const })]
+    const after = mergeJavaUpdate(before, rec({ path: '/jdk21' }))
+    expect(after).toBe(before)
+    expect(after[0].vmOptionsMergeMode).toBe('merge')
+
+    const changed = mergeJavaUpdate(before, rec({ path: '/jdk21', vmOptionsMergeMode: 'only' }))
+    expect(changed).not.toBe(before)
+    expect(changed[0].vmOptionsMergeMode).toBe('only')
+  })
+
   test('metadata change produces a new array AND a new record reference for the changed slot', () => {
     const before = [rec({ path: '/jdk21', valid: true })]
     const after = mergeJavaUpdate(before, rec({ path: '/jdk21', valid: false }))

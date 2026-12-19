@@ -64,8 +64,13 @@ export function useJavaContext() {
     missing,
     all,
     error,
-    update: (java: JavaRecord, prependCommand?: string, vmOptions?: string[]) => {
-      setJavaSettings(java.path, prependCommand, vmOptions)
+    update: (
+      java: JavaRecord,
+      prependCommand?: string,
+      vmOptions?: string[],
+      vmOptionsMergeMode?: 'merge' | 'only',
+    ) => {
+      setJavaSettings(java.path, prependCommand, vmOptions, vmOptionsMergeMode)
     },
     remove: async (java: JavaRecord, attemptUninstall: boolean = false) => {
       await removeJava(java.path, attemptUninstall)

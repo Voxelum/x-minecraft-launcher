@@ -987,6 +987,7 @@ async function joinPeerGame(peer: (typeof peerItems.value)[number]) {
           description: manifest.description,
           runtime: { ...manifest.runtime },
           vmOptions: manifest.vmOptions ? [...manifest.vmOptions] : undefined,
+          vmOptionsMergeMode: manifest.vmOptionsMergeMode,
           mcOptions: manifest.mcOptions ? [...manifest.mcOptions] : undefined,
           minMemory: manifest.minMemory,
           maxMemory: manifest.maxMemory,

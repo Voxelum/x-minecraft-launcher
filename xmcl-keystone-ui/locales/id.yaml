@@ -707,6 +707,12 @@ instance:
   useSharedServersListDesc: Ini akan menghubungkan servers.dat ke berkas bersama di seluruh instansi
   vmOptions: Opsi JVM
   vmOptionsHint: Argumen tambahan untuk diteruskan ke JVM
+  vmOptionsMergeMode: Gabungkan Opsi JVM
+  vmOptionsMergeModeFollowJavaProfile: Ikuti pengaturan profil Java
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Gabungkan opsi JVM global dan profil Java dengan opsi JVM lokal
+  vmOptionsMergeModeMergeGlobalAndLocal: Gabungkan opsi JVM global dengan opsi JVM lokal
+  vmOptionsMergeModeMergeJavaProfile: Gabungkan opsi JVM profil Java dengan opsi JVM lokal
+  vmOptionsMergeModeOnlyLocal: Gunakan hanya opsi JVM lokal
   vmVar: Variabel Lingkungan
   vmVarHint: Klik tombol + untuk menambahkan variabel lingkungan
   width: Lebar
@@ -2236,6 +2242,9 @@ setting:
     preferredVendorDescription: Vendor ini diutamakan saat memasang Java secara otomatis.
     showAllVersions: Semua versi
   javaProfiles: Profil Java
+  javaVmOptionsMergeMode: Gabungkan Opsi JVM
+  javaVmOptionsMergeModeMerge: Gabungkan opsi JVM global dan profil Java
+  javaVmOptionsMergeModeOnly: Gunakan hanya opsi JVM profil Java
   language: Bahasa
   languageDescription: Bahasa tampilan
   latestVersion: Versi Terbaru

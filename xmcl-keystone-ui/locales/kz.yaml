@@ -588,6 +588,12 @@ instance:
   useSharedServersListDesc: Бұл servers.dat файлын жеке жағдайлар арасында ортақ файлға сілтеме жасайды
   vmOptions: JVM баптаулары
   vmOptionsHint: JVM-ға берілетін қосымша аргументтер
+  vmOptionsMergeMode: JVM опцияларын біріктіру
+  vmOptionsMergeModeFollowJavaProfile: Java профильі параметрін бақылау
+  vmOptionsMergeModeMergeGlobalAndJavaProfile: Жаһандық және Java профильі JVM опцияларын жергілікті JVM опциялармен біріктіру
+  vmOptionsMergeModeMergeGlobalAndLocal: Жаһандық JVM опцияларын жергілікті JVM опциялармен біріктіру
+  vmOptionsMergeModeMergeJavaProfile: Java профильі JVM опцияларын жергілікті JVM опциялармен біріктіру
+  vmOptionsMergeModeOnlyLocal: Тек жергілікті JVM опцияларын пайдалану
   vmVar: Орта айнымалылары
   vmVarHint: Орта айнымалыларын қосу үшін + батырмасын басыңыз
   width: ені
@@ -2124,6 +2130,9 @@ setting:
     preferredVendorDescription: Java автоматты түрде орнатылғанда осы жеткізушіге басымдық беріледі.
     showAllVersions: Барлық нұсқалар
   javaProfiles: Java профильдері
+  javaVmOptionsMergeMode: JVM опцияларын біріктіру
+  javaVmOptionsMergeModeMerge: Жаһандық және Java профильі JVM опцияларын біріктіру
+  javaVmOptionsMergeModeOnly: Тек Java профильі JVM опцияларын пайдалану
   language: Тіл
   languageDescription: Көрсетілетін тіл
   latestVersion: Ең соңғы нұсқа

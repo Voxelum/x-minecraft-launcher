@@ -93,6 +93,7 @@ export function useInstanceTemplates(javas: Ref<JavaRecord[]>) {
           liteloader: '',
         },
         vmOptions: man.vmOptions,
+        vmOptionsMergeMode: man.vmOptionsMergeMode,
         mcOptions: man.mcOptions,
         minMemory: man.minMemory,
         maxMemory: man.maxMemory,

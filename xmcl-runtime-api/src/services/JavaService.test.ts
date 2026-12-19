@@ -59,6 +59,26 @@ describe('JavaState settings', () => {
     })
   })
 
+  test('preserves and updates the JVM options merge mode across refreshes', () => {
+    const state = new JavaState()
+    const java = {
+      path: '/java/bin/java',
+      version: '21',
+      majorVersion: 21,
+      valid: true,
+      vmOptionsMergeMode: 'merge' as const,
+    }
+
+    state.javaUpdate(java)
+    // A refresh that omits the merge mode keeps the stored value.
+    state.javaUpdate({ ...java, vmOptionsMergeMode: undefined })
+    expect(state.all[0].vmOptionsMergeMode).toBe('merge')
+
+    // An explicit mode change is applied.
+    state.javaUpdate({ ...java, vmOptionsMergeMode: 'only' })
+    expect(state.all[0].vmOptionsMergeMode).toBe('only')
+  })
+
   test('preserves internal installation metadata when a refresh omits it', () => {
     const state = new JavaState()
     const java = {

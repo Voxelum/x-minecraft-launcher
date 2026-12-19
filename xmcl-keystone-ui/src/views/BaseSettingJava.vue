@@ -99,8 +99,10 @@
       :key="instance.path"
     />
 
+    <v-divider class="mx-2 my-4" />
+
     <!-- Memory subsection -->
-    <div class="java-subheader flex items-center gap-2 px-2 mt-8 mb-5">
+    <div class="java-subheader flex items-center px-2 mb-5">
       <v-icon start color="primary" size="small">memory</v-icon>
       <span class="text-subtitle-1 font-weight-medium select-none flex items-center">
         {{ t('java.memory') }}
@@ -117,55 +119,75 @@
       <SettingJavaMemory :assign-memory="assignMemory" v-model:min="minMem" v-model:max="maxMem" />
     </div>
 
+    <v-divider class="mx-2 my-4" />
+
     <!-- Advanced subsection -->
-    <div class="java-subheader flex items-center px-2 mt-8 mb-3">
+    <div class="java-subheader flex items-center px-2 mb-5">
+      <v-icon color="primary" size="small" class="mr-2">code</v-icon>
       <span class="text-subtitle-1 font-weight-medium select-none">
-        <v-icon start color="primary" size="small">code</v-icon>
         {{ t('setting.advancedJavaOptions') }}
       </span>
     </div>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 px-2">
-      <div>
-        <div class="font-weight-medium mb-2 flex items-center text-body-2">
-          <v-icon start size="small">terminal</v-icon>
-          {{ t('instance.prependCommand') }}
-          <BaseSettingGlobalLabel
-            :global="isGlobalPrependCommand"
-            @clear="resetPrependCommand"
-            @click="gotoSetting"
-          />
-        </div>
-        <v-text-field
-          v-model="prependCommand"
-          v-shared-tooltip="() => t('instance.prependCommandHint')"
-          variant="outlined"
-          density="compact"
-          hide-details
-          :placeholder="t('instance.prependCommandHint')"
+
+    <div class="px-2 mt-4">
+      <div class="font-weight-medium mb-2 flex items-center text-body-2">
+        <v-icon start size="small">settings_applications</v-icon>
+        {{ t('instance.vmOptions') }}
+        <BaseSettingGlobalLabel
+          :global="isGlobalVmOptions"
+          @clear="resetVmOptions"
+          @click="gotoSetting"
         />
       </div>
-      <div>
-        <div class="font-weight-medium mb-2 flex items-center text-body-2">
-          <v-icon start size="small">settings_applications</v-icon>
-          {{ t('instance.vmOptions') }}
-          <BaseSettingGlobalLabel
-            :global="isGlobalVmOptions"
-            @clear="resetVmOptions"
-            @click="gotoSetting"
-          />
-        </div>
-        <v-text-field
-          v-model="vmOptions"
-          variant="outlined"
-          density="compact"
-          hide-details
-          :placeholder="t('instance.vmOptionsHint')"
+      <v-text-field
+        :model-value="isGlobalVmOptions ? '' : vmOptions"
+        variant="outlined"
+        density="compact"
+        hide-details
+        :placeholder="isGlobalVmOptions ? vmOptions : t('instance.vmOptionsHint')"
+        @update:model-value="(value) => (vmOptions = value)"
+      />
+    </div>
+    <div class="px-2 mt-4">
+      <div class="font-weight-medium mb-2 flex items-center text-body-2">
+        <v-icon start size="small">merge_type</v-icon>
+        {{ t('instance.vmOptionsMergeMode') }}
+      </div>
+      <v-select
+        v-model="vmOptionsMergeMode"
+        :items="vmOptionsMergeModeItems"
+        item-title="text"
+        item-value="value"
+        variant="outlined"
+        density="compact"
+        hide-details
+        class="setting-item-select"
+        :aria-label="t('instance.vmOptionsMergeMode')"
+      />
+    </div>
+    <div class="px-2 mt-4">
+      <div class="font-weight-medium mb-2 flex items-center text-body-2">
+        <v-icon start size="small">terminal</v-icon>
+        {{ t('instance.prependCommand') }}
+        <BaseSettingGlobalLabel
+          :global="isGlobalPrependCommand"
+          @clear="resetPrependCommand"
+          @click="gotoSetting"
         />
       </div>
+      <v-text-field
+        v-model="prependCommand"
+        v-shared-tooltip="() => t('instance.prependCommandHint')"
+        variant="outlined"
+        density="compact"
+        hide-details
+        :placeholder="t('instance.prependCommandHint')"
+      />
     </div>
 
-    <v-divider class="mx-2 mt-7" />
-    <div class="java-subheader flex items-center gap-2 px-2 mt-5 mb-3">
+    <v-divider class="mx-2 my-4" />
+
+    <div class="java-subheader flex items-center gap-2 px-2 mb-3">
       <v-icon color="primary" size="small">eco</v-icon>
       <div class="min-w-0 flex-1">
         <div class="text-subtitle-1 font-weight-medium select-none">
@@ -250,9 +272,24 @@ const {
   resetVmOptions,
   maxMemory: maxMem,
   vmOptions,
+  vmOptionsMergeMode,
   minMemory: minMem,
   javaPath,
 } = injection(InstanceEditInjectionKey)
+
+const vmOptionsMergeModeItems = computed(() => [
+  { text: t('instance.vmOptionsMergeModeFollowJavaProfile'), value: 'followJavaProfile' },
+  {
+    text: t('instance.vmOptionsMergeModeMergeGlobalAndJavaProfile'),
+    value: 'mergeGlobalAndJavaProfile',
+  },
+  {
+    text: t('instance.vmOptionsMergeModeMergeGlobalAndLocal'),
+    value: 'mergeGlobalAndLocal',
+  },
+  { text: t('instance.vmOptionsMergeModeMergeJavaProfile'), value: 'mergeJavaProfileAndLocal' },
+  { text: t('instance.vmOptionsMergeModeOnlyLocal'), value: 'onlyLocal' },
+])
 
 const allEnv = computed(() => ({
   ...globalEnv.value,

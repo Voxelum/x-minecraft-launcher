@@ -162,6 +162,18 @@ describe('useInstanceCreation', () => {
     upstream: { type: 'modrinth-modpack' as const, projectId: 'project', versionId: 'version' },
   }
 
+  test('imports an explicit empty JVM override without confusing it with inheritance', async () => {
+    const form = createForm()
+    await form.update({ ...template, vmOptions: [] }, Promise.resolve([]))
+    await form.create()
+    expect(services.createInstance.mock.calls[0][0].vmOptions).toEqual([])
+    await form.update({ ...template, vmOptionsMergeMode: 'mergeGlobalAndLocal' }, Promise.resolve([]))
+    await form.create()
+    const inherited = services.createInstance.mock.calls[1][0]
+    expect(inherited.vmOptions).toBeUndefined()
+    expect(inherited.vmOptionsMergeMode).toBe('mergeGlobalAndLocal')
+  })
+
   test('blocks import creation before metadata or files resolve, including parse failures', async () => {
     const form = createForm()
     form.prepareImport()
