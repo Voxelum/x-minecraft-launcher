@@ -3850,3 +3850,8 @@ versionCompatibility:
     upgradable: "有相容更新"
     incompatible: "暫無相容"
     unknown: "未知來源"
+
+forgeZip:
+  enable: "啟用 ZIP 資源包索引"
+  description: "下次啟動時透過 Java 代理程式在記憶體中建立索引，加快資源掃描。"
+  unsupported: "僅支援 {loader} {versions}"

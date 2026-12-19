@@ -29,6 +29,12 @@ export const DEFAULT_EXTRA_JVM_ARGS = Object.freeze([
   '-XX:MaxGCPauseMillis=50',
   '-XX:G1HeapRegionSize=32M',
 ])
+
+/** Keep the implicit JVM flags when a launcher adds its own arguments. */
+export function getDefaultJvmArgs(maxMemory?: number) {
+  return maxMemory ? DEFAULT_EXTRA_JVM_ARGS.filter((v) => v !== '-Xmx2G') : DEFAULT_EXTRA_JVM_ARGS
+}
+
 export interface EnabledFeatures {
   [featureName: string]: object | boolean | undefined
   // eslint-disable-next-line camelcase
@@ -898,12 +904,7 @@ export async function generateArguments(options: LaunchOption) {
     }
     cmd.push(...options.extraJVMArgs)
   } else {
-    // if options object already has `maxMemory` property, exclude the "-Xmx2G" option from the default extra jvm args
-    if (options.maxMemory) {
-      cmd.push(...DEFAULT_EXTRA_JVM_ARGS.filter((v) => v !== '-Xmx2G'))
-    } else {
-      cmd.push(...DEFAULT_EXTRA_JVM_ARGS)
-    }
+    cmd.push(...getDefaultJvmArgs(options.maxMemory))
   }
 
   cmd.push(version.mainClass)

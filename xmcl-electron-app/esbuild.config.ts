@@ -41,6 +41,7 @@ const config = {
     '.vbs': 'text',
     '.ico': 'file',
     '.class': 'binary',
+    '.jar': 'base64',
     '.html': 'file',
     '.wasm': 'file',
   },

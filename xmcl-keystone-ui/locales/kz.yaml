@@ -3773,3 +3773,8 @@ versionCompatibility:
     upgradable: "Жаңарту бар"
     incompatible: "Үйлесімсіз"
     unknown: "Белгісіз дереккөз"
+
+forgeZip:
+  enable: "ZIP ресурс бумаларын индекстеу"
+  description: "Келесі іске қосуда Java агенті жадта индекс жасап, ресурстарды іздеуді жылдамдатады."
+  unsupported: "Қажет нұсқалар – {loader} және Minecraft {versions}"

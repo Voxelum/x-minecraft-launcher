@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "अपडेट उपलब्ध"
     incompatible: "असंगत"
     unknown: "अज्ञात स्रोत"
+
+forgeZip:
+  enable: "ZIP संसाधन पैक की सूची बनाएँ"
+  description: "अगली बार शुरू करते समय Java एजेंट मेमोरी में सूची बनाकर संसाधनों की खोज तेज़ करेगा।"
+  unsupported: "आवश्यक है {loader} और Minecraft {versions}"

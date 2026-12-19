@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "يتوفر تحديث"
     incompatible: "غير متوافق"
     unknown: "مصدر غير معروف"
+
+forgeZip:
+  enable: "فهرسة حزم موارد ZIP"
+  description: "تسريع فحص الموارد عند التشغيل التالي باستخدام وكيل Java وفهرس في الذاكرة."
+  unsupported: "يتطلب {loader} لإصدار Minecraft {versions}"

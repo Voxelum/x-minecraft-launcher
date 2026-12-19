@@ -3773,3 +3773,8 @@ versionCompatibility:
     upgradable: "Update beschikbaar"
     incompatible: "Incompatibel"
     unknown: "Onbekende bron"
+
+forgeZip:
+  enable: "ZIP-bronpakketten indexeren"
+  description: "Bij de volgende start maakt een Java-agent een index in het geheugen om bronnen sneller te vinden."
+  unsupported: "Vereist {loader} voor Minecraft {versions}"

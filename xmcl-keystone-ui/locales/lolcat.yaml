@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "Update Redy"
     incompatible: "No Werk"
     unknown: "Mystery Sauce"
+
+forgeZip:
+  enable: "Index ZIP resource packs"
+  description: "Speed up resource scans on the next launch. Uses an in-memory index and a Java agent."
+  unsupported: "Requires {loader} for Minecraft {versions}"

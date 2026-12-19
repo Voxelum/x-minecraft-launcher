@@ -3833,3 +3833,8 @@ versionCompatibility:
     upgradable: "Frissítés elérhető"
     incompatible: "Nem kompatibilis"
     unknown: "Ismeretlen forrás"
+
+forgeZip:
+  enable: "ZIP erőforráscsomagok indexelése"
+  description: "A következő indításkor egy Java-ügynök memóriabeli indexszel gyorsítja az erőforrások keresését."
+  unsupported: "Szükséges a {loader} és a Minecraft {versions}"

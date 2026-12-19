@@ -3832,3 +3832,8 @@ versionCompatibility:
     upgradable: "Actualización disponible"
     incompatible: "Incompatible"
     unknown: "Origen desconocido"
+
+forgeZip:
+  enable: "Indexar paquetes de recursos ZIP"
+  description: "En el próximo inicio, un agente de Java creará un índice en memoria para agilizar la búsqueda de recursos."
+  unsupported: "Requiere {loader} para Minecraft {versions}"

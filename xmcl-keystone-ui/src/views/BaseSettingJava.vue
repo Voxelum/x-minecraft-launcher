@@ -94,6 +94,11 @@
       </v-menu>
     </div>
 
+    <BaseSettingJavaForgeZip
+      v-if="(runtime.forge || runtime.neoForged) && !runtime.fabricLoader && !runtime.quiltLoader"
+      :key="instance.path"
+    />
+
     <v-divider class="mx-2 my-4" />
 
     <!-- Memory subsection -->
@@ -219,12 +224,16 @@ import { resolvePinChoice, shouldClearPinOnRemove } from '@/util/javaPin'
 import { InstanceEditInjectionKey } from '../composables/instanceEdit'
 import { kJavaContext } from '../composables/java'
 import BaseSettingGlobalLabel from '@/components/BaseSettingGlobalLabel.vue'
+import { kInstance } from '@/composables/instance'
+import BaseSettingJavaForgeZip from './BaseSettingJavaForgeZip.vue'
 import JavaList from './BaseSettingJavaList.vue'
 import SettingJavaMemory from './SettingJavaMemory.vue'
 import SettingJavaMemoryAssign from './SettingJavaMemoryAssign.vue'
 
 const { t } = useI18n()
 const { all: javas, remove: removeJava } = injection(kJavaContext)
+const { instance } = injection(kInstance)
+const runtime = computed(() => instance.value.runtime)
 const { java: selectedJava, status: javaStatus } = injection(kInstanceJava)
 const { showItemInDirectory } = useService(BaseServiceKey)
 

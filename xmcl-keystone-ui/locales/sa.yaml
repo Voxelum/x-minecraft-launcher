@@ -3773,3 +3773,8 @@ versionCompatibility:
     upgradable: "अद्यतनम् उपलब्धम्"
     incompatible: "असङ्गतम्"
     unknown: "अज्ञातस्रोतम्"
+
+forgeZip:
+  enable: "ZIP संसाधनसङ्ग्रहाणां सूचीकरणम्"
+  description: "पुनरारम्भे Java अभिकर्ता स्मृतौ सूचीं निर्माय संसाधनान्वेषणं त्वरयति।"
+  unsupported: "आवश्यकौ {loader} तथा Minecraft {versions}"

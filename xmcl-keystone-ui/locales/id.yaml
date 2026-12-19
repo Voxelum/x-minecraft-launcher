@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "Pembaruan Tersedia"
     incompatible: "Tidak Kompatibel"
     unknown: "Sumber Tidak Dikenal"
+
+forgeZip:
+  enable: "Indeks paket sumber daya ZIP"
+  description: "Saat mulai berikutnya, agen Java membuat indeks di memori untuk mempercepat pencarian sumber daya."
+  unsupported: "Memerlukan {loader} untuk Minecraft {versions}"

@@ -3885,3 +3885,8 @@ versionCompatibility:
     upgradable: "有兼容更新"
     incompatible: "暂无兼容"
     unknown: "未知来源"
+
+forgeZip:
+  enable: "启用 ZIP 资源包索引"
+  description: "下次启动时通过 Java 代理在内存中建立索引，加快资源扫描。"
+  unsupported: "仅支持 {loader} {versions}"

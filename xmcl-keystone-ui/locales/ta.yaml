@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "புதுப்பிப்பு உள்ளது"
     incompatible: "இணக்கமற்றது"
     unknown: "அறியாத மூலம்"
+
+forgeZip:
+  enable: "ZIP வளத் தொகுப்புகளை அட்டவணைப்படுத்து"
+  description: "அடுத்த தொடக்கத்தில் Java முகவர் நினைவகத்தில் அட்டவணையை உருவாக்கி வளத் தேடலை விரைவாக்கும்."
+  unsupported: "தேவை {loader} மற்றும் Minecraft {versions}"

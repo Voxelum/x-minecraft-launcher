@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "আপডেট উপলব্ধ"
     incompatible: "অসামঞ্জস্যপূর্ণ"
     unknown: "অজানা উৎস"
+
+forgeZip:
+  enable: "ZIP রিসোর্স প্যাক সূচিবদ্ধ করুন"
+  description: "পরের বার চালুর সময় Java এজেন্ট ও মেমরির সূচি দিয়ে দ্রুত রিসোর্স খুঁজুন।"
+  unsupported: "প্রয়োজন {loader} ও Minecraft {versions}"

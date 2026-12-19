@@ -1,6 +1,7 @@
+import { supportsForgeZipIndex } from '@xmcl/instance'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
-import { MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
+import { getDefaultJvmArgs, getResolvedVersionHeader, MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
 import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, isDemoUserProfile } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
 import { ChildProcess, spawn } from 'child_process'
@@ -488,6 +489,18 @@ export class LaunchService extends AbstractService implements ILaunchService {
           this.log('Launching a server')
         }
 
+        if (options.forgeZipIndex) {
+          try {
+            const { minecraft, forge, neoforge, fabric, quilt } = getResolvedVersionHeader(version)
+            if (supportsForgeZipIndex({ minecraft, forge, neoForged: neoforge, fabricLoader: fabric, quiltLoader: quilt })) {
+              const { prepareForgeZipIndex } = await import('./forgeZip')
+              const agent = await prepareForgeZipIndex(this.app.appDataPath)
+              op.extraJVMArgs = [...(op.extraJVMArgs ?? getDefaultJvmArgs(op.maxMemory)), agent]
+            }
+          } catch (e) {
+            this.warn('Cannot prepare Forge ZIP index, launching without it', e)
+          }
+        }
         this.log('Launching client with these option...')
         this.log(JSON.stringify(op, (k, v) => (k === 'accessToken' ? '***' : v), 2))
         spawnProcess = async () => {

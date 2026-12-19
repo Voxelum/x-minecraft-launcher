@@ -74,6 +74,11 @@ declare module '*.gif' {
   export default path
 }
 
+declare module '*.jar' {
+  const data: string
+  export default data
+}
+
 declare module '*.vbs' {
   const path: string
   export default path

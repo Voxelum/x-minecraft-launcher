@@ -3823,3 +3823,8 @@ versionCompatibility:
     upgradable: "更新あり"
     incompatible: "非対応"
     unknown: "不明なソース"
+
+forgeZip:
+  enable: "ZIP リソースパックのインデックスを作成"
+  description: "次回起動時に Java エージェントがメモリ上にインデックスを作成し、リソース検索を高速化します。"
+  unsupported: "必要な環境は {loader} と Minecraft {versions}"

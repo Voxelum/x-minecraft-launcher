@@ -1,4 +1,4 @@
-import type { Instance, InstanceVmOptionsMergeMode } from '@xmcl/instance'
+import { supportsForgeZipIndex, type Instance, type InstanceVmOptionsMergeMode } from '@xmcl/instance'
 import type { Java, JavaVmOptionsMergeMode } from '../entities/java.schema'
 import { UserProfile } from '../entities/user.schema'
 import { LaunchException, LaunchOptions } from '../services/LaunchService'
@@ -214,6 +214,12 @@ export async function generateLaunchOptionsWithGlobal(
     // predates quick play.
     world: inst.world ?? undefined,
     ...overrides,
+  }
+  // A one-off override may opt out, but must not bypass the instance or launch gates.
+  if (inst.forgeZipIndex && options.forgeZipIndex !== false && !dry && options.side === 'client' && supportsForgeZipIndex(inst.runtime)) {
+    options.forgeZipIndex = true
+  } else {
+    delete options.forgeZipIndex
   }
   return options
 }

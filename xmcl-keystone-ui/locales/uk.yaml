@@ -3783,3 +3783,8 @@ versionCompatibility:
     upgradable: "Є оновлення"
     incompatible: "Несумісний"
     unknown: "Невідоме джерело"
+
+forgeZip:
+  enable: "Індексувати ZIP-пакети ресурсів"
+  description: "Під час наступного запуску Java-агент створить індекс у пам’яті для швидшого пошуку ресурсів."
+  unsupported: "Потрібен {loader} для Minecraft {versions}"

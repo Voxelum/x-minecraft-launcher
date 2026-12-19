@@ -33,6 +33,7 @@ interface LaunchServiceEventMap {
 }
 
 export interface LaunchOptions {
+  forgeZipIndex?: boolean
   /**
    * The operation id for telemery
    */

@@ -3910,3 +3910,8 @@ versionCompatibility:
     upgradable: "Update verfügbar"
     incompatible: "Inkompatibel"
     unknown: "Unbekannte Quelle"
+
+forgeZip:
+  enable: "ZIP-Ressourcenpakete indizieren"
+  description: "Ein Java-Agent erstellt beim nächsten Start einen Index im Arbeitsspeicher für schnellere Ressourcensuchen."
+  unsupported: "Benötigt {loader} für Minecraft {versions}"

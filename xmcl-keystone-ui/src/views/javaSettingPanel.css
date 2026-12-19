@@ -1,0 +1,18 @@
+.java-panel {
+  border-radius: 8px;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
+  background-color: rgba(var(--v-theme-on-surface), 0.025);
+  padding: 12px 14px;
+}
+.java-panel__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.java-panel__avatar {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.java-panel__switch {
+  margin-top: -2px;
+}

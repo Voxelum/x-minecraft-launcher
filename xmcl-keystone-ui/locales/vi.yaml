@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "Có bản cập nhật"
     incompatible: "Không tương thích"
     unknown: "Nguồn không rõ"
+
+forgeZip:
+  enable: "Lập chỉ mục gói tài nguyên ZIP"
+  description: "Ở lần khởi động tiếp theo, tác nhân Java sẽ lập chỉ mục trong bộ nhớ để tìm tài nguyên nhanh hơn."
+  unsupported: "Yêu cầu {loader} cho Minecraft {versions}"

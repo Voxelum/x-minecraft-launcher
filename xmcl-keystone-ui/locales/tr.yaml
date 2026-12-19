@@ -3775,3 +3775,8 @@ versionCompatibility:
     upgradable: "Güncelleme Mevcut"
     incompatible: "Uyumsuz"
     unknown: "Bilinmeyen Kaynak"
+
+forgeZip:
+  enable: "ZIP kaynak paketlerini dizine ekle"
+  description: "Sonraki başlatmada Java aracısı bellekte dizin oluşturarak kaynak aramayı hızlandırır."
+  unsupported: "Gerekli sürüm: {loader} ve Minecraft {versions}"
