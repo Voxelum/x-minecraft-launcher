@@ -4,7 +4,6 @@ import {
   parseSystemdUserEnvironment,
   resolveLinuxDisplayEnvironment,
   sanitizeLinuxGameEnvironment,
-  shouldBlockLinuxDisplayLaunch,
 } from './linuxDisplay'
 
 describe('linux display environment', () => {
@@ -74,14 +73,12 @@ describe('linux display environment', () => {
     )
 
     expect(result).toEqual({ type: 'unavailable', reason: 'sandbox-denied' })
-    expect(shouldBlockLinuxDisplayLaunch(result)).toBe(true)
   })
 
-  test('blocks diagnosed display failures outside a sandbox', () => {
-    expect(shouldBlockLinuxDisplayLaunch({
-      type: 'unavailable',
-      reason: 'xwayland-missing',
-    })).toBe(true)
+  test('reports a missing XWayland when the native opt-in is absent', () => {
+    expect(resolveLinuxDisplayEnvironment({ WAYLAND_DISPLAY: 'wayland-0' }, {}, {
+      xwaylandAvailable: false, x11SocketAvailable: false,
+    })).toEqual({ type: 'unavailable', reason: 'xwayland-missing' })
   })
 
   test('strips Wayland and Flatpak Electron library env vars when launching on X11', () => {

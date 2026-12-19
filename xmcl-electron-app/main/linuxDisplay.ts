@@ -16,16 +16,19 @@ export type LinuxDisplaySetupResult = {
   reason: LinuxDisplaySetupFailureReason
 }
 
-export function shouldBlockLinuxDisplayLaunch(result: LinuxDisplaySetupResult) {
-  return result.type === 'unavailable'
+function wantsNativeWayland(env: NodeJS.ProcessEnv) {
+  return env.GLFW_PLATFORM?.toLowerCase() === 'wayland'
+}
+
+export function hasLinuxGameDisplay(env: NodeJS.ProcessEnv) {
+  return Boolean(env.DISPLAY || (env.WAYLAND_DISPLAY && wantsNativeWayland(env)))
 }
 
 export function sanitizeLinuxGameEnvironment(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   let changed = false
   const next: NodeJS.ProcessEnv = { ...env }
 
-  const wantsNativeWayland = next.GLFW_PLATFORM?.toLowerCase() === 'wayland'
-  if (next.DISPLAY && !wantsNativeWayland) {
+  if (next.DISPLAY && !wantsNativeWayland(next)) {
     if ('WAYLAND_DISPLAY' in next) {
       delete next.WAYLAND_DISPLAY
       changed = true
@@ -80,7 +83,7 @@ export function resolveLinuxDisplayEnvironment(
   diagnostics: LinuxDisplayDiagnostics,
   exists: (path: string) => boolean = existsSync,
 ): LinuxDisplaySetupResult {
-  if (env.DISPLAY) {
+  if (hasLinuxGameDisplay(env)) {
     return { type: 'ready', env, recovered: false }
   }
 
