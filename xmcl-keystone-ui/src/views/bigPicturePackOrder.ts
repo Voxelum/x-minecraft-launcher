@@ -23,11 +23,14 @@ type Options = {
   editGameSetting(options: { instancePath: string; resourcePacks: string[] }): Promise<void>
 }
 
+// The drawer is destroyed on close. In-flight edits must still order the next drawer's writes.
+const pendingByPath = new Map<string, Promise<void>>()
+
 export function createPackWriter(service: Options, report: (error: unknown) => void) {
-  let pending = Promise.resolve()
   return (instancePath: string, files: Pack[], name: string, action: PackAction) => {
     // The options watcher can lag a successful write. Re-read inside the queue.
-    pending = pending.then(async () => {
+    const previous = pendingByPath.get(instancePath) ?? Promise.resolve()
+    const pending = previous.then(async () => {
       const { resourcePacks = [] } = await service.getGameOptions(instancePath)
       if (!Array.isArray(resourcePacks)) throw new TypeError('resourcePacks')
       const ids = [...resourcePacks]
@@ -47,7 +50,10 @@ export function createPackWriter(service: Options, report: (error: unknown) => v
         ;[ids[from], ids[to]] = [ids[to], ids[from]]
       }
       await service.editGameSetting({ instancePath, resourcePacks: ids })
-    }).catch(report)
+    }).catch(report).finally(() => {
+      if (pendingByPath.get(instancePath) === pending) pendingByPath.delete(instancePath)
+    })
+    pendingByPath.set(instancePath, pending)
     return pending
   }
 }

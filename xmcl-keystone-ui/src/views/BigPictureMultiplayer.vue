@@ -387,6 +387,7 @@
     >
       <div class="bp-subpage-card !m-0 !p-5">
         <MultiplayerDedicatedServers
+          big-picture-panel
           :ai-escalations-per-period="togetherOverview?.allowances?.aiEscalations?.perServicePerPeriod"
           :available-balance-minor="togetherOverview?.balance.available.amountMinor"
           @balance-changed="refreshTogether"

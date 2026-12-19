@@ -524,7 +524,7 @@
 import { useBigPicture } from '@/composables/bigPicture'
 import AppCopyChip from '@/components/AppCopyChip.vue'
 import { useService } from '@/composables'
-import { useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
+import { useDedicatedPollingSuspended, useDedicatedServerBindings } from '@/composables/dedicatedServerBindings'
 import { kInstances } from '@/composables/instances'
 import { kSurfaceTokens } from '@/composables/surfaceTokens'
 import { kUserContext } from '@/composables/user'
@@ -566,7 +566,7 @@ import MultiplayerDedicatedOfferCatalog from './MultiplayerDedicatedOfferCatalog
 import MultiplayerDedicatedSettingsDialog from './MultiplayerDedicatedSettingsDialog.vue'
 
 const props = defineProps<{
-  suspended?: boolean
+  bigPicturePanel?: boolean
   aiEscalationsPerPeriod?: number
   availableBalanceMinor?: number
 }>()
@@ -755,7 +755,7 @@ const { pause, resume } = useIntervalFn(
   { immediate: false },
 )
 
-const suspended = computed(() => !!props.suspended)
+const suspended = useDedicatedPollingSuspended(!!props.bigPicturePanel, hasTransitional)
 watch(suspended, (hidden) => {
   if (!hidden) void refresh()
 })

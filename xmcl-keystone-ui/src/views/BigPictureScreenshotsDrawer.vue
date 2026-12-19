@@ -193,6 +193,8 @@ watch(previewOpen, (open) => {
       onActionX: () => {
         if (activeUrl.value) setAsBackground(activeUrl.value)
       },
+      // Consume Y here instead of dispatching the hidden desktop's page action.
+      onActionY: () => {},
       onCancel: () => {
         previewOpen.value = false
       },

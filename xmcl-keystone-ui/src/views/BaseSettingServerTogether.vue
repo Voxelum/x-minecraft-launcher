@@ -1142,6 +1142,7 @@ import {
   getUnassignedDedicatedServices,
   resolveInstanceBoundService,
   useDedicatedServerBindings,
+  useDedicatedPollingSuspended,
 } from '@/composables/dedicatedServerBindings'
 import { kInstance } from '@/composables/instance'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
@@ -1166,7 +1167,6 @@ import {
   resolveDedicatedTierLimits,
   suggestDefaultSubdomain,
 } from '@/util/dedicatedRental'
-import { useBigPicture } from '@/composables/bigPicture'
 import { kAgent } from '@/composables/agent'
 import { useAgentChatOpen } from '@/composables/agentChat'
 import { useAgentSettings } from '@/composables/agent/settings'
@@ -1373,7 +1373,6 @@ const pendingLinkServiceId = ref<string>()
 const editingSubdomain = ref(false)
 const editingSubdomainValue = ref('')
 const savingSubdomain = ref(false)
-const { isBigPicture } = useBigPicture()
 let disposed = false
 let polling = false
 
@@ -1803,7 +1802,7 @@ const { pause, resume } = useIntervalFn(
   { immediate: false },
 )
 
-const suspended = isBigPicture
+const suspended = useDedicatedPollingSuspended(false, hasTransitional)
 watch(suspended, (hidden) => {
   if (!hidden) void refresh()
 })

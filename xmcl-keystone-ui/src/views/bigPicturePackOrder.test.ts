@@ -18,3 +18,25 @@ it('serializes edits against disk and preserves raw IDs and hidden slots after a
   expect(report).toHaveBeenCalledTimes(1)
   expect(disk).toEqual(['vanilla', 'file/folder', 'fabric', 'mod_resources', 'a.zip', 'mod:unknown', 'file/b.zip'])
 })
+
+it('orders writes across drawer remounts without blocking other instances', async () => {
+  const files = [{ fileName: 'a' }, { fileName: 'b' }]
+  const disk = new Map<string, string[]>()
+  const gate = Promise.withResolvers<void>()
+  const service = {
+    async getGameOptions(path: string) { return { resourcePacks: disk.get(path) } },
+    async editGameSetting({ instancePath, resourcePacks }: { instancePath: string; resourcePacks: string[] }) {
+      if (instancePath === 'first') await gate.promise
+      disk.set(instancePath, resourcePacks)
+    },
+  }
+  const first = createPackWriter(service, vi.fn())
+  const reopened = createPackWriter(service, vi.fn())
+  const a = first('first', files, 'a', 'enable')
+  const b = reopened('first', files, 'b', 'enable')
+  await reopened('other', files, 'a', 'enable')
+  expect(disk.get('other')).toEqual(['file/a'])
+  gate.resolve()
+  await Promise.all([a, b])
+  expect(disk.get('first')).toEqual(['file/a', 'file/b'])
+})
