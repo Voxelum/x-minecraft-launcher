@@ -885,16 +885,18 @@
   display: none;
 }
 
-@media (max-height: 600px) {
-  .bp-library-root {
-    overflow-y: auto !important;
-    justify-content: flex-start;
-  }
+/* Keep the hero and shelf separate when the notice or translated actions wrap. */
+.bp-container .bp-library-root {
+  overflow-y: auto;
+  justify-content: flex-start;
+}
 
-  .bp-hero,
-  .bp-shelf {
-    flex: 0 0 auto;
-  }
+.bp-library-root .bp-hero {
+  flex: 1 0 auto;
+}
+
+.bp-library-root .bp-shelf {
+  flex: none;
 }
 
 /* Instance Card */

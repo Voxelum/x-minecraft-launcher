@@ -1,5 +1,5 @@
 <template>
-  <div class="flex-1 flex flex-col overflow-hidden px-2 pt-2">
+  <div class="min-w-0 flex-1 flex flex-col overflow-hidden px-2 pt-2">
     <div class="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-[var(--color-border)] mb-4">
       <div class="bp-nav bp-multiplayer-nav" role="tablist">
         <span v-if="gamepadActive" class="bp-glyph bp-nav-bumper">{{ leftTriggerLabel }}</span>
@@ -84,18 +84,6 @@
             {{ t('multiplayer.joinManual') }}
           </v-btn>
         </template>
-
-        <v-btn
-          v-else-if="activeSubtab === 'dedicated-servers' || activeSubtab === 'billing'"
-          variant="tonal"
-          prepend-icon="refresh"
-          class="rounded-xl font-bold"
-          :loading="togetherLoading"
-          data-gamepad-focusable
-          @click="refreshTogetherAll"
-        >
-          {{ t('shared.refresh') }}
-        </v-btn>
       </div>
     </div>
 
@@ -394,7 +382,7 @@
     </div>
 
     <div
-      v-else-if="activeSubtab === 'dedicated-servers'"
+      v-else-if="showDedicatedServersTab && activeSubtab === 'dedicated-servers'"
       class="flex-1 overflow-y-auto custom-scrollbar p-4 pt-2 pb-6"
     >
       <div class="bp-subpage-card !m-0 !p-5">
@@ -428,10 +416,10 @@
           :order="togetherOrder"
           :loading="togetherLoading"
           :error="togetherError"
-          :dedicated-services="dedicatedServices"
-          :show-dedicated-servers="true"
+          :dedicated-services="showDedicatedServersTab ? dedicatedServices : []"
+          :show-dedicated-servers="showDedicatedServersTab"
           show-navigation
-          @refresh="refreshTogether"
+          @refresh="refreshTogetherAll"
           @claim-trial="claimTogetherTrial"
           @top-up="createTogetherTopUp"
           @checkout-together="checkoutTogetherHome"
@@ -519,7 +507,8 @@ import { kInstanceServerInfo } from '@/composables/instanceServerInfo'
 import { useRendererCommandHost } from '@/composables/commandHost'
 import { kPeerState } from '@/composables/peers'
 import { useBigPicture } from '@/composables/bigPicture'
-import { useGamepad, useGamepadInnerNav } from '@/composables/gamepad'
+import { useDedicatedServersFeatureEnabled } from '@/composables/dedicatedServerBindings'
+import { useGamepad } from '@/composables/gamepad'
 import { useAgentSettings } from '@/composables/agent/settings'
 import { openValidatedWaffoCheckout, useWaffoOrderPolling } from '@/composables/waffoOrderPolling'
 import { useNotifier } from '@/composables/notifier'
@@ -590,6 +579,7 @@ type BigPictureMultiplayerTab =
   | 'shared-profiles'
   | 'billing'
 
+const showDedicatedServersTab = useDedicatedServersFeatureEnabled()
 const subtabs = computed<Array<{ id: BigPictureMultiplayerTab; label: string; icon: string }>>(
   () => {
     const items: Array<{ id: BigPictureMultiplayerTab; label: string; icon: string }> = [
@@ -598,8 +588,10 @@ const subtabs = computed<Array<{ id: BigPictureMultiplayerTab; label: string; ic
     if (peerSupported.value) {
       items.push({ id: 'together', label: t('multiplayer.connections'), icon: 'hub' })
     }
+    if (showDedicatedServersTab.value) {
+      items.push({ id: 'dedicated-servers', label: t('dedicatedServer.tabTitle'), icon: 'cloud' })
+    }
     items.push(
-      { id: 'dedicated-servers', label: t('dedicatedServer.tabTitle'), icon: 'cloud' },
       { id: 'shared-profiles', label: t('shareProfile.togetherTabTitle'), icon: 'folder_shared' },
       { id: 'billing', label: t('multiplayer.billing'), icon: 'payments' },
     )
@@ -610,20 +602,24 @@ const subtabs = computed<Array<{ id: BigPictureMultiplayerTab; label: string; ic
 const activeSubtab = ref<BigPictureMultiplayerTab>('servers')
 
 function selectSubtab(tab: BigPictureMultiplayerTab) {
-  if (activeSubtab.value !== tab) {
+  if (activeSubtab.value !== tab && subtabs.value.some((item) => item.id === tab)) {
     activeSubtab.value = tab
     playSound('tab')
   }
 }
 
-useGamepadInnerNav({
-  handler: (dir) => {
-    const list = subtabs.value
-    const idx = list.findIndex((item) => item.id === activeSubtab.value)
-    if (idx === -1) return
-    const nextIdx = dir === 'next' ? (idx + 1) % list.length : (idx - 1 + list.length) % list.length
-    selectSubtab(list[nextIdx].id)
-  },
+function onInnerTab(direction: 'prev' | 'next'): void {
+  const list = subtabs.value
+  const idx = list.findIndex((item) => item.id === activeSubtab.value)
+  if (idx === -1) return
+  const delta = direction === 'next' ? 1 : -1
+  selectSubtab(list[(idx + delta + list.length) % list.length].id)
+}
+
+defineExpose({ onInnerTab })
+
+watch(subtabs, (tabs) => {
+  if (!tabs.some((item) => item.id === activeSubtab.value)) activeSubtab.value = 'servers'
 })
 
 const togetherOverview = shallowRef<XmclTogetherOverview>()
@@ -671,6 +667,7 @@ function refreshTogether() {
 }
 
 async function refreshDedicatedServices() {
+  if (!showDedicatedServersTab.value) return
   try {
     dedicatedServices.value = await dedicatedRentalService.listDedicatedRentalServices()
   } catch {}
@@ -751,7 +748,7 @@ watch(activeSubtab, (tab) => {
     if (!togetherOverview.value) {
       void refreshTogether()
     }
-    if (dedicatedServices.value.length === 0) {
+    if (tab === 'billing' && dedicatedServices.value.length === 0) {
       void refreshDedicatedServices()
     }
   }
@@ -1032,6 +1029,9 @@ async function joinPeerGame(peer: (typeof peerItems.value)[number]) {
 
 <style scoped>
 .bp-multiplayer-nav {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
   background: transparent;
   border-color: transparent;
   -webkit-backdrop-filter: none;

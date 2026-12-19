@@ -204,7 +204,7 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { injection } from '@/util/inject'
-import { kInstances } from '@/composables/instances'
+import type { Instance } from '@xmcl/instance'
 import { kInstance } from '@/composables/instance'
 import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
@@ -236,6 +236,7 @@ export type BigPictureQuickActionId =
 const props = withDefaults(
   defineProps<{
     modelValue?: boolean
+    instances: Instance[]
   }>(),
   {
     modelValue: false,
@@ -248,7 +249,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { instances } = injection(kInstances)
+const instances = computed(() => props.instances)
 const { path: currentInstancePath, instance: currentInstance, select } = injection(kInstance)
 const { openVirtualKeyboard, performanceMode, soundEffects, favoriteInstances } = useBigPicture()
 const { running: agentRunning } = useAgentChatStatus()

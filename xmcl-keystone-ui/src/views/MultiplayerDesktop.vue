@@ -625,6 +625,7 @@
           class="content-panel content-panel--canvas"
         >
           <MultiplayerDedicatedServers
+            :suspended="isBigPicture"
             :ai-escalations-per-period="togetherOverview?.allowances?.aiEscalations?.perServicePerPeriod"
             :available-balance-minor="togetherOverview?.balance.available.amountMinor"
             @balance-changed="refreshTogether"
@@ -654,7 +655,7 @@
             :order="togetherOrder"
             :loading="togetherLoading"
             :error="togetherError"
-            :dedicated-services="dedicatedServices"
+            :dedicated-services="showDedicatedServersTab ? dedicatedServices : []"
             :show-dedicated-servers="showDedicatedServersTab"
             show-navigation
             @refresh="refreshTogether"
@@ -827,6 +828,7 @@ import SimpleDialog from '@/components/SimpleDialog.vue'
 import { useService } from '@/composables'
 import { useAgentSettings } from '@/composables/agent/settings'
 import { useRendererCommandHost } from '@/composables/commandHost'
+import { useBigPicture } from '@/composables/bigPicture'
 import { useDedicatedServersFeatureEnabled } from '@/composables/dedicatedServerBindings'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstances } from '@/composables/instances'
@@ -891,6 +893,7 @@ const SECTION_ORDER: readonly MultiplayerSection[] = [
 ]
 
 const p2pSettingsOpen = ref(false)
+const { isBigPicture } = useBigPicture()
 const showDedicatedServersTab = useDedicatedServersFeatureEnabled()
 const route = useRoute()
 const router = useRouter()

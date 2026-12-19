@@ -36,13 +36,14 @@ function getAudioContext(): AudioContext | null {
     window.AudioContext ||
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
   if (!Ctor) return null
-  if (!audioCtx) {
-    audioCtx = new Ctor()
+  try {
+    if (!audioCtx || audioCtx.state === 'closed') audioCtx = new Ctor()
+    if (audioCtx.state === 'suspended') void audioCtx.resume().catch(() => {})
+    return audioCtx
+  } catch {
+    // Sound is optional: unavailable audio devices must not interrupt navigation.
+    return null
   }
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume().catch(() => {})
-  }
-  return audioCtx
 }
 
 export function playBigPictureTone(

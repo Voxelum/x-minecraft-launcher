@@ -646,11 +646,41 @@ export function formatDedicatedMoney(currency: string, amountMinor: number, loca
   )
 }
 
+type RentalStepApi = Pick<
+  DedicatedRentalService,
+  'reconcileDedicatedRentalService' | 'bootstrapDedicatedRentalService' | 'releaseDedicatedRentalService'
+>
+
+// The renderer service factory caches one proxy shared by all rental panels.
+const rentalSteps = new WeakMap<RentalStepApi, {
+  pending: Map<string, Promise<void>>
+  bootstrapped: Set<string>
+}>()
+
 export async function advanceDedicatedServerStep(
-  serviceApi: Pick<
-    DedicatedRentalService,
-    'reconcileDedicatedRentalService' | 'bootstrapDedicatedRentalService' | 'releaseDedicatedRentalService'
-  >,
+  serviceApi: RentalStepApi,
+  record: DedicatedRentalServiceRecord,
+): Promise<void> {
+  const id = record.activeAllocation?.allocationId
+  if (!id) return
+  let state = rentalSteps.get(serviceApi)
+  if (!state) {
+    state = { pending: new Map(), bootstrapped: new Set() }
+    rentalSteps.set(serviceApi, state)
+  }
+  const pending = state.pending.get(id)
+  if (pending) return pending
+  const step = runRentalStep(serviceApi, record, state.bootstrapped)
+  state.pending.set(id, step)
+  try {
+    await step
+  } finally {
+    state.pending.delete(id)
+  }
+}
+
+async function runRentalStep(
+  serviceApi: RentalStepApi,
   record: DedicatedRentalServiceRecord,
   bootstrappedAllocationIds: Set<string>,
 ): Promise<void> {
@@ -666,13 +696,8 @@ export async function advanceDedicatedServerStep(
       return
     }
     if (!bootstrappedAllocationIds.has(alloc.allocationId)) {
+      await serviceApi.bootstrapDedicatedRentalService(record.serviceId)
       bootstrappedAllocationIds.add(alloc.allocationId)
-      try {
-        await serviceApi.bootstrapDedicatedRentalService(record.serviceId)
-      } catch (err) {
-        bootstrappedAllocationIds.delete(alloc.allocationId)
-        throw err
-      }
     }
     return
   }

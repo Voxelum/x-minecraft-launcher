@@ -52,8 +52,8 @@
           :aria-checked="pad.active"
           data-gamepad-focusable
           @click="onSelect(pad.index)"
-          @keydown.enter.prevent="onSelect(pad.index)"
-          @keydown.space.prevent="onSelect(pad.index)"
+          @keydown.enter.self.prevent="onSelect(pad.index)"
+          @keydown.space.self.prevent="onSelect(pad.index)"
         >
           <div class="flex items-center gap-3 min-w-0 flex-1">
             <div
@@ -118,7 +118,7 @@ const gamepadActive = gamepad.isActive
 const buttonBLabel = gamepad.buttonB
 
 function onSelect(index: number) {
-  gamepad.selectGamepad(index)
+  if (!gamepad.selectGamepad(index)) return
   playSound('confirm')
   void vibrateGamepad({
     duration: 180,

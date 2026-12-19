@@ -53,7 +53,8 @@
             tabindex="0"
             data-gamepad-focusable
             @click="openPreview(idx)"
-            @keydown.enter.prevent="openPreview(idx)"
+            @keydown.enter.self.prevent="openPreview(idx)"
+            @keydown.space.self.prevent="openPreview(idx)"
           >
             <img
               :src="url"
@@ -61,7 +62,7 @@
               loading="lazy"
               alt=""
             />
-            <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-center justify-between opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
+            <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex items-center justify-between opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
               <span class="text-[11px] font-semibold text-white/90">#{{ idx + 1 }}</span>
               <button
                 type="button"
@@ -144,13 +145,11 @@ import { computed, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useGamepad } from '@/composables/gamepad'
 import { useBigPicture } from '@/composables/bigPicture'
-import { useNotifier } from '@/composables/notifier'
 
 const props = withDefaults(
   defineProps<{
     modelValue?: boolean
     urls: string[]
-    instancePath: string
     instanceName: string
   }>(),
   {
@@ -164,7 +163,6 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { notify } = useNotifier()
 const { playSound } = useBigPicture()
 const gamepad = useGamepad()
 const gamepadActive = gamepad.isActive
@@ -221,18 +219,6 @@ function stepPreview(delta: number) {
 }
 
 function setAsBackground(url: string) {
-  if (!props.instancePath || !url) return
-  try {
-    localStorage.setItem(
-      `xmcl:bp:bg:${props.instancePath}`,
-      JSON.stringify({ mode: 'screenshots', selectedScreenshot: url }),
-    )
-  } catch {}
-  playSound('confirm')
   emit('set-background', url)
-  notify({
-    level: 'success',
-    title: t('bigPicture.backgroundUpdated'),
-  })
 }
 </script>

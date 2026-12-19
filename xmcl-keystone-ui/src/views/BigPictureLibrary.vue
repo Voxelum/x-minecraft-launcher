@@ -4,7 +4,7 @@
       <transition :name="performanceMode ? undefined : 'fade-transition'">
         <div :key="backdropUrl" class="bp-backdrop-inner">
           <video
-            v-if="isVideoBackdrop && !performanceMode"
+            v-if="isVideoBackdrop"
             :src="backdropUrl"
             class="bp-backdrop-ambient"
             autoplay
@@ -596,7 +596,7 @@
       v-if="screenshotsDrawer"
       v-model="screenshotsDrawer"
       :urls="screenshotUrls"
-      :instance-path="selectedPath"
+      :key="selectedPath"
       :instance-name="heroName"
       @set-background="onScreenshotSetBackground"
     />
@@ -776,7 +776,6 @@ const {
   librarySort,
   toggleFavorite,
   playSound,
-  openVirtualKeyboard,
 } = useBigPicture()
 
 const favoriteSet = computed(() => new Set(favoriteInstances.value))
@@ -790,9 +789,20 @@ function onToggleCurrentFavorite() {
   playSound('favorite')
 }
 
-function onScreenshotSetBackground() {
-  bgConfig.value = getBgConfig(selectedPath.value)
+function onScreenshotSetBackground(url: string) {
+  const path = selectedPath.value
+  if (!path || !screenshotUrls.value.includes(url)) return
+  const next: BigPictureBgConfig = { ...bgConfig.value, mode: 'screenshots', selectedScreenshot: url }
+  try {
+    localStorage.setItem(`xmcl:bp:bg:${path}`, JSON.stringify(next))
+  } catch (err) {
+    notify({ level: 'error', title: t('bigPicture.setAsBackground'), body: String(err) })
+    return
+  }
+  bgConfig.value = next
   backdropLoadFailed.value = false
+  playSound('confirm')
+  notify({ level: 'success', title: t('bigPicture.backgroundUpdated') })
 }
 
 const showShelfSearch = ref(false)
@@ -805,9 +815,6 @@ function toggleShelfSearch() {
   if (showShelfSearch.value) {
     nextTick(() => {
       shelfSearchInputRef.value?.focus()
-      if (gamepadActive.value) {
-        void openVirtualKeyboard()
-      }
     })
   } else {
     shelfSearch.value = ''
@@ -1035,8 +1042,8 @@ const themeBgMedia = computed(() => {
 const rawBackdrop = computed<{ url: string; isVideo: boolean; isIcon: boolean }>(() => {
   const mode = bgConfig.value.mode || 'auto'
   const themeMedia = themeBgMedia.value
-  const themeUrl = themeMedia?.url || ''
   const themeIsVideo = themeMedia?.type === 'video'
+  const themeUrl = themeIsVideo && performanceMode.value ? '' : themeMedia?.url || ''
 
   if (mode === 'custom' && bgConfig.value.customUrl) {
     return { url: bgConfig.value.customUrl, isVideo: false, isIcon: false }
@@ -1400,6 +1407,9 @@ const folderTabs = computed<FolderTab[]>(() => {
 })
 
 const selectedFolderId = ref('all')
+watch(folderTabs, (tabs) => {
+  if (!tabs.some((tab) => tab.id === selectedFolderId.value)) selectedFolderId.value = 'all'
+})
 
 function selectFolder(id: string) {
   selectedFolderId.value = id
@@ -1450,11 +1460,11 @@ const displayInstances = computed(() => {
         const fa = favoriteSet.value.has(a.path) ? 1 : 0
         const fb = favoriteSet.value.has(b.path) ? 1 : 0
         if (fa !== fb) return fb - fa
-        return (b.lastAccessDate || 0) - (a.lastAccessDate || 0)
+        return (b.lastPlayedDate || 0) - (a.lastPlayedDate || 0)
       })
       break
     default:
-      sorted.sort((a, b) => (b.lastAccessDate || 0) - (a.lastAccessDate || 0))
+      sorted.sort((a, b) => (b.lastPlayedDate || 0) - (a.lastPlayedDate || 0))
       break
   }
 

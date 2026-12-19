@@ -61,15 +61,15 @@
             </div>
             <div
               v-for="(pack, idx) in enabledPacks"
-              :key="pack.id"
+              :key="pack.fileName"
               class="bp-setting-row !py-3 !px-4 !border-primary/40 !bg-primary/10"
               tabindex="0"
               role="checkbox"
               aria-checked="true"
               data-gamepad-focusable
               @click="onDisablePack(pack)"
-              @keydown.enter.prevent="onDisablePack(pack)"
-              @keydown.space.prevent="onDisablePack(pack)"
+              @keydown.enter.self.prevent="onDisablePack(pack)"
+              @keydown.space.self.prevent="onDisablePack(pack)"
             >
               <div class="flex items-center gap-3 min-w-0 flex-1">
                 <img
@@ -90,7 +90,7 @@
                   size="x-small"
                   variant="text"
                   data-gamepad-focusable
-                  @click="onMovePack(idx, idx - 1)"
+                  @click="onMovePack(pack, -1)"
                 />
                 <v-btn
                   v-if="idx < enabledPacks.length - 1"
@@ -98,7 +98,7 @@
                   size="x-small"
                   variant="text"
                   data-gamepad-focusable
-                  @click="onMovePack(idx, idx + 1)"
+                  @click="onMovePack(pack, 1)"
                 />
                 <v-switch
                   :model-value="true"
@@ -120,15 +120,15 @@
             </div>
             <div
               v-for="pack in disabledPacks"
-              :key="pack.id"
+              :key="pack.fileName"
               class="bp-setting-row !py-3 !px-4"
               tabindex="0"
               role="checkbox"
               aria-checked="false"
               data-gamepad-focusable
               @click="onEnablePack(pack)"
-              @keydown.enter.prevent="onEnablePack(pack)"
-              @keydown.space.prevent="onEnablePack(pack)"
+              @keydown.enter.self.prevent="onEnablePack(pack)"
+              @keydown.space.self.prevent="onEnablePack(pack)"
             >
               <div class="flex items-center gap-3 min-w-0 flex-1">
                 <img
@@ -162,12 +162,15 @@
 </template>
 
 <script setup lang="ts">
+import { InstanceOptionsServiceKey } from '@xmcl/runtime-api'
+import { useService } from '@/composables/service'
+import { kInstance } from '@/composables/instance'
+import { kInstanceOptions } from '@/composables/instanceOptions'
+import { useNotifier } from '@/composables/notifier'
+import { createPackWriter, packRows, type PackAction } from './bigPicturePackOrder'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import {
-  kInstanceResourcePacks,
-  type InstanceResourcePack,
-} from '@/composables/instanceResourcePack'
+import { kInstanceResourcePacks } from '@/composables/instanceResourcePack'
 import { useBigPicture } from '@/composables/bigPicture'
 import { injection } from '@/util/inject'
 import { BuiltinImages } from '@/constant'
@@ -188,32 +191,39 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const { playSound } = useBigPicture()
-const { enabled, disabled, enable, disable, insert, refreshing } =
-  injection(kInstanceResourcePacks)
+const { files, refreshing } = injection(kInstanceResourcePacks)
+const { path } = injection(kInstance)
+const { gameOptions } = injection(kInstanceOptions)
+const { notify } = useNotifier()
+const service = useService(InstanceOptionsServiceKey)
+const rows = computed(() => packRows(gameOptions.value?.resourcePacks ?? [], files.value))
+const enabledPacks = computed(() => rows.value.enabled)
+const disabledPacks = computed(() => rows.value.disabled)
+const allPacks = files
 
-const enabledPacks = computed(() =>
-  enabled.value.filter((p) => p.id !== 'vanilla' && p.id !== 'fabric' && p.id !== 'mod_resources'),
-)
-const disabledPacks = computed(() => disabled.value)
-const allPacks = computed(() => [...enabledPacks.value, ...disabledPacks.value])
+// Only installed files appear here; toggling does not require reinstalling them.
+const write = createPackWriter(service, (error) => {
+  notify({ level: 'error', title: t('shared.failed'), body: String(error) })
+})
 
-function onEnablePack(pack: InstanceResourcePack) {
+function update(pack: { fileName: string }, action: PackAction) {
+  if (!path.value || !gameOptions.value) return
+  write(path.value, files.value, pack.fileName, action)
+}
+
+function onEnablePack(pack: { fileName: string }) {
   playSound('confirm')
-  void enable([pack])
+  update(pack, 'enable')
 }
 
-function onDisablePack(pack: InstanceResourcePack) {
+function onDisablePack(pack: { fileName: string }) {
   playSound('back')
-  void disable([pack])
+  update(pack, 'disable')
 }
 
-function onMovePack(fromIdx: number, toIdx: number) {
-  const realFrom = enabled.value.findIndex((p) => p.id === enabledPacks.value[fromIdx]?.id)
-  const realTo = enabled.value.findIndex((p) => p.id === enabledPacks.value[toIdx]?.id)
-  if (realFrom >= 0 && realTo >= 0) {
-    playSound('navigate')
-    void insert(realFrom, realTo)
-  }
+function onMovePack(pack: { fileName: string }, direction: -1 | 1) {
+  playSound('navigate')
+  update(pack, direction)
 }
 
 function onBrowseMore() {

@@ -7,6 +7,7 @@ import {
   isRealGamepad,
   isVirtualGamepad,
   vibrateGamepad,
+  useGamepad, useSharedGamepads,
 } from './gamepad'
 
 function createMockGamepad(overrides: Partial<Gamepad> = {}): Gamepad {
@@ -101,7 +102,7 @@ describe('gamepad helpers', () => {
       vi.resetAllMocks()
     })
 
-    test('prefers the specified active gamepadIndex before falling back to other pads', async () => {
+    test('targets only the specified gamepadIndex', async () => {
       const playFirst = vi.fn().mockResolvedValue('complete')
       const playSecond = vi.fn().mockResolvedValue('complete')
       const pad0 = createMockGamepad({
@@ -131,4 +132,46 @@ describe('gamepad helpers', () => {
       expect(await vibrateGamepad()).toBe(false)
     })
   })
+})
+
+test('missing or unsupported target never rumbles another controller', async () => {
+  const playEffect = vi.fn()
+  const other = createMockGamepad({ vibrationActuator: { playEffect } as unknown as GamepadHapticActuator })
+  vi.stubGlobal('navigator', { getGamepads: () => [other, createMockGamepad({ index: 1 })] })
+  expect(await vibrateGamepad({ gamepadIndex: 1 })).toBe(false)
+  expect(await vibrateGamepad({ gamepadIndex: 2 })).toBe(false)
+  expect(playEffect).not.toHaveBeenCalled()
+  vi.unstubAllGlobals()
+})
+
+test('selection during confirm survives held input without reentry and routes triggers', () => {
+  const core = useGamepad()
+  const { gamepads } = useSharedGamepads()
+  vi.stubGlobal('document', { querySelectorAll: () => [], activeElement: null })
+  const onConfirm = vi.fn(() => core.selectGamepad(1))
+  const onInnerTab = vi.fn()
+  core.registerContext('picker', { onConfirm, onInnerTab })
+  function frame(key: number) {
+    const first = createMockGamepad()
+    const second = createMockGamepad({ index: 1 })
+    Object.assign(first.buttons[0], { pressed: true })
+    Object.assign(second.buttons[key], { pressed: true })
+    gamepads.value = [first, second, createMockGamepad({ index: 2, buttons: [] })]
+  }
+  frame(0)
+  const list = core.connectedGamepads.value
+  expect(list).toHaveLength(2)
+  expect(core.selectGamepad(2)).toBe(false)
+  frame(0)
+  expect(core.connectedGamepads.value).toBe(list)
+  expect(onConfirm).toHaveBeenCalledTimes(1)
+  expect(core.activeIndex.value).toBe(1)
+  frame(6)
+  frame(6)
+  frame(7)
+  expect(onInnerTab.mock.calls).toEqual([['prev'], ['next']])
+  core.unregisterContext('picker')
+  gamepads.value = [createMockGamepad()]
+  expect(core.activeIndex.value).toBe(0)
+  vi.unstubAllGlobals()
 })

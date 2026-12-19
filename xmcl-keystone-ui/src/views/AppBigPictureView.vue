@@ -257,7 +257,7 @@
           v-else-if="currentTab === 'discover'"
           :initial-category="marketCategory"
         />
-        <BigPictureMultiplayer v-else-if="currentTab === 'multiplayer'" />
+        <BigPictureMultiplayer v-else-if="currentTab === 'multiplayer'" ref="multiplayerView" />
         <BigPictureSettings v-else-if="currentTab === 'settings'" />
       </transition>
     </main>
@@ -271,7 +271,7 @@
     <BigPictureHelpDialog v-if="helpDialog" v-model="helpDialog" />
     <BigPictureFeedbackDialog v-if="feedbackDialog" v-model="feedbackDialog" />
     <BigPictureTaskDialog v-if="taskDialog" v-model="taskDialog" />
-    <BigPictureQuickActionDialog v-if="quickActionDialog" v-model="quickActionDialog" @action="onQuickAction" />
+    <BigPictureQuickActionDialog v-if="quickActionDialog" v-model="quickActionDialog" :instances="selectableInstances" @action="onQuickAction" />
     <BigPictureAddInstanceDialog v-if="addInstanceDialog" v-model="addInstanceDialog" />
     <BigPictureInstanceSettingsDialog
       v-if="instanceSettingsDialog"
@@ -376,6 +376,7 @@ import { useGamepad } from '@/composables/gamepad'
 import { kUserContext } from '@/composables/user'
 import { kInstance } from '@/composables/instance'
 import { kInstances } from '@/composables/instances'
+import { useHasMinecraftLicense } from '@/composables/minecraftLicense'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kInstanceLaunch } from '@/composables/instanceLaunch'
 import { useNotifier } from '@/composables/notifier'
@@ -531,6 +532,10 @@ const forceKillComboLabel = computed(() => {
 const { userProfile, gameProfile } = injection(kUserContext)
 const { instance: currentInstance, select } = injection(kInstance)
 const { instances } = injection(kInstances)
+const { hasMinecraftLicense } = useHasMinecraftLicense()
+const selectableInstances = computed(() =>
+  instances.value.filter((instance) => instance.edition !== 'bedrock' || hasMinecraftLicense.value),
+)
 const { isRunning, isLaunching } = injection(kInstanceLaunchCoordinator)
 const { abort: abortJavaLaunch } = injection(kInstanceLaunch)
 const { getGameProcesses, kill: killProcess } = useService(LaunchServiceKey)
@@ -551,46 +556,22 @@ const primaryRunningInstance = computed(() => {
   return instances.value.find((i) => isRunning(i.path))
 })
 
-const runningSessionStart = ref<number | null>(null)
-const runningSessionSeconds = ref(0)
-let sessionTimer: ReturnType<typeof setInterval> | null = null
-
-function stopSessionTimer() {
-  if (sessionTimer) {
-    clearInterval(sessionTimer)
-    sessionTimer = null
-  }
-}
-
+const sessionNow = ref(Date.now())
 watch(
   () => primaryRunningInstance.value?.path,
-  (runningPath) => {
-    if (runningPath) {
-      if (!runningSessionStart.value) {
-        runningSessionStart.value = Date.now()
-        runningSessionSeconds.value = 0
-      }
-      if (!sessionTimer) {
-        sessionTimer = setInterval(() => {
-          if (runningSessionStart.value) {
-            runningSessionSeconds.value = Math.floor(
-              (Date.now() - runningSessionStart.value) / 1000,
-            )
-          }
-        }, 1000)
-      }
-    } else {
-      stopSessionTimer()
-      runningSessionStart.value = null
-      runningSessionSeconds.value = 0
-    }
+  (path, _, onCleanup) => {
+    if (!path) return
+    sessionNow.value = Date.now()
+    const timer = setInterval(() => { sessionNow.value = Date.now() }, 1000)
+    onCleanup(() => clearInterval(timer))
   },
   { immediate: true },
 )
 
 const runningSessionLabel = computed(() => {
-  if (!runningSessionStart.value) return ''
-  const total = runningSessionSeconds.value
+  const start = primaryRunningInstance.value?.lastPlayedDate
+  if (!start || start < 0) return ''
+  const total = Math.max(0, Math.floor((sessionNow.value - start) / 1000))
   const hrs = Math.floor(total / 3600)
   const mins = Math.floor((total % 3600) / 60)
   const secs = total % 60
@@ -711,6 +692,7 @@ const tabs = computed(() => {
 })
 
 const currentTab = ref<BigPictureTab>('library')
+const multiplayerView = ref<{ onInnerTab(direction: 'prev' | 'next'): void } | null>(null)
 
 watch(isBedrock, (bedrock) => {
   if (bedrock && currentTab.value === 'multiplayer') {
@@ -906,8 +888,7 @@ function onQuickAction(id: BigPictureQuickActionId) {
       playSound('confirm')
       break
     case 'random-instance': {
-      const pool = instances.value.filter((i) => i.path !== currentInstance.value?.path)
-      const list = pool.length > 0 ? pool : instances.value
+      const list = selectableInstances.value.filter((i) => i.path !== currentInstance.value?.path)
       if (list.length > 0) {
         const picked = list[Math.floor(Math.random() * list.length)]
         switchToInstance(picked.path)
@@ -1005,6 +986,11 @@ onMounted(() => {
     onKeyboard: () => {
       void triggerVirtualKeyboard()
     },
+    onInnerTab: (direction) => {
+      if (currentTab.value === 'multiplayer' && !hasActiveOverlay()) {
+        multiplayerView.value?.onInnerTab(direction)
+      }
+    },
     onTab: (direction) => {
       if (direction === 'next') nextTab()
       else prevTab()
@@ -1014,7 +1000,6 @@ onMounted(() => {
 
 onUnmounted(() => {
   unmounted = true
-  stopSessionTimer()
   if (timeInterval) clearInterval(timeInterval)
   disposeBattery?.()
   disposeBattery = null
