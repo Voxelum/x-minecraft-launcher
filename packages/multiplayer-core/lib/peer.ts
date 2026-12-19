@@ -6,8 +6,13 @@ import type {
   SelectedCandidateInfo,
   TransferDescription,
 } from '@xmcl/runtime-api'
-import type { LocalNetwork, LocalServer, LocalSocket } from './localNetwork'
-import type { SharedFiles } from './localNetwork'
+import {
+  classifySocketError,
+  type LocalNetwork,
+  type LocalServer,
+  type LocalSocket,
+  type SharedFiles,
+} from './localNetwork'
 import { FileTransferChannel, type TransferSource, type TransferWritable } from './fileTransfer'
 import type { MultiplayerLogger } from './logger'
 import { summarizeError } from './logger'
@@ -71,7 +76,6 @@ export class TogetherPeer {
   private iceTimer: ReturnType<typeof setTimeout> | undefined
   private heartbeatTimer: ReturnType<typeof setInterval> | undefined
   private remoteQueue = Promise.resolve()
-  private nextMinecraftBridgeId = 0
   private closed = false
 
   constructor(readonly options: TogetherPeerOptions) {
@@ -331,7 +335,7 @@ export class TogetherPeer {
     this.connection.addEventListener('datachannel', ({ channel }) => {
       if (channel.protocol === 'metadata') this.bindMetadata(channel)
       else if (channel.protocol === 'files') this.bindFiles(channel)
-      else if (channel.protocol === 'minecraft') this.connectMinecraft(channel)
+      else if (channel.protocol === 'minecraft') void this.connectMinecraft(channel)
     })
   }
 
@@ -563,111 +567,83 @@ export class TogetherPeer {
     server.onConnection((socket) => {
       const telemetryAttemptId = crypto.randomUUID()
       this.reportMinecraftBridge(telemetryAttemptId, 'started')
-      const bridgeId = this.minecraftBridgeId(originalPort)
+      const context = this.bridgeContext('proxy', telemetryAttemptId)
       this.options.logger.emit({
         level: 'info',
         event: 'together.minecraft.proxy_connection',
-        data: {
-          bridgeId,
-          session: this.id,
-          remoteId: this.remoteId,
-          originalPort,
-          localPort: server.port,
-          socketId: socket.id,
-        },
+        data: bridgeLogData(context),
       })
       const channel = this.connection.createDataChannel(String(originalPort), {
         ordered: true,
         protocol: 'minecraft',
       })
-      bridge(
-        channel,
-        socket,
-        this.bridgeContext(bridgeId, originalPort, 'proxy', telemetryAttemptId),
-      )
+      bridge(channel, socket, context)
     })
     this.options.onLan(this, { port: server.port, motd })
   }
 
-  private connectMinecraft(channel: RTCDataChannel) {
+  private async connectMinecraft(channel: RTCDataChannel) {
     const port = Number.parseInt(channel.label, 10)
     if (!validPort(port)) {
       channel.close()
       return
     }
-    const bridgeId = this.minecraftBridgeId(port)
     const telemetryAttemptId = crypto.randomUUID()
-    const context = this.bridgeContext(bridgeId, port, 'host', telemetryAttemptId)
+    const context = this.bridgeContext('host', telemetryAttemptId)
     const pending = bufferChannelWhileConnecting(channel, context)
     this.reportMinecraftBridge(telemetryAttemptId, 'started')
     this.options.logger.emit({
       level: 'info',
       event: 'together.minecraft.local_connecting',
-      data: {
-        bridgeId,
-        session: this.id,
-        remoteId: this.remoteId,
-        port,
-        channelState: channel.readyState,
-      },
+      data: bridgeLogData(context, { channelState: channel.readyState }),
     })
-    void this.options.localNetwork
-      .connect(port)
-      .then((socket) => {
-        if (channel.readyState === 'closed') {
-          socket.close()
-          this.reportMinecraftBridge(
-            telemetryAttemptId,
-            'failed',
-            'data_channel_failed',
-          )
-          return
-        }
-        this.options.logger.emit({
-          level: 'info',
-          event: 'together.minecraft.local_connected',
-          data: {
-            bridgeId,
-            session: this.id,
-            remoteId: this.remoteId,
-            port,
-            socketId: socket.id,
-            channelState: channel.readyState,
-            pendingBytes: pending.bytes,
-          },
-        })
-        bridge(channel, socket, context, pending.take())
+
+    let socket: LocalSocket
+    try {
+      socket = await this.options.localNetwork.connect(port)
+    } catch (error) {
+      if (!this.pendingMinecraftBridges.has(telemetryAttemptId)) return
+      this.reportMinecraftBridge(telemetryAttemptId, 'failed', 'bridge_connect_failed')
+      this.options.logger.emit({
+        level: 'warn',
+        event: 'together.minecraft.connect_failed',
+        data: bridgeLogData(context, { socketReason: classifySocketError(error) }),
       })
-      .catch((error) => {
-        this.reportMinecraftBridge(
-          telemetryAttemptId,
-          'failed',
-          'bridge_connect_failed',
-        )
-        this.options.logger.emit({
-          level: 'warn',
-          event: 'together.minecraft.connect_failed',
-          data: { bridgeId, session: this.id, remoteId: this.remoteId, port, ...summarizeError(error) },
-        })
-        channel.close()
+      channel.close()
+      return
+    }
+
+    // Peer shutdown or pending buffer overflow can finish the attempt while dialing.
+    if (
+      !this.pendingMinecraftBridges.has(telemetryAttemptId) ||
+      channel.readyState === 'closing' ||
+      channel.readyState === 'closed'
+    ) {
+      socket.close()
+      this.reportMinecraftBridge(telemetryAttemptId, 'failed', 'data_channel_failed')
+      return
+    }
+    this.options.logger.emit({
+      level: 'info',
+      event: 'together.minecraft.local_connected',
+      data: bridgeLogData(context, { channelState: channel.readyState, pendingBytes: pending.bytes }),
+    })
+    try {
+      bridge(channel, socket, context, pending.take())
+    } catch {
+      this.reportMinecraftBridge(telemetryAttemptId, 'failed', 'data_channel_failed')
+      socket.close()
+      channel.close()
+      this.options.logger.emit({
+        level: 'warn',
+        event: 'together.minecraft.setup_failed',
+        data: bridgeLogData(context),
       })
+    }
   }
 
-  private minecraftBridgeId(port: number) {
-    return `${this.id}:${port}:${++this.nextMinecraftBridgeId}`
-  }
-
-  private bridgeContext(
-    bridgeId: string,
-    port: number,
-    side: 'proxy' | 'host',
-    telemetryAttemptId: string,
-  ) {
+  private bridgeContext(side: 'proxy' | 'host', telemetryAttemptId: string) {
     return {
-      bridgeId,
-      session: this.id,
-      remoteId: this.remoteId,
-      port,
       side,
       logger: this.options.logger,
       onTelemetry: (attemptId, outcome, failureCode) => {
@@ -765,10 +741,6 @@ function isUserInfo(value: unknown): value is ConnectionUserInfo {
 }
 
 interface MinecraftBridgeContext {
-  bridgeId: string
-  session: string
-  remoteId: string
-  port: number
   side: 'proxy' | 'host'
   logger: MultiplayerLogger
   onTelemetry?: TogetherPeerOptions['onMinecraftBridge']
@@ -845,11 +817,10 @@ function bridge(
       event: 'together.minecraft.bridge_closed',
       data: bridgeLogData(context, {
         reason,
-        socketId: socket.id,
         channelState: channel.readyState,
         socketToChannelBytes,
         channelToSocketBytes,
-        ...(error ? summarizeError(error) : {}),
+        ...(reason === 'socket_error' ? { socketReason: classifySocketError(error) } : {}),
       }),
     })
   }
@@ -857,7 +828,6 @@ function bridge(
     level: 'info',
     event: 'together.minecraft.bridge_started',
     data: bridgeLogData(context, {
-      socketId: socket.id,
       channelState: channel.readyState,
       initialChannelBytes: initialChannelData.reduce((total, data) => total + data.byteLength, 0),
     }),
@@ -903,7 +873,7 @@ function bridge(
     context.logger.emit({
       level: 'info',
       event: 'together.minecraft.channel_open',
-      data: bridgeLogData(context, { socketId: socket.id, pendingBytes }),
+      data: bridgeLogData(context, { pendingBytes }),
     })
     for (const data of pending) channel.send(data)
     pending = []
@@ -922,7 +892,6 @@ function bridge(
           data: bridgeLogData(context, {
             direction: 'channel_to_socket',
             bytes: buffer.byteLength,
-            preview: hexPreview(buffer),
           }),
         })
       }
@@ -943,19 +912,10 @@ function channelData(data: unknown) {
   return undefined
 }
 
-function bridgeLogData(context: MinecraftBridgeContext, data: Record<string, unknown>) {
+function bridgeLogData(context: MinecraftBridgeContext, data?: Record<string, unknown>) {
   return {
-    bridgeId: context.bridgeId,
-    session: context.session,
-    remoteId: context.remoteId,
-    port: context.port,
+    bridgeId: context.telemetryAttemptId,
     side: context.side,
     ...data,
   }
-}
-
-function hexPreview(data: ArrayBuffer) {
-  return Array.from(new Uint8Array(data, 0, Math.min(data.byteLength, 32)))
-    .map((value) => value.toString(16).padStart(2, '0'))
-    .join('')
 }

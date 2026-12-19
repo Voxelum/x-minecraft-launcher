@@ -200,8 +200,10 @@ describe('Together peer negotiation', () => {
     peer.close()
   })
 
-  it('terminates a pending Minecraft bridge when the peer closes', () => {
+  function startHostBridge() {
     vi.stubGlobal('RTCPeerConnection', FakePeerConnection)
+    const pending = Promise.withResolvers<LocalSocket>()
+    const events: MultiplayerLogEvent[] = []
     const onMinecraftBridge = vi.fn()
     const peer = new TogetherPeer({
       id: 'session',
@@ -211,7 +213,7 @@ describe('Together peer negotiation', () => {
       iceServers: [],
       localNetwork: {
         listen: vi.fn(),
-        connect: vi.fn(() => new Promise<LocalSocket>(() => {})),
+        connect: vi.fn(() => pending.promise),
         discoverLan: vi.fn(),
         broadcastLan: vi.fn(),
       },
@@ -225,15 +227,89 @@ describe('Together peer negotiation', () => {
       onPing: vi.fn(),
       onClosed: vi.fn(),
       onMinecraftBridge,
-      logger: { emit: vi.fn() },
+      logger: { emit: (event) => events.push(event) },
     })
     const channel = new FakeDataChannel('25565', 'minecraft')
-    Object.defineProperty(channel, 'readyState', { value: 'connecting', configurable: true })
+    FakePeerConnection.instance.emit('datachannel', { channel })
+    return { pending, events, peer, channel, onMinecraftBridge }
+  }
 
-    FakePeerConnection.instance.emit('datachannel', {
-      channel: channel as unknown as RTCDataChannel,
-    })
+  it.each([
+    ['ECONNREFUSED', 'refused'],
+    ['ETIMEDOUT', 'timeout'],
+    ['ECONNRESET', 'reset'],
+    ['EACCES', 'permission_denied'],
+    ['EHOSTUNREACH', 'unreachable'],
+    ['EMFILE', 'resource_limit'],
+    ['private-code', 'unknown'],
+  ])('classifies %s locally without changing bridge telemetry', async (code, socketReason) => {
+    const { pending, events, peer, channel, onMinecraftBridge } = startHostBridge()
+    const error = Object.assign(new Error('private-message'), { code, address: 'private', port: 25565 })
+    pending.reject(error)
+    await vi.waitFor(() => expect(channel.close).toHaveBeenCalledOnce())
     peer.close()
+
+    const bridgeId = onMinecraftBridge.mock.calls[0][0]
+    expect(onMinecraftBridge.mock.calls).toEqual([
+      [bridgeId, 'started', undefined],
+      [bridgeId, 'failed', 'bridge_connect_failed'],
+    ])
+    expect(events).toEqual([
+      {
+        level: 'info',
+        event: 'together.minecraft.local_connecting',
+        data: { bridgeId, side: 'host', channelState: 'open' },
+      },
+      {
+        level: 'warn',
+        event: 'together.minecraft.connect_failed',
+        data: { bridgeId, side: 'host', socketReason },
+      },
+    ])
+  })
+
+  it('closes the socket on bridge setup failure without reporting a connect failure', async () => {
+    const { pending, events, peer, channel, onMinecraftBridge } = startHostBridge()
+    const close = vi.fn()
+    pending.resolve({
+      close,
+      onData() { throw new Error('private-message') },
+    } as unknown as LocalSocket)
+    await vi.waitFor(() => expect(channel.close).toHaveBeenCalledOnce())
+    expect(close).toHaveBeenCalledOnce()
+    peer.close()
+    expect(onMinecraftBridge.mock.calls).toEqual([
+      [expect.any(String), 'started', undefined],
+      [onMinecraftBridge.mock.calls[0][0], 'failed', 'data_channel_failed'],
+    ])
+    expect(events.at(-1)?.event).toBe('together.minecraft.setup_failed')
+    expect(JSON.stringify(events)).not.toContain('private-message')
+  })
+
+  it('does not hand a late socket to a closing channel', async () => {
+    const { pending, events, peer, channel, onMinecraftBridge } = startHostBridge()
+    Object.defineProperty(channel, 'readyState', { value: 'closing' })
+    const close = vi.fn()
+    pending.resolve({ close } as unknown as LocalSocket)
+    await vi.waitFor(() => expect(close).toHaveBeenCalledOnce())
+    peer.close()
+    expect(onMinecraftBridge).toHaveBeenLastCalledWith(expect.any(String), 'failed', 'data_channel_failed')
+    expect(events.map(({ event }) => event)).toEqual(['together.minecraft.local_connecting'])
+  })
+
+  it.each(['resolve', 'reject'])('terminates a pending bridge before late %s', async (result) => {
+    const { peer, pending, channel, onMinecraftBridge, events } = startHostBridge()
+    Object.defineProperty(channel, 'readyState', { value: 'connecting' })
+    peer.close()
+    if (result === 'resolve') {
+      const close = vi.fn()
+      pending.resolve({ close } as unknown as LocalSocket)
+      await vi.waitFor(() => expect(close).toHaveBeenCalledOnce())
+    } else {
+      pending.reject(new Error('late failure'))
+      await pending.promise.catch(() => {})
+    }
+    expect(events.map(({ event }) => event)).toEqual(['together.minecraft.local_connecting'])
 
     expect(onMinecraftBridge).toHaveBeenCalledTimes(2)
     expect(onMinecraftBridge.mock.calls[0]).toEqual([
@@ -667,11 +743,26 @@ describe('Together peer negotiation', () => {
     resolveConnection(localSocket)
     await vi.waitFor(() => expect(localSocket.write).toHaveBeenCalledWith(handshake))
 
+    const bridgeId = events[0].data?.bridgeId
+    expect(bridgeId).toEqual(expect.any(String))
     expect(events).toContainEqual({
       level: 'info',
       event: 'together.minecraft.local_connected',
-      data: expect.objectContaining({ bridgeId: 'session:5134:1', pendingBytes: 4 }),
+      data: { bridgeId, side: 'host', channelState: 'open', pendingBytes: 4 },
     })
+    expect(events).toContainEqual({
+      level: 'info',
+      event: 'together.minecraft.bridge_first_data',
+      data: { bridgeId, side: 'host', direction: 'channel_to_socket', bytes: 4 },
+    })
+    const [onError] = vi.mocked(localSocket.onError).mock.calls[0]
+    onError(Object.assign(new Error('private-message'), { code: 'ECONNRESET' }))
+    expect(events.at(-1)).toMatchObject({
+      event: 'together.minecraft.bridge_closed',
+      data: { bridgeId, reason: 'socket_error', socketReason: 'reset' },
+    })
+    expect(JSON.stringify(events)).not.toContain('private-message')
+    peer.close()
   })
 
   it('keeps the room peer ID when metadata reports the device peer ID', () => {
