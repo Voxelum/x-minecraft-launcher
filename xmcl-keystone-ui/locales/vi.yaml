@@ -3,18 +3,13 @@ AppAddInstanceDialog:
   createTitle: Tạo game
   serverTitle: Nhập địa chỉ máy chủ của bạn
 AppShareInstanceDialog:
-  editScopeDescription: Chọn các tệp mà người chơi khác có thể tải sau khi phát
-    hiện trò chơi đang chạy này trên mạng LAN.
+  editScopeDescription: Chọn các tệp mà người chơi khác có thể tải sau khi phát hiện trò chơi đang chạy này trên mạng LAN.
   editScopeTitle: Chỉnh sửa phạm vi chia sẻ
   instanceToShare: Trò chơi đang chạy
-  alterDownloadDescription: Nếu bạn không muốn làm xáo trộn phiên bản hiện tại.
-    Bạn cũng có thể tạo một phiên bản mới từ cấu hình của bạn bè. Nhấp vào nút
-    bên dưới để tạo phiên bản.
+  alterDownloadDescription: Nếu bạn không muốn làm xáo trộn phiên bản hiện tại. Bạn cũng có thể tạo một phiên bản mới từ cấu hình của bạn bè. Nhấp vào nút bên dưới để tạo phiên bản.
   baseInfo: Thiết lập cơ bản
-  description: Sau khi bạn chia sẻ hồ sơ, các thiết bị khác có thể tải các tệp này
-    xuống thông qua PC của bạn.
-  downloadDescription: Vui lòng xác minh các tệp mà bạn bè đã cung cấp cho bạn.
-    Chọn tệp bạn muốn tải xuống. Tệp sẽ được đặt vào phiên bản hiện tại {name}.
+  description: Sau khi bạn chia sẻ hồ sơ, các thiết bị khác có thể tải các tệp này xuống thông qua PC của bạn.
+  downloadDescription: Vui lòng xác minh các tệp mà bạn bè đã cung cấp cho bạn. Chọn tệp bạn muốn tải xuống. Tệp sẽ được đặt vào phiên bản hiện tại {name}.
   downloadNotifyTitle: Tải xuống phiên bản từ {user}
   downloadTitle: Tải xuống các tệp từ các máy khác
   filesToDownload: Chọn tệp cần tải xuống
@@ -27,14 +22,12 @@ HomeJavaIssueDialog:
   incompatibleJava: Java không tương thích
   incompatibleJavaHint: Phiên bản Java hiện tại có thể không tương thích với Minecraft đã chọn!
   missingJava: Thiếu Java
-  missingJavaHint: 'Trình khởi chạy không thể phát hiện bất kỳ phiên bản Java nào
-    trên máy tính của bạn. Bạn có thể:'
+  missingJavaHint: 'Trình khởi chạy không thể phát hiện bất kỳ phiên bản Java nào trên máy tính của bạn. Bạn có thể:'
   optionSwitch:
     name: Chuyển sang {version}
 HomeLaunchMultiInstanceDialog:
   confirm: Có, Khởi chạy
-  description: Bạn đang khởi chạy nhiều phiên bản Minecraft cùng lúc. Bạn có chắc
-    chắn không?
+  description: Bạn đang khởi chạy nhiều phiên bản Minecraft cùng lúc. Bạn có chắc chắn không?
   title: Nhiều phiên bản
 SettingMigrationDialog:
   selectRootDirectory: Chọn thư mục gốc
@@ -44,66 +37,47 @@ agent:
   bubbleQuickReplySend: "Gửi trả lời"
   bubbleReply: "Mở trò chuyện"
   createSkinTitle: "Thiết kế skin bằng AI"
-  createSkinDesc: "Mô tả phong cách bạn muốn hoặc chỉnh sửa skin hiện tại — hỗ trợ
-    Classic (4px), Slim (3px) và lớp 3D."
+  createSkinDesc: "Mô tả phong cách bạn muốn hoặc chỉnh sửa skin hiện tại — hỗ trợ Classic (4px), Slim (3px) và lớp 3D."
   createSkinCta: "Thiết kế bằng AI"
-  createSkinPrompt: "Hãy giúp tôi thiết kế một skin Minecraft tùy chỉnh. Hỏi tôi
-    về chủ đề, dáng tay (Classic hay Slim), màu sắc và trang phục."
+  createSkinPrompt: "Hãy giúp tôi thiết kế một skin Minecraft tùy chỉnh. Hỏi tôi về chủ đề, dáng tay (Classic hay Slim), màu sắc và trang phục."
   createSkinChipNew: "Skin mới"
   createSkinChipRemix: "Sửa skin của tôi"
-  createSkinRemixPrompt: "Tải skin Minecraft hiện tại của tôi để chúng ta cùng
-    thêm trang phục hoặc phụ kiện trên một lớp riêng."
+  createSkinRemixPrompt: "Tải skin Minecraft hiện tại của tôi để chúng ta cùng thêm trang phục hoặc phụ kiện trên một lớp riêng."
   createBlueprintTitle: "Tạo bản vẽ bằng AI"
-  createBlueprintDesc: "Mô tả ngôi nhà, tòa tháp hay khung cảnh và AI sẽ tạo bản
-    vẽ voxel 3D để xem trước và xuất tệp."
+  createBlueprintDesc: "Mô tả ngôi nhà, tòa tháp hay khung cảnh và AI sẽ tạo bản vẽ voxel 3D để xem trước và xuất tệp."
   createBlueprintCta: "Tạo bằng AI"
-  createBlueprintPrompt: "Hãy giúp tôi xây một bản vẽ công trình voxel Minecraft.
-    Hỏi tôi loại công trình, phong cách và kích thước mong muốn."
+  createBlueprintPrompt: "Hãy giúp tôi xây một bản vẽ công trình voxel Minecraft. Hỏi tôi loại công trình, phong cách và kích thước mong muốn."
   createBlueprintChipHouse: "Nhà gỗ ấm cúng"
-  createBlueprintHousePrompt: "Xây bản vẽ một ngôi nhà gỗ đá thời trung cổ ấm cúng
-    có mái dốc, hiên đèn lồng và nội thất."
+  createBlueprintHousePrompt: "Xây bản vẽ một ngôi nhà gỗ đá thời trung cổ ấm cúng có mái dốc, hiên đèn lồng và nội thất."
   createBlueprintChipTower: "Tháp canh đá"
-  createBlueprintTowerPrompt: "Xây bản vẽ một tháp canh đá trung cổ có cầu thang
-    xoắn ốc, tường chắn và đèn lồng phát sáng."
+  createBlueprintTowerPrompt: "Xây bản vẽ một tháp canh đá trung cổ có cầu thang xoắn ốc, tường chắn và đèn lồng phát sáng."
   createResourcePackTitle: "Tạo mô hình & kết cấu bằng AI"
-  createResourcePackDesc: "Thiết kế khối/vật phẩm 3D hoặc vẽ lại kết cấu và xuất
-    thẳng thành gói tài nguyên đã bật."
+  createResourcePackDesc: "Thiết kế khối/vật phẩm 3D hoặc vẽ lại kết cấu và xuất thẳng thành gói tài nguyên đã bật."
   createResourcePackCta: "Tạo bằng AI"
-  createResourcePackPrompt: "Hãy giúp tôi tạo gói tài nguyên Minecraft gồm mô hình
-    3D hoặc kết cấu pixel. Hỏi tôi muốn thiết kế vật phẩm hay khối nào."
+  createResourcePackPrompt: "Hãy giúp tôi tạo gói tài nguyên Minecraft gồm mô hình 3D hoặc kết cấu pixel. Hỏi tôi muốn thiết kế vật phẩm hay khối nào."
   createResourcePackChipModel: "Vật phẩm 3D"
-  createResourcePackModelPrompt: "Giúp tôi thiết kế một mô hình vật phẩm hoặc khối
-    3D Minecraft và xuất thành gói tài nguyên cho phiên bản này."
+  createResourcePackModelPrompt: "Giúp tôi thiết kế một mô hình vật phẩm hoặc khối 3D Minecraft và xuất thành gói tài nguyên cho phiên bản này."
   createResourcePackChipRetexture: "Vẽ lại vanilla"
-  createResourcePackRetexturePrompt: "Giúp tôi xem và vẽ lại kết cấu của một khối
-    hoặc vật phẩm Minecraft gốc thành gói tài nguyên mới."
+  createResourcePackRetexturePrompt: "Giúp tôi xem và vẽ lại kết cấu của một khối hoặc vật phẩm Minecraft gốc thành gói tài nguyên mới."
   createDatapackTitle: "Tạo gói dữ liệu & công trình bằng AI"
-  createDatapackDesc: "Tạo vật phẩm tùy chỉnh, khối tương tác hoặc công trình tự
-    sinh trong thế giới và kích hoạt vào bản lưu."
+  createDatapackDesc: "Tạo vật phẩm tùy chỉnh, khối tương tác hoặc công trình tự sinh trong thế giới và kích hoạt vào bản lưu."
   createDatapackCta: "Tạo bằng AI"
-  createDatapackPrompt: "Hãy giúp tôi tạo gói dữ liệu hoặc công trình cho thế giới
-    Minecraft của tôi. Hỏi tôi muốn tính năng hay công trình gì."
+  createDatapackPrompt: "Hãy giúp tôi tạo gói dữ liệu hoặc công trình cho thế giới Minecraft của tôi. Hỏi tôi muốn tính năng hay công trình gì."
   createDatapackChipItem: "Vật phẩm & công thức"
-  createDatapackItemPrompt: "Giúp tôi tạo gói dữ liệu có vật phẩm mô hình 3D và
-    công thức chế tạo cho thế giới của tôi."
+  createDatapackItemPrompt: "Giúp tôi tạo gói dữ liệu có vật phẩm mô hình 3D và công thức chế tạo cho thế giới của tôi."
   createDatapackChipStructure: "Công trình tự sinh"
-  createDatapackStructurePrompt: "Giúp tôi xây bản vẽ công trình và đóng gói thành
-    gói dữ liệu tự sinh trong thế giới của tôi."
+  createDatapackStructurePrompt: "Giúp tôi xây bản vẽ công trình và đóng gói thành gói dữ liệu tự sinh trong thế giới của tôi."
   preview3dBlock: "Khối"
   preview3dGui: "GUI"
   preview3dThirdPerson: "Góc nhìn 3"
   preview3dFirstPerson: "Góc nhìn 1"
-  accessRequiredHint: Đăng ký XMCL để sử dụng Trợ lý tích hợp hoặc cấu hình nhà
-    cung cấp AI của riêng bạn trong phần cài đặt.
+  accessRequiredHint: Đăng ký XMCL để sử dụng Trợ lý tích hợp hoặc cấu hình nhà cung cấp AI của riêng bạn trong phần cài đặt.
   subscribeXmcl: Đăng ký XMCL
   callingTool: đang gọi {name}…
   disabledPlaceholder: Trợ lý đã bị vô hiệu hóa
-  emptyHint: Yêu cầu trợ lý kiểm tra phiên bản của bạn, bật/tắt mod, đọc nhật ký
-    hoạt động hoặc chẩn đoán sự cố crash.
+  emptyHint: Yêu cầu trợ lý kiểm tra phiên bản của bạn, bật/tắt mod, đọc nhật ký hoạt động hoặc chẩn đoán sự cố crash.
   inputPlaceholder: Hỏi trợ lý… (Nhấn Enter để gửi, Shift+Enter để xuống dòng)
-  notConfiguredHint: Đặt khóa API, mô hình và endpoint tương thích OpenAI trong
-    Cài đặt → Chung → Trợ lý AI. Ví dụ, dùng OpenAI hoặc gateway tương thích với
-    Claude.
+  notConfiguredHint: Đặt khóa API, mô hình và endpoint tương thích OpenAI trong Cài đặt → Chung → Trợ lý AI. Ví dụ, dùng OpenAI hoặc gateway tương thích với Claude.
   notConfiguredTitle: Trợ lý chưa được cấu hình
   openSettings: Mở cài đặt
   reset: Đặt lại cuộc hội thoại
@@ -113,8 +87,7 @@ agent:
   statusWorking: Đang xử lý…
   suggestion1: Nâng cấp phiên bản Minecraft của hồ sơ này và cập nhật các mod tương thích
   suggestion2: Các mod của tôi đang bị crash — hãy tìm nguyên nhân và chỉ tôi cách khắc phục
-  suggestion3: 'Tạo một modpack: tìm các mod có tính năng tôi muốn và cài đặt
-    chúng vào phiên bản này'
+  suggestion3: 'Tạo một modpack: tìm các mod có tính năng tôi muốn và cài đặt chúng vào phiên bản này'
   thinking: đang suy nghĩ…
   title: Trợ lý XMCL
   toggleHint: để bật/tắt
@@ -136,8 +109,7 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Báo cáo tương thích mod
   passiveModDiagnosisError: Chẩn đoán tương thích thất bại
-  passiveModDiagnosisSummary: Đã kiểm tra {checked} mod · {incompatibilities}
-    không tương thích · {duplicates} trùng lặp
+  passiveModDiagnosisSummary: Đã kiểm tra {checked} mod · {incompatibilities} không tương thích · {duplicates} trùng lặp
   passiveModDuplicate: '{mod} bị trùng lặp: {files}'
   passiveModInstalled: đã cài đặt {version}
   toolArguments: Đối số
@@ -156,40 +128,32 @@ agent:
     resourcepack: gói tài nguyên
     shader: gói shader
   marketResultCount: '{count} kết quả'
-  aiBalanceInsufficient: "Số dư XMCL Together của bạn không đủ để tiếp tục chẩn
-    đoán AI bổ sung. Vui lòng nạp thêm tại Chơi mạng → Thanh toán."
+  aiBalanceInsufficient: "Số dư XMCL Together của bạn không đủ để tiếp tục chẩn đoán AI bổ sung. Vui lòng nạp thêm tại Chơi mạng → Thanh toán."
 ago:
   day: '{duration} ngày trước | {duration} ngày trước'
   hour: '{duration} giờ trước | {duration} giờ trước'
   minute: '{duration} phút trước | {duration} phút trước'
   second: '{duration} giây trước | {duration} giây trước'
 askAICrash:
-  agentNotConfigured: Thêm nhà cung cấp AI và khóa API trong Cài đặt để trợ lý
-    tích hợp của trình khởi chạy chẩn đoán và khắc phục sự cố này cho bạn.
+  agentNotConfigured: Thêm nhà cung cấp AI và khóa API trong Cài đặt để trợ lý tích hợp của trình khởi chạy chẩn đoán và khắc phục sự cố này cho bạn.
   askAgent: Chẩn đoán bằng trợ lý AI tích hợp
   copyPrompt: Sao chép gợi ý để hỏi AI
-  description: Để AI giúp bạn hiểu lỗi crash game! Làm theo hướng dẫn dưới đây để
-    hỏi AI về lỗi crash game này!
+  description: Để AI giúp bạn hiểu lỗi crash game! Làm theo hướng dẫn dưới đây để hỏi AI về lỗi crash game này!
   orExternal: hoặc sử dụng AI bên ngoài
   selectPlatform: Mở một nền tảng AI và dán gợi ý bạn vừa sao chép.
   setupAgent: Thiết lập trợ lý AI
 authProfileAddedNotification: Đã thêm hồ sơ xác thực {name}
 bedrock:
-  description: Minecraft Bedrock Edition được cài đặt và khởi chạy thông qua
-    Microsoft Store. Bạn cần có bản quyền Bedrock trên tài khoản Microsoft của
-    mình.
+  description: Minecraft Bedrock Edition được cài đặt và khởi chạy thông qua Microsoft Store. Bạn cần có bản quyền Bedrock trên tài khoản Microsoft của mình.
   install: Tải từ Microsoft Store
   installFailed: Không thể mở Microsoft Store
   installed: 'Đã cài đặt: {version}'
   launchHint: Sử dụng nút Khởi chạy để bắt đầu Bedrock Edition.
   installBedrockVersion: Đang tải xuống Bedrock {version}
-  licenseRequired: Đăng nhập bằng tài khoản Microsoft có sở hữu Minecraft để cài
-    đặt và chơi Bedrock Edition.
+  licenseRequired: Đăng nhập bằng tài khoản Microsoft có sở hữu Minecraft để cài đặt và chơi Bedrock Edition.
   refresh: Làm mới
   versionsTitle: Quản lý phiên bản
-  versionsHint: Tải xuống nhiều phiên bản Bedrock từ máy chủ của Microsoft và
-    chuyển đổi giữa chúng. Chỉ có một phiên bản có thể đăng ký với Windows tại
-    một thời điểm, vì vậy việc chơi một phiên bản sẽ đăng ký lại phiên bản đó.
+  versionsHint: Tải xuống nhiều phiên bản Bedrock từ máy chủ của Microsoft và chuyển đổi giữa chúng. Chỉ có một phiên bản có thể đăng ký với Windows tại một thời điểm, vì vậy việc chơi một phiên bản sẽ đăng ký lại phiên bản đó.
   versionsError: Không tải được danh sách phiên bản. Kiểm tra mạng của bạn và thử lại.
   channel: Kênh
   channelRelease: Chính thức
@@ -199,8 +163,7 @@ bedrock:
   play: Chơi
   download: Tải xuống
   installedTag: Đã cài đặt
-  developerModeRequired: Đăng ký phiên bản đã tải xuống yêu cầu Chế độ nhà phát
-    triển của Windows. Kích hoạt chế độ này yêu cầu quyền quản trị viên.
+  developerModeRequired: Đăng ký phiên bản đã tải xuống yêu cầu Chế độ nhà phát triển của Windows. Kích hoạt chế độ này yêu cầu quyền quản trị viên.
   enableDeveloperMode: Bật Chế độ nhà phát triển
   enableDeveloperModeFailed: Không thể bật Chế độ nhà phát triển
   downloadFailed: Không tải được Bedrock {version}
@@ -208,8 +171,7 @@ bedrock:
   removeFailed: Không thể xóa Bedrock {version}
 backup:
   title: Sao lưu & Khôi phục
-  description: Sao lưu và khôi phục cài đặt, bộ sưu tập, giao diện và các phiên
-    bản trò chơi của bạn
+  description: Sao lưu và khôi phục cài đặt, bộ sưu tập, giao diện và các phiên bản trò chơi của bạn
   launcherData: Dữ liệu trình khởi chạy
   includeSettingsTitle: Cài đặt trình khởi chạy
   includeSettingsHint: Tùy chọn chung, ngôn ngữ, chế độ nhà phát triển và giao diện
@@ -230,8 +192,7 @@ backup:
   modsListOnly: Chỉ danh sách mod (nhẹ)
   modsNone: Không bao gồm mod
   noInstancesFound: Không tìm thấy phiên bản nào trong trình khởi chạy.
-  excludeLibrariesNotice: Các tệp thư viện cốt lõi, tài nguyên Minecraft và bộ nhớ
-    đệm tạm thời được tự động loại trừ để giữ tệp sao lưu nhỏ gọn.
+  excludeLibrariesNotice: Các tệp thư viện cốt lõi, tài nguyên Minecraft và bộ nhớ đệm tạm thời được tự động loại trừ để giữ tệp sao lưu nhỏ gọn.
   create: Tạo bản sao lưu
   createTitle: Tạo tệp sao lưu XMCL
   saveDialogTitle: Lưu tệp sao lưu XMCL
@@ -293,20 +254,16 @@ backup:
   conflictSkip: Bỏ qua các phiên bản đã tồn tại trên ổ đĩa
   restoreError: Không thể khôi phục bản sao lưu
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check
-    the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Tạo bản sao lưu
-  createBackupDescription: Lưu cài đặt, bộ sưu tập, giao diện tùy chỉnh và các
-    phiên bản vào một tệp lưu trữ di động duy nhất.
+  createBackupDescription: Lưu cài đặt, bộ sưu tập, giao diện tùy chỉnh và các phiên bản vào một tệp lưu trữ di động duy nhất.
   restoreBackupTitle: Khôi phục bản sao lưu
-  restoreBackupDescription: Khôi phục cài đặt, giao diện, bộ sưu tập hoặc phiên
-    bản từ tệp sao lưu đã lưu trước đó.
+  restoreBackupDescription: Khôi phục cài đặt, giao diện, bộ sưu tập hoặc phiên bản từ tệp sao lưu đã lưu trước đó.
   portableArchiveNoticeTitle: Sao lưu một tệp di động
-  portableArchiveNoticeDescription: Bản sao lưu được lưu dưới dạng tệp .xmclbackup
-    duy nhất, dễ dàng sao chép sang USB hoặc đồng bộ đám mây.
+  portableArchiveNoticeDescription: Bản sao lưu được lưu dưới dạng tệp .xmclbackup duy nhất, dễ dàng sao chép sang USB hoặc đồng bộ đám mây.
   autoBackupTitle: Tự động sao lưu dưới nền
   autoBackupDescription: Tự động sao lưu một hoặc nhiều phiên bản đã chọn trong nền theo lịch trình
   autoBackupStatusRunning: Đang sao lưu...
@@ -431,13 +388,11 @@ curseforgeCategory:
 dataMigration:
   apply: Bắt đầu di chuyển
   placeholder: Vui lòng nhấp vào đây để chọn thư mục
-  setRootCause: Nếu đóng trình khởi chạy trong quá trình di chuyển, bạn sẽ mất dữ
-    liệu (bản đồ, gói tài nguyên, mod)!
+  setRootCause: Nếu đóng trình khởi chạy trong quá trình di chuyển, bạn sẽ mất dữ liệu (bản đồ, gói tài nguyên, mod)!
   setRootDescription: Thao tác này sẽ thay đổi vị trí lưu trữ của trình khởi chạy.
   setRootTitle: Thay đổi vị trí lưu trữ
   unknownError: Lỗi không xác định! Vui lòng thử lại hoặc liên hệ với nhà phát triển!
-  waitReload: Đang di chuyển dữ liệu... Vui lòng không đóng trình khởi chạy, nếu
-    không bạn sẽ mất dữ liệu.
+  waitReload: Đang di chuyển dữ liệu... Vui lòng không đóng trình khởi chạy, nếu không bạn sẽ mất dữ liệu.
 delete:
   name: Xóa {name}
   'no': Không
@@ -455,15 +410,13 @@ diagnosis:
     name: Cài đặt bị lỗi trên {version}
   corruptedAssets:
     message: Trình khởi chạy sẽ cài đặt các tài nguyên cho bạn
-    name: 'Tài nguyên bị hỏng: {name} | Tài nguyên bị hỏng {name} | {count} tài
-      nguyên bị hỏng'
+    name: 'Tài nguyên bị hỏng: {name} | Tài nguyên bị hỏng {name} | {count} tài nguyên bị hỏng'
   corruptedAssetsIndex:
     message: Trình khởi chạy sẽ tải xuống tệp chỉ mục tài nguyên cho bạn
     name: Tệp chỉ mục tài nguyên của {version} bị hỏng.
   corruptedLibraries:
     message: Trình khởi chạy sẽ cài đặt các thư viện cho bạn
-    name: 'Thư viện bị hỏng: {name} | Thư viện bị hỏng: {name} | {count} thư viện bị
-      hỏng'
+    name: 'Thư viện bị hỏng: {name} | Thư viện bị hỏng: {name} | {count} thư viện bị hỏng'
   corruptedVersionJar:
     message: Nhấp để cài đặt phiên bản này
     name: Tệp jar phiên bản bị hỏng đối với Minecraft %{version}.
@@ -479,14 +432,12 @@ diagnosis:
     name: Không thể tìm thấy Java để chạy Minecraft!
   missingLibraries:
     message: Trình khởi chạy sẽ cài đặt các thư viện cho bạn
-    name: Thiếu thư viện {name} | Thiếu thư viện {name} | Thiếu {count} thư viện |
-      Thiếu {count} thư viện
+    name: Thiếu thư viện {name} | Thiếu thư viện {name} | Thiếu {count} thư viện | Thiếu {count} thư viện
   missingVersion:
     message: Nhấp để cài đặt phiên bản này
     name: Phiên bản {version} chưa được cài đặt!
   unresolvedFiles:
-    description: Không thể giải quyết {count} tệp trong quá trình cài đặt | Không
-      thể giải quyết {count} tệp trong quá trình cài đặt
+    description: Không thể giải quyết {count} tệp trong quá trình cài đặt | Không thể giải quyết {count} tệp trong quá trình cài đặt
     title: Các tệp chưa được giải quyết
   unzipFileNotFound:
     description: Không thể tìm thấy {file}
@@ -521,58 +472,40 @@ errors:
   bedrockNotInstalled: Minecraft Bedrock Edition chưa được cài đặt.
   bedrockLaunchFailed: Không thể khởi chạy Minecraft Bedrock Edition.
   bedrockInstallFailed: Không thể cài đặt Minecraft Bedrock Edition.
-  bedrockDownloadUrlUnavailable: Phiên bản Bedrock này không khả dụng cho tài
-    khoản Microsoft hiện tại. Phiên bản Beta và Preview yêu cầu tài khoản đã
-    đăng ký chương trình thử nghiệm Minecraft beta.
+  bedrockDownloadUrlUnavailable: Phiên bản Bedrock này không khả dụng cho tài khoản Microsoft hiện tại. Phiên bản Beta và Preview yêu cầu tài khoản đã đăng ký chương trình thử nghiệm Minecraft beta.
   bedrockDeveloperModeRequired: Yêu cầu Chế độ nhà phát triển Windows để đăng ký phiên bản Bedrock này.
   bedrockRegisterFailed: Không thể đăng ký phiên bản Bedrock này với Windows.
   bedrockVersionNotFound: Phiên bản Bedrock này chưa được cài đặt cục bộ.
-  BadForgeInstallerJarError: Không thể phân tích cú pháp tệp jar trình cài đặt
-    Forge. Có thể Forge đã đổi định dạng tệp cài đặt mới? Liên hệ với nhà phát
-    triển nếu sự cố vẫn tiếp diễn.
+  BadForgeInstallerJarError: Không thể phân tích cú pháp tệp jar trình cài đặt Forge. Có thể Forge đã đổi định dạng tệp cài đặt mới? Liên hệ với nhà phát triển nếu sự cố vẫn tiếp diễn.
   BadInstanceType: 'Không phải phiên bản hợp lệ: {type}'
   BodyTimeoutError: Lỗi hết thời gian nhận phản hồi HTTP (HTTP Body timeout)
   ChecksumNotMatchError: Mã tổng kiểm (Checksum) không khớp! Dự kiến {expect}. Thực tế {actual}.
   ConnectTimeoutError: Hết thời gian kết nối đến máy chủ.
-  CorruptedResourceMetadata: Đã phát hiện và xóa siêu dữ liệu bị hỏng của {count}
-    tài nguyên. Các tệp vẫn hoạt động, nhưng thông tin ghi nhận nguồn
-    Modrinth/CurseForge đã bị mất và sẽ được phát hiện lại tự động.
+  CorruptedResourceMetadata: Đã phát hiện và xóa siêu dữ liệu bị hỏng của {count} tài nguyên. Các tệp vẫn hoạt động, nhưng thông tin ghi nhận nguồn Modrinth/CurseForge đã bị mất và sẽ được phát hiện lại tự động.
   DNSNotFoundError: Lỗi tra cứu DNS
-  DatabaseNotOpened: Cơ sở dữ liệu chưa được mở! Trình khởi chạy sẽ không hoạt
-    động bình thường! Vui lòng chọn một thư mục dữ liệu mà trình khởi chạy có
-    quyền truy cập. Bạn có thể thử đặt lại thư mục gốc của dữ liệu trong trang
-    cài đặt.
-  DiskIsFull: Đĩa của bạn đã đầy! Không thể ghi bất cứ thứ gì vào đĩa! Tất cả các
-    tính năng có thể không hoạt động!
+  DatabaseNotOpened: Cơ sở dữ liệu chưa được mở! Trình khởi chạy sẽ không hoạt động bình thường! Vui lòng chọn một thư mục dữ liệu mà trình khởi chạy có quyền truy cập. Bạn có thể thử đặt lại thư mục gốc của dữ liệu trong trang cài đặt.
+  DiskIsFull: Đĩa của bạn đã đầy! Không thể ghi bất cứ thứ gì vào đĩa! Tất cả các tính năng có thể không hoạt động!
   DownloadAggregateError: Tải tệp xuống thất bại.
-  DownloadFileSystemError: Lỗi khi truy cập đường dẫn tải tệp xuống. Vui lòng đảm
-    bảo trình khởi chạy có quyền ghi trên đó.
+  DownloadFileSystemError: Lỗi khi truy cập đường dẫn tải tệp xuống. Vui lòng đảm bảo trình khởi chạy có quyền ghi trên đó.
   HeadersTimeoutError: Lỗi hết thời gian nhận tiêu đề HTTP (HTTP Header timeout)
   InstallBackendUnresponsive:
-    body: Tiến trình nền của trình khởi chạy đã ngừng phản hồi, do đó quá trình cài
-      đặt không thể hoàn tất. Vui lòng đóng hoàn toàn và khởi động lại trình
-      khởi chạy, sau đó thử lại.
+    body: Tiến trình nền của trình khởi chạy đã ngừng phản hồi, do đó quá trình cài đặt không thể hoàn tất. Vui lòng đóng hoàn toàn và khởi động lại trình khởi chạy, sau đó thử lại.
     title: Trình khởi chạy không phản hồi
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Không thể cài đặt các tệp Minecraft
   InstallNetworkError:
-    body: Sự cố mạng đã làm gián đoạn quá trình cài đặt. Hãy kiểm tra kết nối
-      internet hoặc proxy của bạn rồi thử lại.
+    body: Sự cố mạng đã làm gián đoạn quá trình cài đặt. Hãy kiểm tra kết nối internet hoặc proxy của bạn rồi thử lại.
     title: Không thể tải xuống các tệp Minecraft
   InstallPermissionDenied:
-    body: Công cụ chống vi-rút hoặc quyền hạn chế đối với thư mục đã chặn cài đặt.
-      Hãy thêm trình khởi chạy vào danh sách loại trừ AV của bạn hoặc chọn một
-      thư mục gốc dữ liệu khác trong cài đặt trình khởi chạy.
+    body: Công cụ chống vi-rút hoặc quyền hạn chế đối với thư mục đã chặn cài đặt. Hãy thêm trình khởi chạy vào danh sách loại trừ AV của bạn hoặc chọn một thư mục gốc dữ liệu khác trong cài đặt trình khởi chạy.
     title: Không thể ghi vào thư mục trình khởi chạy
   NotFoundError: 404 Không tìm thấy
   SocketError: Lỗi socket máy chủ
 eula:
   body: Bằng cách tích vào hộp kiểm, bạn đồng ý với {eula} của Minecraft.
 exception:
-  http: Yêu cầu HTTP tới {url} thất bại. Mã trạng thái {statusCode}. {code}. Vui
-    lòng thử lại hoặc kiểm tra mạng của bạn. Nếu lỗi này vẫn tiếp diễn, vui lòng
-    gửi báo cáo cho nhóm phát triển.
+  http: Yêu cầu HTTP tới {url} thất bại. Mã trạng thái {statusCode}. {code}. Vui lòng thử lại hoặc kiểm tra mạng của bạn. Nếu lỗi này vẫn tiếp diễn, vui lòng gửi báo cáo cho nhóm phát triển.
 exportModpack:
   name: Xuất Modpack
 extensions:
@@ -630,16 +563,12 @@ feedback:
   github: Sự cố Github (Github Issue)
   githubDescription: Mở một Github Issue để cho biết ý kiến của bạn
   githubOpenIssue: Github
-  hint: Nhấp vào nút để tạo báo cáo và liên hệ với nhóm phát triển. Báo cáo sẽ
-    chứa thông tin thiết bị của bạn bao gồm loại hệ điều hành, phiên bản, tên
-    người dùng (trong hệ điều hành của bạn), v.v.
+  hint: Nhấp vào nút để tạo báo cáo và liên hệ với nhóm phát triển. Báo cáo sẽ chứa thông tin thiết bị của bạn bao gồm loại hệ điều hành, phiên bản, tên người dùng (trong hệ điều hành của bạn), v.v.
   kook: Kook
-  kookDescription: Kook là một ứng dụng thay thế cho discord dành cho người dùng
-    Trung Quốc Đại Lục
+  kookDescription: Kook là một ứng dụng thay thế cho discord dành cho người dùng Trung Quốc Đại Lục
   name: Phản hồi
   qq: Nhóm QQ
-  qqDescription: 'Tham gia nhóm QQ phản hồi và nói chuyện trực tiếp với tác giả.
-    Số nhóm: {number}'
+  qqDescription: 'Tham gia nhóm QQ phản hồi và nói chuyện trực tiếp với tác giả. Số nhóm: {number}'
   qqEnterGroup: Tham gia
   reddit: Reddit
   redditDescription: Tham gia cộng đồng subreddit r/XMCL
@@ -669,15 +598,11 @@ importModpack:
   invalidUrl: Vui lòng nhập URL hợp lệ (http:// hoặc https://)
   selectVersion: Chọn phiên bản modpack
   selectVersionDescription: 'Chọn phiên bản của {name} để cài đặt:'
-  pmcProtected: Planet Minecraft được Cloudflare bảo vệ. Vui lòng sao chép liên
-    kết tải trực tiếp hoặc liên kết dự phòng từ trang đó.
+  pmcProtected: Planet Minecraft được Cloudflare bảo vệ. Vui lòng sao chép liên kết tải trực tiếp hoặc liên kết dự phòng từ trang đó.
   netdiskTitle: Tải từ ổ đĩa đám mây
-  netdiskDescription: Phiên bản modpack này được lưu trên ổ đĩa đám mây bên ngoài.
-    Nhấn bên dưới để mở trang tải xuống trong trình duyệt, sau đó kéo và thả tệp
-    .zip hoặc .mrpack đã tải vào XMCL.
+  netdiskDescription: Phiên bản modpack này được lưu trên ổ đĩa đám mây bên ngoài. Nhấn bên dưới để mở trang tải xuống trong trình duyệt, sau đó kéo và thả tệp .zip hoặc .mrpack đã tải vào XMCL.
   openNetdisk: Mở ổ đĩa đám mây
-  netdiskOpened: Liên kết ổ đĩa đám mây đã được mở trong trình duyệt và sao chép
-    vào bộ nhớ tạm.
+  netdiskOpened: Liên kết ổ đĩa đám mây đã được mở trong trình duyệt và sao chép vào bộ nhớ tạm.
   noReleasesFound: Không tìm thấy bản phát hành modpack .mrpack hoặc .zip trong kho lưu trữ này.
   name: Nhập Modpack
 installAssets:
@@ -729,8 +654,7 @@ instance:
   deleteFailedPermission: Chương trình khác đang sử dụng tệp này
   deleteFile: Xóa các tệp phiên bản
   deleteHint: Dữ liệu phiên bản sẽ bị xóa vĩnh viễn khỏi đĩa. Bạn có chắc không?
-  deleteHintBedrock: Minecraft Bedrock Edition và tất cả dữ liệu của nó sẽ bị xóa
-    hoàn toàn khỏi máy tính của bạn. Bạn có chắc không?
+  deleteHintBedrock: Minecraft Bedrock Edition và tất cả dữ liệu của nó sẽ bị xóa hoàn toàn khỏi máy tính của bạn. Bạn có chắc không?
   duplicate: Sao chép game
   duplicatedName: Tên bị trùng lặp
   envVarKey: Khóa
@@ -739,8 +663,7 @@ instance:
   envVarValuePlaceholder: giá trị
   fileApi: URL API máy chủ đồng bộ hóa tệp
   fileApiHint: URL để đồng bộ hóa các tệp phiên bản từ máy chủ cấu hình từ xa.
-  fileApiPlaceholder: Vui lòng nhập URL đồng bộ hóa từ xa tại đây nếu bạn muốn duy
-    trì đồng bộ hóa tài nguyên
+  fileApiPlaceholder: Vui lòng nhập URL đồng bộ hóa từ xa tại đây nếu bạn muốn duy trì đồng bộ hóa tài nguyên
   fullscreen: Toàn màn hình
   height: Chiều cao
   hideCard: Ẩn thẻ này
@@ -752,8 +675,7 @@ instance:
   lastPlayed: Chơi lần cuối
   launchArguments: Xem trước đối số khởi chạy
   launchServer: Khởi chạy máy chủ nội bộ (localhost)
-  linkFileDesc: Thao tác này sẽ ghi đè tệp cục bộ {file} bằng tệp chung {file}.
-    Bạn có chắc chắn muốn liên kết không?
+  linkFileDesc: Thao tác này sẽ ghi đè tệp cục bộ {file} bằng tệp chung {file}. Bạn có chắc chắn muốn liên kết không?
   linkFileTitle: Bạn có chắc chắn muốn liên kết {file} không?
   mcOptions: Tùy chọn Minecraft
   mcOptionsHint: Các đối số khởi chạy Minecraft bổ sung
@@ -825,18 +747,14 @@ instanceInstallSkip:
   ignore: Bỏ qua
   skip: Bỏ qua
   title: Nguồn tệp có khả năng bị hỏng
-  warning: Một số tệp được tải xuống nhiều lần có mã tổng kiểm không khớp. Điều
-    này có thể do mã tổng kiểm gốc không chính xác. Vui lòng kiểm tra. Nếu bạn
-    xác nhận các tệp hiện tại là hợp lệ, bạn có thể bỏ qua bước kiểm tra xác
-    thực.
+  warning: Một số tệp được tải xuống nhiều lần có mã tổng kiểm không khớp. Điều này có thể do mã tổng kiểm gốc không chính xác. Vui lòng kiểm tra. Nếu bạn xác nhận các tệp hiện tại là hợp lệ, bạn có thể bỏ qua bước kiểm tra xác thực.
 instanceLauncher:
   search: Tìm kiếm phiên bản...
   showAll: Hiển thị tất cả phiên bản
   title: Tất cả phiên bản
 instanceSetting:
   disableAuthlibInjector: Vô hiệu hóa authlib injector
-  disableAuthlibInjectorDescription: Nếu bạn đang sử dụng hệ thống skin của bên
-    thứ ba, authlib injector có thể giúp bạn hiển thị skin trong game.
+  disableAuthlibInjectorDescription: Nếu bạn đang sử dụng hệ thống skin của bên thứ ba, authlib injector có thể giúp bạn hiển thị skin trong game.
   disableElyByAuthlib: Vô hiệu hóa thay thế authlib của ely.by
   disableElyByAuthlibDescription: Ely.by có một authlib thay thế độc đáo để hiển thị skin trên mọi máy chủ.
   fastLaunch: Khởi chạy tăng tốc
@@ -844,11 +762,9 @@ instanceSetting:
   hideLauncher: Ẩn trình khởi chạy sau khi khởi chạy game
   icon: Chọn một ảnh
   showLog: Hiển thị nhật ký Minecraft
-  showLogHint: Thao tác này sẽ hiển thị một cửa sổ để truyền nhật ký Minecraft sau
-    khi game bắt đầu
+  showLogHint: Thao tác này sẽ hiển thị một cửa sổ để truyền nhật ký Minecraft sau khi game bắt đầu
   syncGameLanguage: Đồng bộ hóa ngôn ngữ trò chơi
-  syncGameLanguageDescription: Tự động đồng bộ hóa ngôn ngữ của Minecraft với ngôn
-    ngữ trình khởi chạy khi khởi động
+  syncGameLanguageDescription: Tự động đồng bộ hóa ngôn ngữ của Minecraft với ngôn ngữ trình khởi chạy khi khởi động
 instanceTemplate:
   ftb: Đây là một modpack FTB
   preview: Xem trước Modpack
@@ -856,30 +772,24 @@ instanceUpdate:
   preserveClientData: "Giữ lại cài đặt máy khách cá nhân và dữ liệu bản đồ ({count})"
   basic: Cập nhật cài đặt
   files: Cập nhật tệp
-  loaderChanged: Modloader của phiên bản này đã bị thay đổi. Modloader cũ là
-    {modloader}, và modloader mới là {newModloader}.
+  loaderChanged: Modloader của phiên bản này đã bị thay đổi. Modloader cũ là {modloader}, và modloader mới là {newModloader}.
   noFiles: Không có tệp thay đổi
   summary: Thêm {add} tệp. Xóa {remove} tệp. Giữ lại {keep} tệp.
   title: Cập nhật phiên bản
   update: Bắt đầu cập nhật
 instances:
   add: Tạo game
-  addCurseForgeDescription: Nhập từ thư mục dữ liệu CurseForge. Bạn cần chọn thư
-    mục dữ liệu gốc của CurseForge
+  addCurseForgeDescription: Nhập từ thư mục dữ liệu CurseForge. Bạn cần chọn thư mục dữ liệu gốc của CurseForge
   addDescription: Tạo một phiên bản mới từ đầu
   addMMCDescription: Nhập phiên bản MultiMC hiện có. Bạn cần chọn thư mục dữ liệu từ MultiMC.
-  addModrinthDescription: Nhập phiên bản Modrinth hiện có. Bạn cần chọn thư mục dữ
-    liệu gốc của Modrinth.
+  addModrinthDescription: Nhập phiên bản Modrinth hiện có. Bạn cần chọn thư mục dữ liệu gốc của Modrinth.
   addPrismDescription: Nhập phiên bản PrismLauncher hiện có.
   addVanilla: Tạo từ Minecraft vanilla
-  addVanillaDescription: Nhập từ thư mục .minecraft thông thường. Thao tác này sẽ
-    sao chép hồ sơ game gốc sang XMCL.
+  addVanillaDescription: Nhập từ thư mục .minecraft thông thường. Thao tác này sẽ sao chép hồ sơ game gốc sang XMCL.
   edition: Phiên bản
   editionJava: Phiên bản Java
   editionBedrock: Phiên bản Bedrock
-  editionBedrockHint: Phiên bản Bedrock được khởi chạy thông qua ứng dụng
-    Microsoft Store. Bạn cần có bản quyền Bedrock. Mod, gói tài nguyên và các
-    tính năng chỉ dành cho Java khác sẽ không khả dụng.
+  editionBedrockHint: Phiên bản Bedrock được khởi chạy thông qua ứng dụng Microsoft Store. Bạn cần có bản quyền Bedrock. Mod, gói tài nguyên và các tính năng chỉ dành cho Java khác sẽ không khả dụng.
   editionBedrockWindowsOnly: Phiên bản Bedrock chỉ được hỗ trợ trên Windows.
   fix: Sửa chữa
   folder: Thư mục
@@ -888,11 +798,7 @@ instances:
   loadingFiles: Đang tải các tệp Modpack
   instanceCount: '{count} phiên bản'
   linkSharedFolders: Chia sẻ thư mục giữa các phiên bản
-  linkSharedFoldersHint: Tạo các thư mục này dưới dạng liên kết đến các thư mục
-    chia sẻ của trình khởi chạy để phiên bản này chia sẻ nội dung với mọi phiên
-    bản được liên kết khác. Đây không phải là bản sao — các thay đổi được thực
-    hiện trong một phiên bản sẽ xuất hiện trong tất cả các phiên bản. Các thư
-    mục không được chọn sẽ vẫn ở chế độ riêng tư cho phiên bản này.
+  linkSharedFoldersHint: Tạo các thư mục này dưới dạng liên kết đến các thư mục chia sẻ của trình khởi chạy để phiên bản này chia sẻ nội dung với mọi phiên bản được liên kết khác. Đây không phải là bản sao — các thay đổi được thực hiện trong một phiên bản sẽ xuất hiện trong tất cả các phiên bản. Các thư mục không được chọn sẽ vẫn ở chế độ riêng tư cho phiên bản này.
   linkFailed: Không thể liên kết thư mục {folder} với thư mục chia sẻ
 items:
   count: '{count} mục'
@@ -901,8 +807,7 @@ java:
   allocatedLong: Sử dụng Java mặc định của hệ thống
   allocatedShort: Tự động phân bổ
   allocation: Được phân bổ
-  autoHint: Bộ nhớ tối thiểu tăng theo số lượng mod đã cài đặt; tối đa sử dụng bộ
-    nhớ hệ thống khả dụng.
+  autoHint: Bộ nhớ tối thiểu tăng theo số lượng mod đã cài đặt; tối đa sử dụng bộ nhớ hệ thống khả dụng.
   change: Thay đổi
   importedJava: Java bên ngoài
   importedJavaHint: Được nhập thủ công từ tệp
@@ -926,8 +831,7 @@ java:
   systemMemory: 'Bộ nhớ hệ thống còn trống: {free} / {total}'
 javaUpdate:
   title: Có bản cập nhật Java
-  description: Đã có phiên bản Java mới hơn. Bạn có muốn cập nhật trước khi khởi
-    chạy trò chơi không?
+  description: Đã có phiên bản Java mới hơn. Bạn có muốn cập nhật trước khi khởi chạy trò chơi không?
   currentVersion: Phiên bản hiện tại
   newVersion: Phiên bản có sẵn
   ok: Cập nhật
@@ -953,67 +857,46 @@ launchBlocked:
     description: Một số lỗi đã khiến việc khởi chạy thất bại.
     title: Khởi chạy thất bại
   launchInvalidJavaPath:
-    description: Đường dẫn Java đã chọn bị thiếu hoặc không hợp lệ. Vui lòng chọn
-      một đường dẫn mới. <span class="highlight"> {javaPath} </span>
+    description: Đường dẫn Java đã chọn bị thiếu hoặc không hợp lệ. Vui lòng chọn một đường dẫn mới. <span class="highlight"> {javaPath} </span>
     title: Đường dẫn Java không hợp lệ
   launchJavaNoPermission:
-    description: Trình khởi chạy không có quyền thực thi Java <span
-      class="highlight"> {javaPath} </span>. Hãy thay đổi quyền của tệp Java
-      hoặc nâng cao quyền của trình khởi chạy.
+    description: Trình khởi chạy không có quyền thực thi Java <span class="highlight"> {javaPath} </span>. Hãy thay đổi quyền của tệp Java hoặc nâng cao quyền của trình khởi chạy.
     title: Không có quyền khởi chạy
   launchNoProperJava:
-    description: Không thể chọn Java thích hợp để khởi chạy trò chơi. ({javaPath}
-      không hợp lệ?)
+    description: Không thể chọn Java thích hợp để khởi chạy trò chơi. ({javaPath} không hợp lệ?)
     title: Không tìm thấy Java thích hợp
   launchNoVersionInstalled:
-    description: Không thể giải quyết phiên bản <span
-      class="highlight">{version}</span> để khởi chạy.
+    description: Không thể giải quyết phiên bản <span class="highlight">{version}</span> để khởi chạy.
     title: Chưa chọn phiên bản
   launchSpawnProcessFailed:
-    description: Vui lòng kiểm tra Java của bạn, hoặc cấp thêm quyền cho trình khởi
-      chạy và thử lại. Nếu vẫn không hoạt động, vui lòng liên hệ với nhà phát
-      triển.
+    description: Vui lòng kiểm tra Java của bạn, hoặc cấp thêm quyền cho trình khởi chạy và thử lại. Nếu vẫn không hoạt động, vui lòng liên hệ với nhà phát triển.
     title: Khởi chạy tiến trình game thất bại
-  unexpectedText: Lỗi không mong muốn. Bạn có thể khởi động lại trình khởi chạy để
-    giảm thiểu sự cố. Vui lòng liên hệ với tác giả nếu sự cố này tái diễn.
+  unexpectedText: Lỗi không mong muốn. Bạn có thể khởi động lại trình khởi chạy để giảm thiểu sự cố. Vui lòng liên hệ với tác giả nếu sự cố này tái diễn.
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL không thể khôi phục thông tin hiển thị X11 từ phiên máy
-      tính của bạn. Khởi động lại XMCL từ terminal trong phiên máy tính hiện
-      tại, hoặc đăng xuất rồi đăng nhập lại.
-    noGraphicalSession: XMCL không chạy trong phiên giao diện đồ họa. Hãy khởi động
-      XMCL từ phiên máy tính trước khi khởi chạy Minecraft.
-    sandboxDenied: Hộp cát ứng dụng không thể truy cập X11. Hãy cấp quyền truy cập
-      socket X11 cho XMCL trong quyền Flatpak, sau đó khởi động lại XMCL.
+    environmentMissing: XMCL không thể khôi phục thông tin hiển thị X11 từ phiên máy tính của bạn. Khởi động lại XMCL từ terminal trong phiên máy tính hiện tại, hoặc đăng xuất rồi đăng nhập lại.
+    noGraphicalSession: XMCL không chạy trong phiên giao diện đồ họa. Hãy khởi động XMCL từ phiên máy tính trước khi khởi chạy Minecraft.
+    sandboxDenied: Hộp cát ứng dụng không thể truy cập X11. Hãy cấp quyền truy cập socket X11 cho XMCL trong quyền Flatpak, sau đó khởi động lại XMCL.
     title: Màn hình X11 không khả dụng
-    xwaylandMissing: Minecraft cần XWayland trong phiên Wayland này. Hãy cài đặt gói
-      XWayland do bản phân phối Linux của bạn cung cấp, sau đó đăng xuất và đăng
-      nhập lại.
-    xwaylandNotRunning: XWayland đã được cài đặt nhưng không có màn hình X11 nào
-      đang chạy. Hãy bật XWayland trong cấu hình bộ tổng hợp (compositor), sau
-      đó đăng xuất và đăng nhập lại.
+    xwaylandMissing: Minecraft cần XWayland trong phiên Wayland này. Hãy cài đặt gói XWayland do bản phân phối Linux của bạn cung cấp, sau đó đăng xuất và đăng nhập lại.
+    xwaylandNotRunning: XWayland đã được cài đặt nhưng không có màn hình X11 nào đang chạy. Hãy bật XWayland trong cấu hình bộ tổng hợp (compositor), sau đó đăng xuất và đăng nhập lại.
 launchFailed:
   crash: Trò chơi đã bị crash!!
   description: Không có báo cáo crash. Dưới đây là nhật ký lỗi và nhật ký mới nhất.
   elyByAuthlib:
-    description: Bản thay thế authlib của Ely.by đã được sử dụng cho Minecraft phiên
-      bản {version}, nhưng phiên bản này có thể không hoàn toàn tương thích.
-    suggestion: Bạn có thể vô hiệu hóa bản thay thế authlib của Ely.by trong cài đặt
-      phiên bản để tránh sự cố này.
+    description: Bản thay thế authlib của Ely.by đã được sử dụng cho Minecraft phiên bản {version}, nhưng phiên bản này có thể không hoàn toàn tương thích.
+    suggestion: Bạn có thể vô hiệu hóa bản thay thế authlib của Ely.by trong cài đặt phiên bản để tránh sự cố này.
     title: Sự cố tương thích Ely.by Authlib
   failedToLaunch: Khởi chạy thất bại
   latestLog: Nhật ký mới nhất
   title: Trò chơi thoát với mã bất thường
 launchPreExecuteCommandFailed:
-  description: 'Lệnh thực thi trước thất bại với lỗi: {error}. Vui lòng kiểm tra
-    lệnh và thử lại.'
+  description: 'Lệnh thực thi trước thất bại với lỗi: {error}. Vui lòng kiểm tra lệnh và thử lại.'
   title: Lệnh thực thi trước thất bại
 launchStatus:
   assigningMemory: Đang phân bổ bộ nhớ
   checkingJavaUpdate: Đang kiểm tra bản cập nhật Java
   confirmingJavaUpdate: Đang chờ xác nhận cập nhật Java
-  elyByWarning: Bản thay thế authlib của Ely.by đang được bật. Một số phiên bản
-    Minecraft có thể không tương thích và bị crash. Bạn có thể tắt nó trong cài
-    đặt phiên bản nếu xảy ra sự cố.
+  elyByWarning: Bản thay thế authlib của Ely.by đang được bật. Một số phiên bản Minecraft có thể không tương thích và bị crash. Bạn có thể tắt nó trong cài đặt phiên bản nếu xảy ra sự cố.
   exit: Thoát trò chơi?
   injectingAuthLib: Đang thiết lập AuthLib bên thứ ba
   launching: Đang khởi chạy...
@@ -1029,16 +912,13 @@ launcherUpdate:
   automaticUnavailable: Cập nhật tự động không khả dụng
   automaticNotImplemented: Cập nhật tự động chưa được triển khai cho máy chủ trình khởi chạy này.
   automaticNotConfigured: Cập nhật tự động chưa được cấu hình cho máy chủ trình khởi chạy này.
-  manualCheckHint: Chưa thực hiện kiểm tra phiên bản. Hãy kiểm tra GitHub Releases
-    để tìm gói tương thích và cài đặt thủ công.
-  manualCheckRequired: Máy chủ này không thể tự động kiểm tra hoặc cài đặt bản cập
-    nhật. Sử dụng nút GitHub Releases để kiểm tra thủ công.
+  manualCheckHint: Chưa thực hiện kiểm tra phiên bản. Hãy kiểm tra GitHub Releases để tìm gói tương thích và cài đặt thủ công.
+  manualCheckRequired: Máy chủ này không thể tự động kiểm tra hoặc cài đặt bản cập nhật. Sử dụng nút GitHub Releases để kiểm tra thủ công.
 localVersion:
   auto: Tự động tính toán
   empty: Chưa cài đặt phiên bản nào
   hint: Khởi chạy trực tiếp một phiên bản cục bộ cụ thể
-  reinstallDescription: If bạn nghĩ rằng việc cài đặt phiên bản này có vấn đề, bạn
-    có thể thử cài đặt lại.
+  reinstallDescription: If bạn nghĩ rằng việc cài đặt phiên bản này có vấn đề, bạn có thể thử cài đặt lại.
   reinstallTitle: Cài đặt lại {version}
   title: Phiên bản cục bộ | Các phiên bản cục bộ
 logLevel:
@@ -1058,63 +938,36 @@ login:
   userRelogin: Token truy cập của người dùng đã hết hạn. Vui lòng đăng nhập lại!
 loginError:
   acquireMicrosoftTokenFailed: Nhận token Microsoft thất bại. Đây có thể là sự cố mạng. Vui lòng thử lại.
-  badNetworkOrServer: Vui lòng kiểm tra kết nối mạng của bạn! Hoặc có thể máy chủ
-    xác thực đang ngoại tuyến!
+  badNetworkOrServer: Vui lòng kiểm tra kết nối mạng của bạn! Hoặc có thể máy chủ xác thực đang ngoại tuyến!
   checkOwnershipFailed: Kiểm tra quyền sở hữu trò chơi thất bại. Vui lòng thử lại.
   connectionReset: Đăng nhập thất bại do kết nối bị đặt lại bởi máy chủ
   cyrillicNotAllowed: Ký tự Cyrillic không được phép
   fetchMinecraftProfileFailed: 'Không thể lấy hồ sơ Minecraft: {reason}'
   illegalEmail: Email phải hợp lệ
-  illegalOfflineUsername: Tên người dùng phải dài từ 3-16 ký tự và chỉ chứa chữ
-    cái tiếng Anh, chữ số và dấu gạch dưới
+  illegalOfflineUsername: Tên người dùng phải dài từ 3-16 ký tự và chỉ chứa chữ cái tiếng Anh, chữ số và dấu gạch dưới
   invalidCredentials: Thông tin xác thực không hợp lệ. Tên người dùng hoặc mật khẩu không đúng.
-  loginMinecraftByXboxFailed: Không thể đổi token Xbox lấy token Minecraft. Vui
-    lòng đảm bảo bạn có Minecraft trong Xbox, hoặc thử lại.
-  loginMinecraftByXboxRateLimited: Dịch vụ xác thực Minecraft của Microsoft hiện
-    đang giới hạn tần suất yêu cầu (HTTP 429). Vui lòng đợi một lát rồi thử lại.
-  loginMinecraftByXboxRateLimitedWithRetry: Dịch vụ xác thực Minecraft của
-    Microsoft hiện đang giới hạn tần suất yêu cầu (HTTP 429). Vui lòng đợi
-    khoảng {seconds} giây rồi thử lại.
-  loginMinecraftByXboxServerError: Dịch vụ xác thực Minecraft của Microsoft đã trả
-    về lỗi máy chủ (HTTP {status}). Đây là lỗi từ phía họ. Vui lòng thử lại sau
-    vài phút.
-  loginMinecraftByXboxStatus: Không thể đổi token Xbox lấy token Minecraft (HTTP
-    {status}). Vui lòng đảm bảo bạn đã sở hữu Minecraft trên Xbox, hoặc thử lại.
-  loginXboxAdultVerification: Tài khoản Microsoft của bạn yêu cầu xác minh độ tuổi
-    người lớn (thường yêu cầu ở một số khu vực) trước khi có thể đăng nhập vào
-    Xbox. Hãy mở {url} trên trình duyệt để hoàn tất xác minh, sau đó thử lại.
-  loginXboxAgeRestricted: Không thể đăng nhập Xbox do vấn đề độ tuổi. Vui lòng đảm
-    bảo độ tuổi được đặt cho tài khoản Microsoft của bạn là trên 18 tuổi.
-  loginXboxBadXsts: Microsoft đã trả về phản hồi XSTS không có các xác nhận người
-    dùng mong đợi. Điều này thường là tạm thời -- vui lòng thử lại sau vài phút.
-  loginXboxBanned: Tài khoản Microsoft / Xbox này đã bị đình chỉ hoặc cấm bởi
-    Microsoft và không thể đăng nhập vào Minecraft. Vui lòng liên hệ với bộ phận
-    hỗ trợ của Microsoft / Xbox.
-  loginXboxChildAccount: Tài khoản Microsoft của bạn là tài khoản trẻ em và cần
-    được thêm vào Gia đình Microsoft trước khi có thể đăng nhập vào Xbox /
-    Minecraft. Hãy mở {url} trên trình duyệt để khắc phục, sau đó thử lại.
-  loginXboxFailed: Đăng nhập Xbox bằng token Microsoft thất bại. Vui lòng đảm bảo
-    tài khoản Microsoft của bạn có liên kết với tài khoản Xbox độc lập. Hãy thử
-    lại.
-  loginXboxFailedWithCode: Đăng nhập Xbox bằng token Microsoft thất bại (Mã lỗi
-    XErr {code}). Vui lòng tìm kiếm mã lỗi này để được trợ giúp, hoặc thử lại
-    sau.
-  loginXboxNoXboxProfile: Tài khoản Microsoft này chưa có hồ sơ Xbox. Hãy mở {url}
-    trên trình duyệt để tạo hồ sơ, sau đó thử lại.
-  loginXboxRegionLocked: Xbox Live không khả dụng ở khu vực của tài khoản bạn. Vui
-    lòng thay đổi quốc gia/khu vực của tài khoản Microsoft trong cài đặt và thử
-    lại.
-  noProfileForNewUser: Không tìm thấy hồ sơ trò chơi! Nếu bạn là người dùng
-    Minecraft mới, vui lòng đăng nhập ít nhất một lần bằng trình khởi chạy chính
-    thức của Minecraft.
+  loginMinecraftByXboxFailed: Không thể đổi token Xbox lấy token Minecraft. Vui lòng đảm bảo bạn có Minecraft trong Xbox, hoặc thử lại.
+  loginMinecraftByXboxRateLimited: Dịch vụ xác thực Minecraft của Microsoft hiện đang giới hạn tần suất yêu cầu (HTTP 429). Vui lòng đợi một lát rồi thử lại.
+  loginMinecraftByXboxRateLimitedWithRetry: Dịch vụ xác thực Minecraft của Microsoft hiện đang giới hạn tần suất yêu cầu (HTTP 429). Vui lòng đợi khoảng {seconds} giây rồi thử lại.
+  loginMinecraftByXboxServerError: Dịch vụ xác thực Minecraft của Microsoft đã trả về lỗi máy chủ (HTTP {status}). Đây là lỗi từ phía họ. Vui lòng thử lại sau vài phút.
+  loginMinecraftByXboxStatus: Không thể đổi token Xbox lấy token Minecraft (HTTP {status}). Vui lòng đảm bảo bạn đã sở hữu Minecraft trên Xbox, hoặc thử lại.
+  loginXboxAdultVerification: Tài khoản Microsoft của bạn yêu cầu xác minh độ tuổi người lớn (thường yêu cầu ở một số khu vực) trước khi có thể đăng nhập vào Xbox. Hãy mở {url} trên trình duyệt để hoàn tất xác minh, sau đó thử lại.
+  loginXboxAgeRestricted: Không thể đăng nhập Xbox do vấn đề độ tuổi. Vui lòng đảm bảo độ tuổi được đặt cho tài khoản Microsoft của bạn là trên 18 tuổi.
+  loginXboxBadXsts: Microsoft đã trả về phản hồi XSTS không có các xác nhận người dùng mong đợi. Điều này thường là tạm thời -- vui lòng thử lại sau vài phút.
+  loginXboxBanned: Tài khoản Microsoft / Xbox này đã bị đình chỉ hoặc cấm bởi Microsoft và không thể đăng nhập vào Minecraft. Vui lòng liên hệ với bộ phận hỗ trợ của Microsoft / Xbox.
+  loginXboxChildAccount: Tài khoản Microsoft của bạn là tài khoản trẻ em và cần được thêm vào Gia đình Microsoft trước khi có thể đăng nhập vào Xbox / Minecraft. Hãy mở {url} trên trình duyệt để khắc phục, sau đó thử lại.
+  loginXboxFailed: Đăng nhập Xbox bằng token Microsoft thất bại. Vui lòng đảm bảo tài khoản Microsoft của bạn có liên kết với tài khoản Xbox độc lập. Hãy thử lại.
+  loginXboxFailedWithCode: Đăng nhập Xbox bằng token Microsoft thất bại (Mã lỗi XErr {code}). Vui lòng tìm kiếm mã lỗi này để được trợ giúp, hoặc thử lại sau.
+  loginXboxNoXboxProfile: Tài khoản Microsoft này chưa có hồ sơ Xbox. Hãy mở {url} trên trình duyệt để tạo hồ sơ, sau đó thử lại.
+  loginXboxRegionLocked: Xbox Live không khả dụng ở khu vực của tài khoản bạn. Vui lòng thay đổi quốc gia/khu vực của tài khoản Microsoft trong cài đặt và thử lại.
+  noProfileForNewUser: Không tìm thấy hồ sơ trò chơi! Nếu bạn là người dùng Minecraft mới, vui lòng đăng nhập ít nhất một lần bằng trình khởi chạy chính thức của Minecraft.
   requestFailed: Đăng nhập thất bại, chúng tôi không biết lý do chính xác. Vui lòng thử lại.
   requireEmail: Email là bắt buộc
   requirePassword: Mật khẩu là bắt buộc
   requireUsername: Tên người dùng là bắt buộc
   timeout: Hết thời gian đăng nhập. Vui lòng thử lại hoặc kiểm tra kết nối mạng của bạn.
   loginCanceled: Đăng nhập Microsoft đã bị hủy.
-  xboxErrorGuideHint: Gặp sự cố khi đăng nhập? Tìm hiểu cách khắc phục sự cố đăng
-    nhập Microsoft & Xbox.
+  xboxErrorGuideHint: Gặp sự cố khi đăng nhập? Tìm hiểu cách khắc phục sự cố đăng nhập Microsoft & Xbox.
   openLoginGuide: Cách khắc phục sự cố này
   openDiscordSupport: Vẫn cần trợ giúp? Tham gia Discord của chúng tôi
 logsCrashes:
@@ -1146,14 +999,11 @@ minecraftFriends:
     inviteRejected: Người chơi đó chưa bật tính năng kết bạn hoặc không nhận lời mời.
     tokenExpired: Phiên làm việc Microsoft của bạn đã hết hạn. Vui lòng đăng nhập lại.
     unknownProfile: Chúng tôi không thể tìm thấy người chơi có tên đó.
-    friendsDisabled: Tài khoản Minecraft của bạn đã tắt tính năng bạn bè hoặc không
-      thể sử dụng bạn bè. Hãy bật bạn bè trong cài đặt tài khoản Minecraft, sau
-      đó thử lại.
+    friendsDisabled: Tài khoản Minecraft của bạn đã tắt tính năng bạn bè hoặc không thể sử dụng bạn bè. Hãy bật bạn bè trong cài đặt tài khoản Minecraft, sau đó thử lại.
     invalidName: Tên người dùng Minecraft phải có từ 3 đến 16 ký tự.
   expiresRelative: Hết hạn {time}
   friends: Bạn bè
-  heroEmptyHint: Thêm một người chơi Minecraft bằng tên người dùng ở trên để gửi
-    yêu cầu kết bạn.
+  heroEmptyHint: Thêm một người chơi Minecraft bằng tên người dùng ở trên để gửi yêu cầu kết bạn.
   heroEmptyTitle: Danh sách bạn bè trống
   incoming: Yêu cầu đến
   incomingHint: 1 yêu cầu đến | {count} yêu cầu đến
@@ -1176,8 +1026,7 @@ migrationWindow:
   migrating: Đang di chuyển dữ liệu của bạn
   done: Di chuyển hoàn tất
   files: tệp
-  warning: Giữ trình khởi chạy mở cho đến khi hoàn tất, nếu không bạn có thể bị
-    mất dữ liệu.
+  warning: Giữ trình khởi chạy mở cho đến khi hoàn tất, nếu không bạn có thể bị mất dữ liệu.
   error: Di chuyển thất bại
 minecraftVersion:
   name: Phiên bản Minecraft
@@ -1201,8 +1050,7 @@ mod:
   disableAll: Vô hiệu hóa tất cả
   dropHint: Thả tệp .jar/.litemod của mod vào đây để nhập.
   duplicatedDetected: Phát hiện {count} mod bị trùng lặp
-  duplicatedDetectedDescription: Tìm thấy các mod có cùng mod ID nhưng khác tệp.
-    Điều này có thể gây crash Minecraft. Vui lòng chọn tệp bạn muốn giữ lại.
+  duplicatedDetectedDescription: Tìm thấy các mod có cùng mod ID nhưng khác tệp. Điều này có thể gây crash Minecraft. Vui lòng chọn tệp bạn muốn giữ lại.
   enableAll: Bật tất cả
   enabled: Đã bật {count} Mod
   filter: Lọc Mod
@@ -1238,8 +1086,7 @@ mod:
   toUpdate: '{count} bản cập nhật'
   ungroup: Hủy nhóm
   autoCategorize: Tự động sắp xếp vào thư mục
-  autoCategorizeHint: Tự động nhóm mod vào các thư mục thể loại (Tối ưu hóa, Thư
-    viện, Thế giới, Lối chơi, v.v.)
+  autoCategorizeHint: Tự động nhóm mod vào các thư mục thể loại (Tối ưu hóa, Thư viện, Thế giới, Lối chơi, v.v.)
   autoCategorizeSuccess: Các mod đã được tự động sắp xếp vào {count} thư mục
   collapseAll: Thu gọn tất cả thư mục
   expandAll: Mở rộng tất cả thư mục
@@ -1274,11 +1121,9 @@ modFilter:
 modInstall:
   updateModLoader: "Đồng thời cập nhật Mod Loader"
   updateModLoaderCustomVersion: "Đã bỏ qua vì phiên bản này dùng bản tùy chỉnh"
-  archived: '{name} đã bị lưu trữ. {name} sẽ không nhận được bất kỳ bản cập nhật
-    nào nữa trừ khi tác giả quyết định hủy lưu trữ dự án.'
+  archived: '{name} đã bị lưu trữ. {name} sẽ không nhận được bất kỳ bản cập nhật nào nữa trừ khi tác giả quyết định hủy lưu trữ dự án.'
   autoUpgrade:
-    description: Bạn đã thay đổi phiên bản Minecraft. Bạn có muốn tự động cập nhật
-      các mod tương thích sang các phiên bản khớp với Minecraft {version} không?
+    description: Bạn đã thay đổi phiên bản Minecraft. Bạn có muốn tự động cập nhật các mod tương thích sang các phiên bản khớp với Minecraft {version} không?
     'no': Bỏ qua
     title: Cập nhật Mod?
     'yes': Cập nhật Mod
@@ -1316,8 +1161,7 @@ modpack:
   author: Tên tác giả
   authorHint: Điều này có thể được sử dụng để ký một modpack được xuất (CurseForge)
   description: Mô tả
-  descriptionHint: Mô tả chung cho modpack của bạn. Có thể được sử dụng để xuất
-    dưới dạng modpack CurseForge.
+  descriptionHint: Mô tả chung cho modpack của bạn. Có thể được sử dụng để xuất dưới dạng modpack CurseForge.
   dropHint: Thả tệp zip của modpack vào đây để nhập
   emitCurseforge: Xuất Modpack CurseForge
   emitModrinth: Xuất Modpack Modrinth
@@ -1346,8 +1190,7 @@ modpack:
   skippedReasonEperm: Bị từ chối truy cập (bị khóa bởi hệ điều hành hoặc tiến trình khác)
   skippedReasonEbusy: Tệp đang được chương trình khác sử dụng
   skippedReasonEnoent: Tệp không tìm thấy hoặc bị hỏng
-  skippedFilesNotice: Các tệp còn lại đã được đóng gói thành công vào modpack. Các
-    tệp trên bị bỏ qua do giới hạn hệ thống Windows hoặc thiếu quyền truy cập.
+  skippedFilesNotice: Các tệp còn lại đã được đóng gói thành công vào modpack. Các tệp trên bị bỏ qua do giới hạn hệ thống Windows hoặc thiếu quyền truy cập.
   openExportFolder: Mở thư mục modpack
   closeDialog: Đã hiểu
   expandAll: Mở rộng tất cả thư mục
@@ -1360,17 +1203,11 @@ modpack:
   deselectAllFiles: Bỏ chọn tất cả tệp
   bindProject: Liên kết dự án
   bindProjectHint: Chọn một dự án modpack Modrinth được quản lý bởi tài khoản hiện tại.
-  bindProjectTypeImmutableHint: Modrinth cố định loại dự án khi phiên bản đầu tiên
-    được tải lên và không thể thay đổi sau đó. Các dự án bản nháp chưa có phiên
-    bản nào vẫn có thể được liên kết ở đây, nhưng một dự án đã xuất bản dưới
-    dạng mod/gói tài nguyên/v.v. không thể chuyển đổi thành modpack — hãy sử
-    dụng "Tạo dự án mới" thay thế.
+  bindProjectTypeImmutableHint: Modrinth cố định loại dự án khi phiên bản đầu tiên được tải lên và không thể thay đổi sau đó. Các dự án bản nháp chưa có phiên bản nào vẫn có thể được liên kết ở đây, nhưng một dự án đã xuất bản dưới dạng mod/gói tài nguyên/v.v. không thể chuyển đổi thành modpack — hãy sử dụng "Tạo dự án mới" thay thế.
   bindProjectNoProjects: Không tìm thấy dự án Modrinth nào cho tài khoản của bạn.
   unbindProject: Hủy liên kết dự án
   unbindProjectConfirmTitle: Hủy liên kết dự án Modrinth?
-  unbindProjectConfirmMessage: Thao tác này chỉ xóa liên kết cục bộ giữa phiên bản
-    này và dự án Modrinth. Dự án và các phiên bản của nó trên Modrinth không bị
-    ảnh hưởng.
+  unbindProjectConfirmMessage: Thao tác này chỉ xóa liên kết cục bộ giữa phiên bản này và dự án Modrinth. Dự án và các phiên bản của nó trên Modrinth không bị ảnh hưởng.
   editProject: Chỉnh sửa dự án
   projectDiscovery: Khám phá và khả năng tương thích
   projectGallery: Thư viện ảnh
@@ -1411,11 +1248,8 @@ modpack:
   publishLicense: ID Giấy phép
   publishLogin: Đăng nhập vào Modrinth
   publishFiles: tệp đã chọn
-  publishLinkageSummary: '{linked} trong tổng số {total} mod/gói tài nguyên/gói
-    shader sẽ được liên kết trực tiếp với liên kết tải xuống Modrinth thay vì
-    được tải lên.'
-  publishLinkageEmbeddedSummary: '{count} tệp không thể liên kết và sẽ được tải
-    lên (nhúng) cùng với phiên bản này.'
+  publishLinkageSummary: '{linked} trong tổng số {total} mod/gói tài nguyên/gói shader sẽ được liên kết trực tiếp với liên kết tải xuống Modrinth thay vì được tải lên.'
+  publishLinkageEmbeddedSummary: '{count} tệp không thể liên kết và sẽ được tải lên (nhúng) cùng với phiên bản này.'
   publishLinkageShowFiles: Hiển thị các tệp bắt buộc phải tải lên
   publishLinkageReason:
     missing-file: Không tìm thấy tệp trên ổ đĩa
@@ -1451,15 +1285,13 @@ modpack:
   visibilityPublic: Công khai
   visibilityUnlisted: Không công khai
 modpackImportConfirm:
-  description: Phát hiện bạn thả một tệp vào trình khởi chạy. Bạn có đang cố gắng
-    nhập một modpack không?
+  description: Phát hiện bạn thả một tệp vào trình khởi chạy. Bạn có đang cố gắng nhập một modpack không?
   title: Bạn có đang cố gắng nhập một modpack không?
 modpackUpdateOrCreate:
   pickTarget: "Hoặc cập nhật trực tiếp một phiên bản hiện có bằng gói mod này:"
   selectInstance: "Chọn phiên bản để cập nhật"
   createNew: Tạo mới
-  description: Một phiên bản "{name}" cho modpack này đã tồn tại. Bạn muốn cập
-    nhật nó hay tạo một phiên bản mới?
+  description: Một phiên bản "{name}" cho modpack này đã tồn tại. Bạn muốn cập nhật nó hay tạo một phiên bản mới?
   title: Phiên bản đã tồn tại
   update: Cập nhật phiên bản hiện có
 modrinth:
@@ -1589,8 +1421,7 @@ modrinth:
   license: Giấy phép
   licenses:
     name: Giấy phép
-  loginHint: Thao tác này yêu cầu tài khoản Modrinth. Trình khởi chạy sẽ mở một
-    cửa sổ trình duyệt để đăng nhập vào Modrinth.
+  loginHint: Thao tác này yêu cầu tài khoản Modrinth. Trình khởi chạy sẽ mở một cửa sổ trình duyệt để đăng nhập vào Modrinth.
   loginTitle: Đăng nhập vào Modrinth
   modLoaders:
     name: Mod Loader
@@ -1625,21 +1456,15 @@ modrinthCard:
 multiplayer:
   joinDiscord: Tham gia Discord
   openConsumerPortal: Mở Cổng thông tin khách hàng
-  refundHint: Bạn cần hoàn tiền? Hãy truy cập Cổng thông tin khách hàng Waffo để
-    quản lý đơn hàng và gói đăng ký.
-  togetherSupportHint: Nếu chế độ nhiều người chơi không hoạt động, hãy tham gia
-    Discord và liên hệ với nhóm phát triển. Chúng tôi sẽ giúp bạn giải quyết vấn
-    đề.
-  autoShareAmbiguous: Có nhiều trò chơi đang chạy. Hãy chọn phiên bản đang lưu trữ
-    thế giới LAN để XMCL có thể chia sẻ.
+  refundHint: Bạn cần hoàn tiền? Hãy truy cập Cổng thông tin khách hàng Waffo để quản lý đơn hàng và gói đăng ký.
+  togetherSupportHint: Nếu chế độ nhiều người chơi không hoạt động, hãy tham gia Discord và liên hệ với nhóm phát triển. Chúng tôi sẽ giúp bạn giải quyết vấn đề.
+  autoShareAmbiguous: Có nhiều trò chơi đang chạy. Hãy chọn phiên bản đang lưu trữ thế giới LAN để XMCL có thể chia sẻ.
   editSharingScope: Chỉnh sửa phạm vi chia sẻ
   gameAvailable: Có trò chơi LAN
   joinGame: Tham gia trò chơi
   noRunningInstanceToShare: Hãy khởi chạy trò chơi trước khi chỉnh sửa phạm vi chia sẻ
   updateSharedInstanceConfirm: Cập nhật và khởi chạy
-  updateSharedInstanceDescription: Các mod được chia sẻ khác với {instance}. Cập
-    nhật phiên bản này để khớp với máy chủ trước khi khởi chạy? Các tệp hiện có
-    đã thay đổi sẽ được sao lưu.
+  updateSharedInstanceDescription: Các mod được chia sẻ khác với {instance}. Cập nhật phiên bản này để khớp với máy chủ trước khi khởi chạy? Các tệp hiện có đã thay đổi sẽ được sao lưu.
   updateSharedInstanceTitle: Cập nhật phiên bản được chia sẻ?
   addFunds: Thêm tiền
   availableBalance: Số dư khả dụng
@@ -1651,24 +1476,17 @@ multiplayer:
   buyTogether: Mua Together
   cancelTogether: Hủy gói
   checkout: Mở trang thanh toán Waffo
-  connectionTogetherWarning: Một thành viên trong phòng đã không thể kết nối với
-    bạn trong một thời gian. Hãy thử XMCL Together để cải thiện kết nối cho mọi
-    người trong phòng. Chỉ chủ phòng cần Together.
-  masterPurchaseHint: Chỉ chủ phòng cần Together Home để cải thiện kết nối cho mọi
-    người trong phòng.
-  natTogetherWarning: Bộ định tuyến của bạn có thể gặp khó khăn khi kết nối với
-    chủ phòng. Nếu kết nối thất bại, hãy thử XMCL Together để cải thiện kết nối
-    giữa bạn và bạn bè. Chỉ chủ phòng cần mua Together cho phòng.
+  connectionTogetherWarning: Một thành viên trong phòng đã không thể kết nối với bạn trong một thời gian. Hãy thử XMCL Together để cải thiện kết nối cho mọi người trong phòng. Chỉ chủ phòng cần Together.
+  masterPurchaseHint: Chỉ chủ phòng cần Together Home để cải thiện kết nối cho mọi người trong phòng.
+  natTogetherWarning: Bộ định tuyến của bạn có thể gặp khó khăn khi kết nối với chủ phòng. Nếu kết nối thất bại, hãy thử XMCL Together để cải thiện kết nối giữa bạn và bạn bè. Chỉ chủ phòng cần mua Together cho phòng.
   togetherName: Minecraft Together
   trialDescription: Một lần dùng thử trong 7 ngày với 1 GB lưu lượng relay.
   trialTitle: Dùng thử kết nối
   tryTogether: Dùng thử Together
   month: tháng
   orderStatus: 'Đơn hàng Waffo: {status}'
-  planDescription: 20 GB lưu lượng relay được quản lý mỗi tháng, cùng với hỗ trợ
-    AI khắc phục sự cố modpack.
-  waffoHint: Thanh toán được hoàn tất an toàn trên Waffo Pancake. XMCL không bao
-    giờ nhận số thẻ của bạn.
+  planDescription: 20 GB lưu lượng relay được quản lý mỗi tháng, cùng với hỗ trợ AI khắc phục sự cố modpack.
+  waffoHint: Thanh toán được hoàn tất an toàn trên Waffo Pancake. XMCL không bao giờ nhận số thẻ của bạn.
   subscription:
     active: Đang hoạt động
     cancelled: Đã hủy
@@ -1678,14 +1496,12 @@ multiplayer:
     available: Có bản dùng thử miễn phí
     expired: Đã dùng bản dùng thử
     unavailable: Không có bản dùng thử
-  loginRequiredDescription: Chế độ nhiều người chơi P2P sử dụng dịch vụ trực tuyến
-    XMCL. Hãy đăng nhập vào Tài khoản XMCL để tiếp tục.
+  loginRequiredDescription: Chế độ nhiều người chơi P2P sử dụng dịch vụ trực tuyến XMCL. Hãy đăng nhập vào Tài khoản XMCL để tiếp tục.
   loginRequiredTitle: Đăng nhập để chơi nhiều người P2P
   complete: Hoàn tất
   confirm: Xác nhận
   connectionError: Lỗi kết nối
-  connectionFailedHint: Không thể thiết lập kết nối. Hãy kiểm tra xem cả hai máy
-    có loại NAT tương thích hay không.
+  connectionFailedHint: Không thể thiết lập kết nối. Hãy kiểm tra xem cả hai máy có loại NAT tương thích hay không.
   connections: Các kết nối
   copied: Đã sao chép!
   copy: Sao chép
@@ -1700,8 +1516,7 @@ multiplayer:
   disconnectDescription: Bạn có chắc chắn muốn ngắt kết nối với người dùng {user}({id}) không?
   disconnected: đã ngắt kết nối
   enterRemoteToken: Nhập token từ xa
-  enterRemoteTokenHint: Sau khi đối tác nhập token của bạn, bạn cần nhập token của
-    họ vào vùng văn bản bên dưới. Nhấp xác nhận để kết nối.
+  enterRemoteTokenHint: Sau khi đối tác nhập token của bạn, bạn cần nhập token của họ vào vùng văn bản bên dưới. Nhấp xác nhận để kết nối.
   exposedPortDescription: Cổng bạn đã mở cho các máy khác
   exposedPorts: Các cổng đã chuyển tiếp
   gatheringIce: |
@@ -1714,8 +1529,7 @@ multiplayer:
   joinOrCreateGroup: Tham gia / Tạo nhóm
   joinOrCreateGroupHint: Nhận ID nhóm từ bạn bè của bạn hoặc tự tạo một nhóm
   kernel: Nhân P2P (P2P Kernel)
-  kernelDescription: Sử dụng WebRTC gốc hoặc node-datachannel. Chỉ chuyển đổi tùy
-    chọn này khi kết nối P2P thỉnh thoảng làm sập cửa sổ trình khởi chạy.
+  kernelDescription: Sử dụng WebRTC gốc hoặc node-datachannel. Chỉ chuyển đổi tùy chọn này khi kết nối P2P thỉnh thoảng làm sập cửa sổ trình khởi chạy.
   leaveGroup: Rời nhóm
   localToken: Token cục bộ
   manualConnect: Kết nối thủ công
@@ -1725,8 +1539,7 @@ multiplayer:
   otherExposedPortDescription: Cổng được chuyển tiếp bởi {user}
   placeholder: Kết nối với những người dùng khác để chơi Minecraft qua mạng LAN!
   previous: Quay lại
-  receiveHint: Sau khi đối tác nhập token của bạn, kết nối sẽ tự động được tạo.
-    Bây giờ bạn có thể đóng hộp thoại.
+  receiveHint: Sau khi đối tác nhập token của bạn, kết nối sẽ tự động được tạo. Bây giờ bạn có thể đóng hộp thoại.
   receiveRemoteTokenHint: Vui lòng nhập token của đối tác tại đây.
   remoteToken: Token từ xa
   routerInfo: Thông tin bộ định tuyến (Router)
@@ -1738,8 +1551,7 @@ multiplayer:
   connectedToMaster: Đã kết nối với chủ phòng
   directConnection: Trực tiếp
   master: Chủ phòng
-  masterHostsGameHint: Chủ phòng là trung tâm kết nối và phải lưu trữ thế giới LAN
-    Minecraft. Hãy chuyển quyền chủ phòng trước khi thay đổi máy chủ lưu trữ.
+  masterHostsGameHint: Chủ phòng là trung tâm kết nối và phải lưu trữ thế giới LAN Minecraft. Hãy chuyển quyền chủ phòng trước khi thay đổi máy chủ lưu trữ.
   member: Thành viên
   joinCreatesMissingRoomHint: Nếu phòng này không tồn tại, bạn sẽ tạo phòng và trở thành chủ phòng.
   relayConnection: Chuyển tiếp
@@ -1757,8 +1569,7 @@ multiplayer:
   billingServersNone: "Chưa có máy chủ đám mây nào đang hoạt động."
   billingAiTroubleshootingTitle: "Chẩn đoán AI"
   billingAiTroubleshootingRemaining: "Còn {remaining} / {included} lượt miễn phí"
-  billingAiTroubleshootingHint: "Không giới hạn lượt hội thoại cho mỗi sự cố. Lượt
-    vượt mức sẽ tính từ số dư."
+  billingAiTroubleshootingHint: "Không giới hạn lượt hội thoại cho mỗi sự cố. Lượt vượt mức sẽ tính từ số dư."
   p2pQuickDiagLabel: "Chẩn đoán AI nhanh:"
   p2pDiagCantConnect: "P2P không kết nối được"
   p2pDiagFriendCantJoin: "Bạn bè không vào được phòng"
@@ -1843,8 +1654,7 @@ relative:
   minutesAgo: '{count} phút trước | {count} phút trước'
   secondsAgo: '{count} giây trước | {count} giây trước'
 resourceError:
-  body: '"{path}" không thể phân tích cú pháp ({code}). Tệp có thể bị hỏng, bị
-    khóa hoặc chưa hoàn tất. Thử tải lại hoặc xóa nó đi.'
+  body: '"{path}" không thể phân tích cú pháp ({code}). Tệp có thể bị hỏng, bị khóa hoặc chưa hoàn tất. Thử tải lại hoặc xóa nó đi.'
   title: Không thể đọc {file}
 blueprint:
   name: Bản thiết kế | Bản thiết kế
@@ -1857,8 +1667,7 @@ blueprint:
   import: Nhập
   openFolder: Mở thư mục
   refresh: Làm mới
-  empty: Không tìm thấy bản thiết kế nào. Hãy nhập một tệp .litematic / .schem /
-    .nbt hoặc duyệt qua chợ.
+  empty: Không tìm thấy bản thiết kế nào. Hãy nhập một tệp .litematic / .schem / .nbt hoặc duyệt qua chợ.
   dropHint: Thả các tệp bản thiết kế (.litematic / .schem / .nbt) vào đây để nhập.
   selectHint: Chọn một bản thiết kế để xem trước.
   blocks: '{count} khối'
@@ -1876,8 +1685,7 @@ blueprint:
   noDescription: Không có mô tả nào được cung cấp.
   loadMore: Tải thêm
   cmsBrowseOnly: Nguồn này chỉ hỗ trợ duyệt xem; hãy mở trang web để tải xuống.
-  mixedSources: Kết quả được tổng hợp từ tất cả các nguồn. Một số nguồn chỉ hỗ trợ
-    duyệt xem — hãy mở trang web của họ để tải xuống.
+  mixedSources: Kết quả được tổng hợp từ tất cả các nguồn. Một số nguồn chỉ hỗ trợ duyệt xem — hãy mở trang web của họ để tải xuống.
   formats:
     structure: Cấu trúc Vanilla
   preview:
@@ -1885,8 +1693,7 @@ blueprint:
     loading: Đang tải xem trước...
     empty: Bản thiết kế này không có khối nào để hiển thị.
     hint: '{count} khối · {x}×{y}×{z}'
-    controls: 'WASD: di chuyển · Space/Shift: lên/xuống · Kéo: xoay nhìn · Cuộn: thu
-      phóng'
+    controls: 'WASD: di chuyển · Space/Shift: lên/xuống · Kéo: xoay nhìn · Cuộn: thu phóng'
   convert:
     title: Chuyển đổi định dạng
     hint: Chuyển đổi bản thiết kế này sang định dạng khác. Một tệp mới sẽ được tạo.
@@ -1896,8 +1703,7 @@ blueprint:
     title: Thay thế các khối
     simple: Đơn giản
     precise: Chính xác
-    simpleHint: Chỉ so khớp theo ID khối, giữ nguyên các thuộc tính trạng thái khối
-      hiện có.
+    simpleHint: Chỉ so khớp theo ID khối, giữ nguyên các thuộc tính trạng thái khối hiện có.
     preciseHint: So khớp toàn bộ trạng thái khối (ID + thuộc tính) và thay thế hoàn toàn.
     from: Từ
     to: Đến
@@ -1908,18 +1714,14 @@ resourcepack:
   compatible: Định dạng tương thích {format} với {version}
   defaultDescription: Diện mạo mặc định của Minecraft
   delete:
-    content: Thao tác này sẽ xóa tệp gói tài nguyên khỏi đĩa và không thể hoàn tác.
-      Bạn có chắc chắn muốn làm điều này không?
+    content: Thao tác này sẽ xóa tệp gói tài nguyên khỏi đĩa và không thể hoàn tác. Bạn có chắc chắn muốn làm điều này không?
     title: Xóa gói tài nguyên
   dropHint: Thả thư mục/tệp zip của Gói tài nguyên vào đây để nhập.
   enable: Đã bật {count} gói tài nguyên
-  incompatible: Định dạng gói tài nguyên không tương thích ({format}). Phù hợp với
-    {accept}. Hiện tại là {actual}.
+  incompatible: Định dạng gói tài nguyên không tương thích ({format}). Phù hợp với {accept}. Hiện tại là {actual}.
   name: Gói tài nguyên | Gói tài nguyên
   linkShared: Chia sẻ các gói tài nguyên giữa các phiên bản
-  linkSharedHint: Liên kết thư mục resourcepacks của phiên bản này với thư mục
-    chia sẻ chung để tất cả các phiên bản đều nhìn thấy cùng một gói tài nguyên.
-    Các gói hiện có sẽ được gộp vào thư mục chia sẻ.
+  linkSharedHint: Liên kết thư mục resourcepacks của phiên bản này với thư mục chia sẻ chung để tất cả các phiên bản đều nhìn thấy cùng một gói tài nguyên. Các gói hiện có sẽ được gộp vào thư mục chia sẻ.
   noLocalPacksFound: Không tìm thấy gói tài nguyên cục bộ nào khớp với tìm kiếm của bạn.
   noPacks: Không tìm thấy gói tài nguyên nào
   noPacksInstalled: Bạn chưa cài đặt gói tài nguyên nào.
@@ -1937,8 +1739,7 @@ save:
     zoomOut: Thu nhỏ
     loading: Đang tải tiến trình…
     noData: Không tìm thấy tiến trình
-    noDataHint: Chơi trong thế giới này để ghi lại tiến trình, thống kê và tiến độ
-      nhiệm vụ.
+    noDataHint: Chơi trong thế giới này để ghi lại tiến trình, thống kê và tiến độ nhiệm vụ.
     quests: Nhiệm vụ
     advancements: Tiến trình
     done: Hoàn thành
@@ -1954,8 +1755,7 @@ save:
     name: Sao chép thế giới
   createNew: Tạo thế giới mới
   createdWorlds: Bạn có {count} thế giới
-  deleteHint: Thao tác này không thể hoàn tác. Bạn sẽ mất dữ liệu thế giới vĩnh
-    viễn. Bạn có chắc chắn muốn xóa thế giới này không?
+  deleteHint: Thao tác này không thể hoàn tác. Bạn sẽ mất dữ liệu thế giới vĩnh viễn. Bạn có chắc chắn muốn xóa thế giới này không?
   deleteTitle: Xóa thế giới
   difficulty: Độ khó
   dropHint: Thả tệp zip của thế giới vào đây để nhập
@@ -1971,9 +1771,7 @@ save:
   gameMode: Chế độ chơi
   independent: Phiên bản sử dụng thư mục lưu trữ độc lập
   linkShared: Chia sẻ thế giới giữa các phiên bản
-  linkSharedHint: Liên kết thư mục saves của phiên bản này với thư mục chia sẻ
-    chung để tất cả các phiên bản dùng chung thế giới. Các thế giới hiện có sẽ
-    được gộp vào thư mục chia sẻ.
+  linkSharedHint: Liên kết thư mục saves của phiên bản này với thư mục chia sẻ chung để tất cả các phiên bản dùng chung thế giới. Các thế giới hiện có sẽ được gộp vào thư mục chia sẻ.
   launchOnStartupUnsupported: Yêu cầu Minecraft 1.20+. Instance này dùng {version}.
   pinnedHeader: 'đã ghim: {name}'
   launchTargetHint: "Khởi động thẳng vào thế giới này"
@@ -1998,14 +1796,11 @@ save:
   clearSelection: Xóa vùng chọn
   copyChunks: Sao chép Chunk
   pasteChunks: Dán {count} Chunk
-  pasteChunksPlaceHint: Di chuyển chuột để định vị {count} chunk, sau đó nhấp để
-    dán. Các chunk hiện tại tại đích sẽ bị ghi đè. Nhấn Esc để hủy.
+  pasteChunksPlaceHint: Di chuyển chuột để định vị {count} chunk, sau đó nhấp để dán. Các chunk hiện tại tại đích sẽ bị ghi đè. Nhấn Esc để hủy.
   pasteChunksCancel: Hủy
   deleteChunks: Xóa Chunk
   deleteChunksTitle: Xóa các chunk đã chọn
-  deleteChunksHint: Xóa {count} chunk đã chọn? Thao tác này không thể hoàn tác.
-    Các chunk này sẽ được tái tạo lại vào lần tới khi khu vực được tải trong
-    game.
+  deleteChunksHint: Xóa {count} chunk đã chọn? Thao tác này không thể hoàn tác. Các chunk này sẽ được tái tạo lại vào lần tới khi khu vực được tải trong game.
   mapLoading: Đang tải bản đồ…
   noRegions: Thế giới này không có phân vùng nào được tạo ra để xem trước.
   dimOverworld: Thế giới thường (Overworld)
@@ -2058,8 +1853,7 @@ screenshots:
   exportSelectedTitle: Chọn thư mục xuất
   exportSelectedSuccess: Đã xuất thành công {count} ảnh chụp màn hình
   deleteConfirmTitle: Xóa ảnh chụp màn hình?
-  deleteConfirmMessage: Bạn có chắc chắn muốn xóa {count} ảnh chụp màn hình không?
-    Thao tác này không thể hoàn tác.
+  deleteConfirmMessage: Bạn có chắc chắn muốn xóa {count} ảnh chụp màn hình không? Thao tác này không thể hoàn tác.
   deleteSuccess: Đã xóa ảnh chụp màn hình thành công
   selectedCount: 'Đã chọn: {count}'
   selectAll: Chọn tất cả
@@ -2083,8 +1877,7 @@ screenshots:
   editorTitle: Chỉnh sửa ảnh chụp màn hình
   layer: Lớp
   dragToMove: Kéo để di chuyển
-  transformHint: Kéo vùng chọn để di chuyển • Kéo các tay cầm để đổi kích thước •
-    Nhấn Enter để xác nhận
+  transformHint: Kéo vùng chọn để di chuyển • Kéo các tay cầm để đổi kích thước • Nhấn Enter để xác nhận
   customColor: Màu tùy chỉnh
   fill: Tô màu
   brushPreview: Xem trước kích thước cọ
@@ -2163,18 +1956,14 @@ server:
   boundUpstreamHint: Bản cài đặt này sẽ đi theo phiên bản Minecraft của máy chủ được liên kết.
   creationHint: Vui lòng điền địa chỉ máy chủ và ping máy chủ
   editServer: Chỉnh sửa máy chủ
-  emptyHint: Chưa có máy chủ nào trong servers.dat của bản cài đặt này. Hãy thêm
-    một máy chủ.
+  emptyHint: Chưa có máy chủ nào trong servers.dat của bản cài đặt này. Hãy thêm một máy chủ.
   entryCount: '{count} máy chủ'
   expectedVersions: Phiên bản được hỗ trợ
   export: Xuất máy chủ
-  exportNoFilesHint: Không tìm thấy tệp máy chủ nào. Bạn có thể chạy máy chủ cục
-    bộ một lần để tạo một số tệp.
-  exportStandaloneHint: "Chưa có tệp ghi đè máy chủ tùy chỉnh — quá trình xuất sẽ
-    gộp {count} tệp tương thích máy chủ từ phiên bản này."
+  exportNoFilesHint: Không tìm thấy tệp máy chủ nào. Bạn có thể chạy máy chủ cục bộ một lần để tạo một số tệp.
+  exportStandaloneHint: "Chưa có tệp ghi đè máy chủ tùy chỉnh — quá trình xuất sẽ gộp {count} tệp tương thích máy chủ từ phiên bản này."
   exportOption: Tùy chọn xuất máy chủ
-  exportSSHAuthenticationFailed: Tất cả các phương thức xác thực đều thất bại. Vui
-    lòng kiểm tra tên đăng nhập/mật khẩu hoặc khóa riêng tư.
+  exportSSHAuthenticationFailed: Tất cả các phương thức xác thực đều thất bại. Vui lòng kiểm tra tên đăng nhập/mật khẩu hoặc khóa riêng tư.
   exportSSHOptions: Tùy chọn SSH
   exportSSHPrivateKeyPath: Đường dẫn khóa riêng SSH
   exportSSHRemotePath: Đường dẫn máy chủ từ xa
@@ -2226,8 +2015,7 @@ server:
   remoteNoWorldSelected: Chưa chọn thế giới nào
   remoteJavaRequired: Không tìm thấy Java trên máy chủ Linux từ xa.
   remoteLinuxRequired: Chỉ hỗ trợ máy chủ Linux qua SSH.
-  remoteNotConfiguredHint: Điền thông tin kết nối ở trên và lưu để kích hoạt trạng
-    thái, quản lý dịch vụ và xem nhật ký.
+  remoteNotConfiguredHint: Điền thông tin kết nối ở trên và lưu để kích hoạt trạng thái, quản lý dịch vụ và xem nhật ký.
   remotePathNotWritable: Thư mục trên máy chủ từ xa không có quyền ghi.
   remotePathWritable: Thư mục có thể ghi
   remotePolicyInitialize: Khởi tạo một lần
@@ -2268,15 +2056,13 @@ server:
   remoteStopWatchLog: Dừng theo dõi
   remoteTestConnection: Kiểm tra kết nối
   remoteTestConnectionSuccess: Kết nối thành công.
-  remoteUninstallConfirmMessage: Thao tác này sẽ gỡ bỏ đơn vị systemd trên máy chủ
-    từ xa. Tệp máy chủ sẽ được giữ nguyên.
+  remoteUninstallConfirmMessage: Thao tác này sẽ gỡ bỏ đơn vị systemd trên máy chủ từ xa. Tệp máy chủ sẽ được giữ nguyên.
   remoteUninstallService: Gỡ cài đặt dịch vụ
   remoteRunInstall: Cài đặt hoặc sửa chữa
   remoteWatchLog: Xem nhật ký trực tiếp
   remoteWorldAlways: Thay thế trong mỗi lần đồng bộ
   remoteWorldDeployment: Triển khai thế giới
-  remoteWorldDeploymentHint: Đồng bộ định kỳ không bao giờ tải lên dữ liệu thế
-    giới trừ khi chính sách này cho phép.
+  remoteWorldDeploymentHint: Đồng bộ định kỳ không bao giờ tải lên dữ liệu thế giới trừ khi chính sách này cho phép.
   remoteWorldFirstInstall: Chỉ khởi tạo khi máy chủ chưa có thế giới
   remoteWorldNever: Không bao giờ tải lên thế giới
   remoteWorldPresent: Thế giới trên máy chủ đích
@@ -2313,33 +2099,26 @@ server:
   versionHint: Phiên bản Minecraft cần Ping
   worldPreserve: Bảo lưu thế giới trên máy chủ đích
   targetTogether: "XMCL Together"
-  targetTogetherHint: "Máy chủ đám mây được quản lý qua XMCL Together — triển khai
-    modpack của phiên bản này và chỉ trả phí khi đang chạy."
+  targetTogetherHint: "Máy chủ đám mây được quản lý qua XMCL Together — triển khai modpack của phiên bản này và chỉ trả phí khi đang chạy."
 serverStatus:
   nohost: Không tìm thấy máy chủ!
   ping: Đang ping...
   refuse: Máy chủ từ chối!
   timeout: Kết nối máy chủ hết thời gian!
 setting:
-  aboutLauncherNotice: KHÔNG PHẢI SẢN PHẨM CHÍNH THỨC CỦA MINECRAFT. KHÔNG ĐƯỢC
-    PHÊ DUYỆT BỞI HOẶC LIÊN KẾT VỚI MOJANG HOẶC MICROSOFT.
+  aboutLauncherNotice: KHÔNG PHẢI SẢN PHẨM CHÍNH THỨC CỦA MINECRAFT. KHÔNG ĐƯỢC PHÊ DUYỆT BỞI HOẶC LIÊN KẾT VỚI MOJANG HOẶC MICROSOFT.
   about: Giới thiệu
-  aboutBmclDescription: BMCL API cung cấp các bản tải xuống thuận tiện cho người
-    dùng tại Trung Quốc Đại Lục
+  aboutBmclDescription: BMCL API cung cấp các bản tải xuống thuận tiện cho người dùng tại Trung Quốc Đại Lục
   aboutContributors: 🧑‍💻 Những người đóng góp 🧑‍💻
-  aboutDenoDescription: XMCL tận dụng nền tảng tiện lợi của Deno Deploy cho các
-    ứng dụng JavaScript không máy chủ (serverless)
+  aboutDenoDescription: XMCL tận dụng nền tảng tiện lợi của Deno Deploy cho các ứng dụng JavaScript không máy chủ (serverless)
   aboutLicense: GIẤY PHÉP MIT
-  aboutLicenseInfo: Ký mã Windows miễn phí được cung cấp bởi SignPath.io, chứng
-    chỉ bởi SignPath Foundation
+  aboutLicenseInfo: Ký mã Windows miễn phí được cung cấp bởi SignPath.io, chứng chỉ bởi SignPath Foundation
   aboutSponsors: 😇 Nhà tài trợ 😇
   advancedJavaOptions: Tùy chọn Java nâng cao
   advancedSettings: Cài đặt nâng cao
   advancedSettingsHint: Vùng nguy hiểm - đặt lại hoặc quản lý dữ liệu trình khởi chạy
   aiAgentApiKey: Khóa API trợ lý AI
-  aiAgentApiKeyDescription: Cấu hình một nhà cung cấp tương thích OpenAI, chẳng
-    hạn OpenAI hoặc gateway cho Claude. Khóa được lưu trữ cục bộ trên thiết bị
-    này.
+  aiAgentApiKeyDescription: Cấu hình một nhà cung cấp tương thích OpenAI, chẳng hạn OpenAI hoặc gateway cho Claude. Khóa được lưu trữ cục bộ trên thiết bị này.
   aiAgentApiKeyPlaceholder: Khóa API của nhà cung cấp OpenAI hoặc Claude
   aiAgentEndpoint: Máy chủ trợ lý AI (Endpoint)
   aiAgentEndpointDescription: URL endpoint cho việc hoàn thành chat.
@@ -2352,8 +2131,7 @@ setting:
     official: Chính thức (Mojang)
   appearance: Giao diện
   appearanceDescription: Tùy chỉnh giao diện của trình khởi chạy
-  appxUpdateHint: Trình khởi chạy sẽ tải xuống và chạy trình cài đặt. Nếu xuất
-    hiện lỗi khi cài đặt, vui lòng chạy nó thủ công.
+  appxUpdateHint: Trình khởi chạy sẽ tải xuống và chạy trình cài đặt. Nếu xuất hiện lỗi khi cài đặt, vui lòng chạy nó thủ công.
   authenticationSettings: Xác thực
   backdropBlur: Làm mờ nền hậu cảnh
   backgroundColorAbove: Hiển thị màu nền dưới dạng lớp phủ
@@ -2411,54 +2189,44 @@ setting:
     globalToggle: Bật/Tắt CSS tùy chỉnh
     openInDialog: Mở trong hộp thoại trợ lý
     title: CSS tùy chỉnh
-    warning: CSS tùy chỉnh cho phép bạn tùy biến bất kỳ khía cạnh nào của trình khởi
-      chạy. Hãy cẩn thận khi dán mã CSS từ các nguồn không đáng tin cậy, vì nó
-      có thể thay đổi bố cục giao diện.
+    warning: CSS tùy chỉnh cho phép bạn tùy biến bất kỳ khía cạnh nào của trình khởi chạy. Hãy cẩn thận khi dán mã CSS từ các nguồn không đáng tin cậy, vì nó có thể thay đổi bố cục giao diện.
   darkTheme: Chủ đề
   darkThemeDescription: Chọn giữa chủ đề tối hoặc sáng
   devModeLabel: DEV
   developerMode: Chế độ nhà phát triển
   developerModeDescription: Chế độ nhà phát triển dùng để thử nghiệm các bản mod của riêng bạn
   apiEnvironment: Môi trường API
-  apiEnvironmentDescription: Chọn môi trường máy chủ XMCL để kết nối. Staging sử
-    dụng máy chủ thử nghiệm tách biệt và phiên đăng nhập riêng; cần khởi động
-    lại để áp dụng.
+  apiEnvironmentDescription: Chọn môi trường máy chủ XMCL để kết nối. Staging sử dụng máy chủ thử nghiệm tách biệt và phiên đăng nhập riêng; cần khởi động lại để áp dụng.
   apiEnvironmentOverriddenDescription: Được điều khiển bởi biến môi trường XMCL_API_ENV cho phiên này.
   apiEnvironmentProduction: Sản phẩm (xmcl.app)
   apiEnvironmentStaging: 'Thử nghiệm (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: Đang kết nối với API XMCL Staging
-    (api/ai/signaling-staging.xmcl.app). Nhấp để mở Cài đặt.
+  apiEnvironmentStagingTooltip: Đang kết nối với API XMCL Staging (api/ai/signaling-staging.xmcl.app). Nhấp để mở Cài đặt.
   apiEnvironmentRestartHint: Khởi động lại XMCL để áp dụng môi trường API mới.
   apiEnvironmentRestartNow: Khởi động lại ngay
   disableTelemetry: Vô hiệu hóa đo lường từ xa (Telemetry)
-  disableTelemetryDescription: XMCL sẽ thu thập dữ liệu về các sự kiện khởi chạy
-    trò chơi và đăng nhập của người dùng.
+  disableTelemetryDescription: XMCL sẽ thu thập dữ liệu về các sự kiện khởi chạy trò chơi và đăng nhập của người dùng.
   enableDedicatedGPUOptimization: Chỉ định GPU rời
   enableDedicatedGPUOptimizationDescription: Tùy chọn này sẽ chỉ định GPU rời (Dedicated GPU) cho tiến trình Minecraft.
   enableDiscord: Bật trạng thái hoạt động Discord (Rich Presence)
   enableDiscordDescription: Điều này sẽ cập nhật trạng thái Discord của trình khởi chạy
   enableSandbox: Bật hộp cát tiến trình
-  enableSandboxDescription: Cô lập các tiến trình Minecraft bằng hộp cát hệ điều
-    hành (AppContainer / Seatbelt / Bubblewrap) để bảo vệ tệp nhạy cảm.
+  enableSandboxDescription: Cô lập các tiến trình Minecraft bằng hộp cát hệ điều hành (AppContainer / Seatbelt / Bubblewrap) để bảo vệ tệp nhạy cảm.
   enterUrl: Nhập URL
   exportSettings: Xuất cài đặt
   exportSettingsHint: Lưu các cài đặt hiện tại của bạn vào một tệp
   general: Chung
   githubRelease: Bản phát hành Github
   globalJava: Java ưu tiên
-  globalJavaHint: Ở chế độ tự động, Java này được thử trước và chỉ quay lại dò tìm
-    tự động khi nó không tương thích với phiên bản trò chơi.
+  globalJavaHint: Ở chế độ tự động, Java này được thử trước và chỉ quay lại dò tìm tự động khi nó không tương thích với phiên bản trò chơi.
   globalSetting: Cài đặt phiên bản toàn cục
   globalSettingHint: Các phiên bản game sẽ sử dụng các cài đặt này theo mặc định.
   importSettings: Nhập cài đặt
   importSettingsHint: Tải các cài đặt từ một tệp đã xuất trước đó
   installJava: Cài đặt Java
   instanceTheme:
-    activeDescription: Phiên bản này đang sử dụng chủ đề tùy chỉnh. Bạn có thể xóa
-      nó để sử dụng chủ đề toàn cục.
-    description: Bật chủ đề tùy chỉnh cho phiên bản này. Điều này sẽ tạo một bản sao
-      từ chủ đề toàn cục hiện tại.
+    activeDescription: Phiên bản này đang sử dụng chủ đề tùy chỉnh. Bạn có thể xóa nó để sử dụng chủ đề toàn cục.
+    description: Bật chủ đề tùy chỉnh cho phiên bản này. Điều này sẽ tạo một bản sao từ chủ đề toàn cục hiện tại.
     name: Chủ đề phiên bản
   java: Thiết lập Java
   javaInstaller:
@@ -2477,11 +2245,9 @@ setting:
   layoutDescription: Chọn phong cách giao diện ưa thích của bạn
   layoutTitle: Bố cục giao diện
   expandNewInstances: 'Mở phiên bản mới ở chế độ mở rộng'
-  expandNewInstancesDescription: 'Phiên bản mới mở với bảng điều khiển mở rộng. Bố
-    cục của các phiên bản hiện có không thay đổi.'
+  expandNewInstancesDescription: 'Phiên bản mới mở với bảng điều khiển mở rộng. Bố cục của các phiên bản hiện có không thay đổi.'
   modrinthLayout: 'Giao diện phiên bản kiểu Modrinth'
-  modrinthLayoutDescription: 'Hiển thị phiên bản với tiêu đề biểu ngữ và thanh tab
-    theo kiểu ứng dụng Modrinth thay cho bố cục bảng điều khiển mặc định.'
+  modrinthLayoutDescription: 'Hiển thị phiên bản với tiêu đề biểu ngữ và thanh tab theo kiểu ứng dụng Modrinth thay cho bố cục bảng điều khiển mặc định.'
   modrinthLayoutOverview: 'Tổng quan'
   linuxEnableDedicatedGPUOptimization: Chỉ định bộ xử lý đồ họa rời
   linuxEnableDedicatedGPUOptimizationDescription: Tùy chọn này chỉ định một GPU rời cho tiến trình Minecraft.
@@ -2490,34 +2256,26 @@ setting:
   livePreview: Xem trước trực tiếp
   location: Vị trí lưu trữ
   linkedDirectoriesPrimary: Chính
-  linkedDirectoriesDescription: Quản lý thư mục trò chơi chính và liên kết thêm
-    các thư mục Minecraft khác để tải trực tiếp hồ sơ, mod và thế giới lưu mà
-    không cần sao chép
+  linkedDirectoriesDescription: Quản lý thư mục trò chơi chính và liên kết thêm các thư mục Minecraft khác để tải trực tiếp hồ sơ, mod và thế giới lưu mà không cần sao chép
   linkedDirectoriesAdd: Thêm thư mục
   linkedDirectoriesScanAll: Quét lại tất cả
   linkedDirectoriesScan: Quét lại thư mục
   linkedDirectoriesRename: Đổi tên thư mục
   linkedDirectoriesCount: '{count} hồ sơ'
   linkedDirectoriesUnlink: Hủy liên kết thư mục
-  linkedDirectoriesUnlinkHint: Ngắt kết nối thư mục khỏi trình khởi chạy (các tệp
-    trên ổ đĩa sẽ KHÔNG bị xóa)
+  linkedDirectoriesUnlinkHint: Ngắt kết nối thư mục khỏi trình khởi chạy (các tệp trên ổ đĩa sẽ KHÔNG bị xóa)
   linkedDirectoriesAdded: Đã liên kết "{name}" (tìm thấy {count} hồ sơ)
   linkedDirectoriesScanned: Quét hoàn tất ({count} hồ sơ đang hoạt động)
   linkedDirectoriesManagedError: Thư mục này đã được đặt làm thư mục trò chơi chính của bạn
   linkedDirectoriesAddError: Không thể liên kết thư mục đã chọn
   linkedDirectoriesConflictTitle: Tìm thấy hồ sơ trùng lặp
-  linkedDirectoriesConflictDescription: Cùng một hồ sơ được tìm thấy trong nhiều
-    thư mục. Chọn phiên bản thư mục để hiển thị (các tệp trên ổ đĩa sẽ không bị
-    xóa).
+  linkedDirectoriesConflictDescription: Cùng một hồ sơ được tìm thấy trong nhiều thư mục. Chọn phiên bản thư mục để hiển thị (các tệp trên ổ đĩa sẽ không bị xóa).
   linkedDirectoriesConflictKeepBoth: Hiển thị cả hai hồ sơ
   linkedDirectoriesConflictApply: Áp dụng lựa chọn
-  manualUpdateHint: Phiên bản này không thể cập nhật tự động. Vui lòng tải lại
-    trình khởi chạy từ trang web chính thức!
-  maunalUpdateHint: Phiên bản này không thể cập nhật tự động. Vui lòng tải lại
-    trình khởi chạy từ trang web!
+  manualUpdateHint: Phiên bản này không thể cập nhật tự động. Vui lòng tải lại trình khởi chạy từ trang web chính thức!
+  maunalUpdateHint: Phiên bản này không thể cập nhật tự động. Vui lòng tải lại trình khởi chạy từ trang web!
   maxSockets: Mỗi máy chủ
-  maxSocketsDescription: Giới hạn số lượng socket tối đa được phép trên mỗi máy
-    chủ hoặc tổng số tất cả máy chủ. 0 có nghĩa là không giới hạn.
+  maxSocketsDescription: Giới hạn số lượng socket tối đa được phép trên mỗi máy chủ hoặc tổng số tất cả máy chủ. 0 có nghĩa là không giới hạn.
   maxSocketsTitle: Số lượng socket HTTP tối đa
   memoryAssignment: Phân bổ bộ nhớ
   migrateFromOther: Nhập dữ liệu từ trình khởi chạy khác
@@ -2540,17 +2298,14 @@ setting:
     all: Tài cả
     legacy: Chỉ phiên bản Legacy
   resetAllSettings: Đặt lại tất cả cài đặt
-  resetAllSettingsConfirmMessage: Thao tác này sẽ xóa vĩnh viễn tất cả cài đặt,
-    tài khoản, phiên bản game, nhóm và dữ liệu bộ nhớ đệm. Thao tác này không
-    thể hoàn tác. Bạn có chắc chắn không?
+  resetAllSettingsConfirmMessage: Thao tác này sẽ xóa vĩnh viễn tất cả cài đặt, tài khoản, phiên bản game, nhóm và dữ liệu bộ nhớ đệm. Thao tác này không thể hoàn tác. Bạn có chắc chắn không?
   resetAllSettingsConfirmTitle: Đặt lại tất cả cài đặt?
   resetAllSettingsHint: Đặt lại trình khởi chạy về mặc định nhà sản xuất (xóa sạch mọi dữ liệu)
   resetAllSettingsSuccess: Tất cả cài đặt đã được đặt lại. Trình khởi chạy sẽ khởi động lại.
   resetSettingsError: 'Lỗi khi đặt lại cài đặt: {error}'
   resetToDefault: Đặt lại về mặc định
   resetTheme: Đặt lại giao diện
-  resetThemeConfirm: Đặt lại màu và cài đặt làm mờ của giao diện về mặc định? Các
-    cài đặt giao diện khác sẽ không thay đổi.
+  resetThemeConfirm: Đặt lại màu và cài đặt làm mờ của giao diện về mặc định? Các cài đặt giao diện khác sẽ không thay đổi.
   select: Chọn
   setAsBackground:
     failed: Không thể đặt hình ảnh làm hình nền
@@ -2602,8 +2357,7 @@ setting:
   sidebarNotchHideDelay: Độ trễ tự động ẩn
   sidebarNotchMaxInstances: Số phiên bản hiển thị
   sidebarAlwaysVisible: Luôn hiển thị
-  sidebarDragHint: Kéo các mục tại đây hoặc trực tiếp trên thanh bên để sắp xếp
-    lại hoặc chuyển giữa các phần. Mục Cài đặt luôn được giữ hiển thị.
+  sidebarDragHint: Kéo các mục tại đây hoặc trực tiếp trên thanh bên để sắp xếp lại hoặc chuyển giữa các phần. Mục Cài đặt luôn được giữ hiển thị.
   sidebarDragNotchHint: Kéo để di chuyển tự do hoặc thả gần cạnh để neo lại
   sidebarSectionTop: Phần trên
   sidebarSectionBottom: Phần dưới
@@ -2664,8 +2418,7 @@ setting:
   themeShareDescription: Bạn có thể chia sẻ chủ đề này với bạn bè của mình.
   themeStore:
     description: Lưu và quản lý chủ đề toàn cục
-    loadConfirmMessage: Tải một chủ đề đã lưu sẽ thay thế chủ đề hiện tại của bạn.
-      Vui lòng sao lưu nếu cần.
+    loadConfirmMessage: Tải một chủ đề đã lưu sẽ thay thế chủ đề hiện tại của bạn. Vui lòng sao lưu nếu cần.
     loadConfirmTitle: Thay thế chủ đề hiện tại?
     loadTheme: Tải chủ đề
     name: Cửa hàng chủ đề
@@ -2677,16 +2430,12 @@ setting:
     themeNameHint: Tên được sử dụng để lưu trữ chủ đề này
   update: Cập nhật
   useBmclAPI: Sử dụng BMCL API
-  useBmclAPIDescription: Sử dụng BMCLAPI để tải xuống Minecraft khi bạn ở Trung
-    Quốc Đại Lục. (Điều này không ảnh hưởng đến bạn nếu bạn không ở Trung Quốc
-    Đại Lục)
+  useBmclAPIDescription: Sử dụng BMCLAPI để tải xuống Minecraft khi bạn ở Trung Quốc Đại Lục. (Điều này không ảnh hưởng đến bạn nếu bạn không ở Trung Quốc Đại Lục)
   useProxy: Proxy HTTP
   useProxyDescription: Địa chỉ máy chủ proxy cho các yêu cầu http
   viewBackgroundMusic: Xem danh sách nhạc
   multiplayerTransport: Giao thức truyền tải Together
-  multiplayerTransportDescription: Chọn bản triển khai WebRTC được sử dụng bởi
-    Together. Việc thay đổi giao thức truyền tải sẽ ngắt kết nối các đồng nghiệp
-    đang hoạt động.
+  multiplayerTransportDescription: Chọn bản triển khai WebRTC được sử dụng bởi Together. Việc thay đổi giao thức truyền tải sẽ ngắt kết nối các đồng nghiệp đang hoạt động.
   aiAgentApiKeyClear: Xóa khóa
   aiAgentApiKeyEmpty: Dán khóa API của bạn
   aiAgentApiKeyNotNeeded: Không yêu cầu
@@ -2696,9 +2445,7 @@ setting:
   aiAgentBuiltin: Tích hợp sẵn
   aiAgentCustom: Tùy chỉnh
   agentControl: Điều khiển tác nhân
-  agentControlDescription: Máy chủ MCP loopback trên máy này. Nó không đăng nhập
-    và không đọc token tài khoản. Máy khách cục bộ có thể dùng các phiên bản của
-    trình khởi chạy và sửa tệp bên trong chúng.
+  agentControlDescription: Máy chủ MCP loopback trên máy này. Nó không đăng nhập và không đọc token tài khoản. Máy khách cục bộ có thể dùng các phiên bản của trình khởi chạy và sửa tệp bên trong chúng.
   agentControlEnabled: Bật điều khiển tác nhân
   agentControlEnabledDescription: Lắng nghe trên 127.0.0.1 khi trình khởi chạy đang chạy. Tắt sẽ dừng máy chủ.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED ghi đè công tắc này.
@@ -2712,39 +2459,27 @@ setting:
   appImageSelfMode: XMCL tự quản lý (tôi sở hữu AppImage này)
   appImageAutoDownload: Tự động tải xuống bản cập nhật
   appImageAutoInstall: Cài đặt bản cập nhật đã tải xuống khi thoát
-  appImageExternalUpdateHint: Nếu cài đặt qua trình quản lý ứng dụng, hãy cập nhật
-    ở đó và giữ chế độ bên ngoài. Nếu không, hãy tự thay thế AppImage tại đường
-    dẫn hiện tại. Trong chế độ bên ngoài, XMCL không tải xuống hoặc cài đặt bản
-    cập nhật và không thay đổi bản ghi của trình quản lý ứng dụng hay mục trên
-    màn hình nền.
-  appImageSelfUpdateHint: Chỉ chọn tự quản lý cho AppImage do bạn tự quản lý,
-    không phải do trình quản lý ứng dụng quản lý. Bản cập nhật tích hợp yêu cầu
-    đường dẫn tuyệt đối đến AppImage và tên tệp không chứa số phiên bản (ví dụ
-    xmcl.AppImage). Nếu tên chứa phiên bản như 0.73.0, hãy thoát XMCL, tự đổi
-    tên tệp, cập nhật mục trên màn hình nền để trỏ đến đường dẫn cố định đó, rồi
-    khởi chạy lại ứng dụng. Trước khi thực hiện, bạn vẫn phải cập nhật thủ công.
-    XMCL sẽ không đổi tên tệp giúp bạn. Sau khi đổi chế độ, hãy kiểm tra bản cập
-    nhật lại.
-  themeExportZip: Xuất .zip
+  appImageExternalUpdateHint: Nếu cài đặt qua trình quản lý ứng dụng, hãy cập nhật ở đó và giữ chế độ bên ngoài. Nếu không, hãy tự thay thế AppImage tại đường dẫn hiện tại. Trong chế độ bên ngoài, XMCL không tải xuống hoặc cài đặt bản cập nhật và không thay đổi bản ghi của trình quản lý ứng dụng hay mục trên màn hình nền.
+  appImageSelfUpdateHint: Chỉ chọn tự quản lý cho AppImage do bạn tự quản lý, không phải do trình quản lý ứng dụng quản lý. Bản cập nhật tích hợp yêu cầu đường dẫn tuyệt đối đến AppImage và tên tệp không chứa số phiên bản (ví dụ xmcl.AppImage). Nếu tên chứa phiên bản như 0.73.0, hãy thoát XMCL, tự đổi tên tệp, cập nhật mục trên màn hình nền để trỏ đến đường dẫn cố định đó, rồi khởi chạy lại ứng dụng. Trước khi thực hiện, bạn vẫn phải cập nhật thủ công. XMCL sẽ không đổi tên tệp giúp bạn. Sau khi đổi chế độ, hãy kiểm tra bản cập nhật lại.
+  themeExportZip: "Xuất .zip"
   communityThemes:
-    title: Giao diện cộng đồng
-    description: Khám phá, tải xuống và áp dụng giao diện do cộng đồng XMCL tạo.
-    browse: Duyệt giao diện
-    submit: Gửi giao diện
-    exportZip: Xuất .zip
-    searchPlaceholder: Tìm theo tên, tác giả hoặc thẻ…
-    allTags: Tất cả
-    loading: Đang tải giao diện…
-    empty: Chưa có giao diện cộng đồng nào.
-    noMatch: Không có giao diện khớp bộ lọc.
+    title: "Giao diện cộng đồng"
+    description: "Khám phá, tải xuống và áp dụng giao diện do cộng đồng XMCL tạo."
+    browse: "Duyệt giao diện"
+    submit: "Gửi giao diện"
+    searchPlaceholder: "Tìm theo tên, tác giả hoặc thẻ…"
+    allTags: "Tất cả"
+    loading: "Đang tải giao diện…"
+    empty: "Chưa có giao diện cộng đồng nào."
+    noMatch: "Không có giao diện khớp bộ lọc."
     downloads: "{count} lượt tải"
-    install: Cài đặt & Áp dụng
-    reapply: Áp dụng lại
-    loadFailed: Không thể tải danh mục giao diện.
-    installFailed: Không thể cài đặt giao diện.
-    sortNewest: Mới nhất
-    sortOldest: Cũ nhất
-    sortDownloads: Tải nhiều nhất
+    install: "Cài đặt & Áp dụng"
+    reapply: "Áp dụng lại"
+    loadFailed: "Không thể tải danh mục giao diện."
+    installFailed: "Không thể cài đặt giao diện."
+    sortDownloads: "Tải nhiều nhất"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Toàn cục
   globalHint: Cài đặt này sẽ áp dụng theo cài đặt toàn cục
@@ -2752,18 +2487,15 @@ settingLabel:
   localHint: Cài đặt này được sửa đổi riêng bởi phiên bản hiện tại
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout
-      we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
-          access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
-          heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2777,17 +2509,14 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and
-      suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest
-      a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
-      and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2814,8 +2543,7 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any
-      sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2823,8 +2551,7 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate
-      your instances.
+    description: Tell us which launcher you used before so we can help you migrate your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2850,14 +2577,12 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous
-      launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
     storyTitle: Who is joining the adventure?
-    description: Đăng nhập tài khoản game của bạn. Nếu chưa có, bạn có thể tạm thời
-      bỏ qua bước này.
+    description: Đăng nhập tài khoản game của bạn. Nếu chưa có, bạn có thể tạm thời bỏ qua bước này.
     name: Thêm tài khoản game
     skip: Tạm thời bỏ qua
   appearance:
@@ -2865,35 +2590,22 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: Thư mục gốc của dữ liệu không phải là thư mục .minecraft thông
-      thường. Vì cấu trúc thư mục dữ liệu của XMCL khác với phiên bản gốc
-      (vanilla), chúng tôi khuyên bạn không nên sử dụng thư mục .minecraft thông
-      thường làm thư mục gốc dữ liệu.
+    description: Thư mục gốc của dữ liệu không phải là thư mục .minecraft thông thường. Vì cấu trúc thư mục dữ liệu của XMCL khác với phiên bản gốc (vanilla), chúng tôi khuyên bạn không nên sử dụng thư mục .minecraft thông thường làm thư mục gốc dữ liệu.
     drives: Vị trí được khuyên dùng
     name: Thiết lập thư mục dữ liệu
-  defaultLayoutDescription: Bố cục mặc định nhằm tối ưu hóa khái niệm "phiên bản"
-    trò chơi. Nó trông giống như các ứng dụng như Discord và cũng được truyền
-    cảm hứng từ các trình khởi chạy game khác như Steam, v.v.
+  defaultLayoutDescription: Bố cục mặc định nhằm tối ưu hóa khái niệm "phiên bản" trò chơi. Nó trông giống như các ứng dụng như Discord và cũng được truyền cảm hứng từ các trình khởi chạy game khác như Steam, v.v.
   defaultPath: Đường dẫn mặc định
   error:
-    badDataRoot: Thư mục chứa dữ liệu trình khởi chạy không hợp lệ! Vui lòng thử thư
-      mục khác!
-    exists: Thư mục được chọn không trống. Không sao cả nhưng vui lòng đảm bảo rằng
-      bạn đã sao lưu dữ liệu của mình.
-    invalidChar: Đường dẫn chứa ký tự không hợp lệ! Điều này có thể khiến Minecraft
-      không khởi động được! Vui lòng chỉ sử dụng các ký tự tiếng Anh và biểu
-      tượng!
-    noPermission: Trình khởi chạy không có quyền truy cập thư mục đã chọn! Vui lòng
-      thử một thư mục khác.
+    badDataRoot: Thư mục chứa dữ liệu trình khởi chạy không hợp lệ! Vui lòng thử thư mục khác!
+    exists: Thư mục được chọn không trống. Không sao cả nhưng vui lòng đảm bảo rằng bạn đã sao lưu dữ liệu của mình.
+    invalidChar: Đường dẫn chứa ký tự không hợp lệ! Điều này có thể khiến Minecraft không khởi động được! Vui lòng chỉ sử dụng các ký tự tiếng Anh và biểu tượng!
+    noPermission: Trình khởi chạy không có quyền truy cập thư mục đã chọn! Vui lòng thử một thư mục khác.
     nonDictionary: Đường dẫn được chọn là một tệp! Vui lòng chọn một thư mục!
-  focusLayoutDescription: Bố cục tập trung là bố cục cũ của Minecraft Launcher. Nó
-    được thiết kế để sử dụng với một hoặc một số ít phiên bản game.
+  focusLayoutDescription: Bố cục tập trung là bố cục cũ của Minecraft Launcher. Nó được thiết kế để sử dụng với một hoặc một số ít phiên bản game.
   game:
     name: Nhập trò chơi đã có
   locale:
-    description: Chọn ngôn ngữ ưu thích của bạn nếu có! Nếu bạn không thấy ngôn ngữ
-      mẹ đẻ của mình và muốn giúp đỡ, bạn có thể truy cập Github của chúng tôi
-      để gửi các yêu cầu kéo (pull request) dịch thuật!
+    description: Chọn ngôn ngữ ưu thích của bạn nếu có! Nếu bạn không thấy ngôn ngữ mẹ đẻ của mình và muốn giúp đỡ, bạn có thể truy cập Github của chúng tôi để gửi các yêu cầu kéo (pull request) dịch thuật!
     language: Ngôn ngữ
     name: Đặt ngôn ngữ
   path: Đường dẫn hiện tại
@@ -2907,9 +2619,7 @@ shaderPack:
   market: Chợ Shader
   name: Gói Shader
   linkShared: Chia sẻ các gói shader giữa các phiên bản
-  linkSharedHint: Liên kết thư mục shaderpacks của phiên bản này với thư mục chia
-    sẻ toàn cục để tất cả phiên bản đều có thể thấy cùng các gói shader. Các gói
-    shader hiện tại sẽ được gộp vào thư mục chia sẻ.
+  linkSharedHint: Liên kết thư mục shaderpacks của phiên bản này với thư mục chia sẻ toàn cục để tất cả phiên bản đều có thể thấy cùng các gói shader. Các gói shader hiện tại sẽ được gộp vào thư mục chia sẻ.
   noLocalPacksFound: Không tìm thấy gói shader cục bộ nào khớp với tìm kiếm của bạn.
   noPacks: Chưa cài đặt gói shader nào
   noPacksInstalled: Bạn chưa cài đặt bất kỳ gói shader nào.
@@ -2926,18 +2636,12 @@ shaderPack:
     badge: "Đã dịch"
     dirInstance: "phiên bản này"
     dirShared: "phiên bản này và thư mục dùng chung"
-    shareLinkedHint: "Phiên bản này đã chia sẻ thư mục shaderpacks; bản sao sẽ được
-      ghi trực tiếp vào đó."
-    shareLocalHint: "Không chọn — bản sao chỉ được lưu trong thư mục shaderpacks của
-      phiên bản này."
-    shareNotLinkedHint: "Đã chọn — tạo thêm một bản sao trong thư mục dùng chung cho
-      các phiên bản khác; phiên bản này vẫn hiển thị nó."
+    shareLinkedHint: "Phiên bản này đã chia sẻ thư mục shaderpacks; bản sao sẽ được ghi trực tiếp vào đó."
+    shareLocalHint: "Không chọn — bản sao chỉ được lưu trong thư mục shaderpacks của phiên bản này."
+    shareNotLinkedHint: "Đã chọn — tạo thêm một bản sao trong thư mục dùng chung cho các phiên bản khác; phiên bản này vẫn hiển thị nó."
     shareTitle: "Chia sẻ gói shader đã dịch"
     writtenTo: "Đã tạo {file} trong {dir} với {count} bản dịch mới"
-    disclosure: "Khi bắt đầu, các mục ngôn ngữ còn thiếu của gói shader sẽ được gửi
-      đến nhà cung cấp AI bạn đã cấu hình. Tệp gốc không bị thay đổi. Chọn tệp
-      ZIP đã dịch trong trò chơi để sử dụng. Dịch lại sẽ ghi đè bản sao cùng
-      tên."
+    disclosure: "Khi bắt đầu, các mục ngôn ngữ còn thiếu của gói shader sẽ được gửi đến nhà cung cấp AI bạn đã cấu hình. Tệp gốc không bị thay đổi. Chọn tệp ZIP đã dịch trong trò chơi để sử dụng. Dịch lại sẽ ghi đè bản sao cùng tên."
 shared:
   collapse: Thu gọn
   expand: Mở rộng
@@ -3059,8 +2763,7 @@ turnRegion:
   po: Ba Lan
 tutorial:
   feedbackDescription: Nếu bạn gặp bất kỳ sự cố nào, vui lòng nhấp vào nút này để gửi phản hồi!
-  hideNewsHeaderDescription: Bạn có thể thấy phần tin tức hiển thị ở bên trái.
-    Nhấp vào nút này có thể ẩn phần hiển thị này.
+  hideNewsHeaderDescription: Bạn có thể thấy phần tin tức hiển thị ở bên trái. Nhấp vào nút này có thể ẩn phần hiển thị này.
   instance:
     appearanceThemeDescription: Tùy chỉnh hình nền, màu sắc và phong cách giao diện cho phiên bản này.
     appearanceThemeTitle: Giao diện phiên bản
@@ -3078,46 +2781,32 @@ tutorial:
     modpackMetaTitle: Chi tiết gói mod
     modpackOptionsDescription: Chọn thư mục đích và định dạng xuất (Modrinth hoặc CurseForge).
     modpackOptionsTitle: Tùy chọn xuất
-    serverLaunchDescription: Bật hoặc tắt máy chủ chuyên dụng của phiên bản này trực
-      tiếp từ thanh tiêu đề.
+    serverLaunchDescription: Bật hoặc tắt máy chủ chuyên dụng của phiên bản này trực tiếp từ thanh tiêu đề.
     serverLaunchTitle: Khởi chạy / Dừng máy chủ
     serverPropertiesDescription: Điều chỉnh cổng, độ khó, MOTD, giới hạn người chơi và luật trò chơi.
     serverPropertiesTitle: Cấu hình máy chủ
     serverServiceDescription: Quản lý máy chủ dưới dạng dịch vụ nền của hệ điều hành để chạy liên tục.
     serverServiceTitle: Dịch vụ hệ thống
-    serverTargetDescription: Chọn giữa chạy cục bộ trên máy tính hoặc quản lý máy
-      chủ Linux từ xa qua SSH.
+    serverTargetDescription: Chọn giữa chạy cục bộ trên máy tính hoặc quản lý máy chủ Linux từ xa qua SSH.
     serverTargetTitle: Mục tiêu máy chủ
     versionDescription: Chọn phiên bản Minecraft và các bộ nạp Forge, Fabric, Quilt hoặc NeoForge.
     versionTitle: Phiên bản Minecraft & Bộ nạp
-  instanceAddDescription: Nhấp vào nút này để nhập phiên bản Minecraft hiện có
-    hoặc tạo một phiên bản mới từ đầu hoặc từ modpack.
+  instanceAddDescription: Nhấp vào nút này để nhập phiên bản Minecraft hiện có hoặc tạo một phiên bản mới từ đầu hoặc từ modpack.
   instanceSelectDescription: Nhấp vào nút này sẽ chuyển hướng đến trang để chọn trò chơi và đọc tin tức.
   launchDescription: Nhấp vào nút này để cài đặt hoặc khởi chạy trò chơi.
   mod:
-    defaultSourceDescription: Bạn có thể chọn nguồn chi tiết của mod tại đây. Đó là
-      các mod được xuất bản trên cả Modrinth và CurseForge. Nếu muốn chuyển đổi
-      giữa hai nhà cung cấp nội dung này, bạn có thể thay đổi giá trị tại đây.
+    defaultSourceDescription: Bạn có thể chọn nguồn chi tiết của mod tại đây. Đó là các mod được xuất bản trên cả Modrinth và CurseForge. Nếu muốn chuyển đổi giữa hai nhà cung cấp nội dung này, bạn có thể thay đổi giá trị tại đây.
     defaultSourceTitle: Chọn nguồn nội dung mod
-    detailDescription: Khi bạn chọn một mục bên trái, bạn sẽ thấy thông tin chi tiết
-      về bản mod đó. Nội dung có thể đến từ Modrinth, CurseForge hoặc nội dung
-      mod được phân tích cục bộ.
+    detailDescription: Khi bạn chọn một mục bên trái, bạn sẽ thấy thông tin chi tiết về bản mod đó. Nội dung có thể đến từ Modrinth, CurseForge hoặc nội dung mod được phân tích cục bộ.
     detailTitle: Chi tiết Mod
-    listDescription: Chúng tôi sẽ hiển thị các mod đã cài đặt khi bạn không nhập bất
-      kỳ thông tin nào. Bạn sẽ thấy các mod được tìm kiếm khi từ khóa nhập vào
-      của bạn hoặc danh mục được chọn.
+    listDescription: Chúng tôi sẽ hiển thị các mod đã cài đặt khi bạn không nhập bất kỳ thông tin nào. Bạn sẽ thấy các mod được tìm kiếm khi từ khóa nhập vào của bạn hoặc danh mục được chọn.
     listTitle: Mod đã cài đặt hoặc Tìm kiếm
-    searchDescription: Bạn có thể tìm kiếm mod từ Modrinth, CurseForge hoặc bộ đệm
-      cục bộ của bạn bằng hộp tìm kiếm này.
+    searchDescription: Bạn có thể tìm kiếm mod từ Modrinth, CurseForge hoặc bộ đệm cục bộ của bạn bằng hộp tìm kiếm này.
     searchTitle: Tìm kiếm Mod
-  recentPlayDescription: Các trò chơi đã tạo sẽ được liệt kê tại đây. Bạn có thể
-    chuyển đổi các chế độ xem tại đây để xem cả các phiên bản đã cài đặt và các
-    modpack đã tải xuống.
-  storePoupularModpackDescription: Bạn sẽ thấy các modpack phổ biến nhất trên
-    CurseForge và Modrinth trong phần này.
+  recentPlayDescription: Các trò chơi đã tạo sẽ được liệt kê tại đây. Bạn có thể chuyển đổi các chế độ xem tại đây để xem cả các phiên bản đã cài đặt và các modpack đã tải xuống.
+  storePoupularModpackDescription: Bạn sẽ thấy các modpack phổ biến nhất trên CurseForge và Modrinth trong phần này.
   storeSearchCategoryDescription: Bạn cũng có thể bật tắt các danh mục hoặc bộ lọc tại đây.
-  storeSearchDescription: Bạn có thể tìm kiếm các Modpack bằng cách nhập vào hộp
-    văn bản này. Nhấn Enter để tìm kiếm.
+  storeSearchDescription: Bạn có thể tìm kiếm các Modpack bằng cách nhập vào hộp văn bản này. Nhấn Enter để tìm kiếm.
   storeSearchResultDescription: Bạn sẽ thấy tất cả kết quả tìm kiếm được liệt kê tại đây.
   userAccountDescription: Nhấp vào biểu tượng này để thêm hoặc quản lý tài khoản Minecraft của bạn.
   tooltip: Trợ giúp & Hướng dẫn
@@ -3132,8 +2821,7 @@ tutorial:
     detailDescription: Kiểm tra nội dung bản thiết kế, các bản mod đi kèm và tạo phiên bản mới.
   me:
     instancesTitle: Quản lý phiên bản
-    instancesDescription: Xem tất cả phiên bản đã cài đặt, sắp xếp theo thư mục hoặc
-      ngày và khởi chạy.
+    instancesDescription: Xem tất cả phiên bản đã cài đặt, sắp xếp theo thư mục hoặc ngày và khởi chạy.
     profileTitle: Tài khoản & Hồ sơ
     profileDescription: Chuyển đổi giữa các tài khoản và quản lý thông tin đăng nhập.
     skinTitle: Tùy chỉnh Skin & Áo choàng
@@ -3158,17 +2846,13 @@ tutorial:
     searchTitle: Tìm kiếm thế giới
     searchDescription: Lọc và tìm kiếm thế giới trong phiên bản hiện tại theo tên.
     listTitle: Danh sách thế giới
-    listDescription: Xem tất cả thế giới đã lưu với chế độ chơi, ngày chơi gần nhất
-      và kích thước.
+    listDescription: Xem tất cả thế giới đã lưu với chế độ chơi, ngày chơi gần nhất và kích thước.
     detailTitle: Chi tiết thế giới & Thao tác
     detailDescription: Sao lưu, xuất ra tệp, kiểm tra level.dat hoặc quản lý cài đặt thế giới.
   settings:
-    javaDescription: Thiết lập môi trường chạy Java mặc định, nhà cung cấp Java ưu
-      tiên, dung lượng bộ nhớ và đối số khởi chạy JVM. Tại đây bạn cũng có thể
-      cài đặt Java từ nhiều nhà cung cấp khác nhau.
+    javaDescription: Thiết lập môi trường chạy Java mặc định, nhà cung cấp Java ưu tiên, dung lượng bộ nhớ và đối số khởi chạy JVM. Tại đây bạn cũng có thể cài đặt Java từ nhiều nhà cung cấp khác nhau.
     navDescription: Chuyển đổi giữa Cài đặt chung, Giao diện, Cài đặt trò chơi chung và Mạng.
-    generalDescription: Định cấu hình ngôn ngữ, thư mục dữ liệu, kênh cập nhật và
-      tùy chọn khởi động.
+    generalDescription: Định cấu hình ngôn ngữ, thư mục dữ liệu, kênh cập nhật và tùy chọn khởi động.
     appearanceDescription: Tùy chỉnh chủ đề, hình nền, màu nhấn và bố cục giao diện.
     globalDescription: Đặt môi trường Java mặc định, dung lượng RAM và tham số khởi chạy JVM.
     networkDescription: Cấu hình máy chủ tải xuống, proxy và giới hạn tác vụ đồng thời.
@@ -3181,18 +2865,14 @@ tutorial:
     detailDescription: Xem tác giả, yêu cầu độ phân giải, cấu hình sẵn và tùy chọn.
 unauthenticatedWarning:
   cancel: Hủy
-  description: Bạn chưa đăng nhập vào bất kỳ tài khoản nào. Trò chơi sẽ khởi chạy
-    ở chế độ chơi thử (demo). Để trải nghiệm đầy đủ các tính năng, vui lòng đăng
-    nhập.
+  description: Bạn chưa đăng nhập vào bất kỳ tài khoản nào. Trò chơi sẽ khởi chạy ở chế độ chơi thử (demo). Để trải nghiệm đầy đủ các tính năng, vui lòng đăng nhập.
   login: Đăng nhập
   playAnyway: Vẫn chơi
   title: Chưa đăng nhập
 universalDrop:
   unknownResource: Không xác định
 unresolvedFiles:
-  description: Không thể tải xuống các tệp này trong quá trình cài đặt. Hãy tìm
-    kiếm một nguồn phù hợp, cài đặt các tệp khớp, hoặc bỏ qua để tiếp tục khởi
-    chạy trò chơi.
+  description: Không thể tải xuống các tệp này trong quá trình cài đặt. Hãy tìm kiếm một nguồn phù hợp, cài đặt các tệp khớp, hoặc bỏ qua để tiếp tục khởi chạy trò chơi.
   empty: Mọi tệp đã được giải quyết.
   ignoreSelected: Bỏ qua {count}
   install: Cài đặt {count} tệp đã khớp
@@ -3212,12 +2892,9 @@ upstream:
   update: Cập nhật
 user:
   demo: "Dùng thử"
-  demoHint: "Hãy mua Minecraft để chơi bản đầy đủ bằng tài khoản Microsoft này.
-    Trước đó, trò chơi sẽ khởi chạy ở chế độ Demo."
+  demoHint: "Hãy mua Minecraft để chơi bản đầy đủ bằng tài khoản Microsoft này. Trước đó, trò chơi sẽ khởi chạy ở chế độ Demo."
   demoSubtitle: "Vui lòng mua Minecraft"
-  demoLoginBody: "Tài khoản Microsoft này chưa sở hữu Minecraft. Trò chơi sẽ khởi
-    chạy ở chế độ Demo. Hãy làm mới tài khoản sau khi mua để mở khóa bản đầy
-    đủ."
+  demoLoginBody: "Tài khoản Microsoft này chưa sở hữu Minecraft. Trò chơi sẽ khởi chạy ở chế độ Demo. Hãy làm mới tài khoản sau khi mua để mở khóa bản đầy đủ."
   demoLoginTitle: "Đã đăng nhập bằng tài khoản dùng thử"
   accessToken: Mã truy cập
   authMode: Dịch vụ xác thực
@@ -3235,9 +2912,7 @@ userAccount:
   removeTitle: Xóa tài khoản
 userCape:
   changeTitle: Thay đổi áo choàng của bạn
-  description: 'Áo choàng là phần thưởng đặc biệt mà người chơi có thể mở khóa
-    thông qua các sự kiện, chiến dịch và các dịp vui vẻ khác nhau. Tại đây, bạn
-    có thể chọn từ những áo choàng hiện có của mình:'
+  description: 'Áo choàng là phần thưởng đặc biệt mà người chơi có thể mở khóa thông qua các sự kiện, chiến dịch và các dịp vui vẻ khác nhau. Tại đây, bạn có thể chọn từ những áo choàng hiện có của mình:'
   noCape: Không có áo choàng
 userService:
   add: Thêm dịch vụ khác
@@ -3342,8 +3017,7 @@ gamepad:
   disabledState: Đã tắt
   toggle: Bật/Tắt
   disabledNotify: Đã tắt điều khiển bằng tay cầm.
-  enabledNotify: Đã bật điều khiển bằng tay cầm! Sử dụng D-pad/Cần gạt trái để di
-    chuyển, nút {btnA} để chọn, nút {btnB} để quay lại.
+  enabledNotify: Đã bật điều khiển bằng tay cầm! Sử dụng D-pad/Cần gạt trái để di chuyển, nút {btnA} để chọn, nút {btnB} để quay lại.
   guide:
     confirm: Chọn
     navigate: Di chuyển
@@ -3352,17 +3026,13 @@ gamepad:
     launch: Khởi chạy trò chơi
     instanceSettings: Cài đặt phiên bản
   modSuggestTitle: Mod điều khiển tay cầm
-  modSuggestBody: Để sử dụng tay cầm chơi game trong Minecraft, bạn nên cài đặt
-    mod hỗ trợ tay cầm. Bạn có muốn cài đặt mod phù hợp với bộ nạp mod
-    (modloader) của mình không?
+  modSuggestBody: Để sử dụng tay cầm chơi game trong Minecraft, bạn nên cài đặt mod hỗ trợ tay cầm. Bạn có muốn cài đặt mod phù hợp với bộ nạp mod (modloader) của mình không?
   modInstall: Cài đặt Mod
   modSkip: Bỏ qua
   modDone: Hoàn thành
-  modInstalled: Đã cài đặt mod hỗ trợ tay cầm thành công! Nó sẽ hoạt động trong
-    lần khởi chạy Minecraft tiếp theo.
+  modInstalled: Đã cài đặt mod hỗ trợ tay cầm thành công! Nó sẽ hoạt động trong lần khởi chạy Minecraft tiếp theo.
   modInstalledNotify: '{name} đã được cài đặt để hỗ trợ tay cầm trong game.'
-  modNotFound: Không tìm thấy phiên bản tương thích nào cho {loader} trên phiên
-    bản Minecraft {version}.
+  modNotFound: Không tìm thấy phiên bản tương thích nào cho {loader} trên phiên bản Minecraft {version}.
   modMidnightControlsDesc: Hỗ trợ tay cầm đầy đủ kèm gợi ý trên màn hình cho Fabric và Quilt.
   modControllableDesc: Hỗ trợ tay cầm Xbox và PlayStation cho Forge và NeoForge.
   autoEnableLabel: Tự động bật điều khiển
@@ -3374,13 +3044,10 @@ gamepad:
   disableModPromptLabel: Tắt gợi ý mod tay cầm
   disableModPromptHint: Không nhắc cài đặt mod tay cầm khi khởi chạy bằng tay cầm.
   settingSteamTitle: Thêm trình khởi chạy vào Steam
-  steamAddedNotify: Đã thêm trình khởi chạy vào Thư viện Steam thành công! Vui
-    lòng khởi động lại Steam để áp dụng.
+  steamAddedNotify: Đã thêm trình khởi chạy vào Thư viện Steam thành công! Vui lòng khởi động lại Steam để áp dụng.
   steamAlreadyAddedNotify: Trình khởi chạy đã có sẵn trong Thư viện Steam của bạn.
   steamDeckTitle: Phát hiện Steam Deck
-  steamDeckDesc: Chúng tôi phát hiện bạn đang chạy trên Steam Deck. Bạn có muốn
-    thêm XMCL vào Thư viện Steam của mình dưới dạng trò chơi ngoài Steam để tích
-    hợp đầy đủ lớp phủ Steam và điều khiển trong Gaming Mode không?
+  steamDeckDesc: Chúng tôi phát hiện bạn đang chạy trên Steam Deck. Bạn có muốn thêm XMCL vào Thư viện Steam của mình dưới dạng trò chơi ngoài Steam để tích hợp đầy đủ lớp phủ Steam và điều khiển trong Gaming Mode không?
   steamDeckAddBtn: Thêm vào Steam ({btn})
   steamDeckCancelBtn: Hủy ({btn})
   disconnected: Đã ngắt kết nối bộ điều khiển
@@ -3524,8 +3191,7 @@ bigPicture:
   createInstanceFailed: Không thể tạo phiên bản
   instanceCreatedSuccess: Đã tạo {title} thành công!
   removeAccount: Xóa tài khoản
-  removeAccountConfirm: Xóa tài khoản "{name}" khỏi trình khởi chạy này? Bạn có
-    thể đăng nhập lại sau.
+  removeAccountConfirm: Xóa tài khoản "{name}" khỏi trình khởi chạy này? Bạn có thể đăng nhập lại sau.
   quickMenuSearchPlaceholder: Tìm thao tác hoặc phiên bản...
   modsEnabledSummary: Đã bật {enabled} / {total}
   modToggleFailed: Không thể bật/tắt mod
@@ -3570,20 +3236,16 @@ xmclAccount:
   accountSummary: Tài khoản
   confirmMerge: Xác nhận hợp nhất tài khoản
   createdAt: Đã tạo vào {date}
-  description: Danh tính XMCL không cần mật khẩu của bạn, tách biệt với tài khoản
-    trò chơi Minecraft.
+  description: Danh tính XMCL không cần mật khẩu của bạn, tách biệt với tài khoản trò chơi Minecraft.
   expiresAt: Hết hạn vào {date}
   gameAccountsSeparate: Việc xóa tài khoản trò chơi không hủy liên kết phương thức đăng nhập XMCL.
   guest: Khách
-  identityConflict: Lần đăng nhập {provider} này thuộc về một Tài khoản XMCL khác.
-    Các tài khoản không bao giờ được hợp nhất tự động.
+  identityConflict: Lần đăng nhập {provider} này thuộc về một Tài khoản XMCL khác. Các tài khoản không bao giờ được hợp nhất tự động.
   linkAccountWith: Liên kết tài khoản với
   mergePreview: Xem lại các tài nguyên sẽ được chuyển trước khi xác nhận.
-  mergeNeedsSession: Đăng nhập vào Tài khoản XMCL bạn muốn giữ lại trước khi xem
-    lại việc hợp nhất.
+  mergeNeedsSession: Đăng nhập vào Tài khoản XMCL bạn muốn giữ lại trước khi xem lại việc hợp nhất.
   mergeQueued: Đang tiến hành hợp nhất tài khoản.
-  requestFailed: Dịch vụ Tài khoản XMCL không thể hoàn tất yêu cầu này. Tài khoản
-    trò chơi của bạn không bị thay đổi.
+  requestFailed: Dịch vụ Tài khoản XMCL không thể hoàn tất yêu cầu này. Tài khoản trò chơi của bạn không bị thay đổi.
   reviewMerge: Xem lại việc hợp nhất
   session: Phiên
   sessionActive: Hoạt động
@@ -3610,13 +3272,10 @@ localCollection:
   namePlaceholder: Tên bộ sưu tập
   addToCollection: Thêm vào bộ sưu tập
   empty: Chưa có bộ sưu tập trình khởi chạy nào
-  corrupted: Không thể đọc các bộ sưu tập đã lưu của bạn và đã được đặt lại. Bản
-    sao lưu được lưu bên cạnh tệp dữ liệu.
+  corrupted: Không thể đọc các bộ sưu tập đã lưu của bạn và đã được đặt lại. Bản sao lưu được lưu bên cạnh tệp dữ liệu.
   modrinthSection: Tài khoản Modrinth
   installAll: Cài đặt tất cả
-  incompatibleAlert: '1 dự án không tương thích với phiên bản hiện tại và đã bị bỏ
-    qua: | {count} dự án không tương thích với phiên bản hiện tại và đã bị bỏ
-    qua:'
+  incompatibleAlert: '1 dự án không tương thích với phiên bản hiện tại và đã bị bỏ qua: | {count} dự án không tương thích với phiên bản hiện tại và đã bị bỏ qua:'
   projects: Không có dự án | {count} dự án | {count} dự án
   saveCurrentMods: Lưu các mod đã cài đặt thành bộ sưu tập
   saveCurrentModsSuccess: Đã lưu {count} mod vào bộ sưu tập "{name}"
@@ -3629,8 +3288,7 @@ localCollection:
   removeEntryConfirm: Xóa khỏi bộ sưu tập
   addMods: Thêm mod
   addModsTo: Thêm mod vào "{name}"
-  addModsHint: Thêm các mod đã cài đặt từ phiên bản của bạn hoặc nhấp vào nút dấu
-    trang trong Chợ để thêm mod.
+  addModsHint: Thêm các mod đã cài đặt từ phiên bản của bạn hoặc nhấp vào nút dấu trang trong Chợ để thêm mod.
   addModsDialogDesc: Chọn các mod đã cài đặt từ phiên bản này để đưa vào bộ sưu tập này.
   addAllCurrent: Thêm tất cả các mod hiện tại
   addedModsSuccess: Đã thêm {count} mod vào bộ sưu tập
@@ -3642,10 +3300,8 @@ localCollection:
   noMatchingMods: Không có mod nào khớp với tìm kiếm của bạn
   addSelectedMods: Thêm {count} mod
 instanceRepair:
-  disabledDependency: 'Một gói phụ thuộc có thể đã được cài nhưng đang bị tắt:
-    {file}. Hãy kiểm tra phiên bản trước khi bật trong mục Mod.'
-  heapOomAdvice: 'Báo cáo này cho thấy lỗi thiếu bộ nhớ heap Java (OOM). Nếu tái
-    diễn, hãy kiểm tra cài đặt bộ nhớ trước khi tăng heap.'
+  disabledDependency: 'Một gói phụ thuộc có thể đã được cài nhưng đang bị tắt: {file}. Hãy kiểm tra phiên bản trước khi bật trong mục Mod.'
+  heapOomAdvice: 'Báo cáo này cho thấy lỗi thiếu bộ nhớ heap Java (OOM). Nếu tái diễn, hãy kiểm tra cài đặt bộ nhớ trước khi tăng heap.'
   title: 'Tự động sửa chữa bản dựng'
   statusScanning: 'Đang quét...'
   statusRepairing: 'Đang sửa chữa...'
@@ -3682,8 +3338,7 @@ instanceRepair:
   crashHealthy: 'Không phát hiện sự cố sập gần đây'
   crashIssuesFound: 'Đã xác định {count} nguyên nhân sập trong báo cáo mới nhất'
   deepReinstallTitle: 'Cài đặt lại sâu Lõi & Trình tải mod'
-  deepReinstallDesc: 'Buộc cài lại hồ sơ phiên bản, trình tải mod và xác minh tất
-    cả tệp trò chơi cốt lõi'
+  deepReinstallDesc: 'Buộc cài lại hồ sơ phiên bản, trình tải mod và xác minh tất cả tệp trò chơi cốt lõi'
   rescan: 'Quét lại'
   fixSingle: 'Sửa'
   copyReport: 'Sao chép báo cáo'
@@ -3695,8 +3350,7 @@ instanceRepair:
   logMemoryBoosted: 'Đã tăng giới hạn RAM của phiên bản lên {memory} MB'
   repairNow: 'Sửa mục đã chọn ({count})'
   forceRepair: 'Buộc sửa chữa bản dựng'
-  bannerSuccess: 'Tự động sửa chữa hoàn tất (đã khôi phục {count} mục). Bản dựng
-    đã sẵn sàng khởi chạy!'
+  bannerSuccess: 'Tự động sửa chữa hoàn tất (đã khôi phục {count} mục). Bản dựng đã sẵn sàng khởi chạy!'
   bannerPartial: 'Sửa chữa hoàn tất, nhưng vẫn còn {remaining} vấn đề cần xử lý.'
   repairSuccessNotify: 'Bản dựng "{name}" đã được sửa chữa và xác minh thành công.'
   repairPartialNotify: 'Sửa chữa hoàn tất với {remaining} vấn đề còn lại.'
@@ -3705,27 +3359,20 @@ shareProfile:
   actionTooltip: 'Chia sẻ liên kết gói mod'
   title: 'Chia sẻ hồ sơ gói mod'
   loginRequiredTitle: 'Đăng nhập để chia sẻ gói mod của bạn'
-  loginRequiredDescription: 'Đăng nhập bằng tài khoản XMCL để tạo và cập nhật liên
-    kết gói mod có thể chia sẻ cho bạn bè.'
+  loginRequiredDescription: 'Đăng nhập bằng tài khoản XMCL để tạo và cập nhật liên kết gói mod có thể chia sẻ cho bạn bè.'
   scanningMods: 'Đang quét mod trong hồ sơ này...'
   whatWillBeUploadedTitle: 'Nội dung sẽ được tải lên'
-  uploadDestinationNotice: 'Một hồ sơ JSON văn bản thuần gọn nhẹ sẽ được lưu trên
-    đám mây XMCL ({host}).'
-  uploadIncludes: 'Bao gồm: tên hồ sơ, phiên bản Minecraft {mc} / bộ nạp mod và
-    {count} tham chiếu mod có thể tải từ Modrinth / CurseForge.'
-  uploadExcludes: 'Không bao gồm: thế giới đã lưu, tệp cấu hình, gói tài nguyên và
-    mod chỉ có cục bộ.'
-  publicReadNotice: 'Bất kỳ ai có liên kết đều có thể nhập và đồng bộ bản cập nhật
-    mà không cần đăng nhập.'
+  uploadDestinationNotice: 'Một hồ sơ JSON văn bản thuần gọn nhẹ sẽ được lưu trên đám mây XMCL ({host}).'
+  uploadIncludes: 'Bao gồm: tên hồ sơ, phiên bản Minecraft {mc} / bộ nạp mod và {count} tham chiếu mod có thể tải từ Modrinth / CurseForge.'
+  uploadExcludes: 'Không bao gồm: thế giới đã lưu, tệp cấu hình, gói tài nguyên và mod chỉ có cục bộ.'
+  publicReadNotice: 'Bất kỳ ai có liên kết đều có thể nhập và đồng bộ bản cập nhật mà không cần đăng nhập.'
   includedModsCount: '{count} mod có thể tải xuống'
-  skippedModsNotice: '{count} mod chỉ có cục bộ không thể tải từ
-    Modrinth/CurseForge và sẽ bị bỏ qua'
+  skippedModsNotice: '{count} mod chỉ có cục bộ không thể tải từ Modrinth/CurseForge và sẽ bị bỏ qua'
   linkReadyTitle: 'Liên kết chia sẻ đã sẵn sàng'
   revisionLabel: 'Phiên bản #{revision}'
   copyLink: 'Sao chép liên kết'
   copied: 'Đã sao chép'
-  friendPasteHint: 'Gửi liên kết này cho bạn bè — khi sao chép và chuyển sang XMCL
-    (hoặc dán vào XMCL), hộp thoại nhập sẽ tự động mở và giữ đồng bộ.'
+  friendPasteHint: 'Gửi liên kết này cho bạn bè — khi sao chép và chuyển sang XMCL (hoặc dán vào XMCL), hộp thoại nhập sẽ tự động mở và giữ đồng bộ.'
   createLink: 'Tạo liên kết chia sẻ'
   updateLink: 'Cập nhật liên kết'
   stopSharing: 'Ngừng chia sẻ'
@@ -3750,14 +3397,12 @@ dedicatedServer:
   remoteModsCount: "{count} mod CDN"
   bundleSize: "Gói gọn {size}"
   syncModpack: "Triển khai Modpack"
-  syncDone: "Đã đồng bộ: {remote} mod CDN (máy chủ tự tải) · {bundled} tệp đóng
-    gói ({size})."
+  syncDone: "Đã đồng bộ: {remote} mod CDN (máy chủ tự tải) · {bundled} tệp đóng gói ({size})."
   syncError: "Không thể triển khai modpack lên máy chủ riêng."
   tabTitle: "Máy chủ riêng"
   title: "Máy chủ riêng"
   previewBadge: "Xem trước"
-  description: "Khởi tạo máy ảo đám mây riêng khi nhóm chơi, sau đó dừng để sao
-    lưu thế giới và tạm ngừng tính phí theo giờ."
+  description: "Khởi tạo máy ảo đám mây riêng khi nhóm chơi, sau đó dừng để sao lưu thế giới và tạm ngừng tính phí theo giờ."
   availableOffers: "Gói máy chủ riêng khả dụng"
   perMonth: "/ tháng"
   perHourShort: "/giờ"
@@ -3765,10 +3410,7 @@ dedicatedServer:
   weeklyValuePitch: "Chơi {hours} giờ/tuần — chỉ ~{price}/tháng"
   valuePropEyebrow: "Chơi bao nhiêu trả bấy nhiêu"
   valuePropTitle: "Chỉ trả tiền cho những giờ bạn thực sự chơi"
-  valuePropDescription: "Khác với các nhà cung cấp máy chủ thu phí cố định 24/7 kể
-    cả khi không ai online, mức phí tháng thấp giữ thế giới của bạn an toàn và
-    chỉ tính phí theo giờ khi bạn bè vào chơi — tiết kiệm hơn nhiều khi chơi vài
-    giờ mỗi tuần."
+  valuePropDescription: "Khác với các nhà cung cấp máy chủ thu phí cố định 24/7 kể cả khi không ai online, mức phí tháng thấp giữ thế giới của bạn an toàn và chỉ tính phí theo giờ khi bạn bè vào chơi — tiết kiệm hơn nhiều khi chơi vài giờ mỗi tuần."
   valuePropStart: "Khởi động khi cần"
   valuePropPause: "Tự tạm dừng & ngừng tính phí"
   valuePropWorld: "Lưu thế giới an toàn"
@@ -3778,8 +3420,7 @@ dedicatedServer:
   tierPitchVillage: "Modpack nặng và nhóm đông người với tài nguyên dư dả"
   tierRecommendedBadge: "Phổ biến nhất"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
-    one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3825,8 +3466,7 @@ dedicatedServer:
     saved: "Bản lưu đã được xác minh. Đang giải phóng máy ảo…"
     releasing: "Đang xác nhận giải phóng máy ảo và quyết toán chi phí…"
     released: "Thế giới đã được lưu an toàn trên đám mây. Tính phí theo giờ đã tạm dừng."
-    failed: "Khởi động không thành công. Khoản tạm giữ trước khi sẵn sàng sẽ tự động
-      hoàn lại."
+    failed: "Khởi động không thành công. Khoản tạm giữ trước khi sẵn sàng sẽ tự động hoàn lại."
   regionLabel: "Khu vực máy chủ"
   nearestBadge: "Gần nhất"
   autoSelectedNearest: "Đã tự động chọn khu vực gần nhất"
@@ -3854,20 +3494,17 @@ dedicatedServer:
   subdomainSet: "Đặt tên miền"
   subdomainSave: "Lưu"
   subdomainCancel: "Hủy"
-  subdomainTaken: "Tên miền phụ này đã có người dùng (ai đến trước được trước).
-    Vui lòng chọn tên khác."
+  subdomainTaken: "Tên miền phụ này đã có người dùng (ai đến trước được trước). Vui lòng chọn tên khác."
   subdomainReserved: "Tên miền phụ này đã được giữ riêng. Vui lòng chọn tên khác."
   subdomainInvalid: "Tên miền phụ phải dài 3–32 ký tự gồm chữ thường, số hoặc dấu gạch ngang."
   subdomainUpdateError: "Không thể cập nhật tên miền máy chủ."
   connectionAddressLabel: "Địa chỉ máy chủ / IP"
-  addressPendingHint: "Chưa đặt tên miền tùy chỉnh — IP sẽ xuất hiện khi khởi
-    động, hoặc đặt tên miền cố định ngay bây giờ."
+  addressPendingHint: "Chưa đặt tên miền tùy chỉnh — IP sẽ xuất hiện khi khởi động, hoặc đặt tên miền cố định ngay bây giờ."
   directIpShort: "IP trực tiếp:"
   signInTitle: "Đăng nhập vào XMCL Together"
   goToTogether: "Đi tới Together"
   deployInstanceTitle: "Triển khai phiên bản này lên XMCL Together"
-  deployInstanceDescription: "Chọn gói để tạo máy chủ đám mây riêng và triển khai
-    trực tiếp gói mod của phiên bản này."
+  deployInstanceDescription: "Chọn gói để tạo máy chủ đám mây riêng và triển khai trực tiếp gói mod của phiên bản này."
   linkExistingServer: "Hoặc liên kết máy chủ chưa được gán hiện có:"
   linkExistingServerAction: "Liên kết máy chủ"
   unbindInstance: "Hủy liên kết khỏi phiên bản"
@@ -3889,8 +3526,7 @@ dedicatedServer:
   inspectLogs: "Xem nhật ký"
   settings: "Cài đặt"
   settingsTitle: "Cài đặt máy chủ"
-  settingsNextStartHint: "Thay đổi thuộc tính trò chơi sẽ được áp dụng vào lần
-    khởi động máy chủ tiếp theo."
+  settingsNextStartHint: "Thay đổi thuộc tính trò chơi sẽ được áp dụng vào lần khởi động máy chủ tiếp theo."
   settingsSave: "Lưu cài đặt"
   settingsSaveError: "Không thể lưu cài đặt máy chủ."
   idleAutoStopLabel: "Tự động dừng khi rảnh (phút)"
@@ -3921,9 +3557,7 @@ dedicatedServer:
   downloadWorldRateLimited: "Quá nhiều yêu cầu tải xuống thế giới. Vui lòng đợi vài phút rồi thử lại."
   resetWorld: "Đặt lại thế giới"
   resetWorldConfirmTitle: "Đặt lại thế giới máy chủ?"
-  resetWorldConfirmBody: "Thao tác này sẽ xóa bản sao lưu thế giới đã lưu trữ của
-    \"{name}\". Một thế giới hoàn toàn mới sẽ được tạo ở lần khởi động tiếp
-    theo."
+  resetWorldConfirmBody: "Thao tác này sẽ xóa bản sao lưu thế giới đã lưu trữ của \"{name}\". Một thế giới hoàn toàn mới sẽ được tạo ở lần khởi động tiếp theo."
   resetWorldConfirmAction: "Đặt lại thế giới"
   resetWorldError: "Không thể đặt lại thế giới máy chủ."
   cancelServer: "Hủy máy chủ"
@@ -3977,15 +3611,12 @@ dedicatedServer:
   localInstanceLabel: "Phiên bản cục bộ"
   notDeployedYet: "Chưa triển khai"
   localModsCount: "{count} mod đã bật"
-  deployBeforeStartHint: "Hãy triển khai gói mod của phiên bản này trước khi khởi
-    động để mod trên đám mây khớp với máy khách của bạn."
-  runtimeMismatchHint: "Môi trường đám mây ({cloud}) khác với phiên bản cục bộ
-    ({local}). Hãy triển khai lại để đồng bộ."
+  deployBeforeStartHint: "Hãy triển khai gói mod của phiên bản này trước khi khởi động để mod trên đám mây khớp với máy khách của bạn."
+  runtimeMismatchHint: "Môi trường đám mây ({cloud}) khác với phiên bản cục bộ ({local}). Hãy triển khai lại để đồng bộ."
   syncStopFirstHint: "Hãy dừng máy chủ trước khi triển khai lại các thay đổi gói mod."
   worldArchiveTitle: "Bản lưu thế giới đám mây"
   settingsSaved: "Đã lưu cài đặt máy chủ."
-  valuePropAiTroubleshooting: "{count} lượt chẩn đoán AI miễn phí / tháng · không
-    giới hạn lượt hỏi mỗi sự cố · vượt mức trừ số dư"
+  valuePropAiTroubleshooting: "{count} lượt chẩn đoán AI miễn phí / tháng · không giới hạn lượt hỏi mỗi sự cố · vượt mức trừ số dư"
   quickDiagLabel: "Chẩn đoán AI nhanh:"
   quickDiagStartFailed: "Không khởi động được"
   quickDiagCrash: "Máy chủ bị crash"
@@ -3994,8 +3625,7 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
-    created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -4003,8 +3633,7 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit
-    so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -4018,19 +3647,14 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in
-    runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
-    generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in
-    {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world
-    straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
-    setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -4059,8 +3683,7 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to
-    archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -4078,9 +3701,7 @@ versionCompatibility:
   includeDisabled: "Bao gồm mục đã tắt"
   loaderAvailable: "{loader} {version} hỗ trợ {minecraft}"
   loaderUnavailable: "{loader} chưa có bản cho {minecraft}"
-  packCaveat: "Độ tương thích dựa trên phiên bản game khai báo trên Modrinth /
-    CurseForge. Một số gói tài nguyên hoặc shader không gắn nhãn bản phụ vẫn có
-    thể hoạt động."
+  packCaveat: "Độ tương thích dựa trên phiên bản game khai báo trên Modrinth / CurseForge. Một số gói tài nguyên hoặc shader không gắn nhãn bản phụ vẫn có thể hoạt động."
   empty: "Không có mục nào khớp bộ lọc."
   hint: "Chọn phiên bản Minecraft đích và nhấn Kiểm tra để xem trước độ tương thích."
   applyVersion: "Áp dụng vào cài đặt phiên bản"

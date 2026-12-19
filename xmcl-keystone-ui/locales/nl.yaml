@@ -3,19 +3,13 @@ AppAddInstanceDialog:
   createTitle: Spel Aanmaken
   serverTitle: Voer je serveradres in
 AppShareInstanceDialog:
-  editScopeDescription: Selecteer de bestanden die peers kunnen ophalen nadat ze
-    dit actieve spel op het LAN hebben gevonden.
+  editScopeDescription: Selecteer de bestanden die peers kunnen ophalen nadat ze dit actieve spel op het LAN hebben gevonden.
   editScopeTitle: Deelbereik bewerken
   instanceToShare: Actief spel
-  alterDownloadDescription: Als je je huidige instance niet wilt verstoren, kun je
-    ook een nieuwe instance aanmaken vanuit de configuratie van je peer. Klik op
-    de onderstaande knop om een instance aan te maken.
+  alterDownloadDescription: Als je je huidige instance niet wilt verstoren, kun je ook een nieuwe instance aanmaken vanuit de configuratie van je peer. Klik op de onderstaande knop om een instance aan te maken.
   baseInfo: Basisinstellingen
-  description: Nadat je het profiel deelt, kunnen anderen deze bestanden via jouw
-    PC downloaden.
-  downloadDescription: Controleer de bestanden die je peer je heeft gegeven.
-    Selecteer het bestand dat je wilt downloaden. Het wordt geplaatst in de
-    huidige instance {name}.
+  description: Nadat je het profiel deelt, kunnen anderen deze bestanden via jouw PC downloaden.
+  downloadDescription: Controleer de bestanden die je peer je heeft gegeven. Selecteer het bestand dat je wilt downloaden. Het wordt geplaatst in de huidige instance {name}.
   downloadNotifyTitle: Instance downloaden van {user}
   downloadTitle: Bestanden downloaden van andere peers
   filesToDownload: Kies bestanden om te downloaden
@@ -26,8 +20,7 @@ BaseSettingGeneral:
   title: Algemeen
 HomeJavaIssueDialog:
   incompatibleJava: Incompatibele Java
-  incompatibleJavaHint: De huidige Java-versie is mogelijk niet compatibel met de
-    geselecteerde Minecraft-versie!
+  incompatibleJavaHint: De huidige Java-versie is mogelijk niet compatibel met de geselecteerde Minecraft-versie!
   missingJava: Java niet gevonden
   missingJavaHint: 'De launcher kan geen Java op uw computer detecteren. U kunt:'
   optionSwitch:
@@ -45,11 +38,9 @@ ago:
   second: '{duration} seconde geleden | {duration} seconden geleden'
 askAICrash:
   copyPrompt: Kopieer de prompt om aan AI te vragen
-  description: Laat AI u helpen de gamecrash te begrijpen! Volg de onderstaande
-    instructies om deze gamecrash aan AI te vragen!
+  description: Laat AI u helpen de gamecrash te begrijpen! Volg de onderstaande instructies om deze gamecrash aan AI te vragen!
   selectPlatform: Open een AI-platform en plak de prompt die u zojuist heeft gekopieerd.
-  agentNotConfigured: Voeg een AI-provider en API-sleutel toe in Instellingen om
-    de ingebouwde assistent dit te laten diagnosticeren en oplossen.
+  agentNotConfigured: Voeg een AI-provider en API-sleutel toe in Instellingen om de ingebouwde assistent dit te laten diagnosticeren en oplossen.
   askAgent: Diagnosticeer met ingebouwde AI-assistent
   orExternal: of gebruik een externe AI
   setupAgent: AI-assistent instellen
@@ -57,8 +48,7 @@ authProfileAddedNotification: Auth-profiel {name} Toegevoegd
 bedrock:
   installBedrockVersion: Downloading Bedrock {version}
   versionsTitle: Version manager
-  versionsHint: Download multiple Bedrock versions from Microsoft's servers and
-    switch between them. Windows can register only one version at a time.
+  versionsHint: Download multiple Bedrock versions from Microsoft's servers and switch between them. Windows can register only one version at a time.
   versionsError: Failed to load the version list. Check your network and try again.
   channel: Channel
   channelRelease: Release
@@ -74,20 +64,16 @@ bedrock:
   downloadFailed: Failed to download Bedrock {version}
   launchFailed: Failed to launch this Bedrock version
   removeFailed: Failed to remove Bedrock {version}
-  description: Minecraft Bedrock Edition wordt geïnstalleerd en gestart via de
-    Microsoft Store. Je moet een Bedrock-licentie bezitten op je
-    Microsoft-account.
+  description: Minecraft Bedrock Edition wordt geïnstalleerd en gestart via de Microsoft Store. Je moet een Bedrock-licentie bezitten op je Microsoft-account.
   install: Downloaden uit Microsoft Store
   installFailed: Kan de Microsoft Store niet openen
   installed: 'Geïnstalleerd: {version}'
   launchHint: Gebruik de Startknop om Bedrock Edition te starten.
-  licenseRequired: Log in met een Microsoft-account dat Minecraft bezit om Bedrock
-    Edition te installeren en te spelen.
+  licenseRequired: Log in met een Microsoft-account dat Minecraft bezit om Bedrock Edition te installeren en te spelen.
   refresh: Vernieuwen
 backup:
   title: Back-up & Herstel
-  description: Maak back-ups en herstel je instellingen, collecties, thema’s en
-    game-instanties
+  description: Maak back-ups en herstel je instellingen, collecties, thema’s en game-instanties
   launcherData: Launcher-gegevens
   includeSettingsTitle: Launcher-instellingen
   includeSettingsHint: Algemene voorkeuren, taal, ontwikkelaarsmodus en uiterlijk
@@ -108,8 +94,7 @@ backup:
   modsListOnly: Alleen modlijst (lichtgewicht)
   modsNone: Mods uitsluiten
   noInstancesFound: Geen instanties gevonden in de launcher.
-  excludeLibrariesNotice: Kernbibliotheken, Minecraft-assets en tijdelijke caches
-    worden automatisch uitgesloten om het archief compact te houden.
+  excludeLibrariesNotice: Kernbibliotheken, Minecraft-assets en tijdelijke caches worden automatisch uitgesloten om het archief compact te houden.
   create: Back-up maken
   createTitle: XMCL Back-uparchief maken
   saveDialogTitle: XMCL Back-uparchief opslaan
@@ -152,8 +137,7 @@ backup:
   stageLabel: 'Fase: {stage}'
   searchInstancesPlaceholder: Zoek instanties op naam of versie...
   selectBackupFilePrompt: Selecteer een back-uparchief om te herstellen
-  selectBackupFileDescription: Kies een .xmclbackup- of .zip-bestand met je
-    opgeslagen XMCL-gegevens en instanties.
+  selectBackupFileDescription: Kies een .xmclbackup- of .zip-bestand met je opgeslagen XMCL-gegevens en instanties.
   selectFile: Bestand kiezen
   selectBackupFileTitle: XMCL Back-uparchief openen
   createdOn: Gemaakt op {date}
@@ -172,24 +156,18 @@ backup:
   conflictSkip: Instanties overslaan die al op schijf staan
   restoreError: Back-up herstellen mislukt
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check
-    the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Back-up maken
-  createBackupDescription: Sla je launcher-instellingen, collecties, aangepaste
-    thema’s en instanties op in één draagbaar archiefbestand.
+  createBackupDescription: Sla je launcher-instellingen, collecties, aangepaste thema’s en instanties op in één draagbaar archiefbestand.
   restoreBackupTitle: Back-up herstellen
-  restoreBackupDescription: Herstel instellingen, thema’s, collecties of
-    instanties vanuit een eerder opgeslagen back-uparchief.
+  restoreBackupDescription: Herstel instellingen, thema’s, collecties of instanties vanuit een eerder opgeslagen back-uparchief.
   portableArchiveNoticeTitle: Draagbare back-ups in één bestand
-  portableArchiveNoticeDescription: Back-ups worden opgeslagen als enkele
-    .xmclbackup-archieven die je eenvoudig kunt bewaren of synchroniseren met de
-    cloud.
+  portableArchiveNoticeDescription: Back-ups worden opgeslagen als enkele .xmclbackup-archieven die je eenvoudig kunt bewaren of synchroniseren met de cloud.
   autoBackupTitle: Automatische back-up op de achtergrond
-  autoBackupDescription: Maak volgens schema automatisch op de achtergrond een
-    back-up van een of meer geselecteerde instanties
+  autoBackupDescription: Maak volgens schema automatisch op de achtergrond een back-up van een of meer geselecteerde instanties
   autoBackupStatusRunning: Back-up maken...
   autoBackupStatusEnabled: Actief
   autoBackupStatusDisabled: Uitgeschakeld
@@ -312,13 +290,11 @@ curseforgeCategory:
 dataMigration:
   apply: Migratie starten
   placeholder: Klik hier om een map te selecteren
-  setRootCause: U verliest uw gegevens (kaarten, resourcepacks en mods) als u de
-    launcher tijdens de migratie sluit!
+  setRootCause: U verliest uw gegevens (kaarten, resourcepacks en mods) als u de launcher tijdens de migratie sluit!
   setRootDescription: Hiermee wijzigt u de opslaglocatie van de launcher.
   setRootTitle: Opslaglocatie wijzigen
   unknownError: Onbekende Fout! Probeer het opnieuw of neem contact op met de ontwikkelaar!
-  waitReload: Gegevens worden gemigreerd... Sluit de launcher niet, anders
-    verliest u uw gegevens.
+  waitReload: Gegevens worden gemigreerd... Sluit de launcher niet, anders verliest u uw gegevens.
 delete:
   name: Verwijder {name}
   'no': Nee
@@ -336,15 +312,13 @@ diagnosis:
     name: Slechte Installatie op {version}
   corruptedAssets:
     message: De launcher zal assets voor u installeren
-    name: 'Beschadigd asset: {name} | Beschadigd asset: {name} | {count} assets
-      beschadigd'
+    name: 'Beschadigd asset: {name} | Beschadigd asset: {name} | {count} assets beschadigd'
   corruptedAssetsIndex:
     message: De launcher zal de assets-index voor u downloaden
     name: Beschadigd asset-indexbestand van {version}.
   corruptedLibraries:
     message: De launcher zal bibliotheken voor u installeren
-    name: 'Beschadigde bibliotheek: {name} | Beschadigde bibliotheek: {name} |
-      {count} bibliotheken beschadigd'
+    name: 'Beschadigde bibliotheek: {name} | Beschadigde bibliotheek: {name} | {count} bibliotheken beschadigd'
   corruptedVersionJar:
     message: Klik om deze versie te installeren
     name: Beschadigde versie-jar voor Minecraft %{version}.
@@ -360,14 +334,12 @@ diagnosis:
     name: Kan geen Java vinden om Minecraft te starten!
   missingLibraries:
     message: De launcher zal bibliotheken voor u installeren
-    name: Ontbrekende {name} Bibliotheek | Ontbrekende {name} Bibliotheken | {count}
-      Bibliotheken ontbreken
+    name: Ontbrekende {name} Bibliotheek | Ontbrekende {name} Bibliotheken | {count} Bibliotheken ontbreken
   missingVersion:
     message: Klik om deze versie te installeren
     name: De versie {version} is niet geïnstalleerd!
   unresolvedFiles:
-    description: '{count} bestand kon tijdens de installatie niet worden gevonden |
-      {count} bestanden konden tijdens de installatie niet worden gevonden'
+    description: '{count} bestand kon tijdens de installatie niet worden gevonden | {count} bestanden konden tijdens de installatie niet worden gevonden'
     title: Niet-opgeloste bestanden
   unzipFileNotFound:
     description: Kan {file} niet vinden
@@ -394,22 +366,16 @@ env:
     fit: Selecteer Passende
     none: Selecteer Geen
 errors:
-  BadForgeInstallerJarError: Kan het Forge-installatieprogramma-jarbestand niet
-    parseren. Misschien heeft Forge een nieuw installatiebestandsformaat? Neem
-    contact op met de ontwikkelaars als dit probleem aanhoudt.
+  BadForgeInstallerJarError: Kan het Forge-installatieprogramma-jarbestand niet parseren. Misschien heeft Forge een nieuw installatiebestandsformaat? Neem contact op met de ontwikkelaars als dit probleem aanhoudt.
   BadInstanceType: 'Geen geldige instance: {type}'
   BodyTimeoutError: HTTP Body timeout
   ChecksumNotMatchError: Controlesom komt niet overeen! Verwacht {expect}. Werkelijk {actual}.
   ConnectTimeoutError: Time-out bij verbinden met server.
   DNSNotFoundError: DNS lookup fout
-  DatabaseNotOpened: Database is niet geopend! De launcher zal niet correct
-    werken! Selecteer een datamap waar de launcher toegang toe heeft. U kunt
-    proberen de data-root te resetten in de instellingenpagina.
-  DiskIsFull: Uw schijf is vol! Kan niets naar de schijf schrijven! Alle functies
-    zijn mogelijk niet meer werkzaam!
+  DatabaseNotOpened: Database is niet geopend! De launcher zal niet correct werken! Selecteer een datamap waar de launcher toegang toe heeft. U kunt proberen de data-root te resetten in de instellingenpagina.
+  DiskIsFull: Uw schijf is vol! Kan niets naar de schijf schrijven! Alle functies zijn mogelijk niet meer werkzaam!
   DownloadAggregateError: Downloaden van bestand mislukt.
-  DownloadFileSystemError: Fout tijdens het openen van het downloadbestandspad.
-    Zorg ervoor dat de launcher toestemming heeft om er naartoe te schrijven.
+  DownloadFileSystemError: Fout tijdens het openen van het downloadbestandspad. Zorg ervoor dat de launcher toestemming heeft om er naartoe te schrijven.
   HeadersTimeoutError: HTTP Header timeout
   NotFoundError: 404 Niet Gevonden
   SocketError: Server socket fout
@@ -417,40 +383,27 @@ errors:
   bedrockNotInstalled: Minecraft Bedrock Edition is niet geïnstalleerd.
   bedrockLaunchFailed: Kan Minecraft Bedrock Edition niet starten.
   bedrockInstallFailed: Kan installatie van Minecraft Bedrock Edition niet starten.
-  CorruptedResourceMetadata: Beschadigde metadata gedetecteerd en gewist voor
-    {count} bron(nen). De bestanden werken nog steeds, maar hun
-    Modrinth/CurseForge-koppeling ging verloren en wordt automatisch opnieuw
-    gedetecteerd.
+  CorruptedResourceMetadata: Beschadigde metadata gedetecteerd en gewist voor {count} bron(nen). De bestanden werken nog steeds, maar hun Modrinth/CurseForge-koppeling ging verloren en wordt automatisch opnieuw gedetecteerd.
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Kan Minecraft-bestanden niet installeren
   InstallNetworkError:
-    body: Een netwerkprobleem heeft de installatie onderbroken. Controleer je
-      internetverbinding of proxy en probeer het opnieuw.
+    body: Een netwerkprobleem heeft de installatie onderbroken. Controleer je internetverbinding of proxy en probeer het opnieuw.
     title: Kan Minecraft-bestanden niet downloaden
   InstallPermissionDenied:
-    body: Een antivirusprogramma of beperkte bestandsrechten hebben de installatie
-      geblokkeerd. Voeg de launcher toe aan antivirus-uitzonderingen of kies een
-      andere map in instellingen.
+    body: Een antivirusprogramma of beperkte bestandsrechten hebben de installatie geblokkeerd. Voeg de launcher toe aan antivirus-uitzonderingen of kies een andere map in instellingen.
     title: Geen schrijftoegang tot launcher-map
-  bedrockDownloadUrlUnavailable: Deze Bedrock-versie is niet beschikbaar voor het
-    huidige Microsoft-account. Beta- en previewversies vereisen deelname aan het
-    Minecraft-bètaprogramma.
+  bedrockDownloadUrlUnavailable: Deze Bedrock-versie is niet beschikbaar voor het huidige Microsoft-account. Beta- en previewversies vereisen deelname aan het Minecraft-bètaprogramma.
   bedrockDeveloperModeRequired: Windows Ontwikkelaarsmodus is vereist om deze Bedrock-versie te registreren.
   bedrockRegisterFailed: Kan deze Bedrock-versie niet registreren in Windows.
   bedrockVersionNotFound: Deze Bedrock-versie is niet lokaal geïnstalleerd.
   InstallBackendUnresponsive:
-    body: Het achtergrondproces van de launcher reageert niet meer, waardoor de
-      installatie niet kon worden voltooid. Sluit de launcher volledig af en
-      start deze opnieuw.
+    body: Het achtergrondproces van de launcher reageert niet meer, waardoor de installatie niet kon worden voltooid. Sluit de launcher volledig af en start deze opnieuw.
     title: Launcher reageert niet
 eula:
-  body: Door het selectievakje aan te vinken, geeft u aan dat u akkoord gaat met
-    de {eula} van Minecraft.
+  body: Door het selectievakje aan te vinken, geeft u aan dat u akkoord gaat met de {eula} van Minecraft.
 exception:
-  http: HTTP-verzoek naar {url} mislukt. Statuscode {statusCode}. {code}. Probeer
-    het opnieuw of controleer uw netwerk. Als deze fout aanhoudt, stuur dan een
-    rapport naar het ontwikkelaarsteam.
+  http: HTTP-verzoek naar {url} mislukt. Statuscode {statusCode}. {code}. Probeer het opnieuw of controleer uw netwerk. Als deze fout aanhoudt, stuur dan een rapport naar het ontwikkelaarsteam.
 extensions:
   mrpack: Modrinth Modpack
   zip: Zip Bestand
@@ -506,17 +459,12 @@ feedback:
   github: Github Issue
   githubDescription: Open een Github Issue om uw gedachten te delen
   githubOpenIssue: Github
-  hint: Klik op de knop om het rapport te maken en contact op te nemen met het
-    ontwikkelaarsteam. Het rapport zal apparaatinformatie bevatten, inclusief
-    besturingssysteemtype, versie, gebruikersnaam (in uw besturingssysteem),
-    etc.
+  hint: Klik op de knop om het rapport te maken en contact op te nemen met het ontwikkelaarsteam. Het rapport zal apparaatinformatie bevatten, inclusief besturingssysteemtype, versie, gebruikersnaam (in uw besturingssysteem), etc.
   kook: Kook
-  kookDescription: Kook is een alternatieve app voor discord voor gebruikers in
-    het vasteland van China
+  kookDescription: Kook is een alternatieve app voor discord voor gebruikers in het vasteland van China
   name: Feedback
   qq: QQ Groep
-  qqDescription: 'Betreed de feedback QQ-groep en praat direct met de auteurs.
-    Groepsnummer: {number}'
+  qqDescription: 'Betreed de feedback QQ-groep en praat direct met de auteurs. Groepsnummer: {number}'
   qqEnterGroup: Deelnemen
   reddit: Reddit
   redditDescription: Word lid van de r/XMCL subreddit-community
@@ -546,16 +494,12 @@ importModpack:
   invalidUrl: Voer een geldige URL in (http:// of https://)
   selectVersion: Modpackversie selecteren
   selectVersionDescription: 'Kies de versie van {name} die je wilt installeren:'
-  pmcProtected: Planet Minecraft wordt beschermd door Cloudflare. Kopieer de
-    directe downloadlink of een mirrorlink van de pagina.
+  pmcProtected: Planet Minecraft wordt beschermd door Cloudflare. Kopieer de directe downloadlink of een mirrorlink van de pagina.
   netdiskTitle: Downloaden uit cloudopslag
-  netdiskDescription: Deze modpackversie staat op externe cloudopslag. Klik
-    hieronder om de downloadpagina in je browser te openen en sleep daarna het
-    gedownloade .zip- of .mrpack-bestand naar XMCL.
+  netdiskDescription: Deze modpackversie staat op externe cloudopslag. Klik hieronder om de downloadpagina in je browser te openen en sleep daarna het gedownloade .zip- of .mrpack-bestand naar XMCL.
   openNetdisk: Cloudopslag openen
   netdiskOpened: De cloudopslaglink is in je browser geopend en naar het klembord gekopieerd.
-  noReleasesFound: Geen modpackreleases met .mrpack- of .zip-bestanden gevonden in
-    deze repository.
+  noReleasesFound: Geen modpackreleases met .mrpack- of .zip-bestanden gevonden in deze repository.
   name: Modpack Importeren
 installAssets:
   asset: Installeer {count} Assets
@@ -605,8 +549,7 @@ instance:
   duplicate: Spel Dupliceren
   duplicatedName: Gedupliceerde Naam
   fileApi: De API-URL van de bestandssynchronisatieserver
-  fileApiHint: De URL om instance-bestanden te synchroniseren vanaf een externe
-    configuratieserver.
+  fileApiHint: De URL om instance-bestanden te synchroniseren vanaf een externe configuratieserver.
   fullscreen: Volledig Scherm
   height: Hoogte
   hideCard: Deze kaart verbergen
@@ -618,8 +561,7 @@ instance:
   lastPlayed: Laatst Gespeeld
   launchArguments: Startargumenten Voorbeeld
   launchServer: Start localhost server
-  linkFileDesc: Dit zal het lokale {file} bestand van de instance overschrijven
-    met het globale {file} bestand. Weet u zeker dat u het wilt linken?
+  linkFileDesc: Dit zal het lokale {file} bestand van de instance overschrijven met het globale {file} bestand. Weet u zeker dat u het wilt linken?
   linkFileTitle: Weet u zeker dat u {file} wilt linken?
   mcOptions: Minecraft Opties
   mcOptionsHint: Extra Minecraft startargumenten
@@ -641,11 +583,9 @@ instance:
   showInstance: Toon spelmap
   updates: Updates
   useSharedOptions: Gebruik gedeelde spelinstellingen
-  useSharedOptionsDesc: Dit zal het options.txt bestand linken naar een gedeeld
-    bestand over instances
+  useSharedOptionsDesc: Dit zal het options.txt bestand linken naar een gedeeld bestand over instances
   useSharedServersList: Gebruik gedeelde serverlijst
-  useSharedServersListDesc: Dit zal het servers.dat bestand linken naar een
-    gedeeld bestand over instances
+  useSharedServersListDesc: Dit zal het servers.dat bestand linken naar een gedeeld bestand over instances
   vmOptions: JVM Opties
   vmOptionsHint: Extra argumenten om door te geven aan de JVM
   vmVar: Omgevingsvariabelen
@@ -655,18 +595,15 @@ instance:
   envVarValue: Waarde
   envVarKeyPlaceholder: MY_VAR
   envVarValuePlaceholder: waarde
-  fileApiPlaceholder: Voer hier de externe sync-URL in als je de resources
-    gesynchroniseerd wilt houden
-  deleteHintBedrock: Minecraft Bedrock Edition en alle bijbehorende gegevens
-    worden volledig van je computer verwijderd. Weet je het zeker?
+  fileApiPlaceholder: Voer hier de externe sync-URL in als je de resources gesynchroniseerd wilt houden
+  deleteHintBedrock: Minecraft Bedrock Edition en alle bijbehorende gegevens worden volledig van je computer verwijderd. Weet je het zeker?
   monitor: Volledig scherm beeldscherm
   monitorDefault: Standaard (hoofdbeeldscherm)
   monitorNumber: Beeldscherm {number}
   monitorPrimary: Primair
   nameInvalidChars: 'Naam mag geen van de volgende tekens bevatten: < > : " / \ | ? *'
   namePathTraversal: Naam mag geen padnavigatie ("..") bevatten
-  nameReservedName: Deze naam is gereserveerd door het besturingssysteem en kan
-    niet worden gebruikt
+  nameReservedName: Deze naam is gereserveerd door het besturingssysteem en kan niet worden gebruikt
   nameTrailingDotOrSpace: Naam mag niet eindigen met een punt of spatie
   nameWhitespaceOnly: Naam mag niet alleen uit spaties of punten bestaan
 instanceAge:
@@ -677,8 +614,7 @@ instanceAutoGroup:
   title: 'Automatisch in mappen sorteren'
   subtitle: 'Kies hoe je instanties wilt ordenen in de zijbalk en «Mijn spullen»'
   autoRouteTitle: 'Nieuwe instanties automatisch sorteren bij aanmaken / downloaden'
-  autoRouteDescription: 'Nieuw geïmporteerde of gedownloade modpacks komen
-    automatisch in de bijbehorende map terecht.'
+  autoRouteDescription: 'Nieuw geïmporteerde of gedownloade modpacks komen automatisch in de bijbehorende map terecht.'
   strategySection: 'Groeperingsstrategie'
   byModloader: 'Op modloader'
   byModloaderDescription: 'Groepeer instanties op Forge, Fabric, NeoForge, Quilt, Vanilla en Bedrock.'
@@ -703,31 +639,24 @@ instanceInstallSkip:
   ignore: Negeren
   skip: Overslaan
   title: Mogelijke beschadigde bron van bestanden
-  warning: Sommige bestanden zijn meerdere keren gedownload met een
-    niet-overeenkomende checksum. Dit kan komen doordat de oorspronkelijke
-    checksum onjuist is. Controleer dit. Als u bevestigt dat de huidige
-    bestanden geldig zijn, kunt u de validatie overslaan.
+  warning: Sommige bestanden zijn meerdere keren gedownload met een niet-overeenkomende checksum. Dit kan komen doordat de oorspronkelijke checksum onjuist is. Controleer dit. Als u bevestigt dat de huidige bestanden geldig zijn, kunt u de validatie overslaan.
 instanceLauncher:
   search: Instanties zoeken...
   showAll: Alle instanties tonen
   title: Alle instanties
 instanceSetting:
   disableAuthlibInjector: Schakel authlib injector uit
-  disableAuthlibInjectorDescription: Als u een third-party skin-systeem gebruikt.
-    De authlib injector kan u helpen om de skin in de game weer te geven.
+  disableAuthlibInjectorDescription: Als u een third-party skin-systeem gebruikt. De authlib injector kan u helpen om de skin in de game weer te geven.
   disableElyByAuthlib: Schakel de authlib-vervanging van ely.by uit
-  disableElyByAuthlibDescription: Ely.by heeft een unieke authlib-vervanging om de
-    skin universeel weer te geven op elke server.
+  disableElyByAuthlibDescription: Ely.by heeft een unieke authlib-vervanging om de skin universeel weer te geven op elke server.
   fastLaunch: Turbo Starten
   fastLaunchHint: Negeer de gebruikersstatus en bestaande onopgeloste problemen
   hideLauncher: Verberg de launcher na het starten
   icon: Kies een afbeelding
   showLog: Toon Minecraft Log
-  showLogHint: Dit zal een venster openen om de Minecraft-log te streamen nadat de
-    game is gestart
+  showLogHint: Dit zal een venster openen om de Minecraft-log te streamen nadat de game is gestart
   syncGameLanguage: Speltaal synchroniseren
-  syncGameLanguageDescription: Synchroniseer automatisch de Minecraft-taal met de
-    taal van het opstartprogramma bij het starten
+  syncGameLanguageDescription: Synchroniseer automatisch de Minecraft-taal met de taal van het opstartprogramma bij het starten
 instanceTemplate:
   ftb: Dit is een FTB modpack
   preview: Modpack Voorbeeld
@@ -735,25 +664,19 @@ instanceUpdate:
   preserveClientData: "Persoonlijke clientinstellingen en kaartgegevens behouden ({count})"
   basic: Instellingen Update
   files: Bestand Updates
-  loaderChanged: De modloader van deze instance is gewijzigd. De oude modloader is
-    {modloader}, en de nieuwe modloader is {newModloader}.
-  summary: '{add} bestanden toegevoegd. {remove} bestanden verwijderd. {keep}
-    bestanden behouden.'
+  loaderChanged: De modloader van deze instance is gewijzigd. De oude modloader is {modloader}, en de nieuwe modloader is {newModloader}.
+  summary: '{add} bestanden toegevoegd. {remove} bestanden verwijderd. {keep} bestanden behouden.'
   title: Instance Updaten
   update: Start Update
   noFiles: Geen bestandswijzigingen
 instances:
   add: Spel Aanmaken
-  addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de
-    hoofddatamap van CurseForge selecteren
+  addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren
   addDescription: Maak een nieuwe instance helemaal opnieuw
-  addMMCDescription: Importeer een bestaande MultiMC instance. U moet de datamap
-    van MultiMC selecteren.
-  addModrinthDescription: Importeer een bestaande Modrinth instance. U moet de
-    Modrinth hoofddatamap selecteren.
+  addMMCDescription: Importeer een bestaande MultiMC instance. U moet de datamap van MultiMC selecteren.
+  addModrinthDescription: Importeer een bestaande Modrinth instance. U moet de Modrinth hoofddatamap selecteren.
   addVanilla: Aanmaken vanaf vanilla-achtige Minecraft
-  addVanillaDescription: Importeer vanuit een standaard .minecraft map. Dit zal
-    het originele spelprofiel dupliceren naar XMCL.
+  addVanillaDescription: Importeer vanuit een standaard .minecraft map. Dit zal het originele spelprofiel dupliceren naar XMCL.
   fix: Repareren
   folder: Map
   folderSetting: Map Instellingen
@@ -762,16 +685,10 @@ instances:
   edition: Editie
   editionJava: Java-editie
   editionBedrock: Bedrock-editie
-  editionBedrockHint: De Bedrock-editie wordt gestart via de Microsoft Store-app.
-    Je moet een Bedrock-licentie bezitten. Mods, resourcepacks en andere
-    Java-exclusieve functies zijn niet beschikbaar.
+  editionBedrockHint: De Bedrock-editie wordt gestart via de Microsoft Store-app. Je moet een Bedrock-licentie bezitten. Mods, resourcepacks en andere Java-exclusieve functies zijn niet beschikbaar.
   editionBedrockWindowsOnly: De Bedrock-editie wordt alleen ondersteund in de Windows-build.
   linkSharedFolders: Mappen delen tussen instanties
-  linkSharedFoldersHint: Maak deze mappen als koppelingen naar de gedeelde mappen
-    van de launcher, zodat deze instantie hun inhoud deelt met alle andere
-    gekoppelde instanties. Dit is geen kopie — wijzigingen in één instantie
-    verschijnen in alle. Niet-aangevinkte mappen blijven privé voor deze
-    instantie.
+  linkSharedFoldersHint: Maak deze mappen als koppelingen naar de gedeelde mappen van de launcher, zodat deze instantie hun inhoud deelt met alle andere gekoppelde instanties. Dit is geen kopie — wijzigingen in één instantie verschijnen in alle. Niet-aangevinkte mappen blijven privé voor deze instantie.
   linkFailed: Kan de map {folder} niet koppelen aan de gedeelde map
   addPrismDescription: Bestaande PrismLauncher-instantie importeren.
   instanceCount: '{count} instanties'
@@ -799,16 +716,14 @@ java:
   refresh: Ververs Lokale Java
   systemMemory: 'Systeem Vrij Geheugen: {free} / {total}'
   allocation: Toegewezen
-  autoHint: Minimum groeit met het aantal geïnstalleerde mods; maximum gebruikt
-    het beschikbare systeemgeheugen.
+  autoHint: Minimum groeit met het aantal geïnstalleerde mods; maximum gebruikt het beschikbare systeemgeheugen.
   change: Wijzigen
   locationHint: Geen Java geselecteerd — systeemstandaard wordt gebruikt
   openFolder: Java-map openen
   presets: Voorinstellingen
 javaUpdate:
   title: Java-update beschikbaar
-  description: Er is een nieuwere versie van Java beschikbaar. Wil je Java
-    bijwerken voordat je het spel start?
+  description: Er is een nieuwere versie van Java beschikbaar. Wil je Java bijwerken voordat je het spel start?
   currentVersion: Huidige versie
   newVersion: Beschikbare versie
   ok: Bijwerken
@@ -818,8 +733,7 @@ labyMod:
   empty: LabyMod ondersteunt de huidige Minecraft niet
 unauthenticatedWarning:
   title: Niet ingelogd
-  description: Je bent niet ingelogd op een account. Het spel start in demo-modus.
-    Log in om alle functies te gebruiken.
+  description: Je bent niet ingelogd op een account. Het spel start in demo-modus. Log in om alle functies te gebruiken.
   cancel: Annuleren
   login: Inloggen
   playAnyway: Toch spelen
@@ -835,79 +749,56 @@ launch:
   launchTo: Starten naar
 launchBlocked:
   launchBadVersion:
-    description: De {version} versie json is corrupt. Misschien deze versie opnieuw
-      installeren?
+    description: De {version} versie json is corrupt. Misschien deze versie opnieuw installeren?
     title: Foute Versie JSON
   launchGeneralException:
     description: Sommige fouten veroorzaakten een mislukte start.
     title: Starten Mislukt
   launchInvalidJavaPath:
-    description: De geselecteerde java ontbreekt of is ongeldig. Selecteer een
-      nieuwe. <span class="highlight"> {javaPath} </span>
+    description: De geselecteerde java ontbreekt of is ongeldig. Selecteer een nieuwe. <span class="highlight"> {javaPath} </span>
     title: Ongeldig Java Pad
   launchJavaNoPermission:
-    description: De launcher heeft geen toestemming om de java <span
-      class="highlight"> {javaPath} </span> uit te voeren. Wijzig de permissies
-      van het java-bestand of verhoog de permissies van de launcher.
+    description: De launcher heeft geen toestemming om de java <span class="highlight"> {javaPath} </span> uit te voeren. Wijzig de permissies van het java-bestand of verhoog de permissies van de launcher.
     title: Geen toestemming om te starten
   launchNoProperJava:
-    description: Er kan geen geschikte java worden geselecteerd om de game te
-      starten. ({javaPath} is ongeldig?)
+    description: Er kan geen geschikte java worden geselecteerd om de game te starten. ({javaPath} is ongeldig?)
     title: Geen geschikte Java gevonden
   launchNoVersionInstalled:
-    description: Kan versie <span class="highlight">{version}</span> niet resolveren
-      om te starten.
+    description: Kan versie <span class="highlight">{version}</span> niet resolveren om te starten.
     title: Geen versie geselecteerd
   launchSpawnProcessFailed:
-    description: Controleer uw java, of geef de launcher meer permissies en probeer
-      het opnieuw. Als dit nog steeds niet werkt, neem dan contact op met de
-      ontwikkelaars.
+    description: Controleer uw java, of geef de launcher meer permissies en probeer het opnieuw. Als dit nog steeds niet werkt, neem dan contact op met de ontwikkelaars.
     title: Starten van gameproces mislukt
-  unexpectedText: Dit is onverwacht. U kunt de launcher herstarten om het probleem
-    te verhelpen. Neem contact op met de auteur als dit probleem zich opnieuw
-    voordoet.
+  unexpectedText: Dit is onverwacht. U kunt de launcher herstarten om het probleem te verhelpen. Neem contact op met de auteur als dit probleem zich opnieuw voordoet.
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL kon de X11-scherminformatie niet herstellen van je
-      desktopsessie. Herstart XMCL vanuit een terminal in de huidige sessie, of
-      meld je af en opnieuw aan.
-    noGraphicalSession: XMCL draait niet in een grafische desktopsessie. Start XMCL
-      vanuit je grafische omgeving voordat je Minecraft start.
-    sandboxDenied: De applicatie-sandbox heeft geen toegang tot X11. Verleen XMCL
-      toegang tot de X11-socket in je Flatpak-machtigingen en herstart XMCL.
+    environmentMissing: XMCL kon de X11-scherminformatie niet herstellen van je desktopsessie. Herstart XMCL vanuit een terminal in de huidige sessie, of meld je af en opnieuw aan.
+    noGraphicalSession: XMCL draait niet in een grafische desktopsessie. Start XMCL vanuit je grafische omgeving voordat je Minecraft start.
+    sandboxDenied: De applicatie-sandbox heeft geen toegang tot X11. Verleen XMCL toegang tot de X11-socket in je Flatpak-machtigingen en herstart XMCL.
     title: X11-scherm niet beschikbaar
-    xwaylandMissing: Minecraft vereist XWayland in deze Wayland-sessie. Installeer
-      het XWayland-pakket van je Linux-distributie en meld je opnieuw aan.
-    xwaylandNotRunning: XWayland is geïnstalleerd, maar de X11-schermserver draait
-      niet. Schakel XWayland in via de instellingen van je compositor en meld je
-      opnieuw aan.
+    xwaylandMissing: Minecraft vereist XWayland in deze Wayland-sessie. Installeer het XWayland-pakket van je Linux-distributie en meld je opnieuw aan.
+    xwaylandNotRunning: XWayland is geïnstalleerd, maar de X11-schermserver draait niet. Schakel XWayland in via de instellingen van je compositor en meld je opnieuw aan.
 launchFailed:
   crash: Game Gecrasht!!
   description: Er is geen crash rapport. Dit is de fout log en de laatste log.
   elyByAuthlib:
-    description: De Ely.by authlib-vervanging werd gebruikt voor Minecraft versie
-      {version}, maar deze versie is mogelijk niet volledig compatibel.
-    suggestion: U kunt de authlib-vervanging van Ely.by uitschakelen in de
-      instance-instellingen om dit probleem te voorkomen.
+    description: De Ely.by authlib-vervanging werd gebruikt voor Minecraft versie {version}, maar deze versie is mogelijk niet volledig compatibel.
+    suggestion: U kunt de authlib-vervanging van Ely.by uitschakelen in de instance-instellingen om dit probleem te voorkomen.
     title: Ely.by Authlib Compatibiliteitsprobleem
   failedToLaunch: Starten mislukt
   latestLog: Laatste Log
   title: Game Afgesloten met Abnormale Code
 launchPreExecuteCommandFailed:
-  description: 'Het pre-uitvoer commando is mislukt met een fout: {error}.
-    Controleer het commando en probeer het opnieuw.'
+  description: 'Het pre-uitvoer commando is mislukt met een fout: {error}. Controleer het commando en probeer het opnieuw.'
   title: Pre-uitvoer Commando Mislukt
 launchStatus:
   assigningMemory: Geheugen Toewijzen
   checkingJavaUpdate: Zoeken naar Java-updates
   confirmingJavaUpdate: Wachten op bevestiging van de Java-update
-  elyByWarning: Ely.by authlib-vervanging is ingeschakeld. Sommige
-    Minecraft-versies zijn mogelijk niet compatibel en kunnen crashen. U kunt
-    dit uitschakelen in de instance-instellingen als problemen optreden.
+  elyByWarning: Ely.by authlib-vervanging is ingeschakeld. Sommige Minecraft-versies zijn mogelijk niet compatibel en kunnen crashen. U kunt dit uitschakelen in de instance-instellingen als problemen optreden.
   exit: Game Afsluiten?
   injectingAuthLib: Third-party AuthLib Instellen
   launching: Starten...
-  launchingSlow: Nog steeds aan het starten... Het opstarten van de graphics
-    engine kan traag zijn...
+  launchingSlow: Nog steeds aan het starten... Het opstarten van de graphics engine kan traag zijn...
   refreshingUser: Gebruikerstoken Vernieuwen
   spawningProcess: Proces Starten
   updatingJava: Java wordt bijgewerkt
@@ -919,16 +810,13 @@ launcherUpdate:
   automaticUnavailable: Automatische updates niet beschikbaar
   automaticNotImplemented: Automatisch bijwerken is niet geïmplementeerd voor dit platform.
   automaticNotConfigured: Automatisch bijwerken is niet geconfigureerd voor dit platform.
-  manualCheckHint: Er is niet gezocht naar updates. Controleer GitHub Releases
-    voor een compatibel installatiepakket en installeer het handmatig.
-  manualCheckRequired: Dit platform ondersteunt geen automatische updatecontrole
-    of -installatie. Bezoek de officiële releasepagina.
+  manualCheckHint: Er is niet gezocht naar updates. Controleer GitHub Releases voor een compatibel installatiepakket en installeer het handmatig.
+  manualCheckRequired: Dit platform ondersteunt geen automatische updatecontrole of -installatie. Bezoek de officiële releasepagina.
 localVersion:
   auto: Automatisch Berekend
   empty: Geen Versie Geïnstalleerd
   hint: Start een specifieke lokale versie direct
-  reinstallDescription: Als u denkt dat deze versie-installatie problemen heeft,
-    kunt u proberen deze opnieuw te installeren.
+  reinstallDescription: Als u denkt dat deze versie-installatie problemen heeft, kunt u proberen deze opnieuw te installeren.
   reinstallTitle: Herinstalleer {version}
   title: Lokale Versie | Lokale Versies
 logLevel:
@@ -947,26 +835,17 @@ login:
   signupDescription: Nieuw bij ons?
   userRelogin: Gebruikerstoeken verlopen. Log opnieuw in!
 loginError:
-  acquireMicrosoftTokenFailed: Acquireren van Microsoft token mislukt. Dit kan een
-    netwerkprobleem zijn. Probeer het opnieuw.
-  badNetworkOrServer: Controleer uw netwerkconnectiviteit! Of misschien is de
-    authenticatieserver offline!
+  acquireMicrosoftTokenFailed: Acquireren van Microsoft token mislukt. Dit kan een netwerkprobleem zijn. Probeer het opnieuw.
+  badNetworkOrServer: Controleer uw netwerkconnectiviteit! Of misschien is de authenticatieserver offline!
   checkOwnershipFailed: Controleren van spel-eigendom mislukt. Probeer het opnieuw.
   connectionReset: Inloggen mislukt omdat de verbinding door de server is gereset
   fetchMinecraftProfileFailed: 'Ophalen van Minecraft-profiel mislukt: {reason}'
   illegalEmail: E-mail moet geldig zijn
   invalidCredentials: Ongeldige inloggegevens. Ongeldige gebruikersnaam of wachtwoord.
-  loginMinecraftByXboxFailed: Wisselen van Minecraft token van Xbox token mislukt.
-    Zorg ervoor dat u Minecraft in Xbox heeft, of probeer het opnieuw.
-  loginXboxAgeRestricted: Inloggen op Xbox mislukt vanwege een leeftijdsprobleem.
-    Zorg ervoor dat de leeftijd is ingesteld voor uw Microsoft-account en dat
-    deze boven de 18 is.
-  loginXboxFailed: Inloggen op Xbox met Microsoft token mislukt. Zorg ervoor dat u
-    een onafhankelijk Xbox-account heeft voor uw Microsoft-account. Probeer het
-    opnieuw.
-  noProfileForNewUser: Geen spelprofiel gevonden! Als u een nieuwe
-    Minecraft-gebruiker bent, log dan minstens één keer in met de officiële
-    Minecraft launcher.
+  loginMinecraftByXboxFailed: Wisselen van Minecraft token van Xbox token mislukt. Zorg ervoor dat u Minecraft in Xbox heeft, of probeer het opnieuw.
+  loginXboxAgeRestricted: Inloggen op Xbox mislukt vanwege een leeftijdsprobleem. Zorg ervoor dat de leeftijd is ingesteld voor uw Microsoft-account en dat deze boven de 18 is.
+  loginXboxFailed: Inloggen op Xbox met Microsoft token mislukt. Zorg ervoor dat u een onafhankelijk Xbox-account heeft voor uw Microsoft-account. Probeer het opnieuw.
+  noProfileForNewUser: Geen spelprofiel gevonden! Als u een nieuwe Minecraft-gebruiker bent, log dan minstens één keer in met de officiële Minecraft launcher.
   requestFailed: Inloggen mislukt, wij weten de exacte reden niet. Probeer het opnieuw.
   requireEmail: E-mail is verplicht
   requirePassword: Wachtwoord is verplicht
@@ -974,41 +853,19 @@ loginError:
   timeout: Inloggen timeout. Probeer het opnieuw of controleer uw netwerk.
   loginCanceled: Aanmelden bij Microsoft is geannuleerd.
   cyrillicNotAllowed: Cyrillische tekens zijn niet toegestaan
-  illegalOfflineUsername: Gebruikersnaam moet 3–16 tekens lang zijn en mag alleen
-    Engelse letters, cijfers en liggende streepjes bevatten
-  loginMinecraftByXboxRateLimited: De Minecraft-authenticatieservice van Microsoft
-    beperkt tijdelijk verzoeken (HTTP 429). Wacht even en probeer het opnieuw.
-  loginMinecraftByXboxRateLimitedWithRetry: De Minecraft-authenticatieservice van
-    Microsoft beperkt verzoeken (HTTP 429). Wacht ongeveer {seconds}s en probeer
-    het opnieuw.
-  loginMinecraftByXboxServerError: De Minecraft-authenticatieservice van Microsoft
-    gaf een serverfout (HTTP {status}). Dit is een probleem aan hun zijde.
-    Probeer het over een paar minuten opnieuw.
-  loginMinecraftByXboxStatus: Kan Xbox-token niet inwisselen voor Minecraft-token
-    (HTTP {status}). Controleer of dit Xbox-profiel Minecraft bezit of probeer
-    het opnieuw.
-  loginXboxAdultVerification: Je Microsoft-account vereist leeftijdsverificatie
-    (in sommige regio's verplicht) vóór Xbox-aanmelding. Open {url} in je
-    browser om dit te voltooien en probeer het opnieuw.
-  loginXboxBadXsts: Microsoft retourneerde een XSTS-antwoord zonder de verwachte
-    gebruikersgegevens. Dit is meestal tijdelijk – probeer het over een paar
-    minuten opnieuw.
-  loginXboxBanned: Dit Microsoft-/Xbox-account is door Microsoft geschorst of
-    verbannen. Je kunt niet inloggen bij Minecraft. Neem contact op met
-    Microsoft-/Xbox-ondersteuning.
-  loginXboxChildAccount: Je Microsoft-account is een kinderaccount en moet aan een
-    Microsoft Family worden toegevoegd voordat je kunt inloggen bij
-    Xbox/Minecraft. Open {url} in je browser om dit op te lossen en probeer het
-    opnieuw.
-  loginXboxFailedWithCode: Inloggen bij Xbox met Microsoft-token mislukt (XErr
-    {code}). Zoek online naar deze code voor hulp of probeer het later opnieuw.
-  loginXboxNoXboxProfile: Dit Microsoft-account heeft nog geen Xbox-profiel. Open
-    {url} in je browser om er een aan te maken en probeer het opnieuw.
-  loginXboxRegionLocked: Xbox Live is niet beschikbaar in de regio van je
-    Microsoft-account. Wijzig je land/regio in je Microsoft-accountinstellingen
-    en probeer het opnieuw.
-  xboxErrorGuideHint: Problemen met inloggen? Ontdek hoe je inlogproblemen met
-    Microsoft & Xbox oplost.
+  illegalOfflineUsername: Gebruikersnaam moet 3–16 tekens lang zijn en mag alleen Engelse letters, cijfers en liggende streepjes bevatten
+  loginMinecraftByXboxRateLimited: De Minecraft-authenticatieservice van Microsoft beperkt tijdelijk verzoeken (HTTP 429). Wacht even en probeer het opnieuw.
+  loginMinecraftByXboxRateLimitedWithRetry: De Minecraft-authenticatieservice van Microsoft beperkt verzoeken (HTTP 429). Wacht ongeveer {seconds}s en probeer het opnieuw.
+  loginMinecraftByXboxServerError: De Minecraft-authenticatieservice van Microsoft gaf een serverfout (HTTP {status}). Dit is een probleem aan hun zijde. Probeer het over een paar minuten opnieuw.
+  loginMinecraftByXboxStatus: Kan Xbox-token niet inwisselen voor Minecraft-token (HTTP {status}). Controleer of dit Xbox-profiel Minecraft bezit of probeer het opnieuw.
+  loginXboxAdultVerification: Je Microsoft-account vereist leeftijdsverificatie (in sommige regio's verplicht) vóór Xbox-aanmelding. Open {url} in je browser om dit te voltooien en probeer het opnieuw.
+  loginXboxBadXsts: Microsoft retourneerde een XSTS-antwoord zonder de verwachte gebruikersgegevens. Dit is meestal tijdelijk – probeer het over een paar minuten opnieuw.
+  loginXboxBanned: Dit Microsoft-/Xbox-account is door Microsoft geschorst of verbannen. Je kunt niet inloggen bij Minecraft. Neem contact op met Microsoft-/Xbox-ondersteuning.
+  loginXboxChildAccount: Je Microsoft-account is een kinderaccount en moet aan een Microsoft Family worden toegevoegd voordat je kunt inloggen bij Xbox/Minecraft. Open {url} in je browser om dit op te lossen en probeer het opnieuw.
+  loginXboxFailedWithCode: Inloggen bij Xbox met Microsoft-token mislukt (XErr {code}). Zoek online naar deze code voor hulp of probeer het later opnieuw.
+  loginXboxNoXboxProfile: Dit Microsoft-account heeft nog geen Xbox-profiel. Open {url} in je browser om er een aan te maken en probeer het opnieuw.
+  loginXboxRegionLocked: Xbox Live is niet beschikbaar in de regio van je Microsoft-account. Wijzig je land/regio in je Microsoft-accountinstellingen en probeer het opnieuw.
+  xboxErrorGuideHint: Problemen met inloggen? Ontdek hoe je inlogproblemen met Microsoft & Xbox oplost.
   openLoginGuide: Hoe dit probleem op te lossen
   openDiscordSupport: Nog steeds hulp nodig? Word lid van onze Discord
 logsCrashes:
@@ -1033,8 +890,7 @@ migrationWindow:
   migrating: Je gegevens worden verplaatst
   done: Migratie voltooid
   files: bestanden
-  warning: Houd de launcher open tot dit klaar is, anders kunnen je gegevens
-    verloren gaan.
+  warning: Houd de launcher open tot dit klaar is, anders kunnen je gegevens verloren gaan.
   error: Migratie mislukt
 minecraftVersion:
   name: Minecraft Versie
@@ -1057,9 +913,7 @@ mod:
   disableAll: Alles Uitschakelen
   dropHint: Sleep de .jar/.litemod van de mod hier om te importeren.
   duplicatedDetected: '{count} gedupliceerde mods'
-  duplicatedDetectedDescription: Mods met dezelfde mod-id maar verschillende
-    bestanden gevonden. Dit kan een Minecraft-crash veroorzaken. Selecteer het
-    bestand dat u wilt behouden.
+  duplicatedDetectedDescription: Mods met dezelfde mod-id maar verschillende bestanden gevonden. Dit kan een Minecraft-crash veroorzaken. Selecteer het bestand dat u wilt behouden.
   enableAll: Alles Inschakelen
   enabled: '{count} mods ingeschakeld'
   filter: Mods Filteren
@@ -1072,11 +926,9 @@ mod:
   hasUpdate: Mod heeft een nieuwe versie!
   incompatible: Incompatibele Mod.
   incompatibleHint: Bekijk uw mod compatibiliteitsrapport
-  incompatibleHintDescription: Sommige mod-afhankelijkheden kunnen missen. Of
-    sommige afhankelijkheidsversies komen niet overeen.
+  incompatibleHintDescription: Sommige mod-afhankelijkheden kunnen missen. Of sommige afhankelijkheidsversies komen niet overeen.
   maybeCompatible: Misschien Compatibel.
-  modloaderSelectHint: De mod ondersteunt de volgende mod loaders. Selecteer er
-    een om te installeren.
+  modloaderSelectHint: De mod ondersteunt de volgende mod loaders. Selecteer er een om te installeren.
   modloaderSelectNotSupported: Geen {modloader} gevonden voor Minecraft {minecraft}
   mods: '{count} mods'
   name: Mod | Mods
@@ -1098,8 +950,7 @@ mod:
   ungroup: Degroeperen
   description: Beschrijving
   autoCategorize: Automatisch in mappen sorteren
-  autoCategorizeHint: Groepeer mods automatisch in categoriemappen (Optimalisatie,
-    Bibliotheken, Wereld, Gameplay, etc.)
+  autoCategorizeHint: Groepeer mods automatisch in categoriemappen (Optimalisatie, Bibliotheken, Wereld, Gameplay, etc.)
   autoCategorizeSuccess: Mods automatisch gesorteerd in {count} mappen
   collapseAll: Alle mappen inklappen
   expandAll: Alle mappen uitklappen
@@ -1134,12 +985,9 @@ modFilter:
 modInstall:
   updateModLoader: "Mod Loader ook bijwerken"
   updateModLoaderCustomVersion: "Overgeslagen omdat deze instantie een aangepaste versie gebruikt"
-  archived: '{name} is gearchiveerd. {name} zal geen verdere updates ontvangen,
-    tenzij de auteur besluit het project te dearchiveren.'
+  archived: '{name} is gearchiveerd. {name} zal geen verdere updates ontvangen, tenzij de auteur besluit het project te dearchiveren.'
   autoUpgrade:
-    description: U heeft de Minecraft-versie gewijzigd. Wilt u automatisch
-      compatibele mods upgraden naar versies die overeenkomen met Minecraft
-      {version}?
+    description: U heeft de Minecraft-versie gewijzigd. Wilt u automatisch compatibele mods upgraden naar versies die overeenkomen met Minecraft {version}?
     'no': Overslaan
     title: Mods Upgraden?
     'yes': Mods Upgraden
@@ -1175,17 +1023,14 @@ modified:
   unsaved: Uw wijziging is niet opgeslagen!
 modpack:
   author: Auteursnaam
-  authorHint: Dit kan worden gebruikt om een geëxporteerd modpack te ondertekenen
-    (CurseForge)
+  authorHint: Dit kan worden gebruikt om een geëxporteerd modpack te ondertekenen (CurseForge)
   description: Beschrijving
-  descriptionHint: Algemene beschrijving voor uw modpack. Kan worden gebruikt voor
-    export als curseforge modpack.
+  descriptionHint: Algemene beschrijving voor uw modpack. Kan worden gebruikt voor export als curseforge modpack.
   dropHint: Sleep de modpack zip hier om te importeren
   emitCurseforge: Exporteer CurseForge Modpack
   emitModrinth: Exporteer Modrinth Modpack
   emitModrinthStrict: Strikt Modrinth Formaat
-  emitModrinthStrictDescription: Alleen URL's van de 4 domeinen die in de
-    Modrinth-documentatie zijn vermeld zijn toegestaan
+  emitModrinthStrictDescription: Alleen URL's van de 4 domeinen die in de Modrinth-documentatie zijn vermeld zijn toegestaan
   export: Exporteer als Modpack
   exportDirectory: Export Map
   exportDirectoryDescription: De modpack wordt standaard geëxporteerd naar de Downloads map
@@ -1200,26 +1045,18 @@ modpack:
   emitModrinthDescription: Lichtgewicht officieel formaat met snelle CDN-downloads
   emitPackwiz: Packwiz-modpack exporteren
   emitPackwizDescription: Git-vriendelijk metadatagebaseerd formaat, ideaal voor versiebeheer
-  exportSkippedFiles: '{count} onleesbare of vergrendelde bestanden zijn
-    overgeslagen tijdens exporteren'
+  exportSkippedFiles: '{count} onleesbare of vergrendelde bestanden zijn overgeslagen tijdens exporteren'
   exportSuccessWithWarnings: Modpack geëxporteerd met waarschuwingen
   skippedFilesDialogDescription: Modpack aangemaakt, maar {count} bestanden zijn overgeslagen
   skippedFilesDialogTitle: Overgeslagen bestanden bij exporteren
   modrinthProject: Modrinth-project
   bindProject: Project koppelen
-  bindProjectHint: Selecteer een Modrinth-modpackproject dat wordt beheerd door
-    het huidige account.
-  bindProjectTypeImmutableHint: Modrinth vergrendelt het projecttype zodra de
-    eerste versie is geüpload; daarna kan het niet meer worden gewijzigd.
-    Conceptprojecten zonder versies kunnen hier worden gekoppeld, maar een
-    project dat al als mod of resourcepack is gepubliceerd, kan niet worden
-    omgezet in een modpack — gebruik in plaats daarvan "Nieuw project maken".
+  bindProjectHint: Selecteer een Modrinth-modpackproject dat wordt beheerd door het huidige account.
+  bindProjectTypeImmutableHint: Modrinth vergrendelt het projecttype zodra de eerste versie is geüpload; daarna kan het niet meer worden gewijzigd. Conceptprojecten zonder versies kunnen hier worden gekoppeld, maar een project dat al als mod of resourcepack is gepubliceerd, kan niet worden omgezet in een modpack — gebruik in plaats daarvan "Nieuw project maken".
   bindProjectNoProjects: Geen Modrinth-projecten gevonden voor je account.
   unbindProject: Project ontkoppelen
   unbindProjectConfirmTitle: Modrinth-project ontkoppelen?
-  unbindProjectConfirmMessage: Dit verwijdert alleen de lokale koppeling tussen
-    deze instantie en het Modrinth-project. Het project en de versies op
-    Modrinth blijven ongewijzigd.
+  unbindProjectConfirmMessage: Dit verwijdert alleen de lokale koppeling tussen deze instantie en het Modrinth-project. Het project en de versies op Modrinth blijven ongewijzigd.
   editProject: Project bewerken
   projectDiscovery: Ontdekking & compatibiliteit
   projectGallery: Galerij
@@ -1257,11 +1094,8 @@ modpack:
   publishIconUseInstance: Instantiepictogram gebruiken
   publishIssuesUrl: Bugtracker-URL
   publishFiles: geselecteerde bestanden
-  publishLinkageSummary: '{linked} van {total} mods/resourcepacks/shaderpacks
-    worden rechtstreeks gekoppeld aan hun Modrinth-download in plaats van
-    opnieuw te worden geüpload.'
-  publishLinkageEmbeddedSummary: '{count} bestand(en) kunnen niet worden gekoppeld
-    en worden meegeleverd (ingebed) met deze versie.'
+  publishLinkageSummary: '{linked} van {total} mods/resourcepacks/shaderpacks worden rechtstreeks gekoppeld aan hun Modrinth-download in plaats van opnieuw te worden geüpload.'
+  publishLinkageEmbeddedSummary: '{count} bestand(en) kunnen niet worden gekoppeld en worden meegeleverd (ingebed) met deze versie.'
   publishLinkageShowFiles: Bestanden tonen die moeten worden geüpload
   publishLinkageReason:
     missing-file: Bestand niet gevonden op schijf
@@ -1293,9 +1127,7 @@ modpack:
   skippedReasonEperm: Toegang geweigerd (vergrendeld door besturingssysteem of proces)
   skippedReasonEbusy: Bestand is in gebruik door een ander programma
   skippedReasonEnoent: Bestand niet gevonden of beschadigd
-  skippedFilesNotice: De rest van je bestanden is succesvol verpakt in het
-    modpack. De bovenstaande bestanden zijn overgeslagen vanwege
-    systeembeperkingen of ontbrekende rechten.
+  skippedFilesNotice: De rest van je bestanden is succesvol verpakt in het modpack. De bovenstaande bestanden zijn overgeslagen vanwege systeembeperkingen of ontbrekende rechten.
   openExportFolder: Modpackmap openen
   closeDialog: Begrepen
   expandAll: Alle mappen uitklappen
@@ -1317,15 +1149,13 @@ modpack:
   visibilityPublic: Openbaar
   visibilityUnlisted: Niet vermeld
 modpackImportConfirm:
-  description: U heeft een bestand in de launcher gesleept. Probeert u een modpack
-    te importeren?
+  description: U heeft een bestand in de launcher gesleept. Probeert u een modpack te importeren?
   title: Probeert u een modpack te importeren?
 modpackUpdateOrCreate:
   pickTarget: "Of werk een bestaande instantie direct bij met dit modpack:"
   selectInstance: "Selecteer instantie om bij te werken"
   createNew: Nieuwe maken
-  description: Er bestaat al een instantie "{name}" voor dit modpack. Wil je deze
-    bijwerken of een nieuwe maken?
+  description: Er bestaat al een instantie "{name}" voor dit modpack. Wil je deze bijwerken of een nieuwe maken?
   title: Instantie bestaat al
   update: Bestaande bijwerken
 modrinth:
@@ -1455,8 +1285,7 @@ modrinth:
   license: Licentie
   licenses:
     name: Licenties
-  loginHint: Deze operatie vereist Modrinth om uit te voeren. De launcher zal een
-    browservenster openen om in te loggen op Modrinth.
+  loginHint: Deze operatie vereist Modrinth om uit te voeren. De launcher zal een browservenster openen om in te loggen op Modrinth.
   loginTitle: Inloggen bij Modrinth
   modLoaders:
     name: Mod Loaders
@@ -1491,21 +1320,15 @@ modrinthCard:
 multiplayer:
   joinDiscord: Deelnemen aan Discord
   openConsumerPortal: Consumentenportaal openen
-  refundHint: Heb je een terugbetaling nodig? Ga naar het Waffo-consumentenportaal
-    om je bestellingen en abonnementen te beheren.
-  togetherSupportHint: Werkt multiplayer niet? Neem dan deel aan onze Discord en
-    neem contact op met het ontwikkelteam. We helpen je het probleem op te
-    lossen.
-  autoShareAmbiguous: Er zijn meerdere spellen actief. Selecteer de instantie die
-    de LAN-wereld host, zodat XMCL deze kan delen.
+  refundHint: Heb je een terugbetaling nodig? Ga naar het Waffo-consumentenportaal om je bestellingen en abonnementen te beheren.
+  togetherSupportHint: Werkt multiplayer niet? Neem dan deel aan onze Discord en neem contact op met het ontwikkelteam. We helpen je het probleem op te lossen.
+  autoShareAmbiguous: Er zijn meerdere spellen actief. Selecteer de instantie die de LAN-wereld host, zodat XMCL deze kan delen.
   editSharingScope: Deelbereik bewerken
   gameAvailable: LAN-spel beschikbaar
   joinGame: Deelnemen aan spel
   noRunningInstanceToShare: Start een spel voordat u het deelbereik bewerkt
   updateSharedInstanceConfirm: Bijwerken en starten
-  updateSharedInstanceDescription: De gedeelde mods verschillen van {instance}.
-    Deze instantie bijwerken zodat deze overeenkomt met de host voordat u start?
-    Bestaande gewijzigde bestanden worden geback-upt.
+  updateSharedInstanceDescription: De gedeelde mods verschillen van {instance}. Deze instantie bijwerken zodat deze overeenkomt met de host voordat u start? Bestaande gewijzigde bestanden worden geback-upt.
   updateSharedInstanceTitle: Gedeelde instantie bijwerken?
   addFunds: Tegoed toevoegen
   availableBalance: Beschikbaar saldo
@@ -1517,25 +1340,17 @@ multiplayer:
   buyTogether: Together kopen
   cancelTogether: Abonnement opzeggen
   checkout: Waffo-betaling openen
-  connectionTogetherWarning: Een groepslid kan al een tijdje geen verbinding met
-    je maken. Probeer XMCL Together om de verbinding voor iedereen in de groep
-    te verbeteren. Alleen de groepsbeheerder heeft Together nodig.
-  masterPurchaseHint: Alleen de groepsbeheerder heeft Together Home nodig om de
-    verbinding voor iedereen in de groep te verbeteren.
-  natTogetherWarning: Je router kan problemen hebben om verbinding te maken met de
-    groepsbeheerder. Als verbindingen mislukken, probeer dan XMCL Together om de
-    verbinding tussen jou en je vrienden te verbeteren. Alleen de
-    groepsbeheerder hoeft Together voor de groep te kopen.
+  connectionTogetherWarning: Een groepslid kan al een tijdje geen verbinding met je maken. Probeer XMCL Together om de verbinding voor iedereen in de groep te verbeteren. Alleen de groepsbeheerder heeft Together nodig.
+  masterPurchaseHint: Alleen de groepsbeheerder heeft Together Home nodig om de verbinding voor iedereen in de groep te verbeteren.
+  natTogetherWarning: Je router kan problemen hebben om verbinding te maken met de groepsbeheerder. Als verbindingen mislukken, probeer dan XMCL Together om de verbinding tussen jou en je vrienden te verbeteren. Alleen de groepsbeheerder hoeft Together voor de groep te kopen.
   togetherName: Minecraft Together
   trialDescription: Een proefperiode van 7 dagen met 1 GB relayverkeer.
   trialTitle: Connectiviteitstest
   tryTogether: Together proberen
   month: maand
   orderStatus: 'Waffo-bestelling: {status}'
-  planDescription: 20 GB beheerd relayverkeer per maand, plus probleemoplossing
-    met AI voor je modpack.
-  waffoHint: Betalingen worden veilig via Waffo Pancake uitgevoerd. XMCL ontvangt
-    nooit je kaartnummer.
+  planDescription: 20 GB beheerd relayverkeer per maand, plus probleemoplossing met AI voor je modpack.
+  waffoHint: Betalingen worden veilig via Waffo Pancake uitgevoerd. XMCL ontvangt nooit je kaartnummer.
   subscription:
     active: Actief
     cancelled: Opgezegd
@@ -1545,8 +1360,7 @@ multiplayer:
     available: Gratis proefperiode beschikbaar
     expired: Proefperiode gebruikt
     unavailable: Proefperiode niet beschikbaar
-  loginRequiredDescription: P2P-multiplayer gebruikt de online diensten van XMCL.
-    Meld u aan bij een XMCL-account om door te gaan.
+  loginRequiredDescription: P2P-multiplayer gebruikt de online diensten van XMCL. Meld u aan bij een XMCL-account om door te gaan.
   loginRequiredTitle: Aanmelden voor P2P-multiplayer
   complete: Voltooien
   confirm: Bevestigen
@@ -1554,13 +1368,7 @@ multiplayer:
   copied: Gekopieerd!
   copy: Kopiëren
   copyGroupToFriendHint: Laat je vrienden de groep met dit id joinen
-  copyLocalHint: '"Kopieer de lokale SDP-tekst en stuur deze naar uw object om uw
-    object deze tekst in de join-verbinding te laten invoeren <span>Een token
-    kan alleen voor <span style="color: red; font-weight: bold;">één peer</span>
-    worden gebruikt! U kunt niet hetzelfde token naar meerdere peers
-    sturen!</span> <br> <span class="hint-text" style="font-style: italic;">Als
-    u met meerdere peers moet verbinden, moet u <span style="font-weight: bold;
-    color: rgba(245, 158, 11)">meerdere</span> verbindingen maken.</span>"'
+  copyLocalHint: '"Kopieer de lokale SDP-tekst en stuur deze naar uw object om uw object deze tekst in de join-verbinding te laten invoeren <span>Een token kan alleen voor <span style="color: red; font-weight: bold;">één peer</span> worden gebruikt! U kunt niet hetzelfde token naar meerdere peers sturen!</span> <br> <span class="hint-text" style="font-style: italic;">Als u met meerdere peers moet verbinden, moet u <span style="font-weight: bold; color: rgba(245, 158, 11)">meerdere</span> verbindingen maken.</span>"'
   createLocalToken: Lokaal Token Aanmaken
   currentIpTitle: Gedetecteerd Publiek IP
   currentNatTitle: 'Huidig netwerk (NAT):'
@@ -1569,21 +1377,10 @@ multiplayer:
   disconnectDescription: Weet u zeker dat u de verbinding met gebruiker {user}({id}) wilt verbreken?
   disconnected: verbinding verbroken
   enterRemoteToken: Voer Remote Token in
-  enterRemoteTokenHint: Zodra uw peer uw token heeft ingevoerd, moet u zijn token
-    in het tekstvak hieronder invoeren. Klik op bevestigen om te verbinden.
+  enterRemoteTokenHint: Zodra uw peer uw token heeft ingevoerd, moet u zijn token in het tekstvak hieronder invoeren. Klik op bevestigen om te verbinden.
   exposedPortDescription: De poort die u heeft geopend voor andere peers
   exposedPorts: Doorgestuurde Poorten
-  gatheringIce: '"Wacht tot de ICE-server genoeg informatie over uw netwerk heeft
-    verzameld. Als u ongeduldig bent en er genoeg informatie is, kunt u de
-    huidige SDP alvast aan de andere partij geven en op Volgende klikken. Stuur
-    de <span class="v-chip v-chip--label v-size--small" style="text-font:
-    bold">Lokale Token</span> naar uw peer, uw peer voert uw token in het <span
-    class="v-chip v-chip--label v-size--small" style="text-font: bold"> Join
-    Connection </span> gedeelte. <br> De ICE-server heeft mogelijk enige tijd
-    nodig om uw informatie te verzamelen om de <span class="v-chip v-chip--label
-    v-size--small" style="text-font: bold">Lokale token</span> te maken.<br> U
-    hoeft niet te wachten tot de ICE-status voltooid is. Als de token hieronder
-    onveranderd blijft, kunt u deze kopiëren en naar uw peer sturen."'
+  gatheringIce: '"Wacht tot de ICE-server genoeg informatie over uw netwerk heeft verzameld. Als u ongeduldig bent en er genoeg informatie is, kunt u de huidige SDP alvast aan de andere partij geven en op Volgende klikken. Stuur de <span class="v-chip v-chip--label v-size--small" style="text-font: bold">Lokale Token</span> naar uw peer, uw peer voert uw token in het <span class="v-chip v-chip--label v-size--small" style="text-font: bold"> Join Connection </span> gedeelte. <br> De ICE-server heeft mogelijk enige tijd nodig om uw informatie te verzamelen om de <span class="v-chip v-chip--label v-size--small" style="text-font: bold">Lokale token</span> te maken.<br> U hoeft niet te wachten tot de ICE-status voltooid is. Als de token hieronder onveranderd blijft, kunt u deze kopiëren en naar uw peer sturen."'
   groupId: Groep Id
   illegalTokenDescription: Ongeldig token, zorg ervoor dat het token van uw peer correct is
   initiateConnection: Verbinding Initiëren
@@ -1592,8 +1389,7 @@ multiplayer:
   joinOrCreateGroup: Groep Joinen / Aanmaken
   joinOrCreateGroupHint: Krijg groepsid van je vrienden of maak een groep
   kernel: P2P Kernel
-  kernelDescription: Gebruik native WebRTC of node-datachannel. Wissel alleen als
-    uw p2p-verbinding soms het launchervenster laat crashen.
+  kernelDescription: Gebruik native WebRTC of node-datachannel. Wissel alleen als uw p2p-verbinding soms het launchervenster laat crashen.
   leaveGroup: Groep verlaten
   localToken: Lokaal Token
   manualConnect: Handmatig Verbinden
@@ -1603,8 +1399,7 @@ multiplayer:
   otherExposedPortDescription: De poort doorgestuurd door {user}
   placeholder: Verbind met andere gebruikers om Minecraft op LAN te spelen!
   previous: Vorige
-  receiveHint: Zodra de andere partij uw token heeft ingevoerd, wordt uw
-    verbinding automatisch gemaakt. Nu kunt u dit dialoogvenster sluiten.
+  receiveHint: Zodra de andere partij uw token heeft ingevoerd, wordt uw verbinding automatisch gemaakt. Nu kunt u dit dialoogvenster sluiten.
   receiveRemoteTokenHint: Voer hier het token van uw peer in.
   remoteToken: Remote Token
   routerInfo: Router Info
@@ -1614,13 +1409,11 @@ multiplayer:
   start: Starten
   startNewP2PConnection: Klik op de Start knop om een nieuwe peer-verbinding te maken
   connectionError: Verbindingsfout
-  connectionFailedHint: Kan geen verbinding maken. Controleer of beide peers
-    compatibele NAT-types hebben.
+  connectionFailedHint: Kan geen verbinding maken. Controleer of beide peers compatibele NAT-types hebben.
   connectedToMaster: Verbonden met de kamermaster
   directConnection: Direct
   master: Master
-  masterHostsGameHint: De kamermaster is het verbindingsknooppunt en moet de
-    Minecraft LAN-wereld hosten. Draag master over voordat je van host wisselt.
+  masterHostsGameHint: De kamermaster is het verbindingsknooppunt en moet de Minecraft LAN-wereld hosten. Draag master over voordat je van host wisselt.
   member: Lid
   joinCreatesMissingRoomHint: Als deze kamer niet bestaat, maak je deze aan en word je de master.
   relayConnection: Relais
@@ -1638,8 +1431,7 @@ multiplayer:
   billingServersNone: "Nog geen actieve cloudservers."
   billingAiTroubleshootingTitle: "AI-probleemoplossing"
   billingAiTroubleshootingRemaining: "{remaining} / {included} gratis gevallen over"
-  billingAiTroubleshootingHint: "Onbeperkte beurten per probleem. Extra gevallen
-    worden van je saldo afgeschreven."
+  billingAiTroubleshootingHint: "Onbeperkte beurten per probleem. Extra gevallen worden van je saldo afgeschreven."
   p2pQuickDiagLabel: "Snelle AI-diagnose:"
   p2pDiagCantConnect: "P2P verbindt niet"
   p2pDiagFriendCantJoin: "Vriend kan niet meedoen"
@@ -1717,19 +1509,15 @@ quiltVersion:
   empty: Quilt ondersteunt Minecraft {version} niet
 resourcepack:
   linkShared: Resourcepacks delen tussen instanties
-  linkSharedHint: Koppel de map resourcepacks van deze instantie aan de globale
-    gedeelde map zodat alle instanties dezelfde resourcepacks gebruiken.
-    Bestaande packs worden samengevoegd in de gedeelde map.
+  linkSharedHint: Koppel de map resourcepacks van deze instantie aan de globale gedeelde map zodat alle instanties dezelfde resourcepacks gebruiken. Bestaande packs worden samengevoegd in de gedeelde map.
   compatible: Compatibel formaat {format} met {version}
   defaultDescription: De standaard look and feel van Minecraft
   delete:
-    content: Dit zal het resource pack-bestand van de schijf verwijderen en we
-      kunnen het niet herstellen. Weet u zeker dat u het kunt herstellen?
+    content: Dit zal het resource pack-bestand van de schijf verwijderen en we kunnen het niet herstellen. Weet u zeker dat u het kunt herstellen?
     title: Verwijder het resource pack
   dropHint: Sleep de map/zip van het resource pack hier om te importeren.
   enable: '{count} resource packs ingeschakeld'
-  incompatible: Incompatibel resource pack formaat({format}). Past in {accept}.
-    Huidige {actual}.
+  incompatible: Incompatibel resource pack formaat({format}). Past in {accept}. Huidige {actual}.
   name: Resource Pack | Resource Packs
   searchHint: Zoek naar bronpakketten
   selected: Geselecteerde Resource Packs
@@ -1750,8 +1538,7 @@ save:
     zoomOut: Uitzoomen
     loading: Voortgang laden…
     noData: Geen voortgang gevonden
-    noDataHint: Speel in deze wereld om vooruitgang, statistieken en missievoortgang
-      vast te leggen.
+    noDataHint: Speel in deze wereld om vooruitgang, statistieken en missievoortgang vast te leggen.
     quests: Missies
     advancements: Vooruitgang
     done: Voltooid
@@ -1763,16 +1550,13 @@ save:
     exitFullscreen: Volledig scherm verlaten
     locked: Vergrendeld
   linkShared: Werelden delen tussen instanties
-  linkSharedHint: Koppel de map saves van deze instantie aan de globale gedeelde
-    map zodat alle instanties dezelfde werelden delen. Bestaande saves worden
-    samengevoegd in de gedeelde map.
+  linkSharedHint: Koppel de map saves van deze instantie aan de globale gedeelde map zodat alle instanties dezelfde werelden delen. Bestaande saves worden samengevoegd in de gedeelde map.
   allowCheats: Cheats toestaan
   copy:
     name: Kopiëren
   createNew: Nieuwe Wereld Aanmaken
   createdWorlds: U heeft {count} werelden
-  deleteHint: Deze operatie kan niet ongedaan worden gemaakt. U verliest de
-    save-data voorgoed. Weet u zeker dat u deze save wilt verwijderen?
+  deleteHint: Deze operatie kan niet ongedaan worden gemaakt. U verliest de save-data voorgoed. Weet u zeker dat u deze save wilt verwijderen?
   deleteTitle: Verwijder de Save
   difficulty: Moeilijkheidsgraad
   dropHint: Sleep de save zip hier om te importeren
@@ -1818,13 +1602,9 @@ save:
   clearSelection: Selectie wissen
   copyChunks: Chunks kopiëren
   pasteChunks: '{count} chunks plakken'
-  pasteChunksPlaceHint: Beweeg de muis om {count} chunk(s) te positioneren en klik
-    om te plakken. Bestaande chunks op de doellocatie worden overschreven. Druk
-    op Esc om te annuleren.
+  pasteChunksPlaceHint: Beweeg de muis om {count} chunk(s) te positioneren en klik om te plakken. Bestaande chunks op de doellocatie worden overschreven. Druk op Esc om te annuleren.
   deleteChunks: Chunks verwijderen
-  deleteChunksHint: '{count} geselecteerde chunk(s) verwijderen? Dit kan niet
-    ongedaan worden gemaakt. De chunks worden opnieuw gegenereerd wanneer het
-    gebied in het spel wordt geladen.'
+  deleteChunksHint: '{count} geselecteerde chunk(s) verwijderen? Dit kan niet ongedaan worden gemaakt. De chunks worden opnieuw gegenereerd wanneer het gebied in het spel wordt geladen.'
   noLocalSavesFound: Geen lokale werelden gevonden die overeenkomen met je zoekopdracht.
   noSavesFound: Je hebt geen werelden.
   panMode: Verschuifmodus
@@ -1852,15 +1632,13 @@ screenshots:
   title: Screenshots & foto's
   manage: Screenshotbeheer
   emptyTitle: Nog geen screenshots
-  emptyDescription: Druk op F2 in het spel om screenshots te maken. Ze verschijnen
-    automatisch hier.
+  emptyDescription: Druk op F2 in het spel om screenshots te maken. Ze verschijnen automatisch hier.
   importSuccess: "{count} foto's succesvol geïmporteerd"
   exportSuccess: Screenshot succesvol geëxporteerd
   exportSelectedSuccess: '{count} screenshots succesvol geëxporteerd'
   deleteSuccess: Screenshot succesvol verwijderd
   deleteConfirmTitle: Screenshots verwijderen?
-  deleteConfirmMessage: Weet je zeker dat je {count} screenshots wilt verwijderen?
-    Dit kan niet ongedaan worden gemaakt.
+  deleteConfirmMessage: Weet je zeker dat je {count} screenshots wilt verwijderen? Dit kan niet ongedaan worden gemaakt.
   selectedCount: 'Geselecteerd: {count}'
   countLabel: '{count} screenshots'
   selectAll: Alles selecteren
@@ -1917,8 +1695,7 @@ screenshots:
   editorTitle: Screenshot bewerken
   layer: Laag
   dragToMove: Slepen om te verplaatsen
-  transformHint: Sleep selectie om te verplaatsen • Sleep handvatten om te schalen
-    • Enter om te bevestigen
+  transformHint: Sleep selectie om te verplaatsen • Sleep handvatten om te schalen • Enter om te bevestigen
   customColor: Aangepaste kleur
   fill: Vullen
   brushPreview: Voorbeeld penseelgrootte
@@ -1976,18 +1753,14 @@ server:
   boundUpstreamHint: Deze instantie volgt de Minecraft-versie van de gekoppelde server.
   creationHint: Vul het serveradres in en ping de server
   editServer: Server bewerken
-  emptyHint: Nog geen servers in de servers.dat van deze instantie. Voeg er een
-    toe om te beginnen.
+  emptyHint: Nog geen servers in de servers.dat van deze instantie. Voeg er een toe om te beginnen.
   entryCount: '{count} server | {count} servers'
   expectedVersions: Ondersteunde Versies
   export: Server Exporteren
-  exportNoFilesHint: Geen serverbestanden gevonden. U kunt de server een keer
-    lokaal uitvoeren om enkele bestanden te genereren.
-  exportStandaloneHint: "Nog geen aangepaste serverbestanden — bij het exporteren
-    worden {count} server-compatibele bestanden van deze instantie gebundeld."
+  exportNoFilesHint: Geen serverbestanden gevonden. U kunt de server een keer lokaal uitvoeren om enkele bestanden te genereren.
+  exportStandaloneHint: "Nog geen aangepaste serverbestanden — bij het exporteren worden {count} server-compatibele bestanden van deze instantie gebundeld."
   exportOption: Server Export Opties
-  exportSSHAuthenticationFailed: Alle authenticatiemethoden mislukt. Controleer
-    gebruikersnaam/wachtwoord of private key.
+  exportSSHAuthenticationFailed: Alle authenticatiemethoden mislukt. Controleer gebruikersnaam/wachtwoord of private key.
   exportSSHOptions: SSH Opties
   exportSSHPrivateKeyPath: Pad naar SSH-privésleutel
   exportSSHRemotePath: Remote Server Pad
@@ -2001,8 +1774,7 @@ server:
   ipAddress: IP Adres
   launchClient: Start in plaats daarvan de client
   launchPinned: Vastgezet
-  launchTargetHint: Deze instantie verbindt direct met de vastgezette server.
-    Terugschakelen naar de client?
+  launchTargetHint: Deze instantie verbindt direct met de vastgezette server. Terugschakelen naar de client?
   maxPlayers: Max Spelers
   motd: Server MOTD
   nameHint: Weergavenaam in de multiplayerlijst
@@ -2040,8 +1812,7 @@ server:
   remoteNoWorldSelected: Geen wereld geselecteerd
   remoteJavaRequired: Java is niet beschikbaar op de externe Linux-host.
   remoteLinuxRequired: Alleen Linux SSH-doelen worden ondersteund.
-  remoteNotConfiguredHint: Vul de verbindingsgegevens in om status, servicesturing
-    en live logs te activeren.
+  remoteNotConfiguredHint: Vul de verbindingsgegevens in om status, servicesturing en live logs te activeren.
   remotePathNotWritable: De map op de externe server is niet beschrijfbaar.
   remotePathWritable: Map is beschrijfbaar
   remotePolicyInitialize: Eenmalig initialiseren
@@ -2064,8 +1835,7 @@ server:
   remoteRememberCredentials: Inloggegevens onthouden (OS-sleutelhanger)
   remoteReconcileReady: Het doel komt overeen met deze instantie en de console is verbonden.
   remoteRestartService: Herstarten
-  remoteSavedCredentialsHint: Opgeslagen inloggegevens actief — leeg laten om te
-    behouden of typen om te vervangen.
+  remoteSavedCredentialsHint: Opgeslagen inloggegevens actief — leeg laten om te behouden of typen om te vervangen.
   remoteService: systemd-service
   remoteServiceActive: Actief
   remoteServerInstalled: Serverbestanden geïnstalleerd
@@ -2083,15 +1853,13 @@ server:
   remoteStopWatchLog: Stoppen met volgen
   remoteTestConnection: Verbinding testen
   remoteTestConnectionSuccess: Verbinding geslaagd.
-  remoteUninstallConfirmMessage: Dit schakelt de systemd-eenheid uit en verwijdert
-    deze. Serverbestanden blijven behouden.
+  remoteUninstallConfirmMessage: Dit schakelt de systemd-eenheid uit en verwijdert deze. Serverbestanden blijven behouden.
   remoteUninstallService: Service verwijderen
   remoteRunInstall: Installeren of herstellen
   remoteWatchLog: Live logboek volgen
   remoteWorldAlways: Bij elke synchronisatie overschrijven
   remoteWorldDeployment: Implementatie van instantiewereld
-  remoteWorldDeploymentHint: Routinesynchronisatie uploadt nooit wereldgegevens
-    tenzij uitdrukkelijk toegestaan.
+  remoteWorldDeploymentHint: Routinesynchronisatie uploadt nooit wereldgegevens tenzij uitdrukkelijk toegestaan.
   remoteWorldFirstInstall: Alleen initialiseren als het doel nog geen wereld heeft
   remoteWorldNever: Nooit een wereld uploaden
   remoteWorldPresent: Doelwereld
@@ -2128,8 +1896,7 @@ server:
   versionHint: De Minecraft Versie Om Te Pingen
   worldPreserve: Doelwereld behouden
   targetTogether: "XMCL Together"
-  targetTogetherHint: "Beheerde cloudserver via XMCL Together — implementeer het
-    modpack van deze instantie en betaal alleen tijdens gebruik."
+  targetTogetherHint: "Beheerde cloudserver via XMCL Together — implementeer het modpack van deze instantie en betaal alleen tijdens gebruik."
 serverStatus:
   nohost: Kan host niet vinden!
   ping: Pingen...
@@ -2141,57 +1908,39 @@ agent:
   bubbleQuickReplySend: "Antwoord verzenden"
   bubbleReply: "Open chat"
   createSkinTitle: "Ontwerp een skin met AI"
-  createSkinDesc: "Beschrijf je stijl of bewerk je huidige skin — ondersteunt
-    Classic (4px) & Slim (3px) met 3D-lagen."
+  createSkinDesc: "Beschrijf je stijl of bewerk je huidige skin — ondersteunt Classic (4px) & Slim (3px) met 3D-lagen."
   createSkinCta: "Ontwerp met AI"
-  createSkinPrompt: "Help me een eigen Minecraft-skin te ontwerpen. Vraag me naar
-    het thema, armmodel (Classic of Slim), kleuren en outfit."
+  createSkinPrompt: "Help me een eigen Minecraft-skin te ontwerpen. Vraag me naar het thema, armmodel (Classic of Slim), kleuren en outfit."
   createSkinChipNew: "Nieuwe skin"
   createSkinChipRemix: "Bewerk mijn skin"
-  createSkinRemixPrompt: "Laad mijn huidige Minecraft-skin zodat we op een aparte
-    laag kleding of accessoires kunnen toevoegen."
+  createSkinRemixPrompt: "Laad mijn huidige Minecraft-skin zodat we op een aparte laag kleding of accessoires kunnen toevoegen."
   createBlueprintTitle: "Bouw een blauwdruk met AI"
-  createBlueprintDesc: "Beschrijf een huis, toren of scène en AI maakt een
-    3D-voxelblauwdruk om te bekijken en exporteren."
+  createBlueprintDesc: "Beschrijf een huis, toren of scène en AI maakt een 3D-voxelblauwdruk om te bekijken en exporteren."
   createBlueprintCta: "Maak met AI"
-  createBlueprintPrompt: "Help me een eigen Minecraft-voxelblauwdruk te bouwen.
-    Vraag me naar het type bouwwerk, de stijl en grootte."
+  createBlueprintPrompt: "Help me een eigen Minecraft-voxelblauwdruk te bouwen. Vraag me naar het type bouwwerk, de stijl en grootte."
   createBlueprintChipHouse: "Gezellig huisje"
-  createBlueprintHousePrompt: "Bouw een blauwdruk van een gezellig middeleeuws
-    hout-en-stenen huisje met puntdak, lantaarnveranda en meubels."
+  createBlueprintHousePrompt: "Bouw een blauwdruk van een gezellig middeleeuws hout-en-stenen huisje met puntdak, lantaarnveranda en meubels."
   createBlueprintChipTower: "Wachttoren"
-  createBlueprintTowerPrompt: "Bouw een blauwdruk van een middeleeuwse stenen
-    wachttoren met wenteltrap, kantelen en gloeiende lantaarns."
+  createBlueprintTowerPrompt: "Bouw een blauwdruk van een middeleeuwse stenen wachttoren met wenteltrap, kantelen en gloeiende lantaarns."
   createResourcePackTitle: "Maak modellen & textures met AI"
-  createResourcePackDesc: "Ontwerp eigen 3D-blokken, items of textures en
-    exporteer direct als ingeschakeld bronpakket."
+  createResourcePackDesc: "Ontwerp eigen 3D-blokken, items of textures en exporteer direct als ingeschakeld bronpakket."
   createResourcePackCta: "Maak met AI"
-  createResourcePackPrompt: "Help me een Minecraft-bronpakket met 3D-modellen of
-    pixeltextures te maken. Vraag me wat ik wil ontwerpen."
+  createResourcePackPrompt: "Help me een Minecraft-bronpakket met 3D-modellen of pixeltextures te maken. Vraag me wat ik wil ontwerpen."
   createResourcePackChipModel: "Eigen 3D-item"
-  createResourcePackModelPrompt: "Help me een eigen 3D-Minecraft-item of blokmodel
-    te ontwerpen en als bronpakket te exporteren."
+  createResourcePackModelPrompt: "Help me een eigen 3D-Minecraft-item of blokmodel te ontwerpen en als bronpakket te exporteren."
   createResourcePackChipRetexture: "Vanilla hertekenen"
-  createResourcePackRetexturePrompt: "Help me een bestaand vanilla Minecraft-blok
-    of item te bekijken en opnieuw te tekenen als nieuw bronpakket."
+  createResourcePackRetexturePrompt: "Help me een bestaand vanilla Minecraft-blok of item te bekijken en opnieuw te tekenen als nieuw bronpakket."
   createDatapackTitle: "Maak datapacks & structuren met AI"
-  createDatapackDesc: "Genereer eigen items, interactieve blokken of
-    wereldstructuren en activeer ze direct in je wereld."
+  createDatapackDesc: "Genereer eigen items, interactieve blokken of wereldstructuren en activeer ze direct in je wereld."
   createDatapackCta: "Maak met AI"
-  createDatapackPrompt: "Help me een Minecraft-datapack of wereldstructuur voor
-    mijn wereld te maken. Vraag me wat ik wil toevoegen."
+  createDatapackPrompt: "Help me een Minecraft-datapack of wereldstructuur voor mijn wereld te maken. Vraag me wat ik wil toevoegen."
   createDatapackChipItem: "Item & recept"
-  createDatapackItemPrompt: "Help me een datapack te maken met een eigen 3D-item
-    en crafting-recept voor mijn wereld."
+  createDatapackItemPrompt: "Help me een datapack te maken met een eigen 3D-item en crafting-recept voor mijn wereld."
   createDatapackChipStructure: "Wereldstructuur"
-  createDatapackStructurePrompt: "Help me een bouwblauwdruk te maken en die te
-    verpakken als natuurlijk genererende structuur in een datapack."
-  accessRequiredHint: Neem een XMCL-abonnement of configureer je eigen AI-provider
-    in de instellingen.
+  createDatapackStructurePrompt: "Help me een bouwblauwdruk te maken en die te verpakken als natuurlijk genererende structuur in een datapack."
+  accessRequiredHint: Neem een XMCL-abonnement of configureer je eigen AI-provider in de instellingen.
   subscribeXmcl: Abonneren op XMCL
-  notConfiguredHint: Stel een API-sleutel, model en OpenAI-compatibel endpoint in
-    via Instellingen → Algemeen → AI-agent. Gebruik bijvoorbeeld OpenAI of een
-    Claude-compatibele gateway.
+  notConfiguredHint: Stel een API-sleutel, model en OpenAI-compatibel endpoint in via Instellingen → Algemeen → AI-agent. Gebruik bijvoorbeeld OpenAI of een Claude-compatibele gateway.
   abort: Genereren stoppen
   callingTool: '{name} aanroepen…'
   confirmAccept: Doorgaan
@@ -2236,8 +1985,7 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Mod-compatibiliteitsrapport
   passiveModDiagnosisError: Compatibiliteitsdiagnose mislukt
-  passiveModDiagnosisSummary: '{checked} mods gecontroleerd · {incompatibilities}
-    incompatibiliteiten · {duplicates} duplicaten'
+  passiveModDiagnosisSummary: '{checked} mods gecontroleerd · {incompatibilities} incompatibiliteiten · {duplicates} duplicaten'
   passiveModDuplicate: 'Duplicaat {mod}: {files}'
   passiveModInstalled: '{version} geïnstalleerd'
   title: XMCL Assistent
@@ -2249,17 +1997,12 @@ agent:
   statusWorking: Bezig…
   suggestion1: Upgrade deze instantie naar een nieuwere Minecraft-versie en werk de mods bij
   suggestion2: Mijn mods crashen — zoek de oorzaak en vertel me hoe ik het kan oplossen
-  suggestion3: 'Bouw een modpack: zoek mods voor een gewenste functie en
-    installeer ze in deze instantie'
+  suggestion3: 'Bouw een modpack: zoek mods voor een gewenste functie en installeer ze in deze instantie'
   toggleHint: om te schakelen
-  aiBalanceInsufficient: "Je XMCL Together-saldo is onvoldoende voor extra
-    AI-probleemoplossing. Waardeer op bij Multiplayer → Facturering."
+  aiBalanceInsufficient: "Je XMCL Together-saldo is onvoldoende voor extra AI-probleemoplossing. Waardeer op bij Multiplayer → Facturering."
 setting:
-  aboutLauncherNotice: GEEN OFFICIEEL MINECRAFT-PRODUCT. NIET GOEDGEKEURD DOOR OF
-    VERBONDEN MET MOJANG OF MICROSOFT.
-  aiAgentApiKeyDescription: Configureer een OpenAI-compatibele provider, zoals
-    OpenAI of een gateway voor Claude. De sleutel wordt lokaal op dit apparaat
-    opgeslagen.
+  aboutLauncherNotice: GEEN OFFICIEEL MINECRAFT-PRODUCT. NIET GOEDGEKEURD DOOR OF VERBONDEN MET MOJANG OF MICROSOFT.
+  aiAgentApiKeyDescription: Configureer een OpenAI-compatibele provider, zoals OpenAI of een gateway voor Claude. De sleutel wordt lokaal op dit apparaat opgeslagen.
   aiAgentApiKeyPlaceholder: Voer API-sleutel in…
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 of claude-sonnet-4-5
@@ -2273,17 +2016,14 @@ setting:
     themeName: Themanaam
     themeNameHint: Naam om dit thema op te slaan
     loadConfirmTitle: Huidig thema vervangen?
-    loadConfirmMessage: Het laden van een opgeslagen thema vervangt het huidige
-      thema. Maak indien nodig een back-up.
+    loadConfirmMessage: Het laden van een opgeslagen thema vervangt het huidige thema. Maak indien nodig een back-up.
     loadTheme: Thema laden
   about: Over
   aboutBmclDescription: BMCL API biedt handige downloads voor gebruikers in Chinees Vasteland
   aboutContributors: 🧑‍💻 Bijdragers 🧑‍💻
-  aboutDenoDescription: XMCL maakt gebruik van het probleemloze platform van Deno
-    Deploy voor serverloze JavaScript-toepassingen
+  aboutDenoDescription: XMCL maakt gebruik van het probleemloze platform van Deno Deploy voor serverloze JavaScript-toepassingen
   aboutLicense: MIT LICENSE
-  aboutLicenseInfo: Gratis codetekening op Windows verzorgd door SignPath.io,
-    certificaat door SignPath Foundation
+  aboutLicenseInfo: Gratis codetekening op Windows verzorgd door SignPath.io, certificaat door SignPath Foundation
   aboutSponsors: 😇 Sponsors 😇
   advancedJavaOptions: Geavanceerde Java Opties
   advancedSettings: Geavanceerde Instellingen
@@ -2293,14 +2033,11 @@ setting:
     official: Officieel (Mojang)
   appearance: Uiterlijk
   appearanceDescription: Pas het uiterlijk van de launcher aan
-  appxUpdateHint: De launcher zal het installatieprogramma downloaden en
-    uitvoeren. Als de pop-up van het installatieprogramma mislukt, voer het dan
-    handmatig uit.
+  appxUpdateHint: De launcher zal het installatieprogramma downloaden en uitvoeren. Als de pop-up van het installatieprogramma mislukt, voer het dan handmatig uit.
   authenticationSettings: Authenticatie
   backdropBlur: Achtergrondvervaging
   backgroundColorAbove: Toon achtergrondkleur als overlay
-  backgroundColorAboveDescription: Dit zal de achtergrondkleur boven de
-    achtergrondafbeelding of video weergeven.
+  backgroundColorAboveDescription: Dit zal de achtergrondkleur boven de achtergrondafbeelding of video weergeven.
   backgroundImage: Achtergrondafbeelding
   backgroundImageClear: wissen
   backgroundImageDescription: Selecteer een afbeelding als achtergrond of wis deze
@@ -2347,15 +2084,12 @@ setting:
   developerMode: Ontwikkelaarsmodus
   developerModeDescription: Ontwikkelaarsmodus is voor het testen van uw eigen mods
   apiEnvironment: API-omgeving
-  apiEnvironmentDescription: Kies met welke XMCL-backendomgeving je wilt
-    verbinden. Staging gebruikt geïsoleerde testservers en aparte
-    accountsessies; herstarten is vereist om toe te passen.
+  apiEnvironmentDescription: Kies met welke XMCL-backendomgeving je wilt verbinden. Staging gebruikt geïsoleerde testservers en aparte accountsessies; herstarten is vereist om toe te passen.
   apiEnvironmentOverriddenDescription: Wordt voor deze sessie bepaald door de omgevingsvariabele XMCL_API_ENV.
   apiEnvironmentProduction: Productie (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: "Verbonden met XMCL Staging-API's
-    (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen."
+  apiEnvironmentStagingTooltip: "Verbonden met XMCL Staging-API's (api/ai/signaling-staging.xmcl.app). Klik om Instellingen te openen."
   apiEnvironmentRestartHint: Herstart XMCL om de nieuwe API-omgeving toe te passen.
   apiEnvironmentRestartNow: Nu herstarten
   disableTelemetry: Telemetrie Uitschakelen
@@ -2365,27 +2099,22 @@ setting:
   enableDiscord: Discord Presence Inschakelen
   enableDiscordDescription: Dit zal de status van Discord bijwerken naar de launcher
   enableSandbox: Proces-sandbox inschakelen
-  enableSandboxDescription: Isoleer Minecraft-processen met OS-sandboxing
-    (AppContainer / Seatbelt / Bubblewrap) om gevoelige bestanden te beschermen.
+  enableSandboxDescription: Isoleer Minecraft-processen met OS-sandboxing (AppContainer / Seatbelt / Bubblewrap) om gevoelige bestanden te beschermen.
   enterUrl: Voer URL in
   exportSettings: Instellingen exporteren
   exportSettingsHint: Sla uw huidige instellingen op naar een bestand
   general: Algemeen
   githubRelease: Github Release
   globalJava: Voorkeurs-Java
-  globalJavaHint: In de automatische modus wordt eerst deze Java geprobeerd en
-    wordt alleen teruggevallen op automatische detectie als deze niet compatibel
-    is met de spelversie.
+  globalJavaHint: In de automatische modus wordt eerst deze Java geprobeerd en wordt alleen teruggevallen op automatische detectie als deze niet compatibel is met de spelversie.
   globalSetting: Globale Instance Instellingen
   globalSettingHint: Instance zal deze instellingen standaard gebruiken.
   importSettings: Instellingen Importeren
   importSettingsHint: Laad instellingen van een eerder geëxporteerd bestand
   installJava: Java installeren
   instanceTheme:
-    activeDescription: Deze instance gebruikt een aangepast thema. U kunt het
-      verwijderen om het globale thema te gebruiken.
-    description: Schakel een aangepast thema in voor deze instance. Dit zal een
-      kopie maken van het huidige globale thema.
+    activeDescription: Deze instance gebruikt een aangepast thema. U kunt het verwijderen om het globale thema te gebruiken.
+    description: Schakel een aangepast thema in voor deze instance. Dit zal een kopie maken van het huidige globale thema.
     name: Instance Thema
   java: Java-instellingen
   javaInstaller:
@@ -2404,23 +2133,17 @@ setting:
   layoutDescription: Kies de gewenste lay-out voor de launcher.
   layoutTitle: Lay-outstijl
   expandNewInstances: 'Nieuwe instanties uitgebreid openen'
-  expandNewInstancesDescription: 'Nieuwe instanties openen met het uitgebreide
-    dashboard. De indeling van bestaande instanties blijft ongewijzigd.'
+  expandNewInstancesDescription: 'Nieuwe instanties openen met het uitgebreide dashboard. De indeling van bestaande instanties blijft ongewijzigd.'
   modrinthLayout: 'Instantieweergave in Modrinth-stijl'
-  modrinthLayoutDescription: 'Toon instanties met een banner-kop en tabbalk in de
-    stijl van de Modrinth-app in plaats van het standaarddashboard.'
+  modrinthLayoutDescription: 'Toon instanties met een banner-kop en tabbalk in de stijl van de Modrinth-app in plaats van het standaarddashboard.'
   modrinthLayoutOverview: 'Overzicht'
   linuxEnableDedicatedGPUOptimization: Toegewezen GPU inschakelen op Linux
-  linuxEnableDedicatedGPUOptimizationDescription: Start het spel met
-    omgevingsvariabelen voor afzonderlijke GPU's (DRI_PRIME=1,
-    __NV_PRIME_RENDER_OFFLOAD=1).
+  linuxEnableDedicatedGPUOptimizationDescription: Start het spel met omgevingsvariabelen voor afzonderlijke GPU's (DRI_PRIME=1, __NV_PRIME_RENDER_OFFLOAD=1).
   linuxTitlebar: Native titelbalk
   linuxTitlebarDescription: Gebruik native linux titelbalk voor de launcher
   location: Opslaglocatie
   linkedDirectoriesPrimary: Primair
-  linkedDirectoriesDescription: Beheer je primaire spelmap en koppel extra
-    Minecraft-mappen om hun instances, mods en opgeslagen werelden direct te
-    laden zonder te kopiëren
+  linkedDirectoriesDescription: Beheer je primaire spelmap en koppel extra Minecraft-mappen om hun instances, mods en opgeslagen werelden direct te laden zonder te kopiëren
   linkedDirectoriesAdd: Map toevoegen
   linkedDirectoriesScanAll: Alles opnieuw scannen
   linkedDirectoriesScan: Map opnieuw scannen
@@ -2433,16 +2156,13 @@ setting:
   linkedDirectoriesManagedError: Deze map is al ingesteld als je primaire spelmap
   linkedDirectoriesAddError: Kan de geselecteerde map niet koppelen
   linkedDirectoriesConflictTitle: Dubbele instances gevonden
-  linkedDirectoriesConflictDescription: Dezelfde instance is in meerdere mappen
-    gevonden. Kies welke mapversie moet worden weergegeven (bestanden op schijf
-    worden niet verwijderd).
+  linkedDirectoriesConflictDescription: Dezelfde instance is in meerdere mappen gevonden. Kies welke mapversie moet worden weergegeven (bestanden op schijf worden niet verwijderd).
   linkedDirectoriesConflictKeepBoth: Beide instances tonen
   linkedDirectoriesConflictApply: Selectie toepassen
   manualUpdateHint: Klik hier om handmatig te controleren op launcher-updates.
   maunalUpdateHint: De versie kan niet auto-updaten. Download de launcher opnieuw van de website!
   maxSockets: Per Host
-  maxSocketsDescription: Beperk het maximale aantal sockets dat per host of in
-    totaal voor alle hosts is toegestaan. 0 betekent geen limiet.
+  maxSocketsDescription: Beperk het maximale aantal sockets dat per host of in totaal voor alle hosts is toegestaan. 0 betekent geen limiet.
   maxSocketsTitle: Max HTTP sockets
   memoryAssignment: Geheugentoewijzing
   migrateFromOther: Importeren van andere launcher
@@ -2465,18 +2185,14 @@ setting:
     all: Alle
     legacy: Alleen Legacy Versie
   resetAllSettings: Alle instellingen herstellen
-  resetAllSettingsConfirmMessage: Dit zal alle instellingen, accounts, instances,
-    groepen en gecachte data permanent verwijderen. Deze actie kan niet ongedaan
-    worden gemaakt. Weet u het zeker?
+  resetAllSettingsConfirmMessage: Dit zal alle instellingen, accounts, instances, groepen en gecachte data permanent verwijderen. Deze actie kan niet ongedaan worden gemaakt. Weet u het zeker?
   resetAllSettingsConfirmTitle: Alle Instellingen Resetten?
   resetAllSettingsHint: Reset de launcher naar fabrieksinstellingen (verwijdert alles)
   resetAllSettingsSuccess: Alle instellingen zijn hersteld naar de standaardwaarden.
   resetSettingsError: 'Fout bij het herstellen van instellingen: {error}'
   resetToDefault: Reset naar Standaard
   resetTheme: Thema resetten
-  resetThemeConfirm: De kleuren en vervagingsinstellingen van het thema
-    terugzetten naar de standaardwaarden? Andere thema-instellingen blijven
-    ongewijzigd.
+  resetThemeConfirm: De kleuren en vervagingsinstellingen van het thema terugzetten naar de standaardwaarden? Andere thema-instellingen blijven ongewijzigd.
   select: Selecteren
   settingsExported: Instellingen succesvol geëxporteerd.
   settingsImportError: Fout bij het importeren van instellingen.
@@ -2520,9 +2236,7 @@ setting:
   sidebarNotchHideDelay: Vertraging bij automatisch verbergen
   sidebarNotchMaxInstances: Zichtbare instanties
   sidebarAlwaysVisible: Altijd zichtbaar
-  sidebarDragHint: Sleep items hierheen of rechtstreeks op de zijbalk om ze
-    opnieuw te ordenen of tussen secties te verplaatsen. Instellingen blijven
-    altijd zichtbaar.
+  sidebarDragHint: Sleep items hierheen of rechtstreeks op de zijbalk om ze opnieuw te ordenen of tussen secties te verplaatsen. Instellingen blijven altijd zichtbaar.
   sidebarDragNotchHint: Sleep om vrij te verplaatsen of zet bij een rand neer om vast te zetten
   sidebarSectionTop: Bovenste sectie
   sidebarSectionBottom: Onderste sectie
@@ -2583,9 +2297,7 @@ setting:
   themeShareDescription: U kunt het thema met uw vrienden delen.
   update: Update
   useBmclAPI: Gebruik BMCL API
-  useBmclAPIDescription: Gebruik BMCLAPI om Minecraft te downloaden wanneer u in
-    het vasteland van China bent. (Dit heeft geen invloed op u als u niet in het
-    vasteland van China bent)
+  useBmclAPIDescription: Gebruik BMCLAPI om Minecraft te downloaden wanneer u in het vasteland van China bent. (Dit heeft geen invloed op u als u niet in het vasteland van China bent)
   useProxy: HTTP Proxy
   useProxyDescription: Het adres van de proxyserver voor het http-verzoek
   viewBackgroundMusic: Muziek Bekijken
@@ -2596,22 +2308,18 @@ setting:
     successInstance: Achtergrondafbeelding van instantie bijgewerkt.
     failed: Kon achtergrondafbeelding niet instellen
   multiplayerTransport: Together-overdracht
-  multiplayerTransportDescription: Kies de WebRTC-implementatie die door Together
-    wordt gebruikt. Het wijzigen hiervan verbreekt actieve peers.
+  multiplayerTransportDescription: Kies de WebRTC-implementatie die door Together wordt gebruikt. Het wijzigen hiervan verbreekt actieve peers.
   aiAgentApiKey: AI-assistent API-sleutel
   aiAgentApiKeyNotNeeded: Geen API-sleutel nodig
   aiAgentApiKeyNotNeededHint: Voor dit model of dit eindpunt is geen API-sleutel vereist.
   aiAgentCustom: Aangepaste provider
   agentControl: Agentbeheer
-  agentControlDescription: Loopback-MCP-server op deze computer. Deze logt niet in
-    en leest geen accounttokens. Een lokale client kan de instances van de
-    launcher gebruiken en bestanden daarin bewerken.
+  agentControlDescription: Loopback-MCP-server op deze computer. Deze logt niet in en leest geen accounttokens. Een lokale client kan de instances van de launcher gebruiken en bestanden daarin bewerken.
   agentControlEnabled: Agentbeheer inschakelen
   agentControlEnabledDescription: Luistert op 127.0.0.1 zolang de launcher draait. Uitzetten stopt de server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overschrijft deze schakelaar.
   agentControlPort: Poort
-  agentControlPortDescription: 0 vraagt het besturingssysteem om een vrije poort.
-    De gebonden URL staat hieronder.
+  agentControlPortDescription: 0 vraagt het besturingssysteem om een vrije poort. De gebonden URL staat hieronder.
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT gebruikt poort {port}.
   agentControlEndpoint: Eindpunt
   agentControlEndpointOff: Luistert niet
@@ -2628,8 +2336,7 @@ setting:
     editorPlaceholder: /* Schrijf hier je aangepaste CSS */
     openInDialog: Openen in het assistent-venster
     title: Aangepaste CSS
-    warning: Met aangepaste CSS kun je elk aspect van de launcher aanpassen. Wees
-      voorzichtig met het plakken van CSS uit onbekende bronnen.
+    warning: Met aangepaste CSS kun je elk aspect van de launcher aanpassen. Wees voorzichtig met het plakken van CSS uit onbekende bronnen.
   aiAgentApiKeyClear: Sleutel wissen
   aiAgentApiKeyEmpty: Plak je API-sleutel
   aiAgentApiKeySaved: Opgeslagen
@@ -2647,39 +2354,27 @@ setting:
   appImageSelfMode: Zelfbeheerd door XMCL (ik beheer deze AppImage)
   appImageAutoDownload: Updates automatisch downloaden
   appImageAutoInstall: Gedownloade updates installeren bij afsluiten
-  appImageExternalUpdateHint: Als de toepassing via een appbeheerder is
-    geïnstalleerd, werk deze dan daar bij en behoud de externe modus. Vervang
-    anders zelf de AppImage op het bestaande pad. In de externe modus downloadt
-    of installeert XMCL geen updates en wijzigt het geen gegevens van de
-    appbeheerder of bureaubladvermeldingen.
-  appImageSelfUpdateHint: Kies alleen voor zelfbeheer bij een AppImage die u zelf
-    beheert en niet door een appbeheerder laat beheren. Ingebouwde updates
-    vereisen een absoluut AppImage-pad zonder versienummer in de bestandsnaam
-    (bijvoorbeeld xmcl.AppImage). Als de naam een versie zoals 0.73.0 bevat,
-    sluit XMCL dan af, hernoem het bestand zelf, pas uw bureaubladvermelding aan
-    naar dat vaste pad en start de toepassing opnieuw. Tot die tijd blijven
-    updates handmatig. XMCL hernoemt geen bestanden voor u. Controleer na het
-    wijzigen van de modus opnieuw op updates.
-  themeExportZip: Export .zip
+  appImageExternalUpdateHint: Als de toepassing via een appbeheerder is geïnstalleerd, werk deze dan daar bij en behoud de externe modus. Vervang anders zelf de AppImage op het bestaande pad. In de externe modus downloadt of installeert XMCL geen updates en wijzigt het geen gegevens van de appbeheerder of bureaubladvermeldingen.
+  appImageSelfUpdateHint: Kies alleen voor zelfbeheer bij een AppImage die u zelf beheert en niet door een appbeheerder laat beheren. Ingebouwde updates vereisen een absoluut AppImage-pad zonder versienummer in de bestandsnaam (bijvoorbeeld xmcl.AppImage). Als de naam een versie zoals 0.73.0 bevat, sluit XMCL dan af, hernoem het bestand zelf, pas uw bureaubladvermelding aan naar dat vaste pad en start de toepassing opnieuw. Tot die tijd blijven updates handmatig. XMCL hernoemt geen bestanden voor u. Controleer na het wijzigen van de modus opnieuw op updates.
+  themeExportZip: "Exporteren als .zip"
   communityThemes:
-    title: Community Themes
-    description: Browse, download, and apply themes created by the XMCL community.
-    browse: Browse Themes
-    submit: Submit Theme
-    exportZip: Export .zip
-    searchPlaceholder: Search themes by name, author, or tag…
-    allTags: All
-    loading: Loading community themes…
-    empty: No community themes available yet.
-    noMatch: No themes match your filter.
+    title: "Communitythema’s"
+    description: "Bekijk, download en gebruik thema’s van de XMCL-community."
+    browse: "Thema’s bekijken"
+    submit: "Thema indienen"
+    searchPlaceholder: "Zoeken op naam, maker of tag…"
+    allTags: "Alle"
+    loading: "Thema’s laden…"
+    empty: "Er zijn nog geen communitythema’s."
+    noMatch: "Geen thema’s voldoen aan het filter."
     downloads: "{count} downloads"
-    install: Install & Apply
-    reapply: Re-apply Theme
-    loadFailed: Failed to load community themes.
-    installFailed: Failed to install theme.
-    sortNewest: Newest
-    sortOldest: Oldest
-    sortDownloads: Most Downloaded
+    install: "Installeren en toepassen"
+    reapply: "Thema opnieuw toepassen"
+    loadFailed: "Kan de thema’s niet laden."
+    installFailed: "Kan het thema niet installeren."
+    sortDownloads: "Meest gedownload"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Globaal
   globalHint: Deze instelling volgt de globale instelling
@@ -2687,18 +2382,15 @@ settingLabel:
   localHint: Deze instelling is gewijzigd door de huidige instance
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout
-      we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
-          access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
-          heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2712,17 +2404,14 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and
-      suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest
-      a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
-      and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2749,8 +2438,7 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any
-      sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2758,8 +2446,7 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate
-      your instances.
+    description: Tell us which launcher you used before so we can help you migrate your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2785,8 +2472,7 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous
-      launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
@@ -2799,40 +2485,28 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: De data root is geen gewone .minecraft map. Omdat de XMCL data
-      mapstructuur anders is dan vanilla, raden we af om de gewone .minecraft
-      map als data root te gebruiken.
+    description: De data root is geen gewone .minecraft map. Omdat de XMCL data mapstructuur anders is dan vanilla, raden we af om de gewone .minecraft map als data root te gebruiken.
     drives: Aanbevolen Locaties
     name: Stel Data Map In
-  defaultLayoutDescription: De standaard lay-out probeert het game "instance"
-    concept te versterken. Het ziet eruit als apps zoals Discord. Het is ook
-    geïnspireerd door andere game launcher apps zoals Steam, etc.
+  defaultLayoutDescription: De standaard lay-out probeert het game "instance" concept te versterken. Het ziet eruit als apps zoals Discord. Het is ook geïnspireerd door andere game launcher apps zoals Steam, etc.
   defaultPath: Standaard Pad
   error:
     badDataRoot: Ongeldige map voor launcher data! Probeer een andere map!
-    exists: Geselecteerde map is niet leeg. Dat is ok, maar zorg ervoor dat u uw
-      data back-upt.
-    invalidChar: Pad bevat ongeldige tekens! Dit kan ervoor zorgen dat Minecraft
-      niet kan starten! Gebruik alleen Engelse tekens en symbolen!
+    exists: Geselecteerde map is niet leeg. Dat is ok, maar zorg ervoor dat u uw data back-upt.
+    invalidChar: Pad bevat ongeldige tekens! Dit kan ervoor zorgen dat Minecraft niet kan starten! Gebruik alleen Engelse tekens en symbolen!
     noPermission: Launcher heeft geen toegang tot de geselecteerde map! Probeer een andere.
     nonDictionary: Geselecteerd pad is een bestand! Selecteer een map!
-  focusLayoutDescription: De focus lay-out is de legacy lay-out van de Minecraft
-    Launcher. Het is ontworpen om te worden gebruikt met een enkele instance of
-    weinig instances.
+  focusLayoutDescription: De focus lay-out is de legacy lay-out van de Minecraft Launcher. Het is ontworpen om te worden gebruikt met een enkele instance of weinig instances.
   game:
     name: Importeer Bestaand Spel
   locale:
-    description: Selecteer uw voorkeurstaal als we die hebben! Als u uw moedertaal
-      niet ziet en u wilt helpen, kunt u onze Github bezoeken om pull requests
-      in te dienen om te vertalen!
+    description: Selecteer uw voorkeurstaal als we die hebben! Als u uw moedertaal niet ziet en u wilt helpen, kunt u onze Github bezoeken om pull requests in te dienen om te vertalen!
     language: Taal
     name: Stel Taal In
   path: Huidig Pad
 shaderPack:
   linkShared: Shaderpacks delen tussen instanties
-  linkSharedHint: Koppel de map shaderpacks van deze instantie aan de globale
-    gedeelde map zodat alle instanties dezelfde shaderpacks gebruiken. Bestaande
-    packs worden samengevoegd in de gedeelde map.
+  linkSharedHint: Koppel de map shaderpacks van deze instantie aan de globale gedeelde map zodat alle instanties dezelfde shaderpacks gebruiken. Bestaande packs worden samengevoegd in de gedeelde map.
   disabled: Uitgeschakelde Shader Packs
   dropHint: Importeer Shader Pack
   empty: Geen shader pack toegewezen
@@ -2857,18 +2531,12 @@ shaderPack:
     badge: "Vertaald"
     dirInstance: "deze instantie"
     dirShared: "deze instantie en de gedeelde map"
-    shareLinkedHint: "Deze instantie deelt haar shaderpacks-map al; de kopie wordt
-      daar direct opgeslagen."
-    shareLocalHint: "Uitgevinkt — de kopie wordt alleen in de shaderpacks-map van
-      deze instantie opgeslagen."
-    shareNotLinkedHint: "Aangevinkt — er wordt een extra kopie gemaakt in de
-      gedeelde map voor andere instanties; deze instantie blijft hem ook tonen."
+    shareLinkedHint: "Deze instantie deelt haar shaderpacks-map al; de kopie wordt daar direct opgeslagen."
+    shareLocalHint: "Uitgevinkt — de kopie wordt alleen in de shaderpacks-map van deze instantie opgeslagen."
+    shareNotLinkedHint: "Aangevinkt — er wordt een extra kopie gemaakt in de gedeelde map voor andere instanties; deze instantie blijft hem ook tonen."
     shareTitle: "Vertaald shaderpakket delen"
     writtenTo: "{file} aangemaakt in {dir} met {count} nieuwe vertalingen"
-    disclosure: "Bij het starten worden ontbrekende taalregels van het shaderpakket
-      naar je geconfigureerde AI-provider gestuurd. Het origineel blijft
-      ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te
-      gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam."
+    disclosure: "Bij het starten worden ontbrekende taalregels van het shaderpakket naar je geconfigureerde AI-provider gestuurd. Het origineel blijft ongewijzigd. Selecteer het vertaalde ZIP-bestand in het spel om het te gebruiken. Opnieuw vertalen overschrijft de kopie met dezelfde naam."
 shared:
   collapse: Inklappen
   expand: Uitklappen
@@ -2991,8 +2659,7 @@ tutorial:
   feedbackDescription: Als u problemen tegenkomt, klik dan op deze knop om feedback te sturen!
   hideNewsHeaderDescription: Klik hier om de nieuwsbalk te verbergen.
   instance:
-    appearanceThemeDescription: Pas achtergrond, kleuren en visuele stijl aan voor
-      deze specifieke instantie.
+    appearanceThemeDescription: Pas achtergrond, kleuren en visuele stijl aan voor deze specifieke instantie.
     appearanceThemeTitle: Uiterlijk van instantie
     iconDescription: Klik om het pictogram te wijzigen.
     iconTitle: Instantiepictogram
@@ -3008,49 +2675,32 @@ tutorial:
     modpackMetaTitle: Modpack-details
     modpackOptionsDescription: Kies de doelmap en formaten (zoals Modrinth of CurseForge).
     modpackOptionsTitle: Exportopties
-    serverLaunchDescription: Start of stop de dedicated server van deze instantie
-      direct vanuit de koptekst.
+    serverLaunchDescription: Start of stop de dedicated server van deze instantie direct vanuit de koptekst.
     serverLaunchTitle: Server starten / stoppen
     serverPropertiesDescription: Configureer poort, moeilijkheidsgraad, MOTD, spelerlimieten en regels.
     serverPropertiesTitle: Serverconfiguratie
-    serverServiceDescription: Beheer de server als besturingssysteemservice voor
-      continue achtergrondwerking.
+    serverServiceDescription: Beheer de server als besturingssysteemservice voor continue achtergrondwerking.
     serverServiceTitle: Systeemservice
-    serverTargetDescription: Kies tussen lokaal draaien op je pc of een externe
-      Linux-server beheren via SSH.
+    serverTargetDescription: Kies tussen lokaal draaien op je pc of een externe Linux-server beheren via SSH.
     serverTargetTitle: Serverdoel
-    versionDescription: Selecteer Minecraft-versie en loaders zoals Forge, Fabric,
-      Quilt of NeoForge.
+    versionDescription: Selecteer Minecraft-versie en loaders zoals Forge, Fabric, Quilt of NeoForge.
     versionTitle: Minecraft & Loader-versie
-  instanceAddDescription: Klik op deze knop om een bestaande Minecraft instance te
-    importeren of een nieuwe aan te maken vanaf nul of een modpack.
+  instanceAddDescription: Klik op deze knop om een bestaande Minecraft instance te importeren of een nieuwe aan te maken vanaf nul of een modpack.
   instanceSelectDescription: Selecteer een instantie om deze te beheren of te starten.
   launchDescription: Klik op deze knop om het spel te installeren of te starten.
   mod:
-    defaultSourceDescription: U kunt hier de bron van mod-details kiezen. Er zijn
-      mods die zowel naar Modrinth als CurseForge zijn gepubliceerd. Als u
-      tussen deze twee contentproviders wilt wisselen, kunt u de waarde hier
-      wijzigen.
+    defaultSourceDescription: U kunt hier de bron van mod-details kiezen. Er zijn mods die zowel naar Modrinth als CurseForge zijn gepubliceerd. Als u tussen deze twee contentproviders wilt wisselen, kunt u de waarde hier wijzigen.
     defaultSourceTitle: Selecteer Mod Content Bron
-    detailDescription: Wanneer u een item aan de linkerkant selecteert. Zult u de
-      details van de mod zien. De content kan afkomstig zijn van Modrinth,
-      CurseForge of geparseerde mod-content.
+    detailDescription: Wanneer u een item aan de linkerkant selecteert. Zult u de details van de mod zien. De content kan afkomstig zijn van Modrinth, CurseForge of geparseerde mod-content.
     detailTitle: Mod Detail
-    listDescription: We zullen geïnstalleerde mods weergeven wanneer u geen invoer
-      heeft. U zult de gezochte mods zien zodra uw invoer een trefwoord of
-      categorie heeft geselecteerd.
+    listDescription: We zullen geïnstalleerde mods weergeven wanneer u geen invoer heeft. U zult de gezochte mods zien zodra uw invoer een trefwoord of categorie heeft geselecteerd.
     listTitle: Geïnstalleerde of Zoek Mod
-    searchDescription: U kunt mods zoeken van Modrinth, CurseForge of uw lokale
-      cache met dit zoekvak.
+    searchDescription: U kunt mods zoeken van Modrinth, CurseForge of uw lokale cache met dit zoekvak.
     searchTitle: Zoek Mods
-  recentPlayDescription: De gemaakte spellen worden hier vermeld. U kunt de
-    weergaven hier ook wisselen om de geïnstalleerde versies en gedownloade
-    modpacks te zien.
-  storePoupularModpackDescription: U zult de meest populaire modpacks in
-    CurseForge en Modrinth in deze sectie zien.
+  recentPlayDescription: De gemaakte spellen worden hier vermeld. U kunt de weergaven hier ook wisselen om de geïnstalleerde versies en gedownloade modpacks te zien.
+  storePoupularModpackDescription: U zult de meest populaire modpacks in CurseForge en Modrinth in deze sectie zien.
   storeSearchCategoryDescription: U kunt hier ook de categorieën of filters omschakelen.
-  storeSearchDescription: U kunt modpacks zoeken door in dit tekstvak in te
-    voeren. Druk op Enter om te zoeken.
+  storeSearchDescription: U kunt modpacks zoeken door in dit tekstvak in te voeren. Druk op Enter om te zoeken.
   storeSearchResultDescription: Hier zie je de zoekresultaten.
   userAccountDescription: Klik op dit pictogram om uw Minecraft-account toe te voegen of te beheren.
   tooltip: Hulp & Rondleiding
@@ -3062,20 +2712,17 @@ tutorial:
     listTitle: Blauwdrukkenlijst
     listDescription: Bekijk en beheer al je opgeslagen instantie-blauwdrukken en sjablonen.
     detailTitle: Blauwdrukdetails
-    detailDescription: Bekijk de inhoud van de blauwdruk, inbegrepen mods en maak
-      nieuwe instanties.
+    detailDescription: Bekijk de inhoud van de blauwdruk, inbegrepen mods en maak nieuwe instanties.
   me:
     instancesTitle: Instantiebeheer
-    instancesDescription: Bekijk alle geïnstalleerde instanties, groepeer per map of
-      datum en start ze.
+    instancesDescription: Bekijk alle geïnstalleerde instanties, groepeer per map of datum en start ze.
     profileTitle: Account & Profiel
     profileDescription: Schakel tussen accounts en beheer inloggegevens.
     skinTitle: Skin & Cape aanpassen
     skinDescription: Bekijk je personage in 3D, verander van skin en draag capes.
   multiplayer:
     railTitle: Netwerk & Navigatie
-    railDescription: Controleer NAT-type, netwerkstatus en schakel tussen
-      verbindingen en instellingen.
+    railDescription: Controleer NAT-type, netwerkstatus en schakel tussen verbindingen en instellingen.
     groupTitle: Kamer binnengaan of hosten
     groupDescription: Voer een kamercode in om mee te doen of maak je eigen kamer aan.
     joinDescription: Klik om deel te nemen aan een kamer of een nieuwe te maken.
@@ -3086,23 +2733,18 @@ tutorial:
     searchTitle: Bronpakketten zoeken
     searchDescription: Zoek bronpakketten op Modrinth, CurseForge of in lokale bestanden.
     listTitle: Bronpakkettenlijst
-    listDescription: Blader door geïnstalleerde pakketten, schakel ze in/uit en pas
-      prioriteit aan.
+    listDescription: Blader door geïnstalleerde pakketten, schakel ze in/uit en pas prioriteit aan.
     detailTitle: Pakketdetails
-    detailDescription: Bekijk screenshots, beschrijving, ondersteunde
-      Minecraft-versies en bestanden.
+    detailDescription: Bekijk screenshots, beschrijving, ondersteunde Minecraft-versies en bestanden.
   save:
     searchTitle: Werelden zoeken
     searchDescription: Filter en doorzoek werelden in de huidige instantie op naam.
     listTitle: Wereldenlijst
     listDescription: Bekijk alle opgeslagen werelden met spelmodus, datum en bestandsgrootte.
     detailTitle: Werelddetails & Acties
-    detailDescription: Maak back-ups, exporteer, inspecteer level.dat of wijzig
-      wereldinstellingen.
+    detailDescription: Maak back-ups, exporteer, inspecteer level.dat of wijzig wereldinstellingen.
   settings:
-    javaDescription: Stel de standaard Java-runtime, voorkeurs-Java-leverancier,
-      geheugentoewijzing en JVM-opstartargumenten in. Hier kun je ook Java van
-      verschillende leveranciers installeren.
+    javaDescription: Stel de standaard Java-runtime, voorkeurs-Java-leverancier, geheugentoewijzing en JVM-opstartargumenten in. Hier kun je ook Java van verschillende leveranciers installeren.
     navDescription: Schakel tussen Algemeen, Uiterlijk, Globale spelinstellingen en Netwerk.
     generalDescription: Stel launchertaal, gegevensmap, updatekanalen en opstartopties in.
     appearanceDescription: Pas thema, achtergronden, accentkleuren en interfacestijl aan.
@@ -3114,14 +2756,11 @@ tutorial:
     listTitle: Shaderpakkettenlijst
     listDescription: Blader door geïnstalleerde shaders en schakel er snel tussen.
     detailTitle: Shaderdetails
-    detailDescription: Bekijk auteur, resolutievereisten, voorinstellingen en opties
-      van de shader.
+    detailDescription: Bekijk auteur, resolutievereisten, voorinstellingen en opties van de shader.
 universalDrop:
   unknownResource: Onbekend
 unresolvedFiles:
-  description: Deze bestanden konden tijdens de installatie niet worden
-    gedownload. Zoek een passende bron, installeer de overeenkomsten of negeer
-    bestanden om toch te starten.
+  description: Deze bestanden konden tijdens de installatie niet worden gedownload. Zoek een passende bron, installeer de overeenkomsten of negeer bestanden om toch te starten.
   empty: Alle bestanden zijn opgelost.
   ignoreSelected: '{count} negeren'
   install: '{count} overeenkomsten installeren'
@@ -3141,12 +2780,9 @@ upstream:
   update: Updaten
 user:
   demo: "Demo"
-  demoHint: "Koop Minecraft om de volledige versie met dit Microsoft-account te
-    spelen. Tot die tijd start het spel in de demo-modus."
+  demoHint: "Koop Minecraft om de volledige versie met dit Microsoft-account te spelen. Tot die tijd start het spel in de demo-modus."
   demoSubtitle: "Koop Minecraft"
-  demoLoginBody: "Dit Microsoft-account bezit geen Minecraft. Het spel start in de
-    demo-modus. Vernieuw je account na aankoop om de volledige versie te
-    ontgrendelen."
+  demoLoginBody: "Dit Microsoft-account bezit geen Minecraft. Het spel start in de demo-modus. Vernieuw je account na aankoop om de volledige versie te ontgrendelen."
   demoLoginTitle: "Aangemeld met Demo-account"
   accessToken: Access Token
   authMode: Auth Service
@@ -3164,9 +2800,7 @@ userAccount:
   removeTitle: Account Verwijderen
 userCape:
   changeTitle: Wijzig je cape
-  description: 'Capes zijn speciale beloningen die spelers kunnen ontgrendelen via
-    verschillende evenementen, campagnes en andere leuke gebeurtenissen. Hier
-    kunt u kiezen tussen de capes die u momenteel bezit:'
+  description: 'Capes zijn speciale beloningen die spelers kunnen ontgrendelen via verschillende evenementen, campagnes en andere leuke gebeurtenissen. Hier kunt u kiezen tussen de capes die u momenteel bezit:'
   noCape: Geen Cape
 userService:
   add: Voeg Meer Services Toe
@@ -3229,8 +2863,7 @@ userSkin:
   localFile: Lokaal bestand
   urlOrPlayer: URL / Spelersnaam
   urlOrPlayerPlaceholder: Voer de URL van de skinafbeelding of Minecraft-gebruikersnaam in
-  urlOrPlayerHint: Voer een directe URL van een PNG-afbeelding of spelersnaam in
-    om de skin bij Mojang op te halen
+  urlOrPlayerHint: Voer een directe URL van een PNG-afbeelding of spelersnaam in om de skin bij Mojang op te halen
   dropFileHere: Zet het PNG-bestand van de skin hier neer of klik om te bladeren
   supportedFormats: 'Ondersteunde indeling: PNG-afbeelding van 64x64 of 64x32'
   preview: Skinvoorbeeld
@@ -3287,10 +2920,8 @@ blueprint:
   import: Importeren
   openFolder: Map openen
   refresh: Vernieuwen
-  empty: Geen blauwdrukken gevonden. Importeer een .litematic / .schem /
-    .nbt-bestand of bekijk de markt.
-  dropHint: Sleep blauwdrukbestanden (.litematic / .schem / .nbt) hierheen om te
-    importeren.
+  empty: Geen blauwdrukken gevonden. Importeer een .litematic / .schem / .nbt-bestand of bekijk de markt.
+  dropHint: Sleep blauwdrukbestanden (.litematic / .schem / .nbt) hierheen om te importeren.
   selectHint: Selecteer een blauwdruk om een voorbeeld te bekijken.
   blocks: '{count} blokken'
   materials: Materialen
@@ -3302,19 +2933,16 @@ blueprint:
   goTo: Website
   byAuthor: door {author}
   noDescription: Geen beschrijving beschikbaar.
-  mixedSources: Resultaten uit alle bronnen. Sommige zijn alleen om te bekijken —
-    open hun website om te downloaden.
+  mixedSources: Resultaten uit alle bronnen. Sommige zijn alleen om te bekijken — open hun website om te downloaden.
   preview:
     loading: Voorbeeld laden...
     empty: Deze blauwdruk bevat geen blokken om weer te geven.
     hint: '{count} blokken · {x}×{y}×{z}'
-    controls: 'WASD: bewegen · Spatie/Shift: omhoog/omlaag · Slepen: kijken ·
-      Scrollen: zoomen'
+    controls: 'WASD: bewegen · Spatie/Shift: omhoog/omlaag · Slepen: kijken · Scrollen: zoomen'
     title: Voorbeeld
   convert:
     title: Formaat converteren
-    hint: Converteer deze blauwdruk naar een ander formaat. Er wordt een nieuw
-      bestand gemaakt.
+    hint: Converteer deze blauwdruk naar een ander formaat. Er wordt een nieuw bestand gemaakt.
     target: Doelformaat
     action: Converteren
   replace:
@@ -3345,8 +2973,7 @@ gamepad:
   disabledState: Uitgeschakeld
   toggle: Schakelen
   disabledNotify: Gamepadbesturing uitgeschakeld.
-  enabledNotify: Gamepadbesturing ingeschakeld! Gebruik de D-pad/linkerstick om te
-    navigeren, {btnA} om te selecteren, {btnB} om terug te gaan.
+  enabledNotify: Gamepadbesturing ingeschakeld! Gebruik de D-pad/linkerstick om te navigeren, {btnA} om te selecteren, {btnB} om terug te gaan.
   guide:
     confirm: Selecteren
     navigate: Navigeren
@@ -3355,20 +2982,17 @@ gamepad:
     launch: Spel starten
     instanceSettings: Instantie-instellingen
   modSuggestTitle: Controllermod
-  modSuggestBody: Om je gamepad in Minecraft te gebruiken wordt een controllermod
-    aanbevolen. Wil je de juiste mod voor je modloader installeren?
+  modSuggestBody: Om je gamepad in Minecraft te gebruiken wordt een controllermod aanbevolen. Wil je de juiste mod voor je modloader installeren?
   modInstall: Mod installeren
   modSkip: Overslaan
   modDone: Klaar
-  modInstalled: Controllermod succesvol geïnstalleerd! Deze is actief de volgende
-    keer dat je Minecraft start.
+  modInstalled: Controllermod succesvol geïnstalleerd! Deze is actief de volgende keer dat je Minecraft start.
   modInstalledNotify: '{name} is geïnstalleerd voor controllerondersteuning in het spel.'
   modNotFound: Geen compatibele versie gevonden voor {loader} op Minecraft {version}.
   modMidnightControlsDesc: Volledige controllerondersteuning met schermtips voor Fabric en Quilt.
   modControllableDesc: Ondersteuning voor Xbox- en PlayStation-controllers voor Forge en NeoForge.
   autoEnableLabel: Besturing automatisch inschakelen
-  autoEnableHint: Gamepadnavigatie automatisch inschakelen wanneer een controller
-    wordt gedetecteerd.
+  autoEnableHint: Gamepadnavigatie automatisch inschakelen wanneer een controller wordt gedetecteerd.
   autoOpenKeyboardLabel: Steam-toetsenbord automatisch openen
   autoOpenKeyboardHint: Open het Steam-schermtoetsenbord bij het focussen op tekstinvoervelden.
   focusTooltipsLabel: Tooltips tonen bij focus
@@ -3376,20 +3000,16 @@ gamepad:
   disableModPromptLabel: Suggesties voor controllermods uitschakelen
   disableModPromptHint: Vraag niet om controllermods te installeren bij het starten met een gamepad.
   settingSteamTitle: Launcher toevoegen aan Steam
-  steamAddedNotify: Launcher succesvol toegevoegd aan je Steam-bibliotheek!
-    Herstart Steam om hem te zien.
+  steamAddedNotify: Launcher succesvol toegevoegd aan je Steam-bibliotheek! Herstart Steam om hem te zien.
   steamAlreadyAddedNotify: De launcher staat al in je Steam-bibliotheek.
   steamDeckTitle: Steam Deck gedetecteerd
-  steamDeckDesc: We hebben gedetecteerd dat je op een Steam Deck draait. Wil je
-    XMCL als niet-Steam-game aan je Steam-bibliotheek toevoegen voor volledige
-    Steam-overlay en controllerintegratie in de Gaming-modus?
+  steamDeckDesc: We hebben gedetecteerd dat je op een Steam Deck draait. Wil je XMCL als niet-Steam-game aan je Steam-bibliotheek toevoegen voor volledige Steam-overlay en controllerintegratie in de Gaming-modus?
   steamDeckAddBtn: Toevoegen aan Steam ({btn})
   steamDeckCancelBtn: Annuleren ({btn})
   disconnected: Controller losgekoppeld
 bigPicture:
   title: Big Picture-modus
-  description: Volledig scherm voor op de bank met gamepad, geïnspireerd op Steam
-    Big Picture.
+  description: Volledig scherm voor op de bank met gamepad, geïnspireerd op Steam Big Picture.
   enter: Big Picture-modus openen
   exit: Big Picture verlaten
   launchByDefault: Standaard starten in Big Picture
@@ -3527,8 +3147,7 @@ bigPicture:
   createInstanceFailed: Kan instantie niet maken
   instanceCreatedSuccess: '{title} succesvol aangemaakt!'
   removeAccount: Account verwijderen
-  removeAccountConfirm: 'Account "{name}" verwijderen uit deze launcher? Je kunt
-    later opnieuw inloggen.'
+  removeAccountConfirm: 'Account "{name}" verwijderen uit deze launcher? Je kunt later opnieuw inloggen.'
   quickMenuSearchPlaceholder: Acties of instanties zoeken...
   modsEnabledSummary: '{enabled} / {total} ingeschakeld'
   modToggleFailed: Kan mod niet schakelen
@@ -3537,8 +3156,7 @@ bigPicture:
   launchWorldFailed: Kan wereld niet starten
   shaderEngineActive: '{name} actief'
   shaderEngineRecommended: Iris of OptiFine aanbevolen
-  shaderEngineRequiredHint: Installeer Iris, Oculus of OptiFine in deze instantie
-    om shaderpakketten te activeren.
+  shaderEngineRequiredHint: Installeer Iris, Oculus of OptiFine in deze instantie om shaderpakketten te activeren.
   installedCount: '{count} geïnstalleerd'
   shaderOffDesc: Externe shaders uitschakelen
   blueprintsCount: '{count} blauwdrukken en schematics in deze instantie'
@@ -3549,8 +3167,7 @@ bigPicture:
   targetInstance: Doelinstantie
   noJavaInstanceSelected: Geen Java Edition-instantie beschikbaar
   targetWorld: Doelwereld
-  noWorldsForDatapack: Maak of open eerst een wereld in deze instantie voordat je
-    een datapack installeert.
+  noWorldsForDatapack: Maak of open eerst een wereld in deze instantie voordat je een datapack installeert.
   loadingVersions: Versies laden…
   loadVersionsFailed: Kan projectversies niet laden
   datapacks: Datapacks
@@ -3578,15 +3195,12 @@ xmclAccount:
   description: Je XMCL-account met of zonder wachtwoord, los van Minecraft-spelaccounts.
   gameAccountsSeparate: Het verwijderen van een spelaccount ontkoppelt je XMCL-inlogmethode niet.
   guest: Gast
-  identityConflict: Deze inlogmethode via {provider} is al gekoppeld aan een ander
-    XMCL-account. Accounts worden nooit automatisch samengevoegd.
+  identityConflict: Deze inlogmethode via {provider} is al gekoppeld aan een ander XMCL-account. Accounts worden nooit automatisch samengevoegd.
   linkAccountWith: Account koppelen aan
   mergePreview: Controleer de bronnen die worden overgezet voordat je bevestigt.
-  mergeNeedsSession: Meld je aan bij het XMCL-account dat je wilt behouden voordat
-    je het samenvoegen bekijkt.
+  mergeNeedsSession: Meld je aan bij het XMCL-account dat je wilt behouden voordat je het samenvoegen bekijkt.
   mergeQueued: Samenvoegen van accounts is bezig.
-  requestFailed: De XMCL-accountservice kon dit verzoek niet voltooien. Je
-    spelaccount is niet gewijzigd.
+  requestFailed: De XMCL-accountservice kon dit verzoek niet voltooien. Je spelaccount is niet gewijzigd.
   reviewMerge: Samenvoeging bekijken
   session: Sessie
   sessionActive: Actief
@@ -3609,8 +3223,7 @@ minecraftFriends:
   errors:
     cannotAddSelf: Je kunt geen vriendschapsverzoek naar jezelf sturen.
     duplicate: Die speler staat al in je lijst.
-    friendsDisabled: Vrienden zijn uitgeschakeld voor je Minecraft-account. Schakel
-      vrienden in via je accountinstellingen en probeer het opnieuw.
+    friendsDisabled: Vrienden zijn uitgeschakeld voor je Minecraft-account. Schakel vrienden in via je accountinstellingen en probeer het opnieuw.
     generic: Er is iets misgegaan. Probeer het opnieuw.
     invalidName: Minecraft-gebruikersnamen moeten tussen 3 en 16 tekens lang zijn.
     inviteRejected: Die speler heeft vrienden uitgeschakeld of accepteert geen uitnodigingen.
@@ -3648,9 +3261,7 @@ relative:
   minutesAgo: '{count} minuut geleden | {count} minuten geleden'
   secondsAgo: '{count} seconde geleden | {count} seconden geleden'
 resourceError:
-  body: '"{path}" kon niet worden verwerkt ({code}). Het bestand is mogelijk
-    beschadigd, vergrendeld of onvolledig. Probeer het opnieuw te downloaden of
-    te verwijderen.'
+  body: '"{path}" kon niet worden verwerkt ({code}). Het bestand is mogelijk beschadigd, vergrendeld of onvolledig. Probeer het opnieuw te downloaden of te verwijderen.'
   title: Kan {file} niet lezen
 title: XMCL
 localCollection:
@@ -3666,9 +3277,7 @@ localCollection:
   addModsTo: Mods toevoegen aan "{name}"
   addedModsSuccess: '{count} mods toegevoegd aan collectie'
   addSelectedMods: '{count} mods toevoegen'
-  incompatibleAlert: '1 project is niet compatibel met de huidige instantie en is
-    overgeslagen: | {count} projecten zijn niet compatibel met de huidige
-    instantie en zijn overgeslagen:'
+  incompatibleAlert: '1 project is niet compatibel met de huidige instantie en is overgeslagen: | {count} projecten zijn niet compatibel met de huidige instantie en zijn overgeslagen:'
   projects: Geen projecten | {count} project | {count} projecten
   modrinthSection: Modrinth-account
   viewMods: Mods bekijken
@@ -3677,10 +3286,8 @@ localCollection:
   noModsInCollection: Nog geen mods in deze collectie
   removeEntryConfirm: Verwijderen uit collectie
   addMods: Mods toevoegen
-  addModsHint: Voeg geïnstalleerde mods toe vanuit je instantie of klik op de
-    bladwijzerknop in de catalogus.
-  addModsDialogDesc: Selecteer geïnstalleerde mods uit deze instantie om op te
-    nemen in deze collectie.
+  addModsHint: Voeg geïnstalleerde mods toe vanuit je instantie of klik op de bladwijzerknop in de catalogus.
+  addModsDialogDesc: Selecteer geïnstalleerde mods uit deze instantie om op te nemen in deze collectie.
   addAllCurrent: Alle huidige mods toevoegen
   searchMods: Mods zoeken…
   selectAll: Alles selecteren
@@ -3689,14 +3296,10 @@ localCollection:
   alreadyInCollection: Al toegevoegd
   noMatchingMods: Geen overeenkomende mods gevonden
   addToCollection: Aan collectie toevoegen
-  corrupted: Je opgeslagen collecties konden niet worden gelezen en zijn opnieuw
-    ingesteld. Er is een back-up bewaard naast het bestand.
+  corrupted: Je opgeslagen collecties konden niet worden gelezen en zijn opnieuw ingesteld. Er is een back-up bewaard naast het bestand.
 instanceRepair:
-  disabledDependency: 'Een mogelijke afhankelijkheid is geïnstalleerd maar
-    uitgeschakeld: {file}. Controleer de versie voordat je deze inschakelt in
-    Mods.'
-  heapOomAdvice: 'Dit rapport wijst op een Java heap OOM. Als dit opnieuw gebeurt,
-    controleer dan de geheugeninstellingen voordat je de heap verhoogt.'
+  disabledDependency: 'Een mogelijke afhankelijkheid is geïnstalleerd maar uitgeschakeld: {file}. Controleer de versie voordat je deze inschakelt in Mods.'
+  heapOomAdvice: 'Dit rapport wijst op een Java heap OOM. Als dit opnieuw gebeurt, controleer dan de geheugeninstellingen voordat je de heap verhoogt.'
   title: 'Automatisch build-herstel'
   statusScanning: 'Scannen...'
   statusRepairing: 'Herstellen...'
@@ -3733,8 +3336,7 @@ instanceRepair:
   crashHealthy: 'Geen recente crashproblemen gedetecteerd'
   crashIssuesFound: '{count} crashoorzaken gevonden in laatste rapport'
   deepReinstallTitle: 'Kern & Modloader volledig opnieuw installeren'
-  deepReinstallDesc: 'Forceer herinstallatie van versieprofiel, modloader en
-    verifieer alle kernbestanden'
+  deepReinstallDesc: 'Forceer herinstallatie van versieprofiel, modloader en verifieer alle kernbestanden'
   rescan: 'Opnieuw scannen'
   fixSingle: 'Herstellen'
   copyReport: 'Rapport kopiëren'
@@ -3746,10 +3348,8 @@ instanceRepair:
   logMemoryBoosted: 'RAM-limiet van instantie verhoogd naar {memory} MB'
   repairNow: 'Geselecteerde herstellen ({count})'
   forceRepair: 'Build-herstel forceren'
-  bannerSuccess: 'Automatisch herstel voltooid ({count} item(s) hersteld). Je
-    build is klaar om te starten!'
-  bannerPartial: 'Herstel voltooid, maar {remaining} probleem/problemen vereisen
-    nog aandacht.'
+  bannerSuccess: 'Automatisch herstel voltooid ({count} item(s) hersteld). Je build is klaar om te starten!'
+  bannerPartial: 'Herstel voltooid, maar {remaining} probleem/problemen vereisen nog aandacht.'
   repairSuccessNotify: 'Build "{name}" is succesvol hersteld en geverifieerd.'
   repairPartialNotify: 'Herstel voltooid met {remaining} resterende probleem/problemen.'
 
@@ -3757,28 +3357,20 @@ shareProfile:
   actionTooltip: 'Modpack-link delen'
   title: 'Modpack-profiel delen'
   loginRequiredTitle: 'Log in om je modpack te delen'
-  loginRequiredDescription: 'Log in met je XMCL-account om een deelbare
-    modpack-link voor je vrienden te maken en bij te werken.'
+  loginRequiredDescription: 'Log in met je XMCL-account om een deelbare modpack-link voor je vrienden te maken en bij te werken.'
   scanningMods: 'Mods in dit profiel scannen...'
   whatWillBeUploadedTitle: 'Wat wordt geüpload'
-  uploadDestinationNotice: 'Een lichtgewicht platte-tekst JSON-profiel wordt
-    opgeslagen in de XMCL-cloud ({host}).'
-  uploadIncludes: 'Bevat: profielnaam, Minecraft {mc}- / modloader-versies en
-    {count} downloadbare Modrinth- / CurseForge-modverwijzingen.'
-  uploadExcludes: 'Sluit uit: werelden, configuratiebestanden, resource packs en
-    alleen-lokale mods.'
-  publicReadNotice: 'Iedereen met de link kan zonder inloggen importeren en
-    updates synchroniseren.'
+  uploadDestinationNotice: 'Een lichtgewicht platte-tekst JSON-profiel wordt opgeslagen in de XMCL-cloud ({host}).'
+  uploadIncludes: 'Bevat: profielnaam, Minecraft {mc}- / modloader-versies en {count} downloadbare Modrinth- / CurseForge-modverwijzingen.'
+  uploadExcludes: 'Sluit uit: werelden, configuratiebestanden, resource packs en alleen-lokale mods.'
+  publicReadNotice: 'Iedereen met de link kan zonder inloggen importeren en updates synchroniseren.'
   includedModsCount: '{count} downloadbare mod(s)'
-  skippedModsNotice: '{count} lokale mod(s) kunnen niet van Modrinth/CurseForge
-    worden gedownload en worden overgeslagen'
+  skippedModsNotice: '{count} lokale mod(s) kunnen niet van Modrinth/CurseForge worden gedownload en worden overgeslagen'
   linkReadyTitle: 'Deelbare link klaar'
   revisionLabel: 'Rev. #{revision}'
   copyLink: 'Link kopiëren'
   copied: 'Gekopieerd'
-  friendPasteHint: 'Stuur deze link naar je vriend — door hem te kopiëren en naar
-    XMCL te schakelen (of in XMCL te plakken) opent het importvenster
-    automatisch en blijft het gesynchroniseerd.'
+  friendPasteHint: 'Stuur deze link naar je vriend — door hem te kopiëren en naar XMCL te schakelen (of in XMCL te plakken) opent het importvenster automatisch en blijft het gesynchroniseerd.'
   createLink: 'Deellink maken'
   updateLink: 'Deellink bijwerken'
   stopSharing: 'Delen stoppen'
@@ -3789,14 +3381,12 @@ shareProfile:
   upstreamUpdateAvailable: 'Update voor gedeeld profiel beschikbaar (Rev. #{revision})'
   upstreamUpdateHint: 'Klik om modwijzigingen te bekijken en dit profiel te synchroniseren.'
   upstreamUpToDate: 'Up-to-date met gedeeld profiel (Rev. #{revision})'
-  upstreamUpToDateHint: 'Klik om op updates te controleren of opnieuw te
-    synchroniseren via de gedeelde link.'
+  upstreamUpToDateHint: 'Klik om op updates te controleren of opnieuw te synchroniseren via de gedeelde link.'
   manageMyShares: 'Mijn gedeelde profielen'
   togetherTabTitle: 'Gedeelde profielen'
   togetherTabDescription: 'Beheer de modpack-profiellinks die je met vrienden hebt gedeeld.'
   noSharedLinksTitle: 'Nog geen gedeelde profielen'
-  noSharedLinksHint: 'Gebruik de knop Delen rechtsboven in een profiel om een
-    deelbare link te maken.'
+  noSharedLinksHint: 'Gebruik de knop Delen rechtsboven in een profiel om een deelbare link te maken.'
   updatedAtLabel: 'Bijgewerkt op {time}'
   linkedInstanceLabel: 'Gekoppeld aan: {name}'
   overwriteWithCurrent: 'Bijwerken vanaf "{name}"'
@@ -3805,14 +3395,12 @@ dedicatedServer:
   remoteModsCount: "{count} CDN-mods"
   bundleSize: "Compact pakket {size}"
   syncModpack: "Modpack implementeren"
-  syncDone: "Gesynchroniseerd: {remote} CDN-mods (door server gedownload) ·
-    {bundled} gebundelde bestanden ({size})."
+  syncDone: "Gesynchroniseerd: {remote} CDN-mods (door server gedownload) · {bundled} gebundelde bestanden ({size})."
   syncError: "Kan modpack niet implementeren op dedicated server."
   tabTitle: "Dedicated servers"
   title: "Dedicated servers"
   previewBadge: "Voorbeeld"
-  description: "Start een dedicated cloud-VM wanneer je groep speelt en stop om de
-    wereld op te slaan en uurlijkse kosten te pauzeren."
+  description: "Start een dedicated cloud-VM wanneer je groep speelt en stop om de wereld op te slaan en uurlijkse kosten te pauzeren."
   availableOffers: "Beschikbare dedicated abonnementen"
   perMonth: "/ maand"
   perHourShort: "/uur"
@@ -3820,10 +3408,7 @@ dedicatedServer:
   weeklyValuePitch: "Speel {hours} uur/week — slechts ~{price}/mnd"
   valuePropEyebrow: "Betaal naar speeltijd"
   valuePropTitle: "Betaal alleen voor de uren dat je echt speelt"
-  valuePropDescription: "In tegenstelling tot traditionele maandelijkse
-    serverhosts die 24/7 rekenen ook als niemand online is, bewaart een laag
-    maandbedrag je wereld veilig en loopt het uurtarief alleen tijdens het
-    spelen — veel voordeliger bij een paar uur per week."
+  valuePropDescription: "In tegenstelling tot traditionele maandelijkse serverhosts die 24/7 rekenen ook als niemand online is, bewaart een laag maandbedrag je wereld veilig en loopt het uurtarief alleen tijdens het spelen — veel voordeliger bij een paar uur per week."
   valuePropStart: "Start wanneer je wilt"
   valuePropPause: "Auto-pauze en stop facturatie"
   valuePropWorld: "Wereld veilig opgeslagen"
@@ -3833,8 +3418,7 @@ dedicatedServer:
   tierPitchVillage: "Zware modpacks en grotere groepen met ruime marge"
   tierRecommendedBadge: "Meest gekozen"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
-    one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3857,8 +3441,7 @@ dedicatedServer:
   loadError: "Kan dedicated servers niet laden."
   createError: "Kan dedicated server niet aanmaken."
   startError: "Kan dedicated server niet starten."
-  startRateLimited: "Te veel pogingen om de server te starten. Wacht een paar
-    minuten voordat je het opnieuw probeert."
+  startRateLimited: "Te veel pogingen om de server te starten. Wacht een paar minuten voordat je het opnieuw probeert."
   stopError: "Kan dedicated server niet stoppen."
   stage:
     idle: "Gepauzeerd"
@@ -3872,21 +3455,16 @@ dedicatedServer:
     released: "Gepauzeerd"
     failed: "Aandacht vereist"
   stageHint:
-    idle: "De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering is
-      gepauzeerd."
+    idle: "De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering is gepauzeerd."
     creating: "Een dedicated cloud-VM wordt toegewezen in de gekozen regio…"
     bootstrapping: "De beveiligde runtime en server-agent worden geïnstalleerd…"
     enrolled: "Serverbestanden worden geladen en de nieuwste wereldsave wordt hersteld…"
-    ready: "Je dedicated server is online. Kopieer het adres hieronder om mee te
-      doen in Minecraft."
-    stopping: "Minecraft wordt netjes afgesloten en een geverifieerde snapshot wordt
-      geüpload…"
+    ready: "Je dedicated server is online. Kopieer het adres hieronder om mee te doen in Minecraft."
+    stopping: "Minecraft wordt netjes afgesloten en een geverifieerde snapshot wordt geüpload…"
     saved: "Wereldsave geverifieerd. Cloud-VM wordt vrijgegeven…"
     releasing: "Vrijgave van de VM bevestigen en looptijd afrekenen…"
-    released: "De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering
-      is gepauzeerd."
-    failed: "Opstarten is niet voltooid. Vooraf gereserveerde bedragen worden
-      automatisch teruggestort."
+    released: "De wereld is veilig gearchiveerd in de cloud. Uurlijkse facturering is gepauzeerd."
+    failed: "Opstarten is niet voltooid. Vooraf gereserveerde bedragen worden automatisch teruggestort."
   regionLabel: "Serverregio"
   nearestBadge: "Dichtstbijzijnd"
   autoSelectedNearest: "Dichtstbijzijnde regio automatisch geselecteerd"
@@ -3914,21 +3492,17 @@ dedicatedServer:
   subdomainSet: "Domein instellen"
   subdomainSave: "Opslaan"
   subdomainCancel: "Annuleren"
-  subdomainTaken: "Dit subdomein is al bezet (wie het eerst komt, wie het eerst
-    maalt). Kies een ander."
+  subdomainTaken: "Dit subdomein is al bezet (wie het eerst komt, wie het eerst maalt). Kies een ander."
   subdomainReserved: "Dit subdomein is gereserveerd. Kies een ander."
-  subdomainInvalid: "Subdomein moet 3–32 tekens bevatten met kleine letters,
-    cijfers of koppeltekens."
+  subdomainInvalid: "Subdomein moet 3–32 tekens bevatten met kleine letters, cijfers of koppeltekens."
   subdomainUpdateError: "Serverdomein bijwerken mislukt."
   connectionAddressLabel: "Serveradres / IP"
-  addressPendingHint: "Nog geen eigen domein ingesteld — een IP verschijnt na het
-    starten, of stel nu een vast domein in."
+  addressPendingHint: "Nog geen eigen domein ingesteld — een IP verschijnt na het starten, of stel nu een vast domein in."
   directIpShort: "Direct IP:"
   signInTitle: "Inloggen bij XMCL Together"
   goToTogether: "Ga naar Together"
   deployInstanceTitle: "Deze instantie implementeren op XMCL Together"
-  deployInstanceDescription: "Kies een pakket om een dedicated cloudserver te
-    maken en het modpack van deze instantie direct te implementeren."
+  deployInstanceDescription: "Kies een pakket om een dedicated cloudserver te maken en het modpack van deze instantie direct te implementeren."
   linkExistingServer: "Of koppel een bestaande niet-toegewezen server:"
   linkExistingServerAction: "Server koppelen"
   unbindInstance: "Loskoppelen van instantie"
@@ -3950,13 +3524,11 @@ dedicatedServer:
   inspectLogs: "Logs bekijken"
   settings: "Instellingen"
   settingsTitle: "Serverinstellingen"
-  settingsNextStartHint: "Wijzigingen aan speleigenschappen worden toegepast bij
-    de volgende start van de server."
+  settingsNextStartHint: "Wijzigingen aan speleigenschappen worden toegepast bij de volgende start van de server."
   settingsSave: "Instellingen opslaan"
   settingsSaveError: "Kon serverinstellingen niet opslaan."
   idleAutoStopLabel: "Automatisch stoppen bij inactiviteit (minuten)"
-  idleAutoStopHint: "Stop de server automatisch en sla de wereld op wanneer deze
-    leeg is. Stel in op 0 om uit te schakelen."
+  idleAutoStopHint: "Stop de server automatisch en sla de wereld op wanneer deze leeg is. Stel in op 0 om uit te schakelen."
   idleAutoStopOff: "Uit"
   idleAutoStopPreset: "{minutes} min"
   motdLabel: "MOTD"
@@ -3980,12 +3552,10 @@ dedicatedServer:
     spectator: "Toeschouwer"
   downloadWorld: "Wereld downloaden"
   downloadWorldError: "Kon downloadlink voor wereld niet genereren."
-  downloadWorldRateLimited: "Te veel verzoeken om de wereld te downloaden. Wacht
-    een paar minuten voordat je het opnieuw probeert."
+  downloadWorldRateLimited: "Te veel verzoeken om de wereld te downloaden. Wacht een paar minuten voordat je het opnieuw probeert."
   resetWorld: "Wereld resetten"
   resetWorldConfirmTitle: "Serverwereld resetten?"
-  resetWorldConfirmBody: "Dit verwijdert de gearchiveerde wereldsnapshots voor
-    \"{name}\". Bij de volgende start wordt een nieuwe wereld aangemaakt."
+  resetWorldConfirmBody: "Dit verwijdert de gearchiveerde wereldsnapshots voor \"{name}\". Bij de volgende start wordt een nieuwe wereld aangemaakt."
   resetWorldConfirmAction: "Wereld resetten"
   resetWorldError: "Kon serverwereld niet resetten."
   cancelServer: "Server opzeggen"
@@ -4039,15 +3609,12 @@ dedicatedServer:
   localInstanceLabel: "Lokale instantie"
   notDeployedYet: "Nog niet uitgerold"
   localModsCount: "{count} ingeschakelde mods"
-  deployBeforeStartHint: "Rol het modpack van deze instantie uit vóór het starten
-    zodat de cloudmods overeenkomen met je client."
-  runtimeMismatchHint: "Cloudomgeving ({cloud}) verschilt van de lokale instantie
-    ({local}). Rol opnieuw uit om te synchroniseren."
+  deployBeforeStartHint: "Rol het modpack van deze instantie uit vóór het starten zodat de cloudmods overeenkomen met je client."
+  runtimeMismatchHint: "Cloudomgeving ({cloud}) verschilt van de lokale instantie ({local}). Rol opnieuw uit om te synchroniseren."
   syncStopFirstHint: "Stop de server voordat je wijzigingen in het modpack opnieuw uitrolt."
   worldArchiveTitle: "Cloud-wereldarchief"
   settingsSaved: "Serverinstellingen opgeslagen."
-  valuePropAiTroubleshooting: "{count} gratis AI-diagnoses / mnd · onbeperkte
-    beurten per probleem · extra via saldo"
+  valuePropAiTroubleshooting: "{count} gratis AI-diagnoses / mnd · onbeperkte beurten per probleem · extra via saldo"
   quickDiagLabel: "Snelle AI-diagnose:"
   quickDiagStartFailed: "Start niet"
   quickDiagCrash: "Server gecrasht"
@@ -4056,8 +3623,7 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
-    created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -4065,8 +3631,7 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit
-    so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -4080,19 +3645,14 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in
-    runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
-    generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in
-    {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world
-    straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
-    setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -4121,8 +3681,7 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to
-    archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -4140,12 +3699,9 @@ versionCompatibility:
   includeDisabled: "Uitgeschakelde items opnemen"
   loaderAvailable: "{loader} {version} ondersteunt {minecraft}"
   loaderUnavailable: "{loader} is nog niet beschikbaar voor {minecraft}"
-  packCaveat: "Compatibiliteit is gebaseerd op spelversies op Modrinth /
-    CurseForge. Sommige bronpakketten of shaders zonder subversietag werken
-    mogelijk toch."
+  packCaveat: "Compatibiliteit is gebaseerd op spelversies op Modrinth / CurseForge. Sommige bronpakketten of shaders zonder subversietag werken mogelijk toch."
   empty: "Geen items komen overeen met dit filter."
-  hint: "Selecteer een doel-Minecraft-versie en klik op Controleren om de
-    compatibiliteit te bekijken."
+  hint: "Selecteer een doel-Minecraft-versie en klik op Controleren om de compatibiliteit te bekijken."
   applyVersion: "Toepassen op versie-instellingen"
   status:
     all: "Alle"

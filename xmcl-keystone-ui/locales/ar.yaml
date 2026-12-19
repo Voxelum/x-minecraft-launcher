@@ -3,17 +3,13 @@ AppAddInstanceDialog:
   createTitle: إنشاء لعبة
   serverTitle: أدخل عنوان الخادم الخاص بك
 AppShareInstanceDialog:
-  editScopeDescription: حدد الملفات التي يمكن للأقران سحبها بعد اكتشاف هذه اللعبة
-    قيد التشغيل على الشبكة المحلية.
+  editScopeDescription: حدد الملفات التي يمكن للأقران سحبها بعد اكتشاف هذه اللعبة قيد التشغيل على الشبكة المحلية.
   editScopeTitle: تحرير نطاق المشاركة
   instanceToShare: اللعبة قيد التشغيل
-  alterDownloadDescription: إذا كنت لا ترغب في إفساد المثيل الحالي. يمكنك أيضًا
-    إنشاء مثيل جديد من تكوين نظيرك. انقر فوق الزر أدناه لإنشاء مثيل.
+  alterDownloadDescription: إذا كنت لا ترغب في إفساد المثيل الحالي. يمكنك أيضًا إنشاء مثيل جديد من تكوين نظيرك. انقر فوق الزر أدناه لإنشاء مثيل.
   baseInfo: الإعداد الأساسي
-  description: بعد مشاركة ملف التعريف، يمكن لمكان آخر تنزيل هذه الملفات من خلال
-    جهاز الكمبيوتر الخاص بك.
-  downloadDescription: يرجى التحقق من الملفات التي قدمها لك نظيرك. حدد الملف الذي
-    تريد تنزيله. سيتم وضعه في المثيل الحالي {name}.
+  description: بعد مشاركة ملف التعريف، يمكن لمكان آخر تنزيل هذه الملفات من خلال جهاز الكمبيوتر الخاص بك.
+  downloadDescription: يرجى التحقق من الملفات التي قدمها لك نظيرك. حدد الملف الذي تريد تنزيله. سيتم وضعه في المثيل الحالي {name}.
   downloadNotifyTitle: تنزيل المثيل من {user}
   downloadTitle: تنزيل الملفات من أقرانهم الآخرين
   filesToDownload: اختر الملفات لتنزيلها
@@ -42,11 +38,9 @@ ago:
   second: '{duration} قبل ثانية | {duration} قبل ثانية'
 askAICrash:
   copyPrompt: انسخ المطالبة لطرح AI
-  description: دع الذكاء الاصطناعي يساعدك على فهم تعطل اللعبة! اتبع الإرشادات
-    أدناه لسؤال الذكاء الاصطناعي عن تعطل اللعبة!
+  description: دع الذكاء الاصطناعي يساعدك على فهم تعطل اللعبة! اتبع الإرشادات أدناه لسؤال الذكاء الاصطناعي عن تعطل اللعبة!
   selectPlatform: افتح منصة AI والصق المطالبة التي نسختها للتو.
-  agentNotConfigured: أضف مزوّد ذكاء اصطناعي ومفتاح API في الإعدادات ليقوم وكيل
-    المشغّل المدمج بتشخيص المشكلة وإصلاحها لك.
+  agentNotConfigured: أضف مزوّد ذكاء اصطناعي ومفتاح API في الإعدادات ليقوم وكيل المشغّل المدمج بتشخيص المشكلة وإصلاحها لك.
   askAgent: تشخيص باستخدام وكيل الذكاء الاصطناعي المدمج
   orExternal: أو استخدم ذكاءً اصطناعيًا خارجيًا
   setupAgent: إعداد وكيل الذكاء الاصطناعي
@@ -54,8 +48,7 @@ authProfileAddedNotification: تمت إضافة ملف تعريف المصادق
 bedrock:
   installBedrockVersion: Downloading Bedrock {version}
   versionsTitle: Version manager
-  versionsHint: Download multiple Bedrock versions from Microsoft's servers and
-    switch between them. Windows can register only one version at a time.
+  versionsHint: Download multiple Bedrock versions from Microsoft's servers and switch between them. Windows can register only one version at a time.
   versionsError: Failed to load the version list. Check your network and try again.
   channel: Channel
   channelRelease: Release
@@ -71,8 +64,7 @@ bedrock:
   downloadFailed: Failed to download Bedrock {version}
   launchFailed: Failed to launch this Bedrock version
   removeFailed: Failed to remove Bedrock {version}
-  description: يتم تثبيت وتشغيل Minecraft Bedrock Edition عبر Microsoft Store. يجب
-    أن تمتلك ترخيص Bedrock على حساب Microsoft الخاص بك.
+  description: يتم تثبيت وتشغيل Minecraft Bedrock Edition عبر Microsoft Store. يجب أن تمتلك ترخيص Bedrock على حساب Microsoft الخاص بك.
   install: الحصول عليه من Microsoft Store
   installFailed: فشل فتح Microsoft Store
   installed: 'المثبت: {version}'
@@ -102,8 +94,7 @@ backup:
   modsListOnly: قائمة المودات فقط (خفيف)
   modsNone: استبعاد المودات
   noInstancesFound: لم يتم العثور على نسخ في المشغل.
-  excludeLibrariesNotice: يتم استبعاد ملفات المكتبات الأساسية وأصول ماينكرافت
-    وذاكرة التخزين المؤقت تلقائيًا للحفاظ على صغر حجم الأرشيف.
+  excludeLibrariesNotice: يتم استبعاد ملفات المكتبات الأساسية وأصول ماينكرافت وذاكرة التخزين المؤقت تلقائيًا للحفاظ على صغر حجم الأرشيف.
   create: إنشاء نسخة احتياطية
   createTitle: إنشاء أرشيف نسخ احتياطي XMCL
   saveDialogTitle: حفظ أرشيف النسخ الاحتياطي XMCL
@@ -165,22 +156,18 @@ backup:
   conflictSkip: تخطي النسخ الموجودة بالفعل على القرص
   restoreError: فشلت استعادة النسخة الاحتياطية
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check
-    the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: إنشاء نسخة احتياطية
-  createBackupDescription: احفظ إعدادات المشغل والمجموعات والسمات المخصصة والنسخ
-    في ملف أرشيف محمول واحد.
+  createBackupDescription: احفظ إعدادات المشغل والمجموعات والسمات المخصصة والنسخ في ملف أرشيف محمول واحد.
   restoreBackupTitle: استعادة نسخة احتياطية
   restoreBackupDescription: استعد الإعدادات أو السمات أو المجموعات أو النسخ من أرشيف محفوظ مسبقًا.
   portableArchiveNoticeTitle: نسخ احتياطية محمولة في ملف واحد
-  portableArchiveNoticeDescription: يتم حفظ النسخ الاحتياطية كملفات .xmclbackup
-    مفردة يسهل نسخها إلى USB أو مزامنتها سحابيًا.
+  portableArchiveNoticeDescription: يتم حفظ النسخ الاحتياطية كملفات .xmclbackup مفردة يسهل نسخها إلى USB أو مزامنتها سحابيًا.
   autoBackupTitle: النسخ الاحتياطي التلقائي في الخلفية
-  autoBackupDescription: نسخ نسخة واحدة أو أكثر من النسخ المحددة احتياطيًا في
-    الخلفية تلقائيًا وفق جدول زمني
+  autoBackupDescription: نسخ نسخة واحدة أو أكثر من النسخ المحددة احتياطيًا في الخلفية تلقائيًا وفق جدول زمني
   autoBackupStatusRunning: جاري النسخ الاحتياطي...
   autoBackupStatusEnabled: نشط
   autoBackupStatusDisabled: معطل
@@ -303,8 +290,7 @@ curseforgeCategory:
 dataMigration:
   apply: بدء الترحيل
   placeholder: الرجاء الضغط هنا لاختيار الدليل
-  setRootCause: ستفقد بياناتك (الخرائط، وحزم الموارد، والتعديلات) إذا أغلقت
-    المشغّل أثناء عملية الترحيل!
+  setRootCause: ستفقد بياناتك (الخرائط، وحزم الموارد، والتعديلات) إذا أغلقت المشغّل أثناء عملية الترحيل!
   setRootDescription: سيؤدي ذلك إلى تغيير موقع تخزين المشغّل.
   setRootTitle: تغيير موقع التخزين
   unknownError: خطأ غير معروف! يرجى إعادة المحاولة أو الاتصال بالمطور!
@@ -348,8 +334,7 @@ diagnosis:
     name: لا يمكن العثور على Java لتشغيل Minecraft!
   missingLibraries:
     message: سيقوم Launcher بتثبيت المكتبات لك
-    name: مكتبة {name} مفقودة | مكتبة {name} مفقودة | مكتبات {count} مفقودة | مكتبات
-      {count} مفقودة
+    name: مكتبة {name} مفقودة | مكتبة {name} مفقودة | مكتبات {count} مفقودة | مكتبات {count} مفقودة
   missingVersion:
     message: انقر لتثبيت هذا الإصدار
     name: الإصدار {version} غير مثبت!
@@ -385,59 +370,44 @@ env:
     fit: حدد الملاءمة
     none: حدد لا شيء
 errors:
-  BadForgeInstallerJarError: لا يمكن تحليل ملف jar المثبت. ربما لدى Forge تنسيق
-    ملف تثبيت جديد؟ اتصل بالمطورين إذا استمرت هذه المشكلة.
+  BadForgeInstallerJarError: لا يمكن تحليل ملف jar المثبت. ربما لدى Forge تنسيق ملف تثبيت جديد؟ اتصل بالمطورين إذا استمرت هذه المشكلة.
   BadInstanceType: 'مثيل غير صالح: {type}'
   BodyTimeoutError: انتهت مهلة نص HTTP
   ChecksumNotMatchError: المجموع الاختباري غير متطابق! المتوقع {expect}. الفعلي {actual}.
   ConnectTimeoutError: انتهت مهلة الاتصال بالخادم.
   DNSNotFoundError: خطأ في بحث DNS
-  DatabaseNotOpened: قاعدة البيانات ليست مفتوحة! المشغل لن يعمل بشكل صحيح! الرجاء
-    تحديد دليل البيانات الذي يمكن للمشغل الوصول إليه. يمكنك محاولة إعادة تعيين
-    جذر البيانات في صفحة الإعداد.
-  DiskIsFull: القرص الخاص بك ممتلئ! لا يمكن كتابة أي شيء على القرص! قد لا تكون
-    كافة الميزات وظيفية!
-  CorruptedResourceMetadata: تم اكتشاف ومسح البيانات التعريفية التالفة في {count}
-    من الموارد. لا تزال الملفات تعمل، ولكن تم فقدان إسناد Modrinth/CurseForge
-    وسيتم إعادة اكتشافها تلقائيًا.
+  DatabaseNotOpened: قاعدة البيانات ليست مفتوحة! المشغل لن يعمل بشكل صحيح! الرجاء تحديد دليل البيانات الذي يمكن للمشغل الوصول إليه. يمكنك محاولة إعادة تعيين جذر البيانات في صفحة الإعداد.
+  DiskIsFull: القرص الخاص بك ممتلئ! لا يمكن كتابة أي شيء على القرص! قد لا تكون كافة الميزات وظيفية!
+  CorruptedResourceMetadata: تم اكتشاف ومسح البيانات التعريفية التالفة في {count} من الموارد. لا تزال الملفات تعمل، ولكن تم فقدان إسناد Modrinth/CurseForge وسيتم إعادة اكتشافها تلقائيًا.
   DownloadAggregateError: فشل تنزيل الملف.
-  DownloadFileSystemError: حدث خطأ أثناء الوصول إلى مسار ملف التنزيل. يرجى التأكد
-    من أن المشغل لديه الإذن بالكتابة عليه.
+  DownloadFileSystemError: حدث خطأ أثناء الوصول إلى مسار ملف التنزيل. يرجى التأكد من أن المشغل لديه الإذن بالكتابة عليه.
   HeadersTimeoutError: انتهت مهلة رأس HTTP
   InstallInstructionFailed:
     title: فشل في تثبيت ملفات ماينكرافت
     body: '{name}: {message}'
   InstallNetworkError:
     title: لا يمكن تنزيل ملفات ماين كرافت
-    body: أدت مشكلة في الشبكة إلى مقاطعة التثبيت. تحقق من اتصالك بالإنترنت أو الخادم
-      الوكيل وحاول مرة أخرى.
+    body: أدت مشكلة في الشبكة إلى مقاطعة التثبيت. تحقق من اتصالك بالإنترنت أو الخادم الوكيل وحاول مرة أخرى.
   InstallPermissionDenied:
     title: لا يمكن الكتابة إلى مجلد المشغل
-    body: قامت أداة مكافحة الفيروسات أو أذونات المجلد المقيدة بحظر التثبيت. أضف
-      المشغل إلى قائمة استبعاد AV، أو اختر جذر بيانات مختلفًا في إعدادات المشغل.
+    body: قامت أداة مكافحة الفيروسات أو أذونات المجلد المقيدة بحظر التثبيت. أضف المشغل إلى قائمة استبعاد AV، أو اختر جذر بيانات مختلفًا في إعدادات المشغل.
   NotFoundError: 404 غير موجود
   SocketError: خطأ في مأخذ توصيل الخادم
   bedrockUnsupportedPlatform: إصدار Minecraft Bedrock مدعوم فقط على نظام Windows.
   bedrockNotInstalled: إصدار Minecraft Bedrock غير مثبت.
   bedrockLaunchFailed: فشل تشغيل Minecraft Bedrock Edition.
   bedrockInstallFailed: فشل تثبيت Minecraft Bedrock Edition.
-  bedrockDownloadUrlUnavailable: إصدار Bedrock هذا غير متوفر لحساب Microsoft
-    الحالي. تتطلب الإصدارات التجريبية حسابًا مسجلاً في برنامج Minecraft
-    التجريبي.
+  bedrockDownloadUrlUnavailable: إصدار Bedrock هذا غير متوفر لحساب Microsoft الحالي. تتطلب الإصدارات التجريبية حسابًا مسجلاً في برنامج Minecraft التجريبي.
   bedrockDeveloperModeRequired: يلزم وضع المطور في Windows لتسجيل إصدار Bedrock هذا.
   bedrockRegisterFailed: فشل تسجيل إصدار Bedrock هذا مع Windows.
   bedrockVersionNotFound: إصدار Bedrock هذا غير مثبت محليًا.
   InstallBackendUnresponsive:
-    body: توقفت العملية الخلفية للمشغّل عن الاستجابة، لذا تعذر إكمال التثبيت. يُرجى
-      إغلاق المشغّل بالكامل ثم إعادة فتحه والمحاولة مجددًا.
+    body: توقفت العملية الخلفية للمشغّل عن الاستجابة، لذا تعذر إكمال التثبيت. يُرجى إغلاق المشغّل بالكامل ثم إعادة فتحه والمحاولة مجددًا.
     title: المشغّل لا يستجيب
 eula:
-  body: من خلال تحديد زر مربع الاختيار، فإنك تشير إلى موافقتك على {eula} الخاصة بـ
-    Minecraft.
+  body: من خلال تحديد زر مربع الاختيار، فإنك تشير إلى موافقتك على {eula} الخاصة بـ Minecraft.
 exception:
-  http: فشل طلب HTTP إلى {url}. رمز الحالة {statusCode}. {code}. يرجى إعادة
-    المحاولة أو التحقق من شبكتك. إذا استمر هذا الخطأ، يرجى إرسال تقرير إلى فريق
-    التطوير.
+  http: فشل طلب HTTP إلى {url}. رمز الحالة {statusCode}. {code}. يرجى إعادة المحاولة أو التحقق من شبكتك. إذا استمر هذا الخطأ، يرجى إرسال تقرير إلى فريق التطوير.
 exportModpack:
   name: تصدير مودباك
 extensions:
@@ -495,9 +465,7 @@ feedback:
   github: قضية جيثب
   githubDescription: افتح إصدار Github لتخبر أفكارك
   githubOpenIssue: جيثب
-  hint: انقر فوق الزر لإنشاء التقرير والاتصال بفريق التطوير. سيحتوي التقرير على
-    معلومات جهازك بما في ذلك نوع نظام التشغيل والإصدار واسم المستخدم (في نظام
-    التشغيل لديك)، وما إلى ذلك.
+  hint: انقر فوق الزر لإنشاء التقرير والاتصال بفريق التطوير. سيحتوي التقرير على معلومات جهازك بما في ذلك نوع نظام التشغيل والإصدار واسم المستخدم (في نظام التشغيل لديك)، وما إلى ذلك.
   kook: كوك
   kookDescription: Kook هو تطبيق بديل للخلاف لمستخدمي البر الرئيسي الصيني
   name: تعليق
@@ -532,12 +500,9 @@ importModpack:
   invalidUrl: يرجى إدخال رابط صالح (http:// أو https://)
   selectVersion: اختر إصدار حزمة التعديلات
   selectVersionDescription: 'اختر إصدار {name} المراد تثبيته:'
-  pmcProtected: موقع Planet Minecraft محمي بواسطة Cloudflare. يرجى نسخ رابط
-    التنزيل المباشر أو رابط بديل من الصفحة.
+  pmcProtected: موقع Planet Minecraft محمي بواسطة Cloudflare. يرجى نسخ رابط التنزيل المباشر أو رابط بديل من الصفحة.
   netdiskTitle: التنزيل من التخزين السحابي
-  netdiskDescription: هذا الإصدار من حزمة التعديلات مستضاف على خدمة تخزين سحابي
-    خارجية. انقر أدناه لفتح صفحة التنزيل في المتصفح، ثم اسحب ملف .zip أو .mrpack
-    الذي نزّلته وأفلته في XMCL.
+  netdiskDescription: هذا الإصدار من حزمة التعديلات مستضاف على خدمة تخزين سحابي خارجية. انقر أدناه لفتح صفحة التنزيل في المتصفح، ثم اسحب ملف .zip أو .mrpack الذي نزّلته وأفلته في XMCL.
   openNetdisk: فتح التخزين السحابي
   netdiskOpened: فُتح رابط التخزين السحابي في المتصفح ونُسخ إلى الحافظة.
   noReleasesFound: لم يُعثر على إصدارات حزم تعديلات بصيغة .mrpack أو .zip في هذا المستودع.
@@ -595,8 +560,7 @@ instance:
   duplicatedName: اسم مكرر
   fileApi: عنوان URL لواجهة برمجة تطبيقات خادم الملفات المتزامنة
   fileApiHint: عنوان URL لمزامنة ملفات المثيل من خادم التكوين البعيد.
-  fileApiPlaceholder: الرجاء إدخال عنوان URL للمزامنة عن بعد هنا إذا كنت تريد
-    الاحتفاظ بمزامنة المورد
+  fileApiPlaceholder: الرجاء إدخال عنوان URL للمزامنة عن بعد هنا إذا كنت تريد الاحتفاظ بمزامنة المورد
   fullscreen: ملء الشاشة
   height: ارتفاع
   hideCard: إخفاء هذه البطاقة
@@ -608,8 +572,7 @@ instance:
   lastPlayed: آخر لعب
   launchArguments: إطلاق معاينة الوسائط
   launchServer: قم بتشغيل خادم المضيف المحلي
-  linkFileDesc: سيؤدي هذا إلى استبدال المثيل المحلي {file} بالمثيل {file} العام.
-    هل أنت متأكد من ربطه؟
+  linkFileDesc: سيؤدي هذا إلى استبدال المثيل المحلي {file} بالمثيل {file} العام. هل أنت متأكد من ربطه؟
   linkFileTitle: هل أنت متأكد من ربط {file}؟
   mcOptions: خيارات ماين كرافت
   mcOptionsHint: وسائط إطلاق Minecraft الإضافية
@@ -648,8 +611,7 @@ instance:
   envVarKeyPlaceholder: MY_VAR
   envVarValuePlaceholder: قيمة
   width: عرض
-  deleteHintBedrock: سيتم حذف Minecraft Bedrock Edition وجميع بياناته تمامًا من
-    جهازك. هل أنت متأكد؟
+  deleteHintBedrock: سيتم حذف Minecraft Bedrock Edition وجميع بياناته تمامًا من جهازك. هل أنت متأكد؟
   monitor: شاشة ملء الشاشة
   monitorDefault: افتراضي (الشاشة الرئيسية)
   monitorNumber: شاشة {number}
@@ -687,17 +649,14 @@ instanceInstallSkip:
   ignore: يتجاهل
   skip: يتخطى
   title: مصدر ملف تالف محتمل
-  warning: يتم تنزيل بعض الملفات عدة مرات مع عدم تطابق المجموع الاختباري. قد يكون
-    هذا بسبب حقيقة أن المجموع الاختباري الأصلي غير صحيح. يرجى المراجعة. إذا
-    تأكدت من صحة الملفات الحالية، فيمكنك تخطي التحقق من الصحة.
+  warning: يتم تنزيل بعض الملفات عدة مرات مع عدم تطابق المجموع الاختباري. قد يكون هذا بسبب حقيقة أن المجموع الاختباري الأصلي غير صحيح. يرجى المراجعة. إذا تأكدت من صحة الملفات الحالية، فيمكنك تخطي التحقق من الصحة.
 instanceLauncher:
   search: بحث عن الحالات...
   showAll: إظهار كافة المثيلات
   title: جميع الحالات
 instanceSetting:
   disableAuthlibInjector: تعطيل حاقن autlib
-  disableAuthlibInjectorDescription: إذا كنت تستخدم نظام جلد تابع لجهة خارجية.
-    يمكن أن يساعدك حاقن Authlib في عرض الجلد في اللعبة.
+  disableAuthlibInjectorDescription: إذا كنت تستخدم نظام جلد تابع لجهة خارجية. يمكن أن يساعدك حاقن Authlib في عرض الجلد في اللعبة.
   disableElyByAuthlib: تعطيل استبدال autlib الخاص بـ ely.by
   disableElyByAuthlibDescription: لدى Ely.by بديل Authlib فريد لعرض المظهر عالميًا في أي خادم.
   fastLaunch: إطلاق توربو
@@ -715,23 +674,20 @@ instanceUpdate:
   preserveClientData: "الحفاظ على إعدادات العميل الشخصية وبيانات الخرائط ({count})"
   basic: تحديث الإعداد
   files: تحديثات الملف
-  loaderChanged: تم تغيير أداة تحميل التعديل لهذا المثيل. أداة تحميل التعديل
-    القديمة هي {modloader}، وأداة تحميل التعديل الجديدة هي {newModloader}.
+  loaderChanged: تم تغيير أداة تحميل التعديل لهذا المثيل. أداة تحميل التعديل القديمة هي {modloader}، وأداة تحميل التعديل الجديدة هي {newModloader}.
   noFiles: لا توجد تغييرات الملف
   summary: أضف {add} ملفات. قم بإزالة ملفات {remove}. احتفظ بملفات {keep}.
   title: تحديث المثيل
   update: ابدأ التحديث
 instances:
   add: إنشاء لعبة
-  addCurseForgeDescription: الاستيراد من مجلد بيانات CurseForge. تحتاج إلى تحديد
-    مجلد البيانات الجذر الخاص بـ CurseForge
+  addCurseForgeDescription: الاستيراد من مجلد بيانات CurseForge. تحتاج إلى تحديد مجلد البيانات الجذر الخاص بـ CurseForge
   addDescription: إنشاء مثيل جديد من البداية
   addMMCDescription: استيراد مثيل MultiMC الموجود. تحتاج إلى تحديد مجلد البيانات من MultiMC.
   addModrinthDescription: استيراد مثيل Modrinth الموجود. تحتاج إلى تحديد مجلد البيانات الجذر Modrinth.
   addPrismDescription: استيراد مثيل PrismLauncher الموجود.
   addVanilla: اصنع من لعبة Minecraft الشبيهة بالفانيليا
-  addVanillaDescription: قم بالاستيراد من مجلد .minecraft المشترك. سيؤدي هذا إلى
-    تكرار ملف تعريف اللعبة الأصلي إلى XMCL.
+  addVanillaDescription: قم بالاستيراد من مجلد .minecraft المشترك. سيؤدي هذا إلى تكرار ملف تعريف اللعبة الأصلي إلى XMCL.
   fix: بصلح
   folder: مجلد
   folderSetting: إعدادات المجلد
@@ -740,15 +696,10 @@ instances:
   edition: الإصدار
   editionJava: إصدار Java
   editionBedrock: إصدار Bedrock
-  editionBedrockHint: يتم تشغيل إصدار Bedrock من خلال تطبيق Microsoft Store. يجب
-    أن تمتلك ترخيص Bedrock. الوحدات وحزم الموارد والميزات الأخرى الخاصة بـ Java
-    غير متوفرة.
+  editionBedrockHint: يتم تشغيل إصدار Bedrock من خلال تطبيق Microsoft Store. يجب أن تمتلك ترخيص Bedrock. الوحدات وحزم الموارد والميزات الأخرى الخاصة بـ Java غير متوفرة.
   editionBedrockWindowsOnly: إصدار Bedrock مدعوم فقط في إصدار Windows.
   linkSharedFolders: مشاركة المجلدات بين النسخ
-  linkSharedFoldersHint: أنشئ هذه المجلدات كروابط إلى المجلدات المشتركة للمشغّل
-    حتى تشارك هذه النسخة محتواها مع جميع النسخ المرتبطة الأخرى. هذه ليست نسخة —
-    التغييرات التي تُجرى في نسخة واحدة تظهر في جميع النسخ. تبقى المجلدات غير
-    المحددة خاصة بهذه النسخة.
+  linkSharedFoldersHint: أنشئ هذه المجلدات كروابط إلى المجلدات المشتركة للمشغّل حتى تشارك هذه النسخة محتواها مع جميع النسخ المرتبطة الأخرى. هذه ليست نسخة — التغييرات التي تُجرى في نسخة واحدة تظهر في جميع النسخ. تبقى المجلدات غير المحددة خاصة بهذه النسخة.
   linkFailed: فشل ربط المجلد {folder} بالمجلد المشترك
   instanceCount: '{count} نسخة'
 items:
@@ -792,8 +743,7 @@ labyMod:
   empty: LabyMod لا يدعم لعبة Minecraft الحالية
 unauthenticatedWarning:
   title: لم يتم تسجيل الدخول
-  description: لم تقم بتسجيل الدخول إلى أي حساب. سيتم إطلاق اللعبة في الوضع
-    التجريبي. للوصول إلى الميزات الكاملة، يرجى تسجيل الدخول.
+  description: لم تقم بتسجيل الدخول إلى أي حساب. سيتم إطلاق اللعبة في الوضع التجريبي. للوصول إلى الميزات الكاملة، يرجى تسجيل الدخول.
   cancel: يلغي
   login: تسجيل الدخول
   playAnyway: العب على أي حال
@@ -815,12 +765,10 @@ launchBlocked:
     description: بعض الأخطاء تتسبب في فشل الإطلاق.
     title: فشل الإطلاق
   launchInvalidJavaPath:
-    description: جافا المحددة مفقودة أو غير صالحة. الرجاء اختيار واحدة جديدة. <span
-      class="highlight"> {javaPath} </span>
+    description: جافا المحددة مفقودة أو غير صالحة. الرجاء اختيار واحدة جديدة. <span class="highlight"> {javaPath} </span>
     title: مسار جافا غير صالح
   launchJavaNoPermission:
-    description: ليس لدى المشغل الإذن بتنفيذ Java <span class="highlight">
-      {javaPath} </span>. قم إما بتغيير إذن ملف Java أو رفع إذن المشغل.
+    description: ليس لدى المشغل الإذن بتنفيذ Java <span class="highlight"> {javaPath} </span>. قم إما بتغيير إذن ملف Java أو رفع إذن المشغل.
     title: لا يوجد إذن للانطلاق
   launchNoProperJava:
     description: لا يمكن تحديد جافا المناسبة لبدء اللعبة. ({javaPath} غير صالح؟)
@@ -829,48 +777,34 @@ launchBlocked:
     description: لا يمكن حل الإصدار <span class="highlight">{version}</span> لبدء التشغيل.
     title: لم يتم تحديد أي إصدار
   launchSpawnProcessFailed:
-    description: يرجى التحقق من جافا لديك، أو منح المزيد من الأذونات للمشغل وإعادة
-      المحاولة. إذا كان هذا لا يزال لا يعمل، يرجى الاتصال بالمطورين.
+    description: يرجى التحقق من جافا لديك، أو منح المزيد من الأذونات للمشغل وإعادة المحاولة. إذا كان هذا لا يزال لا يعمل، يرجى الاتصال بالمطورين.
     title: فشل في بدء عملية اللعبة
-  unexpectedText: هذا غير متوقع. يمكنك إعادة تشغيل المشغل للتخفيف من المشكلة. يرجى
-    الاتصال بالمؤلف إذا حدثت هذه المشكلة مرة أخرى.
+  unexpectedText: هذا غير متوقع. يمكنك إعادة تشغيل المشغل للتخفيف من المشكلة. يرجى الاتصال بالمؤلف إذا حدثت هذه المشكلة مرة أخرى.
   launchLinuxDisplayUnavailable:
-    environmentMissing: تعذر على XMCL استرداد معلومات شاشة X11 من جلسة سطح المكتب.
-      أعد تشغيل XMCL من الطرفية في جلسة سطح المكتب الحالية، أو سجل الخروج ثم أعد
-      الدخول.
-    noGraphicalSession: لا يعمل XMCL في جلسة سطح مكتب رسومية. ابدأ تشغيل XMCL من
-      جلسة سطح المكتب قبل تشغيل Minecraft.
-    sandboxDenied: لا يمكن لبيئة العزل (Sandbox) للتطبيق الوصول إلى X11. امنح XMCL
-      حق الوصول إلى مقبس X11 في أذونات Flatpak، ثم أعد تشغيل XMCL.
+    environmentMissing: تعذر على XMCL استرداد معلومات شاشة X11 من جلسة سطح المكتب. أعد تشغيل XMCL من الطرفية في جلسة سطح المكتب الحالية، أو سجل الخروج ثم أعد الدخول.
+    noGraphicalSession: لا يعمل XMCL في جلسة سطح مكتب رسومية. ابدأ تشغيل XMCL من جلسة سطح المكتب قبل تشغيل Minecraft.
+    sandboxDenied: لا يمكن لبيئة العزل (Sandbox) للتطبيق الوصول إلى X11. امنح XMCL حق الوصول إلى مقبس X11 في أذونات Flatpak، ثم أعد تشغيل XMCL.
     title: شاشة X11 غير متوفرة
-    xwaylandMissing: تتطلب لعبة Minecraft تشغيل XWayland في جلسة Wayland هذه. ثبّت
-      حزمة XWayland المقدمة من توزيعة Linux الخاصة بك، ثم سجل الخروج وسجل الدخول
-      ثانية.
-    xwaylandNotRunning: حزمة XWayland مثبتة ولكن لا توجد شاشة X11 قيد التشغيل. مكّن
-      XWayland في إعدادات مدير النوافذ (Compositor)، ثم سجل الخروج وسجل الدخول
-      مجددًا.
+    xwaylandMissing: تتطلب لعبة Minecraft تشغيل XWayland في جلسة Wayland هذه. ثبّت حزمة XWayland المقدمة من توزيعة Linux الخاصة بك، ثم سجل الخروج وسجل الدخول ثانية.
+    xwaylandNotRunning: حزمة XWayland مثبتة ولكن لا توجد شاشة X11 قيد التشغيل. مكّن XWayland في إعدادات مدير النوافذ (Compositor)، ثم سجل الخروج وسجل الدخول مجددًا.
 launchFailed:
   crash: اللعبة تحطمت!!
   description: لا يوجد تقرير الأعطال. هذا هو سجل الأخطاء وأحدث سجل.
   elyByAuthlib:
-    description: تم استخدام بديل Ely.by authlib لإصدار Minecraft {version}، لكن هذا
-      الإصدار قد لا يكون متوافقًا تمامًا.
-    suggestion: يمكنك تعطيل استبدال Authlib الخاص بـ Ely.by في إعدادات المثيل لتجنب
-      هذه المشكلة.
+    description: تم استخدام بديل Ely.by authlib لإصدار Minecraft {version}، لكن هذا الإصدار قد لا يكون متوافقًا تمامًا.
+    suggestion: يمكنك تعطيل استبدال Authlib الخاص بـ Ely.by في إعدادات المثيل لتجنب هذه المشكلة.
     title: مشكلة توافق Ely.by Authlib
   failedToLaunch: فشل الإطلاق في الإطلاق
   latestLog: أحدث سجل
   title: تم الخروج من اللعبة برمز غير طبيعي
 launchPreExecuteCommandFailed:
-  description: 'فشل أمر التنفيذ المسبق مع وجود خطأ: {error}. الرجاء التحقق من
-    الأمر والمحاولة مرة أخرى.'
+  description: 'فشل أمر التنفيذ المسبق مع وجود خطأ: {error}. الرجاء التحقق من الأمر والمحاولة مرة أخرى.'
   title: فشل تنفيذ الأمر مسبقًا
 launchStatus:
   assigningMemory: تخصيص الذاكرة
   checkingJavaUpdate: جارٍ التحقق من تحديثات جافا
   confirmingJavaUpdate: في انتظار تأكيد تحديث جافا
-  elyByWarning: تم تمكين استبدال Ely.by authlib. قد لا تكون بعض إصدارات Minecraft
-    متوافقة وقد تتعطل. يمكنك تعطيله في إعدادات المثيل في حالة حدوث مشكلات.
+  elyByWarning: تم تمكين استبدال Ely.by authlib. قد لا تكون بعض إصدارات Minecraft متوافقة وقد تتعطل. يمكنك تعطيله في إعدادات المثيل في حالة حدوث مشكلات.
   exit: الخروج من اللعبة؟
   injectingAuthLib: إعداد AuthLib لجهة خارجية
   launching: جارٍ الإطلاق...
@@ -886,16 +820,13 @@ launcherUpdate:
   automaticUnavailable: التحديث التلقائي غير متوفر
   automaticNotImplemented: التحديث التلقائي غير مدعوم على هذا النظام.
   automaticNotConfigured: التحديث التلقائي غير مهيأ لمشغّل هذا النظام.
-  manualCheckHint: لم يتم فحص أي إصدارات جديدة. تحقق من صفحة إصدارات GitHub بحثًا
-    عن حزمة متوافقة وثبتها يدويًا.
-  manualCheckRequired: لا يمكن لهذا النظام فحص التحديثات أو تثبيتها تلقائيًا.
-    استخدم زر إصدارات GitHub للفحص اليدوي.
+  manualCheckHint: لم يتم فحص أي إصدارات جديدة. تحقق من صفحة إصدارات GitHub بحثًا عن حزمة متوافقة وثبتها يدويًا.
+  manualCheckRequired: لا يمكن لهذا النظام فحص التحديثات أو تثبيتها تلقائيًا. استخدم زر إصدارات GitHub للفحص اليدوي.
 localVersion:
   auto: محسوبة تلقائيًا
   empty: لم يتم تثبيت أي إصدار
   hint: إطلاق نسخة محلية محددة مباشرة
-  reinstallDescription: إذا كنت تعتقد أن تثبيت هذا الإصدار به بعض المشكلات، فيمكنك
-    محاولة إعادة تثبيته.
+  reinstallDescription: إذا كنت تعتقد أن تثبيت هذا الإصدار به بعض المشكلات، فيمكنك محاولة إعادة تثبيته.
   reinstallTitle: أعد تثبيت {version}
   title: النسخة المحلية | الإصدارات المحلية
 logLevel:
@@ -914,64 +845,37 @@ login:
   signupDescription: جديد بالنسبة لنا؟
   userRelogin: انتهت صلاحية رمز وصول المستخدم. الرجاء إعادة تسجيل الدخول!
 loginError:
-  acquireMicrosoftTokenFailed: فشل في الحصول على رمز Microsoft المميز. قد تكون هذه
-    مشكلة في الشبكة. يرجى إعادة المحاولة.
+  acquireMicrosoftTokenFailed: فشل في الحصول على رمز Microsoft المميز. قد تكون هذه مشكلة في الشبكة. يرجى إعادة المحاولة.
   badNetworkOrServer: يرجى التحقق من اتصال الشبكة الخاصة بك! أو ربما يكون خادم المصادقة معطلاً!
   checkOwnershipFailed: فشل في التحقق من ملكية اللعبة. يرجى المحاولة مرة أخرى.
   connectionReset: فشل في تسجيل الدخول حيث تم إعادة تعيين الاتصال بواسطة الخادم
   fetchMinecraftProfileFailed: 'فشل في جلب ملف تعريف Minecraft: {reason}'
   illegalEmail: البريد الإلكتروني يجب أن يكون صالحا
   invalidCredentials: بيانات اعتماد غير صالحة. اسم المستخدم أو كلمة المرور غير صالحة.
-  loginMinecraftByXboxFailed: فشل في استبدال رمز Minecraft المميز برمز Xbox.
-    الرجاء التأكد من وجود لعبة Minecraft في Xbox، أو إعادة المحاولة.
-  loginMinecraftByXboxRateLimited: تعمل خدمة مصادقة Minecraft من Microsoft حاليًا
-    على تحديد معدل الطلبات (HTTP 429). الرجاء الانتظار لحظة وحاول مرة أخرى.
-  loginMinecraftByXboxRateLimitedWithRetry: تعمل خدمة مصادقة Minecraft من
-    Microsoft حاليًا على تحديد معدل الطلبات (HTTP 429). الرجاء الانتظار حوالي
-    {seconds} ثانية (ثواني) ثم حاول مرة أخرى.
-  loginMinecraftByXboxServerError: أعادت خدمة مصادقة Minecraft من Microsoft خطأً
-    في الخادم (HTTP {status}). وهذا من جانبهم. يرجى المحاولة مرة أخرى خلال بضع
-    دقائق.
-  loginMinecraftByXboxStatus: فشل في استبدال رمز Minecraft المميز بواسطة رمز Xbox
-    المميز (HTTP {status}). الرجاء التأكد من وجود لعبة Minecraft في Xbox، أو
-    إعادة المحاولة.
-  loginXboxAgeRestricted: فشل في تسجيل الدخول إلى Xbox بسبب مشكلة العمر. الرجاء
-    التأكد من تحديد العمر لحساب Microsoft الخاص بك وأن العمر يزيد عن 18 عامًا.
-  loginXboxChildAccount: حساب Microsoft الخاص بك هو حساب طفل ويجب إضافته إلى عائلة
-    Microsoft قبل أن يتمكن من تسجيل الدخول إلى Xbox / Minecraft. افتح {url} في
-    متصفحك لإصلاح المشكلة، ثم حاول مرة أخرى.
-  loginXboxNoXboxProfile: لا يحتوي حساب Microsoft هذا على ملف تعريف Xbox حتى الآن.
-    افتح {url} في متصفحك لإنشاء واحد، ثم حاول مرة أخرى.
-  loginXboxAdultVerification: يتطلب حساب Microsoft الخاص بك التحقق من شخص بالغ
-    (مطلوب عادةً في بعض المناطق) قبل أن يتمكن من تسجيل الدخول إلى Xbox. افتح
-    {url} في متصفحك لإكمال عملية التحقق، ثم حاول مرة أخرى.
-  loginXboxRegionLocked: Xbox Live غير متوفر في منطقة حسابك. يرجى تغيير
-    البلد/المنطقة الخاصة بحساب Microsoft الخاص بك في إعدادات حساب Microsoft
-    والمحاولة مرة أخرى.
-  loginXboxBanned: تم تعليق حساب Microsoft / Xbox هذا أو حظره بواسطة Microsoft ولا
-    يمكن تسجيل الدخول إلى Minecraft. يرجى الاتصال بدعم Microsoft / Xbox.
-  loginXboxBadXsts: أعادت Microsoft استجابة XSTS دون مطالبات المستخدم المتوقعة.
-    عادةً ما يكون هذا مؤقتًا، يرجى المحاولة مرة أخرى خلال بضع دقائق.
-  loginXboxFailed: فشل في تسجيل الدخول إلى Xbox بواسطة رمز Microsoft. الرجاء
-    التأكد من أن لديك حساب Xbox مستقلاً لحساب Microsoft الخاص بك. يرجى المحاولة
-    مرة أخرى.
-  loginXboxFailedWithCode: فشل في تسجيل الدخول إلى Xbox بواسطة رمز Microsoft
-    المميز (XErr {code}). يرجى البحث عن الرمز للحصول على المساعدة، أو حاول مرة
-    أخرى لاحقًا.
-  noProfileForNewUser: لم يتم العثور على ملف تعريف اللعبة! إذا كنت مستخدمًا جديدًا
-    للعبة Minecraft، فيرجى تسجيل الدخول مرة واحدة على الأقل في مشغل Minecraft
-    الرسمي.
+  loginMinecraftByXboxFailed: فشل في استبدال رمز Minecraft المميز برمز Xbox. الرجاء التأكد من وجود لعبة Minecraft في Xbox، أو إعادة المحاولة.
+  loginMinecraftByXboxRateLimited: تعمل خدمة مصادقة Minecraft من Microsoft حاليًا على تحديد معدل الطلبات (HTTP 429). الرجاء الانتظار لحظة وحاول مرة أخرى.
+  loginMinecraftByXboxRateLimitedWithRetry: تعمل خدمة مصادقة Minecraft من Microsoft حاليًا على تحديد معدل الطلبات (HTTP 429). الرجاء الانتظار حوالي {seconds} ثانية (ثواني) ثم حاول مرة أخرى.
+  loginMinecraftByXboxServerError: أعادت خدمة مصادقة Minecraft من Microsoft خطأً في الخادم (HTTP {status}). وهذا من جانبهم. يرجى المحاولة مرة أخرى خلال بضع دقائق.
+  loginMinecraftByXboxStatus: فشل في استبدال رمز Minecraft المميز بواسطة رمز Xbox المميز (HTTP {status}). الرجاء التأكد من وجود لعبة Minecraft في Xbox، أو إعادة المحاولة.
+  loginXboxAgeRestricted: فشل في تسجيل الدخول إلى Xbox بسبب مشكلة العمر. الرجاء التأكد من تحديد العمر لحساب Microsoft الخاص بك وأن العمر يزيد عن 18 عامًا.
+  loginXboxChildAccount: حساب Microsoft الخاص بك هو حساب طفل ويجب إضافته إلى عائلة Microsoft قبل أن يتمكن من تسجيل الدخول إلى Xbox / Minecraft. افتح {url} في متصفحك لإصلاح المشكلة، ثم حاول مرة أخرى.
+  loginXboxNoXboxProfile: لا يحتوي حساب Microsoft هذا على ملف تعريف Xbox حتى الآن. افتح {url} في متصفحك لإنشاء واحد، ثم حاول مرة أخرى.
+  loginXboxAdultVerification: يتطلب حساب Microsoft الخاص بك التحقق من شخص بالغ (مطلوب عادةً في بعض المناطق) قبل أن يتمكن من تسجيل الدخول إلى Xbox. افتح {url} في متصفحك لإكمال عملية التحقق، ثم حاول مرة أخرى.
+  loginXboxRegionLocked: Xbox Live غير متوفر في منطقة حسابك. يرجى تغيير البلد/المنطقة الخاصة بحساب Microsoft الخاص بك في إعدادات حساب Microsoft والمحاولة مرة أخرى.
+  loginXboxBanned: تم تعليق حساب Microsoft / Xbox هذا أو حظره بواسطة Microsoft ولا يمكن تسجيل الدخول إلى Minecraft. يرجى الاتصال بدعم Microsoft / Xbox.
+  loginXboxBadXsts: أعادت Microsoft استجابة XSTS دون مطالبات المستخدم المتوقعة. عادةً ما يكون هذا مؤقتًا، يرجى المحاولة مرة أخرى خلال بضع دقائق.
+  loginXboxFailed: فشل في تسجيل الدخول إلى Xbox بواسطة رمز Microsoft. الرجاء التأكد من أن لديك حساب Xbox مستقلاً لحساب Microsoft الخاص بك. يرجى المحاولة مرة أخرى.
+  loginXboxFailedWithCode: فشل في تسجيل الدخول إلى Xbox بواسطة رمز Microsoft المميز (XErr {code}). يرجى البحث عن الرمز للحصول على المساعدة، أو حاول مرة أخرى لاحقًا.
+  noProfileForNewUser: لم يتم العثور على ملف تعريف اللعبة! إذا كنت مستخدمًا جديدًا للعبة Minecraft، فيرجى تسجيل الدخول مرة واحدة على الأقل في مشغل Minecraft الرسمي.
   requestFailed: فشل تسجيل الدخول، ولا نعرف السبب الدقيق. يرجى إعادة المحاولة.
   requireEmail: البريد الإلكتروني مطلوب
   requirePassword: كلمة المرور مطلوبة
   requireUsername: اسم المستخدم مطلوب
   cyrillicNotAllowed: غير مسموح بالأحرف السيريلية
-  illegalOfflineUsername: يجب أن يتكون اسم المستخدم من 3 إلى 16 حرفًا وأن يحتوي
-    فقط على أحرف وأرقام وشرطات سفلية باللغة الإنجليزية
+  illegalOfflineUsername: يجب أن يتكون اسم المستخدم من 3 إلى 16 حرفًا وأن يحتوي فقط على أحرف وأرقام وشرطات سفلية باللغة الإنجليزية
   timeout: مهلة تسجيل الدخول. يرجى إعادة المحاولة أو التحقق من شبكتك.
   loginCanceled: تم إلغاء تسجيل الدخول بحساب Microsoft.
-  xboxErrorGuideHint: هل تواجه مشكلة في تسجيل الدخول؟ تعرّف على كيفية حل مشكلات
-    تسجيل الدخول إلى Microsoft و Xbox.
+  xboxErrorGuideHint: هل تواجه مشكلة في تسجيل الدخول؟ تعرّف على كيفية حل مشكلات تسجيل الدخول إلى Microsoft و Xbox.
   openLoginGuide: كيفية حل هذه المشكلة
   openDiscordSupport: ما زلت بحاجة للمساعدة؟ انضم إلى خادم Discord الخاص بنا
 logsCrashes:
@@ -1022,9 +926,7 @@ mod:
   disableAll: تعطيل الكل
   dropHint: قم بإسقاط ملف .jar/.litemod الخاص بـ mod هنا للاستيراد.
   duplicatedDetected: '{count} تعديلات مكررة'
-  duplicatedDetectedDescription: تم العثور على تعديلات بنفس معرف التعديل ولكن
-    بملفات مختلفة. قد يتسبب هذا في تعطل لعبة Minecraft. الرجاء تحديد الملف الذي
-    تريد الاحتفاظ به.
+  duplicatedDetectedDescription: تم العثور على تعديلات بنفس معرف التعديل ولكن بملفات مختلفة. قد يتسبب هذا في تعطل لعبة Minecraft. الرجاء تحديد الملف الذي تريد الاحتفاظ به.
   enableAll: تمكين الكل
   enabled: '{count} تم تمكين التعديلات'
   filter: تعديل التصفية
@@ -1060,8 +962,7 @@ mod:
   toUpdate: '{count} التحديثات'
   ungroup: فك التجميع
   autoCategorize: فرز تلقائي في مجلدات
-  autoCategorizeHint: تجميع التعديلات تلقائيًا في مجلدات الفئات (التحسين،
-    المكتبات، العالم، أسلوب اللعب، إلخ)
+  autoCategorizeHint: تجميع التعديلات تلقائيًا في مجلدات الفئات (التحسين، المكتبات، العالم، أسلوب اللعب، إلخ)
   autoCategorizeSuccess: تم فرز التعديلات تلقائيًا في {count} مجلد
   collapseAll: طي كافة المجلدات
   expandAll: توسيع كافة المجلدات
@@ -1096,11 +997,9 @@ modFilter:
 modInstall:
   updateModLoader: "تحديث Mod Loader أيضاً"
   updateModLoaderCustomVersion: "تم التخطي لأن هذه النسخة تستخدم إصداراً مخصصاً"
-  archived: تمت أرشفة {name}. {name} لن يتلقى أي تحديثات أخرى ما لم يقرر المؤلف
-    إلغاء أرشفة المشروع.
+  archived: تمت أرشفة {name}. {name} لن يتلقى أي تحديثات أخرى ما لم يقرر المؤلف إلغاء أرشفة المشروع.
   autoUpgrade:
-    description: لقد قمت بتغيير إصدار Minecraft. هل ترغب في تحديث التعديلات
-      المتوافقة تلقائيًا إلى الإصدارات التي تطابق لعبة Minecraft {version}؟
+    description: لقد قمت بتغيير إصدار Minecraft. هل ترغب في تحديث التعديلات المتوافقة تلقائيًا إلى الإصدارات التي تطابق لعبة Minecraft {version}؟
     'no': يتخطى
     title: تحديث المودات؟
     'yes': تحديث تعديل
@@ -1167,8 +1066,7 @@ modpack:
   skippedReasonEperm: تم رفض الوصول (مقفل بواسطة نظام التشغيل أو عملية أخرى)
   skippedReasonEbusy: الملف قيد الاستخدام بواسطة برنامج آخر
   skippedReasonEnoent: الملف غير موجود أو تالف
-  skippedFilesNotice: تم تجميع بقية ملفاتك بنجاح في حزمة التعديلات. تم تخطي
-    الملفات المذكورة أعلاه بسبب قيود نظام Windows أو نقص أذونات الوصول.
+  skippedFilesNotice: تم تجميع بقية ملفاتك بنجاح في حزمة التعديلات. تم تخطي الملفات المذكورة أعلاه بسبب قيود نظام Windows أو نقص أذونات الوصول.
   openExportFolder: فتح مجلد حزمة التعديلات
   closeDialog: فهمت ذلك
   expandAll: توسيع كافة المجلدات
@@ -1181,15 +1079,11 @@ modpack:
   deselectAllFiles: إلغاء تحديد كافة الملفات
   bindProject: ربط المشروع
   bindProjectHint: حدد مشروع حزمة تعديلات Modrinth تتم إدارته بواسطة الحساب الحالي.
-  bindProjectTypeImmutableHint: يحدد Modrinth نوع المشروع بشكل نهائي عند رفع أول
-    إصدار له، ولا يمكن تغييره بعد ذلك. يمكن ربط مشاريع المسودات التي لا تحتوي
-    على أي إصدار بعد هنا، ولكن لا يمكن تحويل مشروع منشور مسبقًا كتعديل أو حزمة
-    موارد إلى حزمة تعديلات — استخدم "إنشاء مشروع جديد" بدلاً من ذلك.
+  bindProjectTypeImmutableHint: يحدد Modrinth نوع المشروع بشكل نهائي عند رفع أول إصدار له، ولا يمكن تغييره بعد ذلك. يمكن ربط مشاريع المسودات التي لا تحتوي على أي إصدار بعد هنا، ولكن لا يمكن تحويل مشروع منشور مسبقًا كتعديل أو حزمة موارد إلى حزمة تعديلات — استخدم "إنشاء مشروع جديد" بدلاً من ذلك.
   bindProjectNoProjects: لم يتم العثور على أي مشاريع Modrinth تابعة لحسابك.
   unbindProject: إلغاء ربط المشروع
   unbindProjectConfirmTitle: إلغاء ربط مشروع Modrinth؟
-  unbindProjectConfirmMessage: يؤدي هذا فقط إلى إزالة الارتباط المحلي بين هذه
-    النسخة ومشروع Modrinth. لا يتأثر المشروع وإصداراته على Modrinth.
+  unbindProjectConfirmMessage: يؤدي هذا فقط إلى إزالة الارتباط المحلي بين هذه النسخة ومشروع Modrinth. لا يتأثر المشروع وإصداراته على Modrinth.
   editProject: تعديل المشروع
   projectDiscovery: الاستكشاف والتوافق
   projectGallery: المعرض
@@ -1230,8 +1124,7 @@ modpack:
   publishLicense: معرّف الترخيص
   publishLogin: تسجيل الدخول إلى Modrinth
   publishFiles: الملفات المحددة
-  publishLinkageSummary: سيتم ربط {linked} من أصل {total} تعديل/حزمة موارد/شيدر
-    مباشرة برابط تنزيلها على Modrinth بدلاً من رفعها.
+  publishLinkageSummary: سيتم ربط {linked} من أصل {total} تعديل/حزمة موارد/شيدر مباشرة برابط تنزيلها على Modrinth بدلاً من رفعها.
   publishLinkageEmbeddedSummary: يتعذر ربط {count} ملف وسيتم رفعها (مدمجة) مع هذا الإصدار.
   publishLinkageShowFiles: إظهار الملفات التي يجب رفعها
   publishLinkageReason:
@@ -1274,8 +1167,7 @@ modpackUpdateOrCreate:
   pickTarget: "أو حدّث مثيلاً موجوداً مباشرةً باستخدام حزمة التعديلات هذه:"
   selectInstance: "اختر المثيل المراد تحديثه"
   createNew: إنشاء جديد
-  description: يوجد بالفعل مثيل "{name}" لحزمة الوحدات هذه. هل تريد تحديثه أم
-    إنشاء مثيل جديد؟
+  description: يوجد بالفعل مثيل "{name}" لحزمة الوحدات هذه. هل تريد تحديثه أم إنشاء مثيل جديد؟
   title: المثيل موجود بالفعل
   update: تحديث الموجود
 modrinth:
@@ -1405,8 +1297,7 @@ modrinth:
   license: رخصة
   licenses:
     name: التراخيص
-  loginHint: تتطلب العملية إجراء modrinth. سيفتح المشغل نافذة متصفح لتسجيل الدخول
-    إلى modrinth.
+  loginHint: تتطلب العملية إجراء modrinth. سيفتح المشغل نافذة متصفح لتسجيل الدخول إلى modrinth.
   loginTitle: تسجيل الدخول إلى Modrinth
   modLoaders:
     name: محمل وزارة الدفاع
@@ -1441,20 +1332,15 @@ modrinthCard:
 multiplayer:
   joinDiscord: انضم إلى Discord
   openConsumerPortal: افتح بوابة المستهلك
-  refundHint: هل تحتاج إلى استرداد أموالك؟ تفضل بزيارة بوابة Waffo للمستهلك لإدارة
-    طلباتك واشتراكاتك.
-  togetherSupportHint: إذا لم يعمل اللعب الجماعي، انضم إلى Discord وتواصل مع فريق
-    التطوير. سنساعدك في حل المشكلة.
-  autoShareAmbiguous: هناك عدة ألعاب قيد التشغيل. حدد النسخة التي تستضيف عالم
-    الشبكة المحلية لكي يتمكن XMCL من مشاركتها.
+  refundHint: هل تحتاج إلى استرداد أموالك؟ تفضل بزيارة بوابة Waffo للمستهلك لإدارة طلباتك واشتراكاتك.
+  togetherSupportHint: إذا لم يعمل اللعب الجماعي، انضم إلى Discord وتواصل مع فريق التطوير. سنساعدك في حل المشكلة.
+  autoShareAmbiguous: هناك عدة ألعاب قيد التشغيل. حدد النسخة التي تستضيف عالم الشبكة المحلية لكي يتمكن XMCL من مشاركتها.
   editSharingScope: تحرير نطاق المشاركة
   gameAvailable: لعبة شبكة محلية متاحة
   joinGame: الانضمام إلى اللعبة
   noRunningInstanceToShare: شغّل لعبة قبل تحرير نطاق مشاركتها
   updateSharedInstanceConfirm: التحديث والتشغيل
-  updateSharedInstanceDescription: تختلف التعديلات المشتركة عن {instance}. هل تريد
-    تحديث هذه النسخة لتطابق المضيف قبل التشغيل؟ سيتم إنشاء نسخة احتياطية من
-    الملفات المعدلة الحالية.
+  updateSharedInstanceDescription: تختلف التعديلات المشتركة عن {instance}. هل تريد تحديث هذه النسخة لتطابق المضيف قبل التشغيل؟ سيتم إنشاء نسخة احتياطية من الملفات المعدلة الحالية.
   updateSharedInstanceTitle: تحديث النسخة المشتركة؟
   addFunds: إضافة أموال
   availableBalance: الرصيد المتاح
@@ -1466,21 +1352,16 @@ multiplayer:
   buyTogether: شراء Together
   cancelTogether: إلغاء الخطة
   checkout: فتح صفحة الدفع في Waffo
-  connectionTogetherWarning: تعذر على أحد أعضاء الغرفة الاتصال بك منذ فترة. جرّب
-    XMCL Together لتحسين الاتصال للجميع في الغرفة. يحتاج قائد الغرفة فقط إلى
-    Together.
+  connectionTogetherWarning: تعذر على أحد أعضاء الغرفة الاتصال بك منذ فترة. جرّب XMCL Together لتحسين الاتصال للجميع في الغرفة. يحتاج قائد الغرفة فقط إلى Together.
   masterPurchaseHint: يحتاج قائد الغرفة فقط إلى Together Home لتحسين الاتصال للجميع في الغرفة.
-  natTogetherWarning: قد يواجه جهاز التوجيه لديك صعوبة في الاتصال بقائد الغرفة.
-    إذا فشل الاتصال، فجرّب XMCL Together لتحسين الاتصال بينك وبين أصدقائك. يحتاج
-    قائد الغرفة فقط إلى شراء Together للغرفة.
+  natTogetherWarning: قد يواجه جهاز التوجيه لديك صعوبة في الاتصال بقائد الغرفة. إذا فشل الاتصال، فجرّب XMCL Together لتحسين الاتصال بينك وبين أصدقائك. يحتاج قائد الغرفة فقط إلى شراء Together للغرفة.
   togetherName: Minecraft Together
   trialDescription: تجربة واحدة لمدة 7 أيام مع 1 GB من حركة مرور الترحيل.
   trialTitle: تجربة الاتصال
   tryTogether: جرّب Together
   month: شهر
   orderStatus: 'طلب Waffo: {status}'
-  planDescription: 20 GB من حركة مرور الترحيل المُدارة كل شهر، بالإضافة إلى
-    استكشاف أخطاء حزمة التعديلات وإصلاحها بالذكاء الاصطناعي.
+  planDescription: 20 GB من حركة مرور الترحيل المُدارة كل شهر، بالإضافة إلى استكشاف أخطاء حزمة التعديلات وإصلاحها بالذكاء الاصطناعي.
   waffoHint: تُستكمل المدفوعات بأمان على Waffo Pancake. لا تتلقى XMCL رقم بطاقتك مطلقًا.
   subscription:
     active: نشطة
@@ -1491,14 +1372,12 @@ multiplayer:
     available: تجربة مجانية متاحة
     expired: تم استخدام التجربة
     unavailable: التجربة غير متاحة
-  loginRequiredDescription: تستخدم لعبة P2P الجماعية خدمات XMCL عبر الإنترنت. سجّل
-    الدخول إلى حساب XMCL للمتابعة.
+  loginRequiredDescription: تستخدم لعبة P2P الجماعية خدمات XMCL عبر الإنترنت. سجّل الدخول إلى حساب XMCL للمتابعة.
   loginRequiredTitle: تسجيل الدخول للعب الجماعي عبر P2P
   complete: مكتمل
   confirm: يتأكد
   connectionError: خطأ في الاتصال
-  connectionFailedHint: غير قادر على تأسيس الاتصال. تحقق مما إذا كان لدى كلا
-    النظيرين أنواع NAT متوافقة.
+  connectionFailedHint: غير قادر على تأسيس الاتصال. تحقق مما إذا كان لدى كلا النظيرين أنواع NAT متوافقة.
   connections: اتصالات
   copied: منسوخ!
   copy: ينسخ
@@ -1513,8 +1392,7 @@ multiplayer:
   disconnectDescription: هل أنت متأكد من أنك تريد قطع الاتصال بالمستخدم {user}({id})؟
   disconnected: غير متصل
   enterRemoteToken: أدخل الرمز البعيد
-  enterRemoteTokenHint: بمجرد قيام زميلك بإدخال الرمز المميز الخاص بك، ستحتاج إلى
-    إدخال الرمز المميز الخاص به في منطقة النص أدناه. انقر فوق تأكيد للاتصال.
+  enterRemoteTokenHint: بمجرد قيام زميلك بإدخال الرمز المميز الخاص بك، ستحتاج إلى إدخال الرمز المميز الخاص به في منطقة النص أدناه. انقر فوق تأكيد للاتصال.
   exposedPortDescription: المنفذ الذي كشفته لأقرانك الآخرين
   exposedPorts: المنافذ المعاد توجيهها
   gatheringIce: |
@@ -1527,8 +1405,7 @@ multiplayer:
   joinOrCreateGroup: الانضمام / إنشاء المجموعة
   joinOrCreateGroupHint: احصل على معرف المجموعة من أصدقائك أو أنشئ مجموعة
   kernel: نواة P2P
-  kernelDescription: استخدم إما WebRTC الأصلي أو قناة بيانات العقدة. قم بتبديل هذا
-    فقط عندما يتعطل اتصال p2p الخاص بك في وقت ما في نافذة المشغل.
+  kernelDescription: استخدم إما WebRTC الأصلي أو قناة بيانات العقدة. قم بتبديل هذا فقط عندما يتعطل اتصال p2p الخاص بك في وقت ما في نافذة المشغل.
   leaveGroup: مغادرة المجموعة
   localToken: الرمز المحلي
   manualConnect: الاتصال يدويا
@@ -1538,8 +1415,7 @@ multiplayer:
   otherExposedPortDescription: تم إعادة توجيه المنفذ بواسطة {user}
   placeholder: تواصل مع مستخدمين آخرين للعب Minecraft على الشبكة المحلية!
   previous: سابق
-  receiveHint: بعد قيام الطرف الآخر بإدخال الرمز المميز الخاص بك، سيتم إنشاء
-    اتصالك تلقائيًا. الآن يمكنك إغلاق مربع الحوار.
+  receiveHint: بعد قيام الطرف الآخر بإدخال الرمز المميز الخاص بك، سيتم إنشاء اتصالك تلقائيًا. الآن يمكنك إغلاق مربع الحوار.
   receiveRemoteTokenHint: الرجاء إدخال الرمز المميز من نظيرك هنا.
   remoteToken: الرمز البعيد
   routerInfo: معلومات جهاز التوجيه
@@ -1551,8 +1427,7 @@ multiplayer:
   connectedToMaster: متصل بمضيف الغرفة الرئيسي
   directConnection: مباشر
   master: المضيف (Master)
-  masterHostsGameHint: المضيف هو محور الاتصال ويجب أن يستضيف عالم Minecraft LAN.
-    انقل صفة المضيف قبل تغيير الجهاز المستضيف.
+  masterHostsGameHint: المضيف هو محور الاتصال ويجب أن يستضيف عالم Minecraft LAN. انقل صفة المضيف قبل تغيير الجهاز المستضيف.
   member: عضو
   joinCreatesMissingRoomHint: إذا لم تكن هذه الغرفة موجودة، فستقوم بإنشائها وتصبح مضيفها.
   relayConnection: مُرحّل (Relay)
@@ -1650,17 +1525,14 @@ reinstall:
   name: أعد تثبيت {version}
 resourceError:
   title: لا يمكن قراءة {file}
-  body: تعذر تحليل "{path}" ({code}). قد يكون الملف تالفًا أو مقفلاً أو غير مكتمل.
-    حاول إعادة تنزيله أو إزالته.
+  body: تعذر تحليل "{path}" ({code}). قد يكون الملف تالفًا أو مقفلاً أو غير مكتمل. حاول إعادة تنزيله أو إزالته.
 resourcepack:
   linkShared: مشاركة حزم الموارد بين النسخ
-  linkSharedHint: اربط مجلد resourcepacks لهذه النسخة بالمجلد المشترك العام حتى
-    تستخدم جميع النسخ نفس حزم الموارد. يتم دمج الحزم الموجودة في المجلد المشترك.
+  linkSharedHint: اربط مجلد resourcepacks لهذه النسخة بالمجلد المشترك العام حتى تستخدم جميع النسخ نفس حزم الموارد. يتم دمج الحزم الموجودة في المجلد المشترك.
   compatible: التنسيق المتوافق {format} مع {version}
   defaultDescription: الشكل والمظهر الافتراضي لـ Minecraft
   delete:
-    content: سيؤدي هذا إلى إزالة ملف حزمة الموارد من القرص، ولا يمكننا التراجع عنه.
-      هل أنت متأكد أنك تريد أن تفعل هذا؟
+    content: سيؤدي هذا إلى إزالة ملف حزمة الموارد من القرص، ولا يمكننا التراجع عنه. هل أنت متأكد أنك تريد أن تفعل هذا؟
     title: احذف حزمة الموارد
   dropHint: قم بإسقاط المجلد/الملف المضغوط الخاص بـ Resource Pack هنا للاستيراد.
   enable: '{count} تم تمكين حزم الموارد'
@@ -1697,15 +1569,13 @@ save:
     exitFullscreen: الخروج من ملء الشاشة
     locked: مقفل
   linkShared: مشاركة عوالم الحفظ بين النسخ
-  linkSharedHint: اربط مجلد saves لهذه النسخة بالمجلد المشترك العام حتى تشارك جميع
-    النسخ نفس العوالم. يتم دمج ملفات الحفظ الموجودة في المجلد المشترك.
+  linkSharedHint: اربط مجلد saves لهذه النسخة بالمجلد المشترك العام حتى تشارك جميع النسخ نفس العوالم. يتم دمج ملفات الحفظ الموجودة في المجلد المشترك.
   allowCheats: السماح بالغش
   copy:
     name: نسخ حفظ
   createNew: خلق عالم جديد
   createdWorlds: لديك {count} عوالم
-  deleteHint: لا يمكن التراجع عن هذه العملية. سوف تفقد البيانات المحفوظة إلى
-    الأبد. هل أنت متأكد أنك تريد حذف هذا الحفظ؟
+  deleteHint: لا يمكن التراجع عن هذه العملية. سوف تفقد البيانات المحفوظة إلى الأبد. هل أنت متأكد أنك تريد حذف هذا الحفظ؟
   deleteTitle: احذف الحفظ
   difficulty: صعوبة
   dropHint: اسحب حفظ الرمز البريدي هنا للاستيراد
@@ -1760,14 +1630,11 @@ save:
   clearSelection: مسح التحديد
   copyChunks: نسخ القطع
   pasteChunks: لصق {count} قطعة
-  pasteChunksPlaceHint: حرك الفأرة لتحديد موضع {count} قطعة، ثم انقر للصق. سيتم
-    استبدال القطع الموجودة في الهدف. اضغط Esc للإلغاء.
+  pasteChunksPlaceHint: حرك الفأرة لتحديد موضع {count} قطعة، ثم انقر للصق. سيتم استبدال القطع الموجودة في الهدف. اضغط Esc للإلغاء.
   pasteChunksCancel: إلغاء
   deleteChunks: حذف القطع
   deleteChunksTitle: حذف القطع المحددة
-  deleteChunksHint: هل تريد حذف {count} قطعة محددة؟ لا يمكن التراجع عن هذا
-    الإجراء. ستتم إعادة توليد القطع في المرة القادمة التي يتم فيها تحميل المنطقة
-    داخل اللعبة.
+  deleteChunksHint: هل تريد حذف {count} قطعة محددة؟ لا يمكن التراجع عن هذا الإجراء. ستتم إعادة توليد القطع في المرة القادمة التي يتم فيها تحميل المنطقة داخل اللعبة.
   mapLoading: جارٍ تحميل الخريطة…
   noRegions: لا يحتوي هذا العالم على مناطق تم توليدها لمعاينتها.
   dimOverworld: العالم العادي (Overworld)
@@ -1802,8 +1669,7 @@ screenshots:
   exportSelectedTitle: تحديد مجلد التصدير
   exportSelectedSuccess: تم تصدير {count} لقطة شاشة بنجاح
   deleteConfirmTitle: حذف لقطات الشاشة؟
-  deleteConfirmMessage: هل أنت متأكد من رغبتك في حذف {count} لقطة شاشة؟ لا يمكن
-    التراجع عن هذا الإجراء.
+  deleteConfirmMessage: هل أنت متأكد من رغبتك في حذف {count} لقطة شاشة؟ لا يمكن التراجع عن هذا الإجراء.
   deleteSuccess: تم حذف لقطات الشاشة بنجاح
   selectedCount: 'المحدد: {count}'
   selectAll: تحديد الكل
@@ -1910,13 +1776,10 @@ server:
   entryCount: '{count} خادم'
   expectedVersions: الإصدارات المدعومة
   export: خادم التصدير
-  exportNoFilesHint: لم يتم العثور على ملفات الخادم. يمكنك تشغيل الخادم على
-    المستوى المحلي مرة واحدة لإنشاء بعض الملفات.
-  exportStandaloneHint: "لا توجد ملفات خادم مخصصة بعد — سيقوم التصدير بتضمين
-    {count} ملفًا متوافقًا مع الخادم من هذه النسخة."
+  exportNoFilesHint: لم يتم العثور على ملفات الخادم. يمكنك تشغيل الخادم على المستوى المحلي مرة واحدة لإنشاء بعض الملفات.
+  exportStandaloneHint: "لا توجد ملفات خادم مخصصة بعد — سيقوم التصدير بتضمين {count} ملفًا متوافقًا مع الخادم من هذه النسخة."
   exportOption: خيارات تصدير الخادم
-  exportSSHAuthenticationFailed: فشلت كافة طرق المصادقة. يرجى التحقق من اسم
-    المستخدم/كلمة المرور أو المفتاح الخاص.
+  exportSSHAuthenticationFailed: فشلت كافة طرق المصادقة. يرجى التحقق من اسم المستخدم/كلمة المرور أو المفتاح الخاص.
   exportSSHOptions: خيارات SSH
   exportSSHPrivateKeyPath: مسار مفتاح SSH الخاص
   exportSSHRemotePath: مسار الخادم البعيد
@@ -1991,8 +1854,7 @@ server:
   remoteRememberCredentials: تذكر بيانات الاعتماد (سلسلة مفاتيح النظام)
   remoteReconcileReady: الهدف يطابق هذا المثيل ووحدة التحكم متصلة.
   remoteRestartService: إعادة تشغيل الخدمة
-  remoteSavedCredentialsHint: استخدام بيانات الاعتماد المحفوظة — اتركها فارغة
-    للاحتفاظ بها أو اكتب للاستبدال.
+  remoteSavedCredentialsHint: استخدام بيانات الاعتماد المحفوظة — اتركها فارغة للاحتفاظ بها أو اكتب للاستبدال.
   remoteService: خدمة systemd
   remoteServiceActive: يعمل
   remoteServerInstalled: تم تثبيت ملفات الخادم
@@ -2010,8 +1872,7 @@ server:
   remoteStopWatchLog: إيقاف المراقبة
   remoteTestConnection: اختبار الاتصال
   remoteTestConnectionSuccess: تم الاتصال بنجاح.
-  remoteUninstallConfirmMessage: يؤدي هذا إلى تعطيل وإزالة وحدة systemd على المضيف
-    البعيد. ملفات الخادم لن تتأثر.
+  remoteUninstallConfirmMessage: يؤدي هذا إلى تعطيل وإزالة وحدة systemd على المضيف البعيد. ملفات الخادم لن تتأثر.
   remoteUninstallService: إلغاء تثبيت الخدمة
   remoteRunInstall: تثبيت أو إصلاح
   remoteWatchLog: مراقبة السجل المباشر
@@ -2054,8 +1915,7 @@ server:
   versionHint: نسخة ماينكرافت إلى Ping
   worldPreserve: الحفاظ على عالم الخادم البعيد
   targetTogether: "XMCL Together"
-  targetTogetherHint: "خادم سحابي مُدار عبر XMCL Together — انشر حزمة مودات هذه
-    النسخة وادفع فقط أثناء التشغيل."
+  targetTogetherHint: "خادم سحابي مُدار عبر XMCL Together — انشر حزمة مودات هذه النسخة وادفع فقط أثناء التشغيل."
 serverStatus:
   nohost: لا يمكن العثور على المضيف!
   ping: بينغ...
@@ -2067,56 +1927,39 @@ agent:
   bubbleQuickReplySend: "إرسال الرد"
   bubbleReply: "فتح المحادثة"
   createSkinTitle: "تصميم مظهر بالذكاء الاصطناعي"
-  createSkinDesc: "صِف النمط الذي تريده أو عدّل مظهرك الحالي — يدعم Classic (4px)
-    وSlim (3px) مع الطبقات ثلاثية الأبعاد."
+  createSkinDesc: "صِف النمط الذي تريده أو عدّل مظهرك الحالي — يدعم Classic (4px) وSlim (3px) مع الطبقات ثلاثية الأبعاد."
   createSkinCta: "تصميم بالذكاء الاصطناعي"
-  createSkinPrompt: "ساعدني في تصميم مظهر Minecraft مخصص. اسألني عن النمط ونوع
-    الأذرع (Classic أو Slim) والألوان وتفاصيل الملابس."
+  createSkinPrompt: "ساعدني في تصميم مظهر Minecraft مخصص. اسألني عن النمط ونوع الأذرع (Classic أو Slim) والألوان وتفاصيل الملابس."
   createSkinChipNew: "مظهر جديد"
   createSkinChipRemix: "تعديل مظهري"
-  createSkinRemixPrompt: "حمّل مظهر Minecraft الحالي الخاص بي لنعدّله معاً بإضافة
-    ملابس أو إكسسوارات في طبقة منفصلة."
+  createSkinRemixPrompt: "حمّل مظهر Minecraft الحالي الخاص بي لنعدّله معاً بإضافة ملابس أو إكسسوارات في طبقة منفصلة."
   createBlueprintTitle: "بناء مخطط بالذكاء الاصطناعي"
-  createBlueprintDesc: "صِف منزلاً أو برجاً أو مشهداً وسيولّد الذكاء الاصطناعي
-    مخططاً ثلاثي الأبعاد للمعاينة والتصدير."
+  createBlueprintDesc: "صِف منزلاً أو برجاً أو مشهداً وسيولّد الذكاء الاصطناعي مخططاً ثلاثي الأبعاد للمعاينة والتصدير."
   createBlueprintCta: "إنشاء بالذكاء الاصطناعي"
-  createBlueprintPrompt: "ساعدني في بناء مخطط Minecraft ثلاثي الأبعاد. اسألني عن
-    نوع المبنى والنمط والحجم المطلوب."
+  createBlueprintPrompt: "ساعدني في بناء مخطط Minecraft ثلاثي الأبعاد. اسألني عن نوع المبنى والنمط والحجم المطلوب."
   createBlueprintChipHouse: "كوخ دافئ"
-  createBlueprintHousePrompt: "ابنِ مخططاً لكوخ قروسطي دافئ من الخشب والحجر بسقف
-    مائل وشرفة فوانيس وأثاث داخلي."
+  createBlueprintHousePrompt: "ابنِ مخططاً لكوخ قروسطي دافئ من الخشب والحجر بسقف مائل وشرفة فوانيس وأثاث داخلي."
   createBlueprintChipTower: "برج مراقبة"
-  createBlueprintTowerPrompt: "ابنِ مخططاً لبرج مراقبة حجري من العصور الوسطى بدرج
-    حلزوني وشرفات وفوانيس مضيئة."
+  createBlueprintTowerPrompt: "ابنِ مخططاً لبرج مراقبة حجري من العصور الوسطى بدرج حلزوني وشرفات وفوانيس مضيئة."
   createResourcePackTitle: "إنشاء نماذج ومواد بالذكاء الاصطناعي"
-  createResourcePackDesc: "صمّم كتلاً وعناصر ثلاثية الأبعاد أو أعد رسم القوام
-    وصدّرها مباشرة كحزمة موارد مفعّلة."
+  createResourcePackDesc: "صمّم كتلاً وعناصر ثلاثية الأبعاد أو أعد رسم القوام وصدّرها مباشرة كحزمة موارد مفعّلة."
   createResourcePackCta: "إنشاء بالذكاء الاصطناعي"
-  createResourcePackPrompt: "ساعدني في إنشاء حزمة موارد Minecraft بنماذج ثلاثية
-    الأبعاد أو قوام بكسل. اسألني ما الذي أريد تصميمه."
+  createResourcePackPrompt: "ساعدني في إنشاء حزمة موارد Minecraft بنماذج ثلاثية الأبعاد أو قوام بكسل. اسألني ما الذي أريد تصميمه."
   createResourcePackChipModel: "عنصر ثلاثي الأبعاد"
-  createResourcePackModelPrompt: "ساعدني في تصميم نموذج ثلاثي الأبعاد مخصص لعنصر
-    أو كتلة Minecraft وتصديره كحزمة موارد."
+  createResourcePackModelPrompt: "ساعدني في تصميم نموذج ثلاثي الأبعاد مخصص لعنصر أو كتلة Minecraft وتصديره كحزمة موارد."
   createResourcePackChipRetexture: "إعادة رسم الأصل"
-  createResourcePackRetexturePrompt: "ساعدني في فحص وإعادة رسم قوام كتلة أو عنصر
-    Minecraft أصلي في حزمة موارد جديدة."
+  createResourcePackRetexturePrompt: "ساعدني في فحص وإعادة رسم قوام كتلة أو عنصر Minecraft أصلي في حزمة موارد جديدة."
   createDatapackTitle: "إنشاء حزم بيانات ومنشآت بالذكاء الاصطناعي"
-  createDatapackDesc: "ولّد عناصر مخصصة وكتلاً تفاعلية أو منشآت تتولد طبيعياً في
-    العالم وفعّلها في حفظك."
+  createDatapackDesc: "ولّد عناصر مخصصة وكتلاً تفاعلية أو منشآت تتولد طبيعياً في العالم وفعّلها في حفظك."
   createDatapackCta: "إنشاء بالذكاء الاصطناعي"
-  createDatapackPrompt: "ساعدني في إنشاء حزمة بيانات أو منشأة لعالمي في Minecraft.
-    اسألني عن الميزة أو المنشأة التي أريدها."
+  createDatapackPrompt: "ساعدني في إنشاء حزمة بيانات أو منشأة لعالمي في Minecraft. اسألني عن الميزة أو المنشأة التي أريدها."
   createDatapackChipItem: "عنصر ووصفة"
-  createDatapackItemPrompt: "ساعدني في إنشاء حزمة بيانات تحتوي على عنصر بنموذج
-    ثلاثي الأبعاد ووصفة تصنيع لعالمي."
+  createDatapackItemPrompt: "ساعدني في إنشاء حزمة بيانات تحتوي على عنصر بنموذج ثلاثي الأبعاد ووصفة تصنيع لعالمي."
   createDatapackChipStructure: "منشأة طبيعية"
   createDatapackStructurePrompt: "ساعدني في بناء مخطط لمنشأة وتغليفه كحزمة بيانات تتولد طبيعياً في عالمي."
-  accessRequiredHint: اشترك في XMCL لاستخدام العميل المدمج، أو قم بتهيئة موفر
-    الذكاء الاصطناعي الخاص بك في الإعدادات.
+  accessRequiredHint: اشترك في XMCL لاستخدام العميل المدمج، أو قم بتهيئة موفر الذكاء الاصطناعي الخاص بك في الإعدادات.
   subscribeXmcl: الاشتراك في XMCL
-  notConfiguredHint: اضبط مفتاح API والنموذج ونقطة نهاية متوافقة مع OpenAI في
-    الإعدادات → عام → عميل الذكاء الاصطناعي. على سبيل المثال، استخدم OpenAI أو
-    بوابة متوافقة مع Claude.
+  notConfiguredHint: اضبط مفتاح API والنموذج ونقطة نهاية متوافقة مع OpenAI في الإعدادات → عام → عميل الذكاء الاصطناعي. على سبيل المثال، استخدم OpenAI أو بوابة متوافقة مع Claude.
   abort: إيقاف التوليد
   confirmAccept: متابعة
   confirmAllowAll: السماح للكل
@@ -2160,8 +2003,7 @@ agent:
   preview3dFirstPerson: "شخص أول"
   callingTool: استدعاء {name}…
   disabledPlaceholder: الوكيل معطّل
-  emptyHint: اطلب من الوكيل فحص نسختك، أو تبديل تعديلاتك، أو قراءة السجلات، أو
-    تشخيص سبب الانهيار.
+  emptyHint: اطلب من الوكيل فحص نسختك، أو تبديل تعديلاتك، أو قراءة السجلات، أو تشخيص سبب الانهيار.
   inputPlaceholder: اسأل الوكيل… (اضغط Enter للإرسال، Shift+Enter لسطر جديد)
   notConfiguredTitle: الوكيل غير متوفر
   openSettings: فتح الإعدادات
@@ -2176,24 +2018,19 @@ agent:
   thinking: جارٍ التفكير…
   title: وكيل XMCL
   toggleHint: للتبديل
-  aiBalanceInsufficient: "رصيد XMCL Together غير كافٍ لاستكشاف الأخطاء الإضافي
-    بالذكاء الاصطناعي. يرجى شحن الرصيد من اللعب الجماعي ← الفوترة."
+  aiBalanceInsufficient: "رصيد XMCL Together غير كافٍ لاستكشاف الأخطاء الإضافي بالذكاء الاصطناعي. يرجى شحن الرصيد من اللعب الجماعي ← الفوترة."
 setting:
-  aboutLauncherNotice: ليس منتجًا رسميًا من MINECRAFT. غير معتمد من MOJANG أو
-    MICROSOFT ولا يرتبط بهما.
-  aiAgentApiKeyDescription: قم بتكوين موفر متوافق مع OpenAI، مثل OpenAI أو بوابة
-    لـ Claude. يتم تخزين المفتاح محليًا على هذا الجهاز.
+  aboutLauncherNotice: ليس منتجًا رسميًا من MINECRAFT. غير معتمد من MOJANG أو MICROSOFT ولا يرتبط بهما.
+  aiAgentApiKeyDescription: قم بتكوين موفر متوافق مع OpenAI، مثل OpenAI أو بوابة لـ Claude. يتم تخزين المفتاح محليًا على هذا الجهاز.
   aiAgentApiKeyPlaceholder: مفتاح API لموفر OpenAI أو Claude
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 أو claude-sonnet-4-5
   about: عن
   aboutBmclDescription: يوفر BMCL API تنزيلات مريحة للمستخدمين في البر الرئيسي الصيني
   aboutContributors: 🧑‍💻 المساهمون 🧑‍💻
-  aboutDenoDescription: تستفيد XMCL من منصة Deno Deploy الخالية من المتاعب
-    لتطبيقات JavaScript بدون خادم
+  aboutDenoDescription: تستفيد XMCL من منصة Deno Deploy الخالية من المتاعب لتطبيقات JavaScript بدون خادم
   aboutLicense: رخصة معهد ماساتشوستس للتكنولوجيا
-  aboutLicenseInfo: توقيع رمز مجاني على Windows مقدم من SignPath.io، وشهادة من
-    SignPath Foundation
+  aboutLicenseInfo: توقيع رمز مجاني على Windows مقدم من SignPath.io، وشهادة من SignPath Foundation
   aboutSponsors: 😇 الرعاة 😇
   advancedJavaOptions: خيارات جافا المتقدمة
   advancedSettings: الإعدادات المتقدمة
@@ -2203,8 +2040,7 @@ setting:
     official: الرسمية (موجانج)
   appearance: مظهر
   appearanceDescription: تخصيص مظهر المشغل
-  appxUpdateHint: سيقوم المشغل بتنزيل برنامج التثبيت وتنفيذه. إذا فشل تثبيت
-    النوافذ المنبثقة، فيرجى تشغيله يدويًا.
+  appxUpdateHint: سيقوم المشغل بتنزيل برنامج التثبيت وتنفيذه. إذا فشل تثبيت النوافذ المنبثقة، فيرجى تشغيله يدويًا.
   authenticationSettings: المصادقة
   backdropBlur: طمس الخلفية
   backgroundColorAbove: إظهار لون الخلفية كتراكب
@@ -2251,8 +2087,7 @@ setting:
     themeName: اسم الموضوع
     themeNameHint: الاسم المستخدم لتخزين هذا الموضوع
     loadConfirmTitle: هل تريد استبدال المظهر الحالي؟
-    loadConfirmMessage: سيؤدي تحميل السمة المخزنة إلى استبدال السمة الحالية. يرجى
-      عمل نسخة احتياطية إذا لزم الأمر.
+    loadConfirmMessage: سيؤدي تحميل السمة المخزنة إلى استبدال السمة الحالية. يرجى عمل نسخة احتياطية إذا لزم الأمر.
     loadTheme: تحميل الموضوع
   changeRootLocation: تغيير
   checkUpdate: التحقق من التحديث
@@ -2275,15 +2110,12 @@ setting:
   developerMode: وضع المطور
   developerModeDescription: وضع المطور مخصص لاختبار التعديلات الخاصة بك
   apiEnvironment: بيئة واجهة برمجة التطبيقات (API)
-  apiEnvironmentDescription: اختر بيئة خوادم XMCL التي سيتصل بها المشغل. تستخدم
-    بيئة Staging خوادم اختبار معزولة وجلسات حساب منفصلة، ويتطلب التطبيق إعادة
-    التشغيل.
+  apiEnvironmentDescription: اختر بيئة خوادم XMCL التي سيتصل بها المشغل. تستخدم بيئة Staging خوادم اختبار معزولة وجلسات حساب منفصلة، ويتطلب التطبيق إعادة التشغيل.
   apiEnvironmentOverriddenDescription: يتم التحكم بها عبر متغير البيئة XMCL_API_ENV لهذه الجلسة.
   apiEnvironmentProduction: الإنتاج (xmcl.app)
   apiEnvironmentStaging: 'التجربة (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: متصل بواجهات XMCL Staging
-    (api/ai/signaling-staging.xmcl.app). انقر لفتح الإعدادات.
+  apiEnvironmentStagingTooltip: متصل بواجهات XMCL Staging (api/ai/signaling-staging.xmcl.app). انقر لفتح الإعدادات.
   apiEnvironmentRestartHint: أعد تشغيل XMCL لتطبيق بيئة الـ API الجديدة.
   apiEnvironmentRestartNow: إعادة التشغيل الآن
   disableTelemetry: تعطيل القياس عن بعد
@@ -2293,16 +2125,14 @@ setting:
   enableDiscord: تمكين وجود الخلاف
   enableDiscordDescription: سيؤدي هذا إلى تحديث حالة Discord إلى المشغل
   enableSandbox: تفعيل وضع الحماية للعمليات (Sandbox)
-  enableSandboxDescription: عزل عمليات Minecraft باستخدام وضع الحماية في نظام
-    التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
+  enableSandboxDescription: عزل عمليات Minecraft باستخدام وضع الحماية في نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
   enterUrl: أدخل عنوان URL
   exportSettings: إعدادات التصدير
   exportSettingsHint: احفظ إعداداتك الحالية في ملف
   general: عام
   githubRelease: إصدار جيثب
   globalJava: Java المفضلة
-  globalJavaHint: في الوضع التلقائي تتم تجربة Java هذه أولاً ولا يتم الرجوع إلى
-    الاكتشاف التلقائي إلا عندما لا تكون متوافقة مع إصدار اللعبة.
+  globalJavaHint: في الوضع التلقائي تتم تجربة Java هذه أولاً ولا يتم الرجوع إلى الاكتشاف التلقائي إلا عندما لا تكون متوافقة مع إصدار اللعبة.
   globalSetting: إعداد المثيل العالمي
   globalSettingHint: سيستخدم المثيل هذه الإعدادات بشكل افتراضي.
   importSettings: إعدادات الاستيراد
@@ -2310,8 +2140,7 @@ setting:
   installJava: تثبيت جافا
   instanceTheme:
     activeDescription: يستخدم هذا المثيل سمة مخصصة. يمكنك حذفه لاستخدام السمة العالمية.
-    description: تمكين سمة مخصصة لهذه الحالة. سيؤدي هذا إلى إنشاء نسخة من السمة
-      العالمية الحالية.
+    description: تمكين سمة مخصصة لهذه الحالة. سيؤدي هذا إلى إنشاء نسخة من السمة العالمية الحالية.
     name: موضوع المثيل
   java: إعدادات جافا
   javaInstaller:
@@ -2330,11 +2159,9 @@ setting:
   layoutDescription: اختر نمط الواجهة المفضل لديك
   layoutTitle: تخطيط الواجهة
   expandNewInstances: 'فتح المثيلات الجديدة بالعرض الموسّع'
-  expandNewInstancesDescription: 'تُفتح المثيلات الجديدة بلوحة المعلومات الموسّعة.
-    لا تتغير تخطيطات المثيلات الموجودة.'
+  expandNewInstancesDescription: 'تُفتح المثيلات الجديدة بلوحة المعلومات الموسّعة. لا تتغير تخطيطات المثيلات الموجودة.'
   modrinthLayout: 'عرض المثيل بنمط Modrinth'
-  modrinthLayoutDescription: 'اعرض المثيلات بترويسة وشريط تبويبات بنمط تطبيق
-    Modrinth بدلاً من تخطيط لوحة المعلومات الافتراضي.'
+  modrinthLayoutDescription: 'اعرض المثيلات بترويسة وشريط تبويبات بنمط تطبيق Modrinth بدلاً من تخطيط لوحة المعلومات الافتراضي.'
   modrinthLayoutOverview: 'نظرة عامة'
   linuxEnableDedicatedGPUOptimization: تخصيص معالج رسومي خاص
   linuxEnableDedicatedGPUOptimizationDescription: يقوم هذا الخيار بتعيين وحدة معالجة رسومات مخصصة لعملية Minecraft.
@@ -2343,8 +2170,7 @@ setting:
   livePreview: المعاينة المباشرة
   location: موقع التخزين
   linkedDirectoriesPrimary: أساسي
-  linkedDirectoriesDescription: قم بإدارة مجلد اللعبة الأساسي وربط مجلدات ماين
-    كرافت إضافية لتحميل مثيلاتها وموداتها وملفات الحفظ الخاصة بها مباشرة دون نسخ
+  linkedDirectoriesDescription: قم بإدارة مجلد اللعبة الأساسي وربط مجلدات ماين كرافت إضافية لتحميل مثيلاتها وموداتها وملفات الحفظ الخاصة بها مباشرة دون نسخ
   linkedDirectoriesAdd: إضافة مجلد
   linkedDirectoriesScanAll: إعادة فحص الكل
   linkedDirectoriesScan: إعادة فحص المجلد
@@ -2357,15 +2183,13 @@ setting:
   linkedDirectoriesManagedError: تم تعيين هذا المجلد بالفعل كمجلد اللعبة الأساسي الخاص بك
   linkedDirectoriesAddError: فشل ربط المجلد المحدد
   linkedDirectoriesConflictTitle: تم العثور على مثيلات مكررة
-  linkedDirectoriesConflictDescription: تم العثور على نفس المثيل في مجلدات متعددة.
-    اختر نسخة المجلد التي تريد عرضها (لن يتم حذف الملفات من القرص).
+  linkedDirectoriesConflictDescription: تم العثور على نفس المثيل في مجلدات متعددة. اختر نسخة المجلد التي تريد عرضها (لن يتم حذف الملفات من القرص).
   linkedDirectoriesConflictKeepBoth: إظهار كلا المثيلين
   linkedDirectoriesConflictApply: تطبيق الاختيار
   manualUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى تنزيل المشغل مرة أخرى من الموقع الرسمي!
   maunalUpdateHint: لا يمكن تحديث الإصدار تلقائيًا. يرجى إعادة تنزيل المشغل من الموقع!
   maxSockets: لكل مضيف
-  maxSocketsDescription: حدد الحد الأقصى لعدد المقابس المسموح بها لكل مضيف أو
-    لجميع الأجهزة المضيفة بشكل إجمالي. 0 يعني لا يوجد حد.
+  maxSocketsDescription: حدد الحد الأقصى لعدد المقابس المسموح بها لكل مضيف أو لجميع الأجهزة المضيفة بشكل إجمالي. 0 يعني لا يوجد حد.
   maxSocketsTitle: ماكس مآخذ HTTP
   memoryAssignment: مهمة الذاكرة
   migrateFromOther: استيراد من قاذفة أخرى
@@ -2388,17 +2212,14 @@ setting:
     all: الجميع
     legacy: الإصدار القديم فقط
   resetAllSettings: إعادة ضبط كافة الإعدادات
-  resetAllSettingsConfirmMessage: سيؤدي هذا إلى حذف جميع الإعدادات والحسابات
-    والمثيلات والمجموعات والبيانات المخزنة مؤقتًا بشكل دائم. لا يمكن التراجع عن
-    هذا الإجراء. هل أنت متأكد؟
+  resetAllSettingsConfirmMessage: سيؤدي هذا إلى حذف جميع الإعدادات والحسابات والمثيلات والمجموعات والبيانات المخزنة مؤقتًا بشكل دائم. لا يمكن التراجع عن هذا الإجراء. هل أنت متأكد؟
   resetAllSettingsConfirmTitle: إعادة ضبط كافة الإعدادات؟
   resetAllSettingsHint: إعادة ضبط المشغل على إعدادات المصنع الافتراضية (يحذف كل شيء)
   resetAllSettingsSuccess: تمت إعادة ضبط كافة الإعدادات. سيتم إعادة تشغيل المشغل.
   resetSettingsError: 'خطأ في إعادة ضبط الإعدادات: {error}'
   resetToDefault: إعادة التعيين إلى الافتراضي
   resetTheme: إعادة تعيين السمة
-  resetThemeConfirm: هل تريد إعادة ألوان السمة وإعدادات التمويه إلى قيمها
-    الافتراضية؟ لن تتغير إعدادات السمة الأخرى.
+  resetThemeConfirm: هل تريد إعادة ألوان السمة وإعدادات التمويه إلى قيمها الافتراضية؟ لن تتغير إعدادات السمة الأخرى.
   select: يختار
   settingsExported: تم تصدير الإعدادات بنجاح
   settingsImportError: فشل استيراد الإعدادات. يرجى التحقق من تنسيق الملف.
@@ -2444,8 +2265,7 @@ setting:
   sidebarNotchHideDelay: تأخير الإخفاء التلقائي
   sidebarNotchMaxInstances: المثيلات المرئية
   sidebarAlwaysVisible: مرئي دائمًا
-  sidebarDragHint: اسحب العناصر هنا أو مباشرة على الشريط الجانبي لإعادة ترتيبها أو
-    نقلها بين الأقسام. تبقى الإعدادات مرئية دائمًا.
+  sidebarDragHint: اسحب العناصر هنا أو مباشرة على الشريط الجانبي لإعادة ترتيبها أو نقلها بين الأقسام. تبقى الإعدادات مرئية دائمًا.
   sidebarDragNotchHint: اسحب للتحريك بحرية أو أفلت بالقرب من الحافة للإرساء
   sidebarSectionTop: القسم العلوي
   sidebarSectionBottom: القسم السفلي
@@ -2506,14 +2326,12 @@ setting:
   themeShareDescription: يمكنك مشاركة الموضوع مع صديقك.
   update: تحديث
   useBmclAPI: استخدم واجهة برمجة تطبيقات BMCL
-  useBmclAPIDescription: استخدم BMCLAPI لتنزيل لعبة Minecraft عندما تكون في البر
-    الرئيسي للصين. (لن يؤثر هذا عليك إذا لم تكن في البر الرئيسي الصيني)
+  useBmclAPIDescription: استخدم BMCLAPI لتنزيل لعبة Minecraft عندما تكون في البر الرئيسي للصين. (لن يؤثر هذا عليك إذا لم تكن في البر الرئيسي الصيني)
   useProxy: وكيل HTTP
   useProxyDescription: عنوان الخادم الوكيل لطلب http
   viewBackgroundMusic: عرض الموسيقى
   multiplayerTransport: بروتوكول نقل Together
-  multiplayerTransportDescription: اختر تطبيق WebRTC المستخدم بواسطة Together.
-    سيؤدي تغيير بروتوكول النقل إلى قطع اتصال الأجهزة المتصلة.
+  multiplayerTransportDescription: اختر تطبيق WebRTC المستخدم بواسطة Together. سيؤدي تغيير بروتوكول النقل إلى قطع اتصال الأجهزة المتصلة.
   aiAgentApiKeyClear: مسح المفتاح
   aiAgentApiKeyEmpty: الصق مفتاح API الخاص بك
   aiAgentApiKeyNotNeeded: غير مطلوب
@@ -2523,8 +2341,7 @@ setting:
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
   agentControl: التحكم بالوكيل
-  agentControlDescription: خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ
-    رموز الحساب. يستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها.
+  agentControlDescription: خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ رموز الحساب. يستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها.
   agentControlEnabled: تفعيل التحكم بالوكيل
   agentControlEnabledDescription: يستمع على 127.0.0.1 أثناء تشغيل المشغّل. إيقافه يوقف الخادم.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED يتجاوز هذا المفتاح.
@@ -2550,44 +2367,33 @@ setting:
     globalToggle: تبديل CSS المخصص
     openInDialog: فتح في نافذة الوكيل
     title: CSS مخصص
-    warning: يتيح لك CSS المخصص تعديل أي جزء من المشغّل. احذر عند لصق كود CSS من
-      مصادر غير موثوقة، حيث يمكنه تغيير تخطيط الواجهة.
+    warning: يتيح لك CSS المخصص تعديل أي جزء من المشغّل. احذر عند لصق كود CSS من مصادر غير موثوقة، حيث يمكنه تغيير تخطيط الواجهة.
   appImageUpdateMode: إدارة تحديثات AppImage
   appImageExternalMode: مدير خارجي / استبدال يدوي (افتراضي)
   appImageSelfMode: مُدار ذاتيًا بواسطة XMCL (أنا أمتلك هذا الـ AppImage)
   appImageAutoDownload: تنزيل التحديثات تلقائيًا
   appImageAutoInstall: تثبيت التحديثات المنزلة عند الإغلاق
-  appImageExternalUpdateHint: إذا تم التثبيت عبر مدير تطبيقات، فحدّث التطبيق من
-    خلاله وأبقِ الوضع الخارجي مفعّلًا. وإلا فاستبدل ملف AppImage بنفسك في مساره
-    الحالي. في الوضع الخارجي، لا ينزّل XMCL التحديثات أو يثبّتها، ولا يغيّر
-    سجلات مدير التطبيقات أو اختصارات سطح المكتب.
-  appImageSelfUpdateHint: اختر الإدارة الذاتية فقط لملف AppImage تديره بنفسك، لا
-    ملف يديره مدير التطبيقات. تتطلب التحديثات المضمنة مسارًا مطلقًا لملف
-    AppImage دون رقم إصدار في اسم الملف (مثل xmcl.AppImage). إذا احتوى الاسم على
-    إصدار مثل 0.73.0، فأغلق XMCL وأعد تسمية الملف بنفسك، وحدّث اختصار سطح المكتب
-    الخاص بك ليشير إلى ذلك المسار الثابت، ثم شغّل التطبيق مجددًا. حتى ذلك الحين
-    تظل التحديثات يدوية. لن يعيد XMCL تسمية الملفات نيابةً عنك. بعد تغيير الوضع،
-    تحقّق من التحديثات مجددًا.
-  themeExportZip: Export .zip
+  appImageExternalUpdateHint: إذا تم التثبيت عبر مدير تطبيقات، فحدّث التطبيق من خلاله وأبقِ الوضع الخارجي مفعّلًا. وإلا فاستبدل ملف AppImage بنفسك في مساره الحالي. في الوضع الخارجي، لا ينزّل XMCL التحديثات أو يثبّتها، ولا يغيّر سجلات مدير التطبيقات أو اختصارات سطح المكتب.
+  appImageSelfUpdateHint: اختر الإدارة الذاتية فقط لملف AppImage تديره بنفسك، لا ملف يديره مدير التطبيقات. تتطلب التحديثات المضمنة مسارًا مطلقًا لملف AppImage دون رقم إصدار في اسم الملف (مثل xmcl.AppImage). إذا احتوى الاسم على إصدار مثل 0.73.0، فأغلق XMCL وأعد تسمية الملف بنفسك، وحدّث اختصار سطح المكتب الخاص بك ليشير إلى ذلك المسار الثابت، ثم شغّل التطبيق مجددًا. حتى ذلك الحين تظل التحديثات يدوية. لن يعيد XMCL تسمية الملفات نيابةً عنك. بعد تغيير الوضع، تحقّق من التحديثات مجددًا.
+  themeExportZip: "تصدير بصيغة .zip"
   communityThemes:
-    title: Community Themes
-    description: Browse, download, and apply themes created by the XMCL community.
-    browse: Browse Themes
-    submit: Submit Theme
-    exportZip: Export .zip
-    searchPlaceholder: Search themes by name, author, or tag…
-    allTags: All
-    loading: Loading community themes…
-    empty: No community themes available yet.
-    noMatch: No themes match your filter.
-    downloads: "{count} downloads"
-    install: Install & Apply
-    reapply: Re-apply Theme
-    loadFailed: Failed to load community themes.
-    installFailed: Failed to install theme.
-    sortNewest: Newest
-    sortOldest: Oldest
-    sortDownloads: Most Downloaded
+    title: "سمات المجتمع"
+    description: "تصفّح سمات مجتمع XMCL ونزّلها وطبّقها."
+    browse: "تصفّح السمات"
+    submit: "إرسال سمة"
+    searchPlaceholder: "ابحث بالاسم أو المؤلف أو الوسم…"
+    allTags: "الكل"
+    loading: "جارٍ تحميل السمات…"
+    empty: "لا توجد سمات للمجتمع بعد."
+    noMatch: "لا توجد سمات مطابقة."
+    downloads: "التنزيلات: {count}"
+    install: "تثبيت وتطبيق"
+    reapply: "إعادة تطبيق السمة"
+    loadFailed: "تعذّر تحميل السمات."
+    installFailed: "تعذّر تثبيت السمة."
+    sortDownloads: "الأكثر تنزيلًا"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: عالمي
   globalHint: سيتبع هذا الإعداد الإعداد العام
@@ -2595,18 +2401,15 @@ settingLabel:
   localHint: تم تعديل هذا الإعداد بواسطة المثيل الحالي
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout
-      we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
-          access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
-          heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2620,17 +2423,14 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and
-      suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest
-      a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
-      and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2657,8 +2457,7 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any
-      sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2666,8 +2465,7 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate
-      your instances.
+    description: Tell us which launcher you used before so we can help you migrate your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2693,14 +2491,12 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous
-      launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
     storyTitle: Who is joining the adventure?
-    description: تسجيل الدخول إلى حساب اللعبة الخاص بك. إذا لم يكن لديك واحدة، يمكنك
-      تخطيها الآن.
+    description: تسجيل الدخول إلى حساب اللعبة الخاص بك. إذا لم يكن لديك واحدة، يمكنك تخطيها الآن.
     name: إضافة حساب اللعبة
     skip: تخطي الآن
   appearance:
@@ -2708,37 +2504,28 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: جذر البيانات ليس دليلاً شائعًا لـ .minecraft. نظرًا لأن بنية دليل
-      بيانات XMCL تختلف عن الفانيليا، فإننا لا نوصي باستخدام دليل .minecraft
-      الشائع كجذر للبيانات.
+    description: جذر البيانات ليس دليلاً شائعًا لـ .minecraft. نظرًا لأن بنية دليل بيانات XMCL تختلف عن الفانيليا، فإننا لا نوصي باستخدام دليل .minecraft الشائع كجذر للبيانات.
     drives: يوصي المواقع
     name: قم بتعيين دليل البيانات
-  defaultLayoutDescription: يحاول التخطيط الافتراضي تحسين مفهوم "مثيل" اللعبة.
-    يبدو أن تطبيقات مثل Discord. كما أنها مستوحاة أيضًا من تطبيقات تشغيل الألعاب
-    الأخرى مثل Steam وما إلى ذلك.
+  defaultLayoutDescription: يحاول التخطيط الافتراضي تحسين مفهوم "مثيل" اللعبة. يبدو أن تطبيقات مثل Discord. كما أنها مستوحاة أيضًا من تطبيقات تشغيل الألعاب الأخرى مثل Steam وما إلى ذلك.
   defaultPath: المسار الافتراضي
   error:
     badDataRoot: دليل غير صالح لبيانات المشغل! الرجاء تجربة دليل آخر!
-    exists: الدليل المحدد ليس فارغا. لا بأس ولكن يرجى التأكد من عمل نسخة احتياطية
-      لبياناتك.
-    invalidChar: يحتوي المسار على أحرف غير صالحة! يمكن أن يتسبب ذلك في فشل لعبة
-      Minecraft في البدء! الرجاء استخدام الأحرف الإنجليزية والرمز فقط!
+    exists: الدليل المحدد ليس فارغا. لا بأس ولكن يرجى التأكد من عمل نسخة احتياطية لبياناتك.
+    invalidChar: يحتوي المسار على أحرف غير صالحة! يمكن أن يتسبب ذلك في فشل لعبة Minecraft في البدء! الرجاء استخدام الأحرف الإنجليزية والرمز فقط!
     noPermission: ليس لدى Launcher إذن للوصول إلى الدليل المحدد! يرجى تجربة واحدة أخرى.
     nonDictionary: المسار المحدد هو ملف! الرجاء تحديد الدليل!
-  focusLayoutDescription: تخطيط التركيز هو التخطيط القديم لـ Minecraft Launcher.
-    تم تصميمه ليتم استخدامه مع مثيل واحد أو حالات قليلة.
+  focusLayoutDescription: تخطيط التركيز هو التخطيط القديم لـ Minecraft Launcher. تم تصميمه ليتم استخدامه مع مثيل واحد أو حالات قليلة.
   game:
     name: استيراد اللعبة الموجودة
   locale:
-    description: اختر لغتك المفضلة إذا كانت متوفرة لدينا! إذا كنت لا ترى لغتك الأم
-      وتريد المساعدة، فيمكنك زيارة Github الخاص بنا لإرسال طلبات السحب للترجمة!
+    description: اختر لغتك المفضلة إذا كانت متوفرة لدينا! إذا كنت لا ترى لغتك الأم وتريد المساعدة، فيمكنك زيارة Github الخاص بنا لإرسال طلبات السحب للترجمة!
     language: لغة
     name: ضبط اللغة
   path: المسار الحالي
 shaderPack:
   linkShared: مشاركة حزم الشيدر بين النسخ
-  linkSharedHint: اربط مجلد shaderpacks لهذه النسخة بالمجلد المشترك العام حتى
-    تستخدم جميع النسخ نفس حزم الشيدر. يتم دمج الحزم الموجودة في المجلد المشترك.
+  linkSharedHint: اربط مجلد shaderpacks لهذه النسخة بالمجلد المشترك العام حتى تستخدم جميع النسخ نفس حزم الشيدر. يتم دمج الحزم الموجودة في المجلد المشترك.
   disabled: حزم تظليل المعوقين
   dropHint: استيراد حزمة التظليل
   empty: لم يتم تخصيص حزمة تظليل
@@ -2763,17 +2550,12 @@ shaderPack:
     badge: "مُترجَم"
     dirInstance: "هذا المثيل"
     dirShared: "هذا المثيل والمجلد المشترك"
-    shareLinkedHint: "يشارك هذا المثيل مجلد حزم التظليل بالفعل؛ ستُحفظ النسخة
-      المترجمة فيه مباشرة."
+    shareLinkedHint: "يشارك هذا المثيل مجلد حزم التظليل بالفعل؛ ستُحفظ النسخة المترجمة فيه مباشرة."
     shareLocalHint: "عند إلغاء التحديد — تُحفظ النسخة في مجلد حزم التظليل لهذا المثيل فقط."
-    shareNotLinkedHint: "عند التحديد — تُنشأ نسخة إضافية في المجلد المشترك للمثيلات
-      الأخرى، وتظل ظاهرة في هذا المثيل أيضًا."
+    shareNotLinkedHint: "عند التحديد — تُنشأ نسخة إضافية في المجلد المشترك للمثيلات الأخرى، وتظل ظاهرة في هذا المثيل أيضًا."
     shareTitle: "مشاركة حزمة التظليل المترجمة في المجلد المشترك"
     writtenTo: "تم إنشاء {file} في {dir} مع {count} ترجمة جديدة"
-    disclosure: "عند البدء، سيتم إرسال نصوص لغة حزمة التظليل الناقصة إلى مزود الذكاء
-      الاصطناعي المُعدّ لديك. يبقى الملف الأصلي دون تغيير. اختر ملف ZIP المترجم
-      داخل اللعبة لاستخدامه. تؤدي إعادة الترجمة إلى استبدال النسخة التي تحمل
-      الاسم نفسه."
+    disclosure: "عند البدء، سيتم إرسال نصوص لغة حزمة التظليل الناقصة إلى مزود الذكاء الاصطناعي المُعدّ لديك. يبقى الملف الأصلي دون تغيير. اختر ملف ZIP المترجم داخل اللعبة لاستخدامه. تؤدي إعادة الترجمة إلى استبدال النسخة التي تحمل الاسم نفسه."
 shared:
   collapse: طي
   expand: توسيع
@@ -2895,8 +2677,7 @@ turnRegion:
   po: بولندا
 tutorial:
   feedbackDescription: إذا واجهت أي مشاكل، الرجاء الضغط على هذا الزر لإرسال ردود الفعل!
-  hideNewsHeaderDescription: يمكنك رؤية عرض الأخبار على اليسار. يمكن أن يؤدي النقر
-    على هذا الزر إلى إخفاء هذه الواجهة.
+  hideNewsHeaderDescription: يمكنك رؤية عرض الأخبار على اليسار. يمكن أن يؤدي النقر على هذا الزر إلى إخفاء هذه الواجهة.
   instance:
     appearanceThemeDescription: تخصيص الخلفية والألوان والأسلوب البصري لهذا المثيل المحدد.
     appearanceThemeTitle: مظهر المثيل
@@ -2918,38 +2699,28 @@ tutorial:
     serverLaunchTitle: تشغيل / إيقاف الخادم
     serverPropertiesDescription: تكوين المنفذ والصعوبة ورسالة اليوم MOTD وحدود اللاعبين وقواعد اللعبة.
     serverPropertiesTitle: تكوين الخادم
-    serverServiceDescription: إدارة الخادم كخدمة خلفية لنظام التشغيل (systemd أو
-      خدمة Windows) لضمان استمراره.
+    serverServiceDescription: إدارة الخادم كخدمة خلفية لنظام التشغيل (systemd أو خدمة Windows) لضمان استمراره.
     serverServiceTitle: خدمة النظام
     serverTargetDescription: اختر بين التشغيل محلياً على جهازك أو إدارة خادم Linux عن بعد عبر SSH.
     serverTargetTitle: وجهة الخادم
     versionDescription: اختر إصدار Minecraft وأدوات Forge أو Fabric أو Quilt أو NeoForge.
     versionTitle: إصدار Minecraft وأداة التحميل
-  instanceAddDescription: انقر فوق هذا الزر لاستيراد مثيل Minecraft الموجود أو
-    إنشاء مثيل جديد من البداية أو modpack.
-  instanceSelectDescription: سيؤدي النقر فوق هذا الزر إلى الانتقال إلى الصفحة
-    لتحديد اللعبة وقراءة الأخبار.
+  instanceAddDescription: انقر فوق هذا الزر لاستيراد مثيل Minecraft الموجود أو إنشاء مثيل جديد من البداية أو modpack.
+  instanceSelectDescription: سيؤدي النقر فوق هذا الزر إلى الانتقال إلى الصفحة لتحديد اللعبة وقراءة الأخبار.
   launchDescription: انقر فوق هذا الزر لتثبيت اللعبة أو تشغيلها.
   mod:
-    defaultSourceDescription: يمكنك اختيار مصدر تفاصيل التعديلات هنا. هناك تعديلات
-      تم نشرها لكل من Modrinth وCurseforge. إذا كنت تريد التبديل بين موفري
-      المحتوى هذين، فيمكنك تغيير القيمة هنا.
+    defaultSourceDescription: يمكنك اختيار مصدر تفاصيل التعديلات هنا. هناك تعديلات تم نشرها لكل من Modrinth وCurseforge. إذا كنت تريد التبديل بين موفري المحتوى هذين، فيمكنك تغيير القيمة هنا.
     defaultSourceTitle: حدد مصدر محتوى التعديل
-    detailDescription: عند تحديد عنصر على اليسار. سترى تفاصيل الوضع. يمكن أن يأتي
-      المحتوى من محتوى Modrinth أو CurseForge أو التعديل الذي تم تحليله.
+    detailDescription: عند تحديد عنصر على اليسار. سترى تفاصيل الوضع. يمكن أن يأتي المحتوى من محتوى Modrinth أو CurseForge أو التعديل الذي تم تحليله.
     detailTitle: تفاصيل التعديل
-    listDescription: سنعرض التعديلات المثبتة عندما لا يكون لديك أي مدخلات. سترى
-      التعديلات التي تم البحث عنها بمجرد تحديد كلمة رئيسية أو فئة لمدخلاتك.
+    listDescription: سنعرض التعديلات المثبتة عندما لا يكون لديك أي مدخلات. سترى التعديلات التي تم البحث عنها بمجرد تحديد كلمة رئيسية أو فئة لمدخلاتك.
     listTitle: تم التثبيت أو البحث في Mod
-    searchDescription: يمكنك البحث عن التعديلات من Modrinth أو CurseForge أو ذاكرة
-      التخزين المؤقت المحلية باستخدام مربع البحث هذا.
+    searchDescription: يمكنك البحث عن التعديلات من Modrinth أو CurseForge أو ذاكرة التخزين المؤقت المحلية باستخدام مربع البحث هذا.
     searchTitle: تعديل البحث
-  recentPlayDescription: سيتم إدراج الألعاب التي تم إنشاؤها هنا. يمكنك تبديل طرق
-    العرض هنا لرؤية الإصدارات المثبتة وحزم التعديل التي تم تنزيلها أيضًا.
+  recentPlayDescription: سيتم إدراج الألعاب التي تم إنشاؤها هنا. يمكنك تبديل طرق العرض هنا لرؤية الإصدارات المثبتة وحزم التعديل التي تم تنزيلها أيضًا.
   storePoupularModpackDescription: سترى حزم التعديل الأكثر شيوعًا في CurseForge وModrinth في هذا القسم.
   storeSearchCategoryDescription: يمكنك أيضًا تبديل الفئات أو المرشحات هنا.
-  storeSearchDescription: يمكنك البحث في Modpacks عن طريق الإدخال في مربع النص
-    هذا. اضغط على Enter للبحث.
+  storeSearchDescription: يمكنك البحث في Modpacks عن طريق الإدخال في مربع النص هذا. اضغط على Enter للبحث.
   storeSearchResultDescription: سترى جميع نتائج البحث مدرجة هنا.
   userAccountDescription: انقر فوق هذا الرمز لإضافة حساب Minecraft الخاص بك أو إدارته.
   tooltip: المساعدة والجولة الإرشادية
@@ -2993,8 +2764,7 @@ tutorial:
     detailTitle: تفاصيل العالم والإجراءات
     detailDescription: إنشاء نسخ احتياطية وتصديرها وفحص level.dat أو إدارة إعدادات العالم.
   settings:
-    javaDescription: عيّن بيئة تشغيل Java الافتراضية ومزود Java المفضل وتخصيص
-      الذاكرة ووسيطات تشغيل JVM. يمكنك هنا أيضًا تثبيت Java من مزودين مختلفين.
+    javaDescription: عيّن بيئة تشغيل Java الافتراضية ومزود Java المفضل وتخصيص الذاكرة ووسيطات تشغيل JVM. يمكنك هنا أيضًا تثبيت Java من مزودين مختلفين.
     navDescription: التبديل بين الإعدادات العامة والمظهر وإعدادات اللعبة العامة والشبكة.
     generalDescription: تكوين لغة المشغل ودليل البيانات وقنوات التحديث وخيارات البدء.
     appearanceDescription: تخصيص السمة وخلفيات الشاشة وألوان التمييز ونمط الواجهة.
@@ -3010,8 +2780,7 @@ tutorial:
 universalDrop:
   unknownResource: مجهول
 unresolvedFiles:
-  description: تعذّر تنزيل هذه الملفات أثناء التثبيت. ابحث عن مصدر مطابق، وثبّت
-    المطابقات، أو تجاهل الملفات للتشغيل على أي حال.
+  description: تعذّر تنزيل هذه الملفات أثناء التثبيت. ابحث عن مصدر مطابق، وثبّت المطابقات، أو تجاهل الملفات للتشغيل على أي حال.
   empty: تم حلّ جميع الملفات.
   ignoreSelected: تجاهل {count}
   install: تثبيت {count} مطابقة
@@ -3031,11 +2800,9 @@ upstream:
   update: تحديث
 user:
   demo: "تجريبي"
-  demoHint: "اشترِ Minecraft للعب النسخة الكاملة باستخدام حساب Microsoft هذا. وحتى
-    ذلك الحين، ستعمل اللعبة في الوضع التجريبي."
+  demoHint: "اشترِ Minecraft للعب النسخة الكاملة باستخدام حساب Microsoft هذا. وحتى ذلك الحين، ستعمل اللعبة في الوضع التجريبي."
   demoSubtitle: "يرجى شراء Minecraft"
-  demoLoginBody: "حساب Microsoft هذا لا يمتلك Minecraft. ستعمل اللعبة في الوضع
-    التجريبي. قم بتحديث حسابك بعد الشراء لفتح النسخة الكاملة."
+  demoLoginBody: "حساب Microsoft هذا لا يمتلك Minecraft. ستعمل اللعبة في الوضع التجريبي. قم بتحديث حسابك بعد الشراء لفتح النسخة الكاملة."
   demoLoginTitle: "تم تسجيل الدخول بحساب تجريبي"
   accessToken: رمز الوصول
   authMode: خدمة المصادقة
@@ -3081,8 +2848,7 @@ minecraftFriends:
     inviteRejected: هذا اللاعب ليس لديه أصدقاء ممكّنين أو لا يقبل الدعوات.
     tokenExpired: انتهت صلاحية جلسة Microsoft الخاصة بك. الرجاء تسجيل الدخول مرة أخرى.
     generic: حدث خطأ ما. يرجى المحاولة مرة أخرى.
-    friendsDisabled: ميزة الأصدقاء معطلة في حساب Minecraft الخاص بك أو لا يمكن
-      استخدامها. فعّل الأصدقاء في إعدادات حساب Minecraft، ثم حاول ثانية.
+    friendsDisabled: ميزة الأصدقاء معطلة في حساب Minecraft الخاص بك أو لا يمكن استخدامها. فعّل الأصدقاء في إعدادات حساب Minecraft، ثم حاول ثانية.
     invalidName: يجب أن يتراوح اسم مستخدم Minecraft بين 3 و 16 حرفًا.
 relative:
   justNow: الآن
@@ -3092,9 +2858,7 @@ relative:
   daysAgo: '{count} منذ يوم | {count} قبل أيام'
 userCape:
   changeTitle: تغيير الرأس الخاص بك
-  description: 'الرؤوس عبارة عن مكافآت خاصة يمكن للاعبين الحصول عليها من خلال
-    أحداث وحملات مختلفة وأحداث سعيدة أخرى. هنا يمكنك الاختيار بين العباءات التي
-    تمتلكها حاليًا:'
+  description: 'الرؤوس عبارة عن مكافآت خاصة يمكن للاعبين الحصول عليها من خلال أحداث وحملات مختلفة وأحداث سعيدة أخرى. هنا يمكنك الاختيار بين العباءات التي تمتلكها حاليًا:'
   noCape: لا كيب
 userService:
   add: إضافة المزيد من الخدمات
@@ -3200,8 +2964,7 @@ blueprint:
   import: استيراد
   openFolder: فتح المجلد
   refresh: تحديث
-  empty: لم يتم العثور على مخططات. استورد ملف .litematic / .schem / .nbt أو تصفح
-    المتجر.
+  empty: لم يتم العثور على مخططات. استورد ملف .litematic / .schem / .nbt أو تصفح المتجر.
   dropHint: أسقط ملفات المخططات (.litematic / .schem / .nbt) هنا لاستيرادها.
   selectHint: اختر مخططًا لمعاينته.
   blocks: '{count} كتل'
@@ -3254,8 +3017,7 @@ gamepad:
   disabledState: معطّل
   toggle: تبديل
   disabledNotify: تم تعطيل التحكم بيد التحكم.
-  enabledNotify: تم تفعيل التحكم بيد التحكم! استخدم أزرار الاتجاهات أو العصا
-    اليسرى للتنقل، {btnA} للتحديد، {btnB} للرجوع.
+  enabledNotify: تم تفعيل التحكم بيد التحكم! استخدم أزرار الاتجاهات أو العصا اليسرى للتنقل، {btnA} للتحديد، {btnB} للرجوع.
   guide:
     confirm: تحديد
     navigate: التنقل
@@ -3264,13 +3026,11 @@ gamepad:
     launch: تشغيل اللعبة
     instanceSettings: إعدادات المثيل
   modSuggestTitle: مود يد التحكم
-  modSuggestBody: لاستخدام يد التحكم داخل Minecraft، يُنصح بتثبيت مود لدعم يد
-    التحكم. هل ترغب في تثبيت المود المناسب لمحمّل المودات لديك؟
+  modSuggestBody: لاستخدام يد التحكم داخل Minecraft، يُنصح بتثبيت مود لدعم يد التحكم. هل ترغب في تثبيت المود المناسب لمحمّل المودات لديك؟
   modInstall: تثبيت المود
   modSkip: تخطي
   modDone: تم
-  modInstalled: تم تثبيت مود يد التحكم بنجاح! سيكون نشطًا في المرة القادمة التي
-    تشغّل فيها Minecraft.
+  modInstalled: تم تثبيت مود يد التحكم بنجاح! سيكون نشطًا في المرة القادمة التي تشغّل فيها Minecraft.
   modInstalledNotify: 'تم تثبيت {name} لدعم يد التحكم داخل اللعبة.'
   modNotFound: لم يتم العثور على إصدار متوافق لـ {loader} على Minecraft {version}.
   modMidnightControlsDesc: دعم كامل ليد التحكم مع تلميحات على الشاشة لـ Fabric وQuilt.
@@ -3287,9 +3047,7 @@ gamepad:
   steamAddedNotify: تمت إضافة المشغّل إلى مكتبة Steam بنجاح! يرجى إعادة تشغيل Steam لرؤيته.
   steamAlreadyAddedNotify: المشغّل موجود بالفعل في مكتبة Steam الخاصة بك.
   steamDeckTitle: تم اكتشاف Steam Deck
-  steamDeckDesc: اكتشفنا أنك تستخدم جهاز Steam Deck. هل ترغب في إضافة XMCL إلى
-    مكتبة Steam كلعبة خارجية للحصول على تكامل كامل لواجهة Steam ويد التحكم في
-    وضع الألعاب؟
+  steamDeckDesc: اكتشفنا أنك تستخدم جهاز Steam Deck. هل ترغب في إضافة XMCL إلى مكتبة Steam كلعبة خارجية للحصول على تكامل كامل لواجهة Steam ويد التحكم في وضع الألعاب؟
   steamDeckAddBtn: إضافة إلى Steam ({btn})
   steamDeckCancelBtn: إلغاء ({btn})
   disconnected: تم فصل يد التحكم
@@ -3433,8 +3191,7 @@ bigPicture:
   createInstanceFailed: فشل إنشاء المثيل
   instanceCreatedSuccess: 'تم إنشاء {title} بنجاح!'
   removeAccount: إزالة الحساب
-  removeAccountConfirm: 'هل تريد إزالة الحساب "{name}" من هذا المشغّل؟ يمكنك تسجيل
-    الدخول مرة أخرى لاحقًا.'
+  removeAccountConfirm: 'هل تريد إزالة الحساب "{name}" من هذا المشغّل؟ يمكنك تسجيل الدخول مرة أخرى لاحقًا.'
   quickMenuSearchPlaceholder: البحث في الإجراءات أو المثيلات...
   modsEnabledSummary: '{enabled} / {total} مفعّل'
   modToggleFailed: فشل تبديل حالة المود
@@ -3483,8 +3240,7 @@ xmclAccount:
   expiresAt: 'ينتهي في: {date}'
   gameAccountsSeparate: إزالة حساب اللعبة لا يؤدي إلى فك ارتباط طريقة تسجيل الدخول إلى XMCL.
   guest: ضيف
-  identityConflict: تسجيل الدخول هذا عبر {provider} ينتمي إلى حساب XMCL آخر. لا
-    يتم دمج الحسابات تلقائيًا أبدًا.
+  identityConflict: تسجيل الدخول هذا عبر {provider} ينتمي إلى حساب XMCL آخر. لا يتم دمج الحسابات تلقائيًا أبدًا.
   linkAccountWith: ربط الحساب بـ
   mergePreview: راجع الموارد التي سيتم نقلها قبل التأكيد.
   mergeNeedsSession: سجل الدخول إلى حساب XMCL الذي ترغب بالاحتفاظ به قبل مراجعة الدمج.
@@ -3516,12 +3272,10 @@ localCollection:
   namePlaceholder: اسم المجموعة
   addToCollection: إضافة إلى المجموعة
   empty: لا توجد مجموعات مشغّل حتى الآن
-  corrupted: تعذرت قراءة مجموعاتك المحفوظة وتمت إعادة ضبطها. تم الاحتفاظ بنسخة
-    احتياطية بجوار ملف البيانات.
+  corrupted: تعذرت قراءة مجموعاتك المحفوظة وتمت إعادة ضبطها. تم الاحتفاظ بنسخة احتياطية بجوار ملف البيانات.
   modrinthSection: حساب Modrinth
   installAll: تثبيت الكل
-  incompatibleAlert: 'مشروع واحد غير متوافق مع النسخة الحالية وتم تخطيه: | {count}
-    مشاريع غير متوافقة مع النسخة الحالية وتم تخطيها:'
+  incompatibleAlert: 'مشروع واحد غير متوافق مع النسخة الحالية وتم تخطيه: | {count} مشاريع غير متوافقة مع النسخة الحالية وتم تخطيها:'
   projects: لا توجد مشاريع | مشروع واحد ({count}) | {count} مشاريع
   saveCurrentMods: حفظ التعديلات المثبتة كمجموعة
   saveCurrentModsSuccess: تم حفظ {count} تعديل في المجموعة "{name}"
@@ -3534,8 +3288,7 @@ localCollection:
   removeEntryConfirm: إزالة من المجموعة
   addMods: إضافة تعديلات
   addModsTo: إضافة تعديلات إلى "{name}"
-  addModsHint: أضف تعديلات مثبتة من نسختك أو انقر على زر الإشارة المرجعية في السوق
-    لإضافة تعديلات.
+  addModsHint: أضف تعديلات مثبتة من نسختك أو انقر على زر الإشارة المرجعية في السوق لإضافة تعديلات.
   addModsDialogDesc: حدد التعديلات المثبتة من هذه النسخة لتضمينها في هذه المجموعة.
   addAllCurrent: إضافة كافة التعديلات الحالية
   addedModsSuccess: تمت إضافة {count} تعديل إلى المجموعة
@@ -3547,10 +3300,8 @@ localCollection:
   noMatchingMods: لا توجد تعديلات مطابقة لبحثك
   addSelectedMods: إضافة {count} تعديل
 instanceRepair:
-  disabledDependency: 'قد تكون هناك تبعية مثبتة ولكنها معطّلة: {file}. تحقق من
-    إصدارها قبل تفعيلها في المودات.'
-  heapOomAdvice: 'يشير هذا التقرير إلى نفاد ذاكرة Java heap (OOM). إذا تكرر ذلك،
-    راجع إعدادات الذاكرة قبل زيادتها.'
+  disabledDependency: 'قد تكون هناك تبعية مثبتة ولكنها معطّلة: {file}. تحقق من إصدارها قبل تفعيلها في المودات.'
+  heapOomAdvice: 'يشير هذا التقرير إلى نفاد ذاكرة Java heap (OOM). إذا تكرر ذلك، راجع إعدادات الذاكرة قبل زيادتها.'
   title: 'إصلاح الحزمة تلقائيًا'
   statusScanning: 'جارٍ الفحص...'
   statusRepairing: 'جارٍ الإصلاح...'
@@ -3587,8 +3338,7 @@ instanceRepair:
   crashHealthy: 'لم يتم اكتشاف مشاكل تعطل حديثة'
   crashIssuesFound: 'تم تحديد {count} سبب(أسباب) للتعطل في أحدث تقرير'
   deepReinstallTitle: 'إعادة تثبيت عميقة للنواة ومحمّل المودات'
-  deepReinstallDesc: 'فرض إعادة تثبيت ملف الإصدار ومحمّل المودات والتحقق من جميع
-    ملفات اللعبة الأساسية'
+  deepReinstallDesc: 'فرض إعادة تثبيت ملف الإصدار ومحمّل المودات والتحقق من جميع ملفات اللعبة الأساسية'
   rescan: 'إعادة الفحص'
   fixSingle: 'إصلاح'
   copyReport: 'نسخ التقرير'
@@ -3609,15 +3359,12 @@ shareProfile:
   actionTooltip: 'مشاركة رابط حزمة التعديلات'
   title: 'مشاركة ملف حزمة التعديلات'
   loginRequiredTitle: 'سجّل الدخول لمشاركة حزمة التعديلات'
-  loginRequiredDescription: 'سجّل الدخول بحساب XMCL الخاص بك لإنشاء وتحديث رابط
-    قابل للمشاركة لحزمة التعديلات مع أصدقائك.'
+  loginRequiredDescription: 'سجّل الدخول بحساب XMCL الخاص بك لإنشاء وتحديث رابط قابل للمشاركة لحزمة التعديلات مع أصدقائك.'
   scanningMods: 'جارٍ فحص التعديلات في هذا الملف...'
   whatWillBeUploadedTitle: 'ما الذي يتم رفعه'
   uploadDestinationNotice: 'سيتم تخزين ملف JSON نصي خفيف على سحابة XMCL ({host}).'
-  uploadIncludes: 'يشمل: اسم الملف، وإصدارات Minecraft {mc} / محمّل التعديلات،
-    و{count} من مراجع التعديلات القابلة للتنزيل من Modrinth / CurseForge.'
-  uploadExcludes: 'يستثني: العوالم المحفوظة، وملفات الإعدادات، وحزم الموارد،
-    والتعديلات المحلية فقط.'
+  uploadIncludes: 'يشمل: اسم الملف، وإصدارات Minecraft {mc} / محمّل التعديلات، و{count} من مراجع التعديلات القابلة للتنزيل من Modrinth / CurseForge.'
+  uploadExcludes: 'يستثني: العوالم المحفوظة، وملفات الإعدادات، وحزم الموارد، والتعديلات المحلية فقط.'
   publicReadNotice: 'يمكن لأي شخص لديه الرابط الاستيراد ومزامنة التحديثات دون تسجيل الدخول.'
   includedModsCount: '{count} تعديل قابل للتنزيل'
   skippedModsNotice: 'تعذر تنزيل {count} تعديل محلي فقط من Modrinth/CurseForge وسيتم تخطيه'
@@ -3625,8 +3372,7 @@ shareProfile:
   revisionLabel: 'المراجعة #{revision}'
   copyLink: 'نسخ الرابط'
   copied: 'تم النسخ'
-  friendPasteHint: 'أرسل هذا الرابط إلى صديقك — عند نسخه والعودة إلى XMCL (أو لصقه
-    في XMCL) ستفتح نافذة الاستيراد تلقائيًا وتبقى التعديلات متزامنة.'
+  friendPasteHint: 'أرسل هذا الرابط إلى صديقك — عند نسخه والعودة إلى XMCL (أو لصقه في XMCL) ستفتح نافذة الاستيراد تلقائيًا وتبقى التعديلات متزامنة.'
   createLink: 'إنشاء رابط مشاركة'
   updateLink: 'تحديث رابط المشاركة'
   stopSharing: 'إيقاف المشاركة'
@@ -3651,14 +3397,12 @@ dedicatedServer:
   remoteModsCount: "{count} مود عبر CDN"
   bundleSize: "حزمة خفيفة {size}"
   syncModpack: "نشر حزمة المودات"
-  syncDone: "تمت المزامنة: {remote} مود عبر CDN (يحملها الخادم) · {bundled} ملفات
-    مرفقة ({size})."
+  syncDone: "تمت المزامنة: {remote} مود عبر CDN (يحملها الخادم) · {bundled} ملفات مرفقة ({size})."
   syncError: "تعذر نشر حزمة المودات على الخادم المخصص."
   tabTitle: "خوادم مخصصة"
   title: "خوادم مخصصة"
   previewBadge: "معاينة"
-  description: "أنشئ خادماً سحابياً مخصصاً عند اللعب، ثم أوقفه لحفظ نسخة من العالم
-    وإيقاف الفوترة بالساعة."
+  description: "أنشئ خادماً سحابياً مخصصاً عند اللعب، ثم أوقفه لحفظ نسخة من العالم وإيقاف الفوترة بالساعة."
   availableOffers: "الخطط المخصصة المتاحة"
   perMonth: "/ شهر"
   perHourShort: "/ساعة"
@@ -3666,9 +3410,7 @@ dedicatedServer:
   weeklyValuePitch: "العب {hours} ساعات/أسبوع — فقط ~{price}/شهر"
   valuePropEyebrow: "ادفع بقدر ما تلعب"
   valuePropTitle: "ادفع فقط مقابل الساعات التي تلعب فيها فعلياً"
-  valuePropDescription: "بخلاف استضافات الخوادم الشهرية التقليدية التي تحاسبك على
-    مدار الساعة حتى بدون لاعبين، يحفظ الاشتراك الشهري المنخفض عالمك بأمان بينما
-    يعمل الحساب بالساعة فقط أثناء اللعب — أوفر بكثير لبضع ساعات أسبوعياً."
+  valuePropDescription: "بخلاف استضافات الخوادم الشهرية التقليدية التي تحاسبك على مدار الساعة حتى بدون لاعبين، يحفظ الاشتراك الشهري المنخفض عالمك بأمان بينما يعمل الحساب بالساعة فقط أثناء اللعب — أوفر بكثير لبضع ساعات أسبوعياً."
   valuePropStart: "تشغيل عند الطلب"
   valuePropPause: "إيقاف تلقائي ووقف الفوترة"
   valuePropWorld: "حفظ آمن للعالم"
@@ -3678,8 +3420,7 @@ dedicatedServer:
   tierPitchVillage: "حزم مودات ثقيلة ومجموعات أكبر بسعة مريحة"
   tierRecommendedBadge: "الأكثر شيوعاً"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
-    one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3702,8 +3443,7 @@ dedicatedServer:
   loadError: "تعذر تحميل الخوادم المخصصة."
   createError: "تعذر إنشاء الخادم المخصص."
   startError: "تعذر تشغيل الخادم المخصص."
-  startRateLimited: "محاولات تشغيل الخادم كثيرة جدًا. يرجى الانتظار بضع دقائق قبل
-    المحاولة مرة أخرى."
+  startRateLimited: "محاولات تشغيل الخادم كثيرة جدًا. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى."
   stopError: "تعذر إيقاف الخادم المخصص."
   stage:
     idle: "متوقف مؤقتاً"
@@ -3756,18 +3496,15 @@ dedicatedServer:
   subdomainCancel: "إلغاء"
   subdomainTaken: "هذا النطاق الفرعي محجوز بالفعل (الأسبقية لمن يسجل أولاً). يرجى اختيار غيره."
   subdomainReserved: "هذا النطاق الفرعي محجوز للنظام. يرجى اختيار غيره."
-  subdomainInvalid: "يجب أن يتكون النطاق الفرعي من 3 إلى 32 حرفاً باستخدام أحرف
-    صغيرة أو أرقام أو شرطات."
+  subdomainInvalid: "يجب أن يتكون النطاق الفرعي من 3 إلى 32 حرفاً باستخدام أحرف صغيرة أو أرقام أو شرطات."
   subdomainUpdateError: "فشل تحديث نطاق الخادم."
   connectionAddressLabel: "عنوان الخادم / IP"
-  addressPendingHint: "لم يتم تعيين نطاق مخصص بعد — سيظهر عنوان IP عند البدء، أو
-    عيّن نطاقاً ثابتاً الآن."
+  addressPendingHint: "لم يتم تعيين نطاق مخصص بعد — سيظهر عنوان IP عند البدء، أو عيّن نطاقاً ثابتاً الآن."
   directIpShort: "IP مباشر:"
   signInTitle: "تسجيل الدخول إلى XMCL Together"
   goToTogether: "الانتقال إلى Together"
   deployInstanceTitle: "نشر هذه النسخة على XMCL Together"
-  deployInstanceDescription: "اختر خطة لإنشاء خادم سحابي مخصص ونشر حزمة المودات
-    الخاصة بهذه النسخة مباشرة."
+  deployInstanceDescription: "اختر خطة لإنشاء خادم سحابي مخصص ونشر حزمة المودات الخاصة بهذه النسخة مباشرة."
   linkExistingServer: "أو اربط خادمًا حاليًا غير مخصص:"
   linkExistingServerAction: "ربط الخادم"
   unbindInstance: "فصل عن النسخة"
@@ -3793,8 +3530,7 @@ dedicatedServer:
   settingsSave: "حفظ الإعدادات"
   settingsSaveError: "فشل حفظ إعدادات الخادم."
   idleAutoStopLabel: "الإيقاف التلقائي عند الخمول (بالدقائق)"
-  idleAutoStopHint: "إيقاف الخادم وحفظ العالم تلقائياً عند خلوه من اللاعبين. اضبطه
-    على 0 للتعطيل."
+  idleAutoStopHint: "إيقاف الخادم وحفظ العالم تلقائياً عند خلوه من اللاعبين. اضبطه على 0 للتعطيل."
   idleAutoStopOff: "إيقاف"
   idleAutoStopPreset: "{minutes} د"
   motdLabel: "رسالة اليوم (MOTD)"
@@ -3818,12 +3554,10 @@ dedicatedServer:
     spectator: "المشاهد"
   downloadWorld: "تنزيل العالم"
   downloadWorldError: "فشل إنشاء رابط تنزيل العالم."
-  downloadWorldRateLimited: "طلبات تنزيل العالم كثيرة جدًا. يرجى الانتظار بضع
-    دقائق قبل المحاولة مرة أخرى."
+  downloadWorldRateLimited: "طلبات تنزيل العالم كثيرة جدًا. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى."
   resetWorld: "إعادة تعيين العالم"
   resetWorldConfirmTitle: "إعادة تعيين عالم الخادم؟"
-  resetWorldConfirmBody: "سيؤدي هذا إلى مسح نسخة العالم المؤرشفة لـ \"{name}\".
-    سيتم إنشاء عالم جديد تماماً عند التشغيل التالي."
+  resetWorldConfirmBody: "سيؤدي هذا إلى مسح نسخة العالم المؤرشفة لـ \"{name}\". سيتم إنشاء عالم جديد تماماً عند التشغيل التالي."
   resetWorldConfirmAction: "إعادة تعيين العالم"
   resetWorldError: "فشل إعادة تعيين عالم الخادم."
   cancelServer: "إلغاء الخادم"
@@ -3878,13 +3612,11 @@ dedicatedServer:
   notDeployedYet: "لم يُنشر بعد"
   localModsCount: "{count} تعديل مفعّل"
   deployBeforeStartHint: "انشر حزمة تعديلات هذه النسخة قبل التشغيل لتتطابق تعديلات السحابة مع جهازك."
-  runtimeMismatchHint: "بيئة السحابة ({cloud}) تختلف عن النسخة المحلية ({local}).
-    أعد النشر للمزامنة."
+  runtimeMismatchHint: "بيئة السحابة ({cloud}) تختلف عن النسخة المحلية ({local}). أعد النشر للمزامنة."
   syncStopFirstHint: "أوقف الخادم قبل إعادة نشر تغييرات حزمة التعديلات."
   worldArchiveTitle: "أرشيف العالم السحابي"
   settingsSaved: "تم حفظ إعدادات الخادم."
-  valuePropAiTroubleshooting: "{count} حالات تشخيص ذكاء اصطناعي مجانية / شهر ·
-    رسائل غير محدودة لكل حالة · الإضافي من الرصيد"
+  valuePropAiTroubleshooting: "{count} حالات تشخيص ذكاء اصطناعي مجانية / شهر · رسائل غير محدودة لكل حالة · الإضافي من الرصيد"
   quickDiagLabel: "تشخيص ذكاء اصطناعي سريع:"
   quickDiagStartFailed: "لا يبدأ التشغيل"
   quickDiagCrash: "تعطل الخادم"
@@ -3893,8 +3625,7 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
-    created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -3902,8 +3633,7 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit
-    so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -3917,19 +3647,14 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in
-    runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
-    generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in
-    {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world
-    straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
-    setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -3958,8 +3683,7 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to
-    archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -3977,8 +3701,7 @@ versionCompatibility:
   includeDisabled: "تضمين العناصر المعطّلة"
   loaderAvailable: "{loader} {version} يدعم {minecraft}"
   loaderUnavailable: "{loader} غير متوفر بعد لإصدار {minecraft}"
-  packCaveat: "يعتمد التوافق على إصدارات اللعبة المعلنة على Modrinth / CurseForge.
-    قد تعمل بعض حزم الموارد أو الشيدرز التي لا تحمل وسم الإصدار الفرعي."
+  packCaveat: "يعتمد التوافق على إصدارات اللعبة المعلنة على Modrinth / CurseForge. قد تعمل بعض حزم الموارد أو الشيدرز التي لا تحمل وسم الإصدار الفرعي."
   empty: "لا توجد عناصر تطابق هذا الفلتر."
   hint: "اختر إصدار Minecraft المستهدف واضغط على فحص لمعاينة التوافق."
   applyVersion: "تطبيق على إعدادات الإصدار"

@@ -166,8 +166,8 @@ export interface ThemeService extends GenericEventEmitter<ThemeServiceEventMap> 
    */
   setCustomCss(css: string): Promise<void>
   getCommunityThemes(): Promise<CommunityTheme[]>
-  getCommunityThemeDownloads(ids: string[]): Promise<Record<string, number>>
-  installCommunityTheme(theme: CommunityTheme): Promise<ThemeData>
+  getCommunityThemeDownloads(): Promise<Record<string, number>>
+  installCommunityTheme(key: string): Promise<{ data: ThemeData; downloaded: boolean }>
 }
 
 export const ThemeServiceKey: ServiceKey<ThemeService> = 'ThemeService'

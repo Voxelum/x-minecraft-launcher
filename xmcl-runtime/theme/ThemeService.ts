@@ -1,13 +1,12 @@
 import { getRestoreGate } from '~/infra/restoreGate'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { CommunityTheme, ThemeService as IThemeService, MediaData, StoredTheme, ThemeData, ThemeServiceKey } from '@xmcl/runtime-api'
-import { open, openEntryReadStream, readAllEntries } from '@xmcl/unzip'
-import { createHash } from 'crypto'
+import { downloadPackage, fetchCatalog, fetchCounts, recordDownload } from './communityThemes'
+import { importThemeArchive, MAX_CSS_SIZE } from './importTheme'
 import { fileTypeFromFile as fromFile } from 'file-type'
-import { createWriteStream } from 'fs'
-import { copyFile, emptyDir, ensureDir, existsSync, move, readdir, readFile, readJSON, unlink, writeFile, writeJson } from 'fs-extra'
-import { basename, dirname, join } from 'path'
-import { pipeline } from 'stream/promises'
+import { copyFile, ensureDir, existsSync, move, readdir, readFile, readJSON, stat, unlink, writeFile, writeJson } from 'fs-extra'
+import { Mutex } from 'async-mutex'
+import { basename, join } from 'path'
 import { Inject, LauncherAppKey } from '~/app'
 import { AbstractService, ExposeServiceKey } from '~/service'
 import { writeZipFile } from '~/util/zip'
@@ -15,14 +14,6 @@ import { LauncherApp } from '../app/LauncherApp'
 import { ZipFile } from 'yazl'
 import { getDesktopWallpaper } from './getDesktopWallpaper'
 
-const MAX_CSS_SIZE = 1024 * 1024 // 1 MB
-const MAX_COMMUNITY_THEME_SIZE = 50 * 1024 * 1024
-const COMMUNITY_THEME_REGISTRY_URL = 'https://raw.githubusercontent.com/Voxelum/theme-xmcl/main/themes.json'
-const COMMUNITY_THEME_ALLOWED_PREFIX = 'https://raw.githubusercontent.com/Voxelum/theme-xmcl/'
-const COMMUNITY_THEME_DOWNLOADS_API = 'https://xmcl.app/api/theme-downloads'
-const COMMUNITY_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const COMMUNITY_VERSION_RE = /^(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}$/
-const COMMUNITY_SHA256_RE = /^[a-f0-9]{64}$/i
 /**
  * The single custom CSS file for the current theme. It lives next to theme.json
  * and is bundled into / replaced by the theme zip. The enable/disable state is
@@ -156,24 +147,20 @@ export class ThemeService extends AbstractService implements IThemeService {
 
   private async createXTheme(data: ThemeData, mediaSourceFolder: string, destinationFile: string) {
     const zipFile = new ZipFile()
-    for (const asset of Object.values(data.assets ?? {})) {
-      if (Array.isArray(asset)) {
-        for (const media of asset) {
-          const url = media.url
-          const fileName = url.substring(url.lastIndexOf('/') + 1)
-          const realPath = join(mediaSourceFolder, fileName)
-          if (existsSync(realPath)) {
-            zipFile.addFile(realPath, `assets/${fileName}`)
-          }
-        }
-      } else if (asset?.url) {
-        const url = asset.url
-        const fileName = url.substring(url.lastIndexOf('/') + 1)
-        const realPath = join(mediaSourceFolder, fileName)
-        if (existsSync(realPath)) {
-          zipFile.addFile(realPath, `assets/${fileName}`)
-        }
+    const files = new Set<string>()
+    for (const media of Object.values(data.assets ?? {}).flat()) {
+      if (!media?.url?.startsWith('http://launcher/theme-media/')) continue
+      const fileName = basename(media.url)
+      if (files.has(fileName)) continue
+      let realPath = join(mediaSourceFolder, fileName)
+      if (!existsSync(realPath)) {
+        // Legacy migration may already have moved a shared asset to theme-media.
+        if (mediaSourceFolder === this.getAppDataPath('theme-media')) throw new Error('Missing theme asset')
+        realPath = this.getAppDataPath('theme-media', fileName)
+        if (!existsSync(realPath)) continue
       }
+      files.add(fileName)
+      zipFile.addFile(realPath, `assets/${fileName}`)
     }
     zipFile.addBuffer(Buffer.from(JSON.stringify(data, null, 2)), 'theme.json')
     // Bundle the single custom CSS file so it travels with the theme. The
@@ -236,7 +223,7 @@ export class ThemeService extends AbstractService implements IThemeService {
   async setCurrentTheme(data: ThemeData): Promise<void> {
     await recoverRestore(this.app)
     const themeFile = this.getAppDataPath('theme.json')
-    await writeJson(themeFile, data, { spaces: 2 })
+    await this.writeCurrent(() => writeJson(themeFile, data, { spaces: 2 }))
   }
 
   async getStoredThemes(): Promise<StoredTheme[]> {
@@ -305,7 +292,7 @@ export class ThemeService extends AbstractService implements IThemeService {
       throw new Error('No current theme to export')
     }
 
-    if (!destinationFile.endsWith('.xtheme') && !destinationFile.endsWith('.zip')) {
+    if (!/\.(xtheme|zip)$/i.test(destinationFile)) {
       destinationFile += '.xtheme'
     }
 
@@ -317,73 +304,28 @@ export class ThemeService extends AbstractService implements IThemeService {
 
   async importTheme(zipFilePath: string): Promise<ThemeData> {
     await recoverRestore(this.app)
-    const zipFile = await open(zipFilePath)
-    const entries = await readAllEntries(zipFile)
-    const themeEntry = entries.find(e => e.fileName === 'theme.json')
-    if (!themeEntry) {
-      throw new Error('Invalid theme file: missing theme.json')
-    }
+    const name = basename(zipFilePath).replace(/\.(xtheme|zip)$/i, '')
+    return this.applyArchive(zipFilePath, name)
+  }
 
-    // Read theme.json from zip
-    const readable = await openEntryReadStream(zipFile, themeEntry)
-    const themeJsonContent = await new Promise<Buffer>((resolve, reject) => {
-      const buffers: Buffer[] = []
-      readable.on('data', (chunk) => { buffers.push(chunk) })
-      readable.on('end', () => resolve(Buffer.concat(buffers)))
-      readable.on('error', reject)
+  private readonly themeWrites = new Mutex()
+  private themeRevision = 0
+
+  private writeCurrent(write: () => Promise<void>) {
+    // A draft queued during extraction is still valid if the import fails.
+    const revision = this.themeRevision
+    return this.themeWrites.runExclusive(async () => {
+      if (revision === this.themeRevision) await write()
     })
-    const data = JSON.parse(themeJsonContent.toString()) as ThemeData
+  }
 
-    // Clear and recreate theme-media folder
-    const mediaFolder = this.getAppDataPath('theme-media')
-    await emptyDir(mediaFolder)
-
-    // Extract assets to the media folder and capture the single custom CSS file.
-    let importedCss = ''
-    const promises: Promise<void>[] = []
-    for (const e of entries) {
-      if (e.fileName === 'theme.json') {
-        continue
-      }
-      if (e.fileName === CUSTOM_CSS_FILE) {
-        const entryReadable = await openEntryReadStream(zipFile, e)
-        const buffers: Buffer[] = []
-        for await (const chunk of entryReadable) {
-          buffers.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
-        }
-        importedCss = Buffer.concat(buffers).toString('utf-8')
-        continue
-      }
-      if (e.fileName.startsWith('assets/')) {
-        const fileName = e.fileName.substring('assets/'.length)
-        if (!fileName) continue
-        const filePath = join(mediaFolder, fileName)
-        await ensureDir(dirname(filePath))
-        const entryReadable = await openEntryReadStream(zipFile, e)
-        const writable = createWriteStream(filePath)
-        promises.push(pipeline(entryReadable, writable))
-      }
-    }
-
-    await Promise.all(promises)
-
-    // Write theme.json
-    await this.setCurrentTheme(data)
-
-    // Automatically save the imported theme to store
-    const themeName = basename(zipFilePath).replace(/\.(xtheme|zip)$/i, '')
-    const themesPath = this.getAppDataPath('themes')
-    await ensureDir(themesPath)
-    const destinationFile = join(themesPath, `${themeName}.xtheme`)
-    if (zipFilePath !== destinationFile) {
-      await copyFile(zipFilePath, destinationFile)
-    }
-
-    // Custom CSS lifecycle is bound to the theme: replace the current css file
-    // with whatever the imported theme ships (empty if it ships none).
-    await this.setCustomCss(importedCss)
-
-    return data
+  private applyArchive(source: string | Buffer, name: string, reapply = false) {
+    return this.themeWrites.runExclusive(async () => {
+      const { css, data } = await importThemeArchive(this.getAppDataPath(), source, name, reapply)
+      this.themeRevision++
+      this.emit('custom-css-changed', css)
+      return data
+    })
   }
 
   private getCustomCssPath() {
@@ -397,85 +339,38 @@ export class ThemeService extends AbstractService implements IThemeService {
 
   async setCustomCss(css: string): Promise<void> {
     await recoverRestore(this.app)
-    if (css.length > MAX_CSS_SIZE) {
+    if (Buffer.byteLength(css) > MAX_CSS_SIZE) {
       throw new Error('CSS content exceeds maximum size of 1 MB')
     }
-    await writeFile(this.getCustomCssPath(), css, 'utf-8')
-    this.emit('custom-css-changed', css)
+    await this.writeCurrent(async () => {
+      await writeFile(this.getCustomCssPath(), css, 'utf-8')
+      this.emit('custom-css-changed', css)
+    })
   }
+
+  private catalog = new Map<string, CommunityTheme>()
 
   async getCommunityThemes(): Promise<CommunityTheme[]> {
-    const response = await this.app.fetch(COMMUNITY_THEME_REGISTRY_URL, {
-      headers: { 'cache-control': 'no-cache' },
-    })
-    if (!response.ok) {
-      throw new Error(`Failed to fetch community themes: ${response.status}`)
-    }
-    const registry = await response.json() as { schemaVersion?: number; themes?: CommunityTheme[] }
-    if (registry.schemaVersion !== 1 || !Array.isArray(registry.themes)) {
-      throw new Error('Invalid community theme registry format')
-    }
-    return registry.themes.filter((item) => (
-      typeof item?.id === 'string'
-      && COMMUNITY_SLUG_RE.test(item.id)
-      && typeof item?.version === 'string'
-      && COMMUNITY_VERSION_RE.test(item.version)
-      && typeof item?.packageUrl === 'string'
-      && item.packageUrl.startsWith(COMMUNITY_THEME_ALLOWED_PREFIX)
-      && typeof item?.sha256 === 'string'
-      && COMMUNITY_SHA256_RE.test(item.sha256)
-    ))
+    this.catalog = await fetchCatalog(this.app.fetch)
+    return Array.from(this.catalog.values())
   }
 
-  async getCommunityThemeDownloads(ids: string[]): Promise<Record<string, number>> {
-    if (!ids.length) return {}
-    try {
-      const response = await this.app.fetch(
-        `${COMMUNITY_THEME_DOWNLOADS_API}?ids=${encodeURIComponent(ids.join(','))}`,
-        { headers: { 'cache-control': 'no-cache' } },
-      )
-      if (!response.ok) return {}
-      const payload = await response.json() as { counts?: Record<string, number> }
-      return payload && payload.counts && typeof payload.counts === 'object' ? payload.counts : {}
-    } catch {
-      return {}
-    }
+  async getCommunityThemeDownloads() {
+    return fetchCounts(this.app.fetch, Array.from(this.catalog.keys()))
   }
 
-  async installCommunityTheme(theme: CommunityTheme): Promise<ThemeData> {
+  async installCommunityTheme(key: string) {
     await recoverRestore(this.app)
-    if (!COMMUNITY_SLUG_RE.test(theme.id) || !COMMUNITY_VERSION_RE.test(theme.version)) {
-      throw new Error('Invalid community theme identifier')
-    }
-    if (!theme.packageUrl.startsWith(COMMUNITY_THEME_ALLOWED_PREFIX)) {
-      throw new Error('Untrusted community theme package URL')
-    }
-    if (!COMMUNITY_SHA256_RE.test(theme.sha256)) {
-      throw new Error('Invalid community theme checksum')
-    }
-    const response = await this.app.fetch(theme.packageUrl)
-    if (!response.ok) {
-      throw new Error(`Failed to download theme package: ${response.status}`)
-    }
-    const arrayBuffer = await response.arrayBuffer()
-    if (arrayBuffer.byteLength === 0 || arrayBuffer.byteLength > MAX_COMMUNITY_THEME_SIZE) {
-      throw new Error('Theme package size out of allowed bounds')
-    }
-    const buffer = Buffer.from(arrayBuffer)
-    const digest = createHash('sha256').update(buffer).digest('hex')
-    if (digest !== theme.sha256.toLowerCase()) {
-      throw new Error('Theme package SHA-256 verification failed')
-    }
-    const themesPath = this.getAppDataPath('themes')
-    await ensureDir(themesPath)
-    const destinationFile = join(themesPath, `${theme.id}-${theme.version}.xtheme`)
-    await writeFile(destinationFile, buffer)
-    const data = await this.importTheme(destinationFile)
-    this.app.fetch(COMMUNITY_THEME_DOWNLOADS_API, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id: `${theme.id}@${theme.version}` }),
-    }).catch(() => {})
-    return data
+    // Only the main process resolves the URL, size and checksum. IPC passes a plain key.
+    const theme = this.catalog.get(key)
+    if (!theme) throw new Error('Unknown community theme')
+    const name = `${theme.id}-${theme.version}`
+    const path = this.getAppDataPath('themes', `${name}.xtheme`)
+    const stored = existsSync(path)
+    if (stored && (await stat(path)).size !== theme.bytes) throw new Error('Theme name already in use')
+    const buffer = await downloadPackage(this.app.fetch, theme, stored ? await readFile(path) : undefined)
+    const data = await this.applyArchive(buffer, name, stored)
+    if (!stored) void recordDownload(this.app.fetch, key).catch(() => {})
+    return { data, downloaded: !stored }
   }
 }

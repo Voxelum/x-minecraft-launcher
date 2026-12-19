@@ -1,22 +1,15 @@
 AppAddInstanceDialog:
-  choiceTitle: Beberapa profil peluncuran terdeteksi. Silakan pilih salah satu
-    untuk diimpor.
+  choiceTitle: Beberapa profil peluncuran terdeteksi. Silakan pilih salah satu untuk diimpor.
   createTitle: Buat Game
   serverTitle: Masukkan alamat server Anda
 AppShareInstanceDialog:
-  editScopeDescription: Pilih berkas yang dapat diambil peer setelah menemukan
-    game yang sedang berjalan ini di LAN.
+  editScopeDescription: Pilih berkas yang dapat diambil peer setelah menemukan game yang sedang berjalan ini di LAN.
   editScopeTitle: Edit cakupan berbagi
   instanceToShare: Game yang sedang berjalan
-  alterDownloadDescription: Jika Anda tidak ingin mengacaukan instansi saat ini,
-    Anda juga dapat membuat instansi baru dari konfigurasi rekan Anda. Klik
-    tombol di bawah untuk membuat instansi.
+  alterDownloadDescription: Jika Anda tidak ingin mengacaukan instansi saat ini, Anda juga dapat membuat instansi baru dari konfigurasi rekan Anda. Klik tombol di bawah untuk membuat instansi.
   baseInfo: Pengaturan Dasar
-  description: Setelah Anda membagikan profil, tempat lain dapat mengunduh
-    berkas-berkas ini melalui PC Anda.
-  downloadDescription: Silakan verifikasi berkas yang diberikan oleh rekan Anda.
-    Pilih berkas yang ingin Anda unduh. Berkas tersebut akan ditempatkan di
-    instansi saat ini {name}.
+  description: Setelah Anda membagikan profil, tempat lain dapat mengunduh berkas-berkas ini melalui PC Anda.
+  downloadDescription: Silakan verifikasi berkas yang diberikan oleh rekan Anda. Pilih berkas yang ingin Anda unduh. Berkas tersebut akan ditempatkan di instansi saat ini {name}.
   downloadNotifyTitle: Unduh Instansi dari {user}
   downloadTitle: Unduh berkas dari rekan lain
   filesToDownload: Pilih berkas untuk diunduh
@@ -44,63 +37,43 @@ agent:
   bubbleQuickReplySend: "Kirim balasan"
   bubbleReply: "Buka obrolan"
   createSkinTitle: "Desain skin dengan AI"
-  createSkinDesc: "Jelaskan gaya yang kamu mau atau ubah skin saat ini — mendukung
-    Classic (4px) & Slim (3px) dengan lapisan 3D."
+  createSkinDesc: "Jelaskan gaya yang kamu mau atau ubah skin saat ini — mendukung Classic (4px) & Slim (3px) dengan lapisan 3D."
   createSkinCta: "Desain dengan AI"
-  createSkinPrompt: "Bantu saya mendesain skin Minecraft kustom. Tanyakan tema,
-    model lengan (Classic atau Slim), warna, dan pakaian yang saya inginkan."
+  createSkinPrompt: "Bantu saya mendesain skin Minecraft kustom. Tanyakan tema, model lengan (Classic atau Slim), warna, dan pakaian yang saya inginkan."
   createSkinChipNew: "Skin baru"
   createSkinChipRemix: "Ubah skin saya"
-  createSkinRemixPrompt: "Muat skin Minecraft saya saat ini agar kita bisa
-    menambahkan pakaian atau aksesori baru di lapisan terpisah."
+  createSkinRemixPrompt: "Muat skin Minecraft saya saat ini agar kita bisa menambahkan pakaian atau aksesori baru di lapisan terpisah."
   createBlueprintTitle: "Buat cetak biru dengan AI"
-  createBlueprintDesc: "Jelaskan rumah, menara, atau adegan dan AI akan membuat
-    cetak biru voxel 3D untuk dipratinjau dan diekspor."
+  createBlueprintDesc: "Jelaskan rumah, menara, atau adegan dan AI akan membuat cetak biru voxel 3D untuk dipratinjau dan diekspor."
   createBlueprintCta: "Buat dengan AI"
-  createBlueprintPrompt: "Bantu saya membangun cetak biru voxel Minecraft kustom.
-    Tanyakan jenis bangunan, gaya, dan ukurannya."
+  createBlueprintPrompt: "Bantu saya membangun cetak biru voxel Minecraft kustom. Tanyakan jenis bangunan, gaya, dan ukurannya."
   createBlueprintChipHouse: "Pondok nyaman"
-  createBlueprintHousePrompt: "Buat cetak biru pondok kayu dan batu abad
-    pertengahan yang nyaman dengan atap miring, teras lentera, dan perabot."
+  createBlueprintHousePrompt: "Buat cetak biru pondok kayu dan batu abad pertengahan yang nyaman dengan atap miring, teras lentera, dan perabot."
   createBlueprintChipTower: "Menara pengawas"
-  createBlueprintTowerPrompt: "Buat cetak biru menara pengawas batu abad
-    pertengahan dengan tangga spiral, benteng atas, dan lentera menyala."
+  createBlueprintTowerPrompt: "Buat cetak biru menara pengawas batu abad pertengahan dengan tangga spiral, benteng atas, dan lentera menyala."
   createResourcePackTitle: "Buat model & tekstur dengan AI"
-  createResourcePackDesc: "Desain blok/item 3D kustom atau tekstur ulang dan
-    ekspor langsung sebagai paket sumber daya aktif."
+  createResourcePackDesc: "Desain blok/item 3D kustom atau tekstur ulang dan ekspor langsung sebagai paket sumber daya aktif."
   createResourcePackCta: "Buat dengan AI"
-  createResourcePackPrompt: "Bantu saya membuat paket sumber daya Minecraft dengan
-    model 3D atau tekstur piksel. Tanyakan item atau blok apa yang ingin
-    didesain."
+  createResourcePackPrompt: "Bantu saya membuat paket sumber daya Minecraft dengan model 3D atau tekstur piksel. Tanyakan item atau blok apa yang ingin didesain."
   createResourcePackChipModel: "Item 3D kustom"
-  createResourcePackModelPrompt: "Bantu saya mendesain model item atau blok 3D
-    Minecraft kustom dan ekspor sebagai paket sumber daya."
+  createResourcePackModelPrompt: "Bantu saya mendesain model item atau blok 3D Minecraft kustom dan ekspor sebagai paket sumber daya."
   createResourcePackChipRetexture: "Tekstur ulang vanilla"
-  createResourcePackRetexturePrompt: "Bantu saya melihat dan menggambar ulang
-    tekstur blok atau item Minecraft vanilla menjadi paket sumber daya baru."
+  createResourcePackRetexturePrompt: "Bantu saya melihat dan menggambar ulang tekstur blok atau item Minecraft vanilla menjadi paket sumber daya baru."
   createDatapackTitle: "Buat paket data & struktur dengan AI"
-  createDatapackDesc: "Buat item kustom, blok interaktif, atau struktur dunia
-    alami lalu aktifkan langsung di dunia kamu."
+  createDatapackDesc: "Buat item kustom, blok interaktif, atau struktur dunia alami lalu aktifkan langsung di dunia kamu."
   createDatapackCta: "Buat dengan AI"
-  createDatapackPrompt: "Bantu saya membuat paket data atau struktur dunia untuk
-    penyimpanan Minecraft saya. Tanyakan fitur atau struktur yang saya mau."
+  createDatapackPrompt: "Bantu saya membuat paket data atau struktur dunia untuk penyimpanan Minecraft saya. Tanyakan fitur atau struktur yang saya mau."
   createDatapackChipItem: "Item & resep kustom"
-  createDatapackItemPrompt: "Bantu saya membuat paket data dengan item bermodel 3D
-    dan resep kerajinan untuk dunia saya."
+  createDatapackItemPrompt: "Bantu saya membuat paket data dengan item bermodel 3D dan resep kerajinan untuk dunia saya."
   createDatapackChipStructure: "Struktur alami"
-  createDatapackStructurePrompt: "Bantu saya membuat cetak biru struktur dan
-    mengemasnya sebagai paket data generasi alami untuk dunia saya."
-  accessRequiredHint: Berlangganan XMCL untuk menggunakan Agen bawaan, atau
-    konfigurasikan penyedia AI Anda sendiri di Pengaturan.
+  createDatapackStructurePrompt: "Bantu saya membuat cetak biru struktur dan mengemasnya sebagai paket data generasi alami untuk dunia saya."
+  accessRequiredHint: Berlangganan XMCL untuk menggunakan Agen bawaan, atau konfigurasikan penyedia AI Anda sendiri di Pengaturan.
   subscribeXmcl: Berlangganan XMCL
   callingTool: memanggil {name}…
   disabledPlaceholder: Agen dinonaktifkan
-  emptyHint: Minta agen untuk memeriksa instansi Anda, mengaktifkan/menonaktifkan
-    mod, membaca log, atau mendiagnosis crash.
+  emptyHint: Minta agen untuk memeriksa instansi Anda, mengaktifkan/menonaktifkan mod, membaca log, atau mendiagnosis crash.
   inputPlaceholder: Tanya agen… (Tekan Enter untuk mengirim, Shift+Enter untuk baris baru)
-  notConfiguredHint: Atur kunci API, model, dan endpoint yang kompatibel dengan
-    OpenAI di Pengaturan → Umum → Agen AI. Misalnya, gunakan OpenAI atau gateway
-    yang kompatibel dengan Claude.
+  notConfiguredHint: Atur kunci API, model, dan endpoint yang kompatibel dengan OpenAI di Pengaturan → Umum → Agen AI. Misalnya, gunakan OpenAI atau gateway yang kompatibel dengan Claude.
   notConfiguredTitle: Agen belum dikonfigurasi
   openSettings: Buka pengaturan
   reset: Atur ulang percakapan
@@ -108,12 +81,9 @@ agent:
   statusDisabled: Dinonaktifkan — kunci API tidak ditemukan
   statusReady: Siap
   statusWorking: Sedang bekerja…
-  suggestion1: Tingkatkan instansi ini ke versi Minecraft yang lebih baru, dan
-    perbarui mod agar cocok
-  suggestion2: Mod saya mengalami crash — cari penyebabnya dan beri tahu saya cara
-    memperbaikinya
-  suggestion3: 'Buat modpack: cari mod untuk fitur yang saya inginkan dan pasang
-    ke dalam instansi ini'
+  suggestion1: Tingkatkan instansi ini ke versi Minecraft yang lebih baru, dan perbarui mod agar cocok
+  suggestion2: Mod saya mengalami crash — cari penyebabnya dan beri tahu saya cara memperbaikinya
+  suggestion3: 'Buat modpack: cari mod untuk fitur yang saya inginkan dan pasang ke dalam instansi ini'
   thinking: berpikir…
   title: Agen XMCL
   toggleHint: untuk beralih
@@ -135,8 +105,7 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: Laporan kompatibilitas mod
   passiveModDiagnosisError: Diagnosis kompatibilitas gagal
-  passiveModDiagnosisSummary: '{checked} mod diperiksa · {incompatibilities}
-    ketidakcocokan · {duplicates} duplikat'
+  passiveModDiagnosisSummary: '{checked} mod diperiksa · {incompatibilities} ketidakcocokan · {duplicates} duplikat'
   passiveModDuplicate: 'Duplikat {mod}: {files}'
   passiveModInstalled: terinstal {version}
   toolArguments: Argumen
@@ -159,39 +128,32 @@ agent:
   preview3dGui: "GUI"
   preview3dThirdPerson: "Orang ke-3"
   preview3dFirstPerson: "Orang ke-1"
-  aiBalanceInsufficient: "Saldo XMCL Together kamu tidak cukup untuk pemecahan
-    masalah AI tambahan. Silakan isi saldo di Multipemain → Penagihan."
+  aiBalanceInsufficient: "Saldo XMCL Together kamu tidak cukup untuk pemecahan masalah AI tambahan. Silakan isi saldo di Multipemain → Penagihan."
 ago:
   day: '{duration} hari yang lalu | {duration} hari yang lalu'
   hour: '{duration} jam yang lalu | {duration} jam yang lalu'
   minute: '{duration} menit yang lalu | {duration} menit yang lalu'
   second: '{duration} detik yang lalu | {duration} detik yang lalu'
 askAICrash:
-  agentNotConfigured: Tambahkan penyedia AI dan kunci API di Pengaturan agar agen
-    bawaan peluncur mendiagnosis dan memperbaikinya untuk Anda.
+  agentNotConfigured: Tambahkan penyedia AI dan kunci API di Pengaturan agar agen bawaan peluncur mendiagnosis dan memperbaikinya untuk Anda.
   askAgent: Diagnosis dengan agen AI bawaan
   copyPrompt: Salin perintah untuk bertanya kepada AI
-  description: Biarkan AI membantu Anda memahami crash game! Ikuti petunjuk di
-    bawah untuk bertanya kepada AI tentang crash game ini!
+  description: Biarkan AI membantu Anda memahami crash game! Ikuti petunjuk di bawah untuk bertanya kepada AI tentang crash game ini!
   orExternal: atau gunakan AI eksternal
   selectPlatform: Buka platform AI dan tempel perintah yang baru saja Anda salin.
   setupAgent: Siapkan agen AI
 authProfileAddedNotification: Profil Autentikasi {name} Ditambahkan
 bedrock:
-  description: Minecraft Bedrock Edition dipasang dan diluncurkan melalui
-    Microsoft Store. Anda harus memiliki lisensi Bedrock di akun Microsoft Anda.
+  description: Minecraft Bedrock Edition dipasang dan diluncurkan melalui Microsoft Store. Anda harus memiliki lisensi Bedrock di akun Microsoft Anda.
   install: Dapatkan dari Microsoft Store
   installFailed: Gagal membuka Microsoft Store
   installed: 'Terpasang: {version}'
   launchHint: Gunakan tombol Luncurkan untuk memulai Bedrock Edition.
   installBedrockVersion: Mengunduh Bedrock {version}
-  licenseRequired: Masuk dengan akun Microsoft yang memiliki Minecraft untuk
-    memasang dan memainkan Bedrock Edition.
+  licenseRequired: Masuk dengan akun Microsoft yang memiliki Minecraft untuk memasang dan memainkan Bedrock Edition.
   refresh: Segarkan
   versionsTitle: Pengelola versi
-  versionsHint: Unduh beberapa versi Bedrock dari server Microsoft dan beralih di
-    antaranya. Hanya satu versi dapat didaftarkan dengan Windows pada satu
-    waktu, jadi memainkan suatu versi akan mendaftarkannya kembali.
+  versionsHint: Unduh beberapa versi Bedrock dari server Microsoft dan beralih di antaranya. Hanya satu versi dapat didaftarkan dengan Windows pada satu waktu, jadi memainkan suatu versi akan mendaftarkannya kembali.
   versionsError: Gagal memuat daftar versi. Periksa jaringan Anda dan coba lagi.
   channel: Saluran
   channelRelease: Rilis
@@ -201,8 +163,7 @@ bedrock:
   play: Mainkan
   download: Unduh
   installedTag: Terpasang
-  developerModeRequired: Mendaftarkan versi yang diunduh memerlukan Mode
-    Pengembang Windows. Mengaktifkannya memerlukan izin administrator.
+  developerModeRequired: Mendaftarkan versi yang diunduh memerlukan Mode Pengembang Windows. Mengaktifkannya memerlukan izin administrator.
   enableDeveloperMode: Aktifkan Mode Pengembang
   enableDeveloperModeFailed: Gagal mengaktifkan Mode Pengembang
   downloadFailed: Gagal mengunduh Bedrock {version}
@@ -231,8 +192,7 @@ backup:
   modsListOnly: Hanya daftar mod (ringan)
   modsNone: Kecualikan mod
   noInstancesFound: Tidak ada instance yang ditemukan di peluncur.
-  excludeLibrariesNotice: File pustaka inti, aset Minecraft, dan cache sementara
-    dikecualikan secara otomatis agar ukuran arsip tetap ringkas.
+  excludeLibrariesNotice: File pustaka inti, aset Minecraft, dan cache sementara dikecualikan secara otomatis agar ukuran arsip tetap ringkas.
   create: Buat Cadangan
   createTitle: Buat Arsip Cadangan XMCL
   saveDialogTitle: Simpan Arsip Cadangan XMCL
@@ -289,29 +249,23 @@ backup:
   restoreThemesHint: Instal ulang tema, CSS kustom, dan media latar belakang
   noLauncherDataInBackup: Tidak ada pengaturan atau tema peluncur dalam arsip cadangan ini.
   conflictStrategyTitle: Penanganan Konflik Nama Instance
-  conflictRename: Pertahankan yang ada dan ganti nama instance yang dipulihkan
-    (mis. name-restored)
+  conflictRename: Pertahankan yang ada dan ganti nama instance yang dipulihkan (mis. name-restored)
   conflictOverwrite: Timpa file instance yang ada
   conflictSkip: Lewati instance yang sudah ada di disk
   restoreError: Gagal memulihkan cadangan
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check
-    the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Buat Cadangan
-  createBackupDescription: Simpan pengaturan peluncur, koleksi, tema kustom, dan
-    instance ke satu file arsip portabel.
+  createBackupDescription: Simpan pengaturan peluncur, koleksi, tema kustom, dan instance ke satu file arsip portabel.
   restoreBackupTitle: Pulihkan Cadangan
-  restoreBackupDescription: Pulihkan pengaturan, tema, koleksi, atau instance dari
-    arsip cadangan yang disimpan sebelumnya.
+  restoreBackupDescription: Pulihkan pengaturan, tema, koleksi, atau instance dari arsip cadangan yang disimpan sebelumnya.
   portableArchiveNoticeTitle: Cadangan Satu File Portabel
-  portableArchiveNoticeDescription: Cadangan disimpan sebagai arsip .xmclbackup
-    tunggal yang mudah disalin ke USB atau disinkronkan ke cloud.
+  portableArchiveNoticeDescription: Cadangan disimpan sebagai arsip .xmclbackup tunggal yang mudah disalin ke USB atau disinkronkan ke cloud.
   autoBackupTitle: Cadangan Otomatis Latar Belakang
-  autoBackupDescription: Cadangkan satu atau beberapa instance yang dipilih secara
-    otomatis di latar belakang sesuai jadwal
+  autoBackupDescription: Cadangkan satu atau beberapa instance yang dipilih secara otomatis di latar belakang sesuai jadwal
   autoBackupStatusRunning: Mencadangkan...
   autoBackupStatusEnabled: Aktif
   autoBackupStatusDisabled: Nonaktif
@@ -434,8 +388,7 @@ curseforgeCategory:
 dataMigration:
   apply: Mulai migrasi
   placeholder: Silakan klik di sini untuk memilih direktori
-  setRootCause: Anda akan kehilangan data (peta, paket sumber daya, mod) jika
-    menutup peluncur selama proses migrasi!
+  setRootCause: Anda akan kehilangan data (peta, paket sumber daya, mod) jika menutup peluncur selama proses migrasi!
   setRootDescription: Ini akan mengubah lokasi penyimpanan peluncur.
   setRootTitle: Ubah lokasi penyimpanan
   unknownError: Kesalahan Tidak Dikenal! Silakan coba lagi atau hubungi pengembang!
@@ -479,14 +432,12 @@ diagnosis:
     name: Tidak dapat menemukan Java untuk meluncurkan Minecraft!
   missingLibraries:
     message: Peluncur akan memasang pustaka untuk Anda
-    name: Pustaka {name} Hilang | Pustaka {name} Hilang | {count} Pustaka Hilang |
-      {count} Pustaka Hilang
+    name: Pustaka {name} Hilang | Pustaka {name} Hilang | {count} Pustaka Hilang | {count} Pustaka Hilang
   missingVersion:
     message: Klik untuk memasang versi ini
     name: Versi {version} belum terpasang!
   unresolvedFiles:
-    description: '{count} berkas tidak dapat diselesaikan selama instalasi | {count}
-      berkas tidak dapat diselesaikan selama instalasi'
+    description: '{count} berkas tidak dapat diselesaikan selama instalasi | {count} berkas tidak dapat diselesaikan selama instalasi'
     title: Berkas yang belum diselesaikan
   unzipFileNotFound:
     description: Tidak dapat menemukan {file}
@@ -521,58 +472,40 @@ errors:
   bedrockNotInstalled: Minecraft Bedrock Edition belum terpasang.
   bedrockLaunchFailed: Gagal meluncurkan Minecraft Bedrock Edition.
   bedrockInstallFailed: Gagal memasang Minecraft Bedrock Edition.
-  bedrockDownloadUrlUnavailable: Versi Bedrock ini tidak tersedia untuk akun
-    Microsoft saat ini. Versi Beta dan Pratinjau memerlukan akun yang terdaftar
-    dalam program beta Minecraft.
+  bedrockDownloadUrlUnavailable: Versi Bedrock ini tidak tersedia untuk akun Microsoft saat ini. Versi Beta dan Pratinjau memerlukan akun yang terdaftar dalam program beta Minecraft.
   bedrockDeveloperModeRequired: Mode Pengembang Windows diperlukan untuk mendaftarkan versi Bedrock ini.
   bedrockRegisterFailed: Gagal mendaftarkan versi Bedrock ini dengan Windows.
   bedrockVersionNotFound: Versi Bedrock ini tidak terpasang secara lokal.
-  BadForgeInstallerJarError: Tidak dapat mengurai berkas jar penginstal Forge.
-    Mungkin Forge memiliki format berkas penginstal baru? Hubungi pengembang
-    jika masalah ini berlanjut.
+  BadForgeInstallerJarError: Tidak dapat mengurai berkas jar penginstal Forge. Mungkin Forge memiliki format berkas penginstal baru? Hubungi pengembang jika masalah ini berlanjut.
   BadInstanceType: 'Bukan instansi yang valid: {type}'
   BodyTimeoutError: Batas waktu HTTP Body habis
   ChecksumNotMatchError: Checksum tidak cocok! Diharapkan {expect}. Aktual {actual}.
   ConnectTimeoutError: Batas waktu koneksi ke server habis.
-  CorruptedResourceMetadata: Mendeteksi dan menghapus metadata yang rusak pada
-    {count} sumber daya. Berkas masih berfungsi, tetapi atribusi
-    Modrinth/CurseForge mereka hilang dan akan dideteksi ulang secara otomatis.
+  CorruptedResourceMetadata: Mendeteksi dan menghapus metadata yang rusak pada {count} sumber daya. Berkas masih berfungsi, tetapi atribusi Modrinth/CurseForge mereka hilang dan akan dideteksi ulang secara otomatis.
   DNSNotFoundError: Kesalahan pencarian DNS
-  DatabaseNotOpened: Database tidak dibuka! Peluncur tidak akan berfungsi dengan
-    baik! Silakan pilih direktori data yang dapat diakses oleh peluncur. Anda
-    dapat mencoba mengatur ulang folder data utama di halaman pengaturan.
-  DiskIsFull: Disk Anda penuh! Tidak dapat menulis apa pun ke disk! Semua fitur
-    mungkin tidak berfungsi!
+  DatabaseNotOpened: Database tidak dibuka! Peluncur tidak akan berfungsi dengan baik! Silakan pilih direktori data yang dapat diakses oleh peluncur. Anda dapat mencoba mengatur ulang folder data utama di halaman pengaturan.
+  DiskIsFull: Disk Anda penuh! Tidak dapat menulis apa pun ke disk! Semua fitur mungkin tidak berfungsi!
   DownloadAggregateError: Gagal mengunduh berkas.
-  DownloadFileSystemError: Kesalahan saat mengakses jalur berkas unduhan. Pastikan
-    peluncur memiliki izin untuk menulis padanya.
+  DownloadFileSystemError: Kesalahan saat mengakses jalur berkas unduhan. Pastikan peluncur memiliki izin untuk menulis padanya.
   HeadersTimeoutError: Batas waktu HTTP Header habis
   InstallBackendUnresponsive:
-    body: Proses latar belakang peluncur berhenti merespons, sehingga instalasi
-      tidak dapat selesai. Silakan tutup sepenuhnya dan luncurkan kembali
-      peluncur, lalu coba lagi.
+    body: Proses latar belakang peluncur berhenti merespons, sehingga instalasi tidak dapat selesai. Silakan tutup sepenuhnya dan luncurkan kembali peluncur, lalu coba lagi.
     title: Peluncur tidak merespons
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Gagal memasang berkas Minecraft
   InstallNetworkError:
-    body: Masalah jaringan menginterupsi instalasi. Periksa koneksi internet atau
-      proksi Anda dan coba lagi.
+    body: Masalah jaringan menginterupsi instalasi. Periksa koneksi internet atau proksi Anda dan coba lagi.
     title: Tidak dapat mengunduh berkas Minecraft
   InstallPermissionDenied:
-    body: Alat anti-virus atau izin folder terbatas memblokir instalasi. Tambahkan
-      peluncur ke daftar pengecualian AV Anda, atau pilih folder data utama yang
-      berbeda di pengaturan peluncur.
+    body: Alat anti-virus atau izin folder terbatas memblokir instalasi. Tambahkan peluncur ke daftar pengecualian AV Anda, atau pilih folder data utama yang berbeda di pengaturan peluncur.
     title: Tidak dapat menulis ke folder peluncur
   NotFoundError: 404 Tidak Ditemukan
   SocketError: Kesalahan soket server
 eula:
-  body: Dengan mencentang kotak pilihan, Anda menunjukkan persetujuan Anda
-    terhadap {eula} Minecraft.
+  body: Dengan mencentang kotak pilihan, Anda menunjukkan persetujuan Anda terhadap {eula} Minecraft.
 exception:
-  http: Permintaan HTTP ke {url} gagal. Kode status {statusCode}. {code}. Silakan
-    coba lagi atau periksa jaringan Anda. Jika kesalahan ini berlanjut, silakan
-    kirim laporan ke tim pengembang.
+  http: Permintaan HTTP ke {url} gagal. Kode status {statusCode}. {code}. Silakan coba lagi atau periksa jaringan Anda. Jika kesalahan ini berlanjut, silakan kirim laporan ke tim pengembang.
 exportModpack:
   name: Ekspor Modpack
 extensions:
@@ -630,16 +563,12 @@ feedback:
   github: Masalah Github
   githubDescription: Buka Masalah Github untuk menyampaikan pendapat Anda
   githubOpenIssue: Github
-  hint: Klik tombol untuk membuat laporan dan hubungi tim pengembang. Laporan akan
-    berisi info perangkat Anda termasuk jenis sistem operasi, versi, nama
-    pengguna (di sistem operasi Anda), dll.
+  hint: Klik tombol untuk membuat laporan dan hubungi tim pengembang. Laporan akan berisi info perangkat Anda termasuk jenis sistem operasi, versi, nama pengguna (di sistem operasi Anda), dll.
   kook: Kook
-  kookDescription: Kook adalah aplikasi alternatif untuk Discord bagi pengguna di
-    Tiongkok Daratan
+  kookDescription: Kook adalah aplikasi alternatif untuk Discord bagi pengguna di Tiongkok Daratan
   name: Umpan Balik
   qq: Grup QQ
-  qqDescription: 'Masuk ke grup QQ umpan balik dan bicara langsung dengan pembuat.
-    Nomor Grup: {number}'
+  qqDescription: 'Masuk ke grup QQ umpan balik dan bicara langsung dengan pembuat. Nomor Grup: {number}'
   qqEnterGroup: Gabung
   reddit: Reddit
   redditDescription: Bergabunglah dengan komunitas subreddit r/XMCL
@@ -669,12 +598,9 @@ importModpack:
   invalidUrl: Masukkan URL yang valid (http:// atau https://)
   selectVersion: Pilih versi modpack
   selectVersionDescription: 'Pilih versi {name} yang ingin dipasang:'
-  pmcProtected: Planet Minecraft dilindungi oleh Cloudflare. Salin tautan unduhan
-    langsung atau tautan cermin dari halaman tersebut.
+  pmcProtected: Planet Minecraft dilindungi oleh Cloudflare. Salin tautan unduhan langsung atau tautan cermin dari halaman tersebut.
   netdiskTitle: Unduh dari penyimpanan awan
-  netdiskDescription: Versi modpack ini tersedia di penyimpanan awan eksternal.
-    Klik di bawah untuk membuka halaman unduhan di peramban, lalu seret dan
-    lepas berkas .zip atau .mrpack yang telah diunduh ke XMCL.
+  netdiskDescription: Versi modpack ini tersedia di penyimpanan awan eksternal. Klik di bawah untuk membuka halaman unduhan di peramban, lalu seret dan lepas berkas .zip atau .mrpack yang telah diunduh ke XMCL.
   openNetdisk: Buka penyimpanan awan
   netdiskOpened: Tautan penyimpanan awan telah dibuka di peramban dan disalin ke papan klip.
   noReleasesFound: Tidak ditemukan rilis modpack .mrpack atau .zip di repositori ini.
@@ -728,8 +654,7 @@ instance:
   deleteFailedPermission: Program lain sedang menggunakan berkas ini
   deleteFile: Hapus Berkas Instansi
   deleteHint: Data instansi akan dihapus dari disk selamanya. Apakah Anda yakin?
-  deleteHintBedrock: Minecraft Bedrock Edition dan semua datanya akan sepenuhnya
-    dihapus dari komputer Anda. Apakah Anda yakin?
+  deleteHintBedrock: Minecraft Bedrock Edition dan semua datanya akan sepenuhnya dihapus dari komputer Anda. Apakah Anda yakin?
   duplicate: Duplikat Game
   duplicatedName: Nama Duplikat
   envVarKey: Kunci
@@ -738,8 +663,7 @@ instance:
   envVarValuePlaceholder: nilai
   fileApi: URL API server berkas sinkronisasi
   fileApiHint: URL untuk menyinkronkan berkas instansi dari server konfigurasi jarak jauh.
-  fileApiPlaceholder: Silakan masukkan URL sinkronisasi jarak jauh di sini jika
-    Anda ingin mempertahankan sinkronisasi sumber daya
+  fileApiPlaceholder: Silakan masukkan URL sinkronisasi jarak jauh di sini jika Anda ingin mempertahankan sinkronisasi sumber daya
   fullscreen: Layar Penuh
   height: Tinggi
   hideCard: Sembunyikan kartu ini
@@ -751,8 +675,7 @@ instance:
   lastPlayed: Terakhir Dimainkan
   launchArguments: Pratinjau Argumen Peluncuran
   launchServer: Luncurkan server localhost
-  linkFileDesc: Ini akan menimpa {file} lokal instansi dengan {file} global.
-    Apakah Anda yakin ingin menghubungkannya?
+  linkFileDesc: Ini akan menimpa {file} lokal instansi dengan {file} global. Apakah Anda yakin ingin menghubungkannya?
   linkFileTitle: Apakah Anda yakin ingin menghubungkan {file}?
   mcOptions: Opsi Minecraft
   mcOptionsHint: Argumen peluncuran Minecraft tambahan
@@ -799,17 +722,14 @@ instanceAutoGroup:
   title: 'Urutkan otomatis ke dalam folder'
   subtitle: 'Pilih cara mengatur instans Anda di bilah sisi & «Milik Saya»'
   autoRouteTitle: 'Urutkan otomatis instans baru saat dibuat / diunduh'
-  autoRouteDescription: 'Modpack yang baru diimpor atau diunduh akan otomatis
-    dimasukkan ke folder yang sesuai.'
+  autoRouteDescription: 'Modpack yang baru diimpor atau diunduh akan otomatis dimasukkan ke folder yang sesuai.'
   strategySection: 'Strategi Pengelompokan'
   byModloader: 'Berdasarkan Modloader'
-  byModloaderDescription: 'Kelompokkan instans berdasarkan Forge, Fabric,
-    NeoForge, Quilt, Vanilla, dan Bedrock.'
+  byModloaderDescription: 'Kelompokkan instans berdasarkan Forge, Fabric, NeoForge, Quilt, Vanilla, dan Bedrock.'
   byVersion: 'Berdasarkan Versi Minecraft'
   byVersionDescription: 'Kelompokkan instans berdasarkan generasi rilis, terbaru terlebih dahulu.'
   bySource: 'Berdasarkan Platform & Sumber'
-  bySourceDescription: 'Kelompokkan instans berdasarkan Modrinth, CurseForge, FTB,
-    Server, atau Kustom.'
+  bySourceDescription: 'Kelompokkan instans berdasarkan Modrinth, CurseForge, FTB, Server, atau Kustom.'
   active: 'Aktif'
   ungroupAll: 'Batalkan Semua Grup'
   sortAllNow: 'Urutkan Semua Sekarang'
@@ -827,31 +747,24 @@ instanceInstallSkip:
   ignore: Abaikan
   skip: Lewati
   title: Sumber berkas berpotensi rusak
-  warning: Beberapa berkas diunduh beberapa kali dengan checksum yang tidak cocok.
-    Ini mungkin karena checksum asli salah. Silakan periksa. Jika Anda
-    mengonfirmasi berkas saat ini valid, Anda dapat melewati pemeriksaan
-    validasi.
+  warning: Beberapa berkas diunduh beberapa kali dengan checksum yang tidak cocok. Ini mungkin karena checksum asli salah. Silakan periksa. Jika Anda mengonfirmasi berkas saat ini valid, Anda dapat melewati pemeriksaan validasi.
 instanceLauncher:
   search: Cari instansi...
   showAll: Tampilkan Semua Instansi
   title: Semua Instansi
 instanceSetting:
   disableAuthlibInjector: Nonaktifkan authlib-injector
-  disableAuthlibInjectorDescription: Jika Anda menggunakan sistem skin pihak
-    ketiga, authlib-injector dapat membantu Anda menampilkan skin dalam game.
+  disableAuthlibInjectorDescription: Jika Anda menggunakan sistem skin pihak ketiga, authlib-injector dapat membantu Anda menampilkan skin dalam game.
   disableElyByAuthlib: Nonaktifkan pengganti authlib ely.by
-  disableElyByAuthlibDescription: Ely.by memiliki pengganti authlib unik untuk
-    menampilkan skin secara universal di server mana pun.
+  disableElyByAuthlibDescription: Ely.by memiliki pengganti authlib unik untuk menampilkan skin secara universal di server mana pun.
   fastLaunch: Peluncuran Turbo
   fastLaunchHint: Abaikan status pengguna dan masalah yang ada yang belum diperbaiki
   hideLauncher: Sembunyikan peluncur setelah meluncurkan game
   icon: Pilih gambar
   showLog: Tampilkan Log Minecraft
-  showLogHint: Ini akan memunculkan jendela untuk mengalirkan log Minecraft
-    setelah game dimulai
+  showLogHint: Ini akan memunculkan jendela untuk mengalirkan log Minecraft setelah game dimulai
   syncGameLanguage: Sinkronkan Bahasa Game
-  syncGameLanguageDescription: Sinkronkan bahasa Minecraft secara otomatis dengan
-    bahasa peluncur saat memulai
+  syncGameLanguageDescription: Sinkronkan bahasa Minecraft secara otomatis dengan bahasa peluncur saat memulai
 instanceTemplate:
   ftb: Ini adalah modpack FTB
   preview: Pratinjau Modpack
@@ -859,30 +772,24 @@ instanceUpdate:
   preserveClientData: "Pertahankan pengaturan klien pribadi & data peta ({count})"
   basic: Pembaruan Pengaturan
   files: Pembaruan Berkas
-  loaderChanged: Modloader instansi ini telah diubah. Modloader lama adalah
-    {modloader}, dan modloader baru adalah {newModloader}.
+  loaderChanged: Modloader instansi ini telah diubah. Modloader lama adalah {modloader}, dan modloader baru adalah {newModloader}.
   noFiles: Tidak ada perubahan berkas
   summary: Tambah {add} berkas. Hapus {remove} berkas. Pertahankan {keep} berkas.
   title: Perbarui Instansi
   update: Mulai Pembaruan
 instances:
   add: Buat Game
-  addCurseForgeDescription: Impor dari folder data CurseForge. Anda perlu memilih
-    folder data utama CurseForge
+  addCurseForgeDescription: Impor dari folder data CurseForge. Anda perlu memilih folder data utama CurseForge
   addDescription: Buat instansi baru dari awal
   addMMCDescription: Impor instansi MultiMC yang ada. Anda perlu memilih folder data dari MultiMC.
-  addModrinthDescription: Impor instansi Modrinth yang ada. Anda perlu memilih
-    folder data utama Modrinth.
+  addModrinthDescription: Impor instansi Modrinth yang ada. Anda perlu memilih folder data utama Modrinth.
   addPrismDescription: Impor instansi PrismLauncher yang ada.
   addVanilla: Buat dari Minecraft mirip vanilla
-  addVanillaDescription: Impor dari folder .minecraft umum. Ini akan menduplikat
-    profil game asli ke XMCL.
+  addVanillaDescription: Impor dari folder .minecraft umum. Ini akan menduplikat profil game asli ke XMCL.
   edition: Edisi
   editionJava: Edisi Java
   editionBedrock: Edisi Bedrock
-  editionBedrockHint: Bedrock Edition diluncurkan melalui aplikasi Microsoft
-    Store. Anda harus memiliki lisensi Bedrock. Mod, paket sumber daya, dan
-    fitur khusus Java lainnya tidak tersedia.
+  editionBedrockHint: Bedrock Edition diluncurkan melalui aplikasi Microsoft Store. Anda harus memiliki lisensi Bedrock. Mod, paket sumber daya, dan fitur khusus Java lainnya tidak tersedia.
   editionBedrockWindowsOnly: Bedrock Edition hanya didukung pada build Windows.
   fix: Perbaiki
   folder: Folder
@@ -891,11 +798,7 @@ instances:
   loadingFiles: Memuat Berkas Modpack
   instanceCount: '{count} instance'
   linkSharedFolders: Bagikan folder antar instance
-  linkSharedFoldersHint: Buat folder ini sebagai tautan ke folder bersama peluncur
-    sehingga instance ini membagikan kontennya dengan setiap instance tertaut
-    lainnya. Ini bukan salinan — perubahan yang dibuat dalam satu instance
-    muncul di semua instance. Folder yang tidak dicentang tetap bersifat pribadi
-    untuk instance ini.
+  linkSharedFoldersHint: Buat folder ini sebagai tautan ke folder bersama peluncur sehingga instance ini membagikan kontennya dengan setiap instance tertaut lainnya. Ini bukan salinan — perubahan yang dibuat dalam satu instance muncul di semua instance. Folder yang tidak dicentang tetap bersifat pribadi untuk instance ini.
   linkFailed: Gagal menautkan folder {folder} ke folder bersama
 items:
   count: '{count} item'
@@ -904,8 +807,7 @@ java:
   allocatedLong: Gunakan Java default sistem
   allocatedShort: Dialokasikan Otomatis
   allocation: Dialokasikan
-  autoHint: Min bertambah seiring jumlah mod terpasang; maks menggunakan memori
-    sistem yang tersedia.
+  autoHint: Min bertambah seiring jumlah mod terpasang; maks menggunakan memori sistem yang tersedia.
   change: Ubah
   importedJava: Java eksternal
   importedJavaHint: Diimpor secara manual dari berkas
@@ -955,67 +857,46 @@ launchBlocked:
     description: Beberapa kesalahan menyebabkan peluncuran gagal.
     title: Peluncuran Gagal
   launchInvalidJavaPath:
-    description: Java yang dipilih hilang atau tidak valid. Silakan pilih yang baru.
-      <span class="highlight"> {javaPath} </span>
+    description: Java yang dipilih hilang atau tidak valid. Silakan pilih yang baru. <span class="highlight"> {javaPath} </span>
     title: Jalur Java Tidak Valid
   launchJavaNoPermission:
-    description: Peluncur tidak memiliki izin untuk mengeksekusi Java <span
-      class="highlight"> {javaPath} </span>. Ubah izin berkas Java atau
-      tingkatkan izin peluncur.
+    description: Peluncur tidak memiliki izin untuk mengeksekusi Java <span class="highlight"> {javaPath} </span>. Ubah izin berkas Java atau tingkatkan izin peluncur.
     title: Tidak ada izin untuk meluncurkan
   launchNoProperJava:
-    description: Tidak ada Java yang tepat yang dapat dipilih untuk meluncurkan
-      game. ({javaPath} tidak valid?)
+    description: Tidak ada Java yang tepat yang dapat dipilih untuk meluncurkan game. ({javaPath} tidak valid?)
     title: Tidak menemukan Java yang tepat
   launchNoVersionInstalled:
-    description: Tidak dapat menyelesaikan versi <span
-      class="highlight">{version}</span> untuk meluncurkan.
+    description: Tidak dapat menyelesaikan versi <span class="highlight">{version}</span> untuk meluncurkan.
     title: Tidak ada versi yang dipilih
   launchSpawnProcessFailed:
-    description: Silakan periksa Java Anda, atau berikan lebih banyak izin ke
-      peluncur dan coba lagi. Jika ini masih tidak berfungsi, silakan hubungi
-      pengembang.
+    description: Silakan periksa Java Anda, atau berikan lebih banyak izin ke peluncur dan coba lagi. Jika ini masih tidak berfungsi, silakan hubungi pengembang.
     title: Gagal memulai proses game
-  unexpectedText: Ini tidak terduga. Anda dapat memulai ulang peluncur untuk
-    mengurangi masalah. Silakan hubungi pembuat jika masalah ini terjadi lagi.
+  unexpectedText: Ini tidak terduga. Anda dapat memulai ulang peluncur untuk mengurangi masalah. Silakan hubungi pembuat jika masalah ini terjadi lagi.
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL tidak dapat memulihkan informasi tampilan X11 dari sesi
-      desktop Anda. Mulai ulang XMCL dari terminal di sesi desktop saat ini,
-      atau keluar dan masuk kembali.
-    noGraphicalSession: XMCL tidak berjalan dalam sesi desktop grafis. Mulai XMCL
-      dari sesi desktop Anda sebelum meluncurkan Minecraft.
-    sandboxDenied: Sandbox aplikasi tidak dapat mengakses X11. Berikan XMCL akses ke
-      soket X11 di izin Flatpak Anda, lalu mulai ulang XMCL.
+    environmentMissing: XMCL tidak dapat memulihkan informasi tampilan X11 dari sesi desktop Anda. Mulai ulang XMCL dari terminal di sesi desktop saat ini, atau keluar dan masuk kembali.
+    noGraphicalSession: XMCL tidak berjalan dalam sesi desktop grafis. Mulai XMCL dari sesi desktop Anda sebelum meluncurkan Minecraft.
+    sandboxDenied: Sandbox aplikasi tidak dapat mengakses X11. Berikan XMCL akses ke soket X11 di izin Flatpak Anda, lalu mulai ulang XMCL.
     title: Tampilan X11 tidak tersedia
-    xwaylandMissing: Minecraft membutuhkan XWayland dalam sesi Wayland ini. Instal
-      paket XWayland yang disediakan oleh distribusi Linux Anda, lalu keluar dan
-      masuk kembali.
-    xwaylandNotRunning: XWayland terinstal tetapi tidak ada tampilan X11 yang
-      berjalan. Aktifkan XWayland dalam konfigurasi komposit Anda, lalu keluar
-      dan masuk kembali.
+    xwaylandMissing: Minecraft membutuhkan XWayland dalam sesi Wayland ini. Instal paket XWayland yang disediakan oleh distribusi Linux Anda, lalu keluar dan masuk kembali.
+    xwaylandNotRunning: XWayland terinstal tetapi tidak ada tampilan X11 yang berjalan. Aktifkan XWayland dalam konfigurasi komposit Anda, lalu keluar dan masuk kembali.
 launchFailed:
   crash: Game Crash!!
   description: Tidak ada laporan crash. Ini adalah log kesalahan dan log terbaru.
   elyByAuthlib:
-    description: Pengganti authlib Ely.by digunakan untuk Minecraft versi {version},
-      tetapi versi ini mungkin tidak sepenuhnya kompatibel.
-    suggestion: Anda dapat menonaktifkan pengganti authlib Ely.by di pengaturan
-      instansi untuk menghindari masalah ini.
+    description: Pengganti authlib Ely.by digunakan untuk Minecraft versi {version}, tetapi versi ini mungkin tidak sepenuhnya kompatibel.
+    suggestion: Anda dapat menonaktifkan pengganti authlib Ely.by di pengaturan instansi untuk menghindari masalah ini.
     title: Masalah Kompatibilitas Authlib Ely.by
   failedToLaunch: Gagal meluncurkan game
   latestLog: Log Terbaru
   title: Game Keluar dengan Kode Tidak Normal
 launchPreExecuteCommandFailed:
-  description: 'Perintah pra-eksekusi gagal dengan kesalahan: {error}. Periksa
-    perintah dan coba lagi.'
+  description: 'Perintah pra-eksekusi gagal dengan kesalahan: {error}. Periksa perintah dan coba lagi.'
   title: Perintah Pra-Eksekusi Gagal
 launchStatus:
   assigningMemory: Mengalokasikan memori
   checkingJavaUpdate: Memeriksa pembaruan Java
   confirmingJavaUpdate: Menunggu konfirmasi pembaruan Java
-  elyByWarning: Pengganti authlib Ely.by diaktifkan. Beberapa versi Minecraft
-    mungkin tidak kompatibel dan dapat crash. Anda dapat menonaktifkannya di
-    pengaturan instansi jika terjadi masalah.
+  elyByWarning: Pengganti authlib Ely.by diaktifkan. Beberapa versi Minecraft mungkin tidak kompatibel dan dapat crash. Anda dapat menonaktifkannya di pengaturan instansi jika terjadi masalah.
   exit: Keluar Game?
   injectingAuthLib: Menyiapkan AuthLib Pihak Ketiga
   launching: Meluncurkan...
@@ -1031,17 +912,13 @@ launcherUpdate:
   automaticUnavailable: Pembaruan otomatis tidak tersedia
   automaticNotImplemented: Pembaruan otomatis belum diimplementasikan untuk host peluncur ini.
   automaticNotConfigured: Pembaruan otomatis belum dikonfigurasi untuk host peluncur ini.
-  manualCheckHint: Pemeriksaan rilis belum dilakukan. Periksa GitHub Releases
-    untuk paket yang kompatibel dan instal secara manual.
-  manualCheckRequired: Host ini tidak dapat memeriksa atau menginstal pembaruan
-    secara otomatis. Gunakan tombol GitHub Releases untuk memeriksa secara
-    manual.
+  manualCheckHint: Pemeriksaan rilis belum dilakukan. Periksa GitHub Releases untuk paket yang kompatibel dan instal secara manual.
+  manualCheckRequired: Host ini tidak dapat memeriksa atau menginstal pembaruan secara otomatis. Gunakan tombol GitHub Releases untuk memeriksa secara manual.
 localVersion:
   auto: Dihitung Otomatis
   empty: Tidak Ada Versi Terpasang
   hint: Luncurkan versi lokal tertentu secara langsung
-  reinstallDescription: Jika Anda berpikir instalasi versi ini bermasalah, Anda
-    dapat mencoba memasang ulang.
+  reinstallDescription: Jika Anda berpikir instalasi versi ini bermasalah, Anda dapat mencoba memasang ulang.
   reinstallTitle: Pasang Ulang {version}
   title: Versi Lokal | Versi Lokal
 logLevel:
@@ -1055,70 +932,42 @@ login:
   dropHint: Letakkan tautan dengan kode autentikasi di sini untuk masuk secara manual
   forgetPassword: Lupa Kata Sandi?
   login: Masuk
-  manualLoginUrl: Jika browser tidak muncul, silakan klik tautan ini untuk
-    melakukan autentikasi!
+  manualLoginUrl: Jika browser tidak muncul, silakan klik tautan ini untuk melakukan autentikasi!
   signup: Daftar
   signupDescription: Baru di sini?
   userRelogin: Token akses pengguna kedaluwarsa. Silakan masuk kembali!
 loginError:
-  acquireMicrosoftTokenFailed: Gagal memperoleh token Microsoft. Ini mungkin
-    masalah jaringan. Silakan coba lagi.
+  acquireMicrosoftTokenFailed: Gagal memperoleh token Microsoft. Ini mungkin masalah jaringan. Silakan coba lagi.
   badNetworkOrServer: Periksa koneksi jaringan Anda! Atau mungkin server autentikasi sedang mati!
   checkOwnershipFailed: Gagal memeriksa kepemilikan game. Silakan coba lagi.
   connectionReset: Gagal masuk karena koneksi disetel ulang oleh server
   cyrillicNotAllowed: Karakter Sirilik tidak diperbolehkan
   fetchMinecraftProfileFailed: 'Gagal mengambil profil Minecraft: {reason}'
   illegalEmail: Email harus valid
-  illegalOfflineUsername: Nama pengguna harus sepanjang 3-16 karakter dan hanya
-    berisi huruf Inggris, angka, dan garis bawah
+  illegalOfflineUsername: Nama pengguna harus sepanjang 3-16 karakter dan hanya berisi huruf Inggris, angka, dan garis bawah
   invalidCredentials: Kredensial tidak valid. Nama pengguna atau kata sandi tidak valid.
-  loginMinecraftByXboxFailed: Gagal menukar token Minecraft dengan token Xbox.
-    Pastikan Anda memiliki Minecraft di Xbox, atau coba lagi.
-  loginMinecraftByXboxRateLimited: Layanan autentikasi Minecraft Microsoft saat
-    ini sedang membatasi tingkat permintaan (HTTP 429). Silakan tunggu sebentar
-    dan coba lagi.
-  loginMinecraftByXboxRateLimitedWithRetry: Layanan autentikasi Minecraft
-    Microsoft saat ini sedang membatasi tingkat permintaan (HTTP 429). Silakan
-    tunggu sekitar {seconds} detik dan coba lagi.
-  loginMinecraftByXboxServerError: Layanan autentikasi Minecraft Microsoft
-    mengembalikan kesalahan server (HTTP {status}). Ini adalah masalah dari
-    pihak mereka. Silakan coba lagi dalam beberapa menit.
-  loginMinecraftByXboxStatus: Gagal menukar token Minecraft dengan token Xbox
-    (HTTP {status}). Pastikan Anda memiliki Minecraft di Xbox, atau coba lagi.
-  loginXboxAdultVerification: Akun Microsoft Anda memerlukan verifikasi dewasa
-    (umumnya diperlukan di beberapa wilayah) sebelum dapat masuk ke Xbox. Buka
-    {url} di browser Anda untuk menyelesaikan verifikasi, lalu coba lagi.
-  loginXboxAgeRestricted: Gagal masuk ke Xbox karena masalah usia. Pastikan usia
-    diatur untuk akun Microsoft Anda dan usianya di atas 18 tahun.
-  loginXboxBadXsts: Microsoft mengembalikan respons XSTS tanpa klaim pengguna yang
-    diharapkan. Ini biasanya bersifat sementara -- silakan coba lagi dalam
-    beberapa menit.
-  loginXboxBanned: Akun Microsoft / Xbox ini telah ditangguhkan atau diblokir oleh
-    Microsoft dan tidak dapat masuk ke Minecraft. Silakan hubungi dukungan
-    Microsoft / Xbox.
-  loginXboxChildAccount: Akun Microsoft Anda adalah akun anak-anak dan harus
-    ditambahkan ke Microsoft Family sebelum dapat masuk ke Xbox / Minecraft.
-    Buka {url} di browser Anda untuk memperbaikinya, lalu coba lagi.
-  loginXboxFailed: Gagal masuk ke Xbox dengan token Microsoft. Pastikan Anda
-    memiliki akun Xbox yang terpisah untuk akun Microsoft Anda. Silakan coba
-    lagi.
-  loginXboxFailedWithCode: Gagal masuk ke Xbox dengan token Microsoft (XErr
-    {code}). Silakan cari kode untuk bantuan, atau coba lagi nanti.
-  loginXboxNoXboxProfile: Akun Microsoft ini belum memiliki profil Xbox. Buka
-    {url} di browser Anda untuk membuatnya, lalu coba lagi.
-  loginXboxRegionLocked: Xbox Live tidak tersedia di wilayah akun Anda. Silakan
-    ubah negara/wilayah akun Microsoft Anda di pengaturan akun Microsoft dan
-    coba lagi.
-  noProfileForNewUser: Tidak menemukan profil game! Jika Anda adalah pengguna baru
-    Minecraft, silakan masuk setidaknya satu kali di peluncur resmi Minecraft.
+  loginMinecraftByXboxFailed: Gagal menukar token Minecraft dengan token Xbox. Pastikan Anda memiliki Minecraft di Xbox, atau coba lagi.
+  loginMinecraftByXboxRateLimited: Layanan autentikasi Minecraft Microsoft saat ini sedang membatasi tingkat permintaan (HTTP 429). Silakan tunggu sebentar dan coba lagi.
+  loginMinecraftByXboxRateLimitedWithRetry: Layanan autentikasi Minecraft Microsoft saat ini sedang membatasi tingkat permintaan (HTTP 429). Silakan tunggu sekitar {seconds} detik dan coba lagi.
+  loginMinecraftByXboxServerError: Layanan autentikasi Minecraft Microsoft mengembalikan kesalahan server (HTTP {status}). Ini adalah masalah dari pihak mereka. Silakan coba lagi dalam beberapa menit.
+  loginMinecraftByXboxStatus: Gagal menukar token Minecraft dengan token Xbox (HTTP {status}). Pastikan Anda memiliki Minecraft di Xbox, atau coba lagi.
+  loginXboxAdultVerification: Akun Microsoft Anda memerlukan verifikasi dewasa (umumnya diperlukan di beberapa wilayah) sebelum dapat masuk ke Xbox. Buka {url} di browser Anda untuk menyelesaikan verifikasi, lalu coba lagi.
+  loginXboxAgeRestricted: Gagal masuk ke Xbox karena masalah usia. Pastikan usia diatur untuk akun Microsoft Anda dan usianya di atas 18 tahun.
+  loginXboxBadXsts: Microsoft mengembalikan respons XSTS tanpa klaim pengguna yang diharapkan. Ini biasanya bersifat sementara -- silakan coba lagi dalam beberapa menit.
+  loginXboxBanned: Akun Microsoft / Xbox ini telah ditangguhkan atau diblokir oleh Microsoft dan tidak dapat masuk ke Minecraft. Silakan hubungi dukungan Microsoft / Xbox.
+  loginXboxChildAccount: Akun Microsoft Anda adalah akun anak-anak dan harus ditambahkan ke Microsoft Family sebelum dapat masuk ke Xbox / Minecraft. Buka {url} di browser Anda untuk memperbaikinya, lalu coba lagi.
+  loginXboxFailed: Gagal masuk ke Xbox dengan token Microsoft. Pastikan Anda memiliki akun Xbox yang terpisah untuk akun Microsoft Anda. Silakan coba lagi.
+  loginXboxFailedWithCode: Gagal masuk ke Xbox dengan token Microsoft (XErr {code}). Silakan cari kode untuk bantuan, atau coba lagi nanti.
+  loginXboxNoXboxProfile: Akun Microsoft ini belum memiliki profil Xbox. Buka {url} di browser Anda untuk membuatnya, lalu coba lagi.
+  loginXboxRegionLocked: Xbox Live tidak tersedia di wilayah akun Anda. Silakan ubah negara/wilayah akun Microsoft Anda di pengaturan akun Microsoft dan coba lagi.
+  noProfileForNewUser: Tidak menemukan profil game! Jika Anda adalah pengguna baru Minecraft, silakan masuk setidaknya satu kali di peluncur resmi Minecraft.
   requestFailed: Masuk gagal, kami tidak tahu alasan pastinya. Silakan coba lagi.
   requireEmail: Email diperlukan
   requirePassword: Kata sandi diperlukan
   requireUsername: Nama pengguna diperlukan
   timeout: Masuk habis waktu. Silakan coba lagi atau periksa jaringan Anda.
   loginCanceled: Proses masuk Microsoft dibatalkan.
-  xboxErrorGuideHint: Mengalami masalah saat masuk? Pelajari cara memperbaiki
-    masalah masuk Microsoft & Xbox.
+  xboxErrorGuideHint: Mengalami masalah saat masuk? Pelajari cara memperbaiki masalah masuk Microsoft & Xbox.
   openLoginGuide: Cara memperbaiki masalah ini
   openDiscordSupport: Masih butuh bantuan? Bergabunglah dengan Discord kami
 logsCrashes:
@@ -1147,18 +996,14 @@ minecraftFriends:
     cannotAddSelf: Anda tidak dapat mengirim permintaan pertemanan ke diri sendiri.
     duplicate: Pemain tersebut sudah ada di daftar Anda.
     generic: Terjadi kesalahan. Silakan coba lagi.
-    inviteRejected: Pemain tersebut tidak mengaktifkan fitur pertemanan atau tidak
-      menerima undangan.
+    inviteRejected: Pemain tersebut tidak mengaktifkan fitur pertemanan atau tidak menerima undangan.
     tokenExpired: Sesi Microsoft Anda kedaluwarsa. Silakan masuk lagi.
     unknownProfile: Kami tidak dapat menemukan pemain dengan nama tersebut.
-    friendsDisabled: Akun Minecraft Anda menonaktifkan fitur teman atau tidak dapat
-      menggunakan fitur teman. Aktifkan teman di pengaturan akun Minecraft, lalu
-      coba lagi.
+    friendsDisabled: Akun Minecraft Anda menonaktifkan fitur teman atau tidak dapat menggunakan fitur teman. Aktifkan teman di pengaturan akun Minecraft, lalu coba lagi.
     invalidName: Nama pengguna Minecraft harus antara 3 dan 16 karakter.
   expiresRelative: Kedaluwarsa {time}
   friends: Teman
-  heroEmptyHint: Tambahkan pemain Minecraft berdasarkan nama pengguna di atas
-    untuk mengirim permintaan pertemanan.
+  heroEmptyHint: Tambahkan pemain Minecraft berdasarkan nama pengguna di atas untuk mengirim permintaan pertemanan.
   heroEmptyTitle: Daftar teman Anda kosong
   incoming: Permintaan masuk
   incomingHint: 1 permintaan masuk | {count} permintaan masuk
@@ -1166,8 +1011,7 @@ minecraftFriends:
   outgoing: Permintaan keluar
   privacy:
     acceptInvites: Terima undangan pertemanan
-    acceptInvitesHint: Saat nonaktif, pemain lain tidak dapat mengirimkan permintaan
-      pertemanan kepada Anda.
+    acceptInvitesHint: Saat nonaktif, pemain lain tidak dapat mengirimkan permintaan pertemanan kepada Anda.
     friendsEnabled: Daftar teman diaktifkan
   reconnectAction: Hubungkan Kembali
   requiresMicrosoft: Masuk dengan akun Microsoft untuk menggunakan fitur pertemanan.
@@ -1182,8 +1026,7 @@ migrationWindow:
   migrating: Memindahkan data Anda
   done: Migrasi selesai
   files: berkas
-  warning: Biarkan peluncur tetap terbuka hingga selesai, jika tidak, data Anda
-    mungkin hilang.
+  warning: Biarkan peluncur tetap terbuka hingga selesai, jika tidak, data Anda mungkin hilang.
   error: Migrasi gagal
 minecraftVersion:
   name: Versi Minecraft
@@ -1207,9 +1050,7 @@ mod:
   disableAll: Nonaktifkan Semua
   dropHint: Letakkan berkas .jar/.litemod mod di sini untuk diimpor.
   duplicatedDetected: '{count} mod duplikat terdeteksi'
-  duplicatedDetectedDescription: Menemukan mod dengan ID mod yang sama tetapi
-    berkas berbeda. Ini mungkin menyebabkan Minecraft crash. Silakan pilih
-    berkas yang ingin Anda pertahankan.
+  duplicatedDetectedDescription: Menemukan mod dengan ID mod yang sama tetapi berkas berbeda. Ini mungkin menyebabkan Minecraft crash. Silakan pilih berkas yang ingin Anda pertahankan.
   enableAll: Aktifkan Semua
   enabled: '{count} Mod diaktifkan'
   filter: Filter Mod
@@ -1222,8 +1063,7 @@ mod:
   hasUpdate: Mod memiliki versi baru!
   incompatible: Mod Tidak Kompatibel.
   incompatibleHint: Tampilkan yang Tidak Kompatibel
-  incompatibleHintDescription: Beberapa dependensi mod mungkin hilang, atau
-    beberapa versi dependensi tidak cocok.
+  incompatibleHintDescription: Beberapa dependensi mod mungkin hilang, atau beberapa versi dependensi tidak cocok.
   maybeCompatible: Mungkin Kompatibel.
   modloaderSelectHint: Mod mendukung modloader berikut. Silakan pilih satu untuk dipasang.
   modloaderSelectNotSupported: Tidak menemukan {modloader} untuk Minecraft {minecraft}
@@ -1246,8 +1086,7 @@ mod:
   toUpdate: '{count} pembaruan'
   ungroup: Batalkan Pengelompokan
   autoCategorize: Urutkan otomatis ke dalam folder
-  autoCategorizeHint: Kelompokkan mod secara otomatis ke dalam folder kategori
-    (Optimasi, Pustaka, Dunia, Gameplay, dll.)
+  autoCategorizeHint: Kelompokkan mod secara otomatis ke dalam folder kategori (Optimasi, Pustaka, Dunia, Gameplay, dll.)
   autoCategorizeSuccess: Mod otomatis diurutkan ke dalam {count} folder
   collapseAll: Ciutkan Semua Folder
   expandAll: Perluas Semua Folder
@@ -1282,13 +1121,9 @@ modFilter:
 modInstall:
   updateModLoader: "Perbarui juga Mod Loader"
   updateModLoaderCustomVersion: "Dilewati karena instans ini menggunakan versi kustom"
-  archived: '{name} telah diarsipkan. {name} tidak akan menerima pembaruan lebih
-    lanjut kecuali pembuatnya memutuskan untuk membatalkan pengarsipan proyek
-    tersebut.'
+  archived: '{name} telah diarsipkan. {name} tidak akan menerima pembaruan lebih lanjut kecuali pembuatnya memutuskan untuk membatalkan pengarsipan proyek tersebut.'
   autoUpgrade:
-    description: Anda telah mengubah versi Minecraft. Apakah Anda ingin memperbarui
-      secara otomatis mod yang kompatibel ke versi yang cocok dengan Minecraft
-      {version}?
+    description: Anda telah mengubah versi Minecraft. Apakah Anda ingin memperbarui secara otomatis mod yang kompatibel ke versi yang cocok dengan Minecraft {version}?
     'no': Lewati
     title: Perbarui Mod?
     'yes': Perbarui Mod
@@ -1326,8 +1161,7 @@ modpack:
   author: Nama Pembuat
   authorHint: Ini mungkin digunakan untuk menandatangani modpack yang diekspor (CurseForge)
   description: Deskripsi
-  descriptionHint: Deskripsi umum untuk modpack Anda. Mungkin digunakan untuk
-    mengekspor sebagai modpack CurseForge.
+  descriptionHint: Deskripsi umum untuk modpack Anda. Mungkin digunakan untuk mengekspor sebagai modpack CurseForge.
   dropHint: Letakkan berkas zip modpack di sini untuk diimpor
   emitCurseforge: Ekspor Modpack CurseForge
   emitModrinth: Ekspor Modpack Modrinth
@@ -1356,8 +1190,7 @@ modpack:
   skippedReasonEperm: Akses ditolak (dikunci oleh OS atau proses lain)
   skippedReasonEbusy: File sedang digunakan oleh program lain
   skippedReasonEnoent: File tidak ditemukan atau rusak
-  skippedFilesNotice: Sisa file Anda berhasil dikemas ke dalam modpack. File di
-    atas dilewati karena pembatasan sistem Windows atau kurangnya izin akses.
+  skippedFilesNotice: Sisa file Anda berhasil dikemas ke dalam modpack. File di atas dilewati karena pembatasan sistem Windows atau kurangnya izin akses.
   openExportFolder: Buka folder modpack
   closeDialog: Mengerti
   expandAll: Perluas semua folder
@@ -1370,17 +1203,11 @@ modpack:
   deselectAllFiles: Batalkan pilihan semua file
   bindProject: Tautkan proyek
   bindProjectHint: Pilih proyek modpack Modrinth yang dikelola oleh akun saat ini.
-  bindProjectTypeImmutableHint: Modrinth menetapkan jenis proyek saat versi
-    pertamanya diunggah, dan tidak dapat diubah setelahnya. Proyek draf yang
-    belum memiliki versi masih dapat ditautkan di sini, tetapi proyek yang sudah
-    dipublikasikan sebagai mod/paket sumber daya/dll. tidak dapat diubah menjadi
-    modpack — gunakan "Buat proyek baru" sebagai gantinya.
+  bindProjectTypeImmutableHint: Modrinth menetapkan jenis proyek saat versi pertamanya diunggah, dan tidak dapat diubah setelahnya. Proyek draf yang belum memiliki versi masih dapat ditautkan di sini, tetapi proyek yang sudah dipublikasikan sebagai mod/paket sumber daya/dll. tidak dapat diubah menjadi modpack — gunakan "Buat proyek baru" sebagai gantinya.
   bindProjectNoProjects: Tidak ada proyek Modrinth yang ditemukan untuk akun Anda.
   unbindProject: Putuskan tautan proyek
   unbindProjectConfirmTitle: Putuskan tautan proyek Modrinth?
-  unbindProjectConfirmMessage: Ini hanya menghapus keterkaitan lokal antara
-    instance ini dan proyek Modrinth. Proyek dan versinya di Modrinth tidak
-    terpengaruh.
+  unbindProjectConfirmMessage: Ini hanya menghapus keterkaitan lokal antara instance ini dan proyek Modrinth. Proyek dan versinya di Modrinth tidak terpengaruh.
   editProject: Edit proyek
   projectDiscovery: Penemuan dan kompatibilitas
   projectGallery: Galeri
@@ -1421,10 +1248,8 @@ modpack:
   publishLicense: ID Lisensi
   publishLogin: Masuk ke Modrinth
   publishFiles: file yang dipilih
-  publishLinkageSummary: '{linked} dari {total} mod/paket sumber daya/paket shader
-    akan ditautkan langsung ke unduhan Modrinth alih-alih diunggah.'
-  publishLinkageEmbeddedSummary: '{count} file tidak dapat ditautkan dan akan
-    diunggah (disematkan) bersama versi ini.'
+  publishLinkageSummary: '{linked} dari {total} mod/paket sumber daya/paket shader akan ditautkan langsung ke unduhan Modrinth alih-alih diunggah.'
+  publishLinkageEmbeddedSummary: '{count} file tidak dapat ditautkan dan akan diunggah (disematkan) bersama versi ini.'
   publishLinkageShowFiles: Tampilkan file yang harus diunggah
   publishLinkageReason:
     missing-file: File tidak ditemukan di disk
@@ -1460,15 +1285,13 @@ modpack:
   visibilityPublic: Publik
   visibilityUnlisted: Tidak terdaftar
 modpackImportConfirm:
-  description: Mendeteksi Anda meletakkan berkas ke dalam peluncur. Apakah Anda
-    mencoba mengimpor modpack?
+  description: Mendeteksi Anda meletakkan berkas ke dalam peluncur. Apakah Anda mencoba mengimpor modpack?
   title: Apakah Anda mencoba mengimpor modpack?
 modpackUpdateOrCreate:
   pickTarget: "Atau perbarui instans yang ada secara langsung dengan modpack ini:"
   selectInstance: "Pilih instans untuk diperbarui"
   createNew: Buat baru
-  description: Instansi "{name}" untuk modpack ini sudah ada. Apakah Anda ingin
-    memperbaruinya atau membuat yang baru?
+  description: Instansi "{name}" untuk modpack ini sudah ada. Apakah Anda ingin memperbaruinya atau membuat yang baru?
   title: Instansi sudah ada
   update: Perbarui yang sudah ada
 modrinth:
@@ -1598,8 +1421,7 @@ modrinth:
   license: Lisensi
   licenses:
     name: Lisensi
-  loginHint: Operasi ini memerlukan Modrinth. Peluncur akan membuka jendela
-    browser untuk masuk ke Modrinth.
+  loginHint: Operasi ini memerlukan Modrinth. Peluncur akan membuka jendela browser untuk masuk ke Modrinth.
   loginTitle: Masuk ke Modrinth
   modLoaders:
     name: Mod Loader
@@ -1634,21 +1456,15 @@ modrinthCard:
 multiplayer:
   joinDiscord: Gabung ke Discord
   openConsumerPortal: Buka Portal Konsumen
-  refundHint: Perlu pengembalian dana? Kunjungi Portal Konsumen Waffo untuk
-    mengelola pesanan dan langganan Anda.
-  togetherSupportHint: Jika multipemain tidak berfungsi, bergabunglah ke Discord
-    kami dan hubungi tim pengembang. Kami akan membantu menyelesaikan
-    masalahnya.
-  autoShareAmbiguous: Beberapa game sedang berjalan. Pilih instans yang
-    menghosting dunia LAN agar XMCL dapat membagikannya.
+  refundHint: Perlu pengembalian dana? Kunjungi Portal Konsumen Waffo untuk mengelola pesanan dan langganan Anda.
+  togetherSupportHint: Jika multipemain tidak berfungsi, bergabunglah ke Discord kami dan hubungi tim pengembang. Kami akan membantu menyelesaikan masalahnya.
+  autoShareAmbiguous: Beberapa game sedang berjalan. Pilih instans yang menghosting dunia LAN agar XMCL dapat membagikannya.
   editSharingScope: Edit cakupan berbagi
   gameAvailable: Game LAN tersedia
   joinGame: Gabung ke game
   noRunningInstanceToShare: Jalankan game sebelum mengedit cakupan berbaginya
   updateSharedInstanceConfirm: Perbarui dan jalankan
-  updateSharedInstanceDescription: Mod yang dibagikan berbeda dengan {instance}.
-    Perbarui instans ini agar sesuai dengan host sebelum dijalankan? Berkas yang
-    telah diubah akan dicadangkan.
+  updateSharedInstanceDescription: Mod yang dibagikan berbeda dengan {instance}. Perbarui instans ini agar sesuai dengan host sebelum dijalankan? Berkas yang telah diubah akan dicadangkan.
   updateSharedInstanceTitle: Perbarui instans yang dibagikan?
   addFunds: Tambah dana
   availableBalance: Saldo tersedia
@@ -1660,25 +1476,17 @@ multiplayer:
   buyTogether: Beli Together
   cancelTogether: Batalkan paket
   checkout: Buka pembayaran Waffo
-  connectionTogetherWarning: Seorang anggota ruangan tidak dapat terhubung ke Anda
-    selama beberapa waktu. Coba XMCL Together untuk meningkatkan konektivitas
-    semua orang di ruangan. Hanya master ruangan yang memerlukan Together.
-  masterPurchaseHint: Hanya master ruangan yang memerlukan Together Home untuk
-    meningkatkan konektivitas semua orang di ruangan.
-  natTogetherWarning: Router Anda mungkin mengalami masalah saat terhubung ke
-    master ruangan. Jika koneksi gagal, coba XMCL Together untuk meningkatkan
-    koneksi antara Anda dan teman-teman. Hanya master ruangan yang perlu membeli
-    Together untuk ruangan ini.
+  connectionTogetherWarning: Seorang anggota ruangan tidak dapat terhubung ke Anda selama beberapa waktu. Coba XMCL Together untuk meningkatkan konektivitas semua orang di ruangan. Hanya master ruangan yang memerlukan Together.
+  masterPurchaseHint: Hanya master ruangan yang memerlukan Together Home untuk meningkatkan konektivitas semua orang di ruangan.
+  natTogetherWarning: Router Anda mungkin mengalami masalah saat terhubung ke master ruangan. Jika koneksi gagal, coba XMCL Together untuk meningkatkan koneksi antara Anda dan teman-teman. Hanya master ruangan yang perlu membeli Together untuk ruangan ini.
   togetherName: Minecraft Together
   trialDescription: Satu uji coba selama 7 hari dengan 1 GB lalu lintas relay.
   trialTitle: Uji coba konektivitas
   tryTogether: Coba Together
   month: bulan
   orderStatus: 'Pesanan Waffo: {status}'
-  planDescription: 20 GB lalu lintas relay terkelola setiap bulan, ditambah
-    pemecahan masalah modpack dengan AI.
-  waffoHint: Pembayaran diselesaikan dengan aman di Waffo Pancake. XMCL tidak
-    pernah menerima nomor kartu Anda.
+  planDescription: 20 GB lalu lintas relay terkelola setiap bulan, ditambah pemecahan masalah modpack dengan AI.
+  waffoHint: Pembayaran diselesaikan dengan aman di Waffo Pancake. XMCL tidak pernah menerima nomor kartu Anda.
   subscription:
     active: Aktif
     cancelled: Dibatalkan
@@ -1688,14 +1496,12 @@ multiplayer:
     available: Uji coba gratis tersedia
     expired: Uji coba telah digunakan
     unavailable: Uji coba tidak tersedia
-  loginRequiredDescription: Multipemain P2P menggunakan layanan online XMCL. Masuk
-    ke Akun XMCL untuk melanjutkan.
+  loginRequiredDescription: Multipemain P2P menggunakan layanan online XMCL. Masuk ke Akun XMCL untuk melanjutkan.
   loginRequiredTitle: Masuk untuk multipemain P2P
   complete: Selesai
   confirm: Konfirmasi
   connectionError: Kesalahan Koneksi
-  connectionFailedHint: Tidak dapat membuat koneksi. Periksa apakah kedua rekan
-    memiliki tipe NAT yang kompatibel.
+  connectionFailedHint: Tidak dapat membuat koneksi. Periksa apakah kedua rekan memiliki tipe NAT yang kompatibel.
   connections: Koneksi
   copied: Tersalin!
   copy: Salin
@@ -1710,9 +1516,7 @@ multiplayer:
   disconnectDescription: Apakah Anda yakin ingin memutuskan koneksi dengan pengguna {user}({id})?
   disconnected: terputus
   enterRemoteToken: Masukkan Token Jarak Jauh
-  enterRemoteTokenHint: Setelah rekan Anda memasukkan token Anda, Anda perlu
-    memasukkan token miliknya ke area teks di bawah ini. Klik konfirmasi untuk
-    menghubungkan.
+  enterRemoteTokenHint: Setelah rekan Anda memasukkan token Anda, Anda perlu memasukkan token miliknya ke area teks di bawah ini. Klik konfirmasi untuk menghubungkan.
   exposedPortDescription: Port yang Anda ekspos ke rekan lain
   exposedPorts: Port yang Diteruskan
   gatheringIce: |
@@ -1725,8 +1529,7 @@ multiplayer:
   joinOrCreateGroup: Gabung / Buat Grup
   joinOrCreateGroupHint: Dapatkan ID grup dari teman Anda atau buat grup
   kernel: Kernel P2P
-  kernelDescription: Gunakan WebRTC bawaan atau node-datachannel. Hanya beralih
-    jika koneksi P2P terkadang menyebabkan jendela peluncur crash.
+  kernelDescription: Gunakan WebRTC bawaan atau node-datachannel. Hanya beralih jika koneksi P2P terkadang menyebabkan jendela peluncur crash.
   leaveGroup: Tinggalkan grup
   localToken: Token Lokal
   manualConnect: Hubungkan Manual
@@ -1736,8 +1539,7 @@ multiplayer:
   otherExposedPortDescription: Port yang diteruskan oleh {user}
   placeholder: Hubungkan dengan pengguna lain untuk bermain Minecraft di LAN!
   previous: Sebelumnya
-  receiveHint: Setelah pihak lain memasukkan token Anda, koneksi Anda akan dibuat
-    secara otomatis. Sekarang Anda dapat menutup dialog.
+  receiveHint: Setelah pihak lain memasukkan token Anda, koneksi Anda akan dibuat secara otomatis. Sekarang Anda dapat menutup dialog.
   receiveRemoteTokenHint: Silakan masukkan token dari rekan Anda di sini.
   remoteToken: Token Jarak Jauh
   routerInfo: Info Router
@@ -1749,8 +1551,7 @@ multiplayer:
   connectedToMaster: Terhubung ke master ruangan
   directConnection: Langsung
   master: Master
-  masterHostsGameHint: Master ruangan adalah pusat koneksi dan harus menghosting
-    dunia LAN Minecraft. Transfer master sebelum berganti host.
+  masterHostsGameHint: Master ruangan adalah pusat koneksi dan harus menghosting dunia LAN Minecraft. Transfer master sebelum berganti host.
   member: Anggota
   joinCreatesMissingRoomHint: Jika ruangan ini tidak ada, Anda akan membuatnya dan menjadi masternya.
   relayConnection: Relai
@@ -1853,8 +1654,7 @@ relative:
   minutesAgo: '{count} menit yang lalu | {count} menit yang lalu'
   secondsAgo: '{count} detik yang lalu | {count} detik yang lalu'
 resourceError:
-  body: '"{path}" tidak dapat diurai ({code}). Berkas mungkin rusak, terkunci,
-    atau tidak lengkap. Coba unduh ulang atau hapus berkas tersebut.'
+  body: '"{path}" tidak dapat diurai ({code}). Berkas mungkin rusak, terkunci, atau tidak lengkap. Coba unduh ulang atau hapus berkas tersebut.'
   title: Tidak dapat membaca {file}
 blueprint:
   name: Cetak Biru | Cetak Biru
@@ -1867,10 +1667,8 @@ blueprint:
   import: Impor
   openFolder: Buka folder
   refresh: Segarkan
-  empty: Tidak menemukan cetak biru. Impor berkas .litematic / .schem / .nbt atau
-    telusuri pasar.
-  dropHint: Letakkan berkas cetak biru (.litematic / .schem / .nbt) di sini untuk
-    diimpor.
+  empty: Tidak menemukan cetak biru. Impor berkas .litematic / .schem / .nbt atau telusuri pasar.
+  dropHint: Letakkan berkas cetak biru (.litematic / .schem / .nbt) di sini untuk diimpor.
   selectHint: Pilih cetak biru untuk melihat pratinjaunya.
   blocks: '{count} blok'
   materials: Bahan
@@ -1887,8 +1685,7 @@ blueprint:
   noDescription: Tidak ada deskripsi yang diberikan.
   loadMore: Muat lebih banyak
   cmsBrowseOnly: Sumber ini hanya untuk dilihat; buka situs web untuk mengunduh.
-  mixedSources: Hasil dicampur dari semua sumber. Beberapa hanya untuk dilihat —
-    buka situs web mereka untuk mengunduh.
+  mixedSources: Hasil dicampur dari semua sumber. Beberapa hanya untuk dilihat — buka situs web mereka untuk mengunduh.
   formats:
     structure: Struktur Vanilla
   preview:
@@ -1917,18 +1714,14 @@ resourcepack:
   compatible: Format kompatibel {format} dengan {version}
   defaultDescription: Tampilan dan nuansa default Minecraft
   delete:
-    content: Ini akan menghapus berkas paket sumber daya dari disk, dan tindakan ini
-      tidak dapat dibatalkan. Apakah Anda yakin ingin melakukan ini?
+    content: Ini akan menghapus berkas paket sumber daya dari disk, dan tindakan ini tidak dapat dibatalkan. Apakah Anda yakin ingin melakukan ini?
     title: Hapus paket sumber daya
   dropHint: Letakkan folder/zip Paket Sumber Daya di sini untuk diimpor.
   enable: '{count} paket sumber daya diaktifkan'
-  incompatible: Format Paket Sumber Daya tidak kompatibel ({format}). Cocok
-    {accept}. Saat ini {actual}.
+  incompatible: Format Paket Sumber Daya tidak kompatibel ({format}). Cocok {accept}. Saat ini {actual}.
   name: Paket Sumber Daya | Paket Sumber Daya
   linkShared: Bagikan paket sumber daya di seluruh instansi
-  linkSharedHint: Hubungkan folder paket sumber daya instansi ini ke folder
-    bersama global sehingga semua instansi melihat paket sumber daya yang sama.
-    Paket yang ada akan digabungkan ke folder bersama.
+  linkSharedHint: Hubungkan folder paket sumber daya instansi ini ke folder bersama global sehingga semua instansi melihat paket sumber daya yang sama. Paket yang ada akan digabungkan ke folder bersama.
   noLocalPacksFound: Tidak menemukan paket sumber daya lokal yang cocok dengan pencarian Anda.
   noPacks: Tidak menemukan paket sumber daya
   noPacksInstalled: Anda tidak memiliki paket sumber daya terpasang.
@@ -1962,8 +1755,7 @@ save:
     name: Salin Save
   createNew: Buat Dunia Baru
   createdWorlds: Anda memiliki {count} dunia
-  deleteHint: Operasi ini tidak dapat dibatalkan. Anda akan kehilangan data
-    simpanan selamanya. Apakah Anda yakin ingin menghapus simpanan ini?
+  deleteHint: Operasi ini tidak dapat dibatalkan. Anda akan kehilangan data simpanan selamanya. Apakah Anda yakin ingin menghapus simpanan ini?
   deleteTitle: Hapus Simpanan
   difficulty: Kesulitan
   dropHint: Seret zip simpanan di sini untuk Mengimpor
@@ -1979,9 +1771,7 @@ save:
   gameMode: mode game
   independent: Instansi menggunakan folder simpanan terpisah
   linkShared: Bagikan simpanan di seluruh instansi
-  linkSharedHint: Hubungkan folder simpanan instansi ini ke folder bersama global
-    sehingga semua instansi berbagi dunia yang sama. Simpanan yang ada akan
-    digabungkan ke folder bersama.
+  linkSharedHint: Hubungkan folder simpanan instansi ini ke folder bersama global sehingga semua instansi berbagi dunia yang sama. Simpanan yang ada akan digabungkan ke folder bersama.
   launchOnStartupUnsupported: Memerlukan Minecraft 1.20+. Instance ini memakai {version}.
   pinnedHeader: 'disematkan: {name}'
   launchTargetHint: "Langsung masuk ke dunia ini"
@@ -2006,15 +1796,11 @@ save:
   clearSelection: Bersihkan Pilihan
   copyChunks: Salin Chunk
   pasteChunks: Tempel {count} Chunk
-  pasteChunksPlaceHint: Pindahkan mouse untuk memposisikan {count} chunk, lalu
-    klik untuk menempelkan. Chunk yang ada di target akan ditimpa. Tekan Esc to
-    membatalkan.
+  pasteChunksPlaceHint: Pindahkan mouse untuk memposisikan {count} chunk, lalu klik untuk menempelkan. Chunk yang ada di target akan ditimpa. Tekan Esc to membatalkan.
   pasteChunksCancel: Batal
   deleteChunks: Hapus Chunk
   deleteChunksTitle: Hapus Chunk Terpilih
-  deleteChunksHint: Hapus {count} chunk terpilih? Tindakan ini tidak dapat
-    dibatalkan. Chunk akan dibuat ulang saat area tersebut dimuat kembali dalam
-    game.
+  deleteChunksHint: Hapus {count} chunk terpilih? Tindakan ini tidak dapat dibatalkan. Chunk akan dibuat ulang saat area tersebut dimuat kembali dalam game.
   mapLoading: Memuat peta…
   noRegions: Dunia ini tidak memiliki wilayah yang dibuat untuk pratinjau.
   dimOverworld: Dunia Atas
@@ -2049,8 +1835,7 @@ screenshots:
   title: Tangkapan Layar & Foto
   manage: Pengelola Tangkapan Layar
   emptyTitle: Belum ada tangkapan layar
-  emptyDescription: Tekan F2 dalam game untuk mengambil tangkapan layar, atau
-    impor foto Anda secara manual.
+  emptyDescription: Tekan F2 dalam game untuk mengambil tangkapan layar, atau impor foto Anda secara manual.
   dropHint: Tarik foto atau tangkapan layar ke sini untuk ditambahkan ke galeri
   backToHome: Kembali ke Beranda
   import: Tambah Foto
@@ -2068,8 +1853,7 @@ screenshots:
   exportSelectedTitle: Pilih Folder Ekspor
   exportSelectedSuccess: Berhasil mengekspor {count} tangkapan layar
   deleteConfirmTitle: Hapus tangkapan layar?
-  deleteConfirmMessage: Apakah Anda yakin ingin menghapus {count} tangkapan layar?
-    Tindakan ini tidak dapat dibatalkan.
+  deleteConfirmMessage: Apakah Anda yakin ingin menghapus {count} tangkapan layar? Tindakan ini tidak dapat dibatalkan.
   deleteSuccess: Tangkapan layar berhasil dihapus
   selectedCount: 'Dipilih: {count}'
   selectAll: Pilih semua
@@ -2093,8 +1877,7 @@ screenshots:
   editorTitle: Edit Tangkapan Layar
   layer: Lapisan
   dragToMove: Tarik untuk memindahkan
-  transformHint: Tarik pilihan untuk memindahkan • Tarik pegangan untuk mengubah
-    ukuran • Tekan Enter untuk menerapkan
+  transformHint: Tarik pilihan untuk memindahkan • Tarik pegangan untuk mengubah ukuran • Tekan Enter untuk menerapkan
   customColor: Warna kustom
   fill: Isi
   brushPreview: Pratinjau Ukuran Kuas
@@ -2177,13 +1960,10 @@ server:
   entryCount: '{count} server'
   expectedVersions: Versi yang Didukung
   export: Ekspor Server
-  exportNoFilesHint: Tidak menemukan berkas server. Anda dapat menjalankan server
-    secara lokal sekali untuk menghasilkan beberapa berkas.
-  exportStandaloneHint: "Belum ada file server kustom — ekspor akan menyertakan
-    {count} file yang kompatibel dengan server dari instans ini."
+  exportNoFilesHint: Tidak menemukan berkas server. Anda dapat menjalankan server secara lokal sekali untuk menghasilkan beberapa berkas.
+  exportStandaloneHint: "Belum ada file server kustom — ekspor akan menyertakan {count} file yang kompatibel dengan server dari instans ini."
   exportOption: Opsi Ekspor Server
-  exportSSHAuthenticationFailed: Semua metode autentikasi gagal. Silakan periksa
-    nama pengguna/kata sandi atau kunci privat.
+  exportSSHAuthenticationFailed: Semua metode autentikasi gagal. Silakan periksa nama pengguna/kata sandi atau kunci privat.
   exportSSHOptions: Opsi SSH
   exportSSHPrivateKeyPath: Jalur Kunci Privat SSH
   exportSSHRemotePath: Jalur Server Jarak Jauh
@@ -2235,8 +2015,7 @@ server:
   remoteNoWorldSelected: Tidak ada dunia instansi yang dipilih
   remoteJavaRequired: Java tidak tersedia di host Linux jarak jauh.
   remoteLinuxRequired: Hanya target Linux SSH yang didukung.
-  remoteNotConfiguredHint: Isi detail koneksi di atas dan simpan untuk
-    mengaktifkan status, kontrol layanan, dan log.
+  remoteNotConfiguredHint: Isi detail koneksi di atas dan simpan untuk mengaktifkan status, kontrol layanan, dan log.
   remotePathNotWritable: Direktori server jarak jauh tidak dapat ditulisi.
   remotePathWritable: Direktori dapat ditulisi
   remotePolicyInitialize: Inisialisasi sekali
@@ -2259,8 +2038,7 @@ server:
   remoteRememberCredentials: Ingat kredensial (Gantungan kunci OS)
   remoteReconcileReady: Target cocok dengan instansi ini dan konsol terhubung.
   remoteRestartService: Mulai ulang
-  remoteSavedCredentialsHint: Menggunakan kredensial tersimpan — biarkan kosong
-    untuk mempertahankan atau ketik untuk mengganti.
+  remoteSavedCredentialsHint: Menggunakan kredensial tersimpan — biarkan kosong untuk mempertahankan atau ketik untuk mengganti.
   remoteService: Layanan systemd
   remoteServiceActive: Berjalan
   remoteServerInstalled: File server terpasang
@@ -2278,15 +2056,13 @@ server:
   remoteStopWatchLog: Berhenti memantau
   remoteTestConnection: Uji koneksi
   remoteTestConnectionSuccess: Koneksi berhasil.
-  remoteUninstallConfirmMessage: Ini akan menonaktifkan dan menghapus unit systemd
-    pada host jarak jauh. File server tidak disentuh.
+  remoteUninstallConfirmMessage: Ini akan menonaktifkan dan menghapus unit systemd pada host jarak jauh. File server tidak disentuh.
   remoteUninstallService: Copot pemasangan layanan
   remoteRunInstall: Pasang atau perbaiki
   remoteWatchLog: Pantau log langsung
   remoteWorldAlways: Ganti pada setiap sinkronisasi
   remoteWorldDeployment: Penerapan dunia instansi
-  remoteWorldDeploymentHint: Sinkronisasi rutin tidak pernah mengunggah dunia
-    kecuali diizinkan secara eksplisit.
+  remoteWorldDeploymentHint: Sinkronisasi rutin tidak pernah mengunggah dunia kecuali diizinkan secara eksplisit.
   remoteWorldFirstInstall: Inisialisasi hanya jika target belum memiliki dunia
   remoteWorldNever: Jangan pernah mengunggah dunia
   remoteWorldPresent: Dunia target
@@ -2323,32 +2099,26 @@ server:
   versionHint: Versi Minecraft Untuk Di-ping
   worldPreserve: Pertahankan dunia target
   targetTogether: "XMCL Together"
-  targetTogetherHint: "Server cloud terkelola melalui XMCL Together — terapkan
-    modpack instans ini dan bayar hanya saat berjalan."
+  targetTogetherHint: "Server cloud terkelola melalui XMCL Together — terapkan modpack instans ini dan bayar hanya saat berjalan."
 serverStatus:
   nohost: Tidak dapat menemukan host!
   ping: Ping...
   refuse: Server menolak!
   timeout: Batas waktu koneksi server habis!
 setting:
-  aboutLauncherNotice: BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI OLEH ATAU
-    TERKAIT DENGAN MOJANG ATAU MICROSOFT.
+  aboutLauncherNotice: BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI OLEH ATAU TERKAIT DENGAN MOJANG ATAU MICROSOFT.
   about: Tentang
   aboutBmclDescription: BMCL API menyediakan unduhan yang nyaman bagi pengguna di Tiongkok Daratan
   aboutContributors: 🧑‍💻 Kontributor 🧑‍💻
-  aboutDenoDescription: XMCL memanfaatkan platform bebas repot Deno Deploy untuk
-    aplikasi JavaScript serverless
+  aboutDenoDescription: XMCL memanfaatkan platform bebas repot Deno Deploy untuk aplikasi JavaScript serverless
   aboutLicense: LISENSI MIT
-  aboutLicenseInfo: Penandatanganan kode gratis di Windows disediakan oleh
-    SignPath.io, sertifikat oleh SignPath Foundation
+  aboutLicenseInfo: Penandatanganan kode gratis di Windows disediakan oleh SignPath.io, sertifikat oleh SignPath Foundation
   aboutSponsors: 😇 Sponsor 😇
   advancedJavaOptions: Opsi Java Lanjutan
   advancedSettings: Pengaturan Lanjutan
   advancedSettingsHint: Zona bahaya - atur ulang atau kelola data peluncur
   aiAgentApiKey: Kunci API Agen AI
-  aiAgentApiKeyDescription: Konfigurasikan penyedia yang kompatibel dengan OpenAI,
-    seperti OpenAI atau gateway untuk Claude. Kunci disimpan secara lokal di
-    perangkat ini.
+  aiAgentApiKeyDescription: Konfigurasikan penyedia yang kompatibel dengan OpenAI, seperti OpenAI atau gateway untuk Claude. Kunci disimpan secara lokal di perangkat ini.
   aiAgentApiKeyPlaceholder: Kunci API penyedia OpenAI atau Claude
   aiAgentEndpoint: Endpoint Agen AI
   aiAgentEndpointDescription: URL endpoint pelengkap obrolan.
@@ -2361,13 +2131,11 @@ setting:
     official: Resmi (Mojang)
   appearance: Tampilan
   appearanceDescription: Sesuaikan tampilan peluncur
-  appxUpdateHint: Peluncur akan mengunduh dan mengeksekusi penginstal. Jika
-    penginstal pop-up gagal, silakan jalankan secara manual.
+  appxUpdateHint: Peluncur akan mengunduh dan mengeksekusi penginstal. Jika penginstal pop-up gagal, silakan jalankan secara manual.
   authenticationSettings: Autentikasi
   backdropBlur: Kabur Latar Belakang
   backgroundColorAbove: Tampilkan warna latar belakang sebagai hamparan
-  backgroundColorAboveDescription: Ini akan membuat warna latar belakang
-    ditampilkan di atas gambar atau video latar belakang.
+  backgroundColorAboveDescription: Ini akan membuat warna latar belakang ditampilkan di atas gambar atau video latar belakang.
   backgroundImage: Gambar latar belakang
   backgroundImageClear: bersihkan
   backgroundImageDescription: Pilih gambar sebagai latar belakang atau bersihkan
@@ -2412,8 +2180,7 @@ setting:
     warningColor: Warna Peringatan
   customCss:
     advancedDescription: Tindih gaya peluncur saat ini dengan CSS Anda sendiri.
-    assistantHint: Jelaskan tampilan yang Anda inginkan dan saya akan menulis
-      CSS-nya untuk Anda.
+    assistantHint: Jelaskan tampilan yang Anda inginkan dan saya akan menulis CSS-nya untuk Anda.
     assistantSuggestion1: Buat bilah samping tembus cahaya
     assistantSuggestion2: Tambahkan latar belakang gradien halus ke kartu
     assistantTitle: Asisten CSS
@@ -2422,24 +2189,19 @@ setting:
     globalToggle: Aktifkan/Nonaktifkan CSS Kustom
     openInDialog: Buka di dialog agen
     title: CSS Kustom
-    warning: CSS Kustom memungkinkan Anda untuk menyesuaikan aspek apa pun dari
-      peluncur. Hati-hati saat menempelkan CSS dari sumber yang tidak dipercaya,
-      karena dapat mengubah tata letak antarmuka.
+    warning: CSS Kustom memungkinkan Anda untuk menyesuaikan aspek apa pun dari peluncur. Hati-hati saat menempelkan CSS dari sumber yang tidak dipercaya, karena dapat mengubah tata letak antarmuka.
   darkTheme: Tema
   darkThemeDescription: Pilih antara tema gelap atau terang
   devModeLabel: DEV
   developerMode: Mode Pengembang
   developerModeDescription: Mode Pengembang adalah untuk menguji mod Anda sendiri
   apiEnvironment: Lingkungan API
-  apiEnvironmentDescription: Pilih lingkungan backend XMCL yang ingin dihubungkan.
-    Staging menggunakan server uji terisolasi dan sesi akun terpisah; diperlukan
-    mulai ulang untuk menerapkan.
+  apiEnvironmentDescription: Pilih lingkungan backend XMCL yang ingin dihubungkan. Staging menggunakan server uji terisolasi dan sesi akun terpisah; diperlukan mulai ulang untuk menerapkan.
   apiEnvironmentOverriddenDescription: Dikontrol oleh variabel lingkungan XMCL_API_ENV untuk sesi ini.
   apiEnvironmentProduction: Produksi (xmcl.app)
   apiEnvironmentStaging: 'Staging (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: Terhubung ke API XMCL Staging
-    (api/ai/signaling-staging.xmcl.app). Klik untuk membuka Pengaturan.
+  apiEnvironmentStagingTooltip: Terhubung ke API XMCL Staging (api/ai/signaling-staging.xmcl.app). Klik untuk membuka Pengaturan.
   apiEnvironmentRestartHint: Mulai ulang XMCL untuk menerapkan lingkungan API baru.
   apiEnvironmentRestartNow: Mulai Ulang Sekarang
   disableTelemetry: Nonaktifkan Telemetri
@@ -2449,26 +2211,22 @@ setting:
   enableDiscord: Aktifkan Discord Presence
   enableDiscordDescription: Ini akan memperbarui status Discord ke peluncur
   enableSandbox: Aktifkan Sandbox Proses
-  enableSandboxDescription: Isolasi proses Minecraft menggunakan sandbox OS
-    (AppContainer / Seatbelt / Bubblewrap) untuk melindungi file sensitif.
+  enableSandboxDescription: Isolasi proses Minecraft menggunakan sandbox OS (AppContainer / Seatbelt / Bubblewrap) untuk melindungi file sensitif.
   enterUrl: Masukkan URL
   exportSettings: Ekspor Pengaturan
   exportSettingsHint: Simpan pengaturan saat ini ke berkas
   general: Umum
   githubRelease: Rilis GitHub
   globalJava: Java pilihan
-  globalJavaHint: Dalam mode otomatis, Java ini dicoba terlebih dahulu dan hanya
-    beralih ke deteksi otomatis jika tidak kompatibel dengan versi gim.
+  globalJavaHint: Dalam mode otomatis, Java ini dicoba terlebih dahulu dan hanya beralih ke deteksi otomatis jika tidak kompatibel dengan versi gim.
   globalSetting: Pengaturan Instansi Global
   globalSettingHint: Instansi akan menggunakan pengaturan ini secara default.
   importSettings: Impor Pengaturan
   importSettingsHint: Muat pengaturan dari berkas yang diekspor sebelumnya
   installJava: Pasang Java
   instanceTheme:
-    activeDescription: Instansi ini menggunakan tema kustom. Anda dapat menghapusnya
-      untuk menggunakan tema global.
-    description: Aktifkan tema kustom untuk instansi ini. Ini akan membuat salinan
-      tema global saat ini.
+    activeDescription: Instansi ini menggunakan tema kustom. Anda dapat menghapusnya untuk menggunakan tema global.
+    description: Aktifkan tema kustom untuk instansi ini. Ini akan membuat salinan tema global saat ini.
     name: Tema Instansi
   java: Pengaturan Java
   javaInstaller:
@@ -2487,11 +2245,9 @@ setting:
   layoutDescription: Pilih gaya antarmuka yang Anda sukai
   layoutTitle: Tata Letak Antarmuka
   expandNewInstances: 'Buka instance baru dalam tampilan diperluas'
-  expandNewInstancesDescription: 'Instance baru dibuka dengan dasbor diperluas.
-    Tata letak instance yang sudah ada tidak berubah.'
+  expandNewInstancesDescription: 'Instance baru dibuka dengan dasbor diperluas. Tata letak instance yang sudah ada tidak berubah.'
   modrinthLayout: 'Tampilan instance ala Modrinth'
-  modrinthLayoutDescription: 'Tampilkan instance dengan header spanduk dan bilah
-    tab bergaya aplikasi Modrinth, bukan tata letak dasbor bawaan.'
+  modrinthLayoutDescription: 'Tampilkan instance dengan header spanduk dan bilah tab bergaya aplikasi Modrinth, bukan tata letak dasbor bawaan.'
   modrinthLayoutOverview: 'Ringkasan'
   linuxEnableDedicatedGPUOptimization: Penetapan prosesor grafis khusus
   linuxEnableDedicatedGPUOptimizationDescription: Opsi ini menetapkan GPU khusus ke proses Minecraft.
@@ -2500,9 +2256,7 @@ setting:
   livePreview: Pratinjau Langsung
   location: Lokasi penyimpanan
   linkedDirectoriesPrimary: Utama
-  linkedDirectoriesDescription: Kelola folder game utama Anda dan tautkan folder
-    Minecraft tambahan untuk memuat profil, mod, dan simpanannya secara langsung
-    tanpa menyalin
+  linkedDirectoriesDescription: Kelola folder game utama Anda dan tautkan folder Minecraft tambahan untuk memuat profil, mod, dan simpanannya secara langsung tanpa menyalin
   linkedDirectoriesAdd: Tambah Folder
   linkedDirectoriesScanAll: Pindai Ulang Semua
   linkedDirectoriesScan: Pindai ulang folder
@@ -2515,18 +2269,13 @@ setting:
   linkedDirectoriesManagedError: Folder ini sudah ditetapkan sebagai direktori game utama Anda
   linkedDirectoriesAddError: Gagal menautkan folder yang dipilih
   linkedDirectoriesConflictTitle: Profil Duplikat Ditemukan
-  linkedDirectoriesConflictDescription: Profil yang sama ditemukan di beberapa
-    folder. Pilih versi folder mana yang akan ditampilkan (file di disk tidak
-    akan dihapus).
+  linkedDirectoriesConflictDescription: Profil yang sama ditemukan di beberapa folder. Pilih versi folder mana yang akan ditampilkan (file di disk tidak akan dihapus).
   linkedDirectoriesConflictKeepBoth: Tampilkan kedua profil
   linkedDirectoriesConflictApply: Terapkan Pilihan
-  manualUpdateHint: Versi tidak dapat diperbarui secara otomatis. Silakan unduh
-    peluncur kembali dari situs web resmi!
-  maunalUpdateHint: Versi tidak dapat diperbarui otomatis. Silakan unduh ulang
-    peluncur dari situs web!
+  manualUpdateHint: Versi tidak dapat diperbarui secara otomatis. Silakan unduh peluncur kembali dari situs web resmi!
+  maunalUpdateHint: Versi tidak dapat diperbarui otomatis. Silakan unduh ulang peluncur dari situs web!
   maxSockets: Per Host
-  maxSocketsDescription: Batasi jumlah maksimum soket yang diizinkan per host atau
-    untuk semua host secara total. 0 berarti tanpa batas.
+  maxSocketsDescription: Batasi jumlah maksimum soket yang diizinkan per host atau untuk semua host secara total. 0 berarti tanpa batas.
   maxSocketsTitle: Soket HTTP Maksimum
   memoryAssignment: Penetapan Memori
   migrateFromOther: Impor dari peluncur lain
@@ -2549,17 +2298,14 @@ setting:
     all: Semua
     legacy: Hanya Versi Warisan
   resetAllSettings: Atur Ulang Semua Pengaturan
-  resetAllSettingsConfirmMessage: Ini akan menghapus secara permanen semua
-    pengaturan, akun, instansi, grup, dan data cache. Tindakan ini tidak dapat
-    dibatalkan. Apakah Anda yakin?
+  resetAllSettingsConfirmMessage: Ini akan menghapus secara permanen semua pengaturan, akun, instansi, grup, dan data cache. Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin?
   resetAllSettingsConfirmTitle: Atur Ulang Semua Pengaturan?
   resetAllSettingsHint: Atur ulang peluncur ke default pabrik (menghapus segalanya)
   resetAllSettingsSuccess: Semua pengaturan telah diatur ulang. Peluncur akan dimulai ulang.
   resetSettingsError: 'Kesalahan saat mengatur ulang pengaturan: {error}'
   resetToDefault: Atur Ulang ke Default
   resetTheme: Atur Ulang Tema
-  resetThemeConfirm: Atur ulang warna dan pengaturan keburaman tema ke nilai
-    default? Pengaturan tema lainnya tidak akan berubah.
+  resetThemeConfirm: Atur ulang warna dan pengaturan keburaman tema ke nilai default? Pengaturan tema lainnya tidak akan berubah.
   select: Pilih
   setAsBackground:
     failed: Gagal menetapkan gambar latar belakang
@@ -2611,11 +2357,8 @@ setting:
   sidebarNotchHideDelay: Jeda Sembunyi Otomatis
   sidebarNotchMaxInstances: Instansi Terlihat
   sidebarAlwaysVisible: Selalu terlihat
-  sidebarDragHint: Seret item di sini atau langsung di bilah samping untuk
-    mengurutkan ulang atau memindahkan antar bagian. Pengaturan selalu tetap
-    terlihat.
-  sidebarDragNotchHint: Seret untuk memindahkan dengan bebas atau lepas di dekat
-    tepi untuk menempelkan
+  sidebarDragHint: Seret item di sini atau langsung di bilah samping untuk mengurutkan ulang atau memindahkan antar bagian. Pengaturan selalu tetap terlihat.
+  sidebarDragNotchHint: Seret untuk memindahkan dengan bebas atau lepas di dekat tepi untuk menempelkan
   sidebarSectionTop: Bagian Atas
   sidebarSectionBottom: Bagian Bawah
   sidebarMoveUp: Pindah ke Atas
@@ -2643,8 +2386,7 @@ setting:
   sidebarHoverLift: Angkat
   sidebarShowBorder: Bingkai Kaca
   sidebarShowBorderHint: Tambahkan bingkai tepi semi-transparan tipis di sekitar bilah samping
-  sidebarAutoHideShortcutHint: Sembunyikan otomatis saat kursor tidak berada di
-    atasnya (Alt+S untuk mengintip)
+  sidebarAutoHideShortcutHint: Sembunyikan otomatis saat kursor tidak berada di atasnya (Alt+S untuk mengintip)
   sidebarExport: Ekspor
   sidebarExportCopied: Disalin
   sidebarImport: Impor
@@ -2663,8 +2405,7 @@ setting:
     system: Gunakan Tema Sistem
   themeExport: Ekspor Tema
   themeBorderRadius: Sudut Membulat
-  themeBorderRadiusDescription: Aktifkan atau nonaktifkan sudut membulat untuk
-    kartu, dialog, menu, dan panel.
+  themeBorderRadiusDescription: Aktifkan atau nonaktifkan sudut membulat untuk kartu, dialog, menu, dan panel.
   themeFont: Font
   themeFontDescription: Ubah font peluncur.
   themeFontUrl: URL Font
@@ -2677,8 +2418,7 @@ setting:
   themeShareDescription: Anda dapat membagikan tema dengan teman Anda.
   themeStore:
     description: Simpan dan kelola tema global
-    loadConfirmMessage: Memuat tema yang disimpan akan menggantikan tema Anda saat
-      ini. Silakan buat cadangan jika diperlukan.
+    loadConfirmMessage: Memuat tema yang disimpan akan menggantikan tema Anda saat ini. Silakan buat cadangan jika diperlukan.
     loadConfirmTitle: Ganti Tema Saat Ini?
     loadTheme: Muat Tema
     name: Toko Tema
@@ -2690,15 +2430,12 @@ setting:
     themeNameHint: Nama yang digunakan untuk menyimpan tema ini
   update: Perbarui
   useBmclAPI: Gunakan BMCL API
-  useBmclAPIDescription: Gunakan BMCLAPI untuk mengunduh Minecraft saat Anda
-    berada di Tiongkok Daratan (Ini tidak akan memengaruhi Anda jika tidak
-    berada di Tiongkok Daratan).
+  useBmclAPIDescription: Gunakan BMCLAPI untuk mengunduh Minecraft saat Anda berada di Tiongkok Daratan (Ini tidak akan memengaruhi Anda jika tidak berada di Tiongkok Daratan).
   useProxy: Proksi HTTP
   useProxyDescription: Alamat server proksi untuk permintaan HTTP
   viewBackgroundMusic: Lihat Musik
   multiplayerTransport: Transport Together
-  multiplayerTransportDescription: Pilih implementasi WebRTC yang digunakan oleh
-    Together. Mengubah transport akan memutuskan koneksi peer yang aktif.
+  multiplayerTransportDescription: Pilih implementasi WebRTC yang digunakan oleh Together. Mengubah transport akan memutuskan koneksi peer yang aktif.
   aiAgentApiKeyClear: Hapus kunci
   aiAgentApiKeyEmpty: Tempel kunci API Anda
   aiAgentApiKeyNotNeeded: Tidak diperlukan
@@ -2708,16 +2445,12 @@ setting:
   aiAgentBuiltin: Bawaan
   aiAgentCustom: Kustom
   agentControl: Kontrol agen
-  agentControlDescription: Server MCP loopback di komputer ini. Tidak masuk dan
-    tidak membaca token akun. Klien lokal dapat memakai instansi peluncur dan
-    menyunting berkas di dalamnya.
+  agentControlDescription: Server MCP loopback di komputer ini. Tidak masuk dan tidak membaca token akun. Klien lokal dapat memakai instansi peluncur dan menyunting berkas di dalamnya.
   agentControlEnabled: Aktifkan kontrol agen
-  agentControlEnabledDescription: Mendengarkan di 127.0.0.1 saat peluncur
-    berjalan. Mematikannya menghentikan server.
+  agentControlEnabledDescription: Mendengarkan di 127.0.0.1 saat peluncur berjalan. Mematikannya menghentikan server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED menimpa sakelar ini.
   agentControlPort: Port
-  agentControlPortDescription: 0 meminta sistem operasi port yang kosong. URL yang
-    terikat ditampilkan di bawah.
+  agentControlPortDescription: 0 meminta sistem operasi port yang kosong. URL yang terikat ditampilkan di bawah.
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT memakai port {port}.
   agentControlEndpoint: Titik akhir
   agentControlEndpointOff: Tidak mendengarkan
@@ -2726,39 +2459,27 @@ setting:
   appImageSelfMode: Dikelola mandiri oleh XMCL (saya mengelola AppImage ini)
   appImageAutoDownload: Unduh pembaruan secara otomatis
   appImageAutoInstall: Pasang pembaruan yang diunduh saat keluar
-  appImageExternalUpdateHint: Jika dipasang melalui pengelola aplikasi, perbarui
-    di sana dan pertahankan mode eksternal. Jika tidak, ganti sendiri AppImage
-    pada jalurnya saat ini. Dalam mode eksternal, XMCL tidak mengunduh atau
-    memasang pembaruan dan tidak mengubah catatan pengelola aplikasi atau entri
-    desktop.
-  appImageSelfUpdateHint: Pilih kelola mandiri hanya untuk AppImage yang Anda
-    kelola sendiri, bukan yang dikelola oleh pengelola aplikasi. Pembaruan
-    bawaan memerlukan jalur absolut AppImage tanpa nomor versi dalam nama berkas
-    (misalnya xmcl.AppImage). Jika namanya mengandung versi seperti 0.73.0,
-    tutup XMCL, ubah sendiri nama berkas, perbarui entri desktop Anda agar
-    menggunakan jalur tetap tersebut, lalu jalankan kembali aplikasi. Sampai
-    saat itu pembaruan tetap dilakukan secara manual. XMCL tidak akan mengubah
-    nama berkas untuk Anda. Setelah mengubah mode, periksa pembaruan lagi.
-  themeExportZip: Export .zip
+  appImageExternalUpdateHint: Jika dipasang melalui pengelola aplikasi, perbarui di sana dan pertahankan mode eksternal. Jika tidak, ganti sendiri AppImage pada jalurnya saat ini. Dalam mode eksternal, XMCL tidak mengunduh atau memasang pembaruan dan tidak mengubah catatan pengelola aplikasi atau entri desktop.
+  appImageSelfUpdateHint: Pilih kelola mandiri hanya untuk AppImage yang Anda kelola sendiri, bukan yang dikelola oleh pengelola aplikasi. Pembaruan bawaan memerlukan jalur absolut AppImage tanpa nomor versi dalam nama berkas (misalnya xmcl.AppImage). Jika namanya mengandung versi seperti 0.73.0, tutup XMCL, ubah sendiri nama berkas, perbarui entri desktop Anda agar menggunakan jalur tetap tersebut, lalu jalankan kembali aplikasi. Sampai saat itu pembaruan tetap dilakukan secara manual. XMCL tidak akan mengubah nama berkas untuk Anda. Setelah mengubah mode, periksa pembaruan lagi.
+  themeExportZip: "Ekspor sebagai .zip"
   communityThemes:
-    title: Community Themes
-    description: Browse, download, and apply themes created by the XMCL community.
-    browse: Browse Themes
-    submit: Submit Theme
-    exportZip: Export .zip
-    searchPlaceholder: Search themes by name, author, or tag…
-    allTags: All
-    loading: Loading community themes…
-    empty: No community themes available yet.
-    noMatch: No themes match your filter.
-    downloads: "{count} downloads"
-    install: Install & Apply
-    reapply: Re-apply Theme
-    loadFailed: Failed to load community themes.
-    installFailed: Failed to install theme.
-    sortNewest: Newest
-    sortOldest: Oldest
-    sortDownloads: Most Downloaded
+    title: "Tema komunitas"
+    description: "Jelajahi, unduh, dan terapkan tema buatan komunitas XMCL."
+    browse: "Jelajahi tema"
+    submit: "Kirim tema"
+    searchPlaceholder: "Cari berdasarkan nama, pembuat, atau tag…"
+    allTags: "Semua"
+    loading: "Memuat tema…"
+    empty: "Belum ada tema komunitas."
+    noMatch: "Tidak ada tema yang sesuai dengan filter."
+    downloads: "{count} unduhan"
+    install: "Pasang dan terapkan"
+    reapply: "Terapkan kembali tema"
+    loadFailed: "Gagal memuat tema."
+    installFailed: "Gagal memasang tema."
+    sortDownloads: "Paling banyak diunduh"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: Global
   globalHint: Pengaturan ini akan mengikuti pengaturan global
@@ -2766,18 +2487,15 @@ settingLabel:
   localHint: Pengaturan ini dimodifikasi oleh instansi saat ini
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout
-      we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
-          access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
-          heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2791,17 +2509,14 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and
-      suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest
-      a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
-      and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2828,8 +2543,7 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any
-      sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2837,8 +2551,7 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate
-      your instances.
+    description: Tell us which launcher you used before so we can help you migrate your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2864,14 +2577,12 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous
-      launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
     storyTitle: Who is joining the adventure?
-    description: Masuk ke akun game Anda. Jika Anda tidak memilikinya, Anda dapat
-      melewatinya untuk saat ini.
+    description: Masuk ke akun game Anda. Jika Anda tidak memilikinya, Anda dapat melewatinya untuk saat ini.
     name: Tambah Akun Game
     skip: Lewati untuk saat ini
   appearance:
@@ -2879,33 +2590,22 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: Folder data utama bukanlah direktori .minecraft umum. Karena
-      struktur direktori data XMCL berbeda dari vanilla, kami tidak menyarankan
-      menggunakan direktori .minecraft umum sebagai folder data utama.
+    description: Folder data utama bukanlah direktori .minecraft umum. Karena struktur direktori data XMCL berbeda dari vanilla, kami tidak menyarankan menggunakan direktori .minecraft umum sebagai folder data utama.
     drives: Lokasi yang Direkomendasikan
     name: Atur Direktori Data
-  defaultLayoutDescription: Tata letak default mencoba untuk meningkatkan konsep
-    "instansi" game. Terlihat seperti aplikasi seperti Discord. Ini juga
-    terinspirasi oleh aplikasi peluncur game lain seperti Steam, dll.
+  defaultLayoutDescription: Tata letak default mencoba untuk meningkatkan konsep "instansi" game. Terlihat seperti aplikasi seperti Discord. Ini juga terinspirasi oleh aplikasi peluncur game lain seperti Steam, dll.
   defaultPath: Jalur Default
   error:
     badDataRoot: Direktori tidak valid untuk data peluncur! Silakan coba direktori lain!
-    exists: Direktori terpilih tidak kosong. Tidak apa-apa tetapi pastikan Anda
-      mencadangkan data Anda.
-    invalidChar: Jalur berisi karakter tidak valid! Ini dapat menyebabkan Minecraft
-      gagal memulai! Harap hanya gunakan karakter dan simbol bahasa Inggris!
-    noPermission: Peluncur tidak memiliki izin untuk mengakses direktori terpilih!
-      Silakan coba yang lain.
+    exists: Direktori terpilih tidak kosong. Tidak apa-apa tetapi pastikan Anda mencadangkan data Anda.
+    invalidChar: Jalur berisi karakter tidak valid! Ini dapat menyebabkan Minecraft gagal memulai! Harap hanya gunakan karakter dan simbol bahasa Inggris!
+    noPermission: Peluncur tidak memiliki izin untuk mengakses direktori terpilih! Silakan coba yang lain.
     nonDictionary: Jalur terpilih adalah berkas! Silakan pilih direktori!
-  focusLayoutDescription: Tata letak fokus adalah tata letak warisan dari Peluncur
-    Minecraft. Ini dirancang untuk digunakan dengan instansi tunggal atau
-    beberapa instansi.
+  focusLayoutDescription: Tata letak fokus adalah tata letak warisan dari Peluncur Minecraft. Ini dirancang untuk digunakan dengan instansi tunggal atau beberapa instansi.
   game:
     name: Impor Game yang Ada
   locale:
-    description: Pilih bahasa pilihan Anda jika kami memilikinya! Jika Anda tidak
-      melihat bahasa asli Anda dan ingin membantu, Anda dapat mengunjungi GitHub
-      kami untuk mengirimkan pull request terjemahan!
+    description: Pilih bahasa pilihan Anda jika kami memilikinya! Jika Anda tidak melihat bahasa asli Anda dan ingin membantu, Anda dapat mengunjungi GitHub kami untuk mengirimkan pull request terjemahan!
     language: Bahasa
     name: Atur Bahasa
   path: Jalur Saat Ini
@@ -2919,9 +2619,7 @@ shaderPack:
   market: Pasar Shader
   name: Paket Shader
   linkShared: Bagikan paket shader di seluruh instansi
-  linkSharedHint: Hubungkan folder paket shader instansi ini ke folder bersama
-    global sehingga semua instansi melihat paket shader yang sama. Paket yang
-    ada akan digabungkan ke folder bersama.
+  linkSharedHint: Hubungkan folder paket shader instansi ini ke folder bersama global sehingga semua instansi melihat paket shader yang sama. Paket yang ada akan digabungkan ke folder bersama.
   noLocalPacksFound: Tidak menemukan paket shader lokal yang cocok dengan pencarian Anda.
   noPacks: Tidak ada paket shader terpasang
   noPacksInstalled: Anda tidak memiliki paket shader terpasang.
@@ -2938,18 +2636,12 @@ shaderPack:
     badge: "Terjemahan"
     dirInstance: "instans ini"
     dirShared: "instans ini dan folder bersama"
-    shareLinkedHint: "Instans ini sudah membagikan folder shaderpacks-nya; salinan
-      ditulis langsung ke sana."
-    shareLocalHint: "Tidak dicentang — salinan hanya disimpan di folder shaderpacks
-      instans ini."
-    shareNotLinkedHint: "Dicentang — salinan tambahan dibuat di folder bersama untuk
-      instans lain; instans ini tetap menampilkannya."
+    shareLinkedHint: "Instans ini sudah membagikan folder shaderpacks-nya; salinan ditulis langsung ke sana."
+    shareLocalHint: "Tidak dicentang — salinan hanya disimpan di folder shaderpacks instans ini."
+    shareNotLinkedHint: "Dicentang — salinan tambahan dibuat di folder bersama untuk instans lain; instans ini tetap menampilkannya."
     shareTitle: "Bagikan paket shader terjemahan"
     writtenTo: "Membuat {file} di {dir} dengan {count} terjemahan baru"
-    disclosure: "Memulai akan mengirim entri bahasa paket shader yang belum ada ke
-      penyedia AI yang dikonfigurasi. File asli tetap tidak berubah. Pilih ZIP
-      terjemahan di dalam game untuk menggunakannya. Menerjemahkan ulang akan
-      menimpa salinan dengan nama yang sama."
+    disclosure: "Memulai akan mengirim entri bahasa paket shader yang belum ada ke penyedia AI yang dikonfigurasi. File asli tetap tidak berubah. Pilih ZIP terjemahan di dalam game untuk menggunakannya. Menerjemahkan ulang akan menimpa salinan dengan nama yang sama."
 shared:
   collapse: Ciutkan
   expand: Perluas
@@ -3070,10 +2762,8 @@ turnRegion:
   liaoning: Liaoning, Tiongkok
   po: Polandia
 tutorial:
-  feedbackDescription: Jika Anda mengalami masalah, silakan klik tombol ini untuk
-    mengirim umpan balik!
-  hideNewsHeaderDescription: Anda dapat melihat Berita di sebelah kiri. Mengklik
-    tombol ini dapat menyembunyikan tampilan tersebut.
+  feedbackDescription: Jika Anda mengalami masalah, silakan klik tombol ini untuk mengirim umpan balik!
+  hideNewsHeaderDescription: Anda dapat melihat Berita di sebelah kiri. Mengklik tombol ini dapat menyembunyikan tampilan tersebut.
   instance:
     appearanceThemeDescription: Sesuaikan latar belakang, warna, dan gaya visual untuk instansi khusus ini.
     appearanceThemeTitle: Tampilan Instansi
@@ -3085,55 +2775,38 @@ tutorial:
     javaTitle: Daftar Java
     modpackExportDescription: Bangun dan kemas instansi Anda menjadi modpack yang siap dibagikan.
     modpackExportTitle: Ekspor Modpack
-    modpackFilesDescription: Pilih file konfigurasi, mod, dan sumber daya yang akan
-      disertakan untuk klien dan server.
+    modpackFilesDescription: Pilih file konfigurasi, mod, dan sumber daya yang akan disertakan untuk klien dan server.
     modpackFilesTitle: File yang Disertakan
     modpackMetaDescription: Tentukan versi modpack, pembuat, deskripsi, dan tautan situs web.
     modpackMetaTitle: Detail Modpack
     modpackOptionsDescription: Pilih folder tujuan dan format ekspor (seperti Modrinth atau CurseForge).
     modpackOptionsTitle: Opsi Ekspor
-    serverLaunchDescription: Luncurkan atau hentikan server khusus instansi ini
-      langsung dari bilah atas.
+    serverLaunchDescription: Luncurkan atau hentikan server khusus instansi ini langsung dari bilah atas.
     serverLaunchTitle: Luncurkan / Hentikan Server
     serverPropertiesDescription: Atur port, tingkat kesulitan, MOTD, batas pemain, dan aturan permainan.
     serverPropertiesTitle: Konfigurasi Server
-    serverServiceDescription: Kelola server sebagai layanan latar belakang sistem
-      operasi untuk waktu aktif terus-menerus.
+    serverServiceDescription: Kelola server sebagai layanan latar belakang sistem operasi untuk waktu aktif terus-menerus.
     serverServiceTitle: Layanan Sistem
-    serverTargetDescription: Pilih antara menjalankan server secara lokal di
-      komputer atau mengelola server Linux jarak jauh via SSH.
+    serverTargetDescription: Pilih antara menjalankan server secara lokal di komputer atau mengelola server Linux jarak jauh via SSH.
     serverTargetTitle: Target Server
     versionDescription: Pilih versi Minecraft dan pemuat Forge, Fabric, Quilt, atau NeoForge.
     versionTitle: Versi Minecraft & Pemuat
-  instanceAddDescription: Klik tombol ini untuk mengimpor instansi Minecraft yang
-    ada atau membuat yang baru dari awal atau modpack.
-  instanceSelectDescription: Mengklik tombol ini akan mengarahkan ke halaman untuk
-    memilih game dan membaca berita.
+  instanceAddDescription: Klik tombol ini untuk mengimpor instansi Minecraft yang ada atau membuat yang baru dari awal atau modpack.
+  instanceSelectDescription: Mengklik tombol ini akan mengarahkan ke halaman untuk memilih game dan membaca berita.
   launchDescription: Klik tombol ini untuk memasang atau meluncurkan game.
   mod:
-    defaultSourceDescription: Anda dapat memilih sumber detail mod di sini. Ada mod
-      yang dipublikasikan ke Modrinth dan CurseForge. Jika Anda ingin beralih di
-      antara kedua penyedia konten ini, Anda dapat mengubah nilainya di sini.
+    defaultSourceDescription: Anda dapat memilih sumber detail mod di sini. Ada mod yang dipublikasikan ke Modrinth dan CurseForge. Jika Anda ingin beralih di antara kedua penyedia konten ini, Anda dapat mengubah nilainya di sini.
     defaultSourceTitle: Pilih Sumber Konten Mod
-    detailDescription: Saat Anda memilih item di sebelah kiri, Anda akan melihat
-      detail mod. Konten dapat berasal dari Modrinth, CurseForge, atau konten
-      mod yang diurai.
+    detailDescription: Saat Anda memilih item di sebelah kiri, Anda akan melihat detail mod. Konten dapat berasal dari Modrinth, CurseForge, atau konten mod yang diurai.
     detailTitle: Detail Mod
-    listDescription: Kami akan menampilkan mod yang terpasang ketika Anda tidak
-      memiliki input. Anda akan melihat mod yang dicari setelah input Anda
-      memiliki kata kunci atau kategori yang dipilih.
+    listDescription: Kami akan menampilkan mod yang terpasang ketika Anda tidak memiliki input. Anda akan melihat mod yang dicari setelah input Anda memiliki kata kunci atau kategori yang dipilih.
     listTitle: Mod Terpasang atau Cari
-    searchDescription: Anda dapat mencari mod dari Modrinth, CurseForge, atau cache
-      lokal Anda dengan kotak pencarian ini.
+    searchDescription: Anda dapat mencari mod dari Modrinth, CurseForge, atau cache lokal Anda dengan kotak pencarian ini.
     searchTitle: Cari Mod
-  recentPlayDescription: Game yang dibuat akan terdaftar di sini. Anda dapat
-    beralih tampilan di sini untuk melihat versi terpasang dan modpack yang
-    diunduh.
-  storePoupularModpackDescription: Anda akan melihat modpack paling populer di
-    CurseForge dan Modrinth di bagian ini.
+  recentPlayDescription: Game yang dibuat akan terdaftar di sini. Anda dapat beralih tampilan di sini untuk melihat versi terpasang dan modpack yang diunduh.
+  storePoupularModpackDescription: Anda akan melihat modpack paling populer di CurseForge dan Modrinth di bagian ini.
   storeSearchCategoryDescription: Anda juga dapat beralih kategori atau filter di sini.
-  storeSearchDescription: Anda dapat mencari Modpack dengan memasukkan teks di
-    kotak ini. Tekan Enter untuk mencari.
+  storeSearchDescription: Anda dapat mencari Modpack dengan memasukkan teks di kotak ini. Tekan Enter untuk mencari.
   storeSearchResultDescription: Anda akan melihat semua hasil pencarian terdaftar di sini.
   userAccountDescription: Klik ikon ini untuk menambahkan atau mengelola akun Minecraft Anda.
   tooltip: Bantuan & Panduan
@@ -3145,27 +2818,22 @@ tutorial:
     listTitle: Daftar Cetak Biru
     listDescription: Lihat dan kelola semua cetak biru dan templat instansi yang tersimpan.
     detailTitle: Detail Cetak Biru
-    detailDescription: Periksa isi cetak biru, mod yang disertakan, dan buat
-      instansi baru darinya.
+    detailDescription: Periksa isi cetak biru, mod yang disertakan, dan buat instansi baru darinya.
   me:
     instancesTitle: Manajemen Instansi
-    instancesDescription: Lihat semua instansi terpasang, kelompokkan berdasarkan
-      folder atau tanggal, dan luncurkan.
+    instancesDescription: Lihat semua instansi terpasang, kelompokkan berdasarkan folder atau tanggal, dan luncurkan.
     profileTitle: Akun & Profil
     profileDescription: Beralih antar akun dan kelola kredensial login Anda.
     skinTitle: Kustomisasi Skin & Jubah
     skinDescription: Pratinjau karakter Anda dalam 3D, ganti skin, dan pasang jubah.
   multiplayer:
     railTitle: Jaringan & Navigasi
-    railDescription: Periksa jenis NAT, status jaringan, dan beralih antara koneksi
-      dan pengaturan.
+    railDescription: Periksa jenis NAT, status jaringan, dan beralih antara koneksi dan pengaturan.
     groupTitle: Gabung atau Buat Ruangan
-    groupDescription: Masukkan kode ruangan untuk bergabung dengan teman, atau buat
-      ruangan sendiri.
+    groupDescription: Masukkan kode ruangan untuk bergabung dengan teman, atau buat ruangan sendiri.
     joinDescription: Klik untuk bergabung dengan ruangan yang ada atau buat ruangan baru.
     contentTitle: Anggota Terhubung & Konten
-    contentDescription: Kelola anggota yang terhubung, periksa latensi, dan bagikan
-      Minecraft yang sedang berjalan.
+    contentDescription: Kelola anggota yang terhubung, periksa latensi, dan bagikan Minecraft yang sedang berjalan.
     manualDescription: Koneksi P2P langsung manual dengan teman menggunakan pertukaran SDP.
   resourcepack:
     searchTitle: Cari Paket Sumber Daya
@@ -3173,23 +2841,18 @@ tutorial:
     listTitle: Daftar Paket Sumber Daya
     listDescription: Jelajahi paket yang terpasang, aktifkan/nonaktifkan, dan ubah prioritasnya.
     detailTitle: Detail Paket Sumber Daya
-    detailDescription: Lihat tangkapan layar, deskripsi, versi Minecraft yang
-      kompatibel, dan detail file.
+    detailDescription: Lihat tangkapan layar, deskripsi, versi Minecraft yang kompatibel, dan detail file.
   save:
     searchTitle: Cari Dunia Tersimpan
     searchDescription: Saring dan cari dunia di instansi saat ini berdasarkan nama.
     listTitle: Daftar Dunia
-    listDescription: Lihat semua dunia tersimpan dengan mode permainan, tanggal
-      terakhir dimainkan, dan ukuran file.
+    listDescription: Lihat semua dunia tersimpan dengan mode permainan, tanggal terakhir dimainkan, dan ukuran file.
     detailTitle: Detail Dunia & Aksi
     detailDescription: Cadangkan, ekspor, periksa level.dat, atau kelola pengaturan dunia.
   settings:
-    javaDescription: Atur runtime Java bawaan, vendor Java pilihan, alokasi memori,
-      dan argumen peluncuran JVM. Di sini Anda juga dapat memasang Java dari
-      berbagai vendor.
+    javaDescription: Atur runtime Java bawaan, vendor Java pilihan, alokasi memori, dan argumen peluncuran JVM. Di sini Anda juga dapat memasang Java dari berbagai vendor.
     navDescription: Beralih antara Umum, Tampilan, Pengaturan Permainan Global, dan Jaringan.
-    generalDescription: Konfigurasikan bahasa peluncur, direktori data, saluran
-      pembaruan, dan opsi awal.
+    generalDescription: Konfigurasikan bahasa peluncur, direktori data, saluran pembaruan, dan opsi awal.
     appearanceDescription: Sesuaikan tema, wallpaper latar belakang, warna aksen, dan gaya tata letak.
     globalDescription: Tetapkan runtime Java bawaan, alokasi memori, dan argumen JVM.
     networkDescription: Konfigurasikan cermin unduhan, proksi, dan batas tugas bersamaan.
@@ -3202,17 +2865,14 @@ tutorial:
     detailDescription: Lihat pembuat, persyaratan resolusi, preset profil, dan opsi shader.
 unauthenticatedWarning:
   cancel: Batal
-  description: Anda tidak masuk ke akun apa pun. Game akan diluncurkan dalam mode
-    demo. Untuk mengakses fitur lengkap, silakan masuk.
+  description: Anda tidak masuk ke akun apa pun. Game akan diluncurkan dalam mode demo. Untuk mengakses fitur lengkap, silakan masuk.
   login: Masuk
   playAnyway: Mainkan Saja
   title: Tidak Masuk
 universalDrop:
   unknownResource: Tidak Diketahui
 unresolvedFiles:
-  description: Berkas-berkas ini tidak dapat diunduh selama instalasi. Cari sumber
-    yang cocok, pasang yang cocok, atau abaikan berkas untuk tetap meluncurkan
-    game.
+  description: Berkas-berkas ini tidak dapat diunduh selama instalasi. Cari sumber yang cocok, pasang yang cocok, atau abaikan berkas untuk tetap meluncurkan game.
   empty: Semua berkas telah diselesaikan.
   ignoreSelected: Abaikan {count}
   install: Pasang {count} yang cocok
@@ -3232,12 +2892,9 @@ upstream:
   update: Perbarui
 user:
   demo: "Demo"
-  demoHint: "Beli Minecraft untuk memainkan versi penuh dengan akun Microsoft ini.
-    Sebelum itu, gim akan diluncurkan dalam mode Demo."
+  demoHint: "Beli Minecraft untuk memainkan versi penuh dengan akun Microsoft ini. Sebelum itu, gim akan diluncurkan dalam mode Demo."
   demoSubtitle: "Silakan beli Minecraft"
-  demoLoginBody: "Akun Microsoft ini belum memiliki Minecraft. Gim akan
-    diluncurkan dalam mode Demo. Segarkan akun Anda setelah membeli untuk
-    membuka versi penuh."
+  demoLoginBody: "Akun Microsoft ini belum memiliki Minecraft. Gim akan diluncurkan dalam mode Demo. Segarkan akun Anda setelah membeli untuk membuka versi penuh."
   demoLoginTitle: "Masuk dengan Akun Demo"
   accessToken: Token Akses
   authMode: Layanan Autentikasi
@@ -3255,9 +2912,7 @@ userAccount:
   removeTitle: Hapus Akun
 userCape:
   changeTitle: Ubah jubah Anda
-  description: 'Jubah adalah hadiah khusus yang dapat dibuka pemain melalui
-    berbagai acara, kampanye, dan kejadian menyenangkan lainnya. Di sini Anda
-    dapat memilih di antara jubah yang saat ini Anda miliki:'
+  description: 'Jubah adalah hadiah khusus yang dapat dibuka pemain melalui berbagai acara, kampanye, dan kejadian menyenangkan lainnya. Di sini Anda dapat memilih di antara jubah yang saat ini Anda miliki:'
   noCape: Tanpa Jubah
 userService:
   add: Tambah Layanan Lainnya
@@ -3320,8 +2975,7 @@ userSkin:
   localFile: Berkas Lokal
   urlOrPlayer: URL / Nama Pemain
   urlOrPlayerPlaceholder: Masukkan URL gambar skin atau nama pengguna Minecraft
-  urlOrPlayerHint: Masukkan URL langsung gambar PNG atau nama pemain untuk
-    mengambil skin dari Mojang
+  urlOrPlayerHint: Masukkan URL langsung gambar PNG atau nama pemain untuk mengambil skin dari Mojang
   dropFileHere: Letakkan berkas PNG skin di sini atau klik untuk memilih
   supportedFormats: 'Format yang didukung: gambar PNG 64x64 atau 64x32'
   preview: Pratinjau Skin
@@ -3363,8 +3017,7 @@ gamepad:
   disabledState: Dinonaktifkan
   toggle: Beralih
   disabledNotify: Kontrol gamepad dinonaktifkan.
-  enabledNotify: Kontrol gamepad diaktifkan! Gunakan D-pad/Stik kiri untuk
-    navigasi, {btnA} untuk memilih, {btnB} untuk kembali.
+  enabledNotify: Kontrol gamepad diaktifkan! Gunakan D-pad/Stik kiri untuk navigasi, {btnA} untuk memilih, {btnB} untuk kembali.
   guide:
     confirm: Pilih
     navigate: Navigasi
@@ -3373,14 +3026,11 @@ gamepad:
     launch: Luncurkan game
     instanceSettings: Pengaturan instansi
   modSuggestTitle: Mod Pengontrol
-  modSuggestBody: Untuk menggunakan gamepad Anda di dalam Minecraft, mod
-    pengontrol direkomendasikan. Apakah Anda ingin memasang mod yang sesuai
-    untuk modloader Anda?
+  modSuggestBody: Untuk menggunakan gamepad Anda di dalam Minecraft, mod pengontrol direkomendasikan. Apakah Anda ingin memasang mod yang sesuai untuk modloader Anda?
   modInstall: Pasang Mod
   modSkip: Lewati
   modDone: Selesai
-  modInstalled: Mod pengontrol berhasil dipasang! Ini akan aktif saat berikutnya
-    Anda meluncurkan Minecraft.
+  modInstalled: Mod pengontrol berhasil dipasang! Ini akan aktif saat berikutnya Anda meluncurkan Minecraft.
   modInstalledNotify: '{name} telah dipasang untuk dukungan pengontrol dalam game.'
   modNotFound: Tidak menemukan versi kompatibel untuk {loader} di Minecraft {version}.
   modMidnightControlsDesc: Dukungan pengontrol penuh dengan petunjuk di layar untuk Fabric dan Quilt.
@@ -3392,16 +3042,12 @@ gamepad:
   focusTooltipsLabel: Tampilkan Tooltip saat Fokus
   focusTooltipsHint: Tampilkan tooltip saat menavigasi elemen menggunakan fokus gamepad.
   disableModPromptLabel: Nonaktifkan Saran Mod Pengontrol
-  disableModPromptHint: Jangan tampilkan saran pemasangan mod pengontrol saat
-    meluncurkan dengan gamepad.
+  disableModPromptHint: Jangan tampilkan saran pemasangan mod pengontrol saat meluncurkan dengan gamepad.
   settingSteamTitle: Tambahkan Peluncur ke Steam
-  steamAddedNotify: Peluncur berhasil ditambahkan ke Perpustakaan Steam! Silakan
-    mulai ulang Steam untuk melihatnya.
+  steamAddedNotify: Peluncur berhasil ditambahkan ke Perpustakaan Steam! Silakan mulai ulang Steam untuk melihatnya.
   steamAlreadyAddedNotify: Peluncur sudah ada di Perpustakaan Steam Anda.
   steamDeckTitle: Steam Deck Terdeteksi
-  steamDeckDesc: Kami mendeteksi bahwa Anda berjalan di Steam Deck. Apakah Anda
-    ingin menambahkan XMCL ke Perpustakaan Steam Anda sebagai game non-Steam
-    untuk integrasi overlay Steam dan pengontrol penuh dalam Mode Game?
+  steamDeckDesc: Kami mendeteksi bahwa Anda berjalan di Steam Deck. Apakah Anda ingin menambahkan XMCL ke Perpustakaan Steam Anda sebagai game non-Steam untuk integrasi overlay Steam dan pengontrol penuh dalam Mode Game?
   steamDeckAddBtn: Tambahkan ke Steam ({btn})
   steamDeckCancelBtn: Batal ({btn})
   disconnected: Pengontrol Terputus
@@ -3554,8 +3200,7 @@ bigPicture:
   launchWorldFailed: Gagal meluncurkan dunia
   shaderEngineActive: '{name} aktif'
   shaderEngineRecommended: Disarankan Iris atau OptiFine
-  shaderEngineRequiredHint: Pasang Iris, Oculus, atau OptiFine di instansi ini
-    untuk mengaktifkan paket shader.
+  shaderEngineRequiredHint: Pasang Iris, Oculus, atau OptiFine di instansi ini untuk mengaktifkan paket shader.
   installedCount: '{count} terpasang'
   shaderOffDesc: Nonaktifkan shader eksternal
   blueprintsCount: '{count} cetak biru dan skematik di instansi ini'
@@ -3595,14 +3240,12 @@ xmclAccount:
   expiresAt: Kedaluwarsa pada {date}
   gameAccountsSeparate: Menghapus akun game tidak memutuskan tautan metode masuk XMCL.
   guest: Tamu
-  identityConflict: Login {provider} ini milik Akun XMCL lain. Akun tidak pernah
-    digabungkan secara otomatis.
+  identityConflict: Login {provider} ini milik Akun XMCL lain. Akun tidak pernah digabungkan secara otomatis.
   linkAccountWith: Tautkan akun dengan
   mergePreview: Tinjau sumber daya yang akan dipindahkan sebelum mengonfirmasi.
   mergeNeedsSession: Masuk ke Akun XMCL yang ingin Anda pertahankan sebelum meninjau penggabungan.
   mergeQueued: Penggabungan akun sedang berlangsung.
-  requestFailed: Layanan Akun XMCL tidak dapat menyelesaikan permintaan ini. Akun
-    game Anda tidak berubah.
+  requestFailed: Layanan Akun XMCL tidak dapat menyelesaikan permintaan ini. Akun game Anda tidak berubah.
   reviewMerge: Tinjau penggabungan
   session: Sesi
   sessionActive: Aktif
@@ -3629,13 +3272,10 @@ localCollection:
   namePlaceholder: Nama koleksi
   addToCollection: Tambahkan ke koleksi
   empty: Belum ada koleksi peluncur
-  corrupted: Koleksi tersimpan Anda tidak dapat dibaca dan telah diatur ulang.
-    Cadangan disimpan di samping file data.
+  corrupted: Koleksi tersimpan Anda tidak dapat dibaca dan telah diatur ulang. Cadangan disimpan di samping file data.
   modrinthSection: Akun Modrinth
   installAll: Instal semua
-  incompatibleAlert: '1 proyek tidak kompatibel dengan instance saat ini dan
-    dilewati: | {count} proyek tidak kompatibel dengan instance saat ini dan
-    dilewati:'
+  incompatibleAlert: '1 proyek tidak kompatibel dengan instance saat ini dan dilewati: | {count} proyek tidak kompatibel dengan instance saat ini dan dilewati:'
   projects: Tidak ada proyek | {count} proyek | {count} proyek
   saveCurrentMods: Simpan mod terinstal sebagai koleksi
   saveCurrentModsSuccess: Menyimpan {count} mod ke koleksi "{name}"
@@ -3648,10 +3288,8 @@ localCollection:
   removeEntryConfirm: Hapus dari koleksi
   addMods: Tambah mod
   addModsTo: Tambahkan mod ke "{name}"
-  addModsHint: Tambahkan mod terinstal dari instance Anda atau klik tombol
-    bookmark di Pasar untuk menambahkan mod.
-  addModsDialogDesc: Pilih mod terinstal mana dari instance ini yang akan
-    disertakan dalam koleksi ini.
+  addModsHint: Tambahkan mod terinstal dari instance Anda atau klik tombol bookmark di Pasar untuk menambahkan mod.
+  addModsDialogDesc: Pilih mod terinstal mana dari instance ini yang akan disertakan dalam koleksi ini.
   addAllCurrent: Tambahkan semua mod saat ini
   addedModsSuccess: Menambahkan {count} mod ke koleksi
   searchMods: Cari mod...
@@ -3662,10 +3300,8 @@ localCollection:
   noMatchingMods: Tidak ada mod yang cocok dengan pencarian Anda
   addSelectedMods: Tambahkan {count} mod
 instanceRepair:
-  disabledDependency: 'Kemungkinan dependensi terpasang tetapi dinonaktifkan:
-    {file}. Periksa versinya sebelum mengaktifkan di Mod.'
-  heapOomAdvice: 'Laporan ini menunjukkan kehabisan memori heap Java (OOM). Jika
-    terulang, periksa pengaturan memori sebelum menambah heap.'
+  disabledDependency: 'Kemungkinan dependensi terpasang tetapi dinonaktifkan: {file}. Periksa versinya sebelum mengaktifkan di Mod.'
+  heapOomAdvice: 'Laporan ini menunjukkan kehabisan memori heap Java (OOM). Jika terulang, periksa pengaturan memori sebelum menambah heap.'
   title: 'Perbaikan Build Otomatis'
   statusScanning: 'Memindai...'
   statusRepairing: 'Memperbaiki...'
@@ -3702,8 +3338,7 @@ instanceRepair:
   crashHealthy: 'Tidak ada masalah crash terbaru terdeteksi'
   crashIssuesFound: '{count} penyebab crash teridentifikasi di laporan terbaru'
   deepReinstallTitle: 'Instal Ulang Mendalam Inti & Modloader'
-  deepReinstallDesc: 'Paksa instal ulang profil versi, modloader, dan verifikasi
-    semua file inti game'
+  deepReinstallDesc: 'Paksa instal ulang profil versi, modloader, dan verifikasi semua file inti game'
   rescan: 'Pindai ulang'
   fixSingle: 'Perbaiki'
   copyReport: 'Salin Laporan'
@@ -3715,8 +3350,7 @@ instanceRepair:
   logMemoryBoosted: 'Meningkatkan batas RAM instans menjadi {memory} MB'
   repairNow: 'Perbaiki yang Dipilih ({count})'
   forceRepair: 'Paksa Perbaikan Build'
-  bannerSuccess: 'Perbaikan otomatis selesai ({count} item dipulihkan). Build Anda
-    siap dijalankan!'
+  bannerSuccess: 'Perbaikan otomatis selesai ({count} item dipulihkan). Build Anda siap dijalankan!'
   bannerPartial: 'Perbaikan selesai, tetapi {remaining} masalah masih perlu perhatian.'
   repairSuccessNotify: 'Build "{name}" berhasil diperbaiki dan diverifikasi.'
   repairPartialNotify: 'Perbaikan selesai dengan {remaining} masalah tersisa.'
@@ -3725,27 +3359,20 @@ shareProfile:
   actionTooltip: 'Bagikan Tautan Modpack'
   title: 'Bagikan Profil Modpack'
   loginRequiredTitle: 'Masuk untuk membagikan modpack Anda'
-  loginRequiredDescription: 'Masuk dengan akun XMCL Anda untuk membuat dan
-    memperbarui tautan modpack yang dapat dibagikan ke teman.'
+  loginRequiredDescription: 'Masuk dengan akun XMCL Anda untuk membuat dan memperbarui tautan modpack yang dapat dibagikan ke teman.'
   scanningMods: 'Memindai mod di profil ini...'
   whatWillBeUploadedTitle: 'Apa yang diunggah'
   uploadDestinationNotice: 'Profil JSON teks biasa yang ringan akan disimpan di cloud XMCL ({host}).'
-  uploadIncludes: 'Mencakup: nama profil, versi Minecraft {mc} / mod loader, dan
-    {count} referensi mod yang dapat diunduh dari Modrinth / CurseForge.'
-  uploadExcludes: 'Tidak mencakup: dunia simpanan, berkas konfigurasi, paket
-    sumber daya, dan mod khusus lokal.'
-  publicReadNotice: 'Siapa pun yang memiliki tautan dapat mengimpor dan
-    menyinkronkan pembaruan tanpa masuk.'
+  uploadIncludes: 'Mencakup: nama profil, versi Minecraft {mc} / mod loader, dan {count} referensi mod yang dapat diunduh dari Modrinth / CurseForge.'
+  uploadExcludes: 'Tidak mencakup: dunia simpanan, berkas konfigurasi, paket sumber daya, dan mod khusus lokal.'
+  publicReadNotice: 'Siapa pun yang memiliki tautan dapat mengimpor dan menyinkronkan pembaruan tanpa masuk.'
   includedModsCount: '{count} mod dapat diunduh'
-  skippedModsNotice: '{count} mod khusus lokal tidak dapat diunduh dari
-    Modrinth/CurseForge dan akan dilewati'
+  skippedModsNotice: '{count} mod khusus lokal tidak dapat diunduh dari Modrinth/CurseForge dan akan dilewati'
   linkReadyTitle: 'Tautan berbagi siap'
   revisionLabel: 'Rev #{revision}'
   copyLink: 'Salin Tautan'
   copied: 'Disalin'
-  friendPasteHint: 'Kirim tautan ini ke teman Anda — menyalinnya lalu beralih ke
-    XMCL (atau menempelkannya di XMCL) akan otomatis membuka dialog impor dan
-    tetap tersinkron.'
+  friendPasteHint: 'Kirim tautan ini ke teman Anda — menyalinnya lalu beralih ke XMCL (atau menempelkannya di XMCL) akan otomatis membuka dialog impor dan tetap tersinkron.'
   createLink: 'Buat Tautan Berbagi'
   updateLink: 'Perbarui Tautan'
   stopSharing: 'Berhenti Berbagi'
@@ -3756,14 +3383,12 @@ shareProfile:
   upstreamUpdateAvailable: 'Pembaruan profil bersama tersedia (Rev #{revision})'
   upstreamUpdateHint: 'Klik untuk meninjau perubahan mod dan menyinkronkan profil ini.'
   upstreamUpToDate: 'Sudah terbaru dengan profil bersama (Rev #{revision})'
-  upstreamUpToDateHint: 'Klik untuk memeriksa pembaruan atau menyinkronkan ulang
-    dari tautan bersama.'
+  upstreamUpToDateHint: 'Klik untuk memeriksa pembaruan atau menyinkronkan ulang dari tautan bersama.'
   manageMyShares: 'Profil Bersama Saya'
   togetherTabTitle: 'Profil Bersama'
   togetherTabDescription: 'Kelola tautan profil modpack yang telah Anda bagikan dengan teman.'
   noSharedLinksTitle: 'Belum ada profil bersama'
-  noSharedLinksHint: 'Gunakan tombol Bagikan di pojok kanan atas profil mana pun
-    untuk membuat tautan berbagi.'
+  noSharedLinksHint: 'Gunakan tombol Bagikan di pojok kanan atas profil mana pun untuk membuat tautan berbagi.'
   updatedAtLabel: 'Diperbarui {time}'
   linkedInstanceLabel: 'Tertaut ke: {name}'
   overwriteWithCurrent: 'Perbarui dari "{name}"'
@@ -3772,14 +3397,12 @@ dedicatedServer:
   remoteModsCount: "{count} mod CDN"
   bundleSize: "Paket ringkas {size}"
   syncModpack: "Pasang Modpack"
-  syncDone: "Tersinkron: {remote} mod CDN (diunduh server) · {bundled} berkas
-    paket ({size})."
+  syncDone: "Tersinkron: {remote} mod CDN (diunduh server) · {bundled} berkas paket ({size})."
   syncError: "Gagal memasang modpack ke server khusus."
   tabTitle: "Server Khusus"
   title: "Server Khusus"
   previewBadge: "Pratinjau"
-  description: "Sediakan VM cloud khusus saat grup bermain, lalu hentikan untuk
-    menyimpan snapshot dunia dan menjeda tagihan per jam."
+  description: "Sediakan VM cloud khusus saat grup bermain, lalu hentikan untuk menyimpan snapshot dunia dan menjeda tagihan per jam."
   availableOffers: "Paket khusus yang tersedia"
   perMonth: "/ bulan"
   perHourShort: "/jam"
@@ -3787,10 +3410,7 @@ dedicatedServer:
   weeklyValuePitch: "Main {hours} jam/minggu — cuma ~{price}/bln"
   valuePropEyebrow: "Bayar Sesuai Waktu Main"
   valuePropTitle: "Bayar hanya untuk jam saat kamu benar-benar bermain"
-  valuePropDescription: "Berbeda dari penyedia server bulanan biasa yang menagih
-    24/7 meski tidak ada yang online, biaya bulanan rendah menjaga duniamu tetap
-    aman dan tarif per jam hanya berjalan saat bermain — jauh lebih hemat untuk
-    beberapa jam per minggu."
+  valuePropDescription: "Berbeda dari penyedia server bulanan biasa yang menagih 24/7 meski tidak ada yang online, biaya bulanan rendah menjaga duniamu tetap aman dan tarif per jam hanya berjalan saat bermain — jauh lebih hemat untuk beberapa jam per minggu."
   valuePropStart: "Mulai kapan saja"
   valuePropPause: "Jeda otomatis & hentikan tagihan"
   valuePropWorld: "Dunia tersimpan aman"
@@ -3800,8 +3420,7 @@ dedicatedServer:
   tierPitchVillage: "Modpack berat & grup lebih besar dengan ruang performa lega"
   tierRecommendedBadge: "Paling populer"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
-    one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3824,8 +3443,7 @@ dedicatedServer:
   loadError: "Gagal memuat server khusus."
   createError: "Gagal membuat server khusus."
   startError: "Gagal memulai server khusus."
-  startRateLimited: "Terlalu banyak percobaan memulai server. Harap tunggu
-    beberapa menit sebelum mencoba lagi."
+  startRateLimited: "Terlalu banyak percobaan memulai server. Harap tunggu beberapa menit sebelum mencoba lagi."
   stopError: "Gagal menghentikan server khusus."
   stage:
     idle: "Dijeda"
@@ -3843,10 +3461,8 @@ dedicatedServer:
     creating: "Mengalokasikan VM cloud khusus di wilayah yang dipilih…"
     bootstrapping: "Memasang runtime terisolasi dan memverifikasi agen server…"
     enrolled: "Memuat berkas server dan memulihkan snapshot dunia terbaru…"
-    ready: "Server khusus Anda sudah online. Salin alamat di bawah untuk bergabung
-      di Minecraft."
-    stopping: "Mematikan Minecraft dengan aman dan mengunggah snapshot dunia
-      terverifikasi…"
+    ready: "Server khusus Anda sudah online. Salin alamat di bawah untuk bergabung di Minecraft."
+    stopping: "Mematikan Minecraft dengan aman dan mengunggah snapshot dunia terverifikasi…"
     saved: "Snapshot dunia terverifikasi. Melepas VM cloud…"
     releasing: "Mengonfirmasi pelepasan VM dan menyelesaikan tagihan…"
     released: "Dunia tersimpan aman di cloud. Tagihan per jam dijeda."
@@ -3878,21 +3494,17 @@ dedicatedServer:
   subdomainSet: "Atur domain"
   subdomainSave: "Simpan"
   subdomainCancel: "Batal"
-  subdomainTaken: "Subdomain ini sudah digunakan (siapa cepat dia dapat). Silakan
-    pilih yang lain."
+  subdomainTaken: "Subdomain ini sudah digunakan (siapa cepat dia dapat). Silakan pilih yang lain."
   subdomainReserved: "Subdomain ini dicadangkan. Silakan pilih yang lain."
-  subdomainInvalid: "Subdomain harus 3–32 karakter menggunakan huruf kecil, angka,
-    atau tanda hubung."
+  subdomainInvalid: "Subdomain harus 3–32 karakter menggunakan huruf kecil, angka, atau tanda hubung."
   subdomainUpdateError: "Gagal memperbarui domain server."
   connectionAddressLabel: "Alamat server / IP"
-  addressPendingHint: "Belum ada domain khusus — IP akan muncul setelah dimulai,
-    atau atur domain tetap sekarang."
+  addressPendingHint: "Belum ada domain khusus — IP akan muncul setelah dimulai, atau atur domain tetap sekarang."
   directIpShort: "IP langsung:"
   signInTitle: "Masuk ke XMCL Together"
   goToTogether: "Buka Together"
   deployInstanceTitle: "Terapkan instans ini di XMCL Together"
-  deployInstanceDescription: "Pilih paket untuk membuat server cloud khusus dan
-    menerapkan modpack instans ini secara langsung."
+  deployInstanceDescription: "Pilih paket untuk membuat server cloud khusus dan menerapkan modpack instans ini secara langsung."
   linkExistingServer: "Atau tautkan server yang ada dan belum ditetapkan:"
   linkExistingServerAction: "Tautkan server"
   unbindInstance: "Putuskan tautan dari instans"
@@ -3914,13 +3526,11 @@ dedicatedServer:
   inspectLogs: "Periksa log"
   settings: "Pengaturan"
   settingsTitle: "Pengaturan server"
-  settingsNextStartHint: "Perubahan properti permainan akan diterapkan saat server
-    dimulai berikutnya."
+  settingsNextStartHint: "Perubahan properti permainan akan diterapkan saat server dimulai berikutnya."
   settingsSave: "Simpan pengaturan"
   settingsSaveError: "Gagal menyimpan pengaturan server."
   idleAutoStopLabel: "Henti otomatis saat diam (menit)"
-  idleAutoStopHint: "Hentikan server dan simpan dunia secara otomatis saat kosong.
-    Atur 0 untuk menonaktifkan."
+  idleAutoStopHint: "Hentikan server dan simpan dunia secara otomatis saat kosong. Atur 0 untuk menonaktifkan."
   idleAutoStopOff: "Mati"
   idleAutoStopPreset: "{minutes} mnt"
   motdLabel: "MOTD"
@@ -3944,18 +3554,15 @@ dedicatedServer:
     spectator: "Penonton"
   downloadWorld: "Unduh dunia"
   downloadWorldError: "Gagal membuat tautan unduhan dunia."
-  downloadWorldRateLimited: "Terlalu banyak permintaan unduhan dunia. Harap tunggu
-    beberapa menit sebelum mencoba lagi."
+  downloadWorldRateLimited: "Terlalu banyak permintaan unduhan dunia. Harap tunggu beberapa menit sebelum mencoba lagi."
   resetWorld: "Reset dunia"
   resetWorldConfirmTitle: "Reset dunia server?"
-  resetWorldConfirmBody: "Ini akan menghapus snapshot dunia yang diarsipkan untuk
-    \"{name}\". Dunia baru akan dibuat saat mulai berikutnya."
+  resetWorldConfirmBody: "Ini akan menghapus snapshot dunia yang diarsipkan untuk \"{name}\". Dunia baru akan dibuat saat mulai berikutnya."
   resetWorldConfirmAction: "Reset dunia"
   resetWorldError: "Gagal mereset dunia server."
   cancelServer: "Batalkan server"
   cancelServerConfirmTitle: "Batalkan server ini?"
-  cancelServerConfirmBody: "Ini akan membatalkan \"{name}\" secara permanen dan
-    menghentikan penagihan dasar berulang."
+  cancelServerConfirmBody: "Ini akan membatalkan \"{name}\" secara permanen dan menghentikan penagihan dasar berulang."
   cancelServerConfirmAction: "Batalkan server"
   cancelServerError: "Gagal membatalkan server."
   skippedClientMods: "Secara otomatis mengecualikan {count} mod khusus klien: {mods}"
@@ -4004,15 +3611,12 @@ dedicatedServer:
   localInstanceLabel: "Instans lokal"
   notDeployedYet: "Belum diterapkan"
   localModsCount: "{count} mod aktif"
-  deployBeforeStartHint: "Terapkan modpack instans ini sebelum memulai agar mod di
-    cloud sesuai dengan klien Anda."
-  runtimeMismatchHint: "Runtime cloud ({cloud}) berbeda dari instans lokal
-    ({local}). Terapkan ulang untuk menyinkronkan."
+  deployBeforeStartHint: "Terapkan modpack instans ini sebelum memulai agar mod di cloud sesuai dengan klien Anda."
+  runtimeMismatchHint: "Runtime cloud ({cloud}) berbeda dari instans lokal ({local}). Terapkan ulang untuk menyinkronkan."
   syncStopFirstHint: "Hentikan server sebelum menerapkan ulang perubahan modpack."
   worldArchiveTitle: "Arsip Dunia Cloud"
   settingsSaved: "Pengaturan server disimpan."
-  valuePropAiTroubleshooting: "{count} pemecahan masalah AI gratis / bln · giliran
-    tak terbatas per masalah · tambahan dari saldo"
+  valuePropAiTroubleshooting: "{count} pemecahan masalah AI gratis / bln · giliran tak terbatas per masalah · tambahan dari saldo"
   quickDiagLabel: "Diagnostik AI Cepat:"
   quickDiagStartFailed: "Gagal Mulai"
   quickDiagCrash: "Server Crash"
@@ -4021,8 +3625,7 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
-    created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -4030,8 +3633,7 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit
-    so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -4045,19 +3647,14 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in
-    runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
-    generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in
-    {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world
-    straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
-    setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -4086,8 +3683,7 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to
-    archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -4105,12 +3701,9 @@ versionCompatibility:
   includeDisabled: "Sertakan item yang dinonaktifkan"
   loaderAvailable: "{loader} {version} mendukung {minecraft}"
   loaderUnavailable: "{loader} belum tersedia untuk {minecraft}"
-  packCaveat: "Kompatibilitas didasarkan pada versi game yang tercantum di
-    Modrinth / CurseForge. Beberapa paket sumber daya atau shader tanpa tag
-    versi minor mungkin tetap berfungsi."
+  packCaveat: "Kompatibilitas didasarkan pada versi game yang tercantum di Modrinth / CurseForge. Beberapa paket sumber daya atau shader tanpa tag versi minor mungkin tetap berfungsi."
   empty: "Tidak ada item yang cocok dengan filter ini."
-  hint: "Pilih versi Minecraft target lalu klik Periksa untuk melihat pratinjau
-    kompatibilitas."
+  hint: "Pilih versi Minecraft target lalu klik Periksa untuk melihat pratinjau kompatibilitas."
   applyVersion: "Terapkan ke Pengaturan Versi"
   status:
     all: "Semua"

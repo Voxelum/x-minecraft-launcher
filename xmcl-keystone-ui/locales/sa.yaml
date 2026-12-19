@@ -3,18 +3,13 @@ AppAddInstanceDialog:
   createTitle: क्रीडां सृजतु
   serverTitle: स्वकीय-सेवाप्रदाता-सङ्केतम् लिखतु
 AppShareInstanceDialog:
-  editScopeDescription: LAN-जाले प्रचलितमिदं क्रीडनं ज्ञात्वा समकक्षाः याः
-    सञ्चिकाः प्राप्तुं शक्नुवन्ति ताः चिनुत।
+  editScopeDescription: LAN-जाले प्रचलितमिदं क्रीडनं ज्ञात्वा समकक्षाः याः सञ्चिकाः प्राप्तुं शक्नुवन्ति ताः चिनुत।
   editScopeTitle: सहभाजनसीमां सम्पादयतु
   instanceToShare: प्रचलितं क्रीडनम्
-  alterDownloadDescription: यदि भवान् वर्तमानक्षणं न नाशयितुम् इच्छति, तर्हि भवान्
-    स्वसहयोगिनः संरचनया नूतनक्षणं निर्मातुं शक्नोति। क्षणनिर्माणाय अधः नुदतु।
+  alterDownloadDescription: यदि भवान् वर्तमानक्षणं न नाशयितुम् इच्छति, तर्हि भवान् स्वसहयोगिनः संरचनया नूतनक्षणं निर्मातुं शक्नोति। क्षणनिर्माणाय अधः नुदतु।
   baseInfo: मूलसंरचना
-  description: प्रोफाइल-सहभाजनात् परं, अन्ये जनाः भवतः सङ्गणकद्वारा एतान्
-    सञ्चिकान् अवतारेतुं शक्नुवन्ति।
-  downloadDescription: कृपया स्वसहयोगिना प्रदत्तानां सञ्चिकानां सत्यापनं करोतु।
-    यां सञ्चिकाम् अवतारेतुम् इच्छति तां चिनोतु। इयं वर्तमानक्षणे {name}
-    स्थापयिष्यते।
+  description: प्रोफाइल-सहभाजनात् परं, अन्ये जनाः भवतः सङ्गणकद्वारा एतान् सञ्चिकान् अवतारेतुं शक्नुवन्ति।
+  downloadDescription: कृपया स्वसहयोगिना प्रदत्तानां सञ्चिकानां सत्यापनं करोतु। यां सञ्चिकाम् अवतारेतुम् इच्छति तां चिनोतु। इयं वर्तमानक्षणे {name} स्थापयिष्यते।
   downloadNotifyTitle: '{user} तः क्षणम् अवतारयतु'
   downloadTitle: सहयोगिभ्यः सञ्चिकाः अवतारयतु
   filesToDownload: अवतारेतुं सञ्चिकाः चिनोतु
@@ -27,14 +22,12 @@ HomeJavaIssueDialog:
   incompatibleJava: असुसङ्गतं जावा (Java)
   incompatibleJavaHint: वर्तमान-जावा चयनितेन माइनक्राफ्ट्-क्रीडया सह असुसङ्गतं भवितुं शक्नोति!
   missingJava: जावा न लब्धम्
-  missingJavaHint: 'प्रवर्तकः भवतः सङ्गणके किमपि जावा अन्वेष्टुं न शक्नोति। भवान्
-    कर्तुं शक्नोति:'
+  missingJavaHint: 'प्रवर्तकः भवतः सङ्गणके किमपि जावा अन्वेष्टुं न शक्नोति। भवान् कर्तुं शक्नोति:'
   optionSwitch:
     name: '{version} प्रति परिवर्तयतु'
 HomeLaunchMultiInstanceDialog:
   confirm: आम्, प्रवर्तयतु
-  description: भवान् माइनक्राफ्ट्-क्रीडायाः अनेकानि रूपानि प्रवर्तयति। किं भवान्
-    निश्चितः अस्ति?
+  description: भवान् माइनक्राफ्ट्-क्रीडायाः अनेकानि रूपानि प्रवर्तयति। किं भवान् निश्चितः अस्ति?
   title: अनेकाः क्षणाः (Instances)
 SettingMigrationDialog:
   selectRootDirectory: मूलनिर्देशिकां चिनोतु
@@ -44,63 +37,47 @@ agent:
   bubbleQuickReplySend: "प्रतिवचनं प्रेषयतु"
   bubbleReply: "संवादं उद्घाटयतु"
   createSkinTitle: "कृत्रिमबुद्ध्या चर्मरचना"
-  createSkinDesc: "इष्टां शैलीं वर्णयतु वा वर्तमानं चर्म परिष्करोतु —
-    त्रिविमस्तरैः सह Classic (4px) तथा Slim (3px) समर्थितम्।"
+  createSkinDesc: "इष्टां शैलीं वर्णयतु वा वर्तमानं चर्म परिष्करोतु — त्रिविमस्तरैः सह Classic (4px) तथा Slim (3px) समर्थितम्।"
   createSkinCta: "AI सह रचयतु"
-  createSkinPrompt: "मम कृते विशेषं Minecraft क्रीडकचर्म रचयितुं साहाय्यं करोतु।
-    विषयं, बाहुप्रकारं (Classic वा Slim), वर्णान् वस्त्राणि च पृच्छतु।"
+  createSkinPrompt: "मम कृते विशेषं Minecraft क्रीडकचर्म रचयितुं साहाय्यं करोतु। विषयं, बाहुप्रकारं (Classic वा Slim), वर्णान् वस्त्राणि च पृच्छतु।"
   createSkinChipNew: "नवीनं चर्म"
   createSkinChipRemix: "मम चर्म परिष्करोतु"
-  createSkinRemixPrompt: "मम वर्तमानं Minecraft चर्म आनयतु येन पृथक् स्तरे
-    नूतनवस्त्राणि आभूषणानि च योजयामः।"
+  createSkinRemixPrompt: "मम वर्तमानं Minecraft चर्म आनयतु येन पृथक् स्तरे नूतनवस्त्राणि आभूषणानि च योजयामः।"
   createBlueprintTitle: "AI सह वास्तुरेखाचित्रम्"
   createBlueprintDesc: "गृहं गोपुरं वा वर्णयतु, AI त्रिविमं वास्तुरेखाचित्रं निर्मिमीते।"
   createBlueprintCta: "AI सह निर्मिमीते"
-  createBlueprintPrompt: "मम कृते विशेषं Minecraft वास्तुरेखाचित्रं निर्मातुं
-    साहाय्यं करोतु। भवनप्रकारं शैलीं परिमाणं च पृच्छतु।"
+  createBlueprintPrompt: "मम कृते विशेषं Minecraft वास्तुरेखाचित्रं निर्मातुं साहाय्यं करोतु। भवनप्रकारं शैलीं परिमाणं च पृच्छतु।"
   createBlueprintChipHouse: "सुखदं कुटीरम्"
-  createBlueprintHousePrompt: "काष्ठपाषाणनिर्मितं दीपमंडपयुक्तं सज्जासहितं
-    मध्ययुगीनं कुटीररेखाचित्रं निर्मिमीते।"
+  createBlueprintHousePrompt: "काष्ठपाषाणनिर्मितं दीपमंडपयुक्तं सज्जासहितं मध्ययुगीनं कुटीररेखाचित्रं निर्मिमीते।"
   createBlueprintChipTower: "रक्षागोपुरम्"
   createBlueprintTowerPrompt: "चक्रसोपानयुक्तं दीपसहितं मध्ययुगीनं पाषाणरक्षागोपुररेखाचित्रं निर्मिमीते।"
   createResourcePackTitle: "AI सह प्रतिरूपं वर्णचित्रं च"
-  createResourcePackDesc: "विशेषान् त्रिविमखण्डान् वस्तूनि वा रचयित्वा
-    सक्रियसंसाधनपुटकरूपेण निर्गच्छतु।"
+  createResourcePackDesc: "विशेषान् त्रिविमखण्डान् वस्तूनि वा रचयित्वा सक्रियसंसाधनपुटकरूपेण निर्गच्छतु।"
   createResourcePackCta: "AI सह निर्मिमीते"
-  createResourcePackPrompt: "त्रिविमप्रतिरूपैः चित्रैः वा सह विशेषं Minecraft
-    संसाधनपुटकं निर्मातुं साहाय्यं करोतु। किं रचयितुं इच्छामि इति पृच्छतु।"
+  createResourcePackPrompt: "त्रिविमप्रतिरूपैः चित्रैः वा सह विशेषं Minecraft संसाधनपुटकं निर्मातुं साहाय्यं करोतु। किं रचयितुं इच्छामि इति पृच्छतु।"
   createResourcePackChipModel: "विशेषं 3D वस्तु"
-  createResourcePackModelPrompt: "विशेषं 3D Minecraft वस्तु वा खण्डप्रतिरूपं
-    रचयित्वा संसाधनपुटकरूपेण निर्गच्छतु।"
+  createResourcePackModelPrompt: "विशेषं 3D Minecraft वस्तु वा खण्डप्रतिरूपं रचयित्वा संसाधनपुटकरूपेण निर्गच्छतु।"
   createResourcePackChipRetexture: "मूलचित्रपुनर्रचना"
-  createResourcePackRetexturePrompt: "विद्यमानस्य मूल Minecraft खण्डस्य वस्तुनो वा
-    चित्रं पुनः रचयित्वा नूतनसंसाधनपुटकं निर्मिमीते।"
+  createResourcePackRetexturePrompt: "विद्यमानस्य मूल Minecraft खण्डस्य वस्तुनो वा चित्रं पुनः रचयित्वा नूतनसंसाधनपुटकं निर्मिमीते।"
   createDatapackTitle: "AI सह दत्तांशपुटकं संरचनाश्च"
   createDatapackDesc: "विशेषवस्तूनि, संवादिखण्डान् वा लोकसंरचनाः निर्माय स्वलोके सक्रियं करोतु।"
   createDatapackCta: "AI सह निर्मिमीते"
-  createDatapackPrompt: "मम Minecraft लोकस्य कृते विशेषं दत्तांशपुटकं वा संरचनां
-    निर्मातुं साहाय्यं करोतु। का विशेषता इष्टा इति पृच्छतु।"
+  createDatapackPrompt: "मम Minecraft लोकस्य कृते विशेषं दत्तांशपुटकं वा संरचनां निर्मातुं साहाय्यं करोतु। का विशेषता इष्टा इति पृच्छतु।"
   createDatapackChipItem: "वस्तु विधिः च"
-  createDatapackItemPrompt: "मम लोकस्य कृते विशेष 3D वस्तुना निर्माणविधिना च
-    युक्तं दत्तांशपुटकं निर्मिमीते।"
+  createDatapackItemPrompt: "मम लोकस्य कृते विशेष 3D वस्तुना निर्माणविधिना च युक्तं दत्तांशपुटकं निर्मिमीते।"
   createDatapackChipStructure: "लोकसंरचना"
-  createDatapackStructurePrompt: "संरचनारेखाचित्रं निर्माय मम लोके स्वाभाविकतया
-    उत्पद्यमानं दत्तांशपुटकं सज्जीकरोतु।"
+  createDatapackStructurePrompt: "संरचनारेखाचित्रं निर्माय मम लोके स्वाभाविकतया उत्पद्यमानं दत्तांशपुटकं सज्जीकरोतु।"
   preview3dBlock: "खण्डः"
   preview3dGui: "GUI"
   preview3dThirdPerson: "तृतीयः"
   preview3dFirstPerson: "प्रथमः"
-  accessRequiredHint: अन्तर्निर्मितप्रतिनिधिम् उपयोक्तुं XMCL-सदस्यतां गृह्णातु,
-    अथवा विकल्पेषु स्वकीयम् AI-प्रदातारं विन्यस्यतु।
+  accessRequiredHint: अन्तर्निर्मितप्रतिनिधिम् उपयोक्तुं XMCL-सदस्यतां गृह्णातु, अथवा विकल्पेषु स्वकीयम् AI-प्रदातारं विन्यस्यतु।
   subscribeXmcl: XMCL-सदस्यतां गृह्णातु
   callingTool: '{name} आह्वयति...'
   disabledPlaceholder: प्रतिनिधिः असमर्थितः
-  emptyHint: स्वक्षणं परीक्षितुं, मोड्स परिवर्तयितुं, वृत्तलेखं पठितुं, अथवा
-    पतनस्य निदानं कर्तुं प्रतिनिधिं पृच्छतु।
+  emptyHint: स्वक्षणं परीक्षितुं, मोड्स परिवर्तयितुं, वृत्तलेखं पठितुं, अथवा पतनस्य निदानं कर्तुं प्रतिनिधिं पृच्छतु।
   inputPlaceholder: प्रतिनिधिं पृच्छतु... (प्रेषणाय Enter, नूतनपङ्क्तये Shift+Enter)
-  notConfiguredHint: विकल्पाः → सामान्याः → एआय (AI) प्रतिनिधिः इत्यत्र API
-    कुञ्जी, प्रारूपं, OpenAI-सुसङ्गतम् अन्त्यबिन्दुं च निर्धारयतु। उदाहरणार्थं
-    OpenAI अथवा Claude-सुसङ्गतं gateway उपयुज्यताम्।
+  notConfiguredHint: विकल्पाः → सामान्याः → एआय (AI) प्रतिनिधिः इत्यत्र API कुञ्जी, प्रारूपं, OpenAI-सुसङ्गतम् अन्त्यबिन्दुं च निर्धारयतु। उदाहरणार्थं OpenAI अथवा Claude-सुसङ्गतं gateway उपयुज्यताम्।
   notConfiguredTitle: प्रतिनिधिः न विन्यस्तः
   openSettings: विकल्पान् उद्घाटयतु
   reset: वार्तालापं पुनः स्थापयतु
@@ -108,11 +85,9 @@ agent:
   statusDisabled: असमर्थितः — API कुञ्जी नास्ति
   statusReady: सज्जः
   statusWorking: कार्यं करोति...
-  suggestion1: इमं क्षणम् नूतनतर-माइनक्राफ्ट्-संस्करणं प्रति प्रवृद्धं करोतु,
-    मेलनाय च मोड्स नवीकरोतु
+  suggestion1: इमं क्षणम् नूतनतर-माइनक्राफ्ट्-संस्करणं प्रति प्रवृद्धं करोतु, मेलनाय च मोड्स नवीकरोतु
   suggestion2: मम मोड्स पतन्ति — कारणम् अन्विष्य परिहारमार्गं वदतु
-  suggestion3: 'मोडप्याक् (Modpack) रचयतु: मम इच्छितसुविधानां कृते मोड्स अन्विष्य
-    अस्मिन् क्षणम् संस्थापयतु'
+  suggestion3: 'मोडप्याक् (Modpack) रचयतु: मम इच्छितसुविधानां कृते मोड्स अन्विष्य अस्मिन् क्षणम् संस्थापयतु'
   thinking: विचिन्तयति...
   title: XMCL प्रतिनिधिः
   toggleHint: परिवर्तनाय
@@ -134,8 +109,7 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: मोड-अनुकूलता-विवरणम्
   passiveModDiagnosisError: अनुकूलता-निदानं विफलम्
-  passiveModDiagnosisSummary: '{checked} मोड्स परीक्षिताः · {incompatibilities}
-    असंगताः · {duplicates} प्रतिकृतयः'
+  passiveModDiagnosisSummary: '{checked} मोड्स परीक्षिताः · {incompatibilities} असंगताः · {duplicates} प्रतिकृतयः'
   passiveModDuplicate: 'प्रतिकृतिः {mod}: {files}'
   passiveModInstalled: '{version} संस्थापितम्'
   toolArguments: तर्काः (Arguments)
@@ -154,41 +128,32 @@ agent:
     resourcepack: साधनसङ्ग्रहः (Resource Pack)
     shader: शेडरपेक् (Shader Pack)
   marketResultCount: '{count} परिणामाः'
-  aiBalanceInsufficient: "अतिरिक्त AI समस्या-निवारणाय भवतः XMCL Together धनराशिः
-    अपर्याप्ता अस्ति। कृपया बहुक्रीडक → देयकम् इत्यत्र धनं योजयतु।"
+  aiBalanceInsufficient: "अतिरिक्त AI समस्या-निवारणाय भवतः XMCL Together धनराशिः अपर्याप्ता अस्ति। कृपया बहुक्रीडक → देयकम् इत्यत्र धनं योजयतु।"
 ago:
   day: '{duration} दिनं पूर्वम् | {duration} दिनानि पूर्वम्'
   hour: '{duration} होरा पूर्वम् | {duration} होराः पूर्वम्'
   minute: '{duration} निमेषः पूर्वम् | {duration} निमेषाः पूर्वम्'
   second: '{duration} क्षणः पूर्वम् | {duration} क्षणाः पूर्वम्'
 askAICrash:
-  agentNotConfigured: प्रवर्तकस्य अन्तर्निर्मितः प्रतिनिधिः एतस्य निदानं कर्तुं
-    शक्नोति इति कृते विकल्पेषु एआय (AI) प्रदाता तथा API कुञ्जी योजयतु।
+  agentNotConfigured: प्रवर्तकस्य अन्तर्निर्मितः प्रतिनिधिः एतस्य निदानं कर्तुं शक्नोति इति कृते विकल्पेषु एआय (AI) प्रदाता तथा API कुञ्जी योजयतु।
   askAgent: अन्तर्निर्मित-एआय-प्रतिनिधिना निदानं करोतु
   copyPrompt: एआय (AI) प्रष्टुं सङ्केतं प्रतिलिप्य करोतु
-  description: क्रीडापतनं अवगन्तुं एआय (AI) सहायं करोतु! एतस्य क्रीडापतनस्य विषये
-    एआय प्रष्टुं अधस्तननिर्देशाः पालयतु!
+  description: क्रीडापतनं अवगन्तुं एआय (AI) सहायं करोतु! एतस्य क्रीडापतनस्य विषये एआय प्रष्टुं अधस्तननिर्देशाः पालयतु!
   orExternal: अथवा बाह्य-एआय (AI) इत्यस्य प्रयोगं करोतु
-  selectPlatform: एआय (AI) मञ्चम् उद्घाटयतु तथा सङ्केतं यत् भवान् इदानीमेव
-    प्रतिलिपीकृतवान् तत्र लेपयतु।
+  selectPlatform: एआय (AI) मञ्चम् उद्घाटयतु तथा सङ्केतं यत् भवान् इदानीमेव प्रतिलिपीकृतवान् तत्र लेपयतु।
   setupAgent: एआय (AI) प्रतिनिधिं स्थापयतु
 authProfileAddedNotification: प्रमाणीकरण-प्रोफाइल {name} योजिता
 bedrock:
-  description: माइनक्राफ्ट् बेडरॉक् संस्करणं (Bedrock Edition) संस्थाप्य
-    माइक्रोसॉफ्ट स्टोर (Microsoft Store) द्वारा प्रवर्तते। भवतः माइक्रोसॉफ्ट
-    लेखायां बेडरॉक् अनुज्ञापत्रं भवितव्यम्।
+  description: माइनक्राफ्ट् बेडरॉक् संस्करणं (Bedrock Edition) संस्थाप्य माइक्रोसॉफ्ट स्टोर (Microsoft Store) द्वारा प्रवर्तते। भवतः माइक्रोसॉफ्ट लेखायां बेडरॉक् अनुज्ञापत्रं भवितव्यम्।
   install: माइक्रोसॉफ्ट स्टोर तः प्राप्नोतु
   installFailed: माइक्रोसॉफ्ट स्टोर उद्घाटयितुं न शक्तम्
   installed: 'संस्थापितम्: {version}'
   launchHint: बेडरॉक् संस्करणं आरब्धुं प्रवर्तन-नुदं प्रयुङ्क्त।
   installBedrockVersion: बेडरॉक् {version} अवतारयति
-  licenseRequired: बेडरॉक् संस्करणं संस्थाप्य क्रीडितुं माइनक्राफ्ट् स्वामित्वं
-    धारयता माइक्रोसॉफ्ट लेखाना प्रवेशं करोतु।
+  licenseRequired: बेडरॉक् संस्करणं संस्थाप्य क्रीडितुं माइनक्राफ्ट् स्वामित्वं धारयता माइक्रोसॉफ्ट लेखाना प्रवेशं करोतु।
   refresh: पुनश्चर्या
   versionsTitle: संस्करणप्रबन्धकः
-  versionsHint: माइक्रोसॉफ्ट-सेवाप्रदातृभ्यः अनेकानि बेडरॉक्-संस्करणाणि अवतारयतु
-    तेषां मध्ये च परिवर्तयतु। एकस्मिन् समये एकमेव संस्करणं विण्डोज (Windows) सह
-    पञ्जीकृतं भवितुं शक्नोति।
+  versionsHint: माइक्रोसॉफ्ट-सेवाप्रदातृभ्यः अनेकानि बेडरॉक्-संस्करणाणि अवतारयतु तेषां मध्ये च परिवर्तयतु। एकस्मिन् समये एकमेव संस्करणं विण्डोज (Windows) सह पञ्जीकृतं भवितुं शक्नोति।
   versionsError: संस्करणसूचीं भारयितुं न शक्तम्। स्वकीयं जालं परीक्ष्य पुनः प्रयतताम्।
   channel: वाहिनी
   channelRelease: विमोचनम्
@@ -198,8 +163,7 @@ bedrock:
   play: क्रीडतु
   download: अवतारयतु
   installedTag: संस्थापितम्
-  developerModeRequired: अवतारीकृतं संस्करणं पञ्जीकर्तुं विण्डोज विकासक-प्रणाली
-    आवश्यकी। एतद् सक्रियं कर्तुं प्रशासकस्य अनुमतिः अपेक्षते।
+  developerModeRequired: अवतारीकृतं संस्करणं पञ्जीकर्तुं विण्डोज विकासक-प्रणाली आवश्यकी। एतद् सक्रियं कर्तुं प्रशासकस्य अनुमतिः अपेक्षते।
   enableDeveloperMode: विकासकप्रणालीं समर्थयतु
   enableDeveloperModeFailed: विकासकप्रणालीं समर्थयितुं न शक्तम्
   downloadFailed: बेडरॉक् {version} अवतारेतुं न शक्तम्
@@ -228,9 +192,7 @@ backup:
   modsListOnly: Mod list only (lightweight)
   modsNone: Exclude mods
   noInstancesFound: No instances found in launcher.
-  excludeLibrariesNotice: Core library files, Minecraft assets, and temporary
-    caches are excluded automatically to keep the archive compact. They will be
-    downloaded automatically when launched.
+  excludeLibrariesNotice: Core library files, Minecraft assets, and temporary caches are excluded automatically to keep the archive compact. They will be downloaded automatically when launched.
   create: रक्षितानुकृतिं रचयतु
   createTitle: Create XMCL Backup Archive
   saveDialogTitle: Save XMCL Backup Archive
@@ -273,8 +235,7 @@ backup:
   stageLabel: 'Stage: {stage}'
   searchInstancesPlaceholder: Search instances by name or version...
   selectBackupFilePrompt: Select a backup archive to restore
-  selectBackupFileDescription: Choose a .xmclbackup or .zip file containing your
-    saved XMCL data and instances.
+  selectBackupFileDescription: Choose a .xmclbackup or .zip file containing your saved XMCL data and instances.
   selectFile: Choose File
   selectBackupFileTitle: Open XMCL Backup Archive
   createdOn: Created on {date}
@@ -293,24 +254,18 @@ backup:
   conflictSkip: Skip instances that already exist on disk
   restoreError: Failed to restore backup
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check
-    the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Create Backup
-  createBackupDescription: Save your launcher settings, collections, custom
-    themes, and instances to a single portable archive file.
+  createBackupDescription: Save your launcher settings, collections, custom themes, and instances to a single portable archive file.
   restoreBackupTitle: Restore Backup
-  restoreBackupDescription: Restore settings, themes, collections, or game
-    instances from a previously saved backup archive.
+  restoreBackupDescription: Restore settings, themes, collections, or game instances from a previously saved backup archive.
   portableArchiveNoticeTitle: Portable Single-File Backups
-  portableArchiveNoticeDescription: Backups are saved as single .xmclbackup
-    archives. You can easily keep them safe, copy them to a USB drive, or sync
-    them with cloud services like Google Drive or OneDrive.
+  portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: नेपथ्ये स्वचालित-रक्षितानुकृतिः
-  autoBackupDescription: Automatically back up one or more selected instances in
-    the background on a schedule
+  autoBackupDescription: Automatically back up one or more selected instances in the background on a schedule
   autoBackupStatusRunning: Backing up...
   autoBackupStatusEnabled: Active
   autoBackupStatusDisabled: Disabled
@@ -433,13 +388,11 @@ curseforgeCategory:
 dataMigration:
   apply: स्थानान्तरणम् आरभताम्
   placeholder: निर्देशिकां चितुं कृपया अत्र नुदतु
-  setRootCause: यदि भवान् स्थानान्तरणकाले प्रवर्तकं पिदधाति, तर्हि भवतः दत्तांशः
-    (मानचित्राणि, संसाधनसञ्चयाः, मोड्स) नष्टः भविष्यति!
+  setRootCause: यदि भवान् स्थानान्तरणकाले प्रवर्तकं पिदधाति, तर्हि भवतः दत्तांशः (मानचित्राणि, संसाधनसञ्चयाः, मोड्स) नष्टः भविष्यति!
   setRootDescription: एतेन प्रवर्तकस्य सञ्चयस्थानं परिवर्तिष्यते।
   setRootTitle: सञ्चयस्थानं परिवर्तयतु
   unknownError: अज्ञातदोषः! कृपया पुनः प्रयतताम् अथवा विकासकेन सह सम्पर्कं करोतु!
-  waitReload: दत्तांशस्य स्थानान्तरणं प्रचलति... प्रवर्तकं मा पिदधातु, अन्यथा भवतः
-    दत्तांशः नष्टः भविष्यति।
+  waitReload: दत्तांशस्य स्थानान्तरणं प्रचलति... प्रवर्तकं मा पिदधातु, अन्यथा भवतः दत्तांशः नष्टः भविष्यति।
 delete:
   name: '{name} लोपयतु'
   'no': न
@@ -463,8 +416,7 @@ diagnosis:
     name: '{version} इत्यस्य विकृतसंपत्-अनुक्रमणिकासञ्चिका।'
   corruptedLibraries:
     message: प्रवर्तकः भवतः कृते ग्रन्थालयान् संस्थापयिष्यति
-    name: 'विकृतग्रन्थालयः: {name} | विकृतग्रन्थालयः: {name} | {count}
-      विकृतग्रन्थालयाः'
+    name: 'विकृतग्रन्थालयः: {name} | विकृतग्रन्थालयः: {name} | {count} विकृतग्रन्थालयाः'
   corruptedVersionJar:
     message: अस्य संस्करणस्य संस्थापनाय नुदतु
     name: माइनक्राफ्ट् संस्करणस्य %{version} कृते विकृतं जार (jar) सञ्चिका।
@@ -480,14 +432,12 @@ diagnosis:
     name: माइनक्राफ्ट् प्रवर्तयितुं जावा न लब्धम्!
   missingLibraries:
     message: प्रवर्तकः भवतः कृते ग्रन्थालयान् संस्थापयिष्यति
-    name: अनुपस्थितः {name} ग्रन्थालयः | अनुपस्थितः {name} ग्रन्थालयः | अनुपस्थिताः
-      {count} ग्रन्थालयाः | अनुपस्थिताः {count} ग्रन्थालयाः
+    name: अनुपस्थितः {name} ग्रन्थालयः | अनुपस्थितः {name} ग्रन्थालयः | अनुपस्थिताः {count} ग्रन्थालयाः | अनुपस्थिताः {count} ग्रन्थालयाः
   missingVersion:
     message: अस्य संस्करणस्य संस्थापनाय नुदतु
     name: '{version} संस्करणं न संस्थापितम्!'
   unresolvedFiles:
-    description: संस्थापनकाले {count} सञ्चिका निर्णेतुं न शक्ता | संस्थापनकाले
-      {count} सञ्चिकाः निर्णेतुं न शक्ताः
+    description: संस्थापनकाले {count} सञ्चिका निर्णेतुं न शक्ता | संस्थापनकाले {count} सञ्चिकाः निर्णेतुं न शक्ताः
     title: अनिर्णीताः सञ्चिकाः
   unzipFileNotFound:
     description: '{file} न लब्धम्'
@@ -648,13 +598,9 @@ importModpack:
   invalidUrl: कृपया वैधं URL लिखतु (http:// अथवा https://)
   selectVersion: मोड्पैक्-संस्करणं चिनोतु
   selectVersionDescription: 'स्थापनाय {name} इत्यस्य संस्करणं चिनोतु:'
-  pmcProtected: Planet Minecraft इति जालस्थलं Cloudflare द्वारा सुरक्षितम् अस्ति।
-    कृपया पृष्ठात् प्रत्यक्षावतारणसङ्केतम् अथवा वैकल्पिकसङ्केतं प्रतिलिपिं
-    करोतु।
+  pmcProtected: Planet Minecraft इति जालस्थलं Cloudflare द्वारा सुरक्षितम् अस्ति। कृपया पृष्ठात् प्रत्यक्षावतारणसङ्केतम् अथवा वैकल्पिकसङ्केतं प्रतिलिपिं करोतु।
   netdiskTitle: मेघसञ्चयात् अवतारणम्
-  netdiskDescription: इदं मोड्पैक्-संस्करणं बाह्यमेघसञ्चये अस्ति। जालविचारके
-    अवतारणपृष्ठं उद्घाटयितुम् अधः नुदतु, ततः अवतारितां .zip अथवा .mrpack
-    सञ्चिकाम् XMCL मध्ये आकर्ष्य मुञ्चतु।
+  netdiskDescription: इदं मोड्पैक्-संस्करणं बाह्यमेघसञ्चये अस्ति। जालविचारके अवतारणपृष्ठं उद्घाटयितुम् अधः नुदतु, ततः अवतारितां .zip अथवा .mrpack सञ्चिकाम् XMCL मध्ये आकर्ष्य मुञ्चतु।
   openNetdisk: मेघसञ्चयम् उद्घाटयतु
   netdiskOpened: मेघसञ्चयसङ्केतः जालविचारके उद्घाटितः प्रतिलिपिफलके च प्रतिलिपीकृतः।
   noReleasesFound: अस्मिन् भाण्डागारे .mrpack अथवा .zip मोड्पैक्-प्रकाशनानि न प्राप्तानि।
@@ -708,8 +654,7 @@ instance:
   deleteFailedPermission: अन्येन कार्यक्रमेण सञ्चिका व्यापृता
   deleteFile: क्षणसञ्चिकाः लोपयतु
   deleteHint: क्षणदत्तं डिस्क तः सदा कृते निष्कास्यते। किं भवान् निश्चितः?
-  deleteHintBedrock: Minecraft Bedrock Edition तस्य सर्वाणि दत्तांशानि च भवतः
-    संगणकात् पूर्णतया अपमroleष्यन्ते। किं भवान् दृढनिश्चयी?
+  deleteHintBedrock: Minecraft Bedrock Edition तस्य सर्वाणि दत्तांशानि च भवतः संगणकात् पूर्णतया अपमroleष्यन्ते। किं भवान् दृढनिश्चयी?
   duplicate: क्रीडायाः प्रतिकृतिं करोतु
   duplicatedName: पुनरावृत्तं नाम
   envVarKey: कुञ्जी
@@ -775,20 +720,16 @@ instanceAge:
   today: अद्य
 instanceAutoGroup:
   title: 'संपुटिकाषु स्वयमेव वर्गीकरणम्'
-  subtitle: 'पार्श्वपट्टिकायां «मम वस्तूनि» भागे च स्वदृष्टान्तान् कथं संयोजयितुम्
-    इच्छन्ति तत् वृणुध्वम्'
+  subtitle: 'पार्श्वपट्टिकायां «मम वस्तूनि» भागे च स्वदृष्टान्तान् कथं संयोजयितुम् इच्छन्ति तत् वृणुध्वम्'
   autoRouteTitle: 'निर्माणे / अवतरणे नूतनदृष्टान्तानां स्वयमेव वर्गीकरणम्'
-  autoRouteDescription: 'नूतनानि आयातितानि वा अवतारितानि वा मॉडसञ्चयानि स्वयमेव
-    युक्ते संपुटिके स्थास्यन्ति।'
+  autoRouteDescription: 'नूतनानि आयातितानि वा अवतारितानि वा मॉडसञ्चयानि स्वयमेव युक्ते संपुटिके स्थास्यन्ति।'
   strategySection: 'समूहीकरणनीतिः'
   byModloader: 'मॉडलोडर-अनुसारम्'
-  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla तथा Bedrock
-    द्वारा दृष्टान्तान् समूहीकुरुत।'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla तथा Bedrock द्वारा दृष्टान्तान् समूहीकुरुत।'
   byVersion: 'Minecraft-संस्करणानुसारम्'
   byVersionDescription: 'संस्करणपीढ्यानुसारं नूतनात् प्राक् दृष्टान्तान् समूहीकुरुत।'
   bySource: 'मञ्च-मूलानुसारम्'
-  bySourceDescription: 'Modrinth, CurseForge, FTB, सेवकाः अथवा स्वेच्छानुसारं
-    दृष्टान्तान् समूहीकुरुत।'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, सेवकाः अथवा स्वेच्छानुसारं दृष्टान्तान् समूहीकुरुत।'
   active: 'सक्रियम्'
   ungroupAll: 'सर्वं विसमूहीकुरुत'
   sortAllNow: 'अधुना सर्वं वर्गीकुरुत'
@@ -806,27 +747,22 @@ instanceInstallSkip:
   ignore: उपेक्षताम्
   skip: त्यजतु
   title: संभावित-विकृतसञ्चिका-स्रोतः
-  warning: काश्चन सञ्चिकाः बहुवारं जालान्तरतः अवतीर्णाः सन्ति चेदपि तासां चेकसम न
-    मिलति। एतत् असत्यस्य चेकसम-कारणतः भवितुं शक्नोति।
+  warning: काश्चन सञ्चिकाः बहुवारं जालान्तरतः अवतीर्णाः सन्ति चेदपि तासां चेकसम न मिलति। एतत् असत्यस्य चेकसम-कारणतः भवितुं शक्नोति।
 instanceLauncher:
   search: क्षणान् अन्विषतु...
   showAll: सर्वान् क्षणान् दर्शयतु
   title: सर्वे क्षणाः
 instanceSetting:
   disableAuthlibInjector: authlib-injector निष्क्रियं करोतु
-  disableAuthlibInjectorDescription: यदि भवान् तृतीयपक्षस्य त्वचा-प्रणालीं
-    प्रयुङ्क्ते, तर्हि authlib injector क्रीडायां त्वचां प्रदर्शयितुं साहाय्यं
-    कर्तुं शक्नोति।
+  disableAuthlibInjectorDescription: यदि भवान् तृतीयपक्षस्य त्वचा-प्रणालीं प्रयुङ्क्ते, तर्हि authlib injector क्रीडायां त्वचां प्रदर्शयितुं साहाय्यं कर्तुं शक्नोति।
   disableElyByAuthlib: ely.by इत्यस्य authlib प्रतिस्थापनं निष्क्रियं करोतु
-  disableElyByAuthlibDescription: Ely.by इत्यस्य विशिष्टं authlib प्रतिस्थापनं
-    कस्मिन्नपि सेवाप्रदातरि त्वचां प्रदर्शयितुं साहाय्यं करोति।
+  disableElyByAuthlibDescription: Ely.by इत्यस्य विशिष्टं authlib प्रतिस्थापनं कस्मिन्नपि सेवाप्रदातरि त्वचां प्रदर्शयितुं साहाय्यं करोति।
   fastLaunch: त्वरितप्रवर्तनम्
   fastLaunchHint: प्रयोक्तुः स्थितिं तथा अनिर्णीताः समस्याः उपेक्षताम्
   hideLauncher: प्रवर्तनात् परं प्रवर्तकं गोपयतु
   icon: चित्रं चिनोतु
   showLog: माइनक्राफ्ट् वृत्तलेखं दर्शयतु
-  showLogHint: एतेन क्रीडारम्भात् परं माइनक्राफ्ट् वृत्तलेखं प्रदर्शयितुं नूतनं
-    गवाक्षम् उद्घाटयिष्यते
+  showLogHint: एतेन क्रीडारम्भात् परं माइनक्राफ्ट् वृत्तलेखं प्रदर्शयितुं नूतनं गवाक्षम् उद्घाटयिष्यते
   syncGameLanguage: क्रीडाभाषां समकालिकं कुर्वन्तु
   syncGameLanguageDescription: प्रवर्तनावसरे Minecraft भाषां प्रवर्तकभाषया सह स्वयमेव समकालिकं कुर्वन्तु
 instanceTemplate:
@@ -836,11 +772,9 @@ instanceUpdate:
   preserveClientData: "व्यक्तिगत-ग्राहक-विन्यासान् मानचित्रदत्तांशं च रक्षतु ({count})"
   basic: विकल्प-नवीकरणम्
   files: सञ्चिका-नवीकरणानि
-  loaderChanged: अस्य क्षणस्य मोडलोडर परिवर्तितम्। पुरातनं मोडलोडर {modloader}
-    अस्ति, नूतनं च {newModloader} अस्ति।
+  loaderChanged: अस्य क्षणस्य मोडलोडर परिवर्तितम्। पुरातनं मोडलोडर {modloader} अस्ति, नूतनं च {newModloader} अस्ति।
   noFiles: कोऽपि सञ्चिकापरिवर्तनः नास्ति
-  summary: '{add} सञ्चिकाः योजयतु। {remove} सञ्चिकाः निष्कासयतु। {keep} सञ्चिकाः
-    रक्षतु।'
+  summary: '{add} सञ्चिकाः योजयतु। {remove} सञ्चिकाः निष्कासयतु। {keep} सञ्चिकाः रक्षतु।'
   title: क्षणं नवीकरोतु
   update: नवीकरणम् आरभताम्
 instances:
@@ -864,10 +798,7 @@ instances:
   loadingFiles: मोडप्याक् सञ्चिकाः भारयति
   instanceCount: '{count} दृष्टान्ताः'
   linkSharedFolders: दृष्टान्तानां मध्ये सञ्चिकाकोशान् संविभजतु
-  linkSharedFoldersHint: एतान् सञ्चिकाकोशान् प्रचालकस्य संविभक्तसञ्चिकाकोशानां
-    सम्बद्धकत्वेन रचयतु यथा अयं दृष्टान्तः अन्यैः सर्वैः संयुक्तदृष्टान्तैः सह
-    स्वविषयं संविभजते। एषा न प्रतिकृतिः — एकस्मिन् दृष्टान्ते कृतानि परिवर्तनानि
-    सर्वेषु दृश्यन्ते। अचयनितसञ्चिकाकोशाः अस्य दृष्टान्तस्य कृते एव तिष्ठन्ति।
+  linkSharedFoldersHint: एतान् सञ्चिकाकोशान् प्रचालकस्य संविभक्तसञ्चिकाकोशानां सम्बद्धकत्वेन रचयतु यथा अयं दृष्टान्तः अन्यैः सर्वैः संयुक्तदृष्टान्तैः सह स्वविषयं संविभजते। एषा न प्रतिकृतिः — एकस्मिन् दृष्टान्ते कृतानि परिवर्तनानि सर्वेषु दृश्यन्ते। अचयनितसञ्चिकाकोशाः अस्य दृष्टान्तस्य कृते एव तिष्ठन्ति।
   linkFailed: '{folder} सञ्चिकाकोशं संविभक्तसञ्चिकाकोशेन सह संयोजयितुं विफलम्'
 items:
   count: '{count} वस्तूनि'
@@ -920,56 +851,40 @@ launch:
   launchTo: प्रति प्रवर्तयतु
 launchBlocked:
   launchBadVersion:
-    description: संस्करणस्य {version} जेसन सञ्चिका विकृता अस्ति। एतत् संस्करणं पुनः
-      संस्थापयतु?
+    description: संस्करणस्य {version} जेसन सञ्चिका विकृता अस्ति। एतत् संस्करणं पुनः संस्थापयतु?
     title: दोषपूर्णा संस्करण-जेसन सञ्चिका
   launchGeneralException:
     description: केचन दोषाः प्रवर्तनं विफलमकुर्वन्।
     title: प्रवर्तनं विफलम्
   launchInvalidJavaPath:
-    description: चितं जावा अनुपस्थितम् अमान्यं वा अस्ति। कृपया नूतनं चिनोतु। <span
-      class="highlight"> {javaPath} </span>
+    description: चितं जावा अनुपस्थितम् अमान्यं वा अस्ति। कृपया नूतनं चिनोतु। <span class="highlight"> {javaPath} </span>
     title: अमान्यः जावा पथः
   launchJavaNoPermission:
-    description: प्रवर्तकस्य जावा निष्पादयितुं अनुमतिः नास्ति <span
-      class="highlight"> {javaPath} </span>।
+    description: प्रवर्तकस्य जावा निष्पादयितुं अनुमतिः नास्ति <span class="highlight"> {javaPath} </span>।
     title: प्रवर्तनाय अनुमतिः नास्ति
   launchNoProperJava:
     description: क्रीडां प्रवर्तयितुं योग्यं जावा न चितम्। ({javaPath})
     title: योग्यं जावा न लब्धम्
   launchNoVersionInstalled:
-    description: प्रवर्तनाय संस्करणं <span class="highlight">{version}</span>
-      अन्वेष्टुं न शक्यते।
+    description: प्रवर्तनाय संस्करणं <span class="highlight">{version}</span> अन्वेष्टुं न शक्यते।
     title: किमपि संस्करणं न चितम्
   launchSpawnProcessFailed:
-    description: कृपया स्वकीयं जावा परीक्षताम्, अथवा प्रवर्तकाय अधिकाः अनुमतीः
-      दत्त्वा पुनः प्रयतताम्।
+    description: कृपया स्वकीयं जावा परीक्षताम्, अथवा प्रवर्तकाय अधिकाः अनुमतीः दत्त्वा पुनः प्रयतताम्।
     title: क्रीडाप्रक्रियाम् आरब्धुं न शक्तम्
   unexpectedText: क्रीडाप्रक्रियाम् आरब्धुं न शक्तम्।
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL भवतः डेस्कटॉप-सत्रात् X11 दृश्यसूचनां प्राप्तुं न
-      अशक्नोत्। वर्तमाने डेस्कटॉप-सत्रे निर्गमपटलात् (Terminal) XMCL पुनः
-      आरभताम्, अथवा निष्क्रम्य पुनः प्रविशतु।
-    noGraphicalSession: XMCL कस्मिंश्चित् चित्रात्मकडेस्कटॉप-सत्रे न चलति। Minecraft
-      प्रारम्भात् पूर्वं स्वडेस्कटॉप-सत्रात् XMCL आरभताम्।
-    sandboxDenied: अनुप्रयोग-रेतसङ्ग्रहः (Sandbox) X11 अभिगमनं कर्तुं न शक्नोति। स्व
-      Flatpak अनुमतिषु XMCL कृते X11 सॉकेट् अभिगमनं प्रयच्छतु, ततः XMCL पुनः
-      आरभताम्।
+    environmentMissing: XMCL भवतः डेस्कटॉप-सत्रात् X11 दृश्यसूचनां प्राप्तुं न अशक्नोत्। वर्तमाने डेस्कटॉप-सत्रे निर्गमपटलात् (Terminal) XMCL पुनः आरभताम्, अथवा निष्क्रम्य पुनः प्रविशतु।
+    noGraphicalSession: XMCL कस्मिंश्चित् चित्रात्मकडेस्कटॉप-सत्रे न चलति। Minecraft प्रारम्भात् पूर्वं स्वडेस्कटॉप-सत्रात् XMCL आरभताम्।
+    sandboxDenied: अनुप्रयोग-रेतसङ्ग्रहः (Sandbox) X11 अभिगमनं कर्तुं न शक्नोति। स्व Flatpak अनुमतिषु XMCL कृते X11 सॉकेट् अभिगमनं प्रयच्छतु, ततः XMCL पुनः आरभताम्।
     title: X11 दृश्यपटलम् अनुपलब्धम्
-    xwaylandMissing: अस्मिन् Wayland सत्रे Minecraft कृते XWayland आवश्यकम्। स्व
-      Linux वितरकेन प्रदत्तं XWayland संकुलं संस्थापयतु, ततः निष्क्रम्य पुनः
-      प्रविशतु।
-    xwaylandNotRunning: XWayland संस्थापितम् अस्ति किन्तु किमपि X11 दृश्यपटलम् न
-      चलति। स्व कंपोज़िटर-विन्यासे XWayland सक्षमीकृत्य निष्क्रम्य पुनः
-      प्रविशतु।
+    xwaylandMissing: अस्मिन् Wayland सत्रे Minecraft कृते XWayland आवश्यकम्। स्व Linux वितरकेन प्रदत्तं XWayland संकुलं संस्थापयतु, ततः निष्क्रम्य पुनः प्रविशतु।
+    xwaylandNotRunning: XWayland संस्थापितम् अस्ति किन्तु किमपि X11 दृश्यपटलम् न चलति। स्व कंपोज़िटर-विन्यासे XWayland सक्षमीकृत्य निष्क्रम्य पुनः प्रविशतु।
 launchFailed:
   crash: क्रीडा पतिता!!
   description: कोऽपि पतनविवरणं नास्ति। एषः दोषवृत्तलेखः अद्यतनवृत्तलेखः च अस्ति।
   elyByAuthlib:
-    description: माइनक्राफ्ट् संस्करणस्य {version} कृते Ely.by authlib प्रतिस्थापनं
-      प्रयुक्तम्, परन्तु एतत् संस्करणं पूर्णतया सुसङ्गतं न भवेत्।
-    suggestion: अस्याः समस्यायाः निवारणाय भवान् क्षणविकल्पेषु Ely.by authlib
-      प्रतिस्थापनं निष्क्रियं कर्तुं शक्नोति।
+    description: माइनक्राफ्ट् संस्करणस्य {version} कृते Ely.by authlib प्रतिस्थापनं प्रयुक्तम्, परन्तु एतत् संस्करणं पूर्णतया सुसङ्गतं न भवेत्।
+    suggestion: अस्याः समस्यायाः निवारणाय भवान् क्षणविकल्पेषु Ely.by authlib प्रतिस्थापनं निष्क्रियं कर्तुं शक्नोति।
     title: Ely.by Authlib सुसङ्गतता समस्या
   failedToLaunch: प्रवर्तनं प्रवर्तयितुं विफलम्
   latestLog: अद्यतनः वृत्तलेखः
@@ -981,8 +896,7 @@ launchStatus:
   assigningMemory: स्मृतिं वितरति
   checkingJavaUpdate: जावायाः नवीकरणानां परीक्षणम्
   confirmingJavaUpdate: जावायाः नवीकरणाय अनुमतेः प्रतीक्षा
-  elyByWarning: Ely.by authlib प्रतिस्थापनं सक्रियम् अस्ति। केचन माइनक्राफ्ट्
-    संस्करणाणि असुसङ्गतानि भवितुं शक्नुवन्ति।
+  elyByWarning: Ely.by authlib प्रतिस्थापनं सक्रियम् अस्ति। केचन माइनक्राफ्ट् संस्करणाणि असुसङ्गतानि भवितुं शक्नुवन्ति।
   exit: क्रीडायाः बहिर्गन्तुम् इच्छति?
   injectingAuthLib: तृतीयपक्ष-AuthLib व्यवस्थापयति
   launching: प्रवर्तयति...
@@ -998,16 +912,13 @@ launcherUpdate:
   automaticUnavailable: स्वचालितं नवीकरणम् अनुपलब्धम्
   automaticNotImplemented: अस्मै प्रचालकाय स्वचालितनवीकरणं न कल्पितम्।
   automaticNotConfigured: अस्मै प्रचालकाय स्वचालितनवीकरणं न विन्यस्तम्।
-  manualCheckHint: किमपि प्रकाशनपरीक्षणं न कृतम्। सङ्गतसङ्कुलाय GitHub Releases
-    पश्यतु तथा स्वयं तत् संस्थापयतु।
-  manualCheckRequired: अयं प्रचालकः स्वयमेव नवीकरणानि परीक्षितुं संस्थापयितुं वा न
-    शक्नोति। स्वयं परीक्षितुं GitHub Releases कुञ्जीं प्रयुङ्क्ताम्।
+  manualCheckHint: किमपि प्रकाशनपरीक्षणं न कृतम्। सङ्गतसङ्कुलाय GitHub Releases पश्यतु तथा स्वयं तत् संस्थापयतु।
+  manualCheckRequired: अयं प्रचालकः स्वयमेव नवीकरणानि परीक्षितुं संस्थापयितुं वा न शक्नोति। स्वयं परीक्षितुं GitHub Releases कुञ्जीं प्रयुङ्क्ताम्।
 localVersion:
   auto: स्वयं गणितम्
   empty: किमपि संस्करणं न संस्थापितम्
   hint: विशिष्टं स्थानिकसंस्करणं साक्षात् प्रवर्तयतु
-  reinstallDescription: यदि भवान् मन्यते यत् अस्य संस्करणस्य संस्थापने काश्चन
-    समस्याः सन्ति, तर्हि पुनः संस्थापनं कर्तुं शक्नोति।
+  reinstallDescription: यदि भवान् मन्यते यत् अस्य संस्करणस्य संस्थापने काश्चन समस्याः सन्ति, तर्हि पुनः संस्थापनं कर्तुं शक्नोति।
   reinstallTitle: '{version} पुनः संस्थापयतु'
   title: स्थानिकसंस्करणम् | स्थानिकसंस्करणाणि
 logLevel:
@@ -1033,38 +944,30 @@ loginError:
   cyrillicNotAllowed: सिरिलिक (Cyrillic) वर्णाः न मन्ताः
   fetchMinecraftProfileFailed: 'माइनक्राफ्ट् प्रोफाइल प्राप्तुं न शक्तम्: {reason}'
   illegalEmail: विद्युत्पत्रं वैधं भवितव्यम्
-  illegalOfflineUsername: प्रयोक्तृनाम ३-१६ वर्णात्मकं भवेत् केवलं च आङ्ग्लवर्णाः,
-    सङ्ख्याः, रेखाः च भवेयुः
+  illegalOfflineUsername: प्रयोक्तृनाम ३-१६ वर्णात्मकं भवेत् केवलं च आङ्ग्लवर्णाः, सङ्ख्याः, रेखाः च भवेयुः
   invalidCredentials: अमान्यानि विवरणानि। अमान्यं प्रयोक्तृनाम वा सङ्केतशब्दः वा।
   loginMinecraftByXboxFailed: Xbox प्रतीकद्वारा माइनक्राफ्ट् प्रतीकं विनिमयितुं न शक्तम्।
-  loginMinecraftByXboxRateLimited: माइक्रोसॉफ्ट माइनक्राफ्ट् प्रमाणीकरणसेवा इदानीं
-    अनुरोधं सीमन्तायति (HTTP 429)।
-  loginMinecraftByXboxRateLimitedWithRetry: माइक्रोसॉफ्ट माइनक्राफ्ट्
-    प्रमाणीकरणसेवा इदानीं अनुरोधं सीमन्तायति (HTTP 429)। कृपया {seconds} क्षणान्
-    प्रतीक्ष्य पुनः प्रयतताम्।
+  loginMinecraftByXboxRateLimited: माइक्रोसॉफ्ट माइनक्राफ्ट् प्रमाणीकरणसेवा इदानीं अनुरोधं सीमन्तायति (HTTP 429)।
+  loginMinecraftByXboxRateLimitedWithRetry: माइक्रोसॉफ्ट माइनक्राफ्ट् प्रमाणीकरणसेवा इदानीं अनुरोधं सीमन्तायति (HTTP 429)। कृपया {seconds} क्षणान् प्रतीक्ष्य पुनः प्रयतताम्।
   loginMinecraftByXboxServerError: माइक्रोसॉफ्ट माइनक्राफ्ट् प्रमाणीकरणसेवया दोषः प्रेषितः (HTTP {status})।
   loginMinecraftByXboxStatus: Xbox प्रतीकद्वारा माइनक्राफ्ट् प्रतीकं विनिमयितुं न शक्तम् (HTTP {status})।
-  loginXboxAdultVerification: भवतः माइक्रोसॉफ्ट लेखायाः कृते वयस्कसत्यापनं
-    आवश्यकम् अस्ति। सत्यापनं पूर्णं कर्तुं जालगवाक्षे {url} उद्घाटयतु।
+  loginXboxAdultVerification: भवतः माइक्रोसॉफ्ट लेखायाः कृते वयस्कसत्यापनं आवश्यकम् अस्ति। सत्यापनं पूर्णं कर्तुं जालगवाक्षे {url} उद्घाटयतु।
   loginXboxAgeRestricted: वयःसमस्यायाः कारणतः Xbox प्रवेशः विफलः। वयः १८ वर्षाणाम् उपरि भवेत्।
   loginXboxBadXsts: माइक्रोसॉफ्ट XSTS प्रतिक्रियायां प्रयोक्तृदावाः न प्राप्ताः।
   loginXboxBanned: एषा माइक्रोसॉफ्ट / Xbox लेखा माइक्रोसॉफ्ट द्वारा प्रतिबन्धिता अस्ति।
   loginXboxChildAccount: भवतः लेखा बाललेखा अस्ति। एतस्य निवारणाय जालगवाक्षे {url} उद्घाटयतु।
   loginXboxFailed: माइक्रोसॉफ्ट प्रतीकेन Xbox प्रवेशः विफलः।
   loginXboxFailedWithCode: माइक्रोसॉफ्ट प्रतीकेन Xbox प्रवेशः विफलः (XErr {code})।
-  loginXboxNoXboxProfile: अस्याः माइक्रोसॉफ्ट लेखायाः कृते अद्यापि कोऽपि Xbox
-    प्रोफाइल नास्ति। निर्माणाय जालगवाक्षे {url} उद्घाटयतु।
+  loginXboxNoXboxProfile: अस्याः माइक्रोसॉफ्ट लेखायाः कृते अद्यापि कोऽपि Xbox प्रोफाइल नास्ति। निर्माणाय जालगवाक्षे {url} उद्घाटयतु।
   loginXboxRegionLocked: भवतः क्षेत्रे Xbox Live सेवा न उपलभ्यते।
-  noProfileForNewUser: क्रीडाप्रोफाइल न लब्धा! यदि भवान् नूतनः अस्ति तर्हि
-    आधिकारिकप्रवर्तके एकवारं प्रविशतु।
+  noProfileForNewUser: क्रीडाप्रोफाइल न लब्धा! यदि भवान् नूतनः अस्ति तर्हि आधिकारिकप्रवर्तके एकवारं प्रविशतु।
   requestFailed: प्रवेशः विफलः, वयं कारणं न जानीमः। कृपया पुनः प्रयतताम्।
   requireEmail: विद्युत्पत्रम् आवश्यकम्
   requirePassword: सङ्केतशब्दः आवश्यकः
   requireUsername: प्रयोक्तृनाम आवश्यकम्
   timeout: प्रवेश-कालसमाप्तिः। कृपया पुनः प्रयतताम् अथवा जालं परीक्षताम्।
   loginCanceled: Microsoft प्रवेशः निरस्तः।
-  xboxErrorGuideHint: प्रवेशे क्लेशः भवति किम्? Microsoft तथा Xbox प्रवेशसमस्यानां
-    समाधानं ज्ञातुम् अत्र पश्यतु।
+  xboxErrorGuideHint: प्रवेशे क्लेशः भवति किम्? Microsoft तथा Xbox प्रवेशसमस्यानां समाधानं ज्ञातुम् अत्र पश्यतु।
   openLoginGuide: अस्याः समस्यायाः समाधानं कथम्
   openDiscordSupport: अद्यापि साहाय्यम् आवश्यकम्? अस्माकं Discord मध्ये आगच्छतु
 logsCrashes:
@@ -1096,9 +999,7 @@ minecraftFriends:
     inviteRejected: तस्य क्रीडकस्य मित्रसक्रियता नास्ति अथवा सः अनुरोधं न स्वीकरोति।
     tokenExpired: भवतः माइक्रोसॉफ्ट सत्रं समाप्तम्। कृपया पुनः प्रविशतु।
     unknownProfile: वयम् एतेन नाम्ना क्रीडकं न लब्धवन्तः।
-    friendsDisabled: भवतः Minecraft लेखायां मित्राणि अक्षमीकृतानि सन्ति अथवा
-      मित्राणां प्रयोगः न शक्यते। Minecraft लेखाविन्यासे मित्राणि सक्षमीकृत्य
-      पुनः प्रयतताम्।
+    friendsDisabled: भवतः Minecraft लेखायां मित्राणि अक्षमीकृतानि सन्ति अथवा मित्राणां प्रयोगः न शक्यते। Minecraft लेखाविन्यासे मित्राणि सक्षमीकृत्य पुनः प्रयतताम्।
     invalidName: Minecraft उपयोक्तृनाम ३ तः १६ वर्णानां मध्ये भवेत्।
   expiresRelative: समाप्तिः {time}
   friends: मित्राणि
@@ -1110,8 +1011,7 @@ minecraftFriends:
   outgoing: प्रेषिताः अनुरोधाः
   privacy:
     acceptInvites: मित्रानुरोधं स्वीकरोतु
-    acceptInvitesHint: निष्क्रिये सति अन्ये क्रीडकाः भवतः कृते मित्रानुरोधं
-      प्रेषयितुं न शक्नुवन्ति।
+    acceptInvitesHint: निष्क्रिये सति अन्ये क्रीडकाः भवतः कृते मित्रानुरोधं प्रेषयितुं न शक्नुवन्ति।
     friendsEnabled: मित्रसूची समर्थिता
   reconnectAction: पुनः सन्धत्ताम्
   requiresMicrosoft: मित्राणां प्रयोगाय माइक्रोसॉफ्ट लेखाया प्रवेशं करोतु।
@@ -1150,8 +1050,7 @@ mod:
   disableAll: सर्वं निष्क्रियं करोतु
   dropHint: आयातनाय मोडस्य .jar/.litemod सञ्चिकाम् अत्र क्षिपतु।
   duplicatedDetected: '{count} पुनरावृत्ताः मोड्स'
-  duplicatedDetectedDescription: समान-मोड-सङ्केतयुक्ताः परन्तु भिन्नाः सञ्चिकाः
-    दृष्टाः। एतेन माइनक्राफ्ट् पतितुं शक्नोति। कृपया रक्षणीयां सञ्चिकाम् चिनोतु।
+  duplicatedDetectedDescription: समान-मोड-सङ्केतयुक्ताः परन्तु भिन्नाः सञ्चिकाः दृष्टाः। एतेन माइनक्राफ्ट् पतितुं शक्नोति। कृपया रक्षणीयां सञ्चिकाम् चिनोतु।
   enableAll: सर्वं सक्रियं करोतु
   enabled: '{count} मोड्स सक्रियाः'
   filter: मोड्स शोधयतु
@@ -1187,8 +1086,7 @@ mod:
   toUpdate: '{count} नवीकरणानि'
   ungroup: समूहात् बहिः करोतु
   autoCategorize: सञ्चिकाकोशेषु स्वयमेव क्रमयतु
-  autoCategorizeHint: मोड्स स्वयमेव वर्गसञ्चिकाकोशेषु समूहीकरोतु (अनुकूलनम्,
-    ग्रन्थालयाः, जगत्, क्रीडाविधिः, इत्यादयः)
+  autoCategorizeHint: मोड्स स्वयमेव वर्गसञ्चिकाकोशेषु समूहीकरोतु (अनुकूलनम्, ग्रन्थालयाः, जगत्, क्रीडाविधिः, इत्यादयः)
   autoCategorizeSuccess: मोड्स स्वयमेव {count} सञ्चिकाकोशेषु क्रमिताः
   collapseAll: सर्वान् सञ्चिकाकोशान् सङ्कुचतु
   expandAll: सर्वान् सञ्चिकाकोशान् विस्तारयतु
@@ -1225,8 +1123,7 @@ modInstall:
   updateModLoaderCustomVersion: "स्वकीयसंस्करणस्य उपयोगकारणात् त्यक्तम्"
   archived: '{name} आरक्षितं (archived) कृतम् अस्ति।'
   autoUpgrade:
-    description: भवान् माइनक्राफ्ट् संस्करणं परिवर्तितवान्। किं भवान् सुसङ्गतान्
-      मोड्स माइनक्राफ्ट् {version} सदृशं कर्तुं स्वयं नवीकर्तुम् इच्छति?
+    description: भवान् माइनक्राफ्ट् संस्करणं परिवर्तितवान्। किं भवान् सुसङ्गतान् मोड्स माइनक्राफ्ट् {version} सदृशं कर्तुं स्वयं नवीकर्तुम् इच्छति?
     'no': त्यजतु
     title: मोड्स नवीकर्तव्यम्?
     'yes': मोड्स नवीकरोतु
@@ -1293,8 +1190,7 @@ modpack:
   skippedReasonEperm: अभिगमनं निषिद्धम् (OS अथवा अन्यप्रक्रियया कीलितम्)
   skippedReasonEbusy: सञ्चिका अन्यकार्यक्रमेण प्रयुक्ता अस्ति
   skippedReasonEnoent: सञ्चिका न प्राप्ता त्रुटिता वा
-  skippedFilesNotice: भवतः अन्याः सञ्चिकाः सफलतापूर्वकं मोडसङ्ग्रहे बद्धाः।
-    उपरितनाः सञ्चिकाः Windows नियमानाम् अथवा अनुमतेः अभावात् त्यक्ताः।
+  skippedFilesNotice: भवतः अन्याः सञ्चिकाः सफलतापूर्वकं मोडसङ्ग्रहे बद्धाः। उपरितनाः सञ्चिकाः Windows नियमानाम् अथवा अनुमतेः अभावात् त्यक्ताः।
   openExportFolder: मोडसङ्ग्रह-सञ्चिकाकोशम् उद्घाटयतु
   closeDialog: अवगतम्
   expandAll: सर्वान् सञ्चिकाकोशान् विस्तारयतु
@@ -1307,17 +1203,11 @@ modpack:
   deselectAllFiles: सर्वाः सञ्चिकाः अचयनितं करोतु
   bindProject: परियोजनां बध्नातु (Bind)
   bindProjectHint: वर्तमानलेखया प्रबन्धितं Modrinth मोडसङ्ग्रहपरियोजनां चिनोतु।
-  bindProjectTypeImmutableHint: यदा प्रथमा आवृत्तिः उपारोप्यते तदा Modrinth
-    परियोजनायाः प्रकारं स्थिरीकरोति, पश्चात् तत् परिवर्तयितुं न शक्यते। यासु
-    आवृत्तिः नास्ति ताः प्रारूपपरियोजनाः अत्र बद्धुं शक्यन्ते, किन्तु पूर्वमेव
-    मोड/साधनसङ्ग्रहरूपेण प्रकाशिता परियोजना मोडसङ्ग्रहे परिवर्तयितुं न शक्यते —
-    "नवीनां परियोजनां रचयतु" प्रयुङ्क्ताम्।
+  bindProjectTypeImmutableHint: यदा प्रथमा आवृत्तिः उपारोप्यते तदा Modrinth परियोजनायाः प्रकारं स्थिरीकरोति, पश्चात् तत् परिवर्तयितुं न शक्यते। यासु आवृत्तिः नास्ति ताः प्रारूपपरियोजनाः अत्र बद्धुं शक्यन्ते, किन्तु पूर्वमेव मोड/साधनसङ्ग्रहरूपेण प्रकाशिता परियोजना मोडसङ्ग्रहे परिवर्तयितुं न शक्यते — "नवीनां परियोजनां रचयतु" प्रयुङ्क्ताम्।
   bindProjectNoProjects: भवतः लेखायाः कृते कापि Modrinth परियोजना न प्राप्ता।
   unbindProject: परियोजनाबन्धनं मोचयतु
   unbindProjectConfirmTitle: Modrinth परियोजनाबन्धनं मोचयितुम् इच्छति किम्?
-  unbindProjectConfirmMessage: इदं केवलम् अस्य दृष्टान्तस्य तथा Modrinth
-    परियोजनायाः मध्ये स्थानीयसम्बन्धम् अपसारयति। Modrinth इत्यत्र परियोजना
-    तस्याः आवृत्तयः च न प्रभाविताः भवन्ति।
+  unbindProjectConfirmMessage: इदं केवलम् अस्य दृष्टान्तस्य तथा Modrinth परियोजनायाः मध्ये स्थानीयसम्बन्धम् अपसारयति। Modrinth इत्यत्र परियोजना तस्याः आवृत्तयः च न प्रभाविताः भवन्ति।
   editProject: परियोजनां संपादयतु
   projectDiscovery: अन्वेषणम् तथा अनुकूलता
   projectGallery: वीथिका (Gallery)
@@ -1358,10 +1248,8 @@ modpack:
   publishLicense: अनुज्ञप्ति-आईडी (License ID)
   publishLogin: Modrinth मध्ये प्रविशतु
   publishFiles: चयनितसञ्चिकाः
-  publishLinkageSummary: '{total} मोड्स/साधनसङ्ग्रहाणां/शेडर्स मध्ये {linked}
-    उपारोपणात् स्थाने साक्षात् Modrinth अवतरणेन संयोजयिष्यन्ते।'
-  publishLinkageEmbeddedSummary: '{count} सञ्चिकाः संयोजितुं न शक्यन्ते तथा
-    अस्याम् आवृत्तौ उपारोपयिष्यन्ते (अन्तर्निहिताः)।'
+  publishLinkageSummary: '{total} मोड्स/साधनसङ्ग्रहाणां/शेडर्स मध्ये {linked} उपारोपणात् स्थाने साक्षात् Modrinth अवतरणेन संयोजयिष्यन्ते।'
+  publishLinkageEmbeddedSummary: '{count} सञ्चिकाः संयोजितुं न शक्यन्ते तथा अस्याम् आवृत्तौ उपारोपयिष्यन्ते (अन्तर्निहिताः)।'
   publishLinkageShowFiles: उपारोपणीयाः सञ्चिकाः दर्शयतु
   publishLinkageReason:
     missing-file: पटले सञ्चिका न प्राप्ता
@@ -1403,8 +1291,7 @@ modpackUpdateOrCreate:
   pickTarget: "अथवा अनेन मॉडपैकेन विद्यमानं उदाहरणं साक्षात् अद्यतनीकरोतु:"
   selectInstance: "अद्यतनीकरणाय उदाहरणं चिनोतु"
   createNew: नूतनं सृजतु
-  description: अस्य मोडप्याक् कृते "{name}" क्षणः पूर्वमेव अस्ति। किं भवान्
-    नवीकर्तुम् इच्छति अथवा नूतनं सृजति?
+  description: अस्य मोडप्याक् कृते "{name}" क्षणः पूर्वमेव अस्ति। किं भवान् नवीकर्तुम् इच्छति अथवा नूतनं सृजति?
   title: क्षणः पूर्वमेव अस्ति
   update: विद्यमानं नवीकरोतु
 modrinth:
@@ -1569,20 +1456,15 @@ modrinthCard:
 multiplayer:
   joinDiscord: Discord मध्ये सामील व्हा
   openConsumerPortal: ग्राहक पोर्टल उघडा
-  refundHint: परतावा हवा आहे? तुमच्या ऑर्डर आणि सदस्यता व्यवस्थापित करण्यासाठी
-    Waffo ग्राहक पोर्टलला भेट द्या.
-  togetherSupportHint: मल्टीप्लेअर काम करत नसल्यास, आमच्या Discord मध्ये सामील
-    व्हा आणि विकास कार्यसंघाशी संपर्क साधा. आम्ही समस्या सोडविण्यात मदत करू.
-  autoShareAmbiguous: अनेकानि क्रीडनानि प्रचलन्ति। XMCL तद् सहभाजयितुं शक्नुयात्
-    इति LAN-जगतः आतिथ्यं कुर्वन्तं दृष्टान्तं चिनुत।
+  refundHint: परतावा हवा आहे? तुमच्या ऑर्डर आणि सदस्यता व्यवस्थापित करण्यासाठी Waffo ग्राहक पोर्टलला भेट द्या.
+  togetherSupportHint: मल्टीप्लेअर काम करत नसल्यास, आमच्या Discord मध्ये सामील व्हा आणि विकास कार्यसंघाशी संपर्क साधा. आम्ही समस्या सोडविण्यात मदत करू.
+  autoShareAmbiguous: अनेकानि क्रीडनानि प्रचलन्ति। XMCL तद् सहभाजयितुं शक्नुयात् इति LAN-जगतः आतिथ्यं कुर्वन्तं दृष्टान्तं चिनुत।
   editSharingScope: सहभाजनसीमां सम्पादयतु
   gameAvailable: LAN-क्रीडनम् उपलब्धम्
   joinGame: क्रीडने सम्मिलतु
   noRunningInstanceToShare: सहभाजनसीमां सम्पादयितुं पूर्वं क्रीडनं प्रारभताम्
   updateSharedInstanceConfirm: अद्यतनीकृत्य प्रारभताम्
-  updateSharedInstanceDescription: सहभाजिताः मोडाः {instance} इत्यस्य मोडेभ्यः
-    भिन्नाः सन्ति। प्रारम्भात् पूर्वम् आतिथेयेन सह मेलयितुं दृष्टान्तमिमम्
-    अद्यतनीकरोतु? परिवर्तितानां सञ्चिकानां प्रतिलिपिः रक्ष्यते।
+  updateSharedInstanceDescription: सहभाजिताः मोडाः {instance} इत्यस्य मोडेभ्यः भिन्नाः सन्ति। प्रारम्भात् पूर्वम् आतिथेयेन सह मेलयितुं दृष्टान्तमिमम् अद्यतनीकरोतु? परिवर्तितानां सञ्चिकानां प्रतिलिपिः रक्ष्यते।
   updateSharedInstanceTitle: सहभाजितं दृष्टान्तम् अद्यतनीकरोतु?
   addFunds: धनं योजयतु
   availableBalance: उपलब्धं शेषधनम्
@@ -1594,23 +1476,17 @@ multiplayer:
   buyTogether: Together क्रीणातु
   cancelTogether: योजना निरस्यतु
   checkout: Waffo-भुगतानं उद्घाटयतु
-  connectionTogetherWarning: कक्षस्य एकः सदस्यः किञ्चित्कालात् भवता सह संयोजितुं न
-    शक्नोति। कक्षे सर्वेषां संयोजनं सुधारयितुं XMCL Together प्रयतताम्। केवलं
-    कक्षस्वामिनः Together आवश्यकम्।
+  connectionTogetherWarning: कक्षस्य एकः सदस्यः किञ्चित्कालात् भवता सह संयोजितुं न शक्नोति। कक्षे सर्वेषां संयोजनं सुधारयितुं XMCL Together प्रयतताम्। केवलं कक्षस्वामिनः Together आवश्यकम्।
   masterPurchaseHint: कक्षे सर्वेषां संयोजनं सुधारयितुं केवलं कक्षस्वामिनः Together Home आवश्यकम्।
-  natTogetherWarning: भवतः रूटरेण कक्षस्वामिना सह संयोजने समस्या भवितुं शक्नोति।
-    संयोजनं विफलं चेत्, भवद्भिः मित्रैः सह संयोजनं सुधारयितुं XMCL Together
-    प्रयतताम्। कक्षस्य कृते Together क्रेतुं केवलं कक्षस्वामी आवश्यकः।
+  natTogetherWarning: भवतः रूटरेण कक्षस्वामिना सह संयोजने समस्या भवितुं शक्नोति। संयोजनं विफलं चेत्, भवद्भिः मित्रैः सह संयोजनं सुधारयितुं XMCL Together प्रयतताम्। कक्षस्य कृते Together क्रेतुं केवलं कक्षस्वामी आवश्यकः।
   togetherName: Minecraft Together
   trialDescription: 1 GB रिले-यातायातेन सह एकं 7-दिवसीयं परीक्षणम्।
   trialTitle: संयोजन-परीक्षणम्
   tryTogether: Together प्रयतताम्
   month: मासः
   orderStatus: 'Waffo-आदेशः: {status}'
-  planDescription: प्रतिमासं 20 GB प्रबन्धितं रिले-यातायातम्, तथा च भवतः मोडपैकस्य
-    समस्यासु AI-सहायता।
-  waffoHint: भुगतानानि Waffo Pancake इत्यत्र सुरक्षिततया सम्पन्नानि भवन्ति। XMCL
-    कदापि भवतः कार्ड-सङ्ख्यां न प्राप्नोति।
+  planDescription: प्रतिमासं 20 GB प्रबन्धितं रिले-यातायातम्, तथा च भवतः मोडपैकस्य समस्यासु AI-सहायता।
+  waffoHint: भुगतानानि Waffo Pancake इत्यत्र सुरक्षिततया सम्पन्नानि भवन्ति। XMCL कदापि भवतः कार्ड-सङ्ख्यां न प्राप्नोति।
   subscription:
     active: सक्रियम्
     cancelled: निरस्तम्
@@ -1620,8 +1496,7 @@ multiplayer:
     available: निःशुल्कं परीक्षणं उपलब्धम्
     expired: परीक्षणं प्रयुक्तम्
     unavailable: परीक्षणं अनुपलब्धम्
-  loginRequiredDescription: P2P बहुक्रीडनं XMCL अन्तर्जालसेवान् उपयुङ्क्ते। अग्रे
-    गन्तुं XMCL खाते प्रवेशं कुर्वन्तु।
+  loginRequiredDescription: P2P बहुक्रीडनं XMCL अन्तर्जालसेवान् उपयुङ्क्ते। अग्रे गन्तुं XMCL खाते प्रवेशं कुर्वन्तु।
   loginRequiredTitle: P2P बहुक्रीडनाय प्रवेशं कुर्वन्तु
   complete: पूर्णम्
   confirm: दृढीकरोतु
@@ -1674,11 +1549,9 @@ multiplayer:
   connectedToMaster: कक्ष-स्वामिना सह संयुक्तम्
   directConnection: प्रत्यक्षम्
   master: स्वामी
-  masterHostsGameHint: कक्षस्वामी संयोजनकेन्द्रम् अस्ति तथा तेन Minecraft LAN जगत्
-    आयोजितव्यम्। आयोजकपरिवर्तनात् पूर्वं स्वामित्त्वं हस्तान्तरयतु।
+  masterHostsGameHint: कक्षस्वामी संयोजनकेन्द्रम् अस्ति तथा तेन Minecraft LAN जगत् आयोजितव्यम्। आयोजकपरिवर्तनात् पूर्वं स्वामित्त्वं हस्तान्तरयतु।
   member: सदस्यः
-  joinCreatesMissingRoomHint: यदि अयं कक्षः न विद्यते, तर्हि भवान् इमं निर्मास्यति
-    तथा अस्य स्वामी भविष्यति।
+  joinCreatesMissingRoomHint: यदि अयं कक्षः न विद्यते, तर्हि भवान् इमं निर्मास्यति तथा अस्य स्वामी भविष्यति।
   relayConnection: रिले (Relay)
   relayAllowanceSummary: अस्मिन् अवधौ {total} मध्ये {remaining} अवशिष्टम्
   relayServiceAvailable: XMCL Together रिले सेवा उपलभ्यते
@@ -1818,8 +1691,7 @@ blueprint:
     loading: पूर्वावलोकनं भारयति...
     empty: दर्शयितुं कोऽपि खण्डः नास्ति।
     hint: '{count} खण्डाः · {x}×{y}×{z}'
-    controls: WASD सञ्चरणाय · Space/Shift ऊर्ध्वम्/अधः · कर्षणेन अवलोकनम् ·
-      स्क्रोलेन विस्तारः
+    controls: WASD सञ्चरणाय · Space/Shift ऊर्ध्वम्/अधः · कर्षणेन अवलोकनम् · स्क्रोलेन विस्तारः
   convert:
     title: प्रारूपं परिवर्तयतु
     hint: रेखाचित्रम् अन्यप्रारूपे परिवर्तयतु।
@@ -1844,8 +1716,7 @@ resourcepack:
     title: संसाधनसञ्चयं लोपयतु
   dropHint: आयातनाय संसाधनकोशं/जिप-सञ्चिकाम् अत्र क्षिपतु।
   enable: '{count} संसाधनसञ्चयाः सक्रियाः'
-  incompatible: असुसङ्गतं संसाधनप्रारूपम् ({format})। अपेक्षितम् {accept},
-    वर्तमानम् {actual}।
+  incompatible: असुसङ्गतं संसाधनप्रारूपम् ({format})। अपेक्षितम् {accept}, वर्तमानम् {actual}।
   name: संसाधनसञ्चयः | संसाधनसञ्चयाः
   linkShared: क्षणेषु संसाधनसञ्चयान् साझयतु
   linkSharedHint: क्षणस्य संसाधनकोशं वैश्विक-साझितकोशेन सह शृङ्खलयतु।
@@ -1882,8 +1753,7 @@ save:
     name: रक्षितक्रीडां प्रतिलिप्यतु
   createNew: नूतनसंसारं सृजतु
   createdWorlds: भवतः समीपे {count} संसाराः सन्ति
-  deleteHint: क्रीडासञ्चयः विलोपयिष्यते। एतद् अपरिवर्तनीयम् अस्ति। भवान्
-    रक्षितक्रीडादत्तं सदा कृते हारयिष्यति।
+  deleteHint: क्रीडासञ्चयः विलोपयिष्यते। एतद् अपरिवर्तनीयम् अस्ति। भवान् रक्षितक्रीडादत्तं सदा कृते हारयिष्यति।
   deleteTitle: रक्षितक्रीडां लोपयतु
   difficulty: काठिन्यम्
   dropHint: आयातनाय रक्षितजिपसञ्चिकाम् अत्र क्षिपतु
@@ -1981,8 +1851,7 @@ screenshots:
   exportSelectedTitle: निर्यातसञ्चिकाकोशं चिनोतु
   exportSelectedSuccess: सफलतापूर्वकं {count} छायाचित्राणि निर्यापितानि
   deleteConfirmTitle: छायाचित्राणि विलोपयितुम् इच्छति किम्?
-  deleteConfirmMessage: किं भवान् {count} छायाचित्राणि सत्यमेव विलोपयितुम् इच्छति?
-    इदं पुनः न प्राप्यते।
+  deleteConfirmMessage: किं भवान् {count} छायाचित्राणि सत्यमेव विलोपयितुम् इच्छति? इदं पुनः न प्राप्यते।
   deleteSuccess: छायाचित्राणि सफलतापूर्वकं विलोपितानि
   selectedCount: 'चयनितम्: {count}'
   selectAll: सर्वं चिनोतु
@@ -2006,8 +1875,7 @@ screenshots:
   editorTitle: छायाचित्रं संपादयतु
   layer: स्तरः (Layer)
   dragToMove: चालयितुं कर्षतु
-  transformHint: चालयितुं चयनं कर्षतु • परिमाणं परिवर्तयितुं ग्रन्थीन् कर्षतु •
-    दृढीकर्तुं Enter नुदतु
+  transformHint: चालयितुं चयनं कर्षतु • परिमाणं परिवर्तयितुं ग्रन्थीन् कर्षतु • दृढीकर्तुं Enter नुदतु
   customColor: इष्टवर्णः
   fill: पूरयतु (Fill)
   brushPreview: तूलिकापरिमाणस्य पूर्वावलोकनम्
@@ -2091,8 +1959,7 @@ server:
   expectedVersions: समर्थितसंस्करणाणि
   export: सेवाप्रदातां निर्यातयतु
   exportNoFilesHint: कोऽपि सेवाप्रदातासञ्चिका न लब्धा।
-  exportStandaloneHint: "अद्यापि विशिष्ट-सर्वर-सञ्चिकाः न सन्ति — निर्याते अस्य
-    दृष्टान्तस्य {count} सर्वर-सङ्गत-सञ्चिकाः समाविष्टाः भविष्यन्ति।"
+  exportStandaloneHint: "अद्यापि विशिष्ट-सर्वर-सञ्चिकाः न सन्ति — निर्याते अस्य दृष्टान्तस्य {count} सर्वर-सङ्गत-सञ्चिकाः समाविष्टाः भविष्यन्ति।"
   exportOption: सेवाप्रदातानिर्यातनविकल्पाः
   exportSSHAuthenticationFailed: सर्वप्रमाणीकरणपद्धतयः विफलाः।
   exportSSHOptions: SSH विकल्पाः
@@ -2230,16 +2097,14 @@ server:
   versionHint: पिङ्ग् कर्तुं माइनक्राफ्ट् संस्करणम्
   worldPreserve: लक्ष्यलोकं रक्षतु
   targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together द्वारा प्रबंधितः मेघसेवकः — अस्य उदाहरणस्य
-    मोडपैकं स्थापयतु केवलं संचालनकाले एव शुल्कं ददातु।"
+  targetTogetherHint: "XMCL Together द्वारा प्रबंधितः मेघसेवकः — अस्य उदाहरणस्य मोडपैकं स्थापयतु केवलं संचालनकाले एव शुल्कं ददातु।"
 serverStatus:
   nohost: यजमानः न लब्धः!
   ping: पिङ्ग्...
   refuse: सेवाप्रदाता अस्वीकृतवान्!
   timeout: सम्पर्ककालः समाप्तः!
 setting:
-  aboutLauncherNotice: इदम् आधिकारिकं MINECRAFT उत्पादं नास्ति। MOJANG अथवा
-    MICROSOFT द्वारा अनुमोदितं सम्बद्धं वा नास्ति।
+  aboutLauncherNotice: इदम् आधिकारिकं MINECRAFT उत्पादं नास्ति। MOJANG अथवा MICROSOFT द्वारा अनुमोदितं सम्बद्धं वा नास्ति।
   about: विषये
   aboutBmclDescription: BMCL API प्रदान करोति अवतरणानि चीनदेशे।
   aboutContributors: 🧑‍💻 योगदानकर्तारः 🧑‍💻
@@ -2251,8 +2116,7 @@ setting:
   advancedSettings: प्रौढविकल्पाः
   advancedSettingsHint: सङ्कटक्षेत्रम् - प्रवर्तकदत्तं पुनः स्थापयतु प्रबन्धयतु वा
   aiAgentApiKey: एआय (AI) प्रतिनिधि-API-कुञ्जी
-  aiAgentApiKeyDescription: OpenAI-सुसङ्गतं प्रदातारं विन्यस्यताम्, यथा OpenAI
-    अथवा Claude-कृते gateway। कुञ्जी अस्मिन् यन्त्रे स्थानिकरूपेण रक्ष्यते।
+  aiAgentApiKeyDescription: OpenAI-सुसङ्गतं प्रदातारं विन्यस्यताम्, यथा OpenAI अथवा Claude-कृते gateway। कुञ्जी अस्मिन् यन्त्रे स्थानिकरूपेण रक्ष्यते।
   aiAgentApiKeyPlaceholder: OpenAI अथवा Claude प्रदातुः API कुञ्जी
   aiAgentEndpoint: एआय (AI) प्रतिनिधि-अन्त्यबिन्दुः
   aiAgentEndpointDescription: वार्तालापपूर्णतायाः अन्त्यबिन्दुः सङ्केतः।
@@ -2323,24 +2187,19 @@ setting:
     globalToggle: प्रथा-CSS परिवर्तयतु
     openInDialog: प्रतिनिधि-संवादे उद्घाटयतु
     title: प्रथा-CSS
-    warning: प्रथा-CSS भवतः कृते सर्वं परिवर्तयितुं मार्गं ददाति।
-      अविश्वसनीयस्रोतेभ्यः CSS मा लेपयतु।
+    warning: प्रथा-CSS भवतः कृते सर्वं परिवर्तयितुं मार्गं ददाति। अविश्वसनीयस्रोतेभ्यः CSS मा लेपयतु।
   darkTheme: प्रसङ्गः
   darkThemeDescription: तमिस्रः अथवा श्वेतः प्रसङ्गः चिनोतु
   devModeLabel: DEV
   developerMode: विकासकप्रणाली
   developerModeDescription: विकासकप्रणाली स्वकीयमोड्स परीक्षणाय अस्ति
   apiEnvironment: API वातावरणम्
-  apiEnvironmentDescription: कस्मै XMCL पश्चाद्भाग-वातावरणाय संयोक्तव्यमिति
-    चिनोतु। Staging पृथक् परीक्षण-वितरकान् पृथक् खाता-सत्राणि च उपयुङ्क्ते;
-    प्रयोगाय पुनरारम्भः आवश्यकः।
+  apiEnvironmentDescription: कस्मै XMCL पश्चाद्भाग-वातावरणाय संयोक्तव्यमिति चिनोतु। Staging पृथक् परीक्षण-वितरकान् पृथक् खाता-सत्राणि च उपयुङ्क्ते; प्रयोगाय पुनरारम्भः आवश्यकः।
   apiEnvironmentOverriddenDescription: अस्मिन् सत्रे XMCL_API_ENV वातावरण-चरेण नियन्त्रितम्।
   apiEnvironmentProduction: उत्पादनम् (xmcl.app)
   apiEnvironmentStaging: 'परीक्षणम् (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: XMCL Staging API
-    (api/ai/signaling-staging.xmcl.app) इत्यनेन संयोजितम्। व्यवस्थाः उद्घाटयितुं
-    नुदतु।
+  apiEnvironmentStagingTooltip: XMCL Staging API (api/ai/signaling-staging.xmcl.app) इत्यनेन संयोजितम्। व्यवस्थाः उद्घाटयितुं नुदतु।
   apiEnvironmentRestartHint: नूतनं API वातावरणं प्रयोक्तुं XMCL पुनरारभतु।
   apiEnvironmentRestartNow: अधुना पुनरारभतु
   disableTelemetry: टेलीमेट्री (Telemetry) निष्क्रियं करोतु
@@ -2350,25 +2209,21 @@ setting:
   enableDiscord: Discord सक्रियं करोतु
   enableDiscordDescription: एतेन Discord स्थितिः प्रवर्तके नवीक्रियते
   enableSandbox: प्रक्रिया-सिकताकोष्ठं सक्रियं कुरु
-  enableSandboxDescription: संवेदनशीलसञ्चिकानां रक्षणाय प्रचालनतन्त्रस्य
-    सिकताकोष्ठेन (AppContainer / Seatbelt / Bubblewrap) Minecraft प्रक्रियाः
-    पृथक् कुरु।
+  enableSandboxDescription: संवेदनशीलसञ्चिकानां रक्षणाय प्रचालनतन्त्रस्य सिकताकोष्ठेन (AppContainer / Seatbelt / Bubblewrap) Minecraft प्रक्रियाः पृथक् कुरु।
   enterUrl: URL लिखतु
   exportSettings: विकल्पान् निर्यातयतु
   exportSettingsHint: वर्तमानविकल्पान् सञ्चिकायां रक्षतु
   general: सामान्यम्
   githubRelease: Github विमोचनम्
   globalJava: अभिमतं Java
-  globalJavaHint: स्वचालितविधौ प्रथमम् एतत् Java प्रयुज्यते, क्रीडासंस्करणेन
-    असङ्गतत्वे एव स्वचालितसंज्ञानं प्रति प्रत्यागच्छति।
+  globalJavaHint: स्वचालितविधौ प्रथमम् एतत् Java प्रयुज्यते, क्रीडासंस्करणेन असङ्गतत्वे एव स्वचालितसंज्ञानं प्रति प्रत्यागच्छति।
   globalSetting: वैश्विकक्षणविकल्पाः
   globalSettingHint: क्षणाः पूर्वनिर्धारितरूपेण एतान् विकल्पान् प्रयुञ्जते।
   importSettings: विकल्पान् आयातयतु
   importSettingsHint: पूर्वरक्षितसञ्चिकातः विकल्पान् आयातयतु
   installJava: जावां संस्थापयतु
   instanceTheme:
-    activeDescription: एषः क्षणः प्रथाप्रसङ्गं प्रयुङ्क्ते। वैश्विकप्रसङ्गप्रयोगाय
-      भवान् एतत् लोपयितुं शक्नोति।
+    activeDescription: एषः क्षणः प्रथाप्रसङ्गं प्रयुङ्क्ते। वैश्विकप्रसङ्गप्रयोगाय भवान् एतत् लोपयितुं शक्नोति।
     description: क्षणाय विशिष्टं प्रसङ्गं सक्रियं करोतु।
     name: क्षणप्रसङ्गः
   java: जावायाः विन्यासाः
@@ -2388,11 +2243,9 @@ setting:
   layoutDescription: इच्छितं विन्यासप्रकारं चिनोतु
   layoutTitle: अन्तराफलकविन्यासः
   expandNewInstances: 'नूतनान् दृष्टान्तान् विस्तृतदृश्ये उद्घाटयतु'
-  expandNewInstancesDescription: 'नूतनाः दृष्टान्ताः विस्तृतफलके उद्घटन्ते।
-    वर्तमानदृष्टान्तानां विन्यासः अपरिवर्तितः तिष्ठति।'
+  expandNewInstancesDescription: 'नूतनाः दृष्टान्ताः विस्तृतफलके उद्घटन्ते। वर्तमानदृष्टान्तानां विन्यासः अपरिवर्तितः तिष्ठति।'
   modrinthLayout: 'Modrinth-शैलीयुक्तं इन्स्टेन्स्-दर्शनम्'
-  modrinthLayoutDescription: 'सामान्य-डैशबोर्ड्-विन्यासस्य स्थाने
-    Modrinth-ॲप्-सदृशेन शीर्षकेन टैब्-पट्टिकया च इन्स्टेन्स्-प्रदर्शनम्।'
+  modrinthLayoutDescription: 'सामान्य-डैशबोर्ड्-विन्यासस्य स्थाने Modrinth-ॲप्-सदृशेन शीर्षकेन टैब्-पट्टिकया च इन्स्टेन्स्-प्रदर्शनम्।'
   modrinthLayoutOverview: 'अवलोकनम्'
   linuxEnableDedicatedGPUOptimization: विशिष्टस्य चित्रसंसाधकस्य (GPU) विनियोगः
   linuxEnableDedicatedGPUOptimizationDescription: एषः विकल्पः माइनक्राफ्ट् प्रक्रिये विशिष्टं GPU विनियुङ्क्ते।
@@ -2401,9 +2254,7 @@ setting:
   livePreview: सजीवपूर्वावलोकनम्
   location: सञ्चयस्थानम्
   linkedDirectoriesPrimary: मुख्यम्
-  linkedDirectoriesDescription: स्वस्य मुख्यं क्रीडापुटं प्रबन्धयतु तथा प्रतिकृतिं
-    विना तेषां क्षणान्, मोडान्, सञ्चितानि च साक्षात् आरोपयितुम्
-    अतिरिक्त-माइनक्राफ्ट्-पुटानि संयोजयतु
+  linkedDirectoriesDescription: स्वस्य मुख्यं क्रीडापुटं प्रबन्धयतु तथा प्रतिकृतिं विना तेषां क्षणान्, मोडान्, सञ्चितानि च साक्षात् आरोपयितुम् अतिरिक्त-माइनक्राफ्ट्-पुटानि संयोजयतु
   linkedDirectoriesAdd: पुटं योजयतु
   linkedDirectoriesScanAll: सर्वं पुनः परीक्षताम्
   linkedDirectoriesScan: पुटं पुनः परीक्षताम्
@@ -2416,17 +2267,13 @@ setting:
   linkedDirectoriesManagedError: एतत् पुटं पूर्वमेव भवतः मुख्यं क्रीडानिर्देशिकारूपेण स्थापितम् अस्ति
   linkedDirectoriesAddError: चयनितं पुटं संयोजयितुम् असफलम्
   linkedDirectoriesConflictTitle: द्विरुक्तक्षणाः प्राप्ताः
-  linkedDirectoriesConflictDescription: एकः एव क्षणः बहुषु पुटेषु प्राप्तः। कस्य
-    पुटस्य संस्करणं दर्शनीयम् इति चिनोतु (चक्रिकायां स्थिताः सञ्चिकाः न
-    लोप्यन्ते)।
+  linkedDirectoriesConflictDescription: एकः एव क्षणः बहुषु पुटेषु प्राप्तः। कस्य पुटस्य संस्करणं दर्शनीयम् इति चिनोतु (चक्रिकायां स्थिताः सञ्चिकाः न लोप्यन्ते)।
   linkedDirectoriesConflictKeepBoth: उभौ क्षणौ दर्शयतु
   linkedDirectoriesConflictApply: चयनं प्रयुङ्क्त
-  manualUpdateHint: संस्करणं स्वयमेव नवीकर्तुं न शक्यते। कृपया मुख्यजालस्थानात्
-    पुनः प्रवर्तकम् अवतारयतु!
+  manualUpdateHint: संस्करणं स्वयमेव नवीकर्तुं न शक्यते। कृपया मुख्यजालस्थानात् पुनः प्रवर्तकम् अवतारयतु!
   maunalUpdateHint: संस्करणं स्वयं नवीकृतं न भवितुं शक्नोति। जालस्थानात् पुनः अवतारयतु!
   maxSockets: प्रति यजमानः
-  maxSocketsDescription: प्रति यजमानं सॉकेट्स सङ्ख्यां सीमन्तायतु। ० इत्युक्ते
-    कोऽपि प्रतिबन्धः नास्ति।
+  maxSocketsDescription: प्रति यजमानं सॉकेट्स सङ्ख्यां सीमन्तायतु। ० इत्युक्ते कोऽपि प्रतिबन्धः नास्ति।
   maxSocketsTitle: अधिकतमाः HTTP सॉकेट्स
   memoryAssignment: स्मृतिविनियोगः
   migrateFromOther: अन्यप्रवर्तकात् आयातयतु
@@ -2449,17 +2296,14 @@ setting:
     all: सर्वम्
     legacy: केवलम् पुरातनसंस्करणानि
   resetAllSettings: सर्वान् विकल्पान् पुनः स्थापयतु
-  resetAllSettingsConfirmMessage: एतेन सर्वे विकल्पाः, लेखाः, क्षणाः, समूहाः च
-    समूलं विनश्यन्ति। एतत् अपरिवर्तनीयम् अस्ति। किं भवान् निश्चितः?
+  resetAllSettingsConfirmMessage: एतेन सर्वे विकल्पाः, लेखाः, क्षणाः, समूहाः च समूलं विनश्यन्ति। एतत् अपरिवर्तनीयम् अस्ति। किं भवान् निश्चितः?
   resetAllSettingsConfirmTitle: सर्वान् विकल्पान् पुनः स्थापयतु?
   resetAllSettingsHint: प्रवर्तकं पूर्वनिर्धारितरूपेण पुनः स्थापयतु (सर्वं विलोपयति)
   resetAllSettingsSuccess: सर्वे विकल्पाः पुनः स्थापिताः। प्रवर्तकः पुनः आरप्स्यते।
   resetSettingsError: 'विकल्पपुनःस्थापने दोषः: {error}'
   resetToDefault: पूर्वनिर्धारितरूपेण पुनः स्थापयतु
   resetTheme: प्रसङ्गं पुनः स्थापयतु
-  resetThemeConfirm: प्रसङ्गस्य वर्णान् अस्पष्टतायाः विन्यासांश्च
-    पूर्वनिर्धारितरूपेण पुनः स्थापयतु किम्? अन्ये प्रसङ्गविन्यासाः न
-    परिवर्तिष्यन्ते।
+  resetThemeConfirm: प्रसङ्गस्य वर्णान् अस्पष्टतायाः विन्यासांश्च पूर्वनिर्धारितरूपेण पुनः स्थापयतु किम्? अन्ये प्रसङ्गविन्यासाः न परिवर्तिष्यन्ते।
   select: चिनोतु
   setAsBackground:
     failed: पृष्ठभूमिचित्रव्यवस्थापने विफलीभूतम्
@@ -2511,8 +2355,7 @@ setting:
   sidebarNotchHideDelay: स्वयंगोपनविलम्बः
   sidebarNotchMaxInstances: दृश्यमानाः क्षणाः
   sidebarAlwaysVisible: सर्वदा दृश्यमानम्
-  sidebarDragHint: वस्तूनि पुनः क्रमीकर्तुं विभागयोः मध्ये च नेतुम् अत्र अथवा
-    साक्षात् पार्श्वपट्टिकायां कर्षतु। विन्यासाः सर्वदा दृश्यमानाः तिष्ठन्ति।
+  sidebarDragHint: वस्तूनि पुनः क्रमीकर्तुं विभागयोः मध्ये च नेतुम् अत्र अथवा साक्षात् पार्श्वपट्टिकायां कर्षतु। विन्यासाः सर्वदा दृश्यमानाः तिष्ठन्ति।
   sidebarDragNotchHint: स्वतन्त्रतया चालयितुं कर्षतु अथवा संयोजनाय प्रान्तस्य समीपे मुञ्चतु
   sidebarSectionTop: उपरिविभागः
   sidebarSectionBottom: अधोविभागः
@@ -2590,8 +2433,7 @@ setting:
   useProxyDescription: HTTP अनुरोधाय प्रॉक्सीसङ्केतः
   viewBackgroundMusic: ध्वनीन् पश्यतु
   multiplayerTransport: Together संवहनम् (Transport)
-  multiplayerTransportDescription: Together द्वारा प्रयुक्तं WebRTC विधानं चिनोतु।
-    संवहनपरिवर्तनेन सक्रियाः सहचराः विच्छिद्यन्ते।
+  multiplayerTransportDescription: Together द्वारा प्रयुक्तं WebRTC विधानं चिनोतु। संवहनपरिवर्तनेन सक्रियाः सहचराः विच्छिद्यन्ते।
   aiAgentApiKeyClear: कुञ्जीं मार्जयतु
   aiAgentApiKeyEmpty: स्व API कुञ्जीं लेपयतु
   aiAgentApiKeyNotNeeded: न आवश्यकम्
@@ -2601,12 +2443,9 @@ setting:
   aiAgentBuiltin: अन्तर्निर्मितम् (Built-in)
   aiAgentCustom: इष्टम्
   agentControl: प्रतिनिधि-नियन्त्रणम्
-  agentControlDescription: अस्मिन् सङ्गणके लूपबैक-MCP-सेवकः। अयं न प्रविशति,
-    खाता-टोकनानि न पठति च। स्थानीयः क्लायन्टः प्रारम्भकस्य उदाहरणानि उपयुज्य
-    तेषु सञ्चिकाः सम्पादयितुं शक्नोति।
+  agentControlDescription: अस्मिन् सङ्गणके लूपबैक-MCP-सेवकः। अयं न प्रविशति, खाता-टोकनानि न पठति च। स्थानीयः क्लायन्टः प्रारम्भकस्य उदाहरणानि उपयुज्य तेषु सञ्चिकाः सम्पादयितुं शक्नोति।
   agentControlEnabled: प्रतिनिधि-नियन्त्रणं सक्षमं कुरु
-  agentControlEnabledDescription: प्रारम्भकस्य चलनकाले 127.0.0.1 इत्यत्र शृणोति।
-    निष्क्रियीकरणेन सेवकः रुद्ध्यते।
+  agentControlEnabledDescription: प्रारम्भकस्य चलनकाले 127.0.0.1 इत्यत्र शृणोति। निष्क्रियीकरणेन सेवकः रुद्ध्यते।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED एतत् स्विचम् अतिक्रामति।
   agentControlPort: पोर्ट (Port)
   agentControlPortDescription: 0 इत्यनेन संचालनतन्त्रं मुक्तं पोर्टं याचते। बद्धः URL अधः दृश्यते।
@@ -2618,39 +2457,27 @@ setting:
   appImageSelfMode: XMCL स्वप्रबन्धितम् (अहम् अस्य AppImage स्वामी अस्मि)
   appImageAutoDownload: नवीनीकरणानि स्वयमेव अधोगच्छन्तु
   appImageAutoInstall: निर्गमने सति अधोगतानि नवीनीकरणानि स्थापयन्तु
-  appImageExternalUpdateHint: यदि अनुप्रयोगप्रबन्धकेन स्थापितम्, तत्रैव
-    नवीकुर्वन्तु बाह्यप्रकारं च रक्षन्तु। अन्यथा वर्तमानमार्गे स्थितं AppImage
-    स्वयमेव प्रतिस्थापयन्तु। बाह्यप्रकारे XMCL नवीकरणानि न अवतारयति न
-    संस्थापयति, अनुप्रयोगप्रबन्धकस्य अभिलेखान् कार्यपटलप्रविष्टीन् च न
-    परिवर्तयति।
-  appImageSelfUpdateHint: केवलं स्वयमेव प्रबन्धितस्य AppImage कृते स्वप्रबन्धनं
-    चिनुत, न तु अनुप्रयोगप्रबन्धकेन प्रबन्धितस्य। अन्तर्निर्मितनवीकरणाय AppImage
-    इत्यस्य पूर्णमार्गः आवश्यकः, सञ्चिकानाम्नि च संस्करणसङ्ख्या न भवेत् (यथा
-    xmcl.AppImage)। यदि नाम्नि 0.73.0 इव संस्करणं वर्तते, XMCL पिधाय सञ्चिकां
-    स्वयमेव पुनर्नामयन्तु, स्वकीयकार्यपटलप्रविष्टिं तस्मिन् स्थिरमार्गे
-    अद्यतनीकृत्य अनुप्रयोगं पुनः आरभन्तु। तावत् नवीकरणानि हस्तेन कर्तव्यानि।
-    XMCL युष्मदर्थं सञ्चिकाः न पुनर्नामयति। प्रकारपरिवर्तनानन्तरं नवीकरणानि पुनः
-    परीक्षन्ताम्।
-  themeExportZip: Export .zip
+  appImageExternalUpdateHint: यदि अनुप्रयोगप्रबन्धकेन स्थापितम्, तत्रैव नवीकुर्वन्तु बाह्यप्रकारं च रक्षन्तु। अन्यथा वर्तमानमार्गे स्थितं AppImage स्वयमेव प्रतिस्थापयन्तु। बाह्यप्रकारे XMCL नवीकरणानि न अवतारयति न संस्थापयति, अनुप्रयोगप्रबन्धकस्य अभिलेखान् कार्यपटलप्रविष्टीन् च न परिवर्तयति।
+  appImageSelfUpdateHint: केवलं स्वयमेव प्रबन्धितस्य AppImage कृते स्वप्रबन्धनं चिनुत, न तु अनुप्रयोगप्रबन्धकेन प्रबन्धितस्य। अन्तर्निर्मितनवीकरणाय AppImage इत्यस्य पूर्णमार्गः आवश्यकः, सञ्चिकानाम्नि च संस्करणसङ्ख्या न भवेत् (यथा xmcl.AppImage)। यदि नाम्नि 0.73.0 इव संस्करणं वर्तते, XMCL पिधाय सञ्चिकां स्वयमेव पुनर्नामयन्तु, स्वकीयकार्यपटलप्रविष्टिं तस्मिन् स्थिरमार्गे अद्यतनीकृत्य अनुप्रयोगं पुनः आरभन्तु। तावत् नवीकरणानि हस्तेन कर्तव्यानि। XMCL युष्मदर्थं सञ्चिकाः न पुनर्नामयति। प्रकारपरिवर्तनानन्तरं नवीकरणानि पुनः परीक्षन्ताम्।
+  themeExportZip: ".zip रूपेण निर्यातयतु"
   communityThemes:
-    title: Community Themes
-    description: Browse, download, and apply themes created by the XMCL community.
-    browse: Browse Themes
-    submit: Submit Theme
-    exportZip: Export .zip
-    searchPlaceholder: Search themes by name, author, or tag…
-    allTags: All
-    loading: Loading community themes…
-    empty: No community themes available yet.
-    noMatch: No themes match your filter.
-    downloads: "{count} downloads"
-    install: Install & Apply
-    reapply: Re-apply Theme
-    loadFailed: Failed to load community themes.
-    installFailed: Failed to install theme.
-    sortNewest: Newest
-    sortOldest: Oldest
-    sortDownloads: Most Downloaded
+    title: "समुदायस्य रूपविन्यासाः"
+    description: "XMCL-समुदायेन निर्मितान् रूपविन्यासान् पश्यतु, अवतारयतु, प्रयोजयतु च।"
+    browse: "रूपविन्यासान् पश्यतु"
+    submit: "रूपविन्यासं प्रेषयतु"
+    searchPlaceholder: "नाम्ना निर्मात्रा चिह्नेन वा अन्विष्यतु…"
+    allTags: "सर्वे"
+    loading: "रूपविन्यासाः आनीयन्ते…"
+    empty: "अद्यापि रूपविन्यासाः न सन्ति।"
+    noMatch: "अनुरूपः रूपविन्यासः न प्राप्तः।"
+    downloads: "अवतरणानि: {count}"
+    install: "स्थापयतु प्रयोजयतु च"
+    reapply: "पुनः प्रयोजयतु"
+    loadFailed: "रूपविन्यासान् आनेतुं न शक्तम्।"
+    installFailed: "रूपविन्यासं स्थापयितुं न शक्तम्।"
+    sortDownloads: "सर्वाधिकम् अवतारिताः"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: वैश्विकम्
   globalHint: एषः विकल्पः वैश्विकविकल्पम् अनुसरेत्
@@ -2658,18 +2485,15 @@ settingLabel:
   localHint: एषः विकल्पः वर्तमानक्षणेन परिवर्तितः
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout
-      we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
-          access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
-          heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2683,17 +2507,14 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and
-      suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest
-      a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
-      and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2720,8 +2541,7 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any
-      sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2729,8 +2549,7 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate
-      your instances.
+    description: Tell us which launcher you used before so we can help you migrate your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2756,8 +2575,7 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous
-      launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
@@ -2816,17 +2634,12 @@ shaderPack:
     badge: "अनूदितम्"
     dirInstance: "अस्मिन् उदाहरणे"
     dirShared: "अस्मिन् उदाहरणे तथा साझा-पुटके"
-    shareLinkedHint: "एतत् उदाहरणं पूर्वमेव स्वकीयं shaderpacks पुटकं साझं करोति;
-      प्रतिलिपिः साक्षात् तत्रैव लिख्यते।"
+    shareLinkedHint: "एतत् उदाहरणं पूर्वमेव स्वकीयं shaderpacks पुटकं साझं करोति; प्रतिलिपिः साक्षात् तत्रैव लिख्यते।"
     shareLocalHint: "अचिह्नितम् — प्रतिलिपिः केवलम् अस्य उदाहरणस्य shaderpacks पुटके रक्ष्यते।"
-    shareNotLinkedHint: "चिह्नितम् — अन्येषाम् उदाहरणानां कृते साझा-पुटके
-      अतिरिक्तप्रतिलिपिः निर्मीयते; अस्मिन् उदाहरणे अपि सा दृश्यते।"
+    shareNotLinkedHint: "चिह्नितम् — अन्येषाम् उदाहरणानां कृते साझा-पुटके अतिरिक्तप्रतिलिपिः निर्मीयते; अस्मिन् उदाहरणे अपि सा दृश्यते।"
     shareTitle: "अनूदितं शेडर-संकुलं साझं करोतु"
     writtenTo: "{dir} मध्ये {count} नूतनैः अनुवादैः सह {file} निर्मितम्"
-    disclosure: "आरम्भे शेडर-संकुलस्य अनुपलब्धभाषाप्रविष्टयः भवतः विन्यस्तं
-      AI-प्रदातारं प्रति प्रेष्यन्ते। मूलसञ्चिका अपरिवर्तिता तिष्ठति। उपयोगाय
-      क्रीडायाम् अनूदितं ZIP चिनोतु। पुनः अनुवादः समाननाम्नीं प्रतिलिपिम्
-      अधिलिखति।"
+    disclosure: "आरम्भे शेडर-संकुलस्य अनुपलब्धभाषाप्रविष्टयः भवतः विन्यस्तं AI-प्रदातारं प्रति प्रेष्यन्ते। मूलसञ्चिका अपरिवर्तिता तिष्ठति। उपयोगाय क्रीडायाम् अनूदितं ZIP चिनोतु। पुनः अनुवादः समाननाम्नीं प्रतिलिपिम् अधिलिखति।"
 shared:
   collapse: संकोचयतु
   expand: विस्तारयतु
@@ -3035,9 +2848,7 @@ tutorial:
     detailTitle: लोकविवरणं क्रियाः च
     detailDescription: रक्षितां प्रतिकृतिं कुर्वन्तु, निर्हरन्तु, level.dat परीक्ष्यताम्।
   settings:
-    javaDescription: पूर्वनिर्धारितं Java संचालनं, अभिमतं Java प्रदातारं,
-      स्मृति-आवंटनं तथा JVM आरम्भतर्कान् च नियोजयतु। अत्र विभिन्नप्रदातृभ्यः
-      Java संस्थापयितुमपि शक्यते।
+    javaDescription: पूर्वनिर्धारितं Java संचालनं, अभिमतं Java प्रदातारं, स्मृति-आवंटनं तथा JVM आरम्भतर्कान् च नियोजयतु। अत्र विभिन्नप्रदातृभ्यः Java संस्थापयितुमपि शक्यते।
     navDescription: सामान्येषु, रूपे, क्रीडाविन्यासे जाले च परिवर्तयन्तु।
     generalDescription: भाषां, दत्तांशनिर्देशिकां, नवीकरणमार्गान् प्रारम्भविकल्पान् च विन्यस्यन्तु।
     appearanceDescription: विषयवस्तु, भित्तिचित्राणि, वर्णाः विन्यासशैलीं चानुकूलयन्तु।
@@ -3052,8 +2863,7 @@ tutorial:
     detailDescription: निर्मातारं, विभेदनम्, पूर्वविन्यासान् विकल्पांश्च पश्यन्तु।
 unauthenticatedWarning:
   cancel: निरस्यतु
-  description: भवान् कस्मिन्नपि लेखायां न प्रविष्टः। क्रीडा पूर्वावलोकनप्रणाल्यां
-    (demo mode) प्रवर्तते।
+  description: भवान् कस्मिन्नपि लेखायां न प्रविष्टः। क्रीडा पूर्वावलोकनप्रणाल्यां (demo mode) प्रवर्तते।
   login: प्रविशतु
   playAnyway: कथमपि क्रीडतु
   title: न प्रविष्टः
@@ -3080,11 +2890,9 @@ upstream:
   update: नवीकरोतु
 user:
   demo: "प्रदर्शनम्"
-  demoHint: "अनेन Microsoft खातेन पूर्णसंस्करणं क्रीडितुं Minecraft क्रीणीत। तावत्
-    क्रीडा प्रदर्शनविधौ आरप्स्यते।"
+  demoHint: "अनेन Microsoft खातेन पूर्णसंस्करणं क्रीडितुं Minecraft क्रीणीत। तावत् क्रीडा प्रदर्शनविधौ आरप्स्यते।"
   demoSubtitle: "कृपया Minecraft क्रीणीत"
-  demoLoginBody: "अस्मिन् Microsoft खाते Minecraft नास्ति। क्रीडा प्रदर्शनविधौ
-    आरप्स्यते। क्रयणानन्तरं पूर्णसंस्करणाय खातं नवीकुरुत।"
+  demoLoginBody: "अस्मिन् Microsoft खाते Minecraft नास्ति। क्रीडा प्रदर्शनविधौ आरप्स्यते। क्रयणानन्तरं पूर्णसंस्करणाय खातं नवीकुरुत।"
   demoLoginTitle: "प्रदर्शनखातेन प्रवेशः कृतः"
   accessToken: प्रवेशप्रतीकम् (Access Token)
   authMode: प्रमाणीकरणसेवा
@@ -3188,8 +2996,7 @@ userSkin:
   fetch: आनयतु
   invalidImage: मान्यं Minecraft त्वक्-चित्रं चिनोतु।
   invalidImageTitle: अमान्यं त्वक्-चित्रम्
-  uploadRejected: Minecraft इत्यनेन अस्य त्वक्-चित्रस्य उपारोपणम् अस्वीकृतम्।
-    कृपया पश्चात् पुनः प्रयतताम्।
+  uploadRejected: Minecraft इत्यनेन अस्य त्वक्-चित्रस्य उपारोपणम् अस्वीकृतम्। कृपया पश्चात् पुनः प्रयतताम्।
 version:
   checkIntegrity: अखण्डतां परीक्षताम्
   name: संस्करणम् | संस्करणाणि
@@ -3382,8 +3189,7 @@ bigPicture:
   createInstanceFailed: उदाहरणरचनायां विफलम्
   instanceCreatedSuccess: '{title} सफलतापूर्वकं रचितम्!'
   removeAccount: खातम् अपसारय
-  removeAccountConfirm: किम् अस्मात् प्रक्षेपकात् "{name}" खातम् अपसारयितुम्
-    इच्छसि? पश्चात् पुनः प्रवेशं कर्तुं शक्नोषि।
+  removeAccountConfirm: किम् अस्मात् प्रक्षेपकात् "{name}" खातम् अपसारयितुम् इच्छसि? पश्चात् पुनः प्रवेशं कर्तुं शक्नोषि।
   quickMenuSearchPlaceholder: क्रियाः उदाहरणानि वा अन्विष्यताम्...
   modsEnabledSummary: '{enabled} / {total} सक्रियम्'
   modToggleFailed: मोडपरिवर्तने विफलम्
@@ -3392,8 +3198,7 @@ bigPicture:
   launchWorldFailed: लोकारम्भे विफलम्
   shaderEngineActive: '{name} सक्रियम्'
   shaderEngineRecommended: Iris अथवा OptiFine अनुशंसितम्
-  shaderEngineRequiredHint: छायाकारसञ्चयान् सक्रियं कर्तुम् अस्मिन् उदाहरणे Iris,
-    Oculus, अथवा OptiFine स्थापय।
+  shaderEngineRequiredHint: छायाकारसञ्चयान् सक्रियं कर्तुम् अस्मिन् उदाहरणे Iris, Oculus, अथवा OptiFine स्थापय।
   installedCount: '{count} स्थापितम्'
   shaderOffDesc: बाह्यछायाकारान् निष्क्रियान् कुरु
   blueprintsCount: अस्मिन् उदाहरणे {count} रूपरेखाः योजनाश्च
@@ -3433,14 +3238,12 @@ xmclAccount:
   expiresAt: 'समाप्तिः: {date}'
   gameAccountsSeparate: क्रीडालेखायाः निष्कासनेन XMCL प्रवेशपद्धतिः न विच्छिद्यते।
   guest: अतिथिः
-  identityConflict: अयं {provider} प्रवेशः अन्यस्य XMCL लेखायाः अस्ति। लेखाः कदापि
-    स्वयमेव न संयोज्यन्ते।
+  identityConflict: अयं {provider} प्रवेशः अन्यस्य XMCL लेखायाः अस्ति। लेखाः कदापि स्वयमेव न संयोज्यन्ते।
   linkAccountWith: अनेन सह लेखां संयोजयतु
   mergePreview: दृढीकरणात् पूर्वं स्थानान्तरितान् संसाधनान् अवलोकयतु।
   mergeNeedsSession: संयोजनावलोकनात् पूर्वं यं XMCL लेखां रक्षितुम् इच्छति तस्मिन् प्रविशतु।
   mergeQueued: लेखासंयोजनं प्रचलति।
-  requestFailed: XMCL लेखासेवा इमम् अनुरोधं पूरयितुं न अशक्नोत्। भवतः क्रीडालेखा
-    अपरिवर्तिता अस्ति।
+  requestFailed: XMCL लेखासेवा इमम् अनुरोधं पूरयितुं न अशक्नोत्। भवतः क्रीडालेखा अपरिवर्तिता अस्ति।
   reviewMerge: संयोजनम् अवलोकयतु
   session: सत्रम्
   sessionActive: सक्रियम्
@@ -3467,12 +3270,10 @@ localCollection:
   namePlaceholder: सङ्ग्रहनाम
   addToCollection: सङ्ग्रहे योजयतु
   empty: अद्यापि प्रचालकसङ्ग्रहाः न सन्ति
-  corrupted: भवतः रक्षिताः सङ्ग्रहाः पठितुं न शकिताः तथा पूर्वस्थितौ स्थापिताः।
-    सञ्चिकायाः समीपे एकम् आपत्कालीन-रक्षणम् स्थापितम्।
+  corrupted: भवतः रक्षिताः सङ्ग्रहाः पठितुं न शकिताः तथा पूर्वस्थितौ स्थापिताः। सञ्चिकायाः समीपे एकम् आपत्कालीन-रक्षणम् स्थापितम्।
   modrinthSection: Modrinth लेखा
   installAll: सर्वं संस्थापयतु
-  incompatibleAlert: '१ परियोजना वर्तमाने दृष्टान्ते असङ्गता अस्ति तथा त्यक्ता: |
-    {count} परियोजनाः वर्तमाने दृष्टान्ते असङ्गताः सन्ति तथा त्यक्ताः:'
+  incompatibleAlert: '१ परियोजना वर्तमाने दृष्टान्ते असङ्गता अस्ति तथा त्यक्ता: | {count} परियोजनाः वर्तमाने दृष्टान्ते असङ्गताः सन्ति तथा त्यक्ताः:'
   projects: कापि परियोजना नास्ति | {count} परियोजना | {count} परियोजनाः
   saveCurrentMods: संस्थापितान् मोड्स सङ्ग्रहरूपेण रक्षतु
   saveCurrentModsSuccess: '"{name}" सङ्ग्रहे {count} मोड्स रक्षिताः'
@@ -3497,10 +3298,8 @@ localCollection:
   noMatchingMods: भवतः अन्वेषणेन सह कोऽपि मोडः न मिलति
   addSelectedMods: '{count} मोड्स योजयतु'
 instanceRepair:
-  disabledDependency: 'Possible dependency is installed but disabled: {file}.
-    Check its version before enabling it in Mods.'
-  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the
-    memory settings before increasing the heap.'
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...
@@ -3549,8 +3348,7 @@ instanceRepair:
   logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
   repairNow: 'Repair Selected ({count})'
   forceRepair: Force Repair Build
-  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build
-    is ready to launch!'
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
@@ -3559,25 +3357,20 @@ shareProfile:
   actionTooltip: 'मॉडपैक्-सङ्केतं सहभाजतु'
   title: 'मॉडपैक्-प्रोफाइलं सहभाजतु'
   loginRequiredTitle: 'मॉडपैक् सहभाजनाय प्रवेशं कुरुत'
-  loginRequiredDescription: 'मित्रेभ्यः सहभाजनीयं मॉडपैक्-सङ्केतं निर्मातुं
-    अद्यतनीकर्तुं च स्वकीयेन XMCL-खातेन प्रवेशं कुरुत।'
+  loginRequiredDescription: 'मित्रेभ्यः सहभाजनीयं मॉडपैक्-सङ्केतं निर्मातुं अद्यतनीकर्तुं च स्वकीयेन XMCL-खातेन प्रवेशं कुरुत।'
   scanningMods: 'अस्मिन् प्रोफाइले मॉड्-सञ्चिकाः अन्विष्यन्ते...'
   whatWillBeUploadedTitle: 'किम् आरोह्यते'
   uploadDestinationNotice: 'लघु-पाठ्य-JSON-प्रोफाइल् XMCL-मेघे ({host}) संगृह्यते।'
-  uploadIncludes: 'अन्तर्भवति: प्रोफाइल्-नाम, Minecraft {mc} / मॉड्-लोडर्
-    संस्करणानि, तथा Modrinth / CurseForge तः अवरोहणीयाः {count} मॉड्-सन्दर्भाः।'
-  uploadExcludes: 'न अन्तर्भवति: रक्षितानि जगन्ति, विन्यास-सञ्चिकाः,
-    संसाधन-सङ्ग्रहाः, केवलं स्थानीय-मॉड्-सञ्चिकाश्च।'
+  uploadIncludes: 'अन्तर्भवति: प्रोफाइल्-नाम, Minecraft {mc} / मॉड्-लोडर् संस्करणानि, तथा Modrinth / CurseForge तः अवरोहणीयाः {count} मॉड्-सन्दर्भाः।'
+  uploadExcludes: 'न अन्तर्भवति: रक्षितानि जगन्ति, विन्यास-सञ्चिकाः, संसाधन-सङ्ग्रहाः, केवलं स्थानीय-मॉड्-सञ्चिकाश्च।'
   publicReadNotice: 'सङ्केतधारकः कोऽपि प्रवेशं विना आयातयितुं अद्यतनानि च समकालयितुं शक्नोति।'
   includedModsCount: '{count} अवरोहणीयाः मॉड्-सञ्चिकाः'
-  skippedModsNotice: '{count} स्थानीय-मॉड्-सञ्चिकाः Modrinth/CurseForge तः
-    अवरोद्धुं न शक्यन्ते अतः त्यक्ष्यन्ते'
+  skippedModsNotice: '{count} स्थानीय-मॉड्-सञ्चिकाः Modrinth/CurseForge तः अवरोद्धुं न शक्यन्ते अतः त्यक्ष्यन्ते'
   linkReadyTitle: 'सहभाजनीयः सङ्केतः सिद्धः'
   revisionLabel: 'संस्करणम् #{revision}'
   copyLink: 'सङ्केतं प्रतिलिखतु'
   copied: 'प्रतिलिखितम्'
-  friendPasteHint: 'एतं सङ्केतं मित्राय प्रेषयतु — प्रतिलिख्य XMCL प्रति आगते
-    (अथवा XMCL मध्ये स्थापिते) आयात-संवादः स्वयमेव उद्घाटितः भविष्यति।'
+  friendPasteHint: 'एतं सङ्केतं मित्राय प्रेषयतु — प्रतिलिख्य XMCL प्रति आगते (अथवा XMCL मध्ये स्थापिते) आयात-संवादः स्वयमेव उद्घाटितः भविष्यति।'
   createLink: 'सहभाजन-सङ्केतं निर्मातु'
   updateLink: 'सङ्केतम् अद्यतनीकरोतु'
   stopSharing: 'सहभाजनं स्थगयतु'
@@ -3593,8 +3386,7 @@ shareProfile:
   togetherTabTitle: 'सहभाजित-प्रोफाइलानि'
   togetherTabDescription: 'मित्रैः सह सहभाजितान् मॉडपैक्-प्रोफाइल्-सङ्केतान् प्रबन्धयतु।'
   noSharedLinksTitle: 'अद्यापि कोऽपि सहभाजितः प्रोफाइल् नास्ति'
-  noSharedLinksHint: 'सहभाजन-सङ्केतं निर्मातुं कस्यापि प्रोफाइलस्य उपरि-दक्षिणकोणे
-    स्थितं सहभाजन-बटनं उपयुज्यताम्।'
+  noSharedLinksHint: 'सहभाजन-सङ्केतं निर्मातुं कस्यापि प्रोफाइलस्य उपरि-दक्षिणकोणे स्थितं सहभाजन-बटनं उपयुज्यताम्।'
   updatedAtLabel: 'अद्यतनितम्: {time}'
   linkedInstanceLabel: 'सम्बद्धम्: {name}'
   overwriteWithCurrent: '"{name}" इत्यनेन अद्यतनीकरोतु'
@@ -3603,14 +3395,12 @@ dedicatedServer:
   remoteModsCount: "{count} CDN रूपाणि"
   bundleSize: "लघुसंग्रहः {size}"
   syncModpack: "मोडसंग्रहं स्थापय"
-  syncDone: "समीकृतम्: {remote} CDN रूपाणि (सर्वरः प्राप्स्यति) · {bundled}
-    संगृहीतसंचिकाः ({size})।"
+  syncDone: "समीकृतम्: {remote} CDN रूपाणि (सर्वरः प्राप्स्यति) · {bundled} संगृहीतसंचिकाः ({size})।"
   syncError: "समर्पितसर्वरे मोडसंग्रहस्थापनं न सफलम्।"
   tabTitle: "समर्पितसर्वरयन्त्राणि"
   title: "समर्पितसर्वरयन्त्राणि"
   previewBadge: "पूर्वावलोकनम्"
-  description: "क्रीडासमये समर्पितं मेघयन्त्रं प्रारभस्व, ततः लोकं संरक्षितुं
-    होराशुल्कं स्थगयितुं च विरामय।"
+  description: "क्रीडासमये समर्पितं मेघयन्त्रं प्रारभस्व, ततः लोकं संरक्षितुं होराशुल्कं स्थगयितुं च विरामय।"
   availableOffers: "उपलब्धाः समर्पितयोजनाः"
   perMonth: "/ मासः"
   perHourShort: "/होरा"
@@ -3618,9 +3408,7 @@ dedicatedServer:
   weeklyValuePitch: "सप्ताहे {hours} होराः क्रीडतु — मासि केवलं ~{price}"
   valuePropEyebrow: "क्रीडनसमयानुसारं शुल्कम्"
   valuePropTitle: "यदा वस्तुतः क्रीडसि तदा एव शुल्कं देहि"
-  valuePropDescription: "सामान्यमासिकसर्वरप्रदातृभ्यः भिन्नम् ये कोऽपि न क्रीडति
-    चेदपि अहर्निशं शुल्कं गृह्णन्ति, अल्पमासिकशुल्केन तव लोकः सुरक्षितः तिष्ठति,
-    होराशुल्कं तु क्रीडनसमये एव प्रवर्तते।"
+  valuePropDescription: "सामान्यमासिकसर्वरप्रदातृभ्यः भिन्नम् ये कोऽपि न क्रीडति चेदपि अहर्निशं शुल्कं गृह्णन्ति, अल्पमासिकशुल्केन तव लोकः सुरक्षितः तिष्ठति, होराशुल्कं तु क्रीडनसमये एव प्रवर्तते।"
   valuePropStart: "इच्छानुसारं आरभस्व"
   valuePropPause: "स्वयंविरामः शुल्कस्थगनं च"
   valuePropWorld: "लोकः सुरक्षितः रक्षितः"
@@ -3630,8 +3418,7 @@ dedicatedServer:
   tierPitchVillage: "गुरुमॉडपैक्स् तथा बृहत्समूहेभ्यः पर्याप्तं सामर्थ्यम्"
   tierRecommendedBadge: "अतीव लोकप्रियम्"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
-    one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3654,8 +3441,7 @@ dedicatedServer:
   loadError: "समर्पितसर्वराणि आरोपयितुं न शक्तम्।"
   createError: "समर्पितसर्वरं निर्मातुं न शक्तम्।"
   startError: "समर्पितसर्वरं प्रारब्धुं न शक्तम्।"
-  startRateLimited: "अतिबहवः सर्वरप्रारम्भप्रयासाः। कृपया कतिपयनिमेषान् प्रतीक्ष्य
-    पुनः प्रयतताम्।"
+  startRateLimited: "अतिबहवः सर्वरप्रारम्भप्रयासाः। कृपया कतिपयनिमेषान् प्रतीक्ष्य पुनः प्रयतताम्।"
   stopError: "समर्पितसर्वरं विरामयितुं न शक्तम्।"
   stage:
     idle: "स्थगितम्"
@@ -3673,8 +3459,7 @@ dedicatedServer:
     creating: "चयनितक्षेत्रे समर्पितमेघयन्त्रं प्रदीयते…"
     bootstrapping: "सुरक्षितकार्यपरिवेशः सर्वरदूतश्च स्थाप्यते सत्याप्यते च…"
     enrolled: "सर्वरसंचिकाः आरोप्यन्ते अन्तिमलोकश्च पुनःस्थाप्यते…"
-    ready: "भवतः समर्पितसर्वरः सक्रियः। Minecraft मध्ये योक्तुम् अधः संकेतं
-      प्रतिलिपय।"
+    ready: "भवतः समर्पितसर्वरः सक्रियः। Minecraft मध्ये योक्तुम् अधः संकेतं प्रतिलिपय।"
     stopping: "Minecraft सुरक्षिततया पिधीयते सत्यापितलोकश्च ऊर्ध्वारोप्यते…"
     saved: "लोकसंरक्षणं सत्यापितम्। मेघयन्त्रं मुच्यते…"
     releasing: "यन्त्रमुक्तिः दृढीक्रियते उपयोगशुल्कं च समाप्यते…"
@@ -3712,14 +3497,12 @@ dedicatedServer:
   subdomainInvalid: "उपडोमेने ३–३२ वर्णाः लघ्वक्षराणि, अङ्काः वा योजकचिह्नानि वा भवेयुः।"
   subdomainUpdateError: "सेवकडोमेनस्य अद्यतनं विफलम्।"
   connectionAddressLabel: "सेवकसंकेतः / IP"
-  addressPendingHint: "कस्टमडोमेनं अद्यापि न स्थापितम् — आरम्भे IP दृश्यते, अथवा
-    अधुना स्थिरडोमेनं स्थापयतु।"
+  addressPendingHint: "कस्टमडोमेनं अद्यापि न स्थापितम् — आरम्भे IP दृश्यते, अथवा अधुना स्थिरडोमेनं स्थापयतु।"
   directIpShort: "प्रत्यक्ष IP:"
   signInTitle: "XMCL Together मध्ये प्रवेशं करोतु"
   goToTogether: "Together प्रति गच्छतु"
   deployInstanceTitle: "एतत् उदाहरणं XMCL Together मध्ये विन्यस्यताम्"
-  deployInstanceDescription: "समर्पितं मेघसेवकं निर्मातुं एतस्य उदाहरणस्य मॉडपैकं
-    साक्षात् विन्यस्तुं च योजनां चिनुत।"
+  deployInstanceDescription: "समर्पितं मेघसेवकं निर्मातुं एतस्य उदाहरणस्य मॉडपैकं साक्षात् विन्यस्तुं च योजनां चिनुत।"
   linkExistingServer: "अथवा विद्यमानम् अनियुक्तं सेवकं योजयतु:"
   linkExistingServerAction: "सेवकं योजयतु"
   unbindInstance: "उदाहरणात् वियोजयतु"
@@ -3769,18 +3552,15 @@ dedicatedServer:
     spectator: "दर्शकः"
   downloadWorld: "जगत् अवतारय"
   downloadWorldError: "जगत्-अवतरणसम्पर्कनिर्माणं विफलम्।"
-  downloadWorldRateLimited: "अतिबहूनि जगत्-अवतरणनिवेदनानि। कृपया कतिपयनिमेषान्
-    प्रतीक्ष्य पुनः प्रयतताम्।"
+  downloadWorldRateLimited: "अतिबहूनि जगत्-अवतरणनिवेदनानि। कृपया कतिपयनिमेषान् प्रतीक्ष्य पुनः प्रयतताम्।"
   resetWorld: "जगत् पुनःस्थापय"
   resetWorldConfirmTitle: "सेवक-जगत् पुनःस्थापनीयम्?"
-  resetWorldConfirmBody: "एतेन \"{name}\" इत्यस्य रक्षितं जगत्-चित्रं लुप्यते।
-    अग्रिमप्रारम्भे नूतनं जगत् निर्मीयते।"
+  resetWorldConfirmBody: "एतेन \"{name}\" इत्यस्य रक्षितं जगत्-चित्रं लुप्यते। अग्रिमप्रारम्भे नूतनं जगत् निर्मीयते।"
   resetWorldConfirmAction: "जगत् पुनःस्थापय"
   resetWorldError: "सेवक-जगतः पुनःस्थापनं विफलम्।"
   cancelServer: "सेवकं निरस्तं कुरु"
   cancelServerConfirmTitle: "अयं सेवकः निरस्तः करणीयः?"
-  cancelServerConfirmBody: "एतेन \"{name}\" स्थायीरूपेण निरस्तः भविष्यति,
-    मासिकमूल्यं च स्थगितं भविष्यति।"
+  cancelServerConfirmBody: "एतेन \"{name}\" स्थायीरूपेण निरस्तः भविष्यति, मासिकमूल्यं च स्थगितं भविष्यति।"
   cancelServerConfirmAction: "सेवकं निरस्तं कुरु"
   cancelServerError: "सेवक-निरस्तीकरणं विफलम्।"
   skippedClientMods: "{count} केवल-ग्राहक-परिवर्तनानि स्वतः वर्जितानि: {mods}"
@@ -3829,15 +3609,12 @@ dedicatedServer:
   localInstanceLabel: "स्थानीयदृष्टान्तः"
   notDeployedYet: "अद्यापि न स्थापितम्"
   localModsCount: "{count} सक्रियपरिवर्तनानि"
-  deployBeforeStartHint: "मेघपरिवर्तनानि ग्राहकेण सह मेलनार्थं प्रारम्भात् पूर्वम्
-    अस्य दृष्टान्तस्य परिवर्तनसमूहं स्थापयतु।"
-  runtimeMismatchHint: "मेघवातावरणं ({cloud}) स्थानीयदृष्टान्तात् ({local})
-    भिन्नम् अस्ति। समन्वयार्थं पुनः स्थापयतु।"
+  deployBeforeStartHint: "मेघपरिवर्तनानि ग्राहकेण सह मेलनार्थं प्रारम्भात् पूर्वम् अस्य दृष्टान्तस्य परिवर्तनसमूहं स्थापयतु।"
+  runtimeMismatchHint: "मेघवातावरणं ({cloud}) स्थानीयदृष्टान्तात् ({local}) भिन्नम् अस्ति। समन्वयार्थं पुनः स्थापयतु।"
   syncStopFirstHint: "परिवर्तनसमूहस्य परिवर्तनानि पुनः स्थापयितुं पूर्वं सेवकं स्थगयतु।"
   worldArchiveTitle: "मेघलोकसंग्रहः"
   settingsSaved: "सेवकविन्यासाः संरक्षिताः।"
-  valuePropAiTroubleshooting: "मासे {count} निःशुल्क AI निदानानि · प्रतिसमस्याम्
-    असीमितसंवादाः · अतिरिक्तं शेषात्"
+  valuePropAiTroubleshooting: "मासे {count} निःशुल्क AI निदानानि · प्रतिसमस्याम् असीमितसंवादाः · अतिरिक्तं शेषात्"
   quickDiagLabel: "त्वरित AI निदानम्:"
   quickDiagStartFailed: "न प्रारभ्यते"
   quickDiagCrash: "सर्वरः नष्टः"
@@ -3846,8 +3623,7 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
-    created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -3855,8 +3631,7 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit
-    so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -3870,19 +3645,14 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in
-    runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
-    generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in
-    {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world
-    straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
-    setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -3911,8 +3681,7 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to
-    archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"

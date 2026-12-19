@@ -1,22 +1,15 @@
 AppAddInstanceDialog:
-  choiceTitle: பல தொடக்க சுயவிவரங்கள் கண்டறியப்பட்டன. இறக்குமதி செய்ய ஒன்றைத்
-    தேர்ந்தெடுக்கவும்.
+  choiceTitle: பல தொடக்க சுயவிவரங்கள் கண்டறியப்பட்டன. இறக்குமதி செய்ய ஒன்றைத் தேர்ந்தெடுக்கவும்.
   createTitle: விளையாட்டை உருவாக்கு
   serverTitle: உங்கள் சர்வர் முகவரியை உள்ளிடவும்
 AppShareInstanceDialog:
-  editScopeDescription: LAN-இல் இயங்கும் இந்த விளையாட்டைக் கண்டறிந்த பிறகு
-    மற்றவர்கள் பெறக்கூடிய கோப்புகளைத் தேர்ந்தெடுக்கவும்.
+  editScopeDescription: LAN-இல் இயங்கும் இந்த விளையாட்டைக் கண்டறிந்த பிறகு மற்றவர்கள் பெறக்கூடிய கோப்புகளைத் தேர்ந்தெடுக்கவும்.
   editScopeTitle: பகிர்வு வரம்பைத் திருத்து
   instanceToShare: இயங்கும் விளையாட்டு
-  alterDownloadDescription: தற்போதைய நிகழ்வை நீங்கள் குழப்ப விரும்பவில்லை என்றால்,
-    உங்கள் சக நண்பரின் கட்டமைப்பில் இருந்து புதிய நிகழ்வையும் உருவாக்கலாம்.
-    நிகழ்வை உருவாக்க கீழே உள்ள பொத்தானைக் கிளிக் செய்யவும்.
+  alterDownloadDescription: தற்போதைய நிகழ்வை நீங்கள் குழப்ப விரும்பவில்லை என்றால், உங்கள் சக நண்பரின் கட்டமைப்பில் இருந்து புதிய நிகழ்வையும் உருவாக்கலாம். நிகழ்வை உருவாக்க கீழே உள்ள பொத்தானைக் கிளிக் செய்யவும்.
   baseInfo: அடிப்படை அமைப்பு
-  description: நீங்கள் சுயவிவரத்தைப் பகிர்ந்த பிறகு, மற்ற இடங்கள் உங்கள் கணினி
-    மூலம் இந்த கோப்புகளைப் பதிவிறக்கலாம்.
-  downloadDescription: உங்கள் சக நண்பர் உங்களுக்கு வழங்கிய கோப்புகளைச்
-    சரிபார்க்கவும். நீங்கள் பதிவிறக்க விரும்பும் கோப்பைத் தேர்ந்தெடுக்கவும். அது
-    தற்போதைய நிகழ்வான {name} இல் வைக்கப்படும்.
+  description: நீங்கள் சுயவிவரத்தைப் பகிர்ந்த பிறகு, மற்ற இடங்கள் உங்கள் கணினி மூலம் இந்த கோப்புகளைப் பதிவிறக்கலாம்.
+  downloadDescription: உங்கள் சக நண்பர் உங்களுக்கு வழங்கிய கோப்புகளைச் சரிபார்க்கவும். நீங்கள் பதிவிறக்க விரும்பும் கோப்பைத் தேர்ந்தெடுக்கவும். அது தற்போதைய நிகழ்வான {name} இல் வைக்கப்படும்.
   downloadNotifyTitle: '{user} இலிருந்து நிகழ்வைப் பதிவிறக்கவும்'
   downloadTitle: மற்ற சக நண்பர்களிடமிருந்து கோப்புகளைப் பதிவிறக்கவும்
   filesToDownload: பதிவிறக்க வேண்டிய கோப்புகளைத் தேர்ந்தெடுக்கவும்
@@ -29,14 +22,12 @@ HomeJavaIssueDialog:
   incompatibleJava: பொருந்தாத ஜாவா (Java)
   incompatibleJavaHint: தற்போதைய ஜாவா தேர்ந்தெடுக்கப்பட்ட Minecraft உடன் பொருந்தாமல் இருக்கலாம்!
   missingJava: ஜாவா இல்லை
-  missingJavaHint: 'லாஞ்சரால் உங்கள் கணினியில் எந்த ஜாவாவையும் கண்டறிய
-    முடியவில்லை. நீங்கள் செய்யக்கூடியவை:'
+  missingJavaHint: 'லாஞ்சரால் உங்கள் கணினியில் எந்த ஜாவாவையும் கண்டறிய முடியவில்லை. நீங்கள் செய்யக்கூடியவை:'
   optionSwitch:
     name: '{version} க்கு மாறவும்'
 HomeLaunchMultiInstanceDialog:
   confirm: ஆம், தொடங்கு
-  description: நீங்கள் Minecraft இன் பல நிகழ்வுகளைத் தொடங்குகிறீர்கள். நீங்கள்
-    உறுதியாக இருக்கிறீர்களா?
+  description: நீங்கள் Minecraft இன் பல நிகழ்வுகளைத் தொடங்குகிறீர்கள். நீங்கள் உறுதியாக இருக்கிறீர்களா?
   title: பல நிகழ்வுகள்
 SettingMigrationDialog:
   selectRootDirectory: மூல கோப்பகத்தைத் தேர்ந்தெடுக்கவும்
@@ -46,68 +37,47 @@ agent:
   bubbleQuickReplySend: "பதில் அனுப்பு"
   bubbleReply: "உரையாடலைத் திற"
   createSkinTitle: "AI மூலம் ஸ்கின் வடிவமைக்கவும்"
-  createSkinDesc: "விரும்பும் பாணியைச் சொல்லுங்கள் அல்லது தற்போதைய ஸ்கின்னை
-    மாற்றவும் — 3D அடுக்குகளுடன் Classic (4px) & Slim (3px) ஆதரவு."
+  createSkinDesc: "விரும்பும் பாணியைச் சொல்லுங்கள் அல்லது தற்போதைய ஸ்கின்னை மாற்றவும் — 3D அடுக்குகளுடன் Classic (4px) & Slim (3px) ஆதரவு."
   createSkinCta: "AI உடன் வடிவமை"
-  createSkinPrompt: "எனக்காக தனிப்பயன் Minecraft ஸ்கின் வடிவமைக்க உதவுங்கள். தீம்,
-    கை மாதிரி (Classic அல்லது Slim), நிறங்கள் மற்றும் உடை விவரங்களைக்
-    கேளுங்கள்."
+  createSkinPrompt: "எனக்காக தனிப்பயன் Minecraft ஸ்கின் வடிவமைக்க உதவுங்கள். தீம், கை மாதிரி (Classic அல்லது Slim), நிறங்கள் மற்றும் உடை விவரங்களைக் கேளுங்கள்."
   createSkinChipNew: "புதிய ஸ்கின்"
   createSkinChipRemix: "என் ஸ்கின்னை மாற்று"
-  createSkinRemixPrompt: "எனது தற்போதைய Minecraft ஸ்கின்னை ஏற்றி, தனி அடுக்கில்
-    புதிய உடை அல்லது அணிகலன்களைச் சேர்ப்போம்."
+  createSkinRemixPrompt: "எனது தற்போதைய Minecraft ஸ்கின்னை ஏற்றி, தனி அடுக்கில் புதிய உடை அல்லது அணிகலன்களைச் சேர்ப்போம்."
   createBlueprintTitle: "AI மூலம் வரைபடம் உருவாக்கவும்"
-  createBlueprintDesc: "வீடு, கோபுரம் அல்லது காட்சியை விவரிக்கவும்; AI 3D வொக்சல்
-    வரைபடத்தை உருவாக்கும்."
+  createBlueprintDesc: "வீடு, கோபுரம் அல்லது காட்சியை விவரிக்கவும்; AI 3D வொக்சல் வரைபடத்தை உருவாக்கும்."
   createBlueprintCta: "AI உடன் உருவாக்கு"
-  createBlueprintPrompt: "தனிப்பயன் Minecraft வொக்சல் கட்டிட வரைபடம் உருவாக்க
-    உதவுங்கள். கட்டிட வகை, பாணி மற்றும் அளவைக் கேளுங்கள்."
+  createBlueprintPrompt: "தனிப்பயன் Minecraft வொக்சல் கட்டிட வரைபடம் உருவாக்க உதவுங்கள். கட்டிட வகை, பாணி மற்றும் அளவைக் கேளுங்கள்."
   createBlueprintChipHouse: "இனிமையான குடில்"
-  createBlueprintHousePrompt: "சாய்வான கூரை, விளக்கு முகப்பு மற்றும் தளபாடங்களுடன்
-    இடைக்கால மர-கல் குடில் வரைபடம் உருவாக்கு."
+  createBlueprintHousePrompt: "சாய்வான கூரை, விளக்கு முகப்பு மற்றும் தளபாடங்களுடன் இடைக்கால மர-கல் குடில் வரைபடம் உருவாக்கு."
   createBlueprintChipTower: "கண்காணிப்புக் கோபுரம்"
-  createBlueprintTowerPrompt: "சுழல் படிக்கட்டு, கோட்டை சுவர் மற்றும் ஒளிரும்
-    விளக்குகளுடன் இடைக்கால கல் கோபுரம் வரைபடம் உருவாக்கு."
+  createBlueprintTowerPrompt: "சுழல் படிக்கட்டு, கோட்டை சுவர் மற்றும் ஒளிரும் விளக்குகளுடன் இடைக்கால கல் கோபுரம் வரைபடம் உருவாக்கு."
   createResourcePackTitle: "AI மூலம் மாடல்கள் & டெக்ஸ்சர்கள்"
-  createResourcePackDesc: "தனிப்பயன் 3D கட்டங்கள், பொருட்கள் அல்லது டெக்ஸ்சர்களை
-    வடிவமைத்து நேரடியாக வளத் தொகுப்பாக ஏற்றுமதி செய்யவும்."
+  createResourcePackDesc: "தனிப்பயன் 3D கட்டங்கள், பொருட்கள் அல்லது டெக்ஸ்சர்களை வடிவமைத்து நேரடியாக வளத் தொகுப்பாக ஏற்றுமதி செய்யவும்."
   createResourcePackCta: "AI உடன் உருவாக்கு"
-  createResourcePackPrompt: "3D மாடல்கள் அல்லது பிக்சல் டெக்ஸ்சர்களுடன் Minecraft
-    வளத் தொகுப்பு உருவாக்க உதவுங்கள். என்ன வடிவமைக்க வேண்டும் என்று கேளுங்கள்."
+  createResourcePackPrompt: "3D மாடல்கள் அல்லது பிக்சல் டெக்ஸ்சர்களுடன் Minecraft வளத் தொகுப்பு உருவாக்க உதவுங்கள். என்ன வடிவமைக்க வேண்டும் என்று கேளுங்கள்."
   createResourcePackChipModel: "தனிப்பயன் 3D பொருள்"
-  createResourcePackModelPrompt: "தனிப்பயன் 3D Minecraft பொருள் அல்லது கட்ட மாடலை
-    வடிவமைத்து இந்த நிகழ்விற்கான வளத் தொகுப்பாக ஏற்றுமதி செய்."
+  createResourcePackModelPrompt: "தனிப்பயன் 3D Minecraft பொருள் அல்லது கட்ட மாடலை வடிவமைத்து இந்த நிகழ்விற்கான வளத் தொகுப்பாக ஏற்றுமதி செய்."
   createResourcePackChipRetexture: "வெண்ணிலா மறுவண்ணம்"
-  createResourcePackRetexturePrompt: "ஏற்கனவே உள்ள வெண்ணிலா Minecraft கட்டம்
-    அல்லது பொருளின் டெக்ஸ்சரை மறுவண்ணமிட்டு புதிய வளத் தொகுப்பாக உருவாக்கு."
+  createResourcePackRetexturePrompt: "ஏற்கனவே உள்ள வெண்ணிலா Minecraft கட்டம் அல்லது பொருளின் டெக்ஸ்சரை மறுவண்ணமிட்டு புதிய வளத் தொகுப்பாக உருவாக்கு."
   createDatapackTitle: "AI மூலம் தரவுத் தொகுப்புகள் & அமைப்புகள்"
-  createDatapackDesc: "தனிப்பயன் பொருட்கள், ஊடாடும் கட்டங்கள் அல்லது உலகில் தானாக
-    உருவாகும் அமைப்புகளை உருவாக்கி உலகில் இயக்கவும்."
+  createDatapackDesc: "தனிப்பயன் பொருட்கள், ஊடாடும் கட்டங்கள் அல்லது உலகில் தானாக உருவாகும் அமைப்புகளை உருவாக்கி உலகில் இயக்கவும்."
   createDatapackCta: "AI உடன் உருவாக்கு"
-  createDatapackPrompt: "எனது Minecraft உலகிற்கான தனிப்பயன் தரவுத் தொகுப்பு அல்லது
-    அமைப்பை உருவாக்க உதவுங்கள். என்ன அம்சம் வேண்டும் என்று கேளுங்கள்."
+  createDatapackPrompt: "எனது Minecraft உலகிற்கான தனிப்பயன் தரவுத் தொகுப்பு அல்லது அமைப்பை உருவாக்க உதவுங்கள். என்ன அம்சம் வேண்டும் என்று கேளுங்கள்."
   createDatapackChipItem: "பொருள் & செய்முறை"
-  createDatapackItemPrompt: "எனது உலகிற்கு தனிப்பயன் 3D பொருள் மற்றும் உருவாக்க
-    செய்முறையுடன் தரவுத் தொகுப்பு உருவாக்கு."
+  createDatapackItemPrompt: "எனது உலகிற்கு தனிப்பயன் 3D பொருள் மற்றும் உருவாக்க செய்முறையுடன் தரவுத் தொகுப்பு உருவாக்கு."
   createDatapackChipStructure: "உலக அமைப்பு"
-  createDatapackStructurePrompt: "ஒரு கட்டிட வரைபடத்தை உருவாக்கி எனது உலகில் தானாக
-    உருவாகும் தரவுத் தொகுப்பாக தொகுக்கவும்."
+  createDatapackStructurePrompt: "ஒரு கட்டிட வரைபடத்தை உருவாக்கி எனது உலகில் தானாக உருவாகும் தரவுத் தொகுப்பாக தொகுக்கவும்."
   preview3dBlock: "கட்டம்"
   preview3dGui: "GUI"
   preview3dThirdPerson: "3ம் நபர்"
   preview3dFirstPerson: "1ம் நபர்"
-  accessRequiredHint: உள்ளமைந்த முகவரைப் பயன்படுத்த XMCL-க்கு சந்தா செலுத்தவும்
-    அல்லது அமைப்புகளில் உங்கள் சொந்த AI வழங்குநரைக் கட்டமைக்கவும்.
+  accessRequiredHint: உள்ளமைந்த முகவரைப் பயன்படுத்த XMCL-க்கு சந்தா செலுத்தவும் அல்லது அமைப்புகளில் உங்கள் சொந்த AI வழங்குநரைக் கட்டமைக்கவும்.
   subscribeXmcl: XMCL-க்கு சந்தா செலுத்தவும்
   callingTool: '{name} ஐ அழைக்கிறது...'
   disabledPlaceholder: முகவர் முடக்கப்பட்டது
-  emptyHint: உங்கள் நிகழ்வை ஆய்வு செய்ய, மோட்களை மாற்ற, பதிவுகளைப் படிக்க அல்லது
-    செயலிழப்பைக் கண்டறிய முகவரிடம் கேளுங்கள்.
-  inputPlaceholder: முகவரிடம் கேளுங்கள்... (அனுப்ப Enter ஐயும், புதிய வரியைத்
-    தொடங்க Shift+Enter ஐயும் அழுத்தவும்)
-  notConfiguredHint: அமைப்புகள் → பொது → AI முகவர் என்பதில் API விசை, மாதிரி
-    மற்றும் OpenAI-இணக்கமான எண்ட்பாயிண்டை அமைக்கவும். எடுத்துக்காட்டாக, OpenAI
-    அல்லது Claude-இணக்கமான கேட்வேயைப் பயன்படுத்தவும்.
+  emptyHint: உங்கள் நிகழ்வை ஆய்வு செய்ய, மோட்களை மாற்ற, பதிவுகளைப் படிக்க அல்லது செயலிழப்பைக் கண்டறிய முகவரிடம் கேளுங்கள்.
+  inputPlaceholder: முகவரிடம் கேளுங்கள்... (அனுப்ப Enter ஐயும், புதிய வரியைத் தொடங்க Shift+Enter ஐயும் அழுத்தவும்)
+  notConfiguredHint: அமைப்புகள் → பொது → AI முகவர் என்பதில் API விசை, மாதிரி மற்றும் OpenAI-இணக்கமான எண்ட்பாயிண்டை அமைக்கவும். எடுத்துக்காட்டாக, OpenAI அல்லது Claude-இணக்கமான கேட்வேயைப் பயன்படுத்தவும்.
   notConfiguredTitle: முகவர் கட்டமைக்கப்படவில்லை
   openSettings: அமைப்புகளைத் திறக்கவும்
   reset: உரையாடலை மீட்டமை
@@ -115,12 +85,9 @@ agent:
   statusDisabled: முடக்கப்பட்டது — API விசை இல்லை
   statusReady: தயார்
   statusWorking: செயல்படுகிறது...
-  suggestion1: இந்த நிகழ்வை புதிய Minecraft பதிப்பிற்கு மேம்படுத்தி, அதற்குப்
-    பொருந்தும் வகையில் மோட்களைப் புதுப்பிக்கவும்
-  suggestion2: எனது மோட்கள் செயலிழக்கின்றன — காரணத்தைக் கண்டறிந்து அதை எவ்வாறு
-    சரிசெய்வது என்று கூறுங்கள்
-  suggestion3: 'ஒரு மோட்பேக்கை உருவாக்குங்கள்: எனக்குத் தேவையான அம்சத்திற்கான
-    மோட்களைக் கண்டறிந்து அவற்றை இந்த நிகழ்வில் நிறுவவும்'
+  suggestion1: இந்த நிகழ்வை புதிய Minecraft பதிப்பிற்கு மேம்படுத்தி, அதற்குப் பொருந்தும் வகையில் மோட்களைப் புதுப்பிக்கவும்
+  suggestion2: எனது மோட்கள் செயலிழக்கின்றன — காரணத்தைக் கண்டறிந்து அதை எவ்வாறு சரிசெய்வது என்று கூறுங்கள்
+  suggestion3: 'ஒரு மோட்பேக்கை உருவாக்குங்கள்: எனக்குத் தேவையான அம்சத்திற்கான மோட்களைக் கண்டறிந்து அவற்றை இந்த நிகழ்வில் நிறுவவும்'
   thinking: யோசிக்கிறது...
   title: XMCL முகவர்
   toggleHint: மாற்றுவதற்கு
@@ -142,8 +109,7 @@ agent:
   passiveGameStartedSummary: Minecraft {minecraft} · {version} · PID {pid}
   passiveModDiagnosis: மாட் இணக்கத்தன்மை அறிக்கை
   passiveModDiagnosisError: இணக்கத்தன்மை கண்டறிதல் தோல்வியடைந்தது
-  passiveModDiagnosisSummary: '{checked} மாட்கள் சரிபார்க்கப்பட்டன ·
-    {incompatibilities} முரண்பாடுகள் · {duplicates} நகல்கள்'
+  passiveModDiagnosisSummary: '{checked} மாட்கள் சரிபார்க்கப்பட்டன · {incompatibilities} முரண்பாடுகள் · {duplicates} நகல்கள்'
   passiveModDuplicate: 'நகல் {mod}: {files}'
   passiveModInstalled: '{version} நிறுவப்பட்டது'
   toolArguments: அளபுருக்கள் (Arguments)
@@ -162,45 +128,33 @@ agent:
     resourcepack: ரிசோர்ஸ் பேக்
     shader: ஷேடர் பேக்
   marketResultCount: '{count} முடிவுகள்'
-  aiBalanceInsufficient: "கூடுதல் AI சிக்கல் தீர்வுக்கு உங்கள் XMCL Together
-    இருப்பு போதாது. மல்டிபிளேயர் → பில்லிங் பகுதியில் நிரப்பவும்."
+  aiBalanceInsufficient: "கூடுதல் AI சிக்கல் தீர்வுக்கு உங்கள் XMCL Together இருப்பு போதாது. மல்டிபிளேயர் → பில்லிங் பகுதியில் நிரப்பவும்."
 ago:
   day: '{duration} நாளுக்கு முன்பு | {duration} நாட்களுக்கு முன்பு'
   hour: '{duration} மணிநேரத்திற்கு முன்பு | {duration} மணிநேரத்திற்கு முன்பு'
   minute: '{duration} நிமிடத்திற்கு முன்பு | {duration} நிமிடங்களுக்கு முன்பு'
   second: '{duration} வினாடிக்கு முன்பு | {duration} வினாடிகளுக்கு முன்பு'
 askAICrash:
-  agentNotConfigured: லாஞ்சரின் உள்ளமைக்கப்பட்ட முகவர் இதை உங்களுக்காகக்
-    கண்டறிந்து சரிசெய்ய, அமைப்புகளில் AI வழங்குநரையும் API விசையையும்
-    சேர்க்கவும்.
+  agentNotConfigured: லாஞ்சரின் உள்ளமைக்கப்பட்ட முகவர் இதை உங்களுக்காகக் கண்டறிந்து சரிசெய்ய, அமைப்புகளில் AI வழங்குநரையும் API விசையையும் சேர்க்கவும்.
   askAgent: உள்ளமைக்கப்பட்ட AI முகவர் மூலம் கண்டறியவும்
   copyPrompt: AI இடம் கேட்பதற்கான வரியில் நகலெடுக்கவும்
-  description: விளையாட்டு செயலிழப்பைப் புரிந்துகொள்ள AI உங்களுக்கு உதவட்டும்! இந்த
-    விளையாட்டு செயலிழப்பு பற்றி AI இடம் கேட்க கீழே உள்ள வழிமுறைகளைப்
-    பின்பற்றவும்!
+  description: விளையாட்டு செயலிழப்பைப் புரிந்துகொள்ள AI உங்களுக்கு உதவட்டும்! இந்த விளையாட்டு செயலிழப்பு பற்றி AI இடம் கேட்க கீழே உள்ள வழிமுறைகளைப் பின்பற்றவும்!
   orExternal: அல்லது வெளிப்புற AI ஐப் பயன்படுத்தவும்
   selectPlatform: ஒரு AI தளத்தைத் திறந்து, நீங்கள் நகலெடுத்த வரியை ஒட்டவும்.
   setupAgent: AI முகவரை அமைக்கவும்
 authProfileAddedNotification: அங்கீகார சுயவிவரம் {name} சேர்க்கப்பட்டது
 bedrock:
-  description: Minecraft Bedrock பதிப்பு மைக்ரோசாஃப்ட் ஸ்டோர் மூலம் நிறுவப்பட்டு
-    தொடங்கப்படுகிறது. உங்கள் மைக்ரோசாஃப்ட் கணக்கில் பெட்ராக் உரிமம் இருக்க
-    வேண்டும்.
+  description: Minecraft Bedrock பதிப்பு மைக்ரோசாஃப்ட் ஸ்டோர் மூலம் நிறுவப்பட்டு தொடங்கப்படுகிறது. உங்கள் மைக்ரோசாஃப்ட் கணக்கில் பெட்ராக் உரிமம் இருக்க வேண்டும்.
   install: மைக்ரோசாஃப்ட் ஸ்டோரிலிருந்து பெறவும்
   installFailed: மைக்ரோசாஃப்ட் ஸ்டோரைத் திறக்க முடியவில்லை
   installed: 'நிறுவப்பட்டது: {version}'
   launchHint: பெட்ராக் பதிப்பைத் தொடங்க லாஞ்ச் பொத்தானைப் பயன்படுத்தவும்.
   installBedrockVersion: பெட்ராக் {version} பதிவிறக்கம் செய்யப்படுகிறது
-  licenseRequired: பெட்ராக் பதிப்பை நிறுவவும் விளையாடவும் Minecraft ஐக் கொண்ட
-    மைக்ரோசாஃப்ட் கணக்குடன் உள்நுழையவும்.
+  licenseRequired: பெட்ராக் பதிப்பை நிறுவவும் விளையாடவும் Minecraft ஐக் கொண்ட மைக்ரோசாஃப்ட் கணக்குடன் உள்நுழையவும்.
   refresh: புதுப்பி
   versionsTitle: பதிப்பு மேலாளர்
-  versionsHint: மைக்ரோசாஃப்ட் சேவையகங்களிலிருந்து பல பெட்ராக் பதிப்புகளைப்
-    பதிவிறக்கி அவற்றுக்கிடையே மாறவும். விண்டோஸில் ஒரு நேரத்தில் ஒரு பதிப்பை
-    மட்டுமே பதிவு செய்ய முடியும் என்பதால், ஒரு பதிப்பை விளையாடுவது அதை மீண்டும்
-    பதிவு செய்கிறது.
-  versionsError: பதிப்புப் பட்டியலை ஏற்ற முடியவில்லை. உங்கள் பிணையத்தைச்
-    சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
+  versionsHint: மைக்ரோசாஃப்ட் சேவையகங்களிலிருந்து பல பெட்ராக் பதிப்புகளைப் பதிவிறக்கி அவற்றுக்கிடையே மாறவும். விண்டோஸில் ஒரு நேரத்தில் ஒரு பதிப்பை மட்டுமே பதிவு செய்ய முடியும் என்பதால், ஒரு பதிப்பை விளையாடுவது அதை மீண்டும் பதிவு செய்கிறது.
+  versionsError: பதிப்புப் பட்டியலை ஏற்ற முடியவில்லை. உங்கள் பிணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
   channel: சேனல்
   channelRelease: வெளியீடு
   channelBeta: பீட்டா
@@ -209,8 +163,7 @@ bedrock:
   play: விளையாடு
   download: பதிவிறக்கம்
   installedTag: நிறுவப்பட்டது
-  developerModeRequired: பதிவிறக்கம் செய்யப்பட்ட பதிப்பைப் பதிவு செய்ய விண்டோஸ்
-    டெவலப்பர் பயன்முறை தேவை. அதைச் செயல்படுத்துவது நிர்வாகி அனுமதியைக் கேட்கும்.
+  developerModeRequired: பதிவிறக்கம் செய்யப்பட்ட பதிப்பைப் பதிவு செய்ய விண்டோஸ் டெவலப்பர் பயன்முறை தேவை. அதைச் செயல்படுத்துவது நிர்வாகி அனுமதியைக் கேட்கும்.
   enableDeveloperMode: டெவலப்பர் பயன்முறையைச் செயல்படுத்து
   enableDeveloperModeFailed: டெவலப்பர் பயன்முறையைச் செயல்படுத்த முடியவில்லை
   downloadFailed: பெட்ராக் {version} ஐப் பதிவிறக்க முடியவில்லை
@@ -218,8 +171,7 @@ bedrock:
   removeFailed: பெட்ராக் {version} ஐ நீக்க முடியவில்லை
 backup:
   title: காப்புப்பிரதி & மீட்டமைப்பு
-  description: உங்கள் அமைப்புகள், தொகுப்புகள், தீம்கள் மற்றும் கேம் இன்ஸ்டன்ஸ்களை
-    காப்புப்பிரதி எடுத்து மீட்டமைக்கவும்
+  description: உங்கள் அமைப்புகள், தொகுப்புகள், தீம்கள் மற்றும் கேம் இன்ஸ்டன்ஸ்களை காப்புப்பிரதி எடுத்து மீட்டமைக்கவும்
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
   includeSettingsHint: General preferences, language, developer mode, and appearance settings
@@ -240,9 +192,7 @@ backup:
   modsListOnly: Mod list only (lightweight)
   modsNone: Exclude mods
   noInstancesFound: No instances found in launcher.
-  excludeLibrariesNotice: Core library files, Minecraft assets, and temporary
-    caches are excluded automatically to keep the archive compact. They will be
-    downloaded automatically when launched.
+  excludeLibrariesNotice: Core library files, Minecraft assets, and temporary caches are excluded automatically to keep the archive compact. They will be downloaded automatically when launched.
   create: காப்புப்பிரதியை உருவாக்கு
   createTitle: Create XMCL Backup Archive
   saveDialogTitle: Save XMCL Backup Archive
@@ -285,8 +235,7 @@ backup:
   stageLabel: 'Stage: {stage}'
   searchInstancesPlaceholder: Search instances by name or version...
   selectBackupFilePrompt: Select a backup archive to restore
-  selectBackupFileDescription: Choose a .xmclbackup or .zip file containing your
-    saved XMCL data and instances.
+  selectBackupFileDescription: Choose a .xmclbackup or .zip file containing your saved XMCL data and instances.
   selectFile: Choose File
   selectBackupFileTitle: Open XMCL Backup Archive
   createdOn: Created on {date}
@@ -305,24 +254,18 @@ backup:
   conflictSkip: Skip instances that already exist on disk
   restoreError: Failed to restore backup
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check
-    the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
   createBackupTitle: Create Backup
-  createBackupDescription: Save your launcher settings, collections, custom
-    themes, and instances to a single portable archive file.
+  createBackupDescription: Save your launcher settings, collections, custom themes, and instances to a single portable archive file.
   restoreBackupTitle: Restore Backup
-  restoreBackupDescription: Restore settings, themes, collections, or game
-    instances from a previously saved backup archive.
+  restoreBackupDescription: Restore settings, themes, collections, or game instances from a previously saved backup archive.
   portableArchiveNoticeTitle: Portable Single-File Backups
-  portableArchiveNoticeDescription: Backups are saved as single .xmclbackup
-    archives. You can easily keep them safe, copy them to a USB drive, or sync
-    them with cloud services like Google Drive or OneDrive.
+  portableArchiveNoticeDescription: Backups are saved as single .xmclbackup archives. You can easily keep them safe, copy them to a USB drive, or sync them with cloud services like Google Drive or OneDrive.
   autoBackupTitle: பின்னணி தானியங்கி காப்புப்பிரதி
-  autoBackupDescription: தேர்ந்தெடுக்கப்பட்ட ஒன்று বা அதற்கு மேற்பட்ட
-    இன்ஸ்டன்ஸ்களை பின்னணியில் தானாகவே காப்புப்பிரதி எடுக்கவும்
+  autoBackupDescription: தேர்ந்தெடுக்கப்பட்ட ஒன்று বা அதற்கு மேற்பட்ட இன்ஸ்டன்ஸ்களை பின்னணியில் தானாகவே காப்புப்பிரதி எடுக்கவும்
   autoBackupStatusRunning: காப்புப்பிரதி எடுக்கிறது...
   autoBackupStatusEnabled: செயலில்
   autoBackupStatusDisabled: முடக்கப்பட்டது
@@ -445,14 +388,11 @@ curseforgeCategory:
 dataMigration:
   apply: இடமாற்றத்தைத் தொடங்கு
   placeholder: கோப்பகத்தைத் தேர்ந்தெடுக்க இங்கே கிளிக் செய்யவும்
-  setRootCause: இடமாற்றச் செயல்முறையின்போது லாஞ்சரை மூடினால், உங்கள் தரவை
-    (வரைபடங்கள், வளப் பொதிகள், மோட்கள்) இழப்பீர்கள்!
+  setRootCause: இடமாற்றச் செயல்முறையின்போது லாஞ்சரை மூடினால், உங்கள் தரவை (வரைபடங்கள், வளப் பொதிகள், மோட்கள்) இழப்பீர்கள்!
   setRootDescription: இது லாஞ்சரின் சேமிப்பக இருப்பிடத்தை மாற்றும்.
   setRootTitle: சேமிப்பக இருப்பிடத்தை மாற்று
-  unknownError: தெரியாத பிழை! தயவுசெய்து மீண்டும் முயற்சிக்கவும் அல்லது
-    டெவலப்பரைத் தொடர்பு கொள்ளவும்!
-  waitReload: தரவு இடமாற்றம் நடைபெறுகிறது... லாஞ்சரை மூட வேண்டாம்; இல்லையெனில்
-    உங்கள் தரவை இழப்பீர்கள்.
+  unknownError: தெரியாத பிழை! தயவுசெய்து மீண்டும் முயற்சிக்கவும் அல்லது டெவலப்பரைத் தொடர்பு கொள்ளவும்!
+  waitReload: தரவு இடமாற்றம் நடைபெறுகிறது... லாஞ்சரை மூட வேண்டாம்; இல்லையெனில் உங்கள் தரவை இழப்பீர்கள்.
 delete:
   name: '{name} ஐ அழி'
   'no': இல்லை
@@ -476,8 +416,7 @@ diagnosis:
     name: '{version} இன் சிதைந்த வளங்கள் குறியீட்டு கோப்பு.'
   corruptedLibraries:
     message: லாஞ்சர் உங்களுக்காக நூலகங்களை நிறுவும்
-    name: 'சிதைந்த நூலகம்: {name} | சிதைந்த நூலகம்: {name} | {count} நூலகங்கள்
-      சிதைந்துள்ளன'
+    name: 'சிதைந்த நூலகம்: {name} | சிதைந்த நூலகம்: {name} | {count} நூலகங்கள் சிதைந்துள்ளன'
   corruptedVersionJar:
     message: இந்த பதிப்பை நிறுவ கிளிக் செய்யவும்
     name: Minecraft %{version} க்கான சிதைந்த பதிப்பு ஜார் (jar).
@@ -493,14 +432,12 @@ diagnosis:
     name: Minecraft ஐத் தொடங்க ஜாவாவைக் கண்டறிய முடியவில்லை!
   missingLibraries:
     message: லாஞ்சர் உங்களுக்காக நூலகங்களை நிறுவும்
-    name: நூலகம் {name} இல்லை | நூலகம் {name} இல்லை | {count} நூலகங்கள் இல்லை |
-      {count} நூலகங்கள் இல்லை
+    name: நூலகம் {name} இல்லை | நூலகம் {name} இல்லை | {count} நூலகங்கள் இல்லை | {count} நூலகங்கள் இல்லை
   missingVersion:
     message: இந்தப் பதிப்பை நிறுவ கிளிக் செய்யவும்
     name: '{version} பதிப்பு நிறுவப்படவில்லை!'
   unresolvedFiles:
-    description: நிறுவலின் போது {count} கோப்பைத் தீர்க்க முடியவில்லை | நிறுவலின்
-      போது {count} கோப்புகளைத் தீர்க்க முடியவில்லை
+    description: நிறுவலின் போது {count} கோப்பைத் தீர்க்க முடியவில்லை | நிறுவலின் போது {count} கோப்புகளைத் தீர்க்க முடியவில்லை
     title: தீர்க்கப்படாத கோப்புகள்
   unzipFileNotFound:
     description: '{file} ஐக் கண்டறிய முடியவில்லை'
@@ -535,59 +472,40 @@ errors:
   bedrockNotInstalled: Minecraft Bedrock பதிப்பு நிறுவப்படவில்லை.
   bedrockLaunchFailed: Minecraft Bedrock Edition ஐ தொடங்குவதில் தோல்வி.
   bedrockInstallFailed: Minecraft Bedrock Edition ஐ நிறுவுவதில் தோல்வி.
-  bedrockDownloadUrlUnavailable: இந்த பெட்ராக் பதிப்பு தற்போதைய மைக்ரோசாஃப்ட்
-    கணக்கிற்கு கிடைக்கவில்லை. பீட்டா மற்றும் முன்னோட்ட பதிப்புகளுக்கு Minecraft
-    பீட்டா திட்டத்தில் பதிவுசெய்யப்பட்ட கணக்கு தேவை.
+  bedrockDownloadUrlUnavailable: இந்த பெட்ராக் பதிப்பு தற்போதைய மைக்ரோசாஃப்ட் கணக்கிற்கு கிடைக்கவில்லை. பீட்டா மற்றும் முன்னோட்ட பதிப்புகளுக்கு Minecraft பீட்டா திட்டத்தில் பதிவுசெய்யப்பட்ட கணக்கு தேவை.
   bedrockDeveloperModeRequired: இந்த பெட்ராக் பதிப்பைத் பதிவுசெய்ய விண்டோஸ் டெவலப்பர் பயன்முறை தேவை.
   bedrockRegisterFailed: இந்த Bedrock பதிப்பை Windows உடன் பதிவு செய்வதில் தோல்வி.
   bedrockVersionNotFound: இந்த பெட்ராக் பதிப்பு கணினியில் நிறுவப்படவில்லை.
-  BadForgeInstallerJarError: Forge நிறுவி ஜார் கோப்பை பகுப்பாய்வு செய்ய
-    முடியவில்லை. ஒருவேளை Forge புதிய நிறுவி கோப்பு வடிவத்தைக் கொண்டுள்ளதா? இந்த
-    சிக்கல் தொடர்ந்தால் டெவலப்பர்களைத் தொடர்பு கொள்ளவும்.
+  BadForgeInstallerJarError: Forge நிறுவி ஜார் கோப்பை பகுப்பாய்வு செய்ய முடியவில்லை. ஒருவேளை Forge புதிய நிறுவி கோப்பு வடிவத்தைக் கொண்டுள்ளதா? இந்த சிக்கல் தொடர்ந்தால் டெவலப்பர்களைத் தொடர்பு கொள்ளவும்.
   BadInstanceType: 'செல்லுபடியாகும் நிகழ்வு அல்ல: {type}'
   BodyTimeoutError: HTTP பாடி நேரமுடிவு
   ChecksumNotMatchError: செக்சம் பொருந்தவில்லை! எதிர்பார்க்கப்பட்டது {expect}. கிடைத்தது {actual}.
   ConnectTimeoutError: சேவையகத்துடனான இணைப்பு நேரமுடிவுற்றது.
-  CorruptedResourceMetadata: '{count} வளத்தில்(களில்) சிதைந்த மெட்டாடேட்டா
-    கண்டறியப்பட்டு அழிக்கப்பட்டது. கோப்புகள் இன்னும் வேலை செய்கின்றன, ஆனால்
-    அவற்றின் Modrinth/CurseForge பண்புக்கூறு இழக்கப்பட்டது மற்றும் தானாகவே
-    மீண்டும் கண்டறியப்படும்.'
+  CorruptedResourceMetadata: '{count} வளத்தில்(களில்) சிதைந்த மெட்டாடேட்டா கண்டறியப்பட்டு அழிக்கப்பட்டது. கோப்புகள் இன்னும் வேலை செய்கின்றன, ஆனால் அவற்றின் Modrinth/CurseForge பண்புக்கூறு இழக்கப்பட்டது மற்றும் தானாகவே மீண்டும் கண்டறியப்படும்.'
   DNSNotFoundError: DNS தேடல் பிழை
-  DatabaseNotOpened: தரவுத்தளம் திறக்கப்படவில்லை! லாஞ்சர் சரியாக வேலை செய்யாது!
-    லாஞ்சரால் அணுகக்கூடிய தரவு கோப்பகத்தைத் தேர்ந்தெடுக்கவும். அமைப்புகள்
-    பக்கத்தில் தரவு மூலத்தை மீட்டமைக்க முயற்சி செய்யலாம்.
-  DiskIsFull: உங்கள் வட்டு நிறைந்துவிட்டது! வட்டில் எதையும் எழுத முடியாது! அனைத்து
-    அம்சங்களும் இயங்காமல் போகலாம்!
+  DatabaseNotOpened: தரவுத்தளம் திறக்கப்படவில்லை! லாஞ்சர் சரியாக வேலை செய்யாது! லாஞ்சரால் அணுகக்கூடிய தரவு கோப்பகத்தைத் தேர்ந்தெடுக்கவும். அமைப்புகள் பக்கத்தில் தரவு மூலத்தை மீட்டமைக்க முயற்சி செய்யலாம்.
+  DiskIsFull: உங்கள் வட்டு நிறைந்துவிட்டது! வட்டில் எதையும் எழுத முடியாது! அனைத்து அம்சங்களும் இயங்காமல் போகலாம்!
   DownloadAggregateError: கோப்பைப் பதிவிறக்க முடியவில்லை.
-  DownloadFileSystemError: பதிவிறக்கக் கோப்புப் பாதையை அணுகும்போது பிழை ஏற்பட்டது.
-    லாஞ்சருக்கு அதில் எழுத அனுமதி உள்ளதா என்பதை உறுதிப்படுத்திக் கொள்ளவும்.
+  DownloadFileSystemError: பதிவிறக்கக் கோப்புப் பாதையை அணுகும்போது பிழை ஏற்பட்டது. லாஞ்சருக்கு அதில் எழுத அனுமதி உள்ளதா என்பதை உறுதிப்படுத்திக் கொள்ளவும்.
   HeadersTimeoutError: HTTP ஹெடர் நேரமுடிவு
   InstallBackendUnresponsive:
-    body: லாஞ்சரின் பின்னணி செயல்முறை பதிலளிப்பதை நிறுத்தியது, எனவே நிறுவலை முடிக்க
-      முடியவில்லை. லாஞ்சரை முழுமையாக மூடிவிட்டு மீண்டும் தொடங்கி முயற்சிக்கவும்.
+    body: லாஞ்சரின் பின்னணி செயல்முறை பதிலளிப்பதை நிறுத்தியது, எனவே நிறுவலை முடிக்க முடியவில்லை. லாஞ்சரை முழுமையாக மூடிவிட்டு மீண்டும் தொடங்கி முயற்சிக்கவும்.
     title: லாஞ்சர் பதிலளிக்கவில்லை
   InstallInstructionFailed:
     body: '{name}: {message}'
     title: Minecraft கோப்புகளை நிறுவ முடியவில்லை
   InstallNetworkError:
-    body: பிணையப் பிரச்சனையால் நிறுவல் தடைபட்டது. உங்கள் இணைய இணைப்பு அல்லது
-      ப்ராக்ஸியைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
+    body: பிணையப் பிரச்சனையால் நிறுவல் தடைபட்டது. உங்கள் இணைய இணைப்பு அல்லது ப்ராக்ஸியைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
     title: Minecraft கோப்புகளைப் பதிவிறக்க முடியவில்லை
   InstallPermissionDenied:
-    body: வைரஸ் தடுப்பு கருவி அல்லது வரையறுக்கப்பட்ட கோப்புறை அனுமதிகள் நிறுவலைத்
-      தடுத்தன. லாஞ்சரை உங்கள் வைரஸ் தடுப்பு விலக்கு பட்டியலில் சேர்க்கவும்
-      அல்லது லாஞ்சர் அமைப்புகளில் வேறு தரவு மூலத்தைத் தேர்ந்தெடுக்கவும்.
+    body: வைரஸ் தடுப்பு கருவி அல்லது வரையறுக்கப்பட்ட கோப்புறை அனுமதிகள் நிறுவலைத் தடுத்தன. லாஞ்சரை உங்கள் வைரஸ் தடுப்பு விலக்கு பட்டியலில் சேர்க்கவும் அல்லது லாஞ்சர் அமைப்புகளில் வேறு தரவு மூலத்தைத் தேர்ந்தெடுக்கவும்.
     title: லாஞ்சர் கோப்புறையில் எழுத முடியவில்லை
   NotFoundError: 404 கண்டறியப்படவில்லை
   SocketError: சர்வர் சாக்கெட் பிழை
 eula:
-  body: தேர்வுப் பெட்டி பொத்தானைக் குறிப்பதன் மூலம், Minecraft இன் {eula} உடன்
-    உங்கள் உடன்பாட்டைத் தெரிவிக்கிறீர்கள்.
+  body: தேர்வுப் பெட்டி பொத்தானைக் குறிப்பதன் மூலம், Minecraft இன் {eula} உடன் உங்கள் உடன்பாட்டைத் தெரிவிக்கிறீர்கள்.
 exception:
-  http: '{url} க்கான HTTP கோரிக்கை தோல்வியடைந்தது. நிலைக் குறியீடு {statusCode}.
-    {code}. தயவுசெய்து மீண்டும் முயற்சிக்கவும் அல்லது உங்கள் பிணையத்தைச்
-    சரிபார்க்கவும். இந்த பிழை தொடர்ந்தால், டெவலப்பர் குழுவிற்கு ஒரு அறிக்கையை
-    அனுப்பவும்.'
+  http: '{url} க்கான HTTP கோரிக்கை தோல்வியடைந்தது. நிலைக் குறியீடு {statusCode}. {code}. தயவுசெய்து மீண்டும் முயற்சிக்கவும் அல்லது உங்கள் பிணையத்தைச் சரிபார்க்கவும். இந்த பிழை தொடர்ந்தால், டெவலப்பர் குழுவிற்கு ஒரு அறிக்கையை அனுப்பவும்.'
 exportModpack:
   name: மோட்பேக்கை ஏற்றுமதி செய்
 extensions:
@@ -645,16 +563,12 @@ feedback:
   github: கிட்ஹப் பிரச்சனை (Github Issue)
   githubDescription: உங்கள் கருத்தை தெரிவிக்க Github Issue திறக்கவும்
   githubOpenIssue: கிட்ஹப் (Github)
-  hint: அறிக்கையை உருவாக்கி டெவலப்பர் குழுவைத் தொடர்பு கொள்ள பொத்தானைக் கிளிக்
-    செய்யவும். இந்த அறிக்கையில் இயக்க முறைமை வகை, பதிப்பு, பயனர் பெயர் (உங்கள்
-    கணினியில்) உள்ளிட்ட உங்கள் சாதன விவரங்கள் இருக்கும்.
+  hint: அறிக்கையை உருவாக்கி டெவலப்பர் குழுவைத் தொடர்பு கொள்ள பொத்தானைக் கிளிக் செய்யவும். இந்த அறிக்கையில் இயக்க முறைமை வகை, பதிப்பு, பயனர் பெயர் (உங்கள் கணினியில்) உள்ளிட்ட உங்கள் சாதன விவரங்கள் இருக்கும்.
   kook: கூக் (Kook)
-  kookDescription: Kook என்பது சீன பிரதான நிலப்பரப்பு பயனர்களுக்கு Discord க்கான
-    மாற்று பயன்பாடாகும்
+  kookDescription: Kook என்பது சீன பிரதான நிலப்பரப்பு பயனர்களுக்கு Discord க்கான மாற்று பயன்பாடாகும்
   name: கருத்து
   qq: QQ குழு
-  qqDescription: 'கருத்து QQ குழுவில் நுழைந்து ஆசிரியர்களுடன் நேரடியாகப் பேசவும்.
-    குழு எண்: {number}'
+  qqDescription: 'கருத்து QQ குழுவில் நுழைந்து ஆசிரியர்களுடன் நேரடியாகப் பேசவும். குழு எண்: {number}'
   qqEnterGroup: இணை
   reddit: Reddit
   redditDescription: r/XMCL துணை-ரெடிட் சமூகத்தில் இணையுங்கள்
@@ -684,18 +598,12 @@ importModpack:
   invalidUrl: சரியான URL-ஐ உள்ளிடவும் (http:// அல்லது https://)
   selectVersion: மோட்பேக் பதிப்பைத் தேர்ந்தெடுக்கவும்
   selectVersionDescription: 'நிறுவ வேண்டிய {name} பதிப்பைத் தேர்ந்தெடுக்கவும்:'
-  pmcProtected: Planet Minecraft தளம் Cloudflare மூலம் பாதுகாக்கப்படுகிறது.
-    பக்கத்திலிருந்து நேரடிப் பதிவிறக்க இணைப்பை அல்லது மாற்று இணைப்பை
-    நகலெடுக்கவும்.
+  pmcProtected: Planet Minecraft தளம் Cloudflare மூலம் பாதுகாக்கப்படுகிறது. பக்கத்திலிருந்து நேரடிப் பதிவிறக்க இணைப்பை அல்லது மாற்று இணைப்பை நகலெடுக்கவும்.
   netdiskTitle: மேகக்கணி இயக்ககத்திலிருந்து பதிவிறக்கம்
-  netdiskDescription: இந்த மோட்பேக் பதிப்பு வெளிப்புற மேகக்கணி இயக்ககத்தில்
-    உள்ளது. உலாவியில் பதிவிறக்கப் பக்கத்தைத் திறக்கக் கீழே சொடுக்கவும். பின்னர்
-    பதிவிறக்கிய .zip அல்லது .mrpack கோப்பை XMCL-க்குள் இழுத்து விடவும்.
+  netdiskDescription: இந்த மோட்பேக் பதிப்பு வெளிப்புற மேகக்கணி இயக்ககத்தில் உள்ளது. உலாவியில் பதிவிறக்கப் பக்கத்தைத் திறக்கக் கீழே சொடுக்கவும். பின்னர் பதிவிறக்கிய .zip அல்லது .mrpack கோப்பை XMCL-க்குள் இழுத்து விடவும்.
   openNetdisk: மேகக்கணி இயக்ககத்தைத் திறக்கவும்
-  netdiskOpened: மேகக்கணி இயக்கக இணைப்பு உலாவியில் திறக்கப்பட்டு இடைநிலைப்
-    பலகையில் நகலெடுக்கப்பட்டது.
-  noReleasesFound: இந்தக் களஞ்சியத்தில் .mrpack அல்லது .zip மோட்பேக் வெளியீடுகள்
-    எதுவும் கிடைக்கவில்லை.
+  netdiskOpened: மேகக்கணி இயக்கக இணைப்பு உலாவியில் திறக்கப்பட்டு இடைநிலைப் பலகையில் நகலெடுக்கப்பட்டது.
+  noReleasesFound: இந்தக் களஞ்சியத்தில் .mrpack அல்லது .zip மோட்பேக் வெளியீடுகள் எதுவும் கிடைக்கவில்லை.
   name: மோட்பேக்கை இறக்குமதி செய்
 installAssets:
   asset: '{count} வளங்களை நிறுவு'
@@ -745,10 +653,8 @@ instance:
   deleteFailed: நிகழ்வை அழிக்க முடியவில்லை
   deleteFailedPermission: மற்றொரு நிரல் கோப்பை ஆக்கிரமித்துள்ளது
   deleteFile: நிகழ்வுக் கோப்புகளை அழி
-  deleteHint: நிகழ்வுத் தரவு வட்டில் இருந்து நிரந்தரமாக நீக்கப்படும். நீங்கள்
-    உறுதியாக இருக்கிறீர்களா?
-  deleteHintBedrock: Minecraft Bedrock பதிப்பும் அதன் அனைத்து தரவுகளும் உங்கள்
-    கணினியிலிருந்து முழுமையாக நீக்கப்படும். நிச்சயமாக தொடர விரும்புகிறீர்களா?
+  deleteHint: நிகழ்வுத் தரவு வட்டில் இருந்து நிரந்தரமாக நீக்கப்படும். நீங்கள் உறுதியாக இருக்கிறீர்களா?
+  deleteHintBedrock: Minecraft Bedrock பதிப்பும் அதன் அனைத்து தரவுகளும் உங்கள் கணினியிலிருந்து முழுமையாக நீக்கப்படும். நிச்சயமாக தொடர விரும்புகிறீர்களா?
   duplicate: விளையாட்டை நகலெடு
   duplicatedName: நகல் பெயர்
   envVarKey: விசை
@@ -756,10 +662,8 @@ instance:
   envVarValue: மதிப்பு
   envVarValuePlaceholder: மதிப்பு
   fileApi: கோப்பு சேவையக ஒத்திசைவு API url
-  fileApiHint: தொலைநிலை உள்ளமைவு சேவையகத்திலிருந்து நிகழ்வுக் கோப்புகளை
-    ஒத்திசைப்பதற்கான url.
-  fileApiPlaceholder: வள ஒத்திசைவை வைத்திருக்க விரும்பினால், தொலைநிலை ஒத்திசைவு
-    url ஐ இங்கே உள்ளிடவும்
+  fileApiHint: தொலைநிலை உள்ளமைவு சேவையகத்திலிருந்து நிகழ்வுக் கோப்புகளை ஒத்திசைப்பதற்கான url.
+  fileApiPlaceholder: வள ஒத்திசைவை வைத்திருக்க விரும்பினால், தொலைநிலை ஒத்திசைவு url ஐ இங்கே உள்ளிடவும்
   fullscreen: முழுத்திரை
   height: உயரம்
   hideCard: இந்த அட்டையை மறை
@@ -771,8 +675,7 @@ instance:
   lastPlayed: கடைசியாக விளையாடியது
   launchArguments: தொடக்க வாதங்களின் முன்னோட்டம்
   launchServer: லோக்கல்ஹோஸ்ட் (localhost) சேவையகத்தைத் தொடங்கவும்
-  linkFileDesc: இது தற்போதைய உள்ளூர் {file} கோப்பை உலகளாவிய {file} கோப்பைக் கொண்டு
-    மாற்றும். அதை இணைக்க நீங்கள் உறுதியாக இருக்கிறீர்களா?
+  linkFileDesc: இது தற்போதைய உள்ளூர் {file} கோப்பை உலகளாவிய {file} கோப்பைக் கொண்டு மாற்றும். அதை இணைக்க நீங்கள் உறுதியாக இருக்கிறீர்களா?
   linkFileTitle: '{file} ஐ இணைக்க நீங்கள் உறுதியாக இருக்கிறீர்களா?'
   mcOptions: Minecraft விருப்பங்கள்
   mcOptionsHint: கூடுதல் Minecraft தொடக்க வாதங்கள்
@@ -817,22 +720,16 @@ instanceAge:
   today: இன்று
 instanceAutoGroup:
   title: 'கோப்புறைகளில் தானியங்கி வரிசைப்படுத்து'
-  subtitle: 'பக்கவாட்டு பட்டை மற்றும் «என் உருப்படிகள்» என்பதில் உங்கள் நிகழ்வுகளை
-    எவ்வாறு ஒழுங்கமைக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்'
-  autoRouteTitle: 'உருவாக்கும் போது / பதிவிறக்கும் போது புதிய நிகழ்வுகளைத் தானாக
-    வரிசைப்படுத்து'
-  autoRouteDescription: 'புதிதாக இறக்குமதி செய்யப்பட்ட அல்லது பதிவிறக்கப்பட்ட
-    மோட்பேக்குகள் தானாகவே பொருந்தும் கோப்புறையில் சேரும்.'
+  subtitle: 'பக்கவாட்டு பட்டை மற்றும் «என் உருப்படிகள்» என்பதில் உங்கள் நிகழ்வுகளை எவ்வாறு ஒழுங்கமைக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்'
+  autoRouteTitle: 'உருவாக்கும் போது / பதிவிறக்கும் போது புதிய நிகழ்வுகளைத் தானாக வரிசைப்படுத்து'
+  autoRouteDescription: 'புதிதாக இறக்குமதி செய்யப்பட்ட அல்லது பதிவிறக்கப்பட்ட மோட்பேக்குகள் தானாகவே பொருந்தும் கோப்புறையில் சேரும்.'
   strategySection: 'குழுவாக்கும் உத்தி'
   byModloader: 'மோட்லோடர் அடிப்படையில்'
-  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla மற்றும் Bedrock
-    ஆகியவற்றின் மூலம் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  byModloaderDescription: 'Forge, Fabric, NeoForge, Quilt, Vanilla மற்றும் Bedrock ஆகியவற்றின் மூலம் நிகழ்வுகளை குழுவாக்குங்கள்.'
   byVersion: 'Minecraft பதிப்பு அடிப்படையில்'
-  byVersionDescription: 'வெளியீட்டு தலைமுறை வாரியாக புதியது முதலில் என்ற வரிசையில்
-    நிகழ்வுகளை குழுவாக்குங்கள்.'
+  byVersionDescription: 'வெளியீட்டு தலைமுறை வாரியாக புதியது முதலில் என்ற வரிசையில் நிகழ்வுகளை குழுவாக்குங்கள்.'
   bySource: 'தளம் மற்றும் மூலம் அடிப்படையில்'
-  bySourceDescription: 'Modrinth, CurseForge, FTB, சேவையகங்கள் அல்லது தனிப்பயன்
-    அடிப்படையில் நிகழ்வுகளை குழுவாக்குங்கள்.'
+  bySourceDescription: 'Modrinth, CurseForge, FTB, சேவையகங்கள் அல்லது தனிப்பயன் அடிப்படையில் நிகழ்வுகளை குழுவாக்குங்கள்.'
   active: 'செயலில்'
   ungroupAll: 'அனைத்தையும் குழு நீக்கு'
   sortAllNow: 'இப்போது அனைத்தையும் வரிசைப்படுத்து'
@@ -850,29 +747,22 @@ instanceInstallSkip:
   ignore: புறக்கணி
   skip: தவிர்
   title: சிதைந்திருக்கக்கூடிய கோப்பு ஆதாரம்
-  warning: செக்சம் (checksum) பொருந்தாமல் சில கோப்புகள் பல முறை பதிவிறக்கம்
-    செய்யப்பட்டுள்ளன. அசல் செக்சம் தவறாக இருப்பது இதற்குக் காரணமாக இருக்கலாம்.
-    தயவுசெய்து சரிபார்க்கவும். தற்போதைய கோப்புகள் செல்லுபடியாகும் என்பதை நீங்கள்
-    உறுதிப்படுத்தினால், சரிபார்ப்பு சோதனையைத் தவிர்க்கலாம்.
+  warning: செக்சம் (checksum) பொருந்தாமல் சில கோப்புகள் பல முறை பதிவிறக்கம் செய்யப்பட்டுள்ளன. அசல் செக்சம் தவறாக இருப்பது இதற்குக் காரணமாக இருக்கலாம். தயவுசெய்து சரிபார்க்கவும். தற்போதைய கோப்புகள் செல்லுபடியாகும் என்பதை நீங்கள் உறுதிப்படுத்தினால், சரிபார்ப்பு சோதனையைத் தவிர்க்கலாம்.
 instanceLauncher:
   search: நிகழ்வுகளைத் தேடு...
   showAll: அனைத்து நிகழ்வுகளையும் காட்டு
   title: அனைத்து நிகழ்வுகளும்
 instanceSetting:
   disableAuthlibInjector: authlib இன்ஜெக்டரை முடக்கு
-  disableAuthlibInjectorDescription: நீங்கள் மூன்றாம் தரப்பு ஸ்கின் முறையைப்
-    பயன்படுத்துகிறீர்கள் என்றால், விளையாட்டில் ஸ்கின்னை காட்ட authlib இன்ஜெக்டர்
-    உதவும்.
+  disableAuthlibInjectorDescription: நீங்கள் மூன்றாம் தரப்பு ஸ்கின் முறையைப் பயன்படுத்துகிறீர்கள் என்றால், விளையாட்டில் ஸ்கின்னை காட்ட authlib இன்ஜெக்டர் உதவும்.
   disableElyByAuthlib: ely.by-இன் authlib மாற்றீட்டை முடக்கு
-  disableElyByAuthlibDescription: எந்தவொரு சர்வரிலும் உலகளாவிய ரீதியில் ஸ்கின்னை
-    காட்ட Ely.by ஒரு தனித்துவமான authlib மாற்றீட்டைக் கொண்டுள்ளது.
+  disableElyByAuthlibDescription: எந்தவொரு சர்வரிலும் உலகளாவிய ரீதியில் ஸ்கின்னை காட்ட Ely.by ஒரு தனித்துவமான authlib மாற்றீட்டைக் கொண்டுள்ளது.
   fastLaunch: டர்போ துவக்கம்
   fastLaunchHint: பயனர் நிலை மற்றும் ஏற்கனவே உள்ள சரிசெய்யப்படாத சிக்கல்களைப் புறக்கணிக்கவும்
   hideLauncher: துவங்கிய பின் துவக்கியை மறை
   icon: ஒரு படத்தை தேர்வு செய்யவும்
   showLog: Minecraft பதிவைக் காட்டு
-  showLogHint: இது விளையாட்டு தொடங்கிய பிறகு Minecraft பதிவை ஸ்ட்ரீம் செய்ய ஒரு
-    சாளரத்தை பாப்அப் செய்யும்
+  showLogHint: இது விளையாட்டு தொடங்கிய பிறகு Minecraft பதிவை ஸ்ட்ரீம் செய்ய ஒரு சாளரத்தை பாப்அப் செய்யும்
   syncGameLanguage: விளையாட்டு மொழியை ஒத்திசைக்கவும்
   syncGameLanguageDescription: துவக்கும்போது Minecraft மொழியை துவக்கி மொழியுடன் தானாக ஒத்திசைக்கவும்
 instanceTemplate:
@@ -882,33 +772,24 @@ instanceUpdate:
   preserveClientData: "தனிப்பட்ட கிளையண்ட் அமைப்புகள் & வரைபடத் தரவைப் பாதுகாக்கவும் ({count})"
   basic: அமைப்புகள் புதுப்பிப்பு
   files: கோப்பு புதுப்பிப்புகள்
-  loaderChanged: இந்த நிகழ்வின் மாட்லோடர் மாற்றப்பட்டுள்ளது. பழைய மாட்லோடர்
-    {modloader}, மற்றும் புதிய மாட்லோடர் {newModloader}.
+  loaderChanged: இந்த நிகழ்வின் மாட்லோடர் மாற்றப்பட்டுள்ளது. பழைய மாட்லோடர் {modloader}, மற்றும் புதிய மாட்லோடர் {newModloader}.
   noFiles: கோப்பு மாற்றங்கள் இல்லை
-  summary: '{add} கோப்புகளைச் சேர்க்கவும். {remove} கோப்புகளை நீக்கவும். {keep}
-    கோப்புகளை வைத்திருக்கவும்.'
+  summary: '{add} கோப்புகளைச் சேர்க்கவும். {remove} கோப்புகளை நீக்கவும். {keep} கோப்புகளை வைத்திருக்கவும்.'
   title: நிகழ்வை புதுப்பி
   update: புதுப்பிப்பைத் தொடங்கு
 instances:
   add: விளையாட்டை உருவாக்கு
-  addCurseForgeDescription: curseforge தரவு கோப்புறையிலிருந்து இறக்குமதி
-    செய்யவும். நீங்கள் curseforge இன் முதன்மை தரவு கோப்புறையைத் தேர்ந்தெடுக்க
-    வேண்டும்
+  addCurseForgeDescription: curseforge தரவு கோப்புறையிலிருந்து இறக்குமதி செய்யவும். நீங்கள் curseforge இன் முதன்மை தரவு கோப்புறையைத் தேர்ந்தெடுக்க வேண்டும்
   addDescription: புதிதாக ஒரு புதிய நிகழ்வை உருவாக்கவும்
-  addMMCDescription: ஏற்கனவே உள்ள MultiMC நிகழ்வை இறக்குமதி செய்யவும். MultiMC
-    இலிருந்து தரவு கோப்புறையை நீங்கள் தேர்ந்தெடுக்க வேண்டும்.
-  addModrinthDescription: ஏற்கனவே உள்ள Modrinth நிகழ்வை இறக்குமதி செய்யவும்.
-    Modrinth முதன்மை தரவு கோப்புறையை நீங்கள் தேர்ந்தெடுக்க வேண்டும்.
+  addMMCDescription: ஏற்கனவே உள்ள MultiMC நிகழ்வை இறக்குமதி செய்யவும். MultiMC இலிருந்து தரவு கோப்புறையை நீங்கள் தேர்ந்தெடுக்க வேண்டும்.
+  addModrinthDescription: ஏற்கனவே உள்ள Modrinth நிகழ்வை இறக்குமதி செய்யவும். Modrinth முதன்மை தரவு கோப்புறையை நீங்கள் தேர்ந்தெடுக்க வேண்டும்.
   addPrismDescription: ஏற்கனவே உள்ள PrismLauncher நிகழ்வை இறக்குமதி செய்யவும்.
   addVanilla: வெண்ணிலா போன்ற Minecraft இலிருந்து உருவாக்கு
-  addVanillaDescription: பொதுவான .minecraft கோப்புறையிலிருந்து இறக்குமதி
-    செய்யவும். இது அசல் விளையாட்டு சுயவிவரத்தை XMCL க்கு நகலெடுக்கும்.
+  addVanillaDescription: பொதுவான .minecraft கோப்புறையிலிருந்து இறக்குமதி செய்யவும். இது அசல் விளையாட்டு சுயவிவரத்தை XMCL க்கு நகலெடுக்கும்.
   edition: பதிப்பு
   editionJava: ஜாவா பதிப்பு (Java Edition)
   editionBedrock: பெட்ராக் பதிப்பு (Bedrock Edition)
-  editionBedrockHint: பெட்ராக் பதிப்பு மைக்ரோசாஃப்ட் ஸ்டோர் ஆப் மூலம்
-    தொடங்கப்படுகிறது. உங்களிடம் பெட்ராக் உரிமம் இருக்க வேண்டும். மாட்கள்,
-    ரிசோர்ஸ் பேக்குகள் மற்றும் பிற ஜாவா-மட்டும் கொண்ட அம்சங்கள் கிடைக்காது.
+  editionBedrockHint: பெட்ராக் பதிப்பு மைக்ரோசாஃப்ட் ஸ்டோர் ஆப் மூலம் தொடங்கப்படுகிறது. உங்களிடம் பெட்ராக் உரிமம் இருக்க வேண்டும். மாட்கள், ரிசோர்ஸ் பேக்குகள் மற்றும் பிற ஜாவா-மட்டும் கொண்ட அம்சங்கள் கிடைக்காது.
   editionBedrockWindowsOnly: பெட்ராக் பதிப்பு விண்டோஸ் உருவாக்கத்தில் மட்டுமே ஆதரிக்கப்படுகிறது.
   fix: பழுதுபார்க்கவும்
   folder: கோப்புறை
@@ -917,11 +798,7 @@ instances:
   loadingFiles: மாட்பேக் கோப்புகளை ஏற்றுகிறது
   instanceCount: '{count} நிகழ்வுகள்'
   linkSharedFolders: நிகழ்வுகளுக்கு இடையே கோப்புறைகளைப் பகிரவும்
-  linkSharedFoldersHint: இந்த நிகழ்வு அதன் உள்ளடக்கங்களை மற்ற அனைத்து இணைக்கப்பட்ட
-    நிகழ்வுகளுடனும் பகிர்ந்து கொள்ளும் வகையில், லாஞ்சரின் பகிரப்பட்ட
-    கோப்புறைகளுக்கான இணைப்புகளாக இந்தக் கோப்புறைகளை உருவாக்கவும். இது நகல் அல்ல
-    — ஒரு நிகழ்வில் செய்யப்படும் மாற்றங்கள் மற்ற அனைத்திலும் தோன்றும். தேர்வு
-    செய்யப்படாத கோப்புறைகள் இந்த நிகழ்விற்கு மட்டுமே உரியதாக இருக்கும்.
+  linkSharedFoldersHint: இந்த நிகழ்வு அதன் உள்ளடக்கங்களை மற்ற அனைத்து இணைக்கப்பட்ட நிகழ்வுகளுடனும் பகிர்ந்து கொள்ளும் வகையில், லாஞ்சரின் பகிரப்பட்ட கோப்புறைகளுக்கான இணைப்புகளாக இந்தக் கோப்புறைகளை உருவாக்கவும். இது நகல் அல்ல — ஒரு நிகழ்வில் செய்யப்படும் மாற்றங்கள் மற்ற அனைத்திலும் தோன்றும். தேர்வு செய்யப்படாத கோப்புறைகள் இந்த நிகழ்விற்கு மட்டுமே உரியதாக இருக்கும்.
   linkFailed: '{folder} கோப்புறையைப் பகிரப்பட்ட கோப்புறையுடன் இணைக்க முடியவில்லை'
 items:
   count: '{count} உருப்படிகள்'
@@ -930,8 +807,7 @@ java:
   allocatedLong: கணினியின் இயல்புநிலை ஜாவாவைப் பயன்படுத்தவும்
   allocatedShort: தானாக ஒதுக்கப்பட்டது
   allocation: ஒதுக்கப்பட்டது
-  autoHint: நிறுவப்பட்ட மாட் எண்ணிக்கையுடன் குறைந்தபட்ச அளவு வளரும்; அதிகபட்ச அளவு
-    கணினியில் கிடைக்கும் நினைவகத்தைப் பயன்படுத்துகிறது.
+  autoHint: நிறுவப்பட்ட மாட் எண்ணிக்கையுடன் குறைந்தபட்ச அளவு வளரும்; அதிகபட்ச அளவு கணினியில் கிடைக்கும் நினைவகத்தைப் பயன்படுத்துகிறது.
   change: மாற்று
   importedJava: வெளிப்புற ஜாவா
   importedJavaHint: கோப்பிலிருந்து கைமுறையாக இறக்குமதி செய்யப்பட்டது
@@ -981,70 +857,46 @@ launchBlocked:
     description: சில பிழைகள் காரணமாக துவக்கம் தோல்வியடைந்தது.
     title: துவக்கம் தோல்வியடைந்தது
   launchInvalidJavaPath:
-    description: தேர்ந்தெடுக்கப்பட்ட ஜாவா இல்லை அல்லது தவறானது. தயவுசெய்து புதிய
-      ஒன்றைத் தேர்ந்தெடுக்கவும். <span class="highlight"> {javaPath} </span>
+    description: தேர்ந்தெடுக்கப்பட்ட ஜாவா இல்லை அல்லது தவறானது. தயவுசெய்து புதிய ஒன்றைத் தேர்ந்தெடுக்கவும். <span class="highlight"> {javaPath} </span>
     title: தவறான ஜாவா பாதை
   launchJavaNoPermission:
-    description: துவக்கிக்கு ஜாவாவை இயக்க அனுமதி இல்லை <span class="highlight">
-      {javaPath} </span>. ஜாவா கோப்பின் அனுமதியை மாற்றவும் அல்லது துவக்கியின்
-      அனுமதியை உயர்த்தவும்.
+    description: துவக்கிக்கு ஜாவாவை இயக்க அனுமதி இல்லை <span class="highlight"> {javaPath} </span>. ஜாவா கோப்பின் அனுமதியை மாற்றவும் அல்லது துவக்கியின் அனுமதியை உயர்த்தவும்.
     title: துவக்க அனுமதி இல்லை
   launchNoProperJava:
-    description: விளையாட்டைத் தொடங்க சரியான ஜாவாவைத் தேர்ந்தெடுக்க முடியாது.
-      ({javaPath} தவறானதா?)
+    description: விளையாட்டைத் தொடங்க சரியான ஜாவாவைத் தேர்ந்தெடுக்க முடியாது. ({javaPath} தவறானதா?)
     title: சரியான ஜாவா எதுவும் காணப்படவில்லை
   launchNoVersionInstalled:
-    description: துவக்குவதற்கு <span class="highlight">{version}</span> பதிப்பைத்
-      தீர்க்க முடியவில்லை.
+    description: துவக்குவதற்கு <span class="highlight">{version}</span> பதிப்பைத் தீர்க்க முடியவில்லை.
     title: பதிப்பு எதுவும் தேர்ந்தெடுக்கப்படவில்லை
   launchSpawnProcessFailed:
-    description: தயவுசெய்து உங்கள் ஜாவாவைச் சரிபார்க்கவும், அல்லது துவக்கிக்கு
-      கூடுதல் அனுமதிகளை வழங்கி மீண்டும் முயற்சிக்கவும். இது இன்னும் வேலை
-      செய்யவில்லை எனில், டெவலப்பர்களைத் தொடர்பு கொள்ளவும்.
+    description: தயவுசெய்து உங்கள் ஜாவாவைச் சரிபார்க்கவும், அல்லது துவக்கிக்கு கூடுதல் அனுமதிகளை வழங்கி மீண்டும் முயற்சிக்கவும். இது இன்னும் வேலை செய்யவில்லை எனில், டெவலப்பர்களைத் தொடர்பு கொள்ளவும்.
     title: விளையாட்டு செயல்முறையைத் தொடங்க முடியவில்லை
-  unexpectedText: இது எதிர்பாராதது. சிக்கலைத் தணிக்க நீங்கள் துவக்கியை மீண்டும்
-    தொடங்கலாம். இந்த சிக்கல் மீண்டும் ஏற்பட்டால் தயவுசெய்து ஆசிரியரைத் தொடர்பு
-    கொள்ளவும்.
+  unexpectedText: இது எதிர்பாராதது. சிக்கலைத் தணிக்க நீங்கள் துவக்கியை மீண்டும் தொடங்கலாம். இந்த சிக்கல் மீண்டும் ஏற்பட்டால் தயவுசெய்து ஆசிரியரைத் தொடர்பு கொள்ளவும்.
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL உங்கள் டெஸ்க்டாப் அமர்விலிருந்து X11 திரைத் தகவலைப் பெற
-      முடியவில்லை. தற்போதைய அமர்வின் முனையத்திலிருந்து XMCL ஐ மீண்டும்
-      தொடங்கவும் அல்லது வெளியேறி மீண்டும் உள்நுழையவும்.
-    noGraphicalSession: XMCL வரைபட டெஸ்க்டாப் அமர்வில் இயங்கவில்லை. Minecraft ஐத்
-      தொடங்குவதற்கு முன் உங்கள் டெஸ்க்டாப் அமர்விலிருந்து XMCL ஐத் தொடங்கவும்.
-    sandboxDenied: பயன்பாட்டு சாண்ட்பாக்ஸால் X11 ஐ அணுக முடியவில்லை. உங்கள் Flatpak
-      அனுமதிகளில் XMCL க்கு X11 சாக்கெட் அணுகலை வழங்கி, பின் XMCL ஐ மீண்டும்
-      தொடங்கவும்.
+    environmentMissing: XMCL உங்கள் டெஸ்க்டாப் அமர்விலிருந்து X11 திரைத் தகவலைப் பெற முடியவில்லை. தற்போதைய அமர்வின் முனையத்திலிருந்து XMCL ஐ மீண்டும் தொடங்கவும் அல்லது வெளியேறி மீண்டும் உள்நுழையவும்.
+    noGraphicalSession: XMCL வரைபட டெஸ்க்டாப் அமர்வில் இயங்கவில்லை. Minecraft ஐத் தொடங்குவதற்கு முன் உங்கள் டெஸ்க்டாப் அமர்விலிருந்து XMCL ஐத் தொடங்கவும்.
+    sandboxDenied: பயன்பாட்டு சாண்ட்பாக்ஸால் X11 ஐ அணுக முடியவில்லை. உங்கள் Flatpak அனுமதிகளில் XMCL க்கு X11 சாக்கெட் அணுகலை வழங்கி, பின் XMCL ஐ மீண்டும் தொடங்கவும்.
     title: X11 திரை கிடைக்கவில்லை
-    xwaylandMissing: இந்த Wayland அமர்வில் Minecraft க்கு XWayland தேவை. உங்கள்
-      Linux விநியோகம் வழங்கும் XWayland தொகுப்பை நிறுவி, பின் வெளியேறி மீண்டும்
-      உள்நுழையவும்.
-    xwaylandNotRunning: XWayland நிறுவப்பட்டுள்ளது ஆனால் X11 திரை எதுவும்
-      இயங்கவில்லை. உங்கள் கம்போஸிட்டர் உள்ளமைவில் XWayland ஐ இயக்கி, பின்
-      வெளியேறி மீண்டும் உள்நுழையவும்.
+    xwaylandMissing: இந்த Wayland அமர்வில் Minecraft க்கு XWayland தேவை. உங்கள் Linux விநியோகம் வழங்கும் XWayland தொகுப்பை நிறுவி, பின் வெளியேறி மீண்டும் உள்நுழையவும்.
+    xwaylandNotRunning: XWayland நிறுவப்பட்டுள்ளது ஆனால் X11 திரை எதுவும் இயங்கவில்லை. உங்கள் கம்போஸிட்டர் உள்ளமைவில் XWayland ஐ இயக்கி, பின் வெளியேறி மீண்டும் உள்நுழையவும்.
 launchFailed:
   crash: விளையாட்டு செயலிழந்தது!!
-  description: செயலிழப்பு அறிக்கை (crash report) எதுவும் இல்லை. இது பிழைப் பதிவு
-    மற்றும் சமீபத்திய பதிவு.
+  description: செயலிழப்பு அறிக்கை (crash report) எதுவும் இல்லை. இது பிழைப் பதிவு மற்றும் சமீபத்திய பதிவு.
   elyByAuthlib:
-    description: Minecraft பதிப்பு {version}-க்கு Ely.by authlib மாற்றீடு
-      பயன்படுத்தப்பட்டது, ஆனால் இந்த பதிப்பு முழுமையாக இணக்கமாக இருக்காது.
-    suggestion: இந்த சிக்கலைத் தவிர்க்க நிகழ்வு அமைப்புகளில் Ely.by இன் authlib
-      மாற்றீட்டை நீங்கள் முடக்கலாம்.
+    description: Minecraft பதிப்பு {version}-க்கு Ely.by authlib மாற்றீடு பயன்படுத்தப்பட்டது, ஆனால் இந்த பதிப்பு முழுமையாக இணக்கமாக இருக்காது.
+    suggestion: இந்த சிக்கலைத் தவிர்க்க நிகழ்வு அமைப்புகளில் Ely.by இன் authlib மாற்றீட்டை நீங்கள் முடக்கலாம்.
     title: Ely.by Authlib இணக்கத்தன்மை சிக்கல்
   failedToLaunch: துவக்கம் தொடங்கத் தவறியது
   latestLog: சமீபத்திய பதிவு
   title: விளையாட்டு அசாதாரண குறியீட்டுடன் வெளியேறியது
 launchPreExecuteCommandFailed:
-  description: 'முன்-செயலாக்க கட்டளை பிழையுடன் தோல்வியடைந்தது: {error}. கட்டளையைச்
-    சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'
+  description: 'முன்-செயலாக்க கட்டளை பிழையுடன் தோல்வியடைந்தது: {error}. கட்டளையைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'
   title: முன்-செயலாக்க கட்டளை தோல்வியடைந்தது
 launchStatus:
   assigningMemory: நினைவகத்தை ஒதுக்குகிறது
   checkingJavaUpdate: ஜாவா புதுப்பிப்புகளைச் சரிபார்க்கிறது
   confirmingJavaUpdate: ஜாவா புதுப்பிப்புக்கான உறுதிப்படுத்தலுக்காகக் காத்திருக்கிறது
-  elyByWarning: Ely.by authlib மாற்றீடு இயக்கப்பட்டுள்ளது. சில Minecraft
-    பதிப்புகள் இணக்கமாக இருக்காது மற்றும் செயலிழக்கக்கூடும். சிக்கல்கள்
-    ஏற்பட்டால் நிகழ்வு அமைப்புகளில் அதை முடக்கலாம்.
+  elyByWarning: Ely.by authlib மாற்றீடு இயக்கப்பட்டுள்ளது. சில Minecraft பதிப்புகள் இணக்கமாக இருக்காது மற்றும் செயலிழக்கக்கூடும். சிக்கல்கள் ஏற்பட்டால் நிகழ்வு அமைப்புகளில் அதை முடக்கலாம்.
   exit: விளையாட்டிலிருந்து வெளியேறவா?
   injectingAuthLib: மூன்றாம் தரப்பு AuthLib அமைக்கப்படுகிறது
   launching: துவங்குகிறது...
@@ -1060,17 +912,13 @@ launcherUpdate:
   automaticUnavailable: தானியங்கி புதுப்பிப்பு கிடைக்கவில்லை
   automaticNotImplemented: இந்த லாஞ்சர் ஹோஸ்ட்டிற்கு தானியங்கி புதுப்பிப்பு செயல்படுத்தப்படவில்லை.
   automaticNotConfigured: இந்த லாஞ்சர் ஹோஸ்ட்டிற்கு தானியங்கி புதுப்பிப்பு கட்டமைக்கப்படவில்லை.
-  manualCheckHint: வெளியீட்டுச் சரிபார்ப்பு எதுவும் செய்யப்படவில்லை. இணக்கமான
-    தொகுப்பிற்கு GitHub Releases ஐப் பார்த்து கைமுறையாக நிறுவவும்.
-  manualCheckRequired: இந்த ஹோஸ்ட்டால் தானாகவே புதுப்பிப்புகளைச் சரிபார்க்கவோ
-    நிறுவவோ முடியாது. கைமுறையாகச் சரிபார்க்க GitHub Releases பொத்தானைப்
-    பயன்படுத்தவும்.
+  manualCheckHint: வெளியீட்டுச் சரிபார்ப்பு எதுவும் செய்யப்படவில்லை. இணக்கமான தொகுப்பிற்கு GitHub Releases ஐப் பார்த்து கைமுறையாக நிறுவவும்.
+  manualCheckRequired: இந்த ஹோஸ்ட்டால் தானாகவே புதுப்பிப்புகளைச் சரிபார்க்கவோ நிறுவவோ முடியாது. கைமுறையாகச் சரிபார்க்க GitHub Releases பொத்தானைப் பயன்படுத்தவும்.
 localVersion:
   auto: தானாக கணக்கிடப்பட்டது
   empty: பதிப்பு எதுவும் நிறுவப்படவில்லை
   hint: குறிப்பிட்ட உள்ளூர் பதிப்பை நேரடியாகத் துவக்கு
-  reinstallDescription: இந்த பதிப்பு நிறுவலில் சில சிக்கல்கள் இருப்பதாக நீங்கள்
-    நினைத்தால், அதை மீண்டும் நிறுவ முயற்சி செய்யலாம்.
+  reinstallDescription: இந்த பதிப்பு நிறுவலில் சில சிக்கல்கள் இருப்பதாக நீங்கள் நினைத்தால், அதை மீண்டும் நிறுவ முயற்சி செய்யலாம்.
   reinstallTitle: '{version} ஐ மீண்டும் நிறுவு'
   title: உள்ளூர் பதிப்பு | உள்ளூர் பதிப்புகள்
 logLevel:
@@ -1081,8 +929,7 @@ logLevel:
 logView:
   searchPlaceholder: பதிவுகளைத் தேடு...
 login:
-  dropHint: கைமுறையாக உள்நுழைய அங்கீகாரக் குறியீட்டுடன் (authcode) கூடிய இணைப்பை
-    இங்கே இழுத்து விடவும்
+  dropHint: கைமுறையாக உள்நுழைய அங்கீகாரக் குறியீட்டுடன் (authcode) கூடிய இணைப்பை இங்கே இழுத்து விடவும்
   forgetPassword: கடவுச்சொல்லை மறந்துவிட்டீர்களா?
   login: உள்நுழை
   manualLoginUrl: உலாவி தோன்றவில்லை எனில், அங்கீகரிக்க இந்த இணைப்பைக் கிளிக் செய்யவும்!
@@ -1090,76 +937,37 @@ login:
   signupDescription: எங்களுக்குப் புதியவரா?
   userRelogin: பயனர் அணுகல் டோக்கன் காலாவதியானது. தயவுசெய்து மீண்டும் உள்நுழையவும்!
 loginError:
-  acquireMicrosoftTokenFailed: மைக்ரோசாஃப்ட் டோக்கனைப் பெற முடியவில்லை. இது பிணைய
-    (network) சிக்கலாக இருக்கலாம். மீண்டும் முயற்சிக்கவும்.
-  badNetworkOrServer: உங்கள் பிணைய இணைப்பைச் சரிபார்க்கவும்! அல்லது அங்கீகார
-    சர்வர் முடங்கியிருக்கலாம்!
+  acquireMicrosoftTokenFailed: மைக்ரோசாஃப்ட் டோக்கனைப் பெற முடியவில்லை. இது பிணைய (network) சிக்கலாக இருக்கலாம். மீண்டும் முயற்சிக்கவும்.
+  badNetworkOrServer: உங்கள் பிணைய இணைப்பைச் சரிபார்க்கவும்! அல்லது அங்கீகார சர்வர் முடங்கியிருக்கலாம்!
   checkOwnershipFailed: விளையாட்டின் உரிமையைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.
   connectionReset: இணைப்பு சர்வரால் மீட்டமைக்கப்பட்டதால் உள்நுழைய முடியவில்லை
   cyrillicNotAllowed: சிரிலிக் (Cyrillic) எழுத்துக்கள் அனுமதிக்கப்படாது
   fetchMinecraftProfileFailed: 'Minecraft சுயவிவரத்தைப் பெற முடியவில்லை: {reason}'
   illegalEmail: மின்னஞ்சல் செல்லுபடியாகும் ஒன்றாக இருக்க வேண்டும்
-  illegalOfflineUsername: பயனர் பெயர் 3-16 எழுத்துக்கள் நீளமாக இருக்க வேண்டும்
-    மற்றும் ஆங்கில எழுத்துக்கள், எண்கள் மற்றும் அண்டர்ஸ்கோர்களை மட்டுமே
-    கொண்டிருக்க வேண்டும்
+  illegalOfflineUsername: பயனர் பெயர் 3-16 எழுத்துக்கள் நீளமாக இருக்க வேண்டும் மற்றும் ஆங்கில எழுத்துக்கள், எண்கள் மற்றும் அண்டர்ஸ்கோர்களை மட்டுமே கொண்டிருக்க வேண்டும்
   invalidCredentials: தவறான நற்சான்றுகள். தவறான பயனர் பெயர் அல்லது கடவுச்சொல்.
-  loginMinecraftByXboxFailed: எக்ஸ்பாக்ஸ் (Xbox) டோக்கன் மூலம் Minecraft டோக்கனை
-    மாற்ற முடியவில்லை. எக்ஸ்பாக்ஸில் உங்களிடம் Minecraft இருப்பதை
-    உறுதிப்படுத்தவும், அல்லது மீண்டும் முயற்சிக்கவும்.
-  loginMinecraftByXboxRateLimited: மைக்ரோசாஃப்ட்டின் Minecraft அங்கீகார சேவை
-    தற்போது கோரிக்கைகளை வரம்புக்குட்படுத்துகிறது (HTTP 429). தயவுசெய்து சிறிது
-    நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும்.
-  loginMinecraftByXboxRateLimitedWithRetry: மைக்ரோசாஃப்ட்டின் Minecraft அங்கீகார
-    சேவை தற்போது கோரிக்கைகளை வரம்புக்குட்படுத்துகிறது (HTTP 429). தயவுசெய்து
-    சுமார் {seconds} வினாடிகள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.
-  loginMinecraftByXboxServerError: மைக்ரோசாஃப்ட்டின் Minecraft அங்கீகார சேவை ஒரு
-    சர்வர் பிழையை வழங்கியது (HTTP {status}). இது அவர்கள் பக்கத்தில் உள்ள
-    சிக்கல். தயவுசெய்து சில நிமிடங்களில் மீண்டும் முயற்சிக்கவும்.
-  loginMinecraftByXboxStatus: எக்ஸ்பாக்ஸ் டோக்கன் மூலம் Minecraft டோக்கனை மாற்ற
-    முடியவில்லை (HTTP {status}). எக்ஸ்பாக்ஸில் உங்களிடம் Minecraft இருப்பதை
-    உறுதிப்படுத்தவும், அல்லது மீண்டும் முயற்சிக்கவும்.
-  loginXboxAdultVerification: உங்கள் மைக்ரோசாஃப்ட் கணக்கு எக்ஸ்பாக்ஸில்
-    உள்நுழைவதற்கு முன் வயது வந்தோருக்கான சரிபார்ப்பு தேவைப்படுகிறது (சில
-    பிராந்தியங்களில் பொதுவாக தேவைப்படுகிறது). சரிபார்ப்பை முடிக்க உங்கள்
-    உலாவியில் {url} ஐத் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.
-  loginXboxAgeRestricted: வயது சிக்கல் காரணமாக எக்ஸ்பாக்ஸில் உள்நுழைய முடியவில்லை.
-    உங்கள் மைக்ரோசாஃப்ட் கணக்கிற்கு வயது அமைக்கப்பட்டுள்ளதா என்றும் வயது 18 க்கு
-    மேல் உள்ளதா என்றும் உறுதிப்படுத்தவும்.
-  loginXboxBadXsts: மைக்ரோசாஃப்ட் எதிர்பார்த்த பயனர் உரிமைகோரல்கள் இல்லாமல் ஒரு
-    XSTS பதிலை வழங்கியது. இது பொதுவாக தற்காலிகமானது -- தயவுசெய்து சில
-    நிமிடங்களில் மீண்டும் முயற்சிக்கவும்.
-  loginXboxBanned: இந்த மைக்ரோசாஃப்ட் / எக்ஸ்பாக்ஸ் கணக்கு மைக்ரோசாஃப்ட்டால்
-    இடைநீக்கம் அல்லது தடை செய்யப்பட்டுள்ளது, எனவே Minecraft இல் உள்நுழைய
-    முடியாது. தயவுசெய்து மைக்ரோசாஃப்ட் / எக்ஸ்பாக்ஸ் ஆதரவைத் தொடர்பு கொள்ளவும்.
-  loginXboxChildAccount: உங்கள் மைக்ரோசாஃப்ட் கணக்கு ஒரு குழந்தை கணக்கு ஆகும்,
-    எக்ஸ்பாக்ஸ் / Minecraft இல் உள்நுழைவதற்கு முன் இதை மைக்ரோசாஃப்ட்
-    குடும்பத்தில் சேர்க்க வேண்டும். இதைச் சரிசெய்ய உங்கள் உலாவியில் {url} ஐத்
-    திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.
-  loginXboxFailed: மைக்ரோசாஃப்ட் டோக்கன் மூலம் எக்ஸ்பாக்ஸில் உள்நுழைய முடியவில்லை.
-    உங்கள் மைக்ரோசாஃப்ட் கணக்குடன் ஒரு சுயாதீன எக்ஸ்பாக்ஸ் கணக்கு
-    இணைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும். மீண்டும் முயற்சிக்கவும்.
-  loginXboxFailedWithCode: மைக்ரோசாஃப்ட் டோக்கன் மூலம் எக்ஸ்பாக்ஸில் உள்நுழைய
-    முடியவில்லை (XErr {code}). உதவிக்கு இந்த குறியீட்டைத் தேடவும், அல்லது
-    பின்னர் மீண்டும் முயற்சிக்கவும்.
-  loginXboxNoXboxProfile: இந்த மைக்ரோசாஃப்ட் கணக்கில் இன்னும் எக்ஸ்பாக்ஸ்
-    சுயவிவரம் இல்லை. ஒன்றை உருவாக்க உங்கள் உலாவியில் {url} ஐத் திறந்து, பின்னர்
-    மீண்டும் முயற்சிக்கவும்.
-  loginXboxRegionLocked: உங்கள் கணக்கின் பிராந்தியத்தில் Xbox Live கிடைக்கவில்லை.
-    மைக்ரோசாஃப்ட் கணக்கு அமைப்புகளில் உங்கள் மைக்ரோசாஃப்ட் கணக்கின்
-    நாடு/பிராந்தியத்தை மாற்றி மீண்டும் முயற்சிக்கவும்.
-  noProfileForNewUser: விளையாட்டு சுயவிவரம் எதுவும் காணப்படவில்லை! நீங்கள் ஒரு
-    புதிய Minecraft பயனராக இருந்தால், Minecraft அதிகாரப்பூர்வ துவக்கியில்
-    குறைந்தபட்சம் ஒரு முறையாவது உள்நுழையவும்.
-  requestFailed: உள்நுழைவு தோல்வியடைந்தது, சரியான காரணம் எங்களுக்குத் தெரியவில்லை.
-    மீண்டும் முயற்சிக்கவும்.
+  loginMinecraftByXboxFailed: எக்ஸ்பாக்ஸ் (Xbox) டோக்கன் மூலம் Minecraft டோக்கனை மாற்ற முடியவில்லை. எக்ஸ்பாக்ஸில் உங்களிடம் Minecraft இருப்பதை உறுதிப்படுத்தவும், அல்லது மீண்டும் முயற்சிக்கவும்.
+  loginMinecraftByXboxRateLimited: மைக்ரோசாஃப்ட்டின் Minecraft அங்கீகார சேவை தற்போது கோரிக்கைகளை வரம்புக்குட்படுத்துகிறது (HTTP 429). தயவுசெய்து சிறிது நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும்.
+  loginMinecraftByXboxRateLimitedWithRetry: மைக்ரோசாஃப்ட்டின் Minecraft அங்கீகார சேவை தற்போது கோரிக்கைகளை வரம்புக்குட்படுத்துகிறது (HTTP 429). தயவுசெய்து சுமார் {seconds} வினாடிகள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.
+  loginMinecraftByXboxServerError: மைக்ரோசாஃப்ட்டின் Minecraft அங்கீகார சேவை ஒரு சர்வர் பிழையை வழங்கியது (HTTP {status}). இது அவர்கள் பக்கத்தில் உள்ள சிக்கல். தயவுசெய்து சில நிமிடங்களில் மீண்டும் முயற்சிக்கவும்.
+  loginMinecraftByXboxStatus: எக்ஸ்பாக்ஸ் டோக்கன் மூலம் Minecraft டோக்கனை மாற்ற முடியவில்லை (HTTP {status}). எக்ஸ்பாக்ஸில் உங்களிடம் Minecraft இருப்பதை உறுதிப்படுத்தவும், அல்லது மீண்டும் முயற்சிக்கவும்.
+  loginXboxAdultVerification: உங்கள் மைக்ரோசாஃப்ட் கணக்கு எக்ஸ்பாக்ஸில் உள்நுழைவதற்கு முன் வயது வந்தோருக்கான சரிபார்ப்பு தேவைப்படுகிறது (சில பிராந்தியங்களில் பொதுவாக தேவைப்படுகிறது). சரிபார்ப்பை முடிக்க உங்கள் உலாவியில் {url} ஐத் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.
+  loginXboxAgeRestricted: வயது சிக்கல் காரணமாக எக்ஸ்பாக்ஸில் உள்நுழைய முடியவில்லை. உங்கள் மைக்ரோசாஃப்ட் கணக்கிற்கு வயது அமைக்கப்பட்டுள்ளதா என்றும் வயது 18 க்கு மேல் உள்ளதா என்றும் உறுதிப்படுத்தவும்.
+  loginXboxBadXsts: மைக்ரோசாஃப்ட் எதிர்பார்த்த பயனர் உரிமைகோரல்கள் இல்லாமல் ஒரு XSTS பதிலை வழங்கியது. இது பொதுவாக தற்காலிகமானது -- தயவுசெய்து சில நிமிடங்களில் மீண்டும் முயற்சிக்கவும்.
+  loginXboxBanned: இந்த மைக்ரோசாஃப்ட் / எக்ஸ்பாக்ஸ் கணக்கு மைக்ரோசாஃப்ட்டால் இடைநீக்கம் அல்லது தடை செய்யப்பட்டுள்ளது, எனவே Minecraft இல் உள்நுழைய முடியாது. தயவுசெய்து மைக்ரோசாஃப்ட் / எக்ஸ்பாக்ஸ் ஆதரவைத் தொடர்பு கொள்ளவும்.
+  loginXboxChildAccount: உங்கள் மைக்ரோசாஃப்ட் கணக்கு ஒரு குழந்தை கணக்கு ஆகும், எக்ஸ்பாக்ஸ் / Minecraft இல் உள்நுழைவதற்கு முன் இதை மைக்ரோசாஃப்ட் குடும்பத்தில் சேர்க்க வேண்டும். இதைச் சரிசெய்ய உங்கள் உலாவியில் {url} ஐத் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.
+  loginXboxFailed: மைக்ரோசாஃப்ட் டோக்கன் மூலம் எக்ஸ்பாக்ஸில் உள்நுழைய முடியவில்லை. உங்கள் மைக்ரோசாஃப்ட் கணக்குடன் ஒரு சுயாதீன எக்ஸ்பாக்ஸ் கணக்கு இணைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும். மீண்டும் முயற்சிக்கவும்.
+  loginXboxFailedWithCode: மைக்ரோசாஃப்ட் டோக்கன் மூலம் எக்ஸ்பாக்ஸில் உள்நுழைய முடியவில்லை (XErr {code}). உதவிக்கு இந்த குறியீட்டைத் தேடவும், அல்லது பின்னர் மீண்டும் முயற்சிக்கவும்.
+  loginXboxNoXboxProfile: இந்த மைக்ரோசாஃப்ட் கணக்கில் இன்னும் எக்ஸ்பாக்ஸ் சுயவிவரம் இல்லை. ஒன்றை உருவாக்க உங்கள் உலாவியில் {url} ஐத் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.
+  loginXboxRegionLocked: உங்கள் கணக்கின் பிராந்தியத்தில் Xbox Live கிடைக்கவில்லை. மைக்ரோசாஃப்ட் கணக்கு அமைப்புகளில் உங்கள் மைக்ரோசாஃப்ட் கணக்கின் நாடு/பிராந்தியத்தை மாற்றி மீண்டும் முயற்சிக்கவும்.
+  noProfileForNewUser: விளையாட்டு சுயவிவரம் எதுவும் காணப்படவில்லை! நீங்கள் ஒரு புதிய Minecraft பயனராக இருந்தால், Minecraft அதிகாரப்பூர்வ துவக்கியில் குறைந்தபட்சம் ஒரு முறையாவது உள்நுழையவும்.
+  requestFailed: உள்நுழைவு தோல்வியடைந்தது, சரியான காரணம் எங்களுக்குத் தெரியவில்லை. மீண்டும் முயற்சிக்கவும்.
   requireEmail: மின்னஞ்சல் தேவை
   requirePassword: கடவுச்சொல் தேவை
   requireUsername: பயனர் பெயர் தேவை
-  timeout: உள்நுழைவு நேரம் முடிந்தது. மீண்டும் முயற்சிக்கவும் அல்லது உங்கள்
-    பிணையத்தை சரிபார்க்கவும்.
+  timeout: உள்நுழைவு நேரம் முடிந்தது. மீண்டும் முயற்சிக்கவும் அல்லது உங்கள் பிணையத்தை சரிபார்க்கவும்.
   loginCanceled: Microsoft உள்நுழைவு ரத்துசெய்யப்பட்டது.
-  xboxErrorGuideHint: உள்நுழைவதில் சிக்கல் உள்ளதா? Microsoft மற்றும் Xbox
-    உள்நுழைவுச் சிக்கல்களை எவ்வாறு சரிசெய்வது என்பதைக் கற்றுக்கொள்ளுங்கள்.
+  xboxErrorGuideHint: உள்நுழைவதில் சிக்கல் உள்ளதா? Microsoft மற்றும் Xbox உள்நுழைவுச் சிக்கல்களை எவ்வாறு சரிசெய்வது என்பதைக் கற்றுக்கொள்ளுங்கள்.
   openLoginGuide: இந்தச் சிக்கலை எவ்வாறு சரிசெய்வது
   openDiscordSupport: இன்னும் உதவி தேவையா? எங்கள் Discord இல் சேருங்கள்
 logsCrashes:
@@ -1191,14 +999,11 @@ minecraftFriends:
     inviteRejected: அந்த வீரர் நண்பர்கள் விருப்பத்தை இயக்கவில்லை அல்லது அழைப்புகளை ஏற்கவில்லை.
     tokenExpired: உங்கள் மைக்ரோசாஃப்ட் அமர்வு காலாவதியானது. மீண்டும் உள்நுழையவும்.
     unknownProfile: அந்தப் பெயரில் ஒரு வீரரை எங்களால் கண்டறிய முடியவில்லை.
-    friendsDisabled: உங்கள் Minecraft கணக்கில் நண்பர்கள் முடக்கப்பட்டுள்ளனர் அல்லது
-      பயன்படுத்த முடியாது. Minecraft கணக்கு அமைப்புகளில் நண்பர்களை இயக்கி,
-      மீண்டும் முயற்சிக்கவும்.
+    friendsDisabled: உங்கள் Minecraft கணக்கில் நண்பர்கள் முடக்கப்பட்டுள்ளனர் அல்லது பயன்படுத்த முடியாது. Minecraft கணக்கு அமைப்புகளில் நண்பர்களை இயக்கி, மீண்டும் முயற்சிக்கவும்.
     invalidName: Minecraft பயனர் பெயர் 3 முதல் 16 எழுத்துகளுக்குள் இருக்க வேண்டும்.
   expiresRelative: '{time} காலாவதியாகிறது'
   friends: நண்பர்கள்
-  heroEmptyHint: நட்பு கோரிக்கையை அனுப்ப மேலே உள்ள பயனர் பெயர் மூலம் ஒரு Minecraft
-    வீரரைச் சேர்க்கவும்.
+  heroEmptyHint: நட்பு கோரிக்கையை அனுப்ப மேலே உள்ள பயனர் பெயர் மூலம் ஒரு Minecraft வீரரைச் சேர்க்கவும்.
   heroEmptyTitle: உங்கள் நண்பர்கள் பட்டியல் காலியாக உள்ளது
   incoming: வரும் கோரிக்கைகள்
   incomingHint: 1 வரும் கோரிக்கை | {count} வரும் கோரிக்கைகள்
@@ -1206,8 +1011,7 @@ minecraftFriends:
   outgoing: வெளியேறும் கோரிக்கைகள்
   privacy:
     acceptInvites: நண்பர் அழைப்புகளை ஏற்றுக்கொள்
-    acceptInvitesHint: முடக்கப்பட்டிருக்கும் போது, பிற வீரர்கள் உங்களுக்கு நட்பு
-      கோரிக்கைகளை அனுப்ப முடியாது.
+    acceptInvitesHint: முடக்கப்பட்டிருக்கும் போது, பிற வீரர்கள் உங்களுக்கு நட்பு கோரிக்கைகளை அனுப்ப முடியாது.
     friendsEnabled: நண்பர்கள் பட்டியல் இயக்கப்பட்டது
   reconnectAction: மீண்டும் இணைக்கவும்
   requiresMicrosoft: நண்பர்கள் அம்சத்தைப் பயன்படுத்த மைக்ரோசாஃப்ட் கணக்குடன் உள்நுழையவும்.
@@ -1222,8 +1026,7 @@ migrationWindow:
   migrating: உங்கள் தரவை நகர்த்துகிறது
   done: இடமாற்றம் முடிந்தது
   files: கோப்புகள்
-  warning: இது முடியும் வரை துவக்கியைத் திறந்து வைக்கவும், இல்லையெனில் உங்கள் தரவு
-    இழக்கப்படலாம்.
+  warning: இது முடியும் வரை துவக்கியைத் திறந்து வைக்கவும், இல்லையெனில் உங்கள் தரவு இழக்கப்படலாம்.
   error: இடமாற்றம் தோல்வியடைந்தது
 minecraftVersion:
   name: Minecraft பதிப்பு
@@ -1247,10 +1050,7 @@ mod:
   disableAll: அனைத்தையும் முடக்கு
   dropHint: இறக்குமதி செய்ய மாட்டின் .jar/.litemod கோப்பை இங்கே இழுத்து விடவும்.
   duplicatedDetected: '{count} நகல் மாட்கள்'
-  duplicatedDetectedDescription: ஒரே மாட் ஐடி கொண்ட ஆனால் வெவ்வேறு கோப்புகளைக்
-    கொண்ட மாட்கள் கண்டறியப்பட்டுள்ளன. இது Minecraft செயலிழப்பை
-    ஏற்படுத்தக்கூடும். நீங்கள் வைத்திருக்க விரும்பும் கோப்பைத்
-    தேர்ந்தெடுக்கவும்.
+  duplicatedDetectedDescription: ஒரே மாட் ஐடி கொண்ட ஆனால் வெவ்வேறு கோப்புகளைக் கொண்ட மாட்கள் கண்டறியப்பட்டுள்ளன. இது Minecraft செயலிழப்பை ஏற்படுத்தக்கூடும். நீங்கள் வைத்திருக்க விரும்பும் கோப்பைத் தேர்ந்தெடுக்கவும்.
   enableAll: அனைத்தையும் இயக்கு
   enabled: '{count} மாட்கள் இயக்கப்பட்டுள்ளன'
   filter: மாட்களை வடிகட்டு
@@ -1263,11 +1063,9 @@ mod:
   hasUpdate: மாட்டின் புதிய பதிப்பு உள்ளது!
   incompatible: இணக்கமற்ற மாட்.
   incompatibleHint: இணக்கமற்றவற்றைக் காட்டு
-  incompatibleHintDescription: சில மாட்களின் சார்புகள் விடுபட்டிருக்கலாம். அல்லது
-    சில சார்புகளின் பதிப்புகள் பொருந்தாமல் இருக்கலாம்.
+  incompatibleHintDescription: சில மாட்களின் சார்புகள் விடுபட்டிருக்கலாம். அல்லது சில சார்புகளின் பதிப்புகள் பொருந்தாமல் இருக்கலாம்.
   maybeCompatible: ஒருவேளை இணக்கமாக இருக்கலாம்.
-  modloaderSelectHint: இந்த மாட் பின்வரும் மாட்லோடர்களை ஆதரிக்கிறது. நிறுவ ஒன்றைத்
-    தேர்ந்தெடுக்கவும்.
+  modloaderSelectHint: இந்த மாட் பின்வரும் மாட்லோடர்களை ஆதரிக்கிறது. நிறுவ ஒன்றைத் தேர்ந்தெடுக்கவும்.
   modloaderSelectNotSupported: Minecraft {minecraft}-க்கான {modloader} கண்டறியப்படவில்லை
   mods: '{count} மாட்கள்'
   name: மாட் | மாட்கள்
@@ -1288,8 +1086,7 @@ mod:
   toUpdate: '{count} புதுப்பிப்புகள்'
   ungroup: குழுவிலக்கு
   autoCategorize: கோப்புறைகளில் தானாக வரிசைப்படுத்து
-  autoCategorizeHint: மாட்களை வகை கோப்புறைகளில் தானாக குழுவாக்கவும் (உகப்பாக்கம்,
-    நூலகங்கள், உலகம், விளையாட்டு முறை போன்றவை)
+  autoCategorizeHint: மாட்களை வகை கோப்புறைகளில் தானாக குழுவாக்கவும் (உகப்பாக்கம், நூலகங்கள், உலகம், விளையாட்டு முறை போன்றவை)
   autoCategorizeSuccess: மாட்கள் தானாகவே {count} கோப்புறைகளில் வரிசைப்படுத்தப்பட்டன
   collapseAll: அனைத்துக் கோப்புறைகளையும் சுருக்கு
   expandAll: அனைத்துக் கோப்புறைகளையும் விரி
@@ -1324,13 +1121,9 @@ modFilter:
 modInstall:
   updateModLoader: "Mod Loader-ஐயும் புதுப்பி"
   updateModLoaderCustomVersion: "தனிப்பயன் பதிப்பைப் பயன்படுத்துவதால் தவிர்க்கப்பட்டது"
-  archived: '{name} காப்பகப்படுத்தப்பட்டுள்ளது. ஆசிரியர் திட்டத்தை
-    காப்பகத்திலிருந்து நீக்க முடிவு செய்யும் வரை {name} புதிய புதுப்பிப்புகளைப்
-    பெறாது.'
+  archived: '{name} காப்பகப்படுத்தப்பட்டுள்ளது. ஆசிரியர் திட்டத்தை காப்பகத்திலிருந்து நீக்க முடிவு செய்யும் வரை {name} புதிய புதுப்பிப்புகளைப் பெறாது.'
   autoUpgrade:
-    description: நீங்கள் Minecraft பதிப்பை மாற்றியுள்ளீர்கள். Minecraft {version}
-      உடன் பொருந்தக்கூடிய இணக்கமான மாட்களைத் தானாகவே புதுப்பிக்க
-      விரும்புகிறீர்களா?
+    description: நீங்கள் Minecraft பதிப்பை மாற்றியுள்ளீர்கள். Minecraft {version} உடன் பொருந்தக்கூடிய இணக்கமான மாட்களைத் தானாகவே புதுப்பிக்க விரும்புகிறீர்களா?
     'no': தவிர்
     title: மாட்களைப் புதுப்பிக்கவா?
     'yes': மாட்களைப் புதுப்பி
@@ -1366,21 +1159,17 @@ modified:
   unsaved: உங்கள் மாற்றம் சேமிக்கப்படவில்லை!
 modpack:
   author: ஆசிரியர் பெயர்
-  authorHint: ஏற்றுமதி செய்யப்பட்ட மாட்பேக்கில் (CurseForge) கையெழுத்திட இது
-    பயன்படுத்தப்படலாம்
+  authorHint: ஏற்றுமதி செய்யப்பட்ட மாட்பேக்கில் (CurseForge) கையெழுத்திட இது பயன்படுத்தப்படலாம்
   description: விளக்கம்
-  descriptionHint: உங்கள் மாட்பேக்கின் பொதுவான விளக்கம். CurseForge மாட்பேக்காக
-    ஏற்றுமதி செய்யப் பயன்படுத்தப்படலாம்.
+  descriptionHint: உங்கள் மாட்பேக்கின் பொதுவான விளக்கம். CurseForge மாட்பேக்காக ஏற்றுமதி செய்யப் பயன்படுத்தப்படலாம்.
   dropHint: இறக்குமதி செய்ய மாட்பேக் ஜிப் (zip) கோப்பை இங்கே இழுத்து விடவும்
   emitCurseforge: CurseForge மாட்பேக்கை ஏற்றுமதி செய்
   emitModrinth: Modrinth மாட்பேக்கை ஏற்றுமதி செய்
   emitModrinthStrict: கடுமையான Modrinth வடிவம்
-  emitModrinthStrictDescription: Modrinth ஆவணத்தில் பட்டியலிடப்பட்டுள்ள 4
-    டொமைன்களிலிருந்து வரும் URLகள் மட்டுமே அனுமதிக்கப்படும்
+  emitModrinthStrictDescription: Modrinth ஆவணத்தில் பட்டியலிடப்பட்டுள்ள 4 டொமைன்களிலிருந்து வரும் URLகள் மட்டுமே அனுமதிக்கப்படும்
   export: மாட்பேக்காக ஏற்றுமதி செய்
   exportDirectory: கோப்பகத்தை ஏற்றுமதி செய்
-  exportDirectoryDescription: இயல்பாகவே மாட்பேக் பதிவிறக்கங்கள் (Downloads)
-    கோப்புறைக்கு ஏற்றுமதி செய்யப்படும்
+  exportDirectoryDescription: இயல்பாகவே மாட்பேக் பதிவிறக்கங்கள் (Downloads) கோப்புறைக்கு ஏற்றுமதி செய்யப்படும்
   includeAssets: அசெட்களை (Assets) சேர்
   includes: சேர்க்க வேண்டிய கோப்புகள்
   modpackVersion: மாட்பேக் பதிப்பு
@@ -1394,17 +1183,14 @@ modpack:
   emitPackwizDescription: Git-நட்பான இலகுரக வடிவம் (pack.toml, index.toml மற்றும் .pw.toml கோப்புகள்)
   exportSuccess: மாட்பேக் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது!
   exportSuccessWithWarnings: எச்சரிக்கைகளுடன் மாட்பேக் ஏற்றுமதி செய்யப்பட்டது
-  exportSkippedFiles: ஏற்றுமதியின் போது படிக்க முடியாத அல்லது பூட்டப்பட்ட {count}
-    கோப்புகள் தவிர்க்கப்பட்டன
+  exportSkippedFiles: ஏற்றுமதியின் போது படிக்க முடியாத அல்லது பூட்டப்பட்ட {count} கோப்புகள் தவிர்க்கப்பட்டன
   exportFailed: மாட்பேக்கை ஏற்றுமதி செய்ய முடியவில்லை
   skippedFilesDialogTitle: சில கோப்புகளை ஏற்றுமதி செய்ய முடியவில்லை
   skippedFilesDialogDescription: மாட்பேக் உருவாக்கப்பட்டது, ஆனால் {count} கோப்புகள் தவிர்க்கப்பட்டன
   skippedReasonEperm: அணுகல் மறுக்கப்பட்டது (இயக்க முறைமை அல்லது வேறு செயல்முறையால் பூட்டப்பட்டது)
   skippedReasonEbusy: கோப்பு மற்றொரு நிரலால் பயன்படுத்தப்படுகிறது
   skippedReasonEnoent: கோப்பு கிடைக்கவில்லை அல்லது சேதமடைந்துள்ளது
-  skippedFilesNotice: மீதமுள்ள கோப்புகள் வெற்றிகரமாக மாட்பேக்கில் தொகுக்கப்பட்டன.
-    Windows கணினி கட்டுப்பாடுகள் அல்லது அணுகல் அனுமதி இல்லாததால் மேலே உள்ள
-    கோப்புகள் தவிர்க்கப்பட்டன.
+  skippedFilesNotice: மீதமுள்ள கோப்புகள் வெற்றிகரமாக மாட்பேக்கில் தொகுக்கப்பட்டன. Windows கணினி கட்டுப்பாடுகள் அல்லது அணுகல் அனுமதி இல்லாததால் மேலே உள்ள கோப்புகள் தவிர்க்கப்பட்டன.
   openExportFolder: மாட்பேக் கோப்புறையைத் திற
   closeDialog: புரிந்தது
   expandAll: அனைத்துக் கோப்புறைகளையும் விரி
@@ -1416,19 +1202,12 @@ modpack:
   selectAllFiles: அனைத்துக் கோப்புகளையும் தேர்ந்தெடு
   deselectAllFiles: அனைத்துக் கோப்புகளையும் தேர்வு நீக்கு
   bindProject: திட்டத்தை இணை (Bind)
-  bindProjectHint: தற்போதைய கணக்கால் நிர்வகிக்கப்படும் Modrinth மாட்பேக்
-    திட்டத்தைத் தேர்ந்தெடுக்கவும்.
-  bindProjectTypeImmutableHint: Modrinth அதன் முதல் பதிப்பு பதிவேற்றப்படும்போது
-    திட்டத்தின் வகையை நிர்ணயிக்கிறது, பின்னர் அதை மாற்ற முடியாது. பதிப்புகள்
-    இல்லாத வரைவுத் திட்டங்களை இங்கே இணைக்கலாம், ஆனால் ஏற்கனவே மாட்/ரிசோர்ஸ்
-    பேக்காக வெளியிடப்பட்ட திட்டத்தை மாட்பேக்காக மாற்ற முடியாது — அதற்குப் பதிலாக
-    "புதிய திட்டத்தை உருவாக்கு" என்பதைப் பயன்படுத்தவும்.
+  bindProjectHint: தற்போதைய கணக்கால் நிர்வகிக்கப்படும் Modrinth மாட்பேக் திட்டத்தைத் தேர்ந்தெடுக்கவும்.
+  bindProjectTypeImmutableHint: Modrinth அதன் முதல் பதிப்பு பதிவேற்றப்படும்போது திட்டத்தின் வகையை நிர்ணயிக்கிறது, பின்னர் அதை மாற்ற முடியாது. பதிப்புகள் இல்லாத வரைவுத் திட்டங்களை இங்கே இணைக்கலாம், ஆனால் ஏற்கனவே மாட்/ரிசோர்ஸ் பேக்காக வெளியிடப்பட்ட திட்டத்தை மாட்பேக்காக மாற்ற முடியாது — அதற்குப் பதிலாக "புதிய திட்டத்தை உருவாக்கு" என்பதைப் பயன்படுத்தவும்.
   bindProjectNoProjects: உங்கள் கணக்கிற்கு Modrinth திட்டங்கள் எதுவும் கிடைக்கவில்லை.
   unbindProject: திட்ட இணைப்பை நீக்கு
   unbindProjectConfirmTitle: Modrinth திட்ட இணைப்பை நீக்கவா?
-  unbindProjectConfirmMessage: இது இந்த நிகழ்விற்கும் Modrinth திட்டத்திற்கும்
-    இடையிலான உள்ளூர் இணைப்பை மட்டுமே நீக்குகிறது. Modrinth இல் உள்ள திட்டமும்
-    அதன் பதிப்புகளும் பாதிக்கப்படாது.
+  unbindProjectConfirmMessage: இது இந்த நிகழ்விற்கும் Modrinth திட்டத்திற்கும் இடையிலான உள்ளூர் இணைப்பை மட்டுமே நீக்குகிறது. Modrinth இல் உள்ள திட்டமும் அதன் பதிப்புகளும் பாதிக்கப்படாது.
   editProject: திட்டத்தைத் திருத்து
   projectDiscovery: கண்டுபிடிப்பு மற்றும் இணக்கத்தன்மை
   projectGallery: தொகுப்பு (Gallery)
@@ -1436,16 +1215,14 @@ modpack:
   projectGalleryEmpty: இன்னும் படங்கள் எதுவும் இல்லை.
   projectGalleryFeatured: சிறப்புப் படம்
   projectGalleryFromScreenshots: திரைப்பிடிப்பைத் தேர்ந்தெடு
-  projectGalleryHint: 5 MiB வரையிலான படங்களைச் சேர்த்து, சிறப்புத் திட்டப்
-    படத்தைத் தேர்வுசெய்யவும்.
+  projectGalleryHint: 5 MiB வரையிலான படங்களைச் சேர்த்து, சிறப்புத் திட்டப் படத்தைத் தேர்வுசெய்யவும்.
   projectGallerySelectScreenshot: நிகழ்வின் திரைப்பிடிப்பைத் தேர்ந்தெடுக்கவும்
   projectIdentity: அடையாளம் மற்றும் விளக்கம்
   projectLinks: திட்ட இணைப்புகள்
   projectLoadFailed: இணைக்கப்பட்ட Modrinth திட்டத்தை ஏற்ற முடியவில்லை.
   projectNoChanges: சேமிக்கப்படாத மாற்றங்கள் எதுவும் இல்லை.
   projectNotBound: Modrinth திட்டம் எதுவும் இணைக்கப்படவில்லை
-  projectNotBoundHint: ஏற்கனவே உள்ள திட்டத்தை இணைக்கவும், அல்லது புதிய Modrinth
-    திட்டத்தை உருவாக்கவும்.
+  projectNotBoundHint: ஏற்கனவே உள்ள திட்டத்தை இணைக்கவும், அல்லது புதிய Modrinth திட்டத்தை உருவாக்கவும்.
   projectUnsavedChanges: '{count} திட்ட புலங்கள் மாற்றப்பட்டுள்ளன'
   projectLatestDraft: வரைவு (Draft)
   projectVersions: பதிப்புகள்
@@ -1471,11 +1248,8 @@ modpack:
   publishLicense: உரிம ஐடி
   publishLogin: Modrinth இல் உள்நுழைக
   publishFiles: தேர்ந்தெடுக்கப்பட்ட கோப்புகள்
-  publishLinkageSummary: '{total} மாட்கள்/ரிசோர்ஸ் பேக்குகள்/ஷேடர் பேக்குகளில்
-    {linked} பதிவேற்றப்படாமல் நேரடியாக அவற்றின் Modrinth பதிவிறக்கத்துடன்
-    இணைக்கப்படும்.'
-  publishLinkageEmbeddedSummary: '{count} கோப்புகளை இணைக்க முடியாது, அவை இந்த
-    பதிப்புடன் பதிவேற்றப்படும் (பொதிக்கப்படும்).'
+  publishLinkageSummary: '{total} மாட்கள்/ரிசோர்ஸ் பேக்குகள்/ஷேடர் பேக்குகளில் {linked} பதிவேற்றப்படாமல் நேரடியாக அவற்றின் Modrinth பதிவிறக்கத்துடன் இணைக்கப்படும்.'
+  publishLinkageEmbeddedSummary: '{count} கோப்புகளை இணைக்க முடியாது, அவை இந்த பதிப்புடன் பதிவேற்றப்படும் (பொதிக்கப்படும்).'
   publishLinkageShowFiles: பதிவேற்றப்பட வேண்டிய கோப்புகளைக் காட்டு
   publishLinkageReason:
     missing-file: வட்டில் கோப்பு கிடைக்கவில்லை
@@ -1511,15 +1285,13 @@ modpack:
   visibilityPublic: பொதுவானது (Public)
   visibilityUnlisted: பட்டியலிடப்படாதது (Unlisted)
 modpackImportConfirm:
-  description: துவக்கிக்குள் நீங்கள் ஒரு கோப்பை இழுத்து விட்டது கண்டறியப்பட்டது.
-    மாட்பேக் ஒன்றை இறக்குமதி செய்ய முயற்சிக்கிறீர்களா?
+  description: துவக்கிக்குள் நீங்கள் ஒரு கோப்பை இழுத்து விட்டது கண்டறியப்பட்டது. மாட்பேக் ஒன்றை இறக்குமதி செய்ய முயற்சிக்கிறீர்களா?
   title: மாட்பேக் ஒன்றை இறக்குமதி செய்ய முயற்சிக்கிறீர்களா?
 modpackUpdateOrCreate:
   pickTarget: "அல்லது இந்த மாட்பேக் மூலம் உள்ள ஒரு நிகழ்வை நேரடியாகப் புதுப்பிக்கவும்:"
   selectInstance: "புதுப்பிக்க நிகழ்வைத் தேர்ந்தெடுக்கவும்"
   createNew: புதியதாக உருவாக்கு
-  description: இந்த மாட்பேக்கிற்கான நிகழ்வு "{name}" ஏற்கனவே உள்ளது. அதை
-    புதுப்பிக்க விரும்புகிறீர்களா அல்லது புதிய ஒன்றை உருவாக்க விரும்புகிறீர்களா?
+  description: இந்த மாட்பேக்கிற்கான நிகழ்வு "{name}" ஏற்கனவே உள்ளது. அதை புதுப்பிக்க விரும்புகிறீர்களா அல்லது புதிய ஒன்றை உருவாக்க விரும்புகிறீர்களா?
   title: நிகழ்வு ஏற்கனவே உள்ளது
   update: ஏற்கனவே உள்ளதைப் புதுப்பி
 modrinth:
@@ -1649,8 +1421,7 @@ modrinth:
   license: உரிமம்
   licenses:
     name: உரிமங்கள்
-  loginHint: இந்தச் செயல்பாட்டைச் செய்ய Modrinth தேவை. லான்ச்சர் Modrinth இல்
-    உள்நுழைய உலாவி சாளரத்தைத் திறக்கும்.
+  loginHint: இந்தச் செயல்பாட்டைச் செய்ய Modrinth தேவை. லான்ச்சர் Modrinth இல் உள்நுழைய உலாவி சாளரத்தைத் திறக்கும்.
   loginTitle: Modrinth இல் உள்நுழைக
   modLoaders:
     name: Mod ஏற்றிகள்
@@ -1685,52 +1456,37 @@ modrinthCard:
 multiplayer:
   joinDiscord: Discord-இல் இணையுங்கள்
   openConsumerPortal: நுகர்வோர் தளத்தைத் திறக்கவும்
-  refundHint: பணத்தைத் திரும்பப் பெற வேண்டுமா? உங்கள் ஆர்டர்களையும் சந்தாக்களையும்
-    நிர்வகிக்க Waffo நுகர்வோர் தளத்திற்குச் செல்லுங்கள்.
-  togetherSupportHint: மல்டிபிளேயர் வேலை செய்யவில்லை என்றால், எங்கள் Discord-இல்
-    இணைந்து மேம்பாட்டுக் குழுவைத் தொடர்புகொள்ளுங்கள். சிக்கலைத் தீர்க்க நாங்கள்
-    உதவுவோம்.
-  autoShareAmbiguous: பல விளையாட்டுகள் இயங்குகின்றன. XMCL பகிர்வதற்காக LAN உலகை
-    நடத்தும் நிகழ்வைத் தேர்ந்தெடுக்கவும்.
+  refundHint: பணத்தைத் திரும்பப் பெற வேண்டுமா? உங்கள் ஆர்டர்களையும் சந்தாக்களையும் நிர்வகிக்க Waffo நுகர்வோர் தளத்திற்குச் செல்லுங்கள்.
+  togetherSupportHint: மல்டிபிளேயர் வேலை செய்யவில்லை என்றால், எங்கள் Discord-இல் இணைந்து மேம்பாட்டுக் குழுவைத் தொடர்புகொள்ளுங்கள். சிக்கலைத் தீர்க்க நாங்கள் உதவுவோம்.
+  autoShareAmbiguous: பல விளையாட்டுகள் இயங்குகின்றன. XMCL பகிர்வதற்காக LAN உலகை நடத்தும் நிகழ்வைத் தேர்ந்தெடுக்கவும்.
   editSharingScope: பகிர்வு வரம்பைத் திருத்து
   gameAvailable: LAN விளையாட்டு கிடைக்கிறது
   joinGame: விளையாட்டில் சேர்
   noRunningInstanceToShare: பகிர்வு வரம்பைத் திருத்துவதற்கு முன் ஒரு விளையாட்டைத் தொடங்கவும்
   updateSharedInstanceConfirm: புதுப்பித்து தொடங்கு
-  updateSharedInstanceDescription: பகிரப்பட்ட மோட்கள் {instance} உடன்
-    வேறுபடுகின்றன. தொடங்குவதற்கு முன் ஹோஸ்டுடன் பொருந்துமாறு இந்த நிகழ்வைப்
-    புதுப்பிக்கவா? தற்போது மாற்றப்பட்ட கோப்புகள் காப்புப்பிரதி எடுக்கப்படும்.
+  updateSharedInstanceDescription: பகிரப்பட்ட மோட்கள் {instance} உடன் வேறுபடுகின்றன. தொடங்குவதற்கு முன் ஹோஸ்டுடன் பொருந்துமாறு இந்த நிகழ்வைப் புதுப்பிக்கவா? தற்போது மாற்றப்பட்ட கோப்புகள் காப்புப்பிரதி எடுக்கப்படும்.
   updateSharedInstanceTitle: பகிரப்பட்ட நிகழ்வைப் புதுப்பிக்கவா?
   addFunds: நிதியைச் சேர்க்கவும்
   availableBalance: கிடைக்கும் இருப்பு
   balanceHint: XMCL Together சேவைகளுக்குக் கிடைக்கும்
   billing: பில்லிங்
   billingDescription: ரிலே அணுகல், உங்கள் Together Home திட்டம் மற்றும் கட்டணங்களை நிர்வகிக்கவும்.
-  billingError: Together பில்லிங்கை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து
-    மீண்டும் முயற்சிக்கவும்.
+  billingError: Together பில்லிங்கை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.
   topUpBelowMinimum: "குறைந்தபட்ச டாப்-அப் தொகை $5.00."
   buyTogether: Together வாங்கவும்
   cancelTogether: திட்டத்தை ரத்து செய்யவும்
   checkout: Waffo செக்அவுட்டைத் திறக்கவும்
-  connectionTogetherWarning: அறை உறுப்பினர் ஒருவர் சிறிது நேரமாக உங்களுடன் இணைக்க
-    முடியவில்லை. அறையில் உள்ள அனைவருக்கும் இணைப்பை மேம்படுத்த XMCL Together
-    முயற்சிக்கவும். அறை மாஸ்டருக்கு மட்டும் Together தேவை.
-  masterPurchaseHint: அறையில் உள்ள அனைவருக்கும் இணைப்பை மேம்படுத்த அறை மாஸ்டருக்கு
-    மட்டும் Together Home தேவை.
-  natTogetherWarning: உங்கள் ரூட்டரால் அறை மாஸ்டருடன் இணைப்பதில் சிக்கல்
-    இருக்கலாம். இணைப்பு தோல்வியுற்றால், உங்களுக்கும் உங்கள் நண்பர்களுக்கும்
-    இடையிலான இணைப்பை மேம்படுத்த XMCL Together முயற்சிக்கவும். அறைக்காக Together
-    வாங்க வேண்டியது அறை மாஸ்டர் மட்டுமே.
+  connectionTogetherWarning: அறை உறுப்பினர் ஒருவர் சிறிது நேரமாக உங்களுடன் இணைக்க முடியவில்லை. அறையில் உள்ள அனைவருக்கும் இணைப்பை மேம்படுத்த XMCL Together முயற்சிக்கவும். அறை மாஸ்டருக்கு மட்டும் Together தேவை.
+  masterPurchaseHint: அறையில் உள்ள அனைவருக்கும் இணைப்பை மேம்படுத்த அறை மாஸ்டருக்கு மட்டும் Together Home தேவை.
+  natTogetherWarning: உங்கள் ரூட்டரால் அறை மாஸ்டருடன் இணைப்பதில் சிக்கல் இருக்கலாம். இணைப்பு தோல்வியுற்றால், உங்களுக்கும் உங்கள் நண்பர்களுக்கும் இடையிலான இணைப்பை மேம்படுத்த XMCL Together முயற்சிக்கவும். அறைக்காக Together வாங்க வேண்டியது அறை மாஸ்டர் மட்டுமே.
   togetherName: Minecraft Together
   trialDescription: 1 GB ரிலே போக்குவரத்துடன் ஒரு 7 நாள் சோதனை.
   trialTitle: இணைப்பு சோதனை
   tryTogether: Together முயற்சிக்கவும்
   month: மாதம்
   orderStatus: 'Waffo ஆர்டர்: {status}'
-  planDescription: ஒவ்வொரு மாதமும் 20 GB நிர்வகிக்கப்படும் ரிலே போக்குவரத்து,
-    மேலும் உங்கள் மோட்பேக்கைச் சரிசெய்ய AI உதவி.
-  waffoHint: Waffo Pancake-ல் கட்டணங்கள் பாதுகாப்பாக நிறைவேற்றப்படுகின்றன. XMCL
-    உங்கள் அட்டை எண்ணைப் பெறாது.
+  planDescription: ஒவ்வொரு மாதமும் 20 GB நிர்வகிக்கப்படும் ரிலே போக்குவரத்து, மேலும் உங்கள் மோட்பேக்கைச் சரிசெய்ய AI உதவி.
+  waffoHint: Waffo Pancake-ல் கட்டணங்கள் பாதுகாப்பாக நிறைவேற்றப்படுகின்றன. XMCL உங்கள் அட்டை எண்ணைப் பெறாது.
   subscription:
     active: செயலில்
     cancelled: ரத்து செய்யப்பட்டது
@@ -1740,14 +1496,12 @@ multiplayer:
     available: இலவச சோதனை கிடைக்கிறது
     expired: சோதனை பயன்படுத்தப்பட்டது
     unavailable: சோதனை கிடைக்கவில்லை
-  loginRequiredDescription: P2P மல்டிபிளேயர் XMCL ஆன்லைன் சேவைகளைப்
-    பயன்படுத்துகிறது. தொடர XMCL கணக்கில் உள்நுழையவும்.
+  loginRequiredDescription: P2P மல்டிபிளேயர் XMCL ஆன்லைன் சேவைகளைப் பயன்படுத்துகிறது. தொடர XMCL கணக்கில் உள்நுழையவும்.
   loginRequiredTitle: P2P மல்டிபிளேயருக்காக உள்நுழைக
   complete: முடிந்தது
   confirm: உறுதிப்படுத்து
   connectionError: இணைப்புப் பிழை
-  connectionFailedHint: இணைப்பை நிறுவ முடியவில்லை. இரு சாதனங்களும் இணக்கமான NAT
-    வகைகளைக் கொண்டுள்ளனவா என்பதைச் சரிபார்க்கவும்.
+  connectionFailedHint: இணைப்பை நிறுவ முடியவில்லை. இரு சாதனங்களும் இணக்கமான NAT வகைகளைக் கொண்டுள்ளனவா என்பதைச் சரிபார்க்கவும்.
   connections: இணைப்புகள்
   copied: நகலெடுக்கப்பட்டது!
   copy: நகலெடு
@@ -1762,9 +1516,7 @@ multiplayer:
   disconnectDescription: பயனர் {user}({id}) உடனான இணைப்பைத் துண்டிக்க வேண்டுமா?
   disconnected: துண்டிக்கப்பட்டது
   enterRemoteToken: தொலைதூர டோக்கனை உள்ளிடவும்
-  enterRemoteTokenHint: உங்கள் இணைப்பாளர் உங்கள் டோக்கனை உள்ளிட்டதும், நீங்கள்
-    அவர்களின் டோக்கனை கீழே உள்ள உரைப் பகுதியில் உள்ளிட வேண்டும். இணைக்க
-    உறுதிப்படுத்து என்பதைத் கிளிக் செய்யவும்.
+  enterRemoteTokenHint: உங்கள் இணைப்பாளர் உங்கள் டோக்கனை உள்ளிட்டதும், நீங்கள் அவர்களின் டோக்கனை கீழே உள்ள உரைப் பகுதியில் உள்ளிட வேண்டும். இணைக்க உறுதிப்படுத்து என்பதைத் கிளிக் செய்யவும்.
   exposedPortDescription: பிற சாதனங்களுக்கு நீங்கள் திறந்துவிட்ட போர்ட்
   exposedPorts: முன்னனுப்பப்பட்ட போர்ட்கள்
   gatheringIce: |
@@ -1772,15 +1524,12 @@ multiplayer:
   groupId: குழு ஐடி
   illegalTokenDescription: தவறான டோக்கன், உங்கள் இணைப்பாளரின் டோக்கன் சரியானது என்பதை உறுதிப்படுத்தவும்
   initiateConnection: இணைப்பைத் தொடங்கு
-  joinConnection: உங்கள் இணைப்பாளர் ஏற்கனவே இணைப்பைத் தொடங்கியிருந்தால், நீங்கள்
-    இணைப்பில் சேர வேண்டும்.
+  joinConnection: உங்கள் இணைப்பாளர் ஏற்கனவே இணைப்பைத் தொடங்கியிருந்தால், நீங்கள் இணைப்பில் சேர வேண்டும்.
   joinManual: சேர்
   joinOrCreateGroup: குழுவில் சேர் / குழுவை உருவாக்கு
   joinOrCreateGroupHint: உங்கள் நண்பர்களிடமிருந்து குழு ஐடியைப் பெறவும் அல்லது ஒரு குழுவை உருவாக்கவும்
   kernel: P2P கெர்னல்
-  kernelDescription: நேட்டிவ் WebRTC அல்லது node-datachannel இரண்டில் ஒன்றைப்
-    பயன்படுத்தவும். உங்கள் P2P இணைப்பு எப்போதாவது லான்ச்சர் சாளரத்தை செயலிழக்கச்
-    செய்யும்போது மட்டுமே இதை மாற்றவும்.
+  kernelDescription: நேட்டிவ் WebRTC அல்லது node-datachannel இரண்டில் ஒன்றைப் பயன்படுத்தவும். உங்கள் P2P இணைப்பு எப்போதாவது லான்ச்சர் சாளரத்தை செயலிழக்கச் செய்யும்போது மட்டுமே இதை மாற்றவும்.
   leaveGroup: குழுவை விட்டு வெளியேறு
   localToken: உள்ளூர் டோக்கன்
   manualConnect: கைமுறையாக இணைக்கவும்
@@ -1790,8 +1539,7 @@ multiplayer:
   otherExposedPortDescription: '{user} முன்னனுப்பிய போர்ட்'
   placeholder: LAN இல் Minecraft விளையாட மற்ற பயனர்களுடன் இணையுங்கள்!
   previous: முந்தைய
-  receiveHint: மற்ற தரப்பினர் உங்கள் டோக்கனை உள்ளிட்டதும், உங்கள் இணைப்பு தானாகவே
-    உருவாக்கப்படும். இப்போது நீங்கள் இந்த உரையாடல் சாளரத்தை மூடலாம்.
+  receiveHint: மற்ற தரப்பினர் உங்கள் டோக்கனை உள்ளிட்டதும், உங்கள் இணைப்பு தானாகவே உருவாக்கப்படும். இப்போது நீங்கள் இந்த உரையாடல் சாளரத்தை மூடலாம்.
   receiveRemoteTokenHint: உங்கள் இணைப்பாளரின் டோக்கனை இங்கே உள்ளிடவும்.
   remoteToken: தொலைதூர டோக்கன்
   routerInfo: ரூட்டர் தகவல்
@@ -1803,8 +1551,7 @@ multiplayer:
   connectedToMaster: அறை மாஸ்டருடன் இணைக்கப்பட்டது
   directConnection: நேரடி
   master: மாஸ்டர்
-  masterHostsGameHint: அறை மாஸ்டரே இணைப்பு மையமாவார், அவரே Minecraft LAN உலகத்தை
-    நடத்த வேண்டும். ஹோஸ்ட்டை மாற்றுவதற்கு முன் மாஸ்டரை மாற்றவும்.
+  masterHostsGameHint: அறை மாஸ்டரே இணைப்பு மையமாவார், அவரே Minecraft LAN உலகத்தை நடத்த வேண்டும். ஹோஸ்ட்டை மாற்றுவதற்கு முன் மாஸ்டரை மாற்றவும்.
   member: உறுப்பினர்
   joinCreatesMissingRoomHint: இந்த அறை இல்லை என்றால், நீங்கள் அதை உருவாக்கி அதன் மாஸ்டர் ஆவீர்கள்.
   relayConnection: ரிலே
@@ -1822,8 +1569,7 @@ multiplayer:
   billingServersNone: "செயலில் உள்ள கிளவுட் சர்வர்கள் இன்னும் இல்லை."
   billingAiTroubleshootingTitle: "AI சிக்கல் தீர்வு"
   billingAiTroubleshootingRemaining: "{remaining} / {included} இலவசம் மீதம்"
-  billingAiTroubleshootingHint: "ஒரு சிக்கலுக்கு வரம்பற்ற உரையாடல். கூடுதல்
-    சிக்கல்கள் இருப்பிலிருந்து வசூலிக்கப்படும்."
+  billingAiTroubleshootingHint: "ஒரு சிக்கலுக்கு வரம்பற்ற உரையாடல். கூடுதல் சிக்கல்கள் இருப்பிலிருந்து வசூலிக்கப்படும்."
   p2pQuickDiagLabel: "விரைவு AI கண்டறிதல்:"
   p2pDiagCantConnect: "P2P இணைக்கப்படவில்லை"
   p2pDiagFriendCantJoin: "நண்பர் சேர முடியவில்லை"
@@ -1908,9 +1654,7 @@ relative:
   minutesAgo: '{count} நிமிடத்திற்கு முன்பு | {count} நிமிடங்களுக்கு முன்பு'
   secondsAgo: '{count} வினாடிக்கு முன்பு | {count} வினாடிகளுக்கு முன்பு'
 resourceError:
-  body: '"{path}" ஐப் பாகுபடுத்த முடியவில்லை ({code}). கோப்பு சிதைந்திருக்கலாம்,
-    பூட்டப்பட்டிருக்கலாம் அல்லது முழுமையடையாமல் இருக்கலாம். அதை மீண்டும்
-    பதிவிறக்க அல்லது அகற்ற முயற்சிக்கவும்.'
+  body: '"{path}" ஐப் பாகுபடுத்த முடியவில்லை ({code}). கோப்பு சிதைந்திருக்கலாம், பூட்டப்பட்டிருக்கலாம் அல்லது முழுமையடையாமல் இருக்கலாம். அதை மீண்டும் பதிவிறக்க அல்லது அகற்ற முயற்சிக்கவும்.'
   title: '{file} ஐப் படிக்க முடியவில்லை'
 blueprint:
   name: புளூபிரிண்ட் | புளூபிரிண்ட்கள்
@@ -1923,10 +1667,8 @@ blueprint:
   import: இறக்குமதி
   openFolder: கோப்புறையைத் திற
   refresh: புதுப்பி
-  empty: புளூபிரிண்ட்கள் எதுவும் கிடைக்கவில்லை. .litematic / .schem / .nbt கோப்பை
-    இறக்குமதி செய்யவும் அல்லது சந்தையை உலாவவும்.
-  dropHint: இறக்குமதி செய்ய புளூபிரிண்ட் கோப்புகளை (.litematic / .schem / .nbt)
-    இங்கே இழுத்து விடவும்.
+  empty: புளூபிரிண்ட்கள் எதுவும் கிடைக்கவில்லை. .litematic / .schem / .nbt கோப்பை இறக்குமதி செய்யவும் அல்லது சந்தையை உலாவவும்.
+  dropHint: இறக்குமதி செய்ய புளூபிரிண்ட் கோப்புகளை (.litematic / .schem / .nbt) இங்கே இழுத்து விடவும்.
   selectHint: புளூபிரிண்ட்டை முற்காண்பதற்கு அதைத் தேர்ந்தெடுக்கவும்.
   blocks: '{count} தொகுதிகள்'
   materials: பொருட்கள்
@@ -1943,8 +1685,7 @@ blueprint:
   noDescription: விளக்கம் ஏதும் வழங்கப்படவில்லை.
   loadMore: மேலும் ஏற்றுக
   cmsBrowseOnly: இந்த மூலம் உலாவுவதற்கு மட்டுமே; பதிவிறக்க இணையதளத்தைத் திறக்கவும்.
-  mixedSources: முடிவுகள் அனைத்து மூலங்களிலிருந்தும் கலக்கப்பட்டுள்ளன. சில
-    உலாவுவதற்கு மட்டுமே — பதிவிறக்க அவற்றின் இணையதளத்தைத் திறக்கவும்.
+  mixedSources: முடிவுகள் அனைத்து மூலங்களிலிருந்தும் கலக்கப்பட்டுள்ளன. சில உலாவுவதற்கு மட்டுமே — பதிவிறக்க அவற்றின் இணையதளத்தைத் திறக்கவும்.
   formats:
     structure: Vanilla கட்டமைப்பு
   preview:
@@ -1952,20 +1693,17 @@ blueprint:
     loading: முற்காட்சி ஏற்றப்படுகிறது...
     empty: காண்பிக்க இந்த புளூபிரிண்ட்டில் தொகுதிகள் எதுவும் இல்லை.
     hint: '{count} தொகுதிகள் · {x}×{y}×{z}'
-    controls: 'WASD: நகர்வு · Space/Shift: மேலே/கீழே · இழுத்தல்: பார்வை · ஸ்க்ரோல்:
-      பெரிதாக்குதல்'
+    controls: 'WASD: நகர்வு · Space/Shift: மேலே/கீழே · இழுத்தல்: பார்வை · ஸ்க்ரோல்: பெரிதாக்குதல்'
   convert:
     title: வடிவத்தை மாற்று
-    hint: இந்த புளூபிரிண்ட்டை மற்றொரு வடிவத்திற்கு மாற்றவும். ஒரு புதிய கோப்பு
-      உருவாக்கப்படும்.
+    hint: இந்த புளூபிரிண்ட்டை மற்றொரு வடிவத்திற்கு மாற்றவும். ஒரு புதிய கோப்பு உருவாக்கப்படும்.
     target: இலக்கு வடிவம்
     action: மாற்று
   replace:
     title: தொகுதிகளை மாற்று
     simple: எளிய
     precise: துல்லியமான
-    simpleHint: தற்போதுள்ள தொகுதி நிலை பண்புகளை வைத்துக்கொண்டு, தொகுதி ஐடி மூலம்
-      மட்டுமே பொருத்தவும்.
+    simpleHint: தற்போதுள்ள தொகுதி நிலை பண்புகளை வைத்துக்கொண்டு, தொகுதி ஐடி மூலம் மட்டுமே பொருத்தவும்.
     preciseHint: முழு தொகுதி நிலையை (ஐடி + பண்புகள்) பொருத்தி அதை முழுமையாக மாற்றவும்.
     from: இருந்து
     to: வரை
@@ -1976,21 +1714,15 @@ resourcepack:
   compatible: '{version} உடன் இணக்கமான வடிவம் {format}'
   defaultDescription: Minecraft இன் இயல்புநிலை தோற்றம் மற்றும் உணர்வு
   delete:
-    content: இது வட்டில் இருந்து ஆதாரத் தொகுப்பு கோப்பை அகற்றும், இதை நாம்
-      செயல்தவிர்க்க முடியாது. இதைச் செய்ய விரும்புகிறீர்களா?
+    content: இது வட்டில் இருந்து ஆதாரத் தொகுப்பு கோப்பை அகற்றும், இதை நாம் செயல்தவிர்க்க முடியாது. இதைச் செய்ய விரும்புகிறீர்களா?
     title: ஆதாரத் தொகுப்பை அழி
   dropHint: இறக்குமதி செய்ய ஆதாரத் தொகுப்பின் கோப்புறை/ஜிப் கோப்பை இங்கே இழுத்து விடவும்.
   enable: '{count} ஆதாரத் தொகுப்புகள் இயக்கப்பட்டுள்ளன'
-  incompatible: பொருந்தாத வளப் தொகுப்பு வடிவமைப்பு ({format}). {accept}
-    ஆதரிக்கப்படுகிறது. தற்போதையது {actual}.
+  incompatible: பொருந்தாத வளப் தொகுப்பு வடிவமைப்பு ({format}). {accept} ஆதரிக்கப்படுகிறது. தற்போதையது {actual}.
   name: ஆதாரத் தொகுப்பு | ஆதாரத் தொகுப்புகள்
   linkShared: இன்ஸ்டன்ஸ்களில் ஆதாரத் தொகுப்புகளைப் பகிரவும்
-  linkSharedHint: இந்த இன்ஸ்டன்ஸின் resourcepacks கோப்புறையை உலகளாவிய பகிரப்பட்ட
-    கோப்புறையுடன் இணைக்கவும், இதனால் அனைத்து இன்ஸ்டன்ஸ்களும் ஒரே ஆதாரத்
-    தொகுப்புகளைப் பார்க்கும். தற்போதுள்ள தொகுப்புகள் பகிரப்பட்ட கோப்புறையில்
-    இணைக்கப்படும்.
-  noLocalPacksFound: உங்கள் தேடலுக்குப் பொருந்தும் உள்ளூர் ஆதாரத் தொகுப்புகள்
-    எதுவும் கிடைக்கவில்லை.
+  linkSharedHint: இந்த இன்ஸ்டன்ஸின் resourcepacks கோப்புறையை உலகளாவிய பகிரப்பட்ட கோப்புறையுடன் இணைக்கவும், இதனால் அனைத்து இன்ஸ்டன்ஸ்களும் ஒரே ஆதாரத் தொகுப்புகளைப் பார்க்கும். தற்போதுள்ள தொகுப்புகள் பகிரப்பட்ட கோப்புறையில் இணைக்கப்படும்.
+  noLocalPacksFound: உங்கள் தேடலுக்குப் பொருந்தும் உள்ளூர் ஆதாரத் தொகுப்புகள் எதுவும் கிடைக்கவில்லை.
   noPacks: ஆதாரத் தொகுப்புகள் எதுவும் கிடைக்கவில்லை
   noPacksInstalled: நீங்கள் எந்த ஆதாரத் தொகுப்புகளையும் நிறுவவில்லை.
   search: ஆதாரத் தொகுப்புகளைத் தேடு...
@@ -2007,8 +1739,7 @@ save:
     zoomOut: சிறிதாக்கு
     loading: முன்னேற்றம் ஏற்றப்படுகிறது…
     noData: முன்னேற்றம் எதுவும் இல்லை
-    noDataHint: சாதனைகள், புள்ளிவிவரங்கள் மற்றும் பணிகளின் முன்னேற்றத்தைப் பதிவு
-      செய்ய இந்த உலகில் விளையாடுங்கள்.
+    noDataHint: சாதனைகள், புள்ளிவிவரங்கள் மற்றும் பணிகளின் முன்னேற்றத்தைப் பதிவு செய்ய இந்த உலகில் விளையாடுங்கள்.
     quests: பணிகள்
     advancements: சாதனைகள்
     done: முடிந்தது
@@ -2024,15 +1755,13 @@ save:
     name: உலக சேமிப்பை நகலெடு
   createNew: புதிய உலகை உருவாக்கு
   createdWorlds: உங்களிடம் {count} உலகங்கள் உள்ளன
-  deleteHint: இந்தச் செயல்பாட்டை மாற்றியமைக்க முடியாது. சேமிப்புத் தரவை எப்போதும்
-    இழப்பீர்கள். இந்த உலக சேமிப்பை அழிக்க வேண்டுமா?
+  deleteHint: இந்தச் செயல்பாட்டை மாற்றியமைக்க முடியாது. சேமிப்புத் தரவை எப்போதும் இழப்பீர்கள். இந்த உலக சேமிப்பை அழிக்க வேண்டுமா?
   deleteTitle: உலக சேமிப்பை அழி
   difficulty: கடினத்தன்மை
   dropHint: இறக்குமதி செய்ய உலக சேமிப்பு ஜிப் கோப்பை இங்கே இழுக்கவும்
   datapack:
     name: தரவுத் தொகுப்பு | தரவுத் தொகுப்புகள்
-    noSaveHint: இந்த தரவுத் தொகுப்பை நிறுவ முதலில் ஒரு உலகத்தை உருவாக்கவும் அல்லது
-      தேர்ந்தெடுக்கவும்
+    noSaveHint: இந்த தரவுத் தொகுப்பை நிறுவ முதலில் ஒரு உலகத்தை உருவாக்கவும் அல்லது தேர்ந்தெடுக்கவும்
     packFormat: 'தொகுப்பு வடிவம்: {format}'
     imported: '{save} இல் தரவுத் தொகுப்பு இறக்குமதி செய்யப்பட்டது'
   duplicate: நகல் உலக சேமிப்பு
@@ -2042,10 +1771,7 @@ save:
   gameMode: விளையாட்டு முறை
   independent: இன்ஸ்டன்ஸ் தனித்தனி உலக சேமிப்பு கோப்புறையைப் பயன்படுத்துகிறது
   linkShared: இன்ஸ்டன்ஸ்களில் உலக சேமிப்புகளைப் பகிரவும்
-  linkSharedHint: இந்த இன்ஸ்டன்ஸின் saves கோப்புறையை உலகளாவிய பகிரப்பட்ட
-    கோப்புறையுடன் இணைக்கவும், இதனால் அனைத்து இன்ஸ்டன்ஸ்களும் ஒரே உலகங்களைப்
-    பகிர்ந்து கொள்ளும். தற்போதுள்ள உலக சேமிப்புகள் பகிரப்பட்ட கோப்புறையில்
-    இணைக்கப்படும்.
+  linkSharedHint: இந்த இன்ஸ்டன்ஸின் saves கோப்புறையை உலகளாவிய பகிரப்பட்ட கோப்புறையுடன் இணைக்கவும், இதனால் அனைத்து இன்ஸ்டன்ஸ்களும் ஒரே உலகங்களைப் பகிர்ந்து கொள்ளும். தற்போதுள்ள உலக சேமிப்புகள் பகிரப்பட்ட கோப்புறையில் இணைக்கப்படும்.
   launchOnStartupUnsupported: Minecraft 1.20+ தேவை. இந்த இன்ஸ்டன்ஸ் {version} பயன்படுத்துகிறது.
   pinnedHeader: 'பொருத்தப்பட்டது: {name}'
   launchTargetHint: "நேரடியாக இந்த உலகில் தொடங்குகிறது"
@@ -2070,15 +1796,11 @@ save:
   clearSelection: தேர்வை நீக்கு
   copyChunks: துண்டுகளை நகலெடு
   pasteChunks: '{count} துண்டுகளை ஒட்டு'
-  pasteChunksPlaceHint: '{count} துண்டுகளை நிலைநிறுத்த மவுஸை நகர்த்தி, பின்
-    ஒட்டுவதற்கு கிளிக் செய்யவும். இலக்கில் இருக்கும் தற்போதைய துண்டுகள்
-    மேலெழுதப்படும். ரத்து செய்ய Esc ஐ அழுத்தவும்.'
+  pasteChunksPlaceHint: '{count} துண்டுகளை நிலைநிறுத்த மவுஸை நகர்த்தி, பின் ஒட்டுவதற்கு கிளிக் செய்யவும். இலக்கில் இருக்கும் தற்போதைய துண்டுகள் மேலெழுதப்படும். ரத்து செய்ய Esc ஐ அழுத்தவும்.'
   pasteChunksCancel: ரத்துசெய்
   deleteChunks: துண்டுகளை அழி
   deleteChunksTitle: தேர்ந்தெடுக்கப்பட்ட துண்டுகளை அழி
-  deleteChunksHint: '{count} தேர்ந்தெடுக்கப்பட்ட துண்டுகளை அழிக்க வேண்டுமா? இதை
-    மாற்றியமைக்க முடியாது. அடுத்த முறை விளையாட்டில் இப்பகுதி ஏற்றப்படும்போது
-    துண்டுகள் மீண்டும் உருவாக்கப்படும்.'
+  deleteChunksHint: '{count} தேர்ந்தெடுக்கப்பட்ட துண்டுகளை அழிக்க வேண்டுமா? இதை மாற்றியமைக்க முடியாது. அடுத்த முறை விளையாட்டில் இப்பகுதி ஏற்றப்படும்போது துண்டுகள் மீண்டும் உருவாக்கப்படும்.'
   mapLoading: வரைபடம் ஏற்றப்படுகிறது…
   noRegions: முற்காண்பதற்கு இந்த உலகில் உருவாக்கப்பட்ட பிராந்தியங்கள் எதுவும் இல்லை.
   dimOverworld: மேல் உலகம் (Overworld)
@@ -2113,10 +1835,8 @@ screenshots:
   title: திரைப்பிடிப்புகள் மற்றும் புகைப்படங்கள்
   manage: திரைப்பிடிப்பு மேலாளர்
   emptyTitle: இன்னும் திரைப்பிடிப்புகள் இல்லை
-  emptyDescription: திரைப்பிடிப்புகளைப் பிடிக்க விளையாட்டில் F2 ஐ அழுத்தவும்,
-    அல்லது உங்கள் புகைப்படங்களை கைமுறையாக இறக்குமதி செய்யவும்.
-  dropHint: கேலரியில் சேர்க்க புகைப்படங்கள் அல்லது திரைப்பிடிப்புகளை இங்கே
-    இழுத்துப் போடவும்
+  emptyDescription: திரைப்பிடிப்புகளைப் பிடிக்க விளையாட்டில் F2 ஐ அழுத்தவும், அல்லது உங்கள் புகைப்படங்களை கைமுறையாக இறக்குமதி செய்யவும்.
+  dropHint: கேலரியில் சேர்க்க புகைப்படங்கள் அல்லது திரைப்பிடிப்புகளை இங்கே இழுத்துப் போடவும்
   backToHome: முகப்பிற்குத் திரும்பு
   import: புகைப்படங்களைச் சேர்
   images: படங்கள்
@@ -2133,8 +1853,7 @@ screenshots:
   exportSelectedTitle: ஏற்றுமதி கோப்புறையைத் தேர்ந்தெடு
   exportSelectedSuccess: '{count} திரைப்பிடிப்புகள் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டன'
   deleteConfirmTitle: திரைப்பிடிப்புகளை நீக்கவா?
-  deleteConfirmMessage: '{count} திரைப்பிடிப்புகளை நிச்சயமாக நீக்க
-    விரும்புகிறீர்களா? இதை மீட்டமைக்க முடியாது.'
+  deleteConfirmMessage: '{count} திரைப்பிடிப்புகளை நிச்சயமாக நீக்க விரும்புகிறீர்களா? இதை மீட்டமைக்க முடியாது.'
   deleteSuccess: திரைப்பிடிப்புகள் வெற்றிகரமாக நீக்கப்பட்டன
   selectedCount: 'தேர்ந்தெடுக்கப்பட்டது: {count}'
   selectAll: அனைத்தையும் தேர்ந்தெடு
@@ -2158,8 +1877,7 @@ screenshots:
   editorTitle: திரைப்பிடிப்பைத் திருத்து
   layer: அடுக்கு (Layer)
   dragToMove: நகர்த்த இழுக்கவும்
-  transformHint: நகர்த்த தேர்வை இழுக்கவும் • மறுஅளவிட கைப்பிடிகளை இழுக்கவும் •
-    உறுதிப்படுத்த Enter ஐ அழுத்தவும்
+  transformHint: நகர்த்த தேர்வை இழுக்கவும் • மறுஅளவிட கைப்பிடிகளை இழுக்கவும் • உறுதிப்படுத்த Enter ஐ அழுத்தவும்
   customColor: தனிப்பயன் வண்ணம்
   fill: நிரப்பு (Fill)
   brushPreview: தூரிகை அளவு முன்னோட்டம்
@@ -2238,18 +1956,14 @@ server:
   boundUpstreamHint: இந்த நிகழ்வு இணைக்கப்பட்ட சேவையகத்தின் Minecraft பதிப்பைப் பின்தொடரும்.
   creationHint: சேவையக முகவரியை நிரப்பி, சேவையகத்தை பிங் செய்யவும்
   editServer: சேவையகத்தைத் திருத்து
-  emptyHint: இந்த நிகழ்வின் servers.dat-ல் சேவையகங்கள் எதுவும் இல்லை. தொடங்க
-    ஒன்றைச் சேர்க்கவும்.
+  emptyHint: இந்த நிகழ்வின் servers.dat-ல் சேவையகங்கள் எதுவும் இல்லை. தொடங்க ஒன்றைச் சேர்க்கவும்.
   entryCount: '{count} சேவையகம்'
   expectedVersions: ஆதரிக்கப்படும் பதிப்புகள்
   export: சேவையகத்தை ஏற்றுமதி செய்
-  exportNoFilesHint: சேவையக கோப்புகள் எதுவும் கிடைக்கவில்லை. சில கோப்புகளை
-    உருவாக்க உள்ளூரில் ஒரு முறை சேவையகத்தை இயக்கலாம்.
-  exportStandaloneHint: "தனிப்பயன் சேவையகக் கோப்புகள் இன்னும் இல்லை — ஏற்றுமதி
-    இந்த நிகழ்விலிருந்து {count} சேவையக-ஏற்புடைய கோப்புகளை இணைக்கும்."
+  exportNoFilesHint: சேவையக கோப்புகள் எதுவும் கிடைக்கவில்லை. சில கோப்புகளை உருவாக்க உள்ளூரில் ஒரு முறை சேவையகத்தை இயக்கலாம்.
+  exportStandaloneHint: "தனிப்பயன் சேவையகக் கோப்புகள் இன்னும் இல்லை — ஏற்றுமதி இந்த நிகழ்விலிருந்து {count} சேவையக-ஏற்புடைய கோப்புகளை இணைக்கும்."
   exportOption: சேவையக ஏற்றுமதி விருப்பங்கள்
-  exportSSHAuthenticationFailed: அனைத்து அங்கீகார முறைகளும் தோல்வியடைந்தன.
-    பயனர்பெயர்/கடவுச்சொல் அல்லது தனிப்பட்ட விசையைச் சரிபார்க்கவும்.
+  exportSSHAuthenticationFailed: அனைத்து அங்கீகார முறைகளும் தோல்வியடைந்தன. பயனர்பெயர்/கடவுச்சொல் அல்லது தனிப்பட்ட விசையைச் சரிபார்க்கவும்.
   exportSSHOptions: SSH விருப்பங்கள்
   exportSSHPrivateKeyPath: SSH தனியார் விசை பாதை
   exportSSHRemotePath: தொலைதூர சேவையக பாதை
@@ -2263,8 +1977,7 @@ server:
   ipAddress: ஐபி முகவரி
   launchClient: அதற்குப் பதிலாக கிளையண்டைத் தொடங்கு
   launchPinned: பின்தொடரப்பட்டது
-  launchTargetHint: இந்த நிகழ்வு நேரடியாக பின் செய்யப்பட்ட சேவையகத்துடன் இணைகிறது.
-    கிளையண்டிற்கு மாறவா?
+  launchTargetHint: இந்த நிகழ்வு நேரடியாக பின் செய்யப்பட்ட சேவையகத்துடன் இணைகிறது. கிளையண்டிற்கு மாறவா?
   maxPlayers: அதிகபட்ச வீரர்கள்
   motd: சேவையகத்தின் MOTD
   nameHint: மல்டிபிளேயர் பட்டியலில் காட்டப்படும் பெயர்
@@ -2302,8 +2015,7 @@ server:
   remoteNoWorldSelected: எந்த உலகமும் தேர்ந்தெடுக்கப்படவில்லை
   remoteJavaRequired: தொலை லினக்ஸ் கணினியில் Java கிடைக்கவில்லை.
   remoteLinuxRequired: SSH வழியாக லினக்ஸ் இலக்குகள் மட்டுமே ஆதரிக்கப்படுகின்றன.
-  remoteNotConfiguredHint: நிலை, சேவைக் கட்டுப்பாடு மற்றும் பதிவுகளை இயக்க மேலே
-    உள்ள விவரங்களை நிரப்பவும்.
+  remoteNotConfiguredHint: நிலை, சேவைக் கட்டுப்பாடு மற்றும் பதிவுகளை இயக்க மேலே உள்ள விவரங்களை நிரப்பவும்.
   remotePathNotWritable: தொலை சேவையக அடைவு எழுதக்கூடியதாக இல்லை.
   remotePathWritable: அடைவு எழுதக்கூடியது
   remotePolicyInitialize: ஒரு முறை தொடங்கவும்
@@ -2326,8 +2038,7 @@ server:
   remoteRememberCredentials: விவரங்களை நினைவில் கொள்க
   remoteReconcileReady: இலக்கு இந்த நிகழ்வோடு பொருந்துகிறது மற்றும் கன்சோல் இணைக்கப்பட்டுள்ளது.
   remoteRestartService: சேவையை மறுதொடக்கம் செய்
-  remoteSavedCredentialsHint: சேமிக்கப்பட்ட விவரங்கள் பயன்பாட்டில் உள்ளன — மாற்ற
-    விரும்பினால் தட்டச்சு செய்க.
+  remoteSavedCredentialsHint: சேமிக்கப்பட்ட விவரங்கள் பயன்பாட்டில் உள்ளன — மாற்ற விரும்பினால் தட்டச்சு செய்க.
   remoteService: systemd சேவை
   remoteServiceActive: செயலில் உள்ளது
   remoteServerInstalled: சேவையக கோப்புகள் நிறுவப்பட்டன
@@ -2388,34 +2099,26 @@ server:
   versionHint: பிங் செய்ய வேண்டிய Minecraft பதிப்பு
   worldPreserve: இலக்கு உலகத்தைப் பாதுகாக்கவும்
   targetTogether: "XMCL Together"
-  targetTogetherHint: "XMCL Together வழியாக நிர்வகிக்கப்படும் கிளவுட் சர்வர் —
-    இந்த நிகழ்வின் மோட்பேக்கை நிறுவி, இயங்கும் போது மட்டும் கட்டணம்
-    செலுத்துங்கள்."
+  targetTogetherHint: "XMCL Together வழியாக நிர்வகிக்கப்படும் கிளவுட் சர்வர் — இந்த நிகழ்வின் மோட்பேக்கை நிறுவி, இயங்கும் போது மட்டும் கட்டணம் செலுத்துங்கள்."
 serverStatus:
   nohost: ஹோஸ்டைக் கண்டறிய முடியவில்லை!
   ping: பிங் செய்யப்படுகிறது...
   refuse: சேவையகம் மறுத்துவிட்டது!
   timeout: சேவையக இணைப்பு காலாவதியானது!
 setting:
-  aboutLauncherNotice: இது அதிகாரப்பூர்வ MINECRAFT தயாரிப்பு அல்ல. MOJANG அல்லது
-    MICROSOFT ஆல் அங்கீகரிக்கப்படவில்லை அல்லது அவற்றுடன் தொடர்புடையது அல்ல.
+  aboutLauncherNotice: இது அதிகாரப்பூர்வ MINECRAFT தயாரிப்பு அல்ல. MOJANG அல்லது MICROSOFT ஆல் அங்கீகரிக்கப்படவில்லை அல்லது அவற்றுடன் தொடர்புடையது அல்ல.
   about: பற்றி
-  aboutBmclDescription: சீன நிலப்பரப்பில் உள்ள பயனர்களுக்கு வசதியான பதிவிறக்கங்களை
-    BMCL API வழங்குகிறது
+  aboutBmclDescription: சீன நிலப்பரப்பில் உள்ள பயனர்களுக்கு வசதியான பதிவிறக்கங்களை BMCL API வழங்குகிறது
   aboutContributors: 🧑‍💻 பங்களிப்பாளர்கள் 🧑‍💻
-  aboutDenoDescription: சேவையகமற்ற ஜாவாஸ்கிரிப்ட் பயன்பாடுகளுக்காக Deno Deploy இன்
-    எளிதான தளத்தை XMCL பயன்படுத்துகிறது
+  aboutDenoDescription: சேவையகமற்ற ஜாவாஸ்கிரிப்ட் பயன்பாடுகளுக்காக Deno Deploy இன் எளிதான தளத்தை XMCL பயன்படுத்துகிறது
   aboutLicense: எம்ஐடி உரிமம் (MIT LICENSE)
-  aboutLicenseInfo: விண்டோஸில் இலவச குறியீடு கையொப்பமிடுதல் SignPath.io
-    வழங்குகிறது, சான்றிதழ் SignPath அறக்கட்டளையால் வழங்கப்படுகிறது
+  aboutLicenseInfo: விண்டோஸில் இலவச குறியீடு கையொப்பமிடுதல் SignPath.io வழங்குகிறது, சான்றிதழ் SignPath அறக்கட்டளையால் வழங்கப்படுகிறது
   aboutSponsors: 😇 ஸ்பான்சர்கள் 😇
   advancedJavaOptions: மேம்பட்ட ஜாவா விருப்பங்கள்
   advancedSettings: மேம்பட்ட அமைப்புகள்
   advancedSettingsHint: ஆபத்தான பகுதி - லான்ச்சர் தரவை மீட்டமைக்கவும் அல்லது நிர்வகிக்கவும்
   aiAgentApiKey: AI ஏஜென்ட் API விசை
-  aiAgentApiKeyDescription: OpenAI அல்லது Claude-க்கான கேட்வே போன்ற
-    OpenAI-இணக்கமான வழங்குநரை கட்டமைக்கவும். விசை இந்த சாதனத்தில் உள்ளூரில்
-    சேமிக்கப்படும்.
+  aiAgentApiKeyDescription: OpenAI அல்லது Claude-க்கான கேட்வே போன்ற OpenAI-இணக்கமான வழங்குநரை கட்டமைக்கவும். விசை இந்த சாதனத்தில் உள்ளூரில் சேமிக்கப்படும்.
   aiAgentApiKeyPlaceholder: OpenAI அல்லது Claude வழங்குநரின் API விசை
   aiAgentEndpoint: AI ஏஜென்ட் எண்ட்பாயிண்ட்
   aiAgentEndpointDescription: அரட்டை நிறைவு எண்ட்பாயிண்ட் URL.
@@ -2428,8 +2131,7 @@ setting:
     official: அதிகாரப்பூர்வ (Mojang)
   appearance: தோற்றம்
   appearanceDescription: லான்ச்சரின் தோற்றத்தைத் தனிப்பயனாக்குங்கள்
-  appxUpdateHint: லான்ச்சர் நிறுவியை பதிவிறக்கம் செய்து இயக்கும். பாப்-அப் நிறுவி
-    தோல்வியுற்றால், அதை கைமுறையாக இயக்கவும்.
+  appxUpdateHint: லான்ச்சர் நிறுவியை பதிவிறக்கம் செய்து இயக்கும். பாப்-அப் நிறுவி தோல்வியுற்றால், அதை கைமுறையாக இயக்கவும்.
   authenticationSettings: அங்கீகாரம்
   backdropBlur: பின்னணி மங்கல்
   backgroundColorAbove: பின்னணி நிறத்தை மேலடுக்காகக் காட்டு
@@ -2478,8 +2180,7 @@ setting:
     warningColor: எச்சரிக்கை நிறம்
   customCss:
     advancedDescription: உங்கள் சொந்த CSS மூலம் லாஞ்சரின் தற்போதைய பாணியை மேலெழுதவும்.
-    assistantHint: உங்களுக்குத் தேவையான தோற்றத்தை விவரிக்கவும், உங்களுக்காக நான் CSS
-      எழுதுவேன்.
+    assistantHint: உங்களுக்குத் தேவையான தோற்றத்தை விவரிக்கவும், உங்களுக்காக நான் CSS எழுதுவேன்.
     assistantSuggestion1: பக்கப் பட்டியை அரை-ஒளிஊடுருவக்கூடியதாக ஆக்குங்கள்
     assistantSuggestion2: கார்டுகளுக்கு லேசான சாய்வு பின்னணியைச் சேர்க்கவும்
     assistantTitle: CSS உதவியாளர்
@@ -2488,24 +2189,19 @@ setting:
     globalToggle: தனிப்பயன் CSS மாற்று
     openInDialog: ஏஜென்ட் உரையாடலில் திறக்கவும்
     title: தனிப்பயன் CSS
-    warning: தனிப்பயன் CSS துவக்கியின் எந்தவொரு அம்சத்தையும் தனிப்பயனாக்க உங்களை
-      அனுமதிக்கிறது. நம்பகமற்ற மூலங்களிலிருந்து CSS-ஐ ஒட்டும்போது கவனமாக
-      இருக்கவும், ஏனெனில் இது UI அமைப்பை மாற்றியமைக்கலாம்.
+    warning: தனிப்பயன் CSS துவக்கியின் எந்தவொரு அம்சத்தையும் தனிப்பயனாக்க உங்களை அனுமதிக்கிறது. நம்பகமற்ற மூலங்களிலிருந்து CSS-ஐ ஒட்டும்போது கவனமாக இருக்கவும், ஏனெனில் இது UI அமைப்பை மாற்றியமைக்கலாம்.
   darkTheme: தீம்
   darkThemeDescription: இருண்ட அல்லது ஒளி தீம் இடையே தேர்வு செய்யவும்
   devModeLabel: தேவ்
   developerMode: டெவலப்பர் பயன்முறை
   developerModeDescription: டெவலப்பர் பயன்முறை என்பது உங்கள் சொந்த மோட்களைச் சோதிப்பதற்கானது
   apiEnvironment: API சூழல்
-  apiEnvironmentDescription: இணைக்க வேண்டிய XMCL பின்தளச் சூழலைத்
-    தேர்ந்தெடுக்கவும். Staging தனிமைப்படுத்தப்பட்ட சோதனை சேவையகங்களையும் தனி
-    கணக்கு அமர்வுகளையும் பயன்படுத்துகிறது; நடைமுறைப்படுத்த மறுதொடக்கம் தேவை.
+  apiEnvironmentDescription: இணைக்க வேண்டிய XMCL பின்தளச் சூழலைத் தேர்ந்தெடுக்கவும். Staging தனிமைப்படுத்தப்பட்ட சோதனை சேவையகங்களையும் தனி கணக்கு அமர்வுகளையும் பயன்படுத்துகிறது; நடைமுறைப்படுத்த மறுதொடக்கம் தேவை.
   apiEnvironmentOverriddenDescription: இந்த அமர்வுக்கு XMCL_API_ENV சூழல் மாறியால் கட்டுப்படுத்தப்படுகிறது.
   apiEnvironmentProduction: உற்பத்தி (xmcl.app)
   apiEnvironmentStaging: 'சோதனை (*-staging.xmcl.app)'
   apiEnvironmentStagingBadge: STAGING
-  apiEnvironmentStagingTooltip: XMCL Staging API-களுடன் இணைக்கப்பட்டுள்ளது
-    (api/ai/signaling-staging.xmcl.app). அமைப்புகளைத் திறக்க கிளிக் செய்யவும்.
+  apiEnvironmentStagingTooltip: XMCL Staging API-களுடன் இணைக்கப்பட்டுள்ளது (api/ai/signaling-staging.xmcl.app). அமைப்புகளைத் திறக்க கிளிக் செய்யவும்.
   apiEnvironmentRestartHint: புதிய API சூழலை நடைமுறைப்படுத்த XMCL-ஐ மறுதொடக்கம் செய்யவும்.
   apiEnvironmentRestartNow: இப்போது மறுதொடக்கம் செய்
   disableTelemetry: டெலிமெட்ரியை முடக்கு
@@ -2515,27 +2211,22 @@ setting:
   enableDiscord: டிஸ்கார்ட் பிரசன்ஸை இயக்கு
   enableDiscordDescription: இது துவக்கியில் டிஸ்கார்ட் நிலையை மேம்படுத்தும்
   enableSandbox: செயல்முறை சாண்ட்பாக்ஸை இயக்கு
-  enableSandboxDescription: முக்கியமான கோப்புகளைப் பாதுகாக்க OS சாண்ட்பாக்சிங்
-    (AppContainer / Seatbelt / Bubblewrap) மூலம் Minecraft செயல்முறைகளைத்
-    தனிமைப்படுத்துக.
+  enableSandboxDescription: முக்கியமான கோப்புகளைப் பாதுகாக்க OS சாண்ட்பாக்சிங் (AppContainer / Seatbelt / Bubblewrap) மூலம் Minecraft செயல்முறைகளைத் தனிமைப்படுத்துக.
   enterUrl: URL ஐ உள்ளிடவும்
   exportSettings: அமைப்புகளை ஏற்றுமதி செய்
   exportSettingsHint: உங்கள் தற்போதைய அமைப்புகளை ஒரு கோப்பில் சேமிக்கவும்
   general: பொதுவானது
   githubRelease: கிட்ஹப் வெளியீடு
   globalJava: விருப்பமான Java
-  globalJavaHint: தானியங்கு பயன்முறையில் இந்த Java முதலில் முயற்சிக்கப்படும்,
-    விளையாட்டு பதிப்புடன் பொருந்தாதபோது மட்டுமே தானியங்கு கண்டறிதலுக்கு மாறும்.
+  globalJavaHint: தானியங்கு பயன்முறையில் இந்த Java முதலில் முயற்சிக்கப்படும், விளையாட்டு பதிப்புடன் பொருந்தாதபோது மட்டுமே தானியங்கு கண்டறிதலுக்கு மாறும்.
   globalSetting: உலகளாவிய நிகழ்வு அமைப்பு
   globalSettingHint: நிகழ்வு இயல்பாக இந்த அமைப்புகளை பயன்படுத்தும்.
   importSettings: அமைப்புகளை இறக்குமதி செய்
   importSettingsHint: முன்பு ஏற்றுமதி செய்யப்பட்ட கோப்பிலிருந்து அமைப்புகளை ஏற்றவும்
   installJava: ஜாவாவை நிறுவு
   instanceTheme:
-    activeDescription: இந்த நிகழ்வு தனிப்பயன் தீம்களைப் பயன்படுத்துகிறது. உலகளாவிய
-      தீமிற்கு மாற இதை நீங்கள் நீக்கலாம்.
-    description: இந்த நிகழ்விற்கு தனிப்பயன் தீமை இயக்கவும். இது தற்போதைய உலகளாவிய
-      தீமின் நகலை உருவாக்கும்.
+    activeDescription: இந்த நிகழ்வு தனிப்பயன் தீம்களைப் பயன்படுத்துகிறது. உலகளாவிய தீமிற்கு மாற இதை நீங்கள் நீக்கலாம்.
+    description: இந்த நிகழ்விற்கு தனிப்பயன் தீமை இயக்கவும். இது தற்போதைய உலகளாவிய தீமின் நகலை உருவாக்கும்.
     name: நிகழ்வு தீம்
   java: ஜாவா அமைப்புகள்
   javaInstaller:
@@ -2554,11 +2245,9 @@ setting:
   layoutDescription: உங்களுக்கு விருப்பமான இடைமுக பாணியைத் தேர்வு செய்யவும்
   layoutTitle: இடைமுக தளவமைப்பு
   expandNewInstances: 'புதிய நிகழ்வுகளை விரிவான காட்சியில் திற'
-  expandNewInstancesDescription: 'புதிய நிகழ்வுகள் விரிவான முகப்புப் பலகையில்
-    திறக்கும். ஏற்கனவே உள்ள நிகழ்வுகளின் தளவமைப்பு மாறாது.'
+  expandNewInstancesDescription: 'புதிய நிகழ்வுகள் விரிவான முகப்புப் பலகையில் திறக்கும். ஏற்கனவே உள்ள நிகழ்வுகளின் தளவமைப்பு மாறாது.'
   modrinthLayout: 'Modrinth பாணி நிகழ்வு காட்சி'
-  modrinthLayoutDescription: 'இயல்புநிலை டாஷ்போர்டுக்குப் பதிலாக Modrinth செயலி
-    பாணியில் தலைப்பு மற்றும் தாவல் பட்டையுடன் நிகழ்வுகளைக் காட்டு.'
+  modrinthLayoutDescription: 'இயல்புநிலை டாஷ்போர்டுக்குப் பதிலாக Modrinth செயலி பாணியில் தலைப்பு மற்றும் தாவல் பட்டையுடன் நிகழ்வுகளைக் காட்டு.'
   modrinthLayoutOverview: 'மேலோட்டம்'
   linuxEnableDedicatedGPUOptimization: பிரத்யேக கிராபிக்ஸ் செயலி ஒதுக்கீடு
   linuxEnableDedicatedGPUOptimizationDescription: இந்த விருப்பம் மைன்கிராஃப்ட் செயல்முறைக்கு பிரத்யேக GPU-வை ஒதுக்குகிறது.
@@ -2567,36 +2256,26 @@ setting:
   livePreview: நேரடி முன்னோட்டம்
   location: சேமிப்பக இருப்பிடம்
   linkedDirectoriesPrimary: முதன்மை
-  linkedDirectoriesDescription: உங்கள் முதன்மை விளையாட்டுக் கோப்புறையை
-    நிர்வகித்து, நகலெடுக்காமல் நேரடியாக நிகழ்வுகள், மோட்கள் மற்றும் சேமிப்புகளை
-    ஏற்ற கூடுதல் மைன்கிராஃப்ட் கோப்புறைகளை இணைக்கவும்
+  linkedDirectoriesDescription: உங்கள் முதன்மை விளையாட்டுக் கோப்புறையை நிர்வகித்து, நகலெடுக்காமல் நேரடியாக நிகழ்வுகள், மோட்கள் மற்றும் சேமிப்புகளை ஏற்ற கூடுதல் மைன்கிராஃப்ட் கோப்புறைகளை இணைக்கவும்
   linkedDirectoriesAdd: கோப்புறையைச் சேர்
   linkedDirectoriesScanAll: அனைத்தையும் மீண்டும் வருடு
   linkedDirectoriesScan: கோப்புறையை மீண்டும் வருடு
   linkedDirectoriesRename: கோப்புறையின் பெயரை மாற்று
   linkedDirectoriesCount: '{count} நிகழ்வுகள்'
   linkedDirectoriesUnlink: கோப்புறை இணைப்பை நீக்கு
-  linkedDirectoriesUnlinkHint: துவக்கியிலிருந்து கோப்புறையைத் துண்டிக்கவும்
-    (வட்டில் உள்ள கோப்புகள் நீக்கப்படாது)
+  linkedDirectoriesUnlinkHint: துவக்கியிலிருந்து கோப்புறையைத் துண்டிக்கவும் (வட்டில் உள்ள கோப்புகள் நீக்கப்படாது)
   linkedDirectoriesAdded: '"{name}" இணைக்கப்பட்டது ({count} நிகழ்வுகள் கண்டறியப்பட்டன)'
   linkedDirectoriesScanned: வருடல் முடிந்தது ({count} நிகழ்வுகள் செயலில் உள்ளன)
-  linkedDirectoriesManagedError: இந்தக் கோப்புறை ஏற்கனவே உங்கள் முதன்மை
-    விளையாட்டுக் கோப்புறையாக அமைக்கப்பட்டுள்ளது
+  linkedDirectoriesManagedError: இந்தக் கோப்புறை ஏற்கனவே உங்கள் முதன்மை விளையாட்டுக் கோப்புறையாக அமைக்கப்பட்டுள்ளது
   linkedDirectoriesAddError: தேர்ந்தெடுக்கப்பட்ட கோப்புறையை இணைப்பதில் தோல்வி
   linkedDirectoriesConflictTitle: நகல் நிகழ்வுகள் கண்டறியப்பட்டன
-  linkedDirectoriesConflictDescription: ஒரே நிகழ்வு பல கோப்புறைகளில்
-    கண்டறியப்பட்டது. எந்தக் கோப்புறைப் பதிப்பைக் காட்ட வேண்டும் என்பதைத்
-    தேர்ந்தெடுக்கவும் (வட்டில் உள்ள கோப்புகள் நீக்கப்படாது).
+  linkedDirectoriesConflictDescription: ஒரே நிகழ்வு பல கோப்புறைகளில் கண்டறியப்பட்டது. எந்தக் கோப்புறைப் பதிப்பைக் காட்ட வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும் (வட்டில் உள்ள கோப்புகள் நீக்கப்படாது).
   linkedDirectoriesConflictKeepBoth: இரண்டு நிகழ்வுகளையும் காட்டு
   linkedDirectoriesConflictApply: தேர்வைப் பயன்படுத்து
-  manualUpdateHint: பதிப்பை தானாகவே புதுப்பிக்க முடியாது. அதிகாரப்பூர்வ
-    வலைத்தளத்திலிருந்து துவக்கியை மீண்டும் பதிவிறக்கவும்!
-  maunalUpdateHint: பதிப்பைத் தானாகப் புதுப்பிக்க முடியாது. வலைத்தளத்திலிருந்து
-    துவக்கியை மீண்டும் பதிவிறக்கவும்!
+  manualUpdateHint: பதிப்பை தானாகவே புதுப்பிக்க முடியாது. அதிகாரப்பூர்வ வலைத்தளத்திலிருந்து துவக்கியை மீண்டும் பதிவிறக்கவும்!
+  maunalUpdateHint: பதிப்பைத் தானாகப் புதுப்பிக்க முடியாது. வலைத்தளத்திலிருந்து துவக்கியை மீண்டும் பதிவிறக்கவும்!
   maxSockets: ஒரு ஹோஸ்ட்டிற்கு
-  maxSocketsDescription: ஒரு ஹோஸ்ட்டிற்கு அல்லது அனைத்து ஹோஸ்ட்களுக்கும்
-    அனுமதிக்கப்படும் அதிகபட்ச சாக்கெட்டுகளின் எண்ணிக்கையைக் கட்டுப்படுத்துங்கள்.
-    0 என்பது வரம்பு இல்லை என்பதைக் குறிக்கிறது.
+  maxSocketsDescription: ஒரு ஹோஸ்ட்டிற்கு அல்லது அனைத்து ஹோஸ்ட்களுக்கும் அனுமதிக்கப்படும் அதிகபட்ச சாக்கெட்டுகளின் எண்ணிக்கையைக் கட்டுப்படுத்துங்கள். 0 என்பது வரம்பு இல்லை என்பதைக் குறிக்கிறது.
   maxSocketsTitle: அதிகபட்ச HTTP சாக்கெட்டுகள்
   memoryAssignment: நினைவக ஒதுக்கீடு
   migrateFromOther: பிற துவக்கியில் இருந்து இறக்குமதி செய்
@@ -2619,18 +2298,14 @@ setting:
     all: அனைத்தும்
     legacy: மரபுப் பதிப்பு மட்டும்
   resetAllSettings: அனைத்து அமைப்புகளையும் மீட்டமை
-  resetAllSettingsConfirmMessage: இது அனைத்து அமைப்புகளையும், கணக்குகளையும்,
-    நிகழ்வுகளையும், குழுக்களையும் மற்றும் தற்காலிக சேமிப்புத் தரவையும்
-    நிரந்தரமாக நீக்கும். இந்தச் செயலைத் திரும்பப் பெற முடியாது. நிச்சயமாகத் தொடர
-    வேண்டுமா?
+  resetAllSettingsConfirmMessage: இது அனைத்து அமைப்புகளையும், கணக்குகளையும், நிகழ்வுகளையும், குழுக்களையும் மற்றும் தற்காலிக சேமிப்புத் தரவையும் நிரந்தரமாக நீக்கும். இந்தச் செயலைத் திரும்பப் பெற முடியாது. நிச்சயமாகத் தொடர வேண்டுமா?
   resetAllSettingsConfirmTitle: அனைத்து அமைப்புகளையும் மீட்டமைக்கவா?
   resetAllSettingsHint: துவக்கியை தொழிற்சாலை அமைப்புகளுக்கு மீட்டமைக்கவும் (அனைத்தையும் நீக்குகிறது)
   resetAllSettingsSuccess: அனைத்து அமைப்புகளும் மீட்டமைக்கப்பட்டுள்ளன. துவக்கி மீண்டும் தொடங்கும்.
   resetSettingsError: 'அமைப்புகளை மீட்டமைப்பதில் பிழை: {error}'
   resetToDefault: இயல்புநிலைக்கு மீட்டமை
   resetTheme: தீமை மீட்டமை
-  resetThemeConfirm: தீமின் நிறங்கள் மற்றும் மங்கல் அமைப்புகளை இயல்புநிலைக்கு
-    மீட்டமைக்கவா? மற்ற தீம் அமைப்புகள் மாற்றப்படாது.
+  resetThemeConfirm: தீமின் நிறங்கள் மற்றும் மங்கல் அமைப்புகளை இயல்புநிலைக்கு மீட்டமைக்கவா? மற்ற தீம் அமைப்புகள் மாற்றப்படாது.
   select: தேர்ந்தெடு
   setAsBackground:
     failed: பின்னணிப் படத்தை அமைப்பதில் தோல்வி
@@ -2682,9 +2357,7 @@ setting:
   sidebarNotchHideDelay: தானாக மறையும் தாமதம்
   sidebarNotchMaxInstances: தெரியும் நிகழ்வுகள்
   sidebarAlwaysVisible: எப்போதும் தெரியும்
-  sidebarDragHint: உருப்படிகளை மறுவரிசைப்படுத்த அல்லது பிரிவுகளுக்கு இடையே நகர்த்த
-    இங்கே அல்லது நேரடியாகப் பக்கப்பட்டியில் இழுக்கவும். அமைப்புகள் எப்போதும்
-    தெரியும்.
+  sidebarDragHint: உருப்படிகளை மறுவரிசைப்படுத்த அல்லது பிரிவுகளுக்கு இடையே நகர்த்த இங்கே அல்லது நேரடியாகப் பக்கப்பட்டியில் இழுக்கவும். அமைப்புகள் எப்போதும் தெரியும்.
   sidebarDragNotchHint: சுதந்திரமாக நகர்த்த இழுக்கவும் அல்லது இணைக்க விளிம்பின் அருகே விடவும்
   sidebarSectionTop: மேல் பிரிவு
   sidebarSectionBottom: கீழ் பிரிவு
@@ -2732,8 +2405,7 @@ setting:
     system: கணினி தீமைப் பயன்படுத்து
   themeExport: தீமை ஏற்றுமதி செய்
   themeBorderRadius: வட்டமான மூலைகள்
-  themeBorderRadiusDescription: கார்டுகள், உரையாடல்கள், மெனுக்கள் மற்றும்
-    பேனல்களுக்கான வட்டமான மூலைகளை இயக்கவும் அல்லது முடக்கவும்.
+  themeBorderRadiusDescription: கார்டுகள், உரையாடல்கள், மெனுக்கள் மற்றும் பேனல்களுக்கான வட்டமான மூலைகளை இயக்கவும் அல்லது முடக்கவும்.
   themeFont: எழுத்துரு
   themeFontDescription: துவக்கியின் எழுத்துருவை மாற்றவும்.
   themeFontUrl: எழுத்துரு URL
@@ -2746,8 +2418,7 @@ setting:
   themeShareDescription: இந்தத் தீமை உங்கள் நண்பருடன் பகிரலாம்.
   themeStore:
     description: உலகளாவிய கருப்பொருட்களை சேமிக்கவும் மற்றும் நிர்வகிக்கவும்
-    loadConfirmMessage: சேமிக்கப்பட்ட கருப்பொருளை ஏற்றுவது உங்கள் தற்போதைய
-      கருப்பொருளை மாற்றும். தேவைப்பட்டால் காப்புப் பிரதி எடுக்கவும்.
+    loadConfirmMessage: சேமிக்கப்பட்ட கருப்பொருளை ஏற்றுவது உங்கள் தற்போதைய கருப்பொருளை மாற்றும். தேவைப்பட்டால் காப்புப் பிரதி எடுக்கவும்.
     loadConfirmTitle: தற்போதைய கருப்பொருளை மாற்றவுமா?
     loadTheme: தீமை ஏற்று
     name: தீம் ஸ்டோர்
@@ -2759,16 +2430,12 @@ setting:
     themeNameHint: இந்த கருப்பொருளை சேமிக்க பயன்படுத்தப்படும் பெயர்
   update: புதுப்பி
   useBmclAPI: BMCL API-ஐப் பயன்படுத்து
-  useBmclAPIDescription: நீங்கள் சீனப் பெருநிலப்பரப்பில் இருக்கும்போது
-    மைன்கிராஃப்ட்டை தரவிறக்க BMCLAPI-ஐப் பயன்படுத்தவும். (நீங்கள் சீனப்
-    பெருநிலப்பரப்பில் இல்லையென்றால் இது உங்களைப் பாதிக்காது)
+  useBmclAPIDescription: நீங்கள் சீனப் பெருநிலப்பரப்பில் இருக்கும்போது மைன்கிராஃப்ட்டை தரவிறக்க BMCLAPI-ஐப் பயன்படுத்தவும். (நீங்கள் சீனப் பெருநிலப்பரப்பில் இல்லையென்றால் இது உங்களைப் பாதிக்காது)
   useProxy: HTTP பதிலியாளர்
   useProxyDescription: http கோரிக்கைக்கான ப்ராக்ஸி சர்வர் முகவரி
   viewBackgroundMusic: இசைகளைப் பார்
   multiplayerTransport: Together போக்குவரத்து
-  multiplayerTransportDescription: Together பயன்படுத்தும் WebRTC செயலாக்கத்தைத்
-    தேர்வுசெய்க. போக்குவரத்தை மாற்றுவது செயலில் உள்ள தோழர்களின் தொடர்பைத்
-    துண்டிக்கும்.
+  multiplayerTransportDescription: Together பயன்படுத்தும் WebRTC செயலாக்கத்தைத் தேர்வுசெய்க. போக்குவரத்தை மாற்றுவது செயலில் உள்ள தோழர்களின் தொடர்பைத் துண்டிக்கும்.
   aiAgentApiKeyClear: விசையை அழி
   aiAgentApiKeyEmpty: உங்கள் API விசையை ஒட்டவும்
   aiAgentApiKeyNotNeeded: தேவையில்லை
@@ -2778,16 +2445,12 @@ setting:
   aiAgentBuiltin: உள்ளமைக்கப்பட்டவை (Built-in)
   aiAgentCustom: தனிப்பயன்
   agentControl: முகவர் கட்டுப்பாடு
-  agentControlDescription: இந்த கணினியில் உள்ள லூப்பேக் MCP சேவையகம். இது
-    உள்நுழையாது, கணக்கு டோக்கன்களைப் படிக்காது. உள்ளூர் கிளையன்ட் துவக்கியின்
-    இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றுள் உள்ள கோப்புகளைத் திருத்தலாம்.
+  agentControlDescription: இந்த கணினியில் உள்ள லூப்பேக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படிக்காது. உள்ளூர் கிளையன்ட் துவக்கியின் இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றுள் உள்ள கோப்புகளைத் திருத்தலாம்.
   agentControlEnabled: முகவர் கட்டுப்பாட்டை இயக்கு
-  agentControlEnabledDescription: துவக்கி இயங்கும்போது 127.0.0.1-இல் கவனிக்கும்.
-    இதை அணைத்தால் சேவையகம் நிற்கும்.
+  agentControlEnabledDescription: துவக்கி இயங்கும்போது 127.0.0.1-இல் கவனிக்கும். இதை அணைத்தால் சேவையகம் நிற்கும்.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED இந்த நிலைமாற்றியை மீறுகிறது.
   agentControlPort: போர்ட்
-  agentControlPortDescription: 0 இயக்க முறைமையிடம் காலியான போர்ட்டைக் கேட்கும்.
-    பிணைக்கப்பட்ட URL கீழே காட்டப்படும்.
+  agentControlPortDescription: 0 இயக்க முறைமையிடம் காலியான போர்ட்டைக் கேட்கும். பிணைக்கப்பட்ட URL கீழே காட்டப்படும்.
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT போர்ட் {port}-ஐப் பயன்படுத்துகிறது.
   agentControlEndpoint: முடிவுப்புள்ளி
   agentControlEndpointOff: கவனிக்கவில்லை
@@ -2796,40 +2459,27 @@ setting:
   appImageSelfMode: XMCL சுய மேலாண்மை (இந்த AppImage எனக்கு சொந்தமானது)
   appImageAutoDownload: புதுப்பிப்புகளை தானாக பதிவிறக்குக
   appImageAutoInstall: வெளியேறும்போது பதிவிறக்கிய புதுப்பிப்புகளை நிறுவுக
-  appImageExternalUpdateHint: பயன்பாட்டு மேலாளர் மூலம் நிறுவியிருந்தால், அதிலேயே
-    புதுப்பித்து வெளிப்புற பயன்முறையைத் தக்கவைக்கவும். இல்லையெனில் தற்போதைய
-    பாதையில் உள்ள AppImage கோப்பை நீங்களே மாற்றவும். வெளிப்புற பயன்முறையில் XMCL
-    புதுப்பிப்புகளைப் பதிவிறக்கவோ நிறுவவோ செய்யாது; பயன்பாட்டு மேலாளரின்
-    பதிவுகளையோ மேசைத்தளப் பதிவுகளையோ மாற்றாது.
-  appImageSelfUpdateHint: பயன்பாட்டு மேலாளர் அல்லாமல் நீங்களே நிர்வகிக்கும்
-    AppImage-க்கு மட்டுமே சுய நிர்வாகத்தைத் தேர்ந்தெடுக்கவும். உள்ளமைக்கப்பட்ட
-    புதுப்பிப்புகளுக்கு AppImage-ன் முழுமையான பாதை தேவை; கோப்பின் பெயரில்
-    பதிப்பு எண் இருக்கக்கூடாது (எடுத்துக்காட்டாக xmcl.AppImage). பெயரில் 0.73.0
-    போன்ற பதிப்பு இருந்தால், XMCL-ஐ மூடி, கோப்பின் பெயரை நீங்களே மாற்றி, உங்கள்
-    மேசைத்தளப் பதிவை அந்த நிலையான பாதைக்குப் புதுப்பித்து, பயன்பாட்டை மீண்டும்
-    தொடங்கவும். அதுவரை புதுப்பிப்புகளைக் கைமுறையாகச் செய்ய வேண்டும். XMCL
-    உங்களுக்காகக் கோப்புகளின் பெயர்களை மாற்றாது. பயன்முறையை மாற்றிய பிறகு
-    புதுப்பிப்புகளை மீண்டும் சரிபார்க்கவும்.
-  themeExportZip: Export .zip
+  appImageExternalUpdateHint: பயன்பாட்டு மேலாளர் மூலம் நிறுவியிருந்தால், அதிலேயே புதுப்பித்து வெளிப்புற பயன்முறையைத் தக்கவைக்கவும். இல்லையெனில் தற்போதைய பாதையில் உள்ள AppImage கோப்பை நீங்களே மாற்றவும். வெளிப்புற பயன்முறையில் XMCL புதுப்பிப்புகளைப் பதிவிறக்கவோ நிறுவவோ செய்யாது; பயன்பாட்டு மேலாளரின் பதிவுகளையோ மேசைத்தளப் பதிவுகளையோ மாற்றாது.
+  appImageSelfUpdateHint: பயன்பாட்டு மேலாளர் அல்லாமல் நீங்களே நிர்வகிக்கும் AppImage-க்கு மட்டுமே சுய நிர்வாகத்தைத் தேர்ந்தெடுக்கவும். உள்ளமைக்கப்பட்ட புதுப்பிப்புகளுக்கு AppImage-ன் முழுமையான பாதை தேவை; கோப்பின் பெயரில் பதிப்பு எண் இருக்கக்கூடாது (எடுத்துக்காட்டாக xmcl.AppImage). பெயரில் 0.73.0 போன்ற பதிப்பு இருந்தால், XMCL-ஐ மூடி, கோப்பின் பெயரை நீங்களே மாற்றி, உங்கள் மேசைத்தளப் பதிவை அந்த நிலையான பாதைக்குப் புதுப்பித்து, பயன்பாட்டை மீண்டும் தொடங்கவும். அதுவரை புதுப்பிப்புகளைக் கைமுறையாகச் செய்ய வேண்டும். XMCL உங்களுக்காகக் கோப்புகளின் பெயர்களை மாற்றாது. பயன்முறையை மாற்றிய பிறகு புதுப்பிப்புகளை மீண்டும் சரிபார்க்கவும்.
+  themeExportZip: ".zip ஆக ஏற்றுமதி செய்"
   communityThemes:
-    title: Community Themes
-    description: Browse, download, and apply themes created by the XMCL community.
-    browse: Browse Themes
-    submit: Submit Theme
-    exportZip: Export .zip
-    searchPlaceholder: Search themes by name, author, or tag…
-    allTags: All
-    loading: Loading community themes…
-    empty: No community themes available yet.
-    noMatch: No themes match your filter.
-    downloads: "{count} downloads"
-    install: Install & Apply
-    reapply: Re-apply Theme
-    loadFailed: Failed to load community themes.
-    installFailed: Failed to install theme.
-    sortNewest: Newest
-    sortOldest: Oldest
-    sortDownloads: Most Downloaded
+    title: "சமூகத் தோற்றங்கள்"
+    description: "XMCL சமூகத்தினர் உருவாக்கிய தோற்றங்களைப் பார்த்து, பதிவிறக்கிப் பயன்படுத்துங்கள்."
+    browse: "தோற்றங்களைப் பார்"
+    submit: "தோற்றத்தைச் சமர்ப்பி"
+    searchPlaceholder: "பெயர், படைப்பாளர் அல்லது குறிச்சொல் மூலம் தேடு…"
+    allTags: "அனைத்தும்"
+    loading: "தோற்றங்கள் ஏற்றப்படுகின்றன…"
+    empty: "இன்னும் தோற்றங்கள் இல்லை."
+    noMatch: "வடிகட்டிக்குப் பொருந்தும் தோற்றங்கள் இல்லை."
+    downloads: "{count} பதிவிறக்கங்கள்"
+    install: "நிறுவிப் பயன்படுத்து"
+    reapply: "மீண்டும் பயன்படுத்து"
+    loadFailed: "தோற்றங்களை ஏற்ற முடியவில்லை."
+    installFailed: "தோற்றத்தை நிறுவ முடியவில்லை."
+    sortDownloads: "அதிகம் பதிவிறக்கப்பட்டவை"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: உலகளாவிய
   globalHint: இந்த அமைப்பு உலகளாவிய அமைப்பைப் பின்பற்றும்
@@ -2837,18 +2487,15 @@ settingLabel:
   localHint: இந்த அமைப்பு தற்போதைய நிகழ்வால் மாற்றப்பட்டது
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout
-      we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
-          access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
-          heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2862,17 +2509,14 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and
-      suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest
-      a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
-      and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2899,8 +2543,7 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any
-      sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2908,8 +2551,7 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate
-      your instances.
+    description: Tell us which launcher you used before so we can help you migrate your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2935,14 +2577,12 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous
-      launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
     storyTitle: Who is joining the adventure?
-    description: உங்கள் விளையாட்டு கணக்கில் உள்நுழையவும். உங்களிடம் ஒன்று இல்லை
-      என்றால், இப்போதைக்கு அதைத் தவிர்க்கலாம்.
+    description: உங்கள் விளையாட்டு கணக்கில் உள்நுழையவும். உங்களிடம் ஒன்று இல்லை என்றால், இப்போதைக்கு அதைத் தவிர்க்கலாம்.
     name: விளையாட்டு கணக்கைச் சேர்
     skip: இப்போதைக்குத் தவிர்
   appearance:
@@ -2950,38 +2590,22 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: தரவு ரூட் என்பது ஒரு பொதுவான .minecraft கோப்பகம் அல்ல. XMCL தரவுக்
-      கோப்பக அமைப்பு அசல் அமைப்பிலிருந்து வேறுபடுவதால், பொதுவான .minecraft
-      கோப்பகத்தை தரவு ரூட்டாகப் பயன்படுத்த நாங்கள் பரிந்துரைக்கவில்லை.
+    description: தரவு ரூட் என்பது ஒரு பொதுவான .minecraft கோப்பகம் அல்ல. XMCL தரவுக் கோப்பக அமைப்பு அசல் அமைப்பிலிருந்து வேறுபடுவதால், பொதுவான .minecraft கோப்பகத்தை தரவு ரூட்டாகப் பயன்படுத்த நாங்கள் பரிந்துரைக்கவில்லை.
     drives: பரிந்துரைக்கப்படும் இருப்பிடங்கள்
     name: தரவுக் கோப்பகத்தை அமை
-  defaultLayoutDescription: இயல்புநிலை தளவமைப்பு விளையாட்டின் "நிகழ்வு" கருத்தை
-    மேம்படுத்த முயற்சிக்கிறது. இது டிஸ்கார்ட் போன்ற பயன்பாடுகளைப் போல
-    தோற்றமளிக்கும். ஸ்டீம் போன்ற பிற விளையாட்டு துவக்கி பயன்பாடுகளாலும் இது
-    ஈர்க்கப்பட்டுள்ளது.
+  defaultLayoutDescription: இயல்புநிலை தளவமைப்பு விளையாட்டின் "நிகழ்வு" கருத்தை மேம்படுத்த முயற்சிக்கிறது. இது டிஸ்கார்ட் போன்ற பயன்பாடுகளைப் போல தோற்றமளிக்கும். ஸ்டீம் போன்ற பிற விளையாட்டு துவக்கி பயன்பாடுகளாலும் இது ஈர்க்கப்பட்டுள்ளது.
   defaultPath: இயல்புநிலை பாதை
   error:
-    badDataRoot: துவக்கி தரவிற்கான செல்லாத கோப்பகம்! தயவுசெய்து வேறு கோப்பகத்தை
-      முயற்சிக்கவும்!
-    exists: தேர்ந்தெடுக்கப்பட்ட கோப்பகம் காலியாக இல்லை. பரவாயில்லை, ஆனால் உங்கள்
-      தரவை காப்புப்பிரதி எடுத்துள்ளீர்கள் என்பதை உறுதிப்படுத்திக் கொள்ளுங்கள்.
-    invalidChar: பாதையில் செல்லாத எழுத்துக்கள் உள்ளன! இது மைன்கிராஃப்ட் தொடங்குவதில்
-      தோல்வியை ஏற்படலாம்! தயவுசெய்து ஆங்கில எழுத்துக்கள் மற்றும் குறியீடுகளை
-      மட்டுமே பயன்படுத்தவும்!
-    noPermission: தேர்ந்தெடுக்கப்பட்ட கோப்பகத்தை அணுக துவக்கிக்கு அனுமதி இல்லை!
-      தயவுசெய்து இன்னொன்றை முயற்சிக்கவும்.
-    nonDictionary: தேர்ந்தெடுக்கப்பட்ட பாதை ஒரு கோப்பாகும்! தயவுசெய்து ஒரு
-      கோப்பகத்தைத் தேர்ந்தெடுக்கவும்!
-  focusLayoutDescription: கவனம் செலுத்தும் தளவமைப்பு என்பது மைன்கிராஃப்ட்
-    துவக்கியின் பாரம்பரிய தளவமைப்பாகும். இது ஒரு ஒற்றை நிகழ்வு அல்லது சில
-    நிகழ்வுகளுடன் பயன்படுத்த வடிவமைக்கப்பட்டுள்ளது.
+    badDataRoot: துவக்கி தரவிற்கான செல்லாத கோப்பகம்! தயவுசெய்து வேறு கோப்பகத்தை முயற்சிக்கவும்!
+    exists: தேர்ந்தெடுக்கப்பட்ட கோப்பகம் காலியாக இல்லை. பரவாயில்லை, ஆனால் உங்கள் தரவை காப்புப்பிரதி எடுத்துள்ளீர்கள் என்பதை உறுதிப்படுத்திக் கொள்ளுங்கள்.
+    invalidChar: பாதையில் செல்லாத எழுத்துக்கள் உள்ளன! இது மைன்கிராஃப்ட் தொடங்குவதில் தோல்வியை ஏற்படலாம்! தயவுசெய்து ஆங்கில எழுத்துக்கள் மற்றும் குறியீடுகளை மட்டுமே பயன்படுத்தவும்!
+    noPermission: தேர்ந்தெடுக்கப்பட்ட கோப்பகத்தை அணுக துவக்கிக்கு அனுமதி இல்லை! தயவுசெய்து இன்னொன்றை முயற்சிக்கவும்.
+    nonDictionary: தேர்ந்தெடுக்கப்பட்ட பாதை ஒரு கோப்பாகும்! தயவுசெய்து ஒரு கோப்பகத்தைத் தேர்ந்தெடுக்கவும்!
+  focusLayoutDescription: கவனம் செலுத்தும் தளவமைப்பு என்பது மைன்கிராஃப்ட் துவக்கியின் பாரம்பரிய தளவமைப்பாகும். இது ஒரு ஒற்றை நிகழ்வு அல்லது சில நிகழ்வுகளுடன் பயன்படுத்த வடிவமைக்கப்பட்டுள்ளது.
   game:
     name: ஏற்கனவே உள்ள விளையாட்டை இறக்குமதி செய்
   locale:
-    description: எங்களிடம் உங்கள் விருப்பமான மொழி இருந்தால் அதைத் தேர்ந்தெடுக்கவும்!
-      உங்கள் தாய்மொழியை நீங்கள் காணவில்லை மற்றும் நீங்கள் உதவ விரும்பினால்,
-      மொழிபெயர்க்க புல் கோரிக்கைகளைச் சமர்ப்பிக்க எங்கள் கிட்ஹப்பிற்குச்
-      செல்லலாம்!
+    description: எங்களிடம் உங்கள் விருப்பமான மொழி இருந்தால் அதைத் தேர்ந்தெடுக்கவும்! உங்கள் தாய்மொழியை நீங்கள் காணவில்லை மற்றும் நீங்கள் உதவ விரும்பினால், மொழிபெயர்க்க புல் கோரிக்கைகளைச் சமர்ப்பிக்க எங்கள் கிட்ஹப்பிற்குச் செல்லலாம்!
     language: மொழி
     name: மொழியை அமை
   path: தற்போதைய பாதை
@@ -2995,9 +2619,7 @@ shaderPack:
   market: ஷேடர் சந்தை
   name: ஷேடர் பேக்
   linkShared: நிகழ்வுகளுக்கு இடையே ஷேடர் பேக்குகளைப் பகிர்
-  linkSharedHint: இந்த நிகழ்வின் shaderpacks கோப்புறையை உலகளாவிய பகிரப்பட்ட
-    கோப்புறையுடன் இணைக்கவும், இதனால் அனைத்து நிகழ்வுகளும் ஒரே ஷேடர் பேக்குகளைப்
-    பார்க்கும். ஏற்கனவே உள்ள பேக்குகள் பகிரப்பட்ட கோப்புறையில் இணைக்கப்படும்.
+  linkSharedHint: இந்த நிகழ்வின் shaderpacks கோப்புறையை உலகளாவிய பகிரப்பட்ட கோப்புறையுடன் இணைக்கவும், இதனால் அனைத்து நிகழ்வுகளும் ஒரே ஷேடர் பேக்குகளைப் பார்க்கும். ஏற்கனவே உள்ள பேக்குகள் பகிரப்பட்ட கோப்புறையில் இணைக்கப்படும்.
   noLocalPacksFound: உங்கள் தேடலுக்குப் பொருந்தும் உள்ளூர் ஷேடர் பேக்குகள் எதுவும் இல்லை.
   noPacks: ஷேடர் பேக்குகள் எதுவும் நிறுவப்படவில்லை
   noPacksInstalled: உங்களிடம் எந்த ஷேடர் பேக்குகளும் நிறுவப்படவில்லை.
@@ -3014,20 +2636,12 @@ shaderPack:
     badge: "மொழிபெயர்க்கப்பட்டது"
     dirInstance: "இந்த நிகழ்வு"
     dirShared: "இந்த நிகழ்வு மற்றும் பகிரப்பட்ட கோப்புறை"
-    shareLinkedHint: "இந்த நிகழ்வு ஏற்கனவே அதன் shaderpacks கோப்புறையைப் பகிர்கிறது;
-      நகல் நேரடியாக அங்கேயே எழுதப்படும்."
-    shareLocalHint: "தேர்வுநீக்கப்பட்டது — நகல் இந்த நிகழ்வின் shaderpacks
-      கோப்புறையில் மட்டுமே சேமிக்கப்படும்."
-    shareNotLinkedHint: "தேர்ந்தெடுக்கப்பட்டது — பிற நிகழ்வுகளுக்காக பகிரப்பட்ட
-      கோப்புறையில் கூடுதல் நகல் உருவாக்கப்படும்; இந்த நிகழ்விலும் அது
-      பட்டியலிடப்படும்."
+    shareLinkedHint: "இந்த நிகழ்வு ஏற்கனவே அதன் shaderpacks கோப்புறையைப் பகிர்கிறது; நகல் நேரடியாக அங்கேயே எழுதப்படும்."
+    shareLocalHint: "தேர்வுநீக்கப்பட்டது — நகல் இந்த நிகழ்வின் shaderpacks கோப்புறையில் மட்டுமே சேமிக்கப்படும்."
+    shareNotLinkedHint: "தேர்ந்தெடுக்கப்பட்டது — பிற நிகழ்வுகளுக்காக பகிரப்பட்ட கோப்புறையில் கூடுதல் நகல் உருவாக்கப்படும்; இந்த நிகழ்விலும் அது பட்டியலிடப்படும்."
     shareTitle: "மொழிபெயர்க்கப்பட்ட ஷேடர் பேக்கைப் பகிர்"
     writtenTo: "{dir} இல் {count} புதிய மொழிபெயர்ப்புகளுடன் {file} உருவாக்கப்பட்டது"
-    disclosure: "தொடங்கினால், ஷேடர் பேக்கில் விடுபட்ட மொழி உள்ளீடுகள் உங்கள்
-      கட்டமைக்கப்பட்ட AI வழங்குநருக்கு அனுப்பப்படும். மூலக் கோப்பு மாறாது.
-      பயன்படுத்த, விளையாட்டில் மொழிபெயர்க்கப்பட்ட ZIP கோப்பைத்
-      தேர்ந்தெடுக்கவும். மீண்டும் மொழிபெயர்த்தால் அதே பெயருள்ள நகல்
-      மேலெழுதப்படும்."
+    disclosure: "தொடங்கினால், ஷேடர் பேக்கில் விடுபட்ட மொழி உள்ளீடுகள் உங்கள் கட்டமைக்கப்பட்ட AI வழங்குநருக்கு அனுப்பப்படும். மூலக் கோப்பு மாறாது. பயன்படுத்த, விளையாட்டில் மொழிபெயர்க்கப்பட்ட ZIP கோப்பைத் தேர்ந்தெடுக்கவும். மீண்டும் மொழிபெயர்த்தால் அதே பெயருள்ள நகல் மேலெழுதப்படும்."
 shared:
   collapse: சுருக்கு
   expand: விரிவாக்கு
@@ -3148,13 +2762,10 @@ turnRegion:
   liaoning: லியோனிங், சீனா
   po: போலந்து
 tutorial:
-  feedbackDescription: ஏதேனும் சிக்கல்களைச் சந்தித்தால், கருத்து அனுப்ப இந்த
-    பொத்தானைக் கிளிக் செய்யவும்!
-  hideNewsHeaderDescription: இடதுபுறத்தில் நீங்கள் செய்தி காட்சியைக் காணலாம். இந்த
-    பொத்தானைக் கிளிக் செய்வதன் மூலம் இந்தக் காட்சியை மறைக்க முடியும்.
+  feedbackDescription: ஏதேனும் சிக்கல்களைச் சந்தித்தால், கருத்து அனுப்ப இந்த பொத்தானைக் கிளிக் செய்யவும்!
+  hideNewsHeaderDescription: இடதுபுறத்தில் நீங்கள் செய்தி காட்சியைக் காணலாம். இந்த பொத்தானைக் கிளிக் செய்வதன் மூலம் இந்தக் காட்சியை மறைக்க முடியும்.
   instance:
-    appearanceThemeDescription: இந்த நிகழ்விற்கான பின்னணி, வண்ணங்கள் மற்றும் காட்சி
-      பாணியைத் தனிப்பயனாக்கவும்.
+    appearanceThemeDescription: இந்த நிகழ்விற்கான பின்னணி, வண்ணங்கள் மற்றும் காட்சி பாணியைத் தனிப்பயனாக்கவும்.
     appearanceThemeTitle: நிகழ்வின் தோற்றம்
     iconDescription: ஐகானை மாற்ற கிளிக் செய்யவும்.
     iconTitle: நிகழ்வு ஐகான்
@@ -3164,73 +2775,50 @@ tutorial:
     javaTitle: Java பட்டியல்
     modpackExportDescription: நிகழ்வை பகிரக்கூடிய மோட்பேக் கோப்பாக தொகுக்கவும்.
     modpackExportTitle: மோட்பேக்கை ஏற்றுமதி செய்
-    modpackFilesDescription: கிளையண்ட் மற்றும் சேவையகத்திற்காக தொகுக்க வேண்டிய
-      கோப்புகளைத் தேர்ந்தெடுக்கவும்.
+    modpackFilesDescription: கிளையண்ட் மற்றும் சேவையகத்திற்காக தொகுக்க வேண்டிய கோப்புகளைத் தேர்ந்தெடுக்கவும்.
     modpackFilesTitle: சேர்க்கப்பட்ட கோப்புகள்
     modpackMetaDescription: பதிப்பு, ஆசிரியர், விளக்கம் மற்றும் வலைத்தளத்தைக் குறிப்பிடவும்.
     modpackMetaTitle: மோட்பேக் விவரங்கள்
     modpackOptionsDescription: இலக்கு கோப்புறை மற்றும் வடிவங்களைத் தேர்வு செய்யவும்.
     modpackOptionsTitle: ஏற்றுமதி விருப்பங்கள்
-    serverLaunchDescription: தலைப்பிலிருந்து நேரடியாக பிரத்யேக சேவையகத்தைத்
-      தொடங்கவும் அல்லது நிறுத்தவும்.
+    serverLaunchDescription: தலைப்பிலிருந்து நேரடியாக பிரத்யேக சேவையகத்தைத் தொடங்கவும் அல்லது நிறுத்தவும்.
     serverLaunchTitle: சேவையகத்தைத் தொடங்கு / நிறுத்து
     serverPropertiesDescription: போர்ட், சிரமம், MOTD மற்றும் விளையாட்டு விதிகளை உள்ளமைக்கவும்.
     serverPropertiesTitle: சேவையக கட்டமைப்பு
     serverServiceDescription: தொடர்ச்சியான இயக்கத்திற்காக கணினி பின்னணி சேவையாக நிர்வகிக்கவும்.
     serverServiceTitle: கணினி சேவை
-    serverTargetDescription: கணினியில் இயக்குவது அல்லது SSH வழியாக லினக்ஸ்
-      சேவையகத்தை நிர்வகிப்பது ஆகியவற்றில் தேர்வு செய்யவும்.
+    serverTargetDescription: கணினியில் இயக்குவது அல்லது SSH வழியாக லினக்ஸ் சேவையகத்தை நிர்வகிப்பது ஆகியவற்றில் தேர்வு செய்யவும்.
     serverTargetTitle: சேவையக இலக்கு
-    versionDescription: Minecraft பதிப்பு மற்றும் Forge, Fabric, Quilt அல்லது
-      NeoForge-ஐத் தேர்ந்தெடுக்கவும்.
+    versionDescription: Minecraft பதிப்பு மற்றும் Forge, Fabric, Quilt அல்லது NeoForge-ஐத் தேர்ந்தெடுக்கவும்.
     versionTitle: Minecraft மற்றும் லோடர் பதிப்பு
-  instanceAddDescription: ஏற்கனவே உள்ள மைன்கிராஃப்ட் நிகழ்வை இறக்குமதி செய்ய
-    அல்லது புதிதாக அல்லது மோட்பேக்கிலிருந்து புதிய ஒன்றை உருவாக்க இந்தப்
-    பொத்தானைக் கிளிக் செய்யவும்.
-  instanceSelectDescription: இந்தப் பொத்தானைக் கிளிக் செய்வதன் மூலம் விளையாட்டைத்
-    தேர்ந்தெடுக்கும் மற்றும் செய்திகளைப் படிக்கும் பக்கத்திற்குச் செல்லலாம்.
+  instanceAddDescription: ஏற்கனவே உள்ள மைன்கிராஃப்ட் நிகழ்வை இறக்குமதி செய்ய அல்லது புதிதாக அல்லது மோட்பேக்கிலிருந்து புதிய ஒன்றை உருவாக்க இந்தப் பொத்தானைக் கிளிக் செய்யவும்.
+  instanceSelectDescription: இந்தப் பொத்தானைக் கிளிக் செய்வதன் மூலம் விளையாட்டைத் தேர்ந்தெடுக்கும் மற்றும் செய்திகளைப் படிக்கும் பக்கத்திற்குச் செல்லலாம்.
   launchDescription: விளையாட்டை நிறுவ அல்லது தொடங்க இந்தப் பொத்தானைக் கிளிக் செய்யவும்.
   mod:
-    defaultSourceDescription: மோட்ஸ் விவரங்களின் மூலத்தை இங்கே நீங்கள் தேர்வு
-      செய்யலாம். Modrinth மற்றும் CurseForge இரண்டிலும் வெளியிடப்பட்ட மோட்கள்
-      உள்ளன. இந்த இரண்டு உள்ளடக்க வழங்குநர்களுக்கும் இடையே மாற விரும்பினால்,
-      இங்கே மதிப்பை மாற்றலாம்.
+    defaultSourceDescription: மோட்ஸ் விவரங்களின் மூலத்தை இங்கே நீங்கள் தேர்வு செய்யலாம். Modrinth மற்றும் CurseForge இரண்டிலும் வெளியிடப்பட்ட மோட்கள் உள்ளன. இந்த இரண்டு உள்ளடக்க வழங்குநர்களுக்கும் இடையே மாற விரும்பினால், இங்கே மதிப்பை மாற்றலாம்.
     defaultSourceTitle: மோட் உள்ளடக்க மூலத்தைத் தேர்ந்தெடுக்கவும்
-    detailDescription: இடதுபுறத்தில் உள்ள ஒரு உருப்படியைத் தேர்ந்தெடுக்கும்போது
-      மோட்டின் விவரங்களைக் காண்பீர்கள். உள்ளடக்கமானது Modrinth, CurseForge
-      அல்லது பகுப்பாய்வு செய்யப்பட்ட மோட்டின் உள்ளடக்கத்திலிருந்து வரலாம்.
+    detailDescription: இடதுபுறத்தில் உள்ள ஒரு உருப்படியைத் தேர்ந்தெடுக்கும்போது மோட்டின் விவரங்களைக் காண்பீர்கள். உள்ளடக்கமானது Modrinth, CurseForge அல்லது பகுப்பாய்வு செய்யப்பட்ட மோட்டின் உள்ளடக்கத்திலிருந்து வரலாம்.
     detailTitle: மோட் விவரம்
-    listDescription: நீங்கள் எந்த உள்ளீடும் வழங்காதபோது நிறுவப்பட்ட மோட்களைக்
-      காண்பிப்போம். உங்கள் உள்ளீட்டில் ஒரு முக்கிய சொல் அல்லது வகை
-      தேர்ந்தெடுக்கப்பட்டதும் தேடப்பட்ட மோட்களைக் காண்பீர்கள்.
+    listDescription: நீங்கள் எந்த உள்ளீடும் வழங்காதபோது நிறுவப்பட்ட மோட்களைக் காண்பிப்போம். உங்கள் உள்ளீட்டில் ஒரு முக்கிய சொல் அல்லது வகை தேர்ந்தெடுக்கப்பட்டதும் தேடப்பட்ட மோட்களைக் காண்பீர்கள்.
     listTitle: நிறுவப்பட்ட அல்லது தேடப்பட்ட மோட்
-    searchDescription: இந்தத் தேடல் பெட்டியைக் கொண்டு Modrinth, CurseForge அல்லது
-      உங்கள் உள்ளூர் தற்காலிக சேமிப்பிலிருந்து மோட்களைத் தேடலாம்.
+    searchDescription: இந்தத் தேடல் பெட்டியைக் கொண்டு Modrinth, CurseForge அல்லது உங்கள் உள்ளூர் தற்காலிக சேமிப்பிலிருந்து மோட்களைத் தேடலாம்.
     searchTitle: மோட்களைத் தேடு
-  recentPlayDescription: உருவாக்கப்பட்ட விளையாட்டுகள் இங்கே பட்டியலிடப்படும்.
-    நிறுவப்பட்ட பதிப்புகள் மற்றும் பதிவிறக்கம் செய்யப்பட்ட மோட்பேக்குகளையும் காண
-    நீங்கள் காட்சிகளை இங்கே மாற்றலாம்.
-  storePoupularModpackDescription: CurseForge மற்றும் Modrinth இல் மிகவும்
-    பிரபலமான மோட்பேக்குகளை இந்தப் பிரிவில் காண்பீர்கள்.
+  recentPlayDescription: உருவாக்கப்பட்ட விளையாட்டுகள் இங்கே பட்டியலிடப்படும். நிறுவப்பட்ட பதிப்புகள் மற்றும் பதிவிறக்கம் செய்யப்பட்ட மோட்பேக்குகளையும் காண நீங்கள் காட்சிகளை இங்கே மாற்றலாம்.
+  storePoupularModpackDescription: CurseForge மற்றும் Modrinth இல் மிகவும் பிரபலமான மோட்பேக்குகளை இந்தப் பிரிவில் காண்பீர்கள்.
   storeSearchCategoryDescription: நீங்கள் இங்கே வகைகளை அல்லது வடிப்பான்களை மாற்றலாம்.
-  storeSearchDescription: இந்த உரை பெட்டியில் உள்ளிடுவதன் மூலம் மோட்பேக்குகளைத்
-    தேடலாம். தேட Enter ஐ அழுத்தவும்.
+  storeSearchDescription: இந்த உரை பெட்டியில் உள்ளிடுவதன் மூலம் மோட்பேக்குகளைத் தேடலாம். தேட Enter ஐ அழுத்தவும்.
   storeSearchResultDescription: அனைத்து தேடல் முடிவுகளையும் இங்கே பட்டியலிடப்பட்டு காண்பீர்கள்.
-  userAccountDescription: உங்கள் மைன்கிராஃப்ட் கணக்கைச் சேர்க்க அல்லது நிர்வகிக்க
-    இந்த ஐகானைக் கிளிக் செய்யவும்.
+  userAccountDescription: உங்கள் மைன்கிராஃப்ட் கணக்கைச் சேர்க்க அல்லது நிர்வகிக்க இந்த ஐகானைக் கிளிக் செய்யவும்.
   tooltip: உதவி மற்றும் வழிகாட்டி
   done: புரிந்தது!
   helpDescription: லாஞ்சர் மற்றும் தற்போதைய பக்கத்திற்கான ஊடாடும் வழிகாட்டி.
   blueprint:
     searchTitle: ப்ளூபிரிண்ட்களைத் தேடுங்கள்
-    searchDescription: பெயர் அல்லது குறிச்சொல் மூலம் உள்ளூர் மற்றும் சமூக
-      ப்ளூபிரிண்ட்களைத் தேடுங்கள்.
+    searchDescription: பெயர் அல்லது குறிச்சொல் மூலம் உள்ளூர் மற்றும் சமூக ப்ளூபிரிண்ட்களைத் தேடுங்கள்.
     listTitle: ப்ளூபிரிண்ட் பட்டியல்
-    listDescription: சேமிக்கப்பட்ட அனைத்து ப்ளூபிரிண்ட்களையும் வார்ப்புருக்களையும்
-      நிர்வகிக்கவும்.
+    listDescription: சேமிக்கப்பட்ட அனைத்து ப்ளூபிரிண்ட்களையும் வார்ப்புருக்களையும் நிர்வகிக்கவும்.
     detailTitle: ப்ளூபிரிண்ட் விவரங்கள்
-    detailDescription: ப்ளூபிரிண்ட் உள்ளடக்கம், மோட்களை ஆய்வு செய்து புதிய
-      நிகழ்வுகளை உருவாக்கவும்.
+    detailDescription: ப்ளூபிரிண்ட் உள்ளடக்கம், மோட்களை ஆய்வு செய்து புதிய நிகழ்வுகளை உருவாக்கவும்.
   me:
     instancesTitle: நிகழ்வு மேலாண்மை
     instancesDescription: நிறுவப்பட்ட அனைத்து நிகழ்வுகளையும் பார்த்து, குழுவாக்கி இயக்கவும்.
@@ -3245,8 +2833,7 @@ tutorial:
     groupDescription: நண்பர்களுடன் சேர அறை குறியீட்டை உள்ளிடவும் அல்லது சொந்த அறையை உருவாக்கவும்.
     joinDescription: அறையில் சேர அல்லது புதியதை உருவாக்க கிளிக் செய்க.
     contentTitle: இணைக்கப்பட்ட உறுப்பினர்கள்
-    contentDescription: உறுப்பினர்களை நிர்வகிக்கவும், தாமதத்தைக் கண்காணிக்கவும்
-      மற்றும் விளையாட்டுகளைப் பகிரவும்.
+    contentDescription: உறுப்பினர்களை நிர்வகிக்கவும், தாமதத்தைக் கண்காணிக்கவும் மற்றும் விளையாட்டுகளைப் பகிரவும்.
     manualDescription: SDP பரிமாற்றத்தைப் பயன்படுத்தி நண்பர்களுடன் நேரடி P2P இணைப்பு.
   resourcepack:
     searchTitle: ரிசோர்ஸ் பேக்குகளைத் தேடுங்கள்
@@ -3261,16 +2848,11 @@ tutorial:
     listTitle: உலகங்களின் பட்டியல்
     listDescription: விளையாட்டு முறை, தேதி மற்றும் அளவோடு உலகங்களைக் காண்க.
     detailTitle: உலக விவரங்கள் மற்றும் செயல்கள்
-    detailDescription: காப்புப் பிரதி எடுக்கவும், ஏற்றுமதி செய்யவும் மற்றும் உலக
-      அமைப்புகளை நிர்வகிக்கவும்.
+    detailDescription: காப்புப் பிரதி எடுக்கவும், ஏற்றுமதி செய்யவும் மற்றும் உலக அமைப்புகளை நிர்வகிக்கவும்.
   settings:
-    javaDescription: இயல்புநிலை Java இயக்கநேரம், விருப்பமான Java வழங்குநர், நினைவக
-      ஒதுக்கீடு மற்றும் JVM தொடக்க அளவுருக்களை அமைக்கவும். இங்கே பல்வேறு
-      வழங்குநர்களிடமிருந்து Java ஐ நிறுவவும் முடியும்.
-    navDescription: பொதுவானவை, தோற்றம், விளையாட்டு அமைப்புகள் மற்றும் பிணையத்திற்கு
-      இடையே மாறவும்.
-    generalDescription: மொழி, தரவு அடைவு, புதுப்பிப்பு சேனல்கள் மற்றும் தொடக்க
-      விருப்பங்களை அமைக்கவும்.
+    javaDescription: இயல்புநிலை Java இயக்கநேரம், விருப்பமான Java வழங்குநர், நினைவக ஒதுக்கீடு மற்றும் JVM தொடக்க அளவுருக்களை அமைக்கவும். இங்கே பல்வேறு வழங்குநர்களிடமிருந்து Java ஐ நிறுவவும் முடியும்.
+    navDescription: பொதுவானவை, தோற்றம், விளையாட்டு அமைப்புகள் மற்றும் பிணையத்திற்கு இடையே மாறவும்.
+    generalDescription: மொழி, தரவு அடைவு, புதுப்பிப்பு சேனல்கள் மற்றும் தொடக்க விருப்பங்களை அமைக்கவும்.
     appearanceDescription: தீம், வால்பேப்பர்கள், வண்ணங்கள் மற்றும் அமைப்பைத் தனிப்பயனாக்கவும்.
     globalDescription: இயல்புநிலை Java, நினைவக ஒதுக்கீடு மற்றும் JVM வாதங்களை அமைக்கவும்.
     networkDescription: பதிவிறக்க கண்ணாடிகள், ப்ராக்ஸி மற்றும் ஒரே நேர பணி வரம்புகளை அமைக்கவும்.
@@ -3283,17 +2865,14 @@ tutorial:
     detailDescription: ஆசிரியர், தெளிவுத்திறன் தேவைகள் மற்றும் விருப்பங்களைச் சரிபார்க்கவும்.
 unauthenticatedWarning:
   cancel: ரத்துசெய்
-  description: நீங்கள் எந்தக் கணக்கிலும் உள்நுழையவில்லை. விளையாட்டு டெமோ
-    பயன்முறையில் தொடங்கும். முழு அம்சங்களையும் அணுக, தயவுசெய்து உள்நுழையவும்.
+  description: நீங்கள் எந்தக் கணக்கிலும் உள்நுழையவில்லை. விளையாட்டு டெமோ பயன்முறையில் தொடங்கும். முழு அம்சங்களையும் அணுக, தயவுசெய்து உள்நுழையவும்.
   login: உள்நுழை
   playAnyway: அப்படியே விளையாடு
   title: உள்நுழையவில்லை
 universalDrop:
   unknownResource: தெரியாதது
 unresolvedFiles:
-  description: நிறுவலின் போது இந்த கோப்புகளை பதிவிறக்க முடியவில்லை. பொருந்தக்கூடிய
-    மூலத்தைத் தேடவும், பொருத்தங்களை நிறுவவும் அல்லது எப்படியும் தொடங்க கோப்புகளை
-    புறக்கணிக்கவும்.
+  description: நிறுவலின் போது இந்த கோப்புகளை பதிவிறக்க முடியவில்லை. பொருந்தக்கூடிய மூலத்தைத் தேடவும், பொருத்தங்களை நிறுவவும் அல்லது எப்படியும் தொடங்க கோப்புகளை புறக்கணிக்கவும்.
   empty: அனைத்து கோப்புகளும் தீர்க்கப்பட்டன.
   ignoreSelected: '{count} புறக்கணி'
   install: பொருத்தப்பட்ட {count}-ஐ நிறுவு
@@ -3313,12 +2892,9 @@ upstream:
   update: புதுப்பி
 user:
   demo: "டெமோ"
-  demoHint: "இந்த Microsoft கணக்கில் முழு பதிப்பை விளையாட Minecraft வாங்கவும்.
-    அதுவரை விளையாட்டு டெமோ பயன்முறையில் தொடங்கும்."
+  demoHint: "இந்த Microsoft கணக்கில் முழு பதிப்பை விளையாட Minecraft வாங்கவும். அதுவரை விளையாட்டு டெமோ பயன்முறையில் தொடங்கும்."
   demoSubtitle: "தயவுசெய்து Minecraft வாங்கவும்"
-  demoLoginBody: "இந்த Microsoft கணக்கில் Minecraft இல்லை. விளையாட்டு டெமோ
-    பயன்முறையில் தொடங்கும். வாங்கிய பிறகு முழு பதிப்பைப் பெற கணக்கைப்
-    புதுப்பிக்கவும்."
+  demoLoginBody: "இந்த Microsoft கணக்கில் Minecraft இல்லை. விளையாட்டு டெமோ பயன்முறையில் தொடங்கும். வாங்கிய பிறகு முழு பதிப்பைப் பெற கணக்கைப் புதுப்பிக்கவும்."
   demoLoginTitle: "டெமோ கணக்கில் உள்நுழைந்தது"
   accessToken: அணுகல் டோக்கன்
   authMode: அங்கீகார சேவை
@@ -3336,10 +2912,7 @@ userAccount:
   removeTitle: கணக்கை அகற்று
 userCape:
   changeTitle: உங்கள் கேப்பை மாற்றவும்
-  description: 'கேப்புகள் (Capes) என்பவை வெவ்வேறு நிகழ்வுகள், பிரச்சாரங்கள்
-    மற்றும் பிற மகிழ்ச்சியான நிகழ்வுகள் மூலம் வீரர்கள் திறக்கக்கூடிய சிறப்பு
-    வெகுமதிகள் ஆகும். தற்போது உங்களிடம் உள்ள கேப்புகளில் இருந்து இங்கே நீங்கள்
-    தேர்வு செய்யலாம்:'
+  description: 'கேப்புகள் (Capes) என்பவை வெவ்வேறு நிகழ்வுகள், பிரச்சாரங்கள் மற்றும் பிற மகிழ்ச்சியான நிகழ்வுகள் மூலம் வீரர்கள் திறக்கக்கூடிய சிறப்பு வெகுமதிகள் ஆகும். தற்போது உங்களிடம் உள்ள கேப்புகளில் இருந்து இங்கே நீங்கள் தேர்வு செய்யலாம்:'
   noCape: கேப் இல்லை
 userService:
   add: கூடுதல் சேவைகளைச் சேர்
@@ -3402,8 +2975,7 @@ userSkin:
   localFile: உள்ளூர் கோப்பு
   urlOrPlayer: URL / விளையாட்டாளர் பெயர்
   urlOrPlayerPlaceholder: ஸ்கின் பட URL அல்லது Minecraft பயனர்பெயரை உள்ளிடவும்
-  urlOrPlayerHint: Mojang இலிருந்து ஸ்கின்னைப் பெற நேரடி PNG பட URL அல்லது
-    விளையாட்டாளர் பெயரை உள்ளிடவும்
+  urlOrPlayerHint: Mojang இலிருந்து ஸ்கின்னைப் பெற நேரடி PNG பட URL அல்லது விளையாட்டாளர் பெயரை உள்ளிடவும்
   dropFileHere: ஸ்கின் PNG கோப்பை இங்கே விடவும் அல்லது தேர்ந்தெடுக்கக் கிளிக் செய்யவும்
   supportedFormats: 'ஆதரிக்கப்படும் வடிவம்: 64x64 அல்லது 64x32 PNG படம்'
   preview: ஸ்கின் முன்னோட்டம்
@@ -3426,8 +2998,7 @@ userSkin:
   fetch: ஏற்று
   invalidImage: செல்லுபடியாகும் Minecraft ஸ்கின் படத்தைத் தேர்வுசெய்யவும்.
   invalidImageTitle: செல்லுபடியாகாத ஸ்கின் படம்
-  uploadRejected: Minecraft இந்த ஸ்கின் பதிவேற்றத்தை நிராகரித்தது. பின்னர்
-    மீண்டும் முயற்சிக்கவும்.
+  uploadRejected: Minecraft இந்த ஸ்கின் பதிவேற்றத்தை நிராகரித்தது. பின்னர் மீண்டும் முயற்சிக்கவும்.
 version:
   checkIntegrity: ஒருமைப்பாட்டைச் சரிபார்க்கவும்
   name: பதிப்பு | பதிப்புகள்
@@ -3446,8 +3017,7 @@ gamepad:
   disabledState: முடக்கப்பட்டது
   toggle: நிலைமாற்று
   disabledNotify: கேம்பேட் கட்டுப்பாடுகள் முடக்கப்பட்டன.
-  enabledNotify: கேம்பேட் கட்டுப்பாடுகள் செயல்படுத்தப்பட்டன! வழிசெலுத்த D-pad/இடது
-    ஸ்டிக்கைப் பயன்படுத்தவும், தேர்ந்தெடுக்க {btnA}, பின்செல்ல {btnB}.
+  enabledNotify: கேம்பேட் கட்டுப்பாடுகள் செயல்படுத்தப்பட்டன! வழிசெலுத்த D-pad/இடது ஸ்டிக்கைப் பயன்படுத்தவும், தேர்ந்தெடுக்க {btnA}, பின்செல்ல {btnB}.
   guide:
     confirm: தேர்ந்தெடுக்கவும்
     navigate: வழிசெலுத்தவும்
@@ -3456,46 +3026,34 @@ gamepad:
     launch: விளையாட்டைத் தொடங்கவும்
     instanceSettings: இன்ஸ்டன்ஸ் அமைப்புகள்
   modSuggestTitle: கட்டுப்படுத்தி மோட்
-  modSuggestBody: Minecraft-க்குள் உங்கள் கேம்பேடைப் பயன்படுத்த, ஒரு
-    கட்டுப்படுத்தி மோட் பரிந்துரைக்கப்படுகிறது. உங்கள் மோட்லோடருக்கான பொருத்தமான
-    மோடை நிறுவ விரும்புகிறீர்களா?
+  modSuggestBody: Minecraft-க்குள் உங்கள் கேம்பேடைப் பயன்படுத்த, ஒரு கட்டுப்படுத்தி மோட் பரிந்துரைக்கப்படுகிறது. உங்கள் மோட்லோடருக்கான பொருத்தமான மோடை நிறுவ விரும்புகிறீர்களா?
   modInstall: மோடை நிறுவவும்
   modSkip: தவிர்க்கவும்
   modDone: முடிந்தது
-  modInstalled: கட்டுப்படுத்தி மோட் வெற்றிகரமாக நிறுவப்பட்டது! அடுத்த முறை நீங்கள்
-    Minecraft ஐத் தொடங்கும்போது இது செயல்படும்.
+  modInstalled: கட்டுப்படுத்தி மோட் வெற்றிகரமாக நிறுவப்பட்டது! அடுத்த முறை நீங்கள் Minecraft ஐத் தொடங்கும்போது இது செயல்படும்.
   modInstalledNotify: விளையாட்டுக்குள் கட்டுப்படுத்தி ஆதரவிற்காக {name} நிறுவப்பட்டுள்ளது.
   modNotFound: Minecraft {version}-ல் {loader}-க்கான இணக்கமான பதிப்பு எதுவும் கிடைக்கவில்லை.
-  modMidnightControlsDesc: Fabric மற்றும் Quilt-க்கான திரை குறிப்புகளுடன் கூடிய
-    முழு கட்டுப்படுத்தி ஆதரவு.
+  modMidnightControlsDesc: Fabric மற்றும் Quilt-க்கான திரை குறிப்புகளுடன் கூடிய முழு கட்டுப்படுத்தி ஆதரவு.
   modControllableDesc: Forge மற்றும் NeoForge-க்கான Xbox மற்றும் PlayStation கட்டுப்படுத்தி ஆதரவு.
   autoEnableLabel: கட்டுப்பாடுகளைத் தானாக இயக்கு
   autoEnableHint: கட்டுப்படுத்தி கண்டறியப்படும்போது கேம்பேட் வழிசெலுத்தலைத் தானாக இயக்கு.
   autoOpenKeyboardLabel: Steam விசைப்பலகையைத் தானாகத் திற
-  autoOpenKeyboardHint: உரை உள்ளீட்டுப் புலங்களில் கவனம் செலுத்தும்போது Steam திரை
-    விசைப்பலகையைத் திற.
+  autoOpenKeyboardHint: உரை உள்ளீட்டுப் புலங்களில் கவனம் செலுத்தும்போது Steam திரை விசைப்பலகையைத் திற.
   focusTooltipsLabel: கவனத்தில் குறிப்புகளைக் காட்டு
-  focusTooltipsHint: கேம்பேட் கவனத்தைப் பயன்படுத்தி உருப்படிகளை வழிசெலுத்தும்போது
-    உதவிக்குறிப்புகளைக் காட்டு.
+  focusTooltipsHint: கேம்பேட் கவனத்தைப் பயன்படுத்தி உருப்படிகளை வழிசெலுத்தும்போது உதவிக்குறிப்புகளைக் காட்டு.
   disableModPromptLabel: கட்டுப்படுத்தி மோட் பரிந்துரைகளை முடக்கு
-  disableModPromptHint: கேம்பேட் மூலம் விளையாட்டைத் தொடங்கும்போது கட்டுப்படுத்தி
-    மோட்களை நிறுவக் கேட்க வேண்டாம்.
+  disableModPromptHint: கேம்பேட் மூலம் விளையாட்டைத் தொடங்கும்போது கட்டுப்படுத்தி மோட்களை நிறுவக் கேட்க வேண்டாம்.
   settingSteamTitle: லாஞ்சரை Steam-இல் சேர்க்கவும்
-  steamAddedNotify: லாஞ்சர் Steam நூலகத்தில் வெற்றிகரமாக சேர்க்கப்பட்டது! அதைக்
-    காண தயவுசெய்து Steam ஐ மறுதொடக்கம் செய்யவும்.
+  steamAddedNotify: லாஞ்சர் Steam நூலகத்தில் வெற்றிகரமாக சேர்க்கப்பட்டது! அதைக் காண தயவுசெய்து Steam ஐ மறுதொடக்கம் செய்யவும்.
   steamAlreadyAddedNotify: லாஞ்சர் ஏற்கனவே உங்கள் Steam நூலகத்தில் உள்ளது.
   steamDeckTitle: Steam Deck கண்டறியப்பட்டது
-  steamDeckDesc: நீங்கள் Steam Deck-ஐப் பயன்படுத்துவதைக் கண்டறிந்துள்ளோம். கேமிங்
-    பயன்முறையில் முழுமையான Steam மேலடுக்கு மற்றும் கட்டுப்படுத்தி
-    ஒருங்கிணைப்பிற்காக, XMCL-ஐ Steam சாரா விளையாட்டாக உங்கள் Steam நூலகத்தில்
-    சேர்க்க விரும்புகிறீர்களா?
+  steamDeckDesc: நீங்கள் Steam Deck-ஐப் பயன்படுத்துவதைக் கண்டறிந்துள்ளோம். கேமிங் பயன்முறையில் முழுமையான Steam மேலடுக்கு மற்றும் கட்டுப்படுத்தி ஒருங்கிணைப்பிற்காக, XMCL-ஐ Steam சாரா விளையாட்டாக உங்கள் Steam நூலகத்தில் சேர்க்க விரும்புகிறீர்களா?
   steamDeckAddBtn: Steam-இல் சேர்க்கவும் ({btn})
   steamDeckCancelBtn: ரத்துசெய்யவும் ({btn})
   disconnected: கட்டுப்படுத்தி துண்டிக்கப்பட்டது
 bigPicture:
   title: பிக் பிக்சர் பயன்முறை
-  description: Steam Big Picture-இல் இருந்து ஈர்க்கப்பட்ட முழுத்திரை சோஃபா மற்றும்
-    கேம்பேட் அனுபவம்.
+  description: Steam Big Picture-இல் இருந்து ஈர்க்கப்பட்ட முழுத்திரை சோஃபா மற்றும் கேம்பேட் அனுபவம்.
   enter: பிக் பிக்சர் பயன்முறையில் நுழைக
   exit: பிக் பிக்சரிலிருந்து வெளியேறு
   launchByDefault: இயல்பாக பிக் பிக்சரில் தொடங்கு
@@ -3633,8 +3191,7 @@ bigPicture:
   createInstanceFailed: நிகழ்வை உருவாக்க முடியவில்லை
   instanceCreatedSuccess: '{title} வெற்றிகரமாக உருவாக்கப்பட்டது!'
   removeAccount: கணக்கை அகற்று
-  removeAccountConfirm: இந்த லாஞ்சரிலிருந்து "{name}" கணக்கை அகற்றவா? நீங்கள்
-    பின்னர் மீண்டும் உள்நுழையலாம்.
+  removeAccountConfirm: இந்த லாஞ்சரிலிருந்து "{name}" கணக்கை அகற்றவா? நீங்கள் பின்னர் மீண்டும் உள்நுழையலாம்.
   quickMenuSearchPlaceholder: செயல்கள் அல்லது நிகழ்வுகளைத் தேடு...
   modsEnabledSummary: '{enabled} / {total} இயக்கப்பட்டது'
   modToggleFailed: மோட்டை நிலைமாற்ற முடியவில்லை
@@ -3654,8 +3211,7 @@ bigPicture:
   targetInstance: இலக்கு நிகழ்வு
   noJavaInstanceSelected: Java Edition நிகழ்வு எதுவும் கிடைக்கவில்லை
   targetWorld: இலக்கு உலகம்
-  noWorldsForDatapack: டேட்டாபேக்கை நிறுவுவதற்கு முன் இந்த நிகழ்வில் ஒரு உலகத்தை
-    உருவாக்கவும் அல்லது திறக்கவும்.
+  noWorldsForDatapack: டேட்டாபேக்கை நிறுவுவதற்கு முன் இந்த நிகழ்வில் ஒரு உலகத்தை உருவாக்கவும் அல்லது திறக்கவும்.
   loadingVersions: பதிப்புகள் ஏற்றப்படுகின்றன…
   loadVersionsFailed: திட்டப் பதிப்புகளை ஏற்ற முடியவில்லை
   datapacks: டேட்டாபேக்குகள்
@@ -3680,20 +3236,16 @@ xmclAccount:
   accountSummary: கணக்கு
   confirmMerge: கணக்கு இணைப்பை உறுதிப்படுத்துக
   createdAt: 'உருவாக்கப்பட்டது: {date}'
-  description: Minecraft விளையாட்டுக் கணக்குகளிலிருந்து வேறுபட்ட, உங்கள்
-    கடவுச்சொல் இல்லாத XMCL அடையாளம்.
+  description: Minecraft விளையாட்டுக் கணக்குகளிலிருந்து வேறுபட்ட, உங்கள் கடவுச்சொல் இல்லாத XMCL அடையாளம்.
   expiresAt: 'காலாவதியாகிறது: {date}'
   gameAccountsSeparate: விளையாட்டுக் கணக்கை அகற்றுவது XMCL உள்நுழைவு முறையைத் துண்டிக்காது.
   guest: விருந்தினர்
-  identityConflict: இந்த {provider} உள்நுழைவு மற்றொரு XMCL கணக்கிற்கு உரியது.
-    கணக்குகள் ஒருபோதும் தானாக இணைக்கப்படாது.
+  identityConflict: இந்த {provider} உள்நுழைவு மற்றொரு XMCL கணக்கிற்கு உரியது. கணக்குகள் ஒருபோதும் தானாக இணைக்கப்படாது.
   linkAccountWith: கணக்கை இதனுடன் இணைக்கவும்
   mergePreview: உறுதிப்படுத்துவதற்கு முன் மாற்றப்படும் வளங்களை மதிப்பாய்வு செய்யவும்.
-  mergeNeedsSession: இணைப்பை மதிப்பாய்வு செய்வதற்கு முன் நீங்கள் வைத்திருக்க
-    விரும்பும் XMCL கணக்கில் உள்நுழையவும்.
+  mergeNeedsSession: இணைப்பை மதிப்பாய்வு செய்வதற்கு முன் நீங்கள் வைத்திருக்க விரும்பும் XMCL கணக்கில் உள்நுழையவும்.
   mergeQueued: கணக்கு இணைப்பு செயல்பாட்டில் உள்ளது.
-  requestFailed: XMCL கணக்குச் சேவையால் இந்தக் கோரிக்கையை முடிக்க முடியவில்லை.
-    உங்கள் விளையாட்டுக் கணக்கு மாறாமல் உள்ளது.
+  requestFailed: XMCL கணக்குச் சேவையால் இந்தக் கோரிக்கையை முடிக்க முடியவில்லை. உங்கள் விளையாட்டுக் கணக்கு மாறாமல் உள்ளது.
   reviewMerge: இணைப்பை மதிப்பாய்வு செய்
   session: அமர்வு
   sessionActive: செயலில் உள்ளது
@@ -3720,14 +3272,10 @@ localCollection:
   namePlaceholder: தொகுப்புப் பெயர்
   addToCollection: தொகுப்பில் சேர்
   empty: இன்னும் லாஞ்சர் தொகுப்புகள் இல்லை
-  corrupted: உங்கள் சேமிக்கப்பட்ட தொகுப்புகளைப் படிக்க முடியவில்லை மற்றும் அவை
-    மீட்டமைக்கப்பட்டன. தரவுக் கோப்பிற்கு அருகில் ஒரு காப்புப் பிரதி
-    வைக்கப்பட்டுள்ளது.
+  corrupted: உங்கள் சேமிக்கப்பட்ட தொகுப்புகளைப் படிக்க முடியவில்லை மற்றும் அவை மீட்டமைக்கப்பட்டன. தரவுக் கோப்பிற்கு அருகில் ஒரு காப்புப் பிரதி வைக்கப்பட்டுள்ளது.
   modrinthSection: Modrinth கணக்கு
   installAll: அனைத்தையும் நிறுவு
-  incompatibleAlert: '1 திட்டம் தற்போதைய நிகழ்வுடன் பொருந்தவில்லை மற்றும்
-    தவிர்க்கப்பட்டது: | {count} திட்டங்கள் தற்போதைய நிகழ்வுடன் பொருந்தவில்லை
-    மற்றும் தவிர்க்கப்பட்டன:'
+  incompatibleAlert: '1 திட்டம் தற்போதைய நிகழ்வுடன் பொருந்தவில்லை மற்றும் தவிர்க்கப்பட்டது: | {count} திட்டங்கள் தற்போதைய நிகழ்வுடன் பொருந்தவில்லை மற்றும் தவிர்க்கப்பட்டன:'
   projects: திட்டங்கள் இல்லை | {count} திட்டம் | {count} திட்டங்கள்
   saveCurrentMods: நிறுவப்பட்ட மாட்களைத் தொகுப்பாகச் சேமி
   saveCurrentModsSuccess: '"{name}" தொகுப்பில் {count} மாட்கள் சேமிக்கப்பட்டன'
@@ -3740,10 +3288,8 @@ localCollection:
   removeEntryConfirm: தொகுப்பிலிருந்து நீக்கு
   addMods: மாட்களைச் சேர்
   addModsTo: '"{name}" இல் மாட்களைச் சேர்'
-  addModsHint: உங்கள் நிகழ்விலிருந்து நிறுவப்பட்ட மாட்களைச் சேர்க்கவும் அல்லது
-    சந்தையில் உள்ள புக்மார்க் பொத்தானைக் கிளிக் செய்து மாட்களைச் சேர்க்கவும்.
-  addModsDialogDesc: இந்தத் தொகுப்பில் சேர்க்க உங்கள் நிகழ்விலிருந்து நிறுவப்பட்ட
-    மாட்களைத் தேர்ந்தெடுக்கவும்.
+  addModsHint: உங்கள் நிகழ்விலிருந்து நிறுவப்பட்ட மாட்களைச் சேர்க்கவும் அல்லது சந்தையில் உள்ள புக்மார்க் பொத்தானைக் கிளிக் செய்து மாட்களைச் சேர்க்கவும்.
+  addModsDialogDesc: இந்தத் தொகுப்பில் சேர்க்க உங்கள் நிகழ்விலிருந்து நிறுவப்பட்ட மாட்களைத் தேர்ந்தெடுக்கவும்.
   addAllCurrent: தற்போதைய அனைத்து மாட்களையும் சேர்
   addedModsSuccess: தொகுப்பில் {count} மாட்கள் சேர்க்கப்பட்டன
   searchMods: மாட்களைத் தேடு...
@@ -3754,10 +3300,8 @@ localCollection:
   noMatchingMods: உங்கள் தேடலுடன் எந்த மாட்களும் பொருந்தவில்லை
   addSelectedMods: '{count} மாட்களைச் சேர்'
 instanceRepair:
-  disabledDependency: 'Possible dependency is installed but disabled: {file}.
-    Check its version before enabling it in Mods.'
-  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the
-    memory settings before increasing the heap.'
+  disabledDependency: 'Possible dependency is installed but disabled: {file}. Check its version before enabling it in Mods.'
+  heapOomAdvice: 'This report indicates a Java heap OOM. If it recurs, review the memory settings before increasing the heap.'
   title: Automatic Build Repair
   statusScanning: Scanning...
   statusRepairing: Repairing...
@@ -3806,8 +3350,7 @@ instanceRepair:
   logMemoryBoosted: 'Increased instance RAM limit to {memory} MB'
   repairNow: 'Repair Selected ({count})'
   forceRepair: Force Repair Build
-  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build
-    is ready to launch!'
+  bannerSuccess: 'Automatic repair finished ({count} item(s) restored). Your build is ready to launch!'
   bannerPartial: 'Repair completed, but {remaining} issue(s) still require attention.'
   repairSuccessNotify: 'Build "{name}" was successfully repaired and verified.'
   repairPartialNotify: 'Repair finished with {remaining} remaining issue(s).'
@@ -3816,28 +3359,20 @@ shareProfile:
   actionTooltip: 'மாட்பேக் இணைப்பைப் பகிர்'
   title: 'மாட்பேக் சுயவிவரத்தைப் பகிர்'
   loginRequiredTitle: 'மாட்பேக்கைப் பகிர உள்நுழையவும்'
-  loginRequiredDescription: 'உங்கள் நண்பர்களுக்குப் பகிரக்கூடிய மாட்பேக் இணைப்பை
-    உருவாக்கவும் புதுப்பிக்கவும் XMCL கணக்கில் உள்நுழையவும்.'
+  loginRequiredDescription: 'உங்கள் நண்பர்களுக்குப் பகிரக்கூடிய மாட்பேக் இணைப்பை உருவாக்கவும் புதுப்பிக்கவும் XMCL கணக்கில் உள்நுழையவும்.'
   scanningMods: 'இந்த சுயவிவரத்தில் உள்ள மாட்களை ஸ்கேன் செய்கிறது...'
   whatWillBeUploadedTitle: 'என்ன பதிவேற்றப்படும்'
   uploadDestinationNotice: 'இலகுவான உரை JSON சுயவிவரம் XMCL கிளவுடில் ({host}) சேமிக்கப்படும்.'
-  uploadIncludes: 'உள்ளடக்கியவை: சுயவிவரப் பெயர், Minecraft {mc} / மாட் லோடர்
-    பதிப்புகள், மற்றும் Modrinth / CurseForge-இலிருந்து பதிவிறக்கக்கூடிய {count}
-    மாட் குறிப்புகள்.'
-  uploadExcludes: 'தவிர்க்கப்பட்டவை: சேமிப்பு உலகங்கள், அமைப்புக் கோப்புகள், வளத்
-    தொகுப்புகள் மற்றும் உள்ளூர் மாட்கள்.'
-  publicReadNotice: 'இணைப்பு உள்ள எவரும் உள்நுழையாமலேயே இறக்குமதி செய்து
-    புதுப்பிப்புகளை ஒத்திசைக்கலாம்.'
+  uploadIncludes: 'உள்ளடக்கியவை: சுயவிவரப் பெயர், Minecraft {mc} / மாட் லோடர் பதிப்புகள், மற்றும் Modrinth / CurseForge-இலிருந்து பதிவிறக்கக்கூடிய {count} மாட் குறிப்புகள்.'
+  uploadExcludes: 'தவிர்க்கப்பட்டவை: சேமிப்பு உலகங்கள், அமைப்புக் கோப்புகள், வளத் தொகுப்புகள் மற்றும் உள்ளூர் மாட்கள்.'
+  publicReadNotice: 'இணைப்பு உள்ள எவரும் உள்நுழையாமலேயே இறக்குமதி செய்து புதுப்பிப்புகளை ஒத்திசைக்கலாம்.'
   includedModsCount: '{count} பதிவிறக்கக்கூடிய மாட்கள்'
-  skippedModsNotice: '{count} உள்ளூர் மாட்களை Modrinth/CurseForge-இலிருந்து
-    பதிவிறக்க முடியாது; அவை தவிர்க்கப்படும்'
+  skippedModsNotice: '{count} உள்ளூர் மாட்களை Modrinth/CurseForge-இலிருந்து பதிவிறக்க முடியாது; அவை தவிர்க்கப்படும்'
   linkReadyTitle: 'பகிர்வு இணைப்பு தயார்'
   revisionLabel: 'பதிப்பு #{revision}'
   copyLink: 'இணைப்பை நகலெடு'
   copied: 'நகலெடுக்கப்பட்டது'
-  friendPasteHint: 'இந்த இணைப்பை உங்கள் நண்பருக்கு அனுப்புங்கள் — அதை நகலெடுத்து
-    XMCL-க்கு மாறினால் (அல்லது XMCL-இல் ஒட்டினால்) இறக்குமதி சாளரம் தானாகவே
-    திறந்து ஒத்திசைவில் இருக்கும்.'
+  friendPasteHint: 'இந்த இணைப்பை உங்கள் நண்பருக்கு அனுப்புங்கள் — அதை நகலெடுத்து XMCL-க்கு மாறினால் (அல்லது XMCL-இல் ஒட்டினால்) இறக்குமதி சாளரம் தானாகவே திறந்து ஒத்திசைவில் இருக்கும்.'
   createLink: 'பகிர்வு இணைப்பை உருவாக்கு'
   updateLink: 'இணைப்பைப் புதுப்பி'
   stopSharing: 'பகிர்வை நிறுத்து'
@@ -3848,14 +3383,12 @@ shareProfile:
   upstreamUpdateAvailable: 'பகிர்ந்த சுயவிவரப் புதுப்பிப்பு உள்ளது (பதிப்பு #{revision})'
   upstreamUpdateHint: 'மாட் மாற்றங்களைப் பார்த்து இந்த சுயவிவரத்தை ஒத்திசைக்க கிளிக் செய்யவும்.'
   upstreamUpToDate: 'பகிர்ந்த சுயவிவரத்துடன் புதுப்பித்த நிலையில் உள்ளது (பதிப்பு #{revision})'
-  upstreamUpToDateHint: 'புதுப்பிப்புகளைச் சரிபார்க்க அல்லது பகிர்ந்த
-    இணைப்பிலிருந்து மீண்டும் ஒத்திசைக்க கிளிக் செய்யவும்.'
+  upstreamUpToDateHint: 'புதுப்பிப்புகளைச் சரிபார்க்க அல்லது பகிர்ந்த இணைப்பிலிருந்து மீண்டும் ஒத்திசைக்க கிளிக் செய்யவும்.'
   manageMyShares: 'எனது பகிர்ந்த சுயவிவரங்கள்'
   togetherTabTitle: 'பகிர்ந்த சுயவிவரங்கள்'
   togetherTabDescription: 'நண்பர்களுடன் நீங்கள் பகிர்ந்த மாட்பேக் சுயவிவர இணைப்புகளை நிர்வகிக்கவும்.'
   noSharedLinksTitle: 'பகிர்ந்த சுயவிவரங்கள் எதுவுமில்லை'
-  noSharedLinksHint: 'பகிர்வு இணைப்பை உருவாக்க எந்த சுயவிவரத்தின் மேல்-வலது
-    மூலையில் உள்ள பகிர் பொத்தானைப் பயன்படுத்தவும்.'
+  noSharedLinksHint: 'பகிர்வு இணைப்பை உருவாக்க எந்த சுயவிவரத்தின் மேல்-வலது மூலையில் உள்ள பகிர் பொத்தானைப் பயன்படுத்தவும்.'
   updatedAtLabel: 'புதுப்பிக்கப்பட்டது: {time}'
   linkedInstanceLabel: 'இணைக்கப்பட்டது: {name}'
   overwriteWithCurrent: '"{name}" இலிருந்து புதுப்பி'
@@ -3864,14 +3397,12 @@ dedicatedServer:
   remoteModsCount: "{count} CDN மோட்கள்"
   bundleSize: "எளிய தொகுப்பு {size}"
   syncModpack: "மோட்பேக் பயன்படுத்து"
-  syncDone: "ஒத்திசைக்கப்பட்டது: {remote} CDN மோட்கள் (சேவையகம் பதிவிறக்கும்) ·
-    {bundled} தொகுப்பு கோப்புகள் ({size})."
+  syncDone: "ஒத்திசைக்கப்பட்டது: {remote} CDN மோட்கள் (சேவையகம் பதிவிறக்கும்) · {bundled} தொகுப்பு கோப்புகள் ({size})."
   syncError: "பிரத்யேக சேவையகத்தில் மோட்பேக்கை நிறுவ முடியவில்லை."
   tabTitle: "பிரத்யேக சேவையகங்கள்"
   title: "பிரத்யேக சேவையகங்கள்"
   previewBadge: "முன்னோட்டம்"
-  description: "விளையாடும்போது பிரத்யேக கிளவுட் VM ஐத் தொடங்கி, நிறுத்தும்போது
-    உலகைச் சேமித்து மணிநேர கட்டணத்தை நிறுத்தி வையுங்கள்."
+  description: "விளையாடும்போது பிரத்யேக கிளவுட் VM ஐத் தொடங்கி, நிறுத்தும்போது உலகைச் சேமித்து மணிநேர கட்டணத்தை நிறுத்தி வையுங்கள்."
   availableOffers: "கிடைக்கும் பிரத்யேக திட்டங்கள்"
   perMonth: "/ மாதம்"
   perHourShort: "/மணி"
@@ -3879,10 +3410,7 @@ dedicatedServer:
   weeklyValuePitch: "வாரம் {hours} மணி விளையாடுங்கள் — மாதம் ~{price} மட்டுமே"
   valuePropEyebrow: "விளையாடும் நேரத்திற்கு மட்டும் கட்டணம்"
   valuePropTitle: "நீங்கள் உண்மையில் விளையாடும் மணிநேரங்களுக்கு மட்டுமே செலுத்துங்கள்"
-  valuePropDescription: "யாரும் ஆன்லைனில் இல்லாதபோதும் 24/7 கட்டணம் வசூலிக்கும்
-    வழக்கமான மாதாந்திர சர்வர் ஹோஸ்ட்களைப் போல் அல்லாமல், குறைந்த மாதாந்திரக்
-    கட்டணம் உங்கள் உலகைப் பாதுகாப்பாக வைத்திருக்கும்; மணிநேரக் கட்டணம்
-    விளையாடும்போது மட்டுமே இயங்கும்."
+  valuePropDescription: "யாரும் ஆன்லைனில் இல்லாதபோதும் 24/7 கட்டணம் வசூலிக்கும் வழக்கமான மாதாந்திர சர்வர் ஹோஸ்ட்களைப் போல் அல்லாமல், குறைந்த மாதாந்திரக் கட்டணம் உங்கள் உலகைப் பாதுகாப்பாக வைத்திருக்கும்; மணிநேரக் கட்டணம் விளையாடும்போது மட்டுமே இயங்கும்."
   valuePropStart: "தேவைப்படும்போது தொடங்கு"
   valuePropPause: "தானியங்கி இடைநிறுத்தம் & கட்டண நிறுத்தம்"
   valuePropWorld: "உலகம் பாதுகாப்பாக சேமிக்கப்படும்"
@@ -3892,8 +3420,7 @@ dedicatedServer:
   tierPitchVillage: "கனரக மாட்பேக்குகள் மற்றும் பெரிய குழுக்களுக்கு தாராள திறன்"
   tierRecommendedBadge: "மிகவும் பிரபலம்"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
-    one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3916,8 +3443,7 @@ dedicatedServer:
   loadError: "பிரத்யேக சேவையகங்களை ஏற்ற முடியவில்லை."
   createError: "பிரத்யேக சேவையகத்தை உருவாக்க முடியவில்லை."
   startError: "பிரத்யேக சேவையகத்தைத் தொடங்க முடியவில்லை."
-  startRateLimited: "மிக அதிகமான சர்வர் தொடக்க முயற்சிகள். சில நிமிடங்கள்
-    காத்திருந்து மீண்டும் முயற்சிக்கவும்."
+  startRateLimited: "மிக அதிகமான சர்வர் தொடக்க முயற்சிகள். சில நிமிடங்கள் காத்திருந்து மீண்டும் முயற்சிக்கவும்."
   stopError: "பிரத்யேக சேவையகத்தை நிறுத்த முடியவில்லை."
   stage:
     idle: "நிறுத்தப்பட்டது"
@@ -3931,27 +3457,21 @@ dedicatedServer:
     released: "நிறுத்தப்பட்டது"
     failed: "கவனம் தேவை"
   stageHint:
-    idle: "உலகம் கிளவுடில் பாதுகாப்பாகச் சேமிக்கப்பட்டுள்ளது. மணிநேரக் கட்டணம்
-      நிறுத்தப்பட்டுள்ளது."
+    idle: "உலகம் கிளவுடில் பாதுகாப்பாகச் சேமிக்கப்பட்டுள்ளது. மணிநேரக் கட்டணம் நிறுத்தப்பட்டுள்ளது."
     creating: "தேர்ந்தெடுக்கப்பட்ட பகுதியில் பிரத்யேக கிளவுட் VM ஒதுக்கப்படுகிறது…"
     bootstrapping: "பாதுகாப்பான இயக்கச்சூழல் மற்றும் சேவையக முகவர் நிறுவப்படுகிறது…"
     enrolled: "சேவையகக் கோப்புகள் ஏற்றப்பட்டு கடைசி உலக நகல் மீட்டெடுக்கப்படுகிறது…"
-    ready: "உங்கள் பிரத்யேக சேவையகம் ஆன்லைனில் உள்ளது. Minecraft-இல் இணைய கீழே உள்ள
-      முகவரியை நகலெடுக்கவும்."
-    stopping: "Minecraft பாதுகாப்பாக மூடப்பட்டு சரிபார்க்கப்பட்ட உலக நகல்
-      பதிவேற்றப்படுகிறது…"
+    ready: "உங்கள் பிரத்யேக சேவையகம் ஆன்லைனில் உள்ளது. Minecraft-இல் இணைய கீழே உள்ள முகவரியை நகலெடுக்கவும்."
+    stopping: "Minecraft பாதுகாப்பாக மூடப்பட்டு சரிபார்க்கப்பட்ட உலக நகல் பதிவேற்றப்படுகிறது…"
     saved: "உலக நகல் சரிபார்க்கப்பட்டது. கிளவுட் VM விடுவிக்கப்படுகிறது…"
     releasing: "VM விடுவிப்பு உறுதிசெய்யப்பட்டு கட்டணம் கணக்கிடப்படுகிறது…"
-    released: "உலகம் கிளவுடில் பாதுகாப்பாகச் சேமிக்கப்பட்டுள்ளது. மணிநேரக் கட்டணம்
-      நிறுத்தப்பட்டுள்ளது."
-    failed: "தொடக்கம் நிறைவடையவில்லை. முன்கூட்டியே ஒதுக்கப்பட்ட தொகை தானாகத்
-      திருப்பி அளிக்கப்படும்."
+    released: "உலகம் கிளவுடில் பாதுகாப்பாகச் சேமிக்கப்பட்டுள்ளது. மணிநேரக் கட்டணம் நிறுத்தப்பட்டுள்ளது."
+    failed: "தொடக்கம் நிறைவடையவில்லை. முன்கூட்டியே ஒதுக்கப்பட்ட தொகை தானாகத் திருப்பி அளிக்கப்படும்."
   regionLabel: "சர்வர் பகுதி"
   nearestBadge: "அருகிலுள்ள"
   autoSelectedNearest: "அருகிலுள்ள பகுதி தானாகத் தேர்ந்தெடுக்கப்பட்டது"
   switchToNearest: "அருகிலுள்ளதற்கு மாறு ({region})"
-  regionMapHint: "குறைந்த தாமதத்திற்கு உங்கள் வீரர்களுக்கு அருகிலுள்ள பகுதியைத்
-    தேர்ந்தெடுக்கவும்."
+  regionMapHint: "குறைந்த தாமதத்திற்கு உங்கள் வீரர்களுக்கு அருகிலுள்ள பகுதியைத் தேர்ந்தெடுக்கவும்."
   comingSoon: "விரைவில் வருகிறது"
   regionUnavailableHint: "இந்தப் பகுதி தயாராகி வருகிறது, விரைவில் திறக்கப்படும்."
   myServers: "எனது சர்வர்கள்"
@@ -3976,18 +3496,15 @@ dedicatedServer:
   subdomainCancel: "ரத்து செய்"
   subdomainTaken: "இந்த சப்டொமைன் ஏற்கனவே எடுக்கப்பட்டுவிட்டது. வேறொன்றைத் தேர்ந்தெடுக்கவும்."
   subdomainReserved: "இந்த சப்டொமைன் முன்பதிவு செய்யப்பட்டுள்ளது. வேறொன்றைத் தேர்ந்தெடுக்கவும்."
-  subdomainInvalid: "சப்டொமைன் சிறிய எழுத்துக்கள், எண்கள் அல்லது ஹைபன்களைக் கொண்ட
-    3–32 எழுத்துக்களாக இருக்க வேண்டும்."
+  subdomainInvalid: "சப்டொமைன் சிறிய எழுத்துக்கள், எண்கள் அல்லது ஹைபன்களைக் கொண்ட 3–32 எழுத்துக்களாக இருக்க வேண்டும்."
   subdomainUpdateError: "சர்வர் டொமைனைப் புதுப்பிக்க முடியவில்லை."
   connectionAddressLabel: "சர்வர் முகவரி / IP"
-  addressPendingHint: "தனிப்பயன் டொமைன் இன்னும் அமைக்கப்படவில்லை — தொடங்கியதும் IP
-    தோன்றும், அல்லது இப்போது நிலையான டொமைனை அமைக்கவும்."
+  addressPendingHint: "தனிப்பயன் டொமைன் இன்னும் அமைக்கப்படவில்லை — தொடங்கியதும் IP தோன்றும், அல்லது இப்போது நிலையான டொமைனை அமைக்கவும்."
   directIpShort: "நேரடி IP:"
   signInTitle: "XMCL Together-இல் உள்நுழைக"
   goToTogether: "Together-க்குச் செல்"
   deployInstanceTitle: "இந்த நிகழ்வை XMCL Together-இல் பயன்படுத்தவும்"
-  deployInstanceDescription: "தனிப்பட்ட கிளவுட் சேவையகத்தை உருவாக்கி இந்த
-    நிகழ்வின் மாட்பேக்கை நேரடியாக நிறுவ ஒரு திட்டத்தைத் தேர்ந்தெடுக்கவும்."
+  deployInstanceDescription: "தனிப்பட்ட கிளவுட் சேவையகத்தை உருவாக்கி இந்த நிகழ்வின் மாட்பேக்கை நேரடியாக நிறுவ ஒரு திட்டத்தைத் தேர்ந்தெடுக்கவும்."
   linkExistingServer: "அல்லது ஒதுக்கப்படாத தற்போதைய சேவையகத்தை இணைக்கவும்:"
   linkExistingServerAction: "சேவையகத்தை இணை"
   unbindInstance: "நிகழ்விலிருந்து இணைப்பை நீக்கு"
@@ -4013,8 +3530,7 @@ dedicatedServer:
   settingsSave: "அமைப்புகளைச் சேமி"
   settingsSaveError: "சர்வர் அமைப்புகளைச் சேமிக்க முடியவில்லை."
   idleAutoStopLabel: "செயலற்ற தானியங்கி நிறுத்தம் (நிமிடங்கள்)"
-  idleAutoStopHint: "வீரர்கள் இல்லாதபோது தானாக நிறுத்தி உலகைச் சேமிக்கும். முடக்க
-    0 என அமைக்கவும்."
+  idleAutoStopHint: "வீரர்கள் இல்லாதபோது தானாக நிறுத்தி உலகைச் சேமிக்கும். முடக்க 0 என அமைக்கவும்."
   idleAutoStopOff: "முடக்கு"
   idleAutoStopPreset: "{minutes} நிமி."
   motdLabel: "MOTD"
@@ -4038,18 +3554,15 @@ dedicatedServer:
     spectator: "பார்வையாளர்"
   downloadWorld: "உலகைப் பதிவிறக்கு"
   downloadWorldError: "உலகப் பதிவிறக்க இணைப்பை உருவாக்க முடியவில்லை."
-  downloadWorldRateLimited: "மிக அதிகமான உலக பதிவிறக்க கோரிக்கைகள். சில நிமிடங்கள்
-    காத்திருந்து மீண்டும் முயற்சிக்கவும்."
+  downloadWorldRateLimited: "மிக அதிகமான உலக பதிவிறக்க கோரிக்கைகள். சில நிமிடங்கள் காத்திருந்து மீண்டும் முயற்சிக்கவும்."
   resetWorld: "உலகை மீட்டமை"
   resetWorldConfirmTitle: "சர்வர் உலகை மீட்டமைக்கவா?"
-  resetWorldConfirmBody: "இது \"{name}\"-க்கான சேமிக்கப்பட்ட உலக நகலை அழிக்கும்.
-    அடுத்த தொடக்கத்தில் புதிய உலகம் உருவாக்கப்படும்."
+  resetWorldConfirmBody: "இது \"{name}\"-க்கான சேமிக்கப்பட்ட உலக நகலை அழிக்கும். அடுத்த தொடக்கத்தில் புதிய உலகம் உருவாக்கப்படும்."
   resetWorldConfirmAction: "உலகை மீட்டமை"
   resetWorldError: "சர்வர் உலகை மீட்டமைக்க முடியவில்லை."
   cancelServer: "சர்வரை ரத்து செய்"
   cancelServerConfirmTitle: "இந்த சர்வரை ரத்து செய்யவா?"
-  cancelServerConfirmBody: "இது \"{name}\"-ஐ நிரந்தரமாக ரத்து செய்து, தொடர்
-    அடிப்படைக் கட்டணத்தை நிறுத்தும்."
+  cancelServerConfirmBody: "இது \"{name}\"-ஐ நிரந்தரமாக ரத்து செய்து, தொடர் அடிப்படைக் கட்டணத்தை நிறுத்தும்."
   cancelServerConfirmAction: "சர்வரை ரத்து செய்"
   cancelServerError: "சர்வரை ரத்து செய்ய முடியவில்லை."
   skippedClientMods: "{count} கிளையன்ட்-மட்டும் மோட்கள் தானாக விலக்கப்பட்டன: {mods}"
@@ -4098,15 +3611,12 @@ dedicatedServer:
   localInstanceLabel: "உள்ளூர் நிகழ்வு"
   notDeployedYet: "இன்னும் நிறுவப்படவில்லை"
   localModsCount: "{count} செயல்படுத்தப்பட்ட மோட்கள்"
-  deployBeforeStartHint: "கிளவுட் மோட்கள் உங்கள் கிளையன்ட்டுடன் பொருந்த, தொடங்கும்
-    முன் இந்த நிகழ்வின் மோட்பேக்கை நிறுவவும்."
-  runtimeMismatchHint: "கிளவுட் சூழல் ({cloud}) உள்ளூர் நிகழ்விலிருந்து ({local})
-    வேறுபடுகிறது. ஒத்திசைக்க மீண்டும் நிறுவவும்."
+  deployBeforeStartHint: "கிளவுட் மோட்கள் உங்கள் கிளையன்ட்டுடன் பொருந்த, தொடங்கும் முன் இந்த நிகழ்வின் மோட்பேக்கை நிறுவவும்."
+  runtimeMismatchHint: "கிளவுட் சூழல் ({cloud}) உள்ளூர் நிகழ்விலிருந்து ({local}) வேறுபடுகிறது. ஒத்திசைக்க மீண்டும் நிறுவவும்."
   syncStopFirstHint: "மோட்பேக் மாற்றங்களை மீண்டும் நிறுவும் முன் சேவையகத்தை நிறுத்தவும்."
   worldArchiveTitle: "கிளவுட் உலகக் காப்பகம்"
   settingsSaved: "சேவையக அமைப்புகள் சேமிக்கப்பட்டன."
-  valuePropAiTroubleshooting: "மாதம் {count} இலவச AI சிக்கல் தீர்வுகள் · ஒரு
-    சிக்கலுக்கு வரம்பற்ற உரையாடல் · கூடுதல் இருப்பிலிருந்து"
+  valuePropAiTroubleshooting: "மாதம் {count} இலவச AI சிக்கல் தீர்வுகள் · ஒரு சிக்கலுக்கு வரம்பற்ற உரையாடல் · கூடுதல் இருப்பிலிருந்து"
   quickDiagLabel: "விரைவு AI கண்டறிதல்:"
   quickDiagStartFailed: "தொடங்கவில்லை"
   quickDiagCrash: "சர்வர் செயலிழந்தது"
@@ -4115,8 +3625,7 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
-    created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -4124,8 +3633,7 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit
-    so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -4139,19 +3647,14 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in
-    runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
-    generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in
-    {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "Advanced"
   localNudgeTitle: "Local server ready? Move it to XMCL Together in one click"
-  localNudgeDescription: "Bring your selected server mods, configs, and world
-    straight to the cloud—pay only while playing, no port forwarding needed."
-  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact
-    setup in the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescription: "Bring your selected server mods, configs, and world straight to the cloud—pay only while playing, no port forwarding needed."
+  localNudgeDescriptionWithAssets: "Ready to migrate: {assets}. Keep your exact setup in the cloud—pay only while playing, no port forwarding needed."
   localNudgeAction: "Move to XMCL Together"
   migrationModsShort: "{count} server mods"
   migrationConfigsShort: "{count} config files"
@@ -4180,8 +3683,7 @@ dedicatedServer:
   editLocalModSelection: "Edit Mod Selection"
   uploadWorld: "Upload Local World"
   uploadWorldDialogTitle: "Upload Local World to Cloud"
-  uploadWorldDialogDescription: "Choose a local server world or instance save to
-    archive (.tar.gz) and upload as this server's cloud world."
+  uploadWorldDialogDescription: "Choose a local server world or instance save to archive (.tar.gz) and upload as this server's cloud world."
   selectLocalWorldLabel: "Local world source"
   uploadWorldOverwriteWarning: "Uploading will replace the current cloud world snapshot on next start."
   uploadWorldConfirm: "Archive & Upload"
@@ -4199,12 +3701,9 @@ versionCompatibility:
   includeDisabled: "முடக்கப்பட்ட உருப்படிகளைச் சேர்"
   loaderAvailable: "{loader} {version} {minecraft}-ஐ ஆதரிக்கிறது"
   loaderUnavailable: "{loader} இன்னும் {minecraft}-க்கு கிடைக்கவில்லை"
-  packCaveat: "இணக்கம் Modrinth / CurseForge இல் அறிவிக்கப்பட்ட விளையாட்டுப்
-    பதிப்புகளை அடிப்படையாகக் கொண்டது. சிறிய பதிப்பு குறிச்சொல் இல்லாத சில வளப்
-    பொதிகள் அல்லது ஷேடர்கள் இன்னும் செயல்படலாம்."
+  packCaveat: "இணக்கம் Modrinth / CurseForge இல் அறிவிக்கப்பட்ட விளையாட்டுப் பதிப்புகளை அடிப்படையாகக் கொண்டது. சிறிய பதிப்பு குறிச்சொல் இல்லாத சில வளப் பொதிகள் அல்லது ஷேடர்கள் இன்னும் செயல்படலாம்."
   empty: "இந்த வடிகட்டிக்கு பொருந்தும் உருப்படிகள் இல்லை."
-  hint: "இலக்கு Minecraft பதிப்பைத் தேர்ந்தெடுத்து இணக்கத்தைக் காண சரிபார்
-    என்பதைக் கிளிக் செய்யவும்."
+  hint: "இலக்கு Minecraft பதிப்பைத் தேர்ந்தெடுத்து இணக்கத்தைக் காண சரிபார் என்பதைக் கிளிக் செய்யவும்."
   applyVersion: "பதிப்பு அமைப்புகளில் பயன்படுத்து"
   status:
     all: "அனைத்தும்"

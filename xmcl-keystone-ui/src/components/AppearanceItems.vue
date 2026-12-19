@@ -381,14 +381,12 @@
     </template>
   </SettingItem>
   <CustomCssEditor v-if="cssEnabled" :css="cssContent" @update:css="saveCss" />
-  <v-divider v-if="!props.dense" class="my-3" />
-  <SettingItem :title="t('setting.themeShare')" :description="t('setting.themeShareDescription')">
+  <v-divider v-if="!props.dense && !isInstance" class="my-3" />
+  <v-snackbar v-model="shareFailed" color="error">{{ t('shared.failed') }}</v-snackbar>
+  <SettingItem v-if="!isInstance" :title="t('setting.themeShare')" :description="t('setting.themeShareDescription')">
     <template #action>
       <v-btn variant="outlined" class="mr-2" @click="onExportTheme">
         {{ t('setting.themeExport') }}
-      </v-btn>
-      <v-btn variant="outlined" class="mr-2" @click="onExportThemeZip">
-        {{ t('setting.themeExportZip') }}
       </v-btn>
       <v-btn variant="outlined" @click="onImportTheme">
         {{ t('setting.themeImport') }}
@@ -526,6 +524,7 @@ import {
   getDefaultTheme,
   UIThemeDataV1,
   useThemeWritter,
+  kTheme,
 } from '@/composables/theme'
 import { basename } from '@/util/basename'
 import { injection } from '@/util/inject'
@@ -572,8 +571,6 @@ const {
   setBackgroundImageUrl,
   setBackgroundToDesktop,
   clearBackgroundImage,
-  exportTheme,
-  importTheme,
   resetToDefault,
   setFont,
   setFontUrl,
@@ -820,7 +817,9 @@ function selectMusic() {
   })
 }
 
-const { showMediaItemInFolder } = useService(ThemeServiceKey)
+const { showMediaItemInFolder, exportTheme, importTheme } = useService(ThemeServiceKey)
+const { applyTheme, refreshStoredThemes, saveCurrentTheme } = injection(kTheme)
+const shareFailed = ref(false)
 function viewMusic(m: string) {
   showMediaItemInFolder(m)
 }
@@ -832,58 +831,36 @@ function clearImage() {
   clearBackgroundImage()
 }
 
-function onExportTheme() {
-  showSaveDialog({
-    title: t('setting.themeExport'),
-    filters: [
-      {
-        name: 'xtheme',
-        extensions: ['xtheme'],
-      },
-      {
-        name: 'zip',
-        extensions: ['zip'],
-      },
-    ],
-  }).then((v) => {
-    if (v.filePath) {
-      exportTheme(v.filePath)
-    }
-  })
+async function onExportTheme() {
+  try {
+    const { filePath } = await showSaveDialog({
+      title: t('setting.themeExport'),
+      filters: [
+        { name: 'xtheme', extensions: ['xtheme'] },
+        { name: 'zip', extensions: ['zip'] },
+      ],
+    })
+    if (!filePath) return
+    await saveCurrentTheme()
+    await exportTheme(filePath)
+  } catch {
+    shareFailed.value = true
+  }
 }
 
-function onExportThemeZip() {
-  showSaveDialog({
-    title: t('setting.themeExportZip'),
-    filters: [
-      {
-        name: 'zip',
-        extensions: ['zip'],
-      },
-    ],
-  }).then((v) => {
-    if (v.filePath) {
-      const target = v.filePath.toLowerCase().endsWith('.zip') ? v.filePath : `${v.filePath}.zip`
-      exportTheme(target)
-    }
-  })
-}
-
-function onImportTheme() {
-  showOpenDialog({
-    title: t('setting.themeImport'),
-    properties: ['openFile'],
-    filters: [
-      {
-        name: 'xtheme',
-        extensions: ['xtheme', 'zip'],
-      },
-    ],
-  }).then((v) => {
-    if (v.filePaths[0]) {
-      importTheme(v.filePaths[0])
-    }
-  })
+async function onImportTheme() {
+  try {
+    const { filePaths } = await showOpenDialog({
+      title: t('setting.themeImport'),
+      properties: ['openFile'],
+      filters: [{ name: 'xtheme', extensions: ['xtheme', 'zip'] }],
+    })
+    if (!filePaths[0]) return
+    applyTheme(await importTheme(filePaths[0]))
+    await refreshStoredThemes()
+  } catch {
+    shareFailed.value = true
+  }
 }
 
 const fontDelta = ref(0)

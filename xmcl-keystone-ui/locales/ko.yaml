@@ -6,8 +6,7 @@ AppShareInstanceDialog:
   editScopeDescription: LAN에서 실행 중인 이 게임을 발견한 피어가 가져갈 수 있는 파일을 선택하세요.
   editScopeTitle: 공유 범위 편집
   instanceToShare: 실행 중인 게임
-  alterDownloadDescription: 현재 인스턴스를 망가트리고 싶지 않다면, 다른 사용자의 설정으로 새 인스턴스를 생성할 수도
-    있습니다.  아래 버튼을 눌러 인스턴스를 생성하세요.
+  alterDownloadDescription: 현재 인스턴스를 망가트리고 싶지 않다면, 다른 사용자의 설정으로 새 인스턴스를 생성할 수도 있습니다.  아래 버튼을 눌러 인스턴스를 생성하세요.
   baseInfo: 기본 설정
   description: 프로필을 공유하면 다른 곳에서 이 파일들을 사용자의 PC를  통해 다운로드 할 수 있습니다.
   downloadDescription: 상대방이 제공한 파일을 확인해주세요. 다운로드할 파일을 선택하면 현재 인스턴스 {name} 에 저장됩니다.
@@ -49,8 +48,7 @@ authProfileAddedNotification: 인증 프로필 {name} 이 추가됐어요
 bedrock:
   installBedrockVersion: Downloading Bedrock {version}
   versionsTitle: Version manager
-  versionsHint: Download multiple Bedrock versions from Microsoft's servers and
-    switch between them. Windows can register only one version at a time.
+  versionsHint: Download multiple Bedrock versions from Microsoft's servers and switch between them. Windows can register only one version at a time.
   versionsError: Failed to load the version list. Check your network and try again.
   channel: Channel
   channelRelease: Release
@@ -66,8 +64,7 @@ bedrock:
   downloadFailed: Failed to download Bedrock {version}
   launchFailed: Failed to launch this Bedrock version
   removeFailed: Failed to remove Bedrock {version}
-  description: 마인크래프트 베드락 에디션은 Microsoft Store를 통해 설치 및 실행됩니다. Microsoft 계정에 베드락
-    라이선스를 소유하고 있어야 합니다.
+  description: 마인크래프트 베드락 에디션은 Microsoft Store를 통해 설치 및 실행됩니다. Microsoft 계정에 베드락 라이선스를 소유하고 있어야 합니다.
   install: Microsoft Store에서 다운로드
   installFailed: Microsoft Store 열기 실패
   installed: '설치됨: {version}'
@@ -159,8 +156,7 @@ backup:
   conflictSkip: 디스크에 이미 존재하는 인스턴스 건너뛰기
   restoreError: 백업 복원 실패
   restorePartialTitle: Restore Completed with Warnings
-  restorePartialHint: Some components or instances could not be restored. Check
-    the activity log for details.
+  restorePartialHint: Some components or instances could not be restored. Check the activity log for details.
   restoreFailedCategory: Failed to restore {category}
   instancesSkipped: Skipped {count} already existing instance(s)
   instancesFailed: Failed to restore {count} instance(s)
@@ -365,8 +361,7 @@ env:
     fit: 맞게 선택
     none: 모두 해제
 errors:
-  BadForgeInstallerJarError: Forge 설치용 JAR 파일을 파싱할 수 없습니다. Forge 설치 파일 형식이 변경된 것일
-    수 있습니다. 문제가 계속되면 개발자에게 문의하세요.
+  BadForgeInstallerJarError: Forge 설치용 JAR 파일을 파싱할 수 없습니다. Forge 설치 파일 형식이 변경된 것일 수 있습니다. 문제가 계속되면 개발자에게 문의하세요.
   BadInstanceType: '{type} 은(는) 잘못된 인스턴스 유형입니다!'
   BodyTimeoutError: HTTP 시간 초과
   ChecksumNotMatchError: '체크섬이 일치하지 않습니다! 예상: {expect}. 실제: {actual}.'
@@ -383,13 +378,11 @@ errors:
   bedrockNotInstalled: 마인크래프트 베드락 에디션이 설치되어 있지 않습니다.
   bedrockLaunchFailed: 마인크래프트 베드락 에디션 실행 실패.
   bedrockInstallFailed: 마인크래프트 베드락 에디션 설치 실패.
-  bedrockDownloadUrlUnavailable: 현재 Microsoft 계정에서는 이 베드락 버전을 사용할 수 없습니다. 베타 및 프리뷰
-    버전은 마인크래프트 베타 프로그램에 등록된 계정이 필요합니다.
+  bedrockDownloadUrlUnavailable: 현재 Microsoft 계정에서는 이 베드락 버전을 사용할 수 없습니다. 베타 및 프리뷰 버전은 마인크래프트 베타 프로그램에 등록된 계정이 필요합니다.
   bedrockDeveloperModeRequired: 이 베드락 버전을 등록하려면 Windows 개발자 모드가 필요합니다.
   bedrockRegisterFailed: 이 베드락 버전을 Windows에 등록하지 못했습니다.
   bedrockVersionNotFound: 이 베드락 버전이 로컬에 설치되어 있지 않습니다.
-  CorruptedResourceMetadata: '{count}개의 리소스에서 손상된 메타데이터를 감지하고 제거했습니다. 파일은 여전히
-    작동하지만 Modrinth/CurseForge 정보가 유실되었으며, 자동으로 다시 감지됩니다.'
+  CorruptedResourceMetadata: '{count}개의 리소스에서 손상된 메타데이터를 감지하고 제거했습니다. 파일은 여전히 작동하지만 Modrinth/CurseForge 정보가 유실되었으며, 자동으로 다시 감지됩니다.'
   InstallBackendUnresponsive:
     body: 런처의 백그라운드 프로세스가 응답하지 않아 설치를 완료할 수 없습니다. 런처를 완전히 종료하고 다시 시작한 다음 다시 시도해 주세요.
     title: 런처가 응답하지 않음
@@ -400,14 +393,12 @@ errors:
     body: 네트워크 문제로 인해 설치가 중단되었습니다. 인터넷 연결이나 프록시 설정을 확인하고 다시 시도해 주세요.
     title: 마인크래프트 파일을 다운로드할 수 없음
   InstallPermissionDenied:
-    body: 백신 프로그램 또는 폴더 권한 제한으로 인해 설치가 차단되었습니다. 백신의 제외 목록에 런처를 추가하거나 런처 설정에서 다른 데이터
-      루트를 선택해 주세요.
+    body: 백신 프로그램 또는 폴더 권한 제한으로 인해 설치가 차단되었습니다. 백신의 제외 목록에 런처를 추가하거나 런처 설정에서 다른 데이터 루트를 선택해 주세요.
     title: 런처 폴더에 쓸 수 없음
 eula:
   body: 체크박스를 선택하면 마인크래프트 {eula}에 동의하게 됩니다.
 exception:
-  http: '{url} 로의 HTTP 요청이 실패했습니다. 상태 코드 {statusCode}. {code}. 다시 시도하거나 네트워크를
-    확인하세요. 오류가 지속되면 개발팀에 보고서를 보내주세요.'
+  http: '{url} 로의 HTTP 요청이 실패했습니다. 상태 코드 {statusCode}. {code}. 다시 시도하거나 네트워크를 확인하세요. 오류가 지속되면 개발팀에 보고서를 보내주세요.'
 extensions:
   mrpack: Modrinth 모드팩
   zip: Zip 파일
@@ -500,8 +491,7 @@ importModpack:
   selectVersionDescription: '설치할 {name} 버전을 선택하세요:'
   pmcProtected: Planet Minecraft는 Cloudflare로 보호됩니다. 페이지에서 직접 다운로드 링크 또는 미러 링크를 복사하세요.
   netdiskTitle: 클라우드 드라이브에서 다운로드
-  netdiskDescription: 이 모드팩 버전은 외부 클라우드 드라이브에 저장되어 있습니다. 아래 버튼을 눌러 브라우저에서 다운로드
-    페이지를 연 다음, 다운로드한 .zip 또는 .mrpack 파일을 XMCL로 끌어다 놓으세요.
+  netdiskDescription: 이 모드팩 버전은 외부 클라우드 드라이브에 저장되어 있습니다. 아래 버튼을 눌러 브라우저에서 다운로드 페이지를 연 다음, 다운로드한 .zip 또는 .mrpack 파일을 XMCL로 끌어다 놓으세요.
   openNetdisk: 클라우드 드라이브 열기
   netdiskOpened: 클라우드 드라이브 링크를 브라우저에서 열고 클립보드에 복사했습니다.
   noReleasesFound: 이 저장소에서 .mrpack 또는 .zip 모드팩 릴리스를 찾을 수 없습니다.
@@ -644,8 +634,7 @@ instanceInstallSkip:
   ignore: 무시
   skip: 건너뛰기
   title: 손상된 파일 소스 가능성
-  warning: 일부 파일이 여러 번 다운로드되었고 체크섬이 일치하지 않습니다. 원본 체크섬이 잘못되었을 수 있습니다. 확인해 주세요. 현재
-    파일이 유효하다고 확신한다면 유효성 검사를 건너뛸 수 있습니다.
+  warning: 일부 파일이 여러 번 다운로드되었고 체크섬이 일치하지 않습니다. 원본 체크섬이 잘못되었을 수 있습니다. 확인해 주세요. 현재 파일이 유효하다고 확신한다면 유효성 검사를 건너뛸 수 있습니다.
 instanceSetting:
   disableAuthlibInjector: authlib injector 비활성화
   disableAuthlibInjectorDescription: 서드파티 스킨 시스템을 사용하는 경우. authlib injector가 게임에서 스킨을 표시하는 데 도움이 될 수 있습니다.
@@ -666,8 +655,7 @@ instanceUpdate:
   preserveClientData: "개인 클라이언트 설정 및 지도 데이터 유지 ({count})"
   basic: 설정 업데이트
   files: 파일 업데이트
-  loaderChanged: 이 인스턴스의 모드 로더가 변경되었습니다. 이전 모드 로더는 {modloader} 이고, 새로운 모드 로더는
-    {newModloader} 입니다.
+  loaderChanged: 이 인스턴스의 모드 로더가 변경되었습니다. 이전 모드 로더는 {modloader} 이고, 새로운 모드 로더는 {newModloader} 입니다.
   summary: '{add} 개 파일 추가. {remove} 개 파일 제거. {keep} 개 파일 유지.'
   title: 인스턴스 업데이트
   update: 업데이트 시작
@@ -687,13 +675,10 @@ instances:
   edition: 에디션
   editionJava: 자바 에디션
   editionBedrock: 베드락 에디션
-  editionBedrockHint: 베드락 에디션은 Microsoft Store 앱을 통해 실행됩니다. 베드락 라이선스를 소유해야 합니다.
-    모드, 리소스 팩 및 기타 자바 전용 기능은 사용할 수 없습니다.
+  editionBedrockHint: 베드락 에디션은 Microsoft Store 앱을 통해 실행됩니다. 베드락 라이선스를 소유해야 합니다. 모드, 리소스 팩 및 기타 자바 전용 기능은 사용할 수 없습니다.
   editionBedrockWindowsOnly: 베드락 에디션은 Windows 빌드에서만 지원됩니다.
   linkSharedFolders: 인스턴스 간에 폴더 공유
-  linkSharedFoldersHint: 이 폴더들을 런처의 공유 폴더에 대한 링크로 만들어 이 인스턴스가 연결된 다른 모든 인스턴스와 내용을
-    공유하도록 합니다. 이것은 복사가 아닙니다. 한 인스턴스에서 변경한 내용이 모든 인스턴스에 나타납니다. 선택하지 않은 폴더는 이 인스턴스
-    전용으로 유지됩니다.
+  linkSharedFoldersHint: 이 폴더들을 런처의 공유 폴더에 대한 링크로 만들어 이 인스턴스가 연결된 다른 모든 인스턴스와 내용을 공유하도록 합니다. 이것은 복사가 아닙니다. 한 인스턴스에서 변경한 내용이 모든 인스턴스에 나타납니다. 선택하지 않은 폴더는 이 인스턴스 전용으로 유지됩니다.
   linkFailed: '{folder} 폴더를 공유 폴더에 연결하지 못했습니다'
   addPrismDescription: 기존 PrismLauncher 인스턴스 가져오기.
   folder: 폴더
@@ -764,8 +749,7 @@ launchBlocked:
     description: 선택한 자바가 없거나 잘못되었습니다. 새로 선택해주세요. <span class="highlight"> {javaPath} </span>
     title: 잘못된 자바 경로
   launchJavaNoPermission:
-    description: 런처가 자바 <span class="highlight"> {javaPath} </span>를 실행할 권한이 없습니다.
-      자바 파일의 권한을 변경하거나 런처 권한을 상승시키세요.
+    description: 런처가 자바 <span class="highlight"> {javaPath} </span>를 실행할 권한이 없습니다. 자바 파일의 권한을 변경하거나 런처 권한을 상승시키세요.
     title: 실행 권한 없음
   launchNoProperJava:
     description: 게임을 실행할 적절한 자바를 선택할 수 없습니다. ({javaPath}가 잘못되었나요?)
@@ -778,22 +762,17 @@ launchBlocked:
     title: 게임 프로세스 시작 실패
   unexpectedText: 예상치 못한 상황입니다. 런처를 재시작하면 문제가 완화될 수 있습니다. 이 문제가 다시 발생하면 개발자에게 문의하세요.
   launchLinuxDisplayUnavailable:
-    environmentMissing: XMCL이 현재 데스크톱 세션에서 X11 디스플레이 정보를 복구하지 못했습니다. 현재 데스크톱 세션의
-      터미널에서 XMCL을 다시 시작하거나 로그아웃 후 다시 로그인하세요.
+    environmentMissing: XMCL이 현재 데스크톱 세션에서 X11 디스플레이 정보를 복구하지 못했습니다. 현재 데스크톱 세션의 터미널에서 XMCL을 다시 시작하거나 로그아웃 후 다시 로그인하세요.
     noGraphicalSession: XMCL이 그래픽 데스크톱 세션에서 실행되고 있지 않습니다. Minecraft를 실행하기 전에 데스크톱 세션에서 XMCL을 시작하세요.
-    sandboxDenied: 애플리케이션 샌드박스가 X11에 접근할 수 없습니다. Flatpak 권한에서 XMCL에 X11 소켓 접근 권한을
-      부여한 다음 XMCL을 다시 시작하세요.
+    sandboxDenied: 애플리케이션 샌드박스가 X11에 접근할 수 없습니다. Flatpak 권한에서 XMCL에 X11 소켓 접근 권한을 부여한 다음 XMCL을 다시 시작하세요.
     title: X11 디스플레이를 사용할 수 없음
-    xwaylandMissing: 이 Wayland 세션의 Minecraft에는 XWayland가 필요합니다. Linux 배포판에서 제공하는
-      XWayland 패키지를 설치한 후 로그아웃했다가 다시 로그인하세요.
-    xwaylandNotRunning: XWayland가 설치되어 있지만 실행 중인 X11 디스플레이가 없습니다. 컴포지터 설정에서
-      XWayland를 활성화한 다음 로그아웃했다가 다시 로그인하세요.
+    xwaylandMissing: 이 Wayland 세션의 Minecraft에는 XWayland가 필요합니다. Linux 배포판에서 제공하는 XWayland 패키지를 설치한 후 로그아웃했다가 다시 로그인하세요.
+    xwaylandNotRunning: XWayland가 설치되어 있지만 실행 중인 X11 디스플레이가 없습니다. 컴포지터 설정에서 XWayland를 활성화한 다음 로그아웃했다가 다시 로그인하세요.
 launchFailed:
   crash: 게임이 크래시되었습니다!!
   description: 크래시 리포트가 없습니다. 아래는 에러 로그와 최신 로그입니다.
   elyByAuthlib:
-    description: Minecraft 버전 {version}에 대해 Ely.by의 Authlib 대체가 사용되었지만, 이 버전은 완전히
-      호환되지 않을 수 있습니다.
+    description: Minecraft 버전 {version}에 대해 Ely.by의 Authlib 대체가 사용되었지만, 이 버전은 완전히 호환되지 않을 수 있습니다.
     suggestion: 이 문제를 피하려면 인스턴스 설정에서 Ely.by의 Authlib 대체를 비활성화할 수 있습니다.
     title: Ely.by Authlib 호환성 문제
   failedToLaunch: 실행에 실패했습니다
@@ -806,8 +785,7 @@ launchStatus:
   assigningMemory: 메모리 할당 중
   checkingJavaUpdate: Java 업데이트 확인 중
   confirmingJavaUpdate: Java 업데이트 승인 대기 중
-  elyByWarning: Ely.by Authlib 대체가 활성화되어 있습니다. 일부 Minecraft 버전은 호환되지 않아 크래시가 발생할 수
-    있습니다. 문제가 발생하면 인스턴스 설정에서 비활성화하세요.
+  elyByWarning: Ely.by Authlib 대체가 활성화되어 있습니다. 일부 Minecraft 버전은 호환되지 않아 크래시가 발생할 수 있습니다. 문제가 발생하면 인스턴스 설정에서 비활성화하세요.
   exit: 게임을 종료할까요?
   injectingAuthLib: 서드파티 AuthLib 설정 중
   launching: 실행 중...
@@ -849,8 +827,7 @@ login:
   userRelogin: 사용자 액세스 토큰이 만료되었습니다. 다시 로그인하세요!
 loginError:
   acquireMicrosoftTokenFailed: Fail to acquire Microsoft token. This might be a network issue. Please retry.
-  badNetworkOrServer: Please check your network connectivity! Or maybe the
-    authentication server is down!
+  badNetworkOrServer: Please check your network connectivity! Or maybe the authentication server is down!
   checkOwnershipFailed: 게임 소유권 확인에 실패했습니다. 다시 시도하세요.
   connectionReset: 서버가 연결을 재설정했기 때문에 로그인에 실패했습니다
   fetchMinecraftProfileFailed: '마인크래프트 프로필 가져오기 실패: {reason}'
@@ -858,8 +835,7 @@ loginError:
   invalidCredentials: 잘못된 자격 증명입니다. 잘못된 사용자 이름 또는 비밀번호입니다.
   loginMinecraftByXboxFailed: Xbox 토큰으로 마인크래프트 토큰 교환에 실패했습니다. Xbox에 마인크래프트가 있는지 확인하거나 다시 시도하세요.
   loginXboxAgeRestricted: 나이 문제로 인해 Xbox 로그인에 실패했습니다. Microsoft 계정에 나이가 설정되어 있고 18세 이상인지 확인하세요.
-  loginXboxFailed: Microsoft 토큰으로 Xbox 로그인에 실패했습니다. Microsoft 계정과 독립적인 Xbox 계정이
-    있는지 확인하세요. 다시 시도하세요.
+  loginXboxFailed: Microsoft 토큰으로 Xbox 로그인에 실패했습니다. Microsoft 계정과 독립적인 Xbox 계정이 있는지 확인하세요. 다시 시도하세요.
   noProfileForNewUser: 게임 프로필을 찾을 수 없습니다! 새로운 마인크래프트 사용자라면, 마인크래프트 공식 런처에서 최소 한 번은 로그인하세요.
   requestFailed: 로그인에 실패했습니다. 정확한 이유를 알 수 없습니다. 다시 시도하세요.
   requireEmail: 이메일이 필요합니다
@@ -869,26 +845,16 @@ loginError:
   cyrillicNotAllowed: 키릴 문자는 허용되지 않습니다.
   illegalOfflineUsername: 사용자 이름은 영문자, 숫자, 밑줄(_)만 포함하여 3~16자여야 합니다.
   loginMinecraftByXboxRateLimited: Microsoft의 마인크래프트 인증 서비스 요청이 현재 제한되고 있습니다(HTTP 429). 잠시 후 다시 시도해 주세요.
-  loginMinecraftByXboxRateLimitedWithRetry: Microsoft의 마인크래프트 인증 서비스 요청이 현재 제한되고
-    있습니다(HTTP 429). 약 {seconds}초 후에 다시 시도해 주세요.
-  loginMinecraftByXboxServerError: Microsoft의 마인크래프트 인증 서비스에서 서버 오류를 반환했습니다(HTTP
-    {status}). 이는 서비스 제공사 측의 오류입니다. 몇 분 후에 다시 시도해 주세요.
-  loginMinecraftByXboxStatus: Xbox 토큰으로 마인크래프트 토큰을 교환하는 데 실패했습니다(HTTP {status}).
-    Xbox에 마인크래프트를 소유하고 있는지 확인하거나 다시 시도해 주세요.
-  loginXboxAdultVerification: 이 Microsoft 계정은 Xbox에 로그인하기 전에 성인 인증(일부 지역에서 필요)이
-    필요합니다. 브라우저에서 {url}을(를) 열어 인증을 완료한 후 다시 시도해 주세요.
-  loginXboxBadXsts: Microsoft에서 예상된 사용자 클레임이 없는 XSTS 응답을 반환했습니다. 이는 보통 일시적인 현상입니다.
-    몇 분 후에 다시 시도해 주세요.
-  loginXboxBanned: 이 Microsoft / Xbox 계정은 Microsoft에 의해 정지 또는 차단되어 마인크래프트에 로그인할 수
-    없습니다. Microsoft / Xbox 고객 지원에 문의해 주세요.
-  loginXboxChildAccount: 귀하의 Microsoft 계정은 자녀 계정이며 Xbox / 마인크래프트에 로그인하려면 Microsoft
-    가족 설정에 추가되어야 합니다. 브라우저에서 {url}을(를) 열어 문제를 해결한 후 다시 시도해 주세요.
-  loginXboxFailedWithCode: Microsoft 토큰으로 Xbox에 로그인하지 못했습니다(XErr {code}). 해당 코드를
-    검색하여 도움을 받거나 나중에 다시 시도해 주세요.
-  loginXboxNoXboxProfile: 이 Microsoft 계정에는 아직 Xbox 프로필이 없습니다. 브라우저에서 {url}을(를) 열어
-    프로필을 생성한 후 다시 시도해 주세요.
-  loginXboxRegionLocked: 귀하의 계정 지역에서는 Xbox Live를 사용할 수 없습니다. Microsoft 계정 설정에서
-    국가/지역을 변경한 후 다시 시도해 주세요.
+  loginMinecraftByXboxRateLimitedWithRetry: Microsoft의 마인크래프트 인증 서비스 요청이 현재 제한되고 있습니다(HTTP 429). 약 {seconds}초 후에 다시 시도해 주세요.
+  loginMinecraftByXboxServerError: Microsoft의 마인크래프트 인증 서비스에서 서버 오류를 반환했습니다(HTTP {status}). 이는 서비스 제공사 측의 오류입니다. 몇 분 후에 다시 시도해 주세요.
+  loginMinecraftByXboxStatus: Xbox 토큰으로 마인크래프트 토큰을 교환하는 데 실패했습니다(HTTP {status}). Xbox에 마인크래프트를 소유하고 있는지 확인하거나 다시 시도해 주세요.
+  loginXboxAdultVerification: 이 Microsoft 계정은 Xbox에 로그인하기 전에 성인 인증(일부 지역에서 필요)이 필요합니다. 브라우저에서 {url}을(를) 열어 인증을 완료한 후 다시 시도해 주세요.
+  loginXboxBadXsts: Microsoft에서 예상된 사용자 클레임이 없는 XSTS 응답을 반환했습니다. 이는 보통 일시적인 현상입니다. 몇 분 후에 다시 시도해 주세요.
+  loginXboxBanned: 이 Microsoft / Xbox 계정은 Microsoft에 의해 정지 또는 차단되어 마인크래프트에 로그인할 수 없습니다. Microsoft / Xbox 고객 지원에 문의해 주세요.
+  loginXboxChildAccount: 귀하의 Microsoft 계정은 자녀 계정이며 Xbox / 마인크래프트에 로그인하려면 Microsoft 가족 설정에 추가되어야 합니다. 브라우저에서 {url}을(를) 열어 문제를 해결한 후 다시 시도해 주세요.
+  loginXboxFailedWithCode: Microsoft 토큰으로 Xbox에 로그인하지 못했습니다(XErr {code}). 해당 코드를 검색하여 도움을 받거나 나중에 다시 시도해 주세요.
+  loginXboxNoXboxProfile: 이 Microsoft 계정에는 아직 Xbox 프로필이 없습니다. 브라우저에서 {url}을(를) 열어 프로필을 생성한 후 다시 시도해 주세요.
+  loginXboxRegionLocked: 귀하의 계정 지역에서는 Xbox Live를 사용할 수 없습니다. Microsoft 계정 설정에서 국가/지역을 변경한 후 다시 시도해 주세요.
   loginCanceled: Microsoft 로그인이 취소되었습니다.
   xboxErrorGuideHint: 로그인하는 데 문제가 있나요? Microsoft 및 Xbox 로그인 문제를 해결하는 방법을 알아보세요.
   openLoginGuide: 이 문제를 해결하는 방법
@@ -938,8 +904,7 @@ mod:
   disableAll: 모두 비활성화
   dropHint: 모드의 .jar/.litemod를 여기로 드래그하여 가져오세요.
   duplicatedDetected: 중복된 모드 {count}개 발견
-  duplicatedDetectedDescription: Found mods with same mod id but different files.
-    This might cause Minecraft crash. Please select the file you want to keep.
+  duplicatedDetectedDescription: Found mods with same mod id but different files. This might cause Minecraft crash. Please select the file you want to keep.
   enableAll: 모두 활성화
   enabled: '{count} 개 모드 활성화됨'
   filter: 모드 필터
@@ -952,8 +917,7 @@ mod:
   hasUpdate: 새 버전의 모드가 있습니다!
   incompatible: 호환되지 않는 모드입니다.
   incompatibleHint: 모드 호환성 보고서를 확인하세요
-  incompatibleHintDescription: Some mods dependencies might be missing. Or some
-    dependencies versions do not matched.
+  incompatibleHintDescription: Some mods dependencies might be missing. Or some dependencies versions do not matched.
   maybeCompatible: 아마도 호환됨.
   modloaderSelectHint: 이 모드는 다음 모드 로더를 지원합니다. 설치할 항목을 선택하세요.
   modloaderSelectNotSupported: 마인크래프트 {minecraft}에 대한 {modloader}를 찾을 수 없습니다
@@ -1012,11 +976,9 @@ modFilter:
 modInstall:
   updateModLoader: "모드 로더도 함께 업데이트"
   updateModLoaderCustomVersion: "사용자 지정 버전을 사용 중이므로 건너뜁니다"
-  archived: '{name}이(가) 보관되었습니다. 제작자가 프로젝트를 보관 해제하기로 결정하지 않는 한 {name}은(는) 더 이상
-    업데이트를 받지 않습니다.'
+  archived: '{name}이(가) 보관되었습니다. 제작자가 프로젝트를 보관 해제하기로 결정하지 않는 한 {name}은(는) 더 이상 업데이트를 받지 않습니다.'
   autoUpgrade:
-    description: Minecraft 버전을 변경했습니다. 호환되는 모드를 자동으로 Minecraft {version}에 맞는 버전으로
-      업데이트하시겠습니까?
+    description: Minecraft 버전을 변경했습니다. 호환되는 모드를 자동으로 Minecraft {version}에 맞는 버전으로 업데이트하시겠습니까?
     'no': 건너뛰기
     title: 모드를 업데이트하시겠습니까?
     'yes': 모드 업데이트
@@ -1096,9 +1058,7 @@ modpack:
   deselectAllFiles: 모든 파일 선택 해제
   bindProject: 프로젝트 연결
   bindProjectHint: 현재 계정에서 관리하는 Modrinth 모드팩 프로젝트를 선택하세요.
-  bindProjectTypeImmutableHint: Modrinth는 첫 번째 버전이 업로드될 때 프로젝트 유형을 고정하며 나중에 변경할 수
-    없습니다. 아직 버전이 없는 초안 프로젝트는 여기에 연결할 수 있지만, 이미 모드/리소스 팩 등으로 게시된 프로젝트는 모드팩으로 변환할
-    수 없습니다 — 대신 "새 프로젝트 만들기"를 사용하세요.
+  bindProjectTypeImmutableHint: Modrinth는 첫 번째 버전이 업로드될 때 프로젝트 유형을 고정하며 나중에 변경할 수 없습니다. 아직 버전이 없는 초안 프로젝트는 여기에 연결할 수 있지만, 이미 모드/리소스 팩 등으로 게시된 프로젝트는 모드팩으로 변환할 수 없습니다 — 대신 "새 프로젝트 만들기"를 사용하세요.
   bindProjectNoProjects: 계정에 대한 Modrinth 프로젝트를 찾을 수 없습니다.
   unbindProject: 프로젝트 연결 해제
   unbindProjectConfirmTitle: Modrinth 프로젝트 연결을 해제하시겠습니까?
@@ -1359,8 +1319,7 @@ multiplayer:
   joinGame: 게임 참가
   noRunningInstanceToShare: 공유 범위를 편집하기 전에 게임을 실행하세요
   updateSharedInstanceConfirm: 업데이트 후 실행
-  updateSharedInstanceDescription: 공유된 모드가 {instance}와 다릅니다. 실행하기 전에 이 인스턴스를 호스트와
-    일치하도록 업데이트할까요? 기존에 변경된 파일은 백업됩니다.
+  updateSharedInstanceDescription: 공유된 모드가 {instance}와 다릅니다. 실행하기 전에 이 인스턴스를 호스트와 일치하도록 업데이트할까요? 기존에 변경된 파일은 백업됩니다.
   updateSharedInstanceTitle: 공유 인스턴스를 업데이트할까요?
   addFunds: 잔액 추가
   availableBalance: 사용 가능 잔액
@@ -1372,11 +1331,9 @@ multiplayer:
   buyTogether: Together 구매
   cancelTogether: 플랜 취소
   checkout: Waffo 결제 열기
-  connectionTogetherWarning: 방 구성원 한 명이 한동안 사용자에게 연결하지 못하고 있습니다. 방의 모든 구성원이 더 원활하게
-    연결되도록 XMCL Together를 사용해 보세요. Together는 방장만 필요합니다.
+  connectionTogetherWarning: 방 구성원 한 명이 한동안 사용자에게 연결하지 못하고 있습니다. 방의 모든 구성원이 더 원활하게 연결되도록 XMCL Together를 사용해 보세요. Together는 방장만 필요합니다.
   masterPurchaseHint: 방의 모든 구성원이 더 원활하게 연결되도록 Together Home은 방장만 필요합니다.
-  natTogetherWarning: 라우터가 방장에게 연결하는 데 문제가 있을 수 있습니다. 연결에 실패하면 사용자와 친구들의 연결을 개선하기
-    위해 XMCL Together를 사용해 보세요. 이 방에서 Together를 구매해야 하는 사람은 방장뿐입니다.
+  natTogetherWarning: 라우터가 방장에게 연결하는 데 문제가 있을 수 있습니다. 연결에 실패하면 사용자와 친구들의 연결을 개선하기 위해 XMCL Together를 사용해 보세요. 이 방에서 Together를 구매해야 하는 사람은 방장뿐입니다.
   togetherName: Minecraft Together
   trialDescription: 1 GB 릴레이 트래픽이 포함된 7일 체험판 1회입니다.
   trialTitle: 연결성 체험판
@@ -1425,8 +1382,7 @@ multiplayer:
   joinOrCreateGroup: 그룹 참여 / 생성
   joinOrCreateGroupHint: 친구들로부터 그룹 ID를 받거나 그룹을 생성하세요
   kernel: P2P 커널
-  kernelDescription: 네이티브 WebRTC 또는 node-datachannel을 사용합니다. P2P 연결이 때때로 런처 창을
-    크래시시킬 때만 이 설정을 변경하세요.
+  kernelDescription: 네이티브 WebRTC 또는 node-datachannel을 사용합니다. P2P 연결이 때때로 런처 창을 크래시시킬 때만 이 설정을 변경하세요.
   leaveGroup: 그룹 떠나기
   localToken: 로컬 토큰
   manualConnect: 수동 연결
@@ -1546,8 +1502,7 @@ quiltVersion:
   empty: Quilt는 마인크래프트 {version} 을(를) 지원하지 않습니다
 resourcepack:
   linkShared: 인스턴스 간 리소스팩 공유
-  linkSharedHint: 이 인스턴스의 resourcepacks 폴더를 전역 공유 폴더에 연결하여 모든 인스턴스가 동일한 리소스팩을
-    사용하도록 합니다. 기존 팩은 공유 폴더로 병합됩니다.
+  linkSharedHint: 이 인스턴스의 resourcepacks 폴더를 전역 공유 폴더에 연결하여 모든 인스턴스가 동일한 리소스팩을 사용하도록 합니다. 기존 팩은 공유 폴더로 병합됩니다.
   compatible: '{version} 과(와) 호환되는 형식 {format}'
   defaultDescription: 마인크래프트의 기본 모양과 느낌
   delete:
@@ -1586,8 +1541,7 @@ save:
     exitFullscreen: 전체 화면 종료
     locked: 잠김
   linkShared: 인스턴스 간 세이브 공유
-  linkSharedHint: 이 인스턴스의 saves 폴더를 전역 공유 폴더에 연결하여 모든 인스턴스가 동일한 월드를 공유하도록 합니다. 기존
-    세이브는 공유 폴더로 병합됩니다.
+  linkSharedHint: 이 인스턴스의 saves 폴더를 전역 공유 폴더에 연결하여 모든 인스턴스가 동일한 월드를 공유하도록 합니다. 기존 세이브는 공유 폴더로 병합됩니다.
   copy:
     name: 저장된 월드 복사
   createNew: 새 월드 생성
@@ -1643,13 +1597,11 @@ save:
   clearSelection: 선택 해제
   copyChunks: 청크 복사
   pasteChunks: '{count}개 청크 붙여넣기'
-  pasteChunksPlaceHint: 마우스를 움직여 {count}개의 청크를 배치한 다음 클릭하여 붙여넣으세요. 대상의 기존 청크는
-    덮어씌워집니다. 취소하려면 Esc를 누르세요.
+  pasteChunksPlaceHint: 마우스를 움직여 {count}개의 청크를 배치한 다음 클릭하여 붙여넣으세요. 대상의 기존 청크는 덮어씌워집니다. 취소하려면 Esc를 누르세요.
   pasteChunksCancel: 취소
   deleteChunks: 청크 삭제
   deleteChunksTitle: 선택한 청크 삭제
-  deleteChunksHint: 선택한 청크 {count}개를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. 청크는 다음 번에 해당 지역이
-    인게임에서 로드될 때 다시 생성됩니다.
+  deleteChunksHint: 선택한 청크 {count}개를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. 청크는 다음 번에 해당 지역이 인게임에서 로드될 때 다시 생성됩니다.
   mapLoading: 지도 불러오는 중…
   noRegions: 이 월드에는 미리 볼 수 있도록 생성된 지역이 없습니다.
   dimOverworld: 오버월드
@@ -2024,8 +1976,7 @@ setting:
   developerMode: 개발자 모드
   developerModeDescription: 개발자 모드는 자신의 모드를 테스트하기 위한 것입니다
   apiEnvironment: API 환경
-  apiEnvironmentDescription: '연결할 XMCL 백엔드 환경을 선택합니다. Staging은 분리된 테스트 서버와 별도의 계정
-    세션을 사용하며, 적용하려면 재시작해야 합니다.'
+  apiEnvironmentDescription: '연결할 XMCL 백엔드 환경을 선택합니다. Staging은 분리된 테스트 서버와 별도의 계정 세션을 사용하며, 적용하려면 재시작해야 합니다.'
   apiEnvironmentOverriddenDescription: 이 세션에서는 XMCL_API_ENV 환경 변수에 의해 제어됩니다.
   apiEnvironmentProduction: 프로덕션 (xmcl.app)
   apiEnvironmentStaging: '스테이징 (*-staging.xmcl.app)'
@@ -2040,8 +1991,7 @@ setting:
   enableDiscord: Discord 상태 표시 활성화
   enableDiscordDescription: 런처의 Discord 상태를 업데이트합니다
   enableSandbox: 프로세스 샌드박스 활성화
-  enableSandboxDescription: 민감한 파일을 보호하기 위해 OS 샌드박스(AppContainer / Seatbelt /
-    Bubblewrap)를 사용하여 Minecraft 프로세스를 격리합니다.
+  enableSandboxDescription: 민감한 파일을 보호하기 위해 OS 샌드박스(AppContainer / Seatbelt / Bubblewrap)를 사용하여 Minecraft 프로세스를 격리합니다.
   enterUrl: URL을 입력하세요
   exportSettings: 설정 내보내기
   exportSettingsHint: 현재 설정을 파일로 저장
@@ -2277,8 +2227,7 @@ setting:
     globalToggle: 사용자 지정 CSS 토글
     openInDialog: 에이전트 대화창에서 열기
     title: 사용자 지정 CSS
-    warning: 사용자 지정 CSS를 사용하여 런처의 모든 요소를 커스터마이징할 수 있습니다. 신뢰할 수 없는 출처의 CSS를 붙여넣을 때 UI
-      레이아웃이 깨지거나 변형될 수 있으니 주의하세요.
+    warning: 사용자 지정 CSS를 사용하여 런처의 모든 요소를 커스터마이징할 수 있습니다. 신뢰할 수 없는 출처의 CSS를 붙여넣을 때 UI 레이아웃이 깨지거나 변형될 수 있으니 주의하세요.
   multiplayerTransport: Together 전송
   multiplayerTransportDescription: Together에서 사용할 WebRTC 구현을 선택하세요. 전송 방식을 변경하면 활성 피어와의 연결이 끊어집니다.
   aiAgentApiKeyClear: 키 지우기
@@ -2290,8 +2239,7 @@ setting:
   aiAgentBuiltin: 내장
   aiAgentCustom: 사용자 지정
   agentControl: 에이전트 제어
-  agentControlDescription: 이 컴퓨터의 루프백 MCP 서버입니다. 로그인하지 않으며 계정 토큰을 읽지 않습니다. 로컬
-    클라이언트는 런처 인스턴스를 사용하고 그 안의 파일을 편집할 수 있습니다.
+  agentControlDescription: 이 컴퓨터의 루프백 MCP 서버입니다. 로그인하지 않으며 계정 토큰을 읽지 않습니다. 로컬 클라이언트는 런처 인스턴스를 사용하고 그 안의 파일을 편집할 수 있습니다.
   agentControlEnabled: 에이전트 제어 사용
   agentControlEnabledDescription: 런처가 실행되는 동안 127.0.0.1에서 수신합니다. 끄면 서버가 중지됩니다.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED가 이 스위치를 덮어씁니다.
@@ -2305,34 +2253,27 @@ setting:
   appImageSelfMode: XMCL 자체 관리 (사용자가 직접 AppImage 관리)
   appImageAutoDownload: 업데이트 자동 다운로드
   appImageAutoInstall: 종료 시 다운로드한 업데이트 설치
-  appImageExternalUpdateHint: 앱 관리자로 설치한 경우 해당 관리자에서 업데이트하고 외부 모드를 유지하세요. 그렇지 않으면
-    기존 경로의 AppImage를 직접 교체하세요. 외부 모드에서 XMCL은 업데이트를 다운로드하거나 설치하지 않으며 앱 관리자 기록이나
-    데스크톱 항목도 변경하지 않습니다.
-  appImageSelfUpdateHint: 앱 관리자가 아닌 사용자가 직접 관리하는 AppImage에만 자체 관리를 선택하세요. 내장
-    업데이트에는 파일 이름에 버전 번호가 없는 AppImage의 절대 경로가 필요합니다 (예를 들어 xmcl.AppImage). 이름에
-    0.73.0과 같은 버전이 포함되어 있다면 XMCL을 종료하고 파일 이름을 직접 변경한 다음 데스크톱 항목이 해당 고정 경로를 가리키도록
-    수정하고 다시 실행하세요. 그때까지 업데이트는 수동으로 해야 합니다. XMCL이 파일 이름을 대신 변경하지 않습니다. 모드를 변경한 후
-    업데이트를 다시 확인하세요.
-  themeExportZip: .zip 내보내기
+  appImageExternalUpdateHint: 앱 관리자로 설치한 경우 해당 관리자에서 업데이트하고 외부 모드를 유지하세요. 그렇지 않으면 기존 경로의 AppImage를 직접 교체하세요. 외부 모드에서 XMCL은 업데이트를 다운로드하거나 설치하지 않으며 앱 관리자 기록이나 데스크톱 항목도 변경하지 않습니다.
+  appImageSelfUpdateHint: 앱 관리자가 아닌 사용자가 직접 관리하는 AppImage에만 자체 관리를 선택하세요. 내장 업데이트에는 파일 이름에 버전 번호가 없는 AppImage의 절대 경로가 필요합니다 (예를 들어 xmcl.AppImage). 이름에 0.73.0과 같은 버전이 포함되어 있다면 XMCL을 종료하고 파일 이름을 직접 변경한 다음 데스크톱 항목이 해당 고정 경로를 가리키도록 수정하고 다시 실행하세요. 그때까지 업데이트는 수동으로 해야 합니다. XMCL이 파일 이름을 대신 변경하지 않습니다. 모드를 변경한 후 업데이트를 다시 확인하세요.
+  themeExportZip: ".zip 내보내기"
   communityThemes:
-    title: 커뮤니티 테마
-    description: XMCL 커뮤니티가 만든 테마를 둘러보고 다운로드하여 적용하세요.
-    browse: 테마 찾아보기
-    submit: 테마 제출
-    exportZip: .zip 내보내기
-    searchPlaceholder: 이름, 작성자 또는 태그로 검색…
-    allTags: 전체
-    loading: 테마 불러오는 중…
-    empty: 사용 가능한 커뮤니티 테마가 아직 없습니다.
-    noMatch: 필터와 일치하는 테마가 없습니다.
-    downloads: 다운로드 {count}회
-    install: 설치 및 적용
-    reapply: 다시 적용
-    loadFailed: 테마를 불러오지 못했습니다.
-    installFailed: 테마를 설치하지 못했습니다.
-    sortNewest: 최신순
-    sortOldest: 오래된순
-    sortDownloads: 다운로드순
+    title: "커뮤니티 테마"
+    description: "XMCL 커뮤니티가 만든 테마를 둘러보고 다운로드하여 적용하세요."
+    browse: "테마 찾아보기"
+    submit: "테마 제출"
+    searchPlaceholder: "이름, 작성자 또는 태그로 검색…"
+    allTags: "전체"
+    loading: "테마 불러오는 중…"
+    empty: "사용 가능한 커뮤니티 테마가 아직 없습니다."
+    noMatch: "필터와 일치하는 테마가 없습니다."
+    downloads: "다운로드 {count}회"
+    install: "설치 및 적용"
+    reapply: "다시 적용"
+    loadFailed: "테마를 불러오지 못했습니다."
+    installFailed: "테마를 설치하지 못했습니다."
+    sortDownloads: "다운로드순"
+    sortAscending: "A–Z"
+    sortDescending: "Z–A"
 settingLabel:
   global: 전체
   globalHint: 이 설정은 모든 인스턴스에 적용됩니다
@@ -2340,18 +2281,15 @@ settingLabel:
   localHint: 이 설정은 현재 인스턴스에만 적용됩니다
 setup:
   layout:
-    description: Based on your previous launcher and playstyles, here is the layout
-      we recommend. You can pick any option below.
+    description: Based on your previous launcher and playstyles, here is the layout we recommend. You can pick any option below.
     items:
       lightweight:
         badge: Lightweight
-        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant
-          access without multi-instance clutter.
+        desc: Pin Mods, Resource Packs and Saves directly on the sidebar for instant access without multi-instance clutter.
         title: Lightweight Shortcuts
       modrinth_pro:
         badge: Modpack / Modrinth Style
-        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for
-          heavy modpacks and authors.
+        desc: Multi-instance sidebar paired with the Modrinth-style banner and tabs for heavy modpacks and authors.
         title: Heavy Modpack Mode
       multi_instance:
         badge: Classic Multi-Instance
@@ -2365,17 +2303,14 @@ setup:
     subtitle: Let us tailor your Minecraft launcher in just a few quick steps.
     title: Welcome to X Minecraft Launcher
   intent:
-    multiSelectDesc: Pick all that apply so we can understand how you play and
-      suggest a fitting layout.
-    profileOnlyHint: Your choices only help us understand your playstyle and suggest
-      a starting layout — nothing is locked.
+    multiSelectDesc: Pick all that apply so we can understand how you play and suggest a fitting layout.
+    profileOnlyHint: Your choices only help us understand your playstyle and suggest a starting layout — nothing is locked.
     selectedCount: '{count} selected'
     dashboardLayout: Dashboard Layout
     focusLayout: Focus Layout
     livePreview: Live Preview
     storyTitle: Tailor your launcher
-    description: Choose how you mainly use XMCL. We will tailor your initial sidebar
-      and home layout accordingly.
+    description: Choose how you mainly use XMCL. We will tailor your initial sidebar and home layout accordingly.
     items:
       builder:
         desc: Blueprints, shaders, resource packs and creative worlds
@@ -2402,8 +2337,7 @@ setup:
         desc: Clean and simple vanilla Minecraft experience
         title: Vanilla Play
     name: Your Playstyle
-    reconfigureHint: This only sets your initial layout. You can customize any
-      sidebar or home item anytime in Settings.
+    reconfigureHint: This only sets your initial layout. You can customize any sidebar or home item anytime in Settings.
   source:
     chooseFolder: Choose Folder
     selectFolderPrompt: Select your {launcher} folder to import instances (optional)
@@ -2411,8 +2345,7 @@ setup:
     willImportOnFinish: Instances from this folder will be imported after setup completes
     freshStartHint: Starting fresh! We will get everything ready for you automatically.
     storyTitle: Returning player, or brand new to Minecraft?
-    description: Tell us which launcher you used before so we can help you migrate
-      your instances.
+    description: Tell us which launcher you used before so we can help you migrate your instances.
     items:
       curseforge:
         desc: Import CurseForge modpacks and instances
@@ -2438,14 +2371,12 @@ setup:
       vanilla:
         desc: Import from the official Minecraft Launcher
         title: Official Launcher
-    migrateHint: You can import existing instances and data from your previous
-      launcher now or later in Settings.
+    migrateHint: You can import existing instances and data from your previous launcher now or later in Settings.
     name: Previous Launcher
     openMigrate: Open Migration Wizard
   account:
     storyTitle: Who is joining the adventure?
-    description: 게임 계정을 추가하여 Minecraft Java Edition을 플레이하세요. Microsoft 계정과 Mojang
-      계정이 모두 지원됩니다.
+    description: 게임 계정을 추가하여 Minecraft Java Edition을 플레이하세요. Microsoft 계정과 Mojang 계정이 모두 지원됩니다.
     name: 계정 추가
     skip: 지금은 건너뛰기
   appearance:
@@ -2453,12 +2384,10 @@ setup:
   dataRoot:
     change: Change
     compactLabel: Game data will be stored at {path}
-    description: 최상위 폴더가 일반적인 .minecraft 디렉터리가 아닙니다.  XMCL 데이터 디렉터리 구조는 기본 버전과 다르기
-      때문에, 일반적인 .minecraft 디렉터리를 최상위 폴더로 사용하는 것을 권장하지 않습니다.
+    description: 최상위 폴더가 일반적인 .minecraft 디렉터리가 아닙니다.  XMCL 데이터 디렉터리 구조는 기본 버전과 다르기 때문에, 일반적인 .minecraft 디렉터리를 최상위 폴더로 사용하는 것을 권장하지 않습니다.
     drives: 권장 위치
     name: 데이터 디렉터리 설정
-  defaultLayoutDescription: 기본 레이아웃은 게임 "인스턴스" 개념을 향상시키려고 합니다. Discord와 같은 앱처럼
-    보입니다. Steam과 같은 다른 게임 런처 앱에서도 영감을 받았습니다.
+  defaultLayoutDescription: 기본 레이아웃은 게임 "인스턴스" 개념을 향상시키려고 합니다. Discord와 같은 앱처럼 보입니다. Steam과 같은 다른 게임 런처 앱에서도 영감을 받았습니다.
   defaultPath: 기본 경로
   error:
     badDataRoot: 런처 데이터에 유효하지 않은 디렉터리입니다! 다른 디렉터리를 시도하세요!
@@ -2470,15 +2399,13 @@ setup:
   game:
     name: 기존 게임 가져오기
   locale:
-    description: 지원하는 언어가 있다면 선호하는 언어를 선택하세요! 모국어가 보이지 않고 도움을 주고 싶다면 Github를 방문하여 번역
-      풀 리퀘스트를 제출하세요!
+    description: 지원하는 언어가 있다면 선호하는 언어를 선택하세요! 모국어가 보이지 않고 도움을 주고 싶다면 Github를 방문하여 번역 풀 리퀘스트를 제출하세요!
     language: 언어
     name: 언어 설정
   path: 현재 경로
 shaderPack:
   linkShared: 인스턴스 간 셰이더팩 공유
-  linkSharedHint: 이 인스턴스의 shaderpacks 폴더를 전역 공유 폴더에 연결하여 모든 인스턴스가 동일한 셰이더팩을 사용하도록
-    합니다. 기존 팩은 공유 폴더로 병합됩니다.
+  linkSharedHint: 이 인스턴스의 shaderpacks 폴더를 전역 공유 폴더에 연결하여 모든 인스턴스가 동일한 셰이더팩을 사용하도록 합니다. 기존 팩은 공유 폴더로 병합됩니다.
   disabled: 비활성화된 셰이더 팩
   dropHint: 셰이더 팩 가져오기
   empty: 할당된 셰이더 팩 없음
@@ -2508,8 +2435,7 @@ shaderPack:
     shareNotLinkedHint: "선택 — 다른 인스턴스에서도 사용할 수 있도록 공유 폴더에 추가 복사본을 만듭니다. 이 인스턴스 목록에도 계속 표시됩니다."
     shareTitle: "번역된 셰이더 팩 공유 폴더에 공유"
     writtenTo: "{dir}에 {count}개의 새 번역으로 {file} 생성됨"
-    disclosure: "시작하면 셰이더 팩의 누락된 언어 항목이 설정된 AI 제공업체로 전송됩니다. 원본은 변경되지 않습니다. 게임에서 번역된
-      ZIP을 선택해 사용하세요. 다시 번역하면 같은 이름의 복사본을 덮어씁니다."
+    disclosure: "시작하면 셰이더 팩의 누락된 언어 항목이 설정된 AI 제공업체로 전송됩니다. 원본은 변경되지 않습니다. 게임에서 번역된 ZIP을 선택해 사용하세요. 다시 번역하면 같은 이름의 복사본을 덮어씁니다."
 shared:
   collapse: 접기
   expand: 펼치기
@@ -2663,11 +2589,9 @@ tutorial:
   instanceSelectDescription: 이 버튼을 클릭하면 게임을 선택하고 뉴스를 읽을 수 있는 페이지로 이동합니다.
   launchDescription: 이 버튼을 클릭하여 게임을 설치하거나 실행하세요.
   mod:
-    defaultSourceDescription: 여기서 모드 세부 정보의 소스를 선택할 수 있습니다. Modrinth와 CurseForge 모두에
-      게시된 모드들이 있습니다. 이 두 콘텐츠 제공자 간에 전환하려면 여기서 값을 변경할 수 있습니다.
+    defaultSourceDescription: 여기서 모드 세부 정보의 소스를 선택할 수 있습니다. Modrinth와 CurseForge 모두에 게시된 모드들이 있습니다. 이 두 콘텐츠 제공자 간에 전환하려면 여기서 값을 변경할 수 있습니다.
     defaultSourceTitle: 모드 콘텐츠 소스 선택
-    detailDescription: 왼쪽에서 항목을 선택하면 모드의 세부 정보를 볼 수 있습니다. 콘텐츠는 Modrinth, CurseForge
-      또는 파싱된 모드 콘텐츠에서 올 수 있습니다.
+    detailDescription: 왼쪽에서 항목을 선택하면 모드의 세부 정보를 볼 수 있습니다. 콘텐츠는 Modrinth, CurseForge 또는 파싱된 모드 콘텐츠에서 올 수 있습니다.
     detailTitle: 모드 세부 정보
     listDescription: 입력이 없을 때는 설치된 모드를 표시합니다. 키워드나 카테고리를 선택하면 검색된 모드를 볼 수 있습니다.
     listTitle: 설치된 모드 또는 모드 검색
@@ -2720,8 +2644,7 @@ tutorial:
     detailTitle: 월드 세부 정보 및 작업
     detailDescription: 백업, 내보내기, level.dat 검사 및 월드 설정을 관리합니다.
   settings:
-    javaDescription: 기본 Java 런타임, 선호하는 Java 제공업체, 메모리 할당 및 JVM 실행 인수를 설정합니다. 여기에서
-      다양한 제공업체의 Java를 설치할 수도 있습니다.
+    javaDescription: 기본 Java 런타임, 선호하는 Java 제공업체, 메모리 할당 및 JVM 실행 인수를 설정합니다. 여기에서 다양한 제공업체의 Java를 설치할 수도 있습니다.
     navDescription: 일반, 모양, 전역 게임 설정, 네트워크 설정 간을 전환합니다.
     generalDescription: 언어, 데이터 디렉터리, 업데이트 채널 및 시작 옵션을 구성합니다.
     appearanceDescription: 테마, 배경 화면, 테마 색상 및 레이아웃 스타일을 사용자 정의합니다.
@@ -2759,8 +2682,7 @@ user:
   demo: "체험판"
   demoHint: "이 Microsoft 계정으로 정식 버전을 플레이하려면 Minecraft를 구매해야 합니다. 그전까지는 체험판 모드로 실행됩니다."
   demoSubtitle: "Minecraft를 구매해 주세요"
-  demoLoginBody: "이 Microsoft 계정은 Minecraft를 보유하고 있지 않습니다. 게임이 체험판 모드로 실행됩니다. 구매 후
-    계정을 새로고침하면 정식 버전을 사용할 수 있습니다."
+  demoLoginBody: "이 Microsoft 계정은 Minecraft를 보유하고 있지 않습니다. 게임이 체험판 모드로 실행됩니다. 구매 후 계정을 새로고침하면 정식 버전을 사용할 수 있습니다."
   demoLoginTitle: "체험판 계정으로 로그인됨"
   accessToken: 액세스 토큰
   authMode: 인증 서비스
@@ -2778,8 +2700,7 @@ userAccount:
   removeTitle: 계정 제거
 userCape:
   changeTitle: 망토 변경
-  description: '망토는 플레이어가 다양한 이벤트, 캠페인 및 기타 행사를 통해 잠금 해제할 수 있는 특별한 보상입니다. 여기서 현재
-    소유한 망토 중에서 선택할 수 있습니다:'
+  description: '망토는 플레이어가 다양한 이벤트, 캠페인 및 기타 행사를 통해 잠금 해제할 수 있는 특별한 보상입니다. 여기서 현재 소유한 망토 중에서 선택할 수 있습니다:'
   noCape: 망토 없음
 userService:
   add: 더 많은 서비스 추가
@@ -2901,8 +2822,7 @@ agent:
   createSkinTitle: "AI로 스킨 디자인하기"
   createSkinDesc: "원하는 스타일을 설명하거나 현재 스킨을 리믹스하세요. Classic(4px) 및 Slim(3px) 3D 외층을 지원합니다."
   createSkinCta: "AI로 디자인"
-  createSkinPrompt: "나만의 Minecraft 플레이어 스킨을 디자인해 주세요. 원하는 테마, 팔 모델(Classic 또는
-    Slim), 색상, 의상 디테일을 먼저 물어봐 주세요."
+  createSkinPrompt: "나만의 Minecraft 플레이어 스킨을 디자인해 주세요. 원하는 테마, 팔 모델(Classic 또는 Slim), 색상, 의상 디테일을 먼저 물어봐 주세요."
   createSkinChipNew: "새 커스텀 스킨"
   createSkinChipRemix: "내 스킨 리믹스"
   createSkinRemixPrompt: "현재 내 Minecraft 스킨을 불러와서 별도 레이어에 새 의상이나 액세서리를 함께 꾸며 주세요."
@@ -2917,8 +2837,7 @@ agent:
   createResourcePackTitle: "AI로 모델 및 리소스 팩 만들기"
   createResourcePackDesc: "커스텀 3D 블록, 아이템 또는 리텍스처를 디자인하고 활성화된 리소스 팩으로 바로 내보냅니다."
   createResourcePackCta: "AI로 만들기"
-  createResourcePackPrompt: "3D 모델이나 픽셀 텍스처가 포함된 커스텀 Minecraft 리소스 팩을 만들고 싶어요. 어떤
-    아이템이나 블록을 디자인할지 물어봐 주세요."
+  createResourcePackPrompt: "3D 모델이나 픽셀 텍스처가 포함된 커스텀 Minecraft 리소스 팩을 만들고 싶어요. 어떤 아이템이나 블록을 디자인할지 물어봐 주세요."
   createResourcePackChipModel: "커스텀 3D 아이템"
   createResourcePackModelPrompt: "커스텀 3D Minecraft 아이템 또는 블록 모델을 디자인하고 이 인스턴스의 리소스 팩으로 내보내 주세요."
   createResourcePackChipRetexture: "바닐라 리텍스처"
@@ -2937,8 +2856,7 @@ agent:
   disabledPlaceholder: 에이전트 비활성화됨
   emptyHint: 에이전트에게 인스턴스 검사, 모드 활성화/비활성화, 로그 읽기 또는 충돌 진단을 요청하세요.
   inputPlaceholder: 에이전트에게 질문하기… (전송하려면 Enter, 줄바꿈은 Shift+Enter)
-  notConfiguredHint: 설정 → 일반 → AI 에이전트에서 API 키, 모델 및 OpenAI 호환 엔드포인트를 설정하세요. 예를 들어
-    OpenAI 또는 Claude 호환 게이트웨이를 사용할 수 있습니다.
+  notConfiguredHint: 설정 → 일반 → AI 에이전트에서 API 키, 모델 및 OpenAI 호환 엔드포인트를 설정하세요. 예를 들어 OpenAI 또는 Claude 호환 게이트웨이를 사용할 수 있습니다.
   notConfiguredTitle: 에이전트가 설정되지 않음
   openSettings: 설정 열기
   reset: 대화 초기화
@@ -3011,8 +2929,7 @@ minecraftFriends:
     inviteRejected: 해당 플레이어가 친구 기능을 활성화하지 않았거나 초대를 수락하지 않습니다.
     tokenExpired: Microsoft 세션이 만료되었습니다. 다시 로그인해 주세요.
     unknownProfile: 해당 이름의 플레이어를 찾을 수 없습니다.
-    friendsDisabled: Minecraft 계정에서 친구 기능이 비활성화되어 있거나 친구 기능을 사용할 수 없습니다. Minecraft
-      계정 설정에서 친구를 활성화한 다음 다시 시도하세요.
+    friendsDisabled: Minecraft 계정에서 친구 기능이 비활성화되어 있거나 친구 기능을 사용할 수 없습니다. Minecraft 계정 설정에서 친구를 활성화한 다음 다시 시도하세요.
     invalidName: Minecraft 사용자 이름은 3자에서 16자 사이여야 합니다.
   expiresRelative: '{time}에 만료됨'
   friends: 친구
@@ -3039,8 +2956,7 @@ relative:
   minutesAgo: '{count}분 전 | {count}분 전'
   secondsAgo: '{count}초 전 | {count}초 전'
 resourceError:
-  body: '"{path}"을(를) 파싱할 수 없습니다 ({code}). 파일이 손상되었거나 잠겨 있거나 불완전할 수 있습니다. 다시
-    다운로드하거나 삭제해 보세요.'
+  body: '"{path}"을(를) 파싱할 수 없습니다 ({code}). 파일이 손상되었거나 잠겨 있거나 불완전할 수 있습니다. 다시 다운로드하거나 삭제해 보세요.'
   title: '{file}을(를) 읽을 수 없음'
 blueprint:
   name: 설계도 | 설계도
@@ -3135,8 +3051,7 @@ gamepad:
   steamAddedNotify: Steam 라이브러리에 런처를 추가했습니다! 라이브러리에서 확인하려면 Steam을 다시 시작해 주세요.
   steamAlreadyAddedNotify: 런처가 이미 Steam 라이브러리에 있습니다.
   steamDeckTitle: Steam Deck 감지됨
-  steamDeckDesc: Steam Deck에서 실행 중임이 감지되었습니다. 게이밍 모드에서 온전한 Steam 오버레이 및 컨트롤러 연동을
-    위해 XMCL을 Steam 라이브러리에 비 Steam 게임으로 추가하시겠습니까?
+  steamDeckDesc: Steam Deck에서 실행 중임이 감지되었습니다. 게이밍 모드에서 온전한 Steam 오버레이 및 컨트롤러 연동을 위해 XMCL을 Steam 라이브러리에 비 Steam 게임으로 추가하시겠습니까?
   steamDeckAddBtn: Steam에 추가 ({btn})
   steamDeckCancelBtn: 취소 ({btn})
   disconnected: 컨트롤러 연결 끊김
@@ -3364,8 +3279,7 @@ localCollection:
   corrupted: 저장된 컬렉션을 읽을 수 없어 재설정되었습니다. 백업이 데이터 파일 옆에 보관되었습니다.
   modrinthSection: Modrinth 계정
   installAll: 모두 설치
-  incompatibleAlert: '현재 인스턴스와 호환되지 않는 1개 프로젝트를 건너뛰었습니다: | 현재 인스턴스와 호환되지 않는
-    {count}개 프로젝트를 건너뛰었습니다:'
+  incompatibleAlert: '현재 인스턴스와 호환되지 않는 1개 프로젝트를 건너뛰었습니다: | 현재 인스턴스와 호환되지 않는 {count}개 프로젝트를 건너뛰었습니다:'
   projects: 프로젝트 없음 | {count}개 프로젝트 | {count}개 프로젝트
   saveCurrentMods: 설치된 모드를 컬렉션으로 저장
   saveCurrentModsSuccess: '{count}개 모드를 "{name}" 컬렉션에 저장했습니다'
@@ -3453,8 +3367,7 @@ shareProfile:
   scanningMods: '이 프로필의 모드를 스캔하는 중...'
   whatWillBeUploadedTitle: '업로드되는 항목'
   uploadDestinationNotice: '가벼운 일반 텍스트 JSON 프로필이 XMCL 클라우드({host})에 저장됩니다.'
-  uploadIncludes: '포함: 프로필 이름, Minecraft {mc} / 모드 로더 버전, Modrinth / CurseForge에서
-    다운로드 가능한 모드 참조 {count}개.'
+  uploadIncludes: '포함: 프로필 이름, Minecraft {mc} / 모드 로더 버전, Modrinth / CurseForge에서 다운로드 가능한 모드 참조 {count}개.'
   uploadExcludes: '제외: 월드 저장 데이터, 설정 파일, 리소스 팩, 로컬 전용 모드.'
   publicReadNotice: '링크가 있는 사람은 누구나 로그인 없이 가져오고 업데이트를 동기화할 수 있습니다.'
   includedModsCount: '다운로드 가능한 모드 {count}개'
@@ -3463,8 +3376,7 @@ shareProfile:
   revisionLabel: '리비전 #{revision}'
   copyLink: '링크 복사'
   copied: '복사됨'
-  friendPasteHint: '친구에게 이 링크를 보내세요 — 링크를 복사하고 XMCL로 전환(또는 XMCL에 붙여넣기)하면 자동으로 가져오기
-    대화상자가 열리고 동기화가 유지됩니다.'
+  friendPasteHint: '친구에게 이 링크를 보내세요 — 링크를 복사하고 XMCL로 전환(또는 XMCL에 붙여넣기)하면 자동으로 가져오기 대화상자가 열리고 동기화가 유지됩니다.'
   createLink: '공유 링크 만들기'
   updateLink: '공유 링크 업데이트'
   stopSharing: '공유 중지'
@@ -3502,8 +3414,7 @@ dedicatedServer:
   weeklyValuePitch: "주 {hours}시간 플레이 시 월 약 {price}"
   valuePropEyebrow: "플레이한 만큼만 결제"
   valuePropTitle: "실제로 플레이한 시간만 결제하세요"
-  valuePropDescription: "아무도 접속하지 않아도 24시간 요금이 부과되는 일반 월정액 서버 호스트와 달리, 저렴한 월 기본료로
-    월드를 안전하게 보관하고 친구들과 플레이할 때만 시간당 요금이 부과되어 주 몇 시간 플레이할 때 훨씬 경제적입니다."
+  valuePropDescription: "아무도 접속하지 않아도 24시간 요금이 부과되는 일반 월정액 서버 호스트와 달리, 저렴한 월 기본료로 월드를 안전하게 보관하고 친구들과 플레이할 때만 시간당 요금이 부과되어 주 몇 시간 플레이할 때 훨씬 경제적입니다."
   valuePropStart: "원할 때 즉시 시작"
   valuePropPause: "무인 시 자동 일시정지 및 과금 중단"
   valuePropWorld: "월드 안전 보관"
@@ -3513,8 +3424,7 @@ dedicatedServer:
   tierPitchVillage: "대형 모드팩과 다인원 그룹을 위한 넉넉한 여유 성능"
   tierRecommendedBadge: "가장 인기"
   lodgeBrandTitle: "Together Lodge"
-  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds &
-    one-click modpack deployment."
+  lodgeBrandSubtitle: "Pay-as-you-play dedicated cloud server with saved worlds & one-click modpack deployment."
   expectedPlayersLabel: "Expected players"
   expectedPlayersHint: "Pick your group size — specs scale automatically"
   expectedPlayersRange: "{range} players"
@@ -3719,8 +3629,7 @@ dedicatedServer:
   insufficientBalanceError: "Insufficient balance to start this server. Please add funds first."
   topUpNow: "Top up now"
   starterPackWaitingTitle: "Waiting for Waffo payment..."
-  starterPackWaitingHint: "Complete checkout in your browser. Your server will be
-    created automatically once payment settles."
+  starterPackWaitingHint: "Complete checkout in your browser. Your server will be created automatically once payment settles."
   starterPackReopenCheckout: "Re-open Checkout"
   starterPackModeHint: "Paying via one-step Waffo Starter Pack"
   walletModeHint: "Paying from wallet balance ({balance})"
@@ -3728,8 +3637,7 @@ dedicatedServer:
   useStarterPack: "Use Starter Pack"
   starterPackTitle: "One-Step Starter Pack"
   starterPackRecommendedBadge: "Recommended"
-  starterPackDescription: "Includes your first month base fee plus runtime credit
-    so you can start playing immediately."
+  starterPackDescription: "Includes your first month base fee plus runtime credit so you can start playing immediately."
   starterPackTotalShort: "Total {total}"
   hoursShort: "hrs"
   payAndCreateServer: "Pay {total} & Create Server"
@@ -3743,12 +3651,9 @@ dedicatedServer:
   disableChipInLink: "Disable Link"
   enableChipInLink: "Enable Chip-In Link"
   fundingShareTitle: "Friend Chip-In Link"
-  fundingShareDescription: "Share this link with friends so they can chip in
-    runtime credit directly to this server."
-  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to
-    generate a shareable link for your friends."
-  gracePeriodBanner: "Low balance grace period — server will auto-stop in
-    {countdown}. Add funds or share the chip-in link to keep playing."
+  fundingShareDescription: "Share this link with friends so they can chip in runtime credit directly to this server."
+  fundingShareDisabledHint: "Chip-in link is currently disabled. Enable it to generate a shareable link for your friends."
+  gracePeriodBanner: "Low balance grace period — server will auto-stop in {countdown}. Add funds or share the chip-in link to keep playing."
   pastDueBanner: "This server is past due. Add funds to your wallet to restore full access."
   advancedBadge: "고급"
   localNudgeTitle: "로컬 서버가 준비됐나요? 원클릭으로 XMCL Together로 이전하세요"
@@ -3800,8 +3705,7 @@ versionCompatibility:
   includeDisabled: "비활성화된 항목 포함"
   loaderAvailable: "{loader} {version}은(는) {minecraft}을(를) 지원합니다"
   loaderUnavailable: "{loader}은(는) 아직 {minecraft}을(를) 지원하지 않습니다"
-  packCaveat: "호환성은 Modrinth / CurseForge에 표시된 게임 버전을 기준으로 합니다. 마이너 버전이 표시되지 않은
-    리소스 팩이나 셰이더도 실제로는 작동할 수 있습니다."
+  packCaveat: "호환성은 Modrinth / CurseForge에 표시된 게임 버전을 기준으로 합니다. 마이너 버전이 표시되지 않은 리소스 팩이나 셰이더도 실제로는 작동할 수 있습니다."
   empty: "필터와 일치하는 항목이 없습니다."
   hint: "대상 Minecraft 버전을 선택하고 확인을 클릭해 호환성을 미리 보세요."
   applyVersion: "버전 설정에 적용"
