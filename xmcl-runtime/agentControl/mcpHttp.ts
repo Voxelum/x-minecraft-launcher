@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { randomUUID, timingSafeEqual } from 'node:crypto'
 import { createServer, type IncomingMessage } from 'node:http'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
@@ -7,6 +7,18 @@ import { agentError, failure } from '@xmcl/runtime-api'
 import { agentCommands } from './registry'
 import type { AgentControlHost } from './session'
 import type { StudioToolImageAttachment, StudioVisualToolData } from './studioCommands'
+
+/**
+ * Constant-time check of an `Authorization: Bearer <token>` header.
+ */
+export function isAuthorizedBearer(header: string | undefined, token: string): boolean {
+  if (typeof header !== 'string') return false
+  const match = /^Bearer\s+(.+)$/i.exec(header.trim())
+  if (!match) return false
+  const given = Buffer.from(match[1])
+  const expected = Buffer.from(token)
+  return given.length === expected.length && timingSafeEqual(given, expected)
+}
 
 export interface AgentControlEndpoint {
   url: string
@@ -74,12 +86,20 @@ export function startAgentControlHttp(
   options: {
     host?: string
     port?: number
+    token?: string
   } = {},
 ): Promise<AgentControlEndpoint> {
   const sessions = new Map<string, StreamableHTTPServerTransport>()
   const hostname = options.host ?? '127.0.0.1'
   const server = createServer(async (request, response) => {
     try {
+      if (options.token !== undefined && !isAuthorizedBearer(request.headers.authorization, options.token)) {
+        response.writeHead(401, { 'content-type': 'application/json', 'www-authenticate': 'Bearer' })
+        response.end(
+          JSON.stringify(failure(agentError('denied', 'A valid bearer token is required', { retryable: false }))),
+        )
+        return
+      }
       const url = new URL(request.url ?? '/', `http://${hostname}`)
       if (url.pathname !== '/mcp') {
         response.writeHead(404, { 'content-type': 'application/json' })

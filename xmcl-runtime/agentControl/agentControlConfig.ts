@@ -12,6 +12,11 @@ export interface EffectiveAgentControlConfig {
   port: number
   portSource: 'setting' | 'env'
   stdio: boolean
+  /**
+   * When set, every `/mcp` request must send `Authorization: Bearer <token>`.
+   * Comes only from `XMCL_AGENT_CONTROL_TOKEN`. Unset keeps the open loopback behaviour.
+   */
+  token?: string
 }
 
 function flag(value: string | undefined) {
@@ -46,6 +51,7 @@ export function resolveAgentControlConfig(
     port,
     portSource,
     stdio: env.XMCL_AGENT_CONTROL_STDIO === '1',
+    token: env.XMCL_AGENT_CONTROL_TOKEN?.trim() || undefined,
   }
 }
 

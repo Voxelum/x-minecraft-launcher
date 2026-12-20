@@ -36,6 +36,8 @@ Streamable HTTP:
 
 The only network restriction is the listen address: `127.0.0.1` or `localhost`. There is no pairing code, no bearer token, no instance allowlist, and no writable-root allowlist. A local client calls the tools directly. Settings can turn the server on or off and choose the port. `0` lets the operating system pick the port.
 
+Set `XMCL_AGENT_CONTROL_TOKEN` to require a bearer token. When it is set, every `/mcp` request must send `Authorization: Bearer <token>`, and a request without the exact token gets `401` with `WWW-Authenticate: Bearer`. The token is read only from that environment variable and is never written to the endpoint file or logs. Leaving it unset keeps the open loopback behaviour, so existing clients keep working. Use a token whenever another local user or process could run on the machine.
+
 Instance-scoped URL paths would be the shape to use if a later change wanted per-instance filtering. This interface does not do that. Every tool can see the instances the launcher can see.
 
 ## Tools
@@ -72,7 +74,7 @@ Together Dedicated Server rental tools (requires signed-in XMCL account): `dedic
 
 ## Security
 
-- Access is open to any local client because the server only listens on loopback. There is no pairing, bearer, instance grant, or writable-root grant.
+- Without `XMCL_AGENT_CONTROL_TOKEN`, access is open to any local client because the server only listens on loopback. With it, every request needs the exact bearer token. There is no instance grant or writable-root grant.
 - The command table is an allowlist. `login`, `user.login`, token getters, and OS shell names are denied even if a service method exists. Login is not an MCP tool.
 - Tool results do not include account access tokens. Launch uses the existing `instance.launch` command, which resolves the account inside the launcher.
 - Virtual paths stay inside one instance directory. `.` and `..` are rejected. Every path component is `lstat`'d and symlinks are not followed, so a link cannot escape the instance.

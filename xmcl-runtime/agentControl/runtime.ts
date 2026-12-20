@@ -53,10 +53,11 @@ export function createAgentControlRuntime(options: {
     endpoint = await startAgentControlHttp(control, {
       host: config.host,
       port: config.port,
+      token: config.token,
     })
     requested = { host: config.host, port: config.port }
     await writeFile(endpointPath, endpoint.url, { mode: 0o600 })
-    options.logger.log(`Agent control MCP listening on ${endpoint.url}`)
+    options.logger.log(`Agent control MCP listening on ${endpoint.url}${config.token ? ' (bearer token required)' : ''}`)
     if (config.stdio && options.stdio && !stdioAttached) {
       stopStdio = await serveAgentControlStdio(control, options.stdio.input, options.stdio.output)
       stdioAttached = true
