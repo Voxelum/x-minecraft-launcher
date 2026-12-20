@@ -1,0 +1,148 @@
+name: Experimental Pre-release
+
+# Builds a Windows x64 DeskGap EXE and publishes it as a GitHub PRE-RELEASE.
+# Trigger: push a tag such as `v0.77.4-exp.1`. The tag must not already exist.
+# This workflow never creates a production release. The release job runs only
+# when the build job succeeds. The EXE is UNSIGNED and for manual testing only.
+
+on:
+  push:
+    tags:
+      - 'v*-exp.*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      ELECTRON_CACHE: ${{ github.workspace }}/.cache/electron
+      ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - name: Fix node-gyp and Python
+        run: python3 -m pip install --break-system-packages --user packaging setuptools
+      - name: Use Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - name: Cache Electron binaries
+        uses: actions/cache@v5
+        with:
+          path: |
+            ${{ github.workspace }}/.cache/electron
+            ${{ github.workspace }}/.cache/electron-builder
+          key: ${{ runner.os }}-electron-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        run: |
+          pnpm run --prefix xmcl-keystone-ui build
+          pnpm run --prefix xmcl-electron-app build
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          NODE_OPTIONS: --max-old-space-size=32768
+          NODE_ENV: production
+          RELEASE: 'false'
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_TOKEN }}
+          PUBLISHER: CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US
+      - name: Resolve pinned DeskGap runtime
+        id: deskgap
+        shell: pwsh
+        run: |
+          $version = (Get-Content deskgap-app\package.json -Raw | ConvertFrom-Json).config.deskgapVersion
+          if ($version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') { throw 'Pin an exact published DeskGap version in deskgap-app/package.json' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Checkout matching DeskGap packaging helpers
+        uses: actions/checkout@v5
+        with:
+          repository: Voxelum/DeskGap
+          ref: v${{ steps.deskgap.outputs.version }}
+          path: deskgap-runtime-source
+          persist-credentials: false
+      - name: Use Node.js 24 for DeskGap packaging
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install DeskGap packaging helpers
+        working-directory: deskgap-runtime-source
+        run: npm ci
+      - name: Download pinned DeskGap Windows runtime
+        shell: pwsh
+        env:
+          DESKGAP_VERSION: ${{ steps.deskgap.outputs.version }}
+        run: |
+          $name = "deskgap-v$env:DESKGAP_VERSION-win32-x64.zip"
+          $base = "https://github.com/Voxelum/DeskGap/releases/download/v$env:DESKGAP_VERSION"
+          $directory = 'deskgap-app\build\runtime'
+          New-Item -ItemType Directory -Force $directory | Out-Null
+          Invoke-WebRequest "$base/SHA256SUMS" -OutFile "$directory\SHA256SUMS"
+          $pattern = '^([a-fA-F0-9]{64})\s+\*?' + [regex]::Escape($name) + '$'
+          $entries = @(Get-Content "$directory\SHA256SUMS" | Where-Object { $_ -match $pattern })
+          if ($entries.Count -ne 1) { throw "Expected exactly one checksum for $name in the pinned runtime release" }
+          $expected = [regex]::Match($entries[0], $pattern).Groups[1].Value
+          Invoke-WebRequest "$base/$name" -OutFile "$directory\$name"
+          if ((Get-FileHash "$directory\$name" -Algorithm SHA256).Hash -ne $expected) { throw 'DeskGap runtime checksum mismatch' }
+          Expand-Archive "$directory\$name" "$directory\extracted"
+      - name: Build DeskGap single EXE
+        shell: pwsh
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_TOKEN }}
+          DESKGAP_VERSION: ${{ steps.deskgap.outputs.version }}
+        run: |
+          $source = Join-Path $env:GITHUB_WORKSPACE 'deskgap-runtime-source'
+          $extracted = Join-Path $env:GITHUB_WORKSPACE 'deskgap-app\build\runtime\extracted'
+          $runtime = Join-Path $extracted 'DeskGap'
+          $bootstrap = Join-Path $extracted "DeskGapBootstrap-v$env:DESKGAP_VERSION-win32-x64.exe"
+          pnpm --prefix=deskgap-app package "$source" "$runtime" "$bootstrap"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $exe = "deskgap-app\build\output\release\xmcl-deskgap-$version-win32-x64.exe"
+          if (-not (Test-Path $exe)) { throw "Expected EXE not found: $exe" }
+          Copy-Item $exe xmcl-electron-app\build\output\
+      - name: Upload Experimental EXE
+        uses: actions/upload-artifact@v6
+        with:
+          name: experimental-exe
+          path: xmcl-electron-app/build/output/xmcl-deskgap-*-win32-x64.exe
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Experimental EXE
+        uses: actions/download-artifact@v7
+        with:
+          name: experimental-exe
+          path: release-assets
+      - name: Create pre-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          EXE=$(ls release-assets/*.exe)
+          cat > notes.md <<EOF
+          ## Experimental pre-release ${TAG}
+
+          **This is an experimental build for testing only. Do not use it for production or for important worlds.**
+
+          - Windows x64 DeskGap EXE, attached below: \`$(basename "$EXE")\`
+          - The EXE is **not Authenticode-signed**. Windows SmartScreen may warn about it.
+          - Automatic updates are not enabled for this build.
+          - Back up your instances before using it.
+          EOF
+          gh release create "$TAG" "$EXE" \
+            --repo "$REPO" \
+            --verify-tag \
+            --prerelease \
+            --latest=false \
+            --title "Experimental $TAG" \
+            --notes-file notes.md
