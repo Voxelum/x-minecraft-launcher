@@ -540,6 +540,11 @@ installVersion:
   name: Installeer Minecraft Client {version}
 instance:
   authorHint: De naam van de maker of het team van deze instantie
+  deleteSavesTitle: Deze instantie bevat {count} savebestand(en). Wat moet er gebeuren?
+  deleteSavesShared: Verplaatsen naar gedeelde saves
+  deleteSavesSharedHint: De werelden verhuizen naar de gedeelde saves-map en blijven beschikbaar voor alle instanties
+  deleteSavesDelete: Verwijderen met de instantie
+  deleteSavesDeleteHint: De werelden worden permanent verwijderd met de instantie en kunnen niet worden hersteld
   changeIcon: Pictogram Wijzigen
   contents: Inhoud
   current: Huidige Instance
@@ -2112,6 +2117,7 @@ setting:
   enableDiscordDescription: Dit zal de status van Discord bijwerken naar de launcher
   enableSandbox: Proces-sandbox inschakelen
   enableSandboxDescription: Isoleer Minecraft-processen met OS-sandboxing (AppContainer / Seatbelt / Bubblewrap) om gevoelige bestanden te beschermen.
+  moveToTrash: Verwijderde items naar prullenbak verplaatsen
   moveToTrashDescription: Instances, saves en andere verwijderde bestanden worden naar de prullenbak van het systeem verplaatst zodat ze herstelbaar blijven, in plaats van definitief verwijderd te worden.
   enterUrl: Voer URL in
   exportSettings: Instellingen exporteren

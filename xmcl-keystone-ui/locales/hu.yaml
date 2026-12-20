@@ -551,6 +551,11 @@ installVersion:
   name: Minecraft kliens telepítése {version}
 instance:
   authorHint: A jelenlegi instance készítőjének vagy csapatának neve
+  deleteSavesTitle: Ez a példány {count} mentésfájlt tartalmaz. Mi történjen velük?
+  deleteSavesShared: Áthelyezés a megosztott mentésekbe
+  deleteSavesSharedHint: A világok a megosztott mentések mappájába kerülnek és minden példányban elérhetők maradnak
+  deleteSavesDelete: Törlés a példánnyal együtt
+  deleteSavesDeleteHint: A világok véglegesen törlődnek a példánnyal együtt és nem állíthatók vissza
   changeIcon: Ikon módosítása
   contents: Tartalom
   current: Jelenlegi példány
@@ -2157,6 +2162,7 @@ setting:
   enableDiscordDescription: Ez folyamatosan frissíti az launcher állapotát a discordra.
   enableSandbox: Folyamat-homokozó engedélyezése
   enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az érzékeny fájlok védelme érdekében.
+  moveToTrash: A törölt elemek a kukába kerüljenek
   moveToTrashDescription: A törölt példányok, mentések és egyéb fájlok a rendszer kukájába kerülnek, hogy szükség esetén helyreállíthatók legyenek, végleges törlés helyett.
   enterUrl: Írja be az URL-t
   exportSettings: Beállítások exportálása

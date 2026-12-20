@@ -650,6 +650,11 @@ installVersion:
   name: Instalar Cliente de Minecraft {version}
 instance:
   authorHint: El nombre del creador o del equipo de esta instancia
+  deleteSavesTitle: Esta instancia contiene {count} archivo(s) de guardado. ¿Qué debe ocurrir con ellos?
+  deleteSavesShared: Mover a las guardadas compartidas
+  deleteSavesSharedHint: Los mundos pasan a la carpeta de guardadas compartidas y seguirán disponibles en todas las instancias
+  deleteSavesDelete: Eliminar con la instancia
+  deleteSavesDeleteHint: Los mundos se eliminan permanentemente con la instancia y no se pueden recuperar
   changeIcon: Cambiar el icono
   contents: Contenido
   current: Instancia Actual
@@ -2182,6 +2187,7 @@ setting:
   enableDiscordDescription: Esto mantendrá actualizado tu estado de lanzador en Discord
   enableSandbox: Activar sandbox de procesos
   enableSandboxDescription: Aísla los procesos de Minecraft mediante el sandbox del sistema operativo (AppContainer / Seatbelt / Bubblewrap) para proteger los archivos confidenciales.
+  moveToTrash: Mover los elementos eliminados a la papelera
   moveToTrashDescription: Las instancias, partidas guardadas y otros archivos eliminados se mueven a la papelera del sistema para poder recuperarlos, en lugar de eliminarse permanentemente.
   enterUrl: Ingrese la URL
   exportSettings: Exportar configuración

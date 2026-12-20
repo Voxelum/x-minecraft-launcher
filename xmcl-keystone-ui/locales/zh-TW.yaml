@@ -546,6 +546,11 @@ installVersion:
   name: 安裝 Minecraft 用戶端 {version}
 instance:
   authorHint: 此實例的創建者或團隊名稱
+  deleteSavesTitle: 此執行個體包含 {count} 個存檔檔案。要如何處理？
+  deleteSavesShared: 移動到共用存檔
+  deleteSavesSharedHint: 世界將移動到共用存檔資料夾，並對所有執行個體可用
+  deleteSavesDelete: 與執行個體一起刪除
+  deleteSavesDeleteHint: 世界將與執行個體一起被永久刪除，無法恢復
   changeIcon: 更改圖示
   contents: 內容
   current: 目前實例
@@ -2270,6 +2275,7 @@ setting:
   enableDiscordDescription: 根據 XMCL 實時更新 Discord 的狀態
   enableSandbox: 啟用處理程序沙盒
   enableSandboxDescription: 使用作業系統原生沙盒（AppContainer / Seatbelt / Bubblewrap）隔離 Minecraft 處理程序，保護敏感檔案。
+  moveToTrash: 刪除時移入回收桶
   moveToTrashDescription: 刪除實例、存檔等檔案時將移入系統回收桶，而非直接永久刪除，以便還原。
   enterUrl: 輸入網址
   exportSettings: 匯出設定

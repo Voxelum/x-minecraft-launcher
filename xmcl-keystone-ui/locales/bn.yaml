@@ -648,6 +648,11 @@ installVersion:
   name: Minecraft ক্লায়েন্ট {version} ইনস্টল করুন
 instance:
   authorHint: এই ইনস্ট্যান্সের নির্মাতা বা দলের নাম
+  deleteSavesTitle: এই ইনস্ট্যান্সে {count}টি সেভ ফাইল আছে। এদের কী করা হবে?
+  deleteSavesShared: শেয়ার্ড সেভে সরান
+  deleteSavesSharedHint: ওয়ার্ল্ডগুলো শেয়ার্ড সেভ ফোল্ডারে যায় এবং সব ইনস্ট্যান্সে উপলব্ধ থাকে
+  deleteSavesDelete: ইনস্ট্যান্সের সাথে মুছুন
+  deleteSavesDeleteHint: ওয়ার্ল্ডগুলো ইনস্ট্যান্সের সাথে স্থায়ীভাবে মুছে যায় এবং আর ফেরানো যায় না
   changeIcon: আইকন পরিবর্তন করুন
   contents: বিষয়বস্তু
   current: বর্তমান ইনস্ট্যান্স
@@ -2225,6 +2230,7 @@ setting:
   enableDiscordDescription: এটি লঞ্চারে ডিসকর্ড স্ট্যাটাস আপডেট করবে
   enableSandbox: প্রসেস স্যান্ডবক্স সক্ষম করুন
   enableSandboxDescription: সংবেদনশীল ফাইল সুরক্ষিত রাখতে OS স্যান্ডবক্সিং (AppContainer / Seatbelt / Bubblewrap) ব্যবহার করে Minecraft প্রসেস বিচ্ছিন্ন করুন।
+  moveToTrash: মুছে ফেলা আইটেম ট্র্যাশে সরান
   moveToTrashDescription: ইনস্ট্যান্স, সেভ ও অন্যান্য মুছে ফেলা ফাইল স্থায়ীভাবে মুছে ফেলার বদলে সিস্টেম ট্র্যাশে সরানো হয়, ফলে প্রয়োজনে সেগুলো ফিরিয়ে আনা যায়।
   enterUrl: ইউআরএল প্রবেশ করান
   exportSettings: সেটিংস এক্সপোর্ট করুন

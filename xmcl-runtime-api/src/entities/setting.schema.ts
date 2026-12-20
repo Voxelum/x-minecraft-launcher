@@ -113,6 +113,8 @@ export const SettingSchema = z.object({
   enableDedicatedGPUOptimization: z.boolean().catch(true),
   /** Enable OS-level process sandboxing for Minecraft via modrinth-sandbox */
   enableSandbox: z.boolean().catch(false),
+  /** Move deleted instances/saves and other launcher-managed files to the system trash can instead of deleting them permanently. */
+  moveToTrash: z.boolean().catch(true),
   /** Window translucency effect */
   windowTranslucent: z.boolean().catch(false),
   /** Custom shortcut combination for Quick Action (command palette) */

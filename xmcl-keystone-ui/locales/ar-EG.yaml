@@ -648,6 +648,11 @@ installVersion:
   name: تثبيت عميل ماينكرافت {version}
 instance:
   authorHint: اسم اللي عمل الحزمة دي أو الفريق بتاعها
+  deleteSavesTitle: تحتوي هذه النسخة على {count} ملف(ات) حفظ.ماذا يجب أن يحدث لها؟
+  deleteSavesShared: نقل إلى ملفات الحفظ المشتركة
+  deleteSavesSharedHint: ستنتقل العوالم إلى مجلد الحفظ المشتركة وتبقى متاحة لجميع النسخ
+  deleteSavesDelete: حذف مع النسخة
+  deleteSavesDeleteHint: ستُحذف العوالم نهائيًا مع النسخة ولا يمكن استعادتها
   changeIcon: تغيير الأيقونة
   contents: المحتوى
   current: النسخة الحالية
@@ -2223,6 +2228,7 @@ setting:
   enableDiscordDescription: الخيار ده هيحدث حالتك على ديسكورد لتظهر إنك بتلعب ماينكرافت من اللانشر
   enableSandbox: تفعيل عزل العمليات (Sandbox)
   enableSandboxDescription: عزل عمليات Minecraft باستخدام عزل نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
+  moveToTrash: نقل العناصر المحذوفة إلى سلة المهملات
   moveToTrashDescription: الإنستانسات والحفظات وغيرهم من الملفات المحذوفة بيتنقلوا لسلة المهملات بتاعة النظام عشان ممكن ترجعهم بدل ما يتحذفوا نهائيًا.
   enterUrl: اكتب رابط الـ URL
   exportSettings: تصدير الإعدادات

@@ -540,6 +540,11 @@ installVersion:
   name: Minecraft Client {version} をインストール
 instance:
   authorHint: このインスタンスの作成者またはチーム名
+  deleteSavesTitle: このインスタンスにはセーブファイルが {count} 個あります。どうしますか？
+  deleteSavesShared: 共有セーブに移動
+  deleteSavesSharedHint: ワールドは共有セーブフォルダに移動し、すべてのインスタンスで利用可能になります
+  deleteSavesDelete: インスタンスと一緒に削除
+  deleteSavesDeleteHint: ワールドはインスタンスとともに完全に削除され、復元できません
   changeIcon: アイコンを変更
   contents: コンテンツ
   current: 現在の起動構成
@@ -2198,6 +2203,7 @@ setting:
   enableDiscordDescription: XMCLでのリッチプレゼンス
   enableSandbox: プロセスサンドボックスを有効にする
   enableSandboxDescription: OSのサンドボックス機能（AppContainer / Seatbelt / Bubblewrap）を使用してMinecraftプロセスを隔離し、機密ファイルを保護します。
+  moveToTrash: 削除した項目をゴミ箱へ移動する
   moveToTrashDescription: インスタンスやセーブデータなどの削除ファイルは恒久削除されず、システムのごみ箱へ移動されるため、必要に応じて復元できます。
   enterUrl: URLを入力してください
   exportSettings: 設定をエクスポート

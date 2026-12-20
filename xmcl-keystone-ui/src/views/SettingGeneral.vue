@@ -19,6 +19,15 @@
       @migrate="onMigrateFromOther"
     />
 
+    <!-- Move to Trash -->
+    <v-divider class="my-3" />
+    <SettingItemSwitcher
+      v-model="moveToTrash"
+      :title="t('setting.moveToTrash')"
+      :description="t('setting.moveToTrashDescription')"
+      icon="delete"
+    />
+
     <!-- Process Sandbox -->
     <v-divider class="my-3" />
     <SettingItemSwitcher
@@ -189,6 +198,7 @@ const {
   locales: rawLocales,
   enableDedicatedGPUOptimization,
   enableSandbox,
+  moveToTrash,
 } = useSettings()
 const { t } = useI18n()
 const activeApiEnvironment = computed(() =>

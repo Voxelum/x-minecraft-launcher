@@ -283,6 +283,30 @@ export class LauncherApp extends EventEmitter {
   }
 
   /**
+   * Delete `path` through the OS trash can when the global setting enables it
+   * and the platform shell provides a trash handler; otherwise fall back to
+   * `remove` (permanent deletion). Trashing failures (e.g. cross-volume moves)
+   * fall back to `remove` as well.
+   * @param path The path to delete.
+   * @param remove The permanent deletion callback used as fallback.
+   */
+  async deletePathToTrashOrRemove(path: string, remove: () => Promise<void>): Promise<void> {
+    const settings = await this.registry.get(kSettings).catch(() => undefined)
+    if (settings?.moveToTrash !== false && this.shell.trash) {
+      try {
+        await this.shell.trash(path)
+        this.getLogger('main').log(`Moved ${path} to trash`)
+        return
+      } catch (e) {
+        this.getLogger('main').warn(
+          `Fail to move ${path} to trash, deleting it permanently instead: ${e}`,
+        )
+      }
+    }
+    await remove()
+  }
+
+  /**
    * Reigster the disposer. The disposer will be called when the app is going to quit.
    * @param disposer The function to dispose the resource
    */

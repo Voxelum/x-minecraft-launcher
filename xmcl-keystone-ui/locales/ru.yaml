@@ -459,6 +459,11 @@ installVersion:
   name: Установить клиент Minecraft {version}
 instance:
   authorHint: Имя создателя или команды этого инстанса
+  deleteSavesTitle: В этом экземпляре есть {count} файл(ов) сохранений. Что с ними сделать?
+  deleteSavesShared: Переместить в общие сохранения
+  deleteSavesSharedHint: Миры перемещаются в папку общих сохранений и остаются доступными во всех экземплярах
+  deleteSavesDelete: Удалить вместе с экземпляром
+  deleteSavesDeleteHint: Миры безвозвратно удаляются вместе с экземпляром и не могут быть восстановлены
   changeIcon: Изменить значок
   contents: Содержание
   current: Текущий экземпляр
@@ -1623,6 +1628,7 @@ setting:
   enableDiscordDescription: Эта опция будет показывать статус лаунчера в Discord.
   enableSandbox: Включить песочницу процессов
   enableSandboxDescription: Изолировать процессы Minecraft с помощью песочницы ОС (AppContainer / Seatbelt / Bubblewrap) для защиты конфиденциальных файлов.
+  moveToTrash: Перемещать удалённые элементы в корзину
   moveToTrashDescription: Удалённые экземпляры, сохранения и другие файлы перемещаются в системную корзину, чтобы их можно было восстановить, вместо безвозвратного удаления.
   enterUrl: Введите URL
   exportSettings: Экспорт настроек

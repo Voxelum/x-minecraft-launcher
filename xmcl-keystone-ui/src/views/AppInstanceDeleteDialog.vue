@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="isShown" :persistent="false" :width="440">
+  <v-dialog v-model="isShown" :persistent="false" width="500">
     <v-card>
       <v-card-item>
         <template #prepend>
@@ -44,6 +44,13 @@
           hide-details
           color="error"
         />
+
+        <InstanceDeleteSavesChoice
+          v-if="savesChoice.needed && deleteFiles"
+          v-model="savesChoice.action"
+          :count="savesChoice.count"
+          class="mt-2"
+        />
       </v-card-text>
 
       <v-divider class="mx-4 mt-n2" />
@@ -72,9 +79,13 @@
 <script lang="ts" setup>
 import { kInstances } from '@/composables/instances'
 import { kInstance } from '@/composables/instance'
+import { useSettings } from '@/composables/setting'
+import { InstanceSavesServiceKey } from '@xmcl/runtime-api'
 import { injection } from '@/util/inject'
 import { useDialog } from '../composables/dialog'
 import { useNotifier } from '@/composables/notifier'
+import { useService } from '@/composables/service'
+import InstanceDeleteSavesChoice from '@/components/InstanceDeleteSavesChoice.vue'
 
 const { t } = useI18n()
 const name = ref('')
@@ -82,10 +93,35 @@ const path = ref('')
 const deleteFiles = ref(true)
 const isBedrock = ref(false)
 const deleting = ref(false)
+// What should happen to the instance's local saves when the deletion will be
+// permanent (system trash disabled). Filled in when the dialog opens.
+const savesChoice = ref<{ needed: boolean; count: number; action: 'moveToShared' | 'delete' }>({
+  needed: false,
+  count: 0,
+  action: 'moveToShared',
+})
 
 const { parameter, isShown } = useDialog('delete-instance')
 const { instances, selectedInstance, remove } = injection(kInstances)
 const instanceCtx = inject(kInstance, undefined)
+const { moveToTrash } = useSettings()
+const { getInstanceSaves } = useService(InstanceSavesServiceKey)
+
+async function refreshSavesChoice(targetPath: string) {
+  savesChoice.value = { needed: false, count: 0, action: 'moveToShared' }
+  // With the trash enabled the whole folder (saves included) is recoverable,
+  // so there is nothing to ask about.
+  if (moveToTrash.value) return
+  try {
+    const saves = await getInstanceSaves(targetPath)
+    const local = saves.filter((s) => !s.linkTo)
+    if (local.length > 0) {
+      savesChoice.value = { needed: true, count: local.length, action: 'moveToShared' }
+    }
+  } catch (e) {
+    console.warn('Failed to inspect instance saves for the delete dialog:', e)
+  }
+}
 
 function resolveTarget() {
   const p = parameter.value
@@ -126,6 +162,9 @@ function resolveTarget() {
   if (targetBedrock) {
     deleteFiles.value = true
   }
+  if (!targetBedrock && targetPath) {
+    void refreshSavesChoice(targetPath)
+  }
 }
 
 watch(
@@ -157,11 +196,23 @@ const doDelete = async () => {
   deleting.value = true
   const isSelectedInstance = selectedInstance.value === instancePath
   try {
-    const isLastInstance = await remove(instancePath, deleteFiles.value)
+    const savesAction = savesChoice.value.needed && deleteFiles.value ? savesChoice.value.action : undefined
+    const isLastInstance = await remove(instancePath, deleteFiles.value, savesAction)
     if (isLastInstance) {
       await router.push('/me')
-    } else if (router.currentRoute.value.fullPath !== '/' && isSelectedInstance) {
-      await router.push('/')
+    } else if (isSelectedInstance) {
+      // The store auto-selects the successor; route to its page explicitly.
+      // A blind push('/') used to strand a server successor on the client
+      // page because HomeLayout's redirect watch does not re-run on route
+      // changes; when the successor cannot be resolved yet, leaving the
+      // route alone lets that watch reconcile it on the selection change.
+      const successor = instances.value.find((i) => i.path === selectedInstance.value)
+      const route = router.currentRoute.value
+      if (successor?.instanceType === 'serverInstance') {
+        if (route.path !== '/server-instance') await router.replace('/server-instance')
+      } else if (successor && route.fullPath !== '/') {
+        await router.push('/')
+      }
     }
     isShown.value = false
   } catch (e) {

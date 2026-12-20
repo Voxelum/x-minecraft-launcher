@@ -573,6 +573,11 @@ installVersion:
   name: Installer le client Minecraft {version}
 instance:
   authorHint: Le nom du créateur ou de l'équipe de cette instance
+  deleteSavesTitle: Cette instance contient {count} fichier(s) de sauvegarde. Que doit-on en faire ?
+  deleteSavesShared: Déplacer vers les sauvegardes partagées
+  deleteSavesSharedHint: Les mondes passent dans le dossier de sauvegardes partagées et restent accessibles à toutes les instances
+  deleteSavesDelete: Supprimer avec l’instance
+  deleteSavesDeleteHint: Les mondes sont supprimés définitivement avec l’instance et ne peuvent pas être récupérés
   changeIcon: Changer d'icône
   contents: Contenu
   current: Instance actuelle
@@ -2209,6 +2214,7 @@ setting:
   enableDiscordDescription: Cela affichera votre activité sur le launcher sur votre statut discord
   enableSandbox: Activer le bac à sable des processus
   enableSandboxDescription: Isoler les processus Minecraft à l'aide du bac à sable du système (AppContainer / Seatbelt / Bubblewrap) pour protéger les fichiers sensibles.
+  moveToTrash: Déplacer les éléments supprimés vers la corbeille
   moveToTrashDescription: Les instances, sauvegardes et autres fichiers supprimés sont déplacés vers la corbeille du système afin de pouvoir être restaurés, au lieu d’être définitivement supprimés.
   enterUrl: Entrez l'URL
   exportSettings: Exporter les paramètres

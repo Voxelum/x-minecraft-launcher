@@ -648,6 +648,11 @@ installVersion:
   name: माइनक्राफ्ट् ग्राहक {version} संस्थापयतु
 instance:
   authorHint: अस्य इन्स्टेन्सस्य निर्माता-दलस्य वा नाम
+  deleteSavesTitle: अस्मिन् अनुबन्धे {count} रक्षक-सञ्चिका(ः) सन्ति। तेषां किं कर्तव्यम्?
+  deleteSavesShared: साझा-रक्षणेन सह नयतु
+  deleteSavesSharedHint: विश्वानि साझा-रक्षक-सञ्चयं नयन्ति सर्वासु अनुबन्धेषु उपलब्धानि भविष्यन्ति
+  deleteSavesDelete: अनुबन्धेन सह विनश्यतु
+  deleteSavesDeleteHint: विश्वानि अनुबन्धेन सह समुल्लास्यन्ति पुनः न प्राप्याणि भविष्यन्ति
   changeIcon: चिह्नं परिवर्तयतु
   contents: सामग्री
   current: वर्तमानक्षणः
@@ -2223,6 +2228,7 @@ setting:
   enableDiscordDescription: एतेन Discord स्थितिः प्रवर्तके नवीक्रियते
   enableSandbox: प्रक्रिया-सिकताकोष्ठं सक्रियं कुरु
   enableSandboxDescription: संवेदनशीलसञ्चिकानां रक्षणाय प्रचालनतन्त्रस्य सिकताकोष्ठेन (AppContainer / Seatbelt / Bubblewrap) Minecraft प्रक्रियाः पृथक् कुरु।
+  moveToTrash: निरस्तानि वस्तूनि कचनपात्रं नयतु
   moveToTrashDescription: निर्गतानि उदाहरणानि, समाहितानि च अन्यानि च सञ्चिकाः सदा त्यक्तुं न त्यक्तव्याः, सञ्चालकस्य कचनपात्रं नयन्ताम्, यानि पुनः प्राप्यन्ते।
   enterUrl: URL लिखतु
   exportSettings: विकल्पान् निर्यातयतु

@@ -540,6 +540,11 @@ installVersion:
   name: Installeer Minecraft Client {version}
 instance:
   authorHint: O nome do creador ou da equipa desta instancia
+  deleteSavesTitle: Esta instancia contén {count} ficheiro(s) de gardado. Que se debe facer con eles?
+  deleteSavesShared: Mover ás gardadas compartidas
+  deleteSavesSharedHint: Os mundos pasan ao cartafol de gardadas compartidas e seguirán dispoñibles en todas as instancias
+  deleteSavesDelete: Eliminar coa instancia
+  deleteSavesDeleteHint: Os mundos elimínanse definitivamente coa instancia e non se poden recuperar
   changeIcon: Icoon wijzigen
   contents: Inhoud
   current: Huidige Instantie
@@ -2114,6 +2119,7 @@ setting:
   enableDiscordDescription: Dit werkt Discord-status bij naar de launcher
   enableSandbox: Activar a caixa de area de procesos
   enableSandboxDescription: Illar os procesos de Minecraft mediante a caixa de area do sistema operativo (AppContainer / Seatbelt / Bubblewrap) para protexer os ficheiros sensibles.
+  moveToTrash: Mover os elementos eliminados á papelera
   moveToTrashDescription: As instancias, partidas gardadas e outros ficheiros eliminados móvense á papelera do sistema para que poidan recuperarse, en lugar de eliminarse definitivamente.
   enterUrl: Voer URL in
   exportSettings: Exporteer Instellingen

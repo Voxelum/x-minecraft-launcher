@@ -648,6 +648,11 @@ installVersion:
   name: Install Minecraft Client {version}
 instance:
   authorHint: The creator or team name for this instance
+  deleteSavesTitle: This instance contains {count} save file(s). What should happen to them?
+  deleteSavesShared: Move to shared saves
+  deleteSavesSharedHint: The worlds move to the shared saves folder and stay available to every instance
+  deleteSavesDelete: Delete with the instance
+  deleteSavesDeleteHint: The worlds are permanently deleted along with the instance and cannot be recovered
   changeIcon: Change Icon
   contents: Content
   current: Current Instances
@@ -2225,6 +2230,7 @@ setting:
   enableDiscordDescription: This will update Discord status to the launcher
   enableSandbox: Enable Process Sandbox
   enableSandboxDescription: Isolate Minecraft processes using OS sandboxing (AppContainer / Seatbelt / Bubblewrap) to protect sensitive files.
+  moveToTrash: Move deleted items to trash
   moveToTrashDescription: Instances, saves and other deleted files are moved to the system trash so they can be recovered, instead of being permanently deleted.
   enterUrl: Enter URL
   exportSettings: Export Settings

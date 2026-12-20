@@ -540,6 +540,11 @@ installVersion:
   name: INSTALL MINECWAFT CLIENT {version}
 instance:
   authorHint: teh creator or team name of dis instanz
+  deleteSavesTitle: diz instanz haz {count} save finz. wat haz do??
+  deleteSavesShared: muv 2 shared saves
+  deleteSavesSharedHint: wrldz muv 2 shared saves folder n stays avail 4 evry instanz
+  deleteSavesDelete: delet wiv da instanz
+  deleteSavesDeleteHint: wrldz gets permadeletd wiv da instanz n cant b recovered
   changeIcon: CHANGE ICON
   contents: CONTENT
   current: CURREN INSTANCEZ
@@ -2114,6 +2119,7 @@ setting:
   enableDiscordDescription: THIS WILL UPDAT DISCORD STATUS TO DA LAWNCHER
   enableSandbox: Enabl Process Sandboks
   enableSandboxDescription: Isolate Minecraft processez usin OS sandboxin (AppContainer / Seatbelt / Bubblewrap) 2 protecc secret filez.
+  moveToTrash: Move deletd stuf 2 trah
   moveToTrashDescription: Instanzes, sevz and other deletd filez get moved 2 system trah instead of gone 4evr, so u can get em back wen u need em.
   enterUrl: ENTER URL
   exportSettings: EXPORT SETTINGZ

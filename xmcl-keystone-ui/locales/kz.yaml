@@ -540,6 +540,11 @@ installVersion:
   name: Minecraft клиентін орнату {version}
 instance:
   authorHint: Осы инстанстің авторы немесе тобының аты
+  deleteSavesTitle: Бұл инстанцияда {count} сақтау файлы бар. Олармен не істеу керек?
+  deleteSavesShared: Ортақ сақтауларға ауыстыру
+  deleteSavesSharedHint: Әлемдер ортақ сақтаулар қалтасына ауысып, барлық инстанцияда қолжетімді болады
+  deleteSavesDelete: Инстанциямен бірге жою
+  deleteSavesDeleteHint: Әлемдер инстанциямен бірге біржола жойылады және қалпына келтірілмейді
   changeIcon: Таңбашаны өзгерту
   contents: мазмұны
   current: Ағымдағы жеке жағдай
@@ -2112,6 +2117,7 @@ setting:
   enableDiscordDescription: Бұл launcher күйін Discord-та жаңартады
   enableSandbox: Процесс құмсалғышын қосу
   enableSandboxDescription: Құпия файлдарды қорғау үшін ОЖ құмсалғышын (AppContainer / Seatbelt / Bubblewrap) пайдаланып Minecraft процестерін оқшаулау.
+  moveToTrash: Жоқталғандарды себетке ауыстыру
   moveToTrashDescription: Жоқталған инстанстар, сақтаулар және басқа файлдар түпкілікті жойлмай, жүйе себетіне ауыстырылады — қажет болса қалпына келтіруге болады.
   enterUrl: URL-ді енгізу
   exportSettings: Баптауларды экспорттау

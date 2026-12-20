@@ -648,6 +648,11 @@ installVersion:
   name: Pasang Klien Minecraft {version}
 instance:
   authorHint: Nama pembuat atau tim instans ini
+  deleteSavesTitle: Instansi ini berisi {count} berkas save. Apa yang harus dilakukan terhadapnya?
+  deleteSavesShared: Pindahkan ke save bersama
+  deleteSavesSharedHint: Dunia berpindah ke folder save bersama dan tetap tersedia untuk semua instansi
+  deleteSavesDelete: Hapus bersama instansi
+  deleteSavesDeleteHint: Dunia dihapus secara permanen bersama instansi dan tidak dapat dipulihkan
   changeIcon: Ubah Ikon
   contents: Konten
   current: Instansi Saat Ini
@@ -2225,6 +2230,7 @@ setting:
   enableDiscordDescription: Ini akan memperbarui status Discord ke peluncur
   enableSandbox: Aktifkan Sandbox Proses
   enableSandboxDescription: Isolasi proses Minecraft menggunakan sandbox OS (AppContainer / Seatbelt / Bubblewrap) untuk melindungi file sensitif.
+  moveToTrash: Pindahkan item yang dihapus ke tempat sampah
   moveToTrashDescription: Instance, save, dan file lain yang dihapus dipindahkan ke tempat sampah sistem agar dapat dipulihkan, alih-alih dihapus secara permanen.
   enterUrl: Masukkan URL
   exportSettings: Ekspor Pengaturan

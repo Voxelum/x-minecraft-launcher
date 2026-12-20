@@ -550,6 +550,11 @@ installVersion:
   name: تثبيت عميل Minecraft {version}
 instance:
   authorHint: اسم منشئ أو فريق هذه الحزمة
+  deleteSavesTitle: تحتوي هذه النسخة على {count} ملف(ات) حفظ. ماذا يجب أن يحدث لها؟
+  deleteSavesShared: نقل إلى ملفات الحفظ المشتركة
+  deleteSavesSharedHint: ستنتقل العوالم إلى مجلد الحفظ المشتركة وتبقى متاحة لجميع النسخ
+  deleteSavesDelete: حذف مع النسخة
+  deleteSavesDeleteHint: ستُحذف العوالم نهائيًا مع النسخة ولا يمكن استعادتها
   changeIcon: تغيير الأيقونة
   contents: محتوى
   current: المثيل الحالي
@@ -2138,6 +2143,7 @@ setting:
   enableDiscordDescription: سيؤدي هذا إلى تحديث حالة Discord إلى المشغل
   enableSandbox: تفعيل وضع الحماية للعمليات (Sandbox)
   enableSandboxDescription: عزل عمليات Minecraft باستخدام وضع الحماية في نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
+  moveToTrash: نقل العناصر المحذوفة إلى سلة المهملات
   moveToTrashDescription: تُنقل النسخ والحفظات وغيرها من الملفات المحذوفة إلى سلة مهملات النظام لاستعادتها بدلاً من حذفها نهائيًا.
   enterUrl: أدخل عنوان URL
   exportSettings: إعدادات التصدير

@@ -540,6 +540,11 @@ installVersion:
   name: Minecraft İstemcisi {version} Yükle
 instance:
   authorHint: Bu instance'ın oluşturucusunun veya takımının adı
+  deleteSavesTitle: Bu örnekte {count} kayıt dosyası var. Onlarla ne yapılmalı?
+  deleteSavesShared: Paylaşılan kayıtlara taşı
+  deleteSavesSharedHint: Dünyalar paylaşılan kayıtlar klasörüne taşınır ve tüm örneklerde kullanılabilir kalır
+  deleteSavesDelete: Örnek ile birlikte sil
+  deleteSavesDeleteHint: Dünyalar örnek ile birlikte kalıcı olarak silinir ve geri getirilemez
   changeIcon: Simgeyi Değiştir
   contents: İçerik
   current: Mevcut Instance
@@ -2006,6 +2011,7 @@ setting:
   enableDiscordDescription: Bu, Discord durumunu başlatıcıya güncelleyecektir
   enableSandbox: İşlem Korumalı Alanını (Sandbox) Etkinleştir
   enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap) kullanarak izole eder.
+  moveToTrash: Silinen öğeleri çöp kutusuna taşı
   moveToTrashDescription: Örnekler, kayıtlar ve diğer silinen dosyalar kalıcı olarak silinmek yerine sistem çöp kutusuna taşınır ve gerektiğinde geri alınabilir.
   enterUrl: URL Girin
   exportSettings: Ayarları Dışa Aktar

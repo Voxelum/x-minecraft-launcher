@@ -55,4 +55,12 @@ export interface Shell {
       */
     toastActivatorClsid?: string
   }): boolean
+
+  /**
+   * Move the given path to the system trash can so it can be restored later.
+   * Optional: platforms without trash support leave it unset and deletions
+   * fall back to permanent removal.
+   * @param path The file or directory path to trash.
+   */
+  trash?(path: string): Promise<void>
 }

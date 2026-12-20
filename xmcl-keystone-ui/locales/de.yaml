@@ -554,6 +554,11 @@ installVersion:
   name: Installieren Sie den Minecraft-Client {version}
 instance:
   authorHint: Der Name des Erstellers oder Teams dieser Instanz
+  deleteSavesTitle: Diese Instanz enthält {count} Spielstand-Datei(en). Was soll damit passieren?
+  deleteSavesShared: In gemeinsame Spielstände verschieben
+  deleteSavesSharedHint: Die Welten wandern in den gemeinsamen Spielstand-Ordner und bleiben für alle Instanzen verfügbar
+  deleteSavesDelete: Mit der Instanz löschen
+  deleteSavesDeleteHint: Die Welten werden zusammen mit der Instanz dauerhaft gelöscht und können nicht wiederhergestellt werden
   changeIcon: Icon ändern
   contents: Inhalt
   current: Aktuelle Instanz
@@ -2193,6 +2198,7 @@ setting:
   enableDiscordDescription: Dies führt dazu, dass der Status Ihres Launcher nicht aktualisiert wird trotz
   enableSandbox: Prozess-Sandbox aktivieren
   enableSandboxDescription: Minecraft-Prozesse mit OS-Sandboxing (AppContainer / Seatbelt / Bubblewrap) isolieren, um sensible Dateien zu schützen.
+  moveToTrash: Gelöschte Elemente in den Papierkorb verschieben
   moveToTrashDescription: Instanzen, Spielstände und andere gelöschte Dateien werden in den systemeigenen Papierkorb verschoben, damit sie wiederhergestellt werden können, anstatt endgültig gelöscht zu werden.
   enterUrl: Geben Sie die URL ein
   exportSettings: Einstellungen exportieren

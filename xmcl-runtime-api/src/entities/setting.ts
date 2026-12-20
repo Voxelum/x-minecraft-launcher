@@ -70,6 +70,7 @@ export class Settings implements SettingSchema {
   appImageUpdateMode: 'external' | 'self-managed' = 'external'
   enableDedicatedGPUOptimization = true
   enableSandbox = false
+  moveToTrash = true
   apiSetsPreference: 'mojang' | 'bmcl' | '' = ''
   apiSets = [{ name: 'bmcl', url: 'https://bmclapi2.bangbang93.com' }]
   /**
@@ -142,6 +143,7 @@ export class Settings implements SettingSchema {
     this.windowTranslucent = config.windowTranslucent
     this.enableDedicatedGPUOptimization = config.enableDedicatedGPUOptimization
     this.enableSandbox = config.enableSandbox
+    this.moveToTrash = config.moveToTrash
     this.replaceNatives = config.replaceNatives
     this.globalResolution = config.globalResolution
     this.quickActionShortcut = config.quickActionShortcut ?? ''
@@ -190,6 +192,10 @@ export class Settings implements SettingSchema {
 
   enableSandboxSet(enabled: boolean) {
     this.enableSandbox = enabled
+  }
+
+  moveToTrashSet(enabled: boolean) {
+    this.moveToTrash = enabled
   }
 
   localesSet(

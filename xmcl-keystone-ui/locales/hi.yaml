@@ -648,6 +648,11 @@ installVersion:
   name: माइनक्राफ्ट क्लाइंट {version} स्थापित करें
 instance:
   authorHint: इस इंस्टेंस के निर्माता या टीम का नाम
+  deleteSavesTitle: इस इंस्टेंस में {count} सेव फ़ाइल(ें) हैं। इनका क्या किया जाए?
+  deleteSavesShared: साझा सेव में ले जाएँ
+  deleteSavesSharedHint: दुनियाएँ साझा सेव फ़ोल्डर में चली जाएँगी और सभी इंस्टेंस में उपलब्ध रहेंगी
+  deleteSavesDelete: इंस्टेंस के साथ हटाएँ
+  deleteSavesDeleteHint: दुनियाएँ इंस्टेंस के साथ स्थायी रूप से हटा दी जाएँगी और वापस नहीं लाई जा सकेंगी
   changeIcon: आिकन बदलें
   contents: सामग्री
   current: वर्तमान इंस्टेंस
@@ -2225,6 +2230,7 @@ setting:
   enableDiscordDescription: यह लॉन्चर पर Discord स्टेटस अपडेट करेगा
   enableSandbox: प्रोसेस सैंडबॉक्स सक्षम करें
   enableSandboxDescription: संवेदनशील फ़ाइलों की सुरक्षा के लिए OS सैंडबॉक्सिंग (AppContainer / Seatbelt / Bubblewrap) का उपयोग करके Minecraft प्रोसेस को अलग करें।
+  moveToTrash: हटाई गई वस्तुएँ रद्दी में ले जाएँ
   moveToTrashDescription: उदाहरण, सेव और अन्य हटाई गई फ़ाइलें स्थायी रूप से हटाए जाने के बजाय सिस्टम रद्दी में ले जाई जाती हैं, ताकि आवश्यकता पड़ने पर उन्हें बरामद किया जा सके।
   enterUrl: URL दर्ज करें
   exportSettings: सेटिंग निर्यात करें

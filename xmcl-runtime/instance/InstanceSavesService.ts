@@ -313,7 +313,9 @@ export class InstanceSavesService extends AbstractService implements IInstanceSa
       return
     }
 
-    await rm(savePath, { recursive: true, force: true })
+    await this.app.deletePathToTrashOrRemove(savePath, () =>
+      rm(savePath, { recursive: true, force: true }),
+    )
 
     if (instancePath) {
       const stateManager = await this.app.registry.get(ServiceStateManager)

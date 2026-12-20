@@ -660,6 +660,11 @@ installVersion:
   name: 安装 {version} 的游戏本体
 instance:
   authorHint: 此实例的创建者或团队名称
+  deleteSavesTitle: 此实例包含 {count} 个存档文件。要如何处理？
+  deleteSavesShared: 移动到共享存档
+  deleteSavesSharedHint: 世界将移动到共享存档文件夹，并对所有实例可用
+  deleteSavesDelete: 随实例一起删除
+  deleteSavesDeleteHint: 世界将随实例一起被永久删除，无法恢复
   changeIcon: 更改图标
   contents: 内容
   current: 当前实例
@@ -2335,6 +2340,7 @@ setting:
   enableDiscordDescription: 根据 XMCL 实时更新 Discord 的状态
   enableSandbox: 启用进程沙箱
   enableSandboxDescription: 使用操作系统原生沙箱（AppContainer / Seatbelt / Bubblewrap）隔离 Minecraft 进程，防止恶意模组读取敏感文件。
+  moveToTrash: 删除时移入回收站
   moveToTrashDescription: 删除实例、存档等文件时将移入系统回收站，而非直接永久删除，便于恢复。
   enterUrl: 输入网址
   exportSettings: 导出设置

@@ -648,6 +648,11 @@ installVersion:
   name: Cài đặt game Minecraft {version}
 instance:
   authorHint: Tên người tạo hoặc nhóm của instance này
+  deleteSavesTitle: Instance này chứa {count} tệp lưu. Chuyện gì sẽ xảy ra với chúng?
+  deleteSavesShared: Chuyển sang lưu chia sẻ
+  deleteSavesSharedHint: Thế giới chuyển vào thư mục lưu chia sẻ và vẫn khả dụng cho mọi instance
+  deleteSavesDelete: Xóa cùng instance
+  deleteSavesDeleteHint: Thế giới bị xóa vĩnh viễn cùng instance và không thể khôi phục
   changeIcon: Thay đổi biểu tượng
   contents: Nội dung
   current: Phiên bản hiện tại
@@ -2225,6 +2230,7 @@ setting:
   enableDiscordDescription: Điều này sẽ cập nhật trạng thái Discord của trình khởi chạy
   enableSandbox: Bật hộp cát tiến trình
   enableSandboxDescription: Cô lập các tiến trình Minecraft bằng hộp cát hệ điều hành (AppContainer / Seatbelt / Bubblewrap) để bảo vệ tệp nhạy cảm.
+  moveToTrash: Chuyển mục đã xóa vào thùng rác
   moveToTrashDescription: Instance, save và các tệp khác bị xóa sẽ được chuyển vào thùng rác của hệ thống để có thể khôi phục, thay vì bị xóa vĩnh viễn.
   enterUrl: Nhập URL
   exportSettings: Xuất cài đặt

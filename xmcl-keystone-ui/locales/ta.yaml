@@ -648,6 +648,11 @@ installVersion:
   name: Minecraft கிளையண்ட் {version} ஐ நிறுவு
 instance:
   authorHint: இந்த இன்ஸ்டன்ஸின் உருவாக்குநர் அல்லது குழுவின் பெயர்
+  deleteSavesTitle: இந்த இன்ஸ்டன்ஸில் {count} சேமிப்பு கோப்புகள் உள்ளன. அவற்றை என்ன செய்வது?
+  deleteSavesShared: பகிர்ந்த சேமிப்புகளுக்கு நகர்த்து
+  deleteSavesSharedHint: வகுப்புகள் பகிர்ந்த சேமிப்பு அடைவுக்குச் சென்று எல்லா இன்ஸ்டன்ஸ்களிலும் கிடைக்கும்
+  deleteSavesDelete: இன்ஸ்டன்ஸுடன் நீக்கு
+  deleteSavesDeleteHint: வகுப்புகள் இன்ஸ்டன்ஸுடன் நிரந்தரமாக நீக்கப்படும், மீட்டெடுக்க முடியாது
   changeIcon: சின்னத்தை மாற்று
   contents: உள்ளடக்கம்
   current: தற்போதைய நிகழ்வு
@@ -2225,6 +2230,7 @@ setting:
   enableDiscordDescription: இது துவக்கியில் டிஸ்கார்ட் நிலையை மேம்படுத்தும்
   enableSandbox: செயல்முறை சாண்ட்பாக்ஸை இயக்கு
   enableSandboxDescription: முக்கியமான கோப்புகளைப் பாதுகாக்க OS சாண்ட்பாக்சிங் (AppContainer / Seatbelt / Bubblewrap) மூலம் Minecraft செயல்முறைகளைத் தனிமைப்படுத்துக.
+  moveToTrash: நீக்கியவற்றை குப்பைத் தொட்டிக்கு நகர்த்துக
   moveToTrashDescription: நிரல்கள், சேமிப்புகள் மற்றும் மற்ற நீக்கிய கோப்புகள் நிரந்தரமாக நீக்கப்படாமல் சிஸ்டம் குப்பைத் தொட்டிக்கு நகர்த்தப்படுகின்றன; தேவைப்பட்டால் மீட்டெடுக்க முடியும்.
   enterUrl: URL ஐ உள்ளிடவும்
   exportSettings: அமைப்புகளை ஏற்றுமதி செய்

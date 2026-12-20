@@ -535,6 +535,11 @@ installVersion:
   name: 마인크래프트 클라이언트 {version} 설치
 instance:
   authorHint: 이 인스턴스의 제작자 또는 팀 이름
+  deleteSavesTitle: 이 인스턴스에는 저장 파일이 {count}개 있습니다. 어떻게 할까요?
+  deleteSavesShared: 공유 저장으로 이동
+  deleteSavesSharedHint: 월드가 공유 저장 폴더로 이동하여 모든 인스턴스에서 사용할 수 있게 됩니다
+  deleteSavesDelete: 인스턴스와 함께 삭제
+  deleteSavesDeleteHint: 월드가 인스턴스와 함께 영구 삭제되며 복원할 수 없습니다
   changeIcon: 아이콘 변경
   contents: 콘텐츠
   current: 현재 인스턴스
@@ -2004,6 +2009,7 @@ setting:
   enableDiscordDescription: 런처의 Discord 상태를 업데이트합니다
   enableSandbox: 프로세스 샌드박스 활성화
   enableSandboxDescription: 민감한 파일을 보호하기 위해 OS 샌드박스(AppContainer / Seatbelt / Bubblewrap)를 사용하여 Minecraft 프로세스를 격리합니다.
+  moveToTrash: 삭제된 항목을 휴지통으로 이동
   moveToTrashDescription: 인스턴스, 세이브 등 삭제된 파일을 영구 삭제하지 않고 시스템 휴지통으로 이동하므로 필요하면 복원할 수 있습니다.
   enterUrl: URL을 입력하세요
   exportSettings: 설정 내보내기

@@ -545,6 +545,11 @@ installVersion:
   name: Installa client Minecraft {version}
 instance:
   authorHint: Il nome del creatore o del team di questa istanza
+  deleteSavesTitle: Questa istanza contiene {count} file di salvataggio. Che cosa deve accadere?
+  deleteSavesShared: Sposta nelle salvataggi condivise
+  deleteSavesSharedHint: I mondi passano nella cartella delle salvataggi condivise e restano disponibili per tutte le istanze
+  deleteSavesDelete: Elimina con l’istanza
+  deleteSavesDeleteHint: I mondi vengono eliminati definitivamente con l’istanza e non possono essere recuperati
   changeIcon: Cambia icona
   contents: Contenuto
   current: Istanza corrente
@@ -2151,6 +2156,7 @@ setting:
   enableDiscordDescription: Questo aggiornerà il tuo stato del launcher su Discord
   enableSandbox: Abilita sandbox dei processi
   enableSandboxDescription: Isola i processi di Minecraft utilizzando il sandboxing del sistema operativo (AppContainer / Seatbelt / Bubblewrap) per proteggere i file sensibili.
+  moveToTrash: Sposta gli elementi eliminati nel cestino
   moveToTrashDescription: Istanze, salvataggi e altri file eliminati vengono spostati nel cestino del sistema così da poterli recuperare, invece di essere eliminati definitivamente.
   enterUrl: Inserisci l'URL
   exportSettings: Esporta impostazioni

@@ -538,6 +538,11 @@ installVersion:
   name: Instalacja klienta Minecraft {version}
 instance:
   authorHint: Nazwa twórcy lub zespołu tej instancji
+  deleteSavesTitle: Ta instancja zawiera {count} pliki zapisu. Co ma się z nimi stać?
+  deleteSavesShared: Przenieś do współdzielonych zapisów
+  deleteSavesSharedHint: Światy trafiają do folderu współdzielonych zapisów i pozostają dostępne dla wszystkich instancji
+  deleteSavesDelete: Usuń razem z instancją
+  deleteSavesDeleteHint: Światy są trwale usuwane razem z instancją i nie można ich odzyskać
   changeIcon: Zmień ikonę
   contents: Treść
   current: Bieżące instancje
@@ -2254,6 +2259,7 @@ setting:
   enableDiscordDescription: Spowoduje to aktualizację statusu launchera na Discordzie
   enableSandbox: Włącz piaskownicę procesów
   enableSandboxDescription: Izoluj procesy Minecrafta za pomocą piaskownicy systemu operacyjnego (AppContainer / Seatbelt / Bubblewrap), aby chronić wrażliwe pliki.
+  moveToTrash: Przenieś usunięte elementy do kosza
   moveToTrashDescription: Usunięte instancje, zapisy gier i inne pliki są przenoszone do systemowego kosza, dzięki czemu można je odzyskać zamiast usuwać je trwale.
   enterUrl: Wpisz adres URL
   exportSettings: Eksportuj ustawienia

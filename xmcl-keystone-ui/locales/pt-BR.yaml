@@ -542,6 +542,11 @@ installVersion:
   name: Instalar Cliente Minecraft {version}
 instance:
   authorHint: O nome do criador ou da equipe desta instância
+  deleteSavesTitle: Esta instância contém {count} arquivo(s) de salvamento. O que deve acontecer com eles?
+  deleteSavesShared: Mover para os salvamentos compartilhados
+  deleteSavesSharedHint: Os mundos vão para a pasta de salvamentos compartilhados e continuam disponíveis para todas as instâncias
+  deleteSavesDelete: Excluir com a instância
+  deleteSavesDeleteHint: Os mundos são excluídos permanentemente com a instância e não podem ser recuperados
   changeIcon: Alterar
   contents: Contente
   current: Instância atual
@@ -2127,6 +2132,7 @@ setting:
   enableDiscordDescription: Isso atualizará o status no Discord para o launcher
   enableSandbox: Ativar sandbox de processos
   enableSandboxDescription: Isola os processos do Minecraft usando o sandbox do sistema operacional (AppContainer / Seatbelt / Bubblewrap) para proteger arquivos sensíveis.
+  moveToTrash: Mover itens excluídos para a lixeira
   moveToTrashDescription: Instâncias, saves e outros arquivos excluídos são movidos para a lixeira do sistema para que possam ser recuperados, em vez de serem excluídos permanentemente.
   enterUrl: Insira o URL
   exportSettings: Exportar configurações
