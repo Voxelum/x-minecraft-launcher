@@ -8,6 +8,7 @@ import {
   getModrinthModpackFromInstance,
   getPackwizModpackFromInstance,
   type CurseforgeModpackManifest,
+  getInstanceConfigFromModrinthModpack,
   type Instance,
   type InstanceData,
   type InstanceFile,
@@ -52,9 +53,10 @@ import {
   type SharedState,
 } from '@xmcl/runtime-api'
 import { readEntry } from '@xmcl/unzip'
-import { AnyError } from '@xmcl/utils'
+import { AnyError, isSystemError } from '@xmcl/utils'
 import filenamify from 'filenamify'
 import { ensureDir, readFile, readJson, stat, unlink } from 'fs-extra'
+import { mkdir, rm } from 'node:fs/promises'
 import { open as openFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, relative } from 'path'
 import { Entry, ZipFile as YauzlZipFile } from '@xmcl/yauzl'
@@ -81,6 +83,10 @@ import { createModrinthHandler } from './utils/modrinthHandler'
 import { createTechnicHandler } from './utils/technicHandler'
 import { remapModpackZipDownloads } from './utils/remapZipDownloads'
 import { downloadModpackUrl } from './downloadModpackUrl'
+import { downloadCurseforgeServerPack } from './downloadCurseforgeServerPack'
+import { extractServerPack } from './extractServerPack'
+import { detectServerPackRuntime } from './detectServerPackRuntime'
+import { extractModrinthServerPack } from './extractModrinthServerPack'
 import { getArchiveFiles } from './utils/archiveFiles'
 import { deduplicateInstanceFiles } from '~/util/deduplicateInstanceFiles'
 import {
@@ -190,6 +196,21 @@ export interface ModpackHandler<M = any> {
   resolveModpackMarketMetadata?(path: string, sha1: string): Promise<ResourceMetadata | undefined>
 }
 
+async function createServerFolder(root: string, name: string, fallback: string) {
+  await mkdir(root, { recursive: true })
+  const base = filenamify(name, { replacement: '_' }) || fallback
+  let path = join(root, base)
+  for (let suffix = 1; ; suffix++) {
+    try {
+      await mkdir(path)
+      return path
+    } catch (error) {
+      if (!isSystemError(error) || error.code !== 'EEXIST') throw error
+      path = join(root, `${base}${suffix}`)
+    }
+  }
+}
+
 /**
  * Provide the abilities to import/export instance from/to modpack
  */
@@ -228,6 +249,109 @@ export class ModpackService extends AbstractService implements IModpackService {
       )
     }
     return paths
+  }
+
+  async downloadCurseforgeServerPack(modId: number, fileId: number): Promise<string> {
+    const client = await this.app.registry.get(CurseforgeV1Client)
+    const options = await this.app.registry.get(kDownloadOptions)
+    return downloadCurseforgeServerPack(client, modId, fileId, this.getPath('modpacks'), options, this.tasks, this.resourceManager, this.worker)
+  }
+
+  async installModrinthServerPack(projectId: string, versionId: string): Promise<string> {
+    const client = await this.app.registry.get(ModrinthV2Client)
+    const options = await this.app.registry.get(kDownloadOptions)
+    const [project, version] = await Promise.all([client.getProject(projectId), client.getProjectVersion(versionId)])
+    if (version.project_id !== project.id) throw new Error('Modrinth returned a mismatched modpack')
+    const file = version.files.find(f => f.primary) ?? version.files[0]
+    if (!file || !file.filename.toLowerCase().endsWith('.mrpack')) {
+      throw new Error('This Modrinth version has no modpack file')
+    }
+    const archive = await downloadModpackUrl(file.url, this.getPath('modpacks'), options)
+    const name = `${project.title} Server`
+    const path = await createServerFolder(this.getPath('server_instances'), name, `server-${projectId}`)
+    try {
+      const manifest = await extractModrinthServerPack(archive, path, options)
+      const { runtime } = getInstanceConfigFromModrinthModpack(manifest)
+      // Server packs often bundle a mod loader without declaring it in the
+      // manifest; detect it from the extracted files, like the CurseForge
+      // server pack flow does.
+      const detected = await detectServerPackRuntime(path, runtime.minecraft || undefined)
+      if (detected) {
+        runtime.forge ||= detected.forge
+        runtime.neoForged ||= detected.neoForged
+        runtime.fabricLoader ||= detected.fabricLoader
+        runtime.quiltLoader ||= detected.quiltLoader
+      }
+      await this.instanceService.createInstance({
+        path,
+        name,
+        instanceType: 'serverInstance',
+        icon: project.icon_url ?? undefined,
+        description: project.description,
+        upstream: { type: 'modrinth-modpack', projectId: project.id, versionId: version.id },
+        runtime,
+      })
+      return path
+    } catch (error) {
+      await rm(path, { recursive: true, force: true })
+      throw error
+    } finally {
+      await rm(dirname(archive), { recursive: true, force: true }).catch(() => undefined)
+    }
+  }
+
+  async installCurseforgeServerPack(modId: number, fileId: number): Promise<string> {
+    const archive = await this.downloadCurseforgeServerPack(modId, fileId)
+    const client = await this.app.registry.get(CurseforgeV1Client)
+    const [project, file] = await Promise.all([client.getMod(modId), client.getModFile(modId, fileId)])
+    if (project.id !== modId || file.id !== fileId || file.modId !== modId) {
+      throw new Error('CurseForge returned a mismatched modpack')
+    }
+    const name = `${project.name} Server`
+    const path = await createServerFolder(this.getPath('server_instances'), name, `server-${modId}`)
+    try {
+      await extractServerPack(archive, path)
+      const minecraft = file.gameVersions.find(version => /^1\.\d+(?:\.\d+)?$/.test(version))
+      const runtime = await detectServerPackRuntime(path, minecraft)
+      await this.instanceService.createInstance({
+        path,
+        name,
+        instanceType: 'serverInstance',
+        icon: project.logo?.thumbnailUrl,
+        description: project.summary,
+        author: project.authors.map(author => author.name).join(', '),
+        upstream: { type: 'curseforge-modpack', modId, fileId },
+        ...(runtime ? { runtime } : {}),
+      })
+      return path
+    } catch (error) {
+      await rm(path, { recursive: true, force: true })
+      throw error
+    }
+  }
+
+  /**
+   * Import a local server pack archive (e.g. a CurseForge or manually shared
+   * server zip) as a standalone server instance. The runtime is detected from
+   * the extracted files, like the CurseForge server pack flow does.
+   */
+  async installLocalServerPack(archive: string, options?: { name?: string }): Promise<string> {
+    const name = options?.name?.trim() || basename(archive, extname(archive)) || 'Server'
+    const path = await createServerFolder(this.getPath('server_instances'), name, 'Server')
+    try {
+      await extractServerPack(archive, path)
+      const runtime = await detectServerPackRuntime(path)
+      await this.instanceService.createInstance({
+        path,
+        name,
+        instanceType: 'serverInstance',
+        ...(runtime ? { runtime } : {}),
+      })
+      return path
+    } catch (error) {
+      await rm(path, { recursive: true, force: true })
+      throw error
+    }
   }
 
   async importModpack(

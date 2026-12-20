@@ -217,6 +217,7 @@ baseSetting:
     saved: SAVED
     status: STATUS
     stopped: STOPPED
+    starting: STARTIN
     vanilla: VANILLA
     offline: OFFLINE ARCHIVE
 browseApp:
@@ -488,6 +489,7 @@ help: HALP
 home: HOME
 import: IMPORT
 importServerModpack:
+  name: IMPORT SERVR MODPACK
 importModpack:
   fromFileSubtitle: PICK A .zip OR .mrpack FILE
   fromUrl: FROM LINK / URL...
@@ -685,6 +687,9 @@ instanceUpdate:
   update: START UPDAT
   noFiles: NO FILE CHANGEZ
 instances:
+  tabClient: CLIENT
+  tabServer: SERVR
+  createServer: MAKE SERVR
   add: MAKE INSTANCE
   addCurseForgeDescription: IMPORT FROM CURSEFORGE DATA FOLDR. U NEED TO PICK CURSEFORGE'S ROOT DATA FOLDR
   addDescription: MAKE A NEW INSTANCE FROM SCRATCH
@@ -760,6 +765,8 @@ launch:
   launchAnyway: LAUNCH ANYWAY
   launchAs: LAUNCH AZ
   launchTo: LAUNCH 2
+  stop: STAHP
+  stopServer: KILL LOCALHOST SERVR
 launchBlocked:
   launchBadVersion:
     description: TEH VERSHUN {version} JSON IS BREAKING. MAYBE RE-INSTALL THIS VERSHUN?
@@ -1761,6 +1768,11 @@ search:
   noResults: NO REZULTS FOUNDZ
   pageSize: REZULTS PER PAGEZ
 server:
+  closeWhileRunningTitle: SERVR STOOL RUNNIN
+  closeWhileRunningBody: DA SERVR STOOL RUNNIN. IF U QUIT NOW, IT KEEPS RUNNIN IN DA BACKGROUND, AND DA LAUNCHER CANT MANAGE IT NO MOAR AFTER RESTART. U HAZ TO STOP IT URSELF, LYKE WIF DA COMPUTAH TASK MANAGR.
+  closeWhileRunningQuit: QUIT ANYWAY
+  closeWhileStartingTitle: SERVR STARTIN
+  closeWhileStartingBody: DA SERVR STARTIN RITE NOW. IF U QUIT, DA STARTIN GOT INTERRUPTED AND DA SERVR MITE BOOT UP PROPLA.
   launch: LAUNCH SERVR
   stop: STOP SERVR
   acceptingMinecraftVersion: ACCEPTING MINECWAFT VERSHUN
@@ -1809,6 +1821,23 @@ server:
   clearLog: CLEAR LOG
   log: SERVR LOG
   logWaiting: SERVR OUTPUT APPEARS HER AFTUR LAUNCH.
+  installPack: 'INSTALL SERVR'
+  command: 'SERVR COMMAND'
+  sendCommand: 'SEND'
+  processExited: 'SERVR PROCESS DUN ({status}).'
+  packVersionsHint: 'SERVR IS INSTALLD AND REDY TO START.'
+  packBundledHint: 'THE 5ERV3R F1L3Z AR N0T INSTALLD Y3T. U5E INSTALL 2 DOWNL04D TH3M, 0R 5T4RT TH3 5ERV3R 4ND TH3Y INSTALL 0N TH3 FIR5T L4UNCH.'
+  packLoaderHint: 'DIS PACK NEEDZ A MOD LAODR. PICK REQUIRD MINECRAFT AN LOADR VERSHUNZ; LOADR GETZ INSTALLD WEN SERVR STARTZ.'
+  packLoaderIncomplete: 'SERVR INSTALL STOPPD OR FAILD. U5E INSTALL 2 RETRY WIT SAEM VERSHUN.'
+  copyAddress: 'COPY ADREZ'
+  difficulty: 'DIFFICULTEE'
+  failedToStart: 'SERVR EXITD SURPRISINGLY. CHK DA LOG ABOVE AN CRASH-REPORTS FOLDER 4 DETAILZ.'
+  forceStop: 'FORC STOP'
+  tabTitle: 'DAEDICATED SERVR'
+  portInUse: 'PORT {port} IZ ALREDY IN USE. SERVR MITE FAIL 2 START.'
+  propertiesSaved: 'SAVD.'
+  propertiesTitle: 'SERVR PROPERTIEZ'
+  whitelist: 'WHITE LIST'
   remoteActionSuccess: DONE.
   remoteAdmin: REMOTE SERVR BOSS
   remoteAuthMethod: LOGIN WAY
@@ -2596,6 +2625,7 @@ shared:
   enable: ENABL
   filter: FILTR
   install: INSTALL
+  installing: 'INSTALLIN'
   installed: INSTALLED
   keepSelected: KEEP SELECTED
   manage: MANAG

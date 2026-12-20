@@ -2,14 +2,15 @@ import { supportsForgeZipIndex } from '@xmcl/instance'
 import { recoverRestore } from '~/infra/recoverRestore'
 import { getRestoreGate } from '~/infra/restoreGate'
 import { getDefaultJvmArgs, getResolvedVersionHeader, MinecraftFolder, type LaunchOption as ResolvedLaunchOptions, type ResolvedVersion, type ServerOptions, type ResolvedServerVersion, createMinecraftProcessWatcher, generateArguments, generateArgumentsServer, launch, launchServer } from '@xmcl/core'
-import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, isDemoUserProfile } from '@xmcl/runtime-api'
+import { AUTHORITY_DEV, createPromiseSignal, type CreateLaunchShortcutOptions, type GameProcess, type LaunchService as ILaunchService, LaunchException, type LaunchOptions, LaunchServiceKey, LockKey, isDemoUserProfile, type ServerWhitelistPlayer } from '@xmcl/runtime-api'
 import { offline } from '@xmcl/user'
 import { ChildProcess, spawn } from 'child_process'
 import createDesktopShortcut, { type ShortcutOptions } from 'create-desktop-shortcuts'
 import vbTextContent from 'create-desktop-shortcuts/src/windows.vbs'
 import { randomUUID } from 'crypto'
 import { constants, existsSync } from 'fs'
-import { access, stat, writeFile } from 'fs-extra'
+import { access, readFile, stat, writeFile } from 'fs-extra'
+import { EOL } from 'os'
 import { basename, dirname, join } from 'path'
 import { Readable } from 'stream'
 import { finished } from 'stream/promises'
@@ -31,11 +32,24 @@ import { ensureDir } from '@xmcl/installer/utils'
 import { LaunchHistoryStore } from './LaunchHistoryStore'
 import { runWithInternalSpan } from '../infra/telemetry_context'
 import { javaRuntimeLockKey, withJavaRuntimeLock } from '../java/javaRuntimeLock'
+import { InstanceService } from '~/instance/InstanceService'
+import { generateServerPackArguments, getServerPackSetup, prepareServerPack } from './serverPackArguments'
+import { downloadServerForgeInstaller } from './downloadServerForgeInstaller'
+import { downloadServerLoaderInstaller } from './downloadServerLoaderInstaller'
+import { repairForgeServer } from './repairForgeServer'
+import { VersionMetadataService } from '~/install/VersionMetadataService'
+import { kDownloadOptions } from '~/network/networkInterface'
+import { StringDecoder } from 'node:string_decoder'
+import { download } from '@xmcl/file-transfer'
+import { readServerPackCreatorConfig, getServerStarterJarUrl, generateServerStarterJarArguments } from './serverPackCreator'
+import { getServerPort, isPortFree, parseServerProperties, setServerPropertyInContent } from './serverProperties'
+import { parseServerWhitelist, serializeServerWhitelist } from './serverWhitelist'
 
 type TrackedGameProcess = GameProcess & {
   process: ChildProcess
   launchId: string
   gameLogAmbiguous: boolean
+  consoleOutput?: string
 }
 
 const MAX_LAUNCH_OUTPUT_LENGTH = 1024 * 1024
@@ -55,7 +69,7 @@ export class LaunchService extends AbstractService implements ILaunchService {
   ) {
     super(app)
     this.launchHistory = new LaunchHistoryStore(this.getAppDataPath('launch-history'))
-    getRestoreGate(app).guardMethods(this, ['launch'])
+    getRestoreGate(app).guardMethods(this, ['launch', 'launchServerPack', 'setServerPackEula', 'setServerProperty', 'addServerWhitelistPlayer', 'removeServerWhitelistPlayer'])
   }
 
   registerMiddleware(plugin: LaunchMiddleware) {
@@ -363,6 +377,378 @@ export class LaunchService extends AbstractService implements ILaunchService {
       }
       throw e
     }
+  }
+
+  async #requireServerInstance(path: string) {
+    const instances = await this.app.registry.get(InstanceService)
+    await instances.initialize()
+    if (instances.state.all[path]?.instanceType !== 'serverInstance') {
+      throw new Error('Not a standalone server instance')
+    }
+    return instances.state.all[path]
+  }
+
+  async getServerPackSetup(path: string) {
+    await this.#requireServerInstance(path)
+    return getServerPackSetup(path)
+  }
+
+  async getServerPackEula(path: string): Promise<boolean> {
+    await this.#requireServerInstance(path)
+    try {
+      return /^\s*eula\s*=\s*true\s*$/m.test(await readFile(join(path, 'eula.txt'), 'utf8'))
+    } catch (error) {
+      if (isSystemError(error) && error.code === 'ENOENT') return false
+      throw error
+    }
+  }
+
+  async setServerPackEula(path: string, accepted: boolean): Promise<void> {
+    await this.#requireServerInstance(path)
+    if (typeof accepted !== 'boolean') throw new TypeError('EULA acceptance must be a boolean')
+    await writeFile(join(path, 'eula.txt'), `eula=${accepted}\n`)
+  }
+
+  /** Read the root `server.properties`, tolerating a missing file. */
+  async #readServerProperties(path: string): Promise<string> {
+    try {
+      return await readFile(join(path, 'server.properties'), 'utf8')
+    } catch (error) {
+      // A missing file is normal before the first start; other read errors
+      // must surface so setServerProperty never overwrites what it could not read.
+      if (isSystemError(error) && error.code === 'ENOENT') return ''
+      throw error
+    }
+  }
+
+  async getServerProperties(instancePath: string): Promise<Record<string, string>> {
+    await this.#requireServerInstance(instancePath)
+    return parseServerProperties(await this.#readServerProperties(instancePath))
+  }
+
+  async setServerProperty(instancePath: string, key: string, value: string): Promise<void> {
+    await this.#requireServerInstance(instancePath)
+    const content = await this.#readServerProperties(instancePath)
+    await writeFile(join(instancePath, 'server.properties'), setServerPropertyInContent(content, key, value))
+  }
+
+  /** Read `whitelist.json`, tolerating a missing file. */
+  async #readServerWhitelist(path: string): Promise<ServerWhitelistPlayer[]> {
+    try {
+      return parseServerWhitelist(await readFile(join(path, 'whitelist.json'), 'utf8'))
+    } catch (error) {
+      if (isSystemError(error) && error.code === 'ENOENT') return []
+      throw error
+    }
+  }
+
+  async getServerWhitelist(instancePath: string): Promise<ServerWhitelistPlayer[]> {
+    await this.#requireServerInstance(instancePath)
+    return this.#readServerWhitelist(instancePath)
+  }
+
+  async addServerWhitelistPlayer(instancePath: string, name: string): Promise<ServerWhitelistPlayer> {
+    await this.#requireServerInstance(instancePath)
+    const player = name.trim()
+    if (!/^[A-Za-z0-9_]{1,16}$/.test(player)) {
+      throw new TypeError('Invalid Minecraft username')
+    }
+    const players = await this.#readServerWhitelist(instancePath)
+    if (players.some(entry => entry.name.toLowerCase() === player.toLowerCase())) {
+      throw new TypeError(`Player ${player} is already whitelisted`)
+    }
+    // Mojang's public profile API is the canonical name -> UUID source; the
+    // skin service resolves profiles through the same endpoint.
+    const response = await this.app.fetch(`https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(player)}`)
+    if (!response.ok) {
+      throw new Error(
+        response.status === 404
+          ? `No Minecraft player named ${player}`
+          : `Failed to look up ${player}: HTTP ${response.status}`,
+      )
+    }
+    const profile = (await response.json()) as { id?: string }
+    if (!profile.id) {
+      throw new Error(`No Minecraft player named ${player}`)
+    }
+    const entry: ServerWhitelistPlayer = { name: player, uuid: profile.id }
+    await writeFile(join(instancePath, 'whitelist.json'), serializeServerWhitelist([...players, entry]))
+    return entry
+  }
+
+  async removeServerWhitelistPlayer(instancePath: string, name: string): Promise<void> {
+    await this.#requireServerInstance(instancePath)
+    const target = name.trim().toLowerCase()
+    const players = await this.#readServerWhitelist(instancePath)
+    const next = players.filter(entry => entry.name.toLowerCase() !== target)
+    if (next.length === players.length) return
+    await writeFile(join(instancePath, 'whitelist.json'), serializeServerWhitelist(next))
+  }
+
+  async isServerPortAvailable(instancePath: string): Promise<boolean> {
+    await this.#requireServerInstance(instancePath)
+    const properties = parseServerProperties(await this.#readServerProperties(instancePath))
+    return isPortFree(getServerPort(properties))
+  }
+
+  async generateServerPackArguments(options: LaunchOptions) {
+    await this.#requireServerInstance(options.gameDirectory)
+    if (!options.java || !await this.#isValidAndExeucatable(options.java)) {
+      throw new LaunchException({ type: 'launchNoProperJava', javaPath: options.java || '' }, 'Java executable is missing or not runnable')
+    }
+    return generateServerPackArguments(options)
+  }
+
+  /**
+   * Provision the server files of a standalone server (ServerStarterJar, pack
+   * or loader installer) and resolve the startup arguments without spawning
+   * anything. Shared by `launchServerPack` and the install-only server flow;
+   * throws actionable errors when the folder cannot be provisioned as
+   * configured (missing loader selection, missing startup files, ...).
+   */
+  async #prepareServerPackArguments(
+    options: LaunchOptions,
+    runtime: {
+      minecraft?: string
+      forge?: string
+      neoForged?: string
+      fabricLoader?: string
+      quiltLoader?: string
+    } | undefined,
+    report: (content: string) => void,
+  ): Promise<string[]> {
+    const serverPackCreator = await readServerPackCreatorConfig(options.gameDirectory)
+    let args: string[]
+    // ServerPackCreator archives describe their loader in the root manifest,
+    // rather than shipping an already-installed libraries/ launcher tree.
+    // Forge with USE_SSJ=true and NeoForge use ServerStarterJar as their bootstrap.
+    if (serverPackCreator?.useServerStarterJar && (serverPackCreator.modloader === 'Forge' || serverPackCreator.modloader === 'NeoForge')) {
+      const serverJar = join(options.gameDirectory, 'server.jar')
+      let needsDownload = serverPackCreator.forceServerStarterJarFetch || !existsSync(serverJar)
+      if (!needsDownload) {
+        try { needsDownload = (await stat(serverJar)).size === 0 } catch { needsDownload = true }
+      }
+      if (needsDownload) {
+        report('[XMCL] Downloading ServerStarterJar...\n')
+        const downloadOptions = await this.app.registry.get(kDownloadOptions)
+        await download({
+          ...downloadOptions,
+          url: getServerStarterJarUrl(serverPackCreator.serverStarterJarVersion),
+          destination: serverJar,
+        })
+        if (!existsSync(serverJar) || (await stat(serverJar)).size === 0) {
+          throw new Error('ServerStarterJar download completed without producing a usable server.jar')
+        }
+      }
+      args = generateServerStarterJarArguments(options, serverPackCreator)
+    } else {
+      const loaders = [
+        { type: 'forge' as const, version: runtime?.forge || (serverPackCreator?.modloader === 'Forge' ? serverPackCreator.modloaderVersion : undefined) },
+        { type: 'neoforge' as const, version: runtime?.neoForged || (serverPackCreator?.modloader === 'NeoForge' ? serverPackCreator.modloaderVersion : undefined) },
+        { type: 'fabric' as const, version: runtime?.fabricLoader || (serverPackCreator?.modloader === 'Fabric' ? serverPackCreator.modloaderVersion : undefined) },
+        { type: 'quilt' as const, version: runtime?.quiltLoader || (serverPackCreator?.modloader === 'Quilt' ? serverPackCreator.modloaderVersion : undefined) },
+      ].filter(loader => loader.version)
+      if (loaders.length > 1) throw new Error('Select only one server loader')
+      const loader = loaders[0]
+      const loaderVersion = loader?.version
+      const minecraft = runtime?.minecraft || serverPackCreator?.minecraftVersion
+      if (loader && !minecraft) throw new Error('Select the Minecraft version required by the server pack')
+      const downloadMinecraft = !existsSync(join(options.gameDirectory, 'server.jar'))
+      await prepareServerPack(options, loader && minecraft && loaderVersion ? {
+        version: loader.type === 'forge' ? `${minecraft}-${loaderVersion}` : `${loader.type}:${minecraft}-${loaderVersion}`,
+        requiresServerJar: loader.type === 'fabric' || loader.type === 'quilt',
+        installerArgs: loader.type === 'fabric'
+          ? ['server', '-mcversion', minecraft, '-loader', loaderVersion, '-dir', '.', ...(downloadMinecraft ? ['-downloadMinecraft'] : [])]
+          : loader.type === 'quilt'
+            ? ['install', 'server', minecraft, loaderVersion, '--install-dir=.', ...(downloadMinecraft ? ['--download-server'] : [])]
+            : ['--installServer'],
+        acquire: async () => {
+          report(`[XMCL] Downloading ${loader.type} ${loaderVersion} installer...\n`)
+          const metadata = await this.app.registry.get(VersionMetadataService)
+          const downloadOptions = await this.app.registry.get(kDownloadOptions)
+          if (loader.type === 'forge') {
+            const versions = await metadata.getForgeVersions(minecraft)
+            const version = versions.find(v => v.mcversion === minecraft && v.version === loaderVersion)
+            if (!version) throw new Error(`Forge ${loaderVersion} for Minecraft ${minecraft} was not found`)
+            return downloadServerForgeInstaller(version, downloadOptions)
+          }
+          if (loader.type === 'neoforge') {
+            if (!(await metadata.getNeoForgedVersions(minecraft)).includes(loaderVersion)) {
+              throw new Error(`NeoForge ${loaderVersion} for Minecraft ${minecraft} was not found`)
+            }
+          } else {
+            const versions = loader.type === 'fabric' ? await metadata.getFabricVersions() : await metadata.getQuiltVersions()
+            if (!versions.gameVersions.includes(minecraft) || !versions.loaderVersions.some(v => v.version === loaderVersion)) {
+              throw new Error(`${loader.type} ${loaderVersion} for Minecraft ${minecraft} was not found`)
+            }
+          }
+          return downloadServerLoaderInstaller(loader.type, loaderVersion, this.app.fetch, downloadOptions)
+        },
+      } : undefined, report)
+      args = await this.generateServerPackArguments(options)
+      await repairForgeServer(options, async jar => {
+        const named = /^forge-(1\.\d+(?:\.\d+)?)-(.+?)(?:-universal)?\.jar$/i.exec(jar)
+        const gameVersion = named?.[1] || minecraft
+        const forgeVersion = named?.[2] || runtime?.forge
+        if (!gameVersion || !forgeVersion) {
+          throw new Error('Forge server dependencies are missing; identify the Minecraft and Forge versions or install the matching Forge server files in this folder')
+        }
+        const metadata = await this.app.registry.get(VersionMetadataService)
+        const versions = await metadata.getForgeVersions(gameVersion)
+        const version = versions.find(v => v.mcversion === gameVersion &&
+          (v.version === forgeVersion || `${v.version}-${gameVersion}` === forgeVersion))
+        if (!version) throw new Error(`Forge ${forgeVersion} for Minecraft ${gameVersion} was not found`)
+        return downloadServerForgeInstaller(version, await this.app.registry.get(kDownloadOptions))
+      })
+    }
+    return args
+  }
+
+  /**
+   * Provision the server files (ServerStarterJar, pack or loader installer)
+   * and validate the startup arguments without starting the server, mirroring
+   * `launchServerPack`'s provisioning phase minus the EULA check, the
+   * running-process check and the spawn. Drives the dedicated server page's
+   * install action.
+   */
+  async prepareServerInstance(options: LaunchOptions): Promise<void> {
+    await recoverRestore(this.app)
+    const serverOptions: LaunchOptions = { ...options, side: 'server', nogui: true }
+    if (!serverOptions.java || !await this.#isValidAndExeucatable(serverOptions.java)) {
+      throw new LaunchException({ type: 'launchNoProperJava', javaPath: serverOptions.java || '' }, 'Java executable is missing or not runnable')
+    }
+    const lockKey = javaRuntimeLockKey(this.app, serverOptions.java, this.getPath('jre'))
+    await this.mutex.of(LockKey.instance(serverOptions.gameDirectory)).runExclusive(async () => {
+      await withJavaRuntimeLock(this.app, lockKey, async () => {
+        const instance = await this.#requireServerInstance(serverOptions.gameDirectory)
+        const report = (content: string) =>
+          this.emit('server-setup-output', { gameDirectory: serverOptions.gameDirectory, content })
+        report('[XMCL] Preparing server...\n')
+        await this.#prepareServerPackArguments(serverOptions, instance.runtime, report)
+      })
+    })
+  }
+
+  async launchServerPack(input: LaunchOptions): Promise<number> {
+    await recoverRestore(this.app)
+    const options: LaunchOptions = { ...input, side: 'server', nogui: true }
+    return this.mutex.of(LockKey.instance(options.gameDirectory)).runExclusive(async () => {
+      if (Object.values(this.processes).some(process => process.side === 'server' && process.options.gameDirectory === options.gameDirectory)) {
+        throw new Error('This server is already running')
+      }
+      if (!await this.getServerPackEula(options.gameDirectory)) throw new Error('Minecraft EULA must be accepted before starting the server')
+      if (!options.java || !await this.#isValidAndExeucatable(options.java)) {
+        throw new LaunchException({ type: 'launchNoProperJava', javaPath: options.java || '' }, 'Java executable is missing or not runnable')
+      }
+      const lockKey = javaRuntimeLockKey(this.app, options.java, this.getPath('jre'))
+      return withJavaRuntimeLock(this.app, lockKey, async () => {
+        const instance = await this.#requireServerInstance(options.gameDirectory)
+        const runtime = instance.runtime
+        const report = (content: string) => this.emit('server-setup-output', { gameDirectory: options.gameDirectory, content })
+        // Mirror the client launch flow: the pre-execute command runs in the
+        // game directory before the server is prepared and spawned.
+        if (options.preExecuteCommand) {
+          this.log(`Executing pre-execute command: ${options.preExecuteCommand}`)
+          await this.#track(
+            () => this.#execPreCommand(options.preExecuteCommand!, options.gameDirectory),
+            'pre_execute_command',
+          )
+        }
+        report('[XMCL] Preparing server...\n')
+        const args = await this.#prepareServerPackArguments(options, runtime, report)
+        report('[XMCL] Starting server...\n')
+        // Mirror the client spawn semantics: a prepend command becomes extra
+        // argv tokens ahead of the java command, run through a shell with
+        // every argument quoted (packages/core/launch.ts does the same for
+        // client launches).
+        const prepend = normalizeCommandLine(options.prependCommand)
+        const prependTokens = typeof prepend === 'string' ? [] : (prepend ?? []).filter((c) => c.trim().length > 0)
+        const useShell = prependTokens.length > 0
+        const command = useShell ? [...prependTokens, ...args].map((a) => `"${a}"`) : args
+        const child = spawn(
+          useShell ? command[0] : args[0],
+          useShell ? command.slice(1) : args.slice(1),
+          {
+            cwd: options.gameDirectory,
+            env: { ...process.env, ...options.env },
+            stdio: 'pipe',
+            windowsHide: true,
+            shell: useShell,
+          },
+        )
+        await new Promise<void>((resolve, reject) => {
+          child.once('spawn', resolve)
+          child.once('error', reject)
+        })
+        if (!child.pid) throw new LaunchException({ type: 'launchSpawnProcessFailed' })
+        const pid = child.pid
+        const launchId = randomUUID()
+        const operationId = options.operationId || randomUUID()
+        const startTime = Date.now()
+        const tracked: TrackedGameProcess = { pid, launchId, ready: true, side: 'server', options, process: child, gameLogAmbiguous: false }
+        this.processes[pid] = tracked
+        let output = ''
+        const stdout = new StringDecoder('utf8')
+        const stderr = new StringDecoder('utf8')
+        const append = (stream: 'stdout' | 'stderr', content: string) => {
+          if (!content) return
+          output = (output + `[${stream}] ${content}`).slice(-MAX_LAUNCH_OUTPUT_LENGTH)
+          tracked.consoleOutput = (tracked.consoleOutput || '') + content
+          tracked.consoleOutput = tracked.consoleOutput.slice(-MAX_LAUNCH_OUTPUT_LENGTH)
+          if (stream === 'stdout') this.emit('minecraft-stdout', { pid, stdout: content })
+          else this.emit('minecraft-stderr', { pid, stderr: content })
+        }
+        child.stdout?.on('data', chunk => append('stdout', stdout.write(chunk)))
+        child.stderr?.on('data', chunk => append('stderr', stderr.write(chunk)))
+        child.once('error', error => this.emit('error', error))
+        child.once('close', (code, signal) => {
+          append('stdout', stdout.end())
+          append('stderr', stderr.end())
+          delete this.processes[pid]
+          const endTime = Date.now()
+          void this.launchHistory.complete(options.gameDirectory, launchId, {
+            endedAt: endTime, exitCode: code ?? undefined, signal: signal ?? undefined,
+            crashed: code !== 0, launcherOutput: output, gameLogAmbiguous: false,
+          }).catch(error => this.warn(error))
+          this.emit('minecraft-exit', {
+            ...options, pid, launchId, operationId, code: code ?? undefined, signal: signal ?? undefined,
+            duration: endTime - startTime, errorLog: '', stdLog: output,
+          })
+        })
+        void this.launchHistory.begin(options.gameDirectory, {
+          launchId, operationId, pid, side: 'server', version: options.version,
+          minecraft: options.version, startedAt: startTime,
+        }).catch(error => this.warn(error))
+        this.emit('minecraft-start', {
+          ...options, pid, launchId, operationId, minecraft: options.version,
+          forge: '', fabricLoader: '', startTime,
+        })
+        child.unref()
+        return pid
+      })
+    })
+  }
+
+  async sendServerCommand(pid: number, command: string): Promise<boolean> {
+    const server = this.processes[pid]
+    if (!server || server.side !== 'server') return false
+    if (typeof command !== 'string' || !command.trim() || /[\r\n]/.test(command) || command.includes('\0')) {
+      throw new TypeError('Server command must be a non-empty single line')
+    }
+    const input = server.process.stdin
+    if (!input?.writable || input.destroyed) return false
+    return await new Promise<boolean>((resolve) => {
+      input.write(`${command}\n`, error => {
+        if (error) this.warn(`Failed to write server command to pid ${pid}: ${error.message}`)
+        resolve(!error)
+      })
+    })
+  }
+
+  async getServerConsole(pid: number): Promise<string> {
+    const server = this.processes[pid]
+    if (!server || server.side !== 'server') throw new Error('Server process is not running')
+    return server.consoleOutput || ''
   }
 
   async #track<T>(
@@ -774,28 +1160,6 @@ export class LaunchService extends AbstractService implements ILaunchService {
         }
       }
     }
-  }
-
-  async sendServerCommand(pid: number, command: string): Promise<boolean> {
-    const process = this.processes[pid]
-    if (!process || process.side !== 'server') {
-      return false
-    }
-    const stdin = process.process.stdin
-    if (!stdin || stdin.destroyed || !stdin.writable) {
-      return false
-    }
-    const line = command.endsWith('\n') ? command : `${command}\n`
-    return await new Promise<boolean>((resolve) => {
-      stdin.write(line, (err) => {
-        if (err) {
-          this.warn(`Failed to write server command to pid ${pid}: ${err.message}`)
-          resolve(false)
-        } else {
-          resolve(true)
-        }
-      })
-    })
   }
 
   /**

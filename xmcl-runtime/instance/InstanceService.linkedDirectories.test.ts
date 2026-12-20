@@ -103,6 +103,7 @@ describe('InstanceService linked directories', () => {
     expect(f.state.all[primaryPath]).toBeDefined()
     expect(f.state.all[resolve(extAPack)]).toBeDefined()
     expect(f.state.all[resolve(extAUnique)]).toBeDefined()
+    expect(JSON.parse(f.service.prepareRestoreInstances([]).toString()).instances).toEqual(['PackA'])
 
     // Deleting a linked instance excludes it so rescan does not bring it back
     await f.service.deleteInstance(resolve(extAUnique))

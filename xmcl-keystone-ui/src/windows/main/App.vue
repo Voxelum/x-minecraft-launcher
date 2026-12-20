@@ -48,6 +48,7 @@
     <AppAddInstanceDialog />
     <AppGameExitDialog />
     <AppUnauthenticatedWarningDialog />
+    <AppServerRunningWarningDialog />
     <AppMultiplayerLoginDialog />
     <AppImageDialog />
     <InstanceScreenshots />
@@ -118,6 +119,7 @@ import AppBackground from '@/views/AppBackground.vue'
 import AppOmniDialog from '@/views/AppOmniDialog.vue'
 import AppContextMenu from '@/views/AppContextMenu.vue'
 import AppGameExitDialog from '@/views/AppGameExitDialog.vue'
+import AppServerRunningWarningDialog from '@/views/AppServerRunningWarningDialog.vue'
 import AppMultiplayerLoginDialog from '@/views/AppMultiplayerLoginDialog.vue'
 import AppUnauthenticatedWarningDialog from '@/views/AppUnauthenticatedWarningDialog.vue'
 import UserProfileDialog from '@/components/UserProfileDialog.vue'

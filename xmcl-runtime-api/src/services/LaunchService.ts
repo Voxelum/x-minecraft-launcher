@@ -27,6 +27,8 @@ interface LaunchServiceEventMap {
     elyByAuthlibReplaced?: boolean
     elyByMinecraftVersion?: string
   }
+  /** Output produced while a dedicated server is being prepared, before its process exists. */
+  'server-setup-output': { gameDirectory: string; content: string }
   'minecraft-stdout': { pid: number; stdout: string }
   'minecraft-stderr': { pid: number; stderr: string }
   'error': LaunchException | Error
@@ -164,6 +166,12 @@ export interface CreateLaunchShortcutOptions {
   icon?: string
 }
 
+/** A player entry of a dedicated server `whitelist.json`. */
+export interface ServerWhitelistPlayer {
+  name: string
+  uuid: string
+}
+
 export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap> {
   /**
    * Generate useable launch arguments for current profile
@@ -174,6 +182,50 @@ export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap
    * @returns The process id. If the launch is failed, this will return undefined.
    */
   launch(options: LaunchOptions): Promise<number | undefined>
+  /** Launch a standalone server pack without resolving or installing a client. */
+  launchServerPack(options: LaunchOptions): Promise<number>
+  /**
+   * Provision the server files (ServerStarterJar, pack or loader installer)
+   * and validate the startup arguments without starting the server.
+   */
+  prepareServerInstance(options: LaunchOptions): Promise<void>
+  /** Preview the standalone server pack command, including the Java executable. */
+  generateServerPackArguments(options: LaunchOptions): Promise<string[]>
+  /** Determine whether a server pack already supplies its launcher or installer. */
+  getServerPackSetup(instancePath: string): Promise<'ready' | 'bundled' | 'missingLoader' | 'missingFiles' | 'incomplete'>
+  getServerPackEula(instancePath: string): Promise<boolean>
+  setServerPackEula(instancePath: string, accepted: boolean): Promise<void>
+  /**
+   * Read the root `server.properties` of a standalone server instance.
+   * Returns an empty object when the file does not exist yet.
+   */
+  getServerProperties(instancePath: string): Promise<Record<string, string>>
+  /**
+   * Update a single `server.properties` value in place, preserving comments,
+   * ordering, and every other key. Appends the key when it is not present.
+   */
+  setServerProperty(instancePath: string, key: string, value: string): Promise<void>
+  /**
+   * Read the players of the standalone server `whitelist.json`. Returns an
+   * empty list when the file does not exist yet.
+   */
+  getServerWhitelist(instancePath: string): Promise<ServerWhitelistPlayer[]>
+  /**
+   * Resolve a Minecraft username through the public Mojang profile API and
+   * append it to `whitelist.json`.
+   */
+  addServerWhitelistPlayer(instancePath: string, name: string): Promise<ServerWhitelistPlayer>
+  /**
+   * Remove a player from `whitelist.json` by name. A missing entry is a no-op.
+   */
+  removeServerWhitelistPlayer(instancePath: string, name: string): Promise<void>
+  /**
+   * True when the port configured in `server.properties` (default 25565) can
+   * be bound on this machine right now. Used to warn about conflicts before
+   * spawning a dedicated server.
+   */
+  isServerPortAvailable(instancePath: string): Promise<boolean>
+  getServerConsole(pid: number): Promise<string>
   /**
    * Kill the Minecraft process
    * @param pid The process id
@@ -185,7 +237,7 @@ export interface LaunchService extends GenericEventEmitter<LaunchServiceEventMap
   /**
    * Write a line of input to a running server process stdin.
    * @param pid The process id
-   * @param command Command text (newline appended automatically if missing)
+   * @param command A non-empty single-line command (newline appended automatically)
    */
   sendServerCommand(pid: number, command: string): Promise<boolean>
   /**

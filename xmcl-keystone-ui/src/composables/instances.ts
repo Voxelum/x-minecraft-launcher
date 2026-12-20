@@ -126,11 +126,16 @@ export function useInstances() {
         return dir.name
       }
     }
+    // Default layout (.../instances/<Name>, .../server_instances/<Name>): the
+    // parent component is the generic root folder ("instances",
+    // "server_instances", ...) and carries no distinguishing information —
+    // an "(instances)" suffix helped nobody. Use the instance's own folder
+    // name when it differs from the display name (colliding folders get a
+    // numeric suffix), otherwise no suffix at all.
     const parts = instance.path.replace(/\\/g, '/').replace(/\/+$/, '').split('/').filter(Boolean)
-    if (parts.length >= 3 && parts[parts.length - 2].toLowerCase() === 'instances') {
-      return parts[parts.length - 3]
-    }
-    return parts.length >= 2 ? parts[parts.length - 2] : instance.path
+    const own = parts[parts.length - 1]
+    if (own && own.toLowerCase() !== key) return own
+    return undefined
   }
 
   const _path = useLocalStorage('selectedInstancePath', '' as string)
@@ -160,10 +165,10 @@ export function useInstances() {
       resolution: options.resolution ? JSON.parse(JSON.stringify(options.resolution)) : options.resolution,
     })
   }
-  async function remove(instancePath: string, deleteData = true) {
+  async function remove(instancePath: string, deleteData = true, savesAction?: 'moveToShared' | 'delete') {
     const index = instances.value.findIndex(i => i.path === instancePath)
     const lastSelected = path.value
-    await deleteInstance(instancePath, deleteData)
+    await deleteInstance(instancePath, deleteData, savesAction)
     if (instancePath === lastSelected) {
       path.value = instances.value[Math.max(index - 1, 0)]?.path ?? ''
     }
@@ -209,9 +214,19 @@ export function useInstances() {
       _path.value = newPath
     }
     if (!newPath) return
-    editInstance({
+    // Selecting instances rapidly should not enqueue a disk-backed edit for
+    // every intermediate selection. The access timestamp is informational;
+    // refreshing it once per minute preserves its meaning while avoiding
+    // repeated IPC + instance.json writes during quick navigation.
+    const selected = state.value?.all[newPath]
+    const now = Date.now()
+    if (selected && now - (selected.lastAccessDate || 0) < 60_000) return
+    void editInstance({
       instancePath: newPath,
-      lastAccessDate: Date.now(),
+      lastAccessDate: now,
+    }).catch(() => {
+      // Selection must remain responsive if this non-critical timestamp
+      // update fails; the next selection after the throttle window retries.
     })
   })
 

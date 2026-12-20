@@ -35,7 +35,7 @@ import { useScroll } from '@vueuse/core'
 import { useInstanceServerStatus } from '../composables/serverStatus'
 import HomeHeader from './HomeHeader.vue'
 import HomeModrinthHeader from './HomeModrinthHeader.vue'
-import { useModrinthInstanceLayout } from '@/composables/uiLayout'
+import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import HomeInstanceInstallDialog from './HomeInstanceInstallDialog.vue'
 import HomeLaunchMultiInstanceDialog from './HomeLaunchMultiInstanceDialog.vue'
 import HomeUnresolvedFilesDialog from './HomeUnresolvedFilesDialog.vue'
@@ -45,7 +45,7 @@ import HomeDropModpackDialog from './HomeDropModpackDialog.vue'
 import { useGamepadInnerNav } from '@/composables/gamepad'
 
 const router = useRouter()
-const modrinthLayout = useModrinthInstanceLayout()
+const modrinthLayout = useActiveModrinthInstanceLayout()
 
 // Gamepad triggers (L2/R2) cycle through the instance pages.
 const HOME_GROUP = ['/', '/mods', '/resourcepacks', '/shaderpacks', '/save']
@@ -74,7 +74,38 @@ onUnmounted(() => {
   removeAfterEach()
 })
 
-const { isServer, instance } = injection(kInstance)
+const { isServer, instance, path } = injection(kInstance)
+
+// Routes that only exist for client instances; a server instance parked on
+// any of them is a transient mismatch until the sync below corrects it.
+const CLIENT_ONLY_ROUTES = ['/', '/resourcepacks', '/shaderpacks', '/save']
+
+// Keep the dedicated-server page in sync with the selected instance. Watch
+// the stable path/type fields explicitly: the instance list can refresh or
+// replace its objects while the selected path itself remains unchanged.
+// While the store lookup has not resolved yet (EMPTY fallback), neither
+// branch may act: redirecting on the unresolved type used to send server
+// instances to the client main page (`/`) mid-refresh. The current route is
+// part of the sources so the sync self-heals whenever a redirect is missed
+// (e.g. the post-delete auto-selection landing on a client overview route).
+watch(
+  [() => path.value, () => instance.value.path, () => instance.value.instanceType, () => router.currentRoute.value.path],
+  ([selectedPath, resolvedPath, instanceType, route]) => {
+    if (!selectedPath || selectedPath !== resolvedPath) return
+    // Only redirect on instance changes (and initial selection), not when the
+    // user deliberately opens Mods or another page for a server instance.
+    if (
+      instanceType === 'serverInstance' &&
+      route !== '/server-instance' &&
+      CLIENT_ONLY_ROUTES.includes(route)
+    ) {
+      void router.replace('/server-instance')
+    } else if (route === '/server-instance' && instanceType !== 'serverInstance') {
+      void router.replace('/')
+    }
+  },
+  { immediate: true, flush: 'post' },
+)
 
 const { refreshIfStale } = useInstanceServerStatus(instance)
 const containerRef = ref(null as null | HTMLDivElement)

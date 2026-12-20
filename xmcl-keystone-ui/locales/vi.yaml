@@ -316,6 +316,7 @@ baseSetting:
     saved: Đã lưu
     status: Trạng thái
     stopped: Đã dừng
+    starting: Đang khởi động
     vanilla: Vanilla
 browseApp:
   createShortcut: Tạo lối tắt (Shortcut)
@@ -592,6 +593,7 @@ help: Trợ giúp
 home: Trang chủ
 import: Nhập
 importServerModpack:
+  name: Nhập modpack máy chủ
 importModpack:
   fromFileSubtitle: Chọn tệp .zip hoặc .mrpack
   fromUrl: Từ liên kết / URL...
@@ -793,6 +795,9 @@ instanceUpdate:
   title: Cập nhật phiên bản
   update: Bắt đầu cập nhật
 instances:
+  tabClient: Máy khách
+  tabServer: Máy chủ
+  createServer: Tạo máy chủ
   add: Tạo phiên bản
   addCurseForgeDescription: Nhập từ thư mục dữ liệu CurseForge. Bạn cần chọn thư mục dữ liệu gốc của CurseForge
   addDescription: Tạo một phiên bản mới từ đầu
@@ -862,6 +867,8 @@ launch:
   launchAnyway: Vẫn khởi chạy
   launchAs: Khởi chạy dưới dạng
   launchTo: Khởi chạy vào
+  stop: Dừng
+  stopServer: Dừng máy chủ nội bộ (localhost)
 launchBlocked:
   launchBadVersion:
     description: Tệp JSON phiên bản {version} bị lỗi. Có lẽ nên cài đặt lại phiên bản này?
@@ -1962,6 +1969,11 @@ search:
   noResults: Không tìm thấy kết quả
   pageSize: Số kết quả mỗi trang
 server:
+  closeWhileRunningTitle: Máy chủ vẫn đang chạy
+  closeWhileRunningBody: Một máy chủ chuyên dụng vẫn đang chạy. Nếu bạn thoát bây giờ, máy chủ sẽ tiếp tục chạy trong nền và trình khởi chạy sẽ không thể quản lý nó sau khi mở lại. Bạn sẽ phải dừng nó theo cách thủ công, ví dụ bằng trình quản lý tác vụ của hệ thống.
+  closeWhileRunningQuit: Vẫn thoát
+  closeWhileStartingTitle: Máy chủ đang khởi động
+  closeWhileStartingBody: Một máy chủ chuyên dụng đang khởi động. Nếu bạn thoát bây giờ, việc khởi động sẽ bị gián đoạn và máy chủ có thể không khởi động xong.
   launch: Khởi chạy máy chủ
   stop: Dừng máy chủ
   acceptingMinecraftVersion: Chấp nhận phiên bản Minecraft
@@ -2010,6 +2022,23 @@ server:
   clearLog: Xóa nhật ký
   log: Nhật ký máy chủ
   logWaiting: Đầu ra máy chủ sẽ xuất hiện ở đây sau khi khởi chạy.
+  installPack: 'Cài đặt máy chủ'
+  command: 'Lệnh máy chủ'
+  sendCommand: 'Gửi'
+  processExited: 'Tiến trình máy chủ đã thoát ({status}).'
+  packVersionsHint: 'Máy chủ đã được cài đặt và sẵn sàng khởi động.'
+  packBundledHint: 'Tệp máy chủ chưa được cài đặt. Dùng Cài đặt để tải xuống, hoặc khởi động máy chủ để tự cài đặt trong lần khởi động đầu tiên.'
+  packLoaderHint: 'Gói này cần trình tải mod. Hãy chọn phiên bản Minecraft và trình tải cần thiết; trình tải sẽ được cài khi máy chủ khởi động.'
+  packLoaderIncomplete: 'Việc cài đặt máy chủ bị gián đoạn hoặc thất bại. Dùng Cài đặt để thử lại với cùng phiên bản.'
+  copyAddress: 'Sao chép địa chỉ'
+  difficulty: 'Độ khó'
+  failedToStart: 'Máy chủ đã thoát một cách bất ngờ. Hãy kiểm tra nhật ký ở trên và thư mục crash-reports để biết chi tiết.'
+  forceStop: 'Buộc dừng'
+  tabTitle: 'Máy chủ riêng'
+  portInUse: 'Cổng {port} đã được sử dụng. Máy chủ có thể không khởi động được.'
+  propertiesSaved: 'Đã lưu.'
+  propertiesTitle: 'Thuộc tính máy chủ'
+  whitelist: 'Danh sách trắng'
   remoteActionSuccess: Done.
   remoteAdmin: Quản trị máy chủ từ xa
   remoteAuthMethod: Xác thực
@@ -2702,6 +2731,7 @@ shared:
   enable: Bật
   filter: Bộ lọc
   install: Cài đặt
+  installing: 'Đang cài đặt'
   installed: Đã cài đặt
   keepSelected: Giữ phần đã chọn
   manage: Quản lý

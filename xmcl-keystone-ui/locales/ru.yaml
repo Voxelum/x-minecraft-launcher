@@ -151,6 +151,7 @@ baseSetting:
     saved: 'Сохранено'
     status: 'Состояние'
     stopped: 'Остановлен'
+    starting: Запускается
     vanilla: 'Ванильный'
 browseApp:
   createShortcut: Создать ярлык
@@ -407,6 +408,7 @@ help: Справка
 home: Главная
 import: Импортировать
 importServerModpack:
+  name: Импортировать серверную сборку модов
 importModpack:
   fromFileSubtitle: Выберите файл .zip или .mrpack
   fromUrl: По ссылке / URL...
@@ -606,6 +608,9 @@ instanceUpdate:
   title: Обновление экземпляра
   update: Начать обновление
 instances:
+  tabClient: Клиент
+  tabServer: Сервер
+  createServer: Создать сервер
   add: Создать экземпляр
   addCurseForgeDescription: |-
     Импортируйте из папки данных CurseForge.
@@ -693,6 +698,8 @@ launch:
   launch: Запустить
   launchAnyway: Запустить в любом случае
   launchAs: Запустить от имени
+  stop: Остановить
+  stopServer: Остановить локальный сервер
 launchBlocked:
   launchBadVersion:
     description: >-
@@ -1458,11 +1465,33 @@ search:
   noResults: Ничего не найдено
   pageSize: Результатов на странице
 server:
+  closeWhileRunningTitle: Сервер всё ещё работает
+  closeWhileRunningBody: Выделенный сервер всё ещё работает. Если вы выйдете сейчас, он продолжит работать в фоновом режиме, и лаунчер не сможет управлять им после повторного открытия. Его придётся останавливать вручную, например через диспетчер задач системы.
+  closeWhileRunningQuit: Всё равно выйти
+  closeWhileStartingTitle: Сервер запускается
+  closeWhileStartingBody: Выделенный сервер запускается. Если вы выйдете сейчас, запуск будет прерван и сервер может не запуститься.
+  installPack: 'Установить сервер'
+  command: 'Команда сервера'
+  sendCommand: 'Отправить'
+  processExited: 'Процесс сервера завершился ({status}).'
+  packVersionsHint: 'Сервер установлен и готов к запуску.'
+  packBundledHint: 'Файлы сервера ещё не установлены. Используйте «Установить», чтобы скачать их, или запустите сервер — они установятся при первом запуске.'
+  packLoaderHint: 'Этой сборке нужен загрузчик модов. Выберите нужные версии Minecraft и загрузчика; загрузчик будет установлен при запуске сервера.'
+  packLoaderIncomplete: 'Установка сервера была прервана или не удалась. Используйте «Установить», чтобы повторить попытку с той же версией.'
   launch: 'Запустить сервер'
   stop: 'Остановить сервер'
   log: 'Журнал сервера'
   clearLog: 'Очистить журнал'
   logWaiting: 'Вывод сервера появится здесь после запуска.'
+  copyAddress: 'Копировать адрес'
+  difficulty: 'Сложность'
+  failedToStart: 'Сервер нештатно завершился. Подробности ищите в логе выше и в папке crash-reports.'
+  forceStop: 'Принудительная остановка'
+  tabTitle: 'Выделенный сервер'
+  portInUse: 'Порт {port} уже занят. Сервер может не запуститься.'
+  propertiesSaved: 'Сохранено.'
+  propertiesTitle: 'Свойства сервера'
+  whitelist: 'Белый список'
   acceptingMinecraftVersion: Принятие версии Minecraft
   creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер
   expectedVersions: Поддерживаемые версии
@@ -2065,6 +2094,7 @@ shared:
   enable: Включить
   filter: Фильтр
   install: Установить
+  installing: 'Установка'
   installed: Установлен
   keepSelected: Сохранить выбранное
   manage: Управление

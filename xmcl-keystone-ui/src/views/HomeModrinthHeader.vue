@@ -29,7 +29,7 @@
           id="modrinth-header-primary-action-slot"
           class="flex items-center justify-end"
         />
-        <template v-if="!hasContextualPrimaryAction">
+        <template v-if="showClientLaunchButton">
           <HomeLaunchButtonStatus :active="active" />
           <HomeLaunchButton
             compact
@@ -115,21 +115,31 @@ const { versionHeader } = injection(kInstanceVersion)
 const isBedrock = computed(() => isBedrockInstance(instance.value))
 const { t } = useI18n()
 const route = useRoute()
+const isServerInstance = computed(() => instance.value.instanceType === 'serverInstance')
 
 const active = ref(false)
 
 const versionItems = useExtensionItemsVersion(instance, versionHeader)
 const playDataItems = useExtensionItemsGamePlay(instance)
-const items = computed(() => [...versionItems.value, ...playDataItems.value])
+// Dedicated servers have no client play statistics; keep their meta to version info.
+const items = computed(() => isServerInstance.value
+  ? [...versionItems.value]
+  : [...versionItems.value, ...playDataItems.value])
 
-const tabs = computed(() => [
-  { id: 'overview', to: '/', icon: 'dashboard', label: t('setting.modrinthLayoutOverview') },
-  { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.title', 2) },
-  { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
-  { id: 'resourcepacks', to: '/resourcepacks', icon: 'texture', label: t('resourcepack.name', 2) },
-  { id: 'shaderpacks', to: '/shaderpacks', icon: 'gradient', label: t('shaderPack.name', 2) },
-  { id: 'saves', to: '/save', icon: 'public', label: t('save.name', 2) },
-])
+const tabs = computed(() => isServerInstance.value
+  ? [
+      { id: 'server', to: '/server-instance', icon: 'dns', label: t('server.tabTitle') },
+      { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.title', 2) },
+      { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
+    ]
+  : [
+      { id: 'overview', to: '/', icon: 'dashboard', label: t('setting.modrinthLayoutOverview') },
+      { id: 'settings', to: '/base-setting', icon: 'settings', label: t('baseSetting.title', 2) },
+      { id: 'mods', to: '/mods', icon: 'extension', label: t('mod.name', 2) },
+      { id: 'resourcepacks', to: '/resourcepacks', icon: 'texture', label: t('resourcepack.name', 2) },
+      { id: 'shaderpacks', to: '/shaderpacks', icon: 'gradient', label: t('shaderPack.name', 2) },
+      { id: 'saves', to: '/save', icon: 'public', label: t('save.name', 2) },
+    ])
 
 function isActive(to: string) {
   return to === '/' ? route.path === '/' : route.path.startsWith(to)
@@ -140,10 +150,15 @@ const showRouteSlots = computed(() => route.path !== '/' && !route.path.startsWi
 const isBaseSettingRoute = computed(() => route.path.startsWith('/base-setting'))
 const showRouteExtensions = computed(() => showRouteSlots.value || isBaseSettingRoute.value)
 const hasContextualPrimaryAction = computed(() => {
+  // The dedicated server console teleports its own start/stop control here.
+  if (isServerInstance.value) return route.path === '/server-instance'
   if (!isBaseSettingRoute.value) return false
   const target = route.query.target
   return target === 'modpack' || (target === 'server' && !isBedrock.value) || target === 'modrinth-project'
 })
+
+// The client launch flow does not apply to dedicated server instances.
+const showClientLaunchButton = computed(() => !isServerInstance.value && !hasContextualPrimaryAction.value)
 </script>
 
 <style scoped>

@@ -316,6 +316,7 @@ baseSetting:
     saved: சேமிக்கப்பட்டது
     status: நிலை
     stopped: நிறுத்தப்பட்டது
+    starting: தொடங்குகிறது
     vanilla: வெண்ணிலா (Vanilla)
 browseApp:
   createShortcut: குறுக்குவழியை உருவாக்கு
@@ -592,6 +593,7 @@ help: உதவி
 home: முகப்பு
 import: இறக்குமதி
 importServerModpack:
+  name: சேவையக மாட்பேக்கை இறக்குமதி செய்
 importModpack:
   fromFileSubtitle: .zip அல்லது .mrpack கோப்பைத் தேர்ந்தெடுக்கவும்
   fromUrl: இணைப்பு / URL மூலம்...
@@ -793,6 +795,9 @@ instanceUpdate:
   title: நிகழ்வை புதுப்பி
   update: புதுப்பிப்பைத் தொடங்கு
 instances:
+  tabClient: கிளையண்ட்
+  tabServer: சேவையகம்
+  createServer: சேவையகத்தை உருவாக்கு
   add: நிகழ்வை உருவாக்கு
   addCurseForgeDescription: curseforge தரவு கோப்புறையிலிருந்து இறக்குமதி செய்யவும். நீங்கள் curseforge இன் முதன்மை தரவு கோப்புறையைத் தேர்ந்தெடுக்க வேண்டும்
   addDescription: புதிதாக ஒரு புதிய நிகழ்வை உருவாக்கவும்
@@ -862,6 +867,8 @@ launch:
   launchAnyway: இருப்பினும் துவக்கு
   launchAs: இவ்வாறு துவக்கு
   launchTo: இதற்கு துவக்கு
+  stop: நிறுத்து
+  stopServer: உள்ளூர்ஹோஸ்ட் (Localhost) சர்வரை நிறுத்து
 launchBlocked:
   launchBadVersion:
     description: பதிப்பு {version} இன் json சிதைந்துள்ளது. இந்த பதிப்பை மீண்டும் நிறுவலாமா?
@@ -1962,6 +1969,11 @@ search:
   noResults: முடிவுகள் எதுவும் கிடைக்கவில்லை
   pageSize: ஒரு பக்கத்திற்கான முடிவுகள்
 server:
+  closeWhileRunningTitle: சேவையகம் இன்னும் இயங்குகிறது
+  closeWhileRunningBody: ஒரு டெடிகேட்டட் சேவையகம் இன்னும் இயங்குகிறது. நீங்கள் இப்போது வெளியேறினால், அது பின்னணியில் இயங்கிக்கொண்டே இருக்கும், மேலும் Launcher மீண்டும் திறந்த பிறகு அதை நிர்வகிக்க முடியாது. நீங்கள் கைமுறையாக நிறுத்த வேண்டும், உதாரணமாக உங்கள் சிஸ்டம் டாஸ்க் மேனேஜர் மூலம்.
+  closeWhileRunningQuit: எப்படியும் வெளியேறு
+  closeWhileStartingTitle: சேவையகம் தொடங்குகிறது
+  closeWhileStartingBody: ஒரு டெடிகேட்டட் சேவையகம் தொடங்குகிறது. நீங்கள் இப்போது வெளியேறினால், தொடக்கம் தடைபட்டு சேவையகம் தொடங்க முடியாமல் போகலாம்.
   launch: சேவையகத்தைத் தொடங்கு
   stop: சேவையகத்தை நிறுத்து
   acceptingMinecraftVersion: Minecraft பதிப்பை ஏற்றுக்கொள்கிறது
@@ -2010,6 +2022,23 @@ server:
   clearLog: பதிவை அழி
   log: சேவையக பதிவு
   logWaiting: வெளியீட்டிற்காக காத்திருக்கிறது...
+  installPack: 'சேவையகத்தை நிறுவு'
+  command: 'சேவையக கட்டளை'
+  sendCommand: 'அனுப்பு'
+  processExited: 'சேவையக செயல்முறை முடிந்தது ({status}).'
+  packVersionsHint: 'சேவையகம் நிறுவப்பட்டு தொடங்க தயாராக உள்ளது.'
+  packBundledHint: 'சர்வர் கோப்புகள் இன்னும் நிறுவப்படவில்லை. அவற்றைப் பதிவிறக்க நிறுவைப் பயன்படுத்தவும், அல்லது சர்வரைத் தொடங்கினால் முதல் துவக்கத்திலேயே நிறுவப்படும்.'
+  packLoaderHint: 'இந்த பேக்கிற்கு ஒரு மாட் லோடர் தேவை. தேவையான Minecraft மற்றும் லோடர் பதிப்புகளைத் தேர்ந்தெடுக்கவும்; லோடர் சேவையகம் தொடங்கப்படும்போது நிறுவப்படும்.'
+  packLoaderIncomplete: 'சேவையக நிறுவல் தடைபட்டது அல்லது தோல்வியடைந்தது. அதே பதிப்புடன் மீண்டும் முயற்சிக்க நிறுவைப் பயன்படுத்தவும்.'
+  copyAddress: 'முகவரியை நகலெடு'
+  difficulty: 'கடினநிலை'
+  failedToStart: 'சர்வர் எதிர்பாராதவிதமாக நின்றுவிட்டது. விவரங்களுக்கு மேலிலான லக்கையும் crash-reports அடைவையும் பாருங்கள்.'
+  forceStop: 'வலுவுடன் நிறுத்து'
+  tabTitle: 'டெடிகேட்டட் சர்வர்'
+  portInUse: '{port} போர்ட் ஏற்கனவே பயன்பாட்டில் உள்ளது. சர்வர் தொடங்க முடியாமல் போகலாம்.'
+  propertiesSaved: 'சேமிக்கப்பட்டது.'
+  propertiesTitle: 'சர்வர் பண்புகள்'
+  whitelist: 'வெள்ளைப் பட்டியல்'
   remoteActionSuccess: Done.
   remoteAdmin: தொலை சேவையக நிர்வாகம்
   remoteAuthMethod: அங்கீகாரம்
@@ -2702,6 +2731,7 @@ shared:
   enable: இயக்கு
   filter: வடிப்பான்
   install: நிறுவு
+  installing: 'நிறுவப்படுகிறது'
   installed: நிறுவப்பட்டது
   keepSelected: தேர்ந்தெடுத்ததை வைத்திரு
   manage: நிர்வகி

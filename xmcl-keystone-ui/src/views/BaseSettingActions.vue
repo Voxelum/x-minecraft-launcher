@@ -8,7 +8,7 @@
     class="grid xl:gap-4 gap-1 home-actions"
     :style="{
       'grid-template-columns': `repeat(${
-        instance && !instance.upstream ? 3 : 2
+        instance && !instance.upstream && !isStandaloneServer ? 3 : 2
       }, minmax(0, 1fr))`,
     }"
   >
@@ -33,7 +33,7 @@
       <v-icon> folder </v-icon>
     </v-btn>
     <v-btn
-      v-if="instance && !isBedrock"
+      v-if="instance && !isBedrock && !isStandaloneServer"
       v-shared-tooltip.left="() => t('instance.installModpack')"
       variant="text"
       icon
@@ -67,6 +67,7 @@ import { isBedrockInstance } from "@xmcl/instance";
 const { path, instance } = injection(kInstance);
 const { isValidating } = injection(kInstances);
 const isBedrock = computed(() => isBedrockInstance(instance.value));
+const isStandaloneServer = computed(() => instance.value.instanceType === "serverInstance");
 const { openDirectory } = useService(BaseServiceKey);
 const { getStoragePaths } = useService(BedrockServiceKey);
 const { show: showLogDialog } = useDialog("log");

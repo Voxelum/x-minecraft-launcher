@@ -218,6 +218,7 @@ baseSetting:
     saved: Сақталды
     status: Күйі
     stopped: Тоқтатылды
+    starting: Іске қосылуда
     vanilla: Ванилла
 browseApp:
   createShortcut: Тікенше жасау
@@ -488,6 +489,7 @@ help: Көмек
 home: Басты бет
 import: Импорттау
 importServerModpack:
+  name: Сервер модпакын импорттау
 importModpack:
   fromFileSubtitle: .zip немесе .mrpack файлын таңдаңыз
   fromUrl: Сілтеме / URL арқылы...
@@ -685,6 +687,9 @@ instanceUpdate:
   update: Жаңартуды бастау
   noFiles: Файл өзгерістері жоқ
 instances:
+  tabClient: Клиент
+  tabServer: Сервер
+  createServer: Сервер жасау
   add: Экземпляр жасау
   addCurseForgeDescription: CurseForge деректер қалтасынан импорттау. Сіз curseforge-тің түбірлік деректер қалтасын таңдауыңыз керек
   addDescription: Нөлден жаңа жеке жағдай жасау
@@ -760,6 +765,8 @@ launch:
   launchAnyway: Сонда да іске қосу
   launchAs: Басқа аккаунтпен іске қосу
   launchTo: 'Іске қосу орны:'
+  stop: Тоқтату
+  stopServer: Жергілікті серверді өшіру
 launchBlocked:
   launchBadVersion:
     description: '{version} нұсқасы json-ы бұзылған. Бұл нұсқаны қайта орнату керек пе?'
@@ -1759,6 +1766,11 @@ search:
   noResults: Нәтиже табылмады
   pageSize: Беттегі нәтижелер саны
 server:
+  closeWhileRunningTitle: Сервер әлі жұмыс істеп тұр
+  closeWhileRunningBody: Арнайы сервер әлі жұмыс істеп тұр. Қазір шықсаңыз, ол фондында жұмыс істеп қалады, ал Launcher қайта ашқанда оны басқара алмайды. Оны қолмен тоқтату керек, мысалы жүйе диспетчері арқылы.
+  closeWhileRunningQuit: Бәрібір шығу
+  closeWhileStartingTitle: Сервер іске қосылуда
+  closeWhileStartingBody: Арнайы сервер іске қосылуда. Қазір шықсаңыз, іске қосу үзіліп, сервер толық іске қосылмауы мүмкін.
   launch: Серверді іске қосу
   stop: Серверді тоқтату
   acceptingMinecraftVersion: Қабылдайтын Minecraft нұсқасы
@@ -1807,6 +1819,23 @@ server:
   clearLog: Журналды тазалау
   log: Сервер журналы
   logWaiting: Сервер деректері күтілуде...
+  installPack: 'Серверді орнату'
+  command: 'Сервер пәрмені'
+  sendCommand: 'Жіберу'
+  processExited: 'Сервер процесі аяқталды ({status}).'
+  packVersionsHint: 'Сервер орнатылды және іске қосуға дайын.'
+  packBundledHint: 'Сервер файлдары әлі орнатылмаған. Оларды жүктеу үшін Орнату түймесін басыңыз, немесе серверді қоссаңыз, алғашқы қосылыста орнатылады.'
+  packLoaderHint: 'Бұл пакетке мод жүктеуіші қажет. Қажетті Minecraft және жүктеуіш нұсқаларын таңдаңыз; жүктеуіш сервер іске қосылғанда орнатылады.'
+  packLoaderIncomplete: 'Сервер орнату үзілді немесе сәтсіз аяқталды. Сол нұсқамен қайталау үшін Орнату түймесін басыңыз.'
+  copyAddress: 'Мекенжайды көшіру'
+  difficulty: 'Күрделілік'
+  failedToStart: 'Сервер күтпеген жерде тоқтатылды. Толық мәлімет үшін жоғарыдағы логты және crash-reports қалтасын тексеріңіз.'
+  forceStop: 'Мәжбүрлі тоқтату'
+  tabTitle: 'Арнайы сервер'
+  portInUse: '{port} порты қазірден пайдаланылып жатқан. Сервер іске қосылмауы мүмкін.'
+  propertiesSaved: 'Сақталды.'
+  propertiesTitle: 'Сервер қасиеттері'
+  whitelist: 'Ақ тізім'
   remoteActionSuccess: Done.
   remoteAdmin: Қашықтағы сервер әкімшісі
   remoteAuthMethod: Аутентификация
@@ -2594,6 +2623,7 @@ shared:
   enable: Қосу
   filter: Сүзгі
   install: Орнату
+  installing: 'Орнатылуда'
   installed: Орнатылған
   keepSelected: Таңдалғанды сақтау
   manage: Басқару

@@ -8,7 +8,7 @@ export const InstanceGroupData = z.object({
   icon: z.string().optional(),
   /** Automatic ownership; never inferred from an existing folder's display name. */
   autoGroup: z.object({
-    strategy: z.enum(['modloader', 'version', 'source']),
+    strategy: z.enum(['modloader', 'version', 'source', 'server']),
     bucket: z.string(),
   }).optional(),
 }).passthrough()

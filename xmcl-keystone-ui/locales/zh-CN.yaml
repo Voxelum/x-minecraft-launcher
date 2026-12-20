@@ -322,6 +322,7 @@ baseSetting:
     saved: 已保存
     status: 状态
     stopped: 未运行
+    starting: 启动中
     vanilla: 原版
   title: 实例设置
 browseApp:
@@ -602,6 +603,7 @@ help: 帮助
 home: 主页
 import: 导入
 importServerModpack:
+  name: 导入服务器整合包
 importModpack:
   fromFileSubtitle: 选择 .zip 或 .mrpack 文件
   fromUrl: 通过链接 / URL...
@@ -814,6 +816,9 @@ instanceUpdate:
   title: 更新实例
   update: 开始更新实例
 instances:
+  tabClient: 客户端
+  tabServer: 服务器
+  createServer: 创建服务器
   add: 创建实例
   addCurseForgeDescription: |-
     从curseforge 数据文件夹导入。
@@ -901,6 +906,8 @@ launch:
   launchAnyway: 直接启动
   launchAs: 以其他账号启动
   launchTo: 启动至…
+  stop: 停止
+  stopServer: 停止服务端
 launchBlocked:
   launchBadVersion:
     description: 版本 {version} 的 JSON 内有无法解析的库，也许您需要重新安装此版本？
@@ -2028,6 +2035,11 @@ localCollection:
   noMatchingMods: 没有找到匹配的模组
   addSelectedMods: 添加 {count} 个模组
 server:
+  closeWhileRunningTitle: 服务器仍在运行
+  closeWhileRunningBody: 仍有专用服务器在运行。如果现在退出，它会在后台继续运行，且重新打开启动器后将无法再对其进行管理。您需要手动停止它，例如使用系统的任务管理器。
+  closeWhileRunningQuit: 仍然退出
+  closeWhileStartingTitle: 服务器正在启动
+  closeWhileStartingBody: 专用服务器正在启动。如果现在退出，启动过程将被中断，服务器可能无法完成启动。
   launch: 启动服务端
   stop: 停止服务端
   acceptingMinecraftVersion: 接受 Minecraft 版本
@@ -2075,6 +2087,23 @@ server:
   clearLog: 清空日志
   log: 服务端日志
   logWaiting: 启动服务端后，输出将显示在这里。
+  installPack: '安装服务端'
+  command: '服务端命令'
+  sendCommand: '发送'
+  processExited: '服务端进程已退出（{status}）。'
+  packVersionsHint: '服务器已安装，可以启动。'
+  packBundledHint: '服务器文件尚未安装。使用“安装”按钮下载,或在启动服务器时于首次启动自动安装。'
+  packLoaderHint: '此整合包需要模组加载器。请选择所需的 Minecraft 和加载器版本；加载器将在服务器启动时安装。'
+  packLoaderIncomplete: '服务器安装被中断或失败。使用“安装”按钮以相同版本重试。'
+  copyAddress: '复制地址'
+  difficulty: '难度'
+  failedToStart: '服务器意外退出。请查看上方日志和 crash-reports 文件夹了解详情。'
+  forceStop: '强制停止'
+  tabTitle: '专用服务器'
+  portInUse: '端口 {port} 已被占用。服务器可能无法启动。'
+  propertiesSaved: '已保存。'
+  propertiesTitle: '服务器属性'
+  whitelist: '白名单'
   remoteActionSuccess: 操作完成。
   remoteAdmin: SSH 服务端
   remoteAuthMethod: 身份验证
@@ -2810,6 +2839,7 @@ shared:
   enable: 启用
   filter: 检索
   install: 安装
+  installing: '正在安装'
   installed: 已安装
   keepSelected: 只留下勾选的 Mod
   manage: 配置

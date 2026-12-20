@@ -319,7 +319,7 @@ export function useLaunchButton() {
         } else if (bedrockGameRunning.value) {
           launchButtonFacade.value = {
             icon: 'close',
-            text: t('launch.kill'),
+            text: t('launch.stop'),
             color: 'blue',
             right: true,
             menu: [],
@@ -392,7 +392,7 @@ export function useLaunchButton() {
         } else {
           launchButtonFacade.value = {
             icon: 'close',
-            text: t('launch.kill'),
+            text: t('launch.stop'),
             color: 'blue',
             right: true,
             menu: [],

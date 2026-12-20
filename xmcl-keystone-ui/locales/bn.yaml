@@ -316,6 +316,7 @@ baseSetting:
     saved: সংরক্ষিত
     status: স্থিতি
     stopped: বন্ধ
+    starting: শুরু হচ্ছে
     vanilla: ভ্যানিলা
 browseApp:
   createShortcut: শর্টকাট তৈরি করুন
@@ -592,6 +593,7 @@ help: সাহায্য
 home: হোম
 import: আমদানি
 importServerModpack:
+  name: সার্ভার মডপ্যাক ইমপোর্ট করুন
 importModpack:
   fromFileSubtitle: .zip বা .mrpack ফাইল বেছে নিন
   fromUrl: লিঙ্ক / URL থেকে...
@@ -793,6 +795,9 @@ instanceUpdate:
   title: ইন্সট্যান্স আপডেট করুন
   update: আপডেট শুরু করুন
 instances:
+  tabClient: ক্লায়েন্ট
+  tabServer: সার্ভার
+  createServer: সার্ভার তৈরি করুন
   add: ইনস্ট্যান্স তৈরি করুন
   addCurseForgeDescription: curseforge ডেটা ফোল্ডার থেকে ইম্পোর্ট করুন। আপনাকে curseforge-এর রুট ডেটা ফোল্ডারটি নির্বাচন করতে হবে
   addDescription: নতুন করে একটি নতুন ইন্সট্যান্স তৈরি করুন
@@ -862,6 +867,8 @@ launch:
   launchAnyway: তবুও চালু করুন
   launchAs: হিসাবে চালু করুন
   launchTo: এতে চালু করুন
+  stop: বন্ধ করুন
+  stopServer: লোকালহোস্ট সার্ভার বন্ধ করুন
 launchBlocked:
   launchBadVersion:
     description: সংস্করণ {version} এর json-টি ত্রুটিযুক্ত। সংস্করণটি সম্ভবত পুনরায় ইনস্টল করা প্রয়োজন?
@@ -1962,6 +1969,11 @@ search:
   noResults: কোনো ফলাফল পাওয়া যায়নি
   pageSize: প্রতি পৃষ্ঠায় ফলাফলের সংখ্যা
 server:
+  closeWhileRunningTitle: সার্ভার এখনও চলছে
+  closeWhileRunningBody: একটি ডেডিকেটেড সার্ভার এখনও চলছে। আপনি এখন প্রস্থান করলে এটি ব্যাকগ্রাউন্ডে চলতে থাকবে এবং লঞ্চার পরে আবার খোলার পর এটি আর পরিচালনা করতে পারবে না। আপনাকে এটি ম্যানুয়ালি থামাতে হবে, যেমন সিস্টেমের টাস্ক ম্যানেজার দিয়ে।
+  closeWhileRunningQuit: তবুও প্রস্থান করুন
+  closeWhileStartingTitle: সার্ভার শুরু হচ্ছে
+  closeWhileStartingBody: একটি ডেডিকেটেড সার্ভার শুরু হচ্ছে। আপনি এখন প্রস্থান করলে শুরু প্রক্রিয়াটি বাধাপ্রাপ্ত হবে এবং সার্ভারটি সম্ভবত শুরু হতে পারবে না।
   launch: সার্ভার চালু করুন
   stop: সার্ভার বন্ধ করুন
   acceptingMinecraftVersion: মাইনক্রাফট সংস্করণ গ্রহণ করা হচ্ছে
@@ -2010,6 +2022,23 @@ server:
   clearLog: লগ সাফ করুন
   log: সার্ভার লগ
   logWaiting: সার্ভার আউটপুটের জন্য অপেক্ষা করা হচ্ছে...
+  installPack: 'সার্ভার ইনস্টল করুন'
+  command: 'সার্ভার কমান্ড'
+  sendCommand: 'পাঠান'
+  processExited: 'সার্ভার প্রক্রিয়া শেষ হয়েছে ({status})।'
+  packVersionsHint: 'সার্ভার ইনস্টল হয়েছে এবং শুরু হওয়ার জন্য প্রস্তুত।'
+  packBundledHint: 'সার্ভার ফাইল এখনো ইনস্টল হয়নি। নামাতে ইনস্টল ব্যবহার করুন, অথবা সার্ভার চালু করলে প্রথম লঞ্চতেই ইনস্টল হবে।'
+  packLoaderHint: 'এই প্যাকের একটি মড লোডার প্রয়োজন। প্রয়োজনীয় Minecraft ও লোডার সংস্করণ বেছে নিন; লোডার সার্ভার শুরু হলে ইনস্টল হবে।'
+  packLoaderIncomplete: 'সার্ভার ইনস্টলেশন বাধাগ্রস্ত বা ব্যর্থ হয়েছে। একই সংস্করণে আবার চেষ্টা করতে ইনস্টল ব্যবহার করুন।'
+  copyAddress: 'ঠিকানা কপি করুন'
+  difficulty: 'কঠিনতা'
+  failedToStart: 'সার্ভার অপ্রত্যাশিতভাবে বন্ধ হয়েছে। বিস্তারিতের জন্য উপরের লগ এবং crash-reports ফোল্ডার দেখুন।'
+  forceStop: 'বালপূর্বক থামান'
+  tabTitle: 'ডেডিকেটেড সার্ভার'
+  portInUse: '{port} পোর্টটি ইতিমধ্যে ব্যবহৃত হচ্ছে। সার্ভার শুরু ব্যর্থ হতে পারে।'
+  propertiesSaved: 'সংরক্ষিত হয়েছে।'
+  propertiesTitle: 'সার্ভার বৈশিষ্ট্য'
+  whitelist: 'হোয়াইটলিস্ট'
   remoteActionSuccess: Done.
   remoteAdmin: রিমোট সার্ভার অ্যাডমিন
   remoteAuthMethod: প্রমাণীকরণ
@@ -2702,6 +2731,7 @@ shared:
   enable: সক্রিয় করুন
   filter: ফিল্টার
   install: ইনস্টল করুন
+  installing: 'ইনস্টল হচ্ছে'
   installed: ইনস্টল করা হয়েছে
   keepSelected: নির্বাচিত অংশ রাখুন
   manage: পরিচালনা করুন

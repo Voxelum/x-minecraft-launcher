@@ -218,6 +218,7 @@ baseSetting:
     saved: تم الحفظ
     status: الحالة
     stopped: متوقف
+    starting: جارٍ البدء
     vanilla: فانيلا (أصلي)
 browseApp:
   createShortcut: إنشاء اختصار
@@ -494,6 +495,7 @@ help: يساعد
 home: بيت
 import: استيراد
 importServerModpack:
+  name: استيراد حزمة تعديلات الخادم
 importModpack:
   fromFileSubtitle: اختر ملف .zip أو .mrpack
   fromUrl: من رابط / URL...
@@ -695,6 +697,9 @@ instanceUpdate:
   title: تحديث المثيل
   update: ابدأ التحديث
 instances:
+  tabClient: العميل
+  tabServer: الخادم
+  createServer: إنشاء خادم
   add: إنشاء مثيل
   addCurseForgeDescription: الاستيراد من مجلد بيانات CurseForge. تحتاج إلى تحديد مجلد البيانات الجذر الخاص بـ CurseForge
   addDescription: إنشاء مثيل جديد من البداية
@@ -770,6 +775,8 @@ launch:
   launchAnyway: إطلاق على أي حال
   launchAs: إطلاق باسم
   launchTo: تشغيل إلى
+  stop: قف
+  stopServer: قتل خادم المضيف المحلي
 launchBlocked:
   launchBadVersion:
     description: الإصدار {version} json معطل. ربما إعادة تثبيت هذا الإصدار؟
@@ -1778,6 +1785,11 @@ search:
   noResults: لا توجد نتائج
   pageSize: عدد النتائج في كل صفحة
 server:
+  closeWhileRunningTitle: الخادم لا يزال يعمل
+  closeWhileRunningBody: لا يزال خادم مخصص يعمل. إذا خرجت الآن، فسيستمر في العمل في الخلفية، ولن يتمكن المشغل من إدارته بعد إعادة فتحه. ستحتاج إلى إيقافه يدويًا، مثلًا عبر مدير المهام في نظامك.
+  closeWhileRunningQuit: اخرج على أي حال
+  closeWhileStartingTitle: الخادم قيد البدء
+  closeWhileStartingBody: لا يزال خادم مخصص قيد البدء. إذا خرجت الآن، فسيتم مقاطعة البدء وقد لا يكتمل تشغيل الخادم.
   launch: تشغيل الخادم
   stop: إيقاف الخادم
   acceptingMinecraftVersion: قبول نسخة ماينكرافت
@@ -1826,6 +1838,23 @@ server:
   clearLog: مسح السجل
   log: سجل الخادم
   logWaiting: في انتظار مخرجات الخادم...
+  installPack: 'تثبيت الخادم'
+  command: 'أمر الخادم'
+  sendCommand: 'إرسال'
+  processExited: 'انتهت عملية الخادم ({status}).'
+  packVersionsHint: 'تم تثبيت الخادم وهو جاهز للبدء.'
+  packBundledHint: 'لم تُثبَّت ملفات الخادم بعد. استخدم تثبيت لتنزيلها، أو شغّل الخادم لتُثبَّت عند أول تشغيل.'
+  packLoaderHint: 'تحتاج هذه الحزمة إلى محمّل مودات. اختر إصدارات Minecraft والمحمّل المطلوبة؛ سيُثبَّت المحمّل عند بدء الخادم.'
+  packLoaderIncomplete: 'تم إيقاف تثبيت الخادم أو فشل. استخدم تثبيت للمحاولة مرة أخرى بالإصدار نفسه.'
+  copyAddress: 'نسخ العنوان'
+  difficulty: 'الصعوبة'
+  failedToStart: 'خرج الخادم بشكل غير متوقع. تحقق من السجل أعلاه ومن مجلد crash-reports للحصول على التفاصيل.'
+  forceStop: 'إيقاف قسري'
+  tabTitle: 'الخادم المخصص'
+  portInUse: 'المنفذ {port} مستخدم بالفعل. قد يفشل الخادم في البدء.'
+  propertiesSaved: 'تم الحفظ.'
+  propertiesTitle: 'خصائص الخادم'
+  whitelist: 'القائمة البيضاء'
   remoteActionSuccess: Done.
   remoteAdmin: إدارة الخادم عن بعد
   remoteAuthMethod: المصادقة
@@ -2612,6 +2641,7 @@ shared:
   enable: يُمكَِن
   filter: فلتر
   install: ثَبَّتَ
+  installing: 'جارٍ التثبيت'
   installed: تم التثبيت
   keepSelected: إبقاء المحدد
   manage: يدير

@@ -504,8 +504,7 @@
       <v-list-subheader
         v-else-if="item === 'search'"
         key="search"
-        class="px-3"
-        :style="{ height: `${itemHeight + 2}px`, minHeight: `${itemHeight + 2}px` }"
+        class="px-3 pt-4 pb-1"
       >
         <v-divider class="mr-4" />
         {{ localizedTexts.mod.search }}
@@ -513,9 +512,8 @@
       </v-list-subheader>
       <v-list-subheader
         v-else-if="item === 'unsupported'"
-        class="px-3"
+        class="px-3 pt-4 pb-1"
         key="unsupported"
-        :style="{ height: `${itemHeight + 2}px`, minHeight: `${itemHeight + 2}px` }"
       >
         <v-divider class="mr-4" />
         {{ localizedTexts.mod.unsupported }}
@@ -733,7 +731,7 @@ const localizedTexts = computed(() =>
   }),
 )
 
-const { runtime, path } = injection(kInstance)
+const { runtime, path, instance } = injection(kInstance)
 
 const searchModel = injection(kSearchModel)
 const {
@@ -751,6 +749,19 @@ const {
   modrinthEnvironment,
 } = searchModel
 
+// Dedicated servers cannot run client-only mods: default the Modrinth market
+// environment filter to server-side mods when the selected instance is a
+// dedicated server (the user can still override it in the filter panel).
+// CurseForge exposes no client/server side info in its API, so its results
+// are unaffected by this default either way.
+watch(
+  () => instance.value.instanceType,
+  (instanceType) => {
+    modrinthEnvironment.value = instanceType === 'serverInstance' ? 'server' : ''
+  },
+  { immediate: true },
+)
+
 const {
   mods,
   conflicted,
@@ -765,7 +776,31 @@ const {
 
 const getProjectDependents = (
   installedFiles: ProjectEntry['installed'] | undefined,
-): ProjectDependent[] => getModDependents(installedFiles, mods.value, modLoader.value)
+): ProjectDependent[] => {
+  const dependents = getModDependents(installedFiles, mods.value, modLoader.value)
+  if (dependents.length === 0) return dependents
+  // Mirror the left panel's project resolution: adopt the enriched search
+  // entry's Modrinth id (which includes the mapping-service backfill) by
+  // installed file path, so dependent rows resolve icons exactly like list
+  // rows instead of only seeing raw file bindings.
+  const entryByPath = new Map<string, { modrinthProjectId?: string; curseforgeProjectId?: number }>()
+  for (const item of items.value) {
+    for (const file of item.installed) {
+      entryByPath.set(file.path, item)
+    }
+  }
+  for (const dependent of dependents) {
+    const entry = entryByPath.get(dependent.path)
+    if (!entry) continue
+    if (!dependent.modrinthProjectId) {
+      dependent.modrinthProjectId = entry.modrinthProjectId
+    }
+    if (dependent.curseforgeProjectId === undefined) {
+      dependent.curseforgeProjectId = entry.curseforgeProjectId
+    }
+  }
+  return dependents
+}
 const { state: settingsState } = injection(kSettingsState)
 const modrinthAPI = injection(kModrinthAuthenticatedAPI)
 
@@ -1584,6 +1619,13 @@ usePresence(computed(() => t('presence.mod')))
 <style scoped>
 .mod-management :deep(.market-left) {
   container: mod-list / inline-size;
+}
+
+/* Keep the scrolling list content off the card's rounded corners and inset
+   symmetrically (the virtual scroll only ships pl-1/pt-2 by default). */
+.mod-management :deep(#left-pane) {
+  padding-inline: 8px;
+  padding-bottom: 12px;
 }
 
 .mod-management :deep(.mod-item-card .v-list-item__content) {

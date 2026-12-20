@@ -9,12 +9,13 @@ import { kModrinthTags } from '@/composables/modrinth'
 import { useModrinthProject } from '@/composables/modrinthProject'
 import { useModrinthVersions } from '@/composables/modrinthVersions'
 import { useNotifier } from '@/composables/notifier'
+import { getErrorMessage } from '@/util/error'
 import { usePresence } from '@/composables/presence'
 import { kSWRVConfig } from '@/composables/swrvConfig'
 import { useTasks } from '@/composables/task'
 import { clientModrinthV2 } from '@/util/clients'
 import { injection } from '@/util/inject'
-import { TaskState, ProjectMapping, ProjectMappingServiceKey } from '@xmcl/runtime-api'
+import { TaskState, ProjectMapping, ProjectMappingServiceKey, ModpackServiceKey } from '@xmcl/runtime-api'
 import useSWRV from 'swrv'
 import { useI18nSearchFlights } from '@/composables/flights'
 import { useAutoI18nCommunityContent } from '@/composables/i18n'
@@ -137,7 +138,13 @@ const project = computed(() => {
   }
   return result
 })
-const { versions, error } = useModrinthVersions(computed(() => props.id))
+const { versions: modrinthVersions, error } = useModrinthVersions(computed(() => props.id))
+// Modrinth has no separate server archive; the modpack itself provides server files
+// unless the project declares itself client-only.
+const versions = computed(() => {
+  const serverPack = proj.value?.server_side !== 'unsupported'
+  return modrinthVersions.value.map(v => ({ ...v, serverPack }))
+})
 
 const _installing = ref(false)
 const { notify } = useNotifier()
@@ -160,7 +167,7 @@ const onInstall = (v: StoreProjectVersion) => {
 const { instances, selectedInstance } = injection(kInstances)
 const existed = computed(() =>
   instances.value.find(
-    (i) => i.upstream?.type === 'modrinth-modpack' && i.upstream?.projectId === props.id,
+    (i) => i.instanceType !== 'serverInstance' && i.upstream?.type === 'modrinth-modpack' && i.upstream?.projectId === props.id,
   ),
 )
 const { push } = useRouter()
@@ -180,6 +187,20 @@ const tasks = useTasks((t) => {
 })
 const isDownloading = computed(() => tasks.value.length > 0)
 const installModpack = useModpackInstaller()
+const { installModrinthServerPack } = useService(ModpackServiceKey)
+async function onInstallServer(version: StoreProjectVersion) {
+  if (!proj.value) return
+  _installing.value = true
+  try {
+    const path = await installModrinthServerPack(proj.value.id, version.id)
+    selectedInstance.value = path
+    await push('/server-instance')
+  } catch (e) {
+    notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(e) })
+  } finally {
+    _installing.value = false
+  }
+}
 
 const {
   isValidating: loadingMembers,
@@ -249,6 +270,7 @@ usePresence(computed(() => t('presence.modrinthProject', { name: project.value?.
     :team-error="teamError"
     :get-version-detail="getVersionDetail"
     @install="onInstall"
+    @install-server="onInstallServer"
     @open="onOpen"
   />
 </template>

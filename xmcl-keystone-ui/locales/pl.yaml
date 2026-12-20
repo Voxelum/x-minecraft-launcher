@@ -217,6 +217,7 @@ baseSetting:
     saved: Zapisano
     status: Status
     stopped: Zatrzymano
+    starting: Uruchamianie
     vanilla: Vanilla
     offline: Archiwum offline
 browseApp:
@@ -486,6 +487,7 @@ help: Pomoc
 home: Strona główna
 import: Importuj
 importServerModpack:
+  name: Importuj modpack serwera
 importModpack:
   fromFileSubtitle: Wybierz plik .zip lub .mrpack
   fromUrl: Z linku / adresu URL...
@@ -690,6 +692,9 @@ instanceUpdate:
   update: Rozpoczęcie aktualizacji
   noFiles: Brak zmian w plikach
 instances:
+  tabClient: Klient
+  tabServer: Serwer
+  createServer: Utwórz serwer
   add: Utwórz instancję
   addCurseForgeDescription: |-
     Importuj z folderu danych curveforge.
@@ -771,6 +776,8 @@ launch:
   launchAnyway: Uruchom mimo to
   launchAs: Uruchom jako
   launchTo: Uruchom do
+  stop: Zatrzymaj
+  stopServer: Zatrzymaj serwer localhost
 launchBlocked:
   launchBadVersion:
     description: Wersja {version} json jest uszkodzony. Może przeinstaluj tę wersję?
@@ -1888,6 +1895,11 @@ localCollection:
   noMatchingMods: Żadne mody nie pasują do Twojego wyszukiwania
   addSelectedMods: Dodaj {count} modów
 server:
+  closeWhileRunningTitle: Serwer nadal działa
+  closeWhileRunningBody: Dedykowany serwer nadal działa. Jeśli wyjdziesz teraz, będzie działał w tle, a Launcher nie będzie mógł nim zarządzać po ponownym otwarciu. Będziesz musiał zatrzymać go ręcznie, na przykład menedżerem zadań systemu.
+  closeWhileRunningQuit: Wyjdź mimo to
+  closeWhileStartingTitle: Serwer uruchamia się
+  closeWhileStartingBody: Dedykowany serwer uruchamia się. Jeśli wyjdziesz teraz, uruchamianie zostanie przerwane i serwer może się nie uruchomić.
   launch: Uruchom serwer
   stop: Zatrzymaj serwer
   acceptingMinecraftVersion: Akceptowanie wersji Minecraft
@@ -1936,6 +1948,23 @@ server:
   clearLog: Wyczyść dziennik
   log: Dziennik serwera
   logWaiting: Dane wyjściowe serwera pojawią się tutaj po uruchomieniu.
+  installPack: 'Zainstaluj serwer'
+  command: 'Polecenie serwera'
+  sendCommand: 'Wyślij'
+  processExited: 'Proces serwera zakończył się ({status}).'
+  packVersionsHint: 'Serwer jest zainstalowany i gotowy do uruchomienia.'
+  packBundledHint: 'Pliki serwera nie są jeszcze zainstalowane. Użyj przycisku Instaluj, aby je pobrać, albo uruchom serwer — zainstalują się przy pierwszym starcie.'
+  packLoaderHint: 'Ta paczka wymaga loadera modów. Wybierz wymagane wersje Minecrafta i loadera; loader zostanie zainstalowany przy uruchomieniu serwera.'
+  packLoaderIncomplete: 'Instalacja serwera została przerwana lub się nie powiodła. Użyj Instaluj, aby spróbować ponownie z tą samą wersją.'
+  copyAddress: 'Kopiuj adres'
+  difficulty: 'Trudność'
+  failedToStart: 'Serwer zakończył się nieoczekiwanie. Sprawdź powyższy log i folder crash-reports, aby uzyskać szczegóły.'
+  forceStop: 'Wymuś zatrzymanie'
+  tabTitle: 'Serwer dedykowany'
+  portInUse: 'Port {port} jest już zajęty. Serwer może nie wystartować.'
+  propertiesSaved: 'Zapisano.'
+  propertiesTitle: 'Właściwości serwera'
+  whitelist: 'Biała lista'
   remoteActionSuccess: Done.
   remoteAdmin: Zdalna administracja serwerem
   remoteAuthMethod: Uwierzytelnianie
@@ -2731,6 +2760,7 @@ shared:
   failed: Niepowodzenie
   filter: Filtruj
   install: Instaluj
+  installing: 'Instalowanie'
   installed: Zainstalowe
   keepSelected: Zachowaj wybrane
   manage: Zarządzaj

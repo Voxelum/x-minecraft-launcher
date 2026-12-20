@@ -227,6 +227,7 @@ baseSetting:
     saved: Gespeichert
     status: Status
     stopped: Gestoppt
+    starting: Wird gestartet
     vanilla: Vanilla
     offline: Offline-Archiv
 browseApp:
@@ -502,6 +503,7 @@ help: Referenz.
 home: Startseite
 import: Importieren
 importServerModpack:
+  name: Server-Modpack importieren
 importModpack:
   fromFileSubtitle: Datei im Format .zip oder .mrpack auswählen
   fromUrl: Über Link / URL...
@@ -708,6 +710,9 @@ instanceUpdate:
   update: Aktualisierung beginnen
   noFiles: Keine Dateiänderungen
 instances:
+  tabClient: Client
+  tabServer: Server
+  createServer: Server erstellen
   add: Instanz erstellen
   addCurseForgeDescription: |-
     Aus dem CurseForge-Datenordner importieren.
@@ -791,6 +796,8 @@ launch:
   launchAnyway: Trotzdem starten
   launchAs: Starten als
   launchTo: Starten nach
+  stop: Stopp
+  stopServer: Töte den Localhost-Server
 launchBlocked:
   launchBadVersion:
     description: Die Versionsdatei {version} ist beschädigt oder fehlt. Vielleicht müssen Sie diese Version neu installieren?
@@ -1837,6 +1844,11 @@ search:
   noResults: Keine Ergebnisse gefunden
   pageSize: Ergebnisse pro Seite
 server:
+  closeWhileRunningTitle: Server läuft noch
+  closeWhileRunningBody: Ein dedizierter Server läuft noch. Wenn du jetzt beendest, läuft er im Hintergrund weiter, und der Launcher kann ihn nach einem Neustart nicht mehr verwalten. Du müsstest ihn manuell stoppen, zum Beispiel über den Task-Manager deines Systems.
+  closeWhileRunningQuit: Trotzdem beenden
+  closeWhileStartingTitle: Server startet
+  closeWhileStartingBody: Ein dedizierter Server startet gerade. Wenn du jetzt beendest, wird der Startvorgang unterbrochen und der Server startet möglicherweise nicht.
   launch: Server starten
   stop: Server stoppen
   acceptingMinecraftVersion: Eine Version von Minecraft adoptieren
@@ -1885,6 +1897,23 @@ server:
   clearLog: Protokoll löschen
   log: Serverprotokoll
   logWaiting: Die Serverausgabe wird hier nach dem Start angezeigt.
+  installPack: 'Server installieren'
+  command: 'Serverbefehl'
+  sendCommand: 'Senden'
+  processExited: 'Serverprozess beendet ({status}).'
+  packVersionsHint: 'Der Server ist installiert und startklar.'
+  packBundledHint: 'Die Serverdateien sind noch nicht installiert. Verwende „Installieren", um sie herunterzuladen, oder starte den Server, damit sie beim ersten Start installiert werden.'
+  packLoaderHint: 'Dieses Pack benötigt einen Mod-Loader. Wähle die erforderlichen Minecraft- und Loader-Versionen; der Loader wird beim Start des Servers installiert.'
+  packLoaderIncomplete: 'Die Serverinstallation wurde unterbrochen oder ist fehlgeschlagen. Verwende „Installieren", um mit derselben Version nochmals zu versuchen.'
+  copyAddress: 'Adresse kopieren'
+  difficulty: 'Schwierigkeitsgrad'
+  failedToStart: 'Der Server wurde unerwartet beendet. Prüfe das Log oben und den Ordner crash-reports für Details.'
+  forceStop: 'Erzwungen beenden'
+  tabTitle: 'Dedizierter Server'
+  portInUse: 'Port {port} ist bereits belegt. Der Server könnte nicht starten.'
+  propertiesSaved: 'Gespeichert.'
+  propertiesTitle: 'Servereigenschaften'
+  whitelist: 'Whitelist'
   remoteActionSuccess: Done.
   remoteAdmin: Remote-Server-Verwaltung
   remoteAuthMethod: Authentifizierung
@@ -2705,6 +2734,7 @@ shared:
   enable: Aktivieren Sie
   filter: Filter.
   install: Installieren
+  installing: 'Wird installiert'
   installed: Installiert
   keepSelected: Ausgewählt behalten
   manage: Verwalten

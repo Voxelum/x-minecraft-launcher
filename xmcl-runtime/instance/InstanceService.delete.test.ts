@@ -46,6 +46,10 @@ describe('InstanceService deletion', () => {
       minecraftDataPath: root,
       getLogger: () => logger,
       controller: { broadcast: vi.fn() },
+      // No trash handler in the fixture: deletions go straight to `remove`.
+      deletePathToTrashOrRemove: async (_path: string, remove: () => Promise<void>) => {
+        await remove()
+      },
     } as any
     app.mutex = new MutexManager(app)
     const service = new InstanceService(
@@ -53,8 +57,53 @@ describe('InstanceService deletion', () => {
       (...paths) => join(root, ...paths), {} as any, {} as any,
     )
     vi.spyOn(service, 'initialize').mockResolvedValue(undefined)
-    return { path, state, service, logger }
+    return { path, state, service, logger, app, root }
   }
+
+  it('keeps saves inside the folder when the deletion goes through trash', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+    const trashDir = join(f.root, 'trash')
+    f.app.deletePathToTrashOrRemove = async (path: string, remove: () => Promise<void>) => {
+      try {
+        const { rename } = await import('fs-extra')
+        await ensureDir(trashDir)
+        await rename(path, join(trashDir, 'test'))
+      } catch {
+        await remove()
+      }
+    }
+
+    await f.service.deleteInstance(f.path)
+
+    expect(await pathExists(join(trashDir, 'test', 'saves', 'WorldA', 'level.dat'))).toBe(true)
+    // The shared pool must not be flooded: the saves travel with the folder
+    // and a restore from the trash brings them back in place.
+    expect(await pathExists(join(f.root, 'saves', 'WorldA'))).toBe(false)
+  })
+
+  it('rescues saves into the shared pool when the deletion is permanent', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+
+    await f.service.deleteInstance(f.path)
+
+    expect(await pathExists(join(f.root, 'saves', 'WorldA', 'level.dat'))).toBe(true)
+    expect(await pathExists(f.path)).toBe(false)
+  })
+
+  it('deletes the saves with the instance when the user chose that', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+
+    await f.service.deleteInstance(f.path, true, 'delete')
+
+    expect(await pathExists(join(f.root, 'saves', 'WorldA'))).toBe(false)
+    expect(await pathExists(f.path)).toBe(false)
+  })
 
   it.each(['EBUSY', 'EACCES', 'EIO'])('propagates %s and preserves the instance for retry', async (code) => {
     const f = await fixture()

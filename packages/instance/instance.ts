@@ -297,6 +297,8 @@ export type InstanceVmOptionsMergeMode = z.infer<typeof InstanceVmOptionsMergeMo
  * Core instance data structure
  */
 export const InstanceDataSchema = z.object({
+  /** Standalone servers have their own files and are never client instances. */
+  instanceType: z.enum(['clientInstance', 'serverInstance']).optional(),
   /** The display name of the profile. It will also be the modpack display name */
   name: z.coerce
     .string()

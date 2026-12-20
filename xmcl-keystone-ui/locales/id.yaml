@@ -316,6 +316,7 @@ baseSetting:
     saved: Tersimpan
     status: Status
     stopped: Berhenti
+    starting: Memulai
     vanilla: Vanilla
 browseApp:
   createShortcut: Buat Pintasan
@@ -592,6 +593,7 @@ help: Bantuan
 home: Beranda
 import: Impor
 importServerModpack:
+  name: Impor modpack server
 importModpack:
   fromFileSubtitle: Pilih berkas .zip atau .mrpack
   fromUrl: Dari tautan / URL...
@@ -793,6 +795,9 @@ instanceUpdate:
   title: Perbarui Instansi
   update: Mulai Pembaruan
 instances:
+  tabClient: Klien
+  tabServer: Server
+  createServer: Buat server
   add: Buat Instans
   addCurseForgeDescription: Impor dari folder data CurseForge. Anda perlu memilih folder data utama CurseForge
   addDescription: Buat instansi baru dari awal
@@ -862,6 +867,8 @@ launch:
   launchAnyway: Luncurkan Saja
   launchAs: Luncurkan sebagai
   launchTo: Luncurkan ke
+  stop: Hentikan
+  stopServer: Hentikan Server Localhost
 launchBlocked:
   launchBadVersion:
     description: Json versi {version} rusak. Mungkin pasang ulang versi ini?
@@ -1962,6 +1969,11 @@ search:
   noResults: Tidak menemukan hasil
   pageSize: Hasil per halaman
 server:
+  closeWhileRunningTitle: Server masih berjalan
+  closeWhileRunningBody: Server khusus masih berjalan. Jika Anda keluar sekarang, server akan terus berjalan di latar belakang, dan Peluncur tidak dapat mengelolanya lagi setelah dibuka kembali. Anda perlu menghentikannya secara manual, misalnya melalui Task Manager sistem Anda.
+  closeWhileRunningQuit: Tetap keluar
+  closeWhileStartingTitle: Server sedang dimulai
+  closeWhileStartingBody: Server khusus sedang dimulai. Jika Anda keluar sekarang, proses peluncuran akan terputus dan server mungkin tidak selesai dimulai.
   launch: Luncurkan server
   stop: Hentikan server
   acceptingMinecraftVersion: Menerima Versi Minecraft
@@ -2010,6 +2022,23 @@ server:
   clearLog: Bersihkan log
   log: Log server
   logWaiting: Keluaran server akan muncul di sini setelah peluncuran.
+  installPack: 'Instal server'
+  command: 'Perintah server'
+  sendCommand: 'Kirim'
+  processExited: 'Proses server berhenti ({status}).'
+  packVersionsHint: 'Server sudah terpasang dan siap dimulai.'
+  packBundledHint: 'Berkas server belum terpasang. Gunakan Instal untuk mengunduhnya, atau mulai server agar terpasang saat peluncuran pertama.'
+  packLoaderHint: 'Paket ini memerlukan loader mod. Pilih versi Minecraft dan loader yang dibutuhkan; loader akan dipasang saat server dimulai.'
+  packLoaderIncomplete: 'Instalasi server terhenti atau gagal. Gunakan Instal untuk mencoba lagi dengan versi yang sama.'
+  copyAddress: 'Salin alamat'
+  difficulty: 'Kesulitan'
+  failedToStart: 'Server berhenti secara tak terduga. Periksa log di atas dan folder crash-reports untuk detailnya.'
+  forceStop: 'Paksa berhenti'
+  tabTitle: 'Server khusus'
+  portInUse: 'Port {port} sudah digunakan. Server mungkin gagal dimulai.'
+  propertiesSaved: 'Tersimpan.'
+  propertiesTitle: 'Properti server'
+  whitelist: 'Daftar putih'
   remoteActionSuccess: Done.
   remoteAdmin: Admin Server Jarak Jauh
   remoteAuthMethod: Autentikasi
@@ -2702,6 +2731,7 @@ shared:
   enable: Aktifkan
   filter: Filter
   install: Pasang
+  installing: 'Memasang'
   installed: Terpasang
   keepSelected: Pertahankan yang Terpilih
   manage: Kelola

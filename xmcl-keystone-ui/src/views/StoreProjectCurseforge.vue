@@ -20,11 +20,13 @@ import { getCurseforgeFileGameVersions, getCursforgeFileModLoaders } from '@/uti
 import { injection } from '@/util/inject'
 import { getSWRV } from '@/util/swrvGet'
 import { FileRelationType } from '@xmcl/curseforge'
-import { TaskState, ProjectMapping, ProjectMappingServiceKey } from '@xmcl/runtime-api'
+import { TaskState, ProjectMapping, ProjectMappingServiceKey, ModpackServiceKey } from '@xmcl/runtime-api'
 import { useI18nSearchFlights } from '@/composables/flights'
 import { useAutoI18nCommunityContent } from '@/composables/i18n'
 import { useService } from '@/composables/service'
 import { watchCommunityTranslation } from '@/composables/watchCommunityTranslation'
+import { useNotifier } from '@/composables/notifier'
+import { getErrorMessage } from '@/util/error'
 
 const props = defineProps<{ id: number }>()
 
@@ -158,6 +160,7 @@ const versions = computed(() => {
       game_versions: getCurseforgeFileGameVersions(v),
       loaders: getCursforgeFileModLoaders(v),
       date_published: v.fileDate,
+      serverPack: !!v.serverPackFileId,
     }
     result.push(x)
   }
@@ -196,7 +199,7 @@ const onInstall = (v: StoreProjectVersion) => {
 const { instances, selectedInstance } = injection(kInstances)
 const existed = computed(() =>
   instances.value.find(
-    (i) => i.upstream?.type === 'curseforge-modpack' && i.upstream?.modId === props.id,
+    (i) => i.instanceType !== 'serverInstance' && i.upstream?.type === 'curseforge-modpack' && i.upstream?.modId === props.id,
   ),
 )
 const { push } = useRouter()
@@ -216,6 +219,21 @@ const tasks = useTasks((t) => {
 })
 const isDownloading = computed(() => tasks.value.length > 0)
 const installModpack = useModpackInstaller()
+const { installCurseforgeServerPack } = useService(ModpackServiceKey)
+const { notify } = useNotifier()
+async function onInstallServer(version: StoreProjectVersion) {
+  if (!proj.value) return
+  _installing.value = true
+  try {
+    const path = await installCurseforgeServerPack(proj.value.id, Number(version.id))
+    selectedInstance.value = path
+    await push('/server-instance')
+  } catch (error) {
+    notify({ level: 'error', title: t('server.installPack'), body: getErrorMessage(error) })
+  } finally {
+    _installing.value = false
+  }
+}
 const config = injection(kSWRVConfig)
 
 async function getVersionDetail(version: StoreProjectVersion) {
@@ -266,6 +284,7 @@ async function getVersionDetail(version: StoreProjectVersion) {
     :team-error="undefined"
     :get-version-detail="getVersionDetail"
     @install="onInstall"
+    @install-server="onInstallServer"
     @open="onOpen"
   />
 </template>

@@ -218,6 +218,7 @@ baseSetting:
     saved: Kaydedildi
     status: Durum
     stopped: Durduruldu
+    starting: Başlatılıyor
     vanilla: Vanilla
 browseApp:
   createShortcut: Kısayol Oluştur
@@ -488,6 +489,7 @@ help: Yardım
 home: Ana Sayfa
 import: İçe Aktar
 importServerModpack:
+  name: Sunucu mod paketi içe aktar
 importModpack:
   fromFileSubtitle: Bir .zip veya .mrpack dosyası seçin
   fromUrl: Bağlantı / URL ile...
@@ -685,6 +687,9 @@ instanceUpdate:
   update: Güncellemeyi Başlat
   noFiles: Dosya değişikliği yok
 instances:
+  tabClient: İstemci
+  tabServer: Sunucu
+  createServer: Sunucu oluştur
   add: Örnek Oluştur
   addCurseForgeDescription: CurseForge veri klasöründen içe aktar. CurseForge'un kök veri klasörünü seçmeniz gerekir
   addDescription: Sıfırdan yeni bir instance oluştur
@@ -760,6 +765,8 @@ launch:
   launchAnyway: Yine de Başlat
   launchAs: Farklı hesapla başlat
   launchTo: Şuraya başlat
+  stop: Durdur
+  stopServer: Localhost Sunucusunu Durdur
 launchBlocked:
   launchBadVersion:
     description: Sürüm {version} json dosyası bozuk. Belki bu sürümü yeniden yüklemelisiniz?
@@ -1761,6 +1768,11 @@ search:
   noResults: Sonuç bulunamadı
   pageSize: Sayfa başına sonuç
 server:
+  closeWhileRunningTitle: Sunucu hâlâ çalışıyor
+  closeWhileRunningBody: Hâlâ bir özel sunucu çalışıyor. Şimdi çıkarsanız arka planda çalışmaya devam edecek ve Başlatıcı yeniden açıldıktan sonra onu yönetemeyeceksiniz. Elle durdurmanız gerekecek, örneğin sisteminizdeki görev yöneticisiyle.
+  closeWhileRunningQuit: Yine de çık
+  closeWhileStartingTitle: Sunucu başlatılıyor
+  closeWhileStartingBody: Bir özel sunucu başlatılıyor. Şimdi çıkarsanız başlatma işlemi kesintiye uğrar ve sunucu başlatılamayabilir.
   launch: Sunucuyu Başlat
   stop: Sunucuyu Durdur
   acceptingMinecraftVersion: Kabul Edilen Minecraft Sürümü
@@ -1809,6 +1821,23 @@ server:
   clearLog: Günlüğü temizle
   log: Sunucu Günlüğü
   logWaiting: Sunucu çıktısı başlatıldıktan sonra burada görünecektir.
+  installPack: 'Sunucuyu kur'
+  command: 'Sunucu komutu'
+  sendCommand: 'Gönder'
+  processExited: 'Sunucu işlemi sona erdi ({status}).'
+  packVersionsHint: 'Sunucu kuruldu ve başlatılmaya hazır.'
+  packBundledHint: 'Sunucu dosyaları henüz yüklenmedi. İndirmek için Yükleyi kullanın, ya da sunucuyu başlatın; ilk açılışta yüklenecekler.'
+  packLoaderHint: 'Bu paket bir mod yükleyici gerektirir. Gerekli Minecraft ve yükleyici sürümlerini seçin; yükleyici sunucu başlatıldığında kurulacaktır.'
+  packLoaderIncomplete: 'Sunucu kurulumu yarıda kesildi veya başarısız oldu. Aynı sürümle yeniden denemek için Yükleyi kullanın.'
+  copyAddress: 'Adresi kopyala'
+  difficulty: 'Zorluk'
+  failedToStart: 'Sunucu beklenmedik şekilde kapandı. Ayrıntılar için yukarıdaki günlüğü ve crash-reports klasörünü kontrol edin.'
+  forceStop: 'Zorla durdur'
+  tabTitle: 'Özel sunucu'
+  portInUse: '{port} bağlantı noktası zaten kullanımda. Sunucu başlatılamayabilir.'
+  propertiesSaved: 'Kaydedildi.'
+  propertiesTitle: 'Sunucu özellikleri'
+  whitelist: 'Beyaz liste'
   remoteActionSuccess: Done.
   remoteAdmin: Uzak Sunucu Yönetimi
   remoteAuthMethod: Kimlik Doğrulama
@@ -2497,6 +2526,7 @@ shared:
   enable: Etkinleştir
   filter: Filtrele
   install: Yükle
+  installing: 'Kuruluyor'
   installed: Yüklü
   keepSelected: Seçileni Tut
   manage: Yönet

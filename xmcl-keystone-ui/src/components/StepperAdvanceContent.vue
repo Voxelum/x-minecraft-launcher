@@ -4,6 +4,7 @@
       :data="data"
       :versions="versions"
       :show-minecraft="showMinecraft"
+      :server-only="serverOnly"
       auto-select-latest-on-click
     />
     <!-- Advanced Settings -->
@@ -42,7 +43,7 @@
         required
       />
     </div>
-    <v-list-subheader v-if="isManual" class="mt-4">
+    <v-list-subheader v-if="showLinkFolders" class="mt-4">
       <div class="flex items-center gap-2">
         {{ t('instances.linkSharedFolders') }}
         <v-icon size="tiny" v-shared-tooltip="() => t('instances.linkSharedFoldersHint')">
@@ -50,7 +51,7 @@
         </v-icon>
       </div>
     </v-list-subheader>
-    <v-list-item class="pt-0 pb-4 px-0" v-if="isManual">
+    <v-list-item class="pt-0 pb-4 px-0" v-if="showLinkFolders">
       <div class="flex gap-2 items-center flex-wrap">
         <v-checkbox
           data-testid="add-instance-link-saves"
@@ -109,7 +110,6 @@
 
 <script lang="ts" setup>
 import ModloaderSelector from '@/components/ModloaderSelector.vue'
-import SettingItemCheckbox from '@/components/SettingItemCheckbox.vue'
 import { kInstanceCreation } from '../composables/instanceCreation'
 import { kJavaContext } from '../composables/java'
 
@@ -127,11 +127,20 @@ defineProps({
     type: Boolean,
     default: true,
   },
+  /** Hide client-only mod loaders (OptiFine/LabyMod) for server creation. */
+  serverOnly: {
+    type: Boolean,
+    default: false,
+  },
 })
 
-const { data, linkPreferences, isManual } = injection(kInstanceCreation)
+const { data, linkPreferences, isManual, asServer } = injection(kInstanceCreation)
 const { t } = useI18n()
 const { versions } = injection(kLocalVersions)
+
+// Shared-folder links only make sense for manual client creation; server
+// instances never apply them (see `useInstanceCreation`).
+const showLinkFolders = computed(() => isManual.value && !asServer.value)
 
 const { all: javas } = injection(kJavaContext)
 const javaItems = computed(() =>

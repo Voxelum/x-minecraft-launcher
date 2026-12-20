@@ -62,6 +62,7 @@
         :type="setupState === 'missingFiles' ? 'info' : 'warning'"
         variant="tonal"
         rounded="lg"
+        class="server-page-alert self-center"
       >
         <div class="d-flex flex-row flex-wrap items-center gap-2">
           <span>{{ setupAlertText }}</span>
@@ -80,7 +81,13 @@
         </div>
       </v-alert>
 
-      <v-alert v-if="startupFailed" type="error" variant="tonal" rounded="lg">
+      <v-alert
+        v-if="startupFailed"
+        type="error"
+        variant="tonal"
+        rounded="lg"
+        class="server-page-alert self-center"
+      >
         <div class="d-flex flex-row items-center gap-2">
           <span class="flex-grow-1">{{ t('server.failedToStart') }}</span>
           <v-btn
@@ -292,10 +299,10 @@ const setupAlertText = computed(() => {
   }
 })
 
-// While the server files are missing, the primary button becomes an explicit
-// install action: the files would otherwise only be provisioned at launch.
 const serverInstalling = ref(false)
-const serverInstallMode = computed(() => !pid.value && setupState.value === 'missingFiles')
+const serverInstallMode = computed(
+  () => !pid.value && (setupState.value === 'missingFiles' || setupState.value === 'incomplete'),
+)
 const launchDisabled = computed(() =>
   serverInstallMode.value
     ? serverInstalling.value
@@ -868,6 +875,11 @@ watch(output, () =>
 
 .eula-agreement {
   padding: 16px;
+}
+
+.server-page-alert {
+  backdrop-filter: blur(var(--blur-card));
+  background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25));
 }
 
 .fade-enter-active,

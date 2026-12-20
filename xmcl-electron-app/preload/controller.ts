@@ -17,6 +17,9 @@ function createController(): WindowController {
   function close() {
     return ipcRenderer.invoke('control', Operation.Close)
   }
+  function respondToCloseConfirmation(confirmed: boolean) {
+    ipcRenderer.send('confirm-close-response', confirmed)
+  }
   function hide() {
     return ipcRenderer.invoke('control', Operation.Hide)
   }
@@ -55,6 +58,9 @@ function createController(): WindowController {
     } else {
       pendingBigPicture = true
     }
+  })
+  ipcRenderer.on('confirm-close-request', () => {
+    emitter.emit('confirm-close-request')
   })
 
   const writeClipboard =
@@ -105,6 +111,7 @@ function createController(): WindowController {
     maximize,
     show,
     close,
+    respondToCloseConfirmation,
     hide,
     showOpenDialog(...options: any[]) {
       return ipcRenderer.invoke('dialog:showOpenDialog', ...options)

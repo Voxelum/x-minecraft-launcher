@@ -1,8 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { EventEmitter } from 'events'
+import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import MutexManager from '../app/MutexManager'
 import { withJavaRuntimeLock } from '../java/javaRuntimeLock'
 import { LaunchService } from './LaunchService'
+import { InstanceService } from '~/instance/InstanceService'
+import { VersionMetadataService } from '~/install/VersionMetadataService'
+import { kDownloadOptions } from '~/network/networkInterface'
 
 const h = vi.hoisted(() => ({
   launch: vi.fn(),
@@ -12,6 +18,7 @@ const h = vi.hoisted(() => ({
   historyComplete: vi.fn(),
   historyMarkReady: vi.fn(),
   watcher: undefined as EventEmitter | undefined,
+  downloadLoader: vi.fn(),
 }))
 vi.mock('@xmcl/core', async (importOriginal) => ({
   ...await importOriginal<typeof import('@xmcl/core')>(),
@@ -39,6 +46,9 @@ vi.mock('~/service', () => ({
 }))
 vi.mock('../app/LauncherApp', () => ({ LauncherApp: class {} }))
 vi.mock('./VersionService', () => ({ VersionService: class {} }))
+vi.mock('~/instance/InstanceService', () => ({ InstanceService: class {} }))
+vi.mock('~/install/VersionMetadataService', () => ({ VersionMetadataService: class {} }))
+vi.mock('./downloadServerLoaderInstaller', () => ({ downloadServerLoaderInstaller: h.downloadLoader }))
 vi.mock('~/user', () => ({ kUserTokenStorage: Symbol('kUserTokenStorage') }))
 vi.mock('~/encoding', () => ({ kEncodingWorker: Symbol('kEncodingWorker') }))
 vi.mock('~/user/YggdrasilSeriveRegistry', () => ({ kYggdrasilSeriveRegistry: Symbol('kYggdrasilSeriveRegistry') }))
@@ -141,6 +151,119 @@ describe('Java lock during launch', () => {
     h.historyComplete.mockResolvedValue(undefined)
     h.historyMarkReady.mockResolvedValue(undefined)
     h.watcher = undefined
+  })
+
+  describe('standalone server process', () => {
+    it.skipIf(process.platform === 'win32').each([
+      { type: 'fabric', key: 'fabricLoader', version: '0.16.0', jar: 'fabric-server-launch.jar', existing: false, extra: ['server', '-mcversion', '1.20.1', '-loader', '0.16.0', '-dir', '.', '-downloadMinecraft'] },
+      { type: 'fabric', key: 'fabricLoader', version: '0.16.0', jar: 'fabric-server-launch.jar', existing: true, extra: ['server', '-mcversion', '1.20.1', '-loader', '0.16.0', '-dir', '.'] },
+      { type: 'quilt', key: 'quiltLoader', version: '0.20.0', jar: 'quilt-server-launch.jar', existing: false, extra: ['install', 'server', '1.20.1', '0.20.0', '--install-dir=.', '--download-server'] },
+      { type: 'quilt', key: 'quiltLoader', version: '0.20.0', jar: 'quilt-server-launch.jar', existing: true, extra: ['install', 'server', '1.20.1', '0.20.0', '--install-dir=.'] },
+      { type: 'neoforge', key: 'neoForged', version: '21.1.219', jar: 'neoforge-server.jar', existing: false, extra: ['--installServer'] },
+    ])('installs and launches selected $type (existing server: $existing)', async ({ type, key, version, jar, existing, extra }) => {
+      const root = await mkdtemp(join(tmpdir(), 'xmcl-server-loader-process-'))
+      let service: LaunchService | undefined
+      let pid: number | undefined
+      try {
+        const java = join(root, 'java')
+        const installer = join(root, 'temporary-installer.jar')
+        await writeFile(installer, '')
+        await writeFile(join(root, 'eula.txt'), 'eula=true\n')
+        await mkdir(join(root, 'mods'))
+        await writeFile(join(root, 'mods', 'example.jar'), '')
+        if (existing) await writeFile(join(root, 'server.jar'), 'preserve me')
+        await writeFile(java, `#!/bin/sh
+if [ "$2" = "${installer}" ]; then
+  printf '%s\\n' "$@" > installer-args
+  : > "${jar}"
+  if [ ! -e server.jar ]; then printf minecraft > server.jar; fi
+  exit 0
+fi
+printf 'ready\\n'
+while IFS= read -r line; do
+  printf 'command:%s\\n' "$line"
+  [ "$line" = "/stop" ] && exit 0
+done
+`)
+        await chmod(java, 0o755)
+        const instance = { instanceType: 'serverInstance', runtime: { minecraft: '1.20.1', [key]: version } }
+        const metadata = {
+          getNeoForgedVersions: vi.fn().mockResolvedValue(['21.1.219']),
+          getFabricVersions: vi.fn().mockResolvedValue({ gameVersions: ['1.20.1'], loaderVersions: [{ version: '0.16.0' }] }),
+          getQuiltVersions: vi.fn().mockResolvedValue({ gameVersions: ['1.20.1'], loaderVersions: [{ version: '0.20.0' }] }),
+        }
+        const cleanup = vi.fn().mockResolvedValue(undefined)
+        h.downloadLoader.mockResolvedValue({ path: installer, cleanup })
+        const app = {
+          mutex: undefined as unknown,
+          platform: { os: 'linux' },
+          fetch,
+          registry: { get: vi.fn(async (token: unknown) => {
+            if (token === InstanceService) return { initialize: vi.fn(), state: { all: { [root]: instance } } }
+            if (token === VersionMetadataService) return metadata
+            if (token === kDownloadOptions) return {}
+            throw new Error('Unexpected registry token')
+          }) },
+        }
+        app.mutex = new MutexManager(app as never)
+        service = new LaunchService(app as never, (() => root) as never, {} as never, {} as never, {} as never)
+        Reflect.set(service, 'mutex', app.mutex)
+        const emit = vi.spyOn(service, 'emit')
+        pid = await service.launchServerPack({ java, gameDirectory: root, version: '1.20.1' } as never)
+        expect((await readFile(join(root, 'installer-args'), 'utf8')).trimEnd().split('\n')).toEqual(['-jar', installer, ...extra])
+        expect(h.downloadLoader).toHaveBeenCalledWith(type, version, fetch, {})
+        expect(cleanup).toHaveBeenCalledOnce()
+        if (existing) expect(await readFile(join(root, 'server.jar'), 'utf8')).toBe('preserve me')
+        await vi.waitFor(() => expect(emit).toHaveBeenCalledWith('minecraft-stdout', expect.objectContaining({ pid, stdout: expect.stringContaining('ready') })))
+        await service.sendServerCommand(pid, 'hello')
+        await vi.waitFor(() => expect(emit).toHaveBeenCalledWith('minecraft-stdout', expect.objectContaining({ pid, stdout: expect.stringContaining('command:hello') })))
+        await service.kill(pid)
+        await vi.waitFor(async () => expect(await service!.getGameProcess(pid!)).toBeUndefined())
+        pid = undefined
+      } finally {
+        if (pid && service) await service.kill(pid, true)
+        await rm(root, { recursive: true, force: true })
+      }
+    })
+
+    it('starts once, streams output, accepts commands and stops', async () => {
+      const root = await mkdtemp(join(tmpdir(), 'xmcl-server-process-'))
+      let service: LaunchService | undefined
+      let pid: number | undefined
+      try {
+        const script = join(root, 'fake-java.js')
+        await writeFile(join(root, 'server.jar'), '')
+        await writeFile(join(root, 'eula.txt'), 'eula=true\n')
+        await writeFile(script, `process.stdin.setEncoding('utf8'); process.stdin.on('data', data => { process.stdout.write('command:' + data); if (data.includes('stop')) process.exit(0) }); console.log('ready')`)
+        const instance = { instanceType: 'serverInstance' }
+        const app = {
+          mutex: undefined as unknown,
+          platform: { os: 'linux' },
+          registry: { get: vi.fn().mockResolvedValue({ initialize: vi.fn(), state: { all: { [root]: instance } } }) },
+        }
+        app.mutex = new MutexManager(app as never)
+        service = new LaunchService(app as never, (() => root) as never, {} as never, {} as never, {} as never)
+        Reflect.set(service, 'mutex', app.mutex)
+        h.historyBegin.mockResolvedValue(undefined)
+        h.historyComplete.mockResolvedValue(undefined)
+        const emit = vi.spyOn(service, 'emit')
+        const options = { java: process.execPath, gameDirectory: root, version: '1.20.1', vmOptions: [script] } as never
+        pid = await service.launchServerPack(options)
+        expect((await service.getGameProcess(pid))?.side).toBe('server')
+        await expect(service.launchServerPack(options)).rejects.toThrow('already running')
+        await vi.waitFor(() => expect(emit).toHaveBeenCalledWith('minecraft-stdout', expect.objectContaining({ pid, stdout: expect.stringContaining('ready') })))
+        await expect(service.sendServerCommand(pid, 'hello\nstop')).rejects.toThrow('single line')
+        await service.sendServerCommand(pid, 'hello')
+        await vi.waitFor(() => expect(emit).toHaveBeenCalledWith('minecraft-stdout', expect.objectContaining({ pid, stdout: expect.stringContaining('command:hello') })))
+        await service.kill(pid)
+        await vi.waitFor(async () => expect(await service!.getGameProcess(pid!)).toBeUndefined())
+        expect(emit).toHaveBeenCalledWith('minecraft-exit', expect.objectContaining({ pid, code: 0 }))
+        pid = undefined
+      } finally {
+        if (pid && service) await service.kill(pid, true)
+        await rm(root, { recursive: true, force: true })
+      }
+    })
   })
   function setup(encoder: unknown = {}) {
     const app = { mutex: undefined as unknown, platform: { os: 'linux' } }

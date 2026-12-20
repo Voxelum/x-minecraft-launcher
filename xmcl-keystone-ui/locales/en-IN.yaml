@@ -316,6 +316,7 @@ baseSetting:
     saved: Saved
     status: Status
     stopped: Stopped
+    starting: Starting
     vanilla: Vanilla
 browseApp:
   createShortcut: Create Shortcut
@@ -592,6 +593,7 @@ help: Help
 home: Home
 import: Import
 importServerModpack:
+  name: Import Server Modpack
 importModpack:
   fromFileSubtitle: Choose a .zip or .mrpack file
   fromUrl: From Link / URL...
@@ -793,6 +795,9 @@ instanceUpdate:
   title: Update Instance
   update: Start Update
 instances:
+  tabClient: Client
+  tabServer: Server
+  createServer: Create Server
   add: Create Instance
   addCurseForgeDescription: Import from curseforge data folder. You need to select curseforge's root data folder
   addDescription: Create a new instance from scratch
@@ -862,6 +867,8 @@ launch:
   launchAnyway: Launch Anyway
   launchAs: Launch as
   launchTo: Launch to
+  stop: Stop
+  stopServer: Kill Localhost Server
 launchBlocked:
   launchBadVersion:
     description: The version {version} json is breaking. Maybe re-install this version?
@@ -1962,6 +1969,11 @@ search:
   noResults: No results found
   pageSize: Results per page
 server:
+  closeWhileRunningTitle: Server still running
+  closeWhileRunningBody: A dedicated server is still running. If you quit now, it will keep running in the background, and the launcher will not be able to manage it after you reopen it. You would need to stop it manually, for example with your system's task manager.
+  closeWhileRunningQuit: Quit anyway
+  closeWhileStartingTitle: Server is starting
+  closeWhileStartingBody: A dedicated server is starting up. If you quit now, the launch will be interrupted and the server may not finish starting.
   launch: Launch server
   stop: Stop server
   acceptingMinecraftVersion: Accepting Minecraft Version
@@ -2010,6 +2022,23 @@ server:
   clearLog: Clear log
   log: Server Log
   logWaiting: Server output will appear here after launch.
+  installPack: 'Install server'
+  command: 'Server command'
+  sendCommand: 'Send'
+  processExited: 'Server process exited ({status}).'
+  packVersionsHint: 'The server is installed and ready to start.'
+  packBundledHint: 'The server files are not installed yet. Use Install to download them, or start the server to install them on first launch.'
+  packLoaderHint: 'This pack needs a mod loader. Select its required Minecraft and loader versions; the loader will be installed when the server starts.'
+  packLoaderIncomplete: 'The server installation was interrupted or failed. Use Install to try again with the same version.'
+  copyAddress: 'Copy address'
+  difficulty: 'Difficulty'
+  failedToStart: 'The server exited unexpectedly. Check the log above and the crash-reports folder for details.'
+  forceStop: 'Force Stop'
+  tabTitle: 'Dedicated Server'
+  portInUse: 'Port {port} is already in use. The server might fail to start.'
+  propertiesSaved: 'Saved.'
+  propertiesTitle: 'Server properties'
+  whitelist: 'Whitelist'
   remoteActionSuccess: Done.
   remoteAdmin: Remote Server Admin
   remoteAuthMethod: Authentication
@@ -2703,6 +2732,7 @@ shared:
   enable: Enable
   filter: Filter
   install: Install
+  installing: 'Installing'
   installed: Installed
   keepSelected: Keep Selected
   manage: Manage

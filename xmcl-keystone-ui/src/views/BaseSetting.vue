@@ -73,6 +73,15 @@
                 <BaseSettingGeneral />
                 <BaseSettingBedrockVersions />
               </template>
+              <template v-else-if="isStandaloneServer">
+                <BaseSettingGeneral />
+                <!-- Java first: the JVM/memory card is the most-adjusted
+                     control on a server, and the dense grid flows DOM order
+                     into reading order, so it lands top-right while the
+                     read-only Versions card drops to the left column. -->
+                <BaseSettingJava />
+                <BaseSettingStandaloneServer />
+              </template>
               <template v-else>
                 <BaseSettingGeneral />
                 <BaseSettingVersions />
@@ -168,6 +177,7 @@ import BaseSettingModpackFiles from './BaseSettingModpackFiles.vue'
 import BaseSettingAppearance from './BaseSettingAppearance.vue'
 import BaseSettingModUpgradeDialog from './BaseSettingModUpgradeDialog.vue'
 import BaseSettingModrinthProject from './BaseSettingModrinthProject.vue'
+import BaseSettingStandaloneServer from './BaseSettingStandaloneServer.vue'
 import { BaseSettingModUpgradeDialogKey } from '@/composables/instanceUpdate'
 import { useLatestBoundModrinthProject } from '@/composables/modrinthProjectBinding'
 import { kTheme } from '@/composables/theme'
@@ -176,6 +186,7 @@ const { cardColor, blurCard } = injection(kTheme)
 
 const { name, instance, runtime } = injection(kInstance)
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
+const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
 const { edit: _edit } = injection(kInstances)
 const edit = useInstanceEdit(instance, _edit)
 const { t } = useI18n()
@@ -253,7 +264,7 @@ const latestBoundModrinthProject = useLatestBoundModrinthProject()
 const boundModrinthProjectId = computed(() => modpackMetadataContext.modpackMetadata.modrinth.projectId || latestBoundModrinthProject.value?.id || '')
 const sections = computed(() => [
   { value: '', title: t('BaseSettingGeneral.title'), icon: 'settings_heart' },
-  ...(!isBedrock.value ? [
+  ...(!isBedrock.value && !isStandaloneServer.value ? [
     { value: 'modpack', title: t('modpack.name', 1), icon: 'folder_zip' },
     ...(boundModrinthProjectId.value || effectiveTarget.value === 'modrinth-project' ? [
       { value: 'modrinth-project', title: 'Modrinth', icon: 'xmcl:modrinth' },

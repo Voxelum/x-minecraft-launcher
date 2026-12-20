@@ -47,6 +47,14 @@ export const router = createRouter({
           },
         },
         {
+          path: 'server-instance',
+          components: {
+            default: () => import('@/views/ServerInstance.vue'),
+            extensions: () => import('@/views/ServerInstanceExtension.vue'),
+            actions: () => import('@/views/ServerInstanceActions.vue'),
+          },
+        },
+        {
           path: 'mods',
           components: {
             default: Mod,

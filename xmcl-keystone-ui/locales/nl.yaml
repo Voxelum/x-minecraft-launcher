@@ -217,6 +217,7 @@ baseSetting:
     saved: Opgeslagen
     status: Status
     stopped: Gestopt
+    starting: Opstarten
     vanilla: Vanilla
     offline: Offline archief
 browseApp:
@@ -488,6 +489,7 @@ help: Help
 home: Home
 import: Importeren
 importServerModpack:
+  name: Servermodpack importeren
 importModpack:
   fromFileSubtitle: Kies een .zip- of .mrpack-bestand
   fromUrl: Via link / URL...
@@ -685,6 +687,9 @@ instanceUpdate:
   update: Start Update
   noFiles: Geen bestandswijzigingen
 instances:
+  tabClient: Client
+  tabServer: Server
+  createServer: Server maken
   add: Instant maken
   addCurseForgeDescription: Importeer vanuit de CurseForge-datamap. U moet de hoofddatamap van CurseForge selecteren
   addDescription: Maak een nieuwe instance helemaal opnieuw
@@ -760,6 +765,8 @@ launch:
   launchAnyway: Toch Starten
   launchAs: Starten als
   launchTo: Starten naar
+  stop: Stoppen
+  stopServer: Stop Localhost Server
 launchBlocked:
   launchBadVersion:
     description: De {version} versie json is corrupt. Misschien deze versie opnieuw installeren?
@@ -1759,6 +1766,11 @@ search:
   noResults: Geen resultaten gevonden
   pageSize: Resultaten per pagina
 server:
+  closeWhileRunningTitle: Server is nog steeds actief
+  closeWhileRunningBody: Er draait nog een dedicated server. Als u nu afsluit, blijft de server op de achtergrond draaien en de launcher kan hem na heropening niet meer beheren. U moet hem handmatig stoppen, bijvoorbeeld via de taakmanager van uw systeem.
+  closeWhileRunningQuit: Toch afsluiten
+  closeWhileStartingTitle: Server start op
+  closeWhileStartingBody: Er wordt nu een dedicated server gestart. Als u nu afsluit, wordt het starten onderbroken en start de server mogelijk niet op.
   launch: Server starten
   stop: Server stoppen
   acceptingMinecraftVersion: Accepteert Minecraft Versie
@@ -1807,6 +1819,23 @@ server:
   clearLog: Logboek wissen
   log: Serverlogboek
   logWaiting: Serveruitvoer verschijnt hier na het starten.
+  installPack: 'Server installeren'
+  command: 'Serveropdracht'
+  sendCommand: 'Verzenden'
+  processExited: 'Serverproces beëindigd ({status}).'
+  packVersionsHint: 'De server is geïnstalleerd en klaar om te starten.'
+  packBundledHint: 'De serverbestanden zijn nog niet geïnstalleerd. Gebruik Installeren om ze te downloaden, of start de server; ze worden bij de eerste start geïnstalleerd.'
+  packLoaderHint: 'Dit pakket heeft een mod-loader nodig. Kies de vereiste Minecraft- en loaderversies; de loader wordt geïnstalleerd wanneer de server start.'
+  packLoaderIncomplete: 'De serverinstallatie is onderbroken of mislukt. Gebruik Installeren om opnieuw te proberen met dezelfde versie.'
+  copyAddress: 'Adres kopiëren'
+  difficulty: 'Moeilijkheidsgraad'
+  failedToStart: 'De server is onverwacht afgesloten. Controleer het logboek hierboven en de map crash-reports voor details.'
+  forceStop: 'Geforceerd stoppen'
+  tabTitle: 'Dedicated server'
+  portInUse: 'Poort {port} is al in gebruik. De server kan mogelijk niet starten.'
+  propertiesSaved: 'Opgeslagen.'
+  propertiesTitle: 'Servereigenschappen'
+  whitelist: 'Whitelist'
   remoteActionSuccess: Done.
   remoteAdmin: Externe serverbeheer
   remoteAuthMethod: Authenticatie
@@ -2593,6 +2622,7 @@ shared:
   enable: Inschakelen
   filter: Filter
   install: Installeren
+  installing: 'Bezig met installeren'
   installed: Geïnstalleerd
   keepSelected: Geselecteerde Behouden
   manage: Beheren

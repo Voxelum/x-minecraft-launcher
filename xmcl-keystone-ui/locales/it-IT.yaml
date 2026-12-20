@@ -220,6 +220,7 @@ baseSetting:
     saved: Salvato
     status: Stato
     stopped: Arrestato
+    starting: Avvio
     vanilla: Vanilla
 browseApp:
   createShortcut: Crea collegamento
@@ -493,6 +494,7 @@ help: Aiuto
 home: Casa
 import: Importa
 importServerModpack:
+  name: Importa modpack server
 importModpack:
   fromFileSubtitle: Scegli un file .zip o .mrpack
   fromUrl: Da link / URL...
@@ -699,6 +701,9 @@ instanceUpdate:
   update: Avvia aggiornamento
   noFiles: Nessuna modifica ai file
 instances:
+  tabClient: Client
+  tabServer: Server
+  createServer: Crea server
   add: Crea istanza
   addCurseForgeDescription: |-
     Importa dalla cartella dei dati di curseforge.
@@ -780,6 +785,8 @@ launch:
   launchAnyway: Avvia comunque
   launchAs: Avvia come
   launchTo: Avvia in
+  stop: Arresta
+  stopServer: Uccidi il server Localhost
 launchBlocked:
   launchBadVersion:
     description: Il file json della versione {version} è danneggiato. Forse reinstallare questa versione?
@@ -1798,6 +1805,11 @@ search:
   noResults: Nessun risultato trovato
   pageSize: Risultati per pagina
 server:
+  closeWhileRunningTitle: Il server è ancora in esecuzione
+  closeWhileRunningBody: Un server dedicato è ancora in esecuzione. Se esci ora, continuerà a funzionare in background e il launcher non potrà più gestirlo dopo la riapertura. Dovrai fermarlo manualmente, ad esempio con il gestore delle attività del sistema.
+  closeWhileRunningQuit: Esci comunque
+  closeWhileStartingTitle: Il server si sta avviando
+  closeWhileStartingBody: Un server dedicato si sta avviando. Se esci ora, l'avvio sarà interrotto e il server potrebbe non avviarsi.
   launch: Avvia server
   stop: Ferma server
   acceptingMinecraftVersion: Versione Minecraft accettata
@@ -1846,6 +1858,23 @@ server:
   clearLog: Cancella registro
   log: Registro del server
   logWaiting: L'output del server apparirà qui dopo l'avvio.
+  installPack: 'Installa server'
+  command: 'Comando del server'
+  sendCommand: 'Invia'
+  processExited: 'Il processo del server è terminato ({status}).'
+  packVersionsHint: 'Il server è installato e pronto per l''avvio.'
+  packBundledHint: 'I file del server non sono ancora installati. Usa Installa per scaricarli, oppure avvia il server per installarli al primo avvio.'
+  packLoaderHint: 'Questo pacchetto richiede un loader di mod. Seleziona le versioni di Minecraft e del loader richieste; il loader verrà installato all''avvio del server.'
+  packLoaderIncomplete: 'L''installazione del server è stata interrotta o non è riuscita. Usa Installa per riprovare con la stessa versione.'
+  copyAddress: 'Copia indirizzo'
+  difficulty: 'Difficoltà'
+  failedToStart: 'Il server si è chiuso in modo imprevisto. Controlla il log sopra e la cartella crash-reports per i dettagli.'
+  forceStop: 'Forza arresto'
+  tabTitle: 'Server dedicato'
+  portInUse: 'La porta {port} è già in uso. Il server potrebbe non avviarsi.'
+  propertiesSaved: 'Salvato.'
+  propertiesTitle: 'Proprietà del server'
+  whitelist: 'Lista bianca'
   remoteActionSuccess: Done.
   remoteAdmin: Amministrazione server remoto
   remoteAuthMethod: Autenticazione
@@ -2639,6 +2668,7 @@ shared:
   enable: Abilita
   filter: Filtro
   install: Installa
+  installing: 'Installazione'
   installed: Installato
   keepSelected: Mantieni selezionato
   manage: Gestisci Mod

@@ -225,6 +225,7 @@ baseSetting:
     saved: Mentve
     status: Állapot
     stopped: Leállítva
+    starting: Indítás
     vanilla: Vanilla
     offline: Offline archívum
 browseApp:
@@ -499,6 +500,7 @@ help: Súgó
 home: Kezdőlap
 import: Importálás
 importServerModpack:
+  name: Szerver modpack importálása
 importModpack:
   fromFileSubtitle: Válassz egy .zip vagy .mrpack fájlt
   fromUrl: Hivatkozásból / URL-ből...
@@ -703,6 +705,9 @@ instanceUpdate:
   update: Frissítés indítása
   noFiles: Nincs fájlváltozás
 instances:
+  tabClient: Ügyfél
+  tabServer: Szerver
+  createServer: Szerver létrehozása
   add: Példány létrehozása
   addCurseForgeDescription: |-
     Importálás a cursefor adatmappából.
@@ -784,6 +789,8 @@ launch:
   launchAnyway: Indítsa el egyébként
   launchAs: Indítás más felhasználóként
   launchTo: Indítás ide
+  stop: Leállítás
+  stopServer: Öld meg a Localhost szervert
 launchBlocked:
   launchBadVersion:
     description: A verzió {version} json hibás. Talán telepítsd újra ezt a verziót?
@@ -1804,6 +1811,11 @@ search:
   noResults: Nincs találat
   pageSize: Találatok oldalanként
 server:
+  closeWhileRunningTitle: A szerver még mindig fut
+  closeWhileRunningBody: Egy dedikált szerver még mindig fut. Ha kilépsz most, a háttérben fut tovább, és a Launcher újraindítás után már nem tudja kezelni. Manuálisan kell leállítanod, például a rendszer feladatkezelőjével.
+  closeWhileRunningQuit: Kilépés mindenképp
+  closeWhileStartingTitle: A szerver indul
+  closeWhileStartingBody: Egy dedikált szerver indul. Ha kilépsz most, az indítás megszakad, és lehet, hogy a szerver nem indul el.
   launch: Szerver indítása
   stop: Szerver leállítása
   acceptingMinecraftVersion: Minecraft verzió elfogadása
@@ -1852,6 +1864,23 @@ server:
   clearLog: Napló törlése
   log: Szervernapló
   logWaiting: A szerver kimenete az indítás után itt jelenik meg.
+  installPack: 'Szerver telepítése'
+  command: 'Szerverparancs'
+  sendCommand: 'Küldés'
+  processExited: 'A szerverfolyamat leállt ({status}).'
+  packVersionsHint: 'A szerver telepítve van és indításra kész.'
+  packBundledHint: 'A szerverfájlok még nincsenek telepítve. Használd a Telepítést a letöltéshez, vagy indítsd el a szervert — első indításkor települnek.'
+  packLoaderHint: 'Ehhez a csomaghoz modbetöltő kell. Válaszd ki a szükséges Minecraft- és betöltőverziókat; a betöltő a szerver indításakor települ.'
+  packLoaderIncomplete: 'A szerver telepítése megszakadt vagy sikertelen volt. Használd a Telepítést az újrapróbáláshoz ugyanazzal a verzióval.'
+  copyAddress: 'Cím másolása'
+  difficulty: 'Nehézség'
+  failedToStart: 'A kiszolgáló váratlanul leállt. A részletekért ellenőrizd a fenti naplót és a crash-reports mappát.'
+  forceStop: 'Kényszerű leállítás'
+  tabTitle: 'Dedikált szerver'
+  portInUse: 'A(z) {port} port már foglalt. A kiszolgáló nem indulhat el.'
+  propertiesSaved: 'Mentve.'
+  propertiesTitle: 'Kiszolgáló tulajdonságok'
+  whitelist: 'Fehérlista'
   remoteActionSuccess: Done.
   remoteAdmin: Távoli szerver adminisztráció
   remoteAuthMethod: Hitelesítés
@@ -2646,6 +2675,7 @@ shared:
   enable: Engedélyezés
   filter: Szűrő
   install: Telepítés
+  installing: 'Telepítés folyamatban'
   installed: Telepítve
   keepSelected: Tartsa kiválasztva
   manage: Modok kezelése

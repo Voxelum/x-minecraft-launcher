@@ -14,6 +14,13 @@ export enum Operation {
   Close = 4,
 }
 
+/**
+ * Grace period for the running-server quit confirmation: if the renderer
+ * never answers `confirm-close-request` in time (still mounting, frozen),
+ * the window closes anyway so the user is not trapped.
+ */
+const CLOSE_CONFIRM_GRACE_MS = 5_000
+
 export const windowController: ControllerPlugin = function (this: ElectronController) {
   const currentPlatform = platform()
 
@@ -43,6 +50,28 @@ export const windowController: ControllerPlugin = function (this: ElectronContro
     })
     win.on('minimize', () => {
       safeSend('minimize', win.isDestroyed() ? false : win.isMaximized())
+    })
+    win.on('close', (event) => {
+      // Dedicated servers are detached processes: quitting the launcher
+      // orphans them, and a relaunched launcher can no longer manage them
+      // (the process registry is in-memory). Ask the renderer whether one is
+      // still running before letting the main window close, unless the user
+      // already confirmed.
+      if (win !== this.mainWin || this.parking || this.closeConfirmed) return
+      const wc = win.webContents
+      if (!wc || wc.isDestroyed()) return
+      try {
+        wc.send('confirm-close-request')
+      } catch {
+        // Renderer unreachable mid-teardown; let the window close.
+        return
+      }
+      event.preventDefault()
+      clearTimeout(this.closeConfirmTimer)
+      this.closeConfirmTimer = setTimeout(() => {
+        this.closeConfirmed = true
+        if (!win.isDestroyed()) win.close()
+      }, CLOSE_CONFIRM_GRACE_MS)
     })
   })
   ipcMain.handle('focus', (event) => {
@@ -131,6 +160,14 @@ export const windowController: ControllerPlugin = function (this: ElectronContro
   })
   ipcMain.handle('set-translucent', (_, enable: boolean) => {
     this.setWindowTranslucent(enable)
+  })
+  ipcMain.on('confirm-close-response', (event, confirmed: boolean) => {
+    const win = BrowserWindow.fromWebContents(event.sender)
+    if (!win || win.isDestroyed() || win !== this.mainWin) return
+    clearTimeout(this.closeConfirmTimer)
+    if (!confirmed) return
+    this.closeConfirmed = true
+    win.close()
   })
   ipcMain.handle('control', (event, operation: Operation) => {
     const window = BrowserWindow.fromWebContents(event.sender)

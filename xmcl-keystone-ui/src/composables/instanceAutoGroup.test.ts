@@ -1,7 +1,7 @@
 import type { Instance } from '@xmcl/instance'
 import { InstancesSchema } from '../../../xmcl-runtime-api/src/entities/instance.schema'
 import { describe, expect, it } from 'vitest'
-import { compareMinecraftVersions, performAutoGroup, reconcileInstanceGroups } from './instanceAutoGroup'
+import { compareMinecraftVersions, classifyInstance, performAutoGroup, reconcileInstanceGroups } from './instanceAutoGroup'
 
 const releaseTimes = new Map([
   ['1.21.4', Date.parse('2024-12-03T10:12:57Z')],
@@ -25,6 +25,10 @@ describe('Minecraft version ordering', () => {
 
 function instance(path: string, forge = true, minecraft = '1.20.1'): Instance {
   return { path, runtime: { minecraft, forge: forge ? '47.0.0' : '' } } as Instance
+}
+
+function serverInstance(path: string, minecraft = '1.20.1'): Instance {
+  return { path, instanceType: 'serverInstance', runtime: { minecraft } } as Instance
 }
 
 const modloader = { enabled: true, strategy: 'modloader' } as const
@@ -129,5 +133,52 @@ describe('background instance grouping', () => {
       expect(groups).toHaveLength(1)
       expect(reconciled).toEqual([{ ...group, instances: ['first-forge', 'new-forge'] }])
     })
+  })
+})
+
+describe('dedicated server grouping', () => {
+  const disabled = { enabled: false, strategy: 'modloader' } as const
+
+  it('creates a Servers folder for ungrouped server instances even when auto-grouping is disabled', () => {
+    const result = reconcileInstanceGroups([], [
+      instance('client'), serverInstance('srv-a'), serverInstance('srv-b'),
+    ], disabled)
+
+    expect(result).toEqual([
+      'client',
+      expect.objectContaining({
+        name: 'Servers',
+        icon: 'dns',
+        autoGroup: { strategy: 'server', bucket: 'Servers' },
+        instances: ['srv-a', 'srv-b'],
+      }),
+    ])
+  })
+
+  it('classifies dedicated server instances into the Servers bucket under every strategy', () => {
+    for (const strategy of ['modloader', 'version', 'source'] as const) {
+      expect(classifyInstance(serverInstance('srv'), strategy))
+        .toEqual(expect.objectContaining({ name: 'Servers', icon: 'dns' }))
+    }
+  })
+
+  it('reuses an existing Servers folder and leaves manually placed servers where the user put them', () => {
+    const existingServers = { id: 'srv-group', name: 'Servers', color: '', instances: ['srv-old'] }
+    const manual = { id: 'manual', name: 'Favorites', color: '', instances: ['srv-manual'] }
+    const result = reconcileInstanceGroups([existingServers, manual], [
+      serverInstance('srv-old'), serverInstance('srv-manual'), serverInstance('srv-new'),
+    ], modloader)
+
+    expect(result).toEqual([
+      { ...existingServers, instances: ['srv-old', 'srv-new'] },
+      manual,
+    ])
+    // The caller's group object is not mutated in place.
+    expect(existingServers.instances).toEqual(['srv-old'])
+  })
+
+  it('does not create a Servers folder when there are no server instances', () => {
+    const result = reconcileInstanceGroups([], [instance('client')], modloader)
+    expect(result.map(g => typeof g === 'string' ? g : g.name)).toEqual(['Forge'])
   })
 })

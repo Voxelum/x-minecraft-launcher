@@ -218,6 +218,7 @@ baseSetting:
     saved: Gardado
     status: Estado
     stopped: Detido
+    starting: Iniciando
     vanilla: Vanilla
 browseApp:
   createShortcut: Snelkoppeling maken
@@ -488,6 +489,7 @@ help: Help
 home: Home
 import: Importar
 importServerModpack:
+  name: Importar un modpack de servidor
 importModpack:
   fromFileSubtitle: Escolle un ficheiro .zip ou .mrpack
   fromUrl: Desde unha ligazón / URL...
@@ -685,6 +687,9 @@ instanceUpdate:
   update: Start Update
   noFiles: Non hai cambios de ficheiros
 instances:
+  tabClient: Cliente
+  tabServer: Servidor
+  createServer: Crear servidor
   add: Crear instancia
   addCurseForgeDescription: Importeren uit curseforge datamap. Je moet de curseforge root datamap selecteren.
   addDescription: Maak een nieuwe instantie vanaf nul
@@ -760,6 +765,8 @@ launch:
   launchAnyway: Toch starten
   launchAs: Starten als
   launchTo: Iniciar en
+  stop: Stoppen
+  stopServer: Stop Localhost Server
 launchBlocked:
   launchBadVersion:
     description: De versie {version} json is kapot. Misschien deze versie opnieuw installeren?
@@ -1761,6 +1768,11 @@ search:
   noResults: Non se atoparon resultados
   pageSize: Resultados por páxina
 server:
+  closeWhileRunningTitle: O servidor segue en execución
+  closeWhileRunningBody: Ainda hai un servidor dedicado en execución. Se saíres agora, seguirá a funcionar en segundo plano e o Launcher non poderá xestionalo despois de reabrir. Terás que detelo manualmente, por exemplo co administrador de tarefas do teu sistema.
+  closeWhileRunningQuit: Saír de todos modos
+  closeWhileStartingTitle: O servidor está a iniciar
+  closeWhileStartingBody: Un servidor dedicado está a iniciarse. Se saíres agora, o lanzamento interrumperase e o servidor pode que non complete o inicio.
   launch: Launch server
   stop: Stop server
   acceptingMinecraftVersion: Accepteert Minecraft Versie
@@ -1809,6 +1821,23 @@ server:
   clearLog: Limpar rexistro
   log: Rexistro do servidor
   logWaiting: Agardando pola saída do servidor...
+  installPack: 'Instalar servidor'
+  command: 'Comando do servidor'
+  sendCommand: 'Enviar'
+  processExited: 'O proceso do servidor rematou ({status}).'
+  packVersionsHint: 'O servidor está instalado e listo para iniciarse.'
+  packBundledHint: 'Os ficheiros do servidor aínda non están instalados. Usa Instalar para descargalos, ou inicia o servidor para se instalen no primeiro inicio.'
+  packLoaderHint: 'Este paquete precisa dun cargador de mods. Selecciona as versións de Minecraft e do cargador requiridas; o cargador instalarase ao iniciar o servidor.'
+  packLoaderIncomplete: 'A instalación do servidor foi interrompida ou fallou. Usa Instalar para volvela a intentarlo coa mesma versión.'
+  copyAddress: 'Copiar enderezo'
+  difficulty: 'Dificultade'
+  failedToStart: 'O servidor pechouse de forma inesperada. Comproba o rexistro de arriba e o cartafol crash-reports para máis detalles.'
+  forceStop: 'Forzar a detención'
+  tabTitle: 'Servidor dedicado'
+  portInUse: 'O porto {port} xa está en uso. O servidor podería non iniciarse.'
+  propertiesSaved: 'Gardado.'
+  propertiesTitle: 'Propiedades do servidor'
+  whitelist: 'Lista branca'
   remoteActionSuccess: Done.
   remoteAdmin: Administración de servidor remoto
   remoteAuthMethod: Autenticación
@@ -2595,6 +2624,7 @@ shared:
   enable: Inschakelen
   filter: Filter
   install: Installeren
+  installing: 'Instalando'
   installed: Geïnstalleerd
   keepSelected: Geselecteerde Behouden
   manage: Beheren

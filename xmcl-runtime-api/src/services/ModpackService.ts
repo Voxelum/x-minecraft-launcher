@@ -251,6 +251,14 @@ export interface ModpackService {
    * @returns The installed modpack path
    */
   installModapckFromMarket(options: InstallMarketOptions): Promise<string[]>
+  /** Download the server archive associated with a CurseForge modpack file. */
+  downloadCurseforgeServerPack(modId: number, fileId: number): Promise<string>
+  /** Install a CurseForge server pack as a separate server instance. */
+  installCurseforgeServerPack(modId: number, fileId: number): Promise<string>
+  /** Install the server-compatible files of a Modrinth modpack version as a separate server instance. */
+  installModrinthServerPack(projectId: string, versionId: string): Promise<string>
+  /** Install a local server pack archive (zip) as a separate server instance. */
+  installLocalServerPack(archive: string, options?: { name?: string }): Promise<string>
   /**
    * Export the instance as an curseforge/modrinth/mcbbs modpack
    * @param options The curseforge/modrinth/mcbbs modpack export options

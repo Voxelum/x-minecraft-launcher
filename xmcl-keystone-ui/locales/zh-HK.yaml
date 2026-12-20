@@ -321,6 +321,7 @@ baseSetting:
     saved: 已儲存
     status: 狀態
     stopped: 未运行
+    starting: 啟動中
     vanilla: 原版
 browseApp:
   createShortcut: 建立捷徑
@@ -603,6 +604,7 @@ help: 幫助
 home: 主頁
 import: 匯入
 importServerModpack:
+  name: 匯入伺服器模組包
 importModpack:
   fromFileSubtitle: 選擇 .zip 或 .mrpack 檔案
   fromUrl: 透過連結 / URL...
@@ -817,6 +819,9 @@ instanceUpdate:
   title: 更新實例
   update: 開始更新實例
 instances:
+  tabClient: 用戶端
+  tabServer: 伺服器
+  createServer: 建立伺服器
   add: 建立實例
   addCurseForgeDescription: |-
     從 CurseForge 儲存資料夾匯入。
@@ -894,6 +899,8 @@ launch:
   launchAnyway: 直接啟動
   launchAs: 以其他帳戶啟動
   launchTo: 啟動至…
+  stop: 停止
+  stopServer: 停止本地伺服器
 launchBlocked:
   launchBadVersion:
     description: 版本 {version} 嘅 JSON 內有無法解析嘅庫，也許你需要重新安裝此版本？
@@ -2017,6 +2024,11 @@ search:
   noResults: 找唔到結果
   pageSize: 每頁結果數
 server:
+  closeWhileRunningTitle: 伺服器仍在執行
+  closeWhileRunningBody: 仍有专用伺服器在執行。如果現在離開，它會在背景繼續執行，且重新開啟啟動器後將無法再對其進行管理。您需要手動停止它，例如使用系統的工作管理員。
+  closeWhileRunningQuit: 仍然離開
+  closeWhileStartingTitle: 伺服器正在啟動
+  closeWhileStartingBody: 专用伺服器正在啟動。如果現在離開，啟動過程將被中斷，伺服器可能無法完成啟動。
   launch: 啟動伺服端
   stop: 停止伺服端
   acceptingMinecraftVersion: 接受 Minecraft 版本
@@ -2065,6 +2077,23 @@ server:
   clearLog: 清空日志
   log: 伺服端日志
   logWaiting: 啟動伺服端后，输出将显示在这里。
+  installPack: '安裝伺服端'
+  command: '伺服端指令'
+  sendCommand: '傳送'
+  processExited: '伺服端程序已結束（{status}）。'
+  packVersionsHint: '伺服器已安裝，可以啟動。'
+  packBundledHint: '伺服器檔案尚未安裝。使用「安裝」按鈕下載,或在啟動伺服器時於首次啟動自動安裝。'
+  packLoaderHint: '此模組包需要模組載入器。請選擇所需的 Minecraft 與載入器版本；載入器將於伺服器啟動時安裝。'
+  packLoaderIncomplete: '伺服器安裝被中斷或失敗。使用「安裝」按鈕以相同版本重試。'
+  copyAddress: '複製位址'
+  difficulty: '難度'
+  failedToStart: '伺服器意外結束。請查看上方記錄和 crash-reports 資料夾以了解更多。'
+  forceStop: '強制停止'
+  tabTitle: '专用服务器'
+  portInUse: '連接埠 {port} 已被使用。伺服器可能無法啟動。'
+  propertiesSaved: '已儲存。'
+  propertiesTitle: '伺服器屬性'
+  whitelist: '白名單'
   remoteActionSuccess: 操作完成。
   remoteAdmin: SSH 伺服端
   remoteAuthMethod: 身份驗證
@@ -2771,6 +2800,7 @@ shared:
   enable: 啟用
   filter: 搜尋
   install: 安裝
+  installing: '正在安裝'
   installed: 已安裝
   keepSelected: 保持選擇
   manage: 管理

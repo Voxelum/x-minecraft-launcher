@@ -29,6 +29,8 @@ vi.mock('~/service', () => ({
 }))
 vi.mock('../app/LauncherApp', () => ({ LauncherApp: class {} }))
 vi.mock('./VersionService', () => ({ VersionService: class {} }))
+vi.mock('~/instance/InstanceService', () => ({ InstanceService: class {} }))
+vi.mock('~/install/VersionMetadataService', () => ({ VersionMetadataService: class {} }))
 vi.mock('~/user', () => ({ kUserTokenStorage: Symbol('kUserTokenStorage') }))
 vi.mock('~/encoding', () => ({ kEncodingWorker: Symbol('kEncodingWorker') }))
 vi.mock('~/user/YggdrasilSeriveRegistry', () => ({ kYggdrasilSeriveRegistry: Symbol('kYggdrasilSeriveRegistry') }))
@@ -81,7 +83,7 @@ describe('LaunchService demo mode option generation', () => {
       side: 'client',
       version: '1.21.4',
       gameDirectory: '/minecraft/instances/test',
-      java: '/usr/bin/java',
+      java: process.execPath,
       user: {
         id: 'ms-user-id',
         username: 'demo@example.invalid',
@@ -107,7 +109,7 @@ describe('LaunchService demo mode option generation', () => {
       side: 'client',
       version: '1.21.4',
       gameDirectory: '/minecraft/instances/test',
-      java: '/usr/bin/java',
+      java: process.execPath,
       user: {
         id: 'ms-user-id',
         username: 'paid@example.invalid',
@@ -135,7 +137,7 @@ describe('LaunchService demo mode option generation', () => {
       side: 'client',
       version: '1.21.4',
       gameDirectory: '/minecraft/instances/test',
-      java: '/usr/bin/java',
+      java: process.execPath,
       user: {
         id: 'offline-id',
         username: 'OfflinePlayer',

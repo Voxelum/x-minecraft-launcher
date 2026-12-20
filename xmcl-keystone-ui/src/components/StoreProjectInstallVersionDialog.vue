@@ -96,18 +96,32 @@
             :version="selectedDetail.version"
             no-click
           >
-            <v-btn
-              data-testid="install-version-confirm"
-              color="primary"
-              variant="flat"
-              rounded="pill"
-              size="large"
-              prepend-icon="file_download"
-              :loading="installing"
-              @click="emit('install', selectedDetail.version)"
-            >
-              {{ t('shared.install') }}
-            </v-btn>
+            <div class="flex gap-2">
+              <v-btn
+                v-if="selectedDetail.version.serverPack"
+                color="primary"
+                variant="tonal"
+                rounded="pill"
+                size="large"
+                prepend-icon="dns"
+                :loading="installing"
+                @click="emit('install-server', selectedDetail.version)"
+              >
+                {{ t('server.installPack') }}
+              </v-btn>
+              <v-btn
+                data-testid="install-version-confirm"
+                color="primary"
+                variant="flat"
+                rounded="pill"
+                size="large"
+                prepend-icon="file_download"
+                :loading="installing"
+                @click="emit('install', selectedDetail.version)"
+              >
+                {{ t('shared.install') }}
+              </v-btn>
+            </div>
           </StoreProjectInstallVersionDialogVersion>
         </div>
 
@@ -250,6 +264,7 @@ export interface StoreProjectVersion {
   game_versions: string[]
   loaders: string[]
   date_published?: string
+  serverPack?: boolean
 }
 
 export interface StoreProjectVersionDetail {
@@ -275,7 +290,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
-const emit = defineEmits(['install', 'update:modelValue'])
+const emit = defineEmits(['install', 'install-server', 'update:modelValue'])
 
 const gameVersions = computed(() => {
   const result = [] as string[]

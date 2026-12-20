@@ -220,6 +220,7 @@ baseSetting:
     saved: 保存済み
     status: 状態
     stopped: 停止
+    starting: 起動中
     vanilla: バニラ
 browseApp:
   createShortcut: ショートカットを作成
@@ -488,6 +489,7 @@ help: ヘルプ
 home: ホーム
 import: インポート
 importServerModpack:
+  name: サーバーMod パックをインポート
 importModpack:
   fromFileSubtitle: .zip または .mrpack ファイルを選択
   fromUrl: リンク / URL から...
@@ -690,6 +692,9 @@ instanceUpdate:
   update: 更新を開始
   noFiles: ファイルの変更はありません
 instances:
+  tabClient: クライアント
+  tabServer: サーバー
+  createServer: サーバーを作成
   add: インスタンスを作成
   addCurseForgeDescription: |-
     Cursforge データ フォルダーからインポートします。
@@ -771,6 +776,8 @@ launch:
   launchAnyway: どちらでも走れる
   launchAs: 別のアカウントで起動
   launchTo: 起動先
+  stop: 停止
+  stopServer: Localhost Serverを終了
 launchBlocked:
   launchBadVersion:
     description: このバージョン {version} のjsonはこわれています。このバージョンを再インストールすると解決するかもしれません?
@@ -1844,6 +1851,11 @@ search:
   noResults: 結果が見つかりません
   pageSize: 1ページあたりの結果数
 server:
+  closeWhileRunningTitle: サーバーは実行中です
+  closeWhileRunningBody: 専用サーバーが実行中です。今終了すると、サーバーはバックグラウンドで実行され続け、ランチャーを再度開いても管理できなくなります。手動で停止する必要があります（システムタスクマネージャーなど）。
+  closeWhileRunningQuit: それでも終了
+  closeWhileStartingTitle: サーバーは起動中です
+  closeWhileStartingBody: 専用サーバーが起動中です。今終了すると、起動処理が中断され、サーバーが起動を完了できない場合があります。
   launch: サーバーを起動
   stop: サーバーを停止
   acceptingMinecraftVersion: Minecraftバージョンを使用中
@@ -1892,6 +1904,23 @@ server:
   clearLog: ログをクリア
   log: サーバーログ
   logWaiting: サーバー出力は起動後にここに表示されます。
+  installPack: 'サーバーをインストール'
+  command: 'サーバーコマンド'
+  sendCommand: '送信'
+  processExited: 'サーバープロセスが終了しました ({status})。'
+  packVersionsHint: 'サーバーはインストール済みで、起動できます。'
+  packBundledHint: 'サーバーファイルはまだインストールされていません。「インストール」でダウンロードするか、サーバーを起動すると初回起動時にインストールされます。'
+  packLoaderHint: 'このパックにはModローダーが必要です。必要な Minecraft とローダーのバージョンを選択してください。ローダーはサーバー起動時にインストールされます。'
+  packLoaderIncomplete: 'サーバーのインストールが中断または失敗しました。「インストール」で同じバージョンを再試行してください。'
+  copyAddress: 'アドレスをコピー'
+  difficulty: '難易度'
+  failedToStart: 'サーバーが予期せず終了しました。詳細は上のログと crash-reports フォルダを確認してください。'
+  forceStop: '強制停止'
+  tabTitle: '専用サーバー'
+  portInUse: 'ポート {port} はすでに使用されています。サーバーが起動できない可能性があります。'
+  propertiesSaved: '保存しました。'
+  propertiesTitle: 'サーバープロパティ'
+  whitelist: 'ホワイトリスト'
   remoteActionSuccess: Done.
   remoteAdmin: リモートサーバー管理
   remoteAuthMethod: 認証方式
@@ -2685,6 +2714,7 @@ shared:
   enable: 有効化
   filter: フィルター
   install: インストール
+  installing: 'インストール中'
   installed: インストール済み
   keepSelected: 選択したままにする
   manage: 管理

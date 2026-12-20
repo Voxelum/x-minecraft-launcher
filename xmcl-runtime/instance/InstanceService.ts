@@ -8,6 +8,8 @@ import {
   InstanceSchema,
   computeInstanceEditChanges,
   createInstance,
+  createServerInstance,
+  ServerInstanceSchema,
   type EditInstanceOptions,
   DuplicateInstanceTrackerEvents,
 } from '@xmcl/instance'
@@ -45,6 +47,7 @@ import { getTracker } from '~/util/taskHelper'
 import { getJavaReferenceGate } from '~/java/javaReferenceGate'
 
 const INSTANCES_FOLDER = 'instances'
+const SERVER_INSTANCES_FOLDER = 'server_instances'
 
 /**
  * Provide instance splitting service. It can split the game into multiple environment and dynamically deploy the resource to run.
@@ -91,13 +94,21 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         for (const p of instanceConfig.excludedInstancePaths) {
           this.#excludedPaths.add(this.#toComparePath(p))
         }
-        const managed = (await readdirEnsured(this.getPathUnder())).map((p) => this.getPathUnder(p))
+        const serverInstancesPath = join(this.app.appDataPath, 'server-instances.json')
+        const serverConfig = await readJson(serverInstancesPath)
+          .then(InstancesSchema.parse)
+          .catch(() => InstancesSchema.parse({}))
+        const serverExternal = serverConfig.instances.map(p => isAbsolute(p) ? p : this.getServerPathUnder(p))
+        const managed = [
+          ...(await readdirEnsured(this.getPathUnder())).map(p => this.getPathUnder(p)),
+          ...(await readdirEnsured(this.getServerPathUnder())).map(p => this.getServerPathUnder(p)),
+        ]
 
         this.log(
           `Found ${managed.length} managed instances and ${instanceConfig.instances.length} external instances.`,
         )
 
-        const all = [...new Set([...instanceConfig.instances, ...managed])]
+        const all = [...new Set([...instanceConfig.instances, ...serverExternal, ...managed])]
         const staleInstances = new Set<string>()
 
         const rename: [string, string][] = []
@@ -118,23 +129,17 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           }),
         )
 
-        const normalizeInstancePath = (path: string) => {
-          if (this.isUnderManaged(path)) {
-            const relativePath = relative(this.getPathUnder(), path)
-            return relativePath
-          }
-          return path
-        }
+        const normalizeInstancePath = (path: string) => this.normalizeClientInstancePath(path)
 
         const selectedInstance = instanceConfig.selectedInstance || ''
         this.selectedInstance = selectedInstance
 
         const groups = instanceConfig.groups.map((g) =>
           typeof g === 'string'
-            ? this.getPathUnder(g)
+            ? (isAbsolute(g) ? g : this.getPathUnder(g))
             : {
                 ...g,
-                instances: g.instances.map((s) => this.getPathUnder(s)),
+                instances: g.instances.map((s) => isAbsolute(s) ? s : this.getPathUnder(s)),
               },
         )
 
@@ -196,11 +201,17 @@ export class InstanceService extends StatefulService<InstanceState> implements I
             linkedDirectories: instanceConfig.linkedDirectories,
             excludedInstancePaths: [...this.#excludedPaths],
           })
+          await writeJson(serverInstancesPath, {
+            instances: serverExternal
+              .filter((p) => !staleInstances.has(p))
+              .map(p => this.normalizeServerInstancePath(p)),
+          })
         }
 
         const gate = getRestoreGate(app)
         const metadataWriter = gate.writer(async () => {
           await writeFile(instancesPath, this.prepareRestoreInstances([]))
+          await writeFile(serverInstancesPath, this.prepareServerInstances())
         })
         this.#scheduleMetadataWrite = () => metadataWriter.schedule()
         this.state.subscribe('instanceGroupsSet', () => metadataWriter.schedule())
@@ -218,7 +229,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
             writer = gate.writer(async () => {
               const inst = this.state.all[path]
               if (!inst) return
-              const persisted = { ...inst, icon: serializeInstanceIcon(inst.icon, path) }
+              const metadata = { ...inst, icon: serializeInstanceIcon(inst.icon, path) }
+              const persisted = inst.instanceType === 'serverInstance' ? ServerInstanceSchema.parse(metadata) : metadata
               await writeFile(join(path, 'instance.json'), JSON.stringify(persisted, null, 2))
               this.log(`Saved instance ${path}`)
             }, 0, 'java-update')
@@ -258,22 +270,45 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   }
 
   prepareRestoreInstances(incoming: RestoreInstancePlan[]): Buffer {
-    const root = resolve(this.getPathUnder())
-    const normalize = (path: string) => {
-      const full = resolve(path)
-      return full === root || full.startsWith(root + sep) ? relative(root, full) : path
-    }
+    const normalize = (path: string) => this.normalizeClientInstancePath(path)
     const nonLinkedInstances = this.state.instances
+      .filter(i => i.instanceType !== 'serverInstance' && !this.#isOwnedByLinkedDirectory(i.path))
       .map(i => i.path)
-      .filter(p => !this.#isOwnedByLinkedDirectory(p))
     const data = InstancesSchema.parse({
       selectedInstance: normalize(this.selectedInstance),
-      instances: [...new Set([...nonLinkedInstances, ...incoming.map(i => i.path)])].map(normalize),
+      instances: [...new Set([
+        ...nonLinkedInstances,
+        ...incoming.filter(i => i.data.instanceType !== 'serverInstance').map(i => i.path),
+      ])].map(normalize),
       groups: this.state.groups.map(g => typeof g === 'string' ? normalize(g) : { ...g, instances: g.instances.map(normalize) }),
       linkedDirectories: this.state.linkedDirectories,
       excludedInstancePaths: [...this.#excludedPaths],
     })
     return Buffer.from(JSON.stringify(data, null, 2))
+  }
+
+  /** Serialize the standalone server list, kept separate from instances.json. */
+  prepareServerInstances(): Buffer {
+    const data = InstancesSchema.parse({
+      instances: this.state.instances
+        .filter(i => i.instanceType === 'serverInstance' && !this.#isOwnedByLinkedDirectory(i.path))
+        .map(i => this.normalizeServerInstancePath(i.path)),
+    })
+    return Buffer.from(JSON.stringify({ instances: data.instances }, null, 2))
+  }
+
+  private normalizeClientInstancePath(path: string) {
+    const full = resolve(path)
+    const root = resolve(this.getPathUnder())
+    if (full === root || full.startsWith(root + sep)) return relative(root, full)
+    return path
+  }
+
+  private normalizeServerInstancePath(path: string) {
+    const full = resolve(path)
+    const root = resolve(this.getServerPathUnder())
+    if (full === root || full.startsWith(root + sep)) return relative(root, full)
+    return path
   }
 
   publishRestoreInstances(incoming: RestoreInstancePlan[]) {
@@ -315,18 +350,26 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     return this.getPath(INSTANCES_FOLDER, ...ps)
   }
 
-  private getCandidatePath(name: string) {
-    const candidate = this.getPathUnder(filenamify(name, { replacement: '_' }))
+  protected getServerPathUnder(...ps: string[]) {
+    return this.getPath(SERVER_INSTANCES_FOLDER, ...ps)
+  }
+
+  private getCandidatePath(name: string, type?: InstanceDataWithTime['instanceType']) {
+    const root = type === 'serverInstance' ? this.getServerPathUnder() : this.getPathUnder()
+    const candidate = join(root, filenamify(name, { replacement: '_' }))
     if (!existsSync(candidate)) {
       return candidate
-    } else {
-      // find the first available path
-      let i = 1
-      while (existsSync(candidate + i)) {
-        i++
-      }
-      return candidate + i
     }
+    // Folder collision: append a readable " (n)" suffix so the folder — and
+    // the display name synced from it — stays human-differentiable instead
+    // of producing a bare "Name1" that is indistinguishable from "Name".
+    let i = 2
+    let next = `${candidate} (${i})`
+    while (existsSync(next)) {
+      i++
+      next = `${candidate} (${i})`
+    }
+    return next
   }
 
   registerRemoveHandler(path: string, handler: () => Promise<void> | void): () => void {
@@ -355,7 +398,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       path = this.getPathUnder(path)
     }
 
-    let option: InstanceDataWithTime
+    let instance: ReturnType<typeof createInstance>
 
     if (!(await isDirectory(path))) {
       return false
@@ -363,25 +406,27 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
     this.log(`Start load instance under ${path}`)
     try {
-      option = await readJson(join(path, 'instance.json')).then(InstanceSchema.parse)
+      const metadata = await readJson(join(path, 'instance.json'))
+      const option = metadata?.instanceType === 'serverInstance'
+        ? ServerInstanceSchema.parse(metadata)
+        : InstanceSchema.parse(metadata)
       delete option.path
+      if (option.instanceType === 'serverInstance') {
+        const server = createServerInstance(option, () => path, this.versionMetadataService.getLatestRelease, false)
+        instance = { ...InstanceSchema.parse(server), path: server.path }
+      } else {
+        instance = createInstance(option, () => path, this.versionMetadataService.getLatestRelease, false)
+      }
     } catch (e) {
       this.warn(`Cannot load instance json ${path}`)
       this.warn(e)
       return false
     }
 
-    // Fix the wrong path if user set the name start/end with space
-    const instance = createInstance(
-      option,
-      () => path,
-      this.versionMetadataService.getLatestRelease,
-      false,
-    )
     instance.path = path
 
     const name = instance.name
-    const expectPath = this.getPathUnder(filenamify(name, { replacement: '_' }))
+    const expectPath = join(instance.instanceType === 'serverInstance' ? this.getServerPathUnder() : this.getPathUnder(), filenamify(name, { replacement: '_' }))
 
     try {
       if (this.isUnderManaged(path) && expectPath !== path && !existsSync(expectPath)) {
@@ -419,18 +464,36 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       throw new TypeError('payload.name should not be empty!')
     }
 
-    const instance = createInstance(
-      payload,
-      (v) => this.getCandidatePath(v),
-      this.versionMetadataService.getLatestRelease,
-    )
+    let folderCollided = false
+    const candidatePath = (name: string) => {
+      const candidate = this.getCandidatePath(name, payload.instanceType)
+      folderCollided = basename(candidate) !== filenamify(name, { replacement: '_' })
+      return candidate
+    }
+    let instance: ReturnType<typeof createInstance>
+    if (payload.instanceType === 'serverInstance') {
+      const server = createServerInstance(payload, candidatePath, this.versionMetadataService.getLatestRelease)
+      instance = { ...InstanceSchema.parse(server), path: server.path }
+    } else {
+      instance = createInstance(payload, candidatePath, this.versionMetadataService.getLatestRelease)
+    }
+    if (folderCollided) {
+      // The generated folder collided and gained a " (n)" suffix; keep the
+      // display name in sync so instances created over an existing name stay
+      // human-differentiable instead of sharing an identical title.
+      instance.name = basename(instance.path)
+    }
+
+    if (instance.instanceType === 'serverInstance' && dirname(resolve(instance.path)) !== resolve(this.getServerPathUnder())) {
+      throw new TypeError('Server instances must be created directly under server_instances')
+    }
 
     if (!isPathDiskRootPath(instance.path)) {
       await ensureDir(instance.path).catch(() => undefined)
     }
 
     const isBedrock = instance.edition === 'bedrock'
-    if (!isBedrock) {
+    if (!isBedrock && instance.instanceType !== 'serverInstance') {
       const forceFolder = true
       if (forceFolder || payload.resourcepacks) {
         await ensureDir(join(instance.path, 'resourcepacks')).catch(() => undefined)
@@ -447,10 +510,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       return ''
     })
 
-    await writeJson(join(instance.path, 'instance.json'), {
+    const metadata = {
       ...instance,
       icon: serializeInstanceIcon(instance.icon, instance.path),
-    })
+    }
+    await writeJson(join(instance.path, 'instance.json'), instance.instanceType === 'serverInstance' ? ServerInstanceSchema.parse(metadata) : metadata)
     this.state.instanceAdd(instance)
 
     this.log('Created instance with option')
@@ -555,7 +619,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     }
 
     const instance = this.state.all[path]
-    const newPath = this.getCandidatePath(instance.name || basename(path))
+    const newPath = this.getCandidatePath(instance.name || basename(path), instance.instanceType)
     const newName = basename(newPath)
 
     await this.createInstance({
@@ -626,8 +690,12 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   /**
    * Delete the managed instance from the disk
    * @param path The instance path
+   * @param savesAction What to do with the instance's local saves when the
+   * deletion turns out to be permanent (no system trash). `'moveToShared'`
+   * rescues the worlds into the shared saves pool, `'delete'` removes them
+   * with the instance. Ignored when the folder goes through the trash.
    */
-  async deleteInstance(path: string, deleteData = true) {
+  async deleteInstance(path: string, deleteData = true, savesAction: 'moveToShared' | 'delete' = 'moveToShared') {
     await this.initialize()
     requireString(path)
 
@@ -684,9 +752,17 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           }
 
           if (deleteData) {
-            await this.moveSavesToShared(path)
             try {
-              await rm(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
+              await this.app.deletePathToTrashOrRemove(path, async () => {
+                // The deletion is permanent, so optionally rescue the worlds
+                // into the shared saves pool first. When the folder goes
+                // through the trash instead, the saves travel with it and a
+                // restore from the trash brings them back in place.
+                if (savesAction === 'moveToShared' && instance?.instanceType !== 'serverInstance') {
+                  await this.moveSavesToShared(path)
+                }
+                await rm(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
+              })
             } catch (e) {
               if (isSystemError(e) && (e.code === ENOENT_ERROR || e.code === 'EPERM')) {
                 this.warn(`Fail to remove instance ${path}: ${e}`)
@@ -729,7 +805,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
     requireObject(options)
 
-    const instancePath = options.instancePath
+    let instancePath = options.instancePath
 
     if (!instancePath) {
       return
@@ -756,11 +832,33 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
     if (options.name) {
       if (this.isUnderManaged(instancePath)) {
-        const newPath = join(dirname(instancePath), options.name)
+        const newPath = join(dirname(instancePath), filenamify(options.name, { replacement: '_' }))
         if (newPath !== instancePath) {
           if (this.state.instances.some((i) => i.path === newPath)) {
-            options.name = undefined
+            // Drop the key entirely: leaving `name: undefined` in place would
+            // still let the schema default (`''`) flow into the edit and
+            // wipe the current name out.
+            delete options.name
             this.error(new AnyError('InstanceNameDuplicatedError'))
+          } else if (!existsSync(newPath)) {
+            // Rename the folder right away so the UI and the disk stay in
+            // sync. Previously this migration only happened on the next
+            // launcher start (see `loadInstance`), which left the folder
+            // name stale until then.
+            try {
+              this.log(`Migrate instance ${instancePath} -> ${newPath}`)
+              await rename(instancePath, newPath)
+              this.state.instanceMove({ from: instancePath, to: newPath })
+              this.#onRenamedInstancePath?.(instancePath, newPath)
+              if (this.selectedInstance === instancePath) {
+                this.selectedInstance = newPath
+              }
+              this.#scheduleMetadataWrite?.()
+              instancePath = newPath
+            } catch (e) {
+              this.warn(`Fail to rename instance ${instancePath} -> ${newPath}`)
+              this.warn(e)
+            }
           }
         }
       }
@@ -796,7 +894,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   }
 
   isUnderManaged(path: string) {
-    return resolve(path).startsWith(resolve(this.getPathUnder()))
+    const full = resolve(path)
+    return [this.getPathUnder(), this.getServerPathUnder()].some(root => full.startsWith(resolve(root) + sep))
   }
 
   async acquireInstanceById(id: string): Promise<string> {

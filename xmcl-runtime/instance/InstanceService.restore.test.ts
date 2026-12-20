@@ -14,7 +14,7 @@ const { InstanceService } = await import('./InstanceService')
 const roots: string[] = []
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))) })
 
-async function fixture() {
+async function fixture(setup?: (root: string) => Promise<void>) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'xmcl-restore-instance-')))
   roots.push(root)
   const original = join(root, 'instances', 'original')
@@ -23,6 +23,7 @@ async function fixture() {
   await writeJson(join(root, 'instances.json'), {
     selectedInstance: 'original', instances: ['original'], groups: [{ id: 'group', name: 'Group', color: '', instances: ['original'] }],
   })
+  await setup?.(root)
   const disposers: Array<() => Promise<void> | void> = []
   const logger = { log: vi.fn(), warn: vi.fn(), error: vi.fn() }
   const app = {
@@ -52,6 +53,57 @@ test('prepares relative launcher metadata without loading, renaming or writing p
   expect(f.service.state.instances).toHaveLength(1)
   expect(await pathExists(incoming[0].path)).toBe(false)
   expect(await readFile(join(f.root, 'instances.json'), 'utf8')).toBe(before)
+  await f.dispose()
+})
+
+test('creates standalone server instances separately and persists their relative location', async () => {
+  const f = await fixture()
+  const path = await f.service.createInstance({ name: 'Dedicated', instanceType: 'serverInstance' })
+  expect(path).toBe(join(f.root, 'server_instances', 'Dedicated'))
+  expect((await readJson(join(path, 'instance.json'))).instanceType).toBe('serverInstance')
+  expect(await pathExists(join(path, 'resourcepacks'))).toBe(false)
+  expect(await pathExists(join(path, 'shaderpacks'))).toBe(false)
+  const metadata = JSON.parse(f.service.prepareRestoreInstances([]).toString())
+  expect(metadata.instances).toEqual(['original'])
+  expect(JSON.parse(f.service.prepareServerInstances().toString()).instances).toEqual(['Dedicated'])
+  f.service.state.instanceEdit({ path, java: '/server/java' })
+  await getRestoreGate(f.app).flushWriters('java-update')
+  expect(await readJson(join(path, 'instance.json'))).toMatchObject({
+    instanceType: 'serverInstance',
+    java: '/server/java',
+  })
+  expect(f.service.isUnderManaged(path)).toBe(true)
+  expect(f.service.isUnderManaged(join(f.root, 'server_instances-other', 'Dedicated'))).toBe(false)
+  await expect(f.service.createInstance({
+    name: 'Invalid', instanceType: 'serverInstance', path: join(f.original, 'server'),
+  })).rejects.toThrow('server_instances')
+  await f.dispose()
+})
+
+test('loads servers and respects linked-directory exclusions when initializing', async () => {
+  const f = await fixture(async root => {
+    const server = join(root, 'server_instances', 'Dedicated')
+    const excluded = join(root, 'instances', 'hidden')
+    await ensureDir(server)
+    await ensureDir(excluded)
+    await writeJson(join(server, 'instance.json'), InstanceSchema.parse({ name: 'Dedicated', instanceType: 'serverInstance' }))
+    await writeJson(join(excluded, 'instance.json'), InstanceSchema.parse({ name: 'hidden' }))
+    await writeJson(join(root, 'server-instances.json'), { instances: ['Dedicated'] })
+    await writeJson(join(root, 'instances.json'), {
+      selectedInstance: server,
+      instances: ['original', 'hidden'],
+      groups: [server],
+      excludedInstancePaths: [excluded],
+    })
+  })
+  expect(f.service.state.all[join(f.root, 'server_instances', 'Dedicated')]?.instanceType).toBe('serverInstance')
+  expect(f.service.state.all[join(f.root, 'instances', 'hidden')]).toBeUndefined()
+  const metadata = JSON.parse(f.service.prepareRestoreInstances([]).toString())
+  expect(metadata.instances).toEqual(['original'])
+  expect(metadata.selectedInstance).toBe(join(f.root, 'server_instances', 'Dedicated'))
+  expect(metadata.groups).toEqual([join(f.root, 'server_instances', 'Dedicated')])
+  expect(metadata.excludedInstancePaths).toContain(join(f.root, 'instances', 'hidden'))
+  expect(JSON.parse(f.service.prepareServerInstances().toString()).instances).toEqual(['Dedicated'])
   await f.dispose()
 })
 

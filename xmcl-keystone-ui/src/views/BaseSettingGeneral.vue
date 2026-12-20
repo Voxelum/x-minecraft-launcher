@@ -49,7 +49,7 @@
         />
       </template>
     </SettingItem>
-    <template v-if="!isBedrock">
+    <template v-if="!isBedrock && !isStandaloneServer">
       <v-divider class="my-3" />
       <div class="base-setting-general__section-heading">
         <v-icon size="small" color="primary">flash_on</v-icon>
@@ -78,7 +78,7 @@
   </SettingCard>
 
   <SettingCard
-    v-if="isThirdparty || isElyBy"
+    v-if="!isStandaloneServer && (isThirdparty || isElyBy)"
     :title="t('setting.authenticationSettings')"
     icon="security"
   >
@@ -146,6 +146,7 @@ const {
 const { userProfile } = injection(kUserContext)
 const { instance } = injection(kInstance)
 const isBedrock = computed(() => instance.value.edition === 'bedrock')
+const isStandaloneServer = computed(() => instance.value.instanceType === 'serverInstance')
 
 const isThirdparty = computed(() => userProfile.value.authority !== AUTHORITY_MICROSOFT)
 const isElyBy = computed(() => userProfile.value.authority.startsWith('https://authserver.ely.by'))

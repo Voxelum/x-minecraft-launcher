@@ -4,7 +4,11 @@ import ts from 'typescript'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as Vue from 'vue'
 
-function setupModrinthHeader(initialRoute: { path: string; query: Record<string, string | undefined> }, isBedrock = false) {
+function setupModrinthHeader(
+  initialRoute: { path: string; query: Record<string, string | undefined> },
+  isBedrock = false,
+  instanceType = 'client',
+) {
   const route = Vue.reactive(initialRoute)
   const descriptor = parse(readFileSync(new URL('./HomeModrinthHeader.vue', import.meta.url), 'utf8')).descriptor
   const compiled = ts.transpileModule(compileScript(descriptor, { id: 'modrinth-header' }).content, {
@@ -15,6 +19,7 @@ function setupModrinthHeader(initialRoute: { path: string; query: Record<string,
     name: 'Test Instance',
     icon: '',
     edition: isBedrock ? 'bedrock' : 'java',
+    instanceType,
     runtime: { minecraft: '1.21.4' },
   })
 
@@ -98,6 +103,22 @@ describe('HomeModrinthHeader contextual primary action', () => {
   it('does not enable server contextual primary action for Bedrock instances', () => {
     const { state } = setupModrinthHeader({ path: '/base-setting', query: { target: 'server' } }, true)
     expect(state.hasContextualPrimaryAction.value).toBe(false)
+  })
+
+  it('uses dedicated server tabs and hides the client launch button for server instances', () => {
+    const { route, state } = setupModrinthHeader({ path: '/server-instance', query: {} }, false, 'serverInstance')
+
+    expect(state.tabs.value.map((tab: { to: string }) => tab.to)).toEqual(['/server-instance', '/base-setting', '/mods'])
+    // The console page provides its own start/stop control in the header slot.
+    expect(state.hasContextualPrimaryAction.value).toBe(true)
+    expect(state.showClientLaunchButton.value).toBe(false)
+
+    route.path = '/mods'
+    expect(state.hasContextualPrimaryAction.value).toBe(false)
+    expect(state.showClientLaunchButton.value).toBe(false)
+
+    route.path = '/base-setting'
+    expect(state.showClientLaunchButton.value).toBe(false)
   })
 
   it('teleports BaseSettingExtension contextual actions into the Modrinth primary action slot', () => {

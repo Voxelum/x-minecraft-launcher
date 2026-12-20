@@ -176,7 +176,7 @@
           v-for="user in otherUsers"
           :key="user.id"
           role="menuitem"
-          :title="isUserRunning(user) ? t('launch.kill') : getGameProfileName(user)"
+          :title="isUserRunning(user) ? t('launch.stop') : getGameProfileName(user)"
           :subtitle="user.username"
           @click="onLaunchAs(user)"
         >
@@ -303,6 +303,7 @@ import { kServerStatusCache } from '@/composables/serverStatus'
 import { kUserContext } from '@/composables/user';
 import { InstanceInstallDialog } from '@/composables/instanceUpdate'
 import { useInstanceVersionServerInstall } from '@/composables/instanceVersionServerInstall'
+import { markServerLaunching, unmarkServerLaunching } from '@/composables/runningServers'
 import { join } from '@/util/basename';
 import { getInstanceIcon } from '@/util/favicon';
 import { injection } from '@/util/inject'
@@ -420,8 +421,15 @@ const onStartLocalhost = async () => {
     router.push({ path: '/base-setting', query: { target: 'server' } })
     return
   }
-  const version = await installServer()
-  await launch('server', { version })
+  // Cover the server-files download phase with the quit confirmation, the
+  // same way the pre-spawn launch phase is covered.
+  markServerLaunching(path.value)
+  try {
+    const version = await installServer()
+    await launch('server', { version })
+  } finally {
+    unmarkServerLaunching(path.value)
+  }
 }
 
 const isBedrock = computed(() => isBedrockInstance(instance.value))

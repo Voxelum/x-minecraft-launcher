@@ -222,6 +222,7 @@ baseSetting:
     saved: Salvo
     status: Status
     stopped: Parado
+    starting: Iniciando
     vanilla: Vanilla
 browseApp:
   createShortcut: Criar atalho
@@ -490,6 +491,7 @@ help: Ajuda
 home: Início
 import: Importar
 importServerModpack:
+  name: Importar modpack de servidor
 importModpack:
   fromFileSubtitle: Escolha um arquivo .zip ou .mrpack
   fromUrl: Por link / URL...
@@ -690,6 +692,9 @@ instanceUpdate:
   update: Iniciar atualização
   noFiles: Nenhuma alteração de arquivo
 instances:
+  tabClient: Cliente
+  tabServer: Servidor
+  createServer: Criar servidor
   add: Criar instância
   addCurseForgeDescription: Importar da pasta de dados do CurseForge. Você precisa selecionar a pasta raiz de dados do CurseForge.
   addDescription: Criar uma nova instância a partir do zero
@@ -765,6 +770,8 @@ launch:
   launchAnyway: Iniciar mesmo assim
   launchAs: Iniciar como
   launchTo: Iniciar em
+  stop: Parar
+  stopServer: Matar Localhost Server
 launchBlocked:
   launchBadVersion:
     description: A versão {version} do JSON está corrompida. Talvez seja necessário reinstalar essa versão.
@@ -1774,6 +1781,11 @@ search:
   local: Instalado
   market: Mercado
 server:
+  closeWhileRunningTitle: O servidor ainda está em execução
+  closeWhileRunningBody: Ainda há um servidor dedicado em execução. Se você sair agora, ele continuará funcionando em segundo plano e o launcher não poderá gerenciá-lo após reabrir. Você precisará pará-lo manualmente, por exemplo com o gerenciador de tarefas do seu sistema.
+  closeWhileRunningQuit: Sair mesmo assim
+  closeWhileStartingTitle: O servidor está iniciando
+  closeWhileStartingBody: Um servidor dedicado está iniciando. Se você sair agora, o lançamento será interrompido e o servidor pode não concluir a inicialização.
   launch: Iniciar servidor
   stop: Parar servidor
   acceptingMinecraftVersion: Aceitando Versão do Minecraft
@@ -1822,6 +1834,23 @@ server:
   clearLog: Limpar log
   log: Log do servidor
   logWaiting: A saída do servidor aparecerá aqui após o lançamento.
+  installPack: 'Instalar servidor'
+  command: 'Comando do servidor'
+  sendCommand: 'Enviar'
+  processExited: 'O processo do servidor foi encerrado ({status}).'
+  packVersionsHint: 'O servidor está instalado e pronto para iniciar.'
+  packBundledHint: 'Os arquivos do servidor ainda não estão instalados. Use Instalar para baixá-los, ou inicie o servidor para que sejam instalados na primeira inicialização.'
+  packLoaderHint: 'Este pacote precisa de um mod loader. Selecione as versões necessárias do Minecraft e do loader; o loader será instalado quando o servidor iniciar.'
+  packLoaderIncomplete: 'A instalação do servidor foi interrompida ou falhou. Use Instalar para tentar novamente com a mesma versão.'
+  copyAddress: 'Copiar endereço'
+  difficulty: 'Dificuldade'
+  failedToStart: 'O servidor foi encerrado inesperadamente. Verifique o log acima e a pasta crash-reports para mais detalhes.'
+  forceStop: 'Forçar parada'
+  tabTitle: 'Servidor dedicado'
+  portInUse: 'A porta {port} já está em uso. O servidor pode não iniciar.'
+  propertiesSaved: 'Salvo.'
+  propertiesTitle: 'Propriedades do servidor'
+  whitelist: 'Lista de permissões'
   remoteActionSuccess: Done.
   remoteAdmin: Administração de Servidor Remoto
   remoteAuthMethod: Autenticação
@@ -2615,6 +2644,7 @@ shared:
   enable: Ativar
   filter: Filtro
   install: Instalar
+  installing: 'Instalando'
   installed: Instalado
   keepSelected: Manter seleção
   manage: Gerenciar

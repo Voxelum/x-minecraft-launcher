@@ -348,7 +348,7 @@ export function useModpackInstaller() {
 
         // If an instance for this modpack already exists, ask the user whether to
         // update it or create a new one instead of silently creating a duplicate.
-        const existing = findInstanceForModpack(instances.value, { upstream })
+        const existing = findInstanceForModpack(instances.value.filter(instance => instance.instanceType !== 'serverInstance'), { upstream })
         if (existing) {
           void trackFunnelStep({
             funnel: funnelCtx.funnel,

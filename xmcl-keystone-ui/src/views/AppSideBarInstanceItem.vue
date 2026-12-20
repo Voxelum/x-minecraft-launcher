@@ -14,7 +14,7 @@
       :class="{
         'sidebar-instance--active': isActive,
         'sidebar-instance--launching': isLaunching(path),
-        'sidebar-instance--running': isRunning(path),
+        'sidebar-instance--running': isRunning(path) || isServerRunning(path),
       }"
       role="button"
       tabindex="0"
@@ -49,7 +49,7 @@
           <v-progress-circular indeterminate :size="22" :width="3" color="white" />
         </span>
         <span
-          v-else-if="isRunning(path)"
+          v-else-if="isRunning(path) || isServerRunning(path)"
           class="sidebar-instance__status sidebar-instance__status--running"
         >
           <v-icon :size="14" color="white">play_arrow</v-icon>
@@ -71,6 +71,7 @@ import { kInstance } from '@/composables/instance'
 import { useInstanceContextMenuItems } from '@/composables/instanceContextMenu'
 import { kInstanceLaunchCoordinator } from '@/composables/instanceLaunchCoordinator'
 import { kLaunchButton } from '@/composables/launchButton'
+import { useRunningServers } from '@/composables/runningServers'
 import {
   useClassicSidebarTooltipDirection,
   useInjectSidebarSettings,
@@ -96,6 +97,7 @@ const { position } = useInjectSidebarSettings()
 const tooltipDirection = useClassicSidebarTooltipDirection(position)
 const { instances, selectedInstance, getInstanceDuplicateFolder } = injection(kInstances)
 const { isLaunching, isRunning, launch } = injection(kInstanceLaunchCoordinator)
+const { isServerRunning } = useRunningServers()
 const { onClick: onLaunchClick } = injection(kLaunchButton)
 const instance = computed(() => instances.value.find((i) => i.path === props.path))
 const name = computed(() => {
@@ -151,14 +153,29 @@ const navigate = () => {
   // redirect authority for client <-> server mismatches. Global pages (e.g.
   // /setting) have no instance page to keep, so return to the instance home
   // before switching.
-  if (route.matched[0]?.path !== '/') {
-    void router.push('/').then(() => select(props.path))
-  } else {
-    select(props.path)
+  const target = instances.value.find((i) => i.path === props.path)
+  // Warm the lazy dedicated-server panel chunk so switching to a server
+  // instance does not stall on the module load.
+  if (target?.instanceType === 'serverInstance') {
+    void import('./ServerInstance.vue')
   }
+  if (route.matched[0]?.path !== '/') {
+    // Global page: switch the instance first so the committed route always
+    // matches the instance type, then jump straight to the matching home --
+    // an intermediate '/' commit would mount the client overview for a
+    // server instance until the redirect corrects it.
+    select(props.path)
+    void router.replace(target?.instanceType === 'serverInstance' ? '/server-instance' : '/')
+    return
+  }
+  select(props.path)
 }
 
 const launchInstance = () => {
+  if (instance.value?.instanceType === 'serverInstance') {
+    navigate()
+    return
+  }
   void launch(props.path, async () => {
     select(props.path)
     await nextTick()
