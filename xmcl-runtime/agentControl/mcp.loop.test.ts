@@ -266,7 +266,8 @@ afterEach(async () => {
 async function boot() {
   directory = await mkdtemp(join(tmpdir(), 'xmcl-mcp-'))
   const port = new FixturePort(directory)
-  const host = new AgentControlHost(port, join(directory, 'changes'))
+  // Destructive tools ask the launcher user. This test stands in for a user who accepts.
+  const host = new AgentControlHost(port, join(directory, 'changes'), undefined, async () => 'accept')
   endpoint = await startAgentControlHttp(host)
   const origin = new URL(endpoint.url).origin
   client = new Client({ name: 'xmcl-agent-control-test', version: '0' })

@@ -72,6 +72,17 @@ Diagnostics, repair, and mod maintenance tools: `java_diagnose` checks Java comp
 
 Together Dedicated Server rental tools (requires signed-in XMCL account): `dedicated_server_catalog` lists available rental regions, recommended region, DNS base domain, and tier offers/pricing; `dedicated_server_list` lists rented servers and active allocation status; `dedicated_server_get` returns full service details and allocation state; `dedicated_server_console_read` reads recent server console lines and online players; `dedicated_server_world_download` returns a signed download URL and SHA-256 for the latest saved world snapshot. Mutating tools: `dedicated_server_create` subscribes to a new rented server (billing mutation), `dedicated_server_update` updates server name, subdomain, idle auto-stop, or `server.properties` settings, `dedicated_server_deploy_instance` deploys a local launcher instance (with automatic client-only mod filtering and CDN refs for official mods), `dedicated_server_start` starts the server (billing mutation), `dedicated_server_advance` advances a lifecycle step (`reconcile`, `bootstrap`, `release`), `dedicated_server_stop` saves the world and stops the server, `dedicated_server_console_command` executes a Minecraft console command on a running server, `dedicated_server_world_reset` wipes the saved world on a stopped server, and `dedicated_server_cancel` cancels a stopped subscription.
 
+## Confirmation for destructive tools
+
+These tools delete or irreversibly discard data: `instances_delete`, `vfs_delete`, `vfs_rm`, `version_delete`, `dedicated_server_world_reset`, and `dedicated_server_cancel`. A call from an MCP client does not run until the launcher user accepts it in the launcher's confirmation dialog, the same dialog the built-in agent uses. The dialog shows the tool name, its description, and the scalar arguments.
+
+- A decline, a closed or missing launcher window, or no answer within 60 seconds returns `denied` and changes nothing.
+- Invalid arguments are rejected by validation before the dialog opens.
+- Other tools run without a dialog.
+- A headless start with no launcher window refuses these tools. This is deliberate.
+
+This is a human check on the launcher host, not an authentication step. Anyone who can use the loopback socket can ask, and the user decides.
+
 ## Security
 
 - Without `XMCL_AGENT_CONTROL_TOKEN`, access is open to any local client because the server only listens on loopback. With it, every request needs the exact bearer token. There is no instance grant or writable-root grant.

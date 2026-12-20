@@ -2,6 +2,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { AgentControlStatus } from '@xmcl/runtime-api'
 import type { EffectiveAgentControlConfig } from './agentControlConfig'
+import type { AgentControlConfirm } from './confirmation'
 import { startAgentControlHttp, type AgentControlEndpoint } from './mcpHttp'
 import type { LauncherPort } from './port'
 import type { ControlDeps } from './registry'
@@ -23,6 +24,7 @@ export function createAgentControlRuntime(options: {
   logger: { log: (message: string) => void; warn: (message: string) => void; error: (error: Error) => void }
   createPort: () => Promise<LauncherPort>
   renderModelPreview?: RenderModelPreviewFn
+  confirm?: AgentControlConfirm
   stdio?: { input: NodeJS.ReadableStream; output: NodeJS.WritableStream }
 }): AgentControlHandle {
   let endpoint: AgentControlEndpoint | undefined
@@ -37,7 +39,7 @@ export function createAgentControlRuntime(options: {
 
   async function ensureHost() {
     if (!port) port = await options.createPort()
-    if (!host) host = new AgentControlHost(port, join(options.directory, 'changes'), options.renderModelPreview)
+    if (!host) host = new AgentControlHost(port, join(options.directory, 'changes'), options.renderModelPreview, options.confirm)
     return host
   }
 

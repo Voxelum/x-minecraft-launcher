@@ -470,6 +470,11 @@ export const pluginAgentControl: LauncherAppPlugin = (app) => {
           const agentService = await app.registry.getOrCreate(AgentService)
           return agentService.rendererBridge.renderPreview(payload, { signal })
         },
+        confirm: async (payload) => {
+          // Destructive MCP calls ask the same launcher dialog that the built-in agent uses.
+          const agentService = await app.registry.getOrCreate(AgentService)
+          return agentService.rendererBridge.confirm(payload)
+        },
         stdio: { input: process.stdin, output: process.stdout },
       })
       app.registry.register(kAgentControl, runtime)
