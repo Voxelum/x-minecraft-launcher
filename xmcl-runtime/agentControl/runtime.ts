@@ -58,6 +58,11 @@ export function createAgentControlRuntime(options: {
     requested = { host: config.host, port: config.port }
     await writeFile(endpointPath, endpoint.url, { mode: 0o600 })
     options.logger.log(`Agent control MCP listening on ${endpoint.url}${config.token ? ' (bearer token required)' : ''}`)
+    if (!config.token) {
+      options.logger.warn(
+        'Agent control MCP accepts unauthenticated requests on loopback. Set XMCL_AGENT_CONTROL_TOKEN to require a bearer token.',
+      )
+    }
     if (config.stdio && options.stdio && !stdioAttached) {
       stopStdio = await serveAgentControlStdio(control, options.stdio.input, options.stdio.output)
       stdioAttached = true
