@@ -5,7 +5,7 @@ import {
   isDeniedCommandName,
   type CommandResult,
 } from '@xmcl/runtime-api'
-import { askLauncherUser, buildConfirmationPayload, CONFIRMED_COMMANDS, type AgentControlConfirm } from './confirmation'
+import { askLauncherUser, buildConfirmationPayload, requiresMcpConfirmation, type AgentControlConfirm } from './confirmation'
 import type { LauncherPort } from './port'
 import { agentCommands, commandByName, type ControlDeps } from './registry'
 import type { RenderModelPreviewFn } from './studioCommands'
@@ -39,7 +39,7 @@ export class AgentControlHost {
     const command = commandByName(name)
     if (!command)
       return failure(agentError('denied', `Unknown command: ${name}`, { retryable: false }))
-    if (CONFIRMED_COMMANDS.has(name)) {
+    if (requiresMcpConfirmation(name, (raw ?? {}) as Record<string, unknown>)) {
       // Invalid arguments fail validation below without bothering the user.
       const valid = command.inputSchema.safeParse(raw ?? {}).success
       if (valid) {

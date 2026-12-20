@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { AgentControlHost } from './session'
-import { buildConfirmationPayload, CONFIRMED_COMMANDS } from './confirmation'
+import { buildConfirmationPayload, CONFIRMED_COMMANDS, requiresMcpConfirmation } from './confirmation'
 
 function createHost(confirm?: (payload: any) => Promise<'accept' | 'allow_all' | 'decline'>) {
   const deleteVersion = vi.fn(async () => undefined)
@@ -84,11 +84,43 @@ describe('destructive MCP tools need the launcher user to confirm', () => {
     expect(confirm).not.toHaveBeenCalled()
   })
 
+  it('asks before a non-GET fetch is sent', async () => {
+    const httpFetch = vi.fn(async () => ({ status: 200 }))
+    const host = new AgentControlHost({ httpFetch } as any, '/tmp/xmcl-changes', undefined, async () => 'decline')
+    const result = await host.call('fetch', { url: 'https://api.modrinth.com/v2/x', method: 'POST' })
+    expect(result.ok).toBe(false)
+    expect(httpFetch).not.toHaveBeenCalled()
+  })
+
   it('covers the deletion tools', () => {
-    for (const name of ['instances_delete', 'vfs_delete', 'vfs_rm', 'version_delete', 'dedicated_server_world_reset', 'dedicated_server_cancel']) {
+    for (const name of ['instances_delete', 'vfs_delete', 'version_delete', 'dedicated_server_world_reset', 'dedicated_server_cancel']) {
       expect(CONFIRMED_COMMANDS.has(name), name).toBe(true)
+      expect(requiresMcpConfirmation(name, {}), name).toBe(true)
     }
     expect(CONFIRMED_COMMANDS.has('instances_list')).toBe(false)
+  })
+})
+
+describe('requiresMcpConfirmation', () => {
+  it('asks for fetch requests that change something, not for GET', () => {
+    expect(requiresMcpConfirmation('fetch', { url: 'https://api.modrinth.com/v2/x' })).toBe(false)
+    expect(requiresMcpConfirmation('fetch', { url: 'https://api.modrinth.com/v2/x', method: 'GET' })).toBe(false)
+    expect(requiresMcpConfirmation('fetch', { url: 'https://api.modrinth.com/v2/x', method: 'post' })).toBe(true)
+    expect(requiresMcpConfirmation('fetch', { url: 'https://api.modrinth.com/v2/x', method: 'DELETE' })).toBe(true)
+  })
+
+  it('asks for vfs_rm paths that are deleted at once, not for staged mod-like paths', () => {
+    expect(requiresMcpConfirmation('vfs_rm', { path: 'mods/a.jar' })).toBe(false)
+    expect(requiresMcpConfirmation('vfs_rm', { path: '/mods/a.jar' })).toBe(false)
+    expect(requiresMcpConfirmation('vfs_rm', { path: 'resourcepacks/p.zip' })).toBe(false)
+    expect(requiresMcpConfirmation('vfs_rm', { path: 'saves/world' })).toBe(true)
+    expect(requiresMcpConfirmation('vfs_rm', { path: 'config/x.toml' })).toBe(true)
+    expect(requiresMcpConfirmation('vfs_rm', { path: 'mods/../saves/world' })).toBe(true)
+  })
+
+  it('keeps the deletion tools and ordinary tools as expected', () => {
+    expect(requiresMcpConfirmation('version_delete', { id: '1' })).toBe(true)
+    expect(requiresMcpConfirmation('capabilities', {})).toBe(false)
   })
 })
 

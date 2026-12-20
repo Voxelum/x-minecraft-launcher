@@ -74,11 +74,11 @@ Together Dedicated Server rental tools (requires signed-in XMCL account): `dedic
 
 ## Confirmation for destructive tools
 
-These tools delete or irreversibly discard data: `instances_delete`, `vfs_delete`, `vfs_rm`, `version_delete`, `dedicated_server_world_reset`, and `dedicated_server_cancel`. A call from an MCP client does not run until the launcher user accepts it in the launcher's confirmation dialog, the same dialog the built-in agent uses. The dialog shows the tool name, its description, and the scalar arguments.
+These calls change or delete data: `instances_delete`, `vfs_delete`, `version_delete`, `dedicated_server_world_reset`, and `dedicated_server_cancel` always, `fetch` with any method other than `GET`, and `vfs_rm` on paths that are deleted at once (`saves/`, `logs/`, `crash-reports/`, `config/`, `kubejs/`, and similar). `vfs_rm` paths under `mods/`, `resourcepacks/`, and `shaderpacks/` are only staged and run without a dialog. A call from an MCP client does not run until the launcher user accepts it in the launcher's confirmation dialog, the same dialog the built-in agent uses. The dialog shows the tool name, its description, and the scalar arguments.
 
 - A decline, a closed or missing launcher window, or no answer within 60 seconds returns `denied` and changes nothing.
 - Invalid arguments are rejected by validation before the dialog opens.
-- Other tools run without a dialog.
+- Other tools, including `GET` fetches and staged removals, run without a dialog.
 - A headless start with no launcher window refuses these tools. This is deliberate.
 
 This is a human check on the launcher host, not an authentication step. Anyone who can use the loopback socket can ask, and the user decides.
