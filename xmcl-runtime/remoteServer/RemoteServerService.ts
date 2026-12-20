@@ -285,7 +285,9 @@ export class RemoteServerService extends AbstractService implements IRemoteServe
         }
         return { version: 2, files }
       }
-    } catch { }
+    } catch (e) {
+      this.warn('Failed to read the remote server deployment state, starting from an empty state', e)
+    }
     return { version: 2, files: {} }
   }
 

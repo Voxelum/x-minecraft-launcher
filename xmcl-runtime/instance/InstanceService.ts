@@ -885,7 +885,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           minecraft: runtime.minecraft || '',
           modloader: this.#formatModloader(runtime),
         }
-      } catch {
+      } catch (e) {
+        this.warn('Failed to read the instance metadata of a discovered instance, using defaults', e)
       }
     }
     return {

@@ -304,7 +304,9 @@ export class ModpackService extends AbstractService implements IModpackService {
       try {
         const b = await readEntry(zip.file, zip.entries['xmcl.json'])
         xmclCache = JSON.parse(b.toString()) as SelectedXMCLFields
-      } catch {}
+      } catch (e) {
+        this.warn('Ignore unreadable xmcl.json in modpack, the upstream info will be skipped', e)
+      }
     }
 
     const hasShaderpacks = files.some((f) => f.path.startsWith('shaderpacks/'))
@@ -1709,7 +1711,9 @@ export class ModpackService extends AbstractService implements IModpackService {
         try {
           const b = await readEntry(zip.file, zip.entries['xmcl.json'])
           xmclCache = JSON.parse(b.toString()) as SelectedXMCLFields
-        } catch {}
+        } catch (e) {
+          this.warn('Ignore unreadable xmcl.json in modpack, the upstream info will be skipped', e)
+        }
       }
 
       let instanceName = instance.name

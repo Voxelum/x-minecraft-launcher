@@ -216,7 +216,9 @@ export class ProjectMappingService extends AbstractService implements IProjectMa
         if (existsSync(lockPath)) {
           rmSync(lockPath, { recursive: true })
         }
-      } catch { }
+      } catch (e) {
+        this.warn(`Failed to remove stale project mapping lock ${filePath}.lock`, e)
+      }
     }
 
     let shouldRebuild = false
