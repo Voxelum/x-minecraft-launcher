@@ -1,0 +1,208 @@
+import { createWriteStream } from 'node:fs'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pipeline } from 'node:stream/promises'
+import { ModrinthV2Client } from '@xmcl/modrinth'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ZipFile } from 'yazl'
+import { downloadModpackUrl } from './downloadModpackUrl'
+import { ModpackService } from './ModpackService'
+
+vi.mock('create-desktop-shortcuts/src/windows.vbs', () => ({ default: '' }))
+vi.mock('./downloadModpackUrl', () => ({ downloadModpackUrl: vi.fn() }))
+vi.mock('~/app', () => ({
+  Inject: () => () => {},
+  LauncherApp: class {},
+  LauncherAppKey: Symbol('LauncherAppKey'),
+  kGameDataPath: Symbol('kGameDataPath'),
+}))
+vi.mock('~/infra', () => ({ ZipManager: class {}, kTasks: Symbol('kTasks') }))
+vi.mock('~/instance', () => ({ InstanceService: class {} }))
+vi.mock('~/instanceIO', () => ({ InstanceInstallService: class {} }))
+vi.mock('~/launch', () => ({ VersionService: class {} }))
+vi.mock('~/user', () => ({ UserService: class {} }))
+vi.mock('~/market', () => ({ kMarketProvider: Symbol('kMarketProvider') }))
+vi.mock('~/network', () => ({ kDownloadOptions: Symbol('kDownloadOptions') }))
+vi.mock('~/resource', () => ({ kResourceManager: Symbol('kResourceManager'), kResourceWorker: Symbol('kResourceWorker') }))
+vi.mock('~/service', () => ({
+  ExposeServiceKey: () => () => {},
+  ServiceStateManager: class {},
+  AbstractService: class {},
+}))
+
+describe('installCurseforgeServerPack', () => {
+  const roots: string[] = []
+  afterEach(async () => {
+    await Promise.all(roots.splice(0).map(path => rm(path, { recursive: true, force: true })))
+  })
+
+  async function fixture(serverPackCreator = false) {
+    const root = await mkdtemp(join(tmpdir(), 'xmcl-server-install-'))
+    roots.push(root)
+    const archive = join(root, 'server.zip')
+    const zip = new ZipFile()
+    zip.addBuffer(Buffer.from('server only'), 'pack/server.jar')
+    zip.addBuffer(Buffer.from('server mod'), 'pack/mods/server.jar')
+    if (serverPackCreator) {
+      zip.addBuffer(Buffer.from(JSON.stringify({
+        files: [{ path: 'config/example.toml' }], minecraftVersion: '1.20.1',
+        modloader: 'Forge', modloaderVersion: '47.4.28', serverPackCreatorVersion: '8.1.2',
+      })), 'pack/manifest.json')
+      zip.addBuffer(Buffer.from('MINECRAFT_VERSION=1.20.1\nMODLOADER=Forge\nMODLOADER_VERSION=47.4.28'), 'pack/variables.txt')
+      zip.addBuffer(Buffer.from('#!/usr/bin/env bash'), 'pack/start.sh')
+    }
+    const writing = pipeline(zip.outputStream, createWriteStream(archive))
+    zip.end()
+    await writing
+    const clientPath = join(root, 'instances', 'Pack')
+    await mkdir(clientPath, { recursive: true })
+    await writeFile(join(clientPath, 'client.txt'), 'untouched')
+
+    const client = {
+      getMod: vi.fn().mockResolvedValue({ id: 1, name: 'Pack', authors: [], summary: 'Server pack' }),
+      getModFile: vi.fn().mockResolvedValue({ id: 2, modId: 1, gameVersions: ['1.20.1'] }),
+    }
+    const createInstance = vi.fn(async ({ path }: { path: string }) => path)
+    const service: ModpackService = Object.create(ModpackService.prototype)
+    Reflect.set(service, 'app', { registry: { get: vi.fn().mockResolvedValue(client) } })
+    Reflect.set(service, 'getPath', (...paths: string[]) => join(root, ...paths))
+    Reflect.set(service, 'instanceService', { createInstance })
+    service.downloadCurseforgeServerPack = vi.fn().mockResolvedValue(archive)
+    return { root, clientPath, service, createInstance }
+  }
+
+  it('extracts and registers a separate server without modifying client files', async () => {
+    const { root, clientPath, service, createInstance } = await fixture()
+    const path = await service.installCurseforgeServerPack(1, 2)
+    expect(path).toBe(join(root, 'server_instances', 'Pack Server'))
+    expect(await readFile(join(path, 'server.jar'), 'utf8')).toBe('server only')
+    expect(await readFile(join(path, 'mods', 'server.jar'), 'utf8')).toBe('server mod')
+    expect(await readdir(clientPath)).toEqual(['client.txt'])
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({
+      path, instanceType: 'serverInstance',
+      upstream: { type: 'curseforge-modpack', modId: 1, fileId: 2 },
+    }))
+    expect(await service.installCurseforgeServerPack(1, 2)).toBe(`${path}1`)
+  })
+
+  it('stores runtime versions from a ServerPackCreator manifest', async () => {
+    const { service, createInstance } = await fixture(true)
+    const path = await service.installCurseforgeServerPack(1, 2)
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({
+      path,
+      runtime: { minecraft: '1.20.1', forge: '47.4.28' },
+    }))
+    expect(await readFile(join(path, 'manifest.json'), 'utf8')).toContain('serverPackCreatorVersion')
+  })
+
+  it('removes a reserved server directory if registration fails', async () => {
+    const { root, service, createInstance } = await fixture()
+    createInstance.mockRejectedValueOnce(new Error('registration failed'))
+    await expect(service.installCurseforgeServerPack(1, 2)).rejects.toThrow('registration failed')
+    expect(await readdir(join(root, 'server_instances'))).toEqual([])
+  })
+})
+
+describe('installModrinthServerPack', () => {
+  const roots: string[] = []
+  afterEach(async () => {
+    await Promise.all(roots.splice(0).map(path => rm(path, { recursive: true, force: true })))
+  })
+
+  it('detects a bundled loader that the manifest does not declare', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'xmcl-modrinth-server-'))
+    roots.push(root)
+    // Build a .mrpack whose index only declares Minecraft; the Forge library
+    // ships through server-overrides, like many real server packs do.
+    const archive = join(root, 'pack.mrpack')
+    const zip = new ZipFile()
+    zip.addBuffer(Buffer.from(JSON.stringify({
+      formatVersion: 1,
+      game: 'minecraft',
+      name: 'Project Infinity',
+      versionId: '0.1',
+      dependencies: { minecraft: '1.20.1' },
+      files: [],
+    })), 'modrinth.index.json')
+    zip.addBuffer(Buffer.from('forge jar'), 'server-overrides/libraries/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28.jar')
+    const writing = pipeline(zip.outputStream, createWriteStream(archive))
+    zip.end()
+    await writing
+
+    const client = {
+      getProject: vi.fn().mockResolvedValue({ id: 'p1', title: 'Project Infinity', description: 'x' }),
+      getProjectVersion: vi.fn().mockResolvedValue({
+        project_id: 'p1',
+        files: [{ primary: true, url: 'https://example.invalid/pack.mrpack', filename: 'pack.mrpack' }],
+      }),
+    }
+    const createInstance = vi.fn(async ({ path }: { path: string }) => path)
+    const service: ModpackService = Object.create(ModpackService.prototype)
+    Reflect.set(service, 'app', {
+      registry: { get: vi.fn(async (key: unknown) => (key === ModrinthV2Client ? client : {})) },
+    })
+    Reflect.set(service, 'getPath', (...paths: string[]) => join(root, ...paths))
+    Reflect.set(service, 'instanceService', { createInstance })
+    vi.mocked(downloadModpackUrl).mockResolvedValue(archive)
+
+    const path = await service.installModrinthServerPack('p1', 'v1')
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({
+      path,
+      instanceType: 'serverInstance',
+      runtime: expect.objectContaining({ minecraft: '1.20.1', forge: '47.4.28' }),
+    }))
+  })
+})
+
+describe('installLocalServerPack', () => {
+  const roots: string[] = []
+  afterEach(async () => {
+    await Promise.all(roots.splice(0).map(path => rm(path, { recursive: true, force: true })))
+  })
+
+  async function fixture(wrapper: boolean, loader: boolean, archiveName = 'My Pack.zip') {
+    const root = await mkdtemp(join(tmpdir(), 'xmcl-local-server-'))
+    roots.push(root)
+    const archive = join(root, archiveName)
+    const prefix = wrapper ? 'My Pack/' : ''
+    const zip = new ZipFile()
+    zip.addBuffer(Buffer.from('server mod'), `${prefix}mods/example.jar`)
+    if (loader) zip.addBuffer(Buffer.from('x'), `${prefix}forge-1.20.1-47.2.0-installer.jar`)
+    if (wrapper) zip.addBuffer(Buffer.from('#!/usr/bin/env bash'), `${prefix}start.sh`)
+    const writing = pipeline(zip.outputStream, createWriteStream(archive))
+    zip.end()
+    await writing
+    const createInstance = vi.fn(async ({ path }: { path: string }) => path)
+    const service: ModpackService = Object.create(ModpackService.prototype)
+    Reflect.set(service, 'getPath', (...paths: string[]) => join(root, ...paths))
+    Reflect.set(service, 'instanceService', { createInstance })
+    return { root, service, createInstance, archive }
+  }
+
+  it('strips the wrapper directory and registers a server instance with the detected runtime', async () => {
+    const { root, service, createInstance, archive } = await fixture(true, true)
+    const path = await service.installLocalServerPack(archive)
+    expect(path).toBe(join(root, 'server_instances', 'My Pack'))
+    expect(await readFile(join(path, 'mods', 'example.jar'), 'utf8')).toBe('server mod')
+    expect(createInstance).toHaveBeenCalledWith(expect.objectContaining({
+      path,
+      name: 'My Pack',
+      instanceType: 'serverInstance',
+      runtime: { minecraft: '1.20.1', forge: '47.2.0' },
+    }))
+  })
+
+  it('honours an explicit name and omits the runtime when nothing is detectable', async () => {
+    const { root, service, createInstance } = await fixture(false, false, 'whatever.zip')
+    const path = await service.installLocalServerPack(join(root, 'whatever.zip'), { name: 'Custom Server' })
+    expect(path).toBe(join(root, 'server_instances', 'Custom Server'))
+    const payload = createInstance.mock.calls[0][0] as Record<string, unknown>
+    expect(payload).toEqual(expect.objectContaining({
+      path,
+      name: 'Custom Server',
+      instanceType: 'serverInstance',
+    }))
+    expect(payload).not.toHaveProperty('runtime')
+  })
+})
