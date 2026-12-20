@@ -135,6 +135,7 @@ onMounted(() => {
 
 <style scoped>
 .market-search-field {
-  backdrop-filter: blur(var(--blur-card));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  backdrop-filter: blur(var(--surface-blur));
 }
 </style>

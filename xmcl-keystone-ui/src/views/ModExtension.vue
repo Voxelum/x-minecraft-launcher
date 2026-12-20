@@ -33,7 +33,7 @@ import { kInstance } from '@/composables/instance'
 import { kInstanceModsContext } from '@/composables/instanceMods'
 import { getExtensionItemsFromRuntime } from '@/util/extensionItems'
 import { injection } from '@/util/inject'
-import { useModrinthInstanceLayout } from '@/composables/uiLayout'
+import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useDebounceFn } from '@vueuse/core'
 import { kSearchModel } from '@/composables/search'
 import { useQuery } from '@/composables/query'
@@ -42,7 +42,7 @@ const { runtime: version } = injection(kInstance)
 const { curseforgeCategory, modrinthCategories, gameVersion, source } = injection(kSearchModel)
 const { mods: modFiles } = injection(kInstanceModsContext)
 const { t } = useI18n()
-const modrinthLayout = useModrinthInstanceLayout()
+const modrinthLayout = useActiveModrinthInstanceLayout()
 
 // Focusing the search field deselects the current item so the filter panel
 // (the default "nothing selected" right-pane content) is shown.

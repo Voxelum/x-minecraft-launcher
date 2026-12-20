@@ -37,7 +37,7 @@ import { kCompact } from '@/composables/scrollTop'
 import { kSearchModel } from '@/composables/search'
 import { getExtensionItemsFromRuntime } from '@/util/extensionItems'
 import { injection } from '@/util/inject'
-import { useModrinthInstanceLayout } from '@/composables/uiLayout'
+import { useActiveModrinthInstanceLayout } from '@/composables/uiLayout'
 import { useQuery } from '@/composables/query'
 
 const { keyword, source, gameVersion, curseforgeCategory, isCurseforgeActive, sort } = injection(kSearchModel)
@@ -49,7 +49,7 @@ watch(focused, (v) => { if (v) selectedId.value = '' })
 const { runtime: version } = injection(kInstance)
 const { isInstanceLinked } = injection(kInstanceSave)
 const { t } = useI18n()
-const modrinthLayout = useModrinthInstanceLayout()
+const modrinthLayout = useActiveModrinthInstanceLayout()
 
 const items = computed(() => {
   return [
