@@ -1169,6 +1169,11 @@ modpack:
 modpackImportConfirm:
   description: اكتشف أنك قمت بإسقاط ملف في المشغل. هل تحاول استيراد modpack؟
   title: هل تحاول استيراد modpack؟
+modpackMissingFiles:
+  description: "لا يسمح مؤلفو ملفات CurseForge هذه للمشغّلات بتنزيلها. نزّل كل ملف من صفحته، ثم ضعه في المجلد الموضح أسفله."
+  openPage: "فتح الصفحة"
+  targetPath: "ضعه في"
+  title: "بعض المودات تحتاج إلى إضافتها يدويًا"
 modpackUpdateOrCreate:
   pickTarget: "أو حدّث مثيلاً موجوداً مباشرةً باستخدام حزمة التعديلات هذه:"
   selectInstance: "اختر المثيل المراد تحديثه"

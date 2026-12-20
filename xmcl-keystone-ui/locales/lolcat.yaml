@@ -1157,6 +1157,11 @@ modpack:
 modpackImportConfirm:
   description: DETECT U DROP A FILE INTO DA LAWNCHER. ARE U TRYING TO IMPORT A MODPACK?
   title: ARE U TRYING TO IMPORT A MODPACK?
+modpackMissingFiles:
+  description: "Teh authors of dese CurseForge fils no let launchurs download dem. Download each fil frum its pagez, then put it in teh folder under it."
+  openPage: "Opn pag"
+  targetPath: "Put in"
+  title: "Sum mods need 2 b add manualy"
 modpackUpdateOrCreate:
   pickTarget: "Or update an existin instance in-place wif dis modpack:"
   selectInstance: "Pick instance to update"

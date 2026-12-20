@@ -1253,6 +1253,11 @@ modpackImportConfirm:
     Détecter que vous déposez un fichier dans le lanceur.
     Essayez-vous d'importer un modpack?
   title: Essayez-vous d'importer un modpack?
+modpackMissingFiles:
+  description: "Les auteurs de ces fichiers CurseForge n'autorisent pas les lanceurs à les télécharger. Téléchargez chaque fichier depuis sa page, puis placez-le dans le dossier indiqué ci-dessous."
+  openPage: "Ouvrir la page"
+  targetPath: "Placer dans"
+  title: "Certains mods doivent être ajoutés manuellement"
 modpackUpdateOrCreate:
   pickTarget: "Ou mettre à jour une instance existante sur place avec ce modpack :"
   selectInstance: "Sélectionner l'instance à mettre à jour"

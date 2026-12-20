@@ -1192,6 +1192,11 @@ modpackImportConfirm:
     Rilevati rilasciare un file nel lanciatore.
     Stai cercando di importare un modpack?
   title: Stai cercando di importare un modpack?
+modpackMissingFiles:
+  description: "Gli autori di questi file di CurseForge non permettono ai launcher di scaricarli. Scarica ogni file dalla sua pagina e inseriscilo nella cartella mostrata sotto."
+  openPage: "Apri pagina"
+  targetPath: "Inserisci in"
+  title: "Alcune mod devono essere aggiunte manualmente"
 modpackUpdateOrCreate:
   pickTarget: "Oppure aggiorna un'istanza esistente direttamente con questo modpack:"
   selectInstance: "Seleziona istanza da aggiornare"

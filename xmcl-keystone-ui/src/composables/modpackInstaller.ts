@@ -1,6 +1,6 @@
 import { injection } from '@/util/inject'
 import { findInstanceForModpack, InstanceData } from '@xmcl/instance'
-import { MarketType, ModpackServiceKey, VersionServiceKey } from '@xmcl/runtime-api'
+import { MarketType, ModpackMissingFile, ModpackServiceKey, VersionServiceKey } from '@xmcl/runtime-api'
 import { DialogKey, useDialog } from './dialog'
 import { kInstanceVersionInstall } from './instanceVersionInstall'
 import { kInstances } from './instances'
@@ -59,6 +59,24 @@ export interface ModpackUpdateDialogPayload {
 
 export const ModpackUpdateDialogKey: DialogKey<ModpackUpdateDialogPayload> =
   'modpack-update-or-create'
+
+/**
+ * Payload for the dialog that lists CurseForge files the author does not allow to be downloaded
+ * by launchers. The user has to download them from the browser and place them into the instance.
+ */
+export interface ModpackMissingFilesDialogPayload {
+  /**
+   * The instance that was just created or updated from the modpack.
+   */
+  instancePath: string
+  /**
+   * The files that the user must add manually.
+   */
+  files: ModpackMissingFile[]
+}
+
+export const ModpackMissingFilesDialogKey: DialogKey<ModpackMissingFilesDialogPayload> =
+  'modpack-missing-files'
 
 function toUpstream(f: InstallModpackOptions): InstanceData['upstream'] {
   if (f.market === MarketType.CurseForge) {
@@ -126,6 +144,7 @@ export function useModpackFinishInstall() {
     injection(kInstanceVersionInstall)
   const { all } = injection(kJavaContext)
   const { currentRoute, push } = useRouter()
+  const { show: showMissingFilesDialog } = useDialog(ModpackMissingFilesDialogKey)
 
   return async function finishModpackInstall(
     modpackFile: string,
@@ -158,6 +177,7 @@ export function useModpackFinishInstall() {
         let resultPath = ''
         let version: string | undefined
         let runtime: Parameters<typeof getInstallInstruction>[1]
+        let missingFiles: ModpackMissingFile[] = []
         try {
           const imported = await action.run(() =>
             importModpack(modpackFile, icon, upstream, instancePath),
@@ -165,6 +185,7 @@ export function useModpackFinishInstall() {
           resultPath = imported.instancePath
           version = imported.version
           runtime = imported.runtime
+          missingFiles = imported.missingFiles ?? []
           bindInstanceFunnelFlow(
             resultPath,
             resolvedFunnel.funnel,
@@ -208,6 +229,10 @@ export function useModpackFinishInstall() {
           })
           notify({ level: 'error', title: t('installInstance.name'), body: getErrorMessage(error) })
           throw error
+        }
+
+        if (missingFiles.length > 0) {
+          showMissingFilesDialog({ instancePath: resultPath, files: missingFiles })
         }
 
         const versionStartedAt = Date.now()

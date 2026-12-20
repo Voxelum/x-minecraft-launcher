@@ -1205,6 +1205,11 @@ modpackImportConfirm:
     Erkennen Sie, dass Sie eine Datei in den Launcher fallen lassen.
     Versuchen Sie, ein Modpack zu importieren?
   title: Versuchen Sie, ein Modpack zu importieren?
+modpackMissingFiles:
+  description: "Die Autoren dieser CurseForge-Dateien erlauben Launchern nicht, sie herunterzuladen. Lade jede Datei von ihrer Seite herunter und lege sie in den darunter angezeigten Ordner."
+  openPage: "Seite öffnen"
+  targetPath: "Ablegen in"
+  title: "Einige Mods müssen manuell hinzugefügt werden"
 modpackUpdateOrCreate:
   pickTarget: "Oder eine bestehende Instanz direkt mit diesem Modpack aktualisieren:"
   selectInstance: "Instanz zum Aktualisieren auswählen"

@@ -1178,6 +1178,11 @@ modpackImportConfirm:
     ファイルをランチャーにドロップすることを検出します。
     modpackをインポートしようとしていますか？
   title: modpackをインポートしようとしていますか？
+modpackMissingFiles:
+  description: "これらのCurseForgeファイルは作者がランチャーからのダウンロードを許可していません。各ファイルをページからダウンロードし、その下に表示されたフォルダに配置してください。"
+  openPage: "ページを開く"
+  targetPath: "配置先"
+  title: "一部のModは手動で追加が必要です"
 modpackUpdateOrCreate:
   pickTarget: "またはこのMODパックで既存のインスタンスを直接更新："
   selectInstance: "更新するインスタンスを選択"

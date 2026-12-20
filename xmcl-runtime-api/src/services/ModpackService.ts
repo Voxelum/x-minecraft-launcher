@@ -308,6 +308,11 @@ export interface ModpackService {
     instancePath: string
     version?: string
     runtime: PartialRuntimeVersions
+    /**
+     * CurseForge files that the mod author does not allow third-party launchers to download.
+     * They were not downloaded and must be placed into the instance manually.
+     */
+    missingFiles?: ModpackMissingFile[]
   }>
   /**
    * Show the modpack folder
@@ -361,6 +366,36 @@ export interface ModpackDownloadableFile {
   downloads: string[]
   hashes: Record<string, string>
   metadata: ResourceMetadata
+}
+
+/**
+ * A CurseForge file that must be downloaded manually by the user.
+ */
+export interface ModpackMissingFile {
+  /**
+   * The relative path inside the instance where the file should be placed, e.g. `mods/foo.jar`
+   */
+  path: string
+  /**
+   * The file name on CurseForge
+   */
+  fileName: string
+  /**
+   * The CurseForge project (mod) name, if known
+   */
+  projectName?: string
+  /**
+   * The CurseForge project id
+   */
+  projectId: number
+  /**
+   * The CurseForge file id
+   */
+  fileId: number
+  /**
+   * The project page on CurseForge, used to open it in the browser
+   */
+  projectUrl?: string
 }
 
 export type ModpackExceptions = {

@@ -1293,6 +1293,11 @@ modpack:
 modpackImportConfirm:
   description: اكتشفنا إنك سحبت ملف للانشر. هل بتحاول تستورد حزمة مودات (Modpack)؟
   title: هل بتحاول تستورد حزمة مودات؟
+modpackMissingFiles:
+  description: "مؤلفو ملفات CurseForge هذه لا يسمحون للمشغلات بتنزيلها. حمّل كل ملف من صفحته، ثم ضعه في المجلد المعروض أسفله."
+  openPage: "فتح الصفحة"
+  targetPath: "ضعه في"
+  title: "بعض المودات تحتاج إلى إضافتها يدويًا"
 modpackUpdateOrCreate:
   pickTarget: "أو حدّث مثيل موجود مباشرةً بحزمة المودات دي:"
   selectInstance: "اختار المثيل اللي عايز تحدّثه"

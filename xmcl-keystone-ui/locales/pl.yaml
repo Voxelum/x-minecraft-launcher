@@ -1241,6 +1241,11 @@ modpackImportConfirm:
     Wykryjesz upuszczenie pliku do uruchamiającego.
     Czy próbujesz zaimportować paczkę modów?
   title: Czy próbujesz zaimportować paczkę modów?
+modpackMissingFiles:
+  description: "Autorzy tych plików CurseForge nie pozwalają launcherom ich pobierać. Pobierz każdy plik z jego strony i umieść go w folderze pokazanym poniżej."
+  openPage: "Otwórz stronę"
+  targetPath: "Umieść w"
+  title: "Niektóre mody trzeba dodać ręcznie"
 modpackUpdateOrCreate:
   pickTarget: "Lub zaktualizuj istniejącą instancję bezpośrednio tym modpackiem:"
   selectInstance: "Wybierz instancję do aktualizacji"

@@ -1293,6 +1293,11 @@ modpack:
 modpackImportConfirm:
   description: Detect you drop a file into the launcher. Are you trying to import a modpack?
   title: Are you trying to import a modpack?
+modpackMissingFiles:
+  description: "The authors of these CurseForge files do not allow launchers to download them. Download each file from its page, then place it in the folder shown under it."
+  openPage: "Open page"
+  targetPath: "Place in"
+  title: "Some mods need to be added manually"
 modpackUpdateOrCreate:
   pickTarget: "Or update an existing instance in-place with this modpack:"
   selectInstance: "Select instance to update"

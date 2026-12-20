@@ -1168,6 +1168,11 @@ modpackImportConfirm:
     Detecte que você solta um arquivo no lançador.
     Você está tentando importar um modpack?
   title: Você está tentando importar um modpack?
+modpackMissingFiles:
+  description: "Os autores destes arquivos do CurseForge não permitem que launchers os baixem. Baixe cada arquivo na página dele e coloque-o na pasta mostrada abaixo."
+  openPage: "Abrir página"
+  targetPath: "Colocar em"
+  title: "Alguns mods precisam ser adicionados manualmente"
 modpackUpdateOrCreate:
   pickTarget: "Ou atualize uma instância existente diretamente com este modpack:"
   selectInstance: "Selecionar instância para atualizar"

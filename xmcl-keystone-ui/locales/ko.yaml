@@ -1148,6 +1148,11 @@ modpack:
 modpackImportConfirm:
   description: 런처에 파일을 드롭한 것을 감지했습니다. 모드팩을 가져오려는 중인가요?
   title: 모드팩을 가져오려는 중인가요?
+modpackMissingFiles:
+  description: "이 CurseForge 파일들의 제작자는 런처를 통한 다운로드를 허용하지 않습니다. 각 파일을 해당 페이지에서 내려받아 아래에 표시된 폴더에 넣어 주세요."
+  openPage: "페이지 열기"
+  targetPath: "넣을 위치"
+  title: "일부 모드는 직접 추가해야 합니다"
 modpackUpdateOrCreate:
   pickTarget: "또는 이 모드팩으로 기존 인스턴스를 바로 업데이트:"
   selectInstance: "업데이트할 인스턴스 선택"

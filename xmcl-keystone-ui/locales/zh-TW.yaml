@@ -1201,6 +1201,11 @@ modpack:
 modpackImportConfirm:
   description: 偵測到您將檔案拖曳到啟動器。您是要匯入模組包嗎？
   title: 您是否要匯入模組包？
+modpackMissingFiles:
+  description: "這些 CurseForge 檔案的作者不允許啟動器下載。請從其頁面下載每個檔案，並放入下方顯示的資料夾。"
+  openPage: "開啟頁面"
+  targetPath: "放入位置"
+  title: "部分模組需要手動新增"
 modpackUpdateOrCreate:
   pickTarget: "或使用此模組包原地更新現有實例："
   selectInstance: "選擇要更新的實例"

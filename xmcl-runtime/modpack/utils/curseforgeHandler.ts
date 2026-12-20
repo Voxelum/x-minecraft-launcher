@@ -10,8 +10,16 @@ import { ModpackHandler } from '../ModpackService'
 import { getCurseforgeFiles, getCurseforgeProjects } from './getCurseforgeFiles'
 import { parseManifestJson } from './parseManifestJson'
 import { resolveHashes } from './resolveHashes'
+import { createCurseforgeMissingFile, isCurseforgeFileManualOnly } from './curseforgeManualFiles'
+import type { ModpackMissingFile } from '@xmcl/runtime-api'
 
 export function createCurseforgeHandler(app: LauncherApp): ModpackHandler<CurseforgeModpackManifest> {
+  /**
+   * Files that CurseForge does not let us download, keyed by the manifest that was resolved.
+   * Filled by `resolveInstanceFiles`, read by `resolveMissingFiles` after the install.
+   */
+  const missingFilesByManifest = new WeakMap<CurseforgeModpackManifest, ModpackMissingFile[]>()
+
   function getDomain(type: number) {
     if (type === 12 || (type >= 6945 && type <= 6953) || (type >= 393 && type <= 405) || [4465, 5193, 5244].includes(type)) {
       return ResourceDomain.ResourcePacks
@@ -63,6 +71,7 @@ export function createCurseforgeHandler(app: LauncherApp): ModpackHandler<Cursef
         const files = await getCurseforgeFiles(client, ids)
         const mods = await getCurseforgeProjects(client, files.map(f => f.modId))
         const infos: InstanceFile[] = []
+        const missing: ModpackMissingFile[] = []
 
         const dict: Record<string, File> = {}
         for (const file of files) {
@@ -94,9 +103,15 @@ export function createCurseforgeHandler(app: LauncherApp): ModpackHandler<Cursef
           if (!domain) {
             domain = file.fileName.endsWith('.jar') ? ResourceDomain.Mods : file.modules.some(f => f.name === 'META-INF') ? ResourceDomain.Mods : ResourceDomain.ResourcePacks
           }
+          const targetPath = join(domain, file.fileName)
+          if (mod && isCurseforgeFileManualOnly(file, mod)) {
+            // The author disallows third-party download. Do not try to download it, report it instead.
+            missing.push(createCurseforgeMissingFile(targetPath, file, mod))
+            continue
+          }
           infos.push({
             downloads: getCurseforgeFileDownloadUrls(file.id, file.fileName, file.downloadUrl),
-            path: join(domain, file.fileName),
+            path: targetPath,
             hashes: resolveHashes(file),
             curseforge: {
               fileId: file.id,
@@ -105,10 +120,14 @@ export function createCurseforgeHandler(app: LauncherApp): ModpackHandler<Cursef
             size: file.fileLength,
           })
         }
+        missingFilesByManifest.set(manifest, missing)
         return infos
       }
 
       return []
+    },
+    resolveMissingFiles: (manifest: CurseforgeModpackManifest): ModpackMissingFile[] => {
+      return missingFilesByManifest.get(manifest) ?? []
     },
   }
 }

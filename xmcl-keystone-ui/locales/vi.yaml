@@ -1293,6 +1293,11 @@ modpack:
 modpackImportConfirm:
   description: Phát hiện bạn thả một tệp vào trình khởi chạy. Bạn có đang cố gắng nhập một modpack không?
   title: Bạn có đang cố gắng nhập một modpack không?
+modpackMissingFiles:
+  description: "Tác giả của các tệp CurseForge này không cho phép trình khởi chạy tải chúng xuống. Hãy tải từng tệp từ trang của nó rồi đặt vào thư mục hiển thị bên dưới."
+  openPage: "Mở trang"
+  targetPath: "Đặt vào"
+  title: "Một số mod cần thêm thủ công"
 modpackUpdateOrCreate:
   pickTarget: "Hoặc cập nhật trực tiếp một phiên bản hiện có bằng gói mod này:"
   selectInstance: "Chọn phiên bản để cập nhật"

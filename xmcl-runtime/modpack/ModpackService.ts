@@ -31,6 +31,7 @@ import {
 import {
   ModpackException,
   ModpackServiceKey,
+  type ModpackMissingFile,
   ModpackState,
   ResourceState,
   findMatchedVersion,
@@ -185,6 +186,12 @@ export interface ModpackHandler<M = any> {
   resolveInstanceFiles(manifest: M): Promise<InstanceFile[]>
 
   /**
+   * Files that the handler could not hand to the downloader and that the user must add manually.
+   * Only valid after `resolveInstanceFiles` was called for the same manifest.
+   */
+  resolveMissingFiles?(manifest: M): ModpackMissingFile[]
+
+  /**
    * Resolve the additional market metadata for the modpack
    */
   resolveModpackMarketMetadata?(path: string, sha1: string): Promise<ResourceMetadata | undefined>
@@ -239,6 +246,7 @@ export class ModpackService extends AbstractService implements IModpackService {
     instancePath: string
     version?: string
     runtime: PartialRuntimeVersions
+    missingFiles?: ModpackMissingFile[]
   }> {
     if (typeof modpackFile !== 'string' || modpackFile.length === 0) {
       throw new ModpackException({ type: 'invalidModpack', path: '' })
@@ -384,10 +392,16 @@ export class ModpackService extends AbstractService implements IModpackService {
       throw installError
     }
 
+    const missingFiles = handler.resolveMissingFiles?.(manifest) ?? []
+    if (missingFiles.length > 0) {
+      this.warn(`Modpack ${modpackFile} has ${missingFiles.length} CurseForge files that must be downloaded manually`)
+    }
+
     return {
       instancePath: path,
       version: options.version,
       runtime: instance.runtime!,
+      missingFiles: missingFiles.length > 0 ? missingFiles : undefined,
     }
   }
 

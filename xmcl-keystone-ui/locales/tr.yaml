@@ -1157,6 +1157,11 @@ modpack:
 modpackImportConfirm:
   description: Başlatıcıya bir dosya bıraktığınız algılandı. Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
   title: Bir mod paketini içe aktarmaya mı çalışıyorsunuz?
+modpackMissingFiles:
+  description: "Bu CurseForge dosyalarının yazarları, başlatıcıların bunları indirmesine izin vermiyor. Her dosyayı sayfasından indirip altta gösterilen klasöre koyun."
+  openPage: "Sayfayı aç"
+  targetPath: "Şuraya koy"
+  title: "Bazı modların elle eklenmesi gerekiyor"
 modpackUpdateOrCreate:
   pickTarget: "Veya mevcut bir örneği bu mod paketiyle yerinde güncelleyin:"
   selectInstance: "Güncellenecek örneği seçin"

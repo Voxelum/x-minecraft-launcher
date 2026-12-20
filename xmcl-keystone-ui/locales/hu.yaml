@@ -1196,6 +1196,11 @@ modpackImportConfirm:
     Detektálja, hogy egy fájlt dobjon be az indítóba.
     Modpackot próbál importálni?
   title: Modpackot próbál importálni?
+modpackMissingFiles:
+  description: "Ezeknek a CurseForge-fájloknak a szerzői nem engedik, hogy az indítók letöltsék őket. Töltsd le minden fájlt az oldaláról, majd tedd az alatta látható mappába."
+  openPage: "Oldal megnyitása"
+  targetPath: "Helye"
+  title: "Néhány modot kézzel kell hozzáadni"
 modpackUpdateOrCreate:
   pickTarget: "Vagy frissíts egy meglévő példányt közvetlenül ezzel a modpackkel:"
   selectInstance: "Válaszd ki a frissítendő példányt"

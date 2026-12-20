@@ -154,6 +154,9 @@ const lazyDialogComponents = {
   'modpack-update-or-create': defineAsyncComponent(
     () => import('@/views/AppModpackUpdateDialog.vue'),
   ),
+  'modpack-missing-files': defineAsyncComponent(
+    () => import('@/views/AppModpackMissingFilesDialog.vue'),
+  ),
   'instance-server-edit': defineAsyncComponent(
     () => import('@/views/AppAddOrEditServerDialog.vue'),
   ),

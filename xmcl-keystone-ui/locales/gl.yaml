@@ -1157,6 +1157,11 @@ modpack:
 modpackImportConfirm:
   description: Gedetecteerd dat je een bestand in de launcher sleept. Probeer je een modpack te importeren?
   title: Probeer je een modpack te importeren?
+modpackMissingFiles:
+  description: "Os autores destes ficheiros de CurseForge non permiten que os lanzadores os descarguen. Descarga cada ficheiro desde a súa páxina e colócao no cartafol que aparece debaixo."
+  openPage: "Abrir páxina"
+  targetPath: "Colocar en"
+  title: "Algúns mods hai que engadilos manualmente"
 modpackUpdateOrCreate:
   pickTarget: "Ou actualiza unha instancia existente directamente con este modpack:"
   selectInstance: "Seleccionar instancia para actualizar"

@@ -1325,6 +1325,11 @@ modpackImportConfirm:
     检测您将文件放入启动器中。
     这个文件是不是一个整合包(ModPack)？
   title: 您是否要导入ModPack？
+modpackMissingFiles:
+  description: "这些 CurseForge 文件的作者不允许启动器下载。请从其页面下载每个文件，并放入下方显示的文件夹。"
+  openPage: "打开页面"
+  targetPath: "放入位置"
+  title: "部分模组需要手动添加"
 modpackUpdateOrCreate:
   pickTarget: "或使用此整合包原地更新现有实例："
   selectInstance: "选择要更新的实例"

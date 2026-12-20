@@ -1293,6 +1293,11 @@ modpack:
 modpackImportConfirm:
   description: Mendeteksi Anda meletakkan berkas ke dalam peluncur. Apakah Anda mencoba mengimpor modpack?
   title: Apakah Anda mencoba mengimpor modpack?
+modpackMissingFiles:
+  description: "Pembuat file CurseForge ini tidak mengizinkan launcher mengunduhnya. Unduh setiap file dari halamannya, lalu letakkan di folder yang ditampilkan di bawahnya."
+  openPage: "Buka halaman"
+  targetPath: "Letakkan di"
+  title: "Beberapa mod perlu ditambahkan secara manual"
 modpackUpdateOrCreate:
   pickTarget: "Atau perbarui instans yang ada secara langsung dengan modpack ini:"
   selectInstance: "Pilih instans untuk diperbarui"
