@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { computed, nextTick, ref, shallowRef, triggerRef, watch, type ShallowRef } from 'vue'
+import { computed, effectScope, nextTick, ref, shallowRef, triggerRef, watch, type ShallowRef } from 'vue'
 import { JavaState, type JavaRecord } from '@xmcl/runtime-api'
+import type { Instance } from '@xmcl/instance'
 
 const h = vi.hoisted(() => ({ state: undefined as ShallowRef<JavaState> | undefined }))
 vi.mock('@/composables', () => ({
@@ -14,8 +15,18 @@ vi.mock('./syncableState', () => ({
   },
 }))
 vi.mock('@/constant', () => ({ BuiltinImages: {} }))
+vi.mock('./service', () => ({
+  useService: () => ({ resolveJava: async (path: string) => ({ path, version: '17', majorVersion: 17 }) }),
+}))
+vi.mock('./instanceLoading', () => ({
+  useInstanceLoading: () => ({ begin: () => () => {}, isLoading: ref(false) }),
+}))
+vi.mock('./refreshable', () => ({
+  useRefreshable: (refresh: () => Promise<void>) => ({ refresh, error: ref(undefined) }),
+}))
 
 import { useJavaContext } from './java'
+import { useInstanceJava } from './instanceJava'
 
 describe('Java selection reactivity', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -45,5 +56,23 @@ describe('Java selection reactivity', () => {
     await nextTick()
     expect(changed).toHaveBeenCalledOnce()
     stop()
+  })
+
+  it('initializes and refreshes selection when only the instance path changes', async () => {
+    vi.stubGlobal('computed', computed)
+    vi.stubGlobal('shallowRef', shallowRef)
+    vi.stubGlobal('watch', watch)
+    const java: JavaRecord = { path: '/java', version: '17', majorVersion: 17, valid: true }
+    const instance = ref({ path: '/first', java: '/java', runtime: { minecraft: '1.20.1', forge: '' } } as Instance)
+    const scope = effectScope()
+    try {
+      const context = scope.run(() => useInstanceJava(instance, ref(undefined), ref([java])))!
+      await vi.waitFor(() => expect(context.status.value?.instance).toBe('/first'))
+      expect(context.java.value?.path).toBe('/java')
+      instance.value = { ...instance.value, path: '/second' }
+      await vi.waitFor(() => expect(context.status.value?.instance).toBe('/second'))
+    } finally {
+      scope.stop()
+    }
   })
 })

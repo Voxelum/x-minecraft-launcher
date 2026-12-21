@@ -240,7 +240,7 @@ const { showItemInDirectory } = useService(BaseServiceKey)
 const pickerOpen = ref(false)
 
 function onPickJava(value: JavaRecord) {
-  const next = resolvePinChoice(value, isAuto.value, selectedJava.value?.path)
+  const next = resolvePinChoice(value)
   if (next === undefined) {
     java.value = undefined
   } else {

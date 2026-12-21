@@ -59,6 +59,40 @@ describe('Prism explicit Java compatibility', () => {
   })
 })
 
+describe('derived Java recommendation without version metadata', () => {
+  test('prefers the recommended major over newer forward-compatible JDKs for 1.21.1', () => {
+    // Detection order puts the newer JDK first; the recommendation must win.
+    const selected = getAutoSelectedJava(
+      [rec({ majorVersion: 26, path: '/java26' }), rec({ majorVersion: 21, path: '/java21' })],
+      '1.21.1',
+      undefined,
+      undefined,
+    )
+    expect(selected.java?.path).toBe('/java21')
+  })
+
+  test('prefers Java 17 for 1.18.2 over newer JDKs', () => {
+    const selected = getAutoSelectedJava(
+      [rec({ majorVersion: 26, path: '/java26' }), rec({ majorVersion: 17, path: '/java17' })],
+      '1.18.2',
+      undefined,
+      undefined,
+    )
+    expect(selected.java?.path).toBe('/java17')
+  })
+
+  test('still accepts newer JDKs as matches for 1.20.5', () => {
+    const selected = getAutoSelectedJava(
+      [rec({ majorVersion: 25, path: '/java25' })],
+      '1.20.5',
+      undefined,
+      undefined,
+    )
+    expect(selected.java?.path).toBe('/java25')
+    expect(selected.preference.requirement).toBe('>=21')
+  })
+})
+
 describe('getVersionPreference - okay predicate for MC < 1.13', () => {
   test('Java 8 is the matched (best) version', () => {
     const { versionPref } = getVersionPreference('1.12.2', undefined)
@@ -146,6 +180,33 @@ describe('selectJavaByPreference - global preferred path', () => {
     const preferred8 = rec({ majorVersion: 8, path: '/opt/java8/bin/java' })
     const result = getAutoSelectedJava([java21, preferred8], '1.21.1', undefined, undefined, preferred8.path)
     expect(result.java?.path).toBe(java21.path)
+  })
+})
+
+describe('Auto selection prefers the recommended Java major', () => {
+  const version21 = { javaVersion: { component: 'java-runtime-gamma', majorVersion: 21 } }
+
+  test('picks the recommended Java 21 over a newer forward-compatible Java 26 in either detection order', () => {
+    const java26 = rec({ majorVersion: 26, path: '/opt/java26/bin/java' })
+    const java21 = rec({ majorVersion: 21, path: '/opt/java21/bin/java' })
+    for (const all of [[java26, java21], [java21, java26]]) {
+      const result = getAutoSelectedJava(all, '1.21.1', undefined, version21)
+      expect(result.java?.majorVersion).toBe(21)
+      expect(result.java?.valid).toBe(true)
+    }
+  })
+
+  test('falls back to the newer JDK when the recommended major is not installed', () => {
+    const java26 = rec({ majorVersion: 26, path: '/opt/java26/bin/java' })
+    const result = getAutoSelectedJava([java26], '1.21.1', undefined, version21)
+    expect(result.java?.majorVersion).toBe(26)
+  })
+
+  test('keeps honoring the globally preferred path inside the matched set', () => {
+    const java26 = rec({ majorVersion: 26, path: '/opt/java26/bin/java' })
+    const java21 = rec({ majorVersion: 21, path: '/opt/java21/bin/java' })
+    const result = getAutoSelectedJava([java26, java21], '1.21.1', undefined, version21, java26.path)
+    expect(result.java?.path).toBe(java26.path)
   })
 })
 
@@ -320,13 +381,14 @@ describe('getVersionPreference - version buckets (auto mode, no explicit javaVer
     expect(versionPref.okay(rec({ majorVersion: 7 }))).toBe(true)
   })
 
-  test('modern MC (1.17+) matches Java >=16 and tolerates anything', () => {
+  test('modern MC without metadata derives the recommended Java major', () => {
     const { versionPref, javaVersion } = getVersionPreference('1.21.1', undefined)
-    expect(versionPref.requirement).toBe('>=16')
-    expect(javaVersion).toEqual({ component: 'java-runtime-alpha', majorVersion: 16 })
-    expect(versionPref.match(rec({ majorVersion: 16 }))).toBe(true)
+    expect(versionPref.requirement).toBe('>=21')
+    expect(javaVersion).toEqual({ component: 'java-runtime-gamma', majorVersion: 21 })
     expect(versionPref.match(rec({ majorVersion: 21 }))).toBe(true)
-    expect(versionPref.match(rec({ majorVersion: 8 }))).toBe(false)
+    // Forward-compatible: newer JDKs still match and remain usable.
+    expect(versionPref.match(rec({ majorVersion: 26 }))).toBe(true)
+    expect(versionPref.match(rec({ majorVersion: 16 }))).toBe(false)
     expect(versionPref.okay(rec({ majorVersion: 8 }))).toBe(true)
   })
 
@@ -335,8 +397,8 @@ describe('getVersionPreference - version buckets (auto mode, no explicit javaVer
     expect(getVersionPreference('1.12.2', undefined).versionPref.requirement).toBe('=8')
   })
 
-  test('the 1.17 lower boundary uses the modern bucket', () => {
-    expect(getVersionPreference('1.17', undefined).versionPref.requirement).toBe('>=16')
+  test('the 1.17 lower boundary uses the modern bucket with Java 17', () => {
+    expect(getVersionPreference('1.17', undefined).versionPref.requirement).toBe('>=17')
     expect(getVersionPreference('1.16.5', undefined).versionPref.requirement).toBe('>=8,<=16')
   })
 })
@@ -412,8 +474,8 @@ describe('selectJavaByPreference - bucket priority and filtering', () => {
 
   test('a preferred path that does not exist is ignored (normal selection)', () => {
     const { versionPref } = getVersionPreference('1.21.1', undefined)
-    const a = rec({ majorVersion: 17, path: '/a' })
-    const b = rec({ majorVersion: 21, path: '/b' })
+    const a = rec({ majorVersion: 21, path: '/a' })
+    const b = rec({ majorVersion: 26, path: '/b' })
     const [picked] = selectJavaByPreference([a, b], versionPref, '/does/not/exist')
     // first matched wins (no OpenJ9 in either => input order preserved)
     expect(picked.path).toBe(a.path)
@@ -457,10 +519,12 @@ describe('getAutoSelectedJava - auto detection states', () => {
 describe('getAutoOrManuallJava - pinned java quality classification', () => {
   const criteriaFor = (mc: string, all: JavaRecord[]) => getAutoSelectedJava(all, mc, undefined)
 
-  test('no java installed short-circuits to { auto } only', async () => {
+  test('a manually assigned Java is resolved even when no Java was auto-detected', async () => {
     const criteria = getAutoSelectedJava([], '1.21.1', undefined)
-    const result = await getAutoOrManuallJava(criteria, async () => undefined, '/pinned')
-    expect(result.java).toBeUndefined()
+    const pinned = rec({ majorVersion: 21, path: '/pinned' })
+    const result = await getAutoOrManuallJava(criteria, async () => pinned, pinned.path)
+    expect(result.java?.path).toBe(pinned.path)
+    expect(result.java?.valid).toBe(true)
     expect(result.auto).toBe(criteria)
   })
 
@@ -475,7 +539,7 @@ describe('getAutoOrManuallJava - pinned java quality classification', () => {
   test('pinned java that matches is classified Matched', async () => {
     const auto = rec({ majorVersion: 21, path: '/auto' })
     const criteria = criteriaFor('1.21.1', [auto])
-    const pinned = rec({ majorVersion: 17, path: '/pinned' })
+    const pinned = rec({ majorVersion: 21, path: '/pinned' })
     const result = await getAutoOrManuallJava(criteria, async () => pinned, pinned.path)
     expect(result.java?.path).toBe(pinned.path)
     expect(result.quality).toBe(JavaCompatibleState.Matched)

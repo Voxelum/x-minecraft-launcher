@@ -8,30 +8,22 @@ const rec = (path: string): JavaRecord => ({
 
 describe('resolvePinChoice', () => {
   test('Auto sentinel (empty path) clears the pin', () => {
-    expect(resolvePinChoice(rec(''), false, undefined)).toBeUndefined()
+    expect(resolvePinChoice(rec(''))).toBeUndefined()
   })
 
   test('undefined value clears the pin', () => {
-    expect(resolvePinChoice(undefined, false, undefined)).toBeUndefined()
+    expect(resolvePinChoice(undefined)).toBeUndefined()
   })
 
-  test('manual mode → always writes the chosen path', () => {
-    expect(resolvePinChoice(rec('/opt/jdk21'), false, '/opt/jdk21')).toBe('/opt/jdk21')
-    expect(resolvePinChoice(rec('/opt/jdk17'), false, '/opt/jdk21')).toBe('/opt/jdk17')
+  test('a concrete JDK entry pins its path', () => {
+    expect(resolvePinChoice(rec('/opt/jdk21'))).toBe('/opt/jdk21')
+    expect(resolvePinChoice(rec('/opt/jdk17'))).toBe('/opt/jdk17')
   })
 
-  test('auto mode → re-picking the auto-resolved JDK stays on auto', () => {
-    // The footgun: user thinks they're confirming auto but actually creates
-    // a pin to that exact path.
-    expect(resolvePinChoice(rec('/opt/jdk21'), true, '/opt/jdk21')).toBeUndefined()
-  })
-
-  test('auto mode → picking a different JDK pins it', () => {
-    expect(resolvePinChoice(rec('/opt/jdk17'), true, '/opt/jdk21')).toBe('/opt/jdk17')
-  })
-
-  test('auto mode with no auto path resolved yet → picking anything pins it', () => {
-    expect(resolvePinChoice(rec('/opt/jdk21'), true, undefined)).toBe('/opt/jdk21')
+  test('re-picking the auto-resolved JDK pins it explicitly', () => {
+    // Explicitly selecting the auto-allocated JDK is allowed: it freezes the
+    // current behavior against later launcher-side changes.
+    expect(resolvePinChoice(rec('/opt/jdk21'))).toBe('/opt/jdk21')
   })
 })
 
