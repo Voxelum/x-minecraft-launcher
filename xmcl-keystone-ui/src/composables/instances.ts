@@ -169,9 +169,11 @@ export function useInstances() {
     }
     return allInstances.value.length === 0
   }
-  watch(state, async (newVal, oldVal) => {
-    if (!newVal) return
-    if (!oldVal) {
+  // instanceRestore arrives before commit or rollback is final. Wait for the
+  // lease-release broadcast before selecting an instance or reconciling groups.
+  const settled = computed(() => !!state.value && !state.value.restorePending)
+  watch(settled, async (canSelect) => {
+    if (canSelect && !initialized.value) {
       // initialize
       const lastSelectedPath = _path.value
 
@@ -215,8 +217,8 @@ export function useInstances() {
     })
   })
 
-  watch(instances, (newInstances) => {
-    if (initialized.value && ready.value && !newInstances.some(i => i.path === path.value)) {
+  watch([instances, settled], ([newInstances, canSelect]) => {
+    if (initialized.value && canSelect && !newInstances.some(i => i.path === path.value)) {
       if (newInstances.length > 0) {
         path.value = newInstances[0].path
       } else {
@@ -243,8 +245,13 @@ export function useInstances() {
     }
     return result
   })
-  const groupsSet = (groups: InstanceOrGroupData[]) => {
-    state.value?.instanceGroupsSet(groups)
+  const groupsSet = async (groups: InstanceOrGroupData[]) => {
+    try {
+      // The preload forwards mutations through an asynchronous IPC call.
+      await state.value?.instanceGroupsSet(groups)
+    } catch (e) {
+      console.warn('Failed to update instance groups', e)
+    }
   }
 
   // Group broadcasts and service replies travel independently. A release-time
@@ -252,12 +259,12 @@ export function useInstances() {
   let pending: { base: InstanceOrGroupData[]; layout: InstanceOrGroupData[] } | undefined
   let legacy: { source: string; layout?: InstanceOrGroupData[] } | undefined
   let revision = 0
-  watch([allInstances, minecraftReleaseTimes, ready], async ([list, times, isReady], [previous, previousTimes, wasReady]) => {
+  watch([allInstances, minecraftReleaseTimes, settled], async ([list, times, isReady], [previous, previousTimes, wasReady]) => {
     const current = ++revision
     if (!isReady || (!list.length && !previous?.length)) return
     const base = persistedGroups.value
     let layout = pending?.base === base ? pending.layout : base
-    if (!previous?.length && list.length) {
+    if ((!wasReady || !previous?.length) && list.length) {
       try {
         const source = localStorage.getItem('instanceGroup')
         legacy = source === null ? undefined : { source }
@@ -273,7 +280,8 @@ export function useInstances() {
     const next = reconcileInstanceGroups(layout, list, autoGroupConfig.value, times, refreshVersionOrder)
     if (!legacy || !list.length) {
       pending = pending?.base === base && list.length ? { base, layout: next } : undefined
-      groupsSet(next)
+      // In particular, undoPublish already restored the original registry.
+      if (JSON.stringify(next) !== JSON.stringify(base)) await groupsSet(next)
       return
     }
     pending = { base, layout: next }

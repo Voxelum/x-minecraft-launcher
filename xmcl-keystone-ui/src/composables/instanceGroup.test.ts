@@ -93,6 +93,10 @@ it('hides unavailable entries and empty folders without consuming legacy data un
   data.instanceRestore([{ path: '/a', runtime: { minecraft: '1.21' } } as any])
   triggerRef(state)
   await nextTick()
+  expect(persistInstanceGroups).not.toHaveBeenCalled()
+  data.instanceRestoreSettled()
+  triggerRef(state)
+  await nextTick()
   expect(instances.groups.value.flatMap(g => typeof g === 'string' ? [g] : g.instances)).toEqual(['/a'])
   data.instanceRemove('/a')
   triggerRef(state)
@@ -157,4 +161,41 @@ it('sends the original membership for denied paths and keeps the layout if ackno
   releaseTimes.value = new Map([['1.21', 1]])
   await nextTick()
   expect(data.groups).toEqual(available)
+})
+
+it.each([false, true])('reconciles a hidden sidebar only after the restore gate releases (rollback: %s)', async rollback => {
+  const { instances, visible } = mount(null, false)
+  const data = snapshot(['/a'], ['/a'])
+  await nextTick()
+  const { RestoreGate } = await vi.importActual<any>('~/infra/restoreGate')
+  const gate = new RestoreGate()
+  gate.guardState(data)
+  const commits = vi.spyOn(data, 'instanceGroupsSet')
+  const before = data.instances
+  await gate.enter(() => {})
+  gate.publish(() => data.instanceRestore([...before, { ...before[0], path: '/b', name: 'B' }]))
+  triggerRef(state)
+  await nextTick() // hold at publish-after while the renderer sees the provisional snapshot
+  releaseTimes.value = new Map([['1.21', 1]])
+  await nextTick()
+  expect(commits).not.toHaveBeenCalled()
+  if (rollback) {
+    gate.publish(() => {
+      data.instanceRestore(before)
+      data.instanceGroupsSet(['/a'])
+    })
+    commits.mockClear()
+    triggerRef(state)
+    await nextTick()
+    expect(commits).not.toHaveBeenCalled()
+  }
+  gate.release(false)
+  data.instanceRestoreSettled()
+  triggerRef(state)
+  await nextTick()
+  visible.value = true
+  triggerRef(state)
+  await nextTick()
+  expect(commits).toHaveBeenCalledTimes(rollback ? 0 : 1)
+  expect(instances.groups.value.flatMap(g => typeof g === 'string' ? [g] : g.instances)).toEqual(rollback ? ['/a'] : ['/a', '/b'])
 })

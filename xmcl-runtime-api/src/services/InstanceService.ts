@@ -92,11 +92,18 @@ export /* @__PURE__ */ class /* @__PURE__ */ InstanceState {
     }
   }
 
-  /** Replace the published snapshot without firing add/remove migration hooks.
-   * Restore has already installed these directories transactionally. */
+  /** Published snapshots are provisional until the restore lease is released. */
+  restorePending = false
+
+  /** Replace the snapshot without firing add/remove migration hooks. */
   instanceRestore(instances: Instance[]) {
+    this.restorePending = true
     this.instances = instances.map(instance => ({ ...instance }))
     this.all = Object.fromEntries(this.instances.map(instance => [instance.path, instance]))
+  }
+
+  instanceRestoreSettled() {
+    this.restorePending = false
   }
 
   instanceRemove(path: string) {

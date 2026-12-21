@@ -1163,7 +1163,11 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     await this.#requireWritableRegistry()
     requireString(id)
     const dir = this.state.linkedDirectories.find(d => d.id === id)
-    if (!dir) return
+    if (!dir) {
+      // A failed unlink may already have removed the entry from memory.
+      await this.#metadataWriter?.flush(true)
+      return
+    }
     const dirCmp = this.#toComparePath(dir.path)
     for (const p of [...this.#excludedPaths]) {
       if (p === dirCmp || p.startsWith(dirCmp + sep)) {

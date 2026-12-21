@@ -252,6 +252,25 @@ test('reports a failed link write and retries it even when the repeated scan mak
   await restarted.dispose()
 })
 
+test('retries a failed unlink even if the directory has already disappeared from memory', async () => {
+  const f = await fixture()
+  const file = join(f.root, 'instances.json')
+  const link = await realpath(await mkdtemp(join(tmpdir(), 'xmcl-retry-unlink-')))
+  roots.push(link)
+  const { directory } = await f.service.addLinkedDirectory({ path: link })
+  denied.set(file, 'EPERM')
+  await expect(f.service.removeLinkedDirectory(directory.id)).rejects.toMatchObject({ code: 'EPERM' })
+  expect(f.service.state.linkedDirectories).toEqual([])
+  denied.clear()
+  expect((await readJson(file)).linkedDirectories).toEqual([directory])
+  await f.service.removeLinkedDirectory(directory.id)
+  expect((await readJson(file)).linkedDirectories).toEqual([])
+  await f.dispose()
+  const restarted = await startService(f.root)
+  expect(restarted.service.state.linkedDirectories).toEqual([])
+  await restarted.dispose()
+})
+
 test('prepares relative launcher metadata without loading, renaming or writing prospective instances', async () => {
   const f = await fixture()
   const incoming = [{ path: join(f.root, 'instances', 'restore-path'), data: InstanceSchema.parse({ name: 'Different display name' }) }]
