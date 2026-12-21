@@ -559,6 +559,8 @@ instance:
   deleteSavesSharedHint: Die Welten wandern in den gemeinsamen Spielstand-Ordner und bleiben für alle Instanzen verfügbar
   deleteSavesDelete: Mit der Instanz löschen
   deleteSavesDeleteHint: Die Welten werden zusammen mit der Instanz dauerhaft gelöscht und können nicht wiederhergestellt werden
+  deleteSavesMoveToTrash: Mit der Instanz in den Papierkorb
+  deleteSavesMoveToTrashHint: Die Welten wandern mit der Instanz in den Papierkorb und lassen sich dort wiederherstellen
   changeIcon: Icon ändern
   contents: Inhalt
   current: Aktuelle Instanz

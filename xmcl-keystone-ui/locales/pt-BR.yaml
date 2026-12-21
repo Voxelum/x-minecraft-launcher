@@ -547,6 +547,8 @@ instance:
   deleteSavesSharedHint: Os mundos vão para a pasta de salvamentos compartilhados e continuam disponíveis para todas as instâncias
   deleteSavesDelete: Excluir com a instância
   deleteSavesDeleteHint: Os mundos são excluídos permanentemente com a instância e não podem ser recuperados
+  deleteSavesMoveToTrash: Mover para a lixeira com a instância
+  deleteSavesMoveToTrashHint: Os mundos vão para a lixeira com a instância e podem ser restaurados a partir dela
   changeIcon: Alterar
   contents: Contente
   current: Instância atual

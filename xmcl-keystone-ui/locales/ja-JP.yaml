@@ -545,6 +545,8 @@ instance:
   deleteSavesSharedHint: ワールドは共有セーブフォルダに移動し、すべてのインスタンスで利用可能になります
   deleteSavesDelete: インスタンスと一緒に削除
   deleteSavesDeleteHint: ワールドはインスタンスとともに完全に削除され、復元できません
+  deleteSavesMoveToTrash: インスタンスごとにゴミ箱へ
+  deleteSavesMoveToTrashHint: ワールドはインスタンスとともにゴミ箱へ移動し、そこから復元できます
   changeIcon: アイコンを変更
   contents: コンテンツ
   current: 現在の起動構成

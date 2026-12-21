@@ -653,6 +653,8 @@ instance:
   deleteSavesSharedHint: Dunia berpindah ke folder save bersama dan tetap tersedia untuk semua instansi
   deleteSavesDelete: Hapus bersama instansi
   deleteSavesDeleteHint: Dunia dihapus secara permanen bersama instansi dan tidak dapat dipulihkan
+  deleteSavesMoveToTrash: Ke tempat sampah bersama instance
+  deleteSavesMoveToTrashHint: Dunia akan pindah ke tempat sampah bersama instance dan dapat dipulihkan dari sana
   changeIcon: Ubah Ikon
   contents: Konten
   current: Instansi Saat Ini

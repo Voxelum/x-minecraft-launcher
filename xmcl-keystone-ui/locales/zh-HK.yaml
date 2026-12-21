@@ -664,6 +664,8 @@ instance:
   deleteSavesSharedHint: 世界將移動到共用存檔資料夾，並對所有執行個體可用
   deleteSavesDelete: 與執行個體一起刪除
   deleteSavesDeleteHint: 世界將與執行個體一起被永久刪除，無法恢復
+  deleteSavesMoveToTrash: 隨執行個體移入回收筒
+  deleteSavesMoveToTrashHint: 世界將隨執行個體進入回收筒，並可從回收筒恢復
   changeIcon: 更改圖示
   contents: 內容
   current: 目前實例

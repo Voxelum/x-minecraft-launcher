@@ -49,6 +49,7 @@
           v-if="savesChoice.needed && deleteFiles"
           v-model="savesChoice.action"
           :count="savesChoice.count"
+          :permanent="!moveToTrash"
           class="mt-2"
         />
       </v-card-text>
@@ -93,8 +94,12 @@ const path = ref('')
 const deleteFiles = ref(true)
 const isBedrock = ref(false)
 const deleting = ref(false)
-// What should happen to the instance's local saves when the deletion will be
-// permanent (system trash disabled). Filled in when the dialog opens.
+// What should happen to the instance's local saves when the deletion runs:
+// rescue them into the shared saves pool, or let them travel with the
+// instance (through the trash when enabled, permanently deleted otherwise).
+// Filled in when the dialog opens; the default follows the trash setting —
+// with trash enabled the recoverable "travel with the instance" option is
+// the safer default, without it the shared-pool rescue is.
 const savesChoice = ref<{ needed: boolean; count: number; action: 'moveToShared' | 'delete' }>({
   needed: false,
   count: 0,
@@ -108,15 +113,13 @@ const { moveToTrash } = useSettings()
 const { getInstanceSaves } = useService(InstanceSavesServiceKey)
 
 async function refreshSavesChoice(targetPath: string) {
-  savesChoice.value = { needed: false, count: 0, action: 'moveToShared' }
-  // With the trash enabled the whole folder (saves included) is recoverable,
-  // so there is nothing to ask about.
-  if (moveToTrash.value) return
+  const defaultAction: 'moveToShared' | 'delete' = moveToTrash.value ? 'delete' : 'moveToShared'
+  savesChoice.value = { needed: false, count: 0, action: defaultAction }
   try {
     const saves = await getInstanceSaves(targetPath)
     const local = saves.filter((s) => !s.linkTo)
     if (local.length > 0) {
-      savesChoice.value = { needed: true, count: local.length, action: 'moveToShared' }
+      savesChoice.value = { needed: true, count: local.length, action: defaultAction }
     }
   } catch (e) {
     console.warn('Failed to inspect instance saves for the delete dialog:', e)

@@ -545,6 +545,8 @@ instance:
   deleteSavesSharedHint: Os mundos pasan ao cartafol de gardadas compartidas e seguirán dispoñibles en todas as instancias
   deleteSavesDelete: Eliminar coa instancia
   deleteSavesDeleteHint: Os mundos elimínanse definitivamente coa instancia e non se poden recuperar
+  deleteSavesMoveToTrash: Á papelera coa instancia
+  deleteSavesMoveToTrashHint: Os mundos pasan á papelera coa instancia e poden restaurarse desde aí
   changeIcon: Icoon wijzigen
   contents: Inhoud
   current: Huidige Instantie

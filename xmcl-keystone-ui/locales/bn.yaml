@@ -653,6 +653,8 @@ instance:
   deleteSavesSharedHint: ওয়ার্ল্ডগুলো শেয়ার্ড সেভ ফোল্ডারে যায় এবং সব ইনস্ট্যান্সে উপলব্ধ থাকে
   deleteSavesDelete: ইনস্ট্যান্সের সাথে মুছুন
   deleteSavesDeleteHint: ওয়ার্ল্ডগুলো ইনস্ট্যান্সের সাথে স্থায়ীভাবে মুছে যায় এবং আর ফেরানো যায় না
+  deleteSavesMoveToTrash: ইনস্ট্যান্সের সাথে ট্র্যাশে নিন
+  deleteSavesMoveToTrashHint: ওয়ার্ল্ডগুলো ইনস্ট্যান্সের সাথে ট্র্যাশে যাবে এবং সেখান থেকে পুনরুদ্ধার করা যাবে
   changeIcon: আইকন পরিবর্তন করুন
   contents: বিষয়বস্তু
   current: বর্তমান ইনস্ট্যান্স

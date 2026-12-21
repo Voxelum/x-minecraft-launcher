@@ -690,10 +690,10 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   /**
    * Delete the managed instance from the disk
    * @param path The instance path
-   * @param savesAction What to do with the instance's local saves when the
-   * deletion turns out to be permanent (no system trash). `'moveToShared'`
-   * rescues the worlds into the shared saves pool, `'delete'` removes them
-   * with the instance. Ignored when the folder goes through the trash.
+   * @param savesAction What to do with the instance's local saves:
+   * `'moveToShared'` rescues the worlds into the shared saves pool before
+   * the deletion, `'delete'` lets them travel with the instance (through
+   * the system trash when enabled, permanently deleted otherwise).
    */
   async deleteInstance(path: string, deleteData = true, savesAction: 'moveToShared' | 'delete' = 'moveToShared') {
     await this.initialize()
@@ -752,15 +752,14 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           }
 
           if (deleteData) {
+            // Rescue the worlds into the shared saves pool first when asked:
+            // the rescue applies whether the folder then goes through the
+            // system trash or is deleted permanently.
+            if (savesAction === 'moveToShared' && instance?.instanceType !== 'serverInstance') {
+              await this.moveSavesToShared(path)
+            }
             try {
               await this.app.deletePathToTrashOrRemove(path, async () => {
-                // The deletion is permanent, so optionally rescue the worlds
-                // into the shared saves pool first. When the folder goes
-                // through the trash instead, the saves travel with it and a
-                // restore from the trash brings them back in place.
-                if (savesAction === 'moveToShared' && instance?.instanceType !== 'serverInstance') {
-                  await this.moveSavesToShared(path)
-                }
                 await rm(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 })
               })
             } catch (e) {

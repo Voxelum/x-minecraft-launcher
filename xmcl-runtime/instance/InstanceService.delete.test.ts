@@ -60,7 +60,7 @@ describe('InstanceService deletion', () => {
     return { path, state, service, logger, app, root }
   }
 
-  it('keeps saves inside the folder when the deletion goes through trash', async () => {
+  it('rescues saves into the shared pool when the deletion goes through trash', async () => {
     const f = await fixture()
     await ensureDir(join(f.path, 'saves', 'WorldA'))
     await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
@@ -77,9 +77,30 @@ describe('InstanceService deletion', () => {
 
     await f.service.deleteInstance(f.path)
 
+    // The requested rescue applies before the folder goes through the trash,
+    // so the worlds land in the shared pool instead of inside the trashed copy.
+    expect(await pathExists(join(f.root, 'saves', 'WorldA', 'level.dat'))).toBe(true)
+    expect(await pathExists(join(trashDir, 'test', 'saves', 'WorldA'))).toBe(false)
+  })
+
+  it('lets the saves travel with the folder through the trash when the user chose that', async () => {
+    const f = await fixture()
+    await ensureDir(join(f.path, 'saves', 'WorldA'))
+    await writeFile(join(f.path, 'saves', 'WorldA', 'level.dat'), 'x')
+    const trashDir = join(f.root, 'trash')
+    f.app.deletePathToTrashOrRemove = async (path: string, remove: () => Promise<void>) => {
+      try {
+        const { rename } = await import('fs-extra')
+        await ensureDir(trashDir)
+        await rename(path, join(trashDir, 'test'))
+      } catch {
+        await remove()
+      }
+    }
+
+    await f.service.deleteInstance(f.path, true, 'delete')
+
     expect(await pathExists(join(trashDir, 'test', 'saves', 'WorldA', 'level.dat'))).toBe(true)
-    // The shared pool must not be flooded: the saves travel with the folder
-    // and a restore from the trash brings them back in place.
     expect(await pathExists(join(f.root, 'saves', 'WorldA'))).toBe(false)
   })
 

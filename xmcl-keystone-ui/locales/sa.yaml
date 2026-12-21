@@ -653,6 +653,8 @@ instance:
   deleteSavesSharedHint: विश्वानि साझा-रक्षक-सञ्चयं नयन्ति सर्वासु अनुबन्धेषु उपलब्धानि भविष्यन्ति
   deleteSavesDelete: अनुबन्धेन सह विनश्यतु
   deleteSavesDeleteHint: विश्वानि अनुबन्धेन सह समुल्लास्यन्ति पुनः न प्राप्याणि भविष्यन्ति
+  deleteSavesMoveToTrash: संस्थागम् सह क्रियया नयेत्
+  deleteSavesMoveToTrashHint: विश्वाः संस्थागम् सह क्रियया सह गच्छन्ति ततः तत्र पुनः प्राप्यन्ते
   changeIcon: चिह्नं परिवर्तयतु
   contents: सामग्री
   current: वर्तमानक्षणः

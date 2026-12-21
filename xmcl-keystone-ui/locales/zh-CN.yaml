@@ -665,6 +665,8 @@ instance:
   deleteSavesSharedHint: 世界将移动到共享存档文件夹，并对所有实例可用
   deleteSavesDelete: 随实例一起删除
   deleteSavesDeleteHint: 世界将随实例一起被永久删除，无法恢复
+  deleteSavesMoveToTrash: 随实例移入回收站
+  deleteSavesMoveToTrashHint: 世界将随实例进入回收站，并可从回收站恢复
   changeIcon: 更改图标
   contents: 内容
   current: 当前实例

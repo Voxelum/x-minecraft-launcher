@@ -655,6 +655,8 @@ instance:
   deleteSavesSharedHint: Los mundos pasan a la carpeta de guardadas compartidas y seguirán disponibles en todas las instancias
   deleteSavesDelete: Eliminar con la instancia
   deleteSavesDeleteHint: Los mundos se eliminan permanentemente con la instancia y no se pueden recuperar
+  deleteSavesMoveToTrash: Mover a la papelera con la instancia
+  deleteSavesMoveToTrashHint: Los mundos pasan a la papelera con la instancia y pueden restaurarse desde ahí
   changeIcon: Cambiar el icono
   contents: Contenido
   current: Instancia Actual

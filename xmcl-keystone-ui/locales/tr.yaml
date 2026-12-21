@@ -545,6 +545,8 @@ instance:
   deleteSavesSharedHint: Dünyalar paylaşılan kayıtlar klasörüne taşınır ve tüm örneklerde kullanılabilir kalır
   deleteSavesDelete: Örnek ile birlikte sil
   deleteSavesDeleteHint: Dünyalar örnek ile birlikte kalıcı olarak silinir ve geri getirilemez
+  deleteSavesMoveToTrash: Örnekle birlikte çöp kutusuna taşı
+  deleteSavesMoveToTrashHint: Dünyalar örnekle birlikte çöp kutusuna gider ve oradan geri yüklenebilir
   changeIcon: Simgeyi Değiştir
   contents: İçerik
   current: Mevcut Instance

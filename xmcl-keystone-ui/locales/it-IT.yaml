@@ -550,6 +550,8 @@ instance:
   deleteSavesSharedHint: I mondi passano nella cartella delle salvataggi condivise e restano disponibili per tutte le istanze
   deleteSavesDelete: Elimina con l’istanza
   deleteSavesDeleteHint: I mondi vengono eliminati definitivamente con l’istanza e non possono essere recuperati
+  deleteSavesMoveToTrash: Sposta nel cestino con l'istanza
+  deleteSavesMoveToTrashHint: I mondi passano al cestino con l'istanza e possono essere ripristinati da lì
   changeIcon: Cambia icona
   contents: Contenuto
   current: Istanza corrente

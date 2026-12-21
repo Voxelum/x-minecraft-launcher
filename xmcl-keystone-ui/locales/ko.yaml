@@ -540,6 +540,8 @@ instance:
   deleteSavesSharedHint: 월드가 공유 저장 폴더로 이동하여 모든 인스턴스에서 사용할 수 있게 됩니다
   deleteSavesDelete: 인스턴스와 함께 삭제
   deleteSavesDeleteHint: 월드가 인스턴스와 함께 영구 삭제되며 복원할 수 없습니다
+  deleteSavesMoveToTrash: 인스턴스와 함께 휴지통으로
+  deleteSavesMoveToTrashHint: 월드가 인스턴스와 함께 휴지통으로 이동하고 휴지통에서 복원할 수 있습니다
   changeIcon: 아이콘 변경
   contents: 콘텐츠
   current: 현재 인스턴스

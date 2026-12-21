@@ -545,6 +545,8 @@ instance:
   deleteSavesSharedHint: wrldz muv 2 shared saves folder n stays avail 4 evry instanz
   deleteSavesDelete: delet wiv da instanz
   deleteSavesDeleteHint: wrldz gets permadeletd wiv da instanz n cant b recovered
+  deleteSavesMoveToTrash: Move to da trash wif da instance
+  deleteSavesMoveToTrashHint: Da worlds goes to da trash wif da instance an can be restored from dere
   changeIcon: CHANGE ICON
   contents: CONTENT
   current: CURREN INSTANCEZ

@@ -545,6 +545,8 @@ instance:
   deleteSavesSharedHint: Әлемдер ортақ сақтаулар қалтасына ауысып, барлық инстанцияда қолжетімді болады
   deleteSavesDelete: Инстанциямен бірге жою
   deleteSavesDeleteHint: Әлемдер инстанциямен бірге біржола жойылады және қалпына келтірілмейді
+  deleteSavesMoveToTrash: Қоқыс жәшігіне инстанциямен бірге
+  deleteSavesMoveToTrashHint: Әлемдер инстанциямен бірге қоқыс жәшігіне барады және сол жерден қалпына келтіріледі
   changeIcon: Таңбашаны өзгерту
   contents: мазмұны
   current: Ағымдағы жеке жағдай

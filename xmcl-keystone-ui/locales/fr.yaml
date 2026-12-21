@@ -578,6 +578,8 @@ instance:
   deleteSavesSharedHint: Les mondes passent dans le dossier de sauvegardes partagées et restent accessibles à toutes les instances
   deleteSavesDelete: Supprimer avec l’instance
   deleteSavesDeleteHint: Les mondes sont supprimés définitivement avec l’instance et ne peuvent pas être récupérés
+  deleteSavesMoveToTrash: Placer à la corbeille avec l'instance
+  deleteSavesMoveToTrashHint: Les mondes sont placés à la corbeille avec l'instance et peuvent être restaurés depuis celle-ci
   changeIcon: Changer d'icône
   contents: Contenu
   current: Instance actuelle

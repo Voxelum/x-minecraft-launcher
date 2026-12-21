@@ -545,6 +545,8 @@ instance:
   deleteSavesSharedHint: De werelden verhuizen naar de gedeelde saves-map en blijven beschikbaar voor alle instanties
   deleteSavesDelete: Verwijderen met de instantie
   deleteSavesDeleteHint: De werelden worden permanent verwijderd met de instantie en kunnen niet worden hersteld
+  deleteSavesMoveToTrash: Naar de prullenbak met de instantie
+  deleteSavesMoveToTrashHint: De werelden gaan met de instantie naar de prullenbak en kunnen daar worden hersteld
   changeIcon: Pictogram Wijzigen
   contents: Inhoud
   current: Huidige Instance

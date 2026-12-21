@@ -556,6 +556,8 @@ instance:
   deleteSavesSharedHint: A világok a megosztott mentések mappájába kerülnek és minden példányban elérhetők maradnak
   deleteSavesDelete: Törlés a példánnyal együtt
   deleteSavesDeleteHint: A világok véglegesen törlődnek a példánnyal együtt és nem állíthatók vissza
+  deleteSavesMoveToTrash: A kukába az instance-szel
+  deleteSavesMoveToTrashHint: A világok az instance-szel együtt kerülnek a kukába, és onnan visszaállíthatók
   changeIcon: Ikon módosítása
   contents: Tartalom
   current: Jelenlegi példány

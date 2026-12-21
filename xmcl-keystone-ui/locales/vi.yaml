@@ -653,6 +653,8 @@ instance:
   deleteSavesSharedHint: Thế giới chuyển vào thư mục lưu chia sẻ và vẫn khả dụng cho mọi instance
   deleteSavesDelete: Xóa cùng instance
   deleteSavesDeleteHint: Thế giới bị xóa vĩnh viễn cùng instance và không thể khôi phục
+  deleteSavesMoveToTrash: Chuyển vào thùng rác cùng instance
+  deleteSavesMoveToTrashHint: Các thế giới sẽ vào thùng rác cùng instance và có thể khôi phục từ đó
   changeIcon: Thay đổi biểu tượng
   contents: Nội dung
   current: Phiên bản hiện tại

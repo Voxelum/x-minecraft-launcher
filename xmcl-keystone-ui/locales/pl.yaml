@@ -543,6 +543,8 @@ instance:
   deleteSavesSharedHint: Światy trafiają do folderu współdzielonych zapisów i pozostają dostępne dla wszystkich instancji
   deleteSavesDelete: Usuń razem z instancją
   deleteSavesDeleteHint: Światy są trwale usuwane razem z instancją i nie można ich odzyskać
+  deleteSavesMoveToTrash: Do kosza razem z instancją
+  deleteSavesMoveToTrashHint: Światy trafią z instancją do kosza i mogą być z niego przywrócone
   changeIcon: Zmień ikonę
   contents: Treść
   current: Bieżące instancje

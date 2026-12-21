@@ -653,6 +653,8 @@ instance:
   deleteSavesSharedHint: The worlds move to the shared saves folder and stay available to every instance
   deleteSavesDelete: Delete with the instance
   deleteSavesDeleteHint: The worlds are permanently deleted along with the instance and cannot be recovered
+  deleteSavesMoveToTrash: Move to trash with the instance
+  deleteSavesMoveToTrashHint: The worlds move to the trash with the instance and can be restored from there
   changeIcon: Change Icon
   contents: Content
   current: Current Instances

@@ -653,6 +653,8 @@ instance:
   deleteSavesSharedHint: ستنتقل العوالم إلى مجلد الحفظ المشتركة وتبقى متاحة لجميع النسخ
   deleteSavesDelete: حذف مع النسخة
   deleteSavesDeleteHint: ستُحذف العوالم نهائيًا مع النسخة ولا يمكن استعادتها
+  deleteSavesMoveToTrash: إلى سلة المهملات مع النسخة
+  deleteSavesMoveToTrashHint: ستنتقل العوالم إلى سلة المهملات مع النسخة ويمكن استعادتها من هناك
   changeIcon: تغيير الأيقونة
   contents: المحتوى
   current: النسخة الحالية

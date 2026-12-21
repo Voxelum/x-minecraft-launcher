@@ -640,6 +640,8 @@ instance:
   deleteSavesSharedHint: Світи переміщуються до теки спільних збережень і залишаються доступними в усіх примірниках
   deleteSavesDelete: Видалити разом із примірником
   deleteSavesDeleteHint: Світи назавжди видаляються разом із примірником і не можуть бути відновлені
+  deleteSavesMoveToTrash: До кошика разом з інстанцією
+  deleteSavesMoveToTrashHint: Світи потраплять до кошика разом з інстанцією і можуть бути відновлені звідти
   changeIcon: Змінити іконку
   contents: Зміст
   current: Поточний екземпляр
