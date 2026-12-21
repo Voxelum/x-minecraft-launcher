@@ -2646,6 +2646,7 @@ shaderPack:
     writtenTo: "Creato {file} in {dir} con {count} nuove traduzioni"
     disclosure: "L'avvio invia le voci di lingua mancanti del pacchetto shader al provider IA configurato. L'originale rimane invariato. Seleziona lo ZIP tradotto nel gioco per usarlo. Tradurre di nuovo sovrascrive la copia con lo stesso nome."
 shared:
+  open: 'Apri'
   collapse: Comprimi
   expand: Espandi
   defaultOption: Predefinito

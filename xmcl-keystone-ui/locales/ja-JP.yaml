@@ -2692,6 +2692,7 @@ shaderPack:
     writtenTo: "{dir} に {file} を作成しました（新規翻訳 {count} 件）"
     disclosure: "開始すると、シェーダーパックの未翻訳言語エントリが設定済みの AI プロバイダーへ送信されます。元のファイルは変更されません。使用する際はゲーム内で翻訳済み ZIP を選択してください。再翻訳すると同名のコピーが上書きされます。"
 shared:
+  open: '開く'
   collapse: 折りたたむ
   expand: 展開
   defaultOption: デフォルト

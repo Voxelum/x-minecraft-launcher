@@ -2714,6 +2714,7 @@ shaderPack:
     writtenTo: "{file} créé dans {dir} avec {count} nouvelles traductions"
     disclosure: "Le démarrage envoie les entrées de langue manquantes du pack de shaders à votre fournisseur d'IA configuré. L'original reste inchangé. Sélectionnez le ZIP traduit dans le jeu pour l'utiliser. Une nouvelle traduction écrase la copie portant le même nom."
 shared:
+  open: 'Ouvrir'
   collapse: Réduire
   expand: Développer
   defaultOption: Par défaut

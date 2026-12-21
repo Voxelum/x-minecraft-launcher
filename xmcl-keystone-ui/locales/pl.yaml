@@ -2728,6 +2728,7 @@ shaderPack:
     writtenTo: "Utworzono {file} w {dir} z {count} nowymi tłumaczeniami"
     disclosure: "Rozpoczęcie wyśle brakujące wpisy językowe pakietu shaderów do skonfigurowanego dostawcy AI. Oryginał pozostaje bez zmian. Wybierz przetłumaczony plik ZIP w grze, aby go użyć. Ponowne tłumaczenie nadpisuje kopię o tej samej nazwie."
 shared:
+  open: 'Otwórz'
   collapse: Zwiń
   expand: Rozwiń
   openFolder: Otwórz folder

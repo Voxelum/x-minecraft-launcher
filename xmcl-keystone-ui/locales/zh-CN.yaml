@@ -2809,6 +2809,7 @@ shaderPack:
     noMissing: 目标语言没有缺失的键，未创建副本。
   'off': 关闭
 shared:
+  open: '打开'
   collapse: 收起
   expand: 展开
   defaultOption: 默认

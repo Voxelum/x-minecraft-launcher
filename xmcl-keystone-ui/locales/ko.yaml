@@ -2499,6 +2499,7 @@ shaderPack:
     writtenTo: "{dir}에 {count}개의 새 번역으로 {file} 생성됨"
     disclosure: "시작하면 셰이더 팩의 누락된 언어 항목이 설정된 AI 제공업체로 전송됩니다. 원본은 변경되지 않습니다. 게임에서 번역된 ZIP을 선택해 사용하세요. 다시 번역하면 같은 이름의 복사본을 덮어씁니다."
 shared:
+  open: '열기'
   collapse: 접기
   expand: 펼치기
   defaultOption: 기본값

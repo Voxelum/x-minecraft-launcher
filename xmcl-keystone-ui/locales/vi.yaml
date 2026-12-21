@@ -2705,6 +2705,7 @@ shaderPack:
     writtenTo: "Đã tạo {file} trong {dir} với {count} bản dịch mới"
     disclosure: "Khi bắt đầu, các mục ngôn ngữ còn thiếu của gói shader sẽ được gửi đến nhà cung cấp AI bạn đã cấu hình. Tệp gốc không bị thay đổi. Chọn tệp ZIP đã dịch trong trò chơi để sử dụng. Dịch lại sẽ ghi đè bản sao cùng tên."
 shared:
+  open: 'Mở'
   collapse: Thu gọn
   expand: Mở rộng
   defaultOption: Mặc định

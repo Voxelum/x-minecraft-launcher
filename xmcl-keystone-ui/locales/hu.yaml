@@ -2652,6 +2652,7 @@ shaderPack:
     writtenTo: "{file} létrehozva ({dir}), {count} új fordítással"
     disclosure: "Az indítás elküldi a shader csomag hiányzó nyelvi bejegyzéseit a beállított AI szolgáltatódnak. Az eredeti fájl változatlan marad. Használathoz válaszd ki a lefordított ZIP fájlt a játékban. Újrafordításkor az azonos nevű másolat felülíródik."
 shared:
+  open: 'Megnyitás'
   collapse: Összecsukás
   expand: Kibontás
   showInFolder: Megjelenítés a mappában

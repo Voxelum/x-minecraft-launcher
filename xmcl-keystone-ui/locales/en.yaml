@@ -2795,6 +2795,7 @@ shaderPack:
     noMissing: No keys are missing. No copy was created.
   'off': 'Off'
 shared:
+  open: 'Open'
   collapse: Collapse
   expand: Expand
   openFolder: Open Folder

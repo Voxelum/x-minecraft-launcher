@@ -2602,6 +2602,7 @@ shaderPack:
     writtenTo: "Creouse {file} en {dir} con {count} traducións novas"
     disclosure: "Ao comezar, enviaranse as entradas de idioma que faltan do paquete de shaders ao teu provedor de IA configurado. O orixinal permanece sen cambios. Selecciona o ZIP traducido no xogo para usalo. Traducir de novo sobrescribe a copia co mesmo nome."
 shared:
+  open: 'Abrir'
   collapse: Contraer
   expand: Expandir
   defaultOption: Predeterminado

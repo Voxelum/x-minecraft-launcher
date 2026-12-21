@@ -2602,6 +2602,7 @@ shaderPack:
     writtenTo: "Made {file} in {dir} wif {count} new tranzlashunz"
     disclosure: "Startin sendz missin shader-pak lang entriez to ur configured AI providr. Original stayz untouchd. Pick teh tranzlated ZIP in game to uze it. Tranzlatin again overwrites teh copy wif teh same name."
 shared:
+  open: 'OPEN'
   collapse: COLLAPSE
   expand: EXPAND
   showInFolder: SHOW IN FOLDER

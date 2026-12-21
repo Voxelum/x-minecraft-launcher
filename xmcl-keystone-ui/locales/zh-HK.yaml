@@ -2773,6 +2773,7 @@ shaderPack:
     writtenTo: "已喺{dir}建立 {file}，新增 {count} 條譯文"
     disclosure: "開始後會將光影包入面待補齊嘅語言條目傳送畀你設定嘅 AI 服務商。原包唔會修改，請喺遊戲入面揀譯製 ZIP。重複翻譯會覆蓋同名譯製包。"
 shared:
+  open: '開啟'
   collapse: 收合
   expand: 展開
   defaultOption: 預設

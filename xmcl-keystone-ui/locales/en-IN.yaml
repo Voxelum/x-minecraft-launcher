@@ -2705,6 +2705,7 @@ shaderPack:
     writtenTo: "Created {file} in {dir} with {count} new translations"
     disclosure: "Starting sends missing shader-pack language entries to your configured AI provider. The original stays unchanged. Select the translated ZIP in the game to use it. Translating again overwrites the copy with the same name."
 shared:
+  open: 'Open'
   collapse: Collapse
   expand: Expand
   showInFolder: Show in Folder
