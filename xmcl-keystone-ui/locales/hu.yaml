@@ -81,7 +81,7 @@ bedrock:
   refresh: Frissítés
 backup:
   title: Biztonsági mentés és visszaállítás
-  description: Beállítások, gyűjtemények, témák és játékpéldányok biztonsági mentése és visszaállítása
+  description: Beállítások, gyűjtemények, témák és játékpéldányok biztonsági mentése és visszaállítása.
   launcherData: Indító adatai
   includeSettingsTitle: Indító beállításai
   includeSettingsHint: Általános beállítások, nyelv, fejlesztői mód és megjelenés
@@ -497,6 +497,7 @@ gameType:
 help: Súgó
 home: Kezdőlap
 import: Importálás
+importServerModpack:
 importModpack:
   fromFileSubtitle: Válassz egy .zip vagy .mrpack fájlt
   fromUrl: Hivatkozásból / URL-ből...
@@ -770,12 +771,10 @@ unauthenticatedWarning:
 launch:
   cancel: Mégsem
   createShortcut: Hozzon létre parancsikont
-  kill: Leállítás
-  killServer: Öld meg a Localhost szervert
+  forceKill: Erőltetett kilépés
   launch: Indítás
   launchAnyway: Indítsa el egyébként
   launchAs: Indítás más felhasználóként
-  forceKill: Erőltetett kilépés
   launchTo: Indítás ide
 launchBlocked:
   launchBadVersion:
@@ -2074,6 +2073,7 @@ setting:
     loadConfirmMessage: A mentett téma betöltése lecseréli az aktuális témát. Készíts biztonsági mentést.
     loadTheme: Téma betöltése
   about: Körülbelül
+  aboutHint: "Frissítések keresése, licencinformáció és közreműködők."
   aboutBmclDescription: A BMCL API kényelmes letöltéseket biztosít a Kínai Kontinensen lévő felhasználók számára
   aboutContributors: 🧑‍💻 Közreműködők 🧑‍💻
   aboutDenoDescription: Az XMCL a Deno Deploy egyszerű platformját használja kiszolgáló nélküli JavaScript alkalmazásokhoz
@@ -2087,7 +2087,7 @@ setting:
     auto: Automatikus (hálózat által meghatározott)
     official: Eredeti (Mojang)
   appearance: Megjelenés
-  appearanceDescription: Az indító megjelenésének testreszabása
+  appearanceDescription: Az indító megjelenésének testreszabása.
   appxUpdateHint: A Launcher letölti és futtatja a telepítőt. Ha a felugró telepítő nem sikerült, kérlek futtasd manuálisan.
   authenticationSettings: Hitelesítés
   backdropBlur: Háttérkép elmosódás
@@ -2155,14 +2155,16 @@ setting:
   enableDiscordDescription: Ez folyamatosan frissíti az launcher állapotát a discordra.
   enableSandbox: Folyamat-homokozó engedélyezése
   enableSandboxDescription: A Minecraft folyamatainak elkülönítése operációs rendszer szintű homokozóval (AppContainer / Seatbelt / Bubblewrap) az érzékeny fájlok védelme érdekében.
+  moveToTrashDescription: A törölt példányok, mentések és egyéb fájlok a rendszer kukájába kerülnek, hogy szükség esetén helyreállíthatók legyenek, végleges törlés helyett.
   enterUrl: Írja be az URL-t
   exportSettings: Beállítások exportálása
   exportSettingsHint: Jelenlegi beállítások mentése fájlba
   general: Általános
+  generalHint: "Nyelv, tárolási hely, törlési viselkedés, sandbox és fejlesztői beállítások."
   githubRelease: Github kiadás
   globalJava: Előnyben részesített Java
   globalJavaHint: Automatikus módban először ezt a Java-t próbálja meg, és csak akkor tér vissza az automatikus felismeréshez, ha az nem kompatibilis a játékverzióval.
-  globalSetting: Globális példány beállítás
+  globalSetting: Példány alapértelmezései
   globalSettingHint: Az példány alapértelmezés szerint ezeket a beállításokat fogja használni.
   importSettings: Beállítások importálása
   importSettingsHint: Beállítások betöltése korábban exportált fájlból
@@ -2175,7 +2177,8 @@ setting:
       Egyéni téma engedélyezése ehhez a példányhoz.
       Ezzel létrejön az aktuális globális téma másolata.
     name: Példány téma
-  java: Java-beállítások
+  java: "Java"
+  javaHint: "Alapértelmezett Java futtatókörnyezet, memóriakeret és JVM argumentumok."
   javaInstaller:
     noCompatibleBuilds: Nem található kompatibilis Java-build.
     retry: Újrapróbálkozás
@@ -2230,7 +2233,8 @@ setting:
   migrateFromOther: Importálás másik indítóból
   minecraftOptions: Minecraft beállítások
   name: Globális beállítás | Globális beállítások
-  network: Hálózati beállítások
+  network: "Hálózat"
+  networkHint: "Letöltési tükrök, proxy beállítások és egyidejű feladatok korlátja."
   newsPosition: Hírek elhelyezkedése
   officialWebsite: Hivatalos weboldal
   particleMode:
@@ -2240,6 +2244,8 @@ setting:
     remove: Eltávolítás
     repulse: Visszaverődés
   particleModeDescription: Jelöld ki a részecske kattintási viselkedését
+  privacyPresence: "Privát és jelenlét"
+  privacyPresenceDescription: "Szabályozza, milyen információ hagyja el a gépét: telemetria, streamelési privátosság és Discord Rich Presence."
   quickLaunchSettings: Gyors indítás
   replaceNative: Natív könyvtárak helyettesítése
   replaceNativeDescription: Cserélje ki a natív könyvtárakat a számítógép archívumának megfelelően.
@@ -2304,6 +2310,8 @@ setting:
   sidebarDragNotchHint: Húzza a szabad mozgatáshoz, vagy engedje el egy szél közelében a dokkoláshoz
   sidebarSectionTop: Felső szakasz
   sidebarSectionBottom: Alsó szakasz
+  sidebarSectionEmpty: "Nincs elem ebben a szekcióban."
+  sidebarSectionEmptyTools: "Még nincs engedélyezve extra eszköz. Engedélyezd őket a(z) {tab} lapon."
   sidebarMoveUp: Mozgatás fel
   sidebarMoveDown: Mozgatás le
   sidebarSwapSection: Áthelyezés másik szakaszba
@@ -2378,7 +2386,7 @@ setting:
   aiAgentApiKeyNotNeededHint: Ehhez a modellhez vagy végponthoz nincs szükség API-kulcsra.
   aiAgentCustom: Egyéni szolgáltató
   agentControl: Ügynökvezérlés
-  agentControlDescription: Loopback MCP-kiszolgáló ezen a számítógépen. Nem jelentkezik be, és nem olvassa a fióktokeneket. Egy helyi kliens használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat.
+  agentControlDescription: "Loopback MCP-kiszolgáló ezen a számítógépen. Nem jelentkezik be, és nem olvassa a fióktokeneket.\nEgy helyi kliens használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat. Ez a karta tartalmazza a beépített ügynök AI-szolgáltató beállításait is (API-kulcs, modell, végpont, protokoll)."
   agentControlEnabled: Ügynökvezérlés engedélyezése
   agentControlEnabledDescription: A 127.0.0.1 címen figyel, amíg az indító fut. Kikapcsolása leállítja a kiszolgálót.
   agentControlEnabledEnv: Az XMCL_AGENT_CONTROL_ENABLED felülírja ezt a kapcsolót.
@@ -2407,6 +2415,7 @@ setting:
   aiAgentApiKeyStored: Kulcs elmentve — írj a cseréhez
   aiAgentBuiltin: Beépített
   aiAgentEndpointDescription: Chat completions végpont URL címe.
+  aiAgentApiProtocolDescription: A formátum, amelyet az indító a végpontod hívásához használ (OpenAI-, Anthropic- vagy Google-stílus).
   aiAgentModelDescription: A chat completion kérésekben küldendő modell neve.
   useDesktopBackground: Jelenlegi asztali háttérkép használata
   devModeLabel: Fejlesztői mód
@@ -2816,10 +2825,13 @@ tutorial:
   settings:
     javaDescription: Állítsd be az alapértelmezett Java futtatókörnyezetet, a preferált Java-szolgáltatót, a memóriakiosztást és a JVM indítási argumentumait. Itt különböző szolgáltatóktól is telepíthetsz Java-t.
     navDescription: Váltás az Általános, Megjelenés, Globális játékbeállítások és Hálózat között.
-    generalDescription: Nyelv, adatmappa, frissítési csatornák és indítási beállítások konfigurálása.
+    generalDescription: "Állítsa be a nyelvet, az adatmappát, a törlési viselkedést, a folyamat-sandboxot és a fejlesztői beállításokat."
+    agentControlDescription: "Engedélyezze a MCP kiszolgálót, állítsa be portját és végpontját, majd csatlakoztasson egy AI szolgáltatót."
     appearanceDescription: Téma, háttérképek, kiemelő színek és felületi elrendezés testreszabása.
+    backupDescription: "Készítsen biztonsági mentést a beállításokról és példányokról, vagy állítsa vissza fájlból."
     globalDescription: Alapértelmezett Java verzió, memóriakiosztás és JVM argumentumok megadása.
     networkDescription: Letöltési tükrök, proxy beállítások és párhuzamos feladatok határértékei.
+    privacyPresenceDescription: "Kezelje a telemetriát, a stream módot és a Discord Rich Presence-t egy helyen."
   shaderpack:
     searchTitle: Shader csomagok keresése
     searchDescription: Keress shadereket a Modrinth-en, CurseForge-on vagy a helyi gyorsítótárban.

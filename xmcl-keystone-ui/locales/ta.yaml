@@ -171,7 +171,7 @@ bedrock:
   removeFailed: பெட்ராக் {version} ஐ நீக்க முடியவில்லை
 backup:
   title: காப்புப்பிரதி & மீட்டமைப்பு
-  description: உங்கள் அமைப்புகள், தொகுப்புகள், தீம்கள் மற்றும் கேம் இன்ஸ்டன்ஸ்களை காப்புப்பிரதி எடுத்து மீட்டமைக்கவும்
+  description: உங்கள் அமைப்புகள், தொகுப்புகள், தீம்கள் மற்றும் கேம் இன்ஸ்டன்ஸ்களை காப்புப்பிரதி எடுத்து மீட்டமைக்கவும்.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
   includeSettingsHint: General preferences, language, developer mode, and appearance settings
@@ -590,6 +590,7 @@ gameType:
 help: உதவி
 home: முகப்பு
 import: இறக்குமதி
+importServerModpack:
 importModpack:
   fromFileSubtitle: .zip அல்லது .mrpack கோப்பைத் தேர்ந்தெடுக்கவும்
   fromUrl: இணைப்பு / URL மூலம்...
@@ -849,8 +850,6 @@ launch:
   cancel: ரத்துசெய்
   createShortcut: குறுக்குவழியை உருவாக்கு
   forceKill: கட்டாயமாக நிறுத்து
-  kill: நிறுத்து
-  killServer: உள்ளூர்ஹோஸ்ட் (Localhost) சர்வரை நிறுத்து
   launch: துவக்கு
   launchAnyway: இருப்பினும் துவக்கு
   launchAs: இவ்வாறு துவக்கு
@@ -2118,6 +2117,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: இது அதிகாரப்பூர்வ MINECRAFT தயாரிப்பு அல்ல. MOJANG அல்லது MICROSOFT ஆல் அங்கீகரிக்கப்படவில்லை அல்லது அவற்றுடன் தொடர்புடையது அல்ல.
   about: பற்றி
+  aboutHint: "புதுப்பிப்புகளைச் சரிபார்க்கவும், உரிமத் தகவல் மற்றும் பங்களிப்பாளர்கள்."
   aboutBmclDescription: சீன நிலப்பரப்பில் உள்ள பயனர்களுக்கு வசதியான பதிவிறக்கங்களை BMCL API வழங்குகிறது
   aboutContributors: 🧑‍💻 பங்களிப்பாளர்கள் 🧑‍💻
   aboutDenoDescription: சேவையகமற்ற ஜாவாஸ்கிரிப்ட் பயன்பாடுகளுக்காக Deno Deploy இன் எளிதான தளத்தை XMCL பயன்படுத்துகிறது
@@ -2132,6 +2132,7 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI அல்லது Claude வழங்குநரின் API விசை
   aiAgentEndpoint: AI ஏஜென்ட் எண்ட்பாயிண்ட்
   aiAgentEndpointDescription: அரட்டை நிறைவு எண்ட்பாயிண்ட் URL.
+  aiAgentApiProtocolDescription: உங்கள் எண்ட்பாயிண்டை அழைக்க லான்சர் பயன்படுத்தும் கோரிக்கை வடிவம் (OpenAI, Anthropic அல்லது Google பாணி).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 அல்லது claude-sonnet-4-5
   aiAgentModel: AI ஏஜென்ட் மாதிரி
@@ -2140,7 +2141,7 @@ setting:
     auto: தானியங்கி (நெட்வொர்க் மூலம் தீர்மானிக்கவும்)
     official: அதிகாரப்பூர்வ (Mojang)
   appearance: தோற்றம்
-  appearanceDescription: லான்ச்சரின் தோற்றத்தைத் தனிப்பயனாக்குங்கள்
+  appearanceDescription: லான்ச்சரின் தோற்றத்தைத் தனிப்பயனாக்குங்கள்.
   appxUpdateHint: லான்ச்சர் நிறுவியை பதிவிறக்கம் செய்து இயக்கும். பாப்-அப் நிறுவி தோல்வியுற்றால், அதை கைமுறையாக இயக்கவும்.
   authenticationSettings: அங்கீகாரம்
   backdropBlur: பின்னணி மங்கல்
@@ -2222,14 +2223,16 @@ setting:
   enableDiscordDescription: இது துவக்கியில் டிஸ்கார்ட் நிலையை மேம்படுத்தும்
   enableSandbox: செயல்முறை சாண்ட்பாக்ஸை இயக்கு
   enableSandboxDescription: முக்கியமான கோப்புகளைப் பாதுகாக்க OS சாண்ட்பாக்சிங் (AppContainer / Seatbelt / Bubblewrap) மூலம் Minecraft செயல்முறைகளைத் தனிமைப்படுத்துக.
+  moveToTrashDescription: நிரல்கள், சேமிப்புகள் மற்றும் மற்ற நீக்கிய கோப்புகள் நிரந்தரமாக நீக்கப்படாமல் சிஸ்டம் குப்பைத் தொட்டிக்கு நகர்த்தப்படுகின்றன; தேவைப்பட்டால் மீட்டெடுக்க முடியும்.
   enterUrl: URL ஐ உள்ளிடவும்
   exportSettings: அமைப்புகளை ஏற்றுமதி செய்
   exportSettingsHint: உங்கள் தற்போதைய அமைப்புகளை ஒரு கோப்பில் சேமிக்கவும்
   general: பொதுவானது
+  generalHint: "மொழி, சேமிப்பு இடம், நீக்குதல் நடத்தை, சாண்ட்பாக்ஸ் மற்றும் டெவலப்பர் விருப்பங்கள்."
   githubRelease: கிட்ஹப் வெளியீடு
   globalJava: விருப்பமான Java
   globalJavaHint: தானியங்கு பயன்முறையில் இந்த Java முதலில் முயற்சிக்கப்படும், விளையாட்டு பதிப்புடன் பொருந்தாதபோது மட்டுமே தானியங்கு கண்டறிதலுக்கு மாறும்.
-  globalSetting: உலகளாவிய நிகழ்வு அமைப்பு
+  globalSetting: நிகழ்வு இயல்புநிலைகள்
   globalSettingHint: நிகழ்வு இயல்பாக இந்த அமைப்புகளை பயன்படுத்தும்.
   importSettings: அமைப்புகளை இறக்குமதி செய்
   importSettingsHint: முன்பு ஏற்றுமதி செய்யப்பட்ட கோப்பிலிருந்து அமைப்புகளை ஏற்றவும்
@@ -2238,7 +2241,8 @@ setting:
     activeDescription: இந்த நிகழ்வு தனிப்பயன் தீம்களைப் பயன்படுத்துகிறது. உலகளாவிய தீமிற்கு மாற இதை நீங்கள் நீக்கலாம்.
     description: இந்த நிகழ்விற்கு தனிப்பயன் தீமை இயக்கவும். இது தற்போதைய உலகளாவிய தீமின் நகலை உருவாக்கும்.
     name: நிகழ்வு தீம்
-  java: ஜாவா அமைப்புகள்
+  java: "ஜாவா"
+  javaHint: "இயல்புநிலை Java இயக்க நேரம், நினைவக ஒதுக்கீடு மற்றும் JVM முறைகள்."
   javaInstaller:
     noCompatibleBuilds: இணக்கமான ஜாவா கட்டமைப்புகள் எதுவும் கிடைக்கவில்லை.
     retry: மீண்டும் முயற்சி செய்
@@ -2294,7 +2298,8 @@ setting:
   migrateFromOther: பிற துவக்கியில் இருந்து இறக்குமதி செய்
   minecraftOptions: மைன்கிராஃப்ட் விருப்பங்கள்
   name: உலகளாவிய அமைப்பு | உலகளாவிய அமைப்புகள்
-  network: பிணைய அமைப்புகள்
+  network: "பிணையம்"
+  networkHint: "பதிவிறக்க கண்ணாடிகள், புரக்ஸி அமைப்புகள் மற்றும் ஒரே நேரத்தில் பணிகளின் வரம்பு."
   newsPosition: செய்திப் பகுதியை நகர்த்து
   officialWebsite: அதிகாரப்பூர்வ வலைத்தளம்
   particleMode:
@@ -2304,6 +2309,8 @@ setting:
     remove: அகற்று
     repulse: விரட்டு
   particleModeDescription: துகள் கிளிக் நடப்பதைத் தேர்ந்தெடுக்கவும்
+  privacyPresence: "தனியுரிமை மற்றும் முன்னிலை"
+  privacyPresenceDescription: "உங்கள் கணினியிலிருந்து எந்தத் தகவல் செல்கிறது என்பதைக் கட்டுப்படுத்துங்கள்: டெலிமெட்ரி, ஸ்ட்ரீமிங் தனியுரிமை, மற்றும் Discord Rich Presence."
   quickLaunchSettings: விரைவுத் தொடக்கம்
   replaceNative: சொந்த நூலகங்களை மாற்றவும்
   replaceNativeDescription: அமைப்புகளின் கட்டமைப்பிற்கு ஏற்ப சொந்த நூலகங்களை மாற்றவும்.
@@ -2374,6 +2381,8 @@ setting:
   sidebarDragNotchHint: சுதந்திரமாக நகர்த்த இழுக்கவும் அல்லது இணைக்க விளிம்பின் அருகே விடவும்
   sidebarSectionTop: மேல் பிரிவு
   sidebarSectionBottom: கீழ் பிரிவு
+  sidebarSectionEmpty: "இந்தப் பிரிவில் பொருட்கள் எதுவும் இல்லை."
+  sidebarSectionEmptyTools: "எந்த கூடுதல் கருவியும் இன்னும் இயக்கப்படவில்லை. {tab} கீற்றில் அவற்றை இயக்கவும்."
   sidebarMoveUp: மேலே நகர்த்து
   sidebarMoveDown: கீழே நகர்த்து
   sidebarSwapSection: மற்ற பிரிவிற்கு நகர்த்து
@@ -2458,7 +2467,7 @@ setting:
   aiAgentBuiltin: உள்ளமைக்கப்பட்டவை (Built-in)
   aiAgentCustom: தனிப்பயன்
   agentControl: முகவர் கட்டுப்பாடு
-  agentControlDescription: இந்த கணினியில் உள்ள லூப்பேக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படிக்காது. உள்ளூர் கிளையன்ட் துவக்கியின் இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றுள் உள்ள கோப்புகளைத் திருத்தலாம்.
+  agentControlDescription: "இந்த கணினியில் லூப்பாக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படியாது.\nஉள்ளூர் கிளையண்ட் லான்சரின் இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றின் கோப்புகளைத் திருத்தும். இந்த அட்டையில் உட்பொதிந்த முகவரின் AI வழங்குநர் அமைப்புகளும் (API விசை, மாதிரி, எண்ட்பாயிண்ட், நெறிமுறை) உள்ளன."
   agentControlEnabled: முகவர் கட்டுப்பாட்டை இயக்கு
   agentControlEnabledDescription: துவக்கி இயங்கும்போது 127.0.0.1-இல் கவனிக்கும். இதை அணைத்தால் சேவையகம் நிற்கும்.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED இந்த நிலைமாற்றியை மீறுகிறது.
@@ -2865,10 +2874,13 @@ tutorial:
   settings:
     javaDescription: இயல்புநிலை Java இயக்கநேரம், விருப்பமான Java வழங்குநர், நினைவக ஒதுக்கீடு மற்றும் JVM தொடக்க அளவுருக்களை அமைக்கவும். இங்கே பல்வேறு வழங்குநர்களிடமிருந்து Java ஐ நிறுவவும் முடியும்.
     navDescription: பொதுவானவை, தோற்றம், விளையாட்டு அமைப்புகள் மற்றும் பிணையத்திற்கு இடையே மாறவும்.
-    generalDescription: மொழி, தரவு அடைவு, புதுப்பிப்பு சேனல்கள் மற்றும் தொடக்க விருப்பங்களை அமைக்கவும்.
+    generalDescription: "மொழி, தரவு அடைவு, நீக்குதல் நடத்தை, செயலாக்க சாண்ட்பாக்ஸ் மற்றும் டெவலப்பர் விருப்பங்களை அமைக்கவும்."
+    agentControlDescription: "MCP சர்வரை இயக்கி, போர்டு மற்றும் முனையத்தை அமைத்து, AI வழங்குவாளரை இணைக்கவும்."
     appearanceDescription: தீம், வால்பேப்பர்கள், வண்ணங்கள் மற்றும் அமைப்பைத் தனிப்பயனாக்கவும்.
+    backupDescription: "அமைப்புகள் மற்றும் நிகழ்வுகளின் காப்புப்பிரதியை உருவாக்கவும், அல்லது கோப்பிலிருந்து மீட்டெடுக்கவும்."
     globalDescription: இயல்புநிலை Java, நினைவக ஒதுக்கீடு மற்றும் JVM வாதங்களை அமைக்கவும்.
     networkDescription: பதிவிறக்க கண்ணாடிகள், ப்ராக்ஸி மற்றும் ஒரே நேர பணி வரம்புகளை அமைக்கவும்.
+    privacyPresenceDescription: "ஒரே இடத்தில் டெலிமெட்ரி, ஸ்ட்ரீமிங் முறை மற்றும் Discord Rich Presence ஐ நிர்வகிக்கவும்."
   shaderpack:
     searchTitle: ஷேடர் பேக்குகளைத் தேடுங்கள்
     searchDescription: Modrinth, CurseForge அல்லது உள்ளூர் தற்காலிக சேமிப்பிலிருந்து தேடுங்கள்.

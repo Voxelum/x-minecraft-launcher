@@ -73,7 +73,7 @@ bedrock:
   refresh: 새로고침
 backup:
   title: 백업 및 복원
-  description: 설정, 컬렉션, 테마 및 게임 인스턴스를 백업하고 복원합니다
+  description: 설정, 컬렉션, 테마 및 게임 인스턴스를 백업하고 복원합니다.
   launcherData: 런처 데이터
   includeSettingsTitle: 런처 설정
   includeSettingsHint: 일반 환경설정, 언어, 개발자 모드 및 외관 설정
@@ -481,6 +481,7 @@ gameType:
 help: 도움말
 home: 홈
 import: 가져오기
+importServerModpack:
 importModpack:
   fromFileSubtitle: .zip 또는 .mrpack 파일 선택
   fromUrl: 링크 / URL에서...
@@ -737,12 +738,10 @@ unauthenticatedWarning:
 launch:
   cancel: 취소
   createShortcut: 바로가기 만들기
-  kill: 중지
-  killServer: 로컬호스트 서버 종료
+  forceKill: 강제 종료
   launch: 실행
   launchAnyway: 무시하고 실행
   launchAs: 다른 계정으로 실행
-  forceKill: 강제 종료
   launchTo: 다음으로 실행
 launchBlocked:
   launchBadVersion:
@@ -1920,6 +1919,7 @@ setting:
     loadConfirmMessage: 저장된 테마를 불러오면 현재 테마가 교체됩니다. 필요하면 백업하세요.
     loadTheme: 테마 불러오기
   about: 정보
+  aboutHint: "업데이트 확인, 라이선스 정보, 기여자 크레딧."
   aboutBmclDescription: BMCL API는 중국 본토의 사용자를 위한 편리한 다운로드를 제공합니다
   aboutContributors: 🧑‍💻 기여자 🧑‍💻
   aboutDenoDescription: XMCL은 서버리스 JavaScript 애플리케이션을 위해 Deno Deploy의 간편한 플랫폼을 활용합니다
@@ -1933,7 +1933,7 @@ setting:
     auto: 자동 (네트워크에 따라 결정)
     official: 공식 (Mojang)
   appearance: 외관
-  appearanceDescription: 런처 외관 사용자 지정
+  appearanceDescription: 런처 외관 사용자 지정.
   appxUpdateHint: 런처가 인스톨러를 다운로드하고 실행합니다. 팝업 인스톨러가 실패하면 수동으로 실행하세요.
   authenticationSettings: 인증
   backdropBlur: 배경 블러
@@ -2002,14 +2002,16 @@ setting:
   enableDiscordDescription: 런처의 Discord 상태를 업데이트합니다
   enableSandbox: 프로세스 샌드박스 활성화
   enableSandboxDescription: 민감한 파일을 보호하기 위해 OS 샌드박스(AppContainer / Seatbelt / Bubblewrap)를 사용하여 Minecraft 프로세스를 격리합니다.
+  moveToTrashDescription: 인스턴스, 세이브 등 삭제된 파일을 영구 삭제하지 않고 시스템 휴지통으로 이동하므로 필요하면 복원할 수 있습니다.
   enterUrl: URL을 입력하세요
   exportSettings: 설정 내보내기
   exportSettingsHint: 현재 설정을 파일로 저장
   general: 일반
+  generalHint: "런처 언어, 저장 위치, 삭제 동작, 샌드박스, 개발자 옵션."
   githubRelease: Github 릴리스
   globalJava: 선호하는 Java
   globalJavaHint: 자동 모드에서 이 Java를 먼저 시도하고, 게임 버전과 호환되지 않을 때만 자동 감지로 대체합니다.
-  globalSetting: 전체 인스턴스 설정
+  globalSetting: 인스턴스 기본값
   globalSettingHint: 인스턴스는 기본적으로 이 설정을 사용합니다.
   importSettings: 설정 가져오기
   importSettingsHint: 이전에 내보낸 파일에서 설정 로드
@@ -2022,7 +2024,8 @@ setting:
       이 인스턴스에 대한 맞춤 테마를 활성화합니다.
       그러면 현재 전역 테마의 복사본이 생성됩니다.
     name: 인스턴스 테마
-  java: Java 설정
+  java: "Java"
+  javaHint: "기본 Java 런타임, 메모리 할당, JVM 인자."
   javaInstaller:
     noCompatibleBuilds: 호환되는 Java 빌드를 찾을 수 없습니다.
     retry: 다시 시도
@@ -2078,7 +2081,8 @@ setting:
   migrateFromOther: 다른 런처에서 가져오기
   minecraftOptions: Minecraft 옵션
   name: 전체 설정
-  network: 네트워크 설정
+  network: "네트워크"
+  networkHint: "다운로드 미러, 프록시 설정, 동시 작업 제한."
   newsPosition: 뉴스 섹션 이동
   officialWebsite: 공식 웹사이트
   particleMode:
@@ -2088,6 +2092,8 @@ setting:
     remove: 제거
     repulse: 밀어내기
   particleModeDescription: 파티클 클릭 동작 선택
+  privacyPresence: "개인정보 및 프레즌스"
+  privacyPresenceDescription: "기기에서 외부로 나가는 정보를 제어합니다: 텔레메트리, 스트리밍 개인정보, Discord Rich Presence."
   quickLaunchSettings: 빠른 실행
   replaceNative: 시스템 라이브러리
   replaceNativeDescription: '사용 중인 컴퓨터 환경(예: 32비트/64비트)에 맞게 필요한 라이브러리를 교체합니다.'
@@ -2152,6 +2158,8 @@ setting:
   sidebarDragNotchHint: 드래그하여 자유롭게 이동하거나 가장자리 근처에 놓아 도킹하세요
   sidebarSectionTop: 상단 섹션
   sidebarSectionBottom: 하단 섹션
+  sidebarSectionEmpty: "이 섹션에 항목이 없습니다."
+  sidebarSectionEmptyTools: "추가 도구가 아직 활성화되지 않았습니다. {tab} 탭에서 활성화하세요."
   sidebarMoveUp: 위로 이동
   sidebarMoveDown: 아래로 이동
   sidebarSwapSection: 다른 섹션으로 이동
@@ -2224,6 +2232,7 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI 또는 Claude 제공자 API 키
   aiAgentEndpoint: AI 에이전트 엔드포인트
   aiAgentEndpointDescription: 채팅 완성 엔드포인트 URL입니다.
+  aiAgentApiProtocolDescription: 런처가 엔드포인트를 호출할 때 사용하는 요청 형식(OpenAI, Anthropic 또는 Google 스타일).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 또는 claude-sonnet-4-5
   aiAgentModel: AI 에이전트 모델
@@ -2252,7 +2261,7 @@ setting:
   aiAgentBuiltin: 내장
   aiAgentCustom: 사용자 지정
   agentControl: 에이전트 제어
-  agentControlDescription: 이 컴퓨터의 루프백 MCP 서버입니다. 로그인하지 않으며 계정 토큰을 읽지 않습니다. 로컬 클라이언트는 런처 인스턴스를 사용하고 그 안의 파일을 편집할 수 있습니다.
+  agentControlDescription: "이 컴퓨터의 루프백 MCP 서버입니다. 로그인하지 않으며 계정 토큰을 읽지 않습니다.\n로컬 클라이언트는 런처 인스턴스를 사용하고 그 안의 파일을 편집할 수 있습니다. 이 카드에는 내장 에이전트의 AI 제공자 설정(API 키, 모델, 엔드포인트, 프로토콜)도 포함되어 있습니다."
   agentControlEnabled: 에이전트 제어 사용
   agentControlEnabledDescription: 런처가 실행되는 동안 127.0.0.1에서 수신합니다. 끄면 서버가 중지됩니다.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED가 이 스위치를 덮어씁니다.
@@ -2659,10 +2668,13 @@ tutorial:
   settings:
     javaDescription: 기본 Java 런타임, 선호하는 Java 제공업체, 메모리 할당 및 JVM 실행 인수를 설정합니다. 여기에서 다양한 제공업체의 Java를 설치할 수도 있습니다.
     navDescription: 일반, 모양, 전역 게임 설정, 네트워크 설정 간을 전환합니다.
-    generalDescription: 언어, 데이터 디렉터리, 업데이트 채널 및 시작 옵션을 구성합니다.
+    generalDescription: "언어, 데이터 디렉터리, 삭제 동작, 프로세스 샌드박스, 개발자 옵션을 구성합니다."
+    agentControlDescription: "MCP 서버를 활성화하고 포트와 엔드포인트를 설정한 뒤 AI 공급자를 연결합니다."
     appearanceDescription: 테마, 배경 화면, 테마 색상 및 레이아웃 스타일을 사용자 정의합니다.
+    backupDescription: "설정과 인스턴스의 백업을 만들거나 파일에서 복원합니다."
     globalDescription: 기본 Java 런타임, 메모리 할당량 및 JVM 인수를 설정합니다.
     networkDescription: 다운로드 미러, 프록시 설정 및 동시 작업 제한을 구성합니다.
+    privacyPresenceDescription: "텔레메트리, 스트리밍 모드, Discord Rich Presence를 한곳에서 관리하세요."
   shaderpack:
     searchTitle: 셰이더팩 검색
     searchDescription: Modrinth, CurseForge 또는 로컬 캐시에서 셰이더를 검색합니다.

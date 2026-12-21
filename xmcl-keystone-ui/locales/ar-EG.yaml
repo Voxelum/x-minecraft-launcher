@@ -171,7 +171,7 @@ bedrock:
   removeFailed: فشل إزالة نسخة بيدروك {version}
 backup:
   title: النسخ الاحتياطي والاستعادة
-  description: قم بنسخ إعداداتك ومجموعاتك وسماتك ونسخ اللعبة احتياطيًا واستعادتها
+  description: قم بنسخ إعداداتك ومجموعاتك وسماتك ونسخ اللعبة احتياطيًا واستعادتها.
   launcherData: بيانات المشغل
   includeSettingsTitle: إعدادات المشغل
   includeSettingsHint: التفضيلات العامة واللغة ووضع المطور وإعدادات المظهر
@@ -590,6 +590,7 @@ gameType:
 help: المساعدة
 home: الرئيسية
 import: استيراد
+importServerModpack:
 importModpack:
   fromFileSubtitle: اختار ملف .zip أو .mrpack
   fromUrl: من لينك / URL...
@@ -849,8 +850,6 @@ launch:
   cancel: إلغاء
   createShortcut: إنشاء اختصار
   forceKill: إنهاء إجباري
-  kill: إيقاف
-  killServer: إيقاف السيرفر المحلي (localhost)
   launch: تشغيل اللعبة
   launchAnyway: تشغيل على أي حال
   launchAs: تشغيل كـ
@@ -2116,6 +2115,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: ده مش منتج رسمي من MINECRAFT. مش معتمد من MOJANG أو MICROSOFT ومش مرتبط بيهم.
   about: حول البرنامج
+  aboutHint: "التحقق من التحديثات، ومعلومات الترخيص، والمساهمون."
   aboutBmclDescription: خدمة BMCL API بتوفر تنزيلات سريعة للمستخدمين في الصين
   aboutContributors: 🧑‍💻 المساهمون 🧑‍💻
   aboutDenoDescription: XMCL بيستخدم منصة Deno Deploy المستقرة لتشغيل تطبيقات الجافا سكريبت بدون خوادم
@@ -2130,6 +2130,7 @@ setting:
   aiAgentApiKeyPlaceholder: مفتاح API لموفر OpenAI أو Claude
   aiAgentEndpoint: نقطة اتصال (Endpoint) عميل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة اتصال إكمال الدردشة (Chat completions).
+  aiAgentApiProtocolDescription: فورمة الطلبات اللي بيستخدمها اللانشر عشان يكلم الـ endpoint بتاعك (أسلوب OpenAI أو Anthropic أو Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 أو claude-sonnet-4-5
   aiAgentModel: موديل (Model) عميل الذكاء الاصطناعي
@@ -2138,7 +2139,7 @@ setting:
     auto: تلقائي (يتحدد حسب الشبكة)
     official: الرسمي (Mojang)
   appearance: المظهر
-  appearanceDescription: تخصيص مظهر اللانشر
+  appearanceDescription: تخصيص مظهر اللانشر.
   appxUpdateHint: اللانشر هينزل ويشغل ملف التثبيت. لو برنامج التثبيت مفتحش، يا ريت تشغله يدوياً.
   authenticationSettings: المصادقة وحسابات الدخول
   backdropBlur: تغبيش الخلفية (Backdrop Blur)
@@ -2220,14 +2221,16 @@ setting:
   enableDiscordDescription: الخيار ده هيحدث حالتك على ديسكورد لتظهر إنك بتلعب ماينكرافت من اللانشر
   enableSandbox: تفعيل عزل العمليات (Sandbox)
   enableSandboxDescription: عزل عمليات Minecraft باستخدام عزل نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
+  moveToTrashDescription: الإنستانسات والحفظات وغيرهم من الملفات المحذوفة بيتنقلوا لسلة المهملات بتاعة النظام عشان ممكن ترجعهم بدل ما يتحذفوا نهائيًا.
   enterUrl: اكتب رابط الـ URL
   exportSettings: تصدير الإعدادات
   exportSettingsHint: حفظ إعداداتك الحالية في ملف
   general: عام
+  generalHint: "لغة المشغل، ومكان التخزين، وسلوك الحذف، وحاوية العمليات، وخيارات المطور."
   githubRelease: إصدارات جيت هاب (Github Release)
   globalJava: Java المفضلة
   globalJavaHint: في الوضع التلقائي تتم تجربة Java هذه أولاً ولا يتم الرجوع إلى الاكتشاف التلقائي إلا عندما لا تكون متوافقة مع إصدار اللعبة.
-  globalSetting: إعدادات النسخ العالمية
+  globalSetting: إعدادات النسخ الافتراضية
   globalSettingHint: النسخ هتستخدم الإعدادات دي بشكل افتراضي.
   importSettings: استيراد الإعدادات
   importSettingsHint: تحميل الإعدادات من ملف تم تصديره سابقاً
@@ -2236,7 +2239,8 @@ setting:
     activeDescription: النسخة دي بتستخدم مظهر مخصص حالياً. تقدر تمسحه عشان تستخدم المظهر العالمي المشترك.
     description: تفعيل مظهر مخصص للنسخة دي. ده هيعمل نسخة من المظهر العالمي الحالي ويخصصها للنسخة دي بس.
     name: مظهر النسخة
-  java: إعدادات جافا
+  java: "جافا"
+  javaHint: "وقت تشغيل Java الافتراضي، وتخصيص الذاكرة، ووسائط JVM."
   javaInstaller:
     noCompatibleBuilds: لم يُعثر على إصدارات متوافقة من جافا.
     retry: إعادة المحاولة
@@ -2292,7 +2296,8 @@ setting:
   migrateFromOther: استيراد من لانشر تاني
   minecraftOptions: خيارات ماينكرافت
   name: إعداد عالمي | إعدادات عالمية
-  network: إعدادات الشبكة
+  network: "الشبكة"
+  networkHint: "مرآت التنزيل، وإعدادات الوكيل، وحدّ المهام المتزامنة."
   newsPosition: نقل قسم الأخبار
   officialWebsite: الموقع الرسمي
   particleMode:
@@ -2302,6 +2307,8 @@ setting:
     remove: إزالة
     repulse: تنافر (Repulse)
   particleModeDescription: اختر سلوك الجزيئات عند الضغط بالماوس
+  privacyPresence: "الخصوصية والحضور"
+  privacyPresenceDescription: "تحكم في المعلومات اللي بتغادر جهازك: القياس عن بُعد، وخصوصية البث، و Discord Rich Presence."
   quickLaunchSettings: التشغيل السريع
   replaceNative: استبدال المكتبات الأصلية (Natives)
   replaceNativeDescription: استبدال المكتبات الأصلية بناءً على معمارية كمبيوترك.
@@ -2372,6 +2379,8 @@ setting:
   sidebarDragNotchHint: اسحب عشان تحركه بحرية أو سيبه قريب من الطرف عشان يتثبت
   sidebarSectionTop: القسم العلوي
   sidebarSectionBottom: القسم السفلي
+  sidebarSectionEmpty: "لا توجد عناصر في هذا القسم."
+  sidebarSectionEmptyTools: "لم يتم تفعيل أي أدوات إضافية بعد. فعّلها في تبويب {tab}."
   sidebarMoveUp: انقل لفوق
   sidebarMoveDown: انقل لتحت
   sidebarSwapSection: انقل للقسم التاني
@@ -2456,7 +2465,7 @@ setting:
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
   agentControl: التحكم في الوكيل
-  agentControlDescription: سيرفر MCP محلي على الجهاز ده. مش بيسجّل دخول ومش بيقرأ توكنات الحساب. العميل المحلي يقدر يستخدم نسخ اللانشر ويعدل الملفات جواها.
+  agentControlDescription: "سيرفر MCP محلي على الجهاز ده. مش بيعمل تسجيل دخول ومش بيقرأ توكنات الحساب.\nالعميل المحلي يقدر يستخدم نسخ اللانشر ويعدل الملفات جواها. البطاقة دي فيها كمان إعدادات مزوّد الذكاء الاصطناعي (مفتاح API، الموديل، الـ endpoint، البروتوكول) للوكيل المدمج."
   agentControlEnabled: تفعيل التحكم في الوكيل
   agentControlEnabledDescription: بيسمع على 127.0.0.1 واللانشر شغال. لو قفلته السيرفر هيقف.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED بيلغي المفتاح ده.
@@ -2863,10 +2872,13 @@ tutorial:
   settings:
     javaDescription: حدد بيئة تشغيل Java الافتراضية ومزود Java المفضل وتخصيص الذاكرة ووسائط تشغيل JVM. وتقدر هنا كمان تثبت Java من مزودين مختلفين.
     navDescription: التبديل بين عام والمظهر وإعدادات اللعبة العامة والشبكة.
-    generalDescription: ضبط لغة المشغل ومجلد البيانات وقنوات التحديث وخيارات البدء.
+    generalDescription: "اضبط لغة المشغل ومجلد البيانات وسلوك الحذف وحاوية العمليات وخيارات المطور."
+    agentControlDescription: "فعّل سيرفر MCP، واضبط البورت ونقطة النهاية، واربط مزود ذكاء اصطناعي."
     appearanceDescription: تخصيص الثيم وخلفيات الشاشة وألوان الواجهة.
+    backupDescription: "اعمل نسخة احتياطية من إعداداتك والنسخ بتاعتك، أو استعد واحدة من ملف."
     globalDescription: تحديد إصدار جافا الافتراضي والرامات ووسائط JVM.
     networkDescription: ضبط سيرفرات التنزيل والبروكسي وحدود المهام المتزامنة.
+    privacyPresenceDescription: "إدارة القياس عن بُعد ووضع البث و Discord Rich Presence في مكان واحد."
   shaderpack:
     searchTitle: البحث عن شيدر باك
     searchDescription: ابحث عن الشيدر في Modrinth أو CurseForge أو الكاش المحلي.

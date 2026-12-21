@@ -171,7 +171,7 @@ bedrock:
   removeFailed: Gagal menghapus Bedrock {version}
 backup:
   title: Cadangan & Pemulihan
-  description: Cadangkan dan pulihkan pengaturan, koleksi, tema, dan instance game Anda
+  description: Cadangkan dan pulihkan pengaturan, koleksi, tema, dan instance game Anda.
   launcherData: Data Peluncur
   includeSettingsTitle: Pengaturan Peluncur
   includeSettingsHint: Preferensi umum, bahasa, mode pengembang, dan pengaturan tampilan
@@ -590,6 +590,7 @@ gameType:
 help: Bantuan
 home: Beranda
 import: Impor
+importServerModpack:
 importModpack:
   fromFileSubtitle: Pilih berkas .zip atau .mrpack
   fromUrl: Dari tautan / URL...
@@ -849,8 +850,6 @@ launch:
   cancel: Batal
   createShortcut: Buat pintasan
   forceKill: Hentikan Paksa
-  kill: Hentikan
-  killServer: Hentikan Server Localhost
   launch: Luncurkan
   launchAnyway: Luncurkan Saja
   launchAs: Luncurkan sebagai
@@ -2118,6 +2117,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: BUKAN PRODUK RESMI MINECRAFT. TIDAK DISETUJUI OLEH ATAU TERKAIT DENGAN MOJANG ATAU MICROSOFT.
   about: Tentang
+  aboutHint: "Periksa pembaruan, informasi lisensi, dan kontributor."
   aboutBmclDescription: BMCL API menyediakan unduhan yang nyaman bagi pengguna di Tiongkok Daratan
   aboutContributors: 🧑‍💻 Kontributor 🧑‍💻
   aboutDenoDescription: XMCL memanfaatkan platform bebas repot Deno Deploy untuk aplikasi JavaScript serverless
@@ -2132,6 +2132,7 @@ setting:
   aiAgentApiKeyPlaceholder: Kunci API penyedia OpenAI atau Claude
   aiAgentEndpoint: Endpoint Agen AI
   aiAgentEndpointDescription: URL endpoint pelengkap obrolan.
+  aiAgentApiProtocolDescription: Format permintaan yang launcher gunakan untuk memanggil endpoint kamu (gaya OpenAI, Anthropic, atau Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 atau claude-sonnet-4-5
   aiAgentModel: Model Agen AI
@@ -2140,7 +2141,7 @@ setting:
     auto: Otomatis (Tentukan berdasarkan jaringan)
     official: Resmi (Mojang)
   appearance: Tampilan
-  appearanceDescription: Sesuaikan tampilan peluncur
+  appearanceDescription: Sesuaikan tampilan peluncur.
   appxUpdateHint: Peluncur akan mengunduh dan mengeksekusi penginstal. Jika penginstal pop-up gagal, silakan jalankan secara manual.
   authenticationSettings: Autentikasi
   backdropBlur: Kabur Latar Belakang
@@ -2222,14 +2223,16 @@ setting:
   enableDiscordDescription: Ini akan memperbarui status Discord ke peluncur
   enableSandbox: Aktifkan Sandbox Proses
   enableSandboxDescription: Isolasi proses Minecraft menggunakan sandbox OS (AppContainer / Seatbelt / Bubblewrap) untuk melindungi file sensitif.
+  moveToTrashDescription: Instance, save, dan file lain yang dihapus dipindahkan ke tempat sampah sistem agar dapat dipulihkan, alih-alih dihapus secara permanen.
   enterUrl: Masukkan URL
   exportSettings: Ekspor Pengaturan
   exportSettingsHint: Simpan pengaturan saat ini ke berkas
   general: Umum
+  generalHint: "Bahasa peluncur, lokasi penyimpanan, perilaku penghapusan, sandbox, dan opsi pengembang."
   githubRelease: Rilis GitHub
   globalJava: Java pilihan
   globalJavaHint: Dalam mode otomatis, Java ini dicoba terlebih dahulu dan hanya beralih ke deteksi otomatis jika tidak kompatibel dengan versi gim.
-  globalSetting: Pengaturan Instansi Global
+  globalSetting: Default Instance
   globalSettingHint: Instansi akan menggunakan pengaturan ini secara default.
   importSettings: Impor Pengaturan
   importSettingsHint: Muat pengaturan dari berkas yang diekspor sebelumnya
@@ -2238,7 +2241,8 @@ setting:
     activeDescription: Instansi ini menggunakan tema kustom. Anda dapat menghapusnya untuk menggunakan tema global.
     description: Aktifkan tema kustom untuk instansi ini. Ini akan membuat salinan tema global saat ini.
     name: Tema Instansi
-  java: Pengaturan Java
+  java: "Java"
+  javaHint: "Runtime Java default, alokasi memori, dan argumen JVM."
   javaInstaller:
     noCompatibleBuilds: Tidak ditemukan build Java yang kompatibel.
     retry: Coba lagi
@@ -2294,7 +2298,8 @@ setting:
   migrateFromOther: Impor dari peluncur lain
   minecraftOptions: Opsi Minecraft
   name: Pengaturan Global | Pengaturan Global
-  network: Pengaturan Jaringan
+  network: "Jaringan"
+  networkHint: "Mirror unduhan, pengaturan proxy, dan batas tugas simultan."
   newsPosition: Pindahkan Bagian Berita
   officialWebsite: Situs Web Resmi
   particleMode:
@@ -2304,6 +2309,8 @@ setting:
     remove: Hapus
     repulse: Tolak
   particleModeDescription: Pilih perilaku klik partikel
+  privacyPresence: "Privasi dan presence"
+  privacyPresenceDescription: "Kontrol informasi yang meninggalkan perangkat Anda: telemetri, privasi streaming, dan Discord Rich Presence."
   quickLaunchSettings: Peluncuran Cepat
   replaceNative: Ganti Pustaka Bawaan
   replaceNativeDescription: Ganti pustaka bawaan sesuai dengan arsitektur komputer Anda.
@@ -2374,6 +2381,8 @@ setting:
   sidebarDragNotchHint: Seret untuk memindahkan dengan bebas atau lepas di dekat tepi untuk menempelkan
   sidebarSectionTop: Bagian Atas
   sidebarSectionBottom: Bagian Bawah
+  sidebarSectionEmpty: "Tidak ada item di bagian ini."
+  sidebarSectionEmptyTools: "Belum ada alat ekstra yang diaktifkan. Aktifkan di tab {tab}."
   sidebarMoveUp: Pindah ke Atas
   sidebarMoveDown: Pindah ke Bawah
   sidebarSwapSection: Pindah ke Bagian Lain
@@ -2458,7 +2467,7 @@ setting:
   aiAgentBuiltin: Bawaan
   aiAgentCustom: Kustom
   agentControl: Kontrol agen
-  agentControlDescription: Server MCP loopback di komputer ini. Tidak masuk dan tidak membaca token akun. Klien lokal dapat memakai instansi peluncur dan menyunting berkas di dalamnya.
+  agentControlDescription: "Server MCP loopback di komputer ini. Tidak masuk dan tidak membaca token akun.\nKlien lokal dapat memakai instansi peluncur dan menyunting berkas di dalamnya. Kartu ini juga berisi pengaturan penyedia AI (kunci API, model, endpoint, protokol) untuk agen bawaan."
   agentControlEnabled: Aktifkan kontrol agen
   agentControlEnabledDescription: Mendengarkan di 127.0.0.1 saat peluncur berjalan. Mematikannya menghentikan server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED menimpa sakelar ini.
@@ -2865,10 +2874,13 @@ tutorial:
   settings:
     javaDescription: Atur runtime Java bawaan, vendor Java pilihan, alokasi memori, dan argumen peluncuran JVM. Di sini Anda juga dapat memasang Java dari berbagai vendor.
     navDescription: Beralih antara Umum, Tampilan, Pengaturan Permainan Global, dan Jaringan.
-    generalDescription: Konfigurasikan bahasa peluncur, direktori data, saluran pembaruan, dan opsi awal.
+    generalDescription: "Konfigurasikan bahasa peluncur, direktori data, perilaku penghapusan, sandbox proses, dan opsi pengembang."
+    agentControlDescription: "Aktifkan server MCP, atur port dan endpoint, serta hubungkan provider AI."
     appearanceDescription: Sesuaikan tema, wallpaper latar belakang, warna aksen, dan gaya tata letak.
+    backupDescription: "Buat cadangan pengaturan dan instansi, atau pulihkan dari berkas."
     globalDescription: Tetapkan runtime Java bawaan, alokasi memori, dan argumen JVM.
     networkDescription: Konfigurasikan cermin unduhan, proksi, dan batas tugas bersamaan.
+    privacyPresenceDescription: "Kelola telemetri, mode streaming, dan Discord Rich Presence dalam satu tempat."
   shaderpack:
     searchTitle: Cari Paket Shader
     searchDescription: Cari shader di Modrinth, CurseForge, atau cache lokal.

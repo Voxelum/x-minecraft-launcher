@@ -89,7 +89,7 @@ bedrock:
   refresh: Actualiser
 backup:
   title: Sauvegarde & Restauration
-  description: Sauvegardez et restaurez vos paramètres, collections, thèmes et instances de jeu
+  description: Sauvegardez et restaurez vos paramètres, collections, thèmes et instances de jeu.
   launcherData: Données du lanceur
   includeSettingsTitle: Paramètres du lanceur
   includeSettingsHint: Préférences générales, langue, mode développeur et apparence
@@ -521,6 +521,7 @@ gameType:
 help: Aider
 home: Accueil
 import: Importer
+importServerModpack:
 importModpack:
   fromFileSubtitle: Choisir un fichier .zip ou .mrpack
   fromUrl: Depuis un lien / une URL...
@@ -791,15 +792,13 @@ unauthenticatedWarning:
   login: Se connecter
   playAnyway: Lancer quand même
 launch:
+  cancel: Annuler
   createShortcut: Créer un raccourci
-  killServer: Tuer le serveur Localhost
+  forceKill: Forcer l'arrêt
   launch: Jouer
   launchAnyway: Lancer quand même
   launchAs: Lancer en tant que
-  forceKill: Forcer l'arrêt
   launchTo: Lancer vers
-  cancel: Annuler
-  kill: Arrêter
 launchBlocked:
   launchGeneralException:
     description: Certaines erreurs font échouer le lancement.
@@ -2127,6 +2126,7 @@ setting:
     loadConfirmMessage: Charger un thème enregistré remplacera le thème actuel. Pensez à sauvegarder.
     loadTheme: Charger le thème
   about: À propos
+  aboutHint: "Recherche de mises à jour, informations de licence et contributeurs."
   aboutBmclDescription: L'API BMCL fournit des téléchargements pratiques pour les utilisateurs en Chine continentale
   aboutContributors: 🧑‍💻 Contributeurs 🧑‍💻
   aboutDenoDescription: XMCL tire parti de la plateforme sans prise de tête de Deno Deploy pour les applications JavaScript sans serveur
@@ -2140,7 +2140,7 @@ setting:
     auto: Auto (Déterminer par réseau)
     official: Officiel (Mojang)
   appearance: Apparence
-  appearanceDescription: Personnaliser l'apparence du lanceur
+  appearanceDescription: Personnaliser l'apparence du lanceur.
   appxUpdateHint: Le launcher téléchargera et exécutera le programme d'installation.  Si le programme d'installation contextuel a échoué, veuillez l'exécuter manuellement.
   authenticationSettings: Authentification
   backdropBlur: Flou
@@ -2209,14 +2209,16 @@ setting:
   enableDiscordDescription: Cela affichera votre activité sur le launcher sur votre statut discord
   enableSandbox: Activer le bac à sable des processus
   enableSandboxDescription: Isoler les processus Minecraft à l'aide du bac à sable du système (AppContainer / Seatbelt / Bubblewrap) pour protéger les fichiers sensibles.
+  moveToTrashDescription: Les instances, sauvegardes et autres fichiers supprimés sont déplacés vers la corbeille du système afin de pouvoir être restaurés, au lieu d’être définitivement supprimés.
   enterUrl: Entrez l'URL
   exportSettings: Exporter les paramètres
   exportSettingsHint: Enregistrer vos paramètres actuels dans un fichier
   general: Général
+  generalHint: "Langue, emplacement de stockage, comportement de suppression, sandbox et options développeur."
   githubRelease: Version Github
   globalJava: Java préféré
   globalJavaHint: En mode automatique, ce Java est essayé en premier et ne revient à la détection automatique que s'il n'est pas compatible avec la version du jeu.
-  globalSetting: Paramètres d'instances global
+  globalSetting: Paramètres par défaut des instances
   globalSettingHint: Les instances utiliseront ces paramètres par défaut.
   importSettings: Importer les paramètres
   importSettingsHint: Charger les paramètres depuis un fichier précédemment exporté
@@ -2229,7 +2231,8 @@ setting:
       Activez un thème personnalisé pour cette instance.
       Cela créera une copie du thème global actuel.
     name: Thème d'instance
-  java: Paramètres de Java
+  java: "Java"
+  javaHint: "Runtime Java par défaut, allocation mémoire et arguments JVM."
   javaInstaller:
     noCompatibleBuilds: Aucune compilation compatible de Java n’a été trouvée.
     retry: Réessayer
@@ -2287,7 +2290,8 @@ setting:
   name: |-
     Paramètre global |
     Paramètres globaux
-  network: Paramètres réseau
+  network: "Réseau"
+  networkHint: "Miroirs de téléchargement, paramètres proxy et limites de tâches simultanées."
   newsPosition: Déplacer la section actualités
   officialWebsite: Site officiel
   particleMode:
@@ -2297,6 +2301,8 @@ setting:
     remove: Éliminer
     repulse: Repousser
   particleModeDescription: Sélectionnez le comportement de clic des particules
+  privacyPresence: "Confidentialité et présence"
+  privacyPresenceDescription: "Contrôlez les informations qui quittent votre machine : télémétrie, confidentialité du streaming et Discord Rich Presence."
   quickLaunchSettings: Lancement rapide
   replaceNative: Remplacer les bibliothèques natives
   replaceNativeDescription: Remplacez les bibliothèques natives en fonction de l'architecture de votre ordinateur.
@@ -2361,6 +2367,8 @@ setting:
   sidebarDragNotchHint: Faites glisser pour déplacer librement ou déposez près d'un bord pour ancrer
   sidebarSectionTop: Section supérieure
   sidebarSectionBottom: Section inférieure
+  sidebarSectionEmpty: "Aucun élément dans cette section."
+  sidebarSectionEmptyTools: "Aucun outil supplémentaire activé pour l'instant. Activez-les dans l'onglet {tab}."
   sidebarMoveUp: Monter
   sidebarMoveDown: Descendre
   sidebarSwapSection: Déplacer vers l'autre section
@@ -2437,7 +2445,7 @@ setting:
   aiAgentBuiltin: Intégré
   aiAgentCustom: Personnalisé
   agentControl: Contrôle de l’agent
-  agentControlDescription: Serveur MCP en boucle locale sur cet ordinateur. Il ne se connecte pas et ne lit pas les jetons de compte. Un client local peut utiliser les instances du lanceur et modifier les fichiers qu’elles contiennent.
+  agentControlDescription: "Serveur MCP en boucle locale sur cet ordinateur. Il ne se connecte pas et ne lit pas les jetons de compte.\nUn client local peut utiliser les instances du lanceur et modifier les fichiers qu’elles contiennent. Cette carte contient aussi les réglages du fournisseur d’IA (clé API, modèle, point de terminaison, protocole) pour l’agent intégré."
   agentControlEnabled: Activer le contrôle de l’agent
   agentControlEnabledDescription: Écoute sur 127.0.0.1 tant que le lanceur fonctionne. Le désactiver arrête le serveur.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED remplace cet interrupteur.
@@ -2450,6 +2458,7 @@ setting:
   aiAgentApiKey: Clé API de l'agent IA
   aiAgentEndpoint: Endpoint de l'agent IA
   aiAgentEndpointDescription: URL du point de terminaison de complétion de chat.
+  aiAgentApiProtocolDescription: Le format des requêtes que le lanceur envoie à votre point de terminaison (style OpenAI, Anthropic ou Google).
   aiAgentModel: Modèle de l'agent IA
   aiAgentModelDescription: Nom du modèle à envoyer dans les requêtes de complétion de chat.
   customCss:
@@ -2893,10 +2902,13 @@ tutorial:
   settings:
     javaDescription: Définissez l'environnement d'exécution Java par défaut, le fournisseur Java préféré, l'allocation mémoire et les arguments de lancement JVM. Vous pouvez aussi installer Java depuis différents fournisseurs ici.
     navDescription: Basculez entre Général, Apparence, Paramètres globaux du jeu et Réseau.
-    generalDescription: Configurez la langue, le répertoire de données, les canaux de mise à jour et le démarrage.
+    generalDescription: "Définissez la langue, le répertoire de données, le comportement de suppression, la sandbox des processus et les options développeur."
+    agentControlDescription: "Activez le serveur MCP, définissez son port et son point de terminaison, et connectez un fournisseur d'IA."
     appearanceDescription: Personnalisez le thème, les fonds d'écran, les couleurs d'accentuation et le style.
+    backupDescription: "Créez une sauvegarde de vos paramètres et instances, ou restaurez-en une depuis un fichier."
     globalDescription: Définissez la version Java par défaut, l'allocation de mémoire et les arguments JVM.
     networkDescription: Configurez les miroirs de téléchargement, les proxys et les limites de tâches.
+    privacyPresenceDescription: "Gérez la télémétrie, le mode streaming et Discord Rich Presence au même endroit."
   shaderpack:
     searchTitle: Rechercher des shaders
     searchDescription: Recherchez des shaders sur Modrinth, CurseForge ou dans le cache local.

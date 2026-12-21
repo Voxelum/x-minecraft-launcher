@@ -78,7 +78,7 @@ bedrock:
   refresh: 重新整理
 backup:
   title: 備份與還原
-  description: 備份與還原您的啟動器設定、收藏夾、主題與遊戲實例
+  description: 備份與還原您的啟動器設定、收藏夾、主題與遊戲實例.
   launcherData: 啟動器資料
   includeSettingsTitle: 啟動器設定
   includeSettingsHint: 一般偏好、語言、開發者模式與外觀設定
@@ -492,6 +492,7 @@ gameType:
 help: 幫助
 home: 主頁
 import: 匯入
+importServerModpack:
 importModpack:
   fromFileSubtitle: 選擇 .zip 或 .mrpack 檔案
   fromUrl: 透過連結 / URL...
@@ -769,13 +770,11 @@ unauthenticatedWarning:
 launch:
   cancel: 中止
   createShortcut: 建立捷徑
-  kill: 停止
-  killServer: 停止本地伺服器
+  forceKill: 強制結束
   launch: 啟動
   launchAnyway: 直接啟動
   launchAs: 以其他帳號啟動
   launchTo: 啟動至…
-  forceKill: 強制結束
 launchBlocked:
   launchBadVersion:
     description: 版本 {version} 的 JSON 內有無法解析的庫，也許您需要重新安裝此版本？
@@ -2148,7 +2147,7 @@ agent:
 setting:
   aboutLauncherNotice: 非官方 MINECRAFT 產品。未經 MOJANG 或 MICROSOFT 核准，亦無關聯。
   agentControl: 代理控制
-  agentControlDescription: 本機回環 MCP 服務。不會登入，也不會讀取帳號權杖。本機用戶端可以使用啟動器裡的實例，並編輯實例目錄中的檔案。
+  agentControlDescription: "此計算機上的回環 MCP 伺服器。它不登入、不讀取帳戶權杖。\n本端客戶端可以使用啟動器執行個體並編輯其中的檔案。此卡片還包含內建代理的 AI 提供者設定（API 金鑰、模型、端點、通訊協定）。"
   agentControlEnabled: 啟用代理控制
   agentControlEnabledDescription: 啟動器執行時在 127.0.0.1 上接聽。關閉後伺服器會停止。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 會覆寫這個開關。
@@ -2174,6 +2173,7 @@ setting:
     loadConfirmMessage: 載入已保存的主題將取代目前主題，請先備份。
     loadTheme: 載入主題
   about: 關於
+  aboutHint: "檢查更新、授權資訊與貢獻者名單。"
   aboutBmclDescription: BMCL API 為中國地區用戶提供便捷的下載服務
   aboutContributors: 🧑‍💻 貢獻者 🧑‍💻
   aboutDenoDescription: XMCL 使用 Deno Deploy 平台提供的無伺服器 JavaScript 應用程式
@@ -2187,7 +2187,7 @@ setting:
     auto: 自動 (根據網路決定)
     official: 官方 (Mojang)
   appearance: 外觀
-  appearanceDescription: 自訂啟動器外觀
+  appearanceDescription: 自訂啟動器外觀.
   appxUpdateHint: 啟動器將下載並執行安裝包，如果安裝包解析失敗，請嘗試自行開啟安裝檔案更新。
   authenticationSettings: 驗證
   backdropBlur: 背景模糊
@@ -2268,14 +2268,16 @@ setting:
   enableDiscordDescription: 根據 XMCL 實時更新 Discord 的狀態
   enableSandbox: 啟用處理程序沙盒
   enableSandboxDescription: 使用作業系統原生沙盒（AppContainer / Seatbelt / Bubblewrap）隔離 Minecraft 處理程序，保護敏感檔案。
+  moveToTrashDescription: 刪除實例、存檔等檔案時將移入系統回收桶，而非直接永久刪除，以便還原。
   enterUrl: 輸入網址
   exportSettings: 匯出設定
   exportSettingsHint: 將目前設定儲存到檔案
   general: 基本設定
+  generalHint: "啟動器語言、儲存位置、刪除行為、沙盒與開發者選項。"
   githubRelease: Github
   globalJava: 首選 Java
   globalJavaHint: 在自動模式下會優先嘗試此 Java，僅當其與遊戲版本不相容時才回退到自動偵測。
-  globalSetting: 全域性實例設定
+  globalSetting: 實例預設值
   globalSettingHint: 實例預設情況下會使用這些全域性設定
   importSettings: 匯入設定
   importSettingsHint: 從先前匯出的檔案中載入設定
@@ -2284,7 +2286,8 @@ setting:
     activeDescription: 此實例使用自定義主題。您可以將其刪除以使用全局主題。
     description: 為此實例啟用自定義主題。這將創建當前全局主題的副本。
     name: 實例主題
-  java: Java 設定
+  java: "Java"
+  javaHint: "預設 Java 執行環境、記憶體分配與 JVM 參數。"
   javaInstaller:
     noCompatibleBuilds: 找不到相容的 Java 組建。
     retry: 重試
@@ -2343,7 +2346,8 @@ setting:
   migrateFromOther: 從其他啟動器匯入
   minecraftOptions: Minecraft 選項
   name: 設定
-  network: 網路設定
+  network: "網路"
+  networkHint: "下載鏡像、代理設定與並行任務限制。"
   newsPosition: 移動新聞區域
   officialWebsite: 官方網站網址
   particleMode:
@@ -2353,6 +2357,8 @@ setting:
     remove: 移除
     repulse: 擊退
   particleModeDescription: 選擇當您按一下粒子時的特效
+  privacyPresence: "隱私與線上狀態"
+  privacyPresenceDescription: "控制哪些資訊會離開您的裝置：遙測、直播隱私和 Discord Rich Presence。"
   quickLaunchSettings: 快速啟動
   replaceNative: 替換函式庫為 Native (原生)
   replaceNativeDescription: 根據您的電腦架構替換原生函式庫。
@@ -2417,6 +2423,8 @@ setting:
   sidebarDragNotchHint: 拖曳以自由移動，或放置於邊緣附近以停靠
   sidebarSectionTop: 頂部區域
   sidebarSectionBottom: 底部區域
+  sidebarSectionEmpty: "此部分暫無項目。"
+  sidebarSectionEmptyTools: "尚未啟用額外工具。請在「{tab}」分頁中開啟。"
   sidebarMoveUp: 上移
   sidebarMoveDown: 下移
   sidebarSwapSection: 移至另一區域
@@ -2498,6 +2506,7 @@ setting:
   aiAgentCustom: 自定义
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: 聊天补全（chat completions）的 Endpoint 地址。
+  aiAgentApiProtocolDescription: 啟動器呼叫你的端點時使用的要求格式（OpenAI、Anthropic 或 Google 風格）。
   aiAgentModel: AI Agent 模型
   aiAgentModelDescription: 请求聊天补全時使用的模型名。
   useDesktopBackground: 使用当前桌面桌布
@@ -2923,10 +2932,13 @@ tutorial:
   settings:
     javaDescription: 設定預設 Java 執行環境、偏好的 Java 供應商、記憶體配置與 JVM 啟動參數。你也可以在這裡從不同供應商安裝 Java。
     navDescription: 在一般、外觀、全域遊戲設定和網路之間切換。
-    generalDescription: 設定啟動器語言、資料目錄、更新通道與啟動選項。
+    generalDescription: "設定啟動器語言、資料目錄、刪除行為、程序沙盒與開發者選項。"
+    agentControlDescription: "啟用 MCP 伺服器，設定連接埠與端點，並連接 AI 供應商。"
     appearanceDescription: 自訂主題、背景桌布、強調色與介面版面風格。
+    backupDescription: "建立設定與執行個體的備份，或從檔案還原。"
     globalDescription: 設定預設 Java 執行環境、記憶體配置與 JVM 啟動參數。
     networkDescription: 設定下載鏡像站、代理設定與並行任務限制。
+    privacyPresenceDescription: "在一處管理遙測、直播模式和 Discord Rich Presence。"
   shaderpack:
     searchTitle: 搜尋光影包
     searchDescription: 從 Modrinth、CurseForge 或本機快取中搜尋光影包。

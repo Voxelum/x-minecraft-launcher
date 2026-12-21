@@ -77,7 +77,7 @@ bedrock:
   refresh: Atualizar
 backup:
   title: Backup e Restauração
-  description: Faça backup e restaure suas configurações, coleções, temas e instâncias do jogo
+  description: Faça backup e restaure suas configurações, coleções, temas e instâncias do jogo.
   launcherData: Dados do Launcher
   includeSettingsTitle: Configurações do Launcher
   includeSettingsHint: Preferências gerais, idioma, modo desenvolvedor e aparência
@@ -488,6 +488,7 @@ gameType:
 help: Ajuda
 home: Início
 import: Importar
+importServerModpack:
 importModpack:
   fromFileSubtitle: Escolha um arquivo .zip ou .mrpack
   fromUrl: Por link / URL...
@@ -751,12 +752,10 @@ unauthenticatedWarning:
 launch:
   cancel: Cancelar
   createShortcut: Crie atalho
-  kill: Parar
-  killServer: Matar Localhost Server
+  forceKill: Forçar encerramento
   launch: Launch
   launchAnyway: Iniciar mesmo assim
   launchAs: Iniciar como
-  forceKill: Forçar encerramento
   launchTo: Iniciar em
 launchBlocked:
   launchBadVersion:
@@ -2044,6 +2043,7 @@ setting:
     loadConfirmMessage: Carregar um tema salvo substituirá o tema atual. Faça backup se necessário.
     loadTheme: Carregar tema
   about: Sobre
+  aboutHint: "Verificar atualizações, informações de licença e contribuidores."
   aboutBmclDescription: BMCL API fornece downloads convenientes para usuários na China continental
   aboutContributors: 🧑‍💻 Contribuidores 🧑‍💻
   aboutDenoDescription: XMCL aproveita a plataforma sem problemas do Deno Deploy para aplicações JavaScript sem servidor
@@ -2057,7 +2057,7 @@ setting:
     auto: Auto (Determinado pela rede)
     official: Oficial (Mojang)
   appearance: Aparência
-  appearanceDescription: Personalizar a aparência do launcher
+  appearanceDescription: Personalizar a aparência do launcher.
   appxUpdateHint: O launcher fará o download e executará o instalador. Se o pop-up do instalador falhar, execute-o manualmente.
   authenticationSettings: Autenticação
   backdropBlur: Pano de fundo borrão
@@ -2125,14 +2125,16 @@ setting:
   enableDiscordDescription: Isso atualizará o status no Discord para o launcher
   enableSandbox: Ativar sandbox de processos
   enableSandboxDescription: Isola os processos do Minecraft usando o sandbox do sistema operacional (AppContainer / Seatbelt / Bubblewrap) para proteger arquivos sensíveis.
+  moveToTrashDescription: Instâncias, saves e outros arquivos excluídos são movidos para a lixeira do sistema para que possam ser recuperados, em vez de serem excluídos permanentemente.
   enterUrl: Insira o URL
   exportSettings: Exportar configurações
   exportSettingsHint: Salvar as configurações atuais em um arquivo
   general: Geral
+  generalHint: "Idioma, local de armazenamento, comportamento de exclusão, sandbox e opções de desenvolvedor."
   githubRelease: Lançamento no Github
   globalJava: Java preferido
   globalJavaHint: No modo automático, este Java é tentado primeiro e só recorre à detecção automática quando não é compatível com a versão do jogo.
-  globalSetting: Configuração global da instância
+  globalSetting: Padrões da instância
   globalSettingHint: A instância usará essas configurações como padrão.
   importSettings: Importar configurações
   importSettingsHint: Carregar configurações de um arquivo exportado anteriormente
@@ -2145,7 +2147,8 @@ setting:
       Habilite um tema personalizado para esta instância.
       Isso criará uma cópia do tema global atual.
     name: Tema da instância
-  java: Configurações do Java
+  java: "Java"
+  javaHint: "Java padrão, alocação de memória e argumentos da JVM."
   javaInstaller:
     noCompatibleBuilds: Nenhuma compilação compatível do Java encontrada.
     retry: Tentar novamente
@@ -2200,7 +2203,8 @@ setting:
   migrateFromOther: Importar de outro Launcher
   minecraftOptions: Opções do Minecraft
   name: Configuração Global | Configurações Globais
-  network: Configurações de Rede
+  network: "Rede"
+  networkHint: "Espelhos de download, configurações de proxy e limite de tarefas simultâneas."
   newsPosition: Mover seção de notícias
   officialWebsite: Site Oficial
   particleMode:
@@ -2210,6 +2214,8 @@ setting:
     remove: Remover
     repulse: Repulsar
   particleModeDescription: Selecione o comportamento de clique da partícula
+  privacyPresence: "Privacidade e presença"
+  privacyPresenceDescription: "Controle quais informações saem do seu computador: telemetria, privacidade em transmissões e Discord Rich Presence."
   quickLaunchSettings: Inicialização Rápida
   replaceNative: Substituir Bibliotecas Nativas
   replaceNativeDescription: Substituir bibliotecas nativas de acordo com a arquitetura do seu computador.
@@ -2274,6 +2280,8 @@ setting:
   sidebarDragNotchHint: Arraste para mover livremente ou solte perto de uma borda para acoplar
   sidebarSectionTop: Seção superior
   sidebarSectionBottom: Seção inferior
+  sidebarSectionEmpty: "Nenhum item nesta seção."
+  sidebarSectionEmptyTools: "Nenhuma ferramenta extra ativada ainda. Ative-as na aba {tab}."
   sidebarMoveUp: Mover para cima
   sidebarMoveDown: Mover para baixo
   sidebarSwapSection: Mover para a outra seção
@@ -2352,7 +2360,7 @@ setting:
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
   agentControl: Controle do agente
-  agentControlDescription: Servidor MCP de loopback neste computador. Ele não faz login nem lê tokens de conta. Um cliente local pode usar as instâncias do inicializador e editar arquivos dentro delas.
+  agentControlDescription: "Servidor MCP de loopback neste computador. Ele não faz login nem lê tokens de conta.\nUm cliente local pode usar as instâncias do inicializador e editar arquivos dentro delas. Este cartão também contém as configurações do provedor de IA (chave de API, modelo, endpoint, protocolo) para o agente integrado."
   agentControlEnabled: Ativar o controle do agente
   agentControlEnabledDescription: Escuta em 127.0.0.1 enquanto o inicializador está em execução. Desligar isso para o servidor.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED substitui esta opção.
@@ -2365,6 +2373,7 @@ setting:
   aiAgentApiKey: Chave de API do Agente IA
   aiAgentEndpoint: Endpoint do Agente IA
   aiAgentEndpointDescription: URL do endpoint de chat completions.
+  aiAgentApiProtocolDescription: O formato das requisições que o inicializador usa para chamar seu endpoint (estilo OpenAI, Anthropic ou Google).
   aiAgentModel: Modelo do Agente IA
   aiAgentModelDescription: Nome do modelo a ser enviado nas solicitações de chat completions.
   customCss:
@@ -2782,10 +2791,13 @@ tutorial:
   settings:
     javaDescription: Defina o runtime Java padrão, o fornecedor Java preferido, a alocação de memória e os argumentos de inicialização da JVM. Aqui você também pode instalar o Java de diferentes fornecedores.
     navDescription: Alterne entre Geral, Aparência, Configurações Globais do Jogo e Rede.
-    generalDescription: Configure o idioma, pasta de dados, canais de atualização e opções de inicialização.
+    generalDescription: "Defina idioma, pasta de dados, comportamento de exclusão, sandbox de processos e opções de desenvolvedor."
+    agentControlDescription: "Ative o servidor MCP, defina porta e endpoint e conecte um provedor de IA."
     appearanceDescription: Personalize o tema, papéis de parede, cores de destaque e estilo visual.
+    backupDescription: "Crie um backup das suas configurações e instâncias, ou restaure a partir de um arquivo."
     globalDescription: Defina a versão padrão do Java, alocação de memória e argumentos da JVM.
     networkDescription: Configure servidores espelho de download, proxies e tarefas simultâneas.
+    privacyPresenceDescription: "Gerencie telemetria, modo streamer e Discord Rich Presence em um só lugar."
   shaderpack:
     searchTitle: Buscar Shaders
     searchDescription: Pesquise shaders no Modrinth, CurseForge ou no cache local.

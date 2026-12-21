@@ -73,7 +73,7 @@ bedrock:
   refresh: تحديث
 backup:
   title: النسخ الاحتياطي والاستعادة
-  description: قم بنسخ إعداداتك ومجموعاتك وسماتك ونسخ اللعبة احتياطيًا واستعادتها
+  description: قم بنسخ إعداداتك ومجموعاتك وسماتك ونسخ اللعبة احتياطيًا واستعادتها.
   launcherData: بيانات المشغل
   includeSettingsTitle: إعدادات المشغل
   includeSettingsHint: التفضيلات العامة واللغة ووضع المطور وإعدادات المظهر
@@ -492,6 +492,7 @@ gameType:
 help: يساعد
 home: بيت
 import: استيراد
+importServerModpack:
 importModpack:
   fromFileSubtitle: اختر ملف .zip أو .mrpack
   fromUrl: من رابط / URL...
@@ -756,9 +757,7 @@ unauthenticatedWarning:
 launch:
   cancel: يلغي
   createShortcut: إنشاء اختصار
-  kill: قف
   forceKill: قتل القوة
-  killServer: قتل خادم المضيف المحلي
   launch: يطلق
   launchAnyway: إطلاق على أي حال
   launchAs: إطلاق باسم
@@ -2036,6 +2035,7 @@ setting:
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 أو claude-sonnet-4-5
   about: عن
+  aboutHint: "التحقق من التحديثات، ومعلومات الترخيص، والمساهمون."
   aboutBmclDescription: يوفر BMCL API تنزيلات مريحة للمستخدمين في البر الرئيسي الصيني
   aboutContributors: 🧑‍💻 المساهمون 🧑‍💻
   aboutDenoDescription: تستفيد XMCL من منصة Deno Deploy الخالية من المتاعب لتطبيقات JavaScript بدون خادم
@@ -2049,7 +2049,7 @@ setting:
     auto: تلقائي (تحديد بواسطة الشبكة)
     official: الرسمية (موجانج)
   appearance: مظهر
-  appearanceDescription: تخصيص مظهر المشغل
+  appearanceDescription: تخصيص مظهر المشغل.
   appxUpdateHint: سيقوم المشغل بتنزيل برنامج التثبيت وتنفيذه. إذا فشل تثبيت النوافذ المنبثقة، فيرجى تشغيله يدويًا.
   authenticationSettings: المصادقة
   backdropBlur: طمس الخلفية
@@ -2136,14 +2136,16 @@ setting:
   enableDiscordDescription: سيؤدي هذا إلى تحديث حالة Discord إلى المشغل
   enableSandbox: تفعيل وضع الحماية للعمليات (Sandbox)
   enableSandboxDescription: عزل عمليات Minecraft باستخدام وضع الحماية في نظام التشغيل (AppContainer / Seatbelt / Bubblewrap) لحماية الملفات الحساسة.
+  moveToTrashDescription: تُنقل النسخ والحفظات وغيرها من الملفات المحذوفة إلى سلة مهملات النظام لاستعادتها بدلاً من حذفها نهائيًا.
   enterUrl: أدخل عنوان URL
   exportSettings: إعدادات التصدير
   exportSettingsHint: احفظ إعداداتك الحالية في ملف
   general: عام
+  generalHint: "لغة المشغل، وموقع التخزين، وسلوك الحذف، وحاوية العمليات، وخيارات المطور."
   githubRelease: إصدار جيثب
   globalJava: Java المفضلة
   globalJavaHint: في الوضع التلقائي تتم تجربة Java هذه أولاً ولا يتم الرجوع إلى الاكتشاف التلقائي إلا عندما لا تكون متوافقة مع إصدار اللعبة.
-  globalSetting: إعداد المثيل العالمي
+  globalSetting: إعدادات النسخ الافتراضية
   globalSettingHint: سيستخدم المثيل هذه الإعدادات بشكل افتراضي.
   importSettings: إعدادات الاستيراد
   importSettingsHint: تحميل الإعدادات من ملف تم تصديره مسبقًا
@@ -2152,7 +2154,8 @@ setting:
     activeDescription: يستخدم هذا المثيل سمة مخصصة. يمكنك حذفه لاستخدام السمة العالمية.
     description: تمكين سمة مخصصة لهذه الحالة. سيؤدي هذا إلى إنشاء نسخة من السمة العالمية الحالية.
     name: موضوع المثيل
-  java: إعدادات جافا
+  java: "جافا"
+  javaHint: "وقت تشغيل Java الافتراضي، وتخصيص الذاكرة، ووسائط JVM."
   javaInstaller:
     noCompatibleBuilds: لم يُعثر على إصدارات متوافقة من جافا.
     retry: إعادة المحاولة
@@ -2208,7 +2211,8 @@ setting:
   migrateFromOther: استيراد من قاذفة أخرى
   minecraftOptions: خيارات ماين كرافت
   name: الإعداد العالمي | الإعدادات العالمية
-  network: إعدادات الشبكة
+  network: "الشبكة"
+  networkHint: "مرآت التنزيل، وإعدادات الوكيل، وحدّ المهام المتزامنة."
   newsPosition: نقل قسم الأخبار
   officialWebsite: الموقع الرسمي
   particleMode:
@@ -2218,6 +2222,8 @@ setting:
     remove: يزيل
     repulse: صد
   particleModeDescription: حدد سلوك نقر الجسيمات
+  privacyPresence: "الخصوصية والحضور"
+  privacyPresenceDescription: "تحكم في المعلومات التي تغادر جهازك: القياس عن بُعد، وخصوصية البث، و Discord Rich Presence."
   quickLaunchSettings: التشغيل السريع
   replaceNative: استبدال المكتبات الأصلية
   replaceNativeDescription: استبدل المكتبات الأصلية وفقًا لقوس جهاز الكمبيوتر الخاص بك.
@@ -2282,6 +2288,8 @@ setting:
   sidebarDragNotchHint: اسحب للتحريك بحرية أو أفلت بالقرب من الحافة للإرساء
   sidebarSectionTop: القسم العلوي
   sidebarSectionBottom: القسم السفلي
+  sidebarSectionEmpty: "لا توجد عناصر في هذا القسم."
+  sidebarSectionEmptyTools: "لم يتم تفعيل أي أدوات إضافية بعد. فعّلها في تبويب {tab}."
   sidebarMoveUp: تحريك لأعلى
   sidebarMoveDown: تحريك لأسفل
   sidebarSwapSection: نقل إلى القسم الآخر
@@ -2354,7 +2362,7 @@ setting:
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
   agentControl: التحكم بالوكيل
-  agentControlDescription: خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ رموز الحساب. يستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها.
+  agentControlDescription: "خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ رموز الحساب.\nيستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها. تحتوي هذه البطاقة أيضاً على إعدادات مزوّد الذكاء الاصطناعي (مفتاح API، النموذج، نقطة النهاية، البروتوكول) للوكيل المدمج."
   agentControlEnabled: تفعيل التحكم بالوكيل
   agentControlEnabledDescription: يستمع على 127.0.0.1 أثناء تشغيل المشغّل. إيقافه يوقف الخادم.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED يتجاوز هذا المفتاح.
@@ -2366,6 +2374,7 @@ setting:
   aiAgentApiKey: مفتاح API لوكيل الذكاء الاصطناعي
   aiAgentEndpoint: نقطة نهاية وكيل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة نهاية إكمال المحادثات.
+  aiAgentApiProtocolDescription: تنسيق الطلبات الذي يستخدمه المشغّل للاتصال بنقطة نهايتك (أسلوب OpenAI أو Anthropic أو Google).
   aiAgentModel: نموذج وكيل الذكاء الاصطناعي
   aiAgentModelDescription: اسم النموذج المطلوب إرساله في طلبات إكمال الدردشة.
   useDesktopBackground: استخدام خلفية سطح المكتب الحالية
@@ -2779,10 +2788,13 @@ tutorial:
   settings:
     javaDescription: عيّن بيئة تشغيل Java الافتراضية ومزود Java المفضل وتخصيص الذاكرة ووسيطات تشغيل JVM. يمكنك هنا أيضًا تثبيت Java من مزودين مختلفين.
     navDescription: التبديل بين الإعدادات العامة والمظهر وإعدادات اللعبة العامة والشبكة.
-    generalDescription: تكوين لغة المشغل ودليل البيانات وقنوات التحديث وخيارات البدء.
+    generalDescription: "اضبط لغة المشغل ومجلد البيانات وسلوك الحذف وحاوية العمليات وخيارات المطور."
+    agentControlDescription: "فعّل خادم MCP، واضبط المنفذ ونقطة النهاية، واربط مزود ذكاء اصطناعي."
     appearanceDescription: تخصيص السمة وخلفيات الشاشة وألوان التمييز ونمط الواجهة.
+    backupDescription: "أنشئ نسخة احتياطية من إعداداتك ونسخك، أو استعد واحدة من ملف."
     globalDescription: تعيين بيئة تشغيل Java الافتراضية وتخصيص الذاكرة ووسائط JVM.
     networkDescription: تكوين خوادم التنزيل والوكيل وحدود المهام المتزامنة.
+    privacyPresenceDescription: "أدر القياس عن بُعد ووضع البث و Discord Rich Presence في مكان واحد."
   shaderpack:
     searchTitle: البحث عن حزم التظليل
     searchDescription: ابحث عن حزم التظليل في Modrinth أو CurseForge أو الذاكرة المؤقتة المحلية.

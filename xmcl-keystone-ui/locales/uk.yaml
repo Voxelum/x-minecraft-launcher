@@ -173,7 +173,7 @@ bedrock:
   removeFailed: Не вдалося видалити Bedrock {version}
 backup:
   title: Резервне копіювання
-  description: Створення та відновлення резервних копій налаштувань, колекцій, тем та інстанцій
+  description: Створення та відновлення резервних копій налаштувань, колекцій, тем та інстанцій.
   launcherData: Дані лаунчера
   includeSettingsTitle: Налаштування лаунчера
   includeSettingsHint: Загальні параметри, мова, режим розробника та зовнішній вигляд
@@ -581,6 +581,7 @@ gameType:
 help: Допомога
 home: Головна
 import: Імпортувати
+importServerModpack:
 importModpack:
   name: Імпортувати модпак
   fromFileSubtitle: Виберіть файл .zip або .mrpack
@@ -837,12 +838,10 @@ unauthenticatedWarning:
 launch:
   cancel: Скасувати
   createShortcut: Створити ярлик
-  kill: Зупинити
-  killServer: Зупинити сервер
+  forceKill: Примусово завершити
   launch: Запустити
   launchAnyway: Запустити все одно
   launchAs: Запустити від імені
-  forceKill: Примусово завершити
   launchTo: Запустити у
 launchBlocked:
   launchBadVersion:
@@ -2042,6 +2041,7 @@ setting:
     title: Власний CSS
     warning: Власний CSS дозволяє налаштувати будь-який аспект лаунчера. Будьте обережні при вставленні CSS з ненадійних джерел, оскільки це може змінити інтерфейс.
   about: Про
+  aboutHint: "Перевірка оновлень, ліцензійна інформація та вклад учасників."
   advancedJavaOptions: Розширені параметри Java
   advancedSettings: Розширені налаштування
   advancedSettingsHint: Небезпечна зона - скидання або керування даними лаунчера
@@ -2050,6 +2050,7 @@ setting:
   aiAgentApiKeyPlaceholder: Введіть ваш API ключ (sk-...)
   aiAgentEndpoint: Endpoint AI Agent
   aiAgentEndpointDescription: URL endpoint для chat completions.
+  aiAgentApiProtocolDescription: Формат запитів, які лончер використовує для виклику вашої кінцевої точки (у стилі OpenAI, Anthropic або Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 або claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
@@ -2058,7 +2059,7 @@ setting:
     auto: Автоматично (визначається мережею)
     official: Офіційний (Mojang)
   appearance: Зовнішній вигляд
-  appearanceDescription: Налаштування зовнішнього вигляду лаунчера
+  appearanceDescription: Налаштування зовнішнього вигляду лаунчера.
   appxUpdateHint: Лаунчер завантажить та виконає інсталятор. Якщо спливаюче вікно інсталятора не вдалося, будь ласка, запустіть його вручну.
   authenticationSettings: Автентифікація
   backdropBlur: Розмиття фонів
@@ -2126,14 +2127,16 @@ setting:
   enableDiscordDescription: Це оновить статус Discord до лаунчера
   enableSandbox: Увімкнути пісочницю процесів
   enableSandboxDescription: Ізолювати процеси Minecraft за допомогою пісочниці ОС (AppContainer / Seatbelt / Bubblewrap) для захисту конфіденційних файлів.
+  moveToTrashDescription: Видалені екземпляри, збереження та інші файли переміщуються до системного кошика, щоб їх можна було відновити, замість безповоротного видалення.
   enterUrl: Введіть URL
   exportSettings: Експорт налаштувань
   exportSettingsHint: Зберегти поточні налаштування у файл
   general: Загальні
+  generalHint: "Мова лаунчера, місце зберігання, поведінка при видаленні, пісочниця та параметри розробника."
   githubRelease: Реліз на Github
   globalJava: Бажана Java
   globalJavaHint: В автоматичному режимі спочатку використовується ця Java, і лише за несумісності з версією гри відбувається перехід до автовизначення.
-  globalSetting: Глобальні налаштування екземпляра
+  globalSetting: Параметри примірників за замовчуванням
   globalSettingHint: Екземпляр використовуватиме ці налаштування за замовчуванням.
   importSettings: Імпорт налаштувань
   importSettingsHint: Завантажити налаштування з раніше експортованого файлу
@@ -2146,7 +2149,8 @@ setting:
       Увімкніть спеціальну тему для цього екземпляра.
       Це створить копію поточної глобальної теми.
     name: Тема екземпляра
-  java: Налаштування Java
+  java: "Java"
+  javaHint: "Java за замовчуванням, виділення пам'яті та аргументи JVM."
   javaInstaller:
     noCompatibleBuilds: Сумісних збірок Java не знайдено.
     retry: Спробувати ще раз
@@ -2201,7 +2205,8 @@ setting:
   migrateFromOther: Імпортувати з іншого лаунчера
   minecraftOptions: Налаштування Minecraft
   name: Глобальне налаштування | Глобальні налаштування
-  network: Мережеві налаштування
+  network: "Мережа"
+  networkHint: "Дзеркала завантажень, налаштування прокси та ліміт одночасних задач."
   newsPosition: Позиція блоку новин
   officialWebsite: Офіційний вебсайт
   particleMode:
@@ -2211,6 +2216,8 @@ setting:
     remove: Видалення
     repulse: Відштовхування (сильне)
   particleModeDescription: Виберіть поведінку частинок при натисканні
+  privacyPresence: "Приватність і присутність"
+  privacyPresenceDescription: "Керуйте тим, яка інформація залишає ваш комп'ютер: телеметрія, приватність під час стрімів і Discord Rich Presence."
   quickLaunchSettings: Швидкий запуск
   replaceNative: Замінити нативні бібліотеки
   replaceNativeDescription: Замінити нативні бібліотеки відповідно до архітектури вашого комп'ютера.
@@ -2275,6 +2282,8 @@ setting:
   sidebarDragNotchHint: Тягніть, щоб вільно перемістити панель, або підведіть до краю для закріплення
   sidebarSectionTop: Верхня секція
   sidebarSectionBottom: Нижня секція
+  sidebarSectionEmpty: "У цьому розділі немає елементів."
+  sidebarSectionEmptyTools: "Додаткові інструменти ще не ввімкнено. Увімкніть їх на вкладці «{tab}»."
   sidebarMoveUp: Перемістити вище
   sidebarMoveDown: Перемістити нижче
   sidebarSwapSection: Перенести в іншу секцію
@@ -2346,7 +2355,7 @@ setting:
   aiAgentApiKeyNotNeededHint: При активній підписці XMCL запити обробляються автоматично через захищений шлюз.
   aiAgentCustom: Власний постачальник ШІ
   agentControl: Керування агентом
-  agentControlDescription: Локальний MCP-сервер на цьому комп’ютері. Він не входить в обліковий запис і не читає токени. Локальний клієнт може використовувати екземпляри лаунчера та редагувати файли в них.
+  agentControlDescription: "Локальний (loopback) MCP-сервер на цьому комп’ютері. Він не входить у систему й не читає токенів облікових записів.\nЛокальний клієнт може використовувати примірники лончера й редагувати файли в них. Ця картка також містить налаштування AI-провайдера (API-ключ, модель, кінцева точка, протокол) для вбудованого агента."
   agentControlEnabled: Увімкнути керування агентом
   agentControlEnabledDescription: Слухає 127.0.0.1, поки лаунчер працює. Вимкнення зупиняє сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED замінює цей перемикач.
@@ -2769,10 +2778,13 @@ tutorial:
   settings:
     javaDescription: Налаштуйте середовище Java за замовчуванням, бажаного постачальника Java, виділення памʼяті та аргументи запуску JVM. Тут також можна встановити Java від різних постачальників.
     navDescription: Перемикайтеся між основними, візуальними, глобальними ігровими та мережевими налаштуваннями.
-    generalDescription: Налаштуйте мову лаунчера, каталог даних, канали оновлень та параметри запуску.
+    generalDescription: "Налаштуйте мову лаунчера, каталог даних, поведінку при видаленні, пісочницю процесів і параметри розробника."
+    agentControlDescription: "Увімкніть MCP-сервер, задайте порт і кінцеву точку та підключіть постачальника ШІ."
     appearanceDescription: Налаштуйте тему, шпалери, акцентні кольори та стиль інтерфейсу.
+    backupDescription: "Створіть резервну копію налаштувань та екземплярів або відновіть її з файлу."
     globalDescription: Встановіть стандартну версію Java, виділення пам'яті та аргументи JVM.
     networkDescription: Налаштуйте дзеркала завантаження, параметри проксі та обмеження завдань.
+    privacyPresenceDescription: "Керуйте телеметрією, режимом стрімера та Discord Rich Presence в одному місці."
   shaderpack:
     searchTitle: Пошук шейдерпаків
     searchDescription: Шукайте шейдерпаки на Modrinth, CurseForge або в локальному кеші.

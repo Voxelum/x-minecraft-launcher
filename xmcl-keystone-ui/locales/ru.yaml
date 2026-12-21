@@ -133,6 +133,24 @@ bedrock:
   removeFailed: 'Failed to remove Bedrock {version}'
 baseSetting:
   title: Локальные настройки
+  info:
+    address: 'Адрес'
+    changes: 'Изменения'
+    custom: 'Своя'
+    disabled: 'Отключено'
+    enabled: 'Включено'
+    exportFormats: 'Форматы экспорта'
+    inherited: 'Унаследовано'
+    modLoader: 'Загрузчик модов'
+    notConfigured: 'Не настроено'
+    notSet: 'Не задано'
+    offline: 'Автономный архив'
+    projectId: 'ID проекта'
+    running: 'Запущен'
+    saved: 'Сохранено'
+    status: 'Состояние'
+    stopped: 'Остановлен'
+    vanilla: 'Ванильный'
 browseApp:
   createShortcut: Создать ярлык
   default: По умолчанию
@@ -265,6 +283,11 @@ diagnosis:
   unzipFileNotFound:
     description: Не могу найти {file}
     title: Файл Modpack не найден
+difficulty:
+  easy: 'Лёгкая'
+  hard: 'Сложная'
+  normal: 'Обычная'
+  peaceful: 'Мирная'
 disk:
   available: Доступно
   used: Использовано
@@ -382,6 +405,7 @@ gameType:
 help: Справка
 home: Главная
 import: Импортировать
+importServerModpack:
 importModpack:
   fromFileSubtitle: Выберите файл .zip или .mrpack
   fromUrl: По ссылке / URL...
@@ -657,12 +681,10 @@ unauthenticatedWarning:
 launch:
   cancel: Отменить
   createShortcut: Создать ярлык
-  kill: Остановить
-  killServer: Остановить локальный сервер
+  forceKill: Принудительно завершить
   launch: Запустить
   launchAnyway: Запустить в любом случае
   launchAs: Запустить от имени
-  forceKill: Принудительно завершить
 launchBlocked:
   launchBadVersion:
     description: >-
@@ -1429,6 +1451,11 @@ search:
   noResults: Ничего не найдено
   pageSize: Результатов на странице
 server:
+  launch: 'Запустить сервер'
+  stop: 'Остановить сервер'
+  log: 'Журнал сервера'
+  clearLog: 'Очистить журнал'
+  logWaiting: 'Вывод сервера появится здесь после запуска.'
   acceptingMinecraftVersion: Принятие версии Minecraft
   creationHint: Пожалуйста, заполните адрес сервера и протестируйте сервер
   expectedVersions: Поддерживаемые версии
@@ -1475,7 +1502,7 @@ serverStatus:
   timeout: Вышло время подключения к серверу!
 setting:
   agentControl: Управление агентом
-  agentControlDescription: Локальный MCP-сервер на этом компьютере. Он не входит в аккаунт и не читает токены. Локальный клиент может использовать экземпляры лаунчера и редактировать файлы в них.
+  agentControlDescription: "Локальный (loopback) MCP-сервер на этом компьютере. Он не входит в систему и не читает токены учётных записей.\nЛокальный клиент может использовать экземпляры лончера и редактировать файлы в них. Эта карточка также содержит настройки ИИ-провайдера (API-ключ, модель, конечная точка, протокол) для встроенного агента."
   agentControlEnabled: Включить управление агентом
   agentControlEnabledDescription: Слушает 127.0.0.1, пока лаунчер запущен. Выключение останавливает сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED переопределяет этот переключатель.
@@ -1499,6 +1526,7 @@ setting:
     loadConfirmMessage: Загрузка сохранённой темы заменит текущую. При необходимости сделайте резервную копию.
     loadTheme: Загрузить тему
   about: О
+  aboutHint: "Проверка обновлений, лицензионная информация и вклад участников."
   aboutBmclDescription: BMCL API предоставляет удобные загрузки для пользователей материка
   aboutContributors: 🧑‍💻 Участники 🧑‍💻
   aboutDenoDescription: XMCL использует серверную платформу Deno Deploy для приложений JavaScript
@@ -1513,6 +1541,7 @@ setting:
   aiAgentApiKeyPlaceholder: API-ключ провайдера OpenAI или Claude
   aiAgentEndpoint: Endpoint AI Agent
   aiAgentEndpointDescription: URL endpoint для chat completions.
+  aiAgentApiProtocolDescription: Формат запросов, которые лончер использует для вызова вашего endpoint (в стиле OpenAI, Anthropic или Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 или claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
@@ -1521,7 +1550,7 @@ setting:
     auto: Автоматически (определяется сетью)
     official: Официальный (Mojang)
   appearance: Внешний вид
-  appearanceDescription: Настройка внешнего вида лаунчера
+  appearanceDescription: Настройка внешнего вида лаунчера.
   appxUpdateHint: >-
     Лаунчер скачает и запустит установщик. Если всплывающее окно установщика не откроется автоматически, пожалуйста, запустите его вручную.
   authenticationSettings: Аутентификация
@@ -1593,14 +1622,16 @@ setting:
   enableDiscordDescription: Эта опция будет показывать статус лаунчера в Discord.
   enableSandbox: Включить песочницу процессов
   enableSandboxDescription: Изолировать процессы Minecraft с помощью песочницы ОС (AppContainer / Seatbelt / Bubblewrap) для защиты конфиденциальных файлов.
+  moveToTrashDescription: Удалённые экземпляры, сохранения и другие файлы перемещаются в системную корзину, чтобы их можно было восстановить, вместо безвозвратного удаления.
   enterUrl: Введите URL
   exportSettings: Экспорт настроек
   exportSettingsHint: Сохранить текущие настройки в файл
   general: Общее
+  generalHint: "Язык лаунчера, место хранения, поведение при удалении, песочница и параметры разработчика."
   githubRelease: Релиз GitHub
   globalJava: Предпочитаемая Java
   globalJavaHint: 'В автоматическом режиме сначала используется эта Java и только при несовместимости с версией игры выполняется переход к автоопределению.'
-  globalSetting: Глобальные настройки экземпляра
+  globalSetting: Настройки экземпляров по умолчанию
   globalSettingHint: Экземпляр будет использовать эти настройки по умолчанию.
   importSettings: Импорт настроек
   importSettingsHint: Загрузить настройки из ранее экспортированного файла
@@ -1613,7 +1644,8 @@ setting:
       Включите пользовательскую тему для этого экземпляра.
       Это создаст копию текущей глобальной темы.
     name: Тема экземпляра
-  java: Настройки Java
+  java: "Java"
+  javaHint: "Java по умолчанию, выделение памяти и аргументы JVM."
   javaInstaller:
     noCompatibleBuilds: Совместимые сборки Java не найдены.
     retry: Повторить попытку
@@ -1655,7 +1687,8 @@ setting:
   migrateFromOther: Импорт из другого лаунчера
   minecraftOptions: Настройки Minecraft
   name: Глобальные настройки | Глобальные настройки
-  network: Настройки сети
+  network: "Сеть"
+  networkHint: "Зеркала загрузок, прокси и лимит одновременных задач."
   newsPosition: Переместить раздел новостей
   officialWebsite: Официальный сайт
   particleMode:
@@ -1665,6 +1698,8 @@ setting:
     remove: Удаление
     repulse: Отталкивание
   particleModeDescription: Выберите поведение частиц при нажатии.
+  privacyPresence: "Приватность и присутствие"
+  privacyPresenceDescription: "Контролируйте, какая информация покидает ваш компьютер: телеметрия, приватность во время стримов и Discord Rich Presence."
   quickLaunchSettings: Быстрый запуск
   replaceNative: Заменить нативные библиотеки
   replaceNativeDescription: >-
@@ -1731,6 +1766,8 @@ setting:
   sidebarDragNotchHint: Перетащите для свободного перемещения или отпустите у края, чтобы прикрепить
   sidebarSectionTop: Верхняя секция
   sidebarSectionBottom: Нижняя секция
+  sidebarSectionEmpty: "В этом разделе нет элементов."
+  sidebarSectionEmptyTools: "Дополнительные инструменты ещё не включены. Включите их на вкладке «{tab}»."
   sidebarMoveUp: Переместить выше
   sidebarMoveDown: Переместить ниже
   sidebarSwapSection: Переместить в другую секцию
@@ -1996,6 +2033,10 @@ shared:
   showInFolder: Показать в папке
   reset: Сбросить
   close: Закрыть
+  save: 'Сохранить'
+  copied: 'Скопировано'
+  copyFailed: 'Не удалось скопировать'
+  copyFailedHint: 'Не удалось скопировать в буфер обмена'
   pressKeyCombination: Нажмите сочетание клавиш...
   add: Добавить
   author: Автор
@@ -2136,6 +2177,11 @@ tutorial:
   storeSearchDescription: >-
     Вы можете найти сборку модов, введя необходимый запрос в это поле поиска. Нажмите клавишу Enter для начала поиска.
   storeSearchResultDescription: Вы увидите все результаты поиска перечисленными здесь.
+  settings:
+    agentControlDescription: "Включите MCP-сервер, задайте порт и конечную точку и подключите провайдера ИИ."
+    backupDescription: "Создайте резервную копию настроек и экземпляров или восстановите её из файла."
+    generalDescription: "Настройте язык лаунчера, каталог данных, поведение при удалении, песочницу процессов и параметры разработчика."
+    privacyPresenceDescription: "Управляйте телеметрией, режимом стримера и Discord Rich Presence в одном месте."
   userAccountDescription: >-
     Нажмите на эту иконку, чтобы добавить или изменить свою учётную запись Minecraft.
 universalDrop:

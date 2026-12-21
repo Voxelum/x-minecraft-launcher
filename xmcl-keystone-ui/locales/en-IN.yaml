@@ -171,7 +171,7 @@ bedrock:
   removeFailed: Failed to remove Bedrock {version}
 backup:
   title: Backup & Restore
-  description: Back up and restore your settings, collections, themes, and game instances
+  description: Back up and restore your settings, collections, themes, and game instances.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
   includeSettingsHint: General preferences, language, developer mode, and appearance settings
@@ -590,6 +590,7 @@ gameType:
 help: Help
 home: Home
 import: Import
+importServerModpack:
 importModpack:
   fromFileSubtitle: Choose a .zip or .mrpack file
   fromUrl: From Link / URL...
@@ -849,8 +850,6 @@ launch:
   cancel: Cancel
   createShortcut: Create shortcut
   forceKill: Force Kill
-  kill: Stop
-  killServer: Kill Localhost Server
   launch: Launch
   launchAnyway: Launch Anyway
   launchAs: Launch as
@@ -2118,6 +2117,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
   about: About
+  aboutHint: "Check for updates, license information, and contributor credits."
   aboutBmclDescription: BMCL API provides convenient downloads for users in Chinese Mainland
   aboutContributors: 🧑‍💻 Contributors 🧑‍💻
   aboutDenoDescription: XMCL leverages Deno Deploy's hassle-free platform for serverless JavaScript applications
@@ -2132,6 +2132,7 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI or Claude provider API key
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: Chat completions endpoint URL.
+  aiAgentApiProtocolDescription: The request format the launcher uses to call your endpoint (OpenAI, Anthropic or Google style).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 or claude-sonnet-4-5
   aiAgentModel: AI Agent Model
@@ -2140,7 +2141,7 @@ setting:
     auto: Auto (Determined by network)
     official: Official (Mojang)
   appearance: Appearance
-  appearanceDescription: Customize the launcher appearance
+  appearanceDescription: Customize the launcher appearance.
   appxUpdateHint: The launcher will download and execute installer. If popup installer failed, please run it manually.
   authenticationSettings: Authentication
   backdropBlur: Backdrop Blur
@@ -2222,14 +2223,16 @@ setting:
   enableDiscordDescription: This will update Discord status to the launcher
   enableSandbox: Enable Process Sandbox
   enableSandboxDescription: Isolate Minecraft processes using OS sandboxing (AppContainer / Seatbelt / Bubblewrap) to protect sensitive files.
+  moveToTrashDescription: Instances, saves and other deleted files are moved to the system trash so they can be recovered, instead of being permanently deleted.
   enterUrl: Enter URL
   exportSettings: Export Settings
   exportSettingsHint: Save your current settings to a file
   general: General
+  generalHint: "Launcher language, storage location, deletion behavior, sandboxing, and developer options."
   githubRelease: Github Release
   globalJava: Preferred Java
   globalJavaHint: In auto mode this Java is tried first, and only falls back to auto-detection when it is not compatible with the game version.
-  globalSetting: Global Instance Settings
+  globalSetting: Instance Defaults
   globalSettingHint: Instance will use these settings by default.
   importSettings: Import Settings
   importSettingsHint: Load settings from a previously exported file
@@ -2238,7 +2241,8 @@ setting:
     activeDescription: This instance is using a custom theme. You can delete it to use the global theme.
     description: Enable a custom theme for this instance. This will create a copy of the current global theme.
     name: Instance Theme
-  java: Java Settings
+  java: "Java"
+  javaHint: "Default Java runtime, memory allocation, and JVM arguments."
   javaInstaller:
     noCompatibleBuilds: No compatible Java builds found.
     retry: Retry
@@ -2294,7 +2298,8 @@ setting:
   migrateFromOther: Import from other launcher
   minecraftOptions: Minecraft Options
   name: Global Setting | Global Settings
-  network: Network Settings
+  network: "Network"
+  networkHint: "Download mirrors, proxy settings, and concurrent task limits."
   newsPosition: Move News Section
   officialWebsite: Official Website
   particleMode:
@@ -2304,6 +2309,8 @@ setting:
     remove: Remove
     repulse: Repulse
   particleModeDescription: Select the particle click behavior
+  privacyPresence: "Privacy & Presence"
+  privacyPresenceDescription: "Control what information leaves your machine: telemetry, streaming privacy, and Discord Rich Presence."
   quickLaunchSettings: Quick Launch
   replaceNative: Replace Native Libraries
   replaceNativeDescription: Replace native libraries according to your computer's arch.
@@ -2374,6 +2381,8 @@ setting:
   sidebarDragNotchHint: Drag to move freely or drop near an edge to dock
   sidebarSectionTop: Top Section
   sidebarSectionBottom: Bottom Section
+  sidebarSectionEmpty: "No items in this section."
+  sidebarSectionEmptyTools: "No extra tools enabled yet. Turn them on in the {tab} tab."
   sidebarMoveUp: Move Up
   sidebarMoveDown: Move Down
   sidebarSwapSection: Move to Other Section
@@ -2457,8 +2466,8 @@ setting:
   aiAgentApiKeyStored: Key saved - type to replace
   aiAgentBuiltin: Built-in
   aiAgentCustom: Custom
-  agentControl: Agent control
-  agentControlDescription: Loopback MCP server on this computer. It does not log in or read account tokens. A local client can use the launcher instances and edit files inside them.
+  agentControl: Agent Control
+  agentControlDescription: "Loopback MCP server on this computer. It does not log in or read account tokens.\nA local client can use launcher instances and edit files inside them. This card also holds the AI provider settings (API key, model, endpoint, protocol) for the built-in agent."
   agentControlEnabled: Enable agent control
   agentControlEnabledDescription: Listen on 127.0.0.1 while the launcher is running. Turning this off stops the server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overrides this switch.
@@ -2865,10 +2874,13 @@ tutorial:
   settings:
     javaDescription: Set default Java runtime, preferred Java vendor, memory allocation and JVM launch arguments. Here you can also install Java from different vendors.
     navDescription: Switch between General, Appearance, Global Game Settings, and Network.
-    generalDescription: Configure launcher language, data directory, update channels, and startup options.
+    generalDescription: "Set the launcher language, data directory, deletion behavior, process sandbox, and developer options."
+    agentControlDescription: "Enable the MCP server, set its port and endpoint, and connect an AI provider."
     appearanceDescription: Customize theme, background wallpapers, accent colors, and layout style.
+    backupDescription: "Create a backup of your settings and instances, or restore one from a file."
     globalDescription: Set default Java runtime, memory allocation, and JVM launch arguments.
     networkDescription: Configure download mirrors, proxy settings, and concurrent task limits.
+    privacyPresenceDescription: "Manage telemetry, streaming mode, and Discord Rich Presence in one place."
   shaderpack:
     searchTitle: Search Shader Packs
     searchDescription: Search shader packs from Modrinth, CurseForge, or local cache.

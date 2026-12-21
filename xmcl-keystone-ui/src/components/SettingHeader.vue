@@ -48,7 +48,7 @@ withDefaults(
 }
 
 .xtext-h5.has-subtitle {
-  margin-bottom: 0;
+  margin-bottom: 0.5rem;
 }
 
 .xtext-h5 > span:last-child {
@@ -66,13 +66,18 @@ withDefaults(
 .subtitle-left {
   justify-content: flex-start;
   text-align: left;
-  height: 1.25rem;
+  height: auto;
+  min-height: 0;
   padding: 0 0 0 0.15rem;
   margin-bottom: 1rem;
+  overflow: visible;
 }
 
 .subtitle-left :deep(.v-list-subheader__text) {
   text-align: left;
   width: 100%;
+  white-space: pre-line;
+  overflow: visible;
+  text-overflow: clip;
 }
 </style>

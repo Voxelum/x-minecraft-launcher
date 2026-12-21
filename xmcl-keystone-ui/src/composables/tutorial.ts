@@ -59,6 +59,85 @@ export function useTutorialModel() {
     },
   ])
 
+  function scrollStepToTop(el: Element) {
+    const section = el.closest('section')
+    if (!section) {
+      const rect = el.getBoundingClientRect()
+      if (rect.top >= 0 && rect.bottom <= window.innerHeight) return
+      Element.prototype.scrollIntoView.call(el, { behavior: 'instant', block: 'start' })
+      return
+    }
+    const container = section.closest('.scroll-container')
+    if (!(container instanceof HTMLElement)) {
+      Element.prototype.scrollIntoView.call(section, { behavior: 'instant', block: 'start' })
+      return
+    }
+    const offset = container.classList.contains('has-sticky-tabs') ? 60 : 20
+    const target = Math.max(
+      0,
+      container.scrollTop + section.getBoundingClientRect().top - container.getBoundingClientRect().top - offset,
+    )
+    if (Math.abs(target - container.scrollTop) <= 8) return
+    container.scrollTo({ top: target, behavior: 'instant' })
+  }
+
+  let shadowedEl: Element | null = null
+
+  function shadowHighlightScroll(el: Element) {
+    if (shadowedEl === el) return
+    unshadowHighlightScroll()
+    if (Object.prototype.hasOwnProperty.call(el, 'scrollIntoView')) return
+    Object.defineProperty(el, 'scrollIntoView', {
+      value: () => {},
+      configurable: true,
+      writable: true,
+    })
+    shadowedEl = el
+  }
+
+  function unshadowHighlightScroll() {
+    if (shadowedEl && Object.prototype.hasOwnProperty.call(shadowedEl, 'scrollIntoView')) {
+      Reflect.deleteProperty(shadowedEl, 'scrollIntoView')
+    }
+    shadowedEl = null
+  }
+
+  let ringEl: HTMLElement | null = null
+  let ringTarget: Element | null = null
+
+  function updateRing(el: Element) {
+    if (!ringEl) return
+    const r = el.getBoundingClientRect()
+    ringEl.style.left = `${r.left - 2}px`
+    ringEl.style.top = `${r.top - 2}px`
+    ringEl.style.width = `${r.width + 4}px`
+    ringEl.style.height = `${r.height + 4}px`
+    ringEl.style.borderRadius = getComputedStyle(el).borderRadius
+  }
+
+  function showRing(el: Element) {
+    ringTarget = el
+    if (!ringEl) {
+      ringEl = document.createElement('div')
+      ringEl.className = 'xmcl-tour-ring'
+      document.body.appendChild(ringEl)
+    }
+    updateRing(el)
+    requestAnimationFrame(syncRing)
+  }
+
+  function hideRing() {
+    ringTarget = null
+    if (ringEl) {
+      ringEl.remove()
+      ringEl = null
+    }
+  }
+
+  function syncRing() {
+    if (ringEl && ringTarget && ringTarget.isConnected) updateRing(ringTarget)
+  }
+
   async function start() {
     const rawSteps = steps.value.length > 0 ? steps.value : defaultSteps.value
     let activeSteps = filterValidSteps(rawSteps)
@@ -82,10 +161,28 @@ export function useTutorialModel() {
       popoverOffset: 12,
       animate: true,
       allowClose: true,
-      onDestroyed: () => document.removeEventListener('scroll', driverObj.refresh, true),
+      onHighlightStarted: (el) => {
+        if (!el) return
+        scrollStepToTop(el)
+        shadowHighlightScroll(el)
+        showRing(el)
+      },
+      onDeselected: (el) => {
+        if (el === shadowedEl) unshadowHighlightScroll()
+        hideRing()
+      },
+      onDestroyed: () => {
+        unshadowHighlightScroll()
+        hideRing()
+        document.removeEventListener('scroll', driverObj.refresh, true)
+        window.removeEventListener('scroll', syncRing, true)
+        window.removeEventListener('resize', syncRing)
+      },
       steps: activeSteps,
     })
     document.addEventListener('scroll', driverObj.refresh, true)
+    window.addEventListener('scroll', syncRing, true)
+    window.addEventListener('resize', syncRing)
     driverObj.drive()
   }
 

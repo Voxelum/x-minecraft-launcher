@@ -73,7 +73,7 @@ bedrock:
   refresh: Yenile
 backup:
   title: Yedekleme ve Geri Yükleme
-  description: Ayarlarınızı, koleksiyonlarınızı, temalarınızı ve oyun örneklerinizi yedekleyin ve geri yükleyin
+  description: Ayarlarınızı, koleksiyonlarınızı, temalarınızı ve oyun örneklerinizi yedekleyin ve geri yükleyin.
   launcherData: Başlatıcı Verileri
   includeSettingsTitle: Başlatıcı Ayarları
   includeSettingsHint: Genel tercihler, dil, geliştirici modu ve görünüm ayarları
@@ -486,6 +486,7 @@ gameType:
 help: Yardım
 home: Ana Sayfa
 import: İçe Aktar
+importServerModpack:
 importModpack:
   fromFileSubtitle: Bir .zip veya .mrpack dosyası seçin
   fromUrl: Bağlantı / URL ile...
@@ -746,12 +747,10 @@ unauthenticatedWarning:
 launch:
   cancel: İptal
   createShortcut: Kısayol oluştur
-  kill: Durdur
-  killServer: Localhost Sunucusunu Durdur
+  forceKill: Zorla kapat
   launch: Başlat
   launchAnyway: Yine de Başlat
   launchAs: Farklı hesapla başlat
-  forceKill: Zorla kapat
   launchTo: Şuraya başlat
 launchBlocked:
   launchBadVersion:
@@ -1929,6 +1928,7 @@ setting:
     loadConfirmMessage: Kaydedilmiş bir temayı yüklemek mevcut temayı değiştirir. Gerekirse yedekleyin.
     loadTheme: Tema yükle
   about: Hakkında
+  aboutHint: "Güncelleştirmeleri denetleyin, lisans bilgileri ve katkıda bulunanlar."
   advancedJavaOptions: Gelişmiş Java Seçenekleri
   advancedSettings: Gelişmiş Ayarlar
   advancedSettingsHint: Tehlike bölgesi - başlatıcı verilerini sıfırla veya yönet
@@ -1936,7 +1936,7 @@ setting:
     auto: Otomatik (Ağa göre belirle)
     official: Resmi (Mojang)
   appearance: Görünüm
-  appearanceDescription: Başlatıcı görünümünü özelleştirin
+  appearanceDescription: Başlatıcı görünümünü özelleştirin.
   appxUpdateHint: Başlatıcı yükleyiciyi indirip çalıştıracak. Açılır yükleyici başarısız olursa, lütfen manuel olarak çalıştırın.
   authenticationSettings: Kimlik Doğrulama
   backdropBlur: Arka Plan Bulanıklığı
@@ -2004,14 +2004,16 @@ setting:
   enableDiscordDescription: Bu, Discord durumunu başlatıcıya güncelleyecektir
   enableSandbox: İşlem Korumalı Alanını (Sandbox) Etkinleştir
   enableSandboxDescription: Hassas dosyaları korumak için Minecraft işlemlerini işletim sistemi korumalı alanı (AppContainer / Seatbelt / Bubblewrap) kullanarak izole eder.
+  moveToTrashDescription: Örnekler, kayıtlar ve diğer silinen dosyalar kalıcı olarak silinmek yerine sistem çöp kutusuna taşınır ve gerektiğinde geri alınabilir.
   enterUrl: URL Girin
   exportSettings: Ayarları Dışa Aktar
   exportSettingsHint: Mevcut ayarlarınızı bir dosyaya kaydedin
   general: Genel
+  generalHint: "Dil, depolama konumu, silme davranışı, sandbox ve geliştirici seçenekleri."
   githubRelease: Github Yayını
   globalJava: Tercih edilen Java
   globalJavaHint: Otomatik modda önce bu Java denenir ve yalnızca oyun sürümüyle uyumlu olmadığında otomatik algılamaya geri dönülür.
-  globalSetting: Global Instance Ayarı
+  globalSetting: Instance varsayılanları
   globalSettingHint: Instance varsayılan olarak bu ayarları kullanacaktır.
   importSettings: Ayarları İçe Aktar
   importSettingsHint: Daha önce dışa aktarılan bir dosyadan ayarları yükleyin
@@ -2020,7 +2022,8 @@ setting:
     activeDescription: Bu instance özel bir tema kullanıyor. Global temayı kullanmak için bunu silebilirsiniz.
     description: Bu instance için özel bir tema etkinleştirin. Bu, mevcut global temanın bir kopyasını oluşturacaktır.
     name: Instance Teması
-  java: Java ayarları
+  java: "Java"
+  javaHint: "Varsayılan Java çalışma zamanı, bellek tahsisi ve JVM argümanları."
   javaInstaller:
     noCompatibleBuilds: Uyumlu Java derlemesi bulunamadı.
     retry: Yeniden dene
@@ -2075,7 +2078,8 @@ setting:
   migrateFromOther: Diğer başlatıcıdan içe aktar
   minecraftOptions: Minecraft Seçenekleri
   name: Global Ayar | Global Ayarlar
-  network: Ağ Ayarları
+  network: "Ağ"
+  networkHint: "İndirme aynaları, proxy ayarları ve eşzamanlı görev sınırları."
   newsPosition: Haber Bölümünü Taşı
   officialWebsite: Resmi Web Sitesi
   particleMode:
@@ -2085,6 +2089,8 @@ setting:
     remove: Kaldır
     repulse: Püskürt (Repulse)
   particleModeDescription: Parçacık tıklama davranışını seçin
+  privacyPresence: "Gizlilik ve presence"
+  privacyPresenceDescription: "Cihazınızdan hangi bilgilerin ayrıldığını kontrol edin: telemetri, yayın gizliliği ve Discord Rich Presence."
   quickLaunchSettings: Hızlı Başlatma
   replaceNative: Yerel Kütüphaneleri Değiştir
   replaceNativeDescription: Yerel kütüphaneleri bilgisayarınızın mimarisine göre değiştirin.
@@ -2147,6 +2153,8 @@ setting:
   sidebarDragNotchHint: Serbestçe taşımak için sürükleyin veya sabitlemek için bir kenara yakın bırakın
   sidebarSectionTop: Üst Bölüm
   sidebarSectionBottom: Alt Bölüm
+  sidebarSectionEmpty: "Bu bölümde öğe yok."
+  sidebarSectionEmptyTools: "Henüz ek araç etkinleştirilmedi. {tab} sekmesinde etkinleştirin."
   sidebarMoveUp: Yukarı Taşı
   sidebarMoveDown: Aşağı Taşı
   sidebarSwapSection: Diğer Bölüme Taşı
@@ -2225,6 +2233,7 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI veya Claude sağlayıcısı API anahtarı
   aiAgentEndpoint: Yapay Zeka Temsilcisi Uç Noktası
   aiAgentEndpointDescription: Sohbet tamamlama uç noktası URL'si.
+  aiAgentApiProtocolDescription: Launcher’ın uç noktanızı çağırırken kullandığı istek biçimi (OpenAI, Anthropic veya Google tarzı).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 veya claude-sonnet-4-5
   aiAgentModel: Yapay Zeka Temsilcisi Modeli
@@ -2257,7 +2266,7 @@ setting:
   aiAgentBuiltin: Yerleşik
   aiAgentCustom: Özel
   agentControl: Ajan denetimi
-  agentControlDescription: Bu bilgisayardaki geri döngü MCP sunucusu. Oturum açmaz ve hesap belirteçlerini okumaz. Yerel bir istemci başlatıcının Instance öğelerini kullanabilir ve içlerindeki dosyaları düzenleyebilir.
+  agentControlDescription: "Bu bilgisayarda döngüsel (loopback) MCP sunucusu. Oturmaz ve hesap belirteçlerini okumaz.\nYerel istemci başlatıcı örneklerini kullanıp içindeki dosyaları düzenleyebilir. Bu kart ayrıca yerleşik ajan için AI sağlayıcı ayarlarını (API anahtarı, model, uç nokta, protokol) içerir."
   agentControlEnabled: Ajan denetimini aç
   agentControlEnabledDescription: Başlatıcı çalışırken 127.0.0.1 üzerinde dinler. Kapatmak sunucuyu durdurur.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED bu anahtarı geçersiz kılar.
@@ -2664,10 +2673,13 @@ tutorial:
   settings:
     javaDescription: Varsayılan Java çalışma zamanını, tercih edilen Java sağlayıcısını, bellek ayırmayı ve JVM başlatma argümanlarını ayarlayın. Buradan farklı sağlayıcılardan Java da yükleyebilirsiniz.
     navDescription: Genel, Görünüm, Genel Oyun Ayarları ve Ağ arasında geçiş yapın.
-    generalDescription: Başlatıcı dilini, veri klasörünü, güncelleme kanallarını ve açılış ayarlarını yapılandırın.
+    generalDescription: "Dili, veri klasörünü, silme davranışını, süreç sandbox'ını ve geliştirici seçeneklerini yapılandırın."
+    agentControlDescription: "MCP sunucusunu etkinleştirin, bağlantı noktasını ve uç noktasını ayarlayın, bir yapay zeka sağlayıcısı bağlayın."
     appearanceDescription: Temayı, arka plan görsellerini, vurgu renklerini ve arayüz stilini özelleştirin.
+    backupDescription: "Ayarlarınızın ve örneklerinizin yedeğini alın veya bir dosyadan geri yükleyin."
     globalDescription: Varsayılan Java sürümünü, bellek tahsisini ve JVM argümanlarını belirleyin.
     networkDescription: İndirme yansılarını, proxy ayarlarını ve eşzamanlı görev limitlerini ayarlayın.
+    privacyPresenceDescription: "Telemetriyi, yayın modunu ve Discord Rich Presence'i tek yerde yönetin."
   shaderpack:
     searchTitle: Gölgelendirici Paketlerini Ara
     searchDescription: Modrinth, CurseForge veya yerel önbellekten gölgelendirici arayın.

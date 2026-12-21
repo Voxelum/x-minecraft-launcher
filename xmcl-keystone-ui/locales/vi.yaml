@@ -171,7 +171,7 @@ bedrock:
   removeFailed: Không thể xóa Bedrock {version}
 backup:
   title: Sao lưu & Khôi phục
-  description: Sao lưu và khôi phục cài đặt, bộ sưu tập, giao diện và các phiên bản trò chơi của bạn
+  description: Sao lưu và khôi phục cài đặt, bộ sưu tập, giao diện và các phiên bản trò chơi của bạn.
   launcherData: Dữ liệu trình khởi chạy
   includeSettingsTitle: Cài đặt trình khởi chạy
   includeSettingsHint: Tùy chọn chung, ngôn ngữ, chế độ nhà phát triển và giao diện
@@ -590,6 +590,7 @@ gameType:
 help: Trợ giúp
 home: Trang chủ
 import: Nhập
+importServerModpack:
 importModpack:
   fromFileSubtitle: Chọn tệp .zip hoặc .mrpack
   fromUrl: Từ liên kết / URL...
@@ -849,8 +850,6 @@ launch:
   cancel: Hủy
   createShortcut: Tạo lối tắt
   forceKill: Buộc dừng
-  kill: Dừng
-  killServer: Dừng máy chủ nội bộ (localhost)
   launch: Khởi chạy
   launchAnyway: Vẫn khởi chạy
   launchAs: Khởi chạy dưới dạng
@@ -2118,6 +2117,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: KHÔNG PHẢI SẢN PHẨM CHÍNH THỨC CỦA MINECRAFT. KHÔNG ĐƯỢC PHÊ DUYỆT BỞI HOẶC LIÊN KẾT VỚI MOJANG HOẶC MICROSOFT.
   about: Giới thiệu
+  aboutHint: "Kiểm tra cập nhật, thông tin giấy phép và những người đóng góp."
   aboutBmclDescription: BMCL API cung cấp các bản tải xuống thuận tiện cho người dùng tại Trung Quốc Đại Lục
   aboutContributors: 🧑‍💻 Những người đóng góp 🧑‍💻
   aboutDenoDescription: XMCL tận dụng nền tảng tiện lợi của Deno Deploy cho các ứng dụng JavaScript không máy chủ (serverless)
@@ -2132,6 +2132,7 @@ setting:
   aiAgentApiKeyPlaceholder: Khóa API của nhà cung cấp OpenAI hoặc Claude
   aiAgentEndpoint: Máy chủ trợ lý AI (Endpoint)
   aiAgentEndpointDescription: URL endpoint cho việc hoàn thành chat.
+  aiAgentApiProtocolDescription: Định dạng yêu cầu mà launcher dùng để gọi endpoint của bạn (kiểu OpenAI, Anthropic hoặc Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 hoặc claude-sonnet-4-5
   aiAgentModel: Mô hình trợ lý AI
@@ -2140,7 +2141,7 @@ setting:
     auto: Tự động (Xác định theo mạng)
     official: Chính thức (Mojang)
   appearance: Giao diện
-  appearanceDescription: Tùy chỉnh giao diện của trình khởi chạy
+  appearanceDescription: Tùy chỉnh giao diện của trình khởi chạy.
   appxUpdateHint: Trình khởi chạy sẽ tải xuống và chạy trình cài đặt. Nếu xuất hiện lỗi khi cài đặt, vui lòng chạy nó thủ công.
   authenticationSettings: Xác thực
   backdropBlur: Làm mờ nền hậu cảnh
@@ -2222,14 +2223,16 @@ setting:
   enableDiscordDescription: Điều này sẽ cập nhật trạng thái Discord của trình khởi chạy
   enableSandbox: Bật hộp cát tiến trình
   enableSandboxDescription: Cô lập các tiến trình Minecraft bằng hộp cát hệ điều hành (AppContainer / Seatbelt / Bubblewrap) để bảo vệ tệp nhạy cảm.
+  moveToTrashDescription: Instance, save và các tệp khác bị xóa sẽ được chuyển vào thùng rác của hệ thống để có thể khôi phục, thay vì bị xóa vĩnh viễn.
   enterUrl: Nhập URL
   exportSettings: Xuất cài đặt
   exportSettingsHint: Lưu các cài đặt hiện tại của bạn vào một tệp
   general: Chung
+  generalHint: "Ngôn ngữ, vị trí lưu trữ, hành vi xóa, sandbox và tùy chọn nhà phát triển."
   githubRelease: Bản phát hành Github
   globalJava: Java ưu tiên
   globalJavaHint: Ở chế độ tự động, Java này được thử trước và chỉ quay lại dò tìm tự động khi nó không tương thích với phiên bản trò chơi.
-  globalSetting: Cài đặt phiên bản toàn cục
+  globalSetting: Mặc định của instance
   globalSettingHint: Các phiên bản game sẽ sử dụng các cài đặt này theo mặc định.
   importSettings: Nhập cài đặt
   importSettingsHint: Tải các cài đặt từ một tệp đã xuất trước đó
@@ -2238,7 +2241,8 @@ setting:
     activeDescription: Phiên bản này đang sử dụng chủ đề tùy chỉnh. Bạn có thể xóa nó để sử dụng chủ đề toàn cục.
     description: Bật chủ đề tùy chỉnh cho phiên bản này. Điều này sẽ tạo một bản sao từ chủ đề toàn cục hiện tại.
     name: Chủ đề phiên bản
-  java: Thiết lập Java
+  java: "Java"
+  javaHint: "Java mặc định, phân bổ bộ nhớ và tham số JVM."
   javaInstaller:
     noCompatibleBuilds: Không tìm thấy bản dựng Java tương thích.
     retry: Thử lại
@@ -2294,7 +2298,8 @@ setting:
   migrateFromOther: Nhập dữ liệu từ trình khởi chạy khác
   minecraftOptions: Tùy chọn Minecraft
   name: Cài đặt toàn cục | Cài đặt toàn cục
-  network: Cài đặt mạng
+  network: "Mạng"
+  networkHint: "Mirrors tải xuống, cài đặt proxy và giới hạn tác vụ đồng thời."
   newsPosition: Di chuyển phần Tin tức
   officialWebsite: Trang web chính thức
   particleMode:
@@ -2304,6 +2309,8 @@ setting:
     remove: Xóa (Remove)
     repulse: Đẩy ra (Repulse)
   particleModeDescription: Chọn hành vi khi nhấp chuột vào các hạt
+  privacyPresence: "Quyền riêng tư và hiện diện"
+  privacyPresenceDescription: "Kiểm soát thông tin rời khỏi máy của bạn: telemetry, quyền riêng tư khi phát trực tiếp và Discord Rich Presence."
   quickLaunchSettings: Khởi chạy nhanh
   replaceNative: Thay thế thư viện gốc (Native Libraries)
   replaceNativeDescription: Thay thế các thư viện gốc tùy thuộc vào kiến trúc máy tính của bạn.
@@ -2374,6 +2381,8 @@ setting:
   sidebarDragNotchHint: Kéo để di chuyển tự do hoặc thả gần cạnh để neo lại
   sidebarSectionTop: Phần trên
   sidebarSectionBottom: Phần dưới
+  sidebarSectionEmpty: "Không có mục nào trong phần này."
+  sidebarSectionEmptyTools: "Chưa có công cụ bổ sung nào được bật. Hãy bật chúng trong tab {tab}."
   sidebarMoveUp: Di chuyển lên
   sidebarMoveDown: Di chuyển xuống
   sidebarSwapSection: Chuyển sang phần khác
@@ -2458,7 +2467,7 @@ setting:
   aiAgentBuiltin: Tích hợp sẵn
   aiAgentCustom: Tùy chỉnh
   agentControl: Điều khiển tác nhân
-  agentControlDescription: Máy chủ MCP loopback trên máy này. Nó không đăng nhập và không đọc token tài khoản. Máy khách cục bộ có thể dùng các phiên bản của trình khởi chạy và sửa tệp bên trong chúng.
+  agentControlDescription: "Máy chủ MCP loopback trên máy tính này. Không đăng nhập và không đọc token tài khoản.\nClient cục bộ có thể dùng instance của launcher và sửa tệp bên trong. Thẻ này cũng chứa cài đặt nhà cung cấp AI (khóa API, model, endpoint, giao thức) cho agent tích hợp."
   agentControlEnabled: Bật điều khiển tác nhân
   agentControlEnabledDescription: Lắng nghe trên 127.0.0.1 khi trình khởi chạy đang chạy. Tắt sẽ dừng máy chủ.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED ghi đè công tắc này.
@@ -2865,10 +2874,13 @@ tutorial:
   settings:
     javaDescription: Thiết lập môi trường chạy Java mặc định, nhà cung cấp Java ưu tiên, dung lượng bộ nhớ và đối số khởi chạy JVM. Tại đây bạn cũng có thể cài đặt Java từ nhiều nhà cung cấp khác nhau.
     navDescription: Chuyển đổi giữa Cài đặt chung, Giao diện, Cài đặt trò chơi chung và Mạng.
-    generalDescription: Định cấu hình ngôn ngữ, thư mục dữ liệu, kênh cập nhật và tùy chọn khởi động.
+    generalDescription: "Đặt ngôn ngữ, thư mục dữ liệu, hành vi xóa, sandbox tiến trình và tùy chọn nhà phát triển."
+    agentControlDescription: "Bật máy chủ MCP, đặt cổng và điểm cuối, rồi kết nối nhà cung cấp AI."
     appearanceDescription: Tùy chỉnh chủ đề, hình nền, màu nhấn và bố cục giao diện.
+    backupDescription: "Tạo bản sao lưu cài đặt và instance, hoặc khôi phục từ tệp."
     globalDescription: Đặt môi trường Java mặc định, dung lượng RAM và tham số khởi chạy JVM.
     networkDescription: Cấu hình máy chủ tải xuống, proxy và giới hạn tác vụ đồng thời.
+    privacyPresenceDescription: "Quản lý telemetry, chế độ phát trực tiếp và Discord Rich Presence cùng một nơi."
   shaderpack:
     searchTitle: Tìm kiếm gói shader
     searchDescription: Tìm shader trên Modrinth, CurseForge hoặc bộ nhớ đệm cục bộ.

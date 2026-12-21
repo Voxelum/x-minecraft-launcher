@@ -768,6 +768,10 @@ function formatSize(bytes: number): string {
   background-color: rgba(var(--v-theme-primary), 0.1);
   border-color: rgba(var(--v-theme-primary), 0.45);
 }
+.instance-tile :deep(.v-selection-control),
+.content-option-tile :deep(.v-selection-control) {
+  flex-grow: 0;
+}
 .loader-chip {
   height: 18px !important;
   font-size: 10px !important;

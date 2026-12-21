@@ -171,7 +171,7 @@ bedrock:
   removeFailed: Bedrock {version} অপসারণ করতে ব্যর্থ হয়েছে
 backup:
   title: ব্যাকআপ এবং পুনরুদ্ধার
-  description: আপনার সেটিংস, কালেকশন, থিম এবং গেম ইনস্ট্যান্স ব্যাকআপ ও পুনরুদ্ধার করুন
+  description: আপনার সেটিংস, কালেকশন, থিম এবং গেম ইনস্ট্যান্স ব্যাকআপ ও পুনরুদ্ধার করুন.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
   includeSettingsHint: General preferences, language, developer mode, and appearance settings
@@ -590,6 +590,7 @@ gameType:
 help: সাহায্য
 home: হোম
 import: আমদানি
+importServerModpack:
 importModpack:
   fromFileSubtitle: .zip বা .mrpack ফাইল বেছে নিন
   fromUrl: লিঙ্ক / URL থেকে...
@@ -849,8 +850,6 @@ launch:
   cancel: বাতিল করুন
   createShortcut: শর্টকাট তৈরি করুন
   forceKill: জোরপূর্বক বন্ধ করুন
-  kill: বন্ধ করুন
-  killServer: লোকালহোস্ট সার্ভার বন্ধ করুন
   launch: চালু করুন
   launchAnyway: তবুও চালু করুন
   launchAs: হিসাবে চালু করুন
@@ -2118,6 +2117,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: এটি কোনো অফিসিয়াল MINECRAFT পণ্য নয়। MOJANG বা MICROSOFT দ্বারা অনুমোদিত বা তাদের সাথে সম্পর্কিত নয়।
   about: সম্পর্কে
+  aboutHint: "আপডেট পরীক্ষা, লাইসেন্স তথ্য এবং অবদানকারীদের কৃতজ্ঞতা।"
   aboutBmclDescription: BMCL API চীনের মূল ভূখণ্ডের ব্যবহারকারীদের জন্য সুবিধাজনক ডাউনলোডের সুবিধা প্রদান করে
   aboutContributors: 🧑‍💻 অবদানকারীগণ 🧑‍💻
   aboutDenoDescription: সার্ভারহীন জাভাস্ক্রিপ্ট অ্যাপ্লিকেশনের জন্য XMCL ডেনো ডিপ্লয় (Deno Deploy)-এর ঝামেলামুক্ত প্ল্যাটফর্ম ব্যবহার করে
@@ -2132,6 +2132,7 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI বা Claude প্রোভাইডারের API কী
   aiAgentEndpoint: এআই এজেন্ট এন্ডপয়েন্ট (AI Agent Endpoint)
   aiAgentEndpointDescription: চ্যাট সমাপ্তির এন্ডপয়েন্ট ইউআরএল (Endpoint URL)।
+  aiAgentApiProtocolDescription: আপনার এন্ডপয়েন্ট কল করতে লঞ্চার যে অনুরোধ ফরম্যাট ব্যবহার করে (OpenAI, Anthropic বা Google স্টাইল)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 বা claude-sonnet-4-5
   aiAgentModel: এআই এজেন্ট মডেল
@@ -2140,7 +2141,7 @@ setting:
     auto: স্বয়ংক্রিয় (নেটওয়ার্ক দ্বারা নির্ধারিত)
     official: অফিসিয়াল (Mojang)
   appearance: বাহ্যিক রূপ
-  appearanceDescription: লঞ্চারের বাহ্যিক রূপ কাস্টমাইজ করুন
+  appearanceDescription: লঞ্চারের বাহ্যিক রূপ কাস্টমাইজ করুন.
   appxUpdateHint: লঞ্চারটি ইনস্টলার ডাউনলোড এবং এক্সিকিউট করবে। পপআপ ইনস্টলার ব্যর্থ হলে, অনুগ্রহ করে এটি ম্যানুয়ালি চালান।
   authenticationSettings: প্রমাণীকরণ
   backdropBlur: ব্যাকড্রপ ব্লার
@@ -2222,14 +2223,16 @@ setting:
   enableDiscordDescription: এটি লঞ্চারে ডিসকর্ড স্ট্যাটাস আপডেট করবে
   enableSandbox: প্রসেস স্যান্ডবক্স সক্ষম করুন
   enableSandboxDescription: সংবেদনশীল ফাইল সুরক্ষিত রাখতে OS স্যান্ডবক্সিং (AppContainer / Seatbelt / Bubblewrap) ব্যবহার করে Minecraft প্রসেস বিচ্ছিন্ন করুন।
+  moveToTrashDescription: ইনস্ট্যান্স, সেভ ও অন্যান্য মুছে ফেলা ফাইল স্থায়ীভাবে মুছে ফেলার বদলে সিস্টেম ট্র্যাশে সরানো হয়, ফলে প্রয়োজনে সেগুলো ফিরিয়ে আনা যায়।
   enterUrl: ইউআরএল প্রবেশ করান
   exportSettings: সেটিংস এক্সপোর্ট করুন
   exportSettingsHint: আপনার বর্তমান সেটিংস একটি ফাইলে সংরক্ষণ করুন
   general: সাধারণ
+  generalHint: "লঞ্চারের ভাষা, সংরক্ষণের অবস্থান, মুছে ফেলার আচরণ, স্যান্ডবক্স এবং ডেভেলপার বিকল্প।"
   githubRelease: গিটহাব রিলিজ
   globalJava: পছন্দের Java
   globalJavaHint: স্বয়ংক্রিয় মোডে প্রথমে এই Java চেষ্টা করা হয়, এবং গেম সংস্করণের সাথে অসামঞ্জস্যপূর্ণ হলেই কেবল স্বয়ংক্রিয় শনাক্তকরণে ফিরে যায়।
-  globalSetting: গ্লোবাল ইনস্ট্যান্স সেটিংস
+  globalSetting: ইনস্ট্যান্স ডিফল্ট
   globalSettingHint: ইনস্ট্যান্স ডিফল্টরূপে এই সেটিংস ব্যবহার করবে।
   importSettings: সেটিংস ইম্পোর্ট করুন
   importSettingsHint: পূর্বে এক্সপোর্ট করা ফাইল থেকে সেটিংস লোড করুন
@@ -2238,7 +2241,8 @@ setting:
     activeDescription: এই ইনস্ট্যান্সটি একটি কাস্টম থিম ব্যবহার করছে। গ্লোবাল থিম ব্যবহার করতে আপনি এটি মুছে ফেলতে পারেন।
     description: এই ইনস্ট্যান্সের জন্য একটি কাস্টম থিম সক্ষম করুন। এটি বর্তমান গ্লোবাল থিমের একটি অনুলিপি তৈরি করবে।
     name: ইনস্ট্যান্স থিম
-  java: জাভা সেটিংস
+  java: "জাভা"
+  javaHint: "ডিফল্ট Java রানটাইম, মেমরি বরাদ্দ এবং JVM আর্গুমেন্ট।"
   javaInstaller:
     noCompatibleBuilds: জাভার কোনো সামঞ্জস্যপূর্ণ বিল্ড পাওয়া যায়নি।
     retry: আবার চেষ্টা করুন
@@ -2294,7 +2298,8 @@ setting:
   migrateFromOther: অন্য লঞ্চার থেকে ইম্পোর্ট করুন
   minecraftOptions: মাইনক্রাফ্ট অপশন
   name: গ্লোবাল সেটিং | গ্লোবাল সেটিংস
-  network: নেটওয়ার্ক সেটিংস
+  network: "নেটওয়ার্ক"
+  networkHint: "ডাউনলোড মিরর, প্রক্সি সেটিংস এবং সমকালীন কাজের সীমা।"
   newsPosition: খবর বিভাগ স্থানান্তর করুন
   officialWebsite: অফিসিয়াল ওয়েবসাইট
   particleMode:
@@ -2304,6 +2309,8 @@ setting:
     remove: রিমুভ
     repulse: রিপালস
   particleModeDescription: পার্টিকেল ক্লিক আচরণ নির্বাচন করুন
+  privacyPresence: "গোপনীয়তা ও উপস্থিতি"
+  privacyPresenceDescription: "আপনার কম্পিউটার থেকে কী তথ্য বেরিয়ে যায় তা নিয়ন্ত্রণ করুন: টেলিমেট্রি, স্ট্রিমিং গোপনীয়তা, এবং Discord Rich Presence।"
   quickLaunchSettings: কুইক লঞ্চ
   replaceNative: নেটিভ লাইব্রেরি প্রতিস্থাপন করুন
   replaceNativeDescription: আপনার কম্পিউটারের আর্কিটেকচার অনুযায়ী নেটিভ লাইব্রেরি প্রতিস্থাপন করুন।
@@ -2374,6 +2381,8 @@ setting:
   sidebarDragNotchHint: স্বাধীনভাবে সরাতে টেনে আনুন অথবা ডক করতে প্রান্তের কাছে ছেড়ে দিন
   sidebarSectionTop: উপরের অংশ
   sidebarSectionBottom: নিচের অংশ
+  sidebarSectionEmpty: "এই বিভাগে কোনো আইটেম নেই।"
+  sidebarSectionEmptyTools: "কোনো অতিরিক্ত টুল এখনও সক্রিয় নয়। {tab} ট্যাবে সেগুলো চালু করুন।"
   sidebarMoveUp: উপরে সরান
   sidebarMoveDown: নিচে সরান
   sidebarSwapSection: অন্য অংশে সরান
@@ -2458,7 +2467,7 @@ setting:
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
   agentControl: এজেন্ট নিয়ন্ত্রণ
-  agentControlDescription: এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না। একটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে।
+  agentControlDescription: "এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না।\nএকটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে। এই কার্ডে অন্তর্ভুক্ত এজেন্টের জন্য AI প্রোভাইডার সেটিংস (API কী, মডেল, এন্ডপয়েন্ট, প্রোটোকল)ও রয়েছে।"
   agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
   agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
@@ -2865,10 +2874,13 @@ tutorial:
   settings:
     javaDescription: ডিফল্ট Java রানটাইম, পছন্দের Java ভেন্ডর, মেমরি বরাদ্দ এবং JVM লঞ্চ আর্গুমেন্ট সেট করুন। এখানে আপনি বিভিন্ন ভেন্ডর থেকে Java ইনস্টলও করতে পারেন।
     navDescription: সাধারণ, রূপরেখা, গ্লোবাল গেম সেটিংস এবং নেটওয়ার্কের মধ্যে স্যুইচ করুন।
-    generalDescription: লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, আপডেট চ্যানেল এবং স্টার্টআপ বিকল্প কনফিগার করুন।
+    generalDescription: "লঞ্চারের ভাষা, ডেটা ডিরেক্টরি, মুছে ফেলার আচরণ, প্রসেস স্যান্ডবক্স এবং ডেভেলপার বিকল্প কনফিগার করুন।"
+    agentControlDescription: "MCP সার্ভার সক্রিয় করুন, পোর্ট ও এন্ডপয়েন্ট সেট করুন, এবং AI প্রোভাইডার সংযোগ করুন।"
     appearanceDescription: থিম, পটভূমির ওয়ালপেপার, অ্যাকসেন্ট রঙ এবং ইন্টারফেস শৈলী কাস্টমাইজ করুন।
+    backupDescription: "আপনার সেটিংস ও ইনস্ট্যান্সের ব্যাকআপ তুলুন, অথবা ফাইল থেকে পুনরুদ্ধার করুন।"
     globalDescription: ডিফল্ট Java রানটাইম, মেমরি বরাদ্দ এবং JVM আর্গুমেন্ট সেট করুন।
     networkDescription: ডাউনলোড মিরর, প্রক্সি সেটিংস এবং একযোগে কাজের সীমা কনফিগার করুন।
+    privacyPresenceDescription: "এক জায়গায় টেলিমেট্রি, স্ট্রিমিং মোড এবং Discord Rich Presence পরিচালনা করুন।"
   shaderpack:
     searchTitle: শেডার প্যাক খুঁজুন
     searchDescription: Modrinth, CurseForge বা লোকাল ক্যাশ থেকে শেডার অনুসন্ধান করুন।

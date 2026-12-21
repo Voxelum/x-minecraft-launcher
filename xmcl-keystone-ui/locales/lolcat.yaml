@@ -73,7 +73,7 @@ bedrock:
   refresh: REFRESH
 backup:
   title: BACKUP & RESTOREZ
-  description: BACK UP AND RESTORE YOUR SETTINGS, COLLECTIONS, THEMES, AND GAME INSTANCES
+  description: BACK UP AND RESTORE YOUR SETTINGS, COLLECTIONS, THEMES, AND GAME INSTANCES.
   launcherData: LAUNCHER DATA
   includeSettingsTitle: LAUNCHER SETTINGS
   includeSettingsHint: GENERAL PREFERENCES, LANGUAGE, DEVELOPER MODE, AND APPEARANCE SETTINGS
@@ -486,6 +486,7 @@ gameType:
 help: HALP
 home: HOME
 import: IMPORT
+importServerModpack:
 importModpack:
   fromFileSubtitle: PICK A .zip OR .mrpack FILE
   fromUrl: FROM LINK / URL...
@@ -746,12 +747,10 @@ unauthenticatedWarning:
 launch:
   cancel: CANCEL
   createShortcut: MAKE SHORTCUT
-  kill: STAHP
-  killServer: KILL LOCALHOST SERVR
+  forceKill: KILLZ HARDIR
   launch: LAUNCH
   launchAnyway: LAUNCH ANYWAY
   launchAs: LAUNCH AZ
-  forceKill: KILLZ HARDIR
   launchTo: LAUNCH 2
 launchBlocked:
   launchBadVersion:
@@ -2031,6 +2030,7 @@ setting:
     loadConfirmMessage: LOADING SAVED TEEM WILL REPLACE CURRENT TEEM. BACKUP IF U NEED.
     loadTheme: LOAD TEEM
   about: ABOUT
+  aboutHint: "CHECK UPDTAZ, LICENSE INFOZ N CONTRIBUTORZ."
   aboutBmclDescription: BMCL API PROVIDEZ CONVENEENT DOWNLODZ FUR USRZ IN CHINEEZ MAINLUND
   aboutContributors: 🧑‍💻 CONTRUBUTORS 🧑‍💻
   aboutDenoDescription: XMCL LEVERAGEZ DENO DEPLOY'S HASSEL-FRU PLATFURM FUR SERVERLUS JAVASCRIPT APPLICASHUNZ
@@ -2044,7 +2044,7 @@ setting:
     auto: AUTO (DETERMINED BY NETWORK)
     official: OFFISHUL (MOJANG)
   appearance: APPEARANCE
-  appearanceDescription: CUSTOMIZE DA LAUNCHER APPEARANCE
+  appearanceDescription: CUSTOMIZE DA LAUNCHER APPEARANCE.
   appxUpdateHint: TEH LAWNCHER WILL DOWNLOD AN EXECUTE INSTALLR. IF POPUP INSTALLR FAILED, PLZ RUN IT MANUALLY.
   authenticationSettings: AUTHENTICASHUN
   backdropBlur: BACKDROP BLUR
@@ -2112,14 +2112,16 @@ setting:
   enableDiscordDescription: THIS WILL UPDAT DISCORD STATUS TO DA LAWNCHER
   enableSandbox: Enabl Process Sandboks
   enableSandboxDescription: Isolate Minecraft processez usin OS sandboxin (AppContainer / Seatbelt / Bubblewrap) 2 protecc secret filez.
+  moveToTrashDescription: Instanzes, sevz and other deletd filez get moved 2 system trah instead of gone 4evr, so u can get em back wen u need em.
   enterUrl: ENTER URL
   exportSettings: EXPORT SETTINGZ
   exportSettingsHint: SAVE UR CURREN SETTINGZ TO A FILE
   general: GENERAL
+  generalHint: "LANGUAJE, STORAGE SPOT, TRASH BEHAVIOR, SANDBOX N DEVZ OPTX."
   githubRelease: GITHUB RELEASE
   globalJava: FAVRIT JAVA
   globalJavaHint: IN AUTO MOAD DIS JAVA GETZ TRIDE FURST, AN ONLY FALLZ BAK TO AUTO-DETEKSHUN WHEN IT NO CAN PLAY NICE WIF TEH GAEM VERZHUN.
-  globalSetting: GLOBAL INSTANCE SETTINGZ
+  globalSetting: INSTANCE DEFAULTS
   globalSettingHint: INSTANCE WILL USE THESE SETTINGZ BY DEFAULT.
   importSettings: IMPORT SETTINGZ
   importSettingsHint: LOAD SETTINGZ FROM A PREVIOUSLY EXPORTED FILE
@@ -2128,7 +2130,8 @@ setting:
     activeDescription: THIS INSTANCE IS USING A CUSTOM THEEM. U CAN DELET IT TO USE DA GLOBAL THEEM.
     description: ENABL A CUSTOM THEEM FUR THIS INSTANCE. THIS WILL MAKE A COPY OF DA CURREN GLOBAL THEEM.
     name: INSTANCE THEEM
-  java: JAVA SETTINZ
+  java: "JAVA"
+  javaHint: "DEFAULT JAVA RUNTIME, MEM ZALLOC, N JVM ARGZ."
   javaInstaller:
     noCompatibleBuilds: CANT FIND ANY JAVA BUILDZ DAT FIT.
     retry: TRY AGAINZ
@@ -2183,7 +2186,8 @@ setting:
   migrateFromOther: IMPORT FROM OTHR LAUNCHER
   minecraftOptions: MINECWAFT OPSHUNS
   name: GLOBAL SETTING | GLOBAL SETTINGZ
-  network: NETWORK SETTINGZ
+  network: "NETWORK"
+  networkHint: "DOWNLOAD MIRRORS, PROXY SETTINZ, N TASK LIMITZ."
   newsPosition: NEWS POSISHUN
   officialWebsite: OFFISHUL WEBSITE
   particleMode:
@@ -2193,6 +2197,8 @@ setting:
     remove: REMOVE
     repulse: REPULSE
   particleModeDescription: PICK DA PARTICLE CLICK BEHAVIOR
+  privacyPresence: "PRIVATAY N PRESENCE"
+  privacyPresenceDescription: "KTRL QUELLE INFOZ SORTINT DE VOTRE MACHINEZ: TELEMETRY, STREAM PRIVACY, N DISCORD RICH PRESENCE."
   quickLaunchSettings: QUICK LAUNCH
   replaceNative: REPLACE NATIVE LIBRAWRIES
   replaceNativeDescription: REPLACE NATIVE LIBRAWRIES ACCORDING TO UR COMPUTER'S ARCH.
@@ -2255,6 +2261,8 @@ setting:
   sidebarDragNotchHint: DRAG 2 MOOV FREELY OR DROP NEAR AN EDGE 2 DOCK
   sidebarSectionTop: TOP SECSHUN
   sidebarSectionBottom: BOTTOM SECSHUN
+  sidebarSectionEmpty: "no items in dis section."
+  sidebarSectionEmptyTools: "no extra tools enabled yet. turn dem on in da {tab} tab."
   sidebarMoveUp: MOOV UP
   sidebarMoveDown: MOOV DOWN
   sidebarSwapSection: MOOV 2 OTHER SECSHUN
@@ -2329,7 +2337,7 @@ setting:
   aiAgentApiKeyNotNeededHint: NO API KEY NEEDED 4 DIS MODEL OR ENDPOINT.
   aiAgentCustom: CUSTOM PROVIDER
   agentControl: AGENT CONTROL
-  agentControlDescription: LOOPBAK MCP SERVUR ON DIS COMPUTER. IT NO LOGIN AN NO REED ACCOUNT TOKENZ. A LOKAL CLIENT CAN USE TEH LAUNCHER INSTANCEZ AN EDIT FILEZ INSIDE DEM.
+  agentControlDescription: "LOOPBAK MCP SERVUR ON DIS COMPUTER. IT NO LOGIN AN NO REED ACCOUNT TOKENZ.\nA LOKAL CLIENT CAN USE TEH LAUNCHER INSTANCEZ AN EDIT FILEZ INSIDE DEM. DIS KARD HAZ ALSO TEH AI PROVIDUR SETINGS (API KEY, MODEL, ENDPOINT, PROTOCOL) 4 TEH BUILTIN AGENT."
   agentControlEnabled: TURN ON AGENT CONTROL
   agentControlEnabledDescription: LISTEN ON 127.0.0.1 WHILE TEH LAUNCHER IZ RUNNIN. TURNIN DIS OFF STOPZ TEH SERVUR.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED OVERRIDES DIS SWITCH.
@@ -2358,6 +2366,7 @@ setting:
   aiAgentApiKeyStored: KEY SAVED — TYPE 2 REPLACE
   aiAgentBuiltin: BUILT-IN
   aiAgentEndpointDescription: CHAT COMPLETIONS ENDPOINT URL.
+  aiAgentApiProtocolDescription: TEH REQ FORMAT DAT TEH LAUNCHER USEZ 2 KOL YER ENDPOINT (OPENAI, ANTHROPIC OR GOOGLE STYLE).
   aiAgentModelDescription: MODEL NAEM 2 SEND IN CHAT COMPLETION REQUESTS.
   useDesktopBackground: USE CURRENT DESKTOP WALLPAPER
   devModeLabel: DEV
@@ -2756,10 +2765,13 @@ tutorial:
   settings:
     javaDescription: SET DEFAULT JAVA RUNTIMEZ, PREFERRED JAVA VENDOR, MEMORYZ AN JVM LAUNCH ARGZ. HERE U CAN ALSO INSTALL JAVA FRUM DIFFRENT VENDORZ.
     navDescription: SWITCH GENRAL, LOOKS, GAME OPTS N NETWERK.
-    generalDescription: LANGUAGE, DATA FOLDER, UPDATEZ N STARTUP.
+    generalDescription: "SETZ LANGUAJE, DATA FOLDER, TRASH BEHAVIOR, SANDBOX N DEVZ OPTX."
+    agentControlDescription: "ENABLE DA MCP SERVERZ, SETZ PORT N ENDPOINT, CONNECT AI PROVIDER."
     appearanceDescription: THEMES, PURR-TY WALLPAPERS N COLORS.
+    backupDescription: "MAKE A BACKUPZ OF YOR SETTINZ N INSTANCES, OR RESTOR FROM A FILE."
     globalDescription: JAVA VERSION, RAM ALLOCASHUN N JVM ARGS.
     networkDescription: DOWNLOAD MIRRORS, PROXIES N LIMITS.
+    privacyPresenceDescription: "GESTIONNEZ TELEMETRY, STREAM MOD N DISCORD RICH PRESENCE ICI."
   shaderpack:
     searchTitle: FIND SHINIES (SHADERS)
     searchDescription: SEARCH SHADERS ON MODRINTH, CURSEFORGE OR CACHE.

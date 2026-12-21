@@ -73,7 +73,7 @@ bedrock:
   refresh: Жаңарту
 backup:
   title: Сақтық көшірме және қалпына келтіру
-  description: Баптауларды, жинақтарды, тақырыптарды және ойын нұсқаларын сақтық көшіріңіз және қалпына келтіріңіз
+  description: Баптауларды, жинақтарды, тақырыптарды және ойын нұсқаларын сақтық көшіріңіз және қалпына келтіріңіз.
   launcherData: Лаунчер деректері
   includeSettingsTitle: Лаунчер баптаулары
   includeSettingsHint: Жалпы параметрлер, тіл, әзірлеуші режимі және сыртқы көрініс
@@ -486,6 +486,7 @@ gameType:
 help: Көмек
 home: Басты бет
 import: Импорттау
+importServerModpack:
 importModpack:
   fromFileSubtitle: .zip немесе .mrpack файлын таңдаңыз
   fromUrl: Сілтеме / URL арқылы...
@@ -746,12 +747,10 @@ unauthenticatedWarning:
 launch:
   cancel: Болдырмау
   createShortcut: Тікенше жасау
-  kill: Тоқтату
-  killServer: Жергілікті серверді өшіру
+  forceKill: Мәжбүрлеп жабу
   launch: Іске қосу
   launchAnyway: Сонда да іске қосу
   launchAs: Басқа аккаунтпен іске қосу
-  forceKill: Мәжбүрлеп жабу
   launchTo: 'Іске қосу орны:'
 launchBlocked:
   launchBadVersion:
@@ -2029,6 +2028,7 @@ setting:
     loadConfirmMessage: Сақталған тақырыпты жүктеу ағымдағы тақырыпты алмастырады. Қажет болса, сақтық көшірме жасаңыз.
     loadTheme: Тақырыпты жүктеу
   about: Туралы
+  aboutHint: "Жаңартуларды тексеру, лицензия ақпараты және үлес қосушылар."
   aboutBmclDescription: BMCL API қытай материктік пайдаланушылар үшін ыңғайлы жүктемелерді ұсынады
   aboutContributors: 🧑‍💻 Ымдастырушылар 🧑‍💻
   aboutDenoDescription: XMCL серверсіз JavaScript қосымшалары үшін Deno Deploy-ның қиындықсыз платформасын пайдаланады
@@ -2042,7 +2042,7 @@ setting:
     auto: Авто (Желі бойынша анықтау)
     official: Ресми (Mojang)
   appearance: Сыртқы түрі
-  appearanceDescription: Іске қосқыштың сыртқы көрінісін реттеу
+  appearanceDescription: Іске қосқыштың сыртқы көрінісін реттеу.
   appxUpdateHint: Launcher орнатушыны жүктеп, орындайды. Егер пайда болған орнатушы сәтсіз болса, оны қолмен орындаңыз.
   authenticationSettings: Аутентификация
   backdropBlur: Фонды бұлдырлау
@@ -2110,14 +2110,16 @@ setting:
   enableDiscordDescription: Бұл launcher күйін Discord-та жаңартады
   enableSandbox: Процесс құмсалғышын қосу
   enableSandboxDescription: Құпия файлдарды қорғау үшін ОЖ құмсалғышын (AppContainer / Seatbelt / Bubblewrap) пайдаланып Minecraft процестерін оқшаулау.
+  moveToTrashDescription: Жоқталған инстанстар, сақтаулар және басқа файлдар түпкілікті жойлмай, жүйе себетіне ауыстырылады — қажет болса қалпына келтіруге болады.
   enterUrl: URL-ді енгізу
   exportSettings: Баптауларды экспорттау
   exportSettingsHint: Ағымдағы баптауларыңызды файлға сақтаңыз
   general: Жалпы
+  generalHint: "Лаунчер тілі, сақтау орны, жою мінез-құлқы, sandbox және әзірлеуші параметрлері."
   githubRelease: Github шығарылымы
   globalJava: Таңдаулы Java
   globalJavaHint: Автоматты режимде алдымен осы Java қолданылады, ол ойын нұсқасымен үйлеспеген жағдайда ғана автоанықтауға оралады.
-  globalSetting: Глобалды жеке жағдай баптаулары
+  globalSetting: Инстанс әдепкі мәндері
   globalSettingHint: Жеке жағдайлар әдепкі бұл баптауларды қолданады.
   importSettings: Баптауларды импорттау
   importSettingsHint: Алдын-ағым экспортталған файлдан баптауларды жүктеңіз
@@ -2126,7 +2128,8 @@ setting:
     activeDescription: Бұл жеке жағдай арнайы тақырыпты қолдануда. Сіз оны жойып, глобалды тақырыпты қолдана аласыз.
     description: Бұл жеке жағдай үшін арнайы тақырыпты қосыңыз. Бұл ағымдағы глобалды тақырыптың көшірмесін жасайды.
     name: Жеке жағдай тақырыбы
-  java: Java баптаулары
+  java: "Java"
+  javaHint: "Әдепкі Java орындалу уақыты, жады бөлу және JVM аргументтері."
   javaInstaller:
     noCompatibleBuilds: Үйлесімді Java жинақтары табылмады.
     retry: Қайталап көру
@@ -2181,7 +2184,8 @@ setting:
   migrateFromOther: Басқа іске қосқыштан импорттау
   minecraftOptions: Minecraft опциялары
   name: Глобалды баптау | Глобалды баптаулар
-  network: Желі баптаулары
+  network: "Желі"
+  networkHint: "Жүктеу айналары, proxy баптаулары және қатарлы тапсырмалар шегі."
   newsPosition: Жаңалықтар бөлімін жылжыту
   officialWebsite: Ресми веб-сайт
   particleMode:
@@ -2191,6 +2195,8 @@ setting:
     remove: Жою
     repulse: Тебу
   particleModeDescription: Бөлшекті басу мінез-құлқын таңдаңыз
+  privacyPresence: "Құпиялық және қатысу"
+  privacyPresenceDescription: "Компьютеріңізден қандай ақпарат кететінін бақылаңыз: телеметрия, стриминг құпиялылығы және Discord Rich Presence."
   quickLaunchSettings: Жылдам іске қосу
   replaceNative: Түпнұсқалы кітапханаларды алмастыру
   replaceNativeDescription: Компьютеріңіздің архитектурасына сәйкес түпнұсқалы кітапханаларды алмастырыңыз.
@@ -2253,6 +2259,8 @@ setting:
   sidebarDragNotchHint: Еркін жылжыту үшін сүйреңіз немесе бекіту үшін жиекке жақын тастаңыз
   sidebarSectionTop: Жоғарғы бөлім
   sidebarSectionBottom: Төменгі бөлім
+  sidebarSectionEmpty: "Бұл бөлімде элементтер жоқ."
+  sidebarSectionEmptyTools: "Қосымша құралдар әлі қосылмаған. Оларды {tab} қойындысында қосыңыз."
   sidebarMoveUp: Жоғары жылжыту
   sidebarMoveDown: Төмен жылжыту
   sidebarSwapSection: Басқа бөлімге ауыстыру
@@ -2327,6 +2335,7 @@ setting:
   aiAgentApiKey: AI Агентінің API кілті
   aiAgentEndpoint: AI Агентінің Endpoint мекенжайы
   aiAgentEndpointDescription: Chat completions endpoint URL мекенжайы.
+  aiAgentApiProtocolDescription: Лончер сіздің endpoint-іңізді шақыру үшін қолданатын сұраныс пішімі (OpenAI, Anthropic немесе Google стилі).
   aiAgentModel: AI Агентінің моделі
   aiAgentModelDescription: Сұрауда жіберілетін модель атауы.
   useDesktopBackground: Ағымдағы жұмыс үстелі тұсқағазын пайдалану
@@ -2353,7 +2362,7 @@ setting:
   aiAgentBuiltin: Кірістірілген
   aiAgentCustom: Жеке
   agentControl: Агентті басқару
-  agentControlDescription: Осы компьютердегі жергілікті MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды. Жергілікті клиент лаунчер инстанстарын пайдаланып, ішіндегі файлдарды өңдей алады.
+  agentControlDescription: "Осы компьютердегі жергілікті (loopback) MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды.\nЖергілікті клиент лаунчер инстанстарын пайдаланып, ішіндегі файлдарды өңдей алады. Бұл карточкада сонымен бірге кірістірілген агенттің AI қамтамасыз етуші баптаулары (API кілті, модель, endpoint, протокол) бар."
   agentControlEnabled: Агентті басқаруды қосу
   agentControlEnabledDescription: Лаунчер жұмыс істеп тұрғанда 127.0.0.1 мекенжайын тыңдайды. Өшіру серверді тоқтатады.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED осы ауыстырғышты алмастырады.
@@ -2759,10 +2768,13 @@ tutorial:
   settings:
     javaDescription: Әдепкі Java ортасын, таңдаулы Java жеткізушісін, жад бөлуді және JVM іске қосу аргументтерін баптаңыз. Мұнда әртүрлі жеткізушілерден Java орнатуға да болады.
     navDescription: Жалпы, Сыртқы көрініс, Ойын параметрлері және Желі арасында ауысыңыз.
-    generalDescription: Лаунчер тілін, деректер каталогын, жаңарту арналарын және қосу параметрлерін реттеңіз.
+    generalDescription: "Лаунчер тілін, деректер каталогын, жою мінез-құлқын, процесс sandbox-ын және әзірлеуші параметрлерін реттеңіз."
+    agentControlDescription: "MCP серверін қосып, порт пен endpoint'ті баптап, AI қамтамасыз етушісін қосыңыз."
     appearanceDescription: Тақырыпты, тұсқағаздарды, түстерді және интерфейс стилін баптаңыз.
+    backupDescription: "Баптаулар мен жеке жағдайлардың резервтік көшірмесін жасаңыз немесе файлдан қалпына келтіріңіз."
     globalDescription: Әдепкі Java нұсқасын, жад көлемін және JVM параметрлерін көрсетіңіз.
     networkDescription: Жүктеу айналарын, прокси параметрлерін және бір мезгілдегі тапсырмалар шегін баптаңыз.
+    privacyPresenceDescription: "Телеметрияны, стриминг режимін және Discord Rich Presence-ті бір жерде басқарыңыз."
   shaderpack:
     searchTitle: Шейдерпактарды іздеу
     searchDescription: Modrinth, CurseForge немесе жергілікті кэштен шейдерлерді іздеңіз.

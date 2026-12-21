@@ -171,7 +171,7 @@ bedrock:
   removeFailed: बेडरॉक् {version} निष्कासयितुं न शक्तम्
 backup:
   title: रक्षितानुकृतिः पुनस्स्थापनं च
-  description: Back up and restore your settings, collections, themes, and game instances
+  description: Back up and restore your settings, collections, themes, and game instances.
   launcherData: Launcher Data
   includeSettingsTitle: Launcher Settings
   includeSettingsHint: General preferences, language, developer mode, and appearance settings
@@ -590,6 +590,7 @@ gameType:
 help: सहायता
 home: मुख्यम्
 import: आयात
+importServerModpack:
 importModpack:
   fromFileSubtitle: .zip अथवा .mrpack सञ्चिकां चिनोतु
   fromUrl: सङ्केतात् / URL तः...
@@ -849,8 +850,6 @@ launch:
   cancel: निरस्यतु
   createShortcut: लघुमार्गं सृजतु
   forceKill: बलेन मारयतु
-  kill: विरामयतु
-  killServer: स्थानिकसेवाप्रदातां विरामयतु
   launch: प्रवर्तयतु
   launchAnyway: कथमपि प्रवर्तयतु
   launchAs: इति रूपेण प्रवर्तयतु
@@ -2116,6 +2115,7 @@ serverStatus:
 setting:
   aboutLauncherNotice: इदम् आधिकारिकं MINECRAFT उत्पादं नास्ति। MOJANG अथवा MICROSOFT द्वारा अनुमोदितं सम्बद्धं वा नास्ति।
   about: विषये
+  aboutHint: "नवीकरणपरीक्षा, अनुज्ञासूचना, योगदानकर्तॄश्च।"
   aboutBmclDescription: BMCL API प्रदान करोति अवतरणानि चीनदेशे।
   aboutContributors: 🧑‍💻 योगदानकर्तारः 🧑‍💻
   aboutDenoDescription: XMCL Deno Deploy इत्यस्य उपयोगं करोति।
@@ -2130,6 +2130,7 @@ setting:
   aiAgentApiKeyPlaceholder: OpenAI अथवा Claude प्रदातुः API कुञ्जी
   aiAgentEndpoint: एआय (AI) प्रतिनिधि-अन्त्यबिन्दुः
   aiAgentEndpointDescription: वार्तालापपूर्णतायाः अन्त्यबिन्दुः सङ्केतः।
+  aiAgentApiProtocolDescription: यन्त्रस्य तव अन्तिम-बिन्दुं आह्वानार्थं उपयुज्यमानम् अनुरोध-रूपम् (OpenAI, Anthropic, Google शैली)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 अथवा claude-sonnet-4-5
   aiAgentModel: एआय (AI) प्रतिनिधिप्रारूपम्
@@ -2138,7 +2139,7 @@ setting:
     auto: स्वयम् (जालेनाधृतम्)
     official: आधिकारिकम् (Mojang)
   appearance: स्वरूपम्
-  appearanceDescription: प्रवर्तकस्वरूपं संस्कुरुत
+  appearanceDescription: प्रवर्तकस्वरूपं संस्कुरुत.
   appxUpdateHint: प्रवर्तकः संस्थापकम् अवतारेष्यति निष्पादयेच्च।
   authenticationSettings: प्रमाणीकरणम्
   backdropBlur: पृष्ठभूमि-अस्पष्टता
@@ -2220,14 +2221,16 @@ setting:
   enableDiscordDescription: एतेन Discord स्थितिः प्रवर्तके नवीक्रियते
   enableSandbox: प्रक्रिया-सिकताकोष्ठं सक्रियं कुरु
   enableSandboxDescription: संवेदनशीलसञ्चिकानां रक्षणाय प्रचालनतन्त्रस्य सिकताकोष्ठेन (AppContainer / Seatbelt / Bubblewrap) Minecraft प्रक्रियाः पृथक् कुरु।
+  moveToTrashDescription: निर्गतानि उदाहरणानि, समाहितानि च अन्यानि च सञ्चिकाः सदा त्यक्तुं न त्यक्तव्याः, सञ्चालकस्य कचनपात्रं नयन्ताम्, यानि पुनः प्राप्यन्ते।
   enterUrl: URL लिखतु
   exportSettings: विकल्पान् निर्यातयतु
   exportSettingsHint: वर्तमानविकल्पान् सञ्चिकायां रक्षतु
   general: सामान्यम्
+  generalHint: "भाषा, भण्डारणस्थानं, विलोपनव्यवहारः, सैंडबॉक्सं विकासकविकल्पान् च।"
   githubRelease: Github विमोचनम्
   globalJava: अभिमतं Java
   globalJavaHint: स्वचालितविधौ प्रथमम् एतत् Java प्रयुज्यते, क्रीडासंस्करणेन असङ्गतत्वे एव स्वचालितसंज्ञानं प्रति प्रत्यागच्छति।
-  globalSetting: वैश्विकक्षणविकल्पाः
+  globalSetting: प्रतिरूप-पूर्वनियतिः
   globalSettingHint: क्षणाः पूर्वनिर्धारितरूपेण एतान् विकल्पान् प्रयुञ्जते।
   importSettings: विकल्पान् आयातयतु
   importSettingsHint: पूर्वरक्षितसञ्चिकातः विकल्पान् आयातयतु
@@ -2236,7 +2239,8 @@ setting:
     activeDescription: एषः क्षणः प्रथाप्रसङ्गं प्रयुङ्क्ते। वैश्विकप्रसङ्गप्रयोगाय भवान् एतत् लोपयितुं शक्नोति।
     description: क्षणाय विशिष्टं प्रसङ्गं सक्रियं करोतु।
     name: क्षणप्रसङ्गः
-  java: जावायाः विन्यासाः
+  java: "जावा"
+  javaHint: "पूर्वनियतजावाचालनकालः, स्मृतिविनियोजनं JVMतर्काश्च।"
   javaInstaller:
     noCompatibleBuilds: जावायाः सङ्गतं संस्करणं न प्राप्तम्।
     retry: पुनः प्रयतताम्
@@ -2292,7 +2296,8 @@ setting:
   migrateFromOther: अन्यप्रवर्तकात् आयातयतु
   minecraftOptions: माइनक्राफ्ट् विकल्पाः
   name: वैश्विकविकल्पः | वैश्विकविकल्पाः
-  network: जालविकल्पाः
+  network: "जालम्"
+  networkHint: "अवतारणदर्पाणः, प्रॉक्सीविन्यासाः, समकालीनकार्यसीमाश्च।"
   newsPosition: वृत्तान्तभागं स्थानान्तरयतु
   officialWebsite: आधिकारिकं जालस्थानम्
   particleMode:
@@ -2302,6 +2307,8 @@ setting:
     remove: निष्कासयतु
     repulse: प्रतिकर्षतु (Repulse)
   particleModeDescription: कण-नुदन-व्यवहारं चिनोतु
+  privacyPresence: "गोपनीयता उपस्थितिश्च"
+  privacyPresenceDescription: "यत् सूचनां भवतः कण्णिन्याः निर्गच्छति तत्नियन्तु — टेलीमेट्री, प्रवाहगोपनीयता, Discord Rich Presence च।"
   quickLaunchSettings: त्वरितप्रवर्तनम्
   replaceNative: स्थानिकग्रन्थालयान् प्रतिस्थापयतु
   replaceNativeDescription: सङ्गणकस्य वास्तुकला आधारेण स्थानिकग्रन्थालयान् प्रतिस्थापयतु।
@@ -2372,6 +2379,8 @@ setting:
   sidebarDragNotchHint: स्वतन्त्रतया चालयितुं कर्षतु अथवा संयोजनाय प्रान्तस्य समीपे मुञ्चतु
   sidebarSectionTop: उपरिविभागः
   sidebarSectionBottom: अधोविभागः
+  sidebarSectionEmpty: "अस्मिन् खण्डे न कोऽपि वस्तुः अस्ति।"
+  sidebarSectionEmptyTools: "नैव अतिरिक्तानि साधनानि सक्रियतानि। तानि {tab} पटे सक्रियतुम् आरभताम्।"
   sidebarMoveUp: उपरि नयतु
   sidebarMoveDown: अधः नयतु
   sidebarSwapSection: अन्यविभागं प्रति नयतु
@@ -2456,7 +2465,7 @@ setting:
   aiAgentBuiltin: अन्तर्निर्मितम् (Built-in)
   aiAgentCustom: इष्टम्
   agentControl: प्रतिनिधि-नियन्त्रणम्
-  agentControlDescription: अस्मिन् सङ्गणके लूपबैक-MCP-सेवकः। अयं न प्रविशति, खाता-टोकनानि न पठति च। स्थानीयः क्लायन्टः प्रारम्भकस्य उदाहरणानि उपयुज्य तेषु सञ्चिकाः सम्पादयितुं शक्नोति।
+  agentControlDescription: "अस्मिन् कम्प्युटरे लूपबैक MCP सर्वर अस्ति। न इयं प्रवेशं करोति न च खाता-टोकनं पठति।\nस्थानीयः ग्राहकः लञ्चर-अनुबन्धान् उपयुङ्क्तुं अन्तः सञ्चिकाः सम्पादितुं च शक्नोति। अयि पत्रे अन्तर्निहित-एजन्ट-कृते AI-प्रदाता-व्यवस्थाः (API-कुञ्जी, मालिका, अन्तिम-बिन्दुः, प्रोटोकॉलः) च अस्ति।"
   agentControlEnabled: प्रतिनिधि-नियन्त्रणं सक्षमं कुरु
   agentControlEnabledDescription: प्रारम्भकस्य चलनकाले 127.0.0.1 इत्यत्र शृणोति। निष्क्रियीकरणेन सेवकः रुद्ध्यते।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED एतत् स्विचम् अतिक्रामति।
@@ -2863,10 +2872,13 @@ tutorial:
   settings:
     javaDescription: पूर्वनिर्धारितं Java संचालनं, अभिमतं Java प्रदातारं, स्मृति-आवंटनं तथा JVM आरम्भतर्कान् च नियोजयतु। अत्र विभिन्नप्रदातृभ्यः Java संस्थापयितुमपि शक्यते।
     navDescription: सामान्येषु, रूपे, क्रीडाविन्यासे जाले च परिवर्तयन्तु।
-    generalDescription: भाषां, दत्तांशनिर्देशिकां, नवीकरणमार्गान् प्रारम्भविकल्पान् च विन्यस्यन्तु।
+    generalDescription: "भाषां, दत्तांशनिर्देशिकां, विलोपनव्यवहारं, प्रक्रिया-सैंडबॉक्सं विकासकविकल्पान् च विन्यस्यन्तु।"
+    agentControlDescription: "MCP-सर्वरं सक्रियं कुरुत, तस्य पट्टं अन्तिमबिन्दुं च निर्धारयत, AI-प्रदातां संयोजयत च।"
     appearanceDescription: विषयवस्तु, भित्तिचित्राणि, वर्णाः विन्यासशैलीं चानुकूलयन्तु।
+    backupDescription: "स्वविन्यासनिर्देशिकानां प्रतिरूपं रचयत, अथवा सञ्चिकायाः पुनस्थापयत।"
     globalDescription: मूलभूत-Java, स्मृतिविनियोगं JVM तर्कांश्च निर्धारयन्तु।
     networkDescription: अवरोहणप्रतिबिम्बानि, प्रोक्सी समकालिककार्यसीमाः च विन्यस्यन्तु।
+    privacyPresenceDescription: "एक एव स्थाने टेलीमेट्रीं, प्रवाहविधानं Discord Rich Presence च पालयत।"
   shaderpack:
     searchTitle: छायापुटाः अन्विष्यन्ताम्
     searchDescription: Modrinth, CurseForge स्थानात् छायापुटाः अन्विष्यन्ताम्।

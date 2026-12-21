@@ -150,7 +150,7 @@ ago:
 authProfileAddedNotification: Perfil de Autenticación {name} Añadido
 backup:
   title: Copia de seguridad y restauración
-  description: Haz copias de seguridad y restaura tus ajustes, colecciones, temas e instancias
+  description: Haz copias de seguridad y restaura tus ajustes, colecciones, temas e instancias.
   launcherData: Datos del lanzador
   includeSettingsTitle: Ajustes del lanzador
   includeSettingsHint: Preferencias generales, idioma, modo desarrollador y apariencia
@@ -596,6 +596,7 @@ gameType:
 help: Ayuda
 home: Inicio
 import: Importar
+importServerModpack:
 importModpack:
   fromFileSubtitle: Elige un archivo .zip o .mrpack
   fromUrl: Desde un enlace / URL...
@@ -867,13 +868,11 @@ labyMod:
 launch:
   cancel: Cancelar
   createShortcut: Crear atajo
-  kill: Detener
-  killServer: Matar el servidor localhost
+  forceKill: Forzar cierre
   launch: Lanzar
   launchAnyway: Lanzar de todos modos
   launchAs: Lanzar como
   launchTo: Lanzar a
-  forceKill: Forzar cierre
 launchBlocked:
   launchBadVersion:
     description: El archivo de la versión {version} está dañado o falta. Tal vez necesite reinstalar esta versión.
@@ -2076,6 +2075,7 @@ setting:
     loadConfirmMessage: Cargar un tema guardado reemplazará el tema actual. Haz una copia si es necesario.
     loadTheme: Cargar tema
   about: Acerca de
+  aboutHint: "Buscar actualizaciones, información de licencia y contribuidores."
   aboutBmclDescription: BMCL API proporciona descargas convenientes para usuarios en China continental
   aboutContributors: 🧑‍💻 Contribuyentes 🧑‍💻
   aboutDenoDescription: XMCL aprovecha la plataforma sin complicaciones de Deno Deploy para aplicaciones JavaScript sin servidor
@@ -2090,6 +2090,7 @@ setting:
   aiAgentApiKeyPlaceholder: Clave API del proveedor de OpenAI o Claude
   aiAgentEndpoint: Endpoint del Agente IA
   aiAgentEndpointDescription: URL del endpoint de chat completions.
+  aiAgentApiProtocolDescription: El formato de las solicitudes que el lanzador usa para llamar a tu endpoint (estilo OpenAI, Anthropic o Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 o claude-sonnet-4-5
   aiAgentModel: Modelo del Agente IA
@@ -2098,7 +2099,7 @@ setting:
     auto: Automático (Determinado por la red)
     official: Oficial (Mojang)
   appearance: Apariencia
-  appearanceDescription: Personalizar la apariencia del lanzador
+  appearanceDescription: Personalizar la apariencia del lanzador.
   appxUpdateHint: El lanzador descargará y ejecutará el instalador. Si la ventana emergente del instalador falla, ejecútala manualmente.
   authenticationSettings: Autenticación
   backdropBlur: Flojo de telón de fondo
@@ -2179,14 +2180,16 @@ setting:
   enableDiscordDescription: Esto mantendrá actualizado tu estado de lanzador en Discord
   enableSandbox: Activar sandbox de procesos
   enableSandboxDescription: Aísla los procesos de Minecraft mediante el sandbox del sistema operativo (AppContainer / Seatbelt / Bubblewrap) para proteger los archivos confidenciales.
+  moveToTrashDescription: Las instancias, partidas guardadas y otros archivos eliminados se mueven a la papelera del sistema para poder recuperarlos, en lugar de eliminarse permanentemente.
   enterUrl: Ingrese la URL
   exportSettings: Exportar configuración
   exportSettingsHint: Guardar la configuración actual en un archivo
   general: General
+  generalHint: "Idioma, ubicación de almacenamiento, comportamiento de borrado, sandbox y opciones de desarrollador."
   githubRelease: Lanzamiento en GitHub
   globalJava: Java preferido
   globalJavaHint: En modo automático se prueba primero este Java y solo se recurre a la detección automática cuando no es compatible con la versión del juego.
-  globalSetting: Configuración Global de la Instancia
+  globalSetting: Valores predeterminados de la instancia
   globalSettingHint: La instancia utilizará estos ajustes por defecto.
   importSettings: Importar configuración
   importSettingsHint: Cargar configuración desde un archivo exportado anteriormente
@@ -2199,7 +2202,8 @@ setting:
       Habilite un tema personalizado para esta instancia.
       Esto creará una copia del tema global actual.
     name: Tema de instancia
-  java: Ajustes de Java
+  java: "Java"
+  javaHint: "Runtime de Java predeterminado, asignación de memoria y argumentos de JVM."
   javaInstaller:
     noCompatibleBuilds: No se han encontrado compilaciones compatibles de Java.
     retry: Reintentar
@@ -2257,7 +2261,8 @@ setting:
   migrateFromOther: Importar desde otro lanzador
   minecraftOptions: Opciones de Minecraft
   name: Configuración Global | Configuraciones Globales
-  network: Configuración de la red
+  network: "Red"
+  networkHint: "Servidores de descarga, configuración de proxy y límite de tareas simultáneas."
   newsPosition: Mover sección de noticias
   officialWebsite: Sitio Web Oficial
   particleMode:
@@ -2267,6 +2272,8 @@ setting:
     remove: Eliminar
     repulse: Repulsar
   particleModeDescription: Selecciona el comportamiento al hacer clic en las partículas
+  privacyPresence: "Privacidad y presencia"
+  privacyPresenceDescription: "Controla qué información sale de tu equipo: telemetría, privacidad en directos y Discord Rich Presence."
   quickLaunchSettings: Inicio rápido
   replaceNative: Reemplazar bibliotecas nativas
   replaceNativeDescription: Reemplace las bibliotecas nativas según el arco de su computadora.
@@ -2331,6 +2338,8 @@ setting:
   sidebarDragNotchHint: Arrastra para mover libremente o suelta cerca de un borde para acoplar
   sidebarSectionTop: Sección superior
   sidebarSectionBottom: Sección inferior
+  sidebarSectionEmpty: "No hay elementos en esta sección."
+  sidebarSectionEmptyTools: "Aún no hay herramientas extra activadas. Actívalas en la pestaña {tab}."
   sidebarMoveUp: Subir
   sidebarMoveDown: Bajar
   sidebarSwapSection: Mover a la otra sección
@@ -2409,7 +2418,7 @@ setting:
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
   agentControl: Control del agente
-  agentControlDescription: Servidor MCP de loopback en este equipo. No inicia sesión ni lee tokens de cuenta. Un cliente local puede usar las instancias del lanzador y editar archivos dentro de ellas.
+  agentControlDescription: "Servidor MCP de loopback en este equipo. No inicia sesión ni lee tokens de cuenta.\nUn cliente local puede usar las instancias del lanzador y editar archivos dentro de ellas. Esta tarjeta también contiene los ajustes del proveedor de IA (clave API, modelo, endpoint, protocolo) para el agente integrado."
   agentControlEnabled: Activar el control del agente
   agentControlEnabledDescription: Escucha en 127.0.0.1 mientras el lanzador está en ejecución. Desactivarlo detiene el servidor.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED anula este interruptor.
@@ -2826,10 +2835,13 @@ tutorial:
   settings:
     javaDescription: Configura el entorno de ejecución Java predeterminado, el proveedor de Java preferido, la asignación de memoria y los argumentos de inicio de la JVM. Aquí también puedes instalar Java de diferentes proveedores.
     navDescription: Alterna entre General, Apariencia, Ajustes globales del juego y Red.
-    generalDescription: Configura el idioma del lanzador, carpeta de datos, canales de actualización y arranque.
+    generalDescription: "Configura el idioma, el directorio de datos, el comportamiento de borrado, el sandbox de procesos y las opciones de desarrollador."
+    agentControlDescription: "Activa el servidor MCP, configura su puerto y punto de acceso, y conecta un proveedor de IA."
     appearanceDescription: Personaliza el tema, fondos de pantalla, colores de acento y estilo de interfaz.
+    backupDescription: "Crea una copia de seguridad de tu configuración e instancias, o restaura una desde un archivo."
     globalDescription: Establece la versión de Java por defecto, memoria asignada y argumentos JVM.
     networkDescription: Configura servidores réplica de descarga, proxies y límites de tareas simultáneas.
+    privacyPresenceDescription: "Gestiona la telemetría, el modo streaming y Discord Rich Presence en un solo lugar."
   shaderpack:
     searchTitle: Buscar paquetes de shaders
     searchDescription: Busca shaders en Modrinth, CurseForge o en la caché local.

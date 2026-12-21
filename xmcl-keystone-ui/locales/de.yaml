@@ -83,7 +83,7 @@ bedrock:
   refresh: Aktualisieren
 backup:
   title: Sicherung & Wiederherstellung
-  description: Sichere und stelle Einstellungen, Sammlungen, Designs und Spielinstanzen wieder her
+  description: Sichere und stelle Einstellungen, Sammlungen, Designs und Spielinstanzen wieder her.
   launcherData: Launcher-Daten
   includeSettingsTitle: Launcher-Einstellungen
   includeSettingsHint: Allgemeine Einstellungen, Sprache, Entwicklermodus und Darstellung
@@ -500,6 +500,7 @@ gameType:
 help: Referenz.
 home: Startseite
 import: Importieren
+importServerModpack:
 importModpack:
   fromFileSubtitle: Datei im Format .zip oder .mrpack auswählen
   fromUrl: Über Link / URL...
@@ -777,12 +778,10 @@ unauthenticatedWarning:
 launch:
   cancel: Ablehnen
   createShortcut: Verknüpfung erstellen
-  kill: Stopp
-  killServer: Töte den Localhost-Server
+  forceKill: Beenden erzwingen
   launch: Los geht's
   launchAnyway: Trotzdem starten
   launchAs: Starten als
-  forceKill: Beenden erzwingen
   launchTo: Starten nach
 launchBlocked:
   launchBadVersion:
@@ -2107,6 +2106,7 @@ setting:
     loadConfirmMessage: Das Laden eines gespeicherten Themes ersetzt das aktuelle. Bitte vorher sichern.
     loadTheme: Theme laden
   about: Um
+  aboutHint: "Nach Updates suchen, Lizenzinformationen und Mitwirkende."
   aboutBmclDescription: BMCL API bietet bequeme Downloads für Benutzer in der chinesischen Provinz
   aboutContributors: 🧑‍💻 Mitwirkende 🧑‍💻
   aboutDenoDescription: XMCL nutzt die unkomplizierte Plattform von Deno Deploy für serverlose JavaScript-Anwendungen
@@ -2120,7 +2120,7 @@ setting:
     auto: Automatisch (wird vom Netz bestimmt)
     official: Offiziell (Mojang)
   appearance: Erscheinungsbild
-  appearanceDescription: Passen Sie das Erscheinungsbild des Launchers an
+  appearanceDescription: Passen Sie das Erscheinungsbild des Launchers an.
   appxUpdateHint: |-
     Der Launcher wird es herunterladen und installieren. Wenn das Installations-Pop-up-Fenster nicht erscheint
      Pop-up-Fenster nicht erscheint, führen Sie es manuell aus.
@@ -2191,14 +2191,16 @@ setting:
   enableDiscordDescription: Dies führt dazu, dass der Status Ihres Launcher nicht aktualisiert wird trotz
   enableSandbox: Prozess-Sandbox aktivieren
   enableSandboxDescription: Minecraft-Prozesse mit OS-Sandboxing (AppContainer / Seatbelt / Bubblewrap) isolieren, um sensible Dateien zu schützen.
+  moveToTrashDescription: Instanzen, Spielstände und andere gelöschte Dateien werden in den systemeigenen Papierkorb verschoben, damit sie wiederhergestellt werden können, anstatt endgültig gelöscht zu werden.
   enterUrl: Geben Sie die URL ein
   exportSettings: Einstellungen exportieren
   exportSettingsHint: Aktuelle Einstellungen in Datei speichern
   general: Allgemein
+  generalHint: "Sprache, Speicherort, Löschverhalten, Sandboxing und Entwickleroptionen des Launchers."
   githubRelease: Github Release
   globalJava: Bevorzugtes Java
   globalJavaHint: Im Automatikmodus wird zuerst dieses Java versucht und nur dann auf die automatische Erkennung zurückgegriffen, wenn es mit der Spielversion nicht kompatibel ist.
-  globalSetting: Globale Instanzkonfiguration
+  globalSetting: Instanz-Standardwerte
   globalSettingHint: Die Instanz wird diese Parameter standardmäßig verwenden.
   importSettings: Einstellungen importieren
   importSettingsHint: Einstellungen aus zuvor exportierter Datei laden
@@ -2211,7 +2213,8 @@ setting:
       Aktivieren Sie ein benutzerdefiniertes Design für diese Instanz.
       Dadurch wird eine Kopie des aktuellen globalen Themas erstellt.
     name: Instanzthema
-  java: Java-Einstellungen
+  java: "Java"
+  javaHint: "Standard-Java-Runtime, Speicherverteilung und JVM-Argumente."
   javaInstaller:
     noCompatibleBuilds: Keine kompatiblen Java-Builds gefunden.
     retry: Erneut versuchen
@@ -2271,7 +2274,8 @@ setting:
   migrateFromOther: Von einem anderen Launcher importieren
   minecraftOptions: Minecraft-Optionen
   name: Globale Einstellungen | Globale Einstellungen
-  network: Netzwerkeinstellungen
+  network: "Netzwerk"
+  networkHint: "Download-Mirror, Proxy-Einstellungen und Limit gleichzeitiger Aufgaben."
   newsPosition: Position der Neuigkeiten
   officialWebsite: Offizielle Website
   particleMode:
@@ -2281,6 +2285,8 @@ setting:
     remove: entfernen
     repulse: Abwehren
   particleModeDescription: Wählen Sie das Verhalten des Partikels beim Anklicken
+  privacyPresence: "Privatsphäre & Präsenz"
+  privacyPresenceDescription: "Steuern Sie, welche Informationen Ihren Computer verlassen: Telemetrie, Streaming-Privatsphäre und Discord Rich Presence."
   quickLaunchSettings: Schnellstart
   replaceNative: Ersetzen Sie native Bibliotheken
   replaceNativeDescription: Ersetzen Sie native Bibliotheken entsprechend der Architektur Ihres Computers.
@@ -2345,6 +2351,8 @@ setting:
   sidebarDragNotchHint: Zum freien Verschieben ziehen oder nahe einem Rand ablegen, um anzudocken
   sidebarSectionTop: Oberer Bereich
   sidebarSectionBottom: Unterer Bereich
+  sidebarSectionEmpty: "Keine Elemente in diesem Abschnitt."
+  sidebarSectionEmptyTools: "Noch keine zusätzlichen Tools aktiviert. Aktiviere sie im Tab {tab}."
   sidebarMoveUp: Nach oben verschieben
   sidebarMoveDown: Nach unten verschieben
   sidebarSwapSection: In anderen Bereich verschieben
@@ -2421,7 +2429,7 @@ setting:
   aiAgentApiKeyNotNeededHint: Für dieses Modell oder diesen Endpunkt ist kein API-Schlüssel erforderlich.
   aiAgentCustom: Benutzerdefinierter Anbieter
   agentControl: Agentensteuerung
-  agentControlDescription: Loopback-MCP-Server auf diesem Computer. Er meldet sich nicht an und liest keine Konto-Token. Ein lokaler Client kann die Instanzen des Launchers nutzen und Dateien darin bearbeiten.
+  agentControlDescription: "Loopback-MCP-Server auf diesem Computer. Er meldet sich nicht an und liest keine Konto-Token.\nEin lokaler Client kann die Instanzen des Launchers nutzen und Dateien darin bearbeiten. Diese Karte enthält außerdem die KI-Anbieter-Einstellungen (API-Schlüssel, Modell, Endpunkt, Protokoll) für den integrierten Agenten."
   agentControlEnabled: Agentensteuerung aktivieren
   agentControlEnabledDescription: Lauscht auf 127.0.0.1, solange der Launcher läuft. Ausschalten stoppt den Server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED überschreibt diesen Schalter.
@@ -2450,6 +2458,7 @@ setting:
   aiAgentApiKeyStored: Schlüssel gespeichert – tippen zum Ersetzen
   aiAgentBuiltin: Integriert
   aiAgentEndpointDescription: Endpunkt-URL für Chat-Vervollständigungen.
+  aiAgentApiProtocolDescription: Das Format der Anfragen, mit denen der Launcher deinen Endpunkt aufruft (OpenAI-, Anthropic- oder Google-Stil).
   aiAgentModelDescription: Modellname für Anfragen an die Chat-Vervollständigung.
   useDesktopBackground: Aktuelles Desktop-Hintergrundbild verwenden
   appImageUpdateMode: AppImage-Update-Verwaltung
@@ -2885,10 +2894,13 @@ tutorial:
   settings:
     javaDescription: Lege die Standard-Java-Laufzeitumgebung, den bevorzugten Java-Anbieter, die Speicherzuweisung und die JVM-Startargumente fest. Hier kannst du auch Java von verschiedenen Anbietern installieren.
     navDescription: Zwischen Allgemein, Aussehen, globalen Spieleinstellungen und Netzwerk wechseln.
-    generalDescription: Sprache, Datenverzeichnis, Update-Kanäle und Startoptionen konfigurieren.
+    generalDescription: "Sprache, Datenverzeichnis, Löschverhalten, Prozess-Sandbox und Entwickleroptionen festlegen."
+    agentControlDescription: "Aktivieren Sie den MCP-Server, legen Sie Port und Endpunkt fest und verbinden Sie einen KI-Anbieter."
     appearanceDescription: Design, Hintergrundbilder, Akzentfarben und Layout anpassen.
+    backupDescription: "Erstellen Sie ein Backup Ihrer Einstellungen und Instanzen oder stellen Sie eines aus einer Datei wieder her."
     globalDescription: Standard-Java-Laufzeitumgebung, Speicherzuweisung und JVM-Argumente festlegen.
     networkDescription: Download-Spiegelserver, Proxys und parallele Download-Limits einrichten.
+    privacyPresenceDescription: "Verwalten Sie Telemetrie, Streaming-Modus und Discord Rich Presence an einem Ort."
   shaderpack:
     searchTitle: Shaderpakete suchen
     searchDescription: Suche Shader auf Modrinth, CurseForge oder im lokalen Cache.

@@ -75,7 +75,7 @@ bedrock:
   refresh: 更新
 backup:
   title: バックアップと復元
-  description: 設定、コレクション、テーマ、およびゲームインスタンスをバックアップ・復元します
+  description: 設定、コレクション、テーマ、およびゲームインスタンスをバックアップ・復元します.
   launcherData: ランチャーデータ
   includeSettingsTitle: ランチャー設定
   includeSettingsHint: 一般設定、言語、開発者モード、外観設定
@@ -486,6 +486,7 @@ gameType:
 help: ヘルプ
 home: ホーム
 import: インポート
+importServerModpack:
 importModpack:
   fromFileSubtitle: .zip または .mrpack ファイルを選択
   fromUrl: リンク / URL から...
@@ -757,12 +758,10 @@ unauthenticatedWarning:
 launch:
   cancel: キャンセル
   createShortcut: ショートカットを作成します
-  kill: 停止
-  killServer: Localhost Serverを終了
+  forceKill: 強制終了
   launch: 起動
   launchAnyway: どちらでも走れる
   launchAs: 別のアカウントで起動
-  forceKill: 強制終了
   launchTo: 起動先
 launchBlocked:
   launchBadVersion:
@@ -2114,6 +2113,7 @@ setting:
     loadConfirmMessage: 保存済みテーマを読み込むと現在のテーマが置き換わります。必要ならバックアップしてください。
     loadTheme: テーマを読み込む
   about: について
+  aboutHint: "アップデートの確認、ライセンス情報、貢献者クレジット。"
   aboutBmclDescription: BMCL APIは、中国本土のユーザーに便利なダウンロードを提供します
   aboutContributors: 🧑‍💻 コントリビューター 🧑‍💻
   aboutDenoDescription: XMCLはサーバーレスJavaScriptアプリケーション用のDeno Deployの手間のかかからないプラットフォームを活用しています
@@ -2127,7 +2127,7 @@ setting:
     auto: 自動 (ネットワークにより判断)
     official: 公式 (Mojang)
   appearance: 外観
-  appearanceDescription: ランチャーの外観をカスタマイズ
+  appearanceDescription: ランチャーの外観をカスタマイズ.
   appxUpdateHint: ランチャーがインストーラーをダウンロードし実行します。もしポップアップしたインストーラーが失敗したら手動で実行してください。
   authenticationSettings: 認証
   backdropBlur: 背景のぼかし
@@ -2196,14 +2196,16 @@ setting:
   enableDiscordDescription: XMCLでのリッチプレゼンス
   enableSandbox: プロセスサンドボックスを有効にする
   enableSandboxDescription: OSのサンドボックス機能（AppContainer / Seatbelt / Bubblewrap）を使用してMinecraftプロセスを隔離し、機密ファイルを保護します。
+  moveToTrashDescription: インスタンスやセーブデータなどの削除ファイルは恒久削除されず、システムのごみ箱へ移動されるため、必要に応じて復元できます。
   enterUrl: URLを入力してください
   exportSettings: 設定をエクスポート
   exportSettingsHint: 現在の設定をファイルに保存
   general: 一般
+  generalHint: "ランチャーの言語、保存先、削除の挙動、サンドボックス、開発者オプション。"
   githubRelease: Github リリース
   globalJava: 優先する Java
   globalJavaHint: 自動モードではまずこの Java を試し、ゲームバージョンと互換性がない場合のみ自動検出にフォールバックします。
-  globalSetting: グローバル設定
+  globalSetting: インスタンスのデフォルト
   globalSettingHint: 起動構成はこれらの設定をデフォルトとして設定します
   importSettings: 設定をインポート
   importSettingsHint: 以前エクスポートしたファイルから設定を読み込み
@@ -2216,7 +2218,8 @@ setting:
       このインスタンスのカスタム テーマを有効にします。
       これにより、現在のグローバル テーマのコピーが作成されます。
     name: インスタンスのテーマ
-  java: Java の設定
+  java: "Java"
+  javaHint: "デフォルトの Java ランタイム、メモリ割り当て、JVM 引数。"
   javaInstaller:
     noCompatibleBuilds: 互換性のある Java ビルドが見つかりません。
     retry: 再試行
@@ -2272,7 +2275,8 @@ setting:
   migrateFromOther: 他のランチャーからインポートする
   minecraftOptions: Minecraftオプション
   name: グローバル設定 | グローバル設定
-  network: ネットワーク設定
+  network: "ネットワーク"
+  networkHint: "ダウンロードミラー、プロキシ設定、同時タスクの上限。"
   newsPosition: ニュースセクションを移動
   officialWebsite: 公式サイト
   particleMode:
@@ -2282,6 +2286,8 @@ setting:
     remove: 削除
     repulse: リパルス
   particleModeDescription: パーティクルの挙動を選ぶ
+  privacyPresence: "プライバシーとプレゼンス"
+  privacyPresenceDescription: "マシンから外部に出る情報を制御します：テレメトリ、配信時のプライバシー、Discord Rich Presence。"
   quickLaunchSettings: クイック起動
   replaceNative: ネイティブライブラリを置き換えます
   replaceNativeDescription: ネイティブライブラリをあなたのコンピューターアーキテクチャに合わせて置き換えます
@@ -2346,6 +2352,8 @@ setting:
   sidebarDragNotchHint: ドラッグで自由に移動、または端の近くにドロップしてドッキング
   sidebarSectionTop: 上部セクション
   sidebarSectionBottom: 下部セクション
+  sidebarSectionEmpty: "このセクションに項目はありません。"
+  sidebarSectionEmptyTools: "追加ツールはまだ有効になっていません。{tab}タブで有効にしてください。"
   sidebarMoveUp: 上へ移動
   sidebarMoveDown: 下へ移動
   sidebarSwapSection: 別のセクションへ移動
@@ -2416,6 +2424,7 @@ setting:
   aiAgentApiKey: AIエージェント APIキー
   aiAgentEndpoint: AIエージェント エンドポイント
   aiAgentEndpointDescription: Chat completionsのエンドポイントURL。
+  aiAgentApiProtocolDescription: ランチャーがエンドポイント呼び出しに使うリクエスト形式（OpenAI、Anthropic、Google スタイル）。
   aiAgentModel: AIエージェント モデル
   aiAgentModelDescription: Chat completionsリクエストで送信するモデル名。
   useDesktopBackground: 現在のデスクトップ壁紙を使用
@@ -2442,7 +2451,7 @@ setting:
   aiAgentBuiltin: 内蔵
   aiAgentCustom: カスタム
   agentControl: エージェント制御
-  agentControlDescription: このコンピュータ上のループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。ローカルのクライアントはランチャーのインスタンスを使い、その中のファイルを編集できます。
+  agentControlDescription: "このコンピュータ上のループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。\nローカルのクライアントはランチャーのインスタンスを使い、その中のファイルを編集できます。このカードには、組み込みエージェントの AI プロバイダー設定（API キー、モデル、エンドポイント、プロトコル）も含まれます。"
   agentControlEnabled: エージェント制御を有効にする
   agentControlEnabledDescription: ランチャーの実行中は 127.0.0.1 で待ち受けます。オフにするとサーバーは停止します。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED がこのスイッチを上書きします。
@@ -2852,10 +2861,13 @@ tutorial:
   settings:
     javaDescription: デフォルトの Java ランタイム、優先する Java ベンダー、メモリ割り当て、JVM 起動引数を設定します。ここでは別のベンダーから Java をインストールすることもできます。
     navDescription: 一般、外観、ゲーム全体設定、ネットワーク設定を切り替えます。
-    generalDescription: 言語、データフォルダ、更新チャンネル、起動オプションを設定します。
+    generalDescription: "言語、データフォルダ、削除の挙動、プロセスサンドボックス、開発者オプションを設定します。"
+    agentControlDescription: "MCP サーバーを有効にし、ポートとエンドポイントを設定して AI プロバイダーを接続します。"
     appearanceDescription: テーマ、壁紙、アクセントカラー、レイアウトスタイルをカスタマイズします。
+    backupDescription: "設定とインスタンスのバックアップを作成するか、ファイルから復元します。"
     globalDescription: デフォルトJava、メモリ割り当て量、JVM起動引数を設定します。
     networkDescription: ダウンロードミラー、プロキシ設定、同時タスク数を構成します。
+    privacyPresenceDescription: "テレメトリ、配信モード、Discord Rich Presence を一箇所で管理します。"
   shaderpack:
     searchTitle: シェーダーパックの検索
     searchDescription: Modrinth、CurseForge、またはローカルキャッシュからシェーダーを検索します。

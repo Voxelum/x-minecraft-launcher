@@ -178,7 +178,7 @@ bedrock:
   refresh: 刷新
 backup:
   title: 备份与恢复
-  description: 备份和恢复您的启动器设置、收藏夹、主题以及游戏实例
+  description: 备份和恢复您的启动器设置、收藏夹、主题以及游戏实例.
   launcherData: 启动器数据
   includeSettingsTitle: 启动器设置
   includeSettingsHint: 常规偏好、语言、开发者模式和外观设置
@@ -600,6 +600,7 @@ gameType:
 help: 帮助
 home: 主页
 import: 导入
+importServerModpack:
 importModpack:
   fromFileSubtitle: 选择 .zip 或 .mrpack 文件
   fromUrl: 通过链接 / URL...
@@ -887,9 +888,7 @@ unauthenticatedWarning:
 launch:
   cancel: 中止
   createShortcut: 创建快捷方式
-  kill: 停止
   forceKill: 强制结束
-  killServer: 停止服务端
   launch: 启动
   launchAnyway: 直接启动
   launchAs: 以其他账号启动
@@ -2205,6 +2204,7 @@ setting:
     loadConfirmMessage: 加载已保存的主题将替换当前主题，请先备份。
     loadTheme: 加载主题
   about: 关于
+  aboutHint: "检查更新、许可证信息和贡献者名单。"
   aboutBmclDescription: BMCL API 为中国地区用户提供便捷的下载服务
   aboutContributors: 🧑‍💻 贡献者 🧑‍💻
   aboutDenoDescription: XMCL 使用 Deno Deploy 提供的无服务器 JavaScript 应用平台
@@ -2226,7 +2226,7 @@ setting:
   aiAgentBuiltin: 内置
   aiAgentCustom: 自定义
   agentControl: 代理控制
-  agentControlDescription: 本机回环 MCP 服务。不会登录，也不会读取账号令牌。本机客户端可以使用启动器里的实例，并编辑实例目录中的文件。
+  agentControlDescription: "此计算机上的回环 MCP 服务器。它不登录、不读取账户令牌。\n本地客户端可以使用启动器实例并编辑其中的文件。此卡片还包含内置代理的 AI 提供商设置（API 密钥、模型、端点、协议）。"
   agentControlEnabled: 启用代理控制
   agentControlEnabledDescription: 启动器运行时在 127.0.0.1 上监听。关闭后服务器会停止。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 会覆盖此开关。
@@ -2237,6 +2237,7 @@ setting:
   agentControlEndpointOff: 未在监听
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: 聊天补全（chat completions）的 Endpoint 地址。
+  aiAgentApiProtocolDescription: 启动器调用你的端点时使用的请求格式（OpenAI、Anthropic 或 Google 风格）。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 或 claude-sonnet-4-5
   aiAgentModel: AI Agent 模型
@@ -2245,7 +2246,7 @@ setting:
     auto: 自动 (根据网络决定)
     official: 官方 (Mojang)
   appearance: 外观
-  appearanceDescription: 自定义启动器外观
+  appearanceDescription: 自定义启动器外观.
   appxUpdateHint: 启动器将下载并执行安装包，如果安装包解析失败，请尝试自行打开安装文件更新。
   authenticationSettings: 身份验证
   backdropBlur: 背景模糊
@@ -2332,14 +2333,16 @@ setting:
   enableDiscordDescription: 根据 XMCL 实时更新 Discord 的状态
   enableSandbox: 启用进程沙箱
   enableSandboxDescription: 使用操作系统原生沙箱（AppContainer / Seatbelt / Bubblewrap）隔离 Minecraft 进程，防止恶意模组读取敏感文件。
+  moveToTrashDescription: 删除实例、存档等文件时将移入系统回收站，而非直接永久删除，便于恢复。
   enterUrl: 输入网址
   exportSettings: 导出设置
   exportSettingsHint: 将当前设置保存到文件
   general: 基本设置
+  generalHint: "启动器语言、存储位置、删除行为、沙盒和开发者选项。"
   githubRelease: Github
   globalJava: 首选 Java
   globalJavaHint: 在自动模式下会优先尝试此 Java，仅当其与游戏版本不兼容时才回退到自动检测。
-  globalSetting: 全局实例设置
+  globalSetting: 实例默认值
   globalSettingHint: 实例默认情况下会使用这些全局设置
   importSettings: 导入设置
   importSettingsHint: 从之前导出的文件中加载设置
@@ -2352,7 +2355,8 @@ setting:
       为此实例启用自定义主题。
       这将创建当前全局主题的副本。
     name: 实例主题
-  java: Java 设置
+  java: "Java"
+  javaHint: "默认 Java 运行时、内存分配和 JVM 参数。"
   javaInstaller:
     noCompatibleBuilds: 未找到兼容的 Java 构建版本。
     retry: 重试
@@ -2411,7 +2415,8 @@ setting:
   migrateFromOther: 从其他启动器导入
   minecraftOptions: Minecraft 选项
   name: 设置
-  network: 网络设置
+  network: "网络"
+  networkHint: "下载镜像、代理设置和并发任务限制。"
   newsPosition: 移动新闻区域
   officialWebsite: 官网地址
   particleMode:
@@ -2421,6 +2426,8 @@ setting:
     remove: 移除
     repulse: 击退
   particleModeDescription: 选择当您点击粒子时的特效
+  privacyPresence: "隐私与在线状态"
+  privacyPresenceDescription: "控制哪些信息会离开您的设备：遥测、直播隐私和 Discord Rich Presence。"
   quickLaunchSettings: 快速启动
   replaceNative: 替换库为 Native (原生)
   replaceNativeDescription: 根据您的计算机架构替换本机库。
@@ -2485,6 +2492,8 @@ setting:
   sidebarDragNotchHint: 拖动以自由移动，或拖放到边缘附近以停靠
   sidebarSectionTop: 顶部区域
   sidebarSectionBottom: 底部区域
+  sidebarSectionEmpty: "此部分暂无项目。"
+  sidebarSectionEmptyTools: "尚未启用额外工具。请在「{tab}」标签页中开启。"
   sidebarMoveUp: 上移
   sidebarMoveDown: 下移
   sidebarSwapSection: 移动到另一区域
@@ -2984,10 +2993,13 @@ tutorial:
   settings:
     javaDescription: 设置默认 Java 运行时、首选 Java 发行商、内存分配和 JVM 启动参数。你也可以在这里从不同发行商安装 Java。
     navDescription: 在常规、外观、全局游戏设置和网络之间切换。
-    generalDescription: 配置启动器语言、数据目录、更新通道和启动选项。
+    generalDescription: "设置启动器语言、数据目录、删除行为、进程沙盒和开发者选项。"
+    agentControlDescription: "启用 MCP 服务器，设置端口和端点，并连接 AI 提供商。"
     appearanceDescription: 自定义主题、背景壁纸、强调色与界面布局风格。
+    backupDescription: "创建设置和实例的备份，或从文件恢复备份。"
     globalDescription: 设置默认 Java 运行时、内存分配和 JVM 启动参数。
     networkDescription: 配置下载镜像源、代理设置和并发任务限制。
+    privacyPresenceDescription: "在一处管理遥测、直播模式和 Discord Rich Presence。"
   shaderpack:
     searchTitle: 搜索光影包
     searchDescription: 从 Modrinth、CurseForge 或本地缓存中搜索光影包。
