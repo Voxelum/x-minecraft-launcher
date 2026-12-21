@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API-protocol
   choiceTitle: Meerdere startprofielen gedetecteerd. Selecteer er een om te importeren.
   createTitle: Instant maken
   serverTitle: Voer je serveradres in
@@ -2338,12 +2339,14 @@ setting:
     failed: Kon achtergrondafbeelding niet instellen
   multiplayerTransport: Together-overdracht
   multiplayerTransportDescription: Kies de WebRTC-implementatie die door Together wordt gebruikt. Het wijzigen hiervan verbreekt actieve peers.
+  aiAgentApiProtocol: API-protocol
+  aiAgentApiProtocolDescription: Selecteer het communicatieprotocol dat het aangepaste agent-eindpunt gebruikt.
   aiAgentApiKey: AI-assistent API-sleutel
   aiAgentApiKeyNotNeeded: Geen API-sleutel nodig
   aiAgentApiKeyNotNeededHint: Voor dit model of dit eindpunt is geen API-sleutel vereist.
   aiAgentCustom: Aangepaste provider
   agentControl: Agentbeheer
-  agentControlDescription: "Loopback-MCP-server op deze computer. Deze logt niet in en leest geen accounttokens.\nEen lokale client kan de instances van de launcher gebruiken en bestanden daarin bewerken. Deze kaart bevat ook de AI-providerinstellingen (API-sleutel, model, endpoint, protocol) voor de ingebouwde agent."
+  agentControlDescription: "Stel de AI-provider voor de ingebouwde agent en de loopback-MCP-server op deze computer in.\nDe server logt niet in en leest geen accounttokens. Een lokale client kan launcher-instanties gebruiken en bestanden daarin bewerken."
   agentControlEnabled: Agentbeheer inschakelen
   agentControlEnabledDescription: Luistert op 127.0.0.1 zolang de launcher draait. Uitzetten stopt de server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overschrijft deze schakelaar.
@@ -2352,6 +2355,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT gebruikt poort {port}.
   agentControlEndpoint: Eindpunt
   agentControlEndpointOff: Luistert niet
+  agentControlServerTitle: MCP-server
   aiAgentEndpoint: API-eindpunt
   aiAgentModel: Modelnaam
   customCss:
@@ -2372,8 +2376,10 @@ setting:
   aiAgentApiKeyStored: Sleutel opgeslagen — typ om te vervangen
   aiAgentBuiltin: Ingebouwd
   aiAgentEndpointDescription: URL voor chat completions-eindpunt.
+  aiAgentApiProtocol: API-protocol
   aiAgentApiProtocolDescription: Het formaat van de aanvragen waarmee de launcher je endpoint aanroept (OpenAI-, Anthropic- of Google-stijl).
   aiAgentModelDescription: Modelnaam om te verzenden in chat completion-verzoeken.
+  aiAgentProviderTitle: AI-provider
   useDesktopBackground: Huidige bureaubladachtergrond gebruiken
   devModeLabel: Ontwikkelaarsmodus
   livePreview: Live voorbeeld

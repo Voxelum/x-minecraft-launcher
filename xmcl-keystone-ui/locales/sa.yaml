@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API-प्रोटोकॉलः
   choiceTitle: अनेकाः क्रीडाप्रवृत्तयः दृष्टाः। कृपया आयातनाय एकं चिनोतु।
   createTitle: दृष्टान्तं सृजतु
   serverTitle: स्वकीय-सेवाप्रदाता-सङ्केतम् लिखतु
@@ -2132,16 +2133,20 @@ setting:
   advancedJavaOptions: प्रौढ-जावा-विकल्पाः
   advancedSettings: प्रौढविकल्पाः
   advancedSettingsHint: सङ्कटक्षेत्रम् - प्रवर्तकदत्तं पुनः स्थापयतु प्रबन्धयतु वा
+  aiAgentApiProtocol: API-प्रोटोकॉलः
+  aiAgentApiProtocolDescription: कस्टम-एजन्ट-अन्त्यबिन्दवे प्रयुक्तयो तार-प्रोटोकॉलं चयनयतु।
   aiAgentApiKey: एआय (AI) प्रतिनिधि-API-कुञ्जी
   aiAgentApiKeyDescription: OpenAI-सुसङ्गतं प्रदातारं विन्यस्यताम्, यथा OpenAI अथवा Claude-कृते gateway। कुञ्जी अस्मिन् यन्त्रे स्थानिकरूपेण रक्ष्यते।
   aiAgentApiKeyPlaceholder: OpenAI अथवा Claude प्रदातुः API कुञ्जी
   aiAgentEndpoint: एआय (AI) प्रतिनिधि-अन्त्यबिन्दुः
   aiAgentEndpointDescription: वार्तालापपूर्णतायाः अन्त्यबिन्दुः सङ्केतः।
+  aiAgentApiProtocol: API-प्रोटोकॉलः
   aiAgentApiProtocolDescription: यन्त्रस्य तव अन्तिम-बिन्दुं आह्वानार्थं उपयुज्यमानम् अनुरोध-रूपम् (OpenAI, Anthropic, Google शैली)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 अथवा claude-sonnet-4-5
   aiAgentModel: एआय (AI) प्रतिनिधिप्रारूपम्
   aiAgentModelDescription: वार्तालापप्रार्थनासु प्रेषणीयं प्रारूपनाम।
+  aiAgentProviderTitle: एआई-प्रदाता
   apiSets:
     auto: स्वयम् (जालेनाधृतम्)
     official: आधिकारिकम् (Mojang)
@@ -2473,7 +2478,7 @@ setting:
   aiAgentBuiltin: अन्तर्निर्मितम् (Built-in)
   aiAgentCustom: इष्टम्
   agentControl: प्रतिनिधि-नियन्त्रणम्
-  agentControlDescription: "अस्मिन् कम्प्युटरे लूपबैक MCP सर्वर अस्ति। न इयं प्रवेशं करोति न च खाता-टोकनं पठति।\nस्थानीयः ग्राहकः लञ्चर-अनुबन्धान् उपयुङ्क्तुं अन्तः सञ्चिकाः सम्पादितुं च शक्नोति। अयि पत्रे अन्तर्निहित-एजन्ट-कृते AI-प्रदाता-व्यवस्थाः (API-कुञ्जी, मालिका, अन्तिम-बिन्दुः, प्रोटोकॉलः) च अस्ति।"
+  agentControlDescription: "अन्तर्निहित-एजन्तः एआई-प्रदातां च अस्य कम्प्यूटरस्य loopback MCP-सर्वरं च विन्यसत।\nसर्वरः न लग्नति न च खात-टोकनान् पठति. स्थानीयः क्लाइन्टः लान्चर-प्रतिरूपानि उपयोग कर्तुम् अन्तः सञ्चिकान् परिशोधयितुं च शक्नोति।"
   agentControlEnabled: प्रतिनिधि-नियन्त्रणं सक्षमं कुरु
   agentControlEnabledDescription: प्रारम्भकस्य चलनकाले 127.0.0.1 इत्यत्र शृणोति। निष्क्रियीकरणेन सेवकः रुद्ध्यते।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED एतत् स्विचम् अतिक्रामति।
@@ -2482,6 +2487,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT पोर्ट {port} उपयुङ्क्ते।
   agentControlEndpoint: अन्त्यबिन्दुः
   agentControlEndpointOff: न शृणोति
+  agentControlServerTitle: MCP-सर्वरः
   appImageUpdateMode: AppImage नवीनीकरण स्वामित्वम्
   appImageExternalMode: बाह्यप्रबन्धकः / हस्तचालितप्रतिस्थापनम् (मूलभूतम्)
   appImageSelfMode: XMCL स्वप्रबन्धितम् (अहम् अस्य AppImage स्वामी अस्मि)

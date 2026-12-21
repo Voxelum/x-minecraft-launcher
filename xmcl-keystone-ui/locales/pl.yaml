@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: Protokół API
   choiceTitle: Wykryto wiele profili uruchamiania. Wybierz jeden do zaimportowania.
   createTitle: Utwórz instancję
   serverTitle: Wprowadź adres serwera
@@ -2481,12 +2482,14 @@ setting:
     failed: Nie udało się ustawić tła
   multiplayerTransport: Transport Together
   multiplayerTransportDescription: Wybierz implementację WebRTC używaną przez Together. Zmiana rozłącza połączonych uczestników.
+  aiAgentApiProtocol: Protokół API
+  aiAgentApiProtocolDescription: Wybierz protokół komunikacji używany przez niestandardowy punkt końcowy agenta.
   aiAgentApiKey: Klucz API asystenta AI
   aiAgentApiKeyNotNeeded: Klucz API nie jest wymagany
   aiAgentApiKeyNotNeededHint: Ten model lub endpoint nie wymaga klucza API.
   aiAgentCustom: Własny dostawca
   agentControl: Sterowanie agentem
-  agentControlDescription: "Serwer MCP na interfejsie loopback na tym komputerze. Nie loguje się i nie odczytuje tokenów konta.\nLokalny klient może używać instancji launchera i edytować pliki w nich. Ta karta zawiera także ustawienia dostawcy AI (klucz API, model, endpoint, protokół) dla wbudowanego agenta."
+  agentControlDescription: "Skonfiguruj dostawcę AI wbudowanego agenta i serwer MCP loopback na tym komputerze.\nSerwer nie loguje się ani nie czyta tokenów konta. Lokalny klient może używać instancji launchera i edytować pliki w nich."
   agentControlEnabled: Włącz sterowanie agentem
   agentControlEnabledDescription: Nasłuchuje na 127.0.0.1, gdy launcher działa. Wyłączenie zatrzymuje serwer.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED zastępuje ten przełącznik.
@@ -2495,6 +2498,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT używa portu {port}.
   agentControlEndpoint: Punkt końcowy
   agentControlEndpointOff: Nie nasłuchuje
+  agentControlServerTitle: Serwer MCP
   aiAgentEndpoint: Adres endpointu API
   aiAgentModel: Nazwa modelu
   devModeLabel: Tryb programisty
@@ -2505,8 +2509,10 @@ setting:
   aiAgentApiKeyStored: Klucz zapisany — zacznij pisać, aby zastąpić
   aiAgentBuiltin: Wbudowany
   aiAgentEndpointDescription: Adres URL endpointu chat completions.
+  aiAgentApiProtocol: Protokół API
   aiAgentApiProtocolDescription: Format żądań, których launcher używa do wywoływania Twojego endpointu (styl OpenAI, Anthropic lub Google).
   aiAgentModelDescription: Nazwa modelu do wysyłania w zapytaniach chat completions.
+  aiAgentProviderTitle: Dostawca AI
   appImageUpdateMode: Zarządzanie aktualizacjami AppImage
   appImageExternalMode: Zewnętrzny menedżer / ręczna wymiana (domyślnie)
   appImageSelfMode: Zarządzane przez XMCL (zarządzam tym AppImage)

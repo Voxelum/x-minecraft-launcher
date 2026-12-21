@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API प्रोटोकॉल
   choiceTitle: कई लॉन्च प्रोफाइल पाए गए। कृपया आयात करने के लिए एक का चयन करें।
   createTitle: इन्स्टेंस बनाएं
   serverTitle: अपना सर्वर पता दर्ज करें
@@ -2134,16 +2135,20 @@ setting:
   advancedJavaOptions: उन्नत Java विकल्प
   advancedSettings: उन्नत सेटिंग
   advancedSettingsHint: खतरनाक क्षेत्र - लॉन्चर डेटा रीसेट या प्रबंधित करें
+  aiAgentApiProtocol: API प्रोटोकॉल
+  aiAgentApiProtocolDescription: कस्टम एजेंट एंडपॉइंट द्वारा उपयोग किए जाने वाले वायर प्रोटोकॉल का चयन करें।
   aiAgentApiKey: AI एजेंट API कुंजी
   aiAgentApiKeyDescription: OpenAI-संगत प्रदाता कॉन्फ़िगर करें, जैसे OpenAI या Claude के लिए कोई गेटवे। कुंजी इस डिवाइस पर स्थानीय रूप से संग्रहीत रहती है।
   aiAgentApiKeyPlaceholder: OpenAI या Claude प्रदाता की API कुंजी
   aiAgentEndpoint: AI एजेंट एंडपॉइंट
   aiAgentEndpointDescription: चैट कम्पलीशन एंडपॉइंट URL।
+  aiAgentApiProtocol: API प्रोटोकॉल
   aiAgentApiProtocolDescription: वह अनुरूप प्रारूप जिसका उपयोग लॉन्चर आपके एंडपॉइंट को कॉल करने में करता है (OpenAI, Anthropic या Google शैली)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 या claude-sonnet-4-5
   aiAgentModel: AI एजेंट मॉडल
   aiAgentModelDescription: चैट कम्पलीशन अनुरोधों में भेजने के लिए मॉडल नाम।
+  aiAgentProviderTitle: एआई प्रोवाइडर
   apiSets:
     auto: स्वचालित (नेटवर्क द्वारा निर्धारित)
     official: आधिकारिक (Mojang)
@@ -2475,7 +2480,7 @@ setting:
   aiAgentBuiltin: अंतर्निहित (Built-in)
   aiAgentCustom: कस्टम
   agentControl: एजेंट नियंत्रण
-  agentControlDescription: "इस कंप्यूटर पर लूपबैक MCP सर्वर। यह लॉग इन नहीं करता और खाता टोकन नहीं पढ़ता।\nएक स्थानीय क्लाइंट लॉन्चर के इंस्टेंस इस्तेमाल कर सकता है और उनके अंदर की फ़ाइलें संपादित कर सकता है। इस कार्ड में अंतर्निहित एजेंट के लिए AI प्रदाता सेटिंग्स (API कुंजी, मॉडल, एंडपॉइंट, प्रोटोकॉल) भी शामिल हैं।"
+  agentControlDescription: "अंतर्निहित एजेंट के लिए एआई प्रोवाइडर और इस कंप्यूटर पर लूपबैक MCP सर्वर सेट अप करें।\nसर्वर लॉग इन नहीं करता या खाता टोकन नहीं पढ़ता. स्थानीय क्लाइंट लॉन्चर इंस्टेंस और उनके अंदर की फ़ाइलों का उपयोग कर सकता है।"
   agentControlEnabled: एजेंट नियंत्रण चालू करें
   agentControlEnabledDescription: लॉन्चर चलते समय 127.0.0.1 पर सुनता है। इसे बंद करने से सर्वर रुक जाता है।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED इस स्विच को ओवरराइड करता है।
@@ -2484,6 +2489,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT पोर्ट {port} का उपयोग कर रहा है।
   agentControlEndpoint: एंडपॉइंट
   agentControlEndpointOff: सुन नहीं रहा
+  agentControlServerTitle: MCP सर्वर
   appImageUpdateMode: AppImage अपडेट प्रबंधन मोड
   appImageExternalMode: बाहरी प्रबंधक / मैन्युअल प्रतिस्थापन (डिफ़ॉल्ट)
   appImageSelfMode: XMCL स्व-प्रबंधित (मैं इस AppImage का स्वामी हूँ)

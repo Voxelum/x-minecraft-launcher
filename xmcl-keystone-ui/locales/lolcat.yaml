@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API PROTOCOL
   choiceTitle: MANY LAUNCH PROFILEZ DETECTED! PLZ PICK ONE TO IMPORT.
   createTitle: MAKE INSTANCE
   serverTitle: TYP IN DA SERVR ADDWESS
@@ -2340,12 +2341,14 @@ setting:
     failed: CUDNT SET BAKGRND PIC
   multiplayerTransport: TOGETHR TRANSPORT
   multiplayerTransportDescription: CHOOZ WEBRTC USED BY TOGETHR. CHANGIN WILL DISCONNECT PEERS.
+  aiAgentApiProtocol: API PROTOCOL
+  aiAgentApiProtocolDescription: select teh wire protocol used by teh custom agent endpoint
   aiAgentApiKey: AI HALPR API KEY
   aiAgentApiKeyNotNeeded: NO API KEY NEEDED
   aiAgentApiKeyNotNeededHint: NO API KEY NEEDED 4 DIS MODEL OR ENDPOINT.
   aiAgentCustom: CUSTOM PROVIDER
   agentControl: AGENT CONTROL
-  agentControlDescription: "LOOPBAK MCP SERVUR ON DIS COMPUTER. IT NO LOGIN AN NO REED ACCOUNT TOKENZ.\nA LOKAL CLIENT CAN USE TEH LAUNCHER INSTANCEZ AN EDIT FILEZ INSIDE DEM. DIS KARD HAZ ALSO TEH AI PROVIDUR SETINGS (API KEY, MODEL, ENDPOINT, PROTOCOL) 4 TEH BUILTIN AGENT."
+  agentControlDescription: "SET UP THE AI PROVIDER FOR THE BUILT-IN AGENT AND THE LOOPBACK MCP SERVER ON THIS COMPUTER.\nTHE SERVER DOES NOT LOG IN OR READ ACCOUNT TOKENS. A LOCAL CLIENT CAN USE LAUNCHER INSTANCES AND EDIT FILES INSIDE THEM."
   agentControlEnabled: TURN ON AGENT CONTROL
   agentControlEnabledDescription: LISTEN ON 127.0.0.1 WHILE TEH LAUNCHER IZ RUNNIN. TURNIN DIS OFF STOPZ TEH SERVUR.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED OVERRIDES DIS SWITCH.
@@ -2354,6 +2357,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT IZ USIN PORT {port}.
   agentControlEndpoint: ENDPOINT
   agentControlEndpointOff: NOT LISTENIN
+  agentControlServerTitle: MCP SERVER
   aiAgentEndpoint: API ENDPOINT
   aiAgentModel: MODEL NAEM
   customCss:
@@ -2374,8 +2378,10 @@ setting:
   aiAgentApiKeyStored: KEY SAVED — TYPE 2 REPLACE
   aiAgentBuiltin: BUILT-IN
   aiAgentEndpointDescription: CHAT COMPLETIONS ENDPOINT URL.
+  aiAgentApiProtocol: API PROTOCOL
   aiAgentApiProtocolDescription: TEH REQ FORMAT DAT TEH LAUNCHER USEZ 2 KOL YER ENDPOINT (OPENAI, ANTHROPIC OR GOOGLE STYLE).
   aiAgentModelDescription: MODEL NAEM 2 SEND IN CHAT COMPLETION REQUESTS.
+  aiAgentProviderTitle: AI PROVIDER
   useDesktopBackground: USE CURRENT DESKTOP WALLPAPER
   devModeLabel: DEV
   livePreview: LIVE PREVIEW

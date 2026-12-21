@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API протоколы
   choiceTitle: Бірнеше іске қосу профильдері табылды. Импорттау үшін бірін таңдаңыз.
   createTitle: Экземпляр жасау
   serverTitle: Сервер мекенжайын енгізіңіз
@@ -2340,12 +2341,16 @@ setting:
   livePreview: Тікелей алдын ала қарау
   sidebarShowOnlyPinned: Тек бекітілген инстанстарды көрсету
   sidebarShowOnlyPinnedHint: Бүйірлік тақтада тек бекітілген инстанстарды көрсету
+  aiAgentApiProtocol: API протоколы
+  aiAgentApiProtocolDescription: Қолданушы орнатқан агент тіреуіш нүктесінде қолданылатын протоколды таңдаңыз.
   aiAgentApiKey: AI Агентінің API кілті
   aiAgentEndpoint: AI Агентінің Endpoint мекенжайы
   aiAgentEndpointDescription: Chat completions endpoint URL мекенжайы.
+  aiAgentApiProtocol: API протоколы
   aiAgentApiProtocolDescription: Лончер сіздің endpoint-іңізді шақыру үшін қолданатын сұраныс пішімі (OpenAI, Anthropic немесе Google стилі).
   aiAgentModel: AI Агентінің моделі
   aiAgentModelDescription: Сұрауда жіберілетін модель атауы.
+  aiAgentProviderTitle: AI қамтамасыз етушісі
   useDesktopBackground: Ағымдағы жұмыс үстелі тұсқағазын пайдалану
   customCss:
     advancedDescription: Өз CSS кодыңызбен іске қосқыштың ағымдағы стилін қайта анықтаңыз.
@@ -2370,7 +2375,7 @@ setting:
   aiAgentBuiltin: Кірістірілген
   aiAgentCustom: Жеке
   agentControl: Агентті басқару
-  agentControlDescription: "Осы компьютердегі жергілікті (loopback) MCP сервері. Ол кірмейді және тіркелгі токендерін оқымайды.\nЖергілікті клиент лаунчер инстанстарын пайдаланып, ішіндегі файлдарды өңдей алады. Бұл карточкада сонымен бірге кірістірілген агенттің AI қамтамасыз етуші баптаулары (API кілті, модель, endpoint, протокол) бар."
+  agentControlDescription: "Кіріктірілген агенттің AI қамтамасыз етушісін және осы компьютердегі loopback MCP серверін баптаңыз.\nСервер тіркелмейді және тіркелгі токентерін оқымайды. Жергілікті клиент лансер инстанстарын пайдаланып, олардағы файлдарды түзте алады."
   agentControlEnabled: Агентті басқаруды қосу
   agentControlEnabledDescription: Лаунчер жұмыс істеп тұрғанда 127.0.0.1 мекенжайын тыңдайды. Өшіру серверді тоқтатады.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED осы ауыстырғышты алмастырады.
@@ -2379,6 +2384,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} портын қолданады.
   agentControlEndpoint: Соңғы нүкте
   agentControlEndpointOff: Тыңдамайды
+  agentControlServerTitle: MCP сервері
   appImageUpdateMode: AppImage жаңартуларын басқару
   appImageExternalMode: Сыртқы менеджер / қолмен ауыстыру (әдепкі)
   appImageSelfMode: XMCL өзіндік басқаруы (осы AppImage-ді өзім басқарамын)

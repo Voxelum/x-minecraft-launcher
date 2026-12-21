@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API প্রোটোকল
   choiceTitle: একাধিক লঞ্চ প্রোফাইল পাওয়া গেছে। অনুগ্রহ করে আমদানি করার জন্য একটি বেছে নিন।
   createTitle: ইনস্ট্যান্স তৈরি করুন
   serverTitle: আপনার সার্ভার ঠিকানা লিখুন
@@ -2134,16 +2135,20 @@ setting:
   advancedJavaOptions: উন্নত জাভা অপশনসমূহ
   advancedSettings: উন্নত সেটিংস
   advancedSettingsHint: বিপদ অঞ্চল - লঞ্চারের ডেটা রিসেট বা পরিচালনা করুন
+  aiAgentApiProtocol: API প্রোটোকল
+  aiAgentApiProtocolDescription: কাস্টম এজেন্ট এন্ডপয়েন্টের ব্যবহৃত ওয়্যার প্রোটোকলটি নির্বাচন করুন।
   aiAgentApiKey: এআই এজেন্ট এপিআই কী (AI Agent API Key)
   aiAgentApiKeyDescription: OpenAI-সামঞ্জস্যপূর্ণ প্রোভাইডার কনফিগার করুন, যেমন OpenAI অথবা Claude-এর জন্য একটি গেটওয়ে। কীটি এই ডিভাইসে স্থানীয়ভাবে সংরক্ষিত থাকে।
   aiAgentApiKeyPlaceholder: OpenAI বা Claude প্রোভাইডারের API কী
   aiAgentEndpoint: এআই এজেন্ট এন্ডপয়েন্ট (AI Agent Endpoint)
   aiAgentEndpointDescription: চ্যাট সমাপ্তির এন্ডপয়েন্ট ইউআরএল (Endpoint URL)।
+  aiAgentApiProtocol: API প্রোটোকল
   aiAgentApiProtocolDescription: আপনার এন্ডপয়েন্ট কল করতে লঞ্চার যে অনুরোধ ফরম্যাট ব্যবহার করে (OpenAI, Anthropic বা Google স্টাইল)।
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 বা claude-sonnet-4-5
   aiAgentModel: এআই এজেন্ট মডেল
   aiAgentModelDescription: চ্যাট সমাপ্তির অনুরোধে পাঠানোর জন্য মডেলের নাম।
+  aiAgentProviderTitle: এআই প্রোভাইডার
   apiSets:
     auto: স্বয়ংক্রিয় (নেটওয়ার্ক দ্বারা নির্ধারিত)
     official: অফিসিয়াল (Mojang)
@@ -2475,7 +2480,7 @@ setting:
   aiAgentBuiltin: বিল্ট-ইন
   aiAgentCustom: কাস্টম
   agentControl: এজেন্ট নিয়ন্ত্রণ
-  agentControlDescription: "এই কম্পিউটারের লুপব্যাক MCP সার্ভার। এটি লগ ইন করে না এবং অ্যাকাউন্ট টোকেন পড়ে না।\nএকটি স্থানীয় ক্লায়েন্ট লঞ্চারের ইনস্ট্যান্স ব্যবহার করতে এবং তার ভিতরের ফাইল সম্পাদনা করতে পারে। এই কার্ডে অন্তর্ভুক্ত এজেন্টের জন্য AI প্রোভাইডার সেটিংস (API কী, মডেল, এন্ডপয়েন্ট, প্রোটোকল)ও রয়েছে।"
+  agentControlDescription: "বিল্ট-ইন এজেন্টের জন্য এআই প্রোভাইডার এবং এই কম্পিউটারে লুপব্যাক MCP সার্ভার সেট আপ করুন।\nসার্ভারটি লগইন করে না বা অ্যাকাউন্ট টোকেন পড়ে না. স্থানীয় ক্লায়েন্ট লঞ্চার ইনস্ট্যান্স ব্যবহার করতে ও তার ভেতরের ফাইল সম্পাদনা করতে পারে।"
   agentControlEnabled: এজেন্ট নিয়ন্ত্রণ চালু করুন
   agentControlEnabledDescription: লঞ্চার চলাকালীন 127.0.0.1-এ শোনে। এটি বন্ধ করলে সার্ভার থেমে যায়।
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED এই সুইচকে ওভাররাইড করে।
@@ -2484,6 +2489,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT পোর্ট {port} ব্যবহার করছে।
   agentControlEndpoint: এন্ডপয়েন্ট
   agentControlEndpointOff: শুনছে না
+  agentControlServerTitle: MCP সার্ভার
   appImageUpdateMode: AppImage আপডেট ব্যবস্থাপনা
   appImageExternalMode: বাহ্যিক ব্যবস্থাপক / ম্যানুয়াল প্রতিস্থাপন (ডিফল্ট)
   appImageSelfMode: XMCL স্ব-পরিচালিত (আমি এই AppImage নিয়ন্ত্রণ করি)

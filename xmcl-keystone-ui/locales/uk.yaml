@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: Протокол API
   choiceTitle: Виявлено кілька профілів запуску. Будь ласка, виберіть один для імпорту.
   createTitle: Створити екземпляр
   serverTitle: Введіть адресу вашого сервера
@@ -2052,16 +2053,20 @@ setting:
   advancedJavaOptions: Розширені параметри Java
   advancedSettings: Розширені налаштування
   advancedSettingsHint: Небезпечна зона - скидання або керування даними лаунчера
+  aiAgentApiProtocol: Протокол API
+  aiAgentApiProtocolDescription: Виберіть протокол зв'язку, який використовує користувацька кінцева точка агента.
   aiAgentApiKey: API key AI Agent
   aiAgentApiKeyDescription: Налаштуйте OpenAI-сумісного провайдера, наприклад OpenAI або gateway для Claude. Ключ зберігається локально на цьому пристрої.
   aiAgentApiKeyPlaceholder: Введіть ваш API ключ (sk-...)
   aiAgentEndpoint: Endpoint AI Agent
   aiAgentEndpointDescription: URL endpoint для chat completions.
+  aiAgentApiProtocol: Протокол API
   aiAgentApiProtocolDescription: Формат запитів, які лончер використовує для виклику вашої кінцевої точки (у стилі OpenAI, Anthropic або Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 або claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
   aiAgentModelDescription: Назва моделі для запитів chat completion.
+  aiAgentProviderTitle: Постачальник ШІ
   apiSets:
     auto: Автоматично (визначається мережею)
     official: Офіційний (Mojang)
@@ -2363,7 +2368,7 @@ setting:
   aiAgentApiKeyNotNeededHint: При активній підписці XMCL запити обробляються автоматично через захищений шлюз.
   aiAgentCustom: Власний постачальник ШІ
   agentControl: Керування агентом
-  agentControlDescription: "Локальний (loopback) MCP-сервер на цьому комп’ютері. Він не входить у систему й не читає токенів облікових записів.\nЛокальний клієнт може використовувати примірники лончера й редагувати файли в них. Ця картка також містить налаштування AI-провайдера (API-ключ, модель, кінцева точка, протокол) для вбудованого агента."
+  agentControlDescription: "Налаштуйте постачальника ШІ вбудованого агента та loopback-сервер MCP на цьому комп'ютері.\nСервер не входить у систему і не читає токени облікових записів. Локальний клієнт може використовувати примірники лончера та редагувати файли в них."
   agentControlEnabled: Увімкнути керування агентом
   agentControlEnabledDescription: Слухає 127.0.0.1, поки лаунчер працює. Вимкнення зупиняє сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED замінює цей перемикач.
@@ -2372,6 +2377,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT використовує порт {port}.
   agentControlEndpoint: Кінцева точка
   agentControlEndpointOff: Не слухає
+  agentControlServerTitle: Сервер MCP
   multiplayerTransport: Транспорт для Together
   multiplayerTransportDescription: Виберіть реалізацію WebRTC для зв'язку в Together. Зміна транспорту відключить активні з'єднання.
   aboutBmclDescription: BMCL API надає швидкі та надійні дзеркала завантажень

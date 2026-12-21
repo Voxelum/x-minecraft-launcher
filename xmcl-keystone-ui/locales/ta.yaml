@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API நெறிமுறை
   choiceTitle: பல தொடக்க சுயவிவரங்கள் கண்டறியப்பட்டன. இறக்குமதி செய்ய ஒன்றைத் தேர்ந்தெடுக்கவும்.
   createTitle: நிகழ்வை உருவாக்கு
   serverTitle: உங்கள் சர்வர் முகவரியை உள்ளிடவும்
@@ -2134,16 +2135,20 @@ setting:
   advancedJavaOptions: மேம்பட்ட ஜாவா விருப்பங்கள்
   advancedSettings: மேம்பட்ட அமைப்புகள்
   advancedSettingsHint: ஆபத்தான பகுதி - லான்ச்சர் தரவை மீட்டமைக்கவும் அல்லது நிர்வகிக்கவும்
+  aiAgentApiProtocol: API நெறிமுறை
+  aiAgentApiProtocolDescription: தனிப்பயன் முகவர் முனைப்புள்ளி பயன்படுத்தும் வயர் நெறிமுறையைத் தேர்ந்தெடுக்கவும்.
   aiAgentApiKey: AI ஏஜென்ட் API விசை
   aiAgentApiKeyDescription: OpenAI அல்லது Claude-க்கான கேட்வே போன்ற OpenAI-இணக்கமான வழங்குநரை கட்டமைக்கவும். விசை இந்த சாதனத்தில் உள்ளூரில் சேமிக்கப்படும்.
   aiAgentApiKeyPlaceholder: OpenAI அல்லது Claude வழங்குநரின் API விசை
   aiAgentEndpoint: AI ஏஜென்ட் எண்ட்பாயிண்ட்
   aiAgentEndpointDescription: அரட்டை நிறைவு எண்ட்பாயிண்ட் URL.
+  aiAgentApiProtocol: API நெறிமுறை
   aiAgentApiProtocolDescription: உங்கள் எண்ட்பாயிண்டை அழைக்க லான்சர் பயன்படுத்தும் கோரிக்கை வடிவம் (OpenAI, Anthropic அல்லது Google பாணி).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 அல்லது claude-sonnet-4-5
   aiAgentModel: AI ஏஜென்ட் மாதிரி
   aiAgentModelDescription: அரட்டை நிறைவு கோரிக்கைகளில் அனுப்ப வேண்டிய மாதிரியின் பெயர்.
+  aiAgentProviderTitle: AI வழங்குநர்
   apiSets:
     auto: தானியங்கி (நெட்வொர்க் மூலம் தீர்மானிக்கவும்)
     official: அதிகாரப்பூர்வ (Mojang)
@@ -2475,7 +2480,7 @@ setting:
   aiAgentBuiltin: உள்ளமைக்கப்பட்டவை (Built-in)
   aiAgentCustom: தனிப்பயன்
   agentControl: முகவர் கட்டுப்பாடு
-  agentControlDescription: "இந்த கணினியில் லூப்பாக் MCP சேவையகம். இது உள்நுழையாது, கணக்கு டோக்கன்களைப் படியாது.\nஉள்ளூர் கிளையண்ட் லான்சரின் இன்ஸ்டன்ஸ்களைப் பயன்படுத்தி அவற்றின் கோப்புகளைத் திருத்தும். இந்த அட்டையில் உட்பொதிந்த முகவரின் AI வழங்குநர் அமைப்புகளும் (API விசை, மாதிரி, எண்ட்பாயிண்ட், நெறிமுறை) உள்ளன."
+  agentControlDescription: "உள்ளுண்டு முகவரின் AI வழங்குநர் மற்றும் இந்த கணினியில் லூப்பாக் MCP சேவையகத்தை அமைக்கவும்.\nசேவையகம் உள்நுழையாது அல்லது கணக்கு டோக்கன்களைப் படியாது. உள்ளூர் கிளையண்ட் லாஞ்சர் நிகழ்வுகளைப் பயன்படுத்தி அவற்றிற்குள் கோப்புகளைத் திருத்தலாம்."
   agentControlEnabled: முகவர் கட்டுப்பாட்டை இயக்கு
   agentControlEnabledDescription: துவக்கி இயங்கும்போது 127.0.0.1-இல் கவனிக்கும். இதை அணைத்தால் சேவையகம் நிற்கும்.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED இந்த நிலைமாற்றியை மீறுகிறது.
@@ -2484,6 +2489,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT போர்ட் {port}-ஐப் பயன்படுத்துகிறது.
   agentControlEndpoint: முடிவுப்புள்ளி
   agentControlEndpointOff: கவனிக்கவில்லை
+  agentControlServerTitle: MCP சேவையகம்
   appImageUpdateMode: AppImage புதுப்பிப்பு மேலாண்மை
   appImageExternalMode: வெளிப்புற மேலாளர் / கைமுறை மாற்றம் (இயல்புநிலை)
   appImageSelfMode: XMCL சுய மேலாண்மை (இந்த AppImage எனக்கு சொந்தமானது)

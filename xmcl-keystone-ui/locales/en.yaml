@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API Protocol
   choiceTitle: Multiple launch profiles detected. Please select one to import.
   createTitle: Create Instance
   serverTitle: Input your server address
@@ -2213,6 +2214,8 @@ setting:
   advancedJavaOptions: Advanced Java Options
   advancedSettings: Advanced Settings
   advancedSettingsHint: Danger zone - reset or manage launcher data
+  aiAgentApiProtocol: API Protocol
+  aiAgentApiProtocolDescription: Select the wire protocol used by the custom agent endpoint.
   aiAgentApiKey: AI Agent API Key
   aiAgentApiKeyClear: Clear key
   aiAgentApiKeyDescription: Enter the key for the configured OpenAI-compatible endpoint. Keys are stored locally per endpoint host.
@@ -2225,7 +2228,7 @@ setting:
   aiAgentBuiltin: Built-in
   aiAgentCustom: Custom
   agentControl: Agent Control
-  agentControlDescription: "Loopback MCP server on this computer. It does not log in or read account tokens.\nA local client can use launcher instances and edit files inside them. This card also holds the AI provider settings (API key, model, endpoint, protocol) for the built-in agent."
+  agentControlDescription: "Set up the AI provider for the built-in agent and the loopback MCP server on this computer.\nThe server does not log in or read account tokens. A local client can use launcher instances and edit files inside them."
   agentControlEnabled: Enable agent control
   agentControlEnabledDescription: Listen on 127.0.0.1 while the launcher is running. Turning this off stops the server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED overrides this switch.
@@ -2234,13 +2237,16 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT is using port {port}.
   agentControlEndpoint: Endpoint
   agentControlEndpointOff: Not listening
+  agentControlServerTitle: MCP Server
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: Chat completions endpoint URL.
+  aiAgentApiProtocol: API Protocol
   aiAgentApiProtocolDescription: The request format the launcher uses to call your endpoint (OpenAI, Anthropic or Google style).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 or claude-sonnet-4-5
   aiAgentModel: AI Agent Model
   aiAgentModelDescription: Model name to send in chat completion requests.
+  aiAgentProviderTitle: AI Provider
   apiSets:
     auto: Auto (Determined by network)
     official: Official (Mojang)

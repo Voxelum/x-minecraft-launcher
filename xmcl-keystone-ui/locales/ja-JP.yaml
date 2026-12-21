@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API プロトコル
   choiceTitle: 複数のランチャー構成が検出されました。インポートするものを一つ選択してください。
   createTitle: インスタンスを作成
   serverTitle: サーバーアドレスを入力
@@ -2429,12 +2430,16 @@ setting:
     successGlobal: 背景画像を更新しました。
     successInstance: インスタンスの背景画像を更新しました。
     failed: 背景画像の設定に失敗しました
+  aiAgentApiProtocol: API プロトコル
+  aiAgentApiProtocolDescription: カスタムエージェントエンドポイントで使用される通信プロトコルを選択してください。
   aiAgentApiKey: AIエージェント APIキー
   aiAgentEndpoint: AIエージェント エンドポイント
   aiAgentEndpointDescription: Chat completionsのエンドポイントURL。
+  aiAgentApiProtocol: API プロトコル
   aiAgentApiProtocolDescription: ランチャーがエンドポイント呼び出しに使うリクエスト形式（OpenAI、Anthropic、Google スタイル）。
   aiAgentModel: AIエージェント モデル
   aiAgentModelDescription: Chat completionsリクエストで送信するモデル名。
+  aiAgentProviderTitle: AI プロバイダー
   useDesktopBackground: 現在のデスクトップ壁紙を使用
   customCss:
     advancedDescription: 独自のCSSでランチャーの現在のスタイルを上書きします。
@@ -2459,7 +2464,7 @@ setting:
   aiAgentBuiltin: 内蔵
   aiAgentCustom: カスタム
   agentControl: エージェント制御
-  agentControlDescription: "このコンピュータ上のループバック MCP サーバーです。ログインせず、アカウントトークンも読み取りません。\nローカルのクライアントはランチャーのインスタンスを使い、その中のファイルを編集できます。このカードには、組み込みエージェントの AI プロバイダー設定（API キー、モデル、エンドポイント、プロトコル）も含まれます。"
+  agentControlDescription: "組み込みエージェントの AI プロバイダーと、このコンピューター上のループバック MCP サーバーを設定します。\nサーバーはログインやアカウントトークンの読み取りを行いません。ローカルクライアントはランチャーのインスタンスを使用し、内部のファイルを編集できます。"
   agentControlEnabled: エージェント制御を有効にする
   agentControlEnabledDescription: ランチャーの実行中は 127.0.0.1 で待ち受けます。オフにするとサーバーは停止します。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED がこのスイッチを上書きします。
@@ -2468,6 +2473,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT がポート {port} を使用しています。
   agentControlEndpoint: エンドポイント
   agentControlEndpointOff: 待ち受けていません
+  agentControlServerTitle: MCP サーバー
   appImageUpdateMode: AppImage 更新管理方式
   appImageExternalMode: 外部マネージャー / 手動置換（デフォルト）
   appImageSelfMode: XMCL セルフマネージド（自身で AppImage を管理）

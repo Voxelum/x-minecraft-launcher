@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: Protocolo de API
   choiceTitle: Se detectaron múltiples perfiles de lanzamiento. Selecciona uno para importar.
   createTitle: Crear instancia
   serverTitle: Introduce la dirección de tu servidor
@@ -2092,16 +2093,20 @@ setting:
   advancedJavaOptions: Opciones avanzadas de Java
   advancedSettings: Configuración avanzada
   advancedSettingsHint: Zona de peligro — restablecer o administrar datos del lanzador
+  aiAgentApiProtocol: Protocolo de API
+  aiAgentApiProtocolDescription: Selecciona el protocolo de comunicación que usa el endpoint de agente personalizado.
   aiAgentApiKey: Clave API del Agente IA
   aiAgentApiKeyDescription: Configura un proveedor compatible con OpenAI, como OpenAI o una pasarela para Claude. La clave se almacena localmente en este dispositivo.
   aiAgentApiKeyPlaceholder: Clave API del proveedor de OpenAI o Claude
   aiAgentEndpoint: Endpoint del Agente IA
   aiAgentEndpointDescription: URL del endpoint de chat completions.
+  aiAgentApiProtocol: Protocolo de API
   aiAgentApiProtocolDescription: El formato de las solicitudes que el lanzador usa para llamar a tu endpoint (estilo OpenAI, Anthropic o Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 o claude-sonnet-4-5
   aiAgentModel: Modelo del Agente IA
   aiAgentModelDescription: Nombre del modelo a enviar en las solicitudes de chat completions.
+  aiAgentProviderTitle: Proveedor de IA
   apiSets:
     auto: Automático (Determinado por la red)
     official: Oficial (Mojang)
@@ -2426,7 +2431,7 @@ setting:
   aiAgentBuiltin: Integrado
   aiAgentCustom: Personalizado
   agentControl: Control del agente
-  agentControlDescription: "Servidor MCP de loopback en este equipo. No inicia sesión ni lee tokens de cuenta.\nUn cliente local puede usar las instancias del lanzador y editar archivos dentro de ellas. Esta tarjeta también contiene los ajustes del proveedor de IA (clave API, modelo, endpoint, protocolo) para el agente integrado."
+  agentControlDescription: "Configura el proveedor de IA del agente integrado y el servidor MCP de bucle local en este equipo.\nEl servidor no inicia sesión ni lee tokens de cuenta. Un cliente local puede usar las instancias del lanzador y editar archivos en su interior."
   agentControlEnabled: Activar el control del agente
   agentControlEnabledDescription: Escucha en 127.0.0.1 mientras el lanzador está en ejecución. Desactivarlo detiene el servidor.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED anula este interruptor.
@@ -2435,6 +2440,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT está usando el puerto {port}.
   agentControlEndpoint: Punto de conexión
   agentControlEndpointOff: Sin escucha
+  agentControlServerTitle: Servidor MCP
   useDesktopBackground: Usar el fondo de pantalla actual del escritorio
   appImageUpdateMode: Gestión de actualizaciones de AppImage
   appImageExternalMode: Gestor externo / reemplazo manual (predeterminado)

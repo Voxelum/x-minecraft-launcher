@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: بروتوكول API
   choiceTitle: تم اكتشاف ملفات تعريف تشغيل متعددة. الرجاء تحديد واحد لاستيراده.
   createTitle: إنشاء مثيل
   serverTitle: أدخل عنوان الخادم الخاص بك
@@ -2370,7 +2371,7 @@ setting:
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
   agentControl: التحكم بالوكيل
-  agentControlDescription: "خادم MCP حلقي على هذا الحاسوب. لا يسجّل الدخول ولا يقرأ رموز الحساب.\nيستطيع عميل محلي استخدام مثيلات المشغّل وتحرير الملفات داخلها. تحتوي هذه البطاقة أيضاً على إعدادات مزوّد الذكاء الاصطناعي (مفتاح API، النموذج، نقطة النهاية، البروتوكول) للوكيل المدمج."
+  agentControlDescription: "جهّز مزود الذكاء الاصطناعي للوكيل المدمج وخادم MCP حلقي على هذا الجهاز.\nالخادم لا يسجل الدخول ولا يقرأ رموز الحساب. يمكن للعميل المحلي استخدام نسخ المشغّل وتعديل الملفات داخلها."
   agentControlEnabled: تفعيل التحكم بالوكيل
   agentControlEnabledDescription: يستمع على 127.0.0.1 أثناء تشغيل المشغّل. إيقافه يوقف الخادم.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED يتجاوز هذا المفتاح.
@@ -2379,12 +2380,17 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT يستخدم المنفذ {port}.
   agentControlEndpoint: نقطة النهاية
   agentControlEndpointOff: لا يستمع
+  agentControlServerTitle: خادم MCP
+  aiAgentApiProtocol: بروتوكول API
+  aiAgentApiProtocolDescription: اختر بروتوكول الاتصال الذي تستخدمه نقطة agent المخصصة.
   aiAgentApiKey: مفتاح API لوكيل الذكاء الاصطناعي
   aiAgentEndpoint: نقطة نهاية وكيل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة نهاية إكمال المحادثات.
+  aiAgentApiProtocol: بروتوكول API
   aiAgentApiProtocolDescription: تنسيق الطلبات الذي يستخدمه المشغّل للاتصال بنقطة نهايتك (أسلوب OpenAI أو Anthropic أو Google).
   aiAgentModel: نموذج وكيل الذكاء الاصطناعي
   aiAgentModelDescription: اسم النموذج المطلوب إرساله في طلبات إكمال الدردشة.
+  aiAgentProviderTitle: مزود الذكاء الاصطناعي
   useDesktopBackground: استخدام خلفية سطح المكتب الحالية
   customCss:
     advancedDescription: تجاوز النمط الحالي للمشغّل باستخدام كود CSS الخاص بك.

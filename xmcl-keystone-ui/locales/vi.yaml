@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: Giao thức API
   choiceTitle: Đã phát hiện nhiều hồ sơ khởi chạy. Vui lòng chọn một hồ sơ để nhập.
   createTitle: Tạo phiên bản
   serverTitle: Nhập địa chỉ máy chủ của bạn
@@ -2134,16 +2135,20 @@ setting:
   advancedJavaOptions: Tùy chọn Java nâng cao
   advancedSettings: Cài đặt nâng cao
   advancedSettingsHint: Vùng nguy hiểm - đặt lại hoặc quản lý dữ liệu trình khởi chạy
+  aiAgentApiProtocol: Giao thức API
+  aiAgentApiProtocolDescription: Chọn giao thức truyền thông được endpoint agent tùy chỉnh sử dụng.
   aiAgentApiKey: Khóa API trợ lý AI
   aiAgentApiKeyDescription: Cấu hình một nhà cung cấp tương thích OpenAI, chẳng hạn OpenAI hoặc gateway cho Claude. Khóa được lưu trữ cục bộ trên thiết bị này.
   aiAgentApiKeyPlaceholder: Khóa API của nhà cung cấp OpenAI hoặc Claude
   aiAgentEndpoint: Máy chủ trợ lý AI (Endpoint)
   aiAgentEndpointDescription: URL endpoint cho việc hoàn thành chat.
+  aiAgentApiProtocol: Giao thức API
   aiAgentApiProtocolDescription: Định dạng yêu cầu mà launcher dùng để gọi endpoint của bạn (kiểu OpenAI, Anthropic hoặc Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 hoặc claude-sonnet-4-5
   aiAgentModel: Mô hình trợ lý AI
   aiAgentModelDescription: Tên mô hình gửi trong các yêu cầu hoàn thành chat.
+  aiAgentProviderTitle: Nhà cung cấp AI
   apiSets:
     auto: Tự động (Xác định theo mạng)
     official: Chính thức (Mojang)
@@ -2475,7 +2480,7 @@ setting:
   aiAgentBuiltin: Tích hợp sẵn
   aiAgentCustom: Tùy chỉnh
   agentControl: Điều khiển tác nhân
-  agentControlDescription: "Máy chủ MCP loopback trên máy tính này. Không đăng nhập và không đọc token tài khoản.\nClient cục bộ có thể dùng instance của launcher và sửa tệp bên trong. Thẻ này cũng chứa cài đặt nhà cung cấp AI (khóa API, model, endpoint, giao thức) cho agent tích hợp."
+  agentControlDescription: "Thiết lập nhà cung cấp AI cho tác nhân tích hợp và máy chủ MCP loopback trên máy tính này.\nMáy chủ không đăng nhập hay đọc token tài khoản. Khách hàng cục bộ có thể dùng instance của launcher và chỉnh sửa tệp bên trong."
   agentControlEnabled: Bật điều khiển tác nhân
   agentControlEnabledDescription: Lắng nghe trên 127.0.0.1 khi trình khởi chạy đang chạy. Tắt sẽ dừng máy chủ.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED ghi đè công tắc này.
@@ -2484,6 +2489,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT đang dùng cổng {port}.
   agentControlEndpoint: Điểm cuối
   agentControlEndpointOff: Không lắng nghe
+  agentControlServerTitle: Máy chủ MCP
   appImageUpdateMode: Quyền quản lý cập nhật AppImage
   appImageExternalMode: Trình quản lý bên ngoài / thay thế thủ công (mặc định)
   appImageSelfMode: XMCL tự quản lý (tôi sở hữu AppImage này)

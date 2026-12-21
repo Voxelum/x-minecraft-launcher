@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API 协议
   choiceTitle: |-
     我们发现多个启动配置文件。
     请选择其中的一项进行导入。
@@ -2221,6 +2222,8 @@ setting:
   advancedJavaOptions: 高级 Java 选项
   advancedSettings: 高级设置
   advancedSettingsHint: 危险区域 - 重置或管理启动器数据
+  aiAgentApiProtocol: API 协议
+  aiAgentApiProtocolDescription: 选择自定义智能体端点使用的通信协议。
   aiAgentApiKey: AI Agent API Key
   aiAgentApiKeyClear: 清除密钥
   aiAgentApiKeyDescription: 输入已配置的 OpenAI 兼容 Endpoint 所需的 API Key。密钥按 Endpoint 主机分别保存在本地设备。
@@ -2233,7 +2236,7 @@ setting:
   aiAgentBuiltin: 内置
   aiAgentCustom: 自定义
   agentControl: 代理控制
-  agentControlDescription: "此计算机上的回环 MCP 服务器。它不登录、不读取账户令牌。\n本地客户端可以使用启动器实例并编辑其中的文件。此卡片还包含内置代理的 AI 提供商设置（API 密钥、模型、端点、协议）。"
+  agentControlDescription: "配置内置智能体的 AI 服务商以及此计算机上的回环 MCP 服务器。\n服务器不会登录或读取账户令牌。本地客户端可以使用启动器实例并编辑其中的文件。"
   agentControlEnabled: 启用代理控制
   agentControlEnabledDescription: 启动器运行时在 127.0.0.1 上监听。关闭后服务器会停止。
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED 会覆盖此开关。
@@ -2242,13 +2245,16 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT 正在使用端口 {port}。
   agentControlEndpoint: 端点
   agentControlEndpointOff: 未在监听
+  agentControlServerTitle: MCP 服务器
   aiAgentEndpoint: AI Agent Endpoint
   aiAgentEndpointDescription: 聊天补全（chat completions）的 Endpoint 地址。
+  aiAgentApiProtocol: API 协议
   aiAgentApiProtocolDescription: 启动器调用你的端点时使用的请求格式（OpenAI、Anthropic 或 Google 风格）。
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 或 claude-sonnet-4-5
   aiAgentModel: AI Agent 模型
   aiAgentModelDescription: 请求聊天补全时使用的模型名。
+  aiAgentProviderTitle: AI 服务商
   apiSets:
     auto: 自动 (根据网络决定)
     official: 官方 (Mojang)

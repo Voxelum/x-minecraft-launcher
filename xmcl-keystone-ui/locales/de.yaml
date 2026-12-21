@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API-Protokoll
   choiceTitle: |-
     Es werden mehrere Startprofile erkannt.
     Wählen Sie eine zum Importieren aus.
@@ -2432,12 +2433,14 @@ setting:
     failed: Hintergrundbild konnte nicht festgelegt werden
   multiplayerTransport: Together-Übertragung
   multiplayerTransportDescription: Wähle die WebRTC-Implementierung für Together. Das Ändern trennt verbundene Teilnehmer.
+  aiAgentApiProtocol: API-Protokoll
+  aiAgentApiProtocolDescription: Wähle das Übertragungsprotokoll für den benutzerdefinierten Agent-Endpunkt.
   aiAgentApiKey: KI-Assistent API-Schlüssel
   aiAgentApiKeyNotNeeded: Kein API-Schlüssel erforderlich
   aiAgentApiKeyNotNeededHint: Für dieses Modell oder diesen Endpunkt ist kein API-Schlüssel erforderlich.
   aiAgentCustom: Benutzerdefinierter Anbieter
   agentControl: Agentensteuerung
-  agentControlDescription: "Loopback-MCP-Server auf diesem Computer. Er meldet sich nicht an und liest keine Konto-Token.\nEin lokaler Client kann die Instanzen des Launchers nutzen und Dateien darin bearbeiten. Diese Karte enthält außerdem die KI-Anbieter-Einstellungen (API-Schlüssel, Modell, Endpunkt, Protokoll) für den integrierten Agenten."
+  agentControlDescription: "Den KI-Anbieter für den integrierten Agenten und den Loopback-MCP-Server auf diesem Computer einrichten.\nDer Server meldet sich nicht an und liest keine Kontotokens. Ein lokaler Client kann Launcher-Instanzen nutzen und Dateien darin bearbeiten."
   agentControlEnabled: Agentensteuerung aktivieren
   agentControlEnabledDescription: Lauscht auf 127.0.0.1, solange der Launcher läuft. Ausschalten stoppt den Server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED überschreibt diesen Schalter.
@@ -2446,6 +2449,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT verwendet Port {port}.
   agentControlEndpoint: Endpunkt
   agentControlEndpointOff: Lauscht nicht
+  agentControlServerTitle: MCP-Server
   aiAgentEndpoint: API-Endpunkt
   aiAgentModel: Modellname
   customCss:
@@ -2466,8 +2470,10 @@ setting:
   aiAgentApiKeyStored: Schlüssel gespeichert – tippen zum Ersetzen
   aiAgentBuiltin: Integriert
   aiAgentEndpointDescription: Endpunkt-URL für Chat-Vervollständigungen.
+  aiAgentApiProtocol: API-Protokoll
   aiAgentApiProtocolDescription: Das Format der Anfragen, mit denen der Launcher deinen Endpunkt aufruft (OpenAI-, Anthropic- oder Google-Stil).
   aiAgentModelDescription: Modellname für Anfragen an die Chat-Vervollständigung.
+  aiAgentProviderTitle: KI-Anbieter
   useDesktopBackground: Aktuelles Desktop-Hintergrundbild verwenden
   appImageUpdateMode: AppImage-Update-Verwaltung
   appImageExternalMode: Externer Manager / manueller Austausch (Standard)

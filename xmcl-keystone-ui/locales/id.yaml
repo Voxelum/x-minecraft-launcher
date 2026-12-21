@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: Protokol API
   choiceTitle: Beberapa profil peluncuran terdeteksi. Silakan pilih salah satu untuk diimpor.
   createTitle: Buat Instans
   serverTitle: Masukkan alamat server Anda
@@ -2134,16 +2135,20 @@ setting:
   advancedJavaOptions: Opsi Java Lanjutan
   advancedSettings: Pengaturan Lanjutan
   advancedSettingsHint: Zona bahaya - atur ulang atau kelola data peluncur
+  aiAgentApiProtocol: Protokol API
+  aiAgentApiProtocolDescription: Pilih protokol komunikasi yang digunakan endpoint agen kustom.
   aiAgentApiKey: Kunci API Agen AI
   aiAgentApiKeyDescription: Konfigurasikan penyedia yang kompatibel dengan OpenAI, seperti OpenAI atau gateway untuk Claude. Kunci disimpan secara lokal di perangkat ini.
   aiAgentApiKeyPlaceholder: Kunci API penyedia OpenAI atau Claude
   aiAgentEndpoint: Endpoint Agen AI
   aiAgentEndpointDescription: URL endpoint pelengkap obrolan.
+  aiAgentApiProtocol: Protokol API
   aiAgentApiProtocolDescription: Format permintaan yang launcher gunakan untuk memanggil endpoint kamu (gaya OpenAI, Anthropic, atau Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 atau claude-sonnet-4-5
   aiAgentModel: Model Agen AI
   aiAgentModelDescription: Nama model untuk dikirim dalam permintaan pelengkap obrolan.
+  aiAgentProviderTitle: Provider AI
   apiSets:
     auto: Otomatis (Tentukan berdasarkan jaringan)
     official: Resmi (Mojang)
@@ -2475,7 +2480,7 @@ setting:
   aiAgentBuiltin: Bawaan
   aiAgentCustom: Kustom
   agentControl: Kontrol agen
-  agentControlDescription: "Server MCP loopback di komputer ini. Tidak masuk dan tidak membaca token akun.\nKlien lokal dapat memakai instansi peluncur dan menyunting berkas di dalamnya. Kartu ini juga berisi pengaturan penyedia AI (kunci API, model, endpoint, protokol) untuk agen bawaan."
+  agentControlDescription: "Siapkan provider AI untuk agen bawaan dan server MCP loopback di komputer ini.\nServer tidak login atau membaca token akun. Klien lokal dapat menggunakan instance launcher dan mengedit file di dalamnya."
   agentControlEnabled: Aktifkan kontrol agen
   agentControlEnabledDescription: Mendengarkan di 127.0.0.1 saat peluncur berjalan. Mematikannya menghentikan server.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED menimpa sakelar ini.
@@ -2484,6 +2489,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT memakai port {port}.
   agentControlEndpoint: Titik akhir
   agentControlEndpointOff: Tidak mendengarkan
+  agentControlServerTitle: Server MCP
   appImageUpdateMode: Kepemilikan pembaruan AppImage
   appImageExternalMode: Pengelola eksternal / penggantian manual (default)
   appImageSelfMode: Dikelola mandiri oleh XMCL (saya mengelola AppImage ini)

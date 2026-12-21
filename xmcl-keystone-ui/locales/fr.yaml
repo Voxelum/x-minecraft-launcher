@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: Protocole d’API
   choiceTitle: |-
     Plusieurs profils de lancement détectés.
     Veuillez en sélectionner un à importer.
@@ -2451,7 +2452,7 @@ setting:
   aiAgentBuiltin: Intégré
   aiAgentCustom: Personnalisé
   agentControl: Contrôle de l’agent
-  agentControlDescription: "Serveur MCP en boucle locale sur cet ordinateur. Il ne se connecte pas et ne lit pas les jetons de compte.\nUn client local peut utiliser les instances du lanceur et modifier les fichiers qu’elles contiennent. Cette carte contient aussi les réglages du fournisseur d’IA (clé API, modèle, point de terminaison, protocole) pour l’agent intégré."
+  agentControlDescription: "Configurez le fournisseur d’IA de l’agent intégré et le serveur MCP local sur cet ordinateur.\nLe serveur ne se connecte pas et ne lit pas les jetons de compte. Un client local peut utiliser les instances du lanceur et modifier les fichiers à l’intérieur."
   agentControlEnabled: Activer le contrôle de l’agent
   agentControlEnabledDescription: Écoute sur 127.0.0.1 tant que le lanceur fonctionne. Le désactiver arrête le serveur.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED remplace cet interrupteur.
@@ -2460,13 +2461,18 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT utilise le port {port}.
   agentControlEndpoint: Point de terminaison
   agentControlEndpointOff: N’écoute pas
+  agentControlServerTitle: Serveur MCP
   useDesktopBackground: Utiliser le fond d'écran actuel du bureau
+  aiAgentApiProtocol: Protocole d’API
+  aiAgentApiProtocolDescription: Sélectionnez le protocole de communication utilisé par le point d'accès d'agent personnalisé.
   aiAgentApiKey: Clé API de l'agent IA
   aiAgentEndpoint: Endpoint de l'agent IA
   aiAgentEndpointDescription: URL du point de terminaison de complétion de chat.
+  aiAgentApiProtocol: Protocole d’API
   aiAgentApiProtocolDescription: Le format des requêtes que le lanceur envoie à votre point de terminaison (style OpenAI, Anthropic ou Google).
   aiAgentModel: Modèle de l'agent IA
   aiAgentModelDescription: Nom du modèle à envoyer dans les requêtes de complétion de chat.
+  aiAgentProviderTitle: Fournisseur d'IA
   customCss:
     advancedDescription: Personnalisez le style du lanceur avec votre propre CSS.
     assistantHint: Décrivez l'apparence souhaitée et j'écrirai le CSS pour vous.

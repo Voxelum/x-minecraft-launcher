@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API-protokoll
   choiceTitle: Több profil észlelve. Válassz egyet az importáláshoz.
   createTitle: Példány létrehozása
   serverTitle: Add meg a kiszolgáló címét
@@ -2389,12 +2390,14 @@ setting:
     failed: Nem sikerült beállítani a háttérképet
   multiplayerTransport: Together adatátvitel
   multiplayerTransportDescription: Válaszd ki a Together által használt WebRTC implementációt. A módosítás lekapcsolja az aktív résztvevőket.
+  aiAgentApiProtocol: API-protokoll
+  aiAgentApiProtocolDescription: Válaszd ki a custom agent végpont által használt protokollt.
   aiAgentApiKey: MI-asszisztens API-kulcs
   aiAgentApiKeyNotNeeded: Nincs szükség API-kulcsra
   aiAgentApiKeyNotNeededHint: Ehhez a modellhez vagy végponthoz nincs szükség API-kulcsra.
   aiAgentCustom: Egyéni szolgáltató
   agentControl: Ügynökvezérlés
-  agentControlDescription: "Loopback MCP-kiszolgáló ezen a számítógépen. Nem jelentkezik be, és nem olvassa a fióktokeneket.\nEgy helyi kliens használhatja az indító példányait, és szerkesztheti a bennük lévő fájlokat. Ez a karta tartalmazza a beépített ügynök AI-szolgáltató beállításait is (API-kulcs, modell, végpont, protokoll)."
+  agentControlDescription: "Állítsa be a beépített ágens AI-szolgáltatóját és a loopback MCP-kiszolgálót ezen a gépen.\nA kiszolgáló nem jelentkezik be és nem olvas fióktokeneket. A helyi kliens használhatja a launcherpéldányokat és szerkesztheti a bennük lévő fájlokat."
   agentControlEnabled: Ügynökvezérlés engedélyezése
   agentControlEnabledDescription: A 127.0.0.1 címen figyel, amíg az indító fut. Kikapcsolása leállítja a kiszolgálót.
   agentControlEnabledEnv: Az XMCL_AGENT_CONTROL_ENABLED felülírja ezt a kapcsolót.
@@ -2403,6 +2406,7 @@ setting:
   agentControlPortEnv: Az XMCL_AGENT_CONTROL_PORT a(z) {port} portot használja.
   agentControlEndpoint: Végpont
   agentControlEndpointOff: Nem figyel
+  agentControlServerTitle: MCP-kiszolgáló
   aiAgentEndpoint: API végpont
   aiAgentModel: Modell neve
   customCss:
@@ -2423,8 +2427,10 @@ setting:
   aiAgentApiKeyStored: Kulcs elmentve — írj a cseréhez
   aiAgentBuiltin: Beépített
   aiAgentEndpointDescription: Chat completions végpont URL címe.
+  aiAgentApiProtocol: API-protokoll
   aiAgentApiProtocolDescription: A formátum, amelyet az indító a végpontod hívásához használ (OpenAI-, Anthropic- vagy Google-stílus).
   aiAgentModelDescription: A chat completion kérésekben küldendő modell neve.
+  aiAgentProviderTitle: AI-szolgáltató
   useDesktopBackground: Jelenlegi asztali háttérkép használata
   devModeLabel: Fejlesztői mód
   livePreview: Élő előnézet

@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API Protokolü
   choiceTitle: Birden fazla başlatma profili algılandı. Lütfen içe aktarmak için birini seçin.
   createTitle: Örnek Oluştur
   serverTitle: Sunucu adresini girin
@@ -2236,16 +2237,20 @@ setting:
   aboutLicense: MIT LİSANSI
   aboutLicenseInfo: Windows'ta ücretsiz kod imzalama SignPath.io tarafından, sertifika ise SignPath Foundation tarafından sağlanmaktadır
   aboutSponsors: 😇 Sponsorlar 😇
+  aiAgentApiProtocol: API Protokolü
+  aiAgentApiProtocolDescription: Özel ajan uç noktasının kullandığı iletişim protokolünü seçin.
   aiAgentApiKey: Yapay Zeka Temsilcisi API Anahtarı
   aiAgentApiKeyDescription: OpenAI veya Claude için bir ağ geçidi gibi OpenAI uyumlu bir sağlayıcı yapılandırın. Anahtar bu cihazda yerel olarak saklanır.
   aiAgentApiKeyPlaceholder: OpenAI veya Claude sağlayıcısı API anahtarı
   aiAgentEndpoint: Yapay Zeka Temsilcisi Uç Noktası
   aiAgentEndpointDescription: Sohbet tamamlama uç noktası URL'si.
+  aiAgentApiProtocol: API Protokolü
   aiAgentApiProtocolDescription: Launcher’ın uç noktanızı çağırırken kullandığı istek biçimi (OpenAI, Anthropic veya Google tarzı).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 veya claude-sonnet-4-5
   aiAgentModel: Yapay Zeka Temsilcisi Modeli
   aiAgentModelDescription: Sohbet tamamlama isteklerinde gönderilecek model adı.
+  aiAgentProviderTitle: Yapay Zekâ Sağlayıcısı
   useDesktopBackground: Mevcut masaüstü duvar kağıdını kullan
   customCss:
     advancedDescription: Başlatıcının mevcut stilini kendi CSS'nizle geçersiz kılın.
@@ -2274,7 +2279,7 @@ setting:
   aiAgentBuiltin: Yerleşik
   aiAgentCustom: Özel
   agentControl: Ajan denetimi
-  agentControlDescription: "Bu bilgisayarda döngüsel (loopback) MCP sunucusu. Oturmaz ve hesap belirteçlerini okumaz.\nYerel istemci başlatıcı örneklerini kullanıp içindeki dosyaları düzenleyebilir. Bu kart ayrıca yerleşik ajan için AI sağlayıcı ayarlarını (API anahtarı, model, uç nokta, protokol) içerir."
+  agentControlDescription: "Yerleşik ajanın yapay zekâ sağlayıcısını ve bu bilgisayardaki loopback MCP sunucusunu yapılandırın.\nSunucu oturum açmaz veya hesap belirteçlerini okumaz. Yerel istemci başlatıcı örneklerini kullanıp içindeki dosyaları düzenleyebilir."
   agentControlEnabled: Ajan denetimini aç
   agentControlEnabledDescription: Başlatıcı çalışırken 127.0.0.1 üzerinde dinler. Kapatmak sunucuyu durdurur.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED bu anahtarı geçersiz kılar.
@@ -2283,6 +2288,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT {port} portunu kullanıyor.
   agentControlEndpoint: Uç nokta
   agentControlEndpointOff: Dinlemiyor
+  agentControlServerTitle: MCP Sunucusu
   appImageUpdateMode: AppImage güncelleme sahipliği
   appImageExternalMode: Harici yönetici / manuel değişim (varsayılan)
   appImageSelfMode: XMCL tarafından yönetilen (bu AppImage bana ait)

@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: API 프로토콜
   choiceTitle: 여러 개의 실행 프로필이 감지되었습니다. 하나를 선택하여 가져오세요.
   createTitle: 인스턴스 생성
   serverTitle: 서버 주소를 입력하세요.
@@ -2235,16 +2236,20 @@ setting:
     successGlobal: 배경 이미지가 업데이트되었습니다.
     successInstance: 인스턴스 배경 이미지가 업데이트되었습니다.
     failed: 배경 이미지 설정에 실패했습니다
+  aiAgentApiProtocol: API 프로토콜
+  aiAgentApiProtocolDescription: 사용자 지정 에이전트 엔드포인트에서 사용하는 통신 프로토콜을 선택하세요.
   aiAgentApiKey: AI 에이전트 API 키
   aiAgentApiKeyDescription: OpenAI 또는 Claude용 게이트웨이처럼 OpenAI와 호환되는 제공자를 설정합니다. 키는 이 기기에 로컬로 저장됩니다.
   aiAgentApiKeyPlaceholder: OpenAI 또는 Claude 제공자 API 키
   aiAgentEndpoint: AI 에이전트 엔드포인트
   aiAgentEndpointDescription: 채팅 완성 엔드포인트 URL입니다.
+  aiAgentApiProtocol: API 프로토콜
   aiAgentApiProtocolDescription: 런처가 엔드포인트를 호출할 때 사용하는 요청 형식(OpenAI, Anthropic 또는 Google 스타일).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 또는 claude-sonnet-4-5
   aiAgentModel: AI 에이전트 모델
   aiAgentModelDescription: 채팅 완성 요청 시 전송할 모델 이름입니다.
+  aiAgentProviderTitle: AI 프로바이더
   useDesktopBackground: 현재 바탕화면 배경 이미지 사용
   customCss:
     advancedDescription: 사용자 지정 CSS로 런처의 현재 스타일을 덮어씁니다.
@@ -2269,7 +2274,7 @@ setting:
   aiAgentBuiltin: 내장
   aiAgentCustom: 사용자 지정
   agentControl: 에이전트 제어
-  agentControlDescription: "이 컴퓨터의 루프백 MCP 서버입니다. 로그인하지 않으며 계정 토큰을 읽지 않습니다.\n로컬 클라이언트는 런처 인스턴스를 사용하고 그 안의 파일을 편집할 수 있습니다. 이 카드에는 내장 에이전트의 AI 제공자 설정(API 키, 모델, 엔드포인트, 프로토콜)도 포함되어 있습니다."
+  agentControlDescription: "내장 에이전트의 AI 프로바이더와 이 컴퓨터의 루프백 MCP 서버를 설정합니다.\n서버는 로그인하거나 계정 토큰을 읽지 않습니다. 로컬 클라이언트는 런처 인스턴스를 사용하고 내부 파일을 편집할 수 있습니다."
   agentControlEnabled: 에이전트 제어 사용
   agentControlEnabledDescription: 런처가 실행되는 동안 127.0.0.1에서 수신합니다. 끄면 서버가 중지됩니다.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED가 이 스위치를 덮어씁니다.
@@ -2278,6 +2283,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT가 {port} 포트를 사용 중입니다.
   agentControlEndpoint: 엔드포인트
   agentControlEndpointOff: 수신 중이 아님
+  agentControlServerTitle: MCP 서버
   appImageUpdateMode: AppImage 업데이트 관리 방식
   appImageExternalMode: 외부 관리자 / 수동 교체 (기본값)
   appImageSelfMode: XMCL 자체 관리 (사용자가 직접 AppImage 관리)

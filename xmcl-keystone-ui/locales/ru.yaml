@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: Протокол API
   choiceTitle: >-
     Обнаружено несколько профилей запуска. Пожалуйста, выберите один для импорта.
   createTitle: Создать экземпляр
@@ -1508,7 +1509,7 @@ serverStatus:
   timeout: Вышло время подключения к серверу!
 setting:
   agentControl: Управление агентом
-  agentControlDescription: "Локальный (loopback) MCP-сервер на этом компьютере. Он не входит в систему и не читает токены учётных записей.\nЛокальный клиент может использовать экземпляры лончера и редактировать файлы в них. Эта карточка также содержит настройки ИИ-провайдера (API-ключ, модель, конечная точка, протокол) для встроенного агента."
+  agentControlDescription: "Настройте провайдера ИИ встроенного агента и loopback-сервер MCP на этом компьютере.\nСервер не входит в систему и не читает токены учётных записей. Локальный клиент может использовать экземпляры лончера и редактировать файлы в них."
   agentControlEnabled: Включить управление агентом
   agentControlEnabledDescription: Слушает 127.0.0.1, пока лаунчер запущен. Выключение останавливает сервер.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED переопределяет этот переключатель.
@@ -1517,6 +1518,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT использует порт {port}.
   agentControlEndpoint: Конечная точка
   agentControlEndpointOff: Не слушает
+  agentControlServerTitle: Сервер MCP
   appImageExternalUpdateHint: Если приложение установлено через менеджер приложений, обновляйте его там и сохраняйте внешний режим. Иначе самостоятельно замените AppImage по текущему пути. Во внешнем режиме XMCL не скачивает и не устанавливает обновления, а также не изменяет записи менеджера приложений или ярлыки рабочего стола.
   appImageSelfUpdateHint: Выбирайте самостоятельное управление только для AppImage, которым управляете вы сами, а не менеджер приложений. Для встроенных обновлений нужен абсолютный путь к AppImage без номера версии в имени файла (например, xmcl.AppImage). Если имя содержит версию, например 0.73.0, закройте XMCL, самостоятельно переименуйте файл, измените свой ярлык рабочего стола на этот постоянный путь и снова запустите приложение. До этого обновления выполняются вручную. XMCL не переименует файлы за вас. После смены режима снова проверьте наличие обновлений.
   themeStore:
@@ -1542,16 +1544,20 @@ setting:
   advancedJavaOptions: Расширенные параметры Java
   advancedSettings: Расширенные настройки
   advancedSettingsHint: Опасная зона - сброс или управление данными лаунчера
+  aiAgentApiProtocol: Протокол API
+  aiAgentApiProtocolDescription: Выберите протокол связи, который использует пользовательская конечная точка агента.
   aiAgentApiKey: API-ключ AI Agent
   aiAgentApiKeyDescription: Настройте OpenAI-совместимого провайдера, например OpenAI или gateway для Claude. Ключ хранится локально на этом устройстве.
   aiAgentApiKeyPlaceholder: API-ключ провайдера OpenAI или Claude
   aiAgentEndpoint: Endpoint AI Agent
   aiAgentEndpointDescription: URL endpoint для chat completions.
+  aiAgentApiProtocol: Протокол API
   aiAgentApiProtocolDescription: Формат запросов, которые лончер использует для вызова вашего endpoint (в стиле OpenAI, Anthropic или Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 или claude-sonnet-4-5
   aiAgentModel: Модель AI Agent
   aiAgentModelDescription: Имя модели для запросов chat completion.
+  aiAgentProviderTitle: Поставщик ИИ
   apiSets:
     auto: Автоматически (определяется сетью)
     official: Официальный (Mojang)

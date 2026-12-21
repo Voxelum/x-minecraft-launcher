@@ -1,4 +1,5 @@
 AppAddInstanceDialog:
+  aiAgentApiProtocol: بروتوكول API
   choiceTitle: تم اكتشاف ملفات تعريف تشغيل متعددة. يرجى اختيار واحد لاستيراده.
   createTitle: إنشاء نسخة
   serverTitle: أدخل عنوان السيرفر بتاعك
@@ -2132,16 +2133,20 @@ setting:
   advancedJavaOptions: خيارات جافا المتقدمة
   advancedSettings: الإعدادات المتقدمة
   advancedSettingsHint: منطقة خطر - إعادة ضبط أو إدارة بيانات اللانشر
+  aiAgentApiProtocol: بروتوكول API
+  aiAgentApiProtocolDescription: اختر بروتوكول الاتصال الذي تستخدمه نقطة agent المخصصة.
   aiAgentApiKey: مفتاح API لعميل الذكاء الاصطناعي
   aiAgentApiKeyDescription: اضبط موفر متوافق مع OpenAI، زي OpenAI أو بوابة لـ Claude. المفتاح بيتحفظ محلياً على جهازك.
   aiAgentApiKeyPlaceholder: مفتاح API لموفر OpenAI أو Claude
   aiAgentEndpoint: نقطة اتصال (Endpoint) عميل الذكاء الاصطناعي
   aiAgentEndpointDescription: عنوان URL لنقطة اتصال إكمال الدردشة (Chat completions).
+  aiAgentApiProtocol: بروتوكول API
   aiAgentApiProtocolDescription: فورمة الطلبات اللي بيستخدمها اللانشر عشان يكلم الـ endpoint بتاعك (أسلوب OpenAI أو Anthropic أو Google).
   aiAgentEndpointPlaceholder: https://api.openai.com/v1/chat/completions
   aiAgentModelPlaceholder: gpt-5.6 أو claude-sonnet-4-5
   aiAgentModel: موديل (Model) عميل الذكاء الاصطناعي
   aiAgentModelDescription: اسم الموديل اللي بيتبعت في طلبات الدردشة.
+  aiAgentProviderTitle: مزود الذكاء الاصطناعي
   apiSets:
     auto: تلقائي (يتحدد حسب الشبكة)
     official: الرسمي (Mojang)
@@ -2473,7 +2478,7 @@ setting:
   aiAgentBuiltin: مدمج (Built-in)
   aiAgentCustom: مخصص
   agentControl: التحكم في الوكيل
-  agentControlDescription: "سيرفر MCP محلي على الجهاز ده. مش بيعمل تسجيل دخول ومش بيقرأ توكنات الحساب.\nالعميل المحلي يقدر يستخدم نسخ اللانشر ويعدل الملفات جواها. البطاقة دي فيها كمان إعدادات مزوّد الذكاء الاصطناعي (مفتاح API، الموديل، الـ endpoint، البروتوكول) للوكيل المدمج."
+  agentControlDescription: "جهّز مزود الذكاء الاصطناعي للوكيل المدمج وخادم MCP حلقي على هذا الجهاز.\nالخادم لا يسجل الدخول ولا يقرأ رموز الحساب. يمكن للعميل المحلي استخدام نسخ المشغّل وتعديل الملفات داخلها."
   agentControlEnabled: تفعيل التحكم في الوكيل
   agentControlEnabledDescription: بيسمع على 127.0.0.1 واللانشر شغال. لو قفلته السيرفر هيقف.
   agentControlEnabledEnv: XMCL_AGENT_CONTROL_ENABLED بيلغي المفتاح ده.
@@ -2482,6 +2487,7 @@ setting:
   agentControlPortEnv: XMCL_AGENT_CONTROL_PORT بيستخدم المنفذ {port}.
   agentControlEndpoint: نقطة النهاية
   agentControlEndpointOff: مش بيسمع
+  agentControlServerTitle: خادم MCP
   appImageUpdateMode: إدارة تحديثات AppImage
   appImageExternalMode: مدير خارجي / استبدال يدوي (افتراضي)
   appImageSelfMode: مُدار ذاتيًا بواسطة XMCL (أنا أمتلك هذا الـ AppImage)

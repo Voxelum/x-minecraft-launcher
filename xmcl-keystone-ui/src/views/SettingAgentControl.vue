@@ -1,47 +1,201 @@
 <template>
-  <SettingCard>
-    <SettingItemSwitcher
-      v-model="enabled"
-      data-testid="agent-control-enabled"
-      :disabled="status?.enabledSource === 'env'"
-      :title="t('setting.agentControlEnabled')"
-      :description="enabledDescription"
-      icon="power_settings_new"
-    />
-    <v-divider class="my-3" />
-    <SettingItem :title="t('setting.agentControlPort')" :description="portDescription">
-      <template #action>
-        <v-text-field
-          v-model.number="port"
-          data-testid="agent-control-port"
-          type="number"
-          min="0"
-          max="65535"
-          :label="t('setting.agentControlPort')"
-          density="compact"
-          variant="outlined"
-          hide-details
-          style="max-width: 140px"
-          :disabled="status?.portSource === 'env'"
-          @update:model-value="onPort"
-        />
-      </template>
-    </SettingItem>
-    <v-divider class="my-3" />
-    <SettingItem
-      :title="t('setting.agentControlEndpoint')"
-      :description="status?.endpoint || t('setting.agentControlEndpointOff')"
-    />
-  </SettingCard>
+  <div class="flex flex-col gap-4">
+    <!-- LLM provider credentials for the built-in agent -->
+    <SettingCard :title="t('setting.aiAgentProviderTitle')" icon="smart_toy">
+      <SettingItem
+        :title="t('setting.aiAgentApiKey')"
+        :description="t('setting.aiAgentApiKeyDescription')"
+      >
+        <template #title>
+          <v-icon start size="small" color="primary">key</v-icon>
+          {{ t('setting.aiAgentApiKey') }}
+          <v-chip v-if="agentProviderMode === 'builtin'" size="x-small" class="ml-2">
+            {{ t('setting.aiAgentBuiltin') }}
+          </v-chip>
+          <v-chip v-else-if="agentConfigured && !isLocalAgent" size="x-small" color="success" class="ml-2">
+            <v-icon start size="x-small">check_circle</v-icon>
+            {{ t('setting.aiAgentApiKeySaved') }}
+          </v-chip>
+        </template>
+        <template #action>
+          <v-text-field
+            data-testid="agent-api-key"
+            :model-value="agentApiKey"
+            :type="showAgentApiKey ? 'text' : 'password'"
+            variant="outlined"
+            density="compact"
+            class="setting-item-input"
+            hide-details="auto"
+            :disabled="agentProviderMode === 'builtin'"
+            :error-messages="agentSettingsError"
+            :placeholder="
+              agentConfigured ? t('setting.aiAgentApiKeyStored') : t('setting.aiAgentApiKeyEmpty')
+            "
+            :loading="clearingAgentKey"
+            @update:model-value="updateAgentApiKey($event ?? '')"
+          >
+            <template #append-inner>
+              <!-- The stored key is never read back, so the toggle only has
+                      something to reveal while the user is typing a new one. -->
+              <v-btn
+                v-if="agentApiKey"
+                icon
+                variant="text"
+                size="small"
+                @click="showAgentApiKey = !showAgentApiKey"
+              >
+                <v-icon>{{ showAgentApiKey ? 'visibility_off' : 'visibility' }}</v-icon>
+              </v-btn>
+              <!-- Stands in for the built-in `clearable` affordance, which only
+                      appears while the field holds text and so could never reach a
+                      saved key (the field is empty once the key is stored). -->
+              <v-btn
+                v-if="agentProviderMode === 'custom' && (agentApiKey || agentConfigured)"
+                data-testid="agent-api-key-clear"
+                icon
+                variant="text"
+                size="small"
+                :disabled="clearingAgentKey"
+                :title="t('setting.aiAgentApiKeyClear')"
+                @click="onClearAgentApiKey"
+              >
+                <v-icon>close</v-icon>
+              </v-btn>
+            </template>
+          </v-text-field>
+        </template>
+      </SettingItem>
+
+      <v-divider class="my-3" />
+
+      <SettingItem
+        :title="t('setting.aiAgentModel')"
+        :description="t('setting.aiAgentModelDescription')"
+      >
+        <template #title>
+          <v-icon start size="small" color="primary">tune</v-icon>
+          {{ t('setting.aiAgentModel') }}
+        </template>
+        <template #action>
+          <v-text-field
+            v-model="agentModel"
+            variant="outlined"
+            density="compact"
+            class="setting-item-input"
+            hide-details
+            :placeholder="
+              agentProviderMode === 'custom'
+                ? t('setting.aiAgentModelPlaceholder')
+                : agentResolvedModel
+            "
+          />
+        </template>
+      </SettingItem>
+
+      <v-divider class="my-3" />
+
+      <SettingItem
+        :title="t('setting.aiAgentEndpoint')"
+        :description="t('setting.aiAgentEndpointDescription')"
+      >
+        <template #title>
+          <v-icon start size="small" color="primary">link</v-icon>
+          {{ t('setting.aiAgentEndpoint') }}
+        </template>
+        <template #action>
+          <v-text-field
+            v-model="agentEndpoint"
+            variant="outlined"
+            density="compact"
+            class="setting-item-input"
+            hide-details
+            :placeholder="
+              agentProviderMode === 'custom'
+                ? t('setting.aiAgentEndpointPlaceholder')
+                : agentResolvedEndpoint
+            "
+          />
+        </template>
+      </SettingItem>
+
+      <v-divider class="my-3" />
+
+      <SettingItem :title="t('setting.aiAgentApiProtocol')" :description="t('setting.aiAgentApiProtocolDescription')">
+        <template #title>
+          <v-icon start size="small" color="primary">api</v-icon>
+          {{ t('setting.aiAgentApiProtocol') }}
+        </template>
+        <template #action>
+          <v-select
+            v-model="agentApi"
+            :items="agentApiItems"
+            item-title="title"
+            item-value="value"
+            variant="outlined"
+            density="compact"
+            class="setting-item-input"
+            hide-details
+            :disabled="agentProviderMode === 'builtin'"
+          />
+        </template>
+      </SettingItem>
+    </SettingCard>
+
+    <!-- Loopback MCP server exposure -->
+    <SettingCard :title="t('setting.agentControlServerTitle')" icon="dns">
+      <SettingItemSwitcher
+        v-model="enabled"
+        data-testid="agent-control-enabled"
+        :disabled="status?.enabledSource === 'env'"
+        :title="t('setting.agentControlEnabled')"
+        :description="enabledDescription"
+        icon="power_settings_new"
+      />
+      <v-divider class="my-3" />
+      <SettingItem :title="t('setting.agentControlPort')" :description="portDescription">
+        <template #title>
+          <v-icon start size="small" color="primary">cable</v-icon>
+          {{ t('setting.agentControlPort') }}
+        </template>
+        <template #action>
+          <v-text-field
+            v-model.number="port"
+            data-testid="agent-control-port"
+            type="number"
+            min="0"
+            max="65535"
+            :label="t('setting.agentControlPort')"
+            density="compact"
+            variant="outlined"
+            hide-details
+            style="max-width: 140px"
+            :disabled="status?.portSource === 'env'"
+            @update:model-value="onPort"
+          />
+        </template>
+      </SettingItem>
+      <v-divider class="my-3" />
+      <SettingItem
+        :title="t('setting.agentControlEndpoint')"
+        :description="status?.endpoint || t('setting.agentControlEndpointOff')"
+      >
+        <template #title>
+          <v-icon start size="small" color="primary">lan</v-icon>
+          {{ t('setting.agentControlEndpoint') }}
+        </template>
+      </SettingItem>
+    </SettingCard>
+  </div>
 </template>
 
 <script lang="ts" setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { AgentControlServiceKey, type AgentControlStatus } from '@xmcl/runtime-api'
+import { AgentControlServiceKey, isLocalAgentEndpoint, type AgentControlStatus, type AgentProviderApi } from '@xmcl/runtime-api'
 import { useService } from '@/composables'
 import { injection } from '@/util/inject'
 import { kSettingsState } from '@/composables/setting'
+import { useAgentSettings } from '@/composables/agent/settings'
 import SettingCard from '@/components/SettingCard.vue'
 import SettingItem from '@/components/SettingItem.vue'
 import SettingItemSwitcher from '@/components/SettingItemSwitcher.vue'
@@ -87,4 +241,51 @@ async function refresh() {
 
 onMounted(refresh)
 watch(() => [state.value?.agentControlEnabled, state.value?.agentControlPort], refresh)
+
+// LLM provider configuration for the built-in agent (moved here from the
+// General card so all agent-related settings live in one section).
+const {
+  apiKey: agentApiKey,
+  endpoint: agentEndpoint,
+  model: agentModel,
+  api: agentApi,
+  configured: agentConfigured,
+  mode: agentProviderMode,
+  error: agentSettingsError,
+  resolvedEndpoint: agentResolvedEndpoint,
+  resolvedModel: agentResolvedModel,
+  updateApiKey: updateAgentApiKey,
+  clearApiKey: clearAgentApiKey,
+} = useAgentSettings()
+const isLocalAgent = computed(() => isLocalAgentEndpoint(agentEndpoint.value))
+const agentApiItems: Array<{ title: string; value: AgentProviderApi }> = [
+  { title: 'OpenAI Chat Completions', value: 'openai-completions' },
+  { title: 'OpenAI Responses', value: 'openai-responses' },
+  { title: 'Anthropic Messages', value: 'anthropic-messages' },
+  { title: 'Google Generative AI', value: 'google-generative-ai' },
+]
+const showAgentApiKey = ref(false)
+// Re-hide the key when the field empties (provider switch, or the user cleared it)
+// so the next key typed does not start out visible.
+watch(agentApiKey, (value) => {
+  if (!value) showAgentApiKey.value = false
+})
+
+const clearingAgentKey = ref(false)
+/** Clear the field and forget whatever key is stored for the current provider. */
+async function onClearAgentApiKey() {
+  clearingAgentKey.value = true
+  try {
+    await clearAgentApiKey()
+  } finally {
+    clearingAgentKey.value = false
+  }
+}
 </script>
+
+<style scoped>
+.setting-item-input {
+  min-width: 320px;
+  max-width: 460px;
+}
+</style>
