@@ -25,6 +25,7 @@ import {
   type InstanceService as IInstanceService,
   type SharedState,
 } from '@xmcl/runtime-api'
+import { writeFile as writeFileAtomically } from 'atomically'
 import { randomUUID } from 'crypto'
 import { scanLinkedDirectoryPath, type DiscoveredInstance } from './linkedDirectoryScanner'
 import { AnyError, isSystemError } from '@xmcl/utils'
@@ -49,6 +50,10 @@ const INSTANCES_FOLDER = 'instances'
 // A broken sidebar layout must not invalidate the registry of external instances.
 const startupSchema = InstancesSchema.extend({ groups: InstancesSchema.shape.groups.catch([]) })
 
+function mapGroupPaths(groups: InstanceState['groups'], map: (path: string) => string) {
+  return groups.map(g => typeof g === 'string' ? map(g) : { ...g, instances: g.instances.map(map) })
+}
+
 /**
  * Provide instance splitting service. It can split the game into multiple environment and dynamically deploy the resource to run.
  */
@@ -66,7 +71,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   // managed folders, external instances cannot be rediscovered by readdir.
   #deniedExternalPaths = new Set<string>()
   #deniedLayout: InstanceState['groups'] = []
-  #registryReadError?: Error
+  #registryError?: Error
   #pendingDiscovered = new Map<string, { dirId: string; item: DiscoveredInstance }>()
   #metadataWriter?: RestoreWriter
   private selectedInstance = ''
@@ -92,17 +97,20 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         await recoverRestore(app)
         const instancesPath = join(this.app.appDataPath, 'instances.json')
         const legacyInstancesPath = this.getPath('instances.json')
+        let fromLegacyRoot = false
         const instanceConfig = await readJson(instancesPath)
-          .catch((e) => {
+          .catch(async (e) => {
             if (!isSystemError(e) || e.code !== ENOENT_ERROR || legacyInstancesPath === instancesPath) throw e
-            return readJson(legacyInstancesPath)
+            const legacy = await readJson(legacyInstancesPath)
+            fromLegacyRoot = true
+            return legacy
           })
           .then(startupSchema.parse)
           .catch((e) => {
             if (!isSystemError(e) || e.code !== ENOENT_ERROR) {
               // We can still list managed folders, but a partial snapshot must
               // not replace an unreadable registry on the next sidebar update.
-              this.#registryReadError = e
+              this.#registryError = e
               this.warn(e)
             }
             return InstancesSchema.parse({})
@@ -120,7 +128,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         const all = [...new Set([...instanceConfig.instances.map(resolveInstancePath), ...managed])]
         const staleInstances = new Set<string>()
 
-        const rename: [string, string][] = []
+        const renamed = new Map<string, string>()
         await Promise.all(
           all.map(async (path) => {
             if (basename(path).startsWith('.')) {
@@ -129,7 +137,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
             if (this.#excludedPaths.has(this.#toComparePath(path))) {
               return
             }
-            const loaded = await this.loadInstance(path, (old, newPath) => rename.push([old, newPath]), () => {
+            const loaded = await this.loadInstance(path, (old, newPath) => renamed.set(old, newPath), () => {
               if (!this.isUnderManaged(path)) this.#deniedExternalPaths.add(path)
             })
             if (!loaded && !this.#deniedExternalPaths.has(path)) {
@@ -138,44 +146,12 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           }),
         )
 
-        const normalizeInstancePath = (path: string) => {
-          if (this.isUnderManaged(path)) {
-            const relativePath = relative(this.getPathUnder(), path)
-            return relativePath
-          }
-          return path
+        const currentPath = (path: string) => {
+          const resolved = resolveInstancePath(path)
+          return renamed.get(resolved) ?? resolved
         }
-
-        const selectedInstance = instanceConfig.selectedInstance || ''
-        this.selectedInstance = selectedInstance
-
-        const groups = instanceConfig.groups.map((g) =>
-          typeof g === 'string'
-            ? resolveInstancePath(g)
-            : {
-                ...g,
-                instances: g.instances.map(resolveInstancePath),
-              },
-        )
-
-        if (rename.length > 0) {
-          // fix the group paths
-          for (const [oldPath, newPath] of rename) {
-            for (const group of groups) {
-              if (typeof group === 'string') {
-                if (group === oldPath) {
-                  const idx = groups.indexOf(group)
-                  groups[idx] = newPath
-                }
-              } else {
-                const idx = group.instances.indexOf(oldPath)
-                if (idx !== -1) {
-                  group.instances[idx] = newPath
-                }
-              }
-            }
-          }
-        }
+        this.selectedInstance = instanceConfig.selectedInstance ? currentPath(instanceConfig.selectedInstance) : ''
+        const groups = mapGroupPaths(instanceConfig.groups, currentPath)
 
         if (this.#deniedExternalPaths.size) this.#deniedLayout = groups
         this.state.instanceGroupsSet(groups)
@@ -207,21 +183,34 @@ export class InstanceService extends StatefulService<InstanceState> implements I
           this.state.instanceGroupsSet(groups)
         }
 
-        if (!this.#registryReadError && (staleInstances.size > 0 || rename.length > 0)) {
-          await writeJson(instancesPath, {
-            selectedInstance: normalizeInstancePath(selectedInstance),
+        // Migration must not depend on a renderer changing the layout: the next
+        // data-root move transfers instances/ but leaves the legacy file behind.
+        if (!this.#registryError && (fromLegacyRoot || staleInstances.size || renamed.size)) {
+          const snapshot = {
+            ...instanceConfig,
+            selectedInstance: this.#storedPath(this.selectedInstance),
             instances: instanceConfig.instances
-              .filter((p) => !staleInstances.has(resolveInstancePath(p)))
-              .map(normalizeInstancePath),
-            groups,
-            linkedDirectories: instanceConfig.linkedDirectories,
+              .filter(p => !staleInstances.has(resolveInstancePath(p)))
+              .map(p => this.#storedPath(currentPath(p))),
+            groups: mapGroupPaths(groups, p => this.#storedPath(p)),
             excludedInstancePaths: [...this.#excludedPaths],
-          })
+          }
+          if (fromLegacyRoot) {
+            // Never leave a truncated primary file that shadows a valid legacy copy.
+            await writeFileAtomically(instancesPath, JSON.stringify(snapshot, null, 2)).catch((e) => {
+              // Keep the loaded inventory usable but never acknowledge a partial
+              // migration or replace its source with an incomplete snapshot.
+              this.#registryError = e
+              this.warn(e)
+            })
+          } else {
+            await writeJson(instancesPath, snapshot)
+          }
         }
 
         const gate = getRestoreGate(app)
         const metadataWriter = gate.writer(async () => {
-          if (!this.#registryReadError) await writeFile(instancesPath, this.prepareRestoreInstances([]))
+          if (!this.#registryError) await writeFile(instancesPath, this.prepareRestoreInstances([]))
         })
         this.#metadataWriter = metadataWriter
         this.state.subscribe('instanceGroupsSet', () => metadataWriter.schedule())
@@ -318,20 +307,20 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     return groups
   }
 
+  #storedPath(path: string) {
+    return path && this.isUnderManaged(path) ? relative(this.getPathUnder(), path) : path
+  }
+
   prepareRestoreInstances(incoming: RestoreInstancePlan[]): Buffer {
-    if (this.#registryReadError) throw this.#registryReadError
-    const root = resolve(this.getPathUnder())
-    const normalize = (path: string) => {
-      const full = resolve(path)
-      return full === root || full.startsWith(root + sep) ? relative(root, full) : path
-    }
+    if (this.#registryError) throw this.#registryError
+    const normalize = (path: string) => this.#storedPath(path)
     const nonLinkedInstances = this.state.instances
       .map(i => i.path)
       .filter(p => !this.#isOwnedByLinkedDirectory(p))
     const data = InstancesSchema.parse({
       selectedInstance: normalize(this.selectedInstance),
       instances: [...new Set([...nonLinkedInstances, ...this.#deniedExternalPaths, ...incoming.map(i => i.path)])].map(normalize),
-      groups: this.#groupsForPersistence().map(g => typeof g === 'string' ? normalize(g) : { ...g, instances: g.instances.map(normalize) }),
+      groups: mapGroupPaths(this.#groupsForPersistence(), normalize),
       linkedDirectories: this.state.linkedDirectories,
       excludedInstancePaths: [...this.#excludedPaths],
     })
@@ -382,7 +371,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     }
     this.state.instanceGroupsSet(groups)
     const published = this.state.groups
-    if (this.#registryReadError || !this.#metadataWriter) return false
+    if (this.#registryError || !this.#metadataWriter) return false
     await this.#metadataWriter.flush()
     // A newer change can supersede this layout while the ordered writer drains.
     return this.state.groups === published
@@ -390,7 +379,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
 
   async #requireWritableRegistry() {
     await this.initialize()
-    if (this.#registryReadError) throw this.#registryReadError
+    if (this.#registryError) throw this.#registryError
     try {
       await access(join(this.app.appDataPath, 'instances.json'), constants.W_OK)
     } catch (e) {

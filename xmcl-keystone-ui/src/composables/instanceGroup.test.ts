@@ -199,3 +199,33 @@ it.each([false, true])('reconciles a hidden sidebar only after the restore gate 
   expect(commits).toHaveBeenCalledTimes(rollback ? 0 : 1)
   expect(instances.groups.value.flatMap(g => typeof g === 'string' ? [g] : g.instances)).toEqual(rollback ? ['/a'] : ['/a', '/b'])
 })
+
+it.each([false, true])('does not treat restore release as fresh version metadata (times changed: %s)', async changed => {
+  autoGroupConfig.value.strategy = 'version'
+  const times = new Map([['1.21.1', 1], ['1.21.2', 2]])
+  releaseTimes.value = times
+  mount(null)
+  const folder = { id: 'version', name: '1.21.x', color: '', instances: ['/a', '/b'], autoGroup: { strategy: 'version' as const, bucket: '1.21.x' } }
+  const data = snapshot(['/a', '/b'], [folder])
+  data.instances[0].runtime.minecraft = '1.21.1'
+  data.instances[1].runtime.minecraft = '1.21.2'
+  await nextTick()
+  expect(data.groups).toEqual([{ ...folder, instances: ['/b', '/a'] }])
+  data.instanceGroupsSet([folder]) // user drags the older version above the newer one
+  const before = data.instances
+  data.instanceRestore([...before, { ...before[0], path: '/c' }])
+  triggerRef(state)
+  await nextTick()
+  if (changed) releaseTimes.value = new Map([...times, ['1.21.3', 3]])
+  await nextTick()
+  data.instanceRestore(before)
+  data.instanceGroupsSet([folder])
+  triggerRef(state)
+  await nextTick()
+  const commits = vi.spyOn(data, 'instanceGroupsSet')
+  data.instanceRestoreSettled()
+  triggerRef(state)
+  await nextTick()
+  expect(commits).toHaveBeenCalledTimes(changed ? 1 : 0)
+  expect(data.groups).toEqual([{ ...folder, instances: changed ? ['/b', '/a'] : ['/a', '/b'] }])
+})

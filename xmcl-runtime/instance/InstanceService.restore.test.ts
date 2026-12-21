@@ -1,4 +1,5 @@
 import { InstanceState } from '@xmcl/runtime-api'
+import { writeFile as writeFileAtomically } from 'atomically'
 import { EventEmitter } from 'events'
 import { InstanceSchema } from '@xmcl/instance'
 import { ensureDir, mkdtemp, pathExists, readFile, readJson, realpath, rm, writeJson } from 'fs-extra'
@@ -8,12 +9,14 @@ import { join } from 'path'
 import { afterEach, expect, test, vi } from 'vitest'
 import { ServiceStateManager } from '~/service'
 import { getRestoreGate } from '~/infra/restoreGate'
+import { handleMigrateRoot, takeCompletedMigrationTelemetry } from '../app/migrate'
 
 vi.mock('~/app', () => ({ Inject: () => () => {}, LauncherAppKey: Symbol('app'), kGameDataPath: Symbol('game') }))
 vi.mock('~/infra', () => ({ ImageStorage: class {}, Tasks: class {}, kTasks: Symbol('tasks') }))
 // Exercise both Windows-style stat failures and read failures even on CI hosts
 // where chmod cannot deny access (Windows and root).
 const denied = vi.hoisted(() => new Map<string, 'EPERM' | 'EACCES'>())
+vi.mock('atomically', { spy: true })
 vi.mock('fs-extra', async (original) => {
   const { default: fs } = await original<{ default: typeof import('fs-extra') }>()
   const guard = (fn: (...args: any[]) => any) => (path: string, ...args: any[]) => {
@@ -174,6 +177,64 @@ test('merges a recreated auto bucket by strategy and bucket, not name or id, acr
   const restarted = await startService(f.root)
   expect(restarted.service.state.groups).toEqual([sameName, { ...auto, id: 'new', instances: [external, f.original] }])
   await restarted.dispose()
+})
+
+test('a failed primary registry migration preserves the legacy inventory and retries on restart', async () => {
+  const f = await fixture()
+  await f.dispose()
+  const profile = join(f.root, 'profile')
+  await ensureDir(profile)
+  const source = await readFile(join(f.root, 'instances.json'), 'utf8')
+  vi.mocked(writeFileAtomically).mockRejectedValueOnce(new Error('disk full'))
+  const failed = await startService(f.root, profile)
+  expect(failed.service.state.instances.map(i => i.path)).toEqual([f.original])
+  expect(await failed.service.persistInstanceGroups([f.original])).toBe(false)
+  await failed.dispose()
+  expect(await pathExists(join(profile, 'instances.json'))).toBe(false)
+  expect(await readFile(join(f.root, 'instances.json'), 'utf8')).toBe(source)
+  const recovered = await startService(f.root, profile)
+  await recovered.dispose()
+  expect((await readJson(join(profile, 'instances.json'))).groups[0].instances).toEqual(['original'])
+})
+
+test.each(['unchanged', 'stale', 'renamed'])('migrates the %s game-root registry without a renderer commit before switching roots', async scenario => {
+  const base = await realpath(await mkdtemp(join(tmpdir(), 'xmcl-legacy-root-')))
+  roots.push(base)
+  const root = join(base, 'old')
+  const destination = join(base, 'new')
+  const appDataPath = join(base, 'profile')
+  const external = join(base, 'external')
+  const managed = join(root, 'instances', 'A')
+  const name = scenario === 'renamed' ? 'Renamed' : 'A'
+  await Promise.all([managed, external, appDataPath].map(p => ensureDir(p)))
+  await writeJson(join(managed, 'instance.json'), { name })
+  await writeJson(join(external, 'instance.json'), { name: 'E' })
+  const source = {
+    selectedInstance: 'A', instances: scenario === 'stale' ? ['A', external, 'missing'] : ['A', external],
+    groups: [{ ...manual, instances: ['A', external] }],
+  }
+  await writeJson(join(root, 'instances.json'), source)
+  const first = await startService(root, appDataPath)
+  await first.dispose() // no UI group mutation or explicit persist call
+  expect(await readJson(join(appDataPath, 'instances.json'))).toMatchObject({
+    selectedInstance: name, instances: [name, external], groups: [{ ...manual, instances: [name, external] }],
+  })
+  expect(await readJson(join(root, 'instances.json'))).toEqual(source)
+  const argv = process.argv
+  try {
+    process.argv = [...argv, '--migrate', destination]
+    const controller = { startMigrate: vi.fn(), handle: vi.fn(), broadcast: vi.fn(), endMigrate: vi.fn() }
+    expect(await handleMigrateRoot(root, { log: vi.fn(), warn: vi.fn() }, { appDataPath, controller })).toBe(destination)
+  } finally {
+    process.argv = argv
+    takeCompletedMigrationTelemetry()
+  }
+  expect(await pathExists(join(destination, 'instances.json'))).toBe(false)
+  const next = await startService(destination, appDataPath)
+  const moved = join(destination, 'instances', name)
+  expect(new Set(next.service.state.instances.map(i => i.path))).toEqual(new Set([moved, external]))
+  expect(next.service.state.groups).toEqual([{ ...manual, instances: [moved, external] }])
+  await next.dispose()
 })
 
 test('only confirms a migrated layout after the separate app registry has been written', async () => {

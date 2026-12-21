@@ -259,7 +259,10 @@ export function useInstances() {
   let pending: { base: InstanceOrGroupData[]; layout: InstanceOrGroupData[] } | undefined
   let legacy: { source: string; layout?: InstanceOrGroupData[] } | undefined
   let revision = 0
-  watch([allInstances, minecraftReleaseTimes, settled], async ([list, times, isReady], [previous, previousTimes, wasReady]) => {
+  // Remember only metadata actually used for reconciliation. A lease release
+  // alone must not sort a version folder the user has rearranged.
+  let appliedTimes: ReadonlyMap<string, number> | undefined
+  watch([allInstances, minecraftReleaseTimes, settled], async ([list, times, isReady], [previous, , wasReady]) => {
     const current = ++revision
     if (!isReady || (!list.length && !previous?.length)) return
     const base = persistedGroups.value
@@ -276,8 +279,9 @@ export function useInstances() {
         legacy = undefined
       }
     }
-    const refreshVersionOrder = !!times && (!wasReady || times !== previousTimes)
+    const refreshVersionOrder = !!times && times !== appliedTimes
     const next = reconcileInstanceGroups(layout, list, autoGroupConfig.value, times, refreshVersionOrder)
+    appliedTimes = times
     if (!legacy || !list.length) {
       pending = pending?.base === base && list.length ? { base, layout: next } : undefined
       // In particular, undoPublish already restored the original registry.
