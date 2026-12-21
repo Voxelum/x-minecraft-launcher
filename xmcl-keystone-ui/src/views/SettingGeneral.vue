@@ -50,24 +50,6 @@
       />
     </template>
 
-    <!-- Auto Big Picture Mode on launch -->
-    <v-divider class="my-3" />
-    <SettingItemSwitcher
-      v-model="bigPictureDefaultLaunch"
-      :title="t('bigPicture.launchByDefault')"
-      :description="t('bigPicture.launchByDefaultHint')"
-      icon="login"
-    />
-
-    <!-- Auto Big Picture Mode when a gamepad is connected -->
-    <v-divider class="my-3" />
-    <SettingItemSwitcher
-      v-model="bigPictureAutoOnGamepad"
-      :title="t('bigPicture.autoOnGamepad')"
-      :description="t('bigPicture.autoOnGamepadHint')"
-      icon="sports_esports"
-    />
-
     <!-- Quick Action Shortcut -->
     <v-divider class="my-3" />
     <SettingItemHotkey
@@ -185,10 +167,6 @@ import { injection } from '@/util/inject'
 import { formatShortcutDisplay } from '@/util/shortcut'
 import { useDialog } from '../composables/dialog'
 import { useGameDirectory, useSettings } from '../composables/setting'
-import { useBigPicture } from '@/composables/bigPicture'
-
-const { defaultLaunch: bigPictureDefaultLaunch, autoOnGamepad: bigPictureAutoOnGamepad } =
-  useBigPicture()
 
 const { isNoEmptySpace, invalidGameDataPath } = injection(kCriticalStatus)
 const getDirErroText = useGetDataDirErrorText()

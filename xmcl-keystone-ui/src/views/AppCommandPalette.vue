@@ -969,6 +969,7 @@ defineExpose({
 .palette-card {
   width: 720px;
   max-width: 100%;
+  border: 1px solid var(--color-border, rgba(var(--v-theme-on-surface), 0.16));
   border-radius: 18px;
   background: var(--color-dialog-bg, var(--color-card-bg, rgb(var(--v-theme-surface))));
   -webkit-backdrop-filter: blur(var(--blur-dialog, var(--blur-card, 0px)));
