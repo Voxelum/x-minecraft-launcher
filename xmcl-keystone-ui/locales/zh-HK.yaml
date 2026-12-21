@@ -658,6 +658,7 @@ installVersion:
   json: 安裝遊戲 JSON 檔案
   name: 安裝 Minecraft 用戶端 {version}
 instance:
+  authorHint: 此實例的創建者或團隊名稱
   changeIcon: 更改圖示
   contents: 內容
   current: 目前實例
@@ -667,6 +668,7 @@ instance:
   deleteFile: 刪除實例檔案
   deleteHint: 遊戲資料將完全被移除。你確定要繼續此操作嗎？
   deleteHintBedrock: Minecraft 基岩版同佢所有數據將會從你嘅電腦完全刪除。你確定嗎？
+  descriptionHint: 簡要概述或說明此實例包含的內容
   duplicate: 複製執行個體
   duplicatedName: 名稱重複！
   envVarKey: 變數名
@@ -694,7 +696,7 @@ instance:
   mcOptions: Minecraft 啟動選項
   mcOptionsHint: 額外嘅 Minecraft 啟動引數
   name: 名稱
-  nameHint: 名稱便於以後識別
+  nameHint: 此實例的顯示名稱
   nameInvalidChars: '名稱唔可以包含以下字元：< > : " / \\ | ? *'
   nameNoCyrillic: 名稱唔應包含西里爾字母
   namePathTraversal: 名稱唔可以包含路徑遍歷（".."）
@@ -1220,9 +1222,9 @@ modified:
   unsaved: 注意！你尚未儲存更改！
 modpack:
   author: 署名
-  authorHint: 呢個遊戲/模組包嘅製作人
+  authorHint: 此模組包的創建者或團隊名稱
   description: 遊戲簡介
-  descriptionHint: 通用嘅模組包簡介。喺匯出成 CurseForge 模組包或者其他格式時會使用。
+  descriptionHint: 簡要概述或說明此模組包包含的內容
   dropHint: 透過拖曳匯入模組包檔案
   emitCurseforge: 匯出 CurseForge 模組包
   emitModrinth: 匯出 Modrinth 模組包

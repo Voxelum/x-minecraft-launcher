@@ -647,6 +647,7 @@ installVersion:
   json: Install Version Json
   name: Install Minecraft Client {version}
 instance:
+  authorHint: The creator or team name for this instance
   changeIcon: Change Icon
   contents: Content
   current: Current Instances
@@ -656,6 +657,7 @@ instance:
   deleteFile: Delete Instance Files
   deleteHint: The instance data will be removed from the disk forever. Are you sure?
   deleteHintBedrock: Minecraft Bedrock Edition and all its data will be completely deleted from your computer. Are you sure?
+  descriptionHint: Short summary or description of what this instance includes
   duplicate: Duplicate Instance
   duplicatedName: Duplicated Name
   envVarKey: Key
@@ -681,7 +683,7 @@ instance:
   mcOptions: Minecraft Options
   mcOptionsHint: Additional Minecraft launch arguments
   name: Profile Name
-  nameHint: The name of the modpack
+  nameHint: The display name of this instance
   nameInvalidChars: 'The name cannot contain these characters: < > : " / \\ | ? *'
   nameNoCyrillic: The name cannot contain Cyrillic characters
   namePathTraversal: The name cannot contain path traversal ("..")
@@ -1167,9 +1169,9 @@ modified:
   unsaved: Your modification is unsaved!
 modpack:
   author: Author Name
-  authorHint: This might be used to sign an exported modpack (CurseForge)
+  authorHint: The creator or team name for this modpack
   description: Description
-  descriptionHint: General description for you modpack. Might be used for exporting as curseforge modpack.
+  descriptionHint: Short summary or description of what this modpack includes
   dropHint: Drop modpack zip to here to import
   emitCurseforge: Export CurseForge Modpack
   emitModrinth: Export Modrinth Modpack

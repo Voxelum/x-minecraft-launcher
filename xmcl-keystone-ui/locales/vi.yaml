@@ -647,6 +647,7 @@ installVersion:
   json: Cài đặt tệp Json phiên bản
   name: Cài đặt game Minecraft {version}
 instance:
+  authorHint: Tên người tạo hoặc nhóm của instance này
   changeIcon: Thay đổi biểu tượng
   contents: Nội dung
   current: Phiên bản hiện tại
@@ -656,6 +657,7 @@ instance:
   deleteFile: Xóa các tệp phiên bản
   deleteHint: Dữ liệu phiên bản sẽ bị xóa vĩnh viễn khỏi đĩa. Bạn có chắc không?
   deleteHintBedrock: Minecraft Bedrock Edition và tất cả dữ liệu của nó sẽ bị xóa hoàn toàn khỏi máy tính của bạn. Bạn có chắc không?
+  descriptionHint: Tóm tắt hoặc mô tả ngắn về nội dung của instance này
   duplicate: Sao chép instance
   duplicatedName: Tên bị trùng lặp
   envVarKey: Khóa
@@ -681,7 +683,7 @@ instance:
   mcOptions: Tùy chọn Minecraft
   mcOptionsHint: Các đối số khởi chạy Minecraft bổ sung
   name: Tên hồ sơ
-  nameHint: Tên của modpack
+  nameHint: Tên hiển thị của instance này
   nameInvalidChars: 'Tên không được chứa các ký tự này: < > : " / \\ | ? *'
   nameNoCyrillic: Tên không được chứa các ký tự Cyrillic
   namePathTraversal: Tên không được chứa ký tự điều hướng đường dẫn ("..")
@@ -1167,9 +1169,9 @@ modified:
   unsaved: Các thay đổi của bạn chưa được lưu!
 modpack:
   author: Tên tác giả
-  authorHint: Điều này có thể được sử dụng để ký một modpack được xuất (CurseForge)
+  authorHint: Tên người tạo hoặc nhóm của modpack này
   description: Mô tả
-  descriptionHint: Mô tả chung cho modpack của bạn. Có thể được sử dụng để xuất dưới dạng modpack CurseForge.
+  descriptionHint: Tóm tắt hoặc mô tả ngắn về nội dung của modpack này
   dropHint: Thả tệp zip của modpack vào đây để nhập
   emitCurseforge: Xuất Modpack CurseForge
   emitModrinth: Xuất Modpack Modrinth

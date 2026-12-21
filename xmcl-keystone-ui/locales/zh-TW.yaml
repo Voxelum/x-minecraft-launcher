@@ -545,6 +545,7 @@ installVersion:
   json: 安裝遊戲 JSON 檔案
   name: 安裝 Minecraft 用戶端 {version}
 instance:
+  authorHint: 此實例的創建者或團隊名稱
   changeIcon: 更改圖示
   contents: 內容
   current: 目前實例
@@ -553,6 +554,7 @@ instance:
   deleteFailedPermission: 其他程式佔用了該檔案
   deleteFile: 刪除實例檔案
   deleteHint: 遊戲資料將完全被移除。您確定要繼續此操作嗎？
+  descriptionHint: 簡短概述或說明此實例包含的內容
   duplicate: 複製執行個體
   duplicatedName: 名稱重複！
   fileApi: 遠端同步檔案伺服器 API 位址
@@ -575,7 +577,7 @@ instance:
   mcOptions: Minecraft 啟動選項
   mcOptionsHint: 額外的 Minecraft 啟動引數
   name: 名稱
-  nameHint: 名稱便於以後識別
+  nameHint: 此實例的顯示名稱
   nameNoCyrillic: 名稱不應包含西里爾字母
   neverPlayed: 從未遊玩
   openCrashReportFolder: 開啟當機報告資料夾
@@ -1075,9 +1077,9 @@ modified:
   unsaved: 注意！您尚未儲存更改！
 modpack:
   author: 署名
-  authorHint: 這個遊戲/模組包的製作人
+  authorHint: 此模組包的創建者或團隊名稱
   description: 遊戲簡介
-  descriptionHint: 通用的模組包簡介。在匯出成 CurseForge 模組包或者其他格式時會使用。
+  descriptionHint: 簡短概述或說明此模組包包含的內容
   dropHint: 透過拖曳匯入模組包檔案
   emitCurseforge: 匯出 CurseForge 模組包
   emitModrinth: 匯出 Modrinth 模組包

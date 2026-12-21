@@ -647,6 +647,7 @@ installVersion:
   json: সংস্করণ Json ইনস্টল করুন
   name: Minecraft ক্লায়েন্ট {version} ইনস্টল করুন
 instance:
+  authorHint: এই ইনস্ট্যান্সের নির্মাতা বা দলের নাম
   changeIcon: আইকন পরিবর্তন করুন
   contents: বিষয়বস্তু
   current: বর্তমান ইনস্ট্যান্স
@@ -656,6 +657,7 @@ instance:
   deleteFile: ইনস্ট্যান্সের ফাইলগুলি মুছে ফেলুন
   deleteHint: ইনস্ট্যান্স ডেটা ডিস্ক থেকে চিরতরে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
   deleteHintBedrock: Minecraft Bedrock Edition এবং এর সমস্ত ডেটা আপনার কম্পিউটার থেকে সম্পূর্ণরূপে মুছে ফেলা হবে। আপনি কি নিশ্চিত?
+  descriptionHint: এই ইনস্ট্যান্সে কী আছে তার সংক্ষিপ্ত সারসংক্ষেপ বা বিবরণ
   duplicate: ইনস্ট্যান্সের অনুলিপি তৈরি করুন
   duplicatedName: অনুলিপিকৃত নাম
   envVarKey: কী
@@ -681,7 +683,7 @@ instance:
   mcOptions: Minecraft বিকল্পসমূহ
   mcOptionsHint: অতিরিক্ত Minecraft লঞ্চ আর্গুমেন্ট
   name: প্রোফাইলের নাম
-  nameHint: মডপ্যাকের নাম
+  nameHint: এই ইনস্ট্যান্সের প্রদর্শিত নাম
   nameInvalidChars: 'নামে এই অক্ষরগুলি থাকতে পারবে না: < > : " / \\ | ? *'
   nameNoCyrillic: নামে সিরিলিক (Cyrillic) অক্ষর থাকতে পারবে না
   namePathTraversal: নামে পাথ ট্রাভার্সাল ("..") থাকতে পারবে না
@@ -1167,9 +1169,9 @@ modified:
   unsaved: আপনার পরিবর্তন সংরক্ষিত হয়নি!
 modpack:
   author: লেখকের নাম
-  authorHint: এটি এক্সপোর্ট করা মডপ্যাক (CurseForge) সাইন করতে ব্যবহৃত হতে পারে
+  authorHint: এই মডপ্যাকের নির্মাতা বা দলের নাম
   description: বিবরণ
-  descriptionHint: আপনার মডপ্যাকের সাধারণ বিবরণ। এটি CurseForge মডপ্যাক হিসেবে এক্সপোর্ট করার জন্য ব্যবহৃত হতে পারে।
+  descriptionHint: এই মডপ্যাকে কী আছে তার সংক্ষিপ্ত সারসংক্ষেপ বা বিবরণ
   dropHint: ইম্পোর্ট করতে এখানে মডপ্যাক জিপ (zip) ফাইলটি ড্রপ করুন
   emitCurseforge: CurseForge মডপ্যাক এক্সপোর্ট করুন
   emitModrinth: Modrinth মডপ্যাক এক্সপোর্ট করুন

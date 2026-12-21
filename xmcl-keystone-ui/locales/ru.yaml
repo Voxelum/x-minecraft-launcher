@@ -458,6 +458,7 @@ installVersion:
   json: Установить Json-файл версии
   name: Установить клиент Minecraft {version}
 instance:
+  authorHint: Имя создателя или команды этого инстанса
   changeIcon: Изменить значок
   contents: Содержание
   current: Текущий экземпляр
@@ -467,6 +468,7 @@ instance:
   deleteFile: Удалить файлы экземпляра
   deleteHint: >-
     Данные экземпляра будут удалены с диска навсегда. Вы уверены, что хотите это сделать?
+  descriptionHint: Краткое описание того, что содержит этот инстанс
   duplicate: Дублировать экземпляр
   duplicatedName: Дублированное имя
   fileApi: URL API сервера синхронизации файлов
@@ -489,7 +491,7 @@ instance:
   mcOptions: Опции Minecraft
   mcOptionsHint: Дополнительные аргументы запуска Minecraft
   name: Имя экземпляра
-  nameHint: Имя, используемое для идентификации экземпляра.
+  nameHint: Отображаемое имя этого инстанса
   nameNoCyrillic: Название не может содержать кириллические символы
   neverPlayed: Никогда не играли
   openCrashReportFolder: Открыть папку с отчётами об ошибках
@@ -976,10 +978,9 @@ modified:
   unsaved: Ваши изменения не сохранены!
 modpack:
   author: Имя автора
-  authorHint: Используется для подписи экспортируемой сборки модов (CurseForge).
+  authorHint: Имя создателя или команды этой сборки модов
   description: Описание
-  descriptionHint: >-
-    Общее описание для вашей сборки модов. Используется при экспорте в формат CurseForge.
+  descriptionHint: Краткое описание того, что содержит эта сборка модов
   dropHint: Скиньте сюда zip-файл modpack для импорта
   emitCurseforge: Создать сборку модов для CurseForge
   emitModrinth: Создать сборку модов для Modrinth

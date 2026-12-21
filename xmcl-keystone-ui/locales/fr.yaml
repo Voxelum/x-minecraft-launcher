@@ -572,6 +572,7 @@ installVersion:
   json: Installer la version Json
   name: Installer le client Minecraft {version}
 instance:
+  authorHint: Le nom du créateur ou de l'équipe de cette instance
   changeIcon: Changer d'icône
   contents: Contenu
   current: Instance actuelle
@@ -582,6 +583,7 @@ instance:
   deleteHint: |-
     Les données d'instance seront définitivement déplacées du disque.
     Tu es sûr de faire ça ?
+  descriptionHint: Résumé ou description courte de ce que contient cette instance
   duplicatedName: Nom dupliqué
   fileApi: L'URL de l'API du serveur de fichiers de synchronisation
   fileApiHint: URL permettant de synchroniser les fichiers d'instance à partir d'un serveur de configuration distant.
@@ -601,7 +603,7 @@ instance:
   mcOptions: Options Minecraft
   mcOptionsHint: Arguments supplémentaires pour le lancement de Minecraft
   name: Nom de profil
-  nameHint: Le nom utilisé pour identifier le jeu
+  nameHint: Le nom de cette instance
   nameNoCyrillic: Le nom ne doit pas contenir de caractères cyrilliques
   neverPlayed: Jamais Joué
   openCrashReportFolder: Ouvrir le dossier de rapport de crash
@@ -1123,11 +1125,9 @@ modified:
   unsaved: Votre modification n'est pas enregistrée !
 modpack:
   author: Nom de l'auteur
-  authorHint: Cela peut être utilisé pour signer le modpack exporté (CurseForge)
+  authorHint: Le nom du créateur ou de l'équipe de ce modpack
   description: La description
-  descriptionHint: |-
-    Description générale pour votre modpack.
-    Peut être utilisé pour l'exportation en tant que modpack curseforge.
+  descriptionHint: Résumé ou description courte de ce que contient ce modpack
   dropHint: Déposez le zip du modpack ici pour l'importer
   emitCurseforge: Émettre le Modpack CurseForge
   emitModrinth: Emit le Modpack Modrinth

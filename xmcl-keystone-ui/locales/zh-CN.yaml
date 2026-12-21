@@ -659,6 +659,7 @@ installVersion:
   json: 安装游戏 JSON 文件
   name: 安装 {version} 的游戏本体
 instance:
+  authorHint: 此实例的创建者或团队名称
   changeIcon: 更改图标
   contents: 内容
   current: 当前实例
@@ -667,6 +668,7 @@ instance:
   deleteFailedPermission: 其他程序占用了该文件
   deleteFile: 删除实例文件
   deleteHint: 游戏数据将完全被移除。您确定继续此操作吗？
+  descriptionHint: 简要概述或说明此实例包含的内容
   duplicate: 复制实例
   duplicatedName: 名字冲突！
   fileApi: 远程同步文件服务器 API 地址
@@ -694,7 +696,7 @@ instance:
   mcOptions: Minecraft 启动选项
   mcOptionsHint: 额外的 Minecraft 启动参数
   name: 名称
-  nameHint: 名称便于以后识别
+  nameHint: 此实例的显示名称
   nameNoCyrillic: 无西里尔字母名称
   nameInvalidChars: '名称不能包含以下字符：< > : " / \\ | ? *'
   nameReservedName: 此名称是系统保留名称，无法使用
@@ -1197,9 +1199,9 @@ modified:
   unsaved: 注意！您尚未保存更改！
 modpack:
   author: 署名
-  authorHint: 这个游戏/整合包的制作人
+  authorHint: 此整合包的创建者或团队名称
   description: 游戏简介
-  descriptionHint: 通用的整合包简介。在导出成 CurseForge 整合包或者其他格式时会使用
+  descriptionHint: 简要概述或说明此整合包包含的内容
   dropHint: 通过拖拽导入整合包文件
   emitCurseforge: 生成 CurseForge 整合包
   emitModrinth: 生成 Modrinth 整合包

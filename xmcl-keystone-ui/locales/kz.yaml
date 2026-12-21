@@ -539,6 +539,7 @@ installVersion:
   json: Нұсқа Json-ын орнату
   name: Minecraft клиентін орнату {version}
 instance:
+  authorHint: Осы инстанстің авторы немесе тобының аты
   changeIcon: Таңбашаны өзгерту
   contents: мазмұны
   current: Ағымдағы жеке жағдай
@@ -547,6 +548,7 @@ instance:
   deleteFailedPermission: Файлды басқа бағдарлама иемденіп алған
   deleteFile: Жеке жағдай файлдарын жою
   deleteHint: Жеке жағдай деректері дискіден мәңгі жойылады. Сенімдісіз бе?
+  descriptionHint: Осы инстансқа не кіретіні туралы қысқаша сипаттама
   duplicate: Инстансты қайталау
   duplicatedName: Қайталанатын атау
   fileApi: Файлдарды синхрондау сервері API мекенжайы
@@ -567,7 +569,7 @@ instance:
   mcOptions: Minecraft баптаулары
   mcOptionsHint: Қосымша Minecraft іске қосу аргументтері
   name: Профиль атауы
-  nameHint: Мод-пак атауы
+  nameHint: Осы инстанстің көрсетілетін аты
   nameNoCyrillic: Атауда кирилл таңбалары болмауы керек
   neverPlayed: Ешқашан ойналмаған
   openCrashReportFolder: Құлау есептері қалтасын ашу
@@ -1031,9 +1033,9 @@ modified:
   unsaved: Өзгертуіңіз сақталмаған!
 modpack:
   author: Автор аты
-  authorHint: Бұл экспортталған мод-пакты қолтаңбалау үшін қолданылуы мүмкін (CurseForge)
+  authorHint: Осы мод-пактың авторы немесе тобының аты
   description: Сипаттама
-  descriptionHint: Мод-пагыңыз үшін жалпы сипаттама. CurseForge мод-пагы ретінде экспорттау үшін қолданылуы мүмкін.
+  descriptionHint: Осы мод-пакқа не кіретіні туралы қысқаша сипаттама
   dropHint: Импорттау үшін мод-пак zip файлын осы жерге апарыңыз
   emitCurseforge: CurseForge мод-пагын экспорттау
   emitModrinth: Modrinth мод-пагын экспорттау

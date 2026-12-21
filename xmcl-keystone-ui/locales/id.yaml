@@ -647,6 +647,7 @@ installVersion:
   json: Pasang Json Versi
   name: Pasang Klien Minecraft {version}
 instance:
+  authorHint: Nama pembuat atau tim instans ini
   changeIcon: Ubah Ikon
   contents: Konten
   current: Instansi Saat Ini
@@ -656,6 +657,7 @@ instance:
   deleteFile: Hapus Berkas Instansi
   deleteHint: Data instansi akan dihapus dari disk selamanya. Apakah Anda yakin?
   deleteHintBedrock: Minecraft Bedrock Edition dan semua datanya akan sepenuhnya dihapus dari komputer Anda. Apakah Anda yakin?
+  descriptionHint: Ringkasan atau deskripsi singkat tentang isi instans ini
   duplicate: Duplikat Instance
   duplicatedName: Nama Duplikat
   envVarKey: Kunci
@@ -681,7 +683,7 @@ instance:
   mcOptions: Opsi Minecraft
   mcOptionsHint: Argumen peluncuran Minecraft tambahan
   name: Nama Profil
-  nameHint: Nama modpack
+  nameHint: Nama tampilan instans ini
   nameInvalidChars: 'Nama tidak boleh mengandung karakter berikut: < > : " / \\ | ? *'
   nameNoCyrillic: Nama tidak boleh mengandung karakter Sirilik
   namePathTraversal: Nama tidak boleh mengandung traversal jalur ("..")
@@ -1167,9 +1169,9 @@ modified:
   unsaved: Perubahan Anda belum disimpan!
 modpack:
   author: Nama Pembuat
-  authorHint: Ini mungkin digunakan untuk menandatangani modpack yang diekspor (CurseForge)
+  authorHint: Nama pembuat atau tim modpack ini
   description: Deskripsi
-  descriptionHint: Deskripsi umum untuk modpack Anda. Mungkin digunakan untuk mengekspor sebagai modpack CurseForge.
+  descriptionHint: Ringkasan atau deskripsi singkat tentang isi modpack ini
   dropHint: Letakkan berkas zip modpack di sini untuk diimpor
   emitCurseforge: Ekspor Modpack CurseForge
   emitModrinth: Ekspor Modpack Modrinth

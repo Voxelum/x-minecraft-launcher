@@ -634,6 +634,7 @@ installVersion:
   json: Встановити Json версії
   name: Встановити клієнт Minecraft {version}
 instance:
+  authorHint: Ім'я творця або команди цього інстанса
   changeIcon: Змінити іконку
   contents: Зміст
   current: Поточний екземпляр
@@ -643,6 +644,7 @@ instance:
   deleteFile: Видалити файли екземпляра
   deleteHint: Дані екземпляра будуть назавжди видалені з диска. Ви впевнені?
   deleteHintBedrock: Minecraft Bedrock Edition та всі його дані будуть повністю видалені з вашого комп'ютера. Продовжити?
+  descriptionHint: Короткий опис того, що містить цей інстанс
   duplicate: Дублювати екземпляр
   duplicatedName: Повторювана назва
   fileApi: URL-адреса API сервера синхронізації файлів
@@ -663,7 +665,7 @@ instance:
   mcOptions: Опції Minecraft
   mcOptionsHint: Додаткові аргументи запуску Minecraft
   name: Назва профілю
-  nameHint: Назва модпаку
+  nameHint: Відображувана назва цього інстанса
   nameNoCyrillic: Назва повинна бути без кирилиці
   neverPlayed: Ніколи не грав
   openCrashReportFolder: Відкрити папку звітів про збої
@@ -1132,9 +1134,9 @@ modified:
   unsaved: Ваші зміни не збережено!
 modpack:
   author: Автор
-  authorHint: Ім'я автора або команди
+  authorHint: Ім'я творця або команди цього модпака
   description: Опис
-  descriptionHint: Детальний опис модпака у форматі Markdown
+  descriptionHint: Короткий опис того, що містить цей модпак
   dropHint: Перетягніть сюди zip-файл модпаку для імпорту
   emitCurseforge: Експортувати CurseForge (.zip)
   emitCurseforgeDescription: Стандартний zip-архів модпака для CurseForge

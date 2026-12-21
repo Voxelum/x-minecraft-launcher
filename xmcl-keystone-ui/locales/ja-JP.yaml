@@ -539,6 +539,7 @@ installVersion:
   json: Jsonファイルをインストール
   name: Minecraft Client {version} をインストール
 instance:
+  authorHint: このインスタンスの作成者またはチーム名
   changeIcon: アイコンを変更
   contents: コンテンツ
   current: 現在の起動構成
@@ -547,6 +548,7 @@ instance:
   deleteFailedPermission: 他のプログラムがファイルを占有しています
   deleteFile: インスタンスのファイルを削除
   deleteHint: 起動構成はディスクから永久に削除されます。続行しますか?
+  descriptionHint: このインスタンスの内容を示す簡潔な概要または説明
   duplicate: インスタンスを複製
   duplicatedName: 複製された名前
   fileApi: ファイル同期サーバーのAPIのURL
@@ -569,7 +571,7 @@ instance:
   mcOptions: Minecraftのオプション
   mcOptionsHint: 追加のMinecraft実行引数
   name: 起動構成の名前
-  nameHint: Modpackの名前
+  nameHint: このインスタンスの表示名
   nameNoCyrillic: キリル文字は使用できません
   neverPlayed: 未プレイ
   openCrashReportFolder: クラッシュレポートフォルダを開く
@@ -1050,9 +1052,9 @@ modified:
   unsaved: 変更が保存されていません!
 modpack:
   author: 著者名
-  authorHint: これらはエクスポートされたModpackに署名する際使われます (CurseForge)
+  authorHint: このModpackの作成者またはチーム名
   description: 説明
-  descriptionHint: このModpackにおける全般的な説明です。CurseForge Modpackとしてエクスポートする際使われます。
+  descriptionHint: このModpackの内容を示す簡潔な概要または説明
   dropHint: ここにModpackのzipをドロップしてインポートします。
   emitCurseforge: CurseForge modpackをエクスポートします
   emitModrinth: Modrinth Modpackをエクスポートします

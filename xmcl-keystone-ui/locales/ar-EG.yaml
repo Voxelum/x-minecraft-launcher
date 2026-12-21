@@ -647,6 +647,7 @@ installVersion:
   json: تثبيت ملف json للإصدار
   name: تثبيت عميل ماينكرافت {version}
 instance:
+  authorHint: اسم اللي عمل الحزمة دي أو الفريق بتاعها
   changeIcon: تغيير الأيقونة
   contents: المحتوى
   current: النسخة الحالية
@@ -656,6 +657,7 @@ instance:
   deleteFile: مسح ملفات النسخة
   deleteHint: بيانات النسخة دي هتتمسح من القرص الصلب نهائياً. هل أنت متأكد؟
   deleteHintBedrock: إصدار Minecraft Bedrock وكل بياناته هيتحذف تماماً من جهازك. هل أنت متأكد؟
+  descriptionHint: وصف مختصر للحزمة دي ومحتوياتها
   duplicate: تكرار النسخة
   duplicatedName: الاسم مكرر
   envVarKey: المفتاح
@@ -681,7 +683,7 @@ instance:
   mcOptions: خيارات ماينكرافت
   mcOptionsHint: وسيطات (Arguments) إضافية لتشغيل ماينكرافت
   name: اسم ملف التعريف
-  nameHint: اسم حزمة المودات
+  nameHint: اسم العرض دي للحزمة
   nameInvalidChars: 'الاسم ما ينفعش يحتوي على الرموز دي: < > : " / \\ | ? *'
   nameNoCyrillic: الاسم ما ينفعش يحتوي على حروف سريلية (Cyrillic)
   namePathTraversal: الاسم ما ينفعش يحتوي على مسار رجوع ("..")
@@ -1167,9 +1169,9 @@ modified:
   unsaved: التعديلات بتاعتك مش محفوظة!
 modpack:
   author: اسم الكاتب/المطور
-  authorHint: الاسم ده ممكن يستخدم للتوقيع على حزمة مودات مصدرة (CurseForge)
+  authorHint: اسم اللي عمل حزمة المودات دي أو الفريق بتاعها
   description: الوصف
-  descriptionHint: وصف عام لحزمة المودات بتاعتك. ممكن يستخدم عند التصدير كحزمة مودات لـ CurseForge.
+  descriptionHint: وصف مختصر لحزمة المودات دي ومحتوياتها
   dropHint: اسحب ملف حزمة المودات المضغوط (.zip) هنا لاستيراده
   emitCurseforge: تصدير كحزمة مودات CurseForge
   emitModrinth: تصدير كحزمة مودات Modrinth

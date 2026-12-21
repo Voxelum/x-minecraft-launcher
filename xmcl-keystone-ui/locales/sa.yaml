@@ -647,6 +647,7 @@ installVersion:
   json: संस्करण-जेसन संस्थापयतु
   name: माइनक्राफ्ट् ग्राहक {version} संस्थापयतु
 instance:
+  authorHint: अस्य इन्स्टेन्सस्य निर्माता-दलस्य वा नाम
   changeIcon: चिह्नं परिवर्तयतु
   contents: सामग्री
   current: वर्तमानक्षणः
@@ -656,6 +657,7 @@ instance:
   deleteFile: क्षणसञ्चिकाः लोपयतु
   deleteHint: क्षणदत्तं डिस्क तः सदा कृते निष्कास्यते। किं भवान् निश्चितः?
   deleteHintBedrock: Minecraft Bedrock Edition तस्य सर्वाणि दत्तांशानि च भवतः संगणकात् पूर्णतया अपमroleष्यन्ते। किं भवान् दृढनिश्चयी?
+  descriptionHint: अस्य इन्स्टेन्सस्य विषये संक्षिप्तं विवरणम्
   duplicate: इंस्टेन्सस्य प्रतिकृतिं करोतु
   duplicatedName: पुनरावृत्तं नाम
   envVarKey: कुञ्जी
@@ -681,7 +683,7 @@ instance:
   mcOptions: माइनक्राफ्ट् विकल्पाः
   mcOptionsHint: अतिरिक्ताः माइनक्राफ्ट् प्रवर्तनयुक्तयः
   name: प्रोफाइल नाम
-  nameHint: मोडप्याक् इत्यस्य नाम
+  nameHint: अस्य इन्स्टेन्सस्य प्रदर्शित नाम
   nameInvalidChars: 'नाम्नि एते वर्णाः न भवेयुः: < > : " / \\ | ? *'
   nameNoCyrillic: नाम्नि सिरिलिक (Cyrillic) वर्णाः न भवेयुः
   namePathTraversal: नाम्नि पथ-सञ्चरणं ("..") न भवेत्
@@ -1167,9 +1169,9 @@ modified:
   unsaved: भवतः परिवर्तनं न रक्षितम्!
 modpack:
   author: लेखकनाम
-  authorHint: एतस्य प्रयोगः निर्यातित-मोडप्याक् (CurseForge) कृते भवितुं शक्नोति
+  authorHint: अस्य मोडप्याकस्य निर्माता-दलस्य वा नाम
   description: विवरणम्
-  descriptionHint: मोडप्याक् कृते सामान्यं विवरणम्।
+  descriptionHint: अस्य मोडप्याकस्य विषये संक्षिप्तं विवरणम्
   dropHint: आयातनाय मोडप्याक् जिप (zip) सञ्चिकाम् अत्र क्षिपतु
   emitCurseforge: CurseForge मोडप्याक् निर्यातयतु
   emitModrinth: Modrinth मोडप्याक् निर्यातयतु

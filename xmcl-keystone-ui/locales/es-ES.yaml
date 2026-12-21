@@ -649,6 +649,7 @@ installVersion:
   json: Instalar Versión Json
   name: Instalar Cliente de Minecraft {version}
 instance:
+  authorHint: El nombre del creador o del equipo de esta instancia
   changeIcon: Cambiar el icono
   contents: Contenido
   current: Instancia Actual
@@ -658,6 +659,7 @@ instance:
   deleteFile: Eliminar archivos de la instancia
   deleteHint: Los datos de la instancia se eliminarán permanentemente del disco. ¿Estás seguro de hacer esto?
   deleteHintBedrock: Minecraft Bedrock Edition y todos sus datos se eliminarán por completo de tu ordenador. ¿Estás seguro?
+  descriptionHint: Resumen o descripción breve de lo que incluye esta instancia
   duplicate: Duplicar instancia
   duplicatedName: Nombre Duplicado
   fileApi: URL del servidor de archivos para sincronización
@@ -680,7 +682,7 @@ instance:
   mcOptions: Opciones de Minecraft
   mcOptionsHint: Argumentos adicionales de lanzamiento de Minecraft
   name: Nombre del Perfil
-  nameHint: El nombre del modpack
+  nameHint: El nombre de esta instancia
   nameInvalidChars: 'El nombre no puede contener estos caracteres: < > : " / \\ | ? *'
   nameNoCyrillic: El nombre no puede contener caracteres cirílicos
   namePathTraversal: El nombre no puede contener recorrido de directorios ("..")
@@ -1165,9 +1167,9 @@ modified:
   unsaved: ¡Tus modificaciones no se han guardado!
 modpack:
   author: Nombre del Autor
-  authorHint: Esto podría usarse para firmar en la exportación de modpack (CurseForge)
+  authorHint: El nombre del creador o del equipo de este modpack
   description: Descripción
-  descriptionHint: Descripción general para tu modpack. Puede usarse para exportarlo como un modpack de CurseForge.
+  descriptionHint: Resumen o descripción breve de lo que incluye este modpack
   dropHint: Arrastra el archivo zip del modpack aquí para importarlo
   emitCurseforge: Emitir Modpack de CurseForge
   emitModrinth: Emitir Modpack de Modrinth

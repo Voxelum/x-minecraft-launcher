@@ -539,6 +539,7 @@ installVersion:
   json: Sürüm Json'ını Yükle
   name: Minecraft İstemcisi {version} Yükle
 instance:
+  authorHint: Bu instance'ın oluşturucusunun veya takımının adı
   changeIcon: Simgeyi Değiştir
   contents: İçerik
   current: Mevcut Instance
@@ -547,6 +548,7 @@ instance:
   deleteFailedPermission: Dosya başka bir program tarafından kullanılıyor
   deleteFile: Örnek dosyalarını sil
   deleteHint: Instance verileri diskten sonsuza kadar silinecek. Emin misiniz?
+  descriptionHint: Bu instance'ın neleri içerdiğine dair kısa özet veya açıklama
   duplicate: Instansı Çoğalt
   duplicatedName: Çoğaltılmış İsim
   fileApi: Eşitleme dosya sunucusu API url'si
@@ -565,7 +567,7 @@ instance:
   mcOptions: Minecraft Seçenekleri
   mcOptionsHint: Ek Minecraft başlatma argümanları
   name: Profil Adı
-  nameHint: Mod paketinin adı
+  nameHint: Bu instance'ın görünen adı
   nameNoCyrillic: İsim Kiril karakterleri içeremez
   neverPlayed: Hiç Oynanmadı
   openCrashReportFolder: Çökme Raporu Klasörünü Aç
@@ -1031,9 +1033,9 @@ modified:
   unsaved: Değişikliğiniz kaydedilmedi!
 modpack:
   author: Yazar Adı
-  authorHint: Bu, dışa aktarılan bir mod paketini imzalamak için kullanılabilir (CurseForge)
+  authorHint: Bu mod paketinin oluşturucusunun veya takımının adı
   description: Açıklama
-  descriptionHint: Mod paketiniz için genel açıklama. CurseForge mod paketi olarak dışa aktarmak için kullanılabilir.
+  descriptionHint: Bu mod paketinin neleri içerdiğine dair kısa özet veya açıklama
   dropHint: İçe aktarmak için mod paketi zip dosyasını buraya bırakın
   emitCurseforge: CurseForge Mod Paketini Dışa Aktar
   emitModrinth: Modrinth Mod Paketini Dışa Aktar

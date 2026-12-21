@@ -539,6 +539,7 @@ installVersion:
   json: Installeer Versie Json
   name: Installeer Minecraft Client {version}
 instance:
+  authorHint: De naam van de maker of het team van deze instantie
   changeIcon: Pictogram Wijzigen
   contents: Inhoud
   current: Huidige Instance
@@ -547,6 +548,7 @@ instance:
   deleteFailedPermission: Bestand is in gebruik door een ander programma
   deleteFile: Instantiebestanden verwijderen
   deleteHint: De instance-data wordt permanent van de schijf verwijderd. Weet u het zeker?
+  descriptionHint: Korte samenvatting of beschrijving van wat deze instantie bevat
   duplicate: Instantie dupliceren
   duplicatedName: Gedupliceerde Naam
   fileApi: De API-URL van de bestandssynchronisatieserver
@@ -567,7 +569,7 @@ instance:
   mcOptions: Minecraft Opties
   mcOptionsHint: Extra Minecraft startargumenten
   name: Profielnaam
-  nameHint: De naam van de modpack
+  nameHint: De weergavenaam van deze instantie
   nameNoCyrillic: De naam mag geen Cyrillische tekens bevatten
   neverPlayed: Nooit Gespeeld
   openCrashReportFolder: Open Crash Report Map
@@ -1031,9 +1033,9 @@ modified:
   unsaved: Uw wijziging is niet opgeslagen!
 modpack:
   author: Auteursnaam
-  authorHint: Dit kan worden gebruikt om een geëxporteerd modpack te ondertekenen (CurseForge)
+  authorHint: De naam van de maker of het team van deze modpack
   description: Beschrijving
-  descriptionHint: Algemene beschrijving voor uw modpack. Kan worden gebruikt voor export als curseforge modpack.
+  descriptionHint: Korte samenvatting of beschrijving van wat deze modpack bevat
   dropHint: Sleep de modpack zip hier om te importeren
   emitCurseforge: Exporteer CurseForge Modpack
   emitModrinth: Exporteer Modrinth Modpack

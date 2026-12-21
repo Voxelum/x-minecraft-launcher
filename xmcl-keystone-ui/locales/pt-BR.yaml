@@ -541,6 +541,7 @@ installVersion:
   json: Instalar Arquivo Json da Versão
   name: Instalar Cliente Minecraft {version}
 instance:
+  authorHint: O nome do criador ou da equipe desta instância
   changeIcon: Alterar
   contents: Contente
   current: Instância atual
@@ -549,6 +550,7 @@ instance:
   deleteFailedPermission: Outro programa ocupou o arquivo
   deleteFile: Excluir arquivos da instância
   deleteHint: Os dados da instância serão deletados para sempre do disco. Você tem certeza?
+  descriptionHint: Resumo ou descrição breve do que esta instância inclui
   duplicate: Duplicar instância
   duplicatedName: Nome da versão duplicada
   fileApi: A URL da API do servidor de arquivos de sincronização
@@ -569,7 +571,7 @@ instance:
   mcOptions: Opções do Minecraft
   mcOptionsHint: Argumentos adicionais para o lançamento do Minecraft
   name: Nome do Perfil
-  nameHint: O nome do modpack
+  nameHint: O nome desta instância
   nameNoCyrillic: O nome não deve conter caracteres cirílicos
   neverPlayed: Nunca Jogado
   openCrashReportFolder: Abrir a pasta de relatórios de erro
@@ -1040,9 +1042,9 @@ modified:
   unsaved: Sua modificação não está salva!
 modpack:
   author: Nome do Autor
-  authorHint: Isso pode ser usado para assinar um modpack exportado (CurseForge)
+  authorHint: O nome do criador ou da equipe deste modpack
   description: Descrição
-  descriptionHint: Descrição geral para seu modpack. Pode ser usada para exportar como modpack do CurseForge.
+  descriptionHint: Resumo ou descrição breve do que este modpack inclui
   dropHint: Solte o arquivo zip do modpack aqui para importar
   emitCurseforge: Exportar Modpack para CurseForge
   emitModrinth: Exportar Modpack para Modrinth

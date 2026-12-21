@@ -550,6 +550,7 @@ installVersion:
   json: Verzió Json telepítése
   name: Minecraft kliens telepítése {version}
 instance:
+  authorHint: A jelenlegi instance készítőjének vagy csapatának neve
   changeIcon: Ikon módosítása
   contents: Tartalom
   current: Jelenlegi példány
@@ -558,6 +559,7 @@ instance:
   deleteFailedPermission: Más program foglalta el a fájlt
   deleteFile: Példányfájlok törlése
   deleteHint: A példányadatok örökre lekerülnek a lemezről. Biztos vagy benne, hogy ezt akarod csinálni?
+  descriptionHint: Rövid összefoglaló vagy leírás arról, mit tartalmaz a jelenlegi instance
   duplicate: Instanz duplikálása
   duplicatedName: Duplikált név
   fileApi: A szinkronizáló fájlkiszolgáló API url címe
@@ -580,7 +582,7 @@ instance:
   mcOptions: Minecraft beállítások
   mcOptionsHint: Kiegészítő Minecraft indítási beállítások
   name: Profil név
-  nameHint: A játék azonosítására használt név
+  nameHint: A jelenlegi instance megjelenített neve
   nameNoCyrillic: A név nem tartalmazhat cirill karaktereket
   neverPlayed: Soha nem játszott
   openCrashReportFolder: Összeomlási jelentések mapppa megnyitása
@@ -1068,9 +1070,9 @@ modified:
   unsaved: A módosításod még nincs mentve!
 modpack:
   author: Készítő neve
-  authorHint: Ezt lehet használni, hogy aláírd az exportált modcsomagot (CurseForge)
+  authorHint: A modcsomag készítőjének vagy csapatának neve
   description: Leírás
-  descriptionHint: A modcsomag általános leírása. Használható a curseforge modcsomag exportálásához.
+  descriptionHint: Rövid összefoglaló vagy leírás arról, mit tartalmaz a modcsomag
   dropHint: Húzd ide a modcsomag zip fájlát az importáláshoz
   emitCurseforge: Emit CurseForge modcsomag
   emitModrinth: Emit Modrinth modcsomag

@@ -8,7 +8,7 @@
   >
     <div class="surface-dialog-shell flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="flex items-center px-4 pt-4 pb-3">
+      <div class="flex items-center px-4 py-4">
         <div class="flex items-center gap-3 flex-grow">
           <div
             class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border border-primary/25"
@@ -76,16 +76,6 @@
             {{ t('setting.migrateFromOther') }}
           </v-btn>
 
-          <v-btn
-            icon
-            size="small"
-            variant="text"
-            :aria-label="t('shared.close')"
-            class="text-medium-emphasis"
-            @click="quit"
-          >
-            <v-icon size="18">close</v-icon>
-          </v-btn>
         </div>
       </div>
 

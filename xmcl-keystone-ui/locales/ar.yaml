@@ -549,6 +549,7 @@ installVersion:
   json: تثبيت الإصدار Json
   name: تثبيت عميل Minecraft {version}
 instance:
+  authorHint: اسم منشئ أو فريق هذه الحزمة
   changeIcon: تغيير الأيقونة
   contents: محتوى
   current: المثيل الحالي
@@ -557,6 +558,7 @@ instance:
   deleteFailedPermission: برنامج آخر احتل الملف
   deleteFile: حذف ملفات المثيل
   deleteHint: ستتم إزالة بيانات المثيل من القرص إلى الأبد. هل أنت متأكد؟
+  descriptionHint: ملخص أو وصف مختصر لما تتضمنه هذه الحزمة
   duplicate: تكرار النسخة
   duplicatedName: اسم مكرر
   fileApi: عنوان URL لواجهة برمجة تطبيقات خادم الملفات المتزامنة
@@ -578,7 +580,7 @@ instance:
   mcOptions: خيارات ماين كرافت
   mcOptionsHint: وسائط إطلاق Minecraft الإضافية
   name: اسم الملف الشخصي
-  nameHint: اسم modpack
+  nameHint: الاسم المعروض لهذه الحزمة
   nameNoCyrillic: لا يمكن أن يحتوي الاسم على أحرف سيريلية
   nameInvalidChars: 'لا يمكن أن يحتوي الاسم على هذه الأحرف: < > : " / \\ | ? *'
   nameReservedName: هذا الاسم محجوز من قبل النظام ولا يمكن استخدامه
@@ -1043,9 +1045,9 @@ modified:
   unsaved: التعديل الخاص بك غير محفوظ!
 modpack:
   author: اسم المؤلف
-  authorHint: يمكن استخدام هذا للتوقيع على modpack المُصدَّر (CurseForge)
+  authorHint: اسم منشئ أو فريق حزمة المودات هذه
   description: وصف
-  descriptionHint: وصف عام لك modpack. يمكن استخدامه للتصدير كـ CurseForge modpack.
+  descriptionHint: ملخص أو وصف مختصر لما تتضمنه حزمة المودات هذه
   dropHint: قم بإسقاط modpack zip إلى هنا للاستيراد
   emitCurseforge: تصدير CurseForge Modpack
   emitModrinth: تصدير Modrinth Modpack

@@ -827,12 +827,11 @@ const { t } = useI18n()
                 <v-icon size="28" color="primary">add_photo_alternate</v-icon>
               </div>
 
-              <div class="text-sm text-[rgb(var(--v-theme-on-surface))] font-medium">
-                {{
-                  isImageUrl(icon)
-                    ? t('instanceSetting.icon')
-                    : t('shared.browse') || 'Select image or drop file here'
-                }}
+              <div
+                v-if="isImageUrl(icon)"
+                class="text-sm text-[rgb(var(--v-theme-on-surface))] font-medium"
+              >
+                {{ t('instanceSetting.icon') }}
               </div>
               <v-btn variant="text" @click.stop="pickImageFile">
                 {{ t('shared.browse') }}

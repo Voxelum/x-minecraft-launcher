@@ -539,6 +539,7 @@ installVersion:
   json: INSTALL VERSHUN JSON
   name: INSTALL MINECWAFT CLIENT {version}
 instance:
+  authorHint: teh creator or team name of dis instanz
   changeIcon: CHANGE ICON
   contents: CONTENT
   current: CURREN INSTANCEZ
@@ -547,6 +548,7 @@ instance:
   deleteFailedPermission: OTHR PROGRAM OCCUPIED DA FILE
   deleteFile: DELET INSTANCE FILEZ
   deleteHint: TEH INSTANCE DATA WILL BE REMOVED FROM DA DISK FOREVR. U SURE?
+  descriptionHint: short summary or description of wat dis instanz includes
   duplicate: DUPLICATE INSTANCE
   duplicatedName: DUPLICATED NAME
   fileApi: TEH SYNCHRONIZE FILE SERVER API URL
@@ -567,7 +569,7 @@ instance:
   mcOptions: MINECWAFT OPSHUNS
   mcOptionsHint: ADDITIONAL MINECWAFT LAUNCH ARGUMENTS
   name: PROFILE NAME
-  nameHint: TEH NAME OF DA MODPACK
+  nameHint: teh display name of dis instanz
   nameNoCyrillic: TEH NAME CANNOT CONTAIN CYRILLIC CHARACTRZ
   neverPlayed: NEVR PLAYED
   openCrashReportFolder: OPEN CRASH REPORT FOLDR
@@ -1031,9 +1033,9 @@ modified:
   unsaved: UR MODIFICASHUN IS UNSAVED!
 modpack:
   author: AUTHOR NAME
-  authorHint: THIS MITE BE USED TO SIGN AN EXPORTED MODPACK (CURSEFORGE)
+  authorHint: teh creator or team name of dis modpack
   description: DESCRIPSHUN
-  descriptionHint: GENERAL DESCRIPSHUN FUR U MODPACK. MITE BE USED FUR EXPORTING AS CURSEFORGE MODPACK.
+  descriptionHint: short summary or description of wat dis modpack includes
   dropHint: DROP MODPACK ZIP TO HERE TO IMPORT
   emitCurseforge: EXPORT CURSEFORGE MODPACK
   emitModrinth: EXPORT MODRINTH MODPACK

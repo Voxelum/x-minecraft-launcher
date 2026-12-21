@@ -553,6 +553,7 @@ installVersion:
   json: Einstellen der Json-Version
   name: Installieren Sie den Minecraft-Client {version}
 instance:
+  authorHint: Der Name des Erstellers oder Teams dieser Instanz
   changeIcon: Icon ändern
   contents: Inhalt
   current: Aktuelle Instanz
@@ -561,6 +562,7 @@ instance:
   deleteFailedPermission: Ein anderes Programm hat die Datei belegt
   deleteFile: Instanzdateien löschen
   deleteHint: Die Instanzdaten werden dauerhaft von der Festplatte entfernt. Wie ist dies zu tun?
+  descriptionHint: Kurze Zusammenfassung oder Beschreibung, was diese Instanz enthält
   duplicate: Instanz duplizieren
   duplicatedName: Wiederholter Name
   fileApi: Dateiserver-Synchronisierungs-API-URL
@@ -583,7 +585,7 @@ instance:
   mcOptions: Minecraft Einstellungen
   mcOptionsHint: Zusätzliche Anweisungen zum Starten von Minecraft
   name: Profilname
-  nameHint: Der Name, der zur Identifizierung des Spiels verwendet wird
+  nameHint: Der Anzeigename dieser Instanz
   nameNoCyrillic: Der Name darf keine kyrillischen Zeichen enthalten
   neverPlayed: Nie gespielt
   openCrashReportFolder: Öffnen Sie den Ordner mit den Absturzberichten
@@ -1077,9 +1079,9 @@ modified:
   unsaved: Ihre Änderung wurde nicht gespeichert!
 modpack:
   author: Name des Autors
-  authorHint: Dies kann verwendet werden, um das exportierte Modpack zu signieren. (CurseForge)
+  authorHint: Der Name des Erstellers oder Teams dieses Modpacks
   description: Beschreibung.
-  descriptionHint: Eine allgemeine Beschreibung für Ihr Modpack. Kann verwendet werden um als curseforge modpack.
+  descriptionHint: Kurze Zusammenfassung oder Beschreibung, was dieses Modpack enthält
   dropHint: Ziehen Sie das Zip-Archiv des Modpacks zum Importieren hierher
   emitCurseforge: Freigabe des CurseForge Mod Packs
   emitModrinth: Modrinth Modpack freigeben
