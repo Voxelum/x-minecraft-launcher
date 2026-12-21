@@ -23,7 +23,12 @@ class ElectronShell implements Shell {
   async openDirectory(path: string) {
     const fstat = await stat(path).catch(() => undefined)
     if (fstat?.isDirectory()) {
-      return shell.openPath(path).then(r => r !== '')
+      // Never hold the service reply hostage to the shell promise: some
+      // platforms spawn the file manager without the openPath promise ever
+      // settling, which leaves the IPC reply unsent ("reply was never
+      // sent") even though the folder opened.
+      shell.openPath(path).catch(() => undefined)
+      return true
     }
     return false
   }
@@ -74,6 +79,10 @@ class ElectronShell implements Shell {
     toastActivatorClsid?: string
   }): boolean {
     return shell.writeShortcutLink(path, details)
+  }
+
+  async trash(path: string) {
+    await shell.trashItem(path)
   }
 }
 

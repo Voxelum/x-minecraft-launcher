@@ -176,20 +176,46 @@ export const pluginServicesHandler =
       return handleServiceFailure(caughtError, serviceName, serviceMethod, 'service-call', span)
     }
 
-    const handleTracedServiceCall = (
+    const handleTracedServiceCall = async (
       client: Client,
       traceContext: ServiceCallTraceContext | undefined,
       service: string,
       name: string,
       payload: any[],
-    ) =>
-      traceContext
-        ? runWithRendererServiceTrace(traceContext, service, name, (span) =>
-            handleServiceCall(client, service, name, span, ...payload),
-          )
-        : runWithServiceTrace(undefined, service, name, (span) =>
-            handleServiceCall(client, service, name, span, ...payload),
-          )
+    ) => {
+      try {
+        return traceContext
+          ? await runWithRendererServiceTrace(traceContext, service, name, (span) =>
+              handleServiceCall(client, service, name, span, ...payload),
+            )
+          : await runWithServiceTrace(undefined, service, name, (span) =>
+              handleServiceCall(client, service, name, span, ...payload),
+            )
+      } catch (error) {
+        // The service method itself is guarded by handleServiceCall, but trace
+        // context extraction/span creation can fail before that guard runs.
+        // Never let an instrumentation failure escape ipcMain.handle: Electron
+        // then has no normal service envelope to return to the renderer.
+        const err =
+          error instanceof Error
+            ? error
+            : new AnyError(
+                'ServiceUnknownError',
+                typeof error === 'string' ? error : String(error),
+                undefined,
+              )
+
+        logger.error(err, `Failed to handle traced service call ${service}.${name}`)
+
+        return {
+          error: await getSerializedError(error, {
+            origin: 'runtime-service',
+            serviceName: service,
+            serviceMethod: name,
+          }),
+        }
+      }
+    }
 
     app.controller.handle('service-call', (e, service: string, name: string, ...payload: any[]) => {
       return handleTracedServiceCall(e.sender, undefined, service, name, payload)
