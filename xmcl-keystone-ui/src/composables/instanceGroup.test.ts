@@ -1,14 +1,15 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { computed, createRenderer, h, nextTick, provide, ref, shallowRef, watch } from 'vue'
+import { computed, createRenderer, h, nextTick, provide, ref, shallowRef, triggerRef, watch } from 'vue'
 import { InstanceState } from '@xmcl/runtime-api'
 import { kInstances, useInstances } from './instances'
 import { kUserContext } from './user'
 import { useInstanceGroup } from './instanceGroup'
+import { autoGroupConfig } from './instanceAutoGroup'
 
-vi.mock('./service', () => ({ useService: () => ({ editInstance: vi.fn() }) }))
+vi.mock('./service', () => ({ useService: () => ({ editInstance: vi.fn(), persistInstanceGroups }) }))
 vi.mock('./user', () => ({ kUserContext: Symbol('user') }))
 vi.mock('./theme', () => ({ kTheme: Symbol('theme') }))
-vi.mock('./version', () => ({ useMinecraftReleaseTimes: () => shallowRef() }))
+vi.mock('./version', () => ({ useMinecraftReleaseTimes: () => releaseTimes }))
 vi.mock('./uiLayout', () => ({ useInstanceLayoutPreferences: () => ({}) }))
 vi.mock('@vueuse/core', async (original) => ({
   ...(await original<typeof import('@vueuse/core')>()), useLocalStorage: () => ref(''),
@@ -16,47 +17,144 @@ vi.mock('@vueuse/core', async (original) => ({
 vi.mock('./syncableState', () => ({ useState: () => ({ state }) }))
 
 const state = shallowRef<InstanceState>()
+const releaseTimes = shallowRef<Map<string, number>>()
+const persistInstanceGroups = vi.fn(async (groups: InstanceState['groups'], _legacy?: InstanceState['groups']) => {
+  state.value!.instanceGroupsSet(groups)
+  triggerRef(state)
+  return true
+})
 const renderer = createRenderer<any, any>({
   createElement: () => ({}), createText: () => ({}), createComment: () => ({}),
   insert() {}, remove() {}, setText() {}, setElementText() {}, patchProp() {},
   parentNode: () => null, nextSibling: () => null,
 })
+let unmount: () => void
 
 afterEach(() => {
+  unmount?.()
   state.value = undefined
+  releaseTimes.value = undefined
+  autoGroupConfig.value.strategy = 'modloader'
+  persistInstanceGroups.mockReset()
   vi.unstubAllGlobals()
 })
+
+function mount(legacy: string | null, mountedEarly = true) {
+  vi.stubGlobal('watch', watch)
+  vi.stubGlobal('computed', computed)
+  vi.stubGlobal('ref', ref)
+  const storage = { source: legacy, getItem: () => storage.source, removeItem: () => { storage.source = null } }
+  vi.stubGlobal('localStorage', storage)
+  const visible = ref(mountedEarly)
+  const sidebar = { setup() { useInstanceGroup(); return () => null } }
+  let instances!: ReturnType<typeof useInstances>
+  const app = renderer.createApp({ setup() {
+    instances = useInstances()
+    provide(kInstances, instances)
+    return () => visible.value ? h(sidebar) : null
+  } })
+  app.provide(kUserContext, {} as any)
+  app.mount({})
+  unmount = () => app.unmount()
+  return { storage, visible, instances }
+}
+
+function snapshot(paths: string[], saved: InstanceState['groups'] = []) {
+  const data = new InstanceState()
+  for (const path of paths) data.instanceAdd({ path, name: path, runtime: { minecraft: '1.21' } } as any)
+  data.instanceGroupsSet(saved)
+  state.value = data
+  return data
+}
 
 it.each([
   { mountedEarly: false, legacy: '[]', saved: ['/b', '/a'], expected: ['/b', '/a'] },
   { mountedEarly: false, legacy: '["/missing"]', saved: [], expected: ['/a', '/b'] },
   { mountedEarly: true, legacy: '["/b"]', saved: [], expected: ['/b', '/a'] },
 ])('reconciles legacy layout $legacy with loaded instances (mounted early: $mountedEarly)', async ({ mountedEarly, legacy, saved, expected }) => {
-  vi.stubGlobal('watch', watch)
-  vi.stubGlobal('computed', computed)
-  vi.stubGlobal('ref', ref)
-  let stored: string | null = legacy
-  vi.stubGlobal('localStorage', { getItem: () => stored, removeItem: () => { stored = null } })
-  const visible = ref(mountedEarly)
-  const sidebar = { setup() { useInstanceGroup(); return () => null } }
-  const app = renderer.createApp({ setup() {
-    const instances = useInstances()
-    provide(kInstances, instances)
-    return () => visible.value ? h(sidebar) : null
-  } })
-  app.provide(kUserContext, {} as any)
-  try {
-    app.mount({})
-    const data = new InstanceState()
-    for (const path of ['/a', '/b']) data.instanceAdd({ path, name: path, runtime: { minecraft: '1.21' } } as any)
-    data.instanceGroupsSet(saved)
-    state.value = data
+  const { storage, visible } = mount(legacy, mountedEarly)
+  const data = snapshot(['/a', '/b'], saved)
+  await nextTick()
+  visible.value = true
+  await nextTick()
+  expect(data.groups.flatMap(item => typeof item === 'string' ? [item] : item.instances)).toEqual(expected)
+  expect(storage.source).toBeNull()
+})
+
+it('hides unavailable entries and empty folders without consuming legacy data until an instance loads', async () => {
+  const { storage, instances } = mount('["/a"]')
+  const folder = { id: 'manual', name: 'Manual', color: '', instances: ['/denied'] }
+  const data = snapshot([], ['/gone', folder])
+  await nextTick()
+  expect(instances.groups.value).toEqual([])
+  expect(data.groups).toEqual(['/gone', folder])
+  expect(storage.source).toBe('["/a"]')
+  expect(persistInstanceGroups).not.toHaveBeenCalled()
+  data.instanceRestore([{ path: '/a', runtime: { minecraft: '1.21' } } as any])
+  triggerRef(state)
+  await nextTick()
+  expect(instances.groups.value.flatMap(g => typeof g === 'string' ? [g] : g.instances)).toEqual(['/a'])
+  data.instanceRemove('/a')
+  triggerRef(state)
+  await nextTick()
+  expect(instances.groups.value).toEqual([])
+  expect(data.groups).toEqual([])
+})
+
+const manual = [{ id: 'manual', name: 'Keep', color: '', instances: ['/b', '/a'] }]
+
+it('keeps the manual layout through version updates before IPC echo and only clears after the latest disk acknowledgement', async () => {
+  autoGroupConfig.value.strategy = 'version'
+  const source = JSON.stringify(manual)
+  const { storage } = mount(source)
+  const replies: Array<(ok: boolean) => void> = []
+  persistInstanceGroups.mockImplementation(() => new Promise<boolean>(resolve => replies.push(resolve)))
+  const data = snapshot(['/a', '/b'])
+  await nextTick()
+  releaseTimes.value = new Map([['1.21', 1]])
+  await nextTick()
+  expect(persistInstanceGroups.mock.calls).toEqual([[manual, manual], [manual, manual]])
+  replies[0](true)
+  await nextTick()
+  expect(storage.source).toBe(source)
+  for (const [layout] of persistInstanceGroups.mock.calls) {
+    data.instanceGroupsSet(layout)
+    triggerRef(state)
     await nextTick()
-    visible.value = true
-    await nextTick()
-    expect(data.groups.flatMap(item => typeof item === 'string' ? [item] : item.instances)).toEqual(expected)
-    expect(stored).toBeNull()
-  } finally {
-    app.unmount()
   }
+  expect(storage.source).toBe(source)
+  replies[1](true)
+  await nextTick()
+  expect(storage.source).toBeNull()
+  expect(data.groups).toEqual(manual)
+})
+
+it.each(['read-only', 'failed write', 'new source'])('does not remove the migration source after %s', async (mode) => {
+  const source = JSON.stringify(manual)
+  const { storage } = mount(source)
+  persistInstanceGroups.mockImplementationOnce(async () => {
+    if (mode === 'failed write') throw new Error('write failed')
+    if (mode === 'new source') storage.source = '["/new"]'
+    return mode === 'new source'
+  })
+  snapshot(['/a', '/b'])
+  await nextTick()
+  await nextTick()
+  expect(persistInstanceGroups).toHaveBeenCalledWith(manual, manual)
+  expect(storage.source).toBe(mode === 'new source' ? '["/new"]' : source)
+})
+
+it('sends the original membership for denied paths and keeps the layout if acknowledgement beats the broadcast', async () => {
+  const { storage } = mount(JSON.stringify(manual))
+  persistInstanceGroups.mockResolvedValueOnce(true)
+  const data = snapshot(['/a'])
+  await nextTick()
+  await nextTick()
+  const available = [{ ...manual[0], instances: ['/a'] }]
+  expect(persistInstanceGroups).toHaveBeenCalledWith(available, manual)
+  expect(storage.source).toBeNull()
+  expect(data.groups).toEqual([])
+  releaseTimes.value = new Map([['1.21', 1]])
+  await nextTick()
+  expect(data.groups).toEqual(available)
 })

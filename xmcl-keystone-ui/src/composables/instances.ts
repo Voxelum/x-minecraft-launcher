@@ -17,7 +17,7 @@ export const kInstances: InjectionKey<ReturnType<typeof useInstances>> = Symbol(
  * Hook of a view of all instances & some deletion/selection functions
  */
 export function useInstances() {
-  const { getSharedInstancesState, editInstance, deleteInstance, validateInstancePath } = useService(InstanceServiceKey)
+  const { getSharedInstancesState, persistInstanceGroups, editInstance, deleteInstance, validateInstancePath } = useService(InstanceServiceKey)
   const { initializeInstance } = useInstanceLayoutPreferences()
   const { state, isValidating, error } = useState(getSharedInstancesState, class extends InstanceState {
     constructor() {
@@ -229,51 +229,64 @@ export function useInstances() {
   const minecraftReleaseTimes = useMinecraftReleaseTimes(() => autoGroupConfig.value.strategy === 'version')
   const persistedGroups = computed(() => state.value?.groups ?? [])
   const groups = computed(() => {
-    const rawGroups = persistedGroups.value
-    const isOffline = userProfile?.value?.authority && userProfile?.value?.authority !== AUTHORITY_MICROSOFT
-    if (isOffline && state.value) {
-      const all = state.value.all
-      return rawGroups.map(item => {
-        if (typeof item === 'string') {
-          const inst = all[item]
-          if (inst && inst.edition === 'bedrock') {
-            return null
-          }
-          return item
-        } else {
-          const filtered = item.instances.filter(instPath => {
-            const inst = all[instPath]
-            return !(inst && inst.edition === 'bedrock')
-          })
-          if (filtered.length === 0) return null
-          return { ...item, instances: filtered }
-        }
-      }).filter((v): v is InstanceOrGroupData => v !== null)
+    // The persisted layout can contain unavailable or account-filtered paths.
+    // Never render a clickable item unless it resolves to a visible instance.
+    const visible = new Set(instances.value.map(i => i.path))
+    const result: InstanceOrGroupData[] = []
+    for (const item of persistedGroups.value) {
+      if (typeof item === 'string') {
+        if (visible.has(item)) result.push(item)
+      } else {
+        const paths = item.instances.filter(path => visible.has(path))
+        if (paths.length) result.push({ ...item, instances: paths })
+      }
     }
-    return rawGroups
+    return result
   })
   const groupsSet = (groups: InstanceOrGroupData[]) => {
     state.value?.instanceGroupsSet(groups)
   }
 
-  // The sidebar and My Stuff can mount before or after the shared state arrives.
-  // Migrate once here, never committing a legacy layout over the reconciled one.
-  watch([allInstances, minecraftReleaseTimes, ready], ([list, times, isReady], [previous, previousTimes, wasReady]) => {
+  // Group broadcasts and service replies travel independently. A release-time
+  // update before the first broadcast must reuse the pending manual layout.
+  let pending: { base: InstanceOrGroupData[]; layout: InstanceOrGroupData[] } | undefined
+  let legacy: { source: string; layout?: InstanceOrGroupData[] } | undefined
+  let revision = 0
+  watch([allInstances, minecraftReleaseTimes, ready], async ([list, times, isReady], [previous, previousTimes, wasReady]) => {
+    const current = ++revision
     if (!isReady || (!list.length && !previous?.length)) return
-    let layout = persistedGroups.value
+    const base = persistedGroups.value
+    let layout = pending?.base === base ? pending.layout : base
     if (!previous?.length && list.length) {
       try {
-        const legacy = localStorage.getItem('instanceGroup')
-        if (legacy !== null) {
-          if (!layout.length) layout = InstanceGroupDataOrStringArray.parse(JSON.parse(legacy))
-          localStorage.removeItem('instanceGroup')
+        const source = localStorage.getItem('instanceGroup')
+        legacy = source === null ? undefined : { source }
+        if (legacy && !layout.length) {
+          layout = InstanceGroupDataOrStringArray.parse(JSON.parse(legacy.source))
+          legacy.layout = layout
         }
       } catch {
-        // Unavailable storage or malformed legacy data must not hide instances.
+        legacy = undefined
       }
     }
     const refreshVersionOrder = !!times && (!wasReady || times !== previousTimes)
-    groupsSet(reconcileInstanceGroups(layout, list, autoGroupConfig.value, times, refreshVersionOrder))
+    const next = reconcileInstanceGroups(layout, list, autoGroupConfig.value, times, refreshVersionOrder)
+    if (!legacy || !list.length) {
+      pending = pending?.base === base && list.length ? { base, layout: next } : undefined
+      groupsSet(next)
+      return
+    }
+    pending = { base, layout: next }
+    const { source } = legacy
+    try {
+      const saved = await persistInstanceGroups(next, legacy.layout)
+      if (saved && current === revision && localStorage.getItem('instanceGroup') === source) {
+        localStorage.removeItem('instanceGroup')
+        legacy = undefined
+      }
+    } catch {
+      // Keep the only migration source on IPC, registry or storage failure.
+    }
   }, { immediate: true })
 
   return {

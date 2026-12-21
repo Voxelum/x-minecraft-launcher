@@ -12,6 +12,7 @@ import {
   DuplicateInstanceTrackerEvents,
 } from '@xmcl/instance'
 import {
+  InstanceGroupDataOrStringArray,
   InstanceModpackMetadataSchema,
   InstanceServiceKey,
   InstanceState,
@@ -29,8 +30,8 @@ import { scanLinkedDirectoryPath, type DiscoveredInstance } from './linkedDirect
 import { AnyError, isSystemError } from '@xmcl/utils'
 import filenamify from 'filenamify'
 import { fileTypeFromBuffer, fileTypeFromFile } from 'file-type'
-import { existsSync } from 'fs'
-import { ensureDir, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
+import { constants, existsSync } from 'fs'
+import { access, ensureDir, readdir, readlink, readJson, rename, rm, stat, writeFile, writeJson } from 'fs-extra'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'path'
 import { Inject, LauncherAppKey, kGameDataPath, type PathResolver } from '~/app'
 import { ImageStorage, kTasks, Tasks } from '~/infra'
@@ -67,7 +68,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   #deniedLayout: InstanceState['groups'] = []
   #registryReadError?: Error
   #pendingDiscovered = new Map<string, { dirId: string; item: DiscoveredInstance }>()
-  #scheduleMetadataWrite?: () => void
+  #metadataWriter?: RestoreWriter
   private selectedInstance = ''
   #onRenamedInstancePath?: (oldPath: string, newPath: string) => void
 
@@ -222,10 +223,15 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         const metadataWriter = gate.writer(async () => {
           if (!this.#registryReadError) await writeFile(instancesPath, this.prepareRestoreInstances([]))
         })
-        this.#scheduleMetadataWrite = () => metadataWriter.schedule()
+        this.#metadataWriter = metadataWriter
         this.state.subscribe('instanceGroupsSet', () => metadataWriter.schedule())
         this.state.subscribe('instanceAdd', ({ path }) => {
-          this.#deniedExternalPaths.delete(path)
+          // Named subscriptions run before the instanceAdd broadcast. Restore the
+          // placement first so the renderer does not auto-group the returning path.
+          if (this.#deniedExternalPaths.has(path)) {
+            this.state.instanceGroupsSet(this.#groupsForPersistence())
+            this.#deniedExternalPaths.delete(path)
+          }
           metadataWriter.schedule()
         })
         this.state.subscribe('instanceRemove', (path) => {
@@ -261,6 +267,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     const gate = getRestoreGate(app)
     gate.guardState(this.state)
     gate.guardMethods(this, [
+      'persistInstanceGroups',
       'loadInstance',
       'createInstance',
       'duplicateInstance',
@@ -293,15 +300,20 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         if (this.#deniedExternalPaths.has(saved) && !groups.includes(saved)) groups.splice(index, 0, saved)
         continue
       }
-      const unavailable = saved.instances.filter(path => this.#deniedExternalPaths.has(path))
-      if (!unavailable.length) continue
-      const pos = groups.findIndex(g => typeof g !== 'string' && g.id === saved.id)
+      if (!saved.instances.some(path => this.#deniedExternalPaths.has(path))) continue
+      // Auto-routing can recreate an empty bucket with a fresh id. Never use
+      // its display name as identity: a manual folder may have the same name.
+      const auto = saved.autoGroup
+      const pos = groups.findIndex(g => typeof g !== 'string' && (auto
+        ? g.autoGroup?.strategy === auto.strategy && g.autoGroup.bucket === auto.bucket
+        : g.id === saved.id))
       const current = groups[pos]
-      if (current && typeof current !== 'string') {
-        groups[pos] = { ...current, instances: [...new Set([...current.instances, ...unavailable])] }
-      } else {
-        groups.splice(index, 0, { ...saved, instances: unavailable })
+      const instances = current && typeof current !== 'string' ? [...current.instances] : []
+      for (const [slot, path] of saved.instances.entries()) {
+        if (this.#deniedExternalPaths.has(path) && !instances.includes(path)) instances.splice(slot, 0, path)
       }
+      if (current && typeof current !== 'string') groups[pos] = { ...current, instances }
+      else groups.splice(index, 0, { ...saved, instances })
     }
     return groups
   }
@@ -359,6 +371,32 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   async getSharedInstancesState(): Promise<SharedState<InstanceState>> {
     await this.initialize()
     return this.state
+  }
+
+  async persistInstanceGroups(groups: InstanceState['groups'], legacyLayout?: InstanceState['groups']): Promise<boolean> {
+    await this.initialize()
+    // A denied registration may only have a folder in the legacy layout. The
+    // renderer cannot distinguish it from a stale path when reconciling.
+    if (legacyLayout && this.#deniedExternalPaths.size && !this.#deniedLayout.length) {
+      this.#deniedLayout = InstanceGroupDataOrStringArray.parse(legacyLayout)
+    }
+    this.state.instanceGroupsSet(groups)
+    const published = this.state.groups
+    if (this.#registryReadError || !this.#metadataWriter) return false
+    await this.#metadataWriter.flush()
+    // A newer change can supersede this layout while the ordered writer drains.
+    return this.state.groups === published
+  }
+
+  async #requireWritableRegistry() {
+    await this.initialize()
+    if (this.#registryReadError) throw this.#registryReadError
+    try {
+      await access(join(this.app.appDataPath, 'instances.json'), constants.W_OK)
+    } catch (e) {
+      if (!isSystemError(e) || e.code !== ENOENT_ERROR) throw e
+      await access(this.app.appDataPath, constants.W_OK)
+    }
   }
 
   protected getPathUnder(...ps: string[]) {
@@ -1074,7 +1112,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     discoveredCount: number
     conflicts: LinkedDirectoryConflict[]
   }> {
-    await this.initialize()
+    await this.#requireWritableRegistry()
     requireObject(options)
     requireString(options.path)
 
@@ -1097,6 +1135,9 @@ export class InstanceService extends StatefulService<InstanceState> implements I
       }
       const updated = this.state.linkedDirectories.find(d => d.id === existing.id) || existing
       const { discoveredCount, conflicts } = await this.#syncLinkedDirectory(updated)
+      // An earlier add may have reached memory but failed on disk. Explicitly
+      // retry that write even when this scan did not discover anything new.
+      await this.#metadataWriter?.flush(true)
       return { directory: updated, discoveredCount, conflicts }
     }
 
@@ -1113,12 +1154,13 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     }
     this.state.linkedDirectoryAdd(directory)
     const { discoveredCount, conflicts } = await this.#syncLinkedDirectory(directory)
+    await this.#metadataWriter?.flush()
     this.log(`Linked directory ${directory.path} (${discoveredCount} instances discovered, ${conflicts.length} conflicts)`)
     return { directory, discoveredCount, conflicts }
   }
 
   async removeLinkedDirectory(id: string): Promise<void> {
-    await this.initialize()
+    await this.#requireWritableRegistry()
     requireString(id)
     const dir = this.state.linkedDirectories.find(d => d.id === id)
     if (!dir) return
@@ -1130,7 +1172,8 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     }
     await this.#syncLinkedDirectory({ ...dir, enabled: false })
     this.state.linkedDirectoryRemove(id)
-    this.#scheduleMetadataWrite?.()
+    this.#metadataWriter?.schedule()
+    await this.#metadataWriter?.flush()
     this.log(`Unlinked directory ${dir.path}`)
   }
 
@@ -1138,21 +1181,24 @@ export class InstanceService extends StatefulService<InstanceState> implements I
     discoveredCount: number
     conflicts: LinkedDirectoryConflict[]
   }> {
-    await this.initialize()
+    await this.#requireWritableRegistry()
     requireString(id)
     const dir = this.state.linkedDirectories.find(d => d.id === id)
     if (!dir) return { discoveredCount: 0, conflicts: [] }
     this.state.linkedDirectoryUpdate({ id, enabled })
     const updated = this.state.linkedDirectories.find(d => d.id === id) || { ...dir, enabled }
-    return this.#syncLinkedDirectory(updated)
+    const result = await this.#syncLinkedDirectory(updated)
+    await this.#metadataWriter?.flush()
+    return result
   }
 
   async renameLinkedDirectory(id: string, name: string): Promise<void> {
-    await this.initialize()
+    await this.#requireWritableRegistry()
     requireString(id)
     const trimmed = name.trim()
     if (!trimmed) return
     this.state.linkedDirectoryUpdate({ id, name: trimmed })
+    await this.#metadataWriter?.flush()
   }
 
   async scanLinkedDirectory(id: string): Promise<{
@@ -1187,7 +1233,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
   }
 
   async resolveLinkedDirectoryConflicts(resolutions: Array<{ keepPaths: string[]; hidePaths: string[] }>): Promise<void> {
-    await this.initialize()
+    await this.#requireWritableRegistry()
     for (const res of resolutions) {
       for (const rawHide of res.hidePaths) {
         const normalized = resolve(rawHide)
@@ -1222,6 +1268,7 @@ export class InstanceService extends StatefulService<InstanceState> implements I
         }
       }
     }
-    this.#scheduleMetadataWrite?.()
+    this.#metadataWriter?.schedule()
+    await this.#metadataWriter?.flush()
   }
 }

@@ -134,6 +134,8 @@ export /* @__PURE__ */ class /* @__PURE__ */ InstanceState {
  */
 export interface InstanceService {
   getSharedInstancesState(): Promise<SharedState<InstanceState>>
+  /** Publish a migrated layout and acknowledge only after the registry write succeeds. */
+  persistInstanceGroups(groups: InstanceGroupDataOrString[], legacyLayout?: InstanceGroupDataOrString[]): Promise<boolean>
   /**
    * Create a managed instance (either a modpack or a server) under the managed folder.
    * @param option The creation option
